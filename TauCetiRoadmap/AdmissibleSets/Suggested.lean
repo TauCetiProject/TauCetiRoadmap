@@ -844,9 +844,10 @@ admissible language and a set `S` of codes that is `Σ` on `A`, the codes intern
 (Jensen, p. 20). The proof objects of the premises of an infinitary rule are collected by
 `Σ`-collection and combined by Jensen's stagewise union up to a common ordinal bound, with one
 final stage for the conclusion (Lemma 1). "Formula code" and the rule relations are `Δ₁` on `A`
-by the `Δ₁` symbol relations of `IsAdmissibleLanguage`; verifying a proof object relative to the
-`Σ` set `S` is `Σ` (§4.5). -/
-theorem isSigmaOnSet_internalDerives {A : ZFSet.{0}} (hA : IsAdmissible A)
+by the `Δ₁` symbol relations of `IsAdmissibleLanguage` and countability of `A`: `IsFormulaCode`
+asks for an `ℕ`-indexed formula, and a set of member codes in an uncountable `A` need not have an
+enumeration. Verifying a proof object relative to the `Σ` set `S` is `Σ` (§4.5). -/
+theorem isSigmaOnSet_internalDerives {A : ZFSet.{0}} (hA : IsAdmissible A) [Countable A]
     {κ : SymbolCoding L} (hL : IsAdmissibleLanguage A κ) {S : Set ZFSet.{0}}
     (hSA : S ⊆ A) (hS : IsSigmaOnSet A S) :
     IsSigmaOnSet A {x | InternalDerives κ A S 0 x} := by

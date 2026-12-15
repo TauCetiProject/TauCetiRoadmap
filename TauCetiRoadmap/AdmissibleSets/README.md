@@ -654,9 +654,12 @@ Jensen's rule (p. 20) and of the external rule (§4.3). Prove:
   `p(i)` is a set of pairs `(m, x)`, with `x` a code at level `m`, each obtained by one rule from
   pairs in the earlier `p(j)`, `j < i` (Jensen's sequences `⟨p_i | i < α⟩`, p. 20); it proves its
   pairs;
-- for an admissible language on an admissible `A`, the relations "formula code", "sentence
-  code", substitution on codes and "logical axiom" are `Δ₁` on `A`, by `Σ` recursion on codes from
-  the `Δ₁` symbol relations that `IsAdmissibleLanguage` provides (§4.1);
+- for an admissible language on a **countable** admissible `A`, the relations "formula code",
+  "sentence code", substitution on codes and "logical axiom" are `Δ₁` on `A`, by `Σ` recursion on
+  codes from the `Δ₁` symbol relations that `IsAdmissibleLanguage` provides (§4.1). Countability
+  is part of the statement: `IsFormulaCode` asks for a formula of `L_{ω₁ω}`, whose conjunctions
+  are enumerated by `ℕ`, and the recursion recognizes a set of member codes in `A` as a
+  conjunction only because every subset of a countable `A` is countable;
 - **verification of proof objects**, at three complexities:
   - relative to an explicit set of axiom codes `s ∈ A`, "`p` is a proof object from `s`" is
     `Δ₁` on `A`: every pair of `p` is a logical axiom, a member of `s`, or obtained by one rule
@@ -678,6 +681,9 @@ Jensen's rule (p. 20) and of the external rule (§4.3). Prove:
   instead.
 - Over `A = V_ω` every infinitary rule has a finite index set `u`, so each internal derivation is
   a finite tree of codes.
+- Countability of `A` is needed for the `Δ₁` recognition of formula codes. For an uncountable
+  admissible `A`, such as `H(ω₂)`, a set `u ∈ A` of `ω₁` sentence codes satisfies every clause of
+  the recursion, but no formula of `L_{ω₁ω}` has the code `(⋀, u)`.
 
 ### Examples
 
@@ -1152,6 +1158,8 @@ Outside this roadmap:
   `o(A)`;
 - `α`-recursion, `E`-recursion, `Σ`-admissibility of uncountable structures, and fine structure
   beyond condensation;
+- the syntax of uncountable admissible fragments: §§4.5 and 5.2 recognize formula codes for
+  countable `A`, and an uncountable `A` would need a set-indexed syntax or a further argument;
 - the lightface pointclasses, notations and the effective Nadel bound (HigherRecursionTheory), and
   the forcing relation and generic extensions (Forcing).
 
