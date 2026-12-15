@@ -1904,7 +1904,7 @@ data of the point are `B` with `λ_B`, the lattices `X = Y = 𝔫`, the maps `c 
 `λ_B ∘ c : X → B^∨`, which satisfy `λ_B ∘ c = (λ_B ∘ c) ∘ φ` for `φ = id : Y → X`, and the
 trivializations `τ` on `Y × X`; the route of §10.2 reads `B`, `X`, `Y`, `λ_B ∘ c`, `c`, `τ`, `λ_B`
 and `φ` as the data `A`, `X`, `Y`, `c`, `c^∨`, `τ`, `λ_A` and `φ` of ShimuraCompactifications
-§§6.4 and 9.5.
+§6.4 and AbelianSchemesAndArithmeticModuli §A7.8.
 
 For a point `E` of `M₀`, with principal polarization `λ_E`, write `P_E(a, b)` for the pullback of
 the Poincaré bundle of `E` along `(a, λ_E(b))`, so that `P_E(xa, b) ≅ P_E(a, x̄b)` for `x ∈ O_F`.
@@ -2070,13 +2070,14 @@ is a noncompact arithmetic quotient, `V` being isotropic, so its closure meets t
 by (a), (b) and Zariski's connectedness theorem every irreducible component of a fibre of
 `M_Pap*` meets it. For (i), a point of `C_Φ(ℂ)` is, with `A₀` and `ϱ`, the principally polarized
 complex 1-motive `[u : 𝔫 → G]` of its boundary data (§10.1) read as symmetric data, with the
-polarization of ShimuraCompactifications §9.5(b) for `λ_A = λ_B` and `φ = id`, whose hypotheses
-are `λ_B ∘ c = (λ_B ∘ c) ∘ φ` and the symmetry of `τ` (§10.1(f)), `φ` being an isomorphism and
-`λ_B` principal; `O_F` acts on it through `x` on `Y` and `x̄` on `X`, by `τ(xμ, ν) = τ(μ, x̄ν)` and
-the Rosati involution of `λ_B`. Its Hodge realization (ShimuraCompactifications §9.1), with the
-form of that polarization (ShimuraCompactifications §§9.3 and 9.5), recovers the polarized
-1-motive by Deligne's equivalence (ShimuraCompactifications §§9.2 and 9.3); an `O_F`-linear
-isomorphism of that realization with a lattice `W ∩ rg𝔞̂`, `r ∈ Q_Φ(𝔸_f)`, which carries its weight
+polarization of AbelianSchemesAndArithmeticModuli §A7.8(b) for `λ_A = λ_B` and `φ = id`, whose
+hypotheses are `λ_B ∘ c = (λ_B ∘ c) ∘ φ` and the symmetry of `τ` (§10.1(f)), `φ` being an
+isomorphism and `λ_B` principal; `O_F` acts on it through `x` on `Y` and `x̄` on `X`, by
+`τ(xμ, ν) = τ(μ, x̄ν)` and the Rosati involution of `λ_B`. Its Hodge realization
+(AbelianSchemesAndArithmeticModuli §A7.4), with the form of that polarization
+(AbelianSchemesAndArithmeticModuli §§A7.6 and A7.8), recovers the polarized 1-motive by Deligne's
+equivalence (AbelianSchemesAndArithmeticModuli §§A7.5 and A7.6); an `O_F`-linear isomorphism of
+that realization with a lattice `W ∩ rg𝔞̂`, `r ∈ Q_Φ(𝔸_f)`, which carries its weight
 filtration to `0 ⊂ J ⊂ J^⊥ ⊂ W`, is the identity of `𝔫` on the quotients of weight `0`, carries
 `ϱ`, through an `O_F`-linear isometry of `H₁(A₀, ℤ)` with `W₀ ∩ rg𝔞̂₀`, to the identity of
 `Λ_0(Φ)` (`r` acts on `J^⊥/J` and on `W₀` through the same scalar), and carries the form of the
@@ -2086,16 +2087,17 @@ and that of `A₀` into a point `y` of `𝒟_Φ`, `y_F` being the part of the Ho
 `F` acts through `F ⊂ ℂ`. The form `Ψ` has `Ψ(s, Js) > 0` for `s ≠ 0`, `J` being the action of
 `√−1` at a point of `𝒟`, the convention of PELModuli; it is the negative of the form
 `Tr_{F/ℚ}(δ⁻¹·h_W(s, s′))` of BHKRY20, (2.1.1), p. 14. By the equivalences of categories of
-ShimuraCompactifications §§9.2, 9.3 and 9.5 (Deligne's, with principal polarizations, and the
-symmetric description), with the converse in the route of §10.1(f), the resulting map from the
+AbelianSchemesAndArithmeticModuli §§A7.5, A7.6 and A7.8 (Deligne's, with principal polarizations,
+and the symmetric description), with the converse in the route of §10.1(f), the resulting map from the
 points of `C_Φ(ℂ)` to `Q_Φ(ℚ)∖𝒟_Φ × Q_Φ(𝔸_f)/K_Φ` is a bijection on isomorphism classes under
 which the automorphisms of a point are the elements of `Q_Φ(ℚ)` fixing a representative `(y, r)`
 of its image modulo `K_Φ`. Let `C̃ → C_Φ` be an étale atlas, `C̃` smooth of dimension `n − 1` over
 `ℂ` by §10.1(d), and `V` a simply connected open subset of its analytification. Over `V` the local
-systems of ShimuraCompactifications §9.4 of the universal 1-motive and of `A₀`, with the form, the
-`O_F`-action and `ϱ`, are constant, and a trivialization gives a lift `V → 𝒟_Φ × {r}` of the
+systems of AbelianSchemesAndArithmeticModuli §A7.7 of the universal 1-motive and of `A₀`, with the
+form, the `O_F`-action and `ϱ`, are constant, and a trivialization gives a lift `V → 𝒟_Φ × {r}` of the
 bijection, holomorphic because the Hodge filtration is holomorphic and the form locally constant
-(ShimuraCompactifications §§9.4 and 9.5). For `V` small about a point `v₀` the lift is injective.
+(AbelianSchemesAndArithmeticModuli §§A7.7 and A7.8). For `V` small about a point `v₀` the lift is
+injective.
 Two points of `V` with the same image carry an isomorphism of their objects that is the identity
 on the trivialized lattices; such isomorphisms form an open and closed subset of the
 analytification of the étale relation `C̃ ×_{C_Φ} C̃` over `V × V`. The relation is a scheme, the
@@ -2106,23 +2108,26 @@ exist as these are projective locally on the base by their polarizations
 (SchemeAndStackFoundations §1.20) as it is affine over the abelian scheme `B_Φ` over `A_Φ`, finite
 over `O_F` by §10.1(d); analytification keeps properness (ComplexComparisonPartII C-1.1), so that
 subset is proper over `V × V`. The part of that subset off the
-identity section is closed and, the realizations being faithful (ShimuraCompactifications §9.2),
-misses the fibre over `(v₀, v₀)`; its image in `V × V` is closed, so it misses `V′ × V′` for a
+identity section is closed and, the realizations being faithful
+(AbelianSchemesAndArithmeticModuli §A7.5), misses the fibre over `(v₀, v₀)`; its image in `V × V`
+is closed, so it misses `V′ × V′` for a
 neighbourhood `V′` of `v₀`, on which the lift is injective. `V′` and `𝒟_Φ` being complex manifolds
 of dimension `n − 1`, the lift is a biholomorphism of `V′` onto an open subset (ComplexManifolds
 §1.6). These lifts cover `𝒟_Φ × Q_Φ(𝔸_f)/K_Φ` and carry the étale relation of the atlas onto
 that of the action of `Q_Φ(ℚ)`, which is the isomorphism; following `ω_Φ` through it gives its
 fibre (BHKRY20, proofs of Propositions 3.3.3 and 3.5.1);
-near the zero section, ShimuraCompactifications §9.6 applies on an étale atlas of `C*_Φ` over `ℂ`,
+near the zero section, ShimuraCompactifications §9.2 applies on an étale atlas of `C*_Φ` over `ℂ`,
 with the preimage of the zero section as divisor and the tautological data of §10.1, positive along
-it by §10.1(f). By its (b1) the 1-motive of a point near the zero section and off it is positive,
-so its point `y` of `𝒟_Φ` lies in `𝒟`, the form `h` of ShimuraCompactifications §9.6 being on
-`y_F`, through `y ≅ y_F`, a positive multiple of `−h_W`; by its (a), `G(ℂ)/u(𝔫)` with its
-polarization and `O_F`-action, and `A₀`, form the point `(y, rg)` of `M_□(ℂ)`. So near the zero
-section and off it `(y, r) ↦ (y, rg)` is the map defined by the family `𝒢^M` of its (b2), the
-analytic form of Mumford's construction of ShimuraCompactifications §6.5. Its (b4) applies, at
-each point of the zero section and for every `N ≥ 1`, to the étale charts of `M_□*` of this route,
-smooth over `ℂ` with smooth boundary by (a) and (c), with `𝒢` of (f) and the isomorphisms of
+it by §10.1(f). By its (1) the 1-motive of a point near the zero section and off it is positive,
+so its point `y` of `𝒟_Φ` lies in `𝒟`, the form `h` of AbelianSchemesAndArithmeticModuli §A7.9
+being on `y_F`, through `y ≅ y_F`, a positive multiple of `−h_W`; by
+AbelianSchemesAndArithmeticModuli §A7.9, `G(ℂ)/u(𝔫)` with its polarization and `O_F`-action, and
+`A₀`, form the point `(y, rg)` of `M_□(ℂ)`. So near the zero section and off it
+`(y, r) ↦ (y, rg)` is the map defined by the family `𝒢^M` of ShimuraCompactifications §9.2(2),
+the analytic form of Mumford's construction of ShimuraCompactifications §6.5.
+ShimuraCompactifications §9.2(4) applies, at each point of the zero section and for every
+`N ≥ 1`, to the étale charts of `M_□*` of this route, smooth over `ℂ` with smooth boundary by (a)
+and (c), with `𝒢` of (f) and the isomorphisms of
 completed local rings of (d), which are the morphisms to the completion of `C*_Φ` along `B_Φ`
 classified by the polarized degeneration data of the families of these charts
 (ShimuraCompactifications §6.6), so that under (d) the polarized degeneration data of `𝒢` are the
@@ -2149,8 +2154,8 @@ in `q` (How15, §3.3, p. 28).
 - The analytic boundary chart of (i).
 
 *Needs:* §§6.1, 6.6, 7.4, 7.8, 7.10, 7.11 and 10.1; ShimuraCompactifications §§6.1, 6.4, 6.5, 6.6,
-6.8, 9.1, 9.2, 9.3, 9.4, 9.5 and 9.6; PELModuli §M2.10; ShimuraVarieties §§0.5 and 5.10;
-AdelicAlgebraicGroups §3.4; AbelianSchemesAndArithmeticModuli §A0.3;
+6.8 and 9.2; PELModuli §M2.10; ShimuraVarieties §§0.5 and 5.10; AdelicAlgebraicGroups §3.4;
+AbelianSchemesAndArithmeticModuli §§A0.3, A7.3, A7.4, A7.5, A7.6, A7.7, A7.8 and A7.9;
 AlgebraicModuliForArithmeticGeometry Layer 6;
 NeronModelsAndSemistableAbelianVarieties §3.10; ComplexComparisonPartII C-1.1, C0.3, C0.4 and
 C0.7; ComplexManifolds §1.6; SchemeAndStackFoundations §§1.14, 1.19, 1.20, 1.21, 4.8 and 4.9 (étale
@@ -2186,10 +2191,11 @@ completion and Stein factorisation); Tau Ceti `TauCeti.Hodge.MixedHodgeStructure
 
 Within this roadmap: Layer 6 (§6.1, §6.6); Layer 7 (§7.4, §7.8, §7.10, §7.11).
 
-Suppliers: ShimuraCompactifications §§0.8, 0.21, 6.1, 6.4, 6.5, 6.6, 6.8, 9.1, 9.2, 9.3, 9.4, 9.5
-and 9.6; PELModuli §M2.10;
+Suppliers: ShimuraCompactifications §§0.8, 0.21, 6.1, 6.4, 6.5, 6.6, 6.8 and 9.2; PELModuli
+§M2.10;
 ShimuraVarieties §§0.5 and 5.10; AdelicAlgebraicGroups §3.4; AbelianSchemesAndArithmeticModuli
-§§A0.3, A1.3, A1.3a, A2.2, A2.3, A2.5, A3.9 and A4.7a; GeometryOfNumbersAndQuadraticArithmetic §2.7;
+§§A0.3, A1.3, A1.3a, A2.2, A2.3, A2.5, A3.9, A4.7a, A7.3, A7.4, A7.5, A7.6, A7.7, A7.8 and A7.9;
+GeometryOfNumbersAndQuadraticArithmetic §2.7;
 AlgebraicModuliForArithmeticGeometry Layer 6; NeronModelsAndSemistableAbelianVarieties §3.10;
 ComplexComparisonPartII C-1.1, C0.3, C0.4 and C0.7; ComplexManifolds §1.6;
 SchemeAndStackFoundations §§1.14, 1.19, 1.20, 1.21, 4.8 and 4.9.
@@ -2321,12 +2327,12 @@ It leaves to other roadmaps, by section:
   spaces, ComplexComparisonPartII C-1.1, C0.3, C0.4 and C0.7.
   1-motives, their symmetric description with its polarizations, the Hodge realization of a
   complex 1-motive, Deligne's equivalence with mixed Hodge structures, Cartier duality, the
-  Hodge filtration of a 1-motive over a complex scheme, and the abelian variety of a positive
-  polarized 1-motive, which near the boundary is the fibre of Mumford's construction and, up to a
-  biholomorphism of the base, of any semi-abelian family with the same degeneration data, are
-  ShimuraCompactifications §§9.1–9.6, and
-  that an injective holomorphic map between complex manifolds of the same dimension is a
-  biholomorphism onto an open subset is ComplexManifolds §1.6.
+  Hodge filtration of a 1-motive over a complex scheme and the abelian variety of a positive
+  polarized 1-motive are AbelianSchemesAndArithmeticModuli §§A7.3–A7.9; that near the boundary
+  this abelian variety is the fibre of Mumford's construction and, up to a biholomorphism of the
+  base, of any semi-abelian family with the same degeneration data is ShimuraCompactifications
+  §9.2; and that an injective holomorphic map between complex manifolds of the same
+  dimension is a biholomorphism onto an open subset is ComplexManifolds §1.6.
 
 The special-fibre geometry built on the models of Layers 7 and 8 — the basic isogeny correspondence
 of LTXZZ22 Theorem 4.3.5, the balloon, ground and link strata, link cohomology, the semistable
@@ -2407,7 +2413,7 @@ The declarations consumed, with what is assumed of them:
   Hodge filtration inducing a pure Hodge structure of weight k on the k-th graded piece. It is the
   carrier of the Hodge realization in the route of §10.2(i), with weight filtration
   `0 ⊂ J ⊂ J^⊥ ⊂ W`; the Hodge realization of a complex 1-motive on it is
-  ShimuraCompactifications §9.1.
+  AbelianSchemesAndArithmeticModuli §A7.4.
 
 ### From TauCetiRoadmap.PELModuli
 
@@ -2442,8 +2448,10 @@ effectivity of polarized formal lifts, Serre–Tate with structures); §§A6.10,
 A2.2, A2.3, A2.5, A3.9 and A4.7a (functions and invariant differentials on an abelian scheme, the
 Serre tensor, the dual abelian scheme, Poincaré bundle and biextensions, polarizations, the Rosati
 involution, the Lie algebra of a Serre tensor), used in §10.1; §A0.3 (the scheme of homomorphisms
-from a projective to a quasi-projective abelian scheme over a locally noetherian base), used in
-the route of §10.2(i).
+from a projective to a quasi-projective abelian scheme over a locally noetherian base), and
+§§A7.3–A7.9 (1-motives, the Hodge realization of a complex 1-motive, Deligne's equivalence,
+Cartier duality and polarizations, realizations over a complex base, symmetric data and the
+analytic quotient of a positive polarized complex 1-motive), used in the route of §10.2(i).
 
 ### From TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory
 
@@ -2567,15 +2575,12 @@ sense of PELModuli §M0.10. Together, §§7.3 and 7.5 make the PEL moduli proper
 nonzero cusp label. §§0.8 and 0.21 (relative torus embeddings, the character decomposition of a
 split-torus torsor) and §§6.1, 6.4–6.6 and 6.8 (semi-abelian schemes, polarized degeneration data,
 Mumford's construction, the degeneration equivalence, the extension of homomorphisms) are used in
-Layer 10, at every prime of the base. §§9.1–9.6 (1-motives and their symmetric description with
-its polarizations, the Hodge realization of complex 1-motives, Deligne's equivalence with the
-recovery of `G(ℂ)` and `u`, Cartier duality and polarizations, the Hodge filtration of a 1-motive
-over a complex scheme, and the analytic quotient `G(ℂ)/u(Y)` of a positive polarized 1-motive with
-its comparison near the boundary with Mumford's construction and, through a biholomorphism of the
-base, with a semi-abelian family on another base that has the same degeneration data) are used in
-the route of §10.2(i). §8.7, and §7.6 on a base all of whose primes are good for the product
-datum, consume them through finite comparison morphisms from CM-pair moduli to the PEL moduli of
-the product A₀×A; §7.6 on a base with a bad prime, §7.7 and §8.4 consume
+Layer 10, at every prime of the base. §9.2 (the comparison near the boundary of the analytic
+quotient `G(ℂ)/u(Y)` of a positive polarized 1-motive with Mumford's construction and, through a
+biholomorphism of the base, with a semi-abelian family on another base that has the same
+degeneration data) is used in the route of §10.2(i). §8.7, and §7.6 on a base all of whose primes
+are good for the product datum, consume them through finite comparison morphisms from CM-pair
+moduli to the PEL moduli of the product A₀×A; §7.6 on a base with a bad prime, §7.7 and §8.4 consume
 gap:bad-prime-projectivity through the same kind of finite comparison morphism, into the multichain
 moduli that contract names.
 
