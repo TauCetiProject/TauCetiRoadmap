@@ -1,28 +1,38 @@
 import Mathlib
+import TauCeti.Topology.MetricSpace.Closeds
+import TauCeti.Topology.MetricSpace.HausdorffDistance
+import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.Basic
+import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.Similarity.Basic
 
 /-!
 # Graph-directed systems and Schief's theorem: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems against the pinned Mathlib, each with `sorry`, together with the few definitions they
-need. The headlines are Schief's theorem (`IFS.tfae_openSetCondition`: for similarities of a
-finite-dimensional real normed space, the open set condition, the strong open set condition
-and positive Hausdorff measure in the similarity dimension are equivalent) with its corollary on
-self-similar sets of positive volume (`IFS.closure_interior_eq_of_hausdorffMeasure_pos`), and the
-theorem of Mauldin and Williams on graph-directed systems: the exponent at which the spectral
-radius of the weighted incidence matrix equals one (`GraphIFS.strictAnti_perronRoot`), and the
-Hausdorff dimension and measure of the invariant sets of a strongly connected system
-(`GraphIFS.hausdorffMeasure_lt_top`, `GraphIFS.hausdorffMeasure_pos_of_openSetCondition`),
-with the existence and uniqueness of the invariant family of sets
-(`GraphIFS.existsUnique_isAttractor`).
+theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
+definitions they need. The headlines are Schief's theorem (`IFS.tfae_openSetCondition`: for
+similarities of a finite-dimensional real normed space, the open set condition, the strong open
+set condition and positive Hausdorff measure in the similarity dimension are equivalent) with its
+corollary on self-similar sets of positive volume
+(`IFS.closure_interior_eq_of_hausdorffMeasure_pos`), and the theorem of Mauldin and Williams on
+graph-directed systems: the exponent at which the spectral radius of the weighted incidence matrix
+equals one (`GraphIFS.strictAnti_perronRoot`), and the Hausdorff dimension and measure of the
+invariant sets of a strongly connected system (`GraphIFS.hausdorffMeasure_lt_top`,
+`GraphIFS.hausdorffMeasure_pos_of_openSetCondition`).
 Two supporting results on a single system are stated with them: the Hausdorff measure of a
 subset of an attractor is bounded by every cover (`IFS.hausdorffMeasure_le_tsum`), and images of
 the attractor under incomparable words overlap in null sets
 (`IFS.hausdorffMeasure_inter_wordMap_eq_zero`).
 
-The structure `IFS`, its coercion, `IFS.IsAttractor`, `IFS.IsSimilarity` and
-`IFS.OpenSetCondition` are copied verbatim from FractalGeometry 1.1, 4.1 and 4.4, because a
-roadmap's file cannot import another roadmap's module.
+The existence and uniqueness of the invariant family of sets of a graph-directed system
+(`GraphIFS.existsUnique_isAttractor`) is a consequence of Mathlib's contraction mapping theorem
+and Tau Ceti's Hausdorff-distance bound for Lipschitz images; it is proved here and is not a
+target.
+
+Iterated function systems, their attractors, similarity systems and the maps of words are Tau
+Ceti's `TauCeti.IFS`, `TauCeti.IFS.IsAttractor`, `TauCeti.IFS.IsSimilarity` and
+`TauCeti.IFS.wordMap`. The open set condition `IFS.OpenSetCondition` has the body of
+FractalGeometry 4.4, copied verbatim and stated on Tau Ceti's `TauCeti.IFS`, because a roadmap's
+file cannot import another roadmap's module.
 -/
 
 open MeasureTheory Metric Set Filter TopologicalSpace
@@ -30,58 +40,20 @@ open scoped ENNReal NNReal Topology
 
 namespace TauCetiRoadmap.GraphDirectedSystemsAndSchiefsTheorem
 
+open TauCeti
+
 /-! ## Layer 1: Hausdorff measure on a self-similar set -/
 
-/-- 1.1 (copied verbatim from FractalGeometry 1.1): an iterated function system on a metric
-space `X` indexed by `ι`: a family of maps `toFun i : X → X` together with a Lipschitz bound
-`ratio i ∈ (0, 1)` for each of them. -/
-structure IFS (ι : Type*) (X : Type*) [MetricSpace X] where
-  /-- The maps of the system. -/
-  toFun : ι → X → X
-  /-- The prescribed contraction ratios. -/
-  ratio : ι → ℝ≥0
-  /-- Every ratio is positive. -/
-  ratio_pos : ∀ i, 0 < ratio i
-  /-- Every ratio is less than one. -/
-  ratio_lt_one : ∀ i, ratio i < 1
-  /-- Each map is Lipschitz with its prescribed ratio. -/
-  lipschitz : ∀ i, LipschitzWith (ratio i) (toFun i)
-
 namespace IFS
 
 variable {ι : Type*} {X : Type*} [MetricSpace X]
 
-/-- 1.1 (copied verbatim from FractalGeometry 1.1): an iterated function system is used as the
-family of its maps. -/
-instance : CoeFun (IFS ι X) fun _ => ι → X → X := ⟨IFS.toFun⟩
-
-/-- 1.1 (copied verbatim from FractalGeometry 1.1): an attractor of `F` is a nonempty compact
-set `K` with `⋃ i, F i '' K = K`. -/
-def IsAttractor (F : IFS ι X) (K : Set X) : Prop :=
-  IsCompact K ∧ K.Nonempty ∧ ⋃ i, F i '' K = K
-
-end IFS
-
-namespace IFS
-
-variable {ι : Type*} {X : Type*} [MetricSpace X]
-
-/-- 1.1 (copied verbatim from FractalGeometry 4.1): the maps are similarities with exactly the
-prescribed ratios. -/
-def IsSimilarity (F : IFS ι X) : Prop :=
-  ∀ i x y, dist (F i x) (F i y) = F.ratio i * dist x y
-
-/-- 1.1 (copied verbatim from FractalGeometry 4.4): the open set condition: a nonempty open set
-mapped into itself by every map of the system, with pairwise disjoint images
-(Hutchinson 1981, 5.2(1)). -/
+/-- 1.1 (body copied verbatim from FractalGeometry 4.4, stated on Tau Ceti's `TauCeti.IFS`): the
+open set condition: a nonempty open set mapped into itself by every map of the system, with
+pairwise disjoint images (Hutchinson 1981, 5.2(1)). -/
 def OpenSetCondition (F : IFS ι X) : Prop :=
   ∃ U : Set X, IsOpen U ∧ U.Nonempty ∧ (∀ i, F i '' U ⊆ U) ∧
     Pairwise fun i j => Disjoint (F i '' U) (F j '' U)
-
-/-- 1.1: the composite map of a word: `[i₁, …, iₙ]` gives `F i₁ ∘ ⋯ ∘ F iₙ`, the first letter
-applied last; the empty word gives the identity. -/
-def wordMap (F : IFS ι X) (w : List ι) : X → X :=
-  w.foldr (fun i g => F i ∘ g) id
 
 /-- 1.2: for every iterated function system of a metric space and every attractor `K`, at the
 exponent `s` with `∑ i, ratio i ^ s = 1`, the `s`-dimensional Hausdorff measure of every subset
@@ -122,7 +94,7 @@ theorem IFS.tfae_openSetCondition {ι : Type*} [Fintype ι] {E : Type*} [NormedA
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (F : IFS ι E)
     (hF : F.IsSimilarity) {K : Set E} (hK : F.IsAttractor K) {s : ℝ}
     (hs : ∑ i, (F.ratio i : ℝ) ^ s = 1) :
-    List.TFAE [F.OpenSetCondition, F.StrongOpenSetCondition K, 0 < μH[s] K] := by
+    List.TFAE [IFS.OpenSetCondition F, IFS.StrongOpenSetCondition F K, 0 < μH[s] K] := by
   sorry
 
 /-- 2.2: a self-similar set of positive volume has nonempty interior. For finitely many
@@ -176,10 +148,48 @@ def IsSimilarity (G : GraphIFS V ι X) : Prop :=
 
 /-- 3.2: on a nonempty complete metric space, a graph-directed system with finitely many edges in
 which every vertex is the source of an edge has exactly one attractor (Mauldin and Williams 1988,
-Theorem 1, for Lipschitz maps with ratios in `(0, 1)`). -/
+Theorem 1, there for similarities of `ℝᵐ` and cycle products below `1`; here for Lipschitz maps
+with ratios in `(0, 1)`). A consequence of Mathlib's contraction mapping theorem and Tau Ceti's
+`LipschitzWith.hausdorffEDist_image_le`, proved here; not a target. -/
 theorem existsUnique_isAttractor [CompleteSpace X] [Nonempty X] [Finite ι] (G : GraphIFS V ι X)
     (hsrc : ∀ v, ∃ e, G.src e = v) : ∃! K : V → Set X, G.IsAttractor K := by
-  sorry
+  have : Finite V := Finite.of_surjective G.src hsrc
+  have : Fintype V := Fintype.ofFinite V
+  have : Inhabited X := Classical.inhabited_of_nonempty ‹_›
+  -- The largest ratio `r < 1` (zero for an empty edge type).
+  set r : ℝ≥0 := ⨆ e, G.ratio e
+  have hr : ∀ e, G.ratio e ≤ r := fun e => le_ciSup (Set.finite_range _).bddAbove e
+  have hr1 : r < 1 := by
+    cases isEmpty_or_nonempty ι
+    · simp [r]
+    · obtain ⟨e, he⟩ := exists_eq_ciSup_of_finite (f := G.ratio)
+      exact lt_of_eq_of_lt he.symm (G.ratio_lt_one e)
+  -- The operator on families of nonempty compact sets, a contraction with constant `r`.
+  let S : (V → NonemptyCompacts X) → V → NonemptyCompacts X := fun M v =>
+    ⟨⟨⋃ (e : ι) (_ : G.src e = v), G e '' M (G.tgt e), isCompact_iUnion fun e =>
+      isCompact_iUnion fun _ => (M _).isCompact.image (G.lipschitz e).continuous⟩, by
+      obtain ⟨e, he⟩ := hsrc v
+      exact nonempty_iUnion.2 ⟨e, nonempty_iUnion.2 ⟨he, (M _).nonempty.image _⟩⟩⟩
+  have hS : ContractingWith r S := ⟨hr1, fun M N => by
+    refine edist_pi_le_iff.2 fun v => ?_
+    simp only [NonemptyCompacts.edist_eq, S]
+    refine hausdorffEDist_iUnion_le.trans (iSup_le fun e => hausdorffEDist_iUnion_le.trans
+      (iSup_le fun _ =>
+        ((G.lipschitz e).hausdorffEDist_image_le (G.ratio_pos e).ne' _ _).trans ?_))
+    rw [← NonemptyCompacts.edist_eq]
+    exact mul_le_mul' (ENNReal.coe_le_coe.2 (hr e)) (edist_le_pi_edist M N _)⟩
+  -- Its fixed points are exactly the attractors.
+  have hfix : ∀ M, Function.IsFixedPt S M ↔ G.IsAttractor fun v => M v := fun M => by
+    refine ⟨fun h v => ⟨(M v).isCompact, (M v).nonempty, ?_⟩, fun h => funext fun v =>
+      NonemptyCompacts.ext ((h v).2.2)⟩
+    exact congrArg (fun N : V → NonemptyCompacts X => (N v : Set X)) h
+  refine ⟨fun v => ContractingWith.fixedPoint S hS v,
+    (hfix _).1 (ContractingWith.fixedPoint_isFixedPt hS), fun K hK => ?_⟩
+  let M : V → NonemptyCompacts X := fun v => ⟨⟨K v, (hK v).1⟩, (hK v).2.1⟩
+  have := ContractingWith.fixedPoint_unique' hS ((hfix M).2 hK)
+    (ContractingWith.fixedPoint_isFixedPt hS)
+  funext v
+  exact congrArg (fun N : V → NonemptyCompacts X => (N v : Set X)) this
 
 /-! ## Layer 4: The weighted incidence matrix -/
 

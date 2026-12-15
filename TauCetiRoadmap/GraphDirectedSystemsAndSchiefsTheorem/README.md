@@ -19,7 +19,8 @@ map, and `A_β` is the matrix whose `(u, w)` entry is the sum of `r_e^β` over t
 
 - *Invariant sets.* On a nonempty complete metric space, if every vertex is the source of an edge,
   there is exactly one family of nonempty compact sets `K_v`, one per vertex, such that each `K_v`
-  is the union of the images of the sets of the targets of the edges leaving `v`.
+  is the union of the images of the sets of the targets of the edges leaving `v`. This follows
+  from the contraction mapping theorem; it is proved in full here and is not a target.
 - *Dimension.* If the graph has a vertex and every vertex is the source of an edge, the spectral
   radius of `A_β` is a continuous strictly decreasing function of `β`, at least `1` at `β = 0`, and
   equals `1` at exactly one exponent `s`. If the graph is moreover strongly connected, every `K_v`
@@ -31,9 +32,10 @@ An ordinary iterated function system is the graph with one vertex: then `A_β` i
 `Σ rᵢ^β`, and the dimension theorem reduces to the measure part and the Hausdorff-dimension part of
 FractalGeometry's theorem of Moran and Hutchinson.
 
-The roadmap builds on FractalGeometry, whose iterated function systems, attractors, similarity
-systems and open set condition it uses unchanged, and whose upper bound for the Hausdorff measure of
-an attractor and Moran–Hutchinson theorem enter the routes; on Tau Ceti's Perron–Frobenius theory of
+The roadmap builds on Tau Ceti's iterated function systems, whose systems, attractors, similarity
+systems and maps of words it uses unchanged, and whose upper bound for the Hausdorff measure of an
+attractor enters the routes; on FractalGeometry, whose open set condition it uses unchanged and
+whose Moran–Hutchinson theorem enters the routes; on Tau Ceti's Perron–Frobenius theory of
 nonnegative matrices, whose Collatz–Wielandt bounds replace the large-deviation argument of the
 source for the exponent `s` and whose theorem for irreducible matrices enters Layer 5; on Tau Ceti's
 invariance of domain, which makes every similarity of the space surjective; and on Mathlib's
@@ -41,21 +43,36 @@ Hausdorff measure and the Hausdorff metric on nonempty compact sets.
 
 Layer 1 below bounds the Hausdorff measure on a self-similar set by every cover and shows that
 cylinders overlap in null sets; Layer 2 proves Schief's theorem and its corollary; Layers 3, 4 and 5
-treat graph-directed systems: invariant sets, the Perron root, and dimension.
+treat graph-directed systems: invariant sets (definitions, and their existence, which is not a
+target), the Perron root, and dimension.
 
 ## Conventions
 
-- `IFS ι X`, its coercion to a family of maps, `IFS.IsAttractor`, `IFS.IsSimilarity` and
-  `IFS.OpenSetCondition` are those of FractalGeometry 1.1, 4.1 and 4.4: a system has maps `F i` and
-  prescribed ratios `rᵢ = F.ratio i ∈ (0, 1)` that bound their Lipschitz constants. The ratio is
-  data, and `IFS.IsSimilarity` says the maps are similarities with exactly these ratios.
-- A word `w = i₁ ⋯ iₖ` has the map `f_w = F i₁ ∘ ⋯ ∘ F iₖ` (the first letter applied last; the empty
-  word gives the identity), the ratio `r_w = rᵢ₁ ⋯ rᵢₖ`, and, for an attractor `K`, the cylinder
+- Iterated function systems, their attractors and similarity systems are Tau Ceti's
+  `TauCeti.IFS`, `TauCeti.IFS.IsAttractor` and `TauCeti.IFS.IsSimilarity`
+  (`TauCeti/Topology/MetricSpace/IteratedFunctionSystem/Basic.lean` and `Similarity/Basic.lean`
+  there): a system has maps `F i` and prescribed ratios `rᵢ = F.ratio i ∈ (0, 1)` that bound their
+  Lipschitz constants. The ratio is data, and `TauCeti.IFS.IsSimilarity` says the maps are
+  similarities with exactly these ratios. `IFS.OpenSetCondition` is the open set condition of
+  FractalGeometry 4.4, stated on `TauCeti.IFS`.
+- Tau Ceti's lemmas on an attractor `hK : F.IsAttractor K` and on a similarity system
+  `hF : F.IsSimilarity` are cited as Lean's dot notation uses them, `hK.foo` and `hF.foo`: these
+  are the declarations `foo` in the namespace of the attractor structure `TauCeti.IFS.IsAttractor`
+  and of the similarity structure `TauCeti.IFS.IsSimilarity`, found in the files of the folder
+  `TauCeti/Topology/MetricSpace/IteratedFunctionSystem/` that "From Tau Ceti" lists with them (the
+  structures themselves are in `Basic.lean` and `Similarity/Basic.lean` there).
+- A word `w = i₁ ⋯ iₖ` has the map `f_w = F i₁ ∘ ⋯ ∘ F iₖ` (Tau Ceti `TauCeti.IFS.wordMap`; the
+  first letter applied last; the empty word gives the identity), the ratio `r_w = rᵢ₁ ⋯ rᵢₖ` (Tau
+  Ceti `TauCeti.IFS.wordRatio`), and, for an attractor `K`, the cylinder
   `K_w = f_w(K)`. Two words are *incomparable* when neither is a prefix of the other. `w⁻` is `w`
   with its last letter removed. For `0 < b < 1` the *cut-set* `π_b` is the set of nonempty words `w`
-  with `r_w ≤ b < r_(w⁻)`. `r_min` and `r_max` are the least and largest ratio.
+  with `r_w ≤ b < r_(w⁻)`, Tau Ceti's `TauCeti.IFS.stoppingWords F b`. `r_min` and `r_max` are the
+  least and largest ratio.
 - The *similarity dimension* is a real `s` with `Σ rᵢ^s = 1`; for a nonempty finite index type it
-  exists, is unique and is nonnegative (FractalGeometry 4.1). Statements take any such `s`.
+  exists, is unique and is nonnegative (Tau Ceti `NNReal.existsUnique_sum_rpow_eq_one`,
+  `NNReal.nonneg_of_sum_rpow_eq_one`). Statements take any such `s`, with the sum computed in `ℝ`;
+  Tau Ceti's lemmas take it in `ℝ≥0`, which is the same condition, the coercion being injective
+  and compatible with sums and powers.
 - `μH[s]` and `dimH` are Mathlib's Hausdorff measure (no normalising constant, `μH[0]` the counting
   measure) and dimension; `diam` is the diameter, with values in `[0, ∞]` where it enters a sum;
   `d_H` is the Hausdorff distance; the open `ε`-neighbourhood of a set `A` is the set of points at
@@ -76,32 +93,36 @@ treat graph-directed systems: invariant sets, the Perron root, and dimension.
 
 ## Layer 1: Hausdorff measure on a self-similar set
 
-### 1.1 Words
+### 1.1 Words and the open set condition
 
-Copy verbatim from FractalGeometry 1.1 the structure `IFS`, its coercion and `IFS.IsAttractor`, from
-FractalGeometry 4.1 `IFS.IsSimilarity` and from FractalGeometry 4.4 `IFS.OpenSetCondition`. Define
-`IFS.wordMap F w`, the map `f_w` of a word given as a list. The routes below use the following
-facts; `ι` is finite and `K` is an attractor. FractalGeometry 1.1 states that `f_w` is Lipschitz
-with constant `r_w`, that `r_w ≤ r_max^k` for a word of length `k`, and that `K` is the union of the
-cylinders `K_w` over the words of each fixed length. FractalGeometry 4.1 states that, when
-`Σ rᵢ^s = 1`, `Σ r_w^s = 1` over the words of each length and over every finite set of words such
-that each sequence has exactly one of them as a prefix. The following are proved here.
+Copy from FractalGeometry 4.4 the body of `IFS.OpenSetCondition` verbatim, stated on Tau Ceti's
+`TauCeti.IFS`. The routes below use the following facts of Tau Ceti on words and cut-sets; `ι` is
+finite and `K` is an attractor.
 
-- `f_w` is a similarity of ratio `r_w` when `F` is a similarity system, and `K_w ⊆ K` for every
-  word, by induction on the length from `F i '' K ⊆ K`.
-- For `0 < b < 1`: let `N` satisfy `r_max^N ≤ b`. Every word of length `N` has exactly one prefix in
-  `π_b`, its shortest prefix of ratio at most `b` (nonempty, as `r_∅ = 1 > b`); every element of
-  `π_b` has length at most `N`, since `r_(w⁻) > b ≥ r_max^N`. Hence two distinct elements of `π_b`
-  are incomparable, every sequence has exactly one prefix in `π_b`, `K = ⋃ K_w` over `w ∈ π_b`, and,
-  when `Σ rᵢ^s = 1`, `Σ r_w^s` over `π_b` is `1` (FractalGeometry 4.1). Every `w ∈ π_b` has
-  `r_w ≥ r_(w⁻) · r_min > b · r_min`.
+- `f_w` is Lipschitz with constant `r_w` (`TauCeti.IFS.lipschitzWith_wordMap`), `r_w ≤ r_max^k` for
+  a word of length `k` (`TauCeti.IFS.wordRatio_le_maxRatio_pow`), `K_w ⊆ K`
+  (`hK.wordMap_image_subset`), and `K` is the union of the cylinders `K_w`
+  over the words of each fixed length (`hK.iUnion_wordMap_image_eq`).
+- When `F` is a similarity system, `f_w` multiplies distances by `r_w`
+  (`hF.dist_wordMap`) and `μH[d]` by `r_w^d` for `d ≥ 0`
+  (`hF.hausdorffMeasure_wordMap_image`).
+- When `Σ rᵢ^s = 1`, `Σ r_w^s = 1` over the words of each length
+  (`TauCeti.IFS.sum_wordRatio_ofFn_rpow`) and over every finite set of words such that each sequence
+  has exactly one of them as a prefix (`TauCeti.IFS.sum_wordRatio_rpow_eq_one`).
+- For `0 < b < 1`, `π_b` is finite (`TauCeti.IFS.finite_stoppingWords`), no element of it is a
+  proper prefix of another (`TauCeti.IFS.eq_of_prefix_of_mem_stoppingWords`), every sequence has
+  exactly one prefix in it (`TauCeti.IFS.existsUnique_ofFn_mem_stoppingWords`),
+  `K = ⋃ K_w` over `w ∈ π_b` (`hK.iUnion_stoppingWords_image_eq`), when
+  `Σ rᵢ^s = 1` the sum `Σ r_w^s` over `π_b` is `1` (`TauCeti.IFS.sum_wordRatio_rpow_stoppingWords`),
+  and every `w ∈ π_b` has `r_w > b · r_min` (`TauCeti.IFS.mul_iInf_ratio_lt_wordRatio`).
 
 **Checks.**
 
-- `IFS.wordMap F [i, j]` is `F i ∘ F j`, not `F j ∘ F i`: for `x ↦ x/3` and `x ↦ (x + 2)/3` the word
-  `[0, 1]` maps `0` to `2/9`, and `[1, 0]` maps it to `2/3`.
+- `TauCeti.IFS.wordMap F [i, j]` is `F i ∘ F j`, not `F j ∘ F i`: for `x ↦ x/3` and `x ↦ (x + 2)/3`
+  the word `[0, 1]` maps `0` to `2/9`, and `[1, 0]` maps it to `2/3`.
 
-*Needs:* FractalGeometry 1.1, 4.1; Mathlib `LipschitzWith.comp`.
+*Needs:* FractalGeometry 4.4; Tau Ceti `TauCeti.IFS`, `TauCeti.IFS.wordMap`,
+`TauCeti.IFS.stoppingWords`.
 
 ### 1.2 The Hausdorff measure is bounded by every cover
 
@@ -111,10 +132,11 @@ bound on the diameters, `μH[s] A ≤ Σ (diam tₙ)^s`, the sum over the nonemp
 Proposition 2.1.3(i) and (ii), p. 50, for similarities and `μH[s]`-measurable `A`). The maps need
 only the Lipschitz bounds, and `A` is arbitrary; the route is proved here.
 
-*Route.* By FractalGeometry 4.1, `s ≥ 0`. If `s = 0` then `ι` has one element, since `Σ rᵢ^0` is the
+*Route.* By Tau Ceti `NNReal.nonneg_of_sum_rpow_eq_one`, `s ≥ 0`. If `s = 0` then `ι` has one
+element, since `Σ rᵢ^0` is the
 number of indices; then `K = F i '' K` gives `diam K ≤ rᵢ · diam K`, so `K` is a point, and
 `μH[0] A ≤ 1` (the cover of `A` by itself) is at most the sum when `A` is nonempty. Let `s > 0`. By
-FractalGeometry 4.2, `μH[s] K ≤ (diam K)^s < ∞`.
+Tau Ceti `hK.hausdorffMeasure_le`, `μH[s] K ≤ (diam K)^s < ∞`.
 
 (a) The case `A = K`, any cover `(Wₘ)` of `K` with finite sum `S`. Each nonempty `Wₘ` has
 `diam Wₘ ≤ S^(1/s)`. For each `k`, the sets `f_w(Wₘ)`, `|w| = k`, cover `K = ⋃ f_w(K)`, have
@@ -139,7 +161,8 @@ By `MeasureTheory.Measure.hausdorffMeasure_apply` there is a cover `(uₘ)` of `
 - The exponent is needed: for `x ↦ x/2`, `x ↦ (x + 1)/2` and the exponent `1/2`, the cover of
   `[0, 1]` by itself has sum `1`, while `μH[1/2][0, 1] = ∞`.
 
-*Needs:* 1.1; FractalGeometry 4.1 (nonnegativity of `s`), 4.2 (the bound `μH[s] K ≤ (diam K)^s`);
+*Needs:* 1.1; Tau Ceti `NNReal.nonneg_of_sum_rpow_eq_one`,
+`hK.hausdorffMeasure_le`;
 Mathlib `MeasureTheory.Measure.hausdorffMeasure_le_liminf_tsum`,
 `MeasureTheory.Measure.hausdorffMeasure_apply`, `LipschitzWith.ediam_image_le`.
 
@@ -153,11 +176,12 @@ need only the Lipschitz bounds; the route is proved here.
 *Route.* Let `N = max(|σ|, |τ|)` and `Π` the set of words consisting of `σ`, `τ` and the words of
 length `N` having neither as a prefix. Every word of length `N` either is in `Π` or extends `σ` or
 `τ` (not both, by incomparability), so every sequence has exactly one prefix in `Π`, `K = ⋃ K_w`
-over `w ∈ Π` (1.1), and `Σ r_w^s` over `Π` is `1` (FractalGeometry 4.1). With
+over `w ∈ Π` (1.1), and `Σ r_w^s` over `Π` is `1` (Tau Ceti
+`TauCeti.IFS.sum_wordRatio_rpow_eq_one`). With
 `μH[s](f_w(K)) ≤ r_w^s μH[s] K` (Mathlib `LipschitzWith.hausdorffMeasure_image_le`, `s ≥ 0`) and
 `μH[s](K_σ ∪ K_τ) = μH[s] K_σ + μH[s] K_τ − μH[s](K_σ ∩ K_τ)` for these compact sets of finite
 measure, `μH[s] K ≤ Σ_(w ∈ Π) r_w^s μH[s] K − μH[s](K_σ ∩ K_τ) = μH[s] K − μH[s](K_σ ∩ K_τ)`. Since
-`μH[s] K < ∞` (FractalGeometry 4.2), the overlap is null.
+`μH[s] K < ∞` (Tau Ceti `hK.hausdorffMeasure_lt_top`), the overlap is null.
 
 **Checks.**
 
@@ -167,8 +191,9 @@ measure, `μH[s] K ≤ Σ_(w ∈ Π) r_w^s μH[s] K − μH[s](K_σ ∩ K_τ) = 
 - Incomparability is needed: for `x ↦ x/2`, `x ↦ (x + 1)/2`, the empty word and the word of the
   second letter give `[0, 1] ∩ [1/2, 1]`, of length `1/2`.
 
-*Needs:* 1.1; FractalGeometry 4.1, 4.2; Mathlib `LipschitzWith.hausdorffMeasure_image_le`,
-`MeasureTheory.measure_union_add_inter`.
+*Needs:* 1.1; Tau Ceti `TauCeti.IFS.sum_wordRatio_rpow_eq_one`,
+`hK.hausdorffMeasure_lt_top`; Mathlib
+`LipschitzWith.hausdorffMeasure_image_le`, `MeasureTheory.measure_union_add_inter`.
 
 ### Examples
 
@@ -177,7 +202,8 @@ of the Cantor set has `Σ (diam tₙ)^s ≥ μH[s] C`; the cover by `[0, 1]` alo
 
 ### Dependencies
 
-Layer 1 uses FractalGeometry 1.1, 4.1 and 4.2 and Mathlib's Hausdorff measure.
+§1.1 uses FractalGeometry 4.4; §§1.1–1.3 use Tau Ceti's iterated function systems and Mathlib's
+Hausdorff measure.
 
 ## Layer 2: Schief's theorem
 
@@ -193,18 +219,22 @@ condition; that the open set built in its proof meets `K`, the strong condition,
 (5) below).
 
 *Route.* The strong condition gives the open set condition, its set being nonempty; the open set
-condition gives `0 < μH[s] K` by FractalGeometry 4.4. The converse is Schief's theorem, by the five
-steps of Bishop and Peres, written for a normed space. A similarity of ratio `r > 0` of `E` is
-surjective (below), hence a homeomorphism whose inverse is a similarity of ratio `1/r`; it maps open
-sets to open sets, the complement of `f(U)` onto the image of the complement of `U`, and the open
-`ε`-neighbourhood of `A` onto the open `rε`-neighbourhood of `f(A)`.
+condition gives `0 < μH[s] K` by FractalGeometry 4.4 (stated there on its own copy of the
+structure, whose fields, attractors and similarity condition are those of `TauCeti.IFS`; its open
+set condition is the one of 1.1). The
+converse is Schief's theorem, by the five steps of Bishop and Peres, written for a normed space. A
+similarity of ratio `r > 0` of `E` is surjective (below), hence a homeomorphism whose inverse is a
+similarity of ratio `1/r`; it maps open sets to open sets, the complement of `f(U)` onto the image
+of the complement of `U`, and the open `ε`-neighbourhood of `A` onto the open `rε`-neighbourhood of
+`f(A)`.
 
 (0) Reductions. If `s = 0`, `ι` has one element and `K` is a fixed point `p` (as in 1.2); the ball
 of radius `1` about `p` is mapped into itself, so all three conditions hold. Let `s > 0`. Then
 `μH[s] K > 0` forces `K` to have more than one point, and `E ≠ 0`. A homothety `h` of ratio
 `1/diam K` conjugates `F` to similarities `h ∘ F i ∘ h⁻¹` with the same ratios, attractor
 `h(K)` of diameter `1`, positive measure, and open set conditions carried back by `h⁻¹`; so assume
-`diam K = 1`. Write `θ = r_min`. By FractalGeometry 4.2, `0 < μH[s] K < ∞`.
+`diam K = 1`. Write `θ = r_min`. By Tau Ceti `hK.hausdorffMeasure_lt_top`,
+`0 < μH[s] K < ∞`.
 
 (1) As `μH[s] K > 0`, `hausdorffMeasure_apply`, open neighbourhoods and the compactness of `K` give
 finitely many open sets `U₁, …, Uₘ` covering `K` with `Σ (diam Uⱼ)^s ≤ (1 + θ^s) μH[s] K`; their
@@ -212,7 +242,8 @@ union `U` is bounded and `δ = dist(K, E \ U) > 0`. Claim: if `σ`, `τ` are inc
 `r_τ > θ r_σ`, then `d_H(K_σ, K_τ) ≥ δ r_σ`. Otherwise every point of `K_τ` is within `δ r_σ` of
 `K_σ`, so `K_τ ⊆ f_σ(U)` and `K_σ ∪ K_τ ⊆ ⋃ⱼ f_σ(Uⱼ)`. By 1.2,
 `μH[s](K_σ ∪ K_τ) ≤ Σ (r_σ diam Uⱼ)^s ≤ r_σ^s (1 + θ^s) μH[s] K`, while by 1.3 and the scaling of
-`μH[s]` under similarities `μH[s](K_σ ∪ K_τ) = (r_σ^s + r_τ^s) μH[s] K > r_σ^s (1 + θ^s) μH[s] K`.
+`μH[s]` under similarities (Tau Ceti `hF.hausdorffMeasure_wordMap_image`)
+`μH[s](K_σ ∪ K_τ) = (r_σ^s + r_τ^s) μH[s] K > r_σ^s (1 + θ^s) μH[s] K`.
 
 (2) Fix `0 < ε < 1` with `(1 + 2ε) r_max < 1`; let `G` be the open `ε`-neighbourhood of `K` and
 `G_v = f_v(G)`, of diameter `r_v diam G ∈ [r_v, (1 + 2ε) r_v]`. For a nonempty word `v`,
@@ -260,13 +291,15 @@ Then `V` is open, `F i '' V = ⋃_σ f_(iσv)(G*) ⊆ V`, and `V ⊇ f_v(K) = K_
 - Exact overlaps: for `x ↦ x/3`, `x ↦ (x + 1)/3`, `x ↦ (x + 3)/3` (`s = 1`) the compositions of the
   first with the third and of the second with the first are both `x ↦ x/9 + 1/3`. The nine words of
   length two give only the eight translations `0, 1, 3, 4, 6, 9, 10, 12` (divided by `9`), so `K` is
-  the attractor of eight maps of ratio `1/9`; FractalGeometry 4.2 and 2.2 give
+  the attractor of eight maps of ratio `1/9`; Tau Ceti `hK.dimH_le` gives
   `dimH K ≤ log 8 / log 9 < 1`, so `μH[1] K = 0` and neither open set condition holds.
 - `x ↦ 3x/4` and `x ↦ (3x + 1)/4` have attractor `[0, 1]` and `s = log 2 / log(4/3) > 1`, so
   `μH[s] K = 0` and all three conditions fail.
 - One map: `s = 0`, `K` is a point, `μH[0] K = 1`, and all three conditions hold.
 
-*Needs:* 1.1, 1.2, 1.3; FractalGeometry 4.2, 4.4 (Moran–Hutchinson, measure part); Tau Ceti
+*Needs:* 1.1, 1.2, 1.3; FractalGeometry 4.4 (Moran–Hutchinson, measure part); Tau Ceti
+`hK.hausdorffMeasure_lt_top`,
+`hF.hausdorffMeasure_wordMap_image`,
 `Continuous.isOpenEmbedding_of_injective`; Mathlib `AntilipschitzWith.isClosedEmbedding`,
 `IsClopen.eq_univ`, `MeasureTheory.Measure.hausdorffMeasure_apply`,
 `LipschitzWith.hausdorffMeasure_image_le`, `AntilipschitzWith.le_hausdorffMeasure_image`,
@@ -286,7 +319,8 @@ be taken bounded (FractalGeometry 4.4). `μH[n]` is a Haar measure on `E`
 sets `F i '' U ⊆ U` are disjoint with `μH[n](F i '' U) = rᵢ^n μH[n] U`. Their measures sum to
 `μH[n] U`, so the open set `U \ ⋃ F i '' closure U` is null, hence empty. Thus
 `closure U ⊆ ⋃ F i '' closure U ⊆ closure U`, and `closure U` is a nonempty compact attractor; by
-FractalGeometry 1.3 it is `K`. Then `U ⊆ interior K`, so `K = closure U ⊆ closure (interior K) ⊆ K`.
+Tau Ceti `hK.unique` it is `K`. Then `U ⊆ interior K`, so
+`K = closure U ⊆ closure (interior K) ⊆ K`.
 
 **Checks.**
 
@@ -299,7 +333,8 @@ FractalGeometry 1.3 it is `K`. Then `U ⊆ interior K`, so `K = closure U ⊆ cl
   of dimension less than `1`, has empty interior.
 - The Cantor set has `s = log 2 / log 3 ≠ 1` and empty interior: the hypothesis `s = n` is not met.
 
-*Needs:* 2.1; FractalGeometry 1.3, 4.4; Mathlib `MeasureTheory.isAddHaarMeasure_hausdorffMeasure`,
+*Needs:* 2.1; FractalGeometry 4.4; Tau Ceti `hK.unique`; Mathlib
+`MeasureTheory.isAddHaarMeasure_hausdorffMeasure`,
 `IsOpen.measure_pos`, `Bornology.IsBounded.measure_lt_top`,
 `LipschitzWith.hausdorffMeasure_image_le`, `AntilipschitzWith.le_hausdorffMeasure_image`.
 
@@ -310,8 +345,9 @@ norm on `ℝᵈ`.
 
 ### Dependencies
 
-Layer 2 uses Layer 1, FractalGeometry 1.3, 4.2 and 4.4, Tau Ceti's invariance of domain, and
-Mathlib's Hausdorff measure, Haar measure and Hausdorff metric.
+§2.1 uses §§1.1–1.3 and FractalGeometry 4.4; §2.2 uses §2.1 and FractalGeometry 4.4. Both use Tau
+Ceti's iterated function systems, §2.1 Tau Ceti's invariance of domain, and both Mathlib's Hausdorff
+measure; §2.1 uses Mathlib's Hausdorff metric and §2.2 its Haar measure.
 
 ## Layer 3: Graph-directed systems
 
@@ -329,7 +365,8 @@ is compact and nonempty, and `K v = ⋃ {T_e(K (tgt e)) : src e = v}` (Mauldin a
 
 **Checks.**
 
-- One vertex: an `IFS ι X` with the same maps and ratios is the system on `V` a one-point type with
+- One vertex: a `TauCeti.IFS ι X` with the same maps and ratios is the system on `V` a one-point
+  type with
   every edge a loop. A set `K` is an attractor of the iterated function system exactly when the
   constant family `K` is an attractor of this system, and the two similarity conditions agree.
 - A vertex with no edge leaving it has an empty union, so no family of nonempty sets is an
@@ -339,20 +376,23 @@ is compact and nonempty, and `K v = ⋃ {T_e(K (tgt e)) : src e = v}` (Mauldin a
   `K₁ = K₁/2 ∪ (K₂/2 + 1/2)` and `K₂ = K₁/2`, so `K₁ = K₁/2 ∪ (K₁/4 + 1/2)`: `K₁` is the attractor
   of the iterated function system `x ↦ x/2`, `x ↦ x/4 + 1/2`, contained in `[0, 2/3]`.
 
-*Needs:* FractalGeometry 1.1 (the shape of the definitions); Mathlib `LipschitzWith`.
+*Needs:* Tau Ceti `TauCeti.IFS`; Mathlib `LipschitzWith`.
 
 ### 3.2 Existence and uniqueness
 
 Let `ι` be finite, `X` a nonempty complete metric space, and every vertex the source of an edge.
-Prove `GraphIFS.existsUnique_isAttractor`: `G` has exactly one attractor (Mauldin and Williams,
-Theorem 1, p. 812, proof p. 815, for compact subsets of `ℝᵐ` and cycle products below `1`).
+Then `G` has exactly one attractor, `GraphIFS.existsUnique_isAttractor` (Mauldin and Williams,
+Theorem 1, p. 812, proof p. 815, for compact subsets of `ℝᵐ` and cycle products below `1`). This
+is a consequence of Mathlib's contraction mapping theorem and Tau Ceti's
+`LipschitzWith.hausdorffEDist_image_le`, and not a target: `Suggested.lean` proves it in full, as
+in the argument below.
 
-*Route.* `V` is finite, being the image of `src` (Mathlib `Finite.of_surjective`). Let `S` map a
+*Proof.* `V` is finite, being the image of `src` (Mathlib `Finite.of_surjective`). Let `S` map a
 family `M : V → NonemptyCompacts X` to `v ↦ ⋃ {T_e(M (tgt e)) : src e = v}`, a finite union of
 compact sets, nonempty because some edge leaves `v`. On the finite product, with the largest of the
 Hausdorff distances, `S` is Lipschitz with constant `r_max < 1`: `d_H(⋃ Aₑ, ⋃ Bₑ) ≤ max d_H(Aₑ, Bₑ)`
-(Mathlib `Metric.hausdorffEDist_iUnion_le`), and `d_H(T_e A, T_e B) ≤ r_e d_H(A, B)`, because `T_e`
-moves the distance from a point to a set by at most the factor `r_e`. The product is complete
+(Mathlib `Metric.hausdorffEDist_iUnion_le`), and `d_H(T_e A, T_e B) ≤ r_e d_H(A, B)` (Tau Ceti
+`LipschitzWith.hausdorffEDist_image_le`). The product is complete
 (Mathlib's complete metric space of nonempty compact sets), so `ContractingWith.fixedPoint` gives
 an attractor. Any attractor, its sets being nonempty and compact, is a fixed point of `S`, and two
 fixed points are equal (`ContractingWith.fixedPoint_unique'`); the uniqueness half uses no
@@ -361,7 +401,8 @@ completeness.
 **Checks.**
 
 - The empty vertex type: the edge type is empty too, and the empty family is the unique attractor.
-- One vertex: the statement is FractalGeometry 1.3 (for a nonempty index type).
+- One vertex: the statement is Tau Ceti's `TauCeti.IFS.existsUnique_isAttractor` (for a nonempty
+  index type).
 - If `X` is empty and `V` is not, there is no nonempty set, so nonemptiness of `X` is needed.
 - A vertex with no edge leaving it admits no attractor (3.1), so the hypothesis on sources is
   needed.
@@ -372,9 +413,10 @@ completeness.
   these maps has exactly one attractor when every vertex is the source of an edge, and none
   otherwise (exhaustive enumeration over families of nonempty subsets).
 
-*Needs:* 3.1; Mathlib `Finite.of_surjective`, `Metric.hausdorffEDist_iUnion_le`,
-`ContractingWith.fixedPoint`, `ContractingWith.fixedPoint_isFixedPt`,
-`ContractingWith.fixedPoint_unique'`, the complete metric space `TopologicalSpace.NonemptyCompacts`.
+*Needs:* 3.1; Tau Ceti `LipschitzWith.hausdorffEDist_image_le`; Mathlib `Finite.of_surjective`,
+`Metric.hausdorffEDist_iUnion_le`, `ContractingWith.fixedPoint`,
+`ContractingWith.fixedPoint_isFixedPt`, `ContractingWith.fixedPoint_unique'`, the complete metric
+space `TopologicalSpace.NonemptyCompacts`.
 
 ### Examples
 
@@ -382,8 +424,9 @@ The golden-mean system of 3.1 has exactly one attractor; `K₂ = K₁/2`.
 
 ### Dependencies
 
-Layer 3 uses FractalGeometry 1.1 for the shape of its definitions, and Mathlib's Hausdorff metric on
-nonempty compact sets and contraction mapping theorem for 3.2.
+§§3.1–3.2 use Tau Ceti's iterated function systems for the shape of the definitions; §3.2 uses
+Tau Ceti's Hausdorff-distance bound for Lipschitz images and Mathlib's Hausdorff metric on nonempty
+compact sets and contraction mapping theorem.
 
 ## Layer 4: The weighted incidence matrix
 
@@ -403,8 +446,8 @@ For `ι` finite define `GraphIFS.weightMatrix G β`, the matrix `A_β`;
 **Checks.**
 
 - One vertex with loops of ratios `rᵢ`: `A_β` is the `1 × 1` matrix `(Σ rᵢ^β)`, and its Perron root
-  is `Σ rᵢ^β` (the eigenvector `1`), the function of FractalGeometry 4.1; this holds for no loops
-  too, the matrix then being `0`.
+  is `Σ rᵢ^β` (the eigenvector `1`), the function whose value `1` defines the similarity
+  dimension; this holds for no loops too, the matrix then being `0`.
 - The golden-mean system: `A_β = 2^(−β) [[1, 1], [1, 0]]`, whose characteristic polynomial at
   `β = 0` is `λ² − λ − 1`, so `Φ(β) = 2^(−β) (1 + √5)/2`.
 - One vertex with no loop is not strongly connected (`A_0 = (0)`); one vertex with one loop is.
@@ -451,7 +494,7 @@ value theorem on `[0, β]` gives `s ≥ 0` with `Φ(s) = 1`, and strict monotoni
 - One loop of ratio `r`: `Φ(β) = r^β` and `s = 0`. A cycle `1 → 2 → 1` with ratios `r`, `t`:
   `A_β = [[0, r^β], [t^β, 0]]`, `Φ(β) = (rt)^(β/2)`, `Φ(0) = 1` and `s = 0`.
 - The golden-mean system: `s = log((1 + √5)/2) / log 2 ≈ 0.6942`, the similarity dimension of the
-  ratios `(1/2, 1/4)` in FractalGeometry 4.1, with eigenvector `((1 + √5)/2, 1)` of `A_s` for `1`.
+  ratios `(1/2, 1/4)`, with eigenvector `((1 + √5)/2, 1)` of `A_s` for `1`.
 - Strong connectivity is not needed: for the graph of the first Check of 5.1, which is not strongly
   connected, `Φ(β) = 2 · 3^(−β)` and `s = log 2 / log 3`. Vertices `1`, `2` with four loops of ratio
   `1/3` at `1`, one edge `1 → 2` and two loops of ratio `1/2` at `2` give the triangular
@@ -500,8 +543,7 @@ with `C = max_w (diam K w)^s / v₀(w)`. `MeasureTheory.Measure.hausdorffMeasure
   length `n`), which lie in the pairwise disjoint closed middle thirds of the construction intervals
   and each have measure `3^(−(n+1)s) μH[s] C = 2^(−n−1) μH[s] C`; so every level adds
   `μH[s] C / 2 > 0` and `μH[s] K₁ = ∞`.
-- One vertex: the statement follows from the bound `μH[s] K ≤ (diam K)^s` of FractalGeometry 4.2,
-  the diameter of the compact set `K` being finite and `s ≥ 0`.
+- One vertex: the statement is Tau Ceti's `hK.hausdorffMeasure_lt_top`.
 
 *Needs:* 3.1, 4.1, 4.2; Tau Ceti `Matrix.IsIrreducible.exists_mulVec_eq_smul`,
 `Matrix.spectralRadius_eq_of_mulVec_eq_smul`; Mathlib
@@ -591,27 +633,33 @@ measures.
 This roadmap owns: the bound of Hausdorff measure by covers on subsets of an attractor and the null
 overlap of incomparable cylinders, for systems with Lipschitz bounds (Layer 1); the strong open set
 condition, Schief's theorem and the interior of self-similar sets of positive volume (Layer 2);
-graph-directed systems, their attractors with their existence and uniqueness, and their similarity
-condition (Layer 3); the weighted incidence matrix, strong connectivity and the Perron root (Layer
+graph-directed systems, their attractors and their similarity condition (Layer 3; the existence
+and uniqueness of the attractor, 3.2, is proved in `Suggested.lean` from Mathlib and Tau Ceti and is
+not a target); the weighted incidence matrix, strong connectivity and the Perron root (Layer
 4); the graph-directed open set condition and the theorem of Mauldin and Williams for strongly
 connected graphs (Layer 5).
 
-FractalGeometry owns iterated function systems, attractors, similarity systems, the open set
-condition, the similarity dimension, the upper bound `μH[s] K ≤ (diam K)^s` and the theorem of Moran
-and Hutchinson; their definitions are copied verbatim and their theorems cited, and Schief's theorem
-and graph-directed systems are among the topics that roadmap lists as outside it. Tau Ceti owns the
+Already in the libraries: Tau Ceti has iterated function systems (`TauCeti.IFS`), attractors
+(`TauCeti.IFS.IsAttractor`), similarity systems (`TauCeti.IFS.IsSimilarity`), maps and ratios of
+words (`TauCeti.IFS.wordMap`, `TauCeti.IFS.wordRatio`), cut-sets (`TauCeti.IFS.stoppingWords`),
+the similarity dimension (`NNReal.existsUnique_sum_rpow_eq_one`), Hutchinson's theorem
+(`TauCeti.IFS.existsUnique_isAttractor`) and the upper bound `μH[s] K ≤ (diam K)^s`
+(`hK.hausdorffMeasure_le`); this roadmap states its targets on these objects.
+FractalGeometry owns the open set condition and the theorem of Moran and Hutchinson; the definition
+is copied verbatim and the theorem cited, and Schief's theorem and graph-directed systems are among
+the topics that roadmap lists as outside it. Tau Ceti owns the
 Perron–Frobenius theorem for irreducible matrices and the Collatz–Wielandt bounds, which
 PeriodicNonnegativeMatrices, RegularSplittingsAndMMatrices and GraphSpectra also consume, and
 invariance of domain.
 
 Prior formalization. None of the libraries below is a dependency of Tau Ceti, so every statement
-credited here that a target needs remains a target.
+credited here that a target needs remains a target, or is proved in `Suggested.lean`.
 
 - google-deepmind/formal-papers (commit `73c76b4ba`), in
   `PaperLib/Dynamics/IteratedFunctionSystem/`, proves without `sorry`: existence and uniqueness of
   the attractor of a metric graph-directed system (`Dynamics.existsUnique_gdAttractor`,
-  `MetricGraphDirected.lean`), for maps and edge data given as separate functions; it is not a
-  dependency of Tau Ceti, so it is stated here as a target, 3.2, for the structure `GraphIFS`; for
+  `MetricGraphDirected.lean`), for maps and edge data given as separate functions; 3.2 states it
+  for the structure `GraphIFS` and proves it in `Suggested.lean` from Mathlib and Tau Ceti; for
   contracting similarities of any finite-dimensional real inner product space, that the open set
   condition implies the strong one
   (`Dynamics.satisfiesMetricSOSC_of_satisfiesOSC_inner`, `DimensionBounds/Coincidence.lean`) and
@@ -660,16 +708,16 @@ What the targets add. 1.2 holds for maps with Lipschitz bounds and needs no dime
 with Mathlib's `μH` and an open set condition that does not require a bounded set; the outside
 results cover inner product spaces (open to strong) and semimetric spaces with surjective maps
 (measure to open). 2.2 gives `closure (interior K) = K` in every finite dimension, where the outside
-results give a nonempty interior on the line. 3.2 is the formal-papers theorem in our own shape,
-for the structure `GraphIFS` and its predicate `GraphIFS.IsAttractor`, without a finiteness
-hypothesis on the vertex type. 4.2 is stated for every multigraph in which each
+results give a nonempty interior on the line. 3.2, not a target, is the formal-papers theorem in
+our own shape, for the structure `GraphIFS` and its predicate `GraphIFS.IsAttractor`, without a
+finiteness hypothesis on the vertex type. 4.2 is stated for every multigraph in which each
 vertex is the source of an edge, with `1 ≤ Φ(0)`; 5.2 for strongly connected multigraphs, open sets
 in a normed space, and positive measure and dimension of each `K_v`. No outside statement of 1.3 or
 5.1 was found. Nero-17/LEAN-Formalisation-Moire-Pattern-Sierpinski-Gasket computes the Hausdorff
 dimension of one finite-state graph-directed family of gasket intersections by a path measure, not
 the general theorem. facebookresearch/atlas-lean (`MathlibExt/Dynamics/MoranDimension.lean`) proves
-Moran's equality, a FractalGeometry target. The definitions here are FractalGeometry's and our own;
-none is copied from these libraries.
+Moran's equality, a FractalGeometry target. The definitions here are Tau Ceti's, FractalGeometry's
+and our own; none is copied from these libraries.
 
 Hypotheses and generality:
 
@@ -699,8 +747,10 @@ self-similar tilings.
 
 - `Mathlib/MeasureTheory/Measure/Hausdorff.lean`: `MeasureTheory.Measure.hausdorffMeasure_apply`
   (`μH[d] s` as a supremum over `r > 0` of the infimum over countable covers by sets of diameter at
-  most `r` of `Σ (diam tₙ)^d`, nonempty sets only); `hausdorffMeasure_le_liminf_tsum` and
-  `hausdorffMeasure_le_liminf_sum` (an upper bound from covers of diameters tending to `0`);
+  most `r` of `Σ (diam tₙ)^d`, nonempty sets only);
+  `MeasureTheory.Measure.hausdorffMeasure_le_liminf_tsum` and
+  `MeasureTheory.Measure.hausdorffMeasure_le_liminf_sum` (an upper bound from covers of diameters
+  tending to `0`);
   `LipschitzWith.hausdorffMeasure_image_le` (`μH[d](f '' s) ≤ K^d μH[d] s`, `d ≥ 0`);
   `AntilipschitzWith.le_hausdorffMeasure_image` (`μH[d] s ≤ K^d μH[d](f '' s)`, `d ≥ 0`);
   `MeasureTheory.isAddHaarMeasure_hausdorffMeasure` (`μH[finrank ℝ E]` is a Haar measure).
@@ -717,7 +767,7 @@ self-similar tilings.
   `ContractingWith.fixedPoint_isFixedPt` (a nonempty complete space),
   `ContractingWith.fixedPoint_unique'` (two fixed points are equal, no completeness).
 - `Mathlib/Topology/MetricSpace/HausdorffDistance.lean`: `Metric.hausdorffEDist_iUnion_le`.
-  `Finite.of_surjective`.
+- `Mathlib/Data/Fintype/EquivFin.lean`: `Finite.of_surjective`.
 - `Mathlib/Topology/EMetricSpace/Lipschitz.lean`: `LipschitzWith.ediam_image_le`,
   `LipschitzWith.comp`.
 - `Mathlib/LinearAlgebra/Matrix/Irreducible/Defs.lean`: `Matrix.IsIrreducible` (nonnegative entries
@@ -730,6 +780,33 @@ self-similar tilings.
 
 ### From Tau Ceti
 
+- `TauCeti/Topology/MetricSpace/IteratedFunctionSystem/Basic.lean`: the structure `TauCeti.IFS`,
+  its coercion, `TauCeti.IFS.IsAttractor`, `TauCeti.IFS.wordMap`, `TauCeti.IFS.wordRatio`;
+  `TauCeti.IFS.lipschitzWith_wordMap`, `TauCeti.IFS.wordRatio_le_maxRatio_pow`,
+  `hK.wordMap_image_subset`, `hK.iUnion_wordMap_image_eq`.
+- `TauCeti/Topology/MetricSpace/IteratedFunctionSystem/Similarity/Basic.lean`:
+  `TauCeti.IFS.IsSimilarity`; `hF.dist_wordMap`,
+  `hF.hausdorffMeasure_wordMap_image` (`d ≥ 0`).
+- `TauCeti/Topology/MetricSpace/IteratedFunctionSystem/Similarity/Dimension.lean`:
+  `TauCeti.IFS.sum_wordRatio_ofFn_rpow`, `TauCeti.IFS.sum_wordRatio_rpow_eq_one` (finite index type;
+  a finite set of words such that every sequence has exactly one prefix in it).
+- `TauCeti/Topology/MetricSpace/IteratedFunctionSystem/StoppingWords.lean`:
+  `TauCeti.IFS.stoppingWords`, `TauCeti.IFS.finite_stoppingWords`,
+  `TauCeti.IFS.eq_of_prefix_of_mem_stoppingWords`,
+  `TauCeti.IFS.existsUnique_ofFn_mem_stoppingWords`,
+  `TauCeti.IFS.sum_wordRatio_rpow_stoppingWords`, `TauCeti.IFS.mul_iInf_ratio_lt_wordRatio`,
+  `hK.iUnion_stoppingWords_image_eq` (`0 < b < 1`).
+- `TauCeti/Topology/MetricSpace/IteratedFunctionSystem/DimensionUpperBound.lean`:
+  `hK.hausdorffMeasure_le` (`μH[s] K ≤ (diam K)^s` for a finite index type and
+  `Σ rᵢ^s = 1`), `hK.hausdorffMeasure_lt_top`,
+  `hK.dimH_le`.
+- `TauCeti/Topology/MetricSpace/IteratedFunctionSystem/Hutchinson.lean`:
+  `hK.unique` (finite index type; no completeness),
+  `TauCeti.IFS.existsUnique_isAttractor` (finite nonempty index type, nonempty complete space).
+- `TauCeti/Analysis/SpecialFunctions/Pow/MoranEquation.lean`: `NNReal.existsUnique_sum_rpow_eq_one`,
+  `NNReal.nonneg_of_sum_rpow_eq_one`.
+- `TauCeti/Topology/MetricSpace/HausdorffDistance.lean`: `LipschitzWith.hausdorffEDist_image_le`
+  (a `K`-Lipschitz map with `K ≠ 0` multiplies the Hausdorff extended distance by at most `K`).
 - `TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Irreducible.lean`:
   `Matrix.IsIrreducible.exists_mulVec_eq_smul` (a nonempty finite index type and an irreducible real
   matrix: a positive eigenvalue with an eigenvector of positive entries).
@@ -747,19 +824,10 @@ self-similar tilings.
 
 ### From TauCetiRoadmap.FractalGeometry
 
-- 1.1: the structure `IFS`, its coercion and `IFS.IsAttractor` (copied verbatim); `f_w` is
-  `r_w`-Lipschitz, `r_w ≤ r_max^k` for a word of length `k`, and an attractor is the union of its
-  cylinders of each fixed length.
-- 1.3: on a nonempty complete metric space a finite nonempty system has exactly one attractor.
-- 4.1: `IFS.IsSimilarity` (copied verbatim); existence, uniqueness and nonnegativity of the
-  similarity dimension; `Σ r_w^s = 1` over the words of each length and over every finite set of
-  words such that each sequence has exactly one of them as a prefix.
-- 4.2: for a finite system, an attractor `K` and `Σ rᵢ^s = 1`, `μH[s] K ≤ (diam K)^s`; and
-  `dimH K ≤ upperBoxDim K ≤ s` (with 2.2), used in a Check.
-- 4.4: `IFS.OpenSetCondition` (copied verbatim); for similarities of a finite-dimensional real
-  normed space with the open set condition, `0 < μH[s] K`, and the Hausdorff dimension of `K` is
-  `s`; under the open set condition with `U`, `K ⊆ closure U`, and the condition holds with a
-  bounded open set.
+- 4.4: `IFS.OpenSetCondition` (body copied verbatim, stated on `TauCeti.IFS`); for similarities
+  of a finite-dimensional real normed space with the open set condition, `0 < μH[s] K`, and the
+  Hausdorff dimension of `K` is `s`; under the open set condition with `U`, `K ⊆ closure U`, and the
+  condition holds with a bounded open set.
 
 ## References
 
