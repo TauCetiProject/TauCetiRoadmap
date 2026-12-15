@@ -1,37 +1,67 @@
-<!--tauceti-status:v1 {"roadmap":"AnalyticNumberTheoryPartII","to_sha":"d25d526e576659755e7a68a568facb24cb7cf97f","ts":"2026-11-24T20:52:12Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 4","remaining":"Barnes G asymptotic expansion; the Lerch transcendent, its covering continuation and functional relations; complex Hurwitz continuation; moment comparison","state":"partial"},{"id":"Layer 5","remaining":"the quadratic double Dirichlet series and their continuation, the quadratic large sieve, cubic rings, Shintani zeta functions and their poles","state":"partial"},{"id":"Layer 6","remaining":"the Bost-Connes algebra, KMS states and phase transition; Selberg zeta and the compact spectral determinant (Sarnak formula)","state":"partial"}],"readme_sha":"65b420fa2df6cf9647b1f4b59a569416666722a55352cf200da4ad8d9619b977","roadmap":"AnalyticNumberTheoryPartII","to_sha":"d25d526e576659755e7a68a568facb24cb7cf97f"}-->
+<!--tauceti-status:v1 {"roadmap":"AnalyticNumberTheoryPartII","to_sha":"73bedd1e65d124ebe1d7c604c8c39b36bbcce7d1","ts":"2026-12-12T21:15:54Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 4","remaining":"Lerch covering continuation and solvable descent, Lerch functional relations, complex Hurwitz continuation and Bernoulli values, moment comparison","state":"partial"},{"id":"Layer 5","remaining":"quotient measures and adelic GL2, double Dirichlet series, quadratic large sieve, projective cubic forms, Shintani zeta and its poles","state":"partial"},{"id":"Layer 6","remaining":"finite-adele scaling measure, the Bost-Connes algebra, KMS states and phase transition, Selberg zeta and Sarnak's determinant formula","state":"partial"}],"readme_sha":"44a739c823e79b5c84e7dc9389460964e7b555fbe17f852a9178ba2697fc7ea0","roadmap":"AnalyticNumberTheoryPartII","to_sha":"73bedd1e65d124ebe1d7c604c8c39b36bbcce7d1"}-->
 # Status: AnalyticNumberTheoryPartII
 
-This file documents the status of the AnalyticNumberTheoryPartII roadmap up until `d25d526` (2026-11-24T20:52:12Z). There may have been subsequent updates.
+This file documents the status of the AnalyticNumberTheoryPartII roadmap up until `73bedd1` (2026-12-12T21:15:54Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** All three layers have begun, and none is close to done. Layer 4 has the Barnes G-function, the complex-parameter Hurwitz series and the zeta-moment constants, but no Lerch transcendent. Layer 5 has binary-cubic and quadratic-twist foundations but none of its zeta functions. Layer 6 has the trigonometric Eisenstein functions of the Bost–Connes system, but not the system itself and nothing on spectral determinants.
+**At a glance.** No summit theorem is proved yet, and all three layers are partial. Layer 4 has the Barnes G-function, including its full slit-plane asymptotics, and the Lerch transcendent on its principal branch. It has nothing on the covering-space continuation, the functional relations or the continuation of the complex Hurwitz series. Layer 5 has its adelic Fourier analysis up to dilated Poisson summation, but none of its zeta functions. Layer 6 has the trigonometric Eisenstein functions and a local scaling measure, but neither the Bost–Connes system nor anything on spectral determinants.
 
 ### Named results
 
-- **The Barnes G-function** — defined by its canonical Weierstrass product, [`barnesG`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/BarnesG/Basic.html#TauCeti.barnesG) is entire, satisfies [G(z+1)=Γ(z)G(z)](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/BarnesG/Basic.html#TauCeti.barnesG_add_one) away from z=0, and has a zero of [exact order n+1 at −n](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/BarnesG/Basic.html#TauCeti.analyticOrderAt_barnesG_neg_natCast). Its [logarithmic derivative](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/BarnesG/Basic.html#TauCeti.logDeriv_barnesG_add_one) is also proved. An independent copy, [`Complex.barnesG`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Gamma/BarnesG.html#Complex.barnesG), proves much of the same and is a candidate for consolidation.
-- **The zeta-moment constants** — the Keating–Snaith arithmetic factor [a(k)](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/RiemannZeta/MomentConstants.html#TauCeti.zetaMomentArithmeticFactor) and Barnes factor [g(k)](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/RiemannZeta/MomentConstants.html#TauCeti.zetaMomentBarnesFactor) are positive, and [a(2)g(2)=1/(2π²)](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/RiemannZeta/MomentConstants.html#TauCeti.zetaMomentArithmeticFactor_two_mul_zetaMomentBarnesFactor_two) is the predicted fourth-moment coefficient. The general-k moment asymptotic remains a conjecture.
-- **Eisenstein generation of ℚ[ℚ/ℤ]** — the first trigonometric Eisenstein functions [generate the rational group algebra of ℚ/ℤ](https://taucetiproject.org/docs/TauCeti/NumberTheory/BostConnes/TrigonometricEisenstein.html#TauCeti.BostConnes.adjoin_range_firstEisenstein), and the higher ones take the [cotangent-polynomial values](https://taucetiproject.org/docs/TauCeti/NumberTheory/BostConnes/TrigonometricEisenstein.html#TauCeti.BostConnes.lift_eisenstein_eq_cot) P_k(cot(πt)/2i) at characters.
-- **Discriminant covariance for binary cubic forms** — under the twisted GL₂ action, [disc(g·f)=det(g)²disc(f)](https://taucetiproject.org/docs/TauCeti/Algebra/Polynomial/Cubic/BinaryForm.html#Cubic.discr_smul) over every commutative ring.
+- **The Barnes G asymptotic expansion** — for N ≥ 1 on the slit plane, [Ln G(z+1)](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/BarnesG/Asymptotic.html#TauCeti.logBarnesG_add_one_eq_add_barnesRemainder) equals its DLMF 5.17.5 expansion with Glaisher's constant plus an exact integral remainder. That remainder is bounded by the [first omitted term times sec(arg z/2)^(2N+1)](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/BarnesG/Asymptotic.html#TauCeti.norm_barnesRemainder_lt), and it is [O(|z|^(−2N))](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/BarnesG/Asymptotic.html#TauCeti.isBigO_barnesRemainder) in closed sectors. G itself is the [Weierstrass product](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/BarnesG/Basic.html#TauCeti.barnesG), satisfying [G(z+1)=Γ(z)G(z)](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/BarnesG/Basic.html#TauCeti.barnesG_add_one).
+- **The principal branch of the Lerch transcendent** — [this branch](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/Lerch/Principal.html#TauCeti.lerchPrincipal) is the [unique analytic extension](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/Lerch/Principal.html#TauCeti.eqOn_lerchPrincipal) of the Lerch series to z off [1,∞) and c off (−∞,0]. It satisfies the [Lerch differential equation](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/Lerch/Principal.html#TauCeti.mul_deriv_deriv_lerchPrincipal_right_add_mul).
+- **Dilated adelic Poisson summation** — for a nondegenerate pairing on V and f in S(V_𝔸), the [Poisson formula](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/Adeles/Fourier/AdeleTensor/Poisson.html#TauCeti.GlobalNumberFields.tsum_comp_linearEquiv_one_tmul_eq_tsum_fourierIntegral) holds for f dilated by any g in GL(V_𝔸). It rests on the [self-duality of V_𝔸](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/Adeles/PairingDual.html#TauCeti.GlobalNumberFields.adeleTensor_selfDual).
+- **The adelic Riemann–Roch theorem** — the [adelic theta function](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/Adeles/Fourier/Theta/Basic.html#TauCeti.GlobalNumberFields.adelicTheta) satisfies Tate's [functional equation](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/Adeles/Fourier/Theta/Basic.html#TauCeti.GlobalNumberFields.adelicTheta_riemannRoch_selfDual).
+- **Eisenstein generation of ℚ[ℚ/ℤ]** — the first trigonometric Eisenstein functions [generate the rational group algebra of ℚ/ℤ](https://taucetiproject.org/docs/TauCeti/NumberTheory/BostConnes/TrigonometricEisenstein.html#TauCeti.BostConnes.adjoin_range_firstEisenstein).
 
 ### Notable definitions and infrastructure
 
-- The [complex-parameter Hurwitz series](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/ComplexHurwitzSeries.html#TauCeti.complexHurwitzSeries), with its shift relation, its comparison with ζ and its [Gamma-integral form](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/ComplexHurwitzSeries.html#TauCeti.complexHurwitzSeries_eq_integral), is the starting point for the complex Hurwitz continuation of §4.12.
-- The [odd quadratic twist](https://taucetiproject.org/docs/TauCeti/NumberTheory/DirichletCharacter/Quadratic/OddTwist.html#DirichletCharacter.oddQuadraticTwist) of a character modulo 8 by a Jacobi symbol, whose [L-function is the odd Jacobi series](https://taucetiproject.org/docs/TauCeti/NumberTheory/DirichletCharacter/Quadratic/OddTwist.html#DirichletCharacter.LFunction_oddQuadraticTwist_eq_LSeries), supplies the coefficients of the quadratic double Dirichlet series.
-- [Haar measure on restricted products](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/Haar/RestrictedProduct.html#TauCeti.exists_unique_restrictedHaar) is unique under the usual normalization, and it [restricts to a product measure](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/Haar/RestrictedProduct.html#TauCeti.measurePreserving_restrictedHaar_levelOpenSubgroupEquiv) on each open level subgroup. This is the start of the adelic harmonic analysis behind the cubic zeta integral.
+- The [Schwartz–Bruhat space of V_𝔸](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/Adeles/Fourier/AdeleTensor/SchwartzBruhat.html#TauCeti.GlobalNumberFields.adeleTensorSchwartzBruhat) is defined, together with the self-dual measures, including the local [self-dual measure of a pairing](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/AddChar/PairingSelfDual.html#AddChar.pairingSelfDualMeasure). They fix the normalizations for the cubic zeta integral, and transforms on V_𝔸 now [factor over the places](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/Adeles/Fourier/AdeleTensor/Places.html#TauCeti.GlobalNumberFields.fourierIntegral_baseChange_finprod_adeleTensorProj).
+- The [Haar measure on the ideles](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/Ideles/Haar.html#TauCeti.GlobalNumberFields.ideleHaar) and the [local Tate zeta integral](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/TateZeta/Basic.html#TauCeti.TateZeta.localZetaIntegral) are in place. The integral converges and is holomorphic at real, complex and finite places, and has a [meromorphic local functional equation](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/TateZeta/Continuation.html#TauCeti.TateZeta.exists_meromorphic_localZetaIntegral_functional_equation). Most of §5.3j is therefore available. However, this idele measure gives Ô^× mass one, not the different-twisted normalization the README fixes.
+- The [cubic algebra of a binary cubic form](https://taucetiproject.org/docs/TauCeti/Algebra/CubicAlgebra/Basic.html#Cubic.CubicAlgebra) has [the form's discriminant](https://taucetiproject.org/docs/TauCeti/Algebra/CubicAlgebra/Basic.html#Cubic.CubicAlgebra.discr_basis). This is the free case of the cubic parametrization.
 
 ### Roadmap coverage
 
-All three layers are partial; checks were made by name against the source. **Layer 4**: §4.2 and the moment constants of §4.13 are done. §4.3 is done except the slit-plane asymptotic expansion and its sharp remainder bound. Nothing was found for the Lerch transcendent and its continuation, functional relations and solvable-cover descent (§§4.1, 4.4–4.11, 4.17), the complex Hurwitz continuation (§4.12), or the conditional moment comparison (§4.14). **Layer 5**: the binary-cubic action and discriminant covariance (§5.4), the imprimitive odd quadratic twist (§5.17) and restricted-product Haar measure are in. The double Dirichlet series, the quadratic large sieve, cubic rings, Shintani zeta functions and their poles have not begun. **Layer 6**: the recurrence polynomials (§6.3), the first and higher trigonometric Eisenstein functions (§§6.26, 6.31) and the generation half of §6.37 are done. The Bost–Connes algebra, its time evolution and KMS states, the scaling measures, and the whole spectral-determinant branch (Selberg zeta, Sarnak's formula) are untouched.
+All three layers are partial.
+
+- **Layer 4.** Done:
+  - §§4.1–4.3, including the full asymptotics of Barnes G.
+  - §4.13.
+  - §4.4 and §4.6 on the principal branch.
+  - The series comparisons of §§4.7–4.8.
+
+  Not begun:
+  - the covering continuation and solvable descent (§§4.5, 4.17);
+  - the Lerch functional relations (§§4.9–4.11);
+  - the complex Hurwitz continuation and its Bernoulli values (§§4.12, 4.16);
+  - the moment comparison (§4.14).
+- **Layer 5.** Done:
+  - §§5.3f–5.3h, Poisson summation dilated by GL(V_𝔸) included.
+  - §5.4, §5.15 and §5.17.
+  - The character orthogonality of §5.1.
+  - The free case of §5.5.
+
+  Most of §5.3j exists, up to normalization, and the large sieve has groundwork. Untouched:
+  - the quotient measures and GL₂ theory of §§5.3k–5.3n;
+  - the double Dirichlet series;
+  - projective cubic forms;
+  - Shintani zeta functions and their poles.
+- **Layer 6.** Done:
+  - §6.3, and §§6.26 and 6.31.
+  - The generation half of §6.37.
+  - The local half of §6.2.
+
+  The Bost–Connes algebra, its KMS states and the whole spectral-determinant branch are untouched.
 
 ## The frontier
 
-- **Barnes G asymptotics (§4.3, §4.3a)** — the expansion of Ln G(z+1) on the slit plane, with the periodic-Bernoulli remainder and its sharp sector bound. This also needs a normalized analytic logarithm of G and of Γ(z+1). Merging the two Barnes G constructions first would avoid doing this twice.
-- **Lerch transcendent (§4.1)** — the series Φ(z,s,c) on the disc and its joint holomorphy, the gateway to the covering-space continuation of §4.5 (which also needs UniversalCovers).
-- **Complex Hurwitz continuation (§4.12)** — continue the complex-parameter series past Re s=1, keeping the pole at s=1.
-- **The rational Bost–Connes algebra (§§6.18, 6.21, 6.37)** — define the Hecke algebra and its presentation so the Eisenstein generation result can be upgraded to the equality of the arithmetic algebra with the Bost–Connes rational form.
-- **Quadratic double Dirichlet series (§§5.1, 5.14–5.16)** — with the odd twist in place, the primitive twist data and the sixteen series Z(s,w) are the next steps toward their continuation.
+- **Quotient measures and adelic GL₂ (§§5.3k–5.3l)** — the uniqueness of the quotient measure on H\G, and then the Iwasawa decomposition and Haar measure of GL₂(𝔸_F). Before §5.3l uses the idele measure, it has to be matched to §5.3j's normalization.
+- **Complex Hurwitz continuation by subtraction (§4.12a)** — the [complex Hurwitz series](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/ComplexHurwitzSeries.html#TauCeti.complexHurwitzSeries) and its [Gamma-integral representation](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/ComplexHurwitzSeries.html#TauCeti.complexHurwitzSeries_eq_integral) exist. The subtracted integrals, their continuation to ℂ and the Bernoulli values at nonpositive integers remain.
+- **Lerch continuation on a covering (§4.5)** — the principal branch supplies the base germ. The covering construction needs UniversalCovers.
+- **Quadratic large sieve (§5.29)** — the [reciprocity matrix](https://taucetiproject.org/docs/TauCeti/NumberTheory/DirichletCharacter/Dyadic/Reciprocity.html#TauCeti.quadraticReciprocityMatrix), [Heath-Brown's Poisson formula](https://taucetiproject.org/docs/TauCeti/NumberTheory/LegendreSymbol/JacobiSymbol/Poisson.html#SchwartzMap.tsum_pnat_jacobiSym_mul_eq_gaussSum_mul_tsum_fourier) and a [swap bound](https://taucetiproject.org/docs/TauCeti/NumberTheory/LegendreSymbol/JacobiSymbol/LargeSieve.html#Finset.jacobiSymL2OpNormSq_le_two_mul_swap) are in place. The dyadic recursion of Heath-Brown's Theorem 1 remains.
+- **The finite-adele scaling measure (§6.2)** — the [local β-scaling measure](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/ScalingMeasure.html#TauCeti.scalingDensity) exists. What remains is its restricted product over the primes using §5.3f, and the rational scaling law.

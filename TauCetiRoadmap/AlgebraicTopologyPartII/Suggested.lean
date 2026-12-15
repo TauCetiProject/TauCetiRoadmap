@@ -60,7 +60,7 @@ def configurationPermutation (m : ℕ) (σ : Equiv.Perm (Fin m)) :
   toFun z := ⟨z.val ∘ σ.symm, z.property.comp σ.symm.injective⟩
   continuous_toFun := by
     apply Continuous.subtype_mk
-    exact continuous_pi fun i => (continuous_apply (σ.symm i)).comp continuous_subtype_val
+    exact continuous_pi fun i => (continuous_apply (σ.symm i)).comp continuous_subtypeVal
 
 /-- The squarefree-polynomial trace formula for every rational class function, written through
 full cycle type, including fixed points. The cohomology is ordinary singular cohomology;
@@ -206,7 +206,7 @@ abbrev phamSkeleton {n : ℕ} (k : Fin n → ℕ) :=
 
 /-- The continuous inclusion of the positive-power skeleton into its indexed Fermat fibre. -/
 def phamInclusion {n : ℕ} (k : Fin n → ℕ) : C(phamSkeleton k, fermatFiber k) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- Pham's equivariant strong deformation retraction for every number of coordinates and every
 positive exponent family. The relative homotopy fixes the included skeleton at every time.

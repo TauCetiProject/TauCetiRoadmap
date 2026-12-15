@@ -792,9 +792,9 @@ the Tau Ceti carriers of the alias table.
   `freeProfiniteGroup.existsUnique_lift` states the free profinite one on morphisms of
   `ProfiniteGrp`.
   *Needs:* L4 construction; M `ProfiniteGrp.ProfiniteCompletion.lift`.
-  *In Tau Ceti:* `TauCeti.freeProfiniteGroup.lift`, `lift_of`, `lift_unique`, `existsUnique_lift`,
-  `hom_ext`, `map` and `existsUnique_continuousMulEquiv`, and the same names in the namespaces
-  `TauCeti.freeProC` and `TauCeti.freeProP`.
+  *In Tau Ceti:* `TauCeti.freeProfiniteGroup.lift` is the hom-set equivalence, with `lift_of`,
+  `hom_ext`, `map` and `existsUnique_continuousMulEquiv`. The namespaces `TauCeti.freeProC`
+  and `TauCeti.freeProP` also provide `lift_unique` and `existsUnique_lift`.
 - **Basics.** `freeProP p X` is pro-`p`. For finite `X` it is topologically finitely
   generated, of rank `#X`, through the Frattini quotient `(ℤ/p)^X` of
   Layer 3, with the natural-number form
@@ -2331,7 +2331,7 @@ of the two even-rank families in the abstract classification.
   computation the step is false: in `ℤ₂[[T]]²` the vector `(2, T)` has no nonunit common divisor
   and lies in no basis, since its coordinate ideal `(2, T)` is proper.
   *Needs:* L9 evaluation.
-  *In Tau Ceti:* `PadicInt.X_sub_C_dvd_iff_aeval_eq_zero` and `PadicInt.X_sub_C_mul_divXSubC`
+  *In Tau Ceti:* `PadicInt.X_sub_C_dvd_iff_aeval_eq_zero` and `PadicInt.X_sub_C_mul_divXSubC_add_C_aeval`
   (`NumberTheory/Padics/PowerSeries.lean`).
   *Source:* Labute §4, p. 122.
 - **The dyadic branch `Γ ≅ C₂ × ℤ₂`.** The same package for the second shape, by either of
