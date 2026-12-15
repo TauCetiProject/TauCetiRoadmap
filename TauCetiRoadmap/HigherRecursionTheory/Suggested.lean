@@ -93,6 +93,7 @@ inductive StarGen (Y : Set ℕ) : ℕ → ℕ → Prop
 /-- The relation `<*` relative to `Y` (c.e. in `Y`): the transitive closure of the generators. -/
 def StarLT (Y : Set ℕ) : ℕ → ℕ → Prop := Relation.TransGen (StarGen Y)
 
+/-- A limit code is never the zero notation. -/
 theorem three_mul_five_pow_ne_one (e : ℕ) : 3 * 5 ^ e ≠ 1 := by
   have := Nat.one_le_pow e 5 (by norm_num)
   omega
@@ -135,13 +136,17 @@ theorem Denotes.one_le {a : ℕ} {α : Ordinal.{0}} (h : Denotes Y a α) : 1 ≤
   | succ _ => exact Nat.one_le_two_pow
   | @lim e _ _ _ _ _ => have := Nat.one_le_pow e 5 (by norm_num); omega
 
+/-- Every member of `O^Y` is positive. -/
 theorem KleeneO.one_le {a : ℕ} (h : KleeneO Y a) : 1 ≤ a := h.elim fun _ h => h.one_le
 
+/-- The zero notation `1` is in `O^Y`. -/
 theorem KleeneO.one : KleeneO Y 1 := ⟨0, .one⟩
 
+/-- `O^Y` is closed under the successor notation `a ↦ 2^a`. -/
 theorem KleeneO.two_pow {a : ℕ} (h : KleeneO Y a) : KleeneO Y (2 ^ a) :=
   h.elim fun _ h => ⟨_, .succ h⟩
 
+/-- A successor code is never a limit code. -/
 theorem two_pow_ne_three_mul_five_pow {x : ℕ} (hx : 1 ≤ x) (e : ℕ) : 2 ^ x ≠ 3 * 5 ^ e := by
   intro h
   have h2 : 2 ∣ 3 * 5 ^ e := h ▸ dvd_pow_self 2 (by omega)
@@ -609,6 +614,7 @@ theorem IsComputableStructure.omega1CK_mem_orbitStable (hM : IsComputableStructu
   (mem_orbitStable_iff_of_countable a _).mpr fun b hab =>
     hM.exists_equiv_of_bfEquiv a b fun _ hβ => hab.mono hβ.le
 
+/-- On a computable structure, every tuple has orbit rank at most `ω₁ᶜᵏ`. -/
 theorem IsComputableStructure.orbitRank_le_omega1CK (hM : IsComputableStructure L M) {n : ℕ}
     (a : Fin n → M) : orbitRank (L := L) a ≤ omega1CK :=
   orbitRank_le a (hM.omega1CK_mem_orbitStable a)
@@ -624,10 +630,13 @@ theorem IsComputableStructure.internalScottRank_le (hM : IsComputableStructure L
 /-- `ℕ` ordered by a relation `R`. -/
 def OrderedBy (_R : ℕ → ℕ → Prop) : Type := ℕ
 
+/-- The order of `OrderedBy R` is `R`. -/
 instance (R : ℕ → ℕ → Prop) : LE (OrderedBy R) := ⟨R⟩
 
+/-- `OrderedBy R` is presented by the identity coding of `ℕ`. -/
 instance (R : ℕ → ℕ → Prop) : Primcodable (OrderedBy R) := inferInstanceAs (Primcodable ℕ)
 
+/-- The order-language structure on `OrderedBy R`, interpreting the order symbol by `R`. -/
 instance (R : ℕ → ℕ → Prop) : Language.order.Structure (OrderedBy R) :=
   Language.orderStructure (OrderedBy R)
 
@@ -654,6 +663,8 @@ structure IsHarrisonOrder (R : ℕ → ℕ → Prop) : Prop where
 theorem exists_isHarrisonOrder : ∃ R, IsHarrisonOrder R := by
   sorry
 
+/-- A Harrison order is a computable structure in the order language, by the finite-language
+case `IsComputableStructure.of_finite`. -/
 theorem IsHarrisonOrder.isComputableStructure {R : ℕ → ℕ → Prop} (hR : IsHarrisonOrder R) :
     IsComputableStructure Language.order (OrderedBy R) := by
   have : Finite (Σ n, Language.order.Relations n) := Finite.of_equiv _ orderSymbolsEquiv.symm

@@ -905,8 +905,8 @@ In the *Choquet game on nonempty `Σ¹₁` sets*, players I and II alternately p
 sets of reals, by indices in the universal set of §1.2, each contained in the previous move, and
 II wins when the intersection of all the moves is nonempty. Prove:
 
-- II has a winning strategy (Marks, Lemma 3.4), and one computable from `O`: from `O` and the
-  indices of the moves so far, `O` computes an index of II's reply (Marks, Lemma 3.5);
+- II has a winning strategy (Marks, Lemma 3.4), and one computable from `O`: given the indices
+  of the moves so far, `O` computes an index of II's reply (Marks, Lemma 3.5);
 - (Montalbán IV.25–IV.26; Marker 10.18–10.19; Marks, Theorem 3.1) `ω₁ˣ > ω₁ᶜᵏ` iff `O` is
   `Δ¹₁(x)`; and every nonempty `Σ¹₁` set of reals has a member `x` with `x ≤_T O` and
   `ω₁ˣ = ω₁ᶜᵏ`, hence `O ≰_h x`. The proof plays II's strategy against moves that decide one
