@@ -210,10 +210,9 @@ For the remaining modular identities, assume this actual `S` is
 invertible. No unitarity, ordered scalar field, positivity of simple
 dimensions, or chosen square root is an input.
 
-Prove independence of representatives, `S_ij=S_ji`, `S_0j=d_j`,
-`d_j≠0`, and `D=Σ_i d_i²=dim(C)≠0`. For the split fusion algebra
-`K_k(C)` with basis `v_i`, prove `χ_a(v_i)=S_ia/d_a` extends to a
-unital `k`-algebra homomorphism. Prove these characters are pairwise
+Prove `D=Σ_i d_i²=dim(C)≠0`. For the split fusion algebra `K_k(C)`
+with basis `v_i`, use the pre-modular unital characters
+`χ_a(v_i)=S_ia/d_a` established above. Prove these characters are pairwise
 distinct and every `k`-algebra homomorphism `K_k(C)→k` is exactly one
 `χ_a`. This is an exhaustive character comparison in the actual basis,
 not an eigenvalue claim for an unrelated numerical matrix.
