@@ -161,6 +161,37 @@ compact space whose finite subfamilies have nonempty intersection has nonempty i
 *Needs:* 1.1; Mathlib `Function.compactSpace`, `continuous_apply`, `isClosed_discrete`,
 `CompactSpace.iInter_nonempty`.
 
+### 1.4 Boundary agreement for restriction
+
+Let `F : CNF V` and `U : Finset V`, with `[DecidableEq V]`. An assigned variable `v ∈ U`
+is on the boundary if some `C ∈ F` has `v ∈ C.vars` and contains a variable outside `U`.
+For an assignment `τ : V → Bool`, let `Mτ` be the clause `U.image (fun v => (v, τ v))`.
+Use `CNF.restrict` from 1.2 for the residual formula.
+
+Prove `CNF.restrict_eq_of_agree_on_boundary`: suppose assignments `τ` and `σ` each satisfy
+every `C ∈ F` with `C.vars ⊆ U`, and they agree on every boundary variable. Then
+`F.restrict Mτ = F.restrict Mσ` as finite sets of clauses. Every clause supported on `U`
+is deleted under both restrictions. In a clause with a variable outside `U`, every
+assigned variable is on the boundary, so the two restrictions delete the same clauses
+and erase the same false literals from surviving clauses. The equality allows two partial
+assignments to share one residual formula in a fixed-order clausal search.
+
+Formula caching in DPLL is studied by Beame, Impagliazzo, Pitassi and Segerlind. A checked
+list-based version of the equality is available as `SatBoundary.residual_eq_of_agree_on_boundary`.
+[Formula caching in DPLL](https://doi.org/10.1145/1714450.1714452) ·
+[Pinned Lean source by Ilakkuvaselvi Manoharan](https://github.com/ilakkmanoharan/LemmaPilot-evidence/blob/a4b6be7d065ab797dac7c3460eab0f260081fbc7/research/pnp-resolution-replay/SatBoundary.lean#L48)
+
+**Checks.**
+
+- Take `F = {{x, y}, {z, w}}` with positive literals on four distinct variables and
+  `U = {x, z, w}`. The boundary is `{x}`. With `x` false, the assignments `(z,w) = (true,false)`
+  and `(false,true)` both give the residual `{{y}}`.
+- With `x`, `z` and `w` false, the residual is `{{y}, ∅}`. Keeping `z` true and switching `x`
+  from false to true gives the empty formula instead of `{{y}}`. These show the need for
+  both satisfaction of fully assigned clauses and agreement on the boundary.
+
+*Needs:* 1.1, 1.2.
+
 ### Examples
 
 The formula `{{x, y}, {¬x, y}, {x, ¬y}, {¬x, ¬y}}` is unsatisfiable, and each of its four
