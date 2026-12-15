@@ -123,7 +123,7 @@ Source: Ostrik, On formal codegrees of fusion categories, Lemmas 2.3 and 2.6; EG
 
 ## Scope and ownership
 
-This roadmap owns the abstract based-ring and positive-module theory, ring gradings and categorical comparison, square classes, complexification and formal codegrees. PresentationsOfMonoidalCategories owns F- and R-symbols. FiniteTensorAndExactModuleCategories owns the projective Grothendieck module. FusionArithmeticAndLifting owns categorical closure and classification.
+This roadmap owns the abstract based-ring and positive-module theory, ring gradings and categorical comparison, square classes, complexification and formal codegrees. PresentationsOfMonoidalCategories owns F- and R-symbols. FiniteTensorAndExactModuleCategories owns the projective Grothendieck module. FusionArithmeticAndLifting owns categorical closure and classification. ModularDataClassificationCertificates §3.3 retains the numerical eigencharacter/codegree and ideal-support adapters; abstract algebraic integrality of based-ring formal codegrees belongs to §4.2 here.
 
 
 ## Exact supplier contracts
