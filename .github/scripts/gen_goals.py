@@ -265,17 +265,12 @@ class Closure(gu.Goal):
         return (None, None) if found is None else (found[0], (found[1], ident))
 
     def section(self, rm: Roadmap, ident: str) -> Unit:
-        """The unit of `rm` that a root's section id names: `Layer k` (or `Layerk`) a layer, else a section
-        or, failing that, a layer of that id. A lettered layer is the layer its heading defines."""
-        word = ident.strip()
-        tries = [("section", word)]
-        if word.startswith("Layer") and word[5:].strip():
-            tries.insert(0, ("layer", word[5:].strip()))
-        for kind, i in tries:
-            r = self.tree.resolve(rm, kind, i, bare=True)
-            if r is not None:
-                return lettered_layer(rm, r[0].line) or r[0]
-        raise GoalError(f"root {self.tree.id_of[rm]}: {rm.rel}/README.md defines no section or layer {ident!r}")
+        """The unit of `rm` that a root's section id names (`root_target`). A lettered layer is the layer
+        its heading defines."""
+        found = root_target(self.tree, rm, ident)
+        if found is None:
+            raise GoalError(f"root {self.tree.id_of[rm]}: {rm.rel}/README.md defines no section or layer {ident!r}")
+        return lettered_layer(rm, found[0].line) or found[0]
 
     def order(self, u: Unit) -> tuple:
         rm = u.roadmap
@@ -340,6 +335,20 @@ class Closure(gu.Goal):
         return line
 
 
+def root_target(tree: Tree, rm: Roadmap, ident: str) -> tuple[Unit, str, str] | None:
+    """(unit, kind, id) that a goal root's section id names in `rm`: `Layer k` (or `Layerk`) a layer, else a
+    section or, failing that, a layer of that id (`Tree.resolve`); None when the README defines neither."""
+    word = ident.strip()
+    tries = [("section", word)]
+    if word.startswith("Layer") and word[5:].strip():
+        tries.insert(0, ("layer", word[5:].strip()))
+    for kind, i in tries:
+        r = tree.resolve(rm, kind, i, bare=True)
+        if r is not None:
+            return r[0], r[1], i
+    return None
+
+
 def cycle_in(start: Unit, comp: set, edges: dict) -> list[Unit]:
     """A shortest cycle through `start` along `edges` inside `comp`, `start` at both ends."""
     back, frontier = {start: None}, [start]
@@ -379,15 +388,18 @@ def unit_titles(rm: Roadmap) -> dict[str, tuple[Unit, str]]:
     return out
 
 
-def defined_lines(rm: Roadmap) -> dict[int, tuple]:
+def defined_lines(rm: Roadmap, named=frozenset()) -> dict[int, tuple]:
     """line -> its definition (`gen_umbrella.Readme.find_definition`) for every line of `rm`'s README that
     some id resolves to: the structural units' and those a citation or a goal's root can reach besides, an
     item of a numbered list (`P.n`), a labelled paragraph, a heading or label that names its id only in a
-    parenthesis, a paragraph naming it before a colon. Every id (`section_id`) that the README
-    could define is tried, a lettered one (`**A. First result.**`, which a root or `§A` names) and a
-    lowercase label (`**a. First result.**`) as well as one with a digit, so the result does not depend on
-    what cites it."""
-    return {line: ids[0][2] for line, ids in defining_ids(rm).items()}
+    parenthesis, a paragraph naming it before a colon. Two sets of ids are tried. Every id of the shape of
+    a section's (`section_id`) that the README could define, a lettered one (`**A. First result.**`, which
+    a root or `§A` names) and a lowercase label (`**a. First result.**`) as well as one with a digit,
+    whether or not anything names it. And the ids in `named`, (id, whether as a layer): those of no
+    section's shape by which a reference or a goal root names a unit of `rm` (`named_ids`), so that
+    `**aux. Auxiliary bound.**`, which `Alpha §aux` or a root `aux` publishes, is a line here once one of
+    them names it."""
+    return {line: ids[0][2] for line, ids in defining_ids(rm, named).items()}
 
 
 # a lowercase label of a list or a clause: a letter or a roman numeral (`**a. First result.**`, `### (ii) ...`)
@@ -395,14 +407,75 @@ LOWER_LABEL = re.compile(r"[a-z]|[ivx]{1,5}")
 
 
 def section_id(word: str) -> bool:
-    """Whether a word a line could define is tried as a section's id (`defining_ids`): an id
-    (`gen_umbrella.is_id`), or a lowercase label (`LOWER_LABEL`), which a goal's root or `§a` names and
-    publishes as it does `A`. Any other word a heading or label starts with (`Checks`, `the`) resolves to
-    its line too, but it is the line's title, not an id anything cites; a layer's id keeps to `is_id`."""
+    """Whether a word a line could define is tried as a section's id before anything names it
+    (`defining_ids`): an id (`gen_umbrella.is_id`), or a lowercase label (`LOWER_LABEL`), which a goal's
+    root or `§a` names and publishes as it does `A`. Any other word a heading or label starts with
+    (`Checks`, `the`, `aux`) resolves to its line too, but nearly always as the line's title: it is tried
+    only once a reference or a goal root names it (`named_ids`). A layer's id keeps to `is_id`."""
     return gu.is_id(word) or LOWER_LABEL.fullmatch(word) is not None
 
 
-def defining_ids(rm: Roadmap) -> dict[int, list[tuple[str, bool, tuple]]]:
+# a section sign and the id after it, as a citation writes it (`gen_umbrella.CITE_TAIL`, `extra_patterns`)
+SIGNED_ID = re.compile(r"§§?\s?(" + gu.SIGNED_TOK + ")")
+
+
+def named_ids(tree: GoalTree, targets) -> dict[Roadmap, set[tuple[str, bool]]]:
+    """For each roadmap of `targets`, the ids (id, whether as a layer) of no section's shape (`section_id`)
+    by which the checkout names one of its units for a list to publish, which `defining_ids` does not
+    try by itself: the id of each citation that resolves to a unit of it in a statement of what a unit
+    needs, which is where a list follows one (`Tree.refs` in `Roadmap.statements`: on a `*Needs:*` line or
+    in a `Dependencies` subsection of any README; not in prose, nor one its clause sets aside), and each id
+    a goal file's root names in it (`root_target`), as far as the goal files resolve. A citation writes
+    such an id only as its first id after a section sign (`Alpha §aux`, `§aux of Alpha`): a bare id, an id
+    a list or range goes on with, an id of a README's own and a layer's id have a digit or are lettered
+    (`gen_umbrella.read_citations`, `clause_ids`). So a README is read for its references only when it
+    writes a section sign before a word of no section's shape (`SIGNED_ID`) and holds a target's name in a
+    form a citation may write it in (`gen_umbrella.named_in_words`: `L-functions` for `LFunctions`)."""
+    out: dict[Roadmap, set[tuple[str, bool]]] = {rm: set() for rm in targets}
+    names = {rm.name.lower() for rm in out}
+    for citer in sorted(tree.roadmaps.values(), key=lambda r: r.rel):
+        if citer.completed:                   # its references are never followed (`GoalTree.refs`)
+            continue
+        text = citer.readme.text
+        if all(section_id(m.group(1).rstrip(".")) for m in SIGNED_ID.finditer(text)):
+            continue
+        letters = "".join(text.lower().split()).replace("-", "")
+        if not any(n in letters for n in names):
+            continue
+        refs = tree.refs(citer)
+        clauses = [c for cs in citer.statements.values() for c in cs]
+        aside = {pos for c in clauses for pos in c.aside}
+        spans = []                            # the clauses' spans, merged
+        for a, b in sorted((c.start, c.end) for c in clauses):
+            if spans and a <= spans[-1][1]:
+                spans[-1][1] = max(spans[-1][1], b)
+            else:
+                spans.append([a, b])
+        starts = [a for a, _b in spans]
+        for r in refs:
+            if r.target is None or r.target.roadmap not in out or r.pos in aside or section_id(r.key[1]):
+                continue
+            i = bisect.bisect_right(starts, r.pos) - 1
+            if i >= 0 and r.pos < spans[i][1]:
+                out[r.target.roadmap].add((r.key[1], r.key[0] == "layer"))
+    for path in goal_paths(tree.root):
+        try:
+            roots = load_goal(path)["root"]
+        except GoalError:
+            continue
+        for root in roots:
+            try:
+                rm = tree.roadmap(root["roadmap"])
+            except GoalError:
+                continue
+            for ident in (root.get("sections") or ()) if rm in out else ():
+                found = root_target(tree, rm, ident)
+                if found is not None and not section_id(found[2]):
+                    out[rm].add((found[2], found[1] == "layer"))
+    return out
+
+
+def defining_ids(rm: Roadmap, named=frozenset()) -> dict[int, list[tuple[str, bool, tuple]]]:
     """line -> (id, whether as a layer, definition) of each id that resolves to the line (`defined_lines`),
     in the order of the ids."""
     rd = rm.readme
@@ -410,6 +483,7 @@ def defining_ids(rm: Roadmap) -> dict[int, list[tuple[str, bool, tuple]]]:
     tries = {(c, False) for k in ("hplain", "hkey", "hparen", "bplain", "bkey", "bparen", "para", "lead")
              for c in idx[k] if section_id(c)}
     tries |= {(c, True) for k in ("hlayer", "blayer") for c in idx[k] if section_id(c)}
+    tries |= set(named)
     # `P.n` is looked for among the numbered lines after P's label and before the next line starting `#`
     hashes = [no for no, line in enumerate(rd.lines, 1) if line.startswith("#")]
 
@@ -434,21 +508,24 @@ def defining_ids(rm: Roadmap) -> dict[int, list[tuple[str, bool, tuple]]]:
     return dict(out)
 
 
-def assignable_titles(rm: Roadmap) -> dict[str, tuple[Unit, str]]:
+def assignable_titles(rm: Roadmap, named=frozenset()) -> dict[str, tuple[Unit, str]]:
     """`unit_titles`, and as well each unit that a goal can publish as an item of its own though `rm` does
-    not make it structural (`defined_lines`), under the id `Roadmap.unit_name` gives it and with the span
-    that id's definition gives it (`Roadmap.unit_at`). A unit whose line names no id of its own
-    (`### (A) The bound`: a lettered alias is not one) is listed under each id that resolves to it, any of
-    which a citation may name it by (`gen_umbrella.Goal.name_units`), with the kind `Tree.resolve` gives."""
+    not make it structural (`defined_lines`, the ids `named` tried besides those of a section's shape),
+    under the id `Roadmap.unit_name` gives it and with the span that id's definition gives it
+    (`Roadmap.unit_at`). A unit whose line names no id of its own (`### (A) The bound`: a lettered alias is
+    not one) is listed under each id that resolves to it, any of which a citation may name it by
+    (`gen_umbrella.Goal.name_units`), with the kind `Tree.resolve` gives."""
     out = unit_titles(rm)
     structural = rm.units()
-    found = defining_ids(rm)
+    found = defining_ids(rm, named)
     for line in sorted(found):
         if line in structural:
             continue
         # `unit_name` reads only the line; `unit_at` would fix the unit's span before its id says which
         key, _how, _aliases = rm.unit_name(Unit(rm, line, 8, None, "section", line, False, ""))
         if key is not None:
+            if not gu.valid_slug(gu.make_slug("X", *key)):     # `ℓ₁`, `αβ`: no list can publish it
+                continue
             d = rm.readme.find_definition(key[1], key[0] == "layer")
             if d is None or d[0] != line:      # an ordinal name (`GS4-2`) resolves to nothing
                 d = found[line][0][2]

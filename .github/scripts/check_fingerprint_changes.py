@@ -36,8 +36,10 @@ requests from editing the same file.
 With `--base REV`, a commit of the local repository, it reads the roadmaps at REV and compares each
 active roadmap whose files differ, unit by unit, over every unit a goal can publish as an item: the
 structural sections and layers that `gen_goals.py --changed` compares, and the numbered items, labelled
-paragraphs and other lines an id resolves to (`gen_goals.defined_lines`), whether or not anything cites
-them. An item's text is also its section's, so an edit to it changes both. A unit whose id is
+paragraphs and other lines an id resolves to (`gen_goals.defined_lines`): those an id of a section's shape
+names whether or not anything cites them, and those a reference in a statement of needs or a goal root
+names by any other id (`**aux. Auxiliary bound.**` as `Alpha §aux`) at REV or here (`gen_goals.named_ids`).
+An item's text is also its section's, so an edit to it changes both. A unit whose id is
 at both and whose fingerprint differs must be classified, by an entry of any record file; one only at
 REV (removed, which `check_sections.py` reports to the READMEs that cite it) or only here (new) needs
 nothing, and an id whose title changed beyond editing is classified like any other, its line saying
@@ -98,14 +100,19 @@ def bulk_digest(changes, rule: int = gg.FP_RULE) -> str:
 
 
 def fingerprint_changes(old: gg.GoalTree, new: gg.GoalTree) -> list[Change]:
-    """The units of the active roadmaps of `new` whose id `old` has and whose fingerprint differs there."""
+    """The units of the active roadmaps of `new` whose id `old` has and whose fingerprint differs there.
+    The units are those of `gen_goals.assignable_titles` at each commit, with the ids that a reference or a
+    goal root names at either commit (`gen_goals.named_ids`) tried at both, so that a change that also
+    drops or adds the citation of an item it edits is still asked about it."""
     paired, _removed = gg.paired_roadmaps(old, new)
+    changed = {rm: o for rm, o in paired.items()
+               if not rm.completed and gg.fp_files(old, o) != gg.fp_files(new, rm)}
+    named_then, named_now = gg.named_ids(old, changed.values()), gg.named_ids(new, changed)
     out = []
-    for rm, o in paired.items():
-        if rm.completed or gg.fp_files(old, o) == gg.fp_files(new, rm):
-            continue
+    for rm, o in changed.items():
         rid = new.id_of[rm]
-        before, after = gg.assignable_titles(o), gg.assignable_titles(rm)
+        named = named_then[o] | named_now[rm]
+        before, after = gg.assignable_titles(o, named), gg.assignable_titles(rm, named)
         for ident, (ou, otitle) in before.items():
             if ident not in after:
                 continue

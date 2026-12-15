@@ -230,8 +230,12 @@ reads the roadmaps at the commit `REV` and compares each active roadmap whose
 `README.md`, `Suggested.lean` or `metadata.toml` differs, unit by unit, over
 every unit a goal can publish as an item (`gen_goals.assignable_titles`):
 the structural sections and layers `gen_goals.py --changed` compares, and
-each line inside them that an id resolves to, such as a numbered item
-(`Alpha.1.1.1`) or a labelled paragraph, whether or not anything cites it.
+each line inside them that an id of a section's shape resolves to, such as
+a numbered item (`Alpha.1.1.1`) or a labelled paragraph, whether or not
+anything cites it, or that a citation or id on a `*Needs:*` line or in a
+`Dependencies` subsection, or a goal root, names by any other id
+(`**aux. Auxiliary bound.**` cited as `Alpha §aux`) at either commit
+(`gen_goals.named_ids`).
 An edit to such an item changes its section's fingerprint too, and both are
 listed. A unit whose id is at both commits and whose
 fingerprint differs is classified by an entry of any of those files: a

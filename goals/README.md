@@ -271,11 +271,16 @@ digest = "5be0c4b07d3e9a1f…"   # 64 hex digits, as the check prints it
   prints the one to replace it with.
 - **`kind`** is `editorial` or `strengthened`; **`note`**, optional, says why.
 
-A "section" here is every unit a goal can carry as an item of its own, whether or not any goal or
-citation names it yet: a section or layer the README structures by a heading or a bold label, and
-each line inside one that an id resolves to, such as item n of the numbered list under §P (`P.n`), a
-paragraph labelled by its id (`2.2.3. Prove ...`), a heading or label that names its id only in a
-parenthesis, or a paragraph naming it before a colon (`Define X (3.2.1): ...`). Such an item's text is
+A "section" here is every unit a goal can carry as an item of its own: a section or layer the README
+structures by a heading or a bold label, and each line inside one that an id resolves to, such as
+item n of the numbered list under §P (`P.n`), a paragraph labelled by its id (`2.2.3. Prove ...`), a
+heading or label that names its id only in a parenthesis, or a paragraph naming it before a colon
+(`Define X (3.2.1): ...`). An id of a section's shape (one with a digit, a capital-letter id such as
+`A` or `ALS.F`, a lowercase letter or roman numeral) counts whether or not any goal or citation names
+it yet. Any other word a heading or label starts with (`**Checks.**`, `**aux. Auxiliary bound.**`) is
+nearly always the line's title, and counts once a goal's root, or a citation or id on a `*Needs:*`
+line or in a `Dependencies` subsection, names it, before the change or after it; a citation in prose
+names nothing, since no list follows it. Such an item's text is
 also its enclosing section's, so an edit to it changes both fingerprints, and each needs an entry:
 they have different keys, and the section's entry says nothing about the item. A `[[roadmap]]`
 entry's set holds the items as well.

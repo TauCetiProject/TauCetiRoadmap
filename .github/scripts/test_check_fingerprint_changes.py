@@ -51,6 +51,20 @@ CHOOSE = '"editorial or strengthened"'
 ENTRY = re.compile(r"^\[\[(section|roadmap)\]\]\n(?:\w+ = .*\n?)+", re.M)
 
 
+def aux(ident: str = "aux") -> str:
+    """Alpha with a bold label `ident` inside §1.1: no section's shape for most words, a title until named."""
+    return (f"# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n**{ident}. Auxiliary bound.**\n\n"
+            "Prove the bound over a field.\n\n*Needs:* none.\n")
+
+
+def cites(ident: str, name: str = "beta") -> str:
+    """A README whose only section needs Alpha's `ident`."""
+    return f"# Roadmap: {name}\n\n### 1.1 Base\n\n*Needs:* Alpha §{ident}.\n"
+
+
+EDIT = ("over a field", "over every commutative ring")
+
+
 class CheckFingerprintChangesTest(unittest.TestCase):
     def setUp(self) -> None:
         tmp = tempfile.TemporaryDirectory()
@@ -349,32 +363,48 @@ class CheckFingerprintChangesTest(unittest.TestCase):
         self.assertIsNotNone(rd.find_definition("1.1.2", False))
         self.assertIn("2 editorial, 0 strengthened, 0 unclassified; 0 problems", output)
 
-    def lowercase(self, text: str, old: str, new: str, parent: str, line: int, roots: tuple[str, ...]) -> None:
-        """`Alpha.a`, which `text` defines and Beta cites, moves with `parent` when `old` becomes `new`, to
-        the fingerprint a goal with each of `roots` publishes, and recording `parent` alone leaves it open."""
+    def entries(self, output: str) -> dict[str, str]:
+        return {re.search(r'key = "([^"]+)"', e).group(1): e for e in self.suggested(output, "section")}
+
+    def goal(self, name: str, root: str) -> pathlib.Path:
+        path = self.root / "goals" / f"{name}.toml"
+        path.write_text(f'description = "{name}."\nassignable = true\n\n[[root]]\n{root}\n', encoding="utf-8")
+        return path
+
+    def named_item(self, text: str, old: str, new: str, key: str, parent: str, line: int,
+                   beta: str = BETA, goal: str | None = None, roots: tuple[str, ...] = ()) -> None:
+        """`key`, an item of `text` (Alpha) that Beta's README `beta` or the goal file root `goal` (at both
+        commits) names, moves with `parent` when `old` becomes `new`, to the fingerprint a goal with each of
+        `roots` publishes, and recording `parent` alone leaves it open."""
         self.write("Alpha", text)
-        self.write("Beta", "# Roadmap: beta\n\n### 1.1 Base\n\n*Needs:* Alpha §a.\n")
+        self.write("Beta", beta)
+        if goal is not None:
+            self.goal("Named", goal)
         self.commit()
         self.write("Alpha", text.replace(old, new))
         code, output = self.run_check()
         self.assertEqual(code, 1, output)
-        entries = {re.search(r'key = "([^"]+)"', e).group(1): e for e in self.suggested(output, "section")}
-        self.assertEqual(sorted(entries), sorted(["Alpha.a", parent]))
+        entries = self.entries(output)
+        self.assertEqual(sorted(entries), sorted([key, parent]))
         tree = cf.gg.GoalTree(self.root)
         for root in roots:
-            path = self.root / "goals" / "Goal.toml"
-            path.write_text(f'description = "Goal."\nassignable = true\n\n[[root]]\n{root}\n', encoding="utf-8")
+            path = self.goal("Goal", root)
             closure = cf.gg.GoalFile(tree, path).closure
-            [u] = [u for u in closure.units if closure.slug[u] == "Alpha.a"]
-            self.assertIn(f'to_fp = "{tree.fingerprint(u)[:cf.gg.FP_SHOWN]}"', entries["Alpha.a"])
+            [u] = [u for u in closure.units if closure.slug[u] == key]
+            self.assertIn(f'to_fp = "{tree.fingerprint(u)[:cf.gg.FP_SHOWN]}"', entries[key])
             path.unlink()
         self.record(self.chosen(entries[parent], "strengthened") + "\n")
         code, output = self.run_check()
         self.assertEqual(code, 1, output)
-        self.assertIn(f"UNCLASSIFIED: TauCetiRoadmap/Alpha/README.md:{line}: Alpha.a: ", output)
+        self.assertIn(f"UNCLASSIFIED: TauCetiRoadmap/Alpha/README.md:{line}: {key}: ", output)
         self.record("\n\n".join(self.chosen(e, "strengthened") for e in entries.values()) + "\n")
         code, output = self.run_check()
         self.assertEqual(code, 0, output)
+
+    def lowercase(self, text: str, old: str, new: str, parent: str, line: int, roots: tuple[str, ...]) -> None:
+        """`Alpha.a`, which `text` defines and Beta cites, moves with `parent` (`named_item`)."""
+        self.named_item(text, old, new, "Alpha.a", parent, line,
+                        beta="# Roadmap: beta\n\n### 1.1 Base\n\n*Needs:* Alpha §a.\n", roots=roots)
 
     def test_lowercase_item(self) -> None:
         # a lowercase label is an item a goal publishes, as a root or through a signed citation, as an
@@ -417,6 +447,120 @@ class CheckFingerprintChangesTest(unittest.TestCase):
         code, output = self.run_check()
         self.assertEqual(code, 0, output)
         self.assertIn("0 editorial, 2 strengthened, 0 unclassified; 0 problems", output)
+
+    def test_cited_item(self) -> None:
+        # a word of no section's shape (`aux`) is an item once a citation names it: `Alpha §aux` publishes the
+        # label as `Alpha.aux`, which needs its own transition beside its section's
+        self.named_item(aux(), *EDIT, "Alpha.aux", "Alpha.1.1", 7, beta=cites("aux"), roots=('roadmap = "Beta"',))
+
+    def test_rooted_item(self) -> None:
+        # ... and once a goal's root names it
+        root = 'roadmap = "Alpha"\nsections = ["aux"]'
+        self.named_item(aux(), *EDIT, "Alpha.aux", "Alpha.1.1", 7, goal=root, roots=(root,))
+
+    def test_named_item_shapes(self) -> None:
+        # whatever its shape, a named id's item is listed under the key the generator publishes it by, a
+        # character outside the slug alphabet dropped (`Aα` is `Alpha.A`). The reader takes no citation of
+        # `aux-b`, `Aα` or `äux`, so only a root names them
+        for ident, key, cited in (("Aux", "Alpha.Aux", True), ("Aux.B", "Alpha.Aux.B", True),
+                                  ("aux_b", "Alpha.aux_b", True), ("aux.b", "Alpha.aux.b", False),
+                                  ("aux-b", "Alpha.aux-b", False), ("Aα", "Alpha.A", False),
+                                  ("äux", "Alpha.ux", False)):
+            with self.subTest(ident=ident):
+                self.setUp()
+                root = f'roadmap = "Alpha"\nsections = ["{ident}"]'
+                if cited:
+                    self.named_item(aux(ident), *EDIT, key, "Alpha.1.1", 7, beta=cites(ident),
+                                    roots=('roadmap = "Beta"',))
+                else:
+                    self.named_item(aux(ident), *EDIT, key, "Alpha.1.1", 7, goal=root, roots=(root,))
+        # an id that starts with a digit was an item before anything named it, and stays one
+        with self.subTest(ident="2b"):
+            self.setUp()
+            self.named_item("# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n2b. Prove the bound over a "
+                            "field.\n", *EDIT, "Alpha.2b", "Alpha.1.1", 7, beta=cites("2b"), roots=('roadmap = "Beta"',))
+        # a root that names a line by a word the generator cannot name it by publishes nothing, and adds nothing
+        self.setUp()
+        self.write("Alpha", aux("αβ"))
+        self.goal("Named", 'roadmap = "Alpha"\nsections = ["αβ"]')
+        tree = cf.gg.GoalTree(self.root)
+        rm = tree.roadmap("Alpha")
+        named = cf.gg.named_ids(tree, [rm])[rm]
+        self.assertEqual(named, {("αβ", False)})
+        self.assertEqual(sorted(cf.gg.assignable_titles(rm, named)), ["1.1"])
+        # nor a paragraph labelled by such a word that the shape rule tries (`ℓ₁` has a digit): it had the key ""
+        self.write("Alpha", aux().replace("**aux. Auxiliary bound.**", "- ℓ₁: Prove the bound."))
+        self.assertEqual(sorted(cf.gg.assignable_titles(cf.gg.GoalTree(self.root).roadmap("Alpha"))), ["1.1"])
+
+    def test_alias_of_another(self) -> None:
+        # an id that resolves to another line names that line only: a heading's parenthesis ranks before a
+        # bold label, so `§aux` is §1.2, the label is no item, and its edit is its section's alone
+        text = aux() + "\n### 1.2 Second (aux)\n\n*Needs:* none.\n\nProve the second.\n"
+        self.write("Alpha", text)
+        self.write("Beta", cites("aux"))
+        self.commit()
+        self.write("Alpha", text.replace(*EDIT))
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertEqual(sorted(self.entries(output)), ["Alpha.1.1"])
+        closure = cf.gg.GoalFile(cf.gg.GoalTree(self.root), self.goal("Cited", 'roadmap = "Beta"')).closure
+        self.assertEqual(sorted(closure.slug.values()), ["Alpha.1.2", "Beta.1.1"])
+
+    def test_named_at_either_commit(self) -> None:
+        # an id named at either commit is tried at both: a change that drops the only citation of the item it
+        # edits, or adds one or a goal root, is asked about the item. Named at neither, or only in prose, where
+        # no list follows a citation, the word is a title
+        needs = cites("aux", "gamma")
+        prose = "# Roadmap: gamma\n\n### 1.1 Use\n\n*Needs:* none.\n\nCompare Alpha §aux.\n"
+        for case, before, after, asked in (("dropped", needs, None, True), ("added", None, needs, True),
+                                           ("rooted", None, "root", True), ("prose", prose, prose, False),
+                                           ("never", None, None, False)):
+            with self.subTest(case=case):
+                self.setUp()
+                self.write("Alpha", aux())
+                if before is not None:
+                    self.write("Gamma", before)
+                self.commit()
+                self.write("Alpha", aux().replace(*EDIT))
+                if after == "root":
+                    self.goal("Named", 'roadmap = "Alpha"\nsections = ["aux"]')
+                elif after is not None:
+                    self.write("Gamma", after)
+                elif before is not None:
+                    shutil.rmtree(self.root / "TauCetiRoadmap" / "Gamma")
+                code, output = self.run_check()
+                self.assertEqual(code, 1, output)
+                self.assertEqual(sorted(self.entries(output)), ["Alpha.1.1"] + ["Alpha.aux"] * asked)
+                if case == "prose":
+                    tree = cf.gg.GoalTree(self.root)
+                    self.assertEqual([r.what for r in tree.refs(tree.roadmap("Gamma")) if r.target is not None],
+                                     ["Alpha §aux"])
+
+    def test_citation_forms(self) -> None:
+        # `named_ids` reads a README only where a section sign stands before a word of no section's shape: in
+        # every form the reader takes, it finds what the reader resolves, and where the reader reads no such
+        # citation (a list's next id needs a digit), nothing
+        self.write("Alpha", aux())
+        for form, read in (("Alpha §aux.", True), ("§aux of Alpha.", True), ("Alpha (§aux).", True),
+                           ("**Alpha** §aux.", True), ('Alpha, "§aux. Auxiliary bound".', True), ("Alpha §§aux.", True),
+                           ("Alpha § aux.", True), ("Alpha\n§aux.", True), ("alpha §aux.", True),
+                           ("Alpha §1.1, §aux.", False), ("Alpha §1.1 and aux.", False), ("Alpha, aux.", False)):
+            with self.subTest(form=form):
+                self.write("Beta", f"# Roadmap: beta\n\n### 1.1 Base\n\n*Needs:* {form}\n")
+                tree = cf.gg.GoalTree(self.root)
+                rm = tree.roadmap("Alpha")
+                reader = {(r.key[1], r.key[0] == "layer") for r in tree.refs(tree.roadmap("Beta"))
+                          if r.target is not None and r.target.roadmap is rm and not cf.gg.section_id(r.key[1])}
+                self.assertEqual(reader, {("aux", False)} if read else set())
+                self.assertEqual(cf.gg.named_ids(tree, [rm])[rm], reader)
+
+    def test_named_in_words(self) -> None:
+        # a README is read for its citations when it names a roadmap in any form a citation may (`L-functions`)
+        self.write("LFunctions", aux().replace("alpha", "L-functions"))
+        self.write("Beta", "# Roadmap: beta\n\n### 1.1 Base\n\n*Needs:* L-functions §aux.\n")
+        tree = cf.gg.GoalTree(self.root)
+        rm = tree.roadmap("LFunctions")
+        self.assertEqual(cf.gg.named_ids(tree, [rm])[rm], {("aux", False)})
 
     def test_not_a_goal(self) -> None:
         self.record("")
