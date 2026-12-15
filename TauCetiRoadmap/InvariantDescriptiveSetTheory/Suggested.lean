@@ -76,19 +76,6 @@ def graph {X : Type u} (E : Setoid X) : Set (X × X) := {p | E p.1 p.2}
 @[simp] theorem mem_graph {X : Type u} {E : Setoid X} {p : X × X} : p ∈ graph E ↔ E p.1 p.2 :=
   Iff.rfl
 
-/-! ### §0.3: Lusin–Novikov uniformization -/
-
-/-- §0.3 (**Lusin–Novikov**): a Borel subset of a product of standard Borel spaces with countable
-vertical sections is the union of countably many graphs of Borel functions on Borel sets. Route:
-Kechris CDST 18.10 (unverified), from the Arsenin–Kunugui uniformization of Borel sets with `K_σ`
-sections. VonNeumannAlgebras states the same theorem in its Layer 4. -/
-theorem lusin_novikov {X Y : Type} [MeasurableSpace X] [StandardBorelSpace X] [MeasurableSpace Y]
-    [StandardBorelSpace Y] [Nonempty Y] {B : Set (X × Y)} (hB : MeasurableSet B)
-    (hcount : ∀ x, {y | (x, y) ∈ B}.Countable) :
-    ∃ (D : ℕ → Set X) (g : ℕ → X → Y), (∀ n, MeasurableSet (D n)) ∧ (∀ n, Measurable (g n)) ∧
-      B = ⋃ n, {p | p.1 ∈ D n ∧ p.2 = g n p.1} := by
-  sorry
-
 /-! ### §§1.1–1.2: constituents and Borel approximations -/
 
 /-- §1.1 (**coanalytic constituents**): the complement of an analytic subset of a Polish space is
@@ -579,7 +566,8 @@ def IsHyperfinite (E : Setoid W) : Prop :=
     ∀ x y, E x y ↔ ∃ n, F n x y
 
 /-- §3.1: a smooth countable Borel equivalence relation has a Borel transversal (CBER,
-Proposition 3.12). Route: Lusin–Novikov (§0.3) for `{(f x, x)}`, `f` a reduction to equality. -/
+Proposition 3.12). Route: Lusin–Novikov (VonNeumannAlgebras V4.0.Decomposition) for
+`{(f x, x)}`, `f` a reduction to equality. -/
 theorem exists_measurableSet_transversal_of_isSmooth {E : Setoid W} (hE : IsCBER E)
     (hs : E.IsSmooth) : ∃ T : Set W, MeasurableSet T ∧ ∀ x, ∃! y, y ∈ T ∧ E x y := by
   sorry
@@ -714,16 +702,11 @@ theorem isGenericallyEcErgodic_of_isTurbulent [IsTopologicalGroup G] [PolishSpac
     IsGenericallyEcErgodic (MulAction.orbitRel G P) := by
   sorry
 
-/-- §5.4 (**Lusin–Sierpiński**): an analytic subset of a Polish space has the Baire property. -/
-theorem baireMeasurableSet_of_analyticSet {Z : Type} [TopologicalSpace Z] [PolishSpace Z]
-    {s : Set Z} (hs : AnalyticSet s) : BaireMeasurableSet s := by
-  sorry
-
-/-- §5.4 (**transfer to isomorphism**, KTD Theorem 2.18): for a generically `E_c`-ergodic `E`,
-every Borel homomorphism to isomorphism of codes sends a comeagre set into one isomorphism class.
-Route: a Scott-height bound on a comeagre set, from the Baire property of the coanalytic sets
-where forced back-and-forth trees are well-founded and the boundedness theorem; then constancy
-of back-and-forth types at each countable level by `E_c`-ergodicity. -/
+/-- §5.4 (**transfer to isomorphism**, KTD Theorem 2.18): for a generically `E_c`-ergodic `E`, every
+Borel homomorphism to isomorphism of codes sends a comeagre set into one isomorphism class. Route: a
+Scott-height bound on a comeagre set, from the Baire property of the coanalytic sets
+(HigherRecursionTheory §8.3) where forced back-and-forth trees are well-founded and the boundedness
+theorem; then constancy of back-and-forth types at each countable level by `E_c`-ergodicity. -/
 theorem exists_residual_isoSetoid_of_isGenericallyEcErgodic [PolishSpace P] [MeasurableSpace P]
     [BorelSpace P] {E : Setoid P} (hE : IsGenericallyEcErgodic E)
     {f : P → TauCeti.RelationalConfiguration universalLanguage ℕ} (hf : Measurable f)

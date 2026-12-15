@@ -49,14 +49,14 @@ structures. The roadmaps it sits next to:
   the Montgomery–Novikov theorem. Measure-theoretic hyperfiniteness and orbit equivalence live in
   VonNeumannAlgebras and FactorRigidity.
 
-Layer 0 fixes the interfaces this roadmap consumes and proves Lusin–Novikov uniformization.
-Layer 1 proves Burgess's theorem by
-decomposing an analytic equivalence relation into `ℵ₁` Borel ones and fusing, and proves its
-sharpness. Layer 2 builds countable Borel equivalence relations through Feldman–Moore, markers and
-`E∞`. Layer 3 is hyperfiniteness and its classification up to bireducibility. Layer 4 is Polish
-group actions: orbits, Effros's theorem, smoothness criteria and universal `G`-spaces. Layer 5 is
-Hjorth's turbulence: generic ergodicity for `E_c`, its transfer to isomorphism of countable
-structures, Hjorth's theorem and the `c₀` example.
+Layer 0 fixes the interfaces this roadmap consumes, among them Lusin–Novikov uniformization from
+VonNeumannAlgebras and the Baire property of analytic sets from HigherRecursionTheory. Layer 1
+proves Burgess's theorem by decomposing an analytic equivalence relation into `ℵ₁` Borel ones and
+fusing, and proves its sharpness. Layer 2 builds countable Borel equivalence relations through
+Feldman–Moore, markers and `E∞`. Layer 3 is hyperfiniteness and its classification up to
+bireducibility. Layer 4 is Polish group actions: orbits, Effros's theorem, smoothness criteria and
+universal `G`-spaces. Layer 5 is Hjorth's turbulence: generic ergodicity for `E_c`, its transfer to
+isomorphism of countable structures, Hjorth's theorem and the `c₀` example.
 
 ## Conventions
 
@@ -120,7 +120,15 @@ This roadmap uses, as stated by their owners:
   `Bool`-scheme with vanishing diameter, nonempty branch intersections and inequivalent siblings
   into a continuous injection of Cantor space with pairwise inequivalent values;
 - tree ranks below `ω₁` and boundedness (CountableStructureSpaces Layer 3), and coded well-orders
-  (CountableStructureSpaces §6.2).
+  (CountableStructureSpaces §6.2);
+- Lusin–Novikov uniformization, from VonNeumannAlgebras V4.0.Decomposition, in its descriptive
+  set-theoretic form: for standard Borel spaces `X` and `Y`, a Borel `B ⊆ X × Y` all of whose
+  sections `{y | (x, y) ∈ B}` are countable is the union of countably many graphs of Borel
+  functions `g n` defined on Borel sets `D n ⊆ X`, so that each section is enumerated by the
+  countably many Borel partial maps `g n` (CBER, p. 18, citing Kechris CDST 18.10, unverified).
+  §§2.2 and 3.1 use it;
+- the Baire property of analytic sets, from HigherRecursionTheory §8.3: an analytic subset of a
+  Polish space has the Baire property. §5.4 uses it.
 
 Prove, as the form in which Layer 1 uses the antichain vocabulary: if `E ≤ F` and `F` has a Cantor
 antichain on `univ`, so does `E`; and if moreover `X` is Polish, or more generally `#X ≤ 𝔠`, then
@@ -129,7 +137,8 @@ upper bound is the cardinality bound of BorelEquivalenceRelations §0.4, since `
 image of `X`.
 
 *Needs:* BorelEquivalenceRelations §§0.4, 4.2–4.3, 5.1–5.2, 5.4; GlimmEffros §§4.1, 5.1;
-CountableStructureSpaces Layer 3, §6.2; Tau Ceti `CantorScheme.VanishingDiam.exists_antichain_map`,
+CountableStructureSpaces Layer 3, §6.2; VonNeumannAlgebras V4.0.Decomposition;
+HigherRecursionTheory §8.3; Tau Ceti `CantorScheme.VanishingDiam.exists_antichain_map`,
 `Setoid.HasCantorAntichainOn.continuum_le_mk_quotient`,
 `TauCeti.mk_le_continuum_of_countablySeparated`.
 
@@ -138,36 +147,13 @@ CountableStructureSpaces Layer 3, §6.2; Tau Ceti `CantorScheme.VanishingDiam.ex
 - The hypothesis on `X` is needed for the equality: on the sum of Cantor space and a discrete
   space of cardinality `2^𝔠`, equality has a Cantor antichain, the inclusion of Cantor space, and
   `2^𝔠` classes.
-
-### 0.3 Lusin–Novikov uniformization
-
-Prove `lusin_novikov`: for standard Borel spaces `X` and `Y`, a Borel `B ⊆ X × Y` all of whose
-sections `{y | (x, y) ∈ B}` are countable is the union of countably many graphs of Borel functions
-`f n` defined on Borel sets `D n ⊆ X` (Kechris CDST 18.10, unverified; CBER, p. 18, cites it for
-Feldman–Moore). Route, as cited there: transfer to Polish topologies, so that `B` is a Borel
-subset of a product of Polish spaces whose vertical sections are countable, hence `K_σ`. The
-Arsenin–Kunugui theorem for Borel sets with `K_σ` sections (Kechris CDST 35.46, unverified) gives
-each Borel subset of `B` a Borel projection and a Borel uniformization, and CDST 18.10 assembles
-countably many such uniformizations into the decomposition. The Arsenin–Kunugui theorem and the
-assembly are both targets of this section; no other section depends on the form of the proof.
-
-VonNeumannAlgebras states the same theorem in its Layer 4 (V4.0.Decomposition). The two
-statements are to be reconciled into one owner; until then this section is the form Layers 2–3
-use.
-
-*Needs:* Mathlib `MeasurableSet.image_of_measurable_injOn`, `MeasurableSet.analyticSet_image`,
-`MeasureTheory.AnalyticSet.measurablySeparable`, `StandardBorelSpace`.
-
-**Checks.**
-
-- `B = univ` on `X × ℕ` is the union of the graphs of the constant functions `n`.
-- Countable sections are needed: for `B = univ` on Cantor space squared, a countable union of
-  graphs of functions meets each vertical section in a countable set.
+- Lusin–Novikov needs countable sections: for `B = univ` on Cantor space squared, a countable
+  union of graphs of functions meets each vertical section in a countable set.
 
 ### Dependencies
 
-§0.1 uses Mathlib only. §0.2 uses the cited sections of BorelEquivalenceRelations, GlimmEffros and
-CountableStructureSpaces. §0.3 uses Mathlib and Tau Ceti only.
+§0.1 uses Mathlib only. §0.2 uses the cited sections of BorelEquivalenceRelations, GlimmEffros,
+CountableStructureSpaces, VonNeumannAlgebras and HigherRecursionTheory.
 
 ## Layer 1: Burgess's theorem
 
@@ -404,13 +390,13 @@ graph is Borel and every class is countable. It is *aperiodic* when every class 
 ### 2.2 Feldman–Moore
 
 Prove `feldman_moore`: every countable Borel equivalence relation is the orbit relation of a Borel
-action of a countable group (CBER, Theorem 3.3). Route: by Lusin–Novikov, `graph E` is the union of
-countably many graphs of Borel partial injections; turn them into Borel involutions `T_n` with
-`E x y ↔ ∃ n, T_n x = y` (CBER, Theorem 3.4), and let the free product of countably many copies of
-`ℤ/2ℤ` act through them. Deduce that the saturation `{x | ∃ y ∈ A, E x y}` of a Borel set `A` is
+action of a countable group (CBER, Theorem 3.3). Route: by Lusin–Novikov (§0.2), `graph E` is the
+union of countably many graphs of Borel partial injections; turn them into Borel involutions `T_n`
+with `E x y ↔ ∃ n, T_n x = y` (CBER, Theorem 3.4), and let the free product of countably many copies
+of `ℤ/2ℤ` act through them. Deduce that the saturation `{x | ∃ y ∈ A, E x y}` of a Borel set `A` is
 Borel, being the union of its images under the countable group.
 
-*Needs:* §§0.3, 2.1.
+*Needs:* §§0.2, 2.1; VonNeumannAlgebras V4.0.Decomposition.
 
 **Checks.**
 
@@ -503,7 +489,7 @@ the common bireducibility class of the two relations above.
 
 ### Dependencies
 
-§2.1 uses §0.1; §2.2 uses §§0.3, 2.1; §§2.3–2.4 use §§2.1–2.2.
+§2.1 uses §0.1; §2.2 uses §§0.2, 2.1; §§2.3–2.4 use §§2.1–2.2.
 
 ## Layer 3: hyperfiniteness
 
@@ -516,7 +502,7 @@ equivalence relations with finite classes (CBER, Definition 8.1). Prove:
   has a Borel transversal, a Borel set meeting every class in exactly one point (CBER,
   Proposition 3.12 (i)⇒(ii), stated there without proof). Route: for a Borel reduction `f` to
   equality on Cantor space, the set `{(f x, x)}` is Borel with countable sections, the classes.
-  By Lusin–Novikov (§0.3) it is the union of the graphs of Borel `g n` on Borel `D n`; the
+  By Lusin–Novikov (§0.2) it is the union of the graphs of Borel `g n` on Borel `D n`; the
   transversal is the set of `x` with `g n (f x) = x` for the least `n` with `f x ∈ D n`;
 - hyperfinite relations are countable Borel equivalence relations, and `E₀` and every smooth
   countable Borel equivalence relation are hyperfinite: enumerate each class by the group of §2.2
@@ -524,7 +510,8 @@ equivalence relations with finite classes (CBER, Definition 8.1). Prove:
 - the restriction of a hyperfinite relation to a Borel set is hyperfinite, and so is a relation
   that is hyperfinite on each piece of a partition of the space into two invariant Borel sets.
 
-*Needs:* §§0.3, 2.2; BorelEquivalenceRelations §§5.2, 5.4.
+*Needs:* §§0.2, 2.2; VonNeumannAlgebras V4.0.Decomposition; BorelEquivalenceRelations §§5.2,
+5.4.
 
 **Checks.**
 
@@ -632,7 +619,7 @@ equality on a set of `n` points for some `n ≥ 1`, equality on `ℕ`, equality 
 
 ### Dependencies
 
-§3.1 uses §§0.3, 2.2; §3.2 uses §2.3 and §3.1; §3.3 uses §§2.2, 3.1–3.2; §3.4 uses §3.3, GlimmEffros
+§3.1 uses §§0.2, 2.2; §3.2 uses §2.3 and §3.1; §3.3 uses §§2.2, 3.1–3.2; §3.4 uses §3.3, GlimmEffros
 §5.1 and BorelEquivalenceRelations §§5.2–5.4.
 
 ## Layer 4: Polish group actions
@@ -827,15 +814,10 @@ generically `E_c`-ergodic, every Borel homomorphism `f` from `E` to isomorphism 
 states this, citing Hjorth (2000, 3.21) and Kechris (2002, 12.3), without proof. The route below
 is derived here from Tau Ceti's Scott analysis; it is not taken from those sources.
 
-1. **Analytic sets have the Baire property** (`baireMeasurableSet_of_analyticSet`,
-   Lusin–Sierpiński; Kechris CDST 21.6 and 29.5, unverified). Route: write a nonempty analytic
-   `A` as the range of a continuous `φ` on Baire space and put `A_s = φ '' N_s`. For any set `S`,
-   the set `S ∪ (closure S \ ⋃ {W basic open | S ∩ W meagre})` has the Baire property, contains
-   `S`, and every subset of it with the Baire property disjoint from `S` is meagre; call it the
-   hull of `S`. Take hulls `H_s` of the `A_s`. If `y ∈ H_[] \ A`, the branch argument gives `s`
-   with `y ∈ H_s \ ⋃ n, H_(s ++ [n])`: otherwise a branch `z` has `y ∈ closure (A_(z|n))` for every
-   `n`, so `y = φ z ∈ A`. Each `H_s \ ⋃ n, H_(s ++ [n])` has the Baire property and misses
-   `A_s = ⋃ n, A_(s ++ [n])`, so it is meagre, and `H_[] \ A` is meagre.
+1. **Coanalytic sets are Borel up to a meagre set.** By HigherRecursionTheory §8.3 (§0.2) an
+   analytic set has the Baire property, and so does its complement. A set `P` with the Baire
+   property differs from an open `U` by a meagre set, which lies in a meagre `F_σ` set `M`; then
+   `B = U \ M` is Borel, `B ⊆ P`, and `P \ B ⊆ M` is meagre.
 2. **A comeagre bound on Scott ranks.** Let `f` be continuous on a dense `G_δ` set `C`. For each of
    the countably many pairs `i = (a, b)` of tuples of `ℕ` of equal length, let `T(x, i)` be the
    forced back-and-forth tree (CountableStructureSpaces §4.4) of the expansions of `f x` by the
@@ -867,12 +849,12 @@ Step 2 is what makes a countable level suffice. Without it one would need a sing
 `C_α` for some `α` above the Scott height of `f x`; if every stratum of the Scott height were
 meagre, the space would be a union of `ℵ₁` meagre sets, which ZFC does not exclude.
 
-*Needs:* §§5.1, 5.3; CountableStructureSpaces Layer 3 (`analytic_treeHeight_bounded`), §4.4
-(`bfTree`, `isClosed_setOf_mem_bfTree`, `body_bfTree_nonempty_iff`, `lt_treeHeight_bfTree`); Tau
-Ceti `Measurable.exists_isGδ_mem_residual_continuousOn`, `measurableSet_setOf_bfEquiv`,
-`scottHeight_le_selfStabilizationOrdinal_add_omega0`,
-`nonempty_equiv_of_bfEquiv_of_scottHeight_le`; Mathlib `BaireMeasurableSet`, `residual`.
-
+*Needs:* §§0.2, 5.1, 5.3; HigherRecursionTheory §8.3; CountableStructureSpaces Layer 3
+(`analytic_treeHeight_bounded`), §4.4 (`bfTree`, `isClosed_setOf_mem_bfTree`,
+`body_bfTree_nonempty_iff`, `lt_treeHeight_bfTree`); Tau Ceti
+`Measurable.exists_isGδ_mem_residual_continuousOn`, `measurableSet_setOf_bfEquiv`,
+`scottHeight_le_selfStabilizationOrdinal_add_omega0`, `nonempty_equiv_of_bfEquiv_of_scottHeight_le`;
+Mathlib `BaireMeasurableSet`, `residual`.
 **Checks.**
 
 - An analytic set of codes need not have bounded Scott heights: the coded well-orders of all
@@ -922,23 +904,22 @@ countable structures.
 
 ### Dependencies
 
-§5.1 uses CountableStructureSpacesPartII §§4.1–4.2; §5.2 uses §4.1; §5.3 uses §§4.3, 5.2; §5.4
-uses §§5.1, 5.3 and CountableStructureSpaces Layer 3 and §4.4; §5.5 uses §§5.1, 5.3, 5.4; §5.6
-uses §§5.2, 5.5.
+§5.1 uses CountableStructureSpacesPartII §§4.1–4.2; §5.2 uses §4.1; §5.3 uses §§4.3, 5.2; §5.4 uses
+§§0.2, 5.1, 5.3, HigherRecursionTheory §8.3 and CountableStructureSpaces Layer 3 and §4.4; §5.5 uses
+§§5.1, 5.3, 5.4; §5.6 uses §§5.2, 5.5.
 
 ## Scope and ownership
 
-This roadmap owns the graph interface of §0.1 and, for now, Lusin–Novikov uniformization (§0.3);
-the coanalytic constituents, Borel approximations, the splitting and fusion lemmas, Burgess's
-theorem with its trichotomy and the sharpness example; countable Borel equivalence relations
-with Feldman–Moore, the marker lemma and disjoint markers, the shift relations and the
-universality of the shifts of §2.4; hyperfiniteness, Borel transversals of smooth relations, the
-characterizations by one automorphism, by increasing unions of smooth relations and by
-reducibility to `E₀`, the closure properties and the classification up to bireducibility; orbit
-relations of Polish group actions, the direction of Effros's theorem in §4.2, the smoothness
-criteria of §4.3, the Effros Borel space and universal `G`-spaces; classification by countable
-structures, turbulence, generic ergodicity for `E_c`, the Baire property of analytic sets,
-Hjorth's theorem and the `c₀` example.
+This roadmap owns the graph interface of §0.1; the coanalytic constituents, Borel approximations,
+the splitting and fusion lemmas, Burgess's theorem with its trichotomy and the sharpness example;
+countable Borel equivalence relations with Feldman–Moore, the marker lemma and disjoint markers, the
+shift relations and the universality of the shifts of §2.4; hyperfiniteness, Borel transversals of
+smooth relations, the characterizations by one automorphism, by increasing unions of smooth
+relations and by reducibility to `E₀`, the closure properties and the classification up to
+bireducibility; orbit relations of Polish group actions, the direction of Effros's theorem in §4.2,
+the smoothness criteria of §4.3, the Effros Borel space and universal `G`-spaces; classification by
+countable structures, turbulence, generic ergodicity for `E_c`, Hjorth's theorem and the `c₀`
+example.
 
 Outside this roadmap:
 
@@ -948,8 +929,8 @@ Outside this roadmap:
 - the logic action, Borel completeness and the universal `S∞`-space (CountableStructureSpaces and
   its Part II), and the Polish realization of Borel actions and the Montgomery–Novikov theorem
   (NoncompactQuantumSymmetry);
-- the overlap with VonNeumannAlgebras, whose Layer 4 (V4.0.Decomposition) also states
-  Lusin–Novikov uniformization: the two statements are to be reconciled into one owner;
+- Lusin–Novikov uniformization, owned by VonNeumannAlgebras (V4.0.Decomposition), and the Baire
+  property of analytic sets, owned by HigherRecursionTheory (§8.3); §0.2 consumes both;
 - the universality of the shift of the free group on two generators on `Bool`-valued functions
   (CBER, Proposition 6.9), and the converse direction of Effros's theorem with Sierpiński's
   open-image theorem and the Polishness of quotients `G ⧸ H` (§4.2);
@@ -1041,12 +1022,16 @@ Outside this roadmap:
 - CountableStructureSpacesPartII §§4.1–4.2: Borel `S∞`-spaces and the universal embedding.
 - NoncompactQuantumSymmetry §M1.BorelRealization (`exists_polishTopology_continuousSMul`): Polish
   realization of Borel actions of Polish groups, and the Montgomery–Novikov theorem.
+- VonNeumannAlgebras V4.0.Decomposition: Lusin–Novikov uniformization for Borel relations with
+  countable sections, with its countable-partial-map enumeration, in the descriptive
+  set-theoretic form stated in §0.2.
+- HigherRecursionTheory §8.3: analytic subsets of Polish spaces have the Baire property.
 
 ## References
 
 | Section | Source |
 |---|---|
-| §0.3 Lusin–Novikov | CBER p. 18 (citing CDST 18.10); CDST 18.10, 35.46 (unverified) |
+| §0.2 Lusin–Novikov, consumed | CBER p. 18 (citing CDST 18.10, unverified) |
 | §1.5 Burgess's theorem | Burgess (1978), as stated in BK p. 3 |
 | §2.1 closure properties | CBER Proposition 3.10 |
 | §2.2 Feldman–Moore | CBER Theorems 3.3–3.4 |
@@ -1062,7 +1047,7 @@ Outside this roadmap:
 | §5.1 classification by countable structures | KTD Definition 2.6, Theorem 2.5 (pp. 11–12) |
 | §5.2 turbulence | KTD Definitions 2.9–2.11, Proposition 2.13 (p. 13) |
 | §5.3 generic `E_c`-ergodicity | KTD Definition 2.16, Theorem 2.19 (pp. 14–16) |
-| §5.4 transfer to isomorphism | KTD Theorem 2.18 (pp. 14–15); CDST 21.6, 29.5 (unverified) |
+| §5.4 transfer to isomorphism | KTD Theorem 2.18 (pp. 14–15) |
 | §5.5 Hjorth | KTD Theorem 2.8 (p. 12) |
 | §5.6 `c₀` | KTD Example 2.14 (pp. 13–14) |
 
