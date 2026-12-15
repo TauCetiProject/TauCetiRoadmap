@@ -9,6 +9,7 @@ public import TauCeti.ModelTheory.Infinitary.Satisfiability
 public import TauCeti.ModelTheory.Infinitary.Subst.Bounds
 public import TauCeti.ModelTheory.Infinitary.Reindex
 public import TauCeti.ModelTheory.Scott.Rank
+public import TauCeti.ModelTheory.Scott.Sentence
 
 /-!
 # Admissible sets: target signatures for the most delicate interfaces
@@ -47,6 +48,12 @@ Definitions:
   `∈`-theories on `A` (§6.2); `epsMem`, `collapse`, `wfcCollapse`: the well-founded core of a model
   and its transitive collapse (§6.1);
 * `tupleCode`, `structCode`: set codes of a countable relational structure (§7.1).
+
+Not prototyped: the predicate language `set⁺` and relative admissibility (§0.4; the Layer 0–2
+statements here are the case of the empty predicate), the Mostowski collapse of §1.6 for arbitrary
+well-founded extensional relations, condensation (§2.4), relativization (§3.4), the `Δ₁`
+presentation of syntax (§4.5), admissible boundedness (§6.5) and Marker's bound (§7.4). Layer 1
+is stated for admissible sets; the roadmap states it for every model of `KP`.
 
 Proved: `KP.realize_collection` and `KP.realize_foundationSchema` (the sentences say what they
 should), `mem_of_pair_mem_left`, `mem_of_pair_mem_right`, the closure fields of
@@ -198,7 +205,8 @@ theorem IsSigma.realize_of_subset {A B : ZFSet.{0}} (hA : A.IsTransitive)
   sorry
 
 /-- §1.3: **`Σ` collection** in an admissible set: if a `Σ` relation has a witness for every element
-of `u ∈ A`, some `v ∈ A` contains a witness for each of them (Barwise §I.4). -/
+of `u ∈ A`, some `v ∈ A` contains a witness for each of them (Barwise §I.4). The roadmap states
+§§1.3–1.4 for every model of `KP`, which truncation (§1.6) needs; this is the transitive case. -/
 theorem exists_sigma_collection {A : ZFSet.{0}} (hA : IsAdmissible A) {R : (Fin 2 → A) → Prop}
     (hR : IsSigmaDefinable A R) (u : A) (h : ∀ x : A, x.1 ∈ u.1 → ∃ y, R ![x, y]) :
     ∃ v : A, ∀ x : A, x.1 ∈ u.1 → ∃ y : A, y.1 ∈ v.1 ∧ R ![x, y] := by
@@ -271,7 +279,7 @@ def IsAdmissibleOrdinal (α : Ordinal.{0}) : Prop :=
   IsAdmissible (constructible α)
 
 /-- §2.3: the constructible hierarchy is absolute: the constructible sets of an admissible set `A`
-are `L (ordinalOf A)`, which is admissible (Barwise §§II.5–II.6; Marks, Exercise 5.4). -/
+are `L (ordinalOf A)`, which is admissible (Barwise §II.6; Marks, Exercise 5.4). -/
 theorem constructible_inner_model {A : ZFSet.{0}} (hA : IsAdmissible A) :
     IsAdmissibleOrdinal (ordinalOf A) ∧ constructible (ordinalOf A) ⊆ A := by
   sorry
@@ -312,13 +320,13 @@ noncomputable def natSet (X : Set ℕ) : ZFSet.{0} :=
 /-- §3.1: **`ω₁ᶜᵏ` is the least admissible ordinal above `ω`**. The roadmap's height argument is a
 derived variant of Marks, Theorem 5.9: Marks proves minimality by omitting `O` from an `ω`-model of
 `KP + Infinity` (his Exercise 5.8); the roadmap reads `ω₁ᶜᵏ ≤ o(A)` off the ranks of computable
-well-founded trees (Marks, Lemma 5.2) and `L ω₁ᶜᵏ ⊨ KP` off the Gandy basis theorem. -/
+well-orders (Marks, Lemma 5.2) and `L ω₁ᶜᵏ ⊨ KP` off the Gandy basis theorem and truncation. -/
 theorem isLeast_admissibleOrdinal :
     IsLeast {α | Ordinal.omega0 < α ∧ IsAdmissibleOrdinal α} omega1CK := by
   sorry
 
 /-- §3.2: **the hyperarithmetic sets are the subsets of `ω` in `L ω₁ᶜᵏ`**, through Kleene's
-theorem `HYP = Δ¹₁` (Barwise, §II.5 and Chapter IV; Marks, §5). -/
+theorem `HYP = Δ¹₁` (HigherRecursionTheory §5.2). -/
 theorem natSet_mem_constructible_omega1CK_iff (X : Set ℕ) :
     natSet X ∈ constructible omega1CK ↔ IsDelta11 (· ∈ X) := by
   sorry
@@ -643,7 +651,7 @@ theorem internalDerives_of_entails {A : ZFSet.{0}} (hA : IsAdmissible A) [Counta
     InternalDerives κ A (code κ '' T) 0 (code κ φ) := by
   sorry
 
-/-- §5.2: **`A`-finite derivations** (Jensen, Chapter 2, Lemmas 1 and 3). For an admissible
+/-- §5.2: **`A`-finite derivations** (Jensen, Chapter 2, Lemmas 1–3). For an admissible
 language and a theory whose codes are `Σ` on `A`, the internally derivable codes are `Σ` on `A`:
 an internal derivation can be taken to be an element of `A`, by `Σ`-collection of verified
 derivations of the premises. -/
@@ -831,6 +839,18 @@ effective bound of HigherRecursionTheory §9.4. -/
 theorem internalScottRank_le_ordinalOf {A : ZFSet.{0}} (hA : IsAdmissible A)
     [Countable M] (e : M → ZFSet.{0}) (he : Function.Injective e) (hM : structCode κ e ∈ A) :
     TauCeti.internalScottRank (L := L) M ≤ ordinalOf A + 1 := by
+  sorry
+
+/-- §7.4: **Scott sentences in `L_A`**. If `ω ∈ A` and the internal Scott rank of a countable
+structure coded in an admissible set `A` is below the ordinal of `A`, then Tau Ceti's Scott sentence
+of the structure has its code in `A`: the codes of the Scott formulas at levels below `o(A)` are
+given by `Σ` recursion in `A`, and their conjunctions over all tuples are coded by sets
+(Montalbán, Theorem VI.15, for `A = L ω₁ᶜᵏ`). -/
+theorem code_scottSentence_mem {A : ZFSet.{0}} (hA : IsAdmissible A)
+    (hω : (Ordinal.omega0 : Ordinal.{0}).toZFSet ∈ A) [Countable M]
+    [Countable (Σ k, L.Relations k)] (e : M → ZFSet.{0}) (he : Function.Injective e)
+    (hM : structCode κ e ∈ A) (hr : TauCeti.internalScottRank (L := L) M < ordinalOf A) :
+    code κ (TauCeti.scottSentence (L := L) M) ∈ A := by
   sorry
 
 end Nadel
