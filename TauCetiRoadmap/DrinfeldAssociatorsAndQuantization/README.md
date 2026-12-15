@@ -6,18 +6,21 @@ QuasiHopfAlgebrasAndTwists supplies algebraic quasi-Hopf and gauge conventions; 
 
 ## Conventions
 
-- k has characteristic zero. Formal power-series constructions use the h-adic topology and completed tensor products; no convergence at a nonzero numerical value of h is assumed.
+- k has characteristic zero. Enveloping deformations use the h-adic topology and its completed tensor products; no convergence at a nonzero numerical value of h is assumed.
 - A quantum enveloping deformation is a topologically free k[[h]] Hopf algebra with specified reduction U(𝔤). Its quasiclassical cobracket is (Δ−Δ^op)/h modulo h.
-- The Etingof–Kazhdan equivalence retains the entire formal Lie-bialgebra deformation, with the h rescaling of the cobracket stated. The first-order Lie bialgebra alone does not classify all quantizations.
+- The formal Lie-bialgebra category LBA₀(k[[h]]) consists of topologically free modules L with continuous bracket and cobracket δ₀, satisfying the Lie-bialgebra identities and δ₀(L)⊆h(L⊗̂L). Morphisms are continuous k[[h]]-linear Lie-bialgebra maps. Write δ₀=hδ; reduction of δ modulo h is the first-order cobracket of the quantization. The equivalence retains the entire bracket and δ₀, not only this reduction.
+- On the quantum side use continuous Hopf maps, with their induced maps between the classical enveloping algebras. A specified classical-reduction identification is transported by these maps; morphisms are not required to induce the identity on an arbitrarily fixed classical Lie algebra.
 - An associator is a group-like series Φ(x,y) with the normalization and pentagon/hexagon equations, and a specified nonzero parameter µ. Its braid category has R=exp(µh t/2) and associator Φ(h t_12,h t_23).
-- In the analytic comparison use the KZ connection d−h/(2πi)Σ_(i<j) Ω_ij dlog(z_i−z_j). The half-monodromy convention gives exp(hΩ/2) and q=exp(h/2). Prove this normalization comparison.
-- Infinite-dimensional constructions use complete topologically free modules or the universal multilinear presentation specified below. Finite duals are not substituted for continuous duals.
+- In the analytic comparison choose µ=1 and the KZ connection d−h/(2πi)Σ_(i<j) Ω_ij dlog(z_i−z_j). The half-monodromy convention gives exp(hΩ/2) and q=exp(h/2). Prove this normalization comparison and state the rescaling for other nonzero µ.
+- Infinite-dimensional enveloping constructions use complete topologically free modules or the universal multilinear presentation specified below. Quantum formal-series function carriers use the product/weak topology, identified with the augmentation-plus-h-adic topology under the finite-dimensional classical hypotheses in §4.2. Keep their completed tensor products and duals distinct.
 
 ## Layer 0: formal and infinitesimal structures
 
 ### 0.1 Adic modules, completions and complete tensor products
 
 Construct separated complete filtered modules, h-adic completion, topologically free modules, continuous maps and completed tensor products. Prove reduction, base change, completeness, associativity and exactness statements under explicit topological freeness. Construct completed tensor algebras and enveloping algebras, exponentials, group-like and primitive elements, and filtration-continuous algebra/coalgebra maps.
+
+Construct the product-topological modules k[[h]]^E, their continuous maps and product-completed tensor products. Construct continuous duality between the h-adically topologically free and product-topological carriers, including evaluation pairings and bidual comparisons. For formal-function algebras prove the weak/augmentation-plus-h-adic topology comparison under finite-dimensional classical hypotheses. State each reduction and tensor comparison on its own topology.
 
 Source: EGNO §5.16.1; complete formal structures. The cited papers supply the detailed targets.
 
@@ -33,9 +36,11 @@ Source: EGNO §8.27.7; Drinfeld infinitesimal braids. The cited papers supply th
 
 ## Layer 1: associators and their existence
 
-### 1.1 Equations and gauge transformations
+### 1.1 Equations, associator actions and gauge transformations
 
-Define the normalized group-like Φ and parameter µ. Spell out the pentagon in the four-strand completed algebra and both hexagons in the three-strand algebra using §0.2's cabling maps. Prove their equivalence to braided coherence of the parenthesized construction. Construct the gauge group, its action, inverses and normalization/parameter transport. State every equation as equality of continuous maps or formal series.
+Define the normalized group-like Φ and parameter µ. Spell out the pentagon in the four-strand completed algebra and both hexagons in the three-strand algebra using §0.2's cabling maps. Prove their equivalence to braided coherence of the parenthesized construction. Construct the Grothendieck–Teichmüller and graded Grothendieck–Teichmüller groups and their associator actions; for fixed nonzero µ prove the GRT₁ torsor statement. Construct parameter rescaling and the completed Grothendieck–Teichmüller semigroup needed for specialization to parameter zero in dequantization.
+
+Construct normalized invertible two-tensor twists on the complete quasi-Hopf carriers, with their composition, inverse and transformed associator and R. State the comparison with the associator actions under its actual hypotheses: a general quasi-Hopf twist need not preserve the universal Drinfeld-associator presentation. State every equation as equality of continuous maps or formal series.
 
 Source: EGNO §8.27.7; Drinfeld associator equations. The cited papers supply the detailed targets.
 
@@ -71,7 +76,7 @@ Source: EGNO §8.27.7; Drinfeld–Kohno theorem. The cited papers supply the det
 
 ### 3.1 Lie bialgebra and quasiclassical APIs
 
-Construct cobrackets, co-Jacobi and the Lie 1-cocycle condition, morphisms, doubles and twists. Prove that quasiclassical reduction of a quantum enveloping deformation is a Lie bialgebra, with divisibility, representative independence and functoriality. Give formal deformations and their changes of coordinates, including the h-scaled cobracket convention used in the equivalence.
+Construct cobrackets, co-Jacobi and the Lie 1-cocycle condition, morphisms, doubles and twists. Prove that quasiclassical reduction of a quantum enveloping deformation is a Lie bialgebra, with divisibility, representative independence and functoriality. Construct the formal category LBA₀(k[[h]]) from the conventions, its reduction functor and the rescaling δ↦hδ from arbitrary continuous formal Lie-bialgebra structures. Prove the inverse division by h using topological freeness. Give changes of coordinates preserving the full formal data.
 
 Source: EGNO §5.16.1; Lie bialgebras and quasiclassical limits. The cited papers supply the detailed targets.
 
@@ -91,15 +96,17 @@ Source: EGNO §5.16.1; Etingof–Kazhdan quantization. The cited papers supply t
 
 ### 4.1 Dequantization and equivalence
 
-Construct dequantization on quantum enveloping deformations and prove equivalence with the formal Lie-bialgebra category specified in §3.1. Give the natural unit/counit and their compatibility with reduction, tensor operations, duality where continuous duals apply, and morphisms. Prove that the construction depends on the chosen associator through the stated gauge equivalences and describe the induced changes of quantization. Construct both comparisons rather than asserting that any two quantizations of one first-order cobracket are isomorphic.
+Construct dequantization on quantum enveloping deformations and prove equivalence with LBA₀(k[[h]]) from §3.1. Build the Grothendieck–Teichmüller semigroup action used in this construction and prove its parameter-zero limit. Give the natural unit/counit and their compatibility with reduction, tensor operations, duality on its valid carriers, and continuous morphisms. State the associator dependence on the quantization functors and construct the comparison natural isomorphisms as a separate theorem using the associator-action machinery. The unit/counit compare the full formal Lie bialgebra and the full Hopf deformation.
 
-Source: EGNO §5.16.1; Etingof–Kazhdan equivalence. The cited papers supply the detailed targets.
+Source: EGNO §5.16.1; Etingof–Kazhdan II, Theorem 2.1 and its dequantization construction. The cited papers supply the detailed targets.
 
 *Needs:* §§1.1–1.2, 3.1–3.2.
 
 ### 4.2 Classical and quantum examples
 
-Compute abelian zero-cobracket examples, coboundary Lie bialgebras and the standard semisimple example. Compare with the actual h-adic finite-type quantum enveloping algebra, its coproduct, antipode and R, including the integral/generic model and q=exp(h/2) specialization. Give the formal quasi-Hopf comparison when the associator is retained. Prove the corresponding Poisson/formal-group dual statements on the correctly completed continuous-dual carriers.
+Compute abelian zero-cobracket examples, coboundary Lie bialgebras and the standard semisimple example. Compare with the actual h-adic finite-type quantum enveloping algebra, its coproduct, antipode and R, including the integral/generic model and q=exp(h/2) specialization. Give the formal quasi-Hopf comparison when the associator is retained.
+
+For finite-dimensional classical Lie bialgebras construct the Drinfeld restricted subalgebra H′ using the conditions (id−ηε)^⊗n∘Δ^(n)(a)∈hⁿH⊗̂n for every n≥1. Prove its quantum-formal-series Hopf structure with the product/weak and augmentation-plus-h-adic topology comparison and its commutative Poisson reduction. In the opposite direction, for a quantum formal-series Hopf algebra Q put I=ker(ε)+hQ and construct Q^∨ as the h-adic completion of Σ_(n≥0) h^−nIⁿ inside Q[h⁻¹], proving the complete Hopf structure. Prove the two inverse comparisons (H′)^∨≅H and (Q^∨)′≅Q, and identify the resulting formal group of the dual Lie bialgebra. Construct the continuous Hopf pairings on their specified complete carriers. In the classical comparison realize formal functions as U(𝔤)* with the weak topology and prove the evaluation biduality with the discrete enveloping algebra.
 
 Source: EGNO §5.16.1; quantum/formal-group comparisons. The cited papers supply the detailed targets.
 
@@ -127,3 +134,5 @@ Use complex integrals and differential equations on their actual domains. §1.2 
 - Drinfeld, On quasitriangular quasi-Hopf algebras and on a group that is closely connected with Gal(ℚ̄/ℚ), Leningrad Mathematical Journal 2 (1991).
 - Kohno, Monodromy representations of braid groups and Yang–Baxter equations, Annales de l'Institut Fourier 37 (1987).
 - Etingof and Kazhdan, Quantization of Lie bialgebras I, Selecta Mathematica 2 (1996), and II, Selecta Mathematica 4 (1998).
+- Primary texts: [Etingof–Kazhdan I](https://arxiv.org/html/q-alg/9506005), §1.3 and the quantization construction; [Etingof–Kazhdan II](https://arxiv.org/html/q-alg/9701038), §1.3 and Theorem 2.1 with §§2.2–2.7.
+- Gavarini, [The quantum duality principle](https://arxiv.org/abs/math/9909071), Annales de l'Institut Fourier 52 (2002), for the restricted Hopf functors and their complete topologies.
