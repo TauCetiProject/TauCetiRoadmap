@@ -1,11 +1,14 @@
 import Mathlib
+import TauCeti.Analysis.ODE.APrioriBound
+import TauCeti.Analysis.ODE.LyapunovStability.Basic
 
 /-!
 # Liénard systems and the van der Pol oscillator: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-theorems against the pinned Mathlib, each with `sorry`, together with the definitions they need;
-every definition has a real body.
+theorems against the pinned Mathlib and Tau Ceti, together with the definitions they need; every
+definition has a real body. Each target is stated with `sorry`; 1.2 is a consequence of Tau Ceti
+and Mathlib and is proved here.
 
 The Liénard plane is `ℝ × ℝ` with points `z = (x, y)`. For `f : ℝ → ℝ` the Liénard field is
 `(x, y) ↦ (y − f x, −x)`, and the van der Pol field with parameter `μ` in the phase plane
@@ -14,37 +17,16 @@ solution is a curve `γ` with `IsIntegralCurveOn γ (fun _ ↦ F) (Set.Ici 0)`, 
 one with `IsIntegralCurve γ (fun _ ↦ F)`. The positive `y`-axis `{(0, y) | y > 0}` is `L⁺` in the
 README.
 
-The definitions `forwardSolutions`, `IsLyapunovStable` and `IsGloballyAsymptoticallyStable` are
-copied verbatim from LyapunovStabilityOfODEs (its 1.1 to 1.3).
+Forward solutions and global asymptotic stability are Tau Ceti's `TauCeti.forwardSolutions` and
+`TauCeti.IsGloballyAsymptoticallyStable` (`TauCeti.Analysis.ODE.LyapunovStability.Basic`).
 -/
 
 noncomputable section
 
 open Filter Topology Metric Set
+open scoped Manifold
 
 namespace TauCetiRoadmap.LienardSystemsAndTheVanDerPolOscillator
-
-section Copied
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-/-- 1.2 The forward solutions of `x' = f x` from `x` (copied verbatim from
-LyapunovStabilityOfODEs 1.1). -/
-def forwardSolutions (f : E → E) (x : E) : Set (ℝ → E) :=
-  {γ | γ 0 = x ∧ IsIntegralCurveOn γ (fun _ ↦ f) (Ici 0)}
-
-/-- 1.3 Lyapunov stability (copied verbatim from LyapunovStabilityOfODEs 1.2). -/
-def IsLyapunovStable (f : E → E) (x₀ : E) : Prop :=
-  ∀ ε > 0, ∃ δ > 0, ∀ x, dist x x₀ < δ →
-    (forwardSolutions f x).Nonempty ∧
-      ∀ γ ∈ forwardSolutions f x, ∀ t, 0 ≤ t → dist (γ t) x₀ < ε
-
-/-- 1.3 Global asymptotic stability (copied verbatim from LyapunovStabilityOfODEs 1.3). -/
-def IsGloballyAsymptoticallyStable (f : E → E) (x₀ : E) : Prop :=
-  IsLyapunovStable f x₀ ∧ ∀ x,
-    (forwardSolutions f x).Nonempty ∧ ∀ γ ∈ forwardSolutions f x, Tendsto γ atTop (𝓝 x₀)
-
-end Copied
 
 /-! ## Layer 1: the Liénard plane -/
 
@@ -54,14 +36,61 @@ def lienardField (f : ℝ → ℝ) (z : ℝ × ℝ) : ℝ × ℝ :=
 
 /-- 1.2 **Forward solutions.** For a continuously differentiable `f` with `x f x` bounded below
 by `−c`, there is a forward solution of the Liénard field from every point, two forward solutions
-from one point agree on `[0, ∞)`, and `x² + y²` grows at most like `2 c t`. -/
+from one point agree on `[0, ∞)`, and `x² + y²` grows at most like `2 c t`. A consequence of
+Tau Ceti and Mathlib, proved here; not a target. -/
 theorem forwardSolutions_lienardField {f : ℝ → ℝ} (hf : ContDiff ℝ 1 f) {c : ℝ}
     (hc : ∀ x, -c ≤ x * f x) (z : ℝ × ℝ) :
-    (forwardSolutions (lienardField f) z).Nonempty ∧
-      (∀ γ₁ ∈ forwardSolutions (lienardField f) z, ∀ γ₂ ∈ forwardSolutions (lienardField f) z,
-        EqOn γ₁ γ₂ (Ici 0)) ∧
-      ∀ γ ∈ forwardSolutions (lienardField f) z, ∀ t, 0 ≤ t →
-        (γ t).1 ^ 2 + (γ t).2 ^ 2 ≤ z.1 ^ 2 + z.2 ^ 2 + 2 * c * t := sorry
+    (TauCeti.forwardSolutions (lienardField f) z).Nonempty ∧
+      (∀ γ₁ ∈ TauCeti.forwardSolutions (lienardField f) z,
+        ∀ γ₂ ∈ TauCeti.forwardSolutions (lienardField f) z, EqOn γ₁ γ₂ (Ici 0)) ∧
+      ∀ γ ∈ TauCeti.forwardSolutions (lienardField f) z, ∀ t, 0 ≤ t →
+        (γ t).1 ^ 2 + (γ t).2 ^ 2 ≤ z.1 ^ 2 + z.2 ^ 2 + 2 * c * t := by
+  have hF : ContDiff ℝ 1 (lienardField f) :=
+    (contDiff_snd.sub (hf.comp contDiff_fst)).prodMk contDiff_fst.neg
+  -- The energy bound on `[0, b]` for a solution on any set containing `[0, b]`.
+  have energy : ∀ {γ : ℝ → ℝ × ℝ} {s : Set ℝ} {b t : ℝ},
+      IsIntegralCurveOn γ (fun _ ↦ lienardField f) s → Icc 0 b ⊆ s → t ∈ Icc 0 b →
+      (γ t).1 ^ 2 + (γ t).2 ^ 2 ≤ (γ 0).1 ^ 2 + (γ 0).2 ^ 2 + 2 * c * t := by
+    intro γ s b t hγ hs ht
+    have hd : ∀ u ∈ Icc 0 b, HasDerivWithinAt (fun u ↦ (γ u).1 ^ 2 + (γ u).2 ^ 2)
+        (-2 * ((γ u).1 * f (γ u).1)) (Icc 0 b) u := by
+      intro u hu
+      have h := (hγ u (hs hu)).mono hs
+      convert ((hasFDerivAt_fst.comp_hasDerivWithinAt u h).pow 2).add
+        ((hasFDerivAt_snd.comp_hasDerivWithinAt u h).pow 2) using 1
+      · rfl
+      · simp [lienardField]; ring
+    refine image_le_of_deriv_right_le_deriv_boundary
+      (f' := fun u ↦ -2 * ((γ u).1 * f (γ u).1))
+      (B := fun u ↦ (γ 0).1 ^ 2 + (γ 0).2 ^ 2 + 2 * c * u) (B' := fun _ ↦ 2 * c)
+      (fun u hu ↦ (hd u hu).continuousWithinAt) (fun u hu ↦ ?_) (by simp) (by fun_prop)
+      (fun u _ ↦ ?_) (fun u _ ↦ by nlinarith [hc (γ u).1]) ht
+    · exact (hd u (Ico_subset_Icc_self hu)).mono_of_mem_nhdsWithin (Icc_mem_nhdsGE_of_mem hu)
+    · simpa using (((hasDerivAt_id u).const_mul (2 * c)).const_add
+        ((γ 0).1 ^ 2 + (γ 0).2 ^ 2)).hasDerivWithinAt
+  refine ⟨?_, fun γ₁ h₁ γ₂ h₂ ↦ TauCeti.eqOn_of_mem_forwardSolutions_of_contDiffAt h₁ h₂
+    fun _ _ ↦ hF.contDiffAt, fun γ hγ t ht ↦ ?_⟩
+  swap
+  · rw [← hγ.1]; exact energy hγ.2 Icc_subset_Ici_self ⟨ht, le_rfl⟩
+  -- Existence: the maximal integral curve is defined on `[0, ∞)` by the escape lemma.
+  set η := maximalIntegralCurve (I := 𝓘(ℝ, ℝ × ℝ)) (fun y ↦ lienardField f y) z
+  have hη := hF.isIntegralCurveOn_maximalIntegralCurve z
+  have hvM := contMDiff_vectorSpace_iff_contDiff (V := fun y ↦ lienardField f y) |>.2 hF
+  have h0 := zero_mem_maximalIntegralCurveInterval (x := z) hvM.contMDiffAt
+  have hJ : Ici 0 ⊆ maximalIntegralCurveInterval (I := 𝓘(ℝ, ℝ × ℝ))
+      (fun y ↦ lienardField f y) z := fun T hT ↦ by
+    refine mem_maximalIntegralCurveInterval_of_isCompact_of_mapsTo_Ico hvM
+      (isCompact_closedBall 0 √(z.1 ^ 2 + z.2 ^ 2 + 2 * |c| * T)) hT fun u ⟨huJ, hu⟩ ↦ ?_
+    have hE := energy hη (ordConnected_maximalIntegralCurveInterval.out h0 huJ) ⟨hu.1, le_rfl⟩
+    have hz : η 0 = z := maximalIntegralCurve_zero
+    change (η u).1 ^ 2 + (η u).2 ^ 2 ≤ (η 0).1 ^ 2 + (η 0).2 ^ 2 + 2 * c * u at hE
+    rw [hz] at hE
+    change η u ∈ _
+    rw [mem_closedBall, dist_zero_right, Prod.norm_def]
+    have : c * u ≤ |c| * T := by nlinarith [le_abs_self c, abs_nonneg c, hu.1, hu.2.le]
+    refine max_le (Real.le_sqrt_of_sq_le ?_) (Real.le_sqrt_of_sq_le ?_) <;>
+      rw [Real.norm_eq_abs, sq_abs] <;> nlinarith [sq_nonneg (η u).1, sq_nonneg (η u).2]
+  exact ⟨η, maximalIntegralCurve_zero, hη.mono hJ⟩
 
 /-- 1.3 **Global attraction of the origin** (Teschl, Theorem 7.5). If `x f x ≥ 0` for all `x`
 and `x f x > 0` for `0 < |x| < ε`, the origin is globally asymptotically stable. The route
@@ -69,7 +98,7 @@ applies `isGloballyAsymptoticallyStable_of_lyapunov` of LyapunovStabilityOfODEs 
 theorem isGloballyAsymptoticallyStable_lienardField {f : ℝ → ℝ} (hf : ContDiff ℝ 1 f)
     (hnn : ∀ x, 0 ≤ x * f x) {ε : ℝ} (hε : 0 < ε)
     (hpos : ∀ x, 0 < |x| → |x| < ε → 0 < x * f x) :
-    IsGloballyAsymptoticallyStable (lienardField f) 0 := sorry
+    TauCeti.IsGloballyAsymptoticallyStable (lienardField f) 0 := sorry
 
 /-! ## Layer 2: the half-return map -/
 
@@ -85,9 +114,10 @@ structure IsLienardCharacteristic (f : ℝ → ℝ) (a : ℝ) : Prop where
 
 open scoped Classical in
 /-- 2.1 A forward solution of the Liénard field from `z`: the chosen element of
-`forwardSolutions (lienardField f) z` when that set is nonempty, the constant curve otherwise. -/
+`TauCeti.forwardSolutions (lienardField f) z` when that set is nonempty, the constant curve
+otherwise. -/
 def lienardOrbit (f : ℝ → ℝ) (z : ℝ × ℝ) : ℝ → ℝ × ℝ :=
-  if h : (forwardSolutions (lienardField f) z).Nonempty then h.choose else fun _ ↦ z
+  if h : (TauCeti.forwardSolutions (lienardField f) z).Nonempty then h.choose else fun _ ↦ z
 
 /-- 2.1 The first positive time at which the solution from `(0, y₀)` is back on the `y`-axis. -/
 def halfReturnTime (f : ℝ → ℝ) (y₀ : ℝ) : ℝ :=

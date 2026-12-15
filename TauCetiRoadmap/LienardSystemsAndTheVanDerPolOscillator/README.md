@@ -5,7 +5,7 @@ form of the oscillator `x'' + f'(x) x' + x = 0` in the variables `x` and `y = x'
 the model of a circuit with an inductor, a capacitor and a nonlinear resistor, and its best
 known case is van der Pol's equation `x'' − μ (1 − x²) x' + x = 0`, for which
 `f(x) = μ (x³/3 − x)`. This roadmap proves the classical theorems on these systems for a
-continuously differentiable characteristic `f`, following Teschl's textbook.
+continuously differentiable characteristic `f`.
 
 The headline theorems are these.
 
@@ -42,9 +42,10 @@ its amplitude.
    is `(x, y) ↦ (y − f x, −x)`. A *forward solution* is a curve `γ : ℝ → ℝ × ℝ` with
    `IsIntegralCurveOn γ (fun _ ↦ lienardField f) (Set.Ici 0)`: the derivative within `[0, ∞)`
    at every `t ≥ 0` is the field at `γ t`; values at negative times play no role. A *complete
-   solution* satisfies `IsIntegralCurve γ (fun _ ↦ lienardField f)`. `forwardSolutions F z`,
-   `IsLyapunovStable` and `IsGloballyAsymptoticallyStable` are copied verbatim from
-   LyapunovStabilityOfODEs (1.1 to 1.3 there). Distances in `ℝ × ℝ` are Mathlib's sup
+   solution* satisfies `IsIntegralCurve γ (fun _ ↦ lienardField f)`. The forward solutions from
+   `z` form Tau Ceti's set `TauCeti.forwardSolutions F z`, and stability is Tau Ceti's
+   `TauCeti.IsLyapunovStable` and `TauCeti.IsGloballyAsymptoticallyStable`
+   (`TauCeti/Analysis/ODE/LyapunovStability/Basic.lean`). Distances in `ℝ × ℝ` are Mathlib's sup
    distance; ω-limit sets, and whether `infDist` to a set tends to `0`, do not depend on the
    choice of norm.
 2. **Energy.** `W(x, y) = (x² + y²)/2`. Along a solution, `(W ∘ γ)' = −x f(x)`.
@@ -88,30 +89,29 @@ in 4.1.
 
 ### 1.2 Forward solutions
 
-Prove `forwardSolutions_lienardField`: let `f` be continuously differentiable and `c` a constant
-with `x f x ≥ −c` for all `x`. For every `z` there is a forward solution from `z`; two forward
+`forwardSolutions_lienardField`, a consequence of Tau Ceti and Mathlib and not a target; proved
+in `Suggested.lean`: let `f` be continuously differentiable and `c` a constant with
+`x f x ≥ −c` for all `x`. For every `z` there is a forward solution from `z`; two forward
 solutions from `z` agree on `[0, ∞)`; and every forward solution from `z` satisfies
-`x(t)² + y(t)² ≤ x(0)² + y(0)² + 2 c t` for `t ≥ 0`. (Proved here.)
+`x(t)² + y(t)² ≤ x(0)² + y(0)² + 2 c t` for `t ≥ 0`.
 
-Route.
+The proof in `Suggested.lean`, in three steps.
 1. *Energy bound.* For a forward solution, `W ∘ γ` has derivative `−x f(x) ≤ c` within `[0, ∞)`
    (Convention 2, chain rule), so `W(γ t) ≤ W(γ 0) + c t`
    (`image_le_of_deriv_right_le_deriv_boundary` against `W(γ 0) + c t`). The same holds on any
    interval `[0, T)` for a solution defined there.
-2. *Uniqueness.* Two forward solutions from `z` are continuous on `[0, T]` and stay in the
-   compact ball `{W ≤ W(z) + c T}`, on which the field is Lipschitz
-   (`LocallyLipschitzOn.exists_lipschitzOnWith_of_compact`); `ODE_solution_unique_of_mem_Icc_right`
-   makes them equal on `[0, T]`, for every `T`.
-3. *Existence.* Regard `ℝ × ℝ` as a manifold modelled on itself. The field, a `C¹` map of the
-   model space, is a `C¹` section of its tangent bundle (`contMDiff_iff_contDiff` with
-   `contMDiff_tangentBundleModelSpaceHomeomorph_symm`). Tau Ceti's `maximalIntegralCurve` from
-   `z` is an integral curve on the open interval `maximalIntegralCurveInterval`, which contains
-   `0` (`zero_mem_maximalIntegralCurveInterval`), with value `z` there
-   (`maximalIntegralCurve_zero`); by `hasMFDerivWithinAt_iff_hasFDerivWithinAt` it is a solution
-   in the sense of Convention 1 on that interval. If the interval had a finite right end `T*`,
-   step 1 would keep the curve on its nonnegative part inside the compact ball
-   `{W ≤ W(z) + c T*}`, and `Ici_subset_maximalIntegralCurveInterval_of_isCompact_of_mapsTo`
-   would put `[0, ∞)` inside the interval, a contradiction. So the curve is a forward solution.
+2. *Uniqueness.* The field is `C¹`, so two forward solutions from `z` agree on `[0, ∞)`
+   (`TauCeti.eqOn_of_mem_forwardSolutions_of_contDiffAt`).
+3. *Existence.* Regard `ℝ × ℝ` as a manifold modelled on itself; the field is a `C¹` section of
+   its tangent bundle (`contMDiff_vectorSpace_iff_contDiff`). Tau Ceti's `maximalIntegralCurve`
+   from `z` solves the equation on its open interval of existence
+   `maximalIntegralCurveInterval` (`ContDiff.isIntegralCurveOn_maximalIntegralCurve`), which
+   contains `0` (`zero_mem_maximalIntegralCurveInterval`), with value `z` there
+   (`maximalIntegralCurve_zero`). Fix `T ≥ 0`. For every `u ∈ [0, T)` in the interval, `[0, u]`
+   lies in it, and step 1 on `[0, u]` puts the curve at time `u` in the compact set
+   `{x² + y² ≤ x(0)² + y(0)² + 2 |c| T}`; so
+   `mem_maximalIntegralCurveInterval_of_isCompact_of_mapsTo_Ico` puts `T` in the interval. Hence
+   the interval contains `[0, ∞)` and the curve is a forward solution.
 
 **Checks.**
 - The hypothesis holds with `c = 0` whenever `x f x ≥ 0`, and for `f x = μ (x³/3 − x)` with
@@ -120,13 +120,12 @@ Route.
   linear with eigenvalues `(1 ± i √3)/2`, so its nonzero solutions grow like `e^(t/2)` and the
   energy bound fails for every `c`; solutions still exist, the field being linear.
 
-*Needs:* Mathlib `image_le_of_deriv_right_le_deriv_boundary`, `ContDiff.locallyLipschitz`,
-`LocallyLipschitzOn.exists_lipschitzOnWith_of_compact`, `ODE_solution_unique_of_mem_Icc_right`,
-`contMDiff_iff_contDiff`, `contMDiff_tangentBundleModelSpaceHomeomorph_symm`,
-`hasMFDerivWithinAt_iff_hasFDerivWithinAt`; Tau Ceti `maximalIntegralCurve`,
-`maximalIntegralCurveInterval`, `zero_mem_maximalIntegralCurveInterval`,
-`maximalIntegralCurve_zero`, `isMIntegralCurveOn_maximalIntegralCurve`,
-`Ici_subset_maximalIntegralCurveInterval_of_isCompact_of_mapsTo`.
+*Needs:* Mathlib `image_le_of_deriv_right_le_deriv_boundary`,
+`contMDiff_vectorSpace_iff_contDiff`; Tau Ceti `TauCeti.forwardSolutions`,
+`TauCeti.eqOn_of_mem_forwardSolutions_of_contDiffAt`, `maximalIntegralCurve`,
+`maximalIntegralCurveInterval`, `ContDiff.isIntegralCurveOn_maximalIntegralCurve`,
+`zero_mem_maximalIntegralCurveInterval`, `maximalIntegralCurve_zero`,
+`mem_maximalIntegralCurveInterval_of_isCompact_of_mapsTo_Ico`.
 
 ### 1.3 The stable case
 
@@ -154,7 +153,8 @@ of `W`. In the first case `0 = x' = y − f 0 = y` for `t > 0`, and `y(0) = 0` b
 - `f = 0`: the harmonic oscillator. `x f x > 0` fails near `0`; every circle about the origin is
   a periodic orbit and the origin is not asymptotically stable.
 
-*Needs:* 1.1; LyapunovStabilityOfODEs 3.4 and its definitions 1.1 to 1.3. (Proved here.)
+*Needs:* 1.1; LyapunovStabilityOfODEs 3.4; Tau Ceti `TauCeti.IsGloballyAsymptoticallyStable`.
+(Proved here.)
 
 ### Examples
 
@@ -162,8 +162,9 @@ The damped oscillator, `f x = x³`, the harmonic oscillator, and the linear fiel
 
 ### Dependencies
 
-Mathlib ODE uniqueness, comparison and Lipschitz API; Tau Ceti maximal integral curves;
-LyapunovStabilityOfODEs 3.4.
+1.2 uses Mathlib's comparison lemma and Tau Ceti's forward solutions, their uniqueness and
+maximal integral curves; 1.3 uses LyapunovStabilityOfODEs 3.4 and Tau Ceti's global asymptotic
+stability.
 
 ## Layer 2: the half-return map
 
@@ -449,7 +450,7 @@ Route (proved here).
    `C¹` in `w` with continuous derivative, `2π`-periodic, and it and its `w`-derivative are
    bounded by constants `M > 0` and `L` (continuous, compactly supported in `w`, periodic in `t`;
    `HasCompactSupport.exists_bound_of_continuous` on one period). By the bound on the derivative
-   it is `L`-Lipschitz in `w` for every `t` (`lipschitzWith_of_nnnorm_fderiv_le`), so its mean
+   it is `L`-Lipschitz in `w` for every `t` (`lipschitzWith_of_nnNorm_fderiv_le`), so its mean
    `χ(w) ḡ(w)` is `L`-Lipschitz (PeriodicAveragingForODEs PA2.1, `averagedField_lipschitz`).
    Let `C = 2 · 2π · M + 4 · 2π · L · M · H · e^(L H)` with `H = 4`, the constant
    of PeriodicAveragingForODEs PA3.3 (`averaging_bound`).
@@ -498,7 +499,7 @@ Route (proved here).
 *Needs:* 1.2, 2.1, 2.3, 2.4, 3.1, 4.1; PeriodicAveragingForODEs PA2.1 (`averagedField_lipschitz`),
 PA2.2 (`exists_global_timeDependent`), PA3.3 (`averaging_bound`) and its definitions
 `averagedField`, `averagedTrajectory`; Mathlib `ContDiffBump`,
-`HasCompactSupport.exists_bound_of_continuous`, `lipschitzWith_of_nnnorm_fderiv_le`,
+`HasCompactSupport.exists_bound_of_continuous`, `lipschitzWith_of_nnNorm_fderiv_le`,
 `ODE_solution_unique_of_mem_Icc_right`; Tau Ceti `TauCeti.eq_flowOfLipschitz_of_isIntegralCurveOn`.
 (Proved here.)
 
@@ -523,11 +524,19 @@ It takes from other roadmaps on main:
   equation and the van der Pol oscillator among the subjects it does not treat, and this roadmap
   treats them. Its straight transversals and the Poincaré–Bendixson theorem for locally
   Lipschitz planar fields (8.1, 8.2) are not restated.
-- LyapunovStabilityOfODEs (3.4, the Barbashin–Krasovskii theorem, and its definitions 1.1 to
-  1.3, copied verbatim) for the stable case.
+- LyapunovStabilityOfODEs (3.4, the Barbashin–Krasovskii theorem) for the stable case.
 - PeriodicAveragingForODEs (PA2.1, PA2.2, PA3.3) for the amplitude estimate; that roadmap does
   not assert infinite-time accuracy, and the route of 4.2 uses it only on a fixed slow-time
   interval, the periodicity of the cycle doing the rest.
+
+Already in the libraries: forward solutions, Lyapunov stability and global asymptotic stability
+(`TauCeti.forwardSolutions`, `TauCeti.IsLyapunovStable`, `TauCeti.IsGloballyAsymptoticallyStable`
+in `TauCeti/Analysis/ODE/LyapunovStability/Basic.lean`), the uniqueness of forward solutions of a
+`C¹` field (`TauCeti.eqOn_of_mem_forwardSolutions_of_contDiffAt`, same file), and the maximal
+integral curve `maximalIntegralCurve` with the escape lemma
+`mem_maximalIntegralCurveInterval_of_isCompact_of_mapsTo_Ico`
+(`TauCeti/Geometry/Manifold/IntegralCurve/Maximal.lean`) used for existence in 1.2; with them
+1.2 is a consequence of Tau Ceti and Mathlib, proved in `Suggested.lean`, and not a target.
 
 Not treated here:
 - Existence of a periodic orbit under Teschl's (i) to (iii) without the monotonicity (iv). In
@@ -541,21 +550,12 @@ Not treated here:
   treated there.
 
 Prior formalization. The Poincaré–Bendixson theorem was formalized in Isabelle/HOL by Immler and
-Tan (Archive of Formal Proofs, entry *Poincaré–Bendixson*); its `Examples` theory proves the
-existence of a limit cycle for a radially symmetric cubic field and for a glycolysis model, by
-trapping regions checked with ODE numerics, and contains no Liénard system or van der Pol
-equation. Among the public Lean collections searched (atlas-lean, LeanPool, math-proof/lemma,
-Math-Formalization, formal-conjectures, cslib-frontier, physlib, qatlib, lean-CA, lean-CKMA,
-lean-NASC, LeanForControl, CORALean, powerlib-personal) none states Liénard's theorem or the
-van der Pol limit cycle. CORALean runs a floating-point reachability example on the van der Pol
-equation, and powerlib-personal proves first-order averaging for a Duffing–Mathieu oscillator in
-a rotating frame it calls van der Pol coordinates; neither concerns the targets here. atlas-lean
-proves a Poincaré–Bendixson theorem in Lean (`MathlibExt/Dynamics/PoincareBendixson.lean`,
-`MathlibExt.Dynamics.PoincareBendixsonWanted.poincare_bendixson`: for a `C¹` field on the
-Euclidean plane, a bounded forward orbit has an equilibrium in its ω-limit set or that set is the
-range of a nonconstant periodic solution); the route here takes that step from PoincareBendixson
-8.3. LeanPool's `Hilbert16` folder proves a lower bound for the number of hyperbolic limit cycles
-of polynomial vector fields of given degree, which is not a statement about Liénard systems.
+Tan (Archive of Formal Proofs, entry *Poincaré–Bendixson*); its examples prove limit cycles for a
+radially symmetric cubic field and a glycolysis model, not for a Liénard system. The atlas-lean
+project proves a Poincaré–Bendixson theorem for continuously differentiable fields on the
+Euclidean plane in Lean (the theorem poincare_bendixson in
+`MathlibExt/Dynamics/PoincareBendixson.lean`); the route here takes that step from
+PoincareBendixson 8.3.
 
 ## Exact supplier contracts
 
@@ -563,27 +563,36 @@ of polynomial vector fields of given degree, which is not a statement about Lié
 
 - `IsIntegralCurve`, `IsIntegralCurveOn` (`Mathlib.Analysis.ODE.Basic`);
   `ODE_solution_unique_of_mem_Icc`, `ODE_solution_unique_of_mem_Icc_right`
-  (`Mathlib.Analysis.ODE.Gronwall`): equality of two solutions on `[a, b]` with the field
+  (`Mathlib.Analysis.ODE.ExistUnique`): equality of two solutions on `[a, b]` with the field
   `K`-Lipschitz on sets containing them.
 - `ContDiff.locallyLipschitz`; `LocallyLipschitzOn.exists_lipschitzOnWith_of_compact`.
 - `image_le_of_deriv_right_le_deriv_boundary` (comparison with a bound whose right derivative
   dominates); `intermediate_value_Icc`; `intervalIntegral.integral_comp_mul_deriv` (change of
   variables); `intervalIntegral.integral_mono_on`; `IsCompact.exists_mapClusterPt`;
   `Metric.infDist`.
-- `contMDiff_iff_contDiff`, `contMDiff_tangentBundleModelSpaceHomeomorph_symm`,
-  `hasMFDerivWithinAt_iff_hasFDerivWithinAt` (`Mathlib.Geometry.Manifold`).
+- `contMDiff_vectorSpace_iff_contDiff` (`Mathlib.Geometry.Manifold.VectorBundle.Tangent`): a
+  field on a normed space is a `C¹` section of the tangent bundle exactly when it is `C¹`.
 - `ContDiffBump`, `HasCompactSupport.exists_bound_of_continuous`,
-  `lipschitzWith_of_nnnorm_fderiv_le` (a bound on the derivative gives a Lipschitz constant).
+  `lipschitzWith_of_nnNorm_fderiv_le` (a bound on the derivative gives a Lipschitz constant).
 
 ### From Tau Ceti
 
+- `TauCeti.forwardSolutions`, `TauCeti.IsLyapunovStable`, `TauCeti.IsGloballyAsymptoticallyStable`,
+  `TauCeti.eqOn_of_mem_forwardSolutions_of_contDiffAt`
+  (`TauCeti.Analysis.ODE.LyapunovStability.Basic`): the curves `γ` with `γ 0 = z` and
+  `IsIntegralCurveOn γ (fun _ ↦ F) (Set.Ici 0)`; Lyapunov stability and global asymptotic
+  stability, both of which ask for a forward solution from every relevant point; two forward
+  solutions from one point agree on `[0, ∞)` when `F` is `C¹` at the points the first visits.
 - `maximalIntegralCurve`, `maximalIntegralCurveInterval`,
   `zero_mem_maximalIntegralCurveInterval`, `maximalIntegralCurve_zero`,
-  `isMIntegralCurveOn_maximalIntegralCurve`,
-  `Ici_subset_maximalIntegralCurveInterval_of_isCompact_of_mapsTo`
+  `mem_maximalIntegralCurveInterval_of_isCompact_of_mapsTo_Ico`
   (`TauCeti.Geometry.Manifold.IntegralCurve.Maximal`): for a `C¹` field on a boundaryless
   manifold modelled on a complete space, the maximal integral curve through `x`, and the
-  statement that it is defined on `[0, ∞)` when its nonnegative part stays in a compact set.
+  statement that the interval of existence contains `c ≥ 0` when the curve maps its part in
+  `[0, c)` into a compact set.
+- `ContDiff.isIntegralCurveOn_maximalIntegralCurve` (`TauCeti.Analysis.ODE.APrioriBound`): for a
+  `C¹` field on a normed space, the maximal integral curve solves `x' = v x` on its interval of
+  existence.
 - `TauCeti.flowOfLipschitz`, `TauCeti.eq_flowOfLipschitz_of_isIntegralCurveOn`
   (`TauCeti.Dynamics.Flow.OfLipschitz`): for `v` Lipschitz, a curve with `γ' = v(γ)` on a set
   containing the interval between `0` and `t` agrees at `t` with the flow of `v` from `γ 0`.
@@ -598,13 +607,14 @@ of polynomial vector fields of given degree, which is not a statement about Lié
 
 ### From TauCetiRoadmap.LyapunovStabilityOfODEs
 
-- 1.1 to 1.3 `forwardSolutions`, `IsLyapunovStable`, `IsGloballyAsymptoticallyStable`, copied
-  verbatim.
 - 3.4 `isGloballyAsymptoticallyStable_of_lyapunov`: `f` `C¹`, `V` differentiable, zero at `x₀`,
   positive elsewhere, tending to infinity along the cocompact filter, with
   `fderiv ℝ V x (f x) ≤ 0` everywhere, and every forward solution along which that derivative
   vanishes for `t ≥ 0` constant at `x₀`; then `x₀` is globally asymptotically stable. Used in
-  1.3.
+  1.3. That roadmap's forward solutions, Lyapunov stability and global asymptotic stability
+  (its 1.1 to 1.3) are defined there by the same terms as `TauCeti.forwardSolutions`,
+  `TauCeti.IsLyapunovStable` and `TauCeti.IsGloballyAsymptoticallyStable`, so its conclusion is
+  the statement of 1.3.
 
 ### From TauCetiRoadmap.PeriodicAveragingForODEs
 
