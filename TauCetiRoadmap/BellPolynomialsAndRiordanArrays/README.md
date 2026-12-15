@@ -96,7 +96,7 @@ leading term `h'(0)ᵏ tᵏ` of `hᵏ` contributes (`PowerSeries.coeff_mul`).
 **Checks.**
 - `(2 + t, 3t + t²)` has diagonal `2, 6, 18, 54, 162` (`d(0) h'(0)ⁿ` for `n ≤ 4`).
 - At `n = k = 0` every array has entry `d(0)`.
-- `(d, 0)` has the single nonzero column `d`.
+- Column 0 of `(d, 0)` is the coefficient sequence of `d`, and all its other columns vanish.
 - Negative control: `(1, 1 + t)`, with `h(0) ≠ 0`, has entry `1` at `(0, 3)` and is not lower
   triangular.
 
@@ -457,7 +457,9 @@ weight `∑ |B| = n`; scaling multiplies it by `∏_B a b^|B| = aᵏ bⁿ`.
 
 **Checks.**
 - Every monomial of `B_{n,k}` for `n ≤ 7` has degree `k` and weight `n`.
-- `B_{5,2}(ab xᵢ … ) = a² b⁵ B_{5,2}` symbolically.
+- `B_{5,2}((a bⁱ xᵢ)ᵢ) = a² b⁵ B_{5,2}(x)` symbolically.
+- Negative control: scaling every `xᵢ` by the same `a b`, without the exponent `i`, fails. At
+  `a = 1`, `b = 2` and all `xᵢ = 1` it gives `2² · 15 = 60`, not `2⁵ · 15 = 480`.
 - Negative control: `a⁵ b²`, with the exponents exchanged, fails at `(5, 2)`.
 
 ### 4.4 The recurrence and powers of a series
@@ -848,10 +850,12 @@ Owned here:
 - Sheffer sequences with their delta operators over a `ℚ`-algebra are
   [SpecialFunctionsOrthogonalPolynomialsGeneral] 10.3, which defines them by the generating
   function `f(t) exp(x u(t))` with `f(0) = 1`, `u(0) = 0` and `u'(0) = 1`, and characterizes them
-  by the delta operator `ū(D)`. By the row-polynomial corollary of 6.2, the row polynomials of
-  `[g, f]` with `g(0) = 1`, `f(0) = 0` and `f'(0) = 1` are Sheffer for `g` and `f` in that sense;
-  row `n` has degree `n`, since `[g, f]_{n,n} = g(0) f'(0)ⁿ = 1`. This roadmap restates neither
-  the definition nor the characterization.
+  by the delta operator `ū(D)`. By the row-polynomial corollary of 6.2, over a nontrivial
+  `ℚ`-algebra the row polynomials of `[g, f]` with `g(0) = 1`, `f(0) = 0` and `f'(0) = 1` are
+  Sheffer for `g` and `f` in that sense; row `n` has degree `n`, since
+  `[g, f]_{n,n} = g(0) f'(0)ⁿ = 1 ≠ 0`. Over the zero algebra every row is the zero polynomial, so
+  the degree condition fails. This roadmap restates neither the definition nor the
+  characterization.
 - The Sheffer correspondence of exponential Riordan arrays with umbral composition, polynomials of
   binomial type and the umbral group are FiniteOperatorCalculus, Layers 3, 4 and 6, which consumes
   1.1, 2.1, 2.3 and 6.1–6.4.
@@ -966,9 +970,9 @@ Owned here:
 
 ## Beyond this roadmap
 
-- **Generalized Riordan arrays** with respect to a sequence `(cₙ)` and double Riordan arrays
-  (Shapiro et al., §§6.2 and 6.5), of which the ordinary and exponential arrays are the cases
-  `cₙ = 1` and `cₙ = 1/n!`.
+- **Generalized Riordan arrays** with respect to a sequence `(cₙ)` of nonzero constants, with
+  entries `(cₙ/cₖ) [tⁿ] g fᵏ`, and double Riordan arrays (Shapiro et al., §§6.2 and 6.5). The
+  ordinary and exponential arrays are the cases `cₙ = 1` and `cₙ = n!` of the former.
 - **Production matrices** and the characterization of exponential Riordan arrays by them
   (Shapiro et al., Theorem 6.1, p. 126, and Theorem 6.2, p. 128).
 - **The Riordan group as a Lie group** over `ℝ` or `ℂ` (Shapiro et al., §3.3, p. 64, a remark)
