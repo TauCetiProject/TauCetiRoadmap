@@ -1,35 +1,56 @@
-<!--tauceti-status:v1 {"roadmap":"RelativisticQuantumFieldTheory","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675","ts":"2026-12-04T23:25:46Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"rest of §0.1 (rational case, dimensionful Hamiltonian and dilation comparison) and all of §0.2–§0.9","state":"partial"},{"id":"Layer 1","state":"unassessed"},{"id":"Layer 2","state":"unassessed"},{"id":"Layer 3","state":"unassessed"},{"id":"Layer 4","state":"unassessed"},{"id":"Layer 5","state":"unassessed"},{"id":"Layer 6","state":"unassessed"},{"id":"Layer 7","state":"unassessed"},{"id":"Layer 8","state":"unassessed"},{"id":"Layer 9","state":"unassessed"},{"id":"Layer 10","state":"unassessed"},{"id":"Layer 11","state":"unassessed"}],"readme_sha":"9dbab51ad6ac72bb0ac0dfcfef473fed510fa5a968943df34110b13e9d09ed8e","roadmap":"RelativisticQuantumFieldTheory","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+<!--tauceti-status:v1 {"roadmap":"RelativisticQuantumFieldTheory","to_sha":"e615ac61a44bf1f2784c9f056ba69b98363710c5","ts":"2026-12-15T10:12:07Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"§0.1 rational case, energy relation, Hamiltonian; §0.4 Hadamard/Schur; §0.5; Fourier transforms and LF-test version of 1/(x±i0) in §0.9","state":"partial"},{"id":"Layer 1","remaining":"Klein–Gordon retarded and advanced Green operators and the flat hyperbolic Cauchy theory (§1.1–§1.2)","state":"untouched"},{"id":"Layer 2","remaining":"Lorentz-group extension and spinor bundles, rotation and boost lifts, C and T maps, Dirac adjoint, one-particle space","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"§5.16 holomorphy, fourfold continuation and essential singularity; §5.14 W = log Z and effective action; graph combinatorics of §5.2–§5.13","state":"partial"},{"id":"Layer 6","state":"unassessed"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"unassessed"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"}],"readme_sha":"708a5677b93f08c86ba15bd07c7715d989d4cb71cfed76dc1ee50644e0819766","roadmap":"RelativisticQuantumFieldTheory","to_sha":"e615ac61a44bf1f2784c9f056ba69b98363710c5"}-->
 # Status: RelativisticQuantumFieldTheory
 
-This file documents the status of the RelativisticQuantumFieldTheory roadmap up until `cf3aa02` (2026-12-04T23:25:46Z). There may have been subsequent updates.
+This file documents the status of the RelativisticQuantumFieldTheory roadmap up until `e615ac6` (2026-12-15T10:12:07Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** This is the first report on this roadmap, and the only work it can confirm is the unit lattice of natural units, the first part of Layer 0 §0.1. No layer is complete. The causal Green operators, spinors, free fields, axiomatic frameworks, perturbation theory, renormalization and scattering layers (1–11) are not established here, so this report makes no claim about them either way.
+**At a glance.** Three pieces are in place. In Layer 0 these are the natural-units lattice of §0.1 and the real-line boundary values of §0.9 on Schwartz space. Layer 2 has the Dirac-matrix and Spin(3,1) conventions. Layer 5 now has the asymptotic half of the zero-dimensional quartic model. Searches of the tree find nothing for the causal Green operators, free fields, axiomatic frameworks, Euclidean reconstruction, scattering, Shale implementability or the spin-2 field.
 
 ### Named results
 
-- **Natural units as a quotient** — after quotienting the mass, length and time exponents by the speed and action vectors (setting c = ℏ = 1), what remains is exactly the mass dimension a − b − c, [identifying the quotient with the coefficients](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/DimensionalAnalysis/NaturalUnits.html#TauCeti.NaturalUnits.quotientEquiv); two dimensions coincide in natural units exactly when their [mass dimensions agree](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/DimensionalAnalysis/NaturalUnits.html#TauCeti.NaturalUnits.quotient_mk_eq_mk_iff).
-- **Speed, action and mass form a unit basis** — the three exponent vectors have [determinant one](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/DimensionalAnalysis/NaturalUnits.html#TauCeti.NaturalUnits.det_unitBasis), so every dimension has unique exponents in them, not just a rational combination.
-- **Uniqueness of the reduced Compton wavelength** — a product ℏ^a m^b c^d with integer exponents has the dimension of a length only for the exponents of [ℏ/(mc)](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/DimensionalAnalysis/NaturalUnits.html#TauCeti.NaturalUnits.zpow_mul_zpow_mul_zpow_eq_div_of_eq_length), and then it equals ℏ/(mc).
+- **The Sokhotski–Plemelj formula** — as ε → 0⁺ the functions 1/(x ± iε) converge in 𝓢′(ℝ) to PV(1/x) ∓ iπδ ([`tendsto_toTemperedDistribution_inv_add_mul_I`](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/TemperedDistribution/PrincipalValue.html#TemperedDistribution.tendsto_toTemperedDistribution_inv_add_mul_I)).
+- **Asymptotic perturbation theory for the quartic integral** — on the closed half-plane Re g ≥ 0 and for every source j, Z(j, g) differs from the first N terms of its perturbation series by at most |g|^N/(24^N N!) ∫ φ^{4N} e^{−φ²/2 + Re(j)φ} dφ ([`norm_quarticIntegral_sub_sum_le`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Gaussian/QuarticIntegral.html#TauCeti.norm_quarticIntegral_sub_sum_le)).
+- **Divergence of the quartic perturbation series** — at zero source the series Σ aₙ(0) gⁿ is not summable for any nonzero g, so it has radius of convergence zero ([`not_summable_quarticCoefficient_zero_mul_pow`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Gaussian/QuarticIntegral.html#TauCeti.not_summable_quarticCoefficient_zero_mul_pow)).
+- **Natural units as a quotient** — quotienting the mass, length and time exponents by the speed and action vectors leaves exactly the mass dimension a − b − c ([`quotientEquiv`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/DimensionalAnalysis/NaturalUnits.html#TauCeti.NaturalUnits.quotientEquiv)).
+- **Lorentz covariance of the Dirac matrices** — the matrices satisfying {Γ^μ, Γ^ν} = 2η^{μν} for η = diag(1, −1, −1, −1) transform as a vector under the Weyl action of Spin(3,1) ([`sum_smul_diracGamma_mul_diracWeyl`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CliffordAlgebra/Dirac/Covariance.html#TauCeti.sum_smul_diracGamma_mul_diracWeyl)).
 
 ### Notable definitions and infrastructure
 
-- The [mass dimension](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/DimensionalAnalysis/NaturalUnits.html#TauCeti.NaturalUnits.massDimension), defined as the mass coordinate in the speed-action-mass basis. It is the grading that later layers use for engineering dimensions and power counting.
-- The [coordinatewise semilinear map](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Pi/Map.html#LinearMap.compLeftSemilinear) and the induced [change of coefficients on the natural-unit quotients](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/DimensionalAnalysis/NaturalUnits.html#TauCeti.NaturalUnits.quotientMap). Because these commute with the identification, the construction moves between coefficient rings, which is what the roadmap's integer-to-rational comparison needs.
+- The [principal value PV(1/x)](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/TemperedDistribution/PrincipalValue.html#TemperedDistribution.principalValueInv), a tempered distribution given by the odd-part integral. It and its boundary values are the one-variable inputs for §1.8 and for the product checks of §6.5 and §6.8.
+- The [quartic integral](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Gaussian/QuarticIntegral.html#TauCeti.quarticIntegral) Z(j, g) = ∫ exp(−φ²/2 − gφ⁴/24 + jφ) dφ, together with its [perturbative coefficients](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Gaussian/QuarticIntegral.html#TauCeti.quarticCoefficient). The continuation of §5.16 and the computations of §5.14 are stated about these.
+- The [inclusion of test functions into Schwartz space](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/TestFunction/Schwartz.html#TestFunction.toSchwartzMapCLM) and the [complex-linear extension of distributions](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/ComplexPairing.html#Distribution.complexPairing). They supply the carriers of §0.2.
 
 ### Roadmap coverage
 
-Layer 0 is partial. In §0.1, the integer unit lattice, its quotient, the determinant-one basis and the uniqueness of ℏ/(mc) are in place, over a general coefficient ring. Still missing from §0.1 are the explicit rational specialisation, the conversion of the relativistic energy relation, the dimensionful free Hamiltonian and its dilation comparison. Nothing for §0.2–§0.9 (test functions and distributions, one-variable primitives, the angular Fourier transform, Gaussian integration and the real-line boundary values) is established here. Layers 1–11 are unassessed: this report sees only one pull request and has no earlier reports to draw on.
+**Layer 0 is partial.**
+
+- §0.1 has the integer lattice, the quotient, the unit basis and the uniqueness of the Compton wavelength ℏ/(mc). Not found: the explicit rational case, the energy relation, the dimensionful Hamiltonian and its dilation comparison.
+- Most of §0.2 is present, but the e^{1/x²} nonextension example was not found.
+- §0.9 is done on Schwartz tests, including the [jump relation](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/TemperedDistribution/PrincipalValue.html#TemperedDistribution.invAddI0_sub_invSubI0) 1/(x + i0) − 1/(x − i0) = −2πiδ. Not found: the version on compactly supported tests, and the Fourier transforms of the boundary values.
+- Not found: the Schwartz Hadamard and Schur lemmas of §0.4, and the no-Lebesgue-measure theorem of §0.5.
+
+**Layer 2 is partial.** The gamma convention, chirality, Spin(3,1) ≅ SL₂(ℂ) and covariance are in place. Nothing was found for the Lorentz-group extension, spinor bundles, rotation and boost lifts, the Dirac adjoint or the one-particle space.
+
+**Layer 5 is partial.** In §5.16, integrability exactly on Re g ≥ 0, the Gaussian value at g = 0, the asymptotic remainder bound and radius zero are proved. The analytic continuation is not. Searches found nothing for §5.14's W = log Z and effective action, nor for the graph combinatorics and Hopf algebras of §5.2–§5.13.
+
+**Layers 1, 3, 4, 7, 8, 10 and 11 are untouched.**
+
+**Layers 6 and 9 are unassessed.** Their own targets have not been checked one by one.
 
 ## The frontier
 
-- **The dimensionful free Hamiltonian** — define H_ℏ = −ℏ²Δ/(2m) on its self-adjoint domain and prove the dilation identity D_ℏ H_ℏ D_ℏ⁻¹ = H₀ as closed operators, with the matching identity for the evolution groups. This needs QuantumFoundations §8.1–§8.2 (coordinate-change unitaries and H₀ with its domain) and the Schrödinger carrier of §0.2.
-- **The rational unit quotient** — specialise the quotient to ℚ coefficients and record compatibility with the integer quotient under ℤ → ℚ. The change-of-coefficients maps already in place should make this short. It is needed for half-integer engineering dimensions in Layer 6.
-- **The relativistic energy relation** — convert E_p² = c²|p|² + m²c⁴ to natural units. This is a small remaining item of §0.1.
-- **Test functions and distributions (§0.2)** — the continuous inclusion of compactly supported smooth tests into Schwartz space, the complex-linear extension of distributions to complex tests, and the sign convention for distributional derivatives. Most of the later analytic layers are built on these carriers.
-- **The remaining Layer 0 carriers (§0.3–§0.9)** — one-variable primitives and point jets, the angular Fourier transform with Plancherel, finite-dimensional Gaussian integration, and the real-line boundary values. These are the carriers that Layer 1's Green operators and scalar distributions build on.
+- **The quartic continuation (§5.16)** — what remains:
+  - joint continuity of Z, holomorphy for Re g > 0 and entire dependence on j;
+  - the rotated integral F(ζ, j) on the fourfold cover g = ζ⁴, with order-four monodromy;
+  - the proof that ζ = 0 is an essential singularity.
+
+  `Suggested.lean` states the continuation as `quarticContinuation_continuation`.
+- **W = log Z and the one-loop effective action (§5.14)** — selection of connected graphs, the Legendre relation, and the expansions of W and Γ to first order in λ, including the mass correction −λφ²/4.
+- **Fourier transforms of the boundary values (§0.9)** — F_p(1/(x − i0)) = 2πi·1_{p<0} and its partner, f₋ + f₊ = δ, converted to Mathlib's 2π-normalised transform.
+- **Boundary values on compactly supported tests (§0.9)** — the same limits on the LF test space, in the compact-convergence dual topology.
+- **Klein–Gordon causal Green operators (§1.1–§1.2)** — existence and uniqueness of retarded and advanced solutions, stated in `Suggested.lean` as `existsUnique_retardedSolution` and `existsUnique_advancedSolution`.

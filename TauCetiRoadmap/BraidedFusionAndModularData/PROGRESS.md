@@ -1,0 +1,12 @@
+# Progress log: BraidedFusionAndModularData
+
+An append-only record of what landed on the BraidedFusionAndModularData roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"654e9dddfe2b8abc4cd6e8484882c91d8d19d4ee","prs":[59782],"roadmap":"BraidedFusionAndModularData","to_sha":"bc7cb2e1eadb2c76f818a520eb6957b25df51b1f"}-->
+## BraidedFusionAndModularData: 2026-12-15 to 2026-12-15 (`654e9dd` to `bc7cb2e`)
+
+The roadmap's first contribution defines the modular data of a braided spherical category over ℂ (TauCeti#59782). The unnormalized S-matrix [`sMatrix`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Braided/Modular/SMatrix.html#TauCeti.sMatrix) takes as its entry `S_ij` the trace of the double braiding of chosen simple representatives. It comes with the basic identities of Layer 1.1: [symmetry](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Braided/Modular/SMatrix.html#TauCeti.sMatrix_comm) `S_ij = S_ji`, [duality](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Braided/Modular/SMatrix.html#CategoryTheory.Iso.sMatrix_eq_of_iso_rightDual) `S_i'j' = S_ij` for dual classes, the [unit row](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Braided/Modular/SMatrix.html#TauCeti.sMatrix_classOf_unit) `S_0j = d_j`, and [independence of the chosen representatives](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Braided/Modular/SMatrix.html#CategoryTheory.Iso.sMatrix_eq_of_iso). Duality rests on a trace lemma about double braidings of duals, [`leftTrace_braiding_comp_braiding_rightDual`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Pivotal/Braided.html#TauCeti.leftTrace_braiding_comp_braiding_rightDual), which says that this double braiding is a mate of the one on `Y ⊗ X` and so has the same trace.
+
+The same file defines the [duality matrix](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Braided/Modular/SMatrix.html#TauCeti.dualMatrix) `E` and the [T-matrix](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Braided/Modular/SMatrix.html#TauCeti.tMatrix) of inverse twists, following the roadmap's conventions. No identity about either one is proved yet. The character identities `h_j(i) = S_ij/d_j` that finish Layer 1.1 have not been proved, and neither has any result on centralizers or invertibility of `S`.
