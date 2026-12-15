@@ -40,6 +40,8 @@ Definitions:
 * `codeTerm`, `code`, `impCode`, `allCode`, `iSupCode`, `iInfCode`, `IsFormulaCode`: set codes of
   `L_{ω₁ω}` formulas, with conjunctions and disjunctions coded by the set of their members;
   `admissibleFragment κ A`: Tau Ceti's `Fragment` of formulas whose codes lie in `A` (§§4.1–4.2);
+* `SymbolCoding.withConstants`: the retagged coding of `L[[ℕ]]`; `AllConstants`,
+  `exhaustiveCoding`: a coding that uses every element of `A` (§4.2);
 * `IsLogicalAxiom`, `Derives T n φ`: the external infinitary Hilbert calculus (§4.3);
 * `InternalDerives κ A S n x`: the internal calculus on codes in `A`, with infinitary rules indexed
   by sets `u ∈ A` (§4.5);
@@ -47,21 +49,30 @@ Definitions:
 * `EpsLang`, `epsCoding`, `nameTerm`, `memω`, `membershipDiagram`, `epsTheory`, `zfMinus`: Jensen's
   `∈`-theories on `A` (§6.2); `epsMem`, `collapse`, `wfcCollapse`: the well-founded core of a model
   and its transitive collapse (§6.1);
+* `indicatorConj`: distinct sentences with one code (§5.4); `badA`, `unitSetStructure`,
+  `unitConstantsStructure`: a nontransitive set and a one-point model of its membership diagram
+  (§6.2);
 * `tupleCode`, `structCode`: set codes of a countable relational structure (§7.1).
 
 Not prototyped: the predicate language `set⁺` and relative admissibility (§0.4; the Layer 0–2
 statements here are the case of the empty predicate), the Mostowski collapse of §1.6 for arbitrary
 well-founded extensional relations, condensation (§2.4), relativization (§3.4), the `Δ₁`
 presentation of syntax and proof objects (§4.5), constant substitution in internal derivations
-(§4.5), admissible boundedness (§6.5) and Nadel's theorem as stated by Marker (§7.4). Layer 1 is
-stated for admissible sets; the roadmap states it for every model of `KP`.
+(§4.5), the bridge between HigherRecursionTheory indices and set codes (§5.4), admissible
+boundedness (§6.5), the neutrality of padding and Nadel's theorem as stated by Marker (§7.4).
+Layer 1 is stated for admissible sets; the roadmap states it for every model of `KP`.
 
 Proved: `KP.realize_collection` and `KP.realize_foundationSchema` (the sentences say what they
 should), `mem_of_pair_mem_left`, `mem_of_pair_mem_right`, the closure fields of
 `admissibleFragment`, `InternalDerives.mem` (internally derivable codes lie in `A`), the
 countability of the symbols of an admissible language on a countable set, the sentence form of
 `realize_iff_of_code_eq`, and `exists_countable_representative` (a theory with countably many
-codes has a countable subtheory with the same codes and models) from `realize_iff_of_code_eq`.
+codes has a countable subtheory with the same codes and models) from `realize_iff_of_code_eq`,
+and the Checks: the exhaustive coding is admissible and uses every element of `A`
+(`isAdmissibleLanguage_exhaustiveCoding`, `exhaustiveCoding_surjective`); codes are many-to-one
+(`indicatorConj_injective`, `code_indicatorConj`); the names need a transitive `A`
+(`membershipDiagram_badA_model`, `collapse_name_badA`); Tau Ceti's padding changes codes
+(`code_top_ne_code_bot`, `code_iInfAlong_unit_ne`).
 
 Admitted, with `sorry`: every other theorem below.
 -/
