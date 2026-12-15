@@ -578,16 +578,17 @@ descent, effective descent of affine morphisms, contracted products and `pushfor
 
 **Checks.**
 
-- (degenerate) For `f` the identity of `G`, `ι` identifies `P` with `P ×^G G`
-  (SchemeAndStackFoundations §1.16, `contractedProduct_trivial`), and `c_f` is the identity of
-  `P ×^G V′`.
+- (degenerate) For `f` the identity of `G`, `ι` identifies `P` with `P ×^G G`, being an
+  equivariant map of right `G`-torsors (SchemeAndStackFoundations §1.15, *Torsor.hom_isIso*), and
+  `c_f` is the identity of `P ×^G V′`.
 - (computation) For a character `χ : G → 𝔾_m` and the weight-one representation of `𝔾_m`, `c_χ`
   identifies `P ×^G χ` with the line bundle of the `𝔾_m`-torsor `P ×^G 𝔾_m`. For the frame torsor
   of a rank-`n` vector bundle `W` and `χ = det`, both are `det W`, by
   `[η, c] ↦ c·η(e₁) ∧ ⋯ ∧ η(e_n)`, which is the line-frame Check of 0.4 after `c_χ`.
-- (non-example) For `G = G′ = 𝔾_m`, `f` the identity, the trivial torsor and the weight-one
-  `V′`, the formula `[[t, g′], v] ↦ [t, g′⁻¹v]` is not well defined: the representatives `(t, g′)`
-  and `(t·2, g′/2)` of one point of `P′` give `[t, g′⁻¹v]` and `[t·2, 2g′⁻¹v] = [t, 4g′⁻¹v]`.
+- (non-example) For `G = G′ = 𝔾_m`, `f` the identity, the trivial torsor over `ℚ` and the
+  weight-one `V′`, the formula `[[t, g′], v] ↦ [t, g′⁻¹v]` is not well defined: the
+  representatives `(t, g′)` and `(t·2, g′/2)` of one point of `P′` give `[t, g′⁻¹v]` and
+  `[t·2, 2g′⁻¹v] = [t, 4g′⁻¹v]`.
 
 ### Examples
 
