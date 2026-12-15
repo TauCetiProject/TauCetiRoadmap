@@ -2,7 +2,7 @@
 
 **Summary.** This roadmap relates finite-length comodules to the coradical filtration of a coalgebra. It constructs socle and Loewy filtrations, the radical/annihilator comparison, pointed coalgebras and skew primitives, and the criterion that injectivity on the first coradical layer implies injectivity. For tensor categories with the Chevalley property, it proves the tensor-product Loewy-length bound and constructs the associated graded tensor category. For pointed Hopf algebras it gives the graded and generator comparisons with their precise hypotheses.
 
-NonsymmetricTannakaReconstruction supplies the native right-comodule realization and matrix coefficients. FiniteTensorAndExactModuleCategories supplies finite algebra models and tensor exactness. The native braided Hopf and centre APIs supply the structures used for Yetter–Drinfeld modules; the Nichols algebra development is a target here. Layers 0–1 establish filtrations and pointed coalgebras; Layer 2 treats tensor compatibility, Layer 3 gives pointed Hopf comparisons and Layer 4 gives the characteristic-zero cocommutative structure theorem.
+NonsymmetricTannakaReconstruction supplies the native right-comodule realization and matrix coefficients. FiniteTensorAndExactModuleCategories supplies finite algebra models and tensor exactness. NonsymmetricTannakaReconstruction supplies the Yetter–Drinfeld category; native braided Hopf and centre APIs supply its comparisons. General Nichols algebras are a target here. Layers 0–1 establish filtrations and pointed coalgebras; Layer 2 treats tensor compatibility, Layer 3 gives pointed Hopf comparisons and Layer 4 gives the characteristic-zero cocommutative structure theorem.
 
 ## Conventions
 
@@ -18,7 +18,7 @@ NonsymmetricTannakaReconstruction supplies the native right-comodule realization
 
 Construct socles as sums of simple subobjects and radicals as intersections of maximal subobjects in finite-length linear abelian categories. Construct their iterates, their maps under morphisms, the semisimplicity of successive layers and the least-length characterization. Prove invariance under exact equivalences and duality, and compatibility with finite sums, subobjects and quotients. Prove the finite-algebra descriptions by powers of the Jacobson radical.
 
-Source: EGNO §§1.3, 1.5 and 1.12. The additional comparisons and APIs stated here are roadmap targets.
+Source: EGNO §1.5 for length and §1.13, Definition 1.13.1 and the following Loewy-filtration discussion.
 
 *Needs:* Mathlib subobjects, finite length and abelian categories; FiniteTensorAndExactModuleCategories §0.1; ArtinAlgebras §2.3 for finite module envelopes.
 
@@ -26,11 +26,13 @@ Source: EGNO §§1.3, 1.5 and 1.12. The additional comparisons and APIs stated h
 
 ### 0.2 Wedges, coradicals and exhaustion
 
-Construct the wedge operation, its monotonicity and associativity and the coradical filtration. Prove that C₀ is cosemisimple, every element belongs to some Cₙ and Δ(Cₙ)⊆Σ_(i+j=n) Cᵢ⊗Cⱼ. For finite-dimensional C prove Cₙ=(rad(C*)^(n+1))⊥ and compare comodule socle layers with coefficient support in Cₙ. Establish compatibility with subcoalgebras and passage through finite-dimensional subcoalgebras; supply the local argument instead of identifying an infinite algebraic dual with a finite algebra.
+Construct the wedge operation, its monotonicity and associativity and the coradical filtration. Prove that C₀ is cosemisimple, every element belongs to some Cₙ and Δ(Cₙ)⊆Σ_(i+j=n) Cᵢ⊗Cⱼ. For finite-dimensional C prove Cₙ=(rad(C*)^(n+1))⊥ and prove Socⁿ⁺¹(M)=coaction⁻¹(M⊗Cₙ), with tensor inclusions interpreted by their images. Establish compatibility with subcoalgebras and passage through finite-dimensional subcoalgebras; supply the local argument instead of identifying an infinite algebraic dual with a finite algebra.
 
-Source: EGNO §1.13. The additional comparisons and APIs stated here are roadmap targets.
+The indexing is Socⁿ⁺¹(C)=Cₙ for the regular comodule; a group coalgebra has Soc¹(C)=C₀=C.
 
-*Needs:* §0.1; Tau Ceti Subcoalgebra, tensor products and finite-dimensional-subcoalgebra existence; NonsymmetricTannakaReconstruction §0.3 for matrix coefficients.
+Source: EGNO §1.13.
+
+*Needs:* §0.1; Tau Ceti Subcoalgebra and Subcoalgebra.exists_finiteDimensional_subcoalgebra_mem; Mathlib tensor products; NonsymmetricTannakaReconstruction §0.3 for matrix coefficients.
 
 ### 0.3 Functoriality and graded coalgebras
 
@@ -48,9 +50,9 @@ Prove the equivalence between pointedness and all simple comodules being one-dim
 C₁/C₀ ≅ ⊕_(g,h) Prim_(g,h)(C)/k(g−h),
 including the coactions, independence and exhaustive image statement. Give the correspondence with extensions of one-dimensional comodules, with the (g,h) orientation derived from the displayed right coaction. Prove that a pointed noncosemisimple coalgebra has a nontrivial skew primitive.
 
-Source: EGNO Corollary 1.13.6. The additional comparisons and APIs stated here are roadmap targets.
+Source: EGNO Corollary 1.13.6; Montgomery, Hopf algebras and their actions on rings, Theorem 5.4.1.
 
-*Needs:* §§0.1–0.2; NonsymmetricTannakaReconstruction §5.3 for group-like/weight-line comparison.
+*Needs:* §§0.1–0.2; Mathlib Coalgebra.IsSkewPrimitiveElem and skewPrimitive; NonsymmetricTannakaReconstruction §5.3 for group-like/weight-line comparison.
 
 **Check.** The group coalgebra has C₁=C₀. A nonzero multiple of g−h does not by itself exhibit a nontrivial extension.
 
@@ -58,7 +60,7 @@ Source: EGNO Corollary 1.13.6. The additional comparisons and APIs stated here a
 
 For a coalgebra map f:C→D prove that injectivity of f restricted to C₁ implies injectivity of f. Construct the kernel argument using the exhaustive filtration and the first nonzero layer. This criterion does not assume finite-dimensional C.
 
-Source: EGNO Proposition 1.13.8. The additional comparisons and APIs stated here are roadmap targets.
+Source: EGNO Proposition 1.13.8; Montgomery, Hopf algebras and their actions on rings, Theorem 5.3.1.
 
 *Needs:* §§0.2–0.3; linear kernels and quotient maps.
 
@@ -66,11 +68,11 @@ Source: EGNO Proposition 1.13.8. The additional comparisons and APIs stated here
 
 ### 2.1 The Chevalley property and Loewy lengths
 
-Define the semisimple full subcategory of a locally finite tensor category and prove the equivalence between the Chevalley property and its closure under tensor. Under that property prove
+For a locally finite tensor category with the Chevalley property prove
 Lw(X⊗Y)≤Lw(X)+Lw(Y)−1
-for nonzero X,Y, and give the zero-object cases separately. Build the filtration of X⊗Y from the socle filtrations and prove its layers semisimple. Prove that pointed tensor categories have the Chevalley property and that their simple classes form a group under tensor product.
+for nonzero X,Y, and give the zero-object cases separately. Build the filtration of X⊗Y from the socle filtrations and prove its layers semisimple. Prove conversely that the bound for simple nonzero X,Y implies the Chevalley property. Prove that pointed tensor categories have this property and their simple classes form a group under tensor product.
 
-Source: EGNO Definition 4.12.3 and Propositions 4.12.4 and 4.12.6. The additional comparisons and APIs stated here are roadmap targets.
+Source: EGNO Definition 4.12.3, Propositions 4.12.4 and 4.12.6 and Remark 4.12.7.
 
 *Needs:* §0.1; FiniteTensorAndExactModuleCategories §§0.2, 0.6; native rigid and simple-object APIs.
 
@@ -82,11 +84,11 @@ Source: EGNO §§4.12 and 5.11. The additional comparisons and APIs stated here 
 
 *Needs:* §§0.2–0.3, 2.1; NonsymmetricTannakaReconstruction §§0.2–0.3, 2.1–2.4.
 
-**Check.** A filtration formed without tensor-closed C₀ has no asserted multiplicative associated graded Hopf structure.
+**Check.** For H=k^{S₃} in characteristic 2, the two-dimensional simple k[S₃]-module V is projective and V⊗V contains the nonsimple projective cover of the unit. Thus V⊗V is not semisimple and H₀H₀ is not contained in H₀ (EGNO Exercise 4.12.8).
 
 ### 2.3 Classical Chevalley theorem
 
-For any group or Lie algebra over characteristic-zero k prove that tensor products of simple finite-dimensional representations are semisimple. Construct the finite-image algebraic envelopes and the solvable-radical/reductive reduction, prove the complete-reducibility comparisons needed by that reduction, and give scalar-extension/descent from an algebraic closure. Use the native group and Lie representation carriers. The proof supplies the Chevalley property for these actual representation categories without assuming every representation category is semisimple.
+For any group or Lie algebra over characteristic-zero k prove that tensor products of simple finite-dimensional representations are semisimple. Construct the Zariski closure of the joint group image and the algebraic envelope of the joint Lie action and the solvable-radical/reductive reduction, prove the complete-reducibility comparisons needed by that reduction, and give scalar-extension/descent from an algebraic closure. Use the native group and Lie representation carriers. The proof supplies the Chevalley property for these actual representation categories without assuming every representation category is semisimple.
 
 Source: EGNO Theorem 4.12.1. The algebraic-envelope, complete-reducibility and descent adapters are targets here and reuse existing representation theory.
 
@@ -96,19 +98,17 @@ Source: EGNO Theorem 4.12.1. The algebraic-envelope, complete-reducibility and d
 
 ### 3.1 Yetter–Drinfeld modules and Nichols algebras
 
-Use the native Yetter–Drinfeld/centre interface over a Hopf algebra with bijective antipode. For the left-left convention spell out
-δ(h⋅v)=h₁v₋₁S(h₃)⊗h₂⋅v₀
-and c(v⊗w)=v₋₁⋅w⊗v₀, and prove the compatibility with the native convention, tensor product and finite duals. Construct the braided tensor Hopf algebra T(V) with V primitive. Define the maximal homogeneous braided Hopf ideal I with I∩(k⊕V)=0 and the Nichols algebra B(V)=T(V)/I. Prove existence, the degree-zero/one identification, its generator and primitive properties and its universal comparison with pre-Nichols algebras. Construct graded morphisms and transport under braided equivalences.
+Use the left-left Yetter–Drinfeld category of NonsymmetricTannakaReconstruction §5.4. Check its conventions δ(h⋅v)=h₁v₋₁S(h₃)⊗h₂⋅v₀ and c(v⊗w)=v₋₁⋅w⊗v₀. Bijectivity of S is used for inverse braiding and rigid finite duals. Construct the braided tensor Hopf algebra T(V) with V primitive. Define the maximal homogeneous braided Hopf ideal I with I∩(k⊕V)=0 and B(V)=T(V)/I. Prove B(V)₀=k, B(V)₁=V, generation in degree one and Prim(B(V))=V. For every degree-one-generated graded braided Hopf algebra R with R₀=k, R₁=V construct its canonical quotient R→B(V). Construct graded maps and transport under braided equivalence.
 
-Source: EGNO §8.25. The additional comparisons and APIs stated here are roadmap targets.
+Source: EGNO §8.25; Andruskiewitsch–Schneider, Pointed Hopf algebras, Definition 2.1 and Proposition 2.2.
 
-*Needs:* Mathlib tensor algebras, direct sums and quotients; Tau Ceti braided Hopf and centre APIs; HopfBraidingAndDoubles §§3.1–3.2 for the native finite double/centre comparison.
+*Needs:* NonsymmetricTannakaReconstruction §5.4; Mathlib tensor algebras, direct sums and quotients; Tau Ceti braided Hopf and centre APIs; HopfBraidingAndDoubles §§3.1–3.2; HopfologicalAlgebra §7.3 for diagonal examples.
 
 ### 3.2 Degree-zero projection and bosonization
 
-For pointed H identify (gr H)₀ with k[G(H)], construct the inclusion and degree-zero Hopf projection, and form its braided coinvariant Hopf algebra R. Prove gr H≅R#k[G(H)] with explicit multiplication, comultiplication and antipode comparisons. Identify R₁ with the infinitesimal Yetter–Drinfeld module and construct the Nichols algebra comparison under the degree-one-generation hypothesis. Construct the canonical surjection R→B(R₁) in the degree-one-generated case, and prove it is an isomorphism under the additional primitive-space condition Prim(R)=R₁. A general pre-Nichols algebra is not silently identified with the Nichols algebra.
+For pointed H identify (gr H)₀=k[G(H)], construct its inclusion and degree-zero projection, and form the braided coinvariant Hopf algebra R. Prove gr H≅R#k[G(H)] with explicit multiplication, comultiplication and antipode. Identify R₁ with the infinitesimal braiding and prove Prim(R)=R₁ using that gr H is coradically graded. If R is generated by R₁, prove the quotient R→B(R₁) from §3.1 is an isomorphism. For a general pre-Nichols algebra that is not a coradically graded diagram, the primitive-space condition remains necessary.
 
-Source: EGNO §5.11. The additional comparisons and APIs stated here are roadmap targets.
+Source: EGNO Theorem 8.25.3, Proposition 8.25.5 and the discussion before Proposition 8.25.9; Andruskiewitsch–Schneider, Pointed Hopf algebras, §§1–2 and properties (a)–(b) before Definition 1.15.
 
 *Needs:* §§1.1, 2.2, 3.1; NonsymmetricTannakaReconstruction §5.4.
 
@@ -130,7 +130,7 @@ Give Prim(H) its commutator Lie algebra and construct the natural Hopf map U(Pri
 
 Source: EGNO Proposition 5.10.1. The additional comparisons and APIs stated here are roadmap targets.
 
-*Needs:* §1.2; Mathlib Lie algebras and universal enveloping algebras; Tau Ceti enveloping-algebra Hopf structure and PBW APIs.
+*Needs:* §1.2; Mathlib Lie algebras and universal enveloping algebras; Tau Ceti UniversalEnvelopingAlgebra.isPrimitiveElem_iff_mem_range_ι and primitiveEquiv, enveloping Hopf structure and PBW.
 
 ### 4.2 Cartier–Gabriel–Kostant decomposition
 
@@ -144,23 +144,29 @@ Source: EGNO Theorem 5.10.2. The additional comparisons and APIs stated here are
 
 ## Scope and ownership
 
-This roadmap owns Loewy/coradical comparisons, pointed first layers, the Chevalley filtration and the specified graded comparisons. NonsymmetricTannakaReconstruction owns reconstruction and bosonization; §3.1 owns the Nichols algebra interface and HopfBraidingAndDoubles owns the ordinary finite double. The pointed-generation conjectures in EGNO §5.11 are source context, not unconditional theorem targets.
+This roadmap owns Loewy/coradical comparisons, pointed first layers, the Chevalley filtration and the specified graded comparisons. NonsymmetricTannakaReconstruction owns reconstruction and bosonization; §3.1 owns B(V) for arbitrary Yetter–Drinfeld modules, with HopfologicalAlgebra §7.3 supplying its diagonal cases and HopfBraidingAndDoubles owns the ordinary finite double. The pointed-generation conjectures in EGNO §5.11 are source context, not unconditional theorem targets.
 
-Contribution author: Jin-Cheng Guu, jcguu95@gmail.com; aided by Muse Spark and Codex.
 
 ## Exact supplier contracts
 
-### From Tau Ceti and finite algebra models
+### From Mathlib and Tau Ceti
 
-Use native right comodules, subcoalgebras, matrix coefficients, finite-dimensional subcoalgebras and exact equivalences. Construct the coradical/Loewy adapters here. ArtinAlgebras supplies Jacobson-radical and finite envelope theory; §0.1 supplies its categorical transport.
+Use Mathlib subobjects, `Abelian`, `TensorProduct`, quotient modules, `DirectSum`, `Representation`, `LieModule` and `UniversalEnvelopingAlgebra`. `Coalgebra.IsSkewPrimitiveElem` and `Coalgebra.skewPrimitive` fix skew-primitive handedness. Tau Ceti's `Subcoalgebra`, `Subcoalgebra.exists_finiteDimensional_subcoalgebra_mem` and `Comodule.matrixCoefficientSubcoalgebra` supply finite coalgebra/matrix-coefficient carriers. `UniversalEnvelopingAlgebra.isPrimitiveElem_iff_mem_range_ι` and `primitiveEquiv` supply the enveloping primitive comparison. Coradical/wedge and Loewy adapters are constructed here.
 
-### From reconstruction and braided Hopf theory
+### From FiniteTensorAndExactModuleCategories and ArtinAlgebras
 
-Use NonsymmetricTannakaReconstruction §§0.2–0.3, 5.3–5.4 and 6.2–6.4. The graded projection in §3.2 is constructed here before using bosonization. Use the native braided Hopf and centre structures and HopfBraidingAndDoubles §§3.1–3.2 for its finite-double comparison. §3.1 constructs the Nichols universal property and §3.2 its coradical-filtration comparison.
+FiniteTensorAndExactModuleCategories §§0.1–0.2 and 0.6 supply finite abelian tensor data, projective tensor exactness and multitensor blocks. ArtinAlgebras §2.3 supplies finite module envelopes. §0.1 here transports socle/radical filtrations, rather than identifying them with a chosen algebra presentation by definition.
+
+### From NonsymmetricTannakaReconstruction
+
+§§0.2–0.3 and 2.1–2.4 supply finite coalgebra reconstruction; §5.3 group-like/weight-line comparison; §5.4 general Yetter–Drinfeld modules; §§6.2–6.4 pointed reconstruction. The graded projection, coinvariant diagram and general Nichols quotient are constructed here.
+
+### From HopfBraidingAndDoubles and HopfologicalAlgebra
+
+HopfBraidingAndDoubles §§3.1–3.2 supply finite-double and braided Hopf conventions. HopfologicalAlgebra §7.3 supplies diagonal/bicharacter Nichols examples and Taft bosonization. §3.1 here owns B(V) for arbitrary Yetter–Drinfeld modules, with those diagonal cases as comparisons.
 
 ## References
 
-- Etingof, Gelaki, Nikshych and Ostrik, Tensor Categories, AMS, 2015, §§1.9, 1.12–1.13, 4.12 and 5.9–5.11, especially Propositions 5.10.1 and 1.13.8 and Theorem 5.10.2.
-- Taft and Wilson, On antipodes in pointed Hopf algebras, Journal of Algebra 29 (1974).
-- Montgomery, Hopf Algebras and Their Actions on Rings, CBMS 82 (1993), coalgebra and pointed Hopf chapters.
-- Andruskiewitsch and Schneider, Pointed Hopf algebras, New Directions in Hopf Algebras (2002).
+- Etingof, Gelaki, Nikshych and Ostrik, Tensor Categories, AMS, 2015, §§1.5, 1.9, 1.12–1.13, 4.12, 5.9–5.11 and 8.25, especially Propositions 5.10.1 and 1.13.8 and Theorem 5.10.2.
+- Montgomery, Hopf Algebras and Their Actions on Rings, CBMS 82 (1993), Theorems 5.3.1 and 5.4.1.
+- Andruskiewitsch and Schneider, Pointed Hopf algebras, New Directions in Hopf Algebras (2002), §§1–2, Definition 2.1 and Proposition 2.2.

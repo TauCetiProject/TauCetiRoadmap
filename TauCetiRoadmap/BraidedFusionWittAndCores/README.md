@@ -10,65 +10,64 @@ TensorGroupActionsAndEquivariantization supplies local modules and de-equivarian
 - An étale algebra is commutative and separable. Connected means Hom(𝟙,A)≅k. Separability includes an A-bimodule section of multiplication and is not replaced by semisimplicity of the underlying object.
 - Right A-modules and their local subcategory use the actual relative tensor product. The braiding on all modules is not assumed.
 - C^rev has the same tensor category and inverse reversed braiding. Witt equivalence uses braided equivalences and actual Drinfeld centres, not equality of S/T matrices.
-- In a nondegenerate C a Lagrangian algebra is a connected étale algebra A with FPdim(A)²=FPdim(C), equivalently C_A^loc≃Vec_k once §1.1 is proved.
+- In a nondegenerate C a Lagrangian algebra is a connected étale algebra A with FPdim(A)²=FPdim(C), equivalently C_A^loc≃Vec_k once §1.2 is proved.
 - Completely anisotropic means there is no nontrivial connected étale algebra. Weak anisotropy of cores is specified with the acting symmetry group; it is a different condition.
-- Gauss-sum assertions carry their spherical/ribbon and positivity hypotheses explicitly.
+- Layers 1–3 concern nondegenerate braided fusion C (and D), with connected étale A whenever local modules are used. Layers 0 and 4 do not assume nondegeneracy.
+- Gauss-sum assertions with positivity are over ℂ with a positive spherical structure.
 
 ## Layer 0: étale algebra theory
 
 ### 0.1 Connected étale algebras and modules
 
-Construct algebra maps, bimodule sections, connected components, finite module categories and the dimension/corner comparisons for connected étale algebras in braided fusion categories. Prove module semisimplicity from separability. Construct the right-module tensor category, its rigid duals, free-module central functor and forgetful adjoints without assuming A transparent.
+Use CategoryTheory.MonObj and IsCommMonObj for algebra objects. Define separability by an A-bimodule section of multiplication. Construct algebra maps, connected components and finite right A-module categories; prove semisimplicity from separability. Construct the actual relative tensor product, rigid right-module category, free-module central functor and forgetful adjoints. Define local modules by the double-braiding equation and prove their braided fusion structure over the stated characteristic-zero field.
 
-Source: EGNO §8.8; DMNO étale algebras. The cited papers supply the detailed targets.
+Source: DMNO Definition 2.5, Proposition 2.7, Definition 3.1, §§3.3–3.4 and Lemma 3.11. EGNO §8.8 is a construction input.
 
-*Needs:* Mathlib algebra-object and separability APIs; TensorMoritaAndCentres §0.1; TensorGroupActionsAndEquivariantization §0.3 for locality and the balanced-product construction.
+*Needs:* Mathlib CategoryTheory.MonObj and IsCommMonObj; TensorMoritaAndCentres §0.1; TensorGroupActionsAndEquivariantization §0.3 for the balanced product and complex local-module convention.
 
 ### 0.2 Étale algebras in Deligne products
 
-Classify connected étale algebras in C⊠D by their intersections with C and D, their local-module data and the braided matching of the remaining fusion subcategories. Construct the algebra from this data and prove both inverse comparisons on algebra isomorphism classes. Prove the special case for completely anisotropic factors, including the graph algebra of a braided equivalence. State the matching with the reversed braiding explicitly.
+For braided fusion C,D classify connected étale algebras in C⊠D by connected étale A₁∈C and A₂∈D, fusion subcategories C₁⊂C_(A₁)^loc and D₁⊂D_(A₂)^loc, and a braided equivalence φ:C₁^rev≃D₁. Construct the algebra from this data, identify A₁=A∩(C⊠𝟙) and A₂=A∩(𝟙⊠D), prove exhaustion and uniqueness on the stated isomorphism classes, and prove FPdim(A)=FPdim(A₁)FPdim(A₂)FPdim(C₁). Prove that intersection with a fusion subcategory preserves étaleness. For completely anisotropic factors identify the resulting graph algebra.
 
-Source: EGNO §8.27.1; DMNO algebras in Deligne products. The cited papers supply the detailed targets.
+Source: Davydov–Nikshych–Ostrik, On the structure of the Witt group of braided fusion categories, Corollary 3.3, Lemma 3.5 and Theorem 3.6.
 
 *Needs:* §0.1; FiniteTensorAndExactModuleCategories §0.4; TensorGroupActionsAndEquivariantization §0.3.
 
 ## Layer 1: local modules and centres
 
-### 1.1 Nondegeneracy and dimension
+### 1.1 Module dimensions
 
-For nondegenerate C and connected étale A prove that C_A^loc is braided fusion and nondegenerate, and
-FPdim(C_A^loc)=FPdim(C)/FPdim(A)².
-Construct the inherited structures and all dimension comparisons, including FPdim(C_A)=FPdim(C)/FPdim(A). Extend the local-module construction from its complex supplier to the stated algebraically closed characteristic-zero field; the separability proof does not require a positive dimension or an additional chosen Frobenius form.
+For nondegenerate braided fusion C and connected étale A use §0.1's local braided fusion category and prove FPdim(C_A)=FPdim(C)/FPdim(A), with the regular/free-module comparison. The local-module nondegeneracy and squared dimension denominator are derived after the centre decomposition in §1.2.
 
-Source: EGNO §8.27.1; DMNO local modules. The cited papers supply the detailed targets.
+Source: DMNO Lemma 3.11 and Definition 3.12.
 
-*Needs:* §0.1; TensorGroupActionsAndEquivariantization §0.3; FiniteTensorAndExactModuleCategories §0.5; BraidedFusionAndModularData §§0.1, 1.2, 4.2.
+*Needs:* §0.1; FiniteTensorAndExactModuleCategories §0.5; BraidedFusionAndModularData §§0.1, 1.2, 4.2.
 
 ### 1.2 Centre decomposition and Lagrangian algebras
 
-Construct the braided equivalence
-Z(C_A)≃C⊠(C_A^loc)^rev.
-Prove that C is a fusion centre iff it contains a Lagrangian algebra, and that for the canonical algebra in a centre the reconstructed module category gives the stated centre equivalence. Keep this criterion distinct from the pointed-centre/Lagrangian-subcategory criterion. Give units, tensorators, half-braidings and the algebra comparison.
+For nondegenerate braided fusion C and connected étale A construct Z(C_A)≃C⊠(C_A^loc)^rev, including units, tensorators, half-braidings and the canonical algebra. Deduce that C_A^loc is nondegenerate and FPdim(C_A^loc)=FPdim(C)/FPdim(A)². Prove C is a fusion centre iff it contains a Lagrangian algebra, and reconstruct the corresponding module category and centre equivalence.
 
-Source: EGNO §8.27.1; DMNO centre decomposition. The cited papers supply the detailed targets.
+Source: DMNO Corollaries 3.30, 3.32 and 4.1, Remark 4.3, Definition 4.6 and Proposition 4.8.
 
 *Needs:* §1.1; TensorMoritaAndCentres §§3.1–3.3; BraidedFusionAndModularData §§0.2, 1.2, 2.3.
+
+**Check.** For C=Z(Vec_G) and its canonical algebra A of FP dimension |G|, FPdim(C_A^loc)=|G|²/|G|²=1.
 
 ## Layer 2: the Witt group
 
 ### 2.1 Equivalence and operations
 
-Define C∼D by existence of a fusion category A and a braided equivalence C⊠D^rev≃Z(A). Prove reflexivity, symmetry and transitivity with constructed witnesses. Prove equivalence with having braided equivalent local-module categories for connected étale algebras in C and D. Form the quotient, prove tensor-product well-definedness, associativity, commutativity, unit Vec and inverse C^rev. Supply the centre-of-product comparison and the group laws on the actual witnesses.
+For nondegenerate braided fusion C,D define C∼D by existence of a fusion category A and a braided equivalence C⊠D^rev≃Z(A). Prove reflexivity, symmetry and transitivity with constructed witnesses. Prove equivalence with having braided equivalent local-module categories for connected étale algebras in C and D. Form the quotient, prove tensor-product well-definedness, associativity, commutativity, unit Vec and inverse C^rev. Supply the centre-of-product comparison and the group laws on the actual witnesses.
 
-Source: EGNO §8.27.1; DMNO Witt equivalence. The cited papers supply the detailed targets.
+Source: DMNO Definition 5.1, Lemma 5.3, Corollary 5.9 and Proposition 5.15. EGNO §8.27.1 is a survey.
 
 *Needs:* §§0.2, 1.1–1.2; TensorMoritaAndCentres §§2.1–2.2, 3.1–3.2.
 
 ### 2.2 Witt reduction by étale algebras
 
-Prove [C]=[C_A^loc], invariance under braided equivalence, and triviality of the class exactly for fusion centres. Prove dimension bounds FPdim(A)²≤FPdim(C) and compatibility with products and iterated condensation. Construct the iterated algebra and prove that its local modules agree with successive local modules.
+For nondegenerate braided fusion C and connected étale A prove [C]=[C_A^loc], invariance under braided equivalence, and triviality of the class exactly for fusion centres. Prove dimension bounds FPdim(A)²≤FPdim(C) and compatibility with products and iterated condensation. Construct the iterated algebra and prove that its local modules agree with successive local modules.
 
-Source: EGNO §8.27.1; DMNO Witt reduction. The cited papers supply the detailed targets.
+Source: DMNO Propositions 5.4, 5.8 and 3.16 for iterated algebras.
 
 *Needs:* §§1.1–1.2, 2.1.
 
@@ -76,27 +75,31 @@ Source: EGNO §8.27.1; DMNO Witt reduction. The cited papers supply the detailed
 
 ### 3.1 Existence and uniqueness
 
-Choose a connected étale algebra of maximal FP dimension, proving existence by the finite possible multiplicity vectors under the dimension bound. Prove its local-module category is completely anisotropic. Use the product-algebra classification to prove that two completely anisotropic Witt-equivalent categories are braided equivalent. Establish the corresponding uniqueness on isomorphism classes, not uniqueness of a chosen algebra object.
+For nondegenerate braided fusion C choose a connected étale algebra of maximal FP dimension, proving existence by the finite possible multiplicity vectors under the dimension bound. Prove its local-module category is completely anisotropic. Use the product-algebra classification to prove that two completely anisotropic Witt-equivalent categories are braided equivalent. Establish the corresponding uniqueness on isomorphism classes, not uniqueness of a chosen algebra object.
 
-Source: EGNO §8.27.1; DMNO completely anisotropic representatives. The cited papers supply the detailed targets.
+Source: DMNO Definition 5.10, Lemma 5.12, Theorem 5.13 and Corollary 5.14.
 
-*Needs:* §§0.2, 2.1–2.2; finite simple families and positive FP dimensions.
+*Needs:* §§0.2, 2.1–2.2; FiniteTensorAndExactModuleCategories §0.5 for finite simple families and FP positivity.
 
 ### 3.2 Pointed Witt classes and Ising examples
 
-Compare the pointed Witt subgroup with nondegenerate metric finite abelian groups modulo metabolic forms. Construct orthogonal sums, inverses, isotropic reduction and the injective metric-group-to-category comparison. Prove prime-primary decomposition and compute the odd-prime pieces and the 2-primary piece with explicit forms and relations. Construct the needed Ising braidings and their positive spherical structures. For Ising categories construct the pointed representative of the square of the Witt class and prove its exact order 16, using the positive spherical Gauss sum as the lower-order obstruction.
+Use TauCeti.FiniteQuadraticModule, IsMetabolic, primaryDecomposition and nonempty_isometry_iff_bilinear_isometry_and_gaussSign_eq, as recorded by IntegralLattices milestones 1G–1H. Along a specified compatible root-of-unity embedding ℚ/ℤ→k× compare these forms with the k×-valued metric groups of ConcreteFusionCategories §2.1. Construct the metric Witt quotient, product and inverse, isotropic reduction and its injective map to the categorical Witt group.
 
-Source: EGNO §8.27.1; DMNO pointed and Ising examples. The cited papers supply the detailed targets.
+Compute its prime-primary pieces: W_pt(2)≅ℤ/8⊕ℤ/2; W_pt(p)≅ℤ/4 for p≡3 mod 4; W_pt(p)≅ℤ/2⊕ℤ/2 for p≡1 mod 4. Give explicit cyclic metric generators and relations, using square and nonsquare parameters at odd p. For Ising braidings construct a pointed metric ℤ/4 representative of the square of the Witt class and prove this pointed class has order 8. Injectivity of W_pt→W then gives exact order 16 for the Ising class. Over ℂ also compute the positive spherical Gauss-sum comparison.
 
-*Needs:* §§2.1–2.2, 3.1; ConcreteFusionCategories §§2.1–2.2, 3.1–3.2; BraidedFusionAndModularData §§3.1, 4.1; PivotalSpherical §6.3. The quadratic-form classification and its categorical adapters are constructed here.
+Source: DMNO §5.3, Proposition 5.17, Lemma 5.27 and §6.4 item (3); DGNO Lemma B.24.
+
+*Needs:* §§2.1–2.2, 3.1; Tau Ceti FiniteQuadraticModule, IsMetabolic, primaryDecomposition and quadratic-module classification; ConcreteFusionCategories §§2.1–2.2, 3.1–3.2; BraidedFusionAndModularData §§3.1, 4.1; PivotalSpherical §6.3 for the complex Gauss-sum comparison.
+
+**Check.** The semion form on ℤ/2 with q(1)=i has Witt order 8. It is not a centre, since a Lagrangian algebra would have FP dimension √2.
 
 ## Layer 4: braided cores
 
 ### 4.1 Maximal Tannakian subcategories and the core
 
-For a braided fusion C choose a maximal Tannakian subcategory E≃Rep(G), prove existence using finite simple subsets, and construct its de-equivariantization with the braided G-crossed structure. Define the core as the neutral component and identify it with (E′)_G. Retain the action of G and its image Γ in braided autoequivalence classes. Construct the centralizer, neutral-component and equivariantization comparisons.
+For a braided fusion C choose a maximal Tannakian subcategory E≃Rep(G), prove existence using finite simple subsets, and construct its de-equivariantization with the braided G-crossed structure. Define the core as the neutral component and identify it with (E′)_G by TensorGroupActionsAndEquivariantization §3.2. Prove that the Tannakian fusion subcategory is Rep(G) for a finite group, refining the affine-group-scheme reconstruction. Retain the action of G and its image Γ in braided autoequivalence classes. Construct the centralizer, neutral-component and equivariantization comparisons.
 
-Source: EGNO §8.27.3; DGNO cores. The cited papers supply the detailed targets.
+Source: DGNO Definition 5.8, Remark 5.10 and Proposition 4.56(i); EGNO §8.27.3 is a survey.
 
 *Needs:* BraidedFusionAndModularData §§0.1, 4.2; TannakianCategories §4.4; TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.1–3.2.
 
@@ -112,22 +115,27 @@ Source: EGNO §8.27.3; DGNO Theorem 5.9, Proposition 5.14, Corollary 5.15 and §
 
 ## Scope and ownership
 
-This roadmap owns categorical Witt equivalence, anisotropic representatives, pointed Witt comparisons and braided cores. FusionArithmeticAndLifting owns group-theoretical recognition. FusionExtensionsAndBrauerPicard owns Brauer–Picard and G-extension obstruction theory. Physical anyon models and general braid-image finiteness conjectures are outside these targets.
+This roadmap owns categorical Witt equivalence, anisotropic representatives, braided cores and the finite-quadratic-module Witt quotient that IntegralLattices leaves to a successor. Its carriers and primary classification are the native Tau Ceti ones. FusionArithmeticAndLifting owns group-theoretical recognition. FusionExtensionsAndBrauerPicard owns Brauer–Picard and G-extension obstruction theory. Physical anyon models and general braid-image finiteness conjectures are outside these targets.
 
-Contribution author: Jin-Cheng Guu, jcguu95@gmail.com; aided by Muse Spark and Codex.
 
 ## Exact supplier contracts
 
-### From modules, actions and centres
+### From Mathlib and Tau Ceti
 
-Use actual local right modules, balanced tensor products, coherent finite-group actions, centralizers and centre reconstruction. §§0.1 and 1.1 supply the separability and general-field refinements rather than inheriting the more restrictive Frobenius hypotheses of the complex local-module example.
+Use `CategoryTheory.MonObj` and `IsCommMonObj` for algebra objects; §0.1 constructs separability and general-field local right modules. Tau Ceti's `FiniteQuadraticModule`, `IsMetabolic`, `primaryDecomposition` and finite quadratic-module classification (the carriers used by IntegralLattices milestones 1G/1H) supply the pointed arithmetic side. §3.2 constructs its Witt quotient and comparison with metric categories, not another quadratic-module classification.
 
-### From concrete fusion and modular data
+### From FiniteTensorAndExactModuleCategories, TensorMoritaAndCentres and TensorGroupActionsAndEquivariantization
 
-Use metric pointed categories, Ising constructions and positive spherical Gauss sums under their real hypotheses. §3.2 constructs the quadratic-form quotient and the explicit Witt relations.
+FiniteTensorAndExactModuleCategories §§0.4–0.5 supplies finite Deligne products and FP dimension. TensorMoritaAndCentres §§0.1, 2.1–2.2 and 3.1–3.3 supplies balanced tensor products, Morita and centre reconstruction. TensorGroupActionsAndEquivariantization §§0.3, 2.1–2.2 and 3.1–3.2 supplies the complex local-module convention, de-equivariantization and its faithful neutral-component action. §0.1 here generalizes the local-module construction to algebraically closed characteristic-zero fields without importing extra Frobenius data as a hypothesis.
+
+### From ConcreteFusionCategories, BraidedFusionAndModularData, PivotalSpherical and TannakianCategories
+
+ConcreteFusionCategories §§2.1–2.2 and 3.1–3.2 supplies metric pointed and Ising examples. BraidedFusionAndModularData §§0.1–0.2, 1.2, 2.3, 3.1 and 4.1–4.2 supplies centralizers, centre nondegeneracy, twists and Gauss data. PivotalSpherical §6.3 supplies canonical positive structures only in the complex comparison; the algebraic Ising Witt relation is proved separately. TannakianCategories §4.4 supplies Tannakian recognition for the core.
 
 ## References
 
 - Etingof, Gelaki, Nikshych and Ostrik, Tensor Categories, AMS, 2015, §8.27.1 and §8.27.3, with §§8.8 and 8.23 as construction inputs.
 - Davydov, Müger, Nikshych and Ostrik, [The Witt group of non-degenerate braided fusion categories](https://arxiv.org/html/1009.2117), Journal für die reine und angewandte Mathematik 677 (2013), especially §§3–5 and Theorem 5.13.
 - Drinfeld, Gelaki, Nikshych and Ostrik, [On braided fusion categories I](https://arxiv.org/html/0906.0620), Selecta Mathematica 16 (2010), §5 for cores and their symmetry images.
+
+- Davydov, Nikshych and Ostrik, [On the structure of the Witt group of braided fusion categories](https://arxiv.org/html/1109.5558), Selecta Mathematica 19 (2013), §3.2.

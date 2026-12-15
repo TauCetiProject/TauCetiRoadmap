@@ -15,7 +15,7 @@ ribbon compatibility and the fusion centre. Existing braided and centre APIs
 are reused. TensorMoritaAndCentres supplies broader centre comparisons but
 is not needed to derive Verlinde from a modular category. Layers 0–1 build
 centralizers and S-data; Layers 2–3 prove modular identities and the centre
-example, followed by Gauss sums and the projective modular-group action.
+example, followed by Gauss sums and the projective modular-group action. Layer 4 proves finite-order twists and projective character estimates: its pivot-free assertions are over algebraically closed characteristic-zero fields, and its positive spherical S-entry assertions are over ℂ.
 
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
@@ -24,6 +24,7 @@ mathematical sources. Drafting was AI-assisted.
 
 ## Conventions
 
+- Write L²(X)=Xᘁᘁ for the double left dual, with its specified tensorator.
 - Use the existing fusion, braided, pivotal and spherical APIs. A fusion
   subcategory is full and replete, closed under tensor, duals, finite sums
   and direct summands, and contains the unit.
@@ -75,7 +76,7 @@ For simple X,Y define projective centralization by double braiding being λ·id_
 
 **Check.** In a pointed braided category every pair of simples projectively centralizes; the ordinary centralizer still detects bicharacter value one.
 
-Source: [EGNO] §8.22; [DGNO] §§3–4.
+Source: [EGNO] §8.22; [DGNO] Lemma 3.15, Definitions 3.18–3.19 and Propositions 3.22 and 3.25.
 
 ## Layer 1: S-data and nondegeneracy
 
@@ -84,7 +85,7 @@ Source: [EGNO] §8.22; [DGNO] §§3–4.
 Under a spherical structure, construct `S`, prove symmetry, duality and
 unit-row formulas, and show independence of simple representatives.
 Establish the multiplicative character identities
-`h_j(i)=S_ij/d_j`, consuming `TauCeti.leftDim_ne_zero_of_simple` for nonvanishing and the
+`h_j(i)=S_ij/d_j`, using simple-dimension nonvanishing from PivotalSpherical §6.9 and the
 fusion-coefficient relation. Distinguish the ordinary trace-pairing
 nondegeneracy from invertibility of this matrix.
 *Needs:* Layer 0, existing spherical traces and split Grothendieck ring;
@@ -167,56 +168,49 @@ balancing; [EGNO] §8.15, especially Proposition 8.15.4.
 
 ### 3.2 Projective modular action
 
-For modular `C`, prove `(ST)^3 = τ- S²` and `S⁴ = dim(C)² I`, using the inverse-twist
-convention above. Construct the projective `SL₂(ℤ)` representation through
-its presentation, with `s ↦ S/sqrt(dim C)` and `t ↦ T`.
-Do not assert a canonical linear lift or congruence-kernel theorem.
-*Needs:* 3.1, FuchsianOrbifolds Layer 2 for the PSL₂ quotient, and the
-SL₂ presentation and central-extension comparison constructed in this target;
-[EGNO] Theorem 8.16.1. Construct the homomorphism to the projective linear group of
-`ℂ^(SimpleClasses C)`, prove its generators satisfy the group relations,
-and prove here the presentation
-`SL₂(ℤ)=⟨s,t | (st)³=s², s⁴=1⟩` of [EGNO] (8.63), using the
-PSL₂ quotient supplied by FuchsianOrbifolds Layer 2 and a central
-extension comparison. This is a definite target, not a conditional
-library assumption; a projective representation need not factor through
-PSL₂ since the dual permutation need not be scalar.
+For modular C, prove (ST)^3=τ₋S² and S⁴=dim(C)²I, using the inverse-twist convention. Use the native Tau Ceti presentation and lift of SL₂(ℤ) to construct the homomorphism to the projective linear group of ℂ^(SimpleClasses C), with s↦S/sqrt(dim C) and t↦T. Verify the presentation relations on these matrices. A projective representation need not factor through PSL₂ because the dual permutation need not be scalar; no canonical linear lift or congruence-kernel theorem is asserted.
+
+Source: [EGNO] Theorem 8.16.1 and presentation (8.63).
+
+*Needs:* §3.1; Tau Ceti `ModularGroup.slPresentation` and `ModularGroup.slLift`; the projectivization of the matrix action constructed here.
 
 ## Layer 4: finite-order twists and projective character estimates
 
 ### 4.1 Vafa finite-order theorem
 
-For a ribbon fusion category over an algebraically closed characteristic-zero field, prove that every simple twist scalar is a root of unity and that one positive integer N annihilates all twist scalars. Derive the integral Vafa relations from braiding and associator actions on the actual fusion multiplicity spaces, prove the exponent-matrix argument and construct the common exponent. Give the scalar-extension comparison with the complex trace conventions. No nondegeneracy, positivity or canonical choice of a linear modular action is assumed in this finite-order statement.
+For a ribbon fusion category over an algebraically closed characteristic-zero field, prove that every simple twist is a root of unity, with one positive integer N such that θ_X^N=id_X for all simple X. No nondegeneracy or positive spherical assumption is imposed. Derive the Vafa relations from associativity, braiding and ribbon equations, prove the integer-relation rank statement and deduce the common exponent.
+
+Source: [EGNO] Theorem 8.18.1 and Corollary 8.18.2(i); Vafa, Toward classification of conformal theories, Physics Letters B 206 (1988).
 
 *Needs:* Tau Ceti ribbon, associator, simple-family and fusion-multiplicity APIs; Mathlib integer matrices and roots of unity; PivotalSpherical §10.1 for the spherical/ribbon comparison.
 
-**Check.** A symmetric fusion category with a ribbon twist is included; singularity of S is not an obstruction to the finite-order theorem.
-
-Source: [EGNO] §8.17; Vafa, Toward classification of conformal theories (1988).
-
 ### 4.2 Centralizer dimensions and projective character criteria
 
-For nondegenerate braided fusion C prove D″=D and FPdim(D)FPdim(D′)=FPdim(C). Prove the transparent-centre correction FPdim(D)FPdim(D′)=FPdim(C)FPdim(D∩C′) for general braided fusion categories in characteristic zero. Prove the adjoint/commutator centralizer identities, spelling out their double-centralizer hypotheses, and derive the symmetric and Lagrangian dimension consequences. The pivot-free statements use the centre and dimension comparisons; they do not assume that every braided fusion category has a pivotal structure.
+For nondegenerate braided fusion C prove D″=D and FPdim(D)FPdim(D′)=FPdim(C). For general braided fusion C in characteristic zero prove FPdim(D)FPdim(D′)=FPdim(C)FPdim(D∩C′). Prove the adjoint/commutator centralizer identities with their double-centralizer hypotheses, and derive the symmetric and Lagrangian dimension consequences.
 
-Under a spherical structure over ℂ, prove the S-entry characterization of projective centralization with its scalar value and all required positivity hypotheses. In an integral braided fusion category use its canonical positive spherical structure and prove the coprime-dimension criterion: relatively prime integer FP dimensions of simples X,Y imply that they projectively centralize. Construct the cyclotomic/algebraic-integer and character estimates needed for this criterion. If a centre or sphericalization is used, construct the functors and prove descent to the original category.
+Over ℂ prove that a weakly integral fusion category is pseudo-unitary (EGNO Proposition 9.6.5 and Corollary 9.6.6). Use PivotalSpherical §6.3 for its canonical spherical structure with positive simple dimensions d_X=FPdim(X). In this structure prove |s_XY|=d_Xd_Y iff the double braiding on X⊗Y is a nonzero scalar. For integral braided fusion C and simples with coprime integer FP dimensions prove the dichotomy: X,Y projectively centralize or s_XY=0. Construct the cyclotomic/algebraic-integer estimates; if a centre or sphericalization is used, prove the required comparison and descent.
 
-*Needs:* §§0.1–0.3, 1.1–1.2, 2.1–2.3, 3.1–3.2, 4.1; FiniteTensorAndExactModuleCategories §0.5; PivotalSpherical §§6.3, 6.8–6.9.
+Source: [EGNO] Theorems 8.21.1 and 8.21.5, Corollary 8.21.7, Lemma 8.22.1, Propositions 8.22.5–8.22.6, Corollary 8.22.7 and Lemma 9.15.1; [DGNO] Theorems 3.10 and 3.14 and Propositions 3.22 and 3.25.
 
-Source: [EGNO] §§8.20–8.22 and Proposition 9.15.1; [DGNO] §§3–4.
+*Needs:* §§0.1–0.3, 1.1–1.2, 2.1–2.3, 4.1; FiniteTensorAndExactModuleCategories §0.5; PivotalSpherical §§6.3, 6.8–6.9.
+
+**Check.** In Z(Rep(S₃)), X=(e,ρ) for the two-dimensional irreducible ρ and Y=(τ,1) on the transposition class have FP dimensions 2 and 3. Their S-entry is zero because χ_ρ(τ)=0; they do not projectively centralize.
 
 ### 4.3 Normalized S-data without a pivotal structure
 
 For a braided fusion category choose a natural isomorphism ψ_X:X→L²(X), not assumed monoidal, with unit normalization. Construct the positive and negative double-dual traces Tr₊ and Tr₋ and nonzero simple dimensions d₊(X),d₋(X). Define the mixed partial trace and
 s̃_XY=(Tr₋⊗Tr₊)(c_(Y,X)c_(X,Y))/(d₋(X)d₊(Y)).
-Prove independence of ψ by its scalar change on simple classes, independence of representatives, and the comparison with the spherical S-matrix. Construct the Drinfeld natural isomorphism and extend simple choices to the whole category rather than assuming a pivotal structure exists.
+Prove independence of ψ by its scalar change on simple classes, independence of representatives, and the comparison with the spherical S-matrix. Use TauCeti.drinfeldNatIso for the right double dual and transport through left/right cancellation to the chosen left double-dual functor L²; construct and extend simple choices to the whole category rather than assuming a pivotal structure exists.
 
 Let F_YZ:Y⊗Z→L²(Y⊗Z) be the double-dual tensorator applied to ψ_Y⊗ψ_Z, and a_YZ=ψ_(Y⊗Z)⁻¹F_YZ. Define T^W_YZ as the trace of g↦a_YZ g on Hom(W,Y⊗Z). Prove the transformation factor α_Yα_Z/α_W under ψ↦ψα and define
 Ñ^W_YZ=d₊(W)T^W_YZ/(d₊(Y)d₊(Z)).
 Prove ψ-independence, vanishing outside ordinary fusion support, existence of choices giving integer T, and T=N under a spherical monoidal ψ. Prove the generalized Verlinde identity s̃_XY s̃_XZ=Σ_W Ñ^W_YZ s̃_XW. Compare invertibility of this normalized matrix with the native trivial-transparent-centre definition and the spherical modular criterion.
 
+For the integer-T choices use the canonical spherical pivotalization, choose one lift of each simple, and identify T with the difference of the multiplicities of its two signed lifts in each tensor product. This supplies the argument that EGNO Remark 8.19.4 asserts without proof.
+
 Source: [EGNO] Definitions 8.19.1–8.19.2, Remark 8.19.4 and Lemma 8.19.5, equations (8.67)–(8.72), and the nondegeneracy criterion of §8.20.
 
-*Needs:* §§0.1, 1.2; PivotalSpherical §6.1 for double-dual traces and nonzero simple squared norms; Tau Ceti Drinfeld isomorphisms, left/right dual cancellation, finite Hom spaces and partial traces; Mathlib matrix and linear trace APIs.
+*Needs:* §§0.1, 1.2; PivotalSpherical §§6.1, 6.8–6.9 for double-dual traces, simple squared norms and canonical spherical pivotalization; Tau Ceti Drinfeld isomorphisms, left/right dual cancellation, finite Hom spaces and partial traces; Mathlib matrix and linear trace APIs.
 
 **Check.** A natural ψ that is not monoidal need not have T=N. Normalization makes S̃ invariant without silently asserting a pivotal or spherical structure.
 
@@ -305,9 +299,11 @@ Verlinde argument.
 
 [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
 Mathematical Surveys and Monographs 205, AMS, 2015, §§8.6, 8.13–8.16,
-8.19–8.20, especially Proposition 8.14.2, Corollary 8.14.4,
+8.18–8.22 and 9.15, especially Proposition 8.14.2, Corollary 8.14.4,
 Theorem 8.16.1 and Proposition 8.20.12.
 
 - [DGNO] V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik,
-  *On braided fusion categories I*, arXiv:0906.0620, Proposition 3.7
+  *On braided fusion categories I*, arXiv:0906.0620, Proposition 3.7 and §3
   for the pivot-free general characteristic-zero criterion.
+
+- Vafa, *Toward classification of conformal theories*, Physics Letters B 206 (1988).

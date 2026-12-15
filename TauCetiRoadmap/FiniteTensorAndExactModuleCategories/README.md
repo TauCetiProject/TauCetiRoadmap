@@ -173,15 +173,15 @@ foundation has no dependency on a fibre functor or a centre theorem.
 
 ### 0.6 Units, multitensor blocks and unit extensions
 
-For a locally finite k-linear abelian rigid monoidal category with bilinear tensor product, prove that its tensor unit is semisimple. Decompose it as a finite sum of pairwise nonisomorphic simple objects 𝟙_i, prove 𝟙_i⊗𝟙_j=0 for i≠j and 𝟙_i⊗𝟙_i≅𝟙_i, and construct the mutually orthogonal unit idempotents. For finite multitensor categories construct C_ij=𝟙_i⊗C⊗𝟙_j, the direct-sum decomposition of C, the block tensor products and the duality C_ij↔C_ji. Prove the zero-product and nonzero-product statements with the matched middle index, and characterize indecomposable multitensor blocks. Use the native sum-of-units API and prove its comparison with this decomposition.
+For a locally finite k-linear abelian rigid monoidal category with bilinear tensor product, prove the unit is semisimple. Decompose it into finitely many pairwise nonisomorphic simples `𝟙_i`, prove `𝟙_i⊗𝟙_j=0` for i≠j and `𝟙_i⊗𝟙_i≅𝟙_i`, and construct the orthogonal unit idempotents. For finite multitensor categories construct `C_ij=𝟙_i⊗C⊗𝟙_j`, their abelian direct-sum decomposition, tensor products `C_ij⊗C_jl→C_il` and duality `C_ij↔C_ji`. Unmatched-middle products vanish; matched-middle products of nonzero objects are nonzero. Prove `C_ij≠0` is an equivalence relation on unit indices, its classes give the indecomposable multitensor summands, and C is indecomposable iff every `C_ij` is nonzero.
 
-For a finite tensor category in characteristic zero, prove Ext¹_C(𝟙,𝟙)=0, expressed as splitting of every short exact sequence 0→𝟙→E→𝟙→0, and compare with the native Ext group. This statement does not extend to arbitrary characteristic. Compare the one-sided-rigidity theorem for finite linear ring categories with simple unit with QuasiHopfAlgebrasAndTwists §1.2, which owns that construction.
+For a finite tensor category in characteristic zero prove `Ext¹_C(𝟙,𝟙)=0`, as splitting of every `0→𝟙→E→𝟙→0`, and compare with the native Ext group. Summands of the unit are not identified with the predicate for sums of copies of the whole unit.
 
-*Needs:* Mathlib abelian, linear, simple-object, biproduct and rigid-category APIs; Tau Ceti CategoryTheory.Monoidal.SumOfUnits; §§0.1–0.2 for finite projectives and tensor exactness; QuasiHopfAlgebrasAndTwists §1.2 for the one-sided-rigidity comparison.
+Source: [EGNO] Theorems 4.3.1, 4.3.8 and 4.4.1; Remark 4.3.4 and Exercises 4.3.3, 4.3.6 and 4.3.11(1) for the block statements.
 
-**Check.** For Rep_k(C_p) in characteristic p, the unit has a nontrivial self-extension. The characteristic-zero hypothesis is essential.
+*Needs:* Mathlib abelian, linear, Simple, biproduct and RigidCategory APIs; §§0.1–0.2 for finite projectives and tensor exactness.
 
-Source: [EGNO] §§4.3–4.4 and 4.8, especially Theorems 4.3.1, 4.3.8 and 4.4.1 and the multitensor block decomposition.
+**Check.** In `Vec_k⊕Vec_k`, the unit summand `(k,0)` is not a sum of copies of `(k,k)`. In `Rep_k(C_p)` in characteristic p the unit has a nontrivial self-extension.
 
 ## Layer 1: module actions and module functors
 
@@ -348,7 +348,7 @@ assume characteristic-zero global-dimension nonvanishing.
 
 [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
 Mathematical Surveys and Monographs 205, AMS, 2015, §§1.8, 1.11, 3.3,
-4.2, 4.5–4.6, 6.1–6.2, 7.1–7.3, 7.5–7.6, 7.8–7.10 and 7.12, with
+4.2–4.6, 6.1–6.2, 7.1–7.3, 7.5–7.6, 7.8–7.10 and 7.12, with
 [the authors’ corrections dated November 8, 2026](https://math.mit.edu/~etingof/EGNOcorr.pdf),
 especially the p. 9 correction to Definition 1.8.3.
 
