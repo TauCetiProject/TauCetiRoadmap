@@ -13,7 +13,9 @@ The central object is the Shapley operator `T`. It sends a function `v` on the s
 function whose value at a state is the value of a one-shot matrix game, in which the payoff of
 an action pair is the stage payoff plus `γ` times the expected next value of `v`. For every
 `γ ≥ 0` this operator is monotone and `γ`-Lipschitz for the sup norm, so for `γ < 1` it has a
-unique fixed point, the discounted value. The headline theorems are these.
+unique fixed point, the discounted value; when player 2 has a single action it is the Bellman
+operator of a Markov decision process. These facts follow from Tau Ceti's Markov decision
+processes and Mathlib's contraction mapping theorem. The headline theorems are these.
 
 - *Finite horizon.* For every `γ ≥ 0`, horizon `N` and terminal value `g`, the `N`-stage game has
   the value `T^N g`. A player who plays, at each time, an optimal strategy of the matrix game of
@@ -24,8 +26,7 @@ unique fixed point, the discounted value. The headline theorems are these.
   discounted game has a value and stationary optimal strategies.
 - *Turn-based games.* If in every state the payoff and the transition law depend on one player's
   action only, both players have pure stationary optimal strategies in the discounted game,
-  `γ < 1`. When player 2 has a single
-  action, the Shapley operator is the Bellman operator of a Markov decision process.
+  `γ < 1`.
 - *Minimax Q-learning.* For `γ < 1`, tabular Q-learning with the maximum replaced by the value
   of a matrix game converges almost surely to the optimal Q-function of the game, under the
   step-size and sampling conditions of tabular Q-learning.
@@ -34,20 +35,22 @@ The last layer treats the Big Match of Gillette, an absorbing game. Blackwell an
 strategy, which depends on the whole past, guarantees nearly the value `1/2` in every long
 finite game at once, which no stationary strategy of player 1 does.
 
-The roadmap builds on two roadmaps on main. RegretMinimizationAndEquilibria supplies matrix games
-with von Neumann's minimax theorem. MarkovDecisionProcesses supplies the trajectory law of a
-history-dependent policy, the Bellman operator and asynchronous stochastic approximation; a
-stochastic game here is a Markov decision process whose actions are pairs.
+The roadmap builds on Tau Ceti's Markov decision processes and on two roadmaps on main. Tau
+Ceti supplies the Markov decision process, the trajectory law of a history-dependent policy, its
+returns and the Bellman operator; a stochastic game here is a Markov decision process whose
+actions are pairs. RegretMinimizationAndEquilibria supplies matrix games with von Neumann's
+minimax theorem, and MarkovDecisionProcesses asynchronous stochastic approximation.
 
 ## How to read the build
 
 Layer 1 defines games, behavioural strategies, payoffs, the value of a matrix game and the
-Shapley operator. Layer 2 proves the order and contraction properties of the operator. Layer 3
+Shapley operator. Layer 2 gives the order and contraction properties of the operator, which are
+consequences of the libraries and proved in `Suggested.lean`. Layer 3
 identifies the values of the finite and discounted games, over behavioural strategies. Layer 4
 specializes to turn-based games and to one-player games. Layer 5 is minimax Q-learning, and
 Layer 6 the Big Match. Each numbered target has **Checks** where they earn their place, and a
 *Needs:* line naming every input its route uses. Every claim carries a source locator in
-parentheses or says that it is proved here.
+parentheses or says that it is proved here or in `Suggested.lean`.
 
 ## Conventions
 
@@ -55,10 +58,10 @@ parentheses or says that it is proved here.
   and nonempty, as in Renault's basic model: `[Fintype S] [Nonempty S]`, likewise for `A` and
   `B`. `S` carries a measurable structure in which singletons are measurable; so do `A` and `B`
   wherever a payoff of strategies is used (Layers 3, 4.1 and 6).
-- **Games.** `StochasticGame S A B` is MarkovDecisionProcesses' `MDP S (A × B)`: fields
+- **Games.** `StochasticGame S A B` is Tau Ceti's `TauCeti.MDP S (A × B)`: fields
   `trans s (a, b) : PMF S`, the stage payoff `reward s (a, b)` to player 1, and a bound `R`
   (`rewardBound`) with `|reward s (a, b)| ≤ R`. Player 1 maximizes; player 2 receives
-  `−reward`. Its expected next value is MarkovDecisionProcesses' `expect`, so
+  `−reward`. Its expected next value is `TauCeti.MDP.expect`, so
   `G.expect v s (a, b) = Σ_{s'} trans s (a, b) s' · v s'`.
 - **Discount.** `γ : ℝ≥0`, coerced to `ℝ`; statements that need `γ < 1` say so. Payoffs are not
   normalized: the discounted payoff is `Σ_n γ^n reward`, which is `1/λ` times Renault's
@@ -71,32 +74,34 @@ parentheses or says that it is proved here.
   strategy is `x : ℕ → S → PMF C`, played by `Strategy.ofMarkov`; a stationary one is
   `x : S → PMF C`, played by `Strategy.ofStationary`; a pure stationary one is
   `fun s ↦ PMF.pure (f s)`.
-- **Payoffs.** A pair `(σ, τ)` defines the history-dependent policy `jointPolicy σ τ` of the
-  Markov decision process, whose kernels are the products `σ.next n ×ₖ τ.next n`: given the past,
-  the players randomize independently. The discounted payoff from `s` is MarkovDecisionProcesses'
-  `expectedReturn G γ (jointPolicy σ τ) s`; the `N`-stage payoff with terminal value `g` is its
-  `finiteReturn G γ N g (jointPolicy σ τ) s`. Both integrate against the trajectory law `trajLaw`
-  of MarkovDecisionProcesses 1.1, the Ionescu-Tulcea law of the play.
-- **Matrix games.** `simplex ι` and `Matrix.payoff M x y = x ⬝ᵥ (M *ᵥ y)` are those of
-  RegretMinimizationAndEquilibria (Conventions, 2.1); the row player maximizes. Write `Val M` for
-  `matrixValue M`. For `p : PMF A`, its weight vector is `fun a ↦ (p a).toReal`, a point of
-  `simplex A`.
+- **Payoffs.** A pair `(σ, τ)` defines the history-dependent policy `jointPolicy σ τ`, a
+  `TauCeti.HistoryPolicy S (A × B)` whose kernels are the products `σ.next n ×ₖ τ.next n`: given
+  the past, the players randomize independently. The discounted payoff from `s` is
+  `TauCeti.MDP.expectedReturn G γ (jointPolicy σ τ) s`; the `N`-stage payoff with terminal value
+  `g` is `TauCeti.MDP.finiteReturn G γ N g (jointPolicy σ τ) s`. Both integrate against the
+  trajectory law `TauCeti.HistoryPolicy.trajLaw` with the kernel `TauCeti.MDP.transKernel G`,
+  the Ionescu-Tulcea law of the play.
+- **Matrix games.** `TauCeti.simplex ι` is Tau Ceti's probability simplex, and
+  `Matrix.payoff M x y = x ⬝ᵥ (M *ᵥ y)` is that of RegretMinimizationAndEquilibria 2.1; the row
+  player maximizes. Write `simplex ι` for `TauCeti.simplex ι` and `Val M` for `matrixValue M`. For
+  `p : PMF A`, its weight vector is `fun a ↦ (p a).toReal`, a point of `simplex A`.
 
 ## Layer 1: games, strategies and the Shapley operator
 
 ### 1.1 Games, strategies and payoffs
 
-Define `StochasticGame S A B := MDP S (A × B)` (an `abbrev`, so that the definitions and
-theorems of MarkovDecisionProcesses apply to it), the structure `Strategy S H C` with fields
-`first`, `next`, `isMarkovKernel_first`, `isMarkovKernel_next`, the strategies
+Define `StochasticGame S A B := TauCeti.MDP S (A × B)` (an `abbrev`, so that the definitions
+and theorems of Tau Ceti's Markov decision processes apply to it), the structure
+`Strategy S H C` with fields `first`, `next`, `isMarkovKernel_first`, `isMarkovKernel_next`, the
+strategies
 `Strategy.ofMarkov x` (`first = Kernel.ofPMF (x 0)`, `next n = Kernel.ofPMF (fun (h, s) ↦
 x (n + 1) s)`) and `Strategy.ofStationary x = Strategy.ofMarkov (fun _ ↦ x)`, and
-`jointPolicy σ τ : HistoryPolicy S (A × B)` with `first = σ.first ×ₖ τ.first` and
+`jointPolicy σ τ : TauCeti.HistoryPolicy S (A × B)` with `first = σ.first ×ₖ τ.first` and
 `next n = σ.next n ×ₖ τ.next n`, Markov kernels as products of Markov kernels. A strategy of
 player 1 sees player 2's past actions, and conversely: Renault's histories
-`(k₁, i₁, j₁, …, k_t)` (Renault 2019, §1.1, p. 2–3). Under `trajLaw G (jointPolicy σ τ) s`, the
-state at time `0` is `s`; given the history up to time `n` and the state `s_{n+1}`, the two
-actions at time `n + 1` are independent with laws `σ.next n (h, s_{n+1})` and
+`(k₁, i₁, j₁, …, k_t)` (Renault 2019, §1.1, p. 2–3). Under the trajectory law of `jointPolicy σ τ`
+from `s`, the state at time `0` is `s`; given the history up to time `n` and the state `s_{n+1}`,
+the two actions at time `n + 1` are independent with laws `σ.next n (h, s_{n+1})` and
 `τ.next n (h, s_{n+1})`.
 
 **Checks.**
@@ -108,8 +113,8 @@ actions at time `n + 1` are independent with laws `σ.next n (h, s_{n+1})` and
 - With `B` a single point, `jointPolicy σ τ` is, up to the identification `A × B ≃ A`, the policy
   `σ` of player 1 alone, and a game is a Markov decision process.
 
-*Needs:* MarkovDecisionProcesses 1.1 (`MDP`, `HistoryPolicy`, `trajLaw`, `expectedReturn`,
-`finiteReturn`, copied); Mathlib `Kernel.prod`; Tau Ceti `Kernel.ofPMF`.
+*Needs:* Tau Ceti `TauCeti.MDP`, `TauCeti.HistoryPolicy`, `TauCeti.HistoryPolicy.trajLaw`,
+`TauCeti.MDP.expectedReturn`, `TauCeti.MDP.finiteReturn`, `Kernel.ofPMF`; Mathlib `Kernel.prod`.
 
 ### 1.2 The value of a matrix game and the Shapley operator
 
@@ -132,8 +137,8 @@ Shapley operator `shapleyOperator G γ v s = Val (auxMatrix G γ v s)` and the d
 - With `ι` empty, `⨆` over the empty type is `0` in `ℝ`; the action sets are nonempty, so the
   matrix games of a game never have this junk value.
 
-*Needs:* RegretMinimizationAndEquilibria 2.1 (`simplex`, `Matrix.payoff`, copied);
-MarkovDecisionProcesses 1.2 (`expect`, copied).
+*Needs:* RegretMinimizationAndEquilibria 2.1 (`Matrix.payoff`, copied); Tau Ceti
+`TauCeti.simplex`, `TauCeti.MDP.expect`.
 
 ### Examples
 
@@ -143,14 +148,15 @@ pays `0` and moves to an absorbing state paying `0` (Renault 2019, p. 2–3).
 
 ### Dependencies
 
-Layer 1 uses MarkovDecisionProcesses 1.1 and 1.2 and RegretMinimizationAndEquilibria 2.1 for
-definitions, Mathlib's kernels and Tau Ceti's `Kernel.ofPMF`.
+Layer 1 uses RegretMinimizationAndEquilibria 2.1 for `Matrix.payoff`, Tau Ceti's Markov decision
+processes, trajectory laws, `TauCeti.simplex` and `Kernel.ofPMF`, and Mathlib's kernels.
 
 ## Layer 2: the Shapley operator
 
 ### 2.1 Order properties
 
-For every `γ ≥ 0`, prove (`shapleyOperator_monotone_add_const_lipschitz`):
+For every `γ ≥ 0` (`shapleyOperator_monotone_add_const_lipschitz`), the following hold. This is
+a consequence of Tau Ceti and Mathlib and not a target; proved in `Suggested.lean`.
 
 - `T` is monotone: `v ≤ w` pointwise gives `T v ≤ T w`;
 - `T (v + c) = T v + γ c` for every constant `c`;
@@ -158,21 +164,19 @@ For every `γ ≥ 0`, prove (`shapleyOperator_monotone_add_const_lipschitz`):
   is non-expansive.
 
 (Renault 2019, §1.2, p. 5, "Ψ is non expansive"; Szepesvári–Littman 1996, Appendix B, p. 38, for
-the non-expansion of the minimax summary operator, and §4.2, p. 21, for its monotonicity; proved
-here.)
+the non-expansion of the minimax summary operator, and §4.2, p. 21, for its monotonicity.)
 
-Route. First the value of a matrix game. For `x ∈ simplex ι` and `y ∈ simplex κ`, `payoff M x y`
-is a convex combination of the entries of `M`, so `min M ≤ payoff M x y ≤ max M`; the functions
+Proof. First the value of a matrix game. For `x ∈ simplex ι` and `y ∈ simplex κ`,
+`|payoff M x y| ≤ Σ_{a,b} |M a b|`, since every weight lies in `[0, 1]`; so the functions
 `x ↦ ⨅ y, payoff M x y` are bounded, which every `ciSup`/`ciInf` step below needs. Hence
 (a) `Val` is monotone in the entries (`ciInf_mono` and `ciSup_mono`), (b)
 `Val (M + c) = Val M + c` for a constant matrix `c`, because `payoff (M + c) x y =
 payoff M x y + c`, and (c) `Val M ≤ Val N + δ` when `M ≤ N + δ` entrywise, by (a) and (b), so
 `|Val M − Val N| ≤ max |M − N|`. Next, `G.expect` is monotone in `v` and
-`G.expect (v + c) = G.expect v + c`, because `trans s (a, b)` is a probability
-(`PMF.integral_eq_sum`). So the auxiliary matrices of `v ≤ w` are ordered, those of `v + c`
-and `v` differ by `γ c`,
-and those of `v` and `w` differ entrywise by at most `γ ‖v − w‖`; (a), (b), (c) give the three
-claims, and `LipschitzWith.of_dist_le_mul` the last one.
+`G.expect (v + c) = G.expect v + c` (`TauCeti.MDP.expect_mono`, `TauCeti.MDP.expect_add_const`;
+every function on the finite `S` is integrable). So the auxiliary matrices of `v ≤ w` are ordered,
+those of `v + c` and `v` differ by `γ c`, and those of `v` and `w` differ entrywise by at most
+`γ ‖v − w‖`; (a), (b), (c) give the three claims, and `LipschitzWith.of_dist_le_mul` the last one.
 
 **Checks.**
 
@@ -181,25 +185,29 @@ claims, and `LipschitzWith.of_dist_le_mul` the last one.
 - The constant `c` is multiplied by `γ`: with one state, one action and `reward = 0`,
   `T (v + c) = γ (v + c)`, not `γ v + c`.
 
-*Needs:* RegretMinimizationAndEquilibria 2.1 (`simplex`, `Matrix.payoff`); Mathlib
-`ciSup_mono`, `ciInf_mono`, `PMF.integral_eq_sum`, `LipschitzWith.of_dist_le_mul`,
-`Convexity.StdSimplex.range_toFun_comp_weights`.
+*Needs:* RegretMinimizationAndEquilibria 2.1 (`Matrix.payoff`); Tau Ceti
+`TauCeti.mem_simplex_iff`, `TauCeti.MDP.expect_mono`, `TauCeti.MDP.expect_add_const`; Mathlib
+`ciSup_mono`, `ciInf_mono`, `ciSup_add`, `ciInf_add`, `LipschitzWith.of_dist_le_mul`.
 
 ### 2.2 Contraction and the discounted value
 
-For `γ < 1`, prove (`contractingWith_shapleyOperator`) that `T` is `ContractingWith γ` on
-`S → ℝ`, that `discountedValue G γ` is a fixed point of `T`, that every fixed point of `T` is
-`discountedValue G γ`, and that `|discountedValue G γ s| ≤ R / (1 − γ)` for every `s`.
+For `γ < 1` (`contractingWith_shapleyOperator`), `T` is `ContractingWith γ` on `S → ℝ`,
+`discountedValue G γ` is a fixed point of `T`, every fixed point of `T` is
+`discountedValue G γ`, and `|discountedValue G γ s| ≤ R / (1 − γ)` for every `s`. This is a
+consequence of 2.1, Tau Ceti and Mathlib and not a target; proved in `Suggested.lean`.
 (Renault 2019, Proposition 1.3 (2) and the remark after its proof, p. 4–5, "by the contracting
 fixed point theorem … uniquely characterized by the Shapley equations"; Szepesvári–Littman 1996,
-Lemma 5 and Theorem 5, Appendix A, p. 33–34; proved here.)
+Lemma 5 and Theorem 5, Appendix A, p. 33–34.)
 
-Route. 2.1 gives `LipschitzWith γ`, which with `γ < 1` is `ContractingWith γ`. The space
+Proof. 2.1 gives `LipschitzWith γ`, which with `γ < 1` is `ContractingWith γ`. The space
 `S → ℝ` is complete and nonempty, so `ContractingWith.tendsto_iterate_fixedPoint` makes the
 iterates from `0` converge to the fixed point, which is therefore `discountedValue G γ`, and
-`ContractingWith.fixedPoint_unique'` gives uniqueness. Since `Val M` lies between the least and
-the largest entry of `M` (2.1, route), `|T v s| ≤ R + γ ‖v‖`; at the fixed point this gives
-`‖v⋆‖ ≤ R + γ ‖v⋆‖`.
+`ContractingWith.fixedPoint_unique'` gives uniqueness. By (a) and (b) of the proof of 2.1
+applied to constant matrices, `|Val M| ≤ C` when every entry of `M` has absolute value at most
+`C`. Every entry of `auxMatrix G γ v s` has absolute value at most `R + γ ‖v‖`, because
+`|G.expect v s (a, b)| ≤ ‖v‖` (`MeasureTheory.norm_integral_le_of_norm_le_const`). So
+`‖T v‖ ≤ R + γ ‖v‖` (with `R ≥ 0`, `TauCeti.MDP.rewardBound_nonneg`), and at the fixed point this
+gives `‖v⋆‖ ≤ R + γ ‖v⋆‖`, that is `‖v⋆‖ ≤ R / (1 − γ)`.
 
 **Checks.**
 
@@ -209,8 +217,10 @@ the largest entry of `M` (2.1, route), `|T v s| ≤ R + γ ‖v‖`; at the fixe
   p. 5); at `γ = 0` it is `1/2`, the value of `[[0, 1], [1, 0]]`.
 - `γ = 1` is excluded: with one state, one action and `reward = 1`, `T^k 0 = k` has no limit.
 
-*Needs:* 2.1; Mathlib `ContractingWith`, `ContractingWith.tendsto_iterate_fixedPoint`,
-`ContractingWith.fixedPoint_unique'`.
+*Needs:* 2.1; Tau Ceti `TauCeti.MDP.rewardBound_nonneg`; Mathlib `ContractingWith`,
+`ContractingWith.tendsto_iterate_fixedPoint`, `ContractingWith.fixedPoint_isFixedPt`,
+`ContractingWith.fixedPoint_unique'`, `MeasureTheory.norm_integral_le_of_norm_le_const`,
+`pi_norm_le_iff_of_nonneg`.
 
 ### Examples
 
@@ -224,7 +234,8 @@ fixed point is `v⋆ = 4 − 2√2 ≈ 1.172` there, the root in `[0, 2]` of `x�
 
 ### Dependencies
 
-Layer 2 uses Layer 1 and Mathlib's contraction mapping theorem.
+Layer 2 uses Layer 1, Tau Ceti's Markov decision processes and Mathlib's contraction mapping
+theorem.
 
 ## Layer 3: values of the game
 
@@ -246,21 +257,21 @@ Renault's `n v_n = Ψ^n(0)`. (Renault 2019, Proposition 1.3 (1) and its proof, p
 and `g = 0` with payoffs averaged over the `n` stages; the statement for every `γ` and `g` is
 proved here along the same induction.)
 
-Route. Fix `τ` and write `V_j = T^j g`, `P` for the trajectory law and `ω n = (s_n, (a_n, b_n))`.
-For `k ≤ N` let `W_k = Σ_{n<k} γ^n reward s_n (a_n, b_n) + γ^k V_{N−k}(s_k)`. Then `W_0 = V_N s`
-almost surely, and `W_N` is the integrand of `finiteReturn`. Every `W_k` is bounded, `S`, `A`,
-`B` being finite. It suffices that `∫ W_k ≤ ∫ W_{k+1}` for `k < N`, where
-`W_{k+1} − W_k = γ^k (reward s_k (a_k, b_k) + γ V_{N−k−1}(s_{k+1}) − V_{N−k}(s_k))`. Split the
-trajectory after times `k` and `k + 1` with `Kernel.integral_traj_partialTraj` and
-`Kernel.partialTraj_succ_self`, and integrate with `Measure.integral_compProd` and
-`Kernel.prod_apply`. Given the coordinates up to time `k`, the state `s_{k+1}` has law
-`trans s_k (a_k, b_k)`, so the conditional mean of the bracket's first two terms is
-`auxMatrix G γ V_{N−k−1} s_k (a_k, b_k)`. Given the coordinates up to time `k − 1` and `s_k`
-(at `k = 0`: given `s_0 = s`), the actions are independent with laws `x k s_k` and some law `ρ`
-on `B` (a kernel of `τ` evaluated at the history). So the conditional mean of the bracket is
-`payoff (auxMatrix G γ V_{N−k−1} s_k) (x k s_k) ρ − V_{N−k}(s_k)`, which is `≥ 0` by
-`IsRowOptimal`, since `Val (auxMatrix G γ V_{N−k−1} s_k) = T V_{N−k−1} s_k = V_{N−k}(s_k)`. The
-second claim is the same computation with `IsColOptimal`.
+Route. Fix `τ`, write `V_j = T^j g`, regarded in `TauCeti.BoundedFn S` (every function on the
+finite `S` is bounded), and `ω n = (s_n, (a_n, b_n))` under the trajectory law `P` of
+`jointPolicy (ofMarkov x) τ` from `s`. Tau Ceti's residual decomposition
+`TauCeti.MDP.finiteReturn_eq_add_sum_integral`, applied to the joint policy and to `v n = V_{N−n}`,
+writes `finiteReturn G γ N g` as `V_N s` plus `Σ_{n<N} γ^n ∫ r_n dP`, with the residual
+`r_n = auxMatrix G γ V_{N−n−1} s_n (a_n, b_n) − V_{N−n}(s_n)`. It suffices that `∫ r_n dP ≥ 0`
+for every `n < N`. By `TauCeti.HistoryPolicy.trajLaw_map_eval_zero` (at `n = 0`) and
+`TauCeti.HistoryPolicy.trajLaw_map_history_state_action_succ` (at `n ≥ 1`), the law of `ω n` is
+the integral, over the law of the history before time `n` and the state `s_n`, of the product of
+the two players' kernels there (`Kernel.prod_apply`, `Measure.integral_compProd`). Given that
+history and `s_n`, the actions are independent with laws `x n s_n` and some law `ρ` on `B` (a
+kernel of `τ` evaluated at the history), so the conditional mean of `r_n` is
+`payoff (auxMatrix G γ V_{N−n−1} s_n) (x n s_n) ρ − V_{N−n}(s_n)` (`PMF.integral_eq_sum`). This is
+`≥ 0` by `IsRowOptimal`, since `Val (auxMatrix G γ V_{N−n−1} s_n) = T V_{N−n−1} s_n = V_{N−n}(s_n)`.
+The second claim is the same computation with `IsColOptimal`.
 
 **Checks.**
 
@@ -274,9 +285,10 @@ second claim is the same computation with `IsColOptimal`.
 - `γ > 1` is allowed: with one state, one action and `reward = 1`, both sides are
   `Σ_{n<N} γ^n + γ^N g`.
 
-*Needs:* 1.1, 1.2; Mathlib `Kernel.trajMeasure`, `Kernel.integral_traj_partialTraj`,
-`Kernel.partialTraj_succ_self`, `Measure.integral_compProd`, `Kernel.prod_apply`,
-`PMF.integral_eq_sum`.
+*Needs:* 1.1, 1.2; Tau Ceti `TauCeti.MDP.finiteReturn_eq_add_sum_integral`,
+`TauCeti.HistoryPolicy.trajLaw_map_eval_zero`,
+`TauCeti.HistoryPolicy.trajLaw_map_history_state_action_succ`; Mathlib
+`Measure.integral_compProd`, `Kernel.prod_apply`, `PMF.integral_eq_sum`.
 
 ### 3.2 Shapley's theorem: the discounted game
 
@@ -295,16 +307,20 @@ have stationary optimal strategies, optimal against all behavioural strategies o
 (Renault 2019, Proposition 1.3 (2), p. 4; Szepesvári–Littman 1996, §4.2, p. 21, Equation (7) and
 the sentence after it; attributed there to Shapley 1953; proved here.)
 
-Route. Existence: for each state, RegretMinimizationAndEquilibria 2.1
-(`Matrix.exists_mixedNash`) gives `a`, `b` in the simplices with
-`payoff M x' b ≤ payoff M a b ≤ payoff M a y'` for all `x'`, `y'`. Then `Val M = payoff M a b`:
+Route. Existence: fix a state and write `M` for its auxiliary matrix. Mathlib's minimax theorem
+`Sion.exists_isSaddlePointOn` applies with `X = simplex B`, `Y = simplex A` and
+`f q p = payoff M p q`. Both sets are nonempty, convex and compact (`TauCeti.convex_simplex`,
+`TauCeti.isCompact_simplex`), and `f` is continuous and linear in each argument, hence
+semicontinuous, quasiconvex and quasiconcave in the required ways. It gives `b ∈ simplex B` and
+`a ∈ simplex A` with `payoff M x' b ≤ payoff M a y'` for all `x' ∈ simplex A` and
+`y' ∈ simplex B`, so `payoff M x' b ≤ payoff M a b ≤ payoff M a y'`. Then `Val M = payoff M a b`:
 `Val M ≥ ⨅ y', payoff M a y' ≥ payoff M a b`, and for every `x'`,
 `⨅ y', payoff M x' y' ≤ payoff M x' b ≤ payoff M a b`. So `a` is row optimal and `b` column
 optimal; `PMF.ofFintype` turns their weights into laws on `A` and `B`. Guarantee: write
 `v⋆ = discountedValue G γ`. Since `T v⋆ = v⋆` (2.2), `T^j v⋆ = v⋆` for all `j`, so the constant
 Markov strategy `fun _ ↦ x` satisfies the hypothesis of 3.1 with `g = v⋆` and every `N`, and
-`v⋆ s ≤ finiteReturn G γ N v⋆ (jointPolicy (ofStationary x) τ) s`. By
-MarkovDecisionProcesses 1.1 (`abs_expectedReturn_sub_finiteReturn_le`), `expectedReturn`
+`v⋆ s ≤ finiteReturn G γ N v⋆ (jointPolicy (ofStationary x) τ) s`. By Tau Ceti's tail bound
+`TauCeti.MDP.abs_expectedReturn_sub_finiteReturn_le`, `expectedReturn`
 differs from `finiteReturn G γ N 0` by at most `γ^N R/(1 − γ)`, and `finiteReturn G γ N v⋆`
 differs from `finiteReturn G γ N 0` by at most `γ^N ‖v⋆‖`. Let `N → ∞`. The second claim is
 symmetric.
@@ -316,8 +332,9 @@ symmetric.
 - Optimal stationary strategies need not be pure: with one state, `trans = pure` that state and
   matching pennies as payoff, `v⋆ = 0` and the only optimal strategies are uniform.
 
-*Needs:* 2.2, 3.1; RegretMinimizationAndEquilibria 2.1 (`Matrix.exists_mixedNash`);
-MarkovDecisionProcesses 1.1 (`abs_expectedReturn_sub_finiteReturn_le`); Mathlib `PMF.ofFintype`.
+*Needs:* 2.2, 3.1; Tau Ceti `TauCeti.MDP.abs_expectedReturn_sub_finiteReturn_le`,
+`TauCeti.convex_simplex`, `TauCeti.isCompact_simplex`; Mathlib `Sion.exists_isSaddlePointOn`,
+`PMF.ofFintype`.
 
 ### Examples
 
@@ -328,8 +345,8 @@ at that state, and `L` and `R` with probability `1/2` each, are optimal in its a
 
 ### Dependencies
 
-Layer 3 uses Layers 1 and 2, RegretMinimizationAndEquilibria 2.1, MarkovDecisionProcesses 1.1,
-and Mathlib's Ionescu-Tulcea construction.
+Layer 3 uses Layers 1 and 2, Mathlib's minimax theorem, and Tau Ceti's residual
+decomposition, trajectory laws and tail bound for Markov decision processes.
 
 ## Layer 4: turn-based games and one-player games
 
@@ -366,27 +383,29 @@ under both cases. Then 3.2 applies to `x = fun s ↦ PMF.pure (f s)` and `y = fu
 
 ### 4.2 One-player games are Markov decision processes
 
-For `[Unique B]`, define `toMDP G : MDP S A` with `trans s a = G.trans s (a, default)`,
-`reward s a = G.reward s (a, default)` and the same bound. Prove:
+For `[Unique B]`, define `toMDP G : TauCeti.MDP S A` with `trans s a = G.trans s (a, default)`,
+`reward s a = G.reward s (a, default)` and the same bound. The following two statements are a
+consequence of Tau Ceti and not a target; `Suggested.lean` proves them.
 
-- `shapleyOperator G γ v = bellman (toMDP G) γ v` for every `γ` and every `v : BoundedFn S`
-  (`shapleyOperator_eq_bellman`), with MarkovDecisionProcesses' Bellman optimality operator;
-- for `γ < 1`, `discountedValue G γ = optimalValue (toMDP G) γ`
+- `shapleyOperator G γ v = TauCeti.MDP.bellman (toMDP G) γ v` for every `γ` and every
+  `v : TauCeti.BoundedFn S` (`shapleyOperator_eq_bellman`), with Tau Ceti's Bellman optimality
+  operator;
+- for `γ < 1`, `discountedValue G γ = TauCeti.MDP.optimalValue (toMDP G) γ`
   (`discountedValue_eq_optimalValue`).
 
 (Renault 2019, §1.3.1, p. 5–6: when `J` is a singleton the matrix games of the Shapley equations
 have one column; Szepesvári–Littman 1996, §1.2, p. 5: Markov decision processes are the
-alternating Markov games with `X₂ = ∅`; proved here.)
+alternating Markov games with `X₂ = ∅`.)
 
-Route. A matrix `M` with one column `c` has `payoff M x q = Σ_a x a · c a` for the only `q` in
-`simplex B`, so `Val M = max_a c a` (attained at the vertex of a maximizing `a`, and every point
-of the simplex averages `c`). With `c a = reward s (a, default) + γ G.expect v s (a, default)`,
-which is the term of `bellman` at `a`, this is the first claim. For the second, by the first
-claim and induction, `T^k 0 = ⇑(bellman^k 0)` for every `k`. By MarkovDecisionProcesses 1.2
-(`contractingWith_bellman`, `bellman_optimalValue`) and
-`ContractingWith.tendsto_iterate_fixedPoint`, `bellman^k 0 → optimalValue` in `BoundedFn S`.
-The coercion to `S → ℝ` is continuous
-(`lp.norm_apply_le_norm`), so `T^k 0 → ⇑optimalValue`, which is therefore `discountedValue G γ`.
+Proof. A matrix `M` with one column `c` has `payoff M x q = Σ_a x a · c a` for the only `q` in
+`simplex B`, so `Val M = max_a c a`: every point of the simplex averages `c`
+(`TauCeti.mem_simplex_iff`), and the vertex of a maximizing `a` attains it
+(`TauCeti.single_mem_simplex`). With `c a = reward s (a, default) + γ G.expect v s (a, default)`,
+which is the term of `TauCeti.MDP.bellman_apply` at `a`, this is the first claim. For the second,
+by the first claim and induction, `T^k 0 = ⇑(bellman^k 0)` for every `k`. By
+`TauCeti.MDP.tendsto_iterate_bellman`, `bellman^k 0 → optimalValue` in `TauCeti.BoundedFn S`, and
+the coercion to `S → ℝ` is continuous (`lp.uniformContinuous_coe`), so `T^k 0 → ⇑optimalValue`,
+which is therefore `discountedValue G γ`.
 
 **Checks.**
 
@@ -394,9 +413,9 @@ The coercion to `S → ℝ` is continuous
 - A game in which player 2 has several actions that do not matter is not of this form; it is
   turn-based, and 4.1 applies.
 
-*Needs:* 1.2, 2.2; MarkovDecisionProcesses 1.2 (`bellman`, `optimalValue`, copied;
-`contractingWith_bellman`, `bellman_optimalValue`); Mathlib
-`ContractingWith.tendsto_iterate_fixedPoint`, `lp.norm_apply_le_norm`.
+*Needs:* 1.2; Tau Ceti `TauCeti.MDP.bellman`, `TauCeti.MDP.bellman_apply`,
+`TauCeti.MDP.optimalValue`, `TauCeti.MDP.tendsto_iterate_bellman`, `TauCeti.mem_simplex_iff`,
+`TauCeti.single_mem_simplex`; Mathlib `lp.uniformContinuous_coe`.
 
 ### Examples
 
@@ -405,7 +424,7 @@ by 4.2 its discounted values are the optimal values of a Markov decision process
 
 ### Dependencies
 
-Layer 4 uses Layers 1–3 and MarkovDecisionProcesses 1.2.
+4.1 uses 1.2 and 3.2; 4.2 uses 1.2 and Tau Ceti's Bellman optimality operator.
 
 ## Layer 5: minimax Q-learning
 
@@ -434,13 +453,13 @@ Route. Apply MarkovDecisionProcesses 6.2 (`ae_tendsto_asyncSA`) with `ι = S × 
 `ξ = 1`, `β = γ`, no delays (`τ t i j = t`), and the map
 `F q (s, ab) = reward s ab + γ G.expect (fun s' ↦ Val (q (s', ·, ·))) s ab`.
 
-- `F` contracts towards `shapleyQ`: by the non-expansion (c) of 2.1, route,
+- `F` contracts towards `shapleyQ`: by the non-expansion (c) of the proof of 2.1,
   `|F q − F q'| ≤ γ ‖q − q'‖`. Also `F (shapleyQ) = shapleyQ`, because the matrix
   `shapleyQ (s', ·, ·)` is `auxMatrix G γ v⋆ s'`, whose value is `T v⋆ s' = v⋆ s'` (2.2).
 - The noise is `w t (s, ab) = rew t (s, ab) − reward s ab + γ (Val (q t (snext t (s, ab), ·, ·)) −
   G.expect (fun s' ↦ Val (q t (s', ·, ·))) s ab)` on the event `α t (s, ab) ≠ 0`, and `0` elsewhere.
 - By induction `q t` is `ℱ t`-measurable and square-integrable, `Val` being `1`-Lipschitz, hence
-  continuous, by 2.1, route (c).
+  continuous, by (c) of the proof of 2.1.
 - The noise has conditional mean `0`, because `S` is finite and `q t` is `ℱ t`-measurable, and
   conditional second moment at most `2C + 8γ² ‖q t‖²`, which is the variance condition of 6.2.
 
@@ -528,7 +547,7 @@ The conditional laws are read off the trajectory law as in 3.1. Second claim: fr
 the expected stage payoff is `1/2` whatever player 1 plays, and from state `0` the action `T`
 moves to states `1` and `2` with probability `1/2` each. So
 `u(0, r) = r/2`, `u(1, r) = r`, `u(2, r) = 0` satisfy the one-step equations for every action of
-player 1, and the telescoping of 3.1 gives `T/2`.
+player 1, and the residual decomposition used in 3.1 gives `T/2`.
 
 **Checks.**
 
@@ -547,9 +566,10 @@ player 1, and the telescoping of 3.1 gives `T/2`.
   over `T` stages tends to `(1 − p)/p` and does not grow with `T`; with `p = 0`, `L` forever gives
   `0`.
 
-*Needs:* 1.1; the conditional laws of the trajectory as in 3.1 (Mathlib
-`Kernel.integral_traj_partialTraj`, `Kernel.partialTraj_succ_self`, `Measure.integral_compProd`,
-`Kernel.prod_apply`); Mathlib `PMF.ofFintype`.
+*Needs:* 1.1; Tau Ceti `TauCeti.MDP.finiteReturn_eq_add_sum_integral`,
+`TauCeti.HistoryPolicy.trajLaw_map_eval_zero`,
+`TauCeti.HistoryPolicy.trajLaw_map_history_state_action_succ`; Mathlib
+`Measure.integral_compProd`, `Kernel.prod_apply`, `PMF.ofFintype`.
 
 ### Examples
 
@@ -560,30 +580,50 @@ The worst fixed sequence of player 2 against `bigMatchStrategy 2`, computed exac
 
 ### Dependencies
 
-Layer 6 uses Layer 1 and the conditional-law computations of 3.1.
+Layer 6 uses Layer 1 and Tau Ceti's residual decomposition and trajectory laws.
 
 ## Scope and ownership
 
 This roadmap owns two-player zero-sum stochastic games with finitely many states and actions as
-`MDP S (A × B)`, behavioural strategies over joint histories, the value of a matrix game as a
-definition, the Shapley operator and its order and contraction properties, the values of the
+`TauCeti.MDP S (A × B)`, behavioural strategies over joint histories, the value of a matrix game
+as a definition, the Shapley operator, the values of the
 finite-horizon and discounted games over behavioural strategies, turn-based games, the
-one-player reduction, minimax Q-learning and the Big Match.
+map from a game with one action for player 2 to a Markov decision process, minimax Q-learning and
+the Big Match.
+
+Already in the libraries, and not restated. Tau Ceti's Markov decision processes give the game,
+its payoffs and the one-player operator: `TauCeti.MDP`, `TauCeti.MDP.expect`,
+`TauCeti.MDP.expect_mono` and `TauCeti.MDP.expect_add_const`
+(`TauCeti/Probability/MDP/Basic.lean`); `TauCeti.BoundedFn`
+(`TauCeti/Analysis/Normed/Lp/Infty.lean`); `TauCeti.HistoryPolicy`
+(`TauCeti/Probability/MDP/HistoryPolicy.lean`); `TauCeti.HistoryPolicy.trajLaw` and its marginals
+(`TauCeti/Probability/MDP/Trajectory.lean`); `TauCeti.MDP.transKernel`,
+`TauCeti.MDP.expectedReturn`, `TauCeti.MDP.finiteReturn` and the tail bound
+`TauCeti.MDP.abs_expectedReturn_sub_finiteReturn_le` (`TauCeti/Probability/MDP/Return.lean`),
+used in 3.2; the residual decomposition `TauCeti.MDP.finiteReturn_eq_add_sum_integral`
+(`TauCeti/Probability/MDP/FiniteHorizon.lean`), used in 3.1 and 6.1; `TauCeti.MDP.bellman`,
+`TauCeti.MDP.optimalValue` and `TauCeti.MDP.tendsto_iterate_bellman`
+(`TauCeti/Probability/MDP/Bellman.lean`), used in 4.2. Mixed strategies are the points of
+`TauCeti.simplex` (`TauCeti/Analysis/Convex/StdSimplex/ProbabilitySimplex.lean`). The one-player
+cases of 3.1 and 3.2 are Tau Ceti's backward induction `TauCeti.MDP.isGreatest_finiteReturn`
+(`TauCeti/Probability/MDP/FiniteHorizon.lean`) and `TauCeti.MDP.isGreatest_expectedReturn`
+(`TauCeti/Probability/MDP/Evaluation.lean`). The two statements of 4.2, which say how a game with
+one action for player 2 meets these objects, are a consequence of Tau Ceti and not a target. The
+order properties of the Shapley operator (2.1) and its contraction, fixed point and bound (2.2)
+are consequences of Tau Ceti and Mathlib (`TauCeti.MDP.expect_mono`,
+`TauCeti.MDP.expect_add_const`, `ContractingWith.tendsto_iterate_fixedPoint`) and not targets;
+`Suggested.lean` proves 2.1, 2.2 and 4.2.
 
 Taken from other roadmaps on main, and not restated:
 
-- RegretMinimizationAndEquilibria (by the author of this roadmap): `simplex` and `Matrix.payoff`
-  (copied verbatim), and von Neumann's theorem `Matrix.exists_mixedNash` (2.1), used in 3.2. The
-  number `matrixValue M` is the common value of its `Matrix.iSup_iInf_payoff_eq`; the
-  monotonicity and non-expansion of that number in the entries are not stated there and are
-  proved inside the route of 2.1 here.
-- MarkovDecisionProcesses (by the author of this roadmap): `MDP`, `BoundedFn`, `HistoryPolicy`,
-  `transKernel`, `trajLaw`, `expectedReturn`, `finiteReturn`, `expect`,
-  `abs_reward_add_expect_le`, `bellman` and `optimalValue` (copied verbatim); the tail bound 1.1,
-  used in 3.2; the Bellman contraction 1.2, used in 4.2; asynchronous stochastic approximation
-  6.2, used in 5.1. Its scope places stochastic games outside it; its backward induction 2.1 and
-  optimality 3.1 are the one-player cases of 3.1 and 3.2 here, and 4.2 states how the two
-  objects meet.
+- RegretMinimizationAndEquilibria (by the author of this roadmap): `Matrix.payoff` (copied). Von
+  Neumann's theorem, which it states in 2.1, is taken here from Mathlib's
+  `Sion.exists_isSaddlePointOn` in 3.2. The number
+  `matrixValue M` is the common value of its `Matrix.iSup_iInf_payoff_eq`; the monotonicity and
+  non-expansion of that number in the entries are not stated there and are proved in
+  `Suggested.lean` as part of 2.1.
+- MarkovDecisionProcesses (by the author of this roadmap): asynchronous stochastic approximation
+  6.2, used in 5.1. Its scope places stochastic games outside it.
 
 Neighbouring roadmaps, not used by any route here. ExtensiveFormGames treats finite game trees
 with chance moves, and Zermelo–Kuhn's pure subgame-perfect equilibria of finite games of perfect
@@ -601,7 +641,7 @@ finite matrix games and an opt-in layer of stochastic games with PMF transitions
 
 - `GameTheory/Analysis/MatrixValue.lean`, with its own `MatrixGame.value` on `PMF` strategies:
   `value_le_of_entrywise_le` (`A ≤ B + δ` entrywise gives `value A ≤ value B + δ`), `value_const`
-  and `abs_value_sub_le_of_entrywise_abs_le`. These are the facts (a)–(c) of the route of 2.1.
+  and `abs_value_sub_le_of_entrywise_abs_le`. These are the facts (a)–(c) of the proof of 2.1.
 - `GameTheory/Analysis/Stochastic/Discounted.lean`, for the normalized operator
   `v ↦ value ((1 − β) g + β E v)` on bounded functions over any state type with bounded stage
   payoff: `lipschitzWith_boundedShapleyOperator` (the Lipschitz bound of 2.1 in that
@@ -639,46 +679,64 @@ about games.
 
 - `ContractingWith`, `ContractingWith.tendsto_iterate_fixedPoint` (for `f` contracting on a
   complete nonempty metric space, `f^[n] x → fixedPoint f`) and `ContractingWith.fixedPoint_unique'`
-  (two fixed points of a contraction are equal), `Mathlib/Topology/MetricSpace/Contracting.lean`;
+  (two fixed points of a contraction are equal), `ContractingWith.fixedPoint_isFixedPt`,
+  `Mathlib/Topology/MetricSpace/Contracting.lean`;
   `LipschitzWith.of_dist_le_mul`, `Mathlib/Topology/MetricSpace/Lipschitz.lean`.
 - `ciSup_mono` (for `BddAbove (range g)` and `f ≤ g`, `iSup f ≤ iSup g`) and `ciInf_mono`,
-  `Mathlib/Order/ConditionallyCompleteLattice/Indexed.lean`;
-  `Convexity.StdSimplex.range_toFun_comp_weights` (the weights of the standard simplex are the
-  nonnegative vectors of sum `1`).
+  `Mathlib/Order/ConditionallyCompleteLattice/Indexed.lean`; `ciSup_add` and `ciInf_add` (adding
+  a constant commutes with a bounded supremum or infimum over a nonempty index type).
+- `MeasureTheory.norm_integral_le_of_norm_le_const` (a function bounded by `C` has integral of
+  norm at most `C` times the mass) and `pi_norm_le_iff_of_nonneg` (for `0 ≤ r`, `‖f‖ ≤ r` iff
+  `‖f i‖ ≤ r` for all `i`).
 - `Kernel.prod` and `Kernel.prod_apply` (for s-finite kernels, `(κ ×ₖ η) a = (κ a).prod (η a)`),
   `Mathlib/Probability/Kernel/Composition/Prod.lean`; `Measure.integral_compProd` (for `f`
   integrable for `μ ⊗ₘ κ`, `∫ f ∂(μ ⊗ₘ κ) = ∫ a, ∫ b, f (a, b) ∂κ a ∂μ`).
-- `Kernel.trajMeasure`, `Kernel.integral_traj_partialTraj` (for `a ≤ b` and `f` integrable for
-  `traj κ a x₀`, integrating `traj κ b` against `partialTraj κ a b x₀` gives the integral against
-  `traj κ a x₀`) and `Kernel.partialTraj_succ_self` (the one-step `partialTraj κ a (a + 1)` is
-  `κ a` appended to the history), `Mathlib/Probability/Kernel/IonescuTulcea/Traj.lean` and
-  `PartialTraj.lean`.
+- `Sion.exists_isSaddlePointOn`, `Mathlib/Topology/Sion.lean`: for nonempty convex compact sets
+  `X`, `Y` in real topological vector spaces and `f : E → F → ℝ` lower semicontinuous and
+  quasiconvex in `x ∈ X`, upper semicontinuous and quasiconcave in `y ∈ Y`, there are `a ∈ X`,
+  `b ∈ Y` with `f a y ≤ f x b` for all `x ∈ X`, `y ∈ Y`.
 - `PMF.ofFintype` and `PMF.integral_eq_sum` (on a finite type with measurable singletons,
-  `∫ f ∂p.toMeasure = Σ_a (p a).toReal • f a`); `lp.norm_apply_le_norm`.
+  `∫ f ∂p.toMeasure = Σ_a (p a).toReal • f a`); `lp.uniformContinuous_coe` (the coercion of
+  `lp` to functions is uniformly continuous).
 
 ### From Tau Ceti
 
 - `Kernel.ofPMF` (`TauCeti/Probability/Kernel/PMF.lean`): for `p : α → PMF β` on a countable `α`
   with measurable singletons, the kernel whose row at `a` is `p a`, with
   `IsMarkovKernel (Kernel.ofPMF p)`.
+- `TauCeti.simplex`, `TauCeti.mem_simplex_iff` (a vector is in the simplex exactly when its
+  coordinates are nonnegative and sum to `1`), `TauCeti.single_mem_simplex`,
+  `TauCeti.convex_simplex` and `TauCeti.isCompact_simplex` (over a finite type)
+  (`TauCeti/Analysis/Convex/StdSimplex/ProbabilitySimplex.lean`).
+- `TauCeti.MDP`, `TauCeti.MDP.rewardBound_nonneg` (on nonempty types `0 ≤ R`),
+  `TauCeti.MDP.expect`, `TauCeti.MDP.expect_mono` and
+  `TauCeti.MDP.expect_add_const` (for integrable values, the expected next value is monotone and
+  `expect (v + c) = expect v + c`) (`TauCeti/Probability/MDP/Basic.lean`); `TauCeti.BoundedFn`
+  (`TauCeti/Analysis/Normed/Lp/Infty.lean`).
+- `TauCeti.HistoryPolicy` (`TauCeti/Probability/MDP/HistoryPolicy.lean`);
+  `TauCeti.HistoryPolicy.trajLaw`, `TauCeti.HistoryPolicy.trajLaw_map_eval_zero` (the pair at time
+  `0` has law `dirac s ⊗ₘ first`) and `TauCeti.HistoryPolicy.trajLaw_map_history_state_action_succ`
+  (given the history up to time `n` and the state at time `n + 1`, the action at time `n + 1` has
+  law `next n`) (`TauCeti/Probability/MDP/Trajectory.lean`).
+- `TauCeti.MDP.transKernel`, `TauCeti.MDP.expectedReturn`, `TauCeti.MDP.finiteReturn` and
+  `TauCeti.MDP.abs_expectedReturn_sub_finiteReturn_le` (for `γ < 1`,
+  `|expectedReturn M γ π s − finiteReturn M γ N 0 π s| ≤ γ^N R/(1 − γ)`)
+  (`TauCeti/Probability/MDP/Return.lean`).
+- `TauCeti.MDP.finiteReturn_eq_add_sum_integral` (for every policy `π` and bounded `v n`,
+  `finiteReturn M γ N (v N) π s = v 0 s + Σ_{n<N} γ^n ∫ (reward + γ expect (v (n + 1)) − v n)`
+  at the pair visited at time `n`) (`TauCeti/Probability/MDP/FiniteHorizon.lean`).
+- `TauCeti.MDP.bellman`, `TauCeti.MDP.bellman_apply` (`bellman M γ v s = ⨆ a, reward s a +
+  γ expect v s a`), `TauCeti.MDP.optimalValue` and `TauCeti.MDP.tendsto_iterate_bellman` (for
+  `γ < 1` the iterates of `bellman` converge to `optimalValue`)
+  (`TauCeti/Probability/MDP/Bellman.lean`).
 
 ### From TauCetiRoadmap.RegretMinimizationAndEquilibria
 
-- `simplex` (Conventions) and `Matrix.payoff` (2.1), copied verbatim; the copy of `Matrix.payoff`
-  is declared in this roadmap's namespace, so the two Lean files share no declaration name.
-- `Matrix.exists_mixedNash` (2.1): for `M : Matrix ι κ ℝ` on finite nonempty types there are
-  `a ∈ simplex ι`, `b ∈ simplex κ` with `payoff M x b ≤ payoff M a b ≤ payoff M a y` for all `x`
-  in `simplex ι` and `y` in `simplex κ`.
+- `Matrix.payoff` (2.1), copied; the copy is declared in this roadmap's namespace, so the two
+  Lean files share no declaration name.
 
 ### From TauCetiRoadmap.MarkovDecisionProcesses
 
-- `MDP`, `BoundedFn`, `HistoryPolicy`, `MDP.transKernel`, `MDP.trajLaw`, `MDP.expectedReturn`,
-  `MDP.finiteReturn` (1.1), `MDP.expect`, `MDP.abs_reward_add_expect_le`, `MDP.bellman`,
-  `MDP.optimalValue` (1.2), copied verbatim.
-- `abs_expectedReturn_sub_finiteReturn_le` (1.1): for `γ < 1`,
-  `|expectedReturn M γ π s − finiteReturn M γ N 0 π s| ≤ γ^N R/(1 − γ)`.
-- `contractingWith_bellman` and `bellman_optimalValue` (1.2): for `γ < 1`, `bellman` is
-  `ContractingWith γ` on `BoundedFn S` and `optimalValue` is its fixed point.
 - `IsAsyncSA`, `weightedMaxNorm` and `ae_tendsto_asyncSA` (6.2): for `β < 1`, `ξ > 0` and `F`
   with `‖F x − x⋆‖_ξ ≤ β ‖x − x⋆‖_ξ` for all `x`, an asynchronous stochastic-approximation
   iteration for `F` converges to `x⋆` almost surely.

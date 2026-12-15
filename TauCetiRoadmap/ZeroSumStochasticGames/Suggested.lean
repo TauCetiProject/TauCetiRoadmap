@@ -1,28 +1,33 @@
 import Mathlib
+import TauCeti.Analysis.Convex.StdSimplex.ProbabilitySimplex
 import TauCeti.Probability.Kernel.PMF
+import TauCeti.Probability.MDP.Bellman
+import TauCeti.Probability.MDP.Return
 
 /-!
 # Zero-sum stochastic games: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
-definitions they need; every definition has a real body, and the helper bound
-`inv_sq_intCast_mem_Icc`, which the Big Match strategy needs to be a probability, is proved.
+target theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
+definitions they need; every definition has a real body. The helper bound
+`inv_sq_intCast_mem_Icc`, which the Big Match strategy needs to be a probability, is proved, and
+so are the statements of 2.1, 2.2 and 4.2, which are consequences of Tau Ceti and Mathlib and not
+targets.
 
-A roadmap's Lean file never imports another roadmap, so the definitions it needs from other
-roadmaps are copied verbatim, each in a section with its owner's `variable` line and with a
-docstring naming the owner: `simplex` and `Matrix.payoff` (RegretMinimizationAndEquilibria,
-Conventions and 2.1; the copy of `Matrix.payoff` is declared in this roadmap's namespace);
-`MDP`, `BoundedFn`, `HistoryPolicy`, `MDP.transKernel`, `MDP.trajLaw`,
-`MDP.expectedReturn`, `MDP.finiteReturn`, `MDP.expect`, `MDP.abs_reward_add_expect_le`,
-`MDP.bellman` and `MDP.optimalValue` (MarkovDecisionProcesses, Conventions, 1.1 and 1.2).
+A game is Tau Ceti's Markov decision process `TauCeti.MDP` with pairs of actions, and its
+payoffs are Tau Ceti's `TauCeti.MDP.expectedReturn` and `TauCeti.MDP.finiteReturn` of a
+`TauCeti.HistoryPolicy`; mixed strategies are the points of `TauCeti.simplex`. A roadmap's Lean
+file never imports another roadmap, so `Matrix.payoff` is copied from
+RegretMinimizationAndEquilibria 2.1, with its owner named in its docstring and declared in this
+roadmap's namespace.
 
 Suppliers used by the README and not restated here: RegretMinimizationAndEquilibria 2.1
-(`Matrix.exists_mixedNash`, `Matrix.iSup_iInf_payoff_eq`); MarkovDecisionProcesses 1.2
-(`contractingWith_bellman`, `bellman_optimalValue`) and 6.2 (`IsAsyncSA`, `weightedMaxNorm`,
-`ae_tendsto_asyncSA`); Mathlib `ContractingWith`, `ContractingWith.fixedPoint_unique'`,
-`ContractingWith.tendsto_iterate_fixedPoint`, `Kernel.prod`, `Kernel.trajMeasure`,
-`Kernel.integral_traj_partialTraj`, `PMF.ofFintype`; Tau Ceti `Kernel.ofPMF`.
+(`Matrix.iSup_iInf_payoff_eq`); MarkovDecisionProcesses 6.2 (`IsAsyncSA`,
+`weightedMaxNorm`, `ae_tendsto_asyncSA`); Tau Ceti `TauCeti.MDP.finiteReturn_eq_add_sum_integral`,
+`TauCeti.MDP.abs_expectedReturn_sub_finiteReturn_le`, `TauCeti.MDP.tendsto_iterate_bellman`,
+`Kernel.ofPMF`; Mathlib `ContractingWith`, `ContractingWith.fixedPoint_unique'`,
+`ContractingWith.tendsto_iterate_fixedPoint`, `Kernel.prod`, `PMF.ofFintype`,
+`Sion.exists_isSaddlePointOn`.
 -/
 
 noncomputable section
@@ -34,125 +39,16 @@ namespace TauCetiRoadmap.ZeroSumStochasticGames
 
 /-! ## Copied from RegretMinimizationAndEquilibria -/
 
-/-- The probability simplex on a finite type, as a set of weight vectors: the weights of
-Mathlib's `Convexity.StdSimplex`. (Copied verbatim from RegretMinimizationAndEquilibria,
-Conventions.) -/
-def simplex (ι : Type*) : Set (ι → ℝ) :=
-  Set.range fun p : Convexity.StdSimplex ℝ ι ↦ ⇑p.weights
-
 section MatrixGame
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
 
-/-- The expected payoff `x ⬝ᵥ (M *ᵥ y)`, with the name and orientation that
-RegretMinimizationAndEquilibria 2.1 gives it, and general index types. (Copied from RegretMinimizationAndEquilibria 2.1, where it is declared in
-the root namespace; here it is declared in this roadmap's namespace.) -/
+/-- The expected payoff `x ⬝ᵥ (M *ᵥ y)` with general index types. (Copied from
+RegretMinimizationAndEquilibria 2.1, with its name and orientation; there it is declared in the
+root namespace, here in this roadmap's namespace.) -/
 def Matrix.payoff (M : Matrix ι κ ℝ) (x : ι → ℝ) (y : κ → ℝ) : ℝ := x ⬝ᵥ (M *ᵥ y)
 
 end MatrixGame
-
-/-! ## Copied from MarkovDecisionProcesses -/
-
-/-- A Markov decision process with transition law `trans s a` and mean reward `reward s a`
-bounded in absolute value by `rewardBound`. (Copied verbatim from MarkovDecisionProcesses,
-Conventions and 1.1.) -/
-structure MDP (S A : Type*) where
-  trans : S → A → PMF S
-  reward : S → A → ℝ
-  rewardBound : ℝ
-  abs_reward_le : ∀ s a, |reward s a| ≤ rewardBound
-
-/-- The Banach space of bounded real functions on `ι` with the sup norm. (Copied verbatim from
-MarkovDecisionProcesses, Conventions.) -/
-abbrev BoundedFn (ι : Type*) : Type _ := lp (fun _ : ι ↦ ℝ) ∞
-
-/-- A history-dependent randomized policy: a Markov kernel `first` for the action at time `0`
-and, for each `n`, a Markov kernel `next n` choosing the action at time `n + 1` from the history
-up to time `n` and the state at time `n + 1`. (Copied verbatim from MarkovDecisionProcesses
-1.1.) -/
-structure HistoryPolicy (S A : Type*) [MeasurableSpace S] [MeasurableSpace A] where
-  first : Kernel S A
-  next : (n : ℕ) → Kernel ((Π _ : Iic n, S × A) × S) A
-  isMarkovKernel_first : IsMarkovKernel first
-  isMarkovKernel_next : ∀ n, IsMarkovKernel (next n)
-
-section CopiedMDP
-
-variable {S A : Type*} [Countable S] [Nonempty S] [MeasurableSpace S] [MeasurableSingletonClass S]
-  [Fintype A] [Nonempty A]
-
-namespace MDP
-
-variable (M : MDP S A)
-
-/-- 1.1: the transition kernel `(s, a) ↦ trans s a`. (Copied verbatim from
-MarkovDecisionProcesses 1.1.) -/
-abbrev transKernel [MeasurableSpace A] [MeasurableSingletonClass A] : Kernel (S × A) S :=
-  Kernel.ofPMF fun sa ↦ M.trans sa.1 sa.2
-
-section Trajectories
-
-variable [MeasurableSpace A] [MeasurableSingletonClass A]
-
-/-- 1.1: the trajectory law of a history-dependent policy from the state `s`, by the
-Ionescu-Tulcea construction `Kernel.trajMeasure`. (Copied verbatim from
-MarkovDecisionProcesses 1.1.) -/
-def trajLaw (π : HistoryPolicy S A) (s : S) : Measure (ℕ → S × A) :=
-  haveI := π.isMarkovKernel_first
-  haveI := π.isMarkovKernel_next
-  Kernel.trajMeasure (X := fun _ ↦ S × A) (Measure.dirac s ⊗ₘ π.first)
-    (fun n ↦ (M.transKernel.comap (fun h ↦ h ⟨n, mem_Iic.2 le_rfl⟩)
-      (measurable_pi_apply _)) ⊗ₖ π.next n)
-
-/-- 1.1: the expected discounted return. (Copied verbatim from MarkovDecisionProcesses 1.1.) -/
-def expectedReturn (γ : ℝ≥0) (π : HistoryPolicy S A) (s : S) : ℝ :=
-  ∫ ω, ∑' n, (γ : ℝ) ^ n * M.reward (ω n).1 (ω n).2 ∂(M.trajLaw π s)
-
-/-- 1.1: the `N`-step return with terminal value `g`. (Copied verbatim from
-MarkovDecisionProcesses 1.1.) -/
-def finiteReturn (γ : ℝ≥0) (N : ℕ) (g : S → ℝ) (π : HistoryPolicy S A) (s : S) : ℝ :=
-  ∫ ω, (∑ n ∈ range N, (γ : ℝ) ^ n * M.reward (ω n).1 (ω n).2 + (γ : ℝ) ^ N * g (ω N).1)
-    ∂(M.trajLaw π s)
-
-end Trajectories
-
-/-- 1.2: the expected next value `∫ v ∂(trans s a)`. (Copied verbatim from
-MarkovDecisionProcesses 1.2.) -/
-def expect (v : S → ℝ) (s : S) (a : A) : ℝ := ∫ s', v s' ∂(M.trans s a).toMeasure
-
-omit [Countable S] [Nonempty S] [MeasurableSingletonClass S] [Fintype A] [Nonempty A] in
-/-- 1.2: the one-step bound that keeps the Bellman operators inside the bounded functions.
-(Copied verbatim from MarkovDecisionProcesses 1.2.) -/
-theorem abs_reward_add_expect_le (γ : ℝ≥0) (v : BoundedFn S) (s : S) (a : A) :
-    |M.reward s a + γ * M.expect v s a| ≤ M.rewardBound + γ * ‖v‖ := by
-  have h : ‖∫ s', v s' ∂(M.trans s a).toMeasure‖ ≤ ‖v‖ := by
-    simpa using norm_integral_le_of_norm_le_const (μ := (M.trans s a).toMeasure)
-      (ae_of_all _ fun s' ↦ lp.norm_apply_le_norm ENNReal.top_ne_zero v s')
-  calc |M.reward s a + γ * M.expect v s a|
-      ≤ |M.reward s a| + |(γ : ℝ) * M.expect v s a| := abs_add_le _ _
-    _ ≤ M.rewardBound + γ * ‖v‖ := by
-        rw [abs_mul, abs_of_nonneg γ.coe_nonneg]
-        exact add_le_add (M.abs_reward_le s a) (mul_le_mul_of_nonneg_left h γ.coe_nonneg)
-
-/-- 1.2: the Bellman optimality operator. (Copied verbatim from MarkovDecisionProcesses
-1.2.) -/
-def bellman (γ : ℝ≥0) (v : BoundedFn S) : BoundedFn S :=
-  ⟨fun s ↦ univ.sup' univ_nonempty fun a ↦ M.reward s a + γ * M.expect v s a,
-    memℓp_infty ⟨M.rewardBound + γ * ‖v‖, by
-      rintro _ ⟨s, rfl⟩
-      obtain ⟨a₀⟩ := ‹Nonempty A›
-      exact abs_le.2 ⟨(abs_le.1 (M.abs_reward_add_expect_le γ v s a₀)).1.trans
-        (le_sup' (fun a ↦ M.reward s a + γ * M.expect v s a) (mem_univ a₀)),
-        sup'_le _ _ fun a _ ↦ (abs_le.1 (M.abs_reward_add_expect_le γ v s a)).2⟩⟩⟩
-
-/-- 1.2: the optimal value, the limit of the iterates of the Bellman optimality operator
-from `0`. (Copied verbatim from MarkovDecisionProcesses 1.2.) -/
-def optimalValue (γ : ℝ≥0) : BoundedFn S :=
-  limUnder atTop fun k ↦ (M.bellman γ)^[k] 0
-
-end MDP
-
-end CopiedMDP
 
 /-! ## Layer 1: games, strategies, payoffs and the Shapley operator -/
 
@@ -163,16 +59,83 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
 /-- 1.2: the value of the matrix game `M` (the row player maximizes `Matrix.payoff M`): the
 common number of RegretMinimizationAndEquilibria 2.1. -/
 def matrixValue (M : Matrix ι κ ℝ) : ℝ :=
-  ⨆ x : simplex ι, ⨅ y : simplex κ, Matrix.payoff M x y
+  ⨆ x : TauCeti.simplex ι, ⨅ y : TauCeti.simplex κ, Matrix.payoff M x y
 
 /-- 1.2: `p` is an optimal strategy of the row player of `M`: a mixed strategy that guarantees
 the value against every mixed strategy of the column player. -/
 def IsRowOptimal (M : Matrix ι κ ℝ) (p : ι → ℝ) : Prop :=
-  p ∈ simplex ι ∧ ∀ q ∈ simplex κ, matrixValue M ≤ Matrix.payoff M p q
+  p ∈ TauCeti.simplex ι ∧ ∀ q ∈ TauCeti.simplex κ, matrixValue M ≤ Matrix.payoff M p q
 
 /-- 1.2: `q` is an optimal strategy of the column player of `M`. -/
 def IsColOptimal (M : Matrix ι κ ℝ) (q : κ → ℝ) : Prop :=
-  q ∈ simplex κ ∧ ∀ p ∈ simplex ι, Matrix.payoff M p q ≤ matrixValue M
+  q ∈ TauCeti.simplex κ ∧ ∀ p ∈ TauCeti.simplex ι, Matrix.payoff M p q ≤ matrixValue M
+
+omit [Nonempty ι] [Nonempty κ] in
+/-- 2.1: on the simplices, the payoff is bounded by the sum of the absolute entries. -/
+private theorem abs_payoff_le (M : Matrix ι κ ℝ) {x : ι → ℝ} {y : κ → ℝ}
+    (hx : x ∈ TauCeti.simplex ι) (hy : y ∈ TauCeti.simplex κ) :
+    |Matrix.payoff M x y| ≤ ∑ a, ∑ b, |M a b| := by
+  obtain ⟨hx0, hx1⟩ := TauCeti.mem_simplex_iff.1 hx
+  obtain ⟨hy0, hy1⟩ := TauCeti.mem_simplex_iff.1 hy
+  have hxl : ∀ a, x a ≤ 1 := fun a ↦ hx1 ▸ Finset.single_le_sum (fun i _ ↦ hx0 i) (mem_univ a)
+  have hyl : ∀ b, y b ≤ 1 := fun b ↦ hy1 ▸ Finset.single_le_sum (fun i _ ↦ hy0 i) (mem_univ b)
+  simp only [Matrix.payoff, dotProduct, Matrix.mulVec, Finset.mul_sum]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun a _ ↦
+    (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun b _ ↦ ?_))
+  rw [abs_mul, abs_mul, abs_of_nonneg (hx0 a), abs_of_nonneg (hy0 b)]
+  have h1 : |M a b| * y b ≤ |M a b| := mul_le_of_le_one_right (abs_nonneg _) (hyl b)
+  calc x a * (|M a b| * y b) ≤ 1 * |M a b| :=
+        mul_le_mul (hxl a) h1 (mul_nonneg (abs_nonneg _) (hy0 b)) zero_le_one
+    _ = |M a b| := one_mul _
+
+/-- 2.1: the value of a matrix game is monotone in the entries. -/
+private theorem matrixValue_mono {M N : Matrix ι κ ℝ} (h : ∀ a b, M a b ≤ N a b) :
+    matrixValue M ≤ matrixValue N := by
+  have : Nonempty (TauCeti.simplex ι) := ⟨⟨_, TauCeti.const_inv_card_mem_simplex⟩⟩
+  have : Nonempty (TauCeti.simplex κ) := ⟨⟨_, TauCeti.const_inv_card_mem_simplex⟩⟩
+  have hbd : ∀ (P : Matrix ι κ ℝ) (x : TauCeti.simplex ι),
+      BddBelow (Set.range fun y : TauCeti.simplex κ ↦ Matrix.payoff P x y) :=
+    fun P x ↦ ⟨-∑ a, ∑ b, |P a b|, by
+      rintro _ ⟨y, rfl⟩; exact neg_le_of_abs_le (abs_payoff_le P x.2 y.2)⟩
+  have hub : ∀ P : Matrix ι κ ℝ,
+      BddAbove (Set.range fun x : TauCeti.simplex ι ↦
+        ⨅ y : TauCeti.simplex κ, Matrix.payoff P x y) :=
+    fun P ↦ ⟨∑ a, ∑ b, |P a b|, by
+      rintro _ ⟨x, rfl⟩
+      obtain ⟨y⟩ := ‹Nonempty (TauCeti.simplex κ)›
+      exact (ciInf_le (hbd P x) y).trans (le_of_abs_le (abs_payoff_le P x.2 y.2))⟩
+  refine ciSup_mono (hub N) fun x ↦ ciInf_mono (hbd M x) fun y ↦ ?_
+  obtain ⟨hx0, -⟩ := TauCeti.mem_simplex_iff.1 x.2
+  obtain ⟨hy0, -⟩ := TauCeti.mem_simplex_iff.1 y.2
+  simp only [Matrix.payoff, dotProduct, Matrix.mulVec]
+  exact Finset.sum_le_sum fun a _ ↦ mul_le_mul_of_nonneg_left
+    (Finset.sum_le_sum fun b _ ↦ mul_le_mul_of_nonneg_right (h a b) (hy0 b)) (hx0 a)
+
+/-- 2.1: adding a constant to every entry adds it to the value. -/
+private theorem matrixValue_add_const (M : Matrix ι κ ℝ) (c : ℝ) :
+    matrixValue (Matrix.of fun a b ↦ M a b + c) = matrixValue M + c := by
+  have : Nonempty (TauCeti.simplex ι) := ⟨⟨_, TauCeti.const_inv_card_mem_simplex⟩⟩
+  have : Nonempty (TauCeti.simplex κ) := ⟨⟨_, TauCeti.const_inv_card_mem_simplex⟩⟩
+  have hpay : ∀ (x : TauCeti.simplex ι) (y : TauCeti.simplex κ),
+      Matrix.payoff (Matrix.of fun a b ↦ M a b + c) x y = Matrix.payoff M x y + c := by
+    intro x y
+    obtain ⟨-, hx1⟩ := TauCeti.mem_simplex_iff.1 x.2
+    obtain ⟨-, hy1⟩ := TauCeti.mem_simplex_iff.1 y.2
+    simp only [Matrix.payoff, dotProduct, Matrix.mulVec, Matrix.of_apply, add_mul,
+      Finset.sum_add_distrib, mul_add, ← Finset.sum_mul, ← Finset.mul_sum, hy1, mul_one, hx1,
+      one_mul]
+  have hbd : ∀ x : TauCeti.simplex ι,
+      BddBelow (Set.range fun y : TauCeti.simplex κ ↦ Matrix.payoff M x y) :=
+    fun x ↦ ⟨-∑ a, ∑ b, |M a b|, by
+      rintro _ ⟨y, rfl⟩; exact neg_le_of_abs_le (abs_payoff_le M x.2 y.2)⟩
+  have hub : BddAbove (Set.range fun x : TauCeti.simplex ι ↦
+      ⨅ y : TauCeti.simplex κ, Matrix.payoff M x y) :=
+    ⟨∑ a, ∑ b, |M a b|, by
+      rintro _ ⟨x, rfl⟩
+      obtain ⟨y⟩ := ‹Nonempty (TauCeti.simplex κ)›
+      exact (ciInf_le (hbd x) y).trans (le_of_abs_le (abs_payoff_le M x.2 y.2))⟩
+  simp only [matrixValue, hpay, ← ciInf_add (hbd _), ciSup_add hub]
+
 
 end MatrixValue
 
@@ -180,7 +143,7 @@ end MatrixValue
 maximizing player 1 and action set `B` of the minimizing player 2: a Markov decision process
 whose actions are the pairs of simultaneous actions, with `reward s (a, b)` the stage payoff to
 player 1. -/
-abbrev StochasticGame (S A B : Type*) : Type _ := MDP S (A × B)
+abbrev StochasticGame (S A B : Type*) : Type _ := TauCeti.MDP S (A × B)
 
 /-- 1.1: a behavioural strategy of a player with action set `C` in a game whose stage outcomes
 lie in `H`: a Markov kernel `first` for the action at time `0` from the initial state and, for
@@ -219,7 +182,7 @@ variable {S A B : Type*} [MeasurableSpace S] [MeasurableSpace A] [MeasurableSpac
 /-- 1.1: the joint policy of a strategy pair: at each time the two players draw their actions
 independently given the history, by the product of their kernels. -/
 def jointPolicy (σ : Strategy S (A × B) A) (τ : Strategy S (A × B) B) :
-    HistoryPolicy S (A × B) where
+    TauCeti.HistoryPolicy S (A × B) where
   first := haveI := σ.isMarkovKernel_first; haveI := τ.isMarkovKernel_first; σ.first ×ₖ τ.first
   next n := haveI := σ.isMarkovKernel_next n; haveI := τ.isMarkovKernel_next n
     σ.next n ×ₖ τ.next n
@@ -253,23 +216,90 @@ def discountedValue (γ : ℝ≥0) : S → ℝ :=
 
 /-! ## Layer 2: the Shapley operator -/
 
+omit [Nonempty S] in
 /-- 2.1: the Shapley operator is monotone, commutes with adding constants up to the factor
-`γ`, and is `γ`-Lipschitz for the sup norm, for every `γ ≥ 0`. -/
+`γ`, and is `γ`-Lipschitz for the sup norm, for every `γ ≥ 0`. (A consequence of Tau Ceti and
+Mathlib; not a target.) -/
 theorem shapleyOperator_monotone_add_const_lipschitz (γ : ℝ≥0) :
     Monotone (G.shapleyOperator γ) ∧
       (∀ (v : S → ℝ) (c : ℝ),
         G.shapleyOperator γ (v + fun _ ↦ c) = G.shapleyOperator γ v + fun _ ↦ (γ : ℝ) * c) ∧
-      LipschitzWith γ (G.shapleyOperator γ) :=
-  sorry
+      LipschitzWith γ (G.shapleyOperator γ) := by
+  have hint : ∀ (v : S → ℝ) s ab, Integrable v (G.trans s ab).toMeasure :=
+    fun v s ab ↦ Integrable.of_finite
+  have hmono : Monotone (G.shapleyOperator γ) := fun v w hvw s ↦
+    matrixValue_mono fun a b ↦ by
+      simp only [auxMatrix, Matrix.of_apply]
+      gcongr
+      exact G.expect_mono (hint v s _) (hint w s _) hvw
+  have hadd : ∀ (v : S → ℝ) (c : ℝ),
+      G.shapleyOperator γ (v + fun _ ↦ c) = G.shapleyOperator γ v + fun _ ↦ (γ : ℝ) * c := by
+    intro v c; funext s
+    have : G.auxMatrix γ (v + fun _ ↦ c) s =
+        Matrix.of fun a b ↦ G.auxMatrix γ v s a b + γ * c := by
+      ext a b
+      simp only [auxMatrix, Matrix.of_apply, Pi.add_def, G.expect_add_const (hint v s _)]
+      ring
+    simp only [shapleyOperator, this, matrixValue_add_const, Pi.add_apply]
+  refine ⟨hmono, hadd, LipschitzWith.of_dist_le_mul fun v w ↦ ?_⟩
+  have key : ∀ v w : S → ℝ, ∀ s, G.shapleyOperator γ v s ≤
+      G.shapleyOperator γ w s + γ * dist v w := by
+    intro v w s
+    have h := hmono (show v ≤ w + fun _ ↦ dist v w from fun t ↦ by
+      have := dist_le_pi_dist v w t
+      rw [Real.dist_eq] at this
+      simp only [Pi.add_apply]; linarith [le_abs_self (v t - w t)]) s
+    rwa [hadd, Pi.add_apply] at h
+  refine (dist_pi_le_iff (by positivity)).2 fun s ↦ ?_
+  rw [Real.dist_eq, abs_le]
+  have h2 := key w v s
+  rw [dist_comm] at h2
+  constructor <;> linarith [key v w s]
 
 /-- 2.2: for `γ < 1` the Shapley operator is a `γ`-contraction, the discounted value is its
-unique fixed point, and the discounted value is bounded by `R / (1 - γ)`. -/
+unique fixed point, and the discounted value is bounded by `R / (1 - γ)`. (A consequence of 2.1,
+Tau Ceti and Mathlib; not a target.) -/
 theorem contractingWith_shapleyOperator {γ : ℝ≥0} (hγ : γ < 1) :
     ContractingWith γ (G.shapleyOperator γ) ∧
       G.shapleyOperator γ (G.discountedValue γ) = G.discountedValue γ ∧
       (∀ v, G.shapleyOperator γ v = v → v = G.discountedValue γ) ∧
-      ∀ s, |G.discountedValue γ s| ≤ G.rewardBound / (1 - γ) :=
-  sorry
+      ∀ s, |G.discountedValue γ s| ≤ G.rewardBound / (1 - γ) := by
+  have hc : ContractingWith γ (G.shapleyOperator γ) :=
+    ⟨hγ, (G.shapleyOperator_monotone_add_const_lipschitz γ).2.2⟩
+  have hfix : G.discountedValue γ = ContractingWith.fixedPoint _ hc :=
+    (hc.tendsto_iterate_fixedPoint 0).limUnder_eq
+  have hT : G.shapleyOperator γ (G.discountedValue γ) = G.discountedValue γ :=
+    hfix ▸ hc.fixedPoint_isFixedPt
+  refine ⟨hc, hT, fun v hv ↦ hc.fixedPoint_unique' hv hT, fun s ↦ ?_⟩
+  have hR : 0 ≤ G.rewardBound := G.rewardBound_nonneg
+  have hc' : ∀ c : ℝ, matrixValue (Matrix.of fun (_ : A) (_ : B) ↦ c) = c := fun c ↦ by
+    have h0 : matrixValue (0 : Matrix A B ℝ) = 0 := by simp [matrixValue, Matrix.payoff]
+    simpa [h0] using matrixValue_add_const (0 : Matrix A B ℝ) c
+  have hval : ∀ (M : Matrix A B ℝ) (C : ℝ), (∀ a b, |M a b| ≤ C) → |matrixValue M| ≤ C := by
+    intro M C h
+    refine abs_le.2 ⟨?_, ?_⟩
+    · simpa [hc'] using matrixValue_mono (M := Matrix.of fun _ _ ↦ -C) (N := M)
+        fun a b ↦ (abs_le.1 (h a b)).1
+    · simpa [hc'] using matrixValue_mono (M := M) (N := Matrix.of fun _ _ ↦ C)
+        fun a b ↦ (abs_le.1 (h a b)).2
+  have hT1 : ∀ v : S → ℝ, ‖G.shapleyOperator γ v‖ ≤ G.rewardBound + γ * ‖v‖ := by
+    intro v
+    refine (pi_norm_le_iff_of_nonneg (add_nonneg hR (by positivity))).2 fun s ↦ ?_
+    rw [Real.norm_eq_abs]
+    refine hval _ _ fun a b ↦ ?_
+    have he : |G.expect v s (a, b)| ≤ ‖v‖ := by
+      simpa [TauCeti.MDP.expect] using norm_integral_le_of_norm_le_const
+        (μ := (G.trans s (a, b)).toMeasure) (Eventually.of_forall fun t ↦ norm_le_pi_norm v t)
+    simp only [auxMatrix, Matrix.of_apply]
+    refine (abs_add_le _ _).trans (add_le_add (G.abs_reward_le s (a, b)) ?_)
+    rw [abs_mul, NNReal.abs_eq]
+    exact mul_le_mul_of_nonneg_left he γ.coe_nonneg
+  have hx := hT1 (G.discountedValue γ)
+  rw [hT] at hx
+  have h1 : (0 : ℝ) < 1 - γ := sub_pos.2 (by exact_mod_cast hγ)
+  rw [le_div_iff₀ h1]
+  nlinarith [norm_le_pi_norm (G.discountedValue γ) s, Real.norm_eq_abs (G.discountedValue γ s),
+    γ.coe_nonneg]
 
 /-- 4.1: a game is turn-based when in each state the stage payoff and the transition law depend
 on the action of at most one player. -/
@@ -347,23 +377,69 @@ variable {S A B : Type*} [MeasurableSpace S] [Fintype S] [Nonempty S] [Measurabl
 variable (G : StochasticGame S A B)
 
 /-- 4.2: the Markov decision process of player 1 in a game in which player 2 has one action. -/
-def toMDP [Unique B] : MDP S A where
+def toMDP [Unique B] : TauCeti.MDP S A where
   trans s a := G.trans s (a, default)
   reward s a := G.reward s (a, default)
   rewardBound := G.rewardBound
   abs_reward_le s a := G.abs_reward_le s (a, default)
 
-/-- 4.2: when player 2 has one action, the Shapley operator is the Bellman optimality operator
-of player 1's Markov decision process. -/
-theorem shapleyOperator_eq_bellman [Unique B] (γ : ℝ≥0) (v : BoundedFn S) :
-    G.shapleyOperator γ ⇑v = ⇑(G.toMDP.bellman γ v) :=
-  sorry
+omit [Fintype S] [Nonempty S] [MeasurableSingletonClass S] in
+/-- 4.2: when player 2 has one action, the Shapley operator is Tau Ceti's Bellman optimality
+operator of player 1's Markov decision process. (A consequence of Tau Ceti; not a target.) -/
+theorem shapleyOperator_eq_bellman [Unique B] (γ : ℝ≥0) (v : TauCeti.BoundedFn S) :
+    G.shapleyOperator γ ⇑v = ⇑(G.toMDP.bellman γ v) := by
+  classical
+  funext s
+  rw [TauCeti.MDP.bellman_apply]
+  set f : A → ℝ := fun a ↦ G.toMDP.reward s a + γ * G.toMDP.expect v s a
+  have hpay : ∀ (x : A → ℝ) (y : TauCeti.simplex B),
+      Matrix.payoff (G.auxMatrix γ v s) x y = ∑ a, x a * f a := by
+    intro x ⟨y, hy⟩
+    have hy1 : y = fun _ ↦ 1 := by
+      have := (TauCeti.mem_simplex_iff.1 hy).2
+      rw [Fintype.sum_unique] at this
+      funext b; rwa [Unique.eq_default b]
+    subst hy1
+    simp [Matrix.payoff, auxMatrix, dotProduct, Matrix.mulVec, f, toMDP, Unique.eq_default]
+    rfl
+  have hval : ∀ x : TauCeti.simplex A,
+      ⨅ y : TauCeti.simplex B, Matrix.payoff (G.auxMatrix γ v s) x y = ∑ a, x.1 a * f a := by
+    intro x
+    have : Nonempty (TauCeti.simplex B) := ⟨⟨_, TauCeti.const_inv_card_mem_simplex⟩⟩
+    simp only [hpay, ciInf_const]
+  have hle : ∀ x : TauCeti.simplex A, ∑ a, x.1 a * f a ≤ ⨆ a, f a := by
+    intro ⟨x, hx⟩
+    obtain ⟨h0, h1⟩ := TauCeti.mem_simplex_iff.1 hx
+    calc ∑ a, x a * f a ≤ ∑ a, x a * ⨆ a, f a :=
+          Finset.sum_le_sum fun a _ ↦ mul_le_mul_of_nonneg_left
+            (le_ciSup (Finite.bddAbove_range f) a) (h0 a)
+      _ = ⨆ a, f a := by rw [← Finset.sum_mul, h1, one_mul]
+  have : Nonempty (TauCeti.simplex A) := ⟨⟨_, TauCeti.const_inv_card_mem_simplex⟩⟩
+  simp only [shapleyOperator, matrixValue, hval]
+  apply le_antisymm (ciSup_le hle)
+  obtain ⟨a, ha⟩ := exists_eq_ciSup_of_finite (f := f)
+  rw [← ha]
+  refine le_trans ?_ (le_ciSup ⟨⨆ a, f a, by rintro _ ⟨x, rfl⟩; exact hle x⟩
+    ⟨Pi.single a 1, TauCeti.single_mem_simplex a⟩)
+  simp [Pi.single_apply]
 
-/-- 4.2: when player 2 has one action and `γ < 1`, the discounted value is the optimal value
-of player 1's Markov decision process. -/
+omit [Nonempty S] in
+/-- 4.2: when player 2 has one action and `γ < 1`, the discounted value is Tau Ceti's optimal
+value of player 1's Markov decision process. (A consequence of Tau Ceti; not a target.) -/
 theorem discountedValue_eq_optimalValue [Unique B] {γ : ℝ≥0} (hγ : γ < 1) :
-    G.discountedValue γ = ⇑(G.toMDP.optimalValue γ) :=
-  sorry
+    G.discountedValue γ = ⇑(G.toMDP.optimalValue γ) := by
+  have hit : ∀ k, (G.shapleyOperator γ)^[k] 0 = ⇑((G.toMDP.bellman γ)^[k] 0) := by
+    intro k
+    induction k with
+    | zero => rfl
+    | succ k ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih,
+        shapleyOperator_eq_bellman]
+  have ht := (G.toMDP.tendsto_iterate_bellman hγ 0)
+  have ht' : Tendsto (fun k ↦ (G.shapleyOperator γ)^[k] 0) atTop
+      (𝓝 ⇑(G.toMDP.optimalValue γ)) := by
+    simp only [hit]
+    exact ((lp.uniformContinuous_coe (E := fun _ : S ↦ ℝ) (p := ∞)).continuous.tendsto _).comp ht
+  exact ht'.limUnder_eq
 
 /-! ## Layer 5: minimax Q-learning -/
 
