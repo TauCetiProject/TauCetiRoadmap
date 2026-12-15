@@ -41,11 +41,12 @@ structures. The roadmaps it sits next to:
 - CountableStructureSpaces and its Part II give the logic action, Borel completeness and the
   universal `S∞`-space; this roadmap uses them as the target of classification by countable
   structures.
-- NoncompactQuantumSymmetry supplies the Polish realization of Borel actions of Polish groups, and
-  VonNeumannAlgebras the Lusin–Novikov uniformization behind Feldman–Moore. Measure-theoretic
-  hyperfiniteness and orbit equivalence live in VonNeumannAlgebras and FactorRigidity.
+- NoncompactQuantumSymmetry supplies the Polish realization of Borel actions of Polish groups and
+  the Montgomery–Novikov theorem. Measure-theoretic hyperfiniteness and orbit equivalence live in
+  VonNeumannAlgebras and FactorRigidity.
 
-Layer 0 fixes the interfaces this roadmap consumes. Layer 1 proves Burgess's theorem by
+Layer 0 fixes the interfaces this roadmap consumes and proves Lusin–Novikov uniformization.
+Layer 1 proves Burgess's theorem by
 decomposing an analytic equivalence relation into `ℵ₁` Borel ones and fusing, and proves its
 sharpness. Layer 2 builds countable Borel equivalence relations through Feldman–Moore, markers and
 `E∞`. Layer 3 is hyperfiniteness and its classification up to bireducibility. Layer 4 is Polish
@@ -78,7 +79,9 @@ Hjorth's turbulence, with the `c₀` example.
 - **Locators.** Kechris's *The theory of countable Borel equivalence relations* (CBER) is cited by
   the numbering of the 2024 pre-publication version; Kechris–Tucker-Drob (KTD) by the numbering
   and pages of their lecture notes; Becker–Kechris (BK) by the numbering of their 1993
-  announcement.
+  announcement. Locators in Kechris's *Classical descriptive set theory* (CDST) and in
+  Dougherty–Jackson–Kechris (DJK) and Jackson–Kechris–Louveau (JKL) were not checked against those
+  texts and are marked *unverified*.
 
 ## Layer 0: interfaces
 
@@ -112,16 +115,51 @@ This roadmap uses, as stated by their owners:
   (CountableStructureSpaces §6.2).
 
 Prove, as the form in which Layer 1 uses the antichain vocabulary: if `E ≤ F` and `F` has a Cantor
-antichain on `univ`, so does `E`, and then `#(Quotient E) = 𝔠`.
+antichain on `univ`, so does `E`; and if moreover `X` is Polish, or more generally `#X ≤ 𝔠`, then
+`#(Quotient E) = 𝔠`. The lower bound is `Setoid.HasCantorAntichainOn.continuum_le_mk_quotient`; the
+upper bound is the cardinality bound of BorelEquivalenceRelations §0.4, since `Quotient E` is an
+image of `X`.
 
-*Needs:* BorelEquivalenceRelations §§4.2–4.3, 5.1–5.2, 5.4; GlimmEffros §§4.1, 5.1;
+*Needs:* BorelEquivalenceRelations §§0.4, 4.2–4.3, 5.1–5.2, 5.4; GlimmEffros §§4.1, 5.1;
 CountableStructureSpaces Layer 3, §6.2; Tau Ceti `CantorScheme.VanishingDiam.exists_antichain_map`,
-`Setoid.HasCantorAntichainOn.continuum_le_mk_quotient`.
+`Setoid.HasCantorAntichainOn.continuum_le_mk_quotient`,
+`TauCeti.mk_le_continuum_of_countablySeparated`.
+
+**Checks.**
+
+- The hypothesis on `X` is needed for the equality: on the sum of Cantor space and a discrete
+  space of cardinality `2^𝔠`, equality has a Cantor antichain, the inclusion of Cantor space, and
+  `2^𝔠` classes.
+
+### 0.3 Lusin–Novikov uniformization
+
+Prove `lusin_novikov`: for standard Borel spaces `X` and `Y`, a Borel `B ⊆ X × Y` all of whose
+sections `{y | (x, y) ∈ B}` are countable is the union of countably many graphs of Borel functions
+`f n` defined on Borel sets `D n ⊆ X` (Kechris CDST 18.10, unverified; CBER, p. 18, cites it for
+Feldman–Moore). Route, as cited there: transfer to Polish topologies, so that `B` is a Borel
+subset of a product of Polish spaces whose vertical sections are countable, hence `K_σ`. The
+Arsenin–Kunugui theorem for Borel sets with `K_σ` sections (Kechris CDST 35.46, unverified) gives
+each Borel subset of `B` a Borel projection and a Borel uniformization, and CDST 18.10 assembles
+countably many such uniformizations into the decomposition. The Arsenin–Kunugui theorem and the
+assembly are both targets of this section; no other section depends on the form of the proof.
+
+VonNeumannAlgebras states the same theorem in its Layer 4 (V4.0.Decomposition). The two
+statements are to be reconciled into one owner; until then this section is the form Layers 2–3
+use.
+
+*Needs:* Mathlib `MeasurableSet.image_of_measurable_injOn`, `MeasurableSet.analyticSet_image`,
+`MeasureTheory.AnalyticSet.measurablySeparable`, `StandardBorelSpace`.
+
+**Checks.**
+
+- `B = univ` on `X × ℕ` is the union of the graphs of the constant functions `n`.
+- Countable sections are needed: for `B = univ` on Cantor space squared, a countable union of
+  graphs of functions meets each vertical section in a countable set.
 
 ### Dependencies
 
 §0.1 uses Mathlib only. §0.2 uses the cited sections of BorelEquivalenceRelations, GlimmEffros and
-CountableStructureSpaces.
+CountableStructureSpaces. §0.3 uses Mathlib and Tau Ceti only.
 
 ## Layer 1: Burgess's theorem
 
@@ -353,7 +391,7 @@ countably many graphs of Borel partial injections; turn them into Borel involuti
 `ℤ/2ℤ` act through them. Deduce that the saturation `{x | ∃ y ∈ A, E x y}` of a Borel set `A` is
 Borel, being the union of its images under the countable group.
 
-*Needs:* §2.1; VonNeumannAlgebras §V4.0.Decomposition.
+*Needs:* §§0.3, 2.1.
 
 **Checks.**
 
@@ -412,8 +450,7 @@ countable Borel equivalence relation on a standard Borel space is Borel reducibl
 
 ### Dependencies
 
-§2.1 uses §0.1; §2.2 uses §2.1 and VonNeumannAlgebras §V4.0.Decomposition; §§2.3–2.4 use
-§§2.1–2.2.
+§2.1 uses §0.1; §2.2 uses §§0.3, 2.1; §§2.3–2.4 use §§2.1–2.2.
 
 ## Layer 3: hyperfiniteness
 

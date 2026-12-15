@@ -70,6 +70,19 @@ def graph {X : Type u} (E : Setoid X) : Set (X × X) := {p | E p.1 p.2}
 @[simp] theorem mem_graph {X : Type u} {E : Setoid X} {p : X × X} : p ∈ graph E ↔ E p.1 p.2 :=
   Iff.rfl
 
+/-! ### §0.3: Lusin–Novikov uniformization -/
+
+/-- §0.3 (**Lusin–Novikov**): a Borel subset of a product of standard Borel spaces with countable
+vertical sections is the union of countably many graphs of Borel functions on Borel sets. Route:
+Kechris CDST 18.10 (unverified), from the Arsenin–Kunugui uniformization of Borel sets with `K_σ`
+sections. VonNeumannAlgebras states the same theorem in its Layer 4. -/
+theorem lusin_novikov {X Y : Type} [MeasurableSpace X] [StandardBorelSpace X] [MeasurableSpace Y]
+    [StandardBorelSpace Y] [Nonempty Y] {B : Set (X × Y)} (hB : MeasurableSet B)
+    (hcount : ∀ x, {y | (x, y) ∈ B}.Countable) :
+    ∃ (D : ℕ → Set X) (g : ℕ → X → Y), (∀ n, MeasurableSet (D n)) ∧ (∀ n, Measurable (g n)) ∧
+      B = ⋃ n, {p | p.1 ∈ D n ∧ p.2 = g n p.1} := by
+  sorry
+
 /-! ### §§1.1–1.2: constituents and Borel approximations -/
 
 /-- §1.1 (**coanalytic constituents**): the complement of an analytic subset of a Polish space is
