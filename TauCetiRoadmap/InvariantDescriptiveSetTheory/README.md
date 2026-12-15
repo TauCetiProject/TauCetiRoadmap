@@ -841,17 +841,51 @@ measurable homomorphisms; the Borel ones are what §5.4 uses). Prove:
   comeagre, by the homomorphism to the constant sequences `0` and `1`;
 - `isGenericallyEcErgodic_of_isTurbulent`: the orbit relation of a turbulent Polish `G`-space is
   generically `E_c`-ergodic (KTD, Theorem 2.19, due to Hjorth, with a proof following Kechris).
-  Route, KTD's proof: for a homomorphism `f`, continuous on a dense `G_δ` set (Tau Ceti
-  `Measurable.exists_isGδ_mem_residual_continuousOn`), let `A(x)` be the set of entries of `f x`
-  and `A` the set of reals lying in `A(x)` for comeagre many `x`. Step 1: `A` is countable, since
-  it is Borel by the Montgomery–Novikov theorem and, if uncountable, contains a Cantor set `D`,
-  and Kuratowski–Ulam would give some `x` with `A(x)` uncountable. Step 2: `A(x) = A`
-  for comeagre many `x`. Otherwise the invariant set `{x | A ⊊ A(x)}` is comeagre; at a generic
-  `x` pick `a ∉ A` and an index `l` with `f(g • x) l = a` for comeagre many `g` near `1`, take a
-  generic `y` with `a ∉ A(y)` whose orbit meets every `O(x, U, V)`, which turbulence provides, and
-  follow local orbits from `x` to points `z_i → z` in the orbit of `y`, with `f(z_i) l = a`;
-  continuity gives `f z l = a`, contradicting `a ∉ A(z) = A(y)`. KTD writes out the countable
-  family of comeagre sets that makes "generic" precise.
+  Route, KTD's proof, pp. 15–17, which follows Kechris (2002, 12.5). For a homomorphism `f`, let
+  `A(x)` be the set of entries of `f x`, an invariant of the orbit of `x`, and `A` the set of `a`
+  with `a ∈ A(x)` for comeagre many `x`.
+
+  Step 1: `A` is countable. Let `f` be continuous on a dense `G_δ` set `C₀` (Tau Ceti
+  `Measurable.exists_isGδ_mem_residual_continuousOn`). Then `A` is Borel by the Montgomery–Novikov
+  theorem applied to `{(x, a) ∈ C₀ × (ℕ → Bool) | ∃ n, a = f x n}`. If it were uncountable it
+  would contain a Cantor set `D`, and Kuratowski–Ulam would give some `x` with `A(x) ∩ D`
+  comeagre in `D`, so `A(x)` uncountable.
+
+  Step 2: `A(x) = A` for comeagre many `x`. As `A` is countable, `A ⊆ A(x)` for comeagre many
+  `x`, and the invariant set `{x | A(x) = A}` is Borel. If it is not comeagre it is meagre, since
+  there is a dense orbit (Tau Ceti `MulAction.isMeagre_or_mem_residual_of_orbitRel_invariant`), and
+  `C₁ = {x | A ⊊ A(x)}` is comeagre; we derive a contradiction. Fix countable bases `U_m` of `X` and
+  `V_n` of open symmetric neighbourhoods of `1`. Let `C₂` be the set of `x` such that for comeagre
+  many `y` the orbit of `y` meets the closure of `O(x, U_m, V_n)` for all `m, n` with `x ∈ U_m`. It
+  contains every turbulent point: the closure has nonempty interior, whose saturation is open,
+  invariant and nonempty, hence dense because some orbit is dense, and countably many dense open
+  sets meet in a comeagre set. The turbulent points are comeagre (KTD, Remark 2.12), so `C₂` is
+  comeagre. For a set `B` with the Baire property let `C_B` be the set of `x` such that `x ∈ B` iff
+  `B` is comeagre in some neighbourhood of `x`, comeagre by KTD's citation of Kechris CDST 8G
+  (unverified). Let `A_{l,n}` be the set of `x` with `f (g • x) l = f x l` for comeagre many
+  `g ∈ V_n`, and `C_{m,n,l} = (U_m)ᶜ ∪ A_{l,n}`. Fix a countable dense subgroup `G₀ ⊆ G` and a
+  countable family `𝒞` of comeagre sets that contains `C₀`, `C₁`, `C₂`, every `C_{A_{l,n}}` and
+  every comeagre `C_{m,n,l}`, and is closed under translation by `G₀` and under
+  `C ↦ {x | g • x ∈ C for comeagre many g}` (KTD, items (i)–(v)). Call the points of `⋂ 𝒞`
+  *generic*.
+
+  Fix a generic `x` and `a ∈ A(x) \ A`. As `a ∈ A(g • x)` for every `g`, there are `l` and a
+  nonempty open `W ⊆ G` with `f (g • x) l = a` for comeagre many `g ∈ W`. Take `p₀ ∈ G₀ ∩ W` and
+  `V = V_n` with `V p₀ ⊆ W`. Then `x₀ = p₀ • x` is generic, `f (g • x₀) l = a` for comeagre many
+  `g ∈ V`, and continuity on `C₀` along `g • x₀ ∈ C₀` with `g → 1` gives `f x₀ l = a`. So
+  `x₀ ∈ A_{l,n}`, and as `x₀ ∈ C_{A_{l,n}}` some `U = U_m ∋ x₀` has `A_{l,n}` comeagre in it; then
+  `C_{m,n,l}` is comeagre and lies in `𝒞`. As `a ∉ A`, the set `{y | a ∉ A(y)}` is not meagre; since
+  `x₀ ∈ C₂`, choose a generic `y` in it whose orbit meets the closure of `O(x₀, U, V)`, at a point
+  `y₁`. Take `g_i ∈ V` with `x_0 = x₀` and `x_{i+1} = g_i • x_i ∈ U`, and a subsequence of `(x_i)`
+  converging to `y₁`. Inductively choose `h_i` near `1`, with `h_0 = 1`, `h_i g_{i-1} h_{i-1}⁻¹ ∈ V`
+  and `g_i h_i⁻¹ ∈ V`, such that `x̄_i = h_i • x_i` is generic, lies in `U` at distance less than
+  `2^{-i}` from `x_i`, and has `f x̄_i l = a`. This is possible because `x̄_{i-1}` is generic and in
+  `U`, hence in `C_{m,n,l}`, so `f (g • x̄_{i-1}) l = a` for comeagre many `g ∈ V`, and
+  `x̄_i = (h_i g_{i-1} h_{i-1}⁻¹) • x̄_{i-1}`. The `x̄_i` lie in `O(x₀, U, V)`, and
+  `f (g • x̄_i) l = a` for comeagre many `g ∈ V`. Finally choose `g ∈ V` with `g • x̄_i ∈ C₀` and
+  `f (g • x̄_i) l = a` for all `i`, and `g • y₁ ∈ C₀`: countably many comeagre conditions, the last
+  because `y` is generic and `y₁` is in its orbit. Along the subsequence `g • x̄_i → g • y₁`, and
+  continuity on `C₀` gives `f (g • y₁) l = a`, so `a ∈ A(g • y₁) = A(y)`, a contradiction.
 
 *Needs:* §§4.3, 5.2; Tau Ceti `Measurable.exists_isGδ_mem_residual_continuousOn`,
 `MeasurableSet.setOf_not_isMeagre_inter_prodMk_left`, `IsMeagre.eventually_isMeagre_curry_left`,
@@ -1117,7 +1151,7 @@ Outside this roadmap:
 | §4.4 universal `G`-spaces | BK Theorems 1.1, 2.1, Corollary 2.2, §4 |
 | §5.1 classification by countable structures | KTD Definition 2.6, Theorem 2.5 (pp. 11–12) |
 | §5.2 turbulence | KTD Definitions 2.9–2.11, Proposition 2.13 (p. 13) |
-| §5.3 generic `E_c`-ergodicity | KTD Definition 2.16, Theorem 2.19 (pp. 14–16) |
+| §5.3 generic `E_c`-ergodicity | KTD Definition 2.16, Remark 2.12, Theorem 2.19 (pp. 13–17) |
 | §5.4 transfer to isomorphism | KTD Theorem 2.18 (pp. 14–15) |
 | §5.5 Hjorth | KTD Theorem 2.8 (p. 12) |
 | §5.6 `c₀` | KTD Example 2.14 (pp. 13–14) |
