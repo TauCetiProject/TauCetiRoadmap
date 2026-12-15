@@ -1,38 +1,44 @@
-<!--tauceti-status:v1 {"roadmap":"ArithmeticStatisticsPartII","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675","ts":"2026-12-04T23:25:46Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"Davenport-Heilbronn criterion; normal-basis index form; trace dual and discriminant-index formula; all of 1.3-1.8 and 1.10-1.16","state":"partial"}],"readme_sha":"0de4f3676a938310b7b246c516d2adbb373aa8825bf8a2d3f59306e3f270b9d4","roadmap":"ArithmeticStatisticsPartII","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+<!--tauceti-status:v1 {"roadmap":"ArithmeticStatisticsPartII","to_sha":"2e5ce2b8d1db4312b184b42c5ee179ba0461e696","ts":"2026-12-13T16:46:42Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"index-p overring count; §1.1 étale, domain and stabilizer criteria; trace dual and Disc = det² formula; §1.9 maximality and densities; all of §§1.3–1.8, 1.10–1.16","state":"partial"}],"readme_sha":"0de4f3676a938310b7b246c516d2adbb373aa8825bf8a2d3f59306e3f270b9d4","roadmap":"ArithmeticStatisticsPartII","to_sha":"2e5ce2b8d1db4312b184b42c5ee179ba0461e696"}-->
 # Status: ArithmeticStatisticsPartII
 
-This file documents the status of the ArithmeticStatisticsPartII roadmap up until `cf3aa02` (2026-12-04T23:25:46Z). There may have been subsequent updates.
+This file documents the status of the ArithmeticStatisticsPartII roadmap up until `2e5ce2b` (2026-12-13T16:46:42Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The roadmap's one layer has only just started. The cubic-ring basics are partly done: free algebras have bases that start with 1, based rings have an index form, lattices have a determinant norm, and two properties of the Davenport–Heilbronn sets are proved. The Davenport–Heilbronn maximality criterion is still open. So is everything from quartic rings onward, including Bhargava's parametrization, the binary-quartic two-descent dictionaries and the symmetric pencils, as far as the record shows.
+**At a glance.** The cubic part of the roadmap's single layer is now mostly done. The Davenport–Heilbronn maximality criterion is proved, and so are the small-overring lemma behind it, the full index-form API, the properties of U_p over ℤ and ℤ_p, and the count of index-p subrings. Only the index-p overring count and three structural criteria of §1.1 remain in the cubic part. Outside it, the order-comparison introduction and §1.9 are partial, and nothing from quartic rings onward (§§1.3–1.8, 1.10–1.16) has begun.
 
 ### Named results
 
-- **The index of ℤ[u] is a value of the index form**: in a ℤ-basis ⟨1, b₁, b₂⟩ of a cubic ring, the index of ℤ[u] is the absolute value of the index form at the coordinates of u ([index_closure_eq_natAbs_indexForm](https://taucetiproject.org/docs/TauCeti/RingTheory/CubicRing/IndexForm.html#Module.Basis.index_closure_eq_natAbs_indexForm)).
-- **Change of basis for the index form**: the index forms of two bases starting with 1 are related through the determinant of the 2 × 2 transition matrix, which is how the index form changes under the twisted GL₂ action ([det_mul_indexForm_eq_indexForm](https://taucetiproject.org/docs/TauCeti/RingTheory/CubicRing/IndexForm.html#Module.Basis.det_mul_indexForm_eq_indexForm)).
-- **One extends to a basis**: over a principal ideal domain or a local ring, a finite free algebra has a basis whose first vector is 1. ([exists_basis_zero_eq_one](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Unimodular/Basis.html#Module.Free.exists_basis_zero_eq_one)).
-- **The norm of a scaled lattice**: multiplying a lattice by c scales its determinant-lattice norm by the algebra norm of c ([detNorm_smul](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Determinant/LatticeNorm.html#Submodule.detNorm_smul)).
-- **Small discriminants are Davenport–Heilbronn**: an integral cubic form whose discriminant is not divisible by p² lies in U_p ([mem_davenportHeilbronnSet_of_not_sq_dvd_discr](https://taucetiproject.org/docs/TauCeti/NumberTheory/ArithmeticStatistics/CubicMaximality.html#TauCeti.Cubic.mem_davenportHeilbronnSet_of_not_sq_dvd_discr)).
+- **The Davenport–Heilbronn criterion**: for an integral binary cubic form f and a prime p, the cubic ring R(f) is maximal at p exactly when f lies in U_p ([isMaximalAt_iff_mem_davenportHeilbronnSet](https://taucetiproject.org/docs/TauCeti/NumberTheory/ArithmeticStatistics/CubicMaximality.html#Cubic.CubicAlgebra.isMaximalAt_iff_mem_davenportHeilbronnSet)).
+- **Nonmaximal cubic rings have small overrings**: a cubic ring that is not maximal at p has a basis ⟨1, ω, θ⟩ for which ℤ + ℤ(ω/p) + ℤθ or ℤ + ℤ(ω/p) + ℤ(θ/p) is a ring ([exists_basis_indexForm_dvd_of_not_isMaximalAt](https://taucetiproject.org/docs/TauCeti/NumberTheory/ArithmeticStatistics/CubicMaximality.html#Module.Basis.exists_basis_indexForm_dvd_of_not_isMaximalAt)).
+- **Index-p subrings are zeros mod p**: the subrings of index p in R(f) correspond to the zeros of f modulo p on ℙ¹(𝔽_p), so there are p + 1 of them when p divides f ([subringIndexEquiv](https://taucetiproject.org/docs/TauCeti/Algebra/CubicAlgebra/IndexSubring.html#Cubic.CubicAlgebra.subringIndexEquiv)).
+- **The normal basis has index form f**: in the basis ⟨1, −ω, −θ⟩ of R(f), which carries the Bhargava–Shankar–Tsimerman signs, the index form is f ([indexForm_negBasis](https://taucetiproject.org/docs/TauCeti/Algebra/CubicAlgebra/IndexForm.html#Cubic.CubicAlgebra.indexForm_negBasis)).
+- **The p-adic Davenport–Heilbronn set**: it is compact and open in the space of p-adic binary cubics, and its integral points are exactly U_p ([map_intCast_mem_padicDavenportHeilbronnSet_iff](https://taucetiproject.org/docs/TauCeti/NumberTheory/ArithmeticStatistics/DavenportHeilbronn/Padic.html#TauCeti.Cubic.map_intCast_mem_padicDavenportHeilbronnSet_iff)).
 
 ### Notable definitions and infrastructure
 
-- **The index form of a based algebra** ([Module.Basis.indexForm](https://taucetiproject.org/docs/TauCeti/RingTheory/CubicRing/IndexForm.html#Module.Basis.indexForm)) is the binary cubic det(1, ξ, ξ²). It links bases of cubic rings to binary cubic forms, as the rest of §§1.1–1.2 requires.
-- **The determinant-lattice norm** ([Submodule.detNorm](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Determinant/LatticeNorm.html#Submodule.detNorm)) works for any submodule and needs no invertibility. For finitely generated lattices it is a fractional ideal, giving the layer's order comparison a norm that does not assume invertibility.
-- **The order of a binary quadratic form** ([BinaryQuadraticForm.RootAlgebra](https://taucetiproject.org/docs/TauCeti/NumberTheory/BinaryQuadraticForm/Algebra.html#TauCeti.BinaryQuadraticForm.RootAlgebra)) is D[t]/(t² + bt + ac), with discriminant b² − 4ac. It is the ring needed for the local maximality count in §1.9.
+- **The index form of a based algebra** ([Module.Basis.indexForm](https://taucetiproject.org/docs/TauCeti/RingTheory/CubicRing/IndexForm.html#Module.Basis.indexForm)) is the binary cubic det(1, ξ, ξ²). It turns statements about bases and subrings of a cubic ring into statements about binary cubic forms.
+- **The determinant-lattice norm** ([Submodule.detNorm](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Determinant/LatticeNorm.html#Submodule.detNorm)) works for any submodule, invertible or not. It is the part of the full-lattice order comparison that is already in place.
+- **The p-adic sieve** ([padicDavenportHeilbronnSet](https://taucetiproject.org/docs/TauCeti/NumberTheory/ArithmeticStatistics/DavenportHeilbronn/Padic.html#TauCeti.Cubic.padicDavenportHeilbronnSet)) is defined by allowed residue classes modulo p². It makes U_p a compact open local condition, as later mass computations need.
 
 ### Roadmap coverage
 
-Layer 1 is the only layer and is partial. In the opening full-lattice order comparison, only the determinant-lattice norm is done: its change of basis, scaling and fractional-ideal statements are proved and its worked examples are checked. The trace dual, the discriminant-index formula and maximality at a uniformizer are open. In §1.1, the free quotient by scalars is done. The index form is done except for the normal-basis identity (that the normal basis of R(f) has index form f). Stabilizer coordinates, the zero-divisor criterion and the étale criterion are not established in the record. §1.2 has the mod-p² and small-discriminant properties of U_p. The maximality criterion, the small-overring lemma and the index-p subring and overring counts are open. §1.9 has the binary quadratic order but not its maximality criterion or density. The record shows nothing for §§1.3–1.8, §§1.10–1.16, or the acceptance theorems in `Suggested.lean`: the quartic two-descent and ternary-pair statements. Earlier work on this roadmap may predate the record. U_p itself was defined before it, for example.
+Layer 1 is the only layer, and it is partial.
+
+- **§1.2 (cubic maximality and index-p switching)**: done except for the count of index-p overrings by double zeros that also vanish modulo p². The Davenport–Heilbronn sets (including GL₂(ℤ)-invariance and the ℤ_p version), the small-overring lemma, the criterion and the index-p subring count are proved.
+- **§1.1 (binary cubics and cubic algebras)**: the free quotient by scalars and the whole index-form API are done. The tree index shows nothing for the stabilizer-coordinate adapter, the zero-divisor criterion or the étale criterion.
+- **Full-lattice order comparison (introduction)**: the determinant-lattice norm is done, and a predicate for maximality at an element π, with ideal-theoretic and integral-closure characterizations, is in the tree. The tree index shows no trace dual of an order and no formula Disc(O) = det(M)² Disc(O′).
+- **§1.9 (coefficient boxes and local discriminants)**: only the binary quadratic order is in place, not its maximality criterion or the densities.
+- **§§1.3–1.8 and §§1.10–1.16**: untouched. The tree index shows no quartic rings, cubic resolvents, ternary pairs or sextic resolvents. The same holds for the acceptance theorems in `Suggested.lean`.
 
 ## The frontier
 
-- **Davenport–Heilbronn maximality criterion (§1.2)**: prove that R(f) is maximal at p exactly when f lies in U_p. This needs the lemma that a cubic ring not maximal at p has an overring of index p or p², which is open. It may also need the GL₂(ℤ)-invariance of U_p, which the record does not show.
-- **Normal basis has index form f (§1.1)**: show that the basis ⟨1, ω, θ⟩ of R(f) has index form f. This completes the index-form API, and the stabilizer coordinates and index-p counts build on it.
-- **Full-lattice order comparison (Layer 1 introduction)**: the trace dual, the formula Disc(O) = det(M)² Disc(O′) for nested orders over ℤ or a DVR, and maximality at a uniformizer. The determinant norm is already in place.
-- **Binary quadratic maximality (§1.9)**: the criterion that some r mod p has p | 2r + b and p² | r² + br + ac. Then the proportion β₂(p) = (1 − p⁻¹)(1 + p⁻¹ − p⁻³), with β₂(2) = 11/16.
-- **Quartic rings and cubic resolvents (§1.3)**: Bhargava's parametrization by pairs of ternary quadratic forms. Nothing in the record has started on it.
+- **Index-p overrings of a cubic ring (§1.2)**: count the overrings of R(f) of index p by the double zeros α of f mod p with f(α′) ≡ 0 mod p² for every lift α′. The small-overring lemma and the subring correspondence it mirrors are in place.
+- **Binary quadratic maximality (§1.9)**: R(f) for f = ax² + bxy + cy² is nonmaximal at p exactly when some r has p | 2r + b and p² | r² + br + ac. This is followed by the densities β₂(p) = (1 − p⁻¹)(1 + p⁻¹ − p⁻³) and β₂(2) = 11/16.
+- **Remaining §1.1 criteria**: R(f) is étale over a field iff disc(f) ≠ 0, R(f) is a domain iff f has no rational linear factor, and stabilizer matrices are the inverse transposes of automorphism matrices.
+- **Full-lattice order comparison**: the trace dual and the formula Disc(O) = det(M)² Disc(O′) for nested orders over ℤ or a DVR.
+- **Quartic rings and cubic resolvents (§1.3)**: Bhargava's parametrization by pairs of ternary quadratic forms, the entry point to everything downstream, has not started.
