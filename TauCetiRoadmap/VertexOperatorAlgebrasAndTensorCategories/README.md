@@ -111,7 +111,8 @@ coefficient. However `[D,Y(X)_(−1)]X=−X³`, while `(∂Y(X))_(−1)X=X³`.
 For a source without a conformal state, require operator translation explicitly
 or prove it from a specified stronger source contract before asserting the
 formal-VA comparison and full Jacobi. For conformal data, retain the actual
-zero-mode identity T=ω_(0), VOA3, creation and all-state locality when deriving
+zero-mode identity T=ω_(0), the state-derivative law `Y(ω_(0)u)=∂Y(u)`,
+creation and all-state locality when deriving
 operator translation; the weakened nonconformal contract is not substituted.
 
 For the formal forgetful comparison, reuse the existing
@@ -386,46 +387,50 @@ general weak/admissible module states its own hypotheses.
 
 1.2a Let f:V≃W be a complex-linear isomorphism of canonical conformal vertex algebras preserving the vacuum, translation, every integer state product, conformal vector and each specified grading submodule. Pull back a weak W-module by `Y_(f*M)(v,z)=Y_M(f(v),z)`, retaining the same underlying vector space. Construct the inverse pullback along f⁻¹ and prove an equivalence of the actual weak-module categories whose map on morphisms is the same all-mode-preserving linear map. Prove identities, composition and the two inverse structure formulas. The integer mode/field dictionary is `Y_M(v,z)=Σ_(n∈ℤ)v_(n)^M z^(−n−1)`; mode-linear and formal-field presentations must have inverse maps preserving truncation, vacuum and full all-state module Jacobi, not only homogeneous-state formulas.
 
-For the maintained-source specialization, keep the state space V and module
-carrier M distinct: compare `V →ₗ[ℂ] VOA.FormalDist (Module.End ℂ M)` with
-`V →ₗ[ℂ] VertexOperator ℂ M`, preserving every coefficient and the truncation
-bound for each state and each module vector. A dictionary proved only on
-V acting on itself does not establish this two-carrier comparison.
+For a canonical formal vertex algebra A on V and a distinct module carrier M,
+define a coefficient presentation P_A(M) as a complex-linear map from V to
+ℤ-indexed families of endomorphisms of M. Write c_j(a) for its exponent-j
+coefficient and a_(n)^M=c_(−n−1)(a) for its modes. Require pointwise lower
+truncation: for each a,x there is J such that c_j(a)x=0 for every j<J.
+Require c_0(𝟙)=id and c_j(𝟙)=0 for j≠0, and the following full all-state
+module Jacobi identity for every a,b,x and ℓ,m,n∈ℤ:
 
-Use the existing `TauCeti.FormalVertexAxioms.WeakModule`; prove the complete
-Jacobi comparison with maintained `VOA.WeakModule`. The source parameters
-(ℓ,m,n) correspond to native (m,n,r)=(m,ℓ,n); the source commutator sum is
-native's right side and the source iterate sum is native's left side.
-The source `cbz(n,k)` is zero for k<0 and is `gBinom(n,k.toNat)` otherwise.
-Prove equality with the integer `Ring.choose` coefficient embedded in ℂ,
-the exact `negOnePow`/integer-sign comparison, and compatibility of scalar
-actions. Reindex the ℤ-finsums through ℕ using negative-index vanishing;
-prove finite support separately wherever distributing or mapping sums needs
-it. Preserve full module Jacobi, rather than substituting locality.
-The maintained weak-module source is over its CFT-type
-`VOA.VertexOperatorAlgebra`; this specialization does not replace the general
-native weak-module targets. Both structure inverses and all-mode morphism
-transport remain proof obligations until their complete checks succeed.
+Σ_(i∈ℤ)(−1)^i b(ℓ,i)·(a_(ℓ+m−i)^M b_(n+i)^M x
+  −(−1)^ℓ b_(ℓ+n−i)^M a_(m+i)^M x)
+=Σ_(i∈ℤ)b(m,i)·(a_(ℓ+i)b)_(m+n−i)^M x.
 
-For this fixed-source comparison, state the exact structure bijection
-`VOA.WeakModule W M ≃ TauCeti.FormalVertexAxioms.WeakModule A_W M`,
-where W is the actual maintained CFT-type VOA and A_W is its formal
-forgetful image with the same vacuum and every state mode. The maps use
-the displayed two-carrier field dictionary and retain full Jacobi;
-their inverse laws are equalities of the complete weak-module records.
-This fixed-W structure bijection is distinct from the all-mode morphism
-and category transport along an arbitrary canonical VOA isomorphism.
+Here b(s,i)=0 for i<0; for i≥0 it is the generalized binomial
+s(s−1)…(s−i+1)/i! in ℂ, with b(s,0)=1. The state product a_(ℓ+i)b
+is that of A. Use the algebraic ℤ-indexed sum, and prove each summand
+family has finite support from pointwise truncation before distributing
+or mapping sums. No new imported source library is part of this definition.
 
-For the fixed-source module comparison, prove the carrier-preserving bijection
-between actual `VOA.WeakModule.Submodule' B` and the existing native stable
-subspaces `{p : Submodule ℂ M // (toNativeWeakModule W B).IsStable p}`.
-Use native `Module.Restrict` to construct the complete restricted weak module;
-prove that forward transport recovers that entire record and that inclusion
-intertwines every state and integer mode with the original subspace inclusion
-linear map. Translate the source ordinary-module irreducibility and complemented-
-submodule predicates by quantifying over all these same stable subspaces.
-This comparison of submodule predicates does not by itself transport the
-ordinary grading, prove complete reducibility, or construct generalized modules.
+Prove the two-carrier field dictionary between this coefficient map and
+`V →ₗ[ℂ] VertexOperator ℂ M`, preserving every coefficient, pointwise
+truncation and the vacuum law. A dictionary only on V acting on itself
+does not establish this comparison. Prove the structure bijection between
+P_A(M) and the existing `TauCeti.FormalVertexAxioms.WeakModule A M`.
+Call its forward map Φ_A. The Jacobi parameters (ℓ,m,n) correspond to
+native (m,n,r)=(m,ℓ,n): the commutator sum is native's right side and
+the iterate sum its left side. Prove the binomial comparison with the
+integer `Ring.choose` coefficient embedded in ℂ, the exact integer-sign
+comparison and scalar-action compatibility, reindexing ℤ through ℕ by
+negative-index vanishing. Preserve full Jacobi rather than locality.
+Prove both complete structure inverse laws and all-mode morphism transport.
+This fixed-A structure bijection is distinct from category transport along
+an arbitrary canonical VOA isomorphism.
+
+For B in P_A(M), define its stable subspaces as those linear P≤M preserved
+by every coefficient c_j(a), equivalently by every mode a_(n)^M. Prove the
+carrier-preserving bijection with the existing native stable subspaces
+`{p : Submodule ℂ M // (Φ_A B).IsStable p}`. Use
+`TauCeti.FormalVertexAxioms.WeakModule.restrict` to construct the complete
+restricted weak module. Prove that forward transport recovers that entire
+record and that inclusion intertwines every state and integer mode with
+the original subspace inclusion linear map. Translate irreducibility and
+complemented-submodule predicates by quantifying over these same stable
+subspaces. This does not by itself transport an ordinary grading, prove
+complete reducibility, or construct generalized modules.
 
 The conformal-vector hypothesis makes the transported L(0) exactly the original operator. Prove preservation of its actual eigenspaces and maximal generalized eigenspaces. Restrict the equivalence to admissible modules only with their specified ℕ-level decompositions and level-preserving maps, and to ordinary or generalized modules only with the same stated finite-piece, support and lower-truncation conditions. Do not replace maximal generalized eigenspaces by arbitrary chosen summands, or a global real-part bound by mere per-coset truncation. Prove finite-support projection naturality for the matched decompositions.
 
@@ -3244,6 +3249,8 @@ charge and field-locality comparisons, with their respective hypotheses.
 #### Module comparison proof material
 
 The maintained fork jcguu95/Lean_VOA at immutable 72b113f is proof material related to the original Fedor-Popov repository, not an imported dependency or alternate target carrier. Keep exact names in the maintained-source subsection or source appendix only:
+
+- For 1.2a: at immutable 72b113f, `VOA/Maintained/Modules/Modules/WeakModule.lean` supplies the presentation instance `VOA.WeakModule W M`, and `VOA/Maintained/Foundations/Foundations/FormalSeries.lean` supplies `VOA.FormalDist`. Its field is `V →ₗ[ℂ] VOA.FormalDist (Module.End ℂ M)`; the source uses `cbz` and `gBinom` for the binomial extended by zero to negative lower indices. Its `VOA.VertexOperatorAlgebra` is CFT-type. Compare its formal forgetful image with A, identify its complete record with P_A(M), and specialise Φ_A to obtain the map previously written `toNativeWeakModule`. `VOA.WeakModule.Submodule' B` is its stable-subspace record. These external names describe source proof material only; they are not TauCeti target types or required imports. Retain the full general canonical targets and prove both record inverses and every-mode morphism/restriction comparison.
 
 - For 1.2a–c: external weak/OrdVModule morphisms, actual subtype/quotient and restriction implementations provide candidate proofs under their own grading/truncation bounds. A global real bound and a chosen generalized grading cannot replace per-coset/maximal-weight hypotheses. ZhuVermaAnArchVModQuot/Graded are formal quotient constructions; their path does not make Zhu correspondence a premise.
 - For 3.0a: voaPBWBottomInjective/voaPBWBottomProjection, BottomProjection, IndBar and Dong–Jiang comparison files suggest implementations. Their PBW parameter, all-vector versus bottom-generated defect ideals and bottom survival must be matched to the canonical statements. ProjCoverWeakRep weakRep_actMode/weakRep_gen/weakRep_moduleIterate use every weak target. ProjCoverFreeParabolic defines the actual free parabolic quotient; exists_freeParabolic_lift and indBarHom give a forward map. ZhuVermaAnArchDLM3Admissible indBarLift_unique supplies uniqueness for a fixed parabolic map with every-bottom formula and full VHat intertwining. The displayed exists_universal_omegaN_vector does not itself assert v∈Ω_n(G) or unique evaluation map. These source facts are not projective-cover hypotheses.
