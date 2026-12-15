@@ -102,6 +102,18 @@ translation covariance additionally need the full covariance/Jacobi comparison.
 Integer grading and finite pieces do not alone supply conformal data. Super
 or complex-weight analogues retain their own parity and grading hypotheses.
 
+Keep state differentiation `Y(Tu)=∂Y(u)` separate from operator translation
+`[T,Y(u)]=∂Y(u)`. Vacuum, creation, regularity and all-state locality together
+with the first law do not supply the second. For example, on ℂ[X] put
+`D(p)=coeff(p,1)·X²` and let `Y(p,z)` multiply by `p+zD(p)`. Here D²=0 and D(1)=0,
+all fields commute, and state differentiation and creation hold at every
+coefficient. However `[D,Y(X)_(−1)]X=−X³`, while `(∂Y(X))_(−1)X=X³`.
+For a source without a conformal state, require operator translation explicitly
+or prove it from a specified stronger source contract before asserting the
+formal-VA comparison and full Jacobi. For conformal data, retain the actual
+zero-mode identity T=ω_(0), VOA3, creation and all-state locality when deriving
+operator translation; the weakened nonconformal contract is not substituted.
+
 *Needs:* 0.1–0.2; AffineLieAlgebras' canonical all-state formal VA and
 translation contracts; exact linear/field/grade comparison.
 
