@@ -6,8 +6,7 @@ Petersson norm. Prove, with an absolute implied constant,
 
     |a(1)| √(Γ(k)/(4π)ᵏ) ≪ N(f) √log(3k).
 
-In particular, for N(f) = 1 and each ε > 0 the left side is at most C(ε) k^ε,
-uniformly in k and f. The key identity expresses the square of the left side
+The key identity expresses the square of the left side
 in terms of N(f)² and the finite adjoint value at one. A second result
 excludes zeros of the adjoint function throughout a complex disc about one
 of radius c/log(3k), for an absolute c > 0.
@@ -54,24 +53,32 @@ uniqueness of the q-expansion to identify Tₚ f = Aₚ f with
 
     Aₚ a(m) = a(mp) + 𝟙_{p ∣ m} p^(k−1) a(m/p)    (m ≥ 0).
 
-The last term is zero unless p divides m. For a simultaneous prime
-eigenform prove a(1) ≠ 0 by induction on the positive index using these
-equations and vanishing of the constant term. Define
+The last term is zero unless p divides m. For f ≠ 0 the prime equations
+make the line ℂf stable under every Tₚ. Choose a newform g indexing a
+nonzero coordinate of f in `TauCeti.levelOneNewformBasis`. By
+`TauCeti.levelOneNewformBasis_mem_of_forall_prime` the corresponding
+basis vector b(g) lies in ℂf. It has the same Fourier coefficients as g.
+Writing b(g) = c f and comparing first coefficients gives 1 = c a(1).
+Thus a(1) ≠ 0 and f/a(1) = b(g). Apply
+`TauCeti.heckeTCuspLevelOne_levelOneNewformBasis` to obtain
+Tₙ f = (a(n)/a(1)) f for every n ≥ 1.
+
+Define
 
     λ(n) = a(n) n^(-(k−1)/2) / a(1)    (n ≥ 1).
 
-Prove invariance under nonzero scalar multiplication, multiplicativity
+Use positive real powers, coerced to ℂ. Prove invariance under nonzero
+scalar multiplication. Apply the two coefficient identities listed under
+“From Tau Ceti” to `g.toEigenformAwayFromLevel` with `g.isNorm`. Every
+positive index is coprime to 1 and the character is trivial. Dividing the
+coefficient of index n by n^((k−1)/2) gives multiplicativity
 on coprime arguments and λ(p^(j+2)) = λ(p)λ(p^(j+1)) − λ(p^j).
-Indeed apply the prime equation at pʲm with p ∤ m and induct on j.
-Use the same recurrence to prove the divisor-sum identity for λ(m)λ(n)
-prime by prime. Substitution in the displayed Hecke formula gives
-Tₙ f = (a(n)/a(1)) f for all n ≥ 1. Identify f/a(1) as a normalized
-newform in `HeckeRing.GL2.Newform`. For this, identify Γ₁(1) with
-the full group and use the trivial character. Match the good-index
-Hecke operators by their q-expansions. All positive indices are good,
-and the oldspace is zero since one has no proper positive divisor.
+Comparing the coefficient of index m in the two expressions for Tₙ f
+and dividing by a(1)(mn)^((k−1)/2) gives
 
-*Needs:* Tau Ceti level-one Hecke operators, coefficient formula and newforms. Mathlib modular forms and q-expansions.
+    λ(m)λ(n) = ∑_{d ∣ gcd(m,n)} λ(mn/d²)    (m,n ≥ 1).
+
+*Needs:* Tau Ceti level-one Hecke operators, newform basis and coefficient identities. Mathlib modular forms and q-expansions.
 
 **Check.** The cases m = 1 and m = p give Aₚ = a(p)/a(1) and
 λ(p²) = λ(p)² − 1.
@@ -89,7 +96,10 @@ the two distinct weights 0 and k−1. Apply finite-place Ramanujan
 in the unitary normalization. Both roots have modulus one.
 
 Deduce reality of λ(n) and |λ(n)| ≤ d(n), the number of positive
-divisors. Use λ(pʲ) = ∑_{r=0}^j αₚ^(j−2r), including coincident roots.
+divisors. Use the following identity, valid also for coincident roots.
+
+    λ(pʲ) = ∑_{r=0}^j αₚ^(j−2r).
+
 To rule out CM, suppose π is isomorphic to π twisted by χ. Comparing
 central characters gives χ² = 1. At every finite place the parameter
 of π is unramified, so χ is trivial on inertia and hence on the local
@@ -303,11 +313,13 @@ and its consequence for the alternative coefficient scale
     ρ_f(n) = a(n) n^(−(k−1)/2) √(Γ(k−1)/(4π)^(k−1))    (n ≥ 1),
     |ρ_f(1)|² ≪ N(f)² L/(k−1).
 
-Deduce the unit-norm estimate for each ε > 0 from √L ≪_ε k^ε.
-Also deduce |ρ_f(1)|² ≪_ε N(f)² k^(−1+ε).
-The public unit-norm statement is
-[`hoffstein_lockhart_level_one`](Suggested.lean), using the equivalent
-prime equations of §1.1.
+The first line is [`hoffstein_lockhart_level_one_log`](Suggested.lean).
+One absolute constant works for all k ≥ 12 and all scalings of f.
+The zero form satisfies the inequality trivially, and a nonzero
+level-one cusp form has even weight.
+
+For N(f) = 1 and any ε > 0, the first bound gives
+|a(1)| √(Γ(k)/(4π)ᵏ) ≪_ε k^ε since √log(3k) ≪_ε k^ε.
 
 *Needs:* §§1.1–1.3. §2.2. ModularityAndLanglandsExtensions §4.41. Mathlib real powers, logarithms and factorials.
 
@@ -331,8 +343,24 @@ the Maass formula.
 * [Level-one Hecke operators](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/NumberTheory/ModularForms/LevelOne/Hecke.lean)
   supply `TauCeti.heckeTCuspLevelOne` and
   `TauCeti.qExpansion_coeff_heckeTCuspLevelOne` for §1.1.
-  [Newforms](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/NumberTheory/ModularForms/Newforms/Newform.lean)
-  supplies `HeckeRing.GL2.Newform`.
+* [The level-one eigenbasis](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/NumberTheory/ModularForms/LevelOne/Eigenbasis.lean)
+  supplies `TauCeti.levelOneNewformBasis`,
+  `TauCeti.levelOneNewformBasis_mem_of_forall_prime` and
+  `TauCeti.heckeTCuspLevelOne_levelOneNewformBasis` for §1.1.
+  Use `TauCeti.coe_levelOneNewformBasis_apply` to read the same Fourier
+  coefficients on both spaces. The level and character identifications
+  and Hecke comparison are `TauCeti.cuspFormGamma1OneEquiv`,
+  `TauCeti.cuspFormCharSpace_one_level_one` and
+  `TauCeti.heckeTCuspLevelOne_cuspFormGamma1OneEquiv`.
+  [The new subspace](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/NumberTheory/ModularForms/Newforms/Basic.lean)
+  is the whole space by `TauCeti.cuspFormsNew_one`.
+* [Newforms](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/NumberTheory/ModularForms/Newforms/Newform.lean)
+  supplies `HeckeRing.GL2.Newform` and `HeckeRing.GL2.Newform.qExpansion_coeff_one`.
+  [The coefficient identities](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/NumberTheory/ModularForms/Newforms/Coefficient.lean)
+  for §1.1 are `HeckeRing.GL2.EigenformAwayFromLevel.qExpansion_coeff_mul`
+  and `HeckeRing.GL2.EigenformAwayFromLevel.qExpansion_coeff_prime_pow_add_two`.
+  [The level-one weight restriction](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/NumberTheory/ModularForms/LevelOne/Newform.lean)
+  in §4.1 follows from `TauCeti.subsingleton_cuspForm_levelOne`.
 * [Real analytic Eisenstein series](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/NumberTheory/ModularForms/EisensteinSeries/RealAnalytic.lean)
   supplies `TauCeti.EisensteinSeries.realAnalyticEisenstein` and
   `TauCeti.EisensteinSeries.tendsto_sub_one_mul_realAnalyticEisenstein`.
@@ -390,13 +418,16 @@ functions of unequal ranks. Here the second representation is trivial on GL₁.
 
 * J. Hoffstein and P. Lockhart, [Coefficients of Maass forms and the Siegel zero](https://doi.org/10.2307/2118543),
   Annals of Mathematics 140 (1994), 161–176. Corollary 0.3 concerns Maass
-  forms. See the remark on p. 164 for the holomorphic weight aspect.
+  forms. See the [remark on p. 164](https://www.math.columbia.edu/~goldfeld/CoeffMaassForms.pdf#page=5)
+  for the holomorphic weight aspect.
 * D. Goldfeld, J. Hoffstein and D. Lieman, [An effective zero-free region](https://doi.org/10.2307/2118544),
-  appendix to the preceding paper, 177–181. See the remark on p. 178,
-  the lemma on pp. 178–179 and the proof on pp. 179–180.
+  appendix to the preceding paper, 177–181. See the [remark and lemma on
+  pp. 178–179](https://www.math.columbia.edu/~goldfeld/EffectiveZeroFreeRegion.pdf#page=3)
+  and the [multiplicity argument on pp. 179–180](https://www.math.columbia.edu/~goldfeld/EffectiveZeroFreeRegion.pdf#page=4).
 * J. Newton and J. A. Thorne, [Symmetric power functoriality for holomorphic modular forms](https://www.numdam.org/item/10.1007/s10240-021-00127-3.pdf#page=2),
   Publications Mathématiques de l’IHÉS 134 (2021), 1–116, Theorem A.
-* R. Holowinsky and K. Soundararajan, [Mass equidistribution for Hecke eigenforms](https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n2-p18-p.pdf#page=8),
+* R. Holowinsky and K. Soundararajan, [Mass equidistribution for Hecke eigenforms](https://arxiv.org/pdf/0809.1636v1#page=6),
   Annals of Mathematics 172 (2010), §2, p. 1523, (2.1)–(2.2).
+  The same equations are on pp. 6–7 of arXiv v1.
 * S. Marshall, [Mass equidistribution for automorphic forms of cohomological type on GL₂](https://arxiv.org/pdf/1006.3305v2#page=49),
   §9, equation (77) in arXiv v2.
