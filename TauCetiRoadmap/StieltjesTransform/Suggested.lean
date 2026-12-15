@@ -15,7 +15,7 @@ prose in the README:
   `f ≥ 0` and `ρ = 1` the transform is Tau Ceti's `stieltjesExtension μ 0 0` for the measure `μ`
   with density `f` (prose: one step from the headline and the monotone truncations);
 * 2.1: the converse of the iterated Laplace form (Widder, Theorem 4c; prose: it is 1.4 followed
-  by the conditional form);
+  by the conditional form and holomorphy in `Re s > 0`);
 * 2.2: uniqueness of the transform (Widder, Theorem 5b; prose: 2.2 applied to the difference);
 * 3.2: `S f (x) = -π H f (-x)` for `x > 0` under absolute convergence (prose: a definition chase);
 * 3.3: Widder's inversion almost everywhere and at points of continuity (prose: such points are
@@ -34,6 +34,10 @@ The definitions `HasImproperLaplace`, `ImproperLaplaceConvergent` and `improperL
 verbatim from the roadmap LaplaceTransformConditionalConvergenceAndAbscissae (§1.1), and
 `hilbertTruncated` and `HasHilbertTransformAt` from the roadmap HilbertTransformOnTheLine (§1.1);
 the copies keep those roadmaps' docstrings, and each carries a note naming its source.
+
+Tau Ceti theorems used in the README's proof routes and not imported here:
+`TauCeti.iteratedDeriv_integral_inv_add` (1.5), `Complex.integral_cpow_mul_add_cpow` and
+`Complex.integral_cpow_neg_mul_inv_add` (5.1).
 
 Every `sorry` below is a target. One statement (`HasStieltjesTransform.stieltjesTransform_eq`) is
 proved in the file.
@@ -82,7 +86,8 @@ For `f ∈ Lᵖ`, `1 ≤ p < ∞`, and `ε > 0` the integral converges absolutel
 `SFIT.Hilbert.Basic.PrincipalValue` in lean-SFIT (Grafakos, (5.1.5), p. 315).
 
 Copied verbatim from the roadmap HilbertTransformOnTheLine, §1.1, where `E` is a real Banach
-space; here the real structure is the one underlying the complex structure of `E`. -/
+space; here the real structure is the one underlying the complex structure of `E`. The theorem
+`integrableOn_inv_sub_smul_of_memLp` named above is that roadmap's and is not declared here. -/
 def hilbertTruncated (f : ℝ → E) (ε x : ℝ) : E :=
   π⁻¹ • ∫ y in {y : ℝ | ε < |x - y|}, (x - y)⁻¹ • f y
 
@@ -115,7 +120,8 @@ def stieltjesTransform (ρ : ℝ) (f : ℝ → E) (s : ℂ) : E :=
   limUnder atTop fun R : ℝ ↦ ∫ t in (0 : ℝ)..R, (s + t) ^ (-(ρ : ℂ)) • f t
 
 omit [CompleteSpace E] in
-/-- The value of `stieltjesTransform` at a point of convergence (proved). -/
+/-- The value of `stieltjesTransform` at a point of convergence. A proved sanity check of the
+definition, that the limit and `limUnder` agree; not a target. -/
 theorem HasStieltjesTransform.stieltjesTransform_eq {ρ : ℝ} {f : ℝ → E} {s : ℂ} {L : E}
     (h : HasStieltjesTransform ρ f s L) : stieltjesTransform ρ f s = L :=
   h.2.limUnder_eq
@@ -239,7 +245,6 @@ theorem HasStieltjesTransform.ae_eq_zero_of_eq_zero_arith {f : ℝ → E} {s₀ 
 
 #check @polynomialFunctions.topologicalClosure
 #check @AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq
-#check @MeasureTheory.ae_eq_zero_of_forall_dual_of_isSeparable
 
 /-! ### 3.1 Inversion across the cut -/
 

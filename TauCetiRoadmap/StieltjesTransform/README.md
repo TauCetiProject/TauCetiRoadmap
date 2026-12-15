@@ -124,8 +124,9 @@ truncations increase, and `(s + t)^{−ρ}` is comparable to `(1 + t)^{−ρ}` o
   `∫₀^R (s + t)^{−1} f(t) dt` is the junk value `0`, so without the conjunct `f` would have
   transform `0`; `1/t` is not integrable near `0`, and the conjunct fails.
 - `StieltjesConvergent`, `f = 1`, `ρ = 2`: true at every `s` of the cut plane.
-- `StieltjesConvergent`, `f = 1`, `ρ = 1`: false at every `s`, since the truncations
-  `log((s + R)/s)` diverge.
+- `StieltjesConvergent`, `f = 1`, `ρ = 1`: false at every `s` of the cut plane, since the
+  truncations `log((s + R)/s)` diverge. On the cut, at `s = −1/2`, the truncations for `R > 1/2` are
+  the junk value `0`, which is why the statements assume a point of the cut plane.
 - `StieltjesConvergent`, `f(t) = e^{−t}`: true at `s = 1`, with value `e E₁(1) ≈ 0.5963474`.
 - Negative control for `StieltjesConvergent`: the convergence does not depend on `Re s`, unlike
   the Laplace integral; `f = 1` with `ρ = 1` diverges at `s = 1` although `f` is bounded.
@@ -225,18 +226,20 @@ of increase), with the examples on pp. 336–337; Zayed, Theorem 8.3, p. 178.
   analytic at `0` agrees with `TauCeti.stieltjesExtension μ 0 0` on the cut plane near `0`.
 
 *Proof route* (Widder's proof). If `g` were analytic at `0`, its Taylor series at `1` would
-converge at `−ε` for some `ε > 0`; the derivatives at `1` are the nonnegative integrals
-`(−1)^n n! ∫ (1 + x)^{−n−1} dμ` (Tau Ceti's derivative of `TauCeti.stieltjesExtension`), and
-Tonelli turns the series into `∫ (x − ε)⁻¹ dμ(x)` over `x > ε`, which must then be finite. Since
-`μ([0, ε')) > 0` for every `ε' > 0`, the integrals `∫_{x > ε} (x − ε)⁻¹ dμ` are unbounded as
-`ε → 0+`, a contradiction.
+converge at `−ε` for some `ε > 0`; the derivatives at `1` are
+`(−1)^n n! ∫ (1 + x)^{−n−1} dμ` (Tau Ceti's
+`TauCeti.iteratedDeriv_integral_inv_add`), and Tonelli turns the series into
+`∫ ∑ₙ (1 + ε)^n (1 + x)^{−n−1} dμ(x)`. The inner sum is `(x − ε)⁻¹` for `x > ε` and `+∞` on
+`[0, ε]`, so convergence of the series forces `μ([0, ε]) = 0`, which contradicts
+`μ([0, ε)) > 0`.
 
 *Needs:* Tau Ceti `TauCeti.analyticOnNhd_stieltjesExtension`,
-`TauCeti.hasDerivAt_stieltjesExtension` and the iterated derivatives of
-`TauCeti/Analysis/CompletelyMonotone/Stieltjes/Holomorphic.lean`.
+`TauCeti.iteratedDeriv_integral_inv_add`
+(`TauCeti/Analysis/CompletelyMonotone/Stieltjes/CompletelyMonotone.lean`).
 
 **Checks.**
-- `μ = δ₀`: the transform is `1/z`, singular at `0`.
+- `μ = δ₀`: the transform is `1/z`, singular at `0`. In the route, the series at `−ε` is
+  `∑ₙ (1 + ε)^n = ∞`, while the integral of `(x − ε)⁻¹` over `x > ε` alone is `0`.
 - `μ` Lebesgue measure on `[0, 1]`: the transform `log((z + 1)/z)` is unbounded at `0`
   (`≈ 4.6151` at `z = 0.01`).
 - Negative control for the hypothesis on the support: for `μ` Lebesgue measure on `[1, 2]` the
@@ -261,7 +264,9 @@ Chapter VIII, Theorem 4a, p. 334, and Theorem 4c, p. 335.
   `∫ e^{−sx} improperLaplace f x dx` as an integral improper at both ends (the limit over
   `ε → 0+` and `R → ∞` of `∫_ε^R`).
 - **Converse** (prose; Widder, Theorem 4c, p. 335): if `∫₀^∞ f` converges, the right side of the
-  conditional form defines a function that is the transform of order `1` of `f` on the cut plane.
+  conditional form converges for `Re s > 0` and equals there the transform of order `1` of `f`,
+  which is holomorphic on the cut plane (1.3). It adds to 1.4 and the conditional form only the
+  passage from real `s` to `Re s > 0`.
 
 *Proof route.* Absolute form: `Γ(ρ)(s + t)^{−ρ} = ∫₀^∞ x^{ρ−1} e^{−(s+t)x} dx` for
 `Re (s + t) > 0` (AsymptoticExpansions §4.1), then Fubini; the hypothesis `a < ρ − 1` makes
@@ -284,6 +289,8 @@ AsymptoticExpansions §4.1; Mathlib `MeasureTheory.integral_integral_swap`.
 - `f(t) = e^{−t}`, `ρ = 5/2`, `s = 1.5 + 0.8i`: both sides are `0.0687911 − 0.1037690i`.
 - `f = sin` (conditional form), `s = 1`:
   `∫₀^∞ sin t/(1 + t) dt = ∫₀^∞ e^{−x}/(1 + x²) dx ≈ 0.6214496`.
+- Negative control for the half-plane of the converse: `f(t) = e^{−t}` has the transform `e^s E₁(s)`
+  on the cut plane, but its right side `∫₀^∞ e^{−sx}/(1 + x) dx` diverges for `Re s < 0`.
 - Negative control for `a < ρ − 1`: `ρ = 1`, `f = 1`, `a = 0` violates it; the inner integral is
   `1/x`, the outer integral diverges at `0`, and so does the transform.
 
@@ -304,15 +311,11 @@ from `1` is continuous on `[0, 1]`; integrating by parts and Weierstrass approxi
 (`polynomialFunctions.topologicalClosure`) give `g = 0` on `(0, ∞)`. By the holomorphy of the
 improper Laplace transform on `Re s > 0` (LaplaceTransformConditionalConvergenceAndAbscissae
 §1.5) and the identity theorem (`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`), `g = 0` on
-the half-plane `Re s > 0`. The uniqueness corollary of §4.1 there is for `f : ℝ → ℂ`; for every
-continuous linear functional `ℓ` the scalar function `ℓ ∘ f` has improper transform `ℓ ∘ g = 0`
-(`ℓ` commutes with interval integrals and limits), so `ℓ ∘ f = 0` almost everywhere on `(0, ∞)`.
-Since `f` is almost everywhere separably valued (it is locally integrable),
-`MeasureTheory.ae_eq_zero_of_forall_dual_of_isSeparable` gives `f = 0` almost everywhere.
+the half-plane `Re s > 0`. The uniqueness corollary of §4.1 there, for functions with values in
+`E`, gives `f = 0` almost everywhere on `(0, ∞)`.
 
 *Needs:* 2.1; LaplaceTransformConditionalConvergenceAndAbscissae §§1.5, 4.1; Mathlib
-`polynomialFunctions.topologicalClosure`, `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`,
-`MeasureTheory.ae_eq_zero_of_forall_dual_of_isSeparable`.
+`polynomialFunctions.topologicalClosure`, `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`.
 
 **Checks.**
 - Negative control for the progression: `f = 1_{[0,1]} − c 1_{[1,2]}` with
@@ -491,21 +494,23 @@ pp. 198–201; Zayed, Theorem 8.8, p. 185.
   as `s → ∞`, then `∫₀^∞ f` converges to `A`.
 
 *Proof route* (Widder, pp. 199–201). Landau's lemma: Taylor's theorem on `[x, x(1 + δ)]` with the
-lower bound on `F″`, then `δ → 0`. The lemma of Hardy and Littlewood: write
-`∫₀^R f − s S f (s)` through `∫₀^t u f(u) du` and integrate by parts; the two remainders are
-bounded by `log 2` times the `limsup` of `t⁻¹ ∫₀^t u f`, which is `0`. The theorem: let
-`G(s) = s² S f (s)`; then `G(s) ∼ A s` and the lower bound gives `G″(s) ≥ −C/s`, so Landau's lemma
-(with `α = 1` at infinity) gives `G′(s) → A`, that is
-`∫₀^∞ t f(t)/(s + t)² dt = o(1/s)` as `s → ∞`. By Fubini (valid by the lower bound) this integral
-is `∫₀^∞ e^{−su} u ψ(u) du` with `ψ(u) = ∫₀^∞ e^{−ut} t f(t) dt`, and `u ψ(u) ≥ −K`. Karamata's
-theorem in its form at the origin (InfinitelyDivisibleLawsAndTriangularArrays §6.4, the prose
-target "the form at the origin", with `ρ = 1`, constant `L` and `c = K`, applied to the positive
-measure `(u ψ(u) + K) du`) gives `∫₀^u w ψ(w) dw = o(u)` as `u → 0+`. Landau's lemma at the
-origin, with the bound on the second derivative from `t f(t) ≥ −K`, gives `ψ(u) = o(1/u)` as
-`u → 0+`. Karamata's theorem in its headline form at `s ↓ 0` (same section, applied to the
-positive measure `(t f(t) + K) dt`) gives `∫₀^t u f(u) du = o(t)` as `t → ∞`, and the lemma of
-Hardy and Littlewood concludes. This is Widder's chain through his Theorems 4.4 and 4.6
-(Karamata, p. 197) and Lemma 5.
+lower bound on `F″`, then `δ → 0`. The lemma of Hardy and Littlewood: write `∫₀^R f − s S f (s)`
+through `∫₀^t u f(u) du` and integrate by parts; the two remainders are bounded by `log 2` times the
+`limsup` of `t⁻¹ ∫₀^t u f`, which is `0`. The theorem: let `G(s) = s² S f (s)`; then `G(s) ∼ A s`
+and the lower bound gives `G″(s) ≥ −C/s`, so Landau's lemma (with `α = 1` at infinity) gives
+`G′(s) → A`, that is `∫₀^∞ t f(t)/(s + t)² dt = o(1/s)` as `s → ∞`. By Fubini (valid by the lower
+bound) this integral is `∫₀^∞ e^{−su} u ψ(u) du` with `ψ(u) = ∫₀^∞ e^{−ut} t f(t) dt`, and
+`u ψ(u) ≥ −K`. Karamata's theorem in its form at the origin
+(InfinitelyDivisibleLawsAndTriangularArrays §6.4, the prose target "the form at the origin", with
+`ρ = 1`, constant `L` and `c = K`, applied to the positive measure `(u ψ(u) + K) du`) gives
+`∫₀^u w ψ(w) dw = o(u)` as `u → 0+`. The function `H(u) = ψ(u) + K/u` is the Laplace transform of
+`t f(t) + K ≥ 0`, so it is nonincreasing, and `∫₀^u w H(w) dw ∼ K u`. For `λ > 1`, comparison on
+`[u, λu]` and on `[u/λ, u]` gives `2K/(λ + 1) ≤ liminf u H(u)` and `limsup u H(u) ≤ 2λK/(λ + 1)`;
+with `λ → 1`, `u H(u) → K`, that is `ψ(u) = o(1/u)` as `u → 0+`. Karamata's theorem in its headline
+form at `s ↓ 0` (same section, applied to the positive measure `(t f(t) + K) dt`) gives
+`∫₀^t u f(u) du = o(t)` as `t → ∞`, and the lemma of Hardy and Littlewood concludes. This is
+Widder's chain through his Theorems 4.4 and 4.6 (Karamata, p. 197) and Lemma 5, with the comparison
+of `H` in place of his second use of Theorem 4.4.
 
 *Needs:* InfinitelyDivisibleLawsAndTriangularArrays §6.4 (Karamata's Tauberian theorem at
 `s ↓ 0` and its prose target at the origin); Mathlib
@@ -554,17 +559,19 @@ p. 430; King, (5.85), p. 266.
 - **`1/(t + a)`** (prose corollary): `S [1/(t + a)] (z) = log(z/a)/(z − a)` for `a > 0`, with
   value `1/a` at `z = a` (Debnath–Bhatta, (9.7.7), p. 420).
 
-*Proof route.* Powers: for real `z > 0` the substitution `t = z u` and the Beta integral of
-AsymptoticExpansions §9.1 (DLMF 2.6.4); both sides are holomorphic on the cut plane (1.3), and the
-identity theorem (`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`) extends the identity. The
-case `ρ = 1` with real `β ∈ (0, 1)` is Tau Ceti's half-line Beta integral
-(`TauCeti/Analysis/SpecialFunctions/Beta/Complex.lean`, the lemma for
-`∫ t^{−α} (t + z)⁻¹ dt = π/sin(πα) · z^{−α}`, `0 < α < 1`), with `α = 1 − β`. The bridge 1.1 turns
+*Proof route.* Powers: for real `z > 0` the identity is Tau Ceti's shifted Beta integral
+`Complex.integral_cpow_mul_add_cpow` (DLMF 2.6.4, for complex exponents) at `a = β`, `b = ρ − β`;
+both sides are holomorphic on the cut plane (1.3), and the identity theorem
+(`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`) extends it. The case `ρ = 1` with real
+`β ∈ (0, 1)` is Tau Ceti's `Complex.integral_cpow_neg_mul_inv_add`,
+`∫ t^{−α} (t + z)⁻¹ dt = π/sin(πα) · z^{−α}` on the cut plane, with `α = 1 − β`. Both are in
+`TauCeti/Analysis/SpecialFunctions/Beta/Complex.lean`. The bridge 1.1 turns
 each absolutely convergent integral into the improper transform. `1/(t + a)`: partial fractions, or
 Tau Ceti's half-line rational integral
 (`TauCeti/Analysis/SpecialFunctions/Integrals/HalfLineRational.lean`) after the shift `t ↦ t − a`.
 
-*Needs:* 1.1, 1.3; AsymptoticExpansions §9.1; Mathlib
+*Needs:* 1.1, 1.3; Tau Ceti `Complex.integral_cpow_mul_add_cpow`,
+`Complex.integral_cpow_neg_mul_inv_add`; Mathlib
 `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`.
 
 **Checks.**
@@ -602,7 +609,7 @@ complex `w` off the cut.
   conditionally.
 
 *Proof route.* The substitution `t = u²` gives `2 ∫₀^∞ u sin(ku)/(u² + z) du` and
-`2 ∫₀^∞ cos(ku)/(u² + z) du`, the Fourier transforms of the even and odd parts of
+`2 ∫₀^∞ cos(ku)/(u² + z) du`, the sine transform of `u/(u² + z)` and the cosine transform of
 `1/(u² + z)`; for `z > 0` these are the classical `π e^{−k√z}` and `π e^{−k√z}/√z`, and the
 identity theorem extends them to the cut plane. The conditional convergence of the first is
 handled by 1.2.
@@ -674,11 +681,11 @@ its remainder bound (4.3), and the pairs of Layer 5.
   §4.3 (the half-line representation). None of them is restated here.
 - Stieltjes's moment theorem is
   [HankelFormsAndRealMomentProblems](../HankelFormsAndRealMomentProblems/README.md) §3.1.
-- The Beta-type integral (DLMF 2.6.4) and the complete asymptotic expansion of Stieltjes
-  transforms (DLMF 2.6.8–2.6.30) are [AsymptoticExpansions](../AsymptoticExpansions/README.md)
-  §§9.1–9.2, with Tau Ceti's `TauCeti/Analysis/MellinTransform/Stieltjes.lean`. §9.1 is consumed
-  in 5.1; §9.2 is the complete expansion at infinity for `f(t) ∼ ∑ a_k t^{−k−α}`, `0 < α ≤ 1`,
-  which 4.3 complements with the finite expansion in moments and does not restate.
+- The Beta-type integral (DLMF 2.6.4) and the complete asymptotic expansion of Stieltjes transforms
+  (DLMF 2.6.8–2.6.30) are [AsymptoticExpansions](../AsymptoticExpansions/README.md) §§9.1–9.2, with
+  Tau Ceti's `TauCeti/Analysis/MellinTransform/Stieltjes.lean`. 5.1 takes the Beta-type integral
+  from Tau Ceti; §9.2 is the complete expansion at infinity for `f(t) ∼ ∑ a_k t^{−k−α}`,
+  `0 < α ≤ 1`, which 4.3 complements with the finite expansion in moments and does not restate.
 - The improper Laplace transform, its abscissae, holomorphy and uniqueness are
   LaplaceTransformConditionalConvergenceAndAbscissae (§§1.1, 1.2, 1.4, 1.5, 4.1). The one-sided
   Tauberian theorem for Laplace integrals is AbelianAndTauberianTheoremsForLaplaceIntegrals §3.5;
@@ -710,8 +717,6 @@ its remainder bound (4.3), and the pairs of Layer 5.
 - `MeasureTheory.integral_integral_swap`: Fubini (2.1, 4.2).
 - `polynomialFunctions.topologicalClosure`: Weierstrass approximation (2.2).
 - `IsUnifLocDoublingMeasure.ae_tendsto_average_norm_sub`: Lebesgue differentiation (3.3).
-- `MeasureTheory.ae_eq_zero_of_forall_dual_of_isSeparable`: a separably valued function all of
-  whose scalar images vanish almost everywhere vanishes almost everywhere (2.2).
 - `Complex.betaIntegral`, `Complex.Gamma_mul_Gamma_eq_betaIntegral`: the Beta integral (3.3, 4.1).
 - `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`: the identity theorem (2.2, 5.1, 5.3).
 - `MeasureTheory.resolventTransform`: named in *Scope and ownership*.
@@ -721,15 +726,19 @@ its remainder bound (4.3), and the pairs of Layer 5.
 - `TauCeti.stieltjesExtension`, `TauCeti.stieltjesWeight`,
   `TauCeti.analyticOnNhd_stieltjesExtension`, `TauCeti.hasDerivAt_stieltjesExtension`
   (`TauCeti/Analysis/CompletelyMonotone/Stieltjes/Holomorphic.lean`): the transform of a measure,
-  its holomorphy and its derivatives (1.1, 1.5).
+  its holomorphy and its derivative (1.1, 1.5).
+- `TauCeti.iteratedDeriv_integral_inv_add`
+  (`TauCeti/Analysis/CompletelyMonotone/Stieltjes/CompletelyMonotone.lean`): the derivatives of all
+  orders of the transform of a measure at `t > 0` (1.5).
 - `Complex.upperIncompleteGamma` (`TauCeti/Analysis/SpecialFunctions/IncompleteGamma/Upper.lean`):
   the principal upper incomplete Gamma function (5.4).
 - `TauCeti/Analysis/SpecialFunctions/IncompleteGamma/ExpIntegralE.lean`: `E_p` and `E₁` through
   the incomplete Gamma function (5.4).
-- `TauCeti/Analysis/SpecialFunctions/Beta/Complex.lean` and
-  `TauCeti/Analysis/SpecialFunctions/Integrals/HalfLineRational.lean`: the half-line Beta integral
-  `∫ t^{−α}(t + z)⁻¹ dt = π/sin(πα) · z^{−α}` and the integral of `t⁻¹ (t + z)⁻¹` over `(c, ∞)`
-  (5.1).
+- `Complex.integral_cpow_mul_add_cpow` and `Complex.integral_cpow_neg_mul_inv_add`
+  (`TauCeti/Analysis/SpecialFunctions/Beta/Complex.lean`): the shifted Beta integral for real
+  `x > 0` and `∫ t^{−α}(t + z)⁻¹ dt = π/sin(πα) · z^{−α}` on the cut plane (5.1).
+- `TauCeti/Analysis/SpecialFunctions/Integrals/HalfLineRational.lean`: the integral of
+  `t⁻¹ (t + z)⁻¹` over `(c, ∞)` (5.1).
 - `TauCeti/Analysis/Complex/UpperHalfPlane/Nontangential/Fatou/Basic.lean`: the Poisson integral at
   Lebesgue points (the model of the estimate in 3.2; named in 3.1).
 
@@ -742,8 +751,8 @@ its remainder bound (4.3), and the pairs of Layer 5.
   `s − s₀` of the bounded primitive (2.1; the uniformity on `[ε, R]` is proved here).
 - §1.4: the abscissa of convergence is the growth bound of the primitive (2.1).
 - §1.5: holomorphy of the improper transform on `Re s > σ_c` (2.1, 2.2).
-- §4.1: the uniqueness corollary of the integrated inversion formula, for `f : ℝ → ℂ` and
-  transforms that agree on a half-plane (2.2, after the reduction to scalars made there).
+- §4.1: the uniqueness corollary of the integrated inversion formula, for `f : ℝ → E` and
+  transforms that agree on a half-plane (2.2).
 
 ### From HilbertTransformOnTheLine
 
@@ -752,7 +761,6 @@ its remainder bound (4.3), and the pairs of Layer 5.
 ### From [AsymptoticExpansions](../AsymptoticExpansions/README.md)
 
 - §4.1: `∫₀^∞ t^{s−1} e^{−zt} dt = Γ(s) z^{−s}` for `Re s > 0`, `Re z > 0` (2.1).
-- §9.1: the Beta-type integral (DLMF 2.6.4) for real `x > 0` (5.1).
 
 ### From [InfinitelyDivisibleLawsAndTriangularArrays][idl]
 
