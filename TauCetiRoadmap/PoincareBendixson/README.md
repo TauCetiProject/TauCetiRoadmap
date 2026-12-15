@@ -631,9 +631,11 @@ stability of the orbit of `x` as a set (Checks). Prove:
   `T^[m]`. If `T` is uniformly continuous, the converse holds: write `n = m q + r` with `r < m`,
   and use the uniform continuity of the finitely many maps `T^[r]`, `r < m`.
 
-In particular every point of the classical Fatou set of ArithmeticDynamics §2.18 is forward
-stable, since that set is defined by the uniform equicontinuity of the iterates on an open
-neighbourhood.
+This paragraph and the next compare the notion with those of three other roadmaps. The
+comparisons are remarks, not targets of this section, which rests on none of the sections they
+name. By the bullet *Uniform equicontinuity*, every point of the classical Fatou set of
+ArithmeticDynamics §2.18 is forward stable, since that set is defined by the uniform
+equicontinuity of the iterates on an open neighbourhood.
 
 The stability of a set is SolitaryWavesAndBlowUp §6.4, and at a fixed point it is the stability
 of this section: if `X` is a pseudometric space, `φ` a semiflow and `φ t x = x` for every `t`,
