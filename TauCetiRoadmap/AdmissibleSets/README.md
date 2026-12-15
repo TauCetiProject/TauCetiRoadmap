@@ -356,8 +356,9 @@ every `a`, since `L_γ[a]` has cardinality `|γ|` for infinite `γ`.
 ### 2.3 Absoluteness of `L`
 
 Prove (Barwise §II.6; Marks, Exercise 5.4): there are finitely many explicit operations, each
-`Δ₀`, whose closure of `X ∪ {X}` gives `Def(X, a)` (the Gödel operations), and "`y = L_α[a]`" is
-`Δ₁` in `KP⁺`. Hence for `A` admissible in `a`, the constructible sets of `A` are `L_{o(A)}[a]`,
+`Δ₀`, the Gödel operations, such that for transitive `X`,
+`Def(X, a) = 𝒫(X) ∩ cl(X ∪ {X, a ∩ X})`, where `cl` is closure under them; and "`y = L_α[a]`"
+is `Δ₁` in `KP⁺`. Hence for `A` admissible in `a`, the constructible sets of `A` are `L_{o(A)}[a]`,
 which is admissible in `a`. First-order satisfaction `(X, ∈, a ∩ X) ⊨ φ[s]` for sets `X` is `Δ₁`
 in `KP⁺` as a relation of `(X, φ, s)`, with formulas coded in `V_ω`.
 
@@ -369,10 +370,13 @@ in `KP⁺` as a relation of `(X, φ, s)`, with formulas coded in `V_ω`.
 
 ### 2.4 Condensation
 
-For a limit ordinal `α > ω` and `X ⊆ L_α` with `(X, ∈) ≺ (L_α, ∈)` (full elementarity), prove
-that the Mostowski collapse of `X` is `L_β` for some `β ≤ α`. Route: `L_α` satisfies "every set
-lies in some `L_γ`" in the `Δ₁` form of §2.3, so the collapse does, and that formula is absolute
-between transitive sets closed under the Gödel operations.
+For an admissible ordinal `α > ω` and `X ⊆ L_α` with `(X, ∈) ≺ (L_α, ∈)` (full elementarity),
+prove that the Mostowski collapse of `X` is `L_β` for some `β ≤ α`. Route: `L_α` satisfies `KP`
+and "every set lies in some `L_γ`", with "`y = L_γ`" in the `Δ₁` form of §2.3. By elementarity the
+collapse, a transitive set, satisfies both. A formula that `KP` proves equivalent to a `Σ` and to
+a `Π` formula is absolute between a transitive model of `KP` and a transitive admissible superset
+such as `H(κ)` for a large regular `κ` (§§0.2, 1.2), in which "`y = L_γ`" has its true meaning.
+So the collapse is the union of the true `L_γ` for its ordinals `γ`.
 
 *Needs:* Mathlib `FirstOrder.Language.ElementarySubstructure`; §§1.6, 2.3.
 
@@ -430,13 +434,15 @@ Prove that `X ⊆ ℕ` is hyperarithmetic iff its set of von Neumann numerals is
 
 - `⊆`: for `a ∈ O`, build `H_a` inside `L_{ω₁ᶜᵏ}` by `Σ` recursion along `<_O` below `a`. That
   relation is c.e. (HigherRecursionTheory §2.2), so it is in `L_{ω+1}`. A successor step is the
-  Turing jump and a limit step the effective join (HigherRecursionTheory §3.2), both `Δ₀` with
-  parameter `ω`. A set computable from `H_a` is then in `L_{ω₁ᶜᵏ}` by `Δ₁` separation, and
-  Kleene's theorem (HigherRecursionTheory §5.2) makes every `Δ¹₁` set computable from some `H_a`.
+  Turing jump and a limit step the effective join (HigherRecursionTheory §3.2), both `Δ₀` in the
+  parameter `V_ω = L_ω`, which carries the graphs of `+` and `·` and the finite computations. A set
+  computable from `H_a` is then in `L_{ω₁ᶜᵏ}` by `Δ₁` separation, and Kleene's theorem
+  (HigherRecursionTheory §5.2) makes every `Δ¹₁` set computable from some `H_a`.
 - `⊇`: for `β < ω₁ᶜᵏ`, construct by effective transfinite recursion (HigherRecursionTheory §2.3)
   a real coding `(L_β, ∈)`. Each `Def` step uses full first-order satisfaction, computable in the
   `ω`-th jump of the previous code, so the code of `L_β` is computable in `H_b` for a notation `b`
-  of `ω·β`, which is below `ω₁ᶜᵏ`. Each subset of `ω` in `L_β` is computable from the code.
+  of `ω·β`, which is below `ω₁ᶜᵏ`. Each subset of `ω` in `L_β` is arithmetical in the code, since
+  finding the elements coding the numerals takes a jump.
 
 *Needs:* HigherRecursionTheory §§2.2–2.3, 3.1–3.2, 5.1–5.2; §§1.3–1.4, 2.1, 2.3, 3.1.
 
@@ -446,17 +452,18 @@ Prove that `X ⊆ ℕ` is hyperarithmetic iff its set of von Neumann numerals is
 
 ### 3.3 Spector–Gandy in `L` form
 
-Prove (Marks, Theorem 5.11): `X ⊆ ℕ` is `Π¹₁` iff it is `Σ`-definable over `L_{ω₁ᶜᵏ}` with
-parameters.
+Prove (Marks, Theorem 5.11): `X ⊆ ℕ` is `Π¹₁` iff it is defined over `L_{ω₁ᶜᵏ}` by a `Σ` formula
+without parameters.
 
 - `⇐`: `L_{ω₁ᶜᵏ} ⊨ φ(n)` for a `Σ` formula `φ` iff some hyperarithmetic real codes an `L_β`,
-  `β < ω₁ᶜᵏ`, containing the parameters and satisfying `φ(n)`. "The real codes a well-founded
+  `β < ω₁ᶜᵏ`, satisfying `φ(n)`, by upward persistence (§1.2). "The real codes a well-founded
   model of `V = L`" is `Π¹₁`, and a hyperarithmetic quantifier in front of a `Π¹₁` matrix gives a
   `Π¹₁` set (HigherRecursionTheory §6.1).
 - `⇒`: a `Π¹₁` set is `{n | T_n` is well-founded`}` for computable trees `T_n`
   (HigherRecursionTheory §1.3). A well-founded computable tree has rank below `ω₁ᶜᵏ`
   (HigherRecursionTheory §2.4), so its rank function is in `L_{ω₁ᶜᵏ}` by §1.4, and "`T_n` has a
-  rank function" is `Σ`.
+  rank function" is `Σ` without parameters, since `ω` and the computable map `n ↦ T_n` are
+  `Δ₁`-definable over `L_{ω₁ᶜᵏ}` without parameters.
 
 *Needs:* HigherRecursionTheory §§1.3, 2.4, 6.1; §§1.4, 2.3, 3.1–3.2.
 
