@@ -27,14 +27,16 @@ The headline theorems are these.
   adjacency eigenvalue with `|θ| ≠ q + 1`, then `d λ ≤ 2√q` for every rotation map realizing it.
   Two disjoint copies of `K₄` show that connectivity is needed.
 
-The roadmap also proves a sequence-of-sets form of the hitting bound, the relative distance bound
-`δ₀(δ₀ − ε)/(1 − ε)` for Tanner codes when `ε < 1`, Tanner's bound on neighbourhoods, and Chung's bound: for
-`d ≥ 1`, any two vertices are joined by a walk of length exactly `m` when `(n − 1)λᵐ < 1`.
+The roadmap also proves a sequence-of-sets form of the hitting bound, the relative distance
+bound `δ₀(δ₀ − ε)/(1 − ε)` for Tanner codes when `ε < 1`, Tanner's bound on neighbourhoods, and
+Chung's bound: for `d ≥ 1`, any two vertices are joined by a walk of length exactly `m` when
+`(n − 1)λᵐ < 1`.
 
-It builds on ExpanderConstructions (rotation maps and `λ`), ExpanderCodes (Tanner codes, the
-second singular value, the edge-set lemma behind decoding), GraphSpectra and SpectralGraphBounds
-(the index of a regular graph, bipartiteness, Perron–Frobenius, standard spectra) and
-IharaZetaFunction (the Ramanujan property), and restates none of their theorems.
+It builds on the rotation maps, the parameter `λ` and the powers of ExpanderConstructions,
+which the Tau Ceti library implements; on ExpanderCodes (Tanner codes, the second singular value,
+the edge-set lemma behind decoding); on Tau Ceti's adjacency spectra (the index of a regular
+graph, Perron–Frobenius) and GraphSpectra (bipartiteness, standard spectra); and on
+IharaZetaFunction (the Ramanujan property). It restates none of their theorems.
 
 Layer 1 below recalls the contraction on sum-zero vectors and turns the Ramanujan property into
 bounds on `λ` and on the second singular value. Layer 2 treats walks, Layer 3 Tanner codes;
@@ -45,17 +47,20 @@ Layer 3 does not use Layer 2.
 - **Rotation maps** (ExpanderConstructions, Conventions). `V`, `P` are finite types,
   `[DecidableEq V]`, `n = Fintype.card V`, `d = Fintype.card P`; a regular multigraph is
   `R : V × P → V × P`, an involution in the theorems (`Function.Involutive R`): `R (v, i) = (w, j)`
-  says that the `i`-th edge at `v` leads to `w` and is the `j`-th edge at `w`. `adjCount`,
-  `normAdj` (written `M`) and `secondEigenvalue` (written `λ(R)`) are copied verbatim from
-  ExpanderConstructions 1.1–1.2. `λ(R)` is the supremum of `|xᵀ M x|` over `x` with `∑ x = 0` and
-  `xᵀ x ≤ 1`; it is two-sided: `d λ(R) = max(|θ₂|, |θₙ|)` for a simple graph
-  (ExpanderConstructions 1.3), so `λ(R) = 1` for bipartite and for disconnected graphs with
-  ports. It is `0` on at most one vertex and with no ports.
+  says that the `i`-th edge at `v` leads to `w` and is the `j`-th edge at `w`. The adjacency
+  counts, the normalized adjacency matrix (written `M`) and the spectral parameter (written
+  `λ(R)`) are Tau Ceti's `TauCeti.adjCount` (a matrix of natural numbers), `TauCeti.normAdj` and
+  `TauCeti.secondEigenvalue`, the objects of ExpanderConstructions 1.1–1.2. `λ(R)` is the
+  supremum of `|xᵀ M x|` over `x` with `∑ x = 0` and `xᵀ x ≤ 1`; it is two-sided:
+  `d λ(R) = max(|θ₂|, |θₙ|)` for a simple graph (ExpanderConstructions 1.3), so `λ(R) = 1` for
+  bipartite and for disconnected graphs with ports. It is `0` on at most one vertex and with no
+  ports.
 - **Walks.** A walk of length `t` is a pair `(v, k)` with `v : V` and `k : Fin t → P`; its
   vertices are `walk R t v k : Fin (t + 1) → V`. The uniform random walk from a uniform start is
   the uniform law on `V × (Fin t → P)`, which has `n dᵗ` elements, and a probability bound
   `Pr(E) ≤ p` is stated as `#{x | E x} ≤ p · (n dᵗ)`. With `d = 0` and `t ≥ 1` there is no walk
-  and every count is `0`; with `n = 0` every count is `0`.
+  and every count is `0`; with `n = 0` every count is `0`. The last vertex
+  `walk R t v k (Fin.last t)` is the first component of `TauCeti.rotationPower R t (v, k)` (2.1).
 - **Densities and means.** For `B : Finset V`, `μ = |B| / n`, and for `f : V → ℝ` the mean is
   `(∑ v, f v)/n`; both are `0` for `n = 0` (Lean's division by zero), where every statement
   holds with both sides `0`.
@@ -72,8 +77,9 @@ Layer 3 does not use Layer 2.
   adjacency eigenvalue `θ` with `|θ| ≠ q + 1` has `|θ| ≤ 2√q`, over Mathlib's vertex-indexed
   `Matrix.IsHermitian.eigenvalues`. It exempts both `q + 1` and `−(q + 1)` and does not assume
   regularity or connectivity. Sorted eigenvalues `θ₁ ≥ ⋯ ≥ θₙ` are Mathlib's `eigenvalues₀`, as
-  in SpectralGraphBounds 1.1; by Mathlib's definition, `eigenvalues v` is `eigenvalues₀` at the
-  index `(Fintype.equivOfCardEq _).symm v`, so the two lists have the same values.
+  in Tau Ceti's `SimpleGraph.adjEigenvalues`; by Mathlib's definition, `eigenvalues v` is
+  `eigenvalues₀` at the index `(Fintype.equivOfCardEq _).symm v`, so the two lists have the same
+  values.
 - **The two-sided parameter is needed throughout Layer 2.** For a bipartite graph `λ(R) = 1`, and
   every statement of Layer 2 is then true and weak; the Checks of 2.2 and 2.3 show that the
   second largest eigenvalue `λ₂` does not suffice.
@@ -84,28 +90,22 @@ Layer 3 does not use Layer 2.
 
 ### 1.1 The contraction on sum-zero vectors
 
-For an involutive `R` and `x : V → ℝ` with `∑ x = 0`, `‖M x‖ ≤ λ(R) ‖x‖`. This bound is an item
-of the API of ExpanderConstructions 1.2, stated there in prose without a Lean name; it is not a
-target here. Every route of Layer 2 uses it, so its short proof is kept below.
+For an involutive `R` and `x : V → ℝ` with `∑ x = 0`, `‖M x‖ ≤ λ(R) ‖x‖`. This bound, an item of
+the API of ExpanderConstructions 1.2, is Tau Ceti's `TauCeti.norm_toLp_normAdj_mulVec_le`
+(Euclidean norms) and `TauCeti.normAdj_mulVec_dotProduct_normAdj_mulVec_le`
+(`(M x)ᵀ(M x) ≤ λ(R)² xᵀ x`); it is not a target here. Every route of Layer 2 uses it.
 
-Facts used below, each with its short proof, for an involutive `R` with `d ≥ 1`:
+Facts used below, for an involutive `R`, all in Tau Ceti:
 
-- `adjCount R` is symmetric and every row sums to `d`: the ports `i` at `v` with
-  `(R (v, i)).1 = w` are sent by `R` bijectively onto the ports at `w` that lead to `v`, and each
-  port at `v` leads to one vertex. So `M` is symmetric, `M 𝟙 = 𝟙`, and `𝟙ᵀ M = 𝟙ᵀ`; for `∑ x = 0`
-  also `∑ (M x) = 0`. (These are items of the API of ExpanderConstructions 1.1, stated there in
-  prose.)
+- `M` is symmetric (`TauCeti.isSymm_normAdj`), so `𝟙ᵀ M = 𝟙ᵀ` whenever `M 𝟙 = 𝟙`; for `d ≥ 1`,
+  `M 𝟙 = 𝟙` (`TauCeti.normAdj_mulVec_one`); and `∑ x = 0` gives `∑ (M x) = 0`
+  (`TauCeti.sum_normAdj_mulVec_eq_zero`).
+- `|xᵀ M x| ≤ λ(R) xᵀ x` for `∑ x = 0`
+  (`TauCeti.abs_dotProduct_normAdj_mulVec_le_secondEigenvalue_mul`), and `λ(R) ≤ 1`
+  (`TauCeti.secondEigenvalue_le_one`).
 
-Its short proof: for `d = 0` the matrix `M` is `0`; for `n = 0` there is nothing to prove.
-Otherwise put `N = M − J/n`, symmetric, with `N 𝟙 = 0` and `N x = M x` for `∑ x = 0`. For any
-`y`, write `y = ȳ 𝟙 + z` with `∑ z = 0`; then `yᵀ N y = zᵀ M z`, so
-`|yᵀ N y| ≤ λ(R) zᵀ z ≤ λ(R) yᵀ y` by the definition of `λ(R)` (scaled to `zᵀ z ≤ 1`; the
-set in the definition is bounded by `‖M‖`, so the supremum bounds each element). The operator
-norm of the symmetric map
-`Matrix.toEuclideanLin N` is the supremum of its Rayleigh quotients
-(`ContinuousLinearMap.norm_eq_iSup_rayleighQuotient`), hence at most `λ(R)`, and
-`‖M x‖ = ‖N x‖ ≤ λ(R) ‖x‖`. For a simple graph `λ(R)` is the parameter `α` of an
-`(n, d, α)`-graph (Hoory–Linial–Wigderson, §2.4, p. 455).
+For a simple graph `λ(R)` is the parameter `α` of an `(n, d, α)`-graph (Hoory–Linial–Wigderson,
+§2.4, p. 455).
 
 **Checks.**
 
@@ -116,9 +116,11 @@ norm of the symmetric map
   `(0, 0)` has `M = [[1, 0], [1, 0]]`; for `x = (a, −a)`, `xᵀ M x = 0`, so `λ(R) = 0`, while
   `M x = (a, a) ≠ 0`.
 
-*Needs:* ExpanderConstructions 1.1, 1.2 (`adjCount`, `normAdj`, `secondEigenvalue`, copied);
-Mathlib `ContinuousLinearMap.norm_eq_iSup_rayleighQuotient`, `Matrix.toEuclideanLin`,
-`Matrix.dotProduct_mulVec`.
+*Needs:* Tau Ceti `TauCeti.normAdj`, `TauCeti.secondEigenvalue`,
+`TauCeti.norm_toLp_normAdj_mulVec_le`, `TauCeti.normAdj_mulVec_dotProduct_normAdj_mulVec_le`,
+`TauCeti.isSymm_normAdj`, `TauCeti.normAdj_mulVec_one`, `TauCeti.sum_normAdj_mulVec_eq_zero`,
+`TauCeti.abs_dotProduct_normAdj_mulVec_le_secondEigenvalue_mul`,
+`TauCeti.secondEigenvalue_le_one`.
 
 ### 1.2 From the Ramanujan property to the spectral parameters
 
@@ -139,25 +141,25 @@ Neither statement needs `G` to be regular of degree `q + 1`, nor `q ≥ 1`. (Pro
 Route of the first statement: if `n = 1`, `λ(R) = 0` (the only `x` with `∑ x = 0` is `0`).
 Let `n ≥ 2`. Each row of `G.adjMatrix ℝ` is a row of `adjCount R`, whose entries sum to `d`, so
 `G` is `d`-regular, and `d ≥ 1` since `G` is connected. By ExpanderConstructions 1.3
-`card_mul_secondEigenvalue_eq`, `d λ(R) = max(|θ₂|, |θₙ|)`. By GraphSpectra 3.2,
-`IsRegularOfDegree.largestEigenvalue_eq`, `θ₁ = d`, and `θ₁` occurs once in the spectrum
-(`Connected.perronFrobenius`), so `θ₂ < d`. By SpectralGraphBounds 1.3 `abs_adjEigenvalues_le`,
-`θₙ ≥ −d`, and `θₙ ≠ −d` by GraphSpectra 3.7 `Connected.isBipartite_iff_smallestEigenvalue_eq`,
-since `G` is not bipartite. Hence `−d < θₙ ≤ θ₂ < d`, so `|θ₂| < d` and `|θₙ| < d`. Each `θᵢ`
-is a value of the vertex-indexed `eigenvalues` (Conventions). If `|θᵢ| ≠ q + 1`, then
-`IsRamanujan` gives `|θᵢ| ≤ 2√q`. If `|θᵢ| = q + 1`, then `q + 1 < d`, so `θ₁ = d` is not exempt
-and `IsRamanujan` gives `d ≤ 2√q ≤ q + 1` (as `(√q − 1)² ≥ 0`), a contradiction.
+`card_mul_secondEigenvalue_eq`, `d λ(R) = max(|θ₂|, |θₙ|)`. By Tau Ceti
+`SimpleGraph.IsRegularOfDegree.largestEigenvalue_eq`, `θ₁ = d`, and `θ₁` occurs once in the
+spectrum (`SimpleGraph.Connected.perronFrobenius`), so `θ₂ < d`. By Tau Ceti
+`SimpleGraph.abs_adjEigenvalues_le`, `θₙ ≥ −d`, and `θₙ ≠ −d` by GraphSpectra 3.7
+`Connected.isBipartite_iff_smallestEigenvalue_eq`, since `G` is not bipartite. Hence
+`−d < θₙ ≤ θ₂ < d`, so `|θ₂| < d` and `|θₙ| < d`. Each `θᵢ` is a value of the vertex-indexed
+`eigenvalues` (Conventions). If `|θᵢ| ≠ q + 1`, then `IsRamanujan` gives `|θᵢ| ≤ 2√q`. If
+`|θᵢ| = q + 1`, then `q + 1 < d`, so `θ₁ = d` is not exempt and `IsRamanujan` gives
+`d ≤ 2√q ≤ q + 1` (as `(√q − 1)² ≥ 0`), a contradiction.
 
-Route of the second statement: if `Fintype.card U ≤ 1`, then `σ₂(R)` is the singular value at
-index `1` of the adjoint of `Matrix.toEuclideanLin (biadjMatrix R)` (Tau Ceti
+Route of the second statement: if `Fintype.card U ≤ 1`, then `σ₂(R)` is the singular value at index
+`1` of the adjoint of `Matrix.toEuclideanLin (biadjMatrix R)` (Tau Ceti
 `LinearMap.singularValues_adjoint`), a map out of a space of dimension at most `1`, so it is `0`
 (Mathlib `LinearMap.singularValues_of_finrank_le`). Otherwise ExpanderCodes 1.3
 `TauCetiRoadmap.ExpanderCodes.secondSingularValue_eq_adjEigenvalues` gives `σ₂(R) = θ₂`, the
 adjacency eigenvalue of `G` at index `1`, and `θ₂ ≥ 0` (`LinearMap.singularValues_nonneg`). If
-`θ₂ = q + 1`, then
-`θ₁ > θ₂ = q + 1` because `θ₁` is simple (GraphSpectra 3.2 `Connected.perronFrobenius`), so `θ₁`
-is not exempt and `IsRamanujan` gives `θ₁ ≤ 2√q ≤ q + 1`, a contradiction. So `θ₂ ≠ q + 1` and
-`σ₂ = |θ₂| ≤ 2√q`.
+`θ₂ = q + 1`, then `θ₁ > θ₂ = q + 1` because `θ₁` is simple (Tau Ceti
+`SimpleGraph.Connected.perronFrobenius`), so `θ₁` is not exempt and `IsRamanujan` gives
+`θ₁ ≤ 2√q ≤ q + 1`, a contradiction. So `θ₂ ≠ q + 1` and `σ₂ = |θ₂| ≤ 2√q`.
 
 **Checks.**
 
@@ -188,15 +190,14 @@ is not exempt and `IsRamanujan` gives `θ₁ ≤ 2√q ≤ q + 1`, a contradicti
   `D = 5` has singular values `5, 5, …` and `σ₂ = 5 > 2√5`; the `32` edges that change the last
   coordinate lie inside `U` or inside `V`.
 
-*Needs:* ExpanderConstructions 1.1–1.3 (`adjCount`, `normAdj`, `secondEigenvalue`, copied;
-`card_mul_secondEigenvalue_eq`); ExpanderCodes 1.1 (`biadjMatrix`, `secondSingularValue`,
-copied) and 1.3 `TauCetiRoadmap.ExpanderCodes.secondSingularValue_eq_adjEigenvalues`;
-IharaZetaFunction 5.3 (`IsRamanujan`, copied); GraphSpectra 3.2
-(`IsRegularOfDegree.largestEigenvalue_eq`, `Connected.perronFrobenius`)
-and 3.7 (`Connected.isBipartite_iff_smallestEigenvalue_eq`); SpectralGraphBounds 1.3
-`abs_adjEigenvalues_le`; Mathlib `Matrix.IsHermitian.eigenvalues`,
-`LinearMap.singularValues_of_finrank_le`, `LinearMap.singularValues_nonneg`; Tau Ceti
-`LinearMap.singularValues_adjoint`.
+*Needs:* ExpanderConstructions 1.3 `card_mul_secondEigenvalue_eq`; ExpanderCodes 1.1
+(`biadjMatrix`, `secondSingularValue`, copied) and 1.3
+`TauCetiRoadmap.ExpanderCodes.secondSingularValue_eq_adjEigenvalues`; IharaZetaFunction 5.3
+(`IsRamanujan`, copied); GraphSpectra 3.7 (`Connected.isBipartite_iff_smallestEigenvalue_eq`);
+Mathlib `Matrix.IsHermitian.eigenvalues`, `LinearMap.singularValues_of_finrank_le`,
+`LinearMap.singularValues_nonneg`; Tau Ceti `TauCeti.adjCount`, `TauCeti.secondEigenvalue`,
+`SimpleGraph.IsRegularOfDegree.largestEigenvalue_eq`, `SimpleGraph.Connected.perronFrobenius`,
+`SimpleGraph.abs_adjEigenvalues_le`, `LinearMap.singularValues_adjoint`.
 
 ### Examples
 
@@ -208,9 +209,10 @@ and 3.7 (`Connected.isBipartite_iff_smallestEigenvalue_eq`); SpectralGraphBounds
 
 ### Dependencies
 
-ExpanderConstructions 1.1–1.3; ExpanderCodes 1.1 and 1.3; IharaZetaFunction 5.3; GraphSpectra
-2.6 (Checks), 3.2 and 3.7; SpectralGraphBounds 1.3; Mathlib's Rayleigh quotients, Hermitian
-eigenvalues and singular values; Tau Ceti `LinearMap.singularValues_adjoint`.
+§1.2 uses ExpanderConstructions 1.3, ExpanderCodes 1.1 and 1.3, IharaZetaFunction 5.3 and
+GraphSpectra 3.7, and its Checks GraphSpectra 2.6; §§1.1–1.2 use Tau Ceti's rotation maps,
+spectral parameter and adjacency spectra, and Mathlib's Hermitian eigenvalues and singular
+values.
 
 ## Layer 2: walks: hitting, concentration, neighbourhoods and connections
 
@@ -232,14 +234,19 @@ give the moment generating function (Healy, (2), p. 14). The same count with `g 
 one time shows that `#{(v, k) | walk R t v k i ∈ B} = |B| dᵗ` for every `i` when `R` is
 involutive, since `𝟙ᵀ A = d 𝟙ᵀ`.
 
+The last vertex `walk R t v k (Fin.last t)` is the first component of
+`TauCeti.rotationPower R t (v, k)`: both recursions follow the port `k 0` first and then the tail
+of `k` (induction on `t`). For the last vertex alone the count is Tau Ceti's
+`TauCeti.adjCount_rotationPower`: the number of `k` with `(rotationPower R t (v, k)).1 = w` is
+`(Aᵗ)_(v w)`.
+
 **Checks.**
 
-- The last vertex of `walk R t v k` is the vertex of `rotationPower R t (v, k)` of
-  ExpanderConstructions 2.1: both recursions follow the port `k 0` first and then the tail of `k`.
 - On `K₄`, `t = 2`: `4 · 3² = 36` walks; those with `v₀ = v₂` number `4 · 3 = 12`
   (`(A²)_vv = 3`).
 
-*Needs:* ExpanderConstructions 1.1 (`adjCount`, copied); Mathlib `Fin.cons`, `Fin.tail`.
+*Needs:* Mathlib `Fin.cons`, `Fin.tail`; Tau Ceti `TauCeti.adjCount`, `TauCeti.normAdj`,
+`TauCeti.rotationPower`, `TauCeti.adjCount_rotationPower`.
 
 ### 2.2 The hitting property
 
@@ -367,16 +374,16 @@ satisfies
 
     |S| ≤ |N(S)| (λ² + (1 − λ²) |S| / n),
 
-so `|N(S)|/|S| ≥ 1/(λ² + (1 − λ²)ρ)` when `|S| ≤ ρ n` and `λ ≤ 1` (Hoory–Linial–Wigderson,
-Theorem 4.15, p. 477, with proof on p. 478, attributed to Tanner).
+so `|N(S)|/|S| ≥ 1/(λ² + (1 − λ²)ρ)` for nonempty `S` when `|S| ≤ ρ n` and `λ ≤ 1`
+(Hoory–Linial–Wigderson, Theorem 4.15, p. 477, with proof on p. 478, attributed to Tanner).
 
 Prove `exists_walk_eq_of_mul_pow_lt_one` (Chung's bound): for an involutive `R` with `d ≥ 1`,
-`λ(R) ≤ λ` and `m : ℕ` with `(n − 1) λᵐ < 1`, any two vertices `v, w` are joined by a walk of
-length exactly `m`: some `k : Fin m → P` has `walk R m v k (Fin.last m) = w` (Chung,
-*Diameters and eigenvalues*, Theorem 1, p. 188, with proof pp. 188–189, which gives
-`(k/A)ᵐ > n − 1` as the condition in the unnormalized form). For a simple graph realized by `R`
-this gives `G.diam ≤ m`; the classical form `⌈log(n − 1)/log(1/λ)⌉` is not used, since it is a
-junk value in Lean at `λ = 0` and `λ = 1`.
+`λ(R) ≤ λ` and `m : ℕ` with `(n − 1) λᵐ < 1`, any two vertices `v, w` are joined by a walk of length
+exactly `m`: some `k : Fin m → P` has `(TauCeti.rotationPower R m (v, k)).1 = w`, that is,
+`walk R m v k (Fin.last m) = w` (Chung, *Diameters and eigenvalues*, Theorem 1, p. 188, with proof
+pp. 188–189, which gives `(k/A)ᵐ > n − 1` as the condition in the unnormalized form). For a simple
+graph realized by `R` this gives `G.diam ≤ m`; the classical form `⌈log(n − 1)/log(1/λ)⌉` is not
+used, since it is a junk value in Lean at `λ = 0` and `λ = 1`.
 
 Route of Tanner's bound (HLW's): with `x = 𝟙_S`, `s = |S|`, and `x = (s/n) 𝟙 + z`,
 `‖M x‖² = s²/n + ‖M z‖² ≤ s²/n + λ²(s − s²/n)` by 1.1 (`M 𝟙 = 𝟙`, `M z ⊥ 𝟙`,
@@ -384,7 +391,8 @@ Route of Tanner's bound (HLW's): with `x = 𝟙_S`, `s = |S|`, and `x = (s/n) �
 so Cauchy–Schwarz gives `s² ≤ |N(S)| ‖M x‖²`. Divide by `s` (the case `s = 0` is immediate).
 (Proved here, after HLW.)
 
-Route of Chung's bound: the number of such walks is `dᵐ (Mᵐ)_(v w)` (2.1). With `u = 𝟙/n`,
+Route of Chung's bound: the number of such `k` is `(Aᵐ)_(v w) = dᵐ (Mᵐ)_(v w)` (Tau Ceti
+`TauCeti.adjCount_rotationPower`). With `u = 𝟙/n`,
 `(Mᵐ)_(v w) = 1/n + (e_v − u)ᵀ Mᵐ (e_w − u)`, and `|(e_v − u)ᵀ Mᵐ (e_w − u)| ≤ λᵐ (1 − 1/n)` by
 1.1 applied `m` times, since `‖e_v − u‖² = 1 − 1/n`. So `(Mᵐ)_(v w) ≥ (1 − (n − 1)λᵐ)/n > 0`.
 (Chung's proof, in this normalization.)
@@ -402,7 +410,8 @@ Route of Chung's bound: the number of such walks is `dᵐ (Mᵐ)_(v w)` (2.1). W
 - The Petersen graph (`λ = 2/3`, `n = 10`): `9 (2/3)ᵐ < 1` exactly when `9 · 2ᵐ < 3ᵐ`, first at
   `m = 6` (`576 < 729`); any two vertices are joined by a walk of length exactly `6`.
 
-*Needs:* 1.1, 2.1; Mathlib `Finset.sum_mul_sq_le_sq_mul_sq`, `SimpleGraph.diam`.
+*Needs:* §1.1; Mathlib `Finset.sum_mul_sq_le_sq_mul_sq`, `SimpleGraph.diam`; Tau Ceti
+`TauCeti.rotationPower`, `TauCeti.adjCount_rotationPower`.
 
 ### Examples
 
@@ -415,8 +424,9 @@ Route of Chung's bound: the number of such walks is `dᵐ (Mᵐ)_(v w)` (2.1). W
 
 ### Dependencies
 
-Layer 1 (1.1 in every route; 1.2 in the Examples); ExpanderConstructions 1.1–1.2 (copied) and
-4.1 (in an Example and a Check); Mathlib's exponential and logarithm bounds, Cauchy–Schwarz and
+§§2.2–2.4 use §1.1, and §§2.2–2.3 use §2.1; the Examples use §1.2; ExpanderConstructions 4.1
+appears in an Example and a Check of §2.3; Tau Ceti's rotation maps, spectral parameter and
+powers of rotation maps; Mathlib's exponential and logarithm bounds, Cauchy–Schwarz and
 `Fin.cons`.
 
 ## Layer 3: distance and decoding of spectral Tanner codes
@@ -586,14 +596,17 @@ ExpanderCodes 1.1, 1.2 (comparison), 2.1, 3.1 (comparison), 3.2 and 4.1 (an Exam
 
 ## Scope and ownership
 
-This roadmap is built on five others and restates none of their theorems. It works with the
-rotation maps and the spectral parameter of ExpanderConstructions (1.1–1.3), the bipartite
-multigraphs, second singular value, Tanner codes, distance bound and edge-set lemma of
-ExpanderCodes (1.1–1.4, 2.1, 3.1, 3.2), the sorted adjacency eigenvalues of SpectralGraphBounds
-(1.1, 1.3) and the Ramanujan property of IharaZetaFunction (5.3). From GraphSpectra, by another
-contributor, it uses the index of a regular graph and Perron–Frobenius for connected graphs (3.2),
-the spectral criterion for bipartite regular graphs (3.7) and the spectra of the Petersen graph and
-the hypercubes (2.6), which give the exact values in the Checks. GraphSpectra names expander
+This roadmap is built on four others and on the Tau Ceti library, and restates none of their
+theorems. From Tau Ceti it takes the rotation maps, the spectral parameter with its contraction
+on sum-zero vectors and the powers of rotation maps (the objects of ExpanderConstructions 1.1,
+1.2 and 2.1), and the sorted adjacency eigenvalues, the bound `|θᵢ| ≤ θ₁`, the index of a
+regular graph and Perron–Frobenius for connected graphs (the objects of SpectralGraphBounds 1.1
+and 1.3 and of GraphSpectra 3.2). It works with the comparison of `λ` with the eigenvalues of a
+simple graph (ExpanderConstructions 1.3), the bipartite multigraphs, second singular value,
+Tanner codes, distance bound and edge-set lemma of ExpanderCodes (1.1–1.4, 2.1, 3.1, 3.2) and the
+Ramanujan property of IharaZetaFunction (5.3). From GraphSpectra, by another contributor, it uses
+the spectral criterion for bipartite regular graphs (3.7) and the spectra of the Petersen graph
+and the hypercubes (2.6), which give the exact values in the Checks. GraphSpectra names expander
 graphs among its downstream consumers and leaves expansion to other roadmaps; this roadmap is
 meant as one such consumer, and states nothing about the spectra of graphs as such.
 
@@ -634,9 +647,6 @@ each step; extractors and every procedure, encoder or running time.
 
 ### From Mathlib
 
-- `Mathlib/Analysis/InnerProductSpace/Rayleigh.lean`:
-  `ContinuousLinearMap.norm_eq_iSup_rayleighQuotient` (for a symmetric `T`, `‖T‖` is the
-  supremum of `|rayleighQuotient|`); used in 1.1.
 - `Mathlib/Analysis/InnerProductSpace/PiL2.lean`: `Matrix.toEuclideanLin`.
   `Mathlib/Analysis/InnerProductSpace/Adjoint.lean`:
   `Matrix.toEuclideanLin_conjTranspose_eq_adjoint`; used in 3.2.
@@ -658,11 +668,33 @@ each step; extractors and every procedure, encoder or running time.
 - `Mathlib/Algebra/Order/BigOperators/Ring/Finset.lean`: `Finset.sum_mul_sq_le_sq_mul_sq`
   (Cauchy–Schwarz for finite sums); `Mathlib/Analysis/InnerProductSpace/Basic.lean`:
   `abs_real_inner_le_norm`; used in 2.2, 2.4, 3.1.
-- `Mathlib/Data/Matrix/Mul.lean`: `Matrix.dotProduct_mulVec`. `Mathlib/Data/Fin/Tuple/Basic.lean`:
-  `Fin.cons`, `Fin.tail`. `Function.Involutive.bijective`, `Equiv.bijective`.
+- `Mathlib/Data/Fin/Tuple/Basic.lean`: `Fin.cons`, `Fin.tail`. `Function.Involutive.bijective`,
+  `Equiv.bijective`.
 
 ### From Tau Ceti
 
+- `TauCeti/Combinatorics/Expanders/RotationMap/Basic.lean`: `TauCeti.adjCount` (the matrix of
+  natural numbers counting the ports at `v` that lead to `w`), `TauCeti.normAdj` (divided by
+  `Fintype.card P`, zero without ports), `TauCeti.isSymm_normAdj` (involutive `R`),
+  `TauCeti.normAdj_mulVec_one` (`[Nonempty P]`), `TauCeti.sum_normAdj_mulVec_eq_zero` (involutive
+  `R`); used in 1.1 and Layer 2.
+- `TauCeti/Combinatorics/Expanders/RotationMap/Spectral.lean`: `TauCeti.secondEigenvalue` (the
+  supremum of `|xᵀ M x|` over `∑ x = 0` and `∑ x_v² ≤ 1`),
+  `TauCeti.norm_toLp_normAdj_mulVec_le` and
+  `TauCeti.normAdj_mulVec_dotProduct_normAdj_mulVec_le` (involutive `R`, `∑ x = 0`),
+  `TauCeti.abs_dotProduct_normAdj_mulVec_le_secondEigenvalue_mul` (`∑ x = 0`),
+  `TauCeti.secondEigenvalue_le_one` (involutive `R`); used in 1.1, 1.2 and Layer 2. Imported by
+  `Suggested.lean`.
+- `TauCeti/Combinatorics/Expanders/RotationMap/Power.lean`: `TauCeti.rotationPower` and
+  `TauCeti.adjCount_rotationPower` (`adjCount (rotationPower R t) = adjCount R ^ t`, no
+  hypothesis on `R`); used in 2.1 and 2.4. Imported by `Suggested.lean`.
+- `TauCeti/Combinatorics/SimpleGraph/AdjMatrix/Eigenvalues.lean`: `SimpleGraph.adjEigenvalues`
+  (Mathlib's `eigenvalues₀` of the real adjacency matrix), `SimpleGraph.largestEigenvalue`,
+  `SimpleGraph.abs_adjEigenvalues_le` (`[Nonempty V]`: `|θᵢ| ≤ θ₁`) and
+  `SimpleGraph.IsRegularOfDegree.largestEigenvalue_eq` (`[Nonempty V]`, `k`-regular: `θ₁ = k`);
+  `TauCeti/Combinatorics/SimpleGraph/AdjMatrix/PerronFrobenius.lean`:
+  `SimpleGraph.Connected.perronFrobenius` (`[Nonempty V]`, connected: `θ₁` has multiplicity `1`
+  in the spectrum and a positive eigenvector); used in 1.2.
 - `TauCeti/InformationTheory/Coding/Basic.lean`: `TauCeti.LinearCode F ι`, a subspace of
   `ι → F`. Imported by `Suggested.lean`.
 - `TauCeti/Analysis/InnerProductSpace/SingularValues.lean`: `LinearMap.singularValues_adjoint`
@@ -672,13 +704,9 @@ each step; extractors and every procedure, encoder or running time.
 
 ### From TauCetiRoadmap.ExpanderConstructions
 
-- 1.1 and 1.2: `adjCount`, `normAdj`, `secondEigenvalue`, copied verbatim; the API items of 1.1
-  (symmetry and row sums of `adjCount`) and of 1.2 (the contraction on sum-zero vectors), stated
-  there in prose, are cited in 1.1 here with their short proofs.
 - 1.3 `TauCetiRoadmap.ExpanderConstructions.card_mul_secondEigenvalue_eq` (`G` simple,
   `adjCount R = G.adjMatrix ℝ`, `2 ≤ Fintype.card V`: `d λ(R) = max(|θ₂|, |θₙ|)`); used in 1.2.
-- 2.1 `rotationPower` (a Check of 2.1) and 4.1 `zigZagFamily_spec` (`λ ≤ 1/2` for the explicit
-  family; Examples and a Check of 2.3).
+- 4.1 `zigZagFamily_spec` (`λ ≤ 1/2` for the explicit family; Examples and a Check of 2.3).
 
 ### From TauCetiRoadmap.ExpanderCodes
 
@@ -697,18 +725,8 @@ each step; extractors and every procedure, encoder or running time.
   `δ₀ D/2` edges of `F`); used in 3.2 for `⇑R` and for `⇑R.symm`.
 - 4.1 `TauCetiRoadmap.ExpanderCodes.tannerCode_zigZagFamily` (an Example of 3.1).
 
-### From TauCetiRoadmap.SpectralGraphBounds
-
-- 1.1 `adjEigenvalues`, `largestEigenvalue`, `smallestEigenvalue` (through GraphSpectra, which
-  copies them); 1.3 `TauCetiRoadmap.SpectralGraphBounds.abs_adjEigenvalues_le` (`[Nonempty V]`:
-  `|θᵢ| ≤ θ₁`); used in 1.2.
-
 ### From TauCetiRoadmap.GraphSpectra
 
-- 3.2 `TauCetiRoadmap.GraphSpectra.SimpleGraph.IsRegularOfDegree.largestEigenvalue_eq`
-  (`[Nonempty V]`, `k`-regular: `θ₁ = k`) and
-  `TauCetiRoadmap.GraphSpectra.SimpleGraph.Connected.perronFrobenius` (`[Nonempty V]`, connected:
-  `θ₁` occurs once in the spectrum and has a positive eigenvector); used in 1.2.
 - 3.7 `TauCetiRoadmap.GraphSpectra.SimpleGraph.Connected.isBipartite_iff_smallestEigenvalue_eq`
   (`[Nonempty V]`, connected, `k`-regular: bipartite exactly when `θₙ = −k`); used in 1.2.
 - 2.6 `adjSpectrum_petersenGraph` and `adjSpectrum_hypercube`; used in the Checks of 1.2.
