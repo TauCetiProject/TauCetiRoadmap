@@ -688,8 +688,8 @@ The definitions have the following API.
   notion depends on the finite generating family: for another finite generating family `S′`,
   `|γ|_{S′} ≤ m·|γ|_S` with `m = max_{s ∈ S} |s|_{S′}` (CoarseGeometryOfGroupsDictionary §1.4), so
   an inequality `c|γ|_S − C` gives `(c/max(m, 1))|γ|_{S′} − C`. The argument uses nothing about
-  the gaps, so the integral statement holds for any commutative ring `R`, field `K` over `R` and
-  unit `ϖ`. It is stated with the hypotheses of the setting, which the conjugation item needs.
+  the gaps, so the integral statement holds, and is stated, for any commutative ring `R`, field
+  `K` over `R` and unit `ϖ`; only the conjugation item needs the hypotheses of the setting.
 - *Conjugation* (`isKAnosov_conj_iff`, `isIntegralKAnosov_conj_iff`). For every `h ∈ GL_d(𝕜)`, `ρ`
   is `k`-Anosov exactly when `hρh⁻¹` is. Over `ℝ` and `ℂ`, `σ_i(hgh⁻¹)` lies between `σ_i(g)/κ`
   and `κ·σ_i(g)` for `κ = ‖h‖·‖h⁻¹‖`, so each gap moves by at most `2 log κ`. Over `F`, the sum

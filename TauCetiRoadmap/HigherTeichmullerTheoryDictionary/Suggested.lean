@@ -214,15 +214,13 @@ theorem isKAnosov_conj_iff {Γ ι 𝕜 : Type*} [Group Γ] [RCLike 𝕜] {d : �
     (S : Group.Generators Γ ι) (k : ℕ) (ρ : Γ →* GL (Fin d) 𝕜) (h : GL (Fin d) 𝕜) :
     IsKAnosov S k ((MulAut.conj h).toMonoidHom.comp ρ) ↔ IsKAnosov S k ρ := sorry
 
-/-- 4.1 Over the fraction field `K` of a discrete valuation ring `R`, with `ϖ` the image of a
-uniformiser `ϖ₀` of `R`, being `k`-Anosov does not depend on the finite generating family. The
-proof compares word lengths only and holds for any `R`, `K` and `ϖ`; the hypotheses are those of
-the setting, which `isIntegralKAnosov_conj_iff` needs. -/
+/-- 4.1 Being `k`-Anosov in the integral form does not depend on the finite generating family.
+The proof compares word lengths only, so the statement holds for any commutative ring `R`, field
+`K` over `R` and `ϖ ∈ Kˣ`; the case of interest is `K` the fraction field of a discrete valuation
+ring `R` and `ϖ` the image of a uniformiser. -/
 theorem isIntegralKAnosov_iff_of_generators {Γ ι κ : Type*} [Group Γ] [Finite ι] [Finite κ]
-    (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K : Type*} [Field K]
-    [Algebra R K] [IsFractionRing R K] {ϖ₀ : R} (hϖ₀ : Irreducible ϖ₀) {ϖ : Kˣ}
-    (hϖ : algebraMap R K ϖ₀ = ϖ) {d : ℕ} (S : Group.Generators Γ ι) (S' : Group.Generators Γ κ)
-    (k : ℕ) (ρ : Γ →* GL (Fin d) K) :
+    (R : Type*) [CommRing R] {K : Type*} [Field K] [Algebra R K] (ϖ : Kˣ) {d : ℕ}
+    (S : Group.Generators Γ ι) (S' : Group.Generators Γ κ) (k : ℕ) (ρ : Γ →* GL (Fin d) K) :
     IsIntegralKAnosov R ϖ S k ρ ↔ IsIntegralKAnosov R ϖ S' k ρ := sorry
 
 /-- 4.1 Over the fraction field `K` of a discrete valuation ring `R`, with `ϖ` the image of a
