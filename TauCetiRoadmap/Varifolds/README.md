@@ -111,6 +111,7 @@ bound to the route.
   `upperDensity`; a density may be +∞ (an atom has Θ^k = ∞ for k ≥ 1).
   Witness: for μ = H¹⌞L, L a line of ℝ², μ(B_ρ(x)) = 2ρ, so Θ^1(μ, x) = 1 on L; for two crossing
   lines Θ^1 = 2 at the crossing.
+  *In Tau Ceti:* `TauCeti.unitBallVolume`, `MeasureTheory.Measure.densityRatio`, `MeasureTheory.Measure.HasDensity`, `MeasureTheory.Measure.upperDensity`, `MeasureTheory.Measure.lowerDensity`.
 - **Jacobians and push-forward.** For a C¹ map f between Riemannian manifolds and a k-plane
   S ⊆ T_xM, `J_S f(x) = normDet(df_x|_S : S → T_{f(x)}M')` (`LinearMap.normDet`, inner products of
   g_x and `g'_{f(x)}`); it vanishes exactly when df_x|_S is not injective. Witness: for f(y) = 2y on
@@ -233,6 +234,8 @@ of a push-forward into a manifold of dimension below k (3.1). The statements bel
 `TauCeti.finiteGrassmannian.toEuclidean`, `TauCeti.finiteGrassmannian.toEuclidean_injective` and
 `TauCeti.finiteGrassmannian.continuous_starProjection_toEuclidean` (the comparison only).
 
+*In Tau Ceti:* `Euclidean.grassmannian`, `Euclidean.grassmannian.submoduleEquiv`, `Euclidean.isCompact_grassmannian`, `Euclidean.grassmannian.norm_le_one`, `Euclidean.grassmannianOrthogonalHomeomorph`, `Euclidean.grassmannian.trace_eq`, `LinearIsometryEquiv.grassmannianCongr`, `LinearIsometry.grassmannianHomeomorph`, `Euclidean.grassmannian.continuous_trace_comp`, `Euclidean.grassmannian.norm_trace_comp_le`, `Euclidean.grassmannian.isOpen_setOf_injOn_range`, `Euclidean.grassmannian.imagePlane`, `Euclidean.grassmannian.finiteGrassmannianHomeomorph`.
+
 ### 1.2 The Grassmann bundle of a Riemannian manifold
 
 Define G_k(W) as the set of pairs (x, P) with x ∈ W and P ∈ G(T_xM, k) for the inner product g_x,
@@ -271,6 +274,8 @@ metric, G_k(W) is W × G(E, k) with the product topology
 Layer 1.1; GeometricCurrents G6 (Grassmann bundle, compactness over compact base regions, Radon
 compactness); Mathlib `IsRiemannianManifold`.
 
+*In Tau Ceti:* `TauCeti.grassmannBundle` (for a vector bundle of finite rank with inner product fibres, `TM` among them), `TauCeti.grassmannBundle.isProperMap_proj`, `TauCeti.grassmannBundle.isOpenMap_proj`, `TauCeti.grassmannBundle.exists_trivialization`, `TauCeti.grassmannBundle.isOpenEmbedding_inclusion`, `TauCeti.RiemannianIsometry.grassmannBundleHomeomorph`, `TauCeti.RiemannianIsometry.grassmannBundleHomeomorph_trans`, `TauCeti.grassmannBundle.metricChangeHomeomorph`, `TauCeti.grassmannBundle.metricChangeHomeomorph_fiberIncl`, `TauCeti.grassmannBundle.coe_metricChangeHomeomorph_of_inner_eq`, `TauCeti.grassmannBundle.projHomeomorphZero`, `TauCeti.grassmannBundle.projHomeomorphFinrank`.
+
 ### 1.3 Varifolds, weight, mass, support and restriction
 
 A k-varifold on W is a Radon measure V on G_k(W). Its weight ‖V‖ is the push-forward π_*V, a
@@ -306,6 +311,8 @@ G_k(A); for an open W' ⊆ W the restriction of V to G_k(W') is a varifold on W'
 `MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported`,
 `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure`.
 
+*In Tau Ceti:* `TauCeti.grassmannBundle.weight`, `TauCeti.grassmannBundle.weight_dirac`, `TauCeti.grassmannBundle.lintegral_weight`, `TauCeti.grassmannBundle.weight_restrict`, `TauCeti.grassmannBundle.isFiniteMeasureOnCompacts_weight`, `TauCeti.grassmannBundle.ae_mem_support_weight`, `TauCeti.grassmannBundle.ext_of_integral_eq`, `TauCeti.grassmannBundle.restrictOpens`, `TauCeti.grassmannBundle.weight_restrictOpens`, `TauCeti.grassmannBundle.support_weight_restrictOpens`, `TauCeti.grassmannBundle.restrictOpens_restrictOpens_eq_comap`, `TauCeti.grassmannBundle.ext_of_restrictOpens`; in E, `Euclidean.weight`, `Euclidean.restrictOpens`.
+
 ### 1.4 Varifold convergence and compactness
 
 A sequence V_j of varifolds on W converges to a varifold V when ∫ f dV_j → ∫ f dV for every
@@ -337,6 +344,8 @@ compactly supported continuous f on G_k(W) (`VarifoldTendsto`; Simon1983 line 73
 compactness); route of the compactness through Tau Ceti
 `TauCeti.isCompact_closure_of_isTightMeasureSet_of_mass_le` on a compact exhaustion with a
 diagonal argument.
+
+*In Tau Ceti:* `TauCeti.VarifoldTendsto`, `TauCeti.VarifoldTendsto.unique`, `TauCeti.VarifoldTendsto.grassmannBundle_weight`, `TauCeti.VarifoldTendsto.limsup_measure_le`, `TauCeti.VarifoldTendsto.le_liminf_measure`, `TauCeti.VarifoldTendsto.grassmannBundle_limsup_weight_le`, `TauCeti.VarifoldTendsto.grassmannBundle_weight_le_liminf`, `TauCeti.VarifoldTendsto.tendsto_measure_of_null_frontier`, `TauCeti.VarifoldTendsto.grassmannBundle_iSup_weight_ne_top`, `TauCeti.grassmannBundle.exists_subseq_varifoldTendsto`, `TauCeti.VarifoldTendsto.grassmannBundle_restrictOpens`, `TauCeti.grassmannBundle.varifoldTendsto_iff_forall_restrictOpens`.
 
 ### Examples
 
@@ -392,6 +401,8 @@ continuity of θ.
 (approximate tangent planes of rectifiable sets, area formula); GeometricCurrents G2 (chart
 comparison of rectifiable sets and Hᵏ); Tau Ceti `TauCeti.CountablyRectifiable`; Mathlib
 `Besicovitch.ae_tendsto_rnDeriv`; HopfRinow Layer 2 (normal balls).
+
+*In Tau Ceti:* (in E, the definition and the uniqueness) `MeasureTheory.Measure.HasApproxTangentSpace`, `MeasureTheory.Measure.HasApproxTangentSpace.unique`.
 
 ### 2.2 Rectifiable and integral varifolds
 
@@ -594,6 +605,8 @@ Euclidean space (T_xM, g_x); for every compact set of T_xM it does not depend on
 (Simon1983 line 7336–7338, 3407–3413.) *Needs:* Layer 3.1; HopfRinow Layers 1–2 (exponential map,
 normal balls, local distance identity).
 
+*In Tau Ceti:* (in E) `Euclidean.blowUp`, `Euclidean.weight_blowUp`, `Euclidean.blowUp_blowUp`, `Euclidean.blowUp_add`, `Euclidean.blowUp_restrict`, `Euclidean.varifoldTendsto_blowUp`.
+
 ### 3.2a The varifold of an immersion into a Euclidean space
 
 Let Σ be a smooth, Hausdorff, second countable k-manifold without boundary and f : Σ → E a C¹
@@ -758,6 +771,8 @@ L_X g, with (L_X g)(u, v) = g(∇_u X, v) + g(u, ∇_v X) for the Levi-Civita co
 `TauCeti.contMDiff_globalFlow_uncurry`, `TauCeti.isCompleteVectorField_of_isCompact_of_eq_zero_off`,
 `TauCeti.Manifold.divergence`.
 
+*In Tau Ceti:* `TauCeti.grassmannBundle.tangentialDivergence`, `TauCeti.grassmannBundle.firstVariation`, `TauCeti.grassmannBundle.tendsto_firstVariation`, `TauCeti.grassmannBundle.firstVariation_zero_dim`, `TauCeti.grassmannBundle.firstVariation_finrank`; in E, `Euclidean.tangentialDivergence`, `Euclidean.firstVariation`, `Euclidean.abs_firstVariation_le`, `Euclidean.tendsto_firstVariation`, `Euclidean.firstVariation_zero_dim`, `Euclidean.firstVariation_apply_finrank`.
+
 ### 4.2 Riesz representation for vector fields
 
 Let L be a linear functional on the compactly supported continuous vector fields on W such that
@@ -800,6 +815,8 @@ local measures and fields over a countable cover of W, by uniqueness.
 `TauCeti.RealRMK.integral_rieszMeasure_posPart_sub_integral_rieszMeasure_negPart`; Mathlib
 `RealRMK.rieszMeasure`, `Measure.rnDeriv`.
 
+*In Tau Ceti:* (for sections of a continuous Riemannian vector bundle, `TM` among them) `TauCeti.exists_apply_eq_integral_inner_section`, `TauCeti.measure_eq_and_ae_eq_of_apply_eq_integral_inner_section`.
+
 ### 4.3 Stationary varifolds and locally bounded first variation
 
 V is stationary in W when δV(X) = 0 for every C¹ vector field X with compact support in W. V has
@@ -834,6 +851,8 @@ variation. Prove:
   line P (k = 1) is stationary, since δV(X) = ∫ tr(P DX) dy = 0 by integration by parts.
 
 (Simon1983 line 7474–7486, 7580–7583.) *Needs:* Layer 4.1, Layer 4.2.
+
+*In Tau Ceti:* `TauCeti.grassmannBundle.IsStationary`, `TauCeti.grassmannBundle.IsStationary.of_varifoldTendsto`; in E, `Euclidean.IsStationary`, `Euclidean.HasLocallyBoundedFirstVariation`, `Euclidean.firstVariationMass`, `Euclidean.firstVariationExt`, `Euclidean.eq_firstVariationExt`, `Euclidean.firstVariationMeasure`, `Euclidean.firstVariationMass_eq_iSup_firstVariationExt`, `Euclidean.support_firstVariationMeasure_subset`, `Euclidean.firstVariationExt_eq_of_eqOn`, `Euclidean.firstVariationMeasure_add_le`, `Euclidean.firstVariationMeasure_smul`, `Euclidean.firstVariationMeasure_restrictOpens`, `Euclidean.firstVariationMass_le_liminf`, `Euclidean.hasLocallyBoundedFirstVariation_of_varifoldTendsto`, `Euclidean.IsStationary.of_varifoldTendsto`.
 
 ### 4.4 The Riesz decomposition of the first variation
 
@@ -895,6 +914,8 @@ laws), Layer 4.2, Layer 4.3; Mathlib `Measure.rnDeriv`,
 `Measure.singularPart`, `ContMDiff.mpullback_vectorField`; Tau Ceti
 `TauCeti.IsLocalRiemannianIsometry.mfderiv_leviCivitaConnection_mpullback` and
 `Bundle.ContMDiffRiemannianMetric.restrictOpenTangentSpace` (the isometry law).
+
+*In Tau Ceti:* (in E) `Euclidean.generalizedMeanCurvature`, `Euclidean.generalizedBoundaryMeasure`, `Euclidean.firstVariation_eq_neg_integral_add_integral`, `Euclidean.firstVariationMeasure_eq_withDensity_add`, `Euclidean.eq_generalizedBoundaryMeasure`, `Euclidean.ae_eq_generalizedMeanCurvature`, `Euclidean.isStationary_iff_generalizedMeanCurvature_ae_eq_zero_and_generalizedBoundaryMeasure_eq_zero`, `Euclidean.forall_enorm_firstVariation_le_iff`, `Euclidean.firstVariationMeasure_le_smul`.
 
 ### 4.5 First variations for two metrics, and blow-ups in normal coordinates
 
