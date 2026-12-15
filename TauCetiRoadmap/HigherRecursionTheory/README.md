@@ -1037,7 +1037,7 @@ strategy is claimed; §8.4 uses only the topology and the Choquet game of §6.3.
 
 - With I's point read as a real and II's reply as an index, no strategy computable from a fixed
   oracle wins, `O` included. Let `D = {d₀, d₁, …}` be the eventually-zero sequences. I opens
-  with `D` and later plays sets `D ∩ [s]`, which are nonempty `Σ¹₁` sets with no isolated points
+  with `D` and then plays sets `D ∩ [s]`, which are nonempty `Σ¹₁` sets with no isolated points
   in the usual topology. A strategy computable from an oracle reads finitely much of `x` before
   replying, so it gives the same reply on a relative cylinder about `x` inside I's set, and
   legality puts that whole cylinder inside the reply. At round `n`, I plays a smaller relative
