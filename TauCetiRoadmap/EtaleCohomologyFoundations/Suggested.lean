@@ -84,7 +84,8 @@ theorem nagataCompactification {X S : Scheme.{u}} [CompactSpace S] [QuasiSeparat
 `x : Spec Ω ⟶ S`, `Ω` separably closed: the automorphism group of Tau Ceti's geometric fibre
 functor `TauCeti.FiniteEtaleScheme.fiber x` on finite étale `S`-schemes (SGA 1, Exposé V, §7).
 No connectedness of `S` is assumed; for the spectrum of a field it is the absolute Galois group
-(`TauCeti.FiniteEtaleScheme.galContinuousMulEquivAutFiber`). -/
+(`CategoryTheory.PreGaloisCategory.toAutContinuousMulEquiv`
+with `TauCeti.FiniteEtaleScheme.instIsFundamentalGroupFiber`). -/
 abbrev EtaleFundamentalGroup {S : Scheme.{u}} {Ω : Type u} [Field Ω] [IsSepClosed Ω]
     (x : Spec (.of Ω) ⟶ S) :=
   Aut (TauCeti.FiniteEtaleScheme.fiber x)
