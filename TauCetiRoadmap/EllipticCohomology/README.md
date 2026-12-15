@@ -1877,7 +1877,10 @@ Downstream, the geometric String-bordism roadmap StringOrientation
 consumes E4's permanent classes Δ⁸, Δ³ and Δ²⁴ with the localization
 tmf[D⁻¹]≃TMF, E5's orientation and genus comparison, and E6's detection
 maps and localization criterion; nothing in this roadmap is consumed from
-it.
+it. ModularCurvesPartII §18.2 uses the section Δ of ω^(⊗12) of Layer 1 on
+the moduli stack of elliptic curves over ℤ: it computes its function
+(2π)^12·Δ(τ) on the upper half-plane in the frame dz and builds from it
+the integral theta sections of the universal elliptic curve.
 
 ## Scope and ownership
 

@@ -56,7 +56,9 @@ the characteristic-zero compactification. Layer 4 builds Hecke maps and shows th
 cohomology of a locally free sheaf of finite rank, and of its twist by the boundary ideal, does not
 depend on the cone system. Layers 3 and 5 extend Layers 2 and 4 to general pure Shimura data. Layer
 6 treats degenerating abelian schemes; Layers 7 and 8 build the integral PEL and Hilbert
-compactifications.
+compactifications. Layer 9 treats complex 1-motives: their Hodge realization, Deligne's equivalence
+with mixed Hodge structures, Cartier duality, polarizations and families, and the analytic quotient
+that over `ℂ` is Mumford's construction.
 
 ## How to read the build
 
@@ -70,7 +72,8 @@ Klingen correspondence, uses Layer 4). Layer 7 assembles Layers 0–6 into integ
 compactifications. Layer 8 uses Layers 0, 1, 4 and 6 and the generic results 7.32–7.33, but not the
 good-prime models of Layer 7: its Hilbert models at primes dividing the discriminant are built
 directly, by Layer 0 charts, Layer 6 families and the gluing theorem 8.57. The elementary arithmetic of 8.1–8.8 and 8.16–8.20 is independent of everything else.
-Its Koecher support theorem 8.5 is a theorem of Tau Ceti.
+Its Koecher support theorem 8.5 is a theorem of Tau Ceti. Layer 9 uses 6.1, 6.3–6.6 and 6.8 and
+the complex uniformization of abelian varieties, and no later layer uses it.
 
 Numerical labels are reference labels. Build 0.21 before 0.8; 2.8 before 2.5 and 2.10 before
 2.9; 6.8 before 6.6; 7.32–7.33 before 7.13–7.16, and 7.31 before 7.20–7.22. In Layer 8,
@@ -4402,6 +4405,493 @@ Layers 0–7 (7.32–7.33); HilbertModularVarietiesAndShimuraCurves H1–H5; Ner
 AlgebraicModuliForArithmeticGeometry Layer 6; SchemeAndStackFoundations Layer 0, Layer 1, Layer 2 and Layer 4;
 Mathlib's units of number fields and trace duals; Tau Ceti's total positivity.
 
+## Layer 9: complex 1-motives and their Hodge realization
+
+A degeneration of abelian schemes (Layer 6) carries a 1-motive, a homomorphism from a lattice to a
+semi-abelian scheme. This layer defines 1-motives over any scheme and, over `ℂ`, constructs their
+Hodge realization and proves Deligne's equivalence of complex 1-motives with the torsion-free mixed
+Hodge structures of types `(0, 0)`, `(0, −1)`, `(−1, 0)` and `(−1, −1)` whose weight `−1` part is
+polarizable, with Cartier duality and polarizations, families over a complex base, and the symmetric
+description of a 1-motive by the data `c`, `c^∨`, `τ` of 6.4 ([Deligne], §10). It ends with the
+abelian variety `G(ℂ)/u(Y)` of a positive polarized complex 1-motive, which near the boundary is the
+fibre of Mumford's construction of 6.5. Values that the source
+writes in `ℤ(1) = 2πiℤ` are written here divided by `2πi`, the lattice of Tau Ceti's Tate structure
+being `ℤ ⊂ ℂ`.
+
+### 9.1 One-motives and the Hodge realization of complex 1-motives
+
+Define `OneMotive` (suggested home `TauCeti/AlgebraicGeometry/OneMotive/Basic`): a 1-motive
+`M = [u : Y → G]` over a scheme `S` consists of an étale sheaf `Y` on `S` locally isomorphic to a
+constant free `ℤ`-module of finite rank, a semi-abelian scheme `G` over `S` (6.1) of locally constant
+toric rank with its extension `0 → T → G → A → 0` of an abelian scheme `A` by a torus `T` with
+character sheaf `X(T)`, and a homomorphism `u : Y → G`. A morphism `[u : Y → G] → [u′ : Y′ → G′]` is a
+pair of a homomorphism `f : Y → Y′` and a homomorphism of group schemes `g : G → G′` with
+`g ∘ u = u′ ∘ f`; `g` carries `T` into `T′`. The weight filtration of `M` is `W₋₂M = [0 → T]`,
+`W₋₁M = [0 → G]` and `W₀M = M`. A complex 1-motive (`ComplexOneMotive`, suggested home
+`TauCeti/AlgebraicGeometry/OneMotive/Complex`) is a 1-motive over `Spec ℂ`: `Y` a free `ℤ`-module of
+finite rank, `G` a semi-abelian variety and `u : Y → G(ℂ)`. The generic 1-motive `[Y → G_η]` of 6.4
+is a 1-motive over `η`, and its base change along a morphism `Spec ℂ → η` is a complex 1-motive.
+
+Construct `ComplexOneMotive.hodgeRealization`. The analytification `G(ℂ)` (ComplexComparisonPartII
+C-1.1) is a connected commutative complex Lie group; its exponential `exp : Lie G → G(ℂ)` is a
+surjective holomorphic homomorphism whose kernel `H₁(G, ℤ)`, Tau Ceti's `TauCeti.lieExpLattice` of the
+underlying real Lie group, is a discrete subgroup, free of rank `2 dim A + dim T` and an extension of
+the lattice `H₁(A, ℤ)` of A5.1 by `H₁(T, ℤ) = Hom(X(T), 2πiℤ)` inside `Lie T = Hom(X(T), ℂ)`. Put
+`H_ℤ(M) = {(x, y) ∈ Lie G × Y : exp x = u(y)}`, with the increasing filtration `W₋₃ = 0`,
+`W₋₂ = H₁(T, ℤ) × {0}`, `W₋₁ = H₁(G, ℤ) × {0}`, `W₀ = H_ℤ(M)`, and on `H_ℂ(M) = H_ℤ(M) ⊗ ℂ` the
+decreasing filtration `F^{−1} = H_ℂ(M)`, `F⁰ = ker α_ℂ`, `F¹ = 0`, where `α_ℂ : H_ℂ(M) → Lie G` is
+the `ℂ`-linear extension of `(x, y) ↦ x`. Prove: `H_ℤ(M)` is free of rank
+`rank Y + 2 dim A + dim T`, in an exact sequence `0 → H₁(G, ℤ) → H_ℤ(M) → Y → 0`; `α_ℂ` is
+surjective; `H(M) = (H_ℤ(M), W, F)`, with rational weight filtration `W ⊗ ℚ`, is a Tau Ceti mixed
+Hodge structure on the torsion-free module `H_ℤ(M)` in which only the types `(0, 0)`, `(0, −1)`,
+`(−1, 0)` and `(−1, −1)` occur; and there are natural isomorphisms `Gr₋₂ ≅ H₁(T, ℤ)` of type
+`(−1, −1)`, `Gr₋₁ ≅ H₁(A, ℤ)` with the homological Hodge structure of A5.2, polarizable
+(`TauCeti.Hodge.IsPolarizable`) by A5.5, and `Gr₀ ≅ Y` of type `(0, 0)`. A morphism `(f, g)` induces
+the `ℤ`-linear map `(x, y) ↦ (Lie(g)(x), f(y))`, whose rational extension is a morphism of mixed
+Hodge structures; this makes `H` a functor, the Hodge realization. The route: `F⁰ ∩ W₋₂ = 0` because
+`H₁(T, ℤ) ⊗ ℂ → Lie T` is an isomorphism; `F⁰ ∩ W₋₁` has dimension `dim A` and maps into, hence
+onto, the kernel of `H₁(A, ℤ) ⊗ ℂ → Lie A`, the Hodge filtration of A5.2; and `F⁰` maps onto
+`Gr₀ ⊗ ℂ` because `H₁(G, ℤ)` spans `Lie G` over `ℂ` ([Deligne], (10.1.1)–(10.1.4), pp. 53–56,
+with (10.1.3.1) for `H_ℤ(M)` and (10.1.3.2) for its mixed Hodge structure; (10.1.10), p. 59, for
+1-motives over a scheme).
+
+*Needs:* 6.1; AbelianSchemesAndArithmeticModuli A5.1, A5.2 and A5.5 (lattice uniformization, the
+homological Hodge structure, the polarized Hodge equivalence); ComplexComparisonPartII C-1.1; Tau
+Ceti `TauCeti.Hodge.MixedHodgeStructure`, `TauCeti.Hodge.MixedHodgeStructure.Hom`,
+`TauCeti.Hodge.IsPolarizable`, `lieExp`, `TauCeti.lieExpAddMonoidHom`,
+`TauCeti.lieExp_surjective_of_preconnectedSpace`, `TauCeti.lieExpLattice`,
+`TauCeti.discreteTopology_ker_lieExpAddMonoidHom` and `TauCeti.free_ker_lieExpAddMonoidHom`.
+
+**Checks.**
+
+- `Y = 0` and `T = 0`: `H(M) = H₁(A, ℤ)`, pure of weight `−1`, and `F⁰` is the kernel of
+  `H₁(A, ℤ) ⊗ ℂ → Lie A`, the `−i`-eigenspace of the complex structure `J`: the homological
+  structure of A5.2, whose `H^{−1,0}` is the `+i`-eigenspace.
+- `Y = 0` and `G = G_m^r`: `H(M) = (2πiℤ)^r ⊂ ℂ^r = Lie G` and `F⁰ = 0`, pure of type `(−1, −1)`:
+  `r` copies of `ℤ(1)`.
+- `Y = ℤ`, `G = G_m`, `u(1) = q ∈ ℂ^×`, and `L` a logarithm of `q`: `H_ℤ(M)` has the basis
+  `e₁ = (2πi, 0)`, spanning `W₋₂ = W₋₁`, and `e₀ = (L, 1)`, and `F⁰` is spanned by
+  `2πi·e₀ − L·e₁`; replacing `L` by `L + 2πik` replaces `e₀` by `e₀ + k·e₁` and leaves `F⁰`
+  unchanged. An integral lift `±e₀ + m·e₁` of a generator of `Gr₀` lies in `F⁰` exactly when
+  `±L + 2πim = 0`, so `H(M)` is the direct sum `ℤ(1) ⊕ ℤ(0)` exactly when `q = 1`. For `q = −1`
+  it is not, while `2e₀ − e₁ = (0, 2)` lies in `F⁰`, so `H(M) ⊗ ℚ` splits: the realization keeps
+  the torsion point `u(1) = −1`, which a rational structure loses. This is the Kummer 1-motive of
+  `q`.
+- `G_a` is not semi-abelian, and the recipe fails for it: for `[ℤ → G_a]` with `1 ↦ a ≠ 0`, `exp`
+  is the identity and `H_ℤ = {(na, n)} ≅ ℤ` has `W₋₁ = 0` and `F⁰ = 0`, a rank-one piece of weight
+  `0` that is not of type `(0, 0)`.
+
+### 9.2 Deligne's equivalence for complex 1-motives
+
+Prove `ComplexOneMotive.hodgeEquivalence`: the Hodge realization of 9.1 is an equivalence from
+complex 1-motives onto the category of Tau Ceti mixed Hodge structures `H` on free `ℤ`-modules
+`H_ℤ` of finite rank, with rational and complex models `H_ℤ ⊗ ℚ` and `H_ℂ = H_ℤ ⊗ ℂ`, such that
+`F^{−1}H_ℂ = H_ℂ` and `F¹H_ℂ = 0` (so that only the types `(0, 0)`, `(0, −1)`, `(−1, 0)` and
+`(−1, −1)` occur, in weights `−2`, `−1` and `0`) and the graded piece of weight `−1`, on
+`Gr₋₁H_ℤ = W₋₁H_ℤ/W₋₂H_ℤ` with `W_kH_ℤ = H_ℤ ∩ W_k(H_ℤ ⊗ ℚ)`, is polarizable
+(`TauCeti.Hodge.IsPolarizable`); its morphisms are the `ℤ`-linear maps whose rational extensions are
+morphisms of mixed Hodge structures. A quasi-inverse sends `H` to `[u : Y → G]` with `Y = Gr₀H_ℤ`;
+`A` the abelian variety of A5.5 with `A(ℂ) = Gr₋₁H_ℂ/(F⁰Gr₋₁H_ℂ + Gr₋₁H_ℤ)`; `T` the torus with
+`T(ℂ) = Gr₋₂H_ℂ/Gr₋₂H_ℤ`, whose characters are its holomorphic homomorphisms to `ℂ^×`; `G` the
+extension of `A` by `T` whose analytification is `W₋₁H_ℂ/((F⁰ ∩ W₋₁H_ℂ) + W₋₁H_ℤ)`, a quotient by a
+discrete subgroup because `F⁰` meets `W₋₁H_ℤ ⊗ ℝ` only in `0`, so that
+`Lie G = W₋₁H_ℂ/(F⁰ ∩ W₋₁H_ℂ) = H_ℂ/F⁰` (as `W₋₁H_ℂ + F⁰ = H_ℂ`) and `H₁(G, ℤ) = W₋₁H_ℤ`; and `u`
+induced by `H_ℤ → H_ℂ/F⁰ = Lie G → G(ℂ)`, which kills `W₋₁H_ℤ`. The natural isomorphisms are
+`M ≅ [u : Y → G]` for `H = H(M)`, given on `G` by `exp`, and `H ≅ H([u : Y → G])`, sending `h` to
+its classes in `H_ℂ/F⁰` and in `Gr₀H_ℤ`. Part of the target is the algebraization: `E ↦ E(ℂ)` is
+an equivalence from the extensions of `A` by `T` as commutative algebraic groups onto the
+extensions of `A(ℂ)` by `T(ℂ)` as complex Lie groups. The route reduces it to `T = G_m`, where an
+extension is a `G_m`-torsor over `A`, the complement of the zero section of a line bundle, with an
+isomorphism over `A × A` expressing the group law, passes between holomorphic line bundles and
+invertible analytic modules and carries the tensor products (ComplexComparisonPartII C0.3 and C0.4),
+and applies proper GAGA on `A` and `A × A` (ComplexComparisonPartII C1.9). For full faithfulness, a
+morphism of realizations preserves `F⁰`, `W₋₁` and `W₋₂`, so it induces a holomorphic homomorphism
+`G(ℂ) → G′(ℂ)` carrying `T(ℂ)` into `T′(ℂ)`, algebraic on the tori, on the abelian quotients by
+A5.5, and on `G` by the algebraization ([Deligne], (10.1.3) and Lemma (10.1.3.3) with its proof,
+pp. 53–56).
+
+*Needs:* 6.1, 9.1; AbelianSchemesAndArithmeticModuli A5.5; ComplexComparisonPartII C-1.1, C0.3,
+C0.4 and C1.9; Tau Ceti `TauCeti.Hodge.MixedHodgeStructure`, `TauCeti.Hodge.MixedHodgeStructure.Hom`
+and `TauCeti.Hodge.IsPolarizable`.
+
+**Checks.**
+
+- For the Kummer 1-motive of 9.1, `W₋₁H_ℂ = ℂe₁`, `G(ℂ) = ℂe₁/ℤe₁`, and `u(1)` is the class of
+  `e₀`, which modulo `F⁰` is `(L/2πi)·e₁`; the character `z·e₁ ↦ exp(2πiz)` identifies the torus
+  with `G_m` and sends `u(1)` to `exp(L) = q`, and `exp` on `Lie G_m = ℂ` matches it, as
+  `α_ℂ(e₁) = 2πi`.
+- `z ↦ (log z)/(2πi)` modulo `ℤ + ωℤ`, for `Im ω > 0`, is a well-defined holomorphic homomorphism
+  from `ℂ^×` to `E = ℂ/(ℤ + ωℤ)` that is not algebraic, an algebraic homomorphism `G_m → E` being
+  constant. On `H₁` it sends `2πi`, which spans the realization of `[0 → G_m]`, of weight `−2`, to
+  `1`, of weight `−1` in that of `[0 → E]`: it is not a morphism of mixed Hodge structures, and the
+  equivalence, which is with algebraic homomorphisms, does not see it.
+
+### 9.3 Cartier duality and polarizations of complex 1-motives
+
+For a mixed Hodge structure `H` of 9.2, its twisted dual `H^∨(1)` is `Hom(H_ℤ, ℤ)` with `W_k` the
+forms vanishing on `W_{−k−3}H_ℤ` and `F^p` the complex forms vanishing on `F^{−p}H_ℂ`: the dual of
+`H` twisted by Tau Ceti's `tateMixed 1`, again a mixed Hodge structure of 9.2, whose graded piece
+`Gr_k(H^∨(1)) = Hom(Gr_{−k−2}H_ℤ, ℤ)` carries the dual of the structure of `Gr_{−k−2}` twisted to
+weight `k` (`TauCeti.Hodge.HodgeStructureOn.dual`, `TauCeti.Hodge.HodgeStructureOn.tateTwist`).
+Define `ComplexOneMotive.cartierDual`: the Cartier dual `M^∨` of a complex 1-motive `M` is the
+1-motive with `H(M^∨) = H(M)^∨(1)` (9.2), with these identifications of its parts:
+
+- its lattice `Gr₀ = Hom(H₁(T, ℤ), ℤ)` is identified with `X(T)` by `χ ↦ (h ↦ −h(χ)/2πi)`, for
+  `H₁(T, ℤ) = Hom(X(T), 2πiℤ)`;
+- its torus `T^∨`, with `T^∨(ℂ) = Hom(Y, ℂ)/Hom(Y, ℤ)` from `Gr₋₂ = Hom(Y, ℤ)`, has its character
+  group identified with `Y` by `y ↦ (ξ ↦ exp(2πi·ξ(y)))`;
+- its abelian part, the abelian variety of `Gr₋₁ = Hom(H₁(A, ℤ), ℤ)`, is identified with the dual
+  abelian variety `A^∨` (AbelianSchemesAndArithmeticModuli A2.2) by the isomorphism
+  `H₁(A^∨, ℤ) → Hom(H₁(A, ℤ), ℤ)`, `μ ↦ (λ ↦ c₁(P)([μ, λ]))`, with `P` the Poincaré bundle on
+  `A × A^∨` and `c₁` and the oriented cycle `[μ, λ]` as in A5.3.
+
+For `λ : M → M^∨` put `ψ_λ(h, h′) = H(λ)(h)(h′)`, a bilinear form on `H_ℤ(M)`. Define
+`ComplexOneMotive.Polarization`: a polarization of `M` is a `λ : M → M^∨` such that `ψ_λ` is
+alternating with nonzero determinant and induces on `Gr₋₁H_ℤ(M) = H₁(A, ℤ)` a polarizing form
+(`TauCeti.Hodge.IsPolarization`) of the homological Hodge structure of A5.2; it is principal when `λ`
+is an isomorphism. Prove `ComplexOneMotive.polarization`:
+
+(a) the three identifications are isomorphisms of lattices, of tori and of abelian varieties, and
+evaluation is a natural isomorphism `M ≅ (M^∨)^∨`;
+(b) `λ ↦ ψ_λ` is a bijection from `Hom(M, M^∨)` onto the bilinear forms `ψ` on `H_ℤ(M)` with
+`ψ(W₋₂, W₋₁) = ψ(W₋₁, W₋₂) = 0` whose complex extension vanishes on `F⁰ × F⁰`, and `λ` is an
+isomorphism exactly when `ψ_λ` is perfect; when `ψ_λ` is alternating, the lattice part
+`f : Y → X(T)` of `λ`, given by `ψ_λ(h, ỹ) = h(f(y))/2πi` for `h ∈ H₁(T, ℤ)` and any lift `ỹ` of
+`y ∈ Y`, is also the character map `Y → X(T)` of its torus part `T → T^∨`;
+(c) the abelian part of a polarization `λ` is the polarization `λ_A` of `A` whose polarizing form
+(A5.5) is the form `ψ_λ` induces on `Gr₋₁`; for a principal polarization, `W₋₂H_ℤ(M)` is isotropic
+with orthogonal `W₋₁H_ℤ(M)`, the lattice part `Y → X(T)` is an isomorphism and `λ_A` is principal;
+(d) `(M, λ) ↦ (H(M), ψ_λ)` is an equivalence from principally polarized complex 1-motives, with the
+isomorphisms of 1-motives carrying one polarization to the other, onto the mixed Hodge structures of
+9.2 with a perfect alternating form satisfying the conditions of (b) and polarizing on `Gr₋₁`, with
+the isomorphisms preserving the forms.
+
+The conditions of (b) say that `h ↦ ψ(h, ·)` preserves the filtrations of `H(M)` and
+`H(M)^∨(1)`, so (a) and (b) are 9.2 applied to the twisted dual, with the graded pieces of 9.1; on
+the torus part, `h ↦ ψ_λ(h, ·)` is `x ↦ (y ↦ x(f(y))/2πi)` on `Lie T`, and the character `y` of
+`T^∨` pulls back to `exp(x) ↦ exp(x(f(y)))`, the character `f(y)`. In (c), the abelian part is
+read through `c₁(P)` and A5.3: for `λ_A = φ_L`, `H₁(λ_A)` followed by the identification sends
+`v` to `λ ↦ −E(v, λ)`, `E` the Riemann form of `L`, which is the polarizing form `Q = −E` of A5.2;
+`W₋₁ ⊆ W₋₂^⊥` by (b), both are saturated, and a principal `λ` identifies `Gr₀` with
+`Hom(Gr₋₂, ℤ)`, so their ranks agree; (d) follows from (b), (c) and 9.2. [Deligne] defines the
+Cartier dual over `ℂ` by the twisted dual and the evaluation pairing ((10.2.10), p. 66), constructs
+it algebraically, with the dual abelian variety as abelian part ((10.2.11), p. 67), and identifies
+the forms of (b) with the biextensions of 1-motives by `G_m` ((10.2.3) and (10.2.3.8)–(10.2.3.9),
+pp. 61–63); the signs of the lattice and torus identifications are those that the biextensions of
+(10.2.3.4), p. 61, give for the Kummer 1-motive. Deligne defines no polarization of a 1-motive; the
+definition and (c)–(d) are stated here.
+
+*Needs:* 9.1, 9.2; AbelianSchemesAndArithmeticModuli A2.2, A5.1, A5.2, A5.3 and A5.5; Tau Ceti
+`TauCeti.Hodge.tateMixed`, `TauCeti.Hodge.HodgeStructureOn.dual`,
+`TauCeti.Hodge.HodgeStructureOn.tateTwist` and `TauCeti.Hodge.IsPolarization`.
+
+**Checks.**
+
+- `M = [0 → A]`: a bilinear form on `H₁(A, ℤ)` satisfies (b) exactly when its real extension is
+  invariant under `J`, `F⁰` being the `−i`-eigenspace; the polarizations are the forms `ψ = −E`
+  for the integral Riemann forms `E` of A5.2, and `ψ = E` is not one when `A ≠ 0`.
+- For the Kummer 1-motive of 9.1 (`Y = ℤ`, `G = G_m`, `u(1) = q`), with its basis `e₀, e₁` and
+  `F⁰` spanned by `v = 2πi·e₀ − L·e₁`, the conditions of (b) are `ψ(e₁, e₁) = 0` and
+  `ψ(v, v) = 0`, that is `2πi·ψ(e₀, e₀) = L·(ψ(e₀, e₁) + ψ(e₁, e₀))`. If `q` is not a root of
+  unity, `L/2πi` is not a rational number and they force `ψ(e₀, e₀) = 0 = ψ(e₀, e₁) + ψ(e₁, e₀)`:
+  then `Hom(M, M^∨) ≅ ℤ`, all its forms are alternating, the polarizations are those with
+  `ψ(e₀, e₁) ≠ 0`, positivity being empty on `Gr₋₁ = 0`, and `ψ(e₀, e₁) = ±1` give the two
+  principal ones; `λ = 0` is excluded by the determinant. For `q = 1` (`L = 0`) the values
+  `ψ(e₀, e₁)` and `ψ(e₁, e₀)` are free, matching `Hom(M, M^∨) ≅ ℤ²` for the split
+  `M = [ℤ → 0] ⊕ [0 → G_m]`.
+- The Cartier dual of the Kummer 1-motive of `q` is the Kummer 1-motive of `q`: in the dual basis
+  `e₀^*, e₁^*`, `W₋₂ = ℤe₀^*` and `F⁰ = ℂ(L·e₀^* + 2πi·e₁^*)`; the identity character is the lattice
+  element `−e₁^*`, which is `(L/2πi)·e₀^*` modulo `F⁰`, and the character `z·e₀^* ↦ exp(2πiz)` of
+  the torus sends it to `exp(L) = q`. With the opposite sign on the lattice and the same character,
+  the dual would be the Kummer 1-motive of `q⁻¹`.
+
+### 9.4 Realizations of 1-motives over a complex base
+
+Prove `ComplexOneMotive.hodgeFiltration_holomorphic`: let `S` be a scheme locally of finite type over
+`ℂ` and `M = [u : Y → G]` a 1-motive over `S` (9.1). (a) The realizations `H_ℤ(M_s)` of 9.1 at the
+points `s ∈ S(ℂ)` form a local system `H_ℤ(M)` of free `ℤ`-modules on the analytification `S^an`
+(ComplexComparisonPartII C-1.1), with sub-local systems `W₋₂ = H₁(T/S, ℤ) ⊆ W₋₁ = H₁(G/S, ℤ)`, the
+kernels of the relative exponentials onto `T^an` and `G^an` from the analytifications of the vector
+group schemes of `Lie T/S` and `Lie G/S`; the fibrewise maps `α_ℂ` of 9.1 form a surjection of
+locally free `O_{S^an}`-modules `H_ℤ(M) ⊗ O_{S^an} → (Lie G/S)^an` (ComplexComparisonPartII C0.4),
+whose kernel `F⁰` is locally a direct summand; when `S` is smooth over `ℂ` these are holomorphic
+vector bundles on the complex manifold `S^an` and `F⁰` is a holomorphic subbundle
+(ComplexComparisonPartII C0.3); and on `Gr₋₁` this is the variation of A5.6 of the abelian scheme
+`A`. (b) A morphism `(f, g) : M → M′` of 1-motives over `S` induces a morphism
+`H_ℤ(M) → H_ℤ(M′)` of local systems, at each `s ∈ S(ℂ)` the map of 9.1 for `(f_s, g_s)`, carrying
+`W` into `W` and `F⁰` into `F⁰`. The relative exponential is fibrewise the exponential of 9.1,
+holomorphic on the total space and a local isomorphism there. Its kernel is étale over `S^an` and an
+extension of the lattice local system of A5.6 by `Hom(X(T), 2πiℤ)`: over a contractible Stein open
+subset of `S^an`, a holomorphic lift to `Lie G` of a section of that lattice is moved into the kernel
+by a holomorphic logarithm on `T`. The forms of polarizations in families are 9.5(c). [Deligne]
+defines 1-motives over a scheme in (10.1.10), p. 59, with their `ℓ`-adic and de Rham realizations;
+the statement for analytic families is part of this target.
+
+*Needs:* 6.1, 9.1; AbelianSchemesAndArithmeticModuli A5.6; ComplexComparisonPartII C-1.1, C0.3
+and C0.4; Tau Ceti `lieExp`.
+
+**Checks.**
+
+- The Kummer family: `S = G_m` with coordinate `q`, `Y = ℤ`, `G = G_m × S` and `u(1) = q`. Over a
+  disc in `S^an` carrying a branch `L(q)` of `log q`, `H_ℤ(M)` has the sections `e₁ = (2πi, 0)` and
+  `e₀ = (L(q), 1)`, and `F⁰_q` is spanned by `2πi·e₀ − L(q)·e₁`, holomorphic in `q`. Going once
+  counterclockwise around `0` continues `L` to `L + 2πi`, so the monodromy of `H_ℤ(M)` is
+  `e₀ ↦ e₀ + e₁`, `e₁ ↦ e₁`: the local system is not constant although `G` is.
+- For `Y = 0` and `G = A` an abelian scheme the statement is the variation of A5.6, with `F⁰` the
+  kernel of the map from `H₁ ⊗ O_{S^an}` onto `(Lie A/S)^an`.
+
+### 9.5 Symmetric data and polarized 1-motives
+
+Prove `OneMotive.ofSymmetricData`: let `S` be a locally noetherian scheme, `A` an abelian scheme over
+`S` with dual `A^∨` and Poincaré bundle `P` (AbelianSchemesAndArithmeticModuli A2.2), `X` and `Y`
+isotrivial étale sheaves on `S` locally isomorphic to constant free `ℤ`-modules of finite rank,
+`c : X → A^∨` and `c^∨ : Y → A` homomorphisms, and `τ` a trivialization of the pullback along
+`c^∨ × c` of the inverse Poincaré biextension (A2.3), bimultiplicative: the data `c`, `c^∨`, `τ` of
+6.4 without the ideal `I` and positivity. Let `G = Spec_A ⊕_χ c(χ)` be the extension of `A` by the
+torus `T` with character sheaf `X` defined by `c` (6.3), the functions of weight `χ` under `T` being
+the sections of the line bundle `c(χ)`. A point of `G` over `a ∈ A` is a compatible family of
+nonzero linear forms on the fibres `c(χ)_a`, and for `a = c^∨(y)` such a form is a point of the
+fibre of `P^{−1}` at `(c^∨(y), c(χ))`. Hence the homomorphisms `u : Y → G` lifting `c^∨` are the
+`τ`, `u(y)` being the point whose form on `c(χ)` is `τ(y, χ)`, and
+`(A, X, Y, c, c^∨, τ) ↦ [u : Y → G]` is an equivalence onto the 1-motives over `S` of 9.1 whose
+lattice and torus are isotrivial, with morphisms on both sides as in [Deligne] (10.2.12.3)–(10.2.12.4); on the data of 6.4 it gives the
+generic 1-motive there. For `S = Spec ℂ`, with the identifications of 9.3:
+
+(a) the Cartier dual of `[u : Y → G]` is the 1-motive of `(A^∨, Y, X, c^∨, c, τ^t)`: `Y` is now
+the character group and `X` the lattice, `c^∨ : Y → A = (A^∨)^∨` through the biduality under which
+the Poincaré bundle of `A^∨` is the transpose of `P`, and `τ^t(χ, y) = τ(y, χ)`;
+(b) let `λ_A` be a polarization of `A` (A2.5) and `φ : Y → X` an injective homomorphism with finite
+cokernel such that `λ_A ∘ c^∨ = c ∘ φ` and `τ(y, φ(y′)) = τ(y′, φ(y))` for all `y, y′ ∈ Y`, the two
+sides compared through the symmetry of `(1 × λ_A)^*P` that the symmetry of `λ_A` gives. Then
+`[u : Y → G]` has a unique polarization `λ` (9.3) with abelian part `λ_A` and lattice part `φ`, that
+is with `ψ_λ(h, ỹ) = h(φ(y))/2πi` for `h ∈ H₁(T, ℤ)` and any lift `ỹ` of `y ∈ Y`; every
+polarization of `[u : Y → G]` arises so from a unique such `(λ_A, φ)`; and `λ` is principal exactly
+when `λ_A` is principal and `φ` is an isomorphism;
+(c) for `S` locally of finite type over `ℂ` and `(λ_A, φ)` as in (b) over `S`, the forms `ψ_{λ_s}`
+of (b) at the points `s ∈ S(ℂ)` are the fibres of one bilinear form on the local system `H_ℤ(M)` of
+9.4.
+
+[Deligne] gives the symmetric description in (10.2.12)–(10.2.13), pp. 68–69, on the algebraic dual
+of (10.2.11), p. 67, and leaves the proof of the equivalence (10.2.14), p. 69, to the reader; that
+proof, the comparison with the dual of 9.3 and the polarization statements are part of this target.
+The signs of (a) and (b) are relative to the identifications of 9.3, the convention of 6.3 and the
+factors of automorphy of A5.3; the second and third Checks compute them. In (c) the form is
+determined by `λ_A` and `φ`, which are locally constant.
+
+*Needs:* 6.1, 6.3, 6.4, 9.1, 9.2, 9.3 and 9.4; AbelianSchemesAndArithmeticModuli A2.2, A2.3, A2.5,
+A5.3 and A5.5.
+
+**Checks.**
+
+- `A = 0`, `X = Y = ℤ`, `τ(1, 1) = q`: `u(1) = q`, the Kummer 1-motive of 9.1. By (a) its dual has
+  the data `(0, Y, X, 0, 0, τ^t)`, the Kummer 1-motive of `q` again, as the third Check of 9.3
+  computes from the Hodge side; for `φ = 1` the polarization of (b) has `ψ(e₁, e₀) = 1`, one of the
+  two principal polarizations of the second Check of 9.3.
+- `A = C = ℂ/(ℤ + ωℤ)`, `Im ω > 0`, `X = 0`, `Y = ℤ`, `c^∨(1) = P` lifted to `p ∈ ℂ`: `H_ℤ(M)` has
+  the basis `ℓ₁ = (1, 0)`, `ℓ_ω = (ω, 0)`, `e₀ = (p, 1)`, and `H(M)^∨(1)` has `W₋₂ = ℤe₀^*` and
+  `F⁰ = ℂ(p·e₀^* + ℓ₁^* + ω·ℓ_ω^*)`. In the coordinates `(z, w) = (a − pb, c − ωb)` of
+  `a·e₀^* + b·ℓ₁^* + c·ℓ_ω^*`, `M^∨ = [0 → G′]` with `G′(ℂ) = ℂ²/⟨(1, 0), (p, ω), (0, 1)⟩`: the torus
+  is `z` modulo `ℤ` with character `exp(2πiz)`, the abelian part is `w` modulo `ℤ + ωℤ`, and
+  `w ↦ w + ω` acts on the torus by `exp(2πip)`. Write `A^∨` as the antilinear forms `μ(z) = m·z̄`
+  modulo those with `Im μ(ℤ + ωℤ) ⊆ ℤ`, `μ` giving the bundle with factor `exp(2πi Im μ)`, and `P`
+  as the bundle of A5.3 with hermitian form `H((z, m), (z′, m′)) = z·m̄′ + m·z̄′` and semicharacter
+  `(λ, μ) ↦ exp(πi Im μ(λ))`. Then `c₁(P)([μ, λ]) = −Im μ(λ)`, the identification of 9.3 is
+  `w = (Im ω)·m`, and the line bundle of the pushout of `G′` along `−1` has factor
+  `μ ↦ exp(−2πip·Im μ(1))`, which differs from `μ ↦ exp(−2πi Im μ(p))`, a factor of the
+  restriction of `P` to `{P} × A^∨`, by the coboundary of the `ℂ`-linear `m ↦ −2πi·(Im p)·m`. So `M^∨` has `c(1) = P`, as
+  (a) says; for `−P` the factors differ by a function that is not `ℂ`-linear.
+- `A = C` as above with `λ_C = φ_L`, `L` of hermitian form `H(z, z′) = z·z̄′/Im ω` and `E = Im H`,
+  `X = Y = ℤ`, `φ = 1` and `c(1) = λ_C(P)`, so that by 6.3 and A5.3
+  `G(ℂ) = (ℂ × ℂ^×)/(ℤ + ωℤ)` with `λ·(z, t) = (z + λ, exp(−2πi E(p, λ))·t)` and `u(1)` the class
+  of `(p, e^σ)`. `H_ℤ(M)` has the basis `e_T = (0, 2πi)`, `ℓ_λ = (λ, −2πi E(p, λ))` for `λ = 1, ω`,
+  and `e₀ = ((p, σ), 1)`. An alternating `ψ` with `ψ(ℓ_λ, ℓ_μ) = −E(λ, μ)`, `ψ(e_T, W₋₁) = 0`,
+  `ψ(e_T, e₀) = ε` and `ψ(e₀, ℓ_λ) = a_λ` vanishes on `F⁰ × F⁰` exactly when `a_ω = (1 − ε)·p₁` and
+  `a₁ = −(1 − ε)·p_ω`, where `p = p₁ + p_ω·ω` with `p₁, p_ω` real: for `ε = 1`, lattice part `φ`,
+  the solution is `a = 0` for every `P`, as (b) says; for `ε = −1` it needs `2P = 0`.
+
+### 9.6 The analytic quotient of a polarized complex 1-motive
+
+Let `M = [u : Y → G]` be a complex 1-motive with a polarization `λ` (9.3), and `(A, X, Y, c, c^∨, τ)`
+with `(λ_A, φ)` its data by 9.5. Call `(M, λ)` positive when `(H_ℤ(M), F⁰)` with `ψ_λ`, the weight
+filtration forgotten, is a polarized Hodge structure of weight `−1` (`TauCeti.Hodge.IsPolarization`
+with `H^{0,−1} = F⁰`): `H_ℂ(M)` is the direct sum of `F⁰` and its complex conjugate, and the
+hermitian form `h(x, x′) = i·ψ_λ(x, x̄′)` is positive definite on `F⁰`. Let `‖·‖` be the norm on
+the inverse Poincaré bundle dual to the hermitian metric of `P` whose curvature is invariant under
+translations (A5.3), normalized to `1` at `(0, 0)` by the rigidification. Such a metric is unique
+up to a positive constant: two of them have the same curvature, an invariant form being determined
+by its cohomology class, so they differ by `e^f` with `∂∂̄f = 0`, and such a function `f` on a
+compact complex torus is constant. For the same reason the canonical isomorphisms of the
+biextension and the symmetry of `(1 × λ_A)^*P` of 9.5(b), which respect the rigidifications, are
+isometries, so `B(y, y′) = −log‖τ(y, φ(y′))‖` is a symmetric bilinear form on `Y`.
+
+(a) Prove `ComplexOneMotive.abelianQuotient`: (i) `h` is positive on `F⁰ ∩ W₋₁`, where it is the
+form of the polarization `λ_A` of `A`, and the form it induces on the quotient
+`F⁰/(F⁰ ∩ W₋₁) = Y ⊗ ℂ`, through the `h`-orthogonal complement of `F⁰ ∩ W₋₁`, is the hermitian
+extension of `B/π`; so `(M, λ)` is positive exactly when `B` is positive definite. (ii) If
+`(M, λ)` is positive, then `rank Y = dim T`, the real extension of `α : H_ℤ(M) → Lie G` is an
+isomorphism, `u` is injective, `u(Y)` is a discrete subgroup of `G(ℂ)`, and `exp` induces an
+isomorphism of complex Lie groups `Lie G/α(H_ℤ(M)) ≅ G(ℂ)/u(Y)`: a compact complex torus, the one of
+the Hodge structure `(H_ℤ(M), F⁰)` of weight `−1` (A5.1, with the homological structure of A5.2),
+polarized by `ψ_λ`, hence (A5.3, A5.5) the analytification of an abelian variety with the
+polarization whose polarizing form is `ψ_λ`, its Riemann form being `−ψ_λ`. (iii) A morphism
+`f : M → M′` of 1-motives with `(M, λ)` and `(M′, λ′)` positive induces a homomorphism of these
+abelian varieties, functorially, which carries the polarization of `λ′` back to that of `λ` when
+`ψ_λ(x, x′) = ψ_{λ′}(H(f)(x), H(f)(x′))`; so a ring acting on `M` acts on the quotient. (iv) For a
+scheme `S` locally of finite type over `ℂ` and data with `(λ_A, φ)` as in 9.5(c) over `S`, the set
+`S^+` of points `s ∈ S(ℂ)` where `(M_s, λ_s)` is positive is open in `S^an`, and over `S^+` the quotients
+`G_s(ℂ)/u_s(Y)` form a holomorphic family of polarized abelian varieties, the family of A5.6 of the
+polarized variation `(H_ℤ(M), F⁰, ψ)` of 9.4 and 9.5(c).
+
+(b) Prove `ComplexOneMotive.analyticMumford`: let `S` be a scheme smooth over `ℂ` and `D ⊂ S` a
+divisor smooth over `ℂ`, and over `S` let `(A, λ_A, X, Y, φ, c, c^∨, τ)` be polarized degeneration
+data along `D` as in 6.4: `A` an abelian scheme with a polarization `λ_A`, `X` and `Y` constant free
+`ℤ`-modules of finite rank, `φ : Y → X` injective with finite cokernel, `c : X → A^∨` and
+`c^∨ : Y → A` with `λ_A ∘ c^∨ = c ∘ φ`, and `τ` a symmetric bimultiplicative trivialization over
+`S ∖ D` of the pullback along `c^∨ × c` of the inverse Poincaré biextension, a rational section along
+`D`, with `τ(y, φ(y))` regular and vanishing on `D` for every `y ≠ 0`. Over `S ∖ D` these are a
+1-motive `[u : Y → G]` with polarizations `λ_s` (9.5). Then:
+(b1) on each component of `D` the bilinear form `m(y, y′) = ord_D τ(y, φ(y′))` is positive definite,
+so there is an open neighbourhood `U` of `D(ℂ)` in `S^an` with `U ∖ D(ℂ) ⊆ (S ∖ D)^+`;
+(b2) shrinking `U`, there are a proper flat family `P^M` of complex spaces over `U` with a
+relatively ample line bundle `ℒ^M`, and an open subspace `𝒢^M ⊆ P^M`, the complement of a closed
+analytic subspace, that is a holomorphic family of commutative complex Lie groups over `U` with
+semi-abelian fibres, such that over `U ∖ D(ℂ)` the
+two coincide and are the family of polarized abelian varieties of (a)(iv), and such that for each
+`x ∈ D(ℂ)` the base changes of `P^M`, `ℒ^M` and `𝒢^M` to the infinitesimal neighbourhoods of `x`
+are, compatibly with the inclusions of these neighbourhoods, the analytifications of those of the
+algebraization of the projective formal quotient of 6.5, of its descended ample line and of the
+semi-abelian degeneration that it gives, an open subscheme of that algebraization equal to it over
+the complement of `D`, the inclusions corresponding, for the data pulled back to `Spec Ô_{S,x}`, a
+complete regular local ring that is also complete for the ideal of `D`, and for a compatible rational
+polyhedral decomposition (6.5); on the fibres over `U ∖ D(ℂ)`, `ℒ^M` induces the same multiple of
+the polarization of (a)(iv) as the descended ample line of 6.5 induces of the polarization of its
+generic fibre, and any ring acting on the data acts on `𝒢^M`, compatibly with these
+identifications;
+(b3) for a semi-abelian scheme `𝒢` over `S`, abelian over `S ∖ D` and polarized there, whose
+pullback to `Spec Ô_{S,x}` has, for every `x ∈ D(ℂ)`, polarized degeneration data (6.6) isomorphic
+to the pullback of the given ones, every `x ∈ D(ℂ)` has an open neighbourhood `V ⊆ U` with an
+isomorphism of polarized families `𝒢^an|_{V ∖ D(ℂ)} ≅ 𝒢^M|_{V ∖ D(ℂ)}`, linear for any ring acting
+on the data and on `𝒢` compatibly: the fibre of `𝒢` at `s ∈ V ∖ D(ℂ)` is `G_s(ℂ)/u_s(Y)` with the
+polarization of `ψ_{λ_s}`, holomorphically in `s`;
+(b4) the same holds for a semi-abelian scheme on another base: let `S′` be a scheme smooth over
+`ℂ`, `D′ ⊂ S′` a divisor smooth over `ℂ`, `𝒢′` a semi-abelian scheme over `S′`, abelian over
+`S′ ∖ D′` and polarized there, `x′ ∈ D′(ℂ)`, `x ∈ D(ℂ)` and `θ : Ô_{S,x} → Ô_{S′,x′}` an
+isomorphism of `ℂ`-algebras carrying the ideal of `D` onto that of `D′`, such that the polarized
+degeneration data (6.6) of the pullback of `𝒢′` to `Spec Ô_{S′,x′}` are isomorphic to the pullback
+along `θ` of the given ones. Then for every `N ≥ 1` there are open neighbourhoods `V′` of `x′` in
+`S′^an` and `V ⊆ U` of `x` and a biholomorphism `β : V′ → V` with `β(x′) = x` and
+`β⁻¹(D(ℂ)) = D′(ℂ) ∩ V′`, inducing `θ` modulo the `N`-th power of the maximal ideal, with an
+isomorphism of polarized families `𝒢′^an|_{V′ ∖ D′(ℂ)} ≅ β^*𝒢^M|_{V′ ∖ D′(ℂ)}`, linear for any
+ring acting on the data and on `𝒢′` compatibly.
+
+The route of (a). (i): choose `v_y ∈ F⁰` lifting `y ∈ Y` and orthogonal to `F⁰ ∩ W₋₁` for `h`; in
+a basis adapted to `W`, as in the Checks, the conditions of 9.3(b) and 9.5(b) give
+`h(v_y, v_{y′}) = B(y, y′)/π`, the norm `‖τ‖` appearing through the unitary factor of automorphy
+of the torsor `G` over `A` (6.3, A5.3). (ii): positivity gives `F⁰ ∩ H_ℝ(M) = 0` and
+`dim F⁰ = rank H_ℤ(M)/2`, that is `rank Y = dim T`, so `α ⊗ ℝ` is an isomorphism and `α(H_ℤ(M))`
+is a lattice; `α(H_ℤ(M))` contains `H₁(G, ℤ)` with quotient `u(Y)`, and `α` is injective on
+`H_ℤ(M)`, so `u` is. (iv): positivity is an open condition on the continuous form `h`, and the
+variation is polarized, of weight `−1` with the types `(−1, 0)`, `(0, −1)`, so A5.6 applies. The
+route of (b). (b1): `m` is integral, symmetric by the symmetry of `τ`, and positive on nonzero
+`y ∈ Y`, so it is positive semidefinite with a radical defined over `ℚ` and without rational
+points, hence positive definite; near `x ∈ D(ℂ)`, with `t` a local equation of `D`,
+`B = −log|t|·m + C` with `C` a continuous family of forms, the metrics of the fibres forming a
+continuous metric on the Poincaré bundle of `A` over `S^an`, so `B` is positive definite where
+`|t|` is small.
+
+(b2), (b3) and (b4) are part of this target. For (b2), the relatively complete model of 6.5, built
+from the relative torus embeddings of 0.8 over `A` with the multiplication given by `τ`, is analytic
+near `D(ℂ)`, `Y` acts on it properly discontinuously there, the quotient, with the line bundle
+descended as in 6.5, is `(P^M, ℒ^M)` and the image of `G^an` in it is `𝒢^M`; off `D(ℂ)` the model is
+`G`, and both are `G^an/u(Y)`. Near `x ∈ D(ℂ)` the family `P^M` is cut out, through a power of
+`ℒ^M`, by homogeneous equations whose coefficients are germs at `x` of holomorphic functions, so
+`P^M`, `ℒ^M` and `𝒢^M` come there from a projective scheme, an ample line bundle on it and a
+semi-abelian scheme over the ring `O_{S^an,x}` of these germs, a noetherian local ring with
+completion `Ô_{S,x}` (ComplexComparisonPartII C-1.1). Over `Spec Ô_{S,x}` the first two are those of
+6.5, by (b2), GAGA over the artinian quotients of `Ô_{S,x}` (ComplexComparisonPartII C1.9 and C4.4)
+and Grothendieck's existence theorem (SchemeAndStackFoundations §4.10), and the third is the
+semi-abelian degeneration of 6.5 by 6.8: over the complement of `D` both are the algebraization, an
+abelian scheme with the zero section that its infinitesimal neighbourhoods determine. For (b3),
+the isomorphism that 6.6 gives over `Spec Ô_{S,x}` between `𝒢` and Mumford's degeneration, with the
+polarizations of the generic fibres, is approximated modulo the maximal ideal by one over
+`O_{S^an,x}` between `𝒢` and the scheme of `𝒢^M` (AlgebraicModuliForArithmeticGeometry Layer 6),
+which is defined over a neighbourhood of `x`. For (b4), `β` is one more unknown, which enters the
+equations through the holomorphic coefficients of `P^M`, and the formal solution given by `θ` and
+6.6 is approximated by a convergent one. In both, the approximation keeps the polarizations and the
+ring actions, which are determined modulo the maximal ideal: a homomorphism of semi-abelian schemes
+over a complete local ring by its reduction, a semi-abelian variety having no nonzero homomorphism
+to `G_a`, and a polarization of a degeneration by its abelian part and its lattice map (6.4, 6.6).
+The inputs of this paragraph that no section cited in it states are proved as part of this target:
+the convergence of the model and the proper discontinuity of the action near `D(ℂ)`; that the
+semi-abelian degeneration of 6.5 is an open subscheme of the algebraization, equal to it over the
+complement of `D`; that a proper flat family with a relatively ample line bundle over a
+neighbourhood of `x`, with the complements of its closed analytic subspaces, comes from schemes over
+`O_{S^an,x}`, the one from `𝒢^M` being semi-abelian; that this
+ring is henselian and a G-ring, as AlgebraicModuliForArithmeticGeometry Layer 6 requires; the
+determination of homomorphisms and polarizations modulo the maximal ideal; and, for (b4), the
+approximation of a formal solution of analytic equations by a convergent one. Neither (a) nor (b) is
+in [Deligne]; (a) uses only 9.1–9.5.
+
+*Needs:* 6.3, 6.4, 6.5, 6.6, 6.8, 9.1, 9.3, 9.4 and 9.5; AbelianSchemesAndArithmeticModuli A2.2,
+A2.3, A5.1, A5.2, A5.3, A5.5 and A5.6; ComplexComparisonPartII C-1.1, C1.9 and C4.4;
+SchemeAndStackFoundations §4.10; AlgebraicModuliForArithmeticGeometry Layer 6; Tau Ceti
+`TauCeti.Hodge.IsPolarization`.
+
+**Checks.**
+
+- The Tate curve. For the Kummer 1-motive of 9.1 with the polarization of 9.5(b) for `φ = 1`,
+  `ψ(e₁, e₀) = 1`, and `v = 2πi·e₀ − L·e₁`, `i·ψ(v, v̄) = −4π log|q|` and `B(1, 1) = −log|q|`:
+  positive exactly when `|q| < 1`. Then `G(ℂ)/u(ℤ) = ℂ^×/q^ℤ = ℂ/(2πiℤ + Lℤ)`, which is
+  `ℂ/(ℤ + ϖℤ)` with `ϖ = L/2πi` and `Im ϖ = −log|q|/2π > 0`, and the Riemann form `E = −ψ` has
+  `E(e₀, e₁) = 1`, that is `E(ϖ, 1) = 1`: the form `Im H` of `H(z, w) = z·w̄/Im ϖ` (A5.2), the
+  principal polarization of `ℂ/(ℤ + ϖℤ)`. With `φ = −1` the same quotient is positive exactly when
+  `|q| > 1`.
+- `A ≠ 0`: the third Check of 9.5 (`A = C = ℂ/(ℤ + ωℤ)`, `X = Y = ℤ`, `φ = 1`, `ε = 1`, `a = 0`,
+  `u(1)` the class of `(p, e^σ)`). In the basis `v₁ = ℓ_ω − ω·ℓ₁ − p·e_T`,
+  `v₀ = e₀ − p₁ℓ₁ − p_ωℓ_ω − (σ/2πi)·e_T` of `F⁰`, `h(v₁, v₁) = 2 Im ω`, `h(v₀, v₀) = −Re σ/π` and
+  `h(v₀, v₁) = 0`: positive exactly when `‖τ(1, 1)‖ = |e^σ| < 1`, and the quotient is then a
+  principally polarized abelian surface.
+- The rank-two torus: `A = 0`, `X = Y = ℤ²`, `φ = 1`, `τ(e_j, e_k^*) = q_{jk}` symmetric. In the
+  lifts `v_j = e₀_j − Σ_k (log q_{jk}/2πi)·e_{T,k}` of `F⁰`, `h(v_j, v_k) = −log|q_{jk}|/π`. For
+  `|q₁₁| = |q₂₂| = e^{−2}`, `|q₁₂| = e^{−1}`, `B = [[2, 1], [1, 2]]` is positive definite and the
+  quotient is an abelian surface. For `|q₁₂| = e^{−3}`, `B = [[2, 3], [3, 2]]` has signature
+  `(1, 1)`: `u(ℤ²)` is still discrete with compact quotient, `log|·|` sending it onto a lattice of
+  `ℝ²`, but `ψ_λ` is not a polarization of that torus.
+- A non-example: `[ℤ → G_m, 1 ↦ q]` with `|q| = 1`, where `B = 0`. For `q = e^{2πiθ}` with `θ`
+  irrational, `q^ℤ` is dense in the unit circle and not discrete; for `q = −1`, `u(ℤ) = {±1}` and
+  `ℂ^×/{±1} ≅ ℂ^×`, by `z ↦ z²`, is not compact.
+- The proper model is needed in (b2). Over the unit disc in `S = 𝔸¹` with coordinate `t` and
+  `D = {0}`, let `q(t)` be `t` or `t²`, and take the quotient of `ℂ^×` by `q(t)^ℤ` off `0`,
+  extended by `ℂ^×` over `0`: the family `𝒢^M` of (b2) for `A = 0`, `X = Y = ℤ`, `φ = 1` and
+  `τ(1, 1) = q(t)`. The points `(z, t)` with `|q(t)|^{1/2} < |z| < |q(t)|^{−1/2}` or `t = 0` form an
+  open neighbourhood of the fibre over `0` in `ℂ^× × disc` that maps isomorphically onto an open
+  subset of the family, so for both choices the base changes to all infinitesimal neighbourhoods
+  of `0` are those of the constant group `ℂ^×`. The two families are not isomorphic near `0`: the
+  invariant `j` has a pole of order `1` for `q = t` and `2` for `q = t²`. Their proper models with
+  one cell per period, the Tate curve of 6.12, whose node is `xy = q` up to a unit, pulled back
+  along `q = t` and `q = t²`, have at the node the completed local rings `ℂ[[t, x, y]]/(xy − t)`
+  and `ℂ[[t, x, y]]/(xy − t²)`, which differ modulo `t²`, where their tangent spaces have
+  dimensions `2` and `3`.
+
+### Examples
+
+- The Kummer 1-motive `[ℤ → G_m, 1 ↦ q]`: its realization has rank two with period `log q` (9.1),
+  it is its own Cartier dual and has two principal polarizations (9.3), and over `G_m` its
+  realizations form the local system with monodromy `e₀ ↦ e₀ + e₁` (9.4).
+- An elliptic curve `E` with a point `P`: `[ℤ → E, 1 ↦ P]` has realization of rank three, and its
+  Cartier dual is the extension of `E^∨` by `G_m` that `P` defines (9.5).
+- The Tate curve `ℂ^×/q^ℤ`, `0 < |q| < 1`, is the analytic quotient of the Kummer 1-motive of `q`
+  with the principal polarization of `φ = 1`, and near `q = 0` the fibre of Mumford's construction
+  on the data `τ(1, 1) = q` (9.6); in this case the comparison is 6.12 with the complex Tate curve
+  of ModularForms §10D.
+
+### Dependencies
+
+6.1, 6.3, 6.4, 6.5, 6.6 and 6.8; AbelianSchemesAndArithmeticModuli A2.2, A2.3, A2.5, A5.1, A5.2,
+A5.3, A5.5 and A5.6; ComplexComparisonPartII C-1.1, C0.3, C0.4, C1.9 and C4.4;
+SchemeAndStackFoundations §4.10; AlgebraicModuliForArithmeticGeometry Layer 6; Tau Ceti mixed Hodge
+structures, polarizations and Lie exponentials.
+
 ## Worked examples
 
 - **Modular curves.** For `Γ(N)`, `N ≥ 3`, each cusp has a rank-one lattice and the cone `ℝ_{≥0}`; the
@@ -4447,6 +4937,11 @@ Mathlib's units of number fields and trace duals; Tau Ceti's total positivity.
   of moduli (7.17–7.18). The principal Siegel compactifications and Hodge comparisons are supplied
   by ArakelovGeometryAndAbelianHeights §§5.0a–5.0b, with agreement in Layers 6–7 as specified above.
 - Generalized Jacobians and anabelian applications: Tate modules of semi-abelian varieties (6.14).
+- **PELModuliPartII** §10.2(i): the complex boundary charts of the toroidal compactifications of
+  the wedge and Krämer models of unitary Shimura varieties, through the symmetric description of
+  1-motives with their polarizations, their Hodge realization, Deligne's equivalence, the Hodge
+  filtration of a family, and the analytic form of Mumford's construction with its comparison
+  with a semi-abelian family on another base that has the same degeneration data (9.1–9.6).
 - **AnalyticToricGeometryPartII**: face projections and stratum quotients (0.1, 0.4–0.7), face
   charts and regular coordinates (0.9, 0.10), toric schemes over arbitrary rings, the support
   criterion and the integral boundary (0.16–0.18).
@@ -4490,6 +4985,14 @@ which each element has finitely many decompositions, with its semilinear twisted
 semi-invariant modules, comparisons with Novikov and Hahn series, and the completion of every affine
 toric chart along its closed stratum as such a ring; the series ring of the totally positive cone of
 a lattice in a totally real field, in which Hilbert `q`-expansions are semi-invariant elements.
+1-motives over a scheme and their symmetric description by abelian schemes, lattices, maps to the
+dual pair and trivializations of the Poincaré biextension; over `ℂ`, their Hodge realization,
+Deligne's equivalence with the torsion-free mixed Hodge structures of weights `−2`, `−1`, `0` whose
+weight `−1` part is polarizable, Cartier duality and polarizations, the Hodge filtration of
+1-motives over complex schemes, and the abelian variety `G(ℂ)/u(Y)` of a positive polarized complex
+1-motive with its identification near the boundary with the fibres of Mumford's construction and,
+up to a biholomorphism of the base, with any semi-abelian family that has the same degeneration
+data.
 
 **Built in Tau Ceti and cited.**
 
@@ -4498,7 +5001,9 @@ a lattice in a totally real field, in which Hilbert `q`-expansions are semi-inva
   split tori `TauCeti.SplitTorus.groupScheme`; total positivity `NumberField.IsTotallyPositive` and
   `NumberField.isTotallyPositive_iff` (`TauCeti/NumberTheory/NumberField/TotallyPositive`); mixed Hodge
   structures `TauCeti.Hodge.MixedHodgeStructure` with `gradedHodgeStructure`, morphisms and strictness
-  (`TauCeti/Geometry/Hodge/Mixed`).
+  (`TauCeti/Geometry/Hodge/Mixed`); polarizations `TauCeti.Hodge.IsPolarization` and
+  `TauCeti.Hodge.IsPolarizable`, duals and Tate twists of pure structures; the Lie exponential
+  `lieExp` and the exponential lattice `TauCeti.lieExpLattice` of a commutative Lie group.
 - *The Tau Ceti library at the pin, geometric constructions.* Affine toric schemes `affineToricScheme` over `ℂ` with their face
   localizations, the fan scheme `Fan.algebraicRealization` over `ℂ`, the torus coaction, and the
   relative spectrum `TauCeti.AlgebraicGeometry.relativeSpec` of quasi-coherent algebras (`TauCeti/AlgebraicGeometry/RelativeSpec/Functor`).
@@ -4599,6 +5104,18 @@ The library baseline is Mathlib `1b1ccf4` and Tau Ceti `2fd255d`.
   `TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_WQ_eq_map_WQ`:
   `TauCeti/Geometry/Hodge/Mixed/Basic` and `Strictness`. 1.1–1.2 retain the rational weight
   filtration and the induced quotient Hodge filtration.
+- `TauCeti.Hodge.MixedHodgeStructure.Hom` and `TauCeti.Hodge.tateMixed`:
+  `TauCeti/Geometry/Hodge/Mixed/Morphism` and `Basic`; `TauCeti.Hodge.IsPolarization` and
+  `TauCeti.Hodge.IsPolarizable`: `TauCeti/Geometry/Hodge/Polarization`;
+  `TauCeti.Hodge.HodgeStructureOn.dual` and `TauCeti.Hodge.HodgeStructureOn.tateTwist`:
+  `TauCeti/Geometry/Hodge/Dual/Basic` and `Tate/Twist`; `lieExp`:
+  `TauCeti/Geometry/Lie/Exponential/Basic`; `TauCeti.lieExpAddMonoidHom`, `TauCeti.lieExpLattice`,
+  `TauCeti.discreteTopology_ker_lieExpAddMonoidHom`,
+  `TauCeti.lieExp_surjective_of_preconnectedSpace` and `TauCeti.free_ker_lieExpAddMonoidHom`:
+  `TauCeti/Geometry/Lie/Exponential/CommutativeGroup/Basic`. A morphism of mixed Hodge structures
+  there is a rational linear map; 9.1–9.3 take the integral ones, and use the twist by
+  `tateMixed 1`, the polarizing forms of the weight `−1` graded piece and the exponential and its
+  kernel for the complex Lie group of a semi-abelian variety.
 - `NumberField.IsTotallyPositive`, with `NumberField.isTotallyPositive_iff`:
   `TauCeti/NumberTheory/NumberField/TotallyPositive`. 8.2, 8.5 and 8.6 use this predicate. 8.58 uses
   it for the positive cone of a lattice.
@@ -4686,7 +5203,12 @@ in the regular case of 0.23, and its §4.1 (the degree completion of positive de
   local G-rings.
 - **ComplexComparisonPartII.** §C-1.1 supplies `ComplexAnalyticSpace`, including nilpotents, open
   and closed subspaces, arbitrary open gluing and fibre products, and
-  `complexSchemeAnalytification`. §C0.4 supplies coherent analytification; Layer C2 projective
+  `complexSchemeAnalytification`, and the rings of convergent germs, noetherian with the formal
+  power series ring as completion, used in 9.6. §C0.3 supplies holomorphic vector bundles as
+  locally free analytic modules, used with §C0.4 in 9.2 and 9.4. §C0.4 supplies coherent
+  analytification; §C1.9 proper coherent GAGA (`properSchemeGagaEquivalence`), used in 9.2 for
+  extensions of abelian varieties by tori and, with §C4.4, in 9.6 over artinian bases; Layer C2
+  projective
   and proper consequences of GAGA; §C3.3 derived GAGA for proper algebraic spaces; §C4.1
   Remmert's theorems; §C4.2 Chow's theorem with nilpotents; §C4.3 compactification and
   algebraization with proper support; §C4.4 algebraicity of holomorphic maps out of proper schemes.
@@ -4719,7 +5241,10 @@ in the regular case of 0.23, and its §4.1 (the degree completion of positive de
 - **AbelianSchemesAndArithmeticModuli.** A0.1 (abelian schemes), A1.3 (invariant differentials), A2.2–A2.3
   (dual abelian scheme, Poincaré bundle and biextensions), A2.5 (polarizations), A2.8 (projective
   presentations over normal bases), A3.2 (multiplication and torsion), A3.6 (theta groups), A3.9 (Rosati
-  involution), A4.1 (Tate modules), A5.3 (algebraization of polarized complex tori).
+  involution), A4.1 (Tate modules), A5.3 (algebraization of polarized complex tori; in Layer 9 also
+  its factors of automorphy and first Chern classes), and, in Layer 9, A5.1 (lattice uniformization),
+  A5.2 (Riemann forms and the homological Hodge structure), A5.5 (the polarized Hodge equivalence)
+  and A5.6 (analytic families).
 - **NeronModelsAndSemistableAbelianVarieties.** Layer 1 (Néron models and extension of morphisms), 3.10
   (semistable reduction after a finite separable extension), 3.13 (the Raynaud extension over a complete
   discrete valuation ring) and 3.14 (polarized rigid uniformization). These are local statements over
@@ -4783,6 +5308,8 @@ in the regular case of 0.23, and its §4.1 (the degree completion of positive de
   author copy https://www.kwlan.org/articles/Koecher.pdf (author-copy pagination used here).
 - [FC] G. Faltings and C.-L. Chai, *Degeneration of Abelian Varieties*, Ergebnisse der Mathematik und ihrer
   Grenzgebiete (3) 22, Springer, 1990.
+- [Deligne] P. Deligne, *Théorie de Hodge, III*, Publications Mathématiques de l'IHÉS 44 (1974), 5–77;
+  Numdam, https://www.numdam.org/articles/10.1007/BF02685881/ (printed pagination used here).
 - [Dimitrov] M. Dimitrov, *Compactifications arithmétiques des variétés de Hilbert et formes modulaires de
   Hilbert pour Γ₁(c, n)*, in *Geometric Aspects of Dwork Theory*, de Gruyter, 2004; author copy
   https://gitlabpages.univ-lille.fr/dimitrov/articles/Pad15-Di.pdf (printed pp. 525–551, the pagination
