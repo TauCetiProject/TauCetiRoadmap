@@ -407,6 +407,15 @@ The maintained weak-module source is over its CFT-type
 native weak-module targets. Both structure inverses and all-mode morphism
 transport remain proof obligations until their complete checks succeed.
 
+For this fixed-source comparison, state the exact structure bijection
+`VOA.WeakModule W M ≃ TauCeti.FormalVertexAxioms.WeakModule A_W M`,
+where W is the actual maintained CFT-type VOA and A_W is its formal
+forgetful image with the same vacuum and every state mode. The maps use
+the displayed two-carrier field dictionary and retain full Jacobi;
+their inverse laws are equalities of the complete weak-module records.
+This fixed-W structure bijection is distinct from the all-mode morphism
+and category transport along an arbitrary canonical VOA isomorphism.
+
 The conformal-vector hypothesis makes the transported L(0) exactly the original operator. Prove preservation of its actual eigenspaces and maximal generalized eigenspaces. Restrict the equivalence to admissible modules only with their specified ℕ-level decompositions and level-preserving maps, and to ordinary or generalized modules only with the same stated finite-piece, support and lower-truncation conditions. Do not replace maximal generalized eigenspaces by arbitrary chosen summands, or a global real-part bound by mere per-coset truncation. Prove finite-support projection naturality for the matched decompositions.
 
 Transport stable, generated and quotient submodules by the identity on underlying linear subspaces and the displayed all-mode equation. For any finite homogeneous lowest-weight generating family, prove preservation of its weights and generation predicate without deriving irreducibility, finite generation of arbitrary modules or complete reducibility. For the matched finite-piece classes prove compatibility with 1.3's restricted dual, its pairing/opposite-coordinate action and restricted double-dual map. This is formal transport, not tensor rigidity.
