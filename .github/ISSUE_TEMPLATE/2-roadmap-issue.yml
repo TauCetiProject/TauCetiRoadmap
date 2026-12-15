@@ -115,6 +115,7 @@ body:
         - BanachValuedMartingales
         - BayesianInverseProblemsAndGaussianPriors
         - BeilinsonFlach
+        - BellPolynomialsAndRiordanArrays
         - BelyiMaps
         - BernoulliPercolation
         - BernsteinKushnirenkoRootCounts
@@ -342,6 +343,7 @@ body:
         - EulerSystemsAndKolyvaginSystems
         - EulerSystemsCyclotomicMainConjecture
         - EulerianPosetsAndCdIndex
+        - EvidenceLowerBound
         - ExceptionalThetaCorrespondencesForG2
         - ExchangeablePartitions
         - ExcursionOperatorsAndSpectralActionPartII
@@ -518,6 +520,7 @@ body:
         - HomologicalStabilityOfGeneralLinearGroups
         - HomotopySpheres
         - HopfBraidingAndDoubles
+        - HopfieldNetworks
         - HopfologicalAlgebra
         - HorosphericalHomogeneousSpaces
         - HyperbolicDynamicsAndThermodynamicFormalism
@@ -678,6 +681,7 @@ body:
         - MatroidZetaFunctions
         - MaxPlusSpectralTheory
         - McKaySkewGroup
+        - MeanFieldAndBeliefPropagation
         - MeanWidthAndCauchyFormulas
         - MeansMajorizationAndDiscreteInequalities
         - MetaplecticAutomorphicForms
