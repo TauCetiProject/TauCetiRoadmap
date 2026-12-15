@@ -20,7 +20,7 @@ Stated here:
 
 * relative property (T) of the pair `(ℤ² ⋊ SL₂(ℤ), ℤ²)`, and of `(ℤ² ⋊ G, ℤ²)` for every
   nonamenable subgroup `G ≤ SL₂(ℤ)` (Layer 3);
-* the Haagerup property of the free group of every countable rank (Layer 4).
+* the Haagerup property of the free group of every rank (Layer 4).
 
 Not statable at the pins, and therefore not stated:
 
@@ -109,9 +109,10 @@ def HasHaagerupProperty (G : Type*) [Group G] : Prop :=
   ∀ (F : Finset G) (ε : ℝ), 0 < ε → ∃ φ : G → ℂ, IsPositiveDefinite φ ∧ φ 1 = 1 ∧
     Tendsto φ cofinite (𝓝 0) ∧ ∀ g ∈ F, ‖φ g - 1‖ < ε
 
-/-- Haagerup: the free group on any countable set of generators, in particular `F_n` for
-`2 ≤ n ≤ ∞`, has the Haagerup property (Anantharaman–Popa, Examples 16.1.2). -/
-theorem hasHaagerupProperty_freeGroup (ι : Type*) [Countable ι] :
+/-- Haagerup: the free group on any set of generators, in particular `F_n` for `2 ≤ n ≤ ∞`, has
+the Haagerup property (Anantharaman–Popa, Examples 16.1.2, for finite rank; for any rank, extend
+`exp(−t|·|)` by zero from the free subgroup on the generators that occur in a given finite set). -/
+theorem hasHaagerupProperty_freeGroup (ι : Type*) :
     HasHaagerupProperty (FreeGroup ι) := by
   sorry
 
