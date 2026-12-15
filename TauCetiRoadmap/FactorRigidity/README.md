@@ -392,7 +392,7 @@ amenable unipotent subgroup; spectral gap of Bernoulli shifts of `F₂`.
 ### Dependencies
 
 Layers 1–2; VonNeumannAlgebras §§V8, V12; OperatorAlgebraDynamics §D2; AmenableGroups Layers 1–5;
-CStarAlgebras §C4.
+CStarAlgebras §C4; ClassicalErgodicTheory §0.9.
 
 ## Layer 4: Haagerup approximation
 
@@ -576,7 +576,8 @@ rigid and `M` has the Haagerup property relative to `A`, the two Cartans are uni
 ### 6.2 Measured relations and their algebras
 
 Specialize VonNeumannAlgebras §V11's nonsingular measured relations, full groups and full
-pseudogroups to countable p.m.p. Borel equivalence relations on standard probability spaces, with
+pseudogroups to countable p.m.p. equivalence relations on standard probability spaces, Borel on a
+standard Borel model of the space (ClassicalErgodicTheory §0.9) after discarding a null set, with
 restrictions, isomorphisms modulo null sets and graphings. Build the counting measure and the `L²`
 convolution representation of the untwisted algebra `L(R)` from §V11's measured-groupoid model.
 
@@ -612,7 +613,7 @@ Orbit relations of `SL₂(ℤ)` and its finite-index subgroups on `𝕋²`; the 
 
 ### Dependencies
 
-Layers 3–5; VonNeumannAlgebras §§V4, V8, V11.
+Layers 3–5; VonNeumannAlgebras §§V4, V8, V11; ClassicalErgodicTheory §0.9.
 
 ## Layer 7: Cost and a trivial fundamental group
 
@@ -698,7 +699,7 @@ and row reduction, so the theorem has an instance.
 
 ### Dependencies
 
-Layers 3–6; VonNeumannAlgebras §§V7, V8, V11.
+Layers 3–6; VonNeumannAlgebras §§V7, V8, V11; ClassicalErgodicTheory §0.9.
 
 ## Layer 8: Deformations, mixing and absorption
 
@@ -832,7 +833,7 @@ Bernoulli shifts of `F₂` and of `ℤ²⋊F₂` over the two-point base; the Ga
 
 ### Dependencies
 
-Layers 3, 5; VonNeumannAlgebras §§V2, V8.
+Layers 3, 5; VonNeumannAlgebras §§V2, V8; ClassicalErgodicTheory §0.9.
 
 ## Layer 9: Bernoulli strong rigidity
 
@@ -901,7 +902,7 @@ Bernoulli factors of `ℤ²⋊SL₂(ℤ)` and of `ℤ²⋊F₂`.
 
 ### Dependencies
 
-Layers 3, 5, 7, 8; VonNeumannAlgebras §§V8, V12.
+Layers 3, 5, 7, 8; VonNeumannAlgebras §§V8, V12; ClassicalErgodicTheory §0.9.
 
 ## Layer 10: Solidity and primeness of free group factors
 
