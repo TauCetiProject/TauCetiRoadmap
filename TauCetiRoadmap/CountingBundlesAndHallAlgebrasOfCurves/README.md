@@ -56,7 +56,7 @@ The interface has the following properties.
 
 One route is as follows. Base-change the supplier lattice and invariant presentation to Q. Localize at the W-fixed elements q^m−1 and use their nonvanishing at prime powers. Check ψ_l preserves the multiplicative set and sends a curve specialization to the corresponding finite extension.
 
-*Needs:* ClassicalGroupsPartII §CG.0.4; ClassicalGroupsPartII §CG.0.5; ClassicalGroupsPartII §CG.2.6; FunctionFieldArithmetic §§5.1–5.4; DeligneWeightsAndPurity §§0.10, 0.12, 0.16–0.18, 1.7; HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+*Needs:* ClassicalGroupsPartII §CG.0.4; ClassicalGroupsPartII §CG.0.5; ClassicalGroupsPartII §CG.2.6; FunctionFieldArithmetic §§5.1–5.4; DeligneWeightsAndPurity §§0.10, 0.12, 0.16–0.18, 1.7; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 
 **Checks.**
 
@@ -159,7 +159,7 @@ For a line bundle the unweighted absolute count is P_X(1). The universal express
 - ClassicalGroupsPartII §CG.2.6.
 - FunctionFieldArithmetic §§5.1–5.4.
 - DeligneWeightsAndPurity §§0.10, 0.12, 0.16–0.18, 1.7.
-- HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+- HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 - GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13.
 - SchemeAndStackFoundations §§1.18–1.21, 3.3 and 4.14.
 - `FiniteLocallyFreeSheaf.FixedRank` and `FiniteLocallyFreeSheaf.FixedRank.pullback`.
@@ -351,7 +351,7 @@ Prove the following statement. In Q[[T,z]] with α=(r,d), r,d≥0, `∑_α mass(
 
 One route is as follows. Factor the sum into one Euler factor per k-indecomposable, using Krull–Schmidt and the unit ratio. Use Heine’s series for each multiplicity. Regroup Frobenius orbits with the divisor identity from galois-orbits.
 
-*Needs:* §2.2; §1.5; §1.7; HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+*Needs:* §2.2; §1.5; §1.7; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 
 **Checks.**
 
@@ -442,7 +442,7 @@ For a single absolute line species over 𝔽₂, multiplicity two contributes 2/
 - §1.9.
 - §1.5.
 - §1.7.
-- HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+- HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 - `YoungDiagram`.
 - SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
 
@@ -644,7 +644,7 @@ Prove the following statement. There are unique elements C_α(K_g) for the trunc
 
 One route is as follows. Express every fixed-cutoff flag mass by spherical pairings and apply generic-form. Sum finitely many Jordan types in each class and apply the plethystic logarithm coefficient recursion. Use large-degree and tensor periodicity to remove the cutoff; use §4.10 for uniqueness.
 
-*Needs:* §4.8; §3.4; §2.7; §2.3; §1.9; §1.10; HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5; §4.10.
+*Needs:* §4.8; §3.4; §2.7; §2.3; §1.9; §1.10; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5; §4.10.
 
 **Checks.**
 
@@ -685,7 +685,7 @@ At rank one the bundle mass V₁ is P_X(1)/(q−1); at rank zero the bundle seri
 - §2.3.
 - §1.9.
 - §1.10.
-- HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+- HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 - §4.10.
 - ArithmeticStatisticsPartVIII §5.17.
 - DeligneWeightsAndPurity §§1.7, 10.5.
@@ -719,7 +719,7 @@ Prove the following statement. With n=∑r_i and X=[1−∑α_j+q], set `X_r(z;w
 
 One route is as follows. Insert E_r=E_r^vec E_0(q^−r/2 z) in the ordered product. Commute all torsion factors to the right using the Hecke identity. Pair them against `E_n^{≥0}`; collect cross terms and use the torsion mass exponential.
 
-*Needs:* §5.1; §4.2; §4.3; supplier contract for GlobalShtukasAndFunctionFieldLanglands §0.13; HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+*Needs:* §5.1; §4.2; §4.3; supplier contract for GlobalShtukasAndFunctionFieldLanglands §0.13; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 
 **Checks.**
 
@@ -799,7 +799,7 @@ Prove the following statement. For `λ=(1^{r_1}2^{r_2}…)` and `r_[i,j]=∑_{k=
 
 One route is as follows. Group the cells by their positive arm length and by the multiplicity blocks of their row lengths. Telescope the powers of q for fixed arm length. Apply ζ(t)=Exp(Xt) and additivity of Exp.
 
-*Needs:* §0.1; §5.7; HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5; `YoungDiagram.armLength`; `YoungDiagram.legLength`; FunctionFieldArithmetic §§5.1–5.4.
+*Needs:* §0.1; §5.7; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5; `YoungDiagram.armLength`; `YoungDiagram.legLength`; FunctionFieldArithmetic §§5.1–5.4.
 
 **Checks.**
 
@@ -849,7 +849,7 @@ The one-box partition gives q^(g−1)J_(1)H_(1)=P(1)/((q−1)(1−z)). The two p
 - §4.2.
 - §4.3.
 - supplier contract for GlobalShtukasAndFunctionFieldLanglands §0.13.
-- HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+- HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 - §4.5.
 - FunctionFieldArithmetic §§5.1–5.4.
 - §4.4.
@@ -870,7 +870,7 @@ Prove the following statement. In K_g[[T,z]], `Exp(∑_{r>0,d≥0} A_{g,r,d}^{�
 
 One route is as follows. Sum the Jordan product over all partitions, coefficientwise. Identify absolute indecomposable torsion sheaves over every extension field and cancel their exponential. Use the universal coefficient specialization and density to obtain equality in K_g.
 
-*Needs:* §5.10; §2.3; §4.9; HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+*Needs:* §5.10; §2.3; §4.9; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 
 **Checks.**
 
@@ -894,7 +894,7 @@ Prove the following statement. Define `A_{g,r}(z)` by `∑_{r≥1}A_{g,r}(z)T^r=
 
 One route is as follows. Apply Log to the universal generating identity. Identify `A_{g,r}(z)` with the generating series of truncated counts. Apply residue-extraction; finite rank bounds the partition sum and all Adams divisors.
 
-*Needs:* §6.1; §6.2; §5.9; HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+*Needs:* §6.1; §6.2; §5.9; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 
 **Checks.**
 
@@ -941,7 +941,7 @@ Prove the following statement. For g≥1 set `K_λ(z)=∏_i∏_{j=1}^{r_i}(1−z
 
 One route is as follows. Evaluate the regular partition factors at the origin and combine the surviving binomial factors into K_λ. Keep the minus sign in the definition of A⁰ and use the negative differential-residue extraction, as in §6.2. Compute partitions through rank four and prove the fixed-rank polynomial degree in g.
 
-*Needs:* §6.5; §6.2; HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+*Needs:* §6.5; §6.2; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 
 **Checks.**
 
@@ -958,7 +958,7 @@ With q=2 and paired eigenvalues (−1,−2), P=6, U=15, V=0 and S=5/6. The rank-
 - §5.10.
 - §2.3.
 - §4.9.
-- HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+- HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 - §0.3.
 - §1.10.
 - §1.9.
@@ -1078,7 +1078,7 @@ Prove the following statement. For g≥1 use A_K^+ and its relative semistabilit
 
 One route is as follows. Use AutomorphicSpectralTheory §§6.22c and 6.24 for the bundle deformation complex, Serre duality and Ext² vanishing for usual semistable factors in the displayed slope order. Apply MS14 Theorem 1.2 and §3.1 to the positive-category HN factorization, with relative semistable factors and the normalization `q^{(1−g)r²}`; keep this separate from any claim that relative semistability is usual semistability. For slope zero use the z⁰ extraction just stated; then take the coefficientwise plethystic logarithm and its slope factors to define Ω_K^+. Define Ω_K by the independent usual-semistable same-slope formula; compare them only in the eventual degree range.
 
-*Needs:* §7.1; §3.1; §4.5; AutomorphicSpectralTheory §§6.22c, 6.24; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract; HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+*Needs:* §7.1; §3.1; §4.5; AutomorphicSpectralTheory §§6.22c, 6.24; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 
 **Checks.**
 
@@ -1094,7 +1094,7 @@ Prove the following statement. For every finite field and g≥1, Ω_K(r,d)=q A_X
 
 One route is as follows. For the positive bundle cutoff, apply the same Krull–Schmidt Euler product to the Serre-dual cotangent fibre: `∑I_K^+=Exp(∑q A_X^{≥0}/(q−1))`. Compare the relative positive-category slope factors using MS14 Theorem 1.2. For d>binom(r,2)(2g−2), MS14 Corollary 3.3 and Theorem 1.2 identify both the positive Higgs invariants and the indecomposable cutoff counts with the untruncated ones. Remove the cutoff by degree-r periodicity; in a coprime class convert the stable stack mass to coarse points by its neutral G_m-gerbe.
 
-*Needs:* §8.2; §2.3; §1.7; §1.9; §1.10; §7.2; §7.3; HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+*Needs:* §8.2; §2.3; §1.7; §1.9; §1.10; §7.2; §7.3; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 
 **Checks.**
 
@@ -1115,7 +1115,7 @@ For rank one, the scaling action on H_(1,d)=Pic^d×A^g has the single fixed comp
 - §4.5.
 - AutomorphicSpectralTheory §§6.22c, 6.24.
 - SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
-- HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+- HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 - §2.3.
 - §1.7.
 - §1.9.
@@ -1212,7 +1212,7 @@ The interface has the following properties.
 
 One route is as follows. Form the partition products over the existing finite Young diagrams. Work coefficientwise in T over the generic rational function field, then apply the imported plethystic logarithm. Check reciprocal-coordinate and normalization compatibility with the S16 kernel.
 
-*Needs:* §0.1; HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §3.5 and its Macdonald contract; `YoungDiagram.armLength`; `YoungDiagram.legLength`.
+*Needs:* §0.1; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §3.5 and its Macdonald contract; `YoungDiagram.armLength`; `YoungDiagram.legLength`.
 
 **Checks.**
 
@@ -1226,7 +1226,7 @@ Prove the following statement. Write `N_λ(u)=∏_{s∈λ}(z^{a(s)}−u q^{l(s)+
 
 One route is as follows. Rewrite the S16 J and H factors using the explicit permutation shuffle sum in equation (5); verify the factors rather than identify similarly named kernels. Prove the pole cancellation and padding identity from §4. Use the degree bound of the symmetric shuffle numerator to obtain f_λ(0)=1 and bounded denominators.
 
-*Needs:* §5.9; §10.1; §5.10; HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §3.5 and its Macdonald contract.
+*Needs:* §5.9; §10.1; §5.10; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §3.5 and its Macdonald contract.
 
 **Checks.**
 
@@ -1238,7 +1238,7 @@ Prove the following statement. For every g≥1,r>0, `H_{g,r}` belongs to Z[q±1,
 
 One route is as follows. Apply HLV-kernel admissibility to remove denominators from H_g. Apply the regular-sequence deformation and finite denominator bounds to obtain the global Laurent conclusion of Mellit Theorem 5.2(i); use part (ii) for equality at z=1. Keep q_M=z and t_M=q throughout. Upgrade rational coefficients to integral coefficients through the integral modified-Macdonald expansion. Use the integral HLV supplier theorem.
 
-*Needs:* supplier contract for QSeriesPartitionsAndMockModularForms (Macdonald admissibility contract) on the stable ring of RepresentationTheory/SchurWeyl §7.5; §10.2; §10.1; HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §3.5 and its Macdonald contract.
+*Needs:* supplier contract for QSeriesPartitionsAndMockModularForms (Macdonald admissibility contract) on the stable ring of RepresentationTheory/SchurWeyl §7.5; §10.2; §10.1; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §3.5 and its Macdonald contract.
 
 **Checks.**
 
@@ -1275,7 +1275,7 @@ The one-box Mellit coefficient is ∏ᵢ(z−aᵢ)(1−q/aᵢ); its value at z=1
 ### Dependencies
 
 - §0.1.
-- HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §3.5 and its Macdonald contract.
+- HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §3.5 and its Macdonald contract.
 - `YoungDiagram.armLength`.
 - `YoungDiagram.legLength`.
 - §5.9.
@@ -1324,7 +1324,7 @@ For parabolic bundles of ordinary classes (r,d),(s,e) and flag jumps mᵢⱼ,n�
 
 One route is as follows. Construct the parabolic coherent Hall algebra with local flag generators, the displayed Euler form and hereditary correspondence. Prove its generic form, HN membership and shuffle specialization, then repeat the nilpotent groupoid calculation. Prove density using the open configuration space of distinct rational marks on the universal smooth curve, allowing all finite extensions, and track only the q^m−1 denominators of K_g. The unmarked Mellit theorem is not used to infer parabolic denominator removal.
 
-*Needs:* §11.1; §4.8; §4.9; HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5; GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13.
+*Needs:* §11.1; §4.8; §4.9; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5; GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13.
 
 **Checks.**
 
@@ -1358,7 +1358,7 @@ Prove the following statement. For every rational ν and class (r,d) with r>0, t
 
 One route is as follows. Use HN characteristic functions in the generic spherical Hall algebra for the specified cutoff. Apply truncated nilpotent counting and coefficientwise plethystic logarithms. Identify the specialization and use universal density for uniqueness.
 
-*Needs:* §11.3; §4.7; §4.8; §2.3; §4.9; HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+*Needs:* §11.3; §4.7; §4.8; §2.3; §4.9; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 
 **Checks.**
 
@@ -1399,7 +1399,7 @@ The interface has the following properties.
 
 One route is as follows. Form each proposition using the imported graded coefficient and algebra notions. Keep the underlying universal count, denominator-removal and finite-dimensionality assertions separate. Keep these conjectures separate from the preceding theorems; no theorem uses them as hypotheses.
 
-*Needs:* §11.3; §11.4; §11.5; §6.5; §4.6; HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+*Needs:* §11.3; §11.4; §11.5; §6.5; §4.6; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 
 **Checks.**
 
@@ -1418,7 +1418,7 @@ No marked points, or only flags of length one, recovers ordinary bundles. Every 
 - §0.2.
 - §4.8.
 - §4.9.
-- HabiroNahmSeries §5.1 and its complete-Adams contract; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+- HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 - §4.7.
 - §2.3.
 - §3.1.
@@ -1448,7 +1448,7 @@ The following constructions belong to the named suppliers and have no second con
 - WeilConjectures WC.1, “Finite groupoid mass”, owns rational finite groupoid mass, equivalence invariance, products, unions and action-groupoid cardinality. Section 2.1 adds homotopy-fibre Fubini for the Jordan correspondences, using that mass.
 - EndoscopicTransferAndUnitaryTraceComparison §3.6 owns the reductive bundle Higgs stack in characteristic prime to the Weyl order; §3.7 owns the all-field coherent canonical Higgs carrier with ordinary slope stability, existential good lines and the bounded Quot presentations of Higgs sheaves. AutomorphicSpectralTheory §6.22c owns ordinary bundle Higgs HN theory and coprime stability; §6.24 owns the canonical bundle Higgs deformation complex and strict-slope extension formula. Section 7.1 here adds the positive exact category and the coherent derived comparison. ReductiveGroupsPartII §RG2.3.7 owns Lang's theorem; the descent-gerbe neutrality statement of §1.6 is a separate theorem.
 - ClassicalGroupsPartII §§CG.0.4–CG.0.5 and CG.2.4–CG.2.6 owns the reciprocal torus, Weyl action and full character ring. Section 0.1 specializes them to counting coefficients. FunctionFieldArithmetic §§0.2–0.3 and 5.1–5.4 owns the degree-one divisor, Picard comparison and zeta formulas.
-- SchemeKTheoryOperations §§6.2.1–6.2.2 owns special λ-rings and Adams operations. HabiroNahmSeries §5.1 owns the augmentation-complete ordinary multivariate logarithm and exponential over a ℚ-algebra and the plethystic coefficient family over ℚ(q), including uniqueness and admissibility. HabiroCyclotomicCompletions §1.1 owns elementary simultaneous q-and-series Adams substitution and its plethystic exponential on tℚ((q))[[t]]. The complete-Adams contract below extends the supplied plethystic calculus to complete filtered rational special λ-algebras and their coefficient parameters.
+- SchemeKTheoryOperations §§6.2.1–6.2.2 owns special λ-rings and Adams operations. HabiroNahmSeries §5.1 owns the augmentation-complete ordinary multivariate logarithm and exponential over a ℚ-algebra and the plethystic coefficient family over ℚ(q), including uniqueness and admissibility. HabiroCyclotomicCompletions §1.1 owns elementary simultaneous q-and-series Adams substitution and its plethystic exponential on tℚ((q))[[t]]. HabiroNahmSeries §5.8 extends the supplied plethystic calculus to complete Adams-filtered algebras and their coefficient parameters.
 - QSeriesPartitionsAndMockModularForms §§2.4 and 3.5 owns q-binomial and ordinary partition-series interfaces. Its Macdonald admissibility contract below asks that one roadmap for both generic modified Macdonald admissibility and Mellit's regular-sequence deformation theorem. RepresentationTheory/SchurWeyl Layer 7 supplies finite-variable Schur polynomials and the Frobenius characteristic, and its §§7.5–7.6 supply the stable ring Λ_R with its Hall pairing, finite-alphabet specializations and stable Frobenius characteristic. The Macdonald contract is stated on that ring, with no second symmetric-function carrier. The generic theorem is an input to Layer 10, whose own deformation is the curve partition identity.
 - DeligneWeightsAndPurity §§0.10, 0.12, 0.16–0.18, 7.15 and 10.5 owns Frobenius linear algebra, projective purity and equidistribution. EtaleDualityAndPerverseSheaves §§0.4 and 0.6–0.7 owns duality and trace comparisons. EtaleCohomologyFoundations §§0.7–0.8, F.2.4–F.2.5, F.3 and F.4.5–F.4.6 owns compact cohomology, its base change and its rational realization; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T3–IG.0.T4 owns the trace formula; ComplexComparisonPartII §C6.6 owns comparison. Section 9.3 compares the compact cohomology of a fixed complex Higgs space with a finite-field fibre of its spread-out.
 - Mathlib already has Young diagrams, transpose, Jacobson-radical structure and the general-linear-group cardinality; Tau Ceti already has arm and leg lengths; these are used with their pinned hypotheses. No second partition carrier or general-linear-group counting theorem is planned.
@@ -1533,21 +1533,21 @@ Section RG2.3.7, “Lang's theorem and lifting”, supplies surjectivity of g↦
 
 Section 5.1 supplies ordinary multivariate augmentation logarithms and exponentials over a ℚ-algebra, their inverse and product/sum laws, and coefficientwise finite zero-augmentation substitutions. It also supplies the unique plethystic family L_n for constant-one series over ℚ(q), its triangular coefficient laws, product/inversion closure and Laurent admissibility. With the conventions here, L_n=(q−1)[t^n]Log F; the coefficient Adams structure on R_g is additional. For log(1+uv), the coefficients of uv and u²v² are 1 and −1/2, and exp(log(1+uv))=1+uv.
 
-What HabiroNahmSeries must provide (gap:complete-adams-series): Extend the plethystic coefficient family and inverse Exp/Log calculus of §5.1 from ℚ(q) coefficients to augmentation-complete series over complete filtered rational special λ-algebras supplied by SchemeKTheoryOperations §§6.2.1–6.2.2, with continuous Adams operations acting on every coefficient parameter and grading variable; include coefficientwise functoriality, the finite-extension Möbius identity and agreement with HabiroCyclotomicCompletions §1.1 under Laurent-series specialization.
+Section 5.8 supplies the extension of the plethystic coefficient family and inverse Exp/Log calculus of §5.1 from ℚ(q) coefficients to augmentation-complete series over complete filtered rational special λ-algebras supplied by SchemeKTheoryOperations §§6.2.1–6.2.2, with Adams operations that scale the filtration and act on every coefficient parameter and grading variable; it includes coefficientwise functoriality, the finite-extension Möbius identity and agreement with HabiroCyclotomicCompletions §1.1 under Laurent-series specialization.
 
 ### From TauCetiRoadmap.SchemeKTheoryOperations
 
-Sections 6.2.1–6.2.2 supply pre-λ and special λ-rings, the line-monomial structure and Newton Adams operations, with ψ_mψ_n=ψ_(mn) and ψ_m(a)=a^m for line elements. Restrict the rational line-monomial structure to reciprocal Weyl invariants and extend the Adams maps to K_g; the complete-series extension uses this structure. For a line variable a, ψ₂(a)=a²; for the integer 2 in the binomial structure, ψ₂(2)=2, not 4.
+Sections 6.2.1–6.2.2 supply pre-λ and special λ-rings, the line-monomial structure and Newton Adams operations, with ψ_mψ_n=ψ_(mn) and ψ_m(a)=a^m for line elements. Restrict the rational line-monomial structure to reciprocal Weyl invariants and extend the Adams maps to K_g; the complete-series extension of HabiroNahmSeries §5.8 uses this structure. For a line variable a, ψ₂(a)=a²; for the integer 2 in the binomial structure, ψ₂(2)=2, not 4.
 
 ### From TauCetiRoadmap.HabiroCyclotomicCompletions
 
-Section 1.1 supplies the simultaneous substitutions q↦q^m, t↦t^m on tℚ((q))[[t]], their composition law and the elementary plethystic exponential. The complete-Adams supplier contract extends these operations to the curve coefficient rings; require agreement under the Laurent-series specialization, rather than defining a second operation there. For a positive-degree monomial, Exp(t)=(1−t)⁻¹ and Exp(−t)=1−t; the t² coefficients are respectively 1 and 0. The inverse logarithm and the additional reciprocal-coordinate Adams operations belong to the complete-Adams extension.
+Section 1.1 supplies the simultaneous substitutions q↦q^m, t↦t^m on tℚ((q))[[t]], their composition law and the elementary plethystic exponential. HabiroNahmSeries §5.8 extends the plethystic exponential, with its inverse logarithm, to series over the curve coefficient rings, with agreement under the Laurent-series specialization, rather than defining a second operation there. For a positive-degree monomial, Exp(t)=(1−t)⁻¹ and Exp(−t)=1−t; the t² coefficients are respectively 1 and 0. The reciprocal-coordinate Adams operations on K_g are those of §0.1, which HabiroNahmSeries §5.8 takes as the given operations on its coefficient ring.
 
 ### From TauCetiRoadmap.RepresentationTheory.SchurWeyl
 
 Sections 7.3–7.4 supply finite-variable Schur polynomials, the degree-n Frobenius characteristic in N≥n variables and the Hall form on finite symmetric polynomials. Section 7.5 supplies, for every commutative ring R, the stable ring Λ_R whose degree-n part consists of families of symmetric homogeneous degree-n polynomials in N variables, N≥0, compatible under setting the last variable to zero: its graded R-algebra structure, the algebra specialization maps to every finite alphabet, with projection in degree n an isomorphism onto the degree-n symmetric polynomials in N≥n variables, the stable Schur basis, the stable elementary, complete and power-sum families with their specialization identities (p_j specializing to ∑ᵢxᵢʲ for j>0, and no stable p₀), the involution ω, the degreewise Hall form in which the Schur basis is orthonormal and distinct degrees pair to zero, the identity ⟨p_μ,p_ν⟩=δ_(μν)z_μ with z_μ=∏_(j≥1)j^(m_j)m_j! and m_j the multiplicity of j in μ, naturality under coefficient change, and over a ℚ-algebra the presentation of Λ_R as the free polynomial ring on p₁,p₂,…. Section 7.6 supplies over ℂ the degree-n stable Frobenius characteristic from class functions of S_n to Λ_(ℂ,n), sending χ^λ to s_λ, projecting at every N≥n to the finite-variable characteristic of §7.3, and isometric for the bilinear pairing (f,g)=(1/n!)∑_(σ∈S_n)f(σ)g(σ⁻¹), the native `TauCeti.ClassFunction.characterPairing`. The same ring and Hall pairing are the ones of M20P (§2.1, Proposition 2.1, pp.6–7, and §2.3, pp.10–11; M20P line 203 and M20P line 415).
 
-This is the single stable carrier used by the Macdonald admissibility contract; no second symmetric-function carrier is built here. The Hall pairing is used as a perfect pairing on each homogeneous part, and no identification with the full dual of the infinite direct sum is asserted. The degree completion of Λ_R is formed here only under the complete-Adams contract's convergence conditions. Over ℚ in degree two, p₂=s_(2)−s_(1,1) and p₁²=s_(2)+s_(1,1) have norms 2 and 2 and mixed pairing 0, while in one variable both specialize to x² and s_(1,1) specializes to 0 although its stable norm is 1: the stable dimension 2 drops to 1, so the Hall pairing is never transported through a specialization with N<n. Over 𝔽₂, p₂=p₁² while s_(2) and s_(1,1) stay independent, so the power-sum presentation needs rational coefficients. For S₂ the trivial and sign characters have pairing (1−1)/2=0 and self-pairings (1+1)/2=1, matching s_(2) and s_(1,1); multiplying the trivial character by i gives self-pairing −1 on both sides, whereas a Hermitian convention would give +1 and is excluded.
+This is the single stable carrier used by the Macdonald admissibility contract; no second symmetric-function carrier is built here. The Hall pairing is used as a perfect pairing on each homogeneous part, and no identification with the full dual of the infinite direct sum is asserted. The degree completion of Λ_R is formed here only under the convergence conditions of HabiroNahmSeries §5.8. Over ℚ in degree two, p₂=s_(2)−s_(1,1) and p₁²=s_(2)+s_(1,1) have norms 2 and 2 and mixed pairing 0, while in one variable both specialize to x² and s_(1,1) specializes to 0 although its stable norm is 1: the stable dimension 2 drops to 1, so the Hall pairing is never transported through a specialization with N<n. Over 𝔽₂, p₂=p₁² while s_(2) and s_(1,1) stay independent, so the power-sum presentation needs rational coefficients. For S₂ the trivial and sign characters have pairing (1−1)/2=0 and self-pairings (1+1)/2=1, matching s_(2) and s_(1,1); multiplying the trivial character by i gives self-pairing −1 on both sides, whereas a Hermitian convention would give +1 and is excluded.
 
 ### From TauCetiRoadmap.QSeriesPartitionsAndMockModularForms
 

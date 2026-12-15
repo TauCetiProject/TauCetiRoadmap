@@ -1,0 +1,14 @@
+# Progress log: MatroidZetaFunctions
+
+An append-only record of what landed on the MatroidZetaFunctions roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"b07b083c95b2040e7572fe924b8a46d6c84aecfc","prs":[58107],"roadmap":"MatroidZetaFunctions","to_sha":"5979d7ef2c5457804270452c081457ab4442741f"}-->
+## MatroidZetaFunctions: 2026-12-12 to 2026-12-13 (`b07b083` to `5979d7e`)
+
+The roadmap's first construction landed: the maximum-weight initial matroid M_w, as [`Matroid.initial`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/Initial.html#Matroid.initial) (TauCeti#58107). It lives on the same ground set as M, and its bases are exactly the bases of maximum weight ([`Matroid.initial_isBase_iff`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/Initial.html#Matroid.initial_isBase_iff)). It is legitimate because of the exchange theorem for the maximizing family, [`Matroid.isMaxWeightBase_exchange`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/MaxWeightBase.html#Matroid.isMaxWeightBase_exchange), which says the maximum-weight bases satisfy the basis exchange axiom. That theorem rests on a weight-respecting form of symmetric exchange: two maximizing bases can swap elements of equal weight and both stay maximizing ([`Matroid.IsMaxWeightBase.exists_symm_exchange`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/MaxWeightBase.html#Matroid.IsMaxWeightBase.exists_symm_exchange)).
+
+Around the definition comes the behaviour the README asks for. Adding a constant to the weight leaves M_w unchanged, ground set included ([`Matroid.initial_add_const`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/Initial.html#Matroid.initial_add_const)). A constant weight returns M itself. Rank is preserved. Independence in M_w means lying inside some maximizing base. On loops, original loops stay loops ([`Matroid.IsLoop.initial`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/Initial.html#Matroid.IsLoop.initial)), and an element becomes a loop of M_w exactly when no maximizing base contains it ([`Matroid.initial_isLoop_iff`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/Initial.html#Matroid.initial_isLoop_iff)). That loop characterisation is what the Bergman fan, defined as the weights with M_w loopless, will be built on.
+
+Not there yet: the rest of §1.1, meaning the Bergman fan, the flag matroids M_F with their independence from the choice of w, and the direct-sum decomposition. The zeta series themselves have not started either, and they first need a matroid characteristic polynomial, which the tree does not yet contain.

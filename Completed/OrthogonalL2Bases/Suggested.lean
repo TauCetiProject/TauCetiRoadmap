@@ -72,21 +72,21 @@ across (`mapₗᵢ`). -/
 noncomputable def weightL2Isometry {α : Type*} [MeasurableSpace α] (μ : Measure α) (w : α → ℝ)
     (hwpos : ∀ᵐ x ∂μ, 0 < w x) (hwm : AEMeasurable w μ) :
     Lp 𝕜 2 (μ.withDensity (fun x => ENNReal.ofReal (w x))) ≃ₗᵢ[𝕜] Lp 𝕜 2 μ :=
-  TauCeti.weightL2Isometry μ w hwpos hwm
+  TauCeti.weightL2Isometry 𝕜 μ w hwpos hwm
 
 /-- Element-level characterization (anti-vacuity): the isometry is multiplication by `√w`. -/
 theorem weightL2Isometry_apply {α : Type*} [MeasurableSpace α] (μ : Measure α) (w : α → ℝ)
     (hwpos : ∀ᵐ x ∂μ, 0 < w x) (hwm : AEMeasurable w μ)
     (f : Lp 𝕜 2 (μ.withDensity (fun x => ENNReal.ofReal (w x)))) :
     weightL2Isometry (𝕜 := 𝕜) μ w hwpos hwm f =ᵐ[μ] fun x => Real.sqrt (w x) • f x :=
-  TauCeti.weightL2Isometry_apply μ w hwpos hwm f
+  TauCeti.coeFn_weightL2Isometry 𝕜 μ w hwpos hwm f
 
 /-- Inverse direction (multiplication by `(√w)⁻¹`), closing the both-normalizations loop. -/
 theorem weightL2Isometry_symm_apply {α : Type*} [MeasurableSpace α] (μ : Measure α) (w : α → ℝ)
     (hwpos : ∀ᵐ x ∂μ, 0 < w x) (hwm : AEMeasurable w μ) (g : Lp 𝕜 2 μ) :
     (weightL2Isometry (𝕜 := 𝕜) μ w hwpos hwm).symm g
       =ᵐ[μ] fun x => (Real.sqrt (w x))⁻¹ • g x :=
-  TauCeti.weightL2Isometry_symm_apply μ w hwpos hwm g
+  TauCeti.coeFn_weightL2Isometry_symm 𝕜 μ w hwpos hwm g
 
 /-- Transport a Hilbert basis along a linear isometric equivalence. Mathlib has `ofRepr` but no
 `≃ₗᵢ`-transport, so this is a needed (one-line) target.

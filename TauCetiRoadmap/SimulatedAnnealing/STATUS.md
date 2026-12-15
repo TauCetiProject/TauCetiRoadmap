@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"SimulatedAnnealing","to_sha":"ad6103861cb942a2d428fa5809705027a3c65a73","ts":"2026-12-15T01:00:22Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the row-overlap formula δ(κ) = 1 − min Σ_z min(κ(x,{z}), κ(y,{z})) of 1.1","state":"partial"},{"id":"Layer 2","remaining":"products P_(m,n), the block criterion and the Isaacson–Madsen theorem","state":"untouched"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"the block coefficient bound 4.2 and convergence under logarithmic cooling 4.3","state":"partial"}],"readme_sha":"390e2da70d8225ed5879b444c65a81f1afa60d5ffb7fd151f1c34addd015076b","roadmap":"SimulatedAnnealing","to_sha":"ad6103861cb942a2d428fa5809705027a3c65a73"}-->
+# Status: SimulatedAnnealing
+
+This file documents the status of the SimulatedAnnealing roadmap up until `ad61038` (2026-12-15T01:00:22Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 3 is done: Gibbs measures, their concentration at low temperature and their summable variation. Layer 1 is done except for the row-overlap formula. Layer 4 has its first item, the Metropolis kernel with detailed balance, but not the block bound or the logarithmic-cooling summit. Layer 2 (inhomogeneous products, the block criterion and Isaacson–Madsen) has not begun.
+
+### Named results
+
+- **Concentration of Gibbs measures on the global minimisers** — as `β → ∞`, the Gibbs law `π_β` converges in total variation to the uniform law on `argmin U` ([`TauCeti.tendsto_tvDist_gibbs_uniformOn`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gibbs/LowTemperature.html#TauCeti.tendsto_tvDist_gibbs_uniformOn)).
+- **Summable variation of Gibbs laws** — along any nondecreasing sequence of inverse temperatures, consecutive Gibbs laws have summable total variation distances. This is the input the Isaacson–Madsen theorem needs for the annealing chain ([`TauCeti.summable_tvDist_gibbs`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gibbs/LowTemperature.html#TauCeti.summable_tvDist_gibbs)).
+- **Detailed balance for the Metropolis kernel** — for a symmetric proposal, the Metropolis kernel at inverse temperature `β` is reversible with respect to `π_β` ([`TauCeti.isReversible_metropolis`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gibbs/Metropolis.html#TauCeti.isReversible_metropolis)). So `π_β` is stationary for it ([`TauCeti.invariant_metropolis`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gibbs/Metropolis.html#TauCeti.invariant_metropolis)).
+- **Dobrushin's contraction** — after `t` steps, the distance between two evolved laws is at most their initial distance times the worst-case distance between point starts. At `t = 1` that factor is Dobrushin's coefficient, so this is 1.2 ([`ProbabilityTheory.Kernel.tvDist_pow_comp_le_mul_tvBetweenStarts`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Mixing.html#ProbabilityTheory.Kernel.tvDist_pow_comp_le_mul_tvBetweenStarts)).
+- **Submultiplicativity of Dobrushin's coefficient** — `δ(κη) ≤ δ(κ) δ(η)` for two different kernels ([`ProbabilityTheory.Kernel.dobrushinCoeff_comp_le`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Mixing.html#ProbabilityTheory.Kernel.dobrushinCoeff_comp_le)). It extends to finite lists of Markov kernels ([`dobrushinCoeff_list_prod_le`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Dobrushin.html#ProbabilityTheory.Kernel.dobrushinCoeff_list_prod_le)).
+
+### Notable definitions and infrastructure
+
+- **The Metropolis kernel** — from `x` it moves to `y` with probability `q x y · exp(−β (U y − U x)⁺)` and otherwise stays put. It is Markov for `β ≥ 0`, and for a symmetric proposal it equals the Metropolis–Hastings kernel of the weights `exp(−βU)`. Layer 4's annealing chain is built from it ([`TauCeti.metropolis`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gibbs/Metropolis.html#TauCeti.metropolis), [`TauCeti.metropolis_eq_metropolisHastingsKernel`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gibbs/Metropolis.html#TauCeti.metropolis_eq_metropolisHastingsKernel)).
+- **The accept–reject kernel** — the general kernel of a proposal matrix and an acceptance matrix, with a Markov criterion. Both the Metropolis and the Metropolis–Hastings kernels are instances of it ([`TauCeti.acceptRejectKernel`](https://taucetiproject.org/docs/TauCeti/Probability/Kernel/Matrix/AcceptReject.html#TauCeti.acceptRejectKernel)).
+- **The column-minimum bound** — Dobrushin's coefficient is at most one minus the sum of the column minima. This is the tool for 4.2's bound on a block of Metropolis kernels ([`ProbabilityTheory.Kernel.dobrushinCoeff_le_one_sub_sum_iInf`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Dobrushin.html#ProbabilityTheory.Kernel.dobrushinCoeff_le_one_sub_sum_iInf)).
+
+### Roadmap coverage
+
+**Layer 3** is done: 3.1, 3.2 and 3.3 have all landed. **Layer 1** is done except for one item of 1.1, the row-overlap formula `δ(κ) = 1 − min Σ_z min(κ(x,{z}), κ(y,{z}))`. Submultiplicativity (1.3) and the column-minimum bound were already proved. The previous report listed two more items as open, but the tree has both: the zero characterisation `δ(κ) = 0` iff all rows agree ([`tvBetweenStarts_one_eq_zero_iff`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Mixing.html#ProbabilityTheory.Kernel.tvBetweenStarts_one_eq_zero_iff)) and Dobrushin's contraction (1.2), in its `t`-step form. **Layer 4** is partial. 4.1 is done: the kernel is Markov, reversible and stationary for `π_β`, and at `β = 0` it equals the proposal. The block bound 4.2 and the convergence theorem 4.3 are not in the tree. **Layer 2** is untouched: a search finds no inhomogeneous products, no weak or strong ergodicity and no Isaacson–Madsen theorem.
+
+## The frontier
+
+- **Inhomogeneous products (2.1) and the block criterion (2.2)** — define `P_(m,n)` and prove Chapman–Kolmogorov and that `n ↦ δ(P_(m,n))` is nonincreasing. Then prove the block characterisation of weak ergodicity. Submultiplicativity and the contraction are already available.
+- **The block bound for Metropolis kernels (4.2)** — bound the column-`z` entries of a product of `r` Metropolis kernels along proposal-graph paths, then apply the column-minimum bound. Both inputs, 4.1 and the column-minimum bound, are in place.
+- **The Isaacson–Madsen theorem (2.3)** — strong ergodicity from weak ergodicity plus summable variation of the stationary laws. It waits on 2.1 and 2.2.
+- **The row-overlap formula (1.1)** — the last Layer 1 item. Total variation as a sum over points is available, and no later layer depends on it.
+- **Convergence under logarithmic cooling (4.3)** — the summit. It combines 2.2, 2.3, 3.2, 3.3, 4.1 and 4.2, and of these 3.2, 3.3 and 4.1 are proved.
