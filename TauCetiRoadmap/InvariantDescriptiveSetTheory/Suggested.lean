@@ -487,8 +487,9 @@ def IsCBER (E : Setoid W) : Prop := MeasurableSet (graph E) ∧ ∀ x, {y | E x 
 /-- `E` is **aperiodic** when every class is infinite. -/
 def IsAperiodic (E : Setoid W) : Prop := ∀ x, {y | E x y}.Infinite
 
-/-- §2.1: the orbit relation of a Borel action of a countable group is a countable Borel
-equivalence relation. -/
+/-- §2.1: the orbit relation of a Borel action of a countable group, every `x ↦ g • x`
+measurable, is a countable Borel equivalence relation. For a countable group with the σ-algebra of
+all subsets this hypothesis is `MeasurableSMul₂`, the README's notion of a Borel action. -/
 theorem isCBER_orbitRel {Γ : Type} [Group Γ] [Countable Γ] [MulAction Γ W]
     (hΓ : ∀ g : Γ, Measurable fun x : W => g • x) : IsCBER (MulAction.orbitRel Γ W) := by
   sorry
@@ -507,9 +508,17 @@ theorem exists_vanishing_markers {E : Setoid W} (hE : IsCBER E) (hap : IsAperiod
       (∀ n x, ∃ y ∈ A n, E x y) ∧ ⋂ n, A n = ∅ := by
   sorry
 
-/-- The **shift relation** of a group `Γ` on `Γ → Bool`: `p` and `q` are related when
+/-- §2.3 (**disjoint markers**): an aperiodic countable Borel equivalence relation has a sequence
+of pairwise disjoint Borel complete sections. Route: re-index the depths of vanishing markers class
+by class. -/
+theorem exists_disjoint_markers {E : Setoid W} (hE : IsCBER E) (hap : IsAperiodic E) :
+    ∃ B : ℕ → Set W, (∀ n, MeasurableSet (B n)) ∧ (∀ m n, m ≠ n → Disjoint (B m) (B n)) ∧
+      ∀ n x, ∃ y ∈ B n, E x y := by
+  sorry
+
+/-- The **shift relation** of a group `Γ` on `Γ → α`: `p` and `q` are related when
 `q = p (g⁻¹ * ·)` for some `g`. -/
-def shiftRel (Γ : Type) [Group Γ] : Setoid (Γ → Bool) where
+def shiftRel (Γ α : Type) [Group Γ] : Setoid (Γ → α) where
   r p q := ∃ g : Γ, ∀ h, q h = p (g⁻¹ * h)
   iseqv :=
     { refl := fun p => ⟨1, fun h => by simp⟩
@@ -522,10 +531,31 @@ def IsUniversalCBER (E : Setoid W) : Prop :=
   IsCBER E ∧ ∀ (V : Type) [MeasurableSpace V] [StandardBorelSpace V] (F : Setoid V),
     IsCBER F → F.BorelReducible E
 
-/-- §2.4 (**`E∞`**, Dougherty–Jackson–Kechris): the shift relation of the free group on two
-generators is universal. -/
-theorem isUniversalCBER_shiftRel_freeGroup : IsUniversalCBER (shiftRel (FreeGroup (Fin 2))) := by
+/-- §2.4: the shift relation of a countable group with values in a standard Borel space is a
+countable Borel equivalence relation. -/
+theorem isCBER_shiftRel (Γ α : Type) [Group Γ] [Countable Γ] [MeasurableSpace α]
+    [StandardBorelSpace α] : IsCBER (shiftRel Γ α) := by
   sorry
+
+/-- §2.4 (**`E∞`**): the shift of the free group on countably many generators on
+`(ℕ → Bool)`-valued functions is universal (CBER, p. 63, with Feldman–Moore). -/
+theorem isUniversalCBER_shiftRel_freeGroup_nat :
+    IsUniversalCBER (shiftRel (FreeGroup ℕ) (ℕ → Bool)) := by
+  sorry
+
+/-- §2.4: the `(ℕ → Bool)`-valued shift of `Γ` reduces to the `Bool`-valued shift of `Γ × ℤ`.
+Route: `q (g, n) = p g n` for `n ≥ 0`, with the marker `true` at `-1` and `false` below. -/
+theorem borelReducible_shiftRel_prod_int (Γ : Type) [Group Γ] :
+    (shiftRel Γ (ℕ → Bool)).BorelReducible (shiftRel (Γ × Multiplicative ℤ) Bool) := by
+  sorry
+
+/-- §2.4: the `Bool`-valued shift of the product of the free group on countably many generators
+with `ℤ` is universal. -/
+theorem isUniversalCBER_shiftRel_freeGroup_nat_prod_int :
+    IsUniversalCBER (shiftRel (FreeGroup ℕ × Multiplicative ℤ) Bool) :=
+  ⟨isCBER_shiftRel _ _, fun V _ _ F hF =>
+    (isUniversalCBER_shiftRel_freeGroup_nat.2 V F hF).trans
+      (borelReducible_shiftRel_prod_int _)⟩
 
 end CBER
 
