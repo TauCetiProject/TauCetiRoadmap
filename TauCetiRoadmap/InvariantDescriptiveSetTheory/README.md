@@ -55,7 +55,8 @@ decomposing an analytic equivalence relation into `ℵ₁` Borel ones and fusing
 sharpness. Layer 2 builds countable Borel equivalence relations through Feldman–Moore, markers and
 `E∞`. Layer 3 is hyperfiniteness and its classification up to bireducibility. Layer 4 is Polish
 group actions: orbits, Effros's theorem, smoothness criteria and universal `G`-spaces. Layer 5 is
-Hjorth's turbulence, with the `c₀` example.
+Hjorth's turbulence: generic ergodicity for `E_c`, its transfer to isomorphism of countable
+structures, Hjorth's theorem and the `c₀` example.
 
 ## Conventions
 
@@ -761,12 +762,14 @@ Theorem 2.5).
 
 For a Polish `G`-space, open `U ⊆ X` and open symmetric `V ∋ 1`, the *local orbit* `O(x, U, V)`
 is the set of points reached from `x` by finitely many steps `a ↦ g • a` with `g ∈ V`, every point
-along the way in `U`. A point `x` is *turbulent* when every `O(x, U, V)` with `x ∈ U` has nonempty
-interior, and the action is *turbulent* when every orbit is meagre and some dense orbit is
-turbulent (KTD, Definitions 2.9–2.11). Prove that turbulence of a point depends only on its orbit,
-and the path criterion: if every `U` in a neighbourhood basis of `x` and every nonempty open
-`W ⊆ U` admit a continuous path `g_t` in `G` with `g_0 = 1`, `g_1 • x ∈ W` and `g_t • x ∈ U` for
-all `t`, then `x` is turbulent (KTD, Proposition 2.13).
+along the way in `U`. A point `x` is *turbulent* when for every open `U ∋ x` and every such `V`
+the closure of `O(x, U, V)` has nonempty interior, that is, `O(x, U, V)` is somewhere dense. The
+action is *turbulent* when every orbit is meagre and some dense orbit is turbulent (KTD,
+Definitions 2.9–2.11, p. 13). Prove that turbulence of a point depends only on its orbit, and
+the path criterion: if every `U` in a neighbourhood basis of `x` and every nonempty open `W ⊆ U`
+admit a continuous path `g_t` in `G` with `g_0 = 1`, `g_1 • x ∈ W` and `g_t • x ∈ U` for all `t`,
+then `O(x, U, V)` is dense in `U` for those `U`, so `x` is turbulent (KTD, Proposition 2.13). For
+an arbitrary open `U ∋ x`, a basic `U' ⊆ U` containing `x` has `O(x, U', V) ⊆ O(x, U, V)`.
 
 *Needs:* §4.1.
 
@@ -774,26 +777,127 @@ all `t`, then `x` is turbulent (KTD, Proposition 2.13).
 
 - With `U = X` and `V = G` the local orbit is the orbit (KTD, Remark 2.10).
 - `ℤ` acting on itself by translation is not turbulent: its orbit is not meagre.
+- The closure matters. In a turbulent action on a Polish space every local orbit lies in a meagre
+  orbit and so has empty interior; asking the local orbit itself to have nonempty interior would
+  make no action turbulent. For `c₀` acting on `ℝ^ℕ` (§5.6), `O(x, x + C, V)` lies in the meagre
+  coset `x + c₀`, while its closure contains `x + C`.
 
-### 5.3 Hjorth's theorem
+### 5.3 Generic ergodicity for `E_c`
+
+`E_c` on `ℕ → (ℕ → Bool)` relates two sequences with the same set of entries. An equivalence
+relation `E` on a Polish space is *generically `E_c`-ergodic* when every Borel homomorphism from
+`E` to `E_c` sends a comeagre set into one class (KTD, Definition 2.16, which allows Baire
+measurable homomorphisms; the Borel ones are what §5.4 uses). Prove:
+
+- a generically `E_c`-ergodic `E` is generically ergodic: an invariant Borel set is meagre or
+  comeagre, by the homomorphism to the constant sequences `0` and `1`;
+- `isGenericallyEcErgodic_of_isTurbulent`: the orbit relation of a turbulent Polish `G`-space is
+  generically `E_c`-ergodic (KTD, Theorem 2.19, due to Hjorth, with a proof following Kechris).
+  Route, KTD's proof: for a homomorphism `f`, continuous on a dense `G_δ` set (Tau Ceti
+  `Measurable.exists_isGδ_mem_residual_continuousOn`), let `A(x)` be the set of entries of `f x`
+  and `A` the set of reals lying in `A(x)` for comeagre many `x`. Step 1: `A` is countable, since
+  it is Borel by the Montgomery–Novikov theorem and, if uncountable, contains a Cantor set `D`,
+  and Kuratowski–Ulam would give some `x` with `A(x)` uncountable. Step 2: `A(x) = A`
+  for comeagre many `x`. Otherwise the invariant set `{x | A ⊊ A(x)}` is comeagre; at a generic
+  `x` pick `a ∉ A` and an index `l` with `f(g • x) l = a` for comeagre many `g` near `1`, take a
+  generic `y` with `a ∉ A(y)` whose orbit meets every `O(x, U, V)`, which turbulence provides, and
+  follow local orbits from `x` to points `z_i → z` in the orbit of `y`, with `f(z_i) l = a`;
+  continuity gives `f z l = a`, contradicting `a ∉ A(z) = A(y)`. KTD writes out the countable
+  family of comeagre sets that makes "generic" precise.
+
+*Needs:* §§4.3, 5.2; Tau Ceti `Measurable.exists_isGδ_mem_residual_continuousOn`,
+`MeasurableSet.setOf_not_isMeagre_inter_prodMk_left`, `IsMeagre.eventually_isMeagre_curry_left`,
+`TauCeti.eventually_eventually_left_of_mem_residual`,
+`MulAction.isMeagre_or_mem_residual_of_orbitRel_invariant`.
+
+**Checks.**
+
+- Equality on Cantor space is not generically `E_c`-ergodic: the identity, as the constant
+  sequence of its argument, is a homomorphism whose classes are singletons.
+- `E₀` is not generically `E_c`-ergodic: sending `x` to an enumeration of its class is a Borel
+  reduction to `E_c`, and the classes are meagre. So the translation action of `(ℤ/2ℤ)^(<ℕ)` on
+  Cantor space, whose orbit relation is `E₀`, is not turbulent; its local orbits for
+  `V = {1}` are points.
+
+### 5.4 From `E_c` to isomorphism of countable structures
+
+Prove `exists_residual_isoSetoid_of_isGenericallyEcErgodic`: if `E` on a Polish space is
+generically `E_c`-ergodic, every Borel homomorphism `f` from `E` to isomorphism of codes of
+`universalLanguage` on `ℕ` sends a comeagre set into one isomorphism class. KTD, Theorem 2.18,
+states this, citing Hjorth (2000, 3.21) and Kechris (2002, 12.3), without proof. The route below
+is derived here from Tau Ceti's Scott analysis; it is not taken from those sources.
+
+1. **Analytic sets have the Baire property** (`baireMeasurableSet_of_analyticSet`,
+   Lusin–Sierpiński; Kechris CDST 21.6 and 29.5, unverified). Route: write a nonempty analytic
+   `A` as the range of a continuous `φ` on Baire space and put `A_s = φ '' N_s`. For any set `S`,
+   the set `S ∪ (closure S \ ⋃ {W basic open | S ∩ W meagre})` has the Baire property, contains
+   `S`, and every subset of it with the Baire property disjoint from `S` is meagre; call it the
+   hull of `S`. Take hulls `H_s` of the `A_s`. If `y ∈ H_[] \ A`, the branch argument gives `s`
+   with `y ∈ H_s \ ⋃ n, H_(s ++ [n])`: otherwise a branch `z` has `y ∈ closure (A_(z|n))` for every
+   `n`, so `y = φ z ∈ A`. Each `H_s \ ⋃ n, H_(s ++ [n])` has the Baire property and misses
+   `A_s = ⋃ n, A_(s ++ [n])`, so it is meagre, and `H_[] \ A` is meagre.
+2. **A comeagre bound on Scott ranks.** Let `f` be continuous on a dense `G_δ` set `C`. For each of
+   the countably many pairs `i = (a, b)` of tuples of `ℕ` of equal length, let `T(x, i)` be the
+   forced back-and-forth tree (CountableStructureSpaces §4.4) of the expansions of `f x` by the
+   constants `a` and `b`, written as unary predicates. Its node sets are closed in `C`, and it is
+   well-founded iff no automorphism of `f x` sends `a` to `b`. So
+   `P_i = {x ∈ C | T(x, i) well-founded}` is coanalytic, and by step 1 contains a Borel `B_i`
+   with `P_i \ B_i` meagre. By the boundedness theorem (CountableStructureSpaces Layer 3) the
+   heights of `T(x, i)` for `x ∈ B_i` are below some `γ_i < ω₁`. Let `γ = sup_i γ_i < ω₁`. For
+   `x` outside the meagre set `⋃ i, P_i \ B_i`, any two tuples of `f x` that are back-and-forth
+   equivalent at level `γ` are automorphic (`lt_treeHeight_bfTree`), so `f x` self-stabilizes at
+   `γ` and has Scott height at most `γ + ω` (Tau Ceti
+   `scottHeight_le_selfStabilizationOrdinal_add_omega0`). The comparison of the levels of the
+   expanded structures with those of the tuples is proved here.
+3. **Back-and-forth types are generically constant.** By induction on `α < ω₁`: there is an
+   invariant comeagre Borel set `C_α` such that for `x, y ∈ C_α` every tuple of `f x` is
+   back-and-forth equivalent at level `α` to a tuple of `f y`. Fix `x₀ ∈ C_α` and list its tuples
+   `t_k`. At `α = 0` code a tuple by its atomic type, a real. For `x ∈ C_α` code a tuple `b` of `f
+   x` by the least `k` with `b` equivalent at level `α` to `t_k`, together with the set of `j` such
+   that some one-point extension of `b` is equivalent at level `α` to `t_j`; these codes determine
+   level `α + 1`. The countable set of codes of the tuples of `f x` is a Borel homomorphism from `E`
+   to `E_c` (`measurableSet_setOf_bfEquiv`), so it is constant on a comeagre invariant set, which
+   with `C_α` gives `C_(α+1)`. At a limit `λ`, code each tuple by the sequence, over the countably
+   many `α < λ`, of its least indices at level `α`, and apply `E_c`-ergodicity again.
+4. **Conclusion.** For `x, y` in `C_(γ+ω)` outside the meagre set of step 2, `f x` and `f y` are
+   back-and-forth equivalent at level `γ + ω` and `f x` has Scott height at most `γ + ω`, so they
+   are isomorphic (`nonempty_equiv_of_bfEquiv_of_scottHeight_le`).
+
+Step 2 is what makes a countable level suffice. Without it one would need a single `x` in
+`C_α` for some `α` above the Scott height of `f x`; if every stratum of the Scott height were
+meagre, the space would be a union of `ℵ₁` meagre sets, which ZFC does not exclude.
+
+*Needs:* §§5.1, 5.3; CountableStructureSpaces Layer 3 (`analytic_treeHeight_bounded`), §4.4
+(`bfTree`, `isClosed_setOf_mem_bfTree`, `body_bfTree_nonempty_iff`, `lt_treeHeight_bfTree`); Tau
+Ceti `Measurable.exists_isGδ_mem_residual_continuousOn`, `measurableSet_setOf_bfEquiv`,
+`scottHeight_le_selfStabilizationOrdinal_add_omega0`,
+`nonempty_equiv_of_bfEquiv_of_scottHeight_le`; Mathlib `BaireMeasurableSet`, `residual`.
+
+**Checks.**
+
+- An analytic set of codes need not have bounded Scott heights: the coded well-orders of all
+  countable types form a Borel set. Step 2 bounds the heights only off a meagre set, through
+  the Baire property of the coanalytic sets `P_i`.
+- For `E = ⊤`, every homomorphism to isomorphism is constant up to isomorphism, and the
+  conclusion holds on the whole space.
+
+### 5.5 Hjorth's theorem
 
 Prove `not_isClassifiable_of_isTurbulent`: the orbit relation of a turbulent Polish `G`-space is
 not classifiable by countable structures, and neither is any `E` to which it is Borel reducible
-(KTD, Theorem 2.8, due to Hjorth). Route: a turbulent action is generically `E_c`-ergodic, where
-`E_c` identifies sequences in Cantor space with the same set of entries (KTD, Theorem 2.19); this
-makes it generically ergodic for the orbit relation of every Borel `S∞`-space (KTD,
-Theorem 2.18); a Borel reduction to such an orbit relation would then put a comeagre set in one
-orbit, while orbits are meagre.
+(KTD, Theorem 2.8, due to Hjorth). Route: a Borel reduction `f` to isomorphism of codes is a
+homomorphism, so by §§5.3–5.4 it sends a comeagre set into one isomorphism class; being a
+reduction, it then puts that comeagre set in one orbit, while orbits are meagre and the space is
+nonempty and Baire. This step is proved in `Suggested.lean`.
 
-*Needs:* §§4.3, 5.1, 5.2; Tau Ceti `IsMeagre.eventually_isMeagre_curry_left`,
-`TauCeti.eventually_eventually_left_of_mem_residual`.
+*Needs:* §§5.1, 5.3, 5.4.
 
 **Checks.**
 
 - `S∞` has no turbulent action (KTD, Remark 2.15), consistently with §5.1: orbit relations of
   Borel `S∞`-spaces are classifiable by countable structures.
 
-### 5.4 The `c₀` example
+### 5.6 The `c₀` example
 
 Let `c₀` be Mathlib's `ZeroAtInftyContinuousMap ℕ ℝ` with the sup norm, acting on `ℕ → ℝ` with the
 product topology by translation. Prove that `c₀` is separable (rational sequences of finite support
@@ -803,21 +907,24 @@ the basic neighbourhoods `x + C`, `C` convex open, and the paths `t ↦ t • g`
 Deduce `not_isClassifiable_cZero`: the relation `x - y ∈ c₀` on `ℕ → ℝ` is not classifiable by
 countable structures.
 
-*Needs:* §§5.2–5.3; Mathlib `ZeroAtInftyContinuousMap`.
+*Needs:* §§5.2, 5.5; Mathlib `ZeroAtInftyContinuousMap`.
 
 **Checks.**
 
 - The constant sequence `1` is not in `c₀`, so `0` and `1` lie in distinct orbits.
 - `c₀` is dense in `ℕ → ℝ` for the product topology, so every orbit is dense.
+- `isTurbulent_cZero` is not vacuous: by the Check of §5.2 the local orbits have empty interior,
+  and the closures of local orbits contain the sets `x + C`.
 
 ### Examples
 
-- Translation by `c₀` on `ℝ^ℕ`, by §5.4.
+- Translation by `c₀` on `ℝ^ℕ`, by §5.6.
 
 ### Dependencies
 
-§5.1 uses CountableStructureSpacesPartII §§4.1–4.2; §5.2 uses §4.1; §5.3 uses §§4.3, 5.1, 5.2;
-§5.4 uses §§5.2–5.3.
+§5.1 uses CountableStructureSpacesPartII §§4.1–4.2; §5.2 uses §4.1; §5.3 uses §§4.3, 5.2; §5.4
+uses §§5.1, 5.3 and CountableStructureSpaces Layer 3 and §4.4; §5.5 uses §§5.1, 5.3, 5.4; §5.6
+uses §§5.2, 5.5.
 
 ## Scope and ownership
 

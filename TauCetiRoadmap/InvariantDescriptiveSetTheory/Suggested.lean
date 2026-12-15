@@ -29,7 +29,8 @@ Definitions:
 * `IsCBER`, `IsAperiodic`, the shift relation `shiftRel` and `IsUniversalCBER` (Layer 2);
   `IsHyperfinite` (§3.1);
 * `localOrbit`, `IsTurbulentPoint`, `IsTurbulent` and `IsClassifiableByCountableStructures`
-  (§§5.1–5.2), and the translation action of `c₀` on `ℝ^ℕ` (§5.4).
+  (§§5.1–5.2), `ecSetoid` and `IsGenericallyEcErgodic` (§5.3), and the translation action of
+  `c₀` on `ℝ^ℕ` (§5.6).
 
 Proved here:
 * `exists_measurableSet_comp_subset`: one approximation step, from two applications of Lusin
@@ -673,10 +674,12 @@ variable (G : Type) [Group G] [TopologicalSpace G] {P : Type} [TopologicalSpace 
 def localOrbit (x : P) (U : Set P) (V : Set G) : Set P :=
   {y | Relation.ReflTransGen (fun a b => a ∈ U ∧ b ∈ U ∧ ∃ g ∈ V, g • a = b) x y}
 
-/-- `x` is a **turbulent point**: every local orbit of `x` has nonempty interior. -/
+/-- `x` is a **turbulent point**: the closure of every local orbit of `x` has nonempty interior
+(KTD, Definition 2.11). Without the closure no action on a Baire space with meagre orbits would
+have a turbulent point, a local orbit lying in its orbit. -/
 def IsTurbulentPoint (x : P) : Prop :=
   ∀ U : Set P, IsOpen U → x ∈ U → ∀ V : Set G, IsOpen V → (1 : G) ∈ V → V⁻¹ = V →
-    (interior (localOrbit G x U V)).Nonempty
+    (interior (closure (localOrbit G x U V))).Nonempty
 
 /-- The action is **turbulent**: every orbit is meagre and some dense orbit is turbulent. -/
 def IsTurbulent (P : Type) [TopologicalSpace P] [MulAction G P] : Prop :=
@@ -691,12 +694,62 @@ def IsClassifiableByCountableStructures {Y : Type} [MeasurableSpace Y] (E : Seto
 
 variable {G}
 
-/-- §5.3 (**Hjorth**): the orbit relation of a turbulent Polish group action on a Polish space is
-not classifiable by countable structures. -/
+/-- `E_c`: sequences of points of Cantor space with the same set of entries. -/
+def ecSetoid : Setoid (ℕ → ℕ → Bool) := Setoid.ker Set.range
+
+/-- §5.3: `E` is **generically `E_c`-ergodic**: every Borel homomorphism from `E` to `E_c` sends a
+comeagre set into one class. -/
+def IsGenericallyEcErgodic [MeasurableSpace P] (E : Setoid P) : Prop :=
+  ∀ f : P → ℕ → ℕ → Bool, Measurable f → (∀ x y, E x y → ecSetoid (f x) (f y)) →
+    ∃ c, ∀ᶠ x in residual P, ecSetoid (f x) c
+
+/-- §5.3 (**Hjorth**, KTD Theorem 2.19): a turbulent action is generically `E_c`-ergodic. -/
+theorem isGenericallyEcErgodic_of_isTurbulent [IsTopologicalGroup G] [PolishSpace G]
+    [PolishSpace P] [ContinuousSMul G P] [MeasurableSpace P] [BorelSpace P] (h : IsTurbulent G P) :
+    IsGenericallyEcErgodic (MulAction.orbitRel G P) := by
+  sorry
+
+/-- §5.4 (**Lusin–Sierpiński**): an analytic subset of a Polish space has the Baire property. -/
+theorem baireMeasurableSet_of_analyticSet {Z : Type} [TopologicalSpace Z] [PolishSpace Z]
+    {s : Set Z} (hs : AnalyticSet s) : BaireMeasurableSet s := by
+  sorry
+
+/-- §5.4 (**transfer to isomorphism**, KTD Theorem 2.18): for a generically `E_c`-ergodic `E`,
+every Borel homomorphism to isomorphism of codes sends a comeagre set into one isomorphism class.
+Route: a Scott-height bound on a comeagre set, from the Baire property of the coanalytic sets
+where forced back-and-forth trees are well-founded and the boundedness theorem; then constancy
+of back-and-forth types at each countable level by `E_c`-ergodicity. -/
+theorem exists_residual_isoSetoid_of_isGenericallyEcErgodic [PolishSpace P] [MeasurableSpace P]
+    [BorelSpace P] {E : Setoid P} (hE : IsGenericallyEcErgodic E)
+    {f : P → TauCeti.RelationalConfiguration universalLanguage ℕ} (hf : Measurable f)
+    (hhom : ∀ x y, E x y → isoSetoid universalLanguage ℕ (f x) (f y)) :
+    ∃ c, ∀ᶠ x in residual P, isoSetoid universalLanguage ℕ (f x) c := by
+  sorry
+
+/-- §5.5 (**Hjorth**): the orbit relation of a turbulent Polish group action on a Polish space is
+not classifiable by countable structures. A reduction sends a comeagre set into one isomorphism
+class (§§5.3–5.4), so that set lies in one orbit, which is meagre. -/
 theorem not_isClassifiable_of_isTurbulent [IsTopologicalGroup G] [PolishSpace G] [PolishSpace P]
     [ContinuousSMul G P] [MeasurableSpace P] [BorelSpace P] (h : IsTurbulent G P) :
     ¬ IsClassifiableByCountableStructures (MulAction.orbitRel G P) := by
-  sorry
+  intro hcl
+  obtain ⟨f, hf, hred⟩ := Setoid.borelReducible_iff.1 hcl
+  obtain ⟨c, hc⟩ := exists_residual_isoSetoid_of_isGenericallyEcErgodic
+    (isGenericallyEcErgodic_of_isTurbulent h) hf fun x y hxy => (hred x y).1 hxy
+  obtain ⟨x₀, -, -⟩ := h.2
+  have : Nonempty P := ⟨x₀⟩
+  obtain ⟨x₁, hx₁⟩ := (dense_of_mem_residual hc).nonempty
+  have horb : MulAction.orbit G x₁ ∈ residual P := by
+    refine Filter.mem_of_superset hc fun x hx => ?_
+    have hxx : MulAction.orbitRel G P x x₁ :=
+      (hred x x₁).2 ((isoSetoid universalLanguage ℕ).trans hx
+        ((isoSetoid universalLanguage ℕ).symm hx₁))
+    exact MulAction.orbitRel_apply.1 hxx
+  have hm : (MulAction.orbit G x₁)ᶜ ∈ residual P := h.1 x₁
+  have hempty : (∅ : Set P) ∈ residual P := by
+    simpa using Filter.inter_mem horb hm
+  obtain ⟨_, hy⟩ := (dense_of_mem_residual hempty).nonempty
+  exact hy
 
 /-- The Banach space `c₀` of real sequences tending to `0`, with the sup norm. -/
 abbrev CZero := ZeroAtInftyContinuousMap ℕ ℝ
@@ -711,11 +764,11 @@ instance : MulAction (Multiplicative CZero) (ℕ → ℝ) where
       (Multiplicative.toAdd v : CZero) n + ((Multiplicative.toAdd w : CZero) n + x n) by
     simp [add_assoc]
 
-/-- §5.4 (**the example**): translation by `c₀` on `ℝ^ℕ` is turbulent. -/
+/-- §5.6 (**the example**): translation by `c₀` on `ℝ^ℕ` is turbulent. -/
 theorem isTurbulent_cZero : IsTurbulent (Multiplicative CZero) (ℕ → ℝ) := by
   sorry
 
-/-- §5.4: the relation `x - y ∈ c₀` on `ℝ^ℕ` is not classifiable by countable structures. -/
+/-- §5.6: the relation `x - y ∈ c₀` on `ℝ^ℕ` is not classifiable by countable structures. -/
 theorem not_isClassifiable_cZero :
     ¬ IsClassifiableByCountableStructures (MulAction.orbitRel (Multiplicative CZero) (ℕ → ℝ)) := by
   sorry
