@@ -4,18 +4,18 @@
 the index transform whose kernel is the conical function: a Legendre function of complex degree
 `−1/2 + iτ`, integrated against `f` in its argument and inverted by an integral over `τ` with the
 weight `τ tanh(πτ)`. For the kernel it proves Mehler's cosine integral at every complex degree and
-order, Mehler's sine integral, the Abel pair and the cosine inversion of Mehler's integral. For the
-transform it proves absolute convergence under `∫₁^∞ P_{−1/2}(x) |f(x)| dx < ∞`, the factorization
-through the Abel integral of order `1/2` and the Fourier cosine transform, and the classical pairs:
-the exponential, the Stieltjes kernel `(x + t)⁻¹` and the expansion of `(x + cos β)^{−1/2}`. It
-proves the Mehler–Fock theorem, pointwise inversion at points of bounded variation, inversion when
-the transform is integrable, and the agreement of the unitary `L²` transform with `𝓜` on
-`L¹(P_{−1/2} dx)` with its truncated inverse. It then treats the
+every complex order `−μ` with `Re μ > −1/2`, Mehler's sine integral, the Abel pair and the cosine
+inversion of Mehler's integral. For the transform it proves absolute convergence under
+`∫₁^∞ P_{−1/2}(x) |f(x)| dx < ∞`, the factorization through the Abel integral of order `1/2` and the
+Fourier cosine transform, and the classical pairs: the exponential, the Stieltjes kernel `(x + t)⁻¹`
+and the expansion of `(x + cos β)^{−1/2}`. It proves the Mehler–Fock theorem, pointwise inversion at
+points of bounded variation, inversion when the transform is integrable, and the agreement of the
+unitary `L²` transform with `𝓜` on `L¹(P_{−1/2} dx)` with its truncated inverse. It then treats the
 generalized transform with the associated Legendre function of order `μ` as kernel: its
 factorization through a fractional integral of order `1/2 − μ`, an exponential pair, and its
 inversion. It ends with two bridges: the Mehler–Fock transform as a composition of the Hankel and
-Kontorovich–Lebedev transforms, through an index integral of a product of Bessel functions, and
-the Olevskii transform as a Jacobi transform.
+Kontorovich–Lebedev transforms, through an index integral of a product of Bessel functions, and the
+Olevskii transform as a Jacobi transform.
 
 The roadmap is a synthesis of several sources: Lebedev for the Mehler–Fock theorem; Sneddon for
 Mehler's integrals, Fock's operational rules and the pairs; Yakubovich for the composition with
@@ -103,7 +103,7 @@ The layers are in build order: each layer needs only earlier layers and the supp
 `φ^{(α,−1/2)}_λ(t) = F((α + 1/2 + iλ)/2, (α + 1/2 − iλ)/2; α + 1; −sinh² t)`. The quadratic
 transformation `F(a, b; a + b + 1/2; 4z(1 − z)) = F(2a, 2b; a + b + 1/2; z)` at `z = −sinh²(t/2)`
 (SpecialFunctionsHypergeometric §7.1) and Euler's transformation
-`F(a, b; c; z) = (1 − z)^{c−a−b} F(c − a, c − b; c; z)` (its §4.1 or 5.1) turn the second into
+`F(a, b; c; z) = (1 − z)^{c−a−b} F(c − a, c − b; c; z)` (DLMF 15.8.1, its §5.1) turn the second into
 `cosh^{−2α}(t/2) F(1/2 − iλ, 1/2 + iλ; α + 1; −sinh²(t/2))`, which is the first with `ν = −1/2 − iλ`
 (and `P_ν = P_{−ν−1}`), `2 sinh(t/2) cosh(t/2) = sinh t`. Mehler's integral: for real `μ > −1/2` and
 `ν = −1/2 + iλ` with complex `λ`, that is for every complex `ν`, it is the kernel form of the Abel
@@ -131,7 +131,7 @@ order `μ` on `(1, ∞)` is the counterpart of the Mehler–Dirichlet integral D
 SpecialFunctionsLegendre §8.2 for the Ferrers function on `(−1, 1)`; both stay with that roadmap.
 
 *Needs:* SpecialFunctionsLegendre §§1.1–1.2, 8.3, 11.2; SpecialFunctionsRankOneSymmetricSpaces
-§§0.1, 1.3; SpecialFunctionsHypergeometric §§1.4, 4.1, 7.1.
+§§0.1, 1.3; SpecialFunctionsHypergeometric §§1.4, 5.1, 7.1.
 
 **Checks.**
 - `conicalP`: `P_{−1/2+0.8i}(cosh 0.9) = 0.83316 90033`, the value of
@@ -266,7 +266,7 @@ for `(1 − t)/2 ∉ [1, ∞)`. The identity theorem extends the pair from `t > 
 expansion: insert Mehler's integral and use Fubini (absolute convergence from the bound of 1.1
 and `cosh(βτ)/cosh(πτ) ≤ 2e^{−(π−|β|)τ}`); the inner integral
 `∫₀^∞ cosh(βτ) cos(sτ) sech(πτ) dτ = cos(β/2) cosh(s/2)/(cosh s + cos β)` is DLMF 5.12.7 at
-`c = 1/2` with `b = (β ± is)/(2π)`, `|Re b| < 1/2` (SpecialFunctionsGamma §2.1), and the
+`a = 1/2` with `b = (β ± is)/(2π)`, `|Re b| < 1/2` (SpecialFunctionsGamma §2.1), and the
 remaining elementary integral is evaluated by `u = sinh(s/2)`.
 
 *Needs:* 1.1, 2.1; KontorovichLebedevTransform §1.1; FractionalIntegralsAndAbelIntegralEquations
@@ -478,8 +478,8 @@ truncated integral; `h 1_{(0, N]} → h` in `L²` gives the limit.
 ### 4.1 Definition, the Jacobi form, factorization and a pair
 
 - **Definition** (`generalizedMehlerFock`): `𝓜_μ g(τ) = ∫₁^∞ P^μ_{−1/2+iτ}(x) g(x) dx`
-  (DLMF 14.20.11 without its weight; Sneddon (7-6-1), p. 390, has `P^m` with `m ∈ ℕ`). At `μ = 0` it
-  is `mehlerFock`.
+  (DLMF 14.20.11 without its weight; Sneddon, the display before (7-6-1), p. 390, has `P^m` with
+  `m ∈ ℕ`, in the variable `x = cosh α`). At `μ = 0` it is `mehlerFock`.
 - **The weight** (`generalizedMehlerFockWeight`): as in the Conventions.
 - **The `L²` theory of real order** (prose, consumed): for real `μ < 1` the Jacobi form turns
   `𝓜_μ` into the Jacobi transform with `(α, β) = (−μ, −1/2)`:
@@ -503,7 +503,7 @@ integral of order `−Re μ` at `τ = 0`. The pair: for `h = e^{−px}`,
 `I^{1/2−μ}_- h(c) = p^{μ−1/2} e^{−pc}` (FractionalIntegralsAndAbelIntegralEquations §4.2), and the
 factorization with the cosine form of `K_{iτ}` (KontorovichLebedevTransform §1.1) gives the value.
 
-*Needs:* 1.1, 2.1; SpecialFunctionsHypergeometric §§4.1, 7.1; SpecialFunctionsRankOneSymmetricSpaces
+*Needs:* 1.1, 2.1; SpecialFunctionsHypergeometric §§5.1, 7.1; SpecialFunctionsRankOneSymmetricSpaces
 §§0.1, 1.2; FractionalIntegralsAndAbelIntegralEquations §§4.1–4.2; KontorovichLebedevTransform
 §1.1.
 
@@ -574,11 +574,11 @@ and real `λ` (checked at four points below).
 
 ### 5.1 The index integral of `J_μ K_{iτ}` and the composition
 
-- **The Weber–Macdonald integral** (`integral_cpow_mul_besselJ_mul_besselKIndex`): for `x > 0`,
-  real `τ` and `Re(α + μ) > 0`,
+- **The Weber–Macdonald integral** (`integral_cpow_mul_besselJ_mul_besselKIndex`): for `x > 0`, real
+  `τ` and `Re(α + μ) > 0`,
   `∫₀^∞ y^{α−1} J_μ(xy) K_{iτ}(y) dy = 2^{α−2} x^μ Γ(A) Γ(B) 𝐅(A, B; μ + 1; −x²)` with
-  `A = (α + μ + iτ)/2`, `B = (α + μ − iτ)/2`
-  (Yakubovich (1.101), p. 15, with `𝐅 = ₂F₁/Γ(μ + 1)`).
+  `A = (α + μ + iτ)/2`, `B = (α + μ − iτ)/2` (DLMF 10.43.26 with `K` of order `iτ`, `λ = 1 − α`,
+  `a = 1` and `b = x`; Yakubovich (1.101), p. 15, with `𝐅 = ₂F₁/Γ(μ + 1)`).
 - **The conical function as an index integral**
   (`associatedLegendreP_eq_integral_besselJ_mul_besselKIndex`): for `x > 0`, real `τ` and every
   complex `μ`, `∫₀^∞ y^{−μ} J_μ(xy) K_{iτ}(y) dy` equals
@@ -615,8 +615,9 @@ the conical form at `μ = 0`, and exchange; absolute convergence holds since
 `|J_0| ≤ 1`, `|K_{iτ}(u)| ≤ K_0(u)` (KontorovichLebedevTransform §1.2), `∫₀^∞ K_0 = π/2` and
 `∫₀^∞ |g(2y² + 1)| y dy = (1/4) ∫₁^∞ |g|`.
 
-*Needs:* KontorovichLebedevTransform §§1.1–1.2, 2.1; FourierCosineSineAndHankelTransforms §2.1;
-SpecialFunctionsBessel §11.2; SpecialFunctionsGamma §2.1; SpecialFunctionsHypergeometric §1.4.
+*Needs:* 4.1; KontorovichLebedevTransform §§1.1–1.2, 2.1; FourierCosineSineAndHankelTransforms §2.1;
+SpecialFunctionsLegendre §1.1; SpecialFunctionsBessel §11.2; SpecialFunctionsGamma §2.1;
+SpecialFunctionsHypergeometric §1.4.
 
 **Checks.**
 - The Weber–Macdonald integral at `(α, μ, x, τ) = (1.4, 0.6, 0.9, 1.1)`: both sides are
@@ -725,6 +726,10 @@ index integrals of `J_μ K_{iτ}` and the compositions (5.1); the Olevskii bridg
   function and §11.3 the Jacobi-function form DLMF 14.3.23 with `(α, β) = (−μ, μ)`; Mehler's
   integral on `(1, ∞)` and the Jacobi form with `(α, β) = (−μ, −1/2)` in 1.1 are different
   statements.
+- DLMF 10.43.26, the integral of `t^{−λ} K_μ(at) J_ν(bt)` through the Gauss function, is left out by
+  SpecialFunctionsBessel, whose *Beyond* section assigns it to a later hypergeometric roadmap. 5.1
+  owns the case `K_{iτ}` with real `τ`, which the index transforms need; the general order is not
+  claimed here.
 - The kernel `K_{iτ}`, the Kontorovich–Lebedev transform and its theory are
   KontorovichLebedevTransform's; the Hankel transform and the cosine inversion are
   FourierCosineSineAndHankelTransforms's (§§1.2, 2.1), whose owner of the Hankel transform is
@@ -788,8 +793,8 @@ index integrals of `J_μ K_{iτ}` and the compositions (5.1); the Olevskii bridg
 ### From [SpecialFunctionsHypergeometric](../SpecialFunctionsHypergeometric/README.md)
 
 - The regularized Gauss function `𝐅`, copied (§1.2), with its holomorphy in the parameters (§1.4)
-  (1.1, 2.1, 2.2, 5.1); Euler's transformation (§§4.1, 5.1) and the quadratic transformation (§7.1)
-  (4.1).
+  (1.1, 2.1, 2.2, 5.1); Euler's transformation DLMF 15.8.1 (§5.1) and the quadratic transformation
+  (§7.1) (1.1, 4.1).
 
 ### From [SpecialFunctionsGamma](../SpecialFunctionsGamma/README.md)
 

@@ -350,7 +350,8 @@ theorem generalizedMehlerFock_inversion_ae_of_integrable {μ : ℝ} (hμ : μ < 
 
 /-- README 5.1. **The Weber–Macdonald integral**: for `x > 0`, real `τ` and `Re(α + μ) > 0`,
 `∫₀^∞ y^{α−1} J_μ(xy) K_{iτ}(y) dy = 2^{α−2} x^μ Γ((α + μ + iτ)/2) Γ((α + μ − iτ)/2)
-𝐅((α + μ + iτ)/2, (α + μ − iτ)/2; μ + 1; −x²)` (Yakubovich (1.101), p. 15). -/
+𝐅((α + μ + iτ)/2, (α + μ − iτ)/2; μ + 1; −x²)` (DLMF 10.43.26 at order `iτ` of `K`;
+Yakubovich (1.101), p. 15). -/
 theorem integral_cpow_mul_besselJ_mul_besselKIndex {x : ℝ} (hx : 0 < x) (τ : ℝ) {α μ : ℂ}
     (hαμ : 0 < (α + μ).re) :
     ∫ y in Ioi (0 : ℝ), (y : ℂ) ^ (α - 1) * besselJ μ (x * y) * (besselKIndex τ y : ℂ) =
