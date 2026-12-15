@@ -843,7 +843,7 @@ sections) are proved directly; in dimension zero the reduced boundary is empty.
 
 ### 5.3 De Giorgi's structure theorem
 
-Prove `countablyRectifiable_reducedBoundary`: the reduced boundary of a set of locally finite perimeter
+Prove that the reduced boundary of a set of locally finite perimeter
 in `Ω` is countably `(n − 1)`-rectifiable; and `variationMeasure_indicator_eq_comap_restrict_reducedBoundary`:
 its perimeter measure `|Dχ_s|` on `Ω` is `Hⁿ⁻¹` restricted to the reduced boundary (Simon 1983,
 Theorem 14.3, p. 72, for a set of locally finite perimeter in an open set).
@@ -870,6 +870,9 @@ lives on the subtype `Ω`, and the comparison transports `Hⁿ⁻¹⌊∂*s` alo
 `TauCeti.ae_tendsto_euclideanHausdorffMeasure_inter_closedBall_div`, `TauCeti.ae_mem_reducedBoundary`,
 `TauCeti.ae_outerNormal_eq`; Mathlib `Besicovitch.ae_tendsto_rnDeriv`.
 
+*In Tau Ceti:* (the rectifiability, for every `s` and every additive Haar measure)
+`TauCeti.countablyRectifiable_reducedBoundary`.
+
 **Checks.**
 - The ball of radius `r` about `c`: the reduced boundary is the sphere, `Dχ = −((x − c)/r) Hⁿ⁻¹⌊sphere`
   and `|Dχ|(ℝⁿ) = Hⁿ⁻¹(sphere) = n ω_n r^{n−1}`, agreeing with `TauCeti.perimeter_ball` and
@@ -888,8 +891,7 @@ finite perimeter in `Ω`, the points of `Ω` in the essential boundary and outsi
 form an `Hⁿ⁻¹`-null set (Maggi 2012, Chapter 16, pp. 183–184, for sets of locally finite perimeter in
 the whole space; the form in `Ω` follows by applying it to `s ∩ B` for balls `B` with closure in `Ω`,
 whose radii are chosen, by the truncation inequality of §5.1, so that `s ∩ B` has finite perimeter).
-Prove
-`perimeter_le_euclideanHausdorffMeasure_essentialBoundary_inter`:
+Prove that
 for every Lebesgue-measurable `s` and open `Ω`, `P(s; Ω) ≤ Hⁿ⁻¹(∂ᴹs ∩ Ω)` in `[0, ∞]`, where `∂ᴹs` is the
 essential boundary. It is derived here from the criterion below: when `s` has locally finite perimeter
 in `Ω`, De Giorgi's theorem (§5.3) and the inclusion `∂*s ⊆ ∂ᴹs` give it, and otherwise the criterion
@@ -909,6 +911,8 @@ about the perimeter, never a smoothness hypothesis. *Needs:* §5.1, §5.3; Tau C
 `TauCeti.measure_essentialBoundary`, `TauCeti.reducedBoundary_subset_essentialBoundary`,
 `TauCeti.essentialBoundary_subset_frontier`, `TauCeti.min_measure_inter_measure_sdiff_rpow_le_perimeter`,
 `TauCeti.perimeter_le_liminf`.
+
+*In Tau Ceti:* (the bound) `TauCeti.perimeter_le_euclideanHausdorffMeasure_essentialBoundary_inter`.
 
 **Checks.**
 - `s` the unit ball together with `ℚⁿ` outside it, a null dense set: `P(s) = n ω_n`, the essential
