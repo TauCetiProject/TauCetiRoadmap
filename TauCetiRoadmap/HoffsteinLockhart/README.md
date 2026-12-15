@@ -1,324 +1,402 @@
 # Roadmap: Hoffstein–Lockhart for holomorphic forms of level one
 
-**Summary.** For every $\varepsilon>0$ there is a constant $C_\varepsilon>0$
-such that every holomorphic Hecke cusp form $f$ of even weight $k\ge12$ for
-$\mathrm{SL}_2(\mathbb Z)$, of Petersson norm one, satisfies
-\[
- |a_f(1)|\sqrt{\frac{\Gamma(k)}{(4\pi)^k}}\le C_\varepsilon k^\varepsilon .
-\]
-Here $a_f(1)$ is the coefficient of $e^{2\pi i z}$. The two main intermediate
-results are an exact Rankin residue formula and a uniform lower bound for
-the finite adjoint value at one. The proof uses the symmetric fourth power
-to exclude exceptional zeros in this family.
+**Summary.** Let f be a nonzero holomorphic Hecke cusp form of even weight k ≥ 12
+for SL₂(ℤ). Write a(1) for its first Fourier coefficient and N(f) for its
+Petersson norm. Prove, with an absolute implied constant,
 
-**GL2AutomorphicRepresentationsAndTransfer** supplies the adelic realization.
-**AutomorphicGaloisRepresentations** supplies temperedness at primes.
-**ModularityAndLanglandsExtensions** supplies cuspidal symmetric powers and
-**AutomorphicLFunctionsAndLocalFactors** their standard functional equations.
-Layer 1 identifies the classical coefficients and the lifts. Layer 2 unfolds
-the Petersson integral. Layer 3 develops local estimates for analytic functions
-and applies them to the two lifts. Layer 4 proves the coefficient bounds.
+    |a(1)| √(Γ(k)/(4π)ᵏ) ≪ N(f) √log(3k).
+
+In particular, for N(f) = 1 and each ε > 0 the left side is at most C(ε) k^ε,
+uniformly in k and f. The key identity expresses the square of the left side
+in terms of N(f)² and the finite adjoint value at one. A second result
+excludes zeros of the adjoint function throughout a complex disc about one
+of radius c/log(3k), for an absolute c > 0.
+
+**GL2AutomorphicRepresentationsAndTransfer** relates the classical form to
+its unitary representation. **AutomorphicGaloisRepresentations** supplies
+Ramanujan at the finite places. **ModularityAndLanglandsExtensions** supplies
+the lower bound at one and the symmetric power lifts.
+**AutomorphicLFunctionsAndLocalFactors** supplies analytic continuation,
+functional equations and strip bounds for the lifts.
+
+Layer 1 fixes the Hecke and L-function normalizations. Layer 2 evaluates the
+Rankin–Selberg residue. Layer 3 proves the zero-free disc. Layer 4 combines
+the residue with the lower bound at one. The first-coefficient estimate
+uses Layers 1 and 2 independently of Layer 3.
 
 ## Conventions
 
 Use [`CuspForm`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/Basic.html#CuspForm)
-and [`qExpansion`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/QExpansion.html#UpperHalfPlane.qExpansion)
-with period one. Use the full-level domain and `CuspForm.peterssonInnerFd`
-with measure $dx\,dy/y^2$, of total volume $\pi/3$. Write $a(n)=a_f(n)$,
-$e(z)=\exp(2\pi i z)$ and $N(f)^2=\int_{\mathcal F}|f(z)|^2 y^k\,dx\,dy/y^2$.
-Use unitary Euler factors, so the functional equation exchanges $s$ and
-$1-s$. All values at one below omit the factors at infinity. Use
-$\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$ and
-$\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s)$.
+and the coefficients of
+[`qExpansion`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/QExpansion.html#UpperHalfPlane.qExpansion)
+at period one. For z = x + iy put
 
-## Layer 1: classical and automorphic normalizations
+    f(z) = ∑_{n≥1} a(n) exp(2πinz),
+    N(f)² = ∫_𝓕 |f(z)|² yᵏ dx dy/y².
+
+Here 𝓕 is the standard full-level fundamental domain, of area π/3.
+Use the real part of `CuspForm.peterssonInnerFd f f`. All L-functions
+use unitary normalization with centre 1/2. Values at one omit the
+archimedean factors. Write L = log(3k).
+
+## Layer 1: from Hecke eigenforms to the adjoint function
 
 ### 1.1 The prime equations
 
-For a nonzero $f$ as above with arbitrary norm, identify simultaneous
-eigenvectors of the classical $T_p$ with solutions, for every prime $p$,
-of
-\[
- A_p a(m)=a(mp)+{\bf1}_{p\mid m}\,p^{k-1}a(m/p)\quad(m\ge0).
-\]
-Use the sum of the translates $f((z+b)/p)/p$ for $0\le b<p$ and the
-term $p^{k-1}f(pz)$. Prove the coefficient formula in both directions
-by summing the roots of unity and using uniqueness of the expansion.
-Induction on positive indices gives $a(1)\ne0$, since otherwise every
-coefficient vanishes. Prove invariance under nonzero scalar multiplication
-of $\lambda(n)=a(n)n^{-(k-1)/2}/a(1)$ for $n\ge1$, multiplicativity on
-coprime arguments and the recurrence
-$\lambda(p^{j+2})=\lambda(p)\lambda(p^{j+1})-\lambda(p^j)$.
-Extend to all Hecke indices by the prime-power recurrence and coprime
-product formula for the triangular sums, proved by counting their
-divisors. Identify $f/a(1)$ with the normalized newform at level one
-using the empty oldspace.
+Use `TauCeti.heckeTCuspLevelOne` and
+`TauCeti.qExpansion_coeff_heckeTCuspLevelOne`. The coefficient of index m
+of Tₙ f is
 
-*Needs:* Mathlib modular forms, q-expansions and roots of unity.
+    ∑_{d ∣ gcd(m,n)} d^(k−1) a(mn/d²).
 
-**Check.** The constant coefficient vanishes. At $m=1$ one obtains
-$A_p=a(p)/a(1)$, while at $m=p$ one obtains $\lambda(p^2)=\lambda(p)^2-1$.
+For n = p prime, supply `NeZero p` from primality. Use the formula and
+uniqueness of the q-expansion to identify Tₚ f = Aₚ f with
 
-### 1.2 Local parameters
+    Aₚ a(m) = a(mp) + 𝟙_{p ∣ m} p^(k−1) a(m/p)    (m ≥ 0).
 
-Identify the cuspidal representation of the normalized newform over
-$\mathbb Q$. Its central character is trivial and it is unramified at every
-finite place. Check that its positive lowest weight is $k$. Prove that its
-Satake roots $\alpha_p,\alpha_p^{-1}$ sum to $\lambda(p)$ and have
-absolute value one. Deduce reality, $|\lambda(p^j)|\le j+1$ by the geometric
-sum including repeated roots, and $|\lambda(n)|\le d(n)$, where $d$ counts
-positive divisors. Rule out CM by excluding a nontrivial quadratic
-self-twist. At a ramified prime of the character the twisted unramified
-parameter has nontrivial inertia. Prove that every quadratic extension
-of $\mathbb Q$ has such a prime by the quadratic discriminant formula.
+The last term is zero unless p divides m. For a simultaneous prime
+eigenform prove a(1) ≠ 0 by induction on the positive index using these
+equations and vanishing of the constant term. Define
 
-*Needs:* §1.1. GL2AutomorphicRepresentationsAndTransfer §R16.6.1. AutomorphicGaloisRepresentations §4.2. Mathlib quadratic fields.
+    λ(n) = a(n) n^(-(k−1)/2) / a(1)    (n ≥ 1).
 
-### 1.3 The degree three and degree five functions
+Prove invariance under nonzero scalar multiplication, multiplicativity
+on coprime arguments and λ(p^(j+2)) = λ(p)λ(p^(j+1)) − λ(p^j).
+Indeed apply the prime equation at pʲm with p ∤ m and induct on j.
+Use the same recurrence to prove the divisor-sum identity for λ(m)λ(n)
+prime by prime. Substitution in the displayed Hecke formula gives
+Tₙ f = (a(n)/a(1)) f for all n ≥ 1. Identify f/a(1) as a normalized
+newform in `HeckeRing.GL2.Newform`. For this, identify Γ₁(1) with
+the full group and use the trivial character. Match the good-index
+Hecke operators by their q-expansions. All positive indices are good,
+and the oldspace is zero since one has no proper positive divisor.
 
-Verify regular algebraicity in the algebraic normalization and transport the
-lifts back to the unitary normalization. For $j=1,2$ construct the cuspidal
-symmetric powers of degrees $2j+1$. Identify their finite standard functions
-$A_j$ with the products of
-$\prod_{r=-j}^j(1-\alpha_p^{2r}p^{-s})^{-1}$. Show $A_1=L(s,\operatorname{Ad} f)$.
-Prove absolute and locally uniform convergence of the products and their
-logarithm series for $\Re s>1$, conjugation symmetry and nonvanishing there.
-Compute the real Weil parameters by pairing opposite weights in
-$\operatorname{Sym}^{2j}$ of the discrete series parameter. The middle
-line has sign to the power $j$. Thus the infinite factor is
-\[
- \Gamma_{\mathbb R}(s+(j\bmod 2))
- \prod_{\ell=1}^j\Gamma_{\mathbb C}(s+\ell(k-1)).
-\]
-Prove entireness, the self-dual functional equations with root numbers
-of modulus one, and finite conductor one. Establish boundedness of the
-completed functions on each fixed vertical strip for each $f$. In the
-Godement–Jacquet integral take spherical data at all finite places. At infinity use
-the newform matrix coefficient $\beta$ with $\beta(1)=1$ and the
-polynomial times Gaussian Schwartz function $\Phi$ of Humphries,
-Theorem 4.23. Verify its representation hypotheses and prove the local
-integral evaluation with the indicated Haar normalization. Split the
-determinant norm at one and use the dual integral on the small half.
-On both large halves use an absolutely convergent real abscissa
-sufficiently far to the right of the corresponding strip as a majorant. Include the evaluation
-and strip estimate in this target.
+*Needs:* Tau Ceti level-one Hecke operators, coefficient formula and newforms. Mathlib modular forms and q-expansions.
 
-*Needs:* §1.2. ModularityAndLanglandsExtensions §1.15. AutomorphicLFunctionsAndLocalFactors §AL.2.4.
+**Check.** The cases m = 1 and m = p give Aₚ = a(p)/a(1) and
+λ(p²) = λ(p)² − 1.
 
-**Check.** At $j=1$ the trace is $\lambda(p)^2-1$. At $j=2$ the middle
-gamma factor is $\Gamma_{\mathbb R}(s)$.
+### 1.2 Unitary local parameters
 
-## Layer 2: unfolding and residues
+Identify the representation π of f/a(1) over ℚ. It has trivial central
+character, lowest weight k and conductor one. Match its unramified
+Satake roots αₚ, αₚ⁻¹ with λ(p) = αₚ + αₚ⁻¹. In passing from the
+algebraic representation of weight parameter w = k − 2 to π use the
+twist |det|^(w/2). In the convention of AutomorphicFormsOnReductiveGroups
+§§5.2 and 7.2–7.3 the infinity type Dₖ(2−k) of the cohomological
+twist becomes Dₖ(0). Check regular algebraicity for the former using
+the two distinct weights 0 and k−1. Apply finite-place Ramanujan
+in the unitary normalization. Both roots have modulus one.
 
-### 2.1 A real limit for the Eisenstein series
+Deduce reality of λ(n) and |λ(n)| ≤ d(n), the number of positive
+divisors. Use λ(pʲ) = ∑_{r=0}^j αₚ^(j−2r), including coincident roots.
+To rule out CM, suppose π is isomorphic to π twisted by χ. Comparing
+central characters gives χ² = 1. At every finite place the parameter
+of π is unramified, so χ is trivial on inertia and hence on the local
+units. It is trivial on the positive reals by connectedness. Triviality
+on the rational number −1 now fixes its sign at infinity, and triviality
+on each rational prime p gives χₚ(p) = 1. Thus χ is trivial.
 
-For real $1<s\le2$ define $E(z,s)$ by summing $y^s/|cz+d|^{2s}$ over primitive
-rows modulo simultaneous sign. Prove convergence, invariance, the bijection
-with left translation cosets modulo the center, and
-\[
- \lim_{s\downarrow1}(s-1)E(z,s)=3/\pi,\qquad
- (s-1)E(z,s)\ll 1+y^2 \quad(z\in\mathcal F).
-\]
-Remove primitivity by multiplying by $\zeta(2s)$. The row at $c=0$ is
-$\zeta(2s)y^s$. For each $c>0$ compare the sum over all $d$ with its
-integral, splitting at the maximum of the summand. The error is at most
-$2y^s(cy)^{-2s}$. Summing the integrals gives
-$y^{1-s}\zeta(2s-1)\int_{\mathbb R}(1+t^2)^{-s}dt$.
-Use the zeta residue, dominated convergence and $y\ge\sqrt3/2$ on the domain.
+*Needs:* §1.1. GL2AutomorphicRepresentationsAndTransfer §R16.6.1. AutomorphicFormsOnReductiveGroups §5.2. AutomorphicFormsOnReductiveGroups §§7.2–7.3. AutomorphicGaloisRepresentations §4.2.
 
-*Needs:* Mathlib modular group fundamental domain, Riemann zeta and real integration.
+### 1.3 The finite adjoint function
 
-**Check.** The integral at one is $\pi$. The factor $1/2$ in the residue
-of $\zeta(2s-1)$ is essential for the stated limit.
+Identify the degree-three standard function of Sym²π with the adjoint
+function A₁, using the trivial central character. Use the symmetric
+power conventions of ModularityAndLanglandsExtensions §§1.12 and 1.15.
+For the cuspidal lift Sym²π the Euler factor at p in Re s > 1 is
 
-### 2.2 The Petersson identity
+    ∏_{r=−1}^1 (1 − αₚ^(2r) p^(−s))⁻¹.
 
-Unfold $\int_{\mathcal F} E(z,s)|f(z)|^2 y^k\,dx\,dy/y^2$ to the strip of
-width one. Prove the tiling up to null sets from the fundamental domain
-formula and invariance of hyperbolic measure. Use nonnegativity for
-interchanging sums and integrals. On each horizontal line apply Parseval
-to the absolutely convergent expansion. Evaluate the positive Mellin
-integrals to obtain
-\[
- \frac{\Gamma(k+s-1)|a(1)|^2}{(4\pi)^{k+s-1}}
- \sum_{n\ge1}\frac{\lambda(n)^2}{n^s}
- =
- \frac{\Gamma(k+s-1)|a(1)|^2}{(4\pi)^{k+s-1}}
- \frac{\zeta(s)A_1(s)}{\zeta(2s)} .
-\]
-For the Euler identity multiply the generating series of
-$\lambda(p^a)^2$ by $(1-X)(1-\alpha_p^2X)(1-\alpha_p^{-2}X)$ and obtain
-$1+X$ by recurrence. Justify convergence by the square of the divisor
-bound and its local series. Prove exponential decay of $f$ on the cusp
-from holomorphy and vanishing at $q=0$. Apply §2.1 and dominated convergence
-after multiplication by $s-1$ to conclude
-\[
- |a(1)|^2\frac{\Gamma(k)}{(4\pi)^k} A_1(1)=\frac{\pi}{2}N(f)^2 .
-\]
-Deduce positivity of $A_1(1)$ and check covariance under complex scaling.
+Prove absolute and locally uniform convergence of the product and of
+its logarithm series, nonvanishing there and conjugation symmetry.
+Identify the continuation at one with the finite value used in
+ModularityAndLanglandsExtensions §4.41 by matching all factors in
+the half-plane of convergence and using uniqueness of continuation.
 
-*Needs:* §§1.1–1.3. §2.1. Tau Ceti Petersson integral. Mathlib Fourier series and gamma integrals.
+For the continuation, pair Sym²π with the trivial character of GL₁ in
+AutomorphicLFunctionsAndLocalFactors §AL.3.9.4. Tensoring with this
+character leaves every local parameter unchanged. The ranks differ,
+so the contragredient norm-twist pole case is impossible. Identify the
+finite function by multiplying the entire completion by the reciprocal
+of its gamma factor Γℝ(s+1) Γℂ(s+k−1), where
 
-## Layer 3: an effective neighborhood of one
+    Γℝ(s) = π^(−s/2) Γ(s/2),    Γℂ(s) = 2(2π)^(−s) Γ(s).
 
-### 3.1 Uniform polynomial bounds
+The two opposite weights of the symmetric square at infinity give
+Γℂ(s+k−1), and the middle line carries the sign character.
+For the all-place symmetric power convention see Newton–Thorne, pp. 1–2,
+Theorem A with n = 3. For the classical normalization see
+Holowinsky–Soundararajan, §2, (2.1)–(2.2).
 
-Prove $|A_j(s)|\le(3k)^B$ for $|s-2|\le3/2$ with one absolute $B$.
-Use the absolutely convergent product on $\Re s=2$, the functional
-equation and gamma recurrence on $\Re s=-1$. The absolute ratio of
-each pair of gamma factors on these lines is bounded by a fixed
-power of $k+|s|+3$, including at reciprocal gamma zeros. Prove the
-half-integer shift bounds for the real gamma factor by Stirling
-outside a compact set and continuity inside. Bound the uncompleted
-functions by an exponential in $|\Im s|$ for each $f$ on the strip
-from §1.3 and reciprocal gamma estimates. Apply Phragmén–Lindelöf
-after division by $(k+3+s)^M$ with fixed sufficiently large $M$.
-Supply the strip lemma by applying the maximum principle on rectangles
-with the extra multiplier $\exp(\eta s^2)$ and letting $\eta\downarrow0$.
-To the right of the strip use absolute convergence.
+*Needs:* §1.2. ModularityAndLanglandsExtensions §1.12. ModularityAndLanglandsExtensions §1.15. AutomorphicLFunctionsAndLocalFactors §AL.3.9. Mathlib complex gamma function and identity theorem.
 
-*Needs:* §1.3. Mathlib complex gamma function, Stirling estimates and maximum principle.
+**Check.** The trace at p is λ(p)² − 1.
 
-### 3.2 Local logarithmic derivatives
+## Layer 2: the exact Rankin–Selberg identity
 
-For analytic $H$ on a neighborhood of $|s-2|\le3/2$ with $|H(2)|\ge1$
-and $\sup|H|\le e^M$, prove that there are $O(M)$ zeros, counted with
-multiplicity, in $|s-2|\le5/4$. For $|s-2|\le1$ away from zeros prove
-\[
- H'(s)/H(s)=\sum_{|\rho-2|\le5/4}(s-\rho)^{-1}+O(M).
-\]
-Divide out those zeros by Blaschke factors for the radius $3/2$ disk.
-Their boundary moduli are one and their central moduli are at most $5/6$.
-Use the maximum principle at the center to count them. Construct an
-analytic logarithm of the quotient in the open radius $5/4$ disk.
-Prove the derivative bound there on radius one by applying Schwarz's
-lemma after a disk automorphism and a half-plane to disk map to
-$M-\log H_{\rm quotient}$. Include the case of zero real part by the
-minimum principle. Bound the regular parts of the removed factors
-individually. Also derive the Harnack upper ratio $(1+r)/(1-r)$ at
-relative radius $r<1$ for the nonnegative real part of any holomorphic
-function on a disk, by the same map.
+### 2.1 Specialize the strip residue to level one
 
-*Needs:* Mathlib analytic orders of zeros, holomorphic functions on disks, Schwarz lemma and maximum principle.
+Use `TauCeti.EisensteinSeries.tendsto_sub_one_mul_realAnalyticEisenstein`
+at N = 1 for the residue 3/π. For the unfolded integral specialize
+`CuspForm.tendsto_sub_one_mul_setIntegral_norm_sq_mul_im` at N = 1
+with trivial character. Transport f to the mapped Γ₁(1) space, prove
+membership in `TauCeti.cuspFormCharSpace` for that character and
+identify the index after adjoining the centre with one. Reduce
+`CuspForm.peterssonInnerCosets` to `CuspForm.peterssonInnerFd` by the
+single coset. Thus for s real and tending to 1 from above,
 
-**Check.** A zero of order three contributes three summands. A constant
-of modulus one gives a zero derivative and permits $M=0$.
+    I(s) = ∫_{0≤x<1, y>0} |f(x+iy)|² y^(k+s) dx dy/y²,
+    (s−1) I(s) → (3/π) N(f)².
 
-### 3.3 Excluding a real or complex exceptional zero
+This step applies to any level-one cusp form. No Hecke hypothesis is needed.
 
-Set $D=\zeta^2 A_1^3 A_2$ and $H=(s-1)^2D$. Show that the coefficient of
-$p^{-ms}/m$ in $\log D$ is
-$(2+\alpha_p^{2m}+\alpha_p^{-2m})^2\ge0$. Thus $H(2)\ge1$ and
-$D'(\sigma)/D(\sigma)\le0$ for real $\sigma>1$. Put $L=\log(3k)$.
-Apply §§3.1–3.2 with $M=O(L)$, using boundedness of $(s-1)\zeta(s)$
-on the disk. All the zeros have real part at most one. Their total
-contribution in real part at $\sigma=1+a/L$ is at most $2L/a+CL$.
-A zero of $A_1$ within $a/(10L)$ of one contributes at least
-$3(0.9/1.1^2)L/a$ on its own, including its multiplicity in $H$.
-Choose $0<a<1/10$ so that $2+Ca<3(0.9/1.1^2)$. Conclude that $A_1$
-is zero free in that closed disk.
+*Needs:* Tau Ceti real analytic Eisenstein series, Petersson pairings and Rankin–Selberg strip residue. Mathlib congruence subgroups.
 
-*Needs:* §§3.1–3.2. §1.3. Mathlib Riemann zeta residue.
+### 2.2 Mellin evaluation and Euler factors
 
-**Check.** If $\alpha_p^{2m}=-1$ the local log coefficient vanishes.
-The pole budget is two. Replacing the cube by a square would invalidate
-the strict comparison.
+For real s > 1 apply Parseval on each horizontal line using
+`UpperHalfPlane.hasSum_norm_sq_qExpansion_coeff_mul_exp` at period one.
+Use nonnegativity to exchange the remaining
+sum and integral. Integrating exp(−4πny) y^(k+s−2) gives
 
-### 3.4 Transport to the edge
+    I(s) = Γ(k+s−1) |a(1)|² (4π)^(−(k+s−1)) ∑_{n≥1} λ(n)² n^(−s),
+    ∑_{n≥1} λ(n)² n^(−s) = ζ(s) A₁(s) / ζ(2s).
 
-Inside the disk of §3.3 take an analytic logarithm of $A_1$. Apply
-the Harnack estimate with center $\sigma=1+a/(40L^2)$ and radius
-$a/(20L)$ to $BL-\log|A_1|$. The point one is at relative distance
-$1/(2L)$. The product gives $|A_1(\sigma)|\ge\zeta(\sigma)^{-3}$.
-Use $\zeta(\sigma)\le1+1/(\sigma-1)$ and the Harnack ratio
-$1+O(1/L)$ to prove $A_1(1)\gg L^{-6}$ with absolute constant.
+For the second identity use the recurrence of §1.1 to prove
 
-*Needs:* §§3.1–3.3. §1.3. §2.2.
+    (1−X)(1−αₚ²X)(1−αₚ⁻²X) ∑_{j≥0} λ(pʲ)² Xʲ = 1+X.
+
+Justify the product by the divisor bound and the convergent local
+majorants ∑ (j+1)² p^(−js) = 1 + Oₛ(p^(−s)). Multiply by s−1 and use
+§2.1, the residue one of ζ and ζ(2) = π²/6. Deduce
+
+    |a(1)|² Γ(k) (4π)^(−k) A₁(1) = (π/2) N(f)².
+
+Prove positivity of A₁(1) and covariance of the formula under scaling f.
+
+*Needs:* §§1.1–1.3. §2.1. Mathlib Fourier series, integration of nonnegative sums, gamma integrals and Riemann zeta.
+
+**Check.** The constant is (3/π) ζ(2) = π/2 for the specified area.
+
+## Layer 3: a uniform zero-free disc
+
+### 3.1 Uniform bounds for the two lifts
+
+For j = 2 construct the degree-five function A₂ of Sym⁴π by the same
+all-place identification as in §1.3, with −2 ≤ r ≤ 2 in its local
+product. Use Newton–Thorne, Theorem A with n = 5, for the cuspidal
+lift. For both j = 1, 2 the twist returning the algebraic symmetric
+power to unitary normalization is |det|^(jw). Pair with the trivial
+GL₁ character as in §1.3. Match the real Weil parameters in pairs of
+opposite weights, with sign to the power j on the middle line. Obtain
+the archimedean factor
+
+    Γℝ(s + (j mod 2)) ∏_{ℓ=1}^j Γℂ(s + ℓ(k−1)).
+
+Specialize AutomorphicLFunctionsAndLocalFactors §§AL.3.9.2–AL.3.9.4
+to obtain entire self-dual completions of conductor one, with root
+numbers of modulus one and bounded on every fixed vertical strip for
+each f. Check the conductor and duality at each place.
+
+Prove |Aⱼ(s)| ≤ (3k)^B for |s−2| ≤ 3/2 with one absolute B.
+Use the Euler product for Re s ≥ 2 and the functional equation at
+Re s = −1. For the ratio of each pair of complex gamma factors
+the shift is three, so gamma recurrence gives a polynomial bound in
+k + |Im s| + 3. For the real gamma factor put z = (s + (j mod 2))/2.
+Conjugating the numerator preserves its modulus. Up to a fixed power
+of π the resulting quotient is
+
+    Γ(z+3/2) / Γ(z) = z(z+1) B(z+3/2, 1/2) / Γ(1/2),
+
+where B(·,·) denotes the beta integral. Its absolute value is
+O((1+|Im s|)²) by Re(z+3/2) ≥ 1. Interpret reciprocal gamma at
+poles by continuity.
+
+On −1 ≤ Re s ≤ 2, boundedness of each completion gives at most
+exponential growth in |Im s| for the finite function, with constants
+allowed to depend on f. Indeed on a fixed strip in z choose an integer
+n > max(0, sup Re z) and use, for |Im z| ≥ 1,
+
+    1/Γ(z) = Γ(1+n−z) sin(π(z−n)) / (π ∏_{r=1}^n (z−r)).
+
+Bound the gamma integral by the integral of its modulus. The central
+part follows by continuity of reciprocal gamma. Divide Aⱼ(s) by
+(k+3+s)^M with M fixed large enough for absolute bounds on both
+boundary lines. Apply `PhragmenLindelof.vertical_strip` to the quotient.
+The growth hypothesis holds with c = 1/2 < π/3 since a single
+exponential is dominated by exp(C exp(c |Im s|)). Restore the polynomial
+factor on the disc.
+
+*Needs:* §1.3. ModularityAndLanglandsExtensions §1.15. AutomorphicLFunctionsAndLocalFactors §AL.3.9. Mathlib gamma recurrence, reflection, beta integral and Phragmén–Lindelöf theorem.
+
+### 3.2 Specialize the local logarithmic derivative
+
+Let H be analytic on a neighbourhood of the closed disc |s−2| ≤ 3/2,
+with |H(2)| ≥ 1 and boundary modulus at most (3k)^B. Apply
+`AnalyticOnNhd.sum_divisor_le_log_div_log` with radii 5/4 and 3/2
+and `TauCeti.exists_norm_logDeriv_sub_finsum_divisor_le` with radii
+1, 5/4 and 3/2. The boundary ratio can be taken to be (3k)^B.
+There are O_B(L) zeros in |ρ−2| ≤ 5/4, counted with multiplicity.
+For |s−2| ≤ 1 and H(s) ≠ 0 obtain
+
+    H′(s)/H(s) = ∑_{|ρ−2|≤5/4} ord_ρ(H)/(s−ρ) + O_B(L).
+
+Make explicit the passage from the divisor sum to zeros of a holomorphic
+function. Show that if H is zero free in Re s > 1 and σ is real with
+1 < σ ≤ 2, every term in the sum has nonnegative real part.
+
+*Needs:* Tau Ceti Jensen and local logarithmic derivative estimates. Mathlib analytic orders and divisors.
+
+**Check.** A zero of order three contributes 3/(s−ρ).
+
+### 3.3 Excluding zeros near one
+
+Use the argument of Goldfeld–Hoffstein–Lieman, pp. 178–180, comparing
+zero and pole multiplicities. Their lemma counts real zeros. For a complex disc
+use the real parts in §3.2 as follows. Put
+
+    D = ζ² A₁³ A₂,    H(s) = ((s−1)ζ(s))² A₁(s)³ A₂(s),
+
+using the analytic extension of (s−1)ζ(s) with value 1 at s = 1.
+For real σ > 1 the logarithm of D(σ) is the absolutely convergent
+sum over primes p and m ≥ 1 of
+
+    (2 + αₚ^(2m) + αₚ^(−2m))² p^(−mσ) / m.
+
+Each term is real, nonnegative and decreasing in σ in the weak sense.
+Thus H(2) ≥ 1 and D′(σ)/D(σ) ≤ 0. By §3.1 and boundedness of the
+regularized zeta factor, H satisfies §3.2 for an absolute exponent.
+It has no zeros in Re s > 1.
+
+At σ = 1 + a/L with 0 < a < 1/10, the sum of the real parts in §3.2
+is at most 2L/a + C L, for an absolute C independent of a. If A₁
+vanishes at ρ with |ρ−1| ≤ a/(10L), then |ρ−2| < 5/4 and the
+multiplicity in H is at least three. This one term contributes at least
+
+    3 (σ−Re ρ) / |σ−ρ|² ≥ (270/121) L/a.
+
+Choose a once with 2 + Ca < 270/121. This proves that A₁ has no zeros
+in the closed disc |s−1| ≤ a/(10L).
+
+*Needs:* §§3.1–3.2. Mathlib Riemann zeta residue and removable singularities.
+
+**Check.** The local coefficient vanishes for αₚ^(2m) = −1. Replacing
+the cube by a square loses the strict inequality against the double pole.
 
 ## Layer 4: the first Fourier coefficient
 
 ### 4.1 Uniform estimates
 
-Combine the residue identity with §3.4. Prove the homogeneous bound
-$|a(1)|\sqrt{\Gamma(k)/(4\pi)^k}\ll N(f)\log^3(3k)$ and the unit-norm
-epsilon bound in the summary using $\log^3(3x)\ll_\varepsilon x^\varepsilon$
-for $x\ge12$. Include the equivalent bounds for
-$\rho_f(n)=a(n)n^{-(k-1)/2}\sqrt{\Gamma(k-1)/(4\pi)^{k-1}}$ for $n\ge1$.
-In particular $|\rho_f(1)|^2\ll_\varepsilon N(f)^2 k^{-1+\varepsilon}$
-by using $\varepsilon/2$ before squaring. The following Lean prototype
-fixes the public statement with the prime equations expanded.
+Apply the lower bound in ModularityAndLanglandsExtensions §4.41,
+“The two analytic mass estimates”, with F = ℚ, T = k and ν = 1.
+The single weight satisfies the growth condition. Normalize the
+lowest-weight vector to have unit mass, which does not change π.
+Section 1.2 gives the finite-place Ramanujan hypothesis and §1.3
+identifies L₁ there with A₁(1). Thus A₁(1) ≫ 1/log k ≥ 1/L.
+For the lower bound see Marshall, §9, (77) in arXiv v2, p. 49.
 
-```lean
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import TauCeti.NumberTheory.ModularForms.Petersson.Basic
+Substitute in §2.2 and take square roots. Prove the homogeneous bound
+and its consequence for the alternative coefficient scale
 
-open UpperHalfPlane
-open scoped MatrixGroups ModularForm Modular Real
+    |a(1)| √(Γ(k)/(4π)ᵏ) ≪ N(f) √L,
+    ρ_f(n) = a(n) n^(−(k−1)/2) √(Γ(k−1)/(4π)^(k−1))    (n ≥ 1),
+    |ρ_f(1)|² ≪ N(f)² L/(k−1).
 
-def HoffsteinLockhartLevelOne : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧
-    ∀ k : ℤ, 12 ≤ k → Even k → ∀ f : CuspForm 𝒮ℒ k,
-    f ≠ 0 →
-    (∀ p : ℕ, p.Prime → ∃ a : ℂ, ∀ m : ℕ,
-      a * (qExpansion 1 f).coeff m = (qExpansion 1 f).coeff (m * p) +
-      if p ∣ m then (p : ℂ) ^ (k - 1) * (qExpansion 1 f).coeff (m / p) else 0) →
-    Real.sqrt (CuspForm.peterssonInnerFd f f).re = 1 →
-    ‖(qExpansion 1 f).coeff 1‖ *
-      Real.sqrt (((k.toNat - 1).factorial : ℝ) / (4 * π) ^ k.toNat) ≤ C * (k : ℝ) ^ ε
-```
+Deduce the unit-norm estimate for each ε > 0 from √L ≪_ε k^ε.
+Also deduce |ρ_f(1)|² ≪_ε N(f)² k^(−1+ε).
+The public unit-norm statement is
+[`hoffstein_lockhart_level_one`](Suggested.lean), using the equivalent
+prime equations of §1.1.
 
-*Needs:* §§1.1–1.2. §2.2. §3.4. Mathlib real powers and factorials.
+*Needs:* §§1.1–1.3. §2.2. ModularityAndLanglandsExtensions §4.41. Mathlib real powers, logarithms and factorials.
 
-**Check.** The quotient of the two squared first-coefficient scales
-is $4\pi/(k-1)$. Multiplication by a scalar of modulus one preserves
-the estimate.
+**Check.** The ratio of the squared scale for ρ_f(1) to the squared
+scale in the first line is 4π/(k−1).
 
 ## Scope and ownership
 
-This roadmap covers level one over the rationals, holomorphic positive
-even weights and the weight-uniform first coefficient. Its reusable parts
-include the real Eisenstein limit, holomorphic residue formula and two
-disk estimates. The Maass formula belongs to
-AutomorphicLFunctionsAndLocalFactors §AL.3.16. The prime equations give
-a test for the existing eigenform carriers. Keep those carriers and the
-existing Petersson integral throughout.
+This roadmap concerns holomorphic forms over ℚ at level one. It owns
+the conversion to the classical Petersson normalization, the exact
+residue identity, the coefficient estimates and the complex zero-free
+disc. ModularityAndLanglandsExtensions §4.41 owns the lower bound at
+one. The disc in §3.3 controls a neighbourhood of one and is independent
+of that bound. AutomorphicLFunctionsAndLocalFactors §AL.3.16 covers
+the Maass formula.
 
 ## Exact supplier contracts
 
+### From Tau Ceti
+
+* [Level-one Hecke operators](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/NumberTheory/ModularForms/LevelOne/Hecke.lean)
+  supply `TauCeti.heckeTCuspLevelOne` and
+  `TauCeti.qExpansion_coeff_heckeTCuspLevelOne` for §1.1.
+  [Newforms](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/NumberTheory/ModularForms/Newforms/Newform.lean)
+  supplies `HeckeRing.GL2.Newform`.
+* [Real analytic Eisenstein series](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/NumberTheory/ModularForms/EisensteinSeries/RealAnalytic.lean)
+  supplies `TauCeti.EisensteinSeries.realAnalyticEisenstein` and
+  `TauCeti.EisensteinSeries.tendsto_sub_one_mul_realAnalyticEisenstein`.
+  [Rankin–Selberg](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/NumberTheory/ModularForms/Petersson/RankinSelberg.lean)
+  supplies `CuspForm.tendsto_sub_one_mul_setIntegral_norm_sq_mul_im`,
+  including unfolding and passage to the residue in §2.1.
+* [Jensen's formula](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Complex/JensenFormula.lean)
+  supplies `AnalyticOnNhd.sum_divisor_le_log_div_log`.
+  [Local logarithmic derivatives](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Complex/LocalLogDeriv.lean)
+  supply `TauCeti.exists_norm_logDeriv_sub_finsum_divisor_le` for §3.2,
+  using the Borel–Carathéodory estimate
+  `Complex.norm_deriv_le_of_forall_mem_ball_re_le`.
+
+### From Mathlib
+
+Use the level-one space, q-expansion API and congruence subgroups in
+§§1.1 and 2.1. Use Fourier Parseval, Tonelli, the gamma integral and
+the zeta residue in §2.2. For §3.1 use `Complex.Gamma_add_one`,
+`Complex.Gamma_mul_Gamma_one_sub`, `Complex.Gamma_mul_Gamma_eq_betaIntegral`
+and [`PhragmenLindelof.vertical_strip`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Complex/PhragmenLindelof.html#PhragmenLindelof.vertical_strip).
+
 ### From GL2AutomorphicRepresentationsAndTransfer
 
-[§R16.6.1](../GL2AutomorphicRepresentationsAndTransfer/README.md) supplies the
-primitive correspondence with conductor, central character, archimedean
-discrete series and the normalized finite Whittaker coefficients.
+[§R16.6.1](../GL2AutomorphicRepresentationsAndTransfer/README.md) supplies
+the primitive correspondence, including conductor, central character,
+discrete series and normalized finite Whittaker coefficients.
+
+### From AutomorphicFormsOnReductiveGroups
+
+[§§5.2 and 7.2–7.3](../AutomorphicFormsOnReductiveGroups/README.md)
+identify the cohomological twist of the holomorphic discrete series
+and the unitary adelization used in the primitive correspondence.
 
 ### From AutomorphicGaloisRepresentations
 
 [§4.2](../AutomorphicGaloisRepresentations/README.md) gives Ramanujan–Petersson
-at every unramified finite place for the Hilbert eigenform over $\mathbb Q$.
+at the unramified places of the Hilbert eigenform over ℚ.
 
 ### From ModularityAndLanglandsExtensions
 
-[§1.15](../ModularityAndLanglandsExtensions/README.md) supplies cuspidal
-symmetric powers of ranks three and five for non-CM regular algebraic
-cuspidal representations over totally real fields, with their local parameters.
+[§§1.12 and 1.15](../ModularityAndLanglandsExtensions/README.md) give
+the all-place convention and the degree-three and degree-five cuspidal
+lifts of a non-CM regular algebraic form. [§4.41](../ModularityAndLanglandsExtensions/README.md)
+supplies the inverse-logarithmic lower bound in the full-level family
+with trivial central character, finite Ramanujan and uniformly growing weights.
 
 ### From AutomorphicLFunctionsAndLocalFactors
 
-[§AL.2.4](../AutomorphicLFunctionsAndLocalFactors/README.md) supplies the
-global standard integrals, entireness and functional equation for the two
-cuspidal lifts. The special archimedean computations belong to §1.3 here.
+[§AL.3.9](../AutomorphicLFunctionsAndLocalFactors/README.md), specifically
+§§AL.3.9.2–AL.3.9.4, supplies the continuation, functional equation
+and boundedness on finite vertical strips for the completed Rankin–Selberg
+functions of unequal ranks. Here the second representation is trivial on GL₁.
 
 ## References
 
-* J. Hoffstein and P. Lockhart, [Coefficients of Maass forms and the Siegel
-  zero](https://www.math.columbia.edu/~goldfeld/CoeffMaassForms.pdf),
-  Annals of Mathematics 140 (1994), 161–181, Corollary 0.3 and the
-  holomorphic remark on p. 164. See also the appendix by D. Goldfeld,
-  J. Hoffstein and D. Lieman on the exceptional zero problem.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, Chapters 5 and 14,
-  for the log-derivative method and classical modular form conventions.
-* P. Humphries, [Archimedean Newform Theory for GLₙ](https://doi.org/10.1017/S1474748024000227),
-  Theorem 4.23, for the Godement–Jacquet local test vector.
-* H. H. Kim, *Functoriality for the exterior square of GL4 and the symmetric
-  fourth of GL2*, Journal of the American Mathematical Society 16 (2003),
-  139–183, for the higher symmetric power used in this proof.
+* J. Hoffstein and P. Lockhart, [Coefficients of Maass forms and the Siegel zero](https://doi.org/10.2307/2118543),
+  Annals of Mathematics 140 (1994), 161–176. Corollary 0.3 concerns Maass
+  forms. See the remark on p. 164 for the holomorphic weight aspect.
+* D. Goldfeld, J. Hoffstein and D. Lieman, [An effective zero-free region](https://doi.org/10.2307/2118544),
+  appendix to the preceding paper, 177–181. See the remark on p. 178,
+  the lemma on pp. 178–179 and the proof on pp. 179–180.
+* J. Newton and J. A. Thorne, [Symmetric power functoriality for holomorphic modular forms](https://www.numdam.org/item/10.1007/s10240-021-00127-3.pdf#page=2),
+  Publications Mathématiques de l’IHÉS 134 (2021), 1–116, Theorem A.
+* R. Holowinsky and K. Soundararajan, [Mass equidistribution for Hecke eigenforms](https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n2-p18-p.pdf#page=8),
+  Annals of Mathematics 172 (2010), §2, p. 1523, (2.1)–(2.2).
+* S. Marshall, [Mass equidistribution for automorphic forms of cohomological type on GL₂](https://arxiv.org/pdf/1006.3305v2#page=49),
+  §9, equation (77) in arXiv v2.
