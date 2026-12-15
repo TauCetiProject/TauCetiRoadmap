@@ -14600,6 +14600,8 @@ Section numbers are those of the roadmaps named; each is built before this one.
 - §F1.12 (*Strict normal crossings divisors on smooth dagger spaces (smooth dagger pairs)*): used in RD.5.100, RD.5.101.
 - §F1.12 (*The logarithmic de Rham complex `Ω^•_X(log D)` along a strict normal crossings divisor*): used in RD.5.101, RD.5.104.
 - §F1.12 (*The boundary-vanishing (compact-support) logarithmic de Rham complex `Ω^•_X(log D)(−D)`*): used in RD.5.106.
+- §F1.17 (*Weak formal schemes, their reductions and their completions*): used in RD.4.43, RD.4.44.
+- §F1.18 (*The dagger generic fibre of a weak formal scheme*): used in RD.4.44.
 - §F1.5 (*The integral subring of a dagger algebra of MW-type is a Monsky–Washnitzer lift*): used in RD.5.29.
 - §F1.2 (*A dagger algebra and its completion: faithful flatness, points, completed local rings, reducedness and regularity, supremum norm*): used in RD.3.38, RD.3.39, RD.5.8b, RD.5.8c.
 
