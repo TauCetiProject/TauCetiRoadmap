@@ -631,8 +631,9 @@ for computable ordinal codes is Marks, Lemma 1.38.
 For an oracle `Y` and a `Y`-computable linear order `L` on a subset of `ℕ`, given by an index as
 in Montalbán, Lemma I.29, a *jump hierarchy on `L` relative to `Y`* is a set `J ⊆ L × ℕ` with
 `J[a] = (Y ⊕ J[<a])′` for every `a ∈ L`, where `J[a] = {n | ⟨a, n⟩ ∈ J}` and
-`J[<a] = {⟨b, n⟩ ∈ J | b <_L a}` (Montalbán, Definition V.12, relativized as in Observation V.14).
-Prove:
+`J[<a] = {⟨b, n⟩ ∈ J | b <_L a}` (Montalbán, Definition V.12). Joining `Y` at every level is this
+roadmap's choice. Montalbán's relativization, Observation V.14, changes only the first level to
+`Y′`; the two hierarchies are Turing equivalent level by level but are different sets. Prove:
 
 - one oracle program puts "`J` is a jump hierarchy on `L` relative to `Y`" in `Π⁰₂` normal form
   against `Y ⊕ J`, uniformly in the index of `L`;
