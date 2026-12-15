@@ -33,12 +33,13 @@ for rewards in `[0, 1]` and a probability vector `μ` of initial states, the sof
 `t ≥ 1` steps, suboptimality at most a constant over `c_t² t`, with `c_t` the least probability
 the iterates before time `t` give the actions of a fixed optimal deterministic policy.
 
-The roadmap rests on MarkovDecisionProcesses (the MDP, its trajectory law and tabular
-Q-learning), StochasticApproximationAveraging (positive stability and the asymptotic linear form of
-averaged iterates), FirstOrderOptimization (the Robbins–Siegmund theorem and smooth functions),
-PolicyGradientMethods (the softmax gradient and the non-uniform Łojasiewicz inequality),
-MathematicalStatisticsAsymptotic (the multivariate central limit theorem) and
-MarkovChainsAndRenewal (irreducibility and invariant laws).
+The roadmap rests on Tau Ceti's library of Markov decision processes (the MDP, its trajectory
+law, values of weight tables and the performance difference identity) and its Robbins–Siegmund
+theorem, on Mathlib's multivariate central limit theorem, and on four roadmaps:
+MarkovDecisionProcesses (tabular Q-learning), StochasticApproximationAveraging (positive
+stability and the asymptotic linear form of averaged iterates), FirstOrderOptimization (smooth
+functions and gradient descent) and PolicyGradientMethods (the softmax gradient and the
+non-uniform Łojasiewicz inequality).
 
 Layer n is part n; Layers 3 and 4 do not use Layers 1 and 2.
 
@@ -47,19 +48,22 @@ Layer n is part n; Layers 3 and 4 do not use Layers 1 and 2.
 - `S` is a finite type of states with decidable equality; vectors on `S` are functions
   `S → ℝ`, `P : Matrix S S ℝ` is stochastic (`P s s' ≥ 0`, rows summing to `1`) and acts by
   `Matrix.mulVec`; `d ᵥ* P = d` says that the row vector `d` is stationary. The discount factor is
-  `γ : ℝ≥0` with `γ < 1`, as in MarkovDecisionProcesses. The trace parameter `λ ∈ [0, 1]` is
+  `γ : ℝ≥0` with `γ < 1`, as in Tau Ceti's `TauCeti.MDP`. The trace parameter `λ ∈ [0, 1]` is
   written `lam` in Lean.
 - Inverses of square matrices are `Ring.inverse`, which is `0` at a singular matrix. For a
   stochastic `P` and `γ < 1`, the matrices `1 − γP` and `1 − γλP` are invertible (Neumann series
   in Mathlib's `Matrix.linftyOpNormedRing`, `NormedRing.inverse_one_sub`), so no junk value
   occurs in the statements below.
 - `V = (1 − γP)⁻¹ r`. For an MDP `M` and a randomized stationary policy `π`, taking `P` to be
-  `M.policyMatrix π` and `r s = Σ_a π(a | s) reward(s, a)` makes `V` the value of `π`, by
-  MarkovDecisionProcesses 1.2 (`value_eq_inverse`). If the state chain of `π` is irreducible,
-  MarkovChainsAndRenewal Layer 3 (`existsUnique_invariant_probability`, finite `S`) gives an
+  the transition matrix `P^π s s' = Σ_a π(a | s) trans(s, a, s')` and
+  `r s = Σ_a π(a | s) reward(s, a)` makes `V` the value of `π`, by Tau Ceti's
+  `TauCeti.MDP.coe_value_eq_policyValue`. If the state chain `κ = M.stationaryKernel π` is
+  irreducible with respect to the counting measure, Tau Ceti's
+  `ProbabilityTheory.Kernel.existsUnique_invariant_probability` (finite nonempty `S`) gives an
   invariant probability `ν`, and `d s = ν {s}` is a stationary vector with `d > 0`: invariance
-  gives `d ᵥ* P = d` (the singleton formula of `Kernel.ofPMF`), and if `d x > 0` and `x` reaches
-  `s` in `n` steps then `d s ≥ d x (Pⁿ) x s > 0`. Aperiodicity is not needed anywhere.
+  gives `d ᵥ* P = d`, as `κ s {s'} = P^π s s'` (`TauCeti.MDP.stationaryKernel_apply_singleton`),
+  and `d > 0` is `ProbabilityTheory.Kernel.Invariant.apply_singleton_pos`. Aperiodicity is not
+  needed anywhere.
 - `weightedSq d v = Σ_s d s · v s²` is `‖v‖²_D` for `D = diagonal d`; for `d > 0` it is the
   square of a norm, for `d ≥ 0` of a seminorm.
 - Features: `Φ : Matrix S (Fin k) ℝ`, with row `φ s = Φ s`; `k = 0` is allowed. "Full column
@@ -74,9 +78,11 @@ Layer n is part n; Layers 3 and 4 do not use Layers 1 and 2.
   column space of `Φ`, `Φθ = Π_D T_λ(Φθ)`. Tsitsiklis and Van Roy write the TD matrix with the
   opposite sign and call it negative definite; here `A_λ` is positive, so that it matches the
   recursion `x − γ_t (R x + ξ_t)` of StochasticApproximationAveraging with `R θ = A₀(θ − θ⋆)`.
-- MDPs (Layers 3 and 4) are MarkovDecisionProcesses' `MDP`; Layer 4 uses the weight-table
-  objects of PolicyGradientMethods (`softmax`, `policyValue`, `policyQ`, `visitation`,
-  `objective`), copied verbatim.
+- MDPs (Layers 3 and 4) are Tau Ceti's `TauCeti.MDP`, and history-dependent policies are
+  `TauCeti.HistoryPolicy`. Layer 4 uses Tau Ceti's values of weight tables
+  (`TauCeti.MDP.policyValue`, `TauCeti.MDP.policyQ`, `TauCeti.MDP.visitation`,
+  `TauCeti.MDP.objective`) and the weight tables `softmax` and `detPolicy` of
+  PolicyGradientMethods, copied verbatim.
 - "Proved here" means that the route is written out in full in this README; it claims no
   novelty.
 
@@ -185,9 +191,10 @@ eigenvalue, `A_λ` is invertible.
   `q = (1/2, 1/2)`, which are positive but not stationary (`q P = (1/20, 19/20)`): every other
   hypothesis holds, and the scalar `A_q = Σ_s q s φ s (φ s − γ (Pφ) s) = −53/400 < 0`, so both
   conclusions fail. With the stationary weights `(1/20, 19/20)` of the same chain,
-  `A = 1711/4000 > 0`. For `q`, (a) of 1.1 fails too: `‖Pφ‖²_q = 1521/400 > 5/2 = ‖φ‖²_q`. Consequently, TD(0) that samples states from
-  `q` has expected iterates `m_{t+1} = (1 − α_t A_q) m_t`, with `|m_t| → ∞` from every `m_0 ≠ 0`
-  whenever `α_t ≥ 0` and `Σ α_t = ∞`, as `Π (1 + α_t |A_q|) ≥ 1 + |A_q| Σ α_t`.
+  `A = 1711/4000 > 0`. For `q`, (a) of 1.1 fails too: `‖Pφ‖²_q = 1521/400 > 5/2 = ‖φ‖²_q`.
+  Consequently, TD(0) that samples states from `q` has expected iterates
+  `m_{t+1} = (1 − α_t A_q) m_t`, with `|m_t| → ∞` from every `m_0 ≠ 0` whenever `α_t ≥ 0` and
+  `Σ α_t = ∞`, as `Π (1 + α_t |A_q|) ≥ 1 + |A_q| Σ α_t`.
 - Full rank is needed for stability: with the rank-deficient `Φ` of 1.1, `det A_λ = 0`.
 
 *Consequence, not a target.* For `d > 0` and full column rank, `θ⋆ = A_λ⁻¹ b_λ` (least-squares
@@ -251,14 +258,16 @@ with `‖φ(st t)‖ ≤ B` and `(ξ − γξ')² ≤ B²(1 + γ)² V_t`:
 
     E[V_{t+1} | ℱ t] ≤ (1 + 2 α t² B⁴ (1 + γ)²) V_t + 2 α t² σ² − 2 α t (1 − γ) ‖Φ(θ t − θ⋆)‖²_D.
 
-All four sequences `V_t`, `a_t = 2 α t² B⁴ (1 + γ)²`, `β_t = 2 α t² σ²`,
-`ζ'_t = 2 α t (1 − γ) ‖Φ(θ t − θ⋆)‖²_D` are nonnegative and adapted, `V_t` is integrable, and
-`a`, `β` are summable. FirstOrderOptimization 5.1 (`ae_tendsto_of_robbinsSiegmund`,
-`ae_summable_of_robbinsSiegmund`) gives, almost surely, `V_t → L(ω)` and
+The sequences `a_t = 2 α t² B⁴ (1 + γ)²` and `β_t = 2 α t² σ²` are deterministic, nonnegative
+and summable, `V_t` and `ζ'_t = 2 α t (1 − γ) ‖Φ(θ t − θ⋆)‖²_D` are nonnegative and adapted, and
+`V_t` is integrable. Tau Ceti's Robbins–Siegmund theorem
+(`TauCeti.ae_tendsto_of_robbinsSiegmund_integrable`,
+`TauCeti.ae_summable_of_robbinsSiegmund_integrable`) gives, almost surely, `V_t → L(ω)` and
 `Σ α t ‖Φ(θ t − θ⋆)‖²_D < ∞`. With `d > 0` and `Φ` injective, `ω₀ = min_{‖x‖ = 1} ‖Φx‖²_D > 0`,
 so `Σ α t V_t < ∞`; since `Σ α t = ∞`, `liminf V_t = 0`, and therefore `L = 0`.
 
-*Needs:* 1.1 (existence of `θ⋆`); FirstOrderOptimization 5.1; Mathlib
+*Needs:* 1.1 (existence of `θ⋆`); Tau Ceti `TauCeti.ae_tendsto_of_robbinsSiegmund_integrable`,
+`TauCeti.ae_summable_of_robbinsSiegmund_integrable`; Mathlib
 `condExp_mul_of_stronglyMeasurable_left`, `MeasureTheory.condExp_indep_eq`,
 `ProbabilityTheory.iIndepFun.indepFun_finset`.
 
@@ -287,11 +296,13 @@ so `Σ α t V_t < ∞`; since `Σ α t = ∞`, `liminf V_t = 0`, and therefore `
   `E ‖θ t − θ⋆‖² → 0`; in particular `sup_t E ‖θ t − θ⋆‖² < ∞`.
 
 Bhandari–Russo–Singal, Theorem 2(a) (p. 14), state a bound of the first kind with `4σ²` in place
-of `2σ²`, for the average of `θ_1, …, θ_T`, under the normalization `Σ_s d s ‖φ s‖² ≤ 1` (p. 5);
-their proof ((15), p. 14, and (16), p. 15) uses the bound on `E ‖g_t(θ)‖²` that the pointwise
-normalization `‖φ s‖ ≤ 1` gives. The statement and constant above are those of the route below,
-proved here. The second statement is proved here (no step-size schedule is assumed beyond
-`α t → 0` and `Σ α t = ∞`; Bhandari–Russo–Singal, Theorem 2(c), give a rate for one schedule).
+of `2σ²`, for the average of `θ_1, …, θ_T`, under the normalization `Σ_s d s ‖φ s‖² ≤ 1` (p. 5)
+and with `σ = E ‖g_t(θ⋆)‖`. Their (15), p. 14, is a second-moment bound deduced from the
+first-moment bound of their Lemma 5; a second-moment bound of this shape needs the pointwise
+normalization `‖φ s‖ ≤ 1` and `σ² = E ‖g_t(θ⋆)‖²`, which are the ones used here. The statement
+and constant above are those of the route below, proved here. The second statement is proved
+here (no step-size schedule is assumed beyond `α t → 0` and `Σ α t = ∞`; Bhandari–Russo–Singal,
+Theorem 2(c), give a rate for one schedule).
 
 *Proof route.* (a) *One step.* Let `α t = α` with `0 < α ≤ (1 − γ)/8`, `e = θ t − θ⋆` and
 `u_t = E ‖θ t − θ⋆‖²`. Taking expectations in the expansion of 2.1, with `‖φ s‖ ≤ 1` and
@@ -344,7 +355,8 @@ where `Σ⋆` is the covariance matrix (`TauCeti.covMatrix`) of the law of `ζ_0
 
 Polyak and Juditsky (1992) prove such a limit for linear recursions with additive noise. TD(0)
 has multiplicative noise (`A_t` is random); the theorem is proved here from
-StochasticApproximationAveraging 2.1 and MathematicalStatisticsAsymptotic 1.2. Constant steps are
+StochasticApproximationAveraging 2.1 and Mathlib's multivariate central limit theorem. Constant
+steps are
 excluded: with multiplicative noise the limit covariance then has an additional term
 (StochasticApproximationAveraging, scope, after Mou, Li, Wainwright, Bartlett and Jordan).
 
@@ -363,17 +375,19 @@ StochasticApproximationAveraging 2.1 (`tendstoInMeasure_sqrt_smul_averagedIterat
 `E ‖t^(−1/2) Σ_{i<t} η_i‖² = t⁻¹ Σ_{i<t} E‖η_i‖² ≤ K t⁻¹ Σ_{i<t} E‖θ i − θ⋆‖² → 0`, with `K` a bound
 for `‖A_i − A₀‖²`, by 2.2 and Cesàro (Mathlib `Filter.Tendsto.cesaro`); by Chebyshev,
 `A₀⁻¹ t^(−1/2) Σ η_i → 0` in probability. (3) *The additive part.* The `ζ_i` are i.i.d., centred
-(`A₀ θ⋆ = b₀`), measurable functions of the triples and square-integrable;
-MathematicalStatisticsAsymptotic
-1.2 (`tendstoInDistribution_inv_sqrt_smul_sum_sub_euclidean`) gives
-`t^(−1/2) Σ_{i<t} ζ_i → N(0, Σ⋆)` in law. The continuous mapping theorem (Mathlib
+(`A₀ θ⋆ = b₀`), measurable functions of the triples and square-integrable. Read in
+`EuclideanSpace ℝ (Fin k)`, the entries of `Σ⋆ = TauCeti.covMatrix (μ.map ζ_0)` are the
+covariances of the coordinates of `ζ_0` (Mathlib `ProbabilityTheory.covariance_map`), so Mathlib's
+multivariate central limit theorem (`ProbabilityTheory.tendstoInDistribution_inv_sqrt_smul_sum_sub`)
+gives `t^(−1/2) Σ_{i<t} ζ_i → N(0, Σ⋆)` in law. The continuous mapping theorem (Mathlib
 `TendstoInDistribution.continuous_comp`) and Tau Ceti's `map_affine_multivariateGaussian` (with
 `TauCeti.posSemidef_covMatrix`) give `A₀⁻¹ t^(−1/2) Σ ζ_i → N(0, A₀⁻¹ Σ⋆ A₀⁻ᵀ)`. (4) Since
 `√t (θ̄_t − θ⋆) = A₀⁻¹ t^(−1/2) Σ ζ_i − A₀⁻¹ t^(−1/2) Σ η_i + o_P(1)`, Slutsky's lemma (Mathlib
 `tendstoInDistribution_of_tendstoInMeasure_sub`) concludes.
 
-*Needs:* 1.2, 2.2; StochasticApproximationAveraging 1.1 and 2.1; MathematicalStatisticsAsymptotic
-1.2; Mathlib `TendstoInDistribution.continuous_comp`,
+*Needs:* 1.2, 2.2; StochasticApproximationAveraging 1.1 and 2.1; Mathlib
+`ProbabilityTheory.tendstoInDistribution_inv_sqrt_smul_sum_sub`,
+`ProbabilityTheory.covariance_map`, `TendstoInDistribution.continuous_comp`,
 `tendstoInDistribution_of_tendstoInMeasure_sub`, `Filter.Tendsto.cesaro`; Tau Ceti
 `TauCeti.Probability.map_affine_multivariateGaussian`, `TauCeti.posSemidef_covMatrix`.
 
@@ -393,22 +407,25 @@ samples is the synchronous-in-law version of the tabular TD(0) of MarkovDecision
 
 ### Dependencies
 
-Layer 1; FirstOrderOptimization 5.1; StochasticApproximationAveraging 1.1 and 2.1;
-MathematicalStatisticsAsymptotic 1.2; Mathlib conditional expectation, independence and
-convergence in distribution; Tau Ceti Gaussian measures and covariance matrices.
+Layer 1; StochasticApproximationAveraging 1.1 and 2.1; Mathlib conditional expectation,
+independence, the multivariate central limit theorem and convergence in distribution; Tau Ceti
+the Robbins–Siegmund theorem, Gaussian measures and covariance matrices.
 
 ## Layer 3: exploration
 
 ### 3.1 Every state-action pair is visited infinitely often
 
-Let `M` be an MDP (MarkovDecisionProcesses, `MDP`) with finitely many states and actions, and
-suppose `M` is communicating in the following sense: for some randomized stationary policy `π₀`,
-the state kernel `M.stationaryKernel π₀` is irreducible (`IsIrreducible`, copied from
-MarkovChainsAndRenewal). Let `π` be a history-dependent policy (`HistoryPolicy`) and `c > 0` such
+Let `M` be an MDP (`TauCeti.MDP`) with finitely many states and actions, and suppose `M` is
+communicating in the following sense: for some randomized stationary policy `π₀`, the state
+kernel `M.stationaryKernel π₀` is irreducible with respect to the counting measure (Mathlib
+`ProbabilityTheory.Kernel.IsIrreducible`), that is, every state reaches every state
+(`ProbabilityTheory.Kernel.isIrreducible_count_iff_forall_reaches`). Let `π` be a
+history-dependent policy (`TauCeti.HistoryPolicy`) and `c > 0` such
 that, for every `n`, history `h` up to time `n`, state `s` and action `a`, the action at time
 `n + 1` in state `s` has probability `π.next n (h, s) {a} ≥ c / (1 + m)`, where `m` is the number
 of times `i ≤ n` with state `s` in `h`. Then for every initial state `s₀`, almost surely under
-`M.trajLaw π s₀`, every pair `(s, a)` occurs at infinitely many times
+the trajectory law `π.trajLaw M.transKernel s₀`, every pair `(s, a)` occurs at infinitely many
+times
 (`ae_frequently_eq_of_explore`).
 
 Singh–Jaakkola–Littman–Szepesvári, Appendix B, Lemma 4 (p. 302, proof pp. 302–303), with the
@@ -416,11 +433,12 @@ extended Borel–Cantelli lemma, Lemma 3 (p. 302), and the visit-count explorati
 (pp. 303–304). Their "communicating" (p. 290) is reachability of every state from every other.
 The statement here is proved with Lévy's conditional Borel–Cantelli lemma in Mathlib's form.
 
-*Proof route.* Write `ω t = (s_t, a_t)`. Under `M.trajLaw π s₀`, given the history to time `n`
-the state `s_{n+1}` has law `trans s_n a_n`, and given the history and `s_{n+1}` the action
-`a_{n+1}` has law `π.next n (h, s_{n+1})` (MarkovDecisionProcesses 1.1, the description of the
-trajectory law; it follows from Mathlib `ProbabilityTheory.Kernel.condDistrib_trajMeasure` and
-the definition of `Kernel.compProd` in `trajLaw`). (1) *Actions.* Fix `(s, a)` and let `𝒢 n` be
+*Proof route.* Write `ω t = (s_t, a_t)`. Under `π.trajLaw M.transKernel s₀`, given the history
+to time `n` the state `s_{n+1}` has law `trans s_n a_n`, and given the history and `s_{n+1}` the
+action `a_{n+1}` has law `π.next n (h, s_{n+1})`: Tau Ceti's
+`TauCeti.HistoryPolicy.trajLaw_map_history_state_succ` and
+`TauCeti.HistoryPolicy.trajLaw_map_history_state_action_succ` write the joint laws as
+composition products with these kernels. (1) *Actions.* Fix `(s, a)` and let `𝒢 n` be
 generated by `ω 0, …, ω n` and `s_{n+1}`, and `E_n = {ω n = (s, a)}`, which is
 `𝒢 n`-measurable. Then `P(E_{n+1} | 𝒢 n) ≥ 1{s_{n+1} = s} · c/(1 + m_n(s))`, and along the visits
 to `s` after time `0` these terms are at least `c/2, c/3, …`; on the event that `s` is visited
@@ -434,14 +452,15 @@ almost-sure event where (1) and (2) hold for all `s, a, s'` (finitely many), the
 visited infinitely often is nonempty (`S` is finite) and contains `s'` whenever it contains `s`
 and `trans s a s' > 0` for some `a`. If `(κ^n) x {y} > 0` for `κ = M.stationaryKernel π₀`, there is
 a path `x = x_0, …, x_n = y` whose steps have `trans x_i a_i x_{i+1} > 0` for some `a_i` (induction
-on `n`, as `κ x {z} = Σ_a π₀(a | x) trans x a z`). By irreducibility, `W = S`, and by (1) every pair
+on `n`, as `κ x {z} = Σ_a π₀(a | x) trans x a z` by `TauCeti.MDP.stationaryKernel_apply_singleton`).
+By irreducibility, every state reaches every state, so `W = S`, and by (1) every pair
 occurs infinitely often.
 
-*Needs:* MarkovDecisionProcesses 1.1 (`MDP`, `HistoryPolicy`, `trajLaw`, `stationaryKernel`,
-definitions, and the conditional laws of the trajectory); MarkovChainsAndRenewal (`Reaches`,
-`IsIrreducible`, definitions); Mathlib `MeasureTheory.ae_mem_limsup_atTop_iff`,
-`Real.tendsto_sum_range_one_div_nat_succ_atTop`,
-`ProbabilityTheory.Kernel.condDistrib_trajMeasure`.
+*Needs:* Tau Ceti `TauCeti.HistoryPolicy.trajLaw_map_history_state_succ`,
+`TauCeti.HistoryPolicy.trajLaw_map_history_state_action_succ`,
+`TauCeti.MDP.stationaryKernel_apply_singleton`,
+`ProbabilityTheory.Kernel.isIrreducible_count_iff_forall_reaches`; Mathlib
+`MeasureTheory.ae_mem_limsup_atTop_iff`, `Real.tendsto_sum_range_one_div_nat_succ_atTop`.
 
 **Checks.**
 
@@ -453,9 +472,10 @@ definitions, and the conditional laws of the trajectory); MarkovChainsAndRenewal
 - One state and one action: `ω t = (s, a)` for every `t`.
 
 *Consequence, not a target: tabular Q-learning along one trajectory.* Let `π` be as in 3.1, `Ω`
-the path space with `M.trajLaw π s₀` and `ℱ t` generated by `ω 0, …, ω t`. Take the visit-count
-steps `α t (s, a) = 1/n_t(s, a)` if `ω t = (s, a)` and `0` otherwise (`n_t(s, a)` the number of
-`i ≤ t` with `ω i = (s, a)`), `snext t (s, a) = (ω (t+1)).1` and `rew t (s, a) = reward s a`.
+the path space with `π.trajLaw M.transKernel s₀` and `ℱ t` generated by `ω 0, …, ω t`. Take the
+visit-count steps `α t (s, a) = 1/n_t(s, a)` if `ω t = (s, a)` and `0` otherwise (`n_t(s, a)` the
+number of `i ≤ t` with `ω i = (s, a)`), `snext t (s, a) = (ω (t+1)).1` and
+`rew t (s, a) = reward s a`.
 MarkovDecisionProcesses 6.3 (`qLearning_ae_tendsto`) applies: `α` is adapted with values in
 `[0, 1]`; `Σ_t α t (s, a) = ∞` almost surely, because by 3.1 the pair occurs infinitely often and
 the steps at its visits are `1, 1/2, 1/3, …`; `Σ_t α t (s, a)² ≤ π²/6`; `snext` is
@@ -475,14 +495,16 @@ Szepesvári, B.1–B.2), and the uniformly random policy, for which the bound ho
 
 ### Dependencies
 
-MarkovDecisionProcesses 1.1 and 6.3; MarkovChainsAndRenewal (definitions); Mathlib martingale
-theory.
+MarkovDecisionProcesses 6.3 (in the consequence only); Tau Ceti Markov decision processes,
+trajectory laws and reachability; Mathlib irreducibility and martingale theory.
 
 ## Layer 4: the softmax policy gradient
 
-Layer 4 uses the objects of PolicyGradientMethods for an MDP with finitely many states and
-actions: `softmax θ`, the value `policyValue γ π = (1 − γP^π)⁻¹ r^π`, `policyQ`, the visitation
-vector `visitation γ μ π = (1 − γ) μ (1 − γP^π)⁻¹` and `objective γ μ π = Σ_s μ s V^π s`. The
+Layer 4 uses, for an MDP with finitely many states and actions, PolicyGradientMethods'
+`softmax θ` and Tau Ceti's values of weight tables: the value
+`TauCeti.MDP.policyValue γ π = (1 − γP^π)⁻¹ r^π`, the Q-function `TauCeti.MDP.policyQ`, the
+visitation vector `TauCeti.MDP.visitation γ μ π = (1 − γ) μ (1 − γP^π)⁻¹` and
+`TauCeti.MDP.objective γ μ π = Σ_s μ s V^π s`. The
 parameter `θ` lives in `EuclideanSpace ℝ (S × A)`, read as the table `fun s a ↦ θ (s, a)`, so
 that smoothness (FirstOrderOptimization's `LipschitzSmoothWith`) and gradients (Mathlib
 `gradient`) refer to the Euclidean norm. The partial derivatives of the objective are
@@ -506,7 +528,7 @@ row satisfies `|d/dx π_{θ_x}(· | s)ᵀ y| ≤ 2 ‖u‖ ‖y‖_∞` and
 `‖P'(x) y‖_∞ ≤ 2‖y‖_∞`, `‖P''(x) y‖_∞ ≤ 6‖y‖_∞`, `‖r(x)‖_∞ ≤ 1`, `‖r'(x)‖_∞ ≤ 1`,
 `‖r''(x)‖_∞ ≤ 3` ((189)–(226); the range of `r(s, ·)` is at most `1`). With
 `N(x) = (1 − γP(x))⁻¹`, whose `∞`-operator norm is at most `1/(1 − γ)` (it is `(1 − γ)⁻¹` times a
-stochastic matrix), and `V(x) = N(x) r(x)` (MarkovDecisionProcesses 1.2, `value_eq_inverse`;
+stochastic matrix), and `V(x) = N(x) r(x)` (the definition of `TauCeti.MDP.policyValue`;
 derivative of the inverse by Mathlib `hasFDerivAt_ringInverse`),
 
     V'' = 2γ² N P' N P' N r + γ N P'' N r + 2γ N P' N r' + N r'',
@@ -517,9 +539,9 @@ against the probability vector `μ` keeps the bound, and Taylor's formula along 
 (Mathlib `taylor_mean_remainder_lagrange`) gives the remainder bound with `K/2 = 4/(1 − γ)³`
 ((250)–(257)).
 
-*Needs:* PolicyGradientMethods 1.1 and 3.1 (definitions; `fderiv_objective_softmax` for
-differentiability); MarkovDecisionProcesses 1.2 (`value_eq_inverse`); FirstOrderOptimization
-(`LipschitzSmoothWith`, definition); Mathlib `hasFDerivAt_ringInverse`,
+*Needs:* PolicyGradientMethods 3.1 (`softmax`, definition; `fderiv_objective_softmax` for
+differentiability); FirstOrderOptimization (`LipschitzSmoothWith`, definition); Tau Ceti
+`TauCeti.MDP.objective`; Mathlib `hasFDerivAt_ringInverse`,
 `taylor_mean_remainder_lagrange`.
 
 **Checks.**
@@ -536,28 +558,32 @@ differentiability); MarkovDecisionProcesses 1.2 (`value_eq_inverse`); FirstOrder
 
 Let rewards lie in `[0, 1]`, `γ < 1`, `μ` a probability vector with `μ s > 0` for all `s`, `ρ` a
 probability vector, and `d : S → A` a deterministic policy greedy for its own Q-function:
-`Q^d(s, a) ≤ V^d(s)` for all `s, a` (so `d` is optimal, MarkovDecisionProcesses 3.1). Let
+`Q^d(s, a) ≤ V^d(s)` for all `s, a` (so `d` is optimal, by Tau Ceti's
+`TauCeti.MDP.value_ofDet_eq_optimalValue_iff_isGreedy_value` and
+`TauCeti.MDP.coe_value_eq_policyValue`). Let
 `θ_t = gradientDescent f η θ_0 t` with `f θ = −V^{π_θ}(μ)` and `η = (1 − γ)³/8`, that is,
 `θ_{t+1} = θ_t + η ∇_θ V^{π_θ}(μ)|_{θ_t}`, from any `θ_0`. For `t ≥ 1` let
 `c_t = min_{i < t} min_s π_{θ_i}(d s | s) > 0`. Then (`objective_sub_le_softmaxAscent`)
 
     V^d(ρ) − V^{π_{θ_t}}(ρ) ≤ 16 |S| ‖d^d_μ / μ‖²_∞ ‖1/μ‖_∞ / (c_t² (1 − γ)⁶ t),
 
-where `d^d_μ = visitation γ μ (detPolicy d)`.
+where `d^d_μ = TauCeti.MDP.visitation γ μ (detPolicy d)`.
 
 Mei–Xiao–Szepesvári–Schuurmans, Theorem 4 (p. 6; proof eqs. (334)–(351), pp. 33–34), state this
 with `c = inf_{t} min_s π_{θ_t}(a⋆(s) | s)`, which their Lemma 9 shows is positive. With `c_t`, the
-minimum over the iterates before time `t`, the bound holds for every `t ≥ 1` without Lemma 9, and
-theirs follows from it because `c ≤ c_t`. (Their iterates are indexed from `1`; here `θ_t` is the
-iterate after `t` steps.) The form with `c_t` is proved here.
+minimum over the iterates before time `t`, the bound holds for every `t ≥ 1` without Lemma 9.
+Their iterates are indexed from `1`, so their `θ_t` is the iterate after `t − 1` steps here; step
+(4) of the route, with `κ` formed with their `c`, gives `δ_{t−1} ≤ 1/(κ t)` for every `t ≥ 1`,
+and with step (5) this is their bound. The form with `c_t` is proved here.
 
 *Proof route.* Write `δ_t = V^d(μ) − V^{π_{θ_t}}(μ)`. (1) *Optimality gap is nonnegative and
-transfers.* The performance difference identity (PolicyGradientMethods 1.1, which is
-MarkovDecisionProcesses 3.3 `performanceDifference` summed against the initial vector) gives
+transfers.* `π_θ` is a policy (its rows are positive and sum to `1`). The performance difference
+identity at the policy `π_θ` (Tau Ceti `TauCeti.MDP.objective_sub_objective`) gives
 `V^{π_θ}(ν) − V^d(ν) = (1 − γ)⁻¹ Σ_s d^{π_θ}_ν(s) Σ_a π_θ(a | s)(Q^d(s, a) − V^d(s))` for every
-`ν ≥ 0`; each inner sum is `≤ 0` by the greedy hypothesis, so the gap is `≥ 0`. Since
-`d^{π_θ}_ρ` is a probability vector (`P^{π_θ}` is stochastic, so `(1 − γ)(1 − γP^{π_θ})⁻¹` is a
-stochastic matrix) and `d^{π_θ}_μ ≥ (1 − γ) μ` (PolicyGradientMethods 1.1),
+`ν`; for `ν ≥ 0` the visitation vector is nonnegative (`TauCeti.MDP.visitation_nonneg`) and each
+inner sum is `≤ 0` by the greedy hypothesis, so the gap is `≥ 0`. Since `d^{π_θ}_ρ` is a
+probability vector (`TauCeti.MDP.visitation_nonneg`, `TauCeti.MDP.sum_visitation`) and
+`d^{π_θ}_μ ≥ (1 − γ) μ` (`TauCeti.MDP.smul_le_visitation`),
 `d^{π_θ}_ρ(s) ≤ 1 ≤ ‖1/μ‖_∞ μ(s) ≤ ‖1/μ‖_∞ d^{π_θ}_μ(s)/(1 − γ)`, and therefore
 `V^d(ρ) − V^{π_θ}(ρ) ≤ ‖1/μ‖_∞ (1 − γ)⁻¹ (V^d(μ) − V^{π_θ}(μ))`. (2) *Descent.*
 `f` is `K`-smooth with `K = 8/(1 − γ)³` by 4.1 (negation keeps the remainder bound) and `ηK = 1`;
@@ -570,13 +596,18 @@ the sufficient decrease of FirstOrderOptimization 1.1, `f(x − η∇f x) ≤ f 
 `δ_{i+1} ≤ δ_i − κ δ_i²` with `κ = η c_t² (1 − γ)² / (2 |S| ‖d^d_μ/μ‖²_∞)`. (4) *Recursion.* If
 some `δ_i = 0` then `δ_j = 0` for `j ≥ i` (the gap is `≥ 0` and nonincreasing). Otherwise
 `1/δ_{i+1} − 1/δ_i = (δ_i − δ_{i+1})/(δ_i δ_{i+1}) ≥ κ δ_i / δ_{i+1} ≥ κ`, so
-`δ_t ≤ 1/(κ t) = 16 |S| ‖d^d_μ/μ‖²_∞ / (c_t² (1 − γ)⁵ t)`. (5) Step (1) multiplies this by
+`1/δ_t ≥ 1/δ_0 + κ t`. Moreover `δ_0 ≤ 1/(1 − γ)`, as values lie in `[0, 1/(1 − γ)]` for rewards
+in `[0, 1]`, and `κ ≤ (1 − γ)⁵/16 ≤ 1 − γ`, as `c_t ≤ 1`, `|S| ≥ 1` and `‖d^d_μ/μ‖_∞ ≥ 1` (`d^d_μ`
+and `μ` both have total mass `1`); so `1/δ_0 ≥ κ`, and
+`δ_t ≤ 1/(κ(t + 1)) ≤ 1/(κ t) = 16 |S| ‖d^d_μ/μ‖²_∞ / (c_t² (1 − γ)⁵ t)`. (5) Step (1) multiplies
+this by
 `‖1/μ‖_∞/(1 − γ)`.
 
 *Needs:* 4.1; FirstOrderOptimization 1.1 (sufficient decrease, with its proof above) and Layer 2
-(`gradientStep`, `gradientDescent`, definitions); PolicyGradientMethods 1.1 (visitation bound and
-performance difference identity), 3.1 (`softmaxGrad`) and 3.2 (`lojasiewicz_softmax`);
-MarkovDecisionProcesses 3.3 (`performanceDifference`); Mathlib `gradient`.
+(`gradientStep`, `gradientDescent`, definitions); PolicyGradientMethods 3.1 (`softmaxGrad`) and
+3.2 (`detPolicy`, definition; `lojasiewicz_softmax`); Tau Ceti
+`TauCeti.MDP.objective_sub_objective`, `TauCeti.MDP.visitation_nonneg`,
+`TauCeti.MDP.sum_visitation`, `TauCeti.MDP.smul_le_visitation`; Mathlib `gradient`.
 
 **Checks.**
 
@@ -593,42 +624,43 @@ The one-state bandit of the Checks of 4.1; the two-state chain of PolicyGradient
 
 ### Dependencies
 
-PolicyGradientMethods 1.1, 3.1 and 3.2; FirstOrderOptimization (definitions, 1.1 and Layer 2);
-MarkovDecisionProcesses 1.2, 3.1 and 3.3; Mathlib calculus.
+PolicyGradientMethods 3.1 and 3.2; FirstOrderOptimization (definitions, 1.1 and Layer 2); Tau
+Ceti values of weight tables and the performance difference identity; Mathlib calculus.
 
 ## Scope and ownership
 
-This roadmap is built on six others and restates none of their theorems. From
-MarkovDecisionProcesses it takes the MDP, its trajectory law, the value of a policy and the
-optimal Q-function, the performance difference lemma, and the almost-sure convergence of tabular
-Q-learning (6.3), whose step-size hypothesis 3.1 derives from exploration. From
+This roadmap is built on four others and on the pinned libraries, and restates none of their
+theorems. From MarkovDecisionProcesses it takes the almost-sure convergence of tabular Q-learning
+(6.3), whose step-size hypothesis 3.1 derives from exploration. From
 StochasticApproximationAveraging it takes positive stability and the asymptotic linear
-representation of the averaged iterate (1.1, 2.1); from FirstOrderOptimization the Robbins–Siegmund
-theorem (5.1), smoothness and gradient descent (Conventions, 1.1, Layer 2); from
-PolicyGradientMethods the softmax objective, its gradient and the non-uniform Łojasiewicz
-inequality (1.1, 3.1, 3.2). From MathematicalStatisticsAsymptotic, by another contributor, it uses
-the multivariate central limit theorem (1.2), and from MarkovChainsAndRenewal, by another
-contributor, irreducibility and the invariant probability of a finite irreducible chain (Layer 3).
+representation of the averaged iterate (1.1, 2.1); from FirstOrderOptimization smoothness, the
+descent lemma and gradient descent (Conventions, 1.1, Layer 2); from PolicyGradientMethods the
+softmax parametrization, its gradient and the non-uniform Łojasiewicz inequality (3.1, 3.2).
+
+Already in the libraries and used as they stand: in Tau Ceti, the MDP, history-dependent policies
+and their trajectory law, the state kernel of a stationary policy, the values, Q-functions and
+visitation vectors of weight tables with the performance difference identity
+(`TauCeti/Probability/MDP/`), reachability for kernels, the invariant probability of a finite
+irreducible chain and the Robbins–Siegmund theorem with a deterministic factor; in Mathlib,
+irreducibility of kernels and the multivariate central limit theorem.
 
 Temporal differences with linear features, the subject of Layers 1 and 2, appear in the list
-*Beyond this roadmap* of StatisticalLearningTheory, by another contributor (pull request
-[#2515](https://github.com/TauCetiProject/TauCetiRoadmap/pull/2515)), in its item on bandits and
-reinforcement learning. Layers 1 and 2 are one possible development of
-that entry, offered alongside that roadmap's plan and not in place of it; it does not depend on
+*Beyond this roadmap* of StatisticalLearningTheory, by another contributor, in its item on bandits
+and reinforcement learning. Layers 1 and 2 are one possible development of that entry, offered
+alongside that roadmap's plan and not in place of it; it does not depend on
 StatisticalLearningTheory and cites nothing from it.
 
 Owned elsewhere and not restated: the Bellman operators and their sup-norm contraction, values,
-`Q⋆`, the performance difference lemma, asynchronous stochastic approximation and tabular
-Q-learning and TD(0) (MarkovDecisionProcesses 1–3 and 6); the Robbins–Siegmund theorem and the
-descent lemma (FirstOrderOptimization 1.1 and 5.1); the Polyak–Juditsky lemma, the asymptotic
+`Q⋆` and the performance difference lemma (Tau Ceti, and MarkovDecisionProcesses 1–3);
+asynchronous stochastic approximation and tabular Q-learning and TD(0) (MarkovDecisionProcesses
+6); the descent lemma (FirstOrderOptimization 1.1); the Polyak–Juditsky lemma, the asymptotic
 linear representation and the central limit theorem with independent additive noise
 (StochasticApproximationAveraging 1.2, 2.1, 3.1); the policy gradient theorems, gradient domination,
-the Łojasiewicz inequality and natural policy gradient (PolicyGradientMethods); the multivariate
-central limit theorem (MathematicalStatisticsAsymptotic 1.2); irreducibility, recurrence and
-invariant laws (MarkovChainsAndRenewal). The sup-norm contraction of `T_λ` with modulus `κ_λ`
-follows in two lines from MarkovDecisionProcesses 1.2 and the geometric series, and is not a
-target; linear TD is not treated here as an instance of MarkovDecisionProcesses 6.2, because
-`Π_D T_λ` need not be a maximum-norm contraction (Tsitsiklis–Van Roy, p. 679).
+the Łojasiewicz inequality and natural policy gradient (PolicyGradientMethods); recurrence and
+convergence to equilibrium (MarkovChainsAndRenewal). The sup-norm contraction of `T_λ` with
+modulus `κ_λ` follows in two lines from MarkovDecisionProcesses 1.2 and the geometric series, and
+is not a target; linear TD is not treated here as an instance of MarkovDecisionProcesses 6.2,
+because `Π_D T_λ` need not be a maximum-norm contraction (Tsitsiklis–Van Roy, p. 679).
 
 Not treated here: linear TD along a single Markov trajectory (Tsitsiklis–Van Roy, Theorem 1,
 through the ODE method) and with off-policy corrections; TD(λ) as a stochastic algorithm with
@@ -649,13 +681,20 @@ function approximation; optimal stopping with linear features.
   `MeasureTheory.condExp_indep_eq` (`Mathlib/Probability/ConditionalExpectation.lean`; independent
   σ-algebras, strongly measurable integrand), `ProbabilityTheory.iIndepFun.indepFun_finset`
   (Layer 2).
+- `Mathlib/Probability/CentralLimitTheorem.lean`:
+  `ProbabilityTheory.tendstoInDistribution_inv_sqrt_smul_sum_sub` (independent, identically
+  distributed vectors in `EuclideanSpace ℝ ι`, `MemLp (X 0) 2`, limit law
+  `multivariateGaussian 0 S` with `S` the matrix of coordinate covariances of `X 0`);
+  `ProbabilityTheory.covariance_map` (a.e. measurable map); used in 2.3.
 - `MeasureTheory.TendstoInDistribution.continuous_comp`,
   `MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub`
   (`Mathlib/MeasureTheory/Function/ConvergenceInDistribution.lean`), `Filter.Tendsto.cesaro`
   (2.3).
+- `Mathlib/Probability/Kernel/Irreducible.lean`: `ProbabilityTheory.Kernel.IsIrreducible` (3.1,
+  statement, with the counting measure; Conventions).
 - `MeasureTheory.ae_mem_limsup_atTop_iff` (`Mathlib/Probability/Martingale/BorelCantelli.lean`:
-  finite measure, `s n` measurable for `ℱ n`), `Real.tendsto_sum_range_one_div_nat_succ_atTop`,
-  `ProbabilityTheory.Kernel.condDistrib_trajMeasure` (3.1).
+  finite measure, `s n` measurable for `ℱ n`), `Real.tendsto_sum_range_one_div_nat_succ_atTop`
+  (3.1).
 - `hasFDerivAt_ringInverse`, `taylor_mean_remainder_lagrange`, `gradient` (Layer 4).
 
 ### From Tau Ceti
@@ -664,33 +703,39 @@ function approximation; optimal stopping with linear features.
   `TauCeti.posSemidef_covMatrix` (2.3).
 - `TauCeti/Probability/Distributions/Gaussian/Affine.lean`:
   `TauCeti.Probability.map_affine_multivariateGaussian` (positive semidefinite covariance; 2.3).
-- `TauCeti/Probability/Kernel/PMF.lean`: `ProbabilityTheory.Kernel.ofPMF` and its Markov-kernel
-  instance (in the copied `stationaryKernel`, `transKernel`).
+- `TauCeti/Probability/Martingale/RobbinsSiegmund.lean`:
+  `TauCeti.ae_tendsto_of_robbinsSiegmund_integrable`,
+  `TauCeti.ae_summable_of_robbinsSiegmund_integrable` (finite measure; `V`, `β`, `ζ` nonnegative
+  and strongly adapted, `V n` and `β n` integrable, `a` deterministic, nonnegative and summable,
+  `Σ_n E β n < ∞`, the conditional recursion); used in 2.1.
+- `TauCeti/Probability/MDP/Basic.lean`, `HistoryPolicy.lean`, `Return.lean`: `TauCeti.MDP`,
+  `TauCeti.HistoryPolicy`, `TauCeti.MDP.transKernel` (3.1, 4.1, 4.2, statements).
+- `TauCeti/Probability/MDP/Trajectory.lean`: `TauCeti.HistoryPolicy.trajLaw` (3.1, statement),
+  `TauCeti.HistoryPolicy.trajLaw_map_history_state_succ`,
+  `TauCeti.HistoryPolicy.trajLaw_map_history_state_action_succ` (Markov transition kernel; 3.1).
+- `TauCeti/Probability/MDP/StationaryKernel.lean`: `TauCeti.MDP.stationaryKernel` (3.1,
+  statement), `TauCeti.MDP.stationaryKernel_apply_singleton` (Conventions, 3.1),
+  `TauCeti.MDP.coe_value_eq_policyValue` (finite `S`, `γ < 1`; Conventions, 4.2).
+- `TauCeti/Probability/MDP/PolicyGradient/Value.lean`: `TauCeti.MDP.policyValue`,
+  `TauCeti.MDP.policyQ`, `TauCeti.MDP.visitation`, `TauCeti.MDP.objective` (4.1, 4.2,
+  statements); `TauCeti.MDP.objective_sub_objective`, `TauCeti.MDP.visitation_nonneg` (for
+  `μ ≥ 0`), `TauCeti.MDP.sum_visitation`, `TauCeti.MDP.smul_le_visitation` (for `μ ≥ 0`), each for
+  `γ < 1` at a policy (`TauCeti.MDP.IsPolicy`); used in 4.2.
+- `TauCeti/Probability/MDP/Optimality.lean`:
+  `TauCeti.MDP.value_ofDet_eq_optimalValue_iff_isGreedy_value` (`γ < 1`; 4.2, the optimality of
+  `d`).
+- `TauCeti/Probability/Kernel/Reachability.lean`: `ProbabilityTheory.Kernel.Reaches`,
+  `ProbabilityTheory.Kernel.isIrreducible_count_iff_forall_reaches`,
+  `ProbabilityTheory.Kernel.Invariant.apply_singleton_pos` (counting-measure irreducible kernel,
+  invariant probability; Conventions, 3.1).
+- `TauCeti/Probability/MarkovChain/Invariant.lean`:
+  `ProbabilityTheory.Kernel.existsUnique_invariant_probability` (finite nonempty `S` with
+  measurable singletons, Markov kernel irreducible for the counting measure; Conventions).
 
 ### From TauCetiRoadmap.MarkovDecisionProcesses
 
-- Definitions copied verbatim: `MDP`, `HistoryPolicy`, `MDP.transKernel`, `MDP.stationaryKernel`,
-  `MDP.trajLaw` (Conventions, 1.1).
-- 1.1, the description of the trajectory law (conditional laws of the next state and action), a
-  README item proved there from `Kernel.condDistrib_trajMeasure`; used in 3.1 with that
-  derivation.
-- 1.2 `value_eq_inverse` (`[Fintype S]`, `γ < 1`): the value is `(1 − γP^π)⁻¹ r^π`; used in the
-  Conventions and 4.1.
-- 3.1 optimal deterministic policies and 3.3 `performanceDifference` (`γ < 1`); used in 4.2.
 - 6.3 `qLearning_ae_tendsto` (`[Fintype S]`, `γ < 1`, the hypotheses listed there); used in the
   consequence of 3.1.
-
-### From TauCetiRoadmap.MarkovChainsAndRenewal
-
-- Definitions copied verbatim: `Reaches`, `IsIrreducible` (3.1).
-- Layer 3 `existsUnique_invariant_probability` (`[Finite S]`, irreducible Markov kernel): used in
-  the Conventions for a positive stationary `d`.
-
-### From TauCetiRoadmap.MathematicalStatisticsAsymptotic
-
-- 1.2 `tendstoInDistribution_inv_sqrt_smul_sum_sub_euclidean` (measurable, independent,
-  identically distributed, `MemLp (X 0) 2`, limit law `multivariateGaussian 0 (covMatrix ...)`);
-  used in 2.3.
 
 ### From TauCetiRoadmap.StochasticApproximationAveraging
 
@@ -706,15 +751,10 @@ function approximation; optimal stopping with linear features.
 - Definitions copied verbatim: `LipschitzSmoothWith` (Conventions), `gradientStep`,
   `gradientDescent` (Layer 2); used in 4.1 and 4.2.
 - 1.1 sufficient decrease (a README item; its one-line proof is in 4.2).
-- 5.1 `ae_tendsto_of_robbinsSiegmund`, `ae_summable_of_robbinsSiegmund` (nonnegative adapted
-  `V`, `a`, `β`, `ζ`, integrable `V n`, the conditional recursion); used in 2.1.
 
 ### From TauCetiRoadmap.PolicyGradientMethods
 
-- Definitions copied verbatim: `softmax` (3.1), `detPolicy` (3.2), `MDP.transMatrix`,
-  `MDP.meanReward`, `MDP.policyValue`, `MDP.policyQ`, `MDP.visitation`, `MDP.objective` (1.1).
-- 1.1 the facts at policies (visitation `≥ (1 − γ) μ` for `μ ≥ 0`, the performance difference
-  identity), derived there from MarkovDecisionProcesses 3.3; used in 4.2.
+- Definitions copied verbatim: `softmax` (3.1) and `detPolicy` (3.2).
 - 3.1 `fderiv_objective_softmax` and `softmaxGrad` (used in 4.1 and 4.2), 3.2
   `lojasiewicz_softmax` (`[Nonempty S]`, `γ < 1`, `0 ≤ μ`, `0 ≤ ρ`, the visitation comparison
   with constant `C`); used in 4.2.

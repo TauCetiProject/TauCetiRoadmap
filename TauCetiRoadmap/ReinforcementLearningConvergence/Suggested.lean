@@ -1,5 +1,6 @@
 import Mathlib
-import TauCeti.Probability.Kernel.PMF
+import TauCeti.Probability.MDP.Return
+import TauCeti.Probability.MDP.StationaryKernel
 import TauCeti.Probability.Moments.Covariance
 
 /-!
@@ -10,15 +11,19 @@ headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, to
 definitions they need; every definition has a real body. Every headline theorem of the README is
 statable at the pins and is stated here. The README's Checks and proof routes are not restated.
 
+The Markov decision process, history-dependent policies, the trajectory law, the state kernel of
+a stationary policy and the values of weight tables are Tau Ceti's: `TauCeti.MDP`,
+`TauCeti.HistoryPolicy`, `TauCeti.HistoryPolicy.trajLaw` with the kernel `TauCeti.MDP.transKernel`,
+`TauCeti.MDP.stationaryKernel`, and `TauCeti.MDP.policyValue`, `TauCeti.MDP.policyQ`,
+`TauCeti.MDP.visitation`, `TauCeti.MDP.objective`. Irreducibility is Mathlib's
+`ProbabilityTheory.Kernel.IsIrreducible` with respect to the counting measure.
+
 A roadmap's Lean file never imports another roadmap, so the definitions it needs from other
-roadmaps are copied verbatim, each in a section with its owner's `variable` line and with a
-docstring naming the owner: `MDP`, `HistoryPolicy`, `MDP.transKernel`, `MDP.stationaryKernel` and
-`MDP.trajLaw` (MarkovDecisionProcesses 1.1 and Conventions); `Reaches` and `IsIrreducible`
-(MarkovChainsAndRenewal, Layer 3 signatures); `IsPositivelyStable` and `averagedIterate`
-(StochasticApproximationAveraging 1.1 and 2.1); `LipschitzSmoothWith`, `gradientStep` and
-`gradientDescent` (FirstOrderOptimization, Conventions and Layer 2); `softmax`, `detPolicy`,
-`MDP.transMatrix`, `MDP.meanReward`, `MDP.policyValue`, `MDP.policyQ`, `MDP.visitation` and
-`MDP.objective` (PolicyGradientMethods 1.1 and 3.1–3.2).
+roadmaps and not in the pinned libraries are copied verbatim, each in a section with its owner's
+`variable` line and with a docstring naming the owner: `IsPositivelyStable` and
+`averagedIterate` (StochasticApproximationAveraging 1.1 and 2.1); `LipschitzSmoothWith`,
+`gradientStep` and `gradientDescent` (FirstOrderOptimization, Conventions and Layer 2);
+`softmax` and `detPolicy` (PolicyGradientMethods 3.1 and 3.2).
 
 Vectors of features and parameters are functions `Fin k → ℝ`, acted on by `Matrix.mulVec`; the
 Euclidean norm of a parameter vector is written through `dotProduct`. The limit law of 2.3 lives on
@@ -223,80 +228,6 @@ end LinearTD
 
 /-! ## Layer 3: exploration -/
 
-/-- A Markov decision process with transition law `trans s a` and mean reward `reward s a`
-bounded in absolute value by `rewardBound`. (Copied verbatim from MarkovDecisionProcesses,
-Conventions and 1.1.) -/
-structure MDP (S A : Type*) where
-  trans : S → A → PMF S
-  reward : S → A → ℝ
-  rewardBound : ℝ
-  abs_reward_le : ∀ s a, |reward s a| ≤ rewardBound
-
-/-- A history-dependent randomized policy: a Markov kernel `first` for the action at time `0`
-and, for each `n`, a Markov kernel `next n` choosing the action at time `n + 1` from the history
-up to time `n` and the state at time `n + 1`. (Copied verbatim from MarkovDecisionProcesses
-1.1.) -/
-structure HistoryPolicy (S A : Type*) [MeasurableSpace S] [MeasurableSpace A] where
-  first : Kernel S A
-  next : (n : ℕ) → Kernel ((Π _ : Iic n, S × A) × S) A
-  isMarkovKernel_first : IsMarkovKernel first
-  isMarkovKernel_next : ∀ n, IsMarkovKernel (next n)
-
-section MarkovDecisionProcesses
-
-variable {S A : Type*} [Countable S] [Nonempty S] [MeasurableSpace S] [MeasurableSingletonClass S]
-  [Fintype A] [Nonempty A]
-
-namespace MDP
-
-variable (M : MDP S A)
-
-/-- 1.1: the transition kernel `(s, a) ↦ trans s a`. (Copied verbatim from
-MarkovDecisionProcesses 1.1.) -/
-abbrev transKernel [MeasurableSpace A] [MeasurableSingletonClass A] : Kernel (S × A) S :=
-  Kernel.ofPMF fun sa ↦ M.trans sa.1 sa.2
-
-/-- 1.1: the state kernel `s ↦ Σ a, π s a • trans s a` of a randomized stationary policy.
-(Copied verbatim from MarkovDecisionProcesses 1.1.) -/
-abbrev stationaryKernel (π : S → PMF A) : Kernel S S :=
-  Kernel.ofPMF fun s ↦ (π s).bind (M.trans s)
-
-section Trajectories
-
-variable [MeasurableSpace A] [MeasurableSingletonClass A]
-
-/-- 1.1: the trajectory law of a history-dependent policy from the state `s`, by the
-Ionescu-Tulcea construction `Kernel.trajMeasure`. (Copied verbatim from
-MarkovDecisionProcesses 1.1.) -/
-def trajLaw (π : HistoryPolicy S A) (s : S) : Measure (ℕ → S × A) :=
-  haveI := π.isMarkovKernel_first
-  haveI := π.isMarkovKernel_next
-  Kernel.trajMeasure (X := fun _ ↦ S × A) (Measure.dirac s ⊗ₘ π.first)
-    (fun n ↦ (M.transKernel.comap (fun h ↦ h ⟨n, mem_Iic.2 le_rfl⟩)
-      (measurable_pi_apply _)) ⊗ₖ π.next n)
-
-end Trajectories
-
-end MDP
-
-end MarkovDecisionProcesses
-
-section MarkovChainsAndRenewal
-
-variable {S : Type*} [MeasurableSpace S] [Countable S]
-  [MeasurableSingletonClass S] [Nonempty S]
-  (κ : Kernel S S) [IsMarkovKernel κ]
-
-/-- Reachability includes the length-zero path. (Copied verbatim from MarkovChainsAndRenewal,
-Layer 3 signatures.) -/
-def Reaches (x y : S) : Prop := ∃ n : ℕ, 0 < (κ ^ n) x {y}
-
-/-- Countable-state irreducibility. (Copied verbatim from MarkovChainsAndRenewal, Layer 3
-signatures.) -/
-def IsIrreducible : Prop := ∀ x y : S, Reaches κ x y
-
-end MarkovChainsAndRenewal
-
 section Exploration
 
 variable {S A : Type*} [Countable S] [Nonempty S] [MeasurableSpace S] [MeasurableSingletonClass S]
@@ -304,19 +235,19 @@ variable {S A : Type*} [Countable S] [Nonempty S] [MeasurableSpace S] [Measurabl
 
 /-- 3.1: exploration visits every state-action pair infinitely often. If the MDP is
 communicating, in the sense that the state chain of some randomized stationary policy `π₀` is
-irreducible, and the policy
+irreducible with respect to the counting measure, and the policy
 gives every action, at time `n + 1` in state `s`, conditional probability at least
 `c / (1 + number of visits to s up to time n)`, then almost surely every pair occurs infinitely
 often along the trajectory. -/
 theorem ae_frequently_eq_of_explore [Fintype S] [DecidableEq S] [MeasurableSpace A]
-    [MeasurableSingletonClass A] (M : MDP S A)
-    (π₀ : S → PMF A) (hM : IsIrreducible (M.stationaryKernel π₀))
-    (π : HistoryPolicy S A) {c : ℝ} (hc : 0 < c)
+    [MeasurableSingletonClass A] (M : TauCeti.MDP S A)
+    (π₀ : S → PMF A) (hM : Kernel.IsIrreducible Measure.count (M.stationaryKernel π₀))
+    (π : TauCeti.HistoryPolicy S A) {c : ℝ} (hc : 0 < c)
     (hπ : ∀ (n : ℕ) (h : Π _ : Iic n, S × A) (s : S) (a : A),
       c / (1 + ((univ : Finset (Iic n)).filter fun i ↦ (h i).1 = s).card) ≤
         (π.next n (h, s) {a}).toReal)
     (s₀ : S) :
-    ∀ᵐ ω ∂(M.trajLaw π s₀), ∀ sa : S × A, ∃ᶠ t in atTop, ω t = sa :=
+    ∀ᵐ ω ∂(π.trajLaw M.transKernel s₀), ∀ sa : S × A, ∃ᶠ t in atTop, ω t = sa :=
   sorry
 
 end Exploration
@@ -328,8 +259,7 @@ section FirstOrderOptimization
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
 /-- `f` is `K`-smooth: differentiable, with first-order Taylor remainder at most
-`K / 2 * dist x y ^ 2` (Mathlib PR #39574). (Copied verbatim from FirstOrderOptimization,
-Conventions.) -/
+`K / 2 * dist x y ^ 2`. (Copied verbatim from FirstOrderOptimization, Conventions.) -/
 structure LipschitzSmoothWith (𝕜 : Type*) [NontriviallyNormedField 𝕜] {F G : Type*}
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
     (K : ℝ≥0) (f : F → G) : Prop where
@@ -356,43 +286,10 @@ PolicyGradientMethods 3.2.) -/
 def detPolicy {S A : Type*} [DecidableEq A] (d : S → A) : S → A → ℝ :=
   fun s a ↦ if a = d s then 1 else 0
 
-section PolicyGradientMethods
+section SoftmaxPolicyGradient
 
 variable {S A : Type*} [Fintype S] [DecidableEq S] [Fintype A] [DecidableEq A]
-
-namespace MDP
-
-variable (M : MDP S A)
-
-/-- 1.1: the state transition matrix `P^π s s' = Σ_a π s a · trans s a s'` of a weight table.
-(Copied verbatim from PolicyGradientMethods 1.1.) -/
-def transMatrix (π : S → A → ℝ) : Matrix S S ℝ :=
-  Matrix.of fun s s' ↦ ∑ a, π s a * (M.trans s a s').toReal
-
-/-- 1.1: the mean reward `r^π s = Σ_a π s a · reward s a` of a weight table. (Copied verbatim
-from PolicyGradientMethods 1.1.) -/
-def meanReward (π : S → A → ℝ) : S → ℝ :=
-  fun s ↦ ∑ a, π s a * M.reward s a
-
-/-- 1.1: the value `V^π = (1 - γ P^π)⁻¹ r^π` of a weight table. (Copied verbatim from
-PolicyGradientMethods 1.1.) -/
-def policyValue (γ : ℝ≥0) (π : S → A → ℝ) : S → ℝ :=
-  Ring.inverse (1 - (γ : ℝ) • M.transMatrix π) *ᵥ M.meanReward π
-
-/-- 1.1: the Q-function `Q^π (s, a) = reward s a + γ Σ_{s'} trans s a s' · V^π s'`. (Copied
-verbatim from PolicyGradientMethods 1.1.) -/
-def policyQ (γ : ℝ≥0) (π : S → A → ℝ) : S → A → ℝ :=
-  fun s a ↦ M.reward s a + γ * ∑ s', (M.trans s a s').toReal * M.policyValue γ π s'
-
-/-- 1.1: the discounted state-visitation vector `d^π_μ = (1 - γ) μ (1 - γ P^π)⁻¹`. (Copied
-verbatim from PolicyGradientMethods 1.1.) -/
-def visitation (γ : ℝ≥0) (μ : S → ℝ) (π : S → A → ℝ) : S → ℝ :=
-  (1 - (γ : ℝ)) • (μ ᵥ* Ring.inverse (1 - (γ : ℝ) • M.transMatrix π))
-
-/-- 1.1: the objective `V^π(μ) = Σ_s μ s · V^π s`. (Copied verbatim from PolicyGradientMethods
-1.1.) -/
-def objective (γ : ℝ≥0) (μ : S → ℝ) (π : S → A → ℝ) : ℝ :=
-  μ ⬝ᵥ M.policyValue γ π
+  (M : TauCeti.MDP S A)
 
 /-- 4.1: for rewards in `[0, 1]`, `γ < 1` and a probability vector `μ`, the softmax objective
 `θ ↦ V^{π_θ}(μ)`, read on `EuclideanSpace ℝ (S × A)`, is `8 / (1 - γ)³`-smooth. -/
@@ -426,8 +323,6 @@ theorem objective_sub_le_softmaxAscent [Nonempty S] {γ : ℝ≥0} (hγ : γ < 1
                   (s, a)) s (d s)) ^ 2 * (1 - (γ : ℝ)) ^ 6 * t) :=
   sorry
 
-end MDP
-
-end PolicyGradientMethods
+end SoftmaxPolicyGradient
 
 end TauCetiRoadmap.ReinforcementLearningConvergence
