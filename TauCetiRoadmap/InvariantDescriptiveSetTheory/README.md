@@ -128,7 +128,7 @@ This roadmap uses, as stated by their owners:
   countably many Borel partial maps `g n` (CBER, p. 18, citing Kechris CDST 18.10, unverified).
   §§2.2 and 3.1 use it;
 - the Baire property of analytic sets, from HigherRecursionTheory §8.3: an analytic subset of a
-  Polish space has the Baire property. §5.4 uses it.
+  Polish space has the Baire property. §§4.2 and 5.4 use it.
 
 Prove, as the form in which Layer 1 uses the antichain vocabulary: if `E ≤ F` and `F` has a Cantor
 antichain on `univ`, so does `E`; and if moreover `X` is Polish, or more generally `#X ≤ 𝔠`, then
@@ -705,12 +705,25 @@ Prove `isOpenMap_of_isGδ_orbit`: for `x` in a Polish `G`-space, if the orbit `G
 then `g ↦ g • x` is an open map from `G` onto the orbit with its subspace topology (one direction
 of Effros's theorem).
 
-Route. If the orbit is `G_δ` it is Polish, hence a Baire space. For an open `W ∋ 1` and a countable
-dense `(g_n)` in `G` the orbit is `⋃ n, g_n W • x`, so the closure of `W • x` in the orbit has
-nonempty interior, and, translating, `x` lies in the interior of the closure of `W⁻¹ W • x`. An
-approximation argument with a complete metric on the orbit, as in the proof of the open mapping
-theorem, removes the closure: for every open `V ∋ 1`, `V • x` is a neighbourhood of `x` in the
-orbit. This route does not use the Baire property of analytic sets.
+Route, derived here from the Baire property of analytic sets (HigherRecursionTheory §8.3, consumed
+in §0.2). Write `O` for the orbit with its subspace topology. It is `G_δ` in a Polish space, so
+Polish, and a Baire space; every `g • ·` is a homeomorphism of `O`. It suffices that `V • x` is a
+neighbourhood of `x` in `O` for every open `V ∋ 1`: then for open `U ⊆ G` and `g ∈ U`, with
+`V = g⁻¹ U`, the set `U • x = g • (V • x)` is a neighbourhood of `g • x`.
+
+1. Fix an open `W ∋ 1` with `(W⁻¹ W)(W⁻¹ W) ⊆ V`, by continuity of the group operations.
+2. For every `z ∈ O`, the set `W⁻¹ W • z` is comeagre in some open neighbourhood `N_z` of `z` in
+   `O`. Indeed `W • z` is analytic in `O`, the image of the open, hence Polish, set `W` under the
+   continuous map `g ↦ g • z`. For a countable dense `(g_n)` in `G`, `G = ⋃ n, g_n W`, since
+   `g W⁻¹` is a nonempty open set and contains some `g_n`; so `O = ⋃ n, g_n • (W • z)`. As `O` is
+   a nonempty Baire space, some `g_n • (W • z)` is not meagre, nor is `W • z`. By the Baire
+   property, `W • z` is comeagre in some nonempty open `N ⊆ O`; as `N` is not meagre it meets
+   `W • z`, at some `w • z` with `w ∈ W`. Then `N_z = w⁻¹ • N` is open in `O` and contains `z`,
+   and `N_z \ w⁻¹ W • z = w⁻¹ • (N \ W • z)` is meagre, with `w⁻¹ W ⊆ W⁻¹ W`.
+3. `N_x ⊆ V • x`. For `y ∈ N_x`, the open set `N_x ∩ N_y` contains `y`, so it is a nonempty open
+   subset of the Baire space `O` and is not meagre. Both `W⁻¹ W • x` and `W⁻¹ W • y` are comeagre
+   in it, so they meet: `a • x = b • y` with `a, b ∈ W⁻¹ W`. So
+   `y = b⁻¹ a • x ∈ (W⁻¹ W)(W⁻¹ W) • x ⊆ V • x`, as `(W⁻¹ W)⁻¹ = W⁻¹ W`.
 
 The converse, that an open orbit map makes the orbit `G_δ`, is not a target. Its usual proof
 shows that the orbit, a continuous open image of `G`, is completely metrizable, by Sierpiński's
@@ -719,7 +732,8 @@ CDST 8.19, unverified), whose proof uses Choquet games; neither Mathlib nor Tau 
 nothing in this roadmap uses the converse. Neither is the Polishness of `G ⧸ H` for a closed
 subgroup `H`, which the converse would also give.
 
-*Needs:* §4.1; Mathlib `BaireSpace`, `IsGδ.polishSpace`.
+*Needs:* §§0.2, 4.1; HigherRecursionTheory §8.3; Mathlib `BaireSpace`, `IsGδ.polishSpace`,
+`BaireMeasurableSet`, `IsMeagre`, `MeasureTheory.AnalyticSet.image_of_continuous`.
 
 **Checks.**
 
@@ -786,7 +800,8 @@ with continuous action, also by NoncompactQuantumSymmetry §M1.BorelRealization 
 
 ### Dependencies
 
-§4.1 uses §1.5; §§4.2–4.3 use §4.1, and §4.3 also GlimmEffros §4.1; §4.4 uses §4.1 and
+§4.1 uses §1.5; §§4.2–4.3 use §4.1, §4.2 also §0.2 and HigherRecursionTheory §8.3, and §4.3 also
+GlimmEffros §4.1; §4.4 uses §4.1 and
 NoncompactQuantumSymmetry §M1.BorelRealization.
 
 ## Layer 5: turbulence

@@ -790,7 +790,10 @@ theorem burgess_orbitRel [MeasurableSpace P] [BorelSpace P] :
       (MulAction.orbitRel G P).HasCantorAntichainOn univ :=
   burgess _ analyticSet_setOf_orbitRel
 
-/-- §4.2 (**Effros**, one direction): if an orbit is `G_δ`, the orbit map is open onto it. -/
+/-- §4.2 (**Effros**, one direction): if an orbit is `G_δ`, the orbit map is open onto it. Route:
+the orbit is Polish; for open `W ∋ 1`, `W • z` is analytic and not meagre in it, so by the Baire
+property of analytic sets (HigherRecursionTheory §8.3) `W⁻¹ W • z` is comeagre near `z`, for every
+`z`; two such sets near `x` and near `y` meet, which puts `y` in `(W⁻¹ W)(W⁻¹ W) • x`. -/
 theorem isOpenMap_of_isGδ_orbit (x : P) (h : IsGδ (MulAction.orbit G x)) :
     IsOpenMap fun g : G => (⟨g • x, MulAction.mem_orbit x g⟩ : MulAction.orbit G x) := by
   sorry
