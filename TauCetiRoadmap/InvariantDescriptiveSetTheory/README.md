@@ -918,9 +918,16 @@ meagre, the space would be a union of `ℵ₁` meagre sets, which ZFC does not e
 Mathlib `BaireMeasurableSet`, `residual`.
 **Checks.**
 
-- An analytic set of codes need not have bounded Scott heights: the coded well-orders of all
-  countable types form a Borel set. Step 2 bounds the heights only off a meagre set, through
-  the Baire property of the coanalytic sets `P_i`.
+- A Borel set of codes can have Scott heights unbounded below `ω₁`, which is why step 2 bounds
+  the heights only off a meagre set, through the Baire property of the coanalytic sets `P_i`.
+  The codes of linear orders on `ℕ` form a closed set (Tau Ceti
+  `TauCeti.RelationalConfiguration.isClosed_linearOrderClass`). For `β < ω₁` it contains codes
+  of the well-orders `ω ^ (1 + β)` and `ω ^ (1 + β) · 2`, which are not isomorphic but are
+  back-and-forth equivalent at level `1 + β`, hence at level `β`
+  (CountableStructureSpacesPartII §6.1, `bfEquiv_omega0_opow_mul`). By
+  `TauCeti.nonempty_equiv_of_bfEquiv_of_scottHeight_le` the first has Scott height greater than
+  `β`. The
+  set of codes of well-orders is not such an example: it is coanalytic and not Borel.
 - For `E = ⊤`, every homomorphism to isomorphism is constant up to isomorphism, and the
   conclusion holds on the whole space.
 
@@ -1060,7 +1067,8 @@ Outside this roadmap:
   `TauCeti.RelationalConfiguration.exists_type_lt_omega_one_of_analyticSet`,
   `TauCeti.RelationalConfiguration.universalLanguage`,
   `TauCeti.RelationalConfiguration.borelReducible_orbitRel_isoSetoid_universalLanguage`,
-  `TauCeti.RelationalConfiguration.measurableSet_setOf_bfEquiv`;
+  `TauCeti.RelationalConfiguration.measurableSet_setOf_bfEquiv`,
+  `TauCeti.RelationalConfiguration.isClosed_linearOrderClass`;
 - Scott analysis: `TauCeti.scottHeight_le_selfStabilizationOrdinal_add_omega0`,
   `TauCeti.nonempty_equiv_of_bfEquiv_of_scottHeight_le`;
 - Baire category: `MulAction.isMeagre_or_mem_residual_of_orbitRel_invariant`,
@@ -1080,7 +1088,8 @@ Outside this roadmap:
 - BorelEquivalenceRelations §0.4: cardinality bounds.
 - CountableStructureSpaces Layer 3, §4.4 and §6.2: tree ranks, boundedness, forced
   back-and-forth trees and coded well-orders.
-- CountableStructureSpacesPartII §§4.1–4.2: Borel `S∞`-spaces and the universal embedding.
+- CountableStructureSpacesPartII §§4.1–4.2: Borel `S∞`-spaces and the universal embedding; §6.1
+  (`bfEquiv_omega0_opow_mul`), in a Check of §5.4.
 - NoncompactQuantumSymmetry §M1.BorelRealization (`exists_polishTopology_continuousSMul`): Polish
   realization of Borel actions of Polish groups, and the Montgomery–Novikov theorem.
 - VonNeumannAlgebras V4.0.Decomposition: Lusin–Novikov uniformization for Borel relations with
