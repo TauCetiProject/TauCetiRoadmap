@@ -1095,7 +1095,7 @@ Lemmas 18.10 and 18.11.
 - On a closed manifold with π₂=0 the nontrivial-class minimization has no competitors.
 - In dimension three the Gauss–Bonnet term in the sphere inequality is −4π.
 
-*Needs:* 9.2–9.3; PDE harmonic-map compactness; RiemannianGeometry area variation;
+*Needs:* 9.2–9.3; PDE §§1.4 and 1.6 (Sobolev embeddings, Rellich compactness); RiemannianGeometry area variation;
 MinimalSurfaces §6.3b (branched minimal immersions of Riemann surfaces).
 
 ### 9.6. Family and homotopy-class width
