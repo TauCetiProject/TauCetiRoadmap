@@ -13,8 +13,8 @@ import TauCeti.Topology.Algebra.UnitaryGroup
 
 **This file is not the roadmap.** The roadmap is `README.md`; this file states the headlines of
 the roadmap that carry a Lean name, each with every conclusion the README attaches to it, with
-`sorry` proofs and the definitions needed to state them. It is not an exhaustive acceptance test:
-the other headlines of the README are targets of the same standing, stated in prose.
+`sorry` proofs and the definitions needed to state them. The prose targets of the README are
+corollaries and variants of these headlines.
 
 The field is a variable `𝕜` with `[RCLike 𝕜]`, so every statement covers real symmetric
 (`𝕜 = ℝ`, `θ = 1/2`) and complex Hermitian (`𝕜 = ℂ`, `θ = 1`) matrices at once. The carrier

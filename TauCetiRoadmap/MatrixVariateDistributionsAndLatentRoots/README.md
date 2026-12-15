@@ -47,19 +47,21 @@ The layers are in build order: each layer needs only earlier layers and the supp
 
 ## Conventions
 
--  **Field and carrier.** `𝕜` is `ℝ` or `ℂ` through `[RCLike 𝕜]`, `θ = d/2` is `theta 𝕜`. The
-  carrier `Herm 𝕜 m`, the identity `idH`, the cone `posCone`, the determinant `hdet`, the power
-  `detPow`, the pairing `pairing`, the measure `coordVolume` (`dX`), the inverse `hermInv`, the
-  exponent `dimDivRank` (`h`), the gamma function `coneGamma` (`Γ_m`), the interval `coneInterval T`
+- **Field and carrier.** `𝕜` is `ℝ` or `ℂ` through `[RCLike 𝕜]`, `θ = d/2` is `theta 𝕜`. The carrier
+  `Herm 𝕜 m`, the identity `idH`, the cone `posCone`, the determinant `hdet`, the power `detPow`,
+  the pairing `pairing`, the measure `coordVolume` (`dX`), the inverse `hermInv`, the exponent
+  `dimDivRank` (`h`), the gamma function `coneGamma` (`Γ_m`), the interval `coneInterval T`
   (`0 < U < T`) and the constant `spectralConstant 𝕜 m` (`c_m`), with their dependencies `theta`,
   `coneDim`, `leadingMinor` and `coneGammaVec`, and the frame `frameEmbedding` (the first `m`
   columns of `I_l`), are those of GammaBetaAndLaplaceIntegralsOnMatrixCones (its *Conventions* and
   §3.5), copied verbatim into `Suggested.lean`. `r = θ(m − 1)` throughout. `tr X` is
   `pairing (idH 𝕜 m) X` and `etr X = exp(−tr X)`, the convention of
   GammaBetaAndLaplaceIntegralsOnMatrixCones, RieszDistributionsAndFractionalIntegralsOnMatrixCones
-  and ZonalPolynomialsOfMatrixArgument; in Lean the exponentials are written out. The carrier is Tau
-  Ceti's `selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)`, the carrier of Tau Ceti's real
-  Wishart laws.
+  and ZonalPolynomialsOfMatrixArgument; GaussAndConfluentFunctionsOfMatrixArgument and
+  BesselFunctionsOfMatrixArgumentAndHankelTransforms write `exp(tr X)` for `etr(X)`, so formulas
+  taken from them change the sign of the argument. In Lean the exponentials are written out. The
+  carrier is Tau Ceti's `selfAdjoint.submodule ℝ (Matrix (Fin m) (Fin m) 𝕜)`, the carrier of Tau
+  Ceti's real Wishart laws.
 - **Zonal polynomials and series.** `shiftedFactorial θ a κ = [a]_κ`, `zonalAtOne` (`C_κ(I)`),
   `jackParam`, `sqrtConj X Y = X^(1/2) Y X^(1/2)` and `zonal 𝕜 κ X = C_κ(X)`, with their
   dependencies, are those of ZonalPolynomialsOfMatrixArgument (its *Conventions*); `hgWeight`,
@@ -76,7 +78,8 @@ The layers are in build order: each layer needs only earlier layers and the supp
   `π^(−θlm) etr(Aᴴ A)`: independent entries, real `N(0, 1/2)` or complex with independent real
   and imaginary parts `N(0, 1/2)`. `wishartLaw 𝕜 m l C` is the law of `C^(1/2) Aᴴ A C^(1/2)` for
   `A` with law `gaussMatrix 𝕜 l m`. `gammaLaw 𝕜 m a C` is `P_(a,C)`, the measure with density
-  `Δ(C)^(−a) etr(C⁻¹ X)` against `R_a`. `noncentralLaw 𝕜 m a H` has density
+  `Δ(C)^(−a) etr(C⁻¹ X)` against `R_a`; at `C = I` it is the Laguerre weight of
+  BesselFunctionsOfMatrixArgumentAndHankelTransforms §5.3. `noncentralLaw 𝕜 m a H` has density
   `etr(X + H) Re 𝓘_a(X^(1/2) H X^(1/2))` against `R_a`. `betaLaw 𝕜 m a b` has density
   `Γ_m(a + b) R_a(U) R_b(I − U)` against `dU`, and `betaPrimeLaw 𝕜 m a b` has density
   `Γ_m(a + b)/Γ_m(b) · Δ(I + V)^(−(a+b))` against `R_a`. Real Wishart parameters translate by
@@ -97,14 +100,14 @@ The layers are in build order: each layer needs only earlier layers and the supp
   many upper as lower parameters, so the series converges at every argument
   (HypergeometricFunctionsOfMatrixArgument §2.1).
 - **Coverage.** `Suggested.lean` states the headlines that carry a Lean name, each with every
-  conclusion attached to it here; it is not an exhaustive acceptance test, and the headlines
-  stated in prose are targets of the same standing.
+  conclusion attached to it here. The targets marked as prose are corollaries and variants of
+  these headlines.
 
 ## Layer 1: gamma and Gram laws
 
 ### 1.1 The gamma law
 
--  **Gamma law and Laplace transform** (`gammaLaw_laplace`): for `a > r` and `C > 0`, `P_(a,C)` is a
+- **Gamma law and Laplace transform** (`gammaLaw_laplace`): for `a > r` and `C > 0`, `P_(a,C)` is a
   probability measure, and for every `S ≥ 0`,
   `∫ etr(S X) P_(a,C)(dX) = Δ(I + C^(1/2) S C^(1/2))^(−a)` (Muirhead, Theorem 3.2.3, p. 87, for the
   real Wishart law with every positive integer or real `n > m − 1`, as a characteristic function;
@@ -127,7 +130,8 @@ Real identification: both are densities against Lebesgue measure on the same car
 Ceti's multivariate gamma function (GammaBetaAndLaplaceIntegralsOnMatrixCones §§2.1, 3.1), and
 the densities agree after `n = 2a`, `S = C/2`. Characteristic function: the tube transform of
 `Δ^a` (GammaBetaAndLaplaceIntegralsOnMatrixCones §4.3) at the point `C⁻¹ − iΘ`. Sum law: the
-Laplace transform of the convolution is the product of the transforms, and Laplace uniqueness on
+convolution of two laws with densities has a density, its Laplace transform is the product of the
+transforms, and Laplace uniqueness on
 the cone (GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1) identifies the law. Over `ℝ` the
 Laplace transform is `gammaLaw_real` composed with Tau Ceti's
 integral_exp_neg_trace_mul_nonsingularWishartMeasure, and the sum law is `gammaLaw_real` composed
@@ -143,7 +147,7 @@ nonsingularWishartMeasure_conv_nonsingularWishartMeasure.
 **Checks.**
 - `m = 1`: `P_(a,c)` is the scalar gamma law of shape `a` and scale `c`; at `a = 2.3`, `c = 1.7`,
   `s = 0.6` quadrature and `(1 + cs)^(−a)` both give `0.1984686201`, at `a = 0.4`, `c = 0.5`,
-  `s = 2` both give `0.7578582833` (`notes/check_gamma_wishart.py`).
+  `s = 2` both give `0.7578582833`.
 - `m = 2`, `a = 2.3`, `C = [[1.5, 0.4], [0.4, 0.8]]`, `S = [[0.7, 0.2], [0.2, 0.5]]` (`ℝ`):
   Monte Carlo (Bartlett sampling, `4 · 10⁵` draws) gives `0.08406 ± 0.00018` against
   `Δ(I + C^(1/2) S C^(1/2))^(−a) = 0.08421`; with `C = [[1.5, 0.4 + 0.3i], [0.4 − 0.3i, 0.8]]`,
@@ -204,7 +208,7 @@ StandardDistributions §6.4.
 - `m = 2`, the matrices `C`, `S` of 1.1, Monte Carlo with `4 · 10⁵` Gaussian samples:
   `l = 1`: `0.58297 ± 0.00046` against `Δ(I + C^(1/2) S C^(1/2))^(−1/2) = 0.58397` (`ℝ`),
   `0.35232 ± 0.00041` against `0.35273` (`ℂ`); `l = 3`: `0.19952 ± 0.00031` against `0.19914`
-  (`ℝ`), `0.04401 ± 0.00011` against `0.04389` (`ℂ`) (`notes/check_gamma_wishart.py`).
+  (`ℝ`), `0.04401 ± 0.00011` against `0.04389` (`ℂ`).
 - `l = 1 < m = 2`: the largest `|det X|` over the samples is below `4 · 10⁻¹⁴`, the rank-one
   support; the mean of `X₁₁` is `lθ C₁₁` (`0.7526` against `0.75` over `ℝ`).
 - Negative control: Gaussian entries of variance `1`, the density `etr(Aᴴ A/2)` of standard
@@ -246,8 +250,7 @@ integral_id_nonsingularWishartMeasure.
 - `m = 2`, `C` of 1.1, `Y = [[1, 0.3], [0.3, −2]]` (`ℝ`) and `[[1, 0.3 + 0.2i], [0.3 − 0.2i, −2]]`
   (`ℂ`), Monte Carlo `4 · 10⁵`: `l = 1`, `κ = (2)`: `2.1819 ± 0.0099` against
   `[1/2]_(2) C_(2) = 2.1883` (`ℝ`), `4.1925 ± 0.0151` against `4.1822` (`ℂ`); `l = 3`, `κ = (1, 1)`:
-  `−4.3742 ± 0.0107` against `−4.3472` (`ℝ`), `−12.1551 ± 0.0193` against `−12.1410` (`ℂ`)
-  (`notes/check_gamma_wishart.py`).
+  `−4.3742 ± 0.0107` against `−4.3472` (`ℝ`), `−12.1551 ± 0.0193` against `−12.1410` (`ℂ`).
 - `l = 1`, `κ = (1, 1)`: `[θ]_(1,1) = θ(θ − θ) = 0`, and `C_(1,1)` of a rank-one argument is `0`;
   both sides vanish exactly.
 - Negative control: the scalar Pochhammer `(lθ)_|κ|` in place of `[lθ]_κ` gives `−2.1736` (`ℝ`)
@@ -285,8 +288,7 @@ ZonalPolynomialsOfMatrixArgument §4.2.
 
 **Checks.**
 - `m = 1`, quadrature: at `(a, H) = (1.7, 0.9)` the mass is `1.0000000000` and the transform at
-  `s = 0.6` is `0.3209383695` both ways; at `(0.6, 2.5)`, `s = 1.3`, `0.1476679729` both ways
-  (`notes/check_noncentral.py`).
+  `s = 0.6` is `0.3209383695` both ways; at `(0.6, 2.5)`, `s = 1.3`, `0.1476679729` both ways.
 - `m = 2`, `a = 2.3`, `H = [[0.9, 0.3], [0.3, 0.4]]`, `S` of 1.1 (`ℝ`), sampling `P_(a,(I+S)⁻¹)`
   and averaging `𝓘_a(X^(1/2) H X^(1/2))` through degree `40`: `0.07033 ± 0.00006` against the
   formula `0.07025`; with `H = [[0.9, 0.3 + 0.2i], [0.3 − 0.2i, 0.4]]` (`ℂ`) `0.07219 ± 0.00007`
@@ -309,13 +311,16 @@ integral factors into `l` Gaussian integrals on `𝕜^m`, for the row `bᵣ` of 
 `Δ(I + S)^(−θ) exp(−|bᵣ|² + bᵣ (I + S)⁻¹ bᵣᴴ)` by completing the square
 (`GaussianFourier.integral_cexp_neg_mul_sq_norm_add` after the unitary diagonalization of `S`); the
 product over the rows is the formula, since `Σᵣ bᵣ M bᵣᴴ = tr(H M)`. For `l ≥ m`: the transforms
-agree with 2.1 at `a = θl`, both laws are finite, and Laplace uniqueness
+agree with 2.1 at `a = θl`. Both laws have densities against `dX`: the noncentral law by
+definition, and the law of `(A + B)ᴴ(A + B)` because `A + B` has a density on `l × m` matrices and
+the image of Lebesgue measure under `A ↦ Aᴴ A` has one on the cone
+(GammaBetaAndLaplaceIntegralsOnMatrixCones §3.5). So Laplace uniqueness for functions
 (GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1) identifies them. A direct route through polar
 coordinates (GammaBetaAndLaplaceIntegralsOnMatrixCones §3.5) and the frame integral
 (BesselFunctionsOfMatrixArgumentAndHankelTransforms §2.3, at `A' = 2 B X^(1/2)`) gives the density
 itself.
 
-*Needs:* 2.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1; Mathlib
+*Needs:* 2.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §§3.5, 4.1; Mathlib
 `GaussianFourier.integral_cexp_neg_mul_sq_norm_add`.
 
 **Checks.**
@@ -323,7 +328,7 @@ itself.
   over `ℂ` plus `i` times the rows of `[[0.1, 0.4], [−0.3, 0], [0.2, −0.1]]`), Monte Carlo
   `4 · 10⁵`: `l = 1`: `0.49299 ± 0.00045` against `0.49240` (`ℝ`), `0.30246 ± 0.00036` against
   `0.30231` (`ℂ`); `l = 3`: `0.15150 ± 0.00025` against `0.15202` (`ℝ`), `0.03596 ± 0.00009`
-  against `0.03586` (`ℂ`) (`notes/check_noncentral.py`).
+  against `0.03586` (`ℂ`).
 - Negative control: `H (I + S)` in place of `H (I + S)⁻¹` gives `0.93881` (`ℝ`, `l = 1`) and
   `0.15632` (`ℂ`, `l = 3`).
 - `B = 0`: the central Gram law of 1.2 at `C = I`.
@@ -338,8 +343,10 @@ itself.
 `(1 − 2t)^(−a) exp(2Ht/(1 − 2t))` for `t ≤ 0`: for the left side by 2.1 at `S = −2t`, for the right
 side by Tau Ceti's noncentral chi-squared moment generating function (theorem
 mgf_id_noncentralChiSquaredMeasure, in the module
-`TauCeti/Probability/Distributions/NoncentralChiSquared/Transforms.lean`). Laplace transforms on a
-half-line determine a law on `[0, ∞)` (GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1 at `m = 1`).
+`TauCeti/Probability/Distributions/NoncentralChiSquared/Transforms.lean`). Both laws have
+densities on `(0, ∞)`, the right side as a Poisson mixture of chi-squared laws with `2a + 2k > 0`
+degrees of freedom, so Laplace uniqueness for functions
+(GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1 at `m = 1`) identifies them.
 At `a = l/2` Tau Ceti also gives the law as that of `‖x‖²` for a Gaussian vector with mean of
 squared norm `2H` (theorem map_norm_sq_multivariateGaussian_noncentral, in `Gaussian.lean` of the
 same directory), which is 2.2 at `m = 1`.
@@ -350,7 +357,7 @@ same directory), which is 2.2 at `m = 1`.
 **Checks.**
 - `(a, H) = (1.7, 0.9)`, `s = 0.6`: the transform `0.3209383695` of 2.1 equals Tau Ceti's moment
   generating function `(1 − 2t)^(−2a/2) exp(2H t/(1 − 2t))` at `t = −s/2`; at `(0.6, 2.5)`,
-  `s = 1.3`, both are `0.1476679729` (`notes/check_noncentral.py`).
+  `s = 1.3`, both are `0.1476679729`.
 - `H = 0`: the chi-squared law with `2a` degrees of freedom, the real gamma law of 1.1 at
   `m = 1`, `C = 1`, doubled.
 - Negative control: Tau Ceti's moment generating function at noncentrality `H` instead of `2H`
@@ -361,7 +368,7 @@ same directory), which is 2.2 at `m = 1`.
 
 ### 3.1 The sum and the ratio
 
--  **Sum and ratio** (`map_sum_ratio_gammaLaw`): for `a, b > r` and every `C > 0`, if `X` and `Y`
+- **Sum and ratio** (`map_sum_ratio_gammaLaw`): for `a, b > r` and every `C > 0`, if `X` and `Y`
   are independent with laws `P_(a,C)` and `P_(b,C)`, then `T = X + Y` and `U = T^(−1/2) X T^(−1/2)`
   are independent, `T` has law `P_(a+b,C)` and `U` has the beta law of the first kind, which is a
   probability measure (Gupta–Nagar, Theorem 5.2.4, p. 168, the beta law of the ratio for `n₁ ≥ p`;
@@ -392,8 +399,7 @@ the symmetry of the density under `U ↦ I − U`, `a ↔ b`. Zonal moments: the
 **Checks.**
 - `m = 2`, `a = 2.3`, `b = 1.9`, `C = diag(4, 1)` (`ℝ`) and `C = [[4, 0.5i], [−0.5i, 1]]` (`ℂ`),
   Monte Carlo `4 · 10⁵`: `E U` is `0.5476 I` to three digits in both fields
-  (`a/(a + b) = 0.5476`), and `E T₁₁ = 16.8166` (`ℝ`), `16.8001` (`ℂ`) against `(a + b) C₁₁ = 16.8`
-  (`notes/check_beta.py`).
+  (`a/(a + b) = 0.5476`), and `E T₁₁ = 16.8166` (`ℝ`), `16.8001` (`ℂ`) against `(a + b) C₁₁ = 16.8`.
 - Zonal moments, `Y = [[1, 0.3], [0.3, −2]]` (`ℝ`), `[[1, 0.3 + 0.2i], [0.3 − 0.2i, −2]]` (`ℂ`):
   `κ = (2)`: `1.31767 ± 0.00132` against `[a]_κ/[a + b]_κ C_κ(Y) = 1.31597` (`ℝ`),
   `1.08896 ± 0.00126` against `1.08776` (`ℂ`); `κ = (1, 1)`: `−0.74268 ± 0.00076` against
@@ -431,7 +437,7 @@ Jacobians (GammaBetaAndLaplaceIntegralsOnMatrixCones §2.2) and the beta integra
 - `m = 2`, `a = 2.3`, `b = 4.5`, unit scale, Monte Carlo `4 · 10⁵`: `E V₁₁ = 0.7666 ± 0.0013`
   against `a/(b − h) = 0.7667` (`ℝ`) and `0.9220 ± 0.0017` against `0.9200` (`ℂ`); `E Δ(V)` is
   `0.3949 ± 0.0012` against `∏ᵢ (a − θi)/(b − 1 − θi) = 0.3943` (`ℝ`) and `0.3431 ± 0.0012`
-  against `0.3417` (`ℂ`) (`notes/check_beta.py`).
+  against `0.3417` (`ℂ`).
 - Negative control: the unit scale is needed. With the common scale `C` of 3.1,
   `E V₁₁ = 0.7303 ± 0.0012` (`ℝ`) and `0.8284 ± 0.0015` (`ℂ`), not `a/(b − h)`.
 - `m = 1`: the scalar beta-prime law `v^(a−1)(1 + v)^(−a−b)/B(a, b)`.
@@ -454,7 +460,7 @@ Jacobians (GammaBetaAndLaplaceIntegralsOnMatrixCones §2.2) and the beta integra
   the bullet extends them to real `a, b > r` and to the matrix beta law of 3.1.
 - **The complex field** (prose): for `𝕜 = ℂ` and `C⁻¹` with distinct eigenvalues `c`, the factor
   is `(∏_(j<m) j!) det[exp(−xᵢ cⱼ)]/(V(−x) V(c))`, the Harish-Chandra–Itzykson–Zuber form.
--  **General Jack parameter** (prose): for `k > 0`, `μ > k(m − 1)` and `c` with positive entries,
+- **General Jack parameter** (prose): for `k > 0`, `μ > k(m − 1)` and `c` with positive entries,
   `J_k(−c, x) Δ(x)^(μ−μ₀−1) ω_k(x) Δ(c)^μ/Γ_n(k; μ·1)`, with `n = m` and `μ₀ = k(m − 1)`, is a
   probability density on `(0, ∞)^m`, in the notation of
   [JackIntegralTransforms](../JackIntegralTransforms/README.md) §2.2 at `λ = 0`; at `k = θ` it is
@@ -483,7 +489,7 @@ HypergeometricFunctionsOfMatrixArgument §§2.2, 3.2; RandomMatrices §5.4; Jack
   through degree `40` and in closed form (`ℝ`:
   `exp(−(x₁ + x₂)(c₁ + c₂)/2) I₀((x₁ − x₂)(c₁ − c₂)/2)`; `ℂ`: the determinant form) agree to ten
   digits: at `x = (1.3, 0.4)`, `c = (1, 2)` both are `0.0820848613` (`ℝ`) and `0.0807437332` (`ℂ`);
-  Haar Monte Carlo gives `0.08205 ± 0.00002` and `0.08074 ± 0.00002` (`notes/check_latent.py`).
+  Haar Monte Carlo gives `0.08205 ± 0.00002` and `0.08074 ± 0.00002`.
 - `m = 2`, `a = 2.3`, `C = diag(1, 2)`: the eigenvalue density has mass `1.00000000` and gives
   `E exp(−0.3 tr X) = 0.18554717 = Δ(I + 0.3 C)^(−a)` in both fields; Monte Carlo
   `0.18569 ± 0.00011` (`ℝ`), `0.18539 ± 0.00011` (`ℂ`).
@@ -523,7 +529,7 @@ HypergeometricFunctionsOfMatrixArgument §4.2; GaussAndConfluentFunctionsOfMatri
 **Checks.**
 - `m = 1`: the formula is `(t/c)^a ₁F₁(a; a + 1; −t/c)/Γ(a + 1)`, the regularized lower incomplete
   gamma function: `0.247239539913` both ways at `(a, c, t) = (2.3, 1.7, 2)`, `0.668198285817` at
-  `(0.6, 0.5, 0.3)` (`notes/check_latent.py`).
+  `(0.6, 0.5, 0.3)`.
 - `m = 2`, `a = 2.3`, `C` of 1.1, `T = [[6, 1], [1, 4]]` (`ℝ`) and `[[6, 1 − 0.5i], [1 + 0.5i, 4]]`
   (`ℂ`), Monte Carlo `1.6 · 10⁶`: `0.75054 ± 0.00034` against `0.75054` (`ℝ`), `0.64423 ± 0.00038`
   against `0.64437` (`ℂ`); largest root at `t = 5`: `0.67693` against `0.67666` (`ℝ`), `0.62265`
@@ -532,8 +538,7 @@ HypergeometricFunctionsOfMatrixArgument §4.2; GaussAndConfluentFunctionsOfMatri
   and `0.11103` (`ℂ`).
 - The complex field at unit scale, `m = 2`: the Andréief determinant and the `₁F₁` formula agree,
   `0.754549865904` at `(a, t) = (2.3, 5)` and `0.0763757888985` at `(1.4, 0.8)`; the product of
-  scalar laws gives `0.92832899` and `0.31804765` instead (negative control)
-  (`notes/check_andreief.py`).
+  scalar laws gives `0.92832899` and `0.31804765` instead (negative control).
 
 ### 4.3 Projections and frames
 
@@ -562,7 +567,7 @@ BesselFunctionsOfMatrixArgumentAndHankelTransforms §2.3; Tau Ceti `TauCeti.haar
 -  `l = 2`, `m = 1`, `B = [[1.2, −0.7], [−0.7, 0.4]]` (`ℝ`) and
   `[[1.2, −0.7 + 0.5i], [−0.7 − 0.5i, 0.4]]` (`ℂ`), Monte Carlo over `1.6 · 10⁶` unit vectors:
   `2.60308 ± 0.00111` against `₁F₁(1/2; 1; B) = 2.60215` (`ℝ`) and `2.57393 ± 0.00108` against
-  `₁F₁(1; 2; B) = 2.57472` (`ℂ`) (`notes/check_latent.py`).
+  `₁F₁(1; 2; B) = 2.57472` (`ℂ`).
 - `m = l`: `₁F₁(lθ; lθ; B) = etr(−B)`; at the real `B` above both are `4.953032`.
 - Negative control: `₁F₁(θ; 2θ + 1; B)` gives `1.63438` (`ℝ`) and `1.88200` (`ℂ`).
 - `m = 0`: `P = 0`, the average is `1`, and `₁F₁(0; lθ; B) = 1`.
@@ -601,9 +606,13 @@ It does not own:
 - the Dunkl kernels and the Laplace and Selberg integrals for a general Jack parameter
   ([JackIntegralTransforms](../JackIntegralTransforms/README.md) §§1.2, 2.1, 2.2);
 - the scalar noncentral chi-squared law (StandardDistributions §10.5 and Tau Ceti);
-- the statistics built from these laws: Wilks' `Λ` as a product of scalar betas, noncentral
-  quadratic forms and Cochran's theorem, Hotelling's statistic, and the von Mises–Fisher law on
-  the sphere.
+- the statistics built from these laws, from which nothing is consumed: Wilks' `Λ` as a product of
+  scalar betas ([WilksLambdaAndMANOVA](../WilksLambdaAndMANOVA/README.md), Layers 2–3), noncentral
+  quadratic forms and Cochran's theorem ([NoncentralQuadraticFormsAndGeneralizedCochran][NQF],
+  Layers 2–3), Hotelling's statistic
+  ([QuadraticFormsAndMultivariateTests](../QuadraticFormsAndMultivariateTests/README.md)
+  §§3.2–3.3), and the von Mises–Fisher law on the sphere
+  ([CircularDataInference](../CircularDataInference/README.md), Layer 1).
 
 ## Exact supplier contracts
 
@@ -643,15 +652,15 @@ and not imported.
 - `TauCeti.selfAdjointDiagonal`, `TauCeti.haarProb`, `Matrix.UnitaryGroup.selfAdjointConj`: the
   eigenvalue functions and the unitary groups (4.1, 4.3), also through the copied definitions.
 
-### From GammaBetaAndLaplaceIntegralsOnMatrixCones
+### From [GammaBetaAndLaplaceIntegralsOnMatrixCones][GammaBeta]
 
 The definitions of its *Conventions* listed above and `frameEmbedding` (§3.5); §2.1 (the coordinate
 measure, equal over `ℝ` to Tau Ceti's symmetric Lebesgue measure); §2.2 (congruence and inversion of
 the cone and their Jacobians); §2.4 (polar coordinates of the cone with `spectralConstant`); §3.1
 (the gamma integral, equal over `ℝ` to Tau Ceti's multivariate gamma function); §3.2 (the beta
 integral of the first kind); §3.3 (the beta integral of the second kind); §3.5 (polar coordinates of
-rectangular matrices, for the direct route of 2.2); §4.1 (Laplace uniqueness on the cone); §4.3 (the
-tube Laplace transform of `Δ^a`).
+rectangular matrices, for the density of the shifted Gram law and the direct route of 2.2); §4.1
+(Laplace uniqueness on the cone); §4.3 (the tube Laplace transform of `Δ^a`).
 
 ### From RieszDistributionsAndFractionalIntegralsOnMatrixCones
 
@@ -732,3 +741,6 @@ complex Hermitian case.
 - A. M. Mathai, S. B. Provost and H. J. Haubold, *Multivariate Statistical Analysis in the Real
   and Complex Domains*, Springer, 2022.
 - R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982.
+
+[GammaBeta]: ../GammaBetaAndLaplaceIntegralsOnMatrixCones/README.md
+[NQF]: ../NoncentralQuadraticFormsAndGeneralizedCochran/README.md
