@@ -50,6 +50,14 @@ primary and Mathlib-native; the analytic and categorical layers are introduced w
 - [**Compact groups, Haar measure, and the Peter-Weyl theorem**](CompactGroups/README.md) - Haar
   averaging and complete reducibility, matrix coefficients, Schur orthogonality in L²(G), the Peter-Weyl
   theorem, characters of compact groups, and the SU(2) and maximal-torus engine.
+- [**Compact groups, part II**](CompactGroupsPartII/README.md) - builds on the compact-groups roadmap:
+  the Hilbert-Schmidt energy identity for continuous kernels, invariant Hermitian metrics and unitary
+  equivalence from equal characters, G-finite vectors in Banach representations, countability and
+  metrizability, characters of arbitrary products, compact abelian Fourier theory, global forms with
+  their formal characters, and unitary SU(2) actions.
+- [**Duflo–Moore operators for square-integrable representations**](DufloMoore/README.md) -
+  admissible windows and mixed coefficient orthogonality for irreducible unitary representations
+  of locally compact groups, modular covariance and agreement with the scalar formal degree.
 - [**Lie groups and the Lie algebra correspondence**](LieGroups/README.md) - the smooth-group side:
   the exponential map and one-parameter subgroups, `Ad`/`ad`, the closed-subgroup theorem, the Lie
   functor and Baker-Campbell-Hausdorff, Lie's third theorem, maximal-torus conjugacy and the general
@@ -103,6 +111,15 @@ primary and Mathlib-native; the analytic and categorical layers are introduced w
   The Lie-group roadmap builds the smooth-group ↔ Lie-algebra correspondence that the compact-group
   roadmap presupposes, and abstracts the general Weyl integration formula the compact-group roadmap
   proves only for SU(2).
+- **Compact groups → compact groups, part II.** Part II consumes the Haar, unitarization, Peter-Weyl,
+  character and SU(2) results of the compact-groups roadmap. For its global forms it consumes the
+  Lie-groups roadmap's exponential, automatic smoothness, Lie integration and covering groups (Layers
+  0 and 2-5), compact structure theory (Layer 5A), maximal tori, Weyl group and compact real roots
+  (Layer 6) and compact simply connected covers (Layer 7), the period and weight dictionary of a
+  compact torus from the [convexity and toric roadmap](../SymplecticGeometry/ConvexityToric/README.md)
+  (its T1), and the semisimple highest-weight modules already in Mathlib and Tau Ceti. Its
+  countability criterion consumes the separability criterion for Hilbert bases of the
+  [Banach-space-theory roadmap](../BanachSpaceTheory/README.md) (its B5).
 - **Spin representations complete the classical groups.** The spin and half-spin representations are the
   fundamental representations of types B and D that are not realized in tensor powers of the standard
   representation, so they finish the classical-groups picture.
@@ -138,12 +155,12 @@ the remaining subjects in this family.
   GL2AutomorphicRepresentationsAndTransfer §R17.5.11, and owns the Brauer-character basis theorem,
   decomposition matrices, Brauer reciprocity and blocks with defect.
   Family-specific modular representation theory of symmetric groups is outside this family.
-- **Finite and compact groups only, on the unitary side.** The analytic representation theory stops at
-  compact groups (Peter-Weyl, compact Frobenius-Schur): no infinite-dimensional unitary
-  representations of noncompact groups, no Plancherel theory, no tempered spectrum. The *structure*
-  theory of noncompact real reductive groups (Cartan involutions, Iwasawa and KAK decompositions in
-  the Lie-groups roadmap) is in scope, because the compact theory consumes it; their unitary duals
-  are not.
+- **Unitary representations.** The compact-group roadmaps develop Peter-Weyl theory and compact
+  Frobenius-Schur theory. DufloMoore treats square-integrable irreducible representations of
+  locally compact groups, including nonunimodular groups. General Plancherel theory, the
+  tempered spectrum and the classification of noncompact unitary duals remain outside this
+  family. The Lie-groups roadmap treats the structure of noncompact real reductive groups
+  (Cartan involutions, Iwasawa and KAK decompositions) used by the compact theory.
 - **Finite-type root systems only.** The root-system and highest-weight roadmaps stop at the finite
   (Cartan-Killing) classification: no affine or general Kac-Moody theory, no quantum groups. The
   quiver roadmap's Gabriel dichotomy points at tame/wild phenomena but does not develop them.

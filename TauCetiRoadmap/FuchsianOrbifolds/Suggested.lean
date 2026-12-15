@@ -4,7 +4,7 @@ import TauCeti.Analysis.Complex.Fuchsian.Covolume
 import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Finite
 import TauCeti.Analysis.Complex.RiemannSurface.Degree
 import TauCeti.Analysis.Complex.RiemannSurface.Ramification
-import TauCeti.Analysis.Complex.UpperHalfPlane.PoincareMetric
+import TauCeti.Analysis.Complex.UpperHalfPlane.Riemannian.Distance
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
 
 /-!

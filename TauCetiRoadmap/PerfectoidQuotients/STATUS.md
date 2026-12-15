@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"PerfectoidQuotients","to_sha":"7b8485ad8edc8ff2f9cb318fdef0573ad2cc3e0f","ts":"2026-12-13T02:42:15Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"Tor independence, δ-extension, finite Fontaine maps, cotangent results, p-root-closure completion, completed tensors/root quotients/sharp completions, §0.7","state":"partial"},{"id":"Layer 1","remaining":"the relative smooth-site cover, its mod-p refinement and the almost root extensions","state":"untouched"},{"id":"Layer 2","remaining":"identify R/√I with PerfectoidSpaces' universal perfectoid quotient (P4.15.6)","state":"partial"}],"readme_sha":"983acbe355dbc9e3727f8bbbb590d3d80c5781267fe481bdee9427b413175485","roadmap":"PerfectoidQuotients","to_sha":"7b8485ad8edc8ff2f9cb318fdef0573ad2cc3e0f"}-->
+# Status: PerfectoidQuotients
+
+This file documents the status of the PerfectoidQuotients roadmap up until `7b8485a` (2026-12-13T02:42:15Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Of the four headline theorems, only bound-one `p`-power torsion is proved. Layer 0's elementary integral algebra is now largely in place: the characteristic-`p` dictionary, Fontaine generators, torsion removal, the root-closure and completion criteria, and products. Tor independence, δ-extension, the cotangent results and most completed operations have not begun. Layer 2 lacks only its comparison with the universal perfectoid quotient, and Layer 1 has not begun.
+
+### Named results
+
+- **Bound-one torsion** — every element of an integral perfectoid ring killed by a power of `p` is killed by `p` (Bhatt–Morrow–Scholze, Proposition 4.19(3); [`torsion'_powers_natCast_eq_torsionBy`](https://taucetiproject.org/docs/TauCeti/RingTheory/Perfectoid/Integral/PowerTorsion.html#TauCeti.Perfectoid.IsIntegralPerfectoid.torsion'_powers_natCast_eq_torsionBy)), resting on the same statement for `W(k)/(ξ)` with `ξ` distinguished ([`torsion'_powers_eq_torsionBy`](https://taucetiproject.org/docs/TauCeti/RingTheory/WittVector/Primitive/Torsion.html#WittVector.IsDistinguished.torsion'_powers_eq_torsionBy)).
+- **The characteristic-`p` dictionary** — a ring of characteristic `p` is integral perfectoid exactly when it is perfect ([`isIntegralPerfectoid_iff_perfectRing`](https://taucetiproject.org/docs/TauCeti/RingTheory/Perfectoid/Integral/Basic.html#TauCeti.Perfectoid.isIntegralPerfectoid_iff_perfectRing)).
+- **Radical quotients are the perfectoid quotients** — a quotient of an integral perfectoid ring by an ideal containing `p` is integral perfectoid exactly when the ideal is radical ([`isIntegralPerfectoid_quotient_iff_isRadical`](https://taucetiproject.org/docs/TauCeti/RingTheory/Perfectoid/Integral/RadicalQuotient.html#TauCeti.Perfectoid.isIntegralPerfectoid_quotient_iff_isRadical)).
+- **The torsion-free decomposition** — a `ϖ`-complete integral perfectoid ring is a fibre product of its `ϖ`-torsion-free quotient and its reduced quotient `A ⧸ √(ϖ)`, and the torsion-free quotient is again integral perfectoid (Česnavičius–Scholze §2.1.3; [`quotientTorsion'PullbackEquiv`](https://taucetiproject.org/docs/TauCeti/RingTheory/Perfectoid/Integral/Glueing.html#TauCeti.Perfectoid.IsIntegralPerfectoid.quotientTorsion'PullbackEquiv)).
+- **Česnavičius's completion criterion** — integral closedness in an algebra where `p` is invertible, with enough Frobenius surjectivity, makes the `p`-adic completion integral perfectoid ([`isIntegralPerfectoid_adicCompletion_natCast_of_isIntegrallyClosedIn`](https://taucetiproject.org/docs/TauCeti/RingTheory/Perfectoid/Integral/Completion.html#TauCeti.Perfectoid.isIntegralPerfectoid_adicCompletion_natCast_of_isIntegrallyClosedIn)).
+
+### Notable definitions and infrastructure
+
+- **Fontaine generators** — the generators of `ker θ` are exactly its distinguished elements ([`ker_fontaineTheta_eq_span_iff_isDistinguished`](https://taucetiproject.org/docs/TauCeti/RingTheory/Perfectoid/Integral/Tilt.html#TauCeti.Perfectoid.IsIntegralPerfectoid.ker_fontaineTheta_eq_span_iff_isDistinguished)). Generators are nonzerodivisors, ring maps preserve them, and θ is natural ([`theta_natural`](https://taucetiproject.org/docs/TauCeti/RingTheory/Perfectoid/PreTilt/Map.html#WittVector.theta_natural)). This is the bridge from the Witt lemmas to general integral perfectoid rings.
+- **Bijective relative Frobenius gives perfectoid completions** — if `A ⧸ π → A ⧸ π^p`, `x ↦ x^p`, is bijective, the `π`-adic completion is integral perfectoid ([`isIntegralPerfectoid_adicCompletion_of_bijective_frobeniusModPow`](https://taucetiproject.org/docs/TauCeti/RingTheory/Perfectoid/Integral/Completion.html#TauCeti.Perfectoid.isIntegralPerfectoid_adicCompletion_of_bijective_frobeniusModPow)). Combined with the root-closure criterion ([`frobeniusModPow_injective_iff_isPRootClosed`](https://taucetiproject.org/docs/TauCeti/RingTheory/Ideal/Quotient/Frobenius.html#TauCeti.frobeniusModPow_injective_iff_isPRootClosed)), it is the engine for perfectoid completions of `p`-root closures.
+- **Normalised roots of `p`** — iterated Frobenius identifies `A ⧸ (π)` with `A ⧸ (p)` ([`iterateFrobeniusModPEquiv`](https://taucetiproject.org/docs/TauCeti/RingTheory/Perfectoid/Integral/IteratedFrobenius.html#TauCeti.Perfectoid.IsIntegralPerfectoid.iterateFrobeniusModPEquiv)), with the companion congruences modulo `p²` and modulo `πp` from Česnavičius's Remarks 4.4–4.5.
+
+### Roadmap coverage
+
+Layer 0 is partial. §0.1 is done. Of §0.2, naturality of sharp and θ and the generator theory are done, but the finite Fontaine maps `θ_r` and the all-length Frobenius-surjectivity equivalences do not appear in the index. In §0.3 the torsion bound is done and the cotangent consequences are not. §0.4 is done apart from the compatible-root annihilator identities and the tilt of the torsion-free quotient, neither of which appears. In §0.5 the `p`-root closure exists ([`pRootClosure`](https://taucetiproject.org/docs/TauCeti/RingTheory/IntegralClosure/PRootClosure.html#TauCeti.pRootClosure)), and the injectivity criterion and Česnavičius's criterion are proved. The completion of the `p`-root closure is not yet stated. Of §0.6 only products are done, now including the tilt comparison ([`PreTilt.piEquiv`](https://taucetiproject.org/docs/TauCeti/RingTheory/Perfectoid/PreTilt/Pi.html#PreTilt.piEquiv)). §0.0 and §0.7 are untouched. Layer 1 is untouched. Layer 2 is partial: all its stated algebra is proved, but no perfectoidization appears in the index to identify `R ⧸ √I` with.
+
+## The frontier
+
+- **Perfectoid completion of the `p`-root closure** (§0.5): show that the closure of `A` in `A[1/ϖ]` has bijective relative Frobenius, then apply the completion theorem above. The completion theorem and the injectivity criterion are in place.
+- **Remaining completed operations** (§0.6): root-polynomial algebras, completed tensor products, root-stable quotients and sharp-ideal completions, with their tilts. The étale route waits on §0.0's δ-extension.
+- **Finite Fontaine maps** (§0.2): `θ_r : A_inf(R) → W_r(R)` and the Frobenius-surjectivity equivalences through them. The congruence modulo `πp` is already proved.
+- **Tor independence, δ-extension and cotangent vanishing** (§0.0, §0.3): none has started. They need PerfectoidSpaces' derived-completion and perfect-prism interfaces (P4.15.1–P4.15.2).
+- **Layer 1 and the Layer 2 comparison**: the relative cover and root extensions are untouched. The Layer 2 identification waits on PerfectoidSpaces' universal perfectoid quotient (P4.15.6).
