@@ -8305,6 +8305,42 @@ Mathlib `IsNoetherianRing`, `IsAdicComplete`, `MaximalSpectrum`.
   contains `π` and gives no point.
 - `A = R/(π)`: `A[1/π] = 0` has no maximal ideal, and `(Spf A)^rig` is empty.
 
+### R2.15 the pre-adic space of a formal scheme of finite ideal type
+
+**Formal schemes of finite ideal type as pre-adic spaces.** (*finite-ideal-pre-adic-comparison*)
+Let `X` be a formal scheme of finite ideal type over `Spf ℤ_p`: locally `Spf A` (*formal-spectrum*)
+for an adic ring `A` with a finitely generated ideal of definition `I ∋ p`, with no noetherian
+hypothesis (*thickening-colimit-finite-ideal-type*). Prove that `Spf A ↦ Spa(A, A)` extends to a
+fully faithful functor `X ↦ X^ad` from these formal schemes to pre-adic spaces over
+`Spa(ℤ_p, ℤ_p)` (Tau Ceti `TauCeti.PreAdicSpace`); that for `g ∈ A` it carries the open
+`Spf A_{g}` (*completed-localization*) to the rational subset `{|g| = 1}` of `Spa(A, A)`, so that
+`X^ad` is glued from the `Spa(A, A)` along these subsets; and that on locally noetherian `X` it is
+R2.3's `t(X)` (*noetherian-formal-scheme-as-adic-space*) regarded as a pre-adic space.
+
+([GLE] Convention 1 and Proposition 4.16; [SW13] Proposition 2.2.1.) The extension and its full
+faithfulness are taken from those sources and are not derived in this section. The rest is
+derived: the rational localization of `(A, A)` at `{|1| ≤ |g|} = {|g| = 1}` is `(A_{g}, A_{g})`,
+and on `Spf A`, `π_X(x) = {a ∈ A : |a(x)| < 1}` gives `π_X⁻¹(D(g)) = {|g| = 1}`, so the two
+functors glue the same affinoids `Spa(A, A)` along the same subsets. Suggested names:
+*FormalScheme.toPreAdicSpace*, *FormalScheme.toPreAdicSpace_spf*,
+*FormalScheme.toPreAdicSpace.fullyFaithful*, *FormalScheme.toPreAdicSpaceIsoToAdicSpace*.
+
+*Needs:* §F0.1 *completed-localization*; §F0.2 *formal-spectrum*; §F0.3
+*thickening-colimit-finite-ideal-type*; §F0.11 *reduction-finite-ideal-type*; §R2.3
+*noetherian-formal-scheme-as-adic-space*; Tau Ceti `TauCeti.PreAdicSpace`.
+
+**Checks.**
+
+- `X = Spf O_C` for a complete algebraically closed nonarchimedean extension `C` of `ℚ_p` with
+  `I = (p)`: `O_C` is not noetherian, and `Spa(O_C, O_C)` has two points, the analytic point given
+  by the norm of `C` and the trivial valuation of `k_C` supported at `𝔪_C`; `|X|` is the latter,
+  and `X_red = Spec k_C` (*reduction-finite-ideal-type*).
+- `X = Spf ℤ_p⟨T⟩` with `I = (p)` is noetherian, so `X^ad = t(X)`; for `g = T` the open
+  `Spf ℤ_p⟨T, T⁻¹⟩` goes to `{|T| = 1}`. On `Spf ℤ_p⟦T⟧` with `I = (p, T)`, `T` is topologically
+  nilpotent, and `D(T)` and `{|T| = 1}` are both empty.
+- `X = Spec 𝔽_p` with `I = 0` (`p = 0` in `𝔽_p`): `X^ad = Spa(𝔽_p, 𝔽_p)` is one point and has no
+  analytic point.
+
 ### Examples
 
 The worked examples of this layer are the checks above and the instances recorded at the lemmas. On
@@ -12554,3 +12590,5 @@ identified with their adic forms through Part II R1's *rigid-adic-quasi-separate
 - [EGA IV] A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique IV*, Publ. Math. IHÉS 20, 24, 28, 32 (1964–1967) (cited through Conrad-MR and the Stacks Project).
 - [EGA I_new] A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I*, Grundlehren der mathematischen Wissenschaften 166, Springer 1971.
 - [Zavyalov-PD] Bogdan Zavyalov, *Mod-p Poincaré Duality in p-adic analytic geometry*, arXiv:2111.01830v3 (21 February 2024). https://arxiv.org/abs/2111.01830v3
+- [GLE] Ian Gleason, *Specialization maps for Scholze's category of diamonds*, arXiv:2012.05483v4 (10 August 2025). https://arxiv.org/abs/2012.05483v4
+- [SW13] Peter Scholze, Jared Weinstein, *Moduli of p-divisible groups*, arXiv:1211.6357v2 (13 April 2013); Cambridge Journal of Mathematics 1 (2013). https://arxiv.org/abs/1211.6357v2

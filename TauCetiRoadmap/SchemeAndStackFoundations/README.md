@@ -2658,6 +2658,92 @@ G-ring by *IsGRing.of_finiteType* (§0.21), and the two preceding statements app
   and the target of the map is `ℤ[[t]]`; a statement for local G-rings alone does not reach this
   case.
 
+### 0.32 G-rings under strict henselization
+
+For a Noetherian local ring `R` with residue field `κ` and a separable closure `κ^sep`, `R^sh` is
+the strict henselization of §0.12, Tau Ceti's `TauCeti.StrictHenselization.algebra R κ^sep`. Prove
+*IsGRing.strictHenselization*: if `R` is a G-ring (`TauCeti.Excellence.IsGRing`), so is `R^sh`
+(Stacks, Lemma 15.51.8 (07QR)). The statement rests on that lemma and is not derived here; its
+henselization half is §0.31's *IsGRing.henselization* for the maximal ideal. In particular
+`R^sh → (R^sh)^∧` is regular, so `(R^sh)^∧` is normal whenever `R^sh` is (`regular_map_completion`).
+
+*Needs:* §0.12, §0.21, §0.31; Tau Ceti `TauCeti.StrictHenselization.algebra`,
+`TauCeti.Excellence.IsGRing`.
+
+**Checks.**
+- For a field `R = k`, `R^sh = k^sep` is a field, hence a G-ring.
+- For `R = ℤ_p`, `R^sh` is the ring of integers of the maximal unramified extension of `ℚ_p`, with
+  completion `W(𝔽̄_p)`; the generic fibre of `R^sh → W(𝔽̄_p)` is a field extension of characteristic
+  zero, hence geometrically regular, and its closed fibre is `𝔽̄_p`.
+
+### 0.33 Universal injectivity of finite morphisms tested at closed points
+
+Let `k` be an algebraically closed field and `f : Y → X` a finite morphism of schemes of finite type
+over `k`. Prove *universallyInjective_of_closedPoints*: if every closed point of `X` has at most one
+preimage, `f` is universally injective; if moreover `f` is surjective, it is a universal
+homeomorphism. Route: `f` is separated, so the diagonal `Δ : Y → Y ×_X Y` has closed image. A
+nonempty complement would contain a closed point of the Jacobson scheme `Y ×_X Y`, that is a
+`k`-point, given by two `k`-points of `Y` over one `k`-point of `X`; by hypothesis they coincide, so
+the point lies on `Δ`. Hence `Δ` is surjective and `f` is universally injective; §0.23's
+`isUniversalHomeomorphism_iff_isIntegralHom_universallyInjective_surjective` gives the second claim.
+
+*Needs:* §0.23; Mathlib `AlgebraicGeometry.UniversallyInjective.iff_diagonal`,
+`AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace`, `AlgebraicGeometry.pointEquivClosedPoint`.
+
+**Checks.**
+- For `char k = p`, `Spec k[t] → Spec k[t^p]` has one point over each closed point and is a
+  universal homeomorphism, not an isomorphism.
+- For `char k ≠ 2`, the normalization of the node has two points over the node and is not
+  universally injective (§0.23).
+- `Spec ℂ → Spec ℝ` is finite and surjective with one point over the closed point, but
+  `Spec(ℂ ⊗_ℝ ℂ)` has two points: the field must be algebraically closed.
+
+### 0.34 Seminormal, weakly normal and absolutely weakly normal rings
+
+A ring `A` is seminormal if for all `a, b ∈ A` with `a³ = b²` there is a unique `c ∈ A` with
+`a = c²`, `b = c³`; absolutely weakly normal if moreover, for every prime `ℓ` and all `a, b ∈ A`
+with `ℓ^ℓ a = b^ℓ`, there is a unique `c ∈ A` with `a = c^ℓ`, `b = ℓc`. A reduced ring `A` with
+finitely many minimal primes and total ring of fractions `Q(A)` is weakly normal if it is
+seminormal and, for every prime `ℓ`, every `x ∈ Q(A)` with `ℓx, x^ℓ ∈ A` lies in `A`. The three
+properties localize, so they extend to schemes. Define *IsSeminormalRing*,
+*IsAbsolutelyWeaklyNormalRing*, *IsWeaklyNormalRing* and their scheme forms, and prove:
+(i) every scheme `X` has a universal homeomorphism `X^awn → X` from an absolutely weakly normal
+scheme, initial among universal homeomorphisms to `X`, through which every morphism from an
+absolutely weakly normal scheme to `X` factors uniquely;
+(ii) if `A` is reduced, absolutely weakly normal and has finitely many minimal primes,
+`A ⊆ B ⊆ Q(A)` and `Spec B → Spec A` is a universal homeomorphism, then `B = A`;
+(iii) if `A` is reduced with finitely many minimal primes, each with residue field of
+characteristic zero, then `A^awn ⊆ A^ν` (the integral closure of `A` in `Q(A)`), so `A^awn` is
+finite over `A` when `A` is Nagata, for instance excellent;
+(iv) a reduced `ℤ`-torsion-free ring with finitely many minimal primes is absolutely weakly normal
+if and only if it is weakly normal;
+(v) if `A → B` is a regular map of Noetherian rings and `A` is `ℤ`-torsion-free, then `B` is
+absolutely weakly normal when `A` is, and conversely when `A → B` is faithfully flat.
+(AGLR, §2.2, Definition 2.12, Lemma 2.13, Proposition 2.15 and Proposition 2.18 with proofs,
+pp. 12–14.) Route: (i) is recalled after Definition 2.12 and used in the proof of Lemma 2.13.
+(ii): initiality gives an `A`-algebra map `φ : B → A`; for `b = a/s`, `sφ(b) = a`, so `b ∈ A`.
+(iii): for each minimal prime, `A^awn ⊗_A κ` is absolutely weakly normal, reduced and universally
+homeomorphic to `Spec κ`, `κ` of characteristic zero, hence equal to `κ`; nonzerodivisors of `A`
+stay nonzerodivisors on `A^awn`, whose minimal primes lie over those of `A`, so
+`A^awn ⊆ Q(A)`, integral over `A`. (iv): for `ℓ^ℓ a = b^ℓ` put `x = b/ℓ`; for `ℓx, x^ℓ ∈ A` put
+`b = ℓx`, `a = x^ℓ`. (v): `B` is `ℤ`-torsion-free by flatness, reducedness passes up by
+`regular_map_completion` and down by faithful flatness, weak normality ascends along regular maps
+and descends along faithfully flat regular ones (AGLR, proof of Proposition 2.15), and (iv) applies
+to `A` and `B`. By (ii) and (iv), a finite birational universal homeomorphism from a reduced scheme
+onto `Spec A`, `A` weakly normal, Noetherian and `ℤ`-torsion-free, is an isomorphism; by (v) the
+hypothesis on an excellent `A` passes to and from its completions at maximal ideals (§0.21).
+
+*Needs:* §0.20, §0.21, §0.23; Mathlib `IsReduced`, `integralClosure`, `IsLocalization`.
+
+**Checks.**
+- `k[t², t³]` is not seminormal (`a = t²`, `b = t³`, `c = t`); for `char k = 0` its absolute weak
+  normalization is `k[t]`, inside the normalization as (iii) says.
+- `𝔽_p[t]` is normal, hence weakly normal, but not absolutely weakly normal: `p^p·t = 0^p` and `t`
+  is not a `p`-th power. As `𝔽_p → 𝔽_p[t]` is smooth and `𝔽_p` is absolutely weakly normal, (iv)
+  and (v) need `ℤ`-torsion-freeness.
+- For an unramified quadratic `L/ℚ_p`, `ℤ_p + pO_L` is weakly normal and `Spec O_L` → its spectrum
+  is a homeomorphism that is not universal (residue extension `𝔽_{p²}/𝔽_p`): (ii) needs "universal".
+
 ### Examples
 
 The acceptance instances of Layer 0: the henselization of `ℤ_{(p)}` is the algebraic `p`-adic
@@ -10638,3 +10724,5 @@ for §1.1a.
   l’IHÉS 38 (1970), pp.27–76, https://www.numdam.org/item/PMIHES_1970__38__27_0/.
 - Silliman 2020: Jesse Silliman, *Group Ring Valued Hilbert Modular Forms*, arXiv:2009.14353 (2020),
   https://arxiv.org/abs/2009.14353; locators are to v2.
+- AGLR: J. Anschütz, I. Gleason, J. Lourenço and T. Richarz, *On the p-adic theory of local
+  models*, https://arxiv.org/abs/2201.01234v2 (printed pagination).

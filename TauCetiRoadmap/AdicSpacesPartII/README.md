@@ -8197,6 +8197,44 @@ Tau Ceti `TauCeti.PreAdicSpace.Hom.residueFieldMap`,
   `S = 0` of `K̃(S)`, and `k(x₀)⁺^∧`, `k(x₁)⁺^∧` are the two localizations: a single point need
   not determine `k(x)⁺^∧` as the whole integral closure.
 
+### R0.23 pseudoaffinoid algebras over a complete discrete valuation ring
+
+**Pseudoaffinoid algebras are Jacobson–Tate.** (*pseudoaffinoid-jacobson*)
+Let `O` be a complete discrete valuation ring with uniformizer `π` and residue field `k`. A
+pseudoaffinoid `O`-algebra is a complete Tate `O`-algebra `A` with a noetherian ring of definition
+`A₀` formally of finite type over `O`, that is, a quotient of some `O⟦T₁, …, T_m⟧⟨X₁, …, X_n⟩`;
+its morphisms are the continuous `O`-algebra maps. Prove:
+
+(i) every topologically finite type `A`-algebra `B` is pseudoaffinoid, and the corresponding
+topologically finite type morphism `(A, A°) → (B, B⁺)` has `B⁺ = B°`; so every rational subset of
+`Spa(A, A°)` is `Spa(B, B°)` with `B` pseudoaffinoid; and every morphism of pseudoaffinoid
+`O`-algebras is topologically of finite type;
+(ii) `A` is Jacobson–Tate: it is strongly noetherian (*noetherian-type-huber-ring*), `A/𝔪` is a
+complete nonarchimedean field for every maximal ideal `𝔪`, and for every topologically finite type
+`A`-algebra `B` the map `Spec B → Spec A` sends maximal ideals to maximal ideals;
+(iii) `A` is a Jacobson ring, and for every ring of integral elements `A⁺` the rank-one points of
+`Spa(A, A⁺)` whose support is a maximal ideal are dense in `Spa(A, A⁺)` and are carried by the
+support map bijectively onto `Max A`;
+(iv) `A` has an excellent noetherian ring of definition.
+
+([LOU17] Definition 4.1, Lemma 4.2 and Propositions 3.3, 4.6.) The statement is taken from that
+source and is not derived in this section. Suggested names: *Pseudoaffinoid*,
+*Pseudoaffinoid.isJacobsonRing*, *Pseudoaffinoid.dense_maximalSupportPoints*,
+*Pseudoaffinoid.exists_excellent_ringOfDefinition*.
+
+*Needs:* R0.1 *noetherian-type-huber-ring*, *huber-standing-class*; R0.9 *affinoid-jacobson*;
+Tau Ceti `TauCeti.Excellence.IsExcellentRing`.
+
+**Checks.**
+
+- For `A = ℚ_p⟨T⟩`, with `A₀ = ℤ_p⟨T⟩`, `A` is a `ℚ_p`-affinoid algebra and (ii)–(iii) recover
+  *affinoid-jacobson*; the rational subset `{|T| ≤ |p|}` is `Spa(ℚ_p⟨T/p⟩, ℤ_p⟨T/p⟩)`, as (i) says.
+- For `A = O⟦t⟧⟨u⟩/(tu − π)` with `t` inverted, written `O⟦t⟧⟨π/t⟩[1/t]`, `A/πA = k((t))`, since
+  `tu = 0` and `t` is a unit modulo `π`. So `πA` is a maximal ideal with residue field the complete
+  field `k((t))`, and its rank-one point lies on the special fibre `|π| = 0`; when `O` has
+  characteristic zero, `A` contains no field.
+- The zero algebra is pseudoaffinoid, with `Max A` and `Spa(A, A°)` both empty.
+
 
 ### Examples
 
@@ -11393,3 +11431,4 @@ targets using them keep their notation; these are carrier bridges to the named s
 - [HuKn] Roland Huber, Manfred Knebusch, *On valuation spectra*, Contemp. Math. 155 (1994) 167–206 (Huber96's reference [HK]; the key `[HK]` of this README is Hansen–Kedlaya).
 - [L1] Werner Lütkebohmert, *Formal-algebraic and rigid-analytic geometry*, Math. Ann. 286 (1990) 341–371 (cited through Conrad-MR and Huber96 as [L1]).
 - [Kedlaya-CM] Kiran S. Kedlaya, *Notes on condensed mathematics*, online notes, §11 *Huber rings and solid rings*. https://kskedlaya.org/condensed/sec_huber_rings.html
+- [LOU17] João N. P. Lourenço, *The Riemannian Hebbarkeitssätze for pseudorigid spaces*, arXiv:1711.06903v1 (18 November 2017). https://arxiv.org/abs/1711.06903v1
