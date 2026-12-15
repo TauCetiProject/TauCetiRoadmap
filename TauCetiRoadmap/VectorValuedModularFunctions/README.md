@@ -278,8 +278,8 @@ basis, supply, for every τ in the upper half-plane, the complete convergent exp
 Require every a_j(n) to be real and nonnegative, for every component and
 every n. Prove that if every a_j(0)=0, then F=0. At weight zero, without
 that vanishing premise, prove F is constant with value in V^ρ. These are
-the integral-weight specializations of Knopp–Mason2003 Lemma4.2, printed
-pp.123–124. No unitarity, congruence kernel, component independence or
+the integral-weight specializations of Knopp–Mason 2003 Lemma 4.2, printed
+pp. 123–124. No unitarity, congruence kernel, component independence or
 full-value-span premise is imposed.
 
 For the cuspidal conclusion, complete expansions at i/y give exponential
@@ -345,10 +345,12 @@ To test F-G directly, it suffices to compare each component's scalar Laurent coe
 
 ## Mathematical interfaces
 
-Suggested.lean states the bounded unitary weight-zero theorem and the native scalar-Sturm comparison. The remaining proposed interfaces are described below in prose; their function spaces are the QSeries specialization fixed above.
+Suggested.lean states the bounded unitary weight-zero theorem, the native scalar-Sturm comparison, §1.5’s representation-dependent coefficient growth with its cuspidal and lower-weight clauses, and §3.3’s nonnegative cuspidal vanishing and weight-zero invariant constancy. The remaining proposed interfaces are described below in prose; their function spaces are the QSeries specialization fixed above.
 
 | Proposed interface | Mathematical input/output |
 | --- | --- |
+| `representation_dependent_coefficient_growth` (§1.5) | Fixed ρ and complete actual rational entire expansions → one A_ρ for all weights/forms, the cuspidal bound and lower-weight vanishing |
+| `nonneg_cuspidal_vanishes`, `nonneg_weight_zero_is_invariant_constant` (§3.3) | Complete nonnegative entire coefficients → zero if cuspidal, invariant constant at weight zero; no unitarity premise |
 | central on value span | Automorphy, `-I∈Γ` → stability of U and `ρ(-I)|U=(-1)^k id` |
 | weighted norm comparison | Supplied positive H_U and certified mI≤H_U≤MI → explicit infinity/Hermitian constants, in the fixed compatible coordinates |
 | actual nonpositive key injective | Fixed full-group unitary weight-zero family and pole cutoff → finite augmented key injectivity, preserving actual exponent zero |
@@ -372,7 +374,7 @@ The §4 branch is independent of §3 and of unitarity. Minimal scalar differenti
 
 The §3.3 nonnegative-coefficient branch uses §1.1, supplied full rational entire expansions and native scalar holomorphic calculus. It is independent of the Hermitian and scalar-Sturm branches and supplies no all-coefficient integrality theorem.
 
-Section1.5 uses value-span and finite cyclic Hermitian transport, elementary SL₂ arithmetic, native modular-domain bounds and scalar full coefficient extraction. Its supplied rational entire expansions do not require §3.3 rigidity, a congruence kernel or any coefficient admissibility conclusion.
+Section 1.5 uses value-span and finite cyclic Hermitian transport, elementary SL₂ arithmetic, native modular-domain bounds and scalar full coefficient extraction. Its supplied rational entire expansions do not require §3.3 rigidity, a congruence kernel or any coefficient admissibility conclusion.
 
 The finite key definition uses §2.1; its weight-zero injectivity uses §3.2. Neither depends on collocation. The coordinate-projection affine identity of §2.2 is self-contained finite linear algebra: CertifiedModularFunctionComputation §3.5 owns its analytic scaled-coordinate consumer and independent minor checks. No reverse proof edge from that consumer establishes this key.
 
@@ -398,7 +400,7 @@ QSeriesPartitionsAndMockModularForms owns the general finite-dimensional carrier
 
 - Terry Gannon, *The theory of vector-valued modular forms for the modular group*, [arXiv:1310.4458v1](https://arxiv.org/abs/1310.4458v1), §2 (multiplier/exponent conventions), §3.2, equation (23) and Theorem 3.2 (pp.10–11), and §3.5 (p.24, unitary boundary). Theorem 3.2 concerns exponent-dependent principal parts and does not assert that canonical exponents are always bijective. The constant warning is explicitly illustrated on p.11. Section 3.1 here gives its own bounded weight-zero argument and claims no general existence theorem from this source.
 - Marvin Knopp and Geoffrey Mason, *Logarithmic vector-valued modular forms*, [arXiv:0910.3976v1](https://arxiv.org/abs/0910.3976v1), §2.2, Lemma 2.1 (p.4), Theorem 2.2 and Lemma 2.3 (p.5), and equations (12)–(13) (p.6): convergent holomorphic expansions with polynomial/logarithmic Jordan terms. Section 2.1 uses these expansion conventions (Knopp–Mason Lemma 2.1, Theorem 2.2 and Lemma 2.3); its exponential-growth cutoff remains an explicit additional input. The lower-truncated cusp condition is specified in §2.3 (p.6). Finite lower bounds in §2.1 here come from its explicit exponential-growth hypothesis and the QSeries supplier, not from unrestricted holomorphy alone.
-- Marvin Knopp and Geoffrey Mason, *On vector-valued modular forms and their Fourier coefficients*, Acta Arithmetica110.2 (2003),117–124, [DOI](https://doi.org/10.4064/aa110-2-2), the coefficient theorem (p.118), its proof (pp.121–123), Lemma4.1 (p.123) and Lemma4.2 (pp.123–124). The source uses entire rational-power expansions (pp.117–118). Sections1.5 and3.3 use the integral-weight, multiplier-free specializations, with the explicit SL₂ nearest-quotient and same-function adapters stated here. Neither statement supplies the separate 2004 Poincaré-series existence theorem.
+- Marvin Knopp and Geoffrey Mason, *On vector-valued modular forms and their Fourier coefficients*, Acta Arithmetica 110.2 (2003), 117–124, [DOI](https://doi.org/10.4064/aa110-2-2), the coefficient theorem (p.118), its proof (pp.121–123), Lemma 4.1 (p.123) and Lemma 4.2 (pp. 123–124). The source uses entire rational-power expansions (pp.117–118). Sections 1.5 and 3.3 use the integral-weight, multiplier-free specializations, with the explicit SL₂ nearest-quotient and same-function adapters stated here. Neither statement supplies the separate 2004 Poincaré-series existence theorem.
 - Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, GTM 228, Springer (2005), §§1.2 and 2.4, [DOI](https://doi.org/10.1007/b138781): scalar modular forms and cusp conventions, as cited by the native WeakForm supplier.
 - F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*, JAMS 38 (2025), 627–702, [DOI](https://doi.org/10.1090/jams/1053), Definition 7.3.1 and Remark 7.3.2 (pp.688–689), for the existing narrower vector-valued specialization and induction convention.
 - TauCetiRoadmap `QSeriesPartitionsAndMockModularForms` §§8.1, 8.4a; `ModularFormsPartII` §§1.1,1.4,7.3,7.5–7.8; `ModularForms` §0.2 for the eta multiplier and its squared character; `FuchsianOrbifolds` §§3.3–3.5, 4.1–4.3 for cusp compactification and local bounded extension.
