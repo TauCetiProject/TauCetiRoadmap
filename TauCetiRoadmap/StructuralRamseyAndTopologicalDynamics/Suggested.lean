@@ -368,6 +368,11 @@ def finiteCliqueFreeGraphs (n : ℕ) : Set (CategoryTheory.Bundled.{0} Language.
   {A | Finite A ∧ ∃ _ : A ⊨ Language.Theory.simpleGraph,
     (Language.simpleGraphOfStructure A).CliqueFree n}
 
+/-- The automorphism group of a graph on `ℕ`, as a subgroup of `S∞`: `autGroup` for the graph
+structure `G.structure`. -/
+abbrev graphAutGroup (G : SimpleGraph ℕ) : Subgroup (Equiv.Perm ℕ) :=
+  @autGroup Language.graph ℕ G.structure
+
 /-- §0.4: the Henson graph `H_n` on `ℕ`: `K_n`-free, and every finite `K_{n-1}`-free set `s` has,
 for each finite `t` disjoint from it, a vertex outside `s ∪ t` adjacent to all of `s` and to none
 of `t`. -/
@@ -379,8 +384,7 @@ def IsHensonGraph (n : ℕ) (G : SimpleGraph ℕ) : Prop :=
 the finite `K_n`-free graphs. -/
 theorem isHensonGraph_iff {n : ℕ} (hn : 3 ≤ n) (G : SimpleGraph ℕ) :
     IsHensonGraph n G ↔
-      letI := G.structure
-      Language.graph.IsFraisseLimit (finiteCliqueFreeGraphs n) ℕ := by
+      @Language.IsFraisseLimit Language.graph (finiteCliqueFreeGraphs n) ℕ G.structure _ _ := by
   sorry
 
 /-- §0.4: a Henson graph exists for every `n ≥ 3`. -/
@@ -728,13 +732,15 @@ instance : Nonempty DiscreteRat := inferInstanceAs (Nonempty ℚ)
 instance : TopologicalSpace DiscreteRat := ⊥
 instance : DiscreteTopology DiscreteRat := ⟨rfl⟩
 
+/-- `DiscreteRat` as a structure in the language of orders. -/
+instance : Language.order.Structure DiscreteRat := Language.orderStructure DiscreteRat
+
+instance : Language.order.OrderedStructure DiscreteRat := ⟨fun _ => Iff.rfl⟩
+
 /-- §4.1 (Pestov; KPT Theorem 6.5): `Aut(ℚ, <)` is extremely amenable. Derived from the
 correspondence and the finite Ramsey theorem. -/
 theorem extremelyAmenable_autGroup_rat :
-    letI := Language.orderStructure DiscreteRat
     ExtremelyAmenable.{0, 0} (autGroup Language.order DiscreteRat) := by
-  let := Language.orderStructure DiscreteRat
-  have : Language.order.OrderedStructure DiscreteRat := ⟨fun _ => Iff.rfl⟩
   have h := isFraisseLimit_of_countable_nonempty_dlo DiscreteRat
   rw [extremelyAmenable_autGroup_iff Language.order DiscreteRat h.ultrahomogeneous, h.age]
   exact embeddingRamsey_finite_linearOrders
@@ -748,6 +754,16 @@ def linearOrdersFlow : SubMulAction (Equiv.Perm ℕ) (BinRel ℕ) where
 def linearOrdersFlowOf (H : Subgroup (Equiv.Perm ℕ)) : SubMulAction H (BinRel ℕ) where
   carrier := linearOrders ℕ
   smul_mem' g _ hr := smul_mem_linearOrders (g : Equiv.Perm ℕ) hr
+
+/-- The Borel σ-algebra on the linear orders of `ℕ`. -/
+instance : MeasurableSpace linearOrdersFlow := borel _
+
+instance : BorelSpace linearOrdersFlow := ⟨rfl⟩
+
+/-- The Borel σ-algebra on the linear orders of `ℕ`, as a flow of `H`. -/
+instance (H : Subgroup (Equiv.Perm ℕ)) : MeasurableSpace (linearOrdersFlowOf H) := borel _
+
+instance (H : Subgroup (Equiv.Perm ℕ)) : BorelSpace (linearOrdersFlowOf H) := ⟨rfl⟩
 
 /-- §4.2 (Glasner–Weiss; KPT Theorem 8.1(iii)): the universal minimal flow of `S∞` is the space
 of linear orders of `ℕ`. -/
@@ -767,29 +783,22 @@ theorem not_extremelyAmenable_perm_nat : ¬ ExtremelyAmenable.{0, 0} (Equiv.Perm
 /-- §4.2 (Angel–Kechris–Lyons, §10, example (i)): the universal minimal flow of `S∞` is uniquely
 ergodic; its invariant measure gives each order of `n` points mass `1 / n!`. -/
 theorem isUniquelyErgodic_linearOrders :
-    letI : MeasurableSpace linearOrdersFlow := borel _
-    haveI : BorelSpace linearOrdersFlow := ⟨rfl⟩
     IsUniquelyErgodic (Equiv.Perm ℕ) linearOrdersFlow := by
   sorry
 
 /-- §4.2: `S∞` is amenable. -/
 theorem amenable_perm_nat : TauCeti.Amenable (Equiv.Perm ℕ) := by
-  let : MeasurableSpace linearOrdersFlow := borel _
-  have : BorelSpace linearOrdersFlow := ⟨rfl⟩
   obtain ⟨μ, hμ, -⟩ := isUniquelyErgodic_linearOrders
   exact (amenable_iff_exists_smulInvariantMeasure _ isUniversalMinimalFlow_linearOrders).2 ⟨μ, hμ⟩
 
 /-- §4.2: `S∞` is uniquely ergodic. -/
 theorem uniquelyErgodic_perm_nat : UniquelyErgodic.{0, 0} (Equiv.Perm ℕ) := by
-  let : MeasurableSpace linearOrdersFlow := borel _
-  have : BorelSpace linearOrdersFlow := ⟨rfl⟩
   exact (uniquelyErgodic_iff_isUniquelyErgodic _ isUniversalMinimalFlow_linearOrders).2
     isUniquelyErgodic_linearOrders
 
 /-- §4.2 (Angel–Kechris–Lyons, Proposition 9.3): the uniform measure on the linear orders of `ℕ`,
 giving each order of `n` points mass `1 / n!`, is invariant under every group of permutations. -/
 theorem exists_smulInvariantMeasure_linearOrdersFlowOf (H : Subgroup (Equiv.Perm ℕ)) :
-    letI : MeasurableSpace (linearOrdersFlowOf H) := borel _
     ∃ μ : ProbabilityMeasure (linearOrdersFlowOf H),
       (μ : Measure (linearOrdersFlowOf H)).Regular ∧
         SMulInvariantMeasure H (linearOrdersFlowOf H) (μ : Measure (linearOrdersFlowOf H)) := by
@@ -800,8 +809,6 @@ amenable and not extremely amenable. -/
 theorem amenable_and_not_extremelyAmenable {H : Subgroup (Equiv.Perm ℕ)}
     (hH : IsUniversalMinimalFlow H (linearOrdersFlowOf H)) :
     TauCeti.Amenable H ∧ ¬ ExtremelyAmenable.{0, 0} H := by
-  let : MeasurableSpace (linearOrdersFlowOf H) := borel _
-  have : BorelSpace (linearOrdersFlowOf H) := ⟨rfl⟩
   refine ⟨(amenable_iff_exists_smulInvariantMeasure _ hH).2
     (exists_smulInvariantMeasure_linearOrdersFlowOf H), fun hEA => ?_⟩
   have hsub := (extremelyAmenable_iff_subsingleton _ hH).1 hEA
@@ -813,18 +820,15 @@ theorem amenable_and_not_extremelyAmenable {H : Subgroup (Equiv.Perm ℕ)}
 /-- §4.3 (KPT Theorem 8.1(i)): the universal minimal flow of the automorphism group of the Rado
 graph is the space of linear orders of `ℕ`. -/
 theorem isUniversalMinimalFlow_rado :
-    letI := TauCeti.radoGraph.structure
-    IsUniversalMinimalFlow (autGroup Language.graph ℕ)
-      (linearOrdersFlowOf (autGroup Language.graph ℕ)) := by
+    IsUniversalMinimalFlow (graphAutGroup TauCeti.radoGraph)
+      (linearOrdersFlowOf (graphAutGroup TauCeti.radoGraph)) := by
   sorry
 
 /-- §4.3: the automorphism group of the Rado graph is amenable (Angel–Kechris–Lyons) but not
 extremely amenable. -/
 theorem rado_dynamics :
-    letI := TauCeti.radoGraph.structure
-    TauCeti.Amenable (autGroup Language.graph ℕ) ∧
-      ¬ ExtremelyAmenable.{0, 0} (autGroup Language.graph ℕ) :=
-  let := TauCeti.radoGraph.structure
+    TauCeti.Amenable (graphAutGroup TauCeti.radoGraph) ∧
+      ¬ ExtremelyAmenable.{0, 0} (graphAutGroup TauCeti.radoGraph) :=
   amenable_and_not_extremelyAmenable isUniversalMinimalFlow_rado
 
 /-- The number of induced embeddings of `H` in `G` carrying the order `τ` into the order `σ`,
@@ -848,20 +852,13 @@ random ordering of the finite subgraphs (AKL §9); averaging over the embeddings
 `exists_graph_uniform_ordCount` (AKL Lemma 2.1) and the extension property force it to be uniform.
 -/
 theorem isUniquelyErgodic_rado :
-    letI := TauCeti.radoGraph.structure
-    letI : MeasurableSpace (linearOrdersFlowOf (autGroup Language.graph ℕ)) := borel _
-    haveI : BorelSpace (linearOrdersFlowOf (autGroup Language.graph ℕ)) := ⟨rfl⟩
-    IsUniquelyErgodic (autGroup Language.graph ℕ)
-      (linearOrdersFlowOf (autGroup Language.graph ℕ)) := by
+    IsUniquelyErgodic (graphAutGroup TauCeti.radoGraph)
+      (linearOrdersFlowOf (graphAutGroup TauCeti.radoGraph)) := by
   sorry
 
 /-- §4.6: the automorphism group of the Rado graph is uniquely ergodic. -/
 theorem uniquelyErgodic_autGroup_rado :
-    letI := TauCeti.radoGraph.structure
-    UniquelyErgodic.{0, 0} (autGroup Language.graph ℕ) := by
-  let := TauCeti.radoGraph.structure
-  let : MeasurableSpace (linearOrdersFlowOf (autGroup Language.graph ℕ)) := borel _
-  have : BorelSpace (linearOrdersFlowOf (autGroup Language.graph ℕ)) := ⟨rfl⟩
+    UniquelyErgodic.{0, 0} (graphAutGroup TauCeti.radoGraph) := by
   exact (uniquelyErgodic_iff_isUniquelyErgodic _ isUniversalMinimalFlow_rado).2
     isUniquelyErgodic_rado
 
@@ -869,17 +866,14 @@ theorem uniquelyErgodic_autGroup_rado :
 graph is the space of linear orders of `ℕ`. -/
 theorem isUniversalMinimalFlow_henson {n : ℕ} (hn : 3 ≤ n) {G : SimpleGraph ℕ}
     (hG : IsHensonGraph n G) :
-    letI := G.structure
-    IsUniversalMinimalFlow (autGroup Language.graph ℕ)
-      (linearOrdersFlowOf (autGroup Language.graph ℕ)) := by
+    IsUniversalMinimalFlow (graphAutGroup G)
+      (linearOrdersFlowOf (graphAutGroup G)) := by
   sorry
 
 /-- §4.4: the automorphism groups of the Henson graphs are amenable and not extremely amenable. -/
 theorem henson_dynamics {n : ℕ} (hn : 3 ≤ n) {G : SimpleGraph ℕ} (hG : IsHensonGraph n G) :
-    letI := G.structure
-    TauCeti.Amenable (autGroup Language.graph ℕ) ∧
-      ¬ ExtremelyAmenable.{0, 0} (autGroup Language.graph ℕ) :=
-  let := G.structure
+    TauCeti.Amenable (graphAutGroup G) ∧
+      ¬ ExtremelyAmenable.{0, 0} (graphAutGroup G) :=
   amenable_and_not_extremelyAmenable (isUniversalMinimalFlow_henson hn hG)
 
 /-- §1.6: the shift of Tau Ceti's natural extension `TauCeti.NaturalExtensionSpace T`, with
