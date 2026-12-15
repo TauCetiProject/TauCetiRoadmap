@@ -15,6 +15,7 @@ body:
       label: Roadmap area
       options:
         - AInfCohomology
+        - AbelianAndTauberianTheoremsForLaplaceIntegrals
         - AbelianSchemesAndArithmeticModuli
         - AbelianSchemesAndArithmeticModuliPartII
         - AbelianSurfacesModularity
@@ -107,6 +108,7 @@ body:
         - AutomorphismsOfFreeGroups
         - AutomorphyLiftingBeyondTaylorWiles
         - AxKochenErshov
+        - AxiomaticCharacterizationsOfEntropy
         - BackwardErrorAnalysisOfMatrixAlgorithms
         - BallQuotientsAndComplexHyperbolicLattices
         - BallsIntoBinsAndTwoChoices
@@ -377,6 +379,7 @@ body:
         - FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII
         - FiniteGelfandPairsAndZonalPolynomials
         - FiniteGibbsPointProcesses
+        - FiniteGraphConnectionEnergies
         - FiniteGroupExtensionSplitting
         - FiniteGroupInvariants
         - FiniteLinearConstraintCertificates
@@ -386,6 +389,7 @@ body:
         - FiniteVolumeSchemesAndHyperbolicSystems
         - FinitenessAndDualityOfGroups
         - FirstOrderOptimization
+        - FirstPassagePercolationShapeTheorem
         - FlagVarieties
         - FlatCohomologyOfHenselianAndCompleteRings
         - FloatingPointArithmetic
@@ -400,8 +404,10 @@ body:
         - FourierAnalyticAdditiveCombinatorics
         - FourierDeligneTransform
         - FourierRestrictionSpacesAndKdV
+        - FourierTransformPositivityInversionAndClassicalPairs
         - FractalGeometry
         - FractionalCalculusAndMittagLeffler
+        - FractionalIntegralsAndAbelIntegralEquations
         - FreeGroupsAndLimitGroups
         - FreeProbability
         - FuchsianOrbifolds
@@ -419,6 +425,7 @@ body:
         - GalerkinMethodsAndLagrangeFiniteElements
         - GaloisActionOnEtaleCohomology
         - GaloisSectionsPadicPeriodMaps
+        - GammaBetaAndLaplaceIntegralsOnMatrixCones
         - GanGrossPrasadUnitaryGroups
         - GaugeQuiltFieldTheory
         - GaussQuadratureErrorsAndExtrapolation
@@ -461,6 +468,7 @@ body:
         - GowersUniformityNorms
         - GraphColouring
         - GraphConnectivityAndFlows
+        - GraphDirectedSystemsAndSchiefsTheorem
         - GraphManifolds
         - GraphReconstruction
         - GraphSearchStructure
@@ -512,6 +520,7 @@ body:
         - HilbertModularVarietiesAndShimuraCurvesPartII
         - HilbertModules
         - HilbertTransformAndLittlewoodPaleyTheory
+        - HilbertTransformOnTheLine
         - HittingAndCoverTimes
         - HochschildHomologyAndHKR
         - HodgeClassesForJacquetLanglands
@@ -596,10 +605,12 @@ body:
         - LaguerreJacobi
         - LangevinAndHamiltonianMonteCarlo
         - LanglandsParameterStacks
+        - LaplaceTransformConditionalConvergenceAndAbscissae
         - LaplacianEigenvaluesOfGraphs
         - LaplacianSpectraAndSpanningTrees
         - LargeDeviations
         - LatticePackingsAndPerfectForms
+        - LatticeTransferMatrixZ2Gauge
         - LawOfTheIteratedLogarithm
         - LaxEquivalenceAndFiniteDifferenceSchemes
         - LefschetzPencilsAndVanishingCycles
@@ -685,9 +696,12 @@ body:
         - MeanFieldAndBeliefPropagation
         - MeanWidthAndCauchyFormulas
         - MeansMajorizationAndDiscreteInequalities
+        - MellinBarnesIntegralsMeijerGAndFoxH
+        - MellinTransformOnWeightedSpaces
         - MetaplecticAutomorphicForms
         - MetaplecticAutomorphicFormsPartII
         - MetastabilityAndCapacitiesOfMarkovChains
+        - MinimalRealizationsOfLinearSystems
         - MinimumCostFlowsAndWeightedBipartiteMatching
         - MixedAndNonconformingFiniteElements
         - MixedHodgeModulesAndIrregularHodgeTheory
@@ -759,6 +773,7 @@ body:
         - OneStepMethodsForODEs
         - OnlineConvexOptimization
         - OnlineLearningAndLittlestoneDimension
+        - OpenTightBindingChain
         - OperatorAlgebraDynamics
         - OperatorKTheory
         - OperatorMonotoneFunctionsAndMatrixMeans
@@ -938,6 +953,7 @@ body:
         - RelativeFarguesFontainePartII
         - RelativeJacobiansAndIntegralCurveModels
         - RelativisticQuantumFieldTheory
+        - RenewalTheoryInInfiniteMean
         - RenyiDivergenceAndPrivacy
         - RepresentationTheory
         - ResolutionOfSingularitiesCharacteristicZero
@@ -1071,6 +1087,7 @@ body:
         - StableRegularity
         - StableSupremumLadder
         - StackPointsAndResidualGerbes
+        - StaggeredMassBipartiteLattices
         - StandardDistributions
         - StatisticalLearningTheory
         - SteinFunctionAlgebras
@@ -1108,6 +1125,7 @@ body:
         - TauberianBoundaryConvergence
         - TaubesGromov
         - TeichmullerGeometry
+        - TemperedDistributionsHomogeneousAndPrincipalValue
         - TemperleyLieb
         - TemperleyLiebOperatorAlgebras
         - TensorFibreFunctorsAndReconstruction
@@ -1116,6 +1134,7 @@ body:
         - TensorProductCombinatorics
         - ThetaSeries
         - ThresholdFunctionsAndMargins
+        - TightBindingCoherenceConstant
         - TimeFrequencyAnalysis
         - TimeHarmonicScattering
         - TimeReversalOfMarkovChains
