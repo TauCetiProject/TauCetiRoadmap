@@ -1,4 +1,7 @@
 import Mathlib
+import TauCeti.LinearAlgebra.CoordTensor.Basic
+import TauCeti.RepresentationTheory.CharacterTable.BlockRepresentation
+import TauCeti.RepresentationTheory.Irreducible.FiniteIndex
 
 /-!
 # Group-theoretic matrix multiplication: target signatures
@@ -6,15 +9,20 @@ import Mathlib
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
 headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
 definitions they need; every definition has a real body. Every headline theorem of the README is
-statable at the pins and is stated here. The README's Checks and remarks are not restated.
+statable at the pins and is stated here. The README's Checks and remarks are not restated. The
+statements of 3.1 and 3.2 are consequences of Tau Ceti (3.1 of
+`Representation.IsIrreducible.finrank_le_index`) and not targets; they are given with their short
+proofs.
 
 Subsets `S`, `T`, `U` of a group satisfy the triple product property when
 `s' s⁻¹ · t' t⁻¹ · u' u⁻¹ = 1` forces `s' = s`, `t' = t` and `u' = u`; a group realizes `⟨n, m, p⟩`
-when it has such subsets of sizes `n`, `m`, `p`. Tensors are the coordinate tensors of
-AsymptoticSpectra, whose definitions `CoordTensor`, its four instances, `restrictLE`,
-`tensorRank`, `mmTensor` and `matMulExponent` are copied verbatim from its 3.1 and 3.3, because a
-roadmap cannot import another; by its `matMulExponent_spec`, `2 ≤ ω ≤ log₂ 7` over every field,
-so the infimum defining `ω` is not a junk value. The group algebra enters through a Wedderburn presentation
+when it has such subsets of sizes `n`, `m`, `p`. Tensors are Tau Ceti's coordinate tensors
+`TauCeti.CoordTensor`, with their sum, Kronecker product, restriction `restrictLE` and tensor rank
+`tensorRank`. The matrix multiplication tensor `mmTensor` and the exponent `matMulExponent` are
+copied verbatim from AsymptoticSpectra 3.3, because a roadmap cannot import another; there they
+are stated on that roadmap's copies of the tensor definitions, which agree definitionally with
+Tau Ceti's. By its `matMulExponent_spec`, `2 ≤ ω ≤ log₂ 7` over every field, so the infimum
+defining `ω` is not a junk value. The group algebra enters through a Wedderburn presentation
 `MonoidAlgebra F G ≃ₐ[F] Π i, Matrix (Fin (d i)) (Fin (d i)) F`, taken as a hypothesis; Tau Ceti's
 `TauCeti.exists_algEquiv_pi_matrix` provides one over an algebraically closed field whose
 characteristic does not divide the order of the group.
@@ -23,6 +31,9 @@ characteristic does not divide the order of the group.
 noncomputable section
 
 namespace TauCetiRoadmap.GroupTheoreticMatrixMultiplication
+
+open TauCeti
+open TauCeti.CoordTensor (restrictLE tensorRank)
 
 /-! ## Layer 1: the triple product property -/
 
@@ -112,81 +123,22 @@ end TripleProduct
 
 /-! ## Layer 2: matrix multiplication in the group algebra -/
 
-/-- 2.1 (copied verbatim from AsymptoticSpectra 3.1) A coordinate tensor over `F` with parties
-`ι`: a format `dim`, giving the dimension of the space of each party, and the array of
-coordinates, indexed as in Mathlib's holors by one `Fin (dim p)` for each party. A dimension may
-be `0`; the array is then empty. -/
-structure CoordTensor (F : Type*) (ι : Type*) where
-  /-- The dimension of the space of each party. -/
-  dim : ι → ℕ
-  /-- The coordinates. -/
-  coeff : (∀ p, Fin (dim p)) → F
-
-namespace CoordTensor
-
-variable {F : Type*} [Field F] {ι : Type*} [Fintype ι] [DecidableEq ι]
-
-/-- 2.1 (copied verbatim from AsymptoticSpectra 3.1) Zero: dimension `0` at every party. -/
-instance : Zero (CoordTensor F ι) := ⟨⟨fun _ => 0, fun _ => 0⟩⟩
-
-/-- 2.1 (copied verbatim from AsymptoticSpectra 3.1) One: the unit tensor `⟨1⟩`, of dimension
-`1` at every party, with coordinate `1`. -/
-instance : One (CoordTensor F ι) := ⟨⟨fun _ => 1, fun _ => 1⟩⟩
-
-/-- 2.1 (copied verbatim from AsymptoticSpectra 3.1) The direct sum: dimensions add, and an
-index `i < s.dim p` of `Fin (s.dim p + t.dim p)` stands for `i` in `s`, an index `s.dim p + j` for
-`j` in `t`. The coordinates are those of `s` where every index lies in `s`, those of `t` where
-every index lies in `t`, and `0` elsewhere; with no party, the two scalars are added. -/
-instance : Add (CoordTensor F ι) := ⟨fun s t => ⟨fun p => s.dim p + t.dim p, fun x =>
-  (if h : ∀ p, (x p : ℕ) < s.dim p then s.coeff (fun p => ⟨x p, h p⟩) else 0) +
-    (if h : ∀ p, s.dim p ≤ (x p : ℕ) then
-      t.coeff (fun p => ⟨x p - s.dim p, Nat.sub_lt_left_of_lt_add (h p) (x p).isLt⟩) else 0)⟩⟩
-
-/-- 2.1 (copied verbatim from AsymptoticSpectra 3.1) The Kronecker product: dimensions multiply,
-and an index of `Fin (s.dim p * t.dim p)` is read as a pair by `Fin.divNat` and `Fin.modNat`, the
-inverse of Mathlib's `finProdFinEquiv`, in the order of `Matrix.kronecker`. -/
-instance : Mul (CoordTensor F ι) := ⟨fun s t => ⟨fun p => s.dim p * t.dim p, fun x =>
-  s.coeff (fun p => (x p).divNat) * t.coeff (fun p => (x p).modNat)⟩⟩
-
-end CoordTensor
-
-section Tensors
-
-variable {F : Type*} [Field F] {ι : Type*} [Fintype ι] [DecidableEq ι]
-
-/-- 2.1 (copied verbatim from AsymptoticSpectra 3.1) Restriction: `s ≤ t` when, for some
-matrices `A p` from the dimensions of `t` to those of `s`, the coordinates of `s` are the image of
-those of `t` under the Kronecker product of the family `A`, the matrix with entries
-`∏ p, A p (x p) (y p)`. -/
-def restrictLE (s t : CoordTensor F ι) : Prop :=
-  ∃ A : ∀ p, Matrix (Fin (s.dim p)) (Fin (t.dim p)) F,
-    s.coeff = (Matrix.of fun x y => ∏ p, A p (x p) (y p)).mulVec t.coeff
-
-/-- 2.1 (copied verbatim from AsymptoticSpectra 3.1) Tensor rank (CP rank): the least `r` for
-which there are factor matrices `A p` with `r` columns, one for each party, with
-`t x = ∑ i, ∏ p, A p (x p) i` for every index `x`; that is, `t` is the sum of the `r` products of
-the `i`-th columns of the `A p`. -/
-def tensorRank (t : CoordTensor F ι) : ℕ :=
-  sInf {r : ℕ | ∃ A : ∀ p, Matrix (Fin (t.dim p)) (Fin r) F,
-    t.coeff = fun x => ∑ i, ∏ p, A p (x p) i}
-
-end Tensors
-
 section MatrixMultiplication
 
 variable (F : Type*) [Field F]
 
-/-- 2.1 (copied verbatim from AsymptoticSpectra 3.3) The matrix multiplication tensor
-`⟨n, n, n⟩` on three parties of dimension `n * n`, an index being read as a pair `(i, j)` by
-`Fin.divNat` and `Fin.modNat`: the coordinate at `((i, j), (j', k), (k', i'))` is `1` when
-`j = j'`, `k = k'` and `i = i'`, and `0` otherwise. -/
+/-- 2.1 (copied verbatim from AsymptoticSpectra 3.3, to be replaced by that declaration) The
+matrix multiplication tensor `⟨n, n, n⟩` on three parties of dimension `n * n`, an index being
+read as a pair `(i, j)` by `Fin.divNat` and `Fin.modNat`: the coordinate at
+`((i, j), (j', k), (k', i'))` is `1` when `j = j'`, `k = k'` and `i = i'`, and `0` otherwise. -/
 def mmTensor (n : ℕ) : CoordTensor F (Fin 3) :=
   ⟨fun _ => n * n, fun x =>
     if (x 0).modNat = (x 1).divNat ∧ (x 1).modNat = (x 2).divNat ∧ (x 2).modNat = (x 0).divNat
     then 1 else 0⟩
 
-/-- 2.1 (copied verbatim from AsymptoticSpectra 3.3) The exponent of matrix multiplication: the
-infimum of the `τ` with `R(⟨n, n, n⟩) ≤ C nᵗ` for some `C` and every `n ≥ 1`. -/
+/-- 2.1 (copied verbatim from AsymptoticSpectra 3.3, to be replaced by that declaration) The
+exponent of matrix multiplication: the infimum of the `τ` with `R(⟨n, n, n⟩) ≤ C nᵗ` for some
+`C` and every `n ≥ 1`. -/
 def matMulExponent : ℝ :=
   sInf {τ : ℝ | ∃ C : ℝ, ∀ n : ℕ, 1 ≤ n → (tensorRank (mmTensor F n) : ℝ) ≤ C * (n : ℝ) ^ τ}
 
@@ -235,21 +187,55 @@ end GroupAlgebra
 /-! ## Layer 3: block sizes -/
 
 /-- 3.1 Over an algebraically closed field, every block of a Wedderburn presentation of `F[G]`
-has size at most the index of any abelian subgroup of `G`. -/
+has size at most the index of any abelian subgroup of `G`. This is a consequence of Tau Ceti's
+`Representation.IsIrreducible.finrank_le_index` applied to the block representations, and is proved
+here. -/
 theorem le_index_of_isMulCommutative (F : Type*) [Field F] [IsAlgClosed F] {G : Type*} [Group G]
     (A : Subgroup G) [IsMulCommutative A] {q : ℕ} (d : Fin q → ℕ)
     (e : MonoidAlgebra F G ≃ₐ[F] Π i, Matrix (Fin (d i)) (Fin (d i)) F) (i : Fin q) :
     d i ≤ A.index := by
-  sorry
+  rcases Nat.eq_zero_or_pos (d i) with h | h
+  · simp [h]
+  have : NeZero (d i) := ⟨h.ne'⟩
+  have : Module.Finite F (MonoidAlgebra F G) := Module.Finite.equiv e.symm.toLinearEquiv
+  have : Finite G := Module.Finite.finite_basis (MonoidAlgebra.basis G F)
+  simpa using (TauCeti.isIrreducible_blockRepresentation e i).finrank_le_index A
 
-/-- 3.2 Beating the sum of the cubes (Cohn, Kleinberg, Szegedy and Umans): over an algebraically
-closed field, every block of a Wedderburn presentation of the group algebra of `cksuGroup n` has
-size at most `2`, the cubes of the block sizes sum to at most `4 n⁶`, and for `n ≥ 5` this sum is
-less than `(2n(n - 1))³`, the product of the sizes of the three sets of 1.3. -/
+/-- 3.2 The cube sum of the block sizes for the construction of Cohn, Kleinberg, Szegedy and
+Umans: over an algebraically closed field, every block of a Wedderburn presentation of the group
+algebra of `cksuGroup n` has size at most `2`, the cubes of the block sizes sum to at most `4 n⁶`,
+and for `n ≥ 5` this sum is less than `(2n(n - 1))³`, the product of the sizes of the three sets
+of 1.3. A consequence of 3.1 and Tau Ceti's `AlgEquiv.sum_sq_eq_card_of_pi_matrix`, proved here. -/
 theorem sum_cube_lt (F : Type*) [Field F] [IsAlgClosed F] (n : ℕ) {q : ℕ} (d : Fin q → ℕ)
     (e : MonoidAlgebra F (cksuGroup n) ≃ₐ[F] Π i, Matrix (Fin (d i)) (Fin (d i)) F) :
     (∀ i, d i ≤ 2) ∧ ∑ i, d i ^ 3 ≤ 4 * n ^ 6 ∧
       (5 ≤ n → ∑ i, d i ^ 3 < (2 * n * (n - 1)) ^ 3) := by
-  sorry
+  classical
+  have : Module.Finite F (MonoidAlgebra F (cksuGroup n)) := Module.Finite.equiv e.symm.toLinearEquiv
+  have : Finite (cksuGroup n) := Module.Finite.finite_basis (MonoidAlgebra.basis _ F)
+  let A : Subgroup (cksuGroup n) := (SemidirectProduct.inl).range
+  have : IsMulCommutative A := ⟨⟨fun a b => Subtype.ext <| by
+    obtain ⟨x, hx⟩ := a.2; obtain ⟨y, hy⟩ := b.2
+    simp only [Subgroup.coe_mul, ← hx, ← hy, ← map_mul, mul_comm x y]⟩⟩
+  have hidx : A.index = 2 := by
+    rw [show A = _ from SemidirectProduct.range_inl_eq_ker_rightHom, Subgroup.index_ker,
+      MonoidHom.range_eq_top.2 SemidirectProduct.rightHom_surjective, Subgroup.card_top,
+      Nat.card_eq_fintype_card, Fintype.card_units_int]
+  have hd : ∀ i, d i ≤ 2 := fun i => hidx ▸ le_index_of_isMulCommutative F A d e i
+  have hcard : Nat.card (cksuGroup n) = 2 * n ^ 6 := by
+    rw [SemidirectProduct.card, Nat.card_prod, Nat.card_eq_fintype_card (α := ℤˣ),
+      Fintype.card_units_int]
+    have h3 : Nat.card (Multiplicative (Fin 3 → ZMod n)) = n ^ 3 := by
+      rw [Nat.card_congr Multiplicative.toAdd, Nat.card_pi]; simp [Nat.card_zmod]
+    rw [h3]; ring
+  have hsq := AlgEquiv.sum_sq_eq_card_of_pi_matrix e
+  have hle : ∑ i, d i ^ 3 ≤ 4 * n ^ 6 := by
+    calc ∑ i, d i ^ 3 ≤ ∑ i, 2 * d i ^ 2 :=
+          Finset.sum_le_sum fun i _ => by nlinarith [hd i, Nat.zero_le (d i)]
+      _ = 4 * n ^ 6 := by rw [← Finset.mul_sum, hsq, hcard]; ring
+  refine ⟨hd, hle, fun hn => hle.trans_lt ?_⟩
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
+  rw [show 5 + m - 1 = m + 4 by omega]
+  ring_nf; nlinarith [Nat.zero_le m, pow_pos (show 0 < m + 1 by omega) 9]
 
 end TauCetiRoadmap.GroupTheoreticMatrixMultiplication

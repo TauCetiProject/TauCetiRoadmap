@@ -7,9 +7,9 @@ group. Three subsets `S`, `T`, `U` of a group have the triple product property w
 read off products in the group algebra, and the group algebra is a product of matrix algebras
 whose sizes `d₁, …, d_q` are the sizes of its Wedderburn blocks. This roadmap proves the resulting
 bound on the exponent `ω` of matrix multiplication and the two classical constructions of groups
-with the property. Tensors, their rank and `ω` are those of AsymptoticSpectra, over a field `F`;
-the group algebra enters through a presentation `F[G] ≅ Mat_{d₁}(F) × ⋯ × Mat_{d_q}(F)`, given
-as data.
+with the property. Tensors and their rank are Tau Ceti's and `ω` is that of AsymptoticSpectra,
+over a field `F`; the group algebra enters through a presentation
+`F[G] ≅ Mat_{d₁}(F) × ⋯ × Mat_{d_q}(F)`, given as data.
 
 The headline theorems are these.
 
@@ -22,16 +22,17 @@ The headline theorems are these.
   preserve one barycentric coordinate have the triple product property, each of order
   `1! 2! ⋯ n!`. In the group `((ℤ/n)³ × (ℤ/n)³) ⋊ C₂` of order `2n⁶` of Cohn, Kleinberg, Szegedy
   and Umans, explicit sets of size `2n(n − 1)` have it.
-- *Beating the sum of the cubes.* Over an algebraically closed field every block size is at most
-  the index of any abelian subgroup. Hence for the second construction the cubes of the block
-  sizes sum to at most `4n⁶`, which is less than `(2n(n − 1))³` for `n ≥ 5`.
+- *Block sizes.* Over an algebraically closed field every block size is at most the index of any
+  abelian subgroup. Hence for the second construction the cubes of the block sizes sum to at most
+  `4n⁶`, which is less than `(2n(n − 1))³` for `n ≥ 5`.
 
-The tensors, restriction, tensor rank, the square matrix multiplication tensor and the exponent
-`ω` with `2 ≤ ω ≤ log₂ 7` are those of AsymptoticSpectra, whose definitions are copied and whose
-Strassen preorder and rank theorems carry the bound. Tau Ceti's character-table library supplies
-a presentation over an algebraically closed field whose characteristic does not divide the order
-of the group, the sum of squares `d₁² + ⋯ + d_q² = |G|`, and the irreducible representations on
-the blocks used for block sizes.
+Tensors, restriction and tensor rank are Tau Ceti's coordinate tensors, with the preorder and
+rank facts proved there. The square matrix multiplication tensor and the exponent `ω`, with
+`2 ≤ ω ≤ log₂ 7`, are those of AsymptoticSpectra, whose definitions are copied and whose Strassen
+preorder carries the bound. Tau Ceti's representation theory supplies a presentation over an
+algebraically closed field whose characteristic does not divide the order of the group, the sum
+of squares `d₁² + ⋯ + d_q² = |G|`, the irreducible representations on the blocks, and the bound
+of the dimension of an irreducible representation by the index of an abelian subgroup.
 
 Layer 1 is group theory: the triple product property, its basic laws and the two constructions.
 Layer 2 builds the group tensor, embeds matrix multiplication into it, decomposes it along a
@@ -46,11 +47,13 @@ this to the second construction.
   asks for finite subsets (`Finset G`) of sizes `n`, `m`, `p` with it. An empty subset makes the
   property vacuous, so a finite group realizes `⟨0, m, p⟩` for `m, p ≤ |G|`; every statement
   below is true with these values. For subgroups, `Q(H) = H`.
-- **Tensors.** `CoordTensor F (Fin 3)` with its sum (block direct sum), Kronecker product,
-  restriction `restrictLE` and tensor rank `tensorRank` (CP rank), the matrix multiplication tensor
-  `mmTensor F n` (coordinate `1` exactly at `((i, j), (j, k), (k, i))`, indices read by
-  `Fin.divNat` and `Fin.modNat`) and the exponent `matMulExponent F` are copied verbatim from
-  AsymptoticSpectra 3.1 and 3.3. `ω` always means `matMulExponent F` for the field `F` at hand. By
+- **Tensors.** Tensors are Tau Ceti's `TauCeti.CoordTensor F (Fin 3)`, with its sum (block direct
+  sum), Kronecker product, restriction `TauCeti.CoordTensor.restrictLE` and tensor rank
+  `TauCeti.CoordTensor.tensorRank` (CP rank); AsymptoticSpectra 3.1 copies these definitions, and
+  its copies agree with them definitionally. The matrix multiplication tensor `mmTensor F n`
+  (coordinate `1` exactly at `((i, j), (j, k), (k, i))`, indices read by `Fin.divNat` and
+  `Fin.modNat`) and the exponent `matMulExponent F` are copied verbatim from AsymptoticSpectra 3.3
+  and read on Tau Ceti's tensors. `ω` always means `matMulExponent F` for the field `F` at hand. By
   AsymptoticSpectra 3.3, `2 ≤ ω ≤ log₂ 7` over every field; as Lean's `sInf` of an empty set or of
   a set unbounded below in `ℝ` is `0`, this shows that the defining set of `ω` is nonempty and
   bounded below, so `ω` is a true infimum.
@@ -61,8 +64,8 @@ this to the second construction.
   elements with the third party relabelled by `c ↦ c⁻¹`; likewise `mmTensor F d` is the structure
   tensor `[E_ij E_jk = E_ik]` of `Matrix (Fin d) (Fin d) F` in its matrix units with the third
   party relabelled by `(i, k) ↦ (k, i)`. Relabelling a party by a bijection gives an equivalent
-  tensor (restriction both ways by permutation matrices), so a different enumeration of `G` gives
-  an equivalent group tensor.
+  tensor (`TauCeti.CoordTensor.antisymmRel_restrictLE_of_coeff_eq`), so a different enumeration
+  of `G` gives an equivalent group tensor.
 - **Wedderburn presentations** are algebra equivalences
   `e : MonoidAlgebra F G ≃ₐ[F] Π i : Fin q, Matrix (Fin (d i)) (Fin (d i)) F`, taken as hypotheses.
   A block of size `0` is the zero algebra and is allowed. A presentation forces `G` to be finite
@@ -100,7 +103,8 @@ realizes `⟨n', m', p'⟩`, then
 
 - `G` realizes `⟨m, p, n⟩` and `⟨p, m, n⟩`, hence every permutation of `⟨n, m, p⟩`
   (Cohn–Umans, Lemma 2.1, p. 3);
-- `G × H` realizes `⟨n n', m m', p p'⟩` (Bläser, Lemma 10.2, p. 52);
+- `G × H` realizes `⟨n n', m m', p p'⟩` (Cohn–Umans, after Lemma 2.2, p. 4;
+  Cohn–Kleinberg–Szegedy–Umans, Lemma 1.5, p. 3; Bläser, Lemma 10.2, p. 52);
 - if `n m p > 1`, then `(n m p)² < |G|³` (Cohn–Umans, Lemma 3.1, p. 4; Bläser, Lemma 10.5,
   p. 53; both in the form `α(G) > 2` for the pseudo-exponent of the Remarks of 2.4);
 - if `G` is abelian, then `n m p ≤ |G|` (same locators, in the form `α(G) = 3`).
@@ -138,6 +142,9 @@ Route.
   equation of `G ⧸ N` for the `t̄`, so `t'ᵢ = tᵢ`; the equation becomes
   `s'₁ s₁⁻¹ · s'₂ s₂⁻¹ · s'₃ s₃⁻¹ = 1` in `N`, so `s'ᵢ = sᵢ`.
 
+*Needs:* Mathlib `Finset.card_product`, `Prod.instGroup`, `QuotientGroup.mk`, `Quotient.out`,
+`Subgroup.Normal`, `Finset.card_le_univ`.
+
 **Checks.**
 - Right quotients, not left ones: in `S₃` let `S = {1}`, `T = {1, (2 3)}`,
   `U = {(1 2), (1 2 3)}`. The right quotients of `U` are `1` and `(1 3)`, and `(2 3)(1 3) ≠ 1`, so
@@ -158,9 +165,6 @@ Route.
 - Extensions: for every proper nontrivial normal subgroup of `S₃`, `D₄` and `Q₈`, realizations of
   `N` and `G ⧸ N` by sets of size at most 2 and choices of representatives give realizations of
   the products with the expected sizes.
-
-*Needs:* Mathlib `Finset.card_product`, `Prod.instGroup`, `QuotientGroup.mk`, `Quotient.out`,
-`Subgroup.Normal`, `Finset.card_le_univ`.
 
 ### 1.2 The triangle construction
 
@@ -192,13 +196,13 @@ Route.
   smaller than `x`, so `h₀` fixes it, and `h₀ (h₁ (h₂ x)) = x` fails. So `i = 0`: `h₂ x = x`, then
   `h₁ x = (a + j, b, c − j)` and `h₀ (h₁ x) = x` give `j = 0`, `h₁ x = x` and `h₀ x = x`.
 
+*Needs:* Mathlib `Equiv.Perm`, `Subgroup`, `Fintype.card_perm`, `Nat.factorial`,
+`Finset.prod_range_succ`.
+
 **Checks.**
 - `n = 1, 2, 3, 4`: `1, 3, 6, 10` points, subgroups of orders `1, 2, 12, 288`, and the property
   holds.
 - Negative control: for `n = 3` the triple `(fixCoord 3 0, fixCoord 3 0, fixCoord 3 1)` fails.
-
-*Needs:* Mathlib `Equiv.Perm`, `Subgroup`, `Fintype.card_perm`, `Nat.factorial`,
-`Finset.prod_range_succ`.
 
 ### 1.3 The construction of Cohn, Kleinberg, Szegedy and Umans
 
@@ -232,13 +236,13 @@ Route. Write `H` additively, `z` for the swap, so `z (a, b) z = (b, a)`.
   component is `x₀ + x₁ + y₂`, whose `H₁`-coordinate is `a'₁`. (In each case every other summand
   lies in other coordinate subgroups.) As every `a'ᵢ ≠ 0`, the product is not `1`.
 
+*Needs:* Mathlib `SemidirectProduct`, `SemidirectProduct.equivProd`, `MulEquiv.prodComm`,
+`Int.units_eq_one_or`, `Multiplicative`, `ZMod`, `Set.ncard`, `Nat.card_prod`.
+
 **Checks.**
 - `n = 1, …, 5`: orders `2, 128, 1458, 8192, 31250`, sets of sizes `0, 4, 12, 24, 40`, and the
   property holds.
 - Negative control: for `n = 2`, allowing `a = 0` in the definition of the sets breaks the property.
-
-*Needs:* Mathlib `SemidirectProduct`, `SemidirectProduct.equivProd`, `MulEquiv.prodComm`,
-`Int.units_eq_one_or`, `Multiplicative`, `ZMod`, `Set.ncard`, `Nat.card_prod`.
 
 ### Examples
 
@@ -253,9 +257,14 @@ Mathlib only.
 
 ### 2.1 Tensors and the group tensor
 
-Use `CoordTensor`, its `Zero`, `One`, `Add` and `Mul` instances, `restrictLE`, `tensorRank`,
-`mmTensor` and `matMulExponent`, copied verbatim from AsymptoticSpectra 3.1 and 3.3. Define
-`groupTensor F G` as in the Conventions.
+Use Tau Ceti's `TauCeti.CoordTensor` with its `Zero`, `One`, `Add` and `Mul` instances,
+`TauCeti.CoordTensor.restrictLE` and `TauCeti.CoordTensor.tensorRank`, and `mmTensor` and
+`matMulExponent`, copied verbatim from AsymptoticSpectra 3.3. Define `groupTensor F G` as in the
+Conventions.
+
+*Needs:* AsymptoticSpectra §3.3; Tau Ceti `TauCeti.CoordTensor`,
+`TauCeti.CoordTensor.restrictLE`, `TauCeti.CoordTensor.tensorRank`; Mathlib `Fintype.equivFin`,
+`Fin.divNat`, `Fin.modNat`.
 
 **Checks.**
 - For `S₃` over `ℚ`, with `e` sending `g` to `(1, sign g, ρ(g))` (`ρ` the two-dimensional
@@ -274,19 +283,21 @@ p. 4, for any field and rectangular sizes; Bläser, Theorem 10.3, p. 53). (Prove
 
 Route. Let `S = {s_i}`, `T = {t_j}`, `U = {u_k}`, enumerated by `Fin n`. Send the index `(i, j)` of
 party 0 to `s_i⁻¹ t_j`, `(j, k)` of party 1 to `t_j⁻¹ u_k`, `(k, i)` of party 2 to `u_k⁻¹ s_i`, and
-take for `A p` the `0/1` matrices selecting these elements. The three maps are injective (1.1,
-counting). The coordinate of the restriction at `(x₀, x₁, x₂) = ((i, j), (j', k), (k', i'))` is
-`[s_i⁻¹ t_j · t_j'⁻¹ u_k · u_k'⁻¹ s_i' = 1]`; conjugating by `s_i` this is
-`t_j t_j'⁻¹ · u_k u_k'⁻¹ · s_i' s_i⁻¹ = 1`, which by the property in the order `(T, U, S)` holds
-exactly when `j = j'`, `k = k'` and `i = i'`: the coordinate of `mmTensor F n`. For `n = 0` both
-dimensions on the left are `0` and the empty matrices work.
+read the coordinates of `groupTensor F G` through these maps (Tau Ceti
+`TauCeti.CoordTensor.restrictLE_of_coeff_eq`, the `0/1` matrices selecting these elements). It
+remains to compare coordinates. The coordinate of the group tensor at the image of
+`(x₀, x₁, x₂) = ((i, j), (j', k), (k', i'))` is `[s_i⁻¹ t_j · t_j'⁻¹ u_k · u_k'⁻¹ s_i' = 1]`;
+conjugating by `s_i` this is `t_j t_j'⁻¹ · u_k u_k'⁻¹ · s_i' s_i⁻¹ = 1`, which by the property in
+the order `(T, U, S)` holds exactly when `j = j'`, `k = k'` and `i = i'`: the coordinate of
+`mmTensor F n`. For `n = 0` the dimensions of `mmTensor F 0` are `0` and there is nothing to
+compare.
+
+*Needs:* §1.1; Tau Ceti `TauCeti.CoordTensor.restrictLE_of_coeff_eq`; Mathlib `Fin.divNat`,
+`Fin.modNat`, `Fintype.equivFin`, `Finset.equivFin`.
 
 **Checks.**
 - The coordinate identity holds exactly for `S₃` with its three subgroups of order 2 (under an
   arbitrary enumeration of `S₃`) and for the triangular array of side `2`.
-
-*Needs:* 1.1; Mathlib `Matrix.of`, `Matrix.mulVec`, `Fin.divNat`, `Fin.modNat`,
-`Fintype.equivFin`, `Finset.equivFin`.
 
 ### 2.3 Wedderburn presentations and the group tensor
 
@@ -304,42 +315,53 @@ Route.
   `T_A(x, y, z) = Σ M(x', x) M(y', y) M⁻¹(z, z') T_B(x', y', z')`, so `T_A` is a restriction of
   `T_B` by `(Mᵀ, Mᵀ, M⁻¹)`, and symmetrically along `e⁻¹`. `M` is invertible because `e` is a
   linear equivalence. No hypothesis on `F` or on `|G|` is used.
-- *Products.* In the basis of matrix units of `Π i, Mat_{d i}(F)`, products of units from
-  different blocks vanish, so its structure tensor is the block direct sum of the structure
-  tensors of the factors; the index layout of the `CoordTensor` sum of the list (left block first,
-  a trailing `0` of dimension `0`) is a relabelling of the natural one. A block with `d i = 0`
+- *Products.* In the basis of matrix units of `Π i, Mat_{d i}(F)`, products of units from different
+  blocks vanish, so its structure tensor is the block direct sum of the structure tensors of the
+  factors; the index layout of the `TauCeti.CoordTensor` sum of the list (left block first, a
+  trailing `0` of dimension `0`) is a relabelling of the natural one. A block with `d i = 0`
   contributes nothing on either side.
 - *Relabellings.* Pass from `[a b = c]` to `groupTensor F G` and from the structure tensors of the
-  matrix algebras to `mmTensor F (d i)` by the relabellings of the Conventions.
+  matrix algebras to `mmTensor F (d i)` by the relabellings of the Conventions
+  (`TauCeti.CoordTensor.antisymmRel_restrictLE_of_coeff_eq`), and combine the blocks by
+  `TauCeti.CoordTensor.restrictLE.add`.
+
+*Needs:* §2.1; Tau Ceti `TauCeti.CoordTensor.antisymmRel_restrictLE_of_coeff_eq`,
+`TauCeti.CoordTensor.restrictLE.add`, `TauCeti.CoordTensor.restrictLE.trans`; Mathlib
+`MonoidAlgebra.basis`, `AlgEquiv.toLinearEquiv`, `Matrix.stdBasis`, `Pi.basisFun`,
+`LinearMap.toMatrix`, `Module.finrank_eq_card_basis`.
 
 **Checks.**
 - The change of basis and its inverse, exactly over `ℚ` for `S₃` and the presentation of 2.1,
   including the cyclic relabellings; `1 + 1 + 4 = 6`.
 
-*Needs:* 2.1; Mathlib `MonoidAlgebra.basis`, `AlgEquiv.toLinearEquiv`, `Matrix.stdBasis`,
-`Pi.basisFun`, `LinearMap.toMatrix`, `Module.finrank_eq_card_basis`.
-
 ### 2.4 The Cohn–Umans bound
 
 Prove `rpow_le_sum_rpow`: over every field `F`, if `MonoidAlgebra F G` has a presentation `e` with
 block sizes `d : Fin q → ℕ` and `G` realizes `⟨n, m, p⟩`, then
-`((n m p : ℕ) : ℝ) ^ (ω / 3) ≤ ∑ i, (d i : ℝ) ^ ω` with `ω = matMulExponent F` (Cohn–Umans,
-Theorem 4.1, p. 5; Cohn–Kleinberg–Szegedy–Umans, Theorem 1.8, p. 3; Bläser, Theorem 10.7,
-pp. 54–55; all over `ℂ`). (Proved here; the route uses only the square tensor.)
+`((n m p : ℕ) : ℝ) ^ (ω / 3) ≤ ∑ i, (d i : ℝ) ^ ω` with `ω = matMulExponent F` (Cohn–Umans, Theorem
+4.1, p. 5, in the form `|G|^(ω/α) ≤ ∑ dᵢ^ω` for the pseudo-exponent of the Remarks;
+Cohn–Kleinberg–Szegedy–Umans, Theorem 1.8, p. 3; Bläser, Theorem 10.7, pp. 54–55; all over `ℂ`).
+(Proved here; the route uses only the square tensor.)
 
-Route. Write `R` for `tensorRank`, `⟨k⟩` for `mmTensor F k`, `≤` for `restrictLE` and `≈` for
-restriction both ways; `G` is finite (Conventions). Restriction on `Fin 3` is a Strassen preorder
-(AsymptoticSpectra `isStrassenPreorder_restrictLE`, `2 ≤ 3`) whose rank is `R`
-(`abstractRank_restrictLE`).
+Route. Write `R` for `TauCeti.CoordTensor.tensorRank`, `⟨k⟩` for `mmTensor F k`, `≤` for
+`TauCeti.CoordTensor.restrictLE` and `≈` for restriction both ways; `G` is finite (Conventions).
+Restriction on `Fin 3` is a Strassen preorder (AsymptoticSpectra `isStrassenPreorder_restrictLE`,
+`2 ≤ 3`). That theorem is stated on AsymptoticSpectra's own copies of the coordinate tensors and
+of the Strassen-preorder structure; Tau Ceti has `TauCeti.IsStrassenPreorder` with the same fields
+(`AntisymmRel le` for `le a b ∧ le b a`) but no instance for `TauCeti.CoordTensor.restrictLE`, so
+the route transports it along `s ↦ ⟨s.dim, s.coeff⟩`, which carries the copied `0`, `1`, sum,
+product and restriction to Tau Ceti's definitionally.
 
-- *Rank calculus.* From these two statements: every `s` satisfies `s ≤ Nat.unaryCast (R s)`, as
-  the set defining the abstract rank is nonempty (the Archimedean field of the Strassen preorder
-  with `b = Nat.unaryCast 1`, which is not below `0` by its field on natural numbers, gives
-  `s ≤ Nat.unaryCast r * Nat.unaryCast 1 ≈ Nat.unaryCast r`) and a nonempty set of natural
-  numbers contains its infimum; `R` is monotone for `≤` and constant on `≈`-classes;
-  `R(s + t) ≤ R(s) + R(t)` and `R(s t) ≤ R(s) R(t)`, since the natural numbers
-  `Nat.unaryCast r` add and multiply as in `ℕ` up to `≈` (induction on `r` with the semiring laws
-  up to `≈` and compatibility of the preorder). Also `⟨a⟩ ⟨b⟩ ≈ ⟨a b⟩` by regrouping each index
+- *Rank calculus.* Every `s` satisfies `s ≤ Nat.unaryCast (R s)`: with three parties `s` has a
+  decomposition with `R s` terms (`TauCeti.CoordTensor.tensorRank_le_iff` at `r = R s`), which is
+  such a restriction (`TauCeti.CoordTensor.restrictLE_unaryCast_iff`). `R` is monotone for `≤`
+  (`TauCeti.CoordTensor.tensorRank_le_of_restrictLE`), hence constant on `≈`-classes, and `R s` is
+  the least `r` with `s ≤ Nat.unaryCast r`
+  (`TauCeti.CoordTensor.tensorRank_eq_sInf_restrictLE_unaryCast`). So `R(s + t) ≤ R(s) + R(t)` and
+  `R(s t) ≤ R(s) R(t)`, since `≤` is compatible with `+` and `*`
+  (`TauCeti.CoordTensor.restrictLE.add`, `TauCeti.CoordTensor.restrictLE.mul`) and the natural
+  numbers `Nat.unaryCast r` add and multiply as in `ℕ` up to `≈` (induction on `r` with the
+  semiring laws up to `≈` of the Strassen preorder). Also `⟨a⟩ ⟨b⟩ ≈ ⟨a b⟩` by regrouping each index
   `((i₁, j₁), (i₂, j₂)) ↦ (b i₁ + i₂, b j₁ + j₂)` (`finProdFinEquiv`), and `⟨a⟩ ≤ ⟨b⟩` for
   `a ≤ b` by the matrices reading off the pairs in `Fin a × Fin a`.
 - *Square lower bound.* For `N ≥ 1`, `N^ω ≤ R(⟨N⟩)`. Put `r = R(⟨N⟩) ≥ 1` (`⟨N⟩ ≠ 0`). For
@@ -349,7 +371,7 @@ restriction both ways; `G` is finite (Conventions). Restriction on `Fin 3` is a 
   `log_N r` lies in the set defining `ω` (with `C = r`), `ω ≤ log_N r` and `N^ω ≤ r`.
 - *Group tensors multiply.* `groupTensor F (G × H) ≈ groupTensor F G * groupTensor F H`: relabel
   each party by `x ↦ (e_G (x.divNat), e_H (x.modNat))`; the coordinates `[a₁a₂a₃ = 1 ∧ b₁b₂b₃ = 1]`
-  agree.
+  agree (`TauCeti.CoordTensor.antisymmRel_restrictLE_of_coeff_eq`).
 - *Cubing.* Let `N = n m p`. If `N = 0` the left side is `0 ^ (ω/3) = 0` (`ω ≥ 2`, AsymptoticSpectra
   `matMulExponent_spec`) and the right side is a sum of nonnegative terms. Let `N ≥ 1`. By 1.1,
   `G` realizes `⟨m, p, n⟩` and `⟨p, n, m⟩`, so `G × (G × G)` realizes `⟨N, N, N⟩`. By 2.2 and the
@@ -364,16 +386,20 @@ restriction both ways; `G` is finite (Conventions). Restriction on `Fin 3` is a 
   and `ω` is its infimum (Conventions), so every `τ > ω` is in it. As `τ ↓ ω`, `d i^τ → d i^ω`
   (continuity of `x ↦ d^x` for `d > 0`; for `d = 0` both are `0`), and the bound holds at `ω`.
 
+*Needs:* §§1.1, 2.2, 2.3; AsymptoticSpectra §3.1, §3.3; Tau Ceti
+`TauCeti.CoordTensor.tensorRank_le_iff`, `TauCeti.CoordTensor.restrictLE_unaryCast_iff`,
+`TauCeti.CoordTensor.tensorRank_le_of_restrictLE`,
+`TauCeti.CoordTensor.tensorRank_eq_sInf_restrictLE_unaryCast`, `TauCeti.CoordTensor.restrictLE.add`,
+`TauCeti.CoordTensor.restrictLE.mul`, `TauCeti.CoordTensor.antisymmRel_restrictLE_of_coeff_eq`;
+Mathlib `finProdFinEquiv`, `Real.rpow_natCast`, `Real.rpow_le_rpow_left_iff`,
+`Real.continuous_const_rpow`, `Real.logb`, `Real.sInf_def`, `Real.sInf_empty`,
+`Real.sInf_of_not_bddBelow`, `exists_lt_of_csInf_lt`, `csInf_le`, `Nat.sInf_mem`,
+`Fintype.prod_sum`.
+
 **Checks.**
 - `S₃` (blocks `1, 1, 2`) and `⟨2, 2, 2⟩`: the bound reads `2^ω ≤ 2 + 2^ω`, true and empty.
   Abelian groups give nothing: all blocks have size `1` (3.1 with `A = G`), the right side is the
   number `|G|` of blocks, and 1.1 already gives `n m p ≤ |G|`.
-
-*Needs:* 1.1, 2.2, 2.3; AsymptoticSpectra 3.1 `isStrassenPreorder_restrictLE` and
-`abstractRank_restrictLE`, 3.3 `matMulExponent_spec`; Mathlib `finProdFinEquiv`,
-`Real.rpow_natCast`, `Real.rpow_le_rpow_left_iff`, `Real.continuous_const_rpow`, `Real.logb`,
-`Real.sInf_def`, `Real.sInf_empty`, `Real.sInf_of_not_bddBelow`, `exists_lt_of_csInf_lt`,
-`csInf_le`, `Nat.sInf_mem`, `Fintype.prod_sum`.
 
 ### Remarks
 
@@ -391,55 +417,65 @@ contains `⟨2, 2, 2⟩` by 2.2.
 
 ### Dependencies
 
-Layer 1; AsymptoticSpectra 3.1, 3.3; Mathlib.
+§2.1 uses AsymptoticSpectra §3.3; §2.2 uses §1.1; §2.3 uses §2.1; §2.4 uses §§1.1, 2.2, 2.3 and
+AsymptoticSpectra §3.1, §3.3; Tau Ceti; Mathlib.
 
 ## Layer 3: block sizes
 
 ### 3.1 Abelian subgroups bound the block sizes
 
-Prove `le_index_of_isMulCommutative`: if `F` is algebraically closed, `A` is an abelian subgroup of
-`G` (`IsMulCommutative A`) and `e` is a presentation of `MonoidAlgebra F G` with block sizes `d`,
-then `d i ≤ A.index` for every `i` (Cohn–Kleinberg–Szegedy–Umans, p. 2, state it for the character
-degrees over `ℂ` and cite a textbook; no proof is given there). (Proved here.)
+`le_index_of_isMulCommutative`, a consequence of Tau Ceti and not a target: if `F` is
+algebraically closed, `A` is an abelian subgroup of `G` (`IsMulCommutative A`) and `e` is a
+presentation of `MonoidAlgebra F G` with block sizes `d`, then `d i ≤ A.index` for every `i`
+(Cohn–Kleinberg–Szegedy–Umans, p. 2, state it for the character degrees over `ℂ` and cite a
+textbook; no proof is given there). The bound for an irreducible representation is Tau Ceti's
+`Representation.IsIrreducible.finrank_le_index`; the short argument below transfers it to the
+blocks of a presentation, and `Suggested.lean` gives it with this proof, so that 3.2 can cite the
+statement. The bound, and with it 3.2, also holds over a field `F` that is not algebraically
+closed, by base change to an algebraic closure `K`: the isomorphisms `K ⊗ F[G] ≅ K[G]` and
+`K ⊗ Π i, Mat_{d i}(F) ≅ Π i, Mat_{d i}(K)` give a presentation of `K[G]` with the same sizes;
+that generality is not stated.
 
-Route. `G` is finite (Conventions), so `A.index ≥ 1`; if `d i = 0` there is nothing to prove. Let
-`d i > 0`. The block representation `ρ = TauCeti.blockRepresentation e i` on `Fin (d i) → F` is
-irreducible (`TauCeti.isIrreducible_blockRepresentation`). Restrict it to `A`; it contains an
-irreducible subrepresentation `W ≠ 0` (`Representation.exists_isIrreducible_subrepresentation`).
-For `a ∈ A`, `ρ a` maps `W` to itself and commutes with every `ρ b`, `b ∈ A`, so it acts on `W` by
-a scalar (`Representation.IsIrreducible.exists_forall_apply_eq_smul`, `F` algebraically closed).
-Pick `v ≠ 0` in `W`: `ρ a v = λ_a v` for all `a ∈ A`. Let `R` be a set of representatives of the
-left cosets `g A` (`A.index` elements) and `V'` the span of the `ρ g v`, `g ∈ R`. For `h ∈ G` and
-`g ∈ R`, `h g = g' a` with `g' ∈ R`, `a ∈ A`, so `ρ h (ρ g v) = λ_a ρ g' v ∈ V'`. So `V'` is a
-nonzero subrepresentation of `ρ`, hence everything, and `d i = dim V' ≤ |R| = A.index`.
+Argument. If `d i = 0` there is nothing to prove; let `d i > 0`. `F[G]` has finite dimension, being
+equivalent to a finite product of matrix algebras, so `G` is finite (`Module.Finite.equiv`,
+`Module.Finite.finite_basis` for `MonoidAlgebra.basis`) and `A` has finite index
+(`Subgroup.finiteIndex_of_finite`). The block representation `TauCeti.blockRepresentation e i` on
+`Fin (d i) → F` is irreducible (`TauCeti.isIrreducible_blockRepresentation`), so its dimension
+`d i` (`Module.finrank_fin_fun`) is at most `A.index`
+(`Representation.IsIrreducible.finrank_le_index`, `F` algebraically closed).
+
+*Needs:* Tau Ceti `TauCeti.blockRepresentation`, `TauCeti.isIrreducible_blockRepresentation`,
+`Representation.IsIrreducible.finrank_le_index`; Mathlib `IsMulCommutative`, `Subgroup.index`,
+`Subgroup.finiteIndex_of_finite`, `Module.finrank_fin_fun`, `Module.Finite.equiv`,
+`MonoidAlgebra.basis`, `Module.Finite.finite_basis`.
 
 **Checks.**
 - `S₃` (sizes `1, 1, 2`), with `A₃` of index 2: `2 ≤ 2`. Commutativity is needed: `A = S₃` has
   index `1 < 2`.
 - In the group of 1.3, `H × H` is abelian of index `2` (`n = 2, 3`); the group is not abelian.
 
-*Needs:* Tau Ceti `TauCeti.blockRepresentation`, `TauCeti.isIrreducible_blockRepresentation`,
-`Representation.exists_isIrreducible_subrepresentation`,
-`Representation.IsIrreducible.exists_forall_apply_eq_smul`; Mathlib `IsMulCommutative`,
-`Subgroup.index`, `Subgroup.index_eq_card`, `QuotientGroup.mk`, `Quotient.out`,
-`QuotientGroup.mk_out_eq_mul`, `Submodule.span`, `finrank_span_le_card`, and, for the finiteness of
-`G`, `MonoidAlgebra.basis` and `Module.Finite.finite_basis`.
+### 3.2 The cube sum of the block sizes for the second construction
 
-### 3.2 Beating the sum of the cubes
+`sum_cube_lt`, a consequence of 3.1 and the libraries and not a target: if `F` is algebraically
+closed and `e` is a presentation of `MonoidAlgebra F (cksuGroup n)` with block sizes `d`, then
+every `d i ≤ 2`, `∑ i, d i ³ ≤ 4 n⁶`, and, for `n ≥ 5`, `∑ i, d i ³ < (2 n (n − 1))³`
+(Cohn–Kleinberg–Szegedy–Umans, §2, p. 3; Bläser, Example 10.10, p. 55). `Suggested.lean` gives
+it with a short proof along the argument below.
 
-Prove `sum_cube_lt`: if `F` is algebraically closed and `e` is a presentation of
-`MonoidAlgebra F (cksuGroup n)` with block sizes `d`, then every `d i ≤ 2`,
-`∑ i, d i ³ ≤ 4 n⁶`, and, for `n ≥ 5`, `∑ i, d i ³ < (2 n (n − 1))³`
-(Cohn–Kleinberg–Szegedy–Umans, §2, p. 3; Bläser, Example 10.10, p. 55). (Proved here.)
-
-Route. A presentation forces `cksuGroup n` to be finite, so `n ≥ 1`. The subgroup `H × H`, the
+Argument. A presentation forces `cksuGroup n` to be finite, so `n ≥ 1`. The subgroup `H × H`, the
 range of `SemidirectProduct.inl`, is the kernel of `SemidirectProduct.rightHom` onto `ℤˣ`
 (`SemidirectProduct.range_inl_eq_ker_rightHom`), so it has index `2` and is abelian; 3.1 gives
 `d i ≤ 2`. Then `d i³ ≤ 2 d i²`, and `∑ i, d i² = |G| = 2 n⁶` (Tau Ceti
-`AlgEquiv.sum_sq_eq_card_of_pi_matrix`, and 1.3), so `∑ i, d i³ ≤ 4 n⁶`. Finally
+`AlgEquiv.sum_sq_eq_card_of_pi_matrix`; Mathlib `SemidirectProduct.card`, `Nat.card_pi`,
+`Nat.card_zmod`), so `∑ i, d i³ ≤ 4 n⁶`. Finally
 `(2 n (n − 1))³ = 8 n³ (n − 1)³ > 4 n⁶` exactly when `2 (n − 1)³ > n³`; at `n = 5`,
 `128 > 125`, and `n ↦ 2 (n − 1)³ − n³` increases for `n ≥ 4` (its difference
 `2 (3n² − 3n + 1) − (3n² + 3n + 1)` is `3n² − 9n + 1 > 0`).
+
+*Needs:* §3.1; Tau Ceti `AlgEquiv.sum_sq_eq_card_of_pi_matrix`; Mathlib `SemidirectProduct.inl`,
+`SemidirectProduct.rightHom`, `SemidirectProduct.rightHom_surjective`,
+`SemidirectProduct.range_inl_eq_ker_rightHom`, `Subgroup.index_ker`, `SemidirectProduct.card`,
+`Nat.card_pi`, `Nat.card_zmod`.
 
 **Checks.**
 - `n = 5`: `64000 > 62500`; `n = 4`: `13824 < 16384`, so the inequality starts at `n = 5`.
@@ -464,35 +500,42 @@ range of `SemidirectProduct.inl`, is the kernel of `SemidirectProduct.rightHom` 
 
 ### Dependencies
 
-1.3 and 3.1 for 3.2, 2.4 for the remarks; Tau Ceti; Mathlib.
+§3.2 uses §3.1; §§3.1–3.2 use Tau Ceti and Mathlib.
 
 ## Scope and ownership
 
 This roadmap develops the group-theoretic approach of Cohn and Umans to the exponent of matrix
 multiplication of AsymptoticSpectra and owns: the triple product property and realizations with
-their permutation, product and extension laws and the size bounds (1.1); the triangle
-construction (1.2) and the construction of Cohn, Kleinberg, Szegedy and Umans (1.3); the group
-tensor, the square embedding of matrix multiplication, the tensor form of a Wedderburn
-presentation and the Cohn–Umans bound (Layer 2); the bound of block sizes by abelian subgroups
-and the sum of the cubes for the second construction (Layer 3). It restates none of the theorems
-of AsymptoticSpectra: the Strassen preorder of tensors, the equality of the two ranks and
-`2 ≤ ω ≤ log₂ 7` are its 3.1 and 3.3, and the square lower bound `N^ω ≤ R(⟨N⟩)` and the product of
-matrix multiplication tensors are route steps of 2.4 here.
+their permutation, product and extension laws and the size bounds (1.1); the triangle construction
+(1.2) and the construction of Cohn, Kleinberg, Szegedy and Umans (1.3); the group tensor, the square
+embedding of matrix multiplication, the tensor form of a Wedderburn presentation and the Cohn–Umans
+bound (Layer 2). Layer 3 records, as consequences of Tau Ceti proved in `Suggested.lean`, the
+bound of block sizes by abelian subgroups (3.1) and the sum of the cubes for the second
+construction (3.2). It restates none of the
+theorems of AsymptoticSpectra: the Strassen preorder of tensors and `2 ≤ ω ≤ log₂ 7` are its 3.1 and
+3.3, and the square lower bound `N^ω ≤ R(⟨N⟩)` and the product of matrix multiplication tensors are
+route steps of 2.4 here.
 
 Library survey. Pinned Tau Ceti has the existence of a Wedderburn presentation of a finite group
-algebra over an algebraically closed field (`TauCeti.exists_algEquiv_pi_matrix`), the sum of
-squares of the block sizes, the block representations and their irreducibility, and the
-classification of irreducible representations by blocks; it has no bound of block sizes or
-irreducible degrees by the index of an abelian subgroup. RepresentationTheory/CharacterTheory
-(main) §2.1 consumes the same Wedderburn statements; it is not used here. Tau Ceti's closest
-objects to the group tensor are counts: the class structure constants `TauCeti.structureConstant`
-(`TauCeti/RepresentationTheory/CharacterTable/ClassSum/StructureConstants.lean`) count the
-solutions of `x y = g` with `x`, `y` in given conjugacy classes, and `TauCeti.productOneTriples`
+algebra over an algebraically closed field (`TauCeti.exists_algEquiv_pi_matrix`), the sum of squares
+of the block sizes, the block representations and their irreducibility, the classification of
+irreducible representations by blocks, and the bound of the dimension of an irreducible
+representation by the index of an abelian subgroup
+(`Representation.IsIrreducible.finrank_le_index`), which 3.1 applies to the blocks.
+RepresentationTheory/CharacterTheory §2.1 consumes the same Wedderburn statements; it is not used
+here. Tau Ceti's closest objects to the group tensor are counts: the class structure constants
+`TauCeti.structureConstant`
+(`TauCeti/RepresentationTheory/CharacterTable/ClassSum/StructureConstants.lean`) count the solutions
+of `x y = g` with `x`, `y` in given conjugacy classes, and `TauCeti.productOneTriples`
 (`…/CharacterTable/ProductOne.lean`) collects the triples with `z y x = 1` and entries in given
-classes; the group tensor is the array of all solutions of `a b c = 1`, without classes. Pinned
-Mathlib has the group algebra, semidirect products, permutations and Artin–Wedderburn, and a CP
-rank of holors, `Holor.cprank` (`Mathlib/Data/Holor.lean`), which AsymptoticSpectra 3.1 relates
-to `tensorRank`; neither library has the triple product property or group tensors.
+classes; the group tensor is the array of all solutions of `a b c = 1`, without classes. Tau Ceti
+also has the coordinate tensors, restriction and tensor rank used here, with restriction a
+preorder compatible with sum and product and the tensor rank monotone under it
+(`TauCeti/LinearAlgebra/CoordTensor/Basic.lean`); it has no matrix multiplication tensor and no
+exponent `ω`. Pinned Mathlib has the group algebra, semidirect products, permutations and
+Artin–Wedderburn, and a CP rank of holors, `Holor.cprank` (`Mathlib/Data/Holor.lean`), which
+AsymptoticSpectra 3.1 relates to its tensor rank; neither library has the triple product property
+or group tensors.
 
 Not treated here: rectangular matrix multiplication tensors and the rectangular form
 `⟨n, m, p⟩ ≤ F[G]` of the embedding (the square form and 1.1 suffice); the simultaneous triple
@@ -519,16 +562,27 @@ none of its results is stated.
   `Int.units_eq_one_or`, `Multiplicative`, `ZMod`: 1.3, 3.2.
 - `Fintype.equivFin`, `Finset.card_product`, `Fintype.card_perm`, `Set.ncard`, `Nat.card`: Layers
   1 and 2.
-- `Matrix.of`, `Matrix.mulVec`, `Fin.divNat`, `Fin.modNat`, `finProdFinEquiv`,
-  `Nat.sub_lt_left_of_lt_add`: the copied definitions and 2.2–2.4.
+- `Fin.divNat`, `Fin.modNat`, `finProdFinEquiv`: the copied definitions and 2.2–2.4.
 - `Real.rpow`, `Real.rpow_natCast`, `Real.rpow_le_rpow_left_iff`, `Real.continuous_const_rpow`,
   `Real.logb`, `Real.sInf_def`, `Real.sInf_empty`, `Real.sInf_of_not_bddBelow`,
   `exists_lt_of_csInf_lt`, `csInf_le`, `Nat.sInf_mem`, `Fintype.prod_sum`: 2.4.
-- `Submodule.span`, `finrank_span_le_card`, `Subgroup.index_eq_card`,
-  `QuotientGroup.mk_out_eq_mul`, `Module.Finite.finite_basis`: 3.1.
+- `Subgroup.finiteIndex_of_finite`, `Module.finrank_fin_fun`, `Module.Finite.equiv`,
+  `Module.Finite.finite_basis`: 3.1.
 
 ### From Tau Ceti
 
+- `TauCeti.CoordTensor` with its `Zero`, `One`, `Add` and `Mul` instances,
+  `TauCeti.CoordTensor.restrictLE` and `TauCeti.CoordTensor.tensorRank`
+  (`TauCeti/LinearAlgebra/CoordTensor/Basic.lean`; the instances need only `Zero`, `One`, `Add`,
+  `Mul` on `F` and the sum a finite set of parties, restriction `[CommSemiring F] [Fintype ι]
+  [DecidableEq ι]`, the rank `[CommSemiring F] [Fintype ι]`): the tensors of Layer 2.
+- In the same file: `TauCeti.CoordTensor.restrictLE.trans`, `TauCeti.CoordTensor.restrictLE.add`,
+  `TauCeti.CoordTensor.restrictLE.mul`, `TauCeti.CoordTensor.restrictLE_of_coeff_eq` (reading
+  coordinates through maps of indices), `TauCeti.CoordTensor.antisymmRel_restrictLE_of_coeff_eq`
+  (through bijections), `TauCeti.CoordTensor.restrictLE_unaryCast_iff`,
+  `TauCeti.CoordTensor.tensorRank_le_iff` (`[Nonempty ι]`),
+  `TauCeti.CoordTensor.tensorRank_eq_sInf_restrictLE_unaryCast` and
+  `TauCeti.CoordTensor.tensorRank_le_of_restrictLE`: Conventions and 2.2–2.4.
 - `TauCeti.exists_algEquiv_pi_matrix`
   (`TauCeti/RepresentationTheory/CharacterTable/Wedderburn.lean`; `[Field k] [Group G] [Finite G]
   [NeZero (Nat.card G : k)] [IsAlgClosed k]`): a presentation with all sizes positive; Conventions
@@ -539,10 +593,10 @@ none of its results is stated.
   (`TauCeti/RepresentationTheory/CharacterTable/BlockRepresentation.lean`; the representation
   needs `[CommSemiring k] [Monoid G]`, its irreducibility `[Field k]` and `[NeZero (d i)]`): the
   representation on a block is irreducible; 3.1.
-- `Representation.exists_isIrreducible_subrepresentation` (`[FiniteDimensional k V]
-  [Nontrivial V]`) and `Representation.IsIrreducible.exists_forall_apply_eq_smul`
-  (`[IsAlgClosed k] [FiniteDimensional k V]`, irreducible `ρ`)
-  (`TauCeti/RepresentationTheory/Irreducible.lean`): 3.1.
+- `Representation.IsIrreducible.finrank_le_index`
+  (`TauCeti/RepresentationTheory/Irreducible/FiniteIndex.lean`; `[Field k] [Group G]
+  [IsAlgClosed k] [FiniteDimensional k V]`, irreducible `ρ`, `A` a subgroup with
+  `[IsMulCommutative A] [A.FiniteIndex]`): `finrank k V ≤ A.index`; 3.1.
 - `TauCeti.exists_degree_eq_finrank`, `TauCeti.exists_isIrreducible_finrank_eq` and
   `TauCeti.natCard_degree_fiber_eq`
   (`TauCeti/RepresentationTheory/CharacterTable/IrreducibleClassification.lean`; positive sizes,
@@ -552,12 +606,13 @@ none of its results is stated.
 
 ### From TauCetiRoadmap.AsymptoticSpectra
 
-- 3.1 `CoordTensor` with its `Zero`, `One`, `Add` and `Mul` instances, `restrictLE`, `tensorRank`
-  (copied verbatim); `isStrassenPreorder_restrictLE` (at least two parties: `Fin 3`) and
-  `abstractRank_restrictLE` (any finite set of parties): 2.4.
+- 3.1 `isStrassenPreorder_restrictLE` (at least two parties: `Fin 3`): 2.4. It is stated on its
+  own copies of `CoordTensor` and of `IsStrassenPreorder`, not on Tau Ceti's types; Tau Ceti has
+  `TauCeti.IsStrassenPreorder` but no instance for `TauCeti.CoordTensor.restrictLE`, and the
+  statement reaches Tau Ceti's tensors through the transport `s ↦ ⟨s.dim, s.coeff⟩`, under which
+  the copied operations and restriction agree with Tau Ceti's definitionally.
 - 3.3 `mmTensor` and `matMulExponent` (copied verbatim); `matMulExponent_spec` (every field:
   `2 ≤ ω ≤ log₂ 7`): Conventions, 2.4, the remark of 3.2.
-- Its Layer 1 definition of the abstract rank `abstractRank`, through `abstractRank_restrictLE`.
 
 ## References
 
