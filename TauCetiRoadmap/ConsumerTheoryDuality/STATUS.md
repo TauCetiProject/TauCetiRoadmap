@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"ConsumerTheoryDuality","to_sha":"5979d7ef2c5457804270452c081457ab4442741f","ts":"2026-12-13T09:28:07Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"the quasilinear-utility example of the layer's Examples section","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"Roy's identity and Shephard's lemma checked on the quasilinear example","state":"done"},{"id":"Layer 5","remaining":"quasilinear Slutsky matrix and evaluation of the two wrong variants of the definition","state":"done"}],"readme_sha":"7515609ee1184a9b0f42f6ae4e8916a09c135c704aa93b5fb0b4a6dba2945b6c","roadmap":"ConsumerTheoryDuality","to_sha":"5979d7ef2c5457804270452c081457ab4442741f"}-->
+# Status: ConsumerTheoryDuality
+
+This file documents the status of the ConsumerTheoryDuality roadmap up until `5979d7e` (2026-12-13T09:28:07Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** All five layers have their stated milestones proved. These are existence of demand, the duality identities, the properties of the value functions, Shephard's lemma with Roy's identity, and the Slutsky equation with symmetry, negative semidefiniteness and the kernel of the Slutsky matrix. Only some of the README's worked examples are still missing, chiefly the quasilinear utility.
+
+### Named results
+
+- **The duality theorems** — for an upper semicontinuous, locally nonsatiated utility and income `m ≥ 0`, `e(p, v(p, m)) = m` ([`expenditure_indirectUtility`](https://taucetiproject.org/docs/TauCeti/ConsumerTheoryDuality/Duality.html#TauCeti.ConsumerTheoryDuality.expenditure_indirectUtility)). Under the same hypotheses the Marshallian demand at `(p, m)` is the Hicksian demand at level `v(p, m)`. For a continuous utility, with no nonsatiation, `v(p, e(p, ū)) = ū` for every reachable level `ū ≥ u(0)` ([`indirectUtility_expenditure`](https://taucetiproject.org/docs/TauCeti/ConsumerTheoryDuality/Duality.html#TauCeti.ConsumerTheoryDuality.indirectUtility_expenditure)), with the matching equality of demand sets.
+- **The Slutsky equation and the properties of the Slutsky matrix** — take a continuous utility whose Marshallian demand is a single bundle `x(p, m)`. The Hicksian demand `q ↦ x(q, e(q, ū))` is differentiable with derivative the matrix `∂xᵢ/∂pⱼ + xⱼ ∂xᵢ/∂m` ([`hasFDerivAt_hicksian_slutskyMatrix`](https://taucetiproject.org/docs/TauCeti/ConsumerTheoryDuality/Slutsky.html#TauCeti.ConsumerTheoryDuality.hasFDerivAt_hicksian_slutskyMatrix)). That matrix is symmetric and negative semidefinite and sends `p` to `0` ([`slutskyMatrix_isSymm_negSemidef`](https://taucetiproject.org/docs/TauCeti/ConsumerTheoryDuality/Slutsky.html#TauCeti.ConsumerTheoryDuality.slutskyMatrix_isSymm_negSemidef)).
+- **Shephard's lemma** — for an upper semicontinuous utility, a single-bundle Hicksian demand `h` makes the expenditure function differentiable in prices with gradient `h` ([`hasFDerivAt_expenditure`](https://taucetiproject.org/docs/TauCeti/ConsumerTheoryDuality/Shephard.html#TauCeti.ConsumerTheoryDuality.hasFDerivAt_expenditure)). Conversely, for every utility, differentiability forces at most one Hicksian bundle.
+- **Roy's identity** — every demanded bundle satisfies `∂v/∂pⱼ + xⱼ ∂v/∂m = 0`, with no semicontinuity or nonsatiation assumed ([`roy_identity`](https://taucetiproject.org/docs/TauCeti/ConsumerTheoryDuality/Roy.html#TauCeti.ConsumerTheoryDuality.roy_identity)).
+- **The compensated law of demand** — for every utility, compensated demands at prices `p` and `q` satisfy `(q − p) ⬝ᵥ (y − x) ≤ 0` ([`sub_dotProduct_sub_nonpos_of_mem_hicksianDemand`](https://taucetiproject.org/docs/TauCeti/ConsumerTheoryDuality/Expenditure.html#TauCeti.ConsumerTheoryDuality.sub_dotProduct_sub_nonpos_of_mem_hicksianDemand)). A companion result makes the derivative of any differentiable Hicksian selection negative semidefinite.
+
+### Notable definitions and infrastructure
+
+- The [Slutsky matrix](https://taucetiproject.org/docs/TauCeti/ConsumerTheoryDuality/Slutsky.html#TauCeti.ConsumerTheoryDuality.slutskyMatrix) of any demand function is read off the Fréchet derivative of `(q, m') ↦ x q m'`. It is `0` wherever that derivative does not exist, so the Layer 5 theorems hold at nondifferentiable points through the convention.
+- The [expenditure function](https://taucetiproject.org/docs/TauCeti/ConsumerTheoryDuality/Expenditure.html#TauCeti.ConsumerTheoryDuality.expenditure) and [indirect utility](https://taucetiproject.org/docs/TauCeti/ConsumerTheoryDuality/Marshallian.html#TauCeti.ConsumerTheoryDuality.indirectUtility) are an infimum and a supremum of reals, with Lean's junk value `0` on empty or unbounded sets. The [concavity of the expenditure function](https://taucetiproject.org/docs/TauCeti/ConsumerTheoryDuality/Expenditure.html#TauCeti.ConsumerTheoryDuality.concaveOn_expenditure) in prices underlies both Shephard's lemma and the negative semidefiniteness of Layer 5.
+- The worked examples for [Cobb–Douglas](https://taucetiproject.org/docs/TauCeti/Examples/ConsumerTheoryDuality/CobbDouglas.html#TauCeti.ConsumerTheoryDuality.Examples.cobbDouglas), [Leontief](https://taucetiproject.org/docs/TauCeti/Examples/ConsumerTheoryDuality/Leontief.html#TauCeti.ConsumerTheoryDuality.Examples.leontief) and linear utility have closed-form demand, value functions and Hicksian demand. They check Shephard's lemma and the Slutsky matrix against the general theory, including the Cobb–Douglas two-good matrix `[[−5/18, 5/27], [5/27, −10/81]]` and a vanishing Leontief matrix. For linear utility the expenditure function has a kink where all prices are equal.
+
+### Roadmap coverage
+
+All five layers are done. Layer 1 has budget sets, both demands and both value functions, with existence and budget exhaustion. Layer 2 has both duality identities and both equalities of demand sets. Layer 3 has concavity, homogeneity and monotonicity of the expenditure function, and homogeneity, monotonicity and quasiconvexity of the indirect utility. Layer 4 has Shephard's lemma with its converse and Roy's identity. Layer 5 has the Slutsky equation and the symmetry, negative semidefiniteness and kernel of the matrix. What remains is in the layers' example sections, not their milestones. A search of the declarations finds no quasilinear utility example and no evaluation of the two wrong variants of the Slutsky definition.
+
+## The frontier
+
+- **The quasilinear example** — `x₁ + 2√x₂` is the README's example for Layers 2, 4 and 5, and it is absent. It needs closed-form demand in the region `m ≥ p₁²/p₂`, the duality identities checked on it, and its Slutsky matrix with kernel spanned by the prices.
+- **The wrong variants of the Slutsky matrix** — the README asks for `∂xᵢ/∂pⱼ + xᵢ ∂xⱼ/∂m` and `∂xᵢ/∂pⱼ − xⱼ ∂xᵢ/∂m` to be evaluated, showing that they fail symmetry or the kernel. Nothing in the tree does this.
+- **Roy's identity on the examples** — the derivatives of the Cobb–Douglas and Leontief indirect utilities are computed. No declaration states the quotient `−(∂v/∂p₁)/(∂v/∂m)` recovering their demand.

@@ -165,7 +165,7 @@ the principal polarisation) is `−log Ω_K` (`GlobalTheory.chowla_selberg_lie_l
 this value from (a) when that mean is minus the class mean of `Per`.
 *Needs:* ComplexMultiplicationAndExplicitReciprocityPartII
 §4.6 (the Faltings height of a CM elliptic curve); ArakelovGeometryAndAbelianHeights §2.9 (the Faltings height of an
-elliptic curve from its minimal discriminant and its periods); ImaginaryQuadraticClassNumber H3.1 (the CM dictionary and the
+elliptic curve from its minimal discriminant and its periods); ImaginaryQuadraticClassNumber §3.1 (the CM dictionary and the
 class-group action on CM `j`-values).
 
 ### 8.11 The flat line and its arithmetic degree
@@ -462,7 +462,7 @@ field of definition: [FormalProof],
 *Needs:* 8.11; SlopesOfHermitianVectorBundles §§1.2, 1.7, 2.4 (e), 3.4 (v);
 AlgebraicModuliForArithmeticGeometry §1.6 (big line bundles); AlgebraicModuliForArithmeticGeometryPartII §§1.5, 1.6, 1.7 (ii);
 ArakelovGeometryAndAbelianHeightsPartII §0.3 (1′); MultiplierIdealsOfPairsAndPointSeparation §§9.10c, 9.12;
-ResolutionOfSingularitiesCharacteristicZero §5.1; ShimuraCompactifications §§7.3, 7.12, 7.13, 7.17, 7.22 and Layer 2; ProjectiveModelsAndPeriodBoundsOnShimuraVarieties §7.17a (a);
+ResolutionOfSingularitiesCharacteristicZero §5.1; ShimuraCompactifications §§2.3, 2.6, 2.7 and 2.9 (smooth projective toroidal compactifications and their models over the reflex field); ShimuraCompactifications §§7.3, 7.12, 7.13, 7.17, 7.22; ProjectiveModelsAndPeriodBoundsOnShimuraVarieties §7.17a (a);
 ComplexComparisonPartII C1.9, C2.2 (GAGA, through 8.11 (a)); ProjectiveModelsAndPeriodBoundsOnShimuraVarieties §9.1; AutomorphicBundles §§0.5, 5.3.
 
 ### 8.14a Nefness away from the cut-off: a degree inequality on curves
@@ -2006,7 +2006,7 @@ number `f_E`: [FormalProof],
 *Needs:* TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.8b, TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.18, RowTowerAndRallisIdentities §5.11, 8.19, ThetaChainsOnDefiniteUnitaryGroups §2.1, ThetaChainsOnDefiniteUnitaryGroups §2.4 (b), ThetaChainsOnDefiniteUnitaryGroups §2.9a; HermitianFormsAndLattices §4.0b (the index `idx` and its API, (a), (b) the colength
 identity and the colength inequality with their corollary the descent lemma, (c)); PELModuli M1.7, M2.8;
 AbelianSchemesAndArithmeticModuli A2.4 (for a principal polarisation `π_*L` is invertible: the theta section) and A5.3–A5.4
-(the Appell–Humbert theorem; one theta function, up to a scalar, for a principal polarisation over `ℂ`); ShimuraCompactifications §7.22 and Layer 7 (Fourier–Jacobi expansions);
+(the Appell–Humbert theorem; one theta function, up to a scalar, for a principal polarisation over `ℂ`); ShimuraCompactifications §§7.15 and 7.22 (Fourier–Jacobi expansions of Hodge-line sections; the Koecher principle); AutomorphicBundles §12.15 (Fourier–Jacobi expansions with vector coefficients);
 SlopesOfHermitianVectorBundles §§1.2, 1.7, 4.1–4.2; GeometryOfNumbersAndQuadraticArithmetic §4.4 (transference).
 
 ### 8.19a′ The depth of the theta lattices
@@ -2377,7 +2377,7 @@ rationality at `1 − 2s` IntegralIwasawaTheory §6.0 (the Siegel–Klingen rati
 the expansion of the Hilbert–Eisenstein series of a pair of ideals with an additive shift, weight two included (a step of this
 roadmap not given here, see the route);
 modular forms of level one with coefficients in a ring (`f = Δ^wP(j)`; the field case, `F₁ = ℚ(j)` with the `q`-expansion
-principle for coefficient subfields, is ImaginaryQuadraticClassNumber H3.1, and the integral algebraic case is
+principle for coefficient subfields, is ImaginaryQuadraticClassNumber §3.1, and the integral algebraic case is
 EllipticCohomology Layer 1); ModularCurvesPartII §5.6 (the modular polynomial) for the integrality of `j` at CM points;
 Weierstrass functions: ModularCurvesPartII §1.4a (the quasi-period homomorphism and Legendre's relation), the isogeny formula
 for `G₂^*` (a step of this roadmap not given here, see the route), and ModularForms §10D (the complex Tate curve and the division values) for the `℘` part of the expansion of
@@ -2416,7 +2416,7 @@ dictionary, the main theorem of complex multiplication in adelic form with the a
 Weierstrass model `y² = 4x³ − g₂x − g₃` of `ℂ/𝒪_K`); the conjugation form of the `q`-expansion principle for families of
 elliptic modular forms permuted by `SL₂(ℤ)` (a step of this roadmap not given here, see the route; it extends
 ComplexMultiplicationAndExplicitReciprocity §2.3, level functions with their semilinear action of `GSp_{2g}(ℤ/N)` (`GL₂(ℤ/N)` for `g = 1`), from weight `0` to
-weight `w` divided by `ω^w`); ImaginaryQuadraticClassNumber H3.1 (the CM dictionary).
+weight `w` divided by `ω^w`); ImaginaryQuadraticClassNumber §3.1 (the CM dictionary).
 
 ### 8.19d Toric sums: Hecke's formula, the Euler-factor relation, and the twisted values
 

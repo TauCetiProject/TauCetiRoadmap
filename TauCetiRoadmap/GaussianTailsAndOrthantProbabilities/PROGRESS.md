@@ -1,0 +1,12 @@
+# Progress log: GaussianTailsAndOrthantProbabilities
+
+An append-only record of what landed on the GaussianTailsAndOrthantProbabilities roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"06e432dd69efed3e166c5665be39f8ea455ff29c","prs":[59441],"roadmap":"GaussianTailsAndOrthantProbabilities","to_sha":"22551463964c5558f34eb05c0bf847b3daa36760"}-->
+## GaussianTailsAndOrthantProbabilities: 2026-12-14 to 2026-12-14 (`06e432d` to `2255146`)
+
+The roadmap's first result is Sheppard's quadrant formula, [`measureReal_quadrant_multivariateGaussian`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Bivariate.html#TauCeti.Probability.measureReal_quadrant_multivariateGaussian) (TauCeti#59441). It says that a centred normal pair with unit variances and correlation `ρ` has both coordinates positive with probability `1/4 + arcsin ρ/(2π)`. It holds on the whole closed range `|ρ| ≤ 1`, so the degenerate laws at `ρ = ±1` are covered too. A companion result handles the mixed quadrant, [`P(X₀ < 0 < X₁) = 1/4 − arcsin ρ/(2π)`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Bivariate.html#TauCeti.Probability.measureReal_neg_pos_quadrant_multivariateGaussian). This is the opposite-signs count that the trivariate orthant formula will need.
+
+Behind these sits the start of Layer 2's set-up. The [correlation matrix `corrMatrix2 ρ`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Bivariate.html#TauCeti.Probability.corrMatrix2) is defined and shown to be [positive semidefinite exactly when `|ρ| ≤ 1`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Bivariate.html#TauCeti.Probability.posSemidef_corrMatrix2_iff). The [standard bivariate normal law is realised](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Bivariate.html#TauCeti.Probability.map_stdGaussian_eq_multivariateGaussian_corrMatrix2) as the image of the planar standard Gaussian under `(x, z) ↦ (x, ρx + √(1 − ρ²) z)`. The bivariate distribution function and density of §2.0 have not been defined yet, so Owen's formula, Plackett's identity and the Fréchet endpoints have nothing to be stated about. Nothing has landed for the Mills ratio and hazard-rate layer.
