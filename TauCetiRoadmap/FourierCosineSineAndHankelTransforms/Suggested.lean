@@ -18,29 +18,32 @@ Headline theorems:
 - Layer 3: `hankelTransform_deriv`, `hankelTransform_besselOperator`.
 - Layer 4: `hankelTransform_cpow_mul_exp`, `tendsto_integral_besselJ_mul_besselJ_cpow`.
 - Layer 5: `integral_besselJNormalized_mul_hankelTriangleKernel`,
+  `hankelTransformNormalized_hankelTranslation`, `eLpNorm_hankelTranslation_le`,
   `hankelTransformNormalized_hankelConvolution`, `eLpNorm_hankelConvolution_le`.
 - Layer 6: `finiteHankelTransform_besselOperator`.
 
 Owned definitions: `fourierCos`, `fourierSin`, `besselJNormalized`, `hankelMeasure`,
-`hankelTriangleKernel`, `hankelTransformNormalized`, `hankelConvolution`,
+`hankelTriangleKernel`, `hankelTransformNormalized`, `hankelTranslation`, `hankelConvolution`,
 `finiteHankelTransform`.
 
 Verbatim copy: `hankelTransform`, from the roadmap SpecialFunctionsMotionGroupsBessel, README 5.2.
 
-Prose headlines of the README, without a Lean name because each is a one-step corollary of a
-stated theorem or of a supplier: the bounds, continuity and decay of the cosine and sine transforms
-(1.1, the bridge and the `L¹ → C₀` operator); the dilation rules (1.1, a substitution); the
-agreement of the `L²` cosine and sine transforms with the integrals on `L¹ ∩ L²` and the Parseval
-forms (1.3, density and polarization); the sine–sine convolution form (1.4, the cosine theorem
-for odd extensions); the Gaussian pairs (1.5, the bridge); the orders `±1/2` of the Hankel
-transform (2.1, closed forms of `J_{∓1/2}`); the scaling and recurrence rules and the order-one
-derivative rule (3.1, a substitution, DLMF 10.6.1 and the case `ν = 1`); the simplified
-conditions for the Bessel operator (3.2, asymptotics of `J_ν`); the special cases and complex `a`
-of the Ferrers form (4.1, specialization and the identity theorem); `b > a` and the special cases
-of the Weber–Schafheitlin integral (4.2, exchange and specialization); the bridge of the
-normalized transform (5.1, an identity of kernels); the normalization, symmetry and positivity of
-the triangle kernel (5.2, the case `t = 0`); and the `L¹` bound for the Hankel convolution (5.3,
-the case `p = q = r = 1`). The bullets marked consumed in the README are not targets.
+Prose headlines of the README, without a Lean name because each is a one-step corollary of a stated
+theorem or of a supplier: the bounds, continuity and decay of the cosine and sine transforms (1.1,
+the bridge and the `L¹ → C₀` operator); the dilation rules (1.1, a substitution); the agreement of
+the `L²` cosine and sine transforms with the integrals on `L¹ ∩ L²` and the Parseval forms (1.3,
+density, and Tau Ceti's `MeasureTheory.Integrable.integral_inner_fourier_fourier`, not imported
+here, with the bridge); the sine–sine convolution form (1.4, the cosine theorem for odd extensions);
+the Gaussian pairs (1.5, the bridge); the orders `±1/2` of the Hankel transform (2.1, closed forms
+of `J_{∓1/2}`); the scaling and recurrence rules and the order-one derivative rule (3.1, a
+substitution, DLMF 10.6.1 and the case `ν = 1`); the simplified conditions for the Bessel operator
+(3.2, asymptotics of `J_ν`); the special cases and complex `a` of the Ferrers form (4.1,
+specialization and the identity theorem); `b > a` and the special cases of the Weber–Schafheitlin
+integral (4.2, exchange and specialization); the bridge of the normalized transform (5.1, an
+identity of kernels); the convolution through the translation (5.1, the definition, Fubini and the
+symmetry of the kernel); the normalization, symmetry and positivity of the triangle kernel (5.2, the
+case `t = 0`); and the `L¹` bound for the Hankel convolution (5.3, the case `p = q = r = 1`). The
+bullets marked consumed in the README are not targets.
 -/
 
 noncomputable section
@@ -272,6 +275,11 @@ def hankelTriangleKernel (ν x y z : ℝ) : ℝ :=
 def hankelTransformNormalized (ν : ℝ) (f : ℝ → ℂ) (k : ℝ) : ℂ :=
   ∫ r, besselJNormalized ν (k * r) * f r ∂hankelMeasure ν
 
+/-- README 5.1. The **Hankel translation** `τ_y f(x) = ∫ f(z) D_ν(x, y, z) dm_ν(z)`, read for
+`x, y > 0`. The Bochner integral is `0` where the integrand is not integrable. -/
+def hankelTranslation (ν y : ℝ) (f : ℝ → ℂ) (x : ℝ) : ℂ :=
+  ∫ z, f z * hankelTriangleKernel ν x y z ∂hankelMeasure ν
+
 /-- README 5.1. The **Hankel convolution**
 `(f # g)(x) = ∫∫ f(y) g(z) D_ν(x, y, z) dm_ν(z) dm_ν(y)`, an iterated Bochner integral. -/
 def hankelConvolution (ν : ℝ) (f g : ℝ → ℂ) (x : ℝ) : ℂ :=
@@ -283,6 +291,21 @@ theorem integral_besselJNormalized_mul_hankelTriangleKernel {ν : ℝ} (hν : -1
     {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (t : ℝ) :
     ∫ z, besselJNormalized ν (z * t) * hankelTriangleKernel ν x y z ∂hankelMeasure ν =
       besselJNormalized ν (x * t) * besselJNormalized ν (y * t) := by
+  sorry
+
+/-- README 5.3. **The transform of a translate** `(τ_y f)~(k) = 𝔧_ν(ky) f̃(k)` for `f ∈ L¹(dm_ν)`
+and `y > 0`. -/
+theorem hankelTransformNormalized_hankelTranslation {ν : ℝ} (hν : -1 / 2 < ν) {f : ℝ → ℂ}
+    (hf : Integrable f (hankelMeasure ν)) {y : ℝ} (hy : 0 < y) (k : ℝ) :
+    hankelTransformNormalized ν (hankelTranslation ν y f) k =
+      besselJNormalized ν (k * y) * hankelTransformNormalized ν f k := by
+  sorry
+
+/-- README 5.3. **The Hankel translation is a contraction** of `L^p(dm_ν)`, `1 ≤ p ≤ ∞`, for
+`y > 0`. -/
+theorem eLpNorm_hankelTranslation_le {ν : ℝ} (hν : -1 / 2 < ν) {p : ℝ≥0∞} (hp : 1 ≤ p)
+    {f : ℝ → ℂ} (hf : MemLp f p (hankelMeasure ν)) {y : ℝ} (hy : 0 < y) :
+    eLpNorm (hankelTranslation ν y f) p (hankelMeasure ν) ≤ eLpNorm f p (hankelMeasure ν) := by
   sorry
 
 /-- README 5.3. **The convolution theorem** `(f # g)~ = f̃ g̃` on `L¹(dm_ν)` (Upadhyay–Maurya

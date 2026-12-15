@@ -12,8 +12,9 @@ Parseval relation; the derivative rule and the transform of the Bessel operator 
 boundary conditions; the Laplace-type integral of `r^{μ−1} e^{−ar}` in Ferrers form; and the
 Weber–Schafheitlin integral of `J_μ(at) J_ν(bt) t^{−λ}` for unequal arguments, as an improper
 integral down to `Re λ > −1`. It builds the Hankel translation for `ν > −1/2`: the triangle kernel,
-the product formula, the convolution theorem and Young's inequality. It ends with the finite Hankel
-transform on `(0, a)` and its rule for the Bessel operator at the zeros of `J_ν`.
+the product formula, the translation operator with its transform rule and its contraction on `L^p`,
+the convolution theorem and Young's inequality. It ends with the finite Hankel transform on `(0, a)`
+and its rule for the Bessel operator at the zeros of `J_ν`.
 
 The roadmap is a synthesis of several sources: Debnath and Bhatta for the cosine and sine transforms
 and the operational rules, Sneddon and Lebedev for the Hankel transform and its finite form,
@@ -35,10 +36,13 @@ relation (2.3). Layer 3 is the operational calculus: scaling, recurrence and der
 the Bessel operator (3.2). Layer 4 computes two integrals in closed form: the Ferrers form of the
 Laplace-type integral (4.1) and the Weber–Schafheitlin integral (4.2), with the radial pairs that
 come from the Fourier transform (4.3). Layer 5 is the Hankel translation: the normalized kernel, the
-measure and the triangle kernel (5.1), the product formula (5.2) and the convolution theorem with
-Young's inequality (5.3). Layer 6 is the finite Hankel transform (6.1).
+measure, the triangle kernel, the translation and the convolution (5.1), the product formula (5.2),
+and the rules of the translation, the convolution theorem and Young's inequality (5.3). Layer 6 is
+the finite Hankel transform (6.1).
 
-The layers are in build order: each layer needs only earlier layers and the suppliers.
+The layers are in build order: each layer needs only earlier layers and the suppliers, with one
+exception. 1.3 uses the orders `±1/2` of 2.1, which rest on the closed forms of `J_{∓1/2}` and on
+nothing of Layer 1.
 
 ## Conventions
 
@@ -146,9 +150,12 @@ variation near `x > 0` because they agree with `f` there.
   holds for the sine.
 - **Parseval forms** (prose): `∫₀^∞ fourierCos f · conj(fourierCos g) = ∫₀^∞ f conj g`, and the same
   for the sine, for `f, g ∈ L¹(0, ∞) ∩ L²(0, ∞)` (Debnath–Bhatta (2.14.9), p. 102, and (2.14.12), p.
-  103), by the agreement and the polarization of the two isometries.
+  103). By the bridge of 1.1 each is half of the Parseval identity on `L¹(ℝ) ∩ L²(ℝ)`, Tau Ceti's
+  `MeasureTheory.Integrable.integral_inner_fourier_fourier`, for the even (odd) extensions; it uses
+  neither the agreement nor the unitary extension.
 
-*Needs:* 1.1, 2.1; SpecialFunctionsMotionGroupsBessel §5.2.
+*Needs:* 1.1, 2.1 and SpecialFunctionsMotionGroupsBessel §5.2 for the first two bullets; 1.1 and Tau
+Ceti `TauCeti/Analysis/Fourier/LpSpace.lean` for the Parseval forms.
 
 **Checks.**
 - `f = e^{−2πx}`: `∫₀^∞ |f|² = 1/(4π) = 0.0795775`, and `∫₀^∞ ξ²/(π²(1 + ξ²)²) dξ = 1/(4π)` from
@@ -281,10 +288,13 @@ dominated convergence gives continuity.
 Lommel's integral DLMF 10.22.5 (SpecialFunctionsBessel §11.1) gives `D_K` in closed form as
 `K (r J_{ν+1}(Kr) J_ν(Kr₀) − r₀ J_ν(Kr) J_{ν+1}(Kr₀))/(r² − r₀²)`. Away from `r₀` the
 Riemann–Lebesgue lemma and the leading forms DLMF 10.7.8 (§6.2) make the contribution vanish. Near
-`r₀` the same leading forms reduce `D_K` to the Dirichlet kernel `sin(K(r − r₀))/(π(r − r₀))` up to
-an error that vanishes in the limit, and the bounded-variation Dirichlet–Jordan argument of
-AnalyticNumberTheoryPartIII §7.3 concludes. At `ν = −1/2` the statement is cosine inversion (1.2)
-for `r^{1/2} f`, by the closed form of 2.1.
+`r₀` the same leading forms give, with `φ = νπ/2 + π/4` and up to an error that vanishes in the
+limit, `π (r r₀)^{1/2} D_K(r) = sin(K(r − r₀))/(r − r₀) + sin(K(r + r₀) − 2φ)/(r + r₀)`. The second
+term contributes `0` in the limit by the Riemann–Lebesgue lemma. The first is the Dirichlet kernel,
+and `f(r) D_K(r) r = f(r) (r/r₀)^{1/2} · (r r₀)^{1/2} D_K(r)`, where the factor `(r/r₀)^{1/2}` is
+smooth near `r₀` with value `1` there; so the bounded-variation Dirichlet–Jordan argument of
+AnalyticNumberTheoryPartIII §7.3, applied to `f(r) (r/r₀)^{1/2}`, concludes. At `ν = −1/2` the
+statement is cosine inversion (1.2) for `r^{1/2} f`, by the closed form of 2.1.
 
 *Needs:* 1.2, 2.1; SpecialFunctionsBessel §§6.2, 11.1; AnalyticNumberTheoryPartIII §7.3.
 
@@ -292,6 +302,9 @@ for `r^{1/2} f`, by the closed form of 2.1.
 - `f = 1_(0,1)`, `ν = 0`: `H_0 f(k) = J_1(k)/k`, and `∫₀^∞ J_1(k) J_0(kr₀) dk` is `1` at `r₀ = 1/2`,
   `1/2` at `r₀ = 1` and `0` at `r₀ = 3/2` (DLMF 10.22.63).
 - Negative control: at `r₀ = 1` the limit is the mean `1/2`, not the value `f(1) = 1`.
+- The kernel at `ν = 0.3`, `r₀ = 1/2`, `K = 400`, `r = 0.51`: the closed form gives
+  `D_K = −48.0769` and the leading form above `−48.0761`. Negative control: the Dirichlet kernel
+  `sin(K(r − r₀))/(π(r − r₀))` without the factor `(r r₀)^{−1/2}` is `−24.0898`.
 
 ### 2.3 The Parseval relation
 
@@ -424,18 +437,19 @@ SpecialFunctionsLegendre §§1.1–1.2; Mathlib `Complex.regularizedGaussHGFun`.
   `(1 − b²/a²)^{μ−ν−1}/Γ(ν + 1)`, and the value is Sonine's discontinuous integral
   `b^ν (a² − b²)^{μ−ν−1}/(2^{μ−ν−1} Γ(μ − ν) a^μ)` (SpecialFunctionsBessel §11.2).
 
-*Proof route.* For `0 < Re λ` and `c` in the common strip, the integral is absolutely convergent and
-the polarized Plancherel identity of MellinTransformOnWeightedSpaces §4.1, with the Mellin
-transforms of `J_μ(a·)` and `J_ν(b·)` from DLMF 10.22.43 (SpecialFunctionsBessel §11.2), turns it
-into a Mellin–Barnes integral of a ratio of four Gamma functions times `(b/a)^{−s}`. Since `b < a`,
-the contour closes to the side of the poles of `Γ((ν − λ + 1 − s)/2)`, and the residue theorem on
-rectangles (AnalyticNumberTheoryPartIII §8.1) sums the residues to the `₂F₁` series, which converges
-at `b²/a² < 1`. This is the route of SpecialFunctionsBessel §11.2 for DLMF 10.22.64. For
-`−1 < Re λ ≤ 0`, both sides are holomorphic in `λ` on the strip `−1 < Re λ < Re(μ + ν + 1)`: the
-truncated integrals converge locally uniformly in `λ`, after one integration by parts of the tail
-with the leading forms DLMF 10.7.8 (§6.2), and the identity theorem extends the formula. At `b < a`
-the oscillation `cos((a ± b)t)` of the product never vanishes, which is why the integral converges
-down to `Re λ > −1`.
+*Proof route.* Take first `Re μ, Re ν > −1/2` and `Re λ > 0`. Then the common strip is not empty,
+and for `c` in it the integral is absolutely convergent and the polarized Plancherel identity of
+MellinTransformOnWeightedSpaces §4.1, with the Mellin transforms of `J_μ(a·)` and `J_ν(b·)` from
+DLMF 10.22.43 (SpecialFunctionsBessel §11.2), turns it into a Mellin–Barnes integral of a ratio of
+four Gamma functions times `(b/a)^{s}`. Since `b < a`, the contour closes to the side of the poles
+of `Γ((ν − λ + 1 − s)/2)`, and the residue theorem on rectangles (AnalyticNumberTheoryPartIII §8.1)
+sums the residues to the `₂F₁` series, which converges at `b²/a² < 1`. This is the route of
+SpecialFunctionsBessel §11.2 for DLMF 10.22.64. In general, both sides are holomorphic in
+`(μ, ν, λ)` on the convex domain `−1 < Re λ < Re(μ + ν + 1)`: the truncated integrals converge
+locally uniformly there, after one integration by parts of the tail with the leading forms DLMF
+10.7.8 (§6.2), and the identity theorem, in one variable at a time, extends the formula to the whole
+domain. At `b < a` the oscillation `cos((a ± b)t)` of the product never vanishes, which is why the
+integral converges down to `Re λ > −1`.
 
 *Needs:* SpecialFunctionsBessel §§6.2, 11.2; AnalyticNumberTheoryPartIII §8.1;
 MellinTransformOnWeightedSpaces §4.1; Mathlib `Complex.regularizedGaussHGFun`.
@@ -488,6 +502,10 @@ Throughout, `ν > −1/2` is real.
 - **The normalized transform** (`hankelTransformNormalized`): `f̃(k) = ∫ f(r) 𝔧_ν(kr) dm_ν(r)`.
 - **The convolution** (`hankelConvolution`):
   `(f # g)(x) = ∫∫ f(y) g(z) D_ν(x, y, z) dm_ν(z) dm_ν(y)`, an iterated Bochner integral.
+- **The translation** (`hankelTranslation`): `τ_y f(x) = ∫ f(z) D_ν(x, y, z) dm_ν(z)`, read for
+  `x, y > 0`.
+- **Convolution through the translation** (prose): `(f # g)(x) = ∫ f(y) τ_y g(x) dm_ν(y)` by
+  definition, and `(f # g)(x) = ∫ τ_x f(y) g(y) dm_ν(y)` by Fubini and the symmetry of `D_ν` (5.2).
 - **The bridge** (prose): `f̃(k) = k^{−ν} H_ν(r^ν f)(k)` for `k > 0`, since
   `𝔧_ν(kr) r^{2ν+1}/(2^ν Γ(ν + 1)) = k^{−ν} r^{ν+1} J_ν(kr)`.
 
@@ -507,6 +525,15 @@ Throughout, `ν > −1/2` is real.
   `ν = 0`, `0.3`, `1.5`, by quadrature and the closed form; the bridge reproduces the value at
   `ν = 0.3`. Negative control: the density without `2^ν Γ(ν + 1)` gives `0.313072` at `ν = 0.3`.
 - `f = g = 1_(0,1)`, `ν = 1/2`: `(f # g)(2.2) = 0`, since `D_ν(2.2, y, z) = 0` for `y, z < 1`.
+- `hankelTranslation`: `τ_y 1 = 1` (5.2 at `t = 0`), and `τ_{0.9} 1_(0,1)(2) = 0`, since the kernel
+  at `(2, 0.9, z)` lives on `1.1 < z < 2.9`.
+- `hankelTranslation`: for `f = e^{−r²/2}`, `y = 0.9`, `x = 1.4`, `τ_y f(x)` is `0.322020` at
+  `ν = 1/2`, where it is `(e^{−(x−y)²/2} − e^{−(x+y)²/2})/(2xy)`, and `0.333614` at `ν = 0.3`.
+- `hankelTranslation`, negative control: the Euclidean translates `f(|x − y|) = 0.882497` and
+  `f(x + y) = 0.071005` at the same point are different.
+- The convolution through the translation, `f = g = e^{−r²/2}` at `x = 1.4`:
+  `∫ τ_x f(y) g(y) dm_ν(y)` is `0.216596` at `ν = 1/2` and `0.248804` at `ν = 0.3`, the values of
+  `2^{−ν−1} e^{−x²/4}`.
 
 ### 5.2 The product formula
 
@@ -531,8 +558,12 @@ for `ν ≠ 0`, where 10.23.8 applies; the case `ν = 0` follows by continuity i
 - Negative control: the exponent `2ν − 2` in place of `2ν − 1` (Upadhyay–Maurya's `2μ − 2` read with
   `μ = ν`) gives `∫ D dm = 2.64107` at `ν = 0.3`.
 
-### 5.3 The convolution theorem and Young's inequality
+### 5.3 Translation, the convolution theorem and Young's inequality
 
+- **Transform of a translate** (`hankelTransformNormalized_hankelTranslation`): for `f ∈ L¹(dm_ν)`,
+  `y > 0` and real `k`, `(τ_y f)~(k) = 𝔧_ν(ky) f̃(k)`.
+- **Contraction** (`eLpNorm_hankelTranslation_le`): for `1 ≤ p ≤ ∞`, `f ∈ L^p(dm_ν)` and `y > 0`,
+  `‖τ_y f‖_p ≤ ‖f‖_p` in `L^p(dm_ν)`.
 - **Convolution theorem** (`hankelTransformNormalized_hankelConvolution`): for `f, g ∈ L¹(dm_ν)` and
   real `k`, `(f # g)~(k) = f̃(k) g̃(k)` (Upadhyay–Maurya (4.13), p. 67).
 - **Young's inequality** (`eLpNorm_hankelConvolution_le`): for `1 ≤ p, q ≤ ∞` and `r` with
@@ -541,12 +572,16 @@ for `ν ≠ 0`, where 10.23.8 applies; the case `ν = 0` follows by continuity i
 - **The `L¹` bound** (prose): `‖f # g‖₁ ≤ ‖f‖₁ ‖g‖₁` (Upadhyay–Maurya (4.12), p. 67) is the case
   `p = q = r = 1`, with equality for `f, g ≥ 0` by Tonelli and the normalization of 5.2.
 
-*Proof route.* The convolution theorem: Fubini, justified by `|𝔧_ν| ≤ 1` for `ν ≥ −1/2` (DLMF
-10.14.4, SpecialFunctionsBessel §6.5) and the normalization of 5.2, then the product formula.
-Young's inequality: the measure `D_ν(x, y, z) dm_ν(x) dm_ν(y) dm_ν(z)` is symmetric in its three
-variables, so the normalization `∫ D_ν(x, y, z) dm_ν(z) = 1` holds in each variable. The classical
-proof of Young's inequality then applies verbatim: Hölder's inequality with three exponents applied
-to `|f(y)| |g(z)| D_ν(x, y, z)`, split as
+*Proof route.* The transform of a translate: Fubini, justified by `|𝔧_ν| ≤ 1` and the normalization
+of 5.2 in the variable `x`, and then the product formula in that variable. The contraction:
+`D_ν ≥ 0` and `∫ D_ν(x, y, z) dm_ν(z) = 1`, so Jensen's inequality gives
+`|τ_y f(x)|^p ≤ τ_y(|f|^p)(x)` for `p < ∞`, and Tonelli with `∫ D_ν(x, y, z) dm_ν(x) = 1` finishes;
+`p = ∞` is the normalization. The convolution theorem: Fubini, justified by `|𝔧_ν| ≤ 1` for
+`ν ≥ −1/2` (DLMF 10.14.4, SpecialFunctionsBessel §6.5) and the normalization of 5.2, then the
+product formula. Young's inequality: the measure `D_ν(x, y, z) dm_ν(x) dm_ν(y) dm_ν(z)` is symmetric
+in its three variables, so the normalization `∫ D_ν(x, y, z) dm_ν(z) = 1` holds in each variable.
+The classical proof of Young's inequality then applies verbatim: Hölder's inequality with three
+exponents applied to `|f(y)| |g(z)| D_ν(x, y, z)`, split as
 `(|f|^p |g|^q)^{1/r} (|f|^p)^{1/p − 1/r} (|g|^q)^{1/q − 1/r}`, and Tonelli.
 
 *Needs:* 5.1, 5.2; SpecialFunctionsBessel §6.5.
@@ -557,6 +592,12 @@ to `|f(y)| |g(z)| D_ν(x, y, z)`, split as
   `‖f # g‖₁ = ‖f‖₁² = 0.0707355`.
 - Negative control: with `J_ν(kr)` in place of `𝔧_ν(kr)`, the two sides at the same point are
   `0.0214740` and `0.0219903`.
+- The transform of a translate, `f = e^{−r²/2}` (`f̃ = f`), `y = 0.9`, `k = 1.1`: both sides are
+  `0.461144` at `ν = 1/2` and `0.448499` at `ν = 0.3`. Negative control: without the factor
+  `𝔧_ν(ky)` the right side is `0.546074`.
+- The contraction for the same `f` and `y`: `‖τ_y f‖₁ = ‖f‖₁ = 1`, with equality since `f ≥ 0`, and
+  `‖τ_y f‖₂² = 0.242311 ≤ ‖f‖₂² = 0.353553` at `ν = 1/2`. Negative control: the Euclidean translate
+  `f(|· − y|)` has `L¹(dm_ν)` norm `3.432656` at `ν = 1/2`, so it is not a contraction.
 
 ## Layer 6: the finite Hankel transform
 
@@ -599,12 +640,11 @@ makes `r f′(r)` converge as `r → 0⁺`, and the boundedness of `f` forces th
 
 ## Downstream consumers
 
-- A companion roadmap on the Kontorovich–Lebedev transform uses the Hankel transform of Layer 2 and
-  the integrals of Layer 4.
-- A companion roadmap on the continuous wavelet transform and the Weinstein transform builds the
-  Bessel wavelet transform on the Hankel translation and convolution of Layer 5.
-- A companion roadmap on the Mehler–Fock and other index transforms uses the Hankel transform and
-  its inversion (2.2) for its Bessel-kernel cases.
+- KontorovichLebedevTransform uses the cosine transform and its inversion (1.1, 1.2).
+- ContinuousWaveletAndWeinsteinTransforms builds the Bessel wavelet transform and the Weinstein
+  translation and convolution on Layer 5 (5.1–5.3), and uses Hankel inversion (2.2).
+- MehlerFockAndOtherIndexTransforms uses cosine inversion (1.1, 1.2) and the Hankel transform (2.1),
+  the latter for the composition with the Kontorovich–Lebedev transform.
 
 ## Scope and ownership
 
@@ -617,8 +657,9 @@ the agreement of their `L²` extensions with the integrals (1.3), the cosine con
 of the Hankel transform (2.1), its pointwise inversion (2.2) and the Parseval relation (2.3); the
 derivative rule (3.1) and the Bessel operator rule (3.2); the Ferrers form (4.1) and the
 Weber–Schafheitlin integral for unequal arguments (4.2); the normalized kernel, measure, triangle
-kernel, normalized transform and convolution (5.1), the product formula (5.2), the convolution
-theorem and Young's inequality (5.3); the finite transform and its Bessel operator rule (6.1). The
+kernel, normalized transform, translation and convolution (5.1), the product formula (5.2), the
+transform rule and contraction of the translation, the convolution theorem and Young's inequality
+(5.3); the finite transform and its Bessel operator rule (6.1). The
 bullets marked *consumed* restate results of other roadmaps or of Tau Ceti in the form used here;
 they are not targets.
 
@@ -664,6 +705,8 @@ they are not targets.
 Cited by module; `Suggested.lean` imports only Mathlib.
 
 - `TauCeti/Analysis/Fourier/ExpNegAbs.lean`: the transform of `e^{−a|x|}` (1.5).
+- `MeasureTheory.Integrable.integral_inner_fourier_fourier` in
+  `TauCeti/Analysis/Fourier/LpSpace.lean`: Parseval's identity on `L¹ ∩ L²` (1.3).
 - `TauCeti/Analysis/SpecialFunctions/Bessel/HalfOrder.lean`: `J_{±1/2}` in closed form (2.1).
 - `TauCeti/Analysis/SpecialFunctions/Bessel/Basic.lean`: the derivative of `J_ν`, the recurrence
   `J_{ν−1} − J_{ν+1} = 2J′_ν` and Bessel's equation on the slit plane (3.1, 3.2).
