@@ -405,7 +405,10 @@ place of `F` above it; equivalently, for every `ν ∈ J_{F⁺}` the elements of
 ```
 
 and a **CM type** is a generalized CM type of weight one: the choice of one `σ ∈ J_F` above each
-`ν ∈ J_{F⁺}`. Prove cmType_basic: `J_L` has `[L : k(x)]` elements and its orbits are the places of
+`ν ∈ J_{F⁺}`. (Brownawell–Chang–Papanikolas–Wei, §3.1, Definition 3.1.1 and Remark 3.1.2 (1),
+pp. 18–19, and §3.3, Definition 3.3.2, p. 21, over `𝔽_q(t)`, with `J_F` read as the embeddings
+into `ℂ_∞` sending `t` to `θ`; their Remark 3.1.2 (1) also counts every totally real field as a
+CM field.) Prove cmType_basic: `J_L` has `[L : k(x)]` elements and its orbits are the places of
 `L` above `∞` (for `L = F`, the places of the infinite chart `O_∞` of §1.1), the orbit of a place
 `w` having `e_w f_w` elements; `L` is totally real exactly when `∞` splits completely in `L`; the
 compositum of two totally real subfields of `F` is totally real, so `F⁺` exists; every totally real
@@ -1654,13 +1657,15 @@ homomorphism `χ : C_F → Rˣ` (Mathlib's `ContinuousMonoidHom`), that is, a co
 `J_F` trivial on `Fˣ`. Its local component `χ_v : F_vˣ → Rˣ` is its restriction to the ideles equal
 to `1` away from `v`. It is **unramified at `v`** when `χ_v` is trivial on `O_vˣ`, and then
 `χ(ϖ_v) := χ_v(π_v)` does not depend on the uniformizer `π_v`. Its local conductor exponent
-`c_v(χ)` is the least `j ≥ 0` with `χ_v` trivial on `U_v^j` (`U_v^0 = O_vˣ`, `U_v^j = 1 + 𝔭_v^j`),
-and its conductor is the effective divisor `𝔣(χ) = Σ_v c_v(χ)[v]`. A complex Hecke character is
+`c_v(χ)` is the least `j ≥ 0` with `χ_v` trivial on `U_v^j` (`U_v^0 = O_vˣ`, `U_v^j = 1 + 𝔭_v^j`);
+for `R = ℂ` it is Tau Ceti's `TauCeti.ClassFieldTheory.characterConductorExp` applied to `χ_v`. Its
+conductor is the effective divisor `𝔣(χ) = Σ_v c_v(χ)[v]`. A complex Hecke character is
 **unitary** when `|χ| = 1`. For a finite étale `F`-algebra `F′ = ∏_i F_i`, the `F_i` finite
 separable extension fields of `F`, put `C_{F′} := ∏_i C_{F_i}`: a Hecke character of `F′` is a
 family of Hecke characters of the `F_i`, and its restriction to `C_F` is its composite with the
 product of the idele-class maps `C_F → C_{F_i}` of the class formation of ArithmeticGaloisDuality
-§R02.3.2. Prove heckeCharacter_structure:
+§R02.3.2. (Feng–Yun–Zhang, §2.1, p. 8, use complex Hecke characters of a quadratic étale `F′`
+over odd `q`, and their restriction to `C_F`, in this form.) Prove heckeCharacter_structure:
 
 - every Hecke character is unramified at all but finitely many places, each `c_v(χ)` exists, and
   `χ` factors through the ray quotient `C_m` of §4.5 exactly when `𝔣(χ) ≤ m`; in particular it is
@@ -1713,7 +1718,8 @@ of the degree-zero classes, idele-class norms and the reciprocity maps compatibl
 reciprocity); ClassFieldTheory §7.2 (local norm characters); AlgebraicCurves §§5.7, 6.1 and 7.1–7.2
 (completions, the places of `E` above a place, and the finiteness of the places ramified in a
 finite separable extension); Tau Ceti
-`IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv`.
+`IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv` and
+`TauCeti.ClassFieldTheory.characterConductorExp`.
 
 **Checks.**
 
@@ -2115,19 +2121,15 @@ of places where `χ` is ramified, whose local factor at a ramified place is `1`.
   agrees with `χ` on `𝔽_qˣ`, and `(x_v)_{v ∣ g} mod g` is the image in
   `∏_{v ∣ g} (O_v/𝔭_v^(ord_v g))ˣ = (A/g)ˣ`. It is well defined because `J_F = Fˣ · W` (`A` is a
   principal ideal domain) and `Fˣ ∩ W = 𝔽_qˣ`, on which the two factors cancel. Then
-  `χ̃(ϖ_P) = χ(P)` for every monic irreducible `P ∤ g`, and for `S = {∞} ∪ {v ∣ g}`
-
-  ```text
-  L_S(χ̃, T) = Σ_{f ∈ A monic, (f, g) = 1} χ(f) T^(deg f),
-  ```
-
-  the Dirichlet `L`-series of `χ` in `T = q^(−s)`.
+  `χ̃(ϖ_P) = χ(P)` for every monic irreducible `P ∤ g`, and for `S = {∞} ∪ {v ∣ g}`,
+  `L_S(χ̃, T) = Σ_{f ∈ A monic, (f, g) = 1} χ(f) T^(deg f)`, the Dirichlet `L`-series of `χ` in
+  `T = q^(−s)`.
 
 The number-field Hecke `L`-functions are LFunctions §6.5 (algebraic characters presented at a
 modulus) and AnalyticNumberTheoryPartI §2.3a (unitary characters, with completed functions); this
 section is the function-field case. The Euler product `L_n(s)` of §7.6 is
 `∏_{i=1}^{n} L_∅(η^i, q^(−i−2s))` for the everywhere unramified quadratic character `η` of the
-double cover.
+double cover (Feng–Yun–Zhang, §2.6, p. 13, where `L_n(s) = ∏_{i=1}^{n} L(i + 2s, η^i)`).
 
 *Needs:* §§4.11 and 5.1; AlgebraicCurves Layers 1 and 5 (the places of `𝔽_q(t)` and the finiteness
 of the places of each degree).
@@ -2783,13 +2785,11 @@ ideles `χ(g)`, equivalently of their absolute values `|χ(g)| = q^(−deg χ(g)
   AnalyticNumberTheoryPartII §5.3k applies to its closed unimodular subgroups;
 - `U_P(𝔸)` is unimodular and conjugation by every `γ ∈ P(K)` preserves its Haar measures:
   `U_P(K)` is a discrete (§6.1), hence countable, subgroup of the second countable group
-  `U_P(𝔸) ⊆ G(𝔸)`, and `U_P(K)∖U_P(𝔸)` is compact (§6.3). So for a relatively compact open
-  `W ∋ 1` with `WW⁻¹ ∩ U_P(K) = {1}` the quotient map is injective on every translate `Wu`,
-  finitely many translates `V_i = Wu_i` (`1 ≤ i ≤ r`) have images covering `U_P(K)∖U_P(𝔸)`, and
-  `⋃_i (V_i ∖ U_P(K)(V_1 ∪ … ∪ V_{i−1}))` is a relatively compact Borel fundamental domain of
-  `U_P(K)` in `U_P(𝔸)`. All its Borel fundamental domains have the same finite positive measure,
-  and right translation by `u ∈ U_P(𝔸)` and conjugation by `γ`, which normalises `U_P(K)`, carry
-  one onto another;
+  `U_P(𝔸) ⊆ G(𝔸)`, and `U_P(K)∖U_P(𝔸)` is compact (§6.3), so `U_P(𝔸)` is unimodular and `U_P(K)`
+  has a Borel fundamental domain `D` of finite positive measure (AdelicAlgebraicGroups §2.3,
+  *finite-covolume-unimodular*, with `T = U_P(𝔸)` and `Λ = U_P(K)`). As `γ` normalises `U_P(K)`,
+  `γDγ⁻¹` is again a Borel fundamental domain; two fundamental domains of the countable group
+  `U_P(K)` have the same measure, so the modulus of conjugation by `γ` is `1`;
 - `U_P(𝔸)` is open and normal in `P(K)U_P(𝔸)`: it is the kernel of the projection
   `P(𝔸) → M_P(𝔸)`, which maps `P(K)U_P(𝔸)` onto the discrete `M_P(K)` (§6.1); so the modular
   character of `P(K)U_P(𝔸)` at `γu` is the modulus of conjugation by `γu` on `U_P(𝔸)`, which is
@@ -2823,7 +2823,8 @@ above.
 type of `G/Z`); ArithmeticGaloisDuality §R02.3.2 (the product formula for the
 degree); ReductiveGroups §§3.3 and 7.3 (the quotient `G/Z`, parabolic subgroups and Levi
 decompositions); ReductiveGroupsPartII §RG2.4.4 (unimodularity of the local groups);
-AdelicAlgebraicGroups §1.5; AnalyticNumberTheoryPartII §5.3k.
+AdelicAlgebraicGroups §1.5 and §2.3 (*finite-covolume-unimodular*); AnalyticNumberTheoryPartII
+§5.3k.
 
 **Checks.**
 
@@ -2860,7 +2861,8 @@ under some compact open subgroup of `G(𝔸)`; no automorphy, central character,
 condition is imposed. Let `Q ⊆ P` be parabolic `K`-subgroups and `M_P` a Levi `K`-subgroup of `P`.
 Prove relativeParabolic_basic: `U_P ⊆ U_Q`; the image of `Q` under `P → P/U_P ≅ M_P` is
 `Q ∩ M_P`, a parabolic `K`-subgroup of `M_P` with unipotent radical `U_Q ∩ M_P`; and
-`U_Q = (U_Q ∩ M_P) ⋉ U_P`. *Route:* over an algebraic closure, `U_P` is a connected solvable
+`U_Q = (U_Q ∩ M_P) ⋉ U_P`. (Morris I, §3.7, Lemma (i), p. 101, for the image of `Q` and its
+unipotent radical.) *Route:* over an algebraic closure, `U_P` is a connected solvable
 normal subgroup of `P`, so it lies in every Borel subgroup of `P`, hence in `Q`, and, being
 connected, unipotent and normal in `Q`, in `U_Q`; `Q/U_P` is smooth and contains the image of a
 Borel subgroup, so it is parabolic in `P/U_P` with unipotent radical `U_Q/U_P` (ReductiveGroups
@@ -2924,8 +2926,8 @@ declarations of §6.1 (the `TauCeti.PointTopology` instances and homeomorphism n
 *Needs* line and `BialgHom.continuous_mapDomain`) and `degree_weilDifferentialDivisor`; Mathlib
 `RestrictedProduct` and `RestrictedProduct.unitsEquiv`. Sections 6.9 and 6.10 also use
 AnalyticNumberTheoryPartII §5.3k and AdelicAlgebraicGroups §1.5. Sections 6.10 and 6.11 also use
-ReductiveGroups §7.3; Section 6.10 also uses ReductiveGroups §3.3 and the Tau Ceti declarations for
-the centre and `G/Z` named in its *Needs* line.
+ReductiveGroups §7.3; Section 6.10 also uses ReductiveGroups §3.3, AdelicAlgebraicGroups §2.3 and
+the Tau Ceti declarations for the centre and `G/Z` named in its *Needs* line.
 
 ## Layer 7: unitary Siegel–Eisenstein series and their nonsingular coefficients
 
@@ -4054,7 +4056,13 @@ along the smooth surjective high-degree Abel map and along `Spec k̄ → Spec k`
 Section 4.11 uses the semilocal decomposition `K_v ⊗_K L ≅ ∏_{w ∣ v} L_w` of a finite extension of
 Dedekind domains, `IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv`
 (`TauCeti/RingTheory/DedekindDomain/AdicValuation/Semilocal.lean`), at the places of an affine
-model of the curve.
+model of the curve. For a complex Hecke character it reads `c_v(χ)` as
+`TauCeti.ClassFieldTheory.characterConductorExp`
+(`TauCeti/NumberTheory/ClassFieldTheory/Local/Conductor/Basic.lean`), the least `n` with a
+continuous character `Kˣ → ℂˣ` of a nonarchimedean local field `K` trivial on `U(K,n)`, applied to
+`χ_v` on `F_v`, which `TauCeti.Place.instIsNonarchimedeanLocalFieldCompletion`
+(`TauCeti/FieldTheory/FunctionField/Place/Completion/LocalField.lean`) makes a nonarchimedean
+local field.
 
 Section 6.10 uses the centre of an affine group scheme over a field, in
 `TauCeti/Algebra/AlgebraicGroup/`: `TauCeti.CommHopfAlgCat.centerDefiningIdeal`
@@ -4258,7 +4266,10 @@ AdelicAlgebraicGroups Layer 0 supplies restricted products of Haar measures for
 countable families of second countable locally compact groups. The places of a finite-
 constant-field function field satisfy these hypotheses. AdelicAlgebraicGroups §1.5 states, for
 every locally compact group, the triviality of the modular character on compact subgroups;
-§§6.9 and 6.10 use it.
+§§6.9 and 6.10 use it. Its §2.3 gives a countable discrete subgroup of a second countable locally
+compact Hausdorff group a Borel fundamental domain, of finite positive measure when the quotient is
+compact, and then makes the group unimodular (*finite-covolume-unimodular*); §6.10 applies it to
+`U_P(K) ≤ U_P(𝔸)`.
 
 ### From TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic
 
@@ -4336,6 +4347,10 @@ connected reductive `G`, and to the closed unimodular subgroups `P(K)U_P(𝔸)` 
   Toulouse Math. 17 (2008), 411–438, [Numdam](https://www.numdam.org/item/10.5802/afst.1188.pdf).
 - **Hess**: F. Hess, *Computing Riemann–Roch spaces in algebraic function fields and related
   topics*, J. Symbolic Comput. 33 (2002); author manuscript (21 pp.) used for the page numbers.
+- **Brownawell–Chang–Papanikolas–Wei**: W. D. Brownawell, C.-Y. Chang, M. A. Papanikolas and
+  F.-T. Wei, *Function field analogue of Shimura's conjecture on period symbols*,
+  [arXiv:2203.09131v2](https://arxiv.org/abs/2203.09131v2). §3.1, Definition 3.1.1 and
+  Remark 3.1.2, pp. 18–19; §3.3, Definition 3.3.2, p. 21.
 - **Parshin**: A. N. Parshin, *Notes on the Poisson formula*,
   [arXiv:1011.3392v1](https://arxiv.org/abs/1011.3392v1). §2.1, p. 7; §2.2, pp. 9–10.
 - **Roquette**: P. Roquette, *Class field theory in characteristic p, its origin and development*,
