@@ -2676,19 +2676,23 @@ henselization half is §0.31's *IsGRing.henselization* for the maximal ideal. In
   completion `W(𝔽̄_p)`; the generic fibre of `R^sh → W(𝔽̄_p)` is a field extension of characteristic
   zero, hence geometrically regular, and its closed fibre is `𝔽̄_p`.
 
-### 0.33 Universal injectivity of finite morphisms tested at closed points
+### 0.33 Universal injectivity tested at closed points
 
-Let `k` be an algebraically closed field and `f : Y → X` a finite morphism of schemes of finite type
-over `k`. Prove *universallyInjective_of_closedPoints*: if every closed point of `X` has at most one
-preimage, `f` is universally injective; if moreover `f` is surjective, it is a universal
-homeomorphism. Route: `f` is separated, so the diagonal `Δ : Y → Y ×_X Y` has closed image. A
-nonempty complement would contain a closed point of the Jacobson scheme `Y ×_X Y`, that is a
-`k`-point, given by two `k`-points of `Y` over one `k`-point of `X`; by hypothesis they coincide, so
-the point lies on `Δ`. Hence `Δ` is surjective and `f` is universally injective; §0.23's
+Let `k` be an algebraically closed field and `f : Y → X` a morphism of schemes locally of finite
+type over `k`. Prove *universallyInjective_of_closedPoints*: if every closed point of `X` has at most
+one preimage, `f` is universally injective; if moreover `f` is finite and surjective, it is a
+universal homeomorphism. Route: the diagonal `Δ : Y → Y ×_X Y` is an immersion, so its image `Z` is
+locally closed, and its complement is the union of the open set `(Y ×_X Y) ∖ cl(Z)` and the closed
+set `cl(Z) ∖ Z`. The scheme `Y ×_X Y` is locally of finite type over `k`, hence Jacobson, so a
+nonempty one of these sets would contain a closed point, that is a `k`-point, given by two
+`k`-points of `Y` over one `k`-point of `X`; by hypothesis they coincide, so the point lies on `Δ`.
+Hence `Δ` is surjective and `f` is universally injective; §0.23's
 `isUniversalHomeomorphism_iff_isIntegralHom_universallyInjective_surjective` gives the second claim.
 
 *Needs:* §0.23; Mathlib `AlgebraicGeometry.UniversallyInjective.iff_diagonal`,
-`AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace`, `AlgebraicGeometry.pointEquivClosedPoint`.
+`AlgebraicGeometry.Scheme.Hom.isLocallyClosed_range` with the instance that `pullback.diagonal f`
+is an immersion, `AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace`,
+`nonempty_inter_closedPoints`, `AlgebraicGeometry.pointEquivClosedPoint`.
 
 **Checks.**
 - For `char k = p`, `Spec k[t] → Spec k[t^p]` has one point over each closed point and is a
@@ -2698,14 +2702,17 @@ the point lies on `Δ`. Hence `Δ` is surjective and `f` is universally injectiv
 - `Spec ℂ → Spec ℝ` is finite and surjective with one point over the closed point, but
   `Spec(ℂ ⊗_ℝ ℂ)` has two points: the field must be algebraically closed.
 
-### 0.34 Seminormal, weakly normal and absolutely weakly normal rings
+### 0.34 Weakly normal and absolutely weakly normal rings
 
-A ring `A` is seminormal if for all `a, b ∈ A` with `a³ = b²` there is a unique `c ∈ A` with
-`a = c²`, `b = c³`; absolutely weakly normal if moreover, for every prime `ℓ` and all `a, b ∈ A`
-with `ℓ^ℓ a = b^ℓ`, there is a unique `c ∈ A` with `a = c^ℓ`, `b = ℓc`. A reduced ring `A` with
-finitely many minimal primes and total ring of fractions `Q(A)` is weakly normal if it is
-seminormal and, for every prime `ℓ`, every `x ∈ Q(A)` with `ℓx, x^ℓ ∈ A` lies in `A`. The three
-properties localize, so they extend to schemes. Define *IsSeminormalRing*,
+A ring `A` satisfies the square–cube condition if for all `a, b ∈ A` with `a³ = b²` there is a
+unique `c ∈ A` with `a = c²`, `b = c³`. It is absolutely weakly normal if it satisfies the
+square–cube condition and, for every prime `ℓ` and all `a, b ∈ A` with `ℓ^ℓ a = b^ℓ`, there is a
+unique `c ∈ A` with `a = c^ℓ`, `b = ℓc`. A reduced ring `A` with finitely many minimal primes and
+total ring of fractions `Q(A)` is weakly normal if it satisfies the square–cube condition and, for
+every prime `ℓ`, every `x ∈ Q(A)` with `ℓx, x^ℓ ∈ A` lies in `A`. The square–cube condition alone
+is seminormality, equivalent to the affine seminormality predicate of DiamondsAndVStacks D6.9
+(reducedness with this condition, its two variables exchanged); this section uses it only as a
+clause of these two definitions. Both properties localize, so they extend to schemes. Define
 *IsAbsolutelyWeaklyNormalRing*, *IsWeaklyNormalRing* and their scheme forms, and prove:
 (i) every scheme `X` has a universal homeomorphism `X^awn → X` from an absolutely weakly normal
 scheme, initial among universal homeomorphisms to `X`, through which every morphism from an
@@ -2732,12 +2739,18 @@ and descends along faithfully flat regular ones (AGLR, proof of Proposition 2.15
 to `A` and `B`. By (ii) and (iv), a finite birational universal homeomorphism from a reduced scheme
 onto `Spec A`, `A` weakly normal, Noetherian and `ℤ`-torsion-free, is an isomorphism; by (v) the
 hypothesis on an excellent `A` passes to and from its completions at maximal ideals (§0.21).
+On a reduced scheme of finite type over a perfect field of characteristic `p`, the scheme form of
+weak normality is §0.26's. There `ℓ` is a unit for `ℓ ≠ p` and `px = 0`, so the condition on
+primes says that each affine coordinate ring `A` contains every `x ∈ Q(A)` with `x^p ∈ A` (such an
+`x` lies in the normalisation): this is §0.26's criterion by `p`-th roots. It implies the
+square–cube condition: `a³ = b²` has a solution `c` in the product of fields `Q(A)`, `c^p` is a
+monomial in `a` and `b`, so `c ∈ A`, unique as `A` is reduced.
 
-*Needs:* §0.20, §0.21, §0.23; Mathlib `IsReduced`, `integralClosure`, `IsLocalization`.
+*Needs:* §0.20, §0.21, §0.23, §0.26; Mathlib `IsReduced`, `integralClosure`, `IsLocalization`.
 
 **Checks.**
-- `k[t², t³]` is not seminormal (`a = t²`, `b = t³`, `c = t`); for `char k = 0` its absolute weak
-  normalization is `k[t]`, inside the normalization as (iii) says.
+- `k[t², t³]` fails the square–cube condition (`a = t²`, `b = t³`, `c = t`); for `char k = 0` its
+  absolute weak normalization is `k[t]`, inside the normalization as (iii) says.
 - `𝔽_p[t]` is normal, hence weakly normal, but not absolutely weakly normal: `p^p·t = 0^p` and `t`
   is not a `p`-th power. As `𝔽_p → 𝔽_p[t]` is smooth and `𝔽_p` is absolutely weakly normal, (iv)
   and (v) need `ℤ`-torsion-freeness.
@@ -9937,6 +9950,9 @@ effectivity over adically complete rings (§4.24) in its §1.3; and the puncture
 of §4.25 in its §2.6. PrismaticCohomologyPartIII §6.36 uses the fppf-local splitting of §2.25 to
 show that the coboundary of the Bégueri resolution is fppf-locally surjective, and
 FlatCohomologyOfHenselianAndCompleteRings §§1.2 and 1.5 import that resolution.
+DiamondsAndVStacksPartII uses the G-rings of §0.32 in its D10.11, absolute weak normality and
+absolute weak normalization (§0.34) in its D10.13, and weak normality (§0.34) with the closed-point
+test of §0.33 in its D11.20.
 
 ## Scope and ownership
 
