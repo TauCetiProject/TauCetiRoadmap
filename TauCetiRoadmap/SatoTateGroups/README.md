@@ -1594,9 +1594,11 @@ case `K = k·(CM field)`. **Silverberg's bound**: `K ⊆ k(A[n])` for every `n �
 1992, Theorem 2.4: an automorphism of `A_k̄` acting trivially on `A[n]` fixes every endomorphism;
 proof through the finiteness of the torsion kernel and rigidity), so `K/k` is unramified at
 every prime of good reduction, with the Néron–Ogg–Shafarevich criterion consumed from *Néron
-models and semistable abelian varieties* Layer 5. For a `ℚ`-simple `GL₂`-type variety this is
-the endomorphism field of *Abelian varieties of GL₂-type* §1.4; prove the two agree. *Needs:* 8.1, A6.7,
-A3.2 (torsion), NeronModelsAndSemistableAbelianVarieties Layer 5.
+models and semistable abelian varieties* Layer 5. For a `ℚ`-simple `GL₂`-type variety over `ℚ`,
+the field `E_A = End⁰_ℚ(A)` of *Abelian varieties of GL₂-type* §1.4 is in general not `K`:
+prove that `End.baseChange` identifies it with the subalgebra of `geomEnd⁰ A` fixed by
+`Gal(K/ℚ)` (Galois descent, 8.1). *Needs:* 8.1, AbelianSchemesAndArithmeticModuli §A6.7,
+AbelianSchemesAndArithmeticModuli §A3.2 (torsion), NeronModelsAndSemistableAbelianVarieties Layer 5.
 
 The required API includes:
 
@@ -1612,8 +1614,9 @@ The required API includes:
   intermediate field.
 - (characterisation) `L ⊇ K` iff `End (A.baseChange L) = geomEnd A`: for `27.a`, true for
   `L = ℚ(√−3)` and false for `L = ℚ`.
-- (compatibility) on a `ℚ`-simple `GL₂`-type variety it is the endomorphism field of
-  *GL₂-type* §1.4.
+- (non-example) `K` is not the field `E_A` of *GL₂-type* §1.4: for `J₀(23)`, `K = ℚ` while
+  `E_A = ℚ(√5)`, all of `geomEnd⁰ A`; for `27.a`, `K = ℚ(√−3)` while `E_A = ℚ`, the part of
+  `geomEnd⁰ A ≅ ℚ(√−3)` fixed by complex conjugation.
 - (non-example) the quadratic twist `A = E × E^{(d)}` of a non-CM elliptic curve `E/ℚ` by a
   non-square `d`: `endField E = endField E^{(d)} = ℚ`, but the twisting isomorphism
   `E_ℚ̄ ≅ E^{(d)}_ℚ̄` is defined over `ℚ(√d)` and not over `ℚ`, so `endField A = ℚ(√d) ⊋ ℚ·ℚ`;
@@ -1664,8 +1667,8 @@ R`, the LMFDB's `real_geom_end_alg` strings) and `RealEndTypeThreefold` (fourtee
 `M_2(ℂ)`, `M_2(ℝ)`, `ℂ × ℂ`, `ℂ × ℝ`, `ℝ × ℝ`, `ℝ` (existence and uniqueness are the enumeration
 above), and the geometric description of each case (square of a CM curve; square of a non-CM
 curve or QM surface; product of non-isogenous CM curves or simple quartic CM; CM times non-CM;
-product of non-isogenous non-CM curves or RM; generic). *Needs:* 8.3, A6.14–A6.15, A6.17,
-M0.1–M0.2.
+product of non-isogenous non-CM curves or RM; generic). *Needs:* 8.3, AbelianSchemesAndArithmeticModuli §§A6.14–A6.15, AbelianSchemesAndArithmeticModuli §A6.17,
+PELModuli §§M0.1–M0.2.
 
 **Geometric restriction target.** For a geometrically simple abelian variety of dimension
 at most three over a characteristic-zero field, prove the Hodge-theoretic restrictions on
@@ -1725,7 +1728,7 @@ Shimura curve of `B` has no real points forbids (Shimura 1975), so `End(A)_ℝ �
 between `M_2(ℚ)` and `B`; and a
 `ℚ`-simple CM surface over `ℚ` has `End⁰` imaginary quadratic at most, never the quartic CM
 field, because the CM type is not defined over `ℚ` (FKRS §4.3 case D). *Needs:* 8.3–8.4,
-M0.2, A6.17, EllipticCurves Layer 1.
+PELModuli §M0.2, AbelianSchemesAndArithmeticModuli §A6.17, EllipticCurves Layer 1.
 
 The required API includes:
 
@@ -1836,7 +1839,7 @@ that `ρ` lands in `GSp(V_ℓ, ψ)` for a polarization-adapted symplectic basis;
 (cyclotomic character)` and the image `ρ(G_k^1) ≤ Sp(V_ℓ)`. Faltings' theorem
 `End⁰(A) ⊗ ℚ_ℓ = End_{G_k}(V_ℓ)`, for `A` over any number field `k` and hence over every finite
 extension of it, is consumed from *Faltings finiteness and isogeny theorems* R28.4.5 (Satz 4) and
-its `Hom` form R28.4.6. *Needs:* A4.1, A3.5–A3.7, Tau Ceti `TateModule/*`,
+its `Hom` form R28.4.6. *Needs:* AbelianSchemesAndArithmeticModuli §A4.1, AbelianSchemesAndArithmeticModuli §§A3.5–A3.7, Tau Ceti `TateModule/*`,
 FaltingsFinitenessAndIsogenyTheorems R28.4.5–R28.4.6.
 
 **Checks.**
@@ -1972,7 +1975,7 @@ the decomposable Lefschetz group over the endomorphism field; its identity compo
 is L(A). Connectedness is an additional hypothesis, not a definitional identification. The
 theorem that these hypotheses hold for `g ≤ 3` (FKRS 2.16(b), Banaszak–Kedlaya Theorem 6.10,
 resting on Deligne's `G_ℓ^{Zar,0} ⊆ MT(A) ⊗ ℚ_ℓ`, on the Mumford–Tate conjecture for `g ≤ 3`
-and on Faltings) is 9.10. *Needs:* 9.2–9.3, A4–A5.
+and on Faltings) is 9.10. *Needs:* 9.2–9.3, AbelianSchemesAndArithmeticModuli Layers A4–A5.
 
 The required API includes:
 
@@ -2031,7 +2034,7 @@ the degree-one coefficient `−a_𝔭` of Mathlib's `WeierstrassCurve.localPolyn
 `1 − a_𝔭 T + q T²` of that model, with `q = #𝔽_𝔭`. (FKRS Definition 2.9 takes the semisimple part,
 and its Remark 2.10 expects `g_𝔭` to be semisimple; for abelian varieties it is, since
 `ρ(Frob_𝔭)` acts semisimply on `V_ℓ` (9.2; *Abelian schemes* A6.21), so the class is that of
-`q^{−1/2} g_𝔭` itself.) *Needs:* 9.3, A6.11, DeligneWeightsAndPurity, Tau Ceti
+`q^{−1/2} g_𝔭` itself.) *Needs:* 9.3, AbelianSchemesAndArithmeticModuli §A6.11, DeligneWeightsAndPurity, Tau Ceti
 `HasseBound.lean`.
 
 The required API includes:
@@ -2176,7 +2179,7 @@ non-CM elliptic curves, Chi's concluding remark for simple varieties of prime di
 products of elliptic curves, and its Lemma 6.9 for `E × B`, with Faltings for the semisimplicity
 and the commutant); and the twisted-Lefschetz construction. Consequences for `g ≤ 3`: every theorem of 9.5–9.8 stated under
 the hypotheses holds unconditionally, `ST(A)/ST(A)⁰ ≅ Gal(K/k)`, and `ST(A)⁰` is determined by
-`End(A_k̄)_ℝ` through 8.4. *Needs:* 9.4, A4–A5, FaltingsFinitenessAndIsogenyTheorems R28.4.5; AutomorphicBundles §§1.2–1.3;
+`End(A_k̄)_ℝ` through 8.4. *Needs:* 9.4, AbelianSchemesAndArithmeticModuli Layers A4–A5, FaltingsFinitenessAndIsogenyTheorems R28.4.5; AutomorphicBundles §§1.2–1.3;
 ShimuraData §1.2; 8.4.
 
 **Checks.**
@@ -2820,11 +2823,12 @@ connected Galois monodromy using Deligne's finite-action theorem.
   rational endomorphism algebras (8.4–8.5).
 - From *Abelian varieties of GL₂-type and modularity of ℚ-curves*: `End0 A = ℚ ⊗[ℤ] End A` as
   the rational endomorphism algebra and `IsSimpleOverQ`, the primitive/power dichotomy (§1.2,
-  GT.1/primitive), the endomorphism field of a `ℚ`-simple `GL₂`-type variety (§1.4) with the
+  GT.1/primitive), the field `E_A = End⁰_ℚ(A)` of a `ℚ`-simple `GL₂`-type variety (§1.4) with the
   alternative `totallyRealOrCm` (§1.5), and ℚ-curves as `IsGeometricQCurve` (§5.1). This
-  roadmap's endField (8.2) is the general endomorphism field of any abelian variety over any
-  field of characteristic zero; its restriction to a `ℚ`-simple `GL₂`-type variety is that
-  roadmap's field of §1.4, and the agreement is a stated milestone, not an assumption.
+  roadmap's endField (8.2) is the field of definition of the geometric endomorphisms of any
+  abelian variety over any field of characteristic zero, not `E_A` (for `J₀(23)` they are `ℚ`
+  and `ℚ(√5)`); that `End.baseChange` identifies `E_A` with the subalgebra of `geomEnd⁰ A` fixed
+  by `Gal(endField A/ℚ)` is a stated milestone of 8.2, not an assumption.
 - From *Modularity and Langlands extensions*: the determinant kernel `{g ∈ U(2) : det(g)^a = 1}`
   on `Matrix.unitaryGroup (Fin 2) ℂ`, with its compactness and its conjugacy classes `[π_v]`
   (§4.39, the Sato–Tate group of a non-CM `GL₂` representation whose central character has
@@ -2846,9 +2850,10 @@ connected Galois monodromy using Deligne's finite-action theorem.
   Tate module, and the Frobenius and infinity-type identities: for a CM elliptic curve over a
   field containing the CM field, `V_ℓ(E) ⊗ ℚ̄_ℓ = ψ ⊕ ψ̄` and `a_𝔭 = ψ(𝔭) + ψ̄(𝔭)` with
   `|ψ(𝔭)| = N𝔭^{1/2}` (Deuring).
-- From [Chebotarev](../Chebotarev/README.md): natural density of the primes with prescribed
-  Frobenius in a quadratic extension (Layer 14) and the Tauberian theorem `wienerIkehara` it
-  consumes from Arithmetic Dirichlet Series (Layer 12).
+- From [Chebotarev](../../Completed/Chebotarev/README.md): natural density of the primes with prescribed
+  Frobenius class in a finite Galois extension (Layer 14; quadratic in 10.6), and the Tauberian
+  theorem `wienerIkehara` of Arithmetic Dirichlet Series Layer 9, which Chebotarev Layer 12
+  applies.
 - From *Deligne weights, purity and the Weil bounds*: Zariski density of open subgroups of
   `Sp(V)(ℚ_ℓ)` (§2.2) and the Weil bound for the Frobenius eigenvalues of an abelian variety over
   a finite field (absolute value `q^{1/2}`), used in 9.2 and 9.6; and the finite-field

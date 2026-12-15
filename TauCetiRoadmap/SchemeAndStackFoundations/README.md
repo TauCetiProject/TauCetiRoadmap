@@ -25,7 +25,7 @@ hypotheses.
 
 | Layer | Title | What it delivers |
 |---|---|---|
-| [0](#layer-0-schemes-and-morphisms) | Schemes and morphisms | direct-image algebras and the comparisons of the relative Proj, coherent extension and Hartogs, dimension theory and limits, henselian pairs, unibranch criteria, the Hartogs characterisation of `(S_2)`, CM- and `(S_n)`-quasi-excellence, Nagata, J-2 and excellent rings, the perfection of schemes, étale topological invariance (§0.23a), ideal-sheaf comparisons; over Tau Ceti's catenary, Cohen–Macaulay, Japanese and Nagata, universal-homeomorphism, perfect-scheme, Frobenius (§0.29) and normal-scheme (§0.30) packages |
+| [0](#layer-0-schemes-and-morphisms) | Schemes and morphisms | direct-image algebras and the comparisons of the relative Proj, coherent extension and Hartogs, dimension theory and limits, good reduction at almost all primes and Zariski density of infinite families of divisors (§§0.9a–0.9b), henselian pairs, unibranch criteria, the Hartogs characterisation of `(S_2)`, CM- and `(S_n)`-quasi-excellence, Nagata, J-2 and excellent rings, the perfection of schemes, étale topological invariance (§0.23a), ideal-sheaf comparisons; over Tau Ceti's catenary, Cohen–Macaulay, Japanese and Nagata, universal-homeomorphism, perfect-scheme, Frobenius (§0.29) and normal-scheme (§0.30) packages |
 | [1](#layer-1-descent-algebraic-spaces-and-stacks) | Descent, algebraic spaces and stacks | fpqc/fppf descent, algebraic spaces, group spaces, groupoids, torsors and quotients, algebraic and Deligne–Mumford stacks, moduli spaces, Galois gerbs |
 | [2](#layer-2-sites-and-scheme-cohomology) | Sites and scheme cohomology | site cohomology and torsors, quasi-coherent cohomology and supports, topology comparisons, the Nisnevich site, pro-étale site foundations, coherent duality, Brauer groups, equivariant cohomology |
 | [3](#layer-3-curves-divisors-and-picard-objects) | Curves, divisors and Picard objects | genus checks, degrees and duality for vector bundles on curves, Picard groups, groupoids, norms and torsors, Picard stacks and Abel maps |
@@ -40,320 +40,26 @@ Build the site and cohomology inputs §§2.1–2.3,2.6,2.9,2.12,2.10–2.11 befo
 §4.12's Chow lemma; its strict-transform package uses
 supported sections and the existing blow-up API. In Layer 5, build pushforward, flat
 pullback and localization (§5.2), then projective bundles (§5.4), then the affine-bundle
-isomorphism of §5.2, then Gysin maps and products (§§5.5–5.6). The blow-up decomposition
+isomorphism of §5.13, then Gysin maps and products (§§5.5–5.6). The blow-up decomposition
 of §5.7 precedes GRR (§5.8).
 
-## Scope and ownership
+## How to read the build
 
-The geometric operations on Chow groups graded by absolute closure dimension
-are restricted to schemes locally of finite type over a fixed field, with maps over
-that field (§5); the Chow carriers themselves are Tau Ceti's, defined for every locally
-Noetherian scheme (§5.1). General bases, including DVRs, need a different grading and are
-outside this API. Section 4.6 uses Mathlib's two-term cotangent complex for algebra
-lift classes with an existing flat lift. The non-affine Brauer comparison of §2.22 includes
-the construction of the gerbe of local splittings.
-
-
-**This roadmap owns** the shared scheme-, space-, site- and coherent-sheaf foundations that the
-pinned libraries lack: the comparisons of Tau Ceti's relative Proj (base change, Veronese, closed
-immersions, the finitely generated case), the extension of finite-type, finitely presented and
-coherent modules, henselian pairs over Tau Ceti's henselization (the henselization at a point of a
-scheme, integral base change, the finite étale equivalence and Elkik's lifting), the unibranch
-criteria, the Hartogs characterisation of `(S_2)`, CM- and `(S_n)`-quasi-excellence, the Nagata
-theorems beyond Tau Ceti's predicates, the J-2, quasi-excellent and excellent predicates with their
-theorems, the perfection of schemes, the
-universal-homeomorphism equivalence of small étale sites (§0.23a),
-the remaining statements on Tau Ceti's scheme Frobenius (§0.29),
-the ideal-sheaf comparison API, algebraic spaces beyond Tau Ceti's predicate with their small étale sites,
-group algebraic spaces, groupoids, torsors and their classes, categorical and geometric quotient predicates,
-projective quotients by finite groups, algebraic stacks, moduli spaces, Galois gerbs, the
-functoriality of sheaf cohomology on sites, the comparison of the topologies of a scheme with the coefficient sheaves `𝔾_a`, `𝔾_m`, `μ_n`, the
-Nisnevich site, the pro-étale site foundations (replete topoi, w-contractible covers,
-left-completeness), coherent Grothendieck duality in the generality of the Stacks Project, the Brauer
-group of a scheme, abelian-extension boundaries, equivariant sheaf cohomology, the curve and Picard theory that no curve roadmap
-states, formal deformation theory with elementary obstruction theories, adic thickening systems, coherent existence and algebraization of compatible morphisms,
-strict transforms and alterations, the moduli stack of stable pointed curves, the operations on Tau
-Ceti's Chow groups,
-Chern classes, refined Gysin maps, intersection products, a K-theoretic pushforward for
-Riemann–Roch, and surfaces. Formal geometry here uses chosen ideals and level-preserving adic thickening
-systems. Comparison with the category of topologically locally ringed formal schemes and
-independence from ideals of definition are outside this scope. Polarized algebraization of
-formal schemes and a category equivalence for polarized systems are also outside this scope.
-
-**Owned elsewhere and consumed here.** The following objects have one owner; this roadmap states
-comparisons to them and never a second carrier.
-
-- *Sheaves of modules, locally free sheaves, tensor, dual, determinant, symmetric and exterior
-  powers, quasi-coherent algebras, relative Spec and its anti-equivalence, graded algebras and the
-  symmetric algebra*: Tau Ceti `TauCeti.AlgebraicGeometry.QuasicoherentAlgebra`,
-  `CategoryTheory.CommMon.relativeSpec`, `TauCeti.AlgebraicGeometry.relativeSpec`,
-  `SheafOfModules.dual`, `SheafOfModules.monoidalClosed`, and
-  [AlgebraicVectorBundles](../AlgebraicVectorBundles/README.md) Layers L0A–L2B. A finite locally
-  free sheaf of rank `r` is Mathlib's `SheafOfModules.IsLocallyFree` together with
-  AlgebraicVectorBundles L0B's rank predicate; the degree theory of Layer 3 and the Chern classes
-  of Layer 5 are stated on that predicate. That predicate is Tau Ceti's
-  `FiniteLocallyFreeSheaf.isConstantRank X r` (`TauCeti/AlgebraicGeometry/VectorBundle/FixedRank.lean:52`),
-  and `Suggested.lean` takes bundles of rank `r` as objects of its full subcategory
-  `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank X r` (`:71`). AlgebraicVectorBundles
-  leaves projective bundles and Chern classes to successors; they are Layer 5 here.
-- *Relative Proj of a finitely generated graded quasi-coherent algebra, projective morphisms,
-  relative ampleness, the relative dualising sheaf of a proper flat finitely presented Gorenstein
-  curve (contract J-B / SR-2), the curve-family specialisations of coherent higher direct images and
-  base change (the general proper-coherence API is JacobianChallenge Layer C), finite
-  extensions of discrete valuation rings (`TauCeti.FiniteDVRExtension`), models over a discrete
-  valuation ring, nodal local models over a discrete valuation ring, prestable, semistable and
-  stable families, blow-ups, admissible blow-ups, strict transforms of closed subschemes along
-  blow-ups and intersection numbers on regular arithmetic surfaces, effective étale descent of
-  polarised schemes*: [StableReduction](../StableReduction/README.md) Layers 0–4. Layer 0 here
-  states relative Proj for an arbitrary graded quasi-coherent algebra with the comparison to
-  StableReduction's; Layer 4 states strict transforms along arbitrary modifications with the
-  comparison to StableReduction's along blow-ups, and the Noetherian-base nodal local structure with
-  the comparison to StableReduction's over a discrete valuation ring.
-- *Group objects* (the convention `GrpObj (Over.mk f)` in `Over S`), *finite locally free group
-  schemes, finite affine invariant quotients (`TauCeti.AffineInvariantQuotient.quotient` and
-  `.projection`), finite étale schemes and Galois sets, effective descent of affine schemes and
-  of finite locally free schemes along a faithfully flat morphism, polarised descent of projective
-  curves, Weil restriction, the
-  relative Grassmannian, the further properties of Tau Ceti's strict henselization and the openness
-  of the regular locus of a finite-type
-  scheme over an excellent base, the Artinian test algebras `ArtinianTestAlgebra` over `W(k)`,
-  coarse schemes of finite quotient problems*: [ModularCurves](../ModularCurves/README.md) Layers
-  0B–0G, 4D, 7D and 9D. ModularCurves consumes nothing from this roadmap, and none of these is an
-  input here: §0.10 uses Tau Ceti's strict henselization `TauCeti.StrictHenselization.algebra`, §1.1's descent of
-  quasi-coherent algebras gives the effective descent of affine schemes that Layer 1 uses, §4.14
-  states the relative Grassmannian of a locally free sheaf that Quot schemes need, and Tau Ceti
-  supplies the finite quotients of affine schemes. Group algebraic spaces here are `GrpObj` in
-  `Over h_S`; the comparison functor from group objects in `Over S` is a target of Layer 1.
-- *Invertible sheaves and the Picard group (`TauCeti.AlgebraicGeometry.LineBundleClass`, a
-  commutative group), coherent cohomology of a proper curve over a field with the genus,
-  Riemann–Roch and Serre duality for line bundles, relative cohomology and base change, the Picard
-  functor of a curve with a rational point, the Jacobian, Abel–Jacobi, the Picard–Brauer
-  obstruction*: [JacobianChallenge](../JacobianChallenge/README.md) Layers A–F. The theorem on
-  formal functions used by the Picard construction in its Layer C is owned here in §4.9,
-  at `TauCeti/AlgebraicGeometry/Cohomology/FormalFunctions.lean`, with shared API
-  `Scheme.Modules.Cohomology.formalFunctionsIso` (a proposed file and name; neither is in the pinned
-  libraries). Its coherent higher-direct-image
-  and finiteness theorems are inputs to that API; its Picard construction is a consumer.
-- *Function fields, places, divisors, `L(D)`, the genus, Riemann–Roch, the different and Hurwitz's
-  formula, constant-field extensions, the regular projective model of a function field and the
-  anti-equivalence with regular projective curves*: [AlgebraicCurves](../AlgebraicCurves/README.md)
-  Layers 0–12. Layer 3 here restates nothing of this; its Riemann–Hurwitz is the scheme form.
-  AlgebraicCurves comes later in the merge order and is not an input here: the comparisons of
-  Layer 3's scheme forms with its function-field forms (Hurwitz, constant-field extensions, the
-  dictionary of its Layer 12) are AlgebraicCurves 12E's.
-- *Brauer groups of fields, crossed products and `Br(K) ≅ H²(G_K, K^{s×})`
-  (`TauCeti.brauerCohomologyEquiv`), continuous Galois cohomology, Hilbert 90 for fields and Kummer
-  theory*: Tau Ceti, [ClassFieldTheory](../ClassFieldTheory/README.md),
-  [ProfiniteCohomology](../ProfiniteCohomology/README.md) and
-  [QuadraticFormInvariants](../QuadraticFormInvariants/README.md) Layer 7B.
-- *Exact categorical Grothendieck groups and resolution comparison*:
-  [GrothendieckEulerForms](../GrothendieckEulerForms/README.md) Layers 2–3,
-  implemented by `TauCeti.ExactK0`, `TauCeti.ExactK0.lift` and the resolution API.
-  Section 5.7 specializes these carriers to sheaves and constructs the geometric operations.
-
-The sites, the coefficient sheaves `𝔾_a`, `𝔾_m`, `μ_n`, Hilbert 90, the Kummer and Artin–Schreier
-sequences, `𝔾_m` on curves, Tsen and Brauer groups remain owned here, together with the Galois,
-limit, Hochschild–Serre, Gabber and hypercovering theorems for arbitrary abelian sheaves and the
-pro-étale site foundations. In particular, §§2.1–2.2 own `Sheaf.derivedPushforward`,
-`Sheaf.higherDirectImage` and `leray_spectral_sequence` for generic sites and abelian D⁺ complexes.
-Scheme compactifications, Nagata existence and common refinements are constructed downstream
-in EtaleCohomologyFoundations. The full cotangent complex, polynomial resolutions, general
-square-zero obstruction API and derived module algebra are constructed downstream in
-DerivedModuleAlgebra. These are client developments of the foundations here, not inputs to
-this roadmap. Section 2.19 constructs coherent upper shriek locally and compares it with
-any given open-proper factorization.
-Finite-module twists, finite and adic étale comparisons, trace formulas, complex comparison,
-Tate modules and étale cycle classes are downstream applications of these foundations;
-they are not prerequisites for any target here. Section 2.9 exports `muEtale`, and §2.11
-exports its Kummer sequence. The downstream twist owner identifies its degree-one twist
-with this sheaf for invertible order.
-
-**Already stated or built elsewhere.** The following are stated by another roadmap or built in the
-pinned libraries; each is cited where it lives and is not a target here.
-
-- Quasi-coherent algebras, relative Spec with its universal property, anti-equivalence, pullback and
-  base change, symmetric and graded algebras: Tau Ceti `TauCeti.AlgebraicGeometry.RelativeSpec.*`
-  (`CategoryTheory.CommMon.relativeSpec`, `relativeSpecToBase`, `isAffineHom_relativeSpecToBase`,
-  `isPullback_relativeSpecCover`, `TauCeti.AlgebraicGeometry.relativeSpecAffineIso`) and
-  AlgebraicVectorBundles L1A (`pullbackQuasicoherentAlgebra`), L1B (`relativeSpecHomEquiv`,
-  `relativeSpecEquiv`, `relativeSpecBaseChangeIso`) and L2A (`GradedQuasicoherentAlgebra`,
-  `symmetricAlgebra`, `gradedSymmetricAlgebra`; graded pieces `SheafOfModules.symmetricPower`).
-- The henselization of a pair, ind-étale algebras and the elementary permanence of henselian pairs:
-  Tau Ceti `TauCeti.Henselization.*` (`TauCeti/RingTheory/Henselization/`): the étale
-  neighbourhoods `IsNeighbourhood`, `Neighbourhood`, `neighbourhood_isFiltered`,
-  `neighbourhood_essentiallySmall`, the henselization `algebra I` with `extended I`, `stage`, the
-  instance `henselian`, the universal property `existsUnique_lift` (with `lift`) and
-  `bijective_algebraMap_of_henselianRing` (Stacks 0A02), the local case `existsUnique_isLocalHom`
-  (0A03), `algEquivOfHenselianRing` (a henselian pair is its own henselization, `Lift.lean:142`),
-  `henselianLocalRing` and `residueField_map_bijective` (along a maximal ideal the henselization is
-  a henselian local ring with the same residue field, `Local.lean:60`, `:85`), `map` with `map_id`
-  and `map_comp`, `quotient_bijective`, `extended_le_jacobson`,
-  `indEtale`, `quotientPowEquiv` and `completionEquiv` (0AGU), `isNoetherianRing` and
-  `faithfullyFlat_adicCompletion` (0AGV), `directLimitEquiv` (0A04), `algEquivOfRadicalEq` (0F0L) and
-  `quotientBaseChangeEquiv` (the quotient case of 0DYE); ind-étale algebras
-  `TauCeti.Algebra.IndEtale` with `of_etale`, `of_equiv`, `flat`, `baseChange`, `localization`
-  (`TauCeti/RingTheory/Etale/IndEtale.lean`) and `weaklyEtale` (`Etale/Weakly.lean`); henselian
-  pairs under surjections `RingHom.henselianRing_of_surjective`, products
-  `Ideal.henselianRing_pi_iff`, directed colimits `Ring.DirectLimit.henselianRing`, radicals
-  `Ideal.henselianRing_radical` and smaller ideals `Ideal.henselianRing_of_le`,
-  `Ideal.henselianRing_iff_quotient`, and the étale-section characterisation
-  `TauCeti.henselianRing_iff_forall_comp_surjective` with `TauCeti.HenselianRing.comp_bijective`
-  (Stacks 09XI (1)⇔(2); files `TauCeti/RingTheory/Henselian/`); the complete case is Mathlib's
-  `IsAdicComplete.henselianRing`. Citations of `Henselization.algebra`, `Henselization.extended`,
-  `Henselization.henselian`, `Henselization.existsUnique_lift` and
-  `Henselization.fixed_of_henselian` to §0.12 resolve to `TauCeti.Henselization.algebra`,
-  `extended`, `henselian`, `existsUnique_lift` and `bijective_algebraMap_of_henselianRing`. §§0.12–0.14
-  state what these lack.
-- The following objects are Tau Ceti's; the subsection named states what they lack. The algebra
-  `f_* O_X` (§0.1, `TauCeti/AlgebraicGeometry/Modules/Algebra/RegularFunctions.lean`); the morphism
-  properties of relative spectra (§0.2, `RelativeSpec/MorphismProperties.lean`); quasi-coherence of
-  kernels, cokernels, images, colimits and qcqs direct images, and the extension of quasi-coherent
-  modules and submodules along quasi-compact open immersions (§0.4,
-  `TauCeti/AlgebraicGeometry/Modules/Quasicoherent/`); local dimension and the dimension theory of
-  schemes locally of finite type over a field (§0.7, `TauCeti/Topology/KrullDimension/Local.lean`,
-  `Scheme/LocalDimension.lean`); étale coordinates of smooth morphisms (§0.8,
-  `TauCeti/AlgebraicGeometry/Morphisms/Smooth/EtaleCoordinates.lean`); Cohen–Macaulay schemes and
-  the annihilator ideal sheaf (§0.18,
-  `Scheme/CohenMacaulay.lean`, `Modules/Annihilator.lean`); perfect schemes (§0.24,
-  `Frobenius/Perfect.lean`); the quasi-coherent pseudofunctor (§1.1, `Descent/QuasicoherentSheaf.lean`);
-  cohomology pullback (§2.1, `TauCeti/CategoryTheory/Sites/SheafCohomology/Pullback.lean`); torsors and
-  `NonabelianH1` (§2.3, `TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor.lean`); slice-site
-  cohomology and the Godement resolution (§2.5, `SheafCohomology/Over.lean`,
-  `TauCeti/Topology/Sheaves/Godement.lean`); uniform vanishing of quasi-coherent cohomology (§2.6,
-  `Cohomology/QuasiSeparated.lean`); `𝔾_a`, `𝔾_m`, `μ_n` on the big site (§2.9,
-  `Sites/Big/StructureSheaf.lean`); repleteness (§2.17, `TauCeti/CategoryTheory/Limits/Replete.lean`);
-  global functions on geometrically integral schemes and the degree of bundles of constant rank
-  (§3.3, `Geometrically/GlobalSections.lean`, `VectorBundle/Degree.lean`). Base change of `Proj` and the
-  relative Proj with its twisting sheaves (§0.3,
-  `TauCeti/AlgebraicGeometry/ProjectiveSpectrum/BaseChange.lean`, `RelativeProj/`); pseudo-coherent
-  modules and module sheaves (§0.5, `TauCeti/Algebra/Module/PseudoCoherent/`,
-  `TauCeti/AlgebraicGeometry/Modules/PseudoCoherent/`); unibranch local rings and schemes and the strict
-  henselization (§0.10, `TauCeti/RingTheory/LocalRing/Unibranch.lean`,
-  `TauCeti/AlgebraicGeometry/Scheme/Unibranch.lean`, `TauCeti/RingTheory/StrictHenselization/`); catenary and
-  universally catenary rings (§0.16, `TauCeti/Order/Catenary.lean`, `TauCeti/RingTheory/Catenary.lean`,
-  `UniversallyCatenary.lean`); depth, Cohen–Macaulay modules and rings and Serre's conditions (§0.17,
-  `TauCeti/RingTheory/Depth/`, `CohenMacaulay/`, `SerreCondition/`); Japanese, universally Japanese and
-  Nagata rings (§0.20, `TauCeti/RingTheory/Japanese.lean`, `UniversallyJapanese.lean`, `Nagata.lean`);
-  geometric regularity, regular ring maps, the regular locus and G-rings (§0.21,
-  `TauCeti/RingTheory/RegularLocalRing/`); universal homeomorphisms (§0.23,
-  `TauCeti/AlgebraicGeometry/Morphisms/UniversalHomeomorphism.lean`); flat base change of annihilators and
-  cokernels (§0.27, `TauCeti/RingTheory/Flat/Annihilator.lean`); scheme Frobenius in characteristic `p`
-  (§0.29, `TauCeti/AlgebraicGeometry/Frobenius/`, `Scheme/Characteristic.lean`); normal schemes,
-  codimension-one points and ramification at a point, and regular quotients of regular local rings
-  (§0.30, `TauCeti/AlgebraicGeometry/Scheme/Normal.lean`, `Morphisms/CodimensionOne/`,
-  `Morphisms/RamificationIdx/`, `TauCeti/RingTheory/RegularLocalRing/Quotient.lean`); the algebraic-space
-  predicate (§1.3, `TauCeti/AlgebraicGeometry/AlgebraicSpace/Basic.lean`); thickenings (§4.1,
-  `Morphisms/Thickening.lean`); modifications (§4.11, `Morphisms/Modification/`); regular schemes,
-  resolution of curves and Serre's normality criterion (§4.13, `Scheme/Regular/`, `Normalization/`,
-  `TauCeti/RingTheory/SerreCondition/Normal.lean`); cycles of dimension `k`, rational equivalence and Chow
-  groups of locally Noetherian schemes (§5.1, `TauCeti/AlgebraicGeometry/Chow/`).
-- A connected locally Noetherian scheme with domain stalks is irreducible:
-  `TauCeti.AlgebraicGeometry.irreducibleSpace_of_connected_of_isDomain_stalk`, which with Mathlib's
-  `AlgebraicGeometry.isReduced_of_isReduced_stalk` and `isIntegral_of_irreducibleSpace_of_isReduced` gives the
-  integral case.
-- The sheaf of homomorphisms and the dual of an `O_X`-module: `SheafOfModules.monoidalClosed`,
-  `SheafOfModules.dual`, `SheafOfModules.ihomObjEquiv`, `ihomStalkEquiv`
-  (`TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Closed`, `.InternalHom.Basic`,
-  `.FinitePresentation`); quasi-coherence of the internal Hom from a finitely presented source is
-  AlgebraicVectorBundles L0B.
-- The Jacobson property of finite-type algebras and finiteness of residue fields of closed points:
-  Mathlib `isJacobsonRing_of_finiteType`, `finite_of_finite_type_of_isJacobsonRing`,
-  `AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace`, Tau Ceti
-  `AlgebraicGeometry.Scheme.finite_Γevaluation_of_isClosed`.
-- The colimit of an `𝔽_p`-algebra along Frobenius: Mathlib `PerfectClosure K p` with
-  `PerfectClosure.of`, `PerfectClosure.lift`, its `PerfectRing` instance and `IsPerfectClosure`.
-- Effective fpqc descent of affine schemes along one faithfully flat morphism and of finite locally
-  free schemes: ModularCurves 0E. Descent of quasi-projective schemes along finite locally free
-  coverings with a compatible ample sheaf: StableReduction Layer 2 and ModularCurves 0E.
-- Quotients of affine schemes by finite groups with the universal property, integrality and
-  surjectivity of the projection and the orbit description of fibres:
-  `TauCeti.AffineInvariantQuotient.quotient` and `.projection`
-  (`TauCeti.AlgebraicGeometry.Quotient.Affine`, `.FiniteGroup.Affine`) and ModularCurves 0C.
-- The cohomological Brauer group of a field as the Brauer group: `TauCeti.brauerCohomologyEquiv`
-  (`TauCeti.Algebra.CrossedProduct.Comparison`) and QuadraticFormInvariants Layer 7B; the
-  finite-field case `Subsingleton (BrauerGroup k)` is `TauCeti.subsingleton_brauerGroup_of_finite`.
-- The nonsingular projective model of a normal curve: AlgebraicCurves 12B–12C. On a proper integral
-  genus-one curve over `k` whose codimension-one local rings are discrete valuation rings, with `k`
-  integrally closed in `k(X)`, a Weil divisor of degree one is linearly equivalent to a point of
-  residue degree one:
-  `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.exists_linearlyEquivalent_ofPoint_of_genus_eq_one`
-  (`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/GenusOne.lean:147`); its function-field form, a
-  divisor of degree one on a function field of genus one is linearly equivalent to a place of degree
-  one, is `TauCeti.Divisor.exists_linearlyEquivalent_ofPoint_of_genus_eq_one`
-  (`TauCeti/FieldTheory/FunctionField/Elliptic/Basic.lean:97`). The line-bundle form is §3.2's
-  *genus_one_curves*.
-  The Picard–Brauer obstruction and its vanishing given a rational point: JacobianChallenge Layer D.
-  `Cl⁰(X) ≃ Pic⁰(X)`, `Pic⁰` as degree-zero divisors modulo principal divisors and `Pic(X)/Pic⁰(X) ≅
-  ℤ`: `SchemeWeilDivisor.classGroupPicZeroAddEquivPicZero`,
-  `weightedDegreeZeroQuotientAddEquivPicZero`, `picQuotientPicZeroAddEquivInt`
-  (`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PicZero`); the rational points of the Jacobian as
-  degree-zero line bundles given a rational point: StableReduction contract J-D.
-- Parameter spaces for subgroup schemes: ModularCurves 0G. The Grassmannian of a locally free
-  sheaf that Quot schemes need is stated in §4.14. Regularity of stalks of smooth schemes and of
-  blow-ups of nodes: `TauCeti.AlgebraicGeometry.isRegularRing_iff_isRegularLocalRing_stalk_Spec`,
-  `isRegularLocalRing_stalk_of_smooth`, `TauCeti.NodeAlgebra.isRegularLocalRing_stalk_blowup_iff`.
-  Density of the free locus: `Module.dense_interior_freeLocus_of_finiteType`.
-- The rank-one and curve cases of degrees and duality: `InvertibleSheaf.eulerDegree`,
-  `InvertibleSheaf.eulerCharBelow_eq_relativeDegree_add_one_sub_genus`,
-  `InvertibleSheaf.nonempty_cohomologyOneDualEquivCohomologyZero_tensor_dual`,
-  `SchemeWeilDivisor.classGroupAddEquivLineBundleClass`,
-  `SchemeWeilDivisor.relativeDegree_principalDivisor`, `TauCeti.length_quotient_span_pair_comm`, the
-  degree bounds of line bundles on smooth proper curves cited in §3.2 (`H¹ = 0` and
-  `h⁰ = deg + 1 − g` above `2g − 2`, effectivity from degree `g`, no sections in negative degree,
-  global generation from degree `2g` over an algebraically closed field), the degree of vector
-  bundles of constant rank with its additivity cited in §3.3, and the Hasse bound for elliptic
-  curves `WeierstrassCurve.hasse_bound`; Layer 3 and Layer 5 state only what these do not.
-- ModularCurves 7D's `ArtinianTestAlgebra` is the case `Λ = W(k)`, `k` algebraically closed, of
-  §4.2's Artinian coefficient category `C_Λ`; that identification is a comparison on the side of ModularCurves, which
-  comes later, and is not a target here.
-- Pieces that exist and are cited inside a kept target: Mathlib's `TensorProduct.AlgebraTensorModule.tensorQuotientEquiv` is
-  the affine case of §0.27; Mathlib's `Functor.relativelyRepresentable.of_diag`, `diag_iff`,
-  `respectsIso`, `MorphismProperty.relative.rep`, `relative_map_iff` and
-  `GroupExtension.rightHom_inl` are helper lemmas of §1.3 and §1.25;
-  Mathlib's `CategoryTheory.Sheaf.H'` (cohomology of an object of a site,
-  `Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.lean`) is an input of §2.5, and
-  `CategoryTheory.Sheaf.cohomologyPresheafObjIsoOverH` and
-  `TauCeti.Topology.subsingleton_H_succ_of_isFlasque` are helper lemmas of §2.5.
-
-**Interfaces consumed by the arithmetic roadmaps.** The crystalline, prismatic, analytic and ℓ-adic
-roadmaps consume this roadmap through comparison maps whose theorems they own; this roadmap fixes only
-its side of each interface. (i) Cohomology is Mathlib's `Sheaf.H` on the named site; the pro-étale
-ℓ-adic coefficient is `Scheme.ellAdicSheaf`, not a discrete constant sheaf; `Br′(X)` is the torsion of
-`H²_ét(X, 𝔾_m)`, distinct from the Azumaya Brauer group until §2.22's comparison applies
-(Bhatt–Scholze 2014, Def. 6.8.1, Lemma 6.8.2). (ii) Over `ℂ`, algebraic de Rham to Betti cohomology
-(Grothendieck 1966, Thm. 1′) and finite-coefficient étale to Betti cohomology with its relative form
-(SGA 4 XVI, Thm. 4.1) are taken on Layer 2's sites; over `ℝ` the Galois-equivariant Betti groups carry
-the sign twist (Benoist–Wittenberg 2020, §1.1; Benoist 2019, (1.1) and (2.16)). (iii) Let `A` be an adic space, `S` a scheme and
-`A → S` a morphism of locally ringed spaces. For schemes `X, Y` locally of finite type over `S`,
-a proper `S`-morphism `f : X → Y`, a torsion ring `Λ` and `K ∈ D⁺(X_ét, Λ)`, form
-`X^ad = X ×_S A`, `Y^ad = Y ×_S A` with site maps `φ_X, φ_Y`. The canonical map
-`φ_Y^* Rf_* K → Rf^ad_* φ_X^* K` is an isomorphism (R. Huber, *Étale Cohomology of Rigid Analytic
-Varieties and Adic Spaces*, setup 3.7.1, p. 225, Theorem 3.7.2, p. 226). This proper comparison
-allows arbitrary torsion coefficients, including residue-characteristic torsion; the bounded-below
-condition on `K` is part of the statement. The scheme–adic fibre products and site maps belong to
-the analytic roadmap, so this is a README-only interface here. Comparisons with diamonds in
-characteristic `p` are separate (Scholze 2017, §§26–27). (iv) `R lim_n RΓ_ét(X, ℤ/ℓⁿ)` with its Galois action is compared
-with pro-étale `ℤ_ℓ`-cohomology by derived completeness, and `lim H^q` replaces `H^q R lim` only under a
-stated `lim¹` vanishing (Bhatt–Scholze 2014, Def. 3.4.1, Prop. 3.4.2, Cor. 5.1.6). (v) Prismatic,
-crystalline and `A_inf` specializations (Bhatt–Scholze 2022, Thm. 1.8; Bhatt–Morrow–Scholze 2018,
-Thms. 14.3–14.5) and the `B_dR` comparison with its trace-normalized period line (Betts–Stix,
-Props. 3.19–3.21) are consumed with derived tensor products and Frobenius twists written out.
-(vi) Cycle classes `cl^r : CH^r(X) → H^{2r}_ét(X, Λ(r))`, `X` smooth over a perfect field and `n`
-invertible, are defined by the ℓ-adic roadmaps on §5.1 and §5.6 (Milne LEC, §23, Thm. 23.4), compatible
-with products, proper pushforward and Gysin maps.
-
-**Owned here for others.** Henselian pairs over Tau Ceti's henselization (§§0.12–0.14), the
-Hartogs characterisation of `(S_2)` (§0.17), CM- and `(S_n)`-quasi-excellence, quasi-excellence
-and excellence (§§0.19–0.21), site-cohomology functoriality and étale cohomology of limits (§§2.1, 2.15), the
-pro-étale site foundations (§2.17), Picard torsors (§3.6), adic thickening systems and algebraization of compatible morphisms
-(§§4.7–4.10), deformation functors and Schlessinger's theorem (§§4.3–4.5), Hilbert and Quot schemes
-and Chow's lemma (§§4.12, 4.14), the moduli stack of stable pointed curves with its finite projective
-cover (§4.15), de Jong's alterations (§§4.16–4.20), the theorem on formal functions (§4.9, consumed by
-JacobianChallenge Layer C), and projective bundles with the splitting principle (§5.4) are planned
-here for the roadmaps that import them. So are the strict local rings of schemes (§0.12, on Tau
-Ceti's strict henselization), the étale-site functor of a morphism (§0.23a), the sheaf functors
-`f^{-1} ⊣ f_*` of the small étale sites (§2.1), their slices (§2.5) and the single étale/pro-étale
-comparison `ν` with its change of coefficient universe (§2.10).
+The layer numbers organize the subject; the prerequisite stages above and each `*Needs:*`
+clause give the construction order. Layer 0 is scheme theory and commutative algebra on
+Mathlib's carriers and supplies every later layer. Layer 1 builds algebraic spaces on the big
+fppf site, then group spaces, torsors,
+quotients and stacks; it needs Layer 0 for quasi-affine morphisms (§0.2a, used by §§1.1a and 1.9a),
+for flat base change of direct-image algebras (§0.1, used by §1.1a) and for the henselian and excellent packages used in its examples. Layer 2 is the cohomology layer: its first half (§§2.1–2.17) is site-theoretic and needs
+Layer 1 only through the torsor carrier, its second half (§§2.18–2.23) is coherent and needs Layer 0's
+Cohen–Macaulay package (§§0.17–0.19). Layer 3 assembles the curve roadmaps and adds what they lack;
+it needs Layer 2's Hilbert 90 and duality. Layer 4 needs Layer 0 (excellence, henselian pairs), Layer 1
+(stacks, for the moduli of stable curves), Layer 2 (Ext groups and torsors of lifts) and Layer 3
+(Picard schemes of curves). Layer 5 needs Layer 0's relative Proj, Layer 2's coherent duality,
+Layer 3's degrees and Layer 4's blow-ups and deformation to the normal cone. Construction
+prerequisites can have higher subsection numbers; comparison-only references are identified
+as comparisons. In particular, construct groupoids before quotients, the Nisnevich site
+before topology comparisons, and homotopy invariance before refined Gysin maps.
 
 ## Conventions
 
@@ -397,279 +103,6 @@ comparison `ν` with its change of coefficient universe (§2.10).
    satisfies the definition, a degenerate or edge case, a false positive obtained by dropping one
    essential clause of the definition, and, where a carrier is shared with a library or another
    roadmap, a compatibility test against that carrier. A wrong definition fails at least one of them.
-
-## Exact supplier contracts
-
-- `SheafOfModules`, `SheafOfModules.toSheaf`, and `SheafOfModules.unit`,
-  `Mathlib/Algebra/Category/ModuleCat/Sheaf.lean`: the module carrier, its underlying abelian sheaf,
-  and the structure-sheaf module. §2.9 supplies the big-site section functor on these carriers.
-- `SheafOfModules.free`, `Mathlib/Algebra/Category/ModuleCat/Sheaf/Free.lean`, and
-  `Scheme.Modules.restrictFunctor`, `Mathlib/AlgebraicGeometry/Modules/Sheaf.lean`: finite free
-  terms and open restriction for §0.5's resolutions.
-- `DerivedCategory.Q`, `DerivedCategory.singleFunctor`,
-  `Mathlib/Algebra/Homology/DerivedCategory/Basic.lean`: localization and degree-zero complexes;
-  §2.18's pseudo-coherence criterion is a property of this existing derived category.
-- `Functor.mapDerivedCategory`, `Functor.mapDerivedCategoryCompIso`,
-  `Mathlib/Algebra/Homology/DerivedCategory/ExactFunctor.lean`: the derived functor of an exact
-  functor and its composition comparison; §2.18's derived restriction and its nested-open
-  comparisons are these, applied to `Scheme.Modules.restrictFunctor`.
-- `AlgebraicGeometry.Scheme.ord`, `Mathlib/AlgebraicGeometry/OrderOfVanishing.lean`: the
-  principal-divisor coefficients in §5.1. Rational equivalence additionally allows locally
-  finite families of integral closed subschemes.
-
-
-- `AlgebraicGeometry.Scheme.Modules.pullbackComp`, `Mathlib/AlgebraicGeometry/Modules/Sheaf.lean`:
-  composition of module-sheaf pullback functors; use it for the quasi-coherent restriction.
-
-- `AdicCompletion.flat_of_isNoetherian`, `Mathlib/RingTheory/AdicCompletion/AsTensorProduct.lean`:
-  flatness of the completion of a Noetherian ring, including the local-ring instances.
-- `TauCeti.AlgebraicGeometry.PureRelativeDimension`,
-  `TauCeti/AlgebraicGeometry/Morphisms/PureRelativeDimension.lean`: the dimension hypothesis for
-  flat pullback and its stability under base change.
-- `IsDiscreteValuationRing.eq_unit_mul_pow_irreducible`,
-  `Mathlib/RingTheory/DiscreteValuationRing/Basic.lean`: the nonzero DVR parameter
-  factorization. §4.18 additionally retains the zero branch, positivity in the maximal
-  ideal and the coordinate equivalence with the supplier's local model.
-- `TauCeti.NodeAlgebra`, `TauCeti/RingTheory/Node/Basic.lean`, and
-  `TauCeti.NodeAlgebra.jacobianQuotientEquiv`,
-  `TauCeti/RingTheory/Node/Jacobian/Locus.lean`: the model `uv=a` and its Jacobian
-  quotient `R/(a)`. The Lean statements of §4.18 use the defining polynomial quotient
-  `R[u, v]/(uv − a)` and its coordinate ideal directly.
-  StableReduction Layer 1 supplies the étale local charts with either `uv=0` or
-  `uv=π^n`, `n≥1`; §4.18 compares those charts and their completions with its
-  general local parameter.
-- `AlgebraicGeometry.AlgebraicCycle`,
-  `Mathlib/AlgebraicGeometry/AlgebraicCycle/Basic.lean`: cycles with locally finite support.
-  Tau Ceti's `TauCeti.AlgebraicGeometry.Chow.cyclesOfDimension` restricts this carrier to support of
-  one dimension (§5.1).
-
-`Submodule.baseChange_map` in `TauCeti/LinearAlgebra/TensorProduct/Submodule.lean`
-supplies compatibility of extension of submodules with linear-map images; §0.27 uses
-this theorem directly. `AdicCompletion.of_bijective` in
-`Mathlib/RingTheory/AdicCompletion/Basic.lean` supplies the canonical bijection for
-complete rings, including the rings of §4.2's category `Ĉ_Λ` and `AdicRing`.
-Recovering actual global sections of `Spf` additionally requires the formal-scheme
-comparison of §4.7.
-
-**From Mathlib** (`1b1ccf4b`). `AlgebraicGeometry.Scheme`, `Spec`, `Scheme.Opens`, `affineOpens`,
-`AffineZariskiSite`, gluing, `Limits.pullback` of schemes; the morphism classes `Flat`, `Smooth`,
-`SmoothOfRelativeDimension`, `Etale`, `IsProper`, `IsSeparated`, `IsFinite`, `IsDominant`,
-`IsClosedImmersion`, `IsOpenImmersion`, `IsAffineHom`, `LocallyOfFiniteType`,
-`LocallyOfFinitePresentation`, `LocallyQuasiFinite`, `QuasiCompact`, `QuasiSeparated`,
-`UniversallyClosed`, `Surjective`, `FormallyUnramified`, each with `IsStableUnderBaseChange` and
-`IsStableUnderComposition` instances; `Scheme.IdealSheafData` with `subscheme`, `subschemeι`,
-`comap`, `map`, `support`, `ker` and the product and power operations; `Scheme.Modules` with
-`SheafOfModules.IsQuasicoherent`, `IsFinitePresentation`, `IsLocallyFree`,
-`LocalGeneratorsData`, `Scheme.Modules.pullback`, `tilde`; `Scheme.functionField`, `Scheme.ord`,
-`AlgebraicCycle`, `AlgebraicCycle.map`; `Scheme.Hom.normalization`, `fromNormalization`,
-`residueField`, `residueFieldMap`, `finrank`, `residueDegree`; `Scheme.Birational`, `AffineSpace`;
-`Scheme.zariskiPrecoverage`, `etalePrecoverage`, `zariskiTopology`, `etaleTopology`,
-`fppfTopology`, `fpqcTopology`, `smallEtaleTopology`, `ProEt.topology`, `ellAdicSheaf`,
-`EllAdicCohomology`; `CategoryTheory.Sheaf.H`, `Sheaf.H.map`, `Sheaf.H.equiv₀`,
-`PresheafOfGroups.H1`, `MayerVietorisSquare`, `GrothendieckTopology.over`, `Functor.sheafPullback`,
-`sheafPushforwardContinuous`, `Presheaf.IsSheaf`, `IsLocallySurjective`; `Pseudofunctor`,
-`Pseudofunctor.IsStack`, `DescentData`, `CoGrothendieck`, `Functor.relativelyRepresentable` with
-`diag_iff`, `MorphismProperty.presheaf`, `relative`, `universally`, `IsLocalAtSource`,
-`IsLocalAtTarget`; `GrpObj`, `ModObj`, `MonObj`, `IsMonHom`, `CommMon`, `GradedObject`;
-`DerivedCategory`, `HasExt`, `Functor.rightDerived`, `CochainComplex`; `CommAlgCat`,
-`CommHopfAlgCat`, `Algebra.Etale`, `Algebra.FormallySmooth`, `Algebra.FiniteType`,
-`Module.FinitePresentation`, `Module.Flat`, `Module.Projective`, `IsAzumaya`, `BrauerGroup`,
-`HenselianRing`, `HenselianLocalRing`, `IsSepClosed`, `separableClosure`, `IsRegularRing`,
-`IsRegularLocalRing`, `RingTheory.Sequence.IsRegular`, `IsWeaklyRegular`, `ModuleCat.depth`,
-`Ideal.depth`, `IsLocalRing.depth`, `Ideal.height`, `ringKrullDim`, `topologicalKrullDim`,
-`Module.supportDim`,
-`AdicCompletion`, `IsAdicComplete`, `IsDiscreteValuationRing`, `Localization.AtPrime`,
-`integralClosure`, `IsIntegralClosure`, `PerfectClosure`, `PerfectRing`, `MvPowerSeries`,
-`PowerSeries`, `DualNumber`, `TrivSqZeroExt`, `GroupExtension`, `krullTopology`,
-`Field.absoluteGaloisGroup`, `localCohomology`, `CommRing.Pic`, `Proj`, `Proj.toSpecZero`,
-`GradedAlgebra`, `Submodule.baseChange`; `exists_integral_inj_algHom_of_fg` and
-`exists_finite_inj_algHom_of_fg` (`Mathlib/RingTheory/NoetherNormalization.lean`, Noether
-normalization over every field, with parameters that need not be linear in the generators),
-`AlgebraicIndependent`, `MvPolynomial.funext`, `AlgebraicGeometry.IsFinite.SpecMap_iff`. Everything
-named is used with its Mathlib meaning and never rebuilt.
-
-The local-cohomology supplier is `localCohomology` in
-`Mathlib/Algebra/Homology/LocalCohomology.lean`, with its colimit-of-Ext meaning;
-`localCohomology.isoSelfLERadical` and `localCohomology.isoOfSameRadical` already supply
-the Noetherian radical comparisons. §2.7 supplies comparison with geometric support,
-not another module local-cohomology functor. The affine Ext computations in §3.3 use
-`Ext` from `Mathlib/CategoryTheory/Abelian/Ext.lean`; global sheaf Ext uses
-`CategoryTheory.Abelian.Ext` from
-`Mathlib/Algebra/Homology/DerivedCategory/Ext/Basic.lean`.
-
-**From Tau Ceti** (`2fd255d9`). `TauCeti.AlgebraicGeometry.preservesFiniteLimits_tildeFunctor`
-(`TauCeti/AlgebraicGeometry/Modules/Tilde/Basic.lean`: `M ↦ M~` is left exact, so with Mathlib's
-right exactness it is exact and has `Functor.mapDerivedCategory`);
-`AlgebraicGeometry.Scheme.Modules.restrictFunctorAdditive` and
-`AlgebraicGeometry.Scheme.Modules.restrictFunctorIsRightAdjoint` (restriction of module sheaves
-along an open immersion is additive and a right adjoint; with Mathlib's left adjoint it is exact,
-which §2.18's `derivedRestrict` uses; `TauCeti/AlgebraicGeometry/Modules/Restriction/Basic.lean`,
-imported through `TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Kernels`);
-`TauCeti.AlgebraicGeometry.QuasicoherentAlgebra`,
-`CategoryTheory.CommMon.relativeSpec`, `CommMon.sectionsPresheaf`,
-`CommMon.isLocalization_basicOpen`; `Scheme.Modules.Cohomology`, `Scheme.Modules.eulerCharBelow`
-(`TauCeti/AlgebraicGeometry/Cohomology/EulerCharacteristic.lean`), `AlgebraicGeometry.Scheme.genus`
-(`TauCeti/AlgebraicGeometry/Cohomology/Genus.lean`, guarded by finite-dimensionality of
-`H¹(X, (InvertibleSheaf.trivial X).obj)`), `finrank_cohomology_zero_sub_one_eq_add`;
-`TauCeti.AlgebraicGeometry.InvertibleSheaf`,
-`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank` with `isConstantRank` and `pullback`
-(`TauCeti/AlgebraicGeometry/VectorBundle/FixedRank.lean`), `LineBundleClass` (with its `CommGroup` instance), `SchemeWeilDivisor`, `CartierDivisor`,
-`Scheme.CartierDivisor.principalSubgroup_eq_ker` and
-`Scheme.CartierDivisor.classGroupAddEquivLineBundleClass` (on an integral scheme, Cartier divisors
-modulo principal divisors are the line-bundle classes;
-`TauCeti/AlgebraicGeometry/CartierDivisor/ClassGroup.lean:61`, `:123`),
-`CodimensionOnePoint`, `SchemeWeilDivisor.toInvertibleSheaf`, `classGroupToLineBundleClass`;
-`AlgebraicGeometry.Scheme.Hom.functionFieldMap` with `eq_functionFieldMap_iff` (the map
-`K(Y) → K(X)` of a dominant morphism `X → Y` of irreducible schemes, the unique one compatible with
-the canonical morphisms from the spectra of the function fields;
-`TauCeti/AlgebraicGeometry/Morphisms/Dominant.lean:151`, `:170`), used in §3.3 and §4.16;
-`TauCeti.Model`, `genericFiber`, `specialFiberι`, `FiniteDVRExtension`;
-`TauCeti.CommHopfAlgCat.fppfQuotientSheaf`, `isPullback_fppfQuotientTorsor`,
-`TauCeti.ConstantGroup.groupScheme`, `linearlyReductiveAffineGroupSchemeProperty`;
-`TauCeti.AlgebraicGeometry.AbelianVariety` with `dim`; `TauCeti.derivationToTrivSqZeroExtEquivLift`
-(derivations `A → M` against points `A → TrivSqZeroExt B M` over the tower's point `A → B`; the
-dual-number case is `M = B`);
-`TauCeti.AffineInvariantQuotient.quotient` and `.projection`; `SheafOfModules.dual`, `monoidalClosed`;
-`TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf`;
-`TauCeti.IsIntegralClosure.finite_mvPolynomial_of_isPurelyInseparable`, `finite_of_injective`;
-`TauCeti.ScalarAut.instMulSemiringAction`; `TauCeti.brauerCohomologyEquiv`,
-`subsingleton_brauerGroup_of_finite`; `TauCeti.NodeAlgebra`; `TauCeti.Topology.subsingleton_H_succ_of_isFlasque`;
-`TauCeti.ringKrullDim_eq_of_injective_of_isIntegral_mvPolynomial`
-(`TauCeti/RingTheory/KrullDimension/FiniteType.lean`: an injective integral map from a polynomial
-ring in `s` variables forces Krull dimension `s`; §0.7a consumes it for its dimension clause);
-the henselization `TauCeti.Henselization.algebra I` of a pair `(R, I)` with `R : Type u` (an object of
-`CommAlgCat.{u} R`), `extended`, the instance `henselian`, `existsUnique_lift` (for every henselian
-pair `(S, J)` under `R`, in any universe, with `IS ⊆ J`, a unique `R`-algebra map `algebra I → S`
-carrying `extended I` into `J`), `bijective_algebraMap_of_henselianRing`, `existsUnique_isLocalHom`,
-`algEquivOfHenselianRing`, `henselianLocalRing`, `residueField_map_bijective`, `map`, `indEtale`,
-`quotientPowEquiv`, `completionEquiv`, `isNoetherianRing`,
-`faithfullyFlat_adicCompletion`, `quotientBaseChangeEquiv` (`TauCeti/RingTheory/Henselization/`),
-with no Noetherian hypothesis except in `isNoetherianRing` and `faithfullyFlat_adicCompletion`; `TauCeti.Algebra.IndEtale` (one universe for
-the base, the algebra and the indexing category) with `flat`, `baseChange`, `localization`;
-`TauCeti.henselianRing_iff_forall_comp_surjective`, `TauCeti.HenselianRing.comp_bijective`,
-`TauCeti.HenselianRing.bijOn_quotient_mk_isIdempotentElem`,
-`TauCeti.HenselianLocalRing.comp_bijective`, `RingHom.henselianRing_of_surjective`,
-`Ideal.henselianRing_pi_iff`, `Ring.DirectLimit.henselianRing` (directed systems of pairs over a
-nonempty directed preorder), `Ideal.henselianRing_radical`, `Ideal.henselianRing_of_le`
-(`TauCeti/RingTheory/Henselian/`); `TauCeti.StrictHenselization.lift`
-(`TauCeti/RingTheory/StrictHenselization/Lift.lean:105`: the `R`-algebra map from the strict
-henselization to a henselian local `R`-algebra `S` determined by an `R`-algebra map `Ω → κ(S)`),
-for §0.10; `AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSections_of_isQuasiSeparated`
-(`TauCeti/AlgebraicGeometry/Modules/Pullback/BaseChange.lean:506`: for `R → S` flat, `M`
-quasi-coherent on an `R`-scheme `X`, `g : X ×_R S → X` and `U ⊆ X` a quasi-compact quasi-separated
-open, `Γ(g⁻¹U, g^*M) = S ⊗_R Γ(U, M)`), for §§0.1, 0.11;
-`CategoryTheory.CommMon.relativeSpec_etale_iff`
-(`TauCeti/AlgebraicGeometry/RelativeSpec/MorphismProperties.lean:108`: `Spec_S(A) → S` is étale
-iff `A(U)` is étale over `O_S(U)` for every affine open `U`), for §0.2;
-`AlgebraicGeometry.Scheme.Modules.exists_isQuasicoherent_restrict_iso` and
-`exists_mono_restrict_iso_of_isQuasicoherent`
-(`TauCeti/AlgebraicGeometry/Modules/Quasicoherent/Extension.lean:51`, `:62`: along a quasi-compact
-open immersion `j : U → X`, every quasi-coherent `O_U`-module is `j^*G` for a quasi-coherent `G`,
-and every quasi-coherent submodule of `j^*G` is `j^*G'` for a quasi-coherent submodule `G' ⊆ G`;
-Stacks, Lemma 28.23.1 (01PE), parts (1) and (2)), for §0.4;
-`AlgebraicGeometry.SmoothOfRelativeDimension.exists_etale_affineSpace` and
-`AlgebraicGeometry.Smooth.exists_etale_affineSpace`
-(`TauCeti/AlgebraicGeometry/Morphisms/Smooth/EtaleCoordinates.lean:86`, `:98`: for `f : X → S`
-smooth of relative dimension `n`, respectively smooth, every point of `X` has an affine open
-neighbourhood `V` with an étale morphism `V → 𝔸^n_S` over `S`, for some `n` in the second case),
-for §0.8; `AlgebraicGeometry.FormallyUnramified.iff_formallyUnramified_fiberToSpecResidueField`
-(`TauCeti/AlgebraicGeometry/Morphisms/FormallyUnramified.lean:132`: a morphism locally of finite
-type is formally unramified iff each of its fibres over the residue fields of the target is), for §0.11;
-`TauCeti.Algebra.FormallyUnramified.ext_of_quotient_eq`
-(`TauCeti/RingTheory/Unramified/Diagonal.lean:86`: two algebra maps out of an essentially finite
-type unramified algebra that agree modulo an ideal contained in the Jacobson radical of the target
-are equal), for §§0.12–0.13; `TauCeti.Ring.IsJapanese.of_field`,
-`TauCeti.Ring.IsUniversallyJapanese.of_finiteType` and
-`IsUniversallyJapanese.of_forall_isIdempotentElem` (`TauCeti/RingTheory/Japanese.lean:210`,
-`UniversallyJapanese.lean:95`, `:140`: fields are Japanese, an algebra of finite type over a
-universally Japanese ring is universally Japanese, and a ring all of whose elements are idempotent
-is universally Japanese), for §0.20;
-`AlgebraicGeometry.Scheme.Hom.isCohenMacaulay_of_syntomic_of_field`
-(`TauCeti/AlgebraicGeometry/Morphisms/Syntomic/CohenMacaulay.lean:41`: a scheme syntomic of fixed
-relative dimension over a field is Cohen–Macaulay), for §0.18;
-`TauCeti.AlgebraicGeometry.SchPseudofunctor` (`TauCeti/AlgebraicGeometry/Stack/Basic.lean:37`: the
-pseudofunctors `LocallyDiscrete Scheme.{u}ᵒᵖ → Cat.{u, u + 1}`), for Layer 1 (its introduction and
-§1.18);
-`AlgebraicGeometry.Scheme.Modules.exists_subsingleton_cohomology`
-(`TauCeti/AlgebraicGeometry/Cohomology/QuasiSeparated.lean:169`: on a quasi-compact quasi-separated
-scheme, quasi-coherent cohomology vanishes above a bound independent of the module) and the
-twisting-sheaf cohomology of projective space in
-`TauCeti/AlgebraicGeometry/Cohomology/ProjectiveSpace/` and
-`TauCeti/AlgebraicGeometry/Cohomology/ProjectiveLine/NegativeTwist.lean`, for §2.6;
-`AlgebraicGeometry.Scheme.muToGm` (`TauCeti/AlgebraicGeometry/Sites/Big/StructureSheaf.lean:217`,
-the inclusion `μ_n → 𝔾_m`), for §2.9; and the declarations cited by name, file and
-line in §§0.1–0.5, 0.7, 0.10, 0.16–0.18, 0.20, 0.21, 0.23, 0.24, 0.27, 0.29, 0.30, 1.1, 1.3, 2.1, 2.3,
-2.5, 2.6, 2.9, 2.17, 3.1, 3.2, 3.3, 4.1, 4.11, 4.13, 5.1 and 5.9,
-with the hypotheses stated there. In particular, scheme Frobenius takes characteristic `p` as
-`(p : Γ(X, ⊤)) = 0` with `[Fact p.Prime]` and has absolute and relative maps with distinct codomains;
-normality is stalkwise; the ramification index at a point is Mathlib's `Ideal.ramificationIdx` of the
-stalk maximal ideal; and Chow groups are graded by `Order.height`.
-
-**From TauCetiRoadmap.AlgebraicVectorBundles**: L0A (monoidal closed `X.Modules`), L0B
-(`FiniteLocallyFreeSheaf`, `isFiniteLocallyFreeOfRank`, `rank`), L0C (`dual`, `determinant`,
-`symmetricPower`, `exteriorPower`), L1A–L1B (`pullbackQuasicoherentAlgebra`, `relativeSpecHomEquiv`,
-`relativeSpecEquiv`, `relativeSpecBaseChangeIso`), L2A (`GradedQuasicoherentAlgebra`,
-`gradedSymmetricAlgebra`). L2B's total space is built in Tau Ceti and consumed from there:
-`TauCeti.AlgebraicGeometry.totalSpaceScheme X : FiniteLocallyFreeSheaf X ⥤ AffineSchemeOver X`
-(`TauCeti/AlgebraicGeometry/VectorBundle/TotalSpace.lean:99`, `𝕍(E) = Spec_X (Sym E^∨)`, covariant in
-`E`), its points `totalSpaceHomEquiv` (`:130`, morphisms `T → 𝕍(E)` over `X` are sections of `q^* E`)
-and base change `totalSpaceSchemeBaseChangeIso` (`:229`), with the graded form
-`TauCeti.AlgebraicGeometry.totalSpace X : FiniteLocallyFreeSheaf X ⥤ GeometricVectorBundle X`
-(`TauCeti/AlgebraicGeometry/VectorBundle/Geometric.lean:221`) and `totalSpaceForgetIso` (`:248`:
-forgetting the grading of `totalSpace X` gives `totalSpaceScheme X`). `Suggested.lean` imports no
-roadmap module: its bundles of rank `r` are objects of Tau Ceti's `FiniteLocallyFreeSheaf.FixedRank X r`,
-whose defining predicate `isConstantRank X r` is the owner's rank predicate; the total space and
-projection of §§5.2–5.5 are Tau Ceti's `totalSpaceScheme`, and the finite-presentation condition is
-exactly the owner’s. **From StableReduction**: Layer 0 (`FamilyOfCurves`, relative dimension,
-models), Layer 1 (nodal families and the local normal form over a DVR, normalization, dual graphs),
-Layer 2 (coherent curve theory, the Gorenstein `ω_{X/S}`, projective morphisms and relative Proj of
-finitely generated algebras, relative ampleness, polarised descent), Layer 3 (prestable, semistable,
-stable and `n`-pointed families), Layer 4 (blow-ups, strict transforms along blow-ups, intersection
-numbers on arithmetic surfaces). **From JacobianChallenge**: C (coherence of `R^q f_* F` for `f`
-proper over a locally Noetherian base and `F` coherent, finiteness of `H^q(X, F)` over a Noetherian
-affine base, Stacks, Proposition 30.19.1 (02O5) and Lemma 30.19.2 (02O6); relative effective
-Cartier divisors and symmetric powers), D (Picard functor, `Pic⁰`, Picard–Brauer obstruction),
-E (abelian varieties), F (Abel–Jacobi). The objects of its Layers A–B and flat base change over an
-affine base are consumed from Tau Ceti, where they are built: `LineBundleClass`,
-`InvertibleSheaf.eulerDegree`, `Scheme.Modules.Cohomology`, `AlgebraicGeometry.Scheme.genus`,
-`InvertibleSheaf.eulerCharBelow_eq_relativeDegree_add_one_sub_genus` (Riemann–Roch for a line bundle
-on a proper integral curve with a rational point,
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/RiemannRoch/Basic.lean:263`),
-`nonempty_cohomologyOneDualEquivCohomologyZero_tensor_dual` (Serre duality for line bundles,
-`TauCeti/AlgebraicGeometry/LineBundle/SerreDuality.lean:105`), `FinitelyPresentedSheaf`,
-`homologyCechComplexIsoCohomology` (`Cohomology/Cech/Basic.lean:103`) and
-`bijective_cohomologyBaseChange` (`Cohomology/FlatBaseChange.lean:185`: `R' ⊗_R Hⁿ(X, M) ≅ Hⁿ(X_{R'}, M_{R'})`
-for `R → R'` flat, `M` quasi-coherent and `X` quasi-compact with affine diagonal). **From ClassFieldTheory** Layers 5 and 10 and **ProfiniteCohomology**
-Layers 9–10 (continuous cohomology, Hilbert 90 and Kummer theory for fields).
-
-### Scheme and site contracts owned here
-
-| Section | Interface and convention |
-| --- | --- |
-| §0.23a / `universalHomeomorphismEtaleEquivalence` | Scheme base change gives the equivalence of small étale sites, preserving and reflecting covers, with coherent composition and arbitrary base change. |
-| §0.12 / *Scheme.strictLocalRing* | The étale local ring at an unbundled geometric point `Spec (.of Ω) ⟶ S`, `Ω` separably closed, as the fibre of the étale structure presheaf; it is strictly henselian, and *Scheme.isHenselization_strictLocalRing* identifies it with Tau Ceti's strict henselization `TauCeti.StrictHenselization.algebra` of the Zariski local ring. |
-| §0.23a / `smallEtaleBaseChange` | Base change on Mathlib's small étale sites for every morphism of schemes: continuous, finite-limit preserving and pseudofunctorial; the universal-homeomorphism equivalence is this functor. |
-| §2.1 / *Scheme.etalePullback*, *Scheme.etalePushforward*, *Scheme.etaleAdjunction* | `f^{-1} ⊣ f_*` on `Sheaf (Scheme.smallEtaleTopology X) A` for `X : Scheme.{u}` and every `A` with `Category.{u} A`, colimits of size `u` and weak sheafification on `X_ét`; `f^{-1}` is exact for Grothendieck abelian `A`; no Noetherian, separatedness or finiteness hypothesis. |
-| §2.5 / *Etale.overEquiv* | The slice of the small étale site of `X` at `U` is the small étale site of `U.left`, as a site. |
-| §2.10 / *Scheme.toProEt*, *Scheme.proetalePushforward* | `ν^* ⊣ ν_*` between sheaves on the small étale and pro-étale sites, with coefficients in universe `u + 1` on the pro-étale side; coefficients change universe only in *Scheme.proetaleComparison*. |
-
-## How to read the build
-
-The layer numbers organize the subject; the prerequisite stages above and each `*Needs:*`
-clause give the construction order. Layer 0 is scheme theory and commutative algebra on
-Mathlib's carriers and supplies every later layer. Layer 1 builds algebraic spaces on the big
-fppf site, then group spaces, torsors,
-quotients and stacks; it needs Layer 0 only for the henselian and excellent packages used in its
-examples. Layer 2 is the cohomology layer: its first half (§§2.1–2.17) is site-theoretic and needs
-Layer 1 only through the torsor carrier, its second half (§§2.18–2.23) is coherent and needs Layer 0's
-Cohen–Macaulay package (§§0.17–0.19). Layer 3 assembles the curve roadmaps and adds what they lack;
-it needs Layer 2's Hilbert 90 and duality. Layer 4 needs Layer 0 (excellence, henselian pairs), Layer 1
-(stacks, for the moduli of stable curves), Layer 2 (Ext groups and torsors of lifts) and Layer 3
-(Picard schemes of curves). Layer 5 needs Layer 0's relative Proj, Layer 2's coherent duality,
-Layer 3's degrees and Layer 4's blow-ups and deformation to the normal cone. Construction
-prerequisites can have higher subsection numbers; comparison-only references are identified
-as comparisons. In particular, construct groupoids before quotients, the Nisnevich site
-before topology comparisons, and homotopy invariance before refined Gysin maps.
 
 ## Layer 0: schemes and morphisms
 
@@ -789,6 +222,75 @@ AlgebraicVectorBundles L1B.
 - For `A = O_S`, the inverse is the identity.
 - The inverse sends the zero module to zero.
 
+### 0.2a Quasi-affine morphisms
+
+Mathlib has quasi-affine schemes, `AlgebraicGeometry.Scheme.IsQuasiAffine X` (quasi-compact with
+`X.toSpecΓ` an immersion, then an open immersion; `Mathlib/AlgebraicGeometry/QuasiAffine.lean`,
+Stacks, Definition 28.19.1 (01P6)), but no quasi-affine morphisms. Define
+*AlgebraicGeometry.IsQuasiAffineHom* `f` for `f : X ⟶ S`: the preimage of every affine open of `S`
+is a quasi-affine scheme (Stacks, Definition 29.13.1 (01SK)), shaped like Mathlib's `IsAffineHom`,
+with a `HasAffineProperty` instance for the property `X.IsQuasiAffine` of the preimages, so that it
+is local on the target.
+
+For `f` quasi-compact and quasi-separated, define the canonical morphism
+*Scheme.Hom.toRelativeSpec* `f : X ⟶ f.pushforwardStructureAlgebra.relativeSpec` over `S`, the
+morphism corresponding to the identity of `f_* O_X` under Tau Ceti's universal property of relative
+Spec, `CommMon.relativeSpecLift (𝟙 f.pushforwardStructureAlgebra)`
+(`TauCeti/AlgebraicGeometry/RelativeSpec/UniversalProperty.lean:138`; the algebra is Tau Ceti's
+`Scheme.Hom.pushforwardStructureAlgebra`, quasi-coherent by
+`Scheme.Modules.isQuasicoherent_pushforward`, §0.1) (Stacks, Lemma 27.4.7 (01LY)). For `S` affine
+it is Mathlib's `X.toSpecΓ` under the identification of the relative spectrum over `S` with
+`Spec Γ(X, ⊤)`; for `f` affine it is the inverse of Tau Ceti's
+`Scheme.Hom.relativeSpecFunctionsToScheme` (`TauCeti/AlgebraicGeometry/RelativeSpec/Counit.lean:78`).
+
+Prove:
+
+- *isQuasiAffineHom_iff*: the conditions of Stacks, Lemma 29.13.3 (01SM) are equivalent: `f` is
+  quasi-affine; the preimages of the members of some affine open cover of `S` are quasi-affine; `f`
+  is quasi-compact and quasi-separated and its canonical morphism to the relative spectrum is a
+  quasi-compact open immersion; there is a quasi-coherent algebra `A` on `S` and a quasi-compact
+  open immersion `X ⟶ A.relativeSpec` over `S`.
+- The stability instances: a quasi-affine morphism is quasi-compact and separated (Lemma 29.13.2
+  (01SL)); composites (Lemma 29.13.4 (01SN)) and base changes (Lemma 29.13.5 (01SO)) of quasi-affine
+  morphisms are quasi-affine; quasi-compact immersions (Lemma 29.13.6 (02JR)) and affine morphisms
+  are quasi-affine; a morphism from an affine scheme is quasi-affine iff it is quasi-compact (Lemma
+  29.13.7 (01SP)); if `g ≫ h` is quasi-affine and `h` quasi-separated then `g` is quasi-affine
+  (Lemma 29.13.8 (054G)); over an affine `S`, `f` is quasi-affine iff `X.IsQuasiAffine`.
+- *IsQuasiAffineHom.of_locallyQuasiFinite*: a separated, quasi-compact morphism that is locally of
+  finite type and `LocallyQuasiFinite` is quasi-affine (Stacks, Lemma 37.43.2 (02LR)). This is
+  Mathlib's Zariski's Main Theorem: under these hypotheses `f.toNormalization` is an open immersion
+  (the instance in `Mathlib/AlgebraicGeometry/ZariskisMainTheorem.lean`), quasi-compact (instance in
+  `Mathlib/AlgebraicGeometry/Normalization.lean`), and `f.fromNormalization` is integral, hence
+  affine.
+- Descent of properties along fpqc morphisms, as instances of Mathlib's
+  `MorphismProperty.DescendsAlong P (@Surjective ⊓ @Flat ⊓ @QuasiCompact)` for `P` among
+  `@QuasiCompact` (Stacks, Lemma 35.23.1 (02KQ)), `@IsSeparated` (Lemma 35.23.6 (02KU), from
+  Mathlib's descent of universally closed morphisms) and quasi-affineness (Lemma 35.23.22 (02L7): by
+  flat base change of `f_* O_X`, §0.1's `pushforwardAlgebra_baseChange`, the canonical morphism to
+  the relative spectrum base-changes to the canonical morphism, and quasi-compact open immersions
+  descend). All three are local on the target, so Mathlib's instance deducing fppf descent from
+  fpqc descent (`Mathlib/AlgebraicGeometry/Morphisms/FlatDescent.lean`) gives the fppf forms.
+
+The effective descent of quasi-affine morphisms is §1.1a's.
+
+*Needs:* §0.1, §0.2, §0.6 (for the Hartogs Check); Tau Ceti `CommMon.relativeSpecLift`,
+`Scheme.Hom.pushforwardStructureAlgebra`, `Scheme.Modules.isQuasicoherent_pushforward`,
+`Scheme.Hom.relativeSpecFunctionsToScheme`; Mathlib `Scheme.IsQuasiAffine`, `IsAffineHom`,
+`HasAffineProperty`, `MorphismProperty.DescendsAlong`, `Scheme.Hom.toNormalization`,
+`Scheme.Hom.fromNormalization`, `LocallyQuasiFinite`.
+
+**Checks.**
+- Over a field `k`, `𝔸²_k ∖ {0} → Spec k` is quasi-affine and not affine: its global functions are
+  `k[x, y]` (Hartogs, §0.6), and its canonical morphism to the relative spectrum is the open
+  immersion into `𝔸²_k`, not an isomorphism.
+- `ℙ¹_k → Spec k` is quasi-compact and separated and not quasi-affine: its global functions are
+  `k`, so its canonical morphism to the relative spectrum is `ℙ¹_k → Spec k`, which is not an
+  immersion.
+- The affine line with doubled origin over `𝔸¹_k` is quasi-compact, étale (so locally of finite
+  type and `LocallyQuasiFinite`) and not quasi-affine, since it is not separated.
+- `∐_{n ∈ ℕ} Spec k → Spec k` is separated, locally of finite type and `LocallyQuasiFinite` and not
+  quasi-affine, since it is not quasi-compact. §1.1a handles such morphisms by gluing.
+
 ### 0.3 Proj, base change and the relative Proj
 
 Base change of `Proj` and the construction of the relative Proj are Tau Ceti's.
@@ -875,7 +377,7 @@ with no hypothesis on `X`, and are Tau Ceti's
 `AlgebraicGeometry.Scheme.Modules.exists_isQuasicoherent_restrict_iso` (with `G = j_*F`) and
 `AlgebraicGeometry.Scheme.Modules.exists_mono_restrict_iso_of_isQuasicoherent` (with `G'` equal to
 `G` over every open where the submodule is all of `j^*G`)
-(`TauCeti/AlgebraicGeometry/Modules/Quasicoherent/Extension.lean:51`, `:62`). A finite-type
+(`TauCeti/AlgebraicGeometry/Modules/Quasicoherent/Extension/Basic.lean:60`, `:71`). A finite-type
 quasi-coherent submodule of `j^*G` is `j^*G'`
 for a finite-type quasi-coherent submodule `G' ⊆ G` (Lemma 28.23.2 (01PF)); a finite-type
 quasi-coherent `F` extends to a finite-type quasi-coherent `G`, and a finitely presented `F` to a
@@ -1083,9 +585,12 @@ component geometrically irreducible, Lemma 33.8.16 (054R)); and `X` is geometric
 field an irreducible scheme is geometrically irreducible, Lemma 33.8.3 (020J), and for irreducible
 `X` the test can be made on the residue field of the generic point, Lemma 33.8.6 (054Q)). Prove
 `fibre_dimension_semicontinuity`: for `f : X → Y` locally of finite type, `x ↦ dim_x X_{f(x)}` is
-upper semicontinuous, and for `f` flat and locally of finite presentation the loci
-`{ x : dim_x X_{f(x)} ≤ n }` are open (Stacks, Lemmas 29.29.3 (02FY), 29.29.4 (02FZ), 29.29.5 (0A3V),
-29.29.6 (02G0)). Prove `fibre_dimension_formula`: for a dominant morphism `f : X → Y` of integral
+upper semicontinuous, that is the loci `{ x : dim_x X_{f(x)} ≤ n }` are open (Stacks, Lemma 29.29.4
+(02FZ)), and its value at `x` is that of the base change `X ×_Y Y' → Y'` along any `Y' → Y` at any
+point over `x` (Lemma 29.29.3 (02FY)); for `f` locally of finite presentation these opens are
+retrocompact (Lemma 29.29.6 (02G0)), and for `f` of finite type with `Y` quasi-compact the
+fibre dimensions are bounded (Lemma 29.29.5
+(0A3V)). Prove `fibre_dimension_formula`: for a dominant morphism `f : X → Y` of integral
 schemes of finite type over `k`, `dim_x X_{f(x)} ≥ dim X − dim Y` for every `x`, with equality on a
 dense open (Stacks, Lemma 33.20.4 (0B2L)). *Needs:* Mathlib `topologicalKrullDim`,
 `topologicalKrullDim_subspace_le`, `ringKrullDim`, `Algebra.trdeg`, `LocallyOfFiniteType`,
@@ -1241,7 +746,7 @@ and for `f` smooth at `x`, with `x` closed in its fibre and
 over `f(x)`, with `κ(s') ≅ κ(x)` over `κ(f(x))`, and a section whose value
 at `s'` maps to `x` (Stacks, Lemmas 37.38.5 (057G), 37.38.6 (055U)). *Needs:* §0.7; Tau Ceti
 `Smooth.exists_etale_affineSpace`; Mathlib `Flat`, `Smooth`, `SmoothOfRelativeDimension`, `Etale`,
-`AffineSpace`, `IsProper`, `Geometrically.Integral`.
+`AffineSpace`, `IsProper`, `GeometricallyIntegral`.
 
 **Checks.**
 - Over `S = Spec k[t]`, the morphism
@@ -1282,12 +787,389 @@ presentation over `κ(η)` with one of those properties, there is a dense open `
 is the limit of the principal opens `D(f)`, `0 ≠ f ∈ A`, with affine transition maps (Lemma 32.2.1
 (01YW), since the colimit of the `A_f` is the fraction field of `A`), so `finite_presentation_limits`
 applied to this system gives the model and its property over some `D(f)`. Prove `integral_point_descent`: for `X → S`
-separated of finite type with `S` Noetherian normal, an `S'`-point of `X` for `S'` the integral
-closure of `S` in a finite extension of its function field that is defined over the function field
-of `S` is an `S`-point (Klevdal–Patrikis 2024, Lemma 3.9 and footnote 8, p. 21). Prove
+separated of finite type with `S` Noetherian, normal and integral, an `S'`-point of `X` for `S'`
+the integral closure of `S` in a finite extension of its function field `K` that is defined over
+`K` is an `S`-point. Route: the closure `Z` of the `K`-point in `X` is the image of `S'`, which is
+integral over `S`, so `Z → S` is proper (Stacks, Lemma 29.42.9 (03GN); Mathlib
+`UniversallyClosed.of_comp_surjective`, applied to the surjection `S' → Z` and the integral
+`S' → S`) and quasi-finite (residue fields of points of `Z`, like those of `S'`, are algebraic over
+those of `S`), hence finite (EGA IV₃, Theorem 8.11.1, p. 41; Mathlib
+`IsFinite.of_isProper_of_locallyQuasiFinite`) and birational, hence an isomorphism as `S` is normal.
+Klevdal–Patrikis 2024, footnote 8 to Lemma 3.9, p. 21, treats the case `S = Spec O_E[1/N]` for a
+number field `E` and a Galois extension of `E`. Prove
 `projectiveLine_to_affine_constant`: every `S`-morphism from `ℙ^1_S` to an affine `S`-scheme factors
 through `S` (Stacks, Lemma 30.8.1 (01XT), case `q = 0, d = 0`: `Γ(ℙ^1_S, O) = Γ(S, O)`). *Needs:*
-§0.4; Mathlib `Limits`, `LocallyOfFinitePresentation`, `Scheme.Hom.normalization`.
+§0.4; Mathlib `Limits`, `LocallyOfFinitePresentation`, `Scheme.Hom.normalization`,
+`UniversallyClosed.of_comp_surjective`, `IsFinite.of_isProper_of_locallyQuasiFinite`.
+
+### 0.9a Good reduction at almost all primes
+
+This subsection turns §0.8's fibre loci and §0.9's limit descent into the statements used over
+number fields: a variety over the fraction field of an arithmetic ring has a model over a principal
+localization, the model's fibres keep the variety's properties at all but finitely many primes, and
+the same holds for morphisms, finitely many subschemes and finitely many open conditions. It ends
+with complete intersections in projective space, hypersurfaces among them, where an explicit
+certificate built from the maximal minors of the Jacobian names the bad primes. It owns no new carrier:
+models are schemes over `Spec R_f`, fibres are Mathlib's `Scheme.Hom.fiber`, and the reduction
+properties are Mathlib's morphism properties of `Scheme.Hom.fiberToSpecResidueField`.
+
+**Conventions of this subsection.** `R` is a Noetherian domain with fraction field `K`
+(`IsFractionRing R K`); the cases of interest are a Dedekind domain (the ring of integers
+`NumberField.RingOfIntegers K` of a number field, or its localization `O_{K,S}`) and a domain of
+finite type over `ℤ`. For `0 ≠ f ∈ R`, `R_f` is `Localization.Away f`, and `Spec R_f` is the open
+`D(f)` of `Spec R`. A *model* of a `K`-scheme `X` of finite type over `R_f` is a scheme
+`q : 𝒳 → Spec R_f` of finite presentation with an isomorphism `𝒳 ×_{R_f} K ≅ X` over `K`. For a
+point `s` of the base, the *reduction* of the model at `s` is the fibre `𝒳_s = q.fiber s` over
+`κ(s)`, through `q.fiberToSpecResidueField s`; the model has *good reduction at `s` for a property
+`P`* when `P (q.fiberToSpecResidueField s)`, and `s` is then a *good point*; the others are *bad*.
+At a maximal ideal `𝔭` of `O_K` above `p` this is reduction modulo `𝔭`. These words are relative
+to a chosen model. Absolute good reduction of a curve over the fraction field of a discrete
+valuation ring is the existence of a smooth proper model; for Weierstrass equations it is Mathlib's
+`WeierstrassCurve.HasGoodReduction` of a minimal equation (`W.minimal R`). The HyperellipticCurves
+roadmap (§3.5), a consumer of this roadmap, identifies it with its own HasGoodReduction for
+hyperelliptic equations of positive genus.
+SieveMethodsAndPrimePatterns §5.4 says "bad-reduction primes" for the bad maximal ideals of a fixed
+integral model, as here; its Lang–Weil estimate for a fixed model over `O[1/m]` rests on §0.8's
+`generic_fibre_spreading`, of which `exists_good_model` below is the form for models.
+
+Prove `exists_model` (spreading out): every `K`-scheme `X` of finite type has a model over some
+`R_f`; any two models become isomorphic over some `R_{ff'}`, compatibly with the identifications
+of their generic fibres; and every `K`-morphism `φ : X → Y` extends to a morphism of models over
+some `R_{ff'}`, uniquely after further shrinking. `Spec K` is the limit of the affine schemes
+`Spec R_f`, `0 ≠ f ∈ R`, along the localization maps, which are affine (Stacks, Lemma 32.2.1
+(01YW)), so this is §0.9's `finite_presentation_limits` (Stacks, Lemma 32.10.1 (01ZM)); it is
+§0.9's `spreading_out_models` with `U = D(f)` principal. Prove `model_inherits`: if `φ` (or the
+structure morphism `X → Spec K`) is affine, finite, unramified, a closed immersion, separated,
+flat, finite locally free, smooth, étale, an isomorphism, an open immersion, an immersion, a
+monomorphism, surjective, syntomic, proper, quasi-finite, or of relative dimension `d`, then so is
+its extension over some `R_{ff'}` (Stacks, Lemmas 32.8.2 (01ZN), 32.8.3 (01ZO), 32.8.4 (0C4W),
+32.8.5 (01ZP), 32.8.6 (01ZQ), 32.8.7 (04AI), 32.8.8 (06AC), 32.8.9 (0C0C), 32.8.10 (07RP),
+32.8.11 (081E), 32.8.12 (0EUU), 32.8.13 (0GTB), 32.8.14 (07RQ), 32.8.15 (07RR), 32.8.16 (0C3L),
+32.13.1 (081F), 32.18.2 (094M), 32.18.4 (0EY2), respectively). Smooth of relative dimension `d`
+is smooth together with relative dimension `d`. Each of these properties is stable under base
+change, so the extension's reduction at every point of `Spec R_{ff'}` has it.
+
+Geometric properties of the fibres are not limit properties of the morphism; they come from
+§0.8. Prove `exists_good_model`: for `X` of finite type over `K` that is geometrically reduced,
+geometrically irreducible, geometrically connected, geometrically integral, geometrically normal,
+smooth, of dimension `n`, smooth of relative dimension `d`, or proper (any finite conjunction),
+there is a model over some `R_f` all of whose reductions have the same properties. The first six
+are §0.8's `generic_fibre_spreading`, applied to a model: on an integral base the locus where the
+fibre has the property is constructible and contains the generic point, hence contains a dense
+open (Stacks, Topology, Lemma 5.15.15 (005K)), which contains a principal open `D(f)` of the
+affine base. Dimension is Stacks, Lemma 37.30.1 (05F7). Properness and smoothness of relative
+dimension `d` are `model_inherits`.
+
+On a Dedekind base the dense opens are the cofinite ones. Prove `finite_compl_of_isOpen`: for
+`R` a Dedekind domain, a nonempty open subset of `Spec R` contains the generic point and all but
+finitely many maximal ideals. Its complement is `V(I)` with `I ≠ 0`, since the nilradical of a
+domain is `0` and `Spec R` is irreducible, and a nonzero ideal of a Dedekind domain lies in only
+finitely many primes (Mathlib `Ideal.finite_factors`, or Krull dimension at most one with the
+Noetherian finiteness of minimal primes over `I`). Consequently (`goodReduction_almost_all`): for a
+number field `K`, a variety `X` over `K` with one of the properties of `exists_good_model` has a
+model over `O_K[1/f]`, and for all but finitely many rational primes `p` and every prime `𝔭 ∣ p` of
+`O_K` the reduction `X_𝔭` over the finite field `O_K/𝔭` has that property. In particular a smooth,
+proper, geometrically integral `K`-variety of dimension `n` has, for all but finitely many `𝔭`, a
+smooth, proper, geometrically integral reduction of dimension `n`. On the Lean side,
+`finite_setOf_not_good` states the smooth geometrically integral case for a scheme of finite
+presentation over a Dedekind domain. Prove `hasGoodReduction_of_model`: if `X` has a smooth proper
+model over `R_f`, `R` Dedekind, then for every maximal `𝔭 ∌ f` the base change of the model to the
+discrete valuation ring `R_𝔭` is a smooth proper model of `X`; for a Weierstrass equation `W` over `R` whose
+discriminant `Δ(W)` is a unit of `R_f`, `W` is minimal at every `𝔭 ∌ f` (its discriminant has
+valuation `0`) and satisfies Mathlib's `WeierstrassCurve.HasGoodReduction` there.
+
+Over a domain of finite type over `ℤ` the dense opens are not cofinite, but every large prime
+still appears in them. Prove `good_primes_of_finiteType`: for `R` a domain of finite type over
+`ℤ` with `ℤ → R` injective and a nonempty open `U ⊆ Spec R`, for all but finitely many primes `p`
+there is a maximal ideal `𝔪 ∈ U` with `p ∈ 𝔪` and `R/𝔪` a finite field of characteristic `p`. Route:
+`U` is quasi-compact (`R` is Noetherian), so its image in `Spec ℤ` is constructible (Chevalley,
+Stacks, Theorem 29.23.3 (054K); Mathlib `Scheme.Hom.isConstructible_image`) and contains the generic
+point, hence is cofinite by `finite_compl_of_isOpen`; for `p` in the image the fibre `U_p` is
+nonempty of finite type over `𝔽_p`, a closed point of `U_p` is closed in `Spec R` because `Spec R`
+is Jacobson and `U_p` is locally closed (Stacks, Topology, Lemma 5.18.5 (005X); Mathlib
+`IsJacobsonRing`), and its residue field is finite over `𝔽_p` (Mathlib
+`finite_of_finite_type_of_isJacobsonRing`). The pairs `(p, 𝔪)` are the "good reduction at a common
+prime `p`" of a finite collection of models over `R`.
+
+Morphisms of varieties. Prove `goodReduction_morphism`: for models `𝒳, 𝒴` of `K`-varieties `X, Y` and
+`φ : X → Y` over `K`, the extension `φ_f : 𝒳 → 𝒴` over some `R_f` has, at every point `s` of
+`Spec R_f`, a reduction `φ_s : 𝒳_s → 𝒴_s` with every property of `model_inherits` that `φ` has; if
+`X` and `Y` are geometrically integral and `φ` is dominant, then after shrinking every `φ_s` is
+dominant; and if the generic fibre of `φ` has dimension `e` at its generic point (`e = dim X − dim
+Y` by §0.7's `fibre_dimension_formula`), so does that of `φ_s`. Dominance: the image of `φ_f` is
+constructible and contains the generic point of `𝒴`, so contains an open `V` meeting the generic
+fibre of `𝒴`; the image of `V` in `Spec R_f` is constructible and contains the generic point, so
+for `s` in a dense open `V_s` is a nonempty open of the irreducible `𝒴_s`, contained in the image
+of `φ_s`. The fibre dimension is Stacks, Lemma 37.30.1 (05F7), applied to `φ_f` over `𝒴`.
+
+Finitely many subschemes and open conditions. Prove `goodReduction_configuration`: let `Z_1, …,
+Z_r ⊆ X` be closed subschemes, `U_1, …, U_t ⊆ X` opens and `x_1, …, x_u ∈ X(K)`. After shrinking
+there are a closed subscheme `𝒵_j ⊆ 𝒳` and an open `𝒰_l ⊆ 𝒳` with generic fibres `Z_j` and `U_l`
+(Lemmas 32.8.5 (01ZP) and 32.8.12 (0EUU) applied to the inclusions), each `𝒵_j` with the
+properties of `exists_good_model` that `Z_j` has, and sections `σ_i : Spec R_f → 𝒳` extending the
+`x_i`; and every relation among them of the following kinds that holds over `K` holds in every
+reduction: `Z_j ⊆ Z_k`, `Z_j ∩ Z_k = ∅`, `Z_j ∩ U_l ≠ ∅`, `x_i ∈ U_l`, `x_i ∉ Z_j`, `x_i ≠ x_{i'}`,
+and more generally emptiness or nonemptiness of any finite Boolean combination of the `Z_j` and
+`U_l`. The general statement is `exists_nonempty_open_fiber_nonempty_iff`: for `q : 𝒳 → S` quasi-compact and locally of
+finite presentation over an irreducible quasi-compact quasi-separated `S` and a constructible
+`E ⊆ 𝒳`, there is a nonempty open `U ⊆ S` with `E_s ≠ ∅ ⟺ E_η ≠ ∅` for every `s ∈ U`. Route: the
+image `q(E)` is constructible (Chevalley, Lemma 29.23.2 (054J)); if it contains `η` it contains a
+dense open (Lemma 5.15.15 (005K)), and otherwise its complement does. A Boolean combination of
+closed and open subschemes of finite presentation is constructible, as is the preimage `σ_i^{-1}`
+of one (Lemma 29.23.1 (054I)). Over a Dedekind base the relations therefore hold at all but finitely
+many primes.
+
+Constructibility of the good locus. Prove `goodLocus_constructible`: for `q : 𝒳 → S` of finite
+presentation, the set of `s ∈ S` at which `𝒳_s` is geometrically reduced, geometrically
+irreducible, geometrically connected, geometrically integral, geometrically normal, or smooth is
+locally constructible (§0.8's `fibre_locus_constructible`; EGA IV₃, Théorème 9.7.7, p. 79,
+Proposition 9.9.4, p. 93, and Corollaire 9.9.5, p. 94), as are the level sets of `s ↦ dim 𝒳_s` (Stacks, Lemma 37.30.3 (05F9)),
+of the number of geometrically irreducible components (Lemma 37.27.7 (055B)) and of the number of
+geometrically connected components (Lemma 37.28.6 (055I)), and the set where `𝒳_s` is smooth of
+relative dimension `d`. For the last, the sets
+`U_e = {x ∈ 𝒳 : dim_x 𝒳_{q(x)} ≤ e}` are open (Stacks, Morphisms, Lemma 29.29.4 (02FZ); EGA IV₃,
+Théorème 13.1.3) and retrocompact, `q` being locally of finite presentation (Lemma 29.29.6 (02G0)),
+so `U_{d−1} ∪ (𝒳 ∖ U_d)` (with `U_{−1} = ∅`) is locally constructible; the set is the smooth-fibre
+locus minus its image under `q`, which is locally constructible by Chevalley (Lemma 29.23.2
+(054J), applied over the affine opens of `S`). The smooth locus of `q` cannot replace the
+`U_e`: for `k[t, x] ⧸ (tx)` over `k[t]` every fibre is smooth, while `q` is smooth only over
+`t ≠ 0`. A finite intersection of these sets is locally
+constructible. For `S = Spec R` with `R` Dedekind, a constructible subset of `S` is either a
+finite set of maximal ideals or contains the generic point and is cofinite; so the set of good
+primes for any such property is finite or cofinite; it contains the generic point exactly when
+the generic fibre is good, and is then cofinite. (Over `ℤ_(p)`, the closed point
+`Spec 𝔽_p → Spec ℤ_(p)` has good set for geometric integrality the closed point, which is
+cofinite, and empty generic fibre.)
+
+Complete intersections with an explicit certificate. Fix `c ≤ n` and homogeneous
+`F = (F_1, …, F_c)` in `R[X₀, …, Xₙ]` of degrees `d_1, …, d_c`. The *projective complete
+intersection* `projectiveCompleteIntersection hF` is `Proj (R[X₀, …, Xₙ] ⧸ (F_1, …, F_c))`, graded by
+total degree; it is proper over `Spec R` (Tau Ceti's instance
+`IsProper (Proj I.quotientGrading ↘ Spec (.of R))`,
+`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/Polynomial/Quotient.lean`), and its base change
+along `R → k` is the scheme of the `F_a` mapped to `k` (Tau Ceti's `Proj.isPullback_baseChange`,
+§0.3, with `R[X] ⧸ (F) ⊗_R k ≅ k[X] ⧸ (F_k)`). The name records the intended case; no regularity
+is assumed in the definition. Write `Jac(F)` for the `c × (n + 1)` Jacobian matrix
+`(∂F_a/∂X_j)` and `Δ_e(F) = det (Jac(F) restricted to the columns e)` for an injection
+`e : Fin c ↪ Fin (n + 1)`, its maximal minors. A *smoothness certificate* `SmoothnessCertificate F`
+is an element `N ∈ R`, an exponent `m` and explicit polynomials `a_{ia}, b_{ie} ∈ R[X]` with
+`N · X_i^m = Σ_a a_{ia} F_a + Σ_e b_{ie} Δ_e(F)` for every `i`; it is checked by expanding
+polynomials, with no field arithmetic. The *hypersurface* case is `c = 1`: `Δ_e(F)` is then the
+partial derivative `∂F/∂X_{e 0}`, `projectiveHypersurface hF` (`Proj (R[X] ⧸ (F))`) agrees with
+`projectiveCompleteIntersection` of `![F]`, as schemes over `Spec R`, because the ideals agree
+(`hypersurfaceIdeal_eq_completeIntersectionIdeal`), and for `n = 2` it is by definition Tau Ceti's
+`TauCeti.AlgebraicGeometry.projectivePlaneCurve hG`
+(`TauCeti/AlgebraicGeometry/Curves/PlaneCurve/Basic.lean`). Prove:
+
+- `SmoothnessCertificate.nonsingular`: for a ring map `φ : R → k` to a field with `φ(N) ≠ 0`,
+  every nonzero common zero of the `F_{a,k}` in `L^{n+1}`, for any extension `L/k`, has a nonzero
+  maximal minor `Δ_e(F_k)`, so `Jac(F_k)` has rank `c` there (evaluate the identity at the point).
+- `smoothOfRelativeDimension_projectiveCompleteIntersection`: if `N` is a unit of `R`, the scheme
+  is smooth of relative dimension `n − c` over `Spec R`. On the chart `D₊(X_i)`, setting `X_i = 1`
+  in the certificate puts `N` in the ideal generated by `g_a = F_a|_{X_i = 1}` and the restricted
+  minors. Euler's identity `d_a · F_a = Σ_j X_j ∂F_a/∂X_j` gives, on the chart,
+  `(∂F_a/∂X_i)|_{X_i = 1} = d_a · g_a − Σ_{j ≠ i} x_j ∂g_a/∂x_j`, so modulo `(g_1, …, g_c)` the
+  `i`-th column of `Jac(F)` is a combination of the others, and every restricted `Δ_e(F)` lies in
+  the ideal generated by the `g_a` and the maximal minors of the affine Jacobian `(∂g_a/∂x_j)_{j ≠ i}`.
+  These therefore generate the unit ideal. On the open where one affine minor, with columns
+  `Λ ⊆ {j ≠ i}`, is invertible, the presentation with relations `g_a` and relation variables `Λ`
+  is submersive of dimension `n − c`, and Tau Ceti's
+  `Algebra.PreSubmersivePresentation.isStandardSmoothOfRelativeDimension_localizationAway`
+  (`TauCeti/RingTheory/Smooth/Jacobian.lean`) applies. This is the `c`-equation form of Tau
+  Ceti's `MvPolynomial.locally_isStandardSmoothOfRelativeDimension_quotient`
+  (`TauCeti/RingTheory/Smooth/Hypersurface.lean`), which is the case `c = 1` and is used for
+  plane curves in `TauCeti.AlgebraicGeometry.projectivePlaneCurve.smoothOfRelativeDimension`
+  (`Curves/PlaneCurve/Smooth.lean`). The characteristic may divide the `d_a`.
+- `geometricallyIntegral_projectiveCompleteIntersection_map`: for `c < n`, every `d_a ≥ 1` and
+  `φ(N) ≠ 0`, the scheme of `F_k` is geometrically integral over `k`. Over an algebraically closed
+  extension `Ω` it is nonempty (Tau Ceti's dimension theorem
+  `MvPolynomial.exists_ne_zero_forall_aeval_eq_zero`,
+  `TauCeti/RingTheory/MvPolynomial/CommonZero.lean`, as `c < n + 1`), every irreducible
+  component has dimension at least `n − c` (Krull's height theorem), and by the previous items it
+  is smooth of dimension `n − c` at every point; so it is equidimensional of dimension
+  `n − c ≥ 1`, `F_{1,Ω}, …, F_{c,Ω}` is a regular sequence in `Ω[X]` (Cohen–Macaulayness of the
+  polynomial ring), and the scheme is a complete intersection in `ℙⁿ_Ω`. A complete intersection of
+  positive dimension in `ℙⁿ` is connected (Hartshorne 1977, III, Exercise 5.5(b), from the Koszul
+  resolution and §2.6's `projectiveSpace_cohomology`: `H⁰(ℙⁿ, 𝒪) → H⁰(Y, 𝒪_Y)` is onto). A
+  connected smooth scheme over a field is integral, its local rings being regular, hence normal
+  domains, so that connected components are irreducible components. Since this holds for every
+  `Ω`, the scheme over `k` is geometrically integral.
+- `exists_smoothnessCertificate`: if over an algebraically closed extension of `K` every nonzero
+  common zero of the `F_{a,K}` has a nonzero maximal minor, a certificate with `N ≠ 0` exists. The
+  ideal `J = (F_a, Δ_e(F))` of `K[X]` has no zero outside the origin, so its radical contains every
+  `X_i` (Mathlib `MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`); clear the denominators of the
+  coefficients.
+- `smoothReduction_iff_certificate`: let `𝔡_F ⊆ R` be the ideal of those `N` admitting a
+  certificate for some `m` (it is an ideal: raise exponents to a common `m` by multiplying by
+  powers of `X_i`). For a prime `𝔭` of `R`, the reduction `V(F_{κ(𝔭)})` is smooth of relative
+  dimension `n − c` over `κ(𝔭)` iff `𝔡_F ⊄ 𝔭`. The direction `⇐` is the first two items over `R_N`.
+  For `⇒`, smoothness of dimension `n − c` makes the Jacobian of the chart equations have rank `c`
+  at every point (the fibre of `Ω¹` has dimension `n − rank`), hence `Jac(F_{κ(𝔭)})` too, and as in
+  the previous item `X_i^m ∈ J ⊗ κ(𝔭)` for some `m`; so every monomial of degree
+  `m′ = (n + 1)(m − 1) + 1` lies in `J ⊗ κ(𝔭)`, and Nakayama over the local ring `R_𝔭`, applied to
+  the finite `R_𝔭`-module `(R_𝔭[X] ⧸ J)_{m′}`, whose reduction is `0`, gives `X_i^{m′} ∈ J R_𝔭[X]`;
+  clearing denominators gives a certificate with `N ∉ 𝔭`. Over `R = ℤ` or `O_K`, `𝔡_F` is a nonzero
+  ideal exactly when the scheme over `K` is smooth of dimension `n − c`, and its prime factors are
+  exactly the primes of bad reduction of this model.
+
+Hypersurfaces are the instance `c = 1`: the certificate is `N · X_i^m = a_i F + Σ_j b_{ij} ∂F/∂X_j`,
+the reduction at `𝔭 ∌ N` is smooth of relative dimension `n − 1`, and for `n ≥ 2`, `d ≥ 1`
+geometrically integral (`smoothOfRelativeDimension_projectiveHypersurface`,
+`geometricallyIntegral_projectiveHypersurface_map`; for `c = 1` irreducibility also follows from
+Tau Ceti's `TauCeti.irreducible_of_isHomogeneous`, in the same file). For `n = 2` and
+`d ≥ 1` a certificate therefore makes the reduction of the plane curve at every `𝔭 ∌ N` a smooth,
+proper, geometrically integral curve, of genus `(d − 1)(d − 2)/2` by Tau Ceti's
+`TauCeti.AlgebraicGeometry.projectivePlaneCurve.genus_eq` (`Curves/PlaneCurve/Genus.lean`),
+whose hypotheses are the nonsingularity of the first item and the irreducibility of the third.
+The certificate takes the place of the classical discriminant of a form: the roadmap does not
+define the discriminant polynomial and does not need it. *Needs:* §§0.3, 0.7–0.9, 2.6; Tau
+Ceti `projectivePlaneCurve`, `projectivePlaneCurve.smoothOfRelativeDimension`,
+`projectivePlaneCurve.genus_eq`, `irreducible_of_isHomogeneous`,
+`MvPolynomial.exists_ne_zero_forall_aeval_eq_zero`,
+`MvPolynomial.locally_isStandardSmoothOfRelativeDimension_quotient`,
+`Algebra.PreSubmersivePresentation.isStandardSmoothOfRelativeDimension_localizationAway`,
+`Proj.isPullback_baseChange`; Mathlib `Scheme.Hom.fiber`, `Scheme.Hom.fiberToSpecResidueField`,
+`Scheme.Hom.isConstructible_image`, `Topology.IsConstructible`, `SmoothOfRelativeDimension`,
+`GeometricallyIntegral`, `IsProper`, `Localization.Away`, `IsDedekindDomain`, `IsJacobsonRing`,
+`finite_of_finite_type_of_isJacobsonRing`, `MvPolynomial.pderiv`, `Matrix.det`,
+`Matrix.submatrix`, `MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`,
+`WeierstrassCurve.HasGoodReduction`.
+
+**Checks.**
+- The Fermat curve `X₀^d + X₁^d + X₂^d` over `ℤ` has the certificate `N = d`, `m = d − 1`,
+  `d · X_i^{d−1} = ∂F/∂X_i`. For `p ∣ d` it is bad: modulo `p` every partial derivative vanishes
+  identically and the curve is nonempty, so every point is singular (for `d = p` the reduction is
+  the `p`-fold line `(X₀ + X₁ + X₂)^p`). So `√𝔡_F = √(d)`, and for `p ∤ d` the reduction is smooth
+  of genus `(d − 1)(d − 2)/2`. The same holds for Fermat hypersurfaces in `ℙⁿ`.
+- The Klein quartic `X₀³X₁ + X₁³X₂ + X₂³X₀` reduces to a smooth genus-three curve at every `p ≠ 7`
+  and is singular at `(1 : 2 : 4)` modulo `7` (Tau Ceti's
+  `TauCeti.forall_exists_aeval_pderiv_kleinQuartic_ne_zero_iff` and
+  `projectivePlaneCurve.genus_kleinQuartic`); so `√𝔡_F = (7)`.
+- The intersection of the diagonal quadrics `X₀² + X₁² + X₂² + X₃²` and
+  `X₀² + 2X₁² + 3X₂² + 4X₃²` in `ℙ³` (`c = 2`, a genus-one curve) is smooth over `κ(𝔭)` exactly
+  when the characteristic is not `2` and the four points `(1 : i)`, `i = 1, …, 4`, of `ℙ¹` stay
+  distinct; so `√𝔡_F = (6)`: modulo `2` every partial derivative vanishes, and modulo `3` the
+  points `(1 : 1)` and `(1 : 4)` coincide.
+- The conic `X₀X₁ − X₂²` and the line `X₂` in `ℙ²` (`c = n = 2`) have the certificate `N = 1`
+  and meet in the two points `(1 : 0 : 0)`, `(0 : 1 : 0)`: smooth of dimension `0` and not
+  connected. The hypothesis `c < n` of the third item cannot be dropped.
+- The binary form `X₀X₁` (`n = 1`) has the certificate `N = 1` and defines two points of `ℙ¹`:
+  smooth everywhere and never geometrically integral, the hypersurface case of the previous
+  check.
+- The affine conic `x² − x = 0` satisfies `4(x² − x) − (2x − 1)² = −1`, so it is smooth over `ℤ`,
+  and it is two points in every characteristic: an affine smoothness certificate gives no
+  geometric integrality, which is why the integrality clause is stated for projective
+  complete intersections of positive dimension.
+- The elliptic curve `y² + y = x³ − x` has discriminant `37`; its Weierstrass model over `ℤ[1/37]`
+  is smooth and proper, and Mathlib's `WeierstrassCurve.HasGoodReduction` holds at every
+  `p ≠ 37`, as `hasGoodReduction_of_model` predicts.
+- `R = ℤ[t]`, `U = D(t)`: the complement of `U` contains a closed point over every prime, so
+  "cofinite" fails off Dedekind bases, while `good_primes_of_finiteType` still finds the point
+  `(p, t − 1) ∈ U` above every `p`.
+- `ℤ → ℤ[1/2]`: the scheme `Spec ℤ[1/2] → Spec ℤ` is of finite presentation with generic fibre a
+  point; the fibre over `(2)` is empty. Nonemptiness of the reduction is a property that needs
+  `exists_nonempty_open_fiber_nonempty_iff`, and it fails at exactly one prime.
+
+*Lean:* `GoodReduction.finite_compl_of_isOpen`, `exists_nonempty_open_fiber_nonempty_iff`,
+`finite_setOf_not_good`, `good_primes_of_finiteType`, `goodLocus_constructible` (the smooth,
+geometrically integral case), `jacobianMinor`, the structure `SmoothnessCertificate` with
+`nonsingular` and `exists_smoothnessCertificate`, the definitions `completeIntersectionIdeal` and
+`projectiveCompleteIntersection` with `smoothOfRelativeDimension_projectiveCompleteIntersection`,
+`geometricallyIntegral_projectiveCompleteIntersection_map` and `smoothReduction_iff_certificate`
+(stated with "some certificate has `N ∉ 𝔭`" for `𝔡_F ⊄ 𝔭`), and the hypersurface instances
+`hypersurfaceIdeal`, `projectiveHypersurface`, `hypersurfaceIdeal_eq_completeIntersectionIdeal`,
+`smoothOfRelativeDimension_projectiveHypersurface` and
+`geometricallyIntegral_projectiveHypersurface_map`. The names `exists_model`, `model_inherits`,
+`exists_good_model`, `goodReduction_almost_all`, `hasGoodReduction_of_model`,
+`goodReduction_morphism` and `goodReduction_configuration` are proposed names for theorems
+specified here only: their statements need a carrier for models with an identified generic fibre,
+which this subsection does not introduce.
+
+### 0.9b Zariski density of infinite families of divisors, and specialization
+
+The density statements are topological and rest on the finiteness of irreducible components of a
+Noetherian space (Stacks, Topology, Lemma 5.9.2 (0052); Mathlib
+`TopologicalSpace.NoetherianSpace.finite_irreducibleComponents`). Call an irreducible closed
+`Z ⊊ X` *maximal* if the only irreducible closed subsets containing `Z` are `Z` and `X`. In an
+irreducible scheme of finite type over a field these are the irreducible closed subsets of
+codimension one, the prime divisors.
+
+Prove `finite_setOf_disjoint`: in a Noetherian space `X`, given pairwise distinct maximal
+irreducible closed subsets `Z_i` and a nonempty open `U`, only finitely many `Z_i` miss `U`. Route:
+`X ∖ U` is a proper closed subset with finitely many irreducible components; a `Z_i` contained in
+`X ∖ U` lies in one of them (Mathlib
+`exists_mem_irreducibleComponents_subset_of_isIrreducible`), which is closed
+(`isClosed_of_mem_irreducibleComponents`) and irreducible and not `X`, so by maximality equals
+`Z_i`. Prove `dense_iUnion_maximal`: the union of infinitely many pairwise distinct maximal
+irreducible closed subsets of a Noetherian space is dense (by the previous statement every
+nonempty open meets all but finitely many of them). Prove `dense_iUnion_of_topologicalKrullDim`:
+if `X` is Noetherian and irreducible of finite Krull dimension `n` and each `Z_i` is irreducible
+closed of dimension `n − 1`, the `Z_i` are maximal, so infinitely many distinct ones have dense
+union. Route: a chain in a closed `W ⊊ X` extends by `X`, so `dim W < dim X`; if `Z_i ⊊ W ⊊ X`
+with `W` irreducible closed then `dim Z_i < dim W < n`, contradicting `dim Z_i = n − 1`. Prove
+`dense_iUnion_curves`: on an integral surface `X` of finite type over a field (`dim X = 2`,
+Noetherian because it is quasi-compact and locally of finite type over a field), infinitely many
+pairwise distinct irreducible closed curves (`dim C_i = 1`) have dense union. More generally, an
+infinite family of pairwise distinct prime divisors of an irreducible variety has dense union, and
+any nonempty open meets all but finitely many of them. Distinctness is needed: one curve repeated
+infinitely often is a single closed curve.
+
+Images of countably many curves. Prove `dense_iUnion_image_fiber`: let `π : C → T` be dominant
+and locally of finite presentation with `C` irreducible and `T` quasi-compact and
+quasi-separated, and let `Φ : C → X` be dominant. For every dense `S ⊆ T`, the union of the images
+`Φ(π^{-1}(t))`, `t ∈ S`, is dense in `X`. Route: for a nonempty open `U ⊆ X`, `Φ^{-1}(U)` is a
+nonempty open of `C` (`Φ` dominant); choose a nonempty affine open `V ⊆ Φ^{-1}(U)`; `π(V)` is
+constructible by Chevalley, the restriction of `π` to `V` being quasi-compact because `V` is
+quasi-compact and `T` quasi-separated (Mathlib `quasiCompact_of_compactSpace`), and contains `π` of the generic point of `C`, which is the generic point
+of `T` (`π` dominant, Tau Ceti's `Scheme.Hom.genericPoint_eq_of_isDominant`,
+`TauCeti/AlgebraicGeometry/Morphisms/Dominant.lean`), so it contains a nonempty open of `T`,
+which meets `S`. Taking `T` a curve, `π` a family of curves and `S` a countable dense set of closed
+points (any infinite set of closed points of an irreducible curve) gives countably many curves
+`Φ(C_t)` with dense union; for `X` a surface and `Φ(C_t)` of dimension one they are infinitely
+many distinct curves unless `Φ` contracts the family, and `dense_iUnion_curves` applies directly.
+This is the density step of a spread-out family of rational curves `Φ : ℙ¹ × T → X` on a surface
+`X`, the kind of family argument made in the EllipticSurfacesAndUniruledness roadmap, §2.4.
+
+Specialization. A nonempty Zariski open condition on a parameter space is met by some member of
+any Zariski-dense family of points: this is `Dense.inter_open_nonempty` in Mathlib and is not
+restated. Any infinite set of closed points of an irreducible curve is dense, since the proper
+closed subsets of a curve are finite; for instance an infinite set of characters on the canonical
+curve of a one-cusped hyperbolic knot complement (the GeometricTopologyPartII roadmap, Layer 3) meets every nonempty open
+condition, such as the nonvanishing of a nonconstant peripheral trace function (its §§4.6, 7.5). Prove
+`infinite_setOf_inter_nonempty`: if `S_i ⊆ X` is a family of sets, indexed for
+example by primes, such that for every finite set `F` of indices `⋃_{i ∉ F} S_i` is dense, then
+every nonempty open `U` meets `S_i` for infinitely many `i` (otherwise the union over the
+complement of the finitely many `i` with `S_i ∩ U ≠ ∅` misses `U`). Combined with
+`dense_iUnion_maximal` this gives the form used with §0.9a: if for each `i` the set `S_i` contains a
+prime divisor `Z_i` and the `Z_i` are pairwise distinct, every nonempty open condition is met by
+members of `S_i` for all but finitely many `i`. Combined with `good_primes_of_finiteType` and
+`goodReduction_configuration`, a parameter of a nonempty open condition over `K`, together with a
+model, has reductions meeting the reduced open condition at infinitely many primes. Over an
+infinite field `k` the `k`-points of `𝔸ⁿ_k` are dense (a polynomial vanishing on `kⁿ` is zero,
+Mathlib `MvPolynomial.funext`), so every nonempty open of `𝔸ⁿ_k` has a `k`-point. *Needs:* §0.7
+(dimension of closed subsets), §0.9a (`exists_nonempty_open_fiber_nonempty_iff`); Mathlib
+`TopologicalSpace.NoetherianSpace`, `irreducibleComponents`,
+`exists_mem_irreducibleComponents_subset_of_isIrreducible`, `isClosed_of_mem_irreducibleComponents`,
+`IsIrreducible`, `IsDominant`, `genericPoint`, `topologicalKrullDim`, `Dense.inter_open_nonempty`,
+`Scheme.Hom.isConstructible_image`, `quasiCompact_of_compactSpace`, `MvPolynomial.funext`; Tau Ceti
+`Scheme.Hom.genericPoint_eq_of_isDominant`.
+
+**Checks.**
+- In `𝔸²_k`, `k` infinite, the lines `x = c`, `c ∈ k`, are pairwise distinct prime divisors with
+  dense union; the open `x ≠ 0` misses exactly one of them.
+- The lines `x = c` for `c` in a finite set are not dense: their union is closed. The theorem needs
+  infinitely many distinct members.
+- In `𝔸³_k`, infinitely many distinct lines `x = y = c` are not dense: they lie in the plane
+  `x = y`. Curves on a threefold are not divisors, and `dense_iUnion_maximal` does not apply.
+- In `X = 𝔸²_k ⊔ 𝔸²_k` (reducible), infinitely many lines in the first copy are not dense. The
+  maximality hypothesis fails there: a line is contained in the first copy, a proper irreducible
+  closed subset other than the line.
+- For `π = Φ = id : 𝔸¹ → 𝔸¹` and `S = ℤ ⊆ ℚ = k`, the fibres are the integer points, which are
+  dense in `𝔸¹_ℚ` (an infinite set of closed points of an irreducible curve).
+
+*Lean:* `ZariskiDensity.finite_setOf_disjoint`, `dense_iUnion_maximal`,
+`dense_iUnion_of_topologicalKrullDim`,
+`dense_iUnion_curves`, `dense_iUnion_image_fiber`, `infinite_setOf_inter_nonempty`.
 
 ### 0.10 Geometrically unibranch local rings and schemes
 
@@ -1402,7 +1284,8 @@ type is formally unramified iff all its residue-field fibres are) reduces the fi
 schemes over a field, and Mathlib's instance
 `AlgebraicGeometry.FormallyUnramified.isOpenImmersion_diagonal` (the diagonal of a formally
 unramified morphism locally of finite type is an open immersion) is the global form of one direction
-of the diagonal criterion. *Needs:* §0.9; Tau Ceti
+of the diagonal criterion. *Needs:* §0.2a (whose *IsQuasiAffineHom* is the "quasi-affine" of
+`field_extension_descent`), §0.9; Tau Ceti
 `FormallyUnramified.iff_formallyUnramified_fiberToSpecResidueField`; Mathlib `FormallyUnramified`,
 `FormallyUnramified.isOpenImmersion_diagonal`, `LocallyQuasiFinite`, `Scheme.Hom.normalization`.
 
@@ -1595,7 +1478,7 @@ instance `TauCeti.IsFiniteEtaleSplit.of_henselianLocalRing` and
 `Algebra.IsFiniteSplit.of_henselianLocalRing` (finite étale algebras split;
 `TauCeti/RingTheory/Henselian/Etale.lean`). Prove *henselian_smooth_lifting* (Elkik): for a
 henselian pair `(R, I)` and a smooth `R`-algebra `A`, every `R`-algebra map `A → R/I` lifts to
-`A → R` (Stacks, Lemma 15.13.3 (0H74), p. 1229). *Needs:* §0.12, §0.13; Tau Ceti
+`A → R` (Stacks, Lemma 15.13.3 (0H74), p. 1229). *Needs:* §0.12; Tau Ceti
 `TauCeti.henselianRing_iff_forall_comp_surjective`, `TauCeti.HenselianRing.comp_bijective`,
 `TauCeti.HenselianRing.bijOn_quotient_mk_isIdempotentElem`,
 `TauCeti.HenselianRing.injOn_quotient_mk_map_isIdempotentElem`,
@@ -1948,7 +1831,7 @@ field is finite (`finite_integralClosure_of_isSeparable`, `:268`; Lemma 10.161.8
 `isJapanese_of_isLocalization`, `:367`, `:375`, Lemma 10.161.3 (032G)), finite extension domains
 (`IsJapanese.of_finite`, `:228`, with injective structure map and no Noetherian hypothesis; Lemma
 10.161.5 (032I) in its finite case), locality on `Spec R` (`IsN1.of_span_eq_top`,
-`IsJapanese.of_span_eq_top`, `:390`, `:405`; Lemma 10.161.6 (032J)), the N-1 local criterion
+`IsJapanese.of_span_eq_top`, `:390`, `:405`; Lemma 10.161.4 (032H)), the N-1 local criterion
 `isN1_iff_exists_isIntegrallyClosed_localization_away_and_isN1_localization_atPrime` (`:629`, Lemma
 10.161.15 (0333)), the instances `TauCeti.Ring.IsJapanese.polynomial` and
 `TauCeti.Ring.IsJapanese.mvPolynomial` (`TauCeti/RingTheory/IntegralClosure/MvPolynomial.lean:82`, `:73`,
@@ -2743,6 +2626,38 @@ and *NormalSchemes.exists_regularSystem_of_quotient* to §0.30 resolve to the de
 - In `k[x, y]_{(x, y)}` the quotient by
   `y − x²` is regular and `y − x² ∉ 𝔪²`; the quotient by `y² − x³` is not regular.
 
+### 0.31 G-rings under henselization and adic completion
+
+For a ring `R` and an ideal `I ⊆ R`, `(R^h, I^h)` is the henselization of §0.12, Tau Ceti's
+`(TauCeti.Henselization.algebra I, TauCeti.Henselization.extended I)`. Prove
+*IsGRing.regularAlgebraMap_adicCompletion_of_ideal*: for a G-ring `A`
+(`TauCeti.Excellence.IsGRing`) and every ideal `J ⊆ A`, the completion map `A → lim_n A/J^n`
+(Mathlib's `AdicCompletion J A`) is regular in the sense of `TauCeti.Excellence.RegularAlgebraMap`,
+that is, flat with geometrically regular fibres (Stacks, Tag 0AH2). Prove *IsGRing.henselization*:
+for a G-ring `R` and every ideal `I ⊆ R`, `R^h` is a G-ring (Stacks, Tag 0AH3). These two
+statements rest on those tags and are not derived here. Prove
+*IsGRing.henselization_adicCompletion*: for a `ℤ`-algebra `R` of finite type and an ideal
+`I ⊆ R`, the completion map `R^h → lim_n R^h/(I^h)^n` is regular, and Tau Ceti's
+`TauCeti.Henselization.completionEquiv` identifies its target with the `I`-adic completion of `R`
+as an `R`-algebra. Its route: `ℤ` is excellent, hence a G-ring (`excellent_examples`), so `R` is a
+G-ring by *IsGRing.of_finiteType* (§0.21), and the two preceding statements apply to `R^h` and
+`I^h`. None of the three statements asks for a local ring or a maximal ideal.
+
+*Needs:* §0.12, §0.13 (for the Checks), §0.21; Tau Ceti `TauCeti.Henselization.algebra`,
+`TauCeti.Henselization.extended`, `TauCeti.Henselization.completionEquiv`, `TauCeti.Excellence.IsGRing`,
+`TauCeti.Excellence.RegularAlgebraMap`; Mathlib `AdicCompletion`, `Algebra.FiniteType`.
+
+**Checks.**
+- For `I = 0` the henselization is `R` and the completion along `0` is `R`; the map is the
+  identity, which is regular.
+- For `R = ℤ` and `I = (p)`, `R^h = ℤ_{(p)}^h` (§0.13's *henselization_recognition*) and the map
+  is `ℤ_{(p)}^h → ℤ_p`: its fibre over the generic point is `ℚ_p`, a field extension of
+  characteristic zero and hence geometrically regular, and its fibre over the closed point is
+  `𝔽_p`.
+- For `R = ℤ[t]` and `I = (t)`, `R^h/I^h ≅ R/I = ℤ` is not local, so `R^h` is not a local ring,
+  and the target of the map is `ℤ[[t]]`; a statement for local G-rings alone does not reach this
+  case.
+
 ### Examples
 
 The acceptance instances of Layer 0: the henselization of `ℤ_{(p)}` is the algebraic `p`-adic
@@ -2759,7 +2674,9 @@ Tau Ceti's scheme Frobenius of §0.29 (absolute Frobenius `AlgebraicGeometry.Sch
 its iterates `AlgebraicGeometry.Scheme.iterateFrobenius`, for §§0.24–0.26 on characteristic-`p`
 schemes);
 §0.23a / `universalHomeomorphismEtaleEquivalence`
-(§0.24, with no coefficient restriction). No later layer of this roadmap.
+(§0.24, with no coefficient restriction); Tau Ceti's relative spectrum
+(`CommMon.relativeSpecLift`) and Mathlib's Zariski's Main Theorem
+(`Mathlib/AlgebraicGeometry/ZariskisMainTheorem.lean`) for §0.2a. No later layer of this roadmap.
 
 ## Layer 1: descent, algebraic spaces and stacks
 
@@ -2768,14 +2685,16 @@ topologies with subcanonicity, pseudofunctor descent (`DescentData`, `IsPrestack
 relative representability with the diagonal criterion and comonadicity of extension of scalars
 along faithfully flat maps; Tau Ceti supplies fppf quotients of affine groups, faithfully flat
 descent of Hopf-algebra points, line bundles and Galois descent of vector spaces; StableReduction
-Layer 2 supplies polarised descent. Effective fpqc descent of affine schemes is descent of
-quasi-coherent algebras, a consequence of §1.1's `qcoh_fpqc_descent` (Stacks, Lemma 35.37.1). Layer 1 proves fpqc descent of quasi-coherent modules as a stack and gluing of
+Layer 2 supplies polarised descent. Effective descent of affine schemes along a flat surjective
+quasi-compact morphism (Stacks, Lemma 35.37.1 (0245)) is ModularCurves 0E, on the same Tau Ceti
+descent data; §1.1a extends it to flat surjective morphisms locally of finite presentation. Layer 1 proves fpqc descent of quasi-coherent modules as a stack and gluing of
 sheaves; builds the category of algebraic spaces with étale-equivalence-relation quotients,
 presentations, points, étale-local and separation properties and the small étale site; group spaces,
 actions, groupoids, stabilizers, torsors and their classes, contracted products, twisting,
 categorical and geometric quotients and Artin's bootstrap; stacks in groupoids, stackification,
 2-fibre products, representable morphisms, algebraic and Deligne–Mumford stacks, inertia, quotient and
-root stacks and quasi-coherent modules on stacks; moduli functors with fine and coarse moduli
+root stacks and quasi-coherent modules on stacks; cohomologically affine morphisms and linearly
+reductive group schemes; moduli functors with fine and coarse moduli
 spaces, Keel–Mori and tame stacks; and the Galois gerbs of Langlands–Rapoport.
 
 **Conventions of this layer.** Presheaves are functors `Scheme.{u}ᵒᵖ ⥤ Type u` (Tau Ceti's
@@ -2793,10 +2712,10 @@ GeometricSatakeAndFusion.
 ### 1.1 Descent of quasi-coherent modules and of sheaves
 
 The pseudofunctor `T ↦ QCoh(T)` with pullback and its coherence isomorphisms is Tau Ceti's
-`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor : SchPseudofunctor` (`TauCeti/AlgebraicGeometry/Descent/QuasicoherentSheaf.lean:139`;
-Stacks, Lemma 17.10.4 (01BG)): the full sub-pseudofunctor of `Descent.modulesPseudofunctor` (`:66`)
-on the property `Descent.isQuasicoherent` (`:113`), with `qcohPseudofunctor_obj` (`:143`),
-`qcohPseudofunctor_map_toFunctor` (`:164`) and `qcohPseudofunctor_not_isGroupoid` (`:202`). Prove
+`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor : SchPseudofunctor` (`TauCeti/AlgebraicGeometry/Descent/QuasicoherentSheaf/Basic.lean:193`;
+Stacks, Lemma 17.10.4 (01BG)): the full sub-pseudofunctor of `Descent.modulesPseudofunctor` (`:73`)
+on the property `Descent.isQuasicoherent` (`:167`), with `qcohPseudofunctor_obj` (`:197`),
+`qcohPseudofunctor_map_toFunctor` (`:218`) and `qcohPseudofunctor_not_isGroupoid` (`:308`). Prove
 `qcoh_fpqc_descent`: it is a stack for
 Mathlib's `fpqcTopology` (descent data for quasi-coherent modules along an fpqc covering are
 effective and morphisms descend), by Mathlib's comonadicity of extension of scalars along a
@@ -2805,7 +2724,7 @@ faithfully flat ring map in the affine case and gluing in general (Stacks, Propo
 `U ↦ Sh(C/U, Ab)` (Stacks, Lemmas 7.26.1 (04TQ), 7.26.4 (04TR) for sheaves of sets; Lemma 7.26.5
 (04TS) makes `Sh(C/U)` equivalent to glueing data along a covering, compatibly with finite products,
 so the same holds for abelian group objects, which are the abelian sheaves). *Needs:* Tau Ceti
-`TauCeti/AlgebraicGeometry/Descent/QuasicoherentSheaf.lean`; Mathlib `Pseudofunctor`, `IsStack`,
+`TauCeti/AlgebraicGeometry/Descent/QuasicoherentSheaf/Basic.lean`; Mathlib `Pseudofunctor`, `IsStack`,
 `DescentData`, `fpqcTopology`, `comonadicExtendScalars` (`Mathlib/Algebra/Category/ModuleCat/Descent.lean`).
 
 **Checks.**
@@ -2816,19 +2735,169 @@ so the same holds for abelian group objects, which are the abelian sheaves). *Ne
   stack in groupoids (§1.18).
 - For the Zariski site of a scheme, sheaves glue along open covers.
 
-### 1.2 Fppf descent of quasi-finite morphisms and of algebraic spaces
+### 1.1a Effective descent of affine, quasi-affine and separated locally quasi-finite morphisms
 
-Prove `quasiFiniteDescent`: for an fppf sheaf `F` with a map `p : F → h_S` and an fppf covering
+"Locally quasi-finite" is the Stacks notion, `LocallyOfFiniteType` together
+with Mathlib's `LocallyQuasiFinite` (see §1.2).
+
+Descent data along a single morphism `p : S' ⟶ S` are Tau Ceti's `TauCeti.DescentDatum p X` for
+`X : Over S'` (action form, `TauCeti/CategoryTheory/Limits/Shapes/Pullback/DescentDatum.lean:86`),
+with their morphisms `TauCeti.DescentDatum.Hom`, the canonical datum
+`TauCeti.DescentDatum.baseChange p X₀` of `X₀ : Over S` (`:518`) and the restriction
+`TauCeti.DescentDatum.pullbackAlong` over a morphism to `S` (`:381`). Tau Ceti proves that
+morphisms descend along `p` when the base changes of `p` are effective epimorphisms, so that a
+model is unique up to unique isomorphism (`TauCeti.DescentDatum.Hom.descend`, `Hom.descendIso`,
+`TauCeti/CategoryTheory/EffectiveEpi/Descent.lean:312`, `:368`), and that a datum on a scheme affine
+over `S'` is effective when `p` is affine and flat, with a model affine over `S`
+(`TauCeti.DescentDatum.isIso_toBaseChangeDescended_hom`, `isAffineHom_descended_hom`,
+`TauCeti/AlgebraicGeometry/Descent/AffineMorphism.lean:405`, `:130`). A datum `D` is *effective*
+when there are `X₀ : Over S`, its *model*, and a morphism of descent data `baseChange p X₀ ⟶ D`
+whose underlying morphism is an isomorphism; then `X₀ ⟶ S` has every property of `X ⟶ S'` that
+descends along `p`, by Mathlib's `MorphismProperty.of_isPullback_of_descendsAlong`
+(`Mathlib/CategoryTheory/MorphismProperty/Descent.lean:40`). In this subsection `p` is surjective,
+flat, and quasi-compact or locally of finite presentation. Then `p` and its base changes are
+effective epimorphisms (Mathlib's instances in `Mathlib/AlgebraicGeometry/Sites/Fpqc.lean:116` and
+`:125`), and `{p}` is an fpqc covering in the sense of the Stacks Project, which is where the Stacks
+results below are stated (for `p` locally of finite presentation by Topologies, Lemma 34.9.7
+(022C)).
+
+Prove, for such `p` and `D : TauCeti.DescentDatum p X`:
+
+- **Stable opens.** An open `W` of `X` is *stable* under `D` when the action maps `S' ×_S W` into
+  `W`; `D` then restricts to a descent datum on `W`. If `D` has a model `X₀`, the stable opens of
+  `X` are exactly the preimages of the opens of `X₀`, and the restriction of `D` to the preimage of
+  an open `V` of `X₀` has model `V` (Stacks, Lemma 35.13.6 (03N0)).
+- **Refinement.** For `q : T ⟶ S'` such that `q ≫ p` is again surjective, flat, and quasi-compact
+  or locally of finite presentation, pulling `D` back along `q` gives a descent datum relative to
+  `q ≫ p` on `X ×_{S'} T`. This refinement is fully faithful on descent data, so `D` is effective
+  iff its refinement is (Stacks, Lemma 35.35.11 (02W0) and the proof of Lemma 35.36.2 (02W3)).
+- **Gluing over the base.** If the restriction `D.pullbackAlong U.ι` is effective for every affine
+  open `U` of `S`, so is `D`: the models over the affine opens are identified over their
+  intersections by uniqueness of models, and they glue (the second half of the proof of Stacks,
+  Lemma 35.36.2 (02W3)).
+- **Affine morphisms.** If `X ⟶ S'` is affine, `D` is effective, with a model affine over `S`
+  (Stacks, Lemma 35.37.1 (0245)). For `p` quasi-compact, effectiveness is ModularCurves 0E (its
+  Layer 0.5), on the same `TauCeti.DescentDatum`, and it is not proved again here; the model is
+  affine over `S` by Tau Ceti's instance
+  `AlgebraicGeometry.IsAffineHom.descendsAlong_surjective_inf_flat_inf_quasiCompact`
+  (`TauCeti/AlgebraicGeometry/Descent/MorphismProperty.lean:122`). For `p` locally of finite
+  presentation it reduces to that case: by gluing over the base, `S` may be taken affine; finitely
+  many affine opens of `S'` have images covering `S`, since `p` is open (Stacks, Lemma 29.26.10
+  (01UA)), and refinement along their disjoint union, over which `X` is still affine, makes `S'`
+  affine and `p` quasi-compact. With `S`, `S'` and `X` affine, effectiveness is Tau Ceti's
+  `TauCeti.DescentDatum.exists_isAffine_baseChange_hom_isIso`
+  (`TauCeti/AlgebraicGeometry/Descent/Affine.lean:532`, for any flat `p` of affine schemes), so this
+  case does not wait for ModularCurves 0E.
+- *DescentDatum.exists_baseChange_hom_isIso_of_isStable_cover*: **gluing over stable opens
+  upstairs.** If `X` is covered by stable opens `W_i` such that each restriction of `D` to `W_i` is
+  effective, then `D` is effective (Stacks, Lemma 35.35.13 (0AP4); Stacks states it for `p`
+  quasi-compact, and its proof uses only Lemma 35.13.6 (03N0) and the descent of morphisms of
+  Remark 35.35.12 (040L), which hold for every fpqc covering, so it covers `p` locally of finite
+  presentation as well). The models of the `W_i ∩ W_j` are opens of the models of `W_i` and `W_j`
+  (stable opens above), the identifications descend uniquely (`TauCeti.DescentDatum.Hom.descend`),
+  so they form gluing data whose cocycle condition holds by uniqueness of descended morphisms; the
+  glued scheme is a model of `D`. This is the upstairs counterpart of gluing over the base.
+- *DescentDatum.exists_isQuasiAffineHom_baseChange_hom_isIso*: **quasi-affine morphisms.** If
+  `X ⟶ S'` is quasi-affine (§0.2a), `D` is effective, with a model quasi-affine over `S` (Stacks,
+  Lemma 35.38.1 (0247)). The route is Stacks'. By flat base change of `(X.hom)_* O_X` along the
+  two projections (§0.1's `pushforwardAlgebra_baseChange`), the action of `D` induces a descent
+  datum on the relative spectrum `W` of `(X.hom)_* O_X` over `S'`, and the canonical morphism
+  `X ⟶ W` of §0.2a is a morphism of descent data and a quasi-compact open immersion with stable
+  image. `W` is affine over `S'`, so its datum is effective by the affine case, and `D` is its
+  restriction to the stable open `X`, effective by stable opens above. The model is quasi-affine by
+  §0.2a's descent of quasi-affineness.
+- **Saturation.** For `p` surjective, flat, quasi-compact and locally of finite presentation and
+  `W¹ ⊆ X` a quasi-compact open, the saturation `D.act '' (S' ×_S W¹)` is a stable quasi-compact
+  open containing `W¹`. It is open because `D.act` is universally open (the second projection
+  composed with the isomorphism of the datum, a base change of `p`), quasi-compact as the image of
+  the quasi-compact `S' ×_S W¹`, and stable by the cocycle condition.
+- *DescentDatum.exists_baseChange_hom_isIso_of_locallyQuasiFinite*: **fppf descent of separated
+  locally quasi-finite morphisms.** For `p` surjective, flat and locally of finite presentation and
+  `D` with `X ⟶ S'` separated, locally of finite type and `LocallyQuasiFinite`, `D` is effective,
+  and the model `X₀ ⟶ S` has the same three properties (Stacks, Lemma 37.57.1 (02W8)). Route: by
+  gluing over the base, `S` may be taken affine; finitely many affine opens of `S'` have images
+  covering `S`, since `p` is open (Stacks, Lemma 29.26.10 (01UA)), and refinement along their
+  disjoint union makes `S'` affine and `p` quasi-compact. Cover `X` by the saturations of its affine opens. Each is a stable quasi-compact
+  open, hence quasi-compact over the affine `S'`, and so quasi-affine over `S'` by §0.2a's
+  *IsQuasiAffineHom.of_locallyQuasiFinite*; the restriction of `D` to it is effective by quasi-affine
+  descent; glue by gluing over stable opens upstairs. The model has the three properties by the
+  descent of `IsSeparated` (§0.2a), `LocallyOfFiniteType` (Mathlib) and `LocallyQuasiFinite`
+  (below).
+- *LocallyQuasiFinite.descendsAlong*: the instance
+  `MorphismProperty.DescendsAlong (@LocallyOfFiniteType ⊓ @LocallyQuasiFinite)
+  (@Surjective ⊓ @Flat ⊓ @QuasiCompact)`, whose fppf form follows as in §0.2a (Stacks, Lemma
+  35.23.26 (02VI): finite type descends, and quasi-finiteness at a point is read on the fibre, which
+  base change along a field extension preserves and reflects).
+- **Sheaves representable after base change.** Let `J` be a subcanonical Grothendieck topology on
+  `Scheme.{u}` in which the sieve generated by `p` covers `S` (Mathlib's `Scheme.fppfTopology` when
+  `p` is locally of finite presentation), `F` a `J`-sheaf with a map `F → h_S`, and `X` a scheme
+  over `S'` with an isomorphism `h_X ≅ F ×_{h_S} h_{S'}` over `h_{S'}`. Yoneda is fully faithful
+  and preserves pullbacks, so the canonical descent datum of `F ×_{h_S} h_{S'}` relative to `h_p`
+  (`TauCeti.DescentDatum.baseChange` in presheaves) comes from a unique descent datum `D_F` on `X`
+  relative to `p`. If `D_F` is effective with model `X₀`, then `h_{X₀} ≅ F` over `h_S`: the two
+  `J`-sheaves have base changes to `h_{S'}` identified compatibly with their canonical descent
+  data, and such an identification descends along the covering `{p}` by the sheaf condition,
+  applied for each scheme `T` over `S` to the sieve generated by `T ×_S S' → T`, which covers `T`
+  (Stacks, Lemma 35.39.1 (02W5), stated there for the Zariski, étale, smooth, syntomic and fppf
+  topologies; for a general `J` it is this sheaf-condition argument).
+
+*Needs:* §0.1, §0.2a, §0.6 (for the Hartogs Check); ModularCurves 0E (its Layer 0.5); Tau Ceti
+`TauCeti.DescentDatum` with `Hom`, `baseChange`, `pullbackAlong`, `Hom.descend`, `Hom.descendIso`,
+`IsAffineHom.descendsAlong_surjective_inf_flat_inf_quasiCompact`,
+`TauCeti.AlgebraicGeometry.SchemePresheaf`; Mathlib `MorphismProperty.DescendsAlong`,
+`MorphismProperty.of_isPullback_of_descendsAlong`, the effective-epimorphism instances of
+`Mathlib/AlgebraicGeometry/Sites/Fpqc.lean`, `LocallyOfFinitePresentation`, `LocallyOfFiniteType`,
+`LocallyQuasiFinite`, `IsSeparated`, `Scheme.fppfTopology`, `GrothendieckTopology.Subcanonical`,
+`Presheaf.IsSheaf`, `yoneda`.
+
+**Checks.**
+- Galois descent along `Spec ℂ → Spec ℝ`, where a descent datum is a semilinear involution `σ`
+  covering complex conjugation. On `W = 𝔸²_ℂ` with `σ` conjugating coordinates, the open
+  `W ∖ {(i, 0)}` is not stable (its conjugate is `W ∖ {(−i, 0)}`), while
+  `X = W ∖ {(i, 0), (−i, 0)}` is stable and quasi-affine over `Spec ℂ`. The relative spectrum of
+  its functions is `W` (Hartogs, §0.6: the removed set has codimension two), and `X` descends to
+  the quasi-affine `𝔸²_ℝ ∖ V(x² + 1, y)`.
+- Gluing is needed. Along `Spec ℂ → Spec ℝ`, let `X = ∐_{n ∈ ℤ} Spec ℂ` with `σ` sending the
+  component `n` to `−n` by complex conjugation. `X → Spec ℂ` is separated and locally quasi-finite,
+  not quasi-compact. The stable quasi-compact opens are the finite unions of the orbits `{n, −n}`,
+  so no single one covers `X`; the datum descends to `Spec ℝ ⊔ ∐_{n ≥ 1} Spec ℂ`, the orbit `{0}`
+  giving `Spec ℝ` and each orbit `{n, −n}`, `n ≥ 1`, giving `Spec ℂ` as an `ℝ`-scheme
+  (`Spec ℂ ×_ℝ Spec ℂ ≅ Spec ℂ ⊔ Spec ℂ`).
+- Separatedness cannot be dropped. Along the finite étale cover `𝔸¹_ℂ → 𝔸¹_ℝ`, let `X` be the affine
+  line with doubled origin over `𝔸¹_ℂ` (étale, quasi-compact, not separated), with `σ` conjugating
+  the coordinate and exchanging the two origins. The datum is not effective: a model `Y` over
+  `𝔸¹_ℝ` would have one point `y` under both origins, and the base change to `ℂ` of an affine open
+  of `Y` containing `y` would be an affine, hence separated, open of `X` containing both origins.
+- Quasi-finiteness cannot be dropped: Stacks, Lemma 110.68.1 (08KF) gives an étale covering and a
+  descent datum on a projective morphism that is not effective in schemes.
+- The saturation of `W¹ = Spec ℂ` (the component `n = 1`) in the second Check is the orbit
+  `{1, −1}`.
+- The canonical datum on `X₀ ×_S S'` is effective with model `X₀`; the empty datum descends to the
+  empty scheme.
+
+### 1.2 Fppf descent of quasi-finite morphisms
+
+Prove `quasiFiniteDescent`: for an fppf sheaf `F` with a map `f : F → h_S` and an fppf covering
 `{S_i → S}` such that every base change `F ×_S S_i → S_i` is representable by a separated locally
-quasi-finite morphism of schemes, `p` is representable by a separated locally quasi-finite morphism
-(Stacks, Lemma 37.57.1 (02W8)). Prove `spaceFppfDescent`: an fppf sheaf `F` over `S` that is an
-algebraic space fppf-locally on `S` is an algebraic space: for an fppf covering `{S_i → S}` such that
-every `F_i = h_{S_i} × F` is an algebraic space and the coproduct `∐ F_i` is an algebraic space (which
-holds when étale covers `U_i → F_i` can be chosen with `∐ U_i` a scheme of the site, Stacks, Spaces,
-Lemma 65.8.4 (02WQ)), `F` is an algebraic space (Lemma 80.11.1 (04SK)); and a descent datum for
-algebraic spaces along an fppf covering `{X_i → X}` of algebraic spaces is effective when the index
-set is countable, or when every `Y_i → X_i` of the datum is of finite type (Lemma 80.11.3 (0ADV)). *Needs:* §1.3; Mathlib `Presheaf.IsSheaf`, `MorphismProperty.presheaf`, `LocallyQuasiFinite`,
-`IsSeparated`.
+quasi-finite morphism of schemes, `f` is representable by a separated locally quasi-finite morphism
+(Stacks, Lemma 37.57.1 (02W8)). Here and in §1.1a, "locally quasi-finite" is the Stacks Project's
+notion (Stacks, Definition 29.21.1 (01TD)), which includes locally of finite type: Mathlib's `LocallyQuasiFinite` does not
+(`Mathlib/AlgebraicGeometry/Morphisms/QuasiFinite.lean`), so the hypothesis and conclusion of
+`quasiFiniteDescent` are `LocallyOfFiniteType ⊓ LocallyQuasiFinite ⊓ IsSeparated`, the
+property that §1.3's *IsAlgebraicSpace.diagonal_locallyQuasiFinite* gives the diagonal.
+The proof replaces the covering by the single fppf morphism `p : ∐ S_i → S`; the scheme
+representing `F ×_S ∐ S_i` carries the descent datum relative to `p` that the sheaf `F` induces,
+effective by §1.1a's fppf descent of separated locally quasi-finite morphisms, and the descended
+scheme represents `F` (§1.1a's sheaves representable after base change, Stacks, Lemma 35.39.1
+(02W5), with `J = Scheme.fppfTopology`); its morphism to `S` has the three
+properties by Mathlib's `MorphismProperty.of_isPullback_of_descendsAlong` with the fppf descent of
+`LocallyOfFiniteType` (Mathlib), `IsSeparated` (§0.2a) and `LocallyQuasiFinite` (§1.1a), hence so
+do its base changes, which represent the base changes of `F → h_S` (Stacks, Lemmas 35.23.6 (02KU),
+35.23.26 (02VI); the argument of Bootstrap, Lemma 80.5.2 (046J)).
+*Needs:* §0.2a, §1.1a, §1.3; Tau Ceti
+`TauCeti.DescentDatum`; Mathlib `Presheaf.IsSheaf`, `MorphismProperty.presheaf`,
+`MorphismProperty.of_isPullback_of_descendsAlong`, `LocallyOfFiniteType`, `LocallyQuasiFinite`,
+`IsSeparated`, `Scheme.fppfTopology`.
 
 ### 1.3 Representable diagonals, étale atlases and the algebraic-space predicate
 
@@ -2865,7 +2934,7 @@ Mathlib's `relativelyRepresentable.of_diag`, `diag_iff`, `respectsIso`, `Morphis
 representable diagonal admitting a family of representable étale maps `h_{U_j} → F`, indexed by a type
 of the universe of the site and jointly surjective after every base change to a scheme, is an algebraic
 space, with atlas `h_{∐ U_j} → F`; the argument of Stacks, Spaces, Lemma 65.8.4 (02WQ), used by
-§1.2). *Needs:* Tau Ceti
+§1.14a). *Needs:* Tau Ceti
 `TauCeti/AlgebraicGeometry/AlgebraicSpace/Basic.lean`; Mathlib `Functor.relativelyRepresentable`,
 `yoneda`, `MorphismProperty.presheaf`, `Etale`, `Surjective`, `Presheaf.IsSheaf`, `fppfTopology`.
 
@@ -2978,9 +3047,8 @@ p. 5297); `points_atlas_surjective` (an étale atlas is surjective on points, Le
 p. 5298, and open on points, Lemma 66.4.6 (03BX) (3), p. 5299); `opensEquiv` (open subspaces of
 `F`, the representable open immersions into `F`, correspond to the opens of `|F|`; Lemma 66.4.8
 (03BZ) (1), p. 5300); `points_pullback` (the map `|F ×_H G| → |F| ×_{|H|} |G|` is surjective;
-Lemma 66.4.3 (03H4), p. 5298). *Needs:*
-§1.3, §1.6; Mathlib `TopCat`, `Scheme.residueField`.
-The stack extension of this construction is `Stacks.points` in §1.20.
+Lemma 66.4.3 (03H4), p. 5298). The stack extension of this construction is `Stacks.points` in
+§1.20. *Needs:* §1.3, §1.6; Mathlib `TopCat`, `Scheme.residueField`.
 
 **Checks.**
 - `|h_{Spec k}|` is one point.
@@ -3081,6 +3149,86 @@ Definitions 67.4.2 (03HL), 67.9.2 (03HI), 67.40.1 (03ZM), 65.13.2 (02X5)). API:
 - In characteristic zero `𝔸¹/ℤ` is not quasi-separated.
 - For a morphism of schemes, `IsProperSpace` agrees with Mathlib's
   `IsProper`.
+
+### 1.9a Separated locally quasi-finite algebraic spaces over a scheme
+
+Define *LocallyQuasiFiniteSpace f* for a morphism `f` of algebraic spaces as
+`EtaleLocal (@LocallyOfFiniteType ⊓ @LocallyQuasiFinite) f` (§1.8): "locally quasi-finite" is the
+Stacks notion fixed in §1.2 (Stacks, Definition 67.27.1 (03XJ)). This property of morphisms of
+schemes is étale local on the source and on the target and stable under postcomposition with open
+immersions, so §1.8's comparison API applies, and *EtaleLocal.ofScheme_iff* identifies
+*LocallyQuasiFiniteSpace* with `LocallyOfFiniteType ⊓ LocallyQuasiFinite` on morphisms of schemes.
+Prove that it is stable under composition and base change (Lemmas 67.27.3 (03XK), 67.27.4 (03XL))
+and that étale morphisms are locally quasi-finite (Lemma 67.39.5 (03XU)).
+
+Prove *locallyQuasiFinite_separated_isScheme*: for an algebraic space `F` and a morphism
+`f : F → h_T` to a scheme `T` with `IsSeparatedSpace f` (§1.9) and *LocallyQuasiFiniteSpace f*, the
+presheaf `F` is representable, Mathlib's `Functor.IsRepresentable` (Stacks, Proposition 67.50.2
+(03XX)). Deduce *locallyQuasiFinite_separated_representable*: a separated, locally quasi-finite
+morphism of algebraic spaces is representable (Lemma 67.51.1 (0418)). The proof is Stacks', through
+the following results, each a target here.
+
+- *exists_largest_open_subscheme*: an algebraic space has a largest open subspace that is a scheme,
+  so a space covered by open subspaces that are schemes is a scheme (Properties of Spaces, Lemma
+  66.13.1 (03JH)); and every algebraic space has a Zariski covering by open subspaces admitting an
+  étale surjection from an affine scheme, each mapping into an affine open of a given base scheme
+  (Lemma 66.6.2 (03FY)). These reduce *locallyQuasiFinite_separated_isScheme* to `T` affine and `F`
+  with an étale surjection `U → F` from an affine `U`. Then `R = U ×_F U` is a closed subscheme of
+  the affine `U ×_T U`, because `F → T` is separated (Morphisms of Spaces, Lemma 67.4.5 (03KN)), and
+  `s, t : R → U` are étale.
+- *open_restriction_quotient*: for an equivalence relation `R ⇉ U` of schemes with `s, t`
+  surjective, flat and locally of finite presentation, and `g : U' → U` flat and locally of finite
+  presentation, the map of §1.5's quotient sheaves `U'/R|_{U'} → U/R` is representable by open
+  immersions (Spaces, Lemma 65.10.2 (02WU)).
+- *exists_elementaryEtale_isCompl_of_quasiFiniteAt*: for `f : X ⟶ S` separated and locally of
+  finite type and `x ∈ X` over `s ∈ S` with `f.QuasiFiniteAt x`, there are an étale `g : U ⟶ S`, a
+  point `u` over `s` with `κ(u) = κ(s)`, and complementary open and closed `V`, `W` of
+  `X ×_S U` with `V → U` finite, the fibre of `V` over `u` a single point `v` over `x` with
+  `κ(v) = κ(x)`, and no point of the fibre of `W` over `u` mapping to `x` (Stacks, Lemma 37.41.4
+  (02LN), the case of one point). Mathlib's `exists_etale_isCompl_of_quasiFiniteAt`
+  (`Mathlib/AlgebraicGeometry/ZariskisMainTheorem.lean`) is the statement without the residue-field
+  and fibre clauses.
+- *etaleEquivalence_splitting*: let `R ⇉ U` be an equivalence relation of schemes over `T` with
+  `s, t` étale, `U → T` locally of finite type and separated, `R → T` separated and `(t, s) : R →
+  U ×_T U` universally closed, and let `u ∈ U` over `p ∈ T` with `U → T` quasi-finite at `u` and
+  `s⁻¹(u)` finite. Then
+  there are an étale neighbourhood `(T', p')` of `p` with `κ(p') = κ(p)`, decompositions
+  `U ×_T T' = U' ⊔ W` and `R ×_T T' = R' ⊔ W'` into open and closed subschemes and a point
+  `u' ∈ U'` over `u`, such that `U'` and `R'` are finite over `T'`, `R'` is the restriction of
+  `R ×_T T'` to `U'`, and `R' ⇉ U'` is an equivalence relation with finite étale projections (More
+  on Groupoids, Lemmas 40.13.1 (03FL) and 40.13.2 (03X5), from
+  *exists_elementaryEtale_isCompl_of_quasiFiniteAt*).
+- *image_isScheme_of_quasiAffine*: for `T' → T` an étale morphism of affine schemes, `F → T`
+  separated and locally quasi-finite, and `V' ⊆ T' ×_T F` an open subspace that is a scheme
+  quasi-affine over `T'`, the image of `V'` in `F` is a quasi-compact open subspace that is a scheme
+  (Morphisms of Spaces, Lemma 67.50.1 (03XW)). The proof inducts on a bound for the degrees of the
+  fibres of `T' → T`, splitting off the diagonal of `T' ×_T T'`; at the end the base change of the
+  image to `T'` is a quasi-compact scheme, separated and locally quasi-finite over `T'`, hence
+  quasi-affine over `T'` by §0.2a's *IsQuasiAffineHom.of_locallyQuasiFinite*. With `T₀ ⊆ T` the open
+  image of `T'`, the image of `V'` is an fppf sheaf over `T₀` whose base change along the étale
+  surjection `T' → T₀` is this scheme; §1.1a's sheaves representable after base change give it a
+  descent datum relative to `T' → T₀`, effective by §1.1a's quasi-affine descent, and the model
+  represents the image (Stacks, Lemma 35.39.1 (02W5)).
+
+With these, at a point `u ∈ U` over `p ∈ T`, where `s⁻¹(u)` is finite because `R` is affine and `s`
+étale, *etaleEquivalence_splitting* gives affine `U'`, `R'`
+finite étale over each other; ModularCurves 0C makes `U'/R'` an affine scheme, an open subspace of
+`F ×_T T'` by *open_restriction_quotient*; and *image_isScheme_of_quasiAffine* gives an open
+subspace of `F` that is a scheme and contains the image of `u`.
+
+*Needs:* §0.2a, §1.1a, §1.3, §1.5, §1.6, §1.7, §1.8, §1.9; ModularCurves 0C (item 3 of its §0.3);
+Mathlib `exists_etale_isCompl_of_quasiFiniteAt`, `Scheme.Hom.QuasiFiniteAt`, `LocallyOfFiniteType`,
+`LocallyQuasiFinite`, `Etale`, `Functor.IsRepresentable`.
+
+**Checks.**
+- For a morphism of schemes `X → T` that is separated and locally quasi-finite, the theorem applied
+  to `F = h_X` returns `X`.
+- Separatedness cannot be dropped. For a field `k` of characteristic `≠ 2`, the folded line
+  `𝔸¹_k/(Δ ⊔ Γ)` of §1.12 maps to `𝔸¹_k` by `x ↦ x²`, which is invariant under `x ↦ −x`. This map is
+  locally quasi-finite, since its composite with the atlas `𝔸¹_k → 𝔸¹_k/(Δ ⊔ Γ)` is the
+  quasi-finite squaring map, and the folded line is not a scheme. It is not separated over `𝔸¹_k`:
+  `𝔸¹_k` is separated, so separatedness over `𝔸¹_k` would make the folded line separated, while it
+  is not even locally separated.
 
 ### 1.10 The small étale site of an algebraic space
 
@@ -3287,6 +3435,31 @@ Mathlib `IsGroupoid`, `pullback`.
 - For `μ_p` acting on `𝔸¹` by scaling in characteristic `p`, the
   stabilizer at the origin is `Spec k[λ]/(λ^p − 1) = Spec k[λ]/((λ − 1)^p)`, one nonreduced point.
 
+### 1.14a Artin's bootstrap and fppf descent of algebraic spaces
+
+Prove `artinBootstrap`: an fppf sheaf `F` with a map `U → F`
+from an algebraic space that is representable by algebraic spaces, flat, locally of finite
+presentation and fppf locally surjective, is an algebraic space (Stacks, Theorem 80.10.1 (04S6),
+Lemmas 80.11.1 (04SK), 80.11.6 (06PG), 80.11.7 (06PH)). The bootstrap does not use §1.15.
+*Needs:* for `artinBootstrap`, only §§1.4–1.6, §§1.8–1.9, §1.14, §1.2
+`quasiFiniteDescent` and §1.9a (its Lemma 80.5.3 (046K) goes through Lemma 80.5.2 (046J), which is
+`quasiFiniteDescent` after an étale atlas, and through Proposition 67.50.2 (03XX)).
+
+Prove `spaceFppfDescent`: an fppf sheaf `F` over `S` that is an
+algebraic space fppf-locally on `S` is an algebraic space: for an fppf covering `{S_i → S}` such that
+every `F_i = h_{S_i} × F` is an algebraic space and the coproduct `∐ F_i` is an algebraic space (which
+holds when étale covers `U_i → F_i` can be chosen with `∐ U_i` a scheme of the site, Stacks, Spaces,
+Lemma 65.8.4 (02WQ)), `F` is an algebraic space (Lemma 80.11.1 (04SK)); and a descent datum for
+algebraic spaces along an fppf covering `{X_i → X}` of algebraic spaces is effective when the index
+set is countable, or when every `Y_i → X_i` of the datum is of finite type (Lemma 80.11.3 (0ADV)).
+*Needs:* §0.2a, §1.1a, §1.3; `artinBootstrap` for `spaceFppfDescent` (both Lemma 80.11.1
+(04SK) and Lemma 80.11.3 (0ADV) are proved from Theorem 80.10.1 (04S6)); Tau Ceti
+`TauCeti.DescentDatum`; Mathlib `Presheaf.IsSheaf`, `MorphismProperty.presheaf`,
+`MorphismProperty.of_isPullback_of_descendsAlong`, `LocallyOfFiniteType`, `LocallyQuasiFinite`,
+`IsSeparated`, `Scheme.fppfTopology`.
+
+*Lean:* `Groups.artinBootstrap`.
+
 ### 1.15 Torsors, torsor classes and the multiplicative group
 
 Define `IsTorsor G P` for a group space `G` over `S` and `P` over `h_S` with an action: `P` is an
@@ -3327,10 +3500,10 @@ sheaf `P` over `S` with an `h_G`-action that is a pseudo-torsor and trivial over
 of `S`, with no algebraicity assumed on `P`, is an algebraic space and a torsor in the sense of
 `IsTorsor`: it is fppf-locally the algebraic space `G ×_S S_i`, the coproduct of these pieces is the
 algebraic space `G ×_S ∐ S_i`, and with that coproduct hypothesis the algebraic-space predicate is
-fppf local (§1.2; Stacks, Lemma 80.11.1 (04SK); Poonen 2017, Remark 6.5.11, p. 182; Poonen's
+fppf local (§1.14a; Stacks, Lemma 80.11.1 (04SK); Poonen 2017, Remark 6.5.11, p. 182; Poonen's
 Theorem 6.5.10 (i), representability by a scheme, is the narrower case of an fppf group scheme `G`
 affine over a locally Noetherian `S`).
-*Needs:* §1.2, §1.13, §2.3, §2.11; Mathlib `PresheafOfGroups.H1`, `fppfTopology`; Tau Ceti
+*Needs:* §1.14a, §1.13, §2.3, §2.11; Mathlib `PresheafOfGroups.H1`, `fppfTopology`; Tau Ceti
 `LineBundleClass`, `CommHopfAlgCat.isPullback_fppfQuotientTorsor`.
 
 **Checks.**
@@ -3414,7 +3587,7 @@ forms it uses the same isomorphism relation (Poonen 2017, Theorem 4.5.2, §§5.1
   twisted by itself, the contracted product is `Spec K ⊔ Spec K`, with `K`-points, while the presheaf
   quotient has none.
 
-### 1.17 Categorical and geometric quotients, and Artin's bootstrap
+### 1.17 Categorical and geometric quotients
 
 For a pre-relation `s, t : R → U` of algebraic spaces over `B` (for instance the action groupoid),
 define `IsInvariant s t φ` (`s ≫ φ = t ≫ φ`) and `IsCategoricalQuotient s t φ`: `φ : U → X` is
@@ -3442,10 +3615,6 @@ pullback functor. The invariant
 sheaf is the native categorical equalizer of `pushforwardStructureSheafMap s` and
 `pushforwardStructureSheafMap t`; `structureSheafToInvariants` is its lift of
 `structureSheafMap φ` (Stacks, Definition 83.8.1 (04AA), Definition 83.10.1 (04AE)).
-Prove `artinBootstrap`: an fppf sheaf `F` with a map `U → F`
-from an algebraic space that is representable by algebraic spaces, flat, locally of finite
-presentation and fppf locally surjective, is an algebraic space (Stacks, Theorem 80.10.1 (04S6),
-Lemmas 80.11.1 (04SK), 80.11.6 (06PG), 80.11.7 (06PH)).
 
 Prove `finiteGroupQuotient_projective`: let `S` be a Noetherian scheme, `f : Y → S` projective, and
 `Γ` a finite group acting on `Y` by `S`-automorphisms; the action need not be free and `|Γ|` need
@@ -3466,7 +3635,8 @@ linearizations (Rydh 2013,
 Proposition (3.8), p. 13, Definition (3.17), p. 18, Lemma (4.3) and Theorem (4.4), p. 20,
 Proposition (4.7), case (B′), and its proof, pp. 20–22, Remark (4.9)(4), pp. 22–23; Stacks,
 Section 39.23 (03BE)). Formation of `Y/Γ` is asserted to commute with flat base change on `S` only
-(Stacks, Lemma 15.112.7 (0BRH)). *Needs:* §0.3, §1.7, §1.9, §1.10, §1.14, §1.15; Tau Ceti
+(Stacks, Lemma 15.112.7 (0BRH)). *Needs:* for the quotient predicates and
+`finiteGroupQuotient_projective`, §0.3, §1.7, §1.9, §1.10, §1.14, §1.15 and Tau Ceti
 `TauCeti.AffineInvariantQuotient`.
 
 **Checks.**
@@ -3531,7 +3701,7 @@ Section 39.23 (03BE)). Formation of `Y/Γ` is asserted to commute with flat base
   over `A_0` and not over `k`, `relativeProj A = Y` and `q` is the identity. The algebra is the one
   of §0.3's two-component projective-line Check.
 
-*Lean:* `Groups.artinBootstrap`. The invariant and categorical quotient predicates,
+The invariant and categorical quotient predicates,
 invariant sections, `IsGeometricQuotient`, *IsCategoricalQuotient.unique* and
 `finiteGroupQuotient_projective` are specified in this README only.
 
@@ -3644,7 +3814,10 @@ algebraic space (Stacks, Proposition 94.13.3 (04SZ)). Define `SmoothLocal P f` f
 of morphisms of spaces that is smooth local on the source-and-target (smooth, flat, locally of
 finite presentation or type, surjective): `f : X → Y` has `P` if for smooth atlases `V → Y` and
 `U → X ×_Y V` the composite `U → V` has `P`, with `SmoothLocal.atlas_independent`; define
-`IsSeparatedStack` (the diagonal is proper).
+`IsSeparatedStack` (the diagonal is proper), and call `f` *quasi-separated* when its diagonal,
+representable by algebraic spaces (§1.19), is quasi-compact and quasi-separated:
+`RepresentableProperty` (§1.19) of `QuasiCompactSpace` and `QuasiSeparatedSpace` (§1.9) holds for
+`Δ_f` (Stacks, Definition 101.4.1 (04YW)).
 
 **Underlying topological spaces of algebraic stacks.** Define `Stacks.points X : TopCat`
 for an algebraic stack `X` by field-valued objects modulo isomorphism after a common field
@@ -3801,8 +3974,12 @@ Define `Stacks.QCoh X` for a stack in groupoids: quasi-coherent modules on the r
 isomorphisms satisfying the cocycle condition (Stacks, Definition 96.11.1 (06WG)). API:
 *QCoh.pullback*, *QCoh.presentationEquiv* (for `X = [U/R]`, quasi-coherent modules on `U` with
 descent data; Proposition 96.14.3 (06WT)), *QCoh.ofSpaceEquiv* (agreement with §1.11 for spaces).
-For a quasi-compact quasi-separated morphism `f : X → Y` of algebraic stacks, construct
-*QCoh.pushforward* as the quasi-coherent right adjoint to *QCoh.pullback* `f`, with
+Prove that `Stacks.QCoh X` is abelian for an algebraic stack `X`, with kernels and cokernels
+computed on `U` under *QCoh.presentationEquiv* for a presentation `[U/R] ≃ X` with `s, t` flat,
+such as §1.20's smooth groupoid presentation (Stacks, Lemma 96.15.1 (1)–(2) (06WV); Groupoids in
+Spaces, Lemma 78.12.6 (06VZ)). For a quasi-compact quasi-separated morphism `f : X → Y` of
+algebraic stacks, construct *QCoh.pushforward* as the quasi-coherent right adjoint to
+*QCoh.pullback* `f`, with
 *QCoh.pullbackPushforwardAdjunction* and its natural Hom equivalence. Under *QCoh.ofSpaceEquiv*
 it agrees with the quasi-coherent pushforward for algebraic spaces of §1.11.
 Prove the flat-test comparison: for every flat test morphism `y : T → Y`, evaluation of
@@ -3810,7 +3987,7 @@ this right adjoint at `y` agrees naturally with the ordinary big-fppf-site direc
 The right adjoint is obtained by applying the quasi-coherent replacement to that direct image;
 ordinary big-site direct image need not preserve quasi-coherence (Stacks, Proposition 103.11.1
 (077A), Lemma 103.11.2 (0GQQ), Section 103.11 (070A)). *Needs:* §1.1, §1.11, §1.18,
-§1.21; Mathlib `CoGrothendieck`.
+§1.20, §1.21; Mathlib `CoGrothendieck`.
 
 **Checks.**
 - On a scheme the stack construction recovers its quasi-coherent modules. For an
@@ -3825,6 +4002,150 @@ ordinary big-site direct image need not preserve quasi-coherence (Stacks, Propos
 - The raw big-fppf `j_* O` for this `j` has global
   sections `k[x,y]`, but evaluates to zero on `Spec k → 𝔸²_k` at the origin. A quasi-coherent
   sheaf with those global sections would evaluate to `k`, so raw direct image is not quasi-coherent.
+
+### 1.22a Cohomologically affine morphisms and linearly reductive group schemes
+
+For a morphism `f : X → Y` of algebraic stacks, `QuasiCompactStack f` and quasi-separatedness of
+`f` (its diagonal quasi-compact and quasi-separated), both from §1.20, are the hypotheses under
+which §1.22 constructs *QCoh.pushforward*. Define *Stacks.IsCohomologicallyAffine* `f`: `f` is
+quasi-compact and quasi-separated, and *QCoh.pushforward* `f : Stacks.QCoh X ⥤ Stacks.QCoh Y`
+preserves epimorphisms. As a right adjoint it is left exact, so the condition is exactness (Alper 2013,
+Definition 3.1, p. 2357, where quasi-separatedness is a standing convention; Alper–Hall–Rydh 2020,
+§1.5, p. 5, state it in the definition). Epimorphisms are those of the abelian category
+`Stacks.QCoh Y` (§1.22; Stacks, Lemma 96.15.1 (06WV)). The inclusion of quasi-coherent modules
+into all `O_Y`-modules of the big site is not exact, so exactness of the raw direct image on all
+modules is a different condition. An algebraic stack `X` is cohomologically affine when
+`X → Spec ℤ` is; prove
+*IsCohomologicallyAffine.iff_globalSections*: this holds iff `X` is quasi-compact and
+quasi-separated and `Γ(X, −) : Stacks.QCoh X → Ab` is exact (Alper 2013, Definition 3.7 and
+Remark 3.8, p. 2358).
+
+API:
+
+- *QCoh.flatBaseChange*: for a 2-cartesian square with `f' : X' = X ×_Y Y' → Y'`,
+  `g' : X' → X`, `f` quasi-compact and quasi-separated and `g : Y' → Y` flat, the base change map
+  `g^* f_* F → f'_* g'^* F` is an isomorphism, natural in `F`. At a flat test object `y : T → Y'`
+  the composite `g ∘ y` is a flat test object of `Y`, and §1.22's flat-test comparison (Stacks,
+  Lemma 103.11.2 (0GQQ)) identifies both sides with the sections of `F` over `X ×_Y T`; a map of
+  quasi-coherent modules that is bijective on flat test objects is an isomorphism, as one sees on
+  a smooth atlas.
+- *IsCohomologicallyAffine.of_affine* and *.comp*: affine morphisms, those representable by
+  algebraic spaces whose base change to every scheme is a scheme affine over it in the sense of
+  Mathlib's `IsAffineHom` (Stacks, Definitions 67.20.2 (03WF) and 101.9.1 (0CHQ)),
+  are cohomologically affine, and the property is stable under composition since
+  `(g ∘ f)_* = g_* ∘ f_*` (Alper 2013, Proposition 3.10(i)–(ii), p. 2358). For *of_affine*,
+  *.descend* along a smooth surjection from a disjoint union of affine schemes reduces to an affine
+  morphism of schemes over an affine base, where pushforward is restriction of scalars.
+- *IsCohomologicallyAffine.descend*: with `f` quasi-compact and quasi-separated and `g` flat and
+  surjective, if `f'` is cohomologically affine then so is `f` (Alper 2013, Proposition 3.10(v),
+  p. 2358). Route: *QCoh.flatBaseChange*, exactness of `g'^*` (Stacks, Lemma 103.4.1 (076X)), and
+  `g^*` reflects epimorphisms, which on a smooth atlas is faithfully flat descent of modules (§1.1).
+- *IsCohomologicallyAffine.baseChange_quasiAffine*: base change along a quasi-affine `g`
+  (representable, with quasi-affine base changes to schemes: every affine open has a preimage
+  satisfying Mathlib's `IsQuasiAffine`; Stacks, Definitions 29.13.1 (01SK) and 67.21.2 (03WL))
+  preserves cohomological affineness. *.baseChange_of_quasiAffineDiagonal*: if `Y` has
+  quasi-affine diagonal, base change along every morphism `Y' → Y` of algebraic stacks preserves it.
+  *.baseChange_scheme*: for `Y` over a quasi-separated scheme `S` and any morphism of schemes
+  `S' → S`, `X ×_S S' → Y ×_S S'` is cohomologically affine when `f` is (Alper 2013, Proposition
+  3.10(iv), (vi), (vii), p. 2358, proofs pp. 2359–2361; all schemes there are quasi-separated, §2,
+  p. 2353). Route: for a quasi-compact open immersion `g` the
+  counit `g^* g_* → id` is an isomorphism; for affine `g` and `g'` the pushforwards are exact and
+  faithful, so they detect exactness; a quasi-affine morphism is a quasi-compact open immersion
+  followed by an affine morphism. Zariski-locally on `Y`, a smooth atlas `Spec A → Y` is
+  quasi-affine when the diagonal of `Y` is, which reduces arbitrary base change to the quasi-affine
+  case and *.descend*. Over the quasi-separated `S`, the inclusion of an affine open `S_i ⊆ S` is
+  a quasi-compact open immersion and an affine open `S'_{ij}` of the preimage of `S_i` in `S'` is
+  affine over `S_i`, so `f` stays cohomologically affine over each `S'_{ij}`, and *.descend* along
+  the open covering `⨿ S'_{ij} → S'` concludes.
+- *IsCohomologicallyAffine.iff_isAffine* (Serre's criterion): a quasi-compact quasi-separated
+  morphism `f : X → Y` of algebraic spaces with `Y` quasi-separated, viewed as stacks by
+  `StackInGroupoids.ofSheaf` (§1.18), is cohomologically affine iff it is affine (Alper 2013,
+  Proposition 3.3 and Remark 3.4, p. 2357, where algebraic spaces have quasi-compact diagonal, §2,
+  p. 2353; Rydh 2015, Theorem (8.7), p. 29, and the remark after it, p. 30). For a morphism of
+  schemes it is §2.6's `serre_affineness_criterion` in the relative form of Stacks, Lemma 30.3.4
+  (0F83). Route: affine implies cohomologically affine by *of_affine*. Conversely, cover `Y` by
+  affine schemes `V_i` étale over it; each `V_i → Y` is quasi-compact as `Y` is quasi-separated,
+  and separated and locally quasi-finite, hence quasi-affine (Stacks, Lemma 67.52.2 (0ABS)), so
+  *.baseChange_quasiAffine* makes `X ×_Y V_i → V_i` cohomologically affine. Affineness is local on
+  the target for étale coverings (Stacks, Lemma 74.11.16 (041Z)), so take `Y` affine; then
+  `Γ(X, −)` is exact on quasi-coherent modules, every extension of `O_X` by a quasi-coherent `F`
+  splits (lift `1` along the surjection of global sections), so `H¹(X, F) = 0`, and `X` is affine by
+  Stacks, Proposition 69.16.7 (07V6).
+
+For a scheme `S` and a group scheme `G` over `S` (Convention 3) that is flat and of finite
+presentation, `BG = actionQuotient G S` (§1.21) is an algebraic stack and `BG → S` is quasi-compact
+and quasi-separated: `S → BG` is surjective, and after base change to a scheme the diagonal of
+`BG → S` is the algebraic space of isomorphisms between two `G`-torsors, which is fppf-locally
+isomorphic to `G`. Define *Groups.IsLinearlyReductive* `G`: `BG → S` is cohomologically affine
+(Alper 2013, Definition 12.1, p. 2392). Prove:
+
+- *Groups.isLinearlyReductive_iff*: for a field `k` and an affine group scheme `G` of finite type
+  over `k`, *Groups.IsLinearlyReductive* `G` iff Tau Ceti's
+  `TauCeti.linearlyReductiveAffineGroupSchemeProperty k G` (every finite-dimensional comodule of the
+  coordinate Hopf algebra is completely reducible). §1.22's *QCoh.presentationEquiv* for
+  `BG = [Spec k/G]` identifies `Stacks.QCoh (BG)` with `O(G)`-comodules, since descent data on a
+  `k`-vector space `V` along `s = t : G → Spec k` are the `O(G)`-comodule structures on `V`. Under
+  it, pullback along `BG → Spec k` is the trivial-comodule functor, so its right adjoint
+  *QCoh.pushforward* is the invariants functor `V ↦ V^G`, and epimorphisms are surjections.
+  Tau Ceti's
+  `TauCeti.Coalgebra.isLinearlyReductive_iff_forall_fixedMap_surjective_of_surjective` (surjections
+  of finite-dimensional comodules) and `TauCeti.Comodule.Hom.fixedMap_surjective_of_isLinearlyReductive`
+  (surjections of arbitrary comodules) give the two implications (Alper 2013, Proposition 12.6 and
+  Remark 12.7, pp. 2393–2394).
+- *Groups.IsLinearlyReductive.baseChange* along every morphism of schemes `S' → S` with `S`
+  quasi-separated, and *Groups.IsLinearlyReductive.descend* along flat surjective `S' → S`:
+  `B(G_{S'}) = BG ×_S S'`, so these are *.baseChange_scheme* and *.descend* (Alper 2013,
+  Proposition 12.8, p. 2394).
+
+The classification of linearly reductive groups over a
+field (identity component reductive in characteristic zero; Nagata's theorem for smooth connected
+groups in characteristic `p`) is owned by ReductiveGroups and is not an input here. The comparison
+of cohomological affineness with the vanishing of higher direct images, valid when `Y` has
+quasi-affine diagonal and `f` has affine diagonal (Alper–Hall–Rydh 2020, §1.5, p. 5), needs the
+higher direct images of quasi-coherent modules on algebraic stacks (Stacks, Proposition 103.11.1
+(077A)), which this roadmap does not construct; it is not a target here.
+*Needs:* §1.1, §1.9, §1.10, §1.11, §1.18–§1.22, §2.6; Mathlib `IsAffineHom`, `IsQuasiAffine`,
+`Flat`, `LocallyOfFinitePresentation`, `Sheaf.H`; Tau Ceti `linearlyReductiveAffineGroupSchemeProperty`,
+`Coalgebra.isLinearlyReductive_iff_forall_fixedMap_surjective_of_surjective`,
+`Comodule.Hom.fixedMap_surjective_of_isLinearlyReductive`.
+
+**Checks.**
+- The identity of an algebraic stack and every morphism of affine schemes are cohomologically
+  affine. `j : 𝔸²_k ∖ {0} → 𝔸²_k` is quasi-compact and quasi-separated with affine fibres, but is
+  not cohomologically affine: by *iff_isAffine* it would be affine, and `𝔸²_k ∖ {0}` is not affine
+  (§2.6's Check `H¹(𝔸² ∖ {0}, O) ≠ 0`). A fibrewise test would accept it (Alper 2013, Remark 3.12,
+  p. 2361).
+- For an elliptic curve `E` over a field `k`, `p : Spec k → BE` is cohomologically affine: `p` is
+  flat and surjective, its base change along itself is the structure map `E → Spec k`, and
+  *QCoh.flatBaseChange* gives `p^* p_* V ≅ Γ(E, O_E) ⊗_k V = V`, exact in `V`, so `p_*` is exact
+  because `p^*` reflects epimorphisms. That base change `E → Spec k` is proper of dimension one,
+  hence not affine and not cohomologically affine. So the property does not survive base change
+  along `p`; the diagonal of `BE`, whose base change along `(p, p)` is `E → Spec k`, is not
+  quasi-affine (Alper 2013, Remark 3.11, p. 2361).
+- `𝔾_m`, `μ_n` and every diagonalizable group of finite type over a field are linearly reductive
+  (Tau Ceti `TauCeti.DiagonalizableGroup.linearlyReductiveAffineGroupSchemeProperty_groupScheme`),
+  so `B𝔾_m → Spec k` and `Bμ_p → Spec 𝔽_p` are cohomologically affine. `B𝔾_a → Spec k` is not, in
+  every characteristic (Tau Ceti `TauCeti.AdditiveGroup.not_isLinearlyReductive`): on `V = k²` with
+  coaction `e₁ ↦ e₁ ⊗ 1`, `e₂ ↦ e₂ ⊗ 1 + e₁ ⊗ t`, the invariants are `ke₁`, and the surjection onto
+  the trivial representation `V/ke₁` sends them to zero.
+- Over `𝔽_p`, `B(ℤ/p) → Spec 𝔽_p` is proper and quasi-finite but not cohomologically affine: the
+  augmentation `𝔽_p[ℤ/p] → 𝔽_p` is a surjection of representations whose invariants, the multiples
+  of `N = Σ_g g`, map to `p = 0`. A representable proper quasi-finite morphism is finite, hence
+  affine; a definition through finiteness would wrongly accept this `BG → S` (Alper 2013,
+  Remark 3.12, p. 2361). `GL_2` over `𝔽_p` is reductive and not linearly reductive, as its finite
+  subgroup `GL_2(𝔽_p)` has order divisible by `p` (Tau Ceti
+  `TauCeti.HopfAlgebra.natCast_card_ne_zero_of_isLinearlyReductive`); over `ℚ` it is linearly
+  reductive (`TauCeti.GeneralLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`).
+- For `G` linearly reductive over `S` acting on `X` affine over `S`, `[X/G] → S` is cohomologically
+  affine: `[X/G] → BG` is affine, its base change along the fppf covering `S → BG` being `X → S`, and
+  *.comp* applies. Conversely, for `S` quasi-separated and affine `G` acting on an algebraic space
+  `X` with `[X/G] → S` cohomologically affine, `X → S` is affine by *iff_isAffine* applied to
+  `X → [X/G] → S` (Alper 2013, Example 12.9, pp. 2394–2395). For `𝔾_m` scaling `𝔸^n_k`, `[𝔸^n_k/𝔾_m] → Spec k` is
+  cohomologically affine, while its open substack `[(𝔸^n_k ∖ {0})/𝔾_m] = ℙ^{n−1}_k` is proper of
+  positive dimension over `k` for `n ≥ 2`, so not cohomologically affine over `Spec k`.
+
+Cohomologically affine morphisms, flat base change of the quasi-coherent pushforward and linear
+reductivity over a base are specified in this README only.
 
 ### 1.23 Moduli functors, fine and coarse moduli spaces, Keel–Mori, tame stacks
 
@@ -3863,8 +4184,11 @@ and coarse space `ρ : X → M` (the `π` of `keel_mori`): `ρ_* : QCoh(X) → Q
 geometric stabilizer is linearly reductive). Prove `tame_local_structure`: a tame stack is
 étale-locally on its coarse space a quotient `[Spec A/G]` with `G` linearly reductive, and tameness
 is stable under base change (Abramovich–Olsson–Vistoli 2008, Theorem 3.2, Corollaries 3.3–3.5,
-Proposition 3.6). *Needs:* §1.17, §1.19, §1.20, §1.22; Tau Ceti
-`linearlyReductiveAffineGroupSchemeProperty`, `TauCeti.AffineInvariantQuotient.quotient`.
+Proposition 3.6). Prove *IsTame.iff_isCohomologicallyAffine*: the coarse space `ρ` is proper, so
+quasi-compact and quasi-separated, and `IsTame X` says exactly that `ρ` is cohomologically affine
+in the sense of §1.22a; `.classifying_iff` is the finite case of §1.22a's
+*Groups.isLinearlyReductive_iff* read through it. *Needs:* §1.17, §1.19, §1.20, §1.22, §1.22a; Tau
+Ceti `linearlyReductiveAffineGroupSchemeProperty`, `TauCeti.AffineInvariantQuotient.quotient`.
 
 **Checks.**
 - For a space the moduli functor is its functor of points; `π₀ BG(T) = H¹(T,G)`.
@@ -4039,6 +4363,68 @@ p. 35, for the passage from `k'/k`-gerbs to Galois gerbs).
   Stagewise nonempty conjugator sets alone do not give compatible witnesses: the
   inverse-limit argument must use transition maps and additional compactness hypotheses.
 
+### 1.31 Lifting objects of smooth algebraic stacks over henselian pairs
+
+Let `(A, I)` be a henselian pair (Mathlib's `HenselianRing A I`) and `X` an algebraic stack (§1.19)
+with a 1-morphism `X → Spec A` that is smooth (`SmoothLocal` of §1.20 for smoothness) and with
+quasi-affine diagonal: for every scheme `T` and objects `x, y` of `X` over `T`, the sheaf
+`Isom_T(x, y)` on schemes over `T` is representable by a scheme quasi-affine over `T`
+(*AlgebraicGeometry.IsQuasiAffineHom*, §0.2a). For an `A`-scheme `T` write `X(T)` for the groupoid
+of 1-morphisms `T → X` over `Spec A`. Prove *Stacks.henselian_essSurj*: restriction along
+`Spec(A/I) → Spec A` is an essentially surjective functor `X(Spec A) → X(Spec(A/I))`, that is,
+every 1-morphism `Spec(A/I) → X` over `Spec A` is 2-isomorphic over `Spec A` to the restriction of
+a 1-morphism `Spec A → X` over `Spec A`. The pair is arbitrary: `A` need not be Noetherian nor `I`
+finitely generated. The functor need not be faithful (the `B𝔾_m` Check below). (BC22, Proposition
+2.1.4, pp.7–8). The statement rests on that source and is not derived here.
+
+*Needs:* §0.2a, §0.14 (for the Checks), §1.18, §1.19, §1.20; Mathlib `HenselianRing`.
+
+**Checks.**
+- For `X = Spec B` with `B` a smooth `A`-algebra, whose diagonal is a closed immersion, the
+  statement is §0.14's *henselian_smooth_lifting*.
+- The henselian hypothesis cannot be dropped: the pair `(ℤ, 5ℤ)` is not henselian
+  (`5 ∉ Jac(ℤ) = 0`), and `X = Spec ℤ[1/2][T]/(T² + 1)`, étale and affine over `Spec ℤ`, has the
+  point `T = 2` over `ℤ/5` and no point over `ℤ`.
+- For `X = B𝔾_m` over `(ℤ_p, pℤ_p)`, smooth with affine diagonal, the functor is essentially
+  surjective, every line bundle on `Spec ℤ_p` and on `Spec 𝔽_p` being trivial; on the trivial
+  object it is the map `ℤ_p^× → 𝔽_p^×` of automorphism groups, which is not injective, so the
+  functor is not an equivalence.
+
+### 1.32 Torsors and abelian `H²` over henselian pairs
+
+Let `(A, I)` be a henselian pair (Mathlib's `HenselianRing A I`) and `S = Spec A`. For a group
+scheme `G` over `S` (a `GrpObj` in `Over S`) that is flat and locally of finite presentation,
+write `H¹(A, G)` for §1.15's `torsorClasses` of its group space (*GroupSpace.ofGroupScheme*,
+§1.13), `H¹(A/I, G)` for that of `G ×_S Spec(A/I)` over `Spec(A/I)`, and
+`H¹(A, G) → H¹(A/I, G)` for the map sending the class of a torsor to the class of its base change
+along `Spec(A/I) → S` (§1.15's *Torsor.baseChange*). Prove:
+
+- *Torsor.henselian_bijective*: if `G` is smooth and quasi-affine over `S`, the map
+  `H¹(A, G) → H¹(A/I, G)` is bijective;
+- *Torsor.henselian_surjective*: if `G` is quasi-affine over `S` (§0.2a), the map
+  `H¹(A, G) → H¹(A/I, G)` is surjective;
+- *henselian_H2_injective*: if `G` is quasi-affine over `S` and commutative, and `h_G` is its
+  abelian sheaf of points lifted to `AddCommGrpCat.{u+1}` by §2.9a's *Scheme.fppfSheafLift*, the
+  restriction map `H²_fppf(S, h_G) → H²_fppf(Spec(A/I), h_G)` of §2.9a is injective.
+
+The pair is arbitrary: `A` need not be Noetherian nor `I` finitely generated. In degree one,
+bijectivity is asserted for smooth `G` only (the `μ_p` Check below). (BC22, Theorem 2.1.6,
+pp.7–8). The statement rests on that source and is not derived here.
+
+*Needs:* §0.2a, §1.13, §1.15, §2.9a, §2.11 (for the Checks); Mathlib `HenselianRing`, `GrpObj`,
+`IsCommMonObj`, `Smooth`, `Flat`, `LocallyOfFinitePresentation`.
+
+**Checks.**
+- For `G = μ_p` over `(ℤ_p, pℤ_p)` with `p` odd, finite and flat over `ℤ_p`, hence quasi-affine,
+  §2.11's `fppf_kummer_sequence` gives `H¹(ℤ_p, μ_p) = ℤ_p^×/(ℤ_p^×)^p ≅ ℤ/p` and
+  `H¹(𝔽_p, μ_p) = 𝔽_p^×/(𝔽_p^×)^p = 0`, both Picard groups being zero: the map is surjective and
+  not injective.
+- For the constant group `ℤ/2 ≅ μ_2` over `(ℤ_3, 3ℤ_3)`, smooth and affine, both `H¹` groups are
+  `ℤ/2`, generated by the class of the unit `−1`, which is not a square modulo `3`.
+- The henselian hypothesis cannot be dropped: over the pair `(ℤ_(5), 5ℤ_(5))`, which is not
+  henselian, `11` is a unit that is a square modulo `5` but not in `ℚ`, so its class in
+  `H¹(ℤ_(5), μ_2) = ℤ_(5)^×/(ℤ_(5)^×)²` is nonzero and maps to zero in `H¹(𝔽_5, μ_2)`.
+
 ### Examples
 
 The folded line and `𝔸¹/ℤ` (§1.12) separate "algebraic space" from "scheme"; `B𝔾_m`, `Bμ_p` and
@@ -4050,8 +4436,18 @@ dual numbers over a point separate geometric from topological quotients (§1.17)
 
 Layer 0: §0.12–§0.14 (henselian pairs), §0.21 (excellence,
 in §1.23's Keel–Mori). Layer 2: §2.3 (the torsor-class carrier) and §2.11 (Hilbert 90) are used by
-§1.15 and §1.16 only; §2.3 depends on nothing in Layer 1, so the graph is acyclic. Mathlib and Tau
+§1.15 and §1.16 only; §2.3 depends on nothing in Layer 1, so the graph is acyclic. §2.6 (Serre's
+affineness criterion) is used by §1.22a and depends on nothing in Layer 1. Mathlib and Tau
 Ceti as listed; StableReduction Layer 2.
+
+Layer 0's §0.2a (quasi-affine morphisms) is used by §§1.1a and 1.9a, §0.1's flat base change of
+direct-image algebras by §1.1a, ModularCurves 0E (effective descent of affine morphisms along a
+flat surjective quasi-compact morphism) by §1.1a, and ModularCurves 0C (the affine quotient by a
+finite locally free equivalence relation) by §1.9a.
+
+Layer 0's §0.2a is also used by §§1.31–1.32. Layer 2's §2.9a (fppf cohomology on the big fppf
+site) is used by §1.32 and depends on nothing in Layer 1. The Checks of §1.32 also use Layer 2's
+§2.11 (the Kummer sequence).
 
 ## Layer 2: sites and scheme cohomology
 
@@ -4071,8 +4467,9 @@ duality for schemes; the Brauer group of a scheme by Azumaya algebras with its c
 **Conventions of this layer.** Abelian sheaves on the small étale site take values in
 `AddCommGrpCat.{u}`, pro-étale sheaves in `AddCommGrpCat.{u+1}`, as in Mathlib's `EllAdicCohomology`.
 Module coefficients on the small étale site of `X : Scheme.{u}` are `ModuleCat.{u} Λ`, and a general
-coefficient category `A` has `Category.{u} A`; the one change of coefficient universe is §2.10's
-comparison with the pro-étale site. Complexes are cohomologically indexed. `D(O_X)` is Mathlib's
+coefficient category `A` has `Category.{u} A`; coefficients change universe in two places: abelian
+sheaves on the big fppf site take values in `AddCommGrpCat.{u+1}` (§2.9a), and §2.10's comparison
+with the pro-étale site lifts étale data to `u + 1`. Complexes are cohomologically indexed. `D(O_X)` is Mathlib's
 `DerivedCategory X.Modules`; `D_QCoh(O_X)` its full subcategory of complexes with quasi-coherent
 cohomology sheaves; `f^!` is
 defined on `D⁺_QCoh` for separated morphisms of finite type between Noetherian schemes. `G_K` is
@@ -4206,17 +4603,17 @@ Mathlib `SpectralObject`, `HasSpectralSequence`, `Arrow.cechNerve`.
 ### 2.3 Torsors and the first cohomology: the carrier of torsor classes
 
 For a sheaf of groups `G` on a site `(C, J)`, torsors and their classes are Tau Ceti's
-(`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor.lean`, namespace `CategoryTheory.Sheaf`):
-`Torsor G` (`:61`; a sheaf of sets with a left `G`-action compatible with restriction that is
+(`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor/Basic.lean`, namespace `CategoryTheory.Sheaf`):
+`Torsor G` (`:91`; a sheaf of sets with a left `G`-action compatible with restriction that is
 locally nonempty, the objects over which it has a section covering the site in the sense of Mathlib's
 `GrothendieckTopology.CoversTop`, and on which `G` acts simply transitively, `(g, p) ↦ (g • p, p)`
-being a bijection on sections; Stacks, Definition 21.4.1 (03AH)) with `Torsor.trivial` (`:159`),
-`CategoryTheory.Sheaf.Torsor.isIso_hom` (`:136`; every morphism of torsors is an isomorphism, so
+being a bijection on sections; Stacks, Definition 21.4.1 (03AH)) with `Torsor.trivial` (`:341`),
+`CategoryTheory.Sheaf.Torsor.isIso_hom` (`:265`; every morphism of torsors is an isomorphism, so
 torsors form a groupoid)
-and `Torsor.trivialHomEquiv` (`:179`; morphisms from the trivial torsor are the global sections), and
-`NonabelianH1 G` (`:226`), the pointed set of isomorphism classes, with `NonabelianH1.mk` (`:234`),
-`NonabelianH1.mk_surjective` (`:248`), `NonabelianH1.mk_eq_mk_iff` (`:257`), `NonabelianH1.lift`
-(`:265`) and `NonabelianH1.mk_eq_one_iff` (`:276`; the base point iff `P` has a global section,
+and `Torsor.trivialHomEquiv` (`:361`; morphisms from the trivial torsor are the global sections), and
+`NonabelianH1 G` (`:634`), the pointed set of isomorphism classes, with `NonabelianH1.mk` (`:642`),
+`NonabelianH1.mk_surjective` (`:666`), `NonabelianH1.mk_eq_mk_iff` (`:675`), `NonabelianH1.lift`
+(`:683`) and `NonabelianH1.mk_eq_one_iff` (`:694`; the base point iff `P` has a global section,
 Stacks, Lemma 21.4.2 (03AI)). This is the **one carrier of torsor classes** of the roadmap: Layer 1's
 geometric torsor classes are `NonabelianH1` of the big fppf site over `S` with coefficients `h_G`
 (§1.15), and Layer 3's Picard torsors are its `𝔾_m`-instances. Prove the rest of its API: `map φ` for a
@@ -4229,7 +4626,7 @@ Sheaf.H G 1` sending `mk P` to the class of the extension `0 → G → P̃ → �
 compatible with `map`, `pullback` and `connecting` (the bijection itself is Stacks, Lemma 21.4.3
 (03AJ); `connecting`, `exact_sequence` and these compatibilities are targets of this roadmap, with no
 Stacks counterpart for sheaves of non-abelian groups). *Needs:* Tau Ceti
-`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor.lean`; Mathlib `Sheaf`, `GrpCat`, `Sheaf.H`. Čech refinement diagrams and their colimits are outside
+`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor/Basic.lean`; Mathlib `Sheaf`, `GrpCat`, `Sheaf.H`. Čech refinement diagrams and their colimits are outside
 the torsor-class interface here; an arbitrary family of objects is not a covering.
 
 **Checks.**
@@ -4276,9 +4673,9 @@ Stacks, Lemma 21.7.1 (03F3)). The Godement resolution of a sheaf `F` on a topolo
 with values in an abelian category `C` with products and colimits, with
 `G⁰(F) = ∏_x (i_x)_* F_x = f_* f^* F` for `f : ⨆_x {x} → X` and `G^{n+1}(F)` the Godement sheaf of
 the cokernel of the previous map, is Tau Ceti's
-`TauCeti.Topology.godementResolution C X` (`TauCeti/Topology/Sheaves/Godement.lean:365`) with the
-augmentation `toGodementResolution` (`:372`), `isFlasque_godementResolution_obj_X` (`:377`, every
-term flasque) and `quasiIso_toGodementResolution_app` (`:394`, the augmentation is a
+`TauCeti.Topology.godementResolution C X` (`TauCeti/Topology/Sheaves/Godement/Basic.lean:437`) with the
+augmentation `toGodementResolution` (`:444`), `isFlasque_godementResolution_obj_X` (`:449`, every
+term flasque) and `quasiIso_toGodementResolution_app` (`:466`, the augmentation is a
 quasi-isomorphism when `C` is concrete with a forgetful functor that preserves limits and filtered
 colimits and reflects isomorphisms, as for abelian groups and modules over a ring). Prove its
 remaining API: `_exact` (as a functor to complexes), `_restrict` (compatible with restriction to
@@ -4466,6 +4863,9 @@ Prove `depth_localCohomology_vanishing`: for `A` Noetherian, `M` finite and `I` 
 `H^q_I(M) = 0` when `(q : ℕ∞) < depth_I M`; `depth_localCohomology_nonvanishing` asserts
 `H^d_I(M) ≠ 0` only for `d : ℕ` with `depth_I M = d`. The zero module has depth `⊤` and
 all its native local-cohomology groups vanish (Stacks, Lemmas 47.11.1 (0AVZ), 47.11.3 (0BUW)).
+The fppf counterpart, for abelian sheaves on the big fppf site, is §2.9a's
+*Scheme.fppfCohomologyWithSupport*, the analogous construction on that site, built from Tau Ceti's
+`Sheaf.relativeH'` rather than from `Γ_Z`.
 *Needs:* §0.17, §2.1, §2.6; Mathlib `localCohomology` in
 `Mathlib/Algebra/Homology/LocalCohomology.lean`; the comparison above connects the native functor to geometric support.
 
@@ -4640,6 +5040,125 @@ to §2.9 resolve to `AlgebraicGeometry.Scheme.isLimitMuKernelFork`. *Needs:* §0
   `S`-scheme and nonzero sections on `Spec 𝔽_p[ε]/(ε^p)`, so it is not the constant sheaf `0` and
   not étale.
 
+### 2.9a Cohomology on the big fppf site and fppf cohomology with supports
+
+**The coefficient universe.** For `S : Scheme.{u}`, the big fppf site `Scheme.fppfTopology.over S`
+(Mathlib's `GrothendieckTopology.over` on `Over S`) has objects in `Type (u+1)` and morphisms in
+`Type u`. Sheafification of presheaves valued in `AddCommGrpCat.{u}` on it is not available at the
+pins (the plus construction takes colimits over covering sieves, which have size `u + 1`;
+`HasSheafify Scheme.fppfTopology AddCommGrpCat.{u}` does not synthesize), while for
+`AddCommGrpCat.{u+1}` it is, and `Sheaf (Scheme.fppfTopology.over S) AddCommGrpCat.{u+1}` is
+Grothendieck abelian by Mathlib's `Sheaf.isGrothendieckAbelian_of_essentiallySmall`
+(`Scheme.{u}` is `EssentiallySmall.{u+1}`), so it has `HasExt.{u+1}`. Abelian sheaves on the big
+fppf site take values in `AddCommGrpCat.{u+1}`. Define *Scheme.fppfSheafLift* `S`, from
+`Sheaf (Scheme.fpqcTopology.over S) AddCommGrpCat.{u}` to
+`Sheaf (Scheme.fppfTopology.over S) AddCommGrpCat.{u+1}`: restriction to the coarser fppf
+topology (`AlgebraicGeometry.Scheme.fppfTopology_le_fpqcTopology`) followed by Mathlib's
+`sheafCompose _ AddCommGrpCat.uliftFunctor.{u+1}`, the lift Mathlib's `Scheme.EllAdicCohomology`
+uses, with its form on `AddCommGrpCat.{u}`-valued fppf sheaves. It is fully faithful and left exact.
+It carries a short exact sequence of fpqc sheaves to a short exact sequence of fppf sheaves when the
+epimorphism is fppf-locally surjective, as for the Kummer sequence of §2.11, whose `n`-th power map
+is finite locally free and surjective; it does not preserve epimorphisms in general (see the
+Checks).
+Applied to §2.9's `Ga S`, `Gm S`, `mu S n` and to the abelian sheaf underlying `bigSheaf F`
+(Tau Ceti's `TauCeti/AlgebraicGeometry/Sites/Big/StructureSheaf.lean`), it gives the coefficients
+of every fppf cohomology group in this roadmap.
+
+**The coefficient universe of relative cohomology.** Tau Ceti's
+`TauCeti.CategoryTheory.freeYonedaSheafFunctor`
+(`TauCeti/CategoryTheory/Sites/SheafCohomology/FreeYoneda.lean:68`), `relativeFreeYonedaSheaf` and
+`CategoryTheory.Sheaf.relativeH'` (`TauCeti/CategoryTheory/Sites/SheafCohomology/Relative.lean:265`)
+take coefficients in `AddCommGrpCat.{v}` for the morphism universe `v` of the site and assume
+`HasSheafify J AddCommGrpCat.{v}`, so they do not apply to the big fppf site. Generalize them, with
+their API (`relativeH'.zeroEquiv`, `toH'`, `δ`, `exact_toH'_cohomologyPresheaf_map`,
+`exact_cohomologyPresheaf_map_δ`, `exact_δ_toH'`, `map`, `mapAddEquiv`,
+`isIso_relativeFreeYonedaSheafMap_iff`, `tripleδ` and the exactness of the triple sequence), to
+coefficients in `AddCommGrpCat.{max v w}` under `HasSheafify J AddCommGrpCat.{max v w}`, with
+Mathlib's `uliftYoneda.{w}` in place of `yoneda`; the absolute group `Hⁿ(V, F)` in `toH'` and `δ`
+becomes `Ext` out of the free sheaf on `uliftYoneda.{w}.obj V`. The existing declarations are the
+case `w = v`, through the identification of `uliftYoneda.{v}` with `yoneda`. The proofs use only
+exactness of sheafification and the Yoneda description of morphisms out of a free sheaf, which hold
+at every coefficient universe with sheafification.
+
+**fppf cohomology.** For `F : Sheaf (Scheme.fppfTopology.over S) AddCommGrpCat.{u+1}`,
+`T : Over S` and `n : ℕ`, define *Scheme.fppfCohomology* `F T n` as `Extⁿ(ℤ_T, F)` in universe
+`u + 1`, `ℤ_T` the sheafified free abelian sheaf on `uliftYoneda.{u+1}.obj T` (the generalized
+absolute group at `w = u + 1`). Prove: *fppfCohomology_zero*, `H⁰` is the group of sections
+`F(T)`, naturally in `F` and `T` (the generalization of Tau Ceti's
+`TauCeti.CategoryTheory.cohomologyZeroSectionsEquiv`); *fppfCohomologyIsoH*, the group is Mathlib's
+`Sheaf.H` of the restriction of `F` to the slice site over `T`, so for `T = 𝟙 S` it is
+`Sheaf.H F n` (the generalization of Tau Ceti's `Sheaf.cohomologyPresheafObjIsoOverH`, §2.5);
+contravariant functoriality in `T` and the long exact sequence of a short exact sequence of
+coefficient sheaves, from Mathlib's `Ext` sequences; independence of the base: for `g : S' ⟶ S` and
+`T` over `S'`, the group of the restriction of `F` along `Over.map g` at `T` is the group of `F` at
+`(Over.map g).obj T`. Write `Hⁿ_fppf(T, F)`.
+
+**Comparison with the affine fppf site.** For `S = Spec R`, Tau Ceti's
+`TauCeti.CommAlgCat.fppfTopology R` on `(CommAlgCat R)ᵒᵖ` is induced along Mathlib's `algSpec`
+(`TauCeti/Algebra/Category/CommAlgCat/Fppf.lean:61`), and `algSpec` is a dense subsite by Mathlib's
+instance for a topology induced along a cover-dense, locally full and locally faithful functor
+(`Mathlib/CategoryTheory/Sites/DenseSubsite/InducedTopology.lean:133`), with Tau Ceti's
+`TauCeti.CommAlgCat.isCoverDense_algSpec` (`Fppf.lean:99`) and Mathlib's `algSpec.fullyFaithful`.
+Define *CommAlgCat.fppfSheafEquiv* `R`, the equivalence of `AddCommGrpCat.{u+1}`-valued sheaves on the
+two sites given by Mathlib's `Functor.IsDenseSubsite.sheafEquiv` (the limits it requires exist in
+`AddCommGrpCat.{u+1}`). Prove *fppfCohomology_algSpec*: for an `R`-algebra `A`, `Hⁿ_fppf` at
+`algSpec A` of a sheaf is `Extⁿ` on the affine site from the free sheaf on `A` to its restriction,
+naturally in `A` and the sheaf, because restriction along the fully faithful `algSpec` sends
+`ℤ_{algSpec A}` to the free sheaf on `A`.
+
+**Cohomology with supports.** For `T : Over S` and a closed `Z ⊆ T.left` with open complement
+`U`, let `i_Z : Over.mk (U.ι ≫ T.hom) ⟶ T` be the inclusion, a monomorphism. Define
+*Scheme.fppfCohomologyWithSupport* `F T Z n := F.relativeH' i_Z n` (generalized, at `w = u + 1`);
+write `Hⁿ_Z(T, F)`. Prove:
+
+- *fppfCohomologyWithSupport_zero*: `H⁰_Z(T, F) ≅ ker(F(T) → F(U))`, naturally in `F`
+  (`relativeH'.zeroEquiv`);
+- the long exact sequence
+  `⋯ → Hⁿ_Z(T, F) → Hⁿ_fppf(T, F) → Hⁿ_fppf(U, F) → Hⁿ⁺¹_Z(T, F) → ⋯`
+  (`relativeH'.toH'`, `δ` and the three exactness theorems), natural in `F`, and in the pair along
+  `f : T' ⟶ T` over `S` with `f⁻¹ Z ⊆ Z'` (`relativeH'.map`);
+- for closed `Z' ⊆ Z`, the long exact sequence of the triple
+  `⋯ → Hⁿ_{Z'}(T, F) → Hⁿ_Z(T, F) → Hⁿ_{Z ∖ Z'}(T ∖ Z', F) → Hⁿ⁺¹_{Z'}(T, F) → ⋯`
+  (`relativeH'.tripleδ`);
+- *fppfCohomologyWithSupport_empty* (`Z = ∅` gives `0`, `relativeH'.subsingleton_of_isIso`) and
+  *fppfCohomologyWithSupport_univ* (`Z = T.left` gives `Hⁿ_fppf(T, F)`: the free sheaf on the empty
+  scheme is zero, since the empty family covers it);
+- *fppfCohomologyWithSupport_excision*: for an open `V ⊆ T.left` containing `Z`,
+  `Hⁿ_Z(T, F) ≅ Hⁿ_Z(V, F)` (`relativeH'.mapAddEquiv`, with
+  `isIso_relativeFreeYonedaSheafMap_iff` checked by gluing sections along the Zariski cover
+  `{U, V}` of `T.left`), the fppf form of §2.7's excision for `Z ⊆ V` open.
+
+Étale excision, the local-to-global spectral sequence, Mayer–Vietoris, finite flat descent and the
+comparisons of fppf cohomology with supports with étale cohomology with supports, with §2.7 and with
+Mathlib's `localCohomology` are PurityForFlatCohomology's (its §0.2).
+
+*Needs:* §2.5, §2.9; Tau Ceti `TauCeti/CategoryTheory/Sites/SheafCohomology/{FreeYoneda,Relative,Over}.lean`,
+`TauCeti.CommAlgCat.fppfTopology`, `isCoverDense_algSpec`,
+`TauCeti/AlgebraicGeometry/Sites/Big/StructureSheaf.lean`; Mathlib `Scheme.fppfTopology`,
+`AlgebraicGeometry.Scheme.fppfTopology_le_fpqcTopology`, `GrothendieckTopology.over`, `uliftYoneda`,
+`AddCommGrpCat.uliftFunctor`, `sheafCompose`, `Sheaf.H`,
+`Sheaf.isGrothendieckAbelian_of_essentiallySmall`, `Functor.IsDenseSubsite`,
+`Functor.IsDenseSubsite.sheafEquiv`, `algSpec`, `algSpec.fullyFaithful`.
+
+**Checks.**
+- Over a field `k`, `H⁰_fppf(𝔸¹_k, lift 𝔾_a) = ULift k[t]`, and every `Hⁿ_fppf(∅, F)` vanishes.
+- `H⁰_Z(T, F)` is not `F(Z)`: for `T = 𝔸¹_k`, `Z = {0}` and `F = lift 𝔾_a`,
+  `H⁰_Z = ker(k[t] → k[t, t⁻¹]) = 0`, while the closed subscheme `Spec k` has `𝔾_a`-sections `k`.
+- Supports depend only on the closed set: for `T = Spec k[ε]/(ε²)` and `Z` its closed point,
+  `U = ∅`, so `H⁰_Z(T, lift 𝔾_a) = k[ε]/(ε²)`, not `k`.
+- Over `𝔽_p`, for `T = Spec 𝔽_p[t]/(tᵖ)` and `Z = T`, `H⁰_Z(T, lift μ_p) = 1 + (t)`, of order
+  `p^{p−1}`, although `μ_p` has no nontrivial sections on reduced test schemes over `𝔽_p`.
+- For `T = 𝔸¹_k`, `Z = {0}` and `F = lift 𝔾_m`, `H⁰_Z = 0`, and the long exact sequence gives an
+  injection `ℤ ≅ k[t, t⁻¹]^×/k^× → H¹_Z(T, F)`, `n ↦` the class of `tⁿ`; it is bijective by §2.11's
+  `hilbert90`, since `Pic(𝔸¹_k) = 0`.
+- For the zero algebra, the affine-site group is zero in every degree, matching
+  `Hⁿ_fppf(∅, F) = 0` under *fppfCohomology_algSpec*.
+- The lift does not preserve epimorphisms. Over a field `k`, the map `Spec k[ℚ] → 𝔾_m` dual to
+  `ℤ ⊂ ℚ` is affine and faithfully flat (`k[ℚ]` is free over `k[t, t⁻¹]`), so it is an epimorphism of
+  fpqc sheaves. It is not one of fppf sheaves: an fppf-local lift of `t` would give, for every `n`,
+  an `n`-th root of `t` in one finite extension `L` of `k(t)`, while the normalized valuation of `t`
+  at a place of `L` over `t = 0` is a positive integer at most `[L : k(t)]`.
+
 ### 2.10 Comparison morphisms between the topologies of a scheme
 
 Define the morphisms of topoi `epsilonFppfEtale X` (big fppf to big étale over `X`), `aX` (big fppf
@@ -4651,8 +5170,12 @@ inverse-image functors, with `comparison_comp` (coherent composition), `comparis
 `H^q(X_Zar, F) = H^q(X_ét, F^a) = H^q(X_fppf, F^a)`, the last on the big fppf site (Tau Ceti's
 `Scheme.Modules.Cohomology` is the Zariski term) (Stacks, Proposition 35.9.3 (03DW)). Prove
 `etale_pullback_fppf_comparison`: for an abelian sheaf `F` on `X_ét`, `H^q(X_ét, F) = H^q_fppf(X, a_X^{-1} F)` (Stacks, Lemmas 59.100.5–59.100.8 (0DDK)). Prove `smoothGroup_fppf_etale_comparison`:
-for a smooth commutative group scheme `G` over `X`, `H^q(X_ét, G) = H^q(X_fppf, G)` (Česnavičius
-2018, §2, proof of Proposition 2.3 and Remark 2.7, Appendix A). *Needs:* §2.1, §2.6, §2.9, §2.12;
+for a smooth commutative group scheme `G` over `X`, `H^q(X_ét, G) = H^q(X_fppf, G)` (Grothendieck
+Brauer III, Théorème 11.7, which Česnavičius 2018, Remark 2.7, applies with `𝔾_m` coefficients; for
+`G` affine, Česnavičius–Scholze 2019, Theorem 5.2.6, (5.2.6.2)). In these three statements,
+`H^q(X_fppf, −)` and `H^q_fppf(X, −)` are §2.9a's *Scheme.fppfCohomology* at `X` over itself,
+applied to the coefficient lifted by *Scheme.fppfSheafLift*, and `epsilonFppfEtale` is defined on
+sheaves in `AddCommGrpCat.{u+1}` on both big sites. *Needs:* §2.1, §2.6, §2.9, §2.9a, §2.12;
 Mathlib `etaleTopology`, `fppfTopology`, `Opens.grothendieckTopology`.
 
 **Checks.**
@@ -4728,7 +5251,9 @@ quasi-separated of dimension `d` in characteristic `p`, that is `p`-cohomologica
 integral, `f_*` commutes with arbitrary base change (Stacks, Lemma 59.55.1, Proposition 59.55.2,
 Lemmas 59.55.3–59.55.4 (03QN)); the pushforward along a morphism of small étale sites is the site
 functor owned by §2.1. Its coefficient-specific extensions are downstream consumers of this
-exactness theorem after forgetting module coefficients to abelian sheaves. *Needs:* §2.1, §2.9, §2.10; Tau Ceti `LineBundleClass`.
+exactness theorem after forgetting module coefficients to abelian sheaves. `fppf_kummer_sequence`
+and the fppf clause of `hilbert90` are on §2.9a's carrier. *Needs:* §2.1,
+§2.9, §2.9a, §2.10; Tau Ceti `LineBundleClass`.
 
 **Checks.**
 - For `X = Spec A`, `H¹(X_ét, 𝔾_m) ≅ CommRing.Pic A`.
@@ -5174,9 +5699,9 @@ restriction and refinement of `B` give the same solution up to the unique compat
 isomorphism, with identity and composition compatibility. Source:
 [Stacks, Situation 20.45.3 (0D67)](https://stacks.math.columbia.edu/tag/0D67), p. 1896, and
 [Theorem 20.45.8 (0D6C), the BBD gluing lemma](https://stacks.math.columbia.edu/tag/0D6C),
-pp. 1899–1900. *Needs:* `derivedHom_isSheaf`, the ambient derived category and the restriction
-comparisons above. This is the object-gluing input to §2.20, distinct from §1.1's descent of module
-sheaves.
+pp. 1899–1900. This is the object-gluing input to §2.20, distinct from §1.1's descent of module
+sheaves. *Needs:* `derivedHom_isSheaf`, the ambient derived category and the restriction
+comparisons above.
 
 **Checks.**
 - On `ℙ¹_k` the standard affine restrictions of `O(−2)[1]=Ω¹[1]`, with coordinates
@@ -5699,6 +6224,316 @@ sequence; and the two spectral sequences `H^p(Γ, H^q(X, F)) ⇒ H^{p+q}_Γ(X, F
 - For `Γ` finite acting freely on `X` with quotient
   `Y = X/Γ` and `F = π^* G`, `H^n_Γ(X, F) = H^n(Y, G)`.
 
+### 2.23a Character eigenparts of modules and quasi-coherent sheaves
+
+This subsection continues the strand `Equivariant` of §2.23 and is specified in this README only
+(`Suggested.lean` has no declaration for it).
+
+Modules. Let `R` be a commutative ring, `G` a group and `ψ : G → R^×` a character (a group
+homomorphism); `R(ψ)` is `R` with `g` acting as `ψ(g)`, Tau Ceti's
+`Representation.ofLinearCharacter ψ`. For an `R`-module `M` with an `R`-linear left action `ρ` of
+`G` (Mathlib's `Representation R G M`), the `ψ`-eigenpart
+`M^ψ = {m ∈ M : g · m = ψ(g) m for every g ∈ G}` is Tau Ceti's `Representation.charEigenspace ρ ψ`,
+defined as `⨅ g, Module.End.eigenspace (ρ g) (ψ g)`, with no condition on `G` or on its order in
+`R`; it is `G`-stable, `g` acting on it as `ψ(g)`. EulerSystemsCyclotomicMainConjecture §0.18
+defines its `χ`-components by the same expression, so the two carriers agree by definition; no
+result of that roadmap or of PadicMeasuresIwasawaAlgebras §4.6 (character idempotents and isotypic
+decompositions) is an input here. The library has, in
+`TauCeti/RepresentationTheory/LinearCharacter/Eigenspace.lean`, the membership criterion
+`Representation.mem_charEigenspace_iff`, the kernel form `Representation.charEigenspace_eq_iInf_ker`,
+functoriality in intertwining maps (`Representation.IntertwiningMap.charEigenspaceMap`, with
+`Representation.IntertwiningMap.charEigenspaceMap_id`,
+`Representation.IntertwiningMap.charEigenspaceMap_comp` and
+`Representation.IntertwiningMap.charEigenspaceMap_injective`), the twist
+`Representation.charEigenspace_eq_invariants_charTwist` (`M^ψ` is the module of invariants of `ρ`
+twisted by `ψ⁻¹`, `Representation.charTwist`) and `Representation.charEigenspace_one` (`M^1` is
+Mathlib's `Representation.invariants`); and, for finite `G`, the character sum
+`Representation.charSum`, `N_ψ = Σ_g ψ(g)⁻¹ ρ(g)`, which lands in `M^ψ` and acts on it as `|G|`, so
+that `|G|⁻¹ N_ψ` is an idempotent with range `M^ψ` when `|G|` is a unit
+(`Representation.range_charSum`), and then `M ↦ M^ψ` is exact
+(`Representation.IntertwiningMap.charEigenspaceMap_surjective`,
+`Representation.IntertwiningMap.exact_charEigenspaceMap`). Invariance is tested on a generating set
+(`Representation.mem_invariants_iff_of_closure_eq_top`,
+`TauCeti/RepresentationTheory/Invariants.lean`), and invariants commute with flat base change for
+`G` finitely generated (`Representation.invariantsBaseChangeEquiv`) and with every base change
+when `G` is finite and `|G|` is a unit (`Representation.invariantsBaseChangeEquivOfIsUnit`). The
+module-level targets are the eigenpart forms of these and the statements that the sheaves below
+use:
+
+- `charEigenspace_eq_ker`: for a generating set `S` of `G`, `M^ψ` is the kernel of the `R`-linear
+  map `M → ∏_{g ∈ S} M`, `m ↦ (g · m − ψ(g) m)_g`; for finitely generated `G`, `S` can be chosen
+  finite, and then the product is finite.
+- `charEigenspaceHomEquiv`: the library has the `R`-linear
+  equivalence `f ↦ f(1)` from intertwining maps `R(ψ) → M` onto the weight space
+  `Representation.weightSpace ρ ((Units.coeHom R).comp ψ)`
+  (`Representation.intertwiningMapOfLinearCharacterEquiv ψ ρ`,
+  `TauCeti/RepresentationTheory/LinearCharacter/Intertwining.lean`), and
+  `Representation.weightSpace_eq_iInf_eigenspace` (`TauCeti/RepresentationTheory/WeightSpace.lean`)
+  writes that weight space as `⨅ g, Module.End.eigenspace (ρ g) (ψ g)`, which is
+  `Representation.charEigenspace ρ ψ` by definition. The targets are the equivalence
+  `f ↦ f(1)` from intertwining maps `R(ψ) → M` onto `M^ψ` obtained by transport along that
+  equality, and its
+  naturality in `M`: for an intertwining map `u : M → M'` it carries `f ↦ u ∘ f` to
+  `Representation.IntertwiningMap.charEigenspaceMap u` (for `ψ = 1` this follows from Mathlib's
+  `Rep.invariantsAdjunction`). Hence `M ↦ M^ψ` preserves all limits, in particular it is left exact
+  (`0 → M' → M → M''` exact gives `0 → M'^ψ → M^ψ → M''^ψ` exact), and for finitely generated `G`,
+  `R(ψ)` being then finitely presented over `R[G]`, it commutes with filtered colimits.
+- `charEigenspace_linHom`, `charEigenspace_tprod`: for an `R`-module `N` with trivial action,
+  `Hom_R(N, M)^ψ = Hom_R(N, M^ψ)` (Mathlib's `Representation.linHom`, `G` acting through `M`) for
+  every `G`, and the natural map `N ⊗_R M^ψ → (N ⊗_R M)^ψ` (Mathlib's `Representation.tprod`) is an
+  isomorphism when `N` is flat and `G` finitely generated, a flat tensor product preserving the
+  kernel of a map to a finite product.
+- `charEigenspaceBaseChangeEquiv`: for an `R`-algebra `R'` and `ψ'` the composite
+  `G → R^× → R'^×`, the natural `R'`-linear map `R' ⊗_R M^ψ → (R' ⊗_R M)^{ψ'}` is an isomorphism
+  when `R'` is flat over `R` and `G` is finitely generated, and for every `R'` when `G` is finite
+  and `|G|` is a unit of `R`. So eigenparts commute with localisation and, for `R` Noetherian, `M`
+  finite and `G` finitely generated, with adic completion (Mathlib's
+  `AdicCompletion.flat_of_isNoetherian`). For non-flat `R'` the map need not be surjective, already
+  for `G` of prime order (Checks).
+
+Linearisations. Let `G` act on a scheme `X` by `act : G →* Aut X`, so `act(gh) = act(g) ∘ act(h)`;
+write `g^*` for pull-back along `act(g)`, so that `(gh)^* ≅ h^* g^*`. For an `O_X`-module `F` with
+`φ_g : g^* F ≅ F` (§2.23) the cocycle condition reads `φ_{gh} = φ_h ∘ h^*(φ_g)` for all `g, h`, and
+it forces `φ_1 = id`. For a section `s` of `F` over an open `U`, `φ_g(g^* s)` is a section over
+`act(g)⁻¹(U)`, and `s ↦ φ_g(g^* s)` is a right action; the left action used in this subsection and
+in §2.23b is `g · s := φ_{g⁻¹}((g⁻¹)^* s)`, a section over `act(g)(U)`. On `O_X` with its canonical
+linearisation (the canonical isomorphisms `g^* O_X ≅ O_X`) it is `g · f = f ∘ act(g)⁻¹`, and on `F`
+it is semilinear, `g · (f s) = (g · f)(g · s)`. When `G` acts trivially on `X` the cocycle
+condition reads `φ_{gh} = φ_h ∘ φ_g`, and `g` acts on `F` as `φ_g⁻¹`, by `O_X`-linear automorphisms.
+A closed subscheme `i : Z → X` with ideal sheaf `I` is `G`-stable as a closed subscheme if
+`act(g)⁻¹(Z) = Z` as closed subschemes for every `g`, that is `g · I = I` in `O_X`; stability of the
+underlying closed set does not suffice (Checks). The following constructions in
+`EquivariantModules`, with this action on sections, are API:
+
+- `EquivariantModules.tensor`: `E ⊗ F` with `g^*(E ⊗ F) ≅ g^* E ⊗ g^* F` followed by
+  `φ^E_g ⊗ φ^F_g`, so that `g · (e ⊗ s) = (g · e) ⊗ (g · s)`; in particular the powers `L^{⊗k}` of an
+  equivariant invertible `L`.
+- `EquivariantModules.idealSheaf`, `EquivariantModules.restrict`: for `Z` `G`-stable as a closed
+  subscheme, `I` and `I·F` are equivariant submodules of `O_X` and of `F`; `G` acts on `Z` by the
+  `act_Z(g)` with `i ∘ act_Z(g) = act(g) ∘ i`, and `i^* F` is equivariant on `Z` with
+  `act_Z(g)^* i^* F ≅ i^* g^* F` followed by `i^*(φ_g)`, so that `F/I F = i_* i^* F` as equivariant
+  modules.
+- `EquivariantModules.pullbackOfInvariant`: for a `G`-invariant `q : X → Y` (`q ∘ act(g) = q` for
+  every `g`) and an `O_Y`-module `E`, `q^* E` with the canonical isomorphisms
+  `g^* q^* E ≅ (q ∘ act(g))^* E = q^* E`; its sections `q^* e` are invariant, `q^* O_Y = O_X` with
+  the canonical linearisation, and `q^*` takes tensor products to `EquivariantModules.tensor`.
+
+Sheaves. Let `F` be an `O_X`-module with a left action of `G` by `O_X`-linear automorphisms (for `G`
+acting trivially on `X`, an object of `EquivariantModules` with the action above) and
+`ψ : G → Γ(X, O_X)^×` a character (for an `R`-scheme, a character with values in `R^×` composed
+with the structure map). Define `eigenSheaf F ψ`, written `F^ψ`, as the subsheaf `U ↦ Γ(U, F)^ψ` of
+the representations `Γ(U, F)` over `Γ(U, O_X)` (with `ψ` restricted to `U`), whose restriction maps
+are intertwining maps: the kernel of the `O_X`-linear map `F → ∏_{g ∈ G} F`,
+`s ↦ (g · s − ψ(g) s)_g`, a `G`-stable `O_X`-submodule. API:
+
+- For every `G`: `eigenSheaf_sections` (`Γ(U, F^ψ) = Γ(U, F)^ψ` for every open `U`);
+  `eigenSheaf_hom` (for an `O_X`-module `E` with trivial action, the `ψ`-eigenpart of the sheaf
+  `Hom(E, F)`, `G` acting through `F`, is the sheaf `Hom(E, F^ψ)`); `eigenSheaf_pushforward`
+  (`f_*(F^ψ) = (f_* F)^ψ` for `f : X → S` and `ψ` with values in `Γ(S, O_S)^×`, as `f_*` preserves
+  limits).
+- For finitely generated `G`: `eigenSheaf_stalk` (`(F^ψ)_x = (F_x)^ψ`, taking stalks being exact);
+  `eigenSheaf_isQuasicoherent` (`F` quasi-coherent implies `F^ψ` quasi-coherent, and on an affine
+  open `U = Spec A` it is the sheaf associated with the `A`-module `Γ(U, F)^ψ`);
+  `eigenSheaf_coherent` (`X` locally Noetherian and `F` coherent imply `F^ψ` coherent, as a
+  quasi-coherent submodule of a coherent module); `eigenSheaf_flatPullback` (for flat `h : X' → X`
+  and `ψ` pulled back along `h`, the map `h^*(F^ψ) → (h^* F)^ψ` is an isomorphism, `h^*` being exact;
+  for `X` over `R` and flat `R → R'` this is the compatibility of `F^ψ` with base change to `X_{R'}`);
+  `eigenSheaf_tensor` (`E ⊗ F^ψ ≅ (E ⊗ F)^ψ` for a flat `O_X`-module `E` with trivial action, for
+  instance `E` locally free).
+- For finite `G` with `|G|` invertible on `X`: `|G|⁻¹ N_ψ` is an `O_X`-linear idempotent
+  endomorphism of `F` with image `F^ψ` (`Representation.range_charSum` on sections), so `F^ψ` is a
+  direct summand of `F`, and `(−)^ψ` is exact on `O_X`-modules and commutes with every pullback.
+
+Push-forward to a quotient. Let `q : X → Y` be `G`-invariant. For `F` in
+`EquivariantModules X G act` and `V ⊆ Y` open, `q⁻¹V` is `G`-stable and the left action maps
+`Γ(q⁻¹V, F)` to itself; the functions `q^* f`, `f ∈ Γ(V, O_Y)`, being invariant, this makes `q_* F`
+an `O_Y`-module with a left action of `G` by `O_Y`-linear automorphisms. Define
+`quotientEigenSheaf q F ψ := (q_* F)^ψ` for `ψ : G → Γ(Y, O_Y)^×`, with `quotientEigenSheaf_one`
+(`Γ(Y, (q_* F)^1) = Γ(X, F)^G`, §2.23's `invariantSections F`; for the quotient `q : X → X/G` of
+§1.17, with `G` finite and `X` projective over a Noetherian scheme, `(q_* O_X)^1 = O_{X/G}`),
+`quotientEigenSheaf_projection` (for `E` locally free of finite rank on `Y`, with `q^* E` linearised
+by `EquivariantModules.pullbackOfInvariant` and `G` acting trivially on `E`, the projection map
+`E ⊗ q_* F → q_*(q^* E ⊗ F)` is a `G`-equivariant isomorphism, as one sees where `E` is free; hence
+`(q_*(q^* E ⊗ F))^ψ ≅ E ⊗ (q_* F)^ψ` for finitely generated `G`) and `quotientEigenSheaf_coherent`
+(for `q` finite, `Y` locally Noetherian, `F` coherent and `G` finitely generated, `q_* F` and
+`(q_* F)^ψ` are coherent).
+
+*Needs:* §0.4 (quasi-coherence of `q_* F`), §1.17 (the quotient `X/G` with `O_{X/G} = (q_* O_X)^G`),
+§2.23; Mathlib `Representation`,
+`Representation.invariants`, `Representation.IntertwiningMap`, `Representation.linHom`,
+`Representation.tprod`, `Rep.invariantsAdjunction`, `Module.End.eigenspace`, `Module.Flat`,
+`AdicCompletion.flat_of_isNoetherian`, `SheafOfModules`; Tau Ceti `Representation.charEigenspace`
+and the lemmas on it named above, `Representation.ofLinearCharacter`, `Representation.charTwist`,
+`Representation.weightSpace`, `Representation.weightSpace_eq_iInf_eigenspace`,
+`Representation.intertwiningMapOfLinearCharacterEquiv`,
+`Representation.mem_invariants_iff_of_closure_eq_top`, `Representation.invariantsBaseChangeEquiv`,
+`Representation.invariantsBaseChangeEquivOfIsUnit`,
+`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_kernel`,
+`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_biprod`,
+`AlgebraicGeometry.Scheme.Modules.isFinitePresentation_pushforward_of_isFinite` (coherence of `q_* F`
+for `q` finite and `Y` locally Noetherian),
+`TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf` (coherent sheaves).
+
+**Checks.**
+- `G = ℤ/2 = ⟨σ⟩` acting on `M = ℤ[t]` by `t ↦ −t`: `M^1 = ℤ[t²]`, `M^{sgn} = t ℤ[t²]` and
+  `M = M^1 ⊕ M^{sgn}`, although `2` is not invertible. The image of the character sum `N_1 = 1 + σ`
+  is `2ℤ[t²] ≠ M^1`: defining the eigenpart as the image of `N_ψ` gives the wrong module when `|G|`
+  is not invertible. Over `ℤ[1/2]` the two eigenparts are the images of `(1 ± σ)/2`.
+- For the trivial group `M^ψ = M`; over the zero ring every eigenpart is zero. For `ψ = 1` the
+  eigenpart is Mathlib's `Representation.invariants` (`Representation.charEigenspace_one`).
+- Non-flat base change: `R = ℤ[ζ_p]`, `G = ℤ/p = ⟨σ⟩`, `ψ(σ) = ζ_p` and `M = R` with trivial action.
+  Then `M^ψ = 0`, since `(ζ_p − 1) m = 0` forces `m = 0` in the domain `R`. Along
+  `R → R/(1 − ζ_p) = 𝔽_p`, where `p` becomes `0`, the character becomes trivial and
+  `(𝔽_p)^{ψ'} = 𝔽_p ≠ 0 = 𝔽_p ⊗_R M^ψ`. For `p = 2` this is `ℤ` with `ψ(σ) = −1`, reduced modulo `2`.
+- Over `𝔽_p` with `G = ℤ/p`, the augmentation `𝔽_p[G] → 𝔽_p` is surjective, but its restriction
+  to invariants, from `𝔽_p · Σ_g g` to `𝔽_p`, is zero (`Σ_g g ↦ p = 0`): `(−)^1` is not right exact,
+  so no idempotent of `𝔽_p[G]` computes it.
+- Let `ζ` be a primitive cube root of unity, `R = ℤ[ζ]`, and `G = ℤ/3 = ⟨σ⟩` act on
+  `X = 𝔸¹_R = Spec R[t]` by `act(σ)^♯ t = ζ t`. With the canonical linearisation of `O_X`,
+  `σ · t = t ∘ act(σ)⁻¹ = ζ⁻¹ t`, and `Γ(X, O_X)^ψ = t · R[t³]` for `ψ(σ) = ζ⁻¹`; the right action
+  `s ↦ φ_σ(σ^* s)` sends `t` to `ζ t`, so it would put `t` in the eigenpart of `ψ(σ) = ζ` instead.
+- Over `R = κ[ε]/(ε²)`, `κ` a field of characteristic `p > 0`, let `G = ℤ/p = ⟨σ⟩` act on
+  `X = 𝔸¹_R = Spec R[u]` by `act(σ)^♯ u = u + ε` (of order `p`, as `pε = 0`). The zero section
+  `Z = V(u)` and `act(σ)⁻¹(Z) = V(u + ε)` have the same underlying closed set, but
+  `(u + ε) ≠ (u)`, so `Z` is `G`-stable as a set and not as a closed subscheme.
+- On `X = Spec A` with `F` associated with `M` and `G` finitely generated, `F^ψ` is associated with
+  `M^ψ`. For
+  `F = O_X ⊕ O_X` with `G = ℤ/2` exchanging the summands, `F^1` is the diagonal and `F^{sgn}` the
+  antidiagonal `{(a, −a)}`, both isomorphic to `O_X`; they span `F` when `2` is invertible on `X`,
+  and on a scheme of characteristic `2` both are the diagonal.
+- `G = ℤ/2` acting on `X = 𝔸¹_ℤ` by `t ↦ −t` with `q : X → Y = Spec ℤ[t²]`: `(q_* O_X)^1 = O_Y` and
+  `(q_* O_X)^{sgn} = t · O_Y` is invertible. Along the non-flat `ℤ → 𝔽_2` the action becomes trivial,
+  and `𝔽_2 ⊗ (q_* O_X)^1 = 𝔽_2[t²]` is not `(𝔽_2 ⊗ q_* O_X)^1 = 𝔽_2[t]`.
+
+### 2.23b Equivariant surjectivity of restriction to finitely many sections
+
+This subsection is specified in this README only. Let `R` be a Noetherian ring, `X → Spec R`
+projective, `G` a finite group acting on `X` by `R`-automorphisms, `L` an ample invertible
+`O_X`-module with a `G`-linearisation and `F` a `G`-equivariant coherent `O_X`-module (§2.23); the
+tensor products `L^{⊗k} ⊗ F` carry the linearisation of §2.23a's `EquivariantModules.tensor`, and
+`G` acts `R`-linearly on sections by the left action of §2.23a. Let `x_1, …, x_r` be sections of
+`X → Spec R` with pairwise disjoint images, `i : Z → X` the closed immersion of their union (so
+`Z ≅ ⨿_{j ≤ r} Spec R`), assumed `G`-stable as a closed subscheme (§2.23a), and `I ⊆ O_X` its ideal
+sheaf. For an equivariant coherent `E`, `G` acts on `H⁰(Z, i^* E)` (`EquivariantModules.restrict`)
+and on `Ê_Z := lim_n H⁰(X, E/IⁿE)`, the sections of the completion of `E` along `Z`, and the
+restriction `Ê_Z → H⁰(Z, i^* E)` (the term `n = 1`) is `G`-equivariant. Prove
+`equivariant_restriction_surjective`: if each of the restrictions `F̂_Z → H⁰(Z, i^* F)` and
+`L̂_Z → H⁰(Z, i^* L)` has a `G`-equivariant `R`-linear section, then for every character
+`ψ : G → R^×` there is `k_0` such that for all `k ≥ k_0` the restriction
+`H⁰(X, L^{⊗k} ⊗ F)^ψ → H⁰(Z, i^*(L^{⊗k} ⊗ F))^ψ` of §2.23a's eigenparts is surjective (Silliman
+2020, Proposition 8.2 and its proof, pp. 37–38). No condition is put on the order of `G` in `R`, on
+stabilisers, or on flatness of `X` or `F` over `R`. One `k_0` serves all characters when `G` has
+finitely many characters with values in `R^×`, as for reduced `R`, which embeds in the finite
+product of the fields `R_𝔭` at its minimal primes `𝔭`, each containing at most `|G|` roots of
+`T^{|G|} − 1`; and when `R` is finite over a field (Route, (d)). Prove also
+`equivariant_restriction_surjective_of_isUnit`: if `|G|` is a unit of `R`, there is `k_0` such
+that for all `k ≥ k_0` and every character `ψ : G → R^×` the same restriction is surjective, with
+no hypothesis on sections. Beyond these cases the unit makes no claim on one `k_0` for all
+characters.
+
+Route. By §1.17, `q : X → Y := X/G` is finite, its fibres are `G`-orbits, `Y` is projective over
+`R`, and for some `N > 0` an ample `L_Q` on `Y` has `q^* L_Q ≅ L^{⊗N|G|}` compatibly with the
+linearisations (§1.17's norm `⊗_g g^* L` is `L^{⊗|G|}` through the linearisation of `L`). Put
+`E_k := L^{⊗k} ⊗ F`, so that `I E_k = L^{⊗k} ⊗ I F`.
+(a) Identifying `H⁰(Z, i^* E_k)` with the summand of `H⁰(Z, i^* L)^{⊗_R k} ⊗_R H⁰(Z, i^* F)` cut
+out by the `G`-invariant diagonal idempotent of `H⁰(Z, O_Z)^{⊗_R (k+1)} ≅ R^{r^{k+1}}`, then
+applying the `R`-tensor product of the two given sections and multiplying,
+`L̂_Z^{⊗_R k} ⊗_R F̂_Z → (Ê_k)_Z`, gives a `G`-equivariant `R`-linear section `s_k` of
+`(Ê_k)_Z → H⁰(Z, i^* E_k)`.
+(b) Apply the left exact functor `(q_*(−))^ψ` (§2.23a) to `0 → I E_k → E_k → i_* i^* E_k → 0`; the
+last map stays surjective. Its cokernel `C` is coherent and supported on `q(Z)`, and
+`q⁻¹(q(Z)) = Z` as sets, `Z` being `G`-stable. Fix `y ∈ q(Z)` over `𝔭 ∈ Spec R`, put
+`A := O_{Y,y}`, `M := (q_* E_k)_y` and `T := (q_* i_* i^* E_k)_y = M/IM`, and let `Â` be the
+completion of `A` along the ideal of `q(Z)`, faithfully flat over `A`
+(`AdicCompletion.flat_of_isNoetherian`, `AdicCompletion.faithfullyFlat_of_le_jacobson`). On `M`
+that ideal and `I` define the same topology, so `M ⊗_A Â = lim_n M/IⁿM`, which receives `(Ê_k)_Z`
+equivariantly, and `T ⊗_A Â = T`. As eigenparts commute with stalks and with `⊗_A Â` (§2.23a),
+`C_y = 0` once `(M ⊗_A Â)^ψ → T^ψ` is onto. Now `T` is the `G`-stable summand of
+`H⁰(Z, i^* E_k)_𝔭` at the points `x_j(𝔭)` with `q(x_j(𝔭)) = y`, so every element of `T^ψ` is the
+image of some `t/b` with `t ∈ H⁰(Z, i^* E_k)^ψ` and `b ∈ R ∖ 𝔭`, and `s_k(t)/b ∈ (M ⊗_A Â)^ψ` maps
+to it, `b` being a unit of `A`.
+(c) For `k = a + mN|G|` with `0 ≤ a < N|G|`, `I E_k ≅ q^* L_Q^{⊗m} ⊗ I E_a` equivariantly, so
+`(q_*(I E_k))^ψ ≅ L_Q^{⊗m} ⊗ (q_*(I E_a))^ψ` (`quotientEigenSheaf_projection`), with
+`(q_*(I E_a))^ψ` coherent (`quotientEigenSheaf_coherent`). By `ample_serre_vanishing` (§2.6) on
+`Y` its `H¹` vanishes for `m ≥ m_a`, and then
+`H⁰(X, E_k)^ψ = H⁰(Y, (q_* E_k)^ψ) → H⁰(Y, (q_* i_* i^* E_k)^ψ) = H⁰(Z, i^* E_k)^ψ` is onto by
+(b); so `k_0 := max_a (a + m_a N|G|)` works. When there are finitely many characters, the largest
+of these `k_0` over all `ψ` serves them all.
+(d) When `R` is finite over a field `κ`, the `m_a` of (c) can be chosen independently of `ψ`. The
+characters `G → R^×` are the `κ`-points of the affine `κ`-scheme `C` of finite type that represents
+`κ' ↦ Hom(G, (R ⊗_κ κ')^×)`, and the universal character defines, on `Y ×_κ C`, a map
+`φ : 𝒜 → ∏_{g ∈ G} 𝒜`, `s ↦ (g · s − ψ(g) s)_g`, where `𝒜` is the pull-back of `q_*(I E_a)`, flat
+over `C`. Noetherian induction with Tau Ceti's generic flatness
+`Module.exists_flat_localizedModule_away_of_finiteType`, applied on a finite affine cover of `Y`,
+covers `C(κ)` by finitely many affine integral locally closed `C_i ⊆ C` over which `coker φ` is
+flat; then `ker φ` on `Y ×_κ C_i` is flat over `C_i`, and its fibre at `ψ ∈ C_i(κ)` is
+`(q_*(I E_a))^ψ`. `Y ×_κ C_i` is proper over the Noetherian ring `R ⊗_κ O(C_i)` with the
+pull-back of `L_Q` ample, so for `m ≫ 0`, depending on `i` and `a`, the twist of `ker φ` by
+`L_Q^{⊗m}` has no cohomology in positive degrees (§2.6). Its Čech complex on an
+affine cover (`AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology`), augmented by
+its `H⁰`, is then an exact complex of flat `O(C_i)`-modules, so it stays exact after `⊗ κ(ψ)`, and
+`H¹(Y, (q_*(I E_a))^ψ ⊗ L_Q^{⊗m}) = 0` for every `ψ ∈ C_i(κ)`.
+(e) When `|G|` is a unit of `R`, `ample_serre_vanishing` (§2.6) gives `k_0` with
+`H¹(X, L^{⊗k} ⊗ I F) = 0` for `k ≥ k_0`, so `H⁰(X, E_k) → H⁰(Z, i^* E_k)` is onto, and
+`Representation.IntertwiningMap.charEigenspaceMap_surjective` makes it onto on every `ψ`-part.
+
+*Needs:* §1.17 (`finiteGroupQuotient_projective`), §2.6 (`ample_serre_vanishing`), §2.23, §2.23a;
+Mathlib `AdicCompletion.flat_of_isNoetherian`; Tau Ceti
+`AdicCompletion.faithfullyFlat_of_le_jacobson`,
+`Module.exists_flat_localizedModule_away_of_finiteType`,
+`AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology`,
+`Representation.IntertwiningMap.charEigenspaceMap_surjective`.
+
+**Checks.**
+- For `G = 1` the conclusion holds without the hypotheses on sections: `ample_serre_vanishing`
+  (§2.6) gives `H¹(X, L^{⊗k} ⊗ IF) = 0` for `k ≫ 0`, so
+  `H⁰(X, L^{⊗k} ⊗ F) → H⁰(Z, i^*(L^{⊗k} ⊗ F))` is onto. For `r = 0` the target is zero.
+- `G = ℤ/2 = ⟨σ⟩` acting on `ℙ¹_ℤ` by `[x : y] ↦ [−x : y]`, as in §1.17's Checks, with
+  `Z = {0, ∞}`, `0 = [0 : 1]`, `∞ = [1 : 0]`, `F = O` and `L = O(1)` with `σ · x = −x`, `σ · y = y`.
+  The constants, the completion of `y` at `0` and that of `x` at `∞` give equivariant sections,
+  although `2` is not invertible. In degree `k ≥ 1`, for `ψ = 1` the target is the fibre at `0`,
+  together with the fibre at `∞` when `k` is even, and for `ψ = sgn` it is the fibre at `∞` when `k`
+  is odd; the invariant `y^k`, the invariant `x^k` (`k` even) and the anti-invariant `x^k` (`k` odd)
+  give surjectivity. In degree `0` the constants reach only the diagonal of the two fibres.
+- On `ℙ¹_{𝔽_2}` let `G = ℤ/2 = ⟨σ⟩` act by `[x : y] ↦ [x + y : y]`, which fixes `∞ = [1 : 0]`, with
+  `Z = {∞}`, `F = O` and `L = O(1)` linearised by `x ↦ x + y`, `y ↦ y`. For a form `f` of
+  degree `k`, the coefficient of `x^{k−1} y` in `σ · f − f` is `k` times the coefficient of `x^k` in
+  `f`, so for odd `k` invariant forms have no `x^k` term and vanish at `∞`, while `G` acts trivially
+  on the fibre `𝔽_2` of `O(k)` there: surjectivity fails for every odd `k`. The constant `1` is an
+  invariant formal function at `∞`, so the hypothesis on `F` holds and the one on `L` fails; it
+  cannot be dropped. For `L = O(2)` the invariant form `x² + xy` has value `1` at `∞`, the
+  hypothesis on `L` holds, and its powers give surjectivity in every degree.
+- Over `R = κ[ε]/(ε²)`, `κ` an infinite field of characteristic `p`, `G = ℤ/p = ⟨σ⟩` has the
+  infinitely many characters `σ ↦ 1 + aε`, `a ∈ κ`, since `(1 + aε)^p = 1`, so the finiteness of
+  the characters fails; as `R` is finite over `κ`, one `k_0` still serves all of them (Route, (d)).
+
+### 2.25 Fppf-local splitting of extensions of finite locally free groups by `𝔾_m`
+
+Let `S` be a scheme and `X` a commutative group scheme over `S` (a `GrpObj` in `Over S` with
+`IsCommMonObj`) whose structure morphism is finite and locally free (Mathlib `IsFinite`, `Flat`,
+`LocallyOfFinitePresentation`). For an `S`-scheme `T`, write `h_{X_T}` for the abelian sheaf of
+points of `X_T = X ×_S T` and `𝔾_{m,T}` for §2.9's `Gm T`, both on the big fppf site of `T` and
+lifted to `AddCommGrpCat.{u+1}` by §2.9a's *Scheme.fppfSheafLift*. Prove
+*extGm_locallySplit*: for every `S`-scheme `T`, every short exact sequence
+`0 → 𝔾_{m,T} → E → h_{X_T} → 0` of abelian sheaves on the big fppf site of `T` splits after
+restriction to each member of some fppf covering `{T_i → T}`. Equivalently, the fppf
+sheafification of the presheaf `T ↦ Ext¹(h_{X_T}, 𝔾_{m,T})` on the big fppf site of `S` is zero,
+where `Ext¹` is Mathlib's `CategoryTheory.Abelian.Ext` in abelian sheaves on the big fppf site of
+`T` and classifies these extensions. The group `Ext¹(h_X, 𝔾_{m,S})` itself need not vanish (the
+second Check). (BG80, Proposition 2.2.1, pp.25–27; R70, Lemma 6.2.2, p.51). The
+statement rests on these sources and is not derived here.
+
+*Needs:* §1.13, §2.9, §2.9a; Mathlib `GrpObj`, `IsCommMonObj`, `IsFinite`, `Flat`,
+`LocallyOfFinitePresentation`, `CategoryTheory.Abelian.Ext`, `ShortComplex.ShortExact`.
+
+**Checks.**
+- For the trivial group, `E → h_{X_T} = 0` and `𝔾_{m,T} ≅ E`, so every sequence splits over `T`.
+- Over `S = Spec ℚ`, take `X = ℤ/2` and `a ∈ ℚ^×` not a square, and let `E = 𝔾_m × ℤ/2` with
+  `(x, i)·(y, j) = (x y a^{ij}, i + j mod 2)` for `i, j ∈ {0, 1}`, an extension of `ℤ/2` by
+  `𝔾_m`. A splitting over `T` sends `1` to some `(c, 1)` with `c² a = 1`, so `E` does not split
+  over `ℚ` and splits over `ℚ(√a)`: the global `Ext¹` is nonzero, and only its sheafification
+  vanishes.
+
 ### Examples
 
 The standing computations: `H¹(ℙ¹, 𝔾_m) = ℤ`, `H¹(Spec ℝ, μ_2) = ℤ/2`, `Br(ℝ) = ℤ/2` with the
@@ -5712,7 +6547,11 @@ Layer 0: §0.4–§0.5 (quasi-coherent modules, pseudo-coherence), §0.9 (limits
 (henselization and henselian pairs), §0.17–§0.18 (depth and Cohen–Macaulay). Layer 1: §1.1 (descent,
 in §2.22) and §1.18 (stacks in groupoids). Mathlib and Tau Ceti as listed;
 StableReduction Layers 1–2; JacobianChallenge Layer C (proper coherence); ProfiniteCohomology Layers 9–10;
-AlgebraicVectorBundles L0B.
+AlgebraicVectorBundles L0B. Layer 1 also supplies §1.17 (the quotient of a projective scheme by a
+finite group, in §§2.23a–2.23b).
+
+Layer 1's §1.13 (group spaces) is also used by §2.25.
+
 ## Layer 3: curves, divisors and Picard objects
 
 The curve-and-Picard layer. Three Tau Ceti roadmaps already plan most of the theory of curves
@@ -6873,7 +7712,7 @@ is the quotient of `pr^* M` by its pulled-back `E`-power torsion (Stacks, Defini
 closure of `X ∩ U` in `S'`, the blow-up of `X` along `X ∩ C` in the blow-up case). *Needs:* §0.9,
 §2.7 (degree-zero supported sections); Tau Ceti `TauCeti/AlgebraicGeometry/Morphisms/Modification/`,
 `Scheme.IdealSheafData.ker_blowupBaseChangeHom` and `ker_blowupMap`
-(`TauCeti/AlgebraicGeometry/Blowup/StrictTransform.lean:76`, `:115`, the blow-up closures);
+(`TauCeti/AlgebraicGeometry/Blowup/StrictTransform/Basic.lean:83`, `:122`, the blow-up closures);
 Mathlib `IsProper`, `IsIntegral`, `Scheme.Birational`, `IdealSheafData`, scheme-theoretic closure;
 StableReduction Layer 4 (blow-ups and their strict transforms).
 
@@ -7776,7 +8615,7 @@ normal-crossings boundary (de Jong, §§4.22–4.28; the split resolution as in 
   asking for smooth `X̄_1` would need a non-birational alteration here.
 
 Projectivity over an affine base is Tau Ceti's `AlgebraicGeometry.Scheme.IsProjectiveOver R`
-(`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/ProjectiveOver.lean:57`), for `X` with
+(`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/ProjectiveOver/Basic.lean:57`), for `X` with
 `[X.Over (Spec R)]`: a closed immersion over `Spec R` into `Proj (Sym_R M)` for a finite `R`-module
 `M`. This is Hartshorne's projectivity, a closed subscheme over `R` of some `ℙⁿ_R` (*Algebraic
 Geometry*, II.4, p. 103): a finite `M` is a quotient of `R^{n+1}`, so the surjection
@@ -7911,6 +8750,123 @@ boundary, and carries the inverse image of `D₁` and the disjoint smooth sectio
 `Formal.DeJong.IsStrictlySemistable`, `Formal.DeJong.IsStrictSemistablePair`,
 `Formal.DeJong.semistable_alteration_theorem`.
 
+### 4.23 Henselian-invariant finitary functors and the separated completion
+
+Let `B` be a commutative topological ring (Mathlib `IsTopologicalRing`), with the uniform structure
+of its additive group, and `B̂` its separated completion, Mathlib's `UniformSpace.Completion B` with
+its `B`-algebra structure. Let `B′ ⊆ B` be an open nonunital subring (Mathlib `NonUnitalSubring`)
+such that every neighbourhood of `0` in `B` contains an open ideal of `B′`, and such that the image
+of `B′` in its unitization, the kernel of the augmentation
+`Unitization.fstHom : Unitization ℤ B′ → ℤ`, is a henselian ideal (Mathlib `HenselianRing`). By Tau
+Ceti's `TauCeti.henselianRing_iff_forall_exists_isRoot_X_pow_mul_X_sub_one_add` (the root condition
+of §0.14's *henselian_pair_characterisations*; Stacks, Lemma 15.11.6 (09XI)) the last condition says
+that every `x ∈ B′` has some `y ∈ B′` with `(1 + x)(1 + y) = 1`, and that for every `N ≥ 1` and
+`a_0, …, a_N ∈ B′` the polynomial `T^N(T − 1) + a_N T^N + ⋯ + a_0` has a root in `1 + B′`, computed
+in `B`.
+
+Prove *completion_cauchyNet_quotient*: let `Λ` be the set of open ideals of `B′`, directed by
+reverse inclusion, `C` the ring, under termwise operations, of the nets `c : Λ → B` that are Cauchy
+(for every `J ∈ Λ` there is `J₀ ∈ Λ` with `c(K) − c(K′) ∈ J` for all `K, K′ ∈ Λ` contained in `J₀`),
+and `C₀ ⊆ C` the ideal of the nets converging to `0`; then sending a net to its limit is a
+surjective ring map `C → B̂` with kernel `C₀`. Prove *henselian_algebraization*: let `F` be a
+functor from `B`-algebras (Mathlib `CommAlgCat B`) to sets that preserves filtered colimits (Mathlib
+`PreservesFilteredColimits`) and such that `F(A) → F(A/J)` is bijective for every `B`-algebra `A`
+and every ideal `J ⊆ A` with `(A, J)` henselian; then the map `F(B) → F(B̂)` induced by `B → B̂` is
+bijective. No Noetherian hypothesis is made, and the topology of `B` need not be first countable.
+(BC22, §§2.1.12–2.1.15, pp.11–13). Both statements rest on that source and are not derived here.
+
+*Needs:* §0.14; Tau Ceti `TauCeti.henselianRing_iff_forall_exists_isRoot_X_pow_mul_X_sub_one_add`;
+Mathlib `IsTopologicalRing`, `UniformSpace.Completion`, `NonUnitalSubring`, `Unitization`,
+`Unitization.fstHom`, `HenselianRing`, `CommAlgCat`, `PreservesFilteredColimits`.
+
+**Checks.**
+- For a henselian pair `(A, I)`, give `B = A` the topology whose neighbourhoods of `0` are the
+  subsets containing `I`, and take `B′ = I`: the closure of `0` is `I`, so `B̂ = A/I`, and the
+  conclusion is the hypothesis on `F` for `(A, I)`.
+- The henselian condition on `B′` cannot be dropped. For `B = ℤ_(3)` with the `3`-adic topology
+  and `B′ = 3ℤ_(3)`, quasi-inverses exist, but `T(T − 1) − 3`, of discriminant `13`, has no root
+  in `ℚ`. The functor `F(A) = {x ∈ A : x² − x − 3 = 0}` preserves filtered colimits and, `13` being
+  a unit of `ℤ_(3)`, is represented by a finite étale `ℤ_(3)`-algebra, so §0.14's
+  *henselian_finiteEtale_equivalence* makes it bijective on every henselian pair; yet `F(ℤ_(3))`
+  is empty while `F(ℤ_3)` has two elements, the roots lifting `0` and `1` modulo `3`.
+- For a ring `R ≠ 0`, let `R[t]^h` be the henselization of `(R[t], (t))`; then
+  `B = R[t]^h[1/t]`, with the `t^n R[t]^h` as a basis of neighbourhoods of `0`, and
+  `B′ = tR[t]^h` satisfy the hypotheses, `B′` is not an ideal of `B` (it does not contain
+  `t^{−1}·t = 1`), and `B̂ = R[[t]][1/t]`.
+
+### 4.24 Torsors under finite locally free groups over adically complete rings
+
+Let `C` be a ring and `a ∈ C` such that `C` is `a`-adically complete and separated (Mathlib's
+`IsAdicComplete (Ideal.span {a}) C`); `C` need not be Noetherian. Let `G` be a group scheme over
+`Spec C` (a `GrpObj` in `Over (Spec C)`) whose structure morphism is finite and locally free
+(Mathlib `IsFinite`, `Flat`, `LocallyOfFinitePresentation`), and for `n ≥ 1` let `C_n = C/a^nC`
+and `G_n = G ×_{Spec C} Spec C_n`. A **compatible system of torsors** is a family of
+`G_n`-torsors `P_n` over `Spec C_n` (§1.15's `IsTorsor`, for the group space
+*GroupSpace.ofGroupScheme* of §1.13) with isomorphisms of `G_n`-torsors
+`φ_n : P_{n+1} ×_{Spec C_{n+1}} Spec C_n ≅ P_n`; its morphisms are families of torsor isomorphisms
+commuting with the `φ_n`. Prove *Torsor.adicCompleteEquiv*: the functor sending a `G`-torsor `P`
+over `Spec C` to `(P ×_{Spec C} Spec C_n)_n`, with the canonical `φ_n`, is an equivalence from the
+groupoid of `G`-torsors over `Spec C` to the groupoid of compatible systems of torsors.
+
+For commutative `G` (Mathlib `IsCommMonObj`), the sets `H¹(C, G)` and `H¹(C_n, G)` of §1.15's
+`torsorClasses` are commutative monoids under the contracted product (Tau Ceti's
+`CategoryTheory.Sheaf.NonabelianH1.mk_mul_mk`, for the classes of torsors under a sheaf of
+commutative groups): the product of the classes of `P` and `Q` is the class of §1.16's
+`pushforwardTorsor` of the `G × G`-torsor `P × Q` along the multiplication `G × G → G`. They are
+abelian groups, written additively below, since Tau Ceti's
+`CategoryTheory.Sheaf.NonabelianH1.mulEquivSheafH` (§2.3's `equivSheafH`) identifies the torsor
+classes of an abelian sheaf, with this product, with its first cohomology group. Prove
+*Torsor.adicComplete_exact*: the sequence
+
+`0 → lim¹_n G(C_n) → H¹(C, G) → lim_n H¹(C_n, G) → 0`
+
+is exact. Here `lim¹_n G(C_n)` is Tau Ceti's `TauCeti.ModuleTower.limOne` of the tower of the
+`G(C_n)`, the cokernel of `(h_n)_n ↦ (h_n − h_{n+1}|_{C_n})_n` on `∏_{n ≥ 1} G(C_n)`, the second map
+is base change, and the first sends the class of `(g_n)_n` to the torsor that
+*Torsor.adicCompleteEquiv* attaches to the system of trivial torsors `G_n` with `φ_n` the
+translation by `g_n`; a change of the trivializations changes `(g_n)_n` by an element of the image
+of the displayed map. (Česnavičius–Scholze 2019, Lemma 5.6.4 and its proof, pp.72–73). Both
+statements rest on that source and are not derived here.
+
+*Needs:* §1.13, §1.15, §1.16, §2.3, §2.11 (for the Checks); Tau Ceti
+`CategoryTheory.Sheaf.NonabelianH1.mk_mul_mk`,
+`CategoryTheory.Sheaf.NonabelianH1.mulEquivSheafH`, `TauCeti.ModuleTower.limOne`; Mathlib
+`IsAdicComplete`, `GrpObj`, `IsCommMonObj`, `IsFinite`, `Flat`, `LocallyOfFinitePresentation`.
+
+**Checks.**
+- For the trivial group every compatible system is trivial and the sequence is
+  `0 → 0 → 0 → 0 → 0`.
+- For `C = ℤ_p`, `a = p` with `p` odd and `G = μ_p`, `μ_p(ℤ/p^n) = 1 + p^{n−1}ℤ/p^nℤ` has order `p`
+  for `n ≥ 2` and the transition maps are zero, so `lim¹ = 0`; by §2.11's `fppf_kummer_sequence`,
+  `H¹(ℤ_p, μ_p) = ℤ_p^×/(ℤ_p^×)^p ≅ ℤ/p` and `H¹(ℤ/p^n, μ_p) ≅ ℤ/p` for `n ≥ 2`, with bijective
+  transition maps, matching the sequence.
+- Completeness cannot be dropped: for `C = ℤ_(p)`, `a = p` and `p` odd, again `lim¹ = 0` and
+  `lim_n H¹(ℤ/p^n, μ_p) ≅ ℤ/p`, while `H¹(ℤ_(p), μ_p) = ℤ_(p)^×/(ℤ_(p)^×)^p` is infinite, the
+  primes `ℓ ≠ p` having independent classes.
+
+### 4.25 `H²` of punctured neighbourhoods under maps with the same adic quotients
+
+Let `R → R′` be a map of Noetherian rings and `I ⊆ R` an ideal such that `(R, I)` and
+`(R′, IR′)` are henselian (Mathlib's `HenselianRing`) and the induced maps `R/I^n → R′/I^nR′` are
+isomorphisms for every `n ≥ 1`. Let `U ⊆ Spec R` be an open subscheme containing
+`Spec R ∖ V(I)`, `U′ = U ×_{Spec R} Spec R′`, and `G` a commutative group scheme over `Spec R` (a
+`GrpObj` in `Over (Spec R)` with `IsCommMonObj`) whose structure morphism is finite and locally
+free, with `h_G` its abelian sheaf of points lifted to `AddCommGrpCat.{u+1}` by §2.9a's
+*Scheme.fppfSheafLift*. Prove *henselian_punctured_H2_injective*: the restriction map
+`H²_fppf(U, h_G) → H²_fppf(U′, h_G)` of §2.9a, with `U` and `U′` as schemes over `Spec R`, is
+injective. (BC22, Corollary 2.3.5(c), pp.30–31; Česnavičius–Scholze 2019, Corollary 5.6.13,
+p.77). The statement rests on these sources and is not derived here.
+
+*Needs:* §1.13, §2.9a, §2.11 (for the Checks); Mathlib `HenselianRing`, `IsNoetherianRing`,
+`GrpObj`, `IsCommMonObj`, `IsFinite`, `Flat`, `LocallyOfFinitePresentation`.
+
+**Checks.**
+- For `I = 0` the hypothesis makes `R → R′` an isomorphism, and the map is bijective.
+- The henselian hypothesis on `(R, I)` cannot be dropped: for `ℤ_(3) → ℤ_3` and `I = (3)`, with
+  `U = Spec ℚ` and `G = μ_3`, the map is `H²(ℚ, μ_3) = Br(ℚ)[3] → H²(ℚ_3, μ_3) = Br(ℚ_3)[3]`
+  (§2.11's `fppf_kummer_sequence`, the Picard group of a field being zero), and it kills the
+  nonzero class with invariants `1/3` at `2`, `−1/3` at `5` and `0` at every other place.
+
 ### Examples
 
 `uv = t` (the node and its smoothing), `Spf ℤ_p` and `Spf k[[t]]` against their spectra, the
@@ -7924,6 +8880,10 @@ Layer 0: §0.7a (linear Noether normalization, for the finite linear projection 
 Layer 1: §1.18–§1.20 (stacks). Layer 2: §2.3 (torsors), §2.6 (quasi-coherent
 cohomology). Layer 3: §3.6 (Picard schemes of curves, for level structures). Mathlib and Tau Ceti
 as listed; StableReduction Layers 0–4, 9; JacobianChallenge Layers C, E.
+
+Layer 0's §0.14 (henselian pairs) is used by §4.23; Layer 1's §1.13, §1.15 and §1.16 (group
+spaces, torsors and their classes, contracted products) by §4.24, and §1.13 by §4.25; Layer 2's
+§2.9a (fppf cohomology) by §4.25, and §2.11 (the Kummer sequence) by the Checks of §§4.24 and 4.25.
 
 ## Layer 5: intersection theory and Riemann–Roch
 
@@ -8078,23 +9038,18 @@ is flat of relative dimension `n`, `g' : X' → X` is proper, and `f^* g_* = g'_
 two pushforwards are `g_*` and `g'_*`, each shifting dimension as stated
 (`flatPullback_properPushforward`). Prove `localization_exact`: for `Y ⊆ X` closed with complement
 `U`, `CH_k(Y) → CH_k(X) → CH_k(U) → 0` is exact (Fulton 1998, Proposition 1.8; Stacks, Section 42.19
-(02RV)). This subsection owns `chow_affine_bundle`: for the total space `p : E → X` of a finite
-locally free sheaf `E` of constant rank `r` (Tau Ceti's `TauCeti.AlgebraicGeometry.totalSpaceScheme X`
-applied to an object of `FiniteLocallyFreeSheaf.FixedRank X r`),
-`p^* : CH_k(X) → CH_{k+r}(E)` is an isomorphism. Construct surjectivity here by localization and
-the affine case (Fulton 1998, Proposition 1.9); construct injectivity using the projective
-completion `ℙ(E ⊕ 1)` and §5.4's projective bundle theorem (Theorem 3.3(a); Stacks,
-Lemma 42.36.3 (02TY), with the dual convention of this layer). This construction
-precedes and uses no Gysin map. §5.5 consumes this isomorphism and identifies its inverse with
-zero-section Gysin. *Needs:* §5.1 and, for injectivity, §5.4 (which uses only the pushforward,
-flat-pullback and localization targets here); Mathlib `AlgebraicCycle.map`, `IsProper`, `Flat`,
-`Scheme.Hom.residueDegree`; Tau Ceti `totalSpaceScheme`, `FiniteLocallyFreeSheaf.FixedRank`.
+(02RV)). For the total space `p : E → X` of a finite locally free sheaf `E` of constant rank `r`
+(Tau Ceti's `TauCeti.AlgebraicGeometry.totalSpaceScheme X` applied to an object of
+`FiniteLocallyFreeSheaf.FixedRank X r`), prove that `p^* : CH_k(X) → CH_{k+r}(E)` is surjective,
+by localization and the affine case (Fulton 1998, Proposition 1.9). Its injectivity, and with it
+the isomorphism `chow_affine_bundle`, are §5.13's. *Needs:* §5.1; Mathlib `AlgebraicCycle.map`,
+`IsProper`, `Flat`, `Scheme.Hom.residueDegree`; Tau Ceti `totalSpaceScheme`,
+`FiniteLocallyFreeSheaf.FixedRank`.
 
 **Checks.**
 - For `ℙ¹ → Spec k`, `f_*[P] = [κ(P) : k][pt]`.
 - On `𝔸¹`, `[0] ∼ 0` but `deg [0] = 1`; the pushforward along
   `𝔸¹ → Spec k` is not defined on `CH_0`.
-- For `pr : X × 𝔸¹ → X`, `pr^*` is the isomorphism `CH_k(X) ≅ CH_{k+1}(X × 𝔸¹)`.
 - For `g : Spec k' → Spec k` finite of degree `d` and `f : 𝔸¹_k → Spec
   k`, both sides of `f^* g_* = g'_* f'^*` on `[pt]` are `d [𝔸¹_k]`.
 - `CH_0(𝔸¹) → CH_0(𝔾_m) → 0` with kernel generated by `[0] = 0`.
@@ -8205,7 +9160,7 @@ Prove `specialization_eq_cartier_lift` for every lift of the open flat pullback,
 `specialization_pushforward` for proper maps of closed pairs, and
 `specializationCycle_locallyFinite` for locally finite input supports. No pullback along `M → Y`
 is used: that morphism need not be flat. Use the locally finite rational equivalence of §5.1
-throughout. Here `homotopy_invariance` is an alias for §5.2's `chow_affine_bundle`, on the same
+throughout. Here `homotopy_invariance` is an alias for §5.13's `chow_affine_bundle`, on the same
 carriers, Tau Ceti's `totalSpaceScheme` on `FiniteLocallyFreeSheaf.FixedRank X r`; its inverse is
 supplied before Gysin is defined.
 After constructing Gysin, prove *zeroSection_gysin_eq_homotopy_inverse*: for the zero section of
@@ -8215,7 +9170,7 @@ external product *Chow.externalProduct* (`CH_k(X) ⊗ CH_l(Y) → CH_{k+l}(X ×_
 `functoriality` (`(j i)^! = i^! j^!`; Theorem 6.5), *divisor_case* (agreement with §5.3 for `d =
 1`), `gysin_self_intersection` (`i^! i_* α = c_d(N) ∩ α` for `α ∈ CH_*(X)` and
 `N = N_{X/Y}` on `X`) (Fulton 1998, Theorems 6.2, 6.3, 6.5). *Needs:*
-§0.2, §0.3, §5.2, §5.3, §5.4; Mathlib `reesAlgebra`, `RingTheory.Sequence.IsRegular`; StableReduction Layer
+§0.2, §0.3, §5.2, §5.3, §5.4, §5.13; Mathlib `reesAlgebra`, `RingTheory.Sequence.IsRegular`; StableReduction Layer
 4; Tau Ceti `totalSpaceScheme`.
 
 A regular immersion need not be closed. It is an immersion `i : X → Y` that is a closed regular
@@ -8822,6 +9777,21 @@ Theorem 12.3, Example 12.3.1). *Needs:* §5.2, §5.3, §5.6.
 - The twisted cubic and a plane have scheme-theoretic intersection of length three,
   which need not consist of three distinct points.
 
+### 5.13 Homotopy invariance for vector bundles
+
+This subsection owns `chow_affine_bundle`: for the total space `p : E → X` of a finite locally free
+sheaf `E` of constant rank `r` (Tau Ceti's `TauCeti.AlgebraicGeometry.totalSpaceScheme X` applied to
+an object of `FiniteLocallyFreeSheaf.FixedRank X r`), `p^* : CH_k(X) → CH_{k+r}(E)` is an
+isomorphism. Surjectivity is §5.2's; construct injectivity using the projective completion
+`ℙ(E ⊕ 1)` and §5.4's projective bundle theorem (Fulton 1998, Theorem 3.3(a); Stacks, Lemma 42.36.3
+(02TY), with the dual convention of this layer). This construction precedes and uses no Gysin map.
+§5.5 consumes this isomorphism and identifies its inverse with zero-section Gysin. *Needs:* §5.2
+(flat pullback, localization and the surjectivity of `p^*`); §5.4 (`chow_basis`); Tau Ceti
+`totalSpaceScheme`, `FiniteLocallyFreeSheaf.FixedRank`.
+
+**Checks.**
+- For `pr : X × 𝔸¹ → X`, `pr^*` is the isomorphism `CH_k(X) ≅ CH_{k+1}(X × 𝔸¹)`.
+
 ### Examples
 
 `A(ℙ^n) = ℤ[h]/(h^{n+1})`, Bézout in the plane, `C × C` with `Δ² = 2 − 2g`, Noether's formula on
@@ -8861,7 +9831,9 @@ their finite-type complex, ctf and compact-support separatedness hypotheses.
 AlgebraicModuliForArithmeticGeometry imports torsors and their classes (§1.15), algebraic stacks
 (§§1.18–1.23), the Picard torsors of curves (§3.6) and projective bundles (§5.4).
 NeronModelsAndSemistableAbelianVarieties imports formal functions and algebraization (§§4.9–4.10)
-and the semistable alteration theorem (§4.20). EtaleDualityAndPerverseSheaves imports coherent
+and the semistable alteration theorem (§4.20). NeronModelsAndSemistableAbelianVarietiesPartII §1.9
+uses the schemehood of separated locally quasi-finite algebraic spaces over a scheme (§1.9a).
+EtaleDualityAndPerverseSheaves imports coherent
 duality (§§2.18–2.21) and the pro-étale foundations. AbelianSchemesAndArithmeticModuli imports Chow
 groups (§§5.1–5.8) and numerical equivalence of divisors on surfaces (§5.10) in every
 characteristic. The Weil-conjectures roadmap imports the Weil bound (§5.11). IntegralHeckeAndGaloisDeterminants imports `Ring.IsJapanese.of_complete_local` and
@@ -8871,6 +9843,680 @@ finite-cover form (§2.22). JacobianChallenge Layer C's Grothendieck Picard cons
 proper-cohomology finiteness and coherent-pushforward prerequisites. The same
 completion and coherent-cohomology carriers serve both sides. StableReduction and ModularCurves
 consume nothing from this roadmap.
+
+FlatCohomologyOfHenselianAndCompleteRings uses the G-rings of §0.31 in its §2.2; the henselian
+lifting of §1.31 and the henselian torsor and `H²` comparisons of §1.32 in its §§1.2 and 2.2;
+the algebraization of henselian-invariant finitary functors of §4.23 in its §2.3; torsor
+effectivity over adically complete rings (§4.24) in its §1.3; and the punctured `H²` injectivity
+of §4.25 in its §2.6. PrismaticCohomologyPartIII §6.36 uses the fppf-local splitting of §2.25 to
+show that the coboundary of the Bégueri resolution is fppf-locally surjective, and
+FlatCohomologyOfHenselianAndCompleteRings §§1.2 and 1.5 import that resolution.
+
+## Scope and ownership
+
+The geometric operations on Chow groups graded by absolute closure dimension
+are restricted to schemes locally of finite type over a fixed field, with maps over
+that field (§5); the Chow carriers themselves are Tau Ceti's, defined for every locally
+Noetherian scheme (§5.1). General bases, including DVRs, need a different grading and are
+outside this API. Section 4.6 uses Mathlib's two-term cotangent complex for algebra
+lift classes with an existing flat lift. The non-affine Brauer comparison of §2.22 includes
+the construction of the gerbe of local splittings.
+
+
+**This roadmap owns** the shared scheme-, space-, site- and coherent-sheaf foundations that the
+pinned libraries lack: the comparisons of Tau Ceti's relative Proj (base change, Veronese, closed
+immersions, the finitely generated case), the extension of finite-type, finitely presented and
+coherent modules, henselian pairs over Tau Ceti's henselization (the henselization at a point of a
+scheme, integral base change, the finite étale equivalence and Elkik's lifting), the unibranch
+criteria, the Hartogs characterisation of `(S_2)`, CM- and `(S_n)`-quasi-excellence, the Nagata
+theorems beyond Tau Ceti's predicates, the J-2, quasi-excellent and excellent predicates with their
+theorems, the perfection of schemes, the
+universal-homeomorphism equivalence of small étale sites (§0.23a),
+the remaining statements on Tau Ceti's scheme Frobenius (§0.29),
+quasi-affine morphisms of schemes (§0.2a), effective descent of quasi-affine morphisms along fpqc
+and fppf morphisms, of affine morphisms along fppf morphisms that need not be quasi-compact and of
+separated locally quasi-finite morphisms along fppf morphisms, with the descent datum of a sheaf
+representable after base change (§1.1a), the schemehood of separated locally quasi-finite algebraic
+spaces over a scheme (§1.9a),
+the ideal-sheaf comparison API, algebraic spaces beyond Tau Ceti's predicate with their small étale sites,
+group algebraic spaces, groupoids, torsors and their classes, categorical and geometric quotient predicates,
+projective quotients by finite groups, algebraic stacks, cohomologically affine morphisms of
+stacks with linear reductivity of group schemes over a base (§1.22a), moduli spaces, Galois gerbs, the
+functoriality of sheaf cohomology on sites, the comparison of the topologies of a scheme with the coefficient sheaves `𝔾_a`, `𝔾_m`, `μ_n`, the
+Nisnevich site, the coefficient universe of abelian sheaves on the big fppf site with fppf cohomology and
+fppf cohomology with supports (§2.9a), the pro-étale site foundations (replete topoi, w-contractible covers,
+left-completeness), coherent Grothendieck duality in the generality of the Stacks Project, the Brauer
+group of a scheme, abelian-extension boundaries, equivariant sheaf cohomology, the curve and Picard theory that no curve roadmap
+states, formal deformation theory with elementary obstruction theories, adic thickening systems, coherent existence and algebraization of compatible morphisms,
+strict transforms and alterations, the moduli stack of stable pointed curves, the operations on Tau
+Ceti's Chow groups,
+Chern classes, refined Gysin maps, intersection products, a K-theoretic pushforward for
+Riemann–Roch, and surfaces. Formal geometry here uses chosen ideals and level-preserving adic thickening
+systems. Comparison with the category of topologically locally ringed formal schemes and
+independence from ideals of definition are outside this scope. Polarized algebraization of
+formal schemes and a category equivalence for polarized systems are also outside this scope. The
+character eigenparts of equivariant `O_X`-modules and of their push-forwards to a quotient, the
+linearisations of tensor products, ideal sheaves, restrictions and pull-backs that they use, and
+the statements on Tau Ceti's module-level carrier `Representation.charEigenspace` that they need
+(§2.23a), and the equivariant surjectivity of restriction to finitely many disjoint sections of a
+projective scheme over a Noetherian ring (§2.23b) are owned here.
+
+**Owned elsewhere and consumed here.** The following objects have one owner; this roadmap states
+comparisons to them and never a second carrier.
+
+- *Sheaves of modules, locally free sheaves, tensor, dual, determinant, symmetric and exterior
+  powers, quasi-coherent algebras, relative Spec and its anti-equivalence, graded algebras and the
+  symmetric algebra*: Tau Ceti `TauCeti.AlgebraicGeometry.QuasicoherentAlgebra`,
+  `CategoryTheory.CommMon.relativeSpec`, `TauCeti.AlgebraicGeometry.relativeSpec`,
+  `SheafOfModules.dual`, `SheafOfModules.monoidalClosed`, and
+  [AlgebraicVectorBundles](../AlgebraicVectorBundles/README.md) Layers L0A–L2B. A finite locally
+  free sheaf of rank `r` is Mathlib's `SheafOfModules.IsLocallyFree` together with
+  AlgebraicVectorBundles L0B's rank predicate; the degree theory of Layer 3 and the Chern classes
+  of Layer 5 are stated on that predicate. That predicate is Tau Ceti's
+  `FiniteLocallyFreeSheaf.isConstantRank X r` (`TauCeti/AlgebraicGeometry/VectorBundle/FixedRank.lean:52`),
+  and `Suggested.lean` takes bundles of rank `r` as objects of its full subcategory
+  `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank X r` (`:71`). AlgebraicVectorBundles
+  leaves projective bundles and Chern classes to successors; they are Layer 5 here.
+- *Relative Proj of a finitely generated graded quasi-coherent algebra, projective morphisms,
+  relative ampleness, the relative dualising sheaf of a proper flat finitely presented Gorenstein
+  curve (contract J-B / SR-2), the curve-family specialisations of coherent higher direct images and
+  base change (the general proper-coherence API is JacobianChallenge Layer C), finite
+  extensions of discrete valuation rings (`TauCeti.FiniteDVRExtension`), models over a discrete
+  valuation ring, nodal local models over a discrete valuation ring, prestable, semistable and
+  stable families, blow-ups, admissible blow-ups, strict transforms of closed subschemes along
+  blow-ups and intersection numbers on regular arithmetic surfaces, effective étale descent of
+  polarised schemes*: [StableReduction](../StableReduction/README.md) Layers 0–4. Layer 0 here
+  states relative Proj for an arbitrary graded quasi-coherent algebra with the comparison to
+  StableReduction's; Layer 4 states strict transforms along arbitrary modifications with the
+  comparison to StableReduction's along blow-ups, and the Noetherian-base nodal local structure with
+  the comparison to StableReduction's over a discrete valuation ring.
+- *Group objects* (the convention `GrpObj (Over.mk f)` in `Over S`), *finite locally free group
+  schemes, finite affine invariant quotients (`TauCeti.AffineInvariantQuotient.quotient` and
+  `.projection`), finite étale schemes and Galois sets, effective descent of affine schemes and
+  of finite locally free schemes along a faithfully flat morphism, polarised descent of projective
+  curves, Weil restriction, the
+  relative Grassmannian, the further properties of Tau Ceti's strict henselization and the openness
+  of the regular locus of a finite-type
+  scheme over an excellent base, the Artinian test algebras `ArtinianTestAlgebra` over `W(k)`,
+  coarse schemes of finite quotient problems*: [ModularCurves](../ModularCurves/README.md) Layers
+  0B–0G, 4D, 7D and 9D. ModularCurves consumes nothing from this roadmap, and two of these are
+  inputs here: 0C's quotient of an affine scheme by an equivalence relation with finite locally free
+  projections, which §1.9a uses, and 0E's effective descent of schemes affine over the source of a
+  flat surjective quasi-compact morphism, which §1.1a uses. Of the others, §0.10 uses Tau Ceti's
+  strict henselization `TauCeti.StrictHenselization.algebra`, §4.14
+  states the relative Grassmannian of a locally free sheaf that Quot schemes need, and Tau Ceti
+  supplies the finite quotients of affine schemes. Group algebraic spaces here are `GrpObj` in
+  `Over h_S`; the comparison functor from group objects in `Over S` is a target of Layer 1.
+- *Invertible sheaves and the Picard group (`TauCeti.AlgebraicGeometry.LineBundleClass`, a
+  commutative group), coherent cohomology of a proper curve over a field with the genus,
+  Riemann–Roch and Serre duality for line bundles, relative cohomology and base change, the Picard
+  functor of a curve with a rational point, the Jacobian, Abel–Jacobi, the Picard–Brauer
+  obstruction*: [JacobianChallenge](../JacobianChallenge/README.md) Layers A–F. The theorem on
+  formal functions used by the Picard construction in its Layer C is owned here in §4.9,
+  at `TauCeti/AlgebraicGeometry/Cohomology/FormalFunctions.lean`, with shared API
+  `Scheme.Modules.Cohomology.formalFunctionsIso` (a proposed file and name; neither is in the pinned
+  libraries). Its coherent higher-direct-image
+  and finiteness theorems are inputs to that API; its Picard construction is a consumer.
+- *Function fields, places, divisors, `L(D)`, the genus, Riemann–Roch, the different and Hurwitz's
+  formula, constant-field extensions, the regular projective model of a function field and the
+  anti-equivalence with regular projective curves*: [AlgebraicCurves](../AlgebraicCurves/README.md)
+  Layers 0–12. Layer 3 here restates nothing of this; its Riemann–Hurwitz is the scheme form.
+  AlgebraicCurves comes later in the merge order and is not an input here: the comparisons of
+  Layer 3's scheme forms with its function-field forms (Hurwitz, constant-field extensions, the
+  dictionary of its Layer 12) are AlgebraicCurves 12E's.
+- *Brauer groups of fields, crossed products and `Br(K) ≅ H²(G_K, K^{s×})`
+  (`TauCeti.brauerCohomologyEquiv`), continuous Galois cohomology, Hilbert 90 for fields and Kummer
+  theory*: Tau Ceti, [ClassFieldTheory](../ClassFieldTheory/README.md),
+  [ProfiniteCohomology](../ProfiniteCohomology/README.md) and
+  [QuadraticFormInvariants](../QuadraticFormInvariants/README.md) Layer 7B.
+- *Exact categorical Grothendieck groups and resolution comparison*:
+  [GrothendieckEulerForms](../GrothendieckEulerForms/README.md) Layers 2–3,
+  implemented by `TauCeti.ExactK0`, `TauCeti.ExactK0.lift` and the resolution API.
+  Section 5.7 specializes these carriers to sheaves and constructs the geometric operations.
+
+The sites, the coefficient sheaves `𝔾_a`, `𝔾_m`, `μ_n`, Hilbert 90, the Kummer and Artin–Schreier
+sequences, `𝔾_m` on curves, Tsen and Brauer groups remain owned here, together with the Galois,
+limit, Hochschild–Serre, Gabber and hypercovering theorems for arbitrary abelian sheaves and the
+pro-étale site foundations. In particular, §§2.1–2.2 own `Sheaf.derivedPushforward`,
+`Sheaf.higherDirectImage` and `leray_spectral_sequence` for generic sites and abelian D⁺ complexes.
+Scheme compactifications, Nagata existence and common refinements are constructed downstream
+in EtaleCohomologyFoundations. The full cotangent complex, polynomial resolutions, general
+square-zero obstruction API and derived module algebra are constructed downstream in
+DerivedModuleAlgebra. These are client developments of the foundations here, not inputs to
+this roadmap. Section 2.19 constructs coherent upper shriek locally and compares it with
+any given open-proper factorization.
+Finite-module twists, finite and adic étale comparisons, trace formulas, complex comparison,
+Tate modules and étale cycle classes are downstream applications of these foundations;
+they are not prerequisites for any target here. Section 2.9 exports `muEtale`, and §2.11
+exports its Kummer sequence. The downstream twist owner identifies its degree-one twist
+with this sheaf for invertible order.
+
+**Already stated or built elsewhere.** The following are stated by another roadmap or built in the
+pinned libraries; each is cited where it lives and is not a target here.
+
+- Quasi-coherent algebras, relative Spec with its universal property, anti-equivalence, pullback and
+  base change, symmetric and graded algebras: Tau Ceti `TauCeti.AlgebraicGeometry.RelativeSpec.*`
+  (`CategoryTheory.CommMon.relativeSpec`, `relativeSpecToBase`, `isAffineHom_relativeSpecToBase`,
+  `isPullback_relativeSpecCover`, `TauCeti.AlgebraicGeometry.relativeSpecAffineIso`) and
+  AlgebraicVectorBundles L1A (`pullbackQuasicoherentAlgebra`), L1B (`relativeSpecHomEquiv`,
+  `relativeSpecEquiv`, `relativeSpecBaseChangeIso`) and L2A (`GradedQuasicoherentAlgebra`,
+  `symmetricAlgebra`, `gradedSymmetricAlgebra`; graded pieces `SheafOfModules.symmetricPower`).
+- The henselization of a pair, ind-étale algebras and the elementary permanence of henselian pairs:
+  Tau Ceti `TauCeti.Henselization.*` (`TauCeti/RingTheory/Henselization/`): the étale
+  neighbourhoods `IsNeighbourhood`, `Neighbourhood`, `neighbourhood_isFiltered`,
+  `neighbourhood_essentiallySmall`, the henselization `algebra I` with `extended I`, `stage`, the
+  instance `henselian`, the universal property `existsUnique_lift` (with `lift`) and
+  `bijective_algebraMap_of_henselianRing` (Stacks 0A02), the local case `existsUnique_isLocalHom`
+  (0A03), `algEquivOfHenselianRing` (a henselian pair is its own henselization, `Lift.lean:142`),
+  `henselianLocalRing` and `residueField_map_bijective` (along a maximal ideal the henselization is
+  a henselian local ring with the same residue field, `Local.lean:60`, `:85`), `map` with `map_id`
+  and `map_comp`, `quotient_bijective`, `extended_le_jacobson`,
+  `indEtale`, `quotientPowEquiv` and `completionEquiv` (0AGU), `isNoetherianRing` and
+  `faithfullyFlat_adicCompletion` (0AGV), `directLimitEquiv` (0A04), `algEquivOfRadicalEq` (0F0L) and
+  `quotientBaseChangeEquiv` (the quotient case of 0DYE); ind-étale algebras
+  `TauCeti.Algebra.IndEtale` with `of_etale`, `of_equiv`, `flat`, `baseChange`, `localization`
+  (`TauCeti/RingTheory/Etale/IndEtale.lean`) and `weaklyEtale` (`Etale/Weakly.lean`); henselian
+  pairs under surjections `RingHom.henselianRing_of_surjective`, products
+  `Ideal.henselianRing_pi_iff`, directed colimits `Ring.DirectLimit.henselianRing`, radicals
+  `Ideal.henselianRing_radical` and smaller ideals `Ideal.henselianRing_of_le`,
+  `Ideal.henselianRing_iff_quotient`, and the étale-section characterisation
+  `TauCeti.henselianRing_iff_forall_comp_surjective` with `TauCeti.HenselianRing.comp_bijective`
+  (Stacks 09XI (1)⇔(2); files `TauCeti/RingTheory/Henselian/`); the complete case is Mathlib's
+  `IsAdicComplete.henselianRing`. Citations of `Henselization.algebra`, `Henselization.extended`,
+  `Henselization.henselian`, `Henselization.existsUnique_lift` and
+  `Henselization.fixed_of_henselian` to §0.12 resolve to `TauCeti.Henselization.algebra`,
+  `extended`, `henselian`, `existsUnique_lift` and `bijective_algebraMap_of_henselianRing`. §§0.12–0.14
+  state what these lack.
+- The following objects are Tau Ceti's; the subsection named states what they lack. The algebra
+  `f_* O_X` (§0.1, `TauCeti/AlgebraicGeometry/Modules/Algebra/RegularFunctions.lean`); the morphism
+  properties of relative spectra (§0.2, `RelativeSpec/MorphismProperties.lean`); quasi-coherence of
+  kernels, cokernels, images, colimits and qcqs direct images, and the extension of quasi-coherent
+  modules and submodules along quasi-compact open immersions (§0.4,
+  `TauCeti/AlgebraicGeometry/Modules/Quasicoherent/`); local dimension and the dimension theory of
+  schemes locally of finite type over a field (§0.7, `TauCeti/Topology/KrullDimension/Local.lean`,
+  `Scheme/LocalDimension.lean`); étale coordinates of smooth morphisms (§0.8,
+  `TauCeti/AlgebraicGeometry/Morphisms/Smooth/EtaleCoordinates.lean`); Cohen–Macaulay schemes and
+  the annihilator ideal sheaf (§0.18,
+  `Scheme/CohenMacaulay.lean`, `Modules/Annihilator.lean`); perfect schemes (§0.24,
+  `Frobenius/Perfect.lean`); the quasi-coherent pseudofunctor (§1.1, `Descent/QuasicoherentSheaf.lean`);
+  cohomology pullback (§2.1, `TauCeti/CategoryTheory/Sites/SheafCohomology/Pullback.lean`); torsors and
+  `NonabelianH1` (§2.3, `TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor.lean`); slice-site
+  cohomology and the Godement resolution (§2.5, `SheafCohomology/Over.lean`,
+  `TauCeti/Topology/Sheaves/Godement.lean`); uniform vanishing of quasi-coherent cohomology (§2.6,
+  `Cohomology/QuasiSeparated.lean`); `𝔾_a`, `𝔾_m`, `μ_n` on the big site (§2.9,
+  `Sites/Big/StructureSheaf.lean`); repleteness (§2.17, `TauCeti/CategoryTheory/Limits/Replete.lean`);
+  global functions on geometrically integral schemes and the degree of bundles of constant rank
+  (§3.3, `Geometrically/GlobalSections.lean`, `VectorBundle/Degree.lean`). Base change of `Proj` and the
+  relative Proj with its twisting sheaves (§0.3,
+  `TauCeti/AlgebraicGeometry/ProjectiveSpectrum/BaseChange.lean`, `RelativeProj/`); pseudo-coherent
+  modules and module sheaves (§0.5, `TauCeti/Algebra/Module/PseudoCoherent/`,
+  `TauCeti/AlgebraicGeometry/Modules/PseudoCoherent/`); unibranch local rings and schemes and the strict
+  henselization (§0.10, `TauCeti/RingTheory/LocalRing/Unibranch.lean`,
+  `TauCeti/AlgebraicGeometry/Scheme/Unibranch.lean`, `TauCeti/RingTheory/StrictHenselization/`); catenary and
+  universally catenary rings (§0.16, `TauCeti/Order/Catenary.lean`, `TauCeti/RingTheory/Catenary.lean`,
+  `UniversallyCatenary.lean`); depth, Cohen–Macaulay modules and rings and Serre's conditions (§0.17,
+  `TauCeti/RingTheory/Depth/`, `CohenMacaulay/`, `SerreCondition/`); Japanese, universally Japanese and
+  Nagata rings (§0.20, `TauCeti/RingTheory/Japanese.lean`, `UniversallyJapanese.lean`, `Nagata.lean`);
+  geometric regularity, regular ring maps, the regular locus and G-rings (§0.21,
+  `TauCeti/RingTheory/RegularLocalRing/`); universal homeomorphisms (§0.23,
+  `TauCeti/AlgebraicGeometry/Morphisms/UniversalHomeomorphism.lean`); flat base change of annihilators and
+  cokernels (§0.27, `TauCeti/RingTheory/Flat/Annihilator.lean`); scheme Frobenius in characteristic `p`
+  (§0.29, `TauCeti/AlgebraicGeometry/Frobenius/`, `Scheme/Characteristic.lean`); normal schemes,
+  codimension-one points and ramification at a point, and regular quotients of regular local rings
+  (§0.30, `TauCeti/AlgebraicGeometry/Scheme/Normal.lean`, `Morphisms/CodimensionOne/`,
+  `Morphisms/RamificationIdx/`, `TauCeti/RingTheory/RegularLocalRing/Quotient.lean`); the algebraic-space
+  predicate (§1.3, `TauCeti/AlgebraicGeometry/AlgebraicSpace/Basic.lean`); thickenings (§4.1,
+  `Morphisms/Thickening.lean`); modifications (§4.11, `Morphisms/Modification/`); regular schemes,
+  resolution of curves and Serre's normality criterion (§4.13, `Scheme/Regular/`, `Normalization/`,
+  `TauCeti/RingTheory/SerreCondition/Normal.lean`); cycles of dimension `k`, rational equivalence and Chow
+  groups of locally Noetherian schemes (§5.1, `TauCeti/AlgebraicGeometry/Chow/`).
+- A connected locally Noetherian scheme with domain stalks is irreducible:
+  `TauCeti.AlgebraicGeometry.irreducibleSpace_of_connected_of_isDomain_stalk`, which with Mathlib's
+  `AlgebraicGeometry.isReduced_of_isReduced_stalk` and `isIntegral_of_irreducibleSpace_of_isReduced` gives the
+  integral case.
+- The sheaf of homomorphisms and the dual of an `O_X`-module: `SheafOfModules.monoidalClosed`,
+  `SheafOfModules.dual`, `SheafOfModules.ihomObjEquiv`, `ihomStalkEquiv`
+  (`TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Closed`, `.InternalHom.Basic`,
+  `.FinitePresentation`); quasi-coherence of the internal Hom from a finitely presented source is
+  AlgebraicVectorBundles L0B.
+- The Jacobson property of finite-type algebras and finiteness of residue fields of closed points:
+  Mathlib `isJacobsonRing_of_finiteType`, `finite_of_finite_type_of_isJacobsonRing`,
+  `AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace`, Tau Ceti
+  `AlgebraicGeometry.Scheme.finite_Γevaluation_of_isClosed`.
+- The colimit of an `𝔽_p`-algebra along Frobenius: Mathlib `PerfectClosure K p` with
+  `PerfectClosure.of`, `PerfectClosure.lift`, its `PerfectRing` instance and `IsPerfectClosure`.
+- Effective descent of affine schemes along one flat surjective quasi-compact morphism and of
+  finite locally free schemes: ModularCurves 0E. Descent of quasi-projective schemes along finite locally free
+  coverings with a compatible ample sheaf: StableReduction Layer 2 and ModularCurves 0E.
+- Quotients of affine schemes by finite groups with the universal property, integrality and
+  surjectivity of the projection and the orbit description of fibres:
+  `TauCeti.AffineInvariantQuotient.quotient` and `.projection`
+  (`TauCeti.AlgebraicGeometry.Quotient.Affine`, `.FiniteGroup.Affine`) and ModularCurves 0C.
+- The cohomological Brauer group of a field as the Brauer group: `TauCeti.brauerCohomologyEquiv`
+  (`TauCeti.Algebra.CrossedProduct.Comparison`) and QuadraticFormInvariants Layer 7B; the
+  finite-field case `Subsingleton (BrauerGroup k)` is `TauCeti.subsingleton_brauerGroup_of_finite`.
+- The nonsingular projective model of a normal curve: AlgebraicCurves 12B–12C. On a proper integral
+  genus-one curve over `k` whose codimension-one local rings are discrete valuation rings, with `k`
+  integrally closed in `k(X)`, a Weil divisor of degree one is linearly equivalent to a point of
+  residue degree one:
+  `TauCeti.AlgebraicGeometry.SchemeWeilDivisor.exists_linearlyEquivalent_ofPoint_of_genus_eq_one`
+  (`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/GenusOne.lean:147`); its function-field form, a
+  divisor of degree one on a function field of genus one is linearly equivalent to a place of degree
+  one, is `TauCeti.Divisor.exists_linearlyEquivalent_ofPoint_of_genus_eq_one`
+  (`TauCeti/FieldTheory/FunctionField/Elliptic/Basic.lean:97`). The line-bundle form is §3.2's
+  *genus_one_curves*.
+  The Picard–Brauer obstruction and its vanishing given a rational point: JacobianChallenge Layer D.
+  `Cl⁰(X) ≃ Pic⁰(X)`, `Pic⁰` as degree-zero divisors modulo principal divisors and `Pic(X)/Pic⁰(X) ≅
+  ℤ`: `SchemeWeilDivisor.classGroupPicZeroAddEquivPicZero`,
+  `weightedDegreeZeroQuotientAddEquivPicZero`, `picQuotientPicZeroAddEquivInt`
+  (`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PicZero`); the rational points of the Jacobian as
+  degree-zero line bundles given a rational point: StableReduction contract J-D.
+- Parameter spaces for subgroup schemes: ModularCurves 0G. The Grassmannian of a locally free
+  sheaf that Quot schemes need is stated in §4.14. Regularity of stalks of smooth schemes and of
+  blow-ups of nodes: `TauCeti.AlgebraicGeometry.isRegularRing_iff_isRegularLocalRing_stalk_Spec`,
+  `isRegularLocalRing_stalk_of_smooth`, `TauCeti.NodeAlgebra.isRegularLocalRing_stalk_blowup_iff`.
+  Density of the free locus: `Module.dense_interior_freeLocus_of_finiteType`.
+- The rank-one and curve cases of degrees and duality: `InvertibleSheaf.eulerDegree`,
+  `InvertibleSheaf.eulerCharBelow_eq_relativeDegree_add_one_sub_genus`,
+  `InvertibleSheaf.nonempty_cohomologyOneDualEquivCohomologyZero_tensor_dual`,
+  `SchemeWeilDivisor.classGroupAddEquivLineBundleClass`,
+  `SchemeWeilDivisor.relativeDegree_principalDivisor`, `TauCeti.length_quotient_span_pair_comm`, the
+  degree bounds of line bundles on smooth proper curves cited in §3.2 (`H¹ = 0` and
+  `h⁰ = deg + 1 − g` above `2g − 2`, effectivity from degree `g`, no sections in negative degree,
+  global generation from degree `2g` over an algebraically closed field), the degree of vector
+  bundles of constant rank with its additivity cited in §3.3, and the Hasse bound for elliptic
+  curves `WeierstrassCurve.hasse_bound`; Layer 3 and Layer 5 state only what these do not.
+- ModularCurves 7D's `ArtinianTestAlgebra` is the case `Λ = W(k)`, `k` algebraically closed, of
+  §4.2's Artinian coefficient category `C_Λ`; that identification is a comparison on the side of ModularCurves, which
+  comes later, and is not a target here.
+- Pieces that exist and are cited inside a kept target: Mathlib's `TensorProduct.AlgebraTensorModule.tensorQuotientEquiv` is
+  the affine case of §0.27; Mathlib's `Functor.relativelyRepresentable.of_diag`, `diag_iff`,
+  `respectsIso`, `MorphismProperty.relative.rep`, `relative_map_iff` and
+  `GroupExtension.rightHom_inl` are helper lemmas of §1.3 and §1.25;
+  Mathlib's `CategoryTheory.Sheaf.H'` (cohomology of an object of a site,
+  `Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.lean`) is an input of §2.5, and
+  `CategoryTheory.Sheaf.cohomologyPresheafObjIsoOverH` and
+  `TauCeti.Topology.subsingleton_H_succ_of_isFlasque` are helper lemmas of §2.5.
+
+**Interfaces consumed by the arithmetic roadmaps.** The crystalline, prismatic, analytic and ℓ-adic
+roadmaps consume this roadmap through comparison maps whose theorems they own; this roadmap fixes only
+its side of each interface. (i) Cohomology is Mathlib's `Sheaf.H` on the named site; the pro-étale
+ℓ-adic coefficient is `Scheme.ellAdicSheaf`, not a discrete constant sheaf; `Br′(X)` is the torsion of
+`H²_ét(X, 𝔾_m)`, distinct from the Azumaya Brauer group until §2.22's comparison applies
+(Bhatt–Scholze 2014, Def. 6.8.1, Lemma 6.8.2). (ii) Over `ℂ`, algebraic de Rham to Betti cohomology
+(Grothendieck 1966, Thm. 1′) and finite-coefficient étale to Betti cohomology with its relative form
+(SGA 4 XVI, Thm. 4.1) are taken on Layer 2's sites; over `ℝ` the Galois-equivariant Betti groups carry
+the sign twist (Benoist–Wittenberg 2020, §1.1; Benoist 2019, (1.1) and (2.16)). (iii) Let `A` be an adic space, `S` a scheme and
+`A → S` a morphism of locally ringed spaces. For schemes `X, Y` locally of finite type over `S`,
+a proper `S`-morphism `f : X → Y`, a torsion ring `Λ` and `K ∈ D⁺(X_ét, Λ)`, form
+`X^ad = X ×_S A`, `Y^ad = Y ×_S A` with site maps `φ_X, φ_Y`. The canonical map
+`φ_Y^* Rf_* K → Rf^ad_* φ_X^* K` is an isomorphism (R. Huber, *Étale Cohomology of Rigid Analytic
+Varieties and Adic Spaces*, setup 3.7.1, p. 225, Theorem 3.7.2, p. 226). This proper comparison
+allows arbitrary torsion coefficients, including residue-characteristic torsion; the bounded-below
+condition on `K` is part of the statement. The scheme–adic fibre products and site maps belong to
+the analytic roadmap, so this is a README-only interface here. Comparisons with diamonds in
+characteristic `p` are separate (Scholze 2017, §§26–27). (iv) `R lim_n RΓ_ét(X, ℤ/ℓⁿ)` with its Galois action is compared
+with pro-étale `ℤ_ℓ`-cohomology by derived completeness, and `lim H^q` replaces `H^q R lim` only under a
+stated `lim¹` vanishing (Bhatt–Scholze 2014, Def. 3.4.1, Prop. 3.4.2, Cor. 5.1.6). (v) Prismatic,
+crystalline and `A_inf` specializations (Bhatt–Scholze 2022, Thm. 1.8; Bhatt–Morrow–Scholze 2018,
+Thms. 14.3–14.5) and the `B_dR` comparison with its trace-normalized period line (Betts–Stix,
+Props. 3.19–3.21) are consumed with derived tensor products and Frobenius twists written out.
+(vi) Cycle classes `cl^r : CH^r(X) → H^{2r}_ét(X, Λ(r))`, `X` smooth over a perfect field and `n`
+invertible, are defined by the ℓ-adic roadmaps on §5.1 and §5.6 (Milne LEC, §23, Thm. 23.4), compatible
+with products, proper pushforward and Gysin maps.
+
+**Owned here for others.** Henselian pairs over Tau Ceti's henselization (§§0.12–0.14), the
+Hartogs characterisation of `(S_2)` (§0.17), CM- and `(S_n)`-quasi-excellence, quasi-excellence
+and excellence (§§0.19–0.21), site-cohomology functoriality and étale cohomology of limits (§§2.1, 2.15), the
+pro-étale site foundations (§2.17), Picard torsors (§3.6), adic thickening systems and algebraization of compatible morphisms
+(§§4.7–4.10), deformation functors and Schlessinger's theorem (§§4.3–4.5), Hilbert and Quot schemes
+and Chow's lemma (§§4.12, 4.14), the moduli stack of stable pointed curves with its finite projective
+cover (§4.15), de Jong's alterations (§§4.16–4.20), the theorem on formal functions (§4.9, consumed by
+JacobianChallenge Layer C), and projective bundles with the splitting principle (§5.4) are planned
+here for the roadmaps that import them. So are the strict local rings of schemes (§0.12, on Tau
+Ceti's strict henselization), the étale-site functor of a morphism (§0.23a), the sheaf functors
+`f^{-1} ⊣ f_*` of the small étale sites (§2.1), their slices (§2.5) and the single étale/pro-étale
+comparison `ν` with its change of coefficient universe (§2.10).
+
+## Exact supplier contracts
+
+- `SheafOfModules`, `SheafOfModules.toSheaf`, and `SheafOfModules.unit`,
+  `Mathlib/Algebra/Category/ModuleCat/Sheaf.lean`: the module carrier, its underlying abelian sheaf,
+  and the structure-sheaf module. §2.9 supplies the big-site section functor on these carriers.
+- `SheafOfModules.free`, `Mathlib/Algebra/Category/ModuleCat/Sheaf/Free.lean`, and
+  `Scheme.Modules.restrictFunctor`, `Mathlib/AlgebraicGeometry/Modules/Sheaf.lean`: finite free
+  terms and open restriction for §0.5's resolutions.
+- `DerivedCategory.Q`, `DerivedCategory.singleFunctor`,
+  `Mathlib/Algebra/Homology/DerivedCategory/Basic.lean`: localization and degree-zero complexes;
+  §2.18's pseudo-coherence criterion is a property of this existing derived category.
+- `Functor.mapDerivedCategory`, `Functor.mapDerivedCategoryCompIso`,
+  `Mathlib/Algebra/Homology/DerivedCategory/ExactFunctor.lean`: the derived functor of an exact
+  functor and its composition comparison; §2.18's derived restriction and its nested-open
+  comparisons are these, applied to `Scheme.Modules.restrictFunctor`.
+- `AlgebraicGeometry.Scheme.ord`, `Mathlib/AlgebraicGeometry/OrderOfVanishing.lean`: the
+  principal-divisor coefficients in §5.1. Rational equivalence additionally allows locally
+  finite families of integral closed subschemes.
+
+
+- `AlgebraicGeometry.Scheme.Modules.pullbackComp`, `Mathlib/AlgebraicGeometry/Modules/Sheaf.lean`:
+  composition of module-sheaf pullback functors; use it for the quasi-coherent restriction.
+
+- `AdicCompletion.flat_of_isNoetherian`, `Mathlib/RingTheory/AdicCompletion/AsTensorProduct.lean`:
+  flatness of the completion of a Noetherian ring, including the local-ring instances.
+- `TauCeti.AlgebraicGeometry.PureRelativeDimension`,
+  `TauCeti/AlgebraicGeometry/Morphisms/PureRelativeDimension.lean`: the dimension hypothesis for
+  flat pullback and its stability under base change.
+- `IsDiscreteValuationRing.eq_unit_mul_pow_irreducible`,
+  `Mathlib/RingTheory/DiscreteValuationRing/Basic.lean`: the nonzero DVR parameter
+  factorization. §4.18 additionally retains the zero branch, positivity in the maximal
+  ideal and the coordinate equivalence with the supplier's local model.
+- `TauCeti.NodeAlgebra`, `TauCeti/RingTheory/Node/Basic.lean`, and
+  `TauCeti.NodeAlgebra.jacobianQuotientEquiv`,
+  `TauCeti/RingTheory/Node/Jacobian/Locus.lean`: the model `uv=a` and its Jacobian
+  quotient `R/(a)`. The Lean statements of §4.18 use the defining polynomial quotient
+  `R[u, v]/(uv − a)` and its coordinate ideal directly.
+  StableReduction Layer 1 supplies the étale local charts with either `uv=0` or
+  `uv=π^n`, `n≥1`; §4.18 compares those charts and their completions with its
+  general local parameter.
+- `AlgebraicGeometry.AlgebraicCycle`,
+  `Mathlib/AlgebraicGeometry/AlgebraicCycle/Basic.lean`: cycles with locally finite support.
+  Tau Ceti's `TauCeti.AlgebraicGeometry.Chow.cyclesOfDimension` restricts this carrier to support of
+  one dimension (§5.1).
+- `Representation.charEigenspace`, `TauCeti/RepresentationTheory/LinearCharacter/Eigenspace.lean`:
+  the eigenpart `⨅ g, Module.End.eigenspace (ρ g) (ψ g)` of a representation for a character
+  `ψ : G →* R^×`, with its membership, kernel, functoriality, twist and character-sum lemmas and,
+  for `|G|` a unit, `Representation.range_charSum` and
+  `Representation.IntertwiningMap.charEigenspaceMap_surjective`; the module-level carrier of §2.23a
+  and the last step of §2.23b. The twist is `Representation.charTwist`,
+  `TauCeti/RepresentationTheory/Character/Twist.lean`.
+- `Representation.intertwiningMapOfLinearCharacterEquiv`,
+  `TauCeti/RepresentationTheory/LinearCharacter/Intertwining.lean`, and `Representation.weightSpace`
+  with `Representation.weightSpace_eq_iInf_eigenspace`,
+  `TauCeti/RepresentationTheory/WeightSpace.lean`: evaluation at `1` as a linear equivalence from
+  intertwining maps out of the line of a character `ψ : G →* R^×` onto the weight space of
+  `(Units.coeHom R).comp ψ`, over a commutative semiring and for a monoid `G`, and, over a ring,
+  that weight space as the intersection of the eigenspaces `Module.End.eigenspace (ρ g) (ψ g)`;
+  §2.23a's `charEigenspaceHomEquiv` transports the equivalence to `Representation.charEigenspace`.
+- `Representation.mem_invariants_iff_of_closure_eq_top`,
+  `TauCeti/RepresentationTheory/Invariants.lean`, `Representation.invariantsBaseChangeEquiv`,
+  `TauCeti/RepresentationTheory/BaseChange.lean`, and
+  `Representation.invariantsBaseChangeEquivOfIsUnit`,
+  `TauCeti/RepresentationTheory/BaseChange/InvertibleOrder.lean`: invariance tested on a
+  generating set, and invariants commuting with flat base change for a group finitely generated as
+  a monoid and with every base change for a finite group of invertible order; §2.23a transfers them
+  to eigenparts through the twist.
+- `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_kernel`,
+  `TauCeti/AlgebraicGeometry/Modules/Quasicoherent/Kernels.lean`, and
+  `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_biprod`,
+  `TauCeti/AlgebraicGeometry/Modules/Biprod.lean`: kernels and binary direct sums of quasi-coherent
+  modules are quasi-coherent; §2.23a's `eigenSheaf_isQuasicoherent`.
+- `AlgebraicGeometry.Scheme.Modules.isFinitePresentation_pushforward_of_isFinite`,
+  `TauCeti/AlgebraicGeometry/Modules/Quasicoherent/Pushforward/Finite.lean`: the push-forward of a
+  quasi-coherent module of finite type along a finite morphism to a locally Noetherian scheme is
+  finitely presented; §2.23a's `quotientEigenSheaf_coherent`.
+- `AdicCompletion.faithfullyFlat_of_le_jacobson`,
+  `TauCeti/RingTheory/AdicCompletion/Flat/Basic.lean`, and
+  `Module.exists_flat_localizedModule_away_of_finiteType`,
+  `TauCeti/RingTheory/Spectrum/Prime/GenericFreeness.lean`: a flat adic completion along an ideal in
+  the Jacobson radical is faithfully flat, and a finite module over a finite-type algebra over a
+  domain is flat after inverting one nonzero element of the domain; §2.23b, steps (b) and (d).
+
+`Submodule.baseChange_map` in `TauCeti/LinearAlgebra/TensorProduct/Submodule.lean`
+supplies compatibility of extension of submodules with linear-map images; §0.27 uses
+this theorem directly. `AdicCompletion.of_bijective` in
+`Mathlib/RingTheory/AdicCompletion/Basic.lean` supplies the canonical bijection for
+complete rings, including the rings of §4.2's category `Ĉ_Λ` and `AdicRing`.
+Recovering actual global sections of `Spf` additionally requires the formal-scheme
+comparison of §4.7.
+
+**From Mathlib** (`1b1ccf4b`). `AlgebraicGeometry.Scheme`, `Spec`, `Scheme.Opens`, `affineOpens`,
+`AffineZariskiSite`, gluing, `Limits.pullback` of schemes; the morphism classes `Flat`, `Smooth`,
+`SmoothOfRelativeDimension`, `Etale`, `IsProper`, `IsSeparated`, `IsFinite`, `IsDominant`,
+`IsClosedImmersion`, `IsOpenImmersion`, `IsAffineHom`, `LocallyOfFiniteType`,
+`LocallyOfFinitePresentation`, `LocallyQuasiFinite`, `QuasiCompact`, `QuasiSeparated`,
+`UniversallyClosed`, `Surjective`, `FormallyUnramified`, each with `IsStableUnderBaseChange` and
+`IsStableUnderComposition` instances; `Scheme.IdealSheafData` with `subscheme`, `subschemeι`,
+`comap`, `map`, `support`, `ker` and the product and power operations; `Scheme.Modules` with
+`SheafOfModules.IsQuasicoherent`, `IsFinitePresentation`, `IsLocallyFree`,
+`LocalGeneratorsData`, `Scheme.Modules.pullback`, `tilde`; `Scheme.functionField`, `Scheme.ord`,
+`AlgebraicCycle`, `AlgebraicCycle.map`; `Scheme.Hom.normalization`, `fromNormalization`,
+`residueField`, `residueFieldMap`, `finrank`, `residueDegree`; `Scheme.Birational`, `AffineSpace`,
+`Scheme.IsQuasiAffine`;
+`Scheme.zariskiPrecoverage`, `etalePrecoverage`, `zariskiTopology`, `etaleTopology`,
+`fppfTopology`, `fpqcTopology`, `smallEtaleTopology`, `ProEt.topology`, `ellAdicSheaf`,
+`EllAdicCohomology`; `CategoryTheory.Sheaf.H`, `Sheaf.H.map`, `Sheaf.H.equiv₀`,
+`PresheafOfGroups.H1`, `MayerVietorisSquare`, `GrothendieckTopology.over`, `Functor.sheafPullback`,
+`sheafPushforwardContinuous`, `Presheaf.IsSheaf`, `IsLocallySurjective`; `Pseudofunctor`,
+`Pseudofunctor.IsStack`, `DescentData`, `CoGrothendieck`, `Functor.relativelyRepresentable` with
+`diag_iff`, `MorphismProperty.presheaf`, `relative`, `universally`, `IsLocalAtSource`,
+`IsLocalAtTarget`; `GrpObj`, `ModObj`, `MonObj`, `IsMonHom`, `CommMon`, `GradedObject`;
+`DerivedCategory`, `HasExt`, `Functor.rightDerived`, `CochainComplex`; `CommAlgCat`,
+`CommHopfAlgCat`, `Algebra.Etale`, `Algebra.FormallySmooth`, `Algebra.FiniteType`,
+`Module.FinitePresentation`, `Module.Flat`, `Module.Projective`, `IsAzumaya`, `BrauerGroup`,
+`HenselianRing`, `HenselianLocalRing`, `IsSepClosed`, `separableClosure`, `IsRegularRing`,
+`IsRegularLocalRing`, `RingTheory.Sequence.IsRegular`, `IsWeaklyRegular`, `ModuleCat.depth`,
+`Ideal.depth`, `IsLocalRing.depth`, `Ideal.height`, `ringKrullDim`, `topologicalKrullDim`,
+`Module.supportDim`,
+`AdicCompletion`, `IsAdicComplete`, `IsDiscreteValuationRing`, `Localization.AtPrime`,
+`integralClosure`, `IsIntegralClosure`, `PerfectClosure`, `PerfectRing`, `MvPowerSeries`,
+`PowerSeries`, `DualNumber`, `TrivSqZeroExt`, `GroupExtension`, `krullTopology`,
+`Field.absoluteGaloisGroup`, `localCohomology`, `CommRing.Pic`, `Proj`, `Proj.toSpecZero`,
+`GradedAlgebra`, `Submodule.baseChange`; `exists_integral_inj_algHom_of_fg` and
+`exists_finite_inj_algHom_of_fg` (`Mathlib/RingTheory/NoetherNormalization.lean`, Noether
+normalization over every field, with parameters that need not be linear in the generators),
+`AlgebraicIndependent`, `MvPolynomial.funext`, `AlgebraicGeometry.IsFinite.SpecMap_iff`;
+`Scheme.Hom.isConstructible_image` (`Mathlib/AlgebraicGeometry/Morphisms/FinitePresentation.lean`,
+Chevalley's theorem), for §§0.9a–0.9b, and `WeierstrassCurve.HasGoodReduction`
+(`Mathlib/AlgebraicGeometry/EllipticCurve/Reduction.lean`, a property of a minimal equation), for
+§0.9a. Everything
+named is used with its Mathlib meaning and never rebuilt.
+
+The local-cohomology supplier is `localCohomology` in
+`Mathlib/Algebra/Homology/LocalCohomology.lean`, with its colimit-of-Ext meaning;
+`localCohomology.isoSelfLERadical` and `localCohomology.isoOfSameRadical` already supply
+the Noetherian radical comparisons. §2.7 supplies comparison with geometric support,
+not another module local-cohomology functor. The affine Ext computations in §3.3 use
+`Ext` from `Mathlib/CategoryTheory/Abelian/Ext.lean`; global sheaf Ext uses
+`CategoryTheory.Abelian.Ext` from
+`Mathlib/Algebra/Homology/DerivedCategory/Ext/Basic.lean`.
+
+**From Tau Ceti** (`2fd255d9`). `TauCeti.AlgebraicGeometry.preservesFiniteLimits_tildeFunctor`
+(`TauCeti/AlgebraicGeometry/Modules/Tilde/Basic.lean`: `M ↦ M~` is left exact, so with Mathlib's
+right exactness it is exact and has `Functor.mapDerivedCategory`);
+`AlgebraicGeometry.Scheme.Modules.restrictFunctorAdditive` and
+`AlgebraicGeometry.Scheme.Modules.restrictFunctorIsRightAdjoint` (restriction of module sheaves
+along an open immersion is additive and a right adjoint; with Mathlib's left adjoint it is exact,
+which §2.18's `derivedRestrict` uses; `TauCeti/AlgebraicGeometry/Modules/Restriction/Basic.lean`,
+imported through `TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Kernels`);
+`TauCeti.AlgebraicGeometry.QuasicoherentAlgebra`,
+`CategoryTheory.CommMon.relativeSpec`, `CommMon.sectionsPresheaf`,
+`CommMon.isLocalization_basicOpen`; `Scheme.Modules.Cohomology`, `Scheme.Modules.eulerCharBelow`
+(`TauCeti/AlgebraicGeometry/Cohomology/EulerCharacteristic.lean`), `AlgebraicGeometry.Scheme.genus`
+(`TauCeti/AlgebraicGeometry/Cohomology/Genus.lean`, guarded by finite-dimensionality of
+`H¹(X, (InvertibleSheaf.trivial X).obj)`), `finrank_cohomology_zero_sub_one_eq_add`;
+`TauCeti.AlgebraicGeometry.InvertibleSheaf`,
+`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank` with `isConstantRank` and `pullback`
+(`TauCeti/AlgebraicGeometry/VectorBundle/FixedRank.lean`), `LineBundleClass` (with its `CommGroup` instance), `SchemeWeilDivisor`, `CartierDivisor`,
+`Scheme.CartierDivisor.principalSubgroup_eq_ker` and
+`Scheme.CartierDivisor.classGroupAddEquivLineBundleClass` (on an integral scheme, Cartier divisors
+modulo principal divisors are the line-bundle classes;
+`TauCeti/AlgebraicGeometry/CartierDivisor/ClassGroup.lean:61`, `:123`),
+`CodimensionOnePoint`, `SchemeWeilDivisor.toInvertibleSheaf`, `classGroupToLineBundleClass`;
+`AlgebraicGeometry.Scheme.Hom.functionFieldMap` with `eq_functionFieldMap_iff` (the map
+`K(Y) → K(X)` of a dominant morphism `X → Y` of irreducible schemes, the unique one compatible with
+the canonical morphisms from the spectra of the function fields;
+`TauCeti/AlgebraicGeometry/Morphisms/Dominant.lean:151`, `:170`), used in §3.3 and §4.16;
+`TauCeti.Model`, `genericFiber`, `specialFiberι`, `FiniteDVRExtension`;
+`TauCeti.CommHopfAlgCat.fppfQuotientSheaf`, `isPullback_fppfQuotientTorsor`,
+`TauCeti.ConstantGroup.groupScheme`, `linearlyReductiveAffineGroupSchemeProperty`;
+`TauCeti.Coalgebra.isLinearlyReductive_iff_forall_fixedMap_surjective_of_surjective`
+(`TauCeti/Algebra/Coalgebra/Comodule/LinearlyReductive/Exact.lean:54`: a commutative Hopf algebra
+over a field is linearly reductive iff taking invariants keeps surjections of finite-dimensional
+comodules surjective) and `TauCeti.Comodule.Hom.fixedMap_surjective_of_isLinearlyReductive`
+(`TauCeti/Algebra/Coalgebra/Comodule/LinearlyReductive/Fixed.lean:184`: over a linearly reductive
+coalgebra this holds for arbitrary comodules), for §1.22a, whose Checks also use
+`TauCeti.DiagonalizableGroup.linearlyReductiveAffineGroupSchemeProperty_groupScheme`,
+`TauCeti.AdditiveGroup.not_isLinearlyReductive`,
+`TauCeti.HopfAlgebra.natCast_card_ne_zero_of_isLinearlyReductive` and
+`TauCeti.GeneralLinear.linearlyReductiveCommHopfAlgProperty_coordinateHopfAlgebra`;
+`TauCeti.AlgebraicGeometry.AbelianVariety` with `dim`; `TauCeti.derivationToTrivSqZeroExtEquivLift`
+(derivations `A → M` against points `A → TrivSqZeroExt B M` over the tower's point `A → B`; the
+dual-number case is `M = B`);
+`TauCeti.AffineInvariantQuotient.quotient` and `.projection`; `SheafOfModules.dual`, `monoidalClosed`;
+`TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf`;
+`TauCeti.IsIntegralClosure.finite_mvPolynomial_of_isPurelyInseparable`, `finite_of_injective`;
+`TauCeti.ScalarAut.instMulSemiringAction`; for §§0.2a and 1.1a, `TauCeti.DescentDatum`
+(`TauCeti/CategoryTheory/Limits/Shapes/Pullback/DescentDatum.lean:86`) with `Hom`, `baseChange` and
+`pullbackAlong`, `Hom.descend` and `Hom.descendIso` (`TauCeti/CategoryTheory/EffectiveEpi/Descent.lean`),
+`AlgebraicGeometry.IsAffineHom.descendsAlong_surjective_inf_flat_inf_quasiCompact`
+(`TauCeti/AlgebraicGeometry/Descent/MorphismProperty.lean`), `CommMon.relativeSpecLift`,
+`Scheme.Hom.pushforwardStructureAlgebra` and `Scheme.Hom.relativeSpecFunctionsToScheme`; for §2.9a,
+`CategoryTheory.Sheaf.relativeH'` with its long exact sequences
+(`TauCeti/CategoryTheory/Sites/SheafCohomology/Relative.lean`),
+`TauCeti.CategoryTheory.freeYonedaSheafFunctor`, `cohomologyZeroSectionsEquiv`,
+`Sheaf.cohomologyPresheafObjIsoOverH`, `TauCeti.CommAlgCat.fppfTopology` and `isCoverDense_algSpec`;
+`TauCeti.brauerCohomologyEquiv`,
+`subsingleton_brauerGroup_of_finite`; `TauCeti.NodeAlgebra`; `TauCeti.Topology.subsingleton_H_succ_of_isFlasque`;
+`TauCeti.ringKrullDim_eq_of_injective_of_isIntegral_mvPolynomial`
+(`TauCeti/RingTheory/KrullDimension/FiniteType.lean`: an injective integral map from a polynomial
+ring in `s` variables forces Krull dimension `s`; §0.7a consumes it for its dimension clause);
+the henselization `TauCeti.Henselization.algebra I` of a pair `(R, I)` with `R : Type u` (an object of
+`CommAlgCat.{u} R`), `extended`, the instance `henselian`, `existsUnique_lift` (for every henselian
+pair `(S, J)` under `R`, in any universe, with `IS ⊆ J`, a unique `R`-algebra map `algebra I → S`
+carrying `extended I` into `J`), `bijective_algebraMap_of_henselianRing`, `existsUnique_isLocalHom`,
+`algEquivOfHenselianRing`, `henselianLocalRing`, `residueField_map_bijective`, `map`, `indEtale`,
+`quotientPowEquiv`, `completionEquiv`, `isNoetherianRing`,
+`faithfullyFlat_adicCompletion`, `quotientBaseChangeEquiv` (`TauCeti/RingTheory/Henselization/`),
+with no Noetherian hypothesis except in `isNoetherianRing` and `faithfullyFlat_adicCompletion`; `TauCeti.Algebra.IndEtale` (one universe for
+the base, the algebra and the indexing category) with `flat`, `baseChange`, `localization`;
+`TauCeti.henselianRing_iff_forall_comp_surjective`, `TauCeti.HenselianRing.comp_bijective`,
+`TauCeti.HenselianRing.bijOn_quotient_mk_isIdempotentElem`,
+`TauCeti.HenselianLocalRing.comp_bijective`, `RingHom.henselianRing_of_surjective`,
+`Ideal.henselianRing_pi_iff`, `Ring.DirectLimit.henselianRing` (directed systems of pairs over a
+nonempty directed preorder), `Ideal.henselianRing_radical`, `Ideal.henselianRing_of_le`
+(`TauCeti/RingTheory/Henselian/`); `TauCeti.StrictHenselization.lift`
+(`TauCeti/RingTheory/StrictHenselization/Lift.lean:105`: the `R`-algebra map from the strict
+henselization to a henselian local `R`-algebra `S` determined by an `R`-algebra map `Ω → κ(S)`),
+for §0.10; `AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSections_of_isQuasiSeparated`
+(`TauCeti/AlgebraicGeometry/Modules/Pullback/BaseChange.lean:506`: for `R → S` flat, `M`
+quasi-coherent on an `R`-scheme `X`, `g : X ×_R S → X` and `U ⊆ X` a quasi-compact quasi-separated
+open, `Γ(g⁻¹U, g^*M) = S ⊗_R Γ(U, M)`), for §§0.1, 0.11;
+`CategoryTheory.CommMon.relativeSpec_etale_iff`
+(`TauCeti/AlgebraicGeometry/RelativeSpec/MorphismProperties.lean:108`: `Spec_S(A) → S` is étale
+iff `A(U)` is étale over `O_S(U)` for every affine open `U`), for §0.2;
+`AlgebraicGeometry.Scheme.Modules.exists_isQuasicoherent_restrict_iso` and
+`exists_mono_restrict_iso_of_isQuasicoherent`
+(`TauCeti/AlgebraicGeometry/Modules/Quasicoherent/Extension.lean:51`, `:62`: along a quasi-compact
+open immersion `j : U → X`, every quasi-coherent `O_U`-module is `j^*G` for a quasi-coherent `G`,
+and every quasi-coherent submodule of `j^*G` is `j^*G'` for a quasi-coherent submodule `G' ⊆ G`;
+Stacks, Lemma 28.23.1 (01PE), parts (1) and (2)), for §0.4;
+`AlgebraicGeometry.SmoothOfRelativeDimension.exists_etale_affineSpace` and
+`AlgebraicGeometry.Smooth.exists_etale_affineSpace`
+(`TauCeti/AlgebraicGeometry/Morphisms/Smooth/EtaleCoordinates.lean:86`, `:98`: for `f : X → S`
+smooth of relative dimension `n`, respectively smooth, every point of `X` has an affine open
+neighbourhood `V` with an étale morphism `V → 𝔸^n_S` over `S`, for some `n` in the second case),
+for §0.8; `AlgebraicGeometry.FormallyUnramified.iff_formallyUnramified_fiberToSpecResidueField`
+(`TauCeti/AlgebraicGeometry/Morphisms/FormallyUnramified.lean:132`: a morphism locally of finite
+type is formally unramified iff each of its fibres over the residue fields of the target is), for §0.11;
+`TauCeti.Algebra.FormallyUnramified.ext_of_quotient_eq`
+(`TauCeti/RingTheory/Unramified/Diagonal.lean:86`: two algebra maps out of an essentially finite
+type unramified algebra that agree modulo an ideal contained in the Jacobson radical of the target
+are equal), for §§0.12–0.13; `TauCeti.Ring.IsJapanese.of_field`,
+`TauCeti.Ring.IsUniversallyJapanese.of_finiteType` and
+`IsUniversallyJapanese.of_forall_isIdempotentElem` (`TauCeti/RingTheory/Japanese.lean:210`,
+`UniversallyJapanese.lean:95`, `:140`: fields are Japanese, an algebra of finite type over a
+universally Japanese ring is universally Japanese, and a ring all of whose elements are idempotent
+is universally Japanese), for §0.20;
+`AlgebraicGeometry.Scheme.Hom.isCohenMacaulay_of_syntomic_of_field`
+(`TauCeti/AlgebraicGeometry/Morphisms/Syntomic/CohenMacaulay.lean:41`: a scheme syntomic of fixed
+relative dimension over a field is Cohen–Macaulay), for §0.18;
+`TauCeti.AlgebraicGeometry.SchPseudofunctor` (`TauCeti/AlgebraicGeometry/Stack/Basic.lean:37`: the
+pseudofunctors `LocallyDiscrete Scheme.{u}ᵒᵖ → Cat.{u, u + 1}`), for Layer 1 (its introduction and
+§1.18);
+`AlgebraicGeometry.Scheme.Modules.exists_subsingleton_cohomology`
+(`TauCeti/AlgebraicGeometry/Cohomology/QuasiSeparated.lean:169`: on a quasi-compact quasi-separated
+scheme, quasi-coherent cohomology vanishes above a bound independent of the module) and the
+twisting-sheaf cohomology of projective space in
+`TauCeti/AlgebraicGeometry/Cohomology/ProjectiveSpace/` and
+`TauCeti/AlgebraicGeometry/Cohomology/ProjectiveLine/NegativeTwist.lean`, for §2.6;
+`AlgebraicGeometry.Scheme.muToGm` (`TauCeti/AlgebraicGeometry/Sites/Big/StructureSheaf.lean:217`,
+the inclusion `μ_n → 𝔾_m`), for §2.9;
+`TauCeti.AlgebraicGeometry.projectivePlaneCurve`, `projectivePlaneCurve.smoothOfRelativeDimension`
+and `projectivePlaneCurve.genus_eq` (`TauCeti/AlgebraicGeometry/Curves/PlaneCurve/`: the plane
+curve `Proj (R[X₀, X₁, X₂] ⧸ (G))`, its smoothness of relative dimension one and its genus
+`(d − 1)(d − 2)/2` when nonsingular and irreducible), `TauCeti.irreducible_of_isHomogeneous` and
+`MvPolynomial.exists_ne_zero_forall_aeval_eq_zero` (`TauCeti/RingTheory/MvPolynomial/CommonZero.lean`:
+irreducibility of a nonsingular form of positive degree in at least three variables, and a
+nonzero common zero of at most `n` forms of positive degree in `n + 1` variables over an
+algebraically closed field),
+`MvPolynomial.locally_isStandardSmoothOfRelativeDimension_quotient` and
+`Algebra.PreSubmersivePresentation.isStandardSmoothOfRelativeDimension_localizationAway`
+(`TauCeti/RingTheory/Smooth/`: smoothness of a hypersurface away from its singular locus, and of a
+submersive presentation localized at its Jacobian), `Proj.isPullback_baseChange`
+(`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/BaseChange.lean`) and
+`Scheme.Hom.genericPoint_eq_of_isDominant` (`TauCeti/AlgebraicGeometry/Morphisms/Dominant.lean`),
+for §§0.9a–0.9b; and the declarations cited by name, file and
+line in §§0.1–0.5, 0.7, 0.10, 0.16–0.18, 0.20, 0.21, 0.23, 0.24, 0.27, 0.29, 0.30, 1.1, 1.3, 2.1, 2.3,
+2.5, 2.6, 2.9, 2.17, 3.1, 3.2, 3.3, 4.1, 4.11, 4.13, 5.1 and 5.9,
+with the hypotheses stated there. In particular, scheme Frobenius takes characteristic `p` as
+`(p : Γ(X, ⊤)) = 0` with `[Fact p.Prime]` and has absolute and relative maps with distinct codomains;
+normality is stalkwise; the ramification index at a point is Mathlib's `Ideal.ramificationIdx` of the
+stalk maximal ideal; and Chow groups are graded by `Order.height`.
+
+**From TauCetiRoadmap.AlgebraicVectorBundles**: L0A (monoidal closed `X.Modules`), L0B
+(`FiniteLocallyFreeSheaf`, `isFiniteLocallyFreeOfRank`, `rank`), L0C (`dual`, `determinant`,
+`symmetricPower`, `exteriorPower`), L1A–L1B (`pullbackQuasicoherentAlgebra`, `relativeSpecHomEquiv`,
+`relativeSpecEquiv`, `relativeSpecBaseChangeIso`), L2A (`GradedQuasicoherentAlgebra`,
+`gradedSymmetricAlgebra`). L2B's total space is built in Tau Ceti and consumed from there:
+`TauCeti.AlgebraicGeometry.totalSpaceScheme X : FiniteLocallyFreeSheaf X ⥤ AffineSchemeOver X`
+(`TauCeti/AlgebraicGeometry/VectorBundle/TotalSpace.lean:99`, `𝕍(E) = Spec_X (Sym E^∨)`, covariant in
+`E`), its points `totalSpaceHomEquiv` (`:130`, morphisms `T → 𝕍(E)` over `X` are sections of `q^* E`)
+and base change `totalSpaceSchemeBaseChangeIso` (`:229`), with the graded form
+`TauCeti.AlgebraicGeometry.totalSpace X : FiniteLocallyFreeSheaf X ⥤ GeometricVectorBundle X`
+(`TauCeti/AlgebraicGeometry/VectorBundle/Geometric.lean:221`) and `totalSpaceForgetIso` (`:248`:
+forgetting the grading of `totalSpace X` gives `totalSpaceScheme X`). `Suggested.lean` imports no
+roadmap module: its bundles of rank `r` are objects of Tau Ceti's `FiniteLocallyFreeSheaf.FixedRank X r`,
+whose defining predicate `isConstantRank X r` is the owner's rank predicate; the total space and
+projection of §§5.2–5.5 and §5.13 are Tau Ceti's `totalSpaceScheme`, and the finite-presentation condition is
+exactly the owner’s. **From StableReduction**: Layer 0 (`FamilyOfCurves`, relative dimension,
+models), Layer 1 (nodal families and the local normal form over a DVR, normalization, dual graphs),
+Layer 2 (coherent curve theory, the Gorenstein `ω_{X/S}`, projective morphisms and relative Proj of
+finitely generated algebras, relative ampleness, polarised descent), Layer 3 (prestable, semistable,
+stable and `n`-pointed families), Layer 4 (blow-ups, strict transforms along blow-ups, intersection
+numbers on arithmetic surfaces). **From JacobianChallenge**: C (coherence of `R^q f_* F` for `f`
+proper over a locally Noetherian base and `F` coherent, finiteness of `H^q(X, F)` over a Noetherian
+affine base, Stacks, Proposition 30.19.1 (02O5) and Lemma 30.19.2 (02O6); relative effective
+Cartier divisors and symmetric powers), D (Picard functor, `Pic⁰`, Picard–Brauer obstruction),
+E (abelian varieties), F (Abel–Jacobi). The objects of its Layers A–B and flat base change over an
+affine base are consumed from Tau Ceti, where they are built: `LineBundleClass`,
+`InvertibleSheaf.eulerDegree`, `Scheme.Modules.Cohomology`, `AlgebraicGeometry.Scheme.genus`,
+`InvertibleSheaf.eulerCharBelow_eq_relativeDegree_add_one_sub_genus` (Riemann–Roch for a line bundle
+on a proper integral curve with a rational point,
+`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/RiemannRoch/Basic.lean:263`),
+`nonempty_cohomologyOneDualEquivCohomologyZero_tensor_dual` (Serre duality for line bundles,
+`TauCeti/AlgebraicGeometry/LineBundle/SerreDuality.lean:105`), `FinitelyPresentedSheaf`,
+`homologyCechComplexIsoCohomology` (`Cohomology/Cech/Basic.lean:103`) and
+`bijective_cohomologyBaseChange` (`Cohomology/FlatBaseChange.lean:185`: `R' ⊗_R Hⁿ(X, M) ≅ Hⁿ(X_{R'}, M_{R'})`
+for `R → R'` flat, `M` quasi-coherent and `X` quasi-compact with affine diagonal). **From ClassFieldTheory** Layers 5 and 10 and **ProfiniteCohomology**
+Layers 9–10 (continuous cohomology, Hilbert 90 and Kummer theory for fields). **From ModularCurves**:
+0C, item 3 (for an affine scheme `X` and an equivalence relation `R ⇉ X` with finite locally free
+projections, the quotient `X/R` is affine, `X → X/R` is finite locally free and surjective,
+`R = X ×_{X/R} X`, and `X/R` represents the fppf quotient sheaf; Stacks, Groupoids, Proposition
+39.23.9 (03BM)), for §1.9a; 0E, its Layer 0.5 (along a flat surjective quasi-compact `p : S' ⟶ S`,
+every `TauCeti.DescentDatum p X` with `X ⟶ S'` affine is effective; Stacks, Lemma 35.37.1 (0245)),
+for §1.1a.
+
+### Scheme and site contracts owned here
+
+| Section | Interface and convention |
+| --- | --- |
+| §0.23a / `universalHomeomorphismEtaleEquivalence` | Scheme base change gives the equivalence of small étale sites, preserving and reflecting covers, with coherent composition and arbitrary base change. |
+| §0.12 / *Scheme.strictLocalRing* | The étale local ring at an unbundled geometric point `Spec (.of Ω) ⟶ S`, `Ω` separably closed, as the fibre of the étale structure presheaf; it is strictly henselian, and *Scheme.isHenselization_strictLocalRing* identifies it with Tau Ceti's strict henselization `TauCeti.StrictHenselization.algebra` of the Zariski local ring. |
+| §0.23a / `smallEtaleBaseChange` | Base change on Mathlib's small étale sites for every morphism of schemes: continuous, finite-limit preserving and pseudofunctorial; the universal-homeomorphism equivalence is this functor. |
+| §2.1 / *Scheme.etalePullback*, *Scheme.etalePushforward*, *Scheme.etaleAdjunction* | `f^{-1} ⊣ f_*` on `Sheaf (Scheme.smallEtaleTopology X) A` for `X : Scheme.{u}` and every `A` with `Category.{u} A`, colimits of size `u` and weak sheafification on `X_ét`; `f^{-1}` is exact for Grothendieck abelian `A`; no Noetherian, separatedness or finiteness hypothesis. |
+| §2.9a / *Scheme.fppfSheafLift*, *Scheme.fppfCohomology*, *Scheme.fppfCohomologyWithSupport* | Abelian sheaves on `Scheme.fppfTopology.over S` for `S : Scheme.{u}` take values in `AddCommGrpCat.{u+1}`; §2.9's `AddCommGrpCat.{u}`-valued big-site sheaves enter through *Scheme.fppfSheafLift* only. Cohomology with supports is Tau Ceti's `Sheaf.relativeH'`, generalized to that coefficient universe. |
+| §2.5 / *Etale.overEquiv* | The slice of the small étale site of `X` at `U` is the small étale site of `U.left`, as a site. |
+| §2.10 / *Scheme.toProEt*, *Scheme.proetalePushforward* | `ν^* ⊣ ν_*` between sheaves on the small étale and pro-étale sites, with coefficients in universe `u + 1` on the pro-étale side; coefficients change universe only in *Scheme.proetaleComparison*. |
 
 ## References
 
@@ -8924,6 +10570,7 @@ consume nothing from this roadmap.
 - Clausen–Mathew–Morrow 2021: *K-theory and topological cyclic homology of henselian pairs*,
   https://arxiv.org/abs/1803.10897v2.
 - Česnavičius 2018: *Purity for the Brauer group*, https://arxiv.org/abs/1711.06456v4.
+- Česnavičius–Scholze 2019: *Purity for flat cohomology*, https://arxiv.org/abs/1912.10932v3.
 - Rydh 2013: *Existence and properties of geometric quotients*, J. Algebraic Geom. 22 (2013),
   629–669. Quotient locators here use the [2012-05-04 author manuscript](https://davidrydh.se/papers/quotients20120504.pdf),
   whose pagination is 1–36.
@@ -8950,6 +10597,13 @@ consume nothing from this roadmap.
   https://math.stanford.edu/~conrad/papers/coarsespace.pdf.
 - Abramovich–Olsson–Vistoli 2008: *Tame stacks in positive characteristic*,
   https://arxiv.org/abs/math/0703310v1.
+- Alper 2013: J. Alper, [*Good moduli spaces for Artin stacks*](https://www.numdam.org/item/10.5802/aif.2833.pdf),
+  Ann. Inst. Fourier 63 (2013), no. 6, 2349–2402; locators are to this version of record.
+- Alper–Hall–Rydh 2020: J. Alper, J. Hall and D. Rydh, *A Luna étale slice theorem for algebraic
+  stacks*, Ann. of Math. 191 (2020); section and page locators are to
+  https://arxiv.org/abs/1504.06467v3.
+- Rydh 2015: D. Rydh, *Noetherian approximation of algebraic spaces and stacks*, J. Algebra 422
+  (2015); Theorem (8.7) is on p. 29 of https://arxiv.org/abs/0904.0227v4.
 - Nitsure 2005: *Construction of Hilbert and Quot schemes*, https://arxiv.org/abs/math/0504590v1.
 - Harpaz–Wittenberg 2023: *The Massey vanishing conjecture for number fields*,
   https://arxiv.org/abs/1904.06512v2.
@@ -8976,3 +10630,11 @@ consume nothing from this roadmap.
 - Milne CA 2020: J. S. Milne, [*A Primer of Commutative Algebra*](https://www.jmilne.org/math/xnotes/CA.pdf),
   v4.03 (2020); Theorem 8.1 and Remark 8.4, pp. 34–35.
 - The Tau Ceti roadmaps cited by name are those of https://github.com/TauCetiProject/TauCetiRoadmap.
+- BC22: Alexis Bouthier and Kęstutis Česnavičius, *Torsors on loop groups and the Hitchin
+  fibration*, arXiv:1908.07480v4, preprint pagination, https://arxiv.org/pdf/1908.07480v4.
+- BG80: Lucile Bégueri, *Dualité sur un corps local à corps résiduel algébriquement clos*,
+  Mémoires de la SMF, nouvelle série 4 (1980), https://www.numdam.org/item/MSMF_1980_2_4__1_0.pdf.
+- R70: Michel Raynaud, *Spécialisation du foncteur de Picard*, Publications Mathématiques de
+  l’IHÉS 38 (1970), pp.27–76, https://www.numdam.org/item/PMIHES_1970__38__27_0/.
+- Silliman 2020: Jesse Silliman, *Group Ring Valued Hilbert Modular Forms*, arXiv:2009.14353 (2020),
+  https://arxiv.org/abs/2009.14353; locators are to v2.

@@ -22,13 +22,13 @@ PA.0 fixes degrees, boundaries and universal resolvability in its projective and
 
 ## Conventions
 
-Schemes in desingularization statements are noetherian; pointed Riemann–Zariski geometry permits qcqs schemes. A maximal point means the generic point of an irreducible component. An alteration is proper, surjective, maximally dominating and finite over the scheme of generic points. In §§PA.5.3–PA.5.4, at integral qcqs bases, alteration instead means the integral carrier of SchemeAndStackFoundations §4.16: proper and dominant, finite over a nonempty open, with separable function-field extension for generically étale. Generic degrees are the positive degrees of the residue extensions at maximal source points. A P-number is a positive integer supported on P; in particular 1 is a P-number and 0 is not. An ℓ′-alteration has all these degrees prime to the prime ℓ. For integral schemes, a degree-one alteration is a modification; this equivalence does not identify arbitrary nonreduced degree-one alterations with modifications (temkin17 §4.1, p. 121, temkin17 line 970; ilo14 X §3.3.1, p. 158, ilo14 line 7288).
+Schemes in desingularization statements are noetherian; pointed Riemann–Zariski geometry permits qcqs schemes. A maximal point means the generic point of an irreducible component. An alteration is proper, surjective, maximally dominating and finite over the scheme of generic points. In §§PA.5.3–PA.5.4, at integral qcqs bases, alteration instead means the integral carrier of SchemeAndStackFoundations §4.16: proper and dominant, finite over a nonempty open, with separable function-field extension for generically étale. Generic degrees are the positive degrees of the residue extensions at maximal source points. A P-number is a positive integer supported on P; in particular 1 is a P-number and 0 is not. An ℓ′-alteration has all these degrees prime to the prime ℓ. For integral schemes, a degree-one alteration is a modification; this equivalence does not identify arbitrary nonreduced degree-one alterations with modifications (temkin17 §4.1, p. 121; ilo14 X §3.3.1, p. 158).
 
-Residue characteristic zero contributes no element to char(X). For Spec Z_(2) the set is {2}, and for Spec Q it is empty. The empty scheme also has empty set of residue primes. Universal resolvability requires projective resolving alterations and the exact reduced inverse image of the prescribed nowhere dense subset to be snc; universal resolvability in the proper sense asks only for proper resolving alterations, and every statement in which it enters names the sense it uses. A closed snc support is empty or the reduced support of a strict normal crossings divisor; arbitrary subsets of that support need not be divisors (ilo14 X §3.3.3, p. 159, ilo14 line 7304).
+Residue characteristic zero contributes no element to char(X). For Spec Z_(2) the set is {2}, and for Spec Q it is empty. The empty scheme also has empty set of residue primes. Universal resolvability requires projective resolving alterations and the exact reduced inverse image of the prescribed nowhere dense subset to be snc; universal resolvability in the proper sense asks only for proper resolving alterations, and every statement in which it enters names the sense it uses. A closed snc support is empty or the reduced support of a strict normal crossings divisor; arbitrary subsets of that support need not be divisors (ilo14 X §3.3.3, p. 159).
 
-Valuations are Krull valuations, recorded as valuation subrings, with arbitrary rank and trivial valuations included. A valuative point records its centre. Field restriction has direction Val_L → Val_K, O ↦ O ∩ K; for Z[i]_(1+i), restriction is Z_(2). For additive valuations the Artin–Schreier equation u^p − u = t⁻¹ with v(t) = 1 has v(u) = −1/p. Tameness includes separability after henselization; e and residue degree alone do not exclude defect (temkin17 §§2.3, 3.1.5 and 3.2, pp. 105–106 and 114–118, temkin17 lines 686, 772; LocalFieldsRamificationPartII GF.1–GF.2).
+Valuations are Krull valuations, recorded as valuation subrings, with arbitrary rank and trivial valuations included. A valuative point records its centre. Field restriction has direction Val_L → Val_K, O ↦ O ∩ K; for Z[i]_(1+i), restriction is Z_(2). For additive valuations the Artin–Schreier equation u^p − u = t⁻¹ with v(t) = 1 has v(u) = −1/p. Tameness includes separability after henselization; e and residue degree alone do not exclude defect (temkin17 §§2.3, 3.1.5 and 3.2, pp. 105–106 and 114–118; LocalFieldsRamificationPartII GF.1–GF.2).
 
-Log structures are étale fs log structures unless a fine or non-fs structure is explicitly specified. For a reduced scheme X and nowhere dense closed Z with j : U → X its complement, the boundary log structure is O_X ∩ j_*O_U×; it need not be fine. At a coordinate crossing xy = 0 the characteristic monoid is ℕ². For a trait with uniformizer π and model xy = π, the base chart ℕ → ℕ² sends 1 to (1,1); the total boundary is V(xy), while the horizontal boundary is empty. Unit coordinates have exponent group ℤ^ν and branch coordinates monoid ℕ^μ; their ranks are not interchanged (ilo14 VI §1 and X §2.6, pp. 69–70 and 155, ilo14 lines 3050, 7085).
+Log structures are étale fs log structures unless a fine or non-fs structure is explicitly specified. For a reduced scheme X and nowhere dense closed Z with j : U → X its complement, the boundary log structure is O_X ∩ j_*O_U×; it need not be fine. At a coordinate crossing xy = 0 the characteristic monoid is ℕ². For a trait with uniformizer π and model xy = π, the base chart ℕ → ℕ² sends 1 to (1,1); the total boundary is V(xy), while the horizontal boundary is empty. Unit coordinates have exponent group ℤ^ν and branch coordinates monoid ℕ^μ; their ranks are not interchanged (ilo14 VI §1 and X §2.6, pp. 69–70 and 155).
 
 All diagrams and field embeddings live in fixed universes, enlarged for small indexing categories of models when necessary. Composita are taken in a specified common algebraic closure. Degrees are finite-dimensional field degrees, never the totalized zero value of an infinite-dimensional finrank. No separability is added to the odd-degree model theorem. Locators for ilo14 use arXiv:1207.3648v1 internal pages; temkin10 uses arXiv:0707.3953v3; temkin17 uses the published Annals pages.
 
@@ -53,7 +53,7 @@ The API records the following facts.
 
 One proof route is as follows. Define char(X) := {p prime : ∃ x ∈ X, ringChar κ(x) = p}, with κ(x) Mathlib's residue field of the scheme at x. For the unit characterisation: p maps to zero in κ(x) exactly when p lies in the maximal ideal of `O_{X,x}`; a global section is a unit exactly when it is a unit in every stalk. For the finiteness statement: if f : X → S is dominant of finite type with S noetherian, its image is constructible (Chevalley) and contains the generic points, hence a dense open U. A prime p with S_p ⊆ S ∖ U is detected by a codimension-one point of an irreducible component T of S of characteristic zero (Krull's principal ideal theorem applied to p on T), or p is the characteristic of a component; S ∖ U has finitely many such points, so char(S) ∖ char(X) is finite (Temkin §4.3.2).
 
-(temkin17, §1.2.1, p. 98 (temkin17 line 71); §2.1.1, p. 103 (temkin17 line 249); temkin17, §4.3.2, p. 124 (temkin17 line 1107).)
+(temkin17, §1.2.1, p. 98; §2.1.1, p. 103; temkin17, §4.3.2, p. 124.)
 
 **Checks.**
 
@@ -86,7 +86,7 @@ The API records the following facts.
 
 One proof route is as follows. Define maximal points as generic points of irreducible components (Mathlib's irreducible components and generic points of irreducible closed subsets). Equivalence with density of X ×_S η_S: the maximal points of X lying over maximal points of S are exactly the maximal points of the generic fibre. The generic fibre is stable under generization in X, and a generization-stable subset of a noetherian space is dense exactly when it contains every maximal point (an arbitrary dense subset, such as the set of closed points of A^1_k, need not contain one).
 
-(temkin17, §4.1.1, pp. 120–121 (temkin17 line 970); ilo14, Exposé II, Definition 1.1.2 (ilo14 line 1158); Exposé X, §2 opening paragraph, arXiv v1 p. 148 (ilo14 lines 6782–6787).)
+(temkin17, §4.1.1, pp. 120–121; ilo14, Exposé II, Definition 1.1.2; Exposé X, §2 opening paragraph, arXiv v1 p. 148.)
 
 **Checks.**
 
@@ -116,7 +116,7 @@ The API records the following facts.
 
 One proof route is as follows. Use the stated conjunction to define the alteration predicate. Comparison with the integral case: for X, S integral, a proper dominant morphism is surjective; finiteness of the generic fibre spreads out to finiteness over a nonempty open (limits, SchemeAndStackFoundations §0.9), and conversely. Normalization example: if S is quasi-excellent, it is Nagata (SchemeAndStackFoundations §0.20, Excellence.IsQuasiExcellentRing.isNagata), so the normalization of S_red is finite, hence proper and surjective, and it is an isomorphism over the generic points.
 
-(temkin17, §4.1.2, p. 121 (temkin17 line 976); ilo14, Exposé X, §3.3.1, arXiv v1 p. 158 (ilo14 line 7288).)
+(temkin17, §4.1.2, p. 121; ilo14, Exposé X, §3.3.1, arXiv v1 p. 158.)
 
 **Checks.**
 
@@ -128,7 +128,7 @@ One proof route is as follows. Use the stated conjunction to define the alterati
 
 For a quasi-excellent noetherian S, the normalization of S_red is an alteration (Temkin §4.1.2). P^1_k → Spec k is proper and surjective but not an alteration.
 
-*Needs:* Mathlib `AlgebraicGeometry.IsProper`; Mathlib `AlgebraicGeometry.IsFinite`; §PA.0.2; TauCetiRoadmap.SchemeAndStackFoundations §§0.9, 0.16–0.21; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
+*Needs:* Mathlib `AlgebraicGeometry.IsProper`; Mathlib `AlgebraicGeometry.IsFinite`; §0.2; TauCetiRoadmap.SchemeAndStackFoundations §§0.9, 0.16–0.21; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
 
 ### 0.4 P-alterations, ℓ′-alterations and separable alterations
 
@@ -150,7 +150,7 @@ The API records the following facts.
 
 One proof route is as follows. Define the generic degrees from the finite residue extensions at maximal points (finiteness: the generic fibre is finite). Composition: maximal points map to maximal points and residue degrees multiply in towers (Tau Ceti `TauCeti.AlgebraicGeometry.residueDegree_comp`; in the integral case SchemeAndStackFoundations §4.16 `genericDegree_comp`), so a composite of P-alterations is a P-alteration (P-numbers are closed under products, GF.0). Degree one at every maximal point, for integral X and S, is SchemeAndStackFoundations' criterion for a modification.
 
-(temkin17, §1.2.1, p. 98 (temkin17 line 71); ilo14, Exposé X, §2 opening paragraph, arXiv v1 p. 148 (ilo14 line 6783); §3.3.1, p. 158 (ilo14 line 7288).)
+(temkin17, §1.2.1, p. 98; ilo14, Exposé X, §2 opening paragraph, arXiv v1 p. 148; §3.3.1, p. 158.)
 
 **Checks.**
 
@@ -163,7 +163,7 @@ One proof route is as follows. Define the generic degrees from the finite residu
 
 The absolute Frobenius of `A^1_{F_p}` is a {p}-alteration that is not separable. For P = ∅ a P-alteration of integral schemes is a modification. For X a Q-scheme, char(X) = ∅, so a char(X)-alteration of an integral X has degree 1.
 
-*Needs:* §PA.0.3; TauCetiRoadmap.LocalFieldsRamificationPartII GF.0/prime-supported-degree; Mathlib `Algebra.IsSeparable`; Mathlib `Nat.primeFactors`; Mathlib `AlgebraicGeometry.Scheme.Hom.residueDegree`; Tau Ceti `TauCeti.AlgebraicGeometry.residueDegree_comp`; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
+*Needs:* §0.3; TauCetiRoadmap.LocalFieldsRamificationPartII §0.1; Mathlib `Algebra.IsSeparable`; Mathlib `Nat.primeFactors`; Mathlib `AlgebraicGeometry.Scheme.Hom.residueDegree`; Tau Ceti `TauCeti.AlgebraicGeometry.residueDegree_comp`; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
 
 ### 0.5 Pseudo-projective morphisms
 
@@ -179,9 +179,9 @@ The API records the following facts.
 - Pseudo-projectivity is stable under base change.
 - Composition does not preserve pseudo-projectivity: the blow-up example of ILO X 3.1.7(i).
 
-One proof route is as follows. Define the property by the existence of the factorisation. If f = g ∘ h is separated, then h : X → X̄ is separated, of finite type and étale (a local isomorphism), hence quasi-finite. By Zariski’s main theorem (stacks, tag 05K0, More on Morphisms line 6247) h factors as a quasi-compact open immersion into a scheme T finite over X̄; T → X̄ → S is projective over the qcqs S, so f is quasi-projective. A separated local isomorphism need not be an open immersion (two disjoint copies of an open subscheme of X̄ map to X̄), so this step cannot use the open-immersion criterion of ILO X 3.1.9, which needs an open embedding on a dense open. If f is moreover proper, the image of X in T is also closed, so X is open and closed in a scheme projective over S and f is projective (ILO X Remark 3.1.7(ii)).
+One proof route is as follows. Define the property by the existence of the factorisation. If f = g ∘ h is separated, then h : X → X̄ is separated, of finite type and étale (a local isomorphism), hence quasi-finite. By Zariski’s main theorem (stacks, tag 05K0) h factors as a quasi-compact open immersion into a scheme T finite over X̄; T → X̄ → S is projective over the qcqs S, so f is quasi-projective. A separated local isomorphism need not be an open immersion (two disjoint copies of an open subscheme of X̄ map to X̄), so this step cannot use the open-immersion criterion of ILO X 3.1.9, which needs an open embedding on a dense open. If f is moreover proper, the image of X in T is also closed, so X is open and closed in a scheme projective over S and f is projective (ILO X Remark 3.1.7(ii)).
 
-(ilo14, Exposé X, §3.1.6 and Remark 3.1.7, arXiv v1 p. 157 (ilo14 line 7223); temkin17, §4.2, p. 121 (temkin17 line 992).)
+(ilo14, Exposé X, §3.1.6 and Remark 3.1.7, arXiv v1 p. 157; temkin17, §4.2, p. 121.)
 
 **Checks.**
 
@@ -200,13 +200,13 @@ Let S be quasi-compact and quasi-separated and U ⊆ S a quasi-compact open. (i)
 
 Work under these precise hypotheses: S qcqs; U ⊆ S quasi-compact open; in (i) f of finite type and quasi-separated with X_U → U flat and locally of finite presentation; in (ii) X quasi-compact and locally of finite presentation over S, F of finite type with F_U flat and of finite presentation.
 
-One proof route is as follows. (ii) is the module flattening theorem in the precise form of Stacks 0815. For separated f, (i) reduces to (ii) through a closed immersion of X into a separated finitely presented S-scheme and noetherian approximation (SchemeAndStackFoundations §0.9); Stacks 081R treats quasi-separated finite-type f directly. The blow-ups are U-admissible and are descended from the local constructions; no finite presentation of f itself is needed in (i), only over U. Strict transforms along modifications are those of SchemeAndStackFoundations §4.11; generic flatness (§4.12) gives the dense U when S is integral (Stacks 052A).
+One proof route is as follows. (ii) is the module flattening theorem in the precise form of Stacks 0815. (i) reduces to (ii) as in the proof of Stacks 081R. Cover X by finitely many affine opens W. Each W has an S-immersion into A^n_S, closed in a quasi-compact open V ⊆ A^n_S, and V is of finite presentation over S; apply (ii) to the pushforward of O_W to V, which is of finite type and, over U, flat and of finite presentation, because W_U → U is flat and locally of finite presentation. The blow-up along the product of the finitely many centre ideals so obtained is U-admissible, dominates each of them and flattens every W, since along a further blow-up the strict transform of a piece that is already flat is its base change; the strict transform of X is then flat and locally of finite presentation over S′, and of finite presentation because f is quasi-compact and quasi-separated. The blow-ups are U-admissible and are descended from the local constructions; no finite presentation of f itself is needed in (i), only over U. Strict transforms along modifications are those of SchemeAndStackFoundations §4.11; generic flatness (§4.12) gives the dense U when S is integral (Stacks 052A).
 
-(stacks, Tag 0815 (Theorem 38.30.7, More on Flatness line 4197) and Tag 081R (Lemma 38.31.1, More on Flatness line 4250); temkin17, proof of Lemma 3.1.6, p. 115; proof of Theorem 3.3.6, p. 120 (temkin17 line 744); ilo14, Exposé X, proof of Theorem 3.4, Steps 2 and 7, arXiv v1 pp. 160–161 (ilo14 line 7373).)
+(stacks, Tag 0815 (Theorem 38.30.7) and Tag 081R (Lemma 38.31.1); temkin17, proof of Lemma 3.1.6, p. 115; proof of Theorem 3.3.6, p. 120; ilo14, Exposé X, proof of Theorem 3.4, Steps 2 and 7, arXiv v1 pp. 160–161.)
 
 For f proper, S noetherian integral and U dense, this is SchemeAndStackFoundations' flattening_by_blowup. Bl_0 A^2 → A^2 is flattened by the blow-up of the origin itself, with strict transform an isomorphism.
 
-*Needs:* TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.SchemeAndStackFoundations §§0.9, 0.16–0.21; TauCetiRoadmap.SchemeAndStackFoundations §0.9, noetherian approximation and finite-presentation descent; TauCetiRoadmap.SchemeAndStackFoundations §0.9, finite-type factorization contract; TauCetiRoadmap.StableReduction Layer 4.
+*Needs:* TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.SchemeAndStackFoundations §§0.9, 0.16–0.21; TauCetiRoadmap.SchemeAndStackFoundations §0.9, noetherian approximation and finite-presentation descent; TauCetiRoadmap.StableReduction Layer 4.
 
 ### 0.7 Chow's lemma for non-separated morphisms
 
@@ -216,11 +216,11 @@ Work under these precise hypotheses: X, S qcqs; f of finite type; X has finitely
 
 One proof route is as follows. By the flattening construction used in ILO X proof of Proposition 3.1.8 there is a modification X′ → X with X′ → S factoring as an étale X′ → X̄, an isomorphism on dense opens, followed by a projective X̄ → S. An étale morphism which is an open embedding on a dense open is a local isomorphism (ILO X 3.1.9: on separated pieces the diagonal is open and closed, so the morphism is an étale monomorphism, hence an open immersion). For separated f this recovers SchemeAndStackFoundations' chow_lemma.
 
-(ilo14, Exposé X, Proposition 3.1.8 and Lemma 3.1.9, arXiv v1 pp. 157–158 (ilo14 line 7246).)
+(ilo14, Exposé X, Proposition 3.1.8 and Lemma 3.1.9, arXiv v1 pp. 157–158.)
 
 For separated f, X′ → S is quasi-projective (SchemeAndStackFoundations §4.12).
 
-*Needs:* §PA.0.6; §PA.0.5; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.StableReduction Layer 2; TauCetiRoadmap.StableReduction Layer 4.
+*Needs:* §0.6; §0.5; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.StableReduction Layer 2; TauCetiRoadmap.StableReduction Layer 4.
 
 ### 0.8 Strict normal crossings supports
 
@@ -240,7 +240,7 @@ The API records the following facts.
 
 One proof route is as follows. Use existence of a strict normal crossings divisor with support Z, allowing the empty divisor. Sub-divisors: a union of irreducible components of an snc support is an snc support (the subfamily theorem of §4.17). Cartier sub-supports: if Z′ is an snc support and Z ⊆ Z′ is the support of an effective Cartier divisor, every irreducible component of Z has codimension one (Krull's principal ideal theorem in the regular, hence normal, local rings) and is contained in Z′, so it is a component of Z′; hence Z is an snc support.
 
-(ilo14, Exposé X, §3.3.3, arXiv v1 p. 159 (ilo14 line 7304); temkin17, Theorems 1.2.5, 1.2.9, 4.2.1, 4.3.1, pp. 99–124 (temkin17 line 1083).)
+(ilo14, Exposé X, §3.3.3, arXiv v1 p. 159; temkin17, Theorems 1.2.5, 1.2.9, 4.2.1, 4.3.1, pp. 99–124.)
 
 **Checks.**
 
@@ -273,7 +273,7 @@ The API records the following facts.
 
 One proof route is as follows. Quantify over all alterations Y → X of §PA.0.3 and nowhere dense closed Z. Monotonicity: a P-alteration is a P′-alteration for P ⊆ P′. Universal ℓ′-resolvability of ILO X §3.3.3 is the case P = {ℓ}′ for ℓ invertible on X.
 
-(temkin17, §4.1.4, p. 121 (temkin17 line 987); ilo14, Exposé X, §3.3.3 and Remark 3.3.4, arXiv v1 p. 159 (ilo14 line 7304).)
+(temkin17, §4.1.4, p. 121; ilo14, Exposé X, §3.3.3 and Remark 3.3.4, arXiv v1 p. 159.)
 
 **Checks.**
 
@@ -285,7 +285,7 @@ One proof route is as follows. Quantify over all alterations Y → X of §PA.0.3
 
 Spec of a field is universally resolvable. A regular but non-quasi-excellent DVR (ILO X 3.3.4(iv)) is not universally P-resolvable for any P.
 
-*Needs:* §PA.0.3; §PA.0.4; §PA.0.8; Mathlib `AlgebraicGeometry.IsProper`; TauCetiRoadmap.StableReduction Layer 2.
+*Needs:* §0.3; §0.4; §0.8; Mathlib `AlgebraicGeometry.IsProper`; TauCetiRoadmap.StableReduction Layer 2.
 
 ### 0.10 Universal resolvability in dimension at most one
 
@@ -295,11 +295,11 @@ Work under these precise hypotheses: S noetherian, quasi-excellent, dim S ≤ 1.
 
 One proof route is as follows. An alteration Y → S is proper over S, so Y is noetherian quasi-excellent of dimension ≤ 1 (finite type over qe; dimension does not grow under generically finite proper maps). Y qe ⇒ Nagata (SchemeAndStackFoundations §0.20), so the normalization Y′ of Y_red is finite; by resolution_of_curves (§4.13) Y′ is regular and Y′ → Y is a finite, hence projective, degree-one alteration, induced by modifications of the reduced components. A nowhere dense closed Z ⊆ Y is a finite set of closed points; its preimage in the regular one-dimensional Y′ is a finite set of closed points, a reduced divisor whose components are disjoint regular points, hence an snc support (or empty).
 
-(ilo14, Exposé X, Remark 3.3.4(ii), arXiv v1 p. 159 (ilo14 line 7318); stacks, Tag 0C45 (Lemma 33.41.1) and Tag 0BI4 (Lemma 54.15.1) (stacks, Varieties line 4034; Resolution of Surfaces line 1918).)
+(ilo14, Exposé X, Remark 3.3.4(ii), arXiv v1 p. 159; stacks, Tag 0C45 (Lemma 33.41.1) and Tag 0BI4 (Lemma 54.15.1).)
 
 Spec of an excellent Dedekind domain and every curve over a field are universally resolvable.
 
-*Needs:* §PA.0.9; TauCetiRoadmap.SchemeAndStackFoundations §§0.9, 0.16–0.21; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
+*Needs:* §0.9; TauCetiRoadmap.SchemeAndStackFoundations §§0.9, 0.16–0.21; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
 
 ### 0.11 Universal resolvability of quasi-excellent surfaces
 
@@ -309,7 +309,7 @@ Work under these precise hypotheses: S noetherian, quasi-excellent, dim S ≤ 2.
 
 One proof route is as follows. An alteration Y → S is proper and generically finite, so Y is noetherian, quasi-excellent (of finite type over S) and of dimension ≤ 2. The map from the disjoint union of its finitely many reduced components Y_i to Y is finite, hence projective, and an isomorphism to Y_red over the dense open complement of the pairwise intersections. Its residue degrees at the maximal points of Y are 1, so it is a degree-one alteration to Y. A component of dimension 0 is the spectrum of a field, and a component of dimension 1 is resolved by its finite normalization as in §PA.0.10. For a component Y_i of dimension 2 apply Lipman's theorem in the form (4) ⇒ (3) of stacks Tag 0BGP: if the normalization Y_i^ν → Y_i is finite, Y_i^ν has finitely many singular points and the completed local rings there are normal, then a finite sequence of normalized blow-ups in closed points, starting from Y_i^ν, ends at a regular Y′_i. The three conditions hold because Y_i is quasi-excellent. Quasi-excellent schemes are Nagata (SchemeAndStackFoundations §0.20, `Excellence.IsQuasiExcellentRing.isNagata`), so Y_i^ν → Y_i is finite. Y_i^ν is quasi-excellent, so its singular locus is closed by the J-2 property (§0.21); it contains no point of codimension at most one, because a normal scheme satisfies (R_1) (§4.13, Serre's criterion); and in a noetherian scheme of dimension 2 a closed set of points of codimension 2 is a finite set of closed points. The local ring of Y_i^ν at each singular point is a normal local G-ring, so its completion is normal (§0.21, `regular_map_completion`). A normalized blow-up is the blow-up of a closed point, which is projective (StableReduction Layer 4), followed by the normalization of that quasi-excellent, hence Nagata, blow-up, which is finite; so Y′_i → Y_i is a projective modification. Put Y₁ = ⊔ Y′_i. The composite Y₁ → Y is a projective degree-one alteration and an isomorphism over a dense open of Y_red containing every maximal point. Y₁ is regular and quasi-excellent, hence Cohen–Macaulay, universally catenary and excellent (SchemeAndStackFoundations §§0.16–0.21). Let D ⊆ Y₁ be the reduced preimage of Z. Maximal points of Y₁ map to maximal points of Y, which Z avoids, so D is nowhere dense and of dimension ≤ 1. Cossart–Jannsen–Saito Corollary 0.4, applied to the regular excellent Y₁ and D, gives a projective surjective π : Y′ → Y₁, an isomorphism off D, with Y′ regular and π⁻¹(D)_red a strict normal crossings divisor (its proof applies cjs Theorem 0.3 with empty boundary and then blows up the regular strict transform). The composite Y′ → Y is a projective degree-one alteration with Y′ regular, the preimage of Z is π⁻¹(D), an snc support (§PA.0.8), and W_i = π⁻¹(Y′_i) is a projective modification of Y_i. Over an excellent S, Cossart–Jannsen–Saito Theorem 0.1 gives the first step canonically, by blow-ups of Y_red in permissible centres inside its singular locus; the route above does not need excellence of S.
 
-(stacks, Resolution of Surfaces, Theorem 54.14.5 (Tag 0BGP), Definitions 54.5.1 (Tag 0BBS) and 54.14.2 (Tag 0BGL) (stacks, Resolution of Surfaces lines 1880, 488, 1752); cjs, Theorem 0.1 and Corollary 0.4 (with Theorem 0.3), arXiv v2 pp. 3–5 (cjs lines 43, 131); ilo14, Exposé X, Remark 3.3.4(ii), arXiv v1 p. 159 (ilo14 line 7318); temkin17, Remark 1.2.3, p. 99 (temkin17 line 94).)
+(stacks, Resolution of Surfaces, Theorem 54.14.5 (Tag 0BGP), Definitions 54.5.1 (Tag 0BBS) and 54.14.2 (Tag 0BGL); cjs, Theorem 0.1 and Corollary 0.4 (with Theorem 0.3), arXiv v2 pp. 3–5; ilo14, Exposé X, Remark 3.3.4(ii), arXiv v1 p. 159; temkin17, Remark 1.2.3, p. 99.)
 
 **Checks.**
 
@@ -319,7 +319,7 @@ One proof route is as follows. An alteration Y → S is proper and generically f
 - For S = Y = Spec k[x, y, z]/(xz, yz), the plane z = 0 and the z-axis meeting at the origin, with Z the origin: Y is not regular at the origin. The components give Y₁ = A²_k ⊔ A¹_k, of degree 1 at both maximal points; D is the origin in each. In A¹_k it is already an snc support, while in A²_k it has codimension 2 and is blown up, so Y′ = Bl₀A²_k ⊔ A¹_k and the preimage of Z is the exceptional curve together with one point. Components of different dimensions are resolved separately.
 - For the non-quasi-excellent regular DVR A of the §PA.0.9 Check, S = Spec A[z] is regular of dimension two but not universally resolvable, even in the proper sense: the alteration Spec A[y, z] has normalization Spec A′[z], and a regular proper alteration Y′ of it would make A′[z] a submodule of the finite A[z]-module Γ(Y′₀, O) of a dominating component, hence A′ = A′[z]/(z) finite over A. Regularity of S does not replace quasi-excellence.
 
-*Needs:* §PA.0.9; §PA.0.8; §PA.0.10; Mathlib `AlgebraicGeometry.Scheme.Hom.normalization`; TauCetiRoadmap.SchemeAndStackFoundations §§0.9, 0.16–0.21; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.StableReduction Layer 4.
+*Needs:* §0.9; §0.8; §0.10; Mathlib `AlgebraicGeometry.Scheme.Hom.normalization`; TauCetiRoadmap.SchemeAndStackFoundations §§0.9, 0.16–0.21; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.StableReduction Layer 4.
 
 ### 0.12 Universal resolvability of separated quasi-excellent threefolds in the proper sense
 
@@ -329,7 +329,7 @@ Work under these precise hypotheses: S separated, noetherian, quasi-excellent, d
 
 One proof route is as follows. An alteration Y → S is proper, so Y is separated, noetherian, quasi-excellent (of finite type over S) and of dimension ≤ 3 (generically finite over S). Cossart–Piltant Theorem 1.1, applied to the reduced separated Y_red, gives a proper birational π₁ : Y₁ → Y_red with Y₁ regular, π₁ an isomorphism over the regular locus Reg(Y_red), which is a dense open since Y_red is reduced and quasi-excellent, and π₁⁻¹(Sing Y_red) a strict normal crossings divisor; when Y is affine, the one-member affine cover makes π₁ projective (cp19 Theorem 1.1, last clause; Remark 1.4). Let D ⊆ Y₁ be the reduced preimage of Z. D is closed. Every maximal point of Y₁ maps to a maximal point of Y_red, and Z avoids these points. Hence D contains no maximal point of Y₁, so it is nowhere dense and has dimension ≤ 2. A regular quasi-excellent scheme is Cohen–Macaulay, hence universally catenary, hence excellent (SchemeAndStackFoundations §§0.16–0.21), so Cossart–Jannsen–Saito Corollary 0.4 gives a projective surjective π₂ : Y′ → Y₁, an isomorphism off D, with Y′ regular (its proof ends by blowing up a regular centre in a regular scheme) and π₂⁻¹(D)_red a strict normal crossings divisor, as in §PA.0.11. The composite Y′ → Y₁ → Y_red → Y is proper and an isomorphism over a dense open of Y_red containing every maximal point, so it is a degree-one alteration and a modification of each reduced component; the preimage of Z is π₂⁻¹(D), an snc support (§PA.0.8). When Y is affine the three maps are projective, and so is their composite over the noetherian affine Y.
 
-(cp19, Theorem 1.1, arXiv v2 pp. 3–4 (cp19 line 93); Corollary 1.2 and Remark 1.4, p. 4 (cp19 lines 111, 124); temkin17, Remark 1.2.3, p. 99; §4.3.2, p. 124 (temkin17 lines 94, 1107); cjs, Corollary 0.4 (with Theorem 0.3), arXiv v2 p. 5 (cjs line 131).)
+(cp19, Theorem 1.1, arXiv v2 pp. 3–4; Corollary 1.2 and Remark 1.4, p. 4; temkin17, Remark 1.2.3, p. 99; §4.3.2, p. 124; cjs, Corollary 0.4 (with Theorem 0.3), arXiv v2 p. 5.)
 
 **Checks.**
 
@@ -338,15 +338,15 @@ One proof route is as follows. An alteration Y → S is proper, so Y is separate
 - For Y = Spec k[u,v,w,t]/(uw−v²) and Z = V(v,w), Z ∩ Reg(Y) omits the singular line V(u,v,w) and is not closed. The reduced full inverse image D is closed, avoids every generic point and has dimension at most 2, including its exceptional specialization points.
 - For S regular and Z = ∅, the identity of Y = S already satisfies the conclusion, with degree 1 at every maximal point.
 
-*Needs:* §PA.0.3; §PA.0.8; §PA.0.9; §PA.0.11; TauCetiRoadmap.SchemeAndStackFoundations §§0.9, 0.16–0.21; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.StableReduction Layer 2.
+*Needs:* §0.3; §0.8; §0.9; §0.11; TauCetiRoadmap.SchemeAndStackFoundations §§0.9, 0.16–0.21; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.StableReduction Layer 2.
 
 ### Examples
 
-For the cusp Spec k[t²,t³], normalization has degree 1. Frobenius on A¹ over F₂ has degree 2 and over F₃ degree 3; each is a singleton-prime alteration and neither is separable. The origin in A² has codimension 2, whereas V(xy) has two codimension-one branches (temkin17 line 71; ilo14 line 7304).
+For the cusp Spec k[t²,t³], normalization has degree 1. Frobenius on A¹ over F₂ has degree 2 and over F₃ degree 3; each is a singleton-prime alteration and neither is separable. The origin in A² has codimension 2, whereas V(xy) has two codimension-one branches (temkin17 §1.2.1, p. 98; ilo14 X §3.3.3, p. 159).
 
 ### Dependencies
 
-The statements and routes use Mathlib `AlgebraicGeometry.Scheme.residueField`; Mathlib `ringChar`; Mathlib `Nat.primeFactors`; Mathlib `AlgebraicGeometry.Scheme.Hom.isConstructible_image`; Mathlib `AlgebraicGeometry.IsDominant`; Mathlib `AlgebraicGeometry.IsNoetherian`; Mathlib `AlgebraicGeometry.IsProper`; Mathlib `AlgebraicGeometry.IsFinite`; TauCetiRoadmap.SchemeAndStackFoundations §§0.9, 0.16–0.21; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.LocalFieldsRamificationPartII GF.0/prime-supported-degree; Mathlib `Algebra.IsSeparable`; Mathlib `AlgebraicGeometry.IsOpenImmersion`; Mathlib `AlgebraicGeometry.IsSeparated`; TauCetiRoadmap.SchemeAndStackFoundations §0.9, noetherian approximation and finite-presentation descent; TauCetiRoadmap.SchemeAndStackFoundations §0.9, finite-type factorization contract; Mathlib `IsRegularLocalRing`; Mathlib `AlgebraicGeometry.Scheme.Hom.residueDegree`; Tau Ceti `TauCeti.AlgebraicGeometry.residueDegree_comp`; TauCetiRoadmap.StableReduction Layer 2; TauCetiRoadmap.StableReduction Layer 4.
+The statements and routes use Mathlib `AlgebraicGeometry.Scheme.residueField`; Mathlib `ringChar`; Mathlib `Nat.primeFactors`; Mathlib `AlgebraicGeometry.Scheme.Hom.isConstructible_image`; Mathlib `AlgebraicGeometry.IsDominant`; Mathlib `AlgebraicGeometry.IsNoetherian`; Mathlib `AlgebraicGeometry.IsProper`; Mathlib `AlgebraicGeometry.IsFinite`; TauCetiRoadmap.SchemeAndStackFoundations §§0.9, 0.16–0.21; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.LocalFieldsRamificationPartII GF.0/prime-supported-degree; Mathlib `Algebra.IsSeparable`; Mathlib `AlgebraicGeometry.IsOpenImmersion`; Mathlib `AlgebraicGeometry.IsSeparated`; TauCetiRoadmap.SchemeAndStackFoundations §0.9, noetherian approximation and finite-presentation descent; Mathlib `IsRegularLocalRing`; Mathlib `AlgebraicGeometry.Scheme.Hom.residueDegree`; Tau Ceti `TauCeti.AlgebraicGeometry.residueDegree_comp`; TauCetiRoadmap.StableReduction Layer 2; TauCetiRoadmap.StableReduction Layer 4.
 
 ## Layer PA.1: Riemann–Zariski spaces of pointed schemes
 
@@ -369,7 +369,7 @@ The API records the following facts.
 
 One proof route is as follows. Define the category of pointed schemes and the full subcategory of modifications of a fixed ε. Filteredness: two modifications X_1, X_2 of ε are dominated by the schematic image of Spec K in X_1 ×_X X_2, which is again proper over X. Tight modifications are cofinal: any modification is dominated by the schematic image of Spec K in it (a closed subscheme, hence proper over X).
 
-(temkin17, §3.1.1, pp. 112–113; §3.1.5, p. 114 (temkin17 line 645); temkin10, §3.2, arXiv v3 (temkin10 line 679).)
+(temkin17, §3.1.1, pp. 112–113; §3.1.5, p. 114; temkin10, §3.2, arXiv v3.)
 
 **Checks.**
 
@@ -397,7 +397,7 @@ The API records the following facts.
 
 One proof route is as follows. Index by the cofiltered category of modifications (or the cofinal tight ones). Form the limit of underlying spaces and the colimit of pulled-back structure sheaves; each stalk is a filtered colimit of local rings along local homomorphisms, hence local. Define the constructible topology from constructible subsets of the X_i (Mathlib's constructible topology on spectral spaces).
 
-(temkin17, §3.1.1, pp. 112–113 (temkin17 line 645).)
+(temkin17, §3.1.1, pp. 112–113.)
 
 **Checks.**
 
@@ -408,7 +408,7 @@ One proof route is as follows. Index by the cofiltered category of modifications
 
 For ε dominant with X = Spec A, RZ_K(Spec A) is the Riemann–Zariski space of K over A (§PA.1.8).
 
-*Needs:* §PA.1.1; Mathlib `WithConstructibleTopology`.
+*Needs:* §1.1; Mathlib `WithConstructibleTopology`.
 
 **1.3 Valuative points of a pointed scheme.**
 For a pointed scheme ε : Spec K → X, Val_K(X) is the set of isomorphism classes of morphisms Spec O → X extending ε, where O ⊆ K is a valuation ring of K (with Spec K → Spec O the generic point). By the valuative criterion of separatedness the morphism is determined by O when X is separated.
@@ -425,7 +425,7 @@ The API records the following facts.
 
 One proof route is as follows. Define Val_K(X) as pairs (O, g) with O a valuation subring of K and g : Spec O → X with g restricted to Spec K equal to ε, modulo isomorphism (O is a subring of K, so isomorphisms are identities). Topologies on Val_K(X) are transported from RZ_K(X) along the bijection of §PA.1.4.
 
-(temkin17, §3.1.2, p. 113 (temkin17 line 663); temkin10, §3.2, arXiv v3 (temkin10 line 742).)
+(temkin17, §3.1.2, p. 113; temkin10, §3.2, arXiv v3.)
 
 **Checks.**
 
@@ -436,7 +436,7 @@ One proof route is as follows. Define Val_K(X) as pairs (O, g) with O a valuatio
 
 For X proper over Spec Z (or separated), Val_K(X) is the set of valuation rings O of K for which ε extends to Spec O.
 
-*Needs:* Mathlib `ValuationSubring`; Mathlib `AlgebraicGeometry.IsSeparated.valuativeCriterion`; §PA.1.1.
+*Needs:* Mathlib `ValuationSubring`; Mathlib `AlgebraicGeometry.IsSeparated.valuativeCriterion`; §1.1.
 
 **1.4 Compactness and the valuative description of RZ spaces.**
 Let ε : Spec K → X be a pointed scheme and 𝔛 = RZ_K(X). (i) 𝔛 is compact in the constructible topology and quasi-compact in the Zariski topology. (ii) Every stalk `O_{𝔛,x}` is a valuation ring of K, and x ↦ (Spec `O_{𝔛,x}` → X) is a bijection 𝔛 → Val_K(X).
@@ -445,11 +445,11 @@ Work under these precise hypotheses: ε a pointed scheme (X qcqs).
 
 One proof route is as follows. (i) Each X_i is a qcqs scheme, hence a spectral space, compact in its constructible topology (Mathlib compactSpace_withConstructibleTopology); a cofiltered limit of compact Hausdorff spaces along continuous maps is compact; the Zariski topology is coarser. (ii) For f, g ∈ `O_{𝔛,x}`, blowing up the ideal (f, g) on some X_i shows one divides the other in a further modification, so the stalk is a valuation ring (Temkin 2010, Cors. 3.2.4–3.2.5). Bijectivity: given (O, Spec O → X), the valuative criterion of properness (Mathlib IsProper.eq_valuativeCriterion) lifts the centre uniquely to every proper X_i, giving a compatible family of points; injectivity because the stalk determines O.
 
-(temkin17, Lemma 3.1.3 and proof, p. 113 (temkin17 line 667); temkin10, Corollaries 3.2.4–3.2.5, arXiv v3 (temkin10 line 735).)
+(temkin17, Lemma 3.1.3 and proof, p. 113; temkin10, Corollaries 3.2.4–3.2.5, arXiv v3.)
 
 For X = Spec A and ε dominant this recovers the classical compactness of the Zariski–Riemann space.
 
-*Needs:* §PA.1.2; §PA.1.3; Mathlib `compactSpace_withConstructibleTopology`; Mathlib `AlgebraicGeometry.IsProper.eq_valuativeCriterion`; Mathlib `LocalSubring.exists_le_valuationSubring`.
+*Needs:* §1.2; §1.3; Mathlib `compactSpace_withConstructibleTopology`; Mathlib `AlgebraicGeometry.IsProper.eq_valuativeCriterion`; Mathlib `LocalSubring.exists_le_valuationSubring`.
 
 ### 1.5 Restriction maps and the valuation spaces Val_K of fields
 
@@ -465,11 +465,11 @@ The API records the following facts.
 - ψ is functorial: `ψ_{(j,f)∘(j′,f′)}` = `ψ_{(j,f)}` ∘ `ψ_{(j′,f′)}`.
 - ψ of the identity is the identity.
 - The limit map RZ_L(Y) → RZ_K(X) corresponds to ψ under the bijections of §PA.1.4.
-- This limit map is also continuous for the constructible topologies, without a finite-type hypothesis on f: a basic constructible subset π_i⁻¹(C) pulls back to λ_j⁻¹(g⁻¹(C)) on a tight model Y_j → X_i. Both models are qcqs, so g is qcqs and g⁻¹(C) is constructible (temkin17 §3.1.5 and proof of Lemma 3.1.6, temkin17 lines 686, 717–720).
+- This limit map is also continuous for the constructible topologies, without a finite-type hypothesis on f: a basic constructible subset π_i⁻¹(C) pulls back to λ_j⁻¹(g⁻¹(C)) on a tight model Y_j → X_i. Both models are qcqs, so g is qcqs and g⁻¹(C) is constructible (temkin17 §3.1.5 and proof of Lemma 3.1.6).
 
 One proof route is as follows. Restriction: the generic point of Spec O maps into Spec K, so Spec O → X factors through Spec(O ∩ K) by the valuative property of O ∩ K ⊆ K. Limit map: for every modification X_i → X of ε_K there is a tight modification Y_j → Y of ε_L through which Y_j → Y → X factors via Y_j → X_i, uniquely because ε_L is schematically dominant in Y_j and X_i → X is separated; these assemble to RZ_L(Y) → RZ_K(X). Compatibility of the two maps with the bijections of §PA.1.4 follows from the valuative criterion of properness.
 
-(temkin17, §3.1.5, pp. 113–114 (temkin17 line 686).)
+(temkin17, §3.1.5, pp. 113–114.)
 
 **Checks.**
 
@@ -480,7 +480,7 @@ One proof route is as follows. Restriction: the generic point of Spec O maps int
 
 For L/K a field extension and X = Y = Spec Z, ψ is restriction of valuation rings O ↦ O ∩ K.
 
-*Needs:* §PA.1.2; §PA.1.3; §PA.1.4.
+*Needs:* §1.2; §1.3; §1.4.
 
 **1.6 Openness of the restriction map.**
 Let (Spec L → Y) → (Spec K → X) be a morphism of pointed schemes with Y → X of finite type. Then ψ : Val_L(Y) → Val_K(X) is open and continuous for both the Zariski and the constructible topologies; in particular it takes constructible sets to constructible sets.
@@ -489,11 +489,11 @@ Work under these precise hypotheses: Y → X of finite type; X, Y qcqs.
 
 One proof route is as follows. Continuity: basic opens (constructibles) pulled back from X_i have preimage pulled back from a tight Y_j mapping to X_i. Openness: reduce to K = k(X_i) by writing K as the union of finitely generated subextensions of K/k(X_i) and choosing modifications with function field K_l; RZ_K(X) = lim_l `RZ_{K_l}(X)`. Flatten Y_j → X_i by a blow-up of X_i (§PA.0.6, using generic flatness, Stacks 052A, over the integral X_i); then f is flat of finite presentation, hence open in both topologies (Mathlib Flat.generalizingMap, isOpenMap_of_generalizingMap, and Chevalley isConstructible_image). Flatness lifts valuations: for O centred at x ∈ X_i and y over x, `O ⊗_{O_{X_i,x}} O_{Y_j,y}` embeds in k(Y_j) after the reduction to k(X_i) = K and flatness; a valuation ring of k(Y_j) dominating a localization over y extends O, and it is prolonged to L (Mathlib `LocalSubring.exists_le_valuationSubring`). Hence ψ(V) = π_i⁻¹(f(V_j)).
 
-(temkin17, Lemma 3.1.6 and proof, pp. 114–115 (temkin17 line 707).)
+(temkin17, Lemma 3.1.6 and proof, pp. 114–115.)
 
 For L/K finite and X = Y = Spec Z, `ψ_{L/K}` : Val_L → Val_K is open and continuous (Temkin §3.1.7).
 
-*Needs:* §PA.1.5; §PA.1.4; §PA.0.6; Mathlib `AlgebraicGeometry.Flat.generalizingMap`; Mathlib `AlgebraicGeometry.isOpenMap_of_generalizingMap`; Mathlib `AlgebraicGeometry.Scheme.Hom.isConstructible_image`; Mathlib `LocalSubring.exists_le_valuationSubring`.
+*Needs:* §1.5; §1.4; §0.6; Mathlib `AlgebraicGeometry.Flat.generalizingMap`; Mathlib `AlgebraicGeometry.isOpenMap_of_generalizingMap`; Mathlib `AlgebraicGeometry.Scheme.Hom.isConstructible_image`; Mathlib `LocalSubring.exists_le_valuationSubring`.
 
 **1.7 Absolute Riemann–Zariski spaces and centres.**
 For a field K, Val_K := Val_K(Spec Z) is the set of all valuation rings of K, identified with Tau Ceti's valuation spectrum of K (equivalence classes of valuations); as a topological space it is the Zariski–Riemann space Spv K of ClassicalAdicEtaleCohomology §2.4, the valuation rings of K with the topology generated by the sets {V : a ∈ V}, a ∈ K. For a pointed scheme ε : Spec K → X let Val_K(X)′ ⊆ Val_K be the image of Val_K(X) → Val_K: the valuation rings of K with a centre on X extending ε. For a field extension L/K, `ψ_{L/K}` : Val_L → Val_K is O ↦ O ∩ K. If X is separated, Val_K(X) → Val_K is injective; the converse fails for a fixed pointed scheme.
@@ -513,7 +513,7 @@ The API records the following facts.
 
 One proof route is as follows. Identify Val_K with the points of Tau Ceti's ValuationSpectrum K of the field (a valuation up to equivalence is determined by its valuation ring), and transport its spectral topology; its patch topology is compact (ValuationSpectrum.compactSpace_patchTopology). Val_K(X)′ is the image of the constructibly compact Val_K(X) (§PA.1.4) under the map of §PA.1.5, continuous in the constructible topology, hence constructibly compact and Zariski quasi-compact. `ψ_{L/K}` is the restriction map of §PA.1.5 for X = Y = Spec Z, so it is continuous and open by §PA.1.6; it agrees with Tau Ceti's ValuationSpectrum.comap along K → L. Injectivity for separated X is the valuative criterion of separatedness.
 
-(temkin17, §3.1.7, p. 115 (temkin17 line 760).)
+(temkin17, §3.1.7, p. 115.)
 
 **Checks.**
 
@@ -526,7 +526,7 @@ One proof route is as follows. Identify Val_K with the points of Tau Ceti's Valu
 
 Val_Q consists of Q and the Z_(p); `ψ_{Q(i)/Q}` is surjective with fibres of size 1 or 2.
 
-*Needs:* §PA.1.3; §PA.1.4; §PA.1.5; §PA.1.6; Tau Ceti `TauCeti.ValuationSpectrum`; Tau Ceti `TauCeti.ValuationSpectrum.continuous_comap`; Tau Ceti `TauCeti.ValuationSpectrum.compactSpace_patchTopology`; Mathlib `ValuationSubring`; TauCetiRoadmap.ClassicalAdicEtaleCohomology §2.4, normal models and the Zariski–Riemann limit.
+*Needs:* §1.3; §1.4; §1.5; §1.6; Tau Ceti `TauCeti.ValuationSpectrum`; Tau Ceti `TauCeti.ValuationSpectrum.continuous_comap`; Tau Ceti `TauCeti.ValuationSpectrum.compactSpace_patchTopology`; Mathlib `ValuationSubring`; TauCetiRoadmap.ClassicalAdicEtaleCohomology §2.4, normal models and the Zariski–Riemann limit.
 
 ### 1.8 Comparison with the affine Zariski–Riemann limit
 
@@ -534,17 +534,17 @@ For a ring A, a field K and a dominant point ε : Spec K → Spec A (s : A → K
 
 Work under these precise hypotheses: A a ring; K a field; ε dominant (schematically dominant point).
 
-One proof route is as follows. Projective integral models (X, f, g) with f projective and g dominant are tight modifications of ε, and they are cofinal among all modifications. Since tight modifications are cofinal (§PA.1.1), it suffices to dominate a tight modification X_i → Spec A: X_i is integral, because Spec K → X_i is schematically dominant, so it has one maximal point, and it is proper, hence of finite type and qcqs, over the qcqs Spec A. The non-separated Chow lemma (§PA.0.7) gives a blow-up X′ → X_i along a finitely generated ideal with nowhere dense support such that X′ → Spec A is pseudo-projective; X′ is integral, the point lifts to its generic point, and X′ → Spec A is proper, so it is projective by §PA.0.5 (ilo14 X Remark 3.1.7(ii), ilo14 line 7243). No noetherian hypothesis on A is used; SchemeAndStackFoundations §4.12 `chow_lemma` needs a noetherian base and is not used here. Hence the two limits agree on underlying spaces; under the bijection of §PA.1.4 both correspond to the valuation rings V of K containing s(A).
+One proof route is as follows. Projective integral models (X, f, g) with f projective and g dominant are tight modifications of ε, and they are cofinal among all modifications. Since tight modifications are cofinal (§PA.1.1), it suffices to dominate a tight modification X_i → Spec A: X_i is integral, because Spec K → X_i is schematically dominant, so it has one maximal point, and it is proper, hence of finite type and qcqs, over the qcqs Spec A. The non-separated Chow lemma (§PA.0.7) gives a blow-up X′ → X_i along a finitely generated ideal with nowhere dense support such that X′ → Spec A is pseudo-projective; X′ is integral, the point lifts to its generic point, and X′ → Spec A is proper, so it is projective by §PA.0.5 (ilo14 X Remark 3.1.7(ii)). No noetherian hypothesis on A is used; SchemeAndStackFoundations §4.12 `chow_lemma` needs a noetherian base and is not used here. Hence the two limits agree on underlying spaces; under the bijection of §PA.1.4 both correspond to the valuation rings V of K containing s(A).
 
-(temkin17, §3.1.1, pp. 112–113 (temkin17 line 645); temkin10, §3.2, arXiv v3 (temkin10 line 679).)
+(temkin17, §3.1.1, pp. 112–113; temkin10, §3.2, arXiv v3.)
 
 For A = Z and K = Q both sides are Val_Q.
 
-*Needs:* §PA.0.5; §PA.0.7; §PA.1.1; §PA.1.2; §PA.1.4; §PA.1.7; TauCetiRoadmap.ClassicalAdicEtaleCohomology §2.4, normal models and the Zariski–Riemann limit; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
+*Needs:* §0.5; §0.7; §1.1; §1.2; §1.4; §1.7; TauCetiRoadmap.ClassicalAdicEtaleCohomology §2.4, normal models and the Zariski–Riemann limit; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
 
 ### Examples
 
-For K = Q(i), restriction sends the unique valuation above 2 to Z_(2) and the two valuations above 5 to Z_(5). For the doubled-origin line with generic point k(t), k[t]_(t) has two centres, so the valuative point retains more information than its ring (temkin17 line 663).
+For K = Q(i), restriction sends the unique valuation above 2 to Z_(2) and the two valuations above 5 to Z_(5). For the doubled-origin line with generic point k(t), k[t]_(t) has two centres, so the valuative point retains more information than its ring (temkin17 §3.1.2, p. 113).
 
 ### Dependencies
 
@@ -571,7 +571,7 @@ The API records the following facts.
 
 One proof route is as follows. Pull back the valued-field notions of GF.2 pointwise along x ↦ (O_x, O_x ∩ K). `Val^u_{L/K}` ⊆ `Val^t_{L/K}`, since unramified extensions are tame.
 
-(temkin17, §3.2.1, p. 115; §3.2.7, p. 116 (temkin17 line 772).)
+(temkin17, §3.2.1, p. 115; §3.2.7, p. 116.)
 
 **Checks.**
 
@@ -582,7 +582,7 @@ One proof route is as follows. Pull back the valued-field notions of GF.2 pointw
 
 If char K = 0 then the residue characteristic of the trivial valuation is 0 and the trivial valuation lies in `Val^t_{L/K}`. For K = Q, L = Q(i), the point Z[i]_(1+i) lies in `Val^w_{L/K}`.
 
-*Needs:* §PA.1.7; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/tame-extension; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/unramified-extension.
+*Needs:* §1.7; TauCetiRoadmap.LocalFieldsRamificationPartII §2.4; TauCetiRoadmap.LocalFieldsRamificationPartII §2.3.
 
 **2.2 S-tameness and P-tameness.**
 Let L/K be algebraic and S ⊆ Val_L. L/K is S-tame if S ⊆ `Val^t_{L/K}`; X-tame for a pointed scheme Spec L → X if it is Val_L(X)′-tame; absolutely tame if `Val^t_{L/K}` = Val_L. For S ⊆ Val_L, char(S) is the set of nonzero residue characteristics of the elements of S. For a set of primes P, L/K is P-tame if `char(Val^w_{L/K})` ∩ P = ∅, and a field K is P-tame if K^a/K is. Separable P-tameness of K asks this for K^s/K.
@@ -602,7 +602,7 @@ The API records the following facts.
 
 One proof route is as follows. Define the predicates from §PA.2.1. When char K = 0 or char K belongs to P, Spec L has its canonical point over Spec `Z_{P′}`, where primes outside P are inverted; P-tameness then equals tameness for this pointed scheme, since its centred valuations have residue characteristic zero or in P. Without that characteristic hypothesis use only the locus definition, since the required point need not exist. X-tameness is invariant under modifications of the pointed scheme: modifications do not change Val_L(X)′ (valuative criterion of properness).
 
-(temkin17, §3.2.2–3.2.4, p. 116 (temkin17 line 778).)
+(temkin17, §3.2.2–3.2.4, p. 116.)
 
 **Checks.**
 
@@ -615,7 +615,7 @@ One proof route is as follows. Define the predicates from §PA.2.1. When char K 
 
 At every valuation of residue characteristic zero, every algebraic extension is tame for each prolongation; this is a statement at that valuation, rather than at valuations of other residue characteristics. Q^a/Q is not 2-tame.
 
-*Needs:* §PA.2.1; §PA.1.7; §PA.1.1.
+*Needs:* §2.1; §1.7; §1.1.
 
 **2.3 Tame and unramified loci in towers and composita.**
 (i) For a tower of algebraic extensions L/l/k: `Val^t_{L/k}` = `Val^t_{L/l}` ∩ `ψ_{L/l}⁻¹(Val^t_{l/k})`, and the same for unramified loci. (ii) If l/k and K/k are subextensions of L/k with L = Kl, then `ψ_{L/l}⁻¹(Val^t_{l/k})` ⊆ `Val^t_{L/K}` and `ψ_{L/l}⁻¹(Val^u_{l/k})` ⊆ `Val^u_{L/K}`.
@@ -624,11 +624,11 @@ Work under these precise hypotheses: All fields inside one algebraic extension.
 
 One proof route is as follows. (i) A valued extension L/k is tame (unramified) iff L/l and l/k are (GF.2/tower-laws). (ii) Tameness and unramifiedness are preserved by base change: if l/k is tame then lK/K is tame (LocalFieldsRamificationPartII GF.2, tame base change).
 
-(temkin17, Lemma 3.2.8 and proof, p. 116 (temkin17 line 803).)
+(temkin17, Lemma 3.2.8 and proof, p. 116.)
 
 For k = Q, l = Q(i), L = Q(i, √3): the point over 3 lies in `Val^t_{L/k}`, and the point over 2 does not.
 
-*Needs:* §PA.2.1; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/tower-laws; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/tame-extension.
+*Needs:* §2.1; TauCetiRoadmap.LocalFieldsRamificationPartII §2.8; TauCetiRoadmap.LocalFieldsRamificationPartII §2.4.
 
 ### 2.4 Open tame loci and tame distillation of finite field extensions
 
@@ -640,11 +640,11 @@ Work under these precise hypotheses: L/K finite.
 
 One proof route is as follows. Unramified locus: for y ∈ Val^u with x = ψ(y), O_y/O_x is essentially étale (GF.2/unramified-etale-criterion), so by Chevalley's local structure theorem (Mathlib `Algebra.IsEtaleAt.exists_isStandardEtale`) O_y is a localization of O_x[t]/(f) with f monic and f′(a) a unit at the image a of t. Replace f by the minimal polynomial g of a over K; since O_x is integrally closed, g ∈ O_x[t] and f = gh in O_x[t], and f′(a) = g′(a)h(a) makes g′(a) a unit. The set V of valuation rings O of L containing the coefficients of g, containing a and with g′(a) ∈ O^× is an open neighbourhood of y. For y′ ∈ V with x′ = ψ(y′): A = `O_{x′}[t, g′(t)⁻¹]/(g)` is étale over `O_{x′}` and embeds in L (g is the minimal polynomial), A is integrally closed and its localizations are valuation rings (Prüfer, GF.1), so `O_{y′}` is a localization of A and `O_{y′}/O_{x′}` is essentially étale. Tame locus: after finite unramified L′/L and K′/K, L′ = `K′(x_1^{1/n_1}, …, x_r^{1/n_r})` with n_i invertible in the residue field; `Val^t_{L′/K′}` contains all valuations of residue characteristic prime to the n_i, an open set; combine with the openness of `Val^u_{K′/K}` (the first part of this target) via §PA.2.3(i), and push down along the open map `ψ_{L′/L}` (§PA.1.6).
 
-(temkin17, Lemma 3.2.10 and proof, p. 117 (temkin17 line 817).)
+(temkin17, Lemma 3.2.10 and proof, p. 117.)
 
 For L = Q(i), K = Q the tame locus is Val_L minus the single point over 2, which is open.
 
-*Needs:* §PA.2.1; §PA.2.3; §PA.1.6; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/unramified-etale-criterion; TauCetiRoadmap.LocalFieldsRamificationPartII GF.1/normalization-and-prolongations; Mathlib `Algebra.IsEtaleAt.exists_isStandardEtale`.
+*Needs:* §2.1; §2.3; §1.6; TauCetiRoadmap.LocalFieldsRamificationPartII §2.1; TauCetiRoadmap.LocalFieldsRamificationPartII §1.1; Mathlib `Algebra.IsEtaleAt.exists_isStandardEtale`.
 
 **2.5 Tame distillation for finite field extensions.**
 Let L/K be a finite field extension, S ⊆ Val_L compact in the constructible topology, and P := char(S ∩ `Val^w_{L/K}`) the wild primes set of S. Then there are a finite extension L′/L and a tower L′/K′/K with K′/K a P-extension and L′/K′ S′-tame, where S′ := `ψ_{L′/L}⁻¹(S)`. Moreover for any maximal P-extension K̄/K one can take K′ ⊆ K̄ and L′ = LK′.
@@ -653,11 +653,11 @@ Work under these precise hypotheses: L/K finite; S ⊆ Val_L constructibly compa
 
 One proof route is as follows. Fix a maximal P-extension K̄/K (GF.0/maximal-p-extension) and a composite L̄ = LK̄; S̄ := `ψ_{L̄/L}⁻¹(S)` is constructibly compact. L̄/K̄ is S̄-tame: by §PA.2.3(ii) the wild part of S̄ maps into the wild part of S, so its residue characteristics lie in P; but K̄ is P-closed, hence P-tame (LocalFieldsRamificationPartII GF.6, general-tameness and separable-p-closed-tameness), so the wild part of S̄ is empty. For each x ∈ S̄ there is a finite K_x/K inside K̄ with LK_x/K_x tame at x; the tame locus of LK_x/K_x is open (§PA.2.4), so its preimage is an open neighbourhood of x in `Val_{L̄}`. By quasi-compactness of S̄ finitely many `K_{x_1}`, …, `K_{x_n}` suffice; let K′ be their composite and L′ = LK′. §PA.2.3(ii) gives S′ ⊆ `Val^t_{L′/K′}`.
 
-(temkin17, Theorem 3.2.12 and proof, pp. 117–118 (temkin17 line 858).)
+(temkin17, Theorem 3.2.12 and proof, pp. 117–118.)
 
 If S ⊆ `Val^t_{L/K}` then P = ∅ and one may take K′ = K, L′ = L. For L = Q(i), K = Q and S = Val_L, P = {2}: K′ = Q(i) itself (a 2-extension) and L′ = K′ give L′/K′ trivially tame.
 
-*Needs:* §PA.2.4; §PA.2.3; LocalFieldsRamificationPartII GF.6, general-tameness and separable-p-closed-tameness; §PA.1.7; TauCetiRoadmap.LocalFieldsRamificationPartII GF.0/maximal-p-extension; TauCetiRoadmap.LocalFieldsRamificationPartII GF.0/p-extensions.
+*Needs:* §2.4; §2.3; LocalFieldsRamificationPartII §§6.4–6.5, general-tameness and separable-p-closed-tameness; §1.7; TauCetiRoadmap.LocalFieldsRamificationPartII §0.4; TauCetiRoadmap.LocalFieldsRamificationPartII §0.2.
 
 **2.6 Separable tame distillation for finite separable extensions.**
 Let L/K be finite separable, S ⊆ Val_L constructibly compact and P = char(S ∩ `Val^w_{L/K}`). For any maximal separable P-extension K̄^s/K there is a finite separable P-extension K′/K with K′ ⊆ K̄^s such that L′ = LK′ is S′-tame over K′, S′ = `ψ_{L′/L}⁻¹(S)`. In particular L′/K is separable.
@@ -666,15 +666,15 @@ Work under these precise hypotheses: L/K finite separable; S constructibly compa
 
 One proof route is as follows. A maximal unrestricted P-extension may contain purely inseparable subextensions when char K ∈ P, so §PA.2.5 does not give a separable K′. A maximal separable P-extension K̄^s of K exists by Zorn's lemma inside K^s, as for maximal P-extensions (GF.0/maximal-p-extension), and it is separably P-closed (GF.0/separably-p-closed): a finite separable P-extension of it is a separable P-extension of K. Separable P-closedness of K̄^s is P-closedness of its perfection (GF.2/perfection-tame-tower), and the separable tame tower is unchanged by the purely inseparable base change to the perfection, so L K̄^s/K̄^s is S̄-tame at all points of residue characteristic in P (LocalFieldsRamificationPartII GF.6, general-tameness and separable-p-closed-tameness, separable part). Repeat the compactness argument of §PA.2.5 with finite separable K_x ⊆ K̄^s.
 
-(Derived: separable variant of temkin17 Theorem 3.2.12, pp. 117–118 (temkin17 line 858), with its proof run inside a maximal separable P-extension; it supplies the separable case of temkin17 Theorem 4.2.1, proof Step 4, p. 122 (temkin17 line 1051).)
+(Derived: separable variant of temkin17 Theorem 3.2.12, pp. 117–118, with its proof run inside a maximal separable P-extension; it supplies the separable case of temkin17 Theorem 4.2.1, proof Step 4, p. 122.)
 
 If char K = 0 the statement coincides with §PA.2.5.
 
-*Needs:* §PA.2.5; LocalFieldsRamificationPartII GF.6, general-tameness and separable-p-closed-tameness; TauCetiRoadmap.LocalFieldsRamificationPartII GF.0/separably-p-closed; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/perfection-tame-tower; TauCetiRoadmap.LocalFieldsRamificationPartII GF.0/maximal-p-extension.
+*Needs:* §2.5; LocalFieldsRamificationPartII §§6.4–6.5, general-tameness and separable-p-closed-tameness; TauCetiRoadmap.LocalFieldsRamificationPartII §0.3; TauCetiRoadmap.LocalFieldsRamificationPartII §2.10; TauCetiRoadmap.LocalFieldsRamificationPartII §0.4.
 
 ### Examples
 
-For Q(i)/Q and S all valuations, the wild prime set is {2}; K′ = Q(i) and L′ = K′ give relative degree 1. For u^p − u = t⁻¹ over F_p(t), v(u) = −1/p and e = p, for p = 2 as well as p = 3 (temkin17 line 858).
+For Q(i)/Q and S all valuations, the wild prime set is {2}; K′ = Q(i) and L′ = K′ give relative degree 1. For u^p − u = t⁻¹ over F_p(t), v(u) = −1/p and e = p, for p = 2 as well as p = 3.
 
 ### Dependencies
 
@@ -704,7 +704,7 @@ The API records the following facts.
 
 One proof route is as follows. Define D_x via Mathlib's `MulAction.stabilizer` for the action on points and G_x as the kernel of D_x → Aut κ(x). For noetherian X, inertia specializing ⇔ every X^H is closed: the equalizer immersions have constructible images, and a constructible specialization-stable subset of a noetherian space is closed. Closed fixed loci imply specialization of inertia on arbitrary X. This is the noetherian form of ILO X 3.1.3; separated X, or X covered by G-stable separated opens, gives an inertia specializing action (X 3.1.4(i)). Admissible actions have quotients: glue the affine invariant quotients (Tau Ceti’s affine invariant quotient modules); for Y projective over a noetherian S this is SchemeAndStackFoundations §1.17 finiteGroupQuotient_projective.
 
-(temkin17, §3.3.2, p. 118 (temkin17 line 889); ilo14, Exposé X, Example 3.1.1, §3.1.2, Lemma 3.1.3 and Remark 3.1.4, arXiv v1 p. 156 (ilo14 line 7160); ilo14, Exposé VI, §3.1, arXiv v1 p. 73 (ilo14 line 3263).)
+(temkin17, §3.3.2, p. 118; ilo14, Exposé X, Example 3.1.1, §3.1.2, Lemma 3.1.3 and Remark 3.1.4, arXiv v1 p. 156; ilo14, Exposé VI, §3.1, arXiv v1 p. 73.)
 
 **Checks.**
 
@@ -740,7 +740,7 @@ The API records the following facts.
 
 One proof route is as follows. Define via the function-field factorisation: Mathlib IsPurelyInseparable for K/k(X) and IsGalois for k(Y)/K, with Aut_X(Y) → Gal(k(Y)/K) an isomorphism. For Galois coverings use finiteness and generic étaleness; the quotient Y/G exists (finite morphisms are affine) and Y/G → X is a finite birational map, an isomorphism when X is normal.
 
-(temkin17, §3.3.1, p. 118; §3.3.3, p. 119 (temkin17 line 884); ilo14, Exposé X, §3.3.1 and Remark 3.3.2, arXiv v1 p. 158 (ilo14 line 7288); dejong96, §7, p. 88 (dejong96 line 1447).)
+(temkin17, §3.3.1, p. 118; §3.3.3, p. 119; ilo14, Exposé X, §3.3.1 and Remark 3.3.2, arXiv v1 p. 158; dejong96, §7, p. 88.)
 
 **Checks.**
 
@@ -752,7 +752,7 @@ One proof route is as follows. Define via the function-field factorisation: Math
 
 Nor_L(X) → X is a Galois covering for X normal integral and L/k(X) finite Galois (G = Gal(L/k(X))).
 
-*Needs:* §PA.0.3; §PA.3.1; Mathlib `IsGalois`; Mathlib `IsPurelyInseparable`; Mathlib `Algebra.IsSeparable`.
+*Needs:* §0.3; §3.1; Mathlib `IsGalois`; Mathlib `IsPurelyInseparable`; Mathlib `Algebra.IsSeparable`.
 
 ### 3.3 Factorization of alterations into tame Galois coverings and P-alterations
 
@@ -772,7 +772,7 @@ The API records the following facts.
 
 One proof route is as follows. Define from §PA.1.7 and §PA.2.1. Bound: if k(Y)/k(X) is wild at a point of residue characteristic p, the corresponding factor L_x^h/K^h of k(Y) ⊗ K^h is a henselian extension that is not tame, so its degree is divisible by p (a henselian extension of degree prime to the residue characteristic is tame); as [L_x^h : K^h] ≤ [k(Y) : k(X)], p ≤ deg f. The degree [k(Y) : k(X)] itself need not be divisible by p. And p is a residue characteristic of a valuation centred on X, hence of a point of X.
 
-(temkin17, §3.3.5, p. 120 (temkin17 line 936); temkin17, §3.2.11, p. 117 (temkin17 line 850).)
+(temkin17, §3.3.5, p. 120; temkin17, §3.2.11, p. 117.)
 
 **Checks.**
 
@@ -784,7 +784,7 @@ One proof route is as follows. Define from §PA.1.7 and §PA.2.1. Bound: if k(Y)
 
 Spec Z[i] → Spec Z has P^w = {2}.
 
-*Needs:* §PA.1.7; §PA.2.1; §PA.2.2; §PA.0.3; §PA.0.1.
+*Needs:* §1.7; §2.1; §2.2; §0.3; §0.1.
 
 **3.4 Tame Galois coverings after modification.**
 Let X be a noetherian universally Japanese integral scheme and L/k(X) a finite Galois extension that is X-tame. Then there is a modification X′ → X such that Nor_L(X′) → X′ is a tame Galois covering.
@@ -793,11 +793,11 @@ Work under these precise hypotheses: X noetherian, universally Japanese, integra
 
 One proof route is as follows. For every modification X_i of X, Y_i := Nor_L(X_i) → X_i is a G-Galois covering, G = Gal(L/k(X)) (Mathlib Scheme.Hom.normalization and SchemeAndStackFoundations §0.20). Let T_i ⊆ Y_i be the non-tame locus. T_i is closed: covering Y_i by G-stable affines, T_i = `⋃_{(H,p)}` Y_i^H ∩ Y_i(p) over subgroups H and primes p dividing |H|, a finite union of closed subschemes (§PA.3.1). If every T_j were nonempty, their preimages in RZ_L(Y), Y = Nor_L(X), would be nonempty closed and directed, so by quasi-compactness (§PA.1.4) some y lies over every T_j; the inertia groups at its centres stabilize to G′ with p | |G′|. But L/k(X) is y-tame, so the inertia of Spec O_y has order invertible in k(y) = colim k(y_j), contradicting p | |G′| = |G_y|.
 
-(temkin17, Lemma 3.3.4 and proof, p. 119 (temkin17 line 902).)
+(temkin17, Lemma 3.3.4 and proof, p. 119.)
 
 If L/k(X) has degree invertible on X, X′ = X works.
 
-*Needs:* Mathlib Scheme.Hom.normalization and SchemeAndStackFoundations §0.20; §PA.3.1; §PA.3.2; §PA.1.4; §PA.2.2.
+*Needs:* Mathlib Scheme.Hom.normalization and SchemeAndStackFoundations §0.20; §3.1; §3.2; §1.4; §2.2.
 
 **3.5 Galois closures preserve S-tameness.**
 Let L/K be a finite separable extension with Galois closure L′/K, T ⊆ Val_K, S := `ψ_{L/K}⁻¹(T)` and S′ := `ψ_{L′/K}⁻¹(T)`. Then L/K is S-tame if and only if L′/K is S′-tame.
@@ -806,11 +806,11 @@ Work under these precise hypotheses: L/K finite separable; L′ a Galois closure
 
 One proof route is as follows. S′-tame ⇒ S-tame: subextensions of tame extensions are tame. S-tame ⇒ S′-tame: let L_1, …, L_n ⊆ L′ be the K-conjugates of L. For a valuation of L′ in S′, the induced valuation of K lies in T, so for every K-isomorphism L_i ≅ L the induced valuation of L_i corresponds to a point of S; hence each L_i/K is tame there. The composite of tame extensions is tame, and L′ is the composite of the L_i, so L′/K is tame.
 
-(temkin17, Lemma 3.3.7 and proof, p. 120 (temkin17 line 960).)
+(temkin17, Lemma 3.3.7 and proof, p. 120.)
 
 For K = Q, L = Q(∛2), T = Val_Q ∖ {Z_(2), Z_(3)}: L/K is S-tame and so is its Galois closure Q(∛2, ω).
 
-*Needs:* §PA.2.2; §PA.2.3; Mathlib `IsGalois`.
+*Needs:* §2.2; §2.3; Mathlib `IsGalois`.
 
 **3.6 Tame distillation of alterations.**
 Let X be a noetherian universally Japanese integral scheme, Y → X an alteration and P = `P^w_{Y/X}` its wild primes set. Then there is an alteration Y′ → Y such that the composite Y′ → X factors as a tame Galois covering Y′ → X′ followed by a P-alteration X′ → X.
@@ -819,11 +819,11 @@ Work under these precise hypotheses: X noetherian, universally Japanese, integra
 
 One proof route is as follows. Put K = k(X), L = k(Y). Flatten Y → X by a blow-up X₁ → X (SchemeAndStackFoundations flattening_by_blowup); the strict transform is a flat alteration of X₁, hence finite, so Nor_L(X₁) is a modification of Y. Replace X, Y by X₁, Nor_L(X₁): Y = Nor_L(X). Apply tame distillation for fields (§PA.2.5) to L/K and the constructibly compact S = Val_L(X)′ (§PA.1.7): get L′/L and L′/K′/K with K′/K a P-extension and L′/K′ X-tame. X-tameness includes the trivial valuation, so L′/K′ is separable; replace L′ by its Galois closure over K′, still X-tame (§PA.3.5). L′/K′ is `Nor_{K′}(X)`-tame, so §PA.3.4 gives a modification X′ → `Nor_{K′}(X)` with Y′ = `Nor_{L′}(X′)` → X′ a tame Galois covering; X′ → X has degree [K′ : K], a P-number; Y′ → X factors through Y = Nor_L(X).
 
-(temkin17, Theorem 3.3.6 and proof, p. 120 (temkin17 line 939); temkin17, §1.3.4, p. 102 (temkin17 line 219).)
+(temkin17, Theorem 3.3.6 and proof, p. 120; temkin17, §1.3.4, p. 102.)
 
 If Y → X is tame (P = ∅) then X′ → X is a modification.
 
-*Needs:* §PA.3.4; §PA.3.5; Mathlib Scheme.Hom.normalization and SchemeAndStackFoundations §0.20; §PA.3.3; §PA.2.5; §PA.1.7; §PA.0.4; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
+*Needs:* §3.4; §3.5; Mathlib Scheme.Hom.normalization and SchemeAndStackFoundations §0.20; §3.3; §2.5; §1.7; §0.4; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
 
 **3.7 Separable tame distillation of alterations.**
 Let X be a noetherian universally Japanese integral scheme, Y → X a separable alteration and P = `P^w_{Y/X}`. Then there is a separable alteration Y′ → Y such that Y′ → X factors as a tame Galois covering Y′ → X′ followed by a separable P-alteration X′ → X.
@@ -832,15 +832,15 @@ Work under these precise hypotheses: X noetherian, universally Japanese, integra
 
 One proof route is as follows. As in §PA.3.6, but distil with §PA.2.6 inside a maximal separable P-extension, so K′/K is separable; then X′ → X is a separable P-alteration and Y′ → X is separable. The flattening, Galois-closure and §PA.3.4 steps preserve separability.
 
-(Derived: separable variant of temkin17 Theorem 3.3.6, p. 120 (temkin17 line 939), with its proof run inside a maximal separable P-extension; it supplies the separable case of temkin17 Theorem 4.2.1, proof Step 4, p. 122 (temkin17 line 1051).)
+(Derived: separable variant of temkin17 Theorem 3.3.6, p. 120, with its proof run inside a maximal separable P-extension; it supplies the separable case of temkin17 Theorem 4.2.1, proof Step 4, p. 122.)
 
 For X over a field of characteristic zero this is §PA.3.6.
 
-*Needs:* §PA.3.6; §PA.2.6; §PA.0.4.
+*Needs:* §3.6; §2.6; §0.4.
 
 ### Examples
 
-For the cover Spec Z[i] → Spec Z, inertia at (1+i) has order 2 and residue characteristic 2. Over Z[1/2] the cover is tame. Frobenius over F₃ has trivial automorphism group and purely inseparable degree 3, so the Galois alteration convention includes it but the Galois covering convention excludes it (temkin17 line 884).
+For the cover Spec Z[i] → Spec Z, inertia at (1+i) has order 2 and residue characteristic 2. Over Z[1/2] the cover is tame. Frobenius over F₃ has trivial automorphism group and purely inseparable degree 3, so the Galois alteration convention includes it but the Galois covering convention excludes it (temkin17 §3.3.1, p. 118).
 
 ### Dependencies
 
@@ -850,7 +850,7 @@ The statements and routes use §PA.0.1; §PA.0.3; §PA.0.4; §PA.1.4; §PA.1.7; 
 
 ### 4.1 Log regular pairs
 
-A pair (X, Z), X a reduced locally noetherian scheme and Z ⊆ X closed with complement j : U → X, is log regular if Z is nowhere dense and the log structure `M_{(X,Z)}` := O_X ∩ j_*O_U^× associated with Z (the log structure of a closed subset, requested from CrystallineCohomology CR.5:log-algebra.4 as gap:closed-subset-log-structure) is fine and saturated, the fs log scheme (X, `M_{(X,Z)}`) is log regular (CR.5:log-algebra.4, Log regular schemes), and Z is exactly the complement of the triviality locus of `M_{(X,Z)}`. Construct this boundary log structure only after verifying that Z is nowhere dense. Conversely every log regular fs log scheme is of this form, with U its dense triviality locus (ILO VI §1.4).
+A pair (X, Z), X a reduced locally noetherian scheme and Z ⊆ X closed with complement j : U → X, is log regular if Z is nowhere dense and the log structure `M_{(X,Z)}` := O_X ∩ j_*O_U^× associated with Z (a log structure in the sense of CrystallineCohomology CR.5:log-algebra.1, Étale log structures, since every unit of O_X is a unit on U, so that the sections of `M_{(X,Z)}` invertible in O_X are exactly O_X^×) is fine and saturated, the fs log scheme (X, `M_{(X,Z)}`) is log regular (CR.5:log-algebra.4, Log regular schemes), and Z is exactly the complement of the triviality locus of `M_{(X,Z)}`. Construct this boundary log structure only after verifying that Z is nowhere dense. Conversely every log regular fs log scheme is of this form, with U its dense triviality locus (ILO VI §1.4).
 
 Work under these precise hypotheses: X reduced locally noetherian; Z closed.
 
@@ -863,23 +863,23 @@ The API records the following facts.
 - A log regular fs log scheme (X, M) is (X, `M_{(X,Z)}`) for Z the non-triviality locus of M.
 - The rank stratification X(i) by rank M̄^gp consists of regular locally closed subschemes of codimension i.
 
-One proof route is as follows. Build `M_{(X,Z)}` as an étale log structure of CrystallineCohomology CR.5:log-algebra.1 through gap:closed-subset-log-structure; for X regular and Z = |D| with D strict normal crossings, `M_{(X,Z)}` and the divisorial log structure M_D of CR.5:log-algebra.4 (Divisorial log structures) are the same subsheaf O_X ∩ j_*O_U^× of O_X by that section's definition of M_D, since U = X ∖ D, so `M_{(X,Z)}` has the étale-local charts N^s supplied there. Recovery: if (X, M) is a log regular fs log scheme with triviality locus j : U → X, then U is dense and M = O_X ∩ j_*O_U^× inside O_X, so (X, M) is the log scheme of the pair (X, X ∖ U) (ilo14 VI §1.4, ilo14 line 3070, after Nizioł). Log regularity is CR.5's definition at geometric points: O_x/I_x regular and dim O_x = dim O_x/I_x + rank M̄_x^gp. If X is regular and Z an snc support, (X, Z) is log regular; if (X, ∅) is log regular then X is regular (CrystallineCohomology CR.5:log-algebra.4, Log regular schemes, the trivial-log-structure clause of its API).
+One proof route is as follows. Build `M_{(X,Z)}` as an étale log structure of CrystallineCohomology CR.5:log-algebra.1: it is a sheaf of monoids on the étale site, and the preimage of O_X^× under its inclusion into O_X is O_X^× itself; for X regular and Z = |D| with D strict normal crossings, `M_{(X,Z)}` and the divisorial log structure M_D of CR.5:log-algebra.4 (Divisorial log structures) are the same subsheaf O_X ∩ j_*O_U^× of O_X by that section's definition of M_D, since U = X ∖ D, so `M_{(X,Z)}` has the étale-local charts N^s supplied there. Recovery: if (X, M) is a log regular fs log scheme with triviality locus j : U → X, then U is dense and M = O_X ∩ j_*O_U^× inside O_X, so (X, M) is the log scheme of the pair (X, X ∖ U) (ilo14 VI §1.4, after Nizioł). Log regularity is CR.5's definition at geometric points: O_x/I_x regular and dim O_x = dim O_x/I_x + rank M̄_x^gp. If X is regular and Z an snc support, (X, Z) is log regular; if (X, ∅) is log regular then X is regular (CrystallineCohomology CR.5:log-algebra.4, Log regular schemes, the trivial-log-structure clause of its API).
 
-(ilo14, Exposé VI, §§1.2–1.4, arXiv v1 p. 69 (ilo14 line 3050); ilo14, Exposé X, §3.2.1, arXiv v1 p. 158 (ilo14 line 7271); temkin17, §1.2.7, pp. 99–100 (temkin17 line 119).)
+(ilo14, Exposé VI, §§1.2–1.4, arXiv v1 p. 69; ilo14, Exposé X, §3.2.1, arXiv v1 p. 158; temkin17, §1.2.7, pp. 99–100.)
 
 **Checks.**
 
 - (A^2_k, V(xy)) is log regular, with M̄ ≅ N² at the origin. The dimension formula is 2 = 0 + 2.
-- For X = Spec F₂ and Z = X, the nowhere-dense condition is false. No boundary log structure is requested from the supplier at this input; the pair is not log regular.
+- For X = Spec F₂ and Z = X, the nowhere-dense condition is false. No boundary log structure is formed at this input; the pair is not log regular.
 - (X, ∅) is log regular for X regular, e.g. (Spec Z, ∅). The rank term is 0.
 - (Spec k[x², x³], {x = 0}) is not log regular, over any field k: the boundary log structure is not fine. Its stalk at the geometric point over the origin is computed in the strict local ring, whose residue field is the separable closure k^s, an infinite field; the classes of x² + a x³ with a ∈ k^s are infinitely many indecomposable elements of the characteristic monoid. A boundary does not automatically give an fs chart.
 - Over F₂ the Zariski local ring of the cusp at the origin gives the monoid of nonzero elements modulo units {0} ∪ {(n, a) : n ≥ 2, a ∈ F₂}, with (n, a) the class of xⁿ(1 + a x), generated by the classes of x², x² + x³, x³ and x³ + x⁴: finitely generated, but not saturated, since the class of x lies in its group and twice it is the class of x². A Zariski-site definition would call this boundary structure fine; on the étale site of the Conventions the residue field becomes F̄₂ and fineness fails as in the previous Check.
 - For Y = Spec k[u, v, w]/(uw − v²), the quotient of A^2_k by ±1 with u = x², v = xy, w = y² (char k ≠ 2), the pair (Y, V(v)) is log regular although Y is singular at the vertex; V(v) is the image of the axes V(xy). At the vertex the log dimension formula is 2 = 0 + 2, while the embedding dimension is 3.
 - (A^2_k, {0}) is not log regular: the non-triviality locus of a log regular structure has pure codimension one. The point has codimension 2.
 
-For the cusp over an infinite field k the classes of x² + a x³, a ∈ k, already give infinitely many indecomposable boundary sections modulo units in the Zariski stalk; over every field the étale stalk does, so the boundary log structure is not fine. The cusp also fails log regularity because log regular schemes are normal (temkin17 §1.2.7, temkin17 line 126; ilo14 VI §1.6).
+For the cusp over an infinite field k the classes of x² + a x³, a ∈ k, already give infinitely many indecomposable boundary sections modulo units in the Zariski stalk; over every field the étale stalk does, so the boundary log structure is not fine. The cusp also fails log regularity because log regular schemes are normal (temkin17 §1.2.7; ilo14 VI §1.6).
 
-*Needs:* TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Étale log structures); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Divisorial log structures); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Log regular schemes); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Saturated monoids); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Fine monoids); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (gap:closed-subset-log-structure); §PA.0.8.
+*Needs:* TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Étale log structures); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Divisorial log structures); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Log regular schemes); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Saturated monoids); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Fine monoids); §0.8.
 
 ### 4.2 Normalized blow-ups of monoidal ideals
 
@@ -894,9 +894,9 @@ The API records the following facts.
 - Saturated log blow-ups of log regular fs log schemes are log regular and log étale over the base.
 - If X is quasi-excellent and noetherian, the normalized blow-up is projective because normalization is finite. If also every geometric stalk of I is nonempty, it is a modification, since the centre misses every generic point.
 
-One proof route is as follows. Use the log blow-up and saturation of LefschetzPencilsAndVanishingCycles §0.10 and the shared chart and fs-fibre-product carriers of CrystallineCohomology CR.5:log-algebra.1–2 (Log charts, Log fiber products). On a chart P, compare the Rees algebra of the monoidal ideal with its pullback to O_X; logarithmic regularity gives the required Tor vanishing (ILO VIII Lemma 3.4.6). For quasi-excellent noetherian X, normalization is finite, so the resulting morphism is projective. If every geometric stalk of I is nonempty, its ordinary ideal is the unit ideal at every generic point: nonempty monoidal generators become units there. Coherence makes the unit-ideal locus open, and it is dense on every component. The blow-up and its normalization are isomorphisms there, giving a projective modification. An empty stalk instead deletes its component locally and cannot be allowed in this conclusion (ilo14 VIII §3.1.19, p. 101, ilo14 line 4451).
+One proof route is as follows. Use the log blow-up and saturation of LefschetzPencilsAndVanishingCycles §§0.10 and 0.13, and the shared chart and fs-fibre-product carriers of CrystallineCohomology CR.5:log-algebra.1–2 (Log charts, Log fiber products). On a chart P, compare the Rees algebra of the monoidal ideal with its pullback to O_X; logarithmic regularity gives the required Tor vanishing (ILO VIII Lemma 3.4.6). For quasi-excellent noetherian X, normalization is finite, so the resulting morphism is projective. If every geometric stalk of I is nonempty, its ordinary ideal is the unit ideal at every generic point: nonempty monoidal generators become units there. Coherence makes the unit-ideal locus open, and it is dense on every component. The blow-up and its normalization are isomorphisms there, giving a projective modification. An empty stalk instead deletes its component locally and cannot be allowed in this conclusion (ilo14 VIII §3.1.19, p. 101).
 
-(ilo14, Exposé VIII, §§3.3.7–3.3.11, arXiv v1 pp. 107–108 (ilo14 line 4761); ilo14, Exposé VIII, Lemma 3.4.3, §3.4.5 and Lemma 3.4.6, arXiv v1 pp. 110–111 (ilo14 line 4910).)
+(ilo14, Exposé VIII, §§3.3.7–3.3.11, arXiv v1 pp. 107–108; ilo14, Exposé VIII, Lemma 3.4.3, §3.4.5 and Lemma 3.4.6, arXiv v1 pp. 110–111.)
 
 **Checks.**
 
@@ -909,13 +909,13 @@ One proof route is as follows. Use the log blow-up and saturation of LefschetzPe
 
 For (A^2_k, V(xy)) and I the maximal ideal of N², the log blow-up is the blow-up of the origin with its divisorial log structure.
 
-*Needs:* §PA.4.1; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Log charts); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Saturated monoids); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.2 (Log fiber products); TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.LefschetzPencilsAndVanishingCycles §0.10; TauCetiRoadmap.StableReduction Layer 4.
+*Needs:* §4.1; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Log charts); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Saturated monoids); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.2 (Log fiber products); TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.LefschetzPencilsAndVanishingCycles §0.10; TauCetiRoadmap.LefschetzPencilsAndVanishingCycles §0.13; TauCetiRoadmap.StableReduction Layer 4.
 
 ### 4.3 Functorial saturated monoidal desingularization
 
 There is a saturated monoidal desingularization functor F̃^log: to every log regular fs log scheme (X, M) (more generally every monoidally torsion-free fine log scheme) it assigns a tower of saturated log blow-ups X′ → X, finite on quasi-compact sources, after which every stalk of M̄ is free; for a log regular source, X′ is regular and its non-triviality locus is a normal crossings divisor (snc when the log structure is Zariski). It is functorial for monoidally smooth morphisms: for monoidally smooth φ : Y → X, F̃^log(Y) is the contraction, deleting empty blow-up steps, of the induced pullback of the saturated log blow-up tower F̃^log(X) along φ, using fs fibre products on fs log schemes. The same contraction rule applies to strict morphisms; strictness alone does not ensure that all centres are met. For a log regular fs source whose underlying scheme X is quasi-excellent noetherian, the underlying morphism X′ → X is a projective modification. For a monoidally torsion-free fine log scheme that is not log regular, only the saturated monoidal tower and its functoriality are asserted: its underlying morphism need not be a modification, nor even birational. On arbitrary log regular schemes retain the normalized tower and its functoriality, without inferring finite normalization. For a non-quasi-compact fine log scheme the tower is locally finite; a quasi-compact source has a finite tower. Freeness of characteristic monoids implies underlying regularity only under the log-regular hypothesis, not for arbitrary fine log schemes.
 
-Work under these precise hypotheses: (X, M) log regular fs, or a fine log scheme whose characteristic groups are torsion free. A log morphism f : (Y, N) → (X, M) is monoidally smooth if, for every geometric y of Y over x of X, the characteristic map M̄_x → N̄_y extends to an isomorphism M̄_x ⊕ ℕ^r ≅ N̄_y for some nonnegative integer r, with the given map the first-factor inclusion (ilo14 VIII §3.3.14, p. 109, ilo14 line 4847).
+Work under these precise hypotheses: (X, M) log regular fs, or a fine log scheme whose characteristic groups are torsion free. A log morphism f : (Y, N) → (X, M) is monoidally smooth if, for every geometric y of Y over x of X, the characteristic map M̄_x → N̄_y extends to an isomorphism M̄_x ⊕ ℕ^r ≅ N̄_y for some nonnegative integer r, with the given map the first-factor inclusion (ilo14 VIII §3.3.14, p. 109).
 
 The API for monoidally smooth morphisms records the following facts.
 
@@ -923,9 +923,9 @@ The API for monoidally smooth morphisms records the following facts.
 - Every strict log morphism is monoidally smooth with r = 0. No smoothness of its underlying scheme morphism is required.
 - The criterion is stalkwise at geometric points and invariant under isomorphisms of the source and target log schemes: it asks for a splitting that identifies the actual characteristic map with the first-factor inclusion, not merely an abstract isomorphism between its source and a factor of its target.
 
-One proof route is as follows. Consume ResolutionOfSingularitiesCharacteristicZero §§7.5–7.6, strong non-embedded resolution and functoriality for all regular morphisms, on reduced noetherian quasi-excellent Q-schemes. Restrict the supplied tower to toric Q-schemes and normalize it; regular-functoriality gives the compatibility used to construct functorial saturated desingularization of fine torsion-free fans (ILO VIII §§2.3 and 3.1–3.2). Descend to log schemes with fan charts by pullback, uniquely and functorially for monoidally smooth morphisms (VIII 3.3.15). The fan blow-up centres have nonempty stalks, and their pullbacks retain this property (ilo14 VIII §3.1.19, ilo14 line 4451). For log regular log schemes the tower is a normalized blow-up tower of X (§PA.4.2), giving the desingularization F̃ with the stated functoriality (VIII 3.4.9); M̄ free means X regular with normal crossings boundary (VIII 3.4.4, VI 1.7).
+One proof route is as follows. Consume ResolutionOfSingularitiesCharacteristicZero §§7.5–7.6, strong non-embedded resolution and functoriality for all regular morphisms, on reduced noetherian quasi-excellent Q-schemes. Restrict the supplied tower to toric Q-schemes and normalize it; regular-functoriality gives the compatibility used to construct functorial saturated desingularization of fine torsion-free fans (ILO VIII §§2.3 and 3.1–3.2). Descend to log schemes with fan charts by pullback, uniquely and functorially for monoidally smooth morphisms (VIII 3.3.15). The fan blow-up centres have nonempty stalks, and their pullbacks retain this property (ilo14 VIII §3.1.19). For log regular log schemes the tower is a normalized blow-up tower of X (§PA.4.2), giving the desingularization F̃ with the stated functoriality (VIII 3.4.9); M̄ free means X regular with normal crossings boundary (VIII 3.4.4, VI 1.7).
 
-(ilo14, Exposé VIII, Theorem 3.3.15, arXiv v1 p. 109 (ilo14 line 4849); ilo14, Exposé VIII, §3.4.8 and Theorem 3.4.9, arXiv v1 p. 111 (ilo14 line 4967); temkin17, proof of Theorem 4.2.1, Step 10, p. 123; Remark 4.3.4, p. 124 (temkin17 line 1074).)
+(ilo14, Exposé VIII, Theorem 3.3.15, arXiv v1 p. 109; ilo14, Exposé VIII, §3.4.8 and Theorem 3.4.9, arXiv v1 p. 111; temkin17, proof of Theorem 4.2.1, Step 10, p. 123; Remark 4.3.4, p. 124.)
 
 **Checks.**
 
@@ -938,7 +938,7 @@ One proof route is as follows. Consume ResolutionOfSingularitiesCharacteristicZe
 
 For X regular with snc boundary, F̃^log(X) is the identity. For the log regular pair (Spec k[u, v, w]/(uw − v²), V(v)), F̃^log is the toric resolution given by subdividing the cone of the A_1 singularity, whose underlying morphism is the blow-up of the vertex. (ILO VIII 1.2(b) identifies the log blow-up of the vertex with the canonical resolution of this toric singularity.)
 
-*Needs:* TauCetiRoadmap.ResolutionOfSingularitiesCharacteristicZero §§7.5–7.6; §PA.4.2; §PA.4.1; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Log charts); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Saturated monoids); TauCetiRoadmap.LefschetzPencilsAndVanishingCycles §0.10.
+*Needs:* TauCetiRoadmap.ResolutionOfSingularitiesCharacteristicZero §§7.5–7.6; §4.2; §4.1; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Log charts); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Saturated monoids); TauCetiRoadmap.LefschetzPencilsAndVanishingCycles §0.10.
 
 ### 4.4 Gabber modification for inertia specializing actions
 
@@ -946,13 +946,13 @@ Extend the Gabber modification of LefschetzPencilsAndVanishingCycles §0.10 from
 
 Work under these precise hypotheses: X noetherian, quasi-excellent, log regular fs; G finite, tame, generically free and inertia specializing.
 
-One proof route is as follows. Use the separated modification of LefschetzPencilsAndVanishingCycles §0.10 and its functoriality for strict inert morphisms, gap:very-tame-local-quotient, in the instances of G-stable opens, local schemes at points and strict localizations. The ILO X Theorem 3.1.5(i) proof checks the construction at local schemes, compatibility under specialization, descent of the resulting normalized blow-up tower, and a uniform normalization bound. Each specialization uses precisely the inclusion of inertia groups; this replaces separatedness.
+One proof route is as follows. Use the separated modification of LefschetzPencilsAndVanishingCycles §0.10 and its functoriality for strict inert regular morphisms (LefschetzPencilsAndVanishingCycles §0.16), in the instances of G-stable opens, local schemes at points and strict localizations. The ILO X Theorem 3.1.5(i) proof checks the construction at local schemes, compatibility under specialization, descent of the resulting normalized blow-up tower, and a uniform normalization bound. Each specialization uses precisely the inclusion of inertia groups; this replaces separatedness.
 
-(ilo14, Exposé VIII, Theorem 1.1, arXiv v1 p. 85; proof §§4–5, pp. 116–130 (ilo14 line 3681); ilo14, Exposé X, Theorem 3.1.5(i), arXiv v1 p. 156 (ilo14 line 7194); ilo14, Exposé VIII, §1.2, arXiv v1 p. 86 (ilo14 line 3705).)
+(ilo14, Exposé VIII, Theorem 1.1, arXiv v1 p. 85; proof §§4–5, pp. 116–130; ilo14, Exposé X, Theorem 3.1.5(i), arXiv v1 p. 156; ilo14, Exposé VIII, §1.2, arXiv v1 p. 86.)
 
 For ±1 on (A^2_k, ∅), k algebraically closed of characteristic ≠ 2: the blow-up f : X′ → A^2_k of the origin satisfies all the conclusions, with (X′, Z′) log regular for Z′ the exceptional line and the action very tame. The morphism f is not log smooth (its fibre over the origin is Z′ with the log structure of N sending 1 to 0), although (X′, Z′) is log smooth over k (ILO VIII 1.2(a)).
 
-*Needs:* §PA.4.3; LefschetzPencilsAndVanishingCycles §0.10, very tame quotients; LefschetzPencilsAndVanishingCycles §0.10, logarithmic actions; §PA.4.1; §PA.3.1; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.LefschetzPencilsAndVanishingCycles §0.10.
+*Needs:* §4.3; LefschetzPencilsAndVanishingCycles §0.10, very tame quotients; LefschetzPencilsAndVanishingCycles §0.10, logarithmic actions; §4.1; §3.1; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.LefschetzPencilsAndVanishingCycles §0.10; TauCetiRoadmap.LefschetzPencilsAndVanishingCycles §0.16.
 
 ### 4.5 Gabber's preparation lemma for equivariant log smooth maps
 
@@ -962,9 +962,9 @@ Work under these precise hypotheses: G finite of order invertible on Y; f equiva
 
 One proof route is as follows. Decompose `k(x) ⊗ Ω¹_{X/Y,x}` = V₀ ⊕ (k(x) ⊗ `M̄^gp_{X/Y,x}`) G-equivariantly (tameness), lift a basis of the second summand to elements t_i of M_x^gp with characters ψ_i. Build F as the push-out making the m-th powers of generators of M̄_x^gp land in Z ⊕ Q^gp (m invertible), set P := v⁻¹(M_x); Kato's chart extension gives b, and the Jacobian criterion (the chart Jacobian argument in ilo14, proof of Proposition X 1.2) shows smoothness of the strict map b′. Lift V₀ to a projective Λ[G]-module (the equivariant lifting in that same proof) to get the étale map to the polynomial factor; saturate and split off the torsion of P^× for the fs refinement.
 
-(ilo14, Exposé X, Proposition 1.2 and proof, arXiv v1 pp. 136–139 (ilo14 line 6149).)
+(ilo14, Exposé X, Proposition 1.2 and proof, arXiv v1 pp. 136–139.)
 
-For G = 1, Y = Spec k with trivial log structure and X regular, assume the étale fs log structure is the divisorial structure of its reduced boundary D. Log smoothness then gives smoothness of X/k and a relative normal crossings boundary. If D is strict normal crossings on X, the conclusion is relative strict normal crossings, as in §PA.4.8 (ilo14 X §2.3 Step 3, pp. 151–152, ilo14 lines 6965–6970).
+For G = 1, Y = Spec k with trivial log structure and X regular, assume the étale fs log structure is the divisorial structure of its reduced boundary D. Log smoothness then gives smoothness of X/k and a relative normal crossings boundary. If D is strict normal crossings on X, the conclusion is relative strict normal crossings, as in §PA.4.8 (ilo14 X §2.3 Step 3, pp. 151–152).
 
 **Checks.**
 
@@ -982,13 +982,13 @@ For a G-equivariant log smooth map f : (X, Z) → (S, W) of noetherian quasi-exc
 
 Work under these precise hypotheses: G finite, trivial on S; X, S noetherian, qe, log regular; f log smooth; G tame and generically free on X; G-action separated or inertia specializing.
 
-One proof route is as follows. Use the absolute extension and the preparation lemma. The separated relative theorem is supplied by LefschetzPencilsAndVanishingCycles §0.10; its log smoothness checks are local on X and extend to the inertia specializing tower (ILO X Theorem 3.1.5(ii)). For the quotient statement, the quotient map X′ → X′/G is a surjective Kummer étale cover (LefschetzPencilsAndVanishingCycles §0.10, very tame quotients) and (X′, Z′) → (S, W) is log smooth, so descent of log smoothness along a surjective Kummer étale morphism of the source, gap:kummer-etale-source-descent (ILO X Theorem 1.11), gives that (X′/G, Z′/G) → (S, W) is log smooth.
+One proof route is as follows. Use the absolute extension and the preparation lemma. The separated relative theorem is supplied by LefschetzPencilsAndVanishingCycles §0.10; its log smoothness checks are local on X and extend to the inertia specializing tower (ILO X Theorem 3.1.5(ii)). For the quotient statement, the quotient pair (X′/G, Z′/G) exists and X′ → X′/G is a surjective Kummer étale cover (LefschetzPencilsAndVanishingCycles §0.10, very tame quotients), and the log smoothness of (X′/G, Z′/G) → (S, W) is one of those local checks: the proof of ILO X Theorem 1.1 verifies it on étale-local charts of the quotient and obtains the log smoothness of (X′, Z′) from it by composing with the Kummer étale cover (ILO X §1.8 and Remark 1.10), so the route uses no descent of log smoothness along that cover.
 
-(ilo14, Exposé X, Theorem 1.1, arXiv v1 pp. 135–136; proof §§1.3–1.8, pp. 139–148 (ilo14 line 6117); ilo14, Exposé X, Theorem 1.11, p. 148; Theorem 3.1.5(ii), p. 156 (ilo14 line 6778); temkin17, §1.3.5, p. 102; proof of Theorem 4.2.1, Step 10, p. 123 (temkin17 line 221).)
+(ilo14, Exposé X, Theorem 1.1, arXiv v1 pp. 135–136; proof §§1.3–1.8, pp. 139–148; Remark 1.10, p. 148; Theorem 3.1.5(ii), p. 156; temkin17, §1.3.5, p. 102; proof of Theorem 4.2.1, Step 10, p. 123.)
 
 For S = Spec k with trivial log structure and X smooth over k with snc Z, the conclusion gives a very tame model whose quotient is log smooth over k, the input to Gabber's ℓ′ theorem over a field.
 
-*Needs:* §PA.4.4; §PA.4.5; LefschetzPencilsAndVanishingCycles §0.10, very tame quotients; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (Log smooth morphisms); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (Kummer étale morphisms); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (gap:kummer-etale-source-descent); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Log smoothness over log regular schemes); TauCetiRoadmap.LefschetzPencilsAndVanishingCycles §0.10.
+*Needs:* §4.4; §4.5; LefschetzPencilsAndVanishingCycles §0.10, very tame quotients; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (Log smooth morphisms); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (Kummer étale morphisms); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Log smoothness over log regular schemes); TauCetiRoadmap.LefschetzPencilsAndVanishingCycles §0.10.
 
 ### 4.7 Log smoothness for intermediate boundaries
 
@@ -998,11 +998,11 @@ Work under these precise hypotheses: X, S regular; Z, W snc supports; f⁻¹(W) 
 
 One proof route is as follows. Work étale-locally at a geometric point; take the chart N^r of (S, W) and by Gabber's preparation lemma (G = 1) an fs chart Q → P of f with X → `S ×_{Z[Q]} Z[P]` smooth, P^× torsion free, torsion of Coker φ^gp killed by n invertible. Localize P so that P ≅ N^t ⊕ Z^u with the N^t factor given by the branches of Z; the image of Q lands in the factor P′ of the branches of Z′ (since f⁻¹(W) ⊆ Z′). Spec Z[P] → Spec Z[P′ ⊕ P^×] is smooth, so the chart φ′ : Q → P′ ⊕ P^× satisfies Kato's criterion (CR.5:log-algebra.3, Kato chart criterion).
 
-(ilo14, Exposé X, Lemma 3.5.2 and proof, arXiv v1 p. 165 (ilo14 line 7655).)
+(ilo14, Exposé X, Lemma 3.5.2 and proof, arXiv v1 p. 165.)
 
 Taking Z′ = Z recovers the hypothesis; Z′ = f⁻¹(W) gives the minimal boundary when that support is itself a union of components of Z and is snc.
 
-*Needs:* §PA.4.5; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (Kato chart criterion); §PA.0.8.
+*Needs:* §4.5; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (Kato chart criterion); §0.8.
 
 ### 4.8 Local forms of log smooth maps to points and traits
 
@@ -1012,7 +1012,7 @@ Work under these precise hypotheses: f log smooth; X̃ regular; Ẽ snc; base a 
 
 One proof route is as follows. Apply Gabber's preparation lemma with G = 1: (i) Q = {1}, P^× torsion free, gives X̃ étale over an affine space times Spec Λ[P] with P free on the branches, i.e. smooth with relative snc boundary. (ii) Q = N with 1 ↦ π, and P = P^× ⊕ P₁ with P^× free abelian and P₁ ≅ N^m (the branches of Ẽ through the point); the image of 1 in P gives the exponents (b_j) on the unit coordinates and (a_i) on the branches, the invertibility of the torsion of Coker(Z → P^gp) gives gcd(p, a, b) = 1, and the horizontal part of Ẽ is cut out by further coordinates t_j. The unit part has exponent group ℤ^ν and the branch part monoid ℕ^μ, as in Conventions; ilo14 X §2.6, Step 3, states these two ranks inconsistently.
 
-(ilo14, Exposé X, Step 3 of §2.3, arXiv v1 p. 152; end of §2.6, pp. 154–155; §3.5.3, pp. 165–166 (ilo14 line 6965).)
+(ilo14, Exposé X, Step 3 of §2.3, arXiv v1 p. 152; end of §2.6, pp. 154–155; §3.5.3, pp. 165–166.)
 
 **Checks.**
 
@@ -1021,15 +1021,15 @@ One proof route is as follows. Apply Gabber's preparation lemma with G = 1: (i) 
 
 For X̃ = Spec Z_p[x, y]/(xy − p) over Spec Z_p with Ẽ the special fibre, the local form has a_1 = a_2 = 1.
 
-*Needs:* §PA.4.5; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (Kato chart criterion).
+*Needs:* §4.5; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (Kato chart criterion).
 
 ### Examples
 
-For the sign action on A² with axes boundary, the invariant ring is k[u,v,w]/(uw−v²); its closed log stratum has dimension 0 and characteristic rank 2. Blowing up the vertex resolves the underlying surface. On a trait chart xy = π, the total boundary has both x and y branches and the chart cokernel is ℤ (ilo14 lines 3681, 4910 and 6985).
+For the sign action on A² with axes boundary, the invariant ring is k[u,v,w]/(uw−v²); its closed log stratum has dimension 0 and characteristic rank 2. Blowing up the vertex resolves the underlying surface. On a trait chart xy = π, the total boundary has both x and y branches and the chart cokernel is ℤ (ilo14 VIII Theorem 1.1 and §3.4, pp. 85 and 110–111; X Theorem 2.4, p. 152).
 
 ### Dependencies
 
-The statements and routes use TauCetiRoadmap.ResolutionOfSingularitiesCharacteristicZero §§7.5–7.6; §PA.0.8; §PA.3.1; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Étale log structures); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Divisorial log structures); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Log regular schemes); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Saturated monoids); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Fine monoids); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (gap:closed-subset-log-structure); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Log charts); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.2 (Log fiber products); TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (Log smooth morphisms); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (Kato chart criterion); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (Kummer étale morphisms); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (gap:kummer-etale-source-descent); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Log smoothness over log regular schemes); TauCetiRoadmap.StableReduction Layer 4.
+The statements and routes use TauCetiRoadmap.ResolutionOfSingularitiesCharacteristicZero §§7.5–7.6; §PA.0.8; §PA.3.1; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Étale log structures); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Divisorial log structures); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Log regular schemes); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Saturated monoids); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Fine monoids); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.1 (Log charts); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.2 (Log fiber products); TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (Log smooth morphisms); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (Kato chart criterion); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (Kummer étale morphisms); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Log smoothness over log regular schemes); TauCetiRoadmap.LefschetzPencilsAndVanishingCycles §§0.10, 0.13 and 0.16; TauCetiRoadmap.StableReduction Layer 4.
 
 ## Layer PA.5: Stable modification and resolution of relative curves
 
@@ -1052,7 +1052,7 @@ The API records the following facts.
 
 One proof route is as follows. Define the predicates fibrewise; semistability is a property of geometric fibres by the fibre criterion of étaleness for D. For proper C with geometrically connected fibres, D is finite étale in the semistable case. After an étale cover splitting D into n ordered sections, compare with the pointed prestable families of StableReduction Layer 3. Temkin’s semistability here imposes neither a positive-genus bound nor absence of rational tails, unlike that supplier’s semistability predicate. Stability of a modification concerns only contracted components and differs from stability of a pointed curve: the identity of an unmarked P¹ is a stable modification. For a semistable pair, let (K, ξ) be the relative dualizing complex of the flat finitely presented C → S supplied by SchemeAndStackFoundations §2.20 (`RelativeDualizingComplex.exists`). Prove the nodal identification: K has cohomology only in degree −1 and `ω_{C/S}` := H⁻¹(K) is invertible. This is local on C, so restrict to an affine open; by noetherian approximation (SchemeAndStackFoundations §0.9) that open is the base change of a flat finitely presented morphism C₀ → S₀ with S₀ noetherian, nodal after replacing C₀ by its open subscheme of points at which C₀ → S₀ is nodal, which contains the image of C because nodality is a fibre condition stable under base change; C₀ → S₀ is separated, quasi-compact and Gorenstein of pure relative dimension one, so `relativeDualizingModule_invertible_iff` (§2.20) gives f^!O = ω[1] with ω invertible, étale-locally the complete-intersection line bundle `det(Ω_{P/S})|_C ⊗ N_{C/P}` for a closed immersion of C into a smooth S-scheme P of relative dimension two cut out by uv − h at a node and by u at a smooth point, `N_{C/P}` the dual of the conormal sheaf; `RelativeDualizingComplex.baseChange` transports the identification to S, and `RelativeDualizingComplex.unique` glues it over C. For C proper over S with geometrically connected fibres this is StableReduction Layer 2’s `ω_{C/S}`, by uniqueness. Define `ω_{(C,D)/S}` := `ω_{C/S}(D)` for the effective Cartier divisor D; it commutes with base change because both factors do.
 
-(temkin10, §1.2, arXiv v3 pp. 2–3 (temkin10 line 57); ilo14, Exposé X, §3.2.2, arXiv v1 p. 158 (ilo14 line 7276).)
+(temkin10, §1.2, arXiv v3 pp. 2–3; ilo14, Exposé X, §3.2.2, arXiv v1 p. 158.)
 
 **Checks.**
 
@@ -1077,7 +1077,7 @@ Work under these precise hypotheses: (C, D) a multipointed S-curve; (C′, D′)
 
 One proof route is as follows. Relative ampleness is checked on fibres C′_x over points x ∈ C closed in their S-fibre (the fibrewise ampleness argument in temkin10, proof of Theorem 1.1); pass to a geometric point and use base change of ω (SchemeAndStackFoundations §2.20, `RelativeDualizingComplex.baseChange`, through §PA.5.1). The reduced geometric fibre Z over x is proper. Treat its connected components separately. Zero-dimensional components impose no positivity condition, since every invertible sheaf on them is ample. A one-dimensional connected component is a proper connected semistable curve; let its induced markings be D_Z and its attaching points, smooth in Z but singular in C′_s, be E. Non-exceptionality gives classical stability of (Z, D_Z ⊔ E), and the restriction of ω is `ω_{(Z, D_Z ⊔ E)}`, hence ample. If the modification is not stable, ω has degree ≤ 0 on an exceptional component, so it is not C-ample.
 
-(temkin10, Theorem 1.1 and proof, arXiv v3 p. 3 (temkin10 line 104).)
+(temkin10, Theorem 1.1 and proof, arXiv v3 p. 3.)
 
 **Checks.**
 
@@ -1087,11 +1087,11 @@ One proof route is as follows. Relative ampleness is checked on fibres C′_x ov
 
 For a semistable (C, D) the identity is a stable modification, and `ω_{(C,D)/S}` is C-ample relative to the identity.
 
-*Needs:* §PA.5.1; TauCetiRoadmap.SchemeAndStackFoundations §2.20 (base change of the relative dualizing complex); TauCetiRoadmap.StableReduction Layers 2–3 (component degrees and the pointed stability criterion).
+*Needs:* §5.1; TauCetiRoadmap.SchemeAndStackFoundations §2.20 (base change of the relative dualizing complex); TauCetiRoadmap.StableReduction Layers 2–3 (component degrees and the pointed stability criterion).
 
 ### 5.2a One-dimensional analytic fields
 
-**Analytic fields and types.** An analytic field is complete for a nontrivial non-archimedean valuation of height one with values in the positive reals. An analytic k-field K contains k with the extended valuation; K° and K̃ denote its valuation ring and residue field. Write p for the residue characteristic exponent, equal to 1 in residue characteristic zero. K is topologically generated by T when K is the closure of k(T) inside K. It is one-dimensional when it is finite over such a closure with T outside the completed algebraic closure of k, embedded in a completed algebraic closure of K. Put `E_{K/k} = dim_ℚ((|K^×|/|k^×|) ⊗ ℚ)` and `F_{K/k} = trdeg(K̃/k̃)`. A one-dimensional K has type 2, 3 or 4 when (E,F) is (0,1), (1,0) or (0,0), respectively (temkin10 §2.1, p. 7, temkin10 line 313; §6.2, pp. 41–42, temkin10 lines 2011–2024).
+**Analytic fields and types.** An analytic field is complete for a nontrivial non-archimedean valuation of height one with values in the positive reals. An analytic k-field K contains k with the extended valuation; K° and K̃ denote its valuation ring and residue field. Write p for the residue characteristic exponent, equal to 1 in residue characteristic zero. K is topologically generated by T when K is the closure of k(T) inside K. It is one-dimensional when it is finite over such a closure with T outside the completed algebraic closure of k, embedded in a completed algebraic closure of K. Put `E_{K/k} = dim_ℚ((|K^×|/|k^×|) ⊗ ℚ)` and `F_{K/k} = trdeg(K̃/k̃)`. A one-dimensional K has type 2, 3 or 4 when (E,F) is (0,1), (1,0) or (0,0), respectively (temkin10 §2.1, p. 7; §6.2, pp. 41–42).
 
 The API records the following facts.
 
@@ -1104,10 +1104,10 @@ The API records the following facts.
 - Q_p and C((t)) with their usual nontrivial valuations are complete analytic fields; Q with its p-adic valuation is not complete, and a trivially valued field has height 0 rather than 1. Completeness and nontriviality are separate requirements.
 - For any algebraically closed analytic k, the Gauss completion K of k(T) has residue field k̃(T̃) and unchanged value group: (E,F) = (0,1), type 2. It is topologically generated by T and is one-dimensional, since inf |T−k| = 1 > 0 and the completed algebraic closure of k is k.
 - For such k and r outside the divisible hull of |k^×|, the radius-r Gauss completion has residue field k̃ and value group |k^×|·r^ℤ: (E,F) = (1,0), type 3. It is also topologically generated by T and one-dimensional. The radius contributes rational rank 1, not residue transcendence.
-- Let k be algebraically closed and analytic, with a decreasing sequence of closed discs D(a_n,r_n) having empty intersection in k, with r_n decreasing to r > 0. On k(T) use the limiting disc norm, `|f| = lim |f|_{a_n,r_n}`, and complete to K. For each c ∈ k, eventually c is outside D(a_n,r_n), so |T−c| = |a_n−c| > r_n ≥ r, while |T−a_n| ≤ r_n. Thus inf |T−k| = r > 0 and T ∉ k. Over algebraically closed k all linear factors T−c have values in |k^×|, so the value group is unchanged; after scaling T−c, a later centre gives its constant residue, so K̃ = k̃. Therefore (E,F) = (0,0), type 4, with K topologically generated by T and one-dimensional (temkin10 §6.2, pp. 42–43, temkin10 lines 2058–2078). Treating type 4 as an algebraic field would miss the positive distance r.
+- Let k be algebraically closed and analytic, with a decreasing sequence of closed discs D(a_n,r_n) having empty intersection in k, with r_n decreasing to r > 0. On k(T) use the limiting disc norm, `|f| = lim |f|_{a_n,r_n}`, and complete to K. For each c ∈ k, eventually c is outside D(a_n,r_n), so |T−c| = |a_n−c| > r_n ≥ r, while |T−a_n| ≤ r_n. Thus inf |T−k| = r > 0 and T ∉ k. Over algebraically closed k all linear factors T−c have values in |k^×|, so the value group is unchanged; after scaling T−c, a later centre gives its constant residue, so K̃ = k̃. Therefore (E,F) = (0,0), type 4, with K topologically generated by T and one-dimensional (temkin10 §6.2, pp. 42–43). Treating type 4 as an algebraic field would miss the positive distance r.
 - For K/k finite, E = F = 0 but every element of K lies in the algebraic closure of k. The one-dimensional hypothesis fails: (0,0) alone does not define type 4.
 
-**Splitness.** K is k-split if, for every T ∈ K, inf |T−c| over c ∈ k equals the infimum over c algebraic over k, both computed in a completed algebraic closure of K (temkin10 §6.2, pp. 41–42, temkin10 line 2025).
+**Splitness.** K is k-split if, for every T ∈ K, inf |T−c| over c ∈ k equals the infimum over c algebraic over k, both computed in a completed algebraic closure of K (temkin10 §6.2, pp. 41–42).
 
 The API records the following facts.
 
@@ -1121,7 +1121,7 @@ The API records the following facts.
 - For T ∈ k both infima are 0; in the type-4 disc example above they are r and r with r > 0. Splitness allows a positive infimum that is not attained.
 - Let k = Q_3, let k(α)/k be unramified quadratic with |α| = 1 and residue outside F₃, and let K be the Gauss completion of k(α)(T). For c ∈ k with |c| ≤ 1 the residue difference is nonzero, so |α−c| = 1; for |c| > 1 it is |c| > 1. The two infima for α are therefore 1 and 0. This K fails k-splitness despite being one-dimensional.
 
-**Stability.** K is stable when every finite extension L/K is defectless: `e_{L/K} f_{L/K} = [L : K]` (temkin10 §6.1, pp. 36–41, temkin10 lines 1746–1756, 1990–2010).
+**Stability.** K is stable when every finite extension L/K is defectless: `e_{L/K} f_{L/K} = [L : K]` (temkin10 §6.1, pp. 36–41).
 
 The API records the following facts.
 
@@ -1136,7 +1136,7 @@ The API records the following facts.
 - For K = C((t)), p = 1 and K/K is immediate of degree 1, but K is stable. The unrestricted existence statement is true while instability is false; the conjunction of p > 1 with the existence of an immediate degree-p extension has value false, since p > 1 fails.
 - For every analytic K the identity extension has e = f = degree = 1. Immediate degree 1 extensions never witness defect.
 
-**Generator types.** An element z ∈ K ∖ k is an unramified generator, respectively a moderately ramified generator, when K is finite unramified, respectively finite tame, over the closure of k(z), in the henselian sense of LocalFieldsRamificationPartII GF.2 (temkin10 §2.1, p. 10, temkin10 lines 460–470; §6.3, p. 48, temkin10 line 2339).
+**Generator types.** An element z ∈ K ∖ k is an unramified generator, respectively a moderately ramified generator, when K is finite unramified, respectively finite tame, over the closure of k(z), in the henselian sense of LocalFieldsRamificationPartII GF.2 (temkin10 §2.1, p. 10; §6.3, p. 48).
 
 The API records the following facts.
 
@@ -1150,7 +1150,7 @@ The API records the following facts.
 - For an unramified quadratic k′/k, the Gauss field K of k′(T) has degree 2 over the Gauss field of k(T), with e = 1 and separable residue degree 2. T remains an unramified generator even though the two fields are not equal.
 - For k = Q₃ and a radius r outside the divisible hull of |k^×|, take K the radius-r completion of k(T) and z = T². Its subfield closure has value group |k^×|·r^(2ℤ); (e,f,degree) = (2,1,2). Thus z is moderately ramified and not unramified. With k = Q₂ the same values give wild ramification, so z is neither kind of generator. In either case z = 0 ∈ k is excluded and K/k is not finite.
 
-**Cosets controlling immediate extensions.** Assume p > 1. For a ∈ K and s > 0 define `S_{a,s}(K)` to consist of c^p − ac + d with c,d ∈ K, |p c^p| < s and |d| < s. This is an additive subgroup of K. A coset b + `S_{a,s}(K)` is split if it contains 0, critical if it is nonsplit with infimum of absolute values equal to s, and special if it is critical and either a = 0 or (a = 1 and s = 1) (temkin10 §6.1, p. 37, temkin10 lines 1773–1788).
+**Cosets controlling immediate extensions.** Assume p > 1. For a ∈ K and s > 0 define `S_{a,s}(K)` to consist of c^p − ac + d with c,d ∈ K, |p c^p| < s and |d| < s. This is an additive subgroup of K. A coset b + `S_{a,s}(K)` is split if it contains 0, critical if it is nonsplit with infimum of absolute values equal to s, and special if it is critical and either a = 0 or (a = 1 and s = 1) (temkin10 §6.1, p. 37).
 
 The API records the following facts.
 
@@ -1166,7 +1166,7 @@ The API records the following facts.
 - For a = t, b = t⁻¹ and s = ρ⁻¹ in F_p((t)), integral c leaves the term of valuation −1; if v(c) < 0 then p v(c) < v(c)+1 and p v(c) ≤ −p < −1, so c^p dominates. The minimum is ρ⁻¹. This coset is critical but not special, since a is neither 0 nor 1.
 - For a = 0, b = t⁻¹ and s = 1 the same valuation calculation gives infimum ρ⁻¹ > 1. The coset is nonsplit but not critical. Dropping the equality to s would misclassify it.
 
-**Uniformization hypothesis.** The pair (k,K) satisfies this hypothesis when K is one-dimensional and either k is algebraically closed, or K has type 4 and is k-split, k equals its maximal tame extension, and, when p > 1, k is deeply ramified, meaning k° = p k° + (k°)^p (temkin10 Assumption 6.2.1 and Remark 6.2.2, p. 42, temkin10 lines 2031–2040).
+**Uniformization hypothesis.** The pair (k,K) satisfies this hypothesis when K is one-dimensional and either k is algebraically closed, or K has type 4 and is k-split, k equals its maximal tame extension, and, when p > 1, k is deeply ramified, meaning k° = p k° + (k°)^p (temkin10 Assumption 6.2.1 and Remark 6.2.2, p. 42).
 
 The API records the following facts.
 
@@ -1183,7 +1183,7 @@ The API records the following facts.
 
 One proof route for the stability assertions uses the tower of degree-p steps in the proof of temkin10 Corollary 6.1.6 and special cosets without a minimum in Proposition 6.1.4; it applies only in positive residue characteristic. Henselianity and the ramification criteria use LocalFieldsRamificationPartII GF.1–GF.2, and the dimension bound uses GF.5/abhyankar-and-rank. The type-4 computations use the disc description in temkin10 §6.2, pp. 42–43.
 
-*Needs:* TauCetiRoadmap.LocalFieldsRamificationPartII GF.1/normalization-and-prolongations; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/tame-extension; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/unramified-extension; TauCetiRoadmap.LocalFieldsRamificationPartII GF.5/abhyankar-and-rank.
+*Needs:* TauCetiRoadmap.LocalFieldsRamificationPartII §1.1; TauCetiRoadmap.LocalFieldsRamificationPartII §2.4; TauCetiRoadmap.LocalFieldsRamificationPartII §2.3; TauCetiRoadmap.LocalFieldsRamificationPartII §5.3.
 
 ### 5.2b Uniformization of one-dimensional valued and analytic fields
 
@@ -1191,7 +1191,7 @@ One proof route for the stability assertions uses the tower of degree-p steps in
 
 For (ii), `analytic_uniformization` states existence and perturbation stability; `analytic_uniformization_residue` states the residue-coordinate clause. The algebraically closed analytic constant field is represented as a subfield k of K with the induced norm, so its inclusion is isometric. Both fields are complete with nontrivial ultrametric norms. The finite-over-a-completed-rational-subfield hypothesis includes K = k. In the residue clause transcendence already implies K̃ ≠ k̃.
 
-Define `completedRationalSubfield` of k ⊆ K and x ∈ K as the topological closure in K of the native intermediate field generated by x over k (temkin10 Theorem 2.1.10, temkin10 lines 460–467).
+Define `completedRationalSubfield` of k ⊆ K and x ∈ K as the topological closure in K of the native intermediate field generated by x over k (temkin10 Theorem 2.1.10).
 
 - Its value H(x) is a closed subfield of K containing k and x, with the induced norm and specified inclusion into K.
 - If x ∈ k and k is complete, H(x) = k.
@@ -1203,7 +1203,7 @@ Define `completedRationalSubfield` of k ⊆ K and x ∈ K as the topological clo
 - In the Gauss completion of k(T), H(T) = K and [K:H(T)] = 1; the uncompleted k(T) is merely dense.
 - In the radius-r field over Q₃ with r outside the divisible hull of |Q₃^×|, H(T²) has value group |Q₃^×|·r^(2ℤ), of index 2 in |K^×| = |Q₃^×|·r^ℤ. Here [K:H(T²)] = 2, so closure does not force equality with K.
 
-Define `analyticIntegerInclusion` for H ⊆ K as the ring map H° → K° sending each element to itself, where K° is the native valuation subring of the norm valuation and H° its inverse image in H (temkin10 Lemma 2.1.6, temkin10 lines 432–436).
+Define `analyticIntegerInclusion` for H ⊆ K as the ring map H° → K° sending each element to itself, where K° is the native valuation subring of the norm valuation and H° its inverse image in H (temkin10 Lemma 2.1.6).
 
 - Its domain consists exactly of h ∈ H with |h| ≤ 1, and its codomain is K°.
 - It is injective and preserves 1; its map on fraction fields is the specified inclusion H → K.
@@ -1215,7 +1215,7 @@ Define `analyticIntegerInclusion` for H ⊆ K as the ring map H° → K° sendin
 - For an unramified quadratic extension of Q₃ it has residue degree 2 and is étale, although the integer rings differ.
 - For H = F₂((t²)) ⊆ F₂((t)) = K it sends t² to t², has value-group index 2 and is not étale; injectivity alone is insufficient.
 
-Define `finiteUnramifiedOverCompleted` of k ⊆ K and x ∈ K as finite dimensionality of K over H(x) together with étaleness of `analyticIntegerInclusion` for H(x). For complete analytic fields this is finite unramifiedness in (ii), by temkin10 Lemma 2.1.6 (temkin10 lines 432–436). It permits x ∈ k when K = k; §PA.5.2a's nonconstant generator terminology applies when K is one-dimensional.
+Define `finiteUnramifiedOverCompleted` of k ⊆ K and x ∈ K as finite dimensionality of K over H(x) together with étaleness of `analyticIntegerInclusion` for H(x). For complete analytic fields this is finite unramifiedness in (ii), by temkin10 Lemma 2.1.6. It permits x ∈ k when K = k; §PA.5.2a's nonconstant generator terminology applies when K is one-dimensional.
 
 - The finite-degree condition is retained separately from étaleness.
 - The valuation on H(x) is restricted from K, so an unrelated valuation cannot satisfy the predicate.
@@ -1227,7 +1227,7 @@ Define `finiteUnramifiedOverCompleted` of k ⊆ K and x ∈ K as finite dimensio
 - For an unramified quadratic k′/k, the Gauss field of k′(T) has degree 2 over H(T), with separable residue degree 2 and e = 1, so the predicate holds.
 - In the radius-r examples over Q₃ and Q₂, x = T² gives (e,f,degree) = (2,1,2), so the predicate fails in both the tame and wild case. At x = 0 the extension K/k is infinite, so it fails for a separate reason.
 
-Define `residueConstants` of k ⊆ K as the subfield of K̃ generated by residues of k ∩ K°. It is the image of k̃ inside K̃ (temkin10 Theorem 2.1.10(iii), temkin10 lines 466–467).
+Define `residueConstants` of k ⊆ K as the subfield of K̃ generated by residues of k ∩ K°. It is the image of k̃ inside K̃ (temkin10 Theorem 2.1.10(iii)).
 
 - Reduction is the native quotient K° → K̃, whose kernel on k ∩ K° is k°°.
 - The residue image of k° is already a field, so generating a subfield leaves that image unchanged.
@@ -1243,7 +1243,7 @@ Work under these precise hypotheses: in (i) the uniformization hypothesis; in (i
 
 One proof route is as follows. (i) Control immediate extensions of degree p by special cosets (§PA.5.2a and temkin10 §6.1), uniformize fields topologically generated by one element, for which a special coset contains an element of k or a topological generator (temkin10 Proposition 6.2.4), and pass to finite extensions of those (temkin10 §6.3). (ii) The first clause is (i) when k is algebraically closed; the second follows because for x′ close to x the closures of k(x) and k(x′) are isometrically isomorphic over k with the same residue field and K has the same degree over both (temkin10 Lemmas 6.3.2 and 6.3.3); in the third K has type 2, the closure of k(x) is stable by (i), so the degree of K over it equals the residue degree and unramifiedness reduces to separability of K̃/k̃(x̃) (proof of temkin10 Theorem 2.1.10). (iii) Reduce to absolutely finitely generated valued fields, which have finite height (LocalFieldsRamificationPartII GF.5/abhyankar-and-rank). If k·K° ≠ K it is the discrete valuation ring of a smooth closed point z, and a uniformizer x at z works by the composition criterion (LocalFieldsRamificationPartII GF.5/unramified-composition). If k·K° = K, then K/k is separable and one inducts on the height of k: the trivially valued case is the existence of a separable transcendence basis; in positive height, a finite separable extension of height-one valued fields is unramified exactly when its completion is (temkin10 Proposition 2.2.1), which reduces the height-one step to (ii), and the composition criterion assembles the height-one step with the residue field, to which the induction hypothesis applies.
 
-(temkin10, Theorem 6.3.1, p. 48 (temkin10 line 2339), under Assumption 6.2.1, p. 42 (temkin10 line 2031); Theorem 2.1.10, p. 10 (temkin10 line 460), proof p. 51 (temkin10 line 2487); Theorem 2.1.8, p. 10 (temkin10 line 445), proof §2.2, pp. 10–13 (temkin10 line 550).)
+(temkin10, Theorem 6.3.1, p. 48, under Assumption 6.2.1, p. 42; Theorem 2.1.10, p. 10, proof p. 51; Theorem 2.1.8, p. 10, proof §2.2, pp. 10–13.)
 
 **Checks.**
 
@@ -1253,7 +1253,7 @@ One proof route is as follows. (i) Control immediate extensions of degree p by s
 
 In (iii) with k trivially valued: if k·K° = K the valuation of K is trivial and the conclusion is the existence of a separable transcendence basis of K/k; if k·K° ≠ K, for instance the t-adic valuation of k(t), the valuation ring is the local ring of a smooth closed point and a uniformizer there, such as x = t, is the required element.
 
-*Needs:* Mathlib `NormedField.valuation`, `Subfield.topologicalClosure`, `IntermediateField.adjoin`, `Algebra.Etale` and `IsLocalRing.ResidueField` for (ii); §PA.5.2a; TauCetiRoadmap.LocalFieldsRamificationPartII GF.2/unramified-extension; TauCetiRoadmap.LocalFieldsRamificationPartII GF.5/unramified-composition; TauCetiRoadmap.LocalFieldsRamificationPartII GF.5/abhyankar-and-rank.
+*Needs:* Mathlib `NormedField.valuation`, `Subfield.topologicalClosure`, `IntermediateField.adjoin`, `Algebra.Etale` and `IsLocalRing.ResidueField` for (ii); §5.2a; TauCetiRoadmap.LocalFieldsRamificationPartII §2.3; TauCetiRoadmap.LocalFieldsRamificationPartII §5.4; TauCetiRoadmap.LocalFieldsRamificationPartII §5.3.
 
 ### 5.3 Stable modification theorem: existence and uniqueness
 
@@ -1263,7 +1263,7 @@ Work under these precise hypotheses: S integral qcqs (normal for uniqueness); (C
 
 One proof route is as follows. Uniformization of one-dimensional valued fields (§PA.5.2b(iii)) gives stable modification over spectra of finite-height valuation rings with separably closed fraction field (temkin10 §4), glued from non-proper pieces using uniqueness. Globalize over an integral base by the Riemann–Zariski space of S (quasi-compactness, §PA.1.4): finitely many generically étale alterations S′_i → S with opens U_i centring the valuations, glued by uniqueness of stable modifications over a common generically étale alteration (Temkin 2010 §5).
 
-(temkin10, Theorem 1.2, Corollary 1.3 and Theorem 1.5, arXiv v3 pp. 3–4; proofs §§4–5 (temkin10 line 140).)
+(temkin10, Theorem 1.2, Corollary 1.3 and Theorem 1.5, arXiv v3 pp. 3–4; proofs §§4–5.)
 
 For S the spectrum of a DVR and C proper smooth over η of genus ≥ 2 this is the Deligne–Mumford stable reduction theorem after a finite separable extension.
 
@@ -1273,7 +1273,7 @@ For S the spectrum of a DVR and C proper smooth over η of genus ≥ 2 this is t
 - Over a DVR the same identity has degree 1 and lies in both alteration carriers; the stable modification of an already semistable curve is the identity.
 - P¹_K → Spec K is proper and dominant but has generic fibre dimension 1, so it is not finite over any nonempty open and is excluded by the integral alteration carrier.
 
-*Needs:* §PA.5.1; §PA.5.2; §PA.5.2b; §PA.1.4; TauCetiRoadmap.SchemeAndStackFoundations §4.16.
+*Needs:* §5.1; §5.2; §5.2b; §1.4; TauCetiRoadmap.SchemeAndStackFoundations §4.16.
 
 ### 5.4 Equivariance of stable modification
 
@@ -1283,11 +1283,11 @@ Work under these precise hypotheses: As in §PA.5.3, using its integral qcqs alt
 
 One proof route is as follows. Each automorphism carries the stable η-modification to a stable η-modification of the same curve; by uniqueness over the normal base S′ it is the unique isomorphism, and the cocycle condition follows from uniqueness.
 
-(temkin10, Corollary 1.6, arXiv v3 p. 4 (temkin10 line 156).)
+(temkin10, Corollary 1.6, arXiv v3 p. 4.)
 
 For a G-Galois generically étale S′ → S the G-action on (C, D) ×_S S′ lifts to the stable model; used in ILO X 3.4 Step 5.
 
-*Needs:* §PA.5.3; TauCetiRoadmap.SchemeAndStackFoundations §4.16.
+*Needs:* §5.3; TauCetiRoadmap.SchemeAndStackFoundations §4.16.
 
 ### 5.5 Semistable multipointed curves are log smooth
 
@@ -1297,11 +1297,11 @@ Work under these precise hypotheses: (S, W) log regular; (C, D) semistable; f sm
 
 One proof route is as follows. The question is local on C and trivial on the smooth locus and over S ∖ W. At a non-smooth geometric point x over y, the strict henselization of `O_{C,x}` is `O_{S,y}{u, v}/(uv − h)` with h invertible on S ∖ W, hence h ∈ `M_{S,y}` (log regularity); write h = εa with a in the characteristic monoid P. The push-out Q of N² ← N → Z × P (1 ↦ (1,1), 1 ↦ (1, a)) gives a chart of f; the map Z × P → Q is injective with cokernel Z, so Kato's criterion (CR.5:log-algebra.3, Kato chart criterion) gives log smoothness, and log regularity of C follows from CrystallineCohomology CR.5:log-algebra.4, preservation of log regularity. The boundary is the boundary over a non-trivially logged base: a nodal curve over a trivially logged field is not log smooth with its marking alone.
 
-(ilo14, Exposé X, §3.2.1 and Proposition 3.2.3, arXiv v1 p. 158 (ilo14 line 7271); ilo14, Exposé VI, Proposition 1.9 and proof, arXiv v1 p. 70 (ilo14 line 3126).)
+(ilo14, Exposé X, §3.2.1 and Proposition 3.2.3, arXiv v1 p. 158; ilo14, Exposé VI, Proposition 1.9 and proof, arXiv v1 p. 70.)
 
 (Spec Z_p[u, v]/(uv − p), V(p)) → (Spec Z_p, V(p)) is log smooth.
 
-*Needs:* §PA.5.1; §PA.4.1; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (Kato chart criterion); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Log smoothness over log regular schemes).
+*Needs:* §5.1; §4.1; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.3 (Kato chart criterion); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Log smoothness over log regular schemes).
 
 ### 5.5a Generic constants of a relative curve and preservation of degrees
 
@@ -1316,7 +1316,7 @@ The API records the following facts.
 - After a finite extension of the curve base, the geometrically integral generic fibre stays geometrically integral. Modifications that are isomorphisms on that fibre do not change this property.
 - The equality of generic degrees uses geometric integrality, not just smoothness and integrality over F. The finite extension of constants is not counted as an alteration of X.
 
-One proof route is as follows. Finiteness of the relative constants is stacks, Fields Lemma 9.26.11, tag 037J (stacks line 1718 (Fields)). Use finite normalization from SchemeAndStackFoundations §0.20. Elements integral over the base are regular on normal X, giving the factorization to Y_c. The generic curve is smooth over F_c since F_c/F is finite étale; stacks, Varieties Lemma 33.7.14, tag 04KV, applied at its generic point, makes it geometrically connected (stacks line 528 (Varieties)). A smooth geometrically connected curve is geometrically integral: after algebraic closure its regular irreducible components are disjoint, so connectedness permits exactly one. For finite E/F, geometric integrality makes L ⊗_F E an integral domain; it is finite-dimensional over L, hence a field, of L-dimension [E:F]. This proves the component degree statement directly, including inseparable E/F (stacks, Varieties Definition 33.9.1, tag 020H, stacks line 886 (Varieties)).
+One proof route is as follows. Finiteness of the relative constants is stacks, Fields Lemma 9.26.11, tag 037J. Use finite normalization from SchemeAndStackFoundations §0.20. Elements integral over the base are regular on normal X, giving the factorization to Y_c. The generic curve is smooth over F_c since F_c/F is finite étale; stacks, Varieties Lemma 33.7.14, tag 04KV, applied at its generic point, makes it geometrically connected. A smooth geometrically connected curve is geometrically integral: after algebraic closure its regular irreducible components are disjoint, so connectedness permits exactly one. For finite E/F, geometric integrality makes L ⊗_F E an integral domain; it is finite-dimensional over L, hence a field, of L-dimension [E:F]. This proves the component degree statement directly, including inseparable E/F (stacks, Varieties Definition 33.9.1, tag 020H).
 
 **Checks.**
 
@@ -1339,7 +1339,7 @@ When X_η is geometrically integral on an integral base component, choose the co
 
 One proof route is as follows. Step 0–2: reduce to S integral normal, f flat quasi-projective (§PA.0.7, §PA.0.6), Z = Z^h ∪ Z^v with Z^h flat. Retain geometric integrality of the generic curve whenever it is present: all proper transforms use the whole base-changed generic curve, and curve modifications are the identity there. Step 3: stable modification (§PA.5.3, §PA.5.2) after a separable alteration S̄ → S makes (X̄, Z̄^h) a semistable multipointed S̄-curve, X̄ → X ×_S S̄ projective. Step 4: enlarge S̄ (semistability is preserved by base change) and apply tame distillation of alterations (§PA.3.6; separable variant §PA.3.7 in the separable case) so that S̄ → S′ is a tame Galois covering and S′ → S a P-alteration — here `P^w_{S̄/S}` ⊆ char(S) ⊆ P; replace S by S′. Steps 5–9: lift the Galois group G to X̄ (§PA.5.4); the action is inertia specializing (G-stable separated covers, §PA.3.1); flatten S̄ → S to make it finite and normalize; choose W ⊊ S with S̄ → S étale off W, f(Z^v) ⊆ W and f smooth off W; resolve (S, W) by universal P-resolvability. Step 10: (S̄, W̄) → (S, W) is Kummer étale (CR.5:log-algebra.4, Logarithmic Abhyankar lemma); with T̄ = Z̄ ∪ f̄⁻¹(W̄), (X̄, T̄) → (S̄, W̄) is log smooth (§PA.5.5), so (X̄, T̄) → (S, W) is log smooth and (X̄, T̄) log regular (CR.5:log-algebra.4, Log smoothness over log regular schemes, applied to the composite log smooth map); apply Gabber's log smooth modification theorem (§PA.4.6) to the tame inertia-specializing G-action and take the quotient, then monoidal desingularization (§PA.4.3). The char(X) ⊆ P form also belongs to this target. Work over each normalized irreducible component of S hit by a component of X, so the induced finite-type map is dominant; an unused base component is resolved using universal P-resolvability with empty source, and the empty-source case is treated directly. On each active component set S₀ equal to S minus the fibres at char(S) ∖ char(X); the difference is finite for the resulting dominant map, and f factors through S₀. Run distillation over S₀, extend its finite field extensions by normalization over S, extend modifications by closure of their blow-up centres, and use universal P-resolvability over S. Tameness is required only over f(X). This supplies the full source generality without treating wild primes on empty fibres as elements of P. In the proper sense the base resolution of Step 9 is only proper, so a is proper; the reduction of Step 0 still applies to a proper P-alteration S₁ → S together with a projective modification b₁ : X₁ → `(X ×_S S₁)^{pr}`, since later proper transforms are base changes of b₁ restricted to closed subschemes, so b stays projective.
 
-(temkin17, Theorem 4.2.1 and proof, pp. 121–123 (temkin17 line 999); ilo14, Exposé X, Theorem 3.4 and proof, arXiv v1 pp. 159–162 (ilo14 line 7345).)
+(temkin17, Theorem 4.2.1 and proof, pp. 121–123; ilo14, Exposé X, Theorem 3.4 and proof, arXiv v1 pp. 159–162.)
 
 **Checks.**
 
@@ -1347,11 +1347,11 @@ One proof route is as follows. Step 0–2: reduce to S integral normal, f flat q
 
 For P = {ℓ}′ with ℓ invertible on S this is ILO X Theorem 3.4. For S = Spec k, X a smooth quasi-projective curve over k and Z ⊆ X finite étale over k, one may take a = id, X′ = X, W′ = ∅ and Z′ = Z: (X, Z) → (Spec k, ∅) is already log smooth.
 
-*Needs:* §PA.5.5a; §PA.0.9; §PA.0.4; §PA.0.5; §PA.0.7; §PA.0.6; §PA.0.8; §PA.3.6; §PA.3.7; §PA.3.1; Mathlib Scheme.Hom.normalization and SchemeAndStackFoundations §0.20; §PA.5.3; §PA.5.2; §PA.5.4; §PA.5.5; §PA.4.6; §PA.4.3; §PA.4.1; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Logarithmic Abhyankar lemma); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Log smoothness over log regular schemes); TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
+*Needs:* §5.5a; §0.9; §0.4; §0.5; §0.7; §0.6; §0.8; §3.6; §3.7; §3.1; Mathlib Scheme.Hom.normalization and SchemeAndStackFoundations §0.20; §5.3; §5.2; §5.4; §5.5; §4.6; §4.3; §4.1; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Logarithmic Abhyankar lemma); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Log smoothness over log regular schemes); TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
 
 ### Examples
 
-Blowing up a smooth special-fibre point on A¹_R creates an exceptional P¹ meeting the other component once; its dualizing degree is −1, so the modification is semistable and fails stability. At a node uv = π the logarithmic chart 1 ↦ (1,1) has torsion-free cokernel (temkin10 line 104; ilo14 line 3126).
+Blowing up a smooth special-fibre point on A¹_R creates an exceptional P¹ meeting the other component once; its dualizing degree is −1, so the modification is semistable and fails stability. At a node uv = π the logarithmic chart 1 ↦ (1,1) has torsion-free cokernel (temkin10, Theorem 1.1, arXiv v3 p. 3; ilo14, Exposé VI, Proposition 1.9, arXiv v1 p. 70).
 
 ### Dependencies
 
@@ -1365,13 +1365,13 @@ Let f : X → S be a maximally dominating morphism of finite type between noethe
 
 Work under these precise hypotheses: f maximally dominating of finite type; X, S noetherian qe; char(S) ⊆ P; S universally P-resolvable, in the projective sense for projective a and b and in the proper sense for proper a and b.
 
-One proof route is as follows. Steps 1–2: normalize reduced components. Use non-separated Chow (§PA.0.7) to obtain a projective modification whose map to S factors through a local isomorphism into an S-projective scheme; carry that factorization through the argument, since a non-separated source cannot simply be made projective over S by a surjective modification. Step 3: it suffices to get Z′ ⊇ b⁻¹(Z) ∪ f′⁻¹(W′); then Z″ := b⁻¹(Z) ∪ f′⁻¹(W′) — after first replacing Z by the support of the Cartier divisor obtained by blowing up X along Z, so that b⁻¹(Z) is a Cartier support — is a union of components of Z′ (§PA.0.8), and (X′, Z″) → (S′, W′) is log smooth by §PA.4.7. For the perfect-field assertion, Step 4: if S = Spec k with k finite, pass to an infinite P-extension k̄/k (P ∋ char k is nonempty) and descend from k̄ by limits (SchemeAndStackFoundations §0.9 finite-presentation descent). Induction on d = trdeg(k(X)/k(S)), d = 0 trivial. Step 5: choose d − 1 algebraically independent rational functions over k(S), take the closure Y of their image in P^(d−1)_S, and close the graph in X ×_S Y; its projection to X is a projective modification and trdeg(k(X)/k(Y)) = 1. This relative construction is the graph argument of ilo14 X Theorem 3.5, Step 5 (ilo14 lines 7561–7568), not an application of an algebraically-closed-field fibration at an arbitrary base. Make X_η, Z_η smooth (étale) over η = Spec k(Y), by the Bertini argument over an infinite perfect k (SchemeAndStackFoundations §4.13) or by a finite purely inseparable alteration of Y followed by normalization of the generic curve (ilo14 lines 7569–7581). Its source degree is a power of the positive generic characteristic, which belongs to P; in characteristic zero no such extension is needed. Now apply §PA.5.5a: normalize and replace Y by its normalization in the relative algebraic closure of k(Y) in k(X). The map of X to the new auxiliary base has smooth geometrically integral generic fibre; the modification of X still has degree 1, and the new Y → S is projective of relative transcendence degree d − 1. Its constants extension has unrestricted degree and is not a base alteration of S. Step 6: Y is universally P-resolvable by the induction hypothesis (statement (i) in relative dimension d − 1, §PA.6.2 argument); apply resolution of relative curves (§PA.5.6) to X → Y, retaining geometrically integral generic fibre for X″ → Y″, then the induction hypothesis to Y″ → S, and take the fs fibre product (CR.5:log-algebra.2, Log fiber products) of (X″, Z″) → (Y″, V″) with (Y′, V′) → (Y″, V″): it is log smooth over (Y′, V′), hence log regular (CR.5:log-algebra.4, Log smoothness over log regular schemes), and its saturation is finite over the ordinary fibre product; the further alteration degree comes from the base-change alteration, not from a finite map to X″ without base change. Apply monoidal desingularization (§PA.4.3) to get X′ regular with snc Z′ (Zariski log structure). At generic points the log structures are trivial, so the fs fibre product equals the ordinary one. By §PA.5.5a and the retained geometric integrality, each component above a maximal point y′ of Y′ has degree [κ(y′):k(Y″)] over X″, a P-number; saturation and monoidal modifications have generic degree 1. The same equality first makes X″ → X a P-alteration from Y″ → Y. Multiplication of these degrees gives that X′ → X is a projective P-alteration. In the proper sense the base alterations supplied by universal P-resolvability, and by the induction hypothesis in that sense, are proper; a is then a composite of proper and projective P-alterations, and b, built from base changes of base alterations, proper transforms and projective modifications, is a proper P-alteration (§PA.5.6, proper variant).
+One proof route is as follows. Steps 1–2: normalize reduced components. Use non-separated Chow (§PA.0.7) to obtain a projective modification whose map to S factors through a local isomorphism into an S-projective scheme; carry that factorization through the argument, since a non-separated source cannot simply be made projective over S by a surjective modification. Step 3: it suffices to get Z′ ⊇ b⁻¹(Z) ∪ f′⁻¹(W′); then Z″ := b⁻¹(Z) ∪ f′⁻¹(W′) — after first replacing Z by the support of the Cartier divisor obtained by blowing up X along Z, so that b⁻¹(Z) is a Cartier support — is a union of components of Z′ (§PA.0.8), and (X′, Z″) → (S′, W′) is log smooth by §PA.4.7. For the perfect-field assertion, Step 4: if S = Spec k with k finite, pass to an infinite P-extension k̄/k (P ∋ char k is nonempty) and descend from k̄ by limits (SchemeAndStackFoundations §0.9 finite-presentation descent). Induction on d = trdeg(k(X)/k(S)), d = 0 trivial. Step 5: choose d − 1 algebraically independent rational functions over k(S), take the closure Y of their image in P^(d−1)_S, and close the graph in X ×_S Y; its projection to X is a projective modification and trdeg(k(X)/k(Y)) = 1. This relative construction is the graph argument of ilo14 X Theorem 3.5, Step 5, not an application of an algebraically-closed-field fibration at an arbitrary base. Make X_η, Z_η smooth (étale) over η = Spec k(Y), by the Bertini argument over an infinite perfect k (SchemeAndStackFoundations §4.13) or by a finite purely inseparable alteration of Y followed by normalization of the generic curve (ilo14 X proof of Theorem 3.5, Step 5, pp. 163–164). Its source degree is a power of the positive generic characteristic, which belongs to P; in characteristic zero no such extension is needed. Now apply §PA.5.5a: normalize and replace Y by its normalization in the relative algebraic closure of k(Y) in k(X). The map of X to the new auxiliary base has smooth geometrically integral generic fibre; the modification of X still has degree 1, and the new Y → S is projective of relative transcendence degree d − 1. Its constants extension has unrestricted degree and is not a base alteration of S. Step 6: Y is universally P-resolvable by the induction hypothesis (statement (i) in relative dimension d − 1, §PA.6.2 argument); apply resolution of relative curves (§PA.5.6) to X → Y, retaining geometrically integral generic fibre for X″ → Y″, then the induction hypothesis to Y″ → S, and take the fs fibre product (CR.5:log-algebra.2, Log fiber products) of (X″, Z″) → (Y″, V″) with (Y′, V′) → (Y″, V″): it is log smooth over (Y′, V′), hence log regular (CR.5:log-algebra.4, Log smoothness over log regular schemes), and its saturation is finite over the ordinary fibre product; the further alteration degree comes from the base-change alteration, not from a finite map to X″ without base change. Apply monoidal desingularization (§PA.4.3) to get X′ regular with snc Z′ (Zariski log structure). At generic points the log structures are trivial, so the fs fibre product equals the ordinary one. By §PA.5.5a and the retained geometric integrality, each component above a maximal point y′ of Y′ has degree [κ(y′):k(Y″)] over X″, a P-number; saturation and monoidal modifications have generic degree 1. The same equality first makes X″ → X a P-alteration from Y″ → Y. Multiplication of these degrees gives that X′ → X is a projective P-alteration. In the proper sense the base alterations supplied by universal P-resolvability, and by the induction hypothesis in that sense, are proper; a is then a composite of proper and projective P-alterations, and b, built from base changes of base alterations, proper transforms and projective modifications, is a proper P-alteration (§PA.5.6, proper variant).
 
-(temkin17, Theorem 4.3.1(ii) and proof, pp. 123–124 (temkin17 line 1078); ilo14, Exposé X, Theorem 3.5 and proof, arXiv v1 pp. 162–165 (ilo14 line 7486).)
+(temkin17, Theorem 4.3.1(ii) and proof, pp. 123–124; ilo14, Exposé X, Theorem 3.5 and proof, arXiv v1 pp. 162–165.)
 
 For P = {ℓ}′ and ℓ invertible on S this is ILO X Theorem 3.5(ii). For S = Spec Q (char(S) = ∅, P = ∅) the generic degrees are 1; for integral schemes the alterations are projective modifications, giving desingularization of morphisms of Q-varieties. For f = id_S with S regular and Z an snc support, a = b = id, W′ = Z′ = Z.
 
-*Needs:* §PA.5.5a; §PA.0.9; §PA.0.4; §PA.0.7; §PA.0.8; §PA.0.5; §PA.5.6; §PA.4.7; §PA.4.3; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.2 (Log fiber products); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Log smoothness over log regular schemes); TauCetiRoadmap.SchemeAndStackFoundations §0.9, noetherian approximation and finite-presentation descent; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
+*Needs:* §5.5a; §0.9; §0.4; §0.7; §0.8; §0.5; §5.6; §4.7; §4.3; TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.2 (Log fiber products); TauCetiRoadmap.CrystallineCohomology CR.5:log-algebra.4 (Log smoothness over log regular schemes); TauCetiRoadmap.SchemeAndStackFoundations §0.9, noetherian approximation and finite-presentation descent; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
 
 ### 6.2 Inheritance of universal P-resolvability
 
@@ -1381,11 +1381,11 @@ Work under these precise hypotheses: As in §PA.6.1.
 
 One proof route is as follows. Let Y → X be an alteration and Z ⊆ Y nowhere dense closed. Y → S is maximally dominating of finite type (an alteration is proper and maximally dominating). blow up Y along Z; Bl_Z Y → Y is a projective modification and the preimage of Z is the support D of an effective Cartier divisor. Apply §PA.6.1 to Bl_Z Y → S and D: b : Y′ → Bl_Z Y is a projective P-alteration with Y′ regular and b⁻¹(D) ⊆ Z′ snc. b⁻¹(D) is the support of an effective Cartier divisor on the regular Y′ (b is maximally dominating, so local equations stay nonzerodivisors), contained in the snc support Z′; by §PA.0.8 it is an snc support. The composite Y′ → Y is a projective P-alteration (composites of projective morphisms over a noetherian base; degrees multiply). In the proper sense, §PA.6.1 gives b proper, and the composite with the projective Bl_Z Y → Y is a proper P-alteration.
 
-(temkin17, Theorem 4.3.1(i), p. 123 (temkin17 line 1078); ilo14, Exposé X, proof of Theorem 3.5, first paragraph, arXiv v1 p. 162 (ilo14 line 7486).)
+(temkin17, Theorem 4.3.1(i), p. 123; ilo14, Exposé X, proof of Theorem 3.5, first paragraph, arXiv v1 p. 162.)
 
 Spec of a field is universally P-resolvable for every P, so every scheme of finite type over a field k is universally P-resolvable for every P ∋ char k. Without the blow-up the argument fails: for S = X = Y = Spec of a regular two-dimensional excellent local ring, Z the closed point, the identity with W′ = Z′ = V(xy) satisfies the conclusion of §PA.6.1, but b⁻¹(Z) is a point, not an snc support.
 
-*Needs:* §PA.6.1; §PA.0.9; §PA.0.8; §PA.0.3; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.StableReduction Layer 4.
+*Needs:* §6.1; §0.9; §0.8; §0.3; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.StableReduction Layer 4.
 
 ### 6.3 Separable desingularization over a perfect field
 
@@ -1395,11 +1395,11 @@ Work under these precise hypotheses: S = Spec k, k perfect; P ∋ char k (any P 
 
 One proof route is as follows. In the proof of §PA.6.1, Step 5 needs no inseparable alteration over an infinite perfect field (Bertini, SchemeAndStackFoundations §4.13 bertini_smoothness), and Step 4 passes from a finite field to an infinite P-extension, still perfect. In the relative-curve step use the separable alternative of §PA.5.6, whose Step 4 uses separable tame distillation (§PA.3.7); the auxiliary base Y after the constants replacement of §PA.5.5a is universally separably P-resolvable by induction. Smooth generic curves have finite separable constant fields, so this replacement adds no inseparable source extension. Over S = Spec k the statement is proved inside the same induction on relative dimension: the base alterations produced at each stage are those of the perfect-field statement in lower relative dimension, hence isomorphisms, and the relative-curve step uses its separable alternative, so a = id and b is separable.
 
-(temkin17, Theorem 4.3.1(iii), p. 123 (temkin17 line 1094); ilo14, Exposé X, Theorem 3.5(iii) and Remark 3.5.1, arXiv v1 pp. 162–165 (ilo14 line 7486).)
+(temkin17, Theorem 4.3.1(iii), p. 123; ilo14, Exposé X, Theorem 3.5(iii) and Remark 3.5.1, arXiv v1 pp. 162–165.)
 
 For k = F_p and P = {p}: every F_p-variety has a separable projective p-power-degree alteration by a smooth F_p-variety with snc boundary.
 
-*Needs:* §PA.6.1; §PA.3.7; §PA.5.6; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
+*Needs:* §6.1; §3.7; §5.6; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
 
 ### 6.4 Desingularization by char(X)-alterations
 
@@ -1409,7 +1409,7 @@ Work under these precise hypotheses: X → S of finite type; S noetherian, quasi
 
 One proof route is as follows. Replace X by the disjoint union of its irreducible components with reduced structure (an alteration of X, so resolving it suffices) and treat each separately; each maps dominantly, hence maximally dominantly, to the closure of its image in S, which is again noetherian, quasi-excellent and of dimension ≤ 3. Then replace S by an open subscheme containing the image of X with char(S) = char(X): char(S) ∖ char(X) is finite for a dominant finite-type map (§PA.0.1), and take the complement of the fibres over those primes. Closures of images and open subschemes keep the hypotheses of (i) and of (ii). S is universally resolvable: in (i) in the projective sense (§PA.0.10 for dim S ≤ 1, §PA.0.11 for dim S ≤ 2), in (ii) in the proper sense (§PA.0.12); hence S is universally char(S)-resolvable in that sense. By §PA.6.2 with P = char(S) = char(X), X is universally char(X)-resolvable in the same sense; apply it to the alteration id_X. Over a perfect field use §PA.6.3.
 
-(temkin17, Theorem 1.2.5, p. 99; proof §4.3.2, p. 124 (temkin17 line 108); temkin17, Remark 1.2.6(i), p. 99 (temkin17 line 108).)
+(temkin17, Theorem 1.2.5, p. 99; proof §4.3.2, p. 124; temkin17, Remark 1.2.6(i), p. 99.)
 
 **Checks.**
 
@@ -1419,7 +1419,7 @@ One proof route is as follows. Replace X by the disjoint union of its irreducibl
 
 For integral X of finite type over Q, char(X) = ∅ and b is a projective modification; for general X it is a degree-one alteration of the reduced components. For X regular and Z an snc support, b = id works; for X a surface over F_p, b has p-power degree.
 
-*Needs:* §PA.6.2; §PA.6.3; §PA.0.1; §PA.0.10; §PA.0.11; §PA.0.12; §PA.0.9.
+*Needs:* §6.2; §6.3; §0.1; §0.10; §0.11; §0.12; §0.9.
 
 ### 6.5 Desingularization of morphisms by char(S)-alterations
 
@@ -1429,7 +1429,7 @@ Work under these precise hypotheses: f maximally dominating of finite type; X se
 
 One proof route is as follows. S is universally char(S)-resolvable, in the projective sense under (i) and in the proper sense under (ii), by the argument of §PA.6.4 (Temkin §4.3.2): work componentwise, replace T by the closure of the image of S and then by an open subscheme containing it with char(T) = char(S); T is universally resolvable (§PA.0.10 and §PA.0.11 under (i), §PA.0.12 under (ii)), and §PA.6.2 applies to S → T with P = char(T). Apply §PA.6.1 with P = char(S), in its proper variant under (ii); f′ is pseudo-projective, and quasi-projective because X′ is separated, b being proper over the separated X (§PA.0.5). (iii) is §PA.6.3.
 
-(temkin17, Theorem 1.2.9, p. 100; §4.3.3, p. 124 (temkin17 line 149).)
+(temkin17, Theorem 1.2.9, p. 100; §4.3.3, p. 124.)
 
 **Checks.**
 
@@ -1439,7 +1439,7 @@ One proof route is as follows. S is universally char(S)-resolvable, in the proje
 
 For S = Spec k and X a variety, (i) gives X′ smooth with relative snc boundary over each field component k′ of S′, by the local forms of PA.4. If k is perfect, (iii) permits S′ = Spec k.
 
-*Needs:* §PA.6.1; §PA.6.2; §PA.6.3; §PA.0.12; §PA.0.5; §PA.6.4.
+*Needs:* §6.1; §6.2; §6.3; §0.12; §0.5; §6.4.
 
 ### 6.6 Refinement: char(X)-alterations of the source
 
@@ -1449,11 +1449,11 @@ Work under these precise hypotheses: As in §PA.6.5.
 
 The source-relative condition is part of this target: for every maximal point of X′ with field L, let F be the field of its image in X and E the field of its image in S′, in their specified embeddings into L. Then the field of the reduced scheme-theoretic image is the compositum F E ⊆ L, and [L:F E] must be a char(X)-number. This is a different degree from [L:F]. Prove this source-relative assertion along with the logarithmic induction of §PA.6.1, using the char(X) form of §PA.5.6 over the active open of the base and §PA.5.5a at each curve-base change. Temkin Remark 4.3.4 states this stronger target but gives only an outline; its last base-change step alone does not prove componentwise prime support. The target here includes the compositum degree assertion, rather than a general base-change preservation assertion.
 
-(temkin17, Remark 4.3.4, p. 124 (temkin17 line 1121).)
+(temkin17, Remark 4.3.4, p. 124.)
 
 If char(X) = char(S) the refinement is the theorem itself.
 
-*Needs:* §PA.6.5; §PA.6.2; §PA.0.1; §PA.4.3; §PA.5.5a; §PA.5.6; Mathlib `AlgebraicGeometry.Scheme.Hom.image`.
+*Needs:* §6.5; §6.2; §0.1; §4.3; §5.5a; §5.6; Mathlib `AlgebraicGeometry.Scheme.Hom.image`.
 
 ### 6.7 Gabber's prime-to-ℓ alteration theorem over a field
 
@@ -1463,11 +1463,11 @@ Work under these precise hypotheses: k a field; ℓ ≠ char k; X separated of f
 
 One proof route is as follows. Use the uniform equivariant construction of ILO X §§2.2–2.3, or the morphism theorem with P = {ℓ}′ and the field base, using its §PA.5.5a constants reduction before the relative-curve base changes. In the integral case one may select a component of the regular zero-dimensional base S′ = Spec k′. For reducible X use the simultaneous construction, retaining all target components; selecting one base component without a domination argument would lose surjectivity. The Cartier-boundary reduction makes h⁻¹(Z) a union of boundary components; the field local form gives smoothness and relative snc boundary. No common extension is justified merely by multiplying prime-to-ℓ degrees.
 
-(ilo14, Exposé X, Theorem 2.1 and proof §2.3, arXiv v1 pp. 149–152 (ilo14 line 6790); ilo14, Exposé X, §3.5.3, arXiv v1 pp. 165–166 (ilo14 line 7691).)
+(ilo14, Exposé X, Theorem 2.1 and proof §2.3, arXiv v1 pp. 149–152; ilo14, Exposé X, §3.5.3, arXiv v1 pp. 165–166.)
 
 Taking ℓ = 2 and k = F_3, every F_3-variety has an odd-degree alteration by a smooth variety over an odd-degree extension of F_3. If char k = 0 one may instead take P = ∅ in §PA.6.1 (char(Spec k) = ∅ and Spec k is universally resolvable), which gives k′ = k and generic degrees 1; for integral X, h is a projective modification.
 
-*Needs:* §PA.6.1; §PA.6.2; §PA.0.9; §PA.4.8; §PA.0.4.
+*Needs:* §6.1; §6.2; §0.9; §4.8; §0.4.
 
 ### 6.8 Gabber's prime-to-ℓ alteration theorem over a one-dimensional base
 
@@ -1477,11 +1477,11 @@ Work under these precise hypotheses: S separated integral noetherian excellent r
 
 One proof route is as follows. Use ILO X §§2.5–2.6, or the morphism theorem over the universally resolvable one-dimensional base with P = {ℓ}′, retaining its §PA.5.5a geometric-integrality condition in the curve step. For integral X choose a dominating component: the regular one-dimensional S′ is proper and quasi-finite over S, hence finite and the normalization in its generic field. For reducible X keep the simultaneous construction, not a component that misses an irreducible component of X. Set Σ to the finite vertical boundary and separate the horizontal divisor T̃ from the total logarithmic boundary; the chart of §PA.4.8 gives (i)–(iii).
 
-(ilo14, Exposé X, Theorem 2.4 and proof §2.6, arXiv v1 pp. 152–155 (ilo14 line 6985); ilo14, Exposé X, §3.5.3, arXiv v1 pp. 165–166 (ilo14 line 7691).)
+(ilo14, Exposé X, Theorem 2.4 and proof §2.6, arXiv v1 pp. 152–155; ilo14, Exposé X, §3.5.3, arXiv v1 pp. 165–166.)
 
 For S = Spec Z_p and ℓ ≠ p, the regular strict semistable model xy = p is already in the required local form with Σ = {(p)}, exponents (1,1) and empty horizontal boundary.
 
-*Needs:* §PA.6.1; §PA.0.10; §PA.4.8; §PA.0.4.
+*Needs:* §6.1; §0.10; §4.8; §0.4.
 
 ### 6.9 Prime-to-ℓ alterations of varieties with snc boundary
 
@@ -1491,11 +1491,11 @@ Work under these precise hypotheses: X separated integral of finite type over L;
 
 One proof route is as follows. Apply §PA.6.7 to X and Z = Y (nowhere dense since X is integral) and take a connected component X′ of X̃; it dominates X (h is maximally dominating) with degree prime to ℓ, π = `h|_{X′}` is proper and surjective, and π⁻¹(Y)_red is a union of components of the relative snc divisor. L′ := k′ has degree prime to ℓ; X′ is smooth and quasi-projective over L′.
 
-(jannsen16, Theorem 2.11, p. 24 (jannsen16 line 1052); ilo14, Exposé X, Theorem 2.1, arXiv v1 p. 149 (ilo14 line 6790).)
+(jannsen16, Theorem 2.11, p. 24; ilo14, Exposé X, Theorem 2.1, arXiv v1 p. 149.)
 
 For Y = ∅ the statement gives a smooth quasi-projective X′ of degree prime to ℓ over X. Jannsen's Hasse-principle proof restricts cohomology classes along π; injectivity of restriction on ℓ-primary coefficients is the reason for the degree condition.
 
-*Needs:* §PA.6.7.
+*Needs:* §6.7.
 
 ### 6.10 Odd-degree regular alterations of models over a henselian DVR
 
@@ -1505,11 +1505,11 @@ Work under these precise hypotheses: R excellent henselian DVR, residue characte
 
 One proof route is as follows. 2 is invertible on S (it is a unit of R since the residue characteristic is not 2). Apply §PA.6.8 with ℓ = 2 and Z = ∅: η′/η of odd degree, S′ the normalization of S in η′ (a DVR: R is henselian), h : X̃ → X a projective 2′-alteration with X̃ regular and quasi-projective over S′. Take an integral component Y of X̃ (degree odd); Y is projective over S as h and X are, hence proper over the separated S′, and quasi-projective over S′, hence projective over S′.
 
-(dp23, Proposition 3.4 and its proof, arXiv v2 pp. 8–9 (dp23 line 374); ilo14, Exposé X, Theorem 2.4 and proof 2.6, arXiv v1 pp. 152–155 (ilo14 line 6985).)
+(dp23, Proposition 3.4 and its proof, arXiv v2 pp. 8–9; ilo14, Exposé X, Theorem 2.4 and proof 2.6, arXiv v1 pp. 152–155.)
 
 For X already regular, h = id and η′ = Frac(R). An alteration of even degree, such as the base change to a ramified quadratic extension, does not satisfy the conclusion: the odd-degree condition is what keeps mod-2 restriction maps injective.
 
-*Needs:* §PA.6.8.
+*Needs:* §6.8.
 
 ### 6.11 de Jong's equivariant (Galois) alteration theorem
 
@@ -1519,11 +1519,11 @@ Work under these precise hypotheses: k algebraically closed; X a variety over k;
 
 One proof route is as follows. Follow the proof of de Jong's Theorem 4.1 (SchemeAndStackFoundations §4.19) equivariantly: reduce to X projective, Z a divisor and X normal (dJ96 7.7–7.9). Apply the fibration lemma dJ96 4.11 to X/G and the branch locus, take the G-equivariant fibration of X, use dJ96 Lemma 4.13 for the three-point divisor, and the equivariant stable curve and nodal resolution steps (dJ96 7.10–7.16, SchemeAndStackFoundations §4.18), with G-strict normal crossings (dJ96 7.1–7.2).
 
-(dejong96, Theorem 7.3, p. 88; proof 7.5–7.16, pp. 88–90 (dejong96 line 1447); temkin17, §1.1.1, p. 98 (temkin17 line 43).)
+(dejong96, Theorem 7.3, p. 88; proof 7.5–7.16, pp. 88–90; temkin17, §1.1.1, p. 98.)
 
 For G = 1 this is de Jong's Theorem 4.1 over an algebraically closed field with a Galois alteration.
 
-*Needs:* §PA.3.2; §PA.3.1; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
+*Needs:* §3.2; §3.1; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
 
 ### 6.11a Rumely's theorem: integral points after a finite extension
 
@@ -1531,9 +1531,9 @@ Let R be an excellent Dedekind ring with fraction field K such that (a) for ever
 
 Work under these precise hypotheses: R excellent Dedekind with (a) and (b); f separated, of finite type and surjective; X irreducible with geometrically irreducible generic fibre.
 
-One proof route is as follows. The equivalence of the two conclusions is the valuative criterion of properness in one direction and, in the other, the factorization of a point over the integral closure of R in an algebraic closure through a subring finite over R, whose image is closed because X is separated (moretbailly89 Lemma 1.3). For the existence, Moret-Bailly's proof reduces to X quasi-projective and integral by Chow's lemma (moretbailly89 1.10), then to relative dimension one by a Bertini argument (moretbailly89 Lemma 3.1.2), and chooses a relative compactification j : X → X̄ with X̄ normal, projective and flat over B (moretbailly89 §3.2, line 314). Moret-Bailly works on the normal surface X̄, where a positive multiple of every Weil divisor is Cartier because the local Picard groups at its finitely many singular points are torsion (moretbailly89 Lemma 3.3 and Théorème 2.8, lines 239 and 321), and names resolution of singularities as the alternative (moretbailly89 §1.11, line 116). Take that alternative. X̄ is excellent of dimension at most two, so §PA.0.11, with the identity alteration and Z = ∅, gives a regular scheme X̃ with a projective modification π : X̃ → X̄; X̃ is integral, since π is an isomorphism over a dense open of X̄ whose preimage is dense, and projective and flat over B. The generic fibre X̃_K → X̄_K is a proper birational morphism of integral curves onto the normal, hence regular, curve X̄_K, so it is an isomorphism and X̃_K is geometrically irreducible. The inverse image π⁻¹(X) is open and dense in X̃ and surjective over B, and a B-morphism Spec R′ → π⁻¹(X) composed with π is a B-morphism Spec R′ → X. It therefore suffices to prove the theorem for π⁻¹(X) ⊆ X̃; from here on X̄ denotes this regular model and X its open subscheme. On X̄ every Weil divisor is Cartier (the lemma below), and the pairing of a line bundle with a vertical integral curve C over a closed point b of B is the degree of its restriction to C, SchemeAndStackFoundations §5.9’s relative intersection pairing (moretbailly89 §3.5, line 345). The boundary Z = X̄ ∖ X has vertical part V containing no fibre, since X → B is surjective, and the fibres of X̄ → B are connected: X̄ is normal, so its Stein factorization (SchemeAndStackFoundations §4.9) is the spectrum of the integral closure of R in H⁰(X̄_K, O), a purely inseparable extension of K because X̄_K is geometrically irreducible, whose spectrum is a universal homeomorphism onto B. Hence the intersection form on the vertical divisors over a closed point, negative semidefinite with kernel spanned by the fibre, is negative definite on the divisors supported in V: this is Zariski's lemma, AlgebraicModuliForArithmeticGeometryPartII §4.6, applied over that Stein factorization through the reduction below (moretbailly89 §§3.5–3.6 and Lemma 3.7, lines 365 and 377). Steps I–VI then run on the regular model: extend a divisor of the ample H_K to a Weil, hence Cartier, divisor D on X̄, choose a vertical rational divisor A with (D + A) · C = 0 for every component C of V and positive on the other fibre components, which the nondegenerate form allows, and clear denominators to the Cartier divisor n₀(D + A) (Steps I–II); from negative definiteness obtain an effective Cartier divisor D₂ with support the whole boundary Z, a multiple of the horizontal part plus a divisor supported in V, with D₂ · C < 0 for every component C of V (Steps III–IV); thicken it to a Cartier divisor D₃ with Pic(nD₃) ≅ Pic(D₃) for all n > 0 by Serre vanishing on D₂ (Step V); and apply the boundary Picard theorem to the restriction of the adjusted line bundle to D₃, whose degree on every proper vertical component is zero, to make a positive power trivial there and extend a section of H_K (Step VI; moretbailly89 Proposition 3.8, lines 386–438). Rumely's original proof, for rings of algebraic integers, uses capacity theory.
+One proof route is as follows. The equivalence of the two conclusions is the valuative criterion of properness in one direction and, in the other, the factorization of a point over the integral closure of R in an algebraic closure through a subring finite over R, whose image is closed because X is separated (moretbailly89 Lemma 1.3). For the existence, Moret-Bailly's proof reduces to X quasi-projective and integral by Chow's lemma (moretbailly89 1.10), then to relative dimension one by a Bertini argument (moretbailly89 Lemma 3.1.2), and chooses a relative compactification j : X → X̄ with X̄ normal, projective and flat over B (moretbailly89 §3.2). Moret-Bailly works on the normal surface X̄, where a positive multiple of every Weil divisor is Cartier because the local Picard groups at its finitely many singular points are torsion (moretbailly89 Lemma 3.3 and Théorème 2.8), and names resolution of singularities as the alternative (moretbailly89 §1.11). Take that alternative. X̄ is excellent of dimension at most two, so §PA.0.11, with the identity alteration and Z = ∅, gives a regular scheme X̃ with a projective modification π : X̃ → X̄; X̃ is integral, since π is an isomorphism over a dense open of X̄ whose preimage is dense, and projective and flat over B. The generic fibre X̃_K → X̄_K is a proper birational morphism of integral curves onto the normal, hence regular, curve X̄_K, so it is an isomorphism and X̃_K is geometrically irreducible. The inverse image π⁻¹(X) is open and dense in X̃ and surjective over B, and a B-morphism Spec R′ → π⁻¹(X) composed with π is a B-morphism Spec R′ → X. It therefore suffices to prove the theorem for π⁻¹(X) ⊆ X̃; from here on X̄ denotes this regular model and X its open subscheme. On X̄ every Weil divisor is Cartier (the lemma below), and the pairing of a line bundle with a vertical integral curve C over a closed point b of B is the degree of its restriction to C, SchemeAndStackFoundations §5.9’s relative intersection pairing (moretbailly89 §3.5). The boundary Z = X̄ ∖ X has vertical part V containing no fibre, since X → B is surjective, and the fibres of X̄ → B are connected: X̄ is normal, so its Stein factorization (SchemeAndStackFoundations §4.9) is the spectrum of the integral closure of R in H⁰(X̄_K, O), a purely inseparable extension of K because X̄_K is geometrically irreducible, whose spectrum is a universal homeomorphism onto B. Hence the intersection form on the vertical divisors over a closed point, negative semidefinite with kernel spanned by the fibre, is negative definite on the divisors supported in V: this is Zariski's lemma, AlgebraicModuliForArithmeticGeometryPartII §4.6, applied over that Stein factorization through the reduction below (moretbailly89 §§3.5–3.6 and Lemma 3.7). Steps I–VI then run on the regular model: extend a divisor of the ample H_K to a Weil, hence Cartier, divisor D on X̄, choose a vertical rational divisor A with (D + A) · C = 0 for every component C of V and positive on the other fibre components, which the nondegenerate form allows, and clear denominators to the Cartier divisor n₀(D + A) (Steps I–II); from negative definiteness obtain an effective Cartier divisor D₂ with support the whole boundary Z, a multiple of the horizontal part plus a divisor supported in V, with D₂ · C < 0 for every component C of V (Steps III–IV); thicken it to a Cartier divisor D₃ with Pic(nD₃) ≅ Pic(D₃) for all n > 0 by Serre vanishing on D₂ (Step V); and apply the boundary Picard theorem to the restriction of the adjusted line bundle to D₃, whose degree on every proper vertical component is zero, to make a positive power trivial there and extend a section of H_K (Step VI; moretbailly89 Proposition 3.8). Rumely's original proof, for rings of algebraic integers, uses capacity theory.
 
-(moretbailly89, Théorème 1.7 (Rumely), Lemma 1.3 and §§1.9–1.10, pp. 161–163 (moretbailly89 lines 42, 81, 89, 95); Théorème 2.3, p. 165 (moretbailly89 line 188); proof §3, pp. 168–172 (moretbailly89 line 291).)
+(moretbailly89, Théorème 1.7 (Rumely), Lemma 1.3 and §§1.9–1.10, pp. 161–163; Théorème 2.3, p. 165; proof §3, pp. 168–172.)
 
 For this regular-model route, Zariski's lemma is consumed from AlgebraicModuliForArithmeticGeometryPartII §4.6 and not restated; prove here only the reduction of the route to it. Let R′ = H⁰(X̄, O), the integral closure of R in K′ = H⁰(X̄_K, O), a purely inseparable finite extension of K by the geometric irreducibility of X̄_K. R′ is finite over R and a Dedekind domain because R is excellent (SchemeAndStackFoundations §0.20), B′ = Spec R′ → B is a universal homeomorphism, and f′ : X̄ → B′ is the Stein factorization of X̄ → B (SchemeAndStackFoundations §4.9), so that `O_{B′}` = f′_*O_X̄, and f′ is proper and flat, X̄ being integral and dominant over a Dedekind scheme. Let b′ be the unique point of B′ over the closed point b, d = [κ(b′) : κ(b)] its residue degree and e its ramification index. Then X̄_b = e `X̄_{b′}` as Cartier divisors, so the two fibres have the same components C_1, …, C_n with multiplicities differing by the factor e. For i ≠ j the local formula of SchemeAndStackFoundations §5.9 gives `(C_i · C_j)_b = d (C_i · C_j)_{b′}`, since every local term carries [κ(P) : κ(b)] = d [κ(P) : κ(b′)] times the same length; the self-intersections are determined from the off-diagonal entries by `(X̄_b · C_i)_b = 0` and `(X̄_{b′} · C_i)_{b′} = 0`, each the degree on C_i of a line bundle pulled back from a point, so they differ by the same factor d. The form over b is therefore d times the form over b′ on the vertical divisors over b, and §4.6 for f′ at b′ gives negative definiteness over b on the span of every proper subset of the components. For each closed point b the components of V over b form such a proper subset, because V contains no fibre. *Needs:* TauCetiRoadmap.AlgebraicModuliForArithmeticGeometryPartII §4.6 (Zariski's lemma); TauCetiRoadmap.SchemeAndStackFoundations §0.20 (finite normalization), §4.9 (Stein factorization) and §5.9 (relative intersection pairing and its local formula); TauCetiRoadmap.StableReduction Layer 4 (negative semidefinite intersection matrix); the geometric irreducibility of X̄_K established in the route above.
 
@@ -1544,7 +1544,7 @@ For this regular-model route, Zariski's lemma is consumed from AlgebraicModuliFo
 - The factor e changes multiplicities, not definiteness: for R = `F_p[[t]]`, R′ = `F_p[[t^{1/p}]]`, so that e = p and d = 1, and X̄ = `P¹_{R′}`, the fibre X̄_b = p `X̄_{b′}` has one component C of multiplicity p over b and 1 over b′, (C · C) = 0 over both, and the only proper subset of components is empty; the multiplicity vector of §4.6 is that of f′, not of X̄ → B, which is why only the definiteness statement and not the kernel vector is transported.
 - On the blow-up of `P¹_R` at a κ(b)-rational point of its special fibre, over a discrete valuation ring R with uniformizer π, the model is Spec R[u, v]/(uv − π) near the node, K′ = K and d = e = 1, the fibre is C + E with matrix [[−1, 1], [1, −1]], and the form is −1 on either one-component subset and 0 on the whole fibre, as §4.6 states.
 
-For this regular-model route, prove also the following lemma on Weil divisors. Let Y be a regular noetherian integral scheme of dimension at most two. Then every Weil divisor on Y is the divisor of a Cartier divisor, and SchemeAndStackFoundations §3.4’s `classGroup_picard_locallyFactorial` identifies Cl(Y) with Pic(Y). One proof route is as follows. It suffices that each prime divisor be locally principal at every point of its closure. At a point of codimension one the local ring is a discrete valuation ring, and the prime is generated by a uniformizer. At a closed point of codimension two the local ring A is regular of dimension two, hence Cohen–Macaulay of depth two (SchemeAndStackFoundations §§0.16–0.18); for a height-one prime p, the quotient A/p is a one-dimensional domain, of depth one, so `depth_shortExact` (§0.17) applied to 0 → p → A → A/p → 0 gives depth p = 2, and p is a maximal Cohen–Macaulay module, hence free by `IsRegularLocalRing.free_of_isCohenMacaulay` (PurityOfBranchLocus §0.3); a free ideal of a domain has rank one, because two elements a, b of it satisfy b·a − a·b = 0, so p = (a). Regular local rings of every dimension are factorial (stacks, More on Algebra, Lemma 15.123.2, Tag 0AG0 (stacks, More on Algebra line 17399)); only the two-dimensional case is proved and used here.
+For this regular-model route, prove also the following lemma on Weil divisors. Let Y be a regular noetherian integral scheme of dimension at most two. Then every Weil divisor on Y is the divisor of a Cartier divisor, and SchemeAndStackFoundations §3.4’s `classGroup_picard_locallyFactorial` identifies Cl(Y) with Pic(Y). One proof route is as follows. It suffices that each prime divisor be locally principal at every point of its closure. At a point of codimension one the local ring is a discrete valuation ring, and the prime is generated by a uniformizer. At a closed point of codimension two the local ring A is regular of dimension two, hence Cohen–Macaulay of depth two (SchemeAndStackFoundations §§0.16–0.18); for a height-one prime p, the quotient A/p is a one-dimensional domain, of depth one, so `depth_shortExact` (§0.17) applied to 0 → p → A → A/p → 0 gives depth p = 2, and p is a maximal Cohen–Macaulay module, hence free by `IsRegularLocalRing.free_of_isCohenMacaulay` (PurityOfBranchLocus §0.3); a free ideal of a domain has rank one, because two elements a, b of it satisfy b·a − a·b = 0, so p = (a). Regular local rings of every dimension are factorial (stacks, More on Algebra, Lemma 15.123.2, Tag 0AG0); only the two-dimensional case is proved and used here.
 
 **Checks for the lemma.**
 
@@ -1553,7 +1553,7 @@ For this regular-model route, prove also the following lemma on Weil divisors. L
 - For a fibre with two components meeting transversally in two points the matrix is [[−2, 2], [2, −2]], with kernel spanned by the whole fibre and restriction (−2) to either component; a boundary V consisting of one component therefore pairs negative definitely, as the adjustment of Steps III–IV requires, while the whole fibre would not.
 - For Y the spectrum of a discrete valuation ring, of dimension one, the only prime divisor is the closed point, generated by a uniformizer; class group and Picard group are both trivial and the codimension-two case of the route is empty.
 
-For this compactification route, prove the following intermediate boundary theorem. Let R be a Dedekind ring satisfying condition (T), meaning exactly (a) and (b) above; excellence is not required for this intermediate theorem. Let Z be a separated finite-type B-scheme, each of whose irreducible components is either horizontal and quasi-finite over B or a vertical curve over a closed point of B. Define Pic⁰(Z) as the subgroup of Pic(Z) whose restriction has degree zero on every proper vertical integral component. Then Pic⁰(Z) is torsion: for every class L in it there exists n > 0 with L^⊗n trivial (moretbailly89 §§2.1–2.2 and Théorème 2.3, pp. 164–165, moretbailly89 lines 175–189). This includes nonreduced Z. For a square-zero ideal I, the identification 1 + I ≅ (I,+) and the units exact sequence give H¹(Z,I) → Pic(Z) → Pic(Z/I) → H²(Z,I). Apply this along a nilpotent filtration to reduce to Z_red, then use normalization and the horizontal and vertical component cases. For a proper normal vertical curve, viewed over its field of constants, degree-zero line bundles inject into the rational points of its Jacobian (SchemeAndStackFoundations §3.6); each point is defined over a finite field and therefore has finite order (moretbailly89 §§2.4–2.6, moretbailly89 lines 192–242). In the horizontal case, condition (T)(a) applies to integral closures even when they are not finite over R; finite normalization is used where the Nagata hypotheses hold. The boundary D₃ in Proposition 3.8 Step VI is such a Z: it is a Cartier thickening supported on horizontal finite schemes and proper vertical curves, not the whole relative surface.
+For this compactification route, prove the following intermediate boundary theorem. Let R be a Dedekind ring satisfying condition (T), meaning exactly (a) and (b) above; excellence is not required for this intermediate theorem. Let Z be a separated finite-type B-scheme, each of whose irreducible components is either horizontal and quasi-finite over B or a vertical curve over a closed point of B. Define Pic⁰(Z) as the subgroup of Pic(Z) whose restriction has degree zero on every proper vertical integral component. Then Pic⁰(Z) is torsion: for every class L in it there exists n > 0 with L^⊗n trivial (moretbailly89 §§2.1–2.2 and Théorème 2.3, pp. 164–165). This includes nonreduced Z. For a square-zero ideal I, the identification 1 + I ≅ (I,+) and the units exact sequence give H¹(Z,I) → Pic(Z) → Pic(Z/I) → H²(Z,I). Apply this along a nilpotent filtration to reduce to Z_red, then use normalization and the horizontal and vertical component cases. For a proper normal vertical curve, viewed over its field of constants, degree-zero line bundles inject into the rational points of its Jacobian (SchemeAndStackFoundations §3.6); each point is defined over a finite field and therefore has finite order (moretbailly89 §§2.4–2.6). In the horizontal case, condition (T)(a) applies to integral closures even when they are not finite over R; finite normalization is used where the Nagata hypotheses hold. The boundary D₃ in Proposition 3.8 Step VI is such a Z: it is a Cartier thickening supported on horizontal finite schemes and proper vertical curves, not the whole relative surface.
 
 The API of this subgroup records the following facts.
 
@@ -1576,7 +1576,7 @@ The API of this subgroup records the following facts.
 - For X = Spec Z[1/2] → Spec Z, f is not surjective and no integral point exists over any R′: a morphism Spec R′ → Spec Z[1/2] over Spec Z would make 2 a unit in R′, but R′ has a maximal ideal over 2. Surjectivity cannot be dropped.
 - For X = A¹_R the conclusion holds with K′ = K and the zero section; the hypotheses only matter when X has no section over R itself, as for the conic x² + y² = −1 over Z, which has points over Z[i].
 
-*Needs:* the boundary theorem of §PA.6.11a; the reduction to Zariski's lemma and the Weil-divisor lemma of §PA.6.11a; TauCetiRoadmap.AlgebraicModuliForArithmeticGeometryPartII §4.6 (Zariski's lemma); §PA.0.11 (the regular projective model); TauCetiRoadmap.SchemeAndStackFoundations §4.9 (Stein factorization), §§0.9, 0.16–0.21 (regular implies Cohen–Macaulay, `depth_shortExact`), §§2.4, 2.6, 2.11, §§3.3–3.4 (`classGroup_picard_locallyFactorial`), §3.6 and §5.9 (relative intersection pairing); TauCetiRoadmap.PurityOfBranchLocus §0.3 (`IsRegularLocalRing.free_of_isCohenMacaulay`); TauCetiRoadmap.StableReduction Layer 4 (negative semidefinite intersection matrix); TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
+*Needs:* the boundary theorem of §6.11a; the reduction to Zariski's lemma and the Weil-divisor lemma of §PA.6.11a; TauCetiRoadmap.AlgebraicModuliForArithmeticGeometryPartII §4.6 (Zariski's lemma); §0.11 (the regular projective model); TauCetiRoadmap.SchemeAndStackFoundations §4.9 (Stein factorization), §§0.9, 0.16–0.21 (regular implies Cohen–Macaulay, `depth_shortExact`), §§2.4, 2.6, 2.11, §§3.3–3.4 (`classGroup_picard_locallyFactorial`), §3.6 and §5.9 (relative intersection pairing); TauCetiRoadmap.PurityOfBranchLocus §0.3 (`IsRegularLocalRing.free_of_isCohenMacaulay`); TauCetiRoadmap.StableReduction Layer 4 (negative semidefinite intersection matrix); TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20.
 
 ### 6.11b Sections and linear projections over a global Dedekind base
 
@@ -1586,7 +1586,7 @@ Work under these precise hypotheses: K a global field; R ⊆ K Dedekind with fra
 
 One proof route is as follows. If R = K, sections over finite extensions are closed points of the smooth locus, and the projection exists over a finite extension because the open set of admissible linear subspaces is nonempty. Otherwise R is a localization of the ring of integers of K or of the coordinate ring of a smooth affine curve over a finite field, so R is excellent and satisfies the hypotheses of §PA.6.11a. Over a dense open U ⊆ S the fibres are geometrically irreducible; after a finite extension the geometric components of the finitely many other fibres are defined over their residue fields. For a component C of a fibre X_s, §PA.6.11a applied to sm(X/S) ∖ (X_s ∖ C), which is irreducible with geometrically irreducible generic fibre and surjective over S because sm(X/S) is dense in every fibre, gives a section through C after a finite extension; removing the images of the sections already chosen keeps these properties, since the fibres have positive dimension, so the sections can be taken pairwise disjoint. For (b), use the open subscheme V of full-rank (d+1)×(N+1) matrices whose projective kernels miss X and the projective tangent spaces along the σ_i. Every geometric fibre is a nonempty open subset of affine matrix space, hence geometrically irreducible: a general centre of dimension N−d−1 misses X and the finitely many tangent d-planes. Thus V is integral, its generic fibre is geometrically irreducible and it surjects onto S. §PA.6.11a supplies a matrix over a finite extension. Its specified surjection O^(N+1) → O^(d+1) defines the projection to P^d, with centre L the projectivization of the kernel. This projection is finite, since a positive-dimensional fibre would meet L, and étale at each σ_i, since it is unramified there between smooth schemes of the same relative dimension. Its non-étale locus meets each component of each fibre in a proper closed subset, because that component contains some σ_i(s′), so its image is a proper closed subset of each fibre of P^d, and the étale locus surjects onto S′.
 
-(dejong96, §8.1 and §8.6, pp. 91–92 (dejong96 lines 1545, 1582); moretbailly89, Théorème 1.7 and §1.9, pp. 162–163 (moretbailly89 lines 81, 89).)
+(dejong96, §8.1 and §8.6, pp. 91–92; moretbailly89, Théorème 1.7 and §1.9, pp. 162–163.)
 
 **Checks.**
 
@@ -1596,7 +1596,7 @@ One proof route is as follows. If R = K, sections over finite extensions are clo
 
 For X = P^d_S with its standard embedding (N = d), the linear subspace is empty, π is the identity, one section suffices because every fibre is irreducible, and S′ = S.
 
-*Needs:* §PA.6.11a; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.StableReduction Layer 2.
+*Needs:* §6.11a; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.StableReduction Layer 2.
 
 ### 6.12 de Jong's alteration theorem over a Dedekind base
 
@@ -1606,15 +1606,15 @@ Work under these precise hypotheses: K a global field; R ⊆ K Dedekind with fra
 
 One proof route is as follows. Reduce to X projective over S with Z the support of a divisor by Chow's lemma and blowing up Z, then make the generic fibre geometrically reduced and irreducible by a finite extension of K (dJ96 8.3–8.4). At the finitely many bad points choose finite extensions of the completed DVRs making the normalized special fibres generically reduced, and realise them all by one finite extension K′/K, which exists because K is a global field (dJ96 8.5). Then §PA.6.11b gives, after a further finite extension of the base, pairwise disjoint sections through the smooth locus meeting every component of every fibre and a finite projection to P^d_S étale over an open subscheme surjecting onto S (dJ96 8.6); §PA.6.11a gives a section of that étale locus over a finite extension, and the fibration and semistable-curve argument follows the trait case (dJ96 8.7–8.8, as in dJ96 6.13–6.16; SchemeAndStackFoundations §§4.18–4.20).
 
-(dejong96, §8.1 and Theorem 8.2, p. 91; proof 8.3–8.8, pp. 91–92 (dejong96 lines 1551, 1582, 1604); temkin17, §1.1.1, p. 98 (temkin17 line 43).)
+(dejong96, §8.1 and Theorem 8.2, p. 91; proof 8.3–8.8, pp. 91–92; temkin17, §1.1.1, p. 98.)
 
 For X smooth projective over S with Z = ∅, S₁ = S and φ₁ = id work.
 
-*Needs:* TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; §PA.0.3; §PA.6.11a; §PA.6.11b.
+*Needs:* TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; §0.3; §6.11a; §6.11b.
 
 ### Examples
 
-For X regular and Z snc the identity has degree 1. Over Q, char(X) = ∅ and an integral resolving alteration has degree 1. Over F₃, a char(X)-alteration has degree 3^n, hence odd; over a henselian trait with residue characteristic 3, the ℓ = 2 theorem also has odd degree without asserting separability (temkin17 line 108; ilo14 line 6985; dp23 line 374).
+For X regular and Z snc the identity has degree 1. Over Q, char(X) = ∅ and an integral resolving alteration has degree 1. Over F₃, a char(X)-alteration has degree 3^n, hence odd; over a henselian trait with residue characteristic 3, the ℓ = 2 theorem also has odd degree without asserting separability (temkin17, Theorem 1.2.5, p. 99; ilo14, Exposé X, Theorem 2.4, arXiv v1 p. 152; dp23, proof of Proposition 3.4, arXiv v2 pp. 8–9).
 
 ### Dependencies
 
@@ -1626,11 +1626,11 @@ Jannsen’s Hasse-principle argument for higher-dimensional fields consumes the 
 
 ## Worked examples
 
-For X = A²_k, Z = {0}, the identity and the enlarged boundary V(xy) give log smoothness over k but do not make the inverse image of Z a divisor: its codimension is 2. Blowing up Z first gives an exceptional P¹ of codimension 1; in the chart y = xv its support is x = 0. When a subsequent regular alteration carries this Cartier support into an snc boundary, the inverse image is a union of boundary components. This is the exact-boundary argument used both in the morphism theorem and in inheritance of resolvability (ilo14 X proof of Theorem 3.5, Step 3, p. 163, ilo14 line 7530).
+For X = A²_k, Z = {0}, the identity and the enlarged boundary V(xy) give log smoothness over k but do not make the inverse image of Z a divisor: its codimension is 2. Blowing up Z first gives an exceptional P¹ of codimension 1; in the chart y = xv its support is x = 0. When a subsequent regular alteration carries this Cartier support into an snc boundary, the inverse image is a union of boundary components. This is the exact-boundary argument used both in the morphism theorem and in inheritance of resolvability (ilo14 X proof of Theorem 3.5, Step 3, p. 163).
 
-For the A₁ toric surface uw = v², blowing up the monoidal ideal (u,w) has chart v² = u²s with s = w/u. The element v/u satisfies z² = s and is integral over the chart ring, but is not in it. Saturation adjoins z = v/u, producing the regular chart k[u,z], with v = uz and w = uz². Thus the ordinary and normalized blow-ups differ, even when the starting toric scheme is normal (ilo14 VIII Lemmas 3.4.3 and 3.4.6, pp. 110–111, ilo14 lines 4910, 4937).
+For the A₁ toric surface uw = v², blowing up the monoidal ideal (u,w) has chart v² = u²s with s = w/u. The element v/u satisfies z² = s and is integral over the chart ring, but is not in it. Saturation adjoins z = v/u, producing the regular chart k[u,z], with v = uz and w = uz². Thus the ordinary and normalized blow-ups differ, even when the starting toric scheme is normal (ilo14 VIII Lemmas 3.4.3 and 3.4.6, pp. 110–111).
 
-For an excellent henselian DVR R with residue characteristic 3 and integral projective flat X/R, the ℓ = 2 theorem yields generic degrees 2m+1, so multiplication by the degree acts as 1 on Z/2. A ramified quadratic base change has degree 2 and multiplication by the degree acts as 0 on Z/2; it cannot replace that alteration in the restriction–trace argument. Odd degree does not imply a separable function-field extension in positive characteristic (ilo14 X Theorem 2.4, pp. 152–155, ilo14 line 6985; dp23 proof of Proposition 3.4, pp. 8–9, dp23 line 374).
+For an excellent henselian DVR R with residue characteristic 3 and integral projective flat X/R, the ℓ = 2 theorem yields generic degrees 2m+1, so multiplication by the degree acts as 1 on Z/2. A ramified quadratic base change has degree 2 and multiplication by the degree acts as 0 on Z/2; it cannot replace that alteration in the restriction–trace argument. Odd degree does not imply a separable function-field extension in positive characteristic (ilo14 X Theorem 2.4, pp. 152–155; dp23 proof of Proposition 3.4, pp. 8–9).
 
 ## Scope and ownership
 
@@ -1639,13 +1639,13 @@ AdicCoefficientsAndComparisons Layer L5 uses alterations in scheme–v-sheaf com
 The following subjects have their own owners and are consumed here.
 
 - SchemeAndStackFoundations §§0.9, 0.16–0.21 supplies scheme limits, noetherian approximation, catenarity, excellence and finite normalization. Its §§4.11–4.20 supplies modifications, strict transforms, proper flattening, separated Chow, regularity, integral alterations, strict normal crossings divisors and de Jong’s field and trait theorems. The alteration and boundary notions here extend those integral/divisor carriers to reducible schemes and reduced supports; their integral and divisor specializations use the supplied objects. Its §2.20 supplies relative dualizing complexes of flat finitely presented morphisms, with uniqueness and arbitrary base change, on every curve of PA.5 including non-proper ones; its §5.9 supplies the relative intersection pairing on regular surfaces over Dedekind bases for §PA.6.11a.
-- Normalization in a finite function-field extension is Mathlib’s relative normalization, with finiteness and gap:normalization-finite-field-identification from SchemeAndStackFoundations §0.20. No normalization construction or second normal-scheme carrier is a target here.
+- Normalization in a finite function-field extension is Mathlib’s relative normalization, with finiteness from SchemeAndStackFoundations §0.20 and normality and the function field from the pinned libraries (From Mathlib, below). No normalization construction or second normal-scheme carrier is a target here.
 - EtaleCohomologyFoundations §F.0.A1 supplies decomposition and inertia groups of a normalization in a finite Galois extension; PA.3 extends them to finite group actions on arbitrary schemes.
 - PurityOfBranchLocus §0.3 supplies the Auslander–Buchsbaum formula and freeness of maximal Cohen–Macaulay modules over regular local rings; §PA.6.11a uses the latter for Weil divisors on regular surfaces and owns no homological algebra.
 - AlgebraicModuliForArithmeticGeometryPartII §4.6 supplies Zariski's lemma: on a regular two-dimensional scheme proper and flat over a regular one-dimensional scheme Z with O_Z = f_*O_S, the intersection form on the components of a fibre is negative semidefinite with radical spanned by the fibre and negative definite on every proper subset of the components. §PA.6.11a reduces its regular model to that statement through the Stein factorization and owns no intersection-form lemma.
 - LocalFieldsRamificationPartII GF.0–GF.6 supplies prime-supported integers and extensions, henselization, arbitrary-rank tame and unramified extensions, their tower, base-change and composition laws, Abhyankar's inequality, and both full and separable prime-supported closed-field tameness. The pointwise tameness export is consumed there; this roadmap owns its compact-set globalization.
-- CrystallineCohomology CR.5:log-algebra.1–4 supplies monoids, log structures, charts, fs fibre products, log smoothness, log regularity and logarithmic Abhyankar. The closed-subset log structure contract below extends its divisorial interface. This roadmap’s pair retains its exact boundary, rather than merely a chosen fs log structure.
-- LefschetzPencilsAndVanishingCycles §0.10 supplies logarithmic group actions, very tameness, very tame quotients, log blow-ups, regular log resolution and the separated absolute and relative Gabber modification theorems. Those targets are not reconstructed here. PA.4 adds normalized blow-up comparison, functoriality on monoidally smooth maps and the inertia specializing non-separated variants.
+- CrystallineCohomology CR.5:log-algebra.1–4 supplies monoids, log structures, charts, fs fibre products, log smoothness, log regularity and logarithmic Abhyankar. §PA.4.1 extends its divisorial structure to the boundary log structure of a closed subset. This roadmap’s pair retains its exact boundary, rather than merely a chosen fs log structure.
+- LefschetzPencilsAndVanishingCycles §0.10 supplies logarithmic group actions, very tameness, very tame quotients, log blow-ups, regular log resolution and the separated absolute and relative Gabber modification theorems; §0.13 supplies the universal property of log blow-ups and of their saturation, and §0.16 the functoriality of the equivariant log resolution for strict inert regular morphisms. Those targets are not reconstructed here. PA.4 adds normalized blow-up comparison, functoriality on monoidally smooth maps and the inertia specializing non-separated variants.
 - ResolutionOfSingularitiesCharacteristicZero §§7.5–7.6 supplies regular-functorial resolution of reduced noetherian quasi-excellent Q-schemes. PA.4.3 owns the fan and logarithmic comparisons derived from this tower.
 - ClassicalAdicEtaleCohomology §2.4 supplies the affine Zariski–Riemann model-limit presentation. PA.1 compares its space with the pointed locally ringed limit, including centres and stalks.
 - Tau Ceti supplies the valuation spectrum and its patch compactness, residue degrees of scheme morphisms with their tower law, and affine invariant quotients. StableReduction Layer 2 supplies projective morphisms, relative Proj and proper-curve dualizing theory, Layer 4 blow-ups of quasi-coherent finite-type ideals and normalized blow-up resolution of normal proper models of smooth curves over a discrete valuation ring, which §PA.0.11 extends to every two-dimensional quasi-excellent scheme, and Layer 3 proper pointed prestable families and the pointed stability criterion. PA.5 retains non-proper curves, the nodal identification of the degree −1 cohomology of SchemeAndStackFoundations §2.20’s relative dualizing complex with an invertible dualizing sheaf, and stability relative to the modification, with ordered markings only after an étale splitting. Its semistability means nodality with étale smooth-locus markings; it does not imply the genus bound and absence of rational tails required by the supplier’s semistability predicate.
@@ -1658,7 +1658,7 @@ The de Jong equivariant field theorem in PA.6 includes the group surjection, pur
 
 Use `algebraicClosure` (Mathlib/FieldTheory/AlgebraicClosure.lean), the relative algebraic closure as an intermediate field, for §PA.5.5a; the scheme-level factorization and degree-preservation theorem there use this carrier. Use `AlgebraicGeometry.Scheme` and `AlgebraicGeometry.Scheme.residueField` (Mathlib/AlgebraicGeometry/ResidueField.lean), `ringChar`, `Module.finrank`, `Nat.primeFactors`, `Algebra.IsSeparable`, `IsGalois` and `IsPurelyInseparable` for residue characteristics and finite generic degrees. `AlgebraicGeometry.Scheme.Hom.residueDegree` (Mathlib/AlgebraicGeometry/ResidueField.lean) is the degree [κ(x) : κ(f(x))] of a morphism f at a point x, with the value 0 when that residue extension is infinite; it is used only at maximal points of alterations, where the extension is finite. The scheme predicates are `AlgebraicGeometry.IsNoetherian`, `AlgebraicGeometry.IsProper`, `AlgebraicGeometry.IsFinite`, `AlgebraicGeometry.IsDominant`, `AlgebraicGeometry.IsOpenImmersion`, `AlgebraicGeometry.IsSeparated`, `AlgebraicGeometry.Flat` and `AlgebraicGeometry.Etale`. IsNoetherian includes local noetherianness and compactness, but does not supply separatedness. Keep that distinction on non-separated bases.
 
-Use `AlgebraicGeometry.Scheme.Hom.normalization`, `AlgebraicGeometry.Scheme.Hom.toNormalization`, `AlgebraicGeometry.Scheme.Hom.fromNormalization` and `AlgebraicGeometry.Scheme.Hom.normalizationObjIso` in Mathlib/AlgebraicGeometry/Normalization.lean for relative normalization and its affine integral-closure comparison. For Spec L → X with X integral and L finite over k(X), denote this object by Nor_L(X). Normality and the marked identification of its function field with L use gap:normalization-finite-field-identification below, rather than a pinned geometric export. The universal property `AlgebraicGeometry.Scheme.Hom.normalizationDesc` and uniqueness `AlgebraicGeometry.Scheme.Hom.normalization.hom_ext` induce maps along compatible field inclusions and modifications: the target normalization is integral over the original base. For normal X and L = k(X), the affine comparison identifies each integral closure with the original normal domain; these comparisons glue to `Nor_{k(X)}(X)` ≅ X. Finiteness uses the Nagata contract below (stacks, tag 0AVK; temkin17 §3.3.3, p. 119, temkin17 line 895).
+Use `AlgebraicGeometry.Scheme.Hom.normalization`, `AlgebraicGeometry.Scheme.Hom.toNormalization`, `AlgebraicGeometry.Scheme.Hom.fromNormalization` and `AlgebraicGeometry.Scheme.Hom.normalizationObjIso` in Mathlib/AlgebraicGeometry/Normalization.lean for relative normalization and its affine integral-closure comparison. For Spec L → X with X integral and L finite over k(X), denote this object by Nor_L(X). It is integral by Mathlib's instance for an integral source, and normal by Tau Ceti `AlgebraicGeometry.Scheme.Hom.isNormalScheme_normalization` (TauCeti/AlgebraicGeometry/Normalization/Normal.lean), since Spec L → X is affine and Spec L is noetherian and normal. Over a nonempty affine open Spec A of X it is the spectrum of the integral closure of A in L, whose fraction field is L by `integralClosure.isFractionRing_of_finite_extension` (Mathlib/RingTheory/Localization/Integral.lean); since `AlgebraicGeometry.Scheme.Hom.toNormalization` is dominant, Spec L → Nor_L(X) identifies L with the function field of Nor_L(X), compatibly with k(X) → L. Neither step uses a Nagata hypothesis or finiteness of the normalization. The universal property `AlgebraicGeometry.Scheme.Hom.normalizationDesc` and uniqueness `AlgebraicGeometry.Scheme.Hom.normalization.hom_ext` induce maps along compatible field inclusions and modifications: the target normalization is integral over the original base. For normal X and L = k(X), the affine comparison identifies each integral closure with the original normal domain; these comparisons glue to `Nor_{k(X)}(X)` ≅ X. Finiteness uses the Nagata contract below (stacks, tag 0AVK; temkin17 §3.3.3, p. 119).
 
 **Checks.**
 
@@ -1667,7 +1667,7 @@ Use `AlgebraicGeometry.Scheme.Hom.normalization`, `AlgebraicGeometry.Scheme.Hom.
 - Over F_p, normalization in F_p(t^(1/p)) is Spec F_p[t^(1/p)] of degree p; inseparable extensions are included.
 - A non-Japanese DVR can have nonfinite normalization in a finite inseparable extension; finiteness cannot be inferred from normality of the DVR alone (SchemeAndStackFoundations §0.22).
 
-The pinned normalization API supplies the relative carrier, affine integral-closure comparison, universal property and smooth base change. Its reducedness and integrality instances do not assert normality or the marked function-field identification; the latter use the supplier gap below. All comparisons use this same relative-normalization object.
+The pinned normalization API supplies the relative carrier, affine integral-closure comparison, universal property and smooth base change. Its reducedness and integrality instances do not by themselves give normality or the marked function-field identification; both are obtained in the paragraph above. All comparisons use this same relative-normalization object.
 
 Use `AlgebraicGeometry.Scheme.Hom.image`, `AlgebraicGeometry.Scheme.Hom.imageι` and `AlgebraicGeometry.Scheme.Hom.toImage` in Mathlib/AlgebraicGeometry/IdealSheaf/Subscheme.lean for the scheme-theoretic image and its factorization. For Spec k → Spec k[ε]/(ε²), the kernel is (ε), and the image is Spec k; the topological image alone does not recover this reduced closed subscheme. These objects supply the graph closure in §PA.6.1 and the image factorization in §PA.6.6.
 
@@ -1687,10 +1687,6 @@ For §PA.5.2b(ii), use `NormedField.valuation` (Mathlib/Topology/Algebra/Valued/
 
 Consume §0.9, limits, noetherian approximation and finite-presentation descent; §§0.16–0.18, regular implies Cohen–Macaulay implies universally catenary, with §0.17’s `depth_shortExact` (depth of the kernel in a short exact sequence); §0.20, Japanese, universally Japanese and Nagata rings and finite normalization in every finite function-field extension; §0.21, quasi-excellent and excellent schemes, quasi-excellent implies Nagata, openness of regular loci for J-2 rings, and normality of the completion of a normal local G-ring (`regular_map_completion`). In §0.20 the Nagata predicate includes noetherianness; universally Japanese alone does not. The regular local rings obtained in PA.0 are therefore excellent when quasi-excellent.
 
-What SchemeAndStackFoundations must provide (gap:normalization-finite-field-identification): For an integral scheme X and a finite field extension L/k(X), the native relative normalization Nor_L(X) is normal, and the canonical map Spec L → Nor_L(X) identifies L with its function field compatibly with the specified embedding of k(X). This is a contract on §0.20's normalization in finite field extensions; it imposes no Nagata hypothesis and asserts no finiteness of the normalization morphism.
-
-What SchemeAndStackFoundations must provide (gap:finite-type-fp-factorization): Every finite-type quasi-separated morphism X → S with S qcqs factors as a closed immersion X → X₀ followed by a finitely presented morphism X₀ → S; if X → S is of finite presentation over a quasi-compact open U ⊆ S, then X₀ can be chosen with X ×_S U → X₀ ×_S U an isomorphism.
-
 For §§PA.5.3–PA.5.4 consume §4.16 `Formal.IsAlteration` and `Formal.IsAlteration.IsGenericallyEtale` on integral schemes without a noetherian hypothesis; the former records properness, dominance and finiteness on a nonempty open. This carrier is distinct from §PA.0.3's noetherian, potentially reducible generalization.
 
 Consume §§2.4, 2.6 and 2.11 for cohomological boundaries, quasi-coherent cohomology and the identification of Picard groups with first cohomology of the multiplicative group; §§3.3–3.4 supply Euler degrees of line bundles on proper curves and Picard groups, and §3.6 supplies their map into rational points of the Jacobian for §PA.6.11a. §3.4’s `classGroup_picard_locallyFactorial` identifies the class group of a normal integral locally noetherian scheme with its Picard group when the scheme is locally factorial; §PA.6.11a proves the two-dimensional regular case of local factoriality it needs.
@@ -1703,13 +1699,13 @@ Consume §1.17 finite-group quotients for projective schemes over noetherian bas
 
 ### From TauCetiRoadmap.ResolutionOfSingularitiesCharacteristicZero
 
-Consume §§7.5–7.6, strong non-embedded resolution (§7.5) and functoriality for all regular morphisms (§7.6), both stated there as prose targets: on reduced noetherian quasi-excellent Q-schemes, a projective resolving tower in regular centres preserving the entire regular locus, functorial for regular morphisms after deletion of empty steps. PA.4.3 restricts this tower to toric Q-schemes, normalizes it, and constructs the fan and log-scheme comparisons (ilo14 VIII §§2.3.9–2.3.12, pp. 93–94, ilo14 lines 4071–4099).
+Consume §§7.5–7.6, strong non-embedded resolution (§7.5) and functoriality for all regular morphisms (§7.6), both stated there as prose targets: on reduced noetherian quasi-excellent Q-schemes, a projective resolving tower in regular centres preserving the entire regular locus, functorial for regular morphisms after deletion of empty steps. PA.4.3 restricts this tower to toric Q-schemes, normalizes it, and constructs the fan and log-scheme comparisons (ilo14 VIII §§2.3.9–2.3.12, pp. 93–94).
 
 ### From TauCetiRoadmap.LocalFieldsRamificationPartII
 
-Consume GF.0, prime-supported positive degrees, algebraic extensions, P-closed and separably P-closed fields and maximal P-extensions; GF.1, valued henselization and tensor decomposition by prolongations; GF.2, unramified/tame extensions after henselization, the valuation-ring étale criterion, tower and compositum laws and the separable tame tower under perfection; GF.5, unramifiedness under composition of valuations (GF.5/unramified-composition) and Abhyankar's inequality (GF.5/abhyankar-and-rank); GF.6, general tameness and the full and separable prime-supported closed-field exports. Full P-closedness implies tameness of every algebraic extension at residue primes in P, and algebraic extensions of that field retain this tameness; separable P-closedness gives only the finite separable conclusion (temkin17 Lemma 3.2.5 and Remark 3.2.6, p. 116, temkin17 line 796).
+Consume GF.0, prime-supported positive degrees, algebraic extensions, P-closed and separably P-closed fields and maximal P-extensions; GF.1, valued henselization and tensor decomposition by prolongations; GF.2, unramified/tame extensions after henselization, the valuation-ring étale criterion, tower and compositum laws and the separable tame tower under perfection; GF.5, unramifiedness under composition of valuations (GF.5/unramified-composition) and Abhyankar's inequality (GF.5/abhyankar-and-rank); GF.6, general tameness and the full and separable prime-supported closed-field exports. Full P-closedness implies tameness of every algebraic extension at residue primes in P, and algebraic extensions of that field retain this tameness; separable P-closedness gives only the finite separable conclusion (temkin17 Lemma 3.2.5 and Remark 3.2.6, p. 116).
 
-What LocalFieldsRamificationPartII must provide (gap:maximal-separable-p-extension): Every separable P-extension inside a fixed separable closure is contained in a maximal separable P-extension whose top field is separably P-closed, with every finite subextension separable of P-number degree.
+Consume GF.0/maximal-p-extension in its separable form: every separable P-extension inside a fixed separable closure is contained in a maximal separable P-extension whose top field is separably P-closed, with every finite subextension separable of P-number degree.
 
 **Checks.**
 
@@ -1721,29 +1717,15 @@ What LocalFieldsRamificationPartII must provide (gap:maximal-separable-p-extensi
 
 Consume CR.5:log-algebra.1–4: étale log structures, fine/saturated monoids, characteristic monoids and charts, Kummer and Kummer étale morphisms, fs fibre products and saturation, Kato’s log smooth chart criterion, divisorial structures, log regularity, preservation of log regularity under log smooth morphisms, and logarithmic Abhyankar for finite tame covers of a regular SNC pair. The chart criterion retains invertibility of the torsion in the group cokernel. In PA.5, ℕ → ℕ², 1 ↦ (1,1), has cokernel ℤ; replacing it by 1 ↦ (p,p) gives torsion ℤ/p and fails in residue characteristic p.
 
-What CrystallineCohomology must provide (gap:closed-subset-log-structure): For a reduced locally noetherian X and a nowhere dense closed Z with complement j : U → X, the subsheaf O_X ∩ j_*O_U^× of O_X is a log structure on the étale site of X. When X is regular and Z = |D| for a strict normal crossings divisor D, this subsheaf is literally the divisorial log structure M_D of CR.5:log-algebra.4, which that section defines as O_X ∩ j_*O_U^× for U = X ∖ D; no second statement is requested for that case. That a log regular fs log scheme is recovered from its triviality locus is §PA.4.1's own statement, not part of this contract.
-
-This contract includes the non-fine boundary structure of the cusp, rather than extending the fs divisorial carrier by assumption (ilo14 VI §1.4 and X §3.2.1, pp. 69 and 158, ilo14 lines 3070, 7271; temkin17 §1.2.7, pp. 99–100, temkin17 line 119).
-
-What CrystallineCohomology must provide (gap:kummer-etale-source-descent): For morphisms X′ → X → S of fs log schemes with X′ → X surjective and Kummer étale (equivalently surjective, log étale and exact) and X′ → S log smooth, the morphism X → S is log smooth (ilo14, Exposé X, Theorem 1.11, p. 148, ilo14 line 6778, after Kato–Nakayama). This is a contract on CR.5:log-algebra.3's log smooth and Kummer étale predicates: that section supplies lifting, the chart criterion and base change of log smoothness, not its descent along a cover of the source. §PA.4.6 consumes it for the quotient by a very tame action.
-
-**Checks.**
-
-- For the n-th root cover of the log affine line (A¹_k, V(t)) by itself, t ↦ tⁿ, with n invertible in k, the characteristic map is ℕ → ℕ, 1 ↦ n, with cokernel ℤ/n of invertible order, so the cover is surjective Kummer étale; the source is log smooth over the trivially logged Spec k, and descent recovers log smoothness of the target, which is also visible directly.
-- For n = 1 the cover is the identity and descent returns its hypothesis.
-- Surjectivity cannot be omitted: the empty log scheme over the cusp Spec k[x², x³] with trivial log structure is Kummer étale and vacuously log smooth over Spec k, but the cusp is not smooth over k.
-
 ### From TauCetiRoadmap.LefschetzPencilsAndVanishingCycles
 
-Consume §0.10, the logarithmic action and quotient construction, the very tame quotient theorem, separated absolute and relative Gabber modification and regular log blow-up resolution. An action is very tame at a geometric point when inertia has invertible order, acts trivially on its characteristic monoid, and acts trivially on its strict-local logarithmic stratum. The quotient of an admissible generically free very tame action on a log regular fs scheme is fs log regular and the projection is Kummer étale. The supplied Gabber construction enlarges the boundary to the inverse image of the old boundary and the nonfree locus; its map to the original log scheme need not be log smooth (ilo14 VI §3, VIII Theorem 1.1, X Theorem 1.1, pp. 73–75, 85–86 and 135–136, ilo14 lines 3263, 3681, 6117).
+Consume §0.10, the logarithmic action and quotient construction, the very tame quotient theorem, separated absolute and relative Gabber modification and regular log blow-up resolution. An action is very tame at a geometric point when inertia has invertible order, acts trivially on its characteristic monoid, and acts trivially on its strict-local logarithmic stratum. The quotient of an admissible generically free very tame action on a log regular fs scheme is fs log regular and the projection is Kummer étale. The supplied Gabber construction enlarges the boundary to the inverse image of the old boundary and the nonfree locus; its map to the original log scheme need not be log smooth (ilo14 VI §3, VIII Theorem 1.1, X Theorem 1.1, pp. 73–75, 85–86 and 135–136).
 
-What LefschetzPencilsAndVanishingCycles must provide (gap:very-tame-local-quotient): The equivariant log resolution f(G, X, Z) : X′ → X of §0.10, for X noetherian, quasi-excellent, separated and log regular fs with a tame, generically free action of the finite group G, Z its logarithmic boundary and T its nonfree locus, is functorial with respect to λ-equivariant strict inert morphisms (Y, T_Y) → (X, Z) for every homomorphism λ : H → G, once the empty normalized blow-ups of the towers are discarded. Here strict means T_Y is the inverse image of Z, and inert means that the induced homomorphism of inertia groups H_y → G_x is an isomorphism at every point y over x. The instances consumed here are the G-stable open subschemes U ⊆ X with λ the identity, the local schemes `Spec O_{X,x}` with λ the inclusion G_x → G of the inertia group at x, and the strict localizations at geometric points with the same group: on each, f(G, X, Z) pulls back to the resolution of the restricted triple (ilo14 VIII Theorem 5.6.1(ii), ilo14 line 5863; inert morphisms, ilo14 VIII §5.3.6, ilo14 line 5593; as used in ilo14 X Theorem 3.1.5(i), ilo14 line 7194). The very tame quotient theorem of §0.10 is consumed as stated there; this contract asks nothing about it.
+Consume §0.16, the functoriality of the equivariant log resolution f(G, X, Z) : X′ → X of §0.10, for X noetherian, quasi-excellent, separated and log regular fs with a tame, generically free action of the finite group G, Z its logarithmic boundary and T its nonfree locus: the resolutions are chosen for all such triples at once, as G-equivariant normalized blow-up towers with centres over Z ∪ T, so that for every homomorphism λ : H → G and every λ-equivariant strict inert morphism Y → X that is a regular morphism of schemes, the resolution of (H, Y, Z_Y) is the pullback tower with its empty steps deleted. Here strict means that the log structure of Y is the inverse image of that of X, so that Z_Y is the inverse image of Z, and inert means that the induced homomorphism of inertia groups H_y → G_x is an isomorphism at every point y over x. The instances consumed here are those of the Corollary of §0.16: the G-stable open subschemes U ⊆ X with λ the identity, the local schemes `Spec O_{X,x}` with λ the inclusion G_x → G of the inertia group at x, and the strict localizations at geometric points with the same group whose strict local rings are quasi-excellent (ilo14 VIII Theorem 5.6.1(ii); inert morphisms, ilo14 VIII §5.3.6; as used in ilo14 X Theorem 3.1.5(i)). The very tame quotient theorem of §0.10 is consumed as stated there.
 
-Through gap:log-blowup-universal-property, the fine log blow-up of a coherent log ideal I is universal among maps on which its pullback becomes invertible; its saturated form is the fs saturation. Both maps have source the appropriate blow-up log scheme and target (X, M). The unit ideal and every invertible log ideal give the identity (ilo14 VIII §§3.3.7–3.3.11, pp. 107–108, ilo14 line 4761).
+Consume §0.13, log blow-ups: the fine log blow-up of a coherent log ideal I is universal among morphisms of fine log schemes on which the ideal generated by its pullback is invertible, and its saturated form, the composite with the fs saturation, is universal among such morphisms from fs log schemes. Both maps have source the appropriate blow-up log scheme and target (X, M). The unit ideal and every invertible log ideal give the identity; the empty ideal gives the empty log scheme, so the universal property alone does not make the blow-up a modification (ilo14 VIII §§3.3.7–3.3.11, pp. 107–108).
 
-What LefschetzPencilsAndVanishingCycles must provide (gap:log-blowup-universal-property): The log blow-up carrier of §0.10 has the universal property for making a coherent log ideal invertible, and its fs saturation supplies the saturated log blow-up on the same shared log-scheme carrier. This includes the empty ideal, whose blow-up is empty; the universal property alone does not assert that the blow-up is a modification.
-
-The action API consumed here is pointwise and global very tameness, the implication to tameness, and the Kummer étale quotient of an admissible, generically free, very tame action on a log regular fs scheme (ilo14 VI Theorem 3.2, pp. 73–75, ilo14 line 3279). No target here uses the abelian-inertia or strict-local description of that quotient, nor openness of the very tame locus, so neither is requested.
+The action API consumed here is pointwise and global very tameness, the implication to tameness, and the Kummer étale quotient of an admissible, generically free, very tame action on a log regular fs scheme (ilo14 VI Theorem 3.2, pp. 73–75). No target here uses the abelian-inertia or strict-local description of that quotient, nor openness of the very tame locus, so neither is requested.
 
 **Checks.**
 
@@ -1783,4 +1765,4 @@ Consume §F.0.A1, `SchemeInertia` with `SchemeInertia.decomposition` and `Scheme
 - cjs: Vincent Cossart, Uwe Jannsen and Shuji Saito, *Canonical embedded and non-embedded resolution of singularities for excellent two-dimensional schemes*, [arXiv:0905.2191v2](https://arxiv.org/abs/0905.2191v2), Theorems 0.1–0.3 and Corollary 0.4, pp. 3–5; published in *Desingularization: invariants and strategy*, Lecture Notes in Mathematics 2270 (2020).
 - dp23: Philip Dittmann and Florian Pop, *Characterizing finitely generated fields by a single field axiom*, Annals of Mathematics 198 (2023), 1203–1227; [arXiv:2012.01307v2](https://arxiv.org/abs/2012.01307v2), Proposition 3.4 and its proof, pp. 8–9.
 - jannsen16: Uwe Jannsen, *Hasse principles for higher-dimensional fields*, Annals of Mathematics 183 (2016), 1–71, Theorem 2.11 and its application, p. 24. [Open journal text](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n1-p01-p.pdf).
-- stacks: The Stacks project authors, *The Stacks project*, tags [081R](https://stacks.math.columbia.edu/tag/081R), [0815](https://stacks.math.columbia.edu/tag/0815), [052A](https://stacks.math.columbia.edu/tag/052A), [0AVK](https://stacks.math.columbia.edu/tag/0AVK), [0C45](https://stacks.math.columbia.edu/tag/0C45), [0BI4](https://stacks.math.columbia.edu/tag/0BI4) and [05K0](https://stacks.math.columbia.edu/tag/05K0); Resolution of Surfaces [0BGP](https://stacks.math.columbia.edu/tag/0BGP), [0BBS](https://stacks.math.columbia.edu/tag/0BBS) and [0BGL](https://stacks.math.columbia.edu/tag/0BGL); Fields [037J](https://stacks.math.columbia.edu/tag/037J), Varieties [04KV](https://stacks.math.columbia.edu/tag/04KV), [020H](https://stacks.math.columbia.edu/tag/020H), and More on Algebra [0AG0](https://stacks.math.columbia.edu/tag/0AG0). For the chapter extractions, line locators are qualified by chapter: More on Flatness lines 4197 and 4250 give 0815 and 081R, and More on Algebra line 17399 gives 0AG0.
+- stacks: The Stacks project authors, *The Stacks project*, tags [081R](https://stacks.math.columbia.edu/tag/081R), [0815](https://stacks.math.columbia.edu/tag/0815), [052A](https://stacks.math.columbia.edu/tag/052A), [0AVK](https://stacks.math.columbia.edu/tag/0AVK), [0C45](https://stacks.math.columbia.edu/tag/0C45), [0BI4](https://stacks.math.columbia.edu/tag/0BI4) and [05K0](https://stacks.math.columbia.edu/tag/05K0); Resolution of Surfaces [0BGP](https://stacks.math.columbia.edu/tag/0BGP), [0BBS](https://stacks.math.columbia.edu/tag/0BBS) and [0BGL](https://stacks.math.columbia.edu/tag/0BGL); Fields [037J](https://stacks.math.columbia.edu/tag/037J), Varieties [04KV](https://stacks.math.columbia.edu/tag/04KV), [020H](https://stacks.math.columbia.edu/tag/020H), and More on Algebra [0AG0](https://stacks.math.columbia.edu/tag/0AG0).
