@@ -18,7 +18,7 @@ The roadmap's own headline theorems are stated below with `sorry`: the expansion
 product of two linear combinations through the pairwise inner products (§1.1), for finite sums
 over `Finset`s and for finitely supported coefficients, and Parseval's identity for a
 pairwise-orthogonal family with a given sum, which assumes no completeness (§3.1). The
-summability criterion of §3.1 is one term from Tau Ceti's `TauCeti.orthogonalFamily_span_singleton`
+summability criterion of §3.1 is one term from Tau Ceti's `TauCeti.orthogonalFamily_span_singleton_iff`
 and Mathlib's `OrthogonalFamily.summable_iff_norm_sq_summable`, so it stays a target of
 `README.md` and is not stated here. Every headline theorem is statable at the pins.
 
@@ -108,4 +108,4 @@ end TauCetiRoadmap.OrthogonalGeometry
 #check @TauCeti.gram_eq_iff_exists_linearIsometryEquiv
 #check @Submodule.IsReducing
 #check @Submodule.isComplete_coe_of_hasOrthogonalProjection
-#check @TauCeti.orthogonalFamily_span_singleton
+#check @TauCeti.orthogonalFamily_span_singleton_iff

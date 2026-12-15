@@ -73,7 +73,7 @@ Every headline theorem of the README is statable at the pins: the analytic recor
 Tau Ceti's `TauCeti.LFunctions.AnalyticLFunctionData`, and the finite order of their completion is
 written out as an explicit growth bound.
 
-Not stated: the README instances that rest on unrefereed preprints (the region of 7.3 with
+Not stated: the README instances that rest on unrefereed preprints (the region of 7.11,
 `R₀ = 4.896`, the real-zero gaps of 7.9 without a conductor cap, Banks's and Guo's, and Lee and
 Leong's bounds for `1/ζ` in the classical region and on `σ ≥ 3/4` of 7.10).
 The Stirling, polygamma, convexity, exponential-sum, Perron, mean-value, large-sieve and

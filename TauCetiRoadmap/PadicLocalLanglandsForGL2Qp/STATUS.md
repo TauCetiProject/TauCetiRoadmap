@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"PadicLocalLanglandsForGL2Qp","to_sha":"de90b9f049eeed48e9df3e674da3180b10db207b","ts":"2026-12-10T01:28:24Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"§0.4 pro-representability, unframed/fixed-determinant deformations, tangents, type quotients; unconditional Hilbert–Samuel, multiplicities, specialization; §§0.1–0.3","state":"partial"},{"id":"Layer 1","remaining":"Tate dual and psi-lattices (1.3-1.4), weight of a character, restriction calculus and measure identification (1.5), trianguline parameters (1.6-1.7)","state":"partial"},{"id":"Layer 2","remaining":"exhaustiveness of the 2.8 irreducibles for GL2(Z_l), U0(l) and its normaliser, normaliser isomorphism classes, and sections 2.1-2.7","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"}],"readme_sha":"1b9aa59a73f52ff7b8ef60cc79a67e6c22bd18413cc04cda633ff2b94b252cde","roadmap":"PadicLocalLanglandsForGL2Qp","to_sha":"de90b9f049eeed48e9df3e674da3180b10db207b"}-->
+# Status: PadicLocalLanglandsForGL2Qp
+
+This file documents the status of the PadicLocalLanglandsForGL2Qp roadmap up until `de90b9f` (2026-12-10T01:28:24Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** So far only foundations have landed. These are Colmez's group-theoretic and character-theoretic coordinates (Layer 1), module cycles with a conditional Hilbert–Samuel polynomial and the framed lifting functor on complete coefficients (Layer 0), and the finite types of §2.8 (Layer 2). For those types, the representations of `GL₂(ℤ_ℓ)`, the Iwahori `U₀(ℓ)` and its normaliser are constructed and shown to be irreducible, but they are not yet shown to be all of them. The representation theory proper has not begun: the Montreal functor, the correspondence, locally algebraic vectors, blocks and Breuil–Mézard (Layers 3–6) are all untouched.
+
+### Named results
+
+- **Irreducibility of Serre weights** — for `n < ℓ`, `Symⁿ k² ⊗ detᵐ` is an irreducible representation of `GL₂(ℤ_ℓ)` over every field of characteristic `ℓ` ([`isIrreducible_serreWeight`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Padics/GeneralLinearGroup/SerreWeight.html#TauCeti.isIrreducible_serreWeight)).
+- **Isomorphism classification of Serre weights** — for `n < ℓ`, the weights `σ_{n,m}` and `σ_{n′,m′}` are isomorphic exactly when `n = n′` and `m ≡ m′` mod `ℓ − 1` ([`nonempty_equiv_serreWeight_iff`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Padics/GeneralLinearGroup/SerreWeight.html#TauCeti.nonempty_equiv_serreWeight_iff)).
+- **Irreducibility of the two-dimensional normaliser representations** — when `m₁ ≢ m₂` mod `ℓ − 1`, the representation of `N(U₀(ℓ))` built from `χ_{m₁,m₂}`, `χ_{m₂,m₁}` and the scalar `a` by which `−ℓ` acts is irreducible; its matrices in fact span all of `M₂(k)` ([`isIrreducible_ofGL_normalizerRep`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Padics/GeneralLinearGroup/Iwahori/Representation.html#TauCeti.GL2Iwahori.isIrreducible_ofGL_normalizerRep)).
+- **Characters of `ℚ_p^×` as Galois characters** — in Colmez's geometric normalisation, continuous characters of `ℚ_p^×` with values in a profinite commutative group correspond bijectively to continuous characters of `G_{ℚ_p}^ab`, with `x|x|` going to the cyclotomic character ([`padicGaloisCharacterEquiv`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/Local/GaloisCharacter.html#TauCeti.ClassFieldTheory.padicGaloisCharacterEquiv)).
+- **Generation of `GL₂` by the mirabolic, the centre and `w`** — this is what lets an action of `P`, a central character and `w` define an action of `G` ([`closure_insert_gl2WeylElement_eq_top`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Mirabolic.html#TauCeti.GL2Mirabolic.closure_insert_gl2WeylElement_eq_top)).
+
+### Notable definitions and infrastructure
+
+- **The framed lifting functor on `Ĉ_Λ`.** [Continuous lifts](https://taucetiproject.org/docs/TauCeti/RingTheory/Deformation/ContinuousLift.html#TauCeti.Deformation.ContinuousLift) of a residual `ρ̄ : G → GLₙ(k)` to complete local coefficient rings form a [functor](https://taucetiproject.org/docs/TauCeti/RingTheory/Deformation/ContinuousLift.html#TauCeti.Deformation.continuousLiftFunctor) that restricts to the Artinian lifting functor. Its pro-representing ring `R^□` is the ring Layers 5–6 are about.
+- **Colmez's `M ⊠ ℚ_p`.** From a [`(P(ℤ_p), ψ)`-module](https://taucetiproject.org/docs/TauCeti/NumberTheory/Padics/MirabolicPsiModule.html#TauCeti.MirabolicPsiModule), the module of `ψ`-compatible sequences carries a [`P(ℚ_p)`-action](https://taucetiproject.org/docs/TauCeti/NumberTheory/Padics/MirabolicPsiModule.html#TauCeti.MirabolicPsiModule.boxtimesRep). This is the first step towards `D ⊠ ℙ¹`.
+- **Module cycles.** A finite module of support dimension at most `d` over a noetherian ring has a [cycle](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Chow/ModuleCycle.html#TauCeti.AlgebraicGeometry.Chow.moduleCycle) on `Spec R`, additive in short exact sequences. It will carry the Breuil–Mézard cycles of Layers 5–6.
+
+### Roadmap coverage
+
+Layer 0 is partial. §0.5 has module cycles and the Hilbert–Samuel series, but the Hilbert–Samuel polynomial exists only when a rational form of the graded length series is supplied. Multiplicities, specialization and flat or power-series pullback are missing. §0.4 has the continuous framed lifting functor and its comparison with Artinian lifts, but none of its theorems: pro-representability, unframed and fixed-determinant deformations, tangent and obstruction comparisons, and type quotients are all missing. Nothing from §§0.1–0.3 is in the evidence. Layer 1 is partial. §1.1's group theory is largely in place. §1.2's character dictionary holds for profinite coefficients, but the weight `w(δ)` is missing. §1.5 is done algebraically, without the restriction calculus or the full identification with measures. §§1.3, 1.4, 1.6 and 1.7 have not started. Layer 2 is partial, and only §2.8 has landed. There, the Serre weights, the Iwahori characters and both kinds of normaliser representation are constructed. Irreducibility is proved and the Serre weights and Iwahori characters are classified, but exhaustiveness is not proved. §§2.1–2.7 have not started. Layers 3–6 are untouched.
+
+## The frontier
+
+- **Exhaustiveness in §2.8.** Show that every irreducible smooth mod `ℓ` representation of `GL₂(ℤ_ℓ)`, `U₀(ℓ)` and its normaliser is one of the constructed ones, and classify the normaliser representations up to isomorphism. The roadmap's route is through the pro-`ℓ` kernel and Clifford theory.
+- **Framed pro-representability in §0.4.** Prove that the continuous lifting functor is pro-represented by a noetherian `R^□` with a universal lift under Mazur's `Φ_p` condition, then add strict conjugacy, fixed determinant and the cocycle description of tangent spaces. The `Φ_p` input comes from LocalGaloisGroups Layers 3 and 7.
+- **Finish §1.5.** Build the restriction operators `Res_U` for `(P(ℤ_p),φ,ψ)`-modules and identify `D⁰(ℤ_p) ⊠ ℚ_p` with measures on `ℚ_p`. So far this has been checked only on Dirac masses.
+- **An unconditional Hilbert–Samuel polynomial.** This needs the Hilbert–Serre rationality step. Multiplicities, the associativity formula and specialization depend on it.
+- **The ψ-lattices of §§1.3–1.4.** The Tate dual `Ď`, the rank-two twist and the lattices `D^♮ ⊂ D^♯` need the `ψ` operator from PhiGammaModulesAndIwasawaCohomology.

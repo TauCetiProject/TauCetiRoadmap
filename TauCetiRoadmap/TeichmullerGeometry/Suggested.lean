@@ -166,8 +166,8 @@ variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
 /-- **Epstein's theorem, closed form.** Homotopic homeomorphisms between closed surfaces are
 isotopic (Epstein 1966, Theorem 6.4; §0.0d). -/
 theorem isotopic_of_homotopic_closedSurface (hclosed : (𝓡∂ 2).boundary M = ∅) (f g : M ≃ₜ N)
-    (h : ContinuousMap.Homotopic (f : C(M, N)) (g : C(M, N))) :
-    TauCeti.Isotopic (f : C(M, N)) (g : C(M, N)) := by
+    (h : ContinuousMap.Homotopic f.toContinuousMap g.toContinuousMap) :
+    TauCeti.Isotopic f.toContinuousMap g.toContinuousMap := by
   sorry
 
 /-- **Epstein's theorem, relative form.** Homeomorphisms between compact surfaces that are
@@ -177,8 +177,8 @@ homeomorphism is the identity on `∂M` and the homotopy is constant there, the 
 constructed in its proof, pp. 99–101, fix `∂M`, which is the form stated here. Without the
 relative hypothesis the statement is false on the disc. -/
 theorem isotopicRel_of_homotopicRel (f g : M ≃ₜ N)
-    (h : ContinuousMap.HomotopicRel (f : C(M, N)) (g : C(M, N)) ((𝓡∂ 2).boundary M)) :
-    ∃ F : ContinuousMap.HomotopyRel (f : C(M, N)) (g : C(M, N)) ((𝓡∂ 2).boundary M),
+    (h : ContinuousMap.HomotopicRel f.toContinuousMap g.toContinuousMap ((𝓡∂ 2).boundary M)) :
+    ∃ F : ContinuousMap.HomotopyRel f.toContinuousMap g.toContinuousMap ((𝓡∂ 2).boundary M),
       ∀ t, Topology.IsEmbedding fun x => F (t, x) := by
   sorry
 
@@ -416,19 +416,19 @@ variable (M : Type*) [TopologicalSpace M]
 laws compose on the left: `F_t ∘ g` followed by `G_t` joins `f ∘ g` to the identity, and
 `f⁻¹ ∘ F_t` joins the identity to `f⁻¹`. -/
 def isotopicToIdSubgroup : Subgroup (M ≃ₜ M) where
-  carrier := {f | TauCeti.Isotopic (f : C(M, M)) (ContinuousMap.id M)}
+  carrier := {f | TauCeti.Isotopic f.toContinuousMap (ContinuousMap.id M)}
   one_mem' := TauCeti.Isotopic.refl _ IsEmbedding.id
   mul_mem' := by
     rintro f g ⟨F⟩ hg
     exact TauCeti.Isotopic.trans
-      ⟨⟨F.toHomotopy.compContinuousMap (g : C(M, M)),
+      ⟨⟨F.toHomotopy.compContinuousMap g.toContinuousMap,
         fun t => (F.isEmbedding_apply t).comp g.isEmbedding⟩⟩ hg
   inv_mem' := by
     rintro f ⟨F⟩
-    have h : TauCeti.Isotopic ((f.symm : C(M, M)).comp f) (f.symm : C(M, M)) :=
-      ⟨⟨(ContinuousMap.Homotopy.refl (f.symm : C(M, M))).comp F.toHomotopy,
+    have h : TauCeti.Isotopic (f.symm.toContinuousMap.comp f.toContinuousMap) f.symm.toContinuousMap :=
+      ⟨⟨(ContinuousMap.Homotopy.refl f.symm.toContinuousMap).comp F.toHomotopy,
         fun t => f.symm.isEmbedding.comp (F.isEmbedding_apply t)⟩⟩
-    have e : (f.symm : C(M, M)).comp f = ContinuousMap.id M := by ext; simp
+    have e : f.symm.toContinuousMap.comp f.toContinuousMap = ContinuousMap.id M := by ext; simp
     rw [e] at h
     exact h.symm
 
@@ -436,11 +436,11 @@ def isotopicToIdSubgroup : Subgroup (M ≃ₜ M) where
 instance isotopicToIdSubgroup.normal : (isotopicToIdSubgroup M).Normal where
   conj_mem f := by
     rintro ⟨F⟩ h
-    have e : (h : C(M, M)).comp ((ContinuousMap.id M).comp (h.symm : C(M, M))) =
+    have e : h.toContinuousMap.comp ((ContinuousMap.id M).comp h.symm.toContinuousMap) =
         ContinuousMap.id M := by ext; simp
     have := TauCeti.Isotopic.of_isotopy
-      (⟨(ContinuousMap.Homotopy.refl (h : C(M, M))).comp
-        (F.toHomotopy.compContinuousMap (h.symm : C(M, M))),
+      (⟨(ContinuousMap.Homotopy.refl h.toContinuousMap).comp
+        (F.toHomotopy.compContinuousMap h.symm.toContinuousMap),
         fun t => h.isEmbedding.comp ((F.isEmbedding_apply t).comp h.symm.isEmbedding)⟩ :
         TauCeti.Isotopy _ _)
     rw [e] at this
@@ -483,7 +483,7 @@ def PLStructure.plHomeomorphSubgroup (s : PLStructure M) : Subgroup (M ≃ₜ M)
 /-- Two homeomorphisms are **PL isotopic** when an isotopy through homeomorphisms joins them whose
 level-preserving map of `[0, 1] × |K|` is piecewise linear in barycentric coordinates (§0.0h). -/
 def PLStructure.IsPLIsotopic (s : PLStructure M) (f g : M ≃ₜ M) : Prop :=
-  ∃ F : TauCeti.Isotopy (f : C(M, M)) (g : C(M, M)),
+  ∃ F : TauCeti.Isotopy f.toContinuousMap g.toContinuousMap,
     (∀ t, Function.Surjective fun x => F (t, x)) ∧
       ∃ G : ℝ × (s.ι → ℝ) → (s.ι → ℝ),
         TauCeti.IsPLOn G (Set.Icc (0 : ℝ) 1 ×ˢ
@@ -558,7 +558,7 @@ theorem exists_diffeomorph_mapOfEq_eq
     (hS : TauCeti.IsClosedConnectedSurface S) (x₀ : S)
     (α : FundamentalGroup S x₀ ≃* FundamentalGroup S x₀) :
     ∃ (f : Diffeomorph (𝓡 2) (𝓡 2) S S ∞) (hf : f x₀ = x₀),
-      FundamentalGroup.mapOfEq (f.toHomeomorph : C(S, S)) hf = α.toMonoidHom := by
+      FundamentalGroup.mapOfEq f.toHomeomorph.toContinuousMap hf = α.toMonoidHom := by
   sorry
 
 /-- **The smooth Baer–Epstein kernel theorem.** A diffeomorphism of a smooth closed connected
@@ -575,7 +575,7 @@ theorem baer_epstein_smooth
     [IsManifold (𝓡 2) ∞ S]
     (hS : TauCeti.IsClosedConnectedSurface S)
     (f : TauCeti.Diff (𝓡 2) S ∞)
-    (hf : ContinuousMap.Homotopic (f.toHomeomorph : C(S, S)) (ContinuousMap.id S)) :
+    (hf : ContinuousMap.Homotopic f.toHomeomorph.toContinuousMap (ContinuousMap.id S)) :
     ∃ Φ : TauCeti.Diffeotopy (𝓡 2) ∞ S, Φ.final = f := by
   sorry
 
@@ -596,7 +596,7 @@ theorem dehn_nielsen_baer {S : Type*} [TopologicalSpace S]
     (x₀ : S) :
     ∃ e : MappingClassGroupFull S ≃* OuterAut (FundamentalGroup S x₀),
       ∀ (f : S ≃ₜ S) (hf : f x₀ = x₀) (α : MulAut (FundamentalGroup S x₀)),
-        α.toMonoidHom = FundamentalGroup.mapOfEq (f : C(S, S)) hf →
+        α.toMonoidHom = FundamentalGroup.mapOfEq f.toContinuousMap hf →
           e (QuotientGroup.mk f) = QuotientGroup.mk α := by
   sorry
 
