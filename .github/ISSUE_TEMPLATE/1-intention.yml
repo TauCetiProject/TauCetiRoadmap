@@ -119,6 +119,7 @@ body:
         - BanachValuedMartingales
         - BayesianInverseProblemsAndGaussianPriors
         - BeilinsonFlach
+        - BellPolynomialsAndRiordanArrays
         - BelyiMaps
         - BernoulliPercolation
         - BernsteinKushnirenkoRootCounts
