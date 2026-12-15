@@ -728,9 +728,14 @@ def membershipDiagram (A : ZFSet.{0}) : (EpsLang A).Theoryω :=
 def epsTheory (A : ZFSet.{0}) (T₀ : Language.set.Theory) : (EpsLang A).Theoryω :=
   (fun σ => (LHom.sumInl.onSentence σ).toOmega) '' T₀
 
-/-- §6.2: `ZF⁻`, the theory `ZF` without the power set axiom, as in Jensen, Chapter 1. -/
+/-- §6.2: `ZF⁻`, Jensen's "ZF without power set" (Chapter 0, p. 1): Extensionality, Foundation,
+Empty Set, Pairing, Union, Infinity, Separation, and the **Collection** schema. This is not
+`Theory.zf` without power set: that keeps Replacement, which without the power set axiom does not
+prove Collection. -/
 noncomputable def zfMinus : Language.set.Theory :=
-  Theory.zf \ {set.powerSet}
+  {set.extensionality, set.foundation, set.emptySet, set.pairing, set.union, set.infinity} ∪
+    {σ | ∃ (n : ℕ) (φ : Language.set.Formula (Fin n ⊕ Fin 1)), σ = set.separation φ} ∪
+    {σ | ∃ (n : ℕ) (φ : Language.set.Formula (Fin n ⊕ Fin 2)), σ = KP.collection φ}
 
 /-- §6.1: the membership relation of a model of an `∈`-theory. -/
 def epsMem {A : ZFSet.{0}} (N : Type) [(EpsLang A).Structure N] (y x : N) : Prop :=
