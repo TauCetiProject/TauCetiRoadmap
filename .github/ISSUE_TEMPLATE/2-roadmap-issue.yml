@@ -516,6 +516,7 @@ body:
         - HochschildHomologyAndHKR
         - HodgeClassesForJacquetLanglands
         - HodgeTateAndCanonicalSubgroups
+        - HoffsteinLockhart
         - HolderMapsBetweenManifolds
         - HomologicalStabilityOfGeneralLinearGroups
         - HomotopySpheres
@@ -974,6 +975,7 @@ body:
         - SchurComplementsAndInertia
         - ScoreBasedDiffusion
         - SecondKindIntegralEquations
+        - SecondOrderArithmetic
         - SecondOrderRandomFields
         - SeibergWittenTheory
         - SelmerIwasawaCohomology
