@@ -11,7 +11,7 @@ public import TauCetiRoadmap.SecondOrderArithmetic.Suggested
 /-!
 # Reverse mathematics: target signatures
 
-`README.md` is the definitive specification. This file builds on `SecondOrderArithmetic` (`#6048`)
+`README.md` is the definitive specification. This file builds on `SecondOrderArithmetic`
 and states suggested target signatures for the external problem/reducibility framework (Layer 0)
 and core internal/external milestones across combinatorics (Layer 1), countable algebra (Layer 2
 §§2.2–2.3), real analysis (Layer 3 §§3.1, 3.3), and the Zoo separations (Layer 4). It is not an
@@ -117,10 +117,11 @@ def IsTotal (P : Problem) : Prop :=
 def AdmitsComputableSolutions (P : Problem) : Prop :=
   ∀ X ∈ P.instances, ∃ Y ∈ P.solutions X, TuringReducible Y.oracle X.oracle
 
-/-- `P` admits cone avoidance [DM, Def. 3.6.7]. -/
+/-- `P` admits cone avoidance (relativized to any base oracle `A`) [DM, Def. 3.6.7]. -/
 def AdmitsConeAvoidance (P : Problem) : Prop :=
-  ∀ C X : Set ℕ, ¬ TuringReducible C.oracle X.oracle → X ∈ P.instances →
-    ∃ Y ∈ P.solutions X, ¬ TuringReducible C.oracle (Y.join X).oracle
+  ∀ A C X : Set ℕ, ¬ TuringReducible C.oracle A.oracle → X ∈ P.instances →
+    TuringReducible X.oracle A.oracle →
+    ∃ Y ∈ P.solutions X, ¬ TuringReducible C.oracle (Y.join A).oracle
 
 /-- Identity problem `Id` on `2^ω`: every `X` has unique solution `X` [DM, §3.1]. -/
 def id : Problem :=
@@ -356,8 +357,9 @@ theorem modelsRT_iff_models_ACA0 {N : Type w} [L2.Structure N] {M : SecondOrder.
     ModelsRT M (L2.numOfNat n) (L2.numOfNat k) ↔ M ⊨ ACA0 := by
   sorry
 
-/-- **Chong–Lempp–Yang**: `RCA₀ ⊢ SRT²_k → BΣ⁰₂` for any `k ≥ 2` [DM, §6.5.8, Thm. 8.4.9,
-Rem. 8.4.10]. -/
+/-- **Cholak–Jockusch–Slaman** (`SRT²₂ → BΣ⁰₂`; Chong–Lempp–Yang for `D²₂ → BΣ⁰₂` and
+`PART ↔ BΣ⁰₂`): `RCA₀ ⊢ SRT²_k → BΣ⁰₂` for any `k ≥ 2` [DM, Thm. 6.5.8, Thm. 8.4.9,
+Rem. 8.4.10, Ex. 8.10.3]. -/
 theorem models_BSigma02_of_modelsSRT2 {N : Type w} [L2.Structure N] {M : SecondOrder.Model N}
     [M ⊨ RCA0] {k : N} (hk : L2.lt L2.one k) (hSRT : ModelsSRT2 M k) :
     M ⊨ sigma0kBound 2 := by
