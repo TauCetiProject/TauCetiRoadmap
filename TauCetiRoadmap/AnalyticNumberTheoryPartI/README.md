@@ -1566,7 +1566,7 @@ Multiply the continued quadratic factorization by `s−1` and take the limit at 
 
 See [64][R64], proof of Corollary 3.3, p.384 (it bounds `L(1,ρ)` through Brauer's induction theorem and Brauer–Siegel; for a quadratic `η` the residue quotient above is that step); [73][R73], equations (2-1)–(2-7).
 
-*Needs:* §2.7 (the continued quadratic factorization); §2.5 (the positive Dedekind residues); §2.3a (holomorphy of the nontrivial Hecke factor at 1); [LFunctions Layer 5][R57]; ClassFieldTheory §11.1 (the character `η` attached by global Artin reciprocity).
+*Needs:* §2.7 (the continued quadratic factorization); §2.5 (the positive Dedekind residues); §2.3a (holomorphy of the nontrivial Hecke factor at 1); [LFunctions Layer 5][R57]; ClassFieldTheory §11.1 (global Artin reciprocity); ClassFieldTheory §11.3 (the quadratic character `η_{E/F}`, as in §2.7).
 
 ### 2.18 Norm-regrouped Artin coefficient comparison
 

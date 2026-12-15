@@ -631,7 +631,7 @@ With F_v=ℚ_p, E_v/F_v unramified quadratic and ξ=−p², the quadratic lattic
 
 ### Dependencies
 
-§2.6 the standard cm quadratic line; §3.8 total reflex height and the standard line; AutomorphicBundles §§3.1, 3.4–3.8; §0.3 average cm character; ArakelovGeometryAndAbelianHeights §§1.3, 1.11; ComplexMultiplicationAndExplicitReciprocity §§2.1–2.3; GeometryOfNumbersAndQuadraticArithmetic §§2.2, 2.7–2.9; ClassFieldTheory §13.3; ClassFieldTheory Layer 13 (gap:narrow-cm-norm-different); ShimuraVarieties §§6.1–6.2; AbelianSchemesAndArithmeticModuli §§A4.3, A6.38; MetaplecticAutomorphicForms Layers 4–7; §2.4 cm bundles and crystals; §1.2 the compact integral level; §1.3 finite étale cm models; ArakelovGeometryAndAbelianHeights §§3.4–3.5; ArakelovGeometryAndAbelianHeights §§2.1, 2.7, 2.10; §0.1 cm class functions and analytic heights; AnalyticNumberTheoryPartI §§2.31d–2.32, 2.44–2.46, 3.27; GrossZagierAndArithmeticHeights §6.20a(e)–(f); QSeriesPartitionsAndMockModularForms §§8.3, 8.5; OrthogonalSpinGroups milestones 1A–1C.
+§2.6 the standard cm quadratic line; §3.8 total reflex height and the standard line; AutomorphicBundles §§3.1, 3.4–3.8; §0.3 average cm character; ArakelovGeometryAndAbelianHeights §§1.3, 1.11; ComplexMultiplicationAndExplicitReciprocity §§2.1–2.3; GeometryOfNumbersAndQuadraticArithmetic §§2.2, 2.7–2.9; ClassFieldTheory §13.3; ClassFieldTheory Layer 13 (gap:narrow-cm-norm-different); ShimuraVarieties §§6.1–6.2; AbelianSchemesAndArithmeticModuli §§A4.3, A6.38; MetaplecticAutomorphicForms Layers 4–7; §2.4 cm bundles and crystals; §1.2 the compact integral level; §1.3 finite étale cm models; ArakelovGeometryAndAbelianHeights §§3.4–3.5; ArakelovGeometryAndAbelianHeights §§2.1, 2.7, 2.10; §0.1 cm class functions and analytic heights; AnalyticNumberTheoryPartI §§2.31d–2.32, 2.44–2.46, 3.27; GrossZagierAndArithmeticHeights §§6.19a, 6.20a(e)–(f); QSeriesPartitionsAndMockModularForms §§8.3, 8.5; OrthogonalSpinGroups milestones 1A–1C.
 
 ## Layer 9: The averaged Colmez formula
 
@@ -745,9 +745,9 @@ ComplexMultiplicationAndExplicitReciprocity §§2.1–2.3; AbelianSchemesAndArit
 
 ### 12.1 The center order of a CM point
 
-Use the following definition. For a principally polarized CM point x∈A_g(ℚ̄), put R_x=Z(End(A_x)). After an isogeny decomposition A_x∼∏_i A_i^n_i into pairwise nonisogenous simple CM factors, R_x is a full order in E_x=∏_i K_i with maximal order O_x=∏_i O_Ki. A repeated isotypic power contributes its field once; nonisogenous factors with isomorphic abstract CM fields retain separate factors. Set D_x=|disc_Z R_x| using the trace form on E_x, and J_x=[O_x:R_x]. Use the full-order discriminant contract to obtain D_x=J_x²∏D_Ki, including an order that couples the product factors. This equality involves J_x, whereas the Mumford–Tate compact index I_x enters only the separate comparison in §12.3. ([T], §5, p. 385; T line 250; [T12], §7.1–7.2, preprint pp. 15–18; T12 line 596.)
+Use the following definition. For a principally polarized CM point x∈A_g(ℚ̄), put R_x=Z(End(A_x)). After an isogeny decomposition A_x∼∏_i A_i^n_i into pairwise nonisogenous simple CM factors, R_x is a full order in E_x=∏_i K_i with maximal order O_x=∏_i O_Ki. A repeated isotypic power contributes its field once; nonisogenous factors with isomorphic abstract CM fields retain separate factors. Set D_x=|disc_Z R_x| using the trace form on E_x, and J_x=[O_x:R_x]. Prove D_x=J_x²∏D_Ki, including for an order that couples the product factors. This equality involves J_x, whereas the Mumford–Tate compact index I_x enters only the separate comparison in §12.3. ([T], §5, p. 385; T line 250; [T12], §7.1–7.2, preprint pp. 15–18; T12 line 596.)
 
-One proof route is as follows. Use complete reducibility to identify End⁰ with a product of matrix algebras over CM fields. Take its center and intersect the integral endomorphism order. Use the native trace discriminant of the full ℤ-order, not the discriminant of one selected maximal field.
+One proof route is as follows. Use complete reducibility to identify End⁰ with a product of matrix algebras over CM fields. Take its center and intersect the integral endomorphism order. Use the native trace discriminant of the full ℤ-order, not the discriminant of one selected maximal field. For D_x=J_x²∏D_Ki, take a ℤ-basis of O_x made of ℤ-bases of the O_Ki and the integer matrix P expressing a ℤ-basis of R_x in it: |det P|=J_x (Mathlib `Submodule.natAbs_det_basis_change`) and disc R_x=(det P)²·disc O_x (Mathlib `Algebra.discr_of_matrix_vecMul`); the trace of E_x is the sum of the traces of the K_i (Mathlib `Algebra.trace_prod_apply`, by induction on the number of factors), so the trace matrix of that basis of O_x is block diagonal and disc O_x=∏disc K_i (Mathlib `NumberField.discr_eq_discr`). No step asks R_x to be a product of orders of the K_i.
 
 Its API comprises:
 
@@ -765,7 +765,7 @@ The invariant is unchanged under geometric isomorphism and Galois conjugation.
 - For A₀^n with A₀ simple CM, Z(End⁰(A₀^n)) is one CM field. The integral center is Z(End(A₀)), an order, and equals O_E only when End(A₀)=O_E; it is never an n-fold product.
 - Two nonisogenous simple CM factors with isomorphic underlying fields still give two center factors.
 
-*Needs:* AbelianSchemesAndArithmeticModuli §§A6.22, A6.25, A6.37–A6.38; ComplexMultiplicationAndExplicitReciprocity §§0.1–0.2; GlobalNumberFields Layer 11 (gap:etale-order-discriminant).
+*Needs:* AbelianSchemesAndArithmeticModuli §§A6.22, A6.25, A6.37–A6.38; ComplexMultiplicationAndExplicitReciprocity §§0.1–0.2; Mathlib `Submodule.natAbs_det_basis_change`, `Algebra.discr_of_matrix_vecMul`, `Algebra.trace_prod_apply`, `NumberField.discr_eq_discr` for D_x=J_x²∏D_Ki.
 
 ### 12.2 Primitive reciprocity image from the absolute orbit
 
@@ -800,7 +800,7 @@ One proof route is as follows. After a dimension-bounded rigid level change use 
 
 No hypothesis is restricted to primitive types only in dimension exactly g; all h≤g are included.
 
-*Needs:* IntegralIwasawaTheory §3.4 (`classNorm_cokernel`, n=0); §12.3 the cm compact-index comparison; GlobalNumberFields Layer 11 (gap:etale-order-discriminant); ShimuraVarieties §§4.1–4.6 (gap:quantitative-cm-torus-orbit); PELModuli §§M6.1, M6.8, M6.10.
+*Needs:* IntegralIwasawaTheory §3.4 (`classNorm_cokernel`, n=0); §12.3 the cm compact-index comparison; §12.1 the center order of a cm point; ShimuraVarieties §§4.1–4.6 (gap:quantitative-cm-torus-orbit); PELModuli §§M6.1, M6.8, M6.10.
 
 ### 12.5 Galois-orbit bound for every CM point
 
@@ -818,7 +818,7 @@ For an elliptic order ℤ+2ℤ[i], J=2 and D_x=2²·4=16. For Bⁿ with B simple
 
 ### Dependencies
 
-AbelianSchemesAndArithmeticModuli §§A6.22, A6.25, A6.37–A6.38; ComplexMultiplicationAndExplicitReciprocity §§0.1–0.2; GlobalNumberFields Layer 11 (gap:etale-order-discriminant); IntegralIwasawaTheory §3.4 (`classNorm_cokernel`, n=0); §11.3 primitive maximal-cm orbit bound; ComplexMultiplicationAndExplicitReciprocity §§2.1–2.3; PELModuli §§M6.1, M6.8, M6.10; ShimuraVarieties §§4.1–4.6 (gap:quantitative-cm-torus-orbit).
+AbelianSchemesAndArithmeticModuli §§A6.22, A6.25, A6.37–A6.38; ComplexMultiplicationAndExplicitReciprocity §§0.1–0.2; Mathlib `Submodule.natAbs_det_basis_change`, `Algebra.discr_of_matrix_vecMul`, `Algebra.trace_prod_apply`, `NumberField.discr_eq_discr`; IntegralIwasawaTheory §3.4 (`classNorm_cokernel`, n=0); §11.3 primitive maximal-cm orbit bound; ComplexMultiplicationAndExplicitReciprocity §§2.1–2.3; PELModuli §§M6.1, M6.8, M6.10; ShimuraVarieties §§4.1–4.6 (gap:quantitative-cm-torus-orbit).
 
 ## Layer 13: CM lift heights and bounded-degree finiteness
 
@@ -955,13 +955,15 @@ Use `NumberField.classNumber`, `NumberField.classNumber_pos` and `NumberField.ex
 
 Use `AlgebraicGeometry.Scheme.Hom.finrank` in `Mathlib/AlgebraicGeometry/Morphisms/FlatRank.lean` (line 89), the rank of a morphism at a point of its target, computed on an affine neighbourhood as the local rank of the algebra the morphism defines. For a finite flat morphism it is at least 1 everywhere exactly when the morphism is surjective (`AlgebraicGeometry.Scheme.Hom.one_le_finrank_iff_surjective`, line 202), and it is locally constant when the morphism is also locally of finite presentation (`AlgebraicGeometry.Scheme.Hom.isLocallyConstant_finrank`, line 232). It is the degree of an isogeny in `distant_cm_isogenies`; the library does not prove that isogenies are flat, and the theorem only evaluates it on isogenies. `NumberField.RingOfIntegers` supplies the maximal order O_E.
 
+For §12.1 use `Submodule.natAbs_det_basis_change` in `Mathlib/LinearAlgebra/FreeModule/Finite/CardQuotient.lean` (line 85): for a ℤ-basis of a finite free ℤ-module M and a basis, indexed by the same type, of a submodule N, the absolute value of the determinant of the second in the first is the order of M/N. `Algebra.discr_of_matrix_vecMul` in `Mathlib/RingTheory/Discriminant.lean` (line 107) multiplies the discriminant of a family by det(P)² when the family is changed by a square matrix P over the base ring. `Algebra.trace_prod_apply` in `Mathlib/RingTheory/Trace/Defs.lean` (line 150) writes the trace of S×T, each factor finite and free over the base, as the sum of the two traces. `NumberField.discr_eq_discr` in `Mathlib/NumberTheory/NumberField/Discriminant/Defs.lean` (line 49) identifies the discriminant of any ℤ-basis of O_K with `NumberField.discr`.
+
 ### From Tau Ceti
 
 `NumberField.card_ideal_absNorm_le`, `TauCeti/NumberTheory/EffectiveBounds/IdealCount/Basic.lean`, line 399, gives a finite count bounded by X²2^[E:ℚ] for X≥1. `NumberField.abs_discr_le_of_basis_isIntegral`, `TauCeti/NumberTheory/EffectiveBounds/Discriminant/Basic.lean`, line 61, bounds the field discriminant by the trace discriminant of an integral rational basis. The near-linear count comes from the analytic contract below.
 
 `TauCeti.AlgebraicGeometry.AbelianVariety` (`TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean`, line 95) is a proper geometrically integral group scheme over a field; `TauCeti.AlgebraicGeometry.AbelianVariety.dim` (line 118) is the Krull dimension of the underlying scheme and `TauCeti.AlgebraicGeometry.AbelianVariety.zeroPoint` (line 171) is the identity point. `TauCeti.AlgebraicGeometry.AbelianVariety.End` (`TauCeti/AlgebraicGeometry/AbelianVariety/End/Basic.lean`, line 74) is the endomorphism ring, with `TauCeti.AlgebraicGeometry.AbelianVariety.End.toHom` (line 83) recovering the endomorphism. `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny` (`TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny/Basic.lean`, line 61) says that the underlying scheme morphism `TauCeti.AlgebraicGeometry.AbelianVariety.Hom.toSchemeHom` (`TauCeti/AlgebraicGeometry/AbelianVariety/Hom/Basic.lean`, line 133) is finite and surjective; it does not record a degree. These are the native carriers of `distant_cm_isogenies`.
 
-Use `TauCeti.GlobalNumberFields.NumberFieldOrder.index`, `TauCeti.GlobalNumberFields.NumberFieldOrder.discr` and `TauCeti.GlobalNumberFields.NumberFieldOrder.discr_eq_index_sq_mul` in `TauCeti/NumberTheory/NumberField/Global/Orders/Discriminant.lean` (lines 70, 85 and 115). For a full order O in a number field K, these give disc O=[O_K:O]² disc K. The finite-product extension below must also handle orders that couple the factors.
+Use `TauCeti.GlobalNumberFields.NumberFieldOrder.index`, `TauCeti.GlobalNumberFields.NumberFieldOrder.discr` and `TauCeti.GlobalNumberFields.NumberFieldOrder.discr_eq_index_sq_mul` in `TauCeti/NumberTheory/NumberField/Global/Orders/Discriminant.lean` (lines 70, 85 and 115). For a full order O in a number field K, these give disc O=[O_K:O]² disc K. The finite-product case, orders that couple the factors included, is §12.1's, from the Mathlib contract above.
 
 Use `TauCeti.IntegralLattice.successiveMinimum`, `TauCeti.IntegralLattice.successiveMinimum_le_iff`, `TauCeti.IntegralLattice.IsPosSemidef.exists_linearIndependent_integralNorm_eq_successiveMinimum` and `TauCeti.IntegralLattice.IsPosDef.successiveMinimum_pos` in `TauCeti/LinearAlgebra/IntegralLattice/PosDef/SuccessiveMinima.lean` (lines 47, 84, 186 and 255). Their carrier is the full integral symmetric bilinear lattice `TauCeti.IntegralLattice`; positive semidefiniteness is required for simultaneous equality with the squared norms, and positive definiteness for positivity. The attaining vectors are independent, without a basis assertion. The real-minimum comparison, Minkowski product estimate and bounded basis are the separate supplier contracts below.
 
@@ -1038,8 +1040,6 @@ Consume §3.4, `classNorm_cokernel`, at n=0: for every finite number-field exten
 ### From TauCetiRoadmap.GlobalNumberFields
 
 Consume Layer 11 for full orders, multiplier rings and the distinction between proper and invertible ideals; use the pinned field-order discriminant declarations in the Tau Ceti contract for its field case.
-
-What GlobalNumberFields must provide (gap:etale-order-discriminant): Extend the trace-discriminant index-square formula to a full ℤ-order R in a finite product ∏K_i, giving |disc R|=[∏O_Ki:R]²∏|disc K_i| with no assumption that R decomposes as a product.
 
 ### From TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic
 

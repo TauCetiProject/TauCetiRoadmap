@@ -5998,8 +5998,8 @@ numbers, the nilpotent coordinate is nonzero even though every point norm kills 
 - Integral subalgebra: every scalar multiple of `X` in `W₁/(X²)` belongs to the integral subalgebra.
 - Integral subalgebra: a scalar of absolute value greater than `1` is excluded from the integral subalgebra of `K`.
 - Reduction of an MW-type algebra: the reduction of the dagger unit annulus is `k[x,y]/(xy−1)`.
-- Minimal presentations: the least presentation dimension of `K` is `0`, and its chosen presentation is bijective.
-- Minimal presentations: the least presentation dimension of `W₁` is `1`, and every chosen minimal presentation is bijective.
+- Minimal presentations: the least presentation dimension of `K` is `0`, and every presentation of `K` in zero variables is bijective.
+- Minimal presentations: the least presentation dimension of `W₁` is `1`, and every presentation of `W₁` in one variable is bijective.
 - Minimal presentations: the dual numbers `W₁/(X²)` have least presentation dimension `1`; their presentation cannot be injective.
 - Tensor relation ideal: for `K⊗†_K K`, the ideal in the minimal zero-variable presentation is zero.
 - Tensor relation ideal: a zero factor makes the tensor relation ideal the unit ideal.
@@ -6399,9 +6399,14 @@ subsets of `|𝔛|` are weak formal schemes, and `Spwf(A_f^†)` is the open sub
 discrete valuation ring with uniformiser `π` and fraction field `K`, and `𝔛` a weak formal scheme
 over `O_K` (*weak-formal-scheme*); its space is locally noetherian, so `𝔛` is quasi-separated, as
 *dagger-space* requires. For an affine open `Spwf(A) ⊆ 𝔛` with `A = O_K⟨Y_1, …, Y_n⟩†/J`,
-`A_K := A ⊗_{O_K} K = W_n/JW_n` is a `K`-dagger algebra with completion
-`Â ⊗_{O_K} K` (*weak-completion-generic-fibre*, *dagger-completion-comparison*), and for `f ∈ A`,
-`A_f^† ⊗_{O_K} K` is the Laurent localisation `A_K⟨f^{−1}⟩†` (*dagger-rational-localisation*), the
+`A_K := A ⊗_{O_K} K = W_n/JW_n` is a `K`-dagger algebra (*dagger-algebra*) with completion
+`T_n/JT_n = Â ⊗_{O_K} K` (*dagger-completion-comparison*): over the noetherian ring `O_K⟨Y⟩†`, whose
+`π`-adic completion is `O_K⟨Y⟩` (*integral-overconvergent-tate-algebra*), the completion of a finite
+module is its tensor product with `O_K⟨Y⟩` (Mathlib
+`AdicCompletion.ofTensorProduct_bijective_of_finite_of_isNoetherian`), so `Â = O_K⟨Y⟩/J·O_K⟨Y⟩`;
+for `A = S†`, the weak completion of a finitely generated `O_K`-algebra `S`, this is
+*weak-completion-generic-fibre*. For `f ∈ A`, `A_f^† ⊗_{O_K} K` is the Laurent localisation
+`A_K⟨f^{−1}⟩†` (*dagger-rational-localisation*), the
 dagger algebra of the rational subdomain `{|f| ≥ 1}` of `Sp(A_K)`. The dagger generic fibre `𝔛_K` is
 the `K`-dagger space (*dagger-space*) glued from the affinoid dagger spaces `Sp(A_K)` along the
 Laurent domains `Sp(A_K⟨f^{−1}⟩†)`: its rigid space is Raynaud's generic fibre of the completion
@@ -6419,10 +6424,12 @@ is well defined and `𝔛 ↦ 𝔛_K` is a functor from weak formal schemes over
 gives the open dagger subspace `𝔘_K = ]𝔘_k[^†`; (d) `π`-torsion is invisible: `𝔛_K` depends only on
 the quotient of `O_𝔛` by its `π`-power torsion.
 
-*Needs:* §F1.17 (*weak-formal-scheme*); §F1.5 (*weak-completion-generic-fibre*); §F1.4
-(*dagger-rational-localisation*); §F1.2 (*dagger-completion-comparison*); §F1.7 (*dagger-space*);
+*Needs:* §F1.17 (*weak-formal-scheme*); §F1.5 (*integral-overconvergent-tate-algebra*,
+*weak-completion-generic-fibre*); §F1.4 (*dagger-rational-localisation*); §F1.2 (*dagger-algebra*,
+*dagger-completion-comparison*); §F1.7 (*dagger-space*);
 §F1.8 (*dagger-to-rigid-functor*); AdicSpacesPartIII §R2.3 (*raynaud-generic-fibre*);
-AdicSpacesPartIII §R2.4 (*specialisation-map*, *tube*).
+AdicSpacesPartIII §R2.4 (*specialisation-map*, *tube*); Mathlib
+`AdicCompletion.ofTensorProduct_bijective_of_finite_of_isNoetherian`.
 
 **Checks.**
 
@@ -6728,6 +6735,7 @@ not use F1.11.
 | `AlgebraicGeometry.LocallyRingedSpace` | `Mathlib/Geometry/RingedSpace/LocallyRingedSpace.lean` | Weak formal schemes (F1.17) are locally ringed spaces locally isomorphic to `Spwf(A)`. |
 | `AlgebraicGeometry.Etale` | `Mathlib/AlgebraicGeometry/Morphisms/Etale.lean` | A morphism of weak formal schemes is étale when its reductions modulo every `π^m` are (F1.17). |
 | `AdicCompletion.flat_of_isNoetherian` | `Mathlib/RingTheory/AdicCompletion/AsTensorProduct.lean` | The adic completion of a noetherian ring is flat over it; the route of F1.17 (a) uses it for the flatness of weakly complete localisations. |
+| `AdicCompletion.ofTensorProduct_bijective_of_finite_of_isNoetherian` | `Mathlib/RingTheory/AdicCompletion/AsTensorProduct.lean` | Over a noetherian ring the adic completion of a finite module is its tensor product with the completed ring; F1.18 uses it to identify the completion of `O_K⟨Y⟩†/J` with `O_K⟨Y⟩/J·O_K⟨Y⟩`. |
 | `RingHom.FaithfullyFlat` | `Mathlib/RingTheory/RingHom/FaithfullyFlat.lean` | A ring map is faithfully flat when its target is a faithfully flat module through it; F1 states the faithful flatness of `W_n → T_n` and of `A → Â` in this form. |
 
 
