@@ -12,30 +12,36 @@ topology). Its headline theorems:
   `r`-contraction on `A` with `r < 1` and `F` is jointly continuous, the reservoir has echo
   states and fading memory, and two histories that agree on their last `n` inputs give states
   within `r^n · diam A`. A reservoir within `δ` of such a contraction keeps every solution in `A`
-  within `δ/(1 − r)` of the echo.
+  within `δ/(1 − r)` of the echo. Run forward from a state `a`, the states reached over the last
+  `t` and the last `k ≤ t` inputs differ by at most `r^k c/(1 − r)`, where `c` bounds how far one
+  step moves `a`.
 - *Networks.* The echo state network `x ↦ tanh(A x + C u + ζ)` has echo states and fading
   memory for all real inputs when the largest singular value of `A` is less than one. The
   spectral radius does not suffice: a `2 × 2` matrix of spectral radius `1/2` gives two
   fixed points. For the linear reservoir `x ↦ A x + C u`, every bounded history has exactly one
-  bounded solution if and only if the spectral radius of `A` is less than one.
+  bounded solution if and only if the spectral radius of `A` is less than one. On inputs of norm at
+  most `B`, an LSTM cell with `σ(‖W_f‖ + ‖U_f‖ B + ‖b_f‖) ≤ f̄ < 1` (a bound on its forget gate by
+  its weights) keeps the box `‖c‖ ≤ 1/(1 − f̄)`, `‖h‖ ≤ 1` invariant, is Lipschitz there with an
+  explicit constant `λ` built from the recurrent weights and `f̄`, and for `λ < 1` has echo states
+  and fading memory on it.
 - *Finite alphabets.* If `U` is finite and the maps `F(·, u)` form an iterated function system
-  on a nonempty complete space, the bounded solutions are the shifts of its coding map, and the states
-  they reach form its attractor.
+  on a nonempty complete space, the bounded solutions are the shifts of its coding map, and the
+  states they reach form its attractor.
 - *Random features.* If `f*(y) = ∫ β(w) φ(y, w) dp(w)` with `p` a probability law, `|β| ≤ C`
   and `|φ| ≤ 1`, and `f̂` averages `β(w_k) φ(·, w_k)` over `K ≥ 1` independent draws from `p`,
   then the mean squared `L²(μ)` error is at most `C² μ(Y)/K` for every finite measure `μ`, and for
   a probability measure `μ` and every `δ > 0` the error is at most `(C/√K)(1 + √(2 log(1/δ)))`
   with probability at least `1 − δ`.
 
-The network maps are built from the dense layer and the hyperbolic tangent layer of Tau Ceti's
-neuromanifold library, the formalization of Neuromanifolds. The linear reservoir rests on the
-criterion of IterativeMethodsForLinearSystems that matrix powers tend to zero exactly when the
-spectral radius is below one; the finite-alphabet layer rests on the coding map and attractor of
-FractalGeometry; the high-probability bound rests on McDiarmid's inequality in Tau Ceti.
+The networks use Tau Ceti's dense and hyperbolic tangent layers (the formalization of
+Neuromanifolds), the linear reservoir Tau Ceti's spectral criterion for matrix powers (stated by
+IterativeMethodsForLinearSystems), the finite-alphabet layer Tau Ceti's coding maps and attractors
+(stated by FractalGeometry), and the high-probability bound Tau Ceti's McDiarmid inequality.
 
-Layer 1 proves existence, the contraction theorem and internal approximation. Layer 2 treats echo state networks and linear reservoirs. Layer 3
-identifies echo states over a finite alphabet with the coding map. Layer 4, independent of the
-others, proves the random-feature bounds.
+Layer 1 proves existence, the contraction theorem, internal approximation and forward truncation.
+Layer 2 treats echo state networks, linear reservoirs and LSTM cells. Layer 3 identifies echo
+states over a finite alphabet with the coding map. Layer 4, independent of the others, proves the
+random-feature bounds.
 
 ## Conventions
 
@@ -67,6 +73,20 @@ others, proves the random-feature bounds.
   real matrix is Mathlib's `spectralRadius ℂ` of the same matrix over `ℂ`; the spectral radius
   over `ℝ` would miss complex eigenvalues. Bounded means `Bornology.IsBounded` of the range (for
   the sup norm on `ι → ℝ`; every norm gives the same notion).
+- **Finite runs.** `runFrom F a n z` is the state reached from the reference state `a` over the
+  last `n` inputs of `z`: `runFrom F a 0 z = a` and `runFrom F a (n + 1) z` is
+  `F (runFrom F a n (fun j => z (j + 1))) (z 0)`. In forward time it is the state after the inputs
+  `z (n − 1), …, z 0`, started at `a`; Miller–Hardt's truncated model of length `k` at time `t` is
+  `runFrom F a k`, and their full model `runFrom F a t`, both with `a = 0`.
+- **LSTM cells.** The state is the pair `(c, h)` of cell and hidden state in `(ι → ℝ) × (ι → ℝ)`,
+  with the sup norm on each and the maximum of the two on the pair (Mathlib's norms on `ι → ℝ` and
+  on products), so the distance is the sup distance on `2 |ι|` coordinates. Inputs are `κ → ℝ`
+  with the sup norm, and matrices carry the row-sum operator norm `‖W‖ = max_i Σ_j |W i j|`
+  (Mathlib's under `open scoped Matrix.Norms.Operator`), so `‖W *ᵥ v‖ ≤ ‖W‖ ‖v‖`. The logistic
+  function is `σ = Real.sigmoid`, `σ(t) = 1/(1 + e^(−t))`. The weights `LstmWeights ι κ` are four
+  recurrent matrices `W_f, W_i, W_o, W_z` (fields `wf`, `wi`, `wo`, `wz`), four input matrices
+  `U_f, …, U_z` (`uf`, …) and four biases `b_f, …, b_z` (`bf`, …), for the forget, input and
+  output gates and the candidate.
 - **Random features.** `Ω` and `Y` are measurable spaces, `p` a probability measure on `Ω` (the
   sampling law), `μ` a finite measure on `Y` (the input law), `φ : Y → Ω → ℝ` the feature map and
   `β : Ω → ℝ` the coefficient function. The `K` independent draws are the product law
@@ -175,8 +195,49 @@ let `m → ∞`.
   into itself and differ by `δ = 1`; their solutions `0` and `2` (constant) are at distance
   `2 = δ/(1 − 1/2)`.
 - With `F₁ = F₂` and `δ = 0` it recovers the uniqueness of 1.2.
+- Boundedness of `A` is needed: on `A = ℝ` with `F₁ = F₂ = x/2` (so `r = 1/2`, `δ = 0`), the
+  sequences `x₁ k = 2^k` and `x₂ k = 0` are solutions, at distance `2^k > 0 = δ/(1 − r)`.
 
 *Needs:* Mathlib `LipschitzOnWith`, `Metric.diam`, `tendsto_pow_atTop_nhds_zero_of_lt_one`.
+
+### 1.4 Forward truncation
+
+Define `runFrom` as in the conventions. Prove `dist_runFrom_le`: let `S ⊆ X` contain `a` and be
+mapped into itself by every `F (·) u`, let every `F (·) u` be `r`-Lipschitz on `S` with `r < 1`, and
+let `dist (F a (z j)) a ≤ c` for every `j`. Then for `k ≤ t`,
+`dist (runFrom F a t z) (runFrom F a k z) ≤ r^k · c/(1 − r)`; for `k = 0` this is the bound
+`c/(1 − r)` on the distance of every reached state from `a`. No compactness or boundedness of `S`
+is assumed, and `U` is any set.
+
+Source: Miller–Hardt, Lemma 1 (§3.2; proof in Appendix B), for `X = ℝ^n`, `a = 0` and
+`S = ℝ^n`, with `‖φ(h, x) − φ(h, x')‖ ≤ L_x ‖x − x'‖` and `‖x_t‖ ≤ B_x`, in the form: a
+truncation length `k ≥ log_(1/λ)(L_x B_x/((1 − λ) ε))` gives error at most `ε`. Their proof
+assumes `φ(0, 0) = 0`, which the head of their Appendix B calls no loss of generality; it is
+needed for their constant (Checks), and in their setting `c = L_x B_x + ‖φ(0, 0)‖` serves for all
+maps. The statement here allows any reference state and any invariant set, which 2.6 uses.
+(Proved here.)
+
+Route: write `R_n(z)` for `runFrom F a n z` and `σz` for `fun j => z (j + 1)`. By induction on `n`
+(for all histories at once), `R_n(z) ∈ S`, and `dist (R_(n+1)(z)) a` is at most
+`dist (F (R_n(σz)) (z 0)) (F a (z 0)) + dist (F a (z 0)) a ≤ r · dist (R_n(σz)) a + c`, so
+`dist (R_n(z)) a ≤ c (1 + r + ⋯ + r^(n−1)) ≤ c/(1 − r)`. By induction on `k`, again for all
+histories, `dist (R_(m+k)(z)) (R_k(z)) ≤ r^k · dist (R_m(σ^k z)) a`: for `k = 0` both sides agree,
+since `R_0 = a`; and `R_(m+k+1)(z)`, `R_(k+1)(z)` are the images under `F (·) (z 0)` of
+`R_(m+k)(σz)`, `R_k(σz) ∈ S`. Take `m = t − k`.
+
+**Checks.**
+- On `X = S = ℝ`, `F x u = x/2 + u`, `a = 0`, the constant history `1` and `c = 1`:
+  `runFrom F 0 n z = 2 − 2^(1−n)`, so the distance for `k ≤ t` is `2^(1−k) − 2^(1−t)`, which
+  tends to the bound `2^(1−k) = (1/2)^k · 1/(1 − 1/2)` as `t → ∞`: the constant is sharp.
+- `k ≤ t` is needed: in the same example `t = 0`, `k = 2` give distance `3/2`, more than the bound
+  `1/2` (the true bound for `t < k` is the one with the roles exchanged).
+- Miller–Hardt's constant needs `φ(0, 0) = 0`: `F x u = x/2 + 1` does not depend on `u`, so their
+  `L_x B_x` is `0`, yet with `a = 0` the distance is `2^(1−k) − 2^(1−t) > 0` for `k < t`. Here
+  `c = 1`, and the bound `2^(1−k)` holds.
+- `r = 0`: for `1 ≤ k ≤ t` both states are `F (·) (z 0)` of points of `S`, hence equal, and the
+  bound is `0`.
+
+*Needs:* Mathlib `LipschitzOnWith`.
 
 ### Examples
 
@@ -185,7 +246,7 @@ takes it up for finite alphabets.
 
 ### Dependencies
 
-Mathlib only. 1.2 uses 1.1.
+Mathlib only. 1.2 uses 1.1; 1.3 and 1.4 use no other section.
 
 ## Layer 2: echo state networks and linear reservoirs
 
@@ -200,8 +261,8 @@ function `E : (ℕ → κ → ℝ) → ι → ℝ` with `x k = E (fun j => z (j 
 Sources: Jaeger, Proposition 3(a), p. 8, proof in Appendix C, p. 41 (uniqueness, for inputs in a
 compact set and states in `[−1, 1]^N`); Grigoryeva–Ortega, Corollary 3.2(ii), p. 14, proof
 p. 24, for a differentiable squashing function with bounded derivative and inputs in a compact
-convex set (echo states and fading memory). The statement here is for the hyperbolic tangent and allows every input history
-in `ℝ^κ`, bounded or not.
+convex set (echo states and fading memory). The statement here is for the hyperbolic tangent and
+allows every input history in `ℝ^κ`, bounded or not.
 
 Route: transport to `EuclideanSpace ℝ ι` by `PiLp.continuousLinearEquiv`, a homeomorphism, so
 that the conclusions (which are topological) are unchanged. There `A' = [−1, 1]^ι` is compact
@@ -233,7 +294,7 @@ among all solutions.
 *Needs:* 1.2; Tau Ceti `TauCeti.Neuromanifold.dense`, `TauCeti.Neuromanifold.tanhActivation`;
 Mathlib `Matrix.l2_opNorm_mulVec`, `PiLp.continuousLinearEquiv`, `Real.tanh_lt_one`,
 `Real.neg_one_lt_tanh`, `Real.tanh_eq_sinh_div_cosh`, `Real.hasDerivAt_sinh`,
-`Real.hasDerivAt_cosh`, `Real.cosh_sq`, `lipschitzWith_of_nnnorm_deriv_le`.
+`Real.hasDerivAt_cosh`, `Real.cosh_sq`, `lipschitzWith_of_nnNorm_deriv_le`.
 
 ### 2.2 The echo of a linear reservoir
 
@@ -243,9 +304,10 @@ for every `k` the series `Σ_j (A^j * C) *ᵥ z (k + j)` is summable, its sums f
 sequence, and that sequence solves the reservoir equation; by 2.3 it is the unique bounded
 solution. (Proved here.)
 
-Route: IterativeMethodsForLinearSystems 1.2 gives `A^k → 0`, also for the row-sum norm, which
-induces the same topology; hence `‖A^m‖ ≤ 1/2` for some `m ≥ 1`. Writing `k = q m + s` with
-`s < m`, submultiplicativity gives `‖A^k‖ ≤ ‖A^m‖^q ‖A^s‖ ≤ c · 2^(−k/m)` with
+Route: Tau Ceti's criterion (`Matrix.isTopologicallyNilpotent_iff_spectralRadius_map_lt_one`)
+gives `A^k → 0`, also for the row-sum norm, which induces the same topology; hence
+`‖A^m‖ ≤ 1/2` for some `m ≥ 1`. Writing `k = q m + s` with `s < m`, submultiplicativity gives
+`‖A^k‖ ≤ ‖A^m‖^q ‖A^s‖ ≤ c · 2^(−k/m)` with
 `c = 2 max_(s<m) ‖A^s‖`. So the series converge absolutely, uniformly in `k`. Then
 `A x (k + 1) + C z k = Σ_j A^(j+1) C z (k + 1 + j) + C z k = Σ_j A^j C z (k + j) = x k`.
 
@@ -255,8 +317,8 @@ induces the same topology; hence `‖A^m‖ ≤ 1/2` for some `m ≥ 1`. Writing
 - For the scalar reservoir `A = 1/2`, `C = 1` and the constant history `1`, the echo is
   `Σ_j 2^(−j) = 2`, the fixed point of `x ↦ x/2 + 1`.
 
-*Needs:* Tau Ceti `TauCeti.Neuromanifold.dense`; IterativeMethodsForLinearSystems 1.2
-(`tendsto_pow_atTop_nhds_zero_iff_spectralRadius_map_lt_one`); Mathlib
+*Needs:* Tau Ceti `TauCeti.Neuromanifold.dense`,
+`Matrix.isTopologicallyNilpotent_iff_spectralRadius_map_lt_one`; Mathlib
 `Matrix.linftyOpNormedAlgebra`.
 
 ### 2.3 Linear reservoirs: echo states and the spectral radius
@@ -270,8 +332,8 @@ solutions, their difference `d` solves the equation for the zero input, so `d k 
 for all `m`, which tends to `0` by the geometric bound in the route of 2.2; hence `d = 0`.
 Conversely, if the spectral radius is at least one, then `ι` is nonempty and, for the
 row-sum norm on complex matrices (`Matrix.linftyOpNormedAlgebra`), the spectrum contains `λ` with
-`|λ|` equal to the spectral radius (`spectrum.exists_nnnorm_eq_spectralRadius`); it is an
-eigenvalue (`Matrix.spectrum_toLin'`, `Module.End.hasEigenvalue_iff_mem_spectrum`) with an
+`|λ|` equal to the spectral radius (`spectrum.exists_eNorm_eq_spectralRadius`); it is an
+eigenvalue (`Matrix.spectrum_mulVecLin`, `Module.End.hasEigenvalue_iff_mem_spectrum`) with an
 eigenvector `v ∈ ℂ^ι`. The real sequence `y k = Re(λ^(−k) v)` is bounded (`|λ| ≥ 1`) and solves
 the equation for the zero input, because `A` is real and `A (λ^(−k−1) v) = λ^(−k) v`. It is not
 zero: if `λ` is real, choose `v` real; otherwise, if `Re v = 0` then `v = i b` with `b ≠ 0` real
@@ -289,41 +351,147 @@ bounded zero history.
 - With `ι` empty both sides hold: the only state is `0` and the spectral radius of the empty
   matrix is `0`.
 
-*Needs:* 2.2; IterativeMethodsForLinearSystems 1.2
-(`tendsto_pow_atTop_nhds_zero_iff_spectralRadius_map_lt_one`, through 2.2); Mathlib
-`spectralRadius`, `spectrum.exists_nnnorm_eq_spectralRadius`, `Matrix.linftyOpNormedAlgebra`,
-`Matrix.spectrum_toLin'`, `Module.End.hasEigenvalue_iff_mem_spectrum`, `Matrix.map_pow`.
+*Needs:* 2.2; Mathlib `spectralRadius`, `spectrum.exists_eNorm_eq_spectralRadius`,
+`Matrix.linftyOpNormedAlgebra`, `Matrix.spectrum_mulVecLin`,
+`Module.End.hasEigenvalue_iff_mem_spectrum`, `Matrix.map_pow`.
+
+### 2.4 The invariant box of an LSTM cell
+
+Define `LstmWeights ι κ` as in the conventions, and `lstmStep P (c, h) x` as follows: with the
+gates `f = σ(W_f h + U_f x + b_f)`, `i = σ(W_i h + U_i x + b_i)`, `o = σ(W_o h + U_o x + b_o)` and
+the candidate `z = tanh(W_z h + U_z x + b_z)`, coordinatewise, each argument being Tau Ceti's dense
+layer `dense (W, U *ᵥ x + b) h`, the new state is `(c⁺, o · tanh(c⁺))` with `c⁺ = i · z + f · c`
+(coordinatewise products). Define `lstmBox f̄` as the set of states with `‖c‖ ≤ (1 − f̄)⁻¹` and
+`‖h‖ ≤ 1`. Prove `mapsTo_lstmStep`: if `σ(‖W_f‖ + ‖U_f‖ B + ‖b_f‖) ≤ f̄ < 1` and `‖x‖ ≤ B`, the
+step with input `x` maps `lstmBox f̄` into itself. The input matrices and biases of the other gates
+are unrestricted.
+
+Source: Miller–Hardt, the LSTM of §2.2 (without biases) and Lemma 4 (Appendix A.2), which bounds
+`‖c_t‖` along trajectories started at `0` by `1/(1 − ‖f‖_∞)`, where `‖f‖_∞` is the supremum of the
+forget gate along the trajectory; its proof bounds that supremum by `σ(‖W_f‖ + ‖U_f‖ B_x)`, which
+is the parameter bound used here. (Proved here.)
+
+Route: for `(c, h)` in the box, the forget pre-activation has sup norm at most
+`‖W_f‖ ‖h‖ + ‖U_f‖ ‖x‖ + ‖b_f‖ ≤ ‖W_f‖ + ‖U_f‖ B + ‖b_f‖` (`Matrix.linfty_opNorm_mulVec`), so
+`0 < f_j ≤ f̄` because `σ` is positive and increasing. Then
+`|c⁺_j| ≤ |i_j| |z_j| + f_j |c_j| ≤ 1 + f̄/(1 − f̄) = 1/(1 − f̄)`, as `0 < i_j < 1` and
+`|z_j| < 1`, and `|h⁺_j| = o_j |tanh(c⁺_j)| < 1`.
+
+**Checks.**
+- `f̄ < 1` is needed: for `f̄ = 1` (allowed by the first inequality) the box is
+  `{c = 0, ‖h‖ ≤ 1}`, as `(1 − 1)⁻¹ = 0`; with `ι` and `κ` one point, all weights and biases `0`
+  except `b_z = 1`, the state `(0, 0)` goes to `c⁺ = σ(0) tanh(1) = tanh(1)/2 ≠ 0`.
+- With `ι` empty the state space is a point and the box is all of it.
+
+*Needs:* Tau Ceti `TauCeti.Neuromanifold.dense`; Mathlib `Real.sigmoid_pos`, `Real.sigmoid_lt_one`,
+`Real.sigmoid_le`, `Real.abs_tanh_lt_one`, `Matrix.linfty_opNorm_mulVec`.
+
+### 2.5 The LSTM step contracts on the box
+
+Prove `dist_lstmStep_le`: under the hypotheses of 2.4, for states `s`, `s'` in `lstmBox f̄`,
+`dist (lstmStep P s x) (lstmStep P s' x) ≤ λ · dist s s'` with
+`λ = (‖W_i‖ + ‖W_o‖ + ‖W_f‖/(1 − f̄))/4 + ‖W_z‖ + f̄`. When `λ < 1` the step is a contraction of
+the box for the sup distance.
+
+Source: Miller–Hardt, Proposition 2 (§2.2), proof in Appendix A.2. As printed, the proposition
+has three defects, corrected here. Its hypotheses are stated through `‖f‖_∞`, a supremum along a
+trajectory, not a condition on the weights; here `f̄` is any number with
+`σ(‖W_f‖ + ‖U_f‖ B + ‖b_f‖) ≤ f̄ < 1`. Its proof bounds the step only between states whose cell
+parts obey the bound of Lemma 4, so it gives a contraction of the box, not of all states as their
+Definition 1 of stability asks; off the box the step is not a contraction under their conditions
+(Checks). And its passage to the Euclidean norm for the iterate `φ^r` needs `λ^r √(2d) < 1`, where
+`d = |ι|`, because the state has `2d` coordinates (`‖v‖₂ ≤ √(2d) ‖v‖_∞`); the printed
+`r ≥ log_(1/λ) √d` gives only `λ^r √(2d) ≤ √2`. The constant `λ` collects the coefficients of
+their proof, and their conditions (`‖W_i‖, ‖W_o‖ < 1 − f̄`, `‖W_z‖ ≤ (1 − f̄)/4`,
+`‖W_f‖ < (1 − f̄)²`) give `λ < 1`. No condition on `λ` is needed for the Lipschitz bound itself.
+(Proved here.)
+
+Route: `σ` is `1/4`-Lipschitz, since `σ' = σ(1 − σ) ≤ 1/4` (`Real.deriv_sigmoid`), and `tanh` is
+`1`-Lipschitz (route of 2.1). Write `Δh = ‖h − h'‖` and `Δc = ‖c − c'‖`. The pre-activations of a
+gate at `s` and `s'` differ by `W (h − h')`, of sup norm at most `‖W‖ Δh`, so
+`|i_j − i'_j| ≤ ‖W_i‖ Δh/4`, likewise for `f` and `o`, and `|z_j − z'_j| ≤ ‖W_z‖ Δh`. From
+`c⁺ − c'⁺ = (i − i') z + i' (z − z') + (f − f') c + f' (c − c')`, with `|z_j|, |i'_j| ≤ 1`,
+`|c_j| ≤ 1/(1 − f̄)` and `f'_j ≤ f̄` (both states are in the box; 2.4),
+`|c⁺_j − c'⁺_j| ≤ a Δh + f̄ Δc` with `a = ‖W_i‖/4 + ‖W_z‖ + ‖W_f‖/(4(1 − f̄))`. From
+`h⁺ − h'⁺ = (o − o') tanh(c⁺) + o' (tanh(c⁺) − tanh(c'⁺))`,
+`|h⁺_j − h'⁺_j| ≤ (‖W_o‖/4 + a) Δh + f̄ Δc`. Both are at most `λ · max(Δh, Δc) = λ · dist s s'`.
+
+**Checks.**
+- The constant is attained: with `ι` and `κ` one point and all weights and biases `0`, `f̄ = σ(0) =
+  1/2` is allowed and `λ = 1/2`; the step is `(c, h) ↦ (c/2, tanh(c/2)/2)`, and the states `(c, 0)`,
+  `(c', 0)` go to cell states at distance `|c − c'|/2`, hidden states at distance at most that.
+- Contraction fails off the box: one point `ι`, `κ`, `B = 0`, all weights and biases `0` except
+  `W_f = 1/10`, and `f̄ = σ(1/10)`, which lies in `(1/2, 21/40)` (`σ(t) = (1 + tanh(t/2))/2` and
+  `tanh(1/20) < 1/20`). Then `λ < 1/19 + 21/40 < 1` and the conditions of Miller–Hardt hold
+  (`(1 − f̄)² > (19/40)² > 1/10`). The states `(100, 0)` and `(100, 1)`, at distance `1` and outside
+  the box (its radius is below `40/19`), go to cell states `100 σ(0) = 50` and `100 σ(1/10)`, at
+  distance `50 tanh(1/20) ≥ 50 (1/20 − 1/24000) > 2`, using `tanh t ≥ t − t³/3` for `t ≥ 0`.
+- Without a small `λ` the step expands inside the box: one point `ι`, `κ`, `B = 0`, all weights
+  and biases `0` except `W_z = 4`; then `f̄ = 1/2`, the box is `|c| ≤ 2`, `|h| ≤ 1`, and `λ = 9/2`.
+  The states `(0, 0)` and `(0, 1/10)` go to cell states `0` and `tanh(2/5)/2 ≥ (2/5 − 8/375)/2 =
+  71/375 > 1/10`.
+
+*Needs:* 2.4; Mathlib `Real.deriv_sigmoid`, `differentiable_sigmoid`,
+`Real.tanh_eq_sinh_div_cosh`, `Real.cosh_sq`, `lipschitzWith_of_nnNorm_deriv_le`,
+`Matrix.linfty_opNorm_mulVec`.
+
+### 2.6 Echo states of a stable LSTM
+
+Prove `hasEchoStates_lstmStep`: under the hypotheses of 2.4, if `λ < 1`, the LSTM with inputs in
+the closed ball of radius `B` (the reservoir `F (c, h) x = lstmStep P (c, h) x` for
+`x ∈ Metric.closedBall 0 B`) has the echo state property on `lstmBox f̄`, its solutions in the box
+are given by a continuous echo function, and the states reached from `0` over the last `t` and the
+last `k ≤ t` inputs of any history are within `λ^k/(1 − λ)`.
+
+Route: the box is closed and bounded in a finite-dimensional space, hence compact, and contains
+`0`. By 2.4 it is mapped into itself, and by 2.5 every `F (·) x` is `λ`-Lipschitz on it, with
+`λ ≥ f̄ > 0`. The step is jointly continuous (`continuous_sigmoid`, continuity of `tanh`, which is
+`1`-Lipschitz by the route of 2.1, and of `*ᵥ`). Then 1.2 with `r = λ` gives the echo state
+property and the continuous echo function. For the truncation apply 1.4 with `S` the box, `a = 0`
+and `c = 1`: the step from `0` gives `c⁺ = i · z` and `h⁺ = o · tanh(c⁺)`, both of sup norm below
+`1`.
+
+**Checks.**
+- For zero recurrent weights the gates do not depend on the state; the cell state is
+  `c⁺ = i · z + f · c` with `f_j ≤ f̄`, and `λ = f̄`.
+- For `B < 0` the ball is empty, there are no histories, and the statement holds vacuously.
+
+*Needs:* 1.2, 1.4, 2.4, 2.5; Mathlib `continuous_sigmoid`,
+`Metric.isCompact_of_isClosed_isBounded`.
 
 ### Examples
 
 The checks of 2.1 separate the norm condition from the spectral condition for networks; those of
-2.3 show that for linear reservoirs the spectral condition is exact.
+2.3 show that for linear reservoirs the spectral condition is exact; those of 2.5 show that the
+contraction of an LSTM is a property of the invariant box.
 
 ### Dependencies
 
-2.1 uses 1.2 and Tau Ceti's neuromanifold library. 2.2 uses IterativeMethodsForLinearSystems 1.2;
-2.3 uses 2.2 and IterativeMethodsForLinearSystems 1.2.
+2.1 uses 1.2 and Tau Ceti's neuromanifold library. 2.2 uses Tau Ceti's criterion for matrix
+powers; 2.3 uses 2.2. 2.4 uses Tau Ceti's dense layer; 2.5 uses 2.4; 2.6 uses 1.2, 1.4, 2.4
+and 2.5.
 
 ## Layer 3: finite input alphabets and iterated function systems
 
 ### 3.1 Echo states are the coding map
 
-Copy verbatim from FractalGeometry 1.1 the structure `IFS U X` (maps `Φ u : X → X` with ratios
-`ratio u ∈ (0, 1)` and `Φ u` Lipschitz with its ratio), its coercion to a family of maps, and
-`IFS.IsAttractor` (a nonempty compact `K` with `⋃ u, Φ u '' K = K`).
+Iterated function systems are Tau Ceti's: `TauCeti.IFS U X` (maps `Φ u : X → X` with ratios
+`ratio u ∈ (0, 1)` and `Φ u` Lipschitz with its ratio), `TauCeti.IFS.IsAttractor` (a nonempty
+compact `K` with `⋃ u, Φ u '' K = K`) and `TauCeti.IFS.IsCodingMap` (a continuous
+`π : (ℕ → U) → X` satisfying the coding equation `π ω = Φ (ω 0) (π (fun n => ω (n + 1)))`).
 
 For a finite input alphabet `U` with the discrete topology, regard `Φ : IFS U X` as the reservoir
-`F x u = Φ u x`. Prove `isSolution_iff_eq_codingMap`: if `π : (ℕ → U) → X` is continuous and
-satisfies the coding equation `π ω = Φ (ω 0) (π (fun n => ω (n + 1)))`, then a bounded `x` solves
-the reservoir equation for `z` if and only if `x k = π (fun n => z (n + k))` for every `k`. Such a
-`π` exists, and is unique, when `X` is complete and nonempty (FractalGeometry 1.4,
-`IFS.existsUnique_codingMap`). (Proved here.)
+`F x u = Φ u x`. Prove `isSolution_iff_eq_codingMap`: if `π` is a coding map of `Φ`, then a
+bounded `x` solves the reservoir equation for `z` if and only if `x k = π (fun n => z (n + k))` for
+every `k`. A coding map exists, and is unique, when `X` is complete and nonempty
+(`TauCeti.IFS.existsUnique_isCodingMap`), and also when `Φ` has an attractor
+(`TauCeti.IFS.IsAttractor.exists_isCodingMap`). (Proved here.)
 
 Route: the shifts of `π` solve the equation by the coding equation at `fun n => z (n + k)`. They
-are bounded, since `ℕ → U` is compact and `π` continuous. If `x` is another bounded solution, let
-`r < 1` be the largest ratio (`U` is finite; for `U` empty there are no histories) and `M` a bound
-for the distances between the two solutions; then their distance at time `k` is at most `r^m M`
-for every `m`.
+are bounded (`TauCeti.IFS.IsCodingMap.isBounded_range`). If `x` is another bounded solution, let
+`r < 1` be the largest ratio (`TauCeti.IFS.maxRatio_lt_one`; for `U` empty there are no histories)
+and `M` a bound for the distances between the two solutions; then their distance at time `k` is at
+most `r^m M` for every `m`.
 
 **Checks.**
 - Boundedness is needed: for the single map `x ↦ x/2` on `ℝ` (`U` a point), `π` is the constant
@@ -334,7 +502,8 @@ for every `m`.
   system on `EuclideanSpace ℝ ι` with every ratio `‖A‖` (the Lipschitz bound of 2.1 holds on all
   of `ℝ^ι`), and all its solutions are bounded; so its echo function is a coding map.
 
-*Needs:* FractalGeometry 1.1 (`IFS`, copied); Mathlib `isCompact_univ_pi`,
+*Needs:* Tau Ceti `TauCeti.IFS`, `TauCeti.IFS.IsCodingMap`,
+`TauCeti.IFS.IsCodingMap.isBounded_range`, `TauCeti.IFS.maxRatio_lt_one`; Mathlib
 `tendsto_pow_atTop_nhds_zero_of_lt_one`.
 
 ### 3.2 The reachable states form the attractor
@@ -343,12 +512,10 @@ Prove `setOf_isSolution_eq_of_isAttractor`: for finite `U` with the discrete top
 attractor `K` of `Φ`, the set of states `x 0` of bounded solutions of the reservoir equation, over
 all histories, is `K`. No completeness of `X` is assumed. (Proved here.)
 
-Route: each `Φ u` maps `K` into `K`, so `Φ` restricts to a system on the compact, hence complete
-and nonempty, space `K`, with the same ratios, for which `K` itself (as `univ`) is an attractor.
-FractalGeometry 1.4 gives its coding map `π_K` (`IFS.existsUnique_codingMap`) with range all of
-`K` (`IFS.range_codingMap`). The composite of `π_K` with the inclusion is continuous and satisfies
-the coding equation of `Φ`, so by 3.1 the states `x 0` of bounded solutions are exactly the values
-of this composite, which form `K`.
+Route: an attractor gives a coding map `π` of `Φ` with no completeness assumption
+(`TauCeti.IFS.IsAttractor.exists_isCodingMap`, through the restriction of `Φ` to the compact set
+`K`), and the range of every coding map is the attractor (`TauCeti.IFS.IsCodingMap.range_eq`). By
+3.1 the states `x 0` of bounded solutions are exactly the values `π z`, which form `K`.
 
 **Checks.**
 - For `r = 1/3` the reachable states are the middle-thirds Cantor set; for `r = 1/2` (maps
@@ -356,8 +523,8 @@ of this composite, which form `K`.
 - With `U` empty there is no attractor (the union over `U` is empty), so the statement is
   vacuous; the set on the left is then empty, as there are no histories.
 
-*Needs:* 3.1; FractalGeometry 1.1 (`IFS.IsAttractor`, copied), 1.4 (`IFS.existsUnique_codingMap`,
-`IFS.range_codingMap`).
+*Needs:* 3.1; Tau Ceti `TauCeti.IFS.IsAttractor`, `TauCeti.IFS.IsAttractor.exists_isCodingMap`,
+`TauCeti.IFS.IsCodingMap.range_eq`.
 
 ### Examples
 
@@ -367,7 +534,7 @@ the interval for `1/2 ≤ r < 1`.
 
 ### Dependencies
 
-FractalGeometry 1.1 and 1.4. 3.2 uses 3.1. Independent of Layers 1 and 2.
+Tau Ceti's iterated function systems. 3.2 uses 3.1. Independent of Layers 1 and 2.
 
 ## Layer 4: random features
 
@@ -407,8 +574,9 @@ follows from `(β φ)² ≤ C²` and the nonnegativity of the subtracted term.
   combination `Σ_k α_k φ(·, w_k)` with `|α_k| ≤ C/K`. Take `Y = {y₁, y₂}`, `Ω = {a, b}` with the
   uniform law, `φ(·, a) = (1, 1)`, `φ(·, b) = (1, −1)`, `β = C > 0`, so that the target is `(C, 0)`,
   and `K = 1`. Under the uniform probability on `Y`, every `t φ(·, w₁)` with `|t| ≤ C` has squared
-  distance `((t − C)² + t²)/2 ≥ C²/4` from the target (equality at `t = C/2`). Under `μ` equal to `64` times that
-  probability (mass `32` at each point) the distance is therefore at least `4C` for both draws,
+  distance `((t − C)² + t²)/2 ≥ C²/4` from the target (equality at `t = C/2`). Under `μ` equal
+  to `64` times that probability (mass `32` at each point) the distance is therefore at least `4C`
+  for both draws,
   while the lemma's bound at `δ = 1/2` is `C(1 + √(2 log 2)) < 4C`, since `log 2 < 1` (as `e > 2`):
   its event has probability `0`, not at least `1/2`.
 - `K ≥ 1` is needed: for `K = 0` the approximant is `0` (as `0⁻¹ = 0`), so for `β = C`, `φ = 1`
@@ -464,8 +632,9 @@ Mathlib and Tau Ceti only. 4.2 uses 4.1.
 
 This roadmap owns the echo state property and fading memory of reservoir equations driven by
 left-infinite input histories: existence on compact invariant sets, the contraction theorem with
-its exponential modulus, internal approximation, the echo state network under the singular value
-condition, the spectral characterization for linear reservoirs and their echo series, the
+its exponential modulus, internal approximation, forward truncation of finite runs, the echo state
+network under the singular value condition, the spectral characterization for linear reservoirs and
+their echo series, the invariant box and the contraction of LSTM cells with their echo states, the
 identification of echo states over a finite alphabet with the coding map and attractor of an
 iterated function system, and the mean-square and high-probability bounds for random-feature
 approximation drawn from a fixed sampling law.
@@ -475,12 +644,13 @@ Stated by other roadmaps or in the libraries, and used here:
 - The dense layer and the hyperbolic tangent layer are Tau Ceti's neuromanifold library, the
   formalization of Neuromanifolds §2 (concrete layers); nothing else of that roadmap is used, and
   no definition of it is restated.
-- IterativeMethodsForLinearSystems 1.2 owns the equivalence of `A^k → 0` with a spectral radius
-  below one; 2.2 and 2.3 use it and do not restate it.
-- FractalGeometry 1.1 owns iterated function systems and attractors (copied verbatim) and 1.4 the
-  coding map and its range; Layer 3 uses them and restates neither.
-- McDiarmid's inequality is in Tau Ceti; Lipschitz maps, compactness, spectral radii, product
-  measures, independence and the sub-Gaussian Chernoff bound are in Mathlib.
+- The equivalence of `A^k → 0` with a spectral radius below one, stated by
+  IterativeMethodsForLinearSystems 1.2, is in Tau Ceti; 2.2 uses it and does not restate it.
+- Iterated function systems, attractors and coding maps, stated by FractalGeometry 1.1 and 1.4,
+  are in Tau Ceti; Layer 3 uses them and restates none of them.
+- McDiarmid's inequality is in Tau Ceti; Lipschitz maps, compactness, spectral radii, the
+  logistic function, row-sum operator norms of matrices, product measures, independence and the
+  sub-Gaussian Chernoff bound are in Mathlib.
 
 Statements of other roadmaps that border this one, none of them used: LinearSystemsAndControl 5.1
 calls the real matrices with spectral radius below one Schur stable, 5.4 characterizes them by the
@@ -499,14 +669,36 @@ Jaeger's sufficient condition for the absence of echo states (spectral radius ab
 null input admitted, Proposition 3(b)), whose printed proof rests on an exercise about unstable
 fixed points; the universality theorem of Grigoryeva–Ortega (Theorem 4.1), which rests on results
 not proved there; reservoirs with random coefficients and Lyapunov exponents; readout training;
+the gradient side of Miller–Hardt (backpropagation through time, the truncation of gradients,
+their smoothness bounds and the training comparison of Lemmas 2–3, Proposition 4 and Theorem 1),
+bounds on products of Jacobians and on vanishing or exploding gradients, and gradient clipping;
 and every algorithm, program and running time.
+
+Prior formalization (all three repositories Apache-2.0, sorry-free in the files named).
+google-deepmind/formal-papers-2025 (commit c35046c6), folder `arxiv/2505.11688`, proves
+`isContractiveIOModel_tanh` in `Dynamics.lean`: for `x ↦ tanh(A x + B u + w)` on
+`EuclideanSpace ℝ (Fin n)` with Euclidean operator norm `‖A‖ ≤ ρ < 1`, `k`-step rollouts are
+`C ρ^(k+1)`-Lipschitz in their oldest arguments (`IsContractiveIOModel`,
+`IsContractiveIOModel.norm_iterStep_sub_le`). It rests on the same one-step contraction as 2.1 and
+bears on 1.4, but says nothing about histories reaching infinitely far into the past (existence
+and uniqueness of echo states, an echo function) and has no bound on the reached states as in 1.4.
+google-deepmind/formal-papers (commit 6fbdced1) defines in
+`PaperLib/NumericalAnalysis/NeuralNetwork/Recurrent.lean` an LSTM cell (`NeuralNetwork.LstmCell`,
+state `(h, c)`, gates as substructures) and proves that the new hidden state has coordinates in
+`(−1, 1)` (`NeuralNetwork.LstmCell.abs_stepHidden_lt_one`); it has no invariant box for the cell
+state and no contraction. google-deepmind/formal-papers-2021 (commit 44d59df0), folder
+`arxiv/2110.07238`, proves the backpropagation-through-time formula (`hasFDerivAt_paramOrbit`,
+`bpttTangent_eq_sum` in `DynamicalSystems.lean`) and the decay of LSTM Jacobians along stable
+cycles (`lstm_cycle_jacobian_decay` in `CyclesAndFixedPoints.lean`); none of it is a contraction
+statement. `LstmWeights` and `lstmStep` here are defined independently, with the state `(c, h)` of
+Miller–Hardt and the gates as Tau Ceti dense layers.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
 - `Mathlib/Topology/EMetricSpace/Lipschitz.lean`: `LipschitzOnWith`,
-  `LipschitzOnWith.continuousOn`. Used in 1.2, 1.3, 2.1.
+  `LipschitzOnWith.continuousOn`. Used in 1.2, 1.3, 1.4, 2.1.
 - `Mathlib/Topology/Compactness/Compact.lean`: `isCompact_univ_pi` (Tychonoff),
   `IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed` (a decreasing sequence of
   nonempty closed sets, the first compact, has nonempty intersection). Used in 1.1, 3.1.
@@ -520,17 +712,25 @@ and every algorithm, program and running time.
   `Real.tanh_eq_sinh_div_cosh`, `Real.cosh_sq`;
   `Mathlib/Analysis/SpecialFunctions/Trigonometric/DerivHyp.lean`: `Real.hasDerivAt_sinh`,
   `Real.hasDerivAt_cosh`; `Mathlib/Analysis/Calculus/MeanValue.lean`:
-  `lipschitzWith_of_nnnorm_deriv_le`. Used in 2.1.
+  `lipschitzWith_of_nnNorm_deriv_le`. Used in 2.1.
 - `Mathlib/Analysis/CStarAlgebra/Matrix.lean`: the scoped instances of
   `Matrix.Norms.L2Operator` (the operator norm for the Euclidean norms) and
   `Matrix.l2_opNorm_mulVec` (`‖A *ᵥ x‖ ≤ ‖A‖ ‖x‖` in `EuclideanSpace`). Used in 2.1.
+- `Mathlib/Analysis/SpecialFunctions/Sigmoid.lean`: `Real.sigmoid_pos`, `Real.sigmoid_lt_one`,
+  `Real.sigmoid_le` (monotone), `Real.deriv_sigmoid` (`σ' = σ (1 − σ)`), `differentiable_sigmoid`,
+  `continuous_sigmoid`; `Mathlib/Analysis/Complex/Trigonometric.lean`: `Real.abs_tanh_lt_one`;
+  `Mathlib/Analysis/Matrix/Normed.lean`: `Matrix.linfty_opNorm_mulVec` (`‖A *ᵥ v‖ ≤ ‖A‖ ‖v‖` for
+  the row-sum operator norm and the sup norm); `Mathlib/Topology/MetricSpace/Bounded.lean`:
+  `Metric.isCompact_of_isClosed_isBounded` (in a proper space). Used in 2.4, 2.5, 2.6; the
+  Lipschitz criterion `lipschitzWith_of_nnNorm_deriv_le` and `Real.tanh_eq_sinh_div_cosh`,
+  `Real.cosh_sq` also in 2.5.
 - `Mathlib/Analysis/Normed/Lp/PiLp.lean`: `PiLp.continuousLinearEquiv` (the identity between
   `EuclideanSpace ℝ ι` and `ι → ℝ` as a continuous linear equivalence). Used in 2.1.
 - `Mathlib/Analysis/Normed/Algebra/Spectrum.lean`: `spectralRadius`;
-  `Mathlib/Analysis/Normed/Algebra/GelfandFormula.lean`: `spectrum.exists_nnnorm_eq_spectralRadius`
+  `Mathlib/Analysis/Normed/Algebra/GelfandFormula.lean`: `spectrum.exists_eNorm_eq_spectralRadius`
   (in a complex Banach algebra the spectral radius is attained on the spectrum);
   `Mathlib/Analysis/Matrix/Normed.lean`: `Matrix.linftyOpNormedAlgebra`;
-  `Mathlib/LinearAlgebra/Eigenspace/Matrix.lean`: `Matrix.spectrum_toLin'`;
+  `Mathlib/LinearAlgebra/Eigenspace/Matrix.lean`: `Matrix.spectrum_mulVecLin`;
   `Mathlib/LinearAlgebra/Eigenspace/Basic.lean`: `Module.End.hasEigenvalue_iff_mem_spectrum`;
   `Matrix.map_pow`. Used in 2.2, 2.3.
 - `Mathlib/Probability/Independence/Basic.lean`: `ProbabilityTheory.iIndepFun_pi` (coordinates
@@ -552,26 +752,27 @@ and every algorithm, program and running time.
 - `TauCeti/Geometry/Neuromanifold/Activation.lean`: `TauCeti.Neuromanifold.tanhActivation`
   (the parameter-free layer applying `Real.tanh` to every coordinate). Used in 2.1 and in a
   Check of 4.1.
-- `TauCeti/Probability/McDiarmid.lean`:
+- `TauCeti/Probability/McDiarmid/Basic.lean`:
   `TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences_fin` (for a probability measure
   `ν`, a measurable `f : (Fin n → β) → ℝ` whose value changes by at most `c` when one coordinate
   is changed is, after centring, sub-Gaussian under `Measure.pi fun _ => ν` with variance proxy
   `n (c/2)²`). Used in 4.2.
-
-### From TauCetiRoadmap.IterativeMethodsForLinearSystems
-
-- 1.2: `tendsto_pow_atTop_nhds_zero_iff_spectralRadius_map_lt_one` (for a real square matrix
-  `G`, `G^k → 0` if and only if `spectralRadius ℂ (G.map (↑)) < 1`). Used in 2.2, 2.3.
-
-### From TauCetiRoadmap.FractalGeometry
-
-- 1.1: `IFS ι X` (maps with ratios in `(0, 1)`, each Lipschitz with its ratio), its coercion to
-  a family of maps, and `IFS.IsAttractor`, copied verbatim. Used in 3.1, 3.2.
-- 1.4: `IFS.existsUnique_codingMap` (for `X` complete and nonempty and `ι` finite with the
-  discrete topology, exactly one continuous `π : (ℕ → ι) → X` satisfies
-  `π ω = F (ω 0) (π (fun n => ω (n + 1)))`) and `IFS.range_codingMap` (for `ι` finite with the
-  discrete topology, the range of such a `π` is the attractor `K`, given `IsAttractor K`). Used in
-  3.1, 3.2.
+- `TauCeti/Analysis/Matrix/SpectralPower.lean`:
+  `Matrix.isTopologicallyNilpotent_iff_spectralRadius_map_lt_one` (for a real square matrix `G`
+  over a finite index type with decidable equality, `G^k → 0` if and only if
+  `spectralRadius ℂ (G.map (↑)) < 1`). Used in 2.2.
+- `TauCeti/Topology/MetricSpace/IteratedFunctionSystem/Basic.lean`: `TauCeti.IFS` (maps with
+  ratios in `(0, 1)`, each Lipschitz with its ratio, used as a family of maps),
+  `TauCeti.IFS.IsAttractor` (compact, nonempty, `⋃ i, F i '' K = K`) and
+  `TauCeti.IFS.maxRatio_lt_one` (for a finite index type the largest ratio is below one). Used
+  in 3.1, 3.2.
+- `TauCeti/Topology/MetricSpace/IteratedFunctionSystem/CodingMap.lean`:
+  `TauCeti.IFS.IsCodingMap` (continuous and satisfying `π ω = F (ω 0) (π (fun n => ω (n + 1)))`),
+  `TauCeti.IFS.IsCodingMap.isBounded_range` (finite index type),
+  `TauCeti.IFS.existsUnique_isCodingMap` (finite discrete index type, `X` complete and nonempty),
+  `TauCeti.IFS.IsAttractor.exists_isCodingMap` (finite discrete index type, an attractor exists;
+  no completeness), `TauCeti.IFS.IsCodingMap.range_eq` (finite discrete index type: the range of a
+  coding map is the attractor). Used in 3.1, 3.2.
 
 ## References
 
@@ -588,5 +789,11 @@ and every algorithm, program and running time.
   p. 14, proof p. 24.
 - Ali Rahimi and Benjamin Recht, *Weighted sums of random kitchen sinks: replacing minimization
   with randomization in learning*, Advances in Neural Information Processing Systems 21 (2008);
-  open copy at papers.nips.cc. Lemma 1 with eq. (9), p. 3; Lemma 4 with eqs. (16)–(20),
+  open copy at papers.nips.cc:
+  https://papers.nips.cc/paper_files/paper/2008/hash/0efe32849d230d7f53049ddc4a4b0c60-Abstract.html
+  Pages are those of that copy: Lemma 1 with eq. (9), p. 3; Lemma 4 with eqs. (16)–(20),
   Appendix A, p. 7.
+- John Miller and Moritz Hardt, *Stable recurrent models*, International Conference on Learning
+  Representations (ICLR) 2019; arXiv:1805.10369v4. Located by section: Definition 1, §2.1; the
+  LSTM and Proposition 2, §2.2; Lemma 1, §3.2; Lemma 4 and the proof of Proposition 2,
+  Appendix A.2; the proof of Lemma 1, Appendix B.

@@ -1,22 +1,31 @@
-import Mathlib
+import Mathlib.Analysis.CStarAlgebra.Matrix
+import Mathlib.Analysis.Normed.Algebra.Spectrum
+import Mathlib.Analysis.SpecialFunctions.Sigmoid
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Geometry.Neuromanifold.Activation
 import TauCeti.Geometry.Neuromanifold.Dense
+import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.CodingMap
 
 /-!
 # Echo states and random features: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
-definitions they need, all with real bodies: the reservoir equation and the echo state property,
-the echo state network map and the linear reservoir (built from Tau Ceti's dense layer and
-hyperbolic tangent layer), iterated function systems and their attractors (copied verbatim from
-FractalGeometry 1.1), and the random-feature approximant with its target. Every headline theorem
-of the README's summary is statable at the pins and is stated here.
+definitions they need, all with real bodies: the reservoir equation, the echo state property and
+the state reached from a reference state over finitely many inputs, the echo state network map and
+the linear reservoir (built from Tau Ceti's dense layer and hyperbolic tangent layer), the LSTM
+step with its weights and its invariant box, and the random-feature approximant with its target.
+Iterated function systems, their attractors and coding maps are Tau Ceti's (`TauCeti.IFS`). Every
+headline theorem of the README's summary is statable at the pins and is stated here.
 
 An input history is a sequence `z : ℕ → U` read backwards in time: `z 0` is the current input and
 `z k` the input `k` steps earlier. A state sequence `x : ℕ → X` solves the reservoir equation of
 `F : X → U → X` when `x k = F (x (k + 1)) (z k)` for every `k`. Sequence spaces carry the product
-topology. The independent draws of the random-feature layer form the product law
+topology. The state reached from `a` over the last `n` inputs of `z` is `runFrom F a n z`; the
+LSTM state is the pair `(c, h)` of cell and hidden state, with the sup norm on each and the maximum
+of the two on the pair; in the LSTM statements matrices carry the row-sum operator norm
+(`Matrix.Norms.Operator`), in 2.1 the Euclidean one (`Matrix.Norms.L2Operator`).
+The independent draws of the random-feature layer form the product law
 `Measure.pi fun _ : Fin K => p`; no sampling procedure is specified.
 -/
 
@@ -83,6 +92,25 @@ theorem dist_le_of_lipschitzOnWith (F₁ F₂ : X → U → X) {A : Set X}
     dist (x₁ k) (x₂ k) ≤ δ / (1 - r) := by
   sorry
 
+omit [MetricSpace X] in
+/-- 1.4 The state reached from the reference state `a` over the last `n` inputs of the history
+`z`: `runFrom F a 0 z = a`, and `runFrom F a (n + 1) z` is `F` applied to the state reached over
+the `n` inputs before `z 0`, with input `z 0`. -/
+def runFrom (F : X → U → X) (a : X) : ℕ → (ℕ → U) → X
+  | 0, _ => a
+  | n + 1, z => F (runFrom F a n fun j => z (j + 1)) (z 0)
+
+/-- 1.4 Forward truncation: if `F` maps `S ∋ a` into itself, every `F (·) u` is `r`-Lipschitz on
+`S` with `r < 1`, and one step from `a` moves at most `c` for every input of `z`, then the states
+reached from `a` over the last `t` and over the last `k ≤ t` inputs are within `r ^ k · c / (1 − r)`
+(Miller–Hardt 2019, Lemma 1, there with `a = 0`, `F a 0 = a` and `c = L_x B_x`). -/
+theorem dist_runFrom_le (F : X → U → X) {S : Set X} {a : X} (ha : a ∈ S)
+    (hFS : ∀ x ∈ S, ∀ u, F x u ∈ S) {r : ℝ≥0} (hr : r < 1)
+    (hF : ∀ u, LipschitzOnWith r (fun x => F x u) S) {c : ℝ} {z : ℕ → U}
+    (hc : ∀ j, dist (F a (z j)) a ≤ c) {k t : ℕ} (hkt : k ≤ t) :
+    dist (runFrom F a t z) (runFrom F a k z) ≤ r ^ k * c / (1 - r) := by
+  sorry
+
 end Echo
 
 /-! ## Layer 2: echo state networks and linear reservoirs -/
@@ -128,57 +156,116 @@ theorem isSolution_linearReservoir_tsum [DecidableEq ι] (A : Matrix ι ι ℝ) 
 
 /-- 2.3 A linear reservoir has exactly one bounded solution for every bounded input history if
 and only if the spectral radius of `A`, computed over `ℂ`, is less than one. -/
-theorem hasEchoStates_linearReservoir_iff (A : Matrix ι ι ℝ) (C : Matrix ι κ ℝ) :
+theorem hasEchoStates_linearReservoir_iff [DecidableEq ι] (A : Matrix ι ι ℝ) (C : Matrix ι κ ℝ) :
     (∀ z : ℕ → κ → ℝ, Bornology.IsBounded (range z) →
       ∃! x : ℕ → ι → ℝ, Bornology.IsBounded (range x) ∧ IsSolution (linearReservoir A C) z x) ↔
       spectralRadius ℂ (A.map ((↑) : ℝ → ℂ)) < 1 := by
+  sorry
+
+/-- 2.4 The weights of an LSTM cell with hidden units `ι` and inputs `κ`: recurrent matrices `wf`,
+`wi`, `wo`, `wz`, input matrices `uf`, `ui`, `uo`, `uz` and biases `bf`, `bi`, `bo`, `bz` of the
+forget, input and output gates and of the candidate. -/
+structure LstmWeights (ι κ : Type*) where
+  /-- Recurrent matrix of the forget gate. -/
+  wf : Matrix ι ι ℝ
+  /-- Recurrent matrix of the input gate. -/
+  wi : Matrix ι ι ℝ
+  /-- Recurrent matrix of the output gate. -/
+  wo : Matrix ι ι ℝ
+  /-- Recurrent matrix of the candidate. -/
+  wz : Matrix ι ι ℝ
+  /-- Input matrix of the forget gate. -/
+  uf : Matrix ι κ ℝ
+  /-- Input matrix of the input gate. -/
+  ui : Matrix ι κ ℝ
+  /-- Input matrix of the output gate. -/
+  uo : Matrix ι κ ℝ
+  /-- Input matrix of the candidate. -/
+  uz : Matrix ι κ ℝ
+  /-- Bias of the forget gate. -/
+  bf : ι → ℝ
+  /-- Bias of the input gate. -/
+  bi : ι → ℝ
+  /-- Bias of the output gate. -/
+  bo : ι → ℝ
+  /-- Bias of the candidate. -/
+  bz : ι → ℝ
+
+/-- 2.4 One LSTM step from the state `(c, h)` with input `x`: with the gates
+`f = σ (wf h + uf x + bf)`, `i = σ (wi h + ui x + bi)`, `o = σ (wo h + uo x + bo)` and the candidate
+`z = tanh (wz h + uz x + bz)`, each a Tau Ceti dense layer in `h`, the new cell state is
+`i z + f c` and the new hidden state `o tanh` of it, coordinatewise. -/
+def lstmStep (P : LstmWeights ι κ) (s : (ι → ℝ) × (ι → ℝ)) (x : κ → ℝ) :
+    (ι → ℝ) × (ι → ℝ) :=
+  let c' : ι → ℝ := fun j =>
+    Real.sigmoid (dense (P.wi, P.ui *ᵥ x + P.bi) s.2 j) *
+        Real.tanh (dense (P.wz, P.uz *ᵥ x + P.bz) s.2 j) +
+      Real.sigmoid (dense (P.wf, P.uf *ᵥ x + P.bf) s.2 j) * s.1 j
+  (c', fun j => Real.sigmoid (dense (P.wo, P.uo *ᵥ x + P.bo) s.2 j) * Real.tanh (c' j))
+
+/-- 2.4 The box of LSTM states `(c, h)` with `‖c‖ ≤ (1 − fbar)⁻¹` and `‖h‖ ≤ 1`. -/
+def lstmBox (fbar : ℝ) : Set ((ι → ℝ) × (ι → ℝ)) :=
+  {s | ‖s.1‖ ≤ (1 - fbar)⁻¹ ∧ ‖s.2‖ ≤ 1}
+
+open scoped Matrix.Norms.Operator in
+/-- 2.4 If `σ (‖wf‖ + ‖uf‖ B + ‖bf‖) ≤ fbar < 1`, the LSTM step with an input of norm at most `B`
+maps the box `lstmBox fbar` into itself (Miller–Hardt 2019, Lemma 4). -/
+theorem mapsTo_lstmStep (P : LstmWeights ι κ) {B fbar : ℝ}
+    (hf : Real.sigmoid (‖P.wf‖ + ‖P.uf‖ * B + ‖P.bf‖) ≤ fbar) (hf₁ : fbar < 1) {x : κ → ℝ}
+    (hx : ‖x‖ ≤ B) :
+    MapsTo (fun s => lstmStep P s x) (lstmBox fbar) (lstmBox fbar) := by
+  sorry
+
+open scoped Matrix.Norms.Operator in
+/-- 2.5 Under the hypotheses of 2.4, the LSTM step with an input of norm at most `B` is Lipschitz
+on `lstmBox fbar` with constant `(‖wi‖ + ‖wo‖ + ‖wf‖ / (1 − fbar)) / 4 + ‖wz‖ + fbar`, for the
+maximum norm on states (Miller–Hardt 2019, Proposition 2 and its proof, corrected). -/
+theorem dist_lstmStep_le (P : LstmWeights ι κ) {B fbar : ℝ}
+    (hf : Real.sigmoid (‖P.wf‖ + ‖P.uf‖ * B + ‖P.bf‖) ≤ fbar) (hf₁ : fbar < 1) {x : κ → ℝ}
+    (hx : ‖x‖ ≤ B) {s s' : (ι → ℝ) × (ι → ℝ)} (hs : s ∈ lstmBox fbar)
+    (hs' : s' ∈ lstmBox fbar) :
+    dist (lstmStep P s x) (lstmStep P s' x) ≤
+      ((‖P.wi‖ + ‖P.wo‖ + ‖P.wf‖ / (1 - fbar)) / 4 + ‖P.wz‖ + fbar) * dist s s' := by
+  sorry
+
+open scoped Matrix.Norms.Operator in
+/-- 2.6 If moreover the constant `λ` of 2.5 is less than one, the LSTM with inputs in the closed
+ball of radius `B` has the echo state property on `lstmBox fbar` with a continuous echo function,
+and the states reached from `0` over the last `t` and the last `k ≤ t` inputs are within
+`λ ^ k / (1 − λ)`. -/
+theorem hasEchoStates_lstmStep (P : LstmWeights ι κ) {B fbar : ℝ}
+    (hf : Real.sigmoid (‖P.wf‖ + ‖P.uf‖ * B + ‖P.bf‖) ≤ fbar) (hf₁ : fbar < 1)
+    (hrate : (‖P.wi‖ + ‖P.wo‖ + ‖P.wf‖ / (1 - fbar)) / 4 + ‖P.wz‖ + fbar < 1) :
+    HasEchoStates (fun s (x : Metric.closedBall (0 : κ → ℝ) B) => lstmStep P s x)
+        (lstmBox fbar) ∧
+      (∃ E : (ℕ → Metric.closedBall (0 : κ → ℝ) B) → (ι → ℝ) × (ι → ℝ), Continuous E ∧
+        ∀ z y, (∀ k, y k ∈ lstmBox fbar) →
+          IsSolution (fun s (x : Metric.closedBall (0 : κ → ℝ) B) => lstmStep P s x) z y →
+            ∀ k, y k = E fun j => z (j + k)) ∧
+      ∀ (z : ℕ → Metric.closedBall (0 : κ → ℝ) B) (k t : ℕ), k ≤ t →
+        dist (runFrom (fun s (x : Metric.closedBall (0 : κ → ℝ) B) => lstmStep P s x) 0 t z)
+            (runFrom (fun s (x : Metric.closedBall (0 : κ → ℝ) B) => lstmStep P s x) 0 k z) ≤
+          ((‖P.wi‖ + ‖P.wo‖ + ‖P.wf‖ / (1 - fbar)) / 4 + ‖P.wz‖ + fbar) ^ k /
+            (1 - ((‖P.wi‖ + ‖P.wo‖ + ‖P.wf‖ / (1 - fbar)) / 4 + ‖P.wz‖ + fbar)) := by
   sorry
 
 end Reservoirs
 
 /-! ## Layer 3: finite input alphabets and iterated function systems -/
 
-/-- 3.1 (copied verbatim from FractalGeometry 1.1) An iterated function system on a metric space
-`X` indexed by `ι`: a family of maps `toFun i : X → X` together with a Lipschitz bound
-`ratio i ∈ (0, 1)` for each of them. -/
-structure IFS (ι : Type*) (X : Type*) [MetricSpace X] where
-  /-- The maps of the system. -/
-  toFun : ι → X → X
-  /-- The prescribed contraction ratios. -/
-  ratio : ι → ℝ≥0
-  /-- Every ratio is positive. -/
-  ratio_pos : ∀ i, 0 < ratio i
-  /-- Every ratio is less than one. -/
-  ratio_lt_one : ∀ i, ratio i < 1
-  /-- Each map is Lipschitz with its prescribed ratio. -/
-  lipschitz : ∀ i, LipschitzWith (ratio i) (toFun i)
-
-namespace IFS
-
-variable {ι : Type*} {X : Type*} [MetricSpace X]
-
-/-- 3.1 (copied verbatim from FractalGeometry 1.1) An iterated function system is used as the
-family of its maps. -/
-instance : CoeFun (IFS ι X) fun _ => ι → X → X := ⟨IFS.toFun⟩
-
-/-- 3.1 (copied verbatim from FractalGeometry 1.1) An attractor of `F` is a nonempty compact set
-`K` with `⋃ i, F i '' K = K`. -/
-def IsAttractor (F : IFS ι X) (K : Set X) : Prop :=
-  IsCompact K ∧ K.Nonempty ∧ ⋃ i, F i '' K = K
-
-end IFS
-
 section Alphabet
+
+open TauCeti
 
 variable {X U : Type*} [MetricSpace X] [Finite U] [TopologicalSpace U] [DiscreteTopology U]
 
 /-- 3.1 For a finite input alphabet `U` and a reservoir whose maps `Φ u` form an iterated
 function system, the bounded solutions of the reservoir equation are exactly the shifts of a
-continuous coding map `π`: a bounded `x` solves the equation for `z` if and only if
-`x k = π (z (· + k))` for every `k`. Such a `π` is supplied by FractalGeometry 1.4
-(`IFS.existsUnique_codingMap`, `IFS.range_codingMap`) when `X` is complete and nonempty. -/
-theorem isSolution_iff_eq_codingMap (Φ : IFS U X) {π : (ℕ → U) → X} (hπ : Continuous π)
-    (hπΦ : ∀ ω, π ω = Φ (ω 0) (π fun n => ω (n + 1))) (z : ℕ → U) {x : ℕ → X}
+coding map `π`: a bounded `x` solves the equation for `z` if and only if `x k = π (z (· + k))`
+for every `k`. Such a `π` exists when `Φ` has an attractor (`TauCeti.IFS.IsAttractor.exists_isCodingMap`)
+or `X` is complete and nonempty (`TauCeti.IFS.isCodingMap_codingMap`). -/
+theorem isSolution_iff_eq_codingMap (Φ : IFS U X) {π : (ℕ → U) → X} (hπ : Φ.IsCodingMap π)
+    (z : ℕ → U) {x : ℕ → X}
     (hx : Bornology.IsBounded (range x)) :
     IsSolution (fun y u => Φ u y) z x ↔ ∀ k, x k = π fun n => z (n + k) := by
   sorry
