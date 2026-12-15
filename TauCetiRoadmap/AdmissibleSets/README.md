@@ -608,10 +608,14 @@ in the calculus of `L[[ℕ]]`, form a Tau Ceti consistency property. Its `⋁` c
 elimination with its `ℕ`-indexed premises. Its counterexample clause takes a Henkin constant not
 in `s`, which exists since `T'` and `φ'` have none, and uses **constant generalization**: if `c`
 does not occur in a set `Γ` of sentences nor in `ψ`, and `Γ` derives `ψ(c)`, then `Γ` derives
-`∀ v, ψ(v)`. Prove constant generalization, and conservativity (a derivation in `L[[ℕ]]` of an
-`L`-sentence from `T'` gives one in `L` from `T`, by replacing the Henkin constants with fresh
-slots), then apply `FirstOrder.Language.ConsistencyProperty.model_existence` and restrict the
-model to `L`.
+`∀ v, ψ(v)`. Prove constant generalization, and **conservativity**: a derivation in `L[[ℕ]]` of
+`φ'` from `T'` gives a derivation in `L` of `φ` from `T`. Route: replace *all* Henkin constants at
+once by one new free variable, the last slot of the next level, the bound slots moving up by one
+as in `castLE`. Each rule goes to the same rule, each logical axiom to a logical axiom, and the
+members of `T'` and `φ'`, which contain no Henkin constant, go to their lifts by one level. This
+gives a derivation of the lift of `φ` from `T` at level `1`. Generalize the new variable and
+discharge the vacuous quantifier by the vacuous-quantifier axiom of §4.3. Then apply
+`FirstOrder.Language.ConsistencyProperty.model_existence` and restrict the model to `L`.
 
 *Needs:* Tau Ceti `FirstOrder.Language.ConsistencyProperty`,
 `FirstOrder.Language.ConsistencyProperty.model_existence`,
@@ -622,6 +626,10 @@ model to `L`.
 
 - For first-order `T` and `φ` the derivation uses no infinitary rule, and the theorem is Gödel's
   completeness theorem.
+- Conservativity cannot send distinct Henkin constants to distinct fresh slots: a `⋀`
+  introduction may have premises mentioning infinitely many constants `c₀, c₁, …`, and a level has
+  only finitely many slots. One variable for all of them suffices, since the conclusion and the
+  axioms mention none.
 
 ### 4.5 The internal calculus
 
@@ -644,8 +652,17 @@ Jensen's rule (p. 20) and of the external rule (§4.3). Prove:
 - **internal deduction theorem**: for admissible `A`, if `x` is derivable from `S` and the code of
   `σ`, then the code of `σ → x` is derivable from `S`;
 - **retagging preserves derivability**: the translation of §4.2 along `L →ᴸ L[[ℕ]]` preserves
-  internal derivability in both directions, from the image of a theory for `κ⁺` to the theory for
-  `κ` and back, each rule going to the same rule;
+  internal derivability in both directions. Forward, each rule goes to the same rule. Backward
+  (**conservativity**): a derivation for `κ⁺` of the image of `x` from the image of `S` may
+  mention any Henkin constants. Replace all of them at once by one new free variable, the last
+  slot of the next level, the bound slots moving up by one as in `castLE`, and undo the
+  retagging. This is one
+  `Σ`-recursive map on codes in `A`; it carries each rule to the same rule and each logical
+  axiom to a logical axiom, and it sends the image of a code without Henkin constants, such as a
+  member of `S` or `x`, to its lift by one level; an axiom used at level `m` goes to the same
+  axiom used at level `m + 1`. The result is a derivation for `κ` of the lift of `x` from `S` at
+  level `n + 1`. Generalize the new variable (with antecedent `⊤`) and discharge the vacuous
+  quantifier by the vacuous-quantifier axiom (§4.3);
 - **constant generalization**: for the retagged coding of §4.2, if a Henkin constant `c` occurs
   neither in the codes of `S` nor in `ψ`, and `ψ(c)` is internally derivable from `S`, so is
   `∀ v, ψ(v)`. Replacing `c` by a fresh slot is a `Σ`-recursive map on codes in `A` that carries
@@ -726,9 +743,9 @@ and `φ'` the images in `L[[ℕ]]` and `s` a finite set of sentences in the cons
 clause is one internal `⋁` elimination over the set `u ∈ A` of the codes of the disjuncts, which
 is in `A` by transitivity; no collection is needed. Its counterexample clause uses constant
 generalization (§4.5). Apply `FirstOrder.Language.ConsistencyProperty.model_existence`, and return
-from `κ⁺` to `κ` by replacing the Henkin constants with fresh slots and undoing the retagging, a
-`Σ`-recursive (so `Δ₁`) map on codes in `A` that commutes with internal derivability (§§4.2,
-4.5).
+from `κ⁺` to `κ` by conservativity (§4.5): all Henkin constants become one new variable, which is
+then generalized and its vacuous quantifier discharged. The map on codes is `Σ`-recursive, so
+`Δ₁`, on `A` (§§4.2, 4.5).
 
 Route for `A`-finiteness, after Jensen's Lemma 1 (p. 21): show the codes with a proof object in
 `A` are closed under the rules. For a rule over `u ∈ A`, collect *verified* proof objects of the

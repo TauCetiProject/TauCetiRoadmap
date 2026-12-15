@@ -790,9 +790,35 @@ theorem InternalDerives.deduction {A : ZFSet.{0}} (hA : IsAdmissible A) {S : Set
     InternalDerives κ A S n (impCode (code κ (σ.castLE (Nat.zero_le n))) x) := by
   sorry
 
+/-- §4.5: **replacing all Henkin constants by one variable**. There is a map `r` on codes,
+`Σ`-recursive in `A`, taking a code for `κ.withConstants` at level `n` to a code for `κ` at level
+`n + 1`: every Henkin constant becomes the new free variable of slot `n`, the bound slots move up
+by one as in `castLE`, and the retagging of the symbols of `L` is undone. It carries an internal
+derivation from the image of `T` to one from `T` itself, an axiom used at level `m` going to the
+same axiom used at level `m + 1`, and on the image of an `L`-formula it is the lift by one
+level. -/
+theorem internalDerives_replaceConstants {A : ZFSet.{0}} (hA : IsAdmissible A)
+    {κ : SymbolCoding L} (hL : IsAdmissibleLanguage A κ) :
+    ∃ r : ℕ → ZFSet.{0} → ZFSet.{0},
+      (∀ {T : L.Theoryω} {n : ℕ} {x : ZFSet.{0}},
+        InternalDerives κ.withConstants A
+            (code κ.withConstants '' (L.lhomWithConstants ℕ).onTheoryω T) n x →
+          InternalDerives κ A (code κ '' T) (n + 1) (r n x)) ∧
+      ∀ {n : ℕ} (φ : L.BoundedFormulaω Empty n),
+        r n (code κ.withConstants ((L.lhomWithConstants ℕ).onBoundedFormulaInf φ)) =
+          code κ (φ.castLE (Nat.le_succ n)) := by
+  sorry
+
 /-- §4.5: internal derivability transfers along the retagging of §4.2: the image of `φ` is
-internally derivable from the image of `T` for `κ.withConstants` iff `φ` is from `T` for `κ`. The
-translation on codes carries each rule to the same rule, and so does its inverse. -/
+internally derivable from the image of `T` for `κ.withConstants` iff `φ` is from `T` for `κ`.
+Forward, the translation on codes carries each rule to the same rule. Backward
+(conservativity), the derivation may mention any Henkin constants, infinitely many across the
+premises of one rule, so they cannot go to distinct slots: replace all of them at once by one new
+free variable, the last slot of the next level, with the bound slots moving up as in `castLE`
+(`internalDerives_replaceConstants`).
+`T` and `φ` contain no Henkin constants, so this derives the lift of `φ` at level `n + 1`;
+generalize the new variable and discharge the vacuous quantifier by the vacuous-quantifier axiom.
+-/
 theorem internalDerives_withConstants_iff {A : ZFSet.{0}} (hA : IsAdmissible A)
     {κ : SymbolCoding L} (hL : IsAdmissibleLanguage A κ) {T : L.Theoryω} {n : ℕ}
     {φ : L.BoundedFormulaω Empty n} :
