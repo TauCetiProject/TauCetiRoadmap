@@ -966,10 +966,10 @@ Prove:
   `F` and `G` collared (1.3). As in 3.3, `F · G` is the value on the class of `G` of the Thom class
   of `ν_F` carried by a neat tube of `F` (2.2; CharacteristicClasses 2.4), a class of
   `H²(W, W ∖ F)` that restricts to `H²(W, ∂W ∖ int N)` for a closed tubular neighbourhood `N` of
-  `∂F` in `∂W` that contains the boundary of the tube and misses `∂G`. Lefschetz duality for the
-  decomposition `∂W = N ∪ (∂W ∖ int N)` (AlgebraicTopology 6.4, as in 6.1) sends this class to the
-  image of the class of `F` in `H₂(W, N)`, and the class of `G` maps to `H₂(W, ∂W ∖ int N)`. The
-  signs are symmetric point by point (Convention 8).
+  `∂F` in `∂W` that contains the boundary of the tube and misses `∂G`. As in the representability
+  route of 6.1 below, Lefschetz duality for the decomposition `∂W = N ∪ (∂W ∖ int N)`
+  (AlgebraicTopology 6.4) sends this class to the image of the class of `F` in `H₂(W, N)`, and the
+  class of `G` maps to `H₂(W, ∂W ∖ int N)`. The signs are symmetric point by point (Convention 8).
 - **Moving the boundary.** If `F_t`, `t ∈ [0, 1]`, is a boundary-moving neat isotopy (5.1) whose
   boundary links all miss `∂G`, and `F₀` and `F₁` meet `G` transversally, then
   `F₀ · G = F₁ · G`. Route: in the route of 5.2 (moving boundary), take the extension on `∂W` from
@@ -992,10 +992,10 @@ Prove:
   time `H₂(D⁴, U′_t; ℤ)` holds exactly one class with boundary `[U′_t]`, so the classes cannot
   record the jump: the boundary links must stay disjoint along the isotopy.
 - *Orientation of products.* In `S³ × [r, 1]`, oriented interval first as the shell of `D⁴`
-  (1.1), two disjoint discs bounded by the components of the positive Hopf link in `S³ × {1}`
-  have intersection number `+1`: capping `S³ × {r}` with the ball of radius `r` makes them neat
-  discs in `D⁴`, where 3.3 gives `lk = +1`. The product orientation with `S³` first differs by
-  `(−1)³` and would give `−1`.
+  (1.1), two discs meeting transversally, bounded by the two components of the positive Hopf
+  link in `S³ × {1}`, have intersection number `+1`: capping `S³ × {r}` with the ball of radius
+  `r` makes them neat discs in `D⁴`, where 3.3 gives `lk = +1`. The product orientation with `S³`
+  first differs by `(−1)³` and would give `−1`.
 
 *Needs:* §§1.1, 1.3, 2.2, 3.3, 5.1 (boundary-moving isotopies) and 5.2 (their extension);
 Tau Ceti `TauCeti.SmoothIsotopy.exists_diffeotopy_apply_eq_of_forall_notMem` (isotopy extension
@@ -1010,6 +1010,7 @@ on its boundary knot.
 ### Dependencies
 
 Layers 1–3; Tau Ceti's isotopy extension; GeometricTopology 1.1 and 3.3; AlgebraicTopology 6.3.
+Section 5.4 also uses CharacteristicClasses 2.4 and AlgebraicTopology 6.4.
 
 ## Layer 6: surfaces with link boundary, gluing and cutting
 
@@ -1392,6 +1393,7 @@ is the constrained one, `Set.Icc` with its `𝓡∂ 1` structure (`instIccCharte
   `TauCeti.SmoothIsotopy.exists_diffeotopy_apply_eq`,
   `TauCeti.SmoothIsotopy.exists_diffeotopy_final_apply_eq`,
   `TauCeti.smoothAmbientIsotopic_iff_smoothIsotopic`.
+  Section 5.4 also uses `TauCeti.SmoothIsotopy.exists_diffeotopy_apply_eq_of_forall_notMem`.
 - Boundaries and orientations: `TauCeti.boundaryChartedSpace`, `TauCeti.isManifold_boundary`,
   `TauCeti.isSmoothEmbedding_subtypeVal_boundary`, `TauCeti.tangentCoordChange_normal_pos`,
   `TauCeti.exists_isSliceChart_of_isImmersionAtOfComplement_of_preimage_boundary`,
