@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"PACBayesBounds","to_sha":"ef762a2a2c090713f7a39fecd7d8cf0e5785a772","ts":"2026-12-13T22:06:13Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"2.3 Maurer's inequality E exp(n·klBin(M, μ)) ≤ 2√n","state":"partial"},{"id":"Layer 3","remaining":"3.3 the Seeger–Maurer bound and 3.4 McAllester's bound, both downstream of Maurer's inequality","state":"partial"},{"id":"Layer 4","state":"done"}],"readme_sha":"2de7b2b6f1f513e8b2fe04b1eb0de8068c9bf17ecc536a5ac922150156aad473","roadmap":"PACBayesBounds","to_sha":"ef762a2a2c090713f7a39fecd7d8cf0e5785a772"}-->
+# Status: PACBayesBounds
+
+This file documents the status of the PACBayesBounds roadmap up until `ef762a2` (2026-12-13T22:06:13Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Three of the roadmap's four headline families are proved: the change of measure inequality, both of Catoni's bounds, and the Gibbs posterior with its minimising property and both oracle inequalities. Layers 1 and 4 are done. What remains is the Maurer branch: Maurer's inequality and the Seeger–Maurer and McAllester bounds built on it. None of these has begun.
+
+### Named results
+
+- **The Gibbs posterior minimises the Catoni objective** — for `β > 0`, the prior tilted by `−β` times the empirical risk attains the least value `−log(∫ exp(−β r) dπ)/β` of `r(ρ) + KL(ρ‖π)/β` ([`gibbsPosterior_isLeast`](https://taucetiproject.org/docs/TauCeti/Statistics/PACBayes/Gibbs.html#TauCeti.PACBayes.gibbsPosterior_isLeast)), and every other posterior of finite relative entropy does strictly worse ([`catoniObjective_gibbsPosterior_lt`](https://taucetiproject.org/docs/TauCeti/Statistics/PACBayes/Gibbs.html#TauCeti.PACBayes.catoniObjective_gibbsPosterior_lt)).
+- **The oracle inequalities for the Gibbs posterior** — with probability at least `1 − δ`, its risk exceeds that of every posterior `ρ` by at most `β/(4n) + 2(KL(ρ‖π) + log(2/δ))/β` ([`gibbsPosterior_oracle`](https://taucetiproject.org/docs/TauCeti/Statistics/PACBayes/Gibbs.html#TauCeti.PACBayes.gibbsPosterior_oracle)). In expectation over the sample it exceeds it by at most `β/(8n) + KL(ρ‖π)/β` ([`integral_risk_gibbsPosterior_le`](https://taucetiproject.org/docs/TauCeti/Statistics/PACBayes/Gibbs.html#TauCeti.PACBayes.integral_risk_gibbsPosterior_le)).
+- **Catoni's bound for Bernoulli exponential moments** — with probability at least `1 − δ`, every posterior has `R(ρ) ≤ (1 − exp(−(β/n) r(ρ) − (KL(ρ‖π) + log(1/δ))/n)) / (1 − exp(−β/n))` ([`catoni_bernoulli_bound`](https://taucetiproject.org/docs/TauCeti/Statistics/PACBayes/Catoni.html#TauCeti.PACBayes.catoni_bernoulli_bound)). It is proved for losses with values in `[0, 1]`, not only the 0–1 losses of Catoni's source.
+- **Catoni's bound** — with probability at least `1 − δ`, every posterior has `R(ρ) ≤ r(ρ) + β/(8n) + (KL(ρ‖π) + log(1/δ))/β` ([`catoni_bound`](https://taucetiproject.org/docs/TauCeti/Statistics/PACBayes/Catoni.html#TauCeti.PACBayes.catoni_bound)). The form with the two risks exchanged is also proved, and the oracle inequality in probability uses it.
+- **The change of measure inequality** — if `E exp f(θ, ·) ≤ 1` for `π`-almost every hypothesis, then outside a set of outer probability `δ` every posterior has `∫ f dρ ≤ KL(ρ‖π) + log(1/δ)` ([`measure_exists_integral_gt_klDiv_add_log_le`](https://taucetiproject.org/docs/TauCeti/Statistics/PACBayes/ChangeOfMeasure.html#TauCeti.measure_exists_integral_gt_klDiv_add_log_le)). This is slightly more general than the roadmap's statement, which asks for the bound at every hypothesis.
+
+### Notable definitions and infrastructure
+
+- **The Gibbs posterior and the Catoni objective** — the [Gibbs posterior](https://taucetiproject.org/docs/TauCeti/Statistics/PACBayes/Gibbs.html#TauCeti.PACBayes.gibbsPosterior) is defined as a tilted prior, and the [Catoni objective](https://taucetiproject.org/docs/TauCeti/Statistics/PACBayes/Gibbs.html#TauCeti.PACBayes.catoniObjective) as average empirical risk plus relative entropy over `β`. The [Gibbs variational identity](https://taucetiproject.org/docs/TauCeti/InformationTheory/KullbackLeibler/Tilted.html#TauCeti.toReal_klDiv_tilted_right) for general tilted measures links the two, so minimisation reduces to `KL(ρ‖G) ≥ 0`.
+- **Catoni's function** — [`catoniPhi`](https://taucetiproject.org/docs/TauCeti/Statistics/PACBayes/BernoulliMoment.html#TauCeti.PACBayes.catoniPhi) is `Φₐ(p) = −log(1 − p(1 − e^(−a)))/a`. It comes with convexity, strict monotonicity and an explicit inverse on `[0, 1]`, which is what turns the Bernoulli moment bound into a bound on `R(ρ)` via Jensen's inequality.
+- **Risk and empirical risk** — [`risk`](https://taucetiproject.org/docs/TauCeti/Statistics/PACBayes/Risk.html#TauCeti.PACBayes.risk) and [`empiricalRisk`](https://taucetiproject.org/docs/TauCeti/Statistics/PACBayes/Risk.html#TauCeti.PACBayes.empiricalRisk) come with joint measurability, integrability under any finite measure on hypotheses, and unbiasedness of the empirical risk, including when it is averaged over a posterior fixed before the sample.
+
+### Roadmap coverage
+
+Layers 1 and 4 are done: risks and the change of measure inequality (1.1, 1.2), the Gibbs posterior as unique minimiser (4.1), and both oracle inequalities (4.2, 4.3). Layers 2 and 3 are partial, and each lacks only its Maurer items. Layer 2 has Hoeffding's moment bound (2.1) and Catoni's Bernoulli moment bound (2.2), including its equality case for 0–1 losses, but not Maurer's inequality (2.3). Layer 3 has both of Catoni's bounds (3.1, 3.2) but not the Seeger–Maurer bound (3.3) or McAllester's bound (3.4). A search of the tree finds nothing that realises 2.3, 3.3 or 3.4.
+
+## The frontier
+
+- **Maurer's inequality (2.3)** — `E exp(n · klBin(M, μ)) ≤ 2√n` is not yet proved. Its supplier has landed: the binary relative entropy [`klBin`](https://taucetiproject.org/docs/TauCeti/InformationTheory/KullbackLeibler/Bernoulli.html#TauCeti.klBin) and its [joint convexity](https://taucetiproject.org/docs/TauCeti/InformationTheory/KullbackLeibler/Bernoulli.html#TauCeti.convexOn_klBin) are in the tree. What remains is the reduction to Bernoulli laws through convexity over the cube, the identity for `ξ(n)`, and the bound `ξ(n) ≤ 2√n`, with `n ≤ 7` checked from the exact values.
+- **The Seeger–Maurer bound (3.3)** — this comes after 2.3. Beyond the change of measure inequality, it needs the truncation argument for an exponent that is unbounded above, and Jensen's inequality for the lower semicontinuous extension of the binary relative entropy to `[0, 1]²`.
+- **McAllester's bound (3.4)** — this follows from 3.3 by the binary Pinsker inequality. Both ingredients for that step are in the tree: [Pinsker's inequality for events](https://taucetiproject.org/docs/TauCeti/InformationTheory/KullbackLeibler/Pinsker.html#TauCeti.two_mul_sq_measureReal_sub_le_klDiv) and [`klDiv_bernoulliMeasure`](https://taucetiproject.org/docs/TauCeti/InformationTheory/KullbackLeibler/Bernoulli.html#TauCeti.klDiv_bernoulliMeasure).

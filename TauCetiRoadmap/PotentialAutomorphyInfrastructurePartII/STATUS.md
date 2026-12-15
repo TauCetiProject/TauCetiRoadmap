@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"PotentialAutomorphyInfrastructurePartII","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675","ts":"2026-12-04T23:25:46Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"unassessed"},{"id":"Layer 1","state":"unassessed"},{"id":"Layer 2","state":"unassessed"},{"id":"Layer 3","state":"unassessed"},{"id":"Layer 4","state":"unassessed"},{"id":"Layer 5","state":"unassessed"},{"id":"Layer 6","state":"unassessed"},{"id":"Layer 7","remaining":"sections 7.5 to 7.19: pseudodeformation finiteness, reducibility ideals, generic primes, weak-primitivity image invariance, splitting fields, generic R = T","state":"partial"},{"id":"Layer 8","state":"unassessed"},{"id":"Layer 9","state":"unassessed"},{"id":"Layer 10","state":"unassessed"}],"readme_sha":"8b2b7fa8956ecfd5c98086cf2eda5904fd2ebd769df2e1f0c8519319f93a374d","roadmap":"PotentialAutomorphyInfrastructurePartII","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+# Status: PotentialAutomorphyInfrastructurePartII
+
+This file documents the status of the PotentialAutomorphyInfrastructurePartII roadmap up until `cf3aa02` (2026-12-04T23:25:46Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** This is the roadmap's first report, and its evidence covers only the opening of Layer 7. There, the primitivity theory of §§7.1–7.4 is in place: the two notions, their basic comparisons, sums of characters, the small-rank comparison and image invariance of strong primitivity. The rest of Layer 7 is open. This report has no evidence on Layers 0–6 or 8–10, so their state is not established here.
+
+### Named results
+
+- **Sums of characters with large ratios are weakly primitive** — if the pairwise ratios of n characters all have order greater than n, their direct sum is not induced from any proper open subgroup (§7.2): [`Representation.isWeaklyPrimitive_pi_ofLinearCharacter`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Induction/Primitive.html#Representation.isWeaklyPrimitive_pi_ofLinearCharacter).
+- **Primitivity below the characteristic** — for a semisimple representation of dimension less than p, weak and strong primitivity coincide (§7.3): [`Representation.isWeaklyPrimitive_iff_isStronglyPrimitive_of_finrank_lt`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Induction/Primitive.html#Representation.isWeaklyPrimitive_iff_isStronglyPrimitive_of_finrank_lt). A more general form only asks that n! be invertible: [`Representation.IsWeaklyPrimitive.isStronglyPrimitive`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Induction/Primitive.html#Representation.IsWeaklyPrimitive.isStronglyPrimitive).
+- **Strong primitivity depends only on the image** — in rank prime to p, restricting to an open subgroup with the same image neither creates nor destroys strong primitivity (§7.4): [`Representation.isStronglyPrimitive_comp_subtype_iff`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Induction/Primitive.html#Representation.isStronglyPrimitive_comp_subtype_iff).
+- **Semisimplification and induction** — the semisimplification of an induced representation depends only on the semisimplification of the inducing one. This is the reduction that the §7.3 argument begins with: [`Representation.nonempty_equiv_semisimplification_ind_semisimplification`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Semisimple/Induction.html#Representation.nonempty_equiv_semisimplification_ind_semisimplification).
+
+### Notable definitions and infrastructure
+
+- **Weak and strong primitivity** — defined for representations of a topological group by testing against proper open subgroups of finite index. Weak primitivity excludes inductions, and strong primitivity adds semisimplicity and excludes semisimplified inductions. The §7.1 API is present: strong implies weak, characters satisfy both, and inductions fail both. See [`Representation.IsWeaklyPrimitive`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Induction/Primitive.html#Representation.IsWeaklyPrimitive) and [`Representation.IsStronglyPrimitive`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Induction/Primitive.html#Representation.IsStronglyPrimitive).
+- **The coset model of induction** — it identifies an induced representation with a product of copies of the inducing space, indexed by cosets. This gives the dimension formula and the coordinatewise description of induced maps: [`Representation.indVEquivPi`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Induction/FiniteDimensional/Basic.html#Representation.indVEquivPi).
+- **Exactness of induction** from a finite-index subgroup, together with compatibility with products, scalar extension and quotients by subrepresentations. These let primitivity arguments move between a representation, its subquotients and its semisimplification: [`Representation.IntertwiningMap.ind_exact`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Induction/FiniteDimensional/Basic.html#Representation.IntertwiningMap.ind_exact).
+
+### Roadmap coverage
+
+Layer 7 is partial. §§7.1–7.4 are proved, and nothing is established for §7.5 onwards: pseudodeformation finiteness, the split and determinant reducibility ideals, generic primes, image invariance of weak primitivity, the splitting-field comparison and the generic `R = T` theorem. Layers 0–6 and 8–10 are unassessed. No earlier report exists, and no work in this window bears on them. That includes the foundational Layers 0–2, the definite-unitary Hecke algebras and patching of Layers 3–4, and the lifting and finiteness theorems of Layers 5, 6, 8, 9 and 10.
+
+## The frontier
+
+- **Weak primitivity is invariant under image-preserving restriction (§7.14)** — what remains is the descent of an induction to the finite image. Kernel lemmas that look like the route's ingredients have landed: an element acting trivially on an induced representation lies in the inducing subgroup, and a normal subgroup acting trivially on the inducing representation acts trivially on the induction ([`Representation.ker_ind_le_range`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Induction/Basic.html#Representation.ker_ind_le_range), [`Representation.le_ker_ind`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Induction/Basic.html#Representation.le_ker_ind)).
+- **Weak primitivity over a splitting coefficient field (§7.15)** — this needs §7.14 and Brauer–Nesbitt from ArithmeticGaloisRepresentations §1.8. It is the coefficient convention that the generic `R = T` theorem of §7.19 relies on.
+- **Finiteness of restriction for pseudodeformation rings (§7.5)** — this needs the pseudodeformation rings of LocalGaloisDeformationRings §F.2.11 and the determinants of IntegralHeckeAndGaloisDeterminants §§0.2, 0.5.
+- **Reducibility ideals and generic primes (§§7.6–7.13)** — these lead to the generic `R = T` theorem (§7.19). They depend on Layer 2's Schur data and determinant subring and on the Hecke algebras of Layers 3–4, whose state this report does not establish.
+- **Establish the state of Layers 0–6 and 8–10** — a later report with evidence of what exists for polarized automorphy, component deformation problems and the definite-unitary Hecke modules would let the rest of the roadmap be judged.
