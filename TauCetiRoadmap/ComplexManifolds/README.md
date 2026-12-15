@@ -223,10 +223,12 @@ realification of `𝓘(ℂ, EuclideanSpace ℂ (Fin n))` is then the identity di
 ### 1.6 Injective holomorphic maps
 
 Prove that for an open `U ⊆ ℂⁿ` an injective holomorphic map `f : U → ℂⁿ` has nowhere vanishing
-Jacobian determinant `det f′`. Deduce that an injective holomorphic map `f : M → N` between complex
+Jacobian determinant `det f′` (Curry–Lebl, Theorem 1.9, p. 12). Deduce that an injective holomorphic
+map `f : M → N` between complex
 manifolds modelled on `𝓘(ℂ, E)` and `𝓘(ℂ, F)`, for finite-dimensional `E` and `F` with
 `finrank ℂ E = finrank ℂ F`, has bijective `mfderiv` at every point, so that it is a local
-biholomorphism, an open map and a biholomorphism onto the open submanifold `range f`; in particular
+biholomorphism, an open map and a biholomorphism onto the open submanifold `range f`
+(`exists_diffeomorph_range_of_injective`); in particular
 a holomorphic bijection between such manifolds is a biholomorphism.
 
 The local statement is proved by induction on `n`, the case `n = 1` being Tau Ceti's
@@ -251,9 +253,11 @@ that circle and `|J(w′, 0)| < δ`, so by the maximum modulus principle for `1/
 hypersurface `{t = 0}` near `p`, of dimension `n − 1 ≥ 1`, and `f` is constant on it, contradicting
 injectivity. For manifolds, `f` read in charts is an injective holomorphic map between open subsets
 of `E` and `F`, both `ℂⁿ` after choosing bases, so `mfderiv` is bijective everywhere; the holomorphic
-inverse function theorem makes `f` a local biholomorphism, and `IsLocalDiffeomorph.isOpenMap`,
-`IsLocalDiffeomorph.isOpen_range` and `IsLocalDiffeomorph.diffeomorphOfBijective`, the last applied
-to `f` with codomain `range f`, give the rest.
+inverse function theorem makes `f` a local biholomorphism, `IsLocalDiffeomorph.isOpenMap` and
+`IsLocalDiffeomorph.isOpen_range` make it an open map with open range, Tau Ceti's
+`IsLocalDiffeomorph.diffeomorphOfInjective` makes it a biholomorphism onto `range f` that evaluates
+as `f` (`IsLocalDiffeomorph.coe_diffeomorphOfInjective_apply`), and
+`IsLocalDiffeomorph.diffeomorphOfBijective` gives the clause on holomorphic bijections.
 *Needs:* Mathlib `IsOpen.is_const_of_fderiv_eq_zero`, `AnalyticOnNhd.fderiv`,
 `HasFPowerSeriesOnBall.hasSum_iteratedFDeriv`,
 `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero`,
@@ -261,7 +265,8 @@ to `f` with codomain `range f`, give the rest.
 `IsLocalDiffeomorph.isOpen_range`, `IsLocalDiffeomorph.diffeomorphOfBijective`; Tau Ceti
 `TauCeti.deriv_ne_zero_of_injOn`, `DifferentiableOn.analyticOnNhd_of_finiteDimensional`,
 `MDifferentiableOn.isLocalDiffeomorphAt_of_bijective_mfderiv` (the holomorphic inverse function
-theorem), `MDifferentiable.isLocalDiffeomorph_of_bijective_mfderiv`.
+theorem), `MDifferentiable.isLocalDiffeomorph_of_bijective_mfderiv`,
+`IsLocalDiffeomorph.diffeomorphOfInjective`, `IsLocalDiffeomorph.coe_diffeomorphOfInjective_apply`.
 
 **Checks.**
 
@@ -286,8 +291,8 @@ real model of §1.5 differ only by the coordinate equivalence of §1.5.
 Mathlib manifolds, models with corners, `contDiffGroupoid` and model transport; for injective
 holomorphic maps, Mathlib's analyticity of derivatives, Taylor series of analytic maps, identity
 theorem, maximum modulus principle, local diffeomorphisms and mean value theorem, and Tau Ceti's
-several-variable analyticity, holomorphic inverse function theorem and one-variable injectivity
-theorem. No other milestone of this roadmap.
+several-variable analyticity, holomorphic inverse function theorem, one-variable injectivity
+theorem and injective local diffeomorphisms. No other milestone of this roadmap.
 
 ## Milestone 2: the canonical real orientation
 
@@ -1145,12 +1150,16 @@ pin (paths under `TauCeti/`).
   finite-dimensional models, `m + 1 ≤ n`). Assumed: over `ℂ` they give the holomorphic normal bundle of a
   holomorphic embedding on which §7.4 builds.
 - **Holomorphic maps** (`Analysis/Complex/Conformal/LocalDegree.lean`,
-  `Analysis/Complex/CauchyIntegralPolydisc.lean`, `Geometry/Manifold/Complex/InverseFunction.lean`):
+  `Analysis/Complex/CauchyIntegralPolydisc.lean`, `Geometry/Manifold/Complex/InverseFunction.lean`,
+  `Geometry/Manifold/LocalDiffeomorph/Injective.lean`):
   `TauCeti.deriv_ne_zero_of_injOn`, the nonvanishing derivative of an injective holomorphic map on an
   open subset of `ℂ`; `DifferentiableOn.analyticOnNhd_of_finiteDimensional`, analyticity of a
-  complex-differentiable map on an open subset of a finite-dimensional space; and the holomorphic
+  complex-differentiable map on an open subset of a finite-dimensional space; the holomorphic
   inverse function theorem `MDifferentiableOn.isLocalDiffeomorphAt_of_bijective_mfderiv`, with its
-  global form `MDifferentiable.isLocalDiffeomorph_of_bijective_mfderiv`. Assumed: §1.6 uses them as
+  global form `MDifferentiable.isLocalDiffeomorph_of_bijective_mfderiv`; and
+  `IsLocalDiffeomorph.diffeomorphOfInjective`, an injective local diffeomorphism as a diffeomorphism
+  onto its open image `IsLocalDiffeomorph.image`, which evaluates as the map
+  (`IsLocalDiffeomorph.coe_diffeomorphOfInjective_apply`). Assumed: §1.6 uses them as
   stated, on boundaryless finite-dimensional models.
 
 ### From TauCetiRoadmap.DifferentialGeometry
@@ -1179,6 +1188,11 @@ foundational carriers are consumed, not connections or projective examples.
   Sections 4–5 for analytic coverings and holomorphic descent.
 - Daniel Huybrechts, *Complex Geometry: An Introduction*, Chapters 1–2, for complex manifolds, their
   underlying real manifolds, holomorphic vector bundles and the canonical bundle.
+- Sean N. Curry and Jiří Lebl (lectures; notes by Mathieu Giroux, Holmfridur S. Hannesdottir,
+  Sebastian Mizera and Celina Pasiecznik), *Records from the S-Matrix Marathon: Tasty Bits of Several
+  Complex Variables*, [arXiv:2411.01056v1](https://arxiv.org/abs/2411.01056v1): Theorem 1.9 (§1.5,
+  p. 12), for the nowhere vanishing Jacobian determinant of an injective holomorphic map of an open
+  subset of `ℂⁿ` to `ℂⁿ`.
 - Jean-Pierre Demailly, *Complex Analytic and Differential Geometry*, version of 21 June 2012, on the
   [author's page](https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/agbook.pdf): Chapter V,
   §6 (p. 261) and (13.5) (p. 271), and Chapter VII, (3.4) (p. 334) and Proposition (12.4) (p. 357), for
