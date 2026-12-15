@@ -4,7 +4,7 @@ public import Mathlib
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.Torsion
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.Basic
-public import TauCeti.AlgebraicTopology.Cohomology.Cup
+public import TauCeti.AlgebraicTopology.Cohomology.Cup.Basic
 public import TauCeti.AlgebraicTopology.Cohomology.Kronecker
 public import TauCeti.AlgebraicTopology.EilenbergMacLane.Basic
 public import TauCeti.AlgebraicTopology.Homotopy.CWApproximation.Naturality
@@ -17,7 +17,7 @@ public import TauCeti.AlgebraicTopology.Singular.Relative
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.NumberedFiber
 public import TauCeti.Topology.CWComplex.Classical.CWType
 public import TauCeti.Topology.CWComplex.Classical.FiniteCWType
-public import TauCeti.Topology.Homotopy.LusternikSchnirelmann
+public import TauCeti.Topology.Homotopy.LusternikSchnirelmann.Basic
 public import TauCeti.Topology.Homotopy.SerreFibration.Basic
 
 /-!

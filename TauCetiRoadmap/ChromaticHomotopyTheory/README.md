@@ -76,7 +76,7 @@ For homological Bousfield localization, L_(zero spectrum)S=0, L_SS=S and L_HℚS
 
 ### Dependencies
 
-GeneralizedCohomology G2–G3 and G5.1; gap:p-local-finite-duality; BordismFormalGroups F6.1; AlgebraicTopology Stage 4.
+GeneralizedCohomology Layers 2–3 and §G5.1; gap:p-local-finite-duality; BordismFormalGroups F6.1; AlgebraicTopology Stage 4.
 
 ## Layer 1: Oriented coefficient spectra and height
 
@@ -134,7 +134,7 @@ For connective periodic cofiber sequences, at p=2,n=1, the degree 2 v₁ quotien
 
 ### Dependencies
 
-GeneralizedCohomology G4.5/G5.4; BordismFormalGroups F1–F3/F5; ModularCurves §7E.
+GeneralizedCohomology G4.5/G5.4; BordismFormalGroups Layers 1–3 and 5; ModularCurves §§7.1, 7.3.
 
 ## Layer 2: Nilpotence, type and periodicity
 
@@ -218,7 +218,7 @@ The construction has the following API.
 
 - For the reflection mapping torus of S¹, 1−(−1)=2 on H₁(S¹); ker(2:ℤ→ℤ)=0 and coker(2)=ℤ/2, giving H₂=0 and H₁=ℤ⊕ℤ/2. Constant transport instead gives H₂=ℤ and H₁=ℤ².
 
-*Needs:* StableHomotopyKTheory §§7.21–7.23 (filtered spectra, exact couples and their spectral sequence) and §7.24 (strong convergence for exhaustive filtrations bounded below); AlgebraicTopology Stages 4–5 (cellular local systems, cellular approximation and fibration transport); GeneralizedCohomology G2 (smash and colimits) and G2.7 (HR-homology as singular homology, for the comparison at E=HR); DGFloer Layer 1 item 2 (the ordinary Serre spectral sequence, for the comparison at E=HR).
+*Needs:* StableHomotopyKTheory §§7.21–7.23 (filtered spectra, exact couples and their spectral sequence) and §7.24 (strong convergence for exhaustive filtrations bounded below); AlgebraicTopology Stages 4–5 (cellular local systems, cellular approximation and fibration transport); GeneralizedCohomology Layer 2 (smash and colimits) and §G2.7 (HR-homology as singular homology, for the comparison at E=HR); DGFloer Layer 1 item 2 (the ordinary Serre spectral sequence, for the comparison at E=HR).
 
 ### Examples
 
@@ -244,7 +244,7 @@ For the trivial C_p-action on KU_p^∧, identify π₀((KU_p^∧)^tC_p) with ℚ
 
 - At p=2, ((1+z)²−1)/z=2+z, so z=−2 and inverting z gives ℚ₂. At p=3 the equation is z²+3z+3=0, an Eisenstein polynomial, and the result is ℚ₃(ζ₃). Both are nonzero; their positive finite-height localizations are 0.
 
-*Needs:* GeneralAlgebraicKTheoryPartII §4.24 (localized Tate vanishing); GeneralAlgebraicKTheoryPartII §4.20 (height-one class equality); GeneralizedCohomology G5.4 (oriented KU); BordismFormalGroups F3 (Adams splitting of ku_(p) with its Bott action) and F6.5 (E(n)-locality of Landweber-exact theories and the K(n)-localization formula), or RefinedTraceMethods §6.8 (K(1)-localization as p-completed KU-localization); StableHomotopyKTheoryPartII §2.7 (Segal comparison) and §7.2 (uncompleted KU Tate coefficients); the Euler-inversion calculation in this subsection.
+*Needs:* GeneralAlgebraicKTheoryPartII §4.24 (localized Tate vanishing); GeneralAlgebraicKTheoryPartII §4.20 (height-one class equality); GeneralizedCohomology G5.4 (oriented KU); BordismFormalGroups Layer 3 (Adams splitting of ku_(p) with its Bott action) and BordismFormalGroups §F6.5 (E(n)-locality of Landweber-exact theories and the K(n)-localization formula), or RefinedTraceMethods §6.8 (K(1)-localization as p-completed KU-localization); StableHomotopyKTheoryPartII §2.7 (Segal comparison) and §7.2 (uncompleted KU Tate coefficients); the Euler-inversion calculation in this subsection.
 
 ### 4.2 Higher semiadditivity of chromatic local categories
 
@@ -296,7 +296,7 @@ The construction has the following API.
 
 - At n=0 and p=2 the fiber BA₅ of BA₅→* is connected and π-finite, but A₅ is simple of order 60, so its Postnikov tower has no refinement into layers B^kC_ℓ with ℓ prime. In Sp_ℚ the criterion applies directly: ΩBA₅ is a 60-point set, |ΩBA₅|=60 is invertible in ℚ, and Hℚ⊗Σ∞BA₅=0, in agreement with the vanishing of the reduced rational homology of a finite group. At n=1 the same map is excluded, since BA₅ is not 1-connected.
 
-*Needs:* GeneralAlgebraicKTheoryPartII §4.4 (ring acyclicity, for nil-conservativity), §4.14 (fiberwise comparison), §4.22 (localized norms) and §4.24 (telescopic Tate vanishing); EllipticCohomology E2 with gap:all-height-morava-realization; BordismFormalGroups F1/F3/F5 (p-series, regular residue cofibers and Weierstrass preparation), F6.2–F6.3 (nilpotence, type and finite localization), and F6.5 (finite-group norms, coherent local systems, and Kan extensions with their pointwise formula and composition); EnhancedDerivedSheaves E3 (coherent mates); StableHomotopyKTheory §3.18 (Postnikov towers); the Beck–Chevalley lemma, canonical norms, cardinalities, bootstrap, dimension formula and Ravenel–Wilson computation in this subsection.
+*Needs:* GeneralAlgebraicKTheoryPartII §4.4 (ring acyclicity, for nil-conservativity), §4.14 (fiberwise comparison), §4.22 (localized norms) and §4.24 (telescopic Tate vanishing); EllipticCohomology Layer 2 with gap:all-height-morava-realization; BordismFormalGroups Layers 1, 3 and 5 (p-series, regular residue cofibers and Weierstrass preparation), §F6.2–F6.3 (nilpotence, type and finite localization), and §F6.5 (finite-group norms, coherent local systems, and Kan extensions with their pointwise formula and composition); EnhancedDerivedSheaves E3 (coherent mates); StableHomotopyKTheory §3.18 (Postnikov towers); the Beck–Chevalley lemma, canonical norms, cardinalities, bootstrap, dimension formula and Ravenel–Wilson computation in this subsection.
 
 ### 4.3 The sharp connectivity bound in periodic vanishing
 
@@ -354,7 +354,7 @@ GeneralAlgebraicKTheoryPartII §§4.2, 4.4–4.5, 4.14–4.16, 4.20, 4.22 and 4.
 
 ### 5.1 Full-level Galois extensions
 
-For a finite group G, a faithful G-Galois extension A→B of E∞ rings consists of a coherent G-action by A-algebra maps such that A→B^hG and B⊗_A B→∏_G B are equivalences, and tensoring with B is conservative on A-modules. For every integer N≥1, use the supplied smooth full-level stack M_ell(N) over ℤ[1/N], classifying an elliptic curve and an ordered basis of its N-torsion, and put TMF(N)=Γ(M_ell(N),Otop). Prove that TMF[1/N]→TMF(N) is a faithful GL₂(ℤ/Nℤ)-Galois extension. The cover is a finite étale torsor of stacks for every N; its source is an affine scheme for N≥3, while N=1,2 retain their automorphisms. The right row-vector action on bases induces the left action g(b)=ρ_g^*(b) on sections. No Weil-pairing value is fixed. (mm, Definitions 7.3–7.4 and Theorem 7.6, pp.37–38; mm line 1757, line 1764 and line 1801).
+For a finite group G, a faithful G-Galois extension A→B of E∞ rings consists of a coherent G-action by A-algebra maps such that A→B^hG and B⊗_A B→∏_G B are equivalences, and tensoring with B is conservative on A-modules. For every integer N≥1, use the supplied smooth full-level stack M_ell(N) over ℤ[1/N], classifying an elliptic curve and an ordered basis of its N-torsion, and put TMF(N)=Γ(M_ell(N),Otop). Prove that TMF[1/N]→TMF(N) is a faithful GL₂(ℤ/Nℤ)-Galois extension. The cover is a finite étale torsor of stacks for every N; its source is an affine scheme for N≥3, while N=1,2 retain their automorphisms. The right action F·g=adj(g)F of ModularCurves Convention 5 induces the left action g(b)=ρ_g^*(b) on sections. No Weil-pairing value is fixed. (mm, Definitions 7.3–7.4 and Theorem 7.6, pp.37–38; mm line 1757, line 1764 and line 1801).
 
 The construction has the following API.
 
@@ -380,13 +380,14 @@ This notion of faithful spectral Galois extension is used with the actual base a
 
 - N=1 gives the identity TMF→TMF and the trivial group of order 1. N=2 gives GL₂(𝔽₂)≃S₃, of order (4−1)(4−2)=6; the automorphism −1 of a generic elliptic curve fixes its 2-torsion basis, so this level object remains a stack. N=3 gives order (9−1)(9−3)=48, and N=5 gives (25−1)(25−5)=480. At N=2 the base is ℤ[1/2] and ℤ[1/2]⊗ℤ_(2)=ℚ, so 2-localizing the level-two extension rationalizes it; at N=3 the base is ℤ[1/3] and ℤ[1/3]⊗ℤ_(2)=ℤ_(2), so the level-three extension survives 2-localization integrally. (mm, Example 7.5, p.37; mm line 1776).
 
-- At N=3 let g and h be the upper and lower unipotent matrices with off-diagonal entry 1. Then ((P,Q)g)h=(2P+Q,P+Q), whereas ((P,Q)h)g=(P+Q,P+2Q); pullback reverses map composition and gives the left action on sections used in b₁g(b₂). The matrix diag(−1,1) changes the Weil pairing ζ to ζ⁻¹, so fixing ζ would discard determinant components.
+- At N=3 let g and h be the upper and lower unipotent matrices with off-diagonal entry 1. With the column frame F=(P,Q)ᵗ and right action F·g=adj(g)F,
+  (F·g)·h=(P−Q,−P+2Q)ᵗ, whereas (F·h)·g=(2P−Q,−P+Q)ᵗ; pullback reverses map composition and gives the left action on sections used in b₁g(b₂). The matrix diag(−1,1) changes the Weil pairing ζ to ζ⁻¹, so fixing ζ would discard determinant components.
 
 - For G=C₂ and B=A×A, B⊗_A B=A⁴=∏_G B and B^hG=A. For B=0,A=Hℤ, the map M↦B⊗_AM kills Hℤ≠0, so it is not conservative. |GL₂(𝔽₃)|=(9−1)(9−3)=48.
 
 - For the trivial S₃-torsor, B=∏_(S₃)A has 6 factors, B⊗_A B has 36 factors and ∏_(S₃)B has 36 factors. Homotopy fixed points recover A and projection to one factor makes base change conservative.
 
-*Needs:* EllipticCohomology E1/E3/E6 (smooth level stacks, Γ(N) sheaves, sections and deck-group descent for all N≥1); ModularCurves §3D (naive level comparison with N inverted), §4C (level-three torsor) and §5B (ordered-basis schemes and their right action for N≥3); EllipticCohomology gap:elliptic-spectral-affineness and EnhancedDerivedSheaves gap:spectral-ringed-sites.
+*Needs:* EllipticCohomology Layers 1, 3 and 6 (smooth level stacks, Γ(N) sheaves, sections and deck-group descent for all N≥1); ModularCurves §4.3 (naive level comparison with N inverted), §3.5 (level-three torsor) and §5.2 (ordered-basis schemes and their adjugate right action on column frames for N≥3); EllipticCohomology gap:elliptic-spectral-affineness and EnhancedDerivedSheaves gap:spectral-ringed-sites.
 
 ### Examples
 
@@ -490,7 +491,7 @@ What EllipticCohomology must provide (gap:all-height-morava-realization): Extend
 
 ### From TauCetiRoadmap.ModularCurves
 
-Consume §3D’s naive–Drinfeld comparison where N is invertible, §4B’s smooth Weierstrass presentation and effective descent, §4C’s full ordered level-three torsor over ℤ[1/3], and §5B’s full ordered-basis schemes for N≥3, right row-vector GL₂(ℤ/Nℤ)-action and Weil-pairing determinant law. The small-level stacks come from EllipticCohomology E1/E6, not §5B’s scheme assertion. Consume §7E’s p-divisible groups, connected p-divisible comparison and ordinary/supersingular formal heights, and §7F’s Serre–Tate equivalence and universal deformation of the supersingular p-divisible group. No primitive N-th root is fixed in the full-level problem; for N=3 at 2 the deck group is GL₂(𝔽₃), of order 48.
+Consume §3D’s naive–Drinfeld comparison where N is invertible, §4B’s smooth Weierstrass presentation and effective descent, §4C’s full ordered level-three torsor over ℤ[1/3], and §5B’s full ordered-basis schemes for N≥3, adjugate right GL₂(ℤ/Nℤ)-action on column frames and Weil-pairing determinant law. The small-level stacks come from EllipticCohomology E1/E6, not §5B’s scheme assertion. Consume §7E’s p-divisible groups, connected p-divisible comparison and ordinary/supersingular formal heights, and §7F’s Serre–Tate equivalence and universal deformation of the supersingular p-divisible group. No primitive N-th root is fixed in the full-level problem; for N=3 at 2 the deck group is GL₂(𝔽₃), of order 48.
 
 ### From TauCetiRoadmap.RefinedTraceMethods
 

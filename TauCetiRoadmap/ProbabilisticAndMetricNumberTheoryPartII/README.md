@@ -790,7 +790,7 @@ spectral value on the unit circle.
   hypotheses with a precompactness seminorm; the conclusion would fail at `z = 1`.
 - For `T = (1/2) id` on `ℂ` the spectral radius is `1/2 < 1`, the first branch of the alternative.
 
-*Needs:* §3.4; BanachAlgebras A2; Mathlib `spectrum.gelfand_formula`, `spectrum.nonempty`,
+*Needs:* §3.4; BanachAlgebras Layer 2; Mathlib `spectrum.gelfand_formula`, `spectrum.nonempty`,
 `Module.End.maxGenEigenspace`, `ContinuousLinearMap.IsFredholm`; Tau Ceti
 `IsCompactOperator.finiteDimensional_genEigenspace_nat` (the compact case, as a check).
 
@@ -884,7 +884,7 @@ Its API consists of these facts.
 - On `ℂ`, multiplication by `λ` has `ker φ = {0}`, so the bijectivity condition holds, also for
   `λ = 0`.
 
-*Needs:* Mathlib `spectralRadius`, `spectrum.isOpen_resolventSet`; BanachAlgebras A2.
+*Needs:* Mathlib `spectralRadius`, `spectrum.isOpen_resolventSet`; BanachAlgebras Layer 2.
 
 ### 4.2 Analytic simple-eigenvalue perturbation
 

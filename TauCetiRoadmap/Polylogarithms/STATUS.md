@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"Polylogarithms","to_sha":"b8a530d2d3fb062f4c05a3e895534b31f477cb63","ts":"2026-12-12T23:08:36Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 2","remaining":"hyperbolic H³ model, ideal regions and idealTetrahedron_volume; descent to the pre-Bloch group; the cocycle, Borel normalization and rational injectivity","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"}],"readme_sha":"354b76db33e1285c5d4da354a898034d0211bf2ea4b7b6fd0de5c795665ef392","roadmap":"Polylogarithms","to_sha":"b8a530d2d3fb062f4c05a3e895534b31f477cb63"}-->
+# Status: Polylogarithms
+
+This file documents the status of the Polylogarithms roadmap up until `b8a530d` (2026-12-12T23:08:36Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The analytic side of Layer 2 is in place. That covers Kummer's reduction of the Bloch–Wigner function D to the unit circle, the properties of Lobachevsky's function Λ that the roadmap lists, and the triangle formula expressing D through Λ. The rest of Layer 2 has not begun: hyperbolic ideal tetrahedra and their volumes, the descent of D to the pre-Bloch group, the group cocycle, the Borel normalization and rational injectivity. Layers 3–6 have not begun.
+
+### Named results
+
+- **The triangle formula for the Bloch–Wigner function**: for Im z > 0, D(z) = Λ(α) + Λ(β) + Λ(γ), with α, β, γ the angles of the triangle 0, 1, z ([`blochWigner_lobachevsky`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/BlochWigner.html#TauCeti.Polylog.blochWigner_lobachevsky)). A variant with no hypothesis on z, D(z) = Λ(arg z) + Λ(arg(1/(1−z))) + Λ(arg(1−1/z)), is also proved ([`blochWigner_eq_lobachevsky_arg`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/BlochWigner.html#TauCeti.Polylog.blochWigner_eq_lobachevsky_arg)).
+- **Kummer's reduction of the Bloch–Wigner dilogarithm**: for z ≠ 0, 1, D(z) is half the sum of D at the unit-circle points u/ū for u = z, 1/(1−z), 1−1/z ([`blochWigner_kummer`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/BlochWigner.html#TauCeti.Polylog.blochWigner_kummer)).
+- **D on the unit circle is twice Lobachevsky's function**: D(u/ū) = 2Λ(arg u). This is what turns Kummer's reduction into the triangle formula ([`blochWigner_div_conj`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/BlochWigner.html#TauCeti.Polylog.blochWigner_div_conj)).
+- **The Fourier series of Lobachevsky's function**: Λ(θ) = ½∑_{m≥1} sin(2mθ)/m², converging absolutely and uniformly on the whole real line ([`hasSum_lobachevsky`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/Lobachevsky.html#TauCeti.Polylog.hasSum_lobachevsky), [`tendstoUniformly_lobachevsky`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/Lobachevsky.html#TauCeti.Polylog.tendstoUniformly_lobachevsky)).
+- **The duplication formula for Lobachevsky's function**: Λ(2θ) = 2Λ(θ) + 2Λ(θ+π/2). It is proved alongside oddness, π-periodicity and the reflection Λ(π−θ) = −Λ(θ) ([`lobachevsky_two_mul`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/Lobachevsky.html#TauCeti.Polylog.lobachevsky_two_mul)).
+
+### Notable definitions and infrastructure
+
+- **Lobachevsky's function** ([`lobachevsky`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/Lobachevsky.html#TauCeti.Polylog.lobachevsky)) is defined for every real θ by Λ(θ) = −∫₀^θ log|2 sin t| dt. The integrand is proved integrable across its logarithmic singularities, and Λ is also identified with ½ Im Li₂(e^{2iθ}), which links the integral definition to the polylogarithms.
+- **The angles of the triangle 0, 1, z**: for z in the upper half-plane, the angles arg z and arg(1/(1−z)) are positive, [their sum is less than π](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Complex/Arg.html#Complex.arg_add_arg_one_div_one_sub_lt_pi), and the third angle is [arg(1 − 1/z)](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Complex/Arg.html#Complex.arg_one_sub_one_div_of_im_pos). These are the positivity and angle-sum facts that the README's triangle formula requires.
+- **Calculus of D along the circle**: derivative and continuity lemmas for t ↦ D(u(t)/conj u(t)), such as [`HasDerivAt.blochWigner_div_conj`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/BlochWigner.html#HasDerivAt.blochWigner_div_conj). They let identities in D over unit-circle points be differentiated.
+
+### Roadmap coverage
+
+Layer 2 is partial. §2.5 (the Kummer reduction) is done. In §2.4 the Lobachevsky subsection is done in full, including the triangle formula. The hyperbolic-geometry subsections have nothing landed: the upper-half-space model with its SL₂(ℂ) action, ideal regions and their truncations and finite volume, and `idealTetrahedron_volume`. The value [D(e^{iπ/3}) = 3Λ(π/3)](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/BlochWigner.html#TauCeti.Polylog.blochWigner_exp_pi_div_three_mul_I) is proved as an identity for D, not yet as the volume of the regular ideal tetrahedron. Nothing has landed for §2.1 (the descent and the embedding regulator), §2.2 (the cocycle and the rational K-theory adapter), §2.3 (the Borel normalization) or §2.6 (rational injectivity of the regulator). Layers 3–6 are untouched. These cover B₃(F) and Goncharov's theorem, the inductive groups Bₙ(F) and Zagier's statements, logarithmic currents and the cubical regulator, and the regulator diagnostics.
+
+## The frontier
+
+- **Hyperbolic ideal tetrahedra (§2.4)**: build the upper-half-space model H³ with its SL₂(ℂ) action, the ideal regions with compact truncations and finite volume, and then `idealTetrahedron_volume`, which says the signed volume equals D(z). With the triangle formula in place, the remaining work is geometric: the orthoscheme subdivision and the improper integrals it produces. The README routes this through the metric interfaces of GeometricTopology and DifferentialGeometry.
+- **Descent of D to the rational pre-Bloch group (§2.1)**: define `blochWignerDesc` and the embedding regulator `weightTwoRegulator`, and show that conjugating an embedding changes the sign of its row. The five-term relation is available from the supplier ([`blochWigner_fiveTerm`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Polylogarithm/FiveTerm.html#TauCeti.Polylog.blochWigner_fiveTerm)). The pre-Bloch group and its boundary are to come from K3BlochGroups.
+- **The weight-three group B₃(F) (Layer 3.1)**: the quotient by inversion, the three-term relation and Goncharov's 22-term relation, with the differential [x]₃ ↦ [x]₂ ⊗ u(x) shown to be well defined. This is the entry point to the roadmap's summit, Zagier's statement in weight three.
+- **The weight-two cocycle and Borel normalization (§§2.2–2.3)**: the projective cocycle D(r) on four points, its measurable class, the rational primitive K-theory adapter, and the scalar calibration against Borel's regulator. These depend on several supplier roadmaps.
+- **Rational injectivity of the weight-two regulator (§2.6)**: a rational Bloch class vanishes exactly when D vanishes on it at every complex embedding, and this injectivity survives algebraic extension. It needs §§2.1 and 2.3 together with K3BlochGroups and BorelRegulators.

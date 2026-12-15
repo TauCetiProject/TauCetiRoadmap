@@ -1,10 +1,12 @@
-# Roadmap: solitary waves and blow-up for the nonlinear Schrödinger equation
+# Roadmap: solitary waves and blow-up for the nonlinear Schrödinger and Klein–Gordon equations
 
 **Summary.** Build the theory of standing waves and of blow-up for the focusing nonlinear
 Schrödinger equation `i∂ₜu + Δu + |u|^α u = 0` on a Euclidean space `E` of dimension `d ≥ 1`, for
 the powers `0 < α < 4/(d − 2)` (every `α > 0` when `d ≤ 2`). A standing wave `e^{iωt}φ` with
 `φ ∈ H¹` is a solution exactly when `−Δφ + ωφ = |φ|^α φ`. The nonzero `φ` are the bound states, and
-the bound states of least action are the ground states.
+the bound states of least action are the ground states. For the focusing Klein–Gordon equation
+`∂ₜ²u − Δu + u = |u|^α u`, `e^{iωt}φ` is a solution exactly when `φ` solves the same equation with
+`1 − ω²` in place of `ω`.
 
 The headline theorems are these.
 
@@ -23,6 +25,13 @@ The headline theorems are these.
 - **Merle's theorem.** At `α = 4/d`, let `u₀ ∈ H¹` have `‖u₀‖₂ = ‖Q₁‖₂`, and let its solution blow
   up at a finite time. Then the solution is the image of `e^{it}Q₁` under the scalings,
   translations, phases, Galilean boosts and pseudo-conformal transformations of the equation.
+- **Klein–Gordon standing waves.** Let `d ≥ 2` and `|ω| < 1`. The orbit of the standing wave
+  `e^{iωt}Q_{1−ω²}` is stable in `H¹ × L²` exactly when `dα < 4` and `ω_c < |ω| < 1`, where
+  `ω_c² = α/(4 − (d − 1)α)`. Otherwise every neighbourhood of it contains data from which no
+  solution is global and bounded.
+- **Excited states.** For `d ≥ 2` there are infinitely many real radial bound states, with action
+  tending to infinity. Every real radial bound state is linearly unstable for the Schrödinger
+  equation when `dα > 4`, and for the Klein–Gordon equation when `(4 − (d − 1)α)ω² < α`.
 
 The roadmap rests on **NonlinearSchrodingerEquations** for the `H¹` Cauchy theory, the conservation
 laws, the symmetries, the virial identity and the Gagliardo–Nirenberg inequality without its best
@@ -31,13 +40,17 @@ the spectral theory of `−Δ + V`. **PDE** supplies the Sobolev spaces, ellipti
 Strichartz estimates, and **SobolevMapsBetweenManifolds** a chain rule. **RiemannianGeometry**
 supplies the spherical harmonics, **Isoperimetry** the rearrangement inequality for the gradients
 of Lipschitz functions, and **VariationalMethods** the reflexivity of Hilbert spaces.
+**SemilinearWaveEquations** supplies the Cauchy theory of the Klein–Gordon equation and the
+conservation of its energy, **DispersiveHarmonicAnalysis** the fractional chain rule, and
+**TopologicalCombinatorics** the Borsuk–Ulam theorem.
 
 Layer 1 proves the compactness theorems for bounded sequences in `H¹` and the basic properties of
 solutions that are continuous into `H¹`. Layer 2 studies the stationary equation, including the
 existence theorem of Berestycki and Lions for general nonlinearities. Layer 3 proves the sharp
 inequality and characterizes ground states through it. Layer 4 proves symmetry and uniqueness, and
 Layer 5 analyses the linearization. Layer 6 proves stability and Layer 7 instability and the lower
-bound on the blow-up rate. Layer 8 treats the mass-critical equation.
+bound on the blow-up rate. Layer 8 treats the mass-critical equation. Layer 9 treats the standing
+waves of the Klein–Gordon equation, and Layer 10 the excited states.
 
 ## Conventions
 
@@ -74,10 +87,20 @@ bound on the blow-up rate. Layer 8 treats the mass-critical equation.
   `Q_ω` is the positive radial solution of §4.5, and `Q = Q₁`. Its **orbit** is
   `𝒪_ω = {e^{iθ}Q_ω(· − y) : θ ∈ ℝ, y ∈ E}` (`IsOnOrbit`). For `f ∈ H¹`, `dist(f, 𝒪_ω)` is the
   distance in `H¹` (`h1DistSq` is the squared distance of two functions).
+- **The Klein–Gordon equation.** `(NLKG)` is `∂ₜ²u − Δu + u = |u|^α u`, the equation of
+  SemilinearWaveEquations with `m = 1`, `μ = −1` and `p = α + 1`. Its solutions on `[0, T)` are
+  pairs `(u, v)` with `v = ∂ₜu`, in the sense of that roadmap (§1.1, `IsKleinGordonSolution`). For
+  `d ≥ 2`, the maximal solution with data `(f, g) ∈ H¹ × L²` and its existence time `T_max` are
+  those of its §2.1. On `H¹ × L²` the energy is `𝓔(f, g) = ½‖g‖₂² + S₁(f)`, the charge is
+  `𝓠(f, g) = Im∫f̄g` (`charge`), and `energyDistSq` is the squared distance. In Layers 9–10, for
+  `|ω| < 1`, `c = 1 − ω²` and `Φ_ω = (Q_c, iωQ_c)`, whose orbit is the set of the
+  `(e^{iθ}Q_c(· − y), iωe^{iθ}Q_c(· − y))` with `θ ∈ ℝ` and `y ∈ E`; and for `dα < 4`,
+  `ω_c = (α/(4 − (d − 1)α))^{1/2}`. In §6.2 and §7.4, `𝓔` and `𝓠` are the abstract functionals of
+  those sections.
 - **Sources.** Sources with other normalizations are restated in these conventions. Weinstein's
   `σ` is `α/2`, and the equation `2iφ_t + Δφ + |φ|^{2σ}φ = 0` of Weinstein 1983 is `(NLS)` after
-  `t ↦ 2t`. The abstract theorems of §6.2 and §7.4 have their own notation, which §6.2 compares
-  with this one.
+  `t ↦ 2t`. Shatah and Ohta–Todorova write `p = α + 1`, and `n = d` and `N = d` respectively. The
+  abstract theorems of §6.2 and §7.4 have their own notation, which §6.2 compares with this one.
 - **Constants.** `A ≲ B` means `A ≤ CB` with `C` depending only on `d`, `α` and the quantities
   named. The best constant in the Gagliardo–Nirenberg inequality is `C_α` (§3.2).
 
@@ -333,7 +356,7 @@ of §1.2, the two separating bumps of §1.4, and the boosted profile and the osc
 
 NonlinearSchrodingerEquations §1.2, §2.1–§2.2, §3.1–§3.2, §5.1–§5.2 and §9.1; PDE §1.2;
 VariationalMethods §1.1; Tau Ceti's local and weak compactness theorems; Mathlib's measure theory.
-Layers 2, 3 and 5–8 consume this one.
+Layers 2, 3 and 5–10 consume this one.
 
 ## Layer 2: the stationary equation
 
@@ -568,7 +591,8 @@ and `|x|^{−a}` of §2.4, and the cubic–quintic nonlinearity with its thresho
 Layer 1; NonlinearSchrodingerEquations §1.2, §2.2 and §3.1–§3.2; PDE §1.1–§1.4; Isoperimetry §5.2;
 VariationalMethods §§1.1–1.2; Tau Ceti's chain rules, weak compactness, decay lemma, strong minimum
 principle, Schwarz rearrangement and beta integral; Mathlib's ordinary differential equations.
-Layers 3–5, 7 and 8 consume §§2.1–2.2. §4.5 and the Check of §8.1 also use §2.3.
+Layers 3–5 and 7–10 consume §§2.1–2.2. §4.5 uses §2.3, and so do the Checks of §8.1, §9.1, §9.2
+and §10.3.
 
 ## Layer 3: the sharp inequality and ground states
 
@@ -712,14 +736,15 @@ Gaussian as a strict inequality, and the failure of (d) and (e) at the mass-crit
 
 ### Dependencies
 
-Layers 1–2; NonlinearSchrodingerEquations §3.2; SobolevMapsBetweenManifolds §2.1. Layers 4–8
+Layers 1–2; NonlinearSchrodingerEquations §3.2; SobolevMapsBetweenManifolds §2.1. Layers 4–9
 consume this one.
 
 ## Layer 4: symmetry and uniqueness
 
 For `d ≥ 2` there are also radial bound states that change sign (Raphaël, *On the singularity
 formation for the nonlinear Schrödinger equation*, Proposition 1.2 (ii), p. 272). So least action
-cannot be dropped in §4.1, nor positivity in §4.4 and §4.5. These bound states are not used below.
+cannot be dropped in §4.1, nor positivity in §4.4 and §4.5. §10.3 constructs such bound states, and
+§10.4 studies their linearization; Layers 5–8 do not use them.
 
 ### 4.1 The phase of a ground state
 
@@ -956,7 +981,8 @@ value `y₀ = ((α + 2)/2)^{1/α}` for `ν = 1`, and the failure of the point re
 ### Dependencies
 
 Layers 2–3; Mathlib's ordinary differential equations; Tau Ceti's comparison principle, Hopf lemma,
-decay lemma and local flows. Layers 5–8 consume §4.5, and §5.4 also uses §§4.3–4.4.
+decay lemma and local flows. Layers 5–10 consume §4.5, §5.4 also uses §§4.3–4.4, and §10.4 uses
+§4.3.
 
 ## Layer 5: the linearization
 
@@ -1184,8 +1210,9 @@ inequality from §5.2, and the `2 × 2` form in §5.5.
 
 Layers 1–4; SchrodingerOperatorsAndSpectralTypes §1.6 and §4.4; OperatorTheory/UnboundedOperators
 §3.2; PDE §1.2 and §5.1; RiemannianGeometry R8.1–R8.2; VariationalMethods §§1.1–1.2; Tau Ceti's
-polar coordinates, strong minimum principle and weak compactness. Layer 6 consumes §§5.2–5.5, and
-§7.4 consumes the algebraic lemma of §5.5.
+polar coordinates, strong minimum principle and weak compactness. Layer 6 consumes §§5.2–5.5, §7.4
+the algebraic lemma of §5.5, Layer 9 §§5.1–5.5, and §10.4 §5.1, §§5.5–5.6 and, for a Check,
+§§5.2–5.3.
 
 ## Layer 6: orbital stability
 
@@ -1350,7 +1377,8 @@ the translations are needed, the radial problem and the planar system of §6.2, 
 ### Dependencies
 
 Layers 1 and 3–5; NonlinearSchrodingerEquations §3.4, §4.1, §5.1–§5.2 and §8.1; VariationalMethods
-§1.1; Tau Ceti's weak compactness. §7.4 consumes the setting of §6.2.
+§1.1; Tau Ceti's weak compactness. §7.4 consumes the setting of §6.2, and §9.3 the routes of §6.2
+and §6.3.
 
 ## Layer 7: blow-up and instability
 
@@ -1715,6 +1743,499 @@ functions `e^{iψ}Q` and `ce^{i⟨v, x⟩}Q` in Banica's inequality.
 Layers 1–4, and §7.2; NonlinearSchrodingerEquations §2.1, §2.3, §3.4, §5.1, §9.1 and §9.2, and its
 Conventions.
 
+## Layer 9: standing waves of the Klein–Gordon equation
+
+In this layer `ω` is real, and `c = 1 − ω²` when `|ω| < 1`. §9.3 and §9.4 assume `d ≥ 2`, as
+SemilinearWaveEquations §2.1 and §3.1 do.
+
+### 9.1 Charge and standing waves
+
+Prove the following.
+- **Conservation of charge** (`charge_eq_of_isKleinGordonSolution`). Every solution of `(NLKG)` on
+  `[0, T)` satisfies `𝓠(u(t), v(t)) = 𝓠(u(0), v(0))` for `t ∈ [0, T)`, for every `d ≥ 1`.
+- **The Lyapunov identity.** `𝓔(f, g) − ω𝓠(f, g) = S_{1−ω²}(f) + ½‖g − iωf‖₂²` for
+  `(f, g) ∈ H¹ × L²`.
+- **Standing waves** (`isKleinGordonSolution_standingWave_iff`). For `φ ∈ H¹`, the pair
+  `(e^{iωt}φ, iωe^{iωt}φ)` solves `(NLKG)` on every `[0, T)` exactly when `φ` solves `(S_{1−ω²})`.
+  So there is a standing wave with `φ ≠ 0` exactly when `|ω| < 1`. Along it `𝓠 = ωM(φ)` and
+  `𝓔 − ω𝓠 = S_c(φ)`.
+
+See Ohta–Todorova, *SIAM J. Math. Anal.* 38 (2007), (1.5)–(1.6), p. 1913, for the energy and the
+charge, which they state are conserved by the solutions of Ginibre and Velo, and (2.13), p. 1919,
+for the identity; and Shatah, *Comm. Math. Phys.* 91 (1983), Definition 1.1, p. 315, whose `J_ω` is
+`S_{1−ω²}` for the power nonlinearity.
+
+Route (own):
+- *Charge.* By §1.5, `f ↦ |f|^α f` is continuous from `H¹` into `L^{(α+2)′} ⊆ H⁻¹`, so
+  `s ↦ Δu(s) − u(s) + |u(s)|^α u(s)` is continuous into `H⁻¹`. Since Schwartz functions are dense in
+  `H¹`, the weak formulation of SemilinearWaveEquations §1.1 gives `v ∈ C¹([0, T); H⁻¹)` with this
+  derivative, as in §1.6. Since `u ∈ C¹([0, T); L²)` and `u` is continuous into `H¹`, the function
+  `t ↦ ∫ū(t)v(t)` is differentiable, with derivative `‖v‖₂² − D(u) − M(u) + N(u)`. This is real, so
+  the charge is constant.
+- *Identity.* `‖g − iωf‖₂² = ‖g‖₂² − 2ω𝓠(f, g) + ω²M(f)`, and `𝓔(f, g) = ½‖g‖₂² + S₁(f)`.
+- *Standing waves.* Insert the pair into the weak formulation. The frequency is `1 − ω²` because
+  `∂ₜ²e^{iωt} = −ω²e^{iωt}`. For `d ≥ 3` the space-time condition holds, because `φ ∈ L^r` for
+  `2 ≤ r < ∞` by §2.1. By §2.2 there is no bound state of frequency `c ≤ 0`, and `Q_c` exists for
+  `c > 0` by §4.5.
+
+**Checks.**
+
+- The sign of the charge. Along a standing wave, `𝓠 = Im∫φ̄ · iωφ = ωM(φ)`. With `Im∫fḡ` instead,
+  the sign would change, and the formula `𝔞′(ω) = −𝓠(Φ_ω)` of §9.2 would fail. Ohta–Todorova's (1.6)
+  is `Im∫ūv`.
+- `d = 1`, `α = 2`: `Q_c = (2c)^{1/2} sech(c^{1/2}x)` (§2.3), so `(e^{iωt}Q_c, iωe^{iωt}Q_c)` is a
+  standing wave, with charge `ωM(Q_c) = 4ω(1 − ω²)^{1/2}`.
+
+*Needs:* §1.5, §1.6, §2.1, §2.2 and §4.5, and §2.3 for the Check; SemilinearWaveEquations §1.1 and
+its Conventions; PDE §1.2 (the density of test functions).
+
+### 9.2 The action of the standing waves and the second variation
+
+Let `|ω| < 1`. Put `𝔞(ω) = 𝓔(Φ_ω) − ω𝓠(Φ_ω) = S_c(Q_c)` and `q = k/(2α)`. Prove the following.
+- **The function `𝔞`.** `𝔞(ω) = (α/k)M(Q)c^q`, `𝔞′(ω) = −ωM(Q_c) = −𝓠(Φ_ω)` and
+  `𝔞″(ω) = M(Q)c^{q−2}((2q − 1)ω² − 1)`. If `dα < 4`, then `ω_c < 1`, `𝔞″(ω) > 0` exactly when
+  `ω_c < |ω| < 1`, and `𝔞″(±ω_c) = 0`. If `dα ≥ 4`, then `𝔞″ < 0` on `(−1, 1)`.
+- **The second variation.** For `w = (f, g) ∈ H¹ × L²` write `f = a + ib` with `a` and `b` real, and
+  `η = g − iωf`. Then `(𝓔 − ω𝓠)(Φ_ω + w) = 𝔞(ω) + ½B(w, w) + o(‖w‖²_{H¹×L²})` with
+  `B(w, w) = ⟨L₊a, a⟩ + ⟨L₋b, b⟩ + ‖η‖₂²`, where `L₊` and `L₋` are the operators of §5.1 for the
+  frequency `c`. The derivative of the charge at `Φ_ω` is `ℓ(w) = 2ω∫aQ_c + ∫Q_c Im η`. The radical
+  of `B` is spanned by the tangent vectors `(iQ_c, −ωQ_c)` and `(∂_jQ_c, iω∂_jQ_c)` of the orbit of
+  `Φ_ω`. The derivative `h = ∂_ωΦ_ω` has `a = −2ω∂_cQ_c`, `b = 0` and `η = iQ_c`, and it satisfies
+  `B(h, ·) = ℓ` and `B(h, h) = −𝔞″(ω)`.
+- **Coercivity.** If `𝔞″(ω) > 0`, there is `ε₁ > 0` with `B(w, w) ≥ ε₁‖w‖²_{H¹×L²}` for every `w`
+  with `ℓ(w) = 0` that is orthogonal in `H¹ × L²` to the tangent vectors of the orbit.
+
+See Shatah 1983, (4.6)–(4.7), p. 325; Shatah–Strauss, pp. 184–185; and Ohta–Todorova, (1.7),
+p. 1913, for `ω_c`. Grillakis–Shatah–Strauss, Section 6 B, p. 188, state that the ground states
+of the Klein–Gordon equation satisfy their Assumptions 1–3, citing Shatah–Strauss for the third.
+Their Assumption 3, p. 167, holds only in radial functions, since otherwise the tangent vectors of
+the translations lie in the kernel. Their abstract theorems allow an indefinite charge.
+
+Route: by §2.2, `S_c(Q_c) = (αc/k)M(Q_c)`, and by §4.5, `M(Q_c) = c^{2/α−d/2}M(Q)`, where
+`1 + 2/α − d/2 = q`. Differentiate, with `dc/dω = −2ω`. Here `2q − 1 = (4 − (d − 1)α)/α`, so
+`(2q − 1)ω² > 1` exactly when `(4 − (d − 1)α)ω² > α`. For the second variation, the identity of §9.1
+writes `𝓔 − ω𝓠` as `S_c(f) + ½‖g − iωf‖₂²`. The second part vanishes at `Φ_ω` and is quadratic in
+`w`, and the first is §5.1. Also `𝓠(Φ_ω + w) = 𝓠(Φ_ω) + ℓ(w) + 𝓠(w)`. In the variables `(a, b, η)`
+the radical is `ker L₊ × ker L₋ × {0}`, which §5.2 and §5.4 give. Since `∂_ωQ_c = −2ω∂_cQ_c` and
+`L₊∂_cQ_c = −Q_c` (§5.1), `B(h, w) = 2ω⟨Q_c, a⟩ + ⟨Q_c, Im η⟩` and
+`B(h, h) = −2ω²(d/dc)M(Q_c) + M(Q_c) = −𝔞″(ω)`. For coercivity (own; the sources are radial), the
+form, `ℓ` and the orthogonality conditions split into a part in `(a, Im η)` and a part in
+`(b, Re η)`. On the first, apply the lemma of §5.5 with `e = (χ, 0)` for the eigenfunction `χ` of
+§5.3, and with `h`. The radical of this part is spanned by the `(∂_jQ_c, 0)`, and `B(h, h) < 0`. The
+second part is nonnegative by §5.2, and its radical is spanned by `(Q_c, 0)`, on which the
+orthogonality condition does not vanish. The compactness argument of §5.5, with its other
+conditions, gives `ε₁`.
+
+**Checks.**
+
+- `d = 1`, `α = 2`: `k = 6`, `q = 3/2` and `M(Q) = 4`. So `𝔞(ω) = (4/3)c^{3/2}`,
+  `𝔞′(ω) = −4ωc^{1/2} = −ωM(Q_c)` and `𝔞″(ω) = 4c^{−1/2}(2ω² − 1)`, and `ω_c² = 1/2`, which is
+  `α/(4 − (d − 1)α)`.
+- Shatah's `d(ω) = (1 − ω²)^a d(0)` (Shatah 1983, (4.6)) is `𝔞(ω)`, with
+  `a = (4 − (n − 2)(p − 1))/(2(p − 1))`, which is `q` for `p = α + 1` and `n = d`, and
+  `2a d(0) = M(Q)`. So Shatah's (4.7) is the formula above. Shatah–Strauss's exponent
+  `a = 4/(p − 1) − n + 2` (p. 184) is `2q`, and their `ω_c = (a − 1)^{−1/2}` is the `ω_c` of the
+  Conventions.
+- The tangent vector `(iQ_c, −ωQ_c)` has `a = 0`, `b = Q_c` and `η = −ωQ_c − iω(iQ_c) = 0`, so `B`
+  vanishes on it by §5.2.
+- The abstract theorem of §6.2 does not apply, although `𝔞` is its function for these `𝓔` and `𝓠`.
+  It needs `𝓠 = ½‖·‖_H²`, but `𝓠(f, if) = M(f)` and `𝓠(f, −if) = −M(f)`.
+
+*Needs:* §2.2, §4.5, §§5.1–5.5 and §9.1, and §2.3 for the Check; Tau Ceti's weak compactness;
+VariationalMethods §1.1.
+
+### 9.3 Orbital stability
+
+Let `d ≥ 2`. The orbit of a standing wave `(e^{iωt}φ, iωe^{iωt}φ)` is the set of the
+`(e^{iθ}φ(· − y), iωe^{iθ}φ(· − y))` with `θ ∈ ℝ` and `y ∈ E`. It is **stable** if for every `ε > 0`
+there is `δ > 0` such that, if `(f, g) ∈ H¹ × L²` lies within distance `δ` of the orbit, then the
+maximal solution of SemilinearWaveEquations §2.1 with data `(f, g)` is global, and every solution
+with these data stays within distance `ε` of the orbit for all `t ≥ 0`. Otherwise it is
+**unstable**. Let `dα < 4` and `ω_c < |ω| < 1`, and let `𝒪` be the orbit of `Φ_ω`. Prove that `𝒪` is
+stable (`exists_energyDistSq_orbit_lt_of_lt_mul_sq`).
+
+See Shatah 1983, Theorem 3.1, p. 324, and Theorem 4.1, p. 324, proved on p. 325. Shatah works in
+radial functions for `n ≥ 3` (pp. 313–314), with weak solutions that satisfy the energy inequality
+(Section 3, p. 322). Shatah's Remark 1.1, p. 318, sketches the nonradial case by
+concentration-compactness. The proof of Theorem 4.1 says that `ω² > 1` is needed for a solution,
+where `ω² < 1` is meant. Ohta–Todorova, p. 1913, state the theorem in `H¹ × L²` modulo phases and
+translations, and attribute it to Shatah. Grillakis–Shatah–Strauss, Section 6 B, p. 188, state that
+it follows from their abstract theorems, in radial functions; for stability these are their
+Theorem 3.5 with Theorems 3.3–3.4, pp. 170–172.
+
+Route (own; it covers `d = 2` and nonradial data), as in §6.2 and §6.3, with §9.2 in place of §5.5:
+1. *The Lyapunov estimate.* There are `ε₀, ε₂ > 0` such that `(𝓔 − ω𝓠)(w) − 𝔞(ω) ≥ ε₂ dist(w, 𝒪)²`
+   for every `w ∈ H¹ × L²` with `𝓠(w) = 𝓠(Φ_ω)` and `dist(w, 𝒪) < ε₀`. As in §4.5, some phase and
+   translation of `w` is nearest to `Φ_ω`. Their difference `z` is orthogonal to the tangent vectors
+   of `𝒪`, and `ℓ(z) = −𝓠(z)`. Since `ℓ(h) ≠ 0` and `ℓ` vanishes on the tangent vectors, some `p`
+   orthogonal to them has `ℓ(p) = 1`. Apply §9.2 to `z − ℓ(z)p`, and use Taylor's formula with §1.5.
+2. *The charge.* Since `|ω| > ω_c > 0`, `𝓠(Φ_ω) = ωM(Q_c) ≠ 0`, and near `𝒪` the charge has the sign
+   of `𝓠(Φ_ω)`. For a solution `(u, v)` with data `(f, g)` near `𝒪`, put
+   `σ = (𝓠(Φ_ω)/𝓠(f, g))^{1/2}`. By §9.1, `σ(u(t), v(t))` has the charge of `Φ_ω`. By
+   SemilinearWaveEquations §3.1 and §9.1, `𝓔 − ω𝓠` is constant along `(u, v)`. It is Lipschitz on a
+   ball around `Φ_ω`, and by invariance with the same constant on the balls of the same radius
+   around `𝒪`. As in step 3 of §6.2, step 1 bounds `dist(σ(u(t), v(t)), 𝒪)`, and hence
+   `dist((u(t), v(t)), 𝒪)`, as long as the solution stays near `𝒪`. By continuity in `t`, it does.
+3. *Global existence.* Near `𝒪` the norm in `H¹ × L²` is bounded. So the blow-up alternative of
+   SemilinearWaveEquations §2.1 gives `T_max = ∞`, and by its uniqueness every solution with the
+   same data is a restriction of the maximal one.
+
+**Checks.**
+
+- `d = 3`, `α = 1`: `ω_c² = 1/(4 − 2) = 1/2`, which is Shatah's bound `(p − 1)/(4 − (n − 1)(p − 1))`
+  for `p = 2` and `n = 3`.
+- The phase cannot be prescribed. For `ω′ ≠ ω` close to `ω`, `Φ_{ω′}` is close to `Φ_ω`. At
+  `t = π/|ω′ − ω|` the first component of its standing wave is `−e^{iωt}Q_{c′}` with `c′ = 1 − ω′²`.
+  Its `L²` distance to every translate of `e^{iωt}Q_c` is at least `‖Q_{c′}‖₂`, as in §6.1.
+- Step 2 needs `ω ≠ 0`. At `ω = 0`, `𝔞″(0) = −M(Q) < 0`, and §9.4 gives instability.
+
+*Needs:* §1.5, §4.5, §5.5, §6.2, §6.3, §9.1 and §9.2, and §6.1 for the Check;
+SemilinearWaveEquations §1.1, §2.1 and §3.1.
+
+### 9.4 Strong instability
+
+Let `d ≥ 2` and `|ω| < 1`. A standing wave `(e^{iωt}φ, iωe^{iωt}φ)` is **strongly unstable** when
+every neighbourhood of `(φ, iωφ)` in `H¹ × L²` contains data from which no global solution is
+bounded in `H¹ × L²`: either `T_max < ∞`, or the solution is global and unbounded. Prove the
+following.
+- **Ground states** (`exists_lt_energyDistSq_of_mul_sq_le`). If `𝔞″(ω) ≤ 0`, that is if `dα ≥ 4`, or
+  if `dα < 4` and `|ω| ≤ ω_c`, then the standing wave of every ground state `φ` of frequency `c` is
+  strongly unstable: for every `λ > 1`, no global solution with the data `λ(φ, iωφ)` is bounded.
+- **Radial bound states at `±ω_c`** (`exists_lt_energyDistSq_of_isNLSBoundState`). If `dα < 4` and
+  `|ω| = ω_c`, the same holds for every radial bound state `φ` of frequency `c`, with the same data.
+- **Orbital instability.** The orbit of a strongly unstable standing wave is unstable (§9.3). A
+  solution that stays within distance `1` of the orbit is bounded, so it is global by
+  SemilinearWaveEquations §2.1.
+
+With §9.3, the orbit of the ground state is stable exactly when `𝔞″(ω) > 0`.
+
+See Ohta–Todorova, Definitions 1–2, p. 1913, and Theorem 1, p. 1914. For the second statement see
+their Theorem 4, p. 1915, whose proof on pp. 1923–1924 proves strong instability before it applies
+their Lemma 2. Their Lemma 2, Corollary 3 and Theorem A, p. 1914, upgrade strong instability to
+blow-up in finite time with a bound for global solutions from another paper, which no roadmap
+supplies. For radial perturbations, Shatah–Strauss, Theorem 16, p. 183, prove orbital instability
+when `𝔞″(ω) < 0`, with the power case on pp. 184–185; and Shatah, *Trans. Amer. Math. Soc.* 290
+(1985), Theorem 2.3, p. 707, proves strong instability for `ω = 0` and `d ≥ 3`.
+
+Route (Ohta–Todorova, Section 2): put `κ = 4/α − d`, which is Ohta–Todorova's `α`. Then
+`κ + 2 = k/α`, and for `dα < 4`, `κ > 0` and `κ + 1 = ω_c^{−2}`. The equation is invariant under
+translations and phases, so a ground state may be taken to be `Q_c` (§4.5). Let `Φ = (φ, iωφ)` and
+`λ > 1`. The data `λΦ` are radial, so the solution is radial, by the uniqueness of
+SemilinearWaveEquations §2.1. Suppose that it is global and bounded in `H¹ × L²`.
+1. *Localized virial identities* (Ohta–Todorova, Lemma 8, p. 1918, with the weights `Ψ_m` and `Θ_m`
+   of Lemma 7, p. 1917, where `Θ_m` is their `Φ_m`). For radial solutions,
+   `I¹_m(t) = 2Re∫Ψ_m ∂_r u ∂ₜū + Re∫Θ_m u ∂ₜū` and `I²_m(t) = I¹_m(t) + κRe∫u ∂ₜū` satisfy
+   `−(d/dt)I¹_m ≤ 2K(u) + ρ_m` and `−(d/dt)I²_m ≤ 𝒦(u, v) + ρ_m`. Here
+   `ρ_m = (dα/(α + 2))∫_{|x|≥m}|u|^{α+2} + C₀m^{−2}M(u)` with `C₀` independent of `m`, and
+   `𝒦(u, v) = −κ‖v‖₂² + κM(u) + (κ + 2)(D(u) − (2/(α + 2))N(u))`, which equals
+   `−2(κ + 1)‖v − iωu‖₂² + 2(κ + 2)(𝓔 − ω𝓠)(u, v) − 2κω𝓠(u, v) − 2(1 − (κ + 1)ω²)M(u)` (their
+   (1.17)–(1.18), p. 1916). For bounded radial solutions, Strauss's lemma (§1.1) makes `ρ_m`
+   uniformly small for large `m`, while `|I¹_m|` and `|I²_m|` are at most a multiple of
+   `m‖u(t)‖_{H¹}‖v(t)‖₂` and stay bounded. Ohta–Todorova compute formally. Own step: prove the
+   inequalities in integrated form for the solutions of SemilinearWaveEquations §2.1. Let `h_j` be
+   radial mollifiers (PDE §1.2). Prove, by the contraction argument of SemilinearWaveEquations §2.1,
+   with the estimates it uses and with constants independent of `j`, that for `t < T_max` the
+   equation `∂ₜ²w − Δw + w = h_j ∗ (|h_j ∗ w|^α h_j ∗ w)` with the data `(h_j ∗ u(0), h_j ∗ v(0))`
+   has a solution `(u_j, v_j)` on `[0, t]` for large `j`, that it is smooth in `x` and radial, and
+   that it tends to `(u, v)` in `C([0, t]; H¹ × L²)`, and so in `C([0, t]; L^{α+2})`. For
+   `(u_j, v_j)` the formal computation holds, with the nonlinear terms taken at `h_j ∗ u_j`, up to
+   the commutators of `h_j ∗` with `X · ∇`, where `X = Ψ_m x/|x|` is Lipschitz by Lemma 7, and with
+   the multiplication by `Θ_m`. Own lemma (Friedrichs): these commutators are bounded on `L^{α+2}`
+   uniformly in `j` and tend to `0` strongly. So every term converges, and the inequalities pass to
+   the limit.
+2. *`dα ≥ 4`* (Lemmas 9–10, pp. 1919–1920). By §3.4 (d), and for `dα = 4` by the second Check of
+   §3.3, `S_c ≥ S_c(Q_c)` on `{f ≠ 0 : K(f) = 0}`. If `K(f) < 0`, then `K(sf) = 0` for some
+   `s ∈ (0, 1)`. Since `S_c − (2/(dα))K = (½ − 2/(dα))D + (c/2)M` increases along `s ↦ sf`, this
+   gives `S_c(f) − (2/(dα))K(f) > S_c(Q_c)`. The region `{𝓔 − ω𝓠 < S_c(Q_c), K < 0}` contains `λΦ`
+   for `λ > 1`, because `s ↦ S_c(sφ)` has its maximum at `s = 1` by §2.2. It is invariant, by §9.1
+   and SemilinearWaveEquations §3.1, and on it `−K(u(t)) > (dα/2)(S_c(Q_c) − (𝓔 − ω𝓠)(λΦ)) > 0`. So
+   `I¹_m` increases at a positive rate, which contradicts its boundedness.
+3. *`dα < 4` and `|ω| ≤ ω_c`* (Lemmas 11–12, pp. 1921–1923). Put
+   `K⁰(f) = (κ + 2)D(f) + κcM(f) − (2(κ + 2)/(α + 2))N(f)`, twice the derivative of
+   `S_c(s^{2/α}f(s·))` at `s = 1`. Prove that `cM(f)/(κ + 2) ≥ S_c(Q_c)` whenever `f ≠ 0` and
+   `K⁰(f) = 0`. Own route, as in §3.4: by §3.3, `K⁰(f) = 0` gives
+   `(κ + 2)D + κcM ≤ (2(κ + 2)/(α + 2))C_αD^{dα/4}M^{k/4}`. The weighted inequality of the means,
+   with the weights `dα/4` and `1 − dα/4`, bounds the left side below by a multiple of
+   `D^{dα/4}M^{1−dα/4}`. This bounds `M` below. `Q_c` attains the bound: `K⁰(Q_c) = 0`, `Q_c` is an
+   optimizer (§3.4), and `D(Q_c) = (dα/k)cM(Q_c)` (§2.2) is the equality case of the means. Since
+   `S_c(Q_c) = cM(Q_c)/(κ + 2)`, this is the claim. (Ohta–Todorova, Lemma 11 (ii), p. 1921, minimize
+   with Schwarz symmetrization and the compactness of §1.1 instead.) As in step 2, the region
+   `{𝓔 − ω𝓠 < S_c(Q_c), K⁰ < 0}` contains `λΦ` for `λ > 1` and is invariant, and on it
+   `cM(u(t))/(κ + 2) > S_c(Q_c)`. Since `κ + 1 > 0` and `1 − (κ + 1)ω² ≥ 0`, the second form of `𝒦`
+   and the conservation laws give `−𝒦(u(t)) ≥ 2δ`, with Ohta–Todorova's
+   `δ = (κ + 2)(S_c(Q_c) − (𝓔 − ω𝓠)(λΦ)) + κω²(λ² − 1)M(Q_c) > 0` (p. 1923). So `I²_m` increases at
+   a positive rate.
+4. *Radial bound states at `±ω_c`* (the proof of Theorem 4, pp. 1923–1924). There
+   `1 − (κ + 1)ω² = 0`, so the mass term of `𝒦` drops out, and no variational characterization is
+   needed. By §2.2, `D + cM = N` and `N = (2(α + 2)c/k)M` for `φ`, and `ω²/c = 1/κ`. These give
+   `(κ + 2)(𝓔 − ω𝓠)(λΦ) − κω𝓠(λΦ) = (k/(α(α + 2)))(λ² − λ^{α+2})N(φ)`, which is negative for
+   `λ > 1`. So `I²_m` increases at a positive rate, as in step 3.
+
+**Checks.**
+
+- Ohta–Todorova's (1.18). Expand `‖v − iωu‖₂² = ‖v‖₂² − 2ω𝓠 + ω²M` (§9.1) and
+  `𝓔 = ½‖v‖₂² + ½D + ½M − N/(α + 2)`. In the second form of `𝒦`, the coefficient of `‖v‖₂²` is
+  `−2(κ + 1) + (κ + 2) = −κ`, that of `𝓠` is `4(κ + 1)ω − 2(κ + 2)ω − 2κω = 0`, and that of `M` is
+  `−2(κ + 1)ω² + (κ + 2) − 2 + 2(κ + 1)ω² = κ`.
+- Ohta–Todorova write on p. 1916 that `1 − (κ + 1)ω² > 0` if `|ω| > ω_c`. Since `κ + 1 = ω_c^{−2}`,
+  it is positive exactly when `|ω| < ω_c`, which is what their proof on p. 1923 uses.
+- Step 4: with `κ + 2 = k/α`, `κω_c² = c` and `S_c(λφ) = N(λ²/2 − λ^{α+2}/(α + 2))`,
+  `(κ + 2)S_c(λφ) − κω_c𝓠(λΦ) = (k/α)N(λ²/2 − λ^{α+2}/(α + 2)) − λ²kN/(2(α + 2))`, which is
+  `(kN/(α(α + 2)))(λ² − λ^{α+2})`.
+
+*Needs:* §1.1, §2.2, §3.3, §3.4, §4.5 and §§9.1–9.3; SemilinearWaveEquations §1.1, §2.1 and §3.1;
+PDE §1.2, §1.4, §7.2 and §8.3; DispersiveHarmonicAnalysis §1.2, §4.1 and §4.3 for `d ≥ 7`; Mathlib's
+`Function.IsRadial`.
+
+### Examples
+
+The acceptance examples of this layer are the standing wave with `Q_c = (2c)^{1/2} sech(c^{1/2}x)`
+and its charge, the function `𝔞` for `d = 1` and `α = 2` with `ω_c² = 1/2`, the indefinite charge of
+§9.2, the threshold `ω_c² = 1/2` for `d = 3` and `α = 1`, and the computation of §9.4 at `±ω_c`.
+
+### Dependencies
+
+Layers 1–6; SemilinearWaveEquations §1.1, §2.1 and §3.1, and its Conventions; PDE §1.2, §1.4, §7.2
+and §8.3; DispersiveHarmonicAnalysis §1.2, §4.1 and §4.3 (for `d ≥ 7`); VariationalMethods §1.1; Tau
+Ceti's weak compactness; Mathlib's `Function.IsRadial`. §10.4 consumes §9.2 and §9.4.
+
+## Layer 10: excited states
+
+A bound state that is not a ground state is an **excited state**. This layer constructs infinitely
+many radial bound states for `d ≥ 2`, and proves that the real radial bound states are linearly
+unstable when the action along their scaling family has a negative second derivative in the
+frequency. The genus and a minimax theorem on spheres come first.
+
+### 10.1 The genus
+
+Let `X` be a real normed space. The **genus** `γ(A) ∈ {0, 1, 2, …, ∞}` of `A ⊆ X` is the least
+`n ≥ 0` for which some continuous `h : A → ℝⁿ` is odd and has no zero on `A`, and `∞` if there is
+none (`genus`). Here odd means that `h(−x) = −h(x)` whenever `x` and `−x` are in `A`. So `γ(∅) = 0`,
+and `γ(A) = ∞` when `0 ∈ A`. Let `A` and `A′` be closed subsets of `X` with `A = −A` and `A′ = −A′`.
+Prove the following.
+- **Odd maps.** If `Y` is a real normed space, `g : A → Y` is continuous and odd, and `g(A) ⊆ C`
+  with `C = −C ⊆ Y`, then `γ(A) ≤ γ(C)`. So `γ` is monotone, and odd homeomorphisms preserve it.
+- **Subadditivity.** `γ(A ∪ A′) ≤ γ(A) + γ(A′)`, and `γ(closure(A ∖ A′)) ≥ γ(A) − γ(A′)` if
+  `γ(A′) < ∞`.
+- **Compact sets.** If `A` is compact and `0 ∉ A`, then `γ(A) < ∞`, and
+  `γ({x : dist(x, A) ≤ ρ}) = γ(A)` for some `ρ > 0`. A nonempty finite `A` with `0 ∉ A` has genus
+  `1`, so a set of genus at least `2` that does not contain `0` is infinite.
+- **Spheres** (`genus_sphere_inter`, `genus_sphere_inter_eq_top`). If `V ⊆ X` is a subspace of
+  finite dimension `n` and `r > 0`, then `{x ∈ V : ‖x‖ = r}` has genus `n`. If `V` has infinite
+  dimension, its spheres have genus `∞`.
+
+See Rabinowitz, *Rocky Mountain J. Math.* 3 (1973), Section 3, p. 180, for the definition, after
+Coffman and Krasnosel'skii; Lemma 3.1, p. 180, with its proof on p. 181 from Borsuk's theorem, for
+sets that are oddly homeomorphic to spheres; and Lemma 3.5, pp. 181–182, for the properties.
+
+Route:
+- *Odd maps.* Compose.
+- *Subadditivity.* An odd continuous map on a closed symmetric set extends to an odd continuous map
+  on `X`: extend each coordinate by Tietze's theorem, and replace the extension `H` by
+  `x ↦ (H(x) − H(−x))/2`. If `h₁` and `h₂` extend maps without zeros on `A` and on `A′`, then
+  `(h₁, h₂)` has no zero on `A ∪ A′`. The second inequality follows, because
+  `A ⊆ closure(A ∖ A′) ∪ A′`.
+- *Compact sets.* Each `x ∈ A` is the centre of the open ball `U_x` of radius `‖x‖`, which does not
+  meet `−U_x`. Cover `A` by finitely many of them, `U₁, …, U_m`. With `φ_i(x) = dist(x, X ∖ U_i)`,
+  the map with coordinates `φ_i(x) − φ_i(−x)` is odd and continuous, and has no zero on `A`. Extend
+  an odd map without zeros on `A` to `X` as above. By compactness it has no zero on
+  `{dist(·, A) ≤ ρ}` for some `ρ > 0`, and monotonicity gives the equality. For a finite set, choose
+  one point of each pair `±x` and send it to `1`.
+- *Spheres.* A linear isomorphism `V → ℝⁿ` restricts to an odd map without zeros, so the genus is at
+  most `n`. If an odd continuous map `h` from the sphere into `ℝ^m ∖ {0}` had `m < n`,
+  TopologicalCombinatorics §4.1 (`borsuk_ulam`, for the normed space `V`) would give `x` with
+  `h(−x) = h(x)`, so that `h(x) = 0`. For infinite dimension, use monotonicity.
+
+**Checks.**
+
+- The unit circle in `ℝ²` has genus `2`. An odd continuous map from it into `ℝ ∖ {0}` would take
+  both signs on a connected set.
+- `A = {e, −e}` with `e ≠ 0` has genus `1`. Its closed `ρ`-neighbourhood has genus `1` for
+  `ρ < ‖e‖`, and genus `∞` for `ρ ≥ ‖e‖`, when it contains `0`.
+
+*Needs:* TopologicalCombinatorics §4.1; Mathlib's Tietze extension theorem.
+
+### 10.2 Even functionals on spheres
+
+Let `X` be an infinite-dimensional separable real Hilbert space, and let `f : X → ℝ` be even and
+continuously differentiable, with gradient `T`. Suppose that `f(0) = 0`, that `f(u) > 0` and
+`T(u) ≠ 0` for `u ≠ 0`, and that `T` maps weakly convergent sequences to convergent sequences. Let
+`r > 0`, let `S` be the sphere of radius `r`, and for `j ≥ 1` put
+`c_j = sup{min_A f : A ⊆ S compact, A = −A, γ(A) ≥ j}` (`sphereMinimax`). Prove
+(`critical_sphereMinimax_of_even`):
+- `c_j > 0`, `c_j ≥ c_{j+1}` and `c_j → 0`;
+- each `c_j` is a critical value of `f` on `S`: some `u ∈ S` has `f(u) = c_j` and `T(u) = νu`, with
+  `ν = (T(u), u)/r²`;
+- if `c_{i+1} = … = c_{i+p} = c₀` for some `i ≥ 0`, the set of these `u` with `f(u) = c₀` is compact
+  and has genus at least `p`.
+
+So `f` has infinitely many pairs `±u` of critical points on `S`.
+
+See Rabinowitz, Theorem 5.1, p. 189, with (5.8), p. 190, Lemmas 5.9 and 5.12–5.13, pp. 190–192, the
+step (D), pp. 192–193, and Lemma 5.20, p. 193. Rabinowitz assumes that `T` is compact and that `f`
+is uniformly differentiable on bounded sets, and notes (p. 189) that these imply the condition on
+weakly convergent sequences; the first Check gives the converse. Berestycki–Lions, *Nonlinear scalar
+field equations, II*, Theorems 7 and 9, pp. 352 and 357, prove the corresponding statement for even
+functionals on a reflexive space `Y` restricted to the unit sphere of a Hilbert space `H ⊇ Y`.
+
+Route (Rabinowitz): let `(e_n)` be an orthonormal basis of `X`. On the sphere of `span{e₁, …, e_n}`,
+`f` has the critical values `c_{n,j}` for `j ≤ n`, defined by the same formula (Theorem 4.1, p. 184,
+proved on pp. 185–189 by a deformation along the gradient on the sphere). As `n → ∞`, `c_{n,j}`
+increases to `c_j` (Lemma 5.9), by the neighbourhoods of compact sets in §10.1. Every set of genus
+at least `j` meets the sphere of the orthogonal complement of `span{e₁, …, e_{j−1}}`, by §10.1. On
+these spheres `f` tends uniformly to `0` as `j → ∞`, because `f` is weakly continuous and
+`f(0) = 0`, so `c_j → 0` (Lemmas 5.12–5.13). The approximate critical points have weakly convergent
+subsequences. Since `T` maps these to convergent sequences and `T(u) ≠ 0` for `u ≠ 0`, the limits
+are critical points on `S` with the values `c_j` (step (D)). The multiplicity follows from §10.1 and
+a deformation near the compact critical set (Lemma 5.20).
+
+**Checks.**
+
+- If `T` maps weakly convergent sequences to convergent ones, then `T` is uniformly continuous on
+  bounded sets. Otherwise there are bounded `u_n` and `w_n` with `‖u_n − w_n‖ → 0` and
+  `‖T(u_n) − T(w_n)‖ ≥ ε`, and along a subsequence both tend weakly to the same limit. So
+  `f(u + v) − f(u) − (T(u), v) = ∫_0^1 (T(u + sv) − T(u), v) ds` is `o(‖v‖)` uniformly for `u` in
+  bounded sets, which is Rabinowitz's uniform differentiability.
+- On `ℓ²`, let `f(u) = Σ a_iu_i²` with `a_i > 0` decreasing strictly to `0`. Then
+  `T(u) = (2a_iu_i)`, the critical points on the unit sphere are the `±e_i`, and `c_j = a_j`. The
+  sphere of `span{e₁, …, e_j}` gives `c_j ≥ a_j`. Every set of genus at least `j` meets the sphere
+  of the closed span of `e_j, e_{j+1}, …`, where `f ≤ a_j`, so `c_j ≤ a_j`.
+
+*Needs:* §10.1; VariationalMethods §1.1 and Tau Ceti's weak compactness; Mathlib's gradient and
+Hilbert bases.
+
+### 10.3 Infinitely many radial bound states
+
+Let `d ≥ 2` and `ω > 0`. Prove (`exists_isNLSBoundState_tendsto_action`) that there are real radial
+bound states `φ_j` (`IsRealRadial`) of frequency `ω` with `S_ω(φ_j) → ∞`. By §4.5, all of them
+except `±Q_ω` change sign.
+
+See Berestycki–Lions II, Theorem 6, p. 348, for `d ≥ 3` and odd nonlinearities with the hypotheses
+of their first part, where (7.3) says that the action tends to `∞`; and Strauss 1977, Theorem 4,
+p. 161, under the standing assumption `n ≥ 3` (p. 150), for solutions with a prescribed value of
+`(Lu, u)`. Berestycki and Lions conjecture that the `j`-th solution has exactly `j − 1` nodes
+(Remark 9.2, p. 368, and their Section 10.2, p. 369).
+
+Route (own for `d = 2`): let `X` be the space of real radial functions in `H¹`, with the inner
+product `⟨u, w⟩_ω = ∫∇u · ∇w + ω∫uw`. It is a separable real Hilbert space of infinite dimension.
+Let `f = N/(α + 2)` on `X`, which is even and continuously differentiable by §1.5, with `f(0) = 0`
+and `f(u) > 0` for `u ≠ 0`. Its gradient `T` satisfies `⟨T(u), w⟩_ω = ∫|u|^α uw`, so
+`⟨T(u), u⟩_ω = N(u)` and `T(u) ≠ 0` for `u ≠ 0`. Since `d ≥ 2`, weakly convergent sequences in `X`
+converge in `L^{α+2}` by §1.1, and `u ↦ |u|^α u` is continuous from `L^{α+2}` into `L^{(α+2)′} ⊆ X*`
+(§1.5). So `T` maps weakly convergent sequences to convergent sequences. §10.2 with `r = 1` gives
+`u_j` with `‖u_j‖_ω = 1`, `f(u_j) = c_j → 0` and `T(u_j) = ν_ju_j`, where
+`ν_j = N(u_j) = (α + 2)c_j`. Then `φ_j = ν_j^{−1/α}u_j` satisfies `⟨φ_j, w⟩_ω = ∫|φ_j|^α φ_jw` for
+every `w ∈ X`, and `S_ω(φ_j) = (α/(2(α + 2)))‖φ_j‖²_ω = (α/(2(α + 2)))ν_j^{−2/α} → ∞`. For a
+Schwartz function `w`, let `w̄` be the average of the `w ∘ R⁻¹` over the group
+`G = unitary (E →L[ℝ] E)` with its Haar probability measure. Own steps: `G` is the group of the
+linear isometries of `E`, it acts transitively on each sphere, and it is compact, since it is closed
+and bounded in a space of finite dimension. So `w̄` is radial, by the left invariance of the
+measure. The equation tested with `w ∘ R⁻¹` does not depend on `R`, because `φ_j` is radial. So it
+holds for `w` because it holds for `w̄`, by taking real and imaginary parts.
+
+**Checks.**
+
+- `d ≥ 2` is needed. For `d = 1` every bound state of frequency `ω` is some `e^{iθ}Q_ω(· − y)`
+  (§2.3), so there are no excited states, and the compactness of §1.1 fails.
+- For a bound state, `D + ωM = N` (§2.2), so `S_ω = (α/(2(α + 2)))N`. For `d = 1`, `α = 2` and
+  `ω = 1` this is `(1/4)(16/3) = 4/3`, as in the first Check of §3.4.
+
+*Needs:* §1.1, §1.5, §4.5 and §10.2, and §2.2, §2.3 and §3.4 for the Checks; Mathlib's gradient,
+`Function.IsRadial`, unitary elements and Haar measure.
+
+### 10.4 Linear instability of radial bound states
+
+Let `φ` be a real radial bound state of frequency `β > 0`. On the real radial functions in `L²`, let
+`L₊ = −Δ + β − (α + 1)|φ|^α` and `L₋ = −Δ + β − |φ|^α`, with domain the real radial functions in
+`H²`; `linearizedPairing` tests them against Schwartz functions. For a self-adjoint operator `A`
+that is bounded below with essential spectrum in `(0, ∞)`, `n(A)` is the number of its negative
+eigenvalues, with multiplicity. Prove the following.
+- **The count.** The kernel of `L₋` is `ℝφ`, and `n(L₊) ≥ n(L₋) + 1`.
+- **The Schrödinger equation** (`exists_pos_eigenvalue_linearized_nls`). Let `β = ω` and `dα > 4`.
+  There are `λ > 0` and real radial `a, b ∈ H²`, not both `0`, with `λa = L₋b` and `λb = −L₊a`. So
+  the linearization `∂ₜ(a, b) = (L₋b, −L₊a)` of `(NLS)` at `e^{iωt}φ` (§5.6) has the solution
+  `e^{λt}(a, b)`.
+- **The Klein–Gordon equation** (`exists_pos_eigenvalue_linearized_kleinGordon`). Let `|ω| < 1` with
+  `(4 − (d − 1)α)ω² < α`, which is `𝔞″(ω) < 0` (§9.2), and let `β = c`. There are `λ > 0` and real
+  radial `a, b ∈ H²`, not both `0`, with `λ²a − 2ωλb + L₊a = 0` and `λ²b + 2ωλa + L₋b = 0`. So the
+  linearization of `(NLKG)` at `e^{iωt}φ`, for perturbations `e^{iωt}(a + ib)`, has the solution
+  `e^{λt}(a, b)`.
+
+For `d ≥ 2`, `dα < 4` and `ω = ±ω_c`, every radial bound state of frequency `c` is strongly unstable
+for `(NLKG)`, by §9.4.
+
+See Grillakis, *Comm. Pure Appl. Math.* 41 (1988): Theorem 1.2, p. 751, under (A1)–(A2), p. 750,
+proved on pp. 752–756; Theorem 3.2, p. 757, for the Schrödinger equation; and Theorems 4.1–4.2,
+p. 765, under the (A1)–(A2) of p. 764, and Theorem 5.2, p. 770, with (5.12)–(5.13), p. 771, for the
+Klein–Gordon equation. Grillakis assumes on p. 757 that the bound states depend on the frequency in
+a continuously differentiable way ((3.6)), and that they have the properties 1–5 listed there, among
+them `n(L₋) = n` and `n(L₊) ≥ n + 1` for a bound state with `n` nodes. The scaling below gives the
+first, and the count replaces the second. Grillakis's appendix, pp. 772–773, derives nonlinear
+instability from linear instability without stating the hypotheses on the nonlinear part, so only
+linear instability is stated here.
+
+Route:
+- *The count* (own). Let `b ∈ H¹` be real and radial with `L₋b = 0`. Since `|φ|^α` is bounded,
+  `b ∈ L^p_loc` for every `p < ∞` (for `d ≥ 3` by the Brezis–Kato theorem of §2.4), so the local
+  regularity of §2.1 gives `b ∈ W^{2,p}_loc`, and `b` is `C¹`. In the radial variable `b` solves a
+  linear equation, so it is `C²` on `(0, ∞)`, and at `0` by the integral form of §4.3, with
+  `b′(0) = 0`. As in the route of §4.3, it is determined by `b(0)`. After scaling to frequency `1`,
+  §4.3 shows that `φ(0) ≠ 0`, so `b` is a multiple of `φ`. Let `V` be the span of the eigenfunctions
+  of `L₋` with eigenvalues at most `0`, of dimension `n(L₋) + 1`. For `f ∈ V`,
+  `⟨L₊f, f⟩ = ⟨L₋f, f⟩ − α∫|φ|^α f² ≤ −α∫|φ|^α f²`. In the radial variable the zeros of `φ` in
+  `(0, ∞)` are isolated, since at a double zero `φ` would vanish by Mathlib's uniqueness theorem for
+  ordinary differential equations. So `{φ = 0}` is a null set, and `⟨L₊f, f⟩ < 0` for `f ∈ V ∖ {0}`.
+  The min–max principle of SchrodingerOperatorsAndSpectralTypes §1.6 gives `n(L₊) ≥ n(L₋) + 1`.
+- *A lemma.* Let `B` be a symmetric form on a real vector space that is negative definite on a
+  subspace `W` of dimension `m`, and let `B(h, h) > 0`. Then `B` is negative definite on a subspace
+  of dimension `m` of `ker B(h, ·)`, the image of `W` under `f ↦ f − (B(h, f)/B(h, h))h`. This map
+  changes `B(f, f)` by `−B(h, f)²/B(h, h)`, and it is injective on `W`. This complements §5.5.
+- *Scaling* (own). `φ_s = (s/β)^{1/α}φ((s/β)^{1/2}·)` is a real radial bound state of frequency `s`,
+  with `M(φ_s) = (s/β)^{2/α−d/2}M(φ)`. Since `φ` decays exponentially with its derivatives (§2.1),
+  `h = ∂_sφ_s` at `s = β` lies in `H²`, and differentiating the equation gives `L₊h = −φ`, as in
+  §5.1.
+- *Schrödinger.* `⟨L₊h, h⟩ = −⟨φ, h⟩ = −½(d/ds)M(φ_s)` at `s = β`, which is positive when `dα > 4`.
+  Since `⟨L₊h, ·⟩ = −⟨φ, ·⟩`, the lemma shows that the compression `R` of `L₊` to the orthogonal
+  complement of `φ` has `n(R) ≥ n(L₊) ≥ n(L₋) + 1`. Grillakis's Theorem 1.2, with `𝓛 = L₊`, `𝓜 = L₋`
+  and `H = −Δ + ω`, gives a pair `±λ` of real eigenvalues. Grillakis's (A2) holds because `|φ|^α` is
+  bounded and tends to `0` at infinity (§2.1).
+- *Klein–Gordon.* Use the form `B(a, η) = ⟨L₊a, a⟩ + ‖η‖₂²` on real radial `H¹ × L²`, the block of
+  §9.2 in the variables `a` and `Im η`, and `h = (−2ω∂_sφ_s, φ)` at `s = c`. Then
+  `B(h, ·) = 2ω⟨φ, a⟩ + ⟨φ, η⟩` is the linearized charge. The computation of §9.2 with `M(φ_s)` in
+  place of `M(Q_s)` gives `B(h, h) = −(M(φ)/M(Q_c))𝔞″(ω) > 0`. On `ker B(h, ·)`, the least value of
+  `‖η‖₂²` for a given `a` is `4ω²⟨a, φ⟩²/M(φ)`. So the lemma gives
+  `n(L₊ + 4ω²P_φ) = n(L₊) ≥ n(L₋) + 1`, where `P_φ` is the orthogonal projection onto `ℝφ`.
+  Grillakis's Theorem 4.2, with `R = L₊` and `S = L₋`, whose (A1)–(A2) hold as for the Schrödinger
+  equation, then gives a pair `±λ` of real eigenvalues of the linearized operator, and an
+  eigenfunction for `λ > 0` gives `(a, b)`.
+
+**Checks.**
+
+- The linearizations. Inserting `e^{iωt}(φ + a + ib)` into `(NLKG)` and keeping the terms of first
+  order gives `∂ₜ²a − 2ω∂ₜb + L₊a = 0` and `∂ₜ²b + 2ω∂ₜa + L₋b = 0` with `β = 1 − ω²`. The factor
+  `e^{iωt}` turns `∂ₜ²` into `∂ₜ² + 2iω∂ₜ − ω²`, and the derivative of `z ↦ |z|^α z` at a real `φ`
+  is `(α + 1)|φ|^α` in real directions and `|φ|^α` in imaginary ones.
+- For a ground state, `n(L₋) = 0` and `n(L₊) = 1` (§§5.2–5.3), so the count is an equality.
+- The lemma needs `B(h, h) > 0`. For `B((a, b), (a, b)) = −a² + b²` and `h = (1, 0)`, `B` is
+  negative on `ℝh` but not on `ker B(h, ·) = ℝ(0, 1)`.
+
+*Needs:* §2.1, §2.4, §4.3, §5.1, §§5.5–5.6, §9.2 and §9.4, and §§5.2–5.3 for the Check;
+SchrodingerOperatorsAndSpectralTypes §1.6 and §4.4; Mathlib's `Function.IsRadial` and uniqueness
+theorem for ordinary differential equations.
+
+### Examples
+
+The acceptance examples of this layer are the circle and the pair `{±e}` of §10.1, the quadratic
+functional on `ℓ²` of §10.2, the case `d = 1` of §10.3, and the linearizations and the planar form
+of §10.4.
+
+### Dependencies
+
+Layers 1–5 and 9; TopologicalCombinatorics §4.1; SchrodingerOperatorsAndSpectralTypes §1.6 and §4.4;
+VariationalMethods §1.1; Tau Ceti's weak compactness; Mathlib's Tietze extension theorem, gradient,
+Hilbert bases, `Function.IsRadial`, unitary elements, Haar measure and uniqueness theorem for
+ordinary differential equations.
+
 ## Downstream consumers
 
 - The theory of log-log blow-up at the mass-critical power uses the sharp inequality of §3.3, the
@@ -1727,6 +2248,11 @@ Conventions.
   inequality and its optimizers (§3.3, §4.5).
 - Bifurcation and stability problems for nonlinear Schrödinger equations with potentials start from
   the uniqueness and nondegeneracy of `Q_ω` (§4.5, §5.4).
+- The stability of the standing waves of the Klein–Gordon–Zakharov system and of coupled
+  Klein–Gordon equations starts from the charge, the function `𝔞` and the second variation of
+  §§9.1–9.2.
+- Multiplicity theorems for other even functionals use the genus and the minimax theorem on spheres
+  of §§10.1–10.2.
 
 ## Scope and ownership
 
@@ -1750,15 +2276,24 @@ This roadmap owns:
   regions, the lower bound on the blow-up rate, instability by blow-up and the abstract
   instability theorem;
 - at the mass-critical power: the mass threshold, the minimal-mass solutions, mass concentration,
-  Banica's inequality and Merle's theorem.
+  Banica's inequality and Merle's theorem;
+- for the Klein–Gordon equation: the charge and its conservation, the standing waves, the function
+  `𝔞` and the second variation, orbital stability, and strong instability;
+- the genus, the minimax theorem for even functionals on spheres, infinitely many radial bound
+  states, and the linear instability of real radial bound states.
 
 The neighbouring roadmaps own the following. Nothing of it is restated here, except that
-`Suggested.lean` repeats the definitions of NonlinearSchrodingerEquations that its statements need.
+`Suggested.lean` repeats the definitions of NonlinearSchrodingerEquations and
+SemilinearWaveEquations that its statements need.
 - **NonlinearSchrodingerEquations** owns the notion of solution, the Cauchy theory, the
   conservation laws, the symmetries, the virial identity, Glassey's theorem, and the
   Gagliardo–Nirenberg inequality without its best constant for `d = 1`. Its scope excludes ground
   states, the sharp constant, the mass threshold, orbital stability and instability, and
   minimal-mass blow-up, which are the subject of this roadmap.
+- **SemilinearWaveEquations** owns the notion of solution of `(NLKG)`, the maximal solutions with
+  their uniqueness, continuous dependence and blow-up alternative, and the conservation of energy,
+  for `d ≥ 2`. The charge and its conservation, the standing waves and their stability and
+  instability are owned here.
 - **IncompressibleFluids** §3.1 (N8) owns the Gagliardo–Nirenberg inequality without its best
   constant for `d ≥ 2`. NonlinearSchrodingerEquations §3.2 combines the two cases.
 - **PDE** owns weak derivatives, the Sobolev spaces and their embeddings, the maximum principles
@@ -1783,7 +2318,11 @@ The neighbouring roadmaps own the following. Nothing of it is restated here, exc
   proves the extension to `H¹` directly from Isoperimetry §5.2.
 - **VariationalMethods** owns the reflexivity of Hilbert spaces and the weak lower semicontinuity of
   convex functionals. Its direct methods use compact maps on bounded sets. On `E` the embeddings of
-  `H¹` are not compact, and Layers 1 and 3 treat the loss of compactness by translations.
+  `H¹` are not compact, and Layers 1 and 3 treat the loss of compactness by translations. Its
+  min–max values are those of quadratic forms, and it has no genus or Lusternik–Schnirelmann theory,
+  so the genus and the minimax theorem of §§10.1–10.2 are owned here.
+- **TopologicalCombinatorics** owns the Borsuk–Ulam theorem (§4.1), which §10.1 applies to the
+  genus of spheres. Its scope excludes the Lusternik–Schnirelmann–Borsuk covering theorem.
 - **LorentzianGeometry** (§1.1–§1.3) treats Lorentzian forms in finite dimension. For a
   nondegenerate form they include the algebraic lemma of §5.5, which allows any dimension and any
   radical.
@@ -1791,8 +2330,13 @@ The neighbouring roadmaps own the following. Nothing of it is restated here, exc
 Not part of this roadmap:
 - log-log blow-up, and the asymptotic stability of solitary waves;
 - scattering below the ground state, the energy-critical equation, and multi-solitons;
-- bound states other than ground states, apart from §2.1–§2.3, §3.3 and §7.3;
-- solitary waves of the Klein–Gordon, Korteweg–de Vries and coupled equations;
+- the nodal structure of excited states, and the uniqueness of radial bound states with a given
+  number of nodes;
+- the nonlinear instability of excited states, apart from §7.3 and §9.4, and their linear
+  instability when `dα ≤ 4` (Schrödinger) or `(4 − (d − 1)α)ω² ≥ α` (Klein–Gordon);
+- blow-up in finite time near the standing waves of the Klein–Gordon equation, and the orbital
+  stability and the nonlinear instability of its standing waves for `d = 1`;
+- solitary waves of the Korteweg–de Vries and coupled equations;
 - nonlinear Schrödinger equations with potentials, on domains or on manifolds.
 
 ## Exact supplier contracts
@@ -1810,7 +2354,8 @@ At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json
   §2.4, §4.5 and §5.4.
 - `Function.IsRadial` (`Mathlib/Analysis/Normed/Group/RadialFunction.lean:36`), and integration in
   polar coordinates for radial functions, `MeasureTheory.integral_fun_norm_addHaar`
-  (`Mathlib/MeasureTheory/Constructions/HaarToSphere.lean:297`). Used in §1.1 and §4.5.
+  (`Mathlib/MeasureTheory/Constructions/HaarToSphere.lean:297`). Used in §1.1, §4.5, §9.4, §10.3
+  and §10.4.
 - Dominated convergence, `MeasureTheory.tendsto_integral_of_dominated_convergence`
   (`Mathlib/MeasureTheory/Integral/DominatedConvergence.lean:58`), and Fatou's lemma,
   `MeasureTheory.lintegral_liminf_le` (`Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean:237`). Used
@@ -1820,13 +2365,24 @@ At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json
 - Ordinary differential equations: uniqueness for a right side that is Lipschitz on sets that
   contain the solutions, `ODE_solution_unique_of_mem_Icc_right`
   (`Mathlib/Analysis/ODE/ExistUnique.lean:194`) and `ODE_solution_unique_of_mem_Icc` (`:252`), and
-  existence, `IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt` (`:57`). Used in §2.3 and
-  §4.3.
+  existence, `IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt` (`:57`). Used in §2.3,
+  §4.3 and §10.4.
 - The fixed point of a contraction, `ContractingWith.fixedPoint`
   (`Mathlib/Topology/MetricSpace/Contracting.lean:276`), and the implicit function theorem in Banach
   spaces, `ContDiffAt.implicitFunction`
   (`Mathlib/Analysis/Calculus/ImplicitContDiff.lean:55`) with
   `ContDiffAt.contDiffAt_implicitFunction` (`:91`). Used in §4.3.
+- The Tietze extension theorem, `ContinuousMap.exists_restrict_eq`
+  (`Mathlib/Topology/TietzeExtension.lean:69`). Used in §10.1.
+- The gradient, `gradient` (`Mathlib/Analysis/Calculus/Gradient/Basic.lean:83`), and Hilbert bases,
+  `exists_hilbertBasis` (`Mathlib/Analysis/InnerProductSpace/l2Space.lean:593`). Used in §10.2 and
+  §10.3.
+- The unitary elements of a topological star monoid form a topological group
+  (`Mathlib/Topology/Algebra/Star/Unitary.lean:28`), which is closed, `isClosed_unitary` (`:30`).
+  The Haar measure, `MeasureTheory.Measure.haarMeasure`
+  (`Mathlib/MeasureTheory/Measure/Haar/Basic.lean:520`), and the invariance of `volume` under linear
+  isometries, `LinearIsometryEquiv.measurePreserving`
+  (`Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean:151`). Used in §10.3.
 
 ### From Tau Ceti
 
@@ -1848,7 +2404,7 @@ of real functions. The results on them are applied to real and imaginary parts.
   `TauCeti.tendsto_subseq_toWeakSpace_of_isCompact_closure`
   (`Analysis/Normed/Module/WeakSpace/SeqCompact.lean:136`): in a reflexive space, every bounded
   sequence has a weakly convergent subsequence. VariationalMethods §1.1 gives the reflexivity of
-  Hilbert spaces. Used in §1.1, §1.3, §1.4, §2.4, §5.5, §6.2 and §7.4.
+  Hilbert spaces. Used in §1.1, §1.3, §1.4, §2.4, §5.5, §6.2, §7.4, §9.2 and §10.2.
 - `TauCeti.W1p.hasWeakFDerivOn_comp` (`Analysis/Sobolev/W1p/ChainRule.lean:375`): the chain rule for
   `C¹` functions `ℝ → ℝ` with bounded derivative. `TauCeti.W1p.posPartAbove` (`:913`): for `k ≥ 0`,
   `(u − k)⁺` is in `W^{1,p}` with gradient `1_{u>k}∇u`. Used in §2.4.
@@ -1915,20 +2471,40 @@ of real functions. The results on them are applied to real and imaginary parts.
 - §9.2: Glassey's theorem for `4/d ≤ α < 4/(d − 2)`, with its explicit time `T₀`, consumed in §7.1,
   §7.2, §7.3 and §8.1.
 
+### From TauCetiRoadmap.SemilinearWaveEquations
+
+`Suggested.lean` repeats the definition of its §1.1 for `m = 1`, `μ = −1` and `p = α + 1` as
+`IsKleinGordonSolution`, with its `gradientNormSq` written as `kineticEnergy`, its
+`strichartzExponent` as `waveStrichartzExponent`, and its `powerNonlinearity μ p` as
+`powerNonlinearity μ α`. The two agree after `1 ^ 2 = 1` and `α + 1 − 1 = α`.
+
+- Conventions: the equation `(NLW)` with the mass `m` and the sign `μ`, the energy, and the energy
+  space `H¹ × L²`, consumed in the Conventions and §9.1.
+- §1.1: the notion of solution, a pair `(u, v)` with `v = ∂ₜu` tested against Schwartz functions,
+  consumed in the Conventions, §9.1, §9.3 and §9.4.
+- §2.1: for `d ≥ 2` and `1 < p < p*`, the maximal solution with data in `H¹ × L²`, the lower bound
+  on `T_max` on bounded sets, uniqueness among all solutions with the same data, continuous
+  dependence, and the blow-up alternative, consumed in the Conventions, §9.3 and §9.4.
+- §3.1: for `d ≥ 2` and `1 < p ≤ p*`, conservation of energy, consumed in §9.3 and §9.4.
+
 ### From TauCetiRoadmap.PDE
 
 - §1.1 (A1): weak derivatives and the Sobolev spaces `W^{k,p}`, consumed in §2.1, §2.2 and §2.4.
 - §1.2 (A2): mollification, and the density of `C_c^∞(ℝⁿ)` in `W^{1,2}(ℝⁿ)`, which Tau Ceti has as
   `TauCeti.W1p.denseRange_ofTestFunctionₗ_top` (`Analysis/Sobolev/W1p/Density.lean:303`). Consumed
-  in §1.1, §1.6, §2.4 and §5.2.
+  in §1.1, §1.6, §2.4, §5.2, §9.1 and §9.4.
 - §1.3 (A3): `W^{k,p}(ℝⁿ) = H^{k,p}(ℝⁿ)` for every integer `k ≥ 0` and `1 < p < ∞`, consumed in
   §2.1.
 - §1.4 (A4): the Sobolev embeddings, with the bound `‖f‖_{p*} ≲ ‖∇f‖_p` for `1 ≤ p < n` that Tau
   Ceti has as `TauCeti.W1p0.norm_sobolevEmbeddingL_le` (`Analysis/Sobolev/Embedding.lean:472`), and
-  Morrey's inequality. Consumed in §2.1, §2.2, §2.4 and §7.2.
+  Morrey's inequality. Consumed in §2.1, §2.2, §2.4, §7.2 and §9.4.
 - §5.1 (E20): weak solutions of linear elliptic equations with smooth coefficients and data are
   smooth, consumed in §5.3 and §5.4.
+- §7.2 (X0.2): Besov spaces, consumed in §9.4.
 - §8.2 (X1.2): the Strichartz estimates with forcing in the dual spaces, consumed in §7.2.
+- §8.3 (X1.3): the wave Strichartz estimates: the homogeneous `Ḣ^s` bounds at every admissible pair
+  with `r < ∞` and the retarded bound with Littlewood–Paley summed forcing, with energy uniqueness.
+  Consumed in §9.4.
 
 ### From TauCetiRoadmap.SobolevMapsBetweenManifolds
 
@@ -1938,17 +2514,17 @@ of real functions. The results on them are applied to real and imaginary parts.
 
 ### From TauCetiRoadmap.VariationalMethods
 
-- §1.1: complete inner product spaces are reflexive, consumed in §1.1, §2.4, §5.5, §6.2 and §7.4
-  through Tau Ceti's weak compactness theorems.
+- §1.1: complete inner product spaces are reflexive, consumed in §1.1, §2.4, §5.5, §6.2, §7.4,
+  §9.2 and §10.2 through Tau Ceti's weak compactness theorems.
 - §1.2: `‖Du‖²` is weakly lower semicontinuous for a bounded linear `D`, consumed in §2.4 and §5.5.
 
 ### From TauCetiRoadmap.SchrodingerOperatorsAndSpectralTypes
 
 - §1.6: for a self-adjoint operator that is bounded below and for `c` below its essential spectrum,
   the spectral subspace of `(−∞, c)` is the sum of finitely many eigenspaces and has finite
-  dimension; and the min–max principle, with the form domain. Consumed in §5.2 and §5.3.
+  dimension; and the min–max principle, with the form domain. Consumed in §5.2, §5.3 and §10.4.
 - §4.4: for `d ≥ 1` and bounded real `V` that vanishes at infinity, `−Δ + V` is self-adjoint on
-  `H²(ℝ^d)` with essential spectrum `[0, ∞)`. Consumed in §5.1.
+  `H²(ℝ^d)` with essential spectrum `[0, ∞)`. Consumed in §5.1 and §10.4.
 
 ### From TauCetiRoadmap.OperatorTheory/UnboundedOperators
 
@@ -1967,6 +2543,20 @@ of real functions. The results on them are applied to real and imaginary parts.
 - §5.2, for `n ≥ 2` and with `Φ(s) = s²`: `‖∇h*‖₂ ≤ ‖∇h‖₂` for nonnegative, integrable Lipschitz
   functions `h` whose gradient is in `L²`. Consumed in §2.4.
 
+### From TauCetiRoadmap.TopologicalCombinatorics
+
+- §4.1, `borsuk_ulam`: if `F` is a finite-dimensional real normed space, `E` a real normed space
+  with `finrank F < finrank E` when `E` is finite-dimensional, and `r ≥ 0`, every continuous map
+  from the sphere of radius `r` in `E` to `F` takes the same value at some pair `±x`. Consumed in
+  §10.1.
+
+### From TauCetiRoadmap.DispersiveHarmonicAnalysis
+
+- §1.2: the Littlewood–Paley characterization, consumed in §9.4 for `d ≥ 7`.
+- §4.1 and §4.3: the fractional chain rule `‖D^s F(u)‖_p ≤ C‖G(u)‖_{p₁}‖D^s u‖_{p₂}` for `C¹`
+  functions `F` with `F(0) = 0`, and its power-nonlinearity corollary, consumed in §9.4 for
+  `d ≥ 7`.
+
 ## References
 
 - V. Banica, *Remarks on the blow-up for the Schrödinger equation with critical mass on a plane
@@ -1979,6 +2569,9 @@ of real functions. The results on them are applied to real and imaginary parts.
   - (1.1)–(1.3) and Theorem 1 (p. 317), the truncation (pp. 323–324), (1.2 bis) and Theorem 2
     (p. 324) with its proof (pp. 324–327), Lemmas 1 and 2 (pp. 328–329) with the proof of decay
     (pp. 329–330), and Theorem 3 (p. 331) (§2.4).
+- H. Berestycki, P.-L. Lions, *Nonlinear scalar field equations, II. Existence of infinitely many
+  solutions*, Arch. Rational Mech. Anal. 82 (1983), 347–375: Theorems 7 and 9 (pp. 352 and 357)
+  (§10.2); Theorem 6 with (7.3) (p. 348), Remark 9.2 (p. 368) and Section 10.2 (p. 369) (§10.3).
 - T. Cazenave, *Semilinear Schrödinger Equations*, Courant Lecture Notes in Mathematics 10,
   American Mathematical Society, 2003:
   - Proposition 1.7.1 and Lemmas 1.7.2–1.7.3 (pp. 20–21) (§1.1); Lemma 1.7.7 (p. 24) (§1.3);
@@ -2014,9 +2607,15 @@ of real functions. The results on them are applied to real and imaginary parts.
     (p. 27), Lemmas 5.7–5.9 (p. 28) and Lemma 5.10 (p. 30), with their proofs (pp. 28–34) (§4.4);
     Theorems 1.1 and 1.2 (p. 2) (§4.5);
   - §5.6 (pp. 34–35) (§5.4).
+- M. Grillakis, *Linearized instability for nonlinear Schrödinger and Klein–Gordon equations*,
+  Comm. Pure Appl. Math. 41 (1988), 747–774: (A1)–(A2) (pp. 750 and 764), Theorem 1.2 (p. 751)
+  with its proof (pp. 752–756), Theorem 3.2 with (3.6) and the properties 1–5 (p. 757),
+  Theorems 4.1–4.2 (p. 765), Theorem 5.2 (p. 770), (5.12)–(5.13) (p. 771) and the appendix
+  (pp. 772–773) (§10.4).
 - M. Grillakis, J. Shatah, W. Strauss, *Stability theory of solitary waves in the presence of
-  symmetry, I*, J. Funct. Anal. 74 (1987), 160–197: Theorems 3.3–3.5 (pp. 170–172) (§6.2),
-  Theorems 2 and 3 (p. 167), Theorem 4.7 (p. 178) and Theorem 5.4 (p. 181) (§7.4).
+  symmetry, I*, J. Funct. Anal. 74 (1987), 160–197: Theorems 3.3–3.5 (pp. 170–172) (§6.2, §9.3),
+  Theorems 2 and 3 (p. 167), Theorem 4.7 (p. 178) and Theorem 5.4 (p. 181) (§7.4), Assumption 3
+  (p. 167) (§9.2), Section 6 B (p. 188) (§9.2, §9.3).
 - T. Hmidi, S. Keraani, *Blowup theory for the critical nonlinear Schrödinger equations revisited*,
   Int. Math. Res. Not. 2005, no. 46, 2815–2828: (2.27) (p. 2821) (§1.6); Remark 2.2 (p. 2817)
   (§7.2); (1.8) (p. 2816) (§8.2); Theorem 1.1 (pp. 2816–2817) and Theorem 2.1 (p. 2817) with its
@@ -2044,14 +2643,33 @@ of real functions. The results on them are applied to real and imaginary parts.
   (B3) (p. 6), Remark 3 (p. 7) and (7.2) (p. 14) (§6.2); Theorem 1 with (A1), (A2a) and (A3) (p. 5),
   Corollary 3 (p. 7), Lemmas 1–4 (pp. 7–10), the proof of Theorem 1 (pp. 10–11), Lemmas 7–8
   (pp. 14–15) and §8.1 (p. 17) (§7.4).
+- M. Ohta, G. Todorova, *Strong instability of standing waves for the nonlinear Klein–Gordon
+  equation and the Klein–Gordon–Zakharov system*, SIAM J. Math. Anal. 38 (2007), 1912–1931:
+  (1.5)–(1.6) (p. 1913) and (2.13) (p. 1919) (§9.1); (1.7) (p. 1913) (§9.2); p. 1913 (§9.3);
+  Definitions 1–2 (p. 1913), Theorem 1, Lemma 2, Corollary 3 and Theorem A (p. 1914), Theorem 4
+  (p. 1915) with its proof (pp. 1923–1924), (1.17)–(1.18) (p. 1916), Section 2 with Lemmas 7–8
+  (pp. 1917–1918), Lemmas 9–10 (pp. 1919–1920), Lemmas 11–12 (pp. 1921–1923) and the proof of
+  Theorem 1 (p. 1923) (§9.4).
+- P. H. Rabinowitz, *Some aspects of nonlinear eigenvalue problems*, Rocky Mountain J. Math. 3
+  (1973), 161–202: Section 3 (p. 180), Lemma 3.1 (pp. 180–181) and Lemma 3.5 (pp. 181–182) (§10.1);
+  Theorem 4.1 (p. 184) with its proof (pp. 185–189), Theorem 5.1 (p. 189), (5.8) (p. 190),
+  Lemmas 5.9 and 5.12–5.13 (pp. 190–192), step (D) (pp. 192–193) and Lemma 5.20 (p. 193) (§10.2).
 - P. Raphaël, *On the singularity formation for the nonlinear Schrödinger equation*, in Evolution
   Equations, Clay Math. Proc. 17 (2013), 269–323: Proposition 1.2 (p. 272) (Layer 4), Theorem 1.4
   (p. 273) (§6.1), Proposition 2.2 (pp. 278–279) (§7.2), Theorem 2.4 (p. 279) (§8.3), Theorem 4.1
   (pp. 290–291) with its proof and (4.2) (pp. 291–293) (§8.4).
+- J. Shatah, *Stable standing waves of nonlinear Klein–Gordon equations*, Comm. Math. Phys. 91
+  (1983), 313–327: Definition 1.1 (p. 315) (§9.1); (4.6)–(4.7) (p. 325) (§9.2); Theorems 3.1 and
+  4.1 (p. 324) with the proof of Theorem 4.1 (p. 325), Remark 1.1 (p. 318), Section 3 (p. 322) and
+  pp. 313–314 (§9.3).
+- J. Shatah, *Unstable ground state of nonlinear Klein–Gordon equations*, Trans. Amer. Math. Soc.
+  290 (1985), 701–710: Theorem 2.3 (p. 707) (§9.4).
 - J. Shatah, W. Strauss, *Instability of nonlinear bound states*, Comm. Math. Phys. 100 (1985),
-  173–190: Theorem 17 (p. 187), with assumptions on pp. 174 and 183 (§7.4).
+  173–190: Theorem 16 (p. 183) (§9.4); the power case (pp. 184–185) (§9.2, §9.4); Theorem 17
+  (p. 187), with assumptions on pp. 174 and 183 (§7.4).
 - W. A. Strauss, *Existence of solitary waves in higher dimensions*, Comm. Math. Phys. 55 (1977),
-  149–162: Radial Lemma 1 (p. 155), Compactness Lemma 2 (p. 156) (§1.1).
+  149–162: Radial Lemma 1 (p. 155), Compactness Lemma 2 (p. 156) (§1.1); Theorem 4 (p. 161), with
+  the standing assumption `n ≥ 3` (p. 150) (§10.3).
 - T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
   Series in Mathematics 106, American Mathematical Society, 2006, Appendix B:
   - Proposition B.7 (p. 353) (§2.1); Lemma B.2 (p. 349) (§3.1); Theorem B.5 (p. 351) (§3.2);
