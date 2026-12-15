@@ -654,9 +654,19 @@ Jensen's rule (p. 20) and of the external rule (§4.3). Prove:
   `p(i)` is a set of pairs `(m, x)`, with `x` a code at level `m`, each obtained by one rule from
   pairs in the earlier `p(j)`, `j < i` (Jensen's sequences `⟨p_i | i < α⟩`, p. 20); it proves its
   pairs;
-- for an admissible language on a countable admissible `A`, the relations "formula code",
-  "sentence code", substitution on codes, "logical axiom" and "proof object" are `Δ₁` on `A`.
-  Countability gives `Δ₁` definitions of the symbol relations by §4.1.
+- for an admissible language on an admissible `A`, the relations "formula code", "sentence
+  code", substitution on codes and "logical axiom" are `Δ₁` on `A`, by `Σ` recursion on codes from
+  the `Δ₁` symbol relations that `IsAdmissibleLanguage` provides (§4.1);
+- **verification of proof objects**, at three complexities:
+  - relative to an explicit set of axiom codes `s ∈ A`, "`p` is a proof object from `s`" is
+    `Δ₁` on `A`: every pair of `p` is a logical axiom, a member of `s`, or obtained by one rule
+    from earlier pairs, a bounded condition on `Δ₁` relations;
+  - relative to a set `S` of codes that is `Σ` on `A`, "`p` is a proof object from `S`" is `Σ` on
+    `A`: the clause "in `S`" is `Σ`, and `Σ` is closed under the bounded quantifier over the pairs
+    of `p`;
+  - with explicit witnesses, for `S` defined by `∃ y, θ(x, y)` with `θ` `Δ₀`, "`p` is a proof object
+    from `S` and `w` assigns to each pair of `p` that is neither a logical axiom nor obtained by a
+    rule a `y` with `θ`" is `Δ₁` on `A`; its projection on `p` is the `Σ` relation above.
 
 *Needs:* Mathlib `Set.Countable`; §§1.3–1.4, 4.1–4.3.
 
@@ -739,11 +749,13 @@ For `A` countable admissible, an admissible language and `T` with `code '' T` `�
 
 - **completeness**: the codes of the sentences of `L_A` entailed by `T` form a `Σ` set on `A`;
 - **compactness**: if every subtheory of `T` whose set of codes is an element of `A` has a model,
-  then `T` has a model. If `T` has none, `⊥` has an internal proof object `p ∈ A` (§5.2). The
-  axiom codes it uses are the codes in `p` that lie in `code '' T`, a `Σ` subset of a set in `A`,
-  and so are contained in a set `s ∈ A` of axiom codes by Jensen's Lemma 2 (`Σ` reflection
-  and `Δ₀` separation, p. 21). The subtheory with codes `s` derives `⊥` internally, so it has no
-  model by internal to external (§4.5) and soundness.
+  then `T` has a model. If `T` has none, `⊥` has an internal proof object `p ∈ A` from
+  `code '' T` (§5.2). Follow Jensen's Lemma 2 (p. 21): let `s` be the set of codes of the pairs of
+  `p` that are neither logical axioms nor obtained by one rule from pairs at earlier stages. This
+  condition is local to `p` and `Δ₁` on `A` (§4.5), so `s ∈ A` by `Δ₁` separation inside the union
+  of the stages of `p`. Since `p` is a proof object from `code '' T`, `s ⊆ code '' T`, and `p` is a
+  proof object from `s`. No `Σ` reflection on `code '' T` is used. The subtheory with codes `s`
+  derives `⊥` internally, so it has no model by internal to external (§4.5) and soundness.
 
 *Needs:* §§4.3, 4.5, 5.2.
 

@@ -826,13 +826,16 @@ theorem internalDerives_of_entails {A : ZFSet.{0}} (hA : IsAdmissible A) [Counta
     InternalDerives κ A (code κ '' T) 0 (code κ φ) := by
   sorry
 
-/-- §5.2: **`A`-finite derivations** (Jensen, Chapter 2, Lemmas 1–3). For a countable admissible
-`A`, an admissible language and a theory whose codes are `Σ` on `A`, the internally derivable codes
-are `Σ` on `A`: every internal derivation has a proof object in `A`, a sequence
+/-- §5.2: **`A`-finite derivations** (Jensen, Chapter 2, Lemmas 1–3). For an admissible `A`, an
+admissible language and a set `S` of codes that is `Σ` on `A`, the codes internally derivable from
+`S` are `Σ` on `A`. Every internal derivation has a proof object in `A`, a sequence
 `⟨p_i | i < α⟩ ∈ A` of sets of level-tagged codes each obtained from earlier ones by one rule
-(Jensen, p. 20), by `Σ`-collection of verified proof objects of the premises. Countability makes
-"formula code" `Δ₁` on `A`. -/
-theorem isSigmaOnSet_internalDerives {A : ZFSet.{0}} (hA : IsAdmissible A) [Countable A]
+(Jensen, p. 20). The proof objects of the premises of an infinitary rule are collected by
+`Σ`-collection and combined by Jensen's stagewise union up to a common ordinal bound, with one
+final stage for the conclusion (Lemma 1). "Formula code" and the rule relations are `Δ₁` on `A`
+by the `Δ₁` symbol relations of `IsAdmissibleLanguage`; verifying a proof object relative to the
+`Σ` set `S` is `Σ` (§4.5). -/
+theorem isSigmaOnSet_internalDerives {A : ZFSet.{0}} (hA : IsAdmissible A)
     {κ : SymbolCoding L} (hL : IsAdmissibleLanguage A κ) {S : Set ZFSet.{0}}
     (hSA : S ⊆ A) (hS : IsSigmaOnSet A S) :
     IsSigmaOnSet A {x | InternalDerives κ A S 0 x} := by
