@@ -1,13 +1,13 @@
 # Roadmap: maximally even sets and well-formed scales
 
-**Summary.** This roadmap is about subsets of the cyclic group `ℤ/cℤ`, `c ≥ 1`, that are spread
-as evenly as their size allows, and about the circular words that record their gaps. List a
-subset `A` of size `d` from its smallest residue upwards and continue the list periodically, so
-that the `(i + d)`-th element is the `i`-th plus `c`. Following Clough and Douthett, in the form
-of Demaine et al., `A` is maximally even when, for every `ℓ`, the difference between the
-`(i + ℓ)`-th and the `i`-th element is `⌊ℓc/d⌋` or `⌈ℓc/d⌉` for every `i`. Read in music, `ℤ/12ℤ` is the chromatic circle,
-`ℓ` is a generic interval (a third is `ℓ = 2`), the difference is its size in semitones, and the
-diatonic and pentatonic scales are the maximally even sets of sizes `7` and `5`.
+**Summary.** This roadmap is about subsets of the cyclic group `ℤ/cℤ`, `c ≥ 1`, that are spread as
+evenly as their size allows, and about the circular words that record their gaps. List a subset `A`
+of size `d` from its smallest residue upwards and continue the list periodically, so that the
+`(i + d)`-th element is the `i`-th plus `c`. Following Clough and Douthett, in the form of Demaine
+et al., `A` is maximally even when, for every `ℓ`, the difference between the `(i + ℓ)`-th and the
+`i`-th element is `⌊ℓc/d⌋` or `⌈ℓc/d⌉` for every `i`. Read in music, `ℤ/12ℤ` is the chromatic
+circle, `ℓ` is a generic interval (a third is `ℓ = 2`), the difference is its size in semitones, and
+the diatonic and pentatonic scales are the maximally even sets of sizes `7` and `5`.
 
 The headline theorems are these.
 
@@ -32,13 +32,17 @@ The headline theorems are these.
   circle into arcs of exactly two lengths if and only if `N` is the denominator of a convergent or
   a semiconvergent of `α` (Carey–Clampitt, who call these generated scales with two step sizes
   *well-formed*). For the fifth `α = log₂(3/2)` these are
-  `N = 2, 3, 5, 7, 12, 17, 29, 41, 53, …`.
+  `N = 2, 3, 5, 7, 12, 17, 29, 41, 53, …`. This theorem follows from the three-gap theorem of
+  the Tau Ceti library and is proved in full in the acceptance file; it is not a target, and the
+  roadmap has ten targets.
 
-The roadmap rests on three other roadmaps. Equidistribution supplies the gaps of a rotation,
-the three-gap theorem in continued-fraction form and Lagrange's best approximations, from which
-Layer 4 builds the two-gap theorem. SturmianWordsAndThreeDistances supplies mechanical and
-balanced words and the factors of a mechanical word of any real slope, applied in Layer 2 at
-rational slopes. CombinatoricsOfWords supplies Lyndon words and their rotations.
+The roadmap builds on the Tau Ceti library and on two other roadmaps. Tau Ceti supplies the
+points and gaps of a rotation, the three-gap theorem with the multiplicities of the three
+lengths and the return indices through convergent denominators, from which Layer 4 derives the
+two-gap theorem, and Lyndon words with their characterisation by rotations.
+SturmianWordsAndThreeDistances supplies mechanical and balanced words and the factors of a
+mechanical word of any real slope, applied in Layer 2 at rational slopes; SubspaceTheorem
+supplies the complexity function.
 
 ## How to read the build
 
@@ -47,7 +51,8 @@ the count. Layer 2 translates maximal evenness into balanced and mechanical word
 indicator word), then proves the complement and nesting theorem, cardinality equals variety, and
 that Christoffel words are Lyndon words. Layer 3 describes maximally even sets through
 multiplication by their size and proves the Fourier characterisation. Layer 4 is independent of
-the others: it treats generated scales with an irrational generator.
+the others: it treats generated scales with an irrational generator, and its theorem is already
+proved.
 
 ## Conventions
 
@@ -70,15 +75,16 @@ the others: it treats generated scales with an irrational generator.
   definitions are copied verbatim from SturmianWordsAndThreeDistances 1.1 and 4.1, and
   `complexity u n`, the number of distinct factors of length `n`, from SubspaceTheorem 7.3. The
   indicator word is `indicatorWord A n = 1` if `(n : ZMod c) ∈ A` and `0` otherwise. Finite words
-  are lists, compared by Mathlib's lexicographic order on `List`, and `IsLyndon` is copied
-  verbatim from CombinatoricsOfWords 2.1.
+  are lists, compared by Mathlib's lexicographic order on `List`; a Lyndon word is Tau Ceti's
+  `List.IsLyndon`, a nonempty word strictly smaller than each of its nonempty proper suffixes.
 - **Fourier.** `𝓕 Φ k = ∑_j stdAddChar (−(j k)) Φ j` is Mathlib's `ZMod.dft`, with
   `stdAddChar j = exp(2πi j.val / c)`. For the indicator function `1_A` of `A`,
   `𝓕 1_A t = ∑_{a ∈ A} exp(−2πi (a t).val / c)`.
-- **Circle and continued fractions.** As in Equidistribution: `orbitFract α N` is the finite set
-  of the points `{kα}`, `k < N`; `gaps α N` is the multiset of the lengths of the arcs between
-  consecutive points, the last reaching `1`; `convDen α k = qₖ` is the denominator of Mathlib's
-  `Real.convergent α k`, with `q₀ = 1`; the three are copied verbatim. For `k ≥ 1`,
+- **Circle and continued fractions.** These are Tau Ceti's: `TauCeti.Rotation.orbitFract α N`
+  is the finite set of the points `{kα}`, `k < N`; `TauCeti.Rotation.gaps α N` is the multiset of
+  the lengths of the arcs between consecutive points, the last reaching `1`;
+  `Real.convDen α k = qₖ` is the denominator of Mathlib's `Real.convergent α k`, with `q₀ = 1`.
+  For `k ≥ 1`,
   `qₖ₊₁ = aₖ₊₁ qₖ + qₖ₋₁` with partial quotients `aₖ₊₁ ≥ 1`, and `q₋₁ = 0` by convention. A
   semiconvergent denominator is `qₖ₋₁ + j qₖ` with `k ≥ 0` and `1 ≤ j ≤ aₖ₊₁`.
 
@@ -88,16 +94,15 @@ the others: it treats generated scales with an irrational generator.
 
 Define `noteSeq`, `stepWord`, `IsMaximallyEven A` (for all `i ℓ : ℕ`, the span
 `noteSeq A (i + ℓ) − noteSeq A i` is `⌊ℓc/d⌋` or `⌈ℓc/d⌉`) and `jSet c d m` as in the Conventions.
-API: for `d ≤ c`, `jSet c d m` has exactly `d` elements (the integers `⌊(ck + m)/d⌋`,
-`0 ≤ k < d`, increase strictly because `c ≥ d`, and lie in an interval of length less than `c`);
-`jSet c d (m + d) = jSet c d m + 1` and `jSet c d (m + c) = jSet c d m`. In music the condition
-says that each generic interval comes in one specific size or in two adjacent sizes (the
-averaging step of 2.1 shows that these are `⌊ℓc/d⌋` and `⌈ℓc/d⌉`). For `gcd(c, d) = 1` it implies the
-Myhill property (exactly two sizes for every `0 < ℓ < d`), since `ℓc/d` is then not an integer;
-for `gcd(c, d) > 1` it does not: the whole-tone scale `{0, 2, 4, 6, 8, 10}` of `ℤ/12ℤ` is
-maximally even and has one size for every `ℓ`. The converse fails: the cluster `{0, 1, 2, 3, 4}`
-of `ℤ/12ℤ` has the sizes `{1, 8}`, `{2, 9}`, `{3, 10}`, `{4, 11}` for `ℓ = 1, 2, 3, 4` and is not
-maximally even.
+API: for `d ≤ c`, `jSet c d m` has exactly `d` elements (the integers `⌊(ck + m)/d⌋`, `0 ≤ k < d`,
+increase strictly because `c ≥ d`, and lie in an interval of length less than `c`);
+`jSet c d (m + d) = jSet c d m + 1` and `jSet c d (m + c) = jSet c d m`. In music the condition says
+that each generic interval comes in one specific size or in two adjacent sizes (the averaging step
+of 2.1 shows that these are `⌊ℓc/d⌋` and `⌈ℓc/d⌉`). For `gcd(c, d) = 1` it implies the Myhill
+property (exactly two sizes for every `0 < ℓ < d`), since `ℓc/d` is then not an integer; for
+`gcd(c, d) > 1` it does not: the whole-tone scale `{0, 2, 4, 6, 8, 10}` of `ℤ/12ℤ` is maximally even
+and has one size for every `ℓ`. The converse fails: the cluster `{0, 1, 2, 3, 4}` of `ℤ/12ℤ` has the
+sizes `{1, 8}`, `{2, 9}`, `{3, 10}`, `{4, 11}` for `ℓ = 1, 2, 3, 4` and is not maximally even.
 
 **Checks.**
 
@@ -107,9 +112,9 @@ maximally even.
 - The harmonic minor scale `{0, 2, 3, 5, 7, 8, 11}` is not maximally even: the step from `8` to
   `11` is `3`, outside `{⌊12/7⌋, ⌈12/7⌉} = {1, 2}`.
 - The maximal sum of geodesic distances is a different notion: among the 5-subsets of `ℤ/12ℤ`,
-  `{0, 1, 2, 6, 7}` attains the largest sum of geodesic distances over its pairs (`36` over unordered pairs,
-  `72` in Amiot §1.1, one of his 21 maximisers, as is the pentatonic scale), but its steps `1, 1, 4, 1, 5` are not all in `{2, 3}`, so
-  it is not maximally even.
+  `{0, 1, 2, 6, 7}` attains the largest sum of geodesic distances over its pairs (`36` over
+  unordered pairs, `72` in Amiot §1.1, one of his 21 maximisers, as is the pentatonic scale), but
+  its steps `1, 1, 4, 1, 5` are not all in `{2, 3}`, so it is not maximally even.
 - In C major the spans with `ℓ = 3` are `5` six times and `6` once (`F`–`B`), with `3·12 = 36 =
   6·5 + 6`; with `ℓ = 2` they are `3` four times and `4` three times.
 
@@ -290,12 +295,13 @@ Borel–Reutenauer, Theorem 4.1 (i) ⇒ (ii) and Theorem 5.1, for Christoffel cl
 statement here holds for every `g` and every `n` (with `d′` factors once `n ≥ d′ − 1`).
 (Proved here.)
 
-Route. By 2.1, `stepWord A = lowerMechanical α ρ` with `α = c/d`. By SturmianWordsAndThreeDistances
-3.2 (factors and frequencies, its first assertion, valid for every real slope), the set of
-factors of length `n` is the image of `orbitFract (−α) (n + 1)` under `t ↦ wₜ`, the first `n`
-letters of `lowerMechanical α t`. *The points.* `{−jα} = {−jc′/d′}` depends only on `j mod d′`
-and takes `d′` distinct values on `j mod d′` (as `c′` is invertible mod `d′`), so the card of
-`orbitFract (−α) (n + 1)` is `min(n + 1, d′)`. *Injectivity.* Let `t < t′` be two of the points;
+Route. By 2.1, `stepWord A = lowerMechanical α ρ` with `α = c/d`. By
+SturmianWordsAndThreeDistances 3.2 (factors and frequencies, its first assertion, valid for every
+real slope), the set of factors of length `n` is the image of
+`TauCeti.Rotation.orbitFract (−α) (n + 1)` under `t ↦ wₜ`, the first `n` letters of
+`lowerMechanical α t`. *The points.* Write `d = g d′` and `c = g c′`; the rational `−α = −c′/d′`
+has denominator `d′`, so these points number `min(n + 1, d′)`
+(`TauCeti.Rotation.card_orbitFract_ratCast`). *Injectivity.* Let `t < t′` be two of the points;
 `t′ = {−jα} > 0` for some `1 ≤ j ≤ n`, so `jα ∉ ℤ` and `t′ = 1 − {jα}`. The sum of the first `j`
 letters of `w_s`, `0 ≤ s < 1`, is `⌊jα + s⌋`; it is `⌊jα⌋ + 1` at `s = t′` and `⌊jα⌋` at `s = t`,
 so `w_t ≠ w_t′`. Hence `complexity = ncard` of the image `= min(n + 1, d′)`
@@ -310,18 +316,20 @@ so `w_t ≠ w_t′`. Hence `complexity = ncard` of the image `= min(n + 1, d′)
 - The hypothesis `A ≠ ∅` is needed: the empty set has step word `0`, with one factor of each
   length, while `min(n + 1, 0) = 0`.
 
-*Needs:* 2.1; SturmianWordsAndThreeDistances 3.2; Equidistribution 4.1 (`orbitFract`); Mathlib
-`Int.fract_neg`, `Set.InjOn.ncard_image`.
+*Needs:* 2.1; SturmianWordsAndThreeDistances 3.2; SubspaceTheorem 7.3; Tau Ceti
+`TauCeti.Rotation.orbitFract`, `TauCeti.Rotation.card_orbitFract_ratCast`; Mathlib `Int.fract_neg`,
+`Set.InjOn.ncard_image`.
 
 ### 2.5 Christoffel words are Lyndon words
 
 Prove `isLyndon_christoffel`: for an integer `p` and `q ≥ 1` coprime, the list of the first `q`
-letters of `lowerMechanical (p/q) 0` is a Lyndon word. For `0 < p < q` it is the lower
-Christoffel word with `p` letters `1` and `q − p` letters `0`, and Borel–Reutenauer prove
-(Corollary 5.1) that it is the strictly smallest of its conjugates. The statement here allows
-every integer `p` (letters `⌊p/q⌋` and `⌊p/q⌋ + 1`). In music: the step word of a coprime
-maximally even set read from the right note is Lyndon (`1221222` for the diatonic scale).
-(Proved here.)
+letters of `lowerMechanical (p/q) 0` is a Lyndon word. For `0 < p < q` it is the lower Christoffel
+word with `p` letters `1` and `q − p` letters `0`, and Borel–Reutenauer prove (Corollary 5.1) that
+it is the strictly smallest of its conjugates. For `0 < p < q` the statement is proved in PaperLib
+(`List.isLyndon_lowerChristoffel`, see Scope), for words over `Bool` and PaperLib's own Lyndon
+predicate; the target here is the statement on Tau Ceti's `List.IsLyndon`, with letters in `ℤ`, for
+every integer `p` (letters `⌊p/q⌋` and `⌊p/q⌋ + 1`). In music: the step word of a coprime maximally
+even set read from the right note is Lyndon (`1221222` for the diatonic scale). (Proved here.)
 
 Route. Let `α = p/q`, `L = lowerMechanical α 0`, `w` its first `q` letters. *Rotations.* `L` has
 period `q` (`⌊(n + q)α⌋ = ⌊nα⌋ + p`), and `L (i + k) = lowerMechanical α (iα) k =
@@ -333,7 +341,7 @@ length `q` of `lowerMechanical α s` at `s = {iα}`. *Monotonicity.* For `0 ≤ 
 *Strictness.* For `0 < i < q`, `{iα} > 0` since `q ∤ ip`. If `w.rotate i = w`, then `w` is a
 power `u^e` with `e = q / gcd(i, q) > 1`; the letters of `w` sum to `⌊qα⌋ = p`, so `e ∣ p` and
 `e ∣ q`, against coprimality. So `w < w.rotate i` for `0 < i < q`, and `w` is Lyndon by
-CombinatoricsOfWords 2.1 (Lyndon words by rotations).
+`List.isLyndon_iff_lt_rotate` (Lyndon words by rotations).
 
 **Checks.**
 
@@ -342,9 +350,8 @@ CombinatoricsOfWords 2.1 (Lyndon words by rotations).
 - For every `q ≤ 15` and `|p| ≤ 30` with `gcd(p, q) = 1` the word is Lyndon; for `gcd(p, q) > 1`
   it is a proper power and is not (for instance `p/q = 2/4`: `0101`).
 
-*Needs:* SturmianWordsAndThreeDistances 1.1 (definition); CombinatoricsOfWords 2.1 (the
-definition and the characterisation by rotations); Mathlib `Int.floor_add_intCast`,
-`List.rotate`.
+*Needs:* SturmianWordsAndThreeDistances 1.1; Tau Ceti `List.IsLyndon`,
+`List.isLyndon_iff_lt_rotate`; Mathlib `Int.floor_add_intCast`, `List.rotate`.
 
 ### Examples
 
@@ -354,8 +361,8 @@ definition and the characterisation by rotations); Mathlib `Int.floor_add_intCas
 
 ### Dependencies
 
-Layer 1; SturmianWordsAndThreeDistances 1.1, 3.2 and 4.1; CombinatoricsOfWords 2.1;
-SubspaceTheorem 7.3 (definition); Equidistribution 4.1 (definition).
+Layer 1; SturmianWordsAndThreeDistances 1.1, 3.2 and 4.1; SubspaceTheorem 7.3 (definition);
+Tau Ceti Lyndon words and the points of a rotation.
 
 ## Layer 3: multiplication by the size and the Fourier characterisation
 
@@ -436,55 +443,51 @@ Layer 1; Mathlib `ZMod.dft`.
 
 ### 4.1 Points, gaps and convergent denominators
 
-`orbitFract`, `gaps` (Equidistribution 4.1) and `convDen` (Equidistribution 3.1), copied
-verbatim. In music, `α = log₂(3/2)` and `orbitFract α N` is the `N`-note Pythagorean scale
-reduced to one octave; its steps are the gaps.
+The points `TauCeti.Rotation.orbitFract α N`, their gaps `TauCeti.Rotation.gaps α N` and the
+convergent denominators `Real.convDen α k` are Tau Ceti's (Conventions); this section defines
+nothing. In music, `α = log₂(3/2)` and `TauCeti.Rotation.orbitFract α N` is the `N`-note
+Pythagorean scale reduced to one octave; its steps are the gaps.
 
 ### 4.2 Two step sizes
 
-Prove `card_toFinset_gaps_eq_two_iff`: for irrational `α` and every `N`, the gaps take exactly
-two values if and only if there is `k` with `qₖ < N ≤ qₖ₊₁` and `N ≡ qₖ₋₁ (mod qₖ)` (in Lean
+The theorem `card_toFinset_gaps_eq_two_iff` says: for irrational `α` and every `N`, the gaps take
+exactly two values if and only if there is `k` with `qₖ < N ≤ qₖ₊₁` and `N ≡ qₖ₋₁ (mod qₖ)` (in Lean
 `N % qₖ = q_(k−1) % qₖ`, where for `k = 0` the index `k − 1` is `0` and the condition modulo
 `q₀ = 1` is empty). Equivalently `N ≥ 2` is a semiconvergent denominator `qₖ₋₁ + j qₖ`,
 `1 ≤ j ≤ aₖ₊₁`. Alessandri–Berthé §3 (p. 12, the remark after the three distance theorem, for
 `0 < α < 1`) state that the third length appears if and only if `n ≠ (m + 1)qₖ + qₖ₋₁ − 1`
 (`N = n + 1`); Clader–Jelmyer prove the case `α = log₂ 3` (Theorem 1) and attribute it to
-Carey–Clampitt's Characterization Theorem. The statement here is for every irrational `α`.
-(Proved here.)
+Carey–Clampitt's Characterization Theorem. The statement here is for every irrational `α`. It is a
+consequence of Tau Ceti and not a target; proved in `Suggested.lean`.
 
-Route. Steps 1–4 below reach what Equidistribution 4.3 states (the length `η⁺ + η⁻` occurs
-`r⁺ + r⁻ − N` times), and the returns found in Step 5 are those stated in Equidistribution 4.4;
-an implementation may cite the two and keep only the small cases and the last line. *Small `N`.* For `N ≤ 1` there is at most one gap and no `k` (as `qₖ ≥ 1`). Let `N ≥ 2`
-and write `xₙ = {nα}`. Let `r⁺, r⁻ < N` be the indices of the least positive point `η⁺` and of
-the largest point `1 − η⁻`. *Step 1.* For `i < j < N`: if `xⱼ > xᵢ`, then
-`xⱼ − xᵢ = {(j − i)α} ≥ η⁺`; if `xⱼ < xᵢ`, then `xᵢ − xⱼ = 1 − {(j − i)α} ≥ η⁻`. *Step 2.*
-`r⁺ + r⁻ ≥ N`: otherwise `{(r⁺ + r⁻)α} = {η⁺ − η⁻}` would be a point below `η⁺` or above
-`1 − η⁻` (`η⁺ ≠ η⁻` by irrationality). *Step 3.* For `n < N − r⁺`, `xₙ + η⁺ < 1` (else
-`x_(n+r⁺) = xₙ + η⁺ − 1 ∈ [0, η⁺)` contradicts the choice of `η⁺`), so `x_(n+r⁺) = xₙ + η⁺`, and
-by Step 1 no point lies strictly between them: the gap from `xₙ` is `η⁺`. Symmetrically, for
-`r⁻ ≤ n < N` the gap from `xₙ` is `η⁻` (for `n = r⁻` it is the last gap). These two sets of `n`
-are disjoint by Step 2 and nonempty. *Step 4.* If `r⁺ + r⁻ = N` they cover all `n`, and exactly
-`η⁺ ≠ η⁻` occur. If `r⁺ + r⁻ > N`, the gap from `n = N − r⁺` is neither `η⁺` (a point at
-`xₙ + η⁺` would have index `n ± r⁺ ∉ [0, N)` by irrationality) nor `η⁻`, so by Equidistribution
-4.2 (the sharp three-gap theorem, gaps among `η⁺`, `η⁻`, `η⁺ + η⁻`) it is `η⁺ + η⁻`, and there
-are three values. So two values exactly when `r⁺ + r⁻ = N`. *Step 5: the returns.* Reduce to
-`0 < α < 1` (`{nα} = {n{α}}`, and the convergent denominators of `α` and `{α}` agree). If
-`2 ≤ N ≤ q₁ = a₁ = ⌊1/α⌋`, the points are `0 < α < ⋯ < (N − 1)α < 1`, with `r⁺ = 1`,
-`r⁻ = N − 1`; this is the case `k = 0`. Otherwise `qₖ₊₁ < N ≤ qₖ₊₂` for some `k ≥ 0`
-(the `qₖ` increase from index `1` and `q₁ ≥ 1`). By Equidistribution 3.3 (Lagrange: no `q < qₖ₊₂`
-has `‖qα‖ < |qₖ₊₁α − pₖ₊₁|`) the smaller of `η⁺, η⁻` is `e₁ = |qₖ₊₁α − pₖ₊₁|`, attained at
-`qₖ₊₁ < N`. Let `m = ⌊(N − 1 − qₖ)/qₖ₊₁⌋`; then `qₖ + m qₖ₊₁ ≤ N − 1`, `m ≤ aₖ₊₂ − 1` (from
-`N ≤ qₖ₊₂ = aₖ₊₂ qₖ₊₁ + qₖ`), and, the errors alternating in sign (Equidistribution 3.2) with
-`|qₖα − pₖ| = aₖ₊₂ e₁ + |qₖ₊₂α − pₖ₊₂|` (the recurrences `GenContFract.nums_recurrence`,
-`GenContFract.dens_recurrence` for the continuants of `GenContFract.of α`, which by
-`Real.convs_eq_convergent` and the determinant formula `GenContFract.determinant`, giving
-coprime continuants, are the reduced numerators and denominators `pₖ`, `qₖ`; the pinned Tau Ceti has this
-identification as `Real.num_convergent` and `Real.den_convergent`), the point of index `qₖ + m qₖ₊₁` lies on the other side at
-distance `e₀ − m e₁ > e₁` with `e₀ = |qₖα − pₖ|`. By Equidistribution 4.4 (the gap lengths lie
-among `e₁`, `e₀ − m e₁` and their sum) the other return length is at most `e₀ − m e₁ < e₁ + (e₀ −
-m e₁)` and differs from `e₁`, so it is `e₀ − m e₁`, and by irrationality its index is
-`qₖ + m qₖ₊₁`. So `r⁺ + r⁻ = qₖ + (m + 1)qₖ₊₁ ≥ N`, with equality exactly when
-`N ≡ qₖ (mod qₖ₊₁)`.
+Route (the proof in `Suggested.lean`). Write `r⁺ = TauCeti.Rotation.returnPos α N` and
+`r⁻ = TauCeti.Rotation.returnNeg α N` for the indices below `N` of the least positive point `η⁺` and
+of the largest point `1 − η⁻`. *Small `N`.* For `N ≤ 1` there is at most one gap
+(`TauCeti.Rotation.gaps_zero`, `TauCeti.Rotation.gaps_one`) and no `k`, as `qₖ ≥ 1`
+(`Real.convDen_pos`). Let `N ≥ 2`. *Two lengths exactly when `r⁺ + r⁻ = N`.* The `N` points are
+distinct (`TauCeti.Rotation.card_orbitFract_of_irrational`), so by
+`TauCeti.Rotation.gaps_eq_replicate_add` the gaps are `N − r⁺` copies of `η⁺`, `N − r⁻` copies of
+`η⁻` and `r⁺ + r⁻ − N` copies of `η⁺ + η⁻`. The first two numbers are positive
+(`TauCeti.Rotation.returnPos_lt`, `TauCeti.Rotation.returnNeg_lt`), `η⁺ ≠ η⁻`
+(`TauCeti.Rotation.etaPos_ne_etaNeg`), and `η⁺ + η⁻` is neither, both being positive
+(`TauCeti.Rotation.etaPos_pos`, `TauCeti.Rotation.etaNeg_pos`). Since `r⁺ + r⁻ ≥ N`
+(`TauCeti.Rotation.le_returnPos_add_returnNeg`), there are two lengths when `r⁺ + r⁻ = N` and three
+otherwise. *A range for `N`.* The `qₖ₊₁` increase strictly (`Real.strictMono_convDen_succ`) and
+`q₀ = 1 < N`, so the least `k` with `N ≤ qₖ₊₁` has `qₖ < N ≤ qₖ₊₁`. *The case `k = 0`.* For
+`2 ≤ N ≤ q₁` the point of index `n < N` is `n{α}`, because `q₁{α} ≤ 1`
+(`Real.abs_convErr_mul_convDen_succ_add_abs_convErr_succ_mul_convDen` at index `0`, whose hypothesis
+that the expansion has not terminated at `0` is `Real.not_terminatedAt_of_convDen_lt` from
+`q₀ = 1 < N ≤ q₁`, with `Real.convErr_zero`). So `η⁺ = {α}`
+(`TauCeti.Rotation.etaPos_eq_of_forall_le`) and `r⁺ = 1` (`TauCeti.Rotation.eq_returnPos_iff`); with
+`r⁻ ≤ N − 1` this gives `r⁺ + r⁻ = N`, and the congruence modulo `q₀ = 1` holds. *The case `k ≥ 1`.*
+For `qₖ < N ≤ qₖ₊₁` and `m = ⌊(N − 1 − qₖ₋₁)/qₖ⌋` the two return indices are `qₖ` and `qₖ₋₁ + m qₖ`,
+in an order fixed by the parity of `k` (`TauCeti.Rotation.returnPos_eq_convDen_succ_of_odd`,
+`TauCeti.Rotation.returnNeg_eq_convDen_add_mul_of_odd`,
+`TauCeti.Rotation.returnNeg_eq_convDen_succ_of_even`,
+`TauCeti.Rotation.returnPos_eq_convDen_add_mul_of_even`, at index `k − 1`), so
+`r⁺ + r⁻ = qₖ₋₁ + (m + 1)qₖ`. As `qₖ₋₁ ≤ qₖ < N` (`Real.monotone_convDen`), this is `N` exactly when
+`N ≡ qₖ₋₁ (mod qₖ)`: if `N − qₖ₋₁ = j qₖ`, then `j ≥ 1` and `m = j − 1`. For (⇒) apply the two cases
+to the `k` of the range; for (⇐) to the given `k`.
 
 **Checks.**
 
@@ -492,7 +495,7 @@ m e₁)` and differs from `e₁`, so it is `e₀ − m e₁`, and by irrationali
   exactly for `N = 2, 3, 5, 7, 12, 17, 29, 41, 53, 94, …` below `306`; the 12-note Pythagorean
   scale has two step sizes and the 13-note one has three.
 - `α = √2`, `q = 1, 2, 5, 12, 29`: `N = 2, 3, 5, 7, 12, 17, 29, …`; `α = φ`: the Fibonacci
-  numbers `N ≥ 2` (Equidistribution's example).
+  numbers `N ≥ 2` (`TauCeti.Rotation.card_toFinset_gaps_goldenRatio_eq_two_iff`).
 - `α = π`, `q₁ = 7`: `N = 2, …, 7`, then `8, 15, 22, …` (`N ≡ 1 mod 7` up to `106`).
 - `N = 1`: one gap. Irrationality is needed: for `α = 1/3` and `N = 3` the points `0, 1/3, 2/3`
   cut the circle into three arcs of one length, while `q₀ = 1 < 3 ≤ q₁ = 3`, so the right-hand
@@ -501,9 +504,14 @@ m e₁)` and differs from `e₁`, so it is `e₀ − m e₁`, and by irrationali
   all `N ≤ 450`, and for `π`, `e`, `log₂ 3` and `log₂(3/2)` and all `N < 400`: the two sides
   agree.
 
-*Needs:* 4.1; Equidistribution 3.2, 3.3, 4.2, 4.3, 4.4; Mathlib `Irrational`,
-`GenContFract.nums_recurrence`, `GenContFract.dens_recurrence`, `GenContFract.determinant`,
-`Real.convs_eq_convergent`.
+*Needs:* 4.1; Tau Ceti `TauCeti.Rotation.gaps_eq_replicate_add`,
+`TauCeti.Rotation.etaPos_ne_etaNeg`, `TauCeti.Rotation.le_returnPos_add_returnNeg`,
+`TauCeti.Rotation.etaPos_eq_of_forall_le`, `TauCeti.Rotation.eq_returnPos_iff`,
+`TauCeti.Rotation.returnPos_eq_convDen_succ_of_odd`,
+`TauCeti.Rotation.returnNeg_eq_convDen_add_mul_of_odd`,
+`TauCeti.Rotation.returnNeg_eq_convDen_succ_of_even`,
+`TauCeti.Rotation.returnPos_eq_convDen_add_mul_of_even`, `Real.strictMono_convDen_succ`,
+`Real.monotone_convDen`; Mathlib `Irrational`.
 
 ### Examples
 
@@ -513,7 +521,7 @@ m e₁)` and differs from `e₁`, so it is `e₀ − m e₁`, and by irrationali
 
 ### Dependencies
 
-Equidistribution Layers 3 and 4; Mathlib continued fractions. No other layer of this roadmap.
+Tau Ceti's three-gap theorem and continued fractions. No other layer of this roadmap.
 
 ## Scope and ownership
 
@@ -521,8 +529,9 @@ This roadmap owns: maximal evenness of subsets of `ℤ/cℤ` in Clough–Douthet
 J-representation, uniqueness up to rotation and the count, complements and nesting, the
 equivalences with balanced and mechanical step and indicator words, cardinality equals variety,
 the Lyndon property of Christoffel words, the description through multiplication by the size,
-the Fourier characterisation, and the two-gap characterisation of generated scales with an
-irrational generator.
+and the Fourier characterisation. The two-gap characterisation of generated scales with an
+irrational generator (4.2) is a consequence of Tau Ceti, proved in `Suggested.lean`, and not a
+target.
 
 Stated by other roadmaps and used here, not restated:
 
@@ -530,13 +539,18 @@ Stated by other roadmaps and used here, not restated:
   every real slope (its 3.2, applied in 2.4) and the characterisation of balanced aperiodic
   binary words (its 4.2). Its 4.2 is about words that are not eventually periodic and does not
   apply to the periodic words here; 2.1 and 2.2 are their periodic counterparts.
-- CombinatoricsOfWords owns Lyndon words and their characterisation by rotations (its 2.1,
-  applied in 2.5), the Chen–Fox–Lyndon factorisation and de Bruijn words.
-- Equidistribution owns the points and gaps of a rotation, the three-gap theorem (its 4.2), the
-  multiplicities (its 4.3), the gap lengths through convergent denominators (its 4.4, including
-  the two lengths at `N = qₖ₊₁`, a case of 4.2 here), Lagrange's theorem (its 3.3) and the golden
-  rotation (its 4.5).
 - SubspaceTheorem owns the complexity function (its 7.3).
+- Already in Tau Ceti, `TauCeti/Combinatorics/Words/Lyndon/Basic.lean`: Lyndon words
+  (`List.IsLyndon`) and their characterisation by rotations (`List.isLyndon_iff_lt_rotate`,
+  applied in 2.5).
+- Already in Tau Ceti, `TauCeti/Dynamics/Rotation/ThreeGap/`: the points and gaps of a rotation
+  (`TauCeti.Rotation.orbitFract`, `TauCeti.Rotation.gaps`), the three-gap theorem
+  (`TauCeti.Rotation.gaps_toFinset_subset`), the multiplicities of the three lengths
+  (`TauCeti.Rotation.gaps_eq_replicate_add`), the lengths and return indices through convergent
+  denominators (`TauCeti.Rotation.gaps_eq_replicate_of_convDen_lt`; the two lengths at a
+  convergent denominator, `TauCeti.Rotation.gaps_convDen_add_two`, are a case of 4.2 here) and
+  the golden rotation (`Golden.lean`). The convergent denominators are `Real.convDen` of
+  `TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/Convergents.lean`.
 - Mathlib owns the discrete Fourier transform on `ZMod N`. SamplingAndDiscreteFourierAnalysis
   owns Parseval and convolution identities for it; none is used.
 
@@ -548,16 +562,43 @@ property for every generic interval of an irrational generated scale.
 
 Related formal work. Prismriver (L. Aniva, `lenianiva/Prismriver`, Apache-2.0, commit `b54efbf`,
 arXiv:2606.19936) is a Lean 4 library and notation for music: pitches, intervals and scales as
-torsors, the dihedral action on triads of `ℤ/12ℤ`, counterpoint generation and score output; it
-has no maximal evenness, generated scales or words. In `LeanPool/lean-pool` (commit `c948577d`),
-D. Kunert's `SteinhausThreeGap` proves the three-gap theorem (at most three gap lengths;
-Equidistribution's 4.2, not a target here) and has no two-gap characterisation. M. Mayero
-proved the three-gap theorem in Coq (arXiv:cs/0609124). `facebookresearch/atlas-lean` has, in
+torsors, the dihedral action on triads of `ℤ/12ℤ`, counterpoint generation and score output; it has
+no maximal evenness, generated scales or words. In `LeanPool/lean-pool` (commit `c948577d`), D.
+Kunert's `SteinhausThreeGap` proves the three-gap theorem (at most three gap lengths, in Tau Ceti as
+`TauCeti.Rotation.gaps_toFinset_subset`; not a target here) and has no two-gap characterisation. M.
+Mayero proved the three-gap theorem in Coq (arXiv:cs/0609124). `facebookresearch/atlas-lean` has, in
 `MathlibExt/Combinatorics/InfiniteWord/`, the definitions `IsBalanced` and `IsSturmian` for words
-over `Bool` (`SturmianWord.lean`) and `wordFactorComplexity` (`WordFactorComplexity.lean`), with
-no theorem about mechanical or periodic balanced words; the `math-proof/lemma` collection copies
+over `Bool` (`SturmianWord.lean`) and `wordFactorComplexity` (`WordFactorComplexity.lean`), with no
+theorem about mechanical or periodic balanced words; the `math-proof/lemma` collection copies
 `SturmianWord.lean`. Holub and Starosta's Isabelle/HOL entry `Combinatorics_Words_Lyndon` treats
 Lyndon words. None of these has maximally even sets, Christoffel words or semiconvergents.
+
+Two developments do. `remidebette/music-conjectures` (Apache-2.0, Lean 4.36; its `KnownResults`
+folder uses Mathlib only and has no `sorry`) works with scales `a : ℤ → ℤ` with
+`a (i + d) = a i + c`, maximal evenness meaning that two spans of the same number of steps differ by
+at most one, in place of subsets of `ℤ/cℤ`. In `KnownResults/Combinatorics/MaximallyEven/` it proves
+the J-representation for `d > 0` (`MaximallyEven.isMaximallyEven_iff_exists_jFun`,
+`Characterisation.lean`), uniqueness up to re-indexing and transposition
+(MaximallyEven.IsMaximallyEven.exists_transpose, `Uniqueness.lean`), the count `c / gcd(c, d)` of
+the value sets in `ℤ` of maximally even scales for `0 < d ≤ c`
+(`MaximallyEven.ncard_range_maximallyEven`, `CountSets.lean`), the floor form of the spans
+(MaximallyEven.IsMaximallyEven.span_mem, `IntervalContent.lean`), the Myhill remark of 1.1
+(MaximallyEven.IsMaximallyEven.hasMyhillProperty_iff, `Myhill.lean`) and, for coprime `c` and `d`,
+that a maximally even scale is generated by one interval, the direction ⇒ of 3.1 for `g = 1`
+(MaximallyEven.IsMaximallyEven.isGeneratedBy, `Generated.lean`). Over PaperLib, its
+`KnownResultsPaperLib/Combinatorics/MaximallyEven/ChristoffelScales.lean` proves that the steps of
+every maximally even scale are a rotation of a lower Christoffel word with letters `⌊c/d⌋` and
+`⌊c/d⌋ + 1` (`ChristoffelScales.modeSteps_isRotated_lowerChristoffel`): the direction ⇒ of 2.1 for
+the step word, with a rotation of a Christoffel word in place of a mechanical word. Nothing there
+treats the indicator word, complements and nesting, cardinality equals variety, the Fourier
+characterisation or Layer 4. A proof of 1.2, 1.3, 2.1 and 3.1 here would transport these results to
+`Finset (ZMod c)`. PaperLib (`google-deepmind/formal-papers`, Apache-2.0) proves that the lower
+Christoffel word with coprime parameters `a, b ≥ 1`, a list over `Bool` whose letter `i` is `true`
+when `⌊(i + 1)b/(a + b)⌋ > ⌊ib/(a + b)⌋`, is Lyndon in its own sense (smaller than each nontrivial
+rotation) (`List.isLyndon_lowerChristoffel`, `PaperLib/Combinatorics/Words/Lyndon.lean`). With
+`p = b`, `q = a + b` and `false < true` read as `0 < 1`, this is 2.5 for `0 < p < q`. Neither
+development is a dependency of Tau Ceti, so 1.2, 1.3, 2.1, 2.5 and 3.1 are stated here; no
+definition or statement is taken from them.
 
 ## Exact supplier contracts
 
@@ -573,37 +614,51 @@ Lyndon words. None of these has maximally even sets, Christoffel words or semico
   (`𝓕 Φ k = ∑ j, stdAddChar (−(j * k)) • Φ j`).
   `Mathlib/Analysis/SpecialFunctions/Complex/CircleAddChar.lean`: `ZMod.stdAddChar_coe`
   (`stdAddChar (j : ZMod N) = exp (2πi j / N)` for `j : ℤ`).
-- `Mathlib/Algebra/ContinuedFractions/ContinuantsRecurrence.lean`: `GenContFract.nums_recurrence`,
-  `GenContFract.dens_recurrence`. `Mathlib/Algebra/ContinuedFractions/Determinant.lean`:
-  `GenContFract.determinant` (`Aₙ Bₙ₊₁ − Bₙ Aₙ₊₁ = ∏ (−aᵢ)`). `Mathlib/NumberTheory/DiophantineApproximation/
-  ContinuedFractions.lean`: `Real.convs_eq_convergent`. `Mathlib/NumberTheory/Real/Irrational.lean`:
-  `Irrational`.
+- `Mathlib/NumberTheory/Real/Irrational.lean`: `Irrational`.
 
-### From TauCetiRoadmap.Equidistribution
+### From Tau Ceti
 
-- 3.1: the definition `ContFrac.convDen` (copied verbatim as `convDen`).
-- 3.2: `ContFrac.convErr_pos_iff` (for irrational `ξ`, `qₙξ − pₙ > 0` exactly for even `n`), in
-  4.2.
-- 3.3: `ContFrac.abs_convErr_le_norm_of_lt_convDen_succ` (for irrational `ξ`, `0 < q < qₙ₊₁`:
-  `|qₙξ − pₙ| ≤ ‖qξ‖` on the unit circle), in 4.2.
-- 4.1: the definitions `Rotation.orbitFract` and `Rotation.gaps` (copied verbatim).
-- 4.2: `Rotation.gaps_toFinset_subset` (for `2 ≤ card`, every gap is `η⁺`, `η⁻` or `η⁺ + η⁻`), in
-  4.2.
-- 4.3: the multiplicities (the gap `η⁺ + η⁻` occurs `r⁺ + r⁻ − N` times), in 4.2.
-- 4.4: `Rotation.gaps_toFinset_subset_of_convDen_lt` (irrational `α`, `qₖ₊₁ < N ≤ qₖ₊₂`, `m =
-  (N − 1 − qₖ)/qₖ₊₁`: the gaps lie among `e₁`, `e₀ − m e₁`, `e₀ − m e₁ + e₁`), in 4.2.
+- `TauCeti/Combinatorics/Words/Lyndon/Basic.lean`: the definition `List.IsLyndon`, in 2.5, and
+  `List.isLyndon_iff_lt_rotate` (a word is Lyndon exactly when it is nonempty and smaller than
+  each rotation `w.rotate i`, `0 < i < |w|`), in 2.5.
+- `TauCeti/Dynamics/Rotation/ThreeGap/Basic.lean`: the definitions
+  `TauCeti.Rotation.orbitFract` (in 2.4 and 4.2) and `TauCeti.Rotation.gaps` (in 4.2), the least
+  positive point `TauCeti.Rotation.etaPos α N` and the wrap-around gap
+  `TauCeti.Rotation.etaNeg α N` with their indices `TauCeti.Rotation.returnPos α N` and
+  `TauCeti.Rotation.returnNeg α N`; and, used in 4.2 unless said otherwise:
+  `TauCeti.Rotation.card_orbitFract_ratCast` (for `q : ℚ`, `min N q.den` points; in 2.4),
+  `TauCeti.Rotation.card_orbitFract_of_irrational` (`N` points for irrational `α`),
+  `TauCeti.Rotation.gaps_zero`, `TauCeti.Rotation.gaps_one`,
+  `TauCeti.Rotation.returnPos_lt` and `TauCeti.Rotation.returnNeg_lt` (indices below `N` for
+  `0 < N`), `TauCeti.Rotation.etaPos_pos` (for at least two points), `TauCeti.Rotation.etaNeg_pos`,
+  `TauCeti.Rotation.etaPos_ne_etaNeg` (irrational `α`),
+  `TauCeti.Rotation.le_returnPos_add_returnNeg` (for at least two points, their number is at most
+  `r⁺ + r⁻`), `TauCeti.Rotation.gaps_eq_replicate_add` (for at least two points `n`, the gaps are
+  `n − r⁺` copies of `η⁺`, `n − r⁻` copies of `η⁻` and `r⁺ + r⁻ − n` copies of `η⁺ + η⁻`),
+  `TauCeti.Rotation.etaPos_eq_of_forall_le` (a nonzero point below every point of positive index
+  is `η⁺`) and `TauCeti.Rotation.eq_returnPos_iff` (an index below the number of points is `r⁺`
+  exactly when its point is `η⁺`).
+- `TauCeti/Dynamics/Rotation/ThreeGap/ContFract.lean`: for `qₖ₊₁ < N ≤ qₖ₊₂`, the return
+  indices `qₖ₊₁` and `qₖ + m qₖ₊₁`, `m = (N − 1 − qₖ)/qₖ₊₁`, by the parity of `k`
+  (`TauCeti.Rotation.returnPos_eq_convDen_succ_of_odd`,
+  `TauCeti.Rotation.returnNeg_eq_convDen_add_mul_of_odd`,
+  `TauCeti.Rotation.returnNeg_eq_convDen_succ_of_even`,
+  `TauCeti.Rotation.returnPos_eq_convDen_add_mul_of_even`), in 4.2.
+- `TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/Convergents.lean`: the
+  definition `Real.convDen` (`q₀ = 1` by `Real.convDen_zero`; `qₙ ≥ 1` by `Real.convDen_pos`),
+  `Real.not_terminatedAt_of_convDen_lt` (if `qₙ < qₙ₊₁`, the continued fraction has not terminated
+  at `n`), `Real.monotone_convDen`,
+  `Real.strictMono_convDen_succ` (irrational `ξ`: `n ↦ qₙ₊₁` strictly increasing),
+  `Real.abs_convErr_mul_convDen_succ_add_abs_convErr_succ_mul_convDen` (if the continued fraction
+  has not terminated at `n`, `|eₙ| qₙ₊₁ + |eₙ₊₁| qₙ = 1`) and `Real.convErr_zero`
+  (`e₀ = {ξ}`), in 4.2.
 
 ### From TauCetiRoadmap.SturmianWordsAndThreeDistances
 
 - 1.1 and 4.1: the definitions `lowerMechanical` and `IsBalanced` (copied verbatim).
 - 3.2: `factors_and_frequencies` (for every real `α`, the factors of length `n` of
   `lowerMechanical α ρ` are the first `n` letters of `lowerMechanical α t`, `t` in
-  `orbitFract (−α) (n + 1)`), its first conjunct, in 2.4.
-
-### From TauCetiRoadmap.CombinatoricsOfWords
-
-- 2.1: the definition `IsLyndon` (copied verbatim) and `isLyndon_iff_lt_rotate` (a word is Lyndon
-  exactly when it is nonempty and smaller than each nontrivial rotation), in 2.5.
+  `TauCeti.Rotation.orbitFract (−α) (n + 1)`), its first conjunct, in 2.4.
 
 ### From TauCetiRoadmap.SubspaceTheorem
 

@@ -1,18 +1,23 @@
 import Mathlib
+import TauCeti.Combinatorics.Words.Lyndon.Basic
+import TauCeti.Dynamics.Rotation.ThreeGap.ContFract
 
 /-!
 # Maximally even sets and well-formed scales: target signatures
 
 The roadmap is `README.md` in this folder; this file is not the roadmap. It states the roadmap's
-headline theorems against the pinned Mathlib, each with `sorry`, together with the few definitions
-they need, each with a real body. Every headline theorem of the README is statable at the pins and
-is stated here.
+headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
+definitions they need, each with a real body. Every headline theorem of the README is statable at
+the pins and is stated here. The two-gap theorem 4.2 is a consequence of Tau Ceti and not a target:
+it is proved here in full, through five private steps.
 
 A subset of `ZMod c` is listed from its smallest residue upwards and continued periodically,
 `noteSeq A (i + |A|) = noteSeq A i + c`; its step word is the sequence of differences. The
-definitions `lowerMechanical` and `IsBalanced` are copied verbatim from SturmianWordsAndThreeDistances
-1.1 and 4.1, `complexity` from SubspaceTheorem 7.3, `IsLyndon` from CombinatoricsOfWords 2.1, and
-`orbitFract`, `gaps` and `convDen` from Equidistribution 4.1 and 3.1.
+definitions `lowerMechanical` and `IsBalanced` are copied verbatim from
+SturmianWordsAndThreeDistances 1.1 and 4.1, and `complexity` from SubspaceTheorem 7.3. Lyndon words
+are Tau Ceti's `List.IsLyndon`; the points and gaps of a rotation are Tau Ceti's
+`TauCeti.Rotation.orbitFract` and `TauCeti.Rotation.gaps`, and the convergent denominators are Tau
+Ceti's `Real.convDen`.
 -/
 
 noncomputable section
@@ -90,11 +95,6 @@ def IsBalanced (u : ℕ → ℤ) : Prop :=
 def complexity {α : Type*} (a : ℕ → α) (n : ℕ) : ℕ :=
   Set.ncard (Set.range fun i : ℕ ↦ (List.range n).map fun k ↦ a (i + k))
 
-/-- 2.5 A Lyndon word: a nonempty word strictly smaller than each of its nonempty proper
-suffixes (copied verbatim from CombinatoricsOfWords 2.1). -/
-def IsLyndon {α : Type*} [LinearOrder α] (w : List α) : Prop :=
-  w ≠ [] ∧ ∀ i, 0 < i → i < w.length → w < w.drop i
-
 end Copied
 
 section Words
@@ -143,9 +143,9 @@ end Words
 
 /-- 2.5 **Christoffel words are Lyndon words.** For coprime integers `p` and `q ≥ 1`, the first
 `q` letters of the lower mechanical word of slope `p / q` and intercept `0` form a Lyndon word.
-The route ends with `isLyndon_iff_lt_rotate` of CombinatoricsOfWords 2.1. -/
+The route ends with Tau Ceti's `List.isLyndon_iff_lt_rotate`. -/
 theorem isLyndon_christoffel {p : ℤ} {q : ℕ} (hq : 0 < q) (hpq : IsCoprime p (q : ℤ)) :
-    IsLyndon ((List.range q).map (lowerMechanical ((p : ℝ) / q) 0)) := by
+    List.IsLyndon ((List.range q).map (lowerMechanical ((p : ℝ) / q) 0)) := by
   sorry
 
 /-! ## Layer 3: multiplication by the size and the Fourier characterisation -/
@@ -181,38 +181,134 @@ end Fourier
 
 /-! ## Layer 4: generated scales with an irrational generator -/
 
-section Copied
+section TwoGap
 
-open Finset
+open TauCeti.Rotation
 
-/-- 4.1 The first `N` points of the rotation by `α`, as fractional parts in `[0, 1)` (copied
-verbatim from Equidistribution 4.1). -/
-noncomputable def orbitFract (α : ℝ) (N : ℕ) : Finset ℝ :=
-  (range N).image fun n : ℕ => Int.fract (n * α)
+variable {α : ℝ} {N : ℕ}
 
-/-- 4.1 The multiset of gaps between consecutive points of `orbitFract α N`, including the
-wrap-around gap from the largest point to `1` (copied verbatim from Equidistribution 4.1). -/
-noncomputable def gaps (α : ℝ) (N : ℕ) : Multiset ℝ :=
-  let s := (orbitFract α N).sort (· ≤ ·)
-  ((List.zipWith (· - ·) (s.tail ++ [1]) s : List ℝ) : Multiset ℝ)
+/-- 4.2, step 1: for irrational `α` and `N ≥ 2`, two gap lengths exactly when `r⁺ + r⁻ = N`. -/
+private theorem card_toFinset_gaps_eq_two_iff_add (hα : Irrational α) (hN : 2 ≤ N) :
+    (gaps α N).toFinset.card = 2 ↔ returnPos α N + returnNeg α N = N := by
+  have hc := card_orbitFract_of_irrational hα N
+  have h1 := returnPos_lt α (N := N) (by omega)
+  have h2 := returnNeg_lt α (N := N) (by omega)
+  have h3 := le_returnPos_add_returnNeg (α := α) (N := N) (by omega)
+  have hp := etaPos_pos (α := α) (N := N) (by omega)
+  have hn := etaNeg_pos α N
+  have hne := etaPos_ne_etaNeg hα N
+  rw [hc] at h3
+  rw [gaps_eq_replicate_add (by omega), hc, Multiset.toFinset_add, Multiset.toFinset_add,
+    Multiset.toFinset_replicate, Multiset.toFinset_replicate, Multiset.toFinset_replicate,
+    ite_eq_right_of_eq_false _ _ (by simp; omega),
+    ite_eq_right_of_eq_false _ _ (by simp; omega)]
+  split_ifs with h0
+  · simp [card_pair hne]; omega
+  · have h4 : etaPos α N + etaNeg α N ∉ ({etaPos α N} ∪ {etaNeg α N} : Finset ℝ) := by
+      simp only [mem_union, mem_singleton, not_or]; constructor <;> intro h <;> linarith
+    rw [card_union_of_disjoint (disjoint_singleton_right.2 h4), union_comm, card_singleton,
+      ← insert_eq, card_pair hne.symm]
+    omega
 
-/-- 4.1 The natural-number denominator `qₙ` of the `n`-th convergent of a real number (copied
-verbatim from Equidistribution 3.1). -/
-noncomputable def convDen (ξ : ℝ) (n : ℕ) : ℕ :=
-  (Real.convergent ξ n).den
+/-- 4.2, step 2: for irrational `α` and `2 ≤ N ≤ q₁`, the return indices add up to `N`. -/
+private theorem returnPos_add_returnNeg_of_le_convDen_one (hα : Irrational α) (h2 : 2 ≤ N)
+    (hN : N ≤ α.convDen 1) : returnPos α N + returnNeg α N = N := by
+  have h := Real.not_terminatedAt_of_convDen_lt (n := 0) (ξ := α)
+    (by rw [Real.convDen_zero, zero_add]; omega)
+  have hf := Real.abs_convErr_pos h
+  have hq := Real.abs_convErr_mul_convDen_succ_add_abs_convErr_succ_mul_convDen h
+  rw [Real.convErr_zero, abs_of_nonneg (Int.fract_nonneg α)] at hf hq
+  have hf1 : Int.fract α * α.convDen 1 ≤ 1 := by
+    nlinarith [abs_nonneg (α.convErr 1), Real.cast_convDen_pos α 0]
+  have hpt : ∀ n < N, Int.fract (n * α) = n * Int.fract α := fun n hn => by
+    refine Int.fract_eq_iff.2 ⟨by positivity, ?_, n * ⌊α⌋, ?_⟩
+    · have : (n : ℝ) + 1 ≤ α.convDen 1 := by exact_mod_cast (show n + 1 ≤ α.convDen 1 by omega)
+      nlinarith
+    · push_cast
+      rw [← mul_sub, Int.self_sub_fract]
+  have hpos := etaPos_eq_of_forall_le (α := α) (N := N) (n₀ := 1) (by omega) (by simp)
+    hf.ne' fun n hn hnN => by
+      rw [hpt n hnN]
+      have : (1 : ℝ) ≤ n := by exact_mod_cast hn
+      nlinarith
+  have hr : returnPos α N = 1 :=
+    ((eq_returnPos_iff (by rw [card_orbitFract_of_irrational hα]; omega)).2
+      (by simpa using hpos.symm)).symm
+  have := returnNeg_lt α (N := N) (by omega)
+  have := le_returnPos_add_returnNeg (α := α) (N := N)
+    (by rw [card_orbitFract_of_irrational hα]; omega)
+  rw [card_orbitFract_of_irrational hα] at this
+  omega
 
-end Copied
+/-- 4.2, step 3: for `qₖ₊₁ < N ≤ qₖ₊₂`, the return indices add up to `qₖ + (m + 1) qₖ₊₁`. -/
+private theorem returnPos_add_returnNeg_of_convDen_lt {k : ℕ} (hk : α.convDen (k + 1) < N)
+    (hN : N ≤ α.convDen (k + 2)) :
+    returnPos α N + returnNeg α N = α.convDen k +
+      ((N - 1 - α.convDen k) / α.convDen (k + 1) + 1) * α.convDen (k + 1) := by
+  rcases k.even_or_odd with he | ho
+  · rw [returnPos_eq_convDen_add_mul_of_even hk hN he, returnNeg_eq_convDen_succ_of_even hk hN he]
+    ring
+  · rw [returnPos_eq_convDen_succ_of_odd hk hN ho, returnNeg_eq_convDen_add_mul_of_odd hk hN ho]
+    ring
+
+/-- 4.2, step 4: for `P ≤ Q < N`, `N = P + (⌊(N − 1 − P)/Q⌋ + 1) Q` iff `N ≡ P (mod Q)`. -/
+private theorem add_succ_div_mul_eq_iff_mod_eq {P Q N : ℕ} (hPQ : P ≤ Q) (hQ : Q < N)
+    (hQ0 : 0 < Q) : P + ((N - 1 - P) / Q + 1) * Q = N ↔ N % Q = P % Q := by
+  constructor
+  · intro h; rw [← h, Nat.add_mul_mod_self_right]
+  · intro h
+    obtain ⟨j, hj⟩ : Q ∣ N - P := (Nat.modEq_iff_dvd' (by omega)).1 h.symm
+    obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by rcases j with _ | j <;> simp_all; omega⟩
+    have hj' : N - P = i * Q + Q := by rw [hj]; ring
+    have hm : (N - 1 - P) / Q = i :=
+      Nat.div_eq_of_lt_le (by omega) (by rw [add_one_mul]; omega)
+    rw [hm, add_one_mul]
+    omega
+
+/-- 4.2, step 5: for irrational `α` and `N ≥ 2` there is `k` with `qₖ < N ≤ qₖ₊₁`. -/
+private theorem exists_convDen_lt_and_le_convDen_succ (hα : Irrational α) (hN : 2 ≤ N) :
+    ∃ k, α.convDen k < N ∧ N ≤ α.convDen (k + 1) := by
+  have hex : ∃ n, N ≤ α.convDen (n + 1) :=
+    ⟨N, (Real.strictMono_convDen_succ hα).le_apply.trans' (by omega)⟩
+  refine ⟨Nat.find hex, ?_, Nat.find_spec hex⟩
+  rcases h : Nat.find hex with _ | k
+  · rw [Real.convDen_zero]; omega
+  · exact not_le.1 (Nat.find_min hex (by omega))
 
 /-- 4.2 **Two step sizes exactly at the semiconvergent denominators** (Carey–Clampitt). For
 irrational `α`, the `N` points `{k α}`, `0 ≤ k < N`, cut the circle into arcs of exactly two
 lengths if and only if, for some `k`, `qₖ < N ≤ qₖ₊₁` and `N ≡ qₖ₋₁ (mod qₖ)`, that is, `N ≥ 2`
 is a denominator `qₖ₋₁ + j qₖ` (`1 ≤ j ≤ aₖ₊₁`) of a convergent or semiconvergent of `α` (with
-`q₋₁ = 0`; at `k = 0` the congruence modulo `q₀ = 1` is no condition). -/
-theorem card_toFinset_gaps_eq_two_iff {α : ℝ} (hα : Irrational α) (N : ℕ) :
-    (gaps α N).toFinset.card = 2 ↔
-      ∃ k : ℕ, convDen α k < N ∧ N ≤ convDen α (k + 1) ∧
-        N % convDen α k = convDen α (k - 1) % convDen α k := by
-  sorry
+`q₋₁ = 0`; at `k = 0` the congruence modulo `q₀ = 1` is no condition). A consequence of Tau Ceti,
+proved here. -/
+theorem card_toFinset_gaps_eq_two_iff (hα : Irrational α) (N : ℕ) :
+    (TauCeti.Rotation.gaps α N).toFinset.card = 2 ↔
+      ∃ k : ℕ, α.convDen k < N ∧ N ≤ α.convDen (k + 1) ∧
+        N % α.convDen k = α.convDen (k - 1) % α.convDen k := by
+  rcases lt_or_ge N 2 with hN | hN
+  · interval_cases N
+    · simp [gaps_zero]
+    · simp only [gaps_one, Multiset.toFinset_singleton, card_singleton, OfNat.one_ne_ofNat,
+        false_iff, not_exists, not_and]
+      intro k hk; have := Real.convDen_pos α k; omega
+  rw [card_toFinset_gaps_eq_two_iff_add hα hN]
+  constructor
+  · intro h
+    obtain ⟨k, hk1, hk2⟩ := exists_convDen_lt_and_le_convDen_succ hα hN
+    refine ⟨k, hk1, hk2, ?_⟩
+    rcases k with _ | k
+    · simp [Real.convDen_zero, Nat.mod_one]
+    · rw [returnPos_add_returnNeg_of_convDen_lt hk1 hk2] at h
+      simpa using (add_succ_div_mul_eq_iff_mod_eq (Real.monotone_convDen α k.le_succ) hk1
+        (Real.convDen_pos α _)).1 h
+  · rintro ⟨k, hk1, hk2, hmod⟩
+    rcases k with _ | k
+    · exact returnPos_add_returnNeg_of_le_convDen_one hα hN hk2
+    · rw [returnPos_add_returnNeg_of_convDen_lt hk1 hk2]
+      exact (add_succ_div_mul_eq_iff_mod_eq (Real.monotone_convDen α k.le_succ) hk1
+        (Real.convDen_pos α _)).2 (by simpa using hmod)
+
+end TwoGap
 
 end TauCetiRoadmap.MaximallyEvenSetsAndWellFormedScales
 
