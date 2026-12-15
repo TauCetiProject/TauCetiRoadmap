@@ -2776,12 +2776,14 @@ probability. Choosing the sign against the current position keeps |B| < ε/2 at 
 
     P(sup over [0, T] of |B| < ε) ≥ (½(1 − 4P(B_δ ≥ ε/4)))^⌈T/δ⌉ > 0.
 
-The strictly positive Cameron–Martin density of §8.2 and §8.3 carries this bound to every tube
+The strictly positive Cameron–Martin density of §8.2 and §8.3 carries this positivity to every tube
 {sup over [0, T] of |ω − h| < ε} around a Cameron–Martin path h. Polygonal paths from 0 are
 Cameron–Martin paths and are dense, uniformly on [0, T], among continuous paths from 0, and every
 compact-open neighbourhood of a path from 0 contains such a tube. Through the continuous map
-ω ↦ (t ↦ ω(t) − tω(1)) of §1.4 from based paths on [0, 1] onto the paths vanishing at both ends,
-the standard Brownian bridge law has full support in that closed set of paths as well.
+ω ↦ (t ↦ ω(t) − tω(1)), Tau Ceti's `TauCeti.standardBrownianBridgePath`, from based paths onto
+the paths on [0, 1] vanishing at both ends, the standard Brownian bridge law, which Tau Ceti's
+`TauCeti.standardBrownianBridgeMeasure` defines as the image of Wiener measure under that map,
+has full support in that closed set of paths as well.
 
 **Checks.**
 
@@ -2794,8 +2796,10 @@ the standard Brownian bridge law has full support in that closed set of paths as
   sup over [0, 1] of |ω| < ε/2; but the open set {X(1) > 0} has measure 0. So its support is the
   closed set of paths vanishing at both ends, not all of C([0, 1], ℝ).
 
-*Needs:* §1.2 (Wiener space), §1.4 (the bridge map), §6.1 (restart at deterministic times),
-§6.2 (reflection), §8.2 and §8.3 (the Cameron–Martin density and polygonal interpolation).
+*Needs:* §1.2 (Wiener space), §1.4 (the bridge law), Tau Ceti `TauCeti.standardBrownianBridgePath`
+and `TauCeti.standardBrownianBridgeMeasure` (the bridge map and its image of Wiener measure),
+§6.1 (restart at deterministic times), §6.2 (reflection), §8.2 and §8.3 (the Cameron–Martin
+density and polygonal interpolation).
 
 ### Examples
 
@@ -2804,6 +2808,7 @@ For h(t)=2t on [0,3], the velocity is 2, energy is 12 and density is exp(2B₃�
 ### Dependencies
 
 *Needs:* Layers 1 and 3 for Wiener laws and deterministic Brownian integrals; §8.1 constructs the missing Gaussian RKHS translation interface in the stated external design. Layer 0.0 finite-measure uniqueness supplies the finite-grid extension route.
+§8.4 also needs Layer 6: §6.1 for the restart at deterministic times and §6.2 for reflection.
 
 ## Layer 9: Strong and weak SDEs, flows and approximation
 
