@@ -439,10 +439,11 @@ parameters for `p ≤ q` (§3.1, first statement).
   on `ℝ^m` when `p ≤ q`, and on `{x : |xᵢ| < 1 for all i}` when `p = q + 1` (adaptation).
 
 *Proof route.* The monomial coefficients of `C_κ(diag(x))` are nonnegative
-([JackIntegralTransforms](../JackIntegralTransforms/README.md) §1.1a), so `|C_κ(diag(z))| ≤ C_κ(diag(|z|))` for complex `z` in the polynomial extension; the
-series of HypergeometricFunctionsOfMatrixArgument §2.1 at `diag(|z|)` dominates the series at
-`z`, so the expansion in monomials converges absolutely on the complex polydisc where `diag(|z|)`
-is in the region of convergence, and the sum is analytic there.
+([JackIntegralTransforms](../JackIntegralTransforms/README.md) §1.1a), so
+`|C_κ(diag(z))| ≤ C_κ(diag(|z|))` for complex `z` in the polynomial extension; the series of
+HypergeometricFunctionsOfMatrixArgument §2.1 at `diag(|z|)` dominates the series at `z`, so the
+expansion in monomials converges absolutely on the complex polydisc where `diag(|z|)` is in the
+region of convergence, and the sum is analytic there.
 
 *Needs:* JackIntegralTransforms §1.1a; ZonalPolynomialsOfMatrixArgument §4.1;
 HypergeometricFunctionsOfMatrixArgument §2.1.
@@ -486,8 +487,8 @@ does not satisfy (Check below).
 `L₋ f = xᵢ fᵢᵢ + (c − r) fᵢ + θ Σ_(j≠i)(xᵢ fᵢ − xⱼ fⱼ)/(xᵢ − xⱼ)` lowers degrees by one and
 `L₀ f = xᵢ² fᵢᵢ + (a + b + 1 − r) xᵢ fᵢ + θ Σ_(j≠i)(xᵢ² fᵢ − xⱼ² fⱼ)/(xᵢ − xⱼ)` preserves them.
 
-The series, following Faraut–Korányi, pp. 337–340 (their proof of Theorems XV.3.9 and XV.3.13).
-The summed equation alone does not suffice: the sum of the `L₋⁽ⁱ⁾` has a kernel (see the
+The series, following Faraut–Korányi, pp. 337–340 (their proof of Theorems XV.3.9 and XV.3.13). The
+summed equation alone does not suffice: for `m ≥ 2` the sum of the `L₋⁽ⁱ⁾` has a kernel (see the
 uniqueness route), so the individual equations are obtained from a system on the whole carrier.
 Notation on `V = Herm 𝕜 m`: `(x|y) = Re tr(x y)`, `e = I`, `d = 2θ`, `P(x) y = x y x`,
 `P(u, v) x = (u x v + v x u)/2`, `u ∘ v = (u v + v u)/2`; for a function `F` on `V` and an
@@ -554,8 +555,9 @@ expansion at `0` gives the parts. The part of degree
 two solutions with value `1` at `0`, the lowest nonzero part `D_k`, `k ≥ 1`, is therefore in the
 kernel of the stacked map `g ↦ (L₋⁽¹⁾ g, …, L₋⁽ᵐ⁾ g)`, and it suffices that this map is injective
 on symmetric homogeneous polynomials of degree `k ≥ 1` when `c − θ(n − 1) ∉ {0, −1, −2, …}` for
-`n = 1, …, m` (admissibility). (The sum of the `L₋⁽ⁱ⁾` is not injective: it maps degree `k` to
-degree `k − 1`, a smaller space for most `k`. A single `L₋⁽ⁱ⁾` has, on symmetric polynomials, the
+`n = 1, …, m` (admissibility). (For `m ≥ 2` the sum of the `L₋⁽ⁱ⁾` is not
+injective: it maps degree `k` to degree `k − 1`, a smaller space for even `k` at `m = 2` and for
+every `k ≥ 2` at `m ≥ 3`. A single `L₋⁽ⁱ⁾` has, on symmetric polynomials, the
 same kernel as the stacked map: for a permutation `σ` of the coordinates,
 `L₋⁽σ(i)⁾(g ∘ σ) = (L₋⁽ⁱ⁾ g) ∘ σ`, so for symmetric `g` one equation `L₋⁽ⁱ⁾ g = 0` gives all `m`.
 The operators `gaussOp` and `kummerOp` are equivariant in the same way and the ball is invariant,
@@ -937,9 +939,8 @@ values at `0` are exchanged in the same way. Printed form: substitute `L(0)` wit
   Kummer's transformation (§3.2), the analyticity of the eigenvalue functions (§4.1) and the
   confluent system (§4.3), from which it derives the Bessel system of `₀F₁` by the upper confluence
   (`₁F₁(a; c; X/a) → ₀F₁(; c; X)` as `a → ∞`, HypergeometricFunctionsOfMatrixArgument §4.4).
-- A companion roadmap on matrix-variate distributions and latent roots uses the Euler integral of
-  `₁F₁` and Kummer's transformation (§3.2) for the distribution of the largest root, and the
-  truncation bound (§6.1) for its computation.
+- MatrixVariateDistributionsAndLatentRoots uses Kummer's transformation (§3.2) for the distribution
+  of the largest root, and the truncation bound (§6.1) for its computation.
 
 ## Scope and ownership
 
@@ -968,7 +969,7 @@ It does not own:
 - the scalar functions at `m = 1` (SpecialFunctionsHypergeometric, SpecialFunctionsConfluent);
 - Bessel functions of matrix argument and Hankel transforms
   (BesselFunctionsOfMatrixArgumentAndHankelTransforms), and matrix-variate distributions and
-  latent roots, which belong to a companion roadmap.
+  latent roots (MatrixVariateDistributionsAndLatentRoots).
 
 ## Exact supplier contracts
 
@@ -999,7 +1000,7 @@ It does not own:
 - `TauCeti.haarProb`, `Matrix.UnitaryGroup.selfAdjointConj`: the compact group and its action,
   through the copied definitions of ZonalPolynomialsOfMatrixArgument.
 
-### From GammaBetaAndLaplaceIntegralsOnMatrixCones
+### From [GammaBetaAndLaplaceIntegralsOnMatrixCones][GammaBeta]
 
 The definitions of its *Conventions* listed above; §1.2 (the characteristic polynomial of
 `X^(1/2) Y X^(1/2)` is symmetric in `X` and `Y`, hence the determinant interchange); §2.2
@@ -1073,3 +1074,5 @@ uniqueness). Neither project proves anything about the complex Hermitian case.
 - C. S. Herz, Bessel functions of matrix argument, *Annals of Mathematics* **61** (1955),
   474–523.
 - R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982.
+
+[GammaBeta]: ../GammaBetaAndLaplaceIntegralsOnMatrixCones/README.md
