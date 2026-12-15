@@ -1253,6 +1253,8 @@ map `cycleClassFromChern` of its §2.4 for the Kummer first Chern class. So the 
 integral class with supports of this layer: it is the image of the fundamental classes `s_α` of §1.1 with coefficients
 `ℤ/ℓ^a` under forgetting supports, the limit over `a`, rationalization and base change to `k̄`.
 
+Over an algebraically closed field this is [Milne-LEC] Theorem 23.4, p. 142, stated there without proof.
+
 Work with the following additional hypotheses. `X` smooth projective over a perfect field `k`, of pure dimension
 or componentwise; `ℓ` invertible in `k`; rational coefficients on the Weil side.
 
