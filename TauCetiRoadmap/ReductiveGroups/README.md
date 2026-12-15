@@ -1193,6 +1193,9 @@ to a finite stage; Layer 9D uses it for the reduction to a Noetherian base and, 
 to descend finite group-law diagrams.
 Section 2.11 supplies Hilbert 90, which §9B.7 uses for surjectivity of `GSpin(q)(F) → SO(q)(F)`
 over a field.
+Section 2.3 supplies, for a short exact sequence `1 → A → B → Q → 1` of sheaves of groups on a
+site C, the connecting map and the exactness, as pointed sets, of
+`1 → A(C) → B(C) → Q(C) → H¹(A) → H¹(B) → H¹(Q)`; §9D.10 uses it for the quasi-split inner form.
 
 ### From TauCetiRoadmap.ModularCurves
 
@@ -5876,7 +5879,8 @@ by a point of `PGL_p(F)`, that is not the conjugation by any point of `SL_p(F)`.
 
 *Needs:* §§9D.3–9D.5 and 9D.8; Layer 7 for Borel pairs over a field; SchemeAndStackFoundations
 §§1.13–1.16 for group spaces, torsors, contracted products, twisting and the classification of
-forms by nonabelian H¹; ModularCurves §0.5 for descent along a finite Galois extension.
+forms by nonabelian H¹, and §2.3 for the exact sequence of torsor classes and its connecting map;
+ModularCurves §0.5 for descent along a finite Galois extension.
 
 ### Examples
 
