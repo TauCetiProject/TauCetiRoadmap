@@ -350,6 +350,13 @@ theorem isSigma11_compl_iff_isSigmaDefinable (X : Set ℕ) :
 noncomputable def natCode (n : ℕ) : ZFSet.{0} :=
   ((n : ℕ) : Ordinal.{0}).toZFSet
 
+theorem natCode_zero : natCode 0 = ∅ := by
+  simp [natCode, Ordinal.toZFSet_zero]
+
+theorem natCode_injective : Function.Injective natCode := by
+  intro m n h
+  exact_mod_cast Ordinal.toZFSet_injective h
+
 /-- §4.1: a **coding of the symbols** of a language by sets. The coding is data; what an admissible
 set requires of it is `IsAdmissibleLanguage`. -/
 structure SymbolCoding (L : FirstOrder.Language.{u, v}) where
@@ -545,6 +552,121 @@ theorem code_toOmega_mem {A : ZFSet.{0}} (hA : IsAdmissible A) {κ : SymbolCodin
     code κ φ.toOmega ∈ A := by
   sorry
 
+/-- §4.2, Check: the language with one constant for each element of `A`. -/
+abbrev AllConstants (A : ZFSet.{0}) : FirstOrder.Language.{1, 0} := constantsOn ↥A
+
+/-- §4.2, Check: the **exhaustive coding**, each constant coded by the element it names. -/
+noncomputable def exhaustiveCoding (A : ZFSet.{0}) : SymbolCoding (AllConstants A) where
+  funCode
+    | ⟨0, c⟩ => (c : ↥A).1
+    | ⟨_ + 1, c⟩ => PEmpty.elim c
+  relCode R := Empty.elim R.2
+
+/-- §4.2, Check: the exhaustive coding is admissible (§4.1): "`x` codes a constant of arity `n`"
+is "`n` has no members", which is `Δ₀`. -/
+theorem isAdmissibleLanguage_exhaustiveCoding {A : ZFSet.{0}} (hA : IsAdmissible A) :
+    IsAdmissibleLanguage A (exhaustiveCoding A) := by
+  have hT : A.IsTransitive := hA.1
+  refine ⟨⟨?_, fun R => Empty.elim R.2⟩, ?_, fun R => Empty.elim R.2, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  · rintro ⟨_ | m, c⟩ ⟨_ | m', c'⟩ h
+    · simp only [exhaustiveCoding] at h
+      exact congrArg _ (Subtype.ext h)
+    · exact PEmpty.elim c'
+    · exact PEmpty.elim c
+    · exact PEmpty.elim c
+  · rintro ⟨_ | m, c⟩
+    · exact (c : ↥A).2
+    · exact PEmpty.elim c
+  · -- "`v 0` codes a constant of arity `v 1`" is "`v 1` has no members".
+    refine ⟨0, (⊥ : Language.set.BoundedFormula (Fin 2 ⊕ Fin 0) 1).allMem
+      (Term.var (Sum.inl (Sum.inl 1))), Fin.elim0, .of_isDeltaZero (.allMem _ .falsum), ?_⟩
+    intro v
+    have key : (∃ f : Σ n, (AllConstants A).Functions n,
+        (exhaustiveCoding A).funCode f = (v 0).1 ∧ natCode f.1 = (v 1).1) ↔ (v 1).1 = ∅ := by
+      constructor
+      · rintro ⟨⟨_ | m, c⟩, -, h⟩
+        · rw [← h, natCode_zero]
+        · exact PEmpty.elim c
+      · intro h
+        exact ⟨⟨0, v 0⟩, rfl, by rw [natCode_zero, h]⟩
+    beta_reduce
+    rw [key, ZFSet.eq_empty]
+    simp only [Formula.Realize, BoundedFormula.realize_allMem]
+    constructor
+    · intro h y _
+      exact (h y.1 (by simpa [relMap_mem_coe] using ‹_›)).elim
+    · intro h y hy
+      have := h ⟨y, hT.mem_trans hy (v 1).2⟩
+      simp [relMap_mem_coe] at this
+      exact this hy
+  · -- The complement: "`v 1` has a member".
+    refine ⟨0, (⊤ : Language.set.BoundedFormula (Fin 2 ⊕ Fin 0) 1).exMem
+      (Term.var (Sum.inl (Sum.inl 1))), Fin.elim0, ?_, ?_⟩
+    · exact .of_isDeltaZero (BoundedFormula.isDeltaZero_top.exMem _)
+    intro v
+    have key : (∃ f : Σ n, (AllConstants A).Functions n,
+        (exhaustiveCoding A).funCode f = (v 0).1 ∧ natCode f.1 = (v 1).1) ↔ (v 1).1 = ∅ := by
+      constructor
+      · rintro ⟨⟨_ | m, c⟩, -, h⟩
+        · rw [← h, natCode_zero]
+        · exact PEmpty.elim c
+      · intro h
+        exact ⟨⟨0, v 0⟩, rfl, by rw [natCode_zero, h]⟩
+    beta_reduce
+    rw [key, ZFSet.eq_empty]
+    simp only [Formula.Realize, BoundedFormula.realize_exMem]
+    constructor
+    · intro h
+      by_contra hne
+      apply h
+      intro y hy
+      exact hne ⟨⟨y, hT.mem_trans hy (v 1).2⟩, by simpa [relMap_mem_coe] using hy, by simp⟩
+    · rintro ⟨y, hy, -⟩ h
+      exact h y.1 (by simpa [relMap_mem_coe] using hy)
+  · exact ⟨0, ⊥, Fin.elim0, .of_isDeltaZero .falsum, fun v => by
+      simp only [Formula.realize_bot, iff_false]
+      rintro ⟨R, -⟩
+      exact Empty.elim R.2⟩
+  · exact ⟨0, ⊤, Fin.elim0,
+      .of_isDeltaZero BoundedFormula.isDeltaZero_top, fun v => by
+      simp only [Formula.realize_top, iff_true]
+      rintro ⟨R, -⟩
+      exact Empty.elim R.2⟩
+
+/-- §4.2, Check: every element of `A` is the code of a constant, so no element of `A` is left for
+a fresh symbol, and an extension agreeing with the exhaustive coding cannot code a Henkin
+constant in `A`. -/
+theorem exhaustiveCoding_surjective (A : ZFSet.{0}) (x : A) :
+    ∃ c : Σ n, (AllConstants A).Functions n, (exhaustiveCoding A).funCode c = x.1 :=
+  ⟨⟨0, x⟩, rfl⟩
+
+/-- §4.2: the **retagged coding** of `L[[ℕ]]`. The symbols of `L` are retagged `(0, κ s)` and the
+`k`-th Henkin constant is coded `(1, k)`. An extension agreeing with `κ` on the symbols of `L`
+need not exist: `exhaustiveCoding` uses every element of `A` as a code. -/
+noncomputable def SymbolCoding.withConstants (κ : SymbolCoding L) : SymbolCoding (L[[ℕ]]) where
+  funCode
+    | ⟨n, Sum.inl f⟩ => pair (natCode 0) (κ.funCode ⟨n, f⟩)
+    | ⟨0, Sum.inr c⟩ => pair (natCode 1) (natCode c)
+    | ⟨_ + 1, Sum.inr c⟩ => PEmpty.elim c
+  relCode
+    | ⟨n, Sum.inl R⟩ => pair (natCode 0) (κ.relCode ⟨n, R⟩)
+    | ⟨_, Sum.inr R⟩ => Empty.elim R
+
+/-- §4.2: the retagged coding is admissible when `κ` is: the tags are `Δ₀`, and every finite
+ordinal lies in an admissible set, so `ω ∈ A` is not needed. -/
+theorem IsAdmissibleLanguage.withConstants {A : ZFSet.{0}} (hA : IsAdmissible A)
+    {κ : SymbolCoding L} (hL : IsAdmissibleLanguage A κ) :
+    IsAdmissibleLanguage A κ.withConstants := by
+  sorry
+
+/-- §4.2: the translation of codes along `L →ᴸ L[[ℕ]]` preserves membership in the fragment: the
+code of the image of `φ` lies in `A` iff the code of `φ` does. The translation and its inverse on
+codes are `Σ`-recursive in `A`. -/
+theorem code_onBoundedFormulaInf_mem_iff {A : ZFSet.{0}} (hA : IsAdmissible A)
+    {κ : SymbolCoding L} (hL : IsAdmissibleLanguage A κ) {n : ℕ} (φ : L.BoundedFormulaω Empty n) :
+    code κ.withConstants ((L.lhomWithConstants ℕ).onBoundedFormulaInf φ) ∈ A ↔ code κ φ ∈ A := by
+  sorry
+
 /-- §4.3: the finitary **logical axioms** of the calculus: the propositional axioms of implication
 and falsum, instantiation at a term, the vacuous-quantifier axiom that encodes nonempty domains,
 and the equality axioms. -/
@@ -655,6 +777,18 @@ theorem InternalDerives.deduction {A : ZFSet.{0}} (hA : IsAdmissible A) {S : Set
     {σ : L.Sentenceω} (hσ : code κ σ ∈ A) {n : ℕ} {x : ZFSet.{0}}
     (h : InternalDerives κ A (insert (code κ σ) S) n x) :
     InternalDerives κ A S n (impCode (code κ (σ.castLE (Nat.zero_le n))) x) := by
+  sorry
+
+/-- §4.5: internal derivability transfers along the retagging of §4.2: the image of `φ` is
+internally derivable from the image of `T` for `κ.withConstants` iff `φ` is from `T` for `κ`. The
+translation on codes carries each rule to the same rule, and so does its inverse. -/
+theorem internalDerives_withConstants_iff {A : ZFSet.{0}} (hA : IsAdmissible A)
+    {κ : SymbolCoding L} (hL : IsAdmissibleLanguage A κ) {T : L.Theoryω} {n : ℕ}
+    {φ : L.BoundedFormulaω Empty n} :
+    InternalDerives κ.withConstants A
+        (code κ.withConstants '' (L.lhomWithConstants ℕ).onTheoryω T) n
+        (code κ.withConstants ((L.lhomWithConstants ℕ).onBoundedFormulaInf φ)) ↔
+      InternalDerives κ A (code κ '' T) n (code κ φ) := by
   sorry
 
 /-- §4.5: **internal derivations translate to external ones**. Over a countable transitive `A`

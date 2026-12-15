@@ -553,14 +553,18 @@ Ceti `FirstOrder.Language.Fragment`. Prove its closure fields from transitivity 
   without `ω ∈ A`;
 - the fragment is closed under substitution of terms for bound variables, with codes computed by
   `Σ` recursion in `A`;
-- **the extended coding**: for admissible `A`, extend `κ` to a coding `κ⁺` of `L[[ℕ]]` that agrees
-  with `κ` on the symbols of `L` and codes the `k`-th Henkin constant by a set of `A` built from
-  `k` and distinct from the codes of `L`. Every finite ordinal is in `A`, so this needs no
-  `ω ∈ A`. Prove that `κ⁺` is admissible when `κ` is, and that the fragment of `κ⁺` contains
-  Tau Ceti's constant instances of the fragment of `κ`, each with finitely many Henkin constants.
+- **the retagged coding** `κ⁺ = κ.withConstants` of `L[[ℕ]]`: a symbol `s` of `L` gets the code
+  `(0, κ s)` and the `k`-th Henkin constant the code `(1, k)`. Every finite ordinal is in `A`, so
+  this needs no `ω ∈ A`. A coding of `L[[ℕ]]` that agrees with `κ` on the symbols of `L` need not
+  exist: `κ` may use every element of `A` as a code. Prove that `κ⁺` is admissible when `κ` is;
+  that the translation along `L →ᴸ L[[ℕ]]` preserves membership in the fragment in both
+  directions, the translation of codes and its inverse being `Σ`-recursive in `A`; and that the
+  fragment of `κ⁺` contains Tau Ceti's constant instances of the fragment of `κ`, each
+  with finitely many Henkin constants.
 
-*Needs:* Tau Ceti `FirstOrder.Language.Fragment`,
-`FirstOrder.Language.BoundedFormulaInf.substBounds`, `FirstOrder.Language.Fragment.instances`;
+*Needs:* Mathlib `FirstOrder.Language.lhomWithConstants`; Tau Ceti
+`FirstOrder.Language.Fragment`, `FirstOrder.Language.BoundedFormulaInf.substBounds`,
+`FirstOrder.Language.Fragment.instances`, `FirstOrder.Language.LHom.onBoundedFormulaInf`;
 §§1.4, 4.1.
 
 **Checks.**
@@ -569,6 +573,11 @@ Ceti `FirstOrder.Language.Fragment`. Prove its closure fields from transitivity 
   fragment iff each of its conjunctions and disjunctions has finitely many distinct member codes.
   The fragment is not the first-order formulas: `⋀_k φ` with every conjunct equal to `φ` has the
   code of `⋀ {φ}`, which is in `V_ω`.
+- The **exhaustive coding** of the language with one constant for each element of `A`, each
+  constant coded by the element it names, is admissible for admissible `A`: "`x` codes a constant
+  of arity `n`" is "`n` has no members", which is `Δ₀`. It leaves no element of `A` for a fresh
+  symbol, so the Henkin constants need retagging. Proved in `Suggested.lean`
+  (`isAdmissibleLanguage_exhaustiveCoding`, `exhaustiveCoding_surjective`).
 
 ### 4.3 The external calculus
 
@@ -634,7 +643,10 @@ Jensen's rule (p. 20) and of the external rule (§4.3). Prove:
   and the premises are aligned by §4.3;
 - **internal deduction theorem**: for admissible `A`, if `x` is derivable from `S` and the code of
   `σ`, then the code of `σ → x` is derivable from `S`;
-- **constant generalization**: for the extended coding of §4.2, if a Henkin constant `c` occurs
+- **retagging preserves derivability**: the translation of §4.2 along `L →ᴸ L[[ℕ]]` preserves
+  internal derivability in both directions, from the image of a theory for `κ⁺` to the theory for
+  `κ` and back, each rule going to the same rule;
+- **constant generalization**: for the retagged coding of §4.2, if a Henkin constant `c` occurs
   neither in the codes of `S` nor in `ψ`, and `ψ(c)` is internally derivable from `S`, so is
   `∀ v, ψ(v)`. Replacing `c` by a fresh slot is a `Σ`-recursive map on codes in `A` that carries
   each rule to the same rule;
@@ -691,20 +703,25 @@ Prove, for `A` countable and admissible:
 
 Route for the theorem. Jensen argues through the Lindenbaum algebra and Rasiowa–Sikorski; the route
 here goes through Tau Ceti's model existence. Pass to a countable representative of `T` (§4.1).
-Code the sentences of `L[[ℕ]]` by the extended coding `κ⁺` of §4.2, under which the Henkin
-constants are coded in `A` apart from the symbols of `L`. The sets `T' ∪ {¬φ'} ∪ s`, with `T'`
+Code the sentences of `L[[ℕ]]` by the retagged coding `κ⁺` of §4.2, which codes the Henkin
+constants in `A` apart from the retagged symbols of `L`. The sets `T' ∪ {¬φ'} ∪ s`, with `T'`
 and `φ'` the images in `L[[ℕ]]` and `s` a finite set of sentences in the constant instances of
 `L_A`, from which `⊥` is not internally derivable for `κ⁺`, form a consistency property. Its `⋁`
 clause is one internal `⋁` elimination over the set `u ∈ A` of the codes of the disjuncts, which
 is in `A` by transitivity; no collection is needed. Its counterexample clause uses constant
 generalization (§4.5). Apply `FirstOrder.Language.ConsistencyProperty.model_existence`, and return
-from `κ⁺` to `κ` by replacing the Henkin constants with fresh slots, a `Σ`-recursive (so `Δ₁`)
-map on codes in `A` that commutes with internal derivability.
+from `κ⁺` to `κ` by replacing the Henkin constants with fresh slots and undoing the retagging, a
+`Σ`-recursive (so `Δ₁`) map on codes in `A` that commutes with internal derivability (§§4.2,
+4.5).
 
-Route for `A`-finiteness, after Jensen's Lemma 1: show the codes with a proof object in `A` are
-closed under the rules. For a rule over `u ∈ A`, collect *verified* proof objects of the premises
-with their `Δ₀` witnesses by `Σ` collection, separate them by `Δ₀` separation, concatenate them
-along an ordinal by `Σ` recursion, and add one stage.
+Route for `A`-finiteness, after Jensen's Lemma 1 (p. 21): show the codes with a proof object in
+`A` are closed under the rules. For a rule over `u ∈ A`, collect *verified* proof objects of the
+premises with their `Δ₀` witnesses by `Σ` collection, and separate the set `w` of them by `Δ₀`
+separation. Take an ordinal `α ∈ A` bounding their domains and combine them stagewise: `p*(i)` is
+the union of the `p(i)` over `p ∈ w` with `i ∈ dom p`, for `i < α`, and `p*(α)` holds the
+conclusion alone. A premise proved at stage `i` of its own proof object stays at stage `i`, so
+every pair of `p*` below `α` is justified as before, and the conclusion follows by one inference
+from pairs at earlier stages. This needs no concatenation and no recursion on the premises.
 
 *Needs:* Tau Ceti `FirstOrder.Language.ConsistencyProperty`,
 `FirstOrder.Language.ConsistencyProperty.model_existence`, `FirstOrder.Language.Fragment.instances`;
