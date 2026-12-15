@@ -424,8 +424,9 @@ continuous functions on J. For k ≥ ℓ in I and x ≤ y in J, the last passage
 
     f[(x, k) → (y, ℓ)] = sup Σ_(i=ℓ)^k [f_i(t_(i−1)) − f_i(t_i)],
 
-the supremum over x = t_k ≤ t_(k−1) ≤ ⋯ ≤ t_(ℓ−1) = y (DOV (1); Dau23 (13)). Line i is used on
-[t_i, t_(i−1)]. Equivalently it is the supremum over all nonincreasing càdlàg π : [x, y] → ⟦ℓ, k⟧
+the supremum over x = t_k ≤ t_(k−1) ≤ ⋯ ≤ t_(ℓ−1) = y (Dau23 (13); DOV (1) is the same value for
+x < y, written with prescribed endpoint values). Line i is used on [t_i, t_(i−1)]. Equivalently
+it is the supremum over all nonincreasing càdlàg π : [x, y] → ⟦ℓ, k⟧
 of the increments of f_π along π, with jump times t_(i−1) = inf{r ∈ [x, y] : π(r) < i}, and
 t_(i−1) = y when no such r exists (Dau23 (13)); no endpoint values are prescribed. Brownian last
 passage percolation is the case where the f_i, i ∈ ℤ≥1, are independent two-sided standard
@@ -441,7 +442,7 @@ and vanish at 0.
 - **Composition.** f[(x, k) → (z, m)] ≥ f[(x, k) → (y, j)] + f[(y, j) → (z, m)] for x ≤ y ≤ z and
   k ≥ j ≥ m. So ((x, k), (y, ℓ)) ↦ f[(x, k) → (y, ℓ)], set to −∞ when k < ℓ or x > y, is a
   directed metric of negative sign on J × I (its diagonal values are f_k(x) − f_k(x) = 0), the
-  semidiscrete metric of DV21 (1.2).
+  semidiscrete metric of DV21 Example 1.5, with (1.2) the length of a path.
 - **Recursion.** For k > m, f[(x, k) → (z, m)] = max over y ∈ [x, z] of
   f[(x, k) → (y, m + 1)] + f_m(z) − f_m(y): the last segment runs on line m from y to z.
 - **Continuity.** The value is unchanged by f_i ↦ f_i + c_i, and
@@ -469,7 +470,8 @@ and vanish at 0.
 ### Examples
 
 - The Dirichlet metric and the reverse triangle inequality along a straight segment, with equality.
-- Last passage across linear functions, and the semidiscrete metric of DV21 (1.2).
+- Last passage across linear functions, and the semidiscrete metric of DV21 Example 1.5, with (1.2)
+  the length of a path.
 
 ### Dependencies
 
@@ -1195,7 +1197,7 @@ Z(x, s; t, ∗) = ∫ Z(x, s; y, t) dy.
 The consistency of these densities rests on positivity and the Chapman–Kolmogorov identity of Z
 (AKQ Theorem 3.1, for the field whose sections lie in the weighted second-moment class of 7.1), so
 the polymer is a predicate on a random measure and its existence stays outside, as does its
-description as a Gaussian multiplicative chaos over Brownian bridges (QRV Theorem 3).
+description as a Gaussian multiplicative chaos over Brownian bridges (QRV Theorem 4 and (15)).
 
 *Needs:* 7.1, and 2.1 and 5.1 for the Checks; StochasticCalculus §1.4; Tau Ceti
 `TauCeti.standardBrownianBridgeMeasure`; Mathlib `ContinuousMap.borel_eq_iSup_comap_eval`.
@@ -1285,7 +1287,8 @@ Brownian Gibbs property of the Airy line ensemble; the existence of weakly order
 geodesic networks; uniqueness of the Robin kernel as the solution of its boundary value problem
 and its positivity; agreement of Wick-ordered and Itô solutions (QRV Theorem 4); basis
 independence of Wick-ordered solutions (QRV Theorem 2); the randomized-shift description of the
-polymer (QRV Theorem 3); independence of the crossover law from the position; stationarity of the
+polymer (QRV Theorem 4 and (15)); independence of the crossover law from the position;
+stationarity of the
 Hariya–Yor law (BCY Theorem 1.8); and all fluctuation, scaling-limit and large-deviation results.
 Also outside: the half-line open KPZ equation, whose Robin heat kernel on [0, ∞) needs its own
 construction, and Gaussian multiplicative chaos over path measures.
