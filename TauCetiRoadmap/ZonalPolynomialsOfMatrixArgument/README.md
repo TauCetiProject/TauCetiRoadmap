@@ -916,11 +916,11 @@ box of row `k`, and let the column lengths agree, `κ′ᵣ = μ′ᵣ`, for the
 
 This is Koev and Edelman's (3.10), p. 838, and it updates the coefficients along a chain of
 partitions one box at a time. Their Lemma 3.2 prints the column condition for `r ≤ k − 1`; the range
-that the proof uses, and that makes the formula true, is `r < μ_k`. The route is theirs: in the
-quotient of the two products (3.9) of `branchCoeff` every hook cancels except those of the boxes in
-row `k` and in the column of the removed box, and the column condition makes the boxes of row `k` to
-the left of the removed box carry the upper hook in both products. The cost of the resulting
-algorithm is outside this roadmap.
+of the columns in the products of their proof, which makes the formula true, is `r < μ_k`. The route
+is theirs: in the quotient of the two products (3.9) of `branchCoeff` every hook cancels except
+those of the boxes in row `k` and in the column of the removed box, and the column condition makes
+the boxes of row `k` to the left of the removed box carry the upper hook in both products. The cost
+of the resulting algorithm is outside this roadmap.
 
 *Proof route.* 6.1 with `C_κ = α^|κ| |κ|!/(c_κ c′_κ) J_κ`, from 4.1 and `J = c P`.
 
@@ -956,9 +956,9 @@ algorithm is outside this roadmap.
   (3.3), the trace normalization and positivity (4.2), the product arguments (4.4), the averaging
   identity (5.1), the binomial coefficients and series (5.2, 5.3) and the Laplace integral (5.4)
   for the Bessel functions of matrix argument, the Hankel transform and the Laguerre polynomials.
-- MatrixVariateDistributionsAndLatentRoots uses the bound (3.3), the averaging identity
-  (5.1), the Laplace integral (5.4) and the positivity and rank criterion (4.2) for noncentral
-  Wishart and latent-root laws.
+- MatrixVariateDistributionsAndLatentRoots uses the bound (3.3), the positivity and rank
+  criterion (4.2) and the Laplace and beta integrals (5.4, 5.5) for noncentral Wishart laws, beta
+  laws and latent-root laws.
 
 ## Scope and ownership
 
@@ -1051,7 +1051,7 @@ polynomials, the closed branching coefficients and their zonal form (Layer 6).
 - The local-compactness instance for matrices with finitely many rows and columns over a locally
   compact space (`TauCeti/Topology/Instances/Matrix.lean`): local compactness of `GL(m, 𝕜)` (2.1).
 
-### From GammaBetaAndLaplaceIntegralsOnMatrixCones
+### From [GammaBetaAndLaplaceIntegralsOnMatrixCones][GammaBeta]
 
 - *Conventions*: the carrier, cone, determinant, leading minors, generalized and scalar powers,
   pairing and inverse (verbatim copies).
@@ -1163,3 +1163,5 @@ The locators refer to these editions; page numbers are printed page numbers.
 - R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982.
 - A. Takemura, *Zonal Polynomials*, IMS Lecture Notes–Monograph Series 4, Institute of
   Mathematical Statistics, 1984.
+
+[GammaBeta]: ../GammaBetaAndLaplaceIntegralsOnMatrixCones/README.md
