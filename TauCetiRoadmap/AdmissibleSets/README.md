@@ -77,9 +77,10 @@ Layer 7 proves Nadel's bound.
   symbols, so it is a `FirstOrder.Language.{1, 0}`. Layers 4–6 are stated for
   `FirstOrder.Language.{u, v}`; Layer 7 uses `FirstOrder.Language.{0, 0}`.
 - **Higher recursion theory.** `ω₁ᶜᵏ`, `ω₁^Y`, `Σ¹₁`, `Π¹₁`, `Δ¹₁` (lightface, with witnesses in
-  Baire space), `O`, `H_a` and `HYP` are those of HigherRecursionTheory (§§1.2, 2.1, 2.4, 3.2,
-  5.3 there). `ω₁^Y` is the supremum of the order types of the well-orders of `ℕ` computable from
-  `Y` (HigherRecursionTheory §2.4, relativized).
+  Baire space, and relativized by joining an oracle), `O^Y`, `H_a` and `HYP` are those of
+  HigherRecursionTheory (§§1.2, 2.1, 2.4, 3.2, 5.3 there). There `ω₁^Y` is defined by notations
+  relative to `Y`; §3.4 proves that it is the supremum of the order types of the well-orders of
+  `ℕ` computable from `Y`.
 - **Locators.** Barwise is cited by chapter and section of *Admissible Sets and Structures*.
   Jensen is cited by chapter, lemma and printed page of his Singapore lectures, *Subcomplete
   Forcing and L-Forcing*, Chapters 0–2. Marks, Montalbán and Marker are the lecture notes listed
@@ -465,19 +466,32 @@ parameters.
 
 ### 3.4 Relativization
 
-Prove §§3.1–3.3 relative to every real `a ⊆ ω`: `ω₁^a` is the least ordinal above `ω` admissible
-in `a`, `L_{ω₁^a}[a] ∩ 𝒫(ω) = HYP(a)`, and `Π¹₁(a)` is `Σ` over `L_{ω₁^a}[a]`. The proofs are
-those of §§3.1–3.3 with `a` as oracle and as the predicate of `set⁺`, using HigherRecursionTheory
-§§1.2–1.3, 2.4, 5.3, 6.1 and 6.3 relative to the oracle `a`.
+HigherRecursionTheory relativizes notations, `O^Y`, the hierarchy `H^Y_a` and Kleene's theorem to
+an oracle (§§2.1–3.2, 5.3 there), states Spector–Gandy's first two steps for an oracle `Y` (§6.1
+there), and states the Gandy basis theorem relative to a real `p` (§8.4 there, *Relativization*).
+Its §2.4 identifies `ω₁ᶜᵏ` with the supremum of the computable well-orders only for the empty
+oracle. Prove, for every real `a ⊆ ω`:
 
-*Needs:* HigherRecursionTheory §§1.2–1.3, 2.4, 5.3, 6.1, 6.3; §§2.1–2.3, 3.1–3.3.
+- `ω₁^a` is the supremum of the order types of the `a`-computable well-orders of `ℕ`, and of the
+  ranks of the `a`-computable well-founded trees: the proof of HigherRecursionTheory §2.4 with
+  `φ^a_e` in place of `φ_e` throughout;
+- Kleene normal form relative to `a`: a `Π¹₁(a)` set is `{n | T_n` is well-founded`}` for an
+  `a`-computable sequence of trees, by HigherRecursionTheory §1.3 with `a` joined to the witness
+  as in its §1.2;
+- §§3.1–3.3 relative to `a`: `ω₁^a` is the least ordinal above `ω` admissible in `a`,
+  `L_{ω₁^a}[a] ∩ 𝒫(ω) = HYP(a)`, and `Π¹₁(a)` is `Σ` over `L_{ω₁^a}[a]`. The proofs are those of
+  §§3.1–3.3, with `a` as oracle and as the predicate of `set⁺`, the two bullets above, and the
+  relativized results of HigherRecursionTheory just listed.
+
+*Needs:* HigherRecursionTheory §§1.2–1.3, 2.1–2.4, 3.1–3.2, 5.3, 6.1, 8.4; §§2.1–2.3, 3.1–3.3.
 
 **Checks.**
 
 - If `a` computes a well-order of type at least `α`, then no `β` with `ω < β ≤ α` is admissible in
-  `a`, since `ω₁^a > α`. Marker, Definition 9.37 and its footnote (p. 120), defines admissibility
-  of countable ordinals through the ordinals `ω₁^z` and records Sacks's theorem that this agrees
-  with `L_α ⊨ KP`.
+  `a`, since `ω₁^a > α`.
+- Marker, Definition 9.37 and its footnote (p. 120), calls a countable ordinal admissible when it
+  is some `ω₁^z`, and records Sacks's theorem that this agrees with `L_α ⊨ KP`. The agreement
+  holds above `ω` only: `ω` is admissible (§2.2) and below every `ω₁^z`.
 
 ### Examples
 
@@ -1080,11 +1094,13 @@ Outside this roadmap:
 - §1.2 (`Σ¹₁`, `Π¹₁`, `Δ¹₁` with Baire-space witnesses), §1.3 (Kleene normal form), §2.1 (`O`),
   §2.2 (the c.e. relation `<*`), §2.3 (effective transfinite recursion), §2.4 (`ω₁ᶜᵏ` and `ω₁^Y`,
   with the computable well-orders and the ranks of computable well-founded trees), §2.6 (`O` is
-  not `Σ¹₁`), §§3.1–3.2 (the hierarchy `H_a`), §§5.1–5.2 (Kleene's theorem), §5.3
-  (relativization), §6.1 (Spector–Gandy), §6.3 (the Gandy basis theorem), §9.1 (computable
-  infinitary formulas), §9.3 (Barwise–Kreisel), §§9.4–9.5 (the effective Nadel bound and the
-  Harrison order attaining it), §9.6 (comparison of rank conventions), each relative to an oracle
-  where §3.4 needs it.
+  not `Σ¹₁`), §§3.1–3.2 (the hierarchy `H_a`), §4.2 (`Σ¹₁` bounding), §§5.1–5.2 (Kleene's
+  theorem), §5.3 (relativization), §6.1 (Spector–Gandy), §6.3 (the Gandy basis theorem), §8.4
+  (the results relativized to a real), §9.1 (computable infinitary formulas), §9.3
+  (Barwise–Kreisel), §§9.4–9.5 (the effective Nadel bound and the Harrison order attaining it),
+  §9.6 (comparison of rank conventions). Notations, `O^Y`, `H^Y_a` and `HYP(Y)` are stated there
+  for an oracle; the supremum form of `ω₁^Y` and Kleene normal form relative to a real are targets
+  of §3.4 here.
 - The prototype carries stand-ins `omega1CKRel`, `omega1CK`, `IsSigma11`, `IsDelta11` with these
   meanings; HigherRecursionTheory's declarations replace them.
 
