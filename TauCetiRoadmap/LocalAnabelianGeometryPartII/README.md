@@ -889,18 +889,22 @@ ramification ideals. Reduction modulo `p³` gives `𝒢/𝒢^{p³}C₃(𝒢) ≅
   `0 ≤ s < m`, `p^s a₁, p^s a₂ < v`, `p^s(a₁ + a₂) = γ`; for `γ ∉ ℕ`,
   `ℱ^{(v)}_γ = −Σ p^{n₁}a₁[Δ_{a₁n₁}, Δ_{a₂n₂}]` over `n₁ ≥ 0`, `n₂ ∈ ℤ`,
   `p^{n₁}a₁, p^{n₁}a₂ < v`, `p^{n₁}a₁ + p^{n₂}a₂ = γ`;
-- **Theorem** (the class-two case of [Abrashkin 2000, Thm. of §3.1] and
+- **Theorem** (the class-two case of [Abrashkin 2000, Thm. of §3.1] and of
   [Abrashkin 1998, Thms. A–B]): for `v ≥ 1`, `L^{(v)}_W = 𝓛^{(v)}_W mod C₃` is the smallest
   `σ`-invariant ideal of `L_W` containing every `ℱ^{(v)}_γ`, `γ ≥ v` (Prop. of §3.3, p. 148).
+  [Abrashkin 1998, Thm. B] writes the generators in another form: the `F_γ(v)`, summed over
+  `n₁ ≥ ⋯ ≥ n_s ≥ −N(v)` with `a_i ∈ A(v)`, together with the `D_{a0}` with `a ≥ (p − 1)v`.
 
 A route is that of [Abrashkin 1998, §§1–4], restricted to nilpotency class two. Its targets are:
 - the auxiliary field `K' = K(N*, r*)` (Prop. of §1.5, p. 865);
-- the criterion `L^{(v₀)} = J'_{qv₀ − b*}(X)` (Lemma and Prop. of §1.6, pp. 866–868);
+- the criterion `L^{(v₀)} = J'_{qv₀ − b*}(X)` for `0 < r* < v₀` (Lemma and Prop. of §1.6,
+  pp. 866–868; the proof uses `r* < v₀`, and §1.6 chooses `r*` so);
 - the stabilization in `N` of the ideals `𝓛_N(A, v₀)` (Prop. of §2.5, p. 871) and their left
   continuity (§2.6);
 - the estimates of §3 in the enveloping algebra;
 - the main theorem of §4 (p. 892) for epimorphisms onto finite Lie algebras of class `≤ 2`, by
-  induction on the exponent and descending induction on `v`, with Props. of §§4.2–4.4.
+  induction on the exponent and the nilpotency class (§4.1, through the projections to
+  `L/p^M L` and `L/C_{s₀}(L)`) and descending induction on `v`, with Props. of §§4.2–4.4.
 
 Class two is enough for every statement of this roadmap.
 
@@ -1033,7 +1037,8 @@ fields.
 - a **triple** `(R, M, ε)` is a truncated valuation ring with perfect residue field, a free
   rank-one `R`-module `M`, and an epimorphism `ε : M → 𝔪_R`. Its class depends only on `R`;
 - `Tr_e(F) = (𝒪_F/𝔪^e, 𝔪/𝔪^{e+1}, ε)`, with `𝔪/𝔪^{e+1}` free of rank one over `𝒪_F/𝔪^e`,
-  and `Tr_e(F)^× ≅ F^×/(1 + 𝔪^e)`;
+  and `Tr_e(F)^× ≅ F^×/(1 + 𝔪^e)`; every triple `(R, M, ε)` is isomorphic to `Tr_{lg R}(F)` for
+  some `F` (1.2);
 - the category `𝒯` of triples, with morphisms `(r, φ, η)` and the ramification index `r`, and
   the notions flat, finite, étale and totally ramified (1.4);
 - Example 1.4.1: a finite extension `E/F` of ramification index `r` gives
@@ -1049,12 +1054,15 @@ fields.
   `Gal(E₁/F)^f = 1` (condition `C^f`, Serre's upper numbering);
 - it is stable under Galois closure, subextensions and composita, and corresponds to the fixed
   field of `G_F(f)`;
-- Prop. 1.5.1: for `0 < f ≤ e` and `E/F` totally ramified, `E/F` satisfies `C^f` iff the
-  Newton polygon function `n_b` of the reduced Eisenstein data satisfies `n_b(r) < r(f + 1)`;
-- Prop. A.6.1: the equivalent forms of `C^f` through `ψ_{E/F}` of
-  RamificationOfCompleteDiscretelyValuedFields §4a.2 and the root distances, for `E/F` not
-  necessarily Galois. Its overlap with PadicExtensionFamilies 2.2 (upper breaks of a
-  non-Galois extension) is read through that section.
+- Prop. 1.5.1: for `0 ≤ f ≤ e` and `E/F` totally ramified of degree `r`, `E/F` satisfies `C^f`
+  iff `ñ_T(r) < r(f + 1)`, where `n_T` is the Newton polygon function of the `b_i` of 1.5 (the
+  coefficients of `P(X + x)`, reduced into `T = Tr_{re}(E)`) and `ñ_T` its extension to
+  `[0, r]`, linear on `[r − 2, r]`;
+- Prop. A.6.1: the equivalent forms of `C^f` through `φ_{E/F}`, the inverse of `ψ_{E/F}` of
+  RamificationOfCompleteDiscretelyValuedFields §4a.2 (A.6.1 (iii)), and through the root
+  distances (A.6.1 (iv)), for `E/F` not necessarily Galois. Its overlap with
+  PadicExtensionFamilies 2.2 (upper breaks of a non-Galois extension) is read through that
+  section.
 
 ### 10.3 The equivalence
 
@@ -1066,31 +1074,33 @@ fields.
 - the functor `T : (ext F)^e → (ext Tr_e F)^e`, `E ↦ Tr_{re}(E)` with `r = e(E/F)`
   (Example 1.4.1), on morphisms through their classes;
 - **Theorem 2.8**: `T` is an equivalence of categories;
-- Cor. 2.9 (reduction to `f < e`), Cor. 2.10.1 and Cor. 2.10.2 (automorphisms and the
-  relative form).
+- Cor. 2.9: for an integer `1 ≤ f ≤ e` and `S̄` the reduction of `S` mod `𝔪^f` (1.4.2),
+  reduction mod `𝔪^{rf}` is an equivalence from the objects of `(ext S)^e` satisfying `C^f` to
+  `(ext S̄)^f`;
+- Cor. 2.10.1 (the relative form: for `T` in `(ext S)^e` of ramification index `r`, the objects
+  of `(ext T)^{re}` satisfying `C^{ψ_{T/S}(e)}` form a category equivalent to `(ext S)^e/T`) and
+  Cor. 2.10.2 (automorphisms).
 
 ### 10.4 Compatibilities
 
 [Deligne 1984, 1.5.3–1.5.4 and §§3.1–3.5]. For `F'`, `F''` and `u : Tr_e(F') ≅ Tr_e(F'')`, the
 equivalence `U_u : (ext F')^e ≃ (ext F'')^e`. The targets:
-- corresponding extensions have the same ramification index and
-  `ψ_{E'/F'}(e) = ψ_{E''/F''}(e)` (Construction 3.4.1, p. 142), and the same Herbrand
-  functions (1.5.3–1.5.4, pp. 131–132);
+- corresponding extensions have the same ramification index and the same Herbrand function,
+  `ψ_{E'/F'} = ψ_{E''/F''}` (Construction 3.4.1, p. 142, from 1.5.3–1.5.4, pp. 132–133);
 - Construction 3.4.1: the canonical `Tr_{e(1)}(E') ≅ Tr_{e(1)}(E'')`, `e(1) = ψ_{E'/F'}(e)`,
   with `e ≤ e(1) ≤ re` (3.4.2) and its functoriality 3.4.3–3.4.5 (norms and traces);
 - **3.5** (p. 144): an isomorphism, unique up to inner automorphisms,
   `G_{F'}/G_{F'}(e) ≅ G_{F''}/G_{F''}(e)`, and its abelianized form 3.5.2;
 - **the filtration**: for real `0 < f ≤ e`, the isomorphism of 3.5 carries `G_{F'}(f)/G_{F'}(e)`
-  onto `G_{F''}(f)/G_{F''}(e)`. Deligne states neither this nor the corresponding fact for
-  Herbrand functions in this form, and equal Herbrand functions alone give only `|G^v|`, not
-  the subgroup. The route has three steps:
-  - condition `C^f` is intrinsic to `Tr_e` (1.5.1, 1.5.4), so by 2.8, `U_u` restricts to
-    `(ext F')^f ≃ (ext F'')^f`;
+  onto `G_{F''}(f)/G_{F''}(e)`. Deligne does not state this, and the equal Herbrand functions
+  of 3.4.1 alone give only `|G^v|`, not the subgroup. The route has three steps:
+  - condition `C^f` is intrinsic to `Tr_e` (1.5.4, and 2.1.1 (iii) from 1.5.1), so by 2.8,
+    `U_u` restricts to `(ext F')^f ≃ (ext F'')^f`, as in the proof of Cor. 2.9;
   - run 3.5 (a)–(c) with `Ω'_f`, the invariants of `G_{F'}(f)`, compatibly with
     `Aut Ω' → Aut Ω'_f`;
   - then 3.5.1 carries `G_{F'}(f)/G_{F'}(e)` onto `G_{F''}(f)/G_{F''}(e)`.
 
-  It is cited as "from 1.5.1, 1.5.4, 2.8 and the proof of 3.5";
+  It is cited as "from 1.5.4, 2.1.1 (iii), 2.8 and the proof of 3.5";
 - for an `E ∈ (ext F)^e` Galois over `F`, `Gal(E/F) = Aut^e(T(E)/Tr_e F)`, the automorphisms in
   `(ext Tr_e F)^e` [Abrashkin 2000, §6.3.2].
 
@@ -1187,7 +1197,8 @@ filtrations for `v ≤ a_K`. Then `ζ_M ∈ K'`, `e_{K'} = e_K`, `f_{K'} = f_K`,
 [Abrashkin 2000, p. 136]. For finite `L ⊆ K`, `v(K/L) = max{v : G_L(v) acts nontrivially on K}`, and
 `𝒜_M` is the set of finite extensions `K` of `ℚ_p(ζ_M)` with `v(K/ℚ_p(ζ_M)) < p^{M−1} − 1`. If
 `K ∈ 𝒜_M` and `K'` satisfy the hypothesis of 11.4, then `K' ≅ K`; in particular `K' ∈ 𝒜_M`. The
-proof is 11.4 and Krasner's lemma in Deligne's form [Deligne 1984, A.6.3], as the source cites it:
+proof is 11.4 and Krasner's lemma in Deligne's form [Deligne 1984, A.6.3–A.6.4] (the source
+cites A.6.3; that the nearest root lies in the field of the approximate root is A.6.4):
 an extension of `L = ℚ_p(ζ_M)` whose `𝒪_L`-algebra mod `π_L^{v(K/L)+1+ε}` is isomorphic to that
 of `K` (after twisting by `φ_M`) is isomorphic to `K`. Only the ramification of `K` enters: with
 `𝒪_K = 𝒪_L[θ]` and `g` the minimal polynomial of `θ`, the image `θ'` of `θ` has
@@ -1447,7 +1458,7 @@ needs Layers 7, 8 and 10 and FieldOfNorms 1.4, 2.2, 3.3.
 - P. Deligne, *Les corps locaux de caractéristique p, limites de corps locaux de caractéristique
   0*, in J.-N. Bernstein, P. Deligne, D. Kazhdan, M.-F. Vignéras, *Représentations des groupes
   réductifs sur un corps local*, Travaux en Cours, Hermann, Paris, 1984, 119–157 — §1 (1.1–1.5),
-  §2 (Def. 2.7, Thm. 2.8, Cors. 2.9–2.10), §3 (3.4–3.5), Appendix (A.6.1–A.6.3).
+  §2 (Def. 2.7, Thm. 2.8, Cors. 2.9–2.10), §3 (3.4–3.5), Appendix (A.6.1–A.6.4).
 - M. Lazard, *Groupes analytiques p-adiques*, Publ. Math. IHÉS **26** (1965), 5–219 — the
   completed group algebra of a free pro-`p` group.
 - H. Koch, *Galoissche Theorie der p-Erweiterungen*, Deutscher Verlag der Wissenschaften and
