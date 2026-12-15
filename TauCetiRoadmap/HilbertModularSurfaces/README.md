@@ -954,7 +954,7 @@ of the imaginary quadratic order of discriminant `Δ` (ImaginaryQuadraticClassNu
 cardinality of `reducedForms |Δ|` restricted to primitive forms), and `a₄ = a₅ = a₆ = 0`. For
 `D ∈ {5, 8, 12}`: `D = 5`: `a₂ = a₃ = a₅ = 2`; `D = 8`: `a₂ = a₃ = a₄ = 2`; `D = 12`:
 `a₂ = 3`, `a₃ = 2`, `a₆ = 1`. (Prestel; van der Geer, Chapter I, §5. The worked examples check
-the `D ≡ 1 mod 4` row against 3.4 for every `D < 100`.) *Needs:* 3.4; ImaginaryQuadraticClassNumber H1.3–H1.4.
+the `D ≡ 1 mod 4` row against 3.4 for every `D < 100`.) *Needs:* 3.4; ImaginaryQuadraticClassNumber §§1.3–1.4.
 
 ### 3.7 Rotation factors
 
@@ -1127,7 +1127,7 @@ Cohen–Zagier manipulation of `B_{2,χ_D}` as a sum over representations `D = b
 `D = 5, 8, 12, 13, 17, 21, 24, 28, 29, 33, 37, 40, 41, 44`, by the displayed finite formulas on the finite sum.
 For a fundamental D > 1, the sum is positive and 60 times the sum is integral.
 The native predicate also admits D = 1; its sum is 0, so D > 1 is essential. *Needs:* Mathlib `DirichletCharacter.LFunction`,
-`hurwitzZeta_neg_nat`, `riemannZeta_neg_nat_eq_bernoulli`; ImaginaryQuadraticClassNumber H2.2.
+`hurwitzZeta_neg_nat`, `riemannZeta_neg_nat_eq_bernoulli`; ImaginaryQuadraticClassNumber §2.2.
 
 The Siegel-sum API includes rationality, the denominator bound 60, and strict positivity
 for fundamental D > 1 (Zagier 1976, §3, equation (17), formula for ζ_K(−1)).
@@ -1910,14 +1910,14 @@ Dependency graph: `0 → {1, 3}`, `1 → 2`, `{2, 3} → 4`, `5 ∥ {0,…,4}`, 
 | Proper discontinuity and neat subgroups of the component groups, the normal complex analytic structure of `Γ\X⁺`, finite analytic quotients | [ShimuraVarieties](../ShimuraVarieties/README.md) 0.4, 1.2, P.6 (HilbertModularForms supplies the groups and the action, not the quotient space) |
 | The normal analytic Baily–Borel quotient `Γ\(ℍ²)*`, its algebraization as a normal projective surface, the Koecher principle and boundary codimension | [ShimuraVarieties](../ShimuraVarieties/README.md) 2.5, 2.7, 2.8 |
 | Arithmetic cone systems and characteristic-zero toroidal charts at arbitrary compact open level; the Hilbert moduli specialization only under its tame hypotheses | ShimuraCompactifications §0.13, §§2.1–2.8; §§8.14–8.15, 8.23–8.25, 8.32–8.38, 8.56 |
-| The narrow class group `Cl⁺(R)`, its finiteness, the surjection `Cl⁺ → Cl` and its kernel (the image of the principal ideals, `1 → {±1}²/sgn(R^×) → Cl⁺ → Cl → 1`) | Tau Ceti `NumberField.NarrowClassGroup`, `toClassGroup_surjective`, `toClassGroup_ker`, `instFinite`, `card_eq_card_classGroup_mul_card_ker`; its identification with [GlobalNumberFields](../GlobalNumberFields/README.md) Layer 2's `RayClassGroup (narrowModulus F)` is Tau Ceti's `narrowEquivNarrowClassGroup` |
-| Narrow ray class groups `Cl⁺(𝔪)`; orders `NumberFieldOrder`, `Pic O`, conductors | [GlobalNumberFields](../GlobalNumberFields/README.md) Layer 2, Layer 11 |
+| The narrow class group `Cl⁺(R)`, its finiteness, the surjection `Cl⁺ → Cl` and its kernel (the image of the principal ideals, `1 → {±1}²/sgn(R^×) → Cl⁺ → Cl → 1`) | Tau Ceti `NumberField.NarrowClassGroup`, `toClassGroup_surjective`, `toClassGroup_ker`, `instFinite`, `card_eq_card_classGroup_mul_card_ker`; its identification with [GlobalNumberFields](../../Completed/GlobalNumberFields/README.md) Layer 2's `RayClassGroup (narrowModulus F)` is Tau Ceti's `narrowEquivNarrowClassGroup` |
+| Narrow ray class groups `Cl⁺(𝔪)`; orders `NumberFieldOrder`, `Pic O`, conductors | [GlobalNumberFields](../../Completed/GlobalNumberFields/README.md) Layer 2, Layer 11 |
 | Class numbers of imaginary quadratic orders `h(𝒪_f) = h(K) f/[𝒪_K^×:𝒪_f^×] ∏_{p∣f}(1 − χ_D(p)/p)` (the case `F = ℚ` of 3.4); `ζ_K(s) = ζ(s)L(s, χ_D)` for quadratic `K` on `Re s > 1` | [ImaginaryQuadraticClassNumber](../ImaginaryQuadraticClassNumber/README.md) H1.3, H1.4, H2.2 |
 | Intersection numbers on a smooth projective surface, adjunction, Riemann–Roch, Noether's formula `12χ = K² + c₂`, numerical equivalence, Hodge index | [SchemeAndStackFoundations](../SchemeAndStackFoundations/README.md) §§5.9–5.10 |
 | Hodge decomposition, Hodge symmetry `h^{p,q} = h^{q,p}` and `b₁ = 2h^{1,0}` on compact Kähler manifolds; the Kähler metric of a complex submanifold of `ℂPⁿ` | [ComplexKahlerGeometry](../ComplexKahlerGeometry/README.md) K6.1; K7.2 (Fubini–Study) and K6.0 (restriction to complex submanifolds) |
 | Free properly discontinuous holomorphic quotients and descent of maps | [ComplexManifolds](../ComplexManifolds/README.md) Milestone 4 |
 | The one-variable elliptic chart and cusp datum; the compact modular curve `X(1)` | [FuchsianOrbifolds](../FuchsianOrbifolds/README.md) Layers 1 and 3; 6.1 |
-| Toric fans, regular cones, the fan scheme and subdivisions | Tau Ceti `TauCeti/Geometry/Toric/Algebraic` and [AnalyticToricGeometry](../AnalyticToricGeometry/README.md) Layers 0, 2, 3 |
+| Toric fans, regular cones, the fan scheme and subdivisions | Tau Ceti `TauCeti/Geometry/Toric/Algebraic` and [AnalyticToricGeometry](../../Completed/AnalyticToricGeometry/README.md) Layers 0, 2, 3 |
 | Plumbing graphs and their intersection matrices | Tau Ceti `TauCeti.PlumbingGraph` |
 | Total positivity and the unit-square index | Tau Ceti `NumberField.IsTotallyPositive`, `NumberField.units_sq_index_eq` in `TauCeti/NumberTheory/NumberField/Units/ElementaryTwoQuotient.lean` |
 | Reduced irrationals and periodic minus cycles of narrow ideal classes of a real quadratic maximal order, with transport under change of representative | AutomorphicSpectralTheory §4.17a |
