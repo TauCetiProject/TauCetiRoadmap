@@ -182,7 +182,7 @@ def FamilySidonBound {K ι : Type*} [TopologicalSpace K] [CompactSpace K]
 abbrev SidonBound (Λ : Set ℤ) (C : ℝ≥0) : Prop :=
   FamilySidonBound (AddCircle.fourier (T := 1)) Λ C
 
-/-- A subset of integer frequencies inherits the same Sidon bound. -/
+/-- A check on the definition of a Sidon bound by restriction to a subset. -/
 theorem SidonBound.mono {Λ Γ : Set ℤ} {C : ℝ≥0} (h : SidonBound Γ C) (hΛ : Λ ⊆ Γ) :
     SidonBound Λ C :=
   fun n k hk hmem ↦ h n k hk (fun i ↦ hΛ (hmem i))
@@ -368,14 +368,6 @@ theorem defect_sqrt_intertwines {m n : ℕ} (T : Matrix (Fin m) (Fin n) 𝕜) (h
     T * CFC.sqrt (1 - T.conjTranspose * T) = CFC.sqrt (1 - T * T.conjTranspose) * T := by
   sorry
 
-/-- A reusable specialization of the native real comparison theorem. -/
-theorem real_gaussian_covariance_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {m n : ℕ} (x : Fin m → E) (y : Fin n → E)
-    (h : ∀ f : StrongDual ℝ E, ∑ i, |f (x i)| ^ 2 = ∑ j, |f (y j)| ^ 2) :
-    TauCeti.gaussianSecondMoment x = TauCeti.gaussianSecondMoment y :=
-  le_antisymm (TauCeti.gaussianSecondMoment_le_of_weakTwo_le x y fun f ↦ (h f).le)
-    (TauCeti.gaussianSecondMoment_le_of_weakTwo_le y x fun f ↦ (h f).ge)
-
 /-! ## 2.3 The cube and the circle -/
 
 /-- The p-th moment norm of x plus an independent fair sign times y for p > 0. -/
@@ -467,6 +459,14 @@ theorem phase_moment {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {n :
   sorry
 
 /-! ## 2.4 Moment comparison and Gaussian limits -/
+
+/-- The product-law norm for real signs equals the uniform sign-cube moment,
+including positive exponents below one. -/
+theorem lawNorm_rademacherMeasure {ι E : Type*} [Fintype ι] [DecidableEq ι]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {p : ℝ} (hp : 0 < p) (x : ι → E) :
+    lawNorm TauCeti.Probability.rademacherMeasure (ENNReal.ofReal p) x =
+      ENNReal.ofReal (TauCeti.rademacherMoment p x) := by
+  sorry
 
 /-- Cube hypercontractivity bounds moments of real-sign sums for 1 < p ≤ q. -/
 theorem sign_moment {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ}
