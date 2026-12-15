@@ -472,7 +472,7 @@ its H-set. Route (README §5.2): `T_n` is the halting tree of `c₂`, the progra
 so `n ∈ A` iff `T_n` is well-founded; `S_n` is the halting tree of `c₁`. The synchronous products
 `T_n × S_n` are all well-founded, and so is their sum `P`. The compiler of §2.5 bounds `P` by a
 notation `b₀`, and pairing with a path of `S_n` embeds `T_n` into `T_n × S_n` when `n ∈ A`. So
-`n ∈ A` iff `T_n` has rank at most `|b₀|`, which `bounded_tree_decision` decides from
+`n ∈ A` iff the code of `T_n` is in `WFLe |b₀|`, which `bounded_tree_decision` decides from
 `H ∅ (2^2^b₀)`. -/
 theorem uniform_delta11_subset_hyp :
     ∃ u : ℕ → ℕ × ℕ, Computable u ∧ ∀ (c₁ c₂ : Code) (A : Set ℕ),

@@ -705,10 +705,16 @@ Prove (Marks, Lemma 1.22 and Theorem 1.23):
 
 - Every computable set has this form with `α = 0`: take the one-node tree for members and the
   full tree for non-members.
+- The bound must be tested with `WFLe`, which includes well-foundedness, and not on
+  `Descriptive.Tree.rank` alone. Given a computable tree `T`, put a copy of `T` and a fixed
+  computable well-founded tree of rank greater than `ω` below two children of a fresh root. The
+  new tree has `Descriptive.Tree.rank` at most `ω` exactly when `T` is ill-founded, since an
+  ill-founded tree has rank `0`. So even on tree codes the test `rank (treeOf e) ≤ ω` is
+  `Σ¹₁`-hard.
 
 ### Examples
 
-- The set of codes of trees of rank at most `ω` is `Δ¹₁`.
+- `WFLe ω` is `Δ¹₁`.
 
 ### Dependencies
 
