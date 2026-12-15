@@ -9,9 +9,9 @@ Adiprasito–Huh–Katz (AHK) theorems, including nonrealizable matroids.
 
 | Input | Owner consumed |
 | --- | --- |
-| Matroids, flats, restriction/contraction, simplification and ranks | Mathlib Matroid API; MatroidOptimization |
+| Matroids, flats, restriction/contraction, simplification and ranks | Mathlib Matroid API; MatroidOptimization §3.1 |
 | Submodular set functions and Lovász extension | MatroidOptimization §§4.1–4.4 |
-| Characteristic polynomial and broken-circuit counts | TuttePolynomialAndArrangements §§2.1–2.2 |
+| Tutte and characteristic polynomials, independent-set and broken-circuit counts | TuttePolynomialAndArrangements §§1.1, 1.5, 2.1–2.2 |
 | Integral Chow ring, order-filter rings, pullback/Gysin maps, flip decomposition and Poincaré duality | MatroidZetaFunctions §2.2 |
 | Maximal-flag normalization and order-filter degree maps | This roadmap §3.1, constructed before the Hodge forms |
 | Full-filter flag cones | MatroidZetaFunctions §1.1; quotient-lattice comparison and unimodularity are proved in §1.1 below |
@@ -331,8 +331,90 @@ Whitney polynomial for every finite matroid and every coefficient index k≥1.
 Sources: AHK Lemmas 9.6–9.7, Proposition 9.8 and Theorem 9.9, pp. 58–60.
 This proves characteristic-coefficient log-concavity. It does not claim
 Mason's stronger ultra-log-concavity of independent-set numbers. Ordinary
-independent-set log-concavity via the separate Brylawski/Lenz construction
-is a possible extension, not an input or target in this roadmap.
+independent-set log-concavity follows through the separate Brylawski/Lenz
+coefficient bridge in §3.3; it is a downstream consequence, not an input
+to the Hodge induction or characteristic-coefficient theorem.
+
+### 3.3 Independent-set numbers and their generating polynomial
+
+For every finite matroid M on its actual ground set E, let r=rk(M) and
+`i_k(M)=#{I⊆E : I is independent, |I|=k}`. Construct
+`I_M(z)=Σ_(k=0)^r i_k(M)z^k` on the supplied finite-subset and
+independence carriers. Retain loops and the empty ground set. Prove
+ordinary log-concavity
+
+`i_(k−1)(M)i_(k+1)(M)≤i_k(M)²` for every k≥1,
+
+with `i_k=0` for k>r. Prove `i_0=1`, positivity for 0≤k≤r by
+subsets of a basis, no internal zeros and unimodality. This is ordinary
+log-concavity; no binomially normalized Mason inequality is asserted.
+
+**Exact matroid and coefficient bridge.** Adjoin a fresh element p and
+construct the free coextension `N=(M*+p)*` on `E⊔{p}`. Use the
+supplied dual and MatroidOptimization §3.1’s rank-function characterization
+to construct this matroid directly. Prove the specific
+rank construction and identities, for every X⊆E:
+
+`rk_N(X)=min(|X|,rk_M(X)+1)`,
+
+`rk_N(X∪{p})=rk_M(X)+1`.
+
+For a direct construction, verify the boundedness, monotonicity and
+submodularity of the specified rank function before applying
+MatroidOptimization §3.1; the displayed formulas are not an assumed
+opaque matroid witness. Prove `rk(N)=r+1` and that N is loopless,
+even when M has loops. If M is free, its dual has rank zero: the
+free-extension element is then a loop and N is free on `E⊔{p}`.
+Do not exclude this case by a positive-rank or generic-position premise.
+
+Reuse TuttePolynomialAndArrangements §2.1's actual Whitney formula
+for χ_N. Pair the terms indexed by X and X∪{p}. When X is
+dependent their exponents agree and their signs cancel. When X is
+independent their difference is
+`(−1)^|X|(t−1)t^(r−|X|)`. Group the remaining finite terms by
+cardinality to obtain the polynomial identity
+
+`χ_N(t)=(t−1)Σ_(k=0)^r (−1)^k i_k(M)t^(r−k)`.
+
+Cancel the nonzero factor t−1 in Z[t] against the supplied reduced
+characteristic identity. Thus the coefficients of that same actual
+`χ̄_N` are the independent-set counts with alternating signs; its
+top exponent is r because N has rank r+1. Apply §3.2's reduced
+characteristic log-concavity to this loopless N, then handle k≥r
+by the exact zero endpoint convention. No representability is required.
+Loops of M do not make `I_M` zero: applying the loopless Hodge
+statement directly to M would be an invalid shortcut.
+
+Compare the generating polynomial with the existing Tutte rank sum:
+`T_M(x,1)=Σ_(k=0)^r i_k(M)(x−1)^(r−k)` and `I_M(1)=T_M(2,1)`.
+The first formula is a polynomial identity, with the rank deficit retained;
+no negative-power substitution is needed. This comparison consumes the
+existing Tutte construction and independent-set count, rather than
+introducing another Tutte-polynomial owner.
+
+**Acceptance:** construct the actual N and prove every rank identity;
+prove the finite Whitney pairing, reduction and coefficient equality for
+the supplied polynomials; then derive every indexed inequality and the
+generating-polynomial comparisons. U_(r,n) gives `i_k=C(n,k)` for
+0≤k≤r; rank-zero matroids have only `i_0=1`. These are controls,
+not replacements for the universal construction and coefficient proof.
+
+*Needs:* §3.2; MatroidOptimization §3.1's generic rank characterization;
+Mathlib finite matroid dual/rank and basis carriers;
+TuttePolynomialAndArrangements §§1.1,1.5,2.1. The particular free-coextension
+rank and coefficient adapters are owned here; no backedge to the Hodge
+induction is introduced. Source: [AHK] Theorem 9.9(3) and its proof, printed p. 60,
+which cites Thomas Brylawski, *The broken-circuit complex*, Transactions
+of the American Mathematical Society 234 (1977), no. 2, 417–433,
+and Matthias Lenz, *The f-vector of a representable-matroid complex is
+log-concave*, Advances in Applied Mathematics 51 (2013), 543–545,
+DOI 10.1016/j.aam.2013.07.001. These are references given by AHK;
+the direct rank/Whitney route above supplies the specified comparison.
+Native targets: `indepCount` and `indepCount_log_concave`. The count uses
+all finite ambient subsets satisfying the native M.Indep predicate, which
+already forces containment in M.E; no ambient element outside the actual
+ground set contributes. The free-coextension construction and coefficient
+comparison are the preceding proof targets.
 
 ## Checks and native signatures
 
@@ -355,7 +437,8 @@ monomial-degree subspaces as interfaces to MatroidZetaFunctions §2.2,
 and Whitney's `charPoly` definition as an interface to
 TuttePolynomialAndArrangements §2.1. It states `hard_lefschetz`,
 `hodge_riemann`, `reduced_charPoly_coeff_eq_intersection`,
-`intersection_log_concave` and `charPoly_log_concave`.
+`intersection_log_concave`, `charPoly_log_concave` and
+`indepCount_log_concave`; `indepCount` supplies the independent-set count.
 `alpha_beta_independent` is a sanity check of the defining linear
 relations. Order-filter induction, specialized star-ring construction
 and the analytic signature adapters are the remaining construction targets.

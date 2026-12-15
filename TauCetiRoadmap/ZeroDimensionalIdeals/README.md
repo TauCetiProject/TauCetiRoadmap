@@ -38,7 +38,8 @@ semisimple endomorphisms and signatures of quadratic forms.
 
 Layer 1 proves the finiteness theorem and the count of points. Layer 2 defines the multiplicity
 of a point and proves the eigenvalue theorem, Stickelberger's formula and the joint eigenvectors.
-Layer 3 treats trace forms. Layer 4 proves the radical criterion and the formula for the
+Layer 3 treats trace forms over the reals and over arbitrary real closed fields.
+Layer 4 proves the radical criterion and the formula for the
 radical. Layer 5 characterises ideals with a shape lemma and proves the shape lemma with its
 linear change of coordinates.
 
@@ -220,9 +221,10 @@ the polynomial ring).
 ### 2.2 The eigenvalue theorem
 
 Prove `hasEigenvalue_lmul_iff`: if `K` is algebraically closed and `A` is finite-dimensional,
-then `μ` is an eigenvalue of `m_f` if and only if `μ = f(a)` for some point `a` of `I` (Cox (2020),
-Theorem 1.1, p. 1, statement only; Sturmfels (2002), Theorem 2.6, p. 17, in the joint form of 2.4).
-(Proved here.)
+then `μ` is an eigenvalue of `m_f` if and only if `μ = f(a)` for some point `a` of `I`.
+Cox (2020), Theorem 1.1, p. 1 (statement only), works over any base field and takes the
+points and eigenvalues over its algebraic closure. Sturmfels (2002), Theorem 2.6, p. 17,
+gives the joint form of 2.4. (Proved here.)
 
 Route. `μ` is an eigenvalue exactly when it lies in the spectrum of `m_f`
 (`Module.End.hasEigenvalue_iff_mem_spectrum`), that is, when `m_(f − μ)` is not invertible; since
@@ -250,8 +252,9 @@ then for every `f`
 
     (m_f).charpoly = ∏ᶠ a ∈ zeroLocus K I, (X − C (f a)) ^ pointMultiplicity I a
 
-(Cox (2020), Theorem 1.2 and formula (1.2), p. 1, statement only, with Cox's sign convention).
-(Proved here.)
+Cox (2020), Theorem 1.2 and formula (1.2), p. 1 (statement only), work over any base field
+with the points taken over its algebraic closure. Cox writes the formula for `det(m_f − X)`.
+See Conventions for the sign change to the monic characteristic polynomial. (Proved here.)
 
 Route. `A` is Artinian; its nilradical is nilpotent (`IsArtinianRing.isNilpotent_jacobson`), say
 of index `s`, and `IsArtinianRing.quotNilradicalPowEquivPi A s` splits `A` as the product of the
@@ -325,8 +328,8 @@ The trace form of a commutative `ℝ`-algebra `A` is Mathlib's `Algebra.traceFor
 Prove `sigPos_sigNeg_traceForm`: for a finite-dimensional commutative `ℝ`-algebra `A`, the trace
 form has `sigPos = r₁ + r₂` and `sigNeg = r₂`, where `r₁` and `r₂` are the numbers of maximal
 ideals `𝔪` of `A` with `dim A/𝔪` equal to `1` and to `2` (Cox (2020), Theorem 5.1, p. 8, proof
-p. 9, from the Stickelberger trace formula, Theorem 4.1, p. 6, proof pp. 6–7, after Scheja and
-Storch).
+p. 9, from the Stickelberger trace formula, Theorem 4.1, statement and proof on p. 6, after
+Scheja and Storch).
 
 Route. The residue fields `L_𝔪 = A/𝔪` are `ℝ` or `ℂ`. Cox's Theorem 4.1 gives
 `trace_A(m_α) = ∑ λ_𝔪 trace_(L_𝔪)(α mod 𝔪)` with `λ_𝔪 = dim A_𝔪 / [L_𝔪 : ℝ]`; a direct route
@@ -409,6 +412,44 @@ signature is `0` in both cases.
 `QuadraticForm.sigNeg_of_equiv_weightedSumSquares`; Tau Ceti `QuadraticForm.sigPos_lift_radical`,
 `QuadraticForm.sigNeg_lift_radical`.
 
+### 3.3 Weighted trace signatures over a real closed field
+
+Let `R` be an ordered real closed field and `A` a finite-dimensional commutative
+`R`-algebra. For `h ∈ A`, the quadratic form of
+`(Algebra.traceForm R A).compl₂ (Algebra.lmul R A h)` is
+`u ↦ trace(h u²)`. Prove that its signature is
+
+    #{φ : A →ₐ[R] R | φ(h) > 0} − #{φ : A →ₐ[R] R | φ(h) < 0}
+
+as an integer (`sigPos_sub_sigNeg_traceForm_compl₂_lmul`). The zero algebra and
+nonreduced algebras are included. For a finite polynomial quotient the algebra maps
+are the real points, by `Ideal.zeroLocusEquivAlgHom`. Over `ℝ` this specializes to §3.2.
+
+Extend the local-factor calculation of §§3.1–3.2. The maximal-ideal filtration
+of each local Artinian factor gives a positive integer multiple of the trace from
+its residue field, by additivity of trace in short exact sequences. Every finite
+residue field embeds into `R[i]` over `R`. If its image contains a nonreal
+`u + vi` then it contains `i`, so the residue field is `R` or `R[i]`. A real
+factor contributes the sign of the image of `h`. On the quadratic factor, write
+that image as `u + vi`; the matrix in the basis `1,i` has determinant
+`−4(u² + v²)` before multiplication by the positive weight. Its signature is
+zero both when the image vanishes and when the determinant is negative. The
+surjective residue map pulls these forms back with the same inertia indices.
+This is the signature assertion of Basu–Pollack–Roy, Theorem 4.100, pp. 151–152.
+
+*Needs:* §§3.1–3.2; Mathlib `IsRealClosed`, `Algebra.traceForm`,
+`IsArtinianRing.quotNilradicalPowEquivPi`; Tau Ceti
+`TauCeti.RealClosure.isAlgClosed_quadraticAlgebra`, `LinearMap.trace_eq_add_of_exact`,
+`Ideal.zeroLocusEquivAlgHom`, `QuadraticForm.sigPos_lift_radical`,
+`QuadraticForm.sigNeg_lift_radical`.
+
+**Checks.**
+
+- In `R[ε]/(ε²)` the signatures for `h = 1` and `h = ε` are one and zero,
+  respectively.
+- In `R[i]` the weighting element `i` gives one positive and one negative
+  square, hence signature zero.
+
 ### Examples
 
 - `ℝ[x]/(x² + 1) ≅ ℂ`: no real point; the trace form `diag(2, −2)` has signature `0`.
@@ -418,6 +459,7 @@ signature is `0` in both cases.
 ### Dependencies
 
 3.1 uses the decomposition of the route of 2.3 and Mathlib's signature. 3.2 uses the route of 3.1.
+§3.3 uses the trace calculation of §§3.1–3.2 and Tau Ceti's algebraic closedness of `R[i]`.
 
 ## Layer 4: the radical
 
@@ -494,7 +536,7 @@ is squarefree (`Squarefree.squarefree_of_dvd`). By 4.1, `J` is radical, and `I �
 - In positive characteristic `p / gcd(p, p′)` is not the squarefree part: over `𝔽₂`, `p = T²` has
   `p′ = 0`, so `p / gcd(p, p′) = 1`, while `rad p = T`; for `I = (x²) ⊆ 𝔽₂[x]` the formula with
   `rad` gives the radical `(x)`, the other would give the unit ideal.
-- In characteristic `0` the two agree: for Sturmfels's degree-8 eliminant
+- In characteristic `0` the two agree: for the degree-8 eliminant of Sturmfels (2002), §2.1, p. 14,
   `x⁸ + (6/25) x⁶ + (17/625) x⁴ + (8/15625) x²` both are
   `x⁷ + (6/25) x⁵ + (17/625) x³ + (8/15625) x`.
 - Perfectness is needed: for `(x² + t, y² + t)` over `𝔽₂(t)` the radicals of the minimal
@@ -646,6 +688,11 @@ the joint eigenvectors, the type of real trace forms and the count of real solut
 criterion and the radical formula, the characterisation of ideals with a shape lemma, the shape
 lemma and the linear change of coordinates, all stated above.
 
+For `A = R[X]/(f)` with `f ≠ 0`, §3.3 gives the signature clause of
+[RealRootCountingAndIsolation §4.3](../RealRootCountingAndIsolation/README.md#43-inertia-and-signature-over-a-real-closed-field)
+in the power basis of its §4.1. That roadmap also gives the individual inertia
+indices of the univariate Hermite matrix.
+
 Already in the libraries, and consumed rather than restated:
 
 - The Gröbner-basis theory of GroebnerGeometry G1 (Layer 1 in its sectioned form), proved in Tau
@@ -734,6 +781,10 @@ representations; every procedure that computes a Gröbner basis, a normal form o
 - `TauCeti/LinearAlgebra/QuadraticForm/Signature.lean`: `QuadraticForm.sigPos_lift_radical`
   (with its negative counterpart `QuadraticForm.sigNeg_lift_radical`), for the routes of 3.1 and
   3.2.
+- `TauCeti/FieldTheory/RealClosure/AlgebraicClosed.lean` supplies
+  `TauCeti.RealClosure.isAlgClosed_quadraticAlgebra` for §3.3.
+- `TauCeti/RingTheory/MvPolynomial/ZeroLocus.lean` supplies
+  `Ideal.zeroLocusEquivAlgHom` for the polynomial specialization of §3.3.
 - Named in the scope section and a Check, not used by a route:
   `TauCeti/Algebra/Polynomial/Sturm/Infinity.lean`, `TauCeti.Sturm.sum_sign_sturmSeq_univ`;
   `TauCeti/RingTheory/Norm/FullSetOfSections/Basic.lean`, `TauCeti.IsFullSetOfSections`,
@@ -747,14 +798,17 @@ representations; every procedure that computes a Gröbner basis, a normal form o
 
 ## References
 
+- S. Basu, R. Pollack, M.-F. Roy, [*Algorithms in Real Algebraic Geometry*](https://doi.org/10.1007/3-540-33099-2),
+  second edition, Springer, 2006, §4.6, Theorem 4.100, pp. 151–152.
+
 - B. Sturmfels, *Solving Systems of Polynomial Equations*, CBMS Regional Conference Series in
   Mathematics 97, AMS, 2002; the author's preprint at `math.berkeley.edu/~bernd/cbms.pdf`, whose
-  page numbers are those of the book: Chapter 2, Proposition 2.1 (p. 13), Theorem 2.2 (p. 14),
-  Proposition 2.3 and the sentence before it (p. 15), Proposition 2.5 (p. 16), Theorem 2.6 with
-  (2.5) (p. 17, proof pp. 17–18), Corollary 2.7 (p. 18), §2.4 with Theorem 2.8 and Corollary 2.9
-  (p. 20).
+  page numbers are those of the book: Chapter 2, Proposition 2.1 (p. 13), Theorem 2.2 and the
+  eliminant of example (2.1) (p. 14), Proposition 2.3 and the sentence before it (p. 15),
+  Proposition 2.5 (p. 16), Theorem 2.6 with (2.5) (p. 17, proof pp. 17–18), Corollary 2.7 (p. 18),
+  §2.4 with Theorem 2.8 and Corollary 2.9 (p. 20).
 - D. A. Cox, *Stickelberger and the Eigenvalue Theorem*, arXiv:2007.12573v3 (2020): Theorems 1.1
-  and 1.2 with (1.2) (p. 1), (1.3) (p. 2), Theorem 4.1 (p. 6, proof pp. 6–7), Corollary 4.2
+  and 1.2 with (1.2) (p. 1), (1.3) (p. 2), Theorem 4.1 (statement and proof p. 6), Corollary 4.2
   (p. 7), Theorem 5.1 (p. 8, proof p. 9), Corollary 5.2 (p. 9), Theorem 5.3 (pp. 9–10).
 - D. A. Cox and C. D'Andrea, *Subresultants and the Shape Lemma*, arXiv:2112.10306v2 (2023):
   Example 1.1 (p. 1), Lemma 2.1 (p. 6), Lemma 2.2 (pp. 6–7).
