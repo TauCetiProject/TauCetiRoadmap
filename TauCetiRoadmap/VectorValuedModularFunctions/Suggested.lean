@@ -138,7 +138,8 @@ theorem nonneg_weight_zero_is_invariant_constant
     (N : Fin d → ℕ) (hN : ∀ j, 0 < N j)
     (a : Fin d → ℕ → ℝ) (ha : ∀ j n, 0 ≤ a j n)
     (hexp : ∀ (j : Fin d) (τ : ℍ), HasSum
-      (fun n : ℕ ↦ (a j n : ℂ) * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * n * τ / N j)) (F τ j)) :
+      (fun n : ℕ ↦ (a j n : ℂ) * Complex.exp
+        (2 * (Real.pi : ℂ) * Complex.I * n * τ / N j)) (F τ j)) :
     ∃ v : Fin d → ℂ, (∀ τ, F τ = v) ∧ ∀ γ, (ρ γ).val.mulVec v = v := by
   sorry
 
