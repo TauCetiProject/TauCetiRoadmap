@@ -186,7 +186,7 @@ The interface consists of the following operations and laws.
 
 - b defines the functor with Frobenius rho(b) sigma in every representation rho.
 - b and b′ define isomorphic functors iff b′=g b sigma(g)^-1.
-- b is basic iff the isocrystal Ad(b) is isoclinic of slope zero, using ker(Ad)=Z(G) (gap:adjoint-kernel-and-orbit-differential).
+- b is basic iff the isocrystal Ad(b) is isoclinic of slope zero, using ker(Ad)=Z(G) (ReductiveGroups §3.6).
 - A homomorphism sends G-isocrystals to H-isocrystals, with transported Newton grading; basicness is asserted only when the transported grading is central.
 
 Use Steinberg for the reductive quotient and successive split vector-group quotients for the unipotent radical. Identify the representation functor of b with Frobenius rho(b) sigma. Obtain Newton grading representationwise from Dieudonné–Manin.
@@ -201,7 +201,7 @@ The consuming constructions use this interface as follows. §§2.1–2.2: Matche
 
 **Acceptance.** Basicness must be tested in G, not merely its Levi quotient.
 
-*Needs:* BunGAndNewtonStrata §0.6; BunGAndNewtonStrata §1.13; RelativeFarguesFontaine §7.0; BunGAndNewtonStrata §1.8; BunGAndNewtonStrata §§1.23 and 1.33; BunGAndNewtonStrata §1.36; VectorBundlesAndIsocrystals §1.1, Dieudonné–Manin classification of finite isocrystals; VectorBundlesAndIsocrystals §1.1, Tensor and dual calculus for isocrystals; ReductiveGroupsPartII RG2.1 / steinberg-quasi-split; ReductiveGroups Layers 5 and 6A; ReductiveGroups Layer 2; `WittVector.Isocrystal`; `WittVector.StandardOneDimIsocrystal`; `WittVector.isocrystal_classification`.
+*Needs:* BunGAndNewtonStrata §0.6; BunGAndNewtonStrata §1.13; RelativeFarguesFontaine §7.0; BunGAndNewtonStrata §1.8; BunGAndNewtonStrata §§1.23 and 1.33; BunGAndNewtonStrata §1.36; VectorBundlesAndIsocrystals §1.1, Dieudonné–Manin classification of finite isocrystals; VectorBundlesAndIsocrystals §1.1, Tensor and dual calculus for isocrystals; ReductiveGroupsPartII RG2.1 / steinberg-quasi-split; ReductiveGroups Layers 5 and 6A; ReductiveGroups Layer 2; ReductiveGroups §3.6; `WittVector.Isocrystal`; `WittVector.StandardOneDimIsocrystal`; `WittVector.isocrystal_classification`.
 
 ### 1.2 Levi invariance of B(G)
 
@@ -328,6 +328,7 @@ For the basic slope-zero matrix b = [[1,1],[0,1]] and x = diag(2,1), both fixed 
 - ReductiveGroupsPartII RG2.1 / steinberg-quasi-split.
 - ReductiveGroups Layers 5 and 6A.
 - ReductiveGroups Layer 2.
+- ReductiveGroups §3.6.
 - `WittVector.Isocrystal`.
 - `WittVector.StandardOneDimIsocrystal`.
 - `WittVector.isocrystal_classification`.
@@ -2016,7 +2017,7 @@ GeometricSatakeAndFusion Layer GS0 (§§0.1–0.15) owns the reductive Grassmann
 
 PadicHodgeTheory §§5.5, 7.1 and 7.4 owns perfect-residue-field period functors, associated filtered-connection lattices, their position and uniqueness, and change of coefficient site. In §4.6, M0 is the trivial-filtration specialization of that associated-lattice functor; its construction and horizontal full faithfulness are imported. This roadmap proves the two-lattice essential-image and trace-exactness statements. MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8 owns abstract neutral reconstruction, the subquotient/subobject criteria, connectedness recognition and tensor-Isom torsors. Only their application to the new categories belongs here; canonical reduction to the reconstructed subgroup is imported from MotivesAndAlgebraicCycles §6.13.
 
-ReductiveGroups Layers 1–3, 5, 6A and 7 owns representations, Lie theory, subgroups, quotients, the unipotent radical and parabolic Levi decomposition. HodgeTateAndCanonicalSubgroups §2.14 owns splitting and type of exact tensor filtrations, their stabilizers and flag schemes, including for finite-type affine groups; AdicSpacesPartII R1.3 owns their analytification. HodgeTateAndCanonicalSubgroups §5.1 owns the ordinary Igusa tower and finite étale formal models, and AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation, owns full finite-level unit monodromy. Layer 6A supplies the characteristic-zero Levi complement and equivariant vector-layer central series. The adjoint-kernel and observable-quotient refinements have the extension contracts below. AInfCohomology §§AI.2.2–AI.2.3 owns BKF modules, their valid operations, its crystalline-rigidified variant and finite-free Fargues classification; its extension supplies rational rigidified modifications. FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.4 owns finite-height Breuil–Kisin modules, which are a distinct category. The comparison in §2.7 consumes the BKF equivalence and is independent of Ax–Lindemann.
+ReductiveGroups Layers 1–3, 5, 6A and 7 owns representations, Lie theory, subgroups, quotients, the unipotent radical and parabolic Levi decomposition. HodgeTateAndCanonicalSubgroups §2.14 owns splitting and type of exact tensor filtrations, their stabilizers and flag schemes, including for finite-type affine groups; AdicSpacesPartII R1.3 owns their analytification. HodgeTateAndCanonicalSubgroups §5.1 owns the ordinary Igusa tower and finite étale formal models, and AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation, owns full finite-level unit monodromy. Layer 6A supplies the characteristic-zero Levi complement and equivariant vector-layer central series. ReductiveGroups §3.6 states the kernel of the adjoint representation, and the observable-quotient refinement has the extension contract below. AInfCohomology §§AI.2.2–AI.2.3 owns BKF modules, their valid operations, its crystalline-rigidified variant and finite-free Fargues classification; its extension supplies rational rigidified modifications. FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.4 owns finite-height Breuil–Kisin modules, which are a distinct category. The comparison in §2.7 consumes the BKF equivalence and is independent of Ax–Lindemann.
 
 At the library pins, Mathlib already provides one-dimensional isocrystals and their classification, the absolute de Rham completion, and the Baire theorems listed below. Tau Ceti already reconstructs points of a known Hopf algebra from tensor automorphisms, supplies finite-subcomodule exhaustion, and realizes closed subgroups with finitely generated defining ideals as exterior-line stabilizers with their subgroup characters. These are used directly. Its Frobenius quotient 𝒳 = 𝒴/φ^ℤ is an adic space when the perfect ring is the ring of integers of a valuation v on a field and its pseudo-uniformizer ϖ has 0 < v(ϖ) < 1 (`TauCeti.FarguesFontaine.spaXAdicSpace` and `TauCeti.FarguesFontaine.isSheaf_spaYPresheaf` in `TauCeti/AlgebraicGeometry/AdicSpace/FarguesFontaine/Adic.lean`, lines 226 and 174), but the pinned library has no vector bundles, modifications or period moduli on it. General Galois theory, rigid Zariski geometry and six operations retain the owners in the contracts; their lemmas are not repackaged as new theorems.
 
@@ -2054,7 +2055,7 @@ Use representations/comodules and faithful embeddings from Layer 1, Lie algebras
 
 Consumed sections: ReductiveGroups Layers 1–3, 5, 6A and 7; Layer 6A item 1 supplies the equivariant central series.
 
-What ReductiveGroups must provide (gap:adjoint-kernel-and-orbit-differential): Prove that the kernel of the adjoint representation of a connected linear algebraic group over a field of characteristic zero is its centre. Submersivity of the flag-orbit maps on rational points is not part of this contract; it is AdicSpacesPartV RZ.6 / smooth-morphism-submersion.
+ReductiveGroups §3.6 supplies the kernel of the adjoint representation: for a connected affine group G of finite type over a field of characteristic zero, ker(Ad: G→GL(Lie G)) is the centre Z(G); §1.1 above applies it to G over Q_p-breve. Submersivity of the flag-orbit maps on rational points is not taken from ReductiveGroups; it is AdicSpacesPartV RZ.6 / smooth-morphism-submersion.
 
 What ReductiveGroups must provide (gap:observable-subgroup-embedding): Prove that a closed subgroup realized as a vector stabilizer is observable and has a representable quasi-affine homogeneous quotient, and distinguish this conclusion from the stronger affine-quotient hypothesis.
 
