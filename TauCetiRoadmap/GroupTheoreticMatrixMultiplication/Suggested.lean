@@ -10,22 +10,23 @@ import TauCeti.RepresentationTheory.Irreducible.FiniteIndex
 headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
 definitions they need; every definition has a real body. Every headline theorem of the README is
 statable at the pins and is stated here. The README's Checks and remarks are not restated. The
-statements of 3.1 and 3.2 are consequences of Tau Ceti (3.1 of
-`Representation.IsIrreducible.finrank_le_index`) and not targets; they are given with their short
-proofs.
+square form of 2.2 is a consequence of its rectangular form, and the statements of 3.1 and 3.2
+are consequences of Tau Ceti (3.1 of `Representation.IsIrreducible.finrank_le_index`); these
+three are not targets and are given with their short proofs.
 
 Subsets `S`, `T`, `U` of a group satisfy the triple product property when
 `s' s⁻¹ · t' t⁻¹ · u' u⁻¹ = 1` forces `s' = s`, `t' = t` and `u' = u`; a group realizes `⟨n, m, p⟩`
 when it has such subsets of sizes `n`, `m`, `p`. Tensors are Tau Ceti's coordinate tensors
 `TauCeti.CoordTensor`, with their sum, Kronecker product, restriction `restrictLE` and tensor rank
 `tensorRank`. The matrix multiplication tensor `mmTensor` and the exponent `matMulExponent` are
-copied verbatim from AsymptoticSpectra 3.3, because a roadmap cannot import another; there they
-are stated on that roadmap's copies of the tensor definitions, which agree definitionally with
-Tau Ceti's. By its `matMulExponent_spec`, `2 ≤ ω ≤ log₂ 7` over every field, so the infimum
-defining `ω` is not a junk value. The group algebra enters through a Wedderburn presentation
-`MonoidAlgebra F G ≃ₐ[F] Π i, Matrix (Fin (d i)) (Fin (d i)) F`, taken as a hypothesis; Tau Ceti's
-`TauCeti.exists_algEquiv_pi_matrix` provides one over an algebraically closed field whose
-characteristic does not divide the order of the group.
+copied verbatim from AsymptoticSpectra 3.3, and the rectangular matrix multiplication tensor
+`mmRect` from BilinearComplexityAndBorderRank 1.1, because a roadmap cannot import another; there
+they are stated on AsymptoticSpectra's copies of the tensor definitions, which agree
+definitionally with Tau Ceti's. By AsymptoticSpectra's `matMulExponent_spec`, `2 ≤ ω ≤ log₂ 7`
+over every field, so the infimum defining `ω` is not a junk value. The group algebra enters
+through a Wedderburn presentation `MonoidAlgebra F G ≃ₐ[F] Π i, Matrix (Fin (d i)) (Fin (d i)) F`,
+taken as a hypothesis; Tau Ceti's `TauCeti.exists_algEquiv_pi_matrix` provides one over an
+algebraically closed field whose characteristic does not divide the order of the group.
 -/
 
 noncomputable section
@@ -127,20 +128,28 @@ section MatrixMultiplication
 
 variable (F : Type*) [Field F]
 
-/-- 2.1 (copied verbatim from AsymptoticSpectra 3.3, to be replaced by that declaration) The
-matrix multiplication tensor `⟨n, n, n⟩` on three parties of dimension `n * n`, an index being
-read as a pair `(i, j)` by `Fin.divNat` and `Fin.modNat`: the coordinate at
-`((i, j), (j', k), (k', i'))` is `1` when `j = j'`, `k = k'` and `i = i'`, and `0` otherwise. -/
+/-- 2.1 (copied verbatim from AsymptoticSpectra 3.3) The matrix multiplication tensor
+`⟨n, n, n⟩` on three parties of dimension `n * n`, an index being read as a pair `(i, j)` by
+`Fin.divNat` and `Fin.modNat`: the coordinate at `((i, j), (j', k), (k', i'))` is `1` when
+`j = j'`, `k = k'` and `i = i'`, and `0` otherwise. -/
 def mmTensor (n : ℕ) : CoordTensor F (Fin 3) :=
   ⟨fun _ => n * n, fun x =>
     if (x 0).modNat = (x 1).divNat ∧ (x 1).modNat = (x 2).divNat ∧ (x 2).modNat = (x 0).divNat
     then 1 else 0⟩
 
-/-- 2.1 (copied verbatim from AsymptoticSpectra 3.3, to be replaced by that declaration) The
-exponent of matrix multiplication: the infimum of the `τ` with `R(⟨n, n, n⟩) ≤ C nᵗ` for some
-`C` and every `n ≥ 1`. -/
+/-- 2.1 (copied verbatim from AsymptoticSpectra 3.3) The exponent of matrix multiplication: the
+infimum of the `τ` with `R(⟨n, n, n⟩) ≤ C nᵗ` for some `C` and every `n ≥ 1`. -/
 def matMulExponent : ℝ :=
   sInf {τ : ℝ | ∃ C : ℝ, ∀ n : ℕ, 1 ≤ n → (tensorRank (mmTensor F n) : ℝ) ≤ C * (n : ℝ) ^ τ}
+
+/-- 2.1 (copied verbatim from BilinearComplexityAndBorderRank 1.1) The rectangular matrix
+multiplication tensor `⟨a, b, c⟩`, of `a × b` by `b × c` matrices, in the cyclic convention of
+`mmTensor`: dimensions `a * b`, `b * c`, `c * a`, each index read as a pair by `Fin.divNat` and
+`Fin.modNat`, and coordinate `1` exactly at `((i, j), (j, k), (k, i))`. -/
+def mmRect (a b c : ℕ) : CoordTensor F (Fin 3) :=
+  ⟨![a * b, b * c, c * a], fun x =>
+    if (x 0).modNat = (x 1).divNat ∧ (x 1).modNat = (x 2).divNat ∧ (x 2).modNat = (x 0).divNat
+    then 1 else 0⟩
 
 end MatrixMultiplication
 
@@ -156,12 +165,24 @@ def groupTensor (F : Type*) [Field F] (G : Type*) [Group G] [Fintype G] [Decidab
     if (Fintype.equivFin G).symm (x 0) * (Fintype.equivFin G).symm (x 1) *
       (Fintype.equivFin G).symm (x 2) = 1 then 1 else 0⟩
 
-/-- 2.2 Cohn and Umans' embedding, square form, over every field: if `G` realizes `⟨n, n, n⟩`,
-the matrix multiplication tensor `⟨n, n, n⟩` is a restriction of the group tensor of `G`. -/
+/-- 2.2 Cohn and Umans' embedding, over every field: if `G` realizes `⟨n, m, p⟩`, the
+rectangular matrix multiplication tensor `⟨n, m, p⟩` is a restriction of the group tensor of
+`G`. -/
+theorem restrictLE_mmRect_groupTensor (F : Type*) [Field F] {G : Type*} [Group G] [Fintype G]
+    [DecidableEq G] {n m p : ℕ} (h : Realizes G n m p) :
+    restrictLE (mmRect F n m p) (groupTensor F G) := by
+  sorry
+
+/-- 2.2 The square form of the embedding: if `G` realizes `⟨n, n, n⟩`, the matrix multiplication
+tensor `⟨n, n, n⟩` is a restriction of the group tensor of `G`. It follows from the rectangular
+form, as `mmTensor F n` and `mmRect F n n n` have the same dimensions and coordinates, and is
+proved here. -/
 theorem restrictLE_mmTensor_groupTensor (F : Type*) [Field F] {G : Type*} [Group G] [Fintype G]
     [DecidableEq G] {n : ℕ} (h : Realizes G n n n) :
-    restrictLE (mmTensor F n) (groupTensor F G) := by
-  sorry
+    restrictLE (mmTensor F n) (groupTensor F G) :=
+  (CoordTensor.restrictLE_of_coeff_eq (s := mmTensor F n) (t := mmRect F n n n)
+    (fun p i => Fin.cast (by fin_cases p <;> rfl) i) fun _ => rfl).trans
+    (restrictLE_mmRect_groupTensor F h)
 
 /-- 2.3 A Wedderburn presentation `F[G] ≃ₐ[F] Π i, Mat_{d i}(F)` makes the group tensor of `G`
 equivalent, under restriction both ways, to the direct sum of the matrix multiplication tensors
