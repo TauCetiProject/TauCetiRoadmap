@@ -3468,6 +3468,25 @@ premises when choosing lowest coset bases. These are source proof materials,
 not canonical target types; do not add C₂-cofiniteness to 1.4 or treat the
 C₂-dependent normal-word supplier as the unrestricted theorem.
 
+The maintained `Foundations/Dependencies/Classification/COne/PlusSplitCosets.lean`
+provides the C₂-free intermediate suppliers: `spectralSubmodule` makes every
+integer-translation-stable set of maximal generalized weights into a mode-algebra
+submodule, and `cyclic_le_cosetBlock` places a generalized-weight generator's
+cyclic submodule in its integer coset. These statements retain the source
+CFT-type weak module and common state/module universe; they do not require a
+global lower bound or C₂-cofiniteness. Compare their literal generalized-weight
+blocks with the canonical ones and retain independent carrier universes in the
+full adapter. They are source proof material, not destination target types.
+
+`TensorCategories/Modules/LogTensorAnnihilator.lean` defines `ModeStable` and
+`Generates`: every mode-stable subspace containing the generators must be the
+whole module. `LogTensorTargets.lean` defines `FinGen` by a finite such family;
+this definition is not a finite-fusion theorem. The finite homogeneous-generator
+supplier at the beginning of `LogTensorFinSpan.lean` likewise has no C₂ premise.
+These interfaces give the direct finite-union route in 1.4. Do not substitute
+`ABDWeakAdmissibleEigenCyclic.iSup_homogeneousDegreeSpan_eq_top`: that different
+degree-exhaustion supplier explicitly assumes C₂ and uses Buhl spanning.
+
 The C₂-free comparison in 1.4 must instead establish finite homogeneous module
 generators, integer weight shifts in their cyclic submodules, and finite-coset
 coverage. Once finite-coset support is proved, a global real-part lower bound is
