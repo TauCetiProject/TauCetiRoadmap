@@ -525,8 +525,13 @@ Ceti `FirstOrder.Language.Fragment`. Prove its closure fields from transitivity 
 
 - for admissible `A` and an admissible language, every first-order formula has its code in `A`,
   without `ω ∈ A`;
-- the fragment is closed under substitution of terms for bound variables and under Tau Ceti's
-  constant instances, with codes computed by `Σ` recursion in `A`.
+- the fragment is closed under substitution of terms for bound variables, with codes computed by
+  `Σ` recursion in `A`;
+- **the extended coding**: for admissible `A`, extend `κ` to a coding `κ⁺` of `L[[ℕ]]` that agrees
+  with `κ` on the symbols of `L` and codes the `k`-th Henkin constant by a set of `A` built from
+  `k` and distinct from the codes of `L`. Every finite ordinal is in `A`, so this needs no
+  `ω ∈ A`. Prove that `κ⁺` is admissible when `κ` is, and that the fragment of `κ⁺` contains
+  Tau Ceti's constant instances of the fragment of `κ`, each with finitely many Henkin constants.
 
 *Needs:* Tau Ceti `FirstOrder.Language.Fragment`,
 `FirstOrder.Language.BoundedFormulaInf.substBounds`, `FirstOrder.Language.Fragment.instances`;
@@ -534,8 +539,10 @@ Ceti `FirstOrder.Language.Fragment`. Prove its closure fields from transitivity 
 
 **Checks.**
 
-- For `A = V_ω` the admissible fragment is the first-order formulas: a code in `V_ω` has only
-  finite conjunctions and disjunctions.
+- For `A = V_ω` and a coding of a finite language with symbol codes in `V_ω`, a formula is in the
+  fragment iff each of its conjunctions and disjunctions has finitely many distinct member codes.
+  The fragment is not the first-order formulas: `⋀_k φ` with every conjunct equal to `φ` has the
+  code of `⋀ {φ}`, which is in `V_ω`.
 
 ### 4.3 The external calculus
 
@@ -558,14 +565,23 @@ codes under an injective coding are interderivable.
 
 Prove (Barwise §III.4): for a countable theory `T` of `L_{ω₁ω}`, `T.Entails φ → Derives T 0 φ`.
 Route: restrict to the countable sublanguage of the symbols of `T ∪ {φ}`
-(`FirstOrder.Language.BoundedFormulaInf.setSymbSublang`). The sets `T ∪ {¬φ} ∪ s`, `s` finite,
-from which `⊥` is not derivable, form a Tau Ceti consistency property, whose `⋁` clause is `⋁`
-elimination with its `ℕ`-indexed premises; apply
-`FirstOrder.Language.ConsistencyProperty.model_existence`.
+(`FirstOrder.Language.BoundedFormulaInf.setSymbSublang`). Map `T` and `φ` into `L[[ℕ]]` along
+`L.lhomWithConstants ℕ` (`FirstOrder.Language.LHom.onTheoryω`,
+`FirstOrder.Language.LHom.onBoundedFormulaInf`), giving `T'` and `φ'`. The sets
+`T' ∪ {¬φ'} ∪ s`, with `s` a finite set of sentences of `L[[ℕ]]`, from which `⊥` is not derivable
+in the calculus of `L[[ℕ]]`, form a Tau Ceti consistency property. Its `⋁` clause is `⋁`
+elimination with its `ℕ`-indexed premises. Its counterexample clause takes a Henkin constant not
+in `s`, which exists since `T'` and `φ'` have none, and uses **constant generalization**: if `c`
+does not occur in a set `Γ` of sentences nor in `ψ`, and `Γ` derives `ψ(c)`, then `Γ` derives
+`∀ v, ψ(v)`. Prove constant generalization, and conservativity (a derivation in `L[[ℕ]]` of an
+`L`-sentence from `T'` gives one in `L` from `T`, by replacing the Henkin constants with fresh
+slots), then apply `FirstOrder.Language.ConsistencyProperty.model_existence` and restrict the
+model to `L`.
 
 *Needs:* Tau Ceti `FirstOrder.Language.ConsistencyProperty`,
 `FirstOrder.Language.ConsistencyProperty.model_existence`,
-`FirstOrder.Language.BoundedFormulaInf.setSymbSublang`; §4.3.
+`FirstOrder.Language.BoundedFormulaInf.setSymbSublang`, `FirstOrder.Language.LHom.onTheoryω`;
+§4.3.
 
 **Checks.**
 
@@ -575,22 +591,45 @@ elimination with its `ℕ`-indexed premises; apply
 ### 4.5 The internal calculus
 
 Define `InternalDerives κ A S n x` (after Jensen, Chapter 2, pp. 19–21, with set-coded
-connectives): the least family of codes containing the codes in `S` and the codes of logical
-axioms, closed under modus ponens on codes, generalization, and the infinitary rules indexed by
-sets `u ∈ A` of codes rather than by enumerations. Prove:
+connectives): the least family of codes in `A` containing the codes in `S` and the codes of
+logical axioms, closed under modus ponens on codes, generalization, and the infinitary rules
+indexed by sets `u ∈ A` of codes rather than by enumerations. Every rule but modus ponens asks
+for its conclusion in `A`, so every derivable code lies in `A` (`InternalDerives.mem`), as every
+formula of Jensen's `A`-finite proofs does (p. 20).
+
+Codes number variables by their slot, so a code does not determine its level. The generalization
+rule is: from the code of `χ.castLE → y` at level `n + 1`, with `χ` at level `n`, derive the code of
+`χ → ∀ y` at level `n`. Lifting the antecedent is the side condition "`x` is not free in `χ`" of
+Jensen's rule (p. 20) and of the external rule (§4.3). Prove:
 
 - **internal to external**: over a countable transitive `A` and an injective coding, every
   internally derivable code is the code of a formula derivable in the external calculus from any
   theory with the given axiom codes. A rule over `u ∈ A` becomes a rule over an enumeration of `u`,
   and the premises are aligned by §4.3;
-- for an admissible language on admissible `A`, the relations "formula code", "sentence code",
-  substitution on codes, "logical axiom" and "proof object" are `Δ₁` on `A`.
+- **internal deduction theorem**: for admissible `A`, if `x` is derivable from `S` and the code of
+  `σ`, then the code of `σ → x` is derivable from `S`;
+- **constant generalization**: for the extended coding of §4.2, if a Henkin constant `c` occurs
+  neither in the codes of `S` nor in `ψ`, and `ψ(c)` is internally derivable from `S`, so is
+  `∀ v, ψ(v)`. Replacing `c` by a fresh slot is a `Σ`-recursive map on codes in `A` that carries
+  each rule to the same rule;
+- **proof objects**: a proof object is a function `p ∈ A` with domain an ordinal `α` such that each
+  `p(i)` is a set of pairs `(m, x)`, with `x` a code at level `m`, each obtained by one rule from
+  pairs in the earlier `p(j)`, `j < i` (Jensen's sequences `⟨p_i | i < α⟩`, p. 20); it proves its
+  pairs;
+- for an admissible language on a countable admissible `A`, the relations "formula code",
+  "sentence code", substitution on codes, "logical axiom" and "proof object" are `Δ₁` on `A`.
+  Countability gives `Δ₁` definitions of the symbol relations by §4.1.
 
-*Needs:* Mathlib `Set.Countable`; §§1.4, 4.1, 4.3.
+*Needs:* Mathlib `Set.Countable`; §§1.3–1.4, 4.1–4.3.
 
 **Checks.**
 
-- Internal derivations over `A = V_ω` are exactly finite first-order derivations.
+- The lifted antecedent is needed. For `χ = ¬ ∀ z, ¬ R z` at level `0`, the code of `χ` at level
+  `1` is the code of `¬ ∀ z, ¬ R x₀`, which implies `R x₀`. Generalizing from that premise would
+  give `(∃ z, R z) → ∀ x, R x`. The code of `χ.castLE` is the code of `¬ ∀ z, ¬ R z` at level `1`
+  instead.
+- Over `A = V_ω` every infinitary rule has a finite index set `u`, so each internal derivation is
+  a finite tree of codes.
 
 ### Examples
 
@@ -622,20 +661,24 @@ Prove, for `A` countable and admissible:
   if `T` entails `φ` with code in `A`, then `code φ` is internally derivable from `code '' T`.
 - **`A`-finite derivations** (Jensen, Chapter 2, Lemmas 1–3, pp. 21–22): for an admissible
   language and `code '' T` that is `Σ` on `A`, every internally derivable code has a proof object
-  in `A`, so the internally derivable codes are `Σ` on `A`.
+  in `A` (§4.5), so the internally derivable codes are `Σ` on `A`.
 
 Route for the theorem. Jensen argues through the Lindenbaum algebra and Rasiowa–Sikorski; the route
 here goes through Tau Ceti's model existence. Pass to a countable representative of `T` (§4.1).
-Re-tag codes so that the Henkin constants of `L[[ℕ]]` are coded in `A` apart from the symbols of
-`L`; re-tagging is a `Δ₀` map on codes commuting with internal derivability. The sets `T' ∪ s`,
-`s` a finite set of sentences of the constant instances of `L_A`, from which `⊥` is not
-internally derivable, form a consistency property. Its `⋁` clause is one internal `⋁` elimination
-over the set `u ∈ A` of the codes of the disjuncts, which is in `A` by transitivity; no collection
-is needed. Apply `FirstOrder.Language.ConsistencyProperty.model_existence`.
+Code the sentences of `L[[ℕ]]` by the extended coding `κ⁺` of §4.2, under which the Henkin
+constants are coded in `A` apart from the symbols of `L`. The sets `T' ∪ {¬φ'} ∪ s`, with `T'`
+and `φ'` the images in `L[[ℕ]]` and `s` a finite set of sentences in the constant instances of
+`L_A`, from which `⊥` is not internally derivable for `κ⁺`, form a consistency property. Its `⋁`
+clause is one internal `⋁` elimination over the set `u ∈ A` of the codes of the disjuncts, which
+is in `A` by transitivity; no collection is needed. Its counterexample clause uses constant
+generalization (§4.5). Apply `FirstOrder.Language.ConsistencyProperty.model_existence`, and return
+from `κ⁺` to `κ` by replacing the Henkin constants with fresh slots, a `Σ`-recursive (so `Δ₁`)
+map on codes in `A` that commutes with internal derivability.
 
 Route for `A`-finiteness, after Jensen's Lemma 1: show the codes with a proof object in `A` are
-closed under the rules. For a rule over `u ∈ A`, collect *verified* proofs of the premises with
-their `Δ₀` witnesses by `Σ` collection, separate them by `Δ₀` separation, and add one node.
+closed under the rules. For a rule over `u ∈ A`, collect *verified* proof objects of the premises
+with their `Δ₀` witnesses by `Σ` collection, separate them by `Δ₀` separation, concatenate them
+along an ordinal by `Σ` recursion, and add one stage.
 
 *Needs:* Tau Ceti `FirstOrder.Language.ConsistencyProperty`,
 `FirstOrder.Language.ConsistencyProperty.model_existence`, `FirstOrder.Language.Fragment.instances`;
@@ -653,9 +696,11 @@ For `A` countable admissible, an admissible language and `T` with `code '' T` `�
 
 - **completeness**: the codes of the sentences of `L_A` entailed by `T` form a `Σ` set on `A`;
 - **compactness**: if every subtheory of `T` whose set of codes is an element of `A` has a model,
-  then `T` has a model. If `T` has none, `⊥` has an internal proof object in `A` (§5.2), the axiom
-  codes it uses form a set in `A` by `Δ₀` separation, and that subtheory has no model by §4.5 and
-  soundness.
+  then `T` has a model. If `T` has none, `⊥` has an internal proof object `p ∈ A` (§5.2). The
+  axiom codes it uses are the codes in `p` that lie in `code '' T`, a `Σ` subset of a set in `A`,
+  and so are contained in a set `s ∈ A` of axiom codes by Jensen's Lemma 2 (`Σ` reflection
+  and `Δ₀` separation, p. 21). The subtheory with codes `s` derives `⊥` internally, so it has no
+  model by internal to external (§4.5) and soundness.
 
 *Needs:* §§4.3, 4.5, 5.2.
 
