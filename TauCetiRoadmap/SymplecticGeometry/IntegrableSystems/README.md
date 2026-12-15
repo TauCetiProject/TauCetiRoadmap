@@ -83,12 +83,9 @@ and its route use, so that a target proved another way is not blocked behind an 
    Poisson-commuting components, regular points dense, and 2·|ι| = dim M. A point is regular when
    dF_x is surjective (`TauCeti.IsRegularPoint`); dense regularity is part of the data, and a
    statement at one regular point does not establish it. A function g is a first integral of f when
-   {g, f} = 0 (`TauCeti.SmoothTwoForm.IsFirstIntegral`). By DGFloer §6.0 (its item *First
-   integrals*), for a nondegenerate form, f of class C² and g differentiable, {g, f} = 0 holds
-   exactly when g is constant along every integral curve of X_f on an open interval, that is, when
-   g is a first integral, in the sense of MathematicalBilliards §5.7, of the relation of lying on
-   one such integral curve; in finite dimension nondegeneracy is the strong nondegeneracy asked
-   there.
+   {g, f} = 0 (`TauCeti.SmoothTwoForm.IsFirstIntegral`). For a nondegenerate form, f of class C²
+   and g differentiable, {g, f} = 0 holds exactly when g is constant along every integral curve of
+   X_f on an open interval (`TauCeti.SmoothTwoForm.IsNondegenerate.isFirstIntegral_iff_forall_isMIntegralCurveOn`).
 5. **Circles and tori.** The circle of period p > 0 is Mathlib's `AddCircle p` with quotient map
    q_p(t) = [t]_p and the smooth structure of §2.0. Angles have period 2π by default; the angle
    θ = 2πt/p on `AddCircle p` has dt_p = (p/2π) dθ. The angle torus is `Fin n → AddCircle p`;
@@ -1283,6 +1280,7 @@ All the declarations below are proved at the pin.
   `TauCeti.SmoothTwoForm.IsNondegenerate.isCoisotropic_ker_mfderiv_iff`,
   `TauCeti.SmoothTwoForm.IsNondegenerate.two_mul_card_le_finrank`,
   `TauCeti.SmoothTwoForm.IsNondegenerate.ker_mfderiv_eq_span_hamiltonianVectorField`,
+  `TauCeti.SmoothTwoForm.IsNondegenerate.isFirstIntegral_iff_forall_isMIntegralCurveOn` (on a boundaryless manifold),
   `TauCeti.isIntegrableSystem_harmonicOscillator`.
 - *Rank and regular fibres*: `TauCeti.IsRegularPoint`, `TauCeti.mfderivRank`,
   `TauCeti.isRegularPoint_iff_mfderivRank_eq`, `TauCeti.not_isRegularPoint_iff_mfderivRank_lt`,
