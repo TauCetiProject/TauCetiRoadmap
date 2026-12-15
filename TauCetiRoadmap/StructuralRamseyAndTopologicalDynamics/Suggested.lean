@@ -32,7 +32,7 @@ Proved here:
 * `orbitClosure_ofLT_eq_linearOrders`: when every linear order of every finite set is the
   restriction of a translate of the order, the orbit closure is the space of all linear orders;
 * `exists_orderingProperty`, the ordering property for `K_n`-free graphs, from the stated
-  Nešetřil–Rödl theorem `nesetril_rodl` (README §2.5; KPT §8, Nešetřil 1995);
+  Nešetřil–Rödl theorem `nesetril_rodl` (README §2.5; KPT §8, Nešetřil 1995, p. 1376);
 * `extremelyAmenable_autGroup_rat` (Pestov), from the stated correspondence
   `extremelyAmenable_autGroup_iff` and the stated finite Ramsey theorem
   `embeddingRamsey_finite_linearOrders`, with Mathlib's Fraïssé limit for dense linear orders;
@@ -618,10 +618,11 @@ def botPair (hxy : x < y) (hadj : ¬ C.Adj x y) : OrdEmb (⊥ : SimpleGraph (Fin
 end Pairs
 
 /-- §2.5: the ordering property for `K_n`-free graphs, derived from the Nešetřil–Rödl theorem (KPT
-§8; Nešetřil 1995). Apply `nesetril_rodl` to edges and then to non-edges, colouring an increasing
-pair by whether `r` agrees with the order on it. In the resulting copy of the test graph all edges
-and all non-edges compare alike, and the path forces the two to agree, so `r` agrees with the order
-on the whole copy or reverses it on the whole copy; embed `A` by the first or the reversed block. -/
+§8; Nešetřil 1995, p. 1376). Apply `nesetril_rodl` to edges and then to non-edges, colouring an
+increasing pair by whether `r` agrees with the order on it. In the resulting copy of the test graph
+all edges and all non-edges compare alike, and the path forces the two to agree, so `r` agrees with
+the order on the whole copy or reverses it on the whole copy; embed `A` by the first or the reversed
+block. -/
 theorem exists_orderingProperty {n : ℕ} (hn : 3 ≤ n) [Fintype V] (A : SimpleGraph V)
     (hA : A.CliqueFree n) :
     ∃ (U : Type) (_ : Fintype U) (B : SimpleGraph U), B.CliqueFree n ∧

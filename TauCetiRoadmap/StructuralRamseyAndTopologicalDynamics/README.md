@@ -516,13 +516,13 @@ Prove: for every finite `K_n`-free graph `A` (`n ≥ 3`) with a linear order of 
 is a finite `K_n`-free graph `B` such that, for every linear order of the vertices of `B`, some
 induced embedding of `A` into `B` is increasing. The same holds for all finite graphs.
 
-Proof, by a comparison colouring (KPT §8; Nešetřil 1995). Let `C` be the ordered disjoint union of
-`A`, of `A` with the reversed order, and of the ordered path `x < y < z` with `x ~ y`, `y ~ z`,
-`x ≁ z`. Apply §2.4 to edges and then to non-edges. Colour an increasing pair by whether the given
-order agrees with the order of `B` on it. In a monochromatic copy of `C`, all edges compare alike
-and all non-edges compare alike. The path excludes both mixed cases. So the given order agrees
-with the order of the copy, or reverses it, and `A` embeds increasingly through the first or the
-reversed block.
+Proof, by a comparison colouring (KPT §8; Nešetřil 1995, p. 1376). Let `C` be the ordered disjoint
+union of `A`, of `A` with the reversed order, and of the ordered path `x < y < z` with `x ~ y`,
+`y ~ z`, `x ≁ z`. Apply §2.4 to edges and then to non-edges. Colour an increasing pair by whether
+the given order agrees with the order of `B` on it. In a monochromatic copy of `C`, all edges
+compare alike and all non-edges compare alike. The path excludes both mixed cases. So the given
+order agrees with the order of the copy, or reverses it, and `A` embeds increasingly through the
+first or the reversed block.
 
 *Needs:* §2.4; Mathlib `SimpleGraph.sum`, `Lex`, `OrderDual`.
 
@@ -954,7 +954,7 @@ The following are outside this roadmap:
 | §2.1 rigid form, compactness | Nguyen Van Thé, Theorem 1, Proposition 3; Bodirsky, Theorem 2.13 |
 | §2.3 partite lemma | Bodirsky, Definition 4.2, Lemma 4.3, Definition 4.6 |
 | §2.4 partite construction | Bodirsky, Theorems 4.1, 4.7, Definition 4.8, Lemma 4.9 |
-| §2.5 ordering property | KPT, §8; Nešetřil 1995 |
+| §2.5 ordering property | KPT, §8; Nešetřil 1995, p. 1376 |
 | §3.1 extreme amenability | KPT, Theorems 4.5, 4.7, 4.8; Nguyen Van Thé, Theorem 1 |
 | §§3.2–3.3 minimal flows | KPT, Theorems 7.4–7.5; Nguyen Van Thé, Theorem 4 |
 | §4.1 Pestov | KPT, Theorem 6.5; Pestov 1998 |
