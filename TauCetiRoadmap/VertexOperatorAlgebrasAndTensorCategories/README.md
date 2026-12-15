@@ -402,8 +402,10 @@ module Jacobi identity for every a,b,x and ℓ,m,n∈ℤ:
 Here b(s,i)=0 for i<0; for i≥0 it is the generalized binomial
 s(s−1)…(s−i+1)/i! in ℂ, with b(s,0)=1. The state product a_(ℓ+i)b
 is that of A. Use the algebraic ℤ-indexed sum, and prove each summand
-family has finite support from pointwise truncation before distributing
-or mapping sums. No new imported source library is part of this definition.
+family has finite support before distributing or mapping sums: use pointwise
+truncation on M for the commutator side and truncation of the state products
+a_(ℓ+i)b in A for the iterate side. Truncation on M alone does not bound
+the iterate family, whose state and mode both vary with i. No new imported source library is part of this definition.
 
 Prove the two-carrier field dictionary between this coefficient map and
 `V →ₗ[ℂ] VertexOperator ℂ M`, preserving every coefficient, pointwise
@@ -3250,7 +3252,7 @@ charge and field-locality comparisons, with their respective hypotheses.
 
 The maintained fork jcguu95/Lean_VOA at immutable 72b113f is proof material related to the original Fedor-Popov repository, not an imported dependency or alternate target carrier. Keep exact names in the maintained-source subsection or source appendix only:
 
-- For 1.2a: at immutable 72b113f, `VOA/Maintained/Modules/Modules/WeakModule.lean` supplies the presentation instance `VOA.WeakModule W M`, and `VOA/Maintained/Foundations/Foundations/FormalSeries.lean` supplies `VOA.FormalDist`. Its field is `V →ₗ[ℂ] VOA.FormalDist (Module.End ℂ M)`; the source uses `cbz` and `gBinom` for the binomial extended by zero to negative lower indices. Its `VOA.VertexOperatorAlgebra` is CFT-type. Compare its formal forgetful image with A, identify its complete record with P_A(M), and specialise Φ_A to obtain the map previously written `toNativeWeakModule`. `VOA.WeakModule.Submodule' B` is its stable-subspace record. These external names describe source proof material only; they are not TauCeti target types or required imports. Retain the full general canonical targets and prove both record inverses and every-mode morphism/restriction comparison.
+- For 1.2a: at immutable 72b113f, `VOA/Maintained/Modules/Modules/WeakModule.lean` supplies the presentation instance `VOA.WeakModule W M`, and `VOA/Maintained/Foundations/Foundations/FormalSeries.lean` supplies `VOA.FormalDist`. Its field is `V →ₗ[ℂ] VOA.FormalDist (Module.End ℂ M)`; the source uses `cbz` and `gBinom` for the binomial extended by zero to negative lower indices. Its `VOA.VertexOperatorAlgebra` is CFT-type. Compare its formal forgetful image with A, identify its complete record with P_A(M), and specialise Φ_A to this instance. `VOA.WeakModule.Submodule' B` is its stable-subspace record. These external names describe source proof material only; they are not TauCeti target types or required imports. Retain the full general canonical targets and prove both record inverses and every-mode morphism/restriction comparison.
 
 - For 1.2a–c: external weak/OrdVModule morphisms, actual subtype/quotient and restriction implementations provide candidate proofs under their own grading/truncation bounds. A global real bound and a chosen generalized grading cannot replace per-coset/maximal-weight hypotheses. ZhuVermaAnArchVModQuot/Graded are formal quotient constructions; their path does not make Zhu correspondence a premise.
 - For 3.0a: voaPBWBottomInjective/voaPBWBottomProjection, BottomProjection, IndBar and Dong–Jiang comparison files suggest implementations. Their PBW parameter, all-vector versus bottom-generated defect ideals and bottom survival must be matched to the canonical statements. ProjCoverWeakRep weakRep_actMode/weakRep_gen/weakRep_moduleIterate use every weak target. ProjCoverFreeParabolic defines the actual free parabolic quotient; exists_freeParabolic_lift and indBarHom give a forward map. ZhuVermaAnArchDLM3Admissible indBarLift_unique supplies uniqueness for a fixed parabolic map with every-bottom formula and full VHat intertwining. The displayed exists_universal_omegaN_vector does not itself assert v∈Ω_n(G) or unique evaluation map. These source facts are not projective-cover hypotheses.
@@ -3457,18 +3459,18 @@ it, projective congruence or lifting from the proved VOA model alone.
 #### Intertwiner and Zhu implementation pointers
 
 For 1.4, distinguish state-VOA generation from module finite generation. At
-maintained 72b113f, `Modules/Modules/FiniteGenerationProof.lean` proves
+maintained 72b113f, `VOA/Maintained/Modules/Modules/FiniteGenerationProof.lean` proves
 `iterProdSpan_eq_top` for a homogeneous state set S satisfying
 `span_ℂ(S) ⊔ O₂(W) = ⊤`; its finite-set specialization has the same spanning
 premise. This is not the module finite-generation-to-weight-cosets theorem.
-`TensorCategories/Modules/LogTensorFinSpan.lean`, `exists_weight_cosets`,
+`VOA/Maintained/TensorCategories/Modules/LogTensorFinSpan.lean`, `exists_weight_cosets`,
 requires both C₂-cofiniteness and finite generation of the original logarithmic
-weak module. `TensorCategories/Huang/LogHuangCosetBases.lean` retains those
+weak module. `VOA/Maintained/TensorCategories/Huang/LogHuangCosetBases.lean` retains those
 premises when choosing lowest coset bases. These are source proof materials,
 not canonical target types; do not add C₂-cofiniteness to 1.4 or treat the
 C₂-dependent normal-word supplier as the unrestricted theorem.
 
-The maintained `Foundations/Dependencies/Classification/COne/PlusSplitCosets.lean`
+The maintained `VOA/Maintained/Foundations/Dependencies/Classification/COne/PlusSplitCosets.lean`
 provides the C₂-free intermediate suppliers: `spectralSubmodule` makes every
 integer-translation-stable set of maximal generalized weights into a mode-algebra
 submodule, and `cyclic_le_cosetBlock` places a generalized-weight generator's
@@ -3478,14 +3480,16 @@ global lower bound or C₂-cofiniteness. Compare their literal generalized-weigh
 blocks with the canonical ones and retain independent carrier universes in the
 full adapter. They are source proof material, not destination target types.
 
-`TensorCategories/Modules/LogTensorAnnihilator.lean` defines `ModeStable` and
+`VOA/Maintained/TensorCategories/Modules/LogTensorAnnihilator.lean` defines `ModeStable` and
 `Generates`: every mode-stable subspace containing the generators must be the
-whole module. `LogTensorTargets.lean` defines `FinGen` by a finite such family;
+whole module. `VOA/Maintained/TensorCategories/Modules/LogTensorTargets.lean` defines `FinGen` by a finite such family;
 this definition is not a finite-fusion theorem. The finite homogeneous-generator
-supplier at the beginning of `LogTensorFinSpan.lean` likewise has no C₂ premise.
+supplier at the beginning of
+`VOA/Maintained/TensorCategories/Modules/LogTensorFinSpan.lean` likewise has no C₂ premise.
 These interfaces give the direct finite-union route in 1.4. Do not substitute
-`ABDWeakAdmissibleEigenCyclic.iSup_homogeneousDegreeSpan_eq_top`: that different
-degree-exhaustion supplier explicitly assumes C₂ and uses Buhl spanning.
+`VOA.Classification.COne.ABDWeakAdmissible.iSup_homogeneousDegreeSpan_eq_top`,
+in `VOA/Maintained/Modules/Classification/COne/ABDWeakAdmissibleEigenCyclic.lean`:
+that different degree-exhaustion supplier explicitly assumes C₂ and uses Buhl spanning.
 
 The C₂-free comparison in 1.4 must instead establish finite homogeneous module
 generators, integer weight shifts in their cyclic submodules, and finite-coset
