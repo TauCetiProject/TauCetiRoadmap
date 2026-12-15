@@ -738,7 +738,8 @@ class ScriptTest(unittest.TestCase):
     def tree(self, root: pathlib.Path, readmes: dict[str, str], retired: str = "") -> None:
         scripts = root / ".github" / "scripts"
         scripts.mkdir(parents=True, exist_ok=True)
-        for name in ("section_tags.py", "gen_umbrella.py"):
+        # gen_umbrella.py imports its two sibling modules
+        for name in ("section_tags.py", "gen_umbrella.py", "section_fingerprints.py", "roadmap_ids.py"):
             shutil.copy(HERE / name, scripts)
         (scripts / "retired_section_tags.txt").write_text("# retired\n" + retired, encoding="utf-8")
         for path, text in readmes.items():

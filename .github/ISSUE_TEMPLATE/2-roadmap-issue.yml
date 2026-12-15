@@ -115,6 +115,7 @@ body:
         - BanachValuedMartingales
         - BayesianInverseProblemsAndGaussianPriors
         - BeilinsonFlach
+        - BellPolynomialsAndRiordanArrays
         - BelyiMaps
         - BernoulliPercolation
         - BernsteinKushnirenkoRootCounts
@@ -203,6 +204,7 @@ body:
         - ComplexMultiplicationAndExplicitReciprocity
         - ComplexMultiplicationAndExplicitReciprocityPartII
         - ComplexTori
+        - ComprehensiveGroebnerSystemsAndCovers
         - CompressedSensingRecovery
         - CompressibleEulerEquations
         - CompressibleEulerEquationsPartII
@@ -226,6 +228,7 @@ body:
         - ConvolutionLayersAdjointsAndSpectra
         - CooperativeGames
         - CopulasAndDependenceBounds
+        - CoulombAndRieszGases
         - CountableMarkovChainErgodicTheoremAndCLT
         - CountableModelCounting
         - CountableStructureSpaces
@@ -336,10 +339,13 @@ body:
         - EtaleHomotopyTypes
         - EtaleMassFormula
         - EuclideanJordanAlgebras
+        - EulerAndNorlundPolynomials
         - EulerSystemsAndKolyvaginSystems
         - EulerSystemsCyclotomicMainConjecture
         - EulerianPosetsAndCdIndex
+        - EvidenceLowerBound
         - ExceptionalThetaCorrespondencesForG2
+        - ExchangeablePartitions
         - ExcursionOperatorsAndSpectralActionPartII
         - ExoticMonoidalStructuresAndAbstractAutomorphicity
         - ExpanderCodes
@@ -356,6 +362,7 @@ body:
         - ExponentialIntegrators
         - ExponentialSumsAndCircleMethodPartII
         - FactorRigidity
+        - FactorizationOfPolynomials
         - FairDivision
         - FaltingsFinitenessAndIsogenyTheorems
         - FaltingsFinitenessAndIsogenyTheoremsPartII
@@ -394,6 +401,7 @@ body:
         - FourierDeligneTransform
         - FourierRestrictionSpacesAndKdV
         - FractalGeometry
+        - FractionalCalculusAndMittagLeffler
         - FreeGroupsAndLimitGroups
         - FreeProbability
         - FuchsianOrbifolds
@@ -460,6 +468,7 @@ body:
         - GraphSymmetryAndCayleyGraphs
         - GraphicalModelsAndConditionalIndependence
         - GraphsOfSpaces
+        - GroebnerEliminationAndBezout
         - GroebnerGeometry
         - GromovHausdorffProkhorov
         - GromovWittenTheory
@@ -468,6 +477,8 @@ body:
         - GrothendieckEulerForms
         - GroupActionsOnRiemannSurfaces
         - GroupSchemesOverABase
+        - GrowthFragmentationSpinesAndIntrinsicArea
+        - GrowthFragmentations
         - HabiroCohomologyFoundations
         - HabiroCohomologyFoundationsPartII
         - HabiroCyclotomicCompletions
@@ -505,13 +516,16 @@ body:
         - HochschildHomologyAndHKR
         - HodgeClassesForJacquetLanglands
         - HodgeTateAndCanonicalSubgroups
+        - HoffsteinLockhart
         - HolderMapsBetweenManifolds
         - HomologicalStabilityOfGeneralLinearGroups
         - HomotopySpheres
         - HopfBraidingAndDoubles
+        - HopfieldNetworks
         - HopfologicalAlgebra
         - HorosphericalHomogeneousSpaces
         - HyperbolicDynamicsAndThermodynamicFormalism
+        - HyperbolicSystemsOfConservationLaws
         - HyperellipticCurves
         - Hyperfunctions
         - HypergeometricMotives
@@ -546,9 +560,11 @@ body:
         - InverseGaloisAndArithmeticFundamentalGroups
         - InverseGaloisAndArithmeticFundamentalGroupsPartII
         - IrreducibilityCriteriaAndPrimeDivisors
+        - IrregularSingularitiesOfLinearSystems
         - Isoperimetry
         - IterativeMethodsForLinearSystems
         - JackIntegralTransforms
+        - JacobiOperatorsAndIndeterminateMomentProblems
         - JacobianChallenge
         - JacobianChallengePartII
         - JetSchemesAndArcSpaces
@@ -666,6 +682,7 @@ body:
         - MatroidZetaFunctions
         - MaxPlusSpectralTheory
         - McKaySkewGroup
+        - MeanFieldAndBeliefPropagation
         - MeanWidthAndCauchyFormulas
         - MeansMajorizationAndDiscreteInequalities
         - MetaplecticAutomorphicForms
@@ -763,6 +780,7 @@ body:
         - PDE
         - PELModuli
         - PELModuliPartII
+        - PSHAlgebras
         - PadicDifferentialEquationsAndRigidCohomology
         - PadicDifferentialEquationsAndRigidCohomologyPartII
         - PadicExtensionFamilies
@@ -819,6 +837,7 @@ body:
         - PortfolioTheory
         - PositiveDefiniteSequencesAndToeplitzForms
         - PositiveMass
+        - PositiveOperatorsAndMuntzTheorems
         - PositiveScalarCurvature
         - PositiveSelfSimilarMarkovProcesses
         - PotentialAutomorphyDworkMotivesPartII
@@ -869,6 +888,7 @@ body:
         - QuasiHopfAlgebrasAndTwists
         - QuasiMonteCarloSparseGridsAndTractability
         - QuasiRiemannHypothesis
+        - QuasilinearHyperbolicSystems
         - QuasirandomGraphs
         - QuasiregularMaps
         - QuaternionArithmetic
@@ -955,6 +975,7 @@ body:
         - SchurComplementsAndInertia
         - ScoreBasedDiffusion
         - SecondKindIntegralEquations
+        - SecondOrderArithmetic
         - SecondOrderRandomFields
         - SeibergWittenTheory
         - SelmerIwasawaCohomology
@@ -995,6 +1016,7 @@ body:
         - SpanningTreesAndShortestPaths
         - SpatialCoxAndClusterProcesses
         - SpatialLinearPredictionAndLikelihood
+        - SpatialPointPatternStatistics
         - SpatialPointProcessFoundations
         - SpecialFunctionsAffineHeisenbergGroups
         - SpecialFunctionsAiry
@@ -1020,6 +1042,7 @@ body:
         - SpecialFunctionsRankOneSymmetricSpaces
         - SpecialFunctionsSU11MatrixElements
         - SpecialFunctionsSU2MatrixElements
+        - SpecialFunctionsSpheroidal
         - SpecialFunctionsStruve
         - SpecialFunctionsTheta
         - SpectralGraphBounds
@@ -1111,6 +1134,7 @@ body:
         - TracesOnCStarAlgebras
         - TriangulineVarietyAndItsLocalModel
         - TropicalAndBerkovichArithmetic
+        - TurningPointsAndUniformAiryExpansions
         - TuttePolynomialAndArrangements
         - TwistedAutomorphicDescents
         - TwoKacMoodyAlgebras
@@ -1134,10 +1158,12 @@ body:
         - VirtualFundamentalClass
         - VirtualFundamentalClassPartII
         - VonNeumannAlgebras
+        - WaveEquationsOnLorentzianManifolds
         - WeightsInEtaleCohomology
         - WeilConjectures
         - WeilPositivityAndLiCriterion
         - WellQuasiOrdersAndKruskal
+        - WidthsOfFunctionClasses
         - WienerChaosAndMalliavinCalculus
         - WilksLambdaAndMANOVA
         - Yamabe
