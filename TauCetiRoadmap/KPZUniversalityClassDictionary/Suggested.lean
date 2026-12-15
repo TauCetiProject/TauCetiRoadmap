@@ -49,9 +49,10 @@ Stated here:
 Not statable at the pins: the agreement of the Skorokhod integral with the Malliavin divergence
 when the noise generates the σ-algebra (README 5.3) needs the divergence operator and its domain,
 which neither Mathlib nor Tau Ceti has at the pins (WienerChaosAndMalliavinCalculus §5.1 plans
-them). The identification of `F · W(h)` with the Walsh integral of `F h` for space-time white noise
-(README 5.2–5.3) needs the Walsh integral of README 5.2, with its noise filtration, elementary
-integrands and limits in probability, which this file does not define and the pins lack.
+them). The identification of `F · W(h)` with the Walsh integral of `F h` for space-time white noise,
+when `F` is measurable for the noise before a time `a` and `h` vanishes before `a` (README
+5.2–5.3), needs the Walsh integral of README 5.2, with its noise filtration, elementary integrands
+and limits in probability, which this file does not define and the pins lack.
 
 Conventions. Curves of a line ensemble are indexed by `ℕ`, the curve `i` being `A_(i+1)` of the
 README. A space-time point is `p = (x, s) : ℝ × ℝ`, space first. `F₂` is written as its Fredholm

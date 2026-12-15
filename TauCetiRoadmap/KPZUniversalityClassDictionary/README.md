@@ -28,7 +28,9 @@ definitions carry by themselves.
   space with a fixed orthonormal basis, the L¹ Skorokhod integral is unique; when the noise
   generates the σ-algebra it agrees with the Malliavin divergence on its domain; and a bounded
   functional F of the noise on a subspace, times a deterministic h orthogonal to that subspace,
-  has integral F·W(h), which for space-time white noise is the Walsh integral of F·h.
+  has integral F·W(h). For space-time white noise, when F is measurable for the noise before a
+  time a and h vanishes before a, F·W(h) is also the Walsh integral of F·h; orthogonality alone
+  does not make F·h predictable.
 
 Two further statements pin the geometry and the stationary law. The Dirichlet metric
 −(y − x)²/(t − s), extended by 0 on the diagonal and by −∞ off time-increasing pairs, is a
@@ -71,8 +73,10 @@ item by item.
 - **Indices and time.** Curves are indexed by integers that increase downwards, L₁ > L₂ > ⋯.
   Last passage runs from (x, k) to (y, ℓ) with k ≥ ℓ and x ≤ y: the index decreases as time
   increases, and ℓ is the top line used (DOV (1)).
-- **Variance rate.** A Brownian motion or Brownian bridge of rate θ > 0 has increments of variance
-  θ per unit time. R has rate 2 (DOV §1, p. 3), ℒ has rate 1 (CH14 Theorem 3.1; AH23 Lemma 2.5).
+- **Variance rate.** A Brownian motion of rate θ > 0 has increments of variance θ per unit time.
+  A Brownian bridge of rate θ on [a, a + T] is the affine interpolation of its end values plus
+  B(t − a) − ((t − a)/T)B(T) for such a motion B, so an increment over a time h has variance
+  θh(1 − h/T). R has rate 2 (DOV §1, p. 3), ℒ has rate 1 (CH14 Theorem 3.1; AH23 Lemma 2.5).
   AH23's "variance σ" is rate σ. Witness: a rate-θ bridge on [0, 1] from 0 to 0 has variance
   θ/4 at time ½.
 - **Barriers.** In 2.1 and 2.2, f is the upper barrier and g the lower one, as in CH14
@@ -260,15 +264,18 @@ C(⟦1, k⟧ × [a, b], ℝ). The non-crossing event is NC = {f > B₁ > ⋯ > B
 acceptance probability is Z = Q(NC), and the avoiding law is Q conditioned on NC,
 `ProbabilityTheory.cond` (CH14 Definitions 2.2 and 2.3).
 
-The continuous carrier is needed: NC constrains the paths at uncountably many times, so it is not
-measurable for the product σ-algebra that Tau Ceti's `TauCeti.brownianBridgeMeasure` uses.
+The continuous carrier is needed: NC constrains the paths at uncountably many times, so in general
+it is not measurable for the product σ-algebra that Tau Ceti's `TauCeti.brownianBridgeMeasure`
+uses (with one curve and no barriers it is the whole space, which is measurable).
 
 **Weakly ordered data** (AH23 Definition 2.1). When x⃗ and y⃗ are only nonincreasing, or touch a
 barrier at an end, the avoiding law is defined as the weak limit, as ε → 0, of the avoiding laws
-with data xᵢ − iε, yᵢ − iε and lower barrier g − (k + 1)ε, whenever that limit exists. That it
-always exists is AH23 Lemma 21.1 (p. 223), whose proof needs the monotone coupling of AH23
-Lemma 4.8; it stays outside, and the weakly ordered law is defined on the hypothesis that the limit
-exists.
+with data xᵢ − iε, yᵢ − iε and lower barrier g − (k + 1)ε, whenever that limit exists. AH23 §1.8
+makes −∞ and +∞ isolated points of the extended reals, so their continuous barriers are
+real-valued or constant ±∞. For such barriers the limit exists by AH23 Lemma 21.1 (p. 223), whose
+proof needs the monotone coupling of AH23 Lemma 4.8; it stays outside. Barriers that are continuous
+only for the order topology, such as f(0) = +∞ and f(t) = 1/t on (0, 1], are not covered, and
+the weakly ordered law is defined on the hypothesis that the limit exists.
 
 *Needs:* 1.1; StochasticCalculus §1.4, §6.2 and §8.4 (full support of Wiener measure);
 Tau Ceti `TauCeti.standardBrownianBridgeMeasure`, `TauCeti.wienerMeasure`; Mathlib
@@ -303,8 +310,9 @@ Tau Ceti `TauCeti.standardBrownianBridgeMeasure`, `TauCeti.wienerMeasure`; Mathl
   φ(2m)/φ(0) of Gaussian densities given by the reflection principle (StochasticCalculus §6.2).
 - The rate-θ bridge from (a, x) to (b, y) has mean x + ((t − a)/(b − a))(y − x) and variance
   θ(t − a)(b − t)/(b − a) at time t, from the variance t(1 − t) of the standard bridge.
-- *The clearance conditions are needed.* With k = 1, x = y = 0 and g ≡ 0, every bridge starts on
-  the barrier, so NC is empty and Z = 0; this is the touching case that the weakly ordered
+- *The clearance conditions are needed.* With k = 1, x = y = 0, f ≡ +∞ and g ≡ 0, every bridge
+  starts on the barrier, so NC contains no path with these end values and Z = 0, although NC is
+  not empty: it contains the constant path 1. This is the touching case that the weakly ordered
   definition handles by a limit.
 
 ### 2.2 The Brownian Gibbs property
@@ -346,8 +354,10 @@ Definition 2.2 is the same with rate σ.
 - *Non-example.* The deterministic ensemble L₁ ≡ −1, L₂ ≡ −2 on [0, 1] is non-intersecting, but
   its conditional law given 𝓕_ext is a Dirac mass, not an avoiding bridge law (which gives
   positive variance at every interior time), so it fails the property at every rate.
-- Rate matters: a Brownian motion of rate 2 does not have the property at rate 1, since the
-  conditional variance of B(½) given B(0) = B(1) = 0 is 2 · ¼ = ½, not ¼.
+- Rate matters: a Brownian motion B of rate 2 from 0 on Λ = [0, ∞) does not have the property at
+  rate 1. With a = 0 and b = 1, the residual B(½) − B(1)/2 is independent of 𝓕_ext and has
+  variance 2 · ¼ = ½, so the conditional variance of B(½) given 𝓕_ext is ½; the rate-1 bridge
+  between the same end values has variance ¼ at time ½.
 
 ### Examples
 
@@ -463,9 +473,10 @@ and vanish at 0.
   t₃ = t₂ = t₁ = 0, and f[(0, 3) → (0, 2)] = 0, as the Recursion needs at y = x. A path form that
   prescribed π(x) = k and π(y) = ℓ would admit no path from (0, 3) to (0, 2), giving −∞ there,
   and would leave the value 2 unattained.
-- Brownian last passage: for one line, f[(0, 1) → (t, 1)] = B₁(t) − B₁(0) has variance t; for two
-  lines it is max over 0 ≤ r ≤ t of B₂(r) + B₁(t) − B₁(r), which is at least max(B₁(t), B₂(t)), so
-  its mean is at least E max(B₁(t), B₂(t)) = √(t/π) > 0.
+- Brownian last passage at t ≥ 0: for one line, f[(0, 1) → (t, 1)] = B₁(t) − B₁(0) has variance t;
+  for two lines it is max over 0 ≤ r ≤ t of B₂(r) + B₁(t) − B₁(r), which is at least
+  max(B₁(t), B₂(t)), so its mean is at least E max(B₁(t), B₂(t)) = √(t/π), positive for t > 0; at
+  t = 0 the value is 0.
 
 ### Examples
 
@@ -714,21 +725,27 @@ Mathlib `MeasureTheory.Filtration.predictable`.
 
 Let W be an isonormal process on an infinite-dimensional separable real Hilbert space H, in the
 sense of `TauCeti.IsIsonormal`, and fix an orthonormal basis (e_n)_(n ≥ 1) of H; the basis is
-part of the data. For white noise on (R, μ), H = L²(μ) and the e_n are taken bounded, as the
-measure form below needs. Write ξ_n = W(e_n). A test functional is F(ξ₁, …, ξ_n) with n ≥ 1 and
-F a bounded C¹ function on ℝⁿ with bounded gradient. QRV Definition 8 admits every bounded
-differentiable F with bounded gradient; the C¹ class gives the same integrals, since it contains
-the smooth compactly supported functions, to which QRV Remark 9 reduces the test class.
+part of the data. For white noise on (R, μ), H = L²(μ), and the data fix bounded Borel functions
+e_n on R whose classes form the basis (QRV Definition 10): the measure form below integrates these
+functions, and a measure with atoms sees their values on μ-null sets. Write ξ_n = W(e_n). A test
+functional is F(ξ₁, …, ξ_n) with n ≥ 1 and F a bounded C¹ function on ℝⁿ with bounded gradient.
+QRV Definition 8 admits every bounded differentiable F with bounded gradient; the C¹ class gives
+the same integrals, since it contains the smooth compactly supported functions, to which QRV
+Remark 9 reduces the test class.
 
 - *Sequences* (QRV Definition 8; `IsSkorokhodIntegral`). A random sequence G = (G_n) with each
   G_n integrable and σ(W)-measurable is Skorokhod integrable, with integral S, if S is integrable
   and σ(W)-measurable and E[S F(ξ₁, …, ξ_n)] = E[Σ_(j ≤ n) G_j ∂_jF(ξ₁, …, ξ_n)] for every test
   functional. Here σ(W) is `TauCeti.isonormalSigma W`.
-- *Measures* (QRV Definition 10). For white noise on (R, μ), a random signed measure Ĝ on R of
-  almost surely finite total variation, with G_n = ∫ e_n dĜ integrable, is Skorokhod integrable,
-  with integral S, when its coordinate sequence (G_n) is.
-- *Functions* (QRV Definition 10, its last sentence). A random function g with ∫|g| dμ < ∞
-  almost surely is read as the random measure gμ.
+- *Measures* (QRV Definition 10). For white noise on (R, μ), a random signed measure Ĝ on R that
+  is measurable for the noise, meaning that Ĝ(A) is σ(W)-measurable for every Borel A, of almost
+  surely finite total variation, with G_n = ∫ e_n dĜ integrable, is Skorokhod integrable, with
+  integral S, when its coordinate sequence (G_n) is. Measurability of the coordinates alone does
+  not suffice: on R = [0, 1] with every e_n vanishing at 0, the measure Bδ₀, for a fair bit B
+  independent of W, has all coordinates 0, while its mass B is not a functional of the noise.
+- *Functions* (QRV Definition 10, its last sentence). A random function g, measurable for the
+  product of the Borel σ-algebra of R and σ(W), with ∫|g| dμ < ∞ almost surely is read as the
+  random measure gμ.
 
 Only integrability of the integrand is asked, which is what the Wick-ordered heat equation of 7.2
 needs. QRV work on the canonical space of the noise, where σ(W)-measurability of S is automatic.
@@ -771,17 +788,25 @@ Tau Ceti `TauCeti.isonormalSigma`, `TauCeti.gaussianL2`, `TauCeti.cylinderGrad`;
   wrong by 1.
 - *Agreement with the divergence* (QRV Lemma 25). If `TauCeti.gaussianL2 W P = ⊤`, that is if
   the noise generates the σ-algebra up to null sets, and u lies in the domain of the divergence δ
-  of WienerChaosAndMalliavinCalculus §5.1, then G_n = ⟨u, e_n⟩ is Skorokhod integrable with
-  integral δ(u). Each test functional lies in 𝔻¹,² with derivative Σ_j ∂_jF e_j, by the chain
+  of WienerChaosAndMalliavinCalculus §5.1, then the coordinates ⟨u, e_n⟩ and δ(u) have
+  σ(W)-measurable versions, and with G_n and S such versions, G is Skorokhod integrable with
+  integral S. Each test functional lies in 𝔻¹,² with derivative Σ_j ∂_jF e_j, by the chain
   rule (WienerChaosAndMalliavinCalculus §4.3; the gradient formula `TauCeti.cylinderGrad`), and
-  ⟨u, Σ_j ∂_jF e_j⟩ = Σ_j G_j ∂_jF. Without the generation hypothesis δ(u) + Y, with Y centred,
-  square integrable and orthogonal to the functionals of W, is again a divergence of u and is not
-  the Skorokhod integral.
+  ⟨u, Σ_j ∂_jF e_j⟩ = Σ_j G_j ∂_jF. Without the generation hypothesis a divergence is not
+  determined by u: on a space carrying a fair sign ε independent of W, both 0 and ε are
+  divergences of u = 0, since ε is orthogonal to every functional of W, and the δ(0) of
+  WienerChaosAndMalliavinCalculus §5.1 may be either. Only 0 is σ(W)-measurable, so only 0 is the
+  Skorokhod integral of the zero sequence.
 - *Agreement with the Walsh integral.* For space-time white noise on ℝ × D, F bounded and
   measurable for the noise on (t₀, a] × D, and deterministic h ∈ L¹ ∩ L² vanishing outside
   (a, b] × D, the random function F h is Skorokhod integrable with integral F W(h): this is the
   product theorem with K the functions vanishing outside (t₀, a] × D. By 5.2 (the last bullet and
-  the deterministic Check), F W(h) is also the Walsh integral of F h.
+  the deterministic Check), F W(h) is also the Walsh integral of F h. The time order is needed
+  for the Walsh statement, not for the Skorokhod one: with D = [0, 1], t₀ = 0, h = 1 on
+  (0, 1] × D, K spanned by k = 1 on (1, 2] × D and F = 1(W(k) > 0), h is orthogonal to K, but a
+  predictable version of F h would make F, for almost every r ≤ 1, measurable for 𝓕_r up to null
+  sets; F is independent of 𝓕_r in the natural filtration, so it would equal E[F] = ½ almost
+  surely, which a variable with values 0 and 1 does not.
 
 ### Examples
 
@@ -872,6 +897,13 @@ positivity of the kernel, are theorems and stay outside.
   satisfies u′ = cu at both ends and −u″ = −c²u, so it is an eigenfunction of A with eigenvalue
   −c², orthogonal to the φ_n with λ_n ≠ −c², and the eigenvalue −c² has a finite-dimensional
   eigenspace. At c = 0 this is conservation of mass for the Neumann kernel.
+- **Small times.** For T > 0, sup over x ∈ [0, L] of ∫₀^T ∫₀^L p_r(x, y)² dy dr is finite: by
+  Chapman–Kolmogorov and symmetry ∫₀^L p_r(x, y)² dy = Σ_n e^(−λ_n r) φ_n(x)², the n with
+  λ_n ≥ c contribute at most 2C after integration in r, by the Bessel bound of the convergence
+  bullet, and the finitely many others contribute bounded functions. For f ∈ H¹(0, L),
+  ∫₀^L p_r(·, y) f(y) dy → f uniformly on [0, L] as r → 0: in the eigenbasis, e^(−rA/2)f → f in
+  the norm of q + c⟨J·, J·⟩ by dominated convergence, and the trace inequality makes the
+  convergence uniform.
 - On the line, ∫ g_r(x − z)g_t(z − y) dz = g_(r+t)(x − y), and g_t = `TauCeti.heatKernel (t/2)`.
 
 **Checks.**
@@ -932,7 +964,13 @@ r ∈ (0, T], x ∈ D, at time t₀ + r, measurable for the predictable σ-algeb
 This is BCY Definition 4.1 with (100) on [0, L], CS18 Definition 2.5, ACQ (1.5) and AKQ (14) on
 the line, and QRV (18). CS18 ask Z adapted to the σ-algebras generated by Z₀ and the noise; here
 the initial datum is measurable at time t₀, hence independent of the later noise, which covers
-random data such as the Hariya–Yor law of 8.3.
+random data such as the Hariya–Yor law of 8.3. BCY Definition 4.1 asks in addition that Z be
+continuous and positive. The definition here fixes each value Z(r, x) only almost surely: if Z is
+a positive continuous solution and 𝓕₀ carries a random point U of D with a density, then
+Z(r, x)(1 + 1(x = U)) is again a predictable solution with the same second moments, and it is not
+continuous. So the existence and uniqueness theorems quoted below identify solutions up to
+modification, that is at each (r, x) almost surely, and apply only under their sources'
+hypotheses.
 
 **Four-parameter field** (AKQ (14)–(15); QRV Theorem 6). Given a space-time white noise W on
 ℝ × D, κ > 0 and β ∈ ℝ, a four-parameter field is a jointly measurable random field Z(x, s; y, t),
@@ -942,16 +980,16 @@ s. A jointly continuous and positive version, and the Chapman–Kolmogorov ident
 ∫ Z(x, s; z, r)Z(z, r; y, t) dz = Z(x, s; y, t), are AKQ Theorem 3.1 on the line, for the field
 whose sections lie in the weighted second-moment class below, and stay outside.
 
-**Second-moment classes.** Existence of mild solutions, and their uniqueness for a given noise and
-datum, stay outside, and the sources prove uniqueness only among solutions with a second-moment
-bound. For continuous data on [0, L] the class is sup over r ≤ T and x of E Z(r, x)² < ∞: CS18
-Proposition 2.7 gives existence and uniqueness in it (its class (2.11)) on [0, 1], for data with
-sup over x of E Z₀(x)^p < ∞ for every p > 0 and for A, B ≥ 0, that is μ ≥ 0 ≥ ν; for all real
-Robin data on [0, L], BCY §4.1 after (101) quotes existence and uniqueness subject to a finite
-second-moment condition. From δ_x on the line no solution has bounded second moments: they would
-give it the mean g_(κr)(0) at x (the mean bullet below), so E Z(r, x)² ≥ (2πκr)^(−1), unbounded
-as r → 0. There the weighted second-moment class consists of the solutions for which some
-constant C gives
+**Second-moment classes.** Existence of mild solutions, and their uniqueness up to modification
+for a given noise and datum, stay outside, and the sources prove uniqueness only among solutions
+with a second-moment bound. For continuous data on [0, L] the class is sup over r ≤ T and x of
+E Z(r, x)² < ∞: CS18 Proposition 2.7 gives existence and uniqueness in it (its class (2.11)) on
+[0, 1], for data with sup over x of E Z₀(x)^p < ∞ for every p > 0 and for A, B ≥ 0, that is
+μ ≥ 0 ≥ ν; for all real Robin data on [0, L], BCY §4.1 after (101) quotes existence and
+uniqueness subject to a finite second-moment condition. From δ_x on the line no solution has
+bounded second moments: they would give it the mean g_(κr)(0) at x (the mean bullet below), so
+E Z(r, x)² ≥ (2πκr)^(−1), unbounded as r → 0. There the weighted second-moment class consists of
+the solutions for which some constant C gives
 
     E Z(r, y)² ≤ C g_(κr)(y − x)²   for all r ∈ (0, T] and y ∈ ℝ.
 
@@ -993,9 +1031,16 @@ Definition 1 is the case α = β = 1.
 **One-dimensional space-time equation** (QRV Definition 34). The same with W a space-time white
 noise on ℝ × ℝ (5.1 with D = ℝ; no filtration is involved, and only its values on functions
 vanishing outside (0, T] × ℝ enter), a finite Borel measure ς on ℝ, the kernel g_(t−s)(x − y), and
-K_(x,t)u(y, s) = 1(s < t) g_(t−s)(x − y) u(y, s), a random function of (y, s). That its solution
-is the Itô–Walsh solution of 7.1 is QRV Theorem 4 and stays outside; the agreement with the Walsh
-integral in 5.3 is its one-step case.
+K_(x,t)u(y, s) = 1(s < t) g_(t−s)(x − y) u(y, s), a random function of (y, s). For ς = δ₀ and
+β = 1, that the Itô–Walsh solution of 7.1 with κ = 1, t₀ = 0 and Z₀ = δ₀ is a version of its
+solution is QRV Theorem 4 and stays outside; the agreement with the Walsh integral in 5.3 is its
+one-step case.
+
+**Versions.** A solution is an element of L¹, and the equation, the mean and the β = 0 Checks
+below hold for almost every (x, t). A solution does not fix u at a given point: changing a planar
+solution on the null set {x₁ = 0} gives the same solution and changes every value u((0, a), t).
+A statement at fixed points, such as the evaluation at ((0, N^(3/2)t), Nt) in QRV (16), is about a
+specified version: for ς = δ₀, QRV Theorem 2 gives one at each (x, t), as an almost sure limit.
 
 *Needs:* 5.1, 5.3, 6.1.
 
@@ -1009,8 +1054,15 @@ integral in 5.3 is its one-step case.
 - *First order in β.* With u⁽⁰⁾(x, t) = ∫ q_t(x − y) dς(y), the order-β term of a solution is the
   integral of the deterministic function k = K_(x,t)u⁽⁰⁾, which is W(k) by the deterministic Check
   of 5.3 when k ∈ L¹ ∩ L² (for instance ς = δ₀): centred Gaussian of variance ‖k‖². At order β²
-  the integrand is random, and as in the Wick-square Check of 5.3 its integral is the pathwise
-  product minus its mean, which is why E u(x, t) stays the heat flow of ς.
+  the integrand is random, and its integral is centred by the mean-zero Check of 5.3 (testing
+  against F ≡ 1), which is why E u(x, t) stays the heat flow of ς. Unlike the Wick square of 5.3,
+  it is not a pathwise product minus a finite mean. For α = 1, ς = δ₀, x = 0 and t = 1 the
+  integrand is y ↦ W(H(y, ·)) with H(y, z) = ∫_(0<r<s<1) q_(1−s)(y) q_(s−r)(y − z) q_r(z) dr ds,
+  and its diagonal contraction, with v = s − r, is
+  ∫ H(y, y) dy = ∫₀¹ (1 − v) q_v(0) q_(1−v)(0) dv = (4π²)^(−1) ∫₀¹ dv/v, which diverges. QRV
+  Proposition 12(2) obtains Skorokhod integrals instead, under its absolute continuity
+  hypotheses, as L¹ limits of the finite sums (27), Σ_(j ≤ n) (G_j ξ_j − ∂_(ξ_j) G_j), each
+  centred by Gaussian integration by parts.
 
 ### Examples
 
@@ -1036,7 +1088,9 @@ positivity as AKQ Theorem 3.1(iv) records it; on [0, 1], CS18 Proposition 2.7; f
 data, BCY §4.1 after (101)) and stays outside.
 
 - *Initial data.* An initial profile h₀, a continuous random function measurable at time t₀,
-  gives Z₀ = exp(λh₀/κ) dy. The narrow wedge at x₀ is Z₀ = δ_(x₀); then h is defined only after t₀.
+  gives Z₀ = exp(λh₀/κ) dy; on D = ℝ the profile must give Z₀ the Gaussian growth of 7.1, which
+  h₀(y) = y² with λ = κ = 1 fails at c = 1. The narrow wedge at x₀ is Z₀ = δ_(x₀); then h is
+  defined only after t₀.
 - *Open KPZ equation.* On [0, L] with boundary parameters u, v ∈ ℝ (formally ∂_x h(t, 0) = u and
   ∂_x h(t, L) = −v), with the canonical constants κ = λ = σ = 1 and Robin data μ = u − ½ and
   ν = ½ − v (BCY Definition 4.1). CS18 Remark 2.6 identifies the Robin parameters with the slopes
@@ -1047,12 +1101,14 @@ data, BCY §4.1 after (101)) and stays outside.
   Hopf–Cole solution h of it on (t₀, t₀ + T] with initial profile h₀ of law ρ measurable at time
   t₀ and with Z = e^h in the second-moment class of 7.1, sup over t₀ < t ≤ t₀ + T and x of
   E e^(2h(t, x)) < ∞, the finite-dimensional laws of x ↦ h(t, x) − h(t, 0) are those of ρ for
-  every t (BCY §1.4). In that class a solution exists and is unique for a given noise and datum
+  every t (BCY §1.4). In that class a solution exists and is unique up to modification for a
+  given noise and datum
   (on [0, 1] for u, v ≥ ½, that is A, B ≥ 0, by CS18 Proposition 2.7 with its class (2.11); for all
   real u, v as quoted in BCY §4.1 after (101)), so "for every" is BCY's "the solution"; these
   theorems stay outside.
 
-*Needs:* 7.1; 5.2 (linearity of the Walsh integral, for the bullet on h + (κ/λ) log c); Mathlib
+*Needs:* 7.1; 5.2 (linearity of the Walsh integral, for the bullet on h + (κ/λ) log c); 6.1
+(small times, for a Check); Mathlib
 `Real.log` and derivatives.
 
 - h ↦ exp(λh/κ) is a bijection from Hopf–Cole solutions with constants (κ, λ, σ) to positive
@@ -1077,14 +1133,19 @@ data, BCY §4.1 after (101)) and stays outside.
 - Zero noise on ℝ, narrow wedge at 0 from t₀ = 0: h(t, x) = (κ/λ)[−½ log(2πκt) − x²/(2κt)].
 - *ACQ convention.* κ = 1, λ = −1, σ = 1 gives h = −log Z and β = −1, so ∂_t Z = ½Z_xx − Zξ; with
   the noise −W this is the canonical equation, so the laws agree.
-- *The half shift is a noise effect.* With σ = 0, μ = ν = c and h₀(x) = cx on [0, L], the
-  solution is h(t, x) = cx + c²t/2 (7.1), whose slope at 0 is c = u − ½, not the formal u: the
+- *The half shift is a noise effect.* With κ = λ = 1, σ = 0, t₀ = 0, μ = ν = c and h₀(x) = cx on
+  [0, L], the solution is h(t, x) = cx + c²t/2 (7.1), whose slope at 0 is c = u − ½, not the
+  formal u: the
   Robin data of BCY match the formal slopes only after the renormalisation the noise brings.
-- *The data condition is needed.* Take L > ¼ and h₀(x) = xN² with N standard normal, so that
-  E e^(2h₀(x)) = E e^(2xN²) = ∞ for x ≥ ¼. For a solution in the class, the Walsh integral is
-  centred given time t₀, so E Z(r, x)² ≥ E(∫ p_r(x, y) e^(h₀(y)) dy)², and Fatou's lemma as r → 0
-  bounds the liminf below by E e^(2h₀(x)) = ∞ at every interior x ≥ ¼. So no solution lies in the
-  class, and without the data condition this law would be stationary by default.
+- *The data condition is needed.* Take L > ¼ and h₀(x) = xN² with N standard normal and
+  measurable at time t₀, so that E e^(2h₀(x)) = E e^(2xN²) = ∞ for x ≥ ¼. For a solution in the
+  class, with E Z(s, y)² ≤ M, the expected Walsh energy at (r, x) is at most M times the
+  small-time bound of 6.1, so the Walsh integral is square integrable and centred given time t₀
+  (5.2: its product with a bounded datum measurable at time t₀ is again a Walsh integral, of mean
+  0), and E Z(r, x)² ≥ E(∫ p_r(x, y) e^(h₀(y)) dy)². Pathwise e^(h₀) = e^(N²·) lies in H¹(0, L),
+  so ∫ p_r(x, y) e^(h₀(y)) dy → e^(h₀(x)) as r → 0 (6.1, small times), and Fatou's lemma bounds
+  the liminf of the right side below by E e^(2h₀(x)) = ∞ at every interior x ≥ ¼. So no solution
+  lies in the class, and without the data condition this law would be stationary by default.
 
 ### 8.2 KPZ one-point laws
 
@@ -1110,7 +1171,8 @@ same law rests on their uniqueness in that class and stays outside.
 
 **Checks.**
 
-- T = 1: p(1, 0) = (2π)^(−1/2) ≈ 0.399, and F₁(s) = F_KPZ(1, 0.399 · e^(s − 1/24)).
+- T = 1: p(1, 0) = (2π)^(−1/2) ≈ 0.399, and F₁(s) = F_KPZ(1, (2π)^(−1/2) e^(s − 1/24)); the
+  identity is exact with the constant (2π)^(−1/2), not with its rounding 0.399.
 - If E ∫∫ g_(T−s)(y)² z(s, y)² dy ds < ∞, then E z(T, 0) = p(T, 0) (7.1), so by Jensen's inequality
   E[log(z(T, 0)/p(T, 0))] ≤ 0, and the crossover law has mean at most T/24 whenever it is
   integrable.
@@ -1168,7 +1230,7 @@ Mathlib `MeasureTheory.Measure.withDensity`, `MeasureTheory.Measure.tilted`.
 
 ### Dependencies
 
-- Layer 7; 5.2 (for 8.1).
+- Layer 7; 5.2 (for 8.1); 6.1 (small times, for a Check of 8.1).
 - StochasticCalculus §1.2 and Layer 8.
 - Tau Ceti: `TauCeti.wienerMeasure`,
   `TauCeti.Probability.IsFilteredPreBrownianReal.isBrownianReal_sub_mul_min_tilted_mul_eval`.
@@ -1182,17 +1244,17 @@ Let β ∈ ℝ and let Z be a four-parameter field (7.1) on D = ℝ with κ = 1 
 a space-time white noise W, almost surely continuous on {(x, s; y, t) : s < t} and positive. For
 (x, s) and (y, t) with s < t, the point-to-point continuum directed random polymer from (x, s) to
 (y, t) is a random probability measure P_W on C([s, t], ℝ), a measurable kernel from the noise,
-such that almost surely π(s) = x and π(t) = y for P_W-almost every path π, and for all
+such that, almost surely, P_W-almost every path π has π(s) = x and π(t) = y, and for all
 s < s₁ < ⋯ < s_k < t the law of (π(s₁), …, π(s_k)) under P_W has density
 
     ∏_(i=1)^(k+1) Z(x_(i−1), s_(i−1); x_i, s_i) / Z(x, s; y, t),
 
 with (x₀, s₀) = (x, s) and (x_(k+1), s_(k+1)) = (y, t) (AKQ §5.1, stated there from the origin
 to (x, 1)). The point-to-line polymer on [0, 1] from (x, 0) (AKQ Definition 4.1, stated there from
-the origin; §5.2 for general length) has, at times 0 < s₁ < ⋯ < s_k < 1 and with
-(x₀, s₀) = (x, 0), the densities
-∏_(i=1)^k Z(x_(i−1), s_(i−1); x_i, s_i) · Z(x_k, s_k; 1, ∗)/Z(x, 0; 1, ∗), where
-Z(x, s; t, ∗) = ∫ Z(x, s; y, t) dy.
+the origin; §5.2 for general length) is defined when the normaliser Z(x, 0; 1, ∗) is almost
+surely finite, where Z(x, s; t, ∗) = ∫ Z(x, s; y, t) dy; it is positive because Z is. It has,
+almost surely, at all times 0 < s₁ < ⋯ < s_k < 1 and with (x₀, s₀) = (x, 0), the densities
+∏_(i=1)^k Z(x_(i−1), s_(i−1); x_i, s_i) · Z(x_k, s_k; 1, ∗)/Z(x, 0; 1, ∗).
 
 The consistency of these densities rests on positivity and the Chapman–Kolmogorov identity of Z
 (AKQ Theorem 3.1, for the field whose sections lie in the weighted second-moment class of 7.1), so
@@ -1202,17 +1264,28 @@ description as a Gaussian multiplicative chaos over Brownian bridges (QRV Theore
 *Needs:* 7.1, and 2.1 and 5.1 for the Checks; StochasticCalculus §1.4; Tau Ceti
 `TauCeti.standardBrownianBridgeMeasure`; Mathlib `ContinuousMap.borel_eq_iSup_comap_eval`.
 
-- A random measure with these finite-dimensional densities is unique when it exists: the Borel
-  σ-algebra of C([s, t], ℝ) is generated by evaluations.
+- **Consistency.** If almost surely Z satisfies the Chapman–Kolmogorov identity
+  ∫ Z(x, s; z, r)Z(z, r; y, t) dz = Z(x, s; y, t) for all s < r < t and all x, y, then almost
+  surely the point-to-point densities at every finite set of times are probability densities and
+  form a consistent family: integrating out x_j gives the density at the other times. The same
+  holds for the point-to-line densities when Z(x, 0; 1, ∗) is finite, since Tonelli's theorem and
+  Chapman–Kolmogorov give ∫ Z(x′, r; z, s′)Z(z, s′; 1, ∗) dz = Z(x′, r; 1, ∗) for r < s′ < 1.
+- Two random measures with these finite-dimensional densities agree almost surely: off the union
+  of their two null events they have the same finite-dimensional laws, and the Borel σ-algebra of
+  C([s, t], ℝ) is generated by evaluations.
 - Time shifts and spatial translations of the noise act on the polymer by the corresponding shifts
   of paths.
 
 **Checks.**
 
-- β = 0: Z(x, s; y, t) = g_(t−s)(y − x), the densities are those of the Brownian bridge from (x, s)
-  to (y, t), and P_W is the image of `TauCeti.standardBrownianBridgeMeasure` under the map of 2.1
-  with θ = 1, for every noise.
-- Point-to-line at β = 0: Z(x, 0; 1, ∗) = 1, and the polymer is Brownian motion from x on [0, 1].
+- β = 0: almost surely Z(x, s; y, t) = g_(t−s)(y − x) for all arguments, by continuity, and the
+  densities are those of the Brownian bridge from (x, s) to (y, t). The constant kernel, equal for
+  every noise to the image of `TauCeti.standardBrownianBridgeMeasure` under the map of 2.1 with
+  θ = 1, is a polymer, and every polymer agrees with it almost surely, not for every noise: the
+  kernel changed to the unit mass on the straight path on a null event of the noise, such as
+  {W(k) = 0} for a unit vector k, is a polymer too.
+- Point-to-line at β = 0: almost surely Z(x, 0; 1, ∗) = 1, and almost surely the polymer is
+  Brownian motion from x on [0, 1].
 - *Mean* (the point-to-point analogue of AKQ Lemma 4.2). If E Z(x, s; y, t) = g_(t−s)(y − x)
   for all arguments (the mean of 7.1), then E[Z(x, s; y, t) P_W] is g_(t−s)(y − x) times the
   Brownian bridge law: the factors over disjoint time intervals are measurable for the noise on
@@ -1280,16 +1353,16 @@ space-time integral).
 
 **Outside this roadmap.** The theorems of the field: existence and uniqueness of the Airy line
 ensemble, the Airy sheet, the directed landscape, mild solutions of the stochastic heat equation
-(uniqueness in the second-moment classes of 7.1), the four-parameter field and the polymer;
-positivity, continuity and the Chapman–Kolmogorov identity of the four-parameter field; the
-Brownian Gibbs property of the Airy line ensemble; the existence of weakly ordered avoiding laws
-(AH23 Lemma 21.1); the symmetries of the directed landscape and the limit L_ε → d; finiteness of
-geodesic networks; uniqueness of the Robin kernel as the solution of its boundary value problem
-and its positivity; agreement of Wick-ordered and Itô solutions (QRV Theorem 4); basis
-independence of Wick-ordered solutions (QRV Theorem 2); the randomized-shift description of the
-polymer (QRV Theorem 4 and (15)); independence of the crossover law from the position;
-stationarity of the
-Hariya–Yor law (BCY Theorem 1.8); and all fluctuation, scaling-limit and large-deviation results.
+(uniqueness up to modification in the second-moment classes of 7.1), the four-parameter field and
+the polymer; positivity, continuity and the Chapman–Kolmogorov identity of the four-parameter
+field; the Brownian Gibbs property of the Airy line ensemble; the existence of weakly ordered
+avoiding laws (AH23 Lemma 21.1, for barriers that are real-valued or constant ±∞); the symmetries
+of the directed landscape and the limit L_ε → d; finiteness of geodesic networks; uniqueness of
+the Robin kernel as the solution of its boundary value problem and its positivity; agreement of
+Wick-ordered and Itô solutions (QRV Theorem 4); basis independence of Wick-ordered solutions (QRV
+Theorem 2); the randomized-shift description of the polymer (QRV Theorem 4 and (15));
+independence of the crossover law from the position; stationarity of the Hariya–Yor law (BCY
+Theorem 1.8); and all fluctuation, scaling-limit and large-deviation results.
 Also outside: the half-line open KPZ equation, whose Robin heat kernel on [0, ∞) needs its own
 construction, and Gaussian multiplicative chaos over path measures.
 
