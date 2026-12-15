@@ -11,8 +11,8 @@ import TauCeti.NumberTheory.Modular.SpecialLinearPresentation
 /-!
 # Braided fusion and modular data: native matrix targets
 
-The original numerical block is over ℂ. The appended GeneralField block
-states README §3.3 over algebraically closed characteristic-zero k. Both
+The numerical block over ℂ and the GeneralField block over k state
+README §§1–3; the GeneralField block states §3.3 over algebraically closed characteristic-zero k. Both
 use the canonical twist of the chosen braided spherical pivotal category. Invertibility of S is an explicit
 modularity hypothesis for the identities that require it. The dual matrix
 is the duality permutation, not the identity. All `sorry` statements are
@@ -24,8 +24,8 @@ by PivotalSpherical 11.3; inherited pivotal/spherical structures alone do not
 provide these. The projective SL₂(ℤ) action uses the pinned
 TauCeti.ModularGroup.slPresentation and slLift. Its categorical generator
 relations and scalar-to-projective comparisons remain roadmap targets.
-Suggested interfaces are illustrative; the README is definitive and is
-not an exhaustive checklist of the mathematical targets.
+The README defines the mathematical targets; this Suggested file is
+an illustrative, non-exhaustive set of their interfaces.
 -/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory TauCeti
@@ -128,9 +128,9 @@ end TauCetiRoadmap.BraidedFusionAndModularData
 
 All eight `sorry` declarations below are unproved acceptance targets.
 They use the same categorical simple representatives, spherical trace,
-duality permutation and inverse twist. The original complex declarations
-above remain intact; these interfaces specialize to their mathematical
-statements at k = ℂ, without transporting an arbitrary field into ℂ.
+duality permutation and inverse twist. The block over k specializes to
+the mathematical statements of the block over ℂ, without transporting
+an arbitrary field into ℂ.
 -/
 
 open scoped MatrixGroups
