@@ -13,8 +13,9 @@ boundary conditions; the Laplace-type integral of `r^{μ−1} e^{−ar}` in Ferr
 Weber–Schafheitlin integral of `J_μ(at) J_ν(bt) t^{−λ}` for unequal arguments, as an improper
 integral down to `Re λ > −1`. It builds the Hankel translation for `ν > −1/2`: the triangle kernel,
 the product formula, the translation operator with its transform rule and its contraction on `L^p`,
-the convolution theorem and Young's inequality. It ends with the finite Hankel transform on `(0, a)`
-and its rule for the Bessel operator at the zeros of `J_ν`.
+the convolution written through the translation, the convolution theorem and Young's inequality. It
+ends with the finite Hankel transform on `(0, a)` and its rule for the Bessel operator at the zeros
+of `J_ν`.
 
 The roadmap is a synthesis of several sources: Debnath and Bhatta for the cosine and sine transforms
 and the operational rules, Sneddon and Lebedev for the Hankel transform and its finite form,
@@ -37,8 +38,8 @@ the Bessel operator (3.2). Layer 4 computes two integrals in closed form: the Fe
 Laplace-type integral (4.1) and the Weber–Schafheitlin integral (4.2), with the radial pairs that
 come from the Fourier transform (4.3). Layer 5 is the Hankel translation: the normalized kernel, the
 measure, the triangle kernel, the translation and the convolution (5.1), the product formula (5.2),
-and the rules of the translation, the convolution theorem and Young's inequality (5.3). Layer 6 is
-the finite Hankel transform (6.1).
+and the rules of the translation, its relation to the convolution, the convolution theorem and
+Young's inequality (5.3). Layer 6 is the finite Hankel transform (6.1).
 
 The layers are in build order: each layer needs only earlier layers and the suppliers, with one
 exception. 1.3 uses the orders `±1/2` of 2.1, which rest on the closed forms of `J_{∓1/2}` and on
@@ -142,12 +143,14 @@ variation near `x > 0` because they agree with `f` there.
   involution `U_c` (`U_s`) of `L²(0, ∞)` that agrees with `fourierCos g` (`fourierSin g`) for smooth
   `g` with compact support in `(0, ∞)`, by the closed forms of 2.1:
   `H_{∓1/2}(r^{−1/2} g)(k) = (2/(πk))^{1/2} · fourierCos g (k/(2π))/2` (resp. `fourierSin`).
-- **Agreement on `L¹ ∩ L²`** (prose): for `f ∈ L¹(0, ∞) ∩ L²(0, ∞)`, `U_c f = fourierCos f` and
-  `U_s f = fourierSin f` almost everywhere (Debnath–Bhatta (2.14.9), p. 102, and (2.14.12), p. 103,
-  for the isometries). Smooth functions with compact support in `(0, ∞)` are dense in `L¹ ∩ L²` for
-  the sum of the two norms; along an approximating sequence `fourierCos gₙ` converges uniformly by
-  the bound of 1.1, and `U_c gₙ` converges in `L²`, so the limits agree almost everywhere. The same
-  holds for the sine.
+- **Agreement on `L¹ ∩ L²`** (`existsUnique_unitary_fourierCos`, `existsUnique_unitary_fourierSin`):
+  there is exactly one unitary `U` of `L²(0, ∞)` with `U ∘ U = id` and `U f = fourierCos f` almost
+  everywhere for every `f ∈ L¹(0, ∞) ∩ L²(0, ∞)`, and the same for `fourierSin` (Debnath–Bhatta
+  (2.14.9), p. 102, and (2.14.12), p. 103, for the isometries). It is `U_c` (`U_s`). Smooth
+  functions with compact support in `(0, ∞)` are dense in `L¹ ∩ L²` for the sum of the two norms;
+  along an approximating sequence `fourierCos gₙ` converges uniformly by the bound of 1.1, and
+  `U_c gₙ` converges in `L²`, so the limits agree almost everywhere. The same holds for the sine.
+  `L¹ ∩ L²` is dense in `L²`, so `U` is unique.
 - **Parseval forms** (prose): `∫₀^∞ fourierCos f · conj(fourierCos g) = ∫₀^∞ f conj g`, and the same
   for the sine, for `f, g ∈ L¹(0, ∞) ∩ L²(0, ∞)` (Debnath–Bhatta (2.14.9), p. 102, and (2.14.12), p.
   103). By the bridge of 1.1 each is half of the Parseval identity on `L¹(ℝ) ∩ L²(ℝ)`, Tau Ceti's
@@ -171,9 +174,10 @@ Ceti `TauCeti/Analysis/Fourier/LpSpace.lean` for the Parseval forms.
   `(0, ∞)` and `h(x) = ∫₀^∞ f(y) (g(x + y) + g(|x − y|)) dy`,
   `fourierCos h ξ = fourierCos f ξ · fourierCos g ξ` (Debnath–Bhatta, Theorem 2.14.2, (2.14.7), p.
   101, rescaled, where the factor `(2π)^{−1/2}` disappears).
-- **The sine–sine form** (prose): `∫₀^∞ f(y) (g(y + x) + g(y − x)) dy`, with `g` extended oddly, is
-  the inverse cosine transform of `fourierSin f · fourierSin g` (Debnath–Bhatta (2.14.10)–(2.14.11),
-  p. 103): the same argument with `f_o ⋆ g_o`, whose transform is `−fourierSin f fourierSin g`.
+- **The sine–sine form** (prose): for `f, g` integrable on `(0, ∞)` and
+  `h(x) = ∫₀^∞ f(y) (g_o(y + x) + g_o(y − x)) dy`, with `g_o` the odd extension,
+  `fourierCos h ξ = fourierSin f ξ · fourierSin g ξ` (Debnath–Bhatta (2.14.10)–(2.14.11), p. 103):
+  the same argument with `h = −f_o ⋆ g_o`, since `𝓕 f_o · 𝓕 g_o = −fourierSin f · fourierSin g`.
 
 *Proof route.* `h(x)` is the convolution `f_e ⋆ g_e` at `x ≥ 0`, and `h` extended evenly is
 `f_e ⋆ g_e`; by the bridge and `Real.fourier_mul_convolution_eq`, its cosine transform is
@@ -186,6 +190,8 @@ Ceti `TauCeti/Analysis/Fourier/LpSpace.lean` for the Parseval forms.
   `fourierCos f ξ = 2/(1 + (2πξ)²)` and `fourierCos g ξ = sin(2πξ)/(πξ)`.
 - Negative control: with `g(x − y)` (extension by zero) in place of `g(|x − y|)`, the left side at
   the same point is `0.165595`.
+- The sine–sine form for the same `f`, `g` and `ξ`: both sides are `1.150011`. Negative control:
+  with `g` extended by zero in place of `g_o`, the left side is `0.796637`.
 
 ### 1.5 Pairs
 
@@ -238,7 +244,7 @@ exchanging the variables is legitimate on `[0, R]`.
 - **The transform** (`hankelTransform`): SpecialFunctionsMotionGroupsBessel §5.2's definition,
   copied verbatim.
 - **The kernel bound** (`exists_sqrt_mul_norm_besselJ_le`): for complex `ν` with `Re ν ≥ −1/2`,
-  `sup_{x > 0} x^{1/2} |J_ν(x)| < ∞` (Sneddon (5-2-8), p. 301).
+  `sup_{x > 0} x^{1/2} |J_ν(x)| < ∞` (Sneddon (5-2-8), p. 301, for real `ν`).
 - **Absolute convergence and the bound** (`norm_hankelTransform_le`): for `Re ν ≥ −1/2` there is
   `A ≥ 0` such that, for every `f` with `r^{1/2} f` integrable on `(0, ∞)` and every `k > 0`, the
   integrand of `H_ν f(k)` is integrable and `|H_ν f(k)| ≤ A k^{−1/2} ∫₀^∞ r^{1/2} |f(r)| dr`
@@ -504,8 +510,10 @@ Throughout, `ν > −1/2` is real.
   `(f # g)(x) = ∫∫ f(y) g(z) D_ν(x, y, z) dm_ν(z) dm_ν(y)`, an iterated Bochner integral.
 - **The translation** (`hankelTranslation`): `τ_y f(x) = ∫ f(z) D_ν(x, y, z) dm_ν(z)`, read for
   `x, y > 0`.
-- **Convolution through the translation** (prose): `(f # g)(x) = ∫ f(y) τ_y g(x) dm_ν(y)` by
-  definition, and `(f # g)(x) = ∫ τ_x f(y) g(y) dm_ν(y)` by Fubini and the symmetry of `D_ν` (5.2).
+- **The convolution as a superposition of translates** (prose):
+  `(f # g)(x) = ∫ f(y) τ_y g(x) dm_ν(y)` for all `f`, `g` and `x`. This unfolds the two definitions
+  and takes the constant `f(y)` out of the inner integral; it needs no integrability. The form with
+  the translation on `f` exchanges the integrals and is in 5.3.
 - **The bridge** (prose): `f̃(k) = k^{−ν} H_ν(r^ν f)(k)` for `k > 0`, since
   `𝔧_ν(kr) r^{2ν+1}/(2^ν Γ(ν + 1)) = k^{−ν} r^{ν+1} J_ν(kr)`.
 
@@ -531,9 +539,6 @@ Throughout, `ν > −1/2` is real.
   `ν = 1/2`, where it is `(e^{−(x−y)²/2} − e^{−(x+y)²/2})/(2xy)`, and `0.333614` at `ν = 0.3`.
 - `hankelTranslation`, negative control: the Euclidean translates `f(|x − y|) = 0.882497` and
   `f(x + y) = 0.071005` at the same point are different.
-- The convolution through the translation, `f = g = e^{−r²/2}` at `x = 1.4`:
-  `∫ τ_x f(y) g(y) dm_ν(y)` is `0.216596` at `ν = 1/2` and `0.248804` at `ν = 0.3`, the values of
-  `2^{−ν−1} e^{−x²/4}`.
 
 ### 5.2 The product formula
 
@@ -564,6 +569,9 @@ for `ν ≠ 0`, where 10.23.8 applies; the case `ν = 0` follows by continuity i
   `y > 0` and real `k`, `(τ_y f)~(k) = 𝔧_ν(ky) f̃(k)`.
 - **Contraction** (`eLpNorm_hankelTranslation_le`): for `1 ≤ p ≤ ∞`, `f ∈ L^p(dm_ν)` and `y > 0`,
   `‖τ_y f‖_p ≤ ‖f‖_p` in `L^p(dm_ν)`.
+- **Convolution through the translation** (`hankelConvolution_ae_eq_integral_hankelTranslation`):
+  for `1 ≤ p, q ≤ ∞` with `1/p + 1/q ≥ 1`, `f ∈ L^p(dm_ν)` and `g ∈ L^q(dm_ν)`,
+  `(f # g)(x) = ∫ τ_x f(y) g(y) dm_ν(y)` for almost every `x > 0`.
 - **Convolution theorem** (`hankelTransformNormalized_hankelConvolution`): for `f, g ∈ L¹(dm_ν)` and
   real `k`, `(f # g)~(k) = f̃(k) g̃(k)` (Upadhyay–Maurya (4.13), p. 67).
 - **Young's inequality** (`eLpNorm_hankelConvolution_le`): for `1 ≤ p, q ≤ ∞` and `r` with
@@ -582,7 +590,12 @@ product formula. Young's inequality: the measure `D_ν(x, y, z) dm_ν(x) dm_ν(y
 in its three variables, so the normalization `∫ D_ν(x, y, z) dm_ν(z) = 1` holds in each variable.
 The classical proof of Young's inequality then applies verbatim: Hölder's inequality with three
 exponents applied to `|f(y)| |g(z)| D_ν(x, y, z)`, split as
-`(|f|^p |g|^q)^{1/r} (|f|^p)^{1/p − 1/r} (|g|^q)^{1/q − 1/r}`, and Tonelli.
+`(|f|^p |g|^q)^{1/r} (|f|^p)^{1/p − 1/r} (|g|^q)^{1/q − 1/r}`, and Tonelli. The convolution through
+the translation: let `1/r = 1/p + 1/q − 1 ≥ 0`. The same estimate, for the integral of the
+nonnegative function `|f(y)| |g(z)| D_ν(x, y, z)` with values in `[0, ∞]`, shows that its `L^r` norm
+in `x` is finite, so for almost every `x` the double integral converges absolutely. For those `x`
+Fubini exchanges the two integrals, and the symmetry of `D_ν`, read off from its definition, gives
+`τ_x f`.
 
 *Needs:* 5.1, 5.2; SpecialFunctionsBessel §6.5.
 
@@ -592,6 +605,16 @@ exponents applied to `|f(y)| |g(z)| D_ν(x, y, z)`, split as
   `‖f # g‖₁ = ‖f‖₁² = 0.0707355`.
 - Negative control: with `J_ν(kr)` in place of `𝔧_ν(kr)`, the two sides at the same point are
   `0.0214740` and `0.0219903`.
+- The convolution through the translation, `f = g = e^{−r²/2}` at `x = 1.4`: both sides are
+  `0.216596` at `ν = 1/2` and `0.248804` at `ν = 0.3`, the values of `2^{−ν−1} e^{−x²/4}`. With
+  `f = 1`, `g = e^{−r²/2}` (`p = ∞`, `q = 1`) both sides are `1`.
+- The same with a singular `f ∈ L¹(dm_ν)`: `f = |r − 1|^{−1/2} 1_(0,2)`, `g = 1_(0,1)`, `ν = 1/2`,
+  `x = 1/2`: both sides are `0.775852`.
+- Negative control (the hypothesis on `f`): `f = 1/|r − 1|`, `g = 1_(0,1)`, `ν = 1/2`, `x = 1/2`;
+  `f` is in no `L^p(dm_ν)`. The left side is the junk value `0`, since `τ_y g(1/2)` is continuous in
+  `y` with value `3/8` at `y = 1`. The right side is `(2/π)^{1/2}/6 = 0.132981`, all of it from
+  `0 < y < 1/2`, where `τ_{1/2} f(y) = y⁻¹ (log((1 + 2y)/(1 − 2y)) − 2y)`; for `1/2 < y < 1`,
+  `τ_{1/2} f(y)` is the junk value `0`.
 - The transform of a translate, `f = e^{−r²/2}` (`f̃ = f`), `y = 0.9`, `k = 1.1`: both sides are
   `0.461144` at `ν = 1/2` and `0.448499` at `ν = 0.3`. Negative control: without the factor
   `𝔧_ν(ky)` the right side is `0.546074`.
@@ -658,10 +681,10 @@ of the Hankel transform (2.1), its pointwise inversion (2.2) and the Parseval re
 derivative rule (3.1) and the Bessel operator rule (3.2); the Ferrers form (4.1) and the
 Weber–Schafheitlin integral for unequal arguments (4.2); the normalized kernel, measure, triangle
 kernel, normalized transform, translation and convolution (5.1), the product formula (5.2), the
-transform rule and contraction of the translation, the convolution theorem and Young's inequality
-(5.3); the finite transform and its Bessel operator rule (6.1). The
-bullets marked *consumed* restate results of other roadmaps or of Tau Ceti in the form used here;
-they are not targets.
+transform rule and contraction of the translation, the convolution through the translation, the
+convolution theorem and Young's inequality (5.3); the finite transform and its Bessel operator rule
+(6.1). The bullets marked *consumed* restate results of other roadmaps or of Tau Ceti in the form
+used here; they are not targets.
 
 **Not owned here.**
 - `hankelTransform` is SpecialFunctionsMotionGroupsBessel's definition (§5.2), copied verbatim; that

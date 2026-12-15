@@ -10,7 +10,8 @@ standing.
 
 Headline theorems:
 - Layer 1: `fourierCos_eq_fourier`, `fourierSin_eq_fourier`, `tendsto_fourierCos_inversion`,
-  `tendsto_fourierSin_inversion`, `fourierCos_cosineConvolution`, `fourierCos_exp_neg`,
+  `tendsto_fourierSin_inversion`, `existsUnique_unitary_fourierCos`,
+  `existsUnique_unitary_fourierSin`, `fourierCos_cosineConvolution`, `fourierCos_exp_neg`,
   `fourierSin_exp_neg`, `fourierCos_inv_sq_add_sq`, `tendsto_fourierSin_div_sq_add_sq`.
 - Layer 2: `exists_sqrt_mul_norm_besselJ_le`, `norm_hankelTransform_le`,
   `continuousOn_hankelTransform`, `tendsto_integral_hankelTransform_mul_besselJ`,
@@ -19,6 +20,7 @@ Headline theorems:
 - Layer 4: `hankelTransform_cpow_mul_exp`, `tendsto_integral_besselJ_mul_besselJ_cpow`.
 - Layer 5: `integral_besselJNormalized_mul_hankelTriangleKernel`,
   `hankelTransformNormalized_hankelTranslation`, `eLpNorm_hankelTranslation_le`,
+  `hankelConvolution_ae_eq_integral_hankelTranslation`,
   `hankelTransformNormalized_hankelConvolution`, `eLpNorm_hankelConvolution_le`.
 - Layer 6: `finiteHankelTransform_besselOperator`.
 
@@ -30,20 +32,19 @@ Verbatim copy: `hankelTransform`, from the roadmap SpecialFunctionsMotionGroupsB
 
 Prose headlines of the README, without a Lean name because each is a one-step corollary of a stated
 theorem or of a supplier: the bounds, continuity and decay of the cosine and sine transforms (1.1,
-the bridge and the `L¹ → C₀` operator); the dilation rules (1.1, a substitution); the agreement of
-the `L²` cosine and sine transforms with the integrals on `L¹ ∩ L²` and the Parseval forms (1.3,
-density, and Tau Ceti's `MeasureTheory.Integrable.integral_inner_fourier_fourier`, not imported
-here, with the bridge); the sine–sine convolution form (1.4, the cosine theorem for odd extensions);
-the Gaussian pairs (1.5, the bridge); the orders `±1/2` of the Hankel transform (2.1, closed forms
-of `J_{∓1/2}`); the scaling and recurrence rules and the order-one derivative rule (3.1, a
+the bridge and the `L¹ → C₀` operator); the dilation rules (1.1, a substitution); the Parseval forms
+(1.3, Tau Ceti's `MeasureTheory.Integrable.integral_inner_fourier_fourier`, not imported here, with
+the bridge); the sine–sine convolution form (1.4, the cosine theorem for odd extensions); the
+Gaussian pairs (1.5, the bridge); the orders `±1/2` of the Hankel transform (2.1, closed forms of
+`J_{∓1/2}`); the scaling and recurrence rules and the order-one derivative rule (3.1, a
 substitution, DLMF 10.6.1 and the case `ν = 1`); the simplified conditions for the Bessel operator
 (3.2, asymptotics of `J_ν`); the special cases and complex `a` of the Ferrers form (4.1,
 specialization and the identity theorem); `b > a` and the special cases of the Weber–Schafheitlin
 integral (4.2, exchange and specialization); the bridge of the normalized transform (5.1, an
-identity of kernels); the convolution through the translation (5.1, the definition, Fubini and the
-symmetry of the kernel); the normalization, symmetry and positivity of the triangle kernel (5.2, the
-case `t = 0`); and the `L¹` bound for the Hankel convolution (5.3, the case `p = q = r = 1`). The
-bullets marked consumed in the README are not targets.
+identity of kernels); the convolution as a superposition of translates (5.1, the two definitions);
+the normalization, symmetry and positivity of the triangle kernel (5.2, the case `t = 0`); and the
+`L¹` bound for the Hankel convolution (5.3, the case `p = q = r = 1`). The bullets marked consumed
+in the README are not targets.
 -/
 
 noncomputable section
@@ -103,6 +104,27 @@ theorem tendsto_fourierSin_inversion {f : ℝ → ℂ} (hf : IntegrableOn f (Ioi
     (hm : Tendsto f (𝓝[<] x) (𝓝 fm)) (hp : Tendsto f (𝓝[>] x) (𝓝 fp)) :
     Tendsto (fun R : ℝ => 2 * ∫ ξ in (0 : ℝ)..R, (Real.sin (2 * π * x * ξ) : ℂ) * fourierSin f ξ)
       atTop (𝓝 ((fm + fp) / 2)) := by
+  sorry
+
+/-- README 1.3. **The unitary cosine transform** of `L²(0, ∞)`: exactly one unitary involution
+agrees with `fourierCos` on `L¹ ∩ L²` (Debnath–Bhatta (2.14.9), p. 102, for the isometry). It is the
+Hankel transform on `L²` of SpecialFunctionsMotionGroupsBessel, README 5.2, at `ν = -1/2`, up to the
+changes of variable of README 1.3. -/
+theorem existsUnique_unitary_fourierCos :
+    ∃! U : Lp ℂ 2 (volume.restrict (Ioi (0 : ℝ))) ≃ₗᵢ[ℂ] Lp ℂ 2 (volume.restrict (Ioi (0 : ℝ))),
+      (∀ g, U (U g) = g) ∧
+      ∀ (f : ℝ → ℂ) (_ : IntegrableOn f (Ioi 0)) (hf : MemLp f 2 (volume.restrict (Ioi 0))),
+        U (hf.toLp f) =ᵐ[volume.restrict (Ioi 0)] fourierCos f := by
+  sorry
+
+/-- README 1.3. **The unitary sine transform** of `L²(0, ∞)`: exactly one unitary involution agrees
+with `fourierSin` on `L¹ ∩ L²` (Debnath–Bhatta (2.14.12), p. 103, for the isometry). It is the case
+`ν = 1/2`. -/
+theorem existsUnique_unitary_fourierSin :
+    ∃! U : Lp ℂ 2 (volume.restrict (Ioi (0 : ℝ))) ≃ₗᵢ[ℂ] Lp ℂ 2 (volume.restrict (Ioi (0 : ℝ))),
+      (∀ g, U (U g) = g) ∧
+      ∀ (f : ℝ → ℂ) (_ : IntegrableOn f (Ioi 0)) (hf : MemLp f 2 (volume.restrict (Ioi 0))),
+        U (hf.toLp f) =ᵐ[volume.restrict (Ioi 0)] fourierSin f := by
   sorry
 
 /-- README 1.4. **The cosine convolution theorem** (Debnath–Bhatta, Theorem 2.14.2, (2.14.7),
@@ -306,6 +328,16 @@ theorem hankelTransformNormalized_hankelTranslation {ν : ℝ} (hν : -1 / 2 < �
 theorem eLpNorm_hankelTranslation_le {ν : ℝ} (hν : -1 / 2 < ν) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {f : ℝ → ℂ} (hf : MemLp f p (hankelMeasure ν)) {y : ℝ} (hy : 0 < y) :
     eLpNorm (hankelTranslation ν y f) p (hankelMeasure ν) ≤ eLpNorm f p (hankelMeasure ν) := by
+  sorry
+
+/-- README 5.3. **The Hankel convolution through the translation**:
+`(f # g)(x) = ∫ τ_x f(y) g(y) dm_ν(y)` for almost every `x > 0`, for `f ∈ L^p(dm_ν)` and
+`g ∈ L^q(dm_ν)` with `1/p + 1/q ≥ 1`. Without a hypothesis on `f` it fails (README 5.3, Checks). -/
+theorem hankelConvolution_ae_eq_integral_hankelTranslation {ν : ℝ} (hν : -1 / 2 < ν) {p q : ℝ≥0∞}
+    (hp : 1 ≤ p) (hq : 1 ≤ q) (hpq : 1 ≤ p⁻¹ + q⁻¹) {f g : ℝ → ℂ}
+    (hf : MemLp f p (hankelMeasure ν)) (hg : MemLp g q (hankelMeasure ν)) :
+    ∀ᵐ x ∂hankelMeasure ν, hankelConvolution ν f g x =
+      ∫ y, hankelTranslation ν x f y * g y ∂hankelMeasure ν := by
   sorry
 
 /-- README 5.3. **The convolution theorem** `(f # g)~ = f̃ g̃` on `L¹(dm_ν)` (Upadhyay–Maurya
