@@ -39,7 +39,8 @@ Tau Ceti theorems used in the README's proof routes, cited there by module path 
 here: `TauCeti.differentiableOn_of_hasLaplace_re_gt` (Laplace holomorphy, routes of 3.3 and 6.1),
 `TauCeti.integral_mul_comp_mul_eq_mellinInv` (Mellin–Parseval, route of 4.1), and van der
 Corput's estimates `TauCeti.norm_integral_mul_cexp_le_of_le_abs_deriv` and
-`TauCeti.norm_integral_mul_cexp_le_of_le_abs_iteratedDerivWithin` (route of 5.1).
+`TauCeti.norm_integral_mul_cexp_le_of_le_abs_iteratedDerivWithin` (route of 5.1), and Minkowski's
+integral inequality `TauCeti.lintegral_Lp_lintegral_le` (routes of 5.2 and 8.1).
 
 Prose headlines of the README, without a Lean name because each is a one-step corollary of a
 stated theorem or of a supplier: realness, the cosine form, evenness and the modified Bessel
@@ -382,10 +383,11 @@ theorem lebedevSkalskayaRegularizedInverse_lebedevSkalskayaRe_eq {ν p : ℝ} (h
             Real.sqrt (x ^ 2 + y ^ 2 - 2 * x * y * Real.cos (2 * ε)) : ℝ) • f y := by
   sorry
 
-/-- README 8.1. **Inversion in `L_{ν,p}`**: for `−1 < ν < 1/2`, `1 ≤ p` and `f ∈ L_{ν,p}`,
+/-- README 8.1. **Inversion in `L_{ν,p}`**: for `0 < ν < 1/2`, `1 ≤ p` and `f ∈ L_{ν,p}`,
 `I^{Re}_ε 𝓚^{Re} f → f` in `L_{ν,p}` and almost everywhere on `(0, ∞)` as `ε → 0+`
-(Yakubovich, Theorem 6.3, (6.44)–(6.45), p. 178). -/
-theorem tendsto_lebedevSkalskayaRegularizedInverse {ν p : ℝ} (hν₀ : -1 < ν) (hν : ν < 1 / 2)
+(Yakubovich, Theorem 6.3, (6.44)–(6.45), p. 178, who prints `−1 < ν < 1/2`; the norm limit fails
+for `−1 < ν ≤ 0`, README 8.1, Checks). -/
+theorem tendsto_lebedevSkalskayaRegularizedInverse {ν p : ℝ} (hν₀ : 0 < ν) (hν : ν < 1 / 2)
     (hp : 1 ≤ p) {f : ℝ → ℂ} (hf : MemLp f (ENNReal.ofReal p) (powerMeasure (ν * p - 1))) :
     Tendsto (fun ε => eLpNorm (fun x => lebedevSkalskayaRegularizedInverse ε
         (lebedevSkalskayaRe f) x - f x) (ENNReal.ofReal p) (powerMeasure (ν * p - 1)))

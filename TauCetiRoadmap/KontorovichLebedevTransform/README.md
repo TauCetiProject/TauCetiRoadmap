@@ -162,7 +162,8 @@ convergence and decay. For smoothness, the `k`-th derivative in `τ` of the cosi
 `O(log^{k+1}(1/x))` at `0` and `O(e^{−x})` at `∞`; the same Hölder estimate and differentiation
 under the integral sign apply. Decay gives `𝓚f ∈ L^1 ∩ L^∞`, hence every `L^r`.
 
-*Needs:* 1.1–1.2; Mathlib `hasDerivAt_integral_of_dominated_loc_of_deriv_le`.
+*Needs:* 1.1–1.2; SpecialFunctionsBessel §2.2 (`K_0` at `0`); Mathlib
+`hasDerivAt_integral_of_dominated_loc_of_deriv_le`.
 
 **Checks.**
 - `powerMeasure`: the `L_{1/2,1}` norm of `e^{−x}` is `∫₀^∞ e^{−x} x^{−1/2} dx = Γ(1/2) = 1.772454`.
@@ -437,11 +438,11 @@ lies in `L_{ν,2}` because `ν < 1`.
    - *Second piece, `r ≥ r₁`.* Here `α ≥ 1`. Expand `J_1` by Hankel (SpecialFunctionsBessel
      §6.2, from 10.4.4 and §6.1): the remainder `O(r^{−3/2})` is absolutely integrable, uniformly
      in `y`, and goes to `0` for fixed `y` by the Riemann–Lebesgue lemma. The leading term has
-     amplitude `r^{−1/2}/α(r)` and phases `r ± T α(r)`, with `α′(r) ≈ 2/r`; the only stationary
-     point is `r ≈ 2T`. On the dyadic window `[T, 4T]`, where `|φ″| ≍ 1/T` and the amplitude is
+     amplitude `r^{−1/2}/α(r)` and phases `h(r) = r ± T α(r)`, with `α′(r) ≈ 2/r`; the only
+     stationary point is `r ≈ 2T`. On the window `[T, 4T]`, where `|h″| ≍ 1/T` and the amplitude is
      `≍ T^{−1/2}/log T`, Tau Ceti's order-`k` van der Corput lemma with `k = 2`
      (`TauCeti.norm_integral_mul_cexp_le_of_le_abs_iteratedDerivWithin`) gives `O(1/log T)`; on
-     the rest `|φ′|` is bounded below and the amplitude has bounded variation, so the order-1
+     the rest `|h′|` is bounded below and the amplitude has bounded variation, so the order-1
      lemma (`TauCeti.norm_integral_mul_cexp_le_of_le_abs_deriv`) gives a bound uniform in `T`
      and `y`, tending to `0` for fixed `y` with the window term.
 
@@ -495,7 +496,9 @@ weighted masses of `P_ε` converge) gives the norm limit, and a maximal-function
 almost-everywhere convergence.
 Uniqueness: `I_ε 0 = 0` and the almost-everywhere limit.
 
-*Needs:* 1.2, 2.1, 3.2.
+*Needs:* 1.2, 2.1, 3.2; SpecialFunctionsBessel §2.2; Tau Ceti
+`TauCeti/MeasureTheory/Integral/MinkowskiIntegral.lean` (Minkowski's integral inequality),
+`TauCeti/MeasureTheory/Integral/MaximalFunction.lean` (the maximal function).
 
 **Checks.**
 - `kontorovichLebedevRegularizedInverse`: for `f = e^{−x}`, `x = 1.3`, `ε = 1`, the definition and
@@ -614,14 +617,15 @@ pass to the limit.
   `p ≥ 1`, `f ∈ L_{ν,p}`, `0 < ε < π/2` and `x > 0`, with `R = (x² + y² − 2xy cos 2ε)^{1/2}`,
   `(I^{Re}_ε 𝓚^{Re} f)(x) = (x^ε sin ε/π) ∫₀^∞ (K_0(R) + (x + y) K_1(R)/R) f(y) dy` (Yakubovich,
   Theorem 6.2, (6.40), p. 177).
-- **Inversion** (`tendsto_lebedevSkalskayaRegularizedInverse`): for `−1 < ν < 1/2`, `p ≥ 1` and
+- **Inversion** (`tendsto_lebedevSkalskayaRegularizedInverse`): for `0 < ν < 1/2`, `p ≥ 1` and
   `f ∈ L_{ν,p}`, `I^{Re}_ε 𝓚^{Re} f → f` in `L_{ν,p}` and almost everywhere on `(0, ∞)` as
-  `ε → 0+` (Yakubovich, Theorem 6.3, (6.44)–(6.45), p. 178).
+  `ε → 0+` (Yakubovich, Theorem 6.3, (6.44)–(6.45), p. 178, who prints `−1 < ν < 1/2`; the norm
+  limit fails for `−1 < ν ≤ 0`, as the Checks show).
 - **The transform with kernel `Im K_{1/2+iτ}`** (prose):
   `𝓚^{Im} f(τ) = ∫₀^∞ Im K_{1/2+iτ}(x) f(x) dx` converges absolutely under the same
   hypotheses, and `f` is recovered by the regularized inverse with `Im K_{1/2+iτ}` in place of
   `Re K_{1/2+iτ}`, in `L_{ν,p}` and almost everywhere for
-  `−1 < ν < 1/2` (Yakubovich, Remark 6.1, (6.76)–(6.77), p. 182).
+  `0 < ν < 1/2` (Yakubovich, Remark 6.1, (6.76)–(6.77), p. 182, with the same correction).
 
 *Proof route.* Absolute convergence: `|Re K_{1/2+iτ}(x)| ≤ K_{1/2}(x) = (π/(2x))^{1/2} e^{−x}` and
 Hölder's inequality as in 2.1, where `ν < 1/2` makes `x^{1/p−ν−1/2}` locally in `L^q` at `0`. The
@@ -629,10 +633,18 @@ closed form (Yakubovich pp. 177–178): the shifted representation of `Re K_{1/2
 `|Re K_{1/2+iτ}(x)| ≤ e^{−δτ} K_{1/2}(x cos δ)` (Yakubovich (6.10)–(6.11), p. 172), which with
 `π/2 − ε < δ < π/2` justifies Fubini; the `τ`-integral is the Lebedev–Skalskaya analogue of
 Macdonald's integral, Yakubovich (6.28)–(6.30), p. 175, proved from the representations
-(6.8)–(6.9), p. 172, as in 3.2. Inversion: the closed form is an approximate identity in
-`L_{ν,p}` for `−1 < ν < 1/2` as in 5.2 (Yakubovich pp. 178–179).
+(6.8)–(6.9), p. 172, as in 3.2. Inversion, as in 5.2: after `y = xt`, with
+`r = (1 + t² − 2t cos 2ε)^{1/2}` and `z K_1(z) ≤ 1`, `z K_0(z) ≤ C`, the kernel is at most
+`(x^ε sin ε/π)((1 + t)/r² + C/r)` for `x ≤ 1`, and the exponential decay of `K_0` and `K_1` absorbs
+`x^ε` for `x > 1`. The main part `(sin ε/π)(1 + t)/r²` concentrates at `t = 1` with limiting mass
+`1`. At infinity both parts are of order `1/t`, so their masses against `t^{−ν}` converge for
+`ν > 0` only; with `ν < 1/2`, which the transform needs, this is the stated range. Yakubovich's
+bound `|R̂(x, t, ε)| < C`, p. 178, from which the range `−1 < ν` is derived, fails: `R̂` has the
+factor `1 + cos 2ε + t sin 2ε`, unbounded in `t`.
 
-*Needs:* 1.1–1.2, 2.1, 3.2, 5.2.
+*Needs:* 1.1–1.2, 2.1, 3.2, 5.2; SpecialFunctionsBessel §2.2; Tau Ceti
+`TauCeti/MeasureTheory/Integral/MinkowskiIntegral.lean`,
+`TauCeti/MeasureTheory/Integral/MaximalFunction.lean`.
 
 **Checks.**
 - Kernel at `x = 0.9`, `τ = 1.4`: `Re K_{1/2+1.4i}(0.9) = 0.200949` and
@@ -648,12 +660,19 @@ Macdonald's integral, Yakubovich (6.28)–(6.30), p. 175, proved from the repres
   `cosh((π − 2ε)τ)` the value at `ε = 0.6`, `x = 0.9` is `0.268303`, not `0.205646`.
 - Negative control (angle in `R`): with `cos ε` in place of `cos 2ε` the closed form at `ε = 0.6`,
   `x = 0.9` is `0.512639`.
+- Negative control (`0 < ν`): `f(y) = y 1_{(0,1)}(y)` has norm `∫₀¹ y · y^{−3/2} dy = 2` in
+  `L_{−1/2,1}`. At `ε = 0.1` the closed form is `0.032882`, `0.020202`, `0.015499` at
+  `x = 10⁻², 10⁻³, 10⁻⁴`, of order `x^ε` as `x → 0`, so `I^{Re}_ε 𝓚^{Re} f ∉ L_{−1/2,1}` for every
+  `ε < 1/2`. The same lower bound, at `ν = 0`, gives norms of order `sin ε/ε` near `x = 0`, which do
+  not tend to `0`.
+- The same `f` in `L_{1/4,1}`: the norm of `I^{Re}_ε 𝓚^{Re} f − f` is `0.3116`, `0.2045`, `0.1069`,
+  `0.0626` at `ε = 0.1, 0.05, 0.02, 0.01`, decreasing to `0`.
 
 ## Downstream consumers
 
-- A companion roadmap on the Mehler–Fock and other index transforms builds its Bessel-kernel cases
-  on the kernel bounds of Layer 1, the Laplace pairs of 3.3 and the inversion and Plancherel
-  theorems of Layers 5–6.
+- MehlerFockAndOtherIndexTransforms uses the kernel with its cosine form (1.1), the bound
+  `|K_{iτ}(x)| ≤ K_0(x)` (1.2) and the transform (2.1) for its exponential pairs and for the
+  composition of the Mehler–Fock transform with the Hankel transform.
 
 ## Scope and ownership
 
@@ -687,7 +706,7 @@ form used here; they are not targets.
   estimates are Tau Ceti's, and Dirichlet's pointwise inversion is AnalyticNumberTheoryPartIII's
   (§7.3).
 - The Mehler–Fock transform and the index transforms with Legendre, Whittaker and Gauss-function
-  kernels belong to a companion roadmap on the Mehler–Fock and other index transforms.
+  kernels are MehlerFockAndOtherIndexTransforms's.
 
 ## Exact supplier contracts
 
@@ -721,6 +740,10 @@ form used here; they are not targets.
   Gamma functions on vertical lines (4.1).
 - `TauCeti/Analysis/Fourier/IntegrableUniqueness.lean`: uniqueness of the Fourier transform on
   `L¹(ℝ)` (6.1).
+- `TauCeti.lintegral_Lp_lintegral_le` in `TauCeti/MeasureTheory/Integral/MinkowskiIntegral.lean`:
+  Minkowski's integral inequality (5.2, 8.1).
+- `TauCeti/MeasureTheory/Integral/MaximalFunction.lean`: the Hardy–Littlewood maximal function
+  (5.2, 8.1).
 - `TauCeti.norm_integral_mul_cexp_le_of_le_abs_deriv` and
   `TauCeti.norm_integral_mul_cexp_le_of_le_abs_iteratedDerivWithin` in
   `TauCeti/Analysis/Fourier/VanDerCorput.lean`: van der Corput's estimates of order 1 and of order
@@ -734,7 +757,8 @@ form used here; they are not targets.
   `J_ν = (H⁽¹⁾_ν + H⁽²⁾_ν)/2` (5.1).
 - §5.1: Bessel's integral (for `|J_0| ≤ 1`), `K_ν` of complex argument and the agreement of its
   `K_ν` with Tau Ceti's on `(0, ∞)` (1.1, 5.1).
-- §2.2: the leading behaviour of `K_0` at `0`, for `|K_0(z)| ≤ C(1 + |log |z||)` (5.1).
+- §2.2: the leading behaviour of `K_0` at `0`, for `|K_0(z)| ≤ C(1 + |log |z||)` (2.1, 5.1, 5.2,
+  8.1).
 - §6.1: Hankel's expansions of `H⁽¹⁾_ν`, `H⁽²⁾_ν` and `K_ν` for large argument (5.1).
 - §6.2: the consequences for `J_ν`, used for `J_0` and `J_1` (5.1).
 - §11.4: the Mellin transform DLMF 10.43.19 (4.1).
