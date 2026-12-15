@@ -9,8 +9,10 @@ import TauCeti.Probability.Renewal.Lattice.Basic
 
 This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
 checklist. It states the headline theorems of the README against the pinned Mathlib and Tau Ceti,
-each with `sorry`, together with the one new definition they need, which has a real body. Every
-numbered target of the README is statable at the pins and is stated here under its README name.
+together with the one new definition they need, which has a real body. Every numbered statement
+of the README is statable at the pins and is stated here under its README name. Each target has
+`sorry`; the statement of 2.1 is a consequence of Tau Ceti and not a target, and it is proved here
+from Tau Ceti's law of the excess.
 
 Conventions. The gap law `F` is a probability measure on `ℝ≥0`; its tail is `tailFn F`, the
 function `x ↦ F((x, ∞))` on the real line. The renewal measure is Tau Ceti's
@@ -83,13 +85,34 @@ theorem tendsto_renewalMeasure_Iic_mul_tailFn (F : Measure ℝ≥0) [IsProbabili
 
 /-- 2.1 **The decomposition at the last renewal.** For independent identically distributed gaps,
 `t`, `y ≤ t` and `x`, the probability that the last renewal at or before `t` is at most `y` and
-the excess at `t` exceeds `x` is `∫_{[0, y]} F((t − s + x, ∞)) dU(s)`. -/
+the excess at `t` exceeds `x` is `∫_{[0, y]} F((t − s + x, ∞)) dU(s)`. A consequence of Tau Ceti,
+proved here: on every path the event is the event that the excess at `y` exceeds `t − y + x`. -/
 theorem measureReal_lastRenewal_le_lt_renewalExcess {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] (T : ℕ → Ω → ℝ≥0) (hindep : iIndepFun T P)
     (hid : ∀ n, IdentDistrib (T n) (T 0) P P) {t y : ℝ≥0} (hy : y ≤ t) (x : ℝ≥0) :
     P.real {ω | arrival T (renewalCountNat T t ω) ω ≤ y ∧ x < renewalExcess T t ω} =
       ∫ s in Iic y, (P.map (T 0)).real (Ioi (t - s + x)) ∂(P.map (T 0)).renewalMeasure := by
-  sorry
+  have hyx : y + (t - y + x) = t + x := by rw [← add_assoc, add_tsub_cancel_of_le hy]
+  have hset : {ω | arrival T (renewalCountNat T t ω) ω ≤ y ∧ x < renewalExcess T t ω} =
+      {ω | t - y + x < renewalExcess T y ω} := by
+    ext ω
+    change (_ ∧ _) ↔ t - y + x < renewalExcess T y ω
+    by_cases hω : Tendsto (fun n ↦ arrival T n ω) atTop atTop
+    · rw [lt_renewalExcess_iff (t := y) (x := t - y + x) hω, hyx]
+      constructor
+      · rintro ⟨hG, hx⟩
+        exact ⟨_, hG, ((renewalCountNat_eq_and_lt_renewalExcess_iff hω).1 ⟨rfl, hx⟩).2⟩
+      · rintro ⟨n, hn, hnx⟩
+        obtain ⟨hN, hx⟩ := (renewalCountNat_eq_and_lt_renewalExcess_iff hω).2 ⟨hn.trans hy, hnx⟩
+        exact ⟨hN ▸ hn, hx⟩
+    · simp only [renewalExcess_def, renewalCountNat_eq_zero_of_not_tendsto T hω, zero_add]
+      rw [lt_tsub_iff_left, lt_tsub_iff_left, hyx, arrival_zero]
+      exact and_iff_right (zero_le (a := y))
+  rw [hset, measureReal_lt_renewalExcess hindep hid, renewalConv_def]
+  refine setIntegral_congr_fun measurableSet_Iic fun s hs ↦ ?_
+  have hs : s ≤ y := hs
+  rw [show y - s + (t - y + x) = t - s + x by
+    rw [← add_assoc, add_comm (y - s), tsub_add_tsub_cancel hy hs]]
 
 /-- 2.2 **The Dynkin–Lamperti theorem.** If the tail of the gap law is regularly varying with
 index `−α`, `0 < α < 1`, then for `0 ≤ s ≤ 1` and `v ≥ 0` the probability that the last renewal

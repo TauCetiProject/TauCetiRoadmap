@@ -27,9 +27,10 @@ spans of laws on the half-line and the unique ergodicity of irrational rotations
 The renewal theorems with finite mean are MarkovChainsAndRenewal's.
 
 Layer 1 proves the Abelian estimate `1 − F̂(s) ∼ Γ(1 − α) F̄(1/s)` for the Laplace transform, the
-stable limit of `Sₙ/aₙ` and the integrated renewal theorem. Layer 2 proves the decomposition at
-the last renewal and the Dynkin–Lamperti theorem; it uses no local limit theorem. Layer 3 proves
-the local large deviation bound and, for `α > 1/2`, the negligibility of the small indices.
+stable limit of `Sₙ/aₙ` and the integrated renewal theorem. Layer 2 derives the decomposition at
+the last renewal from the law of the excess and proves the Dynkin–Lamperti theorem; it uses no
+local limit theorem. Layer 3 proves the local large deviation bound and, for `α > 1/2`, the
+negligibility of the small indices.
 Layer 4 proves the strong renewal theorems and the local form of the arcsine law.
 
 ## Conventions
@@ -50,9 +51,10 @@ Layer 4 proves the strong renewal theorems and the local form of the arcsine law
   with `T 0` (`IdentDistrib`) on a probability space `(Ω, P)`, of law `F = P.map (T 0)`. Tau Ceti's
   `arrival T n = Sₙ = T 0 + ⋯ + T (n − 1)` (so `S₀ = 0`), `renewalCountNat T t = N_t` (the number of
   `n ≥ 1` with `Sₙ ≤ t` on paths with `Sₙ → ∞`, and `0` on the other paths) and
-  `renewalExcess T t = R_t = S_(N_t + 1) − t`. The *last renewal* is `G_t = S_(N_t)`, the largest
-  `Sₙ ≤ t`, the epoch `S₀ = 0` included. When `F({0}) < 1`, almost every path has `Sₙ → ∞`, and
-  on such a path `G_t ≤ t < G_t + T_(N_t)` and `R_t > 0`.
+  `renewalExcess T t = R_t = S_(N_t + 1) − t`. The *last renewal* is `G_t = S_(N_t)`: on a path
+  with `Sₙ → ∞` it is the largest `Sₙ ≤ t`, the epoch `S₀ = 0` included, and there
+  `G_t ≤ t < G_t + T_(N_t)` and `R_t > 0`; on the other paths `G_t = 0` and `R_t = T 0 − t`,
+  truncated at `0`. When `F({0}) < 1`, almost every path has `Sₙ → ∞`.
 - **Normings.** A *quantile norming* is a sequence `aₙ > 0` with `n F̄(aₙ) → 1`. By §1.2 one
   exists, `aₙ → ∞`, and `a(mₙ)/aₙ → λ^(1/α)` for integers `mₙ` with `mₙ/n → λ > 0`.
 - **Lattices.** Tau Ceti's `MeasureTheory.Measure.IsLatticeSpan F h`: `h > 0` and `F` is carried
@@ -111,19 +113,31 @@ norming exists, and there is a probability measure `ν` on `ℝ` with Laplace tr
   is not of this form since `α ≠ 1`. It is carried by `[0, ∞)`.
 - For a quantile norming and integers `mₙ` with `mₙ/n → λ > 0`, `a(mₙ)/aₙ → λ^(1/α)`: if along
   a subsequence `a(mₙ)/aₙ ≤ μ < λ^(1/α)`, then `mₙ F̄(a(mₙ)) ≥ mₙ F̄(μ aₙ)`, whose limit along it
-  is `λ μ^(−α) > 1`, a contradiction; the other side is symmetric.
+  is `λ μ^(−α) > 1`, a contradiction; the other side is symmetric. Under (DA), which this
+  section gives, it is also the consequence of StableLocalLimitTheorems §1.3 for every norming;
+  either proof serves.
 - The law `ν` is Tau Ceti's stable law `TauCeti.Probability.stableMeasure α 1 s m` with
-  `s = (Γ(1 − α) cos(πα/2))^(1/α)` and `m = s tan(πα/2)`: by
-  `TauCeti.Probability.mgf_id_stableMeasure_of_ne_one`, whose `S₁` location `m − s tan(πα/2)` is
-  `0` here, its transform at `λ ≥ 0` is `exp(−(sλ)^α/cos(πα/2)) = exp(−Γ(1 − α) λ^α)`, and two
-  laws on `ℝ` whose transforms are finite and agree on `[0, ∞)` are equal.
+  `s = (Γ(1 − α) cos(πα/2))^(1/α) > 0` and `m = s tan(πα/2)`, whose `S₁` location
+  `m − s tan(πα/2)` is `0`. By `TauCeti.Probability.mgf_id_stableMeasure_of_ne_one` (with
+  `β = 1` and `t = −λ ≤ 0`) its transform at `λ ≥ 0` is
+  `exp(−(sλ)^α/cos(πα/2)) = exp(−Γ(1 − α) λ^α)`, and by
+  `TauCeti.Probability.support_stableMeasure_one_of_lt_one` its support is `[0, ∞)`. So both
+  laws are images of probability measures on `ℝ≥0` whose Laplace transforms agree at every
+  natural number, and `TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq` makes these,
+  hence the two laws, equal.
 - This is the one-sided case, without centering, of the normings that
   InfinitelyDivisibleLawsAndTriangularArrays §7.4 records in prose for its domains of
   attraction, with the limit identified by its Laplace transform.
 
+The stable law, its transform and support, and the uniqueness theorem serve the third bullet
+only.
+
 *Needs:* §1.1; InfinitelyDivisibleLawsAndTriangularArrays §§6.1, 6.4; Tau Ceti
 `TauCeti.laplaceTransform_conv`, `TauCeti.Probability.hasLaw_arrival`,
-`MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_continuousAt_tendsto_cdf`.
+`MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_continuousAt_tendsto_cdf`,
+`TauCeti.Probability.stableMeasure`, `TauCeti.Probability.mgf_id_stableMeasure_of_ne_one`,
+`TauCeti.Probability.support_stableMeasure_one_of_lt_one`,
+`TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq`.
 
 **Checks.**
 - The Sibuya law at `α = 1/2`: `F̄(x) ∼ (π x)^(−1/2)`, so `aₙ = n²/π` is asymptotic to every
@@ -136,7 +150,8 @@ norming exists, and there is a probability measure `ν` on `ℝ` with Laplace tr
 
 *Route.* (a) For `n ≥ 1` let `qₙ = inf{y ≥ 0 : F̄(y) ≤ 1/n}`, attained since `F̄` is
 right-continuous and tends to `0`, and put `aₙ = max(qₙ, 1)`, `a₀ = 1`; `qₙ → ∞` since `F̄ > 0`.
-For `λ ∈ (0, 1)`, `F̄(λqₙ) > 1/n`, so `1 ≥ n F̄(qₙ) ≥ F̄(qₙ)/F̄(λqₙ) → λ^α`; let `λ ↑ 1`.
+For `λ ∈ (0, 1)` and every `n` with `qₙ > 0`, so for all sufficiently large `n` (`q₁ = 0`),
+`F̄(λqₙ) > 1/n`, so `1 ≥ n F̄(qₙ) ≥ F̄(qₙ)/F̄(λqₙ) → λ^α`; let `λ ↑ 1`.
 (b) The law of `Sₙ` is `F^{∗n}` (`TauCeti.Probability.hasLaw_arrival`), so the law of `Sₙ/aₙ` on
 `ℝ≥0` has transform `F̂(λ/aₙ)ⁿ` (`TauCeti.laplaceTransform_conv`). For `λ > 0`, §1.1 and regular
 variation give `n (1 − F̂(λ/aₙ)) = n Γ(1 − α) F̄(aₙ/λ) (1 + o(1)) → Γ(1 − α) λ^α`, hence
@@ -154,9 +169,10 @@ convergence in distribution. The ratio fact above uses only `n F̄(aₙ) → 1` 
 
 Prove `tendsto_renewalMeasure_Iic_mul_tailFn`: if `0 ≤ α < 1` and `F̄` is regularly varying with
 index `−α`, then `U([0, x]) F̄(x) → 1/(Γ(1 + α) Γ(1 − α))` as `x → ∞`. This is the asymptotic of
-the renewal function that InfinitelyDivisibleLawsAndTriangularArrays records among the Examples
-of its Layer 6 (Resnick, (7.65), p. 246); it is stated here as a target, with a route from the
-theorems of that layer. (Proved here.)
+the renewal function (Resnick, *Heavy-Tail Phenomena*, (7.64)–(7.65), p. 246) that
+InfinitelyDivisibleLawsAndTriangularArrays records among the Examples of its Layer 6, citing
+(7.65); it is stated here as a target, with a route from the theorems of that layer. (Proved
+here.)
 
 - Consequence used in Layer 2: `U([0, tw])/U([0, t]) → w^α` for `w > 0`, and `U([0, t]) → ∞`.
 
@@ -190,40 +206,45 @@ function `L̃(y) = 1/(y^α F̄(y))` is slowly varying and `s^(−α) L̃(1/s) = 
 
 §1.1 uses InfinitelyDivisibleLawsAndTriangularArrays §§6.1, 6.2, 6.4; §§1.2 and 1.3 use §1.1 and
 InfinitelyDivisibleLawsAndTriangularArrays §§6.1, 6.4, with Tau Ceti's renewal measure and Laplace
-transforms.
+transforms, and §1.2 with Tau Ceti's stable laws.
 
 ## Layer 2: the last renewal and the excess
 
 ### 2.1 The decomposition at the last renewal
 
-Prove `measureReal_lastRenewal_le_lt_renewalExcess`: for independent identically distributed gaps
-with law `F`, every `t`, every `y ≤ t` and every `x ≥ 0`,
-`P(G_t ≤ y, R_t > x) = ∫_{[0, y]} F((t − s + x, ∞)) dU(s)`. (Proved here; at `y = t` it is Tau
-Ceti's `TauCeti.Probability.measure_lt_renewalExcess`, in real form.)
+`measureReal_lastRenewal_le_lt_renewalExcess`: for independent identically distributed gaps with
+law `F`, every `t`, every `y ≤ t` and every `x ≥ 0`,
+`P(G_t ≤ y, R_t > x) = ∫_{[0, y]} F((t − s + x, ∞)) dU(s)`. This is a consequence of Tau Ceti
+and not a target; it is proved in `Suggested.lean`. At `y = t` it is Tau Ceti's
+`TauCeti.Probability.measureReal_lt_renewalExcess`.
 
 - With `x = 0`, and `R_t > 0` almost surely when `F({0}) < 1`:
   `P(G_t = s) = U({s}) F̄(t − s)` for `0 ≤ s ≤ t`.
 
-*Needs:* Tau Ceti `TauCeti.Probability.hasLaw_arrival`,
-`TauCeti.Probability.ae_tendsto_arrival_atTop`,
-`TauCeti.Probability.measure_lt_renewalExcess`.
+*Needs:* Tau Ceti `TauCeti.Probability.lt_renewalExcess_iff`,
+`TauCeti.Probability.renewalCountNat_eq_and_lt_renewalExcess_iff`,
+`TauCeti.Probability.renewalCountNat_eq_zero_of_not_tendsto`,
+`TauCeti.Probability.measureReal_lt_renewalExcess`.
 
 **Checks.**
-- The Sibuya law at `α = 1/2` and `t = n`: `P(G_n = k) = U({k}) F̄(n − k) = u_k u_(n−k)` with
-  `u_k = C(2k, k)/4^k`, the law of the last zero before `2n` of the simple random walk; the sum
+- The Sibuya law at `α = 1/2` and `t = n`: `P(G_n = k) = U({k}) F̄(n − k) = u_k u_(n−k)` for
+  `0 ≤ k ≤ n`, with `u_k = C(2k, k)/4^k`, so `2G_n` has the law of the last zero at or before
+  time `2n` of the simple random walk (RandomWalkFluctuationTheory §2.1, where `u_k` is written
+  `u₂ₖ`): at `n = 2` the values `k = 0, 1, 2` have probabilities `3/8`, `1/4`, `3/8`. The sum
   over `k ≤ n` is `1` (computed for `n = 2, 3, 10`).
 - Negative control for `y ≤ t`: for `F = δ₁`, `t = 1/2`, `y = 1`, `x = 0` the left side is
   `P(G ≤ 1) = 1`, while the right side is `F((1/2, ∞)) + F((0, ∞)) = 2`, since the truncated
   difference `t − s` is `0` at `s = 1`.
 
-*Route.* If `F = δ₀`, every path has `Sₙ = 0`, so `N_t = 0`, `G_t = 0`, `R_t = 0` and the left side
-is `0`; on the right, `δ₀((t − s + x, ∞)) = 0`. Otherwise `F({0}) < 1`, and almost every path has
-`Sₙ → ∞` (`TauCeti.Probability.ae_tendsto_arrival_atTop`). On such a path, for `y ≤ t`, the event
-is the disjoint union over `n ≥ 0` of `{Sₙ ≤ y, Sₙ + T n > t + x}`: then `N_t = n` since
-`Sₙ ≤ t < S_(n+1)`. The variable `Sₙ` depends on `T 0, …, T (n − 1)` only, so it is independent
-of `T n`, and it has law `F^{∗n}`; hence the `n`-th event has probability
-`∫_{[0, y]} F((t + x − s, ∞)) dF^{∗n}(s)`. Summing over `n`, `U = ∑ F^{∗n}` gives the right side,
-which is finite because `U([0, y]) < ∞`.
+*Route.* For `y ≤ t`, on every path, `{G_t ≤ y, R_t > x} = {R_y > t − y + x}`. On a path with
+`Sₙ → ∞`, both events say that some `Sₙ ≤ y` has `S_(n+1) > t + x`
+(`TauCeti.Probability.lt_renewalExcess_iff` at `y`, and
+`TauCeti.Probability.renewalCountNat_eq_and_lt_renewalExcess_iff` at `t`, which identifies that
+`n` with `N_t`). On the other paths `N_t = N_y = 0`
+(`TauCeti.Probability.renewalCountNat_eq_zero_of_not_tendsto`), `G_t = 0`, and both events say
+`T 0 > t + x`. By `TauCeti.Probability.measureReal_lt_renewalExcess` at time `y`, the probability
+is `∫_{[0, y]} F((y − s + (t − y + x), ∞)) dU(s)`, and `y − s + (t − y + x) = t − s + x` for
+`s ≤ y ≤ t`.
 
 ### 2.2 The Dynkin–Lamperti theorem
 
@@ -285,7 +306,7 @@ by the reflection formula.
 
 ### Dependencies
 
-§2.1 uses Tau Ceti's renewal process only. §2.2 uses §§1.3, 2.1 and
+§2.1 uses Tau Ceti's renewal process and its excess only. §2.2 uses §§1.3, 2.1 and
 InfinitelyDivisibleLawsAndTriangularArrays §6.1; §2.3 uses §2.2 and Mathlib's Beta law. No local
 limit theorem enters Layer 2.
 
@@ -301,7 +322,7 @@ its proof, §3, Steps 1–3, pp. 10–12, at `γ = 1`, with Markov's inequality 
 Fuk–Nagaev inequality cited in Step 1.)
 
 *Needs:* §1.2; InfinitelyDivisibleLawsAndTriangularArrays §§6.1, 6.2; StableLocalLimitTheorems
-§4.1.
+§4.1; Mathlib `ProbabilityTheory.iIndepFun_infinitePi`.
 
 **Checks.**
 - Negative control for `x ≥ x₀`: at `n = 0`, `F^{∗0} = δ₀` gives mass `1` to `[0, h]` while the
@@ -337,6 +358,11 @@ after it, p. 13, with `A = 1/F̄`.)
 - The route bounds the left side by a multiple of `δ^(2α−1)`, which tends to `0` with `δ` because
   `α > 1/2`. For `α ≤ 1/2` the conclusion can fail: Caravenna–Doney show that it is equivalent to
   the strong renewal theorem ((4.1), p. 13) and that the latter fails for some laws (p. 3).
+  Their Theorem 1.4, p. 4, makes the dichotomy exact for laws on `[0, ∞)`: for `α > 1/2` the
+  strong renewal theorem holds with no assumption on `F` beyond the regular variation of its
+  tail, which is why 4.1 and 4.2 carry no further hypothesis, while for `α ≤ 1/2` it holds if and
+  only if an explicit integral condition on `F` holds (their `I₁⁺(δ; x)` asymptotically
+  negligible).
 
 *Needs:* §§1.2, 3.1; InfinitelyDivisibleLawsAndTriangularArrays §6.1; StableLocalLimitTheorems §1.4.
 
@@ -378,7 +404,8 @@ StableLocalLimitTheorems §§1.1, 1.4, 2.1, 4.1; Tau Ceti
 `MeasureTheory.Measure.renewalMeasure_cond_compl_zero`,
 `MeasureTheory.Measure.map_renewalMeasure`,
 `MeasureTheory.Measure.IsLatticeSpan.isGreatest_iff_setGcd_map_floor_div_cond_eq_one`,
-`MeasureTheory.Measure.continuous_charFunDensity`.
+`MeasureTheory.Measure.continuous_charFunDensity`; Mathlib
+`ProbabilityTheory.iIndepFun_infinitePi`.
 
 **Checks.**
 - The Sibuya law at `α = 3/4` (greatest span `1`): `n U({n}) F̄(n) = 3/16`, `105/512`, `0.224657`,
@@ -403,10 +430,11 @@ a common prime factor would divide every support point. So `P(Sₙ = x) = 0` unl
 decreases with `δ`). By StableLocalLimitTheorems §4.1, `P(Sₙ = x) ≤ C₁/aₙ`, and Potter's bound
 (its §1.4) gives `∑_{n > K₂} 1/aₙ ≤ C′ K₂/a(K₂)`, the exponent `1/(α + η) > 1` for small `η`;
 with `K₂ F̄(x) → δ^(−α)` and `a(K₂) ∼ x/δ` the third part is at most `C″ δ^(1−α)`.
-(d) *Middle range.* By §1.2 the walk satisfies (DA) with `aₙ`, no centering and a limit `ν` that is
-not a point mass, so StableLocalLimitTheorems §2.1 gives `(aₙ/d) P(Sₙ = x) − g(x/aₙ) → 0`
-uniformly over admissible `(n, x)`, where `g = Measure.charFunDensity ν` is continuous
-(`MeasureTheory.Measure.continuous_charFunDensity`). For `K₁ < n ≤ K₂` put `θₙ = n F̄(x)`, which
+(d) *Middle range.* By §1.2 the walk, built as in §3.1, satisfies (DA) with `aₙ`, no centering
+and a limit `ν` that is not a point mass, so StableLocalLimitTheorems §2.1 gives
+`(aₙ/d) P(Sₙ = x) − g(x/aₙ) → 0` uniformly over admissible `(n, x)`, where
+`g = Measure.charFunDensity ν` is continuous (`MeasureTheory.Measure.continuous_charFunDensity`).
+For `K₁ < n ≤ K₂` put `θₙ = n F̄(x)`, which
 ranges over `[δ^α, δ^(−α)]` up to `o(1)`. From `n F̄(aₙ) → 1` and the uniform convergence theorem
 (InfinitelyDivisibleLawsAndTriangularArrays §6.1) on `[δ/2, 2/δ]`,
 `aₙ/x = θₙ^(1/α) (1 + o(1))` uniformly in that range. Hence
@@ -431,18 +459,27 @@ Prove `tendsto_mul_renewalMeasure_Icc`: if `1/2 < α < 1`, `F̄` is regularly va
 `hℕ`; Chi, Lemma 3.4, p. 14, and its proof, pp. 16–18, for the middle range, including the laws
 carried by a coset `x₀ + vℤ` with `x₀/v` irrational.)
 
+- Those coset laws are nonlattice, but lattice in the sense of StableLocalLimitTheorems §3.1.
+  Chi's proof of Lemma 3.4, pp. 16–18, observes that Erickson's statement covers them while his
+  argument overlooks their discreteness, and treats their middle range by the lattice local limit
+  theorem and an irrational rotation of the circle, as case (b) of the route does.
+
 *Needs:* §§1.2, 1.3, 3.2; InfinitelyDivisibleLawsAndTriangularArrays §§6.1, 6.2;
 StableLocalLimitTheorems §§1.1, 1.4, 2.1, 3.1, 4.1; Tau Ceti `MeasureTheory.Measure.IsLattice`,
 `MeasureTheory.Measure.continuous_charFunDensity`,
 `TauCeti.uniquelyErgodic_add_left_of_denseRange_zsmul`,
 `TauCeti.UniquelyErgodic.tendstoUniformly_birkhoffAverage`; Mathlib
-`AddCircle.denseRange_zsmul_coe_iff`.
+`AddCircle.denseRange_zsmul_coe_iff`, `ProbabilityTheory.iIndepFun_infinitePi`.
 
 **Checks.**
-- Negative control for the nonlattice hypothesis: a law with greatest span `1` has
-  `U([x, x + 1/2])` equal to `0` at `x = n + 1/4`, so the limit fails at `h = 1/2`.
-- The law `(δ₁ + δ_(1+√2))/2` is nonlattice, since `1` and `1 + √2` have no common span, but it is
-  carried by the coset `1 + √2ℤ`; so it is covered here, while it is a lattice law in the sense of
+- Negative control for the nonlattice hypothesis: the Sibuya law at `α = 3/4` satisfies the other
+  hypotheses and has greatest span `1`, and `U([x, x + 1/2]) = 0` at `x = n + 1/4` for every
+  integer `n ≥ 0`, so the limit `sin(3π/4)/(2π) > 0` fails at `h = 1/2`.
+- The law of `1 + √2 X`, with `X` of the Sibuya law at `α = 3/4`, has tail
+  `F̄(x) = P(X > (x − 1)/√2)`, positive everywhere and regularly varying with index `−3/4`. It
+  charges `1 + √2` and `1 + 2√2`, whose ratio `3 − √2` is irrational, so it has no lattice span
+  and is nonlattice; it is carried by the coset `1 + √2ℤ`, with `1/√2` irrational. So 4.2
+  applies to it, through case (b) of the route, while it is a lattice law in the sense of
   StableLocalLimitTheorems §3.1.
 
 *Route.* Write `U([x, x + h]) = ∑ₙ P(Sₙ ∈ [x, x + h])` and split the indices at `K₁` and `K₂` as
@@ -511,11 +548,12 @@ InfinitelyDivisibleLawsAndTriangularArrays §6.1.
 ## Scope and ownership
 
 **Owned here.** The Abelian estimate (1.1); the stable limit of the sums with a quantile norming
-and its existence (1.2); the integrated renewal theorem (1.3); the joint decomposition at the last
-renewal (2.1); the Dynkin–Lamperti theorem (2.2) and the generalized arcsine law (2.3); the local
-large deviation bound (3.1) and the negligibility of small indices (3.2); the strong renewal
-theorems (4.1, 4.2) and the local arcsine law (4.3). The definition `tailFn` is new; the copy of
-`IsRegularlyVarying` is owned by InfinitelyDivisibleLawsAndTriangularArrays §6.1.
+and its existence (1.2); the integrated renewal theorem (1.3); the Dynkin–Lamperti theorem (2.2)
+and the generalized arcsine law (2.3); the local large deviation bound (3.1) and the negligibility
+of small indices (3.2); the strong renewal theorems (4.1, 4.2) and the local arcsine law (4.3).
+The definition `tailFn` is new; the copy of `IsRegularlyVarying` is owned by
+InfinitelyDivisibleLawsAndTriangularArrays §6.1. The joint decomposition at the last renewal
+(2.1) is a consequence of Tau Ceti and not a target; it is proved in `Suggested.lean`.
 
 **Used here, owned elsewhere.** InfinitelyDivisibleLawsAndTriangularArrays owns regular variation,
 the uniform convergence theorem and Karamata's theorems (§§6.1, 6.2, 6.4); its Examples of Layer 6
@@ -525,8 +563,9 @@ named theorems.
 StableLocalLimitTheorems owns Potter's bounds (§1.4), the local limit theorems in stable domains
 (§§2.1, 3.1) and the uniform bound (§4.1), and lists the strong renewal theorem as not treated
 there. Tau Ceti owns the renewal measure, the renewal process, its excess and the identity
-`TauCeti.Probability.measure_lt_renewalExcess`, which 2.1 extends to the joint law of the last
-renewal and the excess; it also proves that the renewal measure of a law of infinite mean has
+`TauCeti.Probability.measureReal_lt_renewalExcess`, from which 2.1 derives the joint law of the
+last renewal and the excess; it owns the stable laws and the uniqueness of Laplace transforms used
+in 1.2; it also proves that the renewal measure of a law of infinite mean has
 vanishing mass on windows of fixed length, which 4.1 and 4.2 refine, and the unique ergodicity of
 irrational rotations used in 4.2.
 
@@ -581,11 +620,20 @@ InfinitelyDivisibleLawsAndTriangularArrays §6.1.
   (`Renewal/Lattice/Gap.lean`).
 - `TauCeti.Probability.arrival`, `TauCeti.Probability.renewalCountNat`,
   `TauCeti.Probability.renewalExcess` (`Renewal/Basic.lean`, `Count.lean`, `Excess/Basic.lean`);
-  `TauCeti.Probability.hasLaw_arrival` and `TauCeti.Probability.ae_tendsto_arrival_atTop` (for
-  independent identically distributed gaps, the latter when `F({0}) < 1`);
-  `TauCeti.Probability.measure_lt_renewalExcess` (independent identically distributed gaps).
+  `TauCeti.Probability.hasLaw_arrival` (independent identically distributed gaps);
+  `TauCeti.Probability.lt_renewalExcess_iff` and
+  `TauCeti.Probability.renewalCountNat_eq_and_lt_renewalExcess_iff` (on a path with `Sₙ → ∞`),
+  `TauCeti.Probability.renewalCountNat_eq_zero_of_not_tendsto` (on the other paths) and
+  `TauCeti.Probability.measureReal_lt_renewalExcess` (independent identically distributed gaps):
+  in 2.1.
 - `TauCeti.laplaceTransform` (`TauCeti/Analysis/CompletelyMonotone/Laplace/Representation.lean`)
   and `TauCeti.laplaceTransform_conv` (`Laplace/Convolution.lean`, s-finite measures).
+- `TauCeti.Probability.stableMeasure` (`TauCeti/Probability/Distributions/Stable/Basic.lean`),
+  `TauCeti.Probability.mgf_id_stableMeasure_of_ne_one` (`Stable/Laplace.lean`; `0 < α ≤ 2`,
+  `α ≠ 1`, `|β| = 1`, `β t ≤ 0`), `TauCeti.Probability.support_stableMeasure_one_of_lt_one`
+  (`Stable/Support.lean`; `0 < α < 1`, `s > 0`) and
+  `TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq` (`Laplace/Representation.lean`; finite
+  measures on `ℝ≥0`): the identification of the limit law in 1.2.
 - `MeasureTheory.Measure.charFunDensity` and `MeasureTheory.Measure.continuous_charFunDensity`
   (`TauCeti/Analysis/Bochner/CharFun/Inversion.lean`), every measure.
 - `TauCeti.uniquelyErgodic_add_left_of_denseRange_zsmul`
@@ -634,5 +682,5 @@ InfinitelyDivisibleLawsAndTriangularArrays §6.1.
   (1970), 263–291 (cited through [CD]).
 - N. H. Bingham, C. M. Goldie and J. L. Teugels, *Regular variation*, Cambridge University Press,
   1989 (cited through [Bas]).
-- S. I. Resnick, *Extreme values, regular variation, and point processes*, Springer, 1987, (7.65),
-  p. 246 (cited through InfinitelyDivisibleLawsAndTriangularArrays).
+- S. I. Resnick, *Heavy-Tail Phenomena: Probabilistic and Statistical Modeling*, Springer, 2007,
+  (7.64)–(7.65), p. 246 (InfinitelyDivisibleLawsAndTriangularArrays cites (7.65)).
