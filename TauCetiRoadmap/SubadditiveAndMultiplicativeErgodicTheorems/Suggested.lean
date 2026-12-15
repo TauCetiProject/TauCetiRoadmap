@@ -5,6 +5,8 @@ public import TauCeti.Probability.Process.PathLaw.Basic
 public import TauCeti.Analysis.InnerProductSpace.SingularValues
 public import TauCeti.MeasureTheory.Group.Convolution.Power
 public import TauCeti.Dynamics.Cocycle.Basic
+public import TauCeti.Analysis.InnerProductSpace.ExteriorPower.WedgeNorm
+public import TauCeti.Dynamics.Cocycle.VolumeGrowth
 
 /-!
 # Subadditive and multiplicative ergodic theorems: target signatures
@@ -27,10 +29,13 @@ invertible almost everywhere, with `log⁺ ‖A‖` and `log⁺ ‖A⁻¹‖` in
 values in any monoid, here the monoid `E →L[ℝ] E`, whose multiplication is composition; Tau Ceti
 proves the cocycle identity (`TauCeti.cocycle_add`), so it is not restated here. The `k`-volume
 growth of an operator is the operator norm of its `k`-th exterior power for Mathlib's inner product
-on `⋀[ℝ]^k E`; its product formula in singular values and its submultiplicativity are owned by
-EigenvalueAndSingularValueInequalities §2.4. Lyapunov exponents are indexed from `0` and listed
-with multiplicity in decreasing order. The implementation namespace of the README is `TauCeti`; the
-prototypes live in this roadmap's namespace.
+on `⋀[ℝ]^k E`, Tau Ceti's `ContinuousLinearMap.wedgeNorm` (3.1); its product formula in singular
+values and its submultiplicativity are owned by EigenvalueAndSingularValueInequalities §2.4. Tau
+Ceti proves the four theorems of 3.2, which are therefore not restated here, and the two
+conditions of the subadditivity target of 4.1, from which that target is proved below. Lyapunov
+exponents are indexed from `0` and listed with multiplicity in decreasing order. The
+implementation namespace of the README is `TauCeti`; the prototypes live in this roadmap's
+namespace.
 -/
 
 @[expose] public section
@@ -118,43 +123,6 @@ theorem IsSubadditiveProcess.ae_tendsto_rate_of_ergodic [IsProbabilityMeasure μ
 
 end Kingman
 
-/-! ## Layer 3: volume growth of linear maps -/
-
-section Wedge
-
-variable {E F G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-  [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
-
-/-- 3.1: the `k`-volume growth `‖⋀ᵏ B‖` of a linear map: the operator norm of its `k`-th exterior
-power, for Mathlib's inner product on `⋀[ℝ]^k`. The body is the expression
-`‖LinearMap.toContinuousLinearMap (exteriorPower.map k A)‖` of the roadmap
-EigenvalueAndSingularValueInequalities §2.4, which owns its product formula in singular values and
-its submultiplicativity; those theorems apply to `wedgeNorm` by unfolding. -/
-def wedgeNorm (k : ℕ) (B : E →L[ℝ] F) : ℝ :=
-  ‖LinearMap.toContinuousLinearMap (exteriorPower.map k (B : E →ₗ[ℝ] F))‖
-
-/-- 3.2: the first exterior power recovers the operator norm. -/
-theorem wedgeNorm_one (B : E →L[ℝ] F) : wedgeNorm 1 B = ‖B‖ := by
-  sorry
-
-/-- 3.2: the top exterior power of an endomorphism recovers `|det B|`. -/
-theorem wedgeNorm_finrank (B : E →L[ℝ] E) :
-    wedgeNorm (finrank ℝ E) B = |LinearMap.det (B : E →ₗ[ℝ] E)| := by
-  sorry
-
-/-- 3.2: `k ↦ log ‖⋀ᵏ B‖` is concave. -/
-theorem wedgeNorm_mul_wedgeNorm_le_sq (k : ℕ) (B : E →L[ℝ] F) :
-    wedgeNorm k B * wedgeNorm (k + 2) B ≤ wedgeNorm (k + 1) B ^ 2 := by
-  sorry
-
-/-- 3.2: an invertible endomorphism has positive `k`-volume growth for `k ≤ dim E`. -/
-theorem wedgeNorm_pos {B : E →L[ℝ] E} (hB : IsUnit B) {k : ℕ} (hk : k ≤ finrank ℝ E) :
-    0 < wedgeNorm k B := by
-  sorry
-
-end Wedge
-
 /-! ## Layer 4: linear cocycles and the Furstenberg–Kesten theorem -/
 
 section Cocycle
@@ -163,17 +131,20 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {T : Ω → Ω}
   {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
 /-- 4.1: the logarithms of the `k`-volume growths of an invertible cocycle form a subadditive
-process. -/
+process. Both conditions of 2.1 are proved in Tau Ceti. -/
 theorem isSubadditiveProcess_log_wedgeNorm (hT : MeasurePreserving T μ μ)
     {A : Ω → E →L[ℝ] E} (hA : AEStronglyMeasurable A μ) (hinv : ∀ᵐ x ∂μ, IsUnit (A x))
     (k : ℕ) :
-    IsSubadditiveProcess μ T (fun n x ↦ Real.log (wedgeNorm k (TauCeti.cocycle A T n x))) := by
-  sorry
+    IsSubadditiveProcess μ T
+      (fun n x ↦ Real.log (ContinuousLinearMap.wedgeNorm k (TauCeti.cocycle A T n x))) :=
+  ⟨fun n _ ↦ hA.log_wedgeNorm_cocycle hT.quasiMeasurePreserving k n,
+    fun m n _ _ ↦ hT.quasiMeasurePreserving.ae_log_wedgeNorm_cocycle_add_le hinv k m n⟩
 
 /-- 4.2: the sum of the `k` largest Lyapunov exponents at `x`, the limit of
 `(1/n) log ‖⋀ᵏ A_n(x)‖` (Mathlib's `limUnder`; meaningful where the limit exists). -/
 def lyapunovSum (A : Ω → E →L[ℝ] E) (T : Ω → Ω) (k : ℕ) (x : Ω) : ℝ :=
-  limUnder atTop fun n : ℕ ↦ (n : ℝ)⁻¹ * Real.log (wedgeNorm k (TauCeti.cocycle A T n x))
+  limUnder atTop fun n : ℕ ↦
+    (n : ℝ)⁻¹ * Real.log (ContinuousLinearMap.wedgeNorm k (TauCeti.cocycle A T n x))
 
 /-- 4.2: the `i`-th Lyapunov exponent at `x`, indexed from `0` and counted with multiplicity. -/
 def lyapunovExponent (A : Ω → E →L[ℝ] E) (T : Ω → Ω) (i : ℕ) (x : Ω) : ℝ :=
@@ -186,13 +157,16 @@ theorem tendsto_lyapunovSum [IsProbabilityMeasure μ] (hT : MeasurePreserving T 
     {A : Ω → E →L[ℝ] E} (hA : AEStronglyMeasurable A μ) (hinv : ∀ᵐ x ∂μ, IsUnit (A x))
     (hA₁ : Integrable (fun x ↦ Real.posLog ‖A x‖) μ)
     (hA₂ : Integrable (fun x ↦ Real.posLog ‖Ring.inverse (A x)‖) μ) (k : ℕ) :
-    (∀ᵐ x ∂μ, Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ * Real.log (wedgeNorm k (TauCeti.cocycle A T n x)))
-      atTop (𝓝 (lyapunovSum A T k x))) ∧
+    (∀ᵐ x ∂μ, Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ *
+      Real.log (ContinuousLinearMap.wedgeNorm k (TauCeti.cocycle A T n x)))
+        atTop (𝓝 (lyapunovSum A T k x))) ∧
     Integrable (lyapunovSum A T k) μ ∧ lyapunovSum A T k ∘ T =ᵐ[μ] lyapunovSum A T k ∧
-    Tendsto (fun n : ℕ ↦ ∫ x, |(n : ℝ)⁻¹ * Real.log (wedgeNorm k (TauCeti.cocycle A T n x)) -
-      lyapunovSum A T k x| ∂μ) atTop (𝓝 0) ∧
-    Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ * ∫ x, Real.log (wedgeNorm k (TauCeti.cocycle A T n x)) ∂μ) atTop
-      (𝓝 (∫ x, lyapunovSum A T k x ∂μ)) := by
+    Tendsto (fun n : ℕ ↦ ∫ x, |(n : ℝ)⁻¹ *
+      Real.log (ContinuousLinearMap.wedgeNorm k (TauCeti.cocycle A T n x)) -
+        lyapunovSum A T k x| ∂μ) atTop (𝓝 0) ∧
+    Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ *
+      ∫ x, Real.log (ContinuousLinearMap.wedgeNorm k (TauCeti.cocycle A T n x)) ∂μ) atTop
+        (𝓝 (∫ x, lyapunovSum A T k x ∂μ)) := by
   sorry
 
 /-- 4.2: the extremal exponents. The top exponent is the growth rate of `‖A_n‖` and the bottom
@@ -583,6 +557,12 @@ is pinned here: the supplier contracts and the names its proof routes and prose 
 #check @MeasureTheory.Measure.mconvolutionPower_succ'
 #check @TauCeti.cocycle_add
 #check @TauCeti.cocycle_const
+#check @ContinuousLinearMap.wedgeNorm_one
+#check @ContinuousLinearMap.wedgeNorm_finrank
+#check @ContinuousLinearMap.wedgeNorm_mul_wedgeNorm_le_sq
+#check @ContinuousLinearMap.wedgeNorm_pos
+#check @MeasureTheory.AEStronglyMeasurable.log_wedgeNorm_cocycle
+#check @MeasureTheory.QuasiMeasurePreserving.ae_log_wedgeNorm_cocycle_add_le
 #check @dist
 #check @DirectSum.IsInternal
 #check @EReal

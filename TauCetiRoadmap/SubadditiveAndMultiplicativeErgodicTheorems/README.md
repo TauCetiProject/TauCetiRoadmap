@@ -269,6 +269,7 @@ product, written as the expression `‖LinearMap.toContinuousLinearMap (exterior
 that EigenvalueAndSingularValueInequalities §2.4 uses, so that its theorems apply to `wedgeNorm`
 by unfolding. It is the largest factor by which `B` multiplies `k`-dimensional volumes. Barreira,
 (7.1), p. 137.
+*In Tau Ceti:* `ContinuousLinearMap.wedgeNorm`.
 
 **Consumed from EigenvalueAndSingularValueInequalities §2.4**, not restated here:
 
@@ -283,11 +284,15 @@ they are applied to the underlying linear maps of continuous linear maps.
 
 **Targets.**
 
-- **Degree one** (`wedgeNorm_one`): `‖⋀¹ B‖ = ‖B‖`. Barreira, p. 138.
-- **Top degree** (`wedgeNorm_finrank`): for an endomorphism, `‖⋀ᵈ B‖ = |det B|`.
-- **Log-concavity** (`wedgeNorm_mul_wedgeNorm_le_sq`):
+- **Degree one**: `‖⋀¹ B‖ = ‖B‖`. Barreira, p. 138.
+  *In Tau Ceti:* `ContinuousLinearMap.wedgeNorm_one`.
+- **Top degree**: for an endomorphism, `‖⋀ᵈ B‖ = |det B|`.
+  *In Tau Ceti:* `ContinuousLinearMap.wedgeNorm_finrank`.
+- **Log-concavity**:
   `‖⋀ᵏ B‖ ‖⋀ᵏ⁺² B‖ ≤ ‖⋀ᵏ⁺¹ B‖²`, so `k ↦ log ‖⋀ᵏ B‖` is concave where positive.
-- **Positivity** (`wedgeNorm_pos`): for invertible `B` and `k ≤ d`, `‖⋀ᵏ B‖ > 0`.
+  *In Tau Ceti:* `ContinuousLinearMap.wedgeNorm_mul_wedgeNorm_le_sq`.
+- **Positivity**: for invertible `B` and `k ≤ d`, `‖⋀ᵏ B‖ > 0`.
+  *In Tau Ceti:* `ContinuousLinearMap.wedgeNorm_pos`, for every injective `B`.
 
 **Proof route.** All four come from the product formula of 3.1. Degree one: the product is
 `σ_0(B)`, the largest singular value, which is `‖B‖` (Tau Ceti's
@@ -327,6 +332,9 @@ not.
 - **Subadditivity** (`isSubadditiveProcess_log_wedgeNorm`): for an almost everywhere invertible
   generator, `n ↦ log ‖⋀ᵏ A_n‖` is a subadditive process, for every `k`. Barreira, (10.6),
   p. 207; Viana, Example 3.2, p. 21 (for `k = 1`).
+  *In Tau Ceti:* the two conditions of 2.1,
+  `MeasureTheory.AEStronglyMeasurable.log_wedgeNorm_cocycle` and
+  `MeasureTheory.QuasiMeasurePreserving.ae_log_wedgeNorm_cocycle_add_le`.
 
 **Proof route.** Induction on `n`; then submultiplicativity (3.1, from
 EigenvalueAndSingularValueInequalities §2.4) and positivity (3.2), almost everywhere along the
