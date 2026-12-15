@@ -1207,9 +1207,10 @@ order language it comes from `orderSymbolsEquiv`, which identifies the symbols w
 For `a ∈ O`, write `Σ⁰_{1+|a|}` for the sets c.e. in `H_a`, which by §3.3 depends only on `|a|`:
 `Σ⁰_n` for `1 ≤ n < ω` is c.e. in `H_a` with `|a| = n − 1`, and for `α ≥ ω`, where `1 + α = α`,
 `Σ⁰_α` is c.e. in `H_a` with `|a| = α`. This is Montalbán's indexing (Theorem V.16: `0^(α+1)` is
-complete for his `Σ⁰_{1+α}`). Prove (Montalbán V.6–V.7): truth of a `Σᶜ_α` sentence on a
-computable structure is `Σ⁰_α`, uniformly in the indices; and (Montalbán V.1, V.9) a set of
-numbers is hyperarithmetic iff it is definable in `(ℕ; +, ×)` by a computable infinitary formula.
+complete for his `Σ⁰_{1+α}`). Prove (Montalbán V.6–V.7): for `α ≥ 1`, truth of a `Σᶜ_α`
+sentence on a computable structure is `Σ⁰_α`, uniformly in the indices; and (Montalbán V.1, V.9)
+a set of numbers is hyperarithmetic iff it is definable in `(ℕ; +, ×)` by a computable
+infinitary formula.
 
 *Needs:* §§3.1–3.3, 5.2, 9.1.
 
