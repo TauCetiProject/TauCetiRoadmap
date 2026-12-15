@@ -757,15 +757,20 @@ of `N` to the language of set theory is a model of `KP`, by §1.6.
 ### 6.2 `∈`-theories and membership diagrams
 
 For admissible `A`, define `EpsLang A`: membership, a constant `x̲` for each `x ∈ A`, and countably
-many further constants, coded after Jensen's arithmetization (Chapter 2, p. 19): membership by
-`(0, 2)`, `x̲` by `(1, x)`, and the `k`-th further constant by `(2, k)`. Define the **membership
-diagram** (Jensen, Chapter 2, p. 24, the basic axioms): `z̲ ∈ x̲` for `z ∈ x ∈ A`, and
-`∀ v, v ∈ x̲ → ⋁_{z ∈ x} v = z̲` for each `x ∈ A`, the disjunction along any enumeration of `x`
-(all enumerations give one code), with `∀ v, v ∉ x̲` for `x = ∅`. Define `ZF⁻` as Jensen does
-(Chapter 0, p. 1): extensionality, foundation, empty set, pairing, union, infinity, separation and
-the **collection** schema. Prove:
+many further constants, with membership coded by `(0, 2)`, `x̲` by `(1, x)`, and the `k`-th further
+constant by `(2, k)`. This coding is the roadmap's own, in the style of Jensen's arithmetization
+(Chapter 2, pp. 19 and 24), which codes membership as `⟨0, ⟨2, 1⟩⟩` and `x̲` as `⟨1, ⟨0, x⟩⟩`.
+Define the **membership diagram** (Jensen, Chapter 2, p. 24, the basic axioms): `z̲ ∈ x̲` for
+`z ∈ x ∈ A`, and `∀ v, v ∈ x̲ → ⋁_{z ∈ x} v = z̲` for each `x ∈ A`, the disjunction along any
+enumeration of `x` (all enumerations give one code), with `∀ v, v ∉ x̲` for `x = ∅`. Define `ZF⁻` as
+Jensen does (Chapter 0, p. 1): extensionality, foundation, empty set, pairing, union, infinity,
+separation and the **collection** schema. Prove:
 
 - `EpsLang A` with this coding is an admissible language on `A`;
+- **`ZF⁻ ⊢ KP`**: every model of `ZF⁻` is a model of `KP.theory`. Separation and collection contain
+  their `Δ₀` instances; the foundation schema follows from the foundation axiom applied to
+  `{y ∈ TC({x}) | φ(y)}`, with the transitive closure built by recursion on `ω` from collection
+  and infinity;
 - **the names name their elements** (Jensen, Chapter 2, Lemma 9, p. 24): in any model of the
   membership diagram, `x̲` lies in the core and collapses to `x`, by `∈`-induction; so
   `A ⊆ wfcCollapse N`;
@@ -786,29 +791,42 @@ the **collection** schema. Prove:
 
 ### 6.3 Solid models of prescribed height
 
-Prove (Jensen, Chapter 2, Lemma 11, pp. 24–26): let `A` be countable and admissible and `T` a
-theory of `EpsLang A` with codes in `A` that is `Σ` on `A`, contains the membership diagram and
-`ZF⁻`, and has a model. Then `T` has a model `N` whose well-founded core has exactly the ordinals
-of `A`: `ordinalOf (wfcCollapse N) = ordinalOf A`.
+Prove (Jensen, Chapter 2, Lemma 11, pp. 24–26): let `A` be countable and admissible and `T` a theory
+of `EpsLang A` with codes in `A` that is `Σ` on `A`, contains the membership diagram and the
+sentences of `ZF⁻` (Jensen asks only that `T` prove them), and has a model. Then `T` has a model `N`
+whose well-founded core has exactly the ordinals of `A`: `ordinalOf (wfcCollapse N) = ordinalOf A`.
 
 Route, after Jensen:
 
 1. `o(A) ≤ o(wfcCollapse N)` for every model, by §6.2.
-2. Choose an infinite `Δ₁` set `E` of the further constants, not an element of `A`, and add the
-   axioms `e ∈ On` and `β̲ < e` for `e ∈ E` and ordinals `β ∈ A`. The theory stays `Σ` and has a
-   model by §5.3: an `A`-finite part mentions ordinals bounded by some `β* < o(A)`, and every `e`
-   can be read as the name of `β* + 1` in a model of `T`.
-3. Use another infinite `Δ₁` set `C` of further constants as Henkin constants and, for `c ∈ C`,
-   the set `Δ(c) = {c ∉ On} ∪ {c ≤ β̲ | β ∈ A} ∪ {e < c | e ∈ E}`.
-4. No sentence `ψ` consistent with the theory refutes every member of `Δ(c)`. Otherwise pick
-   `e ∈ E` not occurring in `ψ`; the theory with `ψ` proves `c ≤ e`, and by `A`-finiteness (§5.2)
-   the axioms used mention only `β̲ < e` for `β` below some `β₀ ∈ A`. Since `e` is otherwise
-   unconstrained, the theory with `ψ` proves `c ≤ β̲₀`, while it also proves `β̲₀ < c`.
-5. Build the model with `FirstOrder.Language.ConsistencyProperty.model_existence_omitting`,
-   omitting for each `c` the type of the negations of `Δ(c)`. Every element is named by some `c`,
-   so every ordinal of `N` is `≤ β̲` for some `β ∈ A` or above some `e`. The ordinals above all of
-   `A` are each above some `e`, and each `e` is one of them, so they have no least element and lie
-   outside the core.
+2. Add new constants `e_x`, one for each `x ∈ A`, coded by `(3, x)`, and let `E` be the set of
+   them. Its set of codes is `Δ₁` on `A` and is not an element of `A`, since `A ∉ A`. Jensen
+   asks for exactly this (p. 25: `E` is `Δ₁` and not `M`-finite). The `ℕ`-indexed further
+   constants would not do when `ω ∈ A`: the set of their codes is then an element of `A`, and a
+   single formula of `L_A` could mention all of them. Since `E ∉ A`, every formula with code in
+   `A` mentions an `A`-finite set of members of `E`, and misses some `e ∈ E`.
+3. Add the axioms `e ∈ On` and `β̲ < e` for `e ∈ E` and ordinals `β ∈ A`, giving `T_E`. It is `Σ`
+   on `A` and has a model by §5.3: an `A`-finite part mentions ordinals bounded by some
+   `β* < o(A)`, and every `e` can be read as `β̲*` in a model of `T`.
+4. Take Tau Ceti's Henkin constants of `L[[ℕ]]` as Jensen's class `C`, coded by the extended
+   coding of §4.2, and the consistency property of the sets `T_E ∪ s`, `s` a finite set of
+   sentences in the constant instances of `L_A`, from which `⊥` is not internally derivable.
+   Omit the type in one free variable
+   `q(v) = {v ∈ On} ∪ {β̲ < v | β ∈ A} ∪ {v ≤ e | e ∈ E}`,
+   the negations of Jensen's `Δ(v)` (p. 26).
+5. The hypothesis of `model_existence_omitting`: for each member `T_E ∪ s` and Henkin constant `c`
+   some `φ ∈ q` has `T_E ∪ s ∪ {¬φ(c)}` consistent. Otherwise `T_E ∪ s` derives every `φ(c)`.
+   Pick `e ∈ E` not in `s`, by step 2. A proof object in `A` (§5.2) of `c ≤ e` uses the axioms
+   `β̲ < e` only for `β` in a set in `A`, bounded by some `β₀ < o(A)`. By the internal deduction
+   theorem and constant generalization (§4.5), `e` behaves as a free variable (Jensen's Claim,
+   p. 26): `T_E ∪ s` derives `∀ v, (v ∈ On ∧ ⋀_{β < β₀} β̲ < v) → c ≤ v`, so `c ≤ β̲₀`, while
+   `β̲₀ < c` is in `q`. So `T_E ∪ s` derives `⊥`, against consistency.
+6. Build the model `N` with `FirstOrder.Language.ConsistencyProperty.model_existence_omitting`.
+   Every element is named by a Henkin constant, so every ordinal of `N` above every `β̲` is
+   above some `e`. If the core had an ordinal `o(A)`, its `N`-preimage `δ` would be above every
+   `β̲`, so `e < δ` for some `e`; then `e` is in the core, so `e = β̲` for some `β < o(A)`,
+   against `β̲ < e`. By §6.2 and `ZF⁻ ⊢ KP` (§6.2), the core is admissible (§6.1) with the
+   ordinals of `A`.
 
 *Needs:* Tau Ceti `FirstOrder.Language.ConsistencyProperty.model_existence_omitting`; §§5.2–5.3,
 6.1–6.2.
@@ -825,7 +843,8 @@ Route, after Jensen:
 Prove (Sacks 1976, by Jensen's proof: Chapter 2, Lemma 10, pp. 24–25): every countable admissible
 ordinal `α > ω` is `ω₁^a` for some `a ⊆ ω`.
 
-Route. Apply §6.3 at `A = L_α` to the theory with a further constant `å`, the membership diagram,
+Route. Apply §6.3 at `A = L_α` to the theory with the first further constant `(2, 0)` of §6.2,
+written `å`, the membership diagram,
 `ZF⁻`, `å ⊆ ω̲`, and for each `β` with `ω < β < α` the axiom "`β̲` is not admissible in `å`",
 written through the `Δ₁` definitions of §2.3. Jensen writes `β < α`; `β = ω` must be excluded,
 since `ω` is admissible in every `a` (§2.2). The theory is `Σ` on `L_α`. It has a model
@@ -852,7 +871,8 @@ and `T` with `code '' T` `Σ` on `A`: if for every `β < o(A)` the theory `T` ha
 `≺` is well-founded of rank at least `β`, then `T` has a model in which `≺` is ill-founded
 (Barwise §VII.3).
 
-Route. Form the theory of `EpsLang A` with a further constant `M̲`, the membership diagram, `ZF⁻`,
+Route. Form the theory of `EpsLang A` with the first further constant `(2, 0)` of §6.2, written
+`M̲`, the membership diagram, `ZF⁻`,
 "`M̲` is a structure satisfying `σ̲`" for each `σ ∈ T`, "`≺^{M̲}` is well-founded", and "`≺^{M̲}`
 has rank at least `β̲`" for each ordinal `β ∈ A`. It is `Σ` on `A`. Each `A`-finite part has a
 model `H(ω₁)` with `M̲` a countable model of `T` of large enough rank, from downward
