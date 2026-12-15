@@ -735,7 +735,10 @@ theorem isHyperfinite_iff_exists_automorphism {E : Setoid W} (hE : IsCBER E) :
   sorry
 
 /-- §3.3 (**Dougherty–Jackson–Kechris**): an increasing union of smooth countable Borel
-equivalence relations is hyperfinite (CBER, Theorem 8.2 (iii)⇒(i); DJK 5.1, unverified). -/
+equivalence relations is hyperfinite (CBER, Theorem 8.2 (iii)⇒(i); DJK 5.1, unverified). Route,
+with `F 0` equality: Borel labels `ℓ n`, constant on `F n`-classes and distinct on the `F n`-classes
+inside one `F (n + 1)`-class; `x E_m y` iff `x F k y` for some `k ≤ m` with `ℓ j x, ℓ j y ≤ m` for
+all `j < k`. -/
 theorem isHyperfinite_of_iUnion_isSmooth {E : Setoid W} (F : ℕ → Setoid W) (hmono : Monotone F)
     (hF : ∀ n, IsCBER (F n) ∧ (F n).IsSmooth) (hEF : ∀ x y, E x y ↔ ∃ n, F n x y) :
     IsHyperfinite E := by
@@ -745,6 +748,16 @@ theorem isHyperfinite_of_iUnion_isSmooth {E : Setoid W} (F : ℕ → Setoid W) (
 iff it is Borel reducible to `E₀`. -/
 theorem isHyperfinite_iff_borelReducible_eZero {E : Setoid W} (hE : IsCBER E) :
     IsHyperfinite E ↔ E.BorelReducible TauCeti.eZero := by
+  sorry
+
+/-- §3.3 (**Dougherty–Jackson–Kechris**, by Hjorth's proof as written by Tserunyan): a hyperfinite
+relation has a Borel embedding into `E₀`, an injective Borel reduction (CBER, Theorem 8.2
+(i)⇒(vi)). Route: the codes `σ_x n` of the `F n`-class of `x`, restricted to `n` coordinates, with
+the positions of the `F (n - 1)`-class in it, reduce `E` injectively to eventual agreement on
+`ℕ → ℕ`, which embeds into `E₀`. -/
+theorem exists_borelEmbedding_eZero_of_isHyperfinite {E : Setoid W} (hh : IsHyperfinite E) :
+    ∃ f : W → ℕ → Bool, Measurable f ∧ Function.Injective f ∧
+      ∀ x y, E x y ↔ TauCeti.eZero (f x) (f y) := by
   sorry
 
 /-- §3.4 (**the classification up to bireducibility**): a non-smooth hyperfinite relation is Borel

@@ -584,19 +584,54 @@ cycle on each finite class and a shift of type `ℤ` on each infinite one.
 Prove, for countable Borel equivalence relations:
 
 - `isHyperfinite_of_iUnion_isSmooth`: an increasing union of smooth countable Borel equivalence
-  relations is hyperfinite (CBER, Theorem 8.2 (i)⇔(iii), due to Dougherty, Jackson and Kechris).
-  The direction (i)⇒(iii) is immediate, finite relations being smooth. CBER states (iii)⇒(i)
-  without proof and cites DJK 5.1 (unverified); the route is DJK's, and writing it out is part
-  of this target;
+  relations is hyperfinite (CBER, Theorem 8.2 (i)⇔(iii), due to Dougherty, Jackson and Kechris,
+  DJK 5.1, unverified). The direction (i)⇒(iii) is immediate, finite relations being smooth. CBER
+  states (iii)⇒(i) without proof; the route below is derived here. Let `E = ⋃ n, F_n` with `F_n`
+  increasing, smooth and countable Borel; prepending equality, `F_0` is equality.
+  - Labels. For each `n` take a Borel `ℓ_n : X → ℕ`, constant on `F_n`-classes, that gives
+    distinct `F_n`-classes inside one `F_{n+1}`-class distinct values. With Borel selectors `s_n`
+    for the `F_n`, from the transversals of §3.1, and the Lusin–Novikov enumeration (§0.2) of the
+    sections of `graph F_{n+1}` by Borel `g_k` on Borel `D_k`, let `ℓ_n x` be the least `k` with
+    `s_{n+1} x ∈ D_k` and `g_k (s_{n+1} x) F_n x`. Such `k` exist because `x` lies in the section
+    at `s_{n+1} x`. The value depends only on `s_n x` and `s_{n+1} x`, which are constant on
+    `F_n`-classes; two `F_n`-classes in one `F_{n+1}`-class with the same label `k` both contain
+    `g_k (s_{n+1} x)`, so they coincide.
+  - Stages. Put `x E_m y` iff for some `k ≤ m`, `x F_k y` and `ℓ_j x ≤ m`, `ℓ_j y ≤ m` for all
+    `j < k`. It is reflexive by `k = 0` and symmetric. It is transitive: if `x E_m y` by `k` and
+    `y E_m z` by `k'` with `k ≤ k'`, then `x F_{k'} z`, the bounds on `ℓ_j z` for `j < k'` and on
+    `ℓ_j x` for `j < k` are given, and for `k ≤ j < k'`, `x F_j y` gives `ℓ_j x = ℓ_j y ≤ m`; the
+    case `k' < k` is symmetric. Each `E_m` is Borel, `E_m ⊆ E_{m+1} ⊆ E`, and `x F_k y` gives
+    `x E_m y` for `m` at least `k` and all `ℓ_j x`, `ℓ_j y` with `j < k`, so the `E_m` exhaust `E`.
+  - Finite classes. For fixed `m`, let `Y_k(x)` be the set of `y` with `y F_k x` and `ℓ_j y ≤ m`
+    for all `j < k`. By induction on `k` it has at most `(m + 1)^k` points: `Y_0(x) = {x}`, `F_0`
+    being equality, and the points of `Y_k(x)` lie in at most `m + 1` classes of `F_{k-1}` inside
+    `[x]_{F_k}`, those with labels at most `m`, and inside the class of a point `c ∈ Y_k(x)` they
+    lie in `Y_{k-1}(c)`. The `E_m`-class of `x` lies in the union of the `Y_k(x)`, `k ≤ m`;
 - `IsHyperfinite.of_borelReducible`: a relation Borel reducible to a hyperfinite one is
   hyperfinite (CBER, Theorem 8.23 (i), from DJK 5.2, unverified). Route: for a reduction `f` of `E`
   to `F = ⋃ n, F_n`, the relations `x E_n y ↔ f x F_n f y` increase to `E`, and each is smooth,
   being Borel reducible to the finite, hence smooth, `F_n`; apply the previous item;
 - `isHyperfinite_iff_borelReducible_eZero`: `E` is hyperfinite iff it is Borel reducible to `E₀`
   (CBER, Theorem 8.2 (i)⇔(vii)). From reducibility, apply the previous item, `E₀` being
-  hyperfinite. The direction to `E₀`, and the Borel embedding into `E₀` (CBER, Theorem 8.2
-  (i)⇒(vi)), are DJK 7.1 (unverified), stated in CBER without proof; the route is DJK's, and
-  writing it out is part of this target;
+  hyperfinite. The direction to `E₀` is the next item;
+- `exists_borelEmbedding_eZero_of_isHyperfinite`: a hyperfinite `E` has a Borel embedding into
+  `E₀`, an injective Borel reduction (CBER, Theorem 8.2 (i)⇒(vi), stated there without proof; DJK,
+  Theorem 7.1, as cited by CBER and by Tserunyan). Route: Hjorth's proof, as written by Tserunyan
+  (Theorem and Claim, p. 1), which CBER, p. 75, cites as another proof. Identify `X` with a Borel
+  subset of Cantor space with the lexicographic order `<`, and write `E = ⋃ n, F_n` with finite
+  increasing `F_n` and `F_0` equality. List `[x]_{F_n}` as `y^n_0 < ⋯ < y^n_{k_n}`, and let
+  `σ_x n ∈ ℕ` code the restrictions of the `y^n_j` to their first `n` coordinates together with the
+  indices `i(n, j)`, `j ≤ k_{n-1}`, given by `y^{n-1}_j = y^n_{i(n, j)}`. The map `x ↦ σ_x` is
+  Borel, the increasing enumeration of the finite classes being Borel by Lusin–Novikov (§0.2). If
+  `x F_n y`, then `[x]_{F_m} = [y]_{F_m}` for `m ≥ n`, so `σ_x m = σ_y m` for `m ≥ n + 1`.
+  Conversely, if `σ_x m = σ_y m` for all `m ≥ n`, then `x F_n y`: from `σ_x m`, `m ≥ n`, each
+  `y^n_j` is recovered by following its position, `J n = j` and `J m = i(m, J (m - 1))`, since
+  `y^n_j = y^m_{J m}` and the restrictions of `y^m_{J m}` to `m` coordinates determine it. So
+  `x ↦ σ_x` reduces `E` to eventual agreement on `ℕ → ℕ`, injectively by the case `n = 0`.
+  Eventual agreement embeds into `E₀` by `σ ↦ (⟨n, k⟩ ↦ decide (σ n = k))` for a bijection
+  `⟨·, ·⟩` of `ℕ × ℕ` with `ℕ`: if `σ` and `τ` agree from `n₀` on, the images differ at most at
+  two pairs `⟨n, k⟩` for each `n < n₀`, and if they differ at infinitely many `n`, the images
+  differ at each `⟨n, σ n⟩`;
 - if `E ⊆ F`, `E` is hyperfinite and every `F`-class contains finitely many `E`-classes, then `F` is
   hyperfinite (CBER, Theorem 8.23 (ii), from JKL 1.3, unverified). Route, derived here from the
   previous items: take a reduction `f` of `E` to `E₀`. On the invariant Borel set where `F`-classes
@@ -609,11 +644,18 @@ Prove, for countable Borel equivalence relations:
 - countable disjoint sums of hyperfinite relations, and products of two, are hyperfinite: for sums
   take the union of the approximations, and for products the products `E_n × F_n`.
 
-*Needs:* §§2.2, 3.1–3.2.
+*Needs:* §§0.2, 2.2, 3.1–3.2; VonNeumannAlgebras V4.0.Decomposition.
 
 **Checks.**
 
 - Equality on `ℝ` is hyperfinite and Borel reducible to `E₀`.
+- The bounds on the labels are needed in the stages of the first item: without them `E_m` would
+  be `F_m`, whose classes can be infinite.
+- `F_0` must be equality: without it `Y_0(x)` is the `F_0`-class of `x`, which can be infinite.
+- In the embedding, the indices `i(n, j)` are needed: for `E = ⊤` on a two-point set
+  `{y₀ < y₁}` with `F_n = ⊤` for `n ≥ 1`, both points have the same `F_n`-classes for `n ≥ 1`
+  and `σ_x 0` carries no information, so without the indices `σ_{y₀} = σ_{y₁}`. The index
+  `i(1, 0)`, the position of `x` in `[x]_{F_1}`, is `0` for `y₀` and `1` for `y₁`.
 - In the second item the relations `E_n` need not have finite classes: for `E = ⊤` on `ℕ` and
   `f` constant, every `E_n` is `⊤`. This is why the route passes through smooth relations.
 - In the fourth item, `R_k` is an equivalence relation for every `n`: composing the permutations
@@ -638,8 +680,8 @@ equality on a set of `n` points for some `n ≥ 1`, equality on `ℕ`, equality 
 
 ### Dependencies
 
-§3.1 uses §§0.2, 2.2; §3.2 uses §2.3 and §3.1; §3.3 uses §§2.2, 3.1–3.2; §3.4 uses §3.3, GlimmEffros
-§5.1 and BorelEquivalenceRelations §§5.2–5.4.
+§3.1 uses §§0.2, 2.2; §3.2 uses §2.3 and §3.1; §3.3 uses §§0.2, 2.2, 3.1–3.2; §3.4 uses §3.3,
+GlimmEffros §5.1 and BorelEquivalenceRelations §§5.2–5.4.
 
 ## Layer 4: Polish group actions
 
@@ -1057,7 +1099,8 @@ Outside this roadmap:
 | §2.3 markers | CBER Theorem 3.15, Corollary 3.16 |
 | §2.4 `E∞` | CBER Definitions 6.7–6.8, p. 63, Proposition 6.9; DJK 1.8 (unverified) |
 | §3.1 hyperfinite, transversals | CBER Definition 8.1, Proposition 3.12 |
-| §§3.2–3.3 characterizations | CBER Theorems 8.2, 8.23; DJK 5.1, 5.2, 7.1, JKL 1.3 (unverified) |
+| §§3.2–3.3 characterizations | CBER 8.2, 8.23, p. 75; DJK 5.1, 5.2, 7.1, JKL 1.3 (unverified) |
+| §3.3 embedding into `E₀` | Tserunyan, Theorem and Claim (p. 1), Hjorth's proof |
 | §3.4 classification | CBER Corollary 8.3 |
 | §4.1 orbit count | BK p. 3 |
 | §4.2 Effros, Sierpiński | CDST 8.19 (unverified) |
@@ -1091,5 +1134,8 @@ Outside this roadmap:
   Press; pre-publication version of 2024.
 - A. S. Kechris and R. D. Tucker-Drob, "The complexity of classification problems in ergodic
   theory", lecture notes, 2011.
+- A. Tserunyan, "Hjorth's proof of the embeddability of hyperfinite equivalence relations into
+  `E₀`", note, 2010,
+  https://www.math.mcgill.ca/atserunyan/Research_notes/Hjorth--embeddability_of_hyp_into_E_0.pdf.
 - T. A. Slaman and J. R. Steel, "Definable functions on degrees", in *Cabal Seminar 81–85*,
   Lecture Notes in Math. 1333, Springer, 1988, 37–55.
