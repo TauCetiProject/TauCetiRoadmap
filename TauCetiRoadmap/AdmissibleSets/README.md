@@ -860,9 +860,11 @@ separation and the **collection** schema. Prove:
   their `Δ₀` instances; the foundation schema follows from the foundation axiom applied to
   `{y ∈ TC({x}) | φ(y)}`, with the transitive closure built by recursion on `ω` from collection
   and infinity;
-- **the names name their elements** (Jensen, Chapter 2, Lemma 9, p. 24): in any model of the
-  membership diagram, `x̲` lies in the core and collapses to `x`, by `∈`-induction; so
-  `A ⊆ wfcCollapse N`;
+- **the names name their elements** (Jensen, Chapter 2, Lemma 9, p. 24): for `A` transitive and
+  countable, in any model of the membership diagram, `x̲` lies in the core and collapses to `x`,
+  by `∈`-induction; so `A ⊆ wfcCollapse N`. Transitivity puts the members of `x` in `A`, where
+  the diagram names them, and countability gives every nonempty `x` the enumeration its sentence
+  `∀ v, v ∈ x̲ → ⋁_{z ∈ x} v = z̲` needs;
 - **internal satisfaction**: for a model `N` of the membership diagram and `ZF⁻`, an element `S`
   of `N` that `N` believes is a structure, and a sentence of `L_A` with code `x`, the structure on
   the `N`-members of the universe of `S` satisfies the sentence iff `N` believes that `S` satisfies
@@ -877,6 +879,10 @@ separation and the **collection** schema. Prove:
   power set axiom does not prove collection (Jensen, Chapter 0, p. 1).
 - `H(ω₁)` satisfies `ZF⁻` (§0.2, Checks), and with the names read as themselves it is a model of
   the membership diagram of every countable transitive `A`.
+- Transitivity is needed for the names. For `A = {{∅}}` the membership diagram is empty: the only
+  element `{∅}` has the member `∅ ∉ A`. The one-point structure with empty membership is a model,
+  and the name of `{∅}` collapses to `∅`. Proved in `Suggested.lean`
+  (`membershipDiagram_badA_model`, `collapse_name_badA`).
 
 ### 6.3 Solid models of prescribed height
 

@@ -993,11 +993,81 @@ theorem isAdmissible_wfcCollapse {A : ZFSet.{0}} {N : Type} [(EpsLang A).Structu
     IsAdmissible (wfcCollapse A N) := by
   sorry
 
-/-- §6.2: **the constants name their elements** (Jensen, Chapter 2, Lemma 9). In a model of the
-membership diagram, the constant for `x ∈ A` lies in the well-founded core and collapses to `x`;
-so `A ⊆ wfcCollapse A N`. By `∈`-induction on `x`. -/
-theorem collapse_name {A : ZFSet.{0}} {N : Type} [(EpsLang A).Structure N]
-    (hN : (membershipDiagram A).Model N) (x : A) :
+section CollapseName
+
+/-- §6.2, Check: `A = {{∅}}`, which is not transitive. -/
+noncomputable def badA : ZFSet.{0} := {{∅}}
+
+/-- §6.2, Check: `{∅} ≠ ∅`. -/
+theorem singleton_empty_ne_empty : ({∅} : ZFSet.{0}) ≠ ∅ := by
+  intro h
+  have : (∅ : ZFSet.{0}) ∈ ({∅} : ZFSet.{0}) := ZFSet.mem_singleton.2 rfl
+  rw [h] at this
+  exact ZFSet.notMem_empty _ this
+
+/-- §6.2, Check: `{∅} ∈ {{∅}}`. -/
+theorem singleton_empty_mem_badA : ({∅} : ZFSet.{0}) ∈ badA := ZFSet.mem_singleton.2 rfl
+
+/-- §6.2, Check: the one-point structure in which nothing is a member. -/
+@[instance_reducible]
+noncomputable def unitSetStructure : Language.set.Structure Unit where
+  funMap f := Empty.elim f
+  RelMap _ _ := False
+
+/-- §6.2, Check: every constant names the point. -/
+@[instance_reducible]
+noncomputable def unitConstantsStructure :
+    (constantsOn (↥badA ⊕ ℕ)).Structure Unit :=
+  constantsOn.structure fun _ => ()
+
+attribute [local instance] unitSetStructure unitConstantsStructure
+
+/-- §6.2, Check: the one-point structure is a model of the membership diagram of `{{∅}}`, which
+has no sentences: the only element `{∅}` has the member `∅ ∉ A`. -/
+theorem membershipDiagram_badA_model : (membershipDiagram badA).Model Unit := by
+  refine Theoryω.model_iff.2 fun σ hσ => ?_
+  rcases hσ with (⟨x, z, hz, -⟩ | ⟨x, hx, -⟩) | ⟨x, f, hf, -⟩
+  · -- `z ∈ x ∈ A` with `z ∈ A`: but the only element `{∅}` of `A` has the member `∅ ∉ A`.
+    have hx : x.1 = {∅} := ZFSet.mem_singleton.1 x.2
+    have hz' : z.1 = {∅} := ZFSet.mem_singleton.1 z.2
+    rw [hx, hz'] at hz
+    exact (singleton_empty_ne_empty (ZFSet.mem_singleton.1 hz)).elim
+  · have hx' : x.1 = {∅} := ZFSet.mem_singleton.1 x.2
+    rw [hx'] at hx
+    exact (singleton_empty_ne_empty hx).elim
+  · obtain ⟨k, hk⟩ := (hf ∅).1 (by
+      have hx' : x.1 = {∅} := ZFSet.mem_singleton.1 x.2
+      rw [hx']; exact ZFSet.mem_singleton.2 rfl)
+    have : (f k).1 = {∅} := ZFSet.mem_singleton.1 (f k).2
+    rw [this] at hk
+    exact (singleton_empty_ne_empty hk).elim
+
+/-- §6.2, Check: in the one-point model the name of `{∅}` collapses to `∅`, so without
+transitivity of `A` the names need not name their elements. -/
+theorem collapse_name_badA (h : Acc (epsMem (A := badA) Unit)
+    ((nameTerm (β := Empty) (⟨{∅}, singleton_empty_mem_badA⟩ : ↥badA)).realize
+      (Empty.elim : Empty → Unit))) :
+    collapse _ h ≠ ({∅} : ZFSet.{0}) := by
+  intro hc
+  have hmem : (∅ : ZFSet.{0}) ∈ collapse _ h := by rw [hc]; exact ZFSet.mem_singleton.2 rfl
+  unfold collapse at hmem
+  cases h with
+  | intro _ _ =>
+    simp only [ZFSet.mem_range] at hmem
+    obtain ⟨⟨y, hy⟩, -⟩ := hmem
+    exact hy
+
+end CollapseName
+
+/-- §6.2: **the constants name their elements** (Jensen, Chapter 2, Lemma 9). For a transitive
+countable `A`, in a model of the membership diagram, the constant for `x ∈ A` lies in the
+well-founded core and collapses to `x`; so `A ⊆ wfcCollapse A N`. By `∈`-induction on `x`.
+Transitivity puts the members of `x` in `A`, so the diagram names them, and countability gives
+each nonempty `x` the enumeration that its sentence `∀ v, v ∈ x̲ → ⋁_{z ∈ x} v = z̲` needs. For the
+nontransitive `A = {{∅}}` the diagram is empty and the name of `{∅}` can collapse to `∅`
+(`collapse_name_badA`). -/
+theorem collapse_name {A : ZFSet.{0}} (hA : A.IsTransitive) [Countable A] {N : Type}
+    [(EpsLang A).Structure N] (hN : (membershipDiagram A).Model N) (x : A) :
     ∃ h : Acc (epsMem (A := A) N) ((nameTerm (β := Empty) x).realize (Empty.elim : Empty → N)),
       collapse _ h = x.1 := by
   sorry
