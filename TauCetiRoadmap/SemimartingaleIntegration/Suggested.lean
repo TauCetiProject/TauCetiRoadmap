@@ -174,7 +174,8 @@ section AEEqProcess
 
 variable {ι Ω : Type*} [Preorder ι] {mΩ : MeasurableSpace Ω}
 
--- Definition from brownian-motion, file `Auxiliary/Adapted.lean`, by Yongxi Lin, Etienne Marion, Rémy Degenne.
+-- Definition from brownian-motion, file `Auxiliary/Adapted.lean`,
+-- by Yongxi Lin, Etienne Marion, Rémy Degenne.
 /-- A process is a.e. strongly adapted if it is indistinguishable from a strongly adapted
 process. -/
 def AEStronglyAdapted {E : Type*} [TopologicalSpace E] (X : ι → Ω → E)

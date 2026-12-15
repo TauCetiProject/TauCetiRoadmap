@@ -862,40 +862,36 @@ Consume native martingale definitions and conditional expectation.
    and the conditional expectation/tower API. These are source examples, not
    separate conditional-expectation suppliers.
 
-   Construct the signed sigma-integrable extension needed by S6.1. For an ambient
-   measurable real X, a sub-sigma-algebra G and increasing G-measurable sets A_n
-   covering Ω up to a null set with `1_{A_n}X∈L¹(P)`, construct a G-measurable
-   finite real Y satisfying
-   `1_{A_n}Y = E[1_{A_n}X|G]` a.s. for every n. Prove compatibility on overlaps
-   by ordinary L¹ indicator pull-out, select representatives outside the countable
-   union of exceptional sets, and glue on the disjoint differences of A_n. Prove
-   uniqueness up to a.e. equality, independence of the cover, localization to
-   G-events and agreement with ordinary conditional expectation for X∈L¹. Supply
-   linearity on common exhausting covers, the tower law when X is sigma-integrable
-   relative to the smaller sigma-algebra, and G-measurable multiplication on the
-   domain where the products are sigma-integrable (use common localizing sets
-   controlling both the original cover and the multiplier). This is a signed
-   extension on its explicit domain, not an ordinary Bochner integral of a
-   nonintegrable X. Also export the equivalent integral identity on every
-   G-measurable subset of each A_n.
-   Prove limits under L¹/Lp convergence, Brownian `B`, `B²−t`, exponential martingales
-   and the compensated Poisson square examples. Martingale transforms of simple processes are
-   SemimartingaleIntegration §1.1, and convex functions of martingales are
-   GeneralTheoryOfProcesses §2.1. State explicitly that for a rate-α F-Poisson
-   process N (S0.6), both `N_t−αt` and `(N_t−αt)²−αt` are Lᵖ martingales for every finite
-   p≥1 on finite horizons, relative to F and to its ambient-null and right-continuous
-   augmentations. Prove them at s<t from independence of `N_t−N_s` and `F_s` and the Poisson
-   mean and variance: `E[N_t−N_s|F_s]=α(t−s)` and, for `M_t=N_t−αt`,
-   `E[M_t²−M_s²|F_s]=E[(M_t−M_s)²]=α(t−s)`; in particular `E[(N_T−αT)²]=αT`. S0.6's
-   regularized version has càdlàg paths for every ω and gives the right-continuous versions;
-   the martingale identities are a.s. statements. For standard Brownian motion with `B₀∈Lᵖ`, `B` is a
-   continuous Lᵖ martingale, and `B²−t` is continuous L^(p/2) when p≥2. An arbitrary
-   finite-moment Brownian initial value is treated separately from its centered increments. For a process with its natural
-   filtration, also prove the source's finite-history martingale criterion: the martingale
-   conditional-expectation identity is equivalent to
-   `E[X_{t_{n+1}} | σ(X_{t₁},…,X_{t_n})]=X_{t_n}` for every finite strictly increasing history
-   `t₁<⋯<t_n<t_{n+1}`. Prove the extension from finite-coordinate events to the generated natural
-   σ-algebra by a monotone-class argument; retain integrability and the all-times quantifiers.
+   Construct the signed sigma-integrable extension needed by S6.1. For an ambient measurable real X,
+   a sub-sigma-algebra G and increasing G-measurable sets A_n covering Ω up to a null set with
+   `1_{A_n}X∈L¹(P)`, construct a G-measurable finite real Y satisfying `1_{A_n}Y = E[1_{A_n}X|G]`
+   a.s. for every n. Prove compatibility on overlaps by ordinary L¹ indicator pull-out, select
+   representatives outside the countable union of exceptional sets, and glue on the disjoint
+   differences of A_n. Prove uniqueness up to a.e. equality, independence of the cover, localization
+   to G-events and agreement with ordinary conditional expectation for X∈L¹. Supply linearity on
+   common exhausting covers, the tower law when X is sigma-integrable relative to the smaller
+   sigma-algebra, and G-measurable multiplication on the domain where the products are
+   sigma-integrable (use common localizing sets controlling both the original cover and the
+   multiplier). This is a signed extension on its explicit domain, not an ordinary Bochner integral
+   of a nonintegrable X. Also export the equivalent integral identity on every G-measurable subset
+   of each A_n. Prove limits under L¹/Lp convergence, Brownian `B`, `B²−t`, exponential martingales
+   and the compensated Poisson square examples. Martingale transforms of simple processes belong to
+   SemimartingaleIntegration §1.1 and convex functions of martingales to GeneralTheoryOfProcesses
+   §2.1; this section does not use the former. State explicitly that for a rate-α F-Poisson process
+   N (S0.6), both `N_t−αt` and `(N_t−αt)²−αt` are Lᵖ martingales for every finite p≥1 on finite
+   horizons, relative to F and to its ambient-null and right-continuous augmentations. Prove them at
+   s<t from independence of `N_t−N_s` and `F_s` and the Poisson mean and variance:
+   `E[N_t−N_s|F_s]=α(t−s)` and, for `M_t=N_t−αt`, `E[M_t²−M_s²|F_s]=E[(M_t−M_s)²]=α(t−s)`; in
+   particular `E[(N_T−αT)²]=αT`. S0.6's regularized version has càdlàg paths for every ω and gives
+   the right-continuous versions; the martingale identities are a.s. statements. For standard
+   Brownian motion with `B₀∈Lᵖ`, `B` is a continuous Lᵖ martingale, and `B²−t` is continuous L^(p/2)
+   when p≥2. An arbitrary finite-moment Brownian initial value is treated separately from its
+   centered increments. For a process with its natural filtration, also prove the source's
+   finite-history martingale criterion: the martingale conditional-expectation identity is
+   equivalent to `E[X_{t_{n+1}} | σ(X_{t₁},…,X_{t_n})]=X_{t_n}` for every finite strictly increasing
+   history `t₁<⋯<t_n<t_{n+1}`. Prove the extension from finite-coordinate events to the generated
+   natural σ-algebra by a monotone-class argument; retain integrability and the all-times
+   quantifiers.
 
 ### 2.2 Doob theory
 
@@ -1227,14 +1223,16 @@ union of the graphs of countably many stopping times, each accessible or totally
 is covered by the graphs of countably many predictable times and totally inaccessible times
 (GeneralTheoryOfProcesses §§1.10–1.11); compensators exist for processes of locally integrable
 variation (GeneralTheoryOfProcesses §4.6) and have the jumps of GeneralTheoryOfProcesses §4.8; and
-the jump of a local martingale at a predictable time τ has conditional mean 0 given `F_(τ−)`, so
-that a predictable càdlàg martingale has no jumps (GeneralTheoryOfProcesses §4.5). In the
+the jump of a local martingale at a predictable time τ, when it is integrable, has conditional
+mean 0 given `F_(τ−)`, and a predictable càdlàg martingale has no jumps
+(GeneralTheoryOfProcesses §4.5). In the
 all-stopping-times-predictable direction, the optional σ-algebra, generated by the intervals
 `[τ,∞)` of stopping times (GeneralTheoryOfProcesses §1.4), is contained in the predictable one, so after localization an
 adapted càdlàg local martingale is predictable and has no jumps. In the converse direction, for
 a stopping time T the compensator A of the single jump `1_[T,∞)` exists and `1_[T,∞)−A` is a
 local martingale, hence without jumps; the graph of T then agrees, up to an evanescent set, with
-the predictable set `{ΔA=1}`, and T is predictable by the graph criterion of
+the predictable set `{ΔA=1} ∪ ({0}×{T=0})` (the jump at time 0 is 0 by convention, so the part
+of the graph at 0 is added separately), and T is predictable by the graph criterion of
 GeneralTheoryOfProcesses §1.3, with an announcing sequence by §0.5.
 
 *Needs:* §0.0, §0.5, §0.6, §2.1, §2.2; GeneralTheoryOfProcesses §§1.3–1.4, §§1.10–1.11,
@@ -1353,7 +1351,8 @@ Construct the Brownian integral directly on an arbitrary
    indistinguishable raw version. For S9 equations, use the predictable representative of
    σ(t,X_t), retaining the declared Borel coefficient hypotheses and original initial data.
 
-*Needs:* §0.2, Layer 1; GeneralTheoryOfProcesses §1.12; SemimartingaleIntegration §1.1, §1.2;
+*Needs:* §0.2, §2.4, Layer 1; GeneralTheoryOfProcesses §1.12; SemimartingaleIntegration §1.1,
+§1.2;
 Mathlib `MeasureTheory.Lp`, `MeasureTheory.condExp`; Tau Ceti
 `TauCeti.Probability.Finance.SimpleStrategy.Basic`.
 

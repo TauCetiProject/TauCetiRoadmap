@@ -1064,7 +1064,9 @@ on `ℝ≥0`.
    On a densely ordered index, `IsAnnouncingSequence.iSup_eq` is restated as `sup_n σ n ω = τ ω`
    wherever `τ ω ≠ ⊤` (it fails at `τ = ⊤` when the index has a last time: on `[0, 1]`, `σ n = 1`
    announces `τ = ⊤`), and `IsAnnouncingSequence.isStoppingTime_limit` (an announced time is a
-   stopping time) is restated as it is. Both fail on ℕ.
+   stopping time) is restated on a densely ordered index with at least two points (on the
+   one-point index `[0, 0]`, the constant sequence `⊥` announces the time equal to `⊥` on one point
+   and to `⊤` on another, which need not be a stopping time). Both fail on ℕ.
 
 **Route.** Target 1: testing the definition on the path `1_{[v, ∞)}`, whose left value at `s > v`
 is `1`, shows that `v ≤ u n` eventually; conversely, if every `v < s` is eventually below `u n`, the
@@ -2330,18 +2332,18 @@ III §4 and Chapter VII; Métivier 23.1).
    `f(X, Y)` has `r` locally (`Locally.map₂`); the one-variable version needs no stability
    (`Locally.map`).
 4. *Path properties.* For a complete filtration, a property of the paths which holds almost surely
-   holds locally (`locally_of_ae`), through the localizing sequence equal to `⊤` on the event where
-   the property holds and to `⊥` elsewhere (`LocalizingSequenceOfProp`,
-   `isLocalizingSequence_localizingSequenceOfProp`; an a.s. constant random time is a stopping time
-   for a complete filtration, `isStoppingTime_ae_const`). Conversely, a property of the path up to
-   time `t`, holding locally, holds almost surely (`Locally.ae`, `Locally.ae_of_ae`,
-   `isStable_pathwise`, `locally_iff_ae`). In particular: right continuity, existence of left limits,
-   càdlàg paths and continuous paths are stable classes, and on a complete filtration they hold
-   locally iff they hold almost surely (`isStable_rightContinuous`, `isStable_left_limit`,
-   `isStable_isCadlag`, `isStable_continuous`, `locally_rightContinuous_iff`,
+   and holds for the zero path holds locally (`locally_of_ae`), through the localizing sequence
+   equal to `⊤` on the event where the property holds and to `⊥` elsewhere (
+   `LocalizingSequenceOfProp`, `isLocalizingSequence_localizingSequenceOfProp`; an a.s. constant
+   random time is a stopping time for a complete filtration, `isStoppingTime_ae_const`). Conversely,
+   a property of the path up to time `t`, holding locally, holds almost surely (`Locally.ae`,
+   `Locally.ae_of_ae`, `isStable_pathwise`, `locally_iff_ae`). In particular: right continuity,
+   existence of left limits, càdlàg paths and continuous paths are stable classes, and on a complete
+   filtration they hold locally iff they hold almost surely (`isStable_rightContinuous`,
+   `isStable_left_limit`, `isStable_isCadlag`, `isStable_continuous`, `locally_rightContinuous_iff`,
    `locally_left_limit_iff`, `locally_isCadlag_iff`, `locally_continuous_iff`,
-   `locally_isCadlag_iff_locally_ae`); so are bounds `‖ΔX‖ ≤ C` on the jumps (§0.2)
-   (`isStable_jump_le`, `locally_jump_le_iff`).
+   `locally_isCadlag_iff_locally_ae`); so are bounds `‖ΔX‖ ≤ C` on the jumps (§0.2) (
+   `isStable_jump_le`, `locally_jump_le_iff`).
 5. *Measurability.* Strongly predictable processes form a stable class
    (`isStable_isStronglyPredictable`), as do adapted processes with right-continuous paths
    (`isStable_stronglyAdapted_rightContinuous`, `stronglyAdapted_stopIndicator`); strong
@@ -2600,18 +2602,20 @@ process `sup_{s ≤ t} ‖X_s‖` and its local integrability (Karatzas–Shreve
    (`isStable_isClassD`, `isStable_isClassDL`, `isStable_stronglyMeasurable_uncurry`,
    `isStable_hasStronglyMeasurableSupProcess`, `isStable_hasIntegrableSup`,
    `isStable_hasLocallyIntegrableSup`).
-4. *Supremum and class DL.* A strongly progressive process with integrable supremum is of class DL
-   (`Integrable.isClassDL`, `HasIntegrableSup.isClassDL`), and with locally integrable supremum it is
-   locally of class DL (`HasLocallyIntegrableSup.locally_isClassDL`). A process of class DL is locally
-   of class D (`IsClassDL.locally_isClassD`), and on a right-continuous filtration the processes locally
-   of class DL are those locally of class D (`locally_isClassD_iff_locally_isClassDL`). Under the usual
-   conditions, with `ι` Polish and `P` finite, a strongly progressive process with càdlàg paths whose
-   values at bounded stopping times are integrable has locally integrable supremum
-   (`hasLocallyIntegrableSup_of_integrable_stoppedValue`), so a càdlàg process of class DL has one
-   (`IsClassDL.hasLocallyIntegrableSup`), and for locally strongly progressive, locally càdlàg
-   processes: locally class DL ⇔ locally class D ⇔ locally integrable supremum
-   (`hasLocallyIntegrableSup_of_locally_isClassDL`, `locally_isClassDL_iff_hasLocallyIntegrableSup`,
-   `locally_isClassD_iff_hasLocallyIntegrableSup`).
+4. *Supremum and class DL.* A strongly progressive process with integrable supremum is of class DL (
+   `Integrable.isClassDL`, `HasIntegrableSup.isClassDL`), and with locally integrable supremum it is
+   locally of class DL (`HasLocallyIntegrableSup.locally_isClassDL`). A process of class DL is
+   locally of class D (`IsClassDL.locally_isClassD`), and on a right-continuous filtration the
+   processes locally of class DL are those locally of class D (
+   `locally_isClassD_iff_locally_isClassDL`). Under the usual conditions, with `ι` Polish and `P`
+   finite, a strongly progressive process with càdlàg paths whose values at bounded stopping times
+   are integrable has locally integrable supremum (
+   `hasLocallyIntegrableSup_of_integrable_stoppedValue`), so a strongly progressive càdlàg process
+   of class DL has one (`IsClassDL.hasLocallyIntegrableSup`; Tau Ceti's `IsClassDL` records only
+   uniform integrability, so the strong progressivity is a hypothesis), and for locally strongly
+   progressive, locally càdlàg processes: locally class DL ⇔ locally class D ⇔ locally integrable
+   supremum (`hasLocallyIntegrableSup_of_locally_isClassDL`,
+   `locally_isClassDL_iff_hasLocallyIntegrableSup`, `locally_isClassD_iff_hasLocallyIntegrableSup`).
 5. *The supremum process.* Under the usual conditions (`ι` Polish, `P` finite), every strongly
    progressive process has a strongly measurable supremum process
    (`IsStronglyProgressive.hasStronglyMeasurableSupProcess`), and `ω ↦ sup_t ‖X_t(ω)‖` is measurable
@@ -2674,7 +2678,8 @@ local martingale `M`, `‖M‖` is a local submartingale (Tau Ceti's `Martingale
 - A submartingale need not be of class DL. For a nonnegative local martingale `M` which is not a
   martingale (the inverse of the norm of a three-dimensional Brownian motion started away from `0`),
   `M` is a supermartingale, so `−M` is a submartingale with continuous paths; it is not of class DL,
-  since a local martingale of class DL is a martingale. Target 6 gives class D only locally.
+  since a strongly adapted local martingale of class DL is a martingale. Target 6 gives class D
+  only locally.
 
 ## Layer 3: The Doob–Meyer decomposition
 
@@ -2841,7 +2846,8 @@ second countability is used where stated) and `P` is finite where stated.
    (`kernelOfRightContAdaptedMono_singleton_bot`, `isSFiniteKernel_kernelOfRightContAdaptedMono`).
 2. *Doléans measure API.* For `A` adapted with nondecreasing right-continuous paths: `μ_A` charges
    neither `{⊥} × Ω` nor `ι × N` for null `N`; `μ_A(C) = E[dA(·)(C_ω)]` for measurable `C`;
-   `∫ f dμ_A = E[∫ f(t, ω) dA_t(ω)]` for measurable `f ≥ 0` and for bounded measurable `f`
+   `∫ f dμ_A = E[∫ f(t, ω) dA_t(ω)]` for measurable `f ≥ 0`, and, when every `A_t` is integrable
+   (so that `μ_A` is finite), for bounded measurable `f`
    (`doleansMeasureOfMono_singleton_bot_prod`, `doleansMeasureOfMono_univ_prod_eq_zero`,
    `doleansMeasureOfMono_apply`, `lintegral_doleansMeasureOfMono`, `integral_doleansMeasureOfMono`).
    For `A` integrable: `μ_A((a, b] × F) = E[1_F (A_b − A_a)]` and `μ_A([⊥, b] × F) = E[1_F(A_b − A_⊥)]`
@@ -3054,11 +3060,12 @@ are real normed spaces, `F` a real Banach space, `B : E →L[ℝ] F →L[ℝ] G`
    (`variation_stieltjesMeasureIic_Ioi`, `variation_stieltjesMeasureIic_compl_Ioc_bot`,
    `ae_mem_Ioc_variation_stieltjesMeasureIic`).
 4. *Linearity in the integrator.* `stieltjesMeasureIic` is additive, commutes with negation and with
-   real scalars, ignores additive constants and vanishes for constant functions
-   (`stieltjesMeasureIic_add`, `stieltjesMeasureIic_neg`, `stieltjesMeasureIic_smul`,
-   `stieltjesMeasureIic_add_const`, `stieltjesMeasureIic_const`); the same holds for the integral
-   (`stieltjesIntegral_add_right`, `stieltjesIntegral_neg_right`, `stieltjesIntegral_smul_right`,
-   `stieltjesIntegral_const_right`, `stieltjesIntegral_zero_right`).
+   real scalars, ignores additive constants and vanishes for constant functions (
+   `stieltjesMeasureIic_add`, `stieltjesMeasureIic_neg`, `stieltjesMeasureIic_smul`,
+   `stieltjesMeasureIic_add_const`, `stieltjesMeasureIic_const`); the same holds for the integral of
+   a `v` integrable against the variations of both integrators (`stieltjesIntegral_add_right`,
+   `stieltjesIntegral_neg_right`, `stieltjesIntegral_smul_right`, `stieltjesIntegral_const_right`,
+   `stieltjesIntegral_zero_right`).
 5. *Increasing integrators.* A `StieltjesFunction ι` has locally bounded variation and is
    right-continuous; its measure up to `t` is the signed measure of the restriction to `Iic t` of
    its Stieltjes measure (`StieltjesFunction.stieltjesMeasureIic_eq_toSignedMeasure`), and for an
@@ -3681,8 +3688,9 @@ conditional mean given `𝓕_{S−}` is a martingale. Values are in a Banach spa
 2. *Measurability and integrability of jumps.* Under the usual conditions, the jump process of an
    adapted càdlàg process is optional (`StronglyAdapted.isStronglyOptional_jump`), so its jump at a
    stopping time `S` is `𝓕_S`-measurable (`StronglyAdapted.stronglyMeasurable_jumpAt`);
-   `‖jumpAt M S‖ ≤ 2 sup_t ‖M_t‖` for càdlàg `M` (`enorm_jumpAt_le`), so the jump at a stopping time
-   of an adapted càdlàg process with integrable supremum is integrable
+   `‖jumpAt M S‖ ≤ 2 sup_t ‖M_t‖` for càdlàg `M` (`enorm_jumpAt_le`), so the jump at an arbitrary
+   stopping time of an adapted càdlàg process with `E sup_t ‖M_t‖ < ∞`, the supremum over all
+   times, is integrable (integrability of the suprema on bounded intervals does not suffice)
    (`StronglyAdapted.integrable_jumpAt`).
 3. *API of `singleJump`.* Values, norm bound `‖ξ 1_{[[S, ∞[[}‖ ≤ ‖ξ‖`, additivity in `ξ`
    (`singleJump_apply`, `singleJump_of_le`, `singleJump_of_lt`, `singleJump_of_eq_top`,
@@ -3699,10 +3707,10 @@ conditional mean given `𝓕_{S−}` is a martingale. Values are in a Banach spa
    martingale.
 5. *Bounded predictable times.* On an index of the conventions, `P` finite, usual conditions: for a
    càdlàg martingale `M` and a predictable time `τ` with `τ ≤ t` on `{τ < ∞}`,
-   `E[ΔM_τ 1_{τ < ∞} | 𝓕_{τ−}] = 0`
-   (`MeasureTheory.Martingale.condExp_indicator_stoppedValue_jump`); the value of `M` at a stopping
-   time `τ ≤ t` on `{τ < ∞}` is integrable with the integral of `M_t` on every set of `𝓕_τ`
-   (`Martingale.setIntegral_indicator_stoppedValue_eq`).
+   `E[ΔM_τ 1_{τ < ∞} | 𝓕_{τ−}] = 0` (
+   `MeasureTheory.Martingale.condExp_indicator_stoppedValue_jump`); for a stopping time `τ ≤ t` on
+   `{τ < ∞}`, `M_τ 1_{τ < ∞}` is integrable and has the same integral as `M_t 1_{τ < ∞}` on every
+   set of `𝓕_τ` (`Martingale.setIntegral_indicator_stoppedValue_eq`).
 6. *Unbounded predictable times.* For a càdlàg martingale `M` with `E sup_t ‖M_t‖ < ∞` and a
    predictable time `S`, `E[1_B ΔM_S 1_{S < ∞}] = 0` for every `B ∈ 𝓕_{S−}` and
    `E[ΔM_S 1_{S < ∞} | 𝓕_{S−}] = 0` (`Martingale.setIntegral_jumpAt_eq_zero`,
@@ -3715,9 +3723,10 @@ conditional mean given `𝓕_{S−}` is a martingale. Values are in a Banach spa
    `Martingale.ae_forall_jump_eq_zero`): almost surely `ΔM_t = 0` for all `t`. On `ℕ`, a predictable
    martingale is almost surely constant (`Martingale.ae_forall_eq_of_isStronglyPredictable_nat`).
 
-**Route.** *Target 5.* `M_τ 1_{τ < ∞}` is `𝓕_τ`-measurable with the integrals of `M_t` on the sets
-of `𝓕_τ` (optional sampling at `τ ≤ t`, §2.1), hence its conditional expectation given
-`𝓕_{τ−} ⊆ 𝓕_τ` is that of `M_t`, which is `M_{τ−} 1_{τ < ∞}` by §4.4 target 7. *Target 6.* For a
+**Route.** *Target 5.* `M_τ 1_{τ < ∞}` is `𝓕_τ`-measurable with the integrals of `M_t 1_{τ < ∞}`
+on the sets of `𝓕_τ` (optional sampling at `τ ≤ t`, §2.1), hence its conditional expectation given
+`𝓕_{τ−} ⊆ 𝓕_τ` is that of `M_t 1_{τ < ∞}`, which is `M_{τ−} 1_{τ < ∞}` by §4.4 target 7.
+*Target 6.* For a
 cofinal increasing sequence of times `u_k`, the restriction of `S` to `{S ≤ u_k} ∈ 𝓕_{S−}` is a
 predictable time bounded by `u_k`; target 5 gives `E[1_B 1_{S ≤ u_k} ΔM_S] = 0`, and dominated
 convergence (the jump is dominated by `2 sup ‖M‖`) lets `k → ∞`. *Target 7.* Localize `M` by

@@ -19,9 +19,10 @@ Headline theorems:
   ∫ B(V, dX) is then a semimartingale vanishing at the initial time. It extends the elementary
   integral and is linear in V and in X. It commutes with stopping, has jumps B(V, ΔX), and is
   associative. It satisfies dominated convergence for real integrands dominated by an element of
-  L(X), and for vector integrands multiplied by bounded real processes. It equals the pathwise
-  Stieltjes integral when X has finite variation, and the isometric integral when X is a
-  square-integrable martingale. Every predictable process whose paths are bounded on bounded
+  L(X), and for vector integrands multiplied by bounded real processes. When X has finite
+  variation, it equals the pathwise Stieltjes integral on the integrands for which that integral
+  exists; when X is a square-integrable martingale, it equals the isometric integral on the
+  integrands square integrable for ⟨X⟩. Every predictable process whose paths are bounded on bounded
   intervals is in L(X), and on these integrands the integral is Métivier's continuous extension
   of the elementary integral with respect to a control process of X. Against a local martingale,
   the integral of a process bounded up to the times of a localizing sequence is a local
@@ -900,9 +901,10 @@ of §2.4 along a localizing sequence (Métivier 23.3). Hilbert values, index of 
    set `A` and an `m`-measurable version `g` of `E[‖f‖² | m]`, there is an `m`-measurable `ζ` with
    `E[1_A f + 1_{Aᶜ} ζ | m] = 0` and `E‖1_{Aᶜ} ζ‖² ≤ E[1_A g]` (`exists_centered_indicator_add`).
 3. *Monotone paths* (real nondecreasing `g` with `g_⊥ ≥ 0`): the jumps of `g` at finitely many
-   points `≤ b` sum to at most `g_b`, the jumps at distinct points strictly before `u` sum to at most
-   `sup_{s<u} g_s`, and without jumps `g_u ≤ sup_{s<u} g_s` and the values of `g` stopped at `τ`
-   are at most `sup_{s<τ} g_s` (`sum_ofReal_jump_le_of_monotone`, `tsum_ofReal_jump_le_iSup_lt`,
+   points `≤ b` sum to at most `g_b`, the jumps at distinct points strictly before `u` sum to at
+   most `sup_{s<u} g_s`, and, when `g_⊥ = 0` and `g` has no jumps, `g_u ≤ sup_{s<u} g_s` and the
+   values of `g` stopped at `τ` are at most `sup_{s<τ} g_s` (the empty supremum being `0`) (
+   `sum_ofReal_jump_le_of_monotone`, `tsum_ofReal_jump_le_iSup_lt`,
    `ofReal_le_iSup_lt_of_jump_eq_zero`, `iSup_ofReal_stopped_le_iSup_lt`,
    `sub_jump_nonneg_of_monotone`, `tsum_ite_lt_le_tsum`).
 4. **The modified predictable-jump part** (Métivier 19.5): for `M ∈ ℳ²`, a predictable `σ` and a
@@ -1296,17 +1298,16 @@ and the localizing times of the construction.
    `controlNormSq_le_of_le`, `controlNormSq_smul`, `controlNormSq_const_mul`,
    `controlNormSq_add_le`, `controlNormSq_sub_le`).
 5. **Localizing times.** The first time at which an adapted `[0, ∞]`-valued process with
-   nondecreasing right-continuous paths reaches `[c, ∞]` is a stopping time
-   (`isStoppingTime_hittingAfter_Ici`). For `A` adapted with nondecreasing right-continuous paths
-   and `V` progressively measurable, `t ↦ ∫_{(⊥, t]} ‖V‖² dA` is adapted, and right-continuous
-   where finite (`measurable_lintegral_Ioc_stieltjesMeasureOfMono`,
+   nondecreasing right-continuous paths reaches `[c, ∞]` is a stopping time (
+   `isStoppingTime_hittingAfter_Ici`). For `A` adapted with nondecreasing right-continuous paths and
+   `V` progressively measurable, `t ↦ ∫_{(⊥, t]} ‖V‖² dA` is adapted, and right-continuous on every
+   path on which it is finite for every `t` (`measurable_lintegral_Ioc_stieltjesMeasureOfMono`,
    `isRightContinuous_lintegral_Ioc`). If moreover `∫_{(⊥, t]} ‖V‖² dA < ∞` for every `t` and `ω`,
    then: each `τ_k = controlTime A V k` is a stopping time (`isStoppingTime_controlTime`);
-   `τ_k ≤ t` iff `k ≤ controlBound A V t` (`controlTime_le_iff`); `τ_k` is nondecreasing in `k`
-   and every `t` is eventually `< τ_k` (`monotone_controlTime`, `exists_lt_controlTime`). Without
-   any hypothesis, `A_{τ_k−} ≤ k`, `∫_{(⊥, τ_k)} ‖V‖² dA ≤ k` and
-   `controlNormSq P A τ_k V ≤ k² P(Ω)` (`leftValue_controlTime_le`, `lintegral_controlTime_le`,
-   `controlNormSq_controlTime_le`).
+   `τ_k ≤ t` iff `k ≤ controlBound A V t` (`controlTime_le_iff`); `τ_k` is nondecreasing in `k` and
+   every `t` is eventually `< τ_k` (`monotone_controlTime`, `exists_lt_controlTime`). Without any
+   hypothesis, `A_{τ_k−} ≤ k`, `∫_{(⊥, τ_k)} ‖V‖² dA ≤ k` and `controlNormSq P A τ_k V ≤ k² P(Ω)` (
+   `leftValue_controlTime_le`, `lintegral_controlTime_le`, `controlNormSq_controlTime_le`).
 6. **Processes with finite variation** (Métivier, proof of 23.9). Let `F` and `G` be Banach
    spaces and `X` a process with finite variation (GeneralTheoryOfProcesses §4.2), `|X|` its
    variation process from `⊥`. For a strongly measurable path `v`,
@@ -1479,7 +1480,8 @@ the limit does not depend on the sequence nor on the control process, up to indi
    (`ae_tendstoUniformlyOn_of_controlNormSq_le`). For an approximating sequence, almost surely the
    convergence is uniform on `{t < τ_k}` for every `k` and pointwise for every `t`
    (`IsApproxSeq.ae_tendstoUniformlyOn`, `IsApproxSeq.ae_tendsto`).
-4. **Independence of the choices** (Métivier 24.1, Lemmas 2 and 3). If `Wₙ ●[B] X → Y` and
+4. **Independence of the choices** (Métivier 24.1, Lemmas 2 and 3). Let `X` be as in target 3,
+   with right-continuous paths and strongly measurable values. If `Wₙ ●[B] X → Y` and
    `W'ₙ ●[B] X → Y'` almost surely on `{t < τ}` and `controlNormSq P A τ (Wₙ − W'ₙ) → 0`, then
    `Y = Y'` on `{t < τ}` almost surely (`ae_eq_of_tendsto_controlNormSq`). Two approximating
    sequences for any two control processes give indistinguishable limits (`IsApproxSeq.ae_eq`,
@@ -1505,7 +1507,8 @@ the limit does not depend on the sequence nor on the control process, up to indi
 6. **The integrable processes.** For any `A`: simple processes, constants and bounded predictable
    processes are integrable with respect to `A`; integrability passes to predictable processes
    dominated by an integrable one, to norms, sums, scalar multiples, negatives and differences, to
-   `cA` for `c ≥ 0`, and from `A₁` and `A₂` to `A₁ + A₂`
+   `cA` for `c ≥ 0`, and, when `A₁` and `A₂` have nondecreasing right-continuous paths, from `A₁`
+   and `A₂` to `A₁ + A₂`
    (`SimpleProcess.isControlIntegrable`, `IsControlIntegrable.const`, `.of_bound`,
    `.of_norm_le`, `.norm`, `.add`, `.smul`, `.neg`, `.sub`, `.const_mul_control`,
    `.add_control`). Locally bounded predictable processes are integrable with respect to every
@@ -1777,8 +1780,11 @@ An extension of the elementary integral against `X` is a map from a set of predi
 to processes that agrees with the elementary integral on simple processes, is linear, respects
 indistinguishability and satisfies the dominated convergence theorem in ucp. The integral of §4.3
 is such an extension on the processes integrable with respect to a control process `A`, and it is
-the only one there (He–Wang–Yan IX §4). Conversely, an extension to the bounded predictable
-processes exists only for semimartingales (Bichteler–Dellacherie, Layer 6).
+the only one there (He–Wang–Yan IX §4). Conversely, for an adapted càdlàg real process with the
+multiplication, or a process with values in a separable Hilbert space with the dual integrands, an
+extension to the bounded predictable processes exists only for semimartingales
+(Bichteler–Dellacherie, §6.7). For a degenerate pairing such as `B = 0` the zero map is an
+extension against every `X`.
 
 **Definitions.**
 
@@ -3046,11 +3052,13 @@ does not suffice in infinite dimension (Métivier 23.15 and exercise E.10).
 
 ### 6.7 No extension beyond semimartingales
 
-An extension of the elementary integral with the dominated convergence theorem
-(`IsElementaryIntegralExtension`, §4.6) exists exactly for the semimartingales, as soon as its
-domain contains the constant processes: the integral cannot be extended to a larger class of
-integrators. The integral of §4.3 is such an extension for every semimartingale, unique on its
-domain (§4.6).
+An extension of the elementary integral with the dominated convergence theorem (
+`IsElementaryIntegralExtension`, §4.6) exists exactly for the semimartingales, as soon as its domain
+contains the constant processes, for adapted càdlàg real processes with the multiplication (target
+2) and for processes with values in a separable Hilbert space with the dual integrands (target 3):
+for these pairings the integral cannot be extended to a larger class of integrators. For a
+degenerate pairing such as `B = 0`, the zero map is an extension against every `X`. The integral of
+§4.3 is such an extension for every semimartingale, unique on its domain (§4.6).
 
 **Targets.**
 
@@ -3337,8 +3345,8 @@ are orthogonal, so `V` is integrable with respect to the control process of §6.
 real integrands, but `∫ V dX = ∑_k c_k a_k e_k 1_{t ≥ t_k}` is deterministic with infinite
 variation, not a semimartingale. Without the control for the real integrands: for independent
 Brownian motions `W^k` and `X = ∑_k ∫ σ_k dW^k e_k`, where at each time `t`, `σ_k(t)² = f(t)/N(t)`
-for `N(t)` indices `k` and `0` otherwise, `∫ f/N dt` is a control process of `X` for the dual
-integrands, while `V ∈ L(X)` requires `∫ V² f dt < ∞`.
+for `N(t)` indices `k` and `0` otherwise, `1 + 4∫ f/N dt` is a control process of `X` for the
+dual integrands (Doob's inequality and §4.2 target 2), while `V ∈ L(X)` requires `∫ V² f dt < ∞`.
 
 *Needs:* §4.3, §4.4, §5.1, §5.2, §5.3, §5.4, §5.5, §6.6, §7.2.
 
@@ -3994,32 +4002,32 @@ times. "Continuous" means without jumps, as in the conventions; on ℕ the conti
 
 **Route.** Target 1: pathwise convergence of `Σ_d ⟪ΔX_d, ΔA_d⟫` to `Σ_s ⟪ΔX_s, ΔA_s⟫` (§8.1) and
 Riemann sums of the covariation (§8.2). Target 2: the jumps of `[X]` are `‖ΔX‖²` and, for a
-nondecreasing right-continuous path, the jumps in `(s, t]` sum to at most the increment (§8.1);
-then `[X] = [N] + 2[N, A] + [A]` and target 1. Target 3: for `L ∈ ℳ²` without jumps, `[L, K] = 0`
-by target 1, so `⟪L, K⟫ − ⟪L_⊥, K_⊥⟫ = ∫⟪L₋, dK⟫ + ∫⟪K₋, dL⟫` is a locally square-integrable
-martingale (§8.1) and `E⟪L_t, K_t⟫ = 0` after localization. Target 4: two decompositions differ by
-a locally square-integrable martingale of finite variation, whose continuous part vanishes by
-target 3, and continuous parts are additive. Target 5: `‖A‖² − ‖A_⊥‖² − [A] = 2∫⟪A₋, dA⟫` is a
-local martingale vanishing at `⊥`; localize and pass to the limit by dominated convergence for
-`‖A‖²` (Doob's inequality) and monotone convergence for `[A]`. Target 6: at a predictable time
-`S`, test against the centered single jump `ξ 1_{[[S, ∞[[}` with `ξ` the truncation of `ΔR_S`
-(§2.5); at a totally inaccessible `T`, against the compensated single jump `ξ 1_{[[T, ∞[[} − Ã`,
-whose compensator `Ã` is continuous (GeneralTheoryOfProcesses §4.8), with
-`E⟪R_t, C_t⟫ = E[R, C]_t = E[⟪ΔR_T, ξ⟫; T ≤ t]` by targets 1 and 5; the jumps of `R` are exhausted
-by predictable and totally inaccessible times (GeneralTheoryOfProcesses §1.11). Target 7: the
-orthogonal complement of the closure of the finite-variation martingales in `ℳ²_d` consists of
-martingales without jumps (target 6), hence is `0`; the continuous nondecreasing process
-`D = [K] − Σ‖ΔK‖²` is unchanged when a martingale `C` of finite variation is subtracted from `K`
-(target 2), and `E D_t ≤ E[K − C]_t ≤ ‖K − C‖²_{ℳ²}` (target 5). Target 8: with `M = Mᶜ + Mᵈ`,
-`[M] − Σ‖ΔM‖²` is continuous and nondecreasing and makes `‖Mᶜ‖² − ([M] − Σ‖ΔM‖²)` a local
-martingale, since `[Mᵈ] = Σ‖ΔMᵈ‖²` and `⟪Mᶜ, Mᵈ⟫` is a martingale; uniqueness of the
-Doob–Meyer decomposition (GeneralTheoryOfProcesses §3.3) identifies it with `⟨Mᶜ⟩`. The
-martingale `‖M_⊥‖² + 2∫⟪M₋, dM⟫` is dominated on `[⊥, t]` by `sup‖M‖² + [M]_t`, hence a true
-martingale. The locally square-integrable case follows by localization and locality of `[·]`
-(§8.2), and target 9 from target 2 with a decomposition `X = X_⊥ + N + A` (§3.1). Target 11: `C`
-is the orthogonal projection of `M` onto the closure of the martingales of finite variation
-vanishing at `⊥` and jumping only on the graph of `T`; limits of these jump only on that graph and
-are purely discontinuous, and `M − C`, orthogonal to them, does not jump at `T` by target 6. The decomposition
+nondecreasing right-continuous path, the jumps in `(s, t]` sum to at most the increment (§8.1); then
+`[X] = [N] + 2[N, A] + [A]` and target 1. Target 3: for `L ∈ ℳ²` without jumps, `[L, K] = 0` by
+target 1, so `⟪L, K⟫ − ⟪L_⊥, K_⊥⟫ = ∫⟪L₋, dK⟫ + ∫⟪K₋, dL⟫` is a locally square-integrable martingale
+(§8.1) and `E⟪L_t, K_t⟫ = 0` after localization. Target 4: two decompositions differ by a locally
+square-integrable martingale of finite variation, whose continuous part vanishes by target 3, and
+continuous parts are additive. Target 5: `‖A‖² − ‖A_⊥‖² − [A] = 2∫⟪A₋, dA⟫` is a local martingale
+vanishing at `⊥`; localize and pass to the limit by dominated convergence for `‖A‖²` (Doob's
+inequality) and monotone convergence for `[A]`. Target 6: at a predictable time `S`, test against
+the centered single jump `ξ 1_{[[S, ∞[[}` with `ξ = ΔR_S`, which is square integrable and centered
+given `𝓕_{S−}` (§2.5; a truncation of `ΔR_S` would lose the centering); at a totally inaccessible
+`T`, against the compensated single jump `ξ 1_{[[T, ∞[[} − Ã`, whose compensator `Ã` is continuous
+(GeneralTheoryOfProcesses §4.8), with `E⟪R_t, C_t⟫ = E[R, C]_t = E[⟪ΔR_T, ξ⟫; T ≤ t]` by targets 1
+and 5; the jumps of `R` are covered by the graphs of predictable and totally inaccessible times
+(GeneralTheoryOfProcesses §1.11). Target 7: the orthogonal complement of the closure of the
+finite-variation martingales in `ℳ²_d` consists of martingales without jumps (target 6), hence is
+`0`; the continuous nondecreasing process `D = [K] − Σ‖ΔK‖²` is unchanged when a martingale `C` of
+finite variation is subtracted from `K` (target 2), and `E D_t ≤ E[K − C]_t ≤ ‖K − C‖²_{ℳ²}` (target
+5). Target 8: with `M = Mᶜ + Mᵈ`, `[M] − Σ‖ΔM‖²` is continuous and nondecreasing and makes
+`‖Mᶜ‖² − ([M] − Σ‖ΔM‖²)` a local martingale, since `[Mᵈ] = Σ‖ΔMᵈ‖²` and `⟪Mᶜ, Mᵈ⟫` is a martingale;
+uniqueness of the Doob–Meyer decomposition (GeneralTheoryOfProcesses §3.3) identifies it with
+`⟨Mᶜ⟩`. The martingale `‖M_⊥‖² + 2∫⟪M₋, dM⟫` is dominated on `[⊥, t]` by `sup‖M‖² + [M]_t`, hence a
+true martingale. The locally square-integrable case follows by localization and locality of `[·]`
+(§8.2), and target 9 from target 2 with a decomposition `X = X_⊥ + N + A` (§3.1). Target 11: `C` is
+the orthogonal projection of `M` onto the closure of the martingales of finite variation vanishing
+at `⊥` and jumping only on the graph of `T`; limits of these jump only on that graph and are purely
+discontinuous, and `M − C`, orthogonal to them, does not jump at `T` by target 6. The decomposition
 exhausts the jumps of `M` by disjoint graphs (GeneralTheoryOfProcesses §1.11); the summands are
 pairwise orthogonal, the series converges, and the jumps of its sum are those of `M` (§2.5), so the
 difference with `Mᵈ` is purely discontinuous without jumps, hence `0`.
@@ -4162,7 +4170,7 @@ with `ℓ_N = L^{V_N}`, `h = [X]`, `k_N = [X − P_{V_N} X]`, whose almost sure 
 is target 2; the defects are antitone in `N`, which gives the almost sure convergence along the
 whole sequence. Target 6: approximate `[[X]]` by `L^{V_N}` in variation (target 5), where the
 Riemann sums converge (target 3); the error between `Y_{d⁻}(ΔX_d, ΔX_d)` and
-`Y_{d⁻}(P_V ΔX_d, P_V ΔX_d)` is bounded by target 1 by `C(2Σ‖ΔX_d‖²)^{1/2}(Σ‖P_{V^⊥}ΔX_d‖²)^{1/2} +
+`Y_{d⁻}(P_V ΔX_d, P_V ΔX_d)` is bounded by target 1 by `2C(Σ‖ΔX_d‖²)^{1/2}(Σ‖P_{V^⊥}ΔX_d‖²)^{1/2} +
 CΣ‖P_{V^⊥}ΔX_d‖²`, whose limit involves `[X − P_V X]_t`, small for large `N`; the Stieltjes
 integrals converge under convergence in variation (§8.1). Target 7: both sides of each identity
 are right-continuous limits in probability of the same Riemann sums (target 6 and §8.2), hence

@@ -97,6 +97,7 @@ theorem IsStoppingTime.ceil {ι Ω : Type*} [LinearOrder ι] {mΩ : MeasurableSp
 variable {ι Ω : Type*} [TopologicalSpace ι] [LinearOrder ι] [OrderTopology ι]
   {mΩ : MeasurableSpace Ω}
 
+-- Definition from brownian-motion, file `StochasticIntegral/ApproxSeq.lean`, by Kexing Ying.
 /-- Given a random time `τ`, a discrete approximation sequence `τn` of `τ` is a sequence of
 stopping times with countable range that converges to `τ` from above almost surely. -/
 @[ext]
@@ -115,6 +116,7 @@ structure DiscreteApproxSequence (𝓕 : Filtration ι mΩ) (τ : Ω → WithTop
   /-- The sequence converges to `τ` almost surely. -/
   tendsto : ∀ᵐ ω ∂μ, Tendsto (seq · ω) atTop (𝓝 (τ ω))
 
+-- Definition from brownian-motion, file `StochasticIntegral/ApproxSeq.lean`, by Kexing Ying.
 /-- A time index `ι` is said to be approximable if for any stopping time `τ` on `ι`, there exists
 a discrete approximation sequence of `τ`. -/
 class Approximable (𝓕 : Filtration ι mΩ) (μ : Measure Ω := by volume_tac) : Prop where
@@ -314,31 +316,44 @@ section StochasticIntervals
 
 variable {ι Ω E : Type*} {mΩ : MeasurableSpace Ω}
 
+-- Definition from brownian-motion, file `StochasticIntegral/StochasticInterval.lean`,
+-- by Raphael Coelho.
 /-- The closed stochastic interval `[[σ, τ]] = {(t, ω) | σ ω ≤ t ≤ τ ω}`. -/
 def stochIcc [Preorder ι] (σ τ : Ω → WithTop ι) : Set (ι × Ω) :=
   {p | σ p.2 ≤ p.1 ∧ p.1 ≤ τ p.2}
 
+-- Definition from brownian-motion, file `StochasticIntegral/StochasticInterval.lean`,
+-- by Raphael Coelho.
 /-- The right-open stochastic interval `[[σ, τ[[ = {(t, ω) | σ ω ≤ t < τ ω}`. -/
 def stochIco [Preorder ι] (σ τ : Ω → WithTop ι) : Set (ι × Ω) :=
   {p | σ p.2 ≤ p.1 ∧ p.1 < τ p.2}
 
+-- Definition from brownian-motion, file `StochasticIntegral/StochasticInterval.lean`,
+-- by Raphael Coelho.
 /-- The left-open stochastic interval `]]σ, τ]] = {(t, ω) | σ ω < t ≤ τ ω}`. -/
 def stochIoc [Preorder ι] (σ τ : Ω → WithTop ι) : Set (ι × Ω) :=
   {p | σ p.2 < p.1 ∧ p.1 ≤ τ p.2}
 
+-- Definition from brownian-motion, file `StochasticIntegral/StochasticInterval.lean`,
+-- by Raphael Coelho.
 /-- The open stochastic interval `]]σ, τ[[ = {(t, ω) | σ ω < t < τ ω}`. -/
 def stochIoo [Preorder ι] (σ τ : Ω → WithTop ι) : Set (ι × Ω) :=
   {p | σ p.2 < p.1 ∧ p.1 < τ p.2}
 
+-- Definition from brownian-motion, file `StochasticIntegral/StochasticInterval.lean`,
+-- by Raphael Coelho.
 /-- The graph of a random time `[[σ]] = {(t, ω) | t = σ ω}`. -/
 def stochGraph (σ : Ω → WithTop ι) : Set (ι × Ω) := {p | p.1 = σ p.2}
 
+-- Definition from brownian-motion, file `Auxiliary/StoppedProcess.lean`,
+-- by Rémy Degenne and Etienne Marion.
 /-- The process `1_{τ > ⊥} X^τ`: the process `X` stopped at `τ` and set to `0` where `τ = ⊥`. -/
 noncomputable def stopIndicator [LinearOrder ι] [OrderBot ι] [Zero E] (τ : Ω → WithTop ι)
     (X : ι → Ω → E) : ι → Ω → E :=
   stoppedProcess (fun i ↦ {ω | ⊥ < τ ω}.indicator (X i)) τ
 
 open scoped Classical in
+-- Definition from brownian-motion, file `Auxiliary/StoppedValue.lean`, by Etienne Marion.
 /-- The value of `X` at `τ`, where `X ⊤` is the limit process `𝓕.limitProcess X P`. -/
 noncomputable def Filtration.stoppedValue' [Preorder ι] [TopologicalSpace E] [Zero E]
     (X : ι → Ω → E) (τ : Ω → WithTop ι) (𝓕 : Filtration ι mΩ) (P : Measure Ω) (ω : Ω) : E :=
@@ -364,6 +379,8 @@ section Predictable
 
 variable {ι Ω : Type*} {mΩ : MeasurableSpace Ω}
 
+-- Definition from brownian-motion, file `StochasticIntegral/Predictable.lean`,
+-- by Kexing Ying, Greg Neustroev and Shehzad Hathi.
 /-- `leftStep s t` is the largest point of `insert ⊥ s` strictly below `t`, or `⊥` if there is
 none. -/
 def leftStep [LinearOrder ι] [OrderBot ι] (s : Finset ι) (t : ι) : ι :=
@@ -400,11 +417,15 @@ section PredictableTime
 variable {ι Ω E : Type*} {mΩ : MeasurableSpace Ω} [LinearOrder ι] [OrderBot ι]
   {𝓕 : Filtration ι mΩ} {τ : Ω → WithTop ι}
 
+-- Definition from brownian-motion, file `StochasticIntegral/PredictableTime.lean`,
+-- by Etienne Marion.
 /-- The σ-algebra `𝓕_{τ-}` of the strict past before `τ`. -/
 @[instance_reducible]
 def leftMeasurableSpace (𝓕 : Filtration ι mΩ) (τ : Ω → WithTop ι) : MeasurableSpace Ω :=
   𝓕 ⊥ ⊔ (MeasurableSpace.generateFrom {s | ∃ A t, MeasurableSet[𝓕 t] A ∧ s = A ∩ {ω | t < τ ω}})
 
+-- Definition from brownian-motion, file `StochasticIntegral/PredictableTime.lean`,
+-- by Etienne Marion.
 /-- A predictable time is a random time `τ` such that `[[τ, ∞[[` is a predictable set. -/
 def IsPredictableTime (𝓕 : Filtration ι mΩ) (τ : Ω → WithTop ι) : Prop :=
   MeasurableSet[𝓕.predictable] (stochIco τ (fun _ ↦ ⊤))
@@ -664,6 +685,8 @@ section Accessible
 
 variable {ι Ω : Type*} {mΩ : MeasurableSpace Ω} [LinearOrder ι] [OrderBot ι]
 
+-- Definition from brownian-motion, file `StochasticIntegral/PredictableTime.lean`,
+-- by Etienne Marion.
 /-- An accessible time: a stopping time whose graph is covered by the graphs of countably many
 predictable times. -/
 structure IsAccessibleTime (𝓕 : Filtration ι mΩ) (τ : Ω → WithTop ι) : Prop where
@@ -671,6 +694,8 @@ structure IsAccessibleTime (𝓕 : Filtration ι mΩ) (τ : Ω → WithTop ι) :
   stochIco_subset : ∃ σ : ℕ → Ω → WithTop ι,
     (∀ n, IsPredictableTime 𝓕 (σ n)) ∧ stochGraph τ ⊆ ⋃ n, stochGraph (σ n)
 
+-- Definition from brownian-motion, file `StochasticIntegral/PredictableTime.lean`,
+-- by Etienne Marion.
 /-- A totally inaccessible time: a stopping time `τ` with `P(σ = τ < ⊤) = 0` for every predictable
 time `σ`. -/
 structure IsTotallyInaccessibleTime (𝓕 : Filtration ι mΩ) (τ : Ω → WithTop ι) (P : Measure Ω) :
