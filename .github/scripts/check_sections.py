@@ -16,17 +16,22 @@ kind:
     NO-NEEDS: path:line: <unit>                 no *Needs:* or *Prerequisites:* line (a sectionless
                                                 layer: neither one nor a Dependencies subsection)
     UNSECTIONED: path:line: <layer>: N characters   a layer without sections longer than --layer-limit
+    SLUG: path:line: *slug*: <why>             a slug in italics in a statement of dependency that no unit
+                                                of the README defines: it creates no need (a slug that more
+                                                than one unit defines is UNRESOLVED)
 
 A cycle is printed once per group of mutually reachable units with a member in a roadmap asked about:
 a shortest cycle of the group, with the README line of each edge. The edges `goals/cycle-exceptions.toml`
 sets aside are not followed. CYCLE, UNRESOLVED and HELD are errors; NO-NEEDS and UNSECTIONED are warnings
-unless `--strict`. The exit status is 1 when an error is printed, 2 on a usage error.
+unless `--strict`; SLUG is not an error, as a slug may name another roadmap's statement, except with
+`--base` when the slug named a unit of its README at REV: the change lost that need. The exit status
+is 1 when an error is printed, 2 on a usage error.
 
 With `--base REV`, a commit of the local repository, it reads the READMEs at REV as well and prints only
 the findings that are new in a README whose text differs from REV: a cycle group with a unit of such a
 README whose units were not all in one cycle group at REV; any other finding that REV did not have for the
-same unit (and reference or reason), line numbers aside. When a changed README loses a unit id that REV
-has, the READMEs that cite its roadmap are read too, and a reference of theirs to the lost id is new,
+same unit (and reference or reason), line numbers aside. When a changed README loses an id of a unit that
+REV has (its name, an alias in its heading's parenthesis, or an id of its range heading), the READMEs that cite its roadmap are read too, and a reference of theirs to the lost id is new,
 with the README that removed it named at the end of the line. A README the change deletes loses every id
 it had, and its roadmap's name is still read where it is cited; one moved to `Completed/` (the archived
 roadmap with its id) under the same directory name loses only the ids the archived README does not define,
@@ -54,9 +59,10 @@ from roadmap_ids import Ids, Unresolved
 ROOT = gg.ROOT
 SCRIPT = ".github/scripts/check_sections.py"
 LAYER_LIMIT = 8000
-KINDS = ("CYCLE", "UNRESOLVED", "HELD", "NO-NEEDS", "UNSECTIONED")
+KINDS = ("CYCLE", "UNRESOLVED", "HELD", "NO-NEEDS", "UNSECTIONED", "SLUG")
 ERRORS = {"CYCLE", "UNRESOLVED", "HELD"}
 LINE_IN_REASON = re.compile(r"\bline \d+")
+SLUG_REF = re.compile(r"\S+ \*(" + gu.SLUG + r")\* \(.*\)")
 
 
 @dataclasses.dataclass
@@ -102,10 +108,11 @@ def lettered_layers(rm: gu.Roadmap) -> list[tuple[gu.Unit, str]]:
     return out
 
 
-def findings(root: pathlib.Path, scope: set[str] | None, layer_limit: int, gone=()) -> list[Finding]:
+def findings(root: pathlib.Path, scope: set[str] | None, layer_limit: int, gone=(), slugs=None) -> list[Finding]:
     """The findings for the active roadmaps of the checkout at `root` whose directories are in `scope`
     (every active roadmap when None); a citation of a roadmap named in `gone` that the checkout lacks is
-    read, and unresolved."""
+    read, and unresolved. `slugs`, when given, is filled with each README's cited slugs that name one of its
+    units: roadmap directory -> slug -> the unit."""
     tree = gg.GoalTree(root, strict=False, gone=gone)
     active = sorted((rm for rm in tree.roadmaps.values() if not rm.completed and (scope is None or rm.rel in scope)),
                     key=lambda r: r.rel)
@@ -162,6 +169,17 @@ def findings(root: pathlib.Path, scope: set[str] | None, layer_limit: int, gone=
             out.append(Finding("UNSECTIONED", rm.rel, u.line,
                                f"UNSECTIONED: {readme(rm)}:{u.line}: {name}: {size} characters",
                                frozenset({name}), frozenset({rm.rel})))
+    for rm in active:
+        tree.refs(rm)
+        for line, name in rm.slug_misses:
+            out.append(Finding("SLUG", rm.rel, line, f"SLUG: {readme(rm)}:{line}: *{name}*: no unit of the README defines it",
+                               frozenset({name}), frozenset({rm.rel})))
+    if slugs is not None:
+        for rm in active:
+            for r in tree.refs(rm):
+                m = SLUG_REF.fullmatch(r.what)
+                if m and r.target is not None and r.target.roadmap is rm:
+                    slugs.setdefault(rm.rel, {})[m.group(1)] = slug.get(r.target, rm.name)
     merged: dict[str, Finding] = {}
     for f in out:
         if f.text in merged:
@@ -178,7 +196,7 @@ def readmes_at(root: pathlib.Path, top: str = gu.ROADMAP_DIR) -> dict[str, bytes
 
 
 def is_error(f: Finding, strict: bool, new_readmes: set[str] = frozenset()) -> bool:
-    return f.kind in ERRORS or strict or f.rel in new_readmes
+    return f.kind in ERRORS or f.kind != "SLUG" and (strict or f.rel in new_readmes)
 
 
 def summary(found: list[Finding], errors: int, what: str) -> str:
@@ -188,11 +206,11 @@ def summary(found: list[Finding], errors: int, what: str) -> str:
 
 
 def unit_ids(rel: str, data: bytes) -> set[str]:
-    """Each unit of the README as a citation from another roadmap names it (`Name §1.2`, `Name Layer 3`)."""
+    """Each id a citation from another roadmap resolves to a unit of the README (`Name §1.2`, `Name Layer 3`),
+    as `Roadmap.cited_ids` lists them."""
     name = rel.rsplit("/", 1)[-1]
     rm = gu.Roadmap(name, "", rel, data.decode("utf-8", "replace"), False)
-    keys = (rm.unit_name(u)[0] for u in rm.units().values())
-    return {f"{name} {gu.label_of(*k)}" for k in keys if k is not None}
+    return {f"{name} {gu.label_of(kind, ident)}" for kind, ident in rm.cited_ids()}
 
 
 def citing(now: dict[str, bytes], names: set[str]) -> set[str]:
@@ -234,10 +252,11 @@ def against(base: str, layer_limit: int, strict: bool, only: set[str] | None = N
         removed = {rel for rel in then if rel not in now and (only is None or rel in only)}
         archived = archived_as(old_root, removed)
         done_then = readmes_at(old_root, gu.COMPLETED_DIR) if only is None else {}
-        was = findings(old_root, touched - new_readmes, layer_limit) if touched - new_readmes else []
+        slugs_then: dict[str, dict] = {}
+        was = findings(old_root, touched - new_readmes, layer_limit, slugs=slugs_then) if touched - new_readmes else []
     completed = readmes_at(ROOT, gu.COMPLETED_DIR)
     done_changed = {rel for rel, data in done_then.items() if completed.get(rel) != data}
-    lost = {}                       # a unit REV has and the change removes or renumbers -> the README
+    lost = {}                       # an id REV has and the change removes or renumbers -> the README
     for rel in touched - new_readmes:
         lost.update(dict.fromkeys(unit_ids(rel, then[rel]) - unit_ids(rel, now[rel]), rel))
     for rel in removed:
@@ -265,7 +284,10 @@ def against(base: str, layer_limit: int, strict: bool, only: set[str] | None = N
                 new.append(f)
     errors = 0
     for f in new:
-        errors += is_error(f, strict, new_readmes)
+        named = sorted({slugs_then.get(f.rel, {}).get(k) for k in f.keys} - {None}) if f.kind == "SLUG" else []
+        if named:
+            f.text += f" (it named {', '.join(named)} at {base})"
+        errors += is_error(f, strict, new_readmes) or bool(named)
         print(f.text)
     changed = len(touched | removed | done_changed)
     print(summary(new, errors, f"new against {base} in {changed} changed README" + ("" if changed == 1 else "s")))

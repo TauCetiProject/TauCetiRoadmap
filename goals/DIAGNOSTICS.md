@@ -19,6 +19,10 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 - `SchemeAndStackFoundations.1.1a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:2738): unresolved reference ModularCurves §0E. Goals: GRH.
 - `SchemeAndStackFoundations.1.9a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:3153): unresolved reference ModularCurves §0C. Goals: GRH.
 - `ZerosOfLFunctions.8.7` (TauCetiRoadmap/ZerosOfLFunctions/README.md:2164): unresolved reference ZerosOfLFunctions §6.4b. Goals: GRH.
+- `IntegralLattices.Layer0` (TauCetiRoadmap/IntegralLattices/README.md:262): unresolved reference IntegralLattices §0A, unresolved reference IntegralLattices §0G. Goals: LMFDB.
+- `Rank24LatticeConstructions.3.1` (TauCetiRoadmap/Rank24LatticeConstructions/README.md:483): route choice Rank24LatticeConstructions §2.1 or Rank24LatticeConstructions §2.2. Goals: LMFDB.
+- `SchemeAndStackFoundations.1.1a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:2738): unresolved reference ModularCurves §0E. Goals: LMFDB.
+- `SchemeAndStackFoundations.1.9a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:3153): unresolved reference ModularCurves §0C. Goals: LMFDB.
 
 ## References that do not resolve
 
@@ -26,10 +30,12 @@ On a *Needs:* or *Prerequisites:* line or in a Dependencies subsection read for 
 names no unit of that roadmap, so the item is held until the README is corrected.
 
 - TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:5382: LocalFieldsRamification Layer 3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/IntegralLattices/README.md:281: IntegralLattices §0A: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/IntegralLattices/README.md:281: IntegralLattices §0G: in a heading or label, in a form the reader does not take as its definition. Goals: LMFDB.
 - TauCetiRoadmap/QuadraticFormInvariants/README.md:2106: QuadraticFormInvariants §2.8: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/RepresentationTheory/QuiverRepresentations/README.md:254: SemisimpleAlgebras Layer 1.5: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/SchemeAndStackFoundations/README.md:2844: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/SchemeAndStackFoundations/README.md:3219: ModularCurves §0C: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/SchemeAndStackFoundations/README.md:2844: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/SchemeAndStackFoundations/README.md:3219: ModularCurves §0C: mentioned in the README, never defined. Goals: GRH, LMFDB.
 - TauCetiRoadmap/ZerosOfLFunctions/README.md:2270: ZerosOfLFunctions §6.4b: mentioned in the README, never defined. Goals: GRH.
 
 ## Dependencies set aside
