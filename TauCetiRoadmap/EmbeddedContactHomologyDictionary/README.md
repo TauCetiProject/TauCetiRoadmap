@@ -913,10 +913,12 @@ a closed `J`-curve in the symplectization is constant.
 
 The relative adjunction formula `c_τ(C) = χ(C) + Q_τ(C) + w_τ(C) − 2δ(C)` for simple curves (Hut09,
 Proposition 4.9; HutLN (3.3)) rests on the asymptotic description of the ends. Here `δ(C) ≥ 0`
-counts the singular points of `C`, each weighted by the number of double points of a local
-perturbation of `C` to an immersion, the local intersection multiplicity of HeegaardFloer §4.6e. It
-is cited, not proved here. For simple `C`, the index inequality `ind(C) ≤ I(C) − 2δ(C)` (Hut09,
-Theorem 4.15; HutLN (3.8)) is also cited.
+counts the singular points of `C`, each weighted by the number of double points of a perturbation
+of `C` near it to a generic holomorphic immersion (Hut09, Proposition 4.9). This is the total
+algebraic singularity number of HeegaardFloer §4.6e, to which a critical branch contributes without
+meeting another branch: the cusp `z ↦ (z², z³)` contributes `1`. It is cited, not proved here.
+For simple `C`, the index inequality `ind(C) ≤ I(C) − 2δ(C)` (Hut09, Theorem 4.15; HutLN (3.8)) is
+also cited.
 
 **Checks.**
 
@@ -934,11 +936,11 @@ Theorem 4.15; HutLN (3.8)) is also cited.
 `Module.Dual.IsCylindricalComplexStructure.apply_apply_snd_nonneg`,
 `TauCeti.SmoothForm.omegaEnergyDensity_nonneg`, `TauCeti.SmoothForm.omegaEnergy_trivialCylinder`
 (the zero `ω`-energy of the trivial cylinder in the Checks); HeegaardFloer §4.6b (F2.6b), for the
-local notion of a somewhere injective point, and §4.6e (F2.6e), for the positive local intersection
-multiplicities of distinct simple `J`-branches that weight `δ(C)`. Their statements about closed
-curves are not used. SymplecticFieldTheory §1.2 (punctured maps and asymptotic markers) and §1.3
-(the end Stokes formula with positivity, and the exclusion of nonconstant closed components in the
-exact case), for the contact case.
+local notion of a somewhere injective point, and §4.6e (F2.6e), for the local contributions to the
+total algebraic singularity number `δ`, critical branches included, that make up `δ(C)`. Their
+statements about closed curves are not used. SymplecticFieldTheory §1.2 (punctured maps and
+asymptotic markers) and §1.3 (the end Stokes formula with positivity, and the exclusion of
+nonconstant closed components in the exact case), for the contact case.
 
 ### 4.2 Holomorphic currents and moduli spaces
 
@@ -1331,7 +1333,7 @@ following.
 - `F_h` is well defined because `H₂(S) = 0`, and it depends only on `[ζ]`: replacing `ζ` by
   `ζ + ∂D` changes the integral by `∫_D (ω − h*ω)`, which is `0` because `h` preserves the area
   form `ω` of `S` (CGH1 §3.3).
-- By the Wang sequence, `H₂(N) ≅ ker(h_* − 1 : H₁(S) → H₁(S))`. The torus `(ζ × [0, 1]) ∪ B`,
+- By the Wang sequence, `H₂(N) ≅ ker(h_* − 1 : H₁(S) → H₁(S))`. The 2-cycle `(ζ × [0, 1]) ∪ B`,
   oriented by `B`, represents the class over `[ζ]`, and `ω` integrates over it to `F_h(ζ)`, because
   `ι_{∂_t} ω = 0` kills the part `ζ × [0, 1]`.
 - If `ω = dα` on `N`, the flux vanishes, so the `ω`-area of a class in `H₂(N, γ, γ′)` depends only
@@ -1531,8 +1533,8 @@ Stated elsewhere and used here, not restated:
   boundary section, intersection numbers of neat surfaces with disjoint boundaries, push-offs and
   the gluing of pairs (SurfacesInFourManifolds §§1.1–1.2, 3.1–3.3, 4.1, 5.4, 6.1, 6.3), on which
   2.3 and 3.2 build admissible representatives and the relative intersection pairing;
-- almost complex foundations, somewhere injectivity and local intersection multiplicities of
-  holomorphic branches in dimension four (HeegaardFloer §§4.1, 4.6b, 4.6e);
+- almost complex foundations, somewhere injectivity and the local singularity numbers of
+  holomorphic curves in dimension four (HeegaardFloer §§4.1, 4.6b, 4.6e);
 - Novikov completion (MorseNovikov §1.1);
 - punctured maps into a contact symplectization, with asymptotic markers, their end Stokes formula
   and the exclusion of nonconstant closed components in the exact case (SymplecticFieldTheory
@@ -1740,9 +1742,10 @@ Not treated here:
 ### From TauCetiRoadmap.HeegaardFloer
 
 - §4.1 (F2.1): almost complex foundations (1.5). §4.6b (F2.6b): the local notion of a somewhere
-  injective point (4.1). §4.6e (F2.6e): positive local intersection multiplicities of distinct
-  simple `J`-branches, which weight the singularity count `δ(C)` (4.1). Their statements about
-  closed curves are not used. §3.4 (F1.4) is compared in the Conventions, not consumed.
+  injective point (4.1). §4.6e (F2.6e): the local contributions to the total algebraic singularity
+  number `δ`, critical branches included, which make up the singularity count `δ(C)` (4.1). Their
+  statements about closed curves are not used. §3.4 (F1.4) is compared in the Conventions, not
+  consumed.
 
 ### From TauCetiRoadmap.MorseNovikov
 
