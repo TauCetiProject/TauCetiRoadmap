@@ -13,12 +13,12 @@ public import TauCeti.Computability.SingleOracle.Code
 `README.md` is the definitive specification. This file states suggested target signatures for
 the headline definitions and theorems against the pinned Mathlib and Tau Ceti, together with six
 proved semantic characterizations (`satisfies_*Instance` and `satisfies_WKL`) serving as sanity
-checks that the syntactic axiom schemes match `README.md`. Every definition below has a real
-body, and `sorry` marks target theorems only.
+checks that the syntactic axiom schemes match `README.md`. Private helper lemmas (`realize_*` and
+`model_*`) and anonymous notation/algebraic instances support those syntactic definitions and
+sanity checks. Every definition below has a real body, and `sorry` marks target theorems only.
 
-Several Summary headlines are left out of this file where their intermediate carriers are not
-declared here:
-- closure under primitive recursion (needs the recursion / course-of-values operator API);
+One Summary headline is left out of this file where its intermediate carriers are not declared
+here:
 - the Archimedean ordered-field axioms on `CodedReal` (needs coded `+`, `-`, `·`, `⁻¹`).
 
 Monadic second-order syntax (`SecondOrder.BoundedFormula L`, `Formula L`, `BareFormula L`,
@@ -291,23 +291,6 @@ instance {N : Type w} {M : Model N} : SetLike (CodedSet M) N where
     cases Y
     simp only [CodedSet.mk.injEq]
     exact h
-
-namespace CodedSet
-
-variable {N : Type w} {M : Model N}
-
-@[ext] theorem ext {X Y : CodedSet M} (h : ∀ x : N, x ∈ X ↔ x ∈ Y) : X = Y :=
-  SetLike.ext h
-
-@[simp] theorem mem_mk {s : Set N} {h : s ∈ M.sets} {x : N} :
-    x ∈ (⟨s, h⟩ : CodedSet M) ↔ x ∈ s :=
-  Iff.rfl
-
-@[simp] theorem coe_mk (s : Set N) (h : s ∈ M.sets) :
-    ((⟨s, h⟩ : CodedSet M) : Set N) = s :=
-  rfl
-
-end CodedSet
 
 namespace BoundedFormula
 
@@ -1265,9 +1248,10 @@ theorem isTuringIdeal_REC : IsTuringIdeal REC := by
 theorem REC_subset_of_isTuringIdeal {S : Set (Set ℕ)} (hS : IsTuringIdeal S) : REC ⊆ S := by
   sorry
 
-/-- A **tree** on `α` represented via `List α`: downward closed under prefix. -/
+/-- A **tree** on `α` represented via `List α`, defined as membership in Mathlib's
+`Descriptive.tree α` (downward closure under prefix). -/
 def IsTree {α : Type*} (T : Set (List α)) : Prop :=
-  ∀ {σ τ : List α}, τ <+: σ → σ ∈ T → τ ∈ T
+  T ∈ Descriptive.tree α
 
 /-- An infinite tree on `α`. -/
 def IsInfiniteTree {α : Type*} (T : Set (List α)) : Prop :=
@@ -1292,10 +1276,6 @@ abbrev IsBinaryTree : Set (List Bool) → Prop :=
 /-- An infinite binary tree. -/
 abbrev IsInfiniteBinaryTree : Set (List Bool) → Prop :=
   IsInfiniteTree
-
-/-- A tree on `ℕ` represented via `List ℕ`. -/
-abbrev IsNatTree : Set (List ℕ) → Prop :=
-  IsTree
 
 /-- An infinite path `f : ℕ → ℕ` through a tree `T ⊆ List ℕ`. -/
 abbrev IsNatPath : (ℕ → ℕ) → Set (List ℕ) → Prop :=
@@ -1624,23 +1604,23 @@ def IsNatSeq {M : Model N} (g : CodedSet M) : Prop :=
   (∀ p ∈ g, ∃ i j : N, p = L2.pair i j) ∧
   ∀ i : N, ∃! j : N, L2.pair i j ∈ g
 
-/-- `T : CodedSet M` is a coded tree in `N^{<N}` [S, III.7.1]. -/
+/-- `T : CodedSet M` is a coded tree in `N^{<N}` [S, I.6.5, III.7.1]. -/
 def IsNatTree {M : Model N} (T : CodedSet M) : Prop :=
   (∀ s ∈ T, ∃ l : N, L2.IsSeqCode s l) ∧
   (∀ s t : N, t ∈ T → L2.IsSeqPrefix s t → s ∈ T)
 
-/-- `T : CodedSet M` is an infinite coded tree in `N^{<N}` [S, III.7.1]. -/
+/-- `T : CodedSet M` is an infinite coded tree in `N^{<N}` [S, I.6.5, III.7.1]. -/
 def IsInfiniteNatTree {M : Model N} (T : CodedSet M) : Prop :=
   T.IsNatTree ∧ ∀ k : N, ∃ s ∈ T, L2.IsSeqCode s k
 
 /-- `T : CodedSet M` is finitely branching inside `M`: every node `s ∈ T` has bounded child
-labels [S, III.7.1]. -/
+labels [S, I.6.5, III.7.1]. -/
 def IsFinitelyBranchingTree {M : Model N} (T : CodedSet M) : Prop :=
   T.IsNatTree ∧
   ∀ s ∈ T, ∀ l : N, L2.IsSeqCode s l →
     ∃ b : N, ∀ j s' : N, s' ∈ T → L2.ExtendsSeq s l j s' → L2.lt j b
 
-/-- `f : CodedSet M` codes an infinite path through coded tree `T` in `M` [S, III.7.1]. -/
+/-- `f : CodedSet M` codes an infinite path through coded tree `T` in `M` [S, I.6.5, III.7.1]. -/
 def IsNatPath {M : Model N} (f T : CodedSet M) : Prop :=
   f.IsNatSeq ∧
   (∀ k : N, ∃ s ∈ T, L2.IsSeqCode s k ∧ ∀ i j : N, L2.lt i k → (L2.pair i j ∈ f ↔ L2.SeqAt s i j))
@@ -1707,16 +1687,6 @@ def WKL : SecondOrder.Sentence L2 :=
 def WKL0 : SecondOrder.Theory L2 :=
   RCA0 ∪ {WKL}
 
-/-- Every model of `WKL₀` is a model of `RCA₀`. -/
-theorem models_RCA0_of_models_WKL0 {N : Type w} [L2.Structure N] {M : SecondOrder.Model N}
-    (hM : M ⊨ WKL0) : M ⊨ RCA0 :=
-  SecondOrder.Theory.Model.mono hM Set.subset_union_left
-
-/-- Typeclass projection for the syntactic subtheory inclusion `RCA₀ ⊆ WKL₀`. -/
-instance instModelRCA0OfModelWKL0 {N : Type w} [L2.Structure N] {M : SecondOrder.Model N}
-    [hM : M ⊨ WKL0] : M ⊨ RCA0 :=
-  models_RCA0_of_models_WKL0 hM
-
 /-- Semantic characterization of the syntactic sentence `WKL` in `M`. -/
 theorem SecondOrder.Model.satisfies_WKL {N : Type w} [L2.Structure N] (M : Model N) :
     M ⊨ WKL ↔ M.ModelsWKL := by
@@ -1739,11 +1709,6 @@ theorem SecondOrder.Model.satisfies_WKL {N : Type w} [L2.Structure N] (M : Model
   · obtain ⟨s, hs, hlen, hseq⟩ := hpath k
     exact ⟨s, hs, hlen, fun i hlt j => hseq i j hlt⟩
 
-/-- A model satisfies `WKL₀` iff it satisfies `RCA₀` and `ModelsWKL`. -/
-theorem SecondOrder.Model.models_WKL0_iff {N : Type w} [L2.Structure N] (M : Model N) :
-    M ⊨ WKL0 ↔ M ⊨ RCA0 ∧ M.ModelsWKL := by
-  rw [WKL0, Theory.model_union_iff, Theory.model_singleton_iff, satisfies_WKL]
-
 end WKLTheory
 
 section Layer2And3
@@ -1765,6 +1730,17 @@ theorem existsUnique_seqCode {N : Type w} [L2.Structure N]
     (hf : ∀ i : N, L2.lt i l → ∃! j : N, L2.pair i j ∈ f) :
     ∃! s : N, L2.IsSeqCode s l ∧
       ∀ i j : N, L2.lt i l → (L2.SeqAt s i j ↔ L2.pair i j ∈ f) := by
+  sorry
+
+/-- Closure under primitive recursion in `M ⊨ RCA₀`: given a universal domain `U`, a coded
+parameter domain `P`, and coded functions `f` on `P` and `g` on `U × P`, there is a coded
+function `h` on `U × P` satisfying `h(0, n) = f(n)` and `h(m + 1, n) = g((h(m, n), m), n)`
+[S, II.3.4]. -/
+theorem exists_primrec {N : Type w} [L2.Structure N] {M : SecondOrder.Model N} [M ⊨ RCA0]
+    (U P : SecondOrder.CodedSet M) (hU : ∀ x : N, x ∈ U) (f : N → N) (g : N → N → N)
+    (hf : M.IsCodedFun P f) (hg : M.IsCodedFun2 U P g) :
+    ∃ h : N → N → N, M.IsCodedFun2 U P h ∧ ∀ n ∈ P, h L2.zero n = f n ∧
+      ∀ m : N, h (L2.add m L2.one) n = g (L2.pair (h m n) m) n := by
   sorry
 
 /-- Bounded `Σ⁰₁` comprehension in `M ⊨ RCA₀`: for every `Σ⁰₁` formula `φ(x)` with parameters
@@ -1859,12 +1835,6 @@ def IsDNC2 (X : Set ℕ) (f : ℕ → Bool) : Prop :=
   ∀ c : TauCeti.Oracle.Single.Code,
     TauCeti.Oracle.Single.Code.eval X.oracle c c.encodeCode ≠
       Part.some (if f c.encodeCode then 1 else 0)
-
-/-- `f : ℕ → Bool` is `P`-computable iff its coded path set `pathSet f` is Turing reducible to
-`P`. -/
-theorem computableIn_iff_turingReducible_pathSet (P : Set ℕ) (f : ℕ → Bool) :
-    ComputableIn {P.oracle} f ↔ TuringReducible (pathSet f).oracle P.oracle := by
-  sorry
 
 /-- `P` is PA over `X` iff `P` computes a 2-valued `X`-DNC function [DM, Thm. 2.8.25]. -/
 theorem isPAOver_iff_exists_computableIn_DNC2 (P X : Set ℕ) :
@@ -1967,10 +1937,6 @@ def RatDistLeInv (q₁ q₂ p : N) : Prop :=
 /-- Canonical constant coded real set `{pair k q | k : N}`. -/
 def realRatSet (q : N) : Set N :=
   { u | ∃ k : N, u = L2.pair k q }
-
-/-- Canonical coded real `0` set. -/
-def realZeroSet : Set N :=
-  L2.realRatSet (L2.pair (L2.pair L2.zero L2.zero) L2.one)
 
 /-- Canonical coded real `1` set. -/
 def realOneSet : Set N :=

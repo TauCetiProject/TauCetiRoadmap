@@ -23,7 +23,7 @@ Each layer is labelled `Layer 0`, …, `Layer 4`, and its numbered subsections `
 ## Conventions
 
 1. **Monadic `L₂` over Mathlib's `FirstOrder.Language`.** General monadic second-order formulas `SecondOrder.BoundedFormula L α β n s` (with free-variable specialization `Formula L α β`, parameter-free specialization `BareFormula L n s`, and closed `Sentence L` / `Theory L`) reuse `FirstOrder.Language.Term` (`L.Term` and Mathlib's `&` variable prefix) and extend `L` with equality `='`, membership `t ∈ X`, implication `⟹`, and number/set universal quantifiers `∀ⁿ`, `∀ˢ`, plus standard propositional connectives and existential quantifiers [S, I.2.1]. Arithmetic specializes `L` to `L2` (`0`, `1`, `+`, `·`, `<`), with `L2.numOfNat` interpreting standard numerals in arbitrary `[L2.Structure N]` and bounded number quantifiers `(∀ n < t)` and `(∃ n < t)` (`L2.bAllN`, `L2.bExN`) [S, II.1.1].
-2. **Extensional models, `CodedSet`, and Mathlib typeclasses.** A second-order model `SecondOrder.Model N` (independent of `L`) pairs a nonempty carrier `N : Type w` with a nonempty collection `sets : Set (Set N)` (`[S, I.2.2]`), keeping `N` unbundled like Mathlib's `FirstOrder.Language` structures so ω-models have carrier literally `ℕ` (using `L2.CompatibleArith` with scoped `instCompatibleArithNat` for standard arithmetic on `ℕ`). Formula satisfaction (`BoundedFormula.Realize`, `BareFormula.Realize`, `Sentence.Realize` `M ⊨ φ`, and theory satisfaction `M ⊨ T`) takes `M` and internal sets `CodedSet M` (`SetLike` with `x ∈ X` and extensionality) directly, avoiding ambient-subset leakage. Layer 4 packages coded reals `CodedReal M` (with `LE`/`LT` order relations and `Eq`/`Le`/`Lt`) and coded sequences of reals `CodedRealSeq M`. Inside `M ⊨ RCA₀`, algebraic Mathlib classes apply safely to `N`, coded reals (with field structure on the meta-level quotient by `CodedReal.Eq`), and coded algebraic carriers, whereas standard-`ℕ`/`Finset` Mathlib predicates (`Set.Infinite`, `Archimedean`, `WellFoundedLT`, `Module.Basis`) must NOT be used for internal notions (`CodedSet.Infinite` means unbounded in `N`, distinct from `Set.Infinite`).
+2. **Extensional models, `CodedSet`, and Mathlib typeclasses.** A second-order model `SecondOrder.Model N` (independent of `L`) pairs a nonempty carrier `N : Type w` with a nonempty collection `sets : Set (Set N)` (`[S, I.2.2]`), keeping `N` unbundled like Mathlib's `FirstOrder.Language` structures so ω-models have carrier literally `ℕ` (with `L2.CompatibleArith` matching standard arithmetic on `ℕ`). Formula satisfaction (`BoundedFormula.Realize`, `BareFormula.Realize`, `Sentence.Realize` `M ⊨ φ`, and theory satisfaction `M ⊨ T`) takes `M` and internal sets `CodedSet M` (`SetLike` with `x ∈ X` and extensionality) directly, avoiding ambient-subset leakage. Layer 4 packages coded reals `CodedReal M` (with `LE`/`LT` order and `Eq`/`Le`/`Lt`) and coded sequences of reals `CodedRealSeq M`. Inside `M ⊨ RCA₀`, algebraic Mathlib classes apply safely to `N`, coded reals (with field structure on the meta-level quotient by `CodedReal.Eq`), and coded algebraic carriers, whereas standard-`ℕ`/`Finset` Mathlib predicates (`Set.Infinite`, `Archimedean`, `WellFoundedLT`, `Module.Basis`) must NOT be used for internal notions (`CodedSet.Infinite` means unbounded in `N`, distinct from `Set.Infinite`).
 3. **No ambient-logic leakage.** All comprehension, induction, and separation axioms quantify strictly over syntactic `L₂`-formulas (allowing number and set parameters from `M`), never over arbitrary Lean predicates `|M| → Prop`. Quantifying over arbitrary `Prop`-valued predicates would collapse every subsystem to full second-order comprehension via Lean's `Classical.choice`.
 4. **Semantic consequence and one-sorted translation.** A theory `T` semantically entails `φ` (`Theory.Entails T φ`, `T.Entails φ`) when every extensional `L`-structure (fixed to `Type (max u₃ v₃)` matching Mathlib's `Theory.IsSatisfiable`, sound across universes because `Model` uses Henkin semantics with §0.4 downward Löwenheim–Skolem giving `Entails.realize`) satisfying `T` satisfies `φ`. A faithful translation sends two-sorted `(L2, M)` (or general `L`) to a one-sorted `FirstOrder.Language` with unary sort predicates `Num` and `Set`, importing Mathlib's Compactness and Löwenheim–Skolem theorems without reproving them for two-sorted syntax.
 5. **Basic arithmetic axioms.** `RCA₀` uses Simpson's eight basic axioms (`n + 1 ≠ 0`, `m + 1 = n + 1 → m = n`, `m + 0 = m`, `m + (n + 1) = (m + n) + 1`, `m · 0 = 0`, `m · (n + 1) = m · n + m`, `¬(m < 0)`, `m < n + 1 ↔ m < n ∨ m = n`) [S, I.2.4(i)], rather than taking all fourteen ordered-semiring axioms of `PA⁻` [DM, 5.3.2] as primitive; the remaining semiring and order laws are proved from `Σ⁰₀`-induction in Layer 2.
@@ -39,7 +39,7 @@ This layer sets up the object language `L₂`, its extensional semantics, the sy
 
 Define the monadic second-order language over `FirstOrder.Language` (`SecondOrder.BoundedFormula L α β n s`, `Formula L α β`, `BareFormula L n s`, `Sentence L`, `Theory L`, reusing `L.Term` and Mathlib's `&` prefix, with `⊥`, `='`, relations, membership `.mem`/`.bdMem`, implication `⟹`, universal quantifiers `∀ⁿ`, `∀ˢ`, and derived connectives and existential quantifiers `∼`, `⊓`, `⊔`, `⇔`, `∃ⁿ`, `∃ˢ`), embeddings of first-order formulas, sentences, and theories into second-order syntax, and language-homomorphism actions on second-order formulas and theories. Specialize to the language `L2` of arithmetic (`0`, `1`, `+`, `·`, `<`, with finite symbol signature, `L2.numOfNat` for standard numerals, and bounded number quantifiers `L2.bAllN` and `L2.bExN`) [S, I.2.1, II.1.1], and define variable-management combinators (relabeling, free and bound variable substitution `substBoundN`, `substLast`, `substLastShift`, `renameS`, `liftS`, `SecondOrder.Term.lift1` and `SecondOrder.Term.liftEnd`, and universal/existential closures `allsN`, `allsS`, `alls`, etc.) together with structural realization lemmas.
 
-Define universe-polymorphic extensional models `SecondOrder.Model N` (`N : Type w`, `sets : Set (Set N)`) [S, I.2.2], the `SetLike` internal-set wrapper `CodedSet M`, and unified satisfaction over `[L.Structure N]` (`BoundedFormula.Realize`, `BareFormula.Realize`, `Sentence.Realize` `M ⊨ φ`), theory satisfaction (`Theory.Model`, `M ⊨ T`, `[M ⊨ T]`), satisfiability (`Theory.IsSatisfiable`, `Theory.Model.isSatisfiable`), and semantic consequence (`Theory.Entails`, `Theory.EntailsTheory`, `Theory.Entails.realize`), together with `L2.CompatibleArith`, `instCompatibleArithNat`, the ω-model constructor `omegaModel S hS` for nonempty `S : Set (Set ℕ)`, and `stdModel := omegaModel Set.univ ⟨∅, Set.mem_univ _⟩`. Prove weakening/substitution/closure lemmas for `Realize`, first-order embedding and language-homomorphism compatibility, and structural set extensionality (`SetLike.ext`).
+Define universe-polymorphic extensional models `SecondOrder.Model N` (`N : Type w`, `sets : Set (Set N)`) [S, I.2.2], the `SetLike` internal-set wrapper `CodedSet M`, and unified satisfaction over `[L.Structure N]` (`BoundedFormula.Realize`, `BareFormula.Realize`, `Sentence.Realize` `M ⊨ φ`), theory satisfaction (`Theory.Model`, `M ⊨ T`, `[M ⊨ T]`), satisfiability (`Theory.IsSatisfiable`, `Theory.Model.isSatisfiable`), and semantic consequence (`Theory.Entails`, `Theory.EntailsTheory`, `Theory.Entails.realize`), together with `L2.CompatibleArith`, the ω-model constructor `omegaModel S hS` for nonempty `S : Set (Set ℕ)`, and `stdModel := omegaModel Set.univ ⟨∅, Set.mem_univ _⟩`. Prove weakening/substitution/closure lemmas for `Realize`, first-order embedding and language-homomorphism compatibility, and structural set extensionality.
 
 *Needs:* Mathlib `FirstOrder.Language`, `FirstOrder.Language.Term`, `FirstOrder.Language.Structure` (`Mathlib.ModelTheory.Syntax`, `Semantics`), `Set`, `Fin`.
 
@@ -117,14 +117,14 @@ Define `IsTuringIdeal (S : Set (Set ℕ))` [S, II.1.7; DM, 4.6.1]: `S` is nonemp
 
 ### 1.2 Binary trees and Scott sets
 
-Represent trees on any index type `α` cleanly via `List α`: `IsTree (T : Set (List α))` means downward closure under `List.IsPrefix` (`τ <+: σ → σ ∈ T → τ ∈ T`), `IsInfiniteTree T` adds `T.Infinite`, `IsFinitelyBranching T` requires finitely many children per node, `IsPath (f : ℕ → α) (T : Set (List α))` (`∀ n, List.ofFn (fun i : Fin n => f i) ∈ T`), and `encodeTree [Encodable α] T := Encodable.encode '' T`, with `Bool` and `ℕ` specializations (`IsBinaryTree`, `IsInfiniteBinaryTree`, `IsNatTree`, `IsNatPath`, `encodeNatTree`).
+Represent trees on any index type `α` cleanly via `List α` using Mathlib's `Descriptive.tree α` (`IsTree (T : Set (List α)) := T ∈ Descriptive.tree α`, downward closure under `List.IsPrefix`), `IsInfiniteTree T` adds `T.Infinite`, `IsFinitelyBranching T` requires finitely many children per node, `IsPath (f : ℕ → α) (T : Set (List α))` (`∀ n, List.ofFn (fun i : Fin n => f i) ∈ T`), and `encodeTree [Encodable α] T := Encodable.encode '' T`, with `Bool` and `ℕ` specializations (`IsBinaryTree`, `IsInfiniteBinaryTree`, `IsNatPath`, `encodeNatTree`).
 
 Define `IsScottSet (S : Set (Set ℕ))`: `S` is a Turing ideal such that every infinite binary tree coded in `S` has a path coded in `S` [S, VIII.2; DM, 4.6.3]. Prove:
 
 - every Scott set is a Turing ideal;
 - `Set.univ` is a Scott set (`isScottSet_univ`).
 
-*Needs:* 1.1; Mathlib `Encodable`, `Primcodable`, `List.IsPrefix`.
+*Needs:* 1.1; Mathlib `Encodable`, `Primcodable`, `List.IsPrefix`, `Descriptive.tree`.
 
 ### 1.3 Jump ideals and ARITH
 
@@ -174,7 +174,7 @@ Develop divisibility (`m ∣ n`) and relative primality (`m₁` prime relative t
 
 In any `M ⊨ RCA₀`, define the `Σ⁰₀`-definable predicate `L2.IsSeqCode s l` (`Seq`, `N^{<N}`) of canonical Gödel-`β` codes of finite sequences: canonical finite-set codes of pairs `(i, j)` that are functional on `{0, …, l - 1}` (`L2.SeqAt s i j`, with unique sequence coding `existsUnique_seqCode`) [S, II.2.6]. Define concatenation `s ⌢ t`, single-element extension `s ⌢ ⟨n⟩` (`L2.ExtendsSeq`), strictly increasing sequences (`L2.IsIncSeq`), initial segment `s ⊆ t` (`L2.IsSeqPrefix`: `lh(s) ≤ lh(t) ∧ ∀ i < lh(s), s(i) = t(i)`), and verify that `L2.IsSeqCode`, `L2.SeqAt`, `L2.IsSeqPrefix`, and `s ⌢ ⟨n⟩ = t` are all `Σ⁰₀`-definable in `RCA₀` [S, II.2.6].
 
-Define `2^{<N}` (`L2.IsBinarySeqCode`: `IsSeqCode s l ∧ ∀ i < l, SeqAt s i j → j < 2`), total coded sequences (`CodedSet.IsNatSeq`: total coded functions `N → N`), coded trees `T ⊆ Seq` (`CodedSet.IsNatTree`, downward closed under `⊆`), binary trees `T ⊆ 2^{<N}` (`CodedSet.IsBinaryTree` / `CodedSet.IsInfiniteBinaryTree`), infinite coded trees (`CodedSet.IsInfiniteNatTree`: `∀ k ∃ s ∈ T, lh(s) = k`, noting that equivalence with `∀ k ∃ s ∈ T, s > k` holds for binary or `g`-bounded trees via bounded pigeonhole, fails for infinitely branching trees even in `ℕ` such as `{⟨⟩} ∪ {⟨n⟩ : n ∈ ℕ}`, and for finitely branching trees holds in `ℕ` yet can fail in `RCA₀` without `BΣ⁰₂`), finitely branching coded trees (`CodedSet.IsFinitelyBranchingTree`), and infinite paths (`CodedSet.IsNatPath` / binary `CodedSet.IsPath`: `f : N → N` with `∀ m, f[m] ∈ T`, where `f[m] = ⟨f(0), …, f(m - 1)⟩`) [S, I.6.5, I.10.1].
+Define `2^{<N}` (`L2.IsBinarySeqCode`: `IsSeqCode s l ∧ ∀ i < l, SeqAt s i j → j < 2`), total coded sequences (`CodedSet.IsNatSeq`: total coded functions `N → N`), coded trees `T ⊆ Seq` (`CodedSet.IsNatTree`, downward closed under `⊆`), binary trees `T ⊆ 2^{<N}` (`CodedSet.IsBinaryTree` / `CodedSet.IsInfiniteBinaryTree`), infinite coded trees (`CodedSet.IsInfiniteNatTree`: `∀ k ∃ s ∈ T, lh(s) = k`, noting that equivalence with `∀ k ∃ s ∈ T, s > k` holds for binary or `g`-bounded trees via bounded pigeonhole, fails for infinitely branching trees even in `ℕ` such as `{⟨⟩} ∪ {⟨n⟩ : n ∈ ℕ}`, and for finitely branching trees holds in `ℕ` yet can fail in `RCA₀` without `BΣ⁰₂`), finitely branching coded trees (`CodedSet.IsFinitelyBranchingTree`), and infinite paths (`CodedSet.IsNatPath` / binary `CodedSet.IsPath`: `f : N → N` with `∀ m, f[m] ∈ T`, where `f[m] = ⟨f(0), …, f(m - 1)⟩`) [S, I.6.5, I.10.1, III.7.1].
 
 *Needs:* 2.2.
 
@@ -183,7 +183,7 @@ Define `2^{<N}` (`L2.IsBinarySeqCode`: `IsSeqCode s l ∧ ∀ i < l, SeqAt s i j
 In any `M ⊨ RCA₀`, define Cartesian products `X × Y` (`Σ⁰₀`) and coded functions `f : X → Y` (`IsCodedFun`, `IsCodedFun2`) as functional graph sets `⊆ X × Y` (`[S, II.3.1]`), together with `k`-ary sequences `N^k`. Prove closure of `M.sets`-coded functions under:
 
 - composition (`g ∘ f : X → Z` [S, II.3.2]) and generalized composition;
-- primitive recursion (`h(0, n̄) = f(n̄)` and `h(m + 1, n̄) = g(h(m, n̄), m, n̄)` [S, II.3.4]), obtaining in particular total exponentiation `2^x` and factorial `k!`;
+- primitive recursion (`exists_primrec`: `h(0, n̄) = f(n̄)` and `h(m + 1, n̄) = g((h(m, n̄), m), n̄)` [S, II.3.4]), obtaining in particular total exponentiation `2^x` and factorial `k!`;
 - unbounded minimization for total parameter-witnessed functions (`∀ n̄ ∃ m, f(m, n̄) = 1 → ∃ g, g(n̄) = μm (f(m, n̄) = 1)` [S, II.3.5]).
 
 *Needs:* 2.3.
@@ -195,7 +195,7 @@ In any `M ⊨ RCA₀`, prove:
 - strictly increasing enumeration `p_X : N → N` of any infinite set `X ∈ M.sets` [S, II.3.6];
 - dichotomy for `Σ⁰₁` formulas `φ(n)`: either `{n | φ(n)}` is a finite set in `M.sets` or it is enumerated by a one-to-one function `f : N → N` in `M.sets` [S, II.3.7];
 - **bounded `Σ⁰₁` comprehension** (`exists_bounded_sigma01_set`): for any `Σ⁰₁` formula `φ(i)` and any `n` (or any coded finite set `F`), `{i < n | φ(i)}` exists in `M.sets` [S, II.3.9; DM, 5.5.11];
-- **`Π⁰₁` induction** (`models_pi01Ind`), **`Σ⁰₁` minimization** (`exists_least_sigma01`), **`Π⁰₁` minimization**, and **`Σ⁰₁` bounding** (`BΣ⁰₁`, `models_sigma01Bound`) [S, II.3.10; DM, 6.1.3, 6.1.5];
+- **`Π⁰₁` induction** (`models_pi01Ind`), **`Σ⁰₁` minimization** (`exists_least_sigma01`), **`Π⁰₁` minimization**, and **`Σ⁰₁` bounding** (`BΣ⁰₁`, `models_sigma01Bound`) [S, Cor. II.3.10, Ex. II.3.14; DM, §§6.1.3, 6.1.5];
 - **formalized Kleene normal form theorem**: for any `Σ⁰₁` formula `φ(X)` there is a `Σ⁰₀` formula `θ(s)` such that `RCA₀ ⊨ ∀ X, φ(X) ↔ ∃ m, θ(X[m])` [S, II.2.7].
 
 **Checks.**
@@ -205,7 +205,7 @@ In any `M ⊨ RCA₀`, prove:
 
 ### 2.6 The formal system WKL₀
 
-Express Weak König's Lemma as a single `L₂`-sentence `WKL` using the polymorphic `Σ⁰₀`-definable (`IsSigma00`) sequence and tree predicates `L2.betaMemFormula`..`L2.isSeqPrefixFormula` of `2.3`: every infinite subtree `T ⊆ 2^{<N}` has an infinite path `f : N → {0, 1}` [S, I.10.1; DM, 5.6.13]. Prove `Model.satisfies_WKL` and `Model.models_WKL0_iff`, define `WKL₀ := RCA₀ ∪ {WKL}` (`WKL0`), and prove `models_RCA0_of_models_WKL0` and `models_WKL0_of_models_ACA0`. Prove that `ACA₀ ⊨ WKL₀` [S, I.10.2; DM, 5.6.14(1)] by constructing the leftmost infinite path (`{s ∈ T | ∀ k ≥ lh(s), ∃ t ∈ T, lh(t) = k ∧ s ⊆ t}` exists by arithmetical comprehension, and primitive recursion selects the least `0`/`1` extension at each step).
+Express Weak König's Lemma as a single `L₂`-sentence `WKL` using the polymorphic `Σ⁰₀`-definable (`IsSigma00`) sequence and tree predicates `L2.betaMemFormula`..`L2.isSeqPrefixFormula` of `2.3`: every infinite subtree `T ⊆ 2^{<N}` has an infinite path `f : N → {0, 1}` [S, I.10.1; DM, 5.6.13]. Prove `Model.satisfies_WKL`, define `WKL₀ := RCA₀ ∪ {WKL}` (`WKL0`) (so every model of `WKL₀` satisfies `RCA₀` and `ModelsWKL`), and prove `models_WKL0_of_models_ACA0`. Prove that `ACA₀ ⊨ WKL₀` [S, I.10.2; DM, 5.6.14(1)] by constructing the leftmost infinite path (`{s ∈ T | ∀ k ≥ lh(s), ∃ t ∈ T, lh(t) = k ∧ s ⊆ t}` exists by arithmetical comprehension, and primitive recursion selects the least `0`/`1` extension at each step).
 
 *Needs:* 0.3, 2.3, 2.4.
 
@@ -230,7 +230,7 @@ Prove the exact correspondence between ω-structures and Layer 1's ideals:
 
 - **Definability bridge:** for any `X, Y : Set ℕ` and any `S` containing `Y`, `X` is c.e. in `Y` (`∃ c : TauCeti.Oracle.Single.Code, ∀ n, n ∈ X ↔ (Code.eval Y.oracle c n).Dom`, i.e., `TauCeti.ArithmeticalHierarchy.IsSigma Y 1 (· ∈ X)`) if and only if `X` is definable in `omegaModel S` by a `Σ⁰₁` formula with parameter `Y` [S, II.1.6], and `X ≤_T Y` (`TuringReducible X.oracle Y.oracle`) if and only if `X` is `Δ⁰₁`-definable in `omegaModel S` with parameter `Y` (using `ComputabilityTheory` `L0.2`, `L1.1`, and `L3.2` Post's theorem `isSigma_succ_iff_exists_recursiveIn_domain` / `isDelta_succ_mem_iff_turingReducible_iterate_jump`).
 - **`ω`-models of `RCA₀`:** `omegaModel S ⊨ RCA₀ ↔ IsTuringIdeal S`, and `recModel` (`REC`) is the unique minimum ω-model of `RCA₀` [S, II.1.7–II.1.8, VIII.1.4; DM, 5.5.3].
-- **`ω`-models of `WKL₀`:** `omegaModel S ⊨ WKL₀ ↔ IsScottSet S` (identifying coded binary trees in `omegaModel S` with `Set (List Bool)` via `2.3` and `1.2`) [DM, 4.6.3, 5.6.2].
+- **`ω`-models of `WKL₀`:** `omegaModel S ⊨ WKL₀ ↔ IsScottSet S` (identifying coded binary trees in `omegaModel S` with `Set (List Bool)` via `2.3` and `1.2`) [DM, Def. 4.6.3, §5.6.2].
 - **`ω`-models of `ACA₀`:** `omegaModel S ⊨ ACA₀ ↔ IsJumpIdeal S`, and `ARITH` is the unique minimum ω-model of `ACA₀` [S, VIII.1.11; DM, 5.6.3–5.6.4].
 
 *Needs:* 0.3, 1.1, 1.2, 1.3, 2.3, 2.6; ComputabilityTheory §0.2, §1.1, and §3.2.
@@ -239,11 +239,14 @@ Prove the exact correspondence between ω-structures and Layer 1's ideals:
 
 Develop the computability-theoretic tree and basis results needed for semantic separations and cone avoidance:
 
-- **Relativized Kleene's tree:** for any oracle `X : Set ℕ`, construct an infinite `X`-computable binary tree `T ⊆ List Bool` with no `X`-computable infinite path (`exists_infinite_binaryTree_no_computable_path`) [S, I.8.8, VIII.2.15; DM, 2.8.15], either from `ComputabilityTheory` `L5.1`'s computably inseparable c.e. sets (`TauCeti.diagonalFiber`) or via 2-valued `X`-DNC functions (`[DM, 2.8.14]`).
+- **Relativized Kleene's tree:** for any oracle `X : Set ℕ`, construct an infinite `X`-computable binary tree `T ⊆ List Bool` with no `X`-computable infinite path (`exists_infinite_binaryTree_no_computable_path`) [S, I.8.8, VIII.2.15; DM, 2.8.15], for `X = ∅` from `ComputabilityTheory` `L5.1`'s computably inseparable c.e. sets (`TauCeti.diagonalFiber`), and for general `X` via the tree of 2-valued `X`-DNC functions (or relativized inseparable `X`-c.e. sets `{e | Code.eval X.oracle e e = Part.some b}` over `TauCeti.Oracle.Single.Code`, [DM, 2.8.14]).
 - **Relativized Low Basis Theorem (Jockusch–Soare):** for any `X : Set ℕ` and any `X`-computable infinite binary tree `T ⊆ List Bool`, there is an infinite path `f ∈ [T]` whose coded set `Y` satisfies `(Y.join X).jump ≤_T X.jump` (in particular, for `X = ∅`, `Y.Low`) [S, VIII.2.16; DM, 2.8.18].
 - **Relativized Simultaneous Cone Avoidance Basis Theorem:** for any `X : Set ℕ` and countable family `C : ℕ → Set ℕ` with `∀ n, ¬ TuringReducible (C n).oracle X.oracle`, every `X`-computable infinite binary tree `T ⊆ List Bool` has an infinite path `f ∈ [T]` with `∀ n, ¬ TuringReducible (C n).oracle ((pathSet f).join X).oracle` (`cone_avoidance_basis_theorem`) [DM, Thm. 2.8.23, Cor. 2.8.24].
-- **PA degrees, 2-valued DNC functions, and Scott sets:** define `IsPAOver P X` (`P` computes a path through every infinite `X`-computable binary tree) and 2-valued `X`-DNC functions `IsDNC2 X f`, prove `computableIn_iff_turingReducible_pathSet` together with `isPAOver_iff_exists_computableIn_DNC2` and the equivalences to extending 2-valued partial `X`-computable functions and uniformly selecting a true `Π⁰₁(X)` disjunct [DM, Prop. 2.8.14, Thm. 2.8.25], and deduce the characterization of Scott sets via `2`-valued DNC functions / PA degrees relative to members of `S` [DM, 2.8.14, 4.6.3].
+- **PA degrees, 2-valued DNC functions, and Scott sets:** define `IsPAOver P X` (`P` computes a path through every infinite `X`-computable binary tree) and 2-valued `X`-DNC functions `IsDNC2 X f`, prove `isPAOver_iff_exists_computableIn_DNC2` and the equivalences to extending 2-valued partial `X`-computable functions and uniformly selecting a true `Π⁰₁(X)` disjunct [DM, Prop. 2.8.14, Thm. 2.8.25], and deduce the characterization of Scott sets via `2`-valued DNC functions / PA degrees relative to members of `S` [DM, 2.8.14, 4.6.3].
 - **Low Scott set construction:** by iterating and dovetailing the relativized low basis theorem (`[DM, 4.6.13, 5.6.14(3)]`), construct a Scott set `S` (hence `omegaModel S ⊨ WKL0`) such that every `X ∈ S` is low (`X.Low`) [S, VIII.2.18; DM, 5.6.14(3)].
+
+**Checks.**
+- For `f : ℕ → Bool`, `ComputableIn {P.oracle} f ↔ TuringReducible (pathSet f).oracle P.oracle` follows directly from `TauCeti.ArithmeticalHierarchy.isSigma_zero_mem_iff_turingReducible`.
 
 *Needs:* 1.2; ComputabilityTheory §0.1, §0.2, §1.1, §3.1, §3.2, and §5.1.
 
@@ -266,7 +269,7 @@ Over an arbitrary `M ⊨ RCA₀`, prove the internal equivalences used throughou
   2. **bounded König's lemma** (`models_WKL0_iff_boundedKonig`): every infinite tree `T ⊆ Seq` bounded by a function `g : N → N` (`∀ σ ∈ T, ∀ m < lh(σ), σ(m) < g(m)`) has a path;
   3. **`Σ⁰₁` separation** (`models_WKL0_iff_sigma01Sep`): for any `Σ⁰₁` formulas `φ₀(n), φ₁(n)` (with parameters, not mentioning `X` freely) satisfying `¬∃ n, φ₀(n) ∧ φ₁(n)`, there exists `X` such that `∀ n, (φ₀(n) → n ∈ X) ∧ (φ₁(n) → n ∉ X)`;
   4. **separation of disjoint injective ranges**: for any one-to-one functions `f, g : N → N` with `∀ m n, f(m) ≠ g(n)`, there exists `X` such that `∀ m, f(m) ∈ X ∧ g(m) ∉ X`.
-- **`ACA₀` normal forms:** the following are pairwise equivalent over `RCA₀` [S, III.1.3; DM, 5.6.2, 5.7.2]:
+- **`ACA₀` normal forms:** the following are pairwise equivalent over `RCA₀` [S, III.1.3; DM, Thm. 5.6.2, Thm. 5.7.2]:
   1. `ACA0` (arithmetical comprehension);
   2. **`Σ⁰₁` comprehension** (`models_ACA0_iff_sigma01CA`, `sigma0kCA 1`);
   3. **range of every function** (`∀ f : N → N, ∃ X ∀ n, n ∈ X ↔ ∃ m, f(m) = n`);
@@ -274,7 +277,7 @@ Over an arbitrary `M ⊨ RCA₀`, prove the internal equivalences used throughou
 
 **Checks.**
 - Whereas `Σ⁰₁` separation is equivalent to `WKL₀` over `RCA₀`, its dual `Π⁰₁` separation (`¬∃ n, φ₀(n) ∧ φ₁(n) → ∃ X ∀ n, (φ₀(n) → n ∈ X) ∧ (φ₁(n) → n ∉ X)` for `Π⁰₁` formulas `φ₀, φ₁`) is already provable in `RCA₀` [S, Exercise IV.4.8].
-- `ACA₀` proves `∀ X, X'` exists, and every ω-model of `ACA₀` is closed under all finite jumps `X⁽ⁿ⁾`, yet `ACA₀` does not prove `∀ X ∀ n, X⁽ⁿ⁾` exists (`ACA₀'`): in a nonstandard model `M` whose sets are those arithmetically definable over `M`, `M ⊨ ACA₀` holds while `∅⁽ⁿ⁾` cannot exist in `M` for nonstandard `n ∈ |M|` [DM, 5.6.6].
+- `ACA₀` proves `∀ X, X'` exists, and every ω-model of `ACA₀` is closed under all finite jumps `X⁽ⁿ⁾`, yet `ACA₀` does not prove `∀ X ∀ n, X⁽ⁿ⁾` exists (`ACA₀'`): in a nonstandard model `M` of `PA` whose sets are those arithmetically definable over `M`, `M ⊨ ACA₀` holds while `∅⁽ⁿ⁾` cannot exist in `M` for nonstandard `n ∈ |M|` [DM, 5.6.6].
 
 *Needs:* 0.2, 0.3, 2.5, 2.6.
 
@@ -323,14 +326,18 @@ In any `M ⊨ RCA₀`, package **coded sequences of real numbers** `xs : CodedRe
 - **Uncountability of `ℝ`:** for every `xs : CodedRealSeq M` there exists `y : CodedReal M` with `∀ n, ¬ (xs.nth n).Eq y` [S, II.4.9];
 - **Specker counterexample in `REC`:** using a computable injection `f : ℕ → ℕ` with noncomputable range (e.g., enumerating `∅'`), construct a bounded monotone increasing computable sequence `c_n = ∑_{i ≤ n} 2^{-(f(i) + 1)}` (bounded by `1`, `L2.realOneSet`) whose supremum is not computable, proving that `recModel` does not satisfy sequential completeness of bounded monotone sequences (`RCA₀ ⊭ MCT`) [S, II.4.7].
 
-*Needs:* 1.1, 3.1, 4.2; ComputabilityTheory §3.1.
+*Needs:* 1.1, 3.1, 4.2; ComputabilityTheory §1.2, §3.1.
 
 ### 4.4 Coded open/closed sets and continuous functions in RCA₀
 
 Inside any `M ⊨ RCA₀`, formalize coded topological and analytic carriers on `ℝ` and `[0, 1]` [S, II.5.6, II.6.1–II.6.5; DM, §10.3]:
 
 - **Coded open and closed sets:** coded open sets `U ⊆ ℝ` as sequences of rational open intervals `(a_n, b_n)` (`x ∈ U` is `Σ⁰₁` via `∃ n, a_n <_ℝ x ∧ x <_ℝ b_n`), coded closed sets as complements of coded open sets (`Π⁰₁`), and coded open coverings of closed intervals `[a, b]` (proving equivalence over `RCA₀` between rational-endpoint and real-endpoint interval coverings `(c_i, d_i)` [S, IV.1.1]);
-- **Coded continuous functions `f : [0, 1] → ℝ` (and `ℝ → ℝ`):** via coded rational approximation relations `Φ(a, b, c, d)` representing `[a, b] ⊆ f⁻¹((c, d))` obeying consistency, openness, and local modulus conditions [S, Def. II.6.1; DM, §10.3.2];
+- **Coded continuous functions `f : [0, 1] → ℝ` (and `ℝ → ℝ`):** via coded rational approximation sets `Φ ⊆ N × ℚ × ℚ⁺ × ℚ × ℚ⁺`, writing `(a, r) Φ (b, s)` for `∃ n, (n, a, r, b, s) ∈ Φ` (intuitively `f(B_r(a)) ⊆ B̄_s(b)`), obeying the three conditions of [S, Def. II.6.1; DM, Def. 10.3.3]:
+  1. consistency: `(a, r) Φ (b, s) ∧ (a, r) Φ (b', s') → |b - b'| ≤ s + s'`;
+  2. domain refinement: `(a, r) Φ (b, s) ∧ |a' - a| + r' < r → (a', r') Φ (b, s)`;
+  3. codomain enlargement: `(a, r) Φ (b, s) ∧ |b - b'| + s < s' → (a, r) Φ (b', s')`.
+  A real `x` belongs to `dom(Φ)` iff `∀ ε > 0, ∃ (a, r) Φ (b, s), |x - a| < r ∧ s < ε` (uniquely determining `f(x)` as the real `y` with `|y - b| ≤ s` for every `(a, r) Φ (b, s)` satisfying `|x - a| < r`); a coded continuous function `f : [0, 1] → ℝ` (respectively `ℝ → ℝ`) is required to be totally defined on `[0, 1]` (respectively `ℝ`);
 - **Basic `RCA₀` closure lemmas:** finite intersections and countable unions of coded open sets, `Σ⁰₁`-definability of `{x | f(x) > y}` (and `Π⁰₁`-definability of `{x | f(x) ≤ y}`), pointwise evaluation, algebraic combinations (`+`, `·`, `-`), and composition of coded continuous functions [S, II.5–II.6; DM, Lemmas 10.3.2, 10.3.7].
 
 *Needs:* 4.2, 4.3.
@@ -363,7 +370,7 @@ Layers 1 (`1.1`) and 2 (`2.2`, `2.4`, `2.5`), plus `3.1` for the `REC` counterex
 ### From Mathlib
 
 - `FirstOrder.Language`, `FirstOrder.Language.Term`, `FirstOrder.Language.BoundedFormula`, `FirstOrder.Language.Formula`, `FirstOrder.Language.Structure`, `FirstOrder.Language.Theory`, `FirstOrder.Language.Theory.Model`, `FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable`, `FirstOrder.Language.exists_elementaryEmbedding_card_eq` (`Mathlib/ModelTheory/Syntax.lean`, `Semantics.lean`, `Satisfiability.lean`, `Skolem.lean`).
-- `ComputablePred`, `REPred`, `ManyOneReducible`, `OneOneReducible`, `RecursiveIn`, `ComputableIn`, `TuringReducible`, `TuringEquivalent`, `Encodable`, `Primcodable`, `List.IsPrefix` (`Mathlib/Computability/`, `Mathlib/Logic/Encodable/`, `Mathlib/Data/List/Infix.lean`).
+- `ComputablePred`, `REPred`, `ManyOneReducible`, `OneOneReducible`, `RecursiveIn`, `ComputableIn`, `TuringReducible`, `TuringEquivalent`, `Encodable`, `Primcodable`, `List.IsPrefix`, `Descriptive.tree` (`Mathlib/Computability/`, `Mathlib/Logic/Encodable/`, `Mathlib/Data/List/Infix.lean`, `Mathlib/SetTheory/Descriptive/Tree.lean`).
 
 ### From Tau Ceti (`ComputabilityTheory`)
 
@@ -371,12 +378,12 @@ Layers 1 (`1.1`) and 2 (`2.2`, `2.4`, `2.5`), plus `3.1` for the `REC` counterex
 - `Set.join`, `Set.mem_join`, `Set.turingReducible_join_left`, `Set.turingReducible_join_right`, `Set.join_turingReducible`, `Set.join_turingReducible_iff` (`TauCeti/Computability/Join.lean`).
 - `Set.jump`, `Set.mem_jump`, `Set.turingReducible_jump`, `Set.not_jump_turingReducible`, `Set.turingReducible_jump_jump`, `Set.oneOneReducible_jump_of_recursiveIn` (`TauCeti/Computability/Jump/Basic.lean`, `Jump/Iterate.lean`).
 - `Set.Low`, `Set.low_iff_jump_turingReducible`, `Set.Low.of_turingReducible`, `Set.Low.not_jump_empty_turingReducible`, `Set.not_low_jump` (`TauCeti/Computability/Jump/Low.lean`).
-- `TauCeti.ArithmeticalHierarchy.IsSigma`, `IsPi`, `IsDelta`, `NormalFormCode`, `isSigma_succ_iff_exists_recursiveIn_domain`, `isDelta_succ_mem_iff_turingReducible_iterate_jump`, `not_isPi_succ_iterate_jump`, `isClass_iff_exists_normalFormCode` (`TauCeti/Computability/Hierarchy/Basic.lean`, `Hierarchy/Post.lean`, `Hierarchy/NormalForm/Basic.lean`).
+- `TauCeti.ArithmeticalHierarchy.IsSigma`, `IsPi`, `IsDelta`, `NormalFormCode`, `isSigma_zero_mem_iff_turingReducible`, `isSigma_succ_iff_exists_recursiveIn_domain`, `isDelta_succ_mem_iff_turingReducible_iterate_jump`, `not_isPi_succ_iterate_jump`, `isClass_iff_exists_normalFormCode` (`TauCeti/Computability/Hierarchy/Basic.lean`, `Hierarchy/Post.lean`, `Hierarchy/NormalForm/Basic.lean`).
 - `Set.ComputablyInseparable`, `TauCeti.diagonalFiber`, `TauCeti.computablyInseparable_diagonalFiber`, `TauCeti.exists_computablyInseparable_rePred` (`TauCeti/Computability/Inseparable.lean`).
 - `TauCeti.Oracle.Single.Code`, `eval`, `evaln`, `evalStage`, `setAnswers`, `evaln_eq_some_of_eqOn` (`TauCeti/Computability/SingleOracle/`).
 
 ## References
 
-- **[S]** S. G. Simpson, *Subsystems of Second Order Arithmetic*, 2nd ed., Perspectives in Logic, Cambridge University Press, 2009. Material in scope covers Chapters I.2–3, I.7–10, II.1–6, III.1, IV.1, IV.4, and VIII.1–2.
+- **[S]** S. G. Simpson, *Subsystems of Second Order Arithmetic*, 2nd ed., Perspectives in Logic, Cambridge University Press, 2009. Material in scope covers Chapters I.2–3, I.6–10, II.1–6, III.1, III.7, IV.1, IV.4, and VIII.1–2.
 - **[DM]** D. D. Dzhafarov and C. Mummert, *Reverse Mathematics: Problems, Reductions, and Proofs*, Theory and Applications of Computability, Springer, 2022. Material in scope covers Chapters 2.8, 4.6, 5.1–5.7, 6.1, and 10.1–10.3.
 - Independent external Lean 4 prior art (not dependencies): `FormalizedFormalLogic/Foundation` (`FirstOrder.Arithmetic`, `SecondOrder`) and `Mathias-Stout/Many-sorted-model-theory`.
