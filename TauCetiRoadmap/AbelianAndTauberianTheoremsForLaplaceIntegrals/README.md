@@ -517,9 +517,10 @@ tend to `e_x` in `L¹(0, ∞)` as the mesh tends to `0` and `t_n → ∞`. The s
 `∫₀^∞ e^{−xt} dΦ(t) = x 𝓛Φ(x)` (summation by parts turns them into Riemann sums of
 `x ∫ e^{−xt} Φ(t) dt`, and `Φ(t) = O(t)`), so `r(x) = T e_x = x 𝓛Φ(x)`. Uniqueness of `Φ`
 identifies it in the isometry: if `Φ` and `Φ′` are Lipschitz with `x 𝓛Φ(x) = x 𝓛Φ′(x)` for
-`x > 0`, the transform of `Φ − Φ′` vanishes on `(0, ∞)`, hence on `Re s > 0` by holomorphy (§1.5
-there) and the identity theorem, so `Φ = Φ′` almost everywhere by
-LaplaceTransformConditionalConvergenceAndAbscissae §4.2 at `h = 0`, which is stated for
+`x > 0`, the transform of `D = Φ − Φ′`, whose abscissa satisfies `σ_c(D) ≤ 0`, vanishes on
+`(0, ∞)`, hence on the whole half-plane `Re s > σ_c(D)` by holomorphy (§1.5 there) and the identity
+theorem, so `Φ = Φ′` almost everywhere by
+LaplaceTransformConditionalConvergenceAndAbscissae §4.2 at `G = 0` and `h = 0`, which is stated for
 `E`-valued functions, and everywhere by continuity.
 
 *Needs:* §3.1; LaplaceTransformConditionalConvergenceAndAbscissae §§1.5, 3.1, 4.2; Tau Ceti
@@ -817,7 +818,7 @@ corollaries of SpecialFunctionsBessel §11.2, not owned targets.
 - `TauCeti/Probability/Distributions/Levy/Transforms.lean`: the moment generating function
   `exp(m t − √(−2ct))` of the Lévy law for `t ≤ 0` (6.1).
 
-### From LaplaceTransformConditionalConvergenceAndAbscissae
+### From [LaplaceTransformConditionalConvergenceAndAbscissae][LaplaceConv]
 
 - §1.1: `HasImproperLaplace`, `ImproperLaplaceConvergent`, `improperLaplace`, copied verbatim in
   `Suggested.lean` (all layers).
@@ -903,3 +904,4 @@ The locators refer to these editions; page numbers are printed page numbers.
   Press, 1946 (second printing).
 
 [idl]: ../InfinitelyDivisibleLawsAndTriangularArrays/README.md
+[LaplaceConv]: ../LaplaceTransformConditionalConvergenceAndAbscissae/README.md
