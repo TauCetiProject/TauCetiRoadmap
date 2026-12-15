@@ -25,8 +25,9 @@ The headline theorems are:
   admissible set `A` that contains the membership diagram of `A` and `ZF⁻` has a model whose
   well-founded core has exactly the ordinals of `A`. As consequences, **Sacks's theorem** (every
   countable admissible ordinal above `ω` is `ω₁^a` for a real `a`) and **admissible boundedness**.
-- **Nadel's bound**: a countable structure coded in an admissible set `A` has internal Scott rank
-  at most `o(A) + 1`, and when its rank is below `o(A)` it has a Scott sentence in `L_A`.
+- **Nadel's bound**: a countable relational structure coded in an admissible set `A` has
+  internal Scott rank at most `o(A) + 1`; when `ω ∈ A`, the language is countable and the rank
+  is below `o(A)`, its Scott sentence is in `L_A`.
 
 Mathlib supplies pure sets `ZFSet`, von Neumann ordinals and ranks, ordinal arithmetic, and
 first-order syntax and semantics with downward Löwenheim–Skolem. Tau Ceti supplies the language of
@@ -98,8 +99,8 @@ Define, for a formula `φ` with parameters `Fin n` and distinguished variables:
   `(∃ x, φ(x)) → ∃ x, φ(x) ∧ ∀ y ∈ x, ¬ φ(y)`;
 - `KP.theory`: Tau Ceti's `set.extensionality`, `set.pairing` and `set.union`, the instances of
   Tau Ceti's `set.separation` at `Δ₀` formulas, the collection instances at `Δ₀` formulas, and the
-  foundation instances at all formulas (Marks, Definition 5.1; Barwise §I.2 for the form with
-  urelements).
+  foundation instances at all formulas (Jensen, Chapter 1, p. 12, which takes foundation for all
+  formulas; Barwise §I.2 for the form with urelements).
 
 Prove the realization lemmas: a structure satisfies a collection or foundation instance exactly
 when the displayed statement holds with membership read through `Structure.RelMap mem`.
@@ -113,7 +114,11 @@ Tau Ceti `FirstOrder.Language.set`, `FirstOrder.Language.set.extensionality`,
 
 - Every transitive set satisfies extensionality and every foundation instance, because `∈` is
   well-founded (`ZFSet.mem_wf`) and the realized membership is the true one.
-- The empty structure satisfies every sentence of `KP.theory`, since each begins with `∀`.
+- The empty structure satisfies every sentence of `KP.theory`: each is a universal statement,
+  except a foundation instance without parameters, an implication whose antecedent `∃ x, φ(x)`
+  fails in the empty structure.
+- Marks, Definition 5.1, has the foundation axiom only. For transitive sets the two agree; for the
+  ill-founded models of truncation (§1.6) the schema is needed.
 
 ### 0.2 Admissible sets
 
@@ -400,9 +405,9 @@ Layer 2 uses Layers 0–1.
 
 Prove `IsLeast {α | ω < α ∧ IsAdmissibleOrdinal α} ω₁ᶜᵏ`.
 
-Lower bound (Marks, Lemma 5.2 and Corollary 5.3, p. 44, in the transitive case): for admissible
-`A` with `ω ∈ A`, every computable well-order of `ℕ` lies in `L_{ω+1} ⊆ A`, and its rank function
-is in `A` by `Σ` recursion along it (§1.4), so its order type is below `o(A)`. Hence
+Lower bound (Marks, Lemma 5.2, p. 44, and Corollary 5.3, p. 45, in the transitive case): for
+admissible `A` with `ω ∈ A`, every computable well-order of `ℕ` lies in `L_{ω+1} ⊆ A`, and its rank
+function is in `A` by `Σ` recursion along it (§1.4), so its order type is below `o(A)`. Hence
 `ω₁ᶜᵏ ≤ o(A)`.
 
 Upper bound, a derived variant of Marks, Theorem 5.9 (p. 45), which instead takes the standard
@@ -739,9 +744,19 @@ For `A` countable admissible, an admissible language and `T` with `code '' T` `�
 
 Prove that §5.3 at `A = L_{ω₁ᶜᵏ}`, through §§3.2–3.3, gives HigherRecursionTheory §9.3: a `Π¹₁`
 theory of hyperarithmetic sentences has a model if each of its `Δ¹₁` subtheories does (Montalbán,
-Theorem VI.22 and the remark after it, §VI.2.2, p. 102; Marker, Corollary 11.9, p. 137).
+Corollary VI.23, p. 103, the Barwise–Kreisel form of Theorem VI.22, p. 102; Marker,
+Corollary 11.9, p. 137).
 
-*Needs:* HigherRecursionTheory §§9.1, 9.3; §§3.2–3.3, 5.3.
+The two codings must be connected, as a target: for a computable coding of a finite relational
+language, the map sending a HigherRecursionTheory index of a hyperarithmetic sentence (§9.1
+there, a labelled tree) to the set code of its decoded formula is `Σ` on `L_{ω₁ᶜᵏ}`. Its image is
+the codes in the fragment, and a set of indices is `Π¹₁` (respectively `Δ¹₁`) iff its image is
+`Σ` on `L_{ω₁ᶜᵏ}` (respectively an element of it). Route: the code is defined by `Σ` recursion on
+the well-founded tree, which is in `L_{ω₁ᶜᵏ}` by §3.2; the `Π¹₁` direction is §3.3; for a `Δ¹₁`
+set, `Σ¹₁` bounding (HigherRecursionTheory §4.2) bounds the ranks of its trees below `ω₁ᶜᵏ`, so
+its image lies in some `L_β` and is an element by `Δ₁` separation.
+
+*Needs:* HigherRecursionTheory §§4.2, 9.1, 9.3; §§1.3, 3.2–3.3, 5.3.
 
 **Checks.**
 
@@ -982,9 +997,10 @@ Prove: `internalScottRank M ≤ ordinalOf A + 1` for `M` countable with `structC
   `TauCeti.internalScottRank_lt_omega0` gives the sharper finite bound.
 - The Harrison order attains the bound at `A = L_{ω₁ᶜᵏ}` (HigherRecursionTheory §9.5).
 
-### 7.4 Scott sentences in `L_A` and Marker's bound
+### 7.4 Scott sentences in `L_A` and Nadel's bound relative to a real
 
-For `A` admissible with `ω ∈ A` and `M` countable with `structCode κ e ∈ A`, prove: if
+For `A` admissible with `ω ∈ A`, a relational language with countably many symbols, and `M`
+countable with `structCode κ e ∈ A`, prove: if
 `internalScottRank M < o(A)`, then Tau Ceti's Scott sentence `TauCeti.scottSentence M` has its code
 in `A`. At `A = L_{ω₁ᶜᵏ}` this corresponds to one direction of Nadel's theorem as stated by
 Montalbán, Theorem VI.15 (a computable structure of computable Scott rank has a computable Scott
@@ -997,8 +1013,9 @@ values in `A`; their conjunctions over all tuples are coded by sets, independent
 enumeration (§4.1). Then `TauCeti.scottSentenceAt M β` has its code in `A` for every
 `β < o(A)`, in particular at the self-stabilization ordinal.
 
-Also prove `internalScottRank M ≤ ω₁^M + 1` for every countable `M` coded by a real (Marker,
-Theorem 11.17), from §7.3 at `A = L_{ω₁^M}[M]`, which is admissible by §3.4.
+Also prove `internalScottRank M ≤ ω₁^a + 1` for every countable `M` coded by a real `a` (Nadel,
+as stated in Marker, Theorem 11.17, where `ω₁^M` is `ω₁^a`), from §7.3 at `A = L_{ω₁^a}[a]`,
+which is admissible in `a` by §3.4 and contains the code of `M`.
 
 *Needs:* Tau Ceti `TauCeti.scottSentence`, `TauCeti.scottSentenceAt`,
 `TauCeti.realize_scottSentence_iff`, `TauCeti.selfStabilizationOrdinal`,
@@ -1119,28 +1136,28 @@ Outside this roadmap:
 
 | Section | Source |
 |---|---|
-| §0.1 `KP` | Marks Def. 5.1; Barwise §I.2 (for `KPU`) |
+| §0.1 `KP` | Jensen Ch. 1 (p. 12); Marks Def. 5.1 (p. 44); Barwise §I.2 (for `KPU`) |
 | §§0.2–0.3 admissible sets, `V_ω`, `H(κ)` | Barwise §§II.1–II.3 |
 | §§1.1–1.3 `Σ` formulas, persistence, reflection | Barwise §§I.4, I.8 |
 | §1.4 `Σ` recursion | Barwise §§I.6, V.3 |
 | §1.6 collapse and truncation | Barwise §§I.7, II.8; Jensen Ch. 1, Lemma 21 and note (pp. 16–17) |
 | §2.3 absoluteness of `L` | Barwise §II.6; Marks Ex. 5.4 |
-| §3.1 least admissible | Marks Lemma 5.2, Cor. 5.3 (p. 44), Thm 5.9, Exs. 5.7–5.8 (p. 45) |
-| §3.3 Spector–Gandy | Marks Thm 5.11 |
+| §3.1 least admissible | Marks Lemma 5.2 (p. 44), Cor. 5.3, Thm 5.9, Exs. 5.7–5.8 (p. 45) |
+| §3.3 Spector–Gandy | Marks Thm 5.11 (p. 46) |
 | §3.4 relativization | Marker Def. 9.37 and footnote (p. 120) |
 | §4.1 admissible languages | Barwise §III.1; Jensen Ch. 2 (p. 22), Cor. 8 (p. 24) |
 | §§4.3–4.4 calculus, Karp | Barwise §III.4 |
-| §4.5 internal calculus | Jensen Ch. 2 (pp. 19–21) |
+| §4.5 internal calculus | Jensen Ch. 2 (pp. 19–22) |
 | §5.2 completeness | Jensen Ch. 2, Thm 7 (pp. 23–24), Lemmas 1–3 (pp. 21–22); Barwise §III.5 |
 | §5.3 Barwise compactness | Jensen Ch. 2, Cor. 8 (p. 24); Barwise §III.5 |
-| §5.4 Barwise–Kreisel | Montalbán Thm VI.22 and remark (p. 102); Marker Cor. 11.9 (p. 137) |
+| §5.4 Barwise–Kreisel | Montalbán Thm VI.22, Cor. VI.23 (pp. 102–103); Marker Cor. 11.9 (p. 137) |
 | §6.1 solid models | Jensen Ch. 1, §1.2 (p. 16) |
 | §6.2 `ZF⁻`, names | Jensen Ch. 0 (p. 1); Ch. 2 (pp. 19, 24), Lemma 9 (p. 24) |
 | §6.3 prescribed height | Jensen Ch. 2, Lemma 11 (pp. 24–26) |
 | §6.4 Sacks's theorem | Jensen Ch. 2, Lemma 10 (pp. 24–25); Sacks 1976 |
 | §6.5 boundedness | Barwise §VII.3 |
 | §§7.2–7.3 Nadel's bound | Barwise §VII.7; Nadel 1974 |
-| §7.4 Scott sentences, Marker's bound | Montalbán Thm VI.15; Marker Thm 11.17 |
+| §7.4 Scott sentences, relative Nadel bound | Montalbán Thm VI.15; Marker Thm 11.17 (p. 142) |
 
 - J. Barwise, *Admissible Sets and Structures*, Perspectives in Mathematical Logic, Springer,
   1975.
