@@ -2131,7 +2131,7 @@ Work under the following hypotheses. E/F is a quadratic extension of number fiel
 
 (Source: C. P. Mok, *Endoscopic classification of representations of quasi-split unitary groups*, arXiv 1206.0882v5, §2.5, (2.5.9), p. 35, for the factorization.)
 
-*Needs:* The unramified L-group Euler factor (AL.4.1.1); Convergence of partial automorphic Euler products (AL.4.1.2); **ReductiveGroupsPartII**, RG2.5.2, for the L-group of `Res_(E/F)GL_m`.
+*Needs:* The unramified L-group Euler factor (AL.4.1.1); Convergence of partial automorphic Euler products (AL.4.1.2); The Rankin–Selberg local L-factor (AL.3.2.3), for the unramified factors of `L^S(s,μ×μ^c)`; The Jacquet–Shalika Satake bound (AL.3.3.8), for the eigenvalue bound that AL.4.1.2 assumes; **ReductiveGroupsPartII**, RG2.5.2, for the L-group of `Res_(E/F)GL_m`.
 
 ### AL.4.2 Weil–Deligne normalization and factor operations
 
