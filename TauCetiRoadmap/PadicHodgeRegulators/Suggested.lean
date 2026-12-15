@@ -8,8 +8,13 @@ roadmap's headline theorems against the pinned APIs: finite-residue
 spanning for the local K₃ calculation, and the basis, determinant and exact
 coordinate image of simultaneous evaluation constraints.
 
+The general-base Bloch–Kato maps of README §§1.0–1.4 use complete discretely
+valued fields with perfect residue field, not only finite extensions of ℚ_p.
+The dual exponential is constructed using cup product with log χ; its
+finite-field adjunction is a theorem, not its definition.
+
 The completed local K₃ regulator isomorphism, global K₃ regulator,
-Bloch–Kato logarithm comparisons and curve regulator formulas are not
+Bloch–Kato maps, logarithm comparisons and curve regulator formulas are not
 statable here: the completed K-groups, continuous period-cohomology
 realizations and syntomic Chern-class carriers are missing at the pins.
 The Perrin–Riou, Wach/Coleman arithmetic image and de Rham interpolation

@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
-import TauCeti.Topology.Algebra.Group.Generation
+import TauCeti.Topology.Algebra.Group.Generation.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Map
 

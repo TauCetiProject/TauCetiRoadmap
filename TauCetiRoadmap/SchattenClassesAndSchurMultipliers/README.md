@@ -400,7 +400,7 @@ Prove, for linear maps `T : S₂(H) → S₂(K)` and the norms of §1.4:
   the bound read in `[0, ∞]` would give `1 ≤ 0^{1/2} ∞^{1/2} = 0`; the interpolation law asserts
   nothing here because `‖T‖₂ = ∞`.
 
-*Needs:* §1.1–§1.4; Mathlib `lp`, `CStarMatrix`; VonNeumannAlgebras V2 (completed Hilbert tensor
+*Needs:* §1.1–§1.4; Mathlib `lp`, `CStarMatrix`; VonNeumannAlgebras Layer 2 (completed Hilbert tensor
 products); CStarAlgebras C1.6, C3.2; NoncommutativeIntegration §2.6.
 
 ### Examples
@@ -2576,7 +2576,7 @@ distributions and assume a symbol of temperate growth.
 - `MeasureTheory.Lp.fourierMultiplierCLM`, `MeasureTheory.Lp.norm_fourierMultiplierCLM_le`,
   `MeasureTheory.Lp.fourierMultiplierCLM_compL_fourierMultiplierCLM`,
   `MeasureTheory.Lp.adjoint_fourierMultiplierCLM` and
-  `MeasureTheory.Lp.tendsto_fourierMultiplierCLM_apply` (`TauCeti/Analysis/Fourier/L2Multiplier.lean`):
+  `MeasureTheory.Lp.tendsto_fourierMultiplierCLM_apply` (`TauCeti/Analysis/Fourier/L2Multiplier/Basic.lean`):
   the Fourier multiplier `𝓕⁻¹(m · 𝓕 f)` on `L²(E; F)` for `m ∈ L^∞(E)` and a complex Hilbert space
   `F`, with norm at most `‖m‖_∞`, multiplicativity in the symbol, adjoint `T_{m̄}` and strong
   continuity under boundedly almost-everywhere convergent symbols.

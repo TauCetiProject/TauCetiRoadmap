@@ -12,7 +12,7 @@ The third is ordinarity. The valuations of the Frobenius eigenvalues at a closed
 
 On traces these theorems give identities between exponential sums over a field F with q elements. For n ≥ 1, `U_n(a)` is the sum of `ψ(x₁ + ⋯ + x_{2n} + a(x₁ + x₂)/(x₁ ⋯ x_{2n}))` over 2n-tuples of units, where ψ is a nontrivial character of 𝔽_p composed with the trace. At `p = 2`, a signed 2-adic refinement of Dwork's congruences leads to `Be_{2n+1}† ≅ Be†_{SO_{2n+1},Std}`. Its trace identity is `U_n(a) − q = R_{2n+1}(a)`, Carlitz's identity at `n = 1`. In odd characteristic, for any nontrivial ψ, the quadratic Gauss sum times U_n(a) − q is a hypergeometric sum at 4a twisted by the quadratic character. In every characteristic, ordinarity makes U_n(a) − |L|, over each finite extension L of F, the sum of the [L:F]-th powers of fixed p-adic numbers β₀, …, `β_{2n}` with v(β_i) = i·v(q).
 
-The roadmap builds on GlobalShtukasAndFunctionFieldLanglands for `Bun_G` and `ℓ`-adic Satake, and needs from it Lafforgue's estimate. It builds on PadicDifferentialEquationsAndRigidCohomology for F-isocrystals and for the operations on arithmetic `D`-modules. KloostermanMomentsAndPotentialAutomorphy provides the classical Kloosterman sheaf, and is to supply the scalar ordinarity behind types A and C. GlobalShtukasAndFunctionFieldLanglandsPartII uses the eigenobject and `Be_H†`.
+The roadmap builds on GlobalShtukasAndFunctionFieldLanglands for `Bun_G` and `ℓ`-adic Satake, and needs from it Lafforgue's estimate. It builds on PadicDifferentialEquationsAndRigidCohomology for F-isocrystals and for the operations on arithmetic `D`-modules. KloostermanMomentsAndPotentialAutomorphy provides the classical Kloosterman sheaf and the scalar ordinarity behind types A and C. GlobalShtukasAndFunctionFieldLanglandsPartII uses the eigenobject and `Be_H†`.
 
 Layers 0 to 4 build the three eigenobjects, compare them and construct `Be_H†`. Layer 5 proves generic ordinarity, and Layers 6 and 7 the monodromy theorems and functoriality. Layers 8 to 11 treat the classical groups, the prime 2 and the identities.
 
@@ -836,8 +836,8 @@ the direct images shifted by the curve shift `[1]` is used. Here `A†` is the r
 (2.3.7.2), and §4.2.4, (4.2.4.1), pp. 15–16 and 43–44). Prove that the dagger-to-completed ring map
 `A† → A₀` is faithfully flat, so that an isomorphism after `⊗ A₀` descends, and that the fibre of the
 map at an `R`-point after any finite extension of `R` is the absolute specialization map of
-PadicDifferentialEquationsAndRigidCohomology §RD.4.58. *Needs:* §§1.3, 1.5–1.6; §RD.4.58, §RD.4.59,
-§RD.3.8; gap:relative-level-geometry.
+PadicDifferentialEquationsAndRigidCohomology §RD.4.58. *Needs:* §§1.3, 1.5–1.6; PadicDifferentialEquationsAndRigidCohomology §RD.4.58, PadicDifferentialEquationsAndRigidCohomology §RD.4.59,
+PadicDifferentialEquationsAndRigidCohomology §RD.3.8; gap:relative-level-geometry.
 
 - The relative map is `D_{X_K}`-linear and horizontal after `⊗ A†`.
 - Its formation commutes with finite extension of `R` and with restriction to opens of `X`.
@@ -945,15 +945,15 @@ forget-supports square of §RD.4.59 (which makes specialization map the de Rham 
 onto the rigid one, an isomorphism by equality of dimensions, as in §3.2) and faithful
 flatness; so on `U` the Taylor stratification of the analytified module
 is that of `Kl_W^rig` with Frobenius forgotten. Apply the
-convergence-detection contract below to the connection, which is defined over the entire
+dense-open convergence criterion §RD.3.54 to the connection, which is defined over the entire
 dagger lift of `X`; this is the analytic input of Xu–Zhu §4.2.7, (4.2.7.1)–(4.2.7.2),
 p. 45, and it precedes any use of Frobenius transport. Then prove
 `(Kl_W^dR(−πφ))† ≅ Kl_W^rig(ψφ)` on `X` by full faithfulness for underlying
 overconvergent isocrystals (PadicDifferentialEquationsAndRigidCohomology §RD.5.102(a),
 also distinguished in §RD.5.112(ii)). Neither forgetting overconvergence nor convergent
 F-isocrystal full faithfulness is this restriction theorem.
-*Needs:* §§3.1–3.3; gap:dense-convergence-detection;
-PadicDifferentialEquationsAndRigidCohomology §§RD.3.37, RD.4.59, RD.5.102(a).
+*Needs:* §§3.1–3.3;
+PadicDifferentialEquationsAndRigidCohomology §§RD.3.37, RD.3.54, RD.4.59, RD.5.102(a).
 
 **Checks.**
 
@@ -990,8 +990,8 @@ compatibility. For a nontrivial tame character only the rational-Kummer comparis
 
 ### Dependencies
 
-Layers 1–2; PadicDifferentialEquationsAndRigidCohomology §§RD.3.8, RD.3.37, RD.4.58, RD.4.59,
-RD.5.102(a); gap:dense-convergence-detection; gap:relative-level-geometry; gap:arithmetic-d-module-operations;
+Layers 1–2; PadicDifferentialEquationsAndRigidCohomology §§RD.3.8, RD.3.37, RD.3.54, RD.4.58, RD.4.59,
+RD.5.102(a); gap:relative-level-geometry; gap:arithmetic-d-module-operations;
 SpringerResolutionAndCharacteristicCycles Layer 9; ReductiveGroups Layer 1.
 
 ## Layer 4: Bessel Frobenius structures
@@ -1162,10 +1162,10 @@ almost-simple automorphic group the centre is finite; for a reductive group the 
 tame and central datum makes the eigenfunction invariant under the degree lattice of
 the connected centre. Thus its central character is finite order, and the Satake class
 has zero central Newton projection, including after products and compatible central quotients;
-apply gap:cuspidal-newton-bound; transfer to `Be_H†` by §1.8. Purity of weight zero alone does not give
+apply GlobalShtukasAndFunctionFieldLanglands §1.22; transfer to `Be_H†` by §1.8. Purity of weight zero alone does not give
 `ν_a ≤ ρ`. *Needs:* §§1.6, 1.8, 5.1; GlobalShtukasAndFunctionFieldLanglands §0.14, §1.4 (the
 trace formula on the Hecke stacks, for the function-sheaf dictionary) and §1.12 (normalized spherical Satake,
-identifying the Hecke eigenvalues with the Frobenius classes); gap:cuspidal-newton-bound.
+identifying the Hecke eigenvalues with the Frobenius classes); GlobalShtukasAndFunctionFieldLanglands §1.22.
 
 **Checks.**
 
@@ -1203,7 +1203,7 @@ PadicDifferentialEquationsAndRigidCohomology §§RD.3.43, RD.5.101.
 ### Dependencies
 
 Layers 1, 4; BunGAndNewtonStrata §§1.5, 1.22; GlobalShtukasAndFunctionFieldLanglands §§0.14, 1.4, 1.12 and
-gap:cuspidal-newton-bound; gap:log-newton-semicontinuity; PadicDifferentialEquationsAndRigidCohomology §§RD.3.43,
+1.22; gap:log-newton-semicontinuity; PadicDifferentialEquationsAndRigidCohomology §§RD.3.43,
 RD.5.101.
 
 ## Layer 6: Local and global monodromy
@@ -1223,7 +1223,7 @@ with a fibre functor that is exact and faithful after a finite extension of coef
 specializes PadicDifferentialEquationsAndRigidCohomology §RD.2.52 and §RD.6.65 and MotivesAndAlgebraicCycles
 §§6.1–6.3 to the image of `Rep(H)`, and gives closed embeddings `G_geo → G_alg → H` and `G_geo → G_arith → H`
 compatible with the fibres (Xu–Zhu §4.5.1, (4.5.1.1), p. 51). A comparison of monodromy across coefficient
-theories is §7.6, not an arrow among these groups. *Needs:* §§2.1, 4.1; §§RD.2.52, RD.6.65;
+theories is §7.6, not an arrow among these groups. *Needs:* §§2.1, 4.1; PadicDifferentialEquationsAndRigidCohomology §§RD.2.52, RD.6.65;
 MotivesAndAlgebraicCycles §§6.1–6.3, 6.8; ReductiveGroups Layer 1.
 
 - Each functor from `Rep(H)` factors through its generated category, and the associated group embeds in
@@ -1281,17 +1281,25 @@ EtaleDualityAndPerverseSheaves §5.2; InverseGaloisAndArithmeticFundamentalGroup
 
 For almost-simple `H` of rank `r` and Coxeter number `h`, prove that the irregularity at `∞` of the adjoint
 Bessel object is at most `r`, and that unless the type is `A₁`, or `A₂` with `p = 2`, the image of `G_geo` in
-`H_ad` is not contained in a principal `PGL₂` (Xu–Zhu Lemma 4.5.5, (4.5.5.1), pp. 52–53). Route: by
-gap:formal-slope-comparison every `p`-adic break of `Ad(Be_H†)` at `∞` is at most the formal slope `1/h` of the
-algebraic connection, so the irregularity is at most `dim(Lie H)/h = r + r/h < r + 1`, hence at most `r`; by
+`H_ad` is not contained in a principal `PGL₂` (Xu–Zhu Lemma 4.5.5, (4.5.5.1), pp. 52–53). Route: the product
+`u = φ_0 ∏_i φ_i^{a_i}` of the affine-simple coefficients of `φ` (`φ_0` on the affine root, `φ_i` on the simple root
+`α_i`), weighted by the coefficients of the highest root `θ = Σ_i a_i α_i` of `G` and of degree `1 + Σ_i a_i = h`,
+is a unit of `R` by genericity (§0.2) and spans the degree-`h` `T`-invariants on `V^*`; as `P̌_h(N + xE)` is linear
+in `E`, the matching of §2.2 gives `E = u·E′`, with `E′` matched to the all-ones functional and, by the same matching
+over `ℚ`, a rational multiple of a Chevalley lowest-root vector. The coordinate `y = ux` turns the connection of §4.1
+into `d + (N + y(−π)^h E′) dy/y`, defined over `ℚ(π)` (Xu–Zhu (4.3.2.1), p. 47); as `|u| = 1` it maps every annulus
+at `∞` isometrically to itself and keeps the formal slopes, so PadicDifferentialEquationsAndRigidCohomology §RD.6.99
+with `F = ℚ(π)` bounds every `p`-adic break of `Ad(Be_H†)` at `∞` by the formal slope `1/h` of the algebraic
+connection (for this bound Xu–Zhu, proof of Lemma 4.5.5, p. 52, cite Baldassarri's comparison), so the irregularity
+is at most `dim(Lie H)/h = r + r/h < r + 1`, hence at most `r`; by
 gap:principal-sl2-subgroups the restriction of `Lie H` to a principal `SL₂` is `⊕_i Sym^{2e_i}` over the
 exponents; nontrivial wild inertia (§6.2) and the finite solvable subgroups of `PGL₂(K̄)` force irregularity
 `> r` for that containment, except in the listed low-rank cases, where `A₄ ⊂ PGL₂` at `p = 2` is the
 exception. The image of inertia at `∞` in a principal `PGL₂` is finite and solvable; a finite subgroup of
 `PGL₂(K̄)` has finite inverse image in `SL₂(K̄)`, whose entries generate a subfield of `K̄` embeddable in `ℂ`, so
 McKaySkewGroup §0.2 applies, and dividing by `{±1}` shows that the finite solvable subgroups of `PGL₂(K̄)` are
-cyclic, dihedral, `A₄` and `S₄`. *Needs:* §§2.8, 6.2; gap:formal-slope-comparison; gap:principal-sl2-subgroups;
-PadicDifferentialEquationsAndRigidCohomology §§RD.1.17–RD.1.19, RD.6.52; McKaySkewGroup §§0.1–0.2.
+cyclic, dihedral, `A₄` and `S₄`. *Needs:* §§0.2, 2.2, 2.8, 4.1, 6.2; gap:principal-sl2-subgroups;
+PadicDifferentialEquationsAndRigidCohomology §§RD.1.17–RD.1.19, RD.6.52, RD.6.99; McKaySkewGroup §§0.1–0.2.
 
 **Checks.**
 
@@ -1313,15 +1321,15 @@ central forms are those of the table of §2.8 (Xu–Zhu Theorem 4.5.2(i),(iii), 
 and not a principal `PGL₂`, and the pinned symmetries of §2.9 force equality outside even `A`; for even `A` in
 odd characteristic, the outer involution gives `Be_H† ≅ (−1)^* (Be_H†)^∨` (Xu–Zhu (4.1.10.5)), normalized to a
 `μ₂`-descent cocycle; the standard object of `SL_{2n+1}` has Swan conductor exactly `1` at `∞`, since by
-gap:formal-slope-comparison every `p`-adic break is at most the formal slope `1/(2n+1)` of the rank-`(2n+1)`
+§RD.6.99 after the rescaling of §6.3 every `p`-adic break is at most the formal slope `1/(2n+1)` of the rank-`(2n+1)`
 connection, so the irregularity is at most `1`, it is an integer equal to the Swan conductor (§RD.6.52), and
 it is nonzero because wild inertia acts nontrivially through the faithful standard representation (§6.2);
 a proper image `SO_{2n+1} ⊂ SL_{2n+1}` would descend the object along the double cover `x ↦ x²`, tamely ramified
 of index `2` at `∞`, and make this conductor even; the logarithmic Frobenius at `0` (§4.3) excludes extra central components of
 `G_arith`; descend along the actual central isogeny. The scalar type-`A` statement of
 KloostermanMomentsAndPotentialAutomorphy §1.3 (monodromy) is an independent check.
-*Needs:* §§2.8, 4.3, 6.1–6.3, 2.9; gap:formal-slope-comparison; PadicDifferentialEquationsAndRigidCohomology
-§§RD.1.17–RD.1.19, RD.6.52; KloostermanMomentsAndPotentialAutomorphy §§1.1, 1.3 (as a check).
+*Needs:* §§2.8, 4.3, 6.1–6.3, 2.9; PadicDifferentialEquationsAndRigidCohomology
+§§RD.1.17–RD.1.19, RD.6.52, RD.6.99; KloostermanMomentsAndPotentialAutomorphy §§1.1, 1.3 (as a check).
 
 **Checks.**
 
@@ -1359,7 +1367,7 @@ invariant under a central lift, and the conclusion `D₂ = 1` of Gross–Reeder 
 Route: `D/C = D^ad`; the upper filtration passes to quotients, and `C` meets no upper ramification group of
 positive index, these being `p`-groups; the subextension cut out by `C` is tame of degree `c`, so its Herbrand
 function is `u ↦ u/c`, and Herbrand's theorem for the quotient carries the lower break `1` of `D^ad` to the lower
-break `c` of `D`. *Needs:* ReductiveGroups Layers 7, 9; §RD.6.51; Tau Ceti
+break `c` of `D`. *Needs:* ReductiveGroups Layers 7, 9; PadicDifferentialEquationsAndRigidCohomology §RD.6.51; Tau Ceti
 `TauCeti.LocalFieldsRamification.map_restrictNormalHom_lowerRamificationGroupReal` and
 `TauCeti.LocalFieldsRamification.map_restrictNormalHom_upperRamificationGroup`.
 
@@ -1423,8 +1431,8 @@ PadicDifferentialEquationsAndRigidCohomology §§RD.5.76, RD.5.89, RD.6.51–RD.
 ### Dependencies
 
 Layers 1, 2, 4; PadicDifferentialEquationsAndRigidCohomology §§RD.1.17–RD.1.19, RD.2.51, RD.5.76, RD.5.89,
-RD.2.52, RD.6.25, RD.6.51–RD.6.52, RD.6.55, RD.6.65; MotivesAndAlgebraicCycles §§6.1–6.3, 6.8;
-gap:formal-slope-comparison; gap:principal-sl2-subgroups; gap:arithmetic-d-module-operations;
+RD.2.52, RD.6.25, RD.6.51–RD.6.52, RD.6.55, RD.6.65, RD.6.99; MotivesAndAlgebraicCycles §§6.1–6.3, 6.8;
+gap:principal-sl2-subgroups; gap:arithmetic-d-module-operations;
 GlobalShtukasAndFunctionFieldLanglands §1.4; EtaleDualityAndPerverseSheaves §5.2;
 InverseGaloisAndArithmeticFundamentalGroups §IG.1.2; McKaySkewGroup §§0.1–0.2;
 KloostermanMomentsAndPotentialAutomorphy §§1.1, 1.3; DeligneWeightsAndPurity §§5.7, 8.19; ReductiveGroups
@@ -2136,13 +2144,14 @@ For split `H` of type `A_n`, `B_n`, `C_n`, `D_n` or `G₂`, prove that `ν_a = �
 the logarithmic point `0` (Xu–Zhu Theorem 1.2.4(ii), p. 5, and Theorem 5.4.2(ii), p. 62; Lemma 5.4.3, pp. 62–63). The
 normalized slopes are `−(r−1)/2, …, (r−1)/2` for scalar rank `r ≥ 2` at every prime, with no condition `(r, p) = 1`,
 and `−n, …, n` for the odd orthogonal standard representation of rank `2n + 1`. Route: types `A` and `C` are
-gap:scalar-kloosterman-ordinarity through §8.1; types `B` and `D` use §11.2 with the normalization of §9.2 at odd `p`
+KloostermanMomentsAndPotentialAutomorphy §1.7 through §8.1 here; types `B` and `D` use §11.2 with the normalization of
+§9.2 at odd `p`
 and §10.6 with the scalar case at `p = 2`, together with §8.3; the faithful standard representation detects the
 Newton point (§5.1), and `G₂ ⊂ SO₇` and central pushouts give the rest. On trace functions, for types `B_n` and
 `D_{n+1}`: for a finite field `F` of characteristic `p`, `a ∈ F^×` and `n ≥ 1` there are `β₀, …, β_{2n} ∈ ℂ_p` with
 `v(β_i) = i·v(|F|)` and `U_n(a) − |L| = Σ_i β_i^{[L:F]}` for every finite extension `L/F`, the sums over `L` taken with
 `ψ₀ ∘ Tr_{L/𝔽_p}` (`orthogonalSum_ordinary`). *Needs:* §§5.1, 8.1, 8.3, 9.2–9.3, 10.6, 11.2;
-gap:scalar-kloosterman-ordinarity; Mathlib `PadicComplex`.
+KloostermanMomentsAndPotentialAutomorphy §1.7; Mathlib `PadicComplex`.
 
 **Checks.**
 
@@ -2199,7 +2208,7 @@ through the standard comparison; apply gap:companion-monodromy; transport the co
 
 ### Dependencies
 
-Layers 2, 5–10; KloostermanMomentsAndPotentialAutomorphy §§1.1, 1.3 and gap:scalar-kloosterman-ordinarity;
+Layers 2, 5–10; KloostermanMomentsAndPotentialAutomorphy §§1.1, 1.3, 1.7;
 CongruenceSpectralGap §4.2a; gap:companion-monodromy; PadicDifferentialEquationsAndRigidCohomology
 §§RD.6.4, RD.6.25; gap:toric-exponential-sum-hodge-bound; gap:toric-exponential-sum-ordinarity;
 Mathlib `gaussSum`, `quadraticChar`, `AddChar`, `AddChar.sum_eq_zero_of_ne_one`, `PadicComplex`.
@@ -2297,14 +2306,14 @@ It leaves to other roadmaps, by section:
   one quadratic lower character;
 - the normalized scalar Kloosterman sheaf, Katz's scalar monodromy groups, the scalar Kloosterman
   connections, the Bessel dictionary and the scalar differential Galois groups:
-  **KloostermanMomentsAndPotentialAutomorphy** §§1.1, 1.3, 2.1, 2.5–2.6; scalar ordinarity at every prime and
-  rank is a supplier gap there;
+  **KloostermanMomentsAndPotentialAutomorphy** §§1.1, 1.3, 1.7, 2.1, 2.5–2.6; scalar ordinarity at every prime
+  and rank is its §1.7;
 - `Bun_𝒢` for a smooth affine model, the Beilinson–Drinfeld Grassmannian, Schubert bounds, `ℓ`-adic
   sheaves on the stacks involved with their Grothendieck–Lefschetz trace formula over `𝔽_q`, fusion
   and the `ℓ`-adic geometric Satake equivalence over finite
   fields: **GlobalShtukasAndFunctionFieldLanglands** Layers 0–1; the relative geometry over a
-  mixed-characteristic base, Gaitsgory's equal-characteristic central sheaves and V. Lafforgue's
-  `p`-adic estimate are supplier gaps there;
+  mixed-characteristic base and Gaitsgory's equal-characteristic central sheaves are supplier gaps
+  there, and V. Lafforgue's `p`-adic estimate is its §1.22;
 - Bruhat–Tits and parahoric group schemes, Moy–Prasad filtrations and the Iwahori–Weyl group:
   **ReductiveGroupsPartII** RG2.3.3, RG2.3.6, RG2.4.1;
 - pinned Chevalley–Demazure groups, representations, structure theory and highest weights:
@@ -2316,9 +2325,9 @@ It leaves to other roadmaps, by section:
   duality, the Grothendieck–Ogg–Shafarevich formula, Tannakian generation, weights and the scalar
   Kloosterman F-isocrystal at every prime and every rank: **PadicDifferentialEquationsAndRigidCohomology**
   Layers RD.0–RD.6;
-  arithmetic `D`-module operations, detection of convergence of a connection on a curve over a
-  dense open, Newton semicontinuity and slope filtrations for log-convergent F-isocrystals,
-  Baldassarri's slope comparison, D'Addezio's monodromy
+  arithmetic `D`-module operations, Newton semicontinuity and slope filtrations for
+  log-convergent F-isocrystals,
+  D'Addezio's monodromy
   comparison, the Adolphson–Sperber degree and Hodge bound and Wan's facial and diagonal ordinarity
   criteria for exponential sums of nondegenerate Laurent polynomials are supplier gaps there; the minimal-slope reconstruction on curves:
   **PadicDifferentialEquationsAndRigidCohomologyPartII** §MS.4.6;
@@ -2374,7 +2383,7 @@ Frobenius classes at closed points.
   over a commutative Hopf algebra and the reconstruction of an affine group from its tensor
   automorphisms; consumed through PadicDifferentialEquationsAndRigidCohomology §RD.2.52. Tau Ceti has no
   Kloosterman sum, F-isocrystal on a curve, Bessel F-isocrystal or Hecke eigensheaf at the pin; its Bessel
-  declarations (`TauCeti/Analysis/SpecialFunctions/BesselI.lean`) are the analytic Bessel functions, and Mathlib's
+  declarations (`TauCeti/Analysis/SpecialFunctions/Bessel/I.lean`) are the analytic Bessel functions, and Mathlib's
   isocrystals (`Mathlib/RingTheory/WittVector/Isocrystal.lean`) are Frobenius-semilinear vector spaces over the
   fraction field of the Witt vectors of a perfect field, with no connection and no base curve.
 - `TauCeti.LocalFieldsRamification.map_restrictNormalHom_lowerRamificationGroupReal` (Herbrand's theorem: for a
@@ -2422,11 +2431,11 @@ Frobenius classes at closed points.
   its cyclic presentation, the identification of the Bessel connection with its pullback along
   `z = λ^r x` with the transpose and sign rule for horizontal solutions, and the differential Galois
   groups `SL_r` (`r` odd) and `Sp_r` (`r` even).
-- What KloostermanMomentsAndPotentialAutomorphy must provide (gap:scalar-kloosterman-ordinarity):
-  for every prime `p`, every rank `r ≥ 2` and every closed point `a` of `𝔾_m` over `𝔽_q`, the Frobenius
-  eigenvalues of the weight-zero Kloosterman sheaf at `a` (equivalently of its `p`-adic companion), with
-  `v(q^{deg a}) = 1`, have valuations `−(r−1)/2, −(r−3)/2, …, (r−1)/2`, each once, with no condition
-  relating `p` and `r` (Sperber 1980, Theorem (2.35), for `p > r + 2`; Wan 1993, by the boundary decomposition, in general).
+- §1.7 (Frobenius slopes): for every prime `p`, every rank `r ≥ 2` and every closed point `a` of `𝔾_m`
+  over `𝔽_q`, the Frobenius eigenvalues of the weight-zero Kloosterman sheaf at `a` (and so of its
+  `p`-adic companion, by §8.1 above), with `v(q^{deg a}) = 1`, have valuations `−(r−1)/2, −(r−3)/2, …, (r−1)/2`,
+  each once, with no condition relating `p` and `r` (Sperber 1980, Theorem (2.35), for `p ≥ r + 2`;
+  for every `p` by the proof sketch of KloostermanMomentsAndPotentialAutomorphy §1.7).
 
 ### From TauCetiRoadmap.GlobalShtukasAndFunctionFieldLanglands
 
@@ -2445,9 +2454,9 @@ Frobenius classes at closed points.
   bounded Hecke stacks of §§0.1, 0.3, 1.1–1.3 for a smooth affine model with connected fibres of a split group over `ℙ¹_S`, for a noetherian base `S` (in particular
   the spectrum of a complete mixed-characteristic discrete valuation ring and its fraction field),
   compatibly with base change to every fibre and to finite residue-field extensions.
-- What GlobalShtukasAndFunctionFieldLanglands must provide (gap:cuspidal-newton-bound):
-  V. Lafforgue's estimate that for a split reductive group over a global function field and a
-  nonzero cuspidal Hecke eigenform with coefficients in `ℚ̄_p` and finite-order central character, the Newton point of the Satake parameter at
+- §1.22: V. Lafforgue's estimate that for a split reductive group over a global function field and a
+  nonzero cuspidal Hecke eigenform of level `N` modulo a central lattice `Ξ`, with coefficients in `ℚ̄_p`
+  and finite-order central character, the Newton point of the Satake parameter at
   every unramified place `v`, normalized by `v(q_v) = 1`, is dominated by half the sum of the
   positive coroots of the dual group (V. Lafforgue 2011, Proposition 2.1).
 - What GlobalShtukasAndFunctionFieldLanglands must provide (gap:equal-characteristic-central-sheaves):
@@ -2517,7 +2526,9 @@ Frobenius classes at closed points.
   and Swan conductors (§§RD.6.51–RD.6.52), the Grothendieck–Ogg–Shafarevich formula (§RD.6.55), neutral
   Tannakian recognition and generation (§RD.2.52, §RD.6.65), normalization to weight zero (§RD.6.82)
   and the scalar Kloosterman F-isocrystal `Kl_{n+1}` at every prime `p` and every rank `n + 1 ≥ 1`, with its
-  trace function, local monodromy and purity (§§RD.6.94–RD.6.95, RD.6.97).
+  trace function, local monodromy and purity (§§RD.6.94–RD.6.95, RD.6.97), and the bound of the boundary breaks
+  at `∞` of an algebraic connection with coefficients algebraic over `ℚ` by its formal slopes there (§RD.6.99),
+  used in §§6.3–6.4 with `F = ℚ(π)` after the rescaling `y = ux` of §6.3.
 - What PadicDifferentialEquationsAndRigidCohomology must provide (gap:arithmetic-d-module-operations):
   holonomic arithmetic `D`-modules with and without Frobenius structure on realizable separated
   `k`-schemes of finite type and on quotient stacks by smooth descent, with the six operations and
@@ -2530,11 +2541,11 @@ Frobenius classes at closed points.
   (Crew's theorem, proved by Crew on curves; D'Addezio Theorem 3.4.4, p. 17); and, for an overconvergent F-isocrystal on `𝔾_m` that is
   unipotent at `0`, its logarithmic fibre at `0` (§RD.5.103) is isomorphic, compatibly with Frobenius, to its
   nearby cycles at `0` along the coordinate (Xu–Zhu Proposition 2.9.4, p. 24).
-- What PadicDifferentialEquationsAndRigidCohomology must provide (gap:dense-convergence-detection):
-  for a smooth curve with smooth formal lift, a finite locally free module with integrable
-  connection on its tube is convergent if its restriction over a Zariski dense open of the
-  special fibre is convergent; this criterion does not assume Frobenius (the precise input used
-  in Xu–Zhu §4.2.7, p. 45, and Miyatani proof of Theorem 4.1.3, p. 30).
+- RD.3, detection of convergence on a dense open (§RD.3.54): for a smooth curve with smooth formal
+  lift, a finite locally free module with integrable connection on its tube is convergent if its
+  restriction over a Zariski dense open of the special fibre is convergent; this criterion does not
+  assume Frobenius (the precise input used in Xu–Zhu §4.2.7, p. 45, and Miyatani proof of
+  Theorem 4.1.3, p. 30).
 - What PadicDifferentialEquationsAndRigidCohomology must provide (gap:log-newton-semicontinuity):
   for a finite locally free convergent log-F-isocrystal with nilpotent residues on a smooth pair `(X, D)`
   over a finite field (§RD.5.101), with coefficients in a finite extension of `ℚ_p`, the conclusions of
@@ -2543,10 +2554,6 @@ Frobenius classes at closed points.
   component; and on a connected open of `X`, meeting `D` or not, on which the polygon is constant, the object
   has a slope filtration by sub-log-F-isocrystals with isoclinic graded pieces (the inputs of Xu–Zhu, proof of
   Theorem 5.4.2(i), p. 62, and §A.2, p. 64).
-- What PadicDifferentialEquationsAndRigidCohomology must provide (gap:formal-slope-comparison):
-  Baldassarri's comparison: for an algebraic connection on a punctured disc over a `p`-adic field
-  whose analytification is solvable at the boundary, every `p`-adic break at the puncture is at most
-  the largest formal (characteristic-zero) slope of the algebraic connection.
 - What PadicDifferentialEquationsAndRigidCohomology must provide (gap:companion-monodromy):
   D'Addezio's theorem that for an `E`-compatible system of semisimple coefficient objects on a smooth
   connected variety over a finite field, after a finite extension of `E` there is one connected
@@ -2671,7 +2678,7 @@ Frobenius classes at closed points.
 - **[Spe]** S. Sperber, *Congruence properties of the hyper-Kloosterman sum*, Compositio Math. 40 (1980), 3–33.
 - **[AS]** A. Adolphson, S. Sperber, *Exponential sums and Newton polyhedra: cohomology and estimates*, Ann. of
   Math. 130 (1989), 367–406.
-- **[Wan93]** D. Wan, *Newton polygons of zeta functions and L functions*, Ann. of Math. 137 (1993), 247–293.
+- **[Wan93]** D. Wan, *Newton polygons of zeta functions and L functions*, Ann. of Math. 137 (1993), 249–293.
 - **[Wan04]** D. Wan, *Variation of p-adic Newton polygons for L-functions of exponential sums*, Asian J. Math. 8
   (2004).
 - **[VL]** V. Lafforgue, *Estimées pour les valuations p-adiques des valeurs propres des opérateurs de Hecke*,

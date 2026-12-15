@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"ArithmeticStatisticsPartV","to_sha":"5979d7ef2c5457804270452c081457ab4442741f","ts":"2026-12-13T09:28:07Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 3","remaining":"Siegel count (order h·log ε vs L(1,χ_D), Abel summation); cubic splitting symbol and densities; Davenport-Heilbronn and all later field and class-group counts","state":"partial"}],"readme_sha":"739dd327469b138d687fc21e207465a8c7869417352bc7c2946fec29779e02ab","roadmap":"ArithmeticStatisticsPartV","to_sha":"5979d7ef2c5457804270452c081457ab4442741f"}-->
+# Status: ArithmeticStatisticsPartV
+
+This file documents the status of the ArithmeticStatisticsPartV roadmap up until `5979d7e` (2026-12-13T09:28:07Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The roadmap has one layer, and only its classical quadratic corner is substantially built. Mertens' count of positive definite forms and the quadratic-character interval bound are done. For Siegel's count of indefinite forms, the analytic half is done, but the comparison with class numbers and regulators and the final summation are not. On the cubic side, only the first piece of splitting-symbol infrastructure exists. None of the roadmap's field counts or class-group means, from Davenport–Heilbronn onwards, has been established.
+
+### Named results
+
+- **Mertens' count of positive definite forms** — the `SL₂(ℤ)`-classes of positive definite integral binary quadratic forms of discriminant `−D`, summed over `0 < D < X`, number `(π/18)X^{3/2} + O(X log X)`, with the error at most `48 X log X` for `X ≥ 2` ([`abs_finsum_nat_card_orbitRel_quotient_posDef_sub_le`](https://taucetiproject.org/docs/TauCeti/NumberTheory/BinaryQuadraticForm/ClassNumberSum.html#TauCeti.BinaryQuadraticForm.abs_finsum_nat_card_orbitRel_quotient_posDef_sub_le)).
+- **The mean value of `L(1, χ_D)` over all quadratic orders** — summed over nonsquare discriminants `0 < D ≤ T`, the values of the possibly imprimitive Kronecker `L`-functions at 1 equal `(ζ(2)/(2ζ(3)))·T + O(√T log T)`, with explicit error `22√T(1 + log T)` ([`norm_sum_kroneckerLFunction_one_sub_le`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/Quadratic/MeanValue.html#TauCeti.norm_sum_kroneckerLFunction_one_sub_le)).
+- **The Pólya–Vinogradov inequality** — partial sums of a nonprincipal complex Dirichlet character modulo `N` have norm at most `2√N(1 + log N)`, with companion forms for intervals and progressions ([`norm_sum_Icc_le_of_ne_one`](https://taucetiproject.org/docs/TauCeti/NumberTheory/DirichletCharacter/PolyaVinogradov.html#DirichletCharacter.norm_sum_Icc_le_of_ne_one)).
+- **Pólya–Vinogradov for Kronecker symbols** — for a nonsquare discriminant `D`, partial sums of `(D/n)` are at most `√|D|(1 + log|D|)` whether or not the character is primitive. This uniformity in `D` is what the mean value needs ([`abs_sum_Icc_kroneckerSym_le`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/Quadratic/Truncation.html#TauCeti.abs_sum_Icc_kroneckerSym_le)).
+- **Quadratic reciprocity for Kronecker symbols at `D ≡ 1 (mod 4)`** — for positive `D ≡ 1 (mod 4)`, `(D/n) = (n/D)` for every integer `n`, which turns averages over `D` into character sums in `D` ([`kroneckerSym_quadratic_reciprocity_one_mod_four`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LegendreSymbol/KroneckerSymbol.html#TauCeti.kroneckerSym_quadratic_reciprocity_one_mod_four)).
+
+### Notable definitions and infrastructure
+
+- **Reduction theory for positive definite forms.** The number of classes of discriminant `−D` equals the number of reduced forms ([`nat_card_orbitRel_quotient_posDef`](https://taucetiproject.org/docs/TauCeti/NumberTheory/BinaryQuadraticForm/Reduction.html#TauCeti.BinaryQuadraticForm.nat_card_orbitRel_quotient_posDef)). This turns class counting into lattice-point counting.
+- **The Kronecker `L`-function of a discriminant.** [`kroneckerLFunction`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/Quadratic/KroneckerLFunction.html#TauCeti.kroneckerLFunction) gives `L(s, χ_D)` as a function of the integer `D`. It is the object Siegel's count averages.
+- **Projective zeros of binary cubic forms.** Over any field, [`projectiveZeros`](https://taucetiproject.org/docs/TauCeti/Algebra/Polynomial/Cubic/ProjectiveZeros/Basic.html#Cubic.projectiveZeros) is the zero set of a binary cubic in `ℙ¹`. A nonzero form has [at most three such zeros](https://taucetiproject.org/docs/TauCeti/Algebra/Polynomial/Cubic/ProjectiveZeros/Charts.html#Cubic.ncard_projectiveZeros_le_three), and [their number is invariant under the twisted `GL₂` action](https://taucetiproject.org/docs/TauCeti/Algebra/Polynomial/Cubic/ProjectiveZeros/Action.html#Cubic.ncard_projectiveZeros_smul). This is the rational shadow of the §3.2 splitting symbol.
+
+### Roadmap coverage
+
+Layer 3 is the roadmap's only layer, and it is partial. In §3.6, the Mertens count and the quadratic-character interval bound are done. The Siegel count of indefinite forms is partial. Its analytic input is complete, and Gauss's cycle classification of indefinite classes exists in the tree. What is missing is the identity `h_D^prim log ε_D = √D L(1, χ_D)` for nonfundamental `D`. The tree has the real-quadratic class number formula only for fields ([`LFunction_one_eq_two_mul_classNumber_mul_regulator_div`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Quadratic/DedekindZeta.html#TauCeti.NumberField.LFunction_one_eq_two_mul_classNumber_mul_regulator_div)). Also missing are the Abel summation, the all-form corollary and the quoted classical counts. In §3.2, only the rational projective zeros of a binary cubic are in place. The splitting symbol, its local sets and densities, and the Davenport–Heilbronn count are not. Searches found nothing for the three-torsion means and secondary terms (§§3.3–3.5), the Bhargava and Bhargava–Shankar–Wang counts (§3.7), the four-rank moments (§§3.8, 3.22), Malle's conjecture and Klüners' counterexample (§3.9), or the later sections (§§3.19–3.37).
+
+## The frontier
+
+- **Order class numbers against `L`-values** — prove `h_D^prim log ε_D = √D L(1, χ_D)` for every positive nonsquare `D = D₀f²`. The field case and the cycle classification of classes are already present. What remains is the order-class exact sequence and the unit index, which cancels against the regulator.
+- **Siegel count of indefinite forms** — once that identity is in place, Abel summation with weight `√D` turns the existing mean into `Σ_{0<D<X} h_D^prim log ε_D = π²X^{3/2}/(18ζ(3)) + O(X log X)`. Summing over contents then gives the all-form constant.
+- **The cubic splitting symbol** — extend the projective-zero count to the multiset of (degree, multiplicity) over `𝔽_p`. Then prove it takes the five values and is `GL₂(ℤ)`-invariant, and define `T_p(σ)`, `V_p`, `Y_p`, `Z_p`. The Davenport–Heilbronn maximality criterion that defines `U_p` is already available ([`isMaximalAt_iff_mem_davenportHeilbronnSet`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ArithmeticStatistics/CubicMaximality.html#Cubic.CubicAlgebra.isMaximalAt_iff_mem_davenportHeilbronnSet)).
+- **Splitting-type densities and the Davenport–Heilbronn count** — after the symbol, count forms over `𝔽_p` by divisor shape, then sieve for maximality on top of Part III's orbit counts.
+- **Quoted classical counts** — after Siegel's count, these need Davenport's cubic-form count from ArithmeticStatisticsPartIII and the Delone–Faddeev parametrization from ArithmeticStatisticsPartII.

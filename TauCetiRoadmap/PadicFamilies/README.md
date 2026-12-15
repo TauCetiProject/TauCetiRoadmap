@@ -20,15 +20,28 @@ Within Tau Ceti, IntegralIwasawaTheory provides the shared ordinary towers and t
 
 ## How to read the build
 
-The supplier order places `IntegralIwasawaTheory`, `DerivedModuleAlgebra`, `DeformationAndDerivedPatchingAlgebra`, `ModularSymbolsPadicLFunctions` (including §3.0) and `SerreWeightAndLevelOptimisation` before this roadmap. Read Layer 0a before Layer 0: finite-set factorial powers lead to profinite and locally finite ordinary parts, which then act on the shared integral Hecke and homology towers. Within Layer 0, build the Katz and coordinate adapters of §§0.1–0.9, then §0.16, then §§0.10–0.15 using the supplied rational control, and finally the odd-prime cuspidal extension §0.17. Layer 1 constructs periods and measures over the ordinary coefficient algebra. Layer 2a is the general eigenvariety machine, read before Layer 2 instantiates it with analytic family symbols. Layer 3 studies local critical fibres and their L-functions. Layer 4 first constructs the finite-level modular zeta inputs of §4.0, then compares Galois normalisations and constructs family reciprocity, retaining local correction terms. Layer 5 develops the totally real ordinary application. A result involving an integral comparison is used only after its named pairing, control or regulator comparison has been proved; a rational or pointwise equality does not discharge that requirement.
+The supplier order places `IntegralIwasawaTheory`, `DerivedModuleAlgebra`, `DeformationAndDerivedPatchingAlgebra`, `ModularSymbolsPadicLFunctions` (including §3.0) and `SerreWeightAndLevelOptimisation` before this roadmap. Read Layer 0a before Layer 0: finite-set factorial powers lead to profinite and locally finite ordinary parts, which then act on the shared integral Hecke and homology towers. Within Layer 0, build the Katz and coordinate adapters of §§0.1–0.9, then §0.16, then §§0.10–0.15 using the supplied rational control, then the odd-prime cuspidal extension §0.17 and the dyadic unsplit control target §0.18. Layer 1 constructs periods and measures over the ordinary coefficient algebra. Layer 2a is the general eigenvariety machine, read before Layer 2 instantiates it with analytic family symbols. Layer 3 studies local critical fibres and their L-functions. Layer 4 takes the finite-level modular zeta inputs from KatoEulerSystems via §4.0, then compares Galois normalisations and constructs family reciprocity, retaining local correction terms. Layer 5 develops the totally real ordinary application. A result involving an integral comparison is used only after its named pairing, control or regulator comparison has been proved; a rational or pointwise equality does not discharge that requirement.
 
 ## Conventions
 
-Write `p` for a rational prime, `E/ℚ_p` for a finite extension, `𝒪` for its valuation ring and `ϖ` for a uniformiser. An assertion for `ℤ_p` does not silently assert the same formula with `p` as a uniformiser of a ramified coefficient ring. The ordinary projector arguments allow complete noetherian local coefficient rings with finite residue field, including equal-characteristic ones. The classical Hida construction in Layer 0 assumes `p ≥ 5`; the bounded-weight argument includes the endpoint `p = 5`, as specified in §0.9. Sign decompositions assume `p ≠ 2`. The finite-set algebra in Layer 0a has no prime restriction.
+Write `p` for a rational prime, `E/ℚ_p` for a finite extension, `𝒪` for its valuation ring and `ϖ` for a uniformiser. An assertion for `ℤ_p` does not silently assert the same formula with `p` as a uniformiser of a ramified coefficient ring. The ordinary projector arguments allow complete noetherian local coefficient rings with finite residue field, including equal-characteristic ones. The classical Hida construction of §§0.4–0.15 assumes `p ≥ 5`; §0.17 supplies the odd-prime cuspidal extension and §0.18 the dyadic control target; the bounded-weight argument includes the endpoint `p = 5`, as specified in §0.9. Sign decompositions assume `p ≠ 2`. The finite-set algebra in Layer 0a has no prime restriction.
 
 For odd `p`, put `Γ_w = 1 + pℤ_p` and `Λ_w = 𝒪[[Γ_w]]`. Choosing `γ_w = 1 + p` identifies `[γ_w]` with `1 + X`. In Hida's modular-form convention the weight-`k` ideal is `P_k = (1 + X − (1 + p)^k)`; in distribution-valued symbols the polynomial degree is `k` and the corresponding modular-form weight is `k + 2`. Each occurrence of `k` specifies which convention is in force. The finite character `ω^a` of `μ_{p−1}` is retained: specialisation in one component produces the character `ω^{a−k}`, and erasing it changes the classical form.
 
 The cyclotomic variable is independent of the weight variable. Write `[z]_cyc` for the group element in `𝒪[[ℤ_p^×]]` and `D_ℓ` for the Hecke diamond in a family coefficient algebra. These are different elements even when both are denoted by angle brackets in a source. With right coefficient actions, transposed differentiation has its determinant twist, and an application of `Θ^{k+1}` shifts the `U_p`-slope by `k + 1`. A fixed-radius Banach dual, its completed scalar extension and the full continuous dual over the scalar-extended function algebra are distinguished.
+
+The notation X₁(Np^r), Y₁(Np^r), J₁(Np^r) in §§1.1, 1.3 and 4.1–4.2
+refers to the point model, its compactification and its Pic⁰. Use the point
+forgetful transitions (E,P)↦(E,pP) and the source adjoint cohomological
+Hecke action of IntegralIwasawaTheory §9.0. The covariant ordinary Tate
+quotient in §4.2 uses the lower (Albanese) operator (U_p)_* of
+ModularCurvesPartII §13.2, which under Kummer T_pJ=H¹(1) is the
+source cohomological π₂*π₁^* operator. This fixes
+the étale realization before the dual and universal-character comparison
+to Ochiai’s representation. Section 0.1’s multiplicative Igusa tower has its
+own canonical Tate marking. Compare finite levels by the specified W_N
+and operator adjoints; W_N takes point forgetful maps to quotient-by-α(μ_p)
+maps, so retain those transition maps in every family comparison.
 
 The homology tower uses trace maps. A family period is a coordinate map `θ^± : M^± ≅ 𝕋`; its inverse at 1 is the chosen basis. Thus `θ′ = uθ` multiplies the scalar measure by `u`, while its inverse basis is multiplied by `u⁻¹`. The saturated cohomological eigensymbol line is dual to a homology eigenquotient only after an integral pairing and control theorem, with the coefficient lattice specified. Rational Eichler–Shimura alone gives no assertion about an integral unit ratio.
 
@@ -572,7 +585,16 @@ The finite-set statements use Mathlib’s iterate, factorial, finite-module and 
 
 For a `p`-adic ring `A (A = lim A/pⁿA)` and `N = N₀pʳ` with `p ∤ N₀`, `V(N; A)` is the ring of functions on isomorphism classes of triples `(E, φ, i)` over `p`-adic `A`-algebras — `E` an elliptic curve, `φ : Ê ≅ Ĝ_m` a trivialisation, `i` a level structure compatible with `φ` — compatible with base change; `W(N; A) ⊂ V(N; A)` is the subring of functions whose values at the trivialised Tate curves lie in `A[ζ_{N₀}][[q^{1/N₀}]]`. Evaluation at the Tate curve embeds `V(N; A)` in the `p`-adic completion of `A((q))` with `A`-flat cokernel (the `q`-expansion principle), `V(N; A) = V(N₀; A)`, and classical forms embed via `ω = φ^*(dx/x)`.
 
-`p`-adic rings in Hida's sense; the ordinary Igusa tower of trivialised elliptic curves is constructed here over the level moduli supplied by ModularCurvesPartII §§3.1–3.5 and 5.17.
+`p`-adic rings in Hida's sense. At tame N₀ the base is the multiplicative level
+Y_μ(N₀) of ModularCurves §5.1a and ModularCurvesPartII §§3.8–3.9, 5.17,
+with i:μ_(N₀)↪E[N₀]; retain rigidifying descent when N₀≤3. Construct the ordinary
+Igusa tower of formal trivializations over this base. The p-power compatibility
+in i is determined by the formal trivialization as in (1.6), not by a chosen
+primitive tame root. On Tate(q), i is the canonical μ_(N₀) inclusion and the
+trivialization gives dt/t, so the standard expansion is over A((q)) completed
+p-adically. The all-cusp splitting cover adjoins ζ_(N₀) and q^(1/N₀), explaining
+the larger ring in W(N;A). The point-marked model would require a root already
+at the standard cusp and is not the base used in this q-expansion contract.
 
 Define `V(N; A)` functorially on trivialised triples; the Tate curve `Tate(q)` over `ℤ_p((q))^` carries the canonical trivialisation. `q`-expansion principle (1.8a–`c`): injectivity into `A((q))`, stability under change of `A` and `A`-flatness of the cokernel. The compatibility condition (1.6) makes a level-`N` structure on a trivialised curve equivalent to a level-`N₀` one, so `V(N; A) = V(N₀; A)`. Classical forms of weight `k` embed by evaluating on `(E, ω = φ^*(dx/x))` (1.11).
 
@@ -593,6 +615,8 @@ The `q`-expansion principle is stated with `A`-flat cokernel, not only injectivi
 See [Hida](#hida), §1, (1.6)–(1.9), pp. 238–239 (Numdam PDF pages 9–10; printed page = PDF page + 229); [Hida](#hida), §1, (1.8a–c), p. 239 (Numdam PDF page 10; printed page = PDF page + 229).
 
 This uses `ModularCurvesPartII`, §§3.1–3.5 and 5.17; `ModularCurvesPartII`, §§3.6–3.7 and 4.1–4.4; `ModularCurvesPartII`, §§7.1–7.6.
+
+*Needs for §0.1:* ModularCurves §5.1a; ModularCurvesPartII §§3.8–3.9, 5.17.
 
 ### 0.2 `p`-adic modular forms are limits of classical forms (Katz)
 
@@ -918,6 +942,28 @@ The cuspidal divided-congruence union and completion are exactly `D^S` and `S̄`
 
 This uses Layer 0a; §0.16; `ModularCurvesPartII`, §§7.1–7.6, 13.1–13.6 and 14.1–14.15; `ModularForms`, Layers 4 and 8G; `PadicMeasuresIwasawaAlgebras`, §§1 and 5.2.
 
+### 0.18 Dyadic ordinary control on the full tower
+
+Take `p=2`, an odd tame level `N₀`, and `𝒪` the integers of a finite extension of `ℚ₂`. Use the full unit group `ℤ₂ˣ={±1}×(1+4ℤ₂)`, with `Λ₂=𝒪[[1+4ℤ₂]]` and `Λ₂^full=𝒪[[ℤ₂ˣ]]=Λ₂[{±1}]`. Construct the cuspidal divided-congruence completion and ordinary Hecke algebra from the same modular-curve tower, trace maps and ordinary projector as §0.17, now with full dyadic diamond action. Construct its Hecke-localized ordinary homology, étale cohomology and moment complexes on the actual modular curves. Use fine auxiliary level prime to 2 and descend by the supplied finite-group cochain comparison; when the descent group has even order do not replace derived invariants by exact invariants or average by its order.
+
+Prove finite generation and the torsion-free integral q-expansion model over `Λ₂`. After inverting 2, prove ordinary control and finite projectivity over `Λ₂[1/2]`, with the classical ordinary cuspidal specialization at every weight `k≥2` and finite-order character. Write the classical nebentypus as `ψε₂`, with `ψ` the tame character modulo `N₀` and `ε₂` the finite-order character of `ℤ₂ˣ`. Retain the full weight/diamond character and impose the classical parity relation `ψ(−1)ε₂(−1)=(−1)^k`. Record the normalization of the cohomological weight shift when comparing with the homology moment map. Work at levels `N₀2^r` with `r≥max(2,condExponent₂ ε₂)` so `1+4ℤ₂` is the torsion-free tower group, and prove the ordinary degeneracy comparison with the minimal classical level `r=max(1,condExponent₂ ε₂)` when that is smaller. Include weight two, new-quotient selection, first-coefficient duality, Hecke operators and flat coefficient change.
+
+Keep the order-two diamond action, the cyclotomic torsion character and complex conjugation with their separate geometric meanings. In particular the integral cohomology carries complex conjugation without a claimed decomposition into a direct sum of its plus and minus eigenspaces. Only after inverting 2 use `(1±c)/2` for the relevant involution c. Prove the integral comparison with these rational eigenspaces using the actual kernels and cokernels of `1±c` and the norm `1+c`, rather than using the odd-prime signed-module assertion of §1.1. Construct the integral moment/control maps, derive their exact error sequences from the ordinary complexes and finite-group descent, and identify the 2-primary torsion at each arithmetic point. Record the actual annihilator/denominator ideals in period and congruence comparisons; a uniform exponent or integral freeness/perfectness is asserted only on a domain where it is proved. The rational specialization is an isomorphism, while the integral comparison retains its finite 2-primary kernels and cokernels on the finite coefficient lattices.
+
+For the rational ordinary cuspidal Hecke algebra at odd `N₀>1`, use [Ghate–Kumar](#ghate-kumar), Theorem 8.1 (author PDF p. 12). It identifies specialization at `u↦u^k ε₂(u)` on `1+4ℤ₂` with the classical ordinary cuspidal Hecke algebra for the `Γ₁(4N₀)∩Γ₀(2^r)` presentation with the corresponding character, for `k≥2` and `r≥2`. Transport the Hecke action to the roadmap convention, then recover the classical `ψε₂` component using the tame diamonds and the order-two diamond after inverting 2. Use Ghate–Kumar Theorem 3.1 for cohomological control and [Kumar](#kumar-dyadic), Theorems 5.2–5.3, for ordinary homology coinvariants and freeness on the weight-two tower. For `N₀=1` keep the auxiliary-level descent target and use Ghate–Kumar Proposition 9.2 for the absence of tame-level-one ordinary families.
+
+Compare the actual tower and first-coefficient duality with these constructions. Prove the comparison with the weighted étale moment maps and compute the integral control errors using the complexes of Layer 0a, including the order-two cohomology and lattice errors. The Hecke algebra specialization alone does not identify these maps or their integral kernels and cokernels. Supply the unsplit dyadic input to §§4.1–4.2 and the regulator comparison of §4.6; the higher-weight differential and reciprocity calculations are consumers in BeilinsonFlach §§4.1–5.1, never inputs to this control theorem.
+
+**Checks.**
+
+- `−1∉1+4ℤ₂`: dropping the full order-two action loses finite characters, even though the remaining group is procyclic. A primitive character of conductor 8 requires level at least `8N₀`.
+- On the free lattice with c exchanging two basis vectors, the plus and minus eigenlattices have direct-sum quotient `𝒪/2𝒪` (index 2 over `ℤ₂`); they span after inverting 2. Thus a rational signed decomposition does not give an integral direct-sum decomposition or a unit period ratio.
+- The weight-two newform of 15a1 has `a₂=−1`. Verify its unit-root stabilization at level 30 and its ordinary comparison at level 60. For 11a1, `a₂=−2` and 2 is nonordinary.
+- The weight-three form `η(z)³η(7z)³` has `a₂=−3` and tame character `χ₋₇`. Its ordinary stabilization has `ε₂=1` and satisfies the parity relation because `χ₋₇(−1)=−1`.
+- For trivial finite character, the conductor comparison still uses a tower stage at least 2; an assertion that every cyclotomic layer has degree 2 from the first stage is not permitted.
+
+*Needs:* Layer 0a; §0.16; ModularCurvesPartII §§7.1–7.6, 13.1–13.6, 14.1–14.15; ModularForms §§8.0–8.2; EtaleCohomologyFoundations §§F.4.0–F.4.6; ProfiniteCohomology Layers 3 and 5; PadicMeasuresIwasawaAlgebras §§1.1–1.4, 5.2. Section 0.17 supplies the odd-prime comparison to be recovered, not a theorem invoked at p=2.
+
 ### Examples
 
 Fix `p≥5` and a Teichmüller component `ω^a`. Evaluating `[1+p]` at weight `k` sends it to `(1+p)^k` and sends `X` to `(1+p)^k−1`. The residual character of the weight-`k` specialization is `ω^{a−k}`; choosing `k≡a` modulo `p−1` makes it trivial. Two different congruence classes therefore require different components, even when their principal-unit coordinates are arbitrarily close.
@@ -926,7 +972,7 @@ For a normalized ordinary eigenform `f`, the specialization of its `Λ`-adic `q`
 
 ### Dependencies
 
-Layer 0a provides the ordinary projector, exactness and compact module operations. `IntegralIwasawaTheory`, §9.0, supplies the shared rational ordinary towers, `rationalOrdinaryControl` and normalized ordinary Eisenstein family; §§5.0 and 6.3 supply the canonical analytic normalization. Sections 0.7–0.13 transport those maps, retain the independent weight-two rank proof and compare the broader character families. Classical forms and full Hecke eigenproperties come from `ModularForms`, Layers 4 and 8G, and the existing Tau Ceti classical carriers. `ModularCurvesPartII`, §§3–5, 7, 13–17, supplies the ordinary elliptic geometry, cohomology and `q`-expansion comparisons; the Igusa and weight-two rank comparisons are targets here. `PadicMeasuresIwasawaAlgebras`, §§1 and 5.2, supplies `Λ`, its complete topology and topological Nakayama; `DirichletPadicLFunctions`, §§1.6 and 5.4–5.9, supplies the full-character arithmetic Eisenstein constants, measures and interpolation used by §0.12. The compact Nakayama argument uses the completeness and finite-residue hypotheses stated in §0.16.
+Layer 0a provides the ordinary projector, exactness and compact module operations. `IntegralIwasawaTheory`, §9.0, supplies the shared rational ordinary towers, `rationalOrdinaryControl` and normalized ordinary Eisenstein family; IntegralIwasawaTheory §§5.0 and 6.3 supply the canonical analytic normalization. Sections 0.7–0.13 transport those maps, retain the independent weight-two rank proof and compare the broader character families. Classical forms and full Hecke eigenproperties come from `ModularForms`, Layer 4 and §8.2, and the existing Tau Ceti classical carriers. `ModularCurvesPartII`, §§3–5, 7, 13–17, supplies the ordinary elliptic geometry, cohomology and `q`-expansion comparisons; the Igusa and weight-two rank comparisons are targets here. `PadicMeasuresIwasawaAlgebras`, §§1 and 5.2, supplies `Λ`, its complete topology and topological Nakayama; `DirichletPadicLFunctions`, §§1.6 and 5.4–5.9, supplies the full-character arithmetic Eisenstein constants, measures and interpolation used by §0.12. The compact Nakayama argument uses the completeness and finite-residue hypotheses stated in §0.16.
 
 ## Layer 1: Integral period modules and family measures
 
@@ -994,7 +1040,7 @@ Without `p`-distinguishedness `M^±_m` need not be free; the family period is th
 
 See [EPW](#epw), §4.1, Proposition 4.1.1, p. 28 (arXiv v1; printed page = PDF page).
 
-This uses §1.2; §1.1; §0.17; `ModularCurvesPartII`, §§13.1–13.6 and 14.13–14.15.
+This uses ModularCurves §5.1a; ModularCurvesPartII §§13.2, 13.4; §1.2; §1.1; §0.17; `ModularCurvesPartII`, §§13.1–13.6 and 14.13–14.15.
 
 ### 1.4 Family periods as trivialisations of an invertible module
 
@@ -1134,7 +1180,7 @@ Use `SerreWeightAndLevelOptimisation` §2.13 for tame-conductor descent and its 
 - If the local representation is split unramified with two distinct characters, interchanging the quotient changes the prescribed residual `U_p` eigenvalue. A witness for one ordering does not discharge the other.
 - At `p=3` the coefficient field and characteristic-zero character may change while the residual identification and ordered ordinary quotient remain fixed.
 
-*Needs:* `SerreWeightAndLevelOptimisation`, §§2.13, 3.1, 3.5–3.7 and Layer 4; `AlgebraicModularFormsAndSerreWeights`, R15.5 (eigenvalue lifting); `ModularForms`, Layer 4.
+*Needs:* `SerreWeightAndLevelOptimisation`, §§2.13, 3.1, 3.5–3.7 and Layer 4; `AlgebraicModularFormsAndSerreWeights`, Layer 5 (eigenvalue lifting); `ModularForms`, Layer 4.
 
 ### 1.9 The reduced Hida algebra `T_Σ` of a residual representation and its branches
 
@@ -1913,7 +1959,7 @@ Construct the preferred Eisenstein representation as the extension `0→χ₁→
 - At each good prime `ℓ`, its trace is `χ₁(Frob_ℓ)+χ₂(Frob_ℓ)=a_ℓ(f)` and its determinant is their product; these identities alone do not determine the extension.
 - Distinct `α,β` give two different Frobenius lines. Their existence does not split the filtered crystalline representation, and global nonsplitting does not preclude local splitting.
 
-This uses `AlgebraicModularFormsAndSerreWeights`, §R15.5A.2; `SelmerIwasawaCohomology`, §§2.2 and 4.9–4.12; `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §§R07.P2–R07.P5.
+This uses `AlgebraicModularFormsAndSerreWeights`, §6.2; `SelmerIwasawaCohomology`, §§2.2 and 4.9–4.12; `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §§R07.P2–R07.P5.
 
 **3.1 Critical-slope, critical and `θ`-critical refinements.** For cuspidal forms use the supplied criticality and theta-criticality predicates of `ModularSymbolsPadicLFunctions`, §3.0, transported through §2.7a and the forms comparison of §2.10. The predicates below extend those carriers to the stated Eisenstein domain.
 
@@ -2240,48 +2286,41 @@ Layer 2 supplies the global family symbol charts, coherent eigensymbols and clas
 
 ## Layer 4: Galois representations, Selmer conditions and family reciprocity
 
-### 4.0 Finite-level modular zeta classes and cyclotomic bounds
+<a id="40-finite-level-modular-zeta-classes-and-cyclotomic-bounds"></a>
+
+### 4.0 Finite-level inputs and the family Euler-system bound
 
 #### 4.0.1 Geometric classes, moments and norm relations
 
-Use the open modular curves and weight local systems of `ModularCurvesPartII`, §§3.1–3.5, 5.17 and 14.1–14.4a. Construct the normalized theta unit the theta unit with smoothing parameter c on an elliptic curve with `c` invertible and prime to 6: its divisor is `c²[0] − [c]⁎[0]`, its norm under multiplication by an integer prime to `c` has the prescribed distribution identity, and its leading Tate coefficient has Kato's normalization. Torsion evaluation gives the smoothed Siegel units. The API includes divisor, base change, isogeny norm and Tate `q`-expansion; fixing only the divisor does not fix the scalar. For `M,N ≥ 1`, `M + N ≥ 5`, integers `c,d > 1` with `gcd(c,6pM) = gcd(d,6pN) = 1`, construct the ordered Beilinson symbol from the two units on the two-index level curve. Develop the products and finite-étale transfers of these particular symbols, together with their étale Chern maps: the Chern image is the cup product of the two Kummer classes. Require base change, antisymmetry, the Steinberg relation, projection formula and transfer transitivity. These are local construction targets over the supplied open curves, not assumed symbol data.
+Use KatoEulerSystems §0.0 for the normalized theta and Siegel units, the ordered
+Beilinson symbol and its Chern class, and the finite-level moment and norm relations.
+Section 4.5 uses these classes in the family tower.
 
-For weight `k ≥ 2`, `1 ≤ r′ ≤ k − 1` and integral twist `r`, define the modular zeta class with parameters c, d, M, N, k, r and r′ by the Chern moment map applied to the `p`-power level tower of those symbols. Specify the integral divided-power lattice before the rational symmetric-power comparison. The image lies in the degree-one arithmetic cohomology of the geometric weight-`k−2` local system with twist `k−r`. Construct the Hochschild–Serre edge comparison with the finite-ramification Galois model of `SelmerIwasawaCohomology`, §3.15. For a new prime `ℓ ∤ Mpcd`, write `A_ℓ = T′(ℓ)⟨1/ℓ,1⟩⁎` and `B_ℓ = ⟨1/ℓ,1/ℓ⟩⁎`. The conductor norm factor is `1 − ℓ^(−r)A_ℓ + ℓ^(k−1−2r)B_ℓ` if `ℓ ∤ N`, and `1 − ℓ^(−r)A_ℓ` if `ℓ | N`; the repeated `p`-level factor is the identity. Prove the `p`-level trace relation, moment compatibility, coefficient change, Hecke/diamond equivariance and descent from smoothed classes after retaining their explicit auxiliary factors.  Projection to a classical eigenform uses `AlgebraicModularFormsAndSerreWeights`, §R15.5A.2; transport its arithmetic Frobenius to the geometric cohomological convention of §4.1 before writing the class norm factor as `det(1 − Frob_ℓ X)`. Sources: [Kato](#kato), §§1–2, pp. 121–133; §§8.1–8.9, pp. 180–185; [Ochiai](#ochiai), Proposition 1.2, pp. 117–118.
-
-**Checks.**
-
-- For nonzero `c`-torsion in characteristic zero, the theta unit has a simple pole, while at zero its order is `c² − 1`. The constant function 1 fails this divisor test for `c > 1`.
-- Its isogeny norm equals the normalized unit on the target curve; changing it by an arbitrary scalar generally breaks that equality.
-- For `c = 1`, extend the normalized theta convention by the constant unit 1; its divisor and every associated ordered symbol are zero. An unspecified scalar with divisor zero would fail this normalization.
-- At `k = 2, r = 1`, the good-prime factor is `1 − A_ℓ/ℓ + B_ℓ/ℓ`; the bad-prime factor lacks the quadratic term. This distinguishes the two conductor cases.
-- Raising a conductor already divisible by `p` gives ordinary trace compatibility with factor 1. Reinserting the good-prime Euler polynomial fails this test.
-- Interchanging the two units negates their Chern cup product; forgetting the order changes the sign of reciprocity.
-- At weights with `p | (k−2)!`, the divided-power moment is integral although the naive identification with the symmetric-power dual by factorial division need not be.
+*Needs:* KatoEulerSystems §0.0.
 
 #### 4.0.2 Modular explicit reciprocity
 
-Construct the modular dual exponential from the continuous period-sequence boundary maps of `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §R07.P3, and identify it on the open-curve local system with the filtered de Rham realization of `AlgebraicModularFormsAndSerreWeights`, §R15.5A.1. For the classes of §4.0.1, assume `1 ≤ r,r′ ≤ k−1`, at least one of `r,r′` is `k−1`, and every prime divisor of `M` divides `N`; when `(r,r′) = (k−2,k−1)` require `M ≥ 2`. Prove explicit reciprocity: its image is Kato's normalized product of Eisenstein series with the period pairing, multiplied by `1` when `p | M`, by `1 − p^(−r)T′(p)⟨1/p,1⟩⁎` when `p ∤ M` and `p | N`, and by `1 − p^(−r)T′(p)⟨1/p,1⟩⁎ + p^(k−1−2r)⟨1/p,1/p⟩⁎` when `p ∤ MN`. The Eisenstein product and its Hecke/Betti/de Rham comparisons are defined with the classical series of `ModularForms`, Layer 0; retain the literal dual and twist of the coefficient system. After projection to the eigenform and the period chosen in §4.5, this is the displayed critical L-value formula there. Require localization, coefficient-change and moment naturality, and explicit preservation of auxiliary smoothing factors.
+Use KatoEulerSystems §3a.3 for the two-index reciprocity law with its three
+Euler operators and §3a.4 for passage to labelled classes and eigenform quotients.
+Sections 4.5–4.6 use the single-form identities at arithmetic specializations,
+with the same dual, twist, and auxiliary smoothing factors.
 
-The proof includes the local reciprocity comparison for the actual norm-compatible theta units: identify the Kummer cup-product trace with the filtered differential expression used by Kato, and prove the comparison square of §10, (10.9.5). Finite-local-field exponential existence alone does not prove that square. The residue field of the completed modular function field has finite `p`-basis and need not be perfect; construct the required differential/connection comparison in precisely that scope. Sources: [Kato](#kato), §§9.5–9.7, pp. 188–189, §10, (10.9.5) and Proposition 10.12, pp. 195–198, and §11, pp. 199–217; the eigenform formula is [Ochiai](#ochiai), Proposition 1.2(3), p. 118.
-
-**Checks.**
-
-- In weight two at `r = 1`, both nonconstant `p`-powers in the good-`p` factor are `p⁻¹`; they are not integral units and cannot be dropped in the lattice comparison.
-- The three `p`-level cases give respectively a constant, linear or quadratic Euler operator. They agree with the conductor/moment normalization of §4.0.1.
-- The identity is linear in the class; a zero class has zero dual-exponential image. A nonzero critical value therefore excludes replacement of the geometric class by zero.
-- Interchanging the ordered units negates both the cup-product side and the normalized period pairing. Changing only one sign fails the equality.
+*Needs:* KatoEulerSystems §§3a.3–3a.4.
 
 #### 4.0.3 Cyclotomic torsion and the Euler-system bound
 
-For a classical cuspidal eigenform `f` of weight `k ≥ 2`, coefficient field `E`, stable lattice `L` and cyclotomic Iwasawa algebra `Λ_cyc`, prove the rational cyclotomic cohomological Euler-system bound using the projected classes of §4.0.1 and their reciprocity of §4.0.2: degree-one Iwasawa cohomology has generic rank one, degree two is torsion, the geometric zeta submodule is non-torsion, and at each height-one prime of `Λ_cyc[1/p]`, the length of degree-two cohomology is at most that of degree one modulo the zeta submodule plus the length of local degree-two cohomology at p. The latter can be nonzero at a weight-two potentially multiplicative exceptional character and is retained there. Include the CM case through its induced-character decomposition and the corresponding elliptic-unit argument, rather than assuming a non-CM unipotent image. If `p` is odd and, in some integral basis of `L`, the image of `G_(ℚ(μ_(p∞)))` contains `SL₂(ℤ_p)`, prove integrality of the zeta submodule and the integral height-one inequality. Retain the local degree-two term at the exceptional primes; away from them it is zero. A choice of smoothed generator additionally retains its auxiliary factors. This is a theorem about the actual geometric classes, with Kolyvagin derivative relations and local singular/unramified comparison as proof targets here.
+Use KatoEulerSystems §§4.2b, 4.4–4.4a and 7.3a for the single-form geometric zeta submodule, its
+cyclotomic bounds and the good-period ordinary Selmer bound. The CM branches use the extra module and comparison hypotheses stated there.
 
-When `p ∤ N` and `a_p(f)` is a unit, use the saturated ordinary lattice filtration and the exact Greenberg local condition of `SelmerIwasawaCohomology`, §2.8. Prove torsion of the classical ordinary Selmer dual, and the rational height-one bound of its compact dual by the ordinary `p`-adic L-function with the fixed good periods. For the all-prime integral bound impose `p` odd, the cyclotomic integral `SL₂(ℤ_p)` image condition just stated and good integral period bases: in the dual lattice `U ⊂ V(f*) ≃ L*(1−k)`, the de Rham vector generates `H⁰(ℚ_p, ℤ̂_p^ur ⊗ U″(k−1))` and the two Betti vectors generate `U⁺` and `U⁻`; retain the literal dual when factorials are nonunits. For the specialization step in §4.8 prove the following Euler-system bound. Let `B = 𝒪[[X₁,…,Xₙ]]`, `n ≥ 1`, and `V` a free rank-two `B`-representation unramified outside a finite `S` containing `p` and infinity, with an Euler system `z(r) ∈ H¹(ℚ(μ_r),V)`. Assume `z(1)` is not `B`-torsion, every finite `v ∈ S` has `B`-torsion `H²(ℚ_v,V)`, both `det V` and `det V*(1)` have infinite image, the residual representation is irreducible, and the two complex-conjugation eigenspaces have rank one. Require `τ ∈ G_(ℚ(μ_(p∞)))` acting as `(1 P_τ; 0 1)` with `P_τ ≠ 0` in a `B`-basis and `τ′ ∈ G_ℚ` acting by `−1`. Then `X²_S(V) = ker(H²(G_(ℚ,S),V) → ⊕_(v∈S) H²(ℚ_v,V))` is finite `B`-torsion, and, if it has a generating set of `k` elements, `(P_τ^k) char_B(H¹(G_(ℚ,S),V)/Bz(1)) ⊆ char_B(X²_S(V))`. Prove its specialization and local-condition comparisons for the Hida deformation of §4.8; the same fixed unipotent factor must work at all height-one primes. The local singular quotient and global localization errors are those of the Selmer supplier. Sources: [Kato](#kato), Theorems 12.4–12.5, pp. 221–222, §§15.12–15.17, pp. 263–265, and §§17.1–17.5, pp. 272–274; [Ochiai](#ochiai), §2, Theorems 2.4 and 2.6, pp. 123–125.
+For the specialization step in §4.8 prove the following Euler-system bound. Let `B = 𝒪[[X₁,…,Xₙ]]`, `n ≥ 1`, and `V` a free rank-two `B`-representation unramified outside a finite `S` containing `p` and infinity, with an Euler system `z(r) ∈ H¹(ℚ(μ_r),V)`. Assume `z(1)` is not `B`-torsion, every finite `v ∈ S` has `B`-torsion `H²(ℚ_v,V)`, both `det V` and `det V*(1)` have infinite image, the residual representation is irreducible, and the two complex-conjugation eigenspaces have rank one. Require `τ ∈ G_(ℚ(μ_(p∞)))` acting as `(1 P_τ; 0 1)` with `P_τ ≠ 0` in a `B`-basis and `τ′ ∈ G_ℚ` acting by `−1`. Then `X²_S(V) = ker(H²(G_(ℚ,S),V) → ⊕_(v∈S) H²(ℚ_v,V))` is finite `B`-torsion, and, if it has a generating set of `k` elements, `(P_τ^k) char_B(H¹(G_(ℚ,S),V)/Bz(1)) ⊆ char_B(X²_S(V))`. Prove its specialization and local-condition comparisons for the Hida deformation of §4.8; the same fixed unipotent factor must work at all height-one primes. The local singular quotient and global localization errors are those of the Selmer supplier. Sources: [Kato](#kato), Theorems 12.4–12.5, pp. 221–222, §§15.12–15.17, pp. 263–265, and §§17.1–17.5, pp. 272–274; [Ochiai](#ochiai), §2, Theorems 2.4 and 2.6, pp. 123–125.
+
+*Needs:* KatoEulerSystems §§4.2b, 4.4–4.4a and 7.3a for the single-form specialization;
+EulerSystemsAndKolyvaginSystems §§2.5, 8.2, 8.6–8.7; SelmerIwasawaCohomology §§3.1–3.2.
 
 **Checks.**
 
-- Localizing away from `p` removes `p`-power auxiliary denominators, but proves no assertion at the height-one prime `(p)`.
-- At a CM form the rational theorem still applies; a hypothesis requiring a nontrivial non-CM unipotent would exclude this case.
-- Over a height-one `DVR`, quotient by a nonzero element `ϖⁿ` has `length n`. The zero element gives a nontorsion quotient and is excluded by the proved non-torsion statement.
+- At a CM form the single-form rational bound of KatoEulerSystems §4.4a applies with its separate elliptic-unit hypotheses. The family bound requires a nontrivial unipotent, so it excludes a CM family.
+- Over a height-one `DVR`, quotient by a nonzero element `ϖⁿ` has `length n`. The zero element gives a nontorsion quotient. The family theorem assumes a non-torsion class, and KatoEulerSystems §4.2b proves non-torsion for the single-form geometric submodule.
 - The norm polynomial in the Kolyvagin relation uses Frobenius in the field class action separately from its coefficient action, as in §4.5. Replacing both by a scalar loses the conductor relation.
 
 ### 4.1 Hida's big Galois representation and its nearly ordinary twist
@@ -2309,7 +2348,9 @@ This construction concerns ordinary elliptic modular families over `ℚ`. The un
 
 See [Ochiai](#ochiai), §1, pp. 114–116 (Hida's nearly ordinary Hecke algebra, condition (F) and the basic properties 1)–3) of the Hida deformation); [EPW](#epw), §2.3, Theorem 2.3.1, p. 10.
 
-This uses §0.17; §1.9; §1.1; §1.2; `ModularCurvesPartII`, §13.5 (The modular Jacobian Tate module); `ModularCurvesPartII`, §17.2 (The Eichler–Shimura relation); `IntegralHeckeAndGaloisDeterminants`, §4.2 (finite-quotient witnesses and interpolation); `PadicMeasuresIwasawaAlgebras`, §§0.1 and 1 (measures and completed group algebras).
+**Dyadic extension of the same cohomological construction.** At `p=2` consume §0.18's unsplit ordinary tower over `𝒪[[1+4ℤ₂]]`, with its full finite diamond action. Construct the Hecke-localized Galois module on those same cohomology groups, finite and torsion-free over the chosen branch and of generic rank two; on a branch where the freeness hypothesis (F) is established retain that actual free lattice. Prove arithmetic specialization to the same cohomological Deligne lattice and the dual/Tate-twist normalization bridge used above, keeping the finite characters and all integral control errors. For the universal cyclotomic deformation retain `Γ₂^full=Gal(ℚ(μ_(2^∞))/ℚ)≃ℤ₂ˣ` and its group algebra; do not identify it with `1+4ℤ₂` or use integral sign idempotents. Write the determinant and arithmetic specialization with these actual full characters, including the finite-order branch character. Prove the resulting formulas rather than substituting p=2 into a Teichmüller-component formula whose integral projector does not exist. The residual irreducibility and freeness hypotheses remain explicit, and no scalar period comparison is declared a unit merely because the rational representations agree.
+
+This uses ModularCurves §5.1a; ModularCurvesPartII §§13.2, 13.4; §§0.17–0.18; §1.9; §1.1; §1.2; `ModularCurvesPartII`, §13.5 (The modular Jacobian Tate module); `ModularCurvesPartII`, §17.2 (The Eichler–Shimura relation); `IntegralHeckeAndGaloisDeterminants`, §4.2 (finite-quotient witnesses and interpolation); `PadicMeasuresIwasawaAlgebras`, §§0.1 and 1 (measures and completed group algebras).
 
 ### 4.2 The ordinary filtration of the big Galois representation at `p`
 
@@ -2333,7 +2374,9 @@ The modular-curve supplier provides the Jacobian and its ordinary special-fibre 
 
 See [Ochiai](#ochiai), §1, p. 116, basic properties 4)–5); [EPW](#epw), §2.3, Theorem 2.3.4(3), p. 13.
 
-This uses §4.1; `ModularCurvesPartII`, §13.5 (The modular Jacobian Tate module).
+At `p=2` construct the ordinary filtration on §4.1's dyadic cohomological module from §0.18's tower. Identify the unramified quotient on the covariant Tate module and apply §4.1's dual and Tate-twist comparison to obtain the unramified `α̃` submodule before the universal cyclotomic twist in the cohomological convention. Verify the same arithmetic character formulas with the full finite-order action. Saturation, rank-one projectivity and any freeness are proved on the specified non-Eisenstein, p-distinguished branch domain; retain the actual finite 2-primary control errors. This extends the existing filtration on its canonical module and introduces no separate dyadic representation carrier.
+
+This uses ModularCurves §5.1a; ModularCurvesPartII §§13.2, 13.4; §0.18 for the dyadic extension; §4.1; `ModularCurvesPartII`, §13.5 (The modular Jacobian Tate module).
 
 ### 4.3 Greenberg and Bloch–Kato Selmer groups of the nearly ordinary deformation
 
@@ -2396,7 +2439,7 @@ Under `(F)`, let `R` be the set of square-free integers prime to `S`. There is a
 
 Hypothesis `(F)`; `p ≥ 3`. Write `f*_κ` for the coefficient-conjugate dual form, with inverse nebentypus. The basis `δ^{dR}_κ` is the vector in `Fil^{w(κ)+2−j}V_dR(f*_κ)` corresponding to `f*_κ`; extend coefficients and use Ochiai’s identification with `Fil⁰ D_dR((V^{(j,κ)})*(1))`, with the same Tate and Teichmüller twists. The L-value is that of `f_κ`, while the dual form specifies this target line.
 
-At each level `Np^t` and each cyclotomic level, The modular zeta elements of §4.0.1 lie in the étale cohomology of the modular curves; their ordinary projections are compatible under the trace maps in the weight (via the moment maps of §4.0.1) and in the cyclotomic variable (the norm relations of §4.0.1). The limit over both towers defines `Z(r)` in Iwasawa cohomology of `T*(1)`; the norm relations are inherited. The dual-exponential formula at arithmetic points is Kato's explicit reciprocity law (§4.0.2) at the specialised form.
+At each level `Np^t` and each cyclotomic level, the modular zeta elements of §4.0.1 lie in the étale cohomology of the modular curves; their ordinary projections are compatible under the trace maps in the weight (via the moment maps of §4.0.1) and in the cyclotomic variable (the norm relations of §4.0.1). The limit over both towers defines `Z(r)` in Iwasawa cohomology of `T*(1)`; the norm relations are inherited. The dual-exponential formula at arithmetic points is Kato's explicit reciprocity law (§4.0.2) at the specialised form.
 
 At every arithmetic point the dual exponential of the specialised class is the critical L-value over the complex period (Proposition 1.2(3)).
 
@@ -2420,13 +2463,13 @@ This uses §4.1; §4.0.1; §4.0.2; `SelmerIwasawaCohomology`, §3.1.
 
 ### 4.6 The Perrin-Riou big logarithm in families
 
-Let `M` be an unramified profinite `ℤ_p[G_{ℚ_p}]`-module (for the application, the unramified coefficient module obtained from the quotient of `T*(1)` dual to the `F⁺T` submodule, after removing its cyclotomic twist) and `D(M) = (M ⊗̂ ℤ_p^{ur})^{G_{ℚ_p}}` with Frobenius `φ`. There is a map `L_M : H¹(ℚ_p, M ⊗̂ Λ_Γ(−j_univ)) → D(M) ⊗̂ I^{−1}Λ_Γ`, where `I` is the kernel of specialisation at `j = −1`, functorial in `M` and commuting with `End_{ℤ_p[G_{ℚ_p}]}(M)`, with kernel `H⁰(ℚ_p, M)` and image under the pole-residue quotient `I⁻¹Λ_Γ/Λ_Γ` contained in `D(M)^{φ=1}`; for `M` finite free over `ℤ_p` it is Perrin-Riou's big logarithm. The application to the suitable unramified quotient of `T*(1)`, after removing its universal cyclotomic twist, is a regulator. Identifying it with Ochiai’s map `Ξ:H¹_{/f}(ℚ_p,T*(1))→Frac(H^{n.o.}_F)`, with his normalization, integrality and height-one length comparison, is a separate input; it does not follow from KLZ Theorem 8.2.3 alone.
+For odd `p`, let `M` be an unramified profinite `ℤ_p[G_{ℚ_p}]`-module (for the application, the unramified coefficient module obtained from the quotient of `T*(1)` dual to the `F⁺T` submodule, after removing its cyclotomic twist) and `D(M) = (M ⊗̂ ℤ_p^{ur})^{G_{ℚ_p}}` with Frobenius `φ`. There is a map `L_M : H¹(ℚ_p, M ⊗̂ Λ_Γ(−j_univ)) → D(M) ⊗̂ I^{−1}Λ_Γ`, where `I` is the kernel of specialisation at `j = −1`, functorial in `M` and commuting with `End_{ℤ_p[G_{ℚ_p}]}(M)`, with kernel `H⁰(ℚ_p, M)` and image under the pole-residue quotient `I⁻¹Λ_Γ/Λ_Γ` contained in `D(M)^{φ=1}`; for `M` finite free over `ℤ_p` it is Perrin-Riou's big logarithm. The application to the suitable unramified quotient of `T*(1)`, after removing its universal cyclotomic twist, is a regulator. Identifying it with Ochiai’s map `Ξ:H¹_{/f}(ℚ_p,T*(1))→Frac(H^{n.o.}_F)`, with his normalization, integrality and height-one length comparison, is a separate input; it does not follow from KLZ Theorem 8.2.3 alone.
 
 `M` unramified and profinite; Hida-family coefficients for the application. `j_univ` denotes the universal cyclotomic character, not an integer. Use the quotient of the Tate dual induced by the dual of `F⁺T`, rather than ambiguously dualizing `F⁻`. Frobenius on `D(M)` has the KLZ unramified-coefficient convention. The residue is in `I⁻¹Λ/Λ`, not `Λ/I`.
 
 Define `N(M) = D(M)[[π]]` with `φ` and its left inverse `ψ`, use Fontaine's isomorphism `H¹(ℚ_p, M ⊗ Λ_Γ(−j)) ≅ (π⁻¹N(M))^{ψ=1}` and the exact sequence for `1 − φ`; `φ` is invertible on `D(M)`, so `N(M)^{ψ=0} = D(M) ⊗̂ Λ_Γ`. Both sides commute with inverse limits, so the case of finite `M` suffices.
 
-This roadmap constructs the KLZ unramified profinite-module regulator in its stated scope. Ochiai’s `Ξ` and the integral normalization/length comparison remain separate source inputs; the KLZ pole and `H⁰`-kernel prevent an automatic integral height-one isomorphism.
+For `p≥5` this is the unramified profinite-module regulator in [KLZ](#klz), Theorem 8.2.3. At `p=3` prove it by the same local argument, using Fontaine's `ψ=1` comparison and the `1−φ` sequence above. The statement in KLZ is subject to the standing `p≥5` hypothesis of §7.2. Ochiai’s `Ξ` and the integral normalization/length comparison remain separate source inputs; the KLZ pole and `H⁰`-kernel prevent an automatic integral height-one isomorphism.
 
 - `L_M` for an unramified profinite `M`.
 - `L_M` commutes with maps of unramified modules and with `End(M)`.
@@ -2438,12 +2481,14 @@ This roadmap constructs the KLZ unramified profinite-module regulator in its sta
 
 - For `M = 0` the map is zero.
 - For `M = ℤ_p` with trivial action, `D(M) = ℤ_p`, `φ = 1`, and the kernel is `H⁰(ℚ_p, ℤ_p) = ℤ_p`.
-- For `M` finite free over `ℤ_p`, `L_M` is Perrin-Riou's regulator (§4.0.2 and SelmerIwasawaCohomology Layer 3 conventions).
+- For `M` finite free over `ℤ_p`, `L_M` is Perrin-Riou's regulator (PadicHodgeRegulators §8.8 and SelmerIwasawaCohomology Layer 3 conventions).
 - The image is in `D(M) ⊗ I^{−1}Λ_Γ`, not in `D(M) ⊗ Λ_Γ`: a pole at `j = −1` can occur when `D(M)^{φ=1} ≠ 0`.
 
 See [KLZ](#klz), §8.2, Definition 8.2.1 and Theorem 8.2.3 with proof, p. 42 (arXiv v6); [Ochiai](#ochiai), §1, Theorem B, p. 119.
 
-This uses §4.2; `SelmerIwasawaCohomology`, §3.1; `SelmerIwasawaCohomology`, §3.6.
+**Dyadic regulator comparison.** Extend this construction to §0.18's full dyadic coefficient modules, using the torsion-free `1+4ℤ₂` tower together with the full order-two action. Prove the rational logarithm/exponential interpolation and its comparison with the full cyclotomic Iwasawa cohomology. Compute the integral kernel, residue and lattice image from the actual `ψ/φ` and finite-group cochain sequences, recording any extra 2-primary term; the displayed odd-prime kernel/image formula is not transported through a nonexact integral sign projector. Preserve the explicit denominator ideal in the arithmetic specialization and in the pairing used by BeilinsonFlach; remove it only with a proved integral comparison. This extension consumes §§0.18, 4.1–4.2 and the existing local regulator carriers, not a Beilinson–Flach reciprocity law.
+
+This uses §0.18 for the dyadic extension; §4.2; `SelmerIwasawaCohomology`, §3.1; `SelmerIwasawaCohomology`, §3.6.
 
 ### 4.7 The two-variable `p`-adic L-function of a Hida family and the family reciprocity law
 
@@ -2525,7 +2570,7 @@ In a Coleman family `α` is the `U_p`-eigenvalue with `|α|≤1`, and the rank-o
 
 ### Dependencies
 
-Layer 1 supplies ordinary periods and measures; Layer 2 supplies the finite-slope eigenmodule; Layer 3 supplies the local eigenline. `IntegralHeckeAndGaloisDeterminants`, Layer 4, supplies determinant interpolation. `SelmerIwasawaCohomology`, §§2.21–2.24 and 3.8–3.14, supplies Selmer cones, control and their determinant comparisons; characteristic ideals use `PadicMeasuresIwasawaAlgebras`, §4.6, subject to the perfectness, local-error and normality hypotheses verified here. §4.0 constructs the finite-level modular zeta classes, reciprocity and cyclotomic bounds used by the family targets. The integral Coleman map, period bridge and Coleman-family triangulation are targets in this layer. The relative Robba realization and Herr/Iwasawa comparisons use `PhiGammaModulesAndIwasawaCohomology`, §§1.1–1.2, 3.6, 4.5 and 5.4, with derived coefficient change where required.
+Layer 1 supplies ordinary periods and measures; Layer 2 supplies the finite-slope eigenmodule; Layer 3 supplies the local eigenline. `IntegralHeckeAndGaloisDeterminants`, Layer 4, supplies determinant interpolation. `SelmerIwasawaCohomology`, §§2.21–2.24 and 3.8–3.14, supplies Selmer cones, control and their determinant comparisons; characteristic ideals use `PadicMeasuresIwasawaAlgebras`, §4.6, subject to the perfectness, local-error and normality hypotheses verified here. §4.0 uses the finite-level modular zeta classes, reciprocity and cyclotomic bounds of KatoEulerSystems. The integral Coleman map, period bridge and Coleman-family triangulation are targets in this layer. The relative Robba realization and Herr/Iwasawa comparisons use `PhiGammaModulesAndIwasawaCohomology`, §§1.1–1.2, 3.6, 4.5 and 5.4, with derived coefficient change where required.
 
 ## Layer 5: Totally real ordinary families and quaternionic periods
 
@@ -2877,6 +2922,9 @@ The ordinary period and branch-measure constructions supply family normalisation
 
 ## Scope and ownership
 
+Section 0.18 owns the dyadic unsplit ordinary tower and control theorem, with its Galois, filtration and regulator extensions in §§4.1–4.2, 4.6. It retains the full finite-order actions and integral error modules; it does not assert an integral signed decomposition or a dyadic Euler-system Selmer bound. BeilinsonFlach consumes these foundations and proves its additional differential and reciprocity comparisons.
+
+
 This roadmap owns the passage from single forms and single-weight symbols to families. It uses the shared rational ordinary towers and control of `IntegralIwasawaTheory`, §9.0, and constructs their Katz and weight-coordinate comparisons, the odd-prime cuspidal extension, integral homology period modules, branch congruence modules, distribution coefficients varying over weight space, the global family eigenmodule sheaf, and its additional Eisenstein critical L-functions. The cuspidal local critical suite, including its local families and secondary functions, belongs to `ModularSymbolsPadicLFunctions`, §3.0; its identification with the global model is §2.7a here. It also owns the ordinary and Coleman-family Galois and regulator applications needed here. A period is a trivialisation of a module; its existence and its comparison with a different integral period convention are separate theorems.
 
 Classical eigenforms, newforms, their conductors and full bad-prime eigenproperties belong to `ModularForms`, Layer 4, and the semisimple Hecke algebra of the newspace to its Layer 8G. Integral modular curves, their Jacobians, degeneracy correspondences and ordinary special-fibre geometry belong to `ModularCurvesPartII`, §§3–5, 7, 13–17. The single-weight symbol, refinement, integral eigensymbol lattice, one-variable interpolation theorem and cuspidal local critical suite belong to `ModularSymbolsPadicLFunctions`, Layers 0–2 and §3.0. That roadmap and this one share the symbol conventions above. Measures and completed group algebras belong to `PadicMeasuresIwasawaAlgebras`, whose §5.2 also supplies topological Nakayama. The canonical Kubota–Leopoldt object and its arithmetic normalization come from `IntegralIwasawaTheory`, §§5.0 and 6.3. The arithmetic Eisenstein measures, localized constants and character interpolation come from its full-character adapters in `DirichletPadicLFunctions`, §§1.6 and 5.4–5.9; §0.12 here adapts them to the angular weight coordinate and identifies their common ordinary family with `IntegralIwasawaTheory`, §9.0.
@@ -2945,11 +2993,15 @@ The shared complex algebra used in §0a.0 has the following suppliers.
 
 ### From modular and Galois roadmaps
 
+AlgebraicModularFormsAndSerreWeights §6.2 supplies the classical
+higher-weight Galois attachment used in §3.0. Its R15.5 supplies the
+eigenvalue lifting used in §1.8a.
+
 *Uses.* `ModularCurvesPartII`: §§3.1–3.5 and 5.17 (integral moduli of elliptic curves with level structure, agreeing with the Katz–Mazur level functors on the elliptic locus), §§3.6–3.7 and 4.1–4.4 (Tate curves and twisted Tate charts at the cusps), §§7.1–7.6 (the Hodge line, weight-`k` sections, the Hecke operators and the first-coefficient Hecke pairing), §13.5 (Tate modules with commuting Galois and Hecke actions), §§14.1–14.4a, 14.9 and 14.12 (the boundary exact sequence and, for constant weight-two coefficients, its vanishing after localisation at a non-Eisenstein maximal ideal; geometric weight coefficient systems and the comparison of modular symbols with the geometric lattice), §15.1 (the degeneracy pullbacks on cohomology) and §17.2 (special-fibre Eichler–Shimura). *Constructed here:* the moduli of trivialised elliptic curves over `p`-adic rings, that is, the ordinary Igusa tower used by Katz's `p`-adic modular functions (§0.1); the integral relative homology `H₁(X₁(M), cusps; ℤ_p)` with the path classes `{∞, a}`, the corestrictions in the level and the coefficients `L_{k−2}` (§§1.1, 1.5); mod-`p` multiplicity one at ordinary level, `J₁(Np)(ℚ̄)[𝔪]^ord` free of rank two over `T/𝔪` for a non-Eisenstein `p`-distinguished `𝔪` (Wiles, Ann. of Math. 141 (1995), Theorem 2.1, as used in [EPW](#epw), Proposition 4.1.1) (§1.3); and the ordinary part of the `p`-divisible group of `J₁(Np^t)` over the local ring at `p`, with its connected–étale filtration compatibly in `t` (Mazur–Wiles); §4.2 builds on it the identification of the unramified quotient, with `Frob_p` acting by `U_p`, and the passage to the family lattice. The `ℓ ≠ p` semistable Tate filtration of ModularCurvesPartII §17.7 does not supply this item. Existence of the degeneracy maps alone does not supply the ordinary residual injectivity needed in Layer 1; that is proved in §1.12. The ordinary elliptic Igusa comparison used here (Katz's theorem, §0.2) is a narrow construction over these moduli in Layer 0, independent of the general higher-dimensional canonical-subgroup theory.
 
 *Uses.* `ModularSymbolsPadicLFunctions`, Layer 0: `Hom_Γ(Δ₀, V)`, coset descriptions, Hecke actions, signs, Eichler–Shimura and the symbol–cohomology comparison. Layer 1: saturated integral eigensymbol lattices and period lines, with the coefficient dual made explicit. Layer 2: single-weight distributions, specialisation, refinements, small-slope control, the integral ordinary measure and interpolation. The family quotient-period comparison in Layer 1 above is an additional theorem, with its integral corrections stated explicitly. Section 3.0 supplies the cuspidal Banach-complex local charts, the theta sequence (*The theta exact sequence*), Galois/crystalline-period and refined-tangent adapters, decency of a refinement (*Criticality and decency*), critical eigensymbol multiplicity, local rank one, and the secondary `p`-adic L-functions, their flag, their interpolation property and the local family `p`-adic L-function (*Secondary and family L-functions*). Sections 2.2–2.10 here construct the all-weight global Banach-symbol model and compare it with those local charts in §2.7a. Sections 3.1–3.14 consume the cuspidal suite and extend it to the stated Eisenstein cases. The ordinary Eisenstein comparison is §0.12 here, using the arithmetic exports of `DirichletPadicLFunctions`, §§1.6 and 5.4–5.9, and classical Eisenstein series from `ModularForms`, Layer 0.
 
-*Uses.* `IntegralHeckeAndGaloisDeterminants`, Layer 4: interpolation of continuous determinants from compatible congruence witnesses at classical specialisations. `GlobalGaloisDeformations`, §3.6, supplies the residual fixed-determinant tangent comparison over a finite residue field. The cuspidal characteristic-zero refined deformation, its finite-slope periods, tangent adapter and decent-point smoothness are supplied by `ModularSymbolsPadicLFunctions`, §3.0. Sections 2.7a and 3.4a transport them to the global charts; §3.4 identifies its `H¹_g` decency condition with the finite condition used in the tangent calculation. The Eisenstein preferred representation and smoothness extension remain targets here. `SelmerIwasawaCohomology`, Layers 2–3: Greenberg conditions, Selmer groups and complexes, semilocal and Iwasawa cohomology, the condition-change and lattice-change cones, derived control with the local correction complex, and determinants under normality, perfectness and torsion hypotheses. The modular zeta classes, their moment and norm identities, explicit reciprocity and the cyclotomic Euler-system bound are constructed in §4.0 here. The finite-local-field exponential and its Tate-dual boundary use `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §R07.P3, and the actual Bloch–Kato local conditions use `SelmerIwasawaCohomology`, §§4.9–4.12. None of these inputs identifies an integral family regulator with a differently normalised regulator without the bridge proved in Layer 4.
+*Uses.* `IntegralHeckeAndGaloisDeterminants`, Layer 4: interpolation of continuous determinants from compatible congruence witnesses at classical specialisations. `GlobalGaloisDeformations`, §3.6, supplies the residual fixed-determinant tangent comparison over a finite residue field. The cuspidal characteristic-zero refined deformation, its finite-slope periods, tangent adapter and decent-point smoothness are supplied by `ModularSymbolsPadicLFunctions`, §3.0. Sections 2.7a and 3.4a transport them to the global charts; §3.4 identifies its `H¹_g` decency condition with the finite condition used in the tangent calculation. The Eisenstein preferred representation and smoothness extension remain targets here. `SelmerIwasawaCohomology`, Layers 2–3: Greenberg conditions, Selmer groups and complexes, semilocal and Iwasawa cohomology, the condition-change and lattice-change cones, derived control with the local correction complex, and determinants under normality, perfectness and torsion hypotheses. KatoEulerSystems §§0.0, 3a.3–3a.4, 4.2b, 4.4–4.4a and 7.3a supply the single-form modular zeta classes, moment and norm identities, explicit reciprocity, non-torsion, cyclotomic module structure, the cohomological bound and the ordinary Selmer bound with good periods. The actual Bloch–Kato local conditions use `SelmerIwasawaCohomology`, §§4.9–4.12. None of these inputs identifies an integral family regulator with a differently normalised regulator without the bridge proved in Layer 4.
 
 *Uses.* `SerreWeightAndLevelOptimisation`, §2.13, supplies full odd-characteristic tame-conductor descent for already modular residual representations; §§3.1, 3.5–3.7 and Layer 4 supply the ordinary local form, companion/weight operations and removal of coefficient-prime level. Section 1.8a here supplies the additional preservation of the chosen ordinary stabilization.
 
@@ -2963,7 +3015,7 @@ The shared complex algebra used in §0a.0 has the following suppliers.
 
 `WeightsInEtaleCohomology`, R34.6 (Eigenform purity), supplies the pure good-prime Hecke polynomial of a cuspidal newform. Section 3.4 uses an auxiliary coefficient prime different from `p` to obtain its complex root norms; the crystalline identification at `p` itself remains the supplied local-chart adapter of `ModularSymbolsPadicLFunctions`, §3.0.
 
-`AlgebraicModularFormsAndSerreWeights`, §§R15.5A.1–R15.5A.2, supplies the logarithmic de Rham/parabolic comparison, primitive rank-two coefficient realization and classical higher-weight Galois attachment. `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §R07.P3, supplies continuous sections of the fundamental period sequences and their boundary maps; §§R07.P2 and R07.P5 supply finite-local-field period structures and their realization comparisons. The modular dual exponential and its geometric reciprocity formula are additional targets in §4.0.2. `SelmerIwasawaCohomology`, §3.15, supplies the degree-one restricted-ramification comparison for Kato's open-curve convention, retaining higher inertia terms.
+`FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §R07.P3, supplies continuous sections of the fundamental period sequences and their boundary maps; §§R07.P2 and R07.P5 supply finite-local-field period structures and their realization comparisons. KatoEulerSystems §§3.1 and 3a.1–3a.4 supply the modular dual exponential and its geometric reciprocity formula. PadicHodgeRegulators §8.8 supplies the crystalline Perrin–Riou regulator used in the finite-free coefficient check of §4.6.
 
 `PadicMeasuresIwasawaAlgebras`, §5.2, supplies exactness for compact towers indexed by `ℕ` or a directed set with a countable cofinal subset, and topological Nakayama: a compact Hausdorff module over a compact local coefficient ring with finite residue field is generated by lifts of a finite spanning set of its residual quotient, and a map of such modules is surjective if its residual map is surjective. Section 0.16 here additionally identifies the compact module with its adic inverse limit before finite generation is known. Its §§1, 3.1–3.3 and 3a.1 supply the completed weight algebra, pseudomeasures with cleared evaluation and character space, used directly in §§0.7 and 0.12.
 
@@ -3045,6 +3097,14 @@ For the angular adapters use left character 1 at level one and right character `
 ### ochiai
 
 **Ochiai.** Tadashi Ochiai, [Euler system for Galois deformations](https://aif.centre-mersenne.org/item/10.5802/aif.2091.pdf). Ann. Inst. Fourier (Grenoble) 55 (2005), no. 1, 113–146; Centre Mersenne / Numdam open-access PDF (journal page = PDF page + 111).
+
+### ghate-kumar
+
+Eknath Ghate and Narasimha Kumar, [Control theorems for ordinary 2-adic families of modular forms](https://mathweb.tifr.res.in/~eghate/2adic.pdf), in *Automorphic Representations and L-Functions*, TIFR Studies in Mathematics 22 (2013), 231–261. Locators refer to the linked author PDF.
+
+### kumar-dyadic
+
+Narasimha Kumar, [A 2-adic control theorem for modular curves](https://arxiv.org/abs/1504.00746), Int. J. Number Theory 9 (2013), no. 6, 1605–1618. Theorems 5.2–5.3, arXiv PDF p. 8.
 
 ### klz
 
