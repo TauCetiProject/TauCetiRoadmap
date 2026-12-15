@@ -485,7 +485,7 @@ while `ζ(0) = −1/2` (`riemannZeta_def_of_ne_zero` carries `s ≠ 0` for this 
 
 *Needs:* *invGammaFactor*; L-functions Layer 0 `HasDirichletAgreement`,
 `HasMeromorphicContinuation`, `HasFunctionalEquation.eventuallyEq`, `AnalyticLFunctionData.dual`,
-Layers 3 and 5 for the family comparisons; Mathlib `riemannZeta`, `riemannZeta_zero`.
+L-functions Layers 3 and 5 for the family comparisons; Mathlib `riemannZeta`, `riemannZeta_zero`.
 
 **Checks.**
 
@@ -662,8 +662,8 @@ edge bounds in convexity, not from this estimate.
 *Needs:* Layer 0 *entireCompletion* and `OrderLE`; 1.2 on the positive real axis;
 Mathlib `WeakFEPair.Λ₀`, `WeakFEPair.Λ` in `NumberTheory/LSeries/AbstractFuncEq.lean`; L-functions
 Layer 3 `completedPartialZeta_eq_mellin`, `completedDedekindZeta_eq_sum_completedPartialZeta`,
-`continuousOn_mellinKernel`, `mellinKernel_inv`, `mellinKernel_sub_const_isBigO`; Layer 6
-`completedHeckeLFunction_eq_mellin`, `Grossencharacter.continuousOn_heckeMellinTotal`,
+`continuousOn_mellinKernel`, `mellinKernel_inv`, `mellinKernel_sub_const_isBigO`; L-functions
+Layer 6 `completedHeckeLFunction_eq_mellin`, `Grossencharacter.continuousOn_heckeMellinTotal`,
 `Grossencharacter.heckeMellinTotal_inv`, `Grossencharacter.heckeMellinTotal_sub_const_isBigO`.
 
 **Checks.**
@@ -1161,7 +1161,7 @@ the three clauses are assembled here from 5.5, 3.1 and 4.4, as 6.4 is.
 `TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation.eventuallyEq`,
 `TauCeti.LFunctions.AnalyticLFunctionData.dual_completed` and the field
 `HasFunctionalEquation.polarOrder_one_sub_conj` (L-functions Layer 0); L-functions Layers 3 and 5,
-and Layer 7 `heckeLFunction_ne_zero_of_one_le_re` at `s = 1` for `Λ₀(0) ≠ 0`.
+and L-functions Layer 7 `heckeLFunction_ne_zero_of_one_le_re` at `s = 1` for `Λ₀(0) ≠ 0`.
 
 **Checks.**
 
@@ -1636,8 +1636,9 @@ transport to `Re s = 0` uses the germ functional equation, including the trivial
 At `K = ℚ`, `riemannZeta_ne_zero_of_one_le_re` supplies the off-pole case.
 
 *Needs:* L-functions Layer 7 `heckeLFunction_ne_zero_of_one_le_re`,
-`meromorphicOrderAt_dedekindZetaC_one_add`; Layer 3 `meromorphicOrderAt_dedekindZetaC_one`;
-Layer 5 `completedHeckeLFunction_one_sub_eventuallyEq`; 1.5–1.6.
+`meromorphicOrderAt_dedekindZetaC_one_add`; L-functions Layer 3
+`meromorphicOrderAt_dedekindZetaC_one`; L-functions Layer 5
+`completedHeckeLFunction_one_sub_eventuallyEq`; 1.5–1.6.
 
 **Checks.**
 
@@ -2443,6 +2444,8 @@ the real parities of Hecke characters and the infinite part of the conductor
 
 This layer gives the meaning of a certified list of zeros; nothing here proves a numerical fact.
 
+### 9.1 Certificates of zeros in rectangles
+
 Define *HasZerosInRects* `f U R Bs ms`, for `U` open, `f` meromorphic on `U`, a closed valid
 rectangle `R ⊆ U`, a finite list `Bs` of closed valid rectangles and `ms : List ℕ`, as the
 conjunction of: `∀ z ∈ R, 0 ≤ divisor f U z`; each `B ∈ Bs` lies in `R`; the interiors of the `B`
@@ -2455,11 +2458,10 @@ are pairwise disjoint; `∀ z ∈ frontier R ∪ ⋃ frontier B, meromorphicOrde
   `∂R'` and every `B` lies in `R'`; replacing `B` by `B' ⊆ B` keeps it when `f` is regular and
   nonvanishing on `∂B'` and the counts agree.
 - **Boundary**: if `meromorphicOrderAt f z ≠ 0` for some `z ∈ ∂R`, no certificate for `R` exists.
-- **Bridge to Layer 7**: a certificate together with the canonical-representative condition of
-  7.2 makes `zeroCount f U R` the contour integral of 7.2; the germ-level boundary condition alone
-  does not.
 
-*Needs:* Layer 4.1; Layer 7.2 for the bridge.
+*Needs:* §4.1; §0.2 for *entireCompletion*.
+
+*In Tau Ceti:* `TauCeti.HasZerosInRects`, `TauCeti.HasZerosInRects.exists_mem_interior`, `TauCeti.HasZerosInRects.of_rectangle_subset`, `TauCeti.HasZerosInRects.of_forall₂_subset`, `TauCeti.not_hasZerosInRects_of_meromorphicOrderAt_ne_zero`.
 
 **Checks.**
 
@@ -2472,11 +2474,17 @@ are pairwise disjoint; `∀ z ∈ frontier R ∪ ⋃ frontier B, meromorphicOrde
 - With signed counts an omitted zero could cancel an omitted pole; the no-poles clause and
   natural-number multiplicities exclude it.
 
+### 9.2 Zeros on the critical line
+
 Define *AllOnCriticalLine* `f U R` as `∀ ρ ∈ R, 0 < divisor f U ρ → ρ.re = 1/2`.
 
 - If every `B ∈ Bs` satisfies the same property, the certificate gives *AllOnCriticalLine*.
 - If `B` is invariant under `s ↦ 1 − conj s`, the divisor of `f` is invariant under the same map,
   and `zeroCount f U B = 1`, then the zero in `B` has real part `1/2`.
+
+*Needs:* §§4.1, 9.1.
+
+*In Tau Ceti:* `TauCeti.LFunctions.AllOnCriticalLine`, `TauCeti.HasZerosInRects.allOnCriticalLine`, `TauCeti.LFunctions.allOnCriticalLine_of_zeroCount_eq_one`.
 
 **Checks.**
 
@@ -2486,10 +2494,16 @@ Define *AllOnCriticalLine* `f U R` as `∀ ρ ∈ R, 0 < divisor f U ρ → ρ.r
 - `Λ(1 − conj s) = conj Λ(s)` for `ζ`, so the hypothesis is invariance of the divisor, not of the
   function.
 
+### 9.3 The generalized Riemann hypothesis
+
 Define *GRH* over the two families as `∀ ρ, 0 < divisor Λ univ ρ → ρ.re = 1/2`, and prove that at
 the `ζ` instance it is Mathlib's `RiemannHypothesis`: a point of positive divisor of
 `completedRiemannZeta` is a nontrivial zero of `riemannZeta`; the trivial zeros have divisor `0`;
 and `0` and `1` have divisor `−1`.
+
+*Needs:* §4.2; L-functions Layers 3 and 5 for the two families; Mathlib `RiemannHypothesis`.
+
+*In Tau Ceti:* `TauCeti.LFunctions.allOnCriticalLine_completedRiemannZeta_iff`, `TauCeti.LFunctions.riemannZetaData_generalizedRiemannHypothesis_iff`.
 
 **Checks.**
 
@@ -2498,6 +2512,16 @@ and `0` and `1` have divisor `−1`.
   representative's value there is junk.
 - The bridge to `RiemannHypothesis` would fail for a definition through `riemannZeta`, whose
   trivial zeros violate `ρ.re = 1/2`.
+
+### 9.4 The bridge to the contour integral
+
+- **Bridge to Layer 7**: a certificate together with the canonical-representative condition of
+  7.2 makes `zeroCount f U R` the contour integral of 7.2; the germ-level boundary condition alone
+  suffices as well.
+
+*Needs:* §§7.2, 9.1.
+
+*In Tau Ceti:* `TauCeti.Contour.argumentPrinciple_rectBoundary_zeroCount`.
 
 ### Examples
 
@@ -2509,7 +2533,9 @@ and `0` and `1` have divisor `−1`.
 
 ### Dependencies
 
-Layer 4.1; Layer 0 for *entireCompletion*; Layer 7.2 for the bridge. Mathlib `RiemannHypothesis`.
+Each section states its needs; the layer as a whole uses §4.1, §4.2 for the divisor of a record
+(§9.3 only), §0.2 for *entireCompletion*, and §7.2 for the bridge (§9.4 only). L-functions Layers 3
+and 5 for the two families and Mathlib `RiemannHypothesis` (§9.3).
 
 ## Downstream consumers
 

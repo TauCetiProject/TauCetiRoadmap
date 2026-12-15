@@ -4,7 +4,7 @@ import Mathlib
 import TauCeti.Analysis.Normed.Algebra.HolomorphicFunctionalCalculus.Cycle
 import TauCeti.Analysis.Semigroups.Group.Generator
 import TauCeti.Geometry.Lie.Exponential.Basic
-import TauCeti.RepresentationTheory.Continuous.OneParameter
+import TauCeti.RepresentationTheory.Continuous.OneParameter.Basic
 
 /-!
 # Smooth Banach representations: target signatures
