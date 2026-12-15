@@ -21,18 +21,18 @@ The headline theorems are these.
   `N = 2^(k+1)` wires realizes every permutation, even with one output switch of every subnetwork
   held straight, which leaves `N log₂ N − N + 1` free switches. A butterfly, half a Beneš network,
   realizes each permutation by at most one setting, and for `N ≥ 4` it misses some.
-- **Sorting networks are permutation networks.** Read as a network of switches, every comparator
-  network that sorts realizes every permutation of its wires.
 
-The roadmap builds on two roadmaps. GraphConnectivityAndFlows supplies Kőnig's edge-colouring
-theorem for bipartite multigraphs, which gives the Slepian–Duguid theorem and, through it, the
-recursive step of the Beneš network. ComparisonSortingAndSelection supplies comparator networks and
-the zero–one principle, used for the last theorem.
+The roadmap builds on two areas of the Tau Ceti library, which provide parts of the roadmaps
+GraphConnectivityAndFlows and ComparisonSortingAndSelection. Kőnig's edge-colouring theorem for
+bipartite multigraphs gives the Slepian–Duguid theorem and, through it, the recursive step of the
+Beneš network. Comparator networks, with their simulation by comparison trees and the zero–one
+principle behind it, show directly that every comparator network that sorts, read as a network of
+switches, realizes every permutation of its wires.
 
 Layer 1 treats three-stage Clos networks: Clos's theorem by counting and the Slepian–Duguid theorem
 by edge-colouring. Layer 2 treats recursive networks of two-by-two switches: the Beneš network with
 Waksman's refinement, and the butterfly. Layer 3 reads sorting networks as
-switching networks.
+switching networks; its one statement is a short consequence of the library, not a target.
 
 ## Conventions
 
@@ -146,15 +146,16 @@ Route (proved here).
 - *If.* For `r = 0` there are no ports. Let `n ≤ m` and a permutation `σ` be given. Form the
   multigraph `G : Graph (Fin r ⊕ Fin r) (Fin r × Fin n)` of Mathlib with every vertex actual, in
   which the edge `x` joins `inl x.1` (an input switch) to `inr (σ x).1` (an output switch); its edge
-  set is all of `Fin r × Fin n`. The sides `inl` and `inr` form an `IsBipartition` in the sense of
-  GraphConnectivityAndFlows §6.7. The edges at `inl i` are the `n` ports of switch `i`; the edges at
-  `inr j` are the ports `x` with `σ x` on switch `j`, again `n` of them because `σ` is a bijection.
-  So every `Graph.incidenceCount` is `n ≤ m`, and GraphConnectivityAndFlows §6.9
-  `exists_edgeColoring_iff` with `k = m` gives `c : G.edgeSet → Fin m` with distinct colours on
-  distinct edges at a common vertex. Two distinct ports on one input switch are distinct edges at
-  the same `inl` vertex, and two distinct ports whose images lie on one output switch are distinct
-  edges at the same `inr` vertex, so the values of `c`, read on ports as natural numbers below `m`,
-  route `σ`.
+  set is all of `Fin r × Fin n`, which is finite. The vertices `inl i` and the vertices `inr j` form
+  the two sides of a `Graph.IsBipartition`. The edges at `inl i` are the `n` ports of switch `i`;
+  the edges at `inr j` are the ports `x` with `σ x` on switch `j`, again `n` of them because `σ` is
+  a bijection. So every `Graph.incidenceCount` is `n ≤ m`, and Kőnig's edge-colouring theorem
+  `Graph.IsBipartition.nonempty_edgeColoring_iff_forall_incidenceCount_le` with `k = m` gives a
+  proper edge-colouring `c : G.EdgeColoring (Fin m)`, which gives distinct colours to distinct
+  edges at a common vertex. Two distinct ports on one input switch are distinct edges at the same
+  `inl` vertex, and two distinct ports whose images lie on one output switch are distinct edges at
+  the same `inr` vertex, so the values of `c`, read on ports as natural numbers below `m`, route
+  `σ`.
 
 **Checks.**
 
@@ -162,8 +163,9 @@ Route (proved here).
   `r, n, m ≤ 3`; for `r = n = 3` and `m < 3` the identity alone already fails.
 - For `r = 2` and `n = m = 2` the network is rearrangeable but blocking (Conventions).
 
-*Needs:* GraphConnectivityAndFlows §6.7 `IsBipartition`, §6.9 `exists_edgeColoring_iff`; Mathlib
-`Graph`, `Finset.card_le_card_of_injOn`; Tau Ceti `Graph.incidenceCount`.
+*Needs:* Mathlib `Graph`, `Finset.card_le_card_of_injOn`; Tau Ceti `Graph.IsBipartition`,
+`Graph.EdgeColoring`, `Graph.IsBipartition.nonempty_edgeColoring_iff_forall_incidenceCount_le`,
+`Graph.incidenceCount`.
 
 ### Examples
 
@@ -173,7 +175,7 @@ Route (proved here).
 
 ### Dependencies
 
-Layer 1 uses GraphConnectivityAndFlows §§6.7 and 6.9 (for 1.2), Mathlib and Tau Ceti.
+Layer 1 uses Mathlib and, for 1.2, Tau Ceti.
 
 ## Layer 2: Beneš networks and butterflies
 
@@ -294,28 +296,32 @@ Route (proved here).
 
 ### 3.1 Every sorting network routes every permutation
 
-The comparator networks are those of ComparisonSortingAndSelection §4.1, with `Network`,
-`comparator`, `Network.apply` and `Network.Sorts` copied verbatim from there.
-`Network.switchPerm c s` reads the network `c` as a network of switches: under the setting
-`s : Fin c.length → Bool`, the comparator at position `i` of the list exchanges its two wires when
-`s i` is true and does nothing otherwise, and the switches act in the order of the list. A
-comparator `(p, p)` on a single wire is a switch that does nothing either way.
+The comparator networks are Tau Ceti's: `TauCeti.ComparatorNetwork n` is the type of lists of
+pairs of wires, `TauCeti.ComparatorNetwork.apply` applies the comparators `TauCeti.comparator` in
+the order of the list, and `TauCeti.ComparatorNetwork.Sorts c β` says that every output of `c` on
+inputs from the linear order `β` is monotone. `switchPerm c s` reads the network `c` as a network
+of switches: under the setting `s : Fin c.length → Bool`, the comparator at position `i` of the
+list exchanges its two wires when `s i` is true and does nothing otherwise, and the switches act in
+the order of the list. A comparator `(p, p)` on a single wire is a switch that does nothing either
+way.
 
-`Network.switchPerm_surjective`: if `c` sorts `Bool` (`c.Sorts Bool`), then every permutation of the
-wires is `c.switchPerm s` for some setting `s`.
+`switchPerm_surjective`: if `c` sorts `Bool` (`c.Sorts Bool`), then every permutation of the wires
+is `switchPerm c s` for some setting `s`. This is not a target: it is a short consequence of
+`TauCeti.ComparatorNetwork.Sorts.eval_toCompTree`, and `Suggested.lean` gives it with its proof,
+which follows the argument below.
 
-Route (proved here). Let `σ` be given and feed the input `x i = σ i` (as a natural number) to the
-network. Record `s i` as true exactly when the comparator at position `i`, applied to the values it
-receives, has the larger value on its first wire, so that it exchanges them. By induction along the
-list, for every input with distinct values, the output `y = c.apply x` satisfies
-`y (c.switchPerm s i) = x i` for every wire `i`: a comparator that exchanges moves the values as the
-transposition does, and one that does not exchange leaves its input unchanged; in particular the
-values stay distinct. By ComparisonSortingAndSelection §4.2 `sorts_of_sorts_bool` the network sorts
-`ℕ`, so `y` is monotone. Writing `π = c.switchPerm s`, the identity above says that `y` is the
-value in `ℕ` of the permutation `τ = π⁻¹.trans σ` of `Fin n`. So `τ` is monotone and injective,
-hence strictly monotone (`Monotone.strictMono_of_injective`); being also surjective it is an order
-isomorphism (`StrictMono.orderIsoOfSurjective`), and the only order isomorphism of `Fin n` is the
-identity (`OrderIso.subsingleton_of_wellFoundedLT`). Hence `π i = σ i` for every `i`.
+Argument. Tau Ceti's `TauCeti.ComparatorNetwork.toCompTree c π` is the comparison tree
+that starts with the placement `π` (item `π i` on wire `i`) and, at each comparator `(i, j)` in
+turn, keeps the placement `ρ` when the item `ρ i` has a strictly smaller value under the input than
+the item `ρ j`, and replaces it by `(Equiv.swap i j).trans ρ` otherwise; its leaves are the final
+placements. By induction along the list, for every placement `π` and every input `x` there is a
+setting `s` with `(c.toCompTree π).eval x = (switchPerm c s).symm.trans π`: at the head comparator
+take `s 0` false in the first branch and true in the second, and the rest of `s` from the induction
+hypothesis applied to the new placement. For a network that sorts `Bool`,
+`TauCeti.ComparatorNetwork.Sorts.eval_toCompTree`, which rests on the zero–one principle, gives
+`(c.toCompTree (Equiv.refl _)).eval σ = σ.symm` for every permutation `σ`, read as an input with
+values in `Fin n`. With `π` the identity this says `(switchPerm c s).symm = σ.symm`, so
+`switchPerm c s = σ`.
 
 **Checks.**
 
@@ -326,9 +332,8 @@ identity (`OrderIso.subsingleton_of_wellFoundedLT`). Hence `π i = σ i` for eve
 - The converse fails: the single comparator `(1, 0)` on two wires realizes both permutations but
   puts the larger value on wire `0`, so it does not sort.
 
-*Needs:* ComparisonSortingAndSelection §4.1 (definitions, copied) and §4.2 `sorts_of_sorts_bool`;
-Mathlib `Monotone.strictMono_of_injective`, `StrictMono.orderIsoOfSurjective`,
-`OrderIso.subsingleton_of_wellFoundedLT`.
+*Needs:* Tau Ceti `TauCeti.ComparatorNetwork.Sorts`, `TauCeti.ComparatorNetwork.toCompTree`,
+`TauCeti.ComparatorNetwork.Sorts.eval_toCompTree`; Mathlib `Equiv.swap`.
 
 ### Examples
 
@@ -336,21 +341,31 @@ Mathlib `Monotone.strictMono_of_injective`, `StrictMono.orderIsoOfSurjective`,
 
 ### Dependencies
 
-Layer 3 uses ComparisonSortingAndSelection §§4.1–4.2 and Mathlib. It does not use Layers 1 and 2.
+Layer 3 uses Tau Ceti and Mathlib. It does not use Layers 1 and 2.
 
 ## Scope and ownership
 
 This roadmap owns the notions of a routed state, strict-sense nonblocking and rearrangeable
 three-stage Clos networks, Clos's theorem and the Slepian–Duguid theorem for the symmetric network;
 the recursive Beneš network with Waksman's refinement and its switch counts; the butterfly; and the
-reading of comparator networks as switching networks with the theorem that sorting networks realize
-every permutation.
+reading of comparator networks as switching networks, with the consequence of the library that
+sorting networks realize every permutation.
 
-- ComparisonSortingAndSelection owns comparator networks (§4.1, copied here verbatim), the
-  zero–one principle (§4.2, used), the bound of `⌈log₂ n!⌉` comparators for a sorting network
-  (§4.3), Batcher's networks and the primitive networks of its Layer 5; none of these is restated.
-- GraphConnectivityAndFlows owns bipartitions of multigraphs (§6.7) and Kőnig's edge-colouring
-  theorem for bipartite multigraphs (§6.9); both are used in 1.2 and not restated.
+- Already in the libraries, used and not restated: in 3.1, Tau Ceti's comparator networks, the
+  zero–one principle and the simulation of a network by a comparison tree
+  (`TauCeti/Combinatorics/ComparatorNetwork/`), the library form of ComparisonSortingAndSelection
+  §§4.1–4.2; in 1.2, Tau Ceti's bipartitions of multigraphs and Kőnig's edge-colouring theorem for
+  bipartite multigraphs (`TauCeti/Combinatorics/Graph/`), the library form of
+  GraphConnectivityAndFlows §6.7 and of the edge-colouring theorem of its §6.9.
+- Already in Tau Ceti and not used: the bound of `⌈log₂ n!⌉` comparators for a network that sorts
+  `Bool`, `TauCeti.ComparatorNetwork.clog_factorial_le_length`
+  (`TauCeti/Combinatorics/ComparatorNetwork/ComparisonTree.lean`, ComparisonSortingAndSelection
+  §4.3), and primitive networks with their bound of `n.choose 2` comparators for those that sort
+  `Bool`, `TauCeti.ComparatorNetwork.IsPrimitive` and
+  `TauCeti.ComparatorNetwork.IsPrimitive.choose_two_le_length`
+  (`TauCeti/Combinatorics/ComparatorNetwork/Primitive.lean`, ComparisonSortingAndSelection
+  Layer 5).
+- ComparisonSortingAndSelection owns Batcher's networks; they are not restated.
 - Mathlib's Hall marriage theorem (`Finset.all_card_le_biUnion_card_iff_exists_injective`) and
   its Birkhoff–von Neumann theorem (`doublyStochastic_eq_convexHull_permMatrix`) are not used.
 - Not treated here: asymmetric Clos networks (different numbers or sizes of input and output
@@ -380,29 +395,29 @@ stated.
 - `Fintype.card_le_of_surjective` (`Mathlib/Data/Fintype/Card.lean`), `Fintype.card_perm`
   (`Mathlib/Data/Fintype/Perm.lean`, `[DecidableEq α] [Fintype α]`), `Fintype.card_fun`,
   `Nat.card_prod`, `Fin.consEquiv`.
-- `Monotone.strictMono_of_injective`, `StrictMono.orderIsoOfSurjective` (a strictly monotone
-  surjection from a linear order is an order isomorphism), `OrderIso.subsingleton_of_wellFoundedLT`
-  (`Mathlib/Order/Hom/Set.lean`: at most one order isomorphism from a well-founded linear order).
+- `Equiv.swap` (`Mathlib/Logic/Equiv/Basic.lean`): the transposition of two elements.
 
 ### From Tau Ceti
 
-- `Graph.incidenceCount` (`TauCeti/Combinatorics/Graph/Incidence.lean`): the number of edges
-  incident with a vertex, the degree used by GraphConnectivityAndFlows §6.9.
-
-### From TauCetiRoadmap.GraphConnectivityAndFlows
-
-- §6.7 `IsBipartition G L R`: disjoint finite sides covering the actual vertices, every edge
-  joining the two sides.
-- §6.9 `exists_edgeColoring_iff` (Kőnig's edge-colouring theorem): for `G : Graph α β` with
-  `[Fintype G.vertexSet] [Fintype G.edgeSet]`, `IsBipartition G L R` and `k : ℕ`, there is
-  `c : G.edgeSet → Fin k` with `c e ≠ c f` for distinct edges `e, f` incident with a common vertex
-  if and only if every `G.incidenceCount v ≤ k`. Used in 1.2 with `k = m`.
-
-### From TauCetiRoadmap.ComparisonSortingAndSelection
-
-- §4.1 `Network`, `comparator`, `Network.apply`, `Network.Sorts`, copied verbatim.
-- §4.2 `Network.sorts_of_sorts_bool`: a network that sorts `Bool` sorts every linear order. Used in
-  3.1 with `β = ℕ`.
+- `Graph.incidenceCount` (`TauCeti/Combinatorics/Graph/Incidence/Basic.lean`): the number of edges
+  incident with a vertex.
+- `Graph.IsBipartition G L R` (`TauCeti/Combinatorics/Graph/Bipartition.lean`): disjoint finite
+  sets `L, R` of actual vertices covering them all, every edge joining the two sides.
+- `Graph.EdgeColoring G C` (`TauCeti/Combinatorics/Graph/LineGraph.lean`): proper edge-colourings
+  of `G` by `C`, that is colourings of its line graph, the simple graph on the actual edges in which
+  distinct edges with a common end are adjacent.
+- `Graph.IsBipartition.nonempty_edgeColoring_iff_forall_incidenceCount_le`
+  (`TauCeti/Combinatorics/Graph/Matching/EdgeColoring.lean`, Kőnig's edge-colouring theorem): for
+  `[Finite E(G)]`, `G.IsBipartition L R` and `k : ℕ`, `G.EdgeColoring (Fin k)` is nonempty if and
+  only if `G.incidenceCount x ≤ k` for every actual vertex `x`. Used in 1.2 with `k = m`.
+- `TauCeti.ComparatorNetwork n`, `TauCeti.comparator`, `TauCeti.ComparatorNetwork.apply`,
+  `TauCeti.ComparatorNetwork.Sorts` (`TauCeti/Combinatorics/ComparatorNetwork/Basic.lean`):
+  comparator networks on `n` wires, the comparator putting the smaller value on its first wire,
+  the output of a network, and sorting a linear order.
+- `TauCeti.ComparatorNetwork.toCompTree` and `TauCeti.ComparatorNetwork.Sorts.eval_toCompTree`
+  (`TauCeti/Combinatorics/ComparatorNetwork/ComparisonTree.lean`): the comparison tree simulating
+  a network from a placement of items, and, for `c.Sorts Bool`, the leaf
+  `(c.toCompTree (Equiv.refl _)).eval σ = σ.symm` for every permutation `σ`. Used in 3.1.
 
 ## References
 

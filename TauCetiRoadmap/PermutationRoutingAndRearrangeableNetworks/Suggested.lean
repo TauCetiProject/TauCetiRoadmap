@@ -1,4 +1,5 @@
 import Mathlib
+import TauCeti.Combinatorics.ComparatorNetwork.ComparisonTree
 
 /-!
 # Permutation routing and rearrangeable networks: target signatures
@@ -7,17 +8,19 @@ import Mathlib
 headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
 definitions they need; every definition has a real body. Every headline theorem of the README is
 statable at the pins and is stated here. The README's remaining targets, API lists and Checks are
-not restated.
+not restated. Section 3.1 is not a target: its statement follows from Tau Ceti's simulation of a
+comparator network by a comparison tree and is given here with its short proof.
 
 A permutation `π` of the wires is read as a map: the signal entering on wire `i` leaves on wire
 `π i`, and `Equiv.trans` composes in signal order. A setting of two-by-two switches is a family of
 booleans, `true` meaning that the switch exchanges its two wires. The comparator networks of
-Layer 3 are copied verbatim from ComparisonSortingAndSelection §4.1.
+Layer 3 are Tau Ceti's `TauCeti.ComparatorNetwork`, with its `TauCeti.comparator`,
+`TauCeti.ComparatorNetwork.apply` and `TauCeti.ComparatorNetwork.Sorts`.
 -/
 
 namespace TauCetiRoadmap.PermutationRoutingAndRearrangeableNetworks
 
-open Equiv
+open Equiv TauCeti
 
 /-! ## Layer 1: three-stage Clos networks -/
 
@@ -124,45 +127,36 @@ theorem butterflyPerm_injective (k : ℕ) :
 
 /-! ## Layer 3: sorting networks as permutation networks -/
 
-/-- 3.1 (copied verbatim from ComparisonSortingAndSelection §4.1) A comparator network on `n` wires:
-a list of comparators, each a pair of wires. -/
-abbrev Network (n : ℕ) : Type := List (Fin n × Fin n)
-
-/-- 3.1 (copied verbatim from ComparisonSortingAndSelection §4.1) The comparator `p` puts the
-smaller of the values on the wires `p.1` and `p.2` on the wire `p.1` and the larger on the wire
-`p.2`. -/
-def comparator {n : ℕ} {β : Type*} [LinearOrder β] (p : Fin n × Fin n) (x : Fin n → β) :
-    Fin n → β :=
-  fun k => if k = p.1 then min (x p.1) (x p.2) else if k = p.2 then max (x p.1) (x p.2) else x k
-
-namespace Network
-
-variable {n : ℕ} {β : Type*} [LinearOrder β]
-
-/-- 3.1 (copied verbatim from ComparisonSortingAndSelection §4.1) The output of a network on the
-input `x`: its comparators act in the order of the list. -/
-def apply : Network n → (Fin n → β) → Fin n → β
-  | [], x => x
-  | p :: c, x => apply c (comparator p x)
-
-/-- 3.1 (copied verbatim from ComparisonSortingAndSelection §4.1) A network sorts the linear order
-`β` when all its outputs on inputs from `β` are monotone. -/
-def Sorts (c : Network n) (β : Type*) [LinearOrder β] : Prop :=
-  ∀ x : Fin n → β, Monotone (c.apply x)
-
 /-- 3.1 A comparator network read as a network of two-by-two switches: under the setting `s`,
 the comparator at position `i` of the list exchanges its two wires when `s i = true`. -/
-def switchPerm : (c : Network n) → (Fin c.length → Bool) → Perm (Fin n)
+def switchPerm {n : ℕ} : (c : ComparatorNetwork n) → (Fin c.length → Bool) → Perm (Fin n)
   | [], _ => 1
   | p :: c, s => (if s 0 then Equiv.swap p.1 p.2 else 1).trans (switchPerm c fun i => s i.succ)
 
-/-- 3.1 Every sorting network, read as a network of switches, realizes every permutation of its
-wires. The route uses the zero–one principle, `sorts_of_sorts_bool` of ComparisonSortingAndSelection
-§4.2, which is not restated here. -/
-theorem switchPerm_surjective (c : Network n) (h : c.Sorts Bool) :
-    Function.Surjective c.switchPerm := by
-  sorry
+/-- 3.1 The leaf that the input `x` reaches in the comparison tree simulating `c` from the
+placement `π` is `π` preceded by the inverse of the permutation of some setting of the switches. -/
+theorem exists_eval_toCompTree_eq {n : ℕ} (c : ComparatorNetwork n) (π : Perm (Fin n))
+    (x : Fin n → Fin n) :
+    ∃ s, (c.toCompTree π).eval x = (switchPerm c s).symm.trans π := by
+  induction c generalizing π with
+  | nil => exact ⟨Fin.elim0, by simp [switchPerm]; rfl⟩
+  | cons p c ih =>
+    simp only [ComparatorNetwork.toCompTree_cons, CompTree.eval_node]
+    split_ifs
+    · obtain ⟨s, hs⟩ := ih π
+      exact ⟨Fin.cons false s, by rw [hs]; ext; simp [switchPerm]; rfl⟩
+    · obtain ⟨s, hs⟩ := ih ((Equiv.swap p.1 p.2).trans π)
+      exact ⟨Fin.cons true s, by rw [hs]; ext; simp [switchPerm]⟩
 
-end Network
+/-- 3.1 Every comparator network that sorts `Bool`, read as a network of switches, realizes every
+permutation of its wires. Not a target: it follows from
+`TauCeti.ComparatorNetwork.Sorts.eval_toCompTree`. -/
+theorem switchPerm_surjective {n : ℕ} (c : ComparatorNetwork n) (h : c.Sorts Bool) :
+    Function.Surjective (switchPerm c) := by
+  intro σ
+  obtain ⟨s, hs⟩ := exists_eval_toCompTree_eq c (Equiv.refl _) σ
+  refine ⟨s, ?_⟩
+  rw [h.eval_toCompTree σ] at hs
+  simpa using congrArg Equiv.symm hs.symm
 
 end TauCetiRoadmap.PermutationRoutingAndRearrangeableNetworks
