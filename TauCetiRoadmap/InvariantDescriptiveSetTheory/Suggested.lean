@@ -627,10 +627,9 @@ theorem burgess_orbitRel [MeasurableSpace P] [BorelSpace P] :
       (MulAction.orbitRel G P).HasCantorAntichainOn univ :=
   burgess _ analyticSet_setOf_orbitRel
 
-/-- §4.2 (**Effros**): an orbit is `G_δ` iff the orbit map is open onto the orbit. -/
-theorem isGδ_orbit_iff_isOpenMap (x : P) :
-    IsGδ (MulAction.orbit G x) ↔
-      IsOpenMap fun g : G => (⟨g • x, MulAction.mem_orbit x g⟩ : MulAction.orbit G x) := by
+/-- §4.2 (**Effros**, one direction): if an orbit is `G_δ`, the orbit map is open onto it. -/
+theorem isOpenMap_of_isGδ_orbit (x : P) (h : IsGδ (MulAction.orbit G x)) :
+    IsOpenMap fun g : G => (⟨g • x, MulAction.mem_orbit x g⟩ : MulAction.orbit G x) := by
   sorry
 
 /-- §4.3: a Borel orbit relation whose orbits are all `G_δ` is smooth. A continuous embedding of
@@ -648,7 +647,8 @@ theorem not_isSmooth_orbitRel_of_dense [MeasurableSpace P] [BorelSpace P] [Nonem
   sorry
 
 /-- §4.4 (**universal `G`-spaces**, Becker–Kechris): every Borel `G`-space embeds equivariantly,
-by a Borel injection, into a single Polish `G`-space. -/
+by a Borel injection, into a single Polish `G`-space. Universal means this embedding, which is in
+particular a Borel reduction of the orbit relations. -/
 theorem exists_universal_polishGSpace [MeasurableSpace G] [BorelSpace G] :
     ∃ (U : Type) (_ : TopologicalSpace U) (_ : PolishSpace U) (_ : MulAction G U)
       (_ : ContinuousSMul G U),
