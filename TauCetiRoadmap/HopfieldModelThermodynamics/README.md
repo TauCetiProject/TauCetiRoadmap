@@ -27,7 +27,7 @@ Headline theorems:
 - *Glauber dynamics.* If `P ≥ 1`, `ν_N` tends to the uniform law and `β > 1`, then
   `t_mix(1/4) ≥ e^{rN}` for some `r > 0` and all large `N`. For `N ≥ 1` sites, real symmetric
   couplings `J`, real `β` and `c > 0` with `Σ_{i≠v} tanh|β J_iv| ≤ 1 − c` at every site `v`, the
-  dynamics of `∝ exp(β Σ_{i<j} J_ij σ_i σ_j)` has `t_mix(ε) ≤ ⌈N(log N + log(1/ε))/c⌉` for every
+  dynamics of `∝ exp(β Σ_{i<j} J_ij σ_i σ_j)` has `t_mix(ε) ≤ ⌈N(log N + log(1/ε))/c⌉₊` for every
   `ε > 0`; for the Hopfield law, `c = 1 − |β|P` works when `|β|P < 1`.
 
 The roadmap rests on HopfieldNetworks (Hebbian weights), CurieWeissModel (the one-dimensional
@@ -400,7 +400,7 @@ Prove `setOf_overlapRate_eq_zero`: if `columnFreq (ξ N) η → ν(η)` for ever
   `m_N` is at distance at least `ε` from the maximisers of `Φ_ν` is at most `e^{−cN}`.
 
 The limit `ν` is a probability vector, and every probability vector on the column types is such a
-limit (give `⌊Nν(η)⌋` sites the type `η` for each `η` and the remaining sites one fixed type), so
+limit (give `⌊Nν(η)⌋₊` sites the type `η` for each `η` and the remaining sites one fixed type), so
 the first clause holds for every probability vector `ν`.
 
 For uniform column types this is concentration on `{0}` for `0 < β ≤ 1` (2.2, first theorem with
@@ -484,7 +484,7 @@ Route. Let `μ_N` be the Hopfield law and
 **Checks.**
 
 - `β > 1` is needed: at `β = 0` the Hopfield law is uniform and the chain is the hypercube walk,
-  with `t_mix(1/4) ≤ ⌈N log(4N)⌉` by the Hebbian clause of 4.2 with `c = 1`.
+  with `t_mix(1/4) ≤ ⌈N log(4N)⌉₊` by the Hebbian clause of 4.2 with `c = 1`.
 - `P ≥ 1` is needed: for `P = 0` the law is uniform for every `β`, the same walk.
 - The statement is given for uniform column types because the route identifies the maximisers of
   `Φ_ν` only in that case (2.2).
@@ -542,7 +542,7 @@ Route.
 - `N = 2`, `J 0 1 = J 1 0 = a` with `tanh(βa) = ½` (`e^{2βa} = 3`): `c = ½` and the bound is
   `d(t) ≤ 2(¾)^t`. Iterating the 4 × 4 transition matrix in rational arithmetic gives
   `d(0) = 7/8` and `d(t) = ½(¾)^t` for `t ≥ 1`, so `t_mix(1/4) = 3`, against the bound
-  `⌈4 log 8⌉ = 9`.
+  `⌈4 log 8⌉₊ = 9`.
 - Graphs: for the adjacency matrix of a graph of maximal degree `Δ` and `β ≥ 0`, the sum in the
   condition is `deg(v) tanh β ≤ Δ tanh β`, and the two bounds are those of
   GlauberDynamicsOfTheIsingModel 3.1
@@ -628,9 +628,9 @@ Boltzmann machines, `TauCeti.RestrictedBoltzmannMachine.energy`), mean-field
 approximations of general graphical models, infinite-volume Gibbs measures, and every algorithm,
 program and running time.
 
-The Hubbard–Stratonovich identity of 1.1 and some ingredients of the routes of Layer 2 are proved,
-in Talagrand's normalisation, in M. Cipollina's SpinGlass repository (*Prior formalization*
-below), which an implementer may reuse or adapt.
+The Gaussian identity behind 1.1, for each configuration, and some ingredients of the routes of
+Layer 2 are proved, in Talagrand's normalisation, in M. Cipollina's SpinGlass repository
+(*Prior formalization* below).
 
 **Prior formalization.**
 [SpinGlass](https://github.com/or4nge19/SpinGlass) by Matteo Cipollina (Apache-2.0; main branch
@@ -639,21 +639,25 @@ Glasses*; its Hopfield files `SpinGlass/Hopfield.lean`, `HopfieldConvolution.lea
 `Hopfield/Psi.lean`, `HopfieldPsiDeriv.lean` and `HopfieldFixedPoint.lean` follow Talagrand
 Vol. I, §4.2–4.3. No Lean file of the repository contains `sorry` or an axiom, and its root
 module imports these files. The setting differs from this roadmap's: configurations are
-`Fin N → Bool`, there are `M` patterns, the energy `hopfieldEnergy` has Gibbs weight
-`exp((βN/2)‖m(σ)‖²)`, so that its partition function `Z` is `hopfieldPartition` here, the
-Gaussian has variance `1/(βN)` on `Fin M → ℝ` (Talagrand's scaling), and an external field `h`
-acts along one pattern `k₀`. Proved there, by section of this roadmap:
+`Fin N → Bool`, there are `M` patterns, its energy (also called hopfieldEnergy there, with `β`
+and `N` inside) is `−(βN/2)‖m(σ)‖²`, so that its partition function `Z`, the sum of the Gibbs
+weights `exp((βN/2)‖m(σ)‖²)`, is `hopfieldPartition` here, the Gaussian has variance `1/(βN)`
+on `Fin M → ℝ` (Talagrand's scaling), and an external field `h` acts along one pattern `k₀`.
+Proved there, by section of this roadmap:
 
 - 1.1: for `β ≥ 0` and each configuration, `exp(−H(σ)) = ∫ exp(√(βN)⟪m(σ), z⟫) dγ(z)` with `γ`
   the standard Gaussian (hubbardStratonovich_hopfield, from hubbardStratonovich_stdGaussian;
-  hubbardStratonovich_talagrandGaussian in Talagrand's scaling); summed over `σ` this is the
-  total weight of the first clause. Talagrand's Lemma 4.2.1: the overlap law of the Gibbs
-  measure convolved with that Gaussian has Lebesgue density proportional to `exp ψ(z)`,
+  hubbardStratonovich_talagrandGaussian in Talagrand's scaling). Summed over `σ`, these Gaussian
+  probability integrals give `Z`; the total weight of the first clause, taken against Lebesgue
+  measure, is `(2π)^{P/2} Z` (for `P = 1` each Gaussian integral is `1/√(2π)` times the Lebesgue
+  integral `∫ exp(−z²/2 + √(βN) m z) dz`). Talagrand's Lemma 4.2.1: the overlap law of the
+  Gibbs measure convolved with that Gaussian has Lebesgue density proportional to `exp ψ(z)`,
   `ψ(z) = −(Nβ/2)‖z‖² + Σ_i log cosh(β η_i·z + h)`
   (hopfieldConvolution_overlapImage_talagrandGaussian_eq_withDensity_psi), assuming the pattern
-  `k₀` constant (IsConstantPattern). Up to the scaling `z ↦ √(βN) z`, that convolution is the
-  hidden marginal of the fourth clause, here with its density. The joint machine, the two
-  conditional kernels and the decompositions of the second and third clauses are not there.
+  `k₀` constant (IsConstantPattern). At `h = 0` and for `βN > 0`, the image of that convolution
+  under the scaling `z ↦ √(βN) z` is the hidden marginal of the fourth clause, here with its
+  density. The joint machine, the two conditional kernels and the decompositions of the second
+  and third clauses are not there.
 - 2.1, ingredients of the route only: the factorization `Σ_σ exp(Σ_i a_i σ_i) = Π_i 2 cosh a_i`
   (sum_exp_sum_spin, sum_exp_hopfield_linear_eq_two_pow_mul_exp_sum_log_cosh). At `h = 0`,
   `ψ(m)/N = Φ_{ν_N}(m) − log 2`, and for it: a global maximiser for `β > 0`
@@ -670,8 +674,7 @@ acts along one pattern `k₀`. Proved there, by section of this roadmap:
   whose first is a random-pattern analogue of the concentration in 3.2, as outstanding. Older
   branches (e.g. `Refactor`, commit c001b46) record it, unproved, as the `Prop`
   HopfieldLocalizationLumps in `SpinGlass/HopfieldLocalization.lean`, for the annealed overlap
-  law under a pattern prior. The author states that the Hopfield material is being formalized
-  there.
+  law under a pattern prior.
 
 Two neighbouring repositories touch Layer 4 qualitatively. HopfieldNet2 (a fork, with
 M. Cipollina's additions, of M. Karatarakis's HopfieldNet; commit 2be5b57) proves, for Hopfield
@@ -806,3 +809,6 @@ files was taken from these repositories.
 - D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov chains and mixing times*,
   second edition, American Mathematical Society, 2017; the edition made available by the authors.
   Used: Theorem 15.1, pp. 215–216; Theorem 15.4, p. 218.
+- M. Talagrand, *Mean Field Models for Spin Glasses*, Vols. I and II, Springer, 2011; cited
+  second-hand, through the locators of the SpinGlass repository. Used: Vol. I, §4.2–4.3,
+  Lemma 4.2.1, Theorem 4.3.2; Vol. II, Theorem 10.3.1.

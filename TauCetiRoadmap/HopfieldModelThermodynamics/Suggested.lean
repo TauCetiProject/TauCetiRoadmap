@@ -222,7 +222,8 @@ variable {P : ℕ}
 
 /-- 3.1: the rate function of the overlaps,
 `I(m) = Λ_ν*(m) − β ‖m‖²/2 + sup_y (β ‖y‖²/2 − Λ_ν*(y))`, with `Λ_ν*` the Legendre transform
-of `Λ_ν`; it is `⊤` off the convex hull of the column-type spin vectors. -/
+of `Λ_ν`; for nonnegative weights `ν` it is `⊤` off the set
+`Z_ν = {Σ_η ν(η) a_η spinVec η | a_η ∈ [−1, 1]}`. -/
 def overlapRate (ν : (Fin P → Bool) → ℝ) (β : ℝ) (m : EuclideanSpace ℝ (Fin P)) : ℝ≥0∞ :=
   ((legendreRate (fun t ↦ (overlapCumulant ν t : EReal)) m : EReal) -
       ((β * ‖m‖ ^ 2 / 2 : ℝ) : EReal) +
@@ -264,7 +265,7 @@ end Overlaps
 section Glauber
 
 /-- 4.1: slow mixing at low temperature. If `P ≥ 1`, the column-type frequencies of `ξ N` tend to
-the uniform law on `{±1}^P` and `β > 1`, there is `r > 0` with `⌈e^{rN}⌉ ≤ t_mix(1/4)` for the
+the uniform law on `{±1}^P` and `β > 1`, there is `r > 0` with `⌈e^{rN}⌉₊ ≤ t_mix(1/4)` for the
 Glauber dynamics of the Hopfield law, for all large `N`. -/
 theorem exp_le_mixingTime_glauber_hopfieldLaw {P : ℕ} (hP : 1 ≤ P)
     (ξ : ∀ N : ℕ, Fin P → Fin N → Bool)
@@ -281,7 +282,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 `N` sites: for real couplings `J` (the diagonal and the antisymmetric part play no role), real `β`
 and `0 < c` with `Σ_{i ≠ v} tanh |β (J i v + J v i)/2| ≤ 1 − c` for every site `v`, the Glauber
 dynamics of the Gibbs law `∝ exp(−β ising (−J/2) 0)` has `d(t) ≤ N (1 − c/N)^t` and
-`t_mix(ε) ≤ ⌈N (log N + log(1/ε)) / c⌉` for every `ε > 0`; and for `P` patterns and
+`t_mix(ε) ≤ ⌈N (log N + log(1/ε)) / c⌉₊` for every `ε > 0`; and for `P` patterns and
 `|β| P < 1` the Glauber dynamics of the Hopfield law satisfies the same two bounds with
 `c = 1 − |β| P`. -/
 theorem glauber_gibbs_ising_fastMixing [Nonempty ι] :
