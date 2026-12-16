@@ -12,7 +12,9 @@ The stated results are the finite-length splitting lemma
 underlying the perverse weight filtration (§5.4) and the similitude signs and graded
 Frobenius reciprocity of §§8.1–8.2. The latter include generalized-eigenspace
 multiplicities, reciprocal polynomials, the middle-degree signs and the global determinant
-relation, without semisimplicity. The self-injectivity and finite-module biduality of §0.1
+relation, without semisimplicity. The Euler characteristic and the alternating Frobenius
+determinant of §8.2 are Tau Ceti's `TauCeti.gradedEulerChar` and `TauCeti.gradedDelta`.
+The self-injectivity and finite-module biduality of §0.1
 and the abelian heart theorem of §2.1 are proved in the pinned Tau Ceti
 (`Module.Injective.quotient_self`, `Module.IsReflexive.of_injective_of_finite`,
 `CategoryTheory.Triangulated.TStructure.instAbelianHeartFullSubcategory`) and are not
@@ -103,6 +105,8 @@ theorem form_similitude_det_symm (h2 : (2 : F) ≠ 0) (B : LinearMap.BilinForm F
 end FormSimilitude
 
 section GradedReciprocity
+
+open TauCeti (gradedEulerChar gradedDelta)
 
 variable {E : Type u} [Field E]
 
