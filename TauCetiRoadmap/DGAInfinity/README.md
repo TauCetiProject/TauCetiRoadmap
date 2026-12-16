@@ -1987,6 +1987,9 @@ graded linear quivers, and Tau Ceti's `TauCeti.GradedLinearQuiver` follows them.
   subcategories (`CategoryTheory.ObjectProperty.IsTriangulated`) with `ObjectProperty.trW` (Verdier
   localization) and `ObjectProperty.triangEnvelope` (thick closure),
   `CategoryTheory.Idempotents.Karoubi`, and `CategoryTheory.Abelian.Ext` with its composition.
+- `CategoryTheory.Limits.HasCoproducts`, `CategoryTheory.preadditiveCoyoneda` (sending `X` to
+  `Hom(X, −)` as a functor to abelian groups) and
+  `CategoryTheory.ObjectProperty.IsStableUnderRetracts`, for the compact objects of §5.6.
 
 ### From Tau Ceti
 
