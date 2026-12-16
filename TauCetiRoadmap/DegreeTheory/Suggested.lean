@@ -704,8 +704,9 @@ theorem finite_initializedAt (n : ℕ) : {s | InitializedAt δ (node h n) s}.Fin
 /-- The restraint `r β` of `β` **changes** at stage `s`. -/
 def RestraintChangesAt (r : List O → ℕ → ℕ) (β : List O) (s : ℕ) : Prop := r β (s + 1) ≠ r β s
 
-/-- `β` is **injured** at stage `s`: the action of the construction at `s` (a node and the number
-it enumerates) enumerates a number below the use `β` protects. -/
+/-- `β` is **injured** at stage `s`: the action `act s` taken with the guess `δ s` (a node and the
+number it enumerates) enumerates a number below the use `β` protects. In Miller's construction the
+action taken with `δ s = f_s` is the action of stage `s + 1`, chosen below `f_s`. -/
 def InjuredAt (act : ℕ → Option (List O × ℕ)) (use : List O → ℕ → ℕ) (β : List O) (s : ℕ) :
     Prop :=
   ∃ γ x, act s = some (γ, x) ∧ γ ≠ β ∧ x < use β s
@@ -732,8 +733,11 @@ theorem eventually_const_of_finite_changes {r : ℕ → ℕ} (hr : {s | r (s + 1
     omega
 
 /-- **Restraint stabilizes on the true path** when it changes only at stages that initialize the
-node (Miller's `R_β`: it is the maximum of the uses of nodes left of `β` and of the nodes `α ⊂ β`
-with `β(|α|) ≠ ∞`, and such a use grows only when `α ⌢ ∞` is visited, which lies left of `β`). -/
+node. For Miller's construction, apply this to the *virtual* restraint of `β`: the current maximum
+of the uses `u_α` of the nodes `α` left of `β` and of the nodes `α ⊂ β` with `β(|α|) ≠ ∞`. Such a
+use grows only at a stage whose guess passes through `α ⌢ ∞`, which lies left of `β`. Miller's
+stored `R_β` is recomputed at the visits of `β`, so it changes at visits, and it equals the virtual
+restraint there. -/
 theorem eventually_const_restraint {r : List O → ℕ → ℕ} (n : ℕ)
     (hr : ∀ s, RestraintChangesAt r (node h n) s → InitializedAt δ (node h n) (s + 1)) :
     ∃ N, ∀ s ≥ N, r (node h n) s = r (node h n) N := by
@@ -741,7 +745,9 @@ theorem eventually_const_restraint {r : List O → ℕ → ℕ} (n : ℕ)
   refine ((finite_initializedAt h n).preimage (Nat.succ_injective.injOn)).subset ?_
   exact fun s hs => hr s hs
 
-/-- **Injuries from the left are finitely many**: the acting node lies on the current guess. -/
+/-- **Injuries from the left are finitely many**: the node acting in `act s` lies on the guess
+`δ s` the action is taken with (in Miller's construction, the action of stage `s + 1` is chosen
+below `f_s`). -/
 theorem finite_injuredFromLeft {act : ℕ → Option (List O × ℕ)} {use : List O → ℕ → ℕ}
     (hact : ∀ s γ x, act s = some (γ, x) → γ <+: δ s) (n : ℕ) :
     {s | ∃ γ x, act s = some (γ, x) ∧ x < use (node h n) s ∧ LeftOf γ (node h n)}.Finite :=

@@ -399,7 +399,9 @@ For outcomes in a linear order `O` and stage guesses `δ : ℕ → List O`, defi
     parameters);
   - **restraint change**: the value of `β`'s restraint changes from `s` to `s + 1`, including its
     release; this is not by itself an injury;
-  - **injury**: the action at `s` enumerates a number below a use that `β` protects.
+  - **injury**: the action taken with the guess `δ s` enumerates a number below a use that `β`
+    protects. In Miller's minimal-pair construction the action taken with `δ s = f_s` is the
+    action of stage `s + 1`, which is chosen below `f_s`.
 
 Prove, under `HasLiminfs δ`:
 
@@ -408,8 +410,13 @@ Prove, under `HasLiminfs δ`:
 - **nodes strictly left of the true path are visited only finitely often**; equivalently the true
   path is the leftmost path visited infinitely often;
 - **a node on the true path is initialized only finitely often**;
-- restraint on the true path stabilizes when it changes only at stages that initialize the node;
-- injuries from the left are finitely many, when the acting node lies on the current guess; and
+- restraint on the true path stabilizes when it changes only at stages that initialize the node.
+  Miller's stored restraint `R_β` is recomputed at the visits of `β` and so changes at visits; the
+  lemma applies to the *virtual* restraint, the current maximum of the uses `u_α` that `R_β`
+  collects, which changes only when some `u_α` grows, at a stage whose guess passes through
+  `α ⌢ ∞`, left of `β`. The stored restraint equals the virtual one at the visits of `β`;
+- injuries from the left are finitely many, when the acting node lies on the guess the action is
+  taken with; and
   if every acting node enumerates above its own restraint and each restraint bounds the uses of
   the nodes to its left, nodes to the right never injure;
 - a node with finitely many terminal visits and infinitely many visits has infinitely many
