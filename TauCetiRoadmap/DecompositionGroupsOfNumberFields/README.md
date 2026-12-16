@@ -742,8 +742,8 @@ theorem then holds for any solvably closed `Ω`. The overlap is in §1.2 (distin
 Schmidt's theorem), §§2.2 and 3.2 (the local degree from `dim H¹(−, 𝔽_p)`), §4.2 (Frobenius lifts
 through cyclotomic characters) and §0.3 (passage from finite levels to the limit).
 
-Per **Coordinate first**, no code from that repository is to be adapted before its author agrees;
-the licence permits adaptation with attribution, but agreement comes first.
+Its author has agreed to its use here (**Coordinate first**), and the licence permits adaptation
+with attribution.
 
 ## References
 
