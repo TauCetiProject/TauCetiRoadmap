@@ -181,9 +181,17 @@ that F is dominant exactly when F* is fully faithful, and F is fully
 faithful exactly when F* is dominant. Dominance is the subquotient condition
 of the finite-tensor supplier, not essential surjectivity. These are the
 exact-pair and dual exact-pair constructions of EGNO Definitions 7.17.1–7.17.3
-and Theorem 7.17.4, with the stated faithful-module generality. Prove the
-comparison of diagonal components used in Proposition 7.17.5 with its
-explicit Morita witnesses.
+and Theorem 7.17.4, with the stated faithful-module generality.
+
+For an indecomposable finite multitensor category E with
+𝟙=⊕_i𝟙_i its decomposition into simple unit summands, define E_ij as the
+full category of objects isomorphic to 𝟙_i⊗X⊗𝟙_j. Prove each E_ii is a
+finite tensor category and each E_ij is a nonzero exact E_ii-E_jj bimodule
+category. Construct the tensor equivalence E_jj^rev≃(E_ii)*_(E_ij), and
+the balanced inverse comparisons E_ij⊠_(E_jj)E_ji≃E_ii and
+E_ji⊠_(E_ii)E_ij≃E_jj. These give the diagonal-component Morita
+witnesses of EGNO Proposition 7.17.5. State unit summands as objects with
+their decomposition maps, not as scalar labels alone.
 
 *Needs:* §§1.1–1.2, 2.2; FiniteTensorAndExactModuleCategories §§0.1, 0.3,
 0.5, 2.1–2.2, 3.2.
