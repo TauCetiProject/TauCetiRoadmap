@@ -277,15 +277,19 @@ spaces and a uniform lower bound; prove integer weights on V_L
 using h∈L*. Compare the actual ordinary modules, products and
 braiding, and compute θ_h(λ)=θ(λ)exp(−2πi⟨h,λ⟩).
 Prove simplicity, self-contragredience using 2h∈L, regularity and
-C₂ cofiniteness of the shifted VOA. Realize every order-two character
+C₂ cofiniteness of the shifted VOA. The identity on the underlying
+vertex algebra preserves fields and translation but changes the conformal
+vector. Build the weak-module identification directly and prove ordinary
+closure from the lattice weight formula, rather than apply a conformal-VOA
+isomorphism theorem. Realize every order-two character
 change of spherical structure on a pointed category by such an h,
 using the nondegenerate discriminant pairing. This concrete theorem
 does not assert ribbon reconstruction for all even-rank type-A
 categories. Source: 2611.41450v2 final discussion; Laber–Mason,
-*ℂ-graded vertex algebras and conformal flow*.
+*ℂ-graded vertex algebras and conformal flow*, §§4–5, arXiv:1308.0557v1.
 
 *Needs:* §4.1; VertexOperatorAlgebrasAndTensorCategories §§0.2a, 10.4, 0.3c,
-1.2a, 6.3a, 10.2; Tau Ceti IntegralLattice.discriminantQuadraticModule.
+1.1, 1.2b, 6.3a, 10.2; Tau Ceti IntegralLattice.discriminantQuadraticModule.
 
 ### 5.2 Base and unit specializations
 

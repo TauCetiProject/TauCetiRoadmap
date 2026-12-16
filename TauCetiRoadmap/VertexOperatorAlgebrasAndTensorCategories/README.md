@@ -224,7 +224,8 @@ definiteness. No rationality,
 module classification or genus-one modularity follows from this carrier
 comparison alone.
 
-*Needs:* 0.2a–0.3b; IntegralLattices 0A–0B, 1A and 2A; AffineLieAlgebras
+*Needs:* 0.2a–0.3b; Tau Ceti IntegralLattice.integralForm, its evenness,
+positive-definiteness and IsPosDef.finite_setOf_norm_le; AffineLieAlgebras
 A6.1 and A7.1; Mathlib tensor/group algebras, bilinear-form base change and
 real Gram frames. The lattice-specific state-field and conformal comparisons
 are owned here. Maintained Lattices, LatticeCocycle, LatticeOrthoFrame,
@@ -2302,7 +2303,9 @@ Five-point branch compatibility, pentagon, triangle and hexagons retain
 Layer 9's separate statements and analytic suppliers.
 **Needs:** 1.3a's matched duals, 6.2–6.3a's products/maps, Layer 4's actual
 finite split presentations, and 8.1–8.2's coefficient/convergence/uniqueness
-inputs. The general logarithmic endpoint of Layers 7–9 is unchanged.
+inputs.
+
+The general logarithmic endpoint of Layers 7–9 is unchanged.
 
 ### 8.2b
 
