@@ -52,8 +52,8 @@ Layer 0 treats Frobenius descent and compact cochains. Layer 1 extends the field
 relative and equivariant modules. Layer 2 constructs ψ on modules and analytic coefficient rings for Γ_K.
 Layer 3 forms the Herr comparisons. Layer 4 proves finiteness, first over fields, then perfectness and
 derived base change in families. Layer 5 builds the Iwasawa tower and its comparisons, and an all-level
-exponential-image criterion. Layers 6 and 7 give Wach coordinates and global triangulations; §§6.4–6.6
-compare Wach modules with `D_cris` over the open disc and prove Wach's crystallinity criterion. Each result's
+exponential-image criterion. Layers 6 and 7 give Wach coordinates and global triangulations; Layer 6 also
+compares Wach modules with `D_cris` over the open disc and proves Wach's crystallinity criterion. Each result's
 Needs clause separates its inputs from later consequences.
 
 ## Conventions
@@ -908,7 +908,7 @@ realization is insufficient.
 ### Dependencies
 
 Layer 0; period, torsion and pure-local-system contracts; affinoid completed tensors;
-AdicSpacesPartIII §R3.4 for §1.1a, before the radius-model construction. The equivariant
+AdicSpacesPartIII §§R3.2–R3.4 for §1.1a, before the radius-model construction. The equivariant
 comparison uses the supplied nonequivariant roofs only after the arbitrary-module decompletion is constructed.
 
 ## Layer 2: module ψ and analytic coefficient rings
@@ -2686,21 +2686,21 @@ and its normalization; the containment theorem itself has its stated unramified 
 
 ### 6.4 Berger's comparison over the open disc
 
-Sections 6.4, 6.5 and 6.6 continue §6.0: Berger's comparison of a Wach module with its crystalline module
-over the open unit disc (6.4), for `F=W(k)[1/p]` with `k` perfect as in §6.0, and, for a finite unramified
-`F/ℚ_p`, the action of `Γ_F` modulo `φ^{s−1}(q)` (6.5) and Wach's crystallinity criterion (6.6). Throughout §§6.4–6.6, `E/ℚ_p` is finite, `V`, `T`,
+Sections 6.4, 6.5 and 6.6 continue §6.0, for `F=W(k)[1/p]` with `k` perfect as there: Berger's comparison
+of a Wach module with its crystalline module over the open unit disc (6.4), the action of `Γ_F` modulo
+`φ^{s−1}(q)` (6.5) and Wach's crystallinity criterion (6.6). Throughout §§6.4–6.6, `E/ℚ_p` is finite, `V`, `T`,
 `N(V)`, `N(T)` and `q = φ(π)/π` are as in §6.0, and Hodge–Tate weights are in the standing convention
 (`ℚ_p(1)` has weight `−1`). Write `B_rig,F^+` for the ring of power series in `π` over `F`
 converging on the open unit disc, with the Frobenius `φ` (the Witt Frobenius on coefficients and
-`φ(π) = (1+π)^p − 1`) and the action of `Γ_F` extended from `B_F^+` (for `F = ℚ_p`, `E⊗B_rig,F^+` is
-the ring `B_rig,E^+` of §6.2); put `t = log(1+π) ∈ B_rig,F^+`, so that `t = π∏_{s≥1}φ^{s−1}(q)/p`
-(Berger-Wach-2004, Exemple I.3.3); and `F_s = F(ζ_{p^s})` for `s ≥ 1`. Evaluation at `ζ_{p^s} − 1`
+`φ(π) = (1+π)^p − 1`) and the action of `Γ_F` extended from `B_F^+`; put `t = log(1+π) ∈ B_rig,F^+`, so that `t = π∏_{s≥1}φ^{s−1}(q)/p`
+(Berger-Wach-2004, Exemple I.3.3); `F_s = F(ζ_{p^s})` and `Γ_s ⊆ Γ_F` the subgroup fixing it, for
+`s ≥ 1`; and `C` the completion of `F̄`, with `F̂_∞ = C^{H_F}`. Evaluation at `ζ_{p^s} − 1`
 identifies `B_F^+/φ^{s−1}(q) = B_rig,F^+/φ^{s−1}(q)` with `F_s`, compatibly with `Γ_F`
 (Berger-Wach-2004, Remarque I.3.1).
 
 Let `V` be a positive crystalline `E`-representation of `G_F` (`Fil⁰D_cris(V) = D_cris(V)`, all
 Hodge–Tate weights `≥ 0`) and `0 ≤ r_1 ≤ ⋯ ≤ r_m` its Hodge–Tate weights as a `ℚ_p`-representation,
-`m = [E:ℚ_p]·dim_E V` (for `F = ℚ_p` each weight of §6.2 occurs `[E:ℚ_p]` times). Prove:
+`m = [E:ℚ_p]·dim_E V`. Prove:
 
 1. (*inclusion*) `D_cris(V) ⊆ B_rig,F^+ ⊗_{B_F^+} N(V)` and
    `D_cris(V) = (B_rig,F^+ ⊗_{B_F^+} N(V))^{Γ_F}`;
@@ -2715,9 +2715,19 @@ The route takes two inputs, proved here with it: for positive crystalline `V`, `
 the Robba realization of §1.2, without inverting `t` (Berger-diffeq Theorem 3.6 and Proposition 3.7, the
 crystalline case); and `B_rig,F^+` has elementary divisors: every square matrix over it is
 `P·Diag(f_1, …, f_n)·Q` with `P`, `Q` invertible and `f_1 ∣ ⋯ ∣ f_n` (Berger-diffeq Proposition 4.12 (5)).
+These give (1), and elementary divisors that are stable under `Γ_F`, hence of the form
+`π^{β_{0,j}}∏_{s≥1}(φ^{s−1}(q)/p)^{β_{s,j}}` with integers `β_{s,j} ≥ 0` (Berger-Wach-2004 Lemme I.3.2 and
+Proposition II.3.1). The exponents are computed inside this route. `β_{0,j} = 0` because `Γ_F` acts
+trivially on `N(V)/πN(V)`. For `s ≥ 1`, the computation in the route of §6.5, which does not use the values
+of the exponents, shows that `Γ_s` acts on `N(V)/φ^{s−1}(q)N(V)` diagonally by the `χ(γ)^{−β_{s,j}}`;
+`θ∘φ^{−s}` embeds this `m`-dimensional `F_s`-space, `F_s`-linearly and `Γ_F`-equivariantly, in
+`(C⊗V)^{H_F} ≅ ⊕_j F̂_∞(−r_j)`, in which the vectors on which `Γ_s` acts by `χ^{−b}` form an `F_s`-space
+of dimension `#{j : r_j = b}` (Tate's calculation, PadicPeriodRings §1.9); so `#{j : β_{s,j} = b}` is at
+most `#{j : r_j = b}` for every `b`, both sum to `m`, and `β_{s,j} = r_j` (Berger-Wach-2004
+Proposition III.2.2, and Proposition III.1.2 for the Sen-module form of this count).
 *Needs:* §6.0 (existence, uniqueness and interval twist of `N(V)` only; the filtered comparison is deduced
-from (1) and (2)); §1.2 the Robba realization `D_rig(V)`; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 crystalline periods and
-invariant functor.
+from (1) and (2)); §1.2 the Robba realization `D_rig(V)`; PadicPeriodRings §§1.1–1.9 (Tate–Sen) and
+3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 crystalline periods and invariant functor.
 
 **API.**
 
@@ -2766,10 +2776,14 @@ PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 crystalline peri
 
 ### 6.4b The positive analytic Wach module over `ℚ_p`
 
-With `B_rig,F^+` as in §6.4 and `N(V)` as in §6.0: for `F = ℚ_p` and `p` odd,
-`(E⊗B_rig,F^+) ⊗_{E⊗B_F^+} N(V)` is the positive analytic Wach module `N_Wach,rig^+(V)` of §6.2.
-*Needs:* §6.2 (the definitions of `B_rig,E^+` and `N_Wach,rig^+(V)`, for `F = ℚ_p`, `p` odd); §6.4 the ring
-`B_rig,F^+`; §6.0 the Wach module `N(V)`.
+Let `F = ℚ_p` and `p` odd, the setting of §6.2. The rings `E⊗_{ℚ_p}B_F^+` and `E⊗_{ℚ_p}B_rig,F^+`, with
+`B_rig,F^+` as in §6.4, are the rings `B_E^+` and `B_rig,E^+` of §6.2, compatibly with `φ` and `Γ`: in a
+`ℚ_p`-basis of `E`, an `E`-valued power series converges on the open unit disc exactly when each of its
+coordinates does. Hence `(E⊗B_rig,F^+) ⊗_{E⊗B_F^+} N(V)`, with `N(V)` as in §6.0, is the positive analytic
+Wach module `N_Wach,rig^+(V)` of §6.2 with its `φ` and `Γ`; and, for positive `V`, each standing weight
+`s_i` of §6.2 occurs `[E:ℚ_p]` times among the weights `r_j` of §6.4.
+*Needs:* §6.2 (the definitions of `B_E^+`, `B_rig,E^+`, `N_Wach,rig^+(V)` and the weights `s_i`, for
+`F = ℚ_p`, `p` odd); §6.4 the ring `B_rig,F^+` and the weights `r_j`; §6.0 the Wach module `N(V)`.
 
 ### 6.5 The action of `Γ_F` modulo `φ^{s−1}(q)`
 
@@ -2783,7 +2797,8 @@ By §6.4 (2) there are bases of `D_cris(V)` and of `B_rig,F^+⊗N(V)` with trans
 value `χ(γ)^{−r}` at `ζ_{p^s} − 1` for `γ ∈ Γ_s`, which gives the characteristic polynomial; the
 action is semisimple because `θ∘φ^{−s}` embeds the quotient, `Γ_F`-equivariantly, in `(C⊗V)^{H_F}`,
 and `C⊗V ≅ ⊕_j C(−r_j)`: `V` is de Rham (PadicPeriodRings §7.3), so `grⁱD_dR(V)`, of total
-dimension `m`, embeds in `(C(i)⊗V)^{G_F}` (§3.3), and Tate's `H⁰` (§1.9) makes the sum over `i` of
+dimension `m`, embeds in `(C(i)⊗V)^{G_F}` (PadicPeriodRings §3.3), and Tate's `H⁰` (PadicPeriodRings
+§1.9) makes the sum over `i` of
 the `C`-spans of these invariants in `C⊗V` direct. Sources: Berger-Wach-2004 Propositions III.2.1
 and III.2.2.
 *Needs:* §6.4; §6.0 (`N(V) ⊆ D^+(V)`); PadicPeriodRings §§1.1–1.9 (Tate–Sen) and 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
@@ -3507,12 +3522,13 @@ PadicMeasuresIwasawaAlgebras §5.2 supplies exactness for compact Hausdorff inve
 compactness hypotheses and without requiring every transition to be surjective.
 
 RigidAnalyticGeometry §§1.1–1.4 supply affinoid algebras, finite modules, completed tensors and rational
-charts; §§6.1–6.3 and 7.3 supply the admissible site, properness tests, coherent sheaves and their affinoid
-equivalence. §8.1 supplies relative analytification of schemes locally of finite type over an affinoid base,
-and §8.4 proper GAGA. Analytic blowups and flattening are not assumed from these contracts. The needed
+charts; §§6.1–6.3 supply the admissible site, its sheaves, rigid spaces and properness tests. §8.1 supplies
+relative analytification of schemes locally of finite type over an affinoid base, and AdicSpacesPartIII §R3.7
+proper GAGA. Analytic blowups and flattening are not assumed from these contracts. The needed
 finite-type Rees charts and their analytic gluing are specified in Layer 7.
 
-AdicSpacesPartIII §R3.4 supplies quasi-Stein exhaustions, dense restriction of coherent sections,
+AdicSpacesPartIII §§R3.2–R3.3 supply Kiehl's theorem, coherent sheaves with their affinoid equivalence and
+their operations. Its §R3.4 supplies quasi-Stein exhaustions, dense restriction of coherent sections,
 exactness of countable dense Banach inverse systems, and Theorems A–B. Use these on the relative
 one-variable annular and disc exhaustions of §1.1a. The additional global finite-generation and
 finite-presentation criterion there requires uniform bounds on an admissible cover.
