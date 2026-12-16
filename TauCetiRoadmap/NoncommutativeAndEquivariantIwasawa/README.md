@@ -581,6 +581,104 @@ API:
 
 *Needs:* [0.12](#012-rational-iwasawa-global-dimension) (Rational Iwasawa global dimension); [0.14](#014-twisting-modules-by-a-representation) (Twisting modules by a representation); §F.2.
 
+### 0.16 Equality of filtered and graded grades
+
+**Theorem.** Let `R` be a ring whose filtration satisfies the hypotheses of §0.5 (complete, separated, nonnegative and adic, with `F¹R⊆Jac(R)` and `gr R` left and right noetherian) together with the closure condition of §0.5, and suppose `gr R` is Auslander regular, so that `R` is Auslander regular by §0.5. Then every finitely generated left `R`-module `M` with a good filtration has `j_R(M)=j_(gr R)(gr M)`, where `j` is the least degree of a nonzero `Ext` into the ring, valued in `ℕ∞` and equal to `∞` on the zero module as in §F.1. Both sides are `∞` exactly when `M=0`. The same holds for finitely generated right modules. This is the target filtered_grade_eq; it sharpens filtered_grade_ge of §0.5.
+
+Source: Venjakob 2002, Definition 3.19, Lemma 3.20 and Theorem 3.21, pp. 16–17.
+
+The hypotheses are as follows. Those of the Auslander clause of §0.5. A good filtration is the image filtration of a filtered free module of finite rank with shifted degrees.
+
+*Proof.*
+
+1. `j_R(M)≥j_(gr R)(gr M)` is filtered_grade_ge of §0.5.
+2. The reverse inequality is Venjakob's Theorem 3.21; it rests on that source and is not derived here.
+3. For right modules apply steps 1–2 to `R^op` with the same filtration. Its associated graded ring is `(gr R)^op`, which is noetherian and Auslander regular because both conditions are two-sided, and the closure condition is symmetric in left and right.
+4. A good filtration is separated (§0.5, step 1), so `gr M=0` only when `M=0`.
+
+*Needs:* §0.5; §F.1.
+
+**Checks.**
+
+- For `R=ℤ_p[[T]]` with the `(p,T)`-adic filtration, `gr R=𝔽_p[P,T]` (§0.5). The quotients `R/(T)`, `R/(p)` and `R/(p,T)=𝔽_p` with their quotient filtrations have associated graded modules `𝔽_p[P]`, `𝔽_p[T]` and `𝔽_p`, of grades `1`, `1` and `2` over `𝔽_p[P,T]`. The Koszul complexes of the regular sequences `T`, `p` and `p,T` give the same grades `1`, `1` and `2` over `R`.
+- For the zero module both sides are `∞`. For a nonzero `M` both are finite, at most the global dimension of `R`, because `Ext^n_R(M,R)≠0` for `n` the projective dimension of `M`.
+
+### 0.17 Auslander regularity of enveloping algebras
+
+**Theorem.** Let `k` be a field and `𝔤` a finite-dimensional Lie algebra over `k`. Then `U=U_k(𝔤)` is Auslander regular: `U` is left and right noetherian, has finite left and right global dimension, and for every finitely generated left `U`-module `M`, every `i≥0`, every right `U`-submodule `N⊆Ext^i_U(M,U)` and every `j<i`, `Ext^j_(U^op)(N,U)=0`; the same holds with left and right exchanged. This is the target envelopingAlgebra_auslanderRegular.
+
+The PBW filtration of `U` is increasing and exhaustive, with `F_0U=k`, and its associated graded ring is the symmetric algebra `Sym_k(𝔤)`, a commutative polynomial ring in `dim_k 𝔤` variables; this identification and the noetherianity of `U` on both sides are Tau Ceti results. The transfer of §0.5 does not apply to the PBW filtration, since the filtrations there are descending, complete and nonnegative; the transfer of Venjakob 2002, Theorem 3.21 (after Björk), for increasing filtrations indexed by `ℤ`, does.
+
+Source: Venjakob 2002, Remark 3.4, p. 10, and §3.3, Definition 3.19 and Theorem 3.21(i), p. 16. BHHMS23, proof of Theorem 5.3.4, p. 54, uses the statement for the graded pro-`p` Iwahori algebra.
+
+The hypotheses are as follows. `k` is any field, of any characteristic; `𝔤` is finite-dimensional, with no nilpotence, solvability or semisimplicity assumption.
+
+*Proof.*
+
+1. Put `Σ_i=F_iU` for `i≥0` and `Σ_i=0` for `i<0`. Then `Σ_iΣ_j⊆Σ_(i+j)`, `⋃_iΣ_i=U` and `⋂_iΣ_i=0`, so `Σ` is a filtration in the sense of Venjakob's §3.3, and its associated graded ring is `Sym_k(𝔤)`.
+2. Since `Σ_(−1)=0`, the topology defined by `Σ` is discrete, so every additive subgroup of `U` is closed and `Σ` satisfies the closure condition of Definition 3.19.
+3. `Sym_k(𝔤)` is commutative, regular and of Krull dimension `dim_k 𝔤`, hence Auslander regular (Remark 3.4). Theorem 3.21(i) then makes `U` Auslander regular: noetherian, of finite global dimension, and satisfying the Auslander condition for finitely generated left modules.
+4. Sending `x∈𝔤` to `−x` gives a ring isomorphism `U≅U^op`, which carries the left statements to the right ones: finite right global dimension and the Auslander condition for finitely generated right modules.
+
+*Needs:* Tau Ceti `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`, `TauCeti.UniversalEnvelopingAlgebra.isNoetherianRing_universalEnvelopingAlgebra`, `TauCeti.UniversalEnvelopingAlgebra.instIsNoetherianRingMulOpposite`, `UniversalEnvelopingAlgebra.antipodeEquiv`; Mathlib `UniversalEnvelopingAlgebra`.
+
+**Checks.**
+
+- For `𝔤=0`, `U=k` is a field: its global dimension is `0` and the Auslander condition is vacuous.
+- For `𝔤=k·x`, `U=k[x]`. The module `M=U/xU=k` has `Hom_U(k,U)=0` and `Ext¹_U(k,U)=U/xU≠0`, and the right submodule `N=Ext¹_U(k,U)≅k` has `Hom_(U^op)(N,U)=0`, as the condition requires in degree `j=0<i=1`.
+- For `k=𝔽_p` and `𝔤=k·x` with zero `p`-map, the restricted enveloping algebra `k[x]/(x^p)` is a local artinian ring that is not a field, so its residue field has infinite projective dimension (its minimal resolution alternates multiplication by `x` and by `x^(p−1)`). The theorem concerns `U` itself and does not pass to this quotient.
+
+### 0.18 Completed group algebras of torsion-free groups are domains
+
+**Theorem.** Let `H` be a compact `p`-adic analytic group (§0.2) in which every element other than `1` has infinite order, and `O` the ring of integers of a finite extension of `ℚ_p`, with uniformizer `ϖ` and residue field `k`. Then `O[[H]]` and `k[[H]]` have no zero divisors. This is the target iwasawa_noZeroDivisors_of_torsionFree; with the first Check, either ring is a domain exactly when `H` is torsion-free.
+
+Source: Ardakov–Brown, §4.3, Theorem, p. 10 (arXiv v1), for `ℤ_p` and `𝔽_p` coefficients; Emerton–Paškūnas, §2.5, p. 349, which uses the statement for `O` and `k`.
+
+The hypotheses are as follows. Every nontrivial element of `H` has infinite order; the absence of elements of order `p` alone is not enough (Checks). No uniformity, `p`-valuation or saturation of `H` is assumed.
+
+*Proof.*
+
+1. That `k[[H]]` has no zero divisors rests on the sources above and is not derived here.
+2. The integral statement follows from the residual one. The uniformizer `ϖ` is central and regular in `O[[H]]`, with `O[[H]]/ϖO[[H]]=k[[H]]` (§0.11, step 4), and `⋂_nϖ^nO[[H]]=0`, because the image of `ϖ^nO[[H]]` in each finite level `O[H/V]`, `V` open normal, lies in `ϖ^nO[H/V]`, and these intersect in `0`. A nonzero `x` therefore has a largest `a` with `x∈ϖ^aO[[H]]`, and `x=ϖ^ax′` with `x′∉ϖO[[H]]`; likewise `y=ϖ^by′`. Then `xy=ϖ^(a+b)x′y′`, the residue of `x′y′` in `k[[H]]` is a product of two nonzero elements and so is nonzero, and `ϖ` is regular; hence `xy≠0`.
+
+*Needs:* §0.2; §0.11; Tau Ceti `TauCeti.completedGroupAlgebra`.
+
+**Checks.**
+
+- If `h≠1` has finite order `n`, then `(1−h)(1+h+⋯+h^(n−1))=1−h^n=0` in both rings, and both factors are nonzero: for an open normal `V` meeting the finite group `⟨h⟩` trivially, their images in `k[H/V]` are combinations of distinct group elements with coefficients `±1`. So torsion-freeness is necessary.
+- For `H=ℤ_p×ℤ/ℓ` with a prime `ℓ≠p`, `H` has no element of order `p` and `O[[H]]` has global dimension `2` (§0.11), but `ℓ⁻¹Σ_(g∈ℤ/ℓ)g` is an idempotent other than `0` and `1`.
+- For `H=ℤ_p`, `O[[H]]≅O[[T]]` is a domain; for `H=1` the rings are `O` and `k`.
+- A torsion-free `H` is pro-`p`: if `H/V`, with `V` open normal pro-`p` (§0.2), had an element of prime order `ℓ≠p`, a preimage `h` would generate a procyclic closed subgroup whose `ℓ`-Sylow subgroup meets `V` trivially and is therefore finite and nontrivial. So `O[[H]]` and `k[[H]]` are local (§0.4).
+
+### 0.19 Rational canonical dimension and finite-dimensional modules
+
+**Definition.** Let `G` be compact `p`-adic analytic of dimension `d`, `O` the ring of integers of a finite extension `L` of `ℚ_p`, and `A_G=L⊗_O O[[G]]`, Auslander regular of left and right global dimension `d` (§0.12). For a finitely generated left `A_G`-module `M`, let `j_(A_G)(M)` be the least `i` with `Ext^i_(A_G)(M,A_G)≠0`, with value `∞` on the zero module as in §F.1, and define the rational canonical dimension `δ_(A_G)(M)=d−j_(A_G)(M)` for `M≠0` and `δ_(A_G)(0)=−∞`. It is normalized by the rational global dimension `d` of §0.12, not by the integral `d+1` of §0.11. For `M≠0`, `0≤δ_(A_G)(M)≤d`, since `Ext^n_(A_G)(M,A_G)≠0` for `n` the projective dimension of `M`: otherwise the last map of a resolution of `M` of length `n` by finitely generated projectives splits.
+
+**Theorem.** Let `G` be compact `p`-adic analytic of dimension `d` whose Lie algebra `L(G)` (§0.13a, item 1) is split semisimple over `ℚ_p`, and let `p` be very good for its root system: `p≠2` if a simple factor has type `B`, `C` or `D`, `p∉{2,3}` if one has type `E₆`, `E₇`, `F₄` or `G₂`, `p∉{2,3,5}` if one has type `E₈`, and `p∤n+1` if one has type `A_n`. With `O`, `L` and `A_G` as in the Definition, a nonzero finitely generated left `A_G`-module `M` has `δ_(A_G)(M)=0` if and only if `dim_L M<∞`. This is the target rationalCanonicalDimension_eq_zero_iff. Its named case: `p` odd, `m≥1`, `G=∏_(i=1)^m ker(SL₂(ℤ_p)→SL₂(𝔽_p))`, compact `p`-adic analytic of dimension `3m` with Lie algebra `sl₂(ℚ_p)^m`, and `A=ℚ_p⊗_(ℤ_p)ℤ_p[[G]]`: a nonzero finitely generated left `A`-module `M` has `δ_A(M)=0` if and only if `dim_(ℚ_p)M<∞`.
+
+Source: Ardakov–Wadsley, §2.5, Definition, p. 9, for grade and canonical dimension; §2.6, Lemma, p. 10, for the change of coefficient field; §10.12, p. 77, for the congruence kernels, and Lemma 10.13, p. 77, for the criterion on them; proof of Theorem A, p. 78, for the passage to `G`. The existence of the subgroup in step 2 and the criterion of step 4 rest on that source and are not derived here.
+
+The hypotheses are as follows. `L(G)` is split semisimple over `ℚ_p` and `p` is very good for its root system; `p`-torsion in `G` is allowed. `M` is finitely generated and nonzero; the zero module is finite-dimensional with `δ=−∞`.
+
+*Proof.*
+
+1. Reduction to `L=ℚ_p`. By the finite free coefficient comparison of §0.3, `A_G=L⊗_(ℚ_p)A′_G` with `A′_G=ℚ_p⊗_(ℤ_p)ℤ_p[[G]]`. Both rings are Auslander regular of global dimension `d` (§0.12), so their self-injective dimensions are `d`, and Ardakov–Wadsley's §2.6 Lemma gives `δ_(A_G)(M)=δ_(A′_G)(M)` for `M` restricted to `A′_G`. Since `[L:ℚ_p]<∞`, `dim_L M<∞` exactly when `dim_(ℚ_p)M<∞`.
+2. Choice of a subgroup. There is a split semisimple group scheme `𝐆` over `ℤ_p` with Lie algebra `𝔤` such that `L(G)=ℚ_p⊗𝔤`, and an open uniform subgroup `H⊆G` with `p^(n+1)𝔤=L_H` for some `n≥0`, where `L_H` is the `ℤ_p`-Lie algebra of the uniform group `H`; this is §10.12 with `R=ℤ_p` (proof of Theorem A).
+3. Restriction to `H`. By §0.3, `A′_G` is free of rank `[G:H]` over `A′_H` on coset representatives, so `M` is finitely generated over `A′_H`, and the Frobenius-extension `Ext` comparison of §F.1, with `p` inverted, gives `Ext^i_(A′_G)(M,A′_G)≅Ext^i_(A′_H)(M,A′_H)` for every `i`. Hence `j_(A′_G)(M)=j_(A′_H)(M)`, and since `dim H=d`, `δ_(A′_G)(M)=δ_(A′_H)(M)`.
+4. Lemma 10.13 for `H`: `δ_(A′_H)(M)=0` if and only if `M` is finite-dimensional over `ℚ_p`.
+5. The named case. Take `𝐆=SL₂^m` over `ℤ_p`. Then `L_G=p·sl₂(ℤ_p)^m`, which is §10.12 with `n=0`, `G` is uniform because `p` is odd, and `p∤2` is very good for type `A₁^m`; so `H=G` in step 2 and `L=ℚ_p` in step 1.
+
+*Needs:* §0.3; §0.12; §F.1; §0.13a.
+
+**Checks.**
+
+In the first three Checks `G` and `A` are those of the named case.
+
+- For `M=A`, `Hom_A(A,A)=A≠0`, so `j_A(A)=0` and `δ_A(A)=3m>0`; `A` is infinite-dimensional over `ℚ_p`.
+- `G` is torsion-free because `p` is odd, so `ℤ_p[[G]]` and its localization `A` have no zero divisors (§0.18). For `f∈A` nonzero and not a unit, right multiplication by `f` gives `0→A→A→A/Af→0`; then `Hom_A(A/Af,A)=0` and `Ext¹_A(A/Af,A)=A/fA≠0`, so `j_A(A/Af)=1` and `δ_A(A/Af)=3m−1≥2`, and `A/Af` is infinite-dimensional.
+- The trivial module `ℚ_p` is finite-dimensional, so `j_A(ℚ_p)=3m`; the integral normalization `(3m+1)−j` of §0.11 would assign it `1` instead of `0`.
+- The named group meets §10.12 itself: `L_G=p·sl₂(ℤ_p)^m=p^(n+1)sl₂(ℤ_p)^m` holds for `n=0` and for no `n≥1`. `SL₂(ℤ_3)` contains `((0,−1),(1,−1))`, of trace `−1`, determinant `1` and order `3`, so it is not uniform, and step 2 passes to an open subgroup such as its first congruence kernel, of index `24`. For type `A₁` the prime `2` is not very good, so the theorem says nothing about `SL₂(ℤ_2)`.
+
 ### Examples
 
 - For `p = 5` and `G = S₃ × ℤ₅, Λ(G)` is free of rank 6 over `Λ(ℤ₅)`, and the `ℤ₅`-augmentation quotient is `ℤ₅[S₃]`, where (12)(123) `≠` (123)(12) (§0.3; Worked examples, example 2).
@@ -942,6 +1040,37 @@ API:
 - Burns–Venjakob need a weaker condition (iv′) for subcategories not closed under extensions; `Σ_S` itself satisfies (iv).
 
 *Needs:* [1.12](#112-ore-localisation-is-flat) (Ore localisation is flat); [1.11](#111-the-canonical-localisation-λg_s) (The canonical localisation `Λ(G)_S`); [1.13](#113-the-category-𝔐_hg) (The category `𝔐_H(G)`); GeneralAlgebraicKTheory §§5.7, 6.3, 6.19; Mathlib `HomologicalComplex`.
+
+### 1.15 Skew rank over a left noetherian domain
+
+**Definition.** Let `R` be a left noetherian domain and `R⁰=R∖{0}`. By Mathlib, `R` has the strong rank condition and `R⁰` is a left Ore set (for `r∈R` and `s∈R⁰` there are `r′∈R` and `s′∈R⁰` with `s′r=r′s`), so the Ore localization `Q(R)=R[R⁰⁻¹]` is a division ring and, for a left `R`-module `M`, the Ore localization `M[R⁰⁻¹]` is a left `Q(R)`-module. Define the skew rank of `M`, written `rk_R(M)`, as `dim_(Q(R))M[R⁰⁻¹]`. For finitely generated left `R`-modules prove:
+
+- `rk_R(M)` is finite, at most the number of generators of `M`;
+- `rk_R(M)=rk_R(M′)+rk_R(M″)` for every short exact sequence `0→M′→M→M″→0`;
+- `rk_R(M)=0` if and only if every `m∈M` satisfies `rm=0` for some nonzero `r∈R`;
+- `rk_R(R^a)=a` for every `a≥0`, and the skew rank is invariant under isomorphism;
+- `rk_R(M)` equals Mathlib's `Module.rank R M`, the supremum of the cardinalities of `R`-linearly independent families in `M`.
+
+See Fu, §6, pp. 21–23, (33)–(34): the rank of modules over the rational Iwasawa algebra used there.
+
+The hypotheses are as follows. `R` is a domain and left noetherian; no commutativity, completeness or right noetherianity is assumed.
+
+*Proof.*
+
+1. Mathlib's strong rank condition for nontrivial left noetherian rings, its Ore criterion for domains with that condition, and its division-ring structure on `R[R⁰⁻¹]` give the setting.
+2. Ore localization of modules is exact (§1.12) and dimension over a division ring is additive, so the skew rank is additive.
+3. The kernel of `M→M[R⁰⁻¹]` is the `R⁰`-torsion submodule (§1.12); hence `M[R⁰⁻¹]=0` exactly when every element of `M` is killed by a nonzero element of `R`.
+4. The images of generators of `M` span `M[R⁰⁻¹]`, and `R^a[R⁰⁻¹]=Q(R)^a`.
+5. A family `(x_i)` in `M` is `R`-linearly independent if and only if `(x_i/1)` is `Q(R)`-linearly independent. Bring the coefficients of a relation over `Q(R)` to a common left denominator `s` (left Ore condition), so that `s⁻¹·(Σr_ix_i)/1=0`; by step 3, `tΣr_ix_i=0` for some `t∈R⁰`, and independence of the `x_i` gives `tr_i=0`, so `r_i=0`. Conversely the numerator map `R→Q(R)` is injective. A `Q(R)`-basis `(s_i⁻¹x_i)` of `M[R⁰⁻¹]` yields the independent family `(x_i/1)`, which gives the comparison with `Module.rank`.
+
+*Needs:* §1.12; Mathlib `OreLocalization`, `OreLocalization.OreSet`, `IsNoetherianRing.strongRankCondition`, `nonempty_oreSet_of_strongRankCondition`, `OreLocalization.numeratorHom_inj`, `Module.rank`, `Module.finrank`.
+
+**Checks.**
+
+- For a division ring `R`, `Q(R)=R` and `rk_R(R^a)=a`, including `a=0`.
+- For `R=ℚ_p[X,Y]`, the ideal `(X,Y)` has skew rank `1`, the kernel `R·(Y,−X)` of `R²→(X,Y)`, `(a,b)↦aX+bY`, has skew rank `1`, and `R/(X,Y)` has skew rank `0`; additivity reads `2=1+1` and `1=1+0`.
+- For nonzero `f` in a noncommutative noetherian domain, such as `ℤ_p[[U]]` for a nonabelian uniform `U` (§§0.5, 0.8), `R/Rf` has skew rank `0`: the class of `r` is killed by the Ore denominator `s′` with `s′r=r′f`, not in general by `f`, which kills the class of `1`.
+- `M₂(ℚ_p)` is left noetherian but `E₁₁E₂₂=0`, so it has no division ring of fractions; the domain hypothesis excludes it.
 
 ### Examples
 
@@ -2471,6 +2600,20 @@ For this Eisenstein family construct its nonzero denominator ideal `D(ℰ)={d∈
 - If `ν_k(δ)≠0`, specialization of the cleared family followed by division by `ν_k(δ)` recovers every normalized coefficient and standard constant. If `ν_k(δ)=0` at `k≥2`, the cleared specialization is zero, while its normalized Eisenstein series has first ideal coefficient `1`; division cannot be omitted or performed at that weight.
 
 *Needs:* IntegralIwasawaTheory §9.3 (`groupRingHilbertCuspSpace`, `hilbertCuspGeometry`); GlobalNumberFields Layers 0–3 and 9 for ideals and ray characters; ModularForms Layer 0 for the degree-one comparison; Mathlib holomorphic functions, products of upper half-planes and `PowerSeries`; PadicMeasuresIwasawaAlgebras §§1.7, 4.1–4.2 for coefficient coordinates and finite-module algebra; IntegralHeckeAndGaloisDeterminants §2.3 for finite-quotient factorial-power idempotents. The classical slash-action and cusp constructions, their rational structure, and the full parallel-weight ordinary construction are targets here.
+
+### F.9 Coefficient families at `p=2` and for characters ramified above `p`
+
+**Construction.** Let `F` be totally real and `p` any prime, including `2`. Let `O` be the integer ring of a finite extension of `ℚ_p`, `Λ=O[[T]]`, `u` a topological generator of `1+2pℤ_p` (for instance `u=5` when `p=2`), `ν_k:T↦u^(k−1)−1` and `Q(Λ)=Frac(Λ)`. Let `ω` be the Teichmüller character, with values in `μ_(p−1)` for odd `p` and in `{±1}` for `p=2`, read on ideals `𝔯` prime to `p` as `ω(𝔯)=ω(N𝔯)`; put `⟨x⟩=x/ω(x)∈1+2pℤ_p` and `ε(𝔯)=(1+T)^(log_p⟨N𝔯⟩/log_p u)`, so that `ν_k(ε(𝔯))=⟨N𝔯⟩^(k−1)`. Put `𝔠_p=∏_(𝔮|p)𝔮` for odd `p` and `𝔠_2=4O_F`, a modulus of `ω` in both cases. Let `χ` be a totally odd `O`-valued narrow ray class character of conductor `𝔫𝔣_p`, with `𝔫` prime to `p` (the tame level) and `𝔣_p` supported on the primes above `p`, possibly `1`; `χ=ω⁻¹` is included. By the constructions of §F.5 with these data, construct hilbertCoefficientFamily `M`, the positive-coefficient lattice `M′` and the cuspidal submodule `S`, whose specializations at every integer `k≥2` are classical forms of parallel weight `k`, level `𝔫·lcm(𝔣_p,𝔠_p)` and character `χω^(1−k)`, the finite character above `p` being retained; the operators `T_𝔩` for `𝔩∤𝔫p` and `U_𝔮` for every `𝔮|𝔫p`, the operators `T_𝔞` and coefficient recovery; the ordinary projector `e=lim_n(∏_(𝔮|p)U_𝔮)^(n!)` and the ordinary tower; ordinary control at every `k≥2`; the Hecke images `T̃→T`, the perfect pairings `M′°≅Hom_Λ(T̃,Λ)` and `S°≅Hom_Λ(T,Λ)`, and the restricted pairing on `M°` with its constant obstruction `C`; and finite freeness of `M′°`, `M°` and `S°`. For odd `p` and `𝔣_p=1` these are the objects of §F.5. Prove that there is a fractional ordinary Eisenstein family `ℰ(1,χ)∈M′°`, with denominator ideal and clearing factor as in §F.5, whose coordinates are `c(𝔞)=Σ_(𝔯|𝔞,(𝔯,p)=1)χ(𝔯)ε(𝔯)` and whose standard constants specialize at every `k≥2` to `2^(−[F:ℚ])L_p(χω,1−k)`, the value at `1−k` of the `L`-function of `χω^(1−k)` with its Euler factors at the primes above `p` removed. For every `k≥2`, `ν_k(ℰ(1,χ))` is the classical Eisenstein series `E_k(1,χω^(1−k))`, the character taken with modulus `𝔫·lcm(𝔣_p,𝔠_p)`. It is a Hecke eigenfamily, with `T_𝔩`-eigenvalue `1+χ(𝔩)ε(𝔩)` for `𝔩∤𝔫p` and `U_𝔮`-eigenvalue `1` for every `𝔮|𝔫p`.
+
+Dasgupta–Kakde–Ventullo, §3.1, (25)–(27), pp. 846–847, recall these families, their ordinary projector and Hecke algebras and the family `ℰ(1,χ)` for every prime `p`, with `u` a generator of `1+2pℤ_p` and with `𝔫` there denoting the full conductor of `χ`. The route is that of §F.5 at the level `𝔫·lcm(𝔣_p,𝔠_p)`. The weight-raising form of the control argument is a level-one Hasse lift of IntegralIwasawaTheory §9.3, whose weight `w` is divisible by `(p−1)p^N` and so is even when `p=2`; hence `ω^w=1`, and the weights `k` and `k+w` carry the same character `χω^(1−k)`.
+
+*Needs:* §F.5; IntegralIwasawaTheory §§6.3, 9.3.
+
+**Checks.**
+
+- The level at `p=2` carries `4`. For `F=ℚ` and `χ=χ₋₇`, odd of conductor `7` with `χ₋₇(2)=1`, the weight-two member has character `χ₋₇ω=χ₂₈`, of conductor `28`, so its level is `28`. That character is not defined modulo `14=7·2`, the level `𝔫∏_(𝔮|2)𝔮` that the odd-`p` formula would give.
+- In the same example, `⟨3⟩=−3` and `χ₋₇(3)=−1`, so the `T₃`-eigenvalue of `ℰ(1,χ₋₇)` at `k=2` is `1+(−1)(−3)=4=1+χ₂₈(3)·3`. With `ω` trivial at `p=2` it would be `1−3=−2`: the eigenvalue of a weight-two series with the odd character `χ₋₇`, and no nonzero form of weight two over `ℚ` has an odd character.
+- A character ramified above `p`: `F=ℚ`, `p=3` and `χ=ω⁻¹=χ₋₃`, of tame level `1` with `𝔣_3=(3)`, so the level is `lcm(3,3)=3`. At `k=2` the character `ω⁻²` is trivial with modulus `3`, and `ν_2(ℰ(1,χ))=(3E₂(3z)−E₂(z))/24`. Its coefficients are `Σ_(d|n,3∤d)d`, so `c(3n)=c(n)` and `U₃` acts by `1`, and its standard constant is `2⁻¹(1−3)ζ(−1)=1/12`. On this branch `χω=1`, so the constants have the zeta pole at `k=0` that the clearing factor of §F.5 cancels.
 
 ## Layer 6: The main theorems for totally real fields
 
@@ -4410,6 +4553,16 @@ The analytic-algebra, compact tensor and homology, generic compact-coefficient a
 
 AdelicImagesAndModularCurves Layer 4 uses the closed-subgroup and local elliptic-image prefix of §§0.13a and 4.0 in its adelic applications. The rational cohomology comparison of §0.13a retains its sufficiently-small-subgroup hypothesis.
 
+ArithmeticLocallySymmetricSpacesPartII §§1.3, 2.1 and 3.4 use the skew rank of §1.15, and its §2.7 uses the rational canonical-dimension criterion of §0.19.
+
+CompletedCohomologyAndLocalGlobalCompatibilityPartII §3.3 uses the domain property of §0.18 for torsion-free compact `p`-adic analytic groups.
+
+IntegralIwasawaTheoryPartII §§2.2, 2.2b and 2.3 use the families of §F.9 at `p=2` and for characters ramified above `p`.
+
+PadicFamilies §5.15 takes its data `u`, `ω`, `ε`, `𝔠_p` and `χ` and the families `M(𝔫,χ)`, `M′(𝔫,χ)` and `S(𝔫,χ)` from §F.9, with their Hecke operators, ordinary projector, control, pairings and finite freeness.
+
+ModpRepresentationsOfGL2OverLocalFields §4.2 uses the equality of grades of §0.16, and its §4.4 uses the Auslander regularity of enveloping algebras of §0.17.
+
 ## Scope and ownership
 
 This roadmap owns:
@@ -4465,7 +4618,7 @@ The following are conjectural statements, used only as named hypotheses or as st
 
 ### From Tau Ceti at the pin
 
-At `a91d3aa`, use `TauCeti.IsProP`; `TauCeti.pLowerCentralSeries`; `TauCeti.IsProP.padicPow`; and `TauCeti.completedGroupAlgebra` from `Topology/Algebra/Group/Profinite/CompletedGroupAlgebra/Basic`, with the finite quotient projections and the procyclic coordinate from its `PowerSeries` module. The `Module` module supplies `TauCeti.IsCompactModule.completedGroupAlgebraModule`, extending commuting continuous coefficient and group actions on a compact module. `TauCeti.twistedMonoidAlgebra` and `TauCeti.TwistedMonoidAlgebra.basis`, `of_mul_of`, `isUnit_of` are in `Algebra/MonoidAlgebra/Twisted/Basic`; `TauCeti.fittingIdeal`, `fittingIdeal_eq_minorsIdeal_ker`, `fittingIdeal_le_of_surjective` are in `RingTheory/FittingIdeal/Basic`. Swan's theorem for finitely generated projective `ℤ_p[Δ]`-modules over every finite group `Δ` is `TauCeti.nonempty_linearEquiv_of_projective_of_tensorRat` in `NumberTheory/Padics/GroupAlgebra/Swan` (consumed in §2.3). The completed group algebra, factor-set algebra and commutative Fitting ideal are supplied objects, not new definitions here. The completed-group-algebra map induced by a continuous group homomorphism is `TauCeti.completedGroupAlgebra.map` in `Topology/Algebra/Group/Profinite/CompletedGroupAlgebra/Map`. `Suggested.lean` uses these native algebras for exact integral, residual and rational global dimensions and for the canonical and saturated Ore theorems. The nilpotent-group monomiality input is supplied by the pinned induction library described below.
+At `a91d3aa`, use `TauCeti.IsProP`; `TauCeti.pLowerCentralSeries`; `TauCeti.IsProP.padicPow`; and `TauCeti.completedGroupAlgebra` from `Topology/Algebra/Group/Profinite/CompletedGroupAlgebra/Basic`, with the finite quotient projections and the procyclic coordinate from its `PowerSeries` module. The `Module` module supplies `TauCeti.IsCompactModule.completedGroupAlgebraModule`, extending commuting continuous coefficient and group actions on a compact module. `TauCeti.twistedMonoidAlgebra` and `TauCeti.TwistedMonoidAlgebra.basis`, `of_mul_of`, `isUnit_of` are in `Algebra/MonoidAlgebra/Twisted/Basic`; `TauCeti.fittingIdeal`, `fittingIdeal_eq_minorsIdeal_ker`, `fittingIdeal_le_of_surjective` are in `RingTheory/FittingIdeal/Basic`. Swan's theorem for finitely generated projective `ℤ_p[Δ]`-modules over every finite group `Δ` is `TauCeti.nonempty_linearEquiv_of_projective_of_tensorRat` in `NumberTheory/Padics/GroupAlgebra/Swan` (consumed in §2.3). The completed group algebra, factor-set algebra and commutative Fitting ideal are supplied objects, not new definitions here. The completed-group-algebra map induced by a continuous group homomorphism is `TauCeti.completedGroupAlgebra.map` in `Topology/Algebra/Group/Profinite/CompletedGroupAlgebra/Map`. `Suggested.lean` uses these native algebras for exact integral, residual and rational global dimensions and for the canonical and saturated Ore theorems. The nilpotent-group monomiality input is supplied by the pinned induction library described below. Section 0.17 uses `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv` (the associated graded ring of the PBW filtration is the symmetric algebra), `TauCeti.UniversalEnvelopingAlgebra.isNoetherianRing_universalEnvelopingAlgebra`, `TauCeti.UniversalEnvelopingAlgebra.instIsNoetherianRingMulOpposite` and `UniversalEnvelopingAlgebra.antipodeEquiv` (the isomorphism of `U(𝔤)` with its opposite ring), in `Algebra/Lie/UniversalEnveloping/PBW` and `Algebra/Lie/UniversalEnveloping/Antipode`.
 
 ### TauCetiRoadmap ProfiniteProPGroups, Layer 9; ProfiniteArithmetic; PadicMeasuresIwasawaAlgebras
 
@@ -4594,6 +4747,9 @@ Source: ClassicalArithmeticCompletion §§7.12a–7.12c, 7.13 and 7.30; Deligne 
 - [Platonov–Rapinchuk–Rapinchuk] V. Platonov, A. Rapinchuk and I. Rapinchuk, *Algebraic Groups and Number Theory*, vol. `I, 2`nd edition, Cambridge (2023) (§1.4.3, p. 33, and Theorem 1.23, p. 34).
 - [Deligne (constantes)] P. Deligne, *Les constantes des équations fonctionnelles des fonctions `L*`, in *Modular Functions of One Variable II*, LNM 349 (1973), 501–597 (§5, (5.2)–(5.4), p. 548).
 - [Venjakob (comparison)] O. Venjakob, *On the work of Ritter and Weiss in comparison with Kakde's approach*, workshop notes, author PDF.
+- [Ardakov–Wadsley] K. Ardakov and S. Wadsley, *On irreducible representations of compact `p`-adic analytic groups*, Annals of Mathematics 178 (2013), 453–557; [author preprint](https://people.maths.ox.ac.uk/ardakov/Smith.pdf), cited by its pagination: §2.5, Definition, p. 9, for grade and canonical dimension; Lemma 10.13, p. 77, for canonical dimension zero.
+- [Emerton–Paškūnas] M. Emerton and V. Paškūnas, *On the density of supercuspidal points of fixed regular weight in local deformation rings and global Hecke algebras*, J. Éc. polytech. Math. 7 (2020), 337–371; [Numdam](https://www.numdam.org/item/10.5802/jep.119.pdf), §2.5, p. 349.
+- [BHHMS23] C. Breuil, F. Herzig, Y. Hu, S. Morra and B. Schraen, *Gelfand–Kirillov dimension and mod `p` cohomology for `GL₂`*, Invent. Math. 234 (2023), 1–128; locators use arXiv:2009.03127v7 (proof of Theorem 5.3.4, p. 54).
 
 **Fukaya–Kato, Brumer, Oliver.** The original text of Fukaya–Kato is not freely available and is not used as a locator. Its Propositions 1.3.7, 1.5.1, 1.5.3, 1.6.5 and 3.3.5 are cited through their restatements by Burns–Venjakob (§2.2, pp. 6–7; §6.1, p. 28) and Kakde (§2.2; §2.3, p. 11; §4.1, p. 18; §4.3, p. 25), and the statements this roadmap needs are its own targets. Accessible proofs: chLocalized_bijective (§2.9, step 5, via Muro–Tonks–Witte and Neeman–Ranicki); orePerfectLocalization (§2.9); iwasawaComplex_perfect_withPTorsion (§4.5, step 3, the argument of Fukaya–Kato 1.6.5 as stated by Witte); localEpsilon_deRham and localEpsilon_finiteTrivialization (§7.15, from Deligne's local constants and Bloch–Kato's local properties as restated by Nekovář). Brumer's theorem is proved in §0.11 (`brumer_gldim`) from Ribes–Zalesskii, Serre's theorem and minimal resolutions. The filtered global-dimension bound is proved in §0.5. The finite-cohomology and height comparisons of §§7.16–7.17 are located in Nekovář's *Selmer complexes*. The finite Whitehead inputs are proved in §3.11 without Oliver's book: Wall's theorem that `SK₁` is a finite `p`-group (sk1_pGroup), sk1_vanish_abelianSylow and dressWall_induction follow from the Witt–Berman identities of ClassicalArithmeticCompletion §7.63, Dress's Mackey-formula argument, and Chinburg–Pappas–Taylor (II, Theorem 1.5, Lemmas 2.1–2.2, Proposition 2.3, §4 and Corollary 5.4; `I`, Propositions 5.1–5.2), with Swan's isomorphism `G₀^{ℤ_p}(ℤ_p[Δ]) ≅ G₀(ℚ_p[Δ])` taken from Curtis–Reiner as restated there. `K′₁` and `SK₁` of Iwasawa algebras are defined through Artin determinants at finite level, so the `J`-adic continuity assertion (Fukaya–Kato Proposition 1.5.1, restated by Kakde and by Witte) is the target k1_adicContinuity of §3.11, used by sk1_eq_limit_of_continuity and the `K₁`-level clause of §6.5; the `K′₁` main-conjecture proof is independent of it. Chinburg–Pappas–Taylor prove the finite-level `p`-adic case. The DDMS Chapter 4 criterion is cited through Ardakov–Brown §2.3, pp. 3–4. Oliver's book is cited only through the theorem numbers Kakde and Chinburg–Pappas–Taylor quote.
 

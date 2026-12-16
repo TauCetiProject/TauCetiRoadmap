@@ -2938,6 +2938,40 @@ number of blocks Λ/(π^a), whereas that of M_cycl is the sum of their exponents
 δ-torsion of M/M_δ is ℤ_p-torsion-free (`quotient_delta_torsion_free`); it need not vanish: for M =
 Λ/(T²), M_δ = TΛ/(T²) and M/M_δ = Λ/(T) is all δ-torsion, and ℤ_p-free.
 
+### 4.8 Restriction of scalars of characteristic ideals along a finite extension of coefficients
+
+Let O → O′ be a finite free extension of complete discrete valuation rings with finite residue
+fields, of rank d (ramified or not), and Λ_O = O⟦T⟧ → Λ_{O′} = O′⟦T⟧ the coefficientwise map,
+which makes Λ_{O′} = O′ ⊗_O Λ_O finite free of rank d over Λ_O. For g ∈ Λ_{O′} write N(g) =
+det(multiplication by g on Λ_{O′}) ∈ Λ_O, Mathlib's `Algebra.norm`. Prove that for a finitely
+generated torsion Λ_{O′}-module M with char_{Λ_{O′}}(M) = (f), M regarded as a Λ_O-module by
+restriction of scalars is finitely generated and torsion, and char_{Λ_O}(M) = (N(f)). For O = ℤ_p
+this is the restriction of scalars of §4.6; here the base O is arbitrary.
+
+A proof route is as follows. By Cayley–Hamilton the constant term of the characteristic polynomial
+of multiplication by g is ±N(g), so g divides N(g) in Λ_{O′}, and N(g) ≠ 0 for g ≠ 0 because
+multiplication by g is injective on the finite free Λ_O-module Λ_{O′}; hence M is Λ_O-torsion. A
+pseudo-null Λ_{O′}-module is finite (`isPseudoNull_iff_finite`, §4.1), so it is pseudo-null over
+Λ_O, and a pseudo-isomorphism over Λ_{O′} stays one over Λ_O. By the structure theorem (§4.2),
+`charIdeal_eq_of_pseudoIso` and `charIdeal_mul_of_exact` (§4.6) over both rings, and the
+multiplicativity of N, which sends units to units, it suffices to treat M = Λ_{O′}/(g) with g ≠ 0.
+In a Λ_O-basis of Λ_{O′} this M is the cokernel of the d × d matrix of multiplication by g, of
+determinant N(g) ≠ 0. At a height-one prime 𝔮 of Λ_O the localisation of Λ_O is a discrete
+valuation ring, over which the length of the cokernel of a square matrix with nonzero determinant is
+the valuation of that determinant (Smith normal form); so charDivisor_{Λ_O}(M) is the divisor of
+N(g), and char_{Λ_O}(M) = (N(g)) because Λ_O is factorial. *Needs:* §4.1, §4.2, §4.6 (`charIdeal`,
+`charDivisor`, `charIdeal_mul_of_exact`, `charIdeal_eq_of_pseudoIso`), Mathlib `Algebra.norm`,
+`LinearMap.det`.
+
+**Checks.**
+- O′ = O: d = 1 and N(f) = f, recovering char(M) = (f).
+- O′ = O[√ϖ], ramified of degree 2, and M = Λ_{O′}/(T − √ϖ): N(T − √ϖ) = T² − ϖ, an Eisenstein and
+  hence irreducible distinguished polynomial over O. Directly, M ≅ O′ with T acting by √ϖ, whose
+  matrix in the O-basis 1, √ϖ is ((0, ϖ), (1, 0)), with characteristic polynomial T² − ϖ.
+- O′ unramified of degree 2 and M = Λ_{O′}/(ϖ): N(ϖ) = ϖ², and M ≅ (Λ_O/(ϖ))² over Λ_O, so
+  μ_O(M) = 2 while μ_{O′}(M) = 1. The contraction (ϖ)Λ_{O′} ∩ Λ_O = (ϖ) is the wrong answer.
+- For f with coefficients in O, N(f) = f^d: at d = 2 and f = T the ideal is (T²), not (T).
+
 ### Examples
 
 - Λ/(T²) and Λ/(T) ⊕ Λ/(T) have the same characteristic ideal (T²) and are not pseudo-isomorphic in
@@ -4179,6 +4213,9 @@ every consumer of minors.
 - AnticyclotomicLocalUnits §§0.2, 1.3 and 2.3–2.4 consume the finite free coefficient extension of
   inverse limits of §5.3, along ℤ_p → O for its norm limit of principal units and along finite
   unramified O → W for the compact limits of its §2.3, with the Galois action on the second factor.
+- InertAnticyclotomicCMMainConjecture §4.6 consumes §4.8 along O → R, for R the integers of a finite
+  extension of the fraction field of O, to pass from its characteristic ideal over R⟦T⟧ to the
+  norm of its generator over O⟦T⟧.
 
 | Downstream consumer | Supplied target | Convention and consumer work |
 |---|---|---|

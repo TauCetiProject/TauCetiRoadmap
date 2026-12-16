@@ -531,7 +531,7 @@ Use the standing local data and an imaginary quadratic K satisfying §4.1. The c
 
 ### 4.1 An auxiliary CM field and character
 
-For every odd prime p, construct an imaginary quadratic K in which 2 splits, p is inert and p∤h_K (the source states this under its standing p≥5; p=3 follows by the same route). The headline `exists_auxiliaryQuadraticField` states this on native number fields for every prime p≠2: [K:ℚ]=2, K is totally complex, (2)=PQ for distinct prime ideals P,Q of its integer ring, (p) is prime, and p does not divide its class number. At the standing p≥5, apply the canonical-character and auxiliary-prime contracts of NonordinaryCMSpecialValues NCM.0 and NCM.2 to this K: choose φ of type (1,0), conductor f supported at ramified primes, φ(pO_K)=−p and W(φ)=+1, its compatible CM elliptic realization over H and good differential period Ω, and a split prime l≥5 with l∤p h_K N(f) and p∤(l−1). This target owns the auxiliary-field existence and its assembly with those supplied objects.
+For every odd prime p, construct an imaginary quadratic K in which 2 splits, p is inert and p∤h_K (the source states this under its standing p≥5; p=3 follows by the same route). On native number fields this reads, for every prime p≠2: there is a number field K with [K:ℚ]=2, K totally complex, (2)=PQ for distinct prime ideals P,Q of its integer ring, (p) prime, and p not dividing its class number. At the standing p≥5, apply the canonical-character and auxiliary-prime contracts of NonordinaryCMSpecialValues NCM.0 and NCM.2 to this K: choose φ of type (1,0), conductor f supported at ramified primes, φ(pO_K)=−p and W(φ)=+1, its compatible CM elliptic realization over H and good differential period Ω, and a split prime l≥5 with l∤p h_K N(f) and p∤(l−1). This target owns the auxiliary-field existence and its assembly with those supplied objects.
 
 (BKO21, Lemma 3.1 and §3.0.1, pp.950–951; Theorem 3.4, pp.953–954; BKO21 line 339.)
 
@@ -545,6 +545,8 @@ A proof route is as follows. Choose 1≤a≤p−1 with (−a/p)=−1, and 0≤k�
 - The complete small-prime discriminant choices and the class numbers 1,2,3 are computed in the worked examples. At p=53, sqrt(424)(2+log(424))/π_real≈52.7612<53, and the corresponding ratio is decreasing.
 
 *Needs:* §0.1; ImaginaryQuadraticClassNumber §1.3, §§2.1–2.3; NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 3.1–3.6.
+
+*In Tau Ceti:* `TauCeti.NumberField.exists_auxiliaryQuadraticField` (the existence of K, for every prime p≠2).
 
 ### 4.2 Projection of the early CM zeta class
 
@@ -613,6 +615,21 @@ A proof route is as follows. Use NonordinaryCMSpecialValues NCM.4 to choose a no
 - In a finite free coefficient ring, if each coordinate derivative has valuation at least 1 then the whole tensor derivative lies in pW and has valuation at least 1. A unit derivative has valuation 0, so at least one coordinate has valuation 0. The ramified scalar-kernel counterexample of §1.5 prevents doing this before tensor membership.
 
 *Needs:* §4.4; PadicMeasuresIwasawaAlgebras §5.2; NonordinaryCMSpecialValues §§5.1–5.7, 6.1–6.4.
+
+### 4.6 Wiles reciprocity in dual-exponential form for every local unit
+
+Let L/Φ be a finite extension in the fixed closure with native integer ring R, and write O*=Hom_O(T,O) as in the star convention. For x∈U∞*⊗_O R and n≥0, the finite Kummer class κ_n(x)∈H¹(Φ_n,O*(1))⊗_O R is the image of x, inside Ũ∞*⊗_O R, which §§0.2 and 0.4 identify with (lim_m P_m)⊗_ℤp O*⊗_O R, under the Kummer map into (lim_m H¹(Φ_m,ℤ_p(1)))⊗_ℤp O*⊗_O R, followed by the twisting isomorphism onto (lim_m H¹(Φ_m,O*(1)))⊗_O R and projection to level n. The Kummer map is the limit over m of the maps P_m→H¹(Φ_m,ℤ_p(1)) taking u to the class of g↦gα/α on compatible p-power roots α of u, which carry norms to corestrictions. Extend δ_n and δ_χ R-linearly, as the tensor-valued derivatives of §1.5, and let ω_F be the invariant differential of F with λ′(0)=1. Then the dual exponential of κ_n(x) is π^(−n−1)δ_n(x)·ω_F, and for every finite character χ of Γ with values in L, inflated to Gal(Φ_n/Φ) with n large enough for χ as in §1.3, Σ_(g∈Gal(Φ_n/Φ)) χ(g)·exp*(g·κ_n(x))=δ_χ(x)·ω_F. This is §4.3 with its projected class replaced by an arbitrary element: no auxiliary field, CM character or CM coefficient identification enters, and §4.3 is the case of the projected class, read through the comparison that matches ω_E with ω_F.
+
+(Kato93, Chapter II, Theorem 2.1.7, uncertified; BKO21, equations (3.5)–(3.6), pp.952–953.)
+
+A proof route is as follows. Both sides are R-linear in x and compatible with enlarging L, so it suffices to take R=O and x∈U∞*. The twisting isomorphism is cup product with the reduction of an O-basis of O* at the levels m≥k−1, over which T/π^k is a trivial Galois module, compatibly in m and k. Then run the route of §4.3 on κ_n(x) itself: apply PadicHodgeRegulators §1.4 with its ordered positive adjunction, after converting its geometric reciprocity identity to Art_Φ as in the supplier contract, and prove finite explicit reciprocity with the π^(−n−1) factor through the Coleman series of §1.1 and the Cartier comparison of §2.1, with no CM transport and no semilocal trace. The character formula follows from the level-n formula, the Galois equivariance of the dual exponential, under which ω_F, defined over Φ, is fixed, and the definition of δ_χ in §1.3.
+
+**Checks.**
+
+- At p=5, n=0 and χ=1 the sum runs over Δ, of order 24, which permutes the nonzero points of F[π] simply transitively. The norm identity of §1.4 gives Tr_(Φ_0/Φ)δ_0(x)=(π−1)δ(x)=−6δ(x), so the left side is π⁻¹·(−6)δ(x)·ω_F=(6/5)δ(x)ω_F, which is δ_1(x)ω_F by §1.4. The coefficient π^(−n)=1 would give −6δ(x)ω_F, and p^(−n−1)=1/5 would give −(6/5)δ(x)ω_F.
+- For σ a topological generator of Γ⁺, x=(σ−1)y and χ trivial on Γ⁺, the right side is (χ(σ)⁻¹−1)δ_χ(y)ω_F=0 by §1.3, matching the descent of §1.4; for χ with χ(σ)=ζ≠1 it is (ζ⁻¹−1)δ_χ(y)ω_F, which need not vanish. The law is a statement on U∞*⊗_O R, not only on V∞*⊗_O R.
+
+*Needs:* §0.2; §0.4; §1.1; §1.2; §1.3; §1.5; §2.1; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7.
 
 ### Examples
 
@@ -1048,7 +1065,7 @@ The subsection *Needs:* lines give the internal dependencies. External inputs: `
 
 ## Downstream consumers
 
-InertAnticyclotomicCMMainConjecture imports §0.1’s conductor parity, §2.4’s anticyclotomic Kummer pairing, §§3.1–3.2’s character logarithms and signed points, §3.6’s annihilators, §§4.2–4.4’s projected CM class and its reciprocity values, §8.2’s integral decomposition, §8.4’s generator nonvanishing and §8.5’s finite Kummer images. Its global signed p-adic L-functions, Selmer conditions and main-conjecture arguments use these actual carriers and normalizations. HeegnerPointEulerSystems and SelmerIwasawaCohomologyPartII are prospective consumers of §8.5 when their scope includes inert supersingular signed local conditions. Their global constructions retain their own ownership. The early CM argument uses the supplier contracts above; the local cohomology calculation uses the primitive system of Layer 6.
+InertAnticyclotomicCMMainConjecture imports §0.1’s conductor parity, §2.4’s anticyclotomic Kummer pairing, §§3.1–3.2’s character logarithms and signed points, §3.6’s annihilators, §§4.2–4.4’s projected CM class and its reciprocity values, §8.2’s integral decomposition, §8.4’s generator nonvanishing and §8.5’s finite Kummer images. Its global signed p-adic L-functions, Selmer conditions and main-conjecture arguments use these actual carriers and normalizations. HeegnerPointEulerSystems and SelmerIwasawaCohomologyPartII are prospective consumers of §8.5 when their scope includes inert supersingular signed local conditions. Their global constructions retain their own ownership. The early CM argument uses the supplier contracts above; the local cohomology calculation uses the primitive system of Layer 6. InertAnticyclotomicCMMainConjecture §2.2 also uses §4.6 for the special values of its primitive class.
 
 ## Worked examples
 
