@@ -938,8 +938,8 @@ is derived here from Tau Ceti's Scott analysis; it is not taken from those sourc
    heights of `T(x, i)` for `x ∈ B_i` are below some `γ_i < ω₁`. Let `γ = sup_i γ_i < ω₁`. The
    trees are built only on `C`, so the conclusion is restricted to `C`: for `x ∈ C` outside the
    meagre set `⋃ i, P_i \ B_i`, any two tuples of `f x` that are back-and-forth equivalent at
-   level `γ` are automorphic (`lt_treeHeight_bfTree`), so `f x` self-stabilizes at
-   `γ` and has Scott height at most `γ + ω` (Tau Ceti
+   level `γ` are automorphic (`lt_treeHeight_bfTree`), so `f x` self-stabilizes at `γ` and has
+   Scott height at most `γ + ω` (Tau Ceti
    `scottHeight_le_selfStabilizationOrdinal_add_omega0`). The comparison of the levels of the
    expanded structures with those of the tuples is proved here.
 3. **Back-and-forth types are generically constant.** By induction on `α < ω₁`: there is an
@@ -970,6 +970,7 @@ meagre, the space would be a union of `ℵ₁` meagre sets, which ZFC does not e
 `Measurable.exists_isGδ_mem_residual_continuousOn`, `measurableSet_setOf_bfEquiv`,
 `scottHeight_le_selfStabilizationOrdinal_add_omega0`, `nonempty_equiv_of_bfEquiv_of_scottHeight_le`;
 Mathlib `BaireMeasurableSet`, `residual`.
+
 **Checks.**
 
 - A Borel set of codes can have Scott heights unbounded below `ω₁`, which is why step 2 bounds
@@ -980,8 +981,7 @@ Mathlib `BaireMeasurableSet`, `residual`.
   back-and-forth equivalent at level `1 + β`, hence at level `β`
   (CountableStructureSpacesPartII §6.1, `bfEquiv_omega0_opow_mul`). By
   `TauCeti.nonempty_equiv_of_bfEquiv_of_scottHeight_le` the first has Scott height greater than
-  `β`. The
-  set of codes of well-orders is not such an example: it is coanalytic and not Borel.
+  `β`. The set of codes of well-orders is not such an example: it is coanalytic and not Borel.
 - For `E = ⊤`, every homomorphism to isomorphism is constant up to isomorphism, and the
   conclusion holds on the whole space.
 
