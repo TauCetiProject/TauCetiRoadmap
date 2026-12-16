@@ -39,7 +39,8 @@ variable {k : Type u} [Field k] {ι : Type v} {V : ι → Type w}
 def stateSpace (i : ι) : Submodule k (V i) := LinearMap.range (s.map i i)
 
 /-- Section 2.2: the full composition law implies cylinder idempotence. -/
-theorem cylinder_idempotent (i : ι) : Function.Idempotent (s.map i i) := by
+theorem cylinder_idempotent (i : ι) :
+    ∀ x : V i, s.map i i (s.map i i x) = s.map i i x := by
   sorry
 
 /-- Section 2.2: the cylinder is the identity on its image. -/
