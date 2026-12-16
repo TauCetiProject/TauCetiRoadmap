@@ -838,7 +838,7 @@ hypotheses (H1)–(H6), in particular the wild-kernel budget (H4). Put `A_top :=
 - `𝔈₅ = C·|Φ_top|·a·La·(1 + m/k)` (source slopes, 9.1);
 - `𝔈₆ = C·|Φ_top|·m·b` (losses, 10.2);
 - `𝔈₇ = C·(|Φ_top|·m·b + |Φ_top|·m²·(a/k + b′)·x^ε + X″) + 1` (source losses `𝔏_u`, 9.2; `𝔦_tot ≤ |Φ_top|mb` by 10.2);
-- `𝔈₈ = (1 − δ_bad)^{−1}·4·log(1 + x^{c_H})·(U_F + b)`, `U_F := C·|Φ_top|·a·La·(2 + m/k) + C·m·B₀ + C·A_top·log k + 𝔈₇` (the price of
+- `𝔈₈ = (1 − δ_bad)^{−1}·4·log(1 + x^{c_H})·(U_F + b)`, `U_F := C·|Φ_top|·a·La·(3 + m/k) + 3C·m·B₀ + C·A_top·log k + 𝔈₇` (the price of
   unequal source slopes in 9.6; `U_F` bounds `u_F`; by the two-word bound `A_V^{−1} ≤ T(u)/T(u′) ≤ A_V` of 9.4 (c), the
   term `C·A_top·log k` may be replaced by `C·A_top`);
 - `𝔈₉ = (1 − δ_bad)^{−1}·(η_frame + 4√e_frame)·x^{c_H}·b` (frame defects, 9.6).
@@ -907,7 +907,7 @@ largest term as long as `e_D ≤ 2`.
 
 *Route.* With `ℰ ≥ |Φ_top|a ≥ a ≥ b ≥ 1`: `𝔈₁ ≤ 4C_*yℰ` (`A_top ≤ 2|Φ_top|a`, `La ≤ 2y`), `𝔈₂ ≤ 2C_*yℰ`, `𝔈₃ ≤ C_*x^{e_Dε}ℰ`,
 `𝔈₄ ≤ C_*ℰ`, `𝔈₅ ≤ 4C_*yℰ` (`m ≤ k`), `𝔈₆ ≤ C_*ℰ` (`mb ≤ a`), `𝔈₇ ≤ C_*(2 + 2y)ℰ + 1` (`kb′ ≤ a` gives `m²b′ ≤ m²a/k`, and
-`X″ ≤ a`); so `𝔈₁ + ⋯ + 𝔈₇ ≤ C_*x^{e_Dε}ℰ + 17(1 + C_*)yℰ`. `U_F ≤ C_*(10y + 3)ℰ + 1 ≤ 13C_*yℰ + 1` (`C_*·A_top·log k ≤ 2C_*yℰ`), so
+`X″ ≤ a`); so `𝔈₁ + ⋯ + 𝔈₇ ≤ C_*x^{e_Dε}ℰ + 17(1 + C_*)yℰ`. `U_F ≤ C_*(12y + 5)ℰ + 1 ≤ 13C_*yℰ + 1` (`C_*·A_top·log k ≤ 2C_*yℰ`, `y ≥ 5`), so
 `U_F + b ≤ 15(1 + C_*)yℰ` and `𝔈₈ ≤ 2·4·(1 + c_H)y·(U_F + b) ≤ 120(1 + C_*)(1 + c_H)y²ℰ`; `𝔈₉ ≤ 12b ≤ 12ℰ`. With
 `Q := (1 + C_*)(1 + c_H)` the total is at most `C_*x^{e_Dε}ℰ + 150Q·y²ℰ`, and `200Q ≤ y` gives
 `𝔈_tot(u₀) ≤ (y^{e_D+1}/200 + 3y³/4)ℰ ≤ x^{(max(e_D, 2)+1)ε}ℰ`.
