@@ -9,8 +9,14 @@ public import TauCeti.Combinatorics.SimpleGraph.MinSpanningForest.Weights
 
 **This file is not the roadmap.** The definitive specification is in `README.md`.
 These are suggested forms for selected targets. The definitions have bodies.
-The declarations with `sorry` are proof obligations. The geometric construction
-and the intermediate results on marked disks are specified in the roadmap.
+The declarations with `sorry` are proof obligations. In particular,
+`gilbert_pollak` reduces the planar bound to `steinerCost_attained` and
+`connected_bound`, both of which remain open here.
+
+The other principal target, the marked disk inequality (Theorem 2, §§3.2 and
+5.2), has no statement in this file. At the pinned revisions neither Mathlib
+nor Tau Ceti provides the triangulated polygon of §3.1 with its barycentric
+carrier and intrinsic pseudometric given by an infimum over walks in faces.
 -/
 
 @[expose] public section
@@ -72,12 +78,12 @@ theorem steinerCost_image_le (P : Finset X) (f : X → Y) (hf : LipschitzWith 1 
     steinerCost (P.image f) ≤ steinerCost P := by
   sorry
 
-/-- Two terminals determine both costs, including the case of coincident terminals. -/
+/-- Check for §§1.2 and 6.3. Both costs recover the distance, even for coincident terminals. -/
 theorem pair_costs (a b : X) :
     spanningCost {a, b} = dist a b ∧ steinerCost {a, b} = dist a b := by
   sorry
 
-/-- A compactness hypothesis is needed here, unlike for the terminal tree. -/
+/-- In a proper metric space the infimum over finite supersets is attained (§1.3). -/
 theorem steinerCost_attained {Z : Type*} [MetricSpace Z] [ProperSpace Z]
     {P : Finset Z} (hP : P.Nonempty) :
     ∃ Q : Finset Z, P ⊆ Q ∧ ∃ T : SimpleGraph ↥Q,
@@ -93,20 +99,31 @@ theorem spanningCost_pos {Z : Type*} [MetricSpace Z] {P : Finset Z} (hP : 2 ≤ 
 
 variable {V W : Type*}
 
-/-- Least possible maximum step. The relation is on V, even when only some labels are marked. -/
+/-- Single linkage for the distance on all labels, including unmarked ones.
+This local expression uses chains. The shared definition is proposed in
+KMeansAndHierarchicalClustering §3.1 (PR #2957). -/
 def bottleneck (p : V → X) (i j : V) : ℝ :=
   sInf {r : ℝ | 0 ≤ r ∧ Relation.ReflTransGen (fun u v => dist (p u) (p v) ≤ r) i j}
 
-/-- Chain reversal gives the symmetry needed to weight an unordered edge. -/
-theorem bottleneck_comm (p : V → X) (i j : V) : bottleneck p i j = bottleneck p j i := by
+/-- The right side expands `singleLinkageUltra` from PR #2957 at the label distance.
+Symmetry of each threshold relation suffices, even when labels coincide. -/
+theorem bottleneck_eq_singleLinkageUltra (p : V → X) (i j : V) :
+    bottleneck p i j =
+      sInf {r : ℝ | 0 ≤ r ∧ Relation.EqvGen (fun u v => dist (p u) (p v) ≤ r) i j} := by
   unfold bottleneck
   congr 1
   ext r
   let R : V → V → Prop := fun u v => dist (p u) (p v) ≤ r
   have : Std.Symm R := ⟨fun u v h => by simpa [R, dist_comm (p u) (p v)] using h⟩
-  change (0 ≤ r ∧ Relation.ReflTransGen R i j) ↔ (0 ≤ r ∧ Relation.ReflTransGen R j i)
-  exact and_congr_right fun _ => ⟨fun h => Relation.ReflTransGen.stdSymm.symm _ _ h,
-    fun h => Relation.ReflTransGen.stdSymm.symm _ _ h⟩
+  change (0 ≤ r ∧ Relation.ReflTransGen R i j) ↔ (0 ≤ r ∧ Relation.EqvGen R i j)
+  rw [Relation.eqvGen_eq_reflTransGen R]
+
+/-- Symmetry allows the bottleneck distance to weight an unordered edge. -/
+theorem bottleneck_comm (p : V → X) (i j : V) : bottleneck p i j = bottleneck p j i := by
+  rw [bottleneck_eq_singleLinkageUltra, bottleneck_eq_singleLinkageUltra]
+  congr 1
+  ext r
+  exact and_congr_right fun _ => ⟨Relation.EqvGen.symm _ _, Relation.EqvGen.symm _ _⟩
 
 /-- Finiteness ensures that the threshold is attained. -/
 theorem bottleneck_le_iff [Finite V] (p : V → X) (i j : V) (r : ℝ) :
@@ -162,7 +179,7 @@ def planarRatios : Set ℝ :=
 theorem isLeast_planarRatios : IsLeast planarRatios (Real.sqrt 3 / 2) := by
   sorry
 
-/-- The corresponding infimum formulation. -/
+/-- Check for §6.3. The minimum statement gives the infimum without a further estimate. -/
 theorem sInf_planarRatios : sInf planarRatios = Real.sqrt 3 / 2 :=
   isLeast_planarRatios.csInf_eq
 
