@@ -2,7 +2,7 @@
 
 **Summary.** This roadmap builds completed infinitesimal braid algebras, Drinfeld associators, their braided tensor categories and the Knizhnik–Zamolodchikov monodromy comparison. It constructs quantization of Lie bialgebras in characteristic zero and the Etingof–Kazhdan equivalence with formal quantum enveloping deformations, retaining the formal Lie-bialgebra deformation data. For semisimple Lie algebras it proves the Drinfeld–Kohno braid-representation comparison.
 
-QuasiHopfAlgebrasAndTwists supplies algebraic quasi-Hopf and gauge conventions; their complete formal extension is constructed here. NonsymmetricTannakaReconstruction supplies the reconstruction vocabulary, while the completed induction/fibre construction here has its own topological hypotheses. GenericQuantumGroupTensorCategories supplies concrete finite-type quantum groups for comparison. Layers 0–1 build completions, associators and formal quantum-group models; Layer 2 builds braided categories and monodromy; Layers 3–4 construct quantization and comparisons. The forward dependency of §2.2 on §4.3 is explicit and acyclic.
+QuasiHopfAlgebrasAndTwists supplies algebraic quasi-Hopf and gauge conventions; their complete formal extension is constructed here. NonsymmetricTannakaReconstruction supplies the reconstruction vocabulary, while the completed induction/fibre construction here has its own topological hypotheses. GenericQuantumGroupTensorCategories supplies concrete finite-type quantum groups for comparison. Layers 0–1 build completions, associators and formal presentations; Layer 2 builds associator braided categories; Layer 3 constructs quantization; Layer 4 establishes dequantization, formal model comparisons and Drinfeld–Kohno monodromy. Its internal build order is 4.1, 4.3, 4.2, 4.4.
 
 ## Conventions
 
@@ -19,9 +19,9 @@ QuasiHopfAlgebrasAndTwists supplies algebraic quasi-Hopf and gauge conventions; 
 
 ### 0.1 Adic modules, completions and complete tensor products
 
-Use Mathlib's `AdicCompletion`, `IsHausdorff`, `IsPrecomplete` and `IsAdicComplete` for algebraic adic completion. Construct the comparison with h-adically topologically free modules V[[h]], continuous maps and completed tensor products. Under explicit topological freeness prove reduction, base change, associativity and tensor exactness. Construct completed tensor/enveloping algebras, exponentials and primitive/group-like elements; continuity is part of every map.
+Use Mathlib's `AdicCompletion`, `IsHausdorff`, `IsPrecomplete` and `IsAdicComplete` for algebraic adic completion. Construct the comparison with h-adically topologically free modules V[[h]], continuous maps and completed tensor products. For M=V[[h]] and N=W[[h]], define M⊗̂N as the inverse limit of (M/hⁿM)⊗_(k[[h]]/(hⁿ))(N/hⁿN). Prove M⊗̂N≅(V⊗_k W)[[h]] and (M⊗̂N)/h≅(M/h)⊗_k(N/h). For a field extension k→K prove K[[h]]⊗̂_(k[[h]])M≅(K⊗_k V)[[h]]. Construct the continuous associativity isomorphism (M⊗̂N)⊗̂P≅M⊗̂(N⊗̂P) for topologically free P and its pentagon. Prove that tensoring with N preserves split short exact sequences of topologically free modules and continuous k[[h]]-linear maps; this is the tensor-exactness claim. Construct completed tensor/enveloping algebras, exponentials and primitive/group-like elements; continuity is part of every map.
 
-Construct product-topological modules k[[h]]^E and continuous duality with h-adically topologically free modules, including evaluation and bidual comparisons. Keep the product-completed tensor products distinct. Under finite-dimensional classical hypotheses identify the weak and augmentation-plus-h-adic topologies on quantum formal-function algebras.
+Construct product-topological modules k[[h]]^E and continuous duality with h-adically topologically free modules, including evaluation and bidual comparisons. Define the product tensor completion by inverse limits over finite coordinate subsets and powers of h; its topology retains both coordinate and h-adic conditions. Under finite-dimensional classical hypotheses identify the weak and augmentation-plus-h-adic topologies on quantum formal-function algebras.
 
 Source: Gavarini §§1.1 and 1.5 for the two complete module categories; Etingof–Kazhdan I §7 for complete modules and II §1.3 for topological freeness.
 
@@ -39,7 +39,7 @@ Source: Etingof–Kazhdan I §1.3, immediately before equations (1.4)–(1.5); D
 
 ### 1.1 Equations, associator actions and gauge transformations
 
-Define normalized group-like Φ and nonzero µ. State the pentagon in the four-strand completion and both three-strand hexagons using cabling maps; prove their equivalence to braided coherence. Construct GT/GRT and prove that GRT₁ acts freely and transitively on the fixed-µ associator set. Nonemptiness and the resulting torsor are proved in §1.2. Construct parameter rescaling and the completed GT semigroup with its parameter-zero specialization for dequantization.
+Define normalized group-like Φ and nonzero µ. State the pentagon in the four-strand completion and both three-strand hexagons using cabling maps. Prove that these equations are equivalent to the assignment from the parenthesized braid category of §0.2 to its completed infinitesimal counterpart extending to a braided monoidal functor: an associativity move maps to Φ and an elementary crossing to the permutation followed by exp(µh t_ij/2). Construct parameter rescaling and the completed GT semigroup with its parameter-zero specialization for dequantization (EK II §2.2, Theorem 2.2 and Proposition 2.7).
 
 Construct normalized invertible continuous two-tensor twists, composition/inverse, and their transformed associator and R. A general quasi-Hopf twist need not preserve the universal Drinfeld-associator presentation; no such preservation is asserted.
 
@@ -49,7 +49,7 @@ Source: Etingof–Kazhdan I §1.3, equations (1.4)–(1.5), and II §2.2, Theore
 
 ### 1.2 KZ associator and characteristic-zero descent
 
-Over ℂ construct regularized solutions at 0 and 1 of the KZ equation and their connection matrix. Prove normalization, group-likeness, pentagon and hexagons by flatness and boundary comparison on configuration spaces. Prove the coefficient/parameter normalization. Prove existence of rational associators, including compatible finite-degree truncations in the pro-unipotent descent, and base change to every characteristic-zero field. Together with §1.1 this makes the fixed-nonzero-µ associator set a nonempty GRT₁ torsor.
+Over ℂ construct regularized solutions at 0 and 1 of the KZ equation and their connection matrix. Prove normalization, group-likeness, pentagon and hexagons by flatness and boundary comparison on configuration spaces. Prove the coefficient/parameter normalization. Prove existence of rational associators, including compatible finite-degree truncations in the pro-unipotent descent, and base change to every characteristic-zero field. Use parameter rescaling to obtain a nonempty associator set for each fixed nonzero µ.
 
 Source: Etingof–Kazhdan I Theorem 1.1, citing Drinfeld's Theorem A′, and §1.3 for equations; EK VI §3.1 fixes the KZ expansion convention. EGNO §8.27.7 reports the construction.
 
@@ -57,13 +57,15 @@ Source: Etingof–Kazhdan I Theorem 1.1, citing Drinfeld's Theorem A′, and §1
 
 **Check.** At µ=1 the chosen KZ associator begins Φ=1+(h²/24)[t_12,t_23]+O(h³); Φ⁻¹ has the opposite degree-two term.
 
-### 1.3 Formal Drinfeld–Jimbo models
+### 1.3 Formal Drinfeld–Jimbo presentations
 
-For a finite-type symmetrizable Cartan datum construct U_h(𝔤) over k[[h]] with q_i=exp(d_i h/2), its quantum Serre relations, Cartan exponentials, coproduct, antipode and counit. Prove topological freeness and reduction U_h(𝔤)/h≅U(𝔤). Construct the universal R in the specified root-height/h-adic completion, its inverse, intertwining, counit and both hexagon equations. On finite-dimensional highest-weight deformations prove continuity and the braid action. Compare the generic/divided-power model through a specified specialization of its coefficient ring; a field map k(q)→k[[h]] is not presumed.
+For a finite-type symmetrizable Cartan datum define U_h(𝔤) as the h-adic completion of the quotient of the free k[[h]]-algebra on H_i,E_i,F_i by the formal Cartan and quantum Serre relations, with q_i=exp(d_i h/2). Define the Cartan exponentials exp(d_i h H_i/2), coproduct, antipode and counit, and prove that the maps preserve the closed relation ideal and give a complete Hopf algebra. Topological freeness, reduction to U(𝔤) and the universal R are conclusions of §4.3.
 
-Source: Etingof–Kazhdan VI §§3.2–3.3, Corollary 3.6 and Theorem 3.7 for the formal presentation/flatness, and §4 for the universal-R representation categories.
+Construct base change of the integral quantum-enveloping form over k[q,q⁻¹] along q↦exp(h/2) into k((h)); after proving this exponential transcendental over k, extend the map to k(q). The comparison with U_h(𝔤)[h⁻¹] is a target of §4.3, with K_i mapping to exp(d_i h H_i/2).
 
-*Needs:* §0.1; GenericQuantumGroupTensorCategories §§0.1–0.2, 1.1 for algebraic generic models and braiding conventions. The h-adic model and universal-R completion are constructed here.
+Source: Etingof–Kazhdan VI §§3.2–3.3 for the presentation and its Hopf maps.
+
+*Needs:* §0.1; GenericQuantumGroupTensorCategories §§0.1–0.2, 1.1 for algebraic generic models and braiding conventions. The formal quotient and coefficient maps are constructed here.
 
 ## Layer 2: braided tensor categories and monodromy
 
@@ -71,27 +73,15 @@ Source: Etingof–Kazhdan VI §§3.2–3.3, Corollary 3.6 and Theorem 3.7 for th
 
 For a Lie algebra with invariant symmetric tensor t and chosen associator (Φ,µ), construct the complete representation category with associator Φ(h t_12,h t_23) and braiding flip∘exp(µh t/2). Prove naturality, units, pentagon, both hexagons and rigid duality on finite-dimensional topologically free representations. Construct the quasi-Hopf description and continuous gauge comparison. Prove that invariance of t gives the infinitesimal braid substitution maps.
 
-Source: Etingof–Kazhdan I §1.3 and §2; VI §§3.1 and 4.1 for the associator-defined representation categories.
+Source: Etingof–Kazhdan I §§1.3–1.4 and §7.7 for the associator braided and equicontinuous categories; VI §§3.1 and 4.1 for the representation comparison.
 
 *Needs:* §§0.1–0.2, 1.1; QuasiHopfAlgebrasAndTwists §§0.1–0.2, 1.1–1.2, 2.1 for algebraic conventions only.
-
-### 2.2 Drinfeld–Kohno comparison
-
-For complex semisimple 𝔤 with short-root square length 2 and finite-dimensional representations, construct the flat connection d−h/(2πi)ΣΩ_ij dlog(z_i−z_j). Its braid monodromy is isomorphic to the universal-R action on the corresponding formal quantum-group representation at q=exp(h/2). Construct the intertwining tensor comparison, coherent over representations, using §4.3's braided equivalence for the KZ associator. Formal monodromy remains distinct from numerical h-specialization.
-
-This proof route uses the revised EK VI braided equivalence, rather than assuming an unprovided uniqueness-up-to-twist theorem or replacing algebraic reconstruction with the book's Whitehead-lemma sketch.
-
-Source: Etingof–Kazhdan VI Theorems 4.1–4.2 and Corollary 4.4; EGNO §8.27.7 states the finite-type case.
-
-*Needs:* §§1.2–1.3, 2.1, 4.3 (forward input); GenericQuantumGroupTensorCategories §1.1 for the algebraic braiding convention.
-
-**Check.** On the two-dimensional 𝔰𝔩₂ module, Ω has eigenvalues 1/2 and −3/2; flip∘exp(hΩ/2) has eigenvalues exp(h/4) and −exp(−3h/4), matching q^(1/2) and −q^(−3/2).
 
 ## Layer 3: Lie bialgebras and quantization
 
 ### 3.1 Lie bialgebra and quasiclassical APIs
 
-On a Lie algebra define a linear cobracket δ:𝔤→𝔤⊗𝔤 with skew symmetry, co-Jacobi and δ([x,y])=ad_x(δy)−ad_y(δx), where ad acts on both tensor factors. Define morphisms by preservation of bracket and cobracket; construct finite Manin doubles and the specified topological versions.
+On a Lie algebra define a linear cobracket δ:𝔤→𝔤⊗𝔤 with skew symmetry, co-Jacobi and δ([x,y])=[x,δy]−[y,δx] for Mathlib's diagonal tensor Lie-module action (`LieBialgebraData`). Use `cyclicPermutation` for the cyclic sum. Define morphisms by preservation of bracket and cobracket. For finite-dimensional 𝔤 construct the Manin double 𝔤⊕𝔤* with its evaluation pairing. For arbitrary 𝔤 use its full linear dual with the weak topology, 𝔤 discrete, and the completed tensors of §0.1. For a graded Lie bialgebra with finite-dimensional homogeneous components use the restricted graded dual and the degreewise pairing.
 
 For a quantum enveloping deformation prove that (Δ−Δ^op)/h modulo h is a Lie cobracket, including divisibility, representative independence and map functoriality. Construct LBA₀(k[[h]]) with the full continuous bracket and δ₀ divisible by h, not merely first-order data. Prove rescaling δ↦hδ and its inverse under topological freeness, and coordinate-change compatibility.
 
@@ -103,7 +93,7 @@ Source: Etingof–Kazhdan II §1.3 for LBA₀; I §§1 and 7 for finite/topologi
 
 For an arbitrary characteristic-zero Lie bialgebra 𝔤 construct its topological double, the induced modules and the equicontinuous complete-module category. Construct the completed Hom fibre functor, tensor comparison, units/coherence and reconstruction. Distinguish the reconstructed quantization of the double from the Hopf subalgebra quantizing 𝔤; prove that the latter is topologically free, reduces to U(𝔤), and has the prescribed quasiclassical cobracket.
 
-Prove universality: each fixed-h-degree coefficient of product and coproduct is a finite acyclic universal expression in bracket and cobracket, as in EK I Theorem 10.1. Deduce functoriality for Lie-bialgebra maps from this theorem (I Theorem 10.2); the double alone is not covariantly functorial because dual maps reverse direction. Carry out the universal construction in the Lie-bialgebra PROP used by EK II §§1.3–1.4. Compare the finite-dimensional Manin-double construction only afterwards (EK I §9.5); it does not itself establish universality.
+Prove universality: each fixed-h-degree coefficient of product and coproduct is a finite acyclic universal expression in bracket and cobracket, as in EK I Theorem 10.1. Deduce functoriality for Lie-bialgebra maps from this theorem (I Theorem 10.2); the double alone is not covariantly functorial because dual maps reverse direction. Carry out the universal construction in the Lie-bialgebra PROP used by EK II §§1.3–1.4. Compare the finite-dimensional Manin-double construction afterwards using the corrected morphism in Brochier §2.2, as directed by the 2016 correction to EK I Proposition 9.7 in §9.5. Universality is supplied by Theorems 10.1–10.2.
 
 Source: Etingof–Kazhdan I §§7–9, Theorem 9.6, §§10.1–10.3 and Theorems 10.1–10.2; §§3–4 and Theorem 4.7 distinguish double/original in the finite case; II §§1.3–1.4 give the universal presentation.
 
@@ -123,27 +113,41 @@ Source: Etingof–Kazhdan II Theorem 2.1 and §§2.4–2.6; §2.2, Theorem 2.2 a
 
 ### 4.2 Classical and quantum examples
 
-Compute abelian zero-cobracket and coboundary examples. Use §1.3 for formal quantum-group models and §4.3 for the standard semisimple quantization comparison; the generic-field model alone supplies neither.
+Compute abelian zero-cobracket and coboundary examples. Use §1.3 for the formal quantum-group presentation and §4.3 for its topological freeness and standard semisimple quantization comparison.
 
 For finite-dimensional classical Lie bialgebras construct the Drinfeld restricted subalgebra H′ using the conditions (id−ηε)^⊗n∘Δ^(n)(a)∈hⁿH⊗̂n for every n≥1. Prove its quantum-formal-series Hopf structure with the product/weak and augmentation-plus-h-adic topology comparison and its commutative Poisson reduction. In the opposite direction, for a quantum formal-series Hopf algebra Q put I=ker(ε)+hQ and construct Q^∨ as the h-adic completion of Σ_(n≥0) h^−nIⁿ inside Q[h⁻¹], proving the complete Hopf structure. Prove the two inverse comparisons (H′)^∨≅H and (Q^∨)′≅Q, and identify the resulting formal group of the dual Lie bialgebra. Construct the continuous Hopf pairings on their specified complete carriers. For any finite-dimensional classical Lie algebra 𝔥 realize its formal functions F[[H]] as U(𝔥)* with the weak topology and prove evaluation biduality with the discrete enveloping algebra. In particular, if H quantizes U(𝔤), the reduction of H′ is F[[G*]]=U(𝔤*)*, with the dual Lie bracket on 𝔤*; if Q quantizes F[[G]], the reduction of Q^∨ is U(𝔤*). This distinguishes the dual Lie algebra from the full weak dual of its enveloping algebra.
 
-Source: Gavarini §§1.1 and 1.5, Definition 1.2 and the quantum-duality theorem for the restricted functors; Etingof–Kazhdan VI Theorem 3.7 supplies the standard quantum-group comparison in §4.3.
+Source: Gavarini §§1.1 and 1.5, Definition 1.2 and Theorem 1.6 for the restricted functors; Etingof–Kazhdan VI Theorem 3.7 supplies the standard quantum-group comparison in §4.3.
 
-*Needs:* §§0.1, 1.3, 3.1–3.2, 4.1; QuasiHopfAlgebrasAndTwists §§2.1, 3.1–3.2 for algebraic twisting conventions. Formal duality and Poisson comparisons are constructed here.
+*Needs:* §§0.1, 1.3, 3.1–3.2, 4.1, 4.3; QuasiHopfAlgebrasAndTwists §§2.1, 3.1–3.2 for algebraic twisting conventions. Formal duality and Poisson comparisons are constructed here.
 
 ### 4.3 Standard quantization and braided representation comparison
 
-For finite-type symmetrizable 𝔤 and the chosen associator, identify the EK quantization of the standard Lie bialgebra with §1.3's formal Drinfeld–Jimbo algebra, including its restricted-double presentation and quasitriangular structure. Prove compatibility of quantization with duality and doubling on the specified complete carriers; use the revised EK VI proof and Enriquez–Geer, rather than extrapolating the finite-dimensional argument to infinite doubles.
+For finite-type symmetrizable 𝔤 and the chosen associator, identify the EK quantization of the standard Lie bialgebra with §1.3's formal Drinfeld–Jimbo algebra, including its restricted-double presentation and quasitriangular structure. Prove compatibility of quantization with duality for finite-dimensional Lie bialgebras (Enriquez–Geer Theorem 2.1) and with doubles (Theorem 3.1), together with their extension to ℕ-graded Lie bialgebras with finite-dimensional components (§4), using the restricted graded dual and degreewise completed tensors of §§0.1 and 3.1. Apply these to the graded Borel comparison in the revised EK VI proof. Deduce topological freeness of U_h(𝔤) and U_h(𝔤)/h≅U(𝔤) from this quantization identification (EK VI Corollary 3.5 and Theorem 3.7). Compare U_h(𝔤)[h⁻¹] with the base change constructed in §1.3, sending K_i to exp(d_i h H_i/2).
 
-Construct the braided equivalence between the classical associator-defined category O[[h]] and formal quantum category O_h, preserving the underlying Cartan-graded k[[h]] modules up to natural isomorphism and mapping Verma and irreducible highest-weight modules to the same highest-weight labels. Restrict to finite-dimensional type-one deformations. This supplies §2.2's actual tensor intertwiner; it is not an unsupported assertion that two arbitrary associators give identical quantization functors.
+Construct the braided equivalence between the classical associator-defined category O[[h]] and formal quantum category O_h, preserving the underlying Cartan-graded k[[h]] modules up to natural isomorphism and mapping Verma and irreducible highest-weight modules to the same highest-weight labels. Restrict to finite-dimensional type-one deformations. This supplies §4.4's tensor intertwiner.
 
-Source: Etingof–Kazhdan VI (2008 revision), Corollary 3.6, Theorem 3.7, Theorems 4.1–4.2 and Corollary 4.4; Enriquez–Geer (2007), Compatibility of quantization functors of Lie bialgebras with duality and doubling operations, for the dual/double comparison used there.
+Construct the universal R in U_h(𝔟₊)⊗̂U_h(𝔟₋), the product completion over opposite positive-root degrees with each component h-adically completed; the Cartan factor uses its h-adic exponential. Prove the inverse, counit, intertwining and both hexagons. On finite-dimensional highest-weight deformations prove continuity and the induced braid action.
+
+Source: Etingof–Kazhdan VI (2008 revision), Corollaries 3.5–3.6, Theorem 3.7, Theorems 4.1–4.2 and Corollary 4.4, with §4.2 for the root-grading completion; Enriquez–Geer Theorems 2.1 and 3.1 and §4 for duality/doubling.
 
 *Needs:* §§1.1–1.3, 2.1, 3.1–3.2, 4.1; GenericQuantumGroupTensorCategories §§0.2, 1.1 for highest-weight and braiding conventions. The complete categories O[[h]] and O_h are constructed here.
 
+### 4.4 Drinfeld–Kohno comparison
+
+For complex semisimple 𝔤 with short-root square length 2 and finite-dimensional representations, construct the flat connection d−h/(2πi)ΣΩ_ij dlog(z_i−z_j). Its braid monodromy is isomorphic to the universal-R action on the corresponding formal quantum-group representation at q=exp(h/2). Construct the intertwining tensor comparison, coherent over representations, using §4.3's braided equivalence for the KZ associator. Formal monodromy remains distinct from numerical h-specialization.
+
+Construct the tensor intertwiner from the revised EK VI braided equivalence for the KZ associator.
+
+Source: Etingof–Kazhdan VI Theorems 4.1–4.2 and Corollary 4.4; EGNO §8.27.7 states the finite-type case.
+
+*Needs:* §§1.2–1.3, 2.1, 4.3; GenericQuantumGroupTensorCategories §1.1 for the algebraic braiding convention.
+
+**Check.** On the two-dimensional 𝔰𝔩₂ module, Ω has eigenvalues 1/2 and −3/2; flip∘exp(hΩ/2) has eigenvalues exp(h/4) and −exp(−3h/4), matching q^(1/2) and −q^(−3/2).
+
 ## Scope and ownership
 
-This roadmap owns formal associators, their existence and monodromy, general Lie-bialgebra quantization and dequantization, and the stated h-adic comparisons. GenericQuantumGroupTensorCategories owns concrete generic root-data representations. QuasiHopfAlgebrasAndTwists owns algebraic quasi-Hopf theory. Numerical specializations at roots of unity retain their existing quantum-group ownership. Independence of the chosen associator by natural isomorphism of quantization functors is outside this roadmap. The Drinfeld–Kohno proof follows the revised EK VI equivalence; no separate unverified twist-uniqueness theorem is an input.
+This roadmap owns formal associators, their existence and monodromy, general Lie-bialgebra quantization and dequantization, and the stated h-adic comparisons. GenericQuantumGroupTensorCategories owns concrete generic root-data representations. QuasiHopfAlgebrasAndTwists owns algebraic quasi-Hopf theory. Numerical specializations at roots of unity retain their existing quantum-group ownership. Independence of the chosen associator by natural isomorphism of quantization functors is outside this roadmap. The Drinfeld–Kohno proof follows the revised EK VI equivalence. Grothendieck–Teichmüller group and associator-torsor classification is outside this roadmap; §1.1 uses the completed semigroup and one-parameter family of EK II.
 
 
 ## Exact supplier contracts
@@ -166,7 +170,7 @@ Use `TauCeti.BraidGroup` and `TauCeti.BraidWordGroup.toBraidMulEquiv` for braid/
 
 ### From GenericQuantumGroupTensorCategories
 
-§§0.1–0.2 supply generic/divided-power and highest-weight models; §1.1 supplies the algebraic R-action/braiding. §1.3 here constructs the formal h-adic model and its coefficient-ring specialization, and §4.3 the actual EK comparison.
+§§0.1–0.2 supply generic/divided-power and highest-weight models; §1.1 supplies the algebraic R-action/braiding. §1.3 here constructs the formal h-adic presentation and coefficient-ring maps. §4.3 establishes topological freeness, reduction, the universal R and the EK/generic comparisons.
 
 ## References
 
@@ -175,6 +179,8 @@ Use `TauCeti.BraidGroup` and `TauCeti.BraidWordGroup.toBraidMulEquiv` for braid/
 - Kohno, Monodromy representations of braid groups and Yang–Baxter equations, Annales de l'Institut Fourier 37 (1987).
 - Etingof and Kazhdan, Quantization of Lie bialgebras I, Selecta Mathematica 2 (1996), and II, Selecta Mathematica 4 (1998).
 - Primary texts: [Etingof–Kazhdan I](https://arxiv.org/html/q-alg/9506005), §1.3 and the quantization construction; [Etingof–Kazhdan II](https://arxiv.org/html/q-alg/9701038), §1.3 and Theorem 2.1 with §§2.2–2.7.
-- Etingof and Kazhdan, [Quantization of Lie bialgebras VI](https://arxiv.org/html/math/0004042), 2008 revision, Corollary 3.6, Theorem 3.7, Theorems 4.1–4.2 and Corollary 4.4.
-- Enriquez and Geer, [Compatibility of quantization functors of Lie bialgebras with duality and doubling operations](https://arxiv.org/abs/0707.2337), 2007.
-- Gavarini, [The quantum duality principle](https://arxiv.org/abs/math/9909071), Annales de l'Institut Fourier 52 (2002), §§1.1 and 1.5, Definition 1.2 and the quantum-duality theorem for the restricted Hopf functors and their complete topologies.
+- Etingof and Kazhdan, [Quantization of Lie bialgebras VI](https://arxiv.org/html/math/0004042), 2008 revision, Corollaries 3.5–3.6, Theorem 3.7, Theorems 4.1–4.2 and Corollary 4.4.
+- Enriquez and Geer, [Compatibility of quantization functors of Lie bialgebras with duality and doubling operations](https://arxiv.org/abs/0707.2337), 2007, Theorems 2.1 and 3.1 and §4.
+- Gavarini, [The quantum duality principle](https://arxiv.org/abs/math/9909071), Annales de l'Institut Fourier 52 (2002), §§1.1 and 1.5, Definition 1.2 and Theorem 1.6 for the restricted Hopf functors and their complete topologies.
+
+- Brochier, [A Duflo star-product for Poisson groups](https://arxiv.org/abs/1604.08450), §2.2, for the corrected comparison morphism in EK I Proposition 9.7.
