@@ -23,7 +23,7 @@ Not stated here: quasi-isometry invariance (§3.3), whose statement needs QuasiI
 
 namespace TauCetiRoadmap.DehnFunctions
 
-open scoped Pointwise
+open scoped Pointwise commutatorElement
 
 variable {G α : Type*} [Group G]
 
@@ -142,8 +142,8 @@ theorem dehnEquiv_dehn_sq (P : Group.Presentation G (Fin 2))
 /-- The Dehn function of `⟨a, s | s⁻¹ a s = a²⟩` is exponential (§5.4). Here `a` is the
 generator `0` and `s` the generator `1`. -/
 theorem dehnEquiv_dehn_two_pow (P : Group.Presentation G (Fin 2))
-    (hP : P.rel = {(FreeGroup.of (1 : Fin 2))⁻¹ * FreeGroup.of (0 : Fin 2) *
-      FreeGroup.of (1 : Fin 2) * (FreeGroup.of (0 : Fin 2) ^ 2)⁻¹}) :
+    (hP : P.rel = {((FreeGroup.of (1 : Fin 2))⁻¹ * FreeGroup.of (0 : Fin 2) *
+      FreeGroup.of (1 : Fin 2) * (FreeGroup.of (0 : Fin 2) ^ 2)⁻¹)}) :
     DehnEquiv (dehn P) fun n ↦ 2 ^ n := by
   sorry
 
