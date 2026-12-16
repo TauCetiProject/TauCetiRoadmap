@@ -1,4 +1,5 @@
 import Mathlib
+import TauCeti.InformationTheory.LabelEntropy
 
 /-!
 # Channel coding: target signatures
@@ -15,11 +16,11 @@ A channel from a finite input alphabet `A` to a finite output alphabet `B` is a 
 `p : A → ℝ` with nonnegative entries summing to `1`. The mutual information of an input law and
 a channel is the finite mutual information `finiteMutualInformation` of
 ProbabilisticAndMetricNumberTheory §5.2, applied to the input and output coordinates under the
-joint law of the pair; its definition and that of the finite-label entropy `labelEntropy`
-(ProbabilisticAndMetricNumberTheory §5.1a) are copied here because a roadmap's Lean file does not
-import another roadmap. Logarithms are natural. A code with `M` messages is a pair of maps
-`Fin M → X` and `Y → Fin M`; the memoryless use of a channel on words of length `n` is the
-channel `productChannel W n`.
+joint law of the pair; its definition is copied here because a roadmap's Lean file does not
+import another roadmap. The finite-label entropy it is built from, that of
+ProbabilisticAndMetricNumberTheory §5.1a, is Tau Ceti's `TauCeti.labelEntropy` and is imported.
+Logarithms are natural. A code with `M` messages is a pair of maps `Fin M → X` and `Y → Fin M`;
+the memoryless use of a channel on words of length `n` is the channel `productChannel W n`.
 -/
 
 noncomputable section
@@ -30,17 +31,13 @@ namespace TauCetiRoadmap.ChannelCoding
 
 /-! ## Layer 1: channels, mutual information and capacity -/
 
-/-- 1.1 The entropy, in nats, of a label `X : Ω → A` into a finite type:
-`∑ a, negMulLog (μ (X = a))`. Copied from ProbabilisticAndMetricNumberTheory §5.1a. -/
-def labelEntropy {Ω A : Type*} [MeasurableSpace Ω] [Fintype A] (μ : Measure Ω) (X : Ω → A) :
-    ℝ :=
-  ∑ a, Real.negMulLog (μ.real (X ⁻¹' {a}))
-
 /-- 1.1 The finite mutual information `I(X, Y) = H(X) + H(Y) - H((X, Y))` of two labels into
-finite types. Copied from ProbabilisticAndMetricNumberTheory §5.2. -/
+finite types, where `H` is Tau Ceti's finite-label entropy `TauCeti.labelEntropy` (in nats).
+Copied from ProbabilisticAndMetricNumberTheory §5.2. -/
 def finiteMutualInformation {Ω A B : Type*} [MeasurableSpace Ω] [Fintype A] [Fintype B]
     (μ : Measure Ω) (X : Ω → A) (Y : Ω → B) : ℝ :=
-  labelEntropy μ X + labelEntropy μ Y - labelEntropy μ (fun ω => (X ω, Y ω))
+  TauCeti.labelEntropy μ X + TauCeti.labelEntropy μ Y -
+    TauCeti.labelEntropy μ (fun ω => (X ω, Y ω))
 
 /-- 1.1 A channel from `A` to `B`: a matrix with nonnegative entries whose rows sum to `1`;
 `W a b` is the probability of the output `b` when the input is `a`. -/
