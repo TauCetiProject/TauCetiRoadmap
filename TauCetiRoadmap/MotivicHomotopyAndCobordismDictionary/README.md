@@ -112,9 +112,12 @@ The layers below, in build order:
   ∖ 0 → ℙ¹ goes from S^(3,2) to S^(2,1), so η lies in π_(1,1)(𝟙); motivic cohomology H^(2q,q) is
   CH^q.
 - **Sphere identifications.** The equivalences (ℙ¹, ∞) ≃ T ≃ S^(2,1) and 𝔸ⁿ ∖ 0 ≃ S^(2n−1,n) of 4.1
-  are fixed once, through Zariski excision, the cofibre sequence of 𝔾_m ⊂ 𝔸¹ and the join
-  decomposition, as in DI13 Remark 2.8 and Example 2.12. Signs of Hopf elements and of orientations
-  are taken with respect to these choices. Witness: composing with the swap [x : y] ↦ [y : x] of ℙ¹
+  are this roadmap's own, fixed once through Zariski excision, the cofibre sequence of 𝔾_m ⊂ 𝔸¹ and
+  the join decomposition of 4.1. DI13 Example 2.12 (pp. 9–10) orients ℙ¹ and 𝔸ⁿ ∖ 0 by another
+  route, through the suspension data of DI13 Remarks 2.9–2.10 (pp. 8–9): ℙ¹ as its two affine charts
+  glued along 𝔾_m by the inclusion and the inversion, and 𝔸ⁿ ∖ 0 as the join of 𝔾_m and 𝔸^(n−1) ∖ 0
+  in that order. Signs of Hopf elements and of orientations are taken with respect to this
+  roadmap's choices. Witness: composing with the swap [x : y] ↦ [y : x] of ℙ¹
   reverses the orientation of ℝℙ¹, so it negates the real degree of the Hopf map in 7.2.
 - **Orientation sign.** An orientation restricts on ℙ¹ ≃ S^(2,1) to the suspension of the unit, as
   in NSO09 §6.2. PPR08 Definition 1.2.1 asks for the negative of the suspended unit, so c is an
@@ -2280,8 +2283,8 @@ page of the file is given.
   arXiv:0810.0324v5: §2.1, Definitions 2.1.2, 2.1.4 and 2.1.8, Corollary 2.1.5, Examples 2.1.6 and
   2.1.10, Lemmas 2.1.9 and 2.1.11 (pp. 10–12); Theorem 2.4.3.
 - [DI13] D. Dugger, D. C. Isaksen, *Motivic Hopf elements and relations*, New York J. Math. 19
-  (2013), arXiv:1307.6596: Remark 2.8 and Example 2.12; Remark 4.3; Definition 4.7 (p. 20);
-  Proposition 4.10 (p. 21).
+  (2013), arXiv:1307.6596: Remarks 2.9–2.10 (pp. 8–9) and Example 2.12 (pp. 9–10); Remark 4.3;
+  Definition 4.7 (p. 20); Proposition 4.10 (p. 21).
 - [PPR08] I. Panin, K. Pimenov, O. Röndigs, *A universality theorem for Voevodsky's algebraic
   cobordism spectrum*, Homology Homotopy Appl. 10 (2008), arXiv:0709.4116: §1.1 (p. 3); §1.2,
   Definition 1.2.1 and Example 1.2.3 (pp. 3–4); §2 (pp. 4–5); §2.1 (pp. 8–9) and Definition 2.1.1
