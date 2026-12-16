@@ -30,6 +30,11 @@ The headline theorems are these.
   algebra, a crossed system of T/N on D governs the extension, and the representations of T whose
   restriction to N is a sum of copies of V are the modules over its crossed-product algebra.
 
+- *Semisimplicity through finite-index subgroups.* For an arbitrary group G and a subgroup H of
+  finite index invertible in k, semisimplicity of the restriction to H implies semisimplicity over
+  G, without a dimension hypothesis. Over a field of characteristic zero, a finite-dimensional
+  representation of G is semisimple exactly when its restriction to H is semisimple.
+
 Mathlib supplies the categorical spine (induction, restriction, coinduction, both adjunctions,
 characters, group cohomology, group extensions), and Tau Ceti's induction, Clifford and
 projective-representation library supplies the theorems the targets generalize and most inputs of
@@ -46,7 +51,8 @@ nonconjugate almost-conjugate pair in S₁₆ (Layer 2.2). Layer 3 is Mackey's f
 isomorphism of representations and a finite biproduct (Layer 3a) and as a character identity
 (Layer 3b). Layer 4 is the Hom-space decomposition, intertwining numbers and Mackey's
 irreducibility criterion, with a simple induced representation over ℝ for which the criterion's
-disjointness condition fails. Layer 5 is Clifford theory over every field; Layer 6 the
+disjointness condition fails. Layer 5 is Clifford theory over every field and semisimplicity
+transfer through finite-index subgroups; Layer 6 the
 virtual-character ring, the induction theorems of Artin and Brauer and the lattice over a field of
 characteristic zero; Layer 7 universal central extensions, projective representations, Schur
 multipliers, the scalar Clifford obstruction and division crossed systems.
@@ -65,7 +71,9 @@ multipliers, the scalar Clifford obstruction and division crossed systems.
    commutative ring `k`. (ii) Statements about traces and characters are over a field; the
    induced character is a sum over coset representatives with no division by `|S|`, and the
    averaged form carries `IsUnit (Nat.card S : k)`. (iii) Normalized pairings and semisimplicity
-   arguments carry `hG : IsUnit (Nat.card G : k)`; criteria that need endomorphisms of simple
+   arguments for finite G carry `hG : IsUnit (Nat.card G : k)`. Section 5.4 uses the subgroup index,
+   rather than the order of an infinite group, and states the two directions separately;
+   criteria that need endomorphisms of simple
    objects to be scalars carry that hypothesis explicitly (item 7).
 3. **Spine and mirror.** Representations are Mathlib's `Rep k G`; characters are traces on
    `FDRep k G` (`FDRep.character`). Finite-dimensional induction from a subgroup of finite index is
@@ -840,6 +848,77 @@ theory of §7.6–§7.7. Neither enters the proof of the correspondence.
   conjugation, so its inertia group is `S₃`, and `Irr(S₃ | U)` is the standard representation
   alone; over `ℂ` each constituent `λ`, `λ²` of `U` has inertia group `A₃`.
 
+### 5.4 Semisimplicity through finite-index subgroups
+
+Let k be a field, G an arbitrary group, H a subgroup of finite index, and V a k-linear
+representation of G. Use Mathlib's `Representation k G V`, `ρ.comp H.subtype`,
+`Representation.IsSemisimpleRepresentation`, `Subgroup.FiniteIndex`, `H.index` and
+`H.normalCore`. Semisimplicity means every invariant subspace has an invariant complement;
+it does not require finitely many simple summands or finite dimension.
+
+**The averaging operator.** For G-representations V and W, construct the linear map
+from H-equivariant maps V → W to G-equivariant maps V → W, assuming
+`hindex : IsUnit (H.index : k)`. Writing d = [G:H], its underlying map is
+
+`Av_H^G(p) = d⁻¹ ∑_{rH ∈ G/H} ρ_W(r) ∘ p ∘ ρ_V(r⁻¹)`.
+
+The quotient is by left cosets rH. Prove independence of representatives: replacing r by rh
+leaves the summand unchanged because p is H-equivariant. Left multiplication permutes the cosets,
+so the average is G-equivariant. Prove linearity in p, that averaging a G-equivariant map returns
+it, and compatibility with precomposition and postcomposition by G-equivariant maps. In
+particular, if i : U → V is a G-equivariant inclusion and p ∘ i = id, then Av(p) ∘ i = id.
+Construct this on native intertwining maps; do not introduce a second representation category or
+an assumption that G itself is finite.
+
+**Ascent.** Prove `semisimple_of_finite_index_restriction`: if `ρ.comp H.subtype` is semisimple
+and `IsUnit (H.index : k)`, then ρ is semisimple. For any G-invariant U, semisimplicity over H
+provides an H-equivariant retraction p : V → U. Average p as above to obtain a G-equivariant
+retraction, whose kernel complements U. Translate between retractions and complemented native
+subrepresentations, including the zero representation. Neither normality of H nor finite
+dimension of V is used.
+
+**Restriction through the normal core.** Suppose V is finite-dimensional and semisimple over G.
+Put K = `H.normalCore`. Clifford's normal-restriction theorem (§5.2) makes Res_K V semisimple:
+apply the theorem to the simple summands of V and preserve semisimplicity under their finite
+direct sum. Mathlib supplies `[K.Normal]`, K ≤ H, and `[K.FiniteIndex]`. Regard K as
+`K.subgroupOf H` when working inside H; its index in H is `K.relIndex H`.
+If `IsUnit (H.normalCore.relIndex H : k)`, apply ascent to K ≤ H to prove
+`semisimple_restriction_of_normalCore_index`. Prove the restriction comparison along
+`Subgroup.inclusion H.normalCore_le` and `H.subtype`, rather than treating the two actions as
+unrelated representations. For normal H, K = H and this core-relative index is 1, so normal
+restriction needs no index-invertibility assumption. Finite dimension here is the hypothesis of
+the supplied Clifford theorem; the ascent theorem remains unrestricted in dimension.
+
+**Characteristic-zero equivalence.** For `[CharZero k]` and finite-dimensional V, prove
+`semisimple_iff_finite_index_restriction`: ρ is semisimple if and only if Res_H V is semisimple.
+Derive the two unit hypotheses from positive finite indices. Show that restriction preserves
+and reflects membership in the full subcategory of semisimple finite-dimensional representations;
+this is a criterion for objects, not a claim that restriction is an equivalence of representation
+categories. State the criterion for a monodromy representation without assuming
+its image or its source group finite. This is the finite-cover input for local-system descent and
+for comparing pure braid and full braid actions.
+
+**Checks.**
+
+- H = G has index 1 and averaging returns p. H = 1 with G finite and |G| invertible recovers
+  Maschke's theorem, including arbitrary-dimensional representations.
+- For k of characteristic p and G = C_p, the nonidentity two-dimensional unipotent action is
+  not semisimple, while its restriction to H = 1 is semisimple. The ascent hypothesis fails
+  because [G:H] = p is zero in k.
+- For G = GL₂(𝔽₂) and its natural V = 𝔽₂², G permutes the three nonzero vectors transitively,
+  so V is simple. An order-two subgroup H acts by a nonidentity unipotent matrix, so Res_H V
+  is not semisimple. Here [G:H] = 3 is a unit in 𝔽₂, but core(H) = 1 and [H:core(H)] = 2
+  is not a unit. Thus invertibility of [G:H] alone does not justify nonnormal restriction.
+- For Pₙ ◁ Bₙ with quotient Sₙ, the index is n!. Over characteristic zero, any
+  finite-dimensional braid-group representation is semisimple exactly when its pure-braid
+  restriction is semisimple. The braid groups need not be finite. This statement assumes the
+  group/quotient identification as input; constructing braid groups belongs to their roadmap.
+
+*Needs:* §5.2 (finite-dimensional normal restriction and simple decomposition); Mathlib
+`Representation`, `Representation.IsSemisimpleRepresentation`, native intertwining maps and
+subrepresentations, `Subgroup.FiniteIndex`, `Subgroup.index`, `Subgroup.relIndex`,
+`Subgroup.normalCore`, `Subgroup.finiteIndex_normalCore`, and finite sums on the coset quotient.
+
 ### Examples
 
 - For `A₄ ◁ S₄` over `ℂ`, the two nontrivial linear characters of `A₄` (through `A₄ / V₄ ≅ C₃`) form
@@ -852,7 +931,9 @@ theory of §7.6–§7.7. Neither enters the proof of the correspondence.
 
 Layer 1's conjugation action for the inertia group; §5.2 for §5.3; Tau Ceti's orbit, inertia and
 multiplicity results, and its finite-dimensional induction and reciprocity for §5.3. Layer 4's
-criterion does not enter the proofs of §§5.2–5.3.
+criterion does not enter the proofs of §§5.2–5.3. Section 5.4 uses §5.2 and Mathlib's normal core
+and finite-index APIs; it does not use the Clifford correspondence or any geometric descent
+theorem.
 
 ## Layer 6: the virtual-character ring, Artin and Brauer induction
 
@@ -1571,6 +1652,12 @@ consume the following.
 
 ## References
 
+- C. Simpson, [*Local systems on proper algebraic V-manifolds*](https://arxiv.org/abs/1010.3363),
+  §8, Lemma 8.2: characteristic-zero semisimplicity and finite-index subgroups. Section 5.4
+  separates the averaging and normal-core steps and their field hypotheses.
+- P. Godfard, [*Semisimplicity of conformal blocks*](https://arxiv.org/abs/2507.06318),
+  §3.4 and the proof of Theorem 1.1, for the downstream finite-cover and pure-braid applications.
+  Those geometric results are consumers of §5.4, not assumptions of its algebraic proof.
 - J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977). Part II, §7
   (induced representations, the induced character), §7.2 (the reciprocity formula), and the
   Mackey irreducibility criterion (§7.4). Part II, §§9–12 (the ring `R(G)` and Artin's theorem
