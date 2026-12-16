@@ -2841,7 +2841,7 @@ Prove, for such `p` and `D : TauCeti.DescentDatum p X`:
   (Stacks, Lemma 35.39.1 (02W5), stated there for the Zariski, étale, smooth, syntomic and fppf
   topologies; for a general `J` it is this sheaf-condition argument).
 
-*Needs:* §0.1, §0.2a, §0.6 (for the Hartogs Check); ModularCurves 0E (its Layer 0.5); Tau Ceti
+*Needs:* §0.1, §0.2a, §0.6 (for the Hartogs Check); Tau Ceti
 `TauCeti.DescentDatum` with `Hom`, `baseChange`, `pullbackAlong`, `Hom.descend`, `Hom.descendIso`,
 `IsAffineHom.descendsAlong_surjective_inf_flat_inf_quasiCompact`,
 `TauCeti.AlgebraicGeometry.SchemePresheaf`; Mathlib `MorphismProperty.DescendsAlong`,
@@ -3216,7 +3216,8 @@ finite étale over each other; ModularCurves 0C makes `U'/R'` an affine scheme, 
 `F ×_T T'` by *open_restriction_quotient*; and *image_isScheme_of_quasiAffine* gives an open
 subspace of `F` that is a scheme and contains the image of `u`.
 
-*Needs:* §0.2a, §1.1a, §1.3, §1.5, §1.6, §1.7, §1.8, §1.9; ModularCurves 0C (item 3 of its §0.3);
+*Needs:* §0.2a, §1.1a, §1.3, §1.5, §1.6, §1.7, §1.8, §1.9; Tau Ceti
+`Scheme.Hom.affineCoequalizerπ`, `isKernelPair_affineCoequalizerπ` and `isColimitFppfYonedaAffineCoequalizerCofork` (affine finite locally free equivalence relations);
 Mathlib `exists_etale_isCompl_of_quasiFiniteAt`, `Scheme.Hom.QuasiFiniteAt`, `LocallyOfFiniteType`,
 `LocallyQuasiFinite`, `Etale`, `Functor.IsRepresentable`.
 

@@ -1888,7 +1888,7 @@ Consume the oriented affine-line comparison of PerfectoidSpaces §P4.15.3; desce
 
 (BS22, Proposition 6.2, the paragraph before it, and its proof; p. 51; BS22, Lemma 4.10 and the sentence after it; p. 39.)
 
-*Needs:* §1.12, §1.16, §1.17, §1.10, §1.7, §1.8, §0.81, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.10–1.23, §0.78.
+*Needs:* §1.12, §1.16, §1.17, §1.10, §1.7, §1.8, §§0.78 and 0.81; DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.10–1.23.
 
 **Proof route.** Reduce the affine line to the crystalline case by §1.17 and descend its square-zero generator identity (BS22 Lemma 4.10, p.39, and Proposition 6.2, pp.51–52).
 
@@ -1960,7 +1960,7 @@ For proper smooth formal `X/A/I`, `RΓ_Δ` is perfect, with Tor-amplitude [0,2di
 
 (BS22, Theorem 1.8, final sentence, p.5.)
 
-*Needs:* §1.0, EnhancedDerivedSheaves §E1.9 (`perfect_proper_pushforward`), DerivedDeRhamCohomology §5.23 (effectivity and perfectness for the proper smooth p-adic tower), §1.20, §1.21, §1.5, §0.81, DerivedDeRhamCohomology §§5.1–5.7, 5.17, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.10–1.23, SchemeAndStackFoundations §§4.7–4.8, SchemeAndStackFoundations §§2.1–2.6.
+*Needs:* §§0.81, 1.0, 1.5, 1.20 and 1.21; EnhancedDerivedSheaves §E1.9 (`perfect_proper_pushforward`); DerivedDeRhamCohomology §5.23 (effectivity and perfectness for the proper smooth p-adic tower); DerivedDeRhamCohomology §§5.1–5.7, 5.17, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.10–1.23, SchemeAndStackFoundations §§4.7–4.8, SchemeAndStackFoundations §§2.1–2.6.
 
 **Proof route.** Apply `perfect_proper_pushforward` to `Ω^i_(X_n/A_n)` at each finite level, then DerivedDeRhamCohomology §5.23’s compatible-perfect-system argument. The finite Hodge–Tate filtration is perfect; complete Nakayama lifts perfectness to `Δ` (BS22 Theorem 1.8, final sentence, p.5).
 

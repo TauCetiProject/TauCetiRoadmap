@@ -8205,7 +8205,7 @@ source. ([Stacks,
 Lemma 28.7.7](https://stacks.math.columbia.edu/tag/033N), normal locally noetherian schemes as
 disjoint unions of normal integral schemes; [Lemma
 58.21.4](https://stacks.math.columbia.edu/tag/0BMB), the pointwise purity behind the supplied
-corollary.) *Needs:* PurityOfBranchLocus §0.1 (stalk form of unramifiedness) and §2.2
+corollary.) *Needs:* Tau Ceti `AlgebraicGeometry.Scheme.Hom.unramifiedAt_iff_stalkMap`; PurityOfBranchLocus §2.2
 (`Scheme.Hom.etale_of_etaleAt_codimOne`); SchemeAndStackFoundations §0.30 (normal schemes).
 
 **Checks.**

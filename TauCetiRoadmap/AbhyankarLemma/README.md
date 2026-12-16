@@ -325,7 +325,7 @@ to the residue characteristic at `(f)`),
 `n ∈ A_fˣ` forces `n ∈ Aˣ`. This establishes the required standard-cover exponent condition,
 rather than assuming it from the DVR classification alone.
 *Needs:* §§0.2–0.4, 1.1, 2.2, 3.1, 3.2; ModularCurves §0.9;
-PurityOfBranchLocus §0.3; SchemeAndStackFoundations §§0.14, 4.13; Mathlib
+Tau Ceti `TauCeti.isRegularRing_of_isRegularLocalRing`; SchemeAndStackFoundations §§0.14, 4.13; Mathlib
 `CommRingCat.isFinitelyPresentable_under`.
 
 ### 3.4 The normalization

@@ -1716,10 +1716,10 @@ The API:
   `F_{p^n} → k̄`, the level-`n` character is PadicLocalLanglandsForGL2Qp §0.3's `fundamentalCharacter`; its
   Frobenius powers, norm and cyclotomic identity agree with that API.
 - For `K` a nonarchimedean local field (finite residue
-  field), `θ` agrees with Tau Ceti LocalFieldsRamification Layer 4's tame character `I_K/P_K ≅ Ẑ^{(p′)}(1)` (`TauCeti.inertiaTameCharacter`), composed with `lim μ_d ≅ Ẑ^{(p′)}(1)`.
+  field), `θ` agrees with Tau Ceti's tame character `I_K/P_K ≅ Ẑ^{(p′)}(1)` (`TauCeti.inertiaTameCharacter`), composed with `lim μ_d ≅ Ẑ^{(p′)}(1)`.
 
 *Needs:* Mathlib `Field.absoluteGaloisGroup`; Mathlib `IsDiscreteValuationRing`;
-TauCetiRoadmap.LocalFieldsRamification Layer 4; PadicLocalLanglandsForGL2Qp §0.3 (the
+Tau Ceti `TauCeti.inertiaTameCharacter`; PadicLocalLanglandsForGL2Qp §0.3 (the
 finite-residue fundamental-character API); ArithmeticGaloisRepresentations §2.3 (the residual
 tame-inertia classification).
 
@@ -5379,7 +5379,8 @@ the identification of Galois groups; Breuil 1999, §2.1, Lemme 2.1.1 and the con
 2–3: the Kummer tower `K_∞/K₀` is strictly APF and its field of norms is `k((π̃))` with `H_∞ = Gal(X^s/X)`.)
 
 *Needs:* §R07.4.1; Mathlib `Valued`; Mathlib `IsDiscreteValuationRing`;
-TauCetiRoadmap.LocalFieldsRamification Layer 3.
+Tau Ceti `TauCeti.normalizedValuation` and `TauCeti.LocalFieldsRamification.upperRamificationGroup` for
+the ramification bounds of the finite layers.
 
 **Checks.**
 

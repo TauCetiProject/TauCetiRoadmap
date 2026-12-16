@@ -526,7 +526,7 @@ choices of an odd form.
   signature; they are not homotopy equivalent, since one form is even and
   the other odd.
 
-*Needs:* §2.2's attaching coordinates; IntegralLattices Layers 0F and 6A;
+*Needs:* §2.2's attaching coordinates; IntegralLattices §6A; Tau Ceti `orthogonalSplittingIsometry` (unimodular splitting);
 AlgebraicTopology Stage 6's cup pairing and fundamental class.
 
 ### Examples

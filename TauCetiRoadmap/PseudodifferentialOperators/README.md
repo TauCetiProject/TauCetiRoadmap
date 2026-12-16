@@ -1631,7 +1631,7 @@ The elliptic-power and parameter-symbol API includes:
   2+5−1=6, not 7. There are finitely many integer pairs with 1+k²+l²≤R².
 
 *Needs:* P6 maximal adjoint-domain regularity and compact resolvents; P4 parameter-symbol
-composition; native compact symmetric spectral theorem; K5a's connection-Laplacian realization.
+composition; native compact symmetric spectral theorem; ComplexKahlerGeometry §5.7 (connection-Laplacian realization).
 The contour construction uses Shubin, Chapter II, §§9–11 (parameter-dependent
 symbols and the resolvent, definition and structure of the complex powers),
 Seeley, pp. 288–307, and Grubb–Hansen, Definition 2.1 and §4.
@@ -1861,7 +1861,7 @@ The elliptic-complex API includes:
 - If the kernel complement is {0}, its Green operator is the zero map and ΔG=Id−Π=0.
 
 *Needs:* P1 complexes and symbols; P6 Fredholm theory; §7.1 positive elliptic powers and
-spectral cutoffs; K5a only for comparison with its de Rham objects.
+spectral cutoffs; ComplexKahlerGeometry §§5.5 and 5.7 (comparison with the de Rham complex and its Laplacian).
 
 ### Examples
 

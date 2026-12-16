@@ -159,8 +159,7 @@ The supplied comparison uses the positive Kummer ratio for a uniformizer on both
 sides and is compatible with conjugation and finite extension.
 (Stacks Project, Section 15.114, Remark 0BU8.)
 *Needs:* ArithmeticGaloisRepresentations §2.1a; EtaleCohomologyFoundations §F.3a
-(general-trait tame character and its Kummer formula); LocalFieldsRamification
-Layer 4; Tau Ceti `TauCeti.inertiaTameCharacter`.
+(general-trait tame character and its Kummer formula); Tau Ceti `TauCeti.inertiaTameCharacter`.
 
 **Checks.**
 
