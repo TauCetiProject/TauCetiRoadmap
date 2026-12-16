@@ -403,6 +403,16 @@ form using 6.2. The unit object has the positive tautological lift, but the
 negative lift of its underlying object is a distinct simple object; it is
 not excluded from the category.
 
+When C is braided, construct the braiding on this pivotalization with
+underlying map the braiding of C. Verify that it intertwines the
+double-dual comparison maps, using the double-dual tensorator,
+braiding naturality and the monoidal fourth-dual isomorphism.
+Prove both hexagons and make the forgetful functor a faithful braided
+monoidal functor. The spherical pivotal structure yields its ribbon
+twist; prove the comparison of double braidings under forgetting.
+This supplies a finite spherical braided cover for finite-monodromy
+arguments without requiring a pivotal structure on C itself.
+
 *Needs:* 6.2 and 6.7; the general pivotalization APIs of the Layer 6 supplier
 contracts; split simple families and scalar endomorphisms from Layer 3.
 The abelian structure, classification, sphericality and factor-two identity
