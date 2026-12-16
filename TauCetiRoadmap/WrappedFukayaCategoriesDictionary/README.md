@@ -242,6 +242,17 @@ In a symplectic manifold of dimension `2n`, a closed subset is **mostly Lagrangi
 the union of two parts: a Lagrangian submanifold of the complement of the second part, and a closed
 set contained in the image of a smooth map from a second-countable manifold of dimension `< n`
 (GPS24a Definition 1.7 and the sentence after it).
+Prove that a mostly Legendrian `𝔣` has a largest decomposition (GPS24a Definition 1.7). Let
+`𝔣^Leg` be the set of points `x ∈ 𝔣` with an open neighbourhood `U` in `Y` for which `𝔣 ∩ U` is a
+Legendrian submanifold of `U`. Every point of such an `𝔣 ∩ U` lies in `𝔣^Leg`, so `𝔣^Leg` is open
+in `𝔣` and is a Legendrian submanifold of `Y ∖ (𝔣 ∖ 𝔣^Leg)`. For every decomposition,
+`U = Y ∖ 𝔣^subcrit` is open and `𝔣 ∩ U = 𝔣^crit`, so `𝔣^crit ⊆ 𝔣^Leg`. Hence `𝔣 ∖ 𝔣^Leg` is closed
+and lies in every `𝔣^subcrit`, so it is contained in the smooth image of a manifold of dimension
+`< n − 1`, and `(𝔣^Leg, 𝔣 ∖ 𝔣^Leg)` is a decomposition whose Legendrian part contains that of every
+other. This smooth Legendrian locus is the canonical `𝔣^crit`. Stop removal localizes at the
+linking disks (§6.6) of the points of this canonical critical part of the removed piece of the stop
+(GPS24a Theorem 1.20, cited). The same argument, with Lagrangian submanifolds, gives the largest
+decomposition of a mostly Lagrangian subset.
 A closed subset is **stratified by isotropic submanifolds** when it is a finite disjoint union of
 isotropic submanifolds, its strata, and the closure of each stratum meets the other strata only in
 strata of strictly smaller dimension. Prove that such a subset is mostly Lagrangian, and likewise
@@ -794,11 +805,17 @@ below). GPS20 §3.2 (3.29) uses Spin-type lifts with `ℤ/2` gradings. Prove:
 
 A **polarization** of `X` is a section of `𝓛(X)`; a **stable polarization** is a section of
 `𝓛(TX ⊕ ℂ^k)` for some `k`. Each induces grading/orientation data, and a Lagrangian tangent to the
-polarization gets canonical data (GPS24b §5.3). A **stable normal polarization** of a co-oriented
-contact manifold `V` is a section of the Lagrangian Grassmannian of the stable symplectic normal
-bundle of `V` in some `ℝ^(2N+1)`; it is equivalent to a stable polarization of the contact
-distribution (NS20 §9.1, Lemma 9.1, stated there for co-oriented `V`). Co-orientation costs nothing
-here: a contact embedding into the standard `ℝ^(2N+1)` pulls its contact form back to a form
+polarization gets canonical data (GPS24b §5.3). A **stable polarization** of a co-oriented contact
+manifold `V` with a positive contact form `η` is a stable polarization of the symplectic vector
+bundle `(ξ, dη|_ξ)`, `ξ = ker η`: a section of the Lagrangian Grassmannian bundle of `ξ ⊕ ℂ^k` for
+some `k`. Another positive form is `fη` with `f > 0`, and `d(fη)|_ξ = f dη|_ξ`; multiplication by
+`√f` is a symplectic isomorphism from `(ξ, f dη|_ξ)` to `(ξ, dη|_ξ)`, so the notion does not depend
+on `η`. NS20 §9.1 works with a **stable normal polarization** instead: for a contact embedding of
+`V` into the standard `ℝ^(2N+1)` with `N` large, a section of the Lagrangian Grassmannian of the
+symplectic normal bundle `ν_V` of `V`, the `dα`-orthogonal of `ξ` in the contact distribution of
+`ℝ^(2N+1)` along `V`, for the standard contact form `α` (Gei03 §2.4.3). The two notions are
+equivalent (NS20 Lemma 9.1, stated there for co-oriented `V`; cited). Co-orientation costs nothing
+there: a contact embedding into the standard `ℝ^(2N+1)` pulls its contact form back to a form
 defining the contact structure of `V`, so only co-orientable `V` embed. Tau Ceti's
 `TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization` asks for an involutive distribution, the
 geometric-quantization notion, which is narrower. Prove:
@@ -815,7 +832,7 @@ geometric-quantization notion, which is narrower. Prove:
   `g · (cos θ dx + sin θ dy)` with `g` nowhere zero would need `g(θ + π) = −g(θ)`, which a function
   of constant sign on the line cannot satisfy. So it has no contact embedding into any `ℝ^(2N+1)`.
 
-*Needs:* §§5.1–5.2; ContactGeometry §5.1; Tau Ceti
+*Needs:* §§5.1–5.2; ContactGeometry §1.2; Tau Ceti
 `TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization`.
 
 ### 5.4 The stable Lagrangian Grassmannian
@@ -915,7 +932,7 @@ coverings and no stable polarization; the circle `U(1)/O(1)` of Lagrangian lines
 ### Dependencies
 
 CotangentLagrangian §2.3; FukayaTheory FK1.1; CharacteristicClasses §3.2; AlgebraicTopology §8.8c;
-ContactGeometry §5.1; CalibratedGeometry §5.2; TopologicalKTheory T1.6a; GeneralizedCohomology
+ContactGeometry §1.2; CalibratedGeometry §5.2; TopologicalKTheory T1.6a; GeneralizedCohomology
 §§2.4, 2.8, 4.0, 4.5, 5.4; Tau Ceti's Maslov index, real polarizations and compatible complex
 structures; Mathlib covering maps and unitary and orthogonal groups.
 
@@ -1545,11 +1562,21 @@ their sheafification); GeneralizedCohomology §2.11; Tau Ceti `SSet.catInfty`.
 ### 10.2 Microsheaves on contact manifolds and Maslov data
 
 Throughout, the coefficient category `C` is a stable compactly generated symmetric monoidal
-∞-category (NS20 §10, opening). Let `V` be a co-oriented contact manifold with a stable normal
-polarization `σ` (§5.3). Embed `V` in the standard contact `ℝ^(2N+1)`, an open contact subset of a
-cosphere bundle, and thicken along `σ` to `V^σ`. Then `μsh_(V;σ) = μsh_(V^σ)|_V`, and
-`μsh_(Λ,σ) ⊆ μsh_(V;σ)` is the subsheaf on objects microsupported in `Λ` (NS20 §9.1, Definitions
-9.2 and 9.4).
+∞-category (NS20 §10, opening). Let `V` be a co-oriented contact manifold with a stable
+polarization `σ` of its contact distribution (§5.3). Embed `V` in the standard contact `ℝ^(2N+1)`,
+an open contact subset of a cosphere bundle, with `N` large, and let `σ_ν` be a Lagrangian
+subbundle of the symplectic normal bundle `ν_V` (§5.3) corresponding to `σ` under NS20 Lemma 9.1.
+Identify a neighbourhood of `V` contactomorphically with a neighbourhood of the zero section of
+`ν_V`, and thicken `V` to the preimage `V^σ` of the total space of `σ_ν`. Then
+`μsh_(V;σ) = μsh_(V^σ)|_V`, and `μsh_(Λ,σ) ⊆ μsh_(V;σ)` is the subsheaf on objects microsupported
+in `Λ` (NS20 §9.1, Definitions 9.2 and 9.4). Cited facts, not targets, on which this construction
+rests:
+- for `N` large, contact embeddings of `V` into `ℝ^(2N+1)` exist and form a space as highly
+  connected as desired (NS20 §9.1, from Gromov's h-principle for contact embeddings);
+- a neighbourhood of a contact submanifold is determined, up to a contactomorphism that is the
+  identity on the submanifold, by its contact structure and its conformal symplectic normal bundle
+  (Gei03 Theorem 2.32, stated there for compact submanifolds; NS20 §9.1 uses the identification for
+  every `V`).
 
 The **Picard space** `Pic(C)` is the core of the full subcategory of `⊗`-invertible objects of `C`,
 a grouplike `E∞`-space under `⊗`. NS20 §10 (opening) takes the `C`-linear automorphisms of `C`
@@ -1786,8 +1813,10 @@ end of Layer 2, states them (Exact supplier contracts, below), and §7.1 cites i
 
 The stable Lagrangian Grassmannian `U/O` and its delooping `B(U/O)` (§5.4) are stated here. So are
 the Picard space `Pic(C)` of a stable symmetric monoidal ∞-category, its deloopings and the Maslov
-map (§10.2). No roadmap states them, and Maslov data are built from them; the Lagrangian
-Grassmannian `U(n)/O(n)` of each finite rank, whose colimit is `U/O`, is CalibratedGeometry §5.2's.
+map (§10.2). Maslov data are built from them. No roadmap states `B(U/O)` as the infinite loop space
+of the cofibre of complexification `ko → ku`, nor `Pic(C)`, its deloopings or the Maslov map. The
+Lagrangian Grassmannian `U(n)/O(n)` of each finite rank, whose colimit is `U/O`, is
+CalibratedGeometry §5.2's.
 
 Not owners of anything here: SymplecticFieldTheory has no sectors or stops; FourManifolds has
 topological, `4`-dimensional Lefschetz fibrations; SpringerResolutionAndCharacteristicCycles has
@@ -2073,3 +2102,5 @@ and `U(r)`, with zeroth spaces compared with `ℤ × BO` and `ℤ × BU`). Used 
   (1990).
 - [HTT] J. Lurie, *Higher Topos Theory*, Ann. of Math. Stud. 170, Princeton University Press
   (2009); author PDF of 9 April 2017, <https://www.math.ias.edu/~lurie/papers/HTT.pdf>.
+- [Gei03] H. Geiges, *Contact geometry*, in Handbook of Differential Geometry, vol. 2,
+  North-Holland (2006), 315–382; cited in the numbering of arXiv:math/0307242v2.
