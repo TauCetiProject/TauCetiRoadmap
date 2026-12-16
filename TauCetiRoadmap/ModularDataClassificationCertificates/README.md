@@ -1211,6 +1211,9 @@ numerical admissibility, raw equivalence, linear lifts and numerical
 classification reductions under their stated hypotheses. BraidedFusionAndModularData
 supplies the specific trace/Verlinde/Gauss/projective interfaces in one direction;
 generic categorical theorems retain their existing owners.
+BasedRingsAndFusionGradings §4.2 supplies algebraic integrality of abstract
+based-ring formal codegrees for the numerical eigencharacter/codegree
+comparison retained in §3.3.5.
 
 - A. Nobs, *Die irreduziblen Darstellungen der Gruppen
   SL₂(ℤₚ), insbesondere SL₂(ℤ₂). I*, Comment. Math. Helv. 51

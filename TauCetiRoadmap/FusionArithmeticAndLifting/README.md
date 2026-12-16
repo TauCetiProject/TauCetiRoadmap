@@ -79,7 +79,7 @@ Prove the projective-centralization dimension/character estimates used by the pr
 
 Source: EGNO Propositions and corollaries in §9.15 preceding Theorem 9.15.9. The additional comparisons and APIs stated here are roadmap targets.
 
-*Needs:* §§0.3, 1.2; BraidedFusionAndModularData §§0.3, 1.1–1.2, 4.2; PivotalSpherical §§6.3, 6.9 for the structure on a pseudo-unitary category and nonvanishing; TannakianCategories §4.4; BasedRingsAndFusionGradings §4.2; Tau Ceti isSolvable_of_card_eq_prime_pow_mul_prime_pow for finite-group Burnside.
+*Needs:* §§0.3, 1.2; BraidedFusionAndModularData §§0.3, 1.1–1.2, 4.2; PivotalSpherical §§6.3, 6.9 for the structure on a pseudo-unitary category and nonvanishing; TannakianCategories §4.4; BasedRingsAndFusionGradings §4.2; `TauCeti.isSolvable_of_card_eq_prime_pow_mul_prime_pow` for finite-group Burnside.
 
 ### 2.3 The categorical Burnside theorem
 
@@ -87,11 +87,13 @@ For any fusion category with FPdim(C)=pʳqˢ, primes p,q and nonnegative r,s, pr
 
 Source: EGNO Theorem 9.15.9. The additional comparisons and APIs stated here are roadmap targets.
 
-*Needs:* §§0.1–0.3, 2.2; TensorMoritaAndCentres §§2.2, 3.1–3.2; TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.2; Tau Ceti isSolvable_of_card_eq_prime_pow_mul_prime_pow.
+*Needs:* §§0.1–0.3, 2.2; TensorMoritaAndCentres §§2.2, 3.1–3.2; TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.2; `TauCeti.isSolvable_of_card_eq_prime_pow_mul_prime_pow`.
 
 ### 2.4 Prime-dimensional Hopf and quasi-Hopf consequences
 
 Prove that every Hopf algebra of prime vector-space dimension over algebraically closed characteristic-zero k is isomorphic to k[C_p]. Establish semisimplicity first, using the distinguished-character/S⁴ and antipode-trace argument; the fusion-category classification alone does not prove this first step. Prove the sub-Hopf freeness and group-like-order divisibility inputs from the regular projective-module comparison. For a semisimple quasi-Hopf algebra of dimension p construct its twist equivalence with the cyclic group algebra carrying the corresponding associator. Classify semisimple Hopf algebras of dimension p² as group algebras of C_(p²) or C_p×C_p, including the fibre-functor and pointed-category comparisons.
+
+The prototype `nonempty_bialgebraEquiv_monoidAlgebra_of_prime_finrank` states the ordinary Hopf case as existence of an equivalence, with no canonical choice.
 
 Source: [EGNO] Corollaries 9.14.6–9.14.7 and 9.14.10; Zhu, Hopf algebras of prime dimension (1994).
 
@@ -127,7 +129,7 @@ Source: Etingof–Nikshych–Ostrik, On fusion categories, Theorem 9.3 and Corol
 
 Prove uniqueness of marked tensor lifts up to O-linear tensor equivalence and specify the reduction comparison by a monoidal natural isomorphism. For strong monoidal functors and tensor equivalences between separable fusion categories, construct compatible lifts with given special-fibre data and prove the corresponding uniqueness statements modulo their gauge and natural-isomorphism equivalences. Prove compatibility with composition, Deligne products, centres and duality. Specify the braided/ribbon versions on the lifted structures from §3.2.
 
-Prove faithfulness of category lifting: if the characteristic-zero lifts of two separable fusion categories over k are tensor equivalent, then the original categories are tensor equivalent, with braided/symmetric versions (Etingof Theorem 4.1). For separable multifusion C₁,C₂,D over k and functors F_i:C_i→D, prove that a lifted F:Ĉ₁→Ĉ₂ with F̂₂∘F≅F̂₁ descends to F₀:C₁→C₂ with F₂∘F₀≅F₁ and F≅F̂₀ (Theorem 5.4). In the other orientation take F_i:D→C_i with F₁ surjective: a lifted F with F∘F̂₁≅F̂₂ descends to F₀ with F₀∘F₁≅F₂ and F≅F̂₀ (Theorem 5.5). These are the precise faithfulness results used here; arbitrary lifted tensor functors are not declared integral without those hypotheses.
+Prove faithfulness of category lifting: if the characteristic-zero lifts of two separable fusion categories over k are tensor equivalent, then the original categories are tensor equivalent, with braided/symmetric versions (Etingof Theorem 4.1). For separable multifusion C₁,C₂,D over k and tensor functors F_i:C_i→D, prove that every tensor functor F:Ĉ₁→Ĉ₂ with F̂₂∘F≅F̂₁ is isomorphic to F̂₀ for a tensor functor F₀:C₁→C₂ with F₂∘F₀≅F₁ (Theorem 5.4). In the other orientation take tensor functors F_i:D→C_i with F₁ surjective: every tensor functor F:Ĉ₁→Ĉ₂ with F∘F̂₁≅F̂₂ is isomorphic to F̂₀ for a tensor functor F₀ with F₀∘F₁≅F₂ (Theorem 5.5). These are the precise faithfulness results used here; arbitrary lifted tensor functors are not declared integral without those hypotheses.
 
 Source: Etingof–Nikshych–Ostrik, On fusion categories, Theorem 9.3 and Corollary 9.4 for category/functor lifting; Etingof, On faithfulness of the lifting for Hopf algebras and fusion categories, Theorem 4.1 and Theorems 5.4–5.5 for category faithfulness and the specified factorization descent. Its corrected reductive-group argument is a target here.
 
@@ -138,6 +140,8 @@ Source: Etingof–Nikshych–Ostrik, On fusion categories, Theorem 9.3 and Corol
 ### 4.1 Semisimple and cosemisimple Hopf algebras
 
 For a finite-dimensional semisimple and cosemisimple Hopf algebra over any field prove S²=id and dim_k(H)≠0 in k. First prove the normalized integral identity for Tr(S²) and identify the categorical global dimension, obtaining its nonvanishing from both algebra hypotheses. In positive characteristic lift its representation category together with its fibre functor, reconstruct the lifted Hopf algebra and descend the characteristic-zero conclusion. Construct the fibre-functor obstruction and comparison needed by this route and retain both semisimplicity and cosemisimplicity. Prove scalar-extension and descent to arbitrary k.
+
+The ordinary Hopf prototype is `etingofGelaki`.
 
 Source: EGNO Theorem 9.16.2. The additional comparisons and APIs stated here are roadmap targets.
 
@@ -174,7 +178,7 @@ PresentationsOfMonoidalCategories §§0.1–0.2, 1.1–1.3, 3.1–3.3 and 5.1–
 
 ### From Mathlib, Tau Ceti, NonsymmetricTannakaReconstruction and HopfologicalAlgebra
 
-Use `WittVector`, discrete valuation rings, finite free modules and matrices. Tau Ceti's `isSolvable_of_card_eq_prime_pow_mul_prime_pow` supplies finite-group Burnside. NonsymmetricTannakaReconstruction §§1.3 and 2.1–2.4, with HopfologicalAlgebra §§1.1–1.4, supplies finite Hopf reconstruction for Layer 4.
+Use `WittVector`, discrete valuation rings, finite free modules and matrices. `TauCeti.isSolvable_of_card_eq_prime_pow_mul_prime_pow` supplies finite-group Burnside. NonsymmetricTannakaReconstruction §§1.3 and 2.1–2.4, with HopfologicalAlgebra §§1.1–1.4, supplies finite Hopf reconstruction for Layer 4.
 
 ## References
 
