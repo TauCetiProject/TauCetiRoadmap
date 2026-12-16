@@ -15,7 +15,7 @@ PeripheralActions roadmap consumes by name (`conjugation_transfer` and
 ## Headline theorems proved in Tau Ceti
 
 These are not restated here; README.md names each one at its milestone. The names are those of
-Tau Ceti revision `2fd255d997f4`, the revision README §Exact supplier contracts declares.
+Tau Ceti revision `2fd255d997f4`, the revision README §What Tau Ceti supplies declares.
 
 * Layer 3.2, the Frobenius product-one formula:
   `TauCeti.card_productOneTriples_eq_sum_characterTable`.
