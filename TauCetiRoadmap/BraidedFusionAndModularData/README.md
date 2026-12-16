@@ -258,6 +258,31 @@ with nonzero simple objects and surjective scalar endomorphism maps,
 `TauCeti.ModularGroup.slPresentation` / `TauCeti.ModularGroup.slLift` in
 `TauCeti/NumberTheory/Modular/SpecialLinearPresentation.lean`.
 
+### 3.4 Nondegenerate subcategory factorization
+
+*Needs:* §§0.1, 0.2, 1.2; FiniteTensorAndExactModuleCategories §0.5;
+PivotalSpherical §6.4.
+
+For a braided fusion category C over an algebraically closed field of
+characteristic zero and a full nondegenerate fusion subcategory D,
+construct the braided tensor functor D ⊠ D′ → C, with object map
+(X,Y) ↦ X ⊗ Y and tensorator supplied by the centralizing braiding.
+Prove it is a braided equivalence. The ambient category need not be
+nondegenerate; prove that D′ is nondegenerate exactly when C is.
+Give the inverse, unit/counit and simple-pair comparison maps.
+
+Supply the centralizer identities used by the proof, including the
+double-centralizer relation D″ = D ∨ C′ and
+FPdim(D) FPdim(D′) = FPdim(C) FPdim(D ∩ C′).
+Use the actual inherited fusion structures, join/intersection maps and
+the equal-FP-dimension fully faithful criterion. A pivotal dimension
+formula is not a substitute for the stated FP-dimension identity.
+These contracts apply in particular to a rank-two nondegenerate
+subcategory of a four-simple-object category.
+
+References: [DGNO] Theorems 3.10, 3.13 and 3.14; the assumptions are
+braided fusion and characteristic zero, with no pivotal hypothesis.
+
 ## Checks
 
 - Symmetric `Rep(C₂)` has `τ+τ-=4` but dimension `2`; its S matrix
