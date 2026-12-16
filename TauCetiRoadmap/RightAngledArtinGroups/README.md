@@ -232,7 +232,8 @@ Define `Γ.davisJanuszkiewicz : SimpleGraph (V × Bool)`: `(v, a)` and `(w, b)` 
 group of its Coxeter matrix and `s x` for its simple reflections. Prove (davisJanuszkiewicz00;
 clayMargalit17, Theorem 14.3):
 - there is a homomorphism `β : Γ.RightAngledArtinGroup →* W` with
-  `β (of v) = s (v, true) * s (v, false)`;
+  `β (of v) = s (v, true) * s (v, false)` (in davisJanuszkiewicz00, where `V` is finite, the image
+  of `of v` is the inverse of this product);
 - the reflections `s (v, false)` generate a subgroup `E` isomorphic to the group of functions
   `V →₀ ZMod 2`, and conjugation by `s (v, false)` inverts `β (of v)` and fixes `β (of w)` for
   `w ≠ v`;
