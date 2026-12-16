@@ -1,8 +1,8 @@
 # Roadmap: Witt equivalence and cores of braided fusion categories
 
-**Summary.** This roadmap constructs the Witt group of nondegenerate braided fusion categories over an algebraically closed field of characteristic zero. It proves the local-module and centre characterization of Witt equivalence, existence and uniqueness of a completely anisotropic representative, and the metric-group comparison for pointed categories. It also constructs the core of a braided fusion category from a maximal Tannakian subcategory and proves its independence with the induced symmetry image retained.
+**Summary.** This roadmap constructs the Witt group of nondegenerate braided fusion categories over an algebraically closed field of characteristic zero. It proves the local-module and centre characterization of Witt equivalence, existence and uniqueness of a completely anisotropic representative, and the metric-group comparison for pointed categories. It also constructs the core of a braided fusion category from a maximal Tannakian subcategory, proves its independence with the induced symmetry image retained, and classifies weakly group-theoretical cores as pointed or pointed times Ising. Centres of weakly group-theoretical fusion categories have pointed cores.
 
-TensorGroupActionsAndEquivariantization supplies local modules and de-equivariantization. TensorMoritaAndCentres supplies centres and actual Morita witnesses. BraidedFusionAndModularData supplies nondegeneracy and centralizer dimensions. ConcreteFusionCategories supplies metric pointed and Ising models. Layers 0–1 develop étale algebras and local modules; Layer 2 constructs the Witt group; Layer 3 gives representatives and examples; Layer 4 constructs cores.
+TensorGroupActionsAndEquivariantization supplies local modules and de-equivariantization. TensorMoritaAndCentres supplies centres and actual Morita witnesses. BraidedFusionAndModularData supplies nondegeneracy and centralizer dimensions. ConcreteFusionCategories supplies metric pointed and Ising models. Layers 0–1 develop étale algebras and local modules; Layer 2 constructs the Witt group; Layer 3 gives representatives and examples; Layer 4 constructs cores and their weakly group-theoretical classification.
 
 ## Conventions
 
@@ -115,6 +115,60 @@ Source: EGNO §8.27.3; DGNO Theorem 5.9, Proposition 5.14, Corollary 5.15 and §
 
 *Needs:* §4.1; §§0.1–0.2; TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.2.
 
+### 4.3 Weakly group-theoretical cores and centres
+
+For a weakly group-theoretical braided fusion category C prove that its
+core is braided equivalent to P or P ⊠ I, where P is pointed and
+weakly anisotropic and I is an Ising braided category. If C is integral,
+prove that its core is pointed. The input C need not be nondegenerate;
+retain the symmetry image and the support of its crossed grading from
+§4.1. This is Natale Theorem 1.1, using her Theorems 4.1–4.2.
+
+Prove the weak-anisotropic classification used in this deduction, with
+induction on FP dimension: the integral case is pointed, and the
+nonintegral case splits off an Ising factor. Include the characteristic
+pointed/adjoint subcategory and centralizer comparisons, the Tannakian
+versus sVec reduction, and the multiplicity-free generalized
+Tambara–Yamagami step. Establish closure of the selected subcategories
+and de-equivariantizations under weak group-theoreticalness through the
+actual witnesses of FusionArithmeticAndLifting, rather than replacing
+that property by weak integrality. Use finite simple families to make
+the induction and choices explicit.
+
+For any weakly group-theoretical fusion category A, not assumed braided
+or integral, choose a maximal Tannakian subcategory of Z(A), form its
+braided G-crossed de-equivariantization D, and prove D_e is pointed and
+Z(A) ≃ D^G as braided categories. The centre is nondegenerate, hence
+this crossed grading is faithful. If A is integral, prove D is integral.
+Construct the transported centre/equivariantization equivalence,
+including its tensorators, braiding and forgetful comparison.
+
+For this centre specialization, transport the canonical positive
+spherical structure over ℂ. Its multiplicative central charge is 1
+and is unchanged by the core construction; pointed factors have
+eighth-root central charge and an Ising factor has primitive
+sixteenth-root charge, so the Ising alternative is impossible. This
+argument does not declare Z(A) integral when A is merely weakly
+group-theoretical. For a general algebraically closed characteristic-zero
+field use the finite field-of-definition and descent comparison.
+
+Source: Natale, arXiv:1704.03523v1, Theorem 1.1 and Theorems 4.1–4.2;
+Green–Nikshych, arXiv:1911.02633v1, Proposition 3.10. Their locators are
+to the stated arXiv versions.
+
+*Needs:* §§3.2, 4.1–4.2; FusionArithmeticAndLifting §§0.1–0.3;
+BasedRingsAndFusionGradings §3.3; ConcreteFusionCategories §§2.1–2.2,
+3.1–3.2; BraidedFusionAndModularData §§0.1–0.2, 3.1, 4.1–4.2;
+TensorGroupActionsAndEquivariantization §§1.1–1.2, 2.1–2.2, 3.1–3.2;
+TensorMoritaAndCentres §§3.1–3.2; PivotalSpherical §§6.3, 6.9.
+
+**Check.** A braided Ising category has nonpointed core and is
+nonintegral, so integrality cannot be removed from the first
+pointed-core assertion. For Z(Ising), the pointed-core assertion uses
+central charge 1, not an incorrect assumption that the centre is
+integral. Its dimension is 16 and it still has simple objects of
+dimension √2.
+
 ## Scope and ownership
 
 This roadmap owns categorical Witt equivalence, anisotropic representatives, braided cores and the categorical comparison of §3.2. FiniteQuadraticModuleWittTheory owns the arithmetic quotient, isotropic reduction, prime-primary Witt relations, Gauss-sign homomorphism and trivial-class/Lagrangian theorem; §3.2 consumes its quotient and metric-group dictionary. Native quadratic carriers and classification remain in Tau Ceti. This implements the successor boundary named by IntegralLattices, with no reverse categorical dependency. FusionArithmeticAndLifting owns group-theoretical recognition. FusionExtensionsAndBrauerPicard owns Brauer–Picard and G-extension obstruction theory. Physical anyon models and general braid-image finiteness conjectures are outside these targets.
@@ -134,6 +188,10 @@ FiniteTensorAndExactModuleCategories §§0.4–0.5 supplies finite Deligne produ
 
 ConcreteFusionCategories §§2.1–2.2 and 3.1–3.2 supplies metric pointed and Ising examples. BraidedFusionAndModularData §§0.1–0.2, 1.2, 2.3, 3.1 and 4.1–4.2 supplies centralizers, centre nondegeneracy, twists and Gauss data. PivotalSpherical §6.3 supplies canonical positive structures only in the complex comparison; the algebraic Ising Witt relation is proved separately. TannakianCategories §4.4 supplies Tannakian recognition for the core.
 
+### From FusionArithmeticAndLifting and BasedRingsAndFusionGradings
+
+FusionArithmeticAndLifting §§0.1–0.3 supply actual extension/Morita witnesses, closure of weakly group-theoretical categories and finite field descent. BasedRingsAndFusionGradings §3.3 supplies the square-class/adjoint integrality input. Section4.3 here owns the weak-anisotropic and core classification, not the arithmetic closure theorem.
+
 ## References
 
 - Etingof, Gelaki, Nikshych and Ostrik, Tensor Categories, AMS, 2015, §8.27.1 and §8.27.3, with §§8.8 and 8.23 as construction inputs.
@@ -141,3 +199,6 @@ ConcreteFusionCategories §§2.1–2.2 and 3.1–3.2 supplies metric pointed and
 - Drinfeld, Gelaki, Nikshych and Ostrik, [On braided fusion categories I](https://arxiv.org/html/0906.0620), Selecta Mathematica 16 (2010), §5 for cores and their symmetry images.
 
 - Davydov, Nikshych and Ostrik, [On the structure of the Witt group of braided fusion categories](https://arxiv.org/html/1109.5558), Selecta Mathematica 19 (2013), §3.2.
+
+- Natale, [The core of a weakly group-theoretical braided fusion category](https://arxiv.org/abs/1704.03523), arXiv v1, Theorem1.1 and Theorems4.1–4.2.
+- Green and Nikshych, [On the braid group representations coming from weakly group-theoretical fusion categories](https://arxiv.org/abs/1911.02633), arXiv v1, Proposition3.10.
