@@ -204,6 +204,10 @@ colors. Construct the boundary value in H(Gᵒᵖ;−∂M)*. Prove the boundary
 factor identification using the unique interior edge at each boundary
 vertex, and independence under relative primary moves.
 
+Use the same region weights but normalize by D_C^(−c(P)), where
+c(P)=#π₀(M∖P) counts all complementary components, including the
+boundary-collar components. For closed manifolds c(P)=b(P).
+
 Construct the category of oriented PL 3-bordisms: objects are actual
 closed oriented surfaces; a morphism Σ₀→Σ₁ is a compact oriented
 3-manifold with a parametrization −Σ₀⊔Σ₁≅∂M, modulo
@@ -216,8 +220,20 @@ identifications. Construct disjoint union and its symmetric monoidal
 comparisons. Reuse existing native carriers where they express these
 data; a homology-cobordism predicate alone is not this category.
 
-For chosen surface skeletons and boundary colorings, identify the
-relative tensor with a linear map. Prove the gluing identity: the map
+Define a surface skeleton G⊂Σ as an oriented finite embedded graph
+with vertex valences at least two and Σ∖G a disjoint union of open
+disks. The empty surface has its unique empty skeleton. For a colored
+G write c(G)=#π₀(Σ∖G) and d(G)=∏edges d_(edge color).
+
+For chosen surface skeletons and boundary colorings, use the incoming
+dual and outgoing inverse pairing to identify the relative tensor
+with a linear map Υ(TV_C(M,G₀ᵒᵖ∪G₁)). Define the bordism map by
+
+    A_C(M;G₀,G₁)=D_C^c(G₁) d(G₁)⁻¹ Υ(TV_C(M,G₀ᵒᵖ∪G₁)).
+
+The outgoing-boundary factor is part of the definition. Give its
+dual-basis expansion and independence of that expansion.
+Prove the gluing identity: the map
 of a composite is the finite sum, over colors on the intermediate
 surface skeleton, of the composites of the corresponding relative
 maps. Track boundary dualities and normalization in this formula.
@@ -229,7 +245,8 @@ Mathlib linear maps, dual spaces and finite direct sums.
 
 **Check.** Boundary tensor dualization follows the incoming/outgoing
 orientation convention. Omitting intermediate color summation does
-not give the stated gluing law.
+not give the stated gluing law. Omitting the outgoing-boundary factor
+does not give the stated cylinder projector.
 
 ### 2.2 Cylinder projectors and skeleton-independent state spaces
 
@@ -296,6 +313,12 @@ and traces of linear maps.
 **Checks.** The sphere projector has rank one. Its trace and
 TV_C(S²×S¹) are 1. The connected-sum factor D_C makes the S³ unit
 consistent with TV_C(S³)=D_C⁻¹.
+
+For the counterclockwise one-loop sphere skeleton, use the basis a_i
+of the i-colored summand given by right coevaluation. Compute every
+block of its cylinder projector: p_i^j(a_i)=d_i² D_C⁻¹ a_j. The
+identity Σ_i d_i²=D_C proves idempotence and trace one with these
+conventions; this is a calibration of the boundary normalization.
 
 ## Scope and ownership
 
