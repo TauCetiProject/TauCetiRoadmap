@@ -17,6 +17,9 @@ No missing condition is replaced by a Prop-valued placeholder.
 
 open Matrix TauCeti.QuantumSpin
 
+-- Native complex positivity: the quadratic value is real and nonnegative.
+open scoped ComplexOrder
+
 namespace TauCetiRoadmap.TopologicalQuantumOrderAndSpectralStability
 
 noncomputable section
