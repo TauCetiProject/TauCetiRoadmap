@@ -1,4 +1,4 @@
-# Roadmap: percolation on Galton–Watson trees
+# Roadmap: percolation on Bienaymé–Galton–Watson trees
 
 **Summary.** This roadmap studies Bernoulli bond percolation on the random tree `T` of a
 Bienaymé–Galton–Watson (BGW) process with an arbitrary offspring law `ν` on the natural numbers:
@@ -39,9 +39,9 @@ Layer 5 treats the reduced tree of surviving lines and `d`-ary subtrees.
 `LP` is the book of Lyons and Peres listed under References, with the page numbers of the
 authors' version cited there. Every numbered section is one theorem of `Suggested.lean` with the
 same section number in its docstring. Three results, §§1.1, 1.2 and 2.1, are proved in
-`Suggested.lean` and are not among its thirteen `sorry` targets, which are §§2.2, 2.3, 3.1–3.6,
-4.1, 4.2 and 5.1–5.3. Each section ends its statement with a *Needs:* line naming exactly what
-its statement and route use.
+`Suggested.lean`, to be moved to the library with the definitions, and are not among its thirteen
+`sorry` targets, which are §§2.2, 2.3, 3.1–3.6, 4.1, 4.2 and 5.1–5.3. Each section ends its
+statement with a *Needs:* line naming exactly what its statement and route use.
 
 ## Conventions
 
@@ -55,9 +55,9 @@ its statement and route use.
   (the least fixed point of `f` in `[0, 1]`). These are the pinned Tau Ceti offspring mean,
   generating function and extinction probability, whose definitions are those of PopulationDynamics
   word for word, so the statements of BienaymeGaltonWatsonTrees §3.3 are statements about them.
-  `δ_k` is the point mass at `k`. The BGW law of `ν`, written `GW_ν`, is the image of independent
+  `δ_k` is the point mass at `k`. The BGW law of `ν`, written `BGW_ν`, is the image of independent
   offspring numbers of law `ν` at all words under pruning to the vertices actually reached
-  (BienaymeGaltonWatsonTrees §3.1). "Almost surely" without qualification refers to `GW_ν`; "almost
+  (BienaymeGaltonWatsonTrees §3.1). "Almost surely" without qualification refers to `BGW_ν`; "almost
   surely on survival" means almost surely on the event that `T` is infinite, so it says nothing when
   `q = 1`.
 - **Thinning.** For `p ∈ [0, 1]`, `thin_p ν` is the law of `Bin(L, p)` with `L ~ ν`, that is
@@ -70,8 +70,8 @@ its statement and route use.
   `br T ∈ [0, ∞]` and `gr T = liminf |T_n|^(1/n) ∈ [0, ∞]` are the branching number and the lower
   growth rate of that roadmap's §§2.1–2.2; `br T = 0` for a finite tree.
 - **Percolation on the random tree.** One Bernoulli(`p`) random set of non-root words, the *bond
-  field*, independent of the tree, serves every tree at once; the joint law is the product of `GW_ν`
-  and the bond field. A word that is not a vertex of `T` is never read.
+  field*, independent of the tree, serves every tree at once; the joint law is the product of
+  `BGW_ν` and the bond field. A word that is not a vertex of `T` is never read.
 - **Relabelling.** For a tree `T` and a predicate on words, the *kept subtree* is the tree whose
   root is the root of `T` and whose vertices are the vertices of `T` all of whose non-root prefixes
   satisfy the predicate, with the kept children of each vertex renumbered `1, 2, …` in increasing
@@ -80,7 +80,11 @@ its statement and route use.
   is finite, and then it is the one-vertex tree).
 - **Arithmetic.** `p m`, `m⁻¹` and comparisons with them are computed in `[0, ∞]`, with `0 · ∞ = 0`
   and `∞⁻¹ = 0`; `|T_n|^(1/n)` is computed in `[0, ∞]`, with the exponent `0` at `n = 0`.
-- **Conditioning** is Mathlib's conditional measure, the zero measure on a null event.
+- **Conditioning** is Mathlib's conditional measure, the zero measure on a null event. In the
+  routes of 2.2, 5.1 and 5.2, "given" a discrete value (the root degree of `T` or of the reduced
+  tree, or the set of children with an infinite line of descent) conditions only on values of
+  positive probability, as the branching property of BienaymeGaltonWatsonTrees §3.2 does; values
+  of probability `0` contribute `0` to the sums over them.
 - Identities between random objects in Checks and routes hold almost surely.
 
 ## Layer 1: the thinned offspring law
@@ -161,7 +165,7 @@ that defines the percolation law of `T`. The event that the cluster is infinite 
 ### 2.2 The cluster of a BGW tree is a BGW tree
 
 Define the kept subtree and `clusterTree` as in the Conventions and prove `map_clusterTree`: under
-the product of `GW_ν` and the bond field, the cluster tree has law `GW_(thin_p ν)` (LP, p. 141,
+the product of `BGW_ν` and the bond field, the cluster tree has law `BGW_(thin_p ν)` (LP, p. 141,
 states the claim and computes the mean; the full law is proved here).
 
 - The relabelling is a bijection from the vertices of the cluster tree onto the open cluster of
@@ -196,7 +200,7 @@ words. Given the root degree `k` of `T` (law `ν`), the indicators that `[1], �
 independent Bernoulli(`p`) and independent of `T`, so the root degree of the cluster tree has law
 `∑_k ν{k} Bin(k, p) = thin_p ν`. Fix `k`, a set `J ⊆ {1, …, k}` of size `r` and measurable sets
 `B_1, …, B_r`. Given the root degree `k` of `T`, the subtrees `T_1, …, T_k` are independent with law
-`GW_ν` (BienaymeGaltonWatsonTrees §3.2, the branching property), and the configurations
+`BGW_ν` (BienaymeGaltonWatsonTrees §3.2, the branching property), and the configurations
 `{y ≠ [] : i :: y open}`, `i ≤ k`, are read on the disjoint blocks `i :: (non-root words)`, are
 independent of each other, of `T` and of the root edges, and each has the law of the bond field (the
 pull-back of the Bernoulli set along `y ↦ i :: y`, then intersection with the non-root words as in
@@ -204,12 +208,12 @@ pull-back of the Bernoulli set along `y ↦ i :: y`, then intersection with the 
 and the `l`-th subtree of the cluster tree lies in `B_l` for every `l`, is
 `ν{k} p^r (1 − p)^(k − r) ∏_l μ_c(B_l)`. Summing over `k` and `J` gives `thin_p ν{r} ∏_l μ_c(B_l)`.
 Rectangles determine a finite product measure, so `μ_c` has the branching property with root law
-`thin_p ν`, and the uniqueness half of BienaymeGaltonWatsonTrees §3.2 gives `μ_c = GW_(thin_p ν)`.
+`thin_p ν`, and the uniqueness half of BienaymeGaltonWatsonTrees §3.2 gives `μ_c = BGW_(thin_p ν)`.
 
 ### 2.3 The annealed percolation probability
 
 Prove `integral_percolationProb`: `T ↦ θ_T(p)` is measurable and
-`∫ θ_T(p) dGW_ν(T) = 1 − q(thin_p ν)`, where `q(thin_p ν)` is the extinction probability of the
+`∫ θ_T(p) dBGW_ν(T) = 1 − q(thin_p ν)`, where `q(thin_p ν)` is the extinction probability of the
 thinned law (LP, (5.7), p. 141).
 
 *Needs:* §1.1, §2.1, §2.2; BienaymeGaltonWatsonTrees §3.3; Tau Ceti
@@ -228,7 +232,7 @@ Route (proved here). The set of pairs (tree, configuration) whose cluster is inf
 measurable: it is the intersection over `n` of the union over words `x` of length `n` of the events
 "`x` is a vertex of the tree and its non-root prefixes are open", each of which reads finitely many
 coordinates. Its section at `T` has bond-field probability `θ_T(p)` by 2.1, which is therefore
-measurable in `T`, and the product formula gives the joint probability as `∫ θ_T(p) dGW_ν`. By the
+measurable in `T`, and the product formula gives the joint probability as `∫ θ_T(p) dBGW_ν`. By the
 first bullet of 2.2 this is the probability that the cluster tree is infinite, which by 2.2 and
 BienaymeGaltonWatsonTrees §3.3 (applied to `thin_p ν`) is `1 − q(thin_p ν)`.
 
@@ -270,7 +274,7 @@ factor lies in `[0, 1]` and their product is `1`, so each is `1`.
 
 Define `IsInherited A` for a set `A` of trees: every finite tree is in `A`, and if `T ∈ A` then
 `T_j ∈ A` for every child `[j]` of the root. Prove `bgwLaw_eq_extinctionProb_or_eq_one`: every
-measurable inherited `A` has `GW_ν(A) = q` or `GW_ν(A) = 1` (LP, Proposition 5.6, p. 137).
+measurable inherited `A` has `BGW_ν(A) = q` or `BGW_ν(A) = 1` (LP, Proposition 5.6, p. 137).
 
 *Needs:* BienaymeGaltonWatsonTrees §3.2, §3.3; Tau Ceti `MeasureTheory.Measure.extinctionProb`,
 `TauCeti.Probability.pgf_lt_self_of_add_lt_one`, `MeasureTheory.Measure.extinctionProb_eq_one_iff`,
@@ -278,19 +282,19 @@ measurable inherited `A` has `GW_ν(A) = q` or `GW_ν(A) = 1` (LP, Proposition 5
 
 **Checks.**
 
-- `ν = δ_1`, `A` the set of finite trees: `GW_ν(A) = 0 = q`. `A` the set of all trees: `1`.
-- `ν = ¼ δ_0 + ¼ δ_1 + ½ δ_2`, `A` the trees with `θ_T(9/10) = 0`: `GW_ν(A) = q = 1/2` (by 3.4).
+- `ν = δ_1`, `A` the set of finite trees: `BGW_ν(A) = 0 = q`. `A` the set of all trees: `1`.
+- `ν = ¼ δ_0 + ¼ δ_1 + ½ δ_2`, `A` the trees with `θ_T(9/10) = 0`: `BGW_ν(A) = q = 1/2` (by 3.4).
 - Negative control for "every finite tree is in `A`": `A = ∅` is closed under taking root subtrees
   and has probability `0`, which is neither `q = 1/2` nor `1` for the law above.
 
-Route (that of LP, completed at `ν = δ_1`). Let `a = GW_ν(A)`. Since `A` contains the finite trees,
+Route (that of LP, completed at `ν = δ_1`). Let `a = BGW_ν(A)`. Since `A` contains the finite trees,
 `a ≥ q` (BienaymeGaltonWatsonTrees §3.3). Since `A` is inherited, `A` is contained in the set of
 trees all of whose root subtrees lie in `A`; by the branching property this set has probability
 `∑_k ν{k} aᵏ = f(a)`, so `a ≤ f(a)`. If `ν{0} + ν{1} < 1`, then `f(s) < s` for `q < s < 1` (the
 pinned strict inequality between the fixed points `q` and `1`), so `a ∈ {q, 1}`. If
 `ν{0} + ν{1} = 1` and `ν{1} < 1`, then `m < 1`, so `q = 1` and `a = 1`. If `ν{1} = 1`, the
 inequality `a ≤ f(a) = a` says nothing, and LP's argument stops; instead, the point mass at the ray
-has the branching property with root law `δ_1`, so `GW_(δ_1)` is that point mass by uniqueness
+has the branching property with root law `δ_1`, so `BGW_(δ_1)` is that point mass by uniqueness
 (BienaymeGaltonWatsonTrees §3.2), `a ∈ {0, 1}` and `q = 0`.
 
 ### 3.3 No percolation at or below `1/m`
@@ -311,7 +315,7 @@ Route (proved here). Let `p_0 = 1` if `m ≤ 1` and `p_0 = 1/m` otherwise; then 
 `p ≤ p_0`, for `p ∈ [0, 1]`. The law `thin_(p_0) ν` has mean `p_0 m ≤ 1` (1.1) and is not `δ_1`:
 its mass at `1` is `∑_k ν{k} k p_0 (1 − p_0)^(k − 1)`, and `k p (1 − p)^(k − 1) = 1` forces `k = 1`
 and `p = 1`, so a mass `1` would force `ν = δ_1`. By the extinction criterion `q(thin_(p_0) ν) = 1`,
-so `∫ θ_T(p_0) dGW_ν = 0` (2.3), and the nonnegative measurable function `θ_T(p_0)` vanishes almost
+so `∫ θ_T(p_0) dBGW_ν = 0` (2.3), and the nonnegative measurable function `θ_T(p_0)` vanishes almost
 surely. On that event monotonicity in `p` (BranchingNumberAndTreePercolation §3.1) gives
 `θ_T(p) = 0` for every `p ≤ p_0`.
 
@@ -340,9 +344,9 @@ almost surely (as in 3.2); no `p ∈ [0, 1]` has `p m > 1`, `θ(1) = 1`, and for
 `{1ⁿ}` give `θ(p) ≤ pⁿ → 0` (BranchingNumberAndTreePercolation §3.2), so `p_c = 1`. Let `m > 1`.
 Fix `p` with `p m > 1` and let `A_p = {T : θ_T(p) = 0}`: it is measurable (2.3), it contains every
 finite tree (the cluster lies in the vertex set), and it is inherited by the bullet of 3.1 (here
-`p > 0`). By 3.2, `GW_ν(A_p) ∈ {q, 1}`. If it were `1`, then `∫ θ_T(p) dGW_ν = 0`, so
+`p > 0`). By 3.2, `BGW_ν(A_p) ∈ {q, 1}`. If it were `1`, then `∫ θ_T(p) dBGW_ν = 0`, so
 `q(thin_p ν) = 1` by 2.3 and `p m ≤ 1` by the extinction criterion and 1.1, a contradiction. So
-`GW_ν(A_p) = q`, the probability of the finite trees, which lie in `A_p`; hence almost surely on
+`BGW_ν(A_p) = q`, the probability of the finite trees, which lie in `A_p`; hence almost surely on
 survival `θ_T(p) > 0`. Take a decreasing sequence `p_n → 1/m` with `p_n m > 1` (all `p_n > 0` when
 `m = ∞`); off a null set the conclusion holds for every `p_n`, and monotonicity in `p` extends it to
 every `p` with `p m > 1`. Since `m > 1`, `ν ≠ δ_1` and 3.3 gives, off another null set, `θ_T(p) = 0`
@@ -362,8 +366,8 @@ Tau Ceti `MeasureTheory.Measure.extinctionProb_eq_one_iff`.
 - `ν = ¼ δ_0 + ¼ δ_1 + ½ δ_2`: at `p = 4/5` the thinned law `(8/25, 9/25, 8/25)` is critical.
 
 Route (proved here). On a finite tree `θ ≡ 0`. If `m ≤ 1`, the tree is finite almost surely. If
-`m > 1`, then almost surely on survival `p_c(T) = 1/m` (3.4), which satisfies `p m = 1 ≤ 1`, and 3.3
-applies.
+`m > 1`, then almost surely on survival `p_c(T) = 1/m` (3.4), which satisfies `p m ≤ 1` (`p m = 0`
+when `m = ∞`), and 3.3 applies.
 
 ### 3.6 The branching number
 
@@ -469,7 +473,7 @@ descent in `T` but not in the truncated tree, so a limit argument and a transfer
 
 Route (that of LP). `L*` is the root degree of the reduced tree, because `[j]` has infinitely many
 descendants exactly when `T_j` is infinite. Given `L = k`, the subtrees `T_1, …, T_k` are
-independent with law `GW_ν` (BienaymeGaltonWatsonTrees §3.2), so the indicators that they are
+independent with law `BGW_ν` (BienaymeGaltonWatsonTrees §3.2), so the indicators that they are
 infinite are independent Bernoulli(`1 − q`) (BienaymeGaltonWatsonTrees §3.3), and
 `E[s^(k − Y) t^Y] = (q s + (1 − q) t)ᵏ` for their sum `Y`; sum against `ν{k}`. The bullet: take
 `s = 1` and compare with 1.2.
@@ -477,12 +481,12 @@ infinite are independent Bernoulli(`1 − q`) (BienaymeGaltonWatsonTrees §3.3),
 ### 5.2 The reduced tree
 
 Define `reducedLaw ν`, the law `thin_(1 − q) ν` conditioned on `{k ≥ 1}`, and prove
-`map_reducedTree`: if `q < 1`, the law of the reduced tree under `GW_ν` conditioned on survival is
+`map_reducedTree`: if `q < 1`, the law of the reduced tree under `BGW_ν` conditioned on survival is
 the BGW law of `reducedLaw ν` (LP, Proposition 5.28 (i), p. 156, stated there for `0 < q < 1`; here
-`q = 0` is included). The generating function of `reducedLaw ν` is
-`f*(s) = (f(q + (1 − q) s) − q)/(1 − q)`.
+`q = 0` is included).
 
-- `reducedLaw ν` has mean `m` and no mass at `0`.
+- If `q < 1`, `reducedLaw ν` is a probability measure with mean `m`, no mass at `0` and generating
+  function `f*(s) = (f(q + (1 − q) s) − q)/(1 − q)`; if `q = 1`, it is the zero measure.
 
 For offspring laws supported in `{0, …, J}` and `q < 1`, lean-fractal-geometry proves this law of
 the reduced tree on trees of words over `Fin N` with `J ≤ N` (Prior formalization). New here: every
@@ -500,22 +504,22 @@ direct consequence of the bounded one, for the reason given in 5.1.
 - `ν{0} = 0`: `q = 0`, survival is almost sure, `reducedLaw ν = ν` and the reduced tree is `T`.
 
 Route (proved here; LP compute conditional generating functions generation by generation). Let
-`μ*` be the law of the reduced tree under `GW_ν` conditioned on survival; it is a
+`μ*` be the law of the reduced tree under `BGW_ν` conditioned on survival; it is a
 probability measure (the map reads countably many measurable events). The tree is infinite exactly
 when `L* ≥ 1`, so for `r ≥ 1`, `μ*(root degree r) = P(L* = r)/(1 − q) = reducedLaw ν{r}` by 5.1, and
 the generating function formula is 1.2 at `p = 1 − q` together with `f(q) = q`. The subtree of the
 reduced tree at its `l`-th child is the reduced tree of `T_i`, `i` the `l`-th child with infinite
 line of descent. Given `L = k` and the set `J` of children with infinite lines, `|J| = r`, the
-subtrees `T_i`, `i ∈ J`, are independent with law `GW_ν` conditioned on survival (independence of
+subtrees `T_i`, `i ∈ J`, are independent with law `BGW_ν` conditioned on survival (independence of
 the `k` subtrees, each conditioned on its own event). So, given that the reduced root degree is `r`,
 the reduced subtrees are independent with law `μ*`, and the uniqueness half of
-BienaymeGaltonWatsonTrees §3.2 gives `μ* = GW_(reducedLaw ν)`.
+BienaymeGaltonWatsonTrees §3.2 gives `μ* = BGW_(reducedLaw ν)`.
 
 ### 5.3 `d`-ary subtrees
 
 Define `HasRootedArySubtree d T`: some set of vertices of `T` contains the root and each of its
 elements has at least `d` children in the set. Prove `isLeast_bgwLaw_hasRootedArySubtree`: for every
-`d ∈ ℕ`, `1 − GW_ν(HasRootedArySubtree d)` is the least `s ∈ [0, 1]` with
+`d ∈ ℕ`, `1 − BGW_ν(HasRootedArySubtree d)` is the least `s ∈ [0, 1]` with
 `P(Bin(L, 1 − s) < d) = s`, `L ~ ν`, that is `thin_(1 − s) ν{k < d} = s` (LP, Theorem 5.29,
 pp. 158–159, stated there for supercritical `ν`; Pakes and Dekking, 1991). Here every `ν` is
 included. LP write the left side as
@@ -535,7 +539,7 @@ included. LP write the left side as
 
 Route (LP's, with the compactness step written out). Let `H_0` be all trees and `H_(n+1)` the trees
 having at least `d` root subtrees in `H_n`; these are the trees with a `d`-ary subtree of height `n`
-at the root. Let `q_n = GW_ν(not H_n)`; then `q_0 = 0` and, by the branching property,
+at the root. Let `q_n = BGW_ν(not H_n)`; then `q_0 = 0` and, by the branching property,
 `q_(n+1) = g(q_n)` with `g(s) = P(Bin(L, 1 − s) < d)`. On `[0, 1]`, `g` is nondecreasing (the
 binomial law decreases stochastically as `s` grows) and continuous (a series of polynomials, each
 term bounded by `ν{k}`), with `g(1) = 1` for `d ≥ 1`; so `q_n` increases to the least fixed point
@@ -566,7 +570,7 @@ words over a finite alphabet (Prior formalization); 5.1 and 5.2 are new for ever
 `ℕ`, `m = ∞` included, on the pinned plane trees.
 
 Stated elsewhere and used here: BienaymeGaltonWatsonTrees (Layer 3) owns the BGW law, its branching
-property and uniqueness, and the bridge to the BGW process with `GW_ν(T finite) = q`; its
+property and uniqueness, and the bridge to the BGW process with `BGW_ν(T finite) = q`; its
 definitions of the BGW law and of the branching property are copied verbatim in `Suggested.lean`, to
 be replaced by those declarations. BranchingNumberAndTreePercolation owns rays, cutsets, the
 branching number, the lower growth rate, percolation on a fixed tree, `θ_T`, `p_c(T)`, the
@@ -598,12 +602,14 @@ branching number of Galton–Watson trees (`br T = m` almost surely on survival,
 Prior formalization. No public Lean development found states the law of the cluster of a BGW tree,
 the inherited zero–one law, the critical point or branching number of BGW trees, their growth rate
 (a lower bound for fractal-percolation laws is credited below) or `d`-ary subtrees. Layer 1 is
-proved elsewhere on other carriers, and so are 5.1 and 5.2 for offspring laws of bounded support:
+proved elsewhere in different formulations, and so are 5.1 and 5.2 for offspring laws of bounded
+support:
 
 - google-deepmind/formal-papers-2021 (Apache-2.0), `arxiv/2109.04958/Papers/arxiv_2109_04958/`
   `SubtreeMoments.lean`, `Papers.arxiv_2109_04958.offspringMean_thinnedOffspringPlusLaw`: for an
-  offspring law with integrable mean and `0 ≤ p ≤ 1`, the thinned law (a compound sum of
-  Bernoulli(`p`) variables) has real mean `μ p`; `ClusterMoments.lean`,
+  offspring law `μ`, a probability measure on `ℕ` as here, with an integrability hypothesis on its
+  mean and `0 ≤ p ≤ 1`, the thinned law (a compound sum of Bernoulli(`p`) variables) has real mean
+  `μ p`; `ClusterMoments.lean`,
   `Papers.arxiv_2109_04958.lintegral_infClusterSize_eq_top_of_supercritical`: for an offspring law
   `μ` with no mass at `0` and integrable mean, and `0 ≤ p ≤ 1` with `μ p > 1`, the annealed expected
   size of the cluster of a vertex in a bidirectional percolation on the infinite BGW tree is `∞`.
@@ -707,11 +713,11 @@ proved elsewhere on other carriers, and so are 5.1 and 5.2 for offspring laws of
 - §3.1 `bgwLaw` (copied): the BGW law, a probability measure for every offspring law.
 - §3.2 `IsBGW` (copied) and `TauCetiRoadmap.BienaymeGaltonWatsonTrees.isBGW_bgwLaw_iff`: for
   probability measures `ν` and `μ`, `μ` has the branching property with root law `ν` exactly when
-  `μ` is the BGW law of `ν`; used for the branching property of `GW_ν` (§§2.2, 3.2, 5.1–5.3) and for
-  uniqueness (§§2.2, 3.2, 5.2).
+  `μ` is the BGW law of `ν`; used for the branching property of `BGW_ν` (§§2.2, 3.2, 5.1–5.3) and
+  for uniqueness (§§2.2, 3.2, 5.2).
 - §3.3 `TauCetiRoadmap.BienaymeGaltonWatsonTrees.isGaltonWatson_generationSize` (the generation
   sizes form a BGW process; §4.1) and `TauCetiRoadmap.BienaymeGaltonWatsonTrees.bgwLaw_isFinite`
-  (`GW_ν(T finite) = q`; §§2.3, 3.2–3.5, 4.2, 5.1).
+  (`BGW_ν(T finite) = q`; §§2.3, 3.2, 3.4, 3.5, 4.2, 5.1, 5.2).
 
 ### From TauCetiRoadmap.BranchingNumberAndTreePercolation
 

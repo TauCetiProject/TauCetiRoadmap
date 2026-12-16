@@ -4,7 +4,7 @@ import TauCeti.Probability.Distributions.Binomial.Basic
 import TauCeti.Probability.GaltonWatson.Extinction
 
 /-!
-# Percolation on Galton–Watson trees: target signatures
+# Percolation on Bienaymé–Galton–Watson trees: target signatures
 
 The README is the roadmap; this file is not, and it is not an exhaustive checklist. It states the
 headline theorems against the pinned APIs: trees are the pinned locally finite plane trees
@@ -13,7 +13,8 @@ headline theorems against the pinned APIs: trees are the pinned locally finite p
 configurations are Mathlib's Bernoulli random sets of words.
 
 Every headline is statable at the pins and stated. The results of sections 1.1, 1.2 and 2.1 are
-proved here; the other thirteen theorems are `sorry` targets.
+proved here, to be moved to the library with the definitions; the other thirteen theorems are
+`sorry` targets.
 
 Copied definitions. `bgwLaw` and `IsBGW` are copied verbatim from the roadmap
 BienaymeGaltonWatsonTrees (sections 3.1 and 3.2), where they are declared on that roadmap's copy of
@@ -362,7 +363,7 @@ theorem integral_reducedTree_rootDegree (ν : Measure ℕ) [IsProbabilityMeasure
   sorry
 
 /-- 5.2: the offspring law of the reduced tree: the thinning of `ν` with parameter `1 - q`,
-conditioned to be positive. -/
+conditioned to be positive (the zero measure when `q = 1`). -/
 def reducedLaw (ν : Measure ℕ) [IsProbabilityMeasure ν] : Measure ℕ :=
   (thinLaw (σ ⟨ν.extinctionProb, Measure.extinctionProb_nonneg, Measure.extinctionProb_le_one⟩)
     ν)[|{0}ᶜ]
