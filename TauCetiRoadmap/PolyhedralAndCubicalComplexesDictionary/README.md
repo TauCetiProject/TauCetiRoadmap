@@ -273,8 +273,10 @@ K carries the quotient topology of p, each C_λ having the subspace topology of 
 from x to y is a finite sequence x = x₀, x₁, …, x_m = y with indices λ₁, …, λ_m and points
 a_i, b_i ∈ C_(λ_i) with p a_i = x_(i−1) and p b_i = x_i; its length is the sum of the distances
 d(a_i, b_i) in M_κ. The string pseudometric d_K(x, y) ∈ [0, ∞] is the infimum of the lengths of
-strings from x to y, and ∞ when there is none (LR24, §2.1.4, p. 14, where K is given this
-intrinsic pseudometric). *Needs:* 2.1, 1.1, 1.2; Mathlib `PseudoEMetricSpace`,
+strings from x to y, and ∞ when there is none (Lea13, Appendix A, p. 23, where strings and this
+infimum are defined on connected strict cube complexes and connected strict complexes of
+all-right spherical simplices; LR24, §2.1.4, p. 14, where K is given this intrinsic
+pseudometric). *Needs:* 2.1, 1.1, 1.2; Mathlib `PseudoEMetricSpace`,
 `Topology.IsQuotientMap`, `eVariationOn`; Tau Ceti `TauCeti.IsLengthSpace`,
 `TauCeti.IsLengthSpace.of_exists_eVariationOn_lt`.
 
