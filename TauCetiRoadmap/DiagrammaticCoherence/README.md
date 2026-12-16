@@ -307,6 +307,48 @@ Tau Ceti's duals and pivotal structures (`TauCeti.rightDualFunctorMonoidal`,
 and pivotal functor comparisons and PivotalSpherical Layer 10's central
 equivalence with its fixed curl formula.
 
+### 0.4 Strictification of an arbitrary monoidal category
+
+For every monoidal category C, construct a strict monoidal category S(C) and
+a strong monoidal equivalence S(C) ≃ C. There are no field, linearity,
+semisimplicity, rigidity or finiteness hypotheses. This is the general
+strictification theorem, not only the strict word model of a free presentation
+in §2.1. Source: [EGNO] Definition 2.8.1 and Theorem 2.8.5.
+
+Use finite lists of objects of C as objects. Put E([])=𝟙 and
+E(X::s)=X⊗E(s), and define Hom(s,t)=Hom_C(E(s),E(t)), with composition and
+identities those of C. Construct natural coherence isomorphisms
+χ_(s,t):E(s++t)≅E(s)⊗E(t). The tensor of f:s→s′ and g:t→t′ is
+χ_(s,t).hom ≫ (f⊗g) ≫ χ_(s′,t′).inv. Tensor of objects is list concatenation;
+the unit is []. Prove bifunctoriality and all associativity/unit identities,
+including transports along list equalities.
+
+Strictness means object equalities (s++t)++u=s++(t++u), []++s=s and s++[]=s,
+with the associator and unitors equal to their corresponding `eqToIso` maps.
+Do not require these equalities to be definitional in Lean. State and prove
+the transported strict associativity and unit laws on arbitrary morphisms;
+identity structural maps after transport do not identify arbitrary morphisms.
+
+The evaluation functor is identity on each Hom and has tensorator χ⁻¹ and
+identity unit map. Its strong monoidal quasi-inverse sends X to [X] and f to
+ρ_X.hom ≫ f ≫ ρ_Y.inv. Construct its tensorator and both monoidal natural
+inverse comparisons, using the right unitor E([X])=X⊗𝟙≅X. Give the formulas
+for transport under a strong monoidal functor C→D, and prove naturality and
+compatibility with identity/composition up to the specified monoidal
+isomorphisms. Transport braiding and chosen rigid duals when they are given;
+neither is an assumption of the base theorem.
+
+*Needs:* Mathlib `MonoidalCategory`, `Functor.Monoidal`,
+`NatTrans.IsMonoidal`, `List.append_assoc`, `eqToIso` and
+`CategoryTheory.FreeMonoidalCategory.project`; native structural coherence.
+
+**Checks.** Hom([],[]) is End_C(𝟙), not a singleton: for vector spaces over ℚ
+it contains distinct scalar maps 1 and 2. E([X]) is X⊗𝟙, so the inverse
+comparison is a unitor rather than an assumed equality. The result is not
+claimed skeletal; strictification and passage to a skeleton are different
+constructions (EGNO Remark 2.8.7).
+
+
 ### Examples
 
 Unary generators with the relations of a category recover the
@@ -1318,7 +1360,10 @@ result each source proves; a citation does not discharge this extension.
 
 ## Scope and ownership
 
-The six rows are the coherence endpoints. Symmetric/compact-closed coherence,
+The six rows are the coherence endpoints. Section 0.4 additionally owns
+general monoidal strictification, independently of the geometric layers;
+its list model is also the common strictification comparison for the
+free word models. Symmetric/compact-closed coherence,
 independent balanced or traced coherence, spherical graphical coherence,
 Frobenius/surface-bordism presentations, higher categorical coherence and the
 higher tangle hypothesis are outside this roadmap. Balanced/ribbon definitions
@@ -1453,3 +1498,7 @@ One-parameter birth/death and coupon normal forms are Layer 1 targets here.
   projected traces, Morse functions on multiple-point/branch loci and the
   curve specialization. Use its method for G0; its unlabelled knot theorem
   does not itself supply the coupon/height/framing completeness required here.
+
+- P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
+  AMS, 2015, Definition 2.8.1, Theorem 2.8.5 and Remark 2.8.7, for
+  general monoidal strictification and its distinction from a skeleton.
