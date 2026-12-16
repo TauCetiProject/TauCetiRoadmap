@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Algebra.Subalgebra.Basic
+import Mathlib.RingTheory.Ideal.Maps
 
 /-!
 These are suggested interface forms, not an exhaustive checklist.
@@ -20,7 +21,7 @@ The categorical and local braid representations specialize this statement.
 -/
 theorem image_factor_of_equal_kernel
     (f : A →ₐ[k] B) (g : A →ₐ[k] D)
-    (h : f.toRingHom.ker = g.toRingHom.ker) :
+    (h : RingHom.ker f.toRingHom = RingHom.ker g.toRingHom) :
     ∃ φ : f.range →ₐ[k] D, Function.Injective φ ∧
       ∀ a : A, φ ⟨f a, ⟨a, rfl⟩⟩ = g a := by
   sorry
