@@ -781,8 +781,9 @@ from pairs at earlier stages. This needs no concatenation and no recursion on th
 
 ### 5.3 Barwise completeness, `Σ` form, and Barwise compactness
 
-For `A` countable admissible, an admissible language and `T` with `code '' T` `Σ` on `A`, prove
-(Jensen, Chapter 2, Corollary 8, p. 24; Barwise §III.5):
+For `A` countable admissible, an admissible language and `T` whose sentences all have codes in `A`
+and with `code '' T` `Σ` on `A`, prove (Jensen, Chapter 2, Corollary 8, p. 24; Barwise §III.5).
+The first hypothesis is separate because `IsSigmaOnSet` constrains only `code '' T ∩ A`:
 
 - **completeness**: the codes of the sentences of `L_A` entailed by `T` form a `Σ` set on `A`;
 - **compactness**: if every subtheory of `T` whose set of codes is an element of `A` has a model,
@@ -800,6 +801,10 @@ For `A` countable admissible, an admissible language and `T` with `code '' T` `�
 
 - For `A = V_ω` compactness is first-order compactness for the theories whose codes are `Σ` on
   `V_ω`, that is, the c.e. theories.
+- The codes of `T` must lie in `A`. At `A = V_ω`, let `σ` be the conjunction over `k` of `¬²ᵏ ⊥`,
+  `⊥` under `2k` negations. Its conjuncts have distinct codes, so its code is not in `V_ω`, and
+  for `T = {σ}` the set `code '' T ∩ V_ω` is empty, hence `Σ`. The only subtheory whose set of
+  codes is an element of `V_ω` is empty and has a model, but `T` has none.
 - The `Δ₁` clauses of an admissible language cannot be dropped from completeness. Take
   `A = L_{ω₁ᶜᵏ}` and `S = ℕ ∖ O`, which is not `Σ` on `A` (else `O` would be `Δ₁` on `A`, hence in
   `A` by `Δ₁` separation, against §3.2). Code nullary relation symbols `P_n`, `n ∈ S`, by `n`, and
@@ -1006,9 +1011,9 @@ are unbounded in `ω₁`.
 ### 6.5 Admissible boundedness
 
 Prove, for `A` countable admissible, an admissible language with a binary relation symbol `≺`,
-and `T` with `code '' T` `Σ` on `A`: if for every `β < o(A)` the theory `T` has a model in which
-`≺` is well-founded of rank at least `β`, then `T` has a model in which `≺` is ill-founded
-(Barwise §VII.3).
+and `T` whose sentences all have codes in `A` and with `code '' T` `Σ` on `A`: if for every
+`β < o(A)` the theory `T` has a model in which `≺` is well-founded of rank at least `β`, then `T`
+has a model in which `≺` is ill-founded (Barwise §VII.3).
 
 Route. Form the theory of `EpsLang A` with the first further constant `(2, 0)` of §6.2, written
 `M̲`, the membership diagram, `ZF⁻`,
