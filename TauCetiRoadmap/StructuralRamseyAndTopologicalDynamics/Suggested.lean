@@ -17,11 +17,11 @@ These statements suggest Lean forms for its definitions and milestones; discharg
 neither a layer nor the roadmap.
 
 Definitions: extreme amenability, universal minimal flows, unique ergodicity of flows and of
-groups, and natural extensions (Layer 1); automorphism groups as subgroups of `Equiv.Perm M`,
-binary relations with the logic action, the space of linear orders, orbit closures, finite
-`K_n`-free graphs and Henson graphs (Layer 0); the embedding and copy forms of the Ramsey
-property, ordered graph embeddings and the ordering property (Layers 2–3); `ℚ` with the discrete
-topology and ordered embedding counts (Layer 4).
+groups, and the shift of Tau Ceti's natural extension as a `ℤ`-action (Layer 1); automorphism
+groups as subgroups of `Equiv.Perm M`, binary relations with the logic action, the space of
+linear orders, orbit closures, finite `K_n`-free graphs and Henson graphs (Layer 0); the embedding
+and copy forms of the Ramsey property, ordered graph embeddings and the ordering property
+(Layers 2–3); `ℚ` with the discrete topology and ordered embedding counts (Layer 4).
 
 Proved here:
 * `autGroup` is a subgroup, and `orbitClosure`, `linearOrdersFlow` and `linearOrdersFlowOf` are
