@@ -88,7 +88,10 @@ def layerSubgroup (n : ℕ) : ClosedSubgroup Gal(L/K) where
   toSubgroup :=
     (powMonoidHom (α := Multiplicative (ι → ℤ_[p])) (p ^ n)).range.comap
       E.galEquiv.toMonoidHom
-  isClosed' := by sorry
+  isClosed' := by
+    have : T2Space (Multiplicative (ι → ℤ_[p])) := inferInstanceAs (T2Space (ι → ℤ_[p]))
+    exact (isCompact_range (continuous_pow (M := Multiplicative (ι → ℤ_[p])) (p ^ n))).isClosed
+      |>.preimage E.galEquiv.continuous
 
 /-- The uniform layer subgroup is normal in the whole Galois group. -/
 instance layerSubgroup_normal (n : ℕ) : (E.layerSubgroup n).toSubgroup.Normal := by
@@ -99,7 +102,27 @@ instance layerSubgroup_normal (n : ℕ) : (E.layerSubgroup n).toSubgroup.Normal 
 def layerOpenSubgroup [Finite ι] (n : ℕ) : OpenNormalSubgroup Gal(L/K) where
   toOpenSubgroup :=
     { toSubgroup := (E.layerSubgroup n).toSubgroup
-      isOpen' := by sorry }
+      isOpen' := by
+        have hp : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
+        have h0 : Multiplicative.toAdd ⁻¹' Set.pi Set.univ
+            (fun _ : ι ↦ Metric.closedBall (0 : ℤ_[p]) ((p : ℝ) ^ (-(n : ℤ)))) ∈
+            nhds (1 : Multiplicative (ι → ℤ_[p])) :=
+          continuous_toAdd.continuousAt.preimage_mem_nhds (by
+            rw [toAdd_one]
+            exact set_pi_mem_nhds Set.finite_univ fun _ _ ↦
+              Metric.closedBall_mem_nhds _ (zpow_pos hp _))
+        have h : ((powMonoidHom (α := Multiplicative (ι → ℤ_[p])) (p ^ n)).range :
+            Set (Multiplicative (ι → ℤ_[p]))) ∈ nhds 1 := by
+          refine Filter.mem_of_superset h0 fun y hy ↦ ?_
+          have hdiv : ∀ i, (p : ℤ_[p]) ^ n ∣ Multiplicative.toAdd y i := fun i ↦ by
+            have hi : Multiplicative.toAdd y i ∈
+                Metric.closedBall (0 : ℤ_[p]) ((p : ℝ) ^ (-(n : ℤ))) := hy i (Set.mem_univ i)
+            rw [Metric.mem_closedBall, dist_zero_right] at hi
+            exact Ideal.mem_span_singleton.mp ((PadicInt.norm_le_pow_iff_mem_span_pow _ n).mp hi)
+          choose z hz using hdiv
+          refine ⟨Multiplicative.ofAdd z, Multiplicative.toAdd.injective (funext fun i ↦ ?_)⟩
+          simp [toAdd_pow, nsmul_eq_mul, hz i]
+        exact (Subgroup.isOpen_of_mem_nhds _ h).preimage E.galEquiv.continuous }
   isNormal' := by infer_instance
 
 /-- Compatibility of the finite-rank open-normal-subgroup API with the general closed-subgroup
@@ -118,7 +141,8 @@ theorem isAbelianGalois : IsAbelianGalois K L := by
 
 /-- Every uniform layer is abelian Galois over the base, also in infinite rank. -/
 instance (n : ℕ) : IsAbelianGalois K (E.layer n) := by
-  sorry
+  have := E.isAbelianGalois
+  infer_instance
 
 /-- The uniform layer is independent of the choice of the realization `MvZpExtension`.
 The index cardinality is intrinsic and the prime is unique in nonzero rank; in rank zero
@@ -140,14 +164,16 @@ theorem layer_mono : Monotone E.layer := by
 theorem iSup_layer : ⨆ n, E.layer n = ⊤ := by
   sorry
 
-/-- For a finite index type, every uniform layer is finite over the base. -/
-instance [Finite ι] (n : ℕ) : FiniteDimensional K (E.layer n) := by
-  sorry
-
 /-- In rank d, the n-th uniform layer has degree p^(nd) over the base. -/
 theorem finrank_layer [Finite ι] (n : ℕ) :
     Module.finrank K (E.layer n) = p ^ (n * Nat.card ι) := by
   sorry
+
+/-- For a finite index type, every uniform layer is finite over the base. -/
+instance [Finite ι] (n : ℕ) : FiniteDimensional K (E.layer n) :=
+  Module.finite_of_finrank_pos (by
+    rw [E.finrank_layer n]
+    exact pow_pos (Fact.out : p.Prime).pos _)
 
 /-- Every finite intermediate field is contained in a uniform layer, even in infinite rank. -/
 theorem exists_le_layer (M : IntermediateField K L) [FiniteDimensional K M] :

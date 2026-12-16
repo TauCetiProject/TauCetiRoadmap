@@ -70,7 +70,9 @@ hypothesis, not part of the meaning of normed space. Enflo's construction in B4.
 Argyros–Haydon construction of B4.1, the cotype-2 bound and Dvoretzky's theorem are over `ℝ`;
 their complex versions are stated separately where they are claimed. The Banach–Mazur distance,
 finite representability, local reflexivity, John's theorem and the projection theorems of B7 are
-over `𝕜`. All duals are continuous duals `StrongDual 𝕜 E`; reflexivity means surjectivity of
+over `𝕜`; in B7.HermitianNorms the least-volume inner-product norm bounded above by a given norm
+is over `𝕜` and the rest over `ℂ`.
+All duals are continuous duals `StrongDual 𝕜 E`; reflexivity means surjectivity of
 `NormedSpace.inclusionInDoubleDual`, not algebraic reflexivity. Weak and weak-star topologies are
 `WeakSpace 𝕜 E` and `WeakDual 𝕜 E` with explicit transport; weak convergence in a dual differs
 from weak-star convergence. Operators are `ContinuousLinearMap`; subspaces and quotients are
@@ -1974,6 +1976,37 @@ continuous. The lift of the quotient norm is the sole source of `ε`.
 Lecture 3; Arias–Figiel–Johnson–Schechtman §1; Albiac–Kalton 13.1.5, 13.1.7; Garling–Gordon;
 Pietsch, *Eigenvalues and s-Numbers*, 1.7.17.
 
+### B7.HermitianNorms. Hermitian norms close to a given norm
+
+Let `E` be a complex vector space of finite dimension `n ≥ 1` with a norm `‖·‖`. Deduce from
+`d(E,ℓ²_n) ≤ √n` over `ℂ` that `E` has a Hermitian inner product whose norm `‖·‖_H` satisfies
+`‖x‖_H ≤ ‖x‖ ≤ √n·‖x‖_H` for every `x`.
+Prove, for every normed `𝕜`-space `V` of finite dimension `n ≥ 1`, that among the norms of
+`𝕜`-inner products on `V` (Euclidean for `𝕜 = ℝ`, Hermitian for `𝕜 = ℂ`) bounded above by its
+norm `‖·‖` there is a unique one `‖·‖_J` whose unit ball has the least volume, and that
+`‖x‖_J ≤ ‖x‖ ≤ √n·‖x‖_J` for every `x ∈ V` (Chen–Moriwaki, arXiv:1903.10798v1, §1.2.8,
+Theorem 1.2.54, p. 84). Deduce that if a conjugate-linear involution
+`τ` of `E` preserves `‖·‖`, then `‖τ(x)‖_J = ‖x‖_J`: `x ↦ ‖τ(x)‖_J` is a Hermitian norm bounded
+above by `‖·‖` whose unit ball has the same volume, and `‖·‖_J` is unique.
+
+In the position of the maximal-volume `ℂ`-ellipsoid there is a `ℂ`-linear isomorphism
+`T : ℓ²_n → E` with `‖T‖·‖T⁻¹‖ ≤ √n`. With `|·|` the Euclidean norm of `ℓ²_n`, put
+`‖x‖_H = |T⁻¹x|/‖T⁻¹‖`. The bound is the John–Löwner theorem: F. John 1948 over `ℝ`; over `ℝ`
+and `ℂ`, with the uniqueness of the extremal Hermitian norm, Chen–Moriwaki, Theorem 1.2.54
+(numbering of arXiv:1903.10798v1). Gaudron 2008 (§2, Définition–Théorème 2.4 and the complex
+case) derives Hermitian norms for a complex space from the ellipsoids of the underlying real
+space, with the constant `√(2n)`.
+*Needs:* John's theorem over `𝕜` and `d(E,ℓ²_n) ≤ √n` of this layer; for the first clause, Tau Ceti
+`TauCeti.exists_isMaxVolumeEllipsoid` (a maximal-volume `ℂ`-ellipsoid `T : ℓ²_n → E`),
+`ContinuousLinearEquiv.IsMaxVolumeEllipsoid.norm_le_one` (`‖T‖ ≤ 1`) and
+`ContinuousLinearEquiv.IsMaxVolumeEllipsoid.norm_le_sqrt_finrank_mul_norm_apply` (`|y| ≤ √n·‖T y‖`).
+The existence and uniqueness of `‖·‖_J`, which the deduction for `τ` uses, are proved in this item.
+
+**Checks.**
+- `ℓ^∞` on `ℂ^n`: `‖·‖_H = n^(−1/2)·ℓ²`, with `n^(−1/2)|x|_2 ≤ |x|_∞ ≤ |x|_2`.
+- `ℓ¹` on `ℂ^n`: `‖·‖_H = ℓ²`, with `|x|_2 ≤ |x|_1 ≤ √n·|x|_2`. The factor `√n` is attained at
+  `(1, …, 1)`.
+
 ### 7.3 Dvoretzky's theorem
 
 Prove Dvoretzky's theorem (`dvoretzky_finite`): for every `k` and `ε > 0` there is `N` such that
@@ -2247,6 +2280,18 @@ Layer 5 (P5): the boundaryless Hölder carriers, compared with the interval litt
   dimensional Banach spaces*, Israel J. Math. **9** (1971), 346–361.
 - A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13, 1987,
   1.7.17 (the Garling–Gordon projection theorem).
+- F. John, *Extremum problems with inequalities as subsidiary conditions*, in Studies and Essays
+  Presented to R. Courant on his 60th Birthday, Interscience, New York, 1948, 187–204: the maximal
+  ellipsoid (B7.HermitianNorms).
+- É. Gaudron, *Pentes des fibrés vectoriels adéliques sur un corps global*, Rend. Sem. Mat. Univ.
+  Padova **119** (2008), 21–95, <http://www.numdam.org/item/RSMUP_2008__119__21_0/>: §2,
+  Définition–Théorème 2.4 (John and Löwner ellipsoids, constant `√n` over `ℝ`) and the complex
+  case with (12) (constant `√(2n)`); §4, Définition 4.6 (John and Löwner bundles)
+  (B7.HermitianNorms).
+- H. Chen and A. Moriwaki, *Arakelov Geometry over Adelic Curves*, Lecture Notes in Mathematics
+  **2258**, Springer, 2020, doi:10.1007/978-981-15-1728-0, cited in the numbering of
+  arXiv:1903.10798v1: §1.2.8, Theorem 1.2.54, the John–Löwner theorem over `ℝ` and `ℂ`
+  (B7.HermitianNorms).
 - G. A. Muñoz, Y. Sarantopoulos and A. Tonge, *Complexifications of real Banach spaces,
   polynomials and multilinear maps*, Studia Math. **134** (1999), 1–33
   (<https://doi.org/10.4064/sm-134-1-1-33>), Propositions 3, 4 and 7, pp. 5–9.
