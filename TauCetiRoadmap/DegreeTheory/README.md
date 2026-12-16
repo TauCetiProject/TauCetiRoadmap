@@ -57,8 +57,10 @@ proves the theorems on `R`: the jump theorem, density and the minimal pair.
   holds of its membership predicate; by Post's theorem (ComputabilityTheory §3.2) the `Σ⁰₂` sets
   are the sets c.e. in `∅′`. A set is `Δ⁰₂` when it is computable from `∅′`.
 - **C.e. sets.** A set is c.e. when its membership predicate is Mathlib's `REPred`. An
-  enumeration of a c.e. set `A` is a monotone sequence of finite sets `A_s` with union `A`; stage
-  `s + 1` enumerates `A_{s+1} ∖ A_s` (ComputabilityTheory §1.2). Stage computations
+  enumeration of a c.e. set `A` is a monotone sequence of finite sets `A_s` with union `A`. `A_s`
+  is the set at the start of stage `s`, and the numbers that **enter at stage `s`** are
+  `A_{s+1} ∖ A_s`, the fresh entries of ComputabilityTheory §1.2; this is the reading of
+  `TrueStages.IsTrueStage`. Stage computations
   `Φ^{A_s}_{e,s}(x)` and their uses are those of ComputabilityTheory §0.2.
 - **Trees of strategies.** Nodes are lists `List O` over a linear order `O` of outcomes; `β ⌢ o` is
   `β ++ [o]` and `β ⊆ γ` is the prefix relation `β <+: γ`. A construction on a tree is abstracted
@@ -605,7 +607,7 @@ construction with persistent commitments and true stages, with no tree:
   computation is preserved;
 - **commitments** of `R_e` record a length `n > 0` and the segment of `A` below the uses of an
   agreement `Φ_{e,t}^{A}(y) = C_t(y)`, `y < n`; those of `N_e` record a convergent `Φ_{e,t}^A(e)`;
-- **stage `s + 1`**: code (each element of `B` in column `i` enters `A` unless it is below a current
+- **stage `s`**: code (each element of `B` in column `i` enters `A` unless it is below a current
   commitment of some `R_e` or `N_e` with `e ≤ i`; elements wait, they are not discarded), then
   discard injured commitments, then commit under the hat convention.
 
