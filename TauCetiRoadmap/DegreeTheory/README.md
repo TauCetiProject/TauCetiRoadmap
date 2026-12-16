@@ -177,8 +177,9 @@ segment of `G` lies in `W` or has no extension in `W` (`IsOneGeneric`). Prove:
 - no `1`-generic set is c.e., and no `1`-generic set is computable;
 - if `G` is `1`-generic then `G′ ≡_T G ⊕ ∅′` (Shore, Cor. 6.2.19), so a `1`-generic below `0′` is
   low;
-- the columns `G^[i]` of a `1`-generic `G` are independent: no column is computable from the join
-  of the others (Shore, Prop. 6.2.23).
+- the columns `G^[i] = {x | ⟨i, x⟩ ∈ G}` of a `1`-generic `G` are **very independent** (Shore,
+  Def. 5.1.25): no column is computable from the join `⊕_{j ≠ i} G^[j]` of all the others (Shore,
+  Prop. 6.2.23).
 
 *Needs:* §0.3; ComputabilityTheory §§1.1, 2.2, 3.1.
 
@@ -213,16 +214,26 @@ Prove:
 
 - there is a computable partial order on ℕ into which every countable partial order embeds
   (Shore, Thm 5.1.15, p. 32);
-- there is a sequence of sets, uniformly computable from `∅′`, such that no member is computable
-  from the join of finitely many others (the columns of a `1`-generic below `0′`, §1.1);
-- **every countable partial order embeds into `D(≤0′)`** (Shore, Cor. 5.1.23, p. 35): send `p` to
-  the degree of the join of the columns indexed by the elements below `p` in the universal order.
+- there is a very independent sequence of sets, uniformly computable from `∅′`: no member is
+  computable from the join of all the others (the columns of a `1`-generic below `0′`, §1.1;
+  Shore, Prop. 6.2.23). Independence in Shore's weaker sense (Def. 5.1.25: not computable from
+  the join of finitely many others) does not suffice, because the embedding below joins
+  infinitely many columns;
+- **every countable partial order embeds into `D(≤0′)`** (Shore, Cor. 5.1.23, p. 35; Exercise
+  5.1.32): send `p` to the degree of `⊕_{q ≤ p} G^[q]`, the join of the columns indexed by the
+  elements below `p` in the universal order. Since the universal order is computable, `p ≤ p'`
+  gives a reduction of the join for `p` to the join for `p'`; if `p ≰ p'`, the join for `p'` is
+  computable from `⊕_{j ≠ p} G^[j]`, which does not compute `G^[p]`, a summand of the join for
+  `p`.
 
 *Needs:* §1.1; ComputabilityTheory §5.3.
 
 **Checks.**
 
 - The two-element antichain is the Kleene–Post theorem (ComputabilityTheory §5.3).
+- Some elements of the universal order have infinitely many elements below them, since `ω + 1`
+  embeds into it; for such `p` the join for `p` has infinitely many summands, and independence
+  for finite joins says nothing about it.
 
 ### 1.4 Exact pairs
 

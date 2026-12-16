@@ -26,6 +26,7 @@ Definitions:
 * `zeroJump`, `IsCE`: the degree `0′` and the c.e. degrees (§0.3);
 * `IsExactPair`, `IsMinimal`, `IsMinimalPair` (§0.4);
 * `initSeg`, `IsOneGeneric`: initial segments and `1`-generic sets (§1.1);
+* `column`, `joinExcept`, `IsVeryIndependent`: columns and very independent sequences (§1.3);
 * `TruePath.Visits`, `TruePath.LeftVisits`, `TruePath.IsLiminfOutcome`, `TruePath.HasLiminfs`,
   `TruePath.DecisionStages`, `TruePath.TerminalVisits`, `TruePath.truePath`, `TruePath.LeftOf`,
   `TruePath.InitializedAt`, `TruePath.RestraintChangesAt`, `TruePath.InjuredAt` (§3.1);
@@ -370,6 +371,23 @@ theorem exists_isMinimalPair_le_zeroJump :
   sorry
 
 /-! ### §1.3 Independent sets and embeddings -/
+
+/-- The column `G^[i] = {x | ⟨i, x⟩ ∈ G}`. -/
+def column (G : Set ℕ) (i : ℕ) : Set ℕ := {x | Nat.pair i x ∈ G}
+
+/-- The join `⊕_{j ≠ i} A j` of all members of the sequence but the `i`th. -/
+def joinExcept (A : ℕ → Set ℕ) (i : ℕ) : Set ℕ :=
+  {n | n.unpair.1 ≠ i ∧ n.unpair.2 ∈ A n.unpair.1}
+
+/-- A sequence of sets is **very independent** (Shore, Def. 5.1.25): no member is computable from
+the join of all the others. -/
+def IsVeryIndependent (A : ℕ → Set ℕ) : Prop :=
+  ∀ i, ¬TuringReducible (A i).oracle (joinExcept A i).oracle
+
+/-- The columns of a `1`-generic set are very independent (Shore, Prop. 6.2.23). -/
+theorem isVeryIndependent_column {G : Set ℕ} (hG : IsOneGeneric G) :
+    IsVeryIndependent (column G) := by
+  sorry
 
 /-- **Every countable partial order embeds into `D(≤0′)`** (Shore, Cor. 5.1.23). -/
 theorem exists_orderEmbedding_le_zeroJump (P : Type) [PartialOrder P] [Countable P] :
