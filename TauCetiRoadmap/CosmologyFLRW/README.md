@@ -54,7 +54,7 @@ Define:
 - `SecondOrderFriedmann a ρ p Λ G c t`: `deriv (deriv a) t / a t = -(4πG/3) (ρ t + 3 p t / c²) + Λ c² / 3`.
 - `FriedmannSolution U F Λ G c`: both equations hold on `U.I` with `k = U.geometry.curvature`.
 *Needs:* §§1.2–1.3.
-*Locator:* Wald, *General Relativity*, §5.2, Eqs. (5.2.14)–(5.2.15).
+*Locator:* Wald, *General Relativity* (1984), §5.2 *(Friedmann equations; exact equation numbers and `Λ` conventions pending book verification)*.
 
 ## Layer 2: Conservation law, density parameters, and ΛCDM
 
@@ -66,7 +66,7 @@ Define `ContinuityEquation a ρ p c t` (`deriv ρ t = -3 H(t) (ρ t + p t / c²)
 
 Define `barotropicPressure w ρ c t = w * ρ t * c²` and prove `barotropic_density_scaling`: if `F.p = barotropicPressure w F.ρ c`, `ContinuityEquation U.a F.ρ F.p c` holds on `U.I`, and `F.ρ` is differentiable on `U.I`, then there exists a constant `C : ℝ` such that `∀ t ∈ U.I, F.ρ t = C * (U.a t)^(-3*(1+w))` (using `U.ordConnected_I`; with dust `w = 0`, radiation `w = 1/3`, and vacuum `w = -1` instances) and the Λ-folding equivalence `friedmannSolution_iff_addCosmologicalConstant` (requiring `G ≠ 0`).
 *Needs:* §1.4.
-*Locator:* Wald, *General Relativity*, §5.2, Eq. (5.2.16).
+*Locator:* Wald, *General Relativity* (1984), §5.2 *(exact equation number pending book verification)*.
 
 ### 2.2 Density parameters and the closure identity
 
@@ -113,16 +113,14 @@ Prove:
 2. `entropyCosmologicalConstant_strictAntiOn` (definitional sanity check): for `ℓ ≠ 0`, `S ↦ entropyCosmologicalConstant S ℓ` is strictly decreasing on `(0, ∞)`.
 3. `deSitterScaleFactor_entropyCosmologicalConstant`: for `S > 0`, `ℓ ≠ 0`, `c ≠ 0`, `a₀ ≠ 0`, `σ ∈ {1, -1}`, setting `Λ = entropyCosmologicalConstant S ℓ` gives `0 < Λ`, so `deSitterScaleFactor a₀ σ Λ c` solves both Friedmann equations (`FirstOrderFriedmann` and `SecondOrderFriedmann`) with `hubbleConstant (deSitterScaleFactor a₀ σ Λ c) t ^ 2 = π * c ^ 2 / (ℓ ^ 2 * S)`.
 *Needs:* §2.4.
-*Locator:* G. W. Gibbons and S. W. Hawking, *Cosmological event horizons, thermodynamics, and particle creation*, Phys. Rev. D 15 (1977), 2738–2751, §§II–III *(exact section/equation verification pending)*.
+*Locator:* G. W. Gibbons and S. W. Hawking, *Cosmological event horizons, thermodynamics, and particle creation*, Phys. Rev. D 15 (1977), 2738–2751, doi:10.1103/PhysRevD.15.2738.
 *Check:* At `S = N log 2` this gives `Λ = 3π / (ℓ² N log 2)` with `deSitterHorizonArea Λ = 4 ℓ² N log 2`.
 
 ## References
 
-- C. W. Misner, K. S. Thorne, and J. A. Wheeler, *Gravitation*, W. H. Freeman, 1973 (§1.2).
 - B. O'Neill, *Semi-Riemannian Geometry with Applications to Relativity*, Academic Press, 1983 (Ch. 12).
 - P. J. E. Peebles, *Principles of Physical Cosmology*, Princeton University Press, 1993 (Ch. 5).
-- E. F. Taylor and J. A. Wheeler, *Spacetime Physics*, 2nd ed., W. H. Freeman, 1992 (Ch. 1).
-- R. M. Wald, *General Relativity*, University of Chicago Press, 1984 (§2.1, §5.2, Appendix F).
+- R. M. Wald, *General Relativity*, University of Chicago Press, 1984 (§5.2).
 - S. Weinberg, *Cosmology*, Oxford University Press, 2008 (§1.5).
-- G. W. Gibbons and S. W. Hawking, *Cosmological event horizons, thermodynamics, and particle creation*, Phys. Rev. D 15 (1977), 2738–2751.
+- G. W. Gibbons and S. W. Hawking, *Cosmological event horizons, thermodynamics, and particle creation*, Phys. Rev. D 15 (1977), 2738–2751, doi:10.1103/PhysRevD.15.2738.
 - `leanprover-community/physlib` (Apache 2.0), `Physlib/Cosmology/FLRW/` (prior formalization cited as bibliography).
