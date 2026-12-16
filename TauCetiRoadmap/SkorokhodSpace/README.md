@@ -19,8 +19,9 @@ Headline theorems:
   a dense set are tight and whose increments after uniformly bounded stopping times vanish in
   probability over shrinking deterministic time intervals. Kurtz's criterion gives tightness
   from conditional bounds on increments. Under compact containment, tightness reduces to that of
-  the real paths `f ∘ X` for `f` in a dense set of test functions, and this follows when `f(X)` is
-  uniformly close to processes `Y` with `Y − ∫ Z` a martingale and `Z` bounded in `L^p`, `p > 1`.
+  the real paths `f ∘ X` for `f` in a dense set of test functions, and this follows when, for `f`
+  in a dense subalgebra, `f(X)` is uniformly close to processes `Y` with `Y − ∫ Z` a martingale
+  and `Z` bounded in `L^p`, `p > 1`.
   A limit in law has continuous paths iff the jumps of the approximations vanish in law.
 - The supremum and largest absolute jump on `[0,t]` are continuous at paths continuous at `t`.
   The first-passage time above a level is continuous if the path supremum on every compact

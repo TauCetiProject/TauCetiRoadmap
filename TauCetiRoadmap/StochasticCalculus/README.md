@@ -1437,7 +1437,7 @@ Truncation at t, mean-zero martingale, strongly progressive
    L² hypotheses and identify
    the actual with-density measure. This proof precedes S4's bracket formula.
 
-*Needs:* §§2.5, 3.2.
+*Needs:* §§2.2, 2.3, 2.5, 3.2.
 
 ### 3.4 localization
 
@@ -1540,7 +1540,8 @@ Apply S0.0's native BV measure/integral adapters to
    Theorems 64–65), including matrix deterministic
    kernels used by linear SDEs. This is a connecting theorem beyond ordinary Bochner Fubini.
 
-*Needs:* §0.0 for finite variation, §0.6 for the Poisson calculation, §3.3.
+*Needs:* §0.0 for finite variation, §0.6 for the Poisson calculation, §3.3, and §3.4
+for the localized form of Fubini.
 
 ### Examples
 

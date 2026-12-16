@@ -305,18 +305,21 @@ end Layer11
 
 /-- §12.1, Harris's theorem (Hairer and Mattingly 2011): a drift `P V ≤ ρ V + C` with `ρ < 1` and a
 minorization on `{V ≤ R}`, `R > 2 C / (1 - ρ)`, give exactly one invariant probability and geometric
-convergence with the weight `1 + V`. -/
-theorem existsUnique_invariant_of_drift_of_minorization {S : Type*} [MeasurableSpace S]
-    (P : Kernel S S) [IsMarkovKernel P] (V : S → ℝ≥0) (hV : Measurable V) (ρ C R α : ℝ≥0)
-    (hρ : ρ < 1) (hR : 2 * C < (1 - ρ) * R) (hα : 0 < α)
-    (hdrift : ∀ x, ∫⁻ y, (V y : ℝ≥0∞) ∂(P x) ≤ ρ * V x + C)
-    (ν : Measure S) [IsProbabilityMeasure ν] (hmin : ∀ x, V x ≤ R → (α : ℝ≥0∞) • ν ≤ P x) :
-    ∃ π : Measure S, IsProbabilityMeasure π ∧ Kernel.Invariant P π ∧
-      ∫⁻ y, (V y : ℝ≥0∞) ∂π < ∞ ∧
-      (∀ π' : Measure S, IsProbabilityMeasure π' → Kernel.Invariant P π' → π' = π) ∧
-      ∃ c r : ℝ, r < 1 ∧ 0 ≤ r ∧ ∀ (n : ℕ) (x : S) (f : S → ℝ), Measurable f →
-        (∀ y, |f y| ≤ 1 + V y) →
-        |∫ y, f y ∂((P ^ n) x) - ∫ y, f y ∂π| ≤ c * r ^ n * (1 + V x) := by
+convergence with the weight `1 + V`. The constants `c` and `r` depend only on `ρ`, `C`, `R`, `α`,
+not on the space, the kernel, `V` or `ν`. -/
+theorem existsUnique_invariant_of_drift_of_minorization (ρ C R α : ℝ≥0)
+    (hρ : ρ < 1) (hR : 2 * C < (1 - ρ) * R) (hα : 0 < α) :
+    ∃ c r : ℝ, 0 ≤ r ∧ r < 1 ∧
+      ∀ {S : Type*} [MeasurableSpace S] (P : Kernel S S) [IsMarkovKernel P]
+        (V : S → ℝ≥0) (_ : Measurable V)
+        (_ : ∀ x, ∫⁻ y, (V y : ℝ≥0∞) ∂(P x) ≤ ρ * V x + C)
+        (ν : Measure S) [IsProbabilityMeasure ν]
+        (_ : ∀ x, V x ≤ R → (α : ℝ≥0∞) • ν ≤ P x),
+        ∃ π : Measure S, IsProbabilityMeasure π ∧ Kernel.Invariant P π ∧
+          ∫⁻ y, (V y : ℝ≥0∞) ∂π < ∞ ∧
+          (∀ π' : Measure S, IsProbabilityMeasure π' → Kernel.Invariant P π' → π' = π) ∧
+          ∀ (n : ℕ) (x : S) (f : S → ℝ), Measurable f → (∀ y, |f y| ≤ 1 + V y) →
+            |∫ y, f y ∂((P ^ n) x) - ∫ y, f y ∂π| ≤ c * r ^ n * (1 + V x) := by
   sorry
 
 end TauCetiRoadmap.MarkovProcesses

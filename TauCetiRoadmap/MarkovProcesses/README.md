@@ -30,13 +30,13 @@ Headline theorems:
   positive contraction semigroup iff its domain is dense, it satisfies the positive maximum
   principle and `λ − A` has dense range for some `λ > 0`; the semigroup is Feller iff moreover
   `(1, 0)` is in the closure of the graph for bounded pointwise convergence.
-- **Martingale problems.** If the one-dimensional laws of the solutions of a martingale problem
-  are determined by the initial law, the solutions are unique and Markov, and those with paths in
-  `D` are strong Markov when the solution depends measurably on the starting point; a
-  martingale problem for an operator satisfying the positive maximum principle on a dense domain
-  of `C₀(E)` has a solution with paths in `D` of the one-point compactification; well-posedness
-  localizes. Adding jumps at a bounded rate preserves existence, and it preserves uniqueness for
-  Feller generators and for diffusion operators.
+- **Martingale problems.** If the one-dimensional laws of the solutions of a martingale problem are
+  determined by the initial law, the solutions are unique and Markov, and, when the functions in
+  the domain are continuous, those with paths in `D` are strong Markov if the solution depends
+  measurably on the starting point; a martingale problem for a linear operator satisfying the
+  positive maximum principle on a dense domain of `C₀(E)` has a solution with paths in `D` of the
+  one-point compactification; well-posedness localizes. Adding jumps at a bounded rate preserves
+  existence, and it preserves uniqueness for Feller generators and for diffusion operators.
 - **Convergence.** If the initial laws converge and the processes stay in compact sets with high
   probability, convergence of generators (or of semigroups, or of martingale problems with a
   unique limit) gives convergence in law of the processes in `D([0,∞);E)`, including Markov
@@ -144,8 +144,11 @@ The layers:
   with locally Lipschitz vector fields, jump rate `λ`, jump kernel `Q`, boundary `Γ*` reached by
   the flow and active boundary `Γ ⊆ Γ*`. A path may have a left limit on `Γ*`, outside the state
   space `E`, so the path space is `D([0,∞);Ē)` for the space `Ē` of §11.1.
-  The extended generator is Davis's (14.15): `f` is in its domain with `𝔄f = h` when
-  `f(X_t) − f(X_0) − ∫_0^t h(X_s) ds` is a local martingale under every `P_x`.
+  The extended generator is Davis's (14.15): a Borel `f` is in its domain with `𝔄f = h`, `h` Borel,
+  when for every `x`, `P_x`-almost surely, `∫_0^t |h(X_s)| ds < ∞` for all `t`, and
+  `f(X_t) − f(X_0) − ∫_0^t h(X_s) ds` is a local martingale under `P_x` with almost surely càdlàg
+  paths. The function `h` is unique up to the sets in which `X` spends no time, almost surely from
+  every starting point (Davis, pp. 32–33).
 - **Locators.** EK is Ethier and Kurtz; "EK 4.2.7" is Theorem 2.7 of Chapter 4. Davis numbers
   are his `(26.14)`. "Proved here" means the route given is the whole proof.
 
@@ -784,13 +787,16 @@ Prove:
   bounded Borel coefficients, `{(f, Lf) : f ∈ C_c^∞}` is contained in the bp-closure of a countable
   subset.
 
-Route: EK's proofs; regular conditional laws given `F_τ` (Mathlib `condDistrib`) on the Polish
-space `Cadlag E` (SkorokhodSpace §1.2). Countable reduction: for each ball `B_k`, the functions of
-`C_c^∞` supported in `B_k` form a separable space for the `C²` norm, and `L` is continuous from it
-to `B(ℝ^d)`; take the union of countable dense subsets over `k`.
+Route: EK's proofs. For the second item (EK, pp. 184–186), no regular conditional law is needed,
+and for a separable `E` the space `Cadlag E` need not be standard Borel: for `F ∈ F_τ`, the shifted
+process `X(τ + ·)` solves the problem, with the same initial law, under the two measures of
+densities `1_F` and `E[1_F | X(τ)]`, normalized, so its one-dimensional laws agree. In the third
+item `Cadlag E` is Polish (SkorokhodSpace §1.2). Countable reduction: for each ball `B_k`, the
+functions of `C_c^∞` supported in `B_k` form a separable space for the `C²` norm, and `L` is
+continuous from it to `B(ℝ^d)`; take the union of countable dense subsets over `k`.
 
-*Needs:* §§1.1, 4.2, 6.1–6.2; SkorokhodSpace §§1.2, 1.4; Mathlib
-`ProbabilityTheory.condDistrib`.
+*Needs:* §§1.1, 4.2, 6.1–6.2; SkorokhodSpace §§1.2, 1.4; StochasticCalculus §2.3; Mathlib
+`MeasureTheory.condExp`.
 
 **Checks.**
 
@@ -798,6 +804,11 @@ to `B(ℝ^d)`; take the union of countable dense subsets over `k`.
   and `t ↦ t³` solve it.
 - Feller generators: the problem for the generator of a Feller semigroup is well posed, by the
   first item with `A' = A` and §4.2, and so is the problem for its restriction to a core.
+- Continuity in (b) and (c): on `E = {−1} ∪ [0, ∞)`, wait at `−1` an exponential time of rate `1`,
+  jump to `0` and move at once at unit speed; from `0` stay there, and from `x > 0` move at unit
+  speed. The pairs `(1_{−1}, −1_{−1})`, `(1_{0}, 0)` and `(f_k, 1_{−1} − k 1_{x>0} f_k)`, `k ≥ 1`,
+  `f_k(x) = 1_{x≥0} e^{−kx}`, determine the one-dimensional laws, but the strong Markov property
+  fails at the jump; `1_{0}` is not continuous.
 
 ### 6.4 Duality
 
@@ -1040,7 +1051,7 @@ under (3.20), keeps them in `[0,∞) × ℝ^d`, and the first item applies.
 
 ### Dependencies
 
-Layers 1–4; SkorokhodSpace §§1.1–1.5, 2.6, 2.9, 2.10; StochasticCalculus §2.2.
+Layers 1–4; SkorokhodSpace §§1.1–1.5, 2.6, 2.9, 2.10; StochasticCalculus §§2.2, 2.3.
 
 ## Layer 7: Lévy-type generators and jump diffusions
 
@@ -1332,7 +1343,7 @@ all such functions.
 For diffusions compare Stroock–Varadhan, §7.1 and Theorem 7.2.1 (pp. 174–187).
 
 *Needs:* §§6.2, 6.3, 6.5, 6.6, 6.7, 6.8, 7.1, 7.4, 7.5; SkorokhodSpace §§2.9, 2.10;
-StochasticCalculus §§1.2, 2.3; PDE §§1.4, 2.3; Tau Ceti `TauCeti.eLpNorm_maximalFunction_le`.
+StochasticCalculus §§1.2, 2.2, 2.3; PDE §§1.4, 2.3; Tau Ceti `TauCeti.eLpNorm_maximalFunction_le`.
 
 **Checks.**
 
@@ -1348,7 +1359,7 @@ StochasticCalculus §§1.2, 2.3; PDE §§1.4, 2.3; Tau Ceti `TauCeti.eLpNorm_max
 ### Dependencies
 
 Layers 1, 3, 6; §§2.4, 4.2; SkorokhodSpace §§2.9, 2.10; LevyProcesses §§1.4, 5.2;
-StochasticCalculus §§1.2, 2.3, 10.2; PDE §§1.4, 2.3.
+StochasticCalculus §§1.2, 2.2, 2.3, 10.2; PDE §§1.4, 2.3.
 
 ## Layer 8: convergence
 
@@ -1573,7 +1584,7 @@ central limit theorem (EK, Theorem 7.1.4), an estimate to prove here for stopped
 local martingales, since SkorokhodSpace §4.6 is scalar and in discrete time; identification of the
 limits by the martingale problem, and §6.6 to remove the stopping.
 
-*Needs:* §§6.6, 6.9, 8.4; StochasticCalculus §10.2; SkorokhodSpace §§2.10, 3.5, 4.6.
+*Needs:* §§6.6, 6.9, 8.4; StochasticCalculus §10.2; SkorokhodSpace §§2.10, 3.5.
 
 **Checks.**
 
@@ -1650,7 +1661,7 @@ continuous function of `(V_0, U)`. Since `X_n(0)` is independent of the `N_l`, `
 centred processes converge jointly to a product law; for random `V_0`, §10.2 is used along
 subsequences on which `X_n(0) → x_0` almost surely.
 
-*Needs:* §10.2; SkorokhodSpace §§2.1, 3.3, 4.2; StochasticCalculus §2.3.
+*Needs:* §10.2; SkorokhodSpace §§2.1, 3.3, 4.2; StochasticCalculus §§2.2, 2.3.
 
 **Checks.**
 
@@ -1661,7 +1672,7 @@ subsequences on which `X_n(0) → x_0` almost surely.
 
 ### Dependencies
 
-Layers 3, 5, 6, 8; StochasticCalculus §§2.3, 10.2; SkorokhodSpace §§2.1, 2.10, 3.3, 3.5, 4.2, 4.6.
+Layers 3, 5, 6, 8; StochasticCalculus §§2.2, 2.3, 10.2; SkorokhodSpace §§2.1, 2.10, 3.3, 3.5, 4.2.
 
 ## Layer 11: piecewise-deterministic Markov processes
 
@@ -1713,7 +1724,7 @@ of them the forced jumps after the first are at least `ε` apart, so there are a
 - The integral in `F` must be allowed to be `∞`: on `E⁰ = (−1, 2)` with unit speed, let
   `λ(x) = 1/(1 − x)` for `x < 1` and `λ = 0` for `x ≥ 1`. From `0` the first jump comes before time
   `1 < t*(0) = 2`, and `F(t, 0) = 0` for `t ≥ 1`; a Bochner integral, equal to `0` for a function
-  that is not integrable, would give `F(t, 0) = 1` there.
+  that is not integrable, would give `F(t, 0) = 1` for `1 ≤ t < 2`.
 - The field must be Lipschitz up to the boundary points that are used: `x' = √x` on `(0, ∞)` is
   locally Lipschitz inside and reaches `0` backwards in finite time, but from `0` both `t²/4` and
   the curves that first wait at `0` are integral curves.
@@ -1757,8 +1768,9 @@ Markov process: `E_x[f(x_{T+s}) 1_{T<∞} | 𝔉_T] = P_s f(x_T) 1_{T<∞}` for 
 
 Route: Davis's proof. The PDMP up to time `t` is a function of the associated jump process of
 positions after jumps and jump counts (Davis, (25.2), p. 63). Prove first, for jump processes on a
-Borel space, the description of `𝔉_T` and of stopping times between consecutive jump times: on
-`{T_k ≤ T < T_{k+1}}`, `T` is a function of the first `k` jumps (Davis, Appendix A2).
+Borel space, the description of `𝔉_T` and of stopping times between consecutive jump times: for
+each initial law `m`, on `{T_k ≤ T < T_{k+1}}`, `T` is `P_m`-almost surely equal to a Borel function
+of `X_0` and of the times and marks of the first `k` jumps (Davis, Appendix A2, for a fixed start).
 
 *Needs:* §11.2.
 
@@ -1769,22 +1781,28 @@ Borel space, the description of `𝔉_T` and of stopping times between consecuti
   process sits at `0` but moves at once, while from `0` it waits). The PDMP with `K = {1, 2}`,
   `E₁ = {0}`, `E₂ = ℝ≥0`, `λ₁(0) = 1`, `λ₂ = 0` and `Q(·; (1, 0)) = δ_{(2, 0)}` splits `0` into two
   states and is strong Markov.
+- The description of stopping times holds only almost surely: for the Poisson process, `{T_1 = 1}`
+  is null for every initial law, so it is in `𝔉_0`, and the time equal to `1/3` on it and to `1/2`
+  elsewhere is a stopping time; before the first jump it is not a function of `X_0`.
 
 ### 11.4 Martingales of marked point processes
 
 For the jump times `T_k` and post-jump positions of a PDMP, define the counting measure `p` on
 `ℝ≥0 × E`, the counter `p*` of boundary jumps, and the compensator `p̃(t, A) = ∫_0^t Q(A; x_s)
-λ(x_s) ds + ∫_0^t Q(A; x_{s−}) dp*(s)` (Davis, (26.2), p. 66). Let `L¹(p)` be the predictable `g`
-with `E_x ∫_{[0,t]×E} |g| dp < ∞` for all `t` and `x`, and `L¹_loc(p)` those for which this holds
-up to each of a sequence of stopping times increasing to infinity. Prove:
+λ(x_s) ds + ∫_0^t Q(A; x_{s−}) dp*(s)` (Davis, (26.2), p. 66). Fix a starting point `x`. Let `L¹(p)`
+be the predictable `g` with `E_x ∫_{[0,t]×E} |g| dp < ∞` for all `t`, and `L¹_loc(p)` those for
+which this holds up to each of a sequence of stopping times increasing to infinity; in the next
+sections a condition `𝔅f ∈ L¹(p)` or `𝔅f ∈ L¹_loc(p)` is required for every `x`. In this section and
+the next two, a local martingale is one under `P_x` (StochasticCalculus §2.4) whose paths are almost
+surely càdlàg, and processes are equal when they are indistinguishable. Prove:
 
 - `p(t ∧ T_k, A) − p̃(t ∧ T_k, A)` is a martingale for every `k` and `A` (Davis, (26.6)–(26.7),
   p. 67);
 - `L¹(p) = L¹(p̃)` and `L¹_loc(p) = L¹_loc(p̃)`; for `g ∈ L¹_loc(p)`,
   `M^g_t = ∫_{[0,t]×E} g dp − ∫_{[0,t]×E} g dp̃` is well defined, both integrals being finite, and
   is a local martingale, and a martingale for `g ∈ L¹(p)` (Davis, (26.11)–(26.12), p. 69);
-- **representation**: every local martingale `M` of `𝔉_t` is `M_t = M_0 + M^g_t` for some
-  `g ∈ L¹_loc(p)` (Davis, (26.12), p. 69, from Appendix A5).
+- **representation**: every local martingale `M` of `𝔉_t` is `M_t = M_0 + M^g_t`, for all `t`
+  almost surely, for some `g ∈ L¹_loc(p)` (Davis, (26.12), p. 69, from Appendix A5).
 
 Route: Davis, Appendix A (A1–A5, pp. 257–277): the single-jump process and its compensator,
 then concatenation.
@@ -1796,15 +1814,20 @@ then concatenation.
 - For the Poisson process (`K = ℕ`, zero vector field, `λ ≡ 1`, `Q(·; i) = δ_{i+1}`):
   `p̃(t, {i + 1}) = ∫_0^t 1_{N_s = i} ds` and `N_t − t` is a martingale.
 - The initial term: `M ≡ 1` is a martingale and is not of the form `M^g`, which vanishes at `0`.
+- The regularity of the paths: for the Poisson process, `M_t = 1_{T_1 = t}` is adapted and almost
+  surely `0` at each fixed time, so it is a martingale; but its paths are not càdlàg, and it is not
+  indistinguishable from any `M_0 + M^g`.
 
 ### 11.5 The extended generator
 
-Let `s*(x) = inf{t : F(t, x) = 0} ≤ t*(x)`. For `f : E → ℝ` Borel such that the limit
+For `f : E → ℝ` Borel such that the limit
 `f(z) := lim_{t↓0} f(φ(−t, z))` exists for every `z ∈ Γ`, extend `f` to `E ∪ Γ` by these traces.
 Prove Davis, Theorem (26.14) (pp. 69–70): under the standard conditions, `f` is in the domain of
 the extended generator iff
 
-- `t ↦ f(φ_ν(t, ζ))` is absolutely continuous on `[0, s*(x))` for every `x = (ν, ζ)`;
+- for every `x = (ν, ζ)` and every finite `t > 0` with `F(t−, x) > 0`, that is `P_x(T_1 ≥ t) > 0`,
+  `s ↦ f(φ_ν(s, ζ))` is absolutely continuous on the closed interval `[0, t]`, with the value at
+  `t` given by the trace when `φ_ν(t, ζ) ∈ Γ`;
 - **boundary condition**: the trace exists and `f(z) = ∫ f(y) Q(dy; z)` for `z ∈ Γ`;
 - `𝔅f(x, s) = f(x) − f(x_{s−})` is in `L¹_loc(p)`;
 
@@ -1813,7 +1836,9 @@ flow, defined almost everywhere on each flow line. Prove that a bounded `f` sati
 condition, and that `f(x_t) − f(x_0) − ∫_0^t 𝔄f(x_s) ds` is a martingale when `𝔅f ∈ L¹(p)`, in
 particular for `f` bounded (Davis, (26.16)–(26.17), p. 70, with (24.4)).
 
-Route: Davis's proof (pp. 71–74), through §11.4.
+Route: Davis's proof (pp. 71–74), through §11.4. Davis prints the first condition on the half-open
+interval `[0, s*(x))`, `s*(x) = inf{t : F(t, x) = 0}`, but his proof integrates `𝔛f` up to the
+forced jumps (p. 71), and his Definition (31.1), p. 82, has the closed interval.
 
 *Needs:* §§11.3–11.4.
 
@@ -1824,6 +1849,9 @@ Route: Davis's proof (pp. 71–74), through §11.4.
   `Q(·; 1) = δ_0` (reset at `1`), `f(x) = x` has `𝔛f = 1` but violates `f(1) = f(0)`, and
   `f(x_t) − t` is not a local martingale.
 - Boundedness does not replace the first two conditions: `f = 1_{[1/2, 1)}` in the same example.
+- The closed interval in the first condition: in the same example `f(x) = (1 − x) sin(π/(1 − x))` is
+  bounded and absolutely continuous on `[0, t]` for every `t < 1`, with trace `f(1) = 0 = f(0)`, but
+  has infinite variation on `[0, 1)`, so `𝔛f` is not integrable up to the reset.
 
 ### 11.6 The differential formula and expectations
 
@@ -1841,11 +1869,13 @@ every `x`. Prove:
   is only Borel, and `𝔄V` is a Borel version), `ℭV + c = 0` on `Γ`;
 - (Davis, Theorem (32.10), p. 94) conversely, if a flow-regular `f` with `𝔅f ∈ L¹(p)` solves these
   equations and `E_x f(x_t) → 0` as `t → ∞` for every `x`, then `f = V`;
-- (Davis, Proposition (32.25), p. 96) for `α > 0`, `l` and `c` bounded, and either `c = 0` or
-  Davis's assumption (31.12), `V_α(x) = E_x[∫_0^∞ e^{−αt} l(x_t) dt + ∫ e^{−αt} c(x_{t−}) dp*(t)]`
+- (Davis, Proposition (32.25), p. 96) for `α > 0`, `l` and `c` bounded, and either `c = 0`, or `λ`
+  bounded and Davis's assumption (31.12), `Q(A_ε; z) = 1` for all `z ∈ Γ` and some `ε > 0` (`A_ε`
+  as in §11.1), `V_α(x) = E_x[∫_0^∞ e^{−αt} l(x_t) dt + ∫ e^{−αt} c(x_{t−}) dp*(t)]`
   is the unique bounded flow-regular solution of `𝔄f − αf + l = 0`, `ℭf + c = 0`.
 
-Route: Davis's proofs; the discounted case by killing at rate `α`.
+Route: Davis's proofs; the discounted case by killing at rate `α`. The boundary cost is bounded by
+Davis, Proposition (31.13), p. 89, which assumes `λ` bounded; (32.25) does not repeat this.
 
 *Needs:* §§11.4–11.5.
 
@@ -1859,6 +1889,13 @@ Route: Davis's proofs; the discounted case by killing at rate `α`.
 - Boundary costs: for the reset process on `[0, 1)` with `l = 0`, `c = 1`,
   `V_α(x) = e^{−α(1−x)}/(1 − e^{−α})`, and `V_α(0) − V_α(1) = −1`, with the trace
   `V_α(1) = 1/(1 − e^{−α})`: `V_α` is not in the domain of the extended generator.
+- With `c ≠ 0`, (31.12) without a bound on `λ` does not suffice. On copies of `[0, 1)` indexed by
+  `k ≥ 2`, with unit speed, let `a_k = 1/(2k)`; below `1 − a_k` jump to `1 − a_k` at rate `2k`,
+  above it do not jump, and at `1` go to `0` in the copy `k + 1`. Then (31.12) holds, and the
+  standard conditions hold since a copy takes at least the time `a_k` and at most two jumps. But
+  the mean time spent in the copy `k` is at most `1/k`, so for `α = c = 1` and `l = 0` the exit
+  from the copy `n` contributes at least `∏_{k=2}^n (1 − 1/k) = 1/n` from `0` in the copy `2`, and
+  `V_α = ∞` there.
 
 ### 11.7 Feller PDMPs and the martingale problem
 
@@ -2508,7 +2545,7 @@ Contributors should not work on these from this roadmap.
 ### From Mathlib
 
 `ProbabilityTheory.Kernel`, `Kernel.comp`, `Kernel.id`, `IsMarkovKernel`, `Kernel.traj`,
-`Kernel.exists_measurable_map_eq_unitInterval`, `ProbabilityTheory.condDistrib`,
+`Kernel.exists_measurable_map_eq_unitInterval`, `MeasureTheory.condExp`,
 `MeasureTheory.Martingale`, `MeasureTheory.Filtration`, `MeasureTheory.IsStoppingTime`,
 `MeasureTheory.hittingAfter`, `MeasureTheory.hittingBtwn`, `MeasureTheory.IsProgressive`,
 `ZeroAtInftyContinuousMap`, `BoundedContinuousFunction`, `OnePoint`, `LinearPMap`,
@@ -2553,7 +2590,7 @@ limits (§3.5; EK, Theorem 3.10.2, p. 148).
 
 ### From TauCetiRoadmap.StochasticCalculus
 
-Doob regularization (§2.2), optional sampling and Doob's inequality (§2.3), local
+Doob's maximal inequalities and regularization (§2.2), optional sampling (§2.3), local
 martingales (§2.4), Wiener measure (§1.2), and the diffusion martingale problem and its
 well-posedness (§10.2), restated through §6.1.
 
