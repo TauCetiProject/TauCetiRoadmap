@@ -1618,8 +1618,8 @@ classifies the contact distribution as a complex bundle (§5.4), the second is t
 §5.4 and the third is `Bμ_C`. The microsheaf category `μsh_(V,η)` of a datum `η` is NS20
 Definition 10.18 and CKNS Definition 4.24, which rest on NS20 Theorem 10.17 and CKNS Theorem 4.22
 (cited). Cited facts:
-- The construction is independent of the embedding and of the homotopy class of `σ` (NS20 §9.1,
-  after Remark 9.3).
+- The construction is independent of the embedding, and depends on `σ` only through its homotopy
+  class (NS20 §9.1, after Remark 9.3).
 - For contractible `V`, two `C`-Maslov data that induce the same `C`-grading give equivalent
   microsheaf categories, and the equivalence is canonical up to non-canonical natural
   transformation (CKNS Corollary 4.25). A `C`-grading is a null-homotopy of the composite to
@@ -1952,10 +1952,9 @@ completion) and §6.3 (cotangent bundles). Used in Conventions and §§1.1, 1.3,
 ### From TauCetiRoadmap.ContactGeometry
 
 §1.2 (coorientations), Layer 2 with §2.2 (contact vector fields and their flows), §3.2 (Darboux),
-Layer 4 with §§4.1 and 4.3 (symplectization, Liouville collars), Layer 5 with §§5.1, 5.3, 5.4 and
-5.6 (conformal symplectic normal bundles, Legendrians, their neighbourhoods, unit conormals), and
-§6.4 (the `ω = −dλ` interface). Used in Conventions and §§1.2–1.4, 2.2–2.3, 4.1, 5.3, 6.6, 8.1,
-10.2–10.3.
+Layer 4 with §§4.1 and 4.3 (symplectization, Liouville collars), Layer 5 with §§5.3, 5.4 and 5.6
+(Legendrians, their neighbourhoods, unit conormals), and §6.4 (the `ω = −dλ` interface). Used in
+Conventions and §§1.2–1.4, 2.2–2.3, 4.1, 5.3, 6.6, 8.1, 10.2–10.3.
 
 ### From TauCetiRoadmap.CotangentLagrangian
 
