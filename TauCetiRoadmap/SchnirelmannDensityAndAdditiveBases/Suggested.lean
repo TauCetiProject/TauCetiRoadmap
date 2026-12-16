@@ -84,7 +84,9 @@ theorem one_sub_schnirelmannDensity_sum_le {ι : Type*} (s : Finset ι) (A : ι 
     1 - schnirelmannDensity (∑ i ∈ s, A i) ≤ ∏ i ∈ s, (1 - schnirelmannDensity (A i)) := by
   sorry
 
-/-- **1.3** Density at least `1/2` gives a basis of order `2`. -/
+/-- **1.3** Density at least `1/2` gives a basis of order `2`. This is Mathlib's
+`add_eq_univ_of_one_le_schirelmannDensity_add_schnirelmannDensity` at `B = A`, stated as a check
+that `2 • A` is `A + A`. -/
 theorem two_nsmul_eq_univ_of_half_le (A : Set ℕ) (hA : 0 ∈ A)
     (h : 1 / 2 ≤ schnirelmannDensity A) : 2 • A = Set.univ := by
   sorry

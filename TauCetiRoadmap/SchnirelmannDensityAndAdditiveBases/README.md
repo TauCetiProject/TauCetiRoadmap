@@ -127,7 +127,8 @@ Prove `schnirelmannDensity_add_sub_mul_le`: if `0 ∈ A` and `0 ∈ B`, then
 `σ(B) ≤ 1`. Prove also the product form for a finite family, `one_sub_schnirelmannDensity_sum_le`:
 for a finite set `s` of indices and sets `A i` with `0 ∈ A i` for `i ∈ s`,
 `1 − σ(∑_{i ∈ s} A i) ≤ ∏_{i ∈ s} (1 − σ(A i))`. The induction uses that a sum of sets containing
-`0` contains `0`. Source: Nathanson, *Additive number theory and the Dyson transform*, §2, p. 3.
+`0` contains `0`. Source: Nathanson, *Additive number theory and the Dyson transform*, §2, p. 3;
+Nathanson, *Additive Number Theory: The Classical Bases*, Theorems 7.5 and 7.6, pp. 193-195.
 
 *Needs:* §1.1.
 
@@ -144,12 +145,14 @@ for a finite set `s` of indices and sets `A i` with `0 ∈ A i` for `i ∈ s`,
 Let `0 ∈ A`. Prove:
 
 - `two_nsmul_eq_univ_of_half_le`: if `σ(A) ≥ 1/2`, then `2 • A = ℕ`. This is Mathlib's
-  `add_eq_univ_of_one_le_schirelmannDensity_add_schnirelmannDensity` at `B = A`.
+  `add_eq_univ_of_one_le_schirelmannDensity_add_schnirelmannDensity` at `B = A`, kept as the base
+  step of the next item and as a check that `2 • A` is `A + A`.
 - `nsmul_eq_univ_of_one_sub_pow_le`: if `(1 − σ(A))^k ≤ 1/2` for a natural `k`, then
   `(2k) • A = ℕ`. By 1.2 the set `k • A` has density at least `1/2`; apply the first item to it.
 - `exists_nsmul_eq_univ`: if `σ(A) > 0`, then `h • A = ℕ` for some natural `h`.
 
-Source: Nathanson, *Additive number theory and the Dyson transform*, §2, pp. 3-4.
+Source: Nathanson, *Additive number theory and the Dyson transform*, §2, pp. 3-4; Nathanson,
+*Additive Number Theory: The Classical Bases*, Lemma 7.5, p. 193, and Theorem 7.7, p. 195.
 
 *Needs:* §1.2; Mathlib `add_eq_univ_of_one_le_schirelmannDensity_add_schnirelmannDensity`,
 `exists_pow_lt_of_lt_one`.
@@ -347,7 +350,8 @@ the sums, bound the number of multiples of `d` up to `N` by `N/d`, and bound the
 Prove `sum_primePairCount_sq_le`: there is `C` with
 `∑_{n = 1}^{N} r(n)² ≤ C N³/(log N)⁴` for every natural `N ≥ 2`. Square 4.1 and apply 4.2 with
 `a(2) = 0` and `1 + a(p) = ((p − 1)/(p − 2))²` for `p > 2`, that is `a(p) = (2p − 3)/(p − 2)²`,
-for which `∑_p a(p)/p` converges by comparison with `∑ 1/p²`.
+for which `∑_p a(p)/p` converges by comparison with `∑ 1/p²`. Source: Nathanson, *Additive Number
+Theory: The Classical Bases*, Lemma 7.7, p. 196.
 
 *Needs:* §§4.1, 4.2; Mathlib `Real.summable_one_div_nat_pow`.
 
@@ -363,7 +367,9 @@ Prove `exists_mul_le_card_add_self`: let `Q` be a set of primes, `c > 0` and `N�
 
 Let `R(n)` be the number of `q ∈ Q` with `n − q ∈ Q`, so `R(n) ≤ r(n)`. The pairs of elements of `Q`
 up to `N/2` give `∑_{n ≤ N} R(n) ≥ Q(⌊N/2⌋)² ≥ c' N²/(log N)²` for large `N`. By Cauchy-Schwarz
-`(∑_{n ≤ N} R(n))²` is at most `(Q + Q)(N) · ∑_{n ≤ N} r(n)²`, and 4.3 gives the claim.
+`(∑_{n ≤ N} R(n))²` is at most `(Q + Q)(N) · ∑_{n ≤ N} r(n)²`, and 4.3 gives the claim. Source:
+Nathanson, *Additive Number Theory: The Classical Bases*, Theorem 7.8, p. 197, for all primes, and
+the first step of the proof of Theorem 7.10, p. 198, for a dense set of primes.
 
 *Needs:* §4.3; Mathlib `Finset.sum_mul_sq_le_sq_mul_sq`.
 
@@ -379,7 +385,10 @@ up to `N/2` give `∑_{n ≤ N} R(n) ≥ Q(⌊N/2⌋)² ≥ c' N²/(log N)²` fo
 Prove `exists_forall_ge_mem_nsmul_insert_zero`: for `Q` as in 4.4 there are `h` and `N₁` such that
 every `n ≥ N₁` lies in `h • (insert 0 Q)`, that is, is a sum of at most `h` elements of `Q`. Apply
 2.2 to `A = insert 0 Q` with `k = 2`. The set `2 • A` contains `Q + Q`, and the hypothesis makes `Q`
-infinite, so `A` contains two distinct primes and only `1` divides every element of `A`.
+infinite, so `A` contains two distinct primes and only `1` divides every element of `A`. Source:
+Nathanson, *Additive Number Theory: The Classical Bases*, Theorem 7.10, p. 198, with the hypothesis
+in the form `Q(x) > θ π(x)` for large `x`, equivalent to the one here by Chebyshev's bounds. The
+notes to that chapter, p. 208, attribute the theorem to Nathanson's 1987 paper.
 
 *Needs:* §§0.1, 2.2, 4.4.
 
@@ -400,7 +409,9 @@ Prove `exists_card_primes_sum_eq`: there is a natural `H` such that every natura
 of a multiset of at most `H` primes. For `n ≥ N₁` this is 4.5 for the set of all primes, read
 through 0.1. For `2 ≤ n < N₁` write `n` as a sum of copies of `2` and at most one `3`, which uses at
 most `n/2` primes; so `H = max(h, N₁)` works. The proof yields no useful value of `H`, and none is
-asked for.
+asked for. Source: Nathanson, *Additive Number Theory: The Classical Bases*, Theorems 7.8 and 7.9,
+p. 197; the theorem on primes is stated in Nathanson, *Additive number theory and the Dyson
+transform*, §2, p. 2.
 
 *Needs:* §§0.1, 0.2, 4.4, 4.5; Mathlib `Chebyshev.pi_ge_of_four_le`.
 
@@ -462,9 +473,6 @@ Goldbach problem.
   `schnirelmannDensity_setOfPred_modeq_one` (`σ({n : n ≡ 1 mod m}) = 1/m`), and
   `add_eq_univ_of_one_le_schirelmannDensity_add_schnirelmannDensity`, spelled as here (if `0 ∈ A`,
   `0 ∈ B` and `σ(A) + σ(B) ≥ 1`, then `A + B = ℕ`).
-- Mathlib pull request 38077, titled "feat(Combinatorics/Schnirelmann): prove Mann's theorem": where its
-  names or statement shapes differ from those suggested for 3.2 and 3.3, this roadmap follows the
-  pull request.
 - Pointwise operations on sets: `Set.mem_add`, `Set.mem_nsmul`, `Set.mem_finsetSum`,
   `Set.nsmul_subset_nsmul_right`.
 - `AddSubgroup.isAddCyclic` (a subgroup of a cyclic additive group is cyclic, applied to `ℤ`), `exists_pow_lt_of_lt_one`,
@@ -483,11 +491,13 @@ Goldbach problem.
 
 ## Prior work
 
-- [github.com/sthubbar/goldbach-lean](https://github.com/sthubbar/goldbach-lean), entries
-  `entries/schnirelmann1933` and `entries/mann1942`, is an existing Lean 4 repository with AI-written
-  proofs of Schnirelmann's theorem on primes and of Mann's theorem. It is a cited source, not the
-  specification: material taken from it is restated to this roadmap's conventions and generality,
-  credited in the ported files, and integrated with its author's agreement.
+- [github.com/sthubbar/goldbach-lean](https://github.com/sthubbar/goldbach-lean), under the Apache
+  License 2.0, contains AI-written Lean 4 proofs of Schnirelmann's theorem on primes, in
+  `entries/schnirelmann1933`, and of Mann's theorem, in `entries/mann1942`. It is a cited source,
+  not the specification.
+- Mathlib pull request 38077, "feat(Combinatorics/Schnirelmann): prove Mann's theorem", proposes a
+  proof of Mann's theorem. It is not a supplier: the targets are 3.2 and 3.3 as stated here. If it
+  is merged, the names here will be aligned with Mathlib's.
 
 ## References
 
@@ -496,7 +506,8 @@ Goldbach problem.
   `2` at density `1/2`, Schnirelmann's inequality), Theorem 1, p. 4 (Mann's fundamental theorem),
   Theorem 2, p. 4 (Mann's theorem), Theorem 4, p. 5 (Dyson's theorem).
 - M. B. Nathanson, *Additive Number Theory: The Classical Bases*, Graduate Texts in Mathematics 164,
-  Springer, 1996: Section 7.4 (Schnirelmann's inequality).
+  Springer, 1996: Section 7.4, pp. 191-195 (the density, Schnirelmann's inequality, the basis
+  theorem), and Section 7.5, pp. 195-199 (sums of primes, dense sets of primes).
 - L. Schnirelmann, *Über additive Eigenschaften von Zahlen*, Mathematische Annalen 107 (1933),
   649-690.
 - H. B. Mann, *A proof of the fundamental theorem on the density of sums of sets of positive
@@ -506,4 +517,4 @@ Goldbach problem.
 - F. J. Dyson, *A theorem on the densities of sets of integers*, Journal of the London Mathematical
   Society 20 (1945), 8-14.
 - M. B. Nathanson, *A generalization of the Goldbach-Shnirel'man theorem*, American Mathematical
-  Monthly 94 (1987), 768-771; compare 4.5.
+  Monthly 94 (1987), 768-771: the origin of 4.5, cited through the book above.
