@@ -26,7 +26,7 @@ namespace UnipotentCharacterSheavesOverFiniteFields
 variable {H : Type*} [Fintype H]
 
 /-- Section 0.2: the Hermitian mass product on a finite group's class functions. -/
-def rationalGroupMassPairing (f g : H → ℂ) : ℂ :=
+noncomputable def rationalGroupMassPairing (f g : H → ℂ) : ℂ :=
   (Fintype.card H : ℂ)⁻¹ * ∑ x, f x * star (g x)
 
 /-- Section 4.1: connected unipotent groups have cardinality q^d. -/
