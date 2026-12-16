@@ -878,7 +878,9 @@ theorem isGenericallyEcErgodic_of_isTurbulent [IsTopologicalGroup G] [PolishSpac
 Borel homomorphism to isomorphism of codes sends a comeagre set into one isomorphism class. Route: a
 Scott-height bound on a comeagre set, from the Baire property of the coanalytic sets
 (HigherRecursionTheory §8.3) where forced back-and-forth trees are well-founded and the boundedness
-theorem; then constancy of back-and-forth types at each countable level by `E_c`-ergodicity. -/
+theorem, on the dense `G_δ` set where `f` is continuous; then constancy of back-and-forth types at
+each countable level by `E_c`-ergodicity, applied to codings defined on invariant comeagre Borel
+sets and extended by a fixed value on the complement (intersecting the earlier sets at limits). -/
 theorem exists_residual_isoSetoid_of_isGenericallyEcErgodic [PolishSpace P] [MeasurableSpace P]
     [BorelSpace P] {E : Setoid P} (hE : IsGenericallyEcErgodic E)
     {f : P → TauCeti.RelationalConfiguration universalLanguage ℕ} (hf : Measurable f)

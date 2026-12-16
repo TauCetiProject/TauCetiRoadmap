@@ -948,10 +948,14 @@ is derived here from Tau Ceti's Scott analysis; it is not taken from those sourc
    `t_k`. At `α = 0` code a tuple by its atomic type, a real. For `x ∈ C_α` code a tuple `b` of `f
    x` by the least `k` with `b` equivalent at level `α` to `t_k`, together with the set of `j` such
    that some one-point extension of `b` is equivalent at level `α` to `t_j`; these codes determine
-   level `α + 1`. The countable set of codes of the tuples of `f x` is a Borel homomorphism from `E`
-   to `E_c` (`measurableSet_setOf_bfEquiv`), so it is constant on a comeagre invariant set, which
-   with `C_α` gives `C_(α+1)`. At a limit `λ`, code each tuple by the sequence, over the countably
-   many `α < λ`, of its least indices at level `α`, and apply `E_c`-ergodicity again.
+   level `α + 1`. The countable set of codes of the tuples of `f x` is Borel on `C_α`
+   (`measurableSet_setOf_bfEquiv`) and respects `E` there. Extend it to the whole space by one
+   fixed countable set on the invariant Borel complement of `C_α`; the result is a Borel
+   homomorphism from `E` to `E_c` on the whole space, so generic `E_c`-ergodicity applies as
+   stated and makes it constant on a comeagre invariant set, which with `C_α` gives `C_(α+1)`.
+   At a limit `λ`, first intersect the countably many `C_α`, `α < λ`, which is again an invariant
+   comeagre Borel set; on it code each tuple by the sequence, over `α < λ`, of its least indices at
+   level `α`, extend by a fixed value on the complement as before, and apply `E_c`-ergodicity.
 4. **Conclusion.** For `x, y` in `C_(γ+ω) ∩ C` outside the meagre set of step 2, `f x` and `f y` are
    back-and-forth equivalent at level `γ + ω` and `f x` has Scott height at most `γ + ω`, so they
    are isomorphic (`nonempty_equiv_of_bfEquiv_of_scottHeight_le`).
