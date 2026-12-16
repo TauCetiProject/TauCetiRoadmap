@@ -2480,7 +2480,8 @@ again a quasi-polarisation; a multiplier with values in `O^×` is preservation u
 and the statements of the list above hold for these multipliers on `O`-linear quasi-homomorphisms,
 with `c` read as `ι(c)`: the Rosati involution of `λ ∘ ι_X(c)` is that of `λ`, and an `O`-linear
 quasi-isogeny `ρ : G₀ → G` respects the quasi-polarisations with multiplier `c` exactly when
-`ρ^† ∘ ρ = ι_{G₀}(c)`. For abelian schemes with their dual abelian schemes the Rosati
+`ρ^† ∘ ρ = ι_{G₀}(c)`. PELModuliPartII §0.1 applies this to the relative dual of its biformal
+strict formal `O`-modules. For abelian schemes with their dual abelian schemes the Rosati
 involutions and polarised adjoints are AbelianSchemesAndArithmeticModuli §A6.43.
 
 *Construction.* Anti-multiplicativity is the contravariance of duality, and `a^{††} = a` follows from
@@ -9732,7 +9733,9 @@ Galois and cohomological Frobenius conventions and their bridge to scheme pullba
 `p`-divisible groups with polarisations and the polarised `O`-displays of PEL moduli belong to the
 moduli roadmaps that use them (PELModuli). The relative dual of strict formal `O`-modules belongs to
 PELModuliPartII §0.1, and quasi-isogenies, polarisations and Rosati involutions of abelian schemes
-to AbelianSchemesAndArithmeticModuli §§A6.26, A6.27 and A6.43 and PELModuli §M1.1. Finite
+to AbelianSchemesAndArithmeticModuli §§A6.26, A6.27 and A6.43 and PELModuli §M1.1. The Lie
+algebra of a group scheme, with its bracket and adjoint action, belongs to ReductiveGroups Layer 2
+and JetSchemesAndArcSpaces §5.2, and that of an analytic group to AdicSpacesPartII §R1.10. Finite
 flat models with descent data in the sense of
 Breuil–Conrad–Diamond–Taylor beyond Savitt's weight-two tame case, Kisin modules with tame descent
 data, semistable strongly divisible modules in higher weights, and the weights `{0, p − 1}` and `{0, p}` belong to the deformation and modularity roadmaps that consume them
