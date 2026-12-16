@@ -371,10 +371,16 @@ theorem exists_isOneGeneric_incomparable_le_jump {A : Set ℕ} (hA : ¬Computabl
     ∃ B, IsOneGeneric B ∧ of B ≤ of A.jump ∧ ¬of A ≤ of B ∧ ¬of B ≤ of A := by
   sorry
 
-/-- A minimal pair below `0′` (Shore, Thm 5.2.9). -/
+/-- A minimal pair of low degrees (Shore, Thm 5.2.9 and Exercise 5.2.11). -/
+theorem exists_isMinimalPair_low :
+    ∃ a b, IsMinimalPair a b ∧ jump a = zeroJump ∧ jump b = zeroJump := by
+  sorry
+
+/-- A minimal pair below `0′`. -/
 theorem exists_isMinimalPair_le_zeroJump :
     ∃ a b, IsMinimalPair a b ∧ a ≤ zeroJump ∧ b ≤ zeroJump := by
-  sorry
+  obtain ⟨a, b, h, ha, hb⟩ := exists_isMinimalPair_low
+  exact ⟨a, b, h, ha ▸ (lt_jump a).le, hb ▸ (lt_jump b).le⟩
 
 /-! ### §1.3 Independent sets and embeddings -/
 
@@ -838,16 +844,16 @@ theorem mem_decisionStages_and_eq {β : List MillerOutcome} {out : ℕ → Mille
 /-- **Negative nodes.** At the decision stages of `β`, the outcome is `∞` or the current value of
 the length of agreement `c` (its value after the stage); `c` is monotone and changes only at a
 decision stage with outcome `∞` (Miller: `l_α` is incremented exactly when `α` is visited with
-outcome `∞`). Then `β` has a liminf outcome: `∞` if `∞` is recorded infinitely often, and
-otherwise the final value of `c`. -/
+outcome `∞`). Then `β` has a liminf outcome: `∞`, or the final value `c N` of `c`. -/
 theorem isLiminfOutcome_of_counter {β : List MillerOutcome} (hD : (DecisionStages δ β).Infinite)
     (out : ℕ → MillerOutcome) (hout : ∀ s ∈ DecisionStages δ β, β ++ [out s] <+: δ s)
     (c : ℕ → ℕ) (hc : Monotone c)
     (hval : ∀ s ∈ DecisionStages δ β, out s = inf ∨ out s = fin (c s))
     (hgrow : ∀ s, c (s + 1) ≠ c s → s + 1 ∈ DecisionStages δ β ∧ out (s + 1) = inf) :
-    ∃ o, IsLiminfOutcome δ β o := by
+    IsLiminfOutcome δ β inf ∨
+      ∃ N, (∀ s ≥ N, c s = c N) ∧ IsLiminfOutcome δ β (fin (c N)) := by
   by_cases hI : {s | s ∈ DecisionStages δ β ∧ out s = inf}.Infinite
-  · refine ⟨inf, Set.Infinite.mono ?_ hI, ?_⟩
+  · refine Or.inl ⟨Set.Infinite.mono ?_ hI, ?_⟩
     · rintro s ⟨hv, ho⟩
       exact ho ▸ hout s hv
     refine Set.finite_empty.subset ?_
@@ -869,7 +875,7 @@ theorem isLiminfOutcome_of_counter {β : List MillerOutcome} (hD : (DecisionStag
       rcases le_total s N with h | h
       · exact hc h
       · exact (hconst s h).le
-    refine ⟨fin (c N), ?_, ?_⟩
+    refine Or.inr ⟨N, hconst, ?_, ?_⟩
     · refine Set.Infinite.mono ?_ (infinite_inter_Ici hD (N + 1))
       rintro s ⟨hv, hs⟩
       simp only [Set.mem_Ici] at hs
@@ -1104,8 +1110,9 @@ theorem hasLiminfs_guess : HasLiminfs (guess pos actedAt agree) := by
     rintro (_ | t) ⟨-, hlt⟩
     · simp [guess] at hlt
     · simp [out, outcome, hp]
-  · refine isLiminfOutcome_of_counter hD (out β) (hout β) (fun s => cnt pos actedAt agree s β)
-      (monotone_nat_of_le_succ fun t => by simp only [cnt]; split_ifs <;> omega) ?_ ?_
+  · refine (isLiminfOutcome_of_counter hD (out β) (hout β) (fun s => cnt pos actedAt agree s β)
+      (monotone_nat_of_le_succ fun t => by simp only [cnt]; split_ifs <;> omega) ?_ ?_).elim
+      (fun h => ⟨_, h⟩) (fun ⟨_, _, h⟩ => ⟨_, h⟩)
     · rintro (_ | t) hv
       · simp [DecisionStages, guess] at hv
       · have hp' := hout β (t + 1) hv

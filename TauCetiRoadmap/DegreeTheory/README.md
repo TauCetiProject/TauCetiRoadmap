@@ -203,8 +203,9 @@ Prove:
   half disagrees with `A`, or `Φ_e^B` is computable on a cone of extensions) and `Φ_e^A ≠ B`;
 - the same construction meets the `1`-genericity requirements, since `A′` computes `∅′`, so `B`
   may be taken `1`-generic, and hence not c.e. (§1.1);
-- a **minimal pair** of degrees below `0′` (Shore, Thm 5.2.9, p. 39, and Exercise 5.2.11: the pair
-  constructed there is low).
+- a **minimal pair of low degrees**: degrees `a, b` with `a′ = b′ = 0′` forming a minimal pair,
+  so in particular below `0′` (Shore, Thm 5.2.9, p. 39, for the pair; Exercise 5.2.11 for its
+  lowness).
 
 *Needs:* §§0.4, 1.1; ComputabilityTheory §3.1.
 
