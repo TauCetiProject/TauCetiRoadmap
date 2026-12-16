@@ -694,6 +694,8 @@ body:
         - MatrixFactorizationsAndSparseElimination
         - MatrixFunctionsAndMatrixEquations
         - MatroidHodgeTheory
+        - MatroidIntersectionCohomology
+        - MatroidKazhdanLusztigPolynomials
         - MatroidOptimization
         - MatroidZetaFunctions
         - MaxPlusSpectralTheory
@@ -714,6 +716,7 @@ body:
         - ModalLogicCompleteness
         - ModelCategoryTheory
         - ModpRepresentationsOfGL2OverLocalFields
+        - ModularCategoryCongruenceAndGalois
         - ModularCharactersAndBlocksPartII
         - ModularCovariantDifferentialEquations
         - ModularCurves
@@ -925,6 +928,7 @@ body:
         - RandomGraphs
         - RandomMatrices
         - RandomProjectionsAndSketching
+        - RandomSums
         - RandomTelegraphProcess
         - RandomTessellations
         - RandomWalkFluctuationTheory
