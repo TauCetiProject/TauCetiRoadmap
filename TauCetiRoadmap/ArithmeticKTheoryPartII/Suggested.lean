@@ -10,13 +10,14 @@ import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RayClassField
 The roadmap is README.md; this file is not the roadmap. It states the roadmap's
 headline theorems against the pinned APIs.
 
-Stated here: the cyclotomic split-prime theorem with prescribed signs and the CM
-ideal-product realization (README §§2.3–2.4), on native number fields and fractional
-ideals, with native semilinear conjugation and the trace-dual ideal and without a CM
-realization functor; the Vandiver criterion for conjugation-fixed primes at one
+Stated here: the cyclotomic split-prime theorem with prescribed signs (README §2.3), on
+native number fields; the Vandiver criterion for conjugation-fixed primes at one
 cyclotomic level, on Tau Ceti's Hilbert class field (README §7.7); and integral homology
 stability of the symplectic groups `Sp_{2g}(ℤ)` (README §8.4), on Mathlib's
 `Matrix.symplecticGroup` and `groupHomology` with Tau Ceti's block inclusion.
+
+The CM ideal-product realization of README §2.4 is proved at the pinned Tau Ceti
+(`IsCyclotomicExtension.Rat.exists_isSkewCMLine_pair_mul_eq`), so it is not restated.
 
 The following headlines are not statable at the pins:
 * The cyclotomic Picard–Bott and Artin–transfer comparisons lack higher algebraic
@@ -74,45 +75,6 @@ theorem exists_split_prime_with_signs
         (Ideal.span ({t} : Set (𝓞 (maximalRealSubfield K)))).map
             (algebraMap (𝓞 (maximalRealSubfield K)) (𝓞 K)) =
           P * P.map (IsCMField.ringOfIntegersComplexConj K).toRingHom := by
-  sorry
-
-/-- Complex conjugation of a fractional ideal in a CM field, using the native
-semilinear transport of fractional ideals induced by conjugation on its integers. -/
-noncomputable def conjugateFractionalIdeal
-    (K : Type*) [Field K] [NumberField K] [IsCMField K]
-    (B : FractionalIdeal (nonZeroDivisors (𝓞 K)) K) :
-    FractionalIdeal (nonZeroDivisors (𝓞 K)) K :=
-  FractionalIdeal.ringEquivOfRingEquiv K K
-    (IsCMField.ringOfIntegersComplexConj K).toRingEquiv B
-
-/-- A nonzero fractional ideal with scalar skew-Hermitian pairing valued perfectly
-in the inverse different and with the specified positive-imaginary CM type.
-The inverse different is the trace dual of the unit ideal over ℤ ⊂ ℚ. -/
-def IsSkewCMLine
-    (K : Type*) [Field K] [NumberField K] [IsCMField K]
-    (Φ : Set (K →+* ℂ))
-    (B : FractionalIdeal (nonZeroDivisors (𝓞 K)) K) (δ : K) : Prop :=
-  B ≠ 0 ∧ δ ≠ 0 ∧ IsCMField.complexConj K δ = -δ ∧
-    FractionalIdeal.spanSingleton (nonZeroDivisors (𝓞 K)) δ * B *
-        conjugateFractionalIdeal K B = FractionalIdeal.dual ℤ ℚ 1 ∧
-    ∀ τ : K →+* ℂ, τ ∈ Φ ↔ 0 < (τ δ).im
-
-/-- In an odd prime-power cyclotomic field, every CM type admits two perfect
-rank-one skew-Hermitian lines whose ideal-class product is the prescribed
-anti-conjugate class. The scalar a records equality modulo principal ideals.
-FGV, Proposition 4.7(i)–(ii), author copy pp. 27–29. -/
-theorem exists_cm_lines_with_ideal_product
-    (p n : ℕ) (hp : p.Prime) (hodd : p ≠ 2) (hn : 0 < n)
-    (K : Type*) [Field K] [NumberField K]
-    [IsCyclotomicExtension ({p ^ n} : Set ℕ) ℚ K] [IsCMField K]
-    (Φ : Set (K →+* ℂ))
-    (hΦ : ∀ τ : K →+* ℂ,
-      τ ∈ Φ ↔ τ.comp (IsCMField.complexConj K).toRingHom ∉ Φ)
-    (L : FractionalIdeal (nonZeroDivisors (𝓞 K)) K) (hL : L ≠ 0) :
-    ∃ (B₁ B₂ : FractionalIdeal (nonZeroDivisors (𝓞 K)) K) (δ₁ δ₂ a : K),
-      IsSkewCMLine K Φ B₁ δ₁ ∧ IsSkewCMLine K Φ B₂ δ₂ ∧ a ≠ 0 ∧
-      B₁ * B₂ = FractionalIdeal.spanSingleton (nonZeroDivisors (𝓞 K)) a *
-        (L * (conjugateFractionalIdeal K L)⁻¹) := by
   sorry
 
 /-! ## Layer 7: Continuous and locally split universal extensions -/

@@ -1,4 +1,5 @@
 import Mathlib
+import TauCeti.LinearAlgebra.Graded.FrobeniusDuality
 
 /-!
 # Étale duality, perverse decomposition and local traces: target signatures
@@ -11,7 +12,9 @@ The stated results are self-injectivity and finite-module biduality (§0.1), the
 heart theorem (§2.1), the finite-length splitting lemma underlying the perverse weight
 filtration (§5.4), and the similitude signs and graded Frobenius reciprocity of §§8.1–8.2.
 The latter include generalized-eigenspace multiplicities, reciprocal polynomials, the
-middle-degree signs and the global determinant relation, without semisimplicity.
+middle-degree signs and the global determinant relation, without semisimplicity. The
+Euler characteristic and the alternating Frobenius determinant of §8.2 are Tau Ceti's
+`TauCeti.gradedEulerChar` and `TauCeti.gradedDelta`.
 
 The geometric headlines require objects absent at the pins: bounded constructible étale
 coefficient categories and their six operations for Verdier/Poincaré duality and flat
@@ -123,18 +126,12 @@ end FormSimilitude
 
 section GradedReciprocity
 
-variable {E : Type u} [Field E]
+open TauCeti (gradedEulerChar gradedDelta)
 
-/-- The bounded Euler sum uses integer degrees, with no truncated natural subtraction. -/
-def gradedEulerChar (d : ℕ) (b : ℤ → ℕ) : ℤ :=
-  ∑ i ∈ Finset.Icc (0 : ℤ) (2 * (d : ℤ)), (-1 : ℤ) ^ i.toNat * (b i : ℤ)
+variable {E : Type u} [Field E]
 
 variable (H : ℤ → Type v) [∀ i, AddCommGroup (H i)] [∀ i, Module E (H i)]
   [∀ i, FiniteDimensional E (H i)]
-
-/-- The alternating product of Frobenius determinants, in the unit group. -/
-def gradedDelta (d : ℕ) (F : ∀ i, H i ≃ₗ[E] H i) : Eˣ :=
-  ∏ i ∈ Finset.Icc (0 : ℤ) (2 * (d : ℤ)), LinearEquiv.det (F i) ^ ((-1 : ℤ) ^ i.toNat)
 
 /-- The Frobenius polynomial `det(1 - t F)`, using the reverse of the characteristic
 polynomial of an automorphism. -/
