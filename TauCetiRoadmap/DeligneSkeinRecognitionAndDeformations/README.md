@@ -67,6 +67,9 @@ X⊗X → X⊗X⊗X⊗X* → X*⊗X⊗X → X.
 The first box bases have sizes 1,0,1,1: identity of 𝟙, empty basis,
 bent identity of X, bent vertex.
 
+Specialize the supplier's general presentation and CategoryTheory.Free,
+TauCeti.MonoidalIdeal and TauCeti.MonoidalQuotient to one self-dual generator
+and a rotational vertex; do not rebuild its linearization or quotient APIs.
 Construct free planar and ribbon trivalent diagram categories on natural
 number objects, with cyclic vertex orders, boundary flags, cups, caps and
 framed crossings. Give isotopy/coherence quotients, composition, tensor,
@@ -79,7 +82,8 @@ extensionality. Do not add nondegenerate trace pairings.
 pivotalRotate and right-dual APIs; Mathlib monoidal categories, Finsupp,
 Linear and finite bases.
 
-Source: [SS] §2.1, trivalent categories and trivalent functors.
+Source: [SS] §2.1, trivalent categories and trivalent functors. The native
+pivotal vocabulary follows Mathlib PR #42150 and the Tau Ceti implementation.
 
 ### 0.2 Integral rescaling autoequivalences
 
