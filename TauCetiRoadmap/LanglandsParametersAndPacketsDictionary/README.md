@@ -663,9 +663,11 @@ ReductiveGroupsPartII §§RG2.5.1–RG2.5.2.
 Define an L-parameter of G as a homomorphism `φ : L_F → ᴸG` that is continuous, lies over `W_F`
 (`pr ∘ φ` is the projection of `L_F`), sends every element of `W_F` to a semisimple element (§0.4),
 and whose restriction to `SL₂(ℂ)` is algebraic, that is induced by a morphism of algebraic groups
-`SL₂ → Ĝ` over `ℂ`; `Φ(G)` is the set of `Ĝ(ℂ)`-conjugacy classes, and for an inner twist `G'`
-of `G*` the subset `Φ(G') ⊂ Φ(G*)` consists of the `G'`-relevant classes (§2.4) (Haines, §4, p. 9;
-Gross–Reeder, §3.2, pp. 14–15; Borel, §8.2).
+`SL₂ → Ĝ` over `ℂ`; `Φ(ᴸG)` is the set of `Ĝ(ℂ)`-conjugacy classes of L-parameters, and for an
+inner twist `G'` of the quasi-split `G*`, `ᴸG'` being identified with `ᴸG*` (§1.1), the subset
+`Φ(G') ⊂ Φ(ᴸG*)` consists of the `G'`-relevant classes (§2.4); every parabolic being
+`G*`-relevant (§2.3), `Φ(G*) = Φ(ᴸG*)` (Haines, §4, p. 9; Gross–Reeder, §3.2, pp. 14–15;
+Borel, §8.2).
 
 - For nonarchimedean F the `Ĝ(ℂ)`-coordinate of φ is trivial on an open subgroup of `I_F`, so it
   takes finitely many values on `I_F`, because `Ĝ(ℂ)` has no small subgroups and inertia is
@@ -699,9 +701,10 @@ inertia, with `ρ(w)` semisimple for every w, and N a nilpotent element of `Lie 
 `Ad(ρ(w)) N = ‖w‖ N`, up to `Ĝ(ℂ)`-conjugacy; for an inner twist `G'` of the quasi-split `G*`, call
 `(ρ, N)` `G'`-relevant when every parabolic P of `ᴸG*` with a Levi subgroup `N_P(M°)` (§2.1) such
 that `ρ(W_F) ⊂ N_P(M°)` and `N ∈ Lie M°` is `G'`-relevant (§2.3). Prove that `φ ↦ (ρ, N)` with
-`ρ(w) = φ(w, d(w))` and `N = dφ(e)` is a bijection from `Φ(G)` onto the classes of Weil–Deligne
-parameters, under which φ is `G'`-relevant exactly when `(ρ, N)` is (Gross–Reeder, §2.1,
-Lemma 2.1, p. 9, and Proposition 2.2, p. 10).
+`ρ(w) = φ(w, d(w))` and `N = dφ(e)` is a bijection from `Φ(ᴸG)` onto the classes of Weil–Deligne
+parameters, under which φ is `G'`-relevant exactly when `(ρ, N)` is, so that it restricts to a
+bijection from `Φ(G')` onto the classes of `G'`-relevant Weil–Deligne parameters (Gross–Reeder,
+§2.1, Lemma 2.1, p. 9, and Proposition 2.2, p. 10).
 
 - Proof route: apply Gross–Reeder's Proposition 2.2 to the complex group `ᴸG_K` with identity
   component Ĝ; its geometric Frobenius `Fr` with `|Fr| = q⁻¹` is the inverse of the arithmetic one,
@@ -730,6 +733,11 @@ Lemma 2.1, p. 9, and Proposition 2.2, p. 10).
   `|w| = q^{−deg w}`.
 - After an isomorphism `ℂ ≅ ℚ̄_ℓ`, `(ρ, N)` is a Weil–Deligne parameter of LanglandsParameterStacks
   §1.13: for a geometric Frobenius σ, `Ad(ρ(σ)) N = q⁻¹ N`.
+- The unrestricted bijection starts from `Φ(ᴸG)`, not from `Φ(G')`. For `D^×` over a p-adic field
+  the Weil–Deligne parameter `(1 ⊕ 1, 0)` comes from the trivial parameter, which lies in
+  `Φ(ᴸG)`; its image lies in the diagonal torus `T̂ × W_F`, a Levi subgroup of the Borel subgroup
+  `B̂ × W_F`, which is not `D^×`-relevant (§2.3), so it is not in `Φ(D^×)`, and `(1 ⊕ 1, 0)` is not
+  `D^×`-relevant.
 
 ### 3.3 Weil parameters and Galois parameters with general coefficients
 
@@ -796,6 +804,10 @@ inner forms vs isocrystals*, §4, p. 13).
   (after Gross–Reeder, §3.2, p. 15, who assume the maximal central torus of G anisotropic and use
   the full centralizer); then `S♮_φ = S_φ`, the fixed points of `Ad ∘ φ` in `Ĝ_sc` being
   finite (Hansen–Kaletha–Weinstein, §2.3, p. 12).
+- For nonarchimedean F, φ is called supercuspidal when it is discrete and trivial on `SL₂(ℂ)`. The
+  name follows Gross–Reeder's Conjecture 7.1(4), p. 49 (stated for G whose maximal central torus is
+  anisotropic): the discrete series representations with a given discrete parameter should all be
+  supercuspidal exactly when that parameter is trivial on `SL₂(ℂ)`.
 
 *Needs:* §3.1; §1.9; ReductiveGroups §§3.1, 3.3, 3.5 (closed subgroups, quotients, identity
 component and component group); ReductiveGroupsPartII §RG2.5.2 (*dual-centre-and-fundamental-group*,
@@ -816,6 +828,10 @@ component and component group); ReductiveGroupsPartII §RG2.5.2 (*dual-centre-an
   and `S̄_φ = 1`; for `G = SL₃` (Ĝ = `PGL₃(ℂ)`) both are trivial. For split G these are the raw
   and fixed-split groups of ExceptionalThetaCorrespondencesForG2 §0.8, and for quasi-split classical
   groups `S̄_φ` is the group `S_ϱ` of ModularityAndLanglandsExtensions §3.13.
+- For `GLₙ` over a p-adic field the supercuspidal parameters are the irreducible n-dimensional
+  representations of `W_F`, with trivial `SL₂(ℂ)` part. The principal parameter is discrete, its
+  centralizer being the centre, but not supercuspidal; for characters χ, χ' of `W_F`, `χ ⊕ χ'` is
+  trivial on `SL₂(ℂ)` but not discrete, its image lying in the diagonal torus.
 
 ### 4.2 Tempered and essentially tempered parameters
 
@@ -900,13 +916,26 @@ under isomorphisms `(t₁, π) ↦ (t₂, π ∘ f⁻¹)` and such that `LL(t, �
 Conjecture 4.0.1, p. 9; Kaletha, *Rigid inner forms*, §5.4, pp. 41–42; Gan–Gross–Prasad, §9, p. 30).
 Being the fibres of `LL(t, ·)`, the packets `Π_φ(t)` partition `Irr(G_t(F))`.
 
+For `G*` alone the definition has a variant modulo outer automorphisms. Let Θ be a finite group of
+automorphisms of `G*` over F that preserve an F-pinning. Each θ ∈ Θ acts on `Ψ₀(G*)` commuting with
+`μ_G`, so it gives a pinned automorphism `θ̂` of Ĝ commuting with `μ̂_G` and the automorphism
+`(g, w) ↦ (θ̂(g), w)` of `ᴸG*` over `W_F` (ReductiveGroupsPartII §RG2.5.1, *dual-based-root-datum*
+and *pinned-automorphisms*); Θ acts on `Irr(G*(F))` by `π ↦ π ∘ θ⁻¹` and on `Φ(G*)` by
+`φ ↦ θ̂ ∘ φ`. A local Langlands assignment for `G*` modulo Θ is a function from the Θ-orbits in
+`Irr(G*(F))` to the Θ-orbits in `Φ(G*)`, its packets being sets of Θ-orbits; for trivial Θ it is an
+assignment for `G*` alone. For quasi-split `SO_{2n}` the classifications are stated modulo the Θ of
+order 2 generated by conjugation by an element of `O_{2n}(F)` of determinant −1 preserving the
+pinning; its `θ̂` is conjugation by an element of `O_{2n}(ℂ)` of determinant −1, so the Θ-orbits in
+`Φ(G*)` are the `O_{2n}(ℂ)`-orbits (Arthur, outline §1, pp. 2–3).
+
 - `Π_φ(t)` is empty when φ is not `G_t`-relevant.
 - For pure, extended pure and rigid 𝒯 every automorphism of t is conjugation by `G_t(F)` (§§1.2,
   1.3, 1.5, 1.7), so `Π_φ(t)` depends only on the class of t; for bare inner twists the outer
   action of `G_t,ad(F)` can permute `Irr(G_t(F))`.
 
 *Needs:* §3.1; §2.4; Layer 1; SmoothRepresentationsOfLocalGroups SR.0.4;
-AutomorphicFormsOnReductiveGroups §2.4.
+AutomorphicFormsOnReductiveGroups §2.4; ReductiveGroupsPartII §RG2.5.1 (*dual-based-root-datum*,
+*pinned-automorphisms*); ReductiveGroups §7.2.
 
 **Checks.**
 
@@ -921,8 +950,10 @@ AutomorphicFormsOnReductiveGroups §2.4.
 ### 5.3 Enhancements and Whittaker normalization
 
 Define an enhancement of an assignment at φ as an injective map ι: (a) for G alone, from the packet
-`Π_φ(G*)` of the quasi-split group to `Irr(S̄_φ)`; and from `Π_φ` to: (b) `Irr(π₀(S_φ))` for pure
-𝒯, the image of `π₀(Z(Ĝ)^Γ)` acting on `ι(t, π)` through the character of §1.9 of t; (c) the
+`Π_φ(G*)` of the quasi-split group to `Irr(S̄_φ)` (for an assignment modulo Θ, §5.2, from its
+packet of Θ-orbits over the orbit of φ, φ being a chosen representative); and from `Π_φ` to:
+(b) `Irr(π₀(S_φ))` for pure 𝒯, the image of `π₀(Z(Ĝ)^Γ)` acting on `ι(t, π)` through the
+character of §1.9 of t; (c) the
 irreducible algebraic representations of `S♮_φ` for extended pure 𝒯, whose restriction to
 `Z(Ĝ)^Γ` is `λ_b`-isotypic; (d) `Irr(π₀(S⁺_φ))` for rigid 𝒯 realized by Z, with
 central character on `π₀(Z(Ĝ̄)⁺)` given by §1.9. It is Whittaker-normalized for a Whittaker datum 𝔴
@@ -953,8 +984,12 @@ diagram (5.7), p. 41; Kaletha, *Rigid inner forms vs isocrystals*, §4, p. 13; G
   `Z = μ₂`, to the nontrivial character of `π₀(S⁺_φ) = μ₂` (type (d)): reading every `GLₙ`
   enhancement as trivial would reject both.
 - For quasi-split classical groups over p-adic fields an enhancement of type (a) is a pair
-  `(ϱ, χ_ϱ)` of ModularityAndLanglandsExtensions §3.13; for split G, type (a) agrees with the
-  enhancements of ExceptionalThetaCorrespondencesForG2 §0.8.
+  `(ϱ, χ_ϱ)` of ModularityAndLanglandsExtensions §3.13, for even special orthogonal groups of an
+  assignment modulo the Θ of order 2 of §5.2, whose orbits §3.13 retains. For split
+  `SO₂ ≅ GL₁`, θ acts by `χ ↦ χ⁻¹` on the characters of `Fˣ` and of `W_F`, and §3.13 gives the
+  parameters as `Hom(Fˣ, ℂˣ)/(χ ∼ χ⁻¹)`; for `χ² ≠ 1` the classes of χ and `χ⁻¹` in `Φ(SO₂)` differ
+  (§6.2), so an assignment with trivial Θ would have to tell apart what §3.13 identifies. For split
+  G, type (a) agrees with the enhancements of ExceptionalThetaCorrespondencesForG2 §0.8.
 - Non-example: type (a) cannot label inner forms. For the `SL₂` Klein-four parameter,
   `S̄_φ = (ℤ/2)²` has four characters, which a bijective enhancement of type (a) uses up on the
   members on `SL₂(F)`; the member on `SL₁(D)` receives in type (d) the two-dimensional
@@ -967,7 +1002,7 @@ The `SL₂` Klein-four parameter (packets 4 and 1) and `GLₙ` (singletons) test
 ### Dependencies
 
 Layers 1–4; SmoothRepresentationsOfLocalGroups SR.0.4, SR.2.3; AutomorphicFormsOnReductiveGroups
-§§2.4, 2.6–2.7.
+§§2.4, 2.6–2.7; ReductiveGroupsPartII §RG2.5.1; ReductiveGroups §7.2.
 
 ## Layer 6: local Arthur parameters
 
@@ -1002,18 +1037,48 @@ outline §1, pp. 3–5; Mok, §2.2, (2.2.9)–(2.2.10), pp. 14–15).
 Define `S_ψ = Cent(ψ, Ĝ)`, `S̄_ψ = π₀(S_ψ / Z(Ĝ)^Γ)` and `s_ψ = ψ(1, −1)` with −1 in the second
 `SL₂(ℂ)`; for a quasi-split symplectic or special orthogonal group with its standard embedding
 `ᴸG → GL_N(ℂ)`, which factors through Ĝ when G is split and lands in `O_{2n}(ℂ)` for quasi-split
-`SO_{2n}`, composition defines a map from `Ψ(G)` to self-dual parameters of `GL_N`, injective on
+`SO_{2n}`, composition defines a map from `Ψ⁺(G)` to self-dual parameters of `GL_N`, injective on
 `Ĝ(ℂ)`-classes for `Sp_{2n}` and `SO_{2n+1}` and on `O_{2n}(ℂ)`-classes for `SO_{2n}` (Arthur,
 outline §1, pp. 2–4, and §4, pp. 10–12; Gan–Gross–Prasad, §8, p. 26).
+
+For unitary groups the standard embedding is replaced by restriction to `L_E`. Let `E/F` be a
+separable quadratic extension, `s ∈ W_F ∖ W_E`, and `G = U_{E/F}(N)` the quasi-split unitary group
+(Ĝ = `GL_N`, s acting by the involution `g ↦ J (gᵗ)⁻¹ J⁻¹` of ReductiveGroupsPartII §RG2.5.1, check
+*galoisAction_unitary*). For `ψ ∈ Ψ⁺(G)` let `ψ_E` be its restriction to the normal subgroup
+`L_E × SL₂(ℂ)` of index 2, which lands in `GL_N(ℂ) × W_E`, followed by the projection to `GL_N(ℂ)`.
+Call a semisimple representation ρ of `L_E × SL₂(ℂ)` on a space V conjugate self-dual of sign
+`b = ±1` if V carries a nondegenerate bilinear form B with `B(ρ(x)u, ρ(sxs⁻¹)v) = B(u, v)` for all x
+and `B(v, u) = b·B(u, ρ(s²)v)`, the conjugate `sxs⁻¹` being taken in `L_F × SL₂(ℂ)`; the notion does
+not depend on s (Gan–Gross–Prasad, §3, pp. 10–11). Prove that `ψ ↦ ψ_E` is a bijection from `Ψ⁺(G)`
+onto the isomorphism classes of N-dimensional conjugate self-dual representations of sign
+`(−1)^{N−1}`, carrying `Ψ(G)` onto those bounded on `W_E` and the elements trivial on the second
+`SL₂(ℂ)`, which are the L-parameters, onto those trivial on it; and, for κ = ±1 and a unitary
+character `χ_κ` of `Eˣ` restricting to `ω_{E/F}^{(1−κ)/2}` on `Fˣ`, read on `W_E` by class field
+theory, that `ψ ↦ ψ_E ⊗ χ_κ` is a bijection onto those of sign `(−1)^{N−1}κ`. Prove that `S_ψ` is
+isomorphic to the group of automorphisms of `ψ_E` preserving a form B as above, a group which up to
+isomorphism does not depend on B: writing `ψ_E = ⊕ m_i M_i ⊕ ⊕ 2n_j N_j ⊕ ⊕ p_k (P_k ⊕ (P_k^s)^∨)`
+with `M_i` irreducible conjugate self-dual of sign `(−1)^{N−1}`, `N_j` irreducible conjugate
+self-dual of the opposite sign and `P_k` irreducible with `P_k^s ≇ P_k^∨` (`P^s` being P composed
+with conjugation by s), `S_ψ ≅ ∏ O(m_i, ℂ) × ∏ Sp(2n_j, ℂ) × ∏ GL(p_k, ℂ)`, so
+`π₀(S_ψ) ≅ (ℤ/2)^r` with a basis `a_1, …, a_r` coming from the factors `O(m_i, ℂ)`, and `S̄_ψ` is its
+quotient by the image `Σ_i m_i a_i` of `−1 ∈ Z(Ĝ)^Γ = {±1}` (Gan–Gross–Prasad, Theorem 8.1,
+pp. 26–29, and §4, pp. 13–14; Mok, (2.1.5), p. 8, Lemma 2.2.1, p. 12, and p. 14 for Arthur
+parameters).
 
 - `s_ψ` is central in `S_ψ`; for split `SO_{2n}`, each `O_{2n}(ℂ)`-class contains one or two
   `Ĝ(ℂ)`-classes.
 
-*Needs:* §6.1; §4.1; ReductiveGroups §9B.6 (orthogonal groups).
+*Needs:* §6.1; §4.1; ReductiveGroups §9B.6 (orthogonal groups); ReductiveGroupsPartII §RG2.5.1
+(*galois-action-on-dual-group*, check *galoisAction_unitary*).
 
 **Checks.**
 
 - For `GLₙ`, `S̄_ψ` is trivial.
+- For `N = 1`, `U(1)` is the norm-one torus `E¹`, and restriction identifies `Φ(U(1))` with the
+  characters of `Eˣ` trivial on `Fˣ`, the conjugate orthogonal ones (Gan–Gross–Prasad, Lemma 3.4,
+  p. 12), which are the characters of `Eˣ/Fˣ ≅ E¹`; here `S_φ = O(1, ℂ) = {±1}` and `S̄_φ = 1`. The
+  sign `(−1)^N` would give instead the characters restricting to `ω_{E/F}` on `Fˣ`, which are not
+  characters of `Eˣ/Fˣ`.
 - For split `SO₂ ≅ GL₁` and ψ a character χ with `χ² ≠ 1`, the classes of χ and of its composite
   `χ⁻¹` with the outer automorphism differ (Ĝ is commutative), and the `O₂(ℂ)`-class contains both;
   for `χ² = 1` the two coincide.
@@ -1024,7 +1089,7 @@ The principal Arthur parameter of `GLₙ` and parameters of `SO_{2n}` test the l
 
 ### Dependencies
 
-Layers 3 and 4; ReductiveGroups §9B.6.
+Layers 3 and 4; ReductiveGroups §9B.6; ReductiveGroupsPartII §RG2.5.1.
 
 ## Layer 7: formal global Arthur parameters of quasi-split classical groups
 
@@ -1039,12 +1104,17 @@ distinct simple parameters with multiplicities `ℓ_i ≥ 1` and `Σ ℓ_i m_i b
 stable under `μ ↦ μ^∨` (resp. `μ ↦ (μ^c)^∨`), constituents being permuted by an involution
 `i ↦ i*` with `ℓ_i = ℓ_{i*}`; and the elliptic parameters as those with `i* = i` and `ℓ_i = 1` for
 all i (Mok, §2.3, pp. 15–17; Arthur, *The endoscopic classification*, §1.4 of the monograph).
+The isobaric representation of `ψ = ⊞ ℓ_i (μ_i ⊠ ν_{b_i})` is the automorphic representation
+`π_ψ = ⊞_i ℓ_i ⊞_{j=0}^{b_i−1} μ_i |det|^{(b_i−1)/2−j}` of `GL_N(𝔸_F)` (resp. `GL_N(𝔸_E)`), the
+isobaric sum of AutomorphicLFunctionsAndLocalFactors §AL.R.4 (Mok, §2.3, (2.3.1), p. 15, and
+p. 16).
 
 - A non-self-dual constituent occurs together with its dual, with equal multiplicity.
 - A formal parameter is determined by its family of Satake classes at almost all places (of E in
-  the unitary case), the class of `⊞ ℓ_i (μ_i ⊠ ν_{b_i})` at an unramified place being the direct
-  sum over i of `ℓ_i` copies of `c_v(μ_i) ⊗ ν_{b_i}(diag(q_v^{1/2}, q_v^{−1/2}))`: strong multiplicity one for
-  isobaric sums recovers the multiset of the twists `μ_i |det|^{(b_i−1)/2−j}`, `0 ≤ j < b_i`, and
+  the unitary case), the class of `⊞ ℓ_i (μ_i ⊠ ν_{b_i})` at an unramified place being the Satake
+  class of `π_ψ` (§AL.R.4), the direct sum over i of `ℓ_i` copies of
+  `c_v(μ_i) ⊗ ν_{b_i}(diag(q_v^{1/2}, q_v^{−1/2}))`: strong multiplicity one for isobaric sums
+  recovers the multiset of the twists `μ_i |det|^{(b_i−1)/2−j}`, `0 ≤ j < b_i`, and
   the twists of one unitary μ split uniquely into such strings, by removing from the largest
   exponent e the string of length `2e + 1` (Mok, §2.3, (2.3.6), p. 18).
 
@@ -1055,15 +1125,16 @@ one for isobaric sums).
 **Checks.**
 
 - For `N = 1`, `Ψ(1)` is the set of unitary Hecke characters; in the self-dual case `Ψ̃(1)` is the
-  set of its quadratic ones, and in the unitary case the set of characters χ of `𝔸_Eˣ/Eˣ` with
-  `χ χ^c = 1`, which need not be quadratic.
+  set of those with `χ² = 1`, the trivial character included, and in the unitary case the set of
+  characters χ of `𝔸_Eˣ/Eˣ` with `χ χ^c = 1`, which need not satisfy `χ² = 1`.
 - `μ ⊞ μ^∨ ⊞ 1` with μ a non-self-dual cuspidal representation of `GLₙ` lies in `Ψ̃(2n+1)` and is not
   elliptic.
 
 ### 7.2 Global Arthur parameters of a quasi-split classical group
 
 For G one of split `SO_{2n+1}` (Ĝ = `Sp_{2n}`), `Sp_{2n}` (Ĝ = `SO_{2n+1}`), quasi-split
-`SO_{2n}` attached to a quadratic character η (Ĝ = `SO_{2n}`), or the quasi-split unitary group
+`SO_{2n}` attached to an idele class character η with `η² = 1`, split for `η = 1` (Ĝ = `SO_{2n}`),
+or the quasi-split unitary group
 `U_{E/F}(N)` (Ĝ = `GL_N`) together with a sign `κ ∈ {±1}` and the L-embedding
 `ᴸU_{E/F}(N) → ᴸ(Res_{E/F} GL_N)` attached to a unitary Hecke character `χ_κ` of `𝔸_Eˣ/Eˣ` whose
 restriction to `𝔸_Fˣ` is `ω_{E/F}^{(1−κ)/2}` (Mok, (2.1.6), p. 8, and (2.1.9), p. 9), define
@@ -1083,6 +1154,10 @@ outline §2, p. 7, and §4, p. 10; Arthur, *The endoscopic classification*, §1.
   condition): a self-dual representation preserves a form of a given sign exactly when its
   irreducible self-dual constituents of the opposite sign have even multiplicity
   (Gan–Gross–Prasad, §§3–4, pp. 7–14).
+- For `SO_{2n}` an element of `Ψ(G)` is a formal sum of constituents on general linear groups,
+  which conjugation by `O_{2n}(ℂ)` leaves unchanged: `Ψ(G)` is already the quotient by the outer
+  automorphism, the global counterpart of the Θ-orbits of §5.2 for the Θ of order 2, and the
+  localizations of its elements are Θ-orbits (§7.3) (Arthur, outline §1, pp. 2–3, and §2, p. 6).
 
 The sign of a conjugate self-dual cuspidal representation. Let μ be a unitary cuspidal automorphic
 representation of `GL_m(𝔸_E)`, S a finite set of places of F containing the archimedean places and
@@ -1152,10 +1227,11 @@ places).
 **Checks.**
 
 - For split `SO_{2n+1}`, `1 ⊠ ν_{2n}` lies in `Ψ(G)` (orthogonal times symplectic is symplectic),
-  and `(1 ⊠ ν_{2n−1}) ⊞ 1` does not (two orthogonal constituents of multiplicity one).
+  and for `n ≥ 2`, `(1 ⊠ ν_{2n−1}) ⊞ 1` does not (two orthogonal constituents of multiplicity one);
+  for `n = 1` the two constituents coincide and the sum is `2·(1 ⊠ ν₁)`, which lies in `Ψ(G)`.
 - For `Sp_{2n}`, `μ ⊞ μ^∨ ⊞ 1` with μ non-self-dual lies in `Ψ(G)` and is not discrete.
-- For `SO₃ ≅ PGL₂`, `2·(χ ⊠ ν₁)` with χ quadratic lies in `Ψ(G)` but not in `Ψ₂(G)`, while
-  `(χ ⊠ ν₁) ⊞ (χ' ⊠ ν₁)` with distinct quadratic χ, χ' does not lie in `Ψ(G)`.
+- For `SO₃ ≅ PGL₂`, `2·(χ ⊠ ν₁)` with `χ² = 1` lies in `Ψ(G)` but not in `Ψ₂(G)`, while
+  `(χ ⊠ ν₁) ⊞ (χ' ⊠ ν₁)` with distinct χ, χ' of square 1 does not lie in `Ψ(G)`.
 - For the symplectic and special orthogonal groups the parameters of `Ψ₂(G)` are the discrete
   parameters of ModularityAndLanglandsExtensions §3.8; for unitary groups they are those of
   EndoscopicTransferAndUnitaryTraceComparison §11.0e. The larger set of multiplicity-free
@@ -1188,11 +1264,32 @@ infinite places) the localization is the family `(ψ_v^∨)`.
 - For `ψ ∈ Ψ(G)`, `ψ_v` factors through `ᴸG_v` (in the unitary case through the localization of
   the L-embedding of §7.2) once the local parameters of the self-dual
   constituents have the type of the constituent, which the classifications of
-  EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e and §§11.0g–11.0h supply.
+  EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e and §§11.0g–11.0h supply. By §6.2 the
+  factorization is unique up to `Ĝ(ℂ)`-conjugacy, and up to `O_{2n}(ℂ)`-conjugacy for `SO_{2n}`, so
+  ψ_v defines an element of `Ψ⁺(G_v)`, for `SO_{2n}` an orbit in `Ψ⁺(G_v)` of the Θ of order 2 of
+  §5.2, acting by `ψ ↦ θ̂ ∘ ψ` as on `Φ(G_v)`.
+- The localizations are the parameters of the isobaric representation `π_ψ` of §7.1. Defining
+  `ψ_w` by the same formula at every place w of F (of E in the unitary case), prove that the
+  parameter attached to the local component `π_{ψ,w}` as in the localization, `rec(π_{ψ,w})`
+  converted by §3.2 at finite w and `recGL(π_{ψ,w})^∨` at infinite w, is `φ_{ψ_w}` (§6.1).
+  The local component is the irreducible
+  representation whose Langlands data is the union of those of the twists
+  `μ_{i,w} |det|^{(b_i−1)/2−j}`, each taken `ℓ_i` times (AutomorphicLFunctionsAndLocalFactors
+  §AL.R.4, whose quotient is specified by the local Langlands classification). Both `rec` and `recGL`
+  send it to the direct sum of the parameters of these twists: at finite w by
+  EndoscopicTransferAndUnitaryTraceComparison §10.26, which forms the parameter of a Langlands
+  quotient block by block, and §10.30, which identifies that parameter with the classical
+  correspondence in the geometric normalization, transported by inversion as in
+  SmoothRepresentationsOfLocalGroups SR.5.2; at infinite w by the construction of `recGL` through
+  normalized induction and Langlands quotients (AutomorphicFormsOnReductiveGroups §2.5). Twisting
+  by `|det|^e` multiplies `rec(·)` and `recGL(·)^∨` by `‖·‖^{−e}` (§0.1, and the twist Check of
+  AutomorphicFormsOnReductiveGroups §2.5), and the exponents
+  `(b−1)/2 − j`, `0 ≤ j < b`, being symmetric about 0, `⊕_j ‖·‖^{−((b−1)/2−j)} = ν_b(d(·))`; the sum
+  is `⊕ ℓ_i φ_{μ_{i,w}} ⊗ ν_{b_i}(d(·)) = φ_{ψ_w}`.
 
-*Needs:* §7.2; §6.1; §3.2; §0.1; SmoothRepresentationsOfLocalGroups SR.5.2;
-AutomorphicFormsOnReductiveGroups §2.5; EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e,
-§§11.0g–11.0h.
+*Needs:* §7.2; §7.1; §6.1; §6.2; §5.2; §3.2; §0.1; SmoothRepresentationsOfLocalGroups SR.5.2;
+AutomorphicFormsOnReductiveGroups §2.5; AutomorphicLFunctionsAndLocalFactors §AL.R.4;
+EndoscopicTransferAndUnitaryTraceComparison §§10.26, 10.30, §§11.0d–11.0e, §§11.0g–11.0h.
 
 **Checks.**
 
@@ -1212,6 +1309,14 @@ AutomorphicFormsOnReductiveGroups §2.5; EndoscopicTransferAndUnitaryTraceCompar
   `χ_∞(z) = (z/z̄)^k`, `k ≠ 0`, the localization at the infinite place is `(z/z̄)^{−k}` on
   `W_ℂ = ℂˣ`, while `recGL(χ_∞) = (z/z̄)^k`; the two differ, `ψ_v^∨ ≅ ψ_v^c` being in general
   not `ψ_v`.
+- For `ψ = 1 ⊠ ν₂` over `ℚ`, an element of `Ψ(SO₃)`, `π_ψ = |det|^{1/2} ⊞ |det|^{−1/2}` is the
+  trivial representation of `GL₂(𝔸_ℚ)`. At a prime p the trivial representation is the Langlands
+  quotient of `Ind(|·|^{1/2} ⊗ |·|^{−1/2})`, and `rec` sends it to `‖·‖^{1/2} ⊕ ‖·‖^{−1/2}` with
+  `N = 0`, which is `φ_{ψ_p}`; the Steinberg representation, the other constituent, has the same
+  restriction to `W_{ℚ_p}` with `N ≠ 0`, that is the parameter `ν₂` on the first `SL₂(ℂ)`, which is
+  not `φ_{ψ_p}`. At the infinite place `recGL` of the trivial representation is
+  `|N(·)|^{1/2} ⊕ |N(·)|^{−1/2} = ‖·‖^{1/2} ⊕ ‖·‖^{−1/2}` (AutomorphicFormsOnReductiveGroups §2.5),
+  its own contragredient, which is `φ_{ψ_∞}`.
 
 ### Examples
 
@@ -1223,7 +1328,7 @@ Layer 6; AutomorphicFormsOnReductiveGroups §§2.5, 3.2, 4.2; AutomorphicLFuncti
 §§AL.R.4, AL.3.3.8, AL.3.4.2, AL.3.6.1, AL.3.6.3, AL.3.7.2, AL.4.1.2 and AL.4.1.3;
 AutomorphicSpectralTheory
 §§1.2–1.15a, 2.4 and 2.5; ModularityAndLanglandsExtensions §3.4;
-EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g–11.0h;
+EndoscopicTransferAndUnitaryTraceComparison §§10.26, 10.30, 11.0d–11.0e, 11.0g–11.0h;
 SmoothRepresentationsOfLocalGroups SR.5.2.
 
 ## Downstream consumers
@@ -1240,11 +1345,13 @@ L-groups along inner twists, pure, extended pure and rigid inner twists over loc
 archimedean Kottwitz set, Kaletha's group u with its canonical class, and the duality for rigid
 inner twists (Layer 1); parabolic subgroups of the L-group and relevance (Layer 2); L-parameters,
 their Weil–Deligne form and coefficient-general Weil and Galois parameters (Layer 3); centralizers,
-the four component groups and temperedness (Layer 4); Whittaker data as conjugacy classes over
-every local field, with genericity over archimedean fields, assignments, L-packets and
-enhancements (Layer 5); local Arthur parameters (Layer 6); and formal
-global Arthur parameters of quasi-split classical groups with their localizations, and the sign of
-a conjugate self-dual cuspidal representation (Layer 7).
+the four component groups, discrete and supercuspidal parameters and temperedness (Layer 4);
+Whittaker data as conjugacy classes over every local field, with genericity over archimedean
+fields, assignments, also modulo pinned outer automorphisms, L-packets and enhancements (Layer 5);
+local Arthur parameters, with those of unitary groups as conjugate self-dual representations
+(Layer 6); and formal global Arthur parameters of quasi-split classical groups with their isobaric
+representations and localizations, and the sign of a conjugate self-dual cuspidal representation
+(Layer 7).
 
 It leaves to named roadmaps:
 
@@ -1318,7 +1425,9 @@ assumed as at the pin.
 ### From TauCetiRoadmap.ReductiveGroupsPartII
 
 §RG2.5.1 (*dual-based-root-datum*, *langlands-dual-group*, *galois-action-on-dual-group*: Ĝ over
-`ℤ` with pinned Galois action of finite image), §RG2.5.2 (*l-group* in its Galois, finite and Weil
+`ℤ` with pinned Galois action of finite image, with its unitary check *galoisAction_unitary* in
+§6.2; *pinned-automorphisms*, with *dual-based-root-datum*, for the dual θ̂ of a pinned
+automorphism in §5.2), §RG2.5.2 (*l-group* in its Galois, finite and Weil
 forms, *l-group-change-of-pinning*, *dual-centre-and-fundamental-group*, *l-group-levi-subgroup*,
 *dual-isogenies-and-products*), §RG2.1.1 (*steinberg-quasi-split*), §RG2.1.2 (root subgroups),
 §RG2.1.5 (`π₁(G)`). The construction of RG2.5 uses only the Galois group of the base field and is
@@ -1351,12 +1460,15 @@ descend the standard parabolic of a Galois-stable type from `F^sep` to F.
 
 §1.1 (nonabelian `H¹` of a profinite group with twisting), §1.2 (Tate–Nakayama for tori over local
 fields of characteristic 0), §1.9 (abelianization, and surjectivity from a fundamental torus),
-§1.11 (Kottwitz's map), §§11.0d–11.0e and §§11.0g–11.0h (classifications used in §7.3), and
-§11.0e (agreement Check of §7.2).
+§1.11 (Kottwitz's map), §10.26 (the parameter of a Langlands quotient formed block by block) and
+§10.30 (its identification with the classical correspondence), in §7.3, §§11.0d–11.0e and
+§§11.0g–11.0h (classifications used in §7.3), and §11.0e (agreement Check of §7.2).
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-§AL.R.4 (isobaric sums) and §AL.3.7.2 (strong multiplicity one for isobaric sums), in §7.1;
+§AL.R.4 (isobaric sums of cuspidal representations with norm twists, as Langlands quotients, and
+their Satake polynomials) and §AL.3.7.2 (strong multiplicity one for isobaric sums), in §§7.1
+and 7.3;
 §AL.4.1.3 (*Asai factors over a quadratic extension*), in §7.2: for a quadratic extension `E/F` of
 number fields and a unitary cuspidal representation μ of `GL_m(𝔸_E)`, the unramified Asai factors
 `L_v(s, μ, As^±)` and the factorization `L^S(s, μ × μ^c) = L^S(s, μ, As⁺) L^S(s, μ, As⁻)` of Euler
@@ -1404,7 +1516,8 @@ Whittaker data and Whittaker functionals over nonarchimedean fields), SR.5.2 (*w
 
 ### From TauCetiRoadmap.AutomorphicFormsOnReductiveGroups
 
-§2.4 (`IrrAdmissible`), §2.5 (`recGL`, commuting with contragredients), §§2.6–2.7
+§2.4 (`IrrAdmissible`), §2.5 (`recGL`, commuting with contragredients and character twists and
+constructed through normalized induction and Langlands quotients), §§2.6–2.7
 (`HasWhittakerModel`, Casselman–Wallach globalization), §§3.2, 4.2 (automorphic and cuspidal
 representations).
 
