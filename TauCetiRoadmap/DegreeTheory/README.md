@@ -254,9 +254,16 @@ Prove:
   with `b′ = d = b ⊔ 0′`. A finite-extension construction computable from `d` decides `Φ_e^B(e)`
   at stage `e` (asking `∅′` whether some extension makes it converge) and codes `d` into `B` along
   the way;
-- **Shoenfield jump inversion** (Shore, Thm 5.3.5, p. 45): for every `Σ⁰₂` set `J ≥_T ∅′` there is
-  `B ≤_T ∅′` with `B′ ≡_T J`. The construction is computable from `∅′` and builds `B` by finite
-  extensions that follow a `∅′`-computable approximation to `J` (Limit Lemma relative to `∅′`).
+- **Shoenfield jump inversion** (Shore, Thm 5.3.5, pp. 45–46): for every set `J` that is c.e. in
+  `∅′` (that is, `Σ⁰₂`) with `∅′ ≤_T J` there is `B ≤_T ∅′` with `B′ ≡_T J`. The construction is
+  computable from `∅′` and follows a `∅′`-computable *enumeration* `J_s` of `J` (Post's theorem,
+  ComputabilityTheory §3.2): column `e` of `B` is filled with `1`s while `e ∈ J_s` and with `0`s
+  otherwise, and `Φ_e^B(e)` is made to converge when a finite extension respecting these columns
+  allows it. `J ≤_T B′`, since column `e` of `B` is cofinite iff `e ∈ J` (Limit Lemma relative to
+  `B`, ComputabilityTheory §4.3). `B′ ≤_T J`: `J` knows `J ↾ (e + 1)` and computes `∅′`, so it
+  finds a stage after which the enumeration no longer changes below `e + 1`, and from that stage on
+  the construction decides `Φ_e^B(e)`. This step uses that the enumeration is monotone: an
+  arbitrary `∅′`-computable approximation to `J` has no stage after which `J` can see it settle.
 
 *Needs:* §§0.2, 1.1; ComputabilityTheory §§3.2, 4.3.
 
@@ -264,6 +271,9 @@ Prove:
 
 - The hypothesis `J ≥_T ∅′` cannot be dropped in Shoenfield's theorem: the jump of every set is
   above `∅′`.
+- `Σ⁰₂` cannot be weakened to `Δ⁰₃`: relativizing Shore's Exercise 5.3.4 to `∅′` gives a degree
+  between `0′` and `0″` containing no set c.e. in `∅′`, while the jump of any `B ≤_T ∅′` is c.e.
+  in `∅′`. A route through an arbitrary `∅′`-computable approximation would apply to such a degree.
 
 ### Examples
 
