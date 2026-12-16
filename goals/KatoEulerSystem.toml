@@ -1,0 +1,6 @@
+description = "Construct Kato’s Euler system for modular newforms, prove its explicit reciprocity law, and prove Kato’s cyclotomic ordinary Selmer divisibility in terms of the p-adic L-function, using Perrin-Riou’s regulator."
+assignable = true
+
+[[root]]
+roadmap = "KatoEulerSystems"
+sections = ["7.3a"]

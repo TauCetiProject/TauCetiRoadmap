@@ -131,6 +131,10 @@ an umbrella's included, starts a slug with the roadmap's id, which archival keep
   order, and no worker takes items from it. Much of what its sections ask is already in the
   library, and nothing yet records that per section.
 
+- **KatoEulerSystem** (`KatoEulerSystem.toml`, list `KatoEulerSystem-items.md`): the construction
+  and explicit reciprocity law for Kato’s Euler system, through the ordinary Selmer divisibility
+  with the p-adic L-function in KatoEulerSystems §7.3a.
+
 ## What a section asks for
 
 `python3 .github/scripts/gen_goals.py --material KEY [--at REV | --worktree]` prints, as one JSON
