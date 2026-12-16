@@ -1,0 +1,50 @@
+<!--tauceti-status:v1 {"roadmap":"InertAnticyclotomicCMMainConjecture","to_sha":"b38e00ea26b2f42e0e196c69c8d0c17898deef93","ts":"2026-12-14T05:33:13Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"untouched"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"§5.1's action of ω_n^± on signed points and Selmer groups; the §5.2 control isomorphism; §§5.3, 5.4 and 5.6","state":"partial"},{"id":"Layer 6","state":"untouched"}],"readme_sha":"c04354a00df48d184f10c028691dbbc19875b149c6fb139aa9fe34e10c121eba","roadmap":"InertAnticyclotomicCMMainConjecture","to_sha":"b38e00ea26b2f42e0e196c69c8d0c17898deef93"}-->
+# Status: InertAnticyclotomicCMMainConjecture
+
+This file documents the status of the InertAnticyclotomicCMMainConjecture roadmap up until `b38e00e` (2026-12-14T05:33:13Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Work has started only on Layer 5, and only on its algebraic parts. §5.5, the bound of a specialisation's dimension by an order of vanishing, is now in place. §5.1 is done for polynomials and finite group rings, but its action on points and Selmer groups is missing. §5.2 has one ingredient. Layers 0–4, which build the datum, the signed Selmer groups and Rubin's p-adic L-function and lead to the main conjecture, have not been started. Neither has Layer 6, the rank bounds.
+
+### Named results
+
+- **The signed product formula**: ω_n⁺ω_n⁻ = X^{pⁿ} − 1, so the two signed control polynomials divide the cyclotomic factors of X^{pⁿ} − 1 between them ([`Polynomial.signedControlPlus_mul_signedControlMinus`](https://taucetiproject.org/docs/TauCeti/RingTheory/Polynomial/Cyclotomic/SignedControl/Basic.html#Polynomial.signedControlPlus_mul_signedControlMinus)).
+- **The zero-set law**: a primitive p^k-th root of unity is a root of ω_n⁺ exactly when 1 ≤ k ≤ n and k is even, and a root of ω_n⁻ exactly when k ≤ n and k is zero or odd. In the finite group ring O[ℤ/pⁿ], this becomes the statement that a character kills the plus element exactly when its conductor exponent is odd ([`Polynomial.isRoot_signedControlPlus_iff`](https://taucetiproject.org/docs/TauCeti/RingTheory/Polynomial/Cyclotomic/SignedControl/Basic.html#Polynomial.isRoot_signedControlPlus_iff), [`TauCeti.Iwasawa.lift_levelCoordinate_signedControlPlus_eq_zero_iff`](https://taucetiproject.org/docs/TauCeti/RingTheory/Iwasawa/Cyclotomic/Signed.html#TauCeti.Iwasawa.lift_levelCoordinate_signedControlPlus_eq_zero_iff)).
+- **Specialisation is bounded by the order of vanishing**: over a characteristic-zero complete discrete valuation ring, the dimension of the specialisation of an O⟦X⟧-module at a finite character is at most the order of vanishing of its characteristic polynomial at ζ − 1 ([`TauCeti.Iwasawa.finrank_baseChange_le_rootMultiplicity_sub_one`](https://taucetiproject.org/docs/TauCeti/RingTheory/Iwasawa/CharacterPrime.html#TauCeti.Iwasawa.finrank_baseChange_le_rootMultiplicity_sub_one)). The roadmap applies §5.5 in this form.
+- **ord_ρ = ord_{ρ⁻¹} over an unramified base**: when p is prime in O, the characteristic polynomial vanishes to the same order at a character and at its inverse ([`TauCeti.Iwasawa.rootMultiplicity_charPoly_inv_sub_one`](https://taucetiproject.org/docs/TauCeti/RingTheory/Iwasawa/CharacterPrime.html#TauCeti.Iwasawa.rootMultiplicity_charPoly_inv_sub_one)). More generally, the order depends only on the order of the character.
+- **Length bounds specialisation**: for a local homomorphism from a local ring to a field, the base change of a module is never longer than the module ([`IsLocalRing.length_baseChange_le`](https://taucetiproject.org/docs/TauCeti/RingTheory/LocalRing/Length.html#IsLocalRing.length_baseChange_le)). At a height-one prime, the companion bound uses the characteristic-divisor coefficient ([`TauCeti.Iwasawa.finrank_baseChange_le_charDivisor`](https://taucetiproject.org/docs/TauCeti/RingTheory/Iwasawa/Char/Divisor.html#TauCeti.Iwasawa.finrank_baseChange_le_charDivisor)).
+
+### Notable definitions and infrastructure
+
+- **The signed control polynomials** ω_n⁺ = ∏_{k even} Φ_{p^k} and ω_n⁻ = (X − 1)∏_{k odd} Φ_{p^k} ([`Polynomial.signedControlPlus`](https://taucetiproject.org/docs/TauCeti/RingTheory/Polynomial/Cyclotomic/SignedControl/Basic.html#Polynomial.signedControlPlus), [`Polynomial.signedControlMinus`](https://taucetiproject.org/docs/TauCeti/RingTheory/Polynomial/Cyclotomic/SignedControl/Basic.html#Polynomial.signedControlMinus)). They come with:
+  - degrees that sum to pⁿ;
+  - divisibility chains in n;
+  - coprimality when p is invertible;
+  - the fact that ω_n^±(1 + X) is distinguished at every ideal containing p.
+
+  ω_n⁺ is reciprocal and ω_n⁻ anti-reciprocal, so the ideal generated by ω_n^±(γ) does not change, integrally, when γ is inverted ([`Polynomial.span_eval₂_signedControlPlus_inv`](https://taucetiproject.org/docs/TauCeti/RingTheory/Polynomial/Cyclotomic/SignedControl/Reciprocal.html#Polynomial.span_eval₂_signedControlPlus_inv)). The duality step of §5.2 uses exactly this fact.
+- **The prime of a character**: over an unramified complete base, the kernel of evaluation at a primitive p^r-th root of unity is generated by Φ_{p^r}(1 + X) ([`TauCeti.Iwasawa.ker_eq_span_cyclotomic_prime_pow_comp_X_add_one`](https://taucetiproject.org/docs/TauCeti/RingTheory/Iwasawa/CharacterPrime.html#TauCeti.Iwasawa.ker_eq_span_cyclotomic_prime_pow_comp_X_add_one)).
+
+### Roadmap coverage
+
+Layer 5 is partial:
+
+- **§5.5** is done in the form above. One caveat: the inverse symmetry is stated for modules over Λ_O with O unramified, not for a Λ_R-module whose characteristic generator is a unit multiple of an element of Λ_O.
+- **§5.1** has the product formula and the zero-set law. It lacks the statements that ω_n^s annihilates A_n^s and carries ordinary points and Selmer groups into signed ones; these need Layer 1.
+- **§5.2** has only the invariance of the control ideals under γ ↦ γ⁻¹.
+- **§§5.3, 5.4 and 5.6** are untouched.
+
+Layers 0, 1, 2, 3, 4 and 6 are untouched.
+
+## The frontier
+
+- **Finish §5.1**: prove that ω_n^s annihilates the signed point module A_n^s, and that ω_n^{−s} carries ordinary formal points and the ordinary Selmer group into the signed ones. This is blocked on the Kummer images and Selmer conditions of Layer 1.
+- **Signed local control (§5.2)**: show that restriction L_n^s → L_∞^s[ω_n^s] is an isomorphism. The reciprocity and distinguishedness inputs are present. Still needed are the Kummer images of §1.1 and the integral splitting of §3.3 coming from AnticyclotomicLocalUnits.
+- **The inert CM datum and dictionaries (Layer 0)**: build the Gross-datum record, identify the global and local towers, set up the conductor and sign dictionary, and define the R-extended signed unit modules. Everything outside §§5.1, 5.2 and 5.5 depends on these. They rest on AnticyclotomicLocalUnits and NonordinaryCMSpecialValues.
+- **Signed Kummer images and the four Selmer groups (Layer 1)**: transport the signed formal-point conditions to the global tower. This unblocks §5.1's module statements and §§5.3–5.4.
+- **Rubin's L-function and the main conjecture (Layers 2–4)**: still distant. They need the elliptic-unit classes from NonordinaryCMSpecialValues, Rubin's two-variable theorem from ModularIwasawaMainConjecturesPartII, and Poitou–Tate duality from SelmerIwasawaCohomology.
