@@ -2269,8 +2269,8 @@ quotients.
   categories, and unital variants.
 - Volodymyr Lyubashenko, [“A-infinity-morphisms with several
   entries,”](https://arxiv.org/abs/1205.6072) *Theory and Applications of Categories* 30 (2015),
-  No. 45, 1501--1551, and No. 46, 1552--1623: `A∞` morphisms with several arguments between `A∞`
-  algebras (numbered as in arXiv v1).
+  No. 45, 1501--1551: `A∞` morphisms with several arguments between `A∞` algebras (numbered as
+  in arXiv v1).
 - Bernhard Keller, [“Deriving DG
   categories,”](https://webusers.imj-prg.fr/~bernhard.keller/publ/deriving.pdf) *Annales
   scientifiques de l'École Normale Supérieure* 27 (1994), 63--102: DG modules, compact
