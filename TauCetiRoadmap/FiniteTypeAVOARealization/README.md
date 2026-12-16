@@ -220,7 +220,7 @@ directly; do not apply a principal-W theorem stated for rank≥2.
 Source: 2611.41450v2 theorem `lrduality`, Ostrik–Sun level-rank duality.
 
 *Needs:* §§0.2, 1.2; TypeAFusionReconstruction §§1.1, 1.2, 2.1, 2.2;
-Mathlib cyclic groups and separable algebra objects.
+ConcreteFusionCategories §§2.1, 2.2; Mathlib cyclic groups and separable algebra objects.
 
 ## Layer 4: lattice realization and categorical cancellation
 
@@ -239,9 +239,10 @@ of the same V_L. Include the trivial group/rank-zero unit model and
 the reversed metric form needed in §3.2, without imposing a fixed
 rank that might violate the existence theorem.
 
-*Needs:* IntegralLattices §§1C, 1D, 1G, 1H, 5B;
+*Needs:* Tau Ceti IntegralLattice.DiscriminantGroup and discriminantQuadraticModule;
+IntegralLattices §§1G, 1H, 5B;
 VertexOperatorAlgebrasAndTensorCategories §§0.3c, 6.3a, 10.2, 10.3;
-Mathlib finite abelian groups and pointed braided categories.
+ConcreteFusionCategories §§2.1, 2.2; Mathlib finite abelian groups.
 
 ### 4.2 Realization-preserving diagonal cancellation
 
@@ -284,7 +285,7 @@ categories. Source: 2611.41450v2 final discussion; Laber–Mason,
 *ℂ-graded vertex algebras and conformal flow*.
 
 *Needs:* §4.1; VertexOperatorAlgebrasAndTensorCategories §§0.2a, 10.4, 0.3c,
-1.2a, 6.3a, 10.2; IntegralLattices §§1C, 1D.
+1.2a, 6.3a, 10.2; Tau Ceti IntegralLattice.discriminantQuadraticModule.
 
 ### 5.2 Base and unit specializations
 
