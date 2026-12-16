@@ -176,10 +176,10 @@ assigned variable is on the boundary, so the two restrictions delete the same cl
 and erase the same false literals from surviving clauses. The equality allows two partial
 assignments to share one residual formula in a fixed-order clausal search.
 
-Formula caching in DPLL is studied by Beame, Impagliazzo, Pitassi and Segerlind. A checked
-list-based version of the equality is available as `SatBoundary.residual_eq_of_agree_on_boundary`.
-[Formula caching in DPLL](https://doi.org/10.1145/1714450.1714452) ·
-[Pinned Lean source by Ilakkuvaselvi Manoharan](https://github.com/ilakkmanoharan/LemmaPilot-evidence/blob/a4b6be7d065ab797dac7c3460eab0f260081fbc7/research/pnp-resolution-replay/SatBoundary.lean#L48)
+Beame, Impagliazzo, Pitassi and Segerlind describe caching residual formulas during DPLL
+backtracking (2010, §2 and Fig. 3). The membership argument above gives the finite-set equality
+required by this milestone. Ilakkuvaselvi Manoharan checked a list-based version over `ℕ` in
+Lean. [Pinned list-based proof](https://github.com/ilakkmanoharan/LemmaPilot-evidence/blob/a4b6be7d065ab797dac7c3460eab0f260081fbc7/research/pnp-resolution-replay/SatBoundary.lean#L48)
 
 **Checks.**
 
@@ -1017,6 +1017,10 @@ core named above.
 - P. Beame, H. Kautz and A. Sabharwal, *Towards understanding and harnessing the potential of
   clause learning*, J. Artificial Intelligence Res. **22** (2004), 319–351; read as
   arXiv:1107.0044.
+- P. Beame, R. Impagliazzo, T. Pitassi and N. Segerlind, *Formula caching in DPLL*,
+  ACM Trans. Comput. Theory **1** (2010), no. 3, Article 9.
+  [DOI](https://doi.org/10.1145/1714450.1714452) ·
+  [Authors' copy, §2 and Fig. 3](https://www.cs.toronto.edu/~toni/Papers/memoization.pdf#page=6).
 - J. C. Blanchette, M. Fleury, P. Lammich and C. Weidenbach, *A verified SAT solver framework
   with learn, forget, restart, and incrementality*, J. Automat. Reason. **61** (2018), 333–365;
   read in the authors' manuscript of the journal version, whose theorem numbers are cited.
