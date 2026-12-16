@@ -26,8 +26,9 @@ The headline theorems are:
   theorems.
 
 The carrier is chosen with care. Mathlib's Turing degrees are degrees of *partial* functions, and
-among them no nonzero degree of a set is minimal, so the minimal-degree and density theorems are
-stated for the degrees of sets.
+among them no nonzero degree of a set is minimal (§0.2), so the minimal-degree theorems are false
+there. All degree-structure statements are therefore made for the degrees of sets, for that reason
+and for uniformity.
 
 ComputabilityTheory supplies oracle computation with its use principle, the jump, the arithmetical
 hierarchy and Post's theorem, the Limit Lemma, the finite-injury calculus, the Friedberg–Muchnik
@@ -48,9 +49,9 @@ proves the theorems on `R`: the jump theorem, density and the minimal pair.
   `ℕ →. ℕ`. A set `A : Set ℕ` is read through Tau Ceti's oracle `Set.oracle A`, its characteristic
   function. The **set degrees** `SetDegree` (§0.2) are the elements of `TuringDegree` represented
   by sets, with the inherited order; `D` is `SetDegree`, `deg A` is `SetDegree.of A`, and
-  `A ≤_T B` is `TuringReducible A.oracle B.oracle`. Every statement about minimal degrees, density
-  and minimal pairs is made in `SetDegree`: in `TuringDegree` such statements are false or
-  vacuous (§0.2).
+  `A ≤_T B` is `TuringReducible A.oracle B.oracle`. Every degree-structure statement is made in
+  `SetDegree`. For minimal degrees this is necessary: in `TuringDegree` no set degree covers `⊥`
+  (§0.2). For the other statements it keeps one carrier throughout.
 - **Jumps and hierarchies.** The jump is Tau Ceti's `Set.jump`, and `0′` is the degree of
   `(∅ : Set ℕ).jump`. A set is `Σ⁰ₙ` when Tau Ceti's `TauCeti.ArithmeticalHierarchy.IsSigma ∅ n`
   holds of its membership predicate; by Post's theorem (ComputabilityTheory §3.2) the `Σ⁰₂` sets
