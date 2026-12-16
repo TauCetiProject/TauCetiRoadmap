@@ -662,11 +662,12 @@ of the cone measure `μ` by `δ_c` is `c^(−N) μ`.
 
 A point of a metric space is locally Euclidean of dimension `n` if it has a neighbourhood that is
 isometric, with the restricted metrics, to an open subset of `ℝⁿ`. A flat metric cone of dimension
-`n` is a cone `C(Z)` over a nonempty `Z` that is a length space (Tau Ceti `TauCeti.IsLengthSpace`)
-and all of whose points other than `o` are locally Euclidean of dimension `n` (Sun–Zhang,
-Theorem 1.2 and Example 3.12; the cones with no cone points outside the apex of DSS, §1). This is
-the roadmap's reading of a term that those passages use without defining it; nonemptiness and the
-length condition exclude the degenerate cones of the last Check. *Needs:* 2.2, 3.1, 3.2; Mathlib
+`n` is a cone `C(Z)` over a nonempty `Z` such that `C(Z)` is a length space (Tau Ceti
+`TauCeti.IsLengthSpace`) and all its points other than `o` are locally Euclidean of dimension
+`n` (Sun–Zhang, Theorem 1.2 and Example 3.12; the cones with no cone points outside the apex of
+DSS, §1). This is the roadmap's reading of a term that those passages use without defining it;
+nonemptiness and the length condition exclude the degenerate cones of the last
+Check. *Needs:* 2.2, 3.1, 3.2; Mathlib
 `EuclideanSpace`, `IsOpen`, `IsometryEquiv.toRealLinearIsometryEquivOfMapZero`; Tau Ceti
 `TauCeti.IsLengthSpace`.
 
