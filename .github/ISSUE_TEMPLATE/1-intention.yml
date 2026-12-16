@@ -223,6 +223,7 @@ body:
         - ConesOfRankKAndMonotoneFlows
         - ConformalMappingPartII
         - CongruenceSpectralGap
+        - ConjugateFunctionAndFiniteHilbertTransform
         - ConjugatePriorsAndPosteriorUpdates
         - ConnectedLayerFamilies
         - ConstructiveFieldTheoryPhi4
@@ -406,6 +407,7 @@ body:
         - FormalLaurentPuiseux
         - FourManifolds
         - FourierAnalyticAdditiveCombinatorics
+        - FourierCosineSineAndHankelTransforms
         - FourierDeligneTransform
         - FourierRestrictionSpacesAndKdV
         - FourierTransformPositivityInversionAndClassicalPairs
@@ -859,6 +861,7 @@ body:
         - PositiveOperatorsAndMuntzTheorems
         - PositiveScalarCurvature
         - PositiveSelfSimilarMarkovProcesses
+        - PositivstellensatzAndHilbertSeventeenth
         - PotentialAutomorphyDworkMotivesPartII
         - PotentialAutomorphyInfrastructure
         - PotentialAutomorphyInfrastructurePartII
@@ -1079,6 +1082,7 @@ body:
         - SplinesAndMultiresolution
         - SporadicOrders
         - SpringerResolutionAndCharacteristicCycles
+        - SquaredRectanglesAndElectricalNetworks
         - StableHeightProcess
         - StableHomotopyKTheory
         - StableHomotopyKTheoryPartII
