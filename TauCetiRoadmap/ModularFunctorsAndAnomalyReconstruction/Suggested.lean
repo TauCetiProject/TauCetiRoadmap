@@ -17,7 +17,9 @@ category constructions specified there. They are not replaced by
 Prop-valued placeholders or an invented modular-functor carrier here.
 In particular the Maslov form itself must be constructed before its
 signature is used as the geometric correction. The signature below only
-combines Mathlib's existing positive/negative inertia indices.
+combines Mathlib's existing positive/negative inertia indices. At this pin,
+the definitions are root-level `sigPos`/`sigNeg`, despite the source overview
+listing them under `QuadraticForm`.
 -/
 
 open CategoryTheory MonoidalCategory Limits
@@ -29,7 +31,7 @@ noncomputable section
 /-- The integer signature used by the Maslov supplier, on its actual quadratic form. -/
 def signedSignature {E : Type*} [AddCommGroup E] [Module ℝ E]
     (Q : QuadraticForm ℝ E) : ℤ :=
-  (QuadraticForm.sigPos Q : ℤ) - (QuadraticForm.sigNeg Q : ℤ)
+  (_root_.sigPos Q : ℤ) - (_root_.sigNeg Q : ℤ)
 
 /-- Reversing the form reverses the signature, including its radical. -/
 theorem signedSignature_neg {E : Type*} [AddCommGroup E] [Module ℝ E]
