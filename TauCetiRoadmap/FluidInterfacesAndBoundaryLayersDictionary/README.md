@@ -385,8 +385,12 @@ The spectral and Gevrey hypotheses 3–4 of MZ24 belong to its theorem, not to t
   §6.1's shear Check.
 - For every U ∈ L²_loc(J) the shear with constant pressure is a stationary solution of §2.1:
   v ⊗ v = U(x₂)² e₁ ⊗ e₁, and ∂₁ of the test field integrates to zero in x₁.
-- In the channel every shear with U ∈ L¹(a, b) satisfies no-penetration (§1.2), and a continuous
-  profile satisfies no-slip at fixed walls (§1.3) exactly when U(a) = U(b) = 0.
+- In the channel every shear with U ∈ L¹(a, b) satisfies no-penetration (§1.2), and a profile
+  U ∈ W^(1,1)(a, b) satisfies no-slip at fixed walls (§1.3) exactly when its continuous
+  representative has U(a) = U(b) = 0. Continuity does not suffice: U(y) = y(1 − y) sin(1/y) on
+  [0, 1] is continuous with U(0) = U(1) = 0, so the shear satisfies the pointwise form, but U′
+  contains −(1 − y) cos(1/y)/y, which is not integrable near 0, so χu ∉ W^(1,1) for χ equal to 1
+  near a point of the lower wall.
 - U(y) = |y| on I = (−1, 1) is Lipschitz with |U′| = 1 almost everywhere, but it is not uniformly
   monotone, since U′ = −1 on (−1, 0) and U′ = 1 on (0, 1), and not monotone: U(−1/2) = U(1/2).
   A predicate asking only |U′| ≥ c₀ would admit it. A uniformly monotone profile is strictly
@@ -499,17 +503,24 @@ field, so this closure is V(Ω); the norm of `TauCeti.SolenoidalW1p` measures gr
 operator norm, an equivalent norm, which gives the same closure. The map j : V(Ω) → L²_σ(Ω) taking
 an element to its field (`TauCeti.SolenoidalW1p.toLpL`) is continuous, injective and of dense
 range, with L²_σ(Ω) read in L²(ℝ^d) through extension by zero, `solenoidalClosure volume 2 Ω` of
-§1.2. Define `dirichletForm u v`, the form q(u, v) = ∫ ∇ū : ∇v, as the integral of the
-Hilbert–Schmidt inner product of the weak derivatives (`ContinuousLinearMap.hilbertSchmidtInner`).
-It is bounded and Hermitian, and q(u, u) + ‖ju‖² = ‖u‖²_(W^(1,2)) for the Hilbert–Schmidt norm on
-gradients, so q is shifted coercive with shift 1. The L² Stokes operator A is minus the operator
-represented by q along j (Tau Ceti `ContinuousLinearMap.closedFormOperator`): Au = f exactly when
-u = jw for some w ∈ V(Ω) with ∫ ∇w : ∇v = −(f, jv) for every v ∈ V(Ω), where (·, ·) is the L²
-inner product. Define `IsStokesPair Ω u f` as this condition on u, f ∈ L²(ℝ^d)^d. No regularity of
-Ω and no pressure enter; the resolvent of A solves the problem of GS26, (1.1)–(1.3), p. 1, in weak
-form. Over ℂ the same construction on the complexified spaces gives the complex L² Stokes operator,
-the complexification of the real one, in which the complex sectors of the remarks below are
-stated; the solenoidal spaces of Tau Ceti are real, and the headline below is the real statement.
+§1.2. Over ℝ the form q(u, v) = ∫ ∇u : ∇v is Tau Ceti's gradient form
+`TauCeti.SolenoidalW1p.gradientForm` for Lebesgue measure, the integral of the Hilbert–Schmidt
+inner product of the weak derivatives (`TauCeti.SolenoidalW1p.gradientForm_apply_apply`,
+`ContinuousLinearMap.hilbertSchmidtInner`), restricted to V(Ω) in both arguments. It is bounded,
+symmetric and nonnegative on the diagonal (`TauCeti.SolenoidalW1p.norm_gradientForm_apply_le`,
+`TauCeti.SolenoidalW1p.gradientForm_comm`, `TauCeti.SolenoidalW1p.gradientForm_self_nonneg`); over
+ℂ, on the complexified spaces, q(u, v) = ∫ ∇ū : ∇v is its sesquilinear extension, which is
+Hermitian. On the diagonal q(u, u) = ‖∇u‖²₂ with Hilbert–Schmidt norms
+(`TauCeti.SolenoidalW1p.gradientForm_apply_self`), so q(u, u) + ‖ju‖² = ‖u‖²_(W^(1,2)) for the
+Hilbert–Schmidt norm on gradients, and q is shifted coercive with shift 1. The L² Stokes operator A
+is minus the operator represented by q along j (Tau Ceti `ContinuousLinearMap.closedFormOperator`):
+Au = f exactly when u = jw for some w ∈ V(Ω) with ∫ ∇w : ∇v = −(f, jv) for every v ∈ V(Ω), where
+(·, ·) is the L² inner product. Define `IsStokesPair Ω u f` as this condition on u, f ∈ L²(ℝ^d)^d.
+No regularity of Ω and no pressure enter; the resolvent of A solves the problem of GS26,
+(1.1)–(1.3), p. 1, in weak form. Over ℂ the same construction on the complexified spaces gives the
+complex L² Stokes operator, the complexification of the real one, in which the complex sectors of
+the remarks below are stated; the solenoidal spaces of Tau Ceti are real, and the headline below is
+the real statement.
 
 *The Stokes resolvent problem.* For λ ∈ 𝕜 and F ∈ L¹_loc(Ω)^d, a pair (u, p) with
 u ∈ W^(1,1)_loc(Ω)^d satisfying the no-slip condition (§1.3) and p ∈ L¹_loc(Ω) solves it if
@@ -550,7 +561,12 @@ strongly continuous at t = 0; nothing here asserts generation of a C₀ semigrou
 *Needs:* §1.2, §1.3; IncompressibleFluids §1.4 and §2.2; EllipticSystemsAndElasticity §3.1 and
 §10.1; PDE §1.2; Tau Ceti `TauCeti.SolenoidalW1p`, `TauCeti.SolenoidalW1p.IsTestField`,
 `TauCeti.SolenoidalW1p.toLpL`, `TauCeti.SolenoidalW1p.weakFDerivL`,
-`ContinuousLinearMap.hilbertSchmidtInner`, `ContinuousLinearMap.closedFormOperator`,
+`ContinuousLinearMap.hilbertSchmidtInner`, `TauCeti.SolenoidalW1p.gradientForm`,
+`TauCeti.SolenoidalW1p.gradientForm_apply_apply`, `TauCeti.SolenoidalW1p.gradientForm_apply_self`,
+`TauCeti.SolenoidalW1p.gradientForm_comm`, `TauCeti.SolenoidalW1p.gradientForm_self_nonneg`,
+`TauCeti.SolenoidalW1p.norm_gradientForm_apply_le`,
+`TauCeti.SolenoidalW1p.mem_graph_weakLaplacianLp_of_forall_gradientForm_eq`,
+`TauCeti.lerayProjection_eq_self_iff`, `ContinuousLinearMap.closedFormOperator`,
 `ContinuousLinearMap.mem_graph_closedFormOperator_iff`,
 `ContinuousLinearMap.isSelfAdjoint_closedFormOperator`,
 `ContinuousLinearMap.isResolventAt_closedFormOperator_neg_ofReal`,
@@ -581,8 +597,13 @@ strongly continuous at t = 0; nothing here asserts generation of a C₀ semigrou
   (`TauCeti.mem_graph_generator_stokesSemigroup_iff`,
   `TauCeti.mem_domain_stokesSemigroup_iff_forall_memSobolev`); so −A is IncompressibleFluids
   §1.4's −ℙΔ. Route: V(ℝ^d) = H¹_σ(ℝ^d) by Tau Ceti's density of solenoidal test fields
-  (`TauCeti.SolenoidalW1p.dense_setOf_exists_mem_solenoidalSubmodule`), L²_σ(ℝ^d) = Lᵖ_σ(E) at
-  p = 2 (§1.2), and testing Δu = f against the Leray decomposition of an arbitrary test field.
+  (`TauCeti.SolenoidalW1p.dense_setOf_exists_mem_solenoidalSubmodule`) and L²_σ(ℝ^d) = Lᵖ_σ(E) at
+  p = 2 (§1.2). A Stokes pair then has ∫ ∇w : ∇v = −(f, jv) for every v ∈ H¹_σ(ℝ^d), so Δu = ℙf
+  in 𝒟′ (`TauCeti.SolenoidalW1p.mem_graph_weakLaplacianLp_of_forall_gradientForm_eq`), ℙf = f
+  since f is solenoidal (`TauCeti.lerayProjection_eq_self_iff`), and
+  `TauCeti.mem_graph_generator_stokesSemigroup_iff` at ν = 1 puts (u, f) in the graph of the
+  generator. Conversely, for u ∈ H²_σ with Δu = f, integration by parts gives
+  ∫ ∇u : ∇v = −(f, v) for every v ∈ H¹_σ(ℝ^d).
 - Over ℝ, A is m-dissipative, so it generates a contraction semigroup on L²_σ(Ω), the L² Stokes
   semigroup, by Tau Ceti's Lumer–Phillips theorem.
 - The part A_X on a bounded Ω is closed in X, because X embeds continuously in L² there. If
@@ -641,7 +662,9 @@ strongly continuous at t = 0; nothing here asserts generation of a C₀ semigrou
   `LinearPMap.resolventSet`, `TauCeti.Semigroups.IsMDissipative.yosidaLimitSemigroup`; the
   solenoidal Sobolev space `TauCeti.SolenoidalW1p` with `TauCeti.SolenoidalW1p.IsTestField`,
   `TauCeti.SolenoidalW1p.toLpL` and `TauCeti.SolenoidalW1p.weakFDerivL`; the Hilbert–Schmidt inner
-  product `ContinuousLinearMap.hilbertSchmidtInner`.
+  product `ContinuousLinearMap.hilbertSchmidtInner`; the gradient form
+  `TauCeti.SolenoidalW1p.gradientForm` and its lemmas, with the Leray projection
+  (`TauCeti.lerayProjection_eq_self_iff`).
 - Mathlib `InnerProductSpace.bounded_harmonic_on_complex_plane_is_constant`.
 
 ## Layer 3: material interfaces
@@ -1331,6 +1354,12 @@ Boundaries with other roadmaps:
   `TauCeti.SolenoidalW1p.toLpL_injective`, `TauCeti.SolenoidalW1p.weakFDerivL`,
   `TauCeti.SolenoidalW1p.dense_setOf_exists_mem_solenoidalSubmodule` (§1.2, §2.4).
 - Hilbert–Schmidt inner product: `ContinuousLinearMap.hilbertSchmidtInner` (§2.4).
+- Gradient form of H¹_σ(ℝ^d), the form q of §2.4: `TauCeti.SolenoidalW1p.gradientForm`,
+  `TauCeti.SolenoidalW1p.gradientForm_apply_apply`, `TauCeti.SolenoidalW1p.gradientForm_apply_self`,
+  `TauCeti.SolenoidalW1p.gradientForm_comm`, `TauCeti.SolenoidalW1p.gradientForm_self_nonneg`,
+  `TauCeti.SolenoidalW1p.norm_gradientForm_apply_le`; and, for the whole-space theorem of §2.4,
+  `TauCeti.SolenoidalW1p.mem_graph_weakLaplacianLp_of_forall_gradientForm_eq` (a field of H¹_σ
+  whose gradient form is −(g, ·) has Laplacian ℙg) and `TauCeti.lerayProjection_eq_self_iff`.
 - Planar Euler: `Orientation.scalarVorticity`, `Orientation.biotSavartKernel`,
   `Orientation.isSolenoidalOn_convolution_biotSavartKernel`, `Orientation.IsYudovichSolution`
   (§2.3, §4.1).

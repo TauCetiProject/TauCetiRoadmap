@@ -10,8 +10,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import TauCeti.Analysis.Distribution.TestFunction.Divergence
 public import TauCeti.Analysis.Distribution.TestFunction.Lp
-public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Inner
 public import TauCeti.Analysis.PDE.Incompressible.Density
+public import TauCeti.Analysis.PDE.Incompressible.LinearStokes
 public import TauCeti.Analysis.PDE.Incompressible.Sobolev
 public import TauCeti.Analysis.PDE.Incompressible.Solenoidal
 public import TauCeti.Analysis.PDE.Incompressible.StokesSemigroup
@@ -33,7 +33,7 @@ papers it cites. Its headline theorems are the four results below, each statable
   solenoidal test fields in `Lᵖ(Ω)` is the subspace of fields satisfying the no-penetration
   condition.
 * Layer 2 (§2.4): on every open set the L² Stokes operator with no-slip condition, the operator of
-  the Dirichlet form on the closure of the solenoidal test fields in `W^(1,2)`, is self-adjoint and
+  the gradient form on the closure of the solenoidal test fields in `W^(1,2)`, is self-adjoint and
   nonpositive with every positive real in its resolvent set; on the whole space it is the generator
   of Tau Ceti's Stokes semigroup at unit viscosity.
 * Layer 4 (§4.1): for `0 ≤ α < 1/2` and a real Schwartz function on an oriented Euclidean plane, the
@@ -113,28 +113,24 @@ noncomputable def stokesFormSpace (Ω : Opens E) :
     ∃ φ ∈ TestFunction.solenoidalSubmodule Ω,
       v.IsTestField (TestFunction.monoCLM ℝ φ : 𝓓((⊤ : Opens E), E))}).topologicalClosure
 
-/-- The Dirichlet form `q(u, v) = ∫ ∇u : ∇v` of the solenoidal Sobolev space `H¹_σ(E)`, the
-integral of the Hilbert–Schmidt inner product of the weak derivatives. -/
-noncomputable def dirichletForm (u v : TauCeti.SolenoidalW1p E 2 (volume : Measure E)) : ℝ :=
-  ∫ x, (TauCeti.SolenoidalW1p.weakFDerivL E 2 volume u x).hilbertSchmidtInner
-    (TauCeti.SolenoidalW1p.weakFDerivL E 2 volume v x)
-
 /-- The graph of the L² Stokes operator `A = PΔ` of an open set `Ω`, with no-slip condition:
 `Au = f` when `u` is the field of some `w ∈ V(Ω)` with `∫ ∇w : ∇v = -⟪f, v⟫` for every
-`v ∈ V(Ω)`. Fields on `Ω` are identified with their extensions by zero. -/
+`v ∈ V(Ω)`, the left side being Tau Ceti's gradient form `TauCeti.SolenoidalW1p.gradientForm`.
+Fields on `Ω` are identified with their extensions by zero. -/
 def IsStokesPair (Ω : Opens E) (u f : Lp E 2 (volume : Measure E)) : Prop :=
   ∃ w ∈ stokesFormSpace Ω,
     (TauCeti.SolenoidalW1p.toLpL E 2 volume w : Lp E 2 (volume : Measure E)) = u ∧
-      ∀ v ∈ stokesFormSpace Ω, dirichletForm w v =
+      ∀ v ∈ stokesFormSpace Ω, TauCeti.SolenoidalW1p.gradientForm volume w v =
         -⟪f, (TauCeti.SolenoidalW1p.toLpL E 2 volume v : Lp E 2 (volume : Measure E))⟫_ℝ
 
 /-- **The Stokes operator on an open set.** For every open set `Ω`, there is an operator `A` on
 `L²_σ(Ω)` whose graph is the Stokes graph `IsStokesPair Ω`; it is self-adjoint and nonpositive,
 and every real `t > 0` lies in its resolvent set, `(t - A)⁻¹ F` being the unique field of some
 `u ∈ V(Ω)` with `t ⟪u, v⟫ + ∫ ∇u : ∇v = ⟪F, v⟫` for every `v ∈ V(Ω)`. No regularity of `Ω` is
-assumed. It is minus the operator of the closed form `q` along the inclusion `V(Ω) → L²_σ(Ω)`
-(Tau Ceti `ContinuousLinearMap.closedFormOperator`); its resolvent solves the Stokes resolvent
-problem of Geng–Shen, (1.1)–(1.3), in weak form. -/
+assumed. It is minus the operator of the closed form `q`, the gradient form restricted to `V(Ω)`,
+along the inclusion `V(Ω) → L²_σ(Ω)` (Tau Ceti `ContinuousLinearMap.closedFormOperator`); its
+resolvent solves the Stokes resolvent problem of Geng–Shen [GS26], (1.1)–(1.3), p. 1, in weak
+form. -/
 theorem exists_isSelfAdjoint_stokesOperator (Ω : Opens E) :
     ∃ A : solenoidalClosure volume 2 Ω →ₗ.[ℝ] solenoidalClosure volume 2 Ω,
       IsSelfAdjoint A ∧
@@ -179,8 +175,8 @@ oriented Euclidean plane, the velocity `u = −∇^⊥(−Δ)^(−1+α) θ`, def
 `ξ ↦ −2πi Jξ (2π|ξ|)^(−2+2α)` with `J` the rotation by a right angle, is the kernel law with the
 constant `C_α`: each component `⟪u(x), w⟫` is the inverse Fourier transform of the symbol's `w`
 component times `θ̂`. For `α > 0` the route is the Fourier transform of the Riesz kernel
-`|x|^(−2α)` (Zlatoš 2023, (1.3), drops the constant); the case `α = 0`, the Biot–Savart law, follows
-by letting `α → 0⁺` on both sides with dominated convergence. -/
+`|x|^(−2α)` (Zlatoš [Zla25], (1.3), p. 2, drops the constant); the case `α = 0`, the Biot–Savart
+law, follows by letting `α → 0⁺` on both sides with dominated convergence. -/
 theorem inner_gsqgKernelVelocity_eq_fourierInv (o : Orientation ℝ F (Fin 2)) {α : ℝ}
     (hα₀ : 0 ≤ α) (hα₁ : α < 1 / 2) (θ : 𝓢(F, ℝ)) (x w : F) :
     ((⟪gsqgKernelVelocity o α θ x, w⟫_ℝ : ℝ) : ℂ) =
@@ -226,7 +222,7 @@ noncomputable def blasiusProfile (Uinf ν x₀ : ℝ) (f : ℝ → ℝ) (z : ℝ
 /-- **The Blasius profile.** Let `U∞, ν > 0`, `x₀ ∈ ℝ` and `f` of class `C³`. On
 `{x > −x₀, y > 0}` the Blasius similarity field of `f` is divergence-free, and it is a classical
 solution of the stationary Prandtl equations with constant pressure exactly when
-`f‴ + f f″/2 = 0` on `(0, ∞)`. Iyer–Masmoudi (2020), (1.21)–(1.23), print the variable
+`f‴ + f f″/2 = 0` on `(0, ∞)`. Iyer–Masmoudi [IM26], (1.21)–(1.23), p. 6, print the variable
 `z = y/√(x + x₀)` with `V = (z f′ − f)/√(x + x₀)`, a combination that is not divergence-free. -/
 theorem blasiusProfile_spec {Uinf ν x₀ : ℝ} (hU : 0 < Uinf) (hν : 0 < ν) {f : ℝ → ℝ}
     (hf : ContDiff ℝ 3 f) :
