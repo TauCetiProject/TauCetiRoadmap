@@ -32,7 +32,7 @@ The layers are:
 | CR.1 | Crystalline sites, structure sheaves and crystals | PD schemes, the crystalline sites, crystals, F-crystals and isocrystals, PD differentials, quasi-nilpotent connections, crystals ≃ connections |
 | CR.2 | The PD Poincaré lemma and de Rham computations | `Ru_{X/S,*}`, linearization, the PD Poincaré lemma, crystalline cohomology from an embedding, independence of the embedding, the étale crystalline site |
 | CR.DDR.4.1, CR.DDR.4.3–4.4, CR.DDR.5.8–5.10 | Derived de Rham and crystalline cohomology | comparison map, base-linear realization, lci comparison, p-adic comparison |
-| CR.3 | Descent, finiteness, base change and Frobenius | Čech and hypercover descent, derived base change, perfectness, cup products, Künneth, `c₁`, Frobenius, weak Lefschetz, curves and elliptic curves |
+| CR.3 | Descent, finiteness, base change and Frobenius | Čech and hypercover descent, derived base change, perfectness, cup products, Künneth, `c₁`, Frobenius, weak Lefschetz, curves and elliptic curves, the projective-bundle formula |
 | CR.3:Frobenius-isogeny | The Frobenius isogeny | p-power control of inseparable pullback, the rational Frobenius isogeny |
 | CR.4 | Ordinary and relative de Rham–Witt complexes | Dieudonné complexes, saturation, `W_r(M)`, strict completion, the saturated and classical de Rham–Witt complexes, the relative complex, the crystalline comparison, slopes, Nygaard |
 | CR.DDR.4.5, CR.DDR.5.18, CR.DDR.5.20–5.22 | Derived Witt and quasiregular crystalline theory | derived Nygaard filtration, QRSP envelopes, `A_crys`, crystalline Čech complex |
@@ -58,7 +58,8 @@ linearization, the PD Poincaré lemma, the Čech–Alexander and smooth-ambient 
 independence of the embedding, the filtered and smooth-lift comparisons and the formal comparison
 for a proper smooth lift. Čech, Mayer–Vietoris and étale hypercover descent for crystalline
 cohomology, derived base change, perfectness of proper smooth crystalline cohomology, cup
-products, the Künneth formula, the crystalline first Chern class, the Leray spectral sequence,
+products, the Künneth formula, the crystalline first Chern class, the projective-bundle formula,
+the Leray spectral sequence,
 the semilinear Frobenius and its linearization, weak Lefschetz, curves, elliptic curves and the
 torsion surface of Bhatt–Morrow–Scholze §2; the Frobenius isogeny. Dieudonné complexes and their
 morphisms, saturation, décalage `η_p`, the Verschiebung filtration and the finite quotients
@@ -598,6 +599,10 @@ In particular the sign remains part of the integral convention at `p=2`.
   `schemeFrobeniusTwist`, `relativeFrobenius`, their factorization, naturality and arbitrary relative
   base change, independently of the Dieudonné-theory layers. Log Frobenius uses these underlying
   scheme maps and the p-power map on the log monoids.
+- **SchemeAndStackFoundations**, §5.4: `projectiveBundle E` of a locally free sheaf `E` of
+  constant rank, with `O(1)`, the base-change identification `pullback` and the comparison
+  `projectiveBundle_dual_convention` with the quotient convention. CR.3.6 computes the crystalline
+  cohomology of these bundles.
 - **DerivedModuleAlgebra**, §S.1: the spectral sequence of a first-quadrant double
   complex. **SchemeAndStackFoundations**, §§2.1–2.2: `cech_to_cohomology` and
   `leray_spectral_sequence`, for general sites.
@@ -2664,9 +2669,10 @@ DerivedDeRhamCohomology (Layer 1); Mathlib.
 
 This layer proves the structural theorems for crystalline cohomology of proper smooth schemes:
 descent along finite affine covers, Mayer–Vietoris and étale hypercovers; derived base change and
-perfectness; cup products, the Künneth formula, the crystalline first Chern class and the Leray
-spectral sequence; the semilinear Frobenius; weak Lefschetz; and computations for curves, elliptic
-curves over finite fields and the crystalline torsion surface of Bhatt–Morrow–Scholze.
+perfectness; cup products, the Künneth formula, the crystalline first Chern class, the
+projective-bundle formula and the Leray spectral sequence; the semilinear Frobenius; weak Lefschetz;
+and computations for curves, elliptic curves over finite fields and the crystalline torsion surface
+of Bhatt–Morrow–Scholze.
 
 ### CR.3.1 Descent
 
@@ -3544,6 +3550,94 @@ SchemeAndStackFoundations Layer 2 (*Proper coherent Serre duality*).
   trace.
 - The ordinary polynomial has det=5 and trace=2; the supersingular polynomial has det=3 and trace=0.
 
+### CR.3.6 Projective bundles
+
+**Crystalline projective-bundle formula.** Let (S,I,γ) be a PD scheme over Z_(p), S₀=V(I), X an
+S₀-scheme on which p is locally nilpotent, E a locally free O_X-module of constant rank r+1 (r≥0),
+π:P=ℙ(E)→X its projective bundle with O_P(1) (SchemeAndStackFoundations §5.4), and
+ξ=c₁(O_P(1))∈H²_crys(P/S) the class of *The crystalline first Chern class and the hyperplane
+class*. Write π_crys:(P/S)_crys→(X/S)_crys for the morphism of crystalline topoi induced by π.
+Products in H^*_crys(P/S), the powers ξ^i among them, are cup products of the ringed topos
+((P/S)_crys,O_(P/S)), natural for the morphisms f_cris of *Morphisms and comparisons of crystalline
+sites*; for S affine they are the products of *Crystalline cup products*. (1) A class in
+H^(2i)_crys(P/S)=H^(2i)((X/S)_crys,Rπ_crys,*O_(P/S)) is a morphism
+O_(X/S)[−2i]→Rπ_crys,*O_(P/S) in the derived category of O_(X/S)-modules; the morphism
+⊕_(i=0)^r O_(X/S)[−2i]→Rπ_crys,*O_(P/S) whose i-th component is ξ^i is an isomorphism. (2)
+Applying Ru_(X/S,*) gives ⊕_(i=0)^r Ru_(X/S,*)O_(X/S)[−2i]≅Rπ_*Ru_(P/S,*)O_(P/S), and for
+every j the map ⊕_(i=0)^r H^(j−2i)_crys(X/S)→H^j_crys(P/S), (x_i)↦Σ_i ξ^i∪π^*x_i, is an
+isomorphism of Γ(S,O_S)-modules. (3) These isomorphisms are compatible with pullback along a
+morphism of PD schemes (S′,I′,γ′)→(S,I,γ) and a morphism g:X′→X over S′₀→S₀, X′ an S′₀-scheme on
+which p is locally nilpotent, for which ℙ(g^*E)=X′×_X P; for a scheme X over a perfect field k of
+characteristic p this covers the reductions from W_(n+1)(k) to W_n(k). (4) Let k be a perfect field
+of characteristic p, W_n=W_n(k) (n≥1) and W(k) with the PD ideal (p). For every k-scheme X, (2) for
+S=Spec W(k) is the isomorphism ⊕_(i=0)^r H^(j−2i)_crys(X/W(k))≅H^j_crys(P/W(k)),
+(x_i)↦Σ_i ξ^i∪π^*x_i, hence also after ⊗_W W[1/p]. If X is proper and smooth over k, then
+ξ∈H²_crys(P/W(k)) is the compatible system of the classes ξ∈H²_crys(P/W_n), and
+⊕_(i=0)^r RΓ_crys(X/W(k))[−2i]≅RΓ_crys(P/W(k)) is an isomorphism of perfect complexes of
+W(k)-modules whose reduction modulo p^n is that of (2) for S=Spec W_n. The bundle of rank-one
+quotients of E is ℙ(E^∨), so the statement covers
+both conventions for projective bundles.
+
+*Hypotheses.* (S,I,γ) is a PD scheme over Z_(p), S₀=V(I), and X is an S₀-scheme on which p is
+locally nilpotent; E is locally free of constant rank r+1≥1. In (3), (S′,I′,γ′)→(S,I,γ) is a
+morphism of PD schemes, X′ is an S′₀-scheme on which p is locally nilpotent and g:X′→X lies over
+S′₀→S₀. In (4), k is a perfect field of characteristic p, W_n(k) and W(k) carry the PD ideal (p),
+X is a k-scheme, and X is proper and smooth over k for the compatible system and perfectness.
+
+The API:
+
+- ⊕_(i=0)^r H^(j−2i)_crys(X/S)≅H^j_crys(P/S), (x_i)↦Σ_i ξ^i∪π^*x_i, for every j, among them
+  S=Spec W(k) for a perfect field k, and the same after ⊗_W W(k)[1/p].
+- The isomorphisms commute with pullback along morphisms of PD schemes S′→S and g:X′→X over them,
+  among them the reductions from W_(n+1)(k) to W_n(k).
+- For S=Spec W_n(k) with k perfect, E=O_X^(r+1) and P=ℙ^r×X, ξ is the pullback of the hyperplane
+  class h, and H^*_crys(P/W_n) is the free H^*_crys(X/W_n)-module on 1,ξ,…,ξ^r with ξ^(r+1)=0.
+
+*Proof sketch.* Whether the morphism of (1) is an isomorphism is local on the crystalline site. On
+an object (U,T,δ) with U affine and E|_U free, P_U=ℙ^r_U, and R^qπ_crys,*O_(P/S) is the sheaf
+associated with (U,T,δ)↦H^q_crys(ℙ^r_U/T), the crystalline cohomology of ℙ^r_U over the PD scheme
+(T,J_T,δ), J_T the ideal of U in T: an object of Cris(P/S) with a morphism to (U,T,δ) over π is an
+object of Cris(P_U/T), so the localisation of (P/S)_crys over (U,T,δ) is (P_U/T)_crys, with the same
+structure sheaf. This identification is part of this target; *Morphisms and comparisons of crystalline
+sites* (Layer CR.1) states the localisation only for open subschemes. T, a thickening of the affine
+U, is affine, and p is locally nilpotent on T, so p is nilpotent on T; since
+ℙ^r_T is a smooth lift of ℙ^r_U over T, *Smooth-lift comparison and PD filtration* (Layer CR.2) identifies RΓ_crys(ℙ^r_U/T)
+with RΓ(ℙ^r_T,Ω^•_(ℙ^r_T/T)), whose cohomology is free over Γ(T,O_T) on the powers 1,h,…,h^r of
+the de Rham first Chern class h of O(1) and zero in odd degrees (the de Rham cohomology of
+projective space over any ring in (a) of *Proper smooth tests and a crystalline torsion
+surface*); by (4) and (5) of *The crystalline first Chern class and the hyperplane class*, ξ
+restricts to h. Applying RΓ((X/S)_crys,−), with RΓ((X/S)_crys,Rπ_crys,*O_(P/S))=RΓ_crys(P/S),
+gives (2). (3) follows from the naturality of c₁ and of cup products for pullback along the
+morphisms f_cris of *Morphisms and comparisons of crystalline sites*, the projection ℙ(g^*E)→P
+pulling O_P(1) back to O_(ℙ(g^*E))(1). In (4), the isomorphism is (2) for S=Spec W(k). For X proper and
+smooth, P is proper and smooth over k, so ξ is the compatible system by (6) of *The crystalline
+first Chern class and the hyperplane class*; both sides are perfect complexes over W(k) whose
+reductions modulo p^n are the complexes of (2) for S=Spec W_n(k) (*Proper smooth crystalline
+perfectness and reductions* (3)), and by (3) for Spec W_n(k)→Spec W(k) the reduction of the
+isomorphism is that of (2) over W_n(k). ([Gros,
+*Classes de Chern et classes de cycles en cohomologie de Hodge–Witt
+logarithmique*](http://www.numdam.org/item/MSMF_1985_2_21__1_0.pdf), Chapitre I, (5.1.3)–(5.1.4),
+printed pp. 23–24 (PDF pages 24–25), quoting Berthelot–Illusie for the isomorphism (1); Chapitre
+III, (2.1.2), printed p. 65, the decomposition (2), there for the projective bundle of the dual of a
+locally free module of rank r+1, printed p. 66; Gros takes X smooth over k throughout.)
+*Needs:* *The crystalline first Chern class and the hyperplane class* and *Crystalline cup products* (CR.3.3);
+*Proper smooth crystalline perfectness and reductions* (CR.3.2); *Proper smooth tests and a
+crystalline torsion surface* (CR.3.5); *Smooth-lift comparison and PD filtration* (Layer CR.2);
+*Morphisms and comparisons of crystalline sites* (Layer CR.1); EnhancedDerivedSheaves Layer E1
+(derived pushforward); SchemeAndStackFoundations §5.4 (`projectiveBundle`).
+
+**Checks.**
+
+- For S=Spec W_n(k), X=Spec k and E=k^(r+1), P=ℙ^r_k and (2) is
+  H^*_crys(ℙ^r_k/W_n)=⊕_(i=0)^r W_n·h^i, the computation of (a) of *Proper smooth tests and a
+  crystalline torsion surface*.
+- For S=Spec W_1(k) and X smooth over k, crystalline cohomology over W_1=k is de Rham cohomology
+  and ξ is the de Rham class c₁^dR(O_P(1)); (2) is the de Rham projective-bundle formula
+  H^j_dR(P/k)≅⊕_(i=0)^r H^(j−2i)_dR(X/k)·c₁^dR(O_P(1))^i.
+- For a geometrically connected smooth proper curve C of genus g over k and E of rank two, (4)
+  and (b) of *Proper smooth tests and a crystalline torsion surface* give H^*_crys(P/W(k)) free of
+  ranks 1, 2g, 2, 2g, 1; the term ξ·H⁰ in degree 2 is what a formula with π^* alone would miss.
+
 ### Examples
 
 - For an elliptic curve `E/𝔽_p` with `a = p + 1 − #E(𝔽_p)`, crystalline Frobenius on
@@ -3559,7 +3653,8 @@ AdicSpacesPartIII (F0.6); TauCetiRoadmap JacobianChallenge (Layer B, Layer C); D
 (§S.1); SchemeAndStackFoundations (§§2.1–2.2, `cech_to_cohomology`, `leray_spectral_sequence`);
 TauCetiRoadmap EllipticCurves (Layer 3); EtaleCohomologyFoundations (§F.7,
 `VanishingCycles.etaleWeakLefschetz`; §§F.4.1–F.4.4, normalized adic realization and derived
-reduction); SchemeAndStackFoundations (§2.15, `hochschildSerre_galois_covering`); Mathlib.
+reduction); SchemeAndStackFoundations (§2.15, `hochschildSerre_galois_covering`);
+SchemeAndStackFoundations (§5.4, `projectiveBundle`); Mathlib.
 
 ## Layer CR.3:Frobenius-isogeny: The Frobenius isogeny
 
@@ -11904,6 +11999,10 @@ DerivedDeRhamCohomology (Layer 1); Mathlib.
   rings of log regular schemes (§CR.5:log-algebra.8), its 9.1 the generization of log regularity
   (§CR.5:log-algebra.9) and its 5.3 the Tor-independence of log regular charts
   (§CR.5:log-algebra.10).
+- **MotivesAndAlgebraicCycles** §2.9 (the crystalline realization),
+  **CrystallineCohomologyPartII** §4.7 (logarithmic Chern classes and their crystalline images) and
+  **CohomologyComparisons** §6.8 (higher crystalline Chern classes) use the projective-bundle formula
+  of §CR.3.6.
 
 ## References
 
