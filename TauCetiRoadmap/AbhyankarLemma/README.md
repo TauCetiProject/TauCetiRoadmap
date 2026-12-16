@@ -313,7 +313,7 @@ of each component with `K[f^{1/n}]` for `n ∣ e`.
 The root-algebra identification needs a separate bridge before asserting `n ∈ Aˣ`. Prove
 `rootAlgebra_regular` and `rootAlgebra_isNormal` in this regular-local setting for every `n ≥ 1`,
 without assuming `n` is a unit: the root `y` is a nonzerodivisor, the quotient by `y` is `A/fA`,
-and every maximal localization is regular by §2.2. Apply PurityOfBranchLocus §0.3 (0AFS) to
+and every maximal localization is regular by §2.2. Apply Tau Ceti’s `TauCeti.isRegularRing_of_isRegularLocalRing` (Stacks 0AFS, second sentence) to
 pass regularity to every prime localization, then SchemeAndStackFoundations §4.13 (0567) for
 normality. The resulting finite normal `A`-algebra and the normalization `S` have the same
 localization over `A_f` and the same total ring of fractions,
@@ -448,8 +448,8 @@ no second carrier.
   `TauCeti.IsRegularLocalRing.quotient_span_singleton` (00NQ for one element);
   [SchemeAndStackFoundations](../SchemeAndStackFoundations/README.md) §4.13 `IsRegular.isNormal`
   (Lemma 10.157.5 (0567)).
-- *Regularity of prime localizations*: [PurityOfBranchLocus](../PurityOfBranchLocus/README.md)
-  §0.3 (Stacks 0AFS), used for normality of the root algebra in §3.3.
+- *Regularity of prime localizations*: Tau Ceti’s `TauCeti.isRegularRing_of_isRegularLocalRing`
+  (Stacks 0AFS, second sentence), used for normality of the root algebra in §3.3.
 - *Henselization and strict henselisation of a local ring*: SchemeAndStackFoundations §0.12
   (`Henselization.algebra`) and [ModularCurves](../ModularCurves/README.md) §4D, which owns the
   strict henselisation `R → R^{sh}` with respect to a separable closure of the residue field

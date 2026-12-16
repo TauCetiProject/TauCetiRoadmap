@@ -4919,7 +4919,7 @@ This uses `X`, `Y`, `Z` locally noetherian and analytic; both maps smooth in (ii
 
 Use the relative top-degree bound proved above in this section.
 
-*Needs:* Section 8.3; Section 8.4; `DiamondsAndVStacks`, layer D0.
+*Needs:* §8.3; §8.4; DiamondsAndVStacks §D0.19 (the Leray spectral sequence).
 
 For a separated taut smooth `f:X→Y` of equidimension `d` between locally noetherian analytic adic spaces, and `n>0` invertible in `O_Y`, put `Λ=Z/n`. Then Rf!`Λ_X(d)[2d]` belongs to `D≤0(Y_ét,Λ)`. Every morphism from this complex to `Λ_Y` factors uniquely through `R²ᵈf`!`Λ_X(d)`. The source’`s` use of Huber 5.5.8 covers this constant-coefficient statement without requiring `n` to be invertible in `O_Y⁺`.
 

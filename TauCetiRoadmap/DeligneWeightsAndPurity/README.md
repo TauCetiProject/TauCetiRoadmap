@@ -1332,7 +1332,7 @@ Its API includes:
   height zero and length `r`. Its height at `k≤r` is the kth ordinate of
   the stalk Newton polygon; it is `∞` for `k>r`. Embed the slope data into `ℝ` and
   use the supplied associated polygon as the common public polygon carrier. Prove
-  equality of these heights and compatibility with §0.7's polygon order and
+  equality of these heights and compatibility with NewtonPolygons §0.1's polygon order and
   canonical interpolation. The finite list presents the heights of this common
   polygon carrier.
 

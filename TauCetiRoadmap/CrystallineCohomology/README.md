@@ -471,9 +471,9 @@ In particular the sign remains part of the integral convention at `p=2`.
   ([0EY7](https://stacks.math.columbia.edu/tag/0EY7)). Its
   `finiteEtale_extend_of_regular_codimTwo` and fully faithful restriction give unique extension
   from an open `U ⊆ X` when every `x ∈ X ∖ U` has a regular local stalk of dimension at least two.
-- **PurityOfBranchLocus**, §§0.1 and 2.1–2.2: §0.1's `Scheme.Hom.unramifiedAt_iff_stalkMap`
-  (for a morphism locally of finite type, unramified at a point iff the stalk map is formally
-  unramified) and pointwise Zariski–Nagata branch purity (SGA 1 X,
+- Tau Ceti’s `AlgebraicGeometry.Scheme.Hom.unramifiedAt_iff_stalkMap`: for a morphism locally
+  of finite type, unramified at a point iff the stalk map is formally unramified.
+- **PurityOfBranchLocus**, §§2.1–2.2: pointwise Zariski–Nagata branch purity (SGA 1 X,
   Théorème 3.1; Stacks [0BMB](https://stacks.math.columbia.edu/tag/0BMB)). For a morphism of
   locally noetherian schemes, at a point x with normal source stalk, regular target stalk,
   quasi-finiteness, equal positive stalk dimensions and unramifiedness at all codimension-one
@@ -628,7 +628,8 @@ filtration. CR.DDR.4.5 and CR.DDR.5.18, CR.DDR.5.20–CR.DDR.5.22 then build der
 and quasiregular crystalline theory; CR.3:duality uses its top-degree sheaf to build the trace.
 Layer CR.5:log-algebra is
 independent of all crystalline layers and can be built in parallel with CR.1–CR.4. Its
-componentwise branch-purity adapter uses PurityOfBranchLocus §§0.1 and 2.2; the SNC Abhyankar
+componentwise branch-purity adapter uses Tau Ceti `AlgebraicGeometry.Scheme.Hom.unramifiedAt_iff_stalkMap`
+and PurityOfBranchLocus §2.2. The SNC Abhyankar
 targets also use LocalPurity §§2.1–2.2 and AbhyankarLemma Layers 0–3 as specified in
 *Exact supplier contracts*. Layer CR.5
 combines it with Layer CR.1 and the PD foundations to build log crystalline cohomology. CR.DDR.6 develops

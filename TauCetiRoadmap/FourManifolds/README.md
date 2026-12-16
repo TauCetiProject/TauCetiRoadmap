@@ -491,8 +491,8 @@ AlgebraicTopology's cofibres, cup product and sphere generators.
 
 ### 2.4 Isotropic splitting and the homotopy classification
 
-Consume IntegralLattices Layer 6A's indefinite unimodular normal forms and
-Layer 0F's primitive splitting to derive
+Use IntegralLattices §6A for indefinite unimodular normal forms and
+`TauCeti.IntegralLattice.orthogonalSplittingIsometry` for unimodular splitting to derive
 the primitive isotropic splitting theorem for indefinite four-manifold forms: an indefinite form of a closed
 simply connected oriented 4-manifold has a nonzero primitive integral class
 v with v²=0. Export an actual companion w with v·w=1, the primitive rank 2
@@ -526,7 +526,7 @@ choices of an odd form.
   signature; they are not homotopy equivalent, since one form is even and
   the other odd.
 
-*Needs:* §2.2's attaching coordinates; IntegralLattices §6A; Tau Ceti `orthogonalSplittingIsometry` (unimodular splitting);
+*Needs:* §2.2's attaching coordinates; IntegralLattices §6A; Tau Ceti `TauCeti.IntegralLattice.orthogonalSplittingIsometry` (unimodular splitting);
 AlgebraicTopology Stage 6's cup pairing and fundamental class.
 
 ### Examples
@@ -543,8 +543,8 @@ Stages 2–4, 6 and 8 supply duality, Hurewicz, CW comparison, mapping cones
 and 8.16's Hopf projection, on which §2.2 defines the Hopf invariant and
 Whitehead products; gap:top-manifold-cw-type supplies the CW type of the
 punctured manifold; TangentialBordism
-5.2 supplies the finite embedded collapse; IntegralLattices Layers 0F and 6A
-supply primitive splitting and normal forms.
+5.2 supplies the finite embedded collapse; IntegralLattices §6A supplies the normal forms and
+Tau Ceti’s `TauCeti.IntegralLattice.orthogonalSplittingIsometry` supplies the splitting.
 
 ## Layer 3: Topological surgery, realization and classification
 

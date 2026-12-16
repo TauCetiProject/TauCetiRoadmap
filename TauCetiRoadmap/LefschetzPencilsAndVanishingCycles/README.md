@@ -856,8 +856,8 @@ Mathlib (henselian and discrete valuation rings, valuation inertia groups, small
 derived categories); Tau Ceti (`TauCeti.genericFiber`, `TauCeti.specialFiber`);
 EtaleCohomologyFoundations §§F.0–F.6, F.3a, 0.7–0.11; EnhancedDerivedSheaves §§0.1–0.4;
 ComplexComparisonPartII §§C−1.1, C5.2, C6.0–C6.6; SchemeAndStackFoundations Layers 0 and 2;
-TauCetiRoadmap ModularCurves Layer 4D; ArithmeticGaloisRepresentations §2.1a and
-LocalFieldsRamification Layer 4 (local-field specialization of the tame character);
+TauCetiRoadmap ModularCurves Layer 4D; ArithmeticGaloisRepresentations §2.1a;
+Tau Ceti `TauCeti.inertiaTameCharacter` (local-field specialization of the tame character);
 CrystallineCohomology §§CR.5:log-algebra.1–CR.5:log-algebra.4 and §CR.5.1
 (logarithmic differentials for 0.10).
 
@@ -4591,8 +4591,8 @@ It uses, and does not redevelop:
   SR.5.2 (*nilpotent-exp-log*); Grothendieck's monodromy theorem for local fields and the monodromy
   filtration of a nilpotent endomorphism of a finite-dimensional vector space with its tensor and dual rules from
   ArithmeticGaloisRepresentations Layer 2 (§§2.4, 2.6); function-field Chebotarev from its Layer 5 (§5.13);
-- the inertia group and tame character of a nonarchimedean local field from TauCetiRoadmap LocalFieldsRamification
-  Layer 4 (the comparison of 0.1 is with it);
+- the inertia group and tame character of a nonarchimedean local field from Tau Ceti
+  (`TauCeti.inertiaSubgroup` and `TauCeti.inertiaTameCharacter`, used in §0.1);
 - the dual-graph carrier `TauCeti.DualGraph` from Tau Ceti; the dual graph of a nodal curve, normalization,
   Rees-algebra blow-ups and the test case `xy = π^n` from TauCetiRoadmap StableReduction
   Layers 1 and 4; the Picard scheme of a semistable curve and Grothendieck's integral monodromy pairing from
@@ -4742,7 +4742,6 @@ It leaves to other roadmaps:
   nodal curve its oriented dual graph, a Tau Ceti `TauCeti.DualGraph` without markings, an edge `e` having tail
   `endpoint e 0` and head `endpoint e 1`; the normalization differential of 7a.1 uses these endpoints.
 - **TauCetiRoadmap EllipticCurves** Layer 4 (Tate's algorithm, multiplicative reduction).
-- **TauCetiRoadmap LocalFieldsRamification** Layer 4 (inertia, wild inertia and the tame character of a local field).
 - **AdelicAlgebraicGroups** Layer 4, §4.2 (closed subgroups of `p`-adic Lie groups, their Lie algebras, openness).
 - **TauCetiRoadmap OrthogonalSpinGroups** Layers 0 and 2 (orthogonal groups over a general field and over `ℚ_p`, their
   topology and closedness).
