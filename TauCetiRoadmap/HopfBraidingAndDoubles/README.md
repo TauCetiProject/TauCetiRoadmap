@@ -1292,15 +1292,90 @@ A5 and C2, giving β=2 and a=8. This demonstrates why the
 Corollary's list must be filtered by actual k rather than copied
 unchanged into L₉.
 
-M9 has no qualified definition in this four-page primary. Printed
-p. 29 also uses it in the α=3 discussion. Do not identify it
-with M10, a Q8 semidirect product or any other group by numerical
-coincidence, and do not declare a cross-source contradiction.
-Its exact definition, model, class number and centralizers remain
-an isolated source-compatibility obligation. The seven simple
-groups and S5 can be matched with already owned tables; the
-undefined entry prevents claiming this subtable completes the
-nonsolvable-socle interface.
+#### A precise twisted M(9) model and the source-name interface
+
+Use the explicit group G=M(9) of [PS20, §§1–3, printed pp. 1–6].
+Take F=F₃[i] with i²=-1, σ(a)=a³, and ξ=1+i of order 8.
+For A in GL₂(F), let ι(A) be 0 or 1 according as det(A) is a
+square or nonsquare. Form K={(A,ι(A))} with multiplication
+(A,r)(B,s)=(A σ^r(B),r+s), and quotient by
+L={(cI,0):c in F nonzero}. Scalar multiplication changes the
+determinant by a square, so this is the specified projective
+semilinear model, not a group chosen by its numerical invariants.
+Its order is 9(9²-1)=720. The normal index-two subgroup
+H=PSL₂(F₉) has order 360 and is simple. The faithful outer
+automorphism description G=H⟨δσ⟩ gives C_G(H)=1; any
+minimal normal subgroup disjoint from H would commute with H,
+so H is the unique minimal normal subgroup and S(G)=H, β=1.
+
+[PS20, Tables 1–2, printed pp. 4–6] gives exactly five untwisted
+classes and three twisted classes. Its formula
+k(M(q²))=(q+1)(q+5)/4 gives k(G)=8 at q=3, and α(G)=3.
+Retain the actual representatives and derive each centralizer
+isomorphism, not just its order:
+
+| Class representative | Centralizer | k(centralizer) |
+| --- | --- | ---: |
+| identity | G | 8 |
+| upper unipotent u | C₃×C₃ | 9 |
+| projective involution w | SD₁₆ | 7 |
+| a(ξ)=diag(ξ,ξ⁻¹) | C₈ | 8 |
+| a(ζ), ζ of order 10 in F₈₁ | C₅ | 5 |
+| [diag(ξ,1),1] | C₄ | 4 |
+| [off(ξ,1),1] | C₈ | 8 |
+| [off(ξ³,1),1] | C₈ | 8 |
+
+Here off(a,b) has off-diagonal entries a,b. The source tables
+supply the class exhaustion and centralizer orders. For the
+isotypes, upper translations over F₉ form the order-9 unipotent
+centralizer. Put x=[off(ξ,1),1], y=[off(1,1),0]. Then
+x has order 8, y²=1, yxy=x³ and y is not in ⟨x⟩;
+Thus ⟨x,y⟩=C_G(x⁴)≅SD₁₆; since x⁴ is conjugate to w,
+C_G(w)≅SD₁₆. The split representative is x⁻² and
+centralized by ⟨x⟩; its centralizer has order 8. For the nonsplit class use the F₉-rational companion matrix
+[[0,-1],[1,ζ+ζ⁻¹]]: ζ⁹=ζ⁻¹ makes its trace lie in F₉.
+Its projective order is 5. The twisted diagonal representative
+has order 4, and the two twisted off-diagonal representatives
+have order 8. Their cyclic subgroups therefore exhaust the
+respective source centralizers of orders 5,4,8,8. Reuse the
+existing SD₁₆ class count; do not infer an isotype from an order
+without these explicit subgroups.
+
+The finite-double rank identity then gives
+r(G)=8+9+7+8+5+4+8+8=57. Thus this concrete group belongs
+to L₉ but fails r≤50. The rank calculation is a derived target
+using the existing double-rank interface, not a theorem quoted
+from [PS20] or a completed Lean classification.
+
+The old four-page primary does not directly define its M₉.
+[PS20, p. 1] explicitly traces M(q²) notation to Passman1968,
+p. 261, and identifies q=3 as the degree-10 first member.
+A source-theorem-based identification is available: assuming
+[VLproperties86, Corollary, printed p. 29], the concrete model
+has nonsolvable socle, β=1 and k-β=7≤8. Its order720 differs
+from every other explicitly named group in that corollary.
+Consequently it must be isomorphic to the corollary's M₉.
+Prove this comparison when consuming that classification input;
+it is conditional on that source theorem, not an independently
+read definition from Passman or the 1981 thesis. The same model
+has socle PSL₂(F₉), not an A₅ socle. Do not silently absorb it
+into the different A₅-extension case of [VLsocle86, Theorem 3].
+For the printed α=3 list in [VLsocle86, Theorem 3], its auxiliary
+group H has odd order h. Types(a),(b),(c) have orders 6h,120h,4h
+and 2-adic valuations 1,3,2; the present order720 has valuation 4.
+Type(d) lists S₅,S₄,D₈,Q₈, of orders120,24,8,8. Thus none is
+this model, and the listed constructions cannot be consumed as
+an exhaustive α=3 theorem.
+In its printed p. 91 proof, the claimed |C_G(su)|>12 elimination
+also fails for s=[off(ξ,1)] in PGL₂(F₉) and u=σ: s is an
+ordinary projective involution with nonsquare determinant,
+but su=x has centralizer C₈. Preserve the existing constructions
+as qualified cases; do not use that elimination for completeness.
+The precise model/rank interface remains conditional on the
+stated classification input for the historical name. The complete
+L₉ theorem, original Israel
+tables, remaining cases and complete 33-group filter remain open.
+Native model, centralizer and comparison proofs are UNRUN.
 
 #### The additional defined group: PGL(2,7)
 
@@ -1837,9 +1912,18 @@ Verlinde under their hypotheses. TensorGroupActionsAndEquivariantization
   subgroups; Theorem 2 and Corollary, printed pp. 28–30, concern the
   defect k−β for nonsolvable socles. Printed p. 30 identifies PGL(2,7)
   with k=9 and α=4; the projective matrix models, complete centralizer
-  table and r=65 above are derived targets. The printed M₉ label still
-  requires a precise model before using the corollary as a complete
-  L₉ input; it is not silently changed or matched by numerical data.
+  table and r=65 above are derived targets. The explicit M(9) comparison above uses the corollary as
+  a classification input, not a directly read old definition;
+  its source-to-model and full-L₉ proofs remain obligations.
+- [PS20] S. Pavlíková and J. Širáň, *Characters of twisted fractional
+  linear groups*, [arXiv:2009.12963v1](https://arxiv.org/abs/2009.12963v1),
+  27 September 2020. Printed pp. 1–2 define M(q²) and its
+  semilinear matrix quotient; p. 1 traces the notation to
+  Passman1968 p. 261. Tables 1–2, printed pp. 4–6, give
+  conjugacy-class exhaustion and centralizer orders; §3, p. 6,
+  gives k=(q+1)(q+5)/4. The q=3 centralizer isotypes, r=57
+  and conditional comparison with the Properties1986 label are
+  derived here. This source is not a complete L₉ classification.
 - [VL85] A. Vera López and J. Vera López, *Classification of finite groups
   according to the number of conjugacy classes*, Israel J. Math. 51
   (1985), 305–338, [DOI 10.1007/BF02764723](https://doi.org/10.1007/BF02764723).
