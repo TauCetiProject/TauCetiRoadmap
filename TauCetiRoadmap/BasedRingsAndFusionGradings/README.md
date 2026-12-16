@@ -17,7 +17,7 @@ Tau Ceti supplies semisimple Grothendieck rings and fusion-rule carriers; Pivota
 
 ### 0.1 Data, morphisms and components
 
-Use an ordinary Ring with a finite ℤ-basis, a unit basis index and explicit positivity and involution equations. Finite-basis computations use decidable equality and an inhabited unit index. Compare the structure constants with TauCeti.FusionRules, and prove coefficient identities, cyclicity, basis-preserving morphisms, based subrings and multifusion-unit blocks. Define ℤ₊-modules, basis-preserving module maps, restriction and direct sums. For modules with the transpose law construct their direct-sum decomposition into irreducible coordinate components.
+Use an ordinary Ring with a finite ℤ-basis, a finite set of unit indices whose basis sum is 1, and explicit positivity and involution equations (`BasedRingData`). A single unit basis index gives `FusionRingData`. Finite-basis computations use decidable equality and an inhabited unit index. Compare the structure constants with TauCeti.FusionRules, and prove coefficient identities, cyclicity, basis-preserving morphisms, based subrings and multifusion-unit blocks. Define ℤ₊-modules, basis-preserving module maps, restriction and direct sums. For modules with the transpose law construct their direct-sum decomposition into irreducible coordinate components.
 
 Source: EGNO §3.1 and Definitions 3.4.1–3.4.3.
 
@@ -27,9 +27,9 @@ Source: EGNO §3.1 and Definitions 3.4.1–3.4.3.
 
 ### 0.2 Categorical comparisons
 
-Identify the native simple basis, product and duality of a split semisimple rigid category with §0.1. For a finite nonsemisimple tensor category prove its ordinary Grothendieck ring is a transitive unital ℤ₊-ring. The fusion trace law is not imposed: [X⊗X*:𝟙] can exceed one. Identify ℤ₊-modules from semisimple module categories and prove their dual-adjointness identity.
+Identify the native simple basis, product and duality of a split semisimple rigid category with §0.1. For a finite nonsemisimple tensor category prove its ordinary Grothendieck ring is a transitive unital ℤ₊-ring. The fusion trace law is not imposed: [X⊗X*:𝟙] can exceed one. Identify ℤ₊-modules from semisimple module categories and prove their dual-adjointness identity using the adjunction (7.5) of §7.1. For an indecomposable exact module category M prove that Gr(M) is an irreducible ℤ₊-module over Gr(C), so §§2.1–2.2 apply.
 
-Source: EGNO Proposition 4.5.4, Remark 4.9.2 and Proposition 7.7.2.
+Source: EGNO Proposition 4.5.4, Remark 4.9.2, adjunction (7.5) of §7.1 and Proposition 7.7.2.
 
 *Needs:* §0.1; Tau Ceti SplitK0.simpleBasis, fusionCoeff, fusionMatrix_dual and SplitK0.ringHom_apply_dual; FiniteTensorAndExactModuleCategories §§0.5, 1.1–1.2.
 
@@ -47,13 +47,15 @@ Source: EGNO §§3.2–3.3.
 
 Use the ring-homomorphism laws for additivity and multiplicativity and Module.Basis.ringHom_apply_pos_of_nonneg for strict basis positivity. Prove algebraic integrality and dual invariance. In A⊗ℝ put R=Σ_i χ(b_i)b_i and FPdim(A)=Σ_i χ(b_i)². Prove b_iR=χ(b_i)R=Rb_i and uniqueness up to scale of the common regular eigenvector. Prove χ(b_i)=1 iff b_i b_(i*)=b_(i*) b_i=1: the inverse is a basis element.
 
-For a nonnegative unital homomorphism f between finite-rank transitive unital ℤ₊-rings prove χ_B∘f=χ_A. Separately, if f sends a regular element to a nonzero element, prove that image is regular. For fusion rings prove χ(b_i)<2 ⇒ ∃ n≥3, χ(b_i)=2 cos(π/n), using the algebraic-integer and Kronecker argument developed here.
+For a nonnegative unital homomorphism f between finite-rank transitive unital ℤ₊-rings prove χ_B∘f=χ_A. If moreover every basis element of B occurs with nonzero coefficient in the image of some basis element of A, prove that f sends regular elements to regular elements. For fusion rings prove χ(b_i)<2 ⇒ ∃ n≥3, χ(b_i)=2 cos(π/n), using the algebraic-integer and Kronecker argument developed here.
 
-Source: EGNO Proposition 3.3.6(2), Corollary 3.3.10 and Propositions 3.3.11–3.3.13.
+The signatures are `dimension_one_iff_basis_inverse` and `dimension_lt_two`; `fpDimension` is the stated sum of squares.
+
+Source: EGNO Propositions 3.3.4, 3.3.9 and 3.3.6(2), Corollary 3.3.10, Propositions 3.3.11–3.3.13, Lemma 3.3.14, Proposition 3.3.15 and Corollary 3.3.16.
 
 *Needs:* §1.1; Mathlib algebraic integers, embeddings and roots of unity; the required Kronecker theorem proved here.
 
-**Check.** In the Fibonacci ring x²=1+x, χ(x)=(1+√5)/2 and FPdim(A)=(5+√5)/2. Although x(x−1)=1, x has no basis-element inverse and χ(x)≠1.
+**Check.** In the Fibonacci ring x²=1+x, χ(x)=(1+√5)/2 and FPdim(A)=(5+√5)/2. Although x(x−1)=1, x has no basis-element inverse and χ(x)≠1. The inclusion ℤ→ℤ[C₂] sends the regular element 1 to the non-regular element 1; the basis element g has no support in its image, so the extra morphism hypothesis fails.
 
 ## Layer 2: positive modules
 
@@ -67,7 +69,7 @@ Source: EGNO Proposition 3.4.4.
 
 ### 2.2 Finiteness of irreducible ℤ₊-modules
 
-For a fixed finite based ring prove finiteness of irreducible ℤ₊-modules up to basis-preserving isomorphism. Put s=Σ_i b_i and let N be the largest coefficient of s². For a rank-d module prove P=Σ_i M_i is strictly positive, P²≤NP entrywise and d≤N. Derive the bound P_ab≤N² and enumerate the finitely many integer matrices satisfying the action identities modulo basis permutations. Construct the Perron vector of P; for fusion rings compare its common dimension ray with §2.1. No transpose-law hypothesis or scalar character on a general multifusion ring is used.
+For a fixed finite based ring prove finiteness of irreducible ℤ₊-modules up to basis-preserving isomorphism. Put s=Σ_i b_i and let N be the largest coefficient of s². For a rank-d module prove P=Σ_i M_i is strictly positive, P²≤NP entrywise and d≤N. Derive the bound P_ab≤N² and enumerate the finitely many integer matrices satisfying the action identities modulo basis permutations. Construct the Perron vector of P; for fusion rings compare its common dimension ray with §2.1. No transpose-law hypothesis or scalar character on a general multifusion ring is used. `BasedRingData`, `PositiveBasedModule` and `positive_based_module_bound` state the general based-ring case; `PositiveModule` and `positive_module_bound` state the fusion case.
 
 Source: EGNO Proposition 3.4.6.
 
@@ -79,13 +81,15 @@ Source: EGNO Proposition 3.4.6.
 
 For a fusion ring a group grading partitions the basis and respects every nonzero multiplication coefficient, the unit and duality. Faithfulness means every degree has basis support. Prove equal Frobenius–Perron dimensions of faithful components and FPdim(A)=|G|FPdim(A_e). For a fusion subring A₀ with FPdim(A)=2FPdim(A₀), construct a faithful ℤ/2-grading with neutral component A₀ (EGNO Proposition 3.5.3).
 
+The signature `graded_dimension` states the faithful-component dimension identity using `FaithfulGrading`.
+
 Source: EGNO §3.5. The additional comparisons and APIs stated here are roadmap targets.
 
 *Needs:* §§0.1, 1.1–1.2.
 
 ### 3.2 Universal grading and central series
 
-For a fusion ring generate A_ad by all basis summands of b_i b_(i*). Decompose A into indecomposable A_ad-bimodules, construct the group law on components and prove its universal grading property. Define A^(0)=A, A^(n+1)=(A^(n))_ad and nilpotence by A^(n)=ℤ𝟙 for some n. For commutative based rings define the commutator of a based subring B as the based subring generated by b_i with b_i b_(i*)∈B (EGNO Definition 3.6.9). For categorifications compare with the existing categorical adjoint and universal-grading APIs, preserving the simple basis and quotient maps.
+For a fusion ring generate A_ad by all basis summands of b_i b_(i*). Decompose A into indecomposable A_ad-bimodules, construct the group law on components and prove its universal grading property: for every faithful G-grading there is a unique group homomorphism U(A)→G respecting all basis degrees (`exists_universal_grading`). Define A^(0)=A, A^(n+1)=(A^(n))_ad and nilpotence by A^(n)=ℤ𝟙 for some n. For commutative based rings define the commutator of a based subring B as the based subring generated by b_i with b_i b_(i*)∈B (EGNO Definition 3.6.9). For categorifications compare with the existing categorical adjoint and universal-grading APIs, preserving the simple basis and quotient maps.
 
 Source: EGNO §3.6 and §4.14. The additional comparisons and APIs stated here are roadmap targets.
 
@@ -93,7 +97,7 @@ Source: EGNO §3.6 and §4.14. The additional comparisons and APIs stated here a
 
 ### 3.3 Square classes and weak integrality
 
-Define weak integrality by integer FPdim(A) and integrality by integer basis dimensions. Prove the faithful grading of a weakly integral fusion ring by an elementary abelian 2-group E in ℚ×/(ℚ×)², with distinct square-free n_e and basis dimensions in ℤ√n_e. Construct the integral neutral component and deduce that odd total dimension implies integrality.
+Define weak integrality by integer FPdim(A) and integrality by integer basis dimensions. Prove the faithful grading of a weakly integral fusion ring by an elementary abelian 2-group E in ℚ×/(ℚ×)², with distinct square-free n_e and basis dimensions in ℤ√n_e. Construct the integral neutral component and deduce that odd total dimension implies integrality (`square_class_grading` and `integral_of_odd_total_dimension`).
 
 Source: EGNO Proposition 3.5.7 and Corollary 3.5.8. The additional comparisons and APIs stated here are roadmap targets.
 
@@ -105,7 +109,7 @@ Source: EGNO Proposition 3.5.7 and Corollary 3.5.8. The additional comparisons a
 
 ### 4.1 Positive trace and semisimplicity
 
-Complexify a based ring and extend its involution conjugate-linearly. Construct the finite-dimensional semisimple algebra and its irreducible-character decomposition, central idempotents and matrix-block comparisons. Prove τ(x x*)>0 for x≠0, build the regular *-representation, and deduce semisimplicity, positivity on nonzero idempotents and the criterion τ(aⁿ)=0 for every n≥1 ⇒ a is nilpotent (EGNO Lemma 3.7.6). Include multifusion rings and scalar-extension compatibility.
+Complexify a based ring and extend its involution conjugate-linearly. Construct the finite-dimensional semisimple algebra and its irreducible-character decomposition, central idempotents and matrix-block comparisons. Prove τ(x x*)>0 for x≠0, build the regular *-representation, and deduce semisimplicity, positivity on nonzero idempotents and the criterion τ(aⁿ)=0 for every n≥1 ⇒ a is nilpotent (EGNO Lemma 3.7.6). Include multifusion rings and scalar-extension compatibility. `basedRing_complexification_isSemisimpleRing` states the general based-ring result and `complexification_isSemisimpleRing` its fusion case.
 
 Source: EGNO §3.7. The additional comparisons and APIs stated here are roadmap targets.
 
@@ -115,7 +119,7 @@ Source: EGNO §3.7. The additional comparisons and APIs stated here are roadmap 
 
 For an irreducible complex representation E form z_E=Σ_i Tr_E(b_i)b_(i*). Prove that z_E is central, acts on E by a scalar f_E and vanishes on inequivalent irreducibles; define f_E as its formal codegree. Prove positivity, algebraic integrality and regular-representation trace identities. Distinguish z_E from the Casimir Σ_i b_i b_(i*), which acts on E by dim(E)f_E.
 
-For an actual fusion-category realization prove the cyclotomic character theorem of EGNO §9.3: one root of unity ξ suffices for all Tr_E(b_i) to belong to ℤ[ξ]. Construct the irreducible-character/centre-induction comparison and root-of-unity argument here. First use the canonical spherical pivotalization and prove descent of the character statement to the original Grothendieck ring; its two-to-one simple-lift map and tensor/trace comparison are part of this target. This statement is not made for all abstract based rings and does not assume a pivotal structure on the original fusion category.
+For a fusion-category realization prove the cyclotomic character theorem of EGNO §9.3: one root of unity ξ suffices for all Tr_E(b_i) to belong to ℤ[ξ] (`cyclotomic_character_values` on `TauCeti.SplitK0 C`). Construct the irreducible-character/centre-induction comparison and root-of-unity argument here. First use the canonical spherical pivotalization and prove descent of the character statement to the original Grothendieck ring; its two-to-one simple-lift map and tensor/trace comparison are part of this target. This statement is not made for all abstract based rings and does not assume a pivotal structure on the original fusion category.
 
 Source: Ostrik, On formal codegrees of fusion categories, Lemmas 2.3 and 2.6; EGNO Theorem 9.3.11 for categorical cyclotomic characters.
 
