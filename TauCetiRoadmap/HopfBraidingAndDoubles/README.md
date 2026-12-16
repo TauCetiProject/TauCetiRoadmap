@@ -503,7 +503,7 @@ interfaces. These results concern untwisted finite-group doubles.
 
 ### Complete low-class-number input for the restricted CGR list
 
-This subsection owns the missing group-classification interface used above.
+This subsection owns the group-classification interface used above.
 Construct the finite table L₉ of groups with at most nine conjugacy classes,
 using the presentations and identifications in [VL85, VL86], the primary
 sources cited by [CGR, reference 35]. State and prove: each entry is a
@@ -512,6 +512,32 @@ G with k(G)≤9 is isomorphic to exactly one entry. For every entry and every
 conjugacy class, provide a representative and a proved isomorphism type
 and order of its centralizer. A table of orders alone does not supply the
 centralizers' own conjugacy-class counts.
+
+The nonabelian simple part of L₉ is explicitly given by [Landauer,
+printed p. 3 and Table I, printed p. 50]:
+
+| k(G) | G, up to isomorphism | Order |
+|---|---|---|
+| 5 | A₅ ≅ PSL(2,4) ≅ PSL(2,5) | 60 |
+| 6 | PSL(2,7) ≅ PSL(3,2) | 168 |
+| 7 | A₆ ≅ PSL(2,9) | 360 |
+| 8 | PSL(2,11) | 660 |
+| 9 | PSL(2,8) | 504 |
+| 9 | PSL(2,13) | 1092 |
+| 9 | A₇ | 2520 |
+
+Here Aₙ is the alternating group and PSL(d,q) is the projective special
+linear group over the field with q elements. In this nonabelian simple
+subtable the counts are zero for k<5, one for each k=5,6,7,8, and three
+for k=9. The theorem on printed p. 3 supplies the nine-class case;
+Table I includes the smaller cases, rechecked in the thesis. The proof
+uses the class-equation search of §3 (printed pp. 10–31), the
+centralizer bounds and eliminations of §4 (printed pp. 32–49), and
+the group-theoretic inputs listed in §2. Its historical computation
+must be replaced by proved enumeration and elimination in the target
+implementation. This subtable gives neither the nonsimple and abelian
+entries of L₉ nor the isomorphism types of all their centralizers.
+The complete L₉ and centralizer target above includes those cases.
 
 Separately prove the reduction `r(G)≤50 ⇒ k(G)≤9` used in [CGR] Theorem 2.
 Spell out its lower bounds on class numbers of groups with nontrivial
@@ -531,12 +557,12 @@ isomorphisms; TauCeti `card_irreducibleCharacters`; the preceding CGR S/T
 formulas and transport. Dependency order is complete L₉/centralizer table
 and the independent reduction → exact rank filtering → the 33-group
 classification → finite-list S separation. The generic order bound does
-not replace the explicit complete table. [VL85, VL86] have been identified
-bibliographically through [CGR, reference 35]; their primary tables and
-proofs have not yet been independently read or qualified here. Their
-transcription, completeness proof and centralizer identifications are
-explicit unproved source/implementation obligations, not assumed library
-results.
+not replace the explicit complete table. [Landauer] supplies the
+nonabelian simple subtable stated above; [VL85, VL86] are the general
+classification sources cited by [CGR, reference 35]. The nonsimple and
+abelian entries, their presentations, and all centralizer isomorphisms
+are additional inputs to the complete L₉ theorem. Neither the simple
+subtable nor a list of centralizer orders supplies that theorem.
 
 ## Scope and ownership
 
@@ -661,5 +687,18 @@ Verlinde under their hypotheses. TensorGroupActionsAndEquivariantization
 - [VL86] A. Vera López and J. Vera López, *Classification of finite groups
   according to the number of conjugacy classes II*, Israel J. Math. 56
   (1986), 188–221, [DOI 10.1007/BF02766124](https://doi.org/10.1007/BF02766124).
-  These are [CGR, reference 35]. Specific primary table/theorem locators
-  remain unqualified; no locator is inferred from the bibliographic entry.
+  These are the general classification sources in [CGR, reference 35].
+- [Landauer] C. A. Landauer, *Simple Groups with 9, 10, and 11 Conjugate
+  Classes*, PhD thesis, California Institute of Technology, 1973
+  (submitted 11 July 1972),
+  [primary thesis](https://thesis.caltech.edu/10668/01/Landauer_CA_1973.pdf).
+  Printed p. 3 states the nine-class nonabelian simple-group theorem;
+  Table I, printed p. 50, lists the nonabelian simple groups with at most
+  eleven classes. Sections 2–4 give its group-theoretic inputs,
+  class-equation search and centralizer/elimination arguments. The
+  eight-class general-group thesis cited on printed pp. 1 and 53 is
+  E. K. Annaveddar, *Determination of the finite groups having eight
+  conjugate classes*, Arizona State University, 1971; this bibliographic
+  pointer is not the complete general-group statement used by L₉.
+  Table II and its note on printed pp. 51–52 concern known examples
+  beyond eleven classes and do not assert their complete classification.
