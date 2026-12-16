@@ -650,6 +650,8 @@ cutoff); `gap_division_of_invariant_not_planar` and its specialisations
 `example` and so cannot be cited by name at all. None of them certifies an inequality, an
 optimality claim or a planar statement, and none should be cited as one.
 
+*Needs:* §§1.2–1.3, 2.2, 3.1, 3.5, 4.1–4.2, 4.5.
+
 ## Worked examples
 
 The following examples pin conventions and consumers; they are not new census claims and are not a substitute for the admitted proofs above.
