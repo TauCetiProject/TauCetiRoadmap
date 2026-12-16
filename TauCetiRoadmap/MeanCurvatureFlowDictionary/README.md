@@ -30,20 +30,24 @@ Immersion geometry (second fundamental form, principal curvatures, induced metri
 Ceti and RiemannianGeometry, whose mean curvature vector is averaged: the flow uses n times it.
 Varifolds supplies varifolds, their weights, convergence, dilations and first variation, with the
 Euclidean case in Tau Ceti; an integral Brakke flow is a family of weights of integral varifolds.
+Varifolds also supplies the area measure of an immersion, which counts sheets with multiplicity,
+and the Gaussian area of a measure, which this roadmap extends to measures read in dimension 0.
 RiemannianManifoldsWithConvexBoundary and Tau Ceti supply regular domains and the curvatures of
 their boundaries, which the convexity conditions constrain, and GeometricMeasureTheory the sets of
 finite perimeter behind cyclic flows.
 
 - Layer 1: smooth mean curvature flow of immersions, with Lagrangian flows in ℂⁿ; parabolic
   similarities and rescaled flows; ancient, eternal and immortal flows; the Gaussian area of a
-  measure and the entropy.
+  measure and the entropy; maximal flows.
 - Layer 2: the self-similar solutions (shrinkers, the shrinking sphere, generalized cylinders,
-  expanders and translators), with the round models computed.
+  expanders and translators), with the round models computed, and the stability operator of a
+  shrinker.
 - Layer 3: integral Brakke flows, their spacetime support, regular, singular and cylindrical
-  points, convergence, tangent flows and blowdown limits.
+  points, convergence (also locally smooth convergence), tangent flows, limit flows and blowdown
+  limits, and smoothly immersed Brakke flows.
 - Layer 4: bounded area ratios, the Gaussian density, and the unit-regular and cyclic classes.
 - Layer 5: the set-theoretic weak flows, built from classical flows and their heat boundary: weak
-  set flows, the level set flow, outer and inner flows, and fattening.
+  set flows, the level set flow, outer and inner flows, fattening, and the arrival time.
 - Layer 6: mean-convex, β-uniformly two-convex and α-Andrews domains, standard caps, strong
   δ-necks, and the flows with surgery of Haslhofer–Kleiner and of Daniels-Holgate.
 
@@ -86,7 +90,8 @@ finite perimeter behind cyclic flows.
   `MeasureTheory.Measure.euclideanHausdorffMeasure` in dimension n, and ω_n is the volume of the
   unit ball of ℝⁿ (ω₁ = 2, ω₂ = π).
 - **Gaussian area.** F_(x₀,t₀)(μ) = (4πt₀)^(−n/2) ∫ exp(−|x−x₀|²/(4t₀)) dμ(x) for t₀ > 0, with
-  n ≥ 0 the dimension in which μ is read, not the ambient dimension (1.5). Witness: an n-plane of
+  n ≥ 0 the dimension in which μ is read, not the ambient dimension: Varifolds §6.3b for
+  1 ≤ n ≤ N, extended in 1.5 to every n ≥ 0. Witness: an n-plane of
   multiplicity one through x₀ has F_(x₀,t₀) = 1 for every t₀. Tau Ceti's `TauCeti.heatKernel`
   normalises by the ambient dimension and is not used.
 - **Spacetime.** For a set 𝒦 of spacetime and a time t, 𝒦(t) = {x : (x, t) ∈ 𝒦} is its slice.
@@ -232,17 +237,21 @@ on (−∞, T_e] and call eternal, or immortal, when T_e = ∞ (CHHW §1.1, Coro
 For a Borel measure μ on ℝ^N read in dimension n, the entropy `entropy` is
 λ(μ) = sup over x₀ ∈ ℝ^N and t₀ > 0 of F_(x₀,t₀)(μ), a value in [0, ∞], where F is the Gaussian
 area of 1.5 (Colding–Minicozzi (0.5)–(0.6); CMS2023 Definition 1.6; CCMS2020
-(2.5)). For an embedded n-submanifold Σ, λ(Σ) is the entropy of its weight Hⁿ⌞Σ (Varifolds §2.3),
-and for a family (μ_t)_(t∈I) it is the supremum over t of λ(μ_t) (CCMS2020 (2.6)). λ(Sᵏ) denotes
-the entropy of a round k-sphere in ℝᵏ⁺¹ for k ≥ 0, and λ(S⁻¹) = 2 by convention (CMS2023,
-before Corollary 1.23).
+(2.5)). For an embedded n-submanifold Σ, λ(Σ) is the entropy of its weight Hⁿ⌞Σ (Varifolds §2.3).
+For an immersion f of an n-manifold into ℝ^N, λ(f) is the entropy of its area measure A_f
+(Varifolds §3.2a), the area counted with multiplicity; when f is an embedding with locally finite
+area, A_f = Hⁿ⌞f(M) (Varifolds §3.2a) and the two readings agree. For a family (μ_t)_(t∈I) the
+entropy is the supremum over t of λ(μ_t) (CCMS2020 (2.6)), and a smooth family of immersions F_t
+is read through its family (A_(F_t)). λ(Sᵏ) denotes the entropy of a round k-sphere in ℝᵏ⁺¹ for
+k ≥ 0, and λ(S⁻¹) = 2 by convention (CMS2023, before Corollary 1.23).
 
-*Needs:* 1.5; Varifolds §2.3; Mathlib suprema in ℝ≥0∞.
+*Needs:* 1.5; Varifolds §2.3 and §3.2a; Mathlib suprema in ℝ≥0∞.
 
 - λ is invariant under rigid motions and under x ↦ cx (c > 0) with the n-dimensional
   normalisation, because F_(cx₀,c²t₀)(c·μ) = F_(x₀,t₀)(μ); in particular λ(Sᵏ) does not depend on
   the radius or centre.
-- λ is monotone in μ and subadditive: λ(μ + ν) ≤ λ(μ) + λ(ν).
+- λ is monotone in μ, subadditive, λ(μ + ν) ≤ λ(μ) + λ(ν), and homogeneous, λ(cμ) = cλ(μ) for
+  c ≥ 0.
 
 **Checks.**
 
@@ -254,48 +263,73 @@ before Corollary 1.23).
 - F_(0,1) of Sⁿ(√(2n)) is (4π)^(−n/2) |Sⁿ| (2n)^(n/2) exp(−n/2): for n = 1 this is
   √(2π/e) ≈ 1.520 and for n = 2 it is 4/e ≈ 1.472, so λ(S¹) ≥ √(2π/e) and λ(S²) ≥ 4/e. That
   these are the values is Stone's computation (CMS2023 Remark 1.9), not used.
+- The doubly covered circle f(z) = z² on S¹ ⊂ ℂ = ℝ² has A_f = 2H¹⌞S¹ (Varifolds §3.2a, first
+  Check), so λ(f) = 2λ(S¹) ≥ 2√(2π/e) ≈ 3.04, while the weight H¹⌞f(S¹) of its image, counted
+  once, has entropy λ(S¹).
 
 ### 1.5 The Gaussian area of a measure
 
 Let μ be a Borel measure on ℝ^N read in dimension k ≥ 0. For x₀ ∈ ℝ^N and t₀ > 0 its Gaussian
 area `gaussianArea` is F_(x₀,t₀)(μ) = (4πt₀)^(−k/2) ∫ exp(−|x−x₀|²/(4t₀)) dμ(x), a value in
-[0, ∞]; the factor uses k, not N. For a varifold it is the Gaussian area of the weight, and for
-an embedded k-submanifold Σ that of Hᵏ⌞Σ (Varifolds §2.3) (Colding–Minicozzi (0.5); the
-integrand is the backward heat kernel of CCMS2020 (2.1)). The dimension k = 0, with factor 1, is
-included: 1.4 uses it for λ(S⁰).
+[0, ∞]; the factor uses k, not N (Colding–Minicozzi (0.5); the integrand is the backward heat
+kernel of CCMS2020 (2.1)). For 1 ≤ k ≤ N this is the Gaussian area of Varifolds §6.3b, which also
+reads it for varifolds, C¹ embedded submanifolds and immersions and proves its scaling law, radial
+form, monotonicity and area-ratio bound, with the plane and circle Checks; all of this is cited
+from there. This section extends the definition and those statements to the other dimensions:
+k = 0, with factor 1, which 1.4 uses for λ(S⁰), and k > N, so that the statements of 4.1 carry no
+bound on n.
 
-*Needs:* Varifolds §2.3 and §3.2; Mathlib `MeasureTheory.lintegral_eq_lintegral_meas_lt` and
-`GaussianFourier.integral_rexp_neg_mul_sq_norm`.
+*Needs:* Varifolds §6.3b; Mathlib `MeasureTheory.lintegral_eq_lintegral_meas_lt`.
 
-- F_(x₀,t₀) is additive and monotone in μ.
-- Scaling: F_(x₀,t₀)(μ) = F_(0,1)(μ_(x₀,√t₀)), where μ_(x,r)(A) = r⁻ᵏ μ(x + rA) is the weight form of
-  the dilation of Varifolds §3.2 and the action on one measure of D_(X₀,1/r) of the conventions.
-- Radial form: F_(x₀,t₀)(μ) = (4πt₀)^(−k/2) ∫₀^∞ μ(B_ρ(x₀)) (ρ/(2t₀)) exp(−ρ²/(4t₀)) dρ, by the
-  layer-cake formula for x ↦ exp(−|x−x₀|²/(4t₀)), whose set of values above s ∈ (0, 1) is the open
-  ball B_ρ(x₀) with s = exp(−ρ²/(4t₀)); no finiteness of μ is assumed.
-- Area-ratio bound: if μ(B_ρ(x₀)) ≤ Λρᵏ for every ρ > 0, then F_(x₀,t₀)(μ) ≤ Λ/ω_k for every t₀ > 0,
-  since ∫₀^∞ ρᵏ (ρ/(2t₀)) exp(−ρ²/(4t₀)) dρ = (4t₀)^(k/2) Γ(k/2 + 1) and ω_k = π^(k/2)/Γ(k/2 + 1).
+- For k = 0 and for k > N: F_(x₀,t₀) is additive and monotone in μ; the scaling law
+  F_(x₀,t₀)(μ) = F_(0,1)(μ_(x₀,√t₀)) holds with μ_(x,r)(A) = r⁻ᵏ μ(x + rA), the action on one
+  measure of D_(X₀,1/r) of the conventions; the radial form
+  F_(x₀,t₀)(μ) = (4πt₀)^(−k/2) ∫₀^∞ μ(B_ρ(x₀)) (ρ/(2t₀)) exp(−ρ²/(4t₀)) dρ holds with no finiteness
+  of μ; and μ(B_ρ(x₀)) ≤ Λρᵏ for every ρ > 0 gives F_(x₀,t₀)(μ) ≤ Λ/ω_k for every t₀ > 0, with
+  ω₀ = 1. The proofs are those of Varifolds §6.3b, which use k only through
+  ∫₀^∞ ρᵏ (ρ/(2t₀)) exp(−ρ²/(4t₀)) dρ = (4t₀)^(k/2) Γ(k/2 + 1) and ω_k = π^(k/2)/Γ(k/2 + 1).
 
 **Checks.**
 
-- A k-plane P of multiplicity one at distance d from x₀ has F_(x₀,t₀)(Hᵏ⌞P) = exp(−d²/(4t₀)), since
-  the integral of exp(−|y|²/(4t₀)) over ℝᵏ is (4πt₀)^(k/2); through x₀ it is 1 for every t₀, the
-  equality case Λ = ω_k of the area-ratio bound. Normalising by the ambient dimension instead, as
-  `TauCeti.heatKernel` does, gives a plane through x₀ the value (4πt₀)^((k−N)/2), which varies
-  with t₀ when k < N.
-- For the circle C_R of radius R about 0 in ℝ² (k = 1),
-  F_(0,t₀)(H¹⌞C_R) = 2πR (4πt₀)^(−1/2) exp(−R²/(4t₀)) = √π u exp(−u²/4) with u = R/√t₀, so it
-  depends on R and t₀ through u only, in line with the scaling law; its maximum, at u = √2, is
-  √(2π/e) ≈ 1.520.
 - For k = 0 and the counting measure of m points, F_(x₀,t₀) is a sum of m Gaussian factors, each
-  at most 1, so it is at most m: the area-ratio bound with Λ = m and ω₀ = 1.
+  at most 1, so it is at most m: the area-ratio bound with Λ = m and ω₀ = 1. For one point it is
+  exp(−d²/(4t₀)), d the distance to x₀, the case k = 0 of the plane Check of Varifolds §6.3b.
+
+### 1.6 Maximal flows
+
+Let M be an n-manifold without boundary and 0 < T ≤ ∞. A mean curvature flow
+F : M × [0, T) → ℝ^N that is smooth on M × [0, T) (one-sided time derivatives at 0) and whose
+slices are proper immersions is maximal if T = ∞, or if there is no mean curvature flow
+F′ : M′ × [0, T′) → ℝ^N of the same kind, M′ an n-manifold without boundary, with T′ > T and
+A_(F′_t) = A_(F_t) for every t ∈ [0, T); here A is the area measure of Varifolds §3.2a. T is then
+the maximal time of F. Comparing area measures rather than maps makes the notion independent of
+parametrisations, since A_(f∘φ) = A_f for every diffeomorphism φ (Varifolds §3.2a).
+Lotay–Schulze–Székelyhidi Corollary 1.3 is stated for a smooth, properly immersed, maximal
+Lagrangian mean curvature flow on [0, T) with T < ∞, and the proof of Haslhofer–Kleiner (surgery)
+Proposition 3.8 starts from the smooth solution on its maximal time interval. That a closed
+initial submanifold has a maximal flow, unique up to parametrisation, and that its curvature is
+unbounded near a finite maximal time are theorems not stated here.
+
+*Needs:* 1.1, 1.2; Varifolds §3.2a.
+
+- Maximality is preserved by rigid motions, and by parabolic dilations (x, t) ↦ (λx, λ²t), which
+  multiply the maximal time by λ²; the restriction of a flow on [0, T) to [0, T″), T″ < T, is not
+  maximal.
+
+**Checks.**
+
+- The shrinking sphere F(p, t) = √(R² − 2nt) p on Sⁿ × [0, R²/(2n)) is maximal. For a flow F′ as
+  above on [0, T′) with T′ > T = R²/(2n), and a compact C ⊆ M′ with nonempty interior, the area of
+  F′_s on C is continuous in s and positive at s = T, where F′_T is an immersion; it is at most the
+  total mass |Sⁿ|(R² − 2ns)^(n/2) of A_(F′_s) = A_(F_s), which tends to 0 as s ↑ T.
+- The static plane on [0, ∞) is maximal, and its restriction to [0, 1) is not.
 
 ### Examples
 
 - The shrinking sphere √(R² − 2nt) Sⁿ, its rescaled flow (the static sphere of radius √(2n)), and
-  its entropy bound λ ≥ 4/e for n = 2.
+  its entropy bound λ ≥ 4/e for n = 2; it is a maximal flow.
 - The grim reaper as a smooth flow, and ℝⁿ ⊂ ℂⁿ as a static Lagrangian flow.
-- The entropy of S⁰ computed from two Gaussians.
+- The entropy of S⁰ computed from two Gaussians, and that of the doubly covered circle.
 
 ### Dependencies
 
@@ -304,11 +338,10 @@ included: 1.4 uses it for λ(S⁰).
   `TauCeti.inducedRiemannianMetric`, `TauCeti.Manifold.curveVelocity`,
   `TauCeti.Manifold.curveCurvatureVector`, `TauCeti.Manifold.parabolicRescale`,
   `TauCeti.imInnerSymplecticForm`, `TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap`.
-- Varifolds §2.3, §3.1, §3.2.
+- Varifolds §2.3, §3.1, §3.2, §3.2a (area measure of an immersion) and §6.3b (Gaussian area).
 - CalibratedGeometry §5.3 (special Lagrangians are minimal), for a Check.
 - Mathlib: `MeasureTheory.Measure.map`, `MeasureTheory.Measure.euclideanHausdorffMeasure`,
-  `CovariantDerivative.leviCivitaConnection`, `MeasureTheory.lintegral_eq_lintegral_meas_lt`,
-  `GaussianFourier.integral_rexp_neg_mul_sq_norm`.
+  `CovariantDerivative.leviCivitaConnection`, `MeasureTheory.lintegral_eq_lintegral_meas_lt`.
 
 ## Layer 2: self-similar solutions
 
@@ -449,17 +482,55 @@ A Lagrangian translator is a Lagrangian immersed n-submanifold of ℂⁿ that is
 - For n = 1 in ℝ², the translators are the planar translating curves that RiemannianGeometry
   R4.9.6 and R4.9.6b use for curve-shortening flow.
 
+### 2.6 The stability operator of a shrinker
+
+Let f : M → ℝⁿ⁺¹ be an immersion of an n-manifold that is a self-shrinker (2.1), M carrying the
+induced metric. Its drift Laplacian ℒ and its stability operator L act on C² functions u on M by
+
+ℒu = Δu − ½⟨f, df(∇u)⟩ and Lu = ℒu + |A|²u + ½u,
+
+where Δ = div ∘ ∇ is the Laplace–Beltrami operator (`TauCeti.Manifold.laplaceBeltrami`), ∇u the
+gradient (`TauCeti.Manifold.mgradient`), both for the induced metric, and |A|² the squared norm of
+the second fundamental form (`TauCeti.immersionSecondFundamentalFormNormSq`), the sum of the
+squares of the principal curvatures (Colding–Minicozzi (3.7), (4.13) and (5.1), where ⟨x, ∇u⟩
+is ⟨f, df(∇u)⟩). L acts on the speeds u of normal variations uν, ν a unit normal field; its formula
+does not involve ν. For a unit normal field ν write H_ν = −⟨H⃗, ν⟩, which equals ⟨f, ν⟩/2 by the
+shrinker equation. That L gives the second variation of the Gaussian area F_(0,1) at a shrinker
+(Colding–Minicozzi Theorem 4.14) is a theorem not stated here.
+
+*Needs:* 2.1; 2.3 for a Check; Tau Ceti `TauCeti.Manifold.laplaceBeltrami`,
+`TauCeti.Manifold.mgradient` and `TauCeti.immersionSecondFundamentalFormNormSq`.
+
+- On an open set of M with a smooth unit normal field ν, LH_ν = H_ν and L⟨v, ν⟩ = ½⟨v, ν⟩ for every
+  v ∈ ℝⁿ⁺¹ (Colding–Minicozzi Theorem 5.2).
+- L is unchanged when f is replaced by R ∘ f for R ∈ O(n + 1), again a shrinker (2.1), and
+  L_(f∘φ)(u ∘ φ) = (L_f u) ∘ φ for a diffeomorphism φ onto M.
+
+**Checks.**
+
+- On Sⁿ(√(2n)) the position is normal and |A|² = n/(2n) = 1/2, so L = Δ + 1 (the proof of
+  Colding–Minicozzi Lemma 4.23). The constant H_ν = √(2n)/2, for the outward ν, satisfies
+  LH_ν = H_ν; ⟨v, ν⟩ = ⟨v, x⟩/√(2n) is a first spherical harmonic, with Δ⟨v, ν⟩ = −(n/(2n))⟨v, ν⟩,
+  so L⟨v, ν⟩ = ½⟨v, ν⟩.
+- On a hyperplane through 0, |A| = 0 and L = Δ − ½⟨x, ∇·⟩ + ½; H_ν = 0, and the constant ⟨v, ν⟩
+  satisfies L⟨v, ν⟩ = ½⟨v, ν⟩.
+- On the cylinder C_j of 2.3, |A|² = j/(2j) = 1/2, so L = ℒ + 1, and the constant
+  H_ν = j/√(2j) = √(j/2), for the outward ν, satisfies LH_ν = H_ν.
+
 ### Examples
 
 - Shrinkers: hyperplanes through 0, Sⁿ(√(2n)), the generalized cylinders, and the Lagrangian torus
   S¹(√2) × S¹(√2) ⊂ ℂ².
 - Expanders and translators: hyperplanes through 0, and the grim reaper.
+- The stability operator on the round sphere, the hyperplane and the cylinders.
 
 ### Dependencies
 
 - Layer 1 (1.1, 1.2, 1.4, 1.5).
 - Tau Ceti `TauCeti.immersionMeanCurvatureVector` and `TauCeti.orthogonalNormalSpace` (the normal
-  part x^⊥); Mathlib `CovariantDerivative.leviCivitaConnection` (the flat connection of ℝ^N) and
+  part x^⊥), and `TauCeti.Manifold.laplaceBeltrami`, `TauCeti.Manifold.mgradient` and
+  `TauCeti.immersionSecondFundamentalFormNormSq` (2.6); Mathlib
+  `CovariantDerivative.leviCivitaConnection` (the flat connection of ℝ^N) and
   `MeasureTheory.Measure.euclideanHausdorffMeasure`.
 - RiemannianGeometry R4.9.6 and R4.9.6b (planar curve-shortening), for a Check.
 
@@ -593,16 +664,34 @@ the same holds with test functions eventually supported in U_i and times eventua
 is the form used for blow-ups and blowdowns. White's variant asks for the measure convergence at
 almost every time only (White (flat chains) §4.2, (30)–(31)).
 
+Locally smooth convergence. Families (A^i_t) of closed subsets of ℝ^N, each defined for t in an
+interval containing every compact subinterval of J once i is large, converge locally smoothly to a
+family (Z_t)_(t∈J) on an open set D ⊆ ℝ^N, J an open interval, if for every bounded open D′ with
+closure in D, every compact interval J′ ⊆ J, every k and every δ > 0, (A^i_t) is δ-close in C^k
+to (Z_t) on D′ over J′ (conventions) for all large i. Integral Brakke flows 𝓜_i converge locally
+smoothly with multiplicity one to a family (M_t)_(t∈J) of smooth n-submanifolds properly embedded
+in D if the families (spt μ^i_t) converge locally smoothly to (M_t) on D over J and, for D′ and J′
+as above and all large i, μ^i_t⌞D′ = Hⁿ⌞(spt μ^i_t ∩ D′) for t ∈ J′. 3.6 reads CHHW Definition 1.16
+with the first notion, for the slices of rescaled level set flows.
+
 *Needs:* 3.1; Varifolds §1.4; Tau Ceti `TauCeti.VarifoldTendsto`.
 
 - Limits are unique when they exist; parabolic similarities commute with limits.
+- Locally smooth convergence is preserved by parabolic similarities, and passes to smaller D and J.
 
 **Checks.**
 
-- The static planes {x_N = 1/i} converge to the static plane {x_N = 0}.
+- The static planes {x_N = 1/i} converge to the static plane {x_N = 0}, also locally smoothly with
+  multiplicity one: Ψ_t is the translation by e_N/i, and Ψ_t − id is the constant e_N/i.
 - The flows equal to a plane P for t < 1/i and to 0 afterwards converge to the flow equal to P for
   t ≤ 0 and to 0 for t > 0. Under White's variant the flow vanishing from t = 0 on is also a limit,
   so limits are not unique there: the two notions differ.
+- The static pairs of planes {x_N = ±1/i}, each of multiplicity one, converge as Brakke flows to the
+  static plane {x_N = 0} of multiplicity two, and their supports do not converge locally smoothly to
+  that plane: a diffeomorphism C¹-close to the identity on a ball carries the plane, inside a
+  slightly smaller ball, onto a graph over it, which meets each normal line once, while the pair
+  meets it twice. The static plane of multiplicity two converges to itself, and not with
+  multiplicity one, since its measure is twice Hⁿ of its support.
 
 ### 3.5 Tangent flows and blowdown limits
 
@@ -614,21 +703,33 @@ interior to I and on (−∞, 0] when t₀ = max I: these are the intervals that
 λ_j²(I − t₀) exhaust, and fixing them makes the limit unique (3.4). A blowdown limit of an
 ancient integral Brakke flow is a limit of D_(λ_j)𝓜 for some λ_j → 0, on (−∞, 0) if sup I is
 finite, whether or not I contains it, and on ℝ if I = ℝ (CHHW Definition 1.3, there also
-called the tangent flow at infinity). Limit flows and special limit flows with moving centres
-(Lee–Zhu Definition 2.3(1)–(2)) and White's blow-up flows (White (flat chains) §4) are recorded variants.
-Existence of tangent flows and their backward self-similarity follow from Huisken's monotonicity
-and Brakke compactness and are not stated here.
+called the tangent flow at infinity). For X₀ with t₀ in the interior of I, a limit flow at X₀ is
+an integral Brakke flow on ℝ^N × ℝ that is the limit (3.4, on growing domains) of D_(X_j,λ_j)𝓜
+for some sequences λ_j → ∞ and X_j = (x_j, t_j) → X₀, the moving centres X_j being arbitrary
+points of spacetime; the rescaled intervals λ_j²(I − t_j) exhaust ℝ. It is a special limit flow
+if t_j < t₀ for every j. These are Lee–Zhu Definition 2.3(1)–(2), whose case X_j = X₀, their
+2.3(3), is the tangent flow above. White's blow-up flows (White (flat chains) §4) are a recorded
+variant. Existence of tangent flows and their backward self-similarity follow from Huisken's
+monotonicity and Brakke compactness and are not stated here.
 
-*Needs:* 1.2, 1.3, 3.1, 3.3, 3.4; 2.1 for a Check.
+*Needs:* 1.2, 1.3, 3.1, 3.3, 3.4; 2.1 and 2.2 for Checks.
 
 - For a parabolic similarity P(x, t) = (a + λRx, b + λ²t), D_(P(X₀),μ) ∘ P = R ∘ D_(X₀,λμ), so the
-  tangent flows of P·𝓜 at P(X₀) are the images under R of the tangent flows of 𝓜 at X₀.
+  tangent flows of P·𝓜 at P(X₀) are the images under R of the tangent flows of 𝓜 at X₀, and the
+  same holds for limit flows and special limit flows.
+- At X₀ with t₀ in the interior of I, every tangent flow is a limit flow, with X_j = X₀.
 
 **Checks.**
 
 - At a regular point the tangent flow is the static multiplicity-one tangent plane through 0.
+  The limit flows there are the static multiplicity-one translates of that plane at distance
+  d = lim λ_j dist(x_j, spt μ_(t_j)) from 0 when this limit is finite, and the zero flow when it is
+  infinite.
 - Every D_((a,T),λ) of the shrinking sphere continued by 0 is the shrinking sphere about (0, 0)
-  continued by 0, so that flow is its tangent flow at (a, T).
+  continued by 0, so that flow is its tangent flow at (a, T). Along centres X_j = (a, t_j), its
+  limit flows at (a, T) are the shrinking spheres about (0, τ) continued by 0, where
+  τ = lim λ_j²(T − t_j) ∈ ℝ, and the zero flow when |λ_j²(T − t_j)| → ∞; for the special ones,
+  τ ≥ 0.
 - The shrinking flow √(−t)Σ, t < 0, of a shrinker Σ ∈ 𝒮_n (2.1), continued by 0, is fixed by
   every D_λ, so it is its own tangent flow at (0, 0) and its own blowdown limit.
 
@@ -647,12 +748,12 @@ one. CHHW Definition 1.16 is the level-set counterpart of a neck, stated without
 evolution of a closed embedded hypersurface bounding a compact region has an inward (outward) neck
 singularity at X if, with 𝓕 and 𝓕′ the level set flows of the region and of the closure of its
 complement (5.4, below), the parabolic rescalings of 𝓕 (of 𝓕′) about X by factors tending to ∞
-converge locally smoothly with multiplicity one to the shrinking solid cylinder
-B̄ⁿ(√(−2(n − 1)s)) × ℝ, s < 0, up to rotation. It carries an inside and an outside and no Brakke flow, so its comparison
-with the necks defined here goes through such a Brakke flow. That the tangent flow at a cylindrical
-point is unique is a theorem not used here.
+converge locally smoothly with multiplicity one (3.4, for their families of slices) to the
+shrinking solid cylinder B̄ⁿ(√(−2(n − 1)s)) × ℝ, s < 0, up to rotation. It carries an inside and
+an outside and no Brakke flow, so its comparison with the necks defined here goes through such a
+Brakke flow. That the tangent flow at a cylindrical point is unique is a theorem not used here.
 
-*Needs:* 2.3, 3.3, 3.5; 5.4 (below), for the comparison with CHHW Definition 1.16 only.
+*Needs:* 2.3, 3.3, 3.4, 3.5; 5.4 (below), for the comparison with CHHW Definition 1.16 only.
 
 - The type is invariant under parabolic similarities.
 
@@ -664,11 +765,59 @@ point is unique is a theorem not used here.
 - (0, 0) is a neck point of the shrinking neck Sⁿ⁻¹(√(−2(n − 1)t)) × ℝ continued by 0, by the
   last Check of 3.5.
 
+### 3.7 Smoothly immersed Brakke flows
+
+Let U ⊆ ℝ^N be open and 1 ≤ n ≤ N. An n-dimensional integral Brakke flow 𝓜 = (μ_t)_(t∈I) in U is
+smoothly immersed if every point X = (x, t) of its support has r > 0 with B_r(x) ⊆ U, an
+n-manifold Σ without boundary and a mean curvature flow F : Σ × J → B_r(x) on
+J = (t − r², t + r²) ∩ I, smooth on Σ × J (with one-sided time derivatives at an endpoint of I
+that J contains), whose slices are proper immersions into B_r(x), with μ_s⌞B_r(x) = A_(F_s) for
+every s ∈ J, where A_(F_s) is the area measure of Varifolds §3.2a (Lotay–Schulze–Székelyhidi
+Definition A.1). The measure then counts the sheets through a point, as the source asks of the
+multiplicity. For N = 2n and U ⊆ ℂⁿ, the flow is Lagrangian if the F can be chosen with
+Lagrangian slices (1.1). No global parametrisation is asked for. Lotay–Schulze–Székelyhidi
+Theorem 1.1 is stated for smoothly immersed ancient Lagrangian Brakke flows.
+
+*Needs:* 1.1, 1.2, 3.1, 3.2, 3.3; 1.4 for a Check; Varifolds §3.1 and §3.2a.
+
+- Let F : M × I → U be a mean curvature flow of an n-manifold M without boundary that is smooth on
+  M × I (with one-sided time derivatives at an endpoint that I contains), whose slices are
+  immersions, and for which (p, t) ↦ (F(p, t), t) is proper from M × I to U × I. Then
+  μ_t = A_(F_t) is a smoothly immersed integral Brakke flow, with Brakke's inequality an equality
+  (Lotay–Schulze–Székelyhidi Remark 1.2). A_(F_t) is the weight of the varifold
+  V_(F_t) = (F_t)_#[M] of Varifolds §3.2a, which is integral (Varifolds §3.1); its first variation
+  is X ↦ −∫_M ⟨H⃗, X ∘ F_t⟩ dvol_(F_t), with no singular part; and its generalized mean curvature at
+  F_t(p) is H⃗(p) for A_(F_t)-almost every point, since two sheets that meet in a set of positive
+  measure have the same tangent plane and the same second fundamental form at almost every point
+  of it. When the slices are embeddings, A_(F_t) = Hⁿ⌞F_t(M) and this is the flow of the second
+  API bullet of 3.1.
+- Restriction to a subinterval and to an open subset of U, and parabolic similarities (1.2),
+  preserve smoothly immersed Brakke flows; at every regular point (3.3) the condition holds with
+  an embedded F.
+
+**Checks.**
+
+- Two distinct n-planes P₁, P₂ through 0 in ℝ^N, static and parametrised by P₁ ⊔ P₂, give a
+  smoothly immersed Brakke flow by the first API bullet, with
+  μ_t = Hⁿ⌞P₁ + Hⁿ⌞P₂ = Hⁿ⌞(P₁ ∪ P₂), as P₁ ∩ P₂ is Hⁿ-null. The points of P₁ ∩ P₂ are singular
+  (3.3), since near them P₁ ∪ P₂ is not an embedded submanifold, and the entropy is 2 (1.4: at most
+  1 + 1, and F_(0,t₀) = 2). The Lagrangian planes ℝ² and {(e^(iθ)x, y) : x, y ∈ ℝ} of ℂ², 0 < θ < π,
+  meet along the line {0} × ℝ; such a pair is the blow-down in Lotay–Schulze–Székelyhidi Theorem
+  1.1.
+- The doubly covered shrinking circle F(z, t) = √(−2t) z² on S¹ × (−∞, 0), S¹ ⊂ ℂ = ℝ², is a mean
+  curvature flow of immersions: the image circle of radius r = √(−2t) has H⃗ = −F/r², and
+  ∂_t F = r′z² = −F/r². It gives the smoothly immersed Brakke flow μ_t = 2H¹⌞∂B_(√(−2t)), of
+  entropy 2λ(S¹) (1.4), with no regular point, since μ_t is twice H¹ of its support. The
+  measures H¹⌞F_t(S¹) of the images, counted once, form the shrinking circle of multiplicity one,
+  a different Brakke flow.
+
 ### Examples
 
 - The shrinking sphere continued by 0: a Brakke flow whose only singular point is spherical.
 - The plane vanishing at time 0, and a static plane of multiplicity two.
 - The shrinking neck in ℝ³ with its neck point at the origin.
+- Two static planes meeting in a line, and the doubly covered shrinking circle, as smoothly
+  immersed Brakke flows.
 
 ### Dependencies
 
@@ -676,7 +825,8 @@ point is unique is a theorem not used here.
 - 5.4 (below), for the comparison with CHHW Definition 1.16 in 3.6 only.
 - Varifolds §1.3, §1.4, §2.1, §2.2, §4.3 and §4.4: weights, varifold convergence, integral
   varifolds, locally bounded first variation, generalized boundary measure and generalized mean
-  curvature.
+  curvature; §3.1 and §3.2a (push-forward, and the area measure and varifold of an immersion) for
+  3.7.
 - Tau Ceti, for varifolds on open sets of a Euclidean space: `Euclidean.weight`,
   `Euclidean.firstVariation`, `Euclidean.HasLocallyBoundedFirstVariation`,
   `Euclidean.generalizedBoundaryMeasure`, `Euclidean.generalizedMeanCurvature`,
@@ -690,17 +840,21 @@ point is unique is a theorem not used here.
 A family (μ_t)_(t∈I) of Radon measures on ℝ^N, read in dimension n, has bounded area ratios if the
 supremum of R⁻ⁿ μ_t(B_R(y)) over t ∈ I, y ∈ ℝ^N and R > 0 is finite (Lotay–Schulze–Székelyhidi
 §2.2; CMS2023 after Definition 1.6; CHHW footnote 13). A single measure is the case of a
-constant family.
+constant family. A smooth family of immersions F_t has bounded area ratios if its family of area
+measures (A_(F_t)) of Varifolds §3.2a has, the area being counted with multiplicity; for the
+smoothly immersed Brakke flows of 3.7 these are their measures.
 
-*Needs:* 1.4, 1.5.
+*Needs:* 1.4, 1.5; Varifolds §3.2a and §6.3b.
 
 - A Borel measure μ on ℝ^N, read in dimension n, has finite entropy exactly when it has bounded
   area ratios (`entropy_lt_top_iff`). If R⁻ⁿ μ(B_R(y)) ≤ Λ for all y and all R > 0, the
-  area-ratio bound of 1.5 gives λ(μ) ≤ Λ/ω_n (`entropy_le_div_of_measure_ball_le`). Conversely
+  area-ratio bound of Varifolds §6.3b, with 1.5 for n = 0 and n > N, gives λ(μ) ≤ Λ/ω_n
+  (`entropy_le_div_of_measure_ball_le`). Conversely
   F_(y,R²)(μ) ≥ (4πR²)^(−n/2) exp(−1/4) μ(B_R(y)), so R⁻ⁿ μ(B_R(y)) ≤ (4π)^(n/2) exp(1/4) λ(μ)
   (`measure_ball_le_mul_entropy`). The same holds for families with λ of a family.
 - A nonempty n-plane of ℝ^N with multiplicity one has entropy 1 (`entropy_affineSubspace`): its
-  Gaussian area at (x₀, t₀) is exp(−d²/(4t₀)) (first Check of 1.5), and it is the equality case
+  Gaussian area at (x₀, t₀) is exp(−d²/(4t₀)) (Varifolds §6.3b, first Check; for n = 0 the Check
+  of 1.5), and it is the equality case
   Λ = ω_n of the first bound.
 
 **Checks.**
@@ -722,13 +876,13 @@ For an ancient flow, the density at −∞ is the limit superior of Θ(𝓜, X, 
 area ratios are not part of the definition: they make the values finite, and with them Huisken's
 monotonicity formula, a theorem not stated here, makes both limits superior into limits.
 
-*Needs:* 1.2, 1.4, 1.5, 3.1, 3.2, 4.1.
+*Needs:* 1.2, 1.4, 1.5, 3.1, 3.2, 4.1; Varifolds §6.3b.
 
 - Θ(P·𝓜, P(X), λr) = Θ(𝓜, X, r) for a parabolic similarity P of factor λ, and Θ(𝓜, X, r) ≤ λ(𝓜).
 - For a flow with area ratios bounded by Λ, Θ(𝓜, X) = 0 at every X = (x, t) off the support with
   t ∈ I and t > inf I, the times at which the density is defined. The support is closed in
   ℝ^N × I, so some ball B_ε(x) carries no mass of μ_s for s ∈ (t − ε², t] ∩ I, and for r < ε the
-  radial form of 1.5 gives
+  radial form of Varifolds §6.3b gives
   Θ(𝓜, X, r) ≤ Λ π^(−n/2) ∫ over (ε²/(4r²), ∞) of u^(n/2) e^(−u) du, which tends to 0 as r ↓ 0.
   The condition t ∈ I cannot be dropped (second Check).
 
@@ -774,8 +928,11 @@ V_t = v(Γ_t, θ_t) as in Varifolds §2.2. 𝓜 is cyclic if for almost every t,
 open ball B ⊆ U about x and a set E of locally finite perimeter in B (`TauCeti.perimeter`) whose
 reduced boundary (`TauCeti.reducedBoundary`) agrees with {θ_t odd} ∩ B up to an Hⁿ-null set. The
 condition does not depend on the choice of (Γ_t, θ_t). White's form, that the mod-2 flat chain
-[V_t] has no boundary (White (flat chains) §4.1, used in CCMS2020 §2.6), is recorded; in codimension one
-the two are equivalent by a theorem, and the library has no mod-2 flat chains.
+[V_t] has no boundary (White (flat chains) §4.1, used in CCMS2020 §2.6), is recorded. In the terms
+of GeometricCurrents G4e and G4f, [V_t] is the class modulo 2 of an integer-rectifiable current R_t
+in U with carrier {θ_t odd} and multiplicity one, which depends only on that set up to Hⁿ-null
+sets and not on the orientation (G4f), and White's form asks F_K^(2,loc)(∂R_t) = 0 for every
+compact K ⊆ U (G4e). In codimension one the two forms are equivalent by a theorem not stated here.
 
 *Needs:* 3.1; Varifolds §2.2; GeometricMeasureTheory conventions on perimeter and reduced boundary,
 and §5.3.
@@ -803,8 +960,9 @@ and §5.3.
 ### Dependencies
 
 - Layers 1 and 3.
-- Varifolds §2.2.
+- Varifolds §2.2, and §3.2a and §6.3b for 4.1.
 - GeometricMeasureTheory: conventions (`TauCeti.perimeter`, `TauCeti.reducedBoundary`) and §5.3.
+- GeometricCurrents G4e and G4f, for the statement of White's form in 4.4.
 
 ## Layer 5: set-theoretic weak flows
 
@@ -953,12 +1111,43 @@ equal, with M bounding the compact region F of 5.4 (Hershkovits–White (non-fat
 - For a closed cone C with λC = C for all λ > 0, F_t(C) = √t F_1(C), so C fattens instantly
   exactly when it fattens at t = 1, and then at every t > 0.
 
+### 5.6 The arrival time
+
+Let K ⊆ ℝⁿ⁺¹ be closed. Its arrival time is the function u : K → [0, ∞],
+u(x) = sup{t ≥ 0 : x ∈ F_t(K)}, the last time at which the level set flow of K (5.3) contains x;
+the set is nonempty, since F_0(K) ⊇ K. Lee–Zhu take K a compact domain with smooth, weakly
+mean-convex boundary (6.1), start the flow at time −T instead of 0, and write M_t = {u = t}
+(Lee–Zhu §1 and §2.1). For such K, that F_t(K) = {u ≥ t} and F_t(∂K) = {u = t}, that u is the
+unique C^(1,1) viscosity solution of the arrival time equation −1 = |∇u| div(∇u/|∇u|) with u = 0
+on ∂K, and that u is smooth with H = 1/|∇u| on the regular set (Lee–Zhu §2.1 and Theorem 2.2,
+after Evans–Spruck and Colding–Minicozzi) are theorems not stated here. With ρ(x, t) = u(x) − t,
+the arrival time equation is the level-set equation of the conventions.
+
+*Needs:* 5.3; 2.2 for a Check.
+
+- If K ⊆ B̄_R(0), then u(x) ≤ (R² − |x|²)/(2n) for every x ∈ K; in particular u is finite. For
+  x ≠ 0 and t > (R² − |x|²)/(2n), the centred sphere of initial radius √(|x|² + 2nt) > R misses K
+  and passes through (x, t), and so do the centred spheres through the points near (x, t); for
+  x = 0 the spheres about centres c with |c| small serve, as in the first Check of 5.3. The second
+  API bullet of 5.3 then gives x ∉ F_t(K).
+- The arrival time is invariant under rigid motions, and that of λK, λ > 0, is x ↦ λ²u(x/λ), by
+  the scaling of 5.3.
+
+**Checks.**
+
+- For the closed ball B̄_R(0) the bound reads u(x) ≤ (R² − |x|²)/(2n), with equality by the
+  comparison principle. The function (R² − |x|²)/(2n) vanishes on the sphere, is largest at the
+  centre, where it is R²/(2n), the extinction time of the shrinking sphere (2.2), and solves the
+  arrival time equation off 0: ∇u = −x/n, so |∇u| div(∇u/|∇u|) = (|x|/n) · (−n/|x|) = −1.
+- For a point p, u(p) = 0, since F_t({p}) = ∅ for t > 0 (5.3).
+
 ### Examples
 
 - The level set flow of a point, and the inclusion of the level set flow of a round sphere in the
   shrinking sphere.
 - The static unit sphere as a closed set that is not a weak set flow.
 - The outer and inner flows of a ball, bounded by explicit spheres.
+- The arrival time of a ball, bounded by (R² − |x|²)/(2n).
 
 ### Dependencies
 
@@ -1185,7 +1374,8 @@ cyclic integral Brakke flows on consecutive intervals [tᵢ₋₁, tᵢ], 0 = t�
 1. 𝓜ⁱ is a smooth flow for i ≤ k;
 2. in the final slice M⁻(tᵢ) of 𝓜ⁱ, i ≤ k, a collection of disjoint strong δ-necks contained in
    Ω is replaced by pairs of standard caps on local interiors (6.3), giving M♯(tᵢ);
-3. necks in Ω_j are replaced only if 𝓜ⁱ is δ-close in C^(⌊1/δ⌋) to 𝓜 on N_j at time tᵢ;
+3. necks in Ω_j are replaced only if 𝓜ⁱ is δ-close in C^(⌊1/δ⌋) to 𝓜 on N_j at time tᵢ, or if
+   the support of 𝓜ⁱ (3.2), a subset of spacetime, misses ∂Ω_j and meets Ω_j;
 4. the initial slice M⁺(tᵢ) of 𝓜ⁱ⁺¹ is obtained from M♯(tᵢ) by dropping some connected
    components contained in Ω;
 5. all neck radii lie in [μ^(−1/2)s♯, μ^(1/2)s♯] for one s♯ > 0;
@@ -1204,8 +1394,11 @@ For H = (H_th, H_neck, H_trig) with H_th < H_neck < H_trig, a weak (α, δ, H)-f
 
 In item 5 Daniels-Holgate refers to item (iv) of his Definition 3.11, which is about dropping
 components; the replacement property meant is item (4) of his Definition 2.19. In item 3 of the
-(α, δ)-Brakke flow, δ-closeness in C^(⌊1/δ⌋) (conventions) is the roadmap's reading of
-Daniels-Holgate's condition that 𝓜ⁱ can be written as a δ-graph over 𝓜 on N_j.
+(α, δ)-Brakke flow, Daniels-Holgate's condition that 𝓜ⁱ can be written as a δ-graph over 𝓜 on N_j
+means δ-closeness in C^(⌊1/δ⌋) (his Remark 3.13), read with the closeness of the conventions. The
+second alternative is the case his item (iii) allows as "vacuously true": δ-closeness alone does
+not cover it, because N_j reaches into Ω_j, where a component of 𝓜ⁱ that never meets ∂Ω_j can
+differ from 𝓜 after earlier surgeries.
 
 *Needs:* 3.6, 4.3, 4.4, 5.4, 6.2, 6.3, 6.4.
 
@@ -1252,31 +1445,32 @@ Daniels-Holgate's condition that 𝓜ⁱ can be written as a δ-graph over 𝓜 
 Varifolds names Brakke flows among the consumers of its layers. The results of the papers named
 below are stated in this vocabulary, and a roadmap on them uses the sections listed:
 
-- generic mean curvature flow and its low-entropy forms use Layers 1–4 and 2.3 (CCMS2020,
-  CCMS2021, CMS2023);
-- the Arnold–Thom conjecture for arrival times uses 3.5, 3.6 and 5.3 (Lee–Zhu);
+- generic mean curvature flow and its low-entropy forms use Layers 1–4, with 2.3 and 2.6
+  (Colding–Minicozzi, CCMS2020, CCMS2021, CMS2023);
+- the Arnold–Thom conjecture for arrival times uses 3.4, 3.5, 3.6, 5.3 and 5.6 (Lee–Zhu);
 - flows from conical singularities use 2.4, 4.3 and Layer 5 (Chodosh–Daniels-Holgate–Schulze);
-- Lagrangian translators use 1.1, 1.2, 2.5 and 4.1 (Lotay–Schulze–Székelyhidi);
+- Lagrangian translators use 1.1, 1.2, 1.4, 1.6, 2.5, 3.5, 3.7 and 4.1 (Lotay–Schulze–Székelyhidi);
 - ancient two-convex and asymptotically cylindrical flows use 1.3, 3.5, 6.1 and 6.2
   (Angenent–Daskalopoulos–Sesum, CHHW);
 - flows with surgery use Layer 6 (Haslhofer–Kleiner, Daniels-Holgate).
 
 ## Scope and ownership
 
-**Owned here.** The thirty sections above: smooth mean curvature flow of immersions in a
+**Owned here.** The thirty-four sections above: smooth mean curvature flow of immersions in a
 Riemannian manifold and Lagrangian mean curvature flow (1.1); parabolic similarities and rescaled
-flows (1.2); ancient, eternal and immortal flows (1.3); the entropy (1.4); the Gaussian area of a
-measure read in any dimension k ≥ 0 (1.5), of which the range 1 ≤ k ≤ N is that of Varifolds
-Layer 6, while 1.4 reads S⁰ in dimension 0; shrinkers, the shrinking sphere,
-generalized cylinders, expanders and translators (Layer 2);
-integral Brakke flows, their support, regular, singular and cylindrical points, convergence,
-tangent flows and blowdowns (Layer 3); bounded area ratios, Gaussian density, unit-regular and
-cyclic flows (Layer 4); classical flows and their heat boundary, weak set flows, the level set
-flow, outer and inner flows and fattening (Layer 5); mean-convex, two-convex and α-Andrews
-domains, standard caps, strong necks, neck replacement and the flows with surgery of
-Haslhofer–Kleiner and Daniels-Holgate (Layer 6). Mathlib and Tau Ceti at the pins have none of
-them; RiemannianManifoldsWithConvexBoundary and Tau Ceti have convexity predicates for boundaries
-but no mean-convex, two-convex or noncollapsed predicate.
+flows (1.2); ancient, eternal and immortal flows (1.3); the entropy, of measures, submanifolds and
+immersions (1.4); the extension of the Gaussian area of Varifolds §6.3b to measures read in
+dimension 0 and in dimensions above N (1.5), which 1.4 uses for λ(S⁰); maximal flows (1.6);
+shrinkers, the shrinking sphere, generalized cylinders, expanders, translators and the stability
+operator of a shrinker (Layer 2); integral Brakke flows, their support, regular, singular and
+cylindrical points, convergence and locally smooth convergence, tangent flows, limit flows and
+blowdowns, and smoothly immersed Brakke flows (Layer 3); bounded area ratios, Gaussian density,
+unit-regular and cyclic flows (Layer 4); classical flows and their heat boundary, weak set flows,
+the level set flow, outer and inner flows, fattening and the arrival time (Layer 5); mean-convex,
+two-convex and α-Andrews domains, standard caps, strong necks, neck replacement and the flows with
+surgery of Haslhofer–Kleiner and Daniels-Holgate (Layer 6). Mathlib and Tau Ceti at the pins have
+none of them; RiemannianManifoldsWithConvexBoundary and Tau Ceti have convexity predicates for
+boundaries but no mean-convex, two-convex or noncollapsed predicate.
 
 **Cited, not redefined.**
 
@@ -1290,7 +1484,13 @@ but no mean-convex, two-convex or noncollapsed predicate.
   (`Euclidean.weight`, `Euclidean.firstVariation`, `Euclidean.HasLocallyBoundedFirstVariation`,
   `Euclidean.generalizedBoundaryMeasure`, `Euclidean.generalizedMeanCurvature`,
   `TauCeti.VarifoldTendsto`); integral varifolds are Varifolds §2.2.
+- The area measure and the varifold of an immersion, which count sheets with multiplicity:
+  Varifolds §3.2a (1.4, 1.6, 3.7, 4.1).
+- The Gaussian area of a measure read in dimension 1 ≤ k ≤ N, with its scaling law, radial form,
+  area-ratio bound and the plane and circle Checks: Varifolds §6.3b (1.5).
 - Sets of finite perimeter and reduced boundaries: GeometricMeasureTheory.
+- Flat chains modulo 2, the class modulo 2 of an integer-rectifiable current and its boundary:
+  GeometricCurrents G4e and G4f, for White's form of cyclicity (4.4).
 - Regular domains, their second fundamental form and Weingarten map, and convexity predicates:
   RiemannianManifoldsWithConvexBoundary. Tau Ceti has the boundary geometry of a Riemannian
   manifold with boundary (`TauCeti.inwardUnitNormal`, `TauCeti.boundaryPrincipalCurvatures`,
@@ -1303,6 +1503,9 @@ but no mean-convex, two-convex or noncollapsed predicate.
   case n = 1 of 1.1 and 2.5.
 - Parabolic rescaling of families of metrics: Tau Ceti `TauCeti.Manifold.parabolicRescale`, the
   intrinsic counterpart of 1.2.
+- The Laplace–Beltrami operator, the gradient and the squared norm of the second fundamental form:
+  Tau Ceti `TauCeti.Manifold.laplaceBeltrami`, `TauCeti.Manifold.mgradient` and
+  `TauCeti.immersionSecondFundamentalFormNormSq`, from which 2.6 builds the stability operator.
 
 **Outside this roadmap.** The theorems of the field: Huisken's monotonicity formula and the
 existence of the limits defining the Gaussian density; Brakke's and Ilmanen's compactness theorems
@@ -1311,10 +1514,13 @@ set flow; White's comparison principle for classical flows; existence and maxima
 set flow, its semigroup law, its viscosity characterisation, and non-fattening of all but countably
 many level sets; the relations between outer flows, inner flows and the level set flow;
 preservation of the Lagrangian condition, of noncollapsing and of two-convexity; existence of
-flows with surgery; uniqueness of cylindrical tangent flows; and the classification results
-(bowl soliton, ancient ovals, ancient asymptotically cylindrical flows). Also outside: the
-cutoff-localized Gaussian density ratios of Ecker and White, whose n = 1 relative is the ratio
-Θ_χ of RiemannianGeometry R4.9.6b; Brakke flows in a Riemannian ambient; mod-2 flat chains; the
+flows with surgery; uniqueness of cylindrical tangent flows; existence and uniqueness of maximal
+smooth flows and the blow-up of curvature at a finite maximal time; the second variation of the
+Gaussian area at a shrinker; the arrival time equation and the regularity of the arrival time of a
+mean-convex domain; the equivalence of the two forms of cyclicity in codimension one; and the
+classification results (bowl soliton, ancient ovals, ancient asymptotically cylindrical flows).
+Also outside: the cutoff-localized Gaussian density ratios of Ecker and White, whose n = 1
+relative is the ratio Θ_χ of RiemannianGeometry R4.9.6b; Brakke flows in a Riemannian ambient; the
 Lagrangian classes zero-Maslov, almost calibrated and exact; and ancient ovals and the bowl
 soliton as named classes. The surgery formalisms of Huisken–Sinestrari and Brendle–Huisken are
 attribution only.
@@ -1331,9 +1537,8 @@ attribution only.
 - `MeasureTheory.Measure.euclideanHausdorffMeasure`: Hⁿ, for weights of submanifolds and area
   ratios (1.4, 3.1, 4.1).
 - `MeasureTheory.lintegral_eq_lintegral_meas_lt`: the layer-cake formula behind the radial form of
-  the Gaussian area (1.5, used in 4.1 and 4.2); it assumes no finiteness of the measure.
-- `GaussianFourier.integral_rexp_neg_mul_sq_norm`: the Gaussian integral that normalises
-  F_(x₀,t₀) on planes (1.5).
+  the Gaussian area in the dimensions 1.5 adds (used in 4.1 and 4.2); it assumes no finiteness of
+  the measure.
 - `Real.Gamma`: the value v_n at the extinction point of the shrinking sphere (4.3).
 - `Manifold.IsSmoothEmbedding`, `CovariantDerivative.leviCivitaConnection`, `gradient`: embedded
   slices, the Levi-Civita connection of the ambient manifold (for ℝ^N the flat one, in 2.1), and
@@ -1351,6 +1556,11 @@ attribution only.
 - `TauCeti.Manifold.curveVelocity`, `TauCeti.Manifold.curveCurvatureVector`: time derivatives
   along a flow and the agreement with curve-shortening flow (1.1).
 - `TauCeti.Manifold.parabolicRescale`: agreement Check of 1.2.
+- `TauCeti.Manifold.laplaceBeltrami`, `TauCeti.Manifold.mgradient`,
+  `TauCeti.immersionSecondFundamentalFormNormSq`: the stability operator of a shrinker (2.6). The
+  Laplace–Beltrami operator is div ∘ grad, the sign for which Δ⟨v, x⟩ = −n⟨v, x⟩ on the unit
+  sphere Sⁿ; the squared norm is the Hilbert–Schmidt one, for a hypersurface the sum of the squared
+  principal curvatures.
 - `TauCeti.imInnerSymplecticForm`, `TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap`:
   Lagrangian mean curvature flow (1.1) and Lagrangian translators (2.5).
 - `TauCeti.perimeter`, `TauCeti.reducedBoundary`: cyclic Brakke flows (4.4).
@@ -1385,14 +1595,25 @@ attribution only.
 
 - §1.3 (weight), §1.4 (varifold convergence), §2.1–§2.2 (approximate tangent planes, rectifiable
   and integral varifolds), §2.3 (the varifold of a submanifold, with weight Hⁿ⌞Σ), §3.1
-  (push-forward), §3.2 (dilations, whose weight form gives the scaling law of 1.5), §4.1–§4.4
-  (first variation, locally bounded first variation, Riesz decomposition, generalized boundary
-  measure and generalized mean curvature).
+  (push-forward), §3.2 (dilations), §4.1–§4.4 (first variation, locally bounded first variation,
+  Riesz decomposition, generalized boundary measure and generalized mean curvature).
+- §3.2a (the area measure A_f and the varifold V_f of an immersion, with A_f = Hⁿ⌞f(M) for an
+  embedding and the doubly covered circle as a Check): entropy and area ratios of immersions (1.4,
+  4.1), maximal flows (1.6) and smoothly immersed Brakke flows (3.7).
+- §6.3b (the Gaussian area of a measure read in dimension 1 ≤ k ≤ N, its scaling law, radial form
+  and area-ratio bound, and the plane and circle Checks): cited by 1.5, which extends it to the
+  other dimensions.
 
 ### From TauCetiRoadmap.GeometricMeasureTheory
 
 - Conventions 7 and 8 (perimeter in an open set, reduced boundary) and §5.3 (De Giorgi's structure
   theorem): cyclic Brakke flows (4.4).
+
+### From TauCetiRoadmap.GeometricCurrents
+
+- G4e (flat chains modulo p, the local flat seminorms F_K^(p,loc)) and G4f (the class modulo 2 of
+  an integer-rectifiable current, determined by its set of odd multiplicity): the statement of
+  White's form of cyclicity in 4.4.
 
 ### From TauCetiRoadmap.RiemannianManifoldsWithConvexBoundary
 
