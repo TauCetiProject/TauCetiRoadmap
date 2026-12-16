@@ -461,9 +461,20 @@ theorem shoenfield_jump_inversion {J : Set ℕ} (hJ : ArithmeticalHierarchy.IsSi
 
 /-! ### §§2.2–2.3 Minimal degrees -/
 
+/-- **Spector's theorem** (Shore, Thm 9.2.21 and Exercise 9.2.37): every set degree has a minimal
+cover computable from its double jump. -/
+theorem exists_covBy_le_jump_jump (c : SetDegree) : ∃ d, c ⋖ d ∧ d ≤ jump (jump c) := by
+  sorry
+
+/-- `0′` is the jump of `⊥`. -/
+theorem jump_bot : jump ⊥ = zeroJump := by
+  rw [← of_empty, jump_of]
+  rfl
+
 /-- **Spector's minimal degree**, below `0″`. -/
 theorem exists_isMinimal_le_jump_zeroJump : ∃ d, IsMinimal d ∧ d ≤ jump zeroJump := by
-  sorry
+  obtain ⟨d, hd, hle⟩ := exists_covBy_le_jump_jump ⊥
+  exact ⟨d, hd, jump_bot ▸ hle⟩
 
 /-- **Sacks's minimal degree below `0′`** (Shore, Thm 9.3.1). -/
 theorem exists_isMinimal_le_zeroJump : ∃ d, IsMinimal d ∧ d ≤ zeroJump := by

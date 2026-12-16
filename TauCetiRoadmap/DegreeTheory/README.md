@@ -300,17 +300,24 @@ Layer 1 uses Layer 0 and ComputabilityTheory Layers 3–5.
 ### 2.1 Function trees and splittings
 
 Define binary function trees (Shore, Def. 9.2.1, p. 118): partial maps `T` from strings to strings
-with `σ ⊆ τ → T σ ⊆ T τ` and `T (σ⌢0) | T (σ⌢1)`; the paths of a total tree; subtrees
-(Def. 9.2.10); the full subtree above a node, `Fu(T, σ)`; `e`-splitting strings (Def. 5.2.10:
-`Φ_e^σ(x)↓ ≠ Φ_e^τ(x)↓` for some `x`); and the `e`-splitting subtree `Sp(T, e)`. Trees are partial
-computable unless said otherwise. Prove (Shore, §9.2, pp. 117–121):
+whose domain is closed under prefixes, with `σ ⊆ τ → T σ ⊆ T τ` on the domain and
+`T (σ⌢0) | T (σ⌢1)` when both converge; the paths of a total tree; subtrees (Def. 9.2.10); the
+full subtree above a node, `Fu(T, σ)`; `e`-splitting strings (Def. 5.2.10: `Φ_e^σ(x)↓ ≠
+Φ_e^τ(x)↓` for some `x`); the `e`-splitting subtree `Sp(T, e)` (Def. 9.2.17); and **`e`-splitting
+trees** (Def. 9.2.17): partial trees `S` such that, for every `σ`, if one of `S (σ⌢0)`,
+`S (σ⌢1)` converges then both do and they `e`-split. Trees are partial computable unless said
+otherwise, and the whole section is stated relative to an oracle set `C`: trees partial
+computable in `C`, and `Φ_e^{C ⊕ G}` in place of `Φ_e^G`. Prove (Shore, §9.2, pp. 117–121), for
+every `C`:
 
 - if no two strings on `T` `e`-split, then for every path `G` of `T` with `Φ_e^G` total, `Φ_e^G` is
   computable (Lemma 9.2.16);
 - `Sp(T, e)` is a partial computable subtree of `T`, with an index computable from indices of `T`
-  and `e` (Prop. 9.2.18);
+  and `e`, and it is an `e`-splitting tree: `Sp(T, e)(σ⌢0)` and `Sp(T, e)(σ⌢1)` converge together
+  (Prop. 9.2.18);
 - **the Computation Lemma** (Lemma 9.2.19): if `S` is a partial computable `e`-splitting tree and
-  `G` is a path of `S` with `Φ_e^G` total, then `G ≤_T Φ_e^G`;
+  `G` is a path of `S` with `Φ_e^G` total, then `G ≤_T Φ_e^G`. The search for the next node of `G`
+  uses the equiconvergence of the two successors;
 - for each `e`, the trees with no `e`-splits or that are `e`-splitting are dense among total trees
   (Lemma 9.2.20).
 
@@ -323,11 +330,13 @@ computable unless said otherwise. Prove (Shore, §9.2, pp. 117–121):
 
 ### 2.2 Spector's minimal degree
 
-Prove **Spector's theorem** (Shore, Thm 9.2.21, p. 121): there is a minimal degree below `0″`;
-more generally every degree `c` has a minimal cover computable from `c″`. A sequence of total
-computable trees, computable from `∅″`, meets for each `e` the diagonalization requirement
-`G ≠ Φ_e` and the minimality requirement (§2.1: `Φ_e^G` total implies it is computable or computes
-`G`); `G` is the common path.
+Define a **minimal cover** of `c` as a `d` with `c ⋖ d` (`CovBy` in `SetDegree`). Prove
+**Spector's theorem** (Shore, Thm 9.2.21, p. 121, and Exercise 9.2.37): every degree `c` has a
+minimal cover computable from `c″`; for `c = 0`, there is a minimal degree below `0″`. For a set
+`C` of degree `c`, a sequence of total trees computable in `C`, itself computable from `C″`, meets
+for each `e` the diagonalization requirement `G ≠ Φ_e^C` and the minimality requirement (§2.1
+relative to `C`: if `Φ_e^{C ⊕ G}` is total, then `Φ_e^{C ⊕ G} ≤_T C` or
+`C ⊕ G ≤_T C ⊕ Φ_e^{C ⊕ G}`); the cover is the degree of `C ⊕ G`, where `G` is the common path.
 
 *Needs:* §§0.4, 2.1.
 
