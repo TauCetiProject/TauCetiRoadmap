@@ -39,8 +39,8 @@ Layer 0 defines the degrees of sets, `0′` and the c.e. degrees. Layer 1 proves
 `D` that finite extensions give: genericity, cone avoidance, embeddings, exact pairs and jump
 inversion. Layer 2 builds perfect trees and minimal degrees. Layer 3 is the infrastructure of
 infinite injury: trees of strategies and their true paths, preservation along expansionary
-stages, true stages of an enumeration, and iterated trees of strategies. Layer 4 proves the
-theorems on `R`: the jump theorem, density and the minimal pair.
+stages, true stages of an enumeration, iterated trees of strategies, and normalized uses. Layer 4
+proves the theorems on `R`: the jump theorem, density and the minimal pair.
 
 ## Conventions
 
@@ -537,6 +537,36 @@ Build the framework of Lempp–Lerman (pp. 2–5) for `n + 1` trees:
 - `T₀` is binary branching, while every node of `T₁` has infinitely many outcomes, `∞` and each
   node of `T₀`: an outcome `β ⌢ ⟨γ⟩` on `T₁` is witnessed by the outcome of `γ` on `T₀`.
 
+### 3.6 Normalized uses
+
+Lempp–Lerman assume that the use of a given functional is bounded by the stage at which a
+computation first appears (p. 2), and that uses are increasing in the argument and nondecreasing
+in the stage (p. 14). The stage computations of ComputabilityTheory §0.2 have neither property
+(the Check of ComputabilityTheory §9.1 has uses `0, 2, 0` at arguments `0, 1, 2`). Prove the
+normalization: there is a computable map `e ↦ ê` on programs, with **recorded uses** `û`, such
+that for every oracle `X` and every sequence of oracle stages `X_s`:
+
+- `Φ_ê^X ⊆ Φ_e^X`, with equality at `x` whenever `Φ_e^X(y)↓` for all `y ≤ x`; in particular
+  `Φ_ê^X = Φ_e^X` when `Φ_e^X` is total;
+- convergence of `Φ_{ê,s}^{X_s}` at `x` implies convergence at every `y < x`;
+- the recorded use bounds the queries: if `Φ_{ê,s}^{X_s}(x)↓` with recorded use `û(x, s)` and
+  `X_t` agrees with `X_s` below `û(x, s)`, then `Φ_{ê,t}^{X_t}(x)↓` with the same value for `t ≥ s`;
+- `û(x, s) ≤ s`; `û` is strictly increasing in `x` among the arguments converging at stage `s`;
+  and `û(x, s) ≤ û(x, s')` for `s ≤ s'` at which `x` converges.
+
+The recorded use at `(x, s)` is `x + 1` plus the largest use of a convergent `Φ_{e,t}^{X_t}(y)`
+with `y ≤ x` and `t ≤ s`, and `Φ_{ê,s}^{X_s}(x)` converges when `Φ_{e,s}^{X_s}(y)` converges for
+all `y ≤ x` and the recorded use is at most `s`.
+
+*Needs:* ComputabilityTheory §0.2.
+
+**Checks.**
+
+- Let `Φ_e` return the oracle's answer at `1` on input `0` (use `2`) and return `0` without queries
+  on input `1` (use `0`). The recorded uses are `1 + 2 = 3` at `0` and `2 + 2 = 4` at `1`, so the
+  two arguments converge from stages `3` and `4` on. The running maximum of the uses alone, `2, 2`,
+  is not strictly increasing.
+
 ### Examples
 
 - Miller's guesses with every level negative and an agreement test that always passes: every
@@ -544,7 +574,8 @@ Build the framework of Lempp–Lerman (pp. 2–5) for `n + 1` trees:
 
 ### Dependencies
 
-§§3.1–3.3 and §3.5 use Mathlib only; §3.4 uses ComputabilityTheory §1.2.
+§§3.1–3.3 and §3.5 use Mathlib only; §3.4 uses ComputabilityTheory §1.2, and §3.6 uses
+ComputabilityTheory §0.2.
 
 ## Layer 4: the c.e. degrees
 
@@ -621,9 +652,10 @@ Prove:
 
 Prove **Sacks density** in Lempp–Lerman's form (pp. 13–19): for c.e. sets `D <_T C` there is a c.e.
 set `A` with `D <_T A ⊕ D <_T C`; hence between two c.e. degrees `d < c` lies a c.e. degree. The
-route is Lempp–Lerman's on four iterated trees `T₀, …, T₃` (§3.5), with the conventions on uses that
-Lempp–Lerman use tacitly (p. 1 and p. 14): the use of a computation is bounded by the stage at
-which it appears, and uses are increasing in the argument and nondecreasing in the stage:
+route is Lempp–Lerman's on four iterated trees `T₀, …, T₃` (§3.5). The functionals `Φ` and `Ψ` of
+the requirements are replaced by their normalizations (§3.6), which compute the same total
+functions, so the requirements are unchanged and the conventions on uses that Lempp–Lerman assume
+(pp. 2 and 14) hold:
 
 - **requirements** (p. 13): (19) `A ≤_T C ⊕ D`; (20) for each `Φ`, `C = Φ^{A⊕D}` implies
   `C ≤_T D`; (21) for each `Ψ`, `A = Ψ^D` implies `C ≤_T D`. A negative requirement threatens to
@@ -646,7 +678,7 @@ which it appears, and uses are increasing in the argument and nondecreasing in t
 
 Lempp–Lerman's variant (21′) (pp. 16–17) is a remark there and is not the route.
 
-*Needs:* §§0.3, 2.2, 3.5; ComputabilityTheory §§0.2, 1.2.
+*Needs:* §§0.3, 2.2, 3.5, 3.6; ComputabilityTheory §§0.2, 1.2.
 
 **Checks.**
 
@@ -699,14 +731,14 @@ Layer 4 uses Layers 0, 2 and 3 and ComputabilityTheory Layers 0–4 and 9.
 ## Scope and ownership
 
 This roadmap owns the set degrees as a carrier with their jump, `0′`, the c.e. degrees and the
-degrees below `0′`; oracle extension and the partial-degree Checks; `1`-generic sets, cone
-avoidance and minimal pairs in `D`, independent sets and the embedding of countable partial
-orders into `D(≤0′)`, exact pairs and the failure of the lattice property, and the Friedberg and
-Shoenfield jump inversion theorems; function trees, Spector's minimal degree and Sacks's minimal
-degree below `0′`; trees of strategies with their true paths, Miller's outcome tree, two-sided
-preservation, true stages and permanent commitments, and Lempp–Lerman's iterated trees of
-strategies; the Sacks jump theorem with `Δ⁰₂` cone avoidance and its consequences, Sacks density
-and the Lachlan–Yates minimal pair.
+degrees below `0′`; oracle extension and the partial-degree Checks; `1`-generic sets, cone avoidance
+and minimal pairs in `D`, independent sets and the embedding of countable partial orders into
+`D(≤0′)`, exact pairs and the failure of the lattice property, and the Friedberg and Shoenfield jump
+inversion theorems; function trees, Spector's minimal degree and Sacks's minimal degree below `0′`;
+trees of strategies with their true paths, Miller's outcome tree, two-sided preservation, true
+stages and permanent commitments, Lempp–Lerman's iterated trees of strategies and the normalization
+of uses; the Sacks jump theorem with `Δ⁰₂` cone avoidance and its consequences, Sacks density and
+the Lachlan–Yates minimal pair.
 
 ComputabilityTheory owns oracle computation, c.e. sets and their stages, the degree lemmas for
 sets, the jump, the arithmetical hierarchy with Post's theorem, the Limit Lemma, the finite-injury
@@ -780,6 +812,7 @@ Outside this roadmap:
 | §3.3 preservation | Miller §32 (p. 72, Figure 5 p. 73) |
 | §3.4 true stages | Miller Prop. 17.1 (pp. 37–38), Thm 31.1 (pp. 62–66) |
 | §3.5 iterated trees | Lempp–Lerman §2 (pp. 2–5) |
+| §3.6 normalized uses | Lempp–Lerman p. 2, p. 14 |
 | §4.1 jump theorem with cone avoidance | Soare 1976 Thm 4.2 (p. 524); Sacks 1963 (TAMS) |
 | §4.2 consequences | Lempp–Lerman p. 9; Soare 1976 Thm 3.2 (p. 521) |
 | §4.3 density | Lempp–Lerman pp. 13–19; Sacks 1964 |
