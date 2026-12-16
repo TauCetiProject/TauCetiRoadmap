@@ -317,6 +317,8 @@ PivotalSpherical §§6.1, 6.2, 6.4.
 Construct the positive Fibonacci ribbon category Fib with
 X²≅1⊕X from the even-label SL₂ level-3 quantum category,
 and construct C=Fib⊠Fib with V=X⊠X.
+Use the componentwise ribbon and squared-norm product maps supplied by
+PivotalSpherical §6.4; the braiding is part of the constructed category.
 Give its four simple objects 1,V,A=X⊠1,B=1⊠X and complete
 based ring:
 A²=1+A, B²=1+B, AB=V, VA=V+B, VB=V+A,
