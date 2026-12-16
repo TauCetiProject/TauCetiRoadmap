@@ -283,9 +283,15 @@ recognition theorem are not duplicated.
 The root-of-unity equivalence with the entire Lusztig tilting category
 is outside this roadmap. A semisimple quotient of a spider by negligible
 morphisms is a different target from that tilting equivalence.
-[MW] Theorem 6.4 and Corollary 6.7 classify non-symmetric ribbon
-categories with specified G₂ or G₂,k fusion rules; those hypotheses
-are absent from a general pivotal deformation.
+A non-symmetric ribbon structure and the specified fusion rules are
+extra reconstruction hypotheses; they are absent from general pivotal
+deformations. Even those hypotheses alone do not give blanket braid
+surjectivity at every small level: for k=−2, Fib⊠Fib has the G₂,k
+fusion rules, but the two mixed simple channels of (X⊠X)² have the
+same braiding scalar. The B₂ group-algebra image cannot separate
+them, so it is not the full four-dimensional endomorphism algebra.
+Finite reconstruction requires the actual small-level exceptions
+and does not supply the entire Lusztig tilting comparison here.
 Likewise the differential of v↦v²+v⁻² vanishes at v⁴=1:
 pivotal variation of x is not automatically ribbon variation of v.
 
@@ -324,8 +330,13 @@ pivotal variation of x is not automatically ribbon variation of v.
 - [MW] L. Martirosyan and H. Wenzl,
   [*Reconstruction of tensor categories of type G₂*,
   arXiv:2510.09922v1](https://arxiv.org/html/2510.09922v1),
-  §§6.4–6.6 for graph/representation normalization;
-  Theorem 6.4 retains the non-symmetric ribbon and fusion-rule hypotheses.
+  §§6.4–6.6 for graph/representation normalization. The blanket finite
+  reconstruction assertion is not used: the k=−2 counterexample above
+  already prevents all-n braid surjectivity in Theorem 5.10.
+- E. C. Rowell, [*Unitarizability of premodular categories*,
+  arXiv:0710.1621v3](https://arxiv.org/abs/0710.1621v3), §3.2:
+  the ℓ=10 G₂ fusion rules agree with a product of two Fibonacci
+  even-label SL₂ categories.
 - P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik,
   *Tensor Categories*, AMS 2015, Proposition 9.1.1.
 
