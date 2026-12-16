@@ -47,10 +47,10 @@ rational Borel pairs and the rational Bruhat decomposition, the rational maximal
 map as a finite étale torsor (§§7a.4–7a.6); FourierDeligneTransform §2.1 states the Lang torsor of a
 smooth connected commutative group of finite type over `F_q`, affine or not; for affine groups its
 torsor statement is the commutative case of §7a.6. §7.5 owns the centralizers of semisimple elements in every
-characteristic; EndoscopicTransferAndUnitaryTraceComparison §1.3 states three of its statements over
-an algebraic closure of a field of characteristic zero (the reductivity of `C_G(s)°`, the
-connectedness of `C_G(s)` for a simply connected derived group and the torus criterion for a
-commutative `C_G(s)`) and is a consumer of §7.5, not a second supplier. Layers 7h and 7i own the
+characteristic; EndoscopicTransferAndUnitaryTraceComparison §1.3 sets three statements of §7.5 as
+targets of its own, over an algebraic closure of a field of characteristic zero (the reductivity of
+`C_G(s)°`, the connectedness of `C_G(s)` for a simply connected derived group and the torus criterion
+for a commutative `C_G(s)`); they are the characteristic-zero case of §7.5 (a), (c) and (d). Layers 7h and 7i own the
 Harish-Chandra series and the Gelfand–Graev representations of `G^F` for every connected reductive
 `G`; Deligne–Lusztig induction and the characters of `GL_n(𝔽_q)` are DeligneLusztigTheory's, which
 consumes these layers. The unitary groups of Hermitian and
@@ -891,7 +891,11 @@ worked examples consume them.
   `TauCeti.FiniteTypeAffineGroupSchemeCat.instFiniteConnectedComponents`
   (`AlgebraicGeometry/AffineGroupScheme/Components/Finite.lean`) gives the underlying space of a
   finite-type affine group scheme over a Noetherian ring finitely many connected components; it
-  does not construct the étale component group scheme `π₀`.
+  does not construct the étale component group scheme `π₀`. Over a field `k`,
+  `TauCeti.HopfIdeal.vanishingIdeal` (`HopfIdeal/Points/Vanishing.lean`) is the radical Hopf ideal
+  of the functions vanishing at every point of a subgroup of the `k`-points, with no finite-type
+  hypothesis; by `TauCeti.HopfIdeal.le_vanishingIdeal_iff` (same file) its quotient is the smallest
+  closed subgroup containing those points. §7.5's Lean statements cut out `C_G(s)` with it.
 - **Jordan decomposition (Layer 4).** For a commutative Hopf algebra `H` over a field `k` and a
   perfect extension field `K`, with `k`, `H` and `K` in one universe,
   `TauCeti.HopfAlgebra.Point.jordanDecomposition`, `TauCeti.HopfAlgebra.Point.jordanDecomposition_spec`
@@ -904,7 +908,10 @@ worked examples consume them.
   (`ScalarExtension.lean`) its compatibility with extension between perfect value fields, and
   `TauCeti.HopfAlgebra.Point.jordanDecomposition_mul_of_commute` (`Commuting.lean`) the
   decomposition of a product of commuting points as the product of their factors. No finite type
-  is assumed of `H`.
+  is assumed of `H`. `TauCeti.HopfAlgebra.IsSemisimplePoint`
+  (`Algebra/AlgebraicGroup/Representation/SemisimplePoint/Basic.lean`) calls a point with values in
+  a field semisimple when it acts semisimply on the scalar extension of every finitely generated
+  comodule; §7.5's Lean statements use it for the semisimple element `s ∈ G(k)`.
 - **Tori (Layer 4).** For a torus over a field `k`,
   `TauCeti.TorusCommHopfAlgCat.instCharacterCocharacterPairingIsPerfPair` and
   `TauCeti.TorusCommHopfAlgCat.finrank_cocharacterLattice_eq_characterLattice`
@@ -963,6 +970,14 @@ worked examples consume them.
   `TauCeti.FiniteField.rationalPointsMulEquivFixedSubgroupGeometricFrobenius`
   (`Algebra/AlgebraicGroup/Frobenius/FiniteField.lean`) identifies `G₀(F_q)` with the points of
   the base change over a domain fixed by the geometric Frobenius.
+- **The Lang map of a commutative group scheme (Layer 7a).** For a commutative group scheme `G`
+  over a finite field with `q`-Frobenius `F`, `TauCeti.GroupScheme.langMap`
+  (`AlgebraicGeometry/GroupScheme/Lang/Basic.lean`) is `F − id`, on points `g ↦ F(g)g⁻¹`;
+  `TauCeti.GroupScheme.isPullback_langMap` (same file) makes `ker(F − id) × G → G ×_{F−id,G,F−id} G`,
+  `(x, g) ↦ (xg, g)`, an isomorphism; `TauCeti.GroupScheme.etale_langMap` (`Lang/Etale.lean`) makes the
+  Lang map étale when `G` is locally of finite presentation, and `TauCeti.GroupScheme.surjective_langMap`
+  (`Lang/Surjective.lean`) surjective when `G` is moreover geometrically connected. §7a.6 contains
+  them as its commutative case.
 
 ### Native signed ADE Lie algebras and explicit carriers
 
@@ -3669,8 +3684,12 @@ Frobenius-fixed points above), hence constant. *Torsor and finiteness.* `ℒ` is
 is a `G^F`-torsor, affine, and finite because `ℒ_*𝒪_G` becomes finite locally free of rank `|G^F|` after the faithfully
 flat base change along `ℒ`. *Quotients.* The base change to `Y` is a `G^F`-torsor; for an affine open `V ⊂ Y`, faithfully
 flat descent identifies the `G^F`-invariant functions on `ℒ⁻¹(V)` with the functions on `V`. A bijection on geometric
-points alone would not give this identification. (Dudas–Michel 2015, Theorem 7.3, p. 24;
-Deligne–Lusztig 1976, §1†; SGA 1, Exposés I–II, for the differential criterion.)
+points alone would not give this identification. (Dudas–Michel 2015, Theorem 7.3, p. 24, for the
+surjectivity; Deligne–Lusztig 1976, §1†; SGA 1, Exposé II, Corollaire 4.6, p. 32, for the differential
+criterion.) For commutative `G₀`, where `g⁻¹F(g) = F(g)g⁻¹`, the pinned
+`TauCeti.GroupScheme.etale_langMap`, `TauCeti.GroupScheme.surjective_langMap` and
+`TauCeti.GroupScheme.isPullback_langMap` prove the étale, surjectivity and torsor-isomorphism clauses for
+the Lang map of `G₀` over `F_q`, whose base change to `k` is `ℒ` (supplier contracts).
 
 *Needs:* §7a.2's Lang's theorem and §7a.1's pinned finiteness of Frobenius-fixed points; Layer 2's tangent spaces
 and the native smoothness interfaces (supplier contracts); SchemeAndStackFoundations §1.1 (fpqc descent) and §1.15
@@ -7569,8 +7588,8 @@ sections. OrthogonalTamagawaAndLatticeMass §0.1 sets `Spin` of rank zero to be 
   page numbers there differ from the published editions.
 - A. Grothendieck and M. Raynaud, *Revêtements étales et groupe fondamental (SGA 1)*,
   [revised edition, arXiv:math/0206203v2](https://arxiv.org/abs/math/0206203v2),
-  Exposé XII, §§1.1–1.2 and Propositions 2.1, 3.1–3.2, pp. 239–247; Exposés I–II† (étale and
-  smooth morphisms, the differential criterion; §7a.6).
+  Exposé XII, §§1.1–1.2 and Propositions 2.1, 3.1–3.2, pp. 239–247; Exposé II, Corollaire 4.6,
+  p. 32 (the differential criterion for étale morphisms of smooth schemes; §7a.6).
 - B. Conrad, [*Weil and Grothendieck approaches to adelic points*](https://math.stanford.edu/~conrad/papers/adelictop.pdf),
   Enseign. Math. 58 (2012), 61–97, Proposition 3.1 and its proof, p. 4 (page numbers of the
   author's version).
