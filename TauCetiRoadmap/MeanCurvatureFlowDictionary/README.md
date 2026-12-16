@@ -238,12 +238,12 @@ For a Borel measure μ on ℝ^N read in dimension n, the entropy `entropy` is
 λ(μ) = sup over x₀ ∈ ℝ^N and t₀ > 0 of F_(x₀,t₀)(μ), a value in [0, ∞], where F is the Gaussian
 area of 1.5 (Colding–Minicozzi (0.5)–(0.6); CMS2023 Definition 1.6; CCMS2020
 (2.5)). For an embedded n-submanifold Σ, λ(Σ) is the entropy of its weight Hⁿ⌞Σ (Varifolds §2.3).
-For an immersion f of an n-manifold into ℝ^N, λ(f) is the entropy of its area measure A_f
-(Varifolds §3.2a), the area counted with multiplicity; when f is an embedding with locally finite
-area, A_f = Hⁿ⌞f(M) (Varifolds §3.2a) and the two readings agree. For a family (μ_t)_(t∈I) the
-entropy is the supremum over t of λ(μ_t) (CCMS2020 (2.6)), and a smooth family of immersions F_t
-is read through its family (A_(F_t)). λ(Sᵏ) denotes the entropy of a round k-sphere in ℝᵏ⁺¹ for
-k ≥ 0, and λ(S⁻¹) = 2 by convention (CMS2023, before Corollary 1.23).
+For an immersion f of an n-manifold without boundary into ℝ^N, λ(f) is the entropy of its area
+measure A_f (Varifolds §3.2a), the area counted with multiplicity; when f is an embedding with
+locally finite area, A_f = Hⁿ⌞f(M) (Varifolds §3.2a) and the two readings agree. For a family
+(μ_t)_(t∈I) the entropy is the supremum over t of λ(μ_t) (CCMS2020 (2.6)), and a smooth family of
+such immersions F_t is read through its family (A_(F_t)). λ(Sᵏ) denotes the entropy of a round
+k-sphere in ℝᵏ⁺¹ for k ≥ 0, and λ(S⁻¹) = 2 by convention (CMS2023, before Corollary 1.23).
 
 *Needs:* 1.5; Varifolds §2.3 and §3.2a; Mathlib suprema in ℝ≥0∞.
 
@@ -840,9 +840,9 @@ Theorem 1.1 is stated for smoothly immersed ancient Lagrangian Brakke flows.
 A family (μ_t)_(t∈I) of Radon measures on ℝ^N, read in dimension n, has bounded area ratios if the
 supremum of R⁻ⁿ μ_t(B_R(y)) over t ∈ I, y ∈ ℝ^N and R > 0 is finite (Lotay–Schulze–Székelyhidi
 §2.2; CMS2023 after Definition 1.6; CHHW footnote 13). A single measure is the case of a
-constant family. A smooth family of immersions F_t has bounded area ratios if its family of area
-measures (A_(F_t)) of Varifolds §3.2a has, the area being counted with multiplicity; for the
-smoothly immersed Brakke flows of 3.7 these are their measures.
+constant family. A smooth family of immersions F_t of an n-manifold without boundary has bounded
+area ratios if its family of area measures (A_(F_t)) of Varifolds §3.2a has, the area being
+counted with multiplicity; for the smoothly immersed Brakke flows of 3.7 these are their measures.
 
 *Needs:* 1.4, 1.5; Varifolds §3.2a and §6.3b.
 
@@ -1117,11 +1117,12 @@ Let K ⊆ ℝⁿ⁺¹ be closed. Its arrival time is the function u : K → [0, 
 u(x) = sup{t ≥ 0 : x ∈ F_t(K)}, the last time at which the level set flow of K (5.3) contains x;
 the set is nonempty, since F_0(K) ⊇ K. Lee–Zhu take K a compact domain with smooth, weakly
 mean-convex boundary (6.1), start the flow at time −T instead of 0, and write M_t = {u = t}
-(Lee–Zhu §1 and §2.1). For such K, that F_t(K) = {u ≥ t} and F_t(∂K) = {u = t}, that u is the
+(Lee–Zhu §1 and §2.1). For such K, that F_t(K) = {u ≥ t} and F_t(∂K) = {u = t}, and that u is the
 unique C^(1,1) viscosity solution of the arrival time equation −1 = |∇u| div(∇u/|∇u|) with u = 0
-on ∂K, and that u is smooth with H = 1/|∇u| on the regular set (Lee–Zhu §2.1 and Theorem 2.2,
-after Evans–Spruck and Colding–Minicozzi) are theorems not stated here. With ρ(x, t) = u(x) − t,
-the arrival time equation is the level-set equation of the conventions.
+on ∂K (Lee–Zhu §2.1 and Theorem 2.2, after Evans–Spruck and Colding–Minicozzi), are theorems not
+stated here. With ρ(x, t) = u(x) − t, the arrival time equation is the level-set equation of the
+conventions: where u is C² with ∇u ≠ 0 and solves it, the level sets of u have
+H = −div(∇u/|∇u|) = 1/|∇u|.
 
 *Needs:* 5.3; 2.2 for a Check.
 
