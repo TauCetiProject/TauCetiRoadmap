@@ -9,13 +9,12 @@ import Mathlib
 It states the roadmap's main definitions and headline theorems against the pinned Mathlib, each
 theorem with `sorry`; the forms are suggestions.
 
-`IsTrainTrack` is given here in the form of the criterion of §1.2, by iterated substitution;
-the definition by legal turns is in `README.md`. Iterates of an endomorphism are written with
+A turn `{x, y}` is given by its two directions. Iterates of an endomorphism are written with
 function iteration, `(⇑φ)^[k]`.
 
-Stated here: substitution and the transition matrix (§1.1); the train track property and
-positive endomorphisms (§1.2); exact stretching (§1.3); growth (§2.2); the example of the book
-(§3.1). Not stated here: turns (§1.2), the growth rate (§2.3).
+Stated here: substitution and the transition matrix (§1.1); legal turns, the train track
+property, its criterion and positive endomorphisms (§1.2); exact stretching (§1.3); growth
+(§2.2); the example of the book (§3.1). Not stated here: the growth rate (§2.3).
 -/
 
 namespace TauCetiRoadmap.TrainTracks
@@ -42,11 +41,30 @@ theorem norm_apply_le (φ : FreeGroup α →* FreeGroup α) (g : FreeGroup α) :
     FreeGroup.norm (φ g) ≤ (subst φ g.toWord).length := by
   sorry
 
-/-- The train track property, in the form of the criterion of §1.2: no generator is sent to
-`1`, and no cancellation occurs in the iterated substitutions of the generators. -/
+/-- The map on directions: the first letter of the substitution of `x`, or `x` itself if that
+is empty (§1.2). -/
+def dir (φ : FreeGroup α →* FreeGroup α) (x : α × Bool) : α × Bool :=
+  (subst φ [x]).headD x
+
+/-- The turn `{x, y}` is legal: no iterate of `dir φ` makes it degenerate (§1.2). -/
+def IsLegalTurn (φ : FreeGroup α →* FreeGroup α) (x y : α × Bool) : Prop :=
+  ∀ k : ℕ, (dir φ)^[k] x ≠ (dir φ)^[k] y
+
+/-- A word is legal: it is reduced and takes only legal turns (§1.2). -/
+def IsLegal (φ : FreeGroup α →* FreeGroup α) (l : List (α × Bool)) : Prop :=
+  FreeGroup.IsReduced l ∧ l.IsChain fun x y ↦ IsLegalTurn φ (x.1, !x.2) y
+
+/-- The train track property: every generator has a nontrivial image, whose reduced word is
+legal (§1.2). -/
 def IsTrainTrack (φ : FreeGroup α →* FreeGroup α) : Prop :=
-  (∀ a, φ (FreeGroup.of a) ≠ 1) ∧
-    ∀ (k : ℕ) (a : α), FreeGroup.IsReduced ((subst φ)^[k] [(a, true)])
+  ∀ a, φ (FreeGroup.of a) ≠ 1 ∧ IsLegal φ (φ (FreeGroup.of a)).toWord
+
+/-- The criterion: no cancellation occurs in the iterated substitutions of the generators
+(§1.2). -/
+theorem isTrainTrack_iff (φ : FreeGroup α →* FreeGroup α) :
+    IsTrainTrack φ ↔ (∀ a, φ (FreeGroup.of a) ≠ 1) ∧
+      ∀ (k : ℕ) (a : α), FreeGroup.IsReduced ((subst φ)^[k] [(a, true)]) := by
+  sorry
 
 /-- Endomorphisms with nonempty positive images are train track maps (§1.2). -/
 theorem isTrainTrack_of_positive (φ : FreeGroup α →* FreeGroup α)
