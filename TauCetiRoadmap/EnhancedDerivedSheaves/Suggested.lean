@@ -49,9 +49,11 @@ instance of that class for module categories. The README cites each by name.
 The following headline families are not statable at the pins:
 * Layers E0, 0 and E1: the homotopy-coherent comparison of the dg nerve with the coherent nerve
   of `TauCeti.DGSimplicialCategory`, its stable sign comparison, presentability and the enhanced
-  sheaf comparisons lack the supplied coherent mapping-space framework (the Kan property of
-  right mapping spaces, categorical equivalences, the stability predicate) and the enhanced
-  ringed-site category D∞(O). The functorial K-flat
+  sheaf comparisons lack the map from that coherent nerve to the dg nerve (Higher Algebra,
+  Construction 1.3.1.16), cofibre and shift functors on a stable quasicategory with the
+  triangulated structure on its homotopy category (Higher Algebra, Theorem 1.1.2.14), a
+  presentability predicate for quasicategories and the enhanced ringed-site category D∞(O).
+  The functorial K-flat
   replacement of étale module sheaves and the derived tensor product on their derived category
   lack `MonoidalPreadditive` and the Koszul braiding for the étale tensor product on complexes of
   `ModuleCat`-valued étale sheaves and a monoidal structure on Mathlib's `DerivedCategory`; the
