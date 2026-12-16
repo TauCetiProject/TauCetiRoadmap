@@ -202,6 +202,7 @@ variable {ι : Type*} [LinearOrder ι] [TopologicalSpace ι] [OrderTopology ι] 
 
 namespace TauCeti
 
+omit [CompactIccSpace ι] in
 /-- The Borel sets are Carathéodory measurable for the Stieltjes outer measure `f.outer`, without
 `DenselyOrdered` (Mathlib's `StieltjesFunction.borel_le_measurable` needs no density). -/
 theorem StieltjesFunction.borel_le_caratheodory (f : _root_.StieltjesFunction ι) :
@@ -1790,7 +1791,7 @@ theorem Martingale.isClassDL [NormedSpace ℝ E] [CompleteSpace E] [IsFiniteMeas
   sorry
 
 /-- A real local submartingale is locally of class D. -/
-theorem IsLocalSubmartingale.locally_isClassD {ι : Type*} [ConditionallyCompleteLinearOrderBot ι]
+theorem IsLocalSubmartingale.locally_isClassD_real {ι : Type*} [ConditionallyCompleteLinearOrderBot ι]
     [TopologicalSpace ι] [OrderTopology ι] [MeasurableSpace ι] [BorelSpace ι] [PolishSpace ι]
     [IsFiniteMeasure P] {𝓕 : Filtration ι mΩ} [𝓕.IsComplete P] [𝓕.IsRightContinuous]
     {X : ι → Ω → ℝ} (hX : IsLocalSubmartingale X 𝓕 P) :
@@ -1827,7 +1828,7 @@ theorem komlos_convergence_L2 {Ω E : Type*} {mΩ : MeasurableSpace Ω} [NormedA
 
 /-- **Doob–Meyer decomposition** of a càdlàg submartingale of class D, on an index with a last
 time. -/
-theorem ClassD.doob_meyer {ι Ω : Type*} [CompleteLinearOrder ι] [TopologicalSpace ι]
+theorem IsClassD.doob_meyer {ι Ω : Type*} [CompleteLinearOrder ι] [TopologicalSpace ι]
     [OrderTopology ι] [SecondCountableTopology ι] [MeasurableSpace ι] [BorelSpace ι]
     {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsFiniteMeasure P] {S : ι → Ω → ℝ}
     {𝓕 : Filtration ι mΩ} [𝓕.IsRightContinuous] [𝓕.IsComplete P]
@@ -1905,7 +1906,7 @@ variable {ι Ω : Type*} [ConditionallyCompleteLinearOrderBot ι] [TopologicalSp
   {𝓕 : Filtration ι mΩ} [𝓕.IsRightContinuous] [𝓕.IsComplete P]
 
 /-- **Doob–Meyer decomposition** of a càdlàg submartingale of class DL. -/
-theorem ClassDL.doob_meyer {S : ι → Ω → ℝ} (hd : TauCeti.IsClassDL S 𝓕 P)
+theorem IsClassDL.doob_meyer {S : ι → Ω → ℝ} (hd : TauCeti.IsClassDL S 𝓕 P)
     (hs : Submartingale S 𝓕 P) (hc : ∀ ω, IsCadlag (S · ω)) :
     ∃ (M A : ι → Ω → ℝ), S = M + A ∧ Martingale M 𝓕 P ∧ (∀ ω, IsCadlag (M · ω)) ∧
       IsStronglyPredictable 𝓕 A ∧ (∀ ω, IsCadlag (A · ω)) ∧ (∀ ω, Monotone (A · ω)) ∧

@@ -720,22 +720,22 @@ the order topology, and second countable where the closedness of `ℳ²_c` is us
    `⟪M, N⟫` is a martingale (`isStronglyOrthogonal_of_isPurelyDiscontinuous`); consequently
    `⟨X⟩ = ⟨Xᶜ⟩ + ⟨Xᵈ⟩` for `X ∈ ℳ²` (`predQuadVariation_eq_continuousPart_add_discontinuousPart`).
 
-*Route.* Target 3: choose `φ` with `‖(M_{φ n})_∞ − N_∞‖_2 ≤ 2^{−n}`; by Doob's `L²` inequality
-(§2.1 Target 3) applied to `M_{φ n} − N`, `E Σ_n sup_t ‖M_{φ n, t} − N_t‖ < ∞`, so the series is
-almost surely finite and `sup_t ‖M_{φ n, t} − N_t‖ → 0` almost surely; a uniform limit of paths
-without jumps has no jumps (GeneralTheoryOfProcesses §0.2, `jump_eq_zero_of_tendstoUniformly`).
-Target 4: `ℳ²` is a Hilbert space (§2.1) and `ℳ²_c` is closed, so the orthogonal projection exists
-and `X − P_c X ∈ (ℳ²_c)ᗮ`; uniqueness is that of an orthogonal decomposition. Target 5: for `X`
-purely discontinuous and `Y` without jumps, `E⟪X^τ_∞, Y_∞⟫ = E⟪X_τ, Y_∞⟫ = E⟪X_τ, Y_τ⟫ =
-E⟪X_∞, Y^τ_∞⟫ = 0`, conditioning on `𝓕_τ` (§2.1 Target 2) and using that `Y^τ` has no jumps; the
-statements on `Xᶜ` follow from uniqueness. Target 6 (Métivier 17.4): `⟪M, N⟫ − ⟨M, N⟩` is a
-martingale (§2.2 Target 7), so `⟪M, N⟫` is a martingale iff the predictable finite-variation
-process `⟨M, N⟩`, null at `⊥`, is a martingale, iff it vanishes (GeneralTheoryOfProcesses §3.3);
-in the stopping-time criterion, one direction is optional sampling for the martingale `⟪M, N⟫`
-(GeneralTheoryOfProcesses §2.1), and the other tests the two-valued stopping times equal to `s`
-on `A` and to `t` off `A`, for `s ≤ t` and `A ∈ 𝓕_s`. Target 7: for bounded `τ`,
-`E⟪M_τ, N_τ⟫ = E⟪(M^τ)_∞, N_∞⟫ = 0` since `M^τ` has no jumps and `N ⊥ ℳ²_c`; at `τ = ⊥` this also
-gives `E⟪M_⊥, N_⊥⟫ = 0`; Target 6 concludes.
+*Route.* Target 3: choose `φ` with `‖(M_{φ n})_∞ − N_∞‖_2 ≤ 2^{−n}`; by Doob's `L²` inequality (§2.1
+Target 3) applied to `M_{φ n} − N`, `E Σ_n sup_t ‖M_{φ n, t} − N_t‖ < ∞`, so the series is almost
+surely finite and `sup_t ‖M_{φ n, t} − N_t‖ → 0` almost surely; a uniform limit of paths without
+jumps has no jumps (GeneralTheoryOfProcesses §0.2, `jump_eq_zero_of_tendstoUniformly`). Target 4:
+`ℳ²` is a Hilbert space (§2.1) and `ℳ²_c` is closed, so the orthogonal projection exists and
+`X − P_c X ∈ (ℳ²_c)ᗮ`; uniqueness is that of an orthogonal decomposition. Target 5: for `X` purely
+discontinuous and `Y` without jumps,
+`E⟪X^τ_∞, Y_∞⟫ = E⟪X_τ, Y_∞⟫ = E⟪X_τ, Y_τ⟫ = E⟪X_∞, Y^τ_∞⟫ = 0`, conditioning on `𝓕_τ` (§2.1 Target
+2) and using that `Y^τ` has no jumps; the statements on `Xᶜ` follow from uniqueness. Target 6
+(Métivier 17.4): `⟪M, N⟫ − ⟨M, N⟩` is a martingale (§2.2 Target 7), so `⟪M, N⟫` is a martingale iff
+the predictable finite-variation process `⟨M, N⟩`, null at `⊥`, is a martingale, iff it vanishes
+(GeneralTheoryOfProcesses §3.3); in the stopping-time criterion, one direction is optional sampling
+for the martingale `⟪M, N⟫` (GeneralTheoryOfProcesses §2.1), and the other tests the two-valued
+stopping times equal to `s` on `A` and to `t` off `A`, for `s ≤ t` and `A ∈ 𝓕_s`. Target 7: for
+bounded `τ`, `E⟪M_τ, N_τ⟫ = E⟪(M^τ)_∞, N_∞⟫ = 0` since `M^τ` has no jumps and `N ⊥ ℳ²_c`; at `τ = ⊥`
+this also gives `E⟪M_⊥, N_⊥⟫ = 0`; Target 6 concludes.
 
 *Needs:* §1.1, §2.1, §2.2; GeneralTheoryOfProcesses §0.1, §0.2, §1.1, §2.1, §2.2, §2.6, §3.3;
 Mathlib `Submodule.starProjection`, `Submodule.orthogonal`,
@@ -757,17 +757,16 @@ Mathlib `Submodule.starProjection`, `Submodule.orthogonal`,
 
 ### 2.5 Jumps at predictable times
 
-A martingale does not jump in conditional mean at a predictable time `S`: `E[ΔM_S 1_{S<∞} |
-𝓕_{S−}] = 0`, and conversely a random variable `ξ` at a stopping time `S` with this centering
-property defines the martingale `ξ 1_{[[S, ∞[[}` with a single jump (GeneralTheoryOfProcesses
-§4.5). This section puts these single jumps in `ℳ²`: at times with disjoint graphs, they are
-orthogonal in `ℳ²` and their series converge; summing the jumps of `M ∈ ℳ²` at the predictable
-times that exhaust its
-predictable jumps splits off the *pure jump-martingale part at predictable times* `M̌` (Métivier
-19.3), with `M − M̌` without predictable jumps and strongly orthogonal to `M̌`. The jump of `⟨M⟩` at
-a predictable time is the conditional second moment of the jump of `M`, so `⟨M⟩` has no jumps when
-`M` has no predictable jumps. Hilbert values, index of the conventions, `P` finite, usual
-conditions.
+A martingale does not jump in conditional mean at a predictable time `S`:
+`E[ΔM_S 1_{S<∞} | 𝓕_{S−}] = 0`, and conversely a random variable `ξ` at a stopping time `S` with
+this centering property defines the martingale `ξ 1_{[[S, ∞[[}` with a single jump
+(GeneralTheoryOfProcesses §4.5). This section puts these single jumps in `ℳ²`: at times with
+disjoint graphs, they are orthogonal in `ℳ²` and their series converge; summing the jumps of
+`M ∈ ℳ²` at the predictable times that exhaust its predictable jumps splits off the *pure
+jump-martingale part at predictable times* `M̌` (Métivier 19.3), with `M − M̌` without predictable
+jumps and strongly orthogonal to `M̌`. The jump of `⟨M⟩` at a predictable time is the conditional
+second moment of the jump of `M`, so `⟨M⟩` has no jumps when `M` has no predictable jumps. Hilbert
+values, index of the conventions, `P` finite, usual conditions.
 
 **Definitions.**
 
@@ -835,20 +834,20 @@ conditions.
    `M̌ ∈ ℳ²` whose jumps are jumps of `M`, such that `M − M̌` does not jump at predictable times and
    is strongly orthogonal to `M̌` (`IsSquareIntegrable.exists_predictableJumpPart`).
 
-*Route.* Target 1: the paths are càdlàg and bounded by `‖ξ‖`, so `sup_t ‖ξ 1_{[[S, ∞[[}_t‖_2 ≤
-‖ξ‖_2`, and they converge to `ξ 1_{S < ∞}` (GeneralTheoryOfProcesses §4.5). Target 4:
-`X = ‖M‖² − ⟨M⟩` is a martingale with integrable supremum (§2.2), so it does not jump in mean at
-`S` (GeneralTheoryOfProcesses §4.5); `Δ‖M‖²_S =
-2⟪M_{S−}, ΔM_S⟫ + ‖ΔM_S‖²` and the cross term has zero integral over `B ∈ 𝓕_{S−}` because
-`M_{S−}` is `𝓕_{S−}`-measurable and `ΔM_S` is centered. The jumps of the predictable càdlàg
-process `⟨M⟩` are exhausted by predictable times (GeneralTheoryOfProcesses §1.11); at each of them
-the jump is nonnegative with zero mean, hence zero. Target 6: the partial sums converge in `ℳ²`,
-so a subsequence converges uniformly almost surely (as in §2.4 Target 3), and jumps pass to
-uniform limits. Target 7: Bessel's inequality with `⟪M, ΔM_{S_n} 1_{[[S_n,∞[[}⟫ = E‖ΔM_{S_n}‖²`
-(Target 3); at a predictable `R`, the graph of `R` meets the graphs of totally inaccessible times
-in a null set (GeneralTheoryOfProcesses §1.10) and the jump of `M − M̌` at `R` vanishes on the
-graphs of the `S_n` by Target 6; strong orthogonality is Target 6 applied to `L = M − M̌`, with
-the predictable times and their covering from GeneralTheoryOfProcesses §1.11.
+*Route.* Target 1: the paths are càdlàg and bounded by `‖ξ‖`, so
+`sup_t ‖ξ 1_{[[S, ∞[[}_t‖_2 ≤ ‖ξ‖_2`, and they converge to `ξ 1_{S < ∞}` (GeneralTheoryOfProcesses
+§4.5). Target 4: `X = ‖M‖² − ⟨M⟩` is a martingale with integrable supremum (§2.2), so it does not
+jump in mean at `S` (GeneralTheoryOfProcesses §4.5); `Δ‖M‖²_S = 2⟪M_{S−}, ΔM_S⟫ + ‖ΔM_S‖²` and the
+cross term has zero integral over `B ∈ 𝓕_{S−}` because `M_{S−}` is `𝓕_{S−}`-measurable and `ΔM_S` is
+centered. The jumps of the predictable càdlàg process `⟨M⟩` are exhausted by predictable times
+(GeneralTheoryOfProcesses §1.11); at each of them the jump is nonnegative with zero mean, hence
+zero. Target 6: the partial sums converge in `ℳ²`, so a subsequence converges uniformly almost
+surely (as in §2.4 Target 3), and jumps pass to uniform limits. Target 7: Bessel's inequality with
+`⟪M, ΔM_{S_n} 1_{[[S_n,∞[[}⟫ = E‖ΔM_{S_n}‖²` (Target 3); at a predictable `R`, the graph of `R`
+meets the graphs of totally inaccessible times in a null set (GeneralTheoryOfProcesses §1.10) and
+the jump of `M − M̌` at `R` vanishes on the graphs of the `S_n` by Target 6; strong orthogonality is
+Target 6 applied to `L = M − M̌`, with the predictable times and their covering from
+GeneralTheoryOfProcesses §1.11.
 
 *Needs:* §§2.1–2.4; GeneralTheoryOfProcesses §§1.1–1.4, §1.10, §1.11, §2.6, §4.5; Mathlib
 `MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq`.
@@ -909,10 +908,10 @@ of §2.4 along a localizing sequence (Métivier 23.3). Hilbert values, index of 
    `sub_jump_nonneg_of_monotone`, `tsum_ite_lt_le_tsum`).
 4. **The modified predictable-jump part** (Métivier 19.5): for `M ∈ ℳ²`, a predictable `σ` and a
    stopping time `τ`, there is a centered jump `ξ'` at `σ` equal to `ΔM_σ` on `{σ < τ}` with
-   `E‖ξ' 1_{σ<∞}‖² ≤ E[1_{σ<τ}(‖ΔM_σ‖² + Δ⟨M⟩_σ)]` (`IsSquareIntegrable.exists_isCenteredJump_eq_on_lt`);
-   for predictable `S_n` with disjoint graphs there is `W ∈ ℳ²` equal to `M̌ = Σ_n ΔM_{S_n}
-   1_{[[S_n, ∞[[}` strictly before `τ`, strongly orthogonal to every `L ∈ ℳ²` that does not jump at
-   the `S_n` (with `E⟪L_⊥, W_⊥⟫ = 0`), and with
+   `E‖ξ' 1_{σ<∞}‖² ≤ E[1_{σ<τ}(‖ΔM_σ‖² + Δ⟨M⟩_σ)]`
+   (`IsSquareIntegrable.exists_isCenteredJump_eq_on_lt`); for predictable `S_n` with disjoint graphs
+   there is `W ∈ ℳ²` equal to `M̌ = Σ_n ΔM_{S_n} 1_{[[S_n, ∞[[}` strictly before `τ`, strongly
+   orthogonal to every `L ∈ ℳ²` that does not jump at the `S_n` (with `E⟪L_⊥, W_⊥⟫ = 0`), and with
    `‖W‖² ≤ E Σ_n 1_{S_n<τ}(‖ΔM_{S_n}‖² + Δ⟨M⟩_{S_n})`
    (`IsSquareIntegrable.exists_modified_predictableJumpPart`; auxiliary:
    `ae_coe_tsum_toSquareIntegrable_bot`, `ae_coe_tsum_toSquareIntegrable_eq_of_lt`).
@@ -1031,10 +1030,10 @@ the conventions where localization is used.
 1. *Decompositions*: in a decomposition, `M = X − X_⊥ − A` (`localMartingale_eq`,
    `localMartingale_apply`), and `M` is adapted when `X` is (`stronglyAdapted_localMartingale`);
    decompositions are stable under scalar multiples, negation, continuous linear maps, sums,
-   differences and stopping: `(1_{τ>⊥}X^τ, 1_{τ>⊥}M^τ, 1_{τ>⊥}A^τ)` and `(X^τ, 1_{τ>⊥}M^τ,
-   1_{τ>⊥}A^τ)` are decompositions (`IsSemimartingaleDecomposition.const_smul`, `neg`,
-   `continuousLinearMap_comp`, `add`, `sub`, `stopIndicator`, `stoppedProcess`). The zero process
-   is a local martingale (`isLocalMartingale_zero`).
+   differences and stopping: `(1_{τ>⊥}X^τ, 1_{τ>⊥}M^τ, 1_{τ>⊥}A^τ)` and
+   `(X^τ, 1_{τ>⊥}M^τ, 1_{τ>⊥}A^τ)` are decompositions (`IsSemimartingaleDecomposition.const_smul`,
+   `neg`, `continuousLinearMap_comp`, `add`, `sub`, `stopIndicator`, `stoppedProcess`). The zero
+   process is a local martingale (`isLocalMartingale_zero`).
 2. *Basic properties*: a semimartingale has right-continuous paths and strongly measurable values
    (`IsSemimartingale.isRightContinuous`, `stronglyMeasurable`).
 3. **Examples**: an adapted process with finite variation and càdlàg paths is a semimartingale with
@@ -1088,10 +1087,10 @@ local martingale.
 - On `ℕ` every adapted process is a semimartingale (Target 3), and the
   decomposition with `M = 0` is one among many: any martingale `M` null at `0` gives another one,
   `A = X − X_0 − M`.
-- For the trivial filtration (every `𝓕_t` the completion of `{∅, Ω}`), a local martingale null at
-  `⊥` is null, so a deterministic process `X_t = f(t)` is a semimartingale iff `f` is càdlàg with
-  locally bounded variation: on `ℝ≥0`, `f(t) = t sin(1/t)` is not a semimartingale, while on `ℕ`
-  every deterministic `f` is one.
+- On a probability space, for the trivial filtration (every `𝓕_t` the completion of `{∅, Ω}`), a
+  local martingale null at `⊥` is null, so a deterministic process `X_t = f(t)` is a semimartingale
+  iff `f` is càdlàg with locally bounded variation: on `ℝ≥0`, `f(t) = t sin(1/t)` is not a
+  semimartingale, while on `ℕ` every deterministic `f` is one.
 
 ### 3.2 Special semimartingales
 
@@ -1341,10 +1340,11 @@ composition-product of a measure and a kernel.
   `A_{τ_k−} = 1 ≤ k` although `A_{τ_k} = 1 + c`, and `dA((0, 1)) = 0`, so
   `controlNormSq P A τ_k W = 0` for every `W`, whatever `c`. With `A_τ` and the closed interval
   `(⊥, τ]` in place of `A_{τ−}` and `(⊥, τ)`, the same quantity would be `(1 + c) c E‖W_1‖²`.
-- *Discrete time.* On ℕ every process has finite variation, `|X|_n = Σ_{1 ≤ k ≤ n} ‖X_k −
-  X_{k−1}‖`, and target 6 reads `‖Σ_{k ≤ n} B(V_k, ΔX_k)‖² ≤ ‖B‖² (Σ_{k ≤ n} ‖ΔX_k‖)
-  (Σ_{k ≤ n} ‖V_k‖² ‖ΔX_k‖)`, the Cauchy–Schwarz inequality for the weights `‖ΔX_k‖`; so
-  `‖B‖ (1 + |X|)` controls every adapted process on ℕ.
+- *Discrete time.* On ℕ every process has finite variation, `|X|_n = Σ_{1 ≤ k ≤ n} ‖X_k − X_{k−1}‖`,
+  and target 6 reads
+  `‖Σ_{k ≤ n} B(V_k, ΔX_k)‖² ≤ ‖B‖² (Σ_{k ≤ n} ‖ΔX_k‖) (Σ_{k ≤ n} ‖V_k‖² ‖ΔX_k‖)`, the
+  Cauchy–Schwarz inequality for the weights `‖ΔX_k‖`; so `‖B‖ (1 + |X|)` controls every adapted
+  process on ℕ.
 
 ### 4.2 Controls of martingales and semimartingales
 
@@ -1356,8 +1356,9 @@ comparison of predictable quadratic variations bounds both terms by
 `‖B‖² ∫_{(⊥, τ)} ‖V‖² d(⟨M⟩ + J)`, with `J` the sum of the squared jumps of `M`, and the constant
 `1` takes care of the left value. With §4.1 this gives a control process of every Hilbert-valued
 semimartingale. The constants differ from Métivier's (23.9, 23.14): his control
-`8(⟨M⟩ + [M]) + 2(2 ∨ |A|)` of `X = X_⊥ + M + A` is not a control process, since `2 ∨ |A|` puts
-no mass on the intervals where `|A| < 2` (see the Checks). The correct control process is
+`8(⟨M⟩ + [M]) + 2(2 ∨ |A|)` of `X = X_⊥ + M + A` is not a control process in the sense of §4.1,
+whose inner integral runs over the open interval `(⊥, τ)`, since `2 ∨ |A|` puts no mass on the
+intervals where `|A| < 2` (see the Checks). The correct control process is
 `2(1 + 4‖B‖²(⟨M⟩ + J) + ‖B‖(1 + |A|))`. Standing assumptions: those of the conventions, `F` and
 `G` Hilbert.
 
@@ -1398,12 +1399,13 @@ no mass on the intervals where `|A| < 2` (see the Checks). The correct control p
    (`IsSquareIntegrable.ae_predQuadVariation_integral_le`) and for `M ∈ ℳ²_loc` with càdlàg
    paths (`SimpleProcess.ae_ofReal_predQuadVariation_integral_le`).
 5. **Control process of a locally square-integrable martingale** (Métivier, proof of 23.9, with
-   corrected constants). For `M ∈ ℳ²_loc` adapted with càdlàg paths,
+   the constants of the convention of §4.1). For `M ∈ ℳ²_loc` adapted with càdlàg paths,
    `1 + 4‖B‖² (⟨M⟩ + J)` is a control process of `M`
    (`IsLocallySquareIntegrable.isControlProcess`,
    `IsLocallySquareIntegrable.isControlProcess_martingaleControl`). No assumption `M_⊥ = 0` is
    needed.
-6. **Control process of a semimartingale** (Métivier 23.9, 23.14, with corrected constants). If
+6. **Control process of a semimartingale** (Métivier 23.9, 23.14, with the constants of the
+   convention of §4.1). If
    `X = X_⊥ + M + A` up to indistinguishability, with `M ∈ ℳ²_loc` adapted with càdlàg paths and
    `A` adapted with finite variation, then `semimartingaleControl B M A P 𝓕` is a control process
    of `X` (`isControlProcess_semimartingaleControl`, `exists_isControlProcess`). By Métivier's
@@ -1518,8 +1520,8 @@ indistinguishability.
    and locally bounded predictable processes are `X`-integrable for every `X` with a control
    process (`SimpleProcess.isStochIntegrable`, `isStochIntegrable_of_bddAbove`).
 7. **Linearity in the integrand.** For `V₁`, `V₂` integrable with respect to a common control
-   process `A` of `X`: `∫ B(V₁ + V₂, dX) = ∫ B(V₁, dX) + ∫ B(V₂, dX)`, `∫ B(cV, dX) =
-   c ∫ B(V, dX)`, and likewise for `−V` and `V₁ − V₂` (`stochIntegral_add`, `stochIntegral_smul`,
+   process `A` of `X`: `∫ B(V₁ + V₂, dX) = ∫ B(V₁, dX) + ∫ B(V₂, dX)`, `∫ B(cV, dX) = c ∫ B(V, dX)`,
+   and likewise for `−V` and `V₁ − V₂` (`stochIntegral_add`, `stochIntegral_smul`,
    `stochIntegral_neg`, `stochIntegral_sub`). If `V₁` is `X`-integrable and `V₂` locally bounded
    predictable, `V₁ + V₂` is `X`-integrable with the sum of the integrals
    (`IsStochIntegrable.add_of_bddAbove`).
@@ -1611,10 +1613,9 @@ Banach space, `P` finite.
    for every stopping time `σ` (`stochIntegral_stopIndicator`).
 4. **Linearity in the integrator.** If `A₁` controls `X₁`, `A₂` controls `X₂`, both are
    right-continuous with strongly measurable values and `V` is integrable with respect to `A₁` and
-   to `A₂`, then `V` is `(X₁ ± X₂)`-integrable and `∫ B(V, d(X₁ ± X₂)) = ∫ B(V, dX₁) ±
-   ∫ B(V, dX₂)` (`stochIntegral_add_right`, `stochIntegral_sub_right`); `V` is
-   `cX`-integrable with `∫ B(V, d(cX)) = c ∫ B(V, dX)` (`stochIntegral_smul_right`,
-   `stochIntegral_neg_right`).
+   to `A₂`, then `V` is `(X₁ ± X₂)`-integrable and `∫ B(V, d(X₁ ± X₂)) = ∫ B(V, dX₁) ± ∫ B(V, dX₂)`
+   (`stochIntegral_add_right`, `stochIntegral_sub_right`); `V` is `cX`-integrable with
+   `∫ B(V, d(cX)) = c ∫ B(V, dX)` (`stochIntegral_smul_right`, `stochIntegral_neg_right`).
 5. **Associativity** (Métivier 24.4 (1°) and (2°)). The process `λ^A(V)` is nonnegative, adapted,
    with nondecreasing right-continuous paths, and `dλ^A(V) = ‖V‖² dA` on `(⊥, ∞)`
    (`sqNormIntegral_nonneg`, `IsControlIntegrable.monotone_sqNormIntegral`,
@@ -1709,7 +1710,8 @@ surely right-continuous.
    `∫ B(V'ₙ, dX) → ∫ B(V, dX)` in ucp, for the whole sequence (`tendstoUcp_stochIntegral`). For a
    Hilbert-valued semimartingale `X` (§3.1), `G` Hilbert and the usual conditions, this holds with
    a locally bounded predictable domination `Φ` (`IsSemimartingale.tendstoUcp_stochIntegral`).
-4. **Lenglart's inequality** (Lenglart 1977; Jacod–Shiryaev I.3.30). Under the full conventions,
+4. **Lenglart's inequality** (Jacod–Shiryaev I.3.30; for predictable `A`, Lenglart 1977,
+   Théorème I). Under the full conventions,
    let `X` be a real adapted
    process with right-continuous paths and `A` a real adapted process with nondecreasing
    right-continuous paths, `A_⊥ = 0`, such that `E[X_τ⁺] ≤ E[A_τ]` for every stopping time
@@ -1918,25 +1920,26 @@ maps follow from associativity with `B_M(r, y) = r M y` and `U = 1_{(⊥, ∞)}`
 - *Discrete time.* On ℕ every adapted process is a semimartingale (§3.1), so every predictable
   process, operator-valued ones included (`E = F →L[ℝ] G`, `B` the evaluation), is `X`-integrable
   for every adapted `X` (target 5).
-- *Martingale transforms.* On ℕ, for `M ∈ ℳ²` and bounded predictable `V`, `∫ B(V, dM)_n =
-  Σ_{1 ≤ k ≤ n} B(V_k, ΔM_k)` is the square-integrable martingale transform of §1.1, and target 2
-  identifies it with the isometric integral.
+- *Martingale transforms.* On ℕ, for `M ∈ ℳ²` and bounded predictable `V`,
+  `∫ B(V, dM)_n = Σ_{1 ≤ k ≤ n} B(V_k, ΔM_k)` is the square-integrable martingale transform of §1.1,
+  and target 2 identifies it with the isometric integral.
 
 ## Layer 5: The Émery topology and the integral on L(X)
 
 The integral of Layer 4 depends on a control process, and its integrands must satisfy
-`∫ ‖V‖² dA < ∞` for a control process `A`, also against the finite-variation part of the
-integrator. This layer builds the integral of the library on the class `L(X)` of Chou–Meyer–Stricker,
-Jacod and Mémin, defined through the Émery topology: a predictable `V` is in `L(X)` if the
-integrals of its truncations `V 1_{‖V‖ ≤ n}`, which are bounded and so integrable in the sense of
-Layer 4, converge in the Émery topology to a semimartingale. The integral `semimartIntegral`
-(notation `V ●[B; 𝓕, P] X`, and `V ●[𝓕, P] X` for a real integrand and `B` the scalar
-multiplication) is that limit. The construction step is the class of the processes integrable for
-a decomposition `X = X_⊥ + N + A` (He–Wang–Yan 9.13), which is contained in `L(X)` with the same
-integral and, for real integrands, equals `L(X)` (Mémin). The layer ends with local martingales and
-σ-martingales. The completeness of the Émery topology, the description of `L(X)` for vector
-integrands, the characterization of the integral by associativity, its invariance under changes of
-filtration and of measure, and the closedness of the space of integrals are Layer 7.
+`∫ ‖V‖² dA < ∞` for a control process `A`, also against the finite-variation part of the integrator.
+This layer builds the integral of the library on the class `L(X)` of Chou–Meyer–Stricker
+(Définition, p. 130; the decomposition criterion is their Théorème 1, p. 131), Jacod and Mémin,
+defined through the Émery topology: a predictable `V` is in `L(X)` if the integrals of its
+truncations `V 1_{‖V‖ ≤ n}`, which are bounded and so integrable in the sense of Layer 4, converge
+in the Émery topology to a semimartingale. The integral `semimartIntegral` (notation
+`V ●[B; 𝓕, P] X`, and `V ●[𝓕, P] X` for a real integrand and `B` the scalar multiplication) is that
+limit. The construction step is the class of the processes integrable for a decomposition
+`X = X_⊥ + N + A` (He–Wang–Yan 9.13), which is contained in `L(X)` with the same integral and, for
+real integrands, equals `L(X)` (Mémin). The layer ends with local martingales and σ-martingales. The
+completeness of the Émery topology, the description of `L(X)` for vector integrands, the
+characterization of the integral by associativity, its invariance under changes of filtration and of
+measure, and the closedness of the space of integrals are Layer 7.
 
 Standing assumptions of the layer: `ι` an index of the conventions; `F` and `G` real Hilbert spaces
 with no separability; `E` any real normed space; `B : E →L[ℝ] F →L[ℝ] G`. The definitions of
@@ -1946,7 +1949,8 @@ between processes hold up to indistinguishability.
 
 ### 5.1 The Émery topology
 
-A sequence of processes converges in the Émery topology (Émery 1979) if the initial values converge
+A sequence of processes converges in the Émery topology (Émery 1979, the Définition before
+Lemme 2) if the initial values converge
 in probability and the integrals of the predictable real processes bounded by `1` against the
 differences converge to `0` in ucp, uniformly in the integrand. For semimartingales this is stronger
 than ucp convergence, and it is the topology for which the integral is continuous in the integrand
@@ -2355,15 +2359,16 @@ limit because stopping, sums and continuous linear maps are continuous in the É
    topology (`IsSemimartIntegrable.tendstoEmery_of_abs_le`).
 
 **Route.** Jumps: by §5.1 target 2 and §4.5 target 1, a subsequence of the integrals of the
-truncations converges almost surely, uniformly on every `[⊥, t]`, so their jumps `B(V 1_{‖V‖ ≤ n},
-ΔX)` converge. Stopping the integrand is target 5 of §5.3 with `K = 1_{[[⊥, τ]]}`; stopping the
-integrator uses §5.1 target 3. Locality of `L(X)`: the integrals of the `1_{[[⊥, σ_k]]} V` glue into a
-semimartingale `Z`, and the integrals of the truncations of `V`, stopped at `σ_k`, converge to
-`Z^{σ_k}`; conclude by the locality of Émery convergence (§5.1 target 3). Associativity: truncate by
-`K = 1_{‖W‖ ≤ m, ‖V‖ ≤ m}`; the integrals of the bounded processes `KW` and `K B₃(W, V)` agree by the
-associativity of §4.4 and §5.3 target 5, and converge in the Émery topology by target 8 and §5.3
-target 4. Dominated convergence for multipliers: `∫ B(Kₙ V, dX) = ∫ Kₙ d(∫ B(V, dX))` (§5.3 target
-5) and §5.1 target 5 against the semimartingale `∫ B(V, dX)`; for real integrands, `Kₙ = V'ₙ/Φ`.
+truncations converges almost surely, uniformly on every `[⊥, t]`, so their jumps
+`B(V 1_{‖V‖ ≤ n}, ΔX)` converge. Stopping the integrand is target 5 of §5.3 with `K = 1_{[[⊥, τ]]}`;
+stopping the integrator uses §5.1 target 3. Locality of `L(X)`: the integrals of the
+`1_{[[⊥, σ_k]]} V` glue into a semimartingale `Z`, and the integrals of the truncations of `V`,
+stopped at `σ_k`, converge to `Z^{σ_k}`; conclude by the locality of Émery convergence (§5.1 target
+3). Associativity: truncate by `K = 1_{‖W‖ ≤ m, ‖V‖ ≤ m}`; the integrals of the bounded processes
+`KW` and `K B₃(W, V)` agree by the associativity of §4.4 and §5.3 target 5, and converge in the
+Émery topology by target 8 and §5.3 target 4. Dominated convergence for multipliers:
+`∫ B(Kₙ V, dX) = ∫ Kₙ d(∫ B(V, dX))` (§5.3 target 5) and §5.1 target 5 against the semimartingale
+`∫ B(V, dX)`; for real integrands, `Kₙ = V'ₙ/Φ`.
 
 *Needs:* §3.1, §4.4, §4.5, §4.7, §§5.1–5.3; GeneralTheoryOfProcesses §1.1, §2.5.
 
@@ -2374,9 +2379,9 @@ target 4. Dominated convergence for multipliers: `∫ B(Kₙ V, dX) = ∫ Kₙ d
   but `∫ ⟪V'ₙ, dX⟫_1 = 2 ∫_0^1 c 1_{c ≤ n} dt → ∞`. Dominated convergence with a domination by
   `‖V‖` fails for vector integrands, which is why target 8 asks for scalar multiples of a fixed
   `V`, or for real integrands.
-- *Discrete time.* On ℕ, for every adapted `X` and predictable `V`, `(V ●[B; 𝓕, P] X)_n =
-  Σ_{1 ≤ k ≤ n} B(V_k, X_k − X_{k−1})` almost surely: `V` is locally bounded, so `V ∈ L(X)` with the
-  integral of §4.3 (§5.3 target 3), and the jumps are given by target 2.
+- *Discrete time.* On ℕ, for every adapted `X` and predictable `V`,
+  `(V ●[B; 𝓕, P] X)_n = Σ_{1 ≤ k ≤ n} B(V_k, X_k − X_{k−1})` almost surely: `V` is locally bounded,
+  so `V ∈ L(X)` with the integral of §4.3 (§5.3 target 3), and the jumps are given by target 2.
 
 ### 5.5 Real integrands: Mémin's theorem
 
@@ -2517,12 +2522,13 @@ Mathlib `Martingale`.
 
 **Checks.**
 
-- *A σ-martingale that is not a local martingale* (Émery's example, Émery 1980, §1). Let `τ` be exponential, `η`
-  independent of `τ` with `P(η = ±1) = 1/2`, `M_t = η 1_{t ≥ τ}` for the augmented filtration it
-  generates, a bounded martingale, and `V_t = t^{−1}` for `t > 0`. Then `V ∈ L(M)` (pathwise
-  `∫ V d|M| = τ^{−1}`) and `X = V ●[𝓕, P] M = η τ^{−1} 1_{t ≥ τ}` is a σ-martingale (target 4),
-  but `E|X_{σ ∧ t}| = ∞` for every stopping time `σ` with `P(σ > 0) > 0` and every `t > 0`, so `X`
-  is not a local martingale.
+- *A σ-martingale that is not a local martingale* (a variant of the opening example of Émery 1980,
+  pp. 152–153, with an independent sign in place of the second exponential time). Let `τ` be
+  exponential, `η` independent of `τ` with `P(η = ±1) = 1/2`, `M_t = η 1_{t ≥ τ}` for the augmented
+  filtration it generates, a bounded martingale, and `V_t = t^{−1}` for `t > 0`. Then `V ∈ L(M)`
+  (pathwise `∫ V d|M| = τ^{−1}`) and `X = V ●[𝓕, P] M = η τ^{−1} 1_{t ≥ τ}` is a σ-martingale
+  (target 4), but `E|X_{σ ∧ t}| = ∞` for every stopping time `σ` with `P(σ > 0) > 0` and every
+  `t > 0`, so `X` is not a local martingale.
 
 ## Layer 6: Quasimartingales and the Bichteler–Dellacherie theorem
 
@@ -2608,13 +2614,13 @@ uniform absolute continuity forbids.
 
 **Checks.**
 
-- On `ℕ`, every real process is a good integrator for the multiplication:
-  `|(V ● X)_n| ≤ ∑_{k < n} |X_{k+1} − X_k|` for `|V| ≤ 1`. This is consistent with every adapted
-  process on `ℕ` being a semimartingale (§3.1).
-- A deterministic càdlàg function `f : ι → ℝ`, seen as a process for any filtration, is a good
-  integrator if and only if it has finite variation on every `[⊥, t]`: for `|V| ≤ 1`,
-  `|(V ● f)_t|` is at most the variation of `f` on `[⊥, t]`, and deterministic simple processes
-  equal to the signs of the increments of `f` along a partition attain the variation sums.
+- On `ℕ`, every real process with measurable values is a good integrator for the multiplication:
+  `|(V ● X)_n| ≤ ∑_{k < n} |X_{k+1} − X_k|` for `|V| ≤ 1`, a finite sum of measurable variables.
+  This is consistent with every adapted process on `ℕ` being a semimartingale (§3.1).
+- On a probability space, a deterministic càdlàg function `f : ι → ℝ`, seen as a process for any
+  filtration, is a good integrator if and only if it has finite variation on every `[⊥, t]`: for
+  `|V| ≤ 1`, `|(V ● f)_t|` is at most the variation of `f` on `[⊥, t]`, and deterministic simple
+  processes equal to the signs of the increments of `f` along a partition attain the variation sums.
 
 ### 6.2 Mean variation along grids
 
@@ -2961,8 +2967,9 @@ use discrete Doob–Meyer decompositions.
 
 - Target 4 instantiates on `ℕ` and on `ℝ≥0`, and target 3 on `ℝ≥0`, with no further hypothesis. On
   `ℕ` both sides of target 4 hold for every adapted real process (§3.1 and the Check of §6.1).
-- With the Check of §6.1, a deterministic càdlàg real function is a semimartingale for a filtration
-  with the usual conditions if and only if it has finite variation on every `[⊥, t]`.
+- With the Check of §6.1, on a probability space, a deterministic càdlàg real function is a
+  semimartingale for a filtration with the usual conditions if and only if it has finite variation
+  on every `[⊥, t]`.
 
 ### 6.5 Smaller filtrations and absolutely continuous measures
 
@@ -3208,15 +3215,16 @@ probability is a good integrator. Mémin's criterion for `L(X)` follows.
    `∫ B(K, d(Y_n − Y_m))` of the predictable `K` with `‖K‖ ≤ 1` tend to `0` uniformly on compacts
    in probability, uniformly in `K`, then `Z` is a good integrator for `B`.
 6. *Completeness of the semimartingales* (`CauchyEmery.exists_tendstoEmery`,
-   `CauchyEmery.isSemimartingale_of_tendstoUcp`, `CauchyEmery.exists_tendstoEmery_of_finiteDimensional`,
-   `isSemimartingale_of_forall_inner`, `CauchyEmery.exists_tendstoEmery_of_dual`; Émery 1979, Mémin
-   1980). In the setting of target 4: a Cauchy sequence of real semimartingales in the Émery
-   topology converges in the Émery topology to a semimartingale; so does a Cauchy sequence with
-   values in a finite-dimensional inner product space (a process whose coordinates in an
-   orthonormal basis are semimartingales is one); and so does a Cauchy sequence with values in a
-   separable Hilbert space `G` which is also Cauchy for the dual integrands: the integrals against
-   `Y_n − Y_m` of the predictable `G*`-valued `K` with `‖K‖ ≤ 1`, paired by evaluation, tend to `0`
-   uniformly on compacts in probability, uniformly in `K`.
+   `CauchyEmery.isSemimartingale_of_tendstoUcp`,
+   `CauchyEmery.exists_tendstoEmery_of_finiteDimensional`, `isSemimartingale_of_forall_inner`,
+   `CauchyEmery.exists_tendstoEmery_of_dual`; Émery 1979, Lemme 7, Mémin 1980). In the setting of
+   target 4: a Cauchy sequence of real semimartingales in the Émery topology converges in the Émery
+   topology to a semimartingale; so does a Cauchy sequence with values in a finite-dimensional inner
+   product space (a process whose coordinates in an orthonormal basis are semimartingales is one);
+   and so does a Cauchy sequence with values in a separable Hilbert space `G` which is also Cauchy
+   for the dual integrands: the integrals against `Y_n − Y_m` of the predictable `G*`-valued `K`
+   with `‖K‖ ≤ 1`, paired by evaluation, tend to `0` uniformly on compacts in probability, uniformly
+   in `K`.
 7. *Mémin's criterion.* In the setting of target 4, with `Y_n` semimartingales indistinguishable
    from the integrals of the truncations `V 1_{‖V‖ ≤ n}` of a predictable `V`:
    - for a real semimartingale `X` and real `V`, `V` is integrable for a decomposition of `X` (§5.2)
@@ -3637,13 +3645,13 @@ spaces `F`, `F'` (complete, no separability), integrands take values in real nor
 `E'`, and the bilinear maps `B : E →L[ℝ] F →L[ℝ] G`, `B' : E' →L[ℝ] F' →L[ℝ] G` take values in a
 real Hilbert space `G`. Purely pathwise statements need less and say so.
 
-Partitions. For `n ∈ ℕ` and `t ∈ ι`, `πₙ(t)` is the finite set `partitionIic n t =
-{⊥, t} ∪ (Dₙ ∩ [⊥, t])` of §2.6, where `Dₙ` is the set of the first `n` points of an enumeration of
-the countable dense set of GeneralTheoryOfProcesses §0.1. The sets `πₙ(t)` increase with `n` and
-are deterministic. For a finite set `D` containing `⊥` and `d ∈ D`, `d⁻` is the largest point of
-`D` strictly below `d`, and `⊥⁻ = ⊥` (`leftStep D d`, GeneralTheoryOfProcesses §1.2); the cells
-`(d⁻, d]`, `d ∈ πₙ(t)`, partition `(⊥, t]`. On ℕ the dense set is ℕ itself, so `πₙ(t) =
-{0, 1, …, t}` for `n` large.
+Partitions. For `n ∈ ℕ` and `t ∈ ι`, `πₙ(t)` is the finite set
+`partitionIic n t = {⊥, t} ∪ (Dₙ ∩ [⊥, t])` of §2.6, where `Dₙ` is the set of the first `n` points
+of an enumeration of the countable dense set of GeneralTheoryOfProcesses §0.1. The sets `πₙ(t)`
+increase with `n` and are deterministic. For a finite set `D` containing `⊥` and `d ∈ D`, `d⁻` is
+the largest point of `D` strictly below `d`, and `⊥⁻ = ⊥` (`leftStep D d`, GeneralTheoryOfProcesses
+§1.2); the cells `(d⁻, d]`, `d ∈ πₙ(t)`, partition `(⊥, t]`. On ℕ the dense set is ℕ itself, so
+`πₙ(t) = {0, 1, …, t}` for `n` large.
 
 Integrals. `∫ B(V, dX)` is the integral of §5.3 (`semimartIntegral`). The brackets are defined
 with the control-process integral `stochIntegral` of §4.3 of the left-limit process `X₋`; for the
@@ -3851,9 +3859,10 @@ squared increments along the partitions `πₙ(t)` (Métivier 25.1, 25.2, 26.5).
    `Σ_{d ∈ πₙ(t)} W_{d⁻} ⟪X_d − X_{d⁻}, Y_d − Y_{d⁻}⟫ → ∫_{(⊥, t]} W₋ d[X, Y]` in probability, the
    right-hand side being the Lebesgue–Stieltjes integral against the path of `[X, Y]`
    (`IsSemimartingale.tendstoInMeasure_sum_mul_inner`).
-7. **Kunita–Watanabe inequalities.** For real `a`, `b`, almost surely `t ↦ a²[Y]_t + 2ab[Y, Z]_t +
-   b²[Z]_t` is nondecreasing (`IsSemimartingale.ae_monotone_semimartQuadVariation_add`). Almost
-   surely, for all `s ≤ t`, `([Y, Z]_t − [Y, Z]_s)² ≤ ([Y]_t − [Y]_s)([Z]_t − [Z]_s)`
+7. **Kunita–Watanabe inequalities.** For real `a`, `b`, almost surely
+   `t ↦ a²[Y]_t + 2ab[Y, Z]_t + b²[Z]_t` is nondecreasing
+   (`IsSemimartingale.ae_monotone_semimartQuadVariation_add`). Almost surely, for all `s ≤ t`,
+   `([Y, Z]_t − [Y, Z]_s)² ≤ ([Y]_t − [Y]_s)([Z]_t − [Z]_s)`
    (`IsSemimartingale.ae_semimartCovariation_sub_sq_le`). Hence, for every `t`, almost surely
    `|[Y, Z]_t| ≤ √[Y]_t √[Z]_t` and `|[Y, Z]_t − [Y₁, Z]_t| ≤ √[Y − Y₁]_t √[Z]_t`
    (`IsSemimartingale.ae_abs_semimartCovariation_le`,
@@ -4087,17 +4096,16 @@ builds the cross covariation `[[X, Y]]` of two semimartingales with values in `F
 
 **Targets.**
 
-1. **Bilinear forms and projections.** In an orthonormal basis `(b_i)` of a finite-dimensional
-   `F`, `β(v, w) = Σ_{i,j} ⟪b_i, v⟫⟪b_j, w⟫ β(b_i, b_j)` (`OrthonormalBasis.apply_apply_eq_sum`); for
-   `V` finite-dimensional with orthonormal basis `(e_i)`,
+1. **Bilinear forms and projections.** In an orthonormal basis `(b_i)` of a finite-dimensional `F`,
+   `β(v, w) = Σ_{i,j} ⟪b_i, v⟫⟪b_j, w⟫ β(b_i, b_j)` (`OrthonormalBasis.apply_apply_eq_sum`); for `V`
+   finite-dimensional with orthonormal basis `(e_i)`,
    `Σ_{i,j} β(e_i, e_j)⟪e_i, u⟫⟪e_j, v⟫ = β(P_V u, P_V v)` (`sum_sum_evalL_mul_inner`). For `V ≤ W`,
    `‖P_W x − P_V x‖ ≤ ‖x − P_V x‖`, `‖x − P_W x‖ ≤ ‖x − P_V x‖`
    (`norm_starProjection_sub_starProjection_le`, `norm_sub_starProjection_antitone`), and for forms
    `β_d` of norm at most `C`,
-   `|Σ_d (β_d(P_W z_d, P_W z_d) − β_d(P_V z_d, P_V z_d))| ≤ C(2(Σ‖z_d‖²)^{1/2}(Σ‖P_{V^⊥} z_d‖²)^{1/2}
-   + Σ‖P_{V^⊥} z_d‖²)` (`abs_sum_sub_apply_starProjection_le`). A separable set is approximated by
-   an increasing sequence of finite-dimensional subspaces
-   (`exists_finiteDimensional_tendsto_starProjection`).
+   `|Σ_d (β_d(P_W z_d, P_W z_d) − β_d(P_V z_d, P_V z_d))| ≤ C(2(Σ‖z_d‖²)^{1/2}(Σ‖P_{V^⊥} z_d‖²)^{1/2} + Σ‖P_{V^⊥} z_d‖²)`
+   (`abs_sum_sub_apply_starProjection_le`). A separable set is approximated by an increasing
+   sequence of finite-dimensional subspaces (`exists_finiteDimensional_tendsto_starProjection`).
 2. **Finite-dimensional approximation of a semimartingale.** The values and left values of `X` lie
    in a separable set, so `approxSubspaces X` is increasing and approximates them
    (`IsSemimartingale.exists_finiteDimensional_approx`, `IsSemimartingale.approxSubspaces_spec`).
@@ -4106,12 +4114,13 @@ builds the cross covariation `[[X, Y]]` of two semimartingales with values in `F
    points of the dense set for increasing `V_N`
    (`IsSemimartingale.tendstoInMeasure_semimartQuadVariation_orthogonal`,
    `IsSemimartingale.ae_tendsto_semimartQuadVariation_orthogonal`).
-3. **Compressions.** For `V` finite-dimensional, `Σ_{d ∈ πₙ(t)} Σ_{i,j} ⟪e_i, ΔX_d⟫⟪e_j, ΔX_d⟫ ev_{e_i,
-   e_j} → L^V_t` in probability (`IsSemimartingale.tendstoInMeasure_sum_semimartTensorQuadVariationOn`);
-   almost surely `L^V` is right-continuous of locally bounded variation with
-   `‖L^V_t − L^V_s‖ ≤ [X]_t − [X]_s` (`IsSemimartingale.ae_locallyBoundedVariationOn_semimartTensorQuadVariationOn`,
-   `IsSemimartingale.ae_norm_sub_semimartTensorQuadVariationOn_le_of_mem_denseSet`); for `V ≤ W`
-   and `s ≤ t`, `s` in the dense set, almost surely
+3. **Compressions.** For `V` finite-dimensional,
+   `Σ_{d ∈ πₙ(t)} Σ_{i,j} ⟪e_i, ΔX_d⟫⟪e_j, ΔX_d⟫ ev_{e_i, e_j} → L^V_t` in probability
+   (`IsSemimartingale.tendstoInMeasure_sum_semimartTensorQuadVariationOn`); almost surely `L^V` is
+   right-continuous of locally bounded variation with `‖L^V_t − L^V_s‖ ≤ [X]_t − [X]_s`
+   (`IsSemimartingale.ae_locallyBoundedVariationOn_semimartTensorQuadVariationOn`,
+   `IsSemimartingale.ae_norm_sub_semimartTensorQuadVariationOn_le_of_mem_denseSet`); for `V ≤ W` and
+   `s ≤ t`, `s` in the dense set, almost surely
    `‖Δ_{s,t}(L^W − L^V)‖ ≤ 2(Δ_{s,t}[X] Δ_{s,t}[X − P_V X])^{1/2} + Δ_{s,t}[X − P_V X]`
    (`IsSemimartingale.ae_norm_sub_sub_semimartTensorQuadVariationOn_le`); Stieltjes integrals
    against `L^V` are computed in coordinates
@@ -4136,10 +4145,10 @@ builds the cross covariation `[[X, Y]]` of two semimartingales with values in `F
    right-continuous implies `|df| ≤ dg` on `(⊥, t]`
    (`variation_stieltjesMeasureIic_le_of_norm_sub_le`), so `|d[[X]]| ≤ d[X]` almost surely
    (`IsSemimartingale.ae_variation_stieltjesMeasureIic_semimartTraceQuadVariation_le`).
-6. **Riemann sums against `[[X]]`** (Métivier 26.12). For an adapted process `Y` with càdlàg
-   paths and values in `BilinFormSpace F`, `Σ_{d ∈ πₙ(t)} Y_{d⁻}(ΔX_d, ΔX_d) → ∫_{(⊥, t]} ⟨Y₋,
-   d[[X]]⟩` in probability (`IsSemimartingale.tendstoInMeasure_sum_apply_semimartTraceQuadVariation`);
-   for a fixed form `β`, `Σ_d β(ΔX_d, ΔX_d) → ⟨β, [[X]]_t⟩`
+6. **Riemann sums against `[[X]]`** (Métivier 26.12). For an adapted process `Y` with càdlàg paths
+   and values in `BilinFormSpace F`, `Σ_{d ∈ πₙ(t)} Y_{d⁻}(ΔX_d, ΔX_d) → ∫_{(⊥, t]} ⟨Y₋, d[[X]]⟩` in
+   probability (`IsSemimartingale.tendstoInMeasure_sum_apply_semimartTraceQuadVariation`); for a
+   fixed form `β`, `Σ_d β(ΔX_d, ΔX_d) → ⟨β, [[X]]_t⟩`
    (`IsSemimartingale.tendstoInMeasure_sum_semimartTraceQuadVariation`).
 7. **Basic properties of `[[X]]`.** `[[X]]_⊥ = 0` (`semimartTraceQuadVariation_bot`); almost surely
    `⟨⟪·, ·⟫, [[X]]⟩ = [X]`; for `β` with `β(x, x) ≥ 0` for all `x`, `⟨β, [[X]]⟩` is almost surely
@@ -4161,24 +4170,23 @@ builds the cross covariation `[[X, Y]]` of two semimartingales with values in `F
    `⟨β, [[X, X]]_t⟩ = ⟨β, [[X]]_t⟩` (`IsSemimartingale.ae_semimartTraceCovariation_self_apply`) and,
    for `F' = F`, `⟨⟪·, ·⟫, [[X, Y]]_t⟩ = [X, Y]_t` (`IsSemimartingale.ae_semimartTraceCovariation_innerSL`).
 
-**Route.** Target 2: each `X_t` is strongly measurable, hence has separable range; the values on
-the dense set form a separable set whose closure contains all values and left values by
-right-continuity and left limits. Target 3: in coordinates `L^V` is a finite combination of
-covariations (§8.2), whose Riemann sums and regularity are those of §8.2; the Cauchy estimate is
-target 1 applied to the partition sums and passed to the limit in probability; the increment bound
-`‖ΔL^V‖ ≤ Δ[X]` is the case `V = 0` of the comparison, since `‖P_V z‖ ≤ ‖z‖`. Target 5: target 4
-with `ℓ_N = L^{V_N}`, `h = [X]`, `k_N = [X − P_{V_N} X]`, whose almost sure decay on the dense set
-is target 2; the defects are antitone in `N`, which gives the almost sure convergence along the
-whole sequence. Target 6: approximate `[[X]]` by `L^{V_N}` in variation (target 5), where the
-Riemann sums converge (target 3); the error between `Y_{d⁻}(ΔX_d, ΔX_d)` and
-`Y_{d⁻}(P_V ΔX_d, P_V ΔX_d)` is bounded by target 1 by `2C(Σ‖ΔX_d‖²)^{1/2}(Σ‖P_{V^⊥}ΔX_d‖²)^{1/2} +
-CΣ‖P_{V^⊥}ΔX_d‖²`, whose limit involves `[X − P_V X]_t`, small for large `N`; the Stieltjes
-integrals converge under convergence in variation (§8.1). Target 7: both sides of each identity
-are right-continuous limits in probability of the same Riemann sums (target 6 and §8.2), hence
-indistinguishable; monotonicity and jumps pass from the partition sums and from `L^{V_N}`, whose
-jumps are `β(P_V ΔX, P_V ΔX)`, through the convergence in variation. Target 8: `X = fst ∘ (X, Y)`
-and `Y = snd ∘ (X, Y)`, and `crossBilinFormL` turns the sums `Σ_d β(ΔX_d, ΔY_d)` into the sums of
-target 6 for the pair.
+**Route.** Target 2: each `X_t` is strongly measurable, hence has separable range; the values on the
+dense set form a separable set whose closure contains all values and left values by right-continuity
+and left limits. Target 3: in coordinates `L^V` is a finite combination of covariations (§8.2),
+whose Riemann sums and regularity are those of §8.2; the Cauchy estimate is target 1 applied to the
+partition sums and passed to the limit in probability; the increment bound `‖ΔL^V‖ ≤ Δ[X]` is the
+case `V = 0` of the comparison, since `‖P_V z‖ ≤ ‖z‖`. Target 5: target 4 with `ℓ_N = L^{V_N}`,
+`h = [X]`, `k_N = [X − P_{V_N} X]`, whose almost sure decay on the dense set is target 2; the
+defects are antitone in `N`, which gives the almost sure convergence along the whole sequence.
+Target 6: approximate `[[X]]` by `L^{V_N}` in variation (target 5), where the Riemann sums converge
+(target 3); the error between `Y_{d⁻}(ΔX_d, ΔX_d)` and `Y_{d⁻}(P_V ΔX_d, P_V ΔX_d)` is bounded by
+target 1 by `2C(Σ‖ΔX_d‖²)^{1/2}(Σ‖P_{V^⊥}ΔX_d‖²)^{1/2} + CΣ‖P_{V^⊥}ΔX_d‖²`, whose limit involves
+`[X − P_V X]_t`, small for large `N`; the Stieltjes integrals converge under convergence in
+variation (§8.1). Target 7: both sides of each identity are right-continuous limits in probability
+of the same Riemann sums (target 6 and §8.2), hence indistinguishable; monotonicity and jumps pass
+from the partition sums and from `L^{V_N}`, whose jumps are `β(P_V ΔX, P_V ΔX)`, through the
+convergence in variation. Target 8: `X = fst ∘ (X, Y)` and `Y = snd ∘ (X, Y)`, and `crossBilinFormL`
+turns the sums `Σ_d β(ΔX_d, ΔY_d)` into the sums of target 6 for the pair.
 
 *Needs:* §3.1, §§8.1–8.2; GeneralTheoryOfProcesses §0.1, §0.2, §0.3, §1.2, §4.1; Mathlib
 `ContinuousLinearMap`, `LinearIsometryEquiv`, `stdOrthonormalBasis`, `OrthonormalBasis`,
@@ -4303,40 +4311,40 @@ the continuous martingale part of an integral, `(∫ B(V, dX))ᶜ = ∫ B(V, dX�
     (`IsSemimartIntegrable.semimartContinuousPart_semimartIntegral_bilin`).
 
 **Route.** Target 2: the errors are the increments on the partition of the integral of
-`1_{(⊥, t]}(U₋ − U_{leftStep Dₙ ·})`, whose integrands tend to `0` boundedly; the Lenglart bound
-of target 1 concludes. Target 4: for `U₋`, `U'₋`, both sides are limits of Riemann sums:
-`Σ_d ⟪ΔI_d, ΔI'_d⟫ → [I, I']_t` (§8.2) and `Σ_d ⟪B(U_{d⁻}, ΔX_d), B'(U'_{d⁻}, ΔX_d)⟫ =
-Σ_d β(U_{d⁻}, U'_{d⁻})(ΔX_d, ΔX_d) → ∫ ⟨β(U₋, U'₋), d[[X]]⟩` (§8.4); their difference vanishes by
-target 2 and Cauchy–Schwarz. A monotone class argument (target 3), first in `V`, then in `V'`,
-extends the identity to bounded predictable integrands, using additivity of the covariation, its
-continuity under bounded convergence (Kunita–Watanabe of §8.2 and the Lenglart bound) and
-dominated convergence for the Stieltjes integral; truncation gives the locally bounded case.
-Target 5: the pair `(X, Y)` is a semimartingale in `F ×₂ F'`, `∫ B(V, dX) = ∫ B̃(V, d(X, Y))` with
-`B̃(v, z) = B(v, z.1)`, and target 4 for the pair, read through `crossBilinFormL`; the real case
-uses `β(v, w) = vw⟪·, ·⟫` and `⟨⟪·, ·⟫, [[X, Y]]⟩ = [X, Y]` (§8.4), and `[∫ V dX, Y]` is the case
-`W = 1`, since `∫ 1 dY = Y − Y_⊥`. Target 6: for a decomposition `X = X_⊥ + N + A` from the
-definition of the decomposition class and `Wₙ = V 1_{‖V‖ ≤ n} − V`, the difference of the integrals
-is `∫ B(Wₙ, dN) + ∫ B(Wₙ, dA)`; the first quadratic variation vanishes by the Lenglart bound for the
-control process of `N` of §4.2, the second is at most `(‖B‖ ∫ ‖Wₙ‖ d|A|)²`, which vanishes by
-dominated convergence. Target 7: Mémin's theorem (§5.5) reduces `L(X)` to the decomposition class
-for real integrands; the identity holds for the truncations (target 5), the left-hand sides converge
-by target 6 and §8.2, and the right-hand sides by monotone and dominated convergence, with the
-integrability from the Kunita–Watanabe inequality for measures (§8.2). Target 8: the same with
-`|d[[X]]| ≤ d[X]` (§8.4) for vector integrands in the decomposition class; for `V ∈ L(X)`, the
-real case for the integrands `1 + ‖V‖`, `1 + ‖V'‖` against `Z`, `Z'` and the identity
-`∫ B(V, dX) = ∫ (1 + ‖V‖) dZ` (§7.3). Target 9: the integrability is the integrability against
-locally square-integrable martingales of §5.4 with the weighted Bessel inequality of §5.2; for the
-identity, by associativity the integral of `V 1_{‖V‖ ≤ n}` against `N` is the integral of
-`1_{‖V‖ ≤ n}` against `Y = ∫ B(V, dN)`, and the bounded case (§5.2) computes its predictable
-quadratic variation as `∫ ‖V‖² 1_{‖V‖ ≤ n} d⟨N⟩` and as `∫ 1_{‖V‖ ≤ n} d⟨Y⟩`; monotone convergence
-concludes. Target 10, real case: `∫ V dXᶜ` is a locally square-integrable martingale without jumps,
-since `∫ V² d⟨Xᶜ⟩ ≤ ∫ V² d[X] < ∞` (§8.3 target 9 and target 7), hence its own continuous part;
-the rest `R = ∫ V d(X − Xᶜ)` has `[R] = ∫ V² d[X − Xᶜ] = Σ V²‖ΔX‖² = Σ‖ΔR‖²`, hence no continuous part
-(§8.3). Vector case: `K` is an `ℳ²`-limit of martingales of finite variation (§8.3), whose integrals
-are purely discontinuous and converge by the isometric bound; the purely discontinuous martingales
-form a closed subspace; localization and a decomposition of `Z` give the semimartingale case; for
-general `V`, the normalization `U = (1 + ‖V‖)⁻¹V`, the real case for `1 + ‖V‖` against
-`∫ B(U, dX)`, and associativity.
+`1_{(⊥, t]}(U₋ − U_{leftStep Dₙ ·})`, whose integrands tend to `0` boundedly; the Lenglart bound of
+target 1 concludes. Target 4: for `U₋`, `U'₋`, both sides are limits of Riemann sums:
+`Σ_d ⟪ΔI_d, ΔI'_d⟫ → [I, I']_t` (§8.2) and
+`Σ_d ⟪B(U_{d⁻}, ΔX_d), B'(U'_{d⁻}, ΔX_d)⟫ = Σ_d β(U_{d⁻}, U'_{d⁻})(ΔX_d, ΔX_d) → ∫ ⟨β(U₋, U'₋), d[[X]]⟩`
+(§8.4); their difference vanishes by target 2 and Cauchy–Schwarz. A monotone class argument (target
+3), first in `V`, then in `V'`, extends the identity to bounded predictable integrands, using
+additivity of the covariation, its continuity under bounded convergence (Kunita–Watanabe of §8.2 and
+the Lenglart bound) and dominated convergence for the Stieltjes integral; truncation gives the
+locally bounded case. Target 5: the pair `(X, Y)` is a semimartingale in `F ×₂ F'`,
+`∫ B(V, dX) = ∫ B̃(V, d(X, Y))` with `B̃(v, z) = B(v, z.1)`, and target 4 for the pair, read through
+`crossBilinFormL`; the real case uses `β(v, w) = vw⟪·, ·⟫` and `⟨⟪·, ·⟫, [[X, Y]]⟩ = [X, Y]` (§8.4),
+and `[∫ V dX, Y]` is the case `W = 1`, since `∫ 1 dY = Y − Y_⊥`. Target 6: for a decomposition
+`X = X_⊥ + N + A` from the definition of the decomposition class and `Wₙ = V 1_{‖V‖ ≤ n} − V`, the
+difference of the integrals is `∫ B(Wₙ, dN) + ∫ B(Wₙ, dA)`; the first quadratic variation vanishes
+by the Lenglart bound for the control process of `N` of §4.2, the second is at most
+`(‖B‖ ∫ ‖Wₙ‖ d|A|)²`, which vanishes by dominated convergence. Target 7: Mémin's theorem (§5.5)
+reduces `L(X)` to the decomposition class for real integrands; the identity holds for the
+truncations (target 5), the left-hand sides converge by target 6 and §8.2, and the right-hand sides
+by monotone and dominated convergence, with the integrability from the Kunita–Watanabe inequality
+for measures (§8.2). Target 8: the same with `|d[[X]]| ≤ d[X]` (§8.4) for vector integrands in the
+decomposition class; for `V ∈ L(X)`, the real case for the integrands `1 + ‖V‖`, `1 + ‖V'‖` against
+`Z`, `Z'` and the identity `∫ B(V, dX) = ∫ (1 + ‖V‖) dZ` (§7.3). Target 9: the integrability is the
+integrability against locally square-integrable martingales of §5.4 with the weighted Bessel
+inequality of §5.2; for the identity, by associativity the integral of `V 1_{‖V‖ ≤ n}` against `N`
+is the integral of `1_{‖V‖ ≤ n}` against `Y = ∫ B(V, dN)`, and the bounded case (§5.2) computes its
+predictable quadratic variation as `∫ ‖V‖² 1_{‖V‖ ≤ n} d⟨N⟩` and as `∫ 1_{‖V‖ ≤ n} d⟨Y⟩`; monotone
+convergence concludes. Target 10, real case: `∫ V dXᶜ` is a locally square-integrable martingale
+without jumps, since `∫ V² d⟨Xᶜ⟩ ≤ ∫ V² d[X] < ∞` (§8.3 target 9 and target 7), hence its own
+continuous part; the rest `R = ∫ V d(X − Xᶜ)` has `[R] = ∫ V² d[X − Xᶜ] = Σ V²‖ΔX‖² = Σ‖ΔR‖²`, hence
+no continuous part (§8.3). Vector case: `K` is an `ℳ²`-limit of martingales of finite variation
+(§8.3), whose integrals are purely discontinuous and converge by the isometric bound; the purely
+discontinuous martingales form a closed subspace; localization and a decomposition of `Z` give the
+semimartingale case; for general `V`, the normalization `U = (1 + ‖V‖)⁻¹V`, the real case for
+`1 + ‖V‖` against `∫ B(U, dX)`, and associativity.
 
 *Needs:* §2.2, §2.3, §2.4, §2.6, §§4.1–4.5, §4.7, §§5.1–5.5, §7.3, §7.4, §§8.1–8.4;
 GeneralTheoryOfProcesses §0.3, §1.2, §1.12, §2.5, §2.6, §4.1, §4.2, §4.3; Mathlib `innerSL`,
@@ -4346,8 +4354,8 @@ GeneralTheoryOfProcesses §0.3, §1.2, §1.12, §2.5, §2.6, §4.1, §4.2, §4.3
 **Checks.**
 
 - On ℕ, `∫ B(V, dX)` has increments `B(V_k, ΔX_k)`, and
-  `[∫ B(V, dX), ∫ B'(V', dX)]_n = Σ_{k=1}^n ⟪B(V_k, ΔX_k), B'(V'_k, ΔX_k)⟫ =
-  Σ_{k=1}^n β(V_k, V'_k)(ΔX_k, ΔX_k)`, the discrete form of target 4.
+  `[∫ B(V, dX), ∫ B'(V', dX)]_n = Σ_{k=1}^n ⟪B(V_k, ΔX_k), B'(V'_k, ΔX_k)⟫ = Σ_{k=1}^n β(V_k, V'_k)(ΔX_k, ΔX_k)`,
+  the discrete form of target 4.
 - `V = 1` real: `∫ 1 dX = X − X_⊥` and target 7 gives `[X − X_⊥] = [X]`.
 - Non-example: for `F = ℝ²`, `X = (Z, 0)`, `E = ℝ²`, `B` the inner product and `V = v` constant,
   `[∫ ⟪v, dX⟫] = v₁²[Z]`, not `‖v‖²[X] = ‖v‖²[Z]`: the bracket of a vector integral is not a
@@ -4388,12 +4396,11 @@ semimartingales (Métivier 27.1).
    (`IsSemimartingale.semimartIntegral_comp_leftLimProcess`).
 3. **Taylor expansion along partitions.** For `f : F → ℝ` of class `C²` and `t`, almost surely
    `Σ_{s ≤ t} |r_f(X_{s−}, X_s)| < ∞`, and
-   `Σ_{d ∈ πₙ(t)} D²f(X_{d⁻})(X_d − X_{d⁻}, X_d − X_{d⁻}) → 2(f(X_t) − f(X_⊥) − ∫_{(⊥, t]} Df(X₋) dX −
-   Σ_{s ≤ t} r_f(X_{s−}, X_s))` in probability.
+   `Σ_{d ∈ πₙ(t)} D²f(X_{d⁻})(X_d − X_{d⁻}, X_d − X_{d⁻}) → 2(f(X_t) − f(X_⊥) − ∫_{(⊥, t]} Df(X₋) dX − Σ_{s ≤ t} r_f(X_{s−}, X_s))`
+   in probability.
 4. **Itô's formula for real semimartingales** (Métivier 27.1). For a real semimartingale `X` and
    `f : ℝ → ℝ` of class `C²`, almost surely, for all `t`,
-   `f(X_t) = f(X_⊥) + ∫_{(⊥, t]} f'(X₋) dX + ½∫_{(⊥, t]} f''(X_{s−}) d[X]_s +
-   Σ_{s ≤ t} (f(X_s) − f(X_{s−}) − f'(X_{s−})ΔX_s − ½f''(X_{s−})ΔX_s²)`,
+   `f(X_t) = f(X_⊥) + ∫_{(⊥, t]} f'(X₋) dX + ½∫_{(⊥, t]} f''(X_{s−}) d[X]_s + Σ_{s ≤ t} (f(X_s) − f(X_{s−}) − f'(X_{s−})ΔX_s − ½f''(X_{s−})ΔX_s²)`,
    where `d[X]` is the Stieltjes measure of the nondecreasing path of `[X]`
    (GeneralTheoryOfProcesses §0.3) and the series converges absolutely; at a fixed time
    (`IsSemimartingale.ae_itoFormula`) and for all times at once
@@ -4401,18 +4408,18 @@ semimartingales (Métivier 27.1).
    is the integral of `f'(X₋)` (`IsSemimartingale.ae_semimartIntegral_fderiv_comp_leftLimProcess`),
    and `D²f(x)(1, 1) = f''(x)` (`ContDiff.fderiv_fderiv_apply_one_one`).
 
-**Route.** Target 3: on each cell, `f(X_d) − f(X_{d⁻}) = Df(X_{d⁻})ΔX_d + ½D²f(X_{d⁻})(ΔX_d, ΔX_d) +
-r_f(X_{d⁻}, X_d)`, and the sums telescope to `f(X_t) − f(X_⊥)`. The first-order sums converge in
-probability to `∫ Df(X₋) dX` (§8.1, with `Y = Df(X)`). Every subsequence has a further subsequence
-along which the sums of squared increments converge almost surely (§8.2), hence stay bounded, and
-along which the remainder sums converge almost surely to `Σ_{s ≤ t} r_f(X_{s−}, X_s)` by the
-pathwise theorem of §8.1 with target 1; so the remainder sums converge in probability. The
-second-order sums converge to the remaining term. Target 4: for `F = ℝ`,
-`D²f(X_{d⁻})(ΔX_d, ΔX_d) = f''(X_{d⁻})ΔX_d²`, and these sums converge to `∫ f''(X₋) d[X]` by the
-second-order Riemann sums of §8.2 with `W = f''(X)`; uniqueness of limits in probability gives the
-formula at a fixed time. For all times at once: both sides are right-continuous in `t` (the
-integral and `[X]` are càdlàg, the series is right-continuous by §8.1), and they agree almost surely
-at the countably many points of the dense set.
+**Route.** Target 3: on each cell,
+`f(X_d) − f(X_{d⁻}) = Df(X_{d⁻})ΔX_d + ½D²f(X_{d⁻})(ΔX_d, ΔX_d) + r_f(X_{d⁻}, X_d)`, and the sums
+telescope to `f(X_t) − f(X_⊥)`. The first-order sums converge in probability to `∫ Df(X₋) dX` (§8.1,
+with `Y = Df(X)`). Every subsequence has a further subsequence along which the sums of squared
+increments converge almost surely (§8.2), hence stay bounded, and along which the remainder sums
+converge almost surely to `Σ_{s ≤ t} r_f(X_{s−}, X_s)` by the pathwise theorem of §8.1 with target
+1; so the remainder sums converge in probability. The second-order sums converge to the remaining
+term. Target 4: for `F = ℝ`, `D²f(X_{d⁻})(ΔX_d, ΔX_d) = f''(X_{d⁻})ΔX_d²`, and these sums converge
+to `∫ f''(X₋) d[X]` by the second-order Riemann sums of §8.2 with `W = f''(X)`; uniqueness of limits
+in probability gives the formula at a fixed time. For all times at once: both sides are
+right-continuous in `t` (the integral and `[X]` are càdlàg, the series is right-continuous by §8.1),
+and they agree almost surely at the countably many points of the dense set.
 
 *Needs:* §§4.3–4.4, §5.3, §§8.1–8.2; GeneralTheoryOfProcesses §0.1, §0.3, §1.2, §4.1; Mathlib
 `ContDiff`, `fderiv`, `deriv`, `ContinuousLinearMap.apply`, `tendstoInMeasure_ae_unique`; Tau Ceti
@@ -4433,11 +4440,10 @@ at the countably many points of the dense set.
 
 **Targets.**
 
-1. **Itô's formula in finite dimension** (Métivier 27.1). Let `F` be a finite-dimensional real
-   inner product space with an orthonormal basis `(b_i)_{i ∈ κ}`, `X^i = ⟪b_i, X⟫`, and
-   `f : F → ℝ` of class `C²`. Almost surely, for all `t`,
-   `f(X_t) = f(X_⊥) + ∫_{(⊥, t]} Df(X₋) dX + ½Σ_{i,j} ∫_{(⊥, t]} D²f(X₋)(b_i, b_j) d[X^i, X^j] +
-   Σ_{s ≤ t} (f(X_s) − f(X_{s−}) − Df(X_{s−})ΔX_s − ½D²f(X_{s−})(ΔX_s, ΔX_s))`,
+1. **Itô's formula in finite dimension** (Métivier 27.1). Let `F` be a finite-dimensional real inner
+   product space with an orthonormal basis `(b_i)_{i ∈ κ}`, `X^i = ⟪b_i, X⟫`, and `f : F → ℝ` of
+   class `C²`. Almost surely, for all `t`,
+   `f(X_t) = f(X_⊥) + ∫_{(⊥, t]} Df(X₋) dX + ½Σ_{i,j} ∫_{(⊥, t]} D²f(X₋)(b_i, b_j) d[X^i, X^j] + Σ_{s ≤ t} (f(X_s) − f(X_{s−}) − Df(X_{s−})ΔX_s − ½D²f(X_{s−})(ΔX_s, ΔX_s))`,
    where `d[X^i, X^j]` is the Stieltjes measure of the path of `[X^i, X^j]`, of locally bounded
    variation (§8.2); at a fixed time (`IsSemimartingale.ae_itoFormula_of_orthonormalBasis`) and for
    all times at once (`IsSemimartingale.ae_itoFormula_of_orthonormalBasis_forall`).
@@ -4459,8 +4465,7 @@ for the real semimartingales `X^i`, `X^j` and `W = D²f(X)(b_i, b_j)`; all times
 
 1. **Itô's formula in a Hilbert space** (Métivier 27.2). For `f : F → ℝ` of class `C²`, with no
    assumption on `D²f` beyond its continuity, almost surely, for all `t`,
-   `f(X_t) = f(X_⊥) + ∫_{(⊥, t]} Df(X₋) dX + ½∫_{(⊥, t]} ⟨D²f(X₋), d[[X]]⟩ +
-   Σ_{s ≤ t} (f(X_s) − f(X_{s−}) − Df(X_{s−})ΔX_s − ½D²f(X_{s−})(ΔX_s, ΔX_s))`,
+   `f(X_t) = f(X_⊥) + ∫_{(⊥, t]} Df(X₋) dX + ½∫_{(⊥, t]} ⟨D²f(X₋), d[[X]]⟩ + Σ_{s ≤ t} (f(X_s) − f(X_{s−}) − Df(X_{s−})ΔX_s − ½D²f(X_{s−})(ΔX_s, ΔX_s))`,
    where `[[X]]` is the tensor quadratic variation of §8.4 and `D²f(X₋)` is read in
    `BilinFormSpace F`; at a fixed time (`IsSemimartingale.ae_itoFormula_hilbert`) and for all times
    at once (`IsSemimartingale.ae_itoFormula_hilbert_forall`), with the same statements for the
@@ -4561,8 +4566,9 @@ Radon–Nikodym derivative of measures.
 
 ### From Tau Ceti
 
-Convergence in measure (`TauCeti.MeasureTheory.Function.ConvergenceInMeasure`), orthogonality of
-quadratic sums of martingale increments (`TauCeti.Probability.Martingale.QuadraticSums`), dominated local martingales
+Convergence in measure (`TauCeti.MeasureTheory.Function.ConvergenceInMeasure`), the orthogonality of
+martingale increments in the form of quadratic sums (`TauCeti.Probability.Martingale.QuadraticSums`,
+`MeasureTheory.Martingale.integral_sum_sq_sub`), dominated local martingales
 (`TauCeti.Probability.Martingale.Local.Dominated`), the predictable σ-algebra and the density of
 elementary indicators in `L²` (`TauCeti.Probability.Process.Predictable.Basic`,
 `TauCeti.Probability.Process.ElementaryDensity`), and the finance strategies
@@ -4592,14 +4598,12 @@ roadmap differs from the code (a name, a hypothesis, the place of a lemma), foll
 - **Give credit.** Keep Tau Ceti's usual file header. In every Tau Ceti file that contains copied
   or adapted code, add a `## Provenance` section to the module docstring, for example:
 
-  ```
-  ## Provenance
+  `` ## Provenance
 
   Adapted from brownian-motion (https://github.com/RemyDegenne/brownian-motion), commit
-  `3d15729500be9c7306cd6afa050b24e05d0d98f5`, Apache 2.0, Copyright (c) 2026 Rémy Degenne:
-  file `BrownianMotion/GeneralTheory/SectionTheorem.lean` by Rémy Degenne, declarations
-  `exists_isStoppingTime_section`, `exists_isPredictableTime_section`.
-  ```
+  `3d15729500be9c7306cd6afa050b24e05d0d98f5`, Apache 2.0, Copyright (c) 2026 Rémy Degenne: file
+  `BrownianMotion/GeneralTheory/SectionTheorem.lean` by Rémy Degenne, declarations
+  `exists_isStoppingTime_section`, `exists_isPredictableTime_section`. ``
 
   Use the copyright year given in the table, and add the other contributors it names for the
   file. Name the source files in the pull request description as well.

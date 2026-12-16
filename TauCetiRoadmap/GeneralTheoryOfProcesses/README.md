@@ -91,14 +91,14 @@ martingales.
 
 ## Conventions
 
-- **Time index.** `ι` carries `[ConditionallyCompleteLinearOrderBot ι] [TopologicalSpace ι]
-  [OrderTopology ι] [MeasurableSpace ι] [BorelSpace ι] [PolishSpace ι]`; such an `ι` is called *an
-  index of the conventions*. There is no `DenselyOrdered`, `NoMaxOrder` or `OrderTop` assumption,
-  so ℕ, ℝ≥0, compact intervals of ℝ and `Fin n` are all covered. A statement that holds with fewer
-  assumptions (a linear order with a least element, say) is made with fewer. The Checks test
-  statements on ℕ, where they reduce to discrete-time facts, and on ℝ≥0 wherever this tells a
-  definition apart from a plausible wrong one. Random times take values in `WithTop ι`, as in
-  Mathlib's `MeasureTheory.IsStoppingTime`, with `⊤` playing the role of +∞.
+- **Time index.** `ι` carries
+  `[ConditionallyCompleteLinearOrderBot ι] [TopologicalSpace ι] [OrderTopology ι] [MeasurableSpace ι] [BorelSpace ι] [PolishSpace ι]`;
+  such an `ι` is called *an index of the conventions*. There is no `DenselyOrdered`, `NoMaxOrder` or
+  `OrderTop` assumption, so ℕ, ℝ≥0, compact intervals of ℝ and `Fin n` are all covered. A statement
+  that holds with fewer assumptions (a linear order with a least element, say) is made with fewer.
+  The Checks test statements on ℕ, where they reduce to discrete-time facts, and on ℝ≥0 wherever
+  this tells a definition apart from a plausible wrong one. Random times take values in `WithTop ι`,
+  as in Mathlib's `MeasureTheory.IsStoppingTime`, with `⊤` playing the role of +∞.
 - **Probability space and filtration.** `(Ω, mΩ)` carries a measure `P`, assumed finite
   (`[IsFiniteMeasure P]`) where a statement needs it, and a filtration `𝓕 : Filtration ι mΩ`
   (Mathlib `MeasureTheory.Filtration`). The usual conditions are Mathlib's
@@ -425,14 +425,15 @@ Stieltjes integral of Layer 4, the Doléans measures of Layer 3) is one of these
    `stieltjesMeasureOfMono_const_mul`, `stieltjesMeasureOfMono_sub_const`).
 4. API of `BoundedVariationOn.stieltjesMeasure`, without density: mass
    `Function.rightLim f b - Function.rightLim f a` on `(a, b]` (`stieltjesMeasure_Ioc`); masses of
-   points: `Function.rightLim f a - f a` at a bottom element, `Function.rightLim f b -
-   Function.rightLim f a` at `b` if `a ⋖ b`, and `Function.rightLim f a - Function.leftLim f a` at a
-   point with no predecessor which is not a bottom element (`stieltjesMeasure_singleton_of_isBot`,
-   `stieltjesMeasure_singleton_of_covBy`, `stieltjesMeasure_singleton_of_forall_not_covBy`); its
-   variation is a finite measure whose value on `(a, b]` is the variation of
-   `Function.rightLim f` on `[a, b]` (not on `(a, b]`), and whose restriction to the complement of
-   `botSet` is the Stieltjes measure of the variation function of `Function.rightLim f`
-   (`variation_stieltjesMeasure_Ioc`, `variation_stieltjesMeasure_restrict_compl_botSet`).
+   points: `Function.rightLim f a - f a` at a bottom element,
+   `Function.rightLim f b - Function.rightLim f a` at `b` if `a ⋖ b`, and
+   `Function.rightLim f a - Function.leftLim f a` at a point with no predecessor which is not a
+   bottom element (`stieltjesMeasure_singleton_of_isBot`, `stieltjesMeasure_singleton_of_covBy`,
+   `stieltjesMeasure_singleton_of_forall_not_covBy`); its variation is a finite measure whose value
+   on `(a, b]` is the variation of `Function.rightLim f` on `[a, b]` (not on `(a, b]`), and whose
+   restriction to the complement of `botSet` is the Stieltjes measure of the variation function of
+   `Function.rightLim f` (`variation_stieltjesMeasure_Ioc`,
+   `variation_stieltjesMeasure_restrict_compl_botSet`).
 5. Vector measures on the index (values in a normed group, `ι` second countable with its Borel
    σ-algebra): two vector measures which agree on all intervals `(a, b]` and on `botSet` are equal
    (`VectorMeasure.ext_of_Ioc`); for a vector measure `ν` with finite variation, the distribution
@@ -736,16 +737,17 @@ stopping times that the following sections need, and the jumps of stopped proces
    (`Monotone.stoppedProcess_indicator`, `IsRightContinuous.stoppedProcess`), and
    `stoppedProcess_min_eq_stoppedProcess`. Tau Ceti's `IsCadlag.stoppedProcess` and
    `Continuous.stoppedProcess` cover càdlàg and continuous paths.
-4. API of `stopIndicator`: explicit value, dependence only on `τ ω` and on the path up to `t`,
-   value before `τ`, `stopIndicator ⊤ X = X`, `stopIndicator σ (stopIndicator τ X) =
-   stopIndicator (σ ⊓ τ) X`, value at `⊥`, commutation with indicators of events, with constant
-   processes `X ⊥`, with pointwise maps `g` such that `g 0 = 0` and with pointwise operations `f`
-   such that `f 0 0 = 0`, additivity, and the bounds of its norm by the supremum of the norm of the
-   path, before `τ` (`stopIndicator_apply`, `stopIndicator_apply_congr`,
-   `stopIndicator_apply_of_lt`, `stopIndicator_top`, `stopIndicator_stopIndicator`,
-   `stopIndicator_bot_apply`, `stopIndicator_bot`, `stopIndicator_indicator`,
-   `stopIndicator_const_bot`, `stopIndicator_comp`, `stopIndicator_comp₂`, `stopIndicator_add`,
-   `stopIndicator_sub`, `enorm_stopIndicator_le_iSup`, `enorm_stopIndicator_le_biSup`).
+4. API of `stopIndicator`: explicit value, dependence only on `τ ω` and on the path up to `t`, value
+   before `τ`, `stopIndicator ⊤ X = X`,
+   `stopIndicator σ (stopIndicator τ X) = stopIndicator (σ ⊓ τ) X`, value at `⊥`, commutation with
+   indicators of events, with constant processes `X ⊥`, with pointwise maps `g` such that `g 0 = 0`
+   and with pointwise operations `f` such that `f 0 0 = 0`, additivity, and the bounds of its norm
+   by the supremum of the norm of the path, before `τ` (`stopIndicator_apply`,
+   `stopIndicator_apply_congr`, `stopIndicator_apply_of_lt`, `stopIndicator_top`,
+   `stopIndicator_stopIndicator`, `stopIndicator_bot_apply`, `stopIndicator_bot`,
+   `stopIndicator_indicator`, `stopIndicator_const_bot`, `stopIndicator_comp`,
+   `stopIndicator_comp₂`, `stopIndicator_add`, `stopIndicator_sub`, `enorm_stopIndicator_le_iSup`,
+   `enorm_stopIndicator_le_biSup`).
 5. Values at stopping times: `stoppedValue` is additive (`stoppedValue.add`, `.neg`, `.sub`); a
    strongly progressive process with right-continuous paths, with values in a pseudometrizable
    space, has an `𝓕_τ`-strongly measurable value at a stopping time `τ`, and so has
@@ -939,17 +941,16 @@ before `τ` is defined for any random time. This section gives their basic theor
    `measurableSet_predictable_Ico`, and `IsStoppingTime.measurableSet_predictable_Ioo`. The notion
    of having an announcing sequence keeps a separate name, `HasAnnouncingSequence` (§1.5).
 
-**Route.** Target 1: `A ∩ {t < τ} ∈ 𝓕_τ` since `{t < τ} ∩ {τ ≤ u}` is empty for `u ≤ t` and in
-`𝓕 u` otherwise. Target 2: for the generators of `𝒫`, `{τ < ∞, (τ, ω) ∈ (s, ∞) × A} = A ∩ {s < τ}`
-minus `{τ = ⊤}`, which is in `𝓕_{τ−}` (`{τ = ⊤} = ⋂ₙ {tₙ < τ}` along a cofinal sequence), and the
-class of such `B` is a σ-algebra; then §1.1, target 6. Target 3: constants: if `t` is a limit of
-strictly smaller times `uₙ`, `[t, ∞) × Ω = ⋂ (uₙ, ∞) × Ω`; if `t` covers `s`, it is
-`(s, ∞) × Ω`; if `t` is minimal, it is the whole space. Minima and maxima: `[[σ ∧ τ, ∞[[` and
-`[[σ ∨ τ, ∞[[` are the union and the intersection; suprema: intersection. Target 5: `[[τ_A, ∞[[ =
-[[τ, ∞[[ ∩ (ι × A)`, and the class of `A` with this set predictable contains `𝓕 ⊥` and the
-generators `A ∩ {t < τ}` (`[[τ, ∞[[ ∩ (t, ∞) × A`), and is a σ-algebra relative to
-`[[τ, ∞[[`. Target 6: `[[τ]] = [[τ, ∞[[ \ ]]τ, ∞[[`, and conversely
-`[[τ, ∞[[ = [[τ]] ∪ ]]τ, ∞[[`.
+**Route.** Target 1: `A ∩ {t < τ} ∈ 𝓕_τ` since `{t < τ} ∩ {τ ≤ u}` is empty for `u ≤ t` and in `𝓕 u`
+otherwise. Target 2: for the generators of `𝒫`, `{τ < ∞, (τ, ω) ∈ (s, ∞) × A} = A ∩ {s < τ}` minus
+`{τ = ⊤}`, which is in `𝓕_{τ−}` (`{τ = ⊤} = ⋂ₙ {tₙ < τ}` along a cofinal sequence), and the class of
+such `B` is a σ-algebra; then §1.1, target 6. Target 3: constants: if `t` is a limit of strictly
+smaller times `uₙ`, `[t, ∞) × Ω = ⋂ (uₙ, ∞) × Ω`; if `t` covers `s`, it is `(s, ∞) × Ω`; if `t` is
+minimal, it is the whole space. Minima and maxima: `[[σ ∧ τ, ∞[[` and `[[σ ∨ τ, ∞[[` are the union
+and the intersection; suprema: intersection. Target 5: `[[τ_A, ∞[[ = [[τ, ∞[[ ∩ (ι × A)`, and the
+class of `A` with this set predictable contains `𝓕 ⊥` and the generators `A ∩ {t < τ}`
+(`[[τ, ∞[[ ∩ (t, ∞) × A`), and is a σ-algebra relative to `[[τ, ∞[[`. Target 6:
+`[[τ]] = [[τ, ∞[[ \ ]]τ, ∞[[`, and conversely `[[τ, ∞[[ = [[τ]] ∪ ]]τ, ∞[[`.
 
 *Needs:* §§1.1–1.2; Mathlib `IsStoppingTime.measurableSpace`, `Filtration.predictable`,
 `IsStronglyPredictable`; Tau Ceti `TauCeti.Probability.Process.StochasticInterval`,
@@ -1906,8 +1907,7 @@ Statements about Hilbert-valued processes need no such hypothesis: they obtain i
 1. *Hilbert spaces.* A complete real or complex inner product space `H` is reflexive: the
    canonical map `NormedSpace.inclusionInDoubleDual` is onto (Riesz representation). Hence
    `TauCeti.HasRNP H`, by Tau Ceti's `hasRNP_of_surjective_inclusionInDoubleDual`
-   (`InnerProductSpace.isReflexive`, `HasRadonNikodymProp.of_isReflexive`,
-   `HasRadonNikodymProp.of_complexInnerProductSpace`).
+   (`InnerProductSpace.isReflexive`, `InnerProductSpace.hasRNP`).
 2. *Products and embeddings.* If `E` and `F` have the Radon–Nikodym property, so do `E × F`,
    `WithLp p (E × F)` and, for a finite family, `Π i, G i` and `PiLp p G` (`p ≥ 1`); a Banach space
    which embeds into a space with the property by a continuous linear map bounded below has it
@@ -1919,7 +1919,7 @@ Statements about Hilbert-valued processes need no such hypothesis: they obtain i
 3. *Dominated vector measures.* Let `E` have the Radon–Nikodym property, `μ` a finite measure on
    a measurable space in any universe, and `ν` an `E`-valued vector measure with `‖ν(s)‖ ≤ μ(s)`
    for every measurable `s`. Then `ν = μ.withDensityᵥ f` for a strongly measurable `f` with
-   `‖f(ω)‖ ≤ 1` for every `ω` (`HasRadonNikodymProp.exists_withDensityᵥ_eq_of_forall_enorm_le`).
+   `‖f(ω)‖ ≤ 1` for every `ω` (`HasRNP.exists_withDensityᵥ_eq_of_forall_enorm_le`).
 4. *Closed martingales* (Diestel–Uhl, *Vector measures*). Let `ι` be a nonempty directed preorder, `P`
    finite, `E` a Banach space with the Radon–Nikodym property and `X` a uniformly integrable
    `E`-valued martingale. There is an integrable `Z`, strongly measurable for `⨆_i 𝓕_i`, with
@@ -2019,7 +2019,7 @@ optional sampling at stopping times which may take the value `⊤`, where the st
    stopped process `X^τ` is the value `X_τ` with `X_⊤ = X_∞` (`Filtration.limitProcess_stoppedProcess`).
 9. *Optional sampling at infinity.* Under the hypotheses of target 8, for every stopping time `τ`,
    possibly infinite, `X_τ` (with `X_⊤ = X_∞`) is integrable and equals `E[X_∞ | 𝓕_τ]` a.s.
-   (`Martingale.integrable_stoppedValue'`, `Martingale.condExp_limitProcess_ae_eq'`).
+   (`Martingale.integrable_stoppedValue'`, `Martingale.condExp_limitProcess_ae_eq_stoppedValue'`).
 
 **Route.** Target 7: by Lévy's upward theorem along a cofinal sequence (§2.2), `X_s → Z` in `L¹`;
 Doob's maximal inequality (Tau Ceti) applied to the martingale `X_· − X_s` on `[s, ⊤)`, closed by
@@ -2197,9 +2197,9 @@ and `P` is finite.
     `Martingale.ae_terminal_pos_imp_exists_pos_forall_le` and
     `Martingale.ae_exists_pos_forall_le_of_terminal_pos` (time `ℝ≥0`, continuous paths).
 
-**Route.** Target 1: for `‖V_k‖ ≤ 1` real, `E[V_k(X_{s_{k+1}} − X_{s_k})] ≤ E|E[X_{s_{k+1}} − X_{s_k} |
-𝓕_{s_k}]|`, and after adding `⊥` and `t` to the grid,
-`Σ_k E|E[Δ_k X | 𝓕_{s_k}]| = 2 E[Σ_k 1_{A_k} Δ_k X] − E[X_t − X_⊥]` for
+**Route.** Target 1: for `‖V_k‖ ≤ 1` real,
+`E[V_k(X_{s_{k+1}} − X_{s_k})] ≤ E|E[X_{s_{k+1}} − X_{s_k} | 𝓕_{s_k}]|`, and after adding `⊥` and
+`t` to the grid, `Σ_k E|E[Δ_k X | 𝓕_{s_k}]| = 2 E[Σ_k 1_{A_k} Δ_k X] − E[X_t − X_⊥]` for
 `A_k = {E[Δ_k X | 𝓕_{s_k}] > 0}`. For a submartingale, induction on the finite set of intervals
 bounds `E[Σ_p 1_{A_p}(X_{b_p ∧ t} − X_{a_p ∧ t})]` by `E[X_t] − E[X_⊥]`
 (`Submartingale.sum_setIntegral_sub_le_aux`).
@@ -2233,18 +2233,19 @@ Martingale criterion: for `t` not isolated on the right choose `w_n ↓ t` in `T
 theorem (Tau Ceti `tendsto_eLpNorm_condExp_iInf`) and right continuity of `𝓕`; the limits agree.
 Convergence in probability: the a.s. limit along `w_n` and the limit in probability coincide.
 
-Target 7: by target 3 the sets `regularitySet` hold a.s. and form a regularity family; targets
-4–6 apply. Countable exceptional set (`exists_seq_gt_tendsto_of_not_countable`): if uncountably
-many `t` had `P(|X^+_t − X_t| > 1/n) > 1/n` for one `n`, some sequence `u_k` of them decreases to
-a point `p`; along the countable set `T ∪ {u_k}`, both `X_{u_k}` and `X^+_{u_k}` converge a.s. to the
-right limit at `p`, so their difference tends to `0` a.s., a contradiction. Submartingales: for
-`w_n ↓ t` with `w_n ≤ u` and a constant `c`, the truncations `X_{w_n} ∨ c` lie between `c` and
+Target 7: by target 3 the sets `regularitySet` hold a.s. and form a regularity family; targets 4–6
+apply. Countable exceptional set (`exists_seq_gt_tendsto_of_not_countable`): if uncountably many `t`
+had `P(|X^+_t − X_t| > 1/n) > 1/n` for one `n`, some sequence `u_k` of them decreases to a point
+`p`; along the countable set `T ∪ {u_k}`, both `X_{u_k}` and `X^+_{u_k}` converge a.s. to the right
+limit at `p`, so their difference tends to `0` a.s., a contradiction. Submartingales: for `w_n ↓ t`
+with `w_n ≤ u` and a constant `c`, the truncations `X_{w_n} ∨ c` lie between `c` and
 `E[X_u ∨ c | 𝓕_{w_n}]`, hence are uniformly integrable (§2.3 target 2), and converge a.s. to
-`X^+_t ∨ c`. For `A ∈ 𝓕_t` the submartingale `X ∨ c` gives `∫_A X_t ∨ c ≤ ∫_A X_{w_n} ∨ c →
-∫_A X^+_t ∨ c`, and `X^+_t` is `𝓕_t`-measurable when `𝓕` is right-continuous; letting `c → −∞`,
-`X_t ≤ X^+_t` a.s. Right continuity of `s ↦ E[X_s]` at `t` and the same limits give
-`E[X^+_t] ≤ E[X_t]`, hence `X^+_t = X_t` a.s. The submartingale property of `X^+` follows from the
-same limits of set integrals (`Submartingale.exists_seq_tendsto_setIntegral_sup_rightContModifReal`).
+`X^+_t ∨ c`. For `A ∈ 𝓕_t` the submartingale `X ∨ c` gives
+`∫_A X_t ∨ c ≤ ∫_A X_{w_n} ∨ c → ∫_A X^+_t ∨ c`, and `X^+_t` is `𝓕_t`-measurable when `𝓕` is
+right-continuous; letting `c → −∞`, `X_t ≤ X^+_t` a.s. Right continuity of `s ↦ E[X_s]` at `t` and
+the same limits give `E[X^+_t] ≤ E[X_t]`, hence `X^+_t = X_t` a.s. The submartingale property of
+`X^+` follows from the same limits of set integrals
+(`Submartingale.exists_seq_tendsto_setIntegral_sup_rightContModifReal`).
 
 Target 8: approximate `X_d` in `L¹` within `δ` by a simple function `ξ`; the conditional
 expectations of `ξ` lie in the compact convex hull of its finite range
@@ -2256,22 +2257,22 @@ them. On `vectorRegularitySet`, a cluster point of the path along `T` toward `x`
 compactness, and convergence of `‖X − e‖` for `e` in a set whose closure contains the compact pins
 it down (`exists_tendsto_of_tendsto_norm_sub`). Targets 4–6 conclude.
 
-Target 9: for `s` not isolated on the right, choose `s_n ↓ s`; `M_{s_n} = E[M_t | 𝓕_{s_n}]` for `s_n
-≤ t` converges in `L¹` to `E[M_t | 𝓕_{s+}]` by Lévy's downward theorem, and a.s. to `M_s` by right
-continuity, so `M_s = E[M_t | 𝓕_{s+}]`; at a time isolated on the right, `𝓕_{s+} = 𝓕_s` (Mathlib
-`Filtration.rightCont_eq_of_nhdsGT_eq_bot`). Target 10: Tau Ceti's maximal inequality
+Target 9: for `s` not isolated on the right, choose `s_n ↓ s`; `M_{s_n} = E[M_t | 𝓕_{s_n}]` for
+`s_n ≤ t` converges in `L¹` to `E[M_t | 𝓕_{s+}]` by Lévy's downward theorem, and a.s. to `M_s` by
+right continuity, so `M_s = E[M_t | 𝓕_{s+}]`; at a time isolated on the right, `𝓕_{s+} = 𝓕_s`
+(Mathlib `Filtration.rightCont_eq_of_nhdsGT_eq_bot`). Target 10: Tau Ceti's maximal inequality
 `Martingale.mul_measure_exists_le_norm_lt_le` on `[⊥, t_n]` applied to `M^m − M^{m'}`, and a choice
 of `φ(n)` making `E‖M^m_{t_n} − M^{m'}_{t_n}‖ ≤ 4^{−n}` for `m, m' ≥ φ(n)`. Target 11: fixed-time
 `Lᵖ` completion (Tau Ceti `exists_martingale_of_cauchySeq_Lp`), target 10 and Borel–Cantelli give a
 subsequence converging uniformly on every `[⊥, t_n]` almost surely; the limit is selected adapted
-(the uniform-limit selection of §0.4, target 7), its paths are a.s. càdlàg (uniform limits of càdlàg paths are
-càdlàg, §0.2), and have no jumps if the approximants have none; it is a martingale by the fixed-time
-`Lᵖ` convergence. For approximants without jumps, run the same selection on predictable versions of
-the approximants, built from their left-limit processes (§1.2) and indistinguishable from them: the
-selected limit is predictable. Target 12: pass to the usual augmentation of `𝓕` (Tau Ceti
-`Filtration.nullAugment`, target 9), under which `M` is still a martingale. Let `τ_n` be the
-début (§1.7) of `{(t, ω) : t ≤ T, M_t(ω) ≤ 1/n}`; it is nondecreasing in `n`. By right
-continuity `M_{τ_n} ≤ 1/n` on `{τ_n ≤ T}`, and optional sampling (§2.1) gives
+(the uniform-limit selection of §0.4, target 7), its paths are a.s. càdlàg (uniform limits of càdlàg
+paths are càdlàg, §0.2), and have no jumps if the approximants have none; it is a martingale by the
+fixed-time `Lᵖ` convergence. For approximants without jumps, run the same selection on predictable
+versions of the approximants, built from their left-limit processes (§1.2) and indistinguishable
+from them: the selected limit is predictable. Target 12: pass to the usual augmentation of `𝓕` (Tau
+Ceti `Filtration.nullAugment`, target 9), under which `M` is still a martingale. Let `τ_n` be the
+début (§1.7) of `{(t, ω) : t ≤ T, M_t(ω) ≤ 1/n}`; it is nondecreasing in `n`. By right continuity
+`M_{τ_n} ≤ 1/n` on `{τ_n ≤ T}`, and optional sampling (§2.1) gives
 `E[M_T 1_{τ_n ≤ T}] = E[M_{τ_n} 1_{τ_n ≤ T}] ≤ 1/n`. Hence `M_T = 0` a.s. on `{τ_n ≤ T for all n}`,
 and off this event some `τ_n > T`, that is `M_t > 1/n` for all `t ≤ T`.
 
@@ -2444,8 +2445,7 @@ is finite where stated.
    `Locally (fun Y ↦ Martingale Y 𝓕 P) 𝓕 X P`.
 2. *Stability.* Martingales with càdlàg paths with values in a Banach space form a stable class
    (`isStable_martingale`), and so do real submartingales with càdlàg paths
-   (`isStable_submartingale`); this fails for submartingales with values in an ordered Banach space,
-   whose stopped values need not be integrable. Consequently
+   (`isStable_submartingale`). Consequently
    `stopIndicator τ M` is a local martingale for every local martingale `M` and stopping time `τ`
    (`IsLocalMartingale.stopIndicator`), and local (sub)martingales are locally strongly progressive
    (`IsLocalMartingale.locally_isStronglyProgressive`,
@@ -2459,9 +2459,9 @@ is finite where stated.
    uniformly integrable martingale (`IsLocalMartingale.locally_martingale_uniformIntegrable`,
    `locally_martingale_uniformIntegrable_iff`).
 5. *Square-integrable and locally square-integrable martingales* (values in a Banach space).
-   `IsSquareIntegrable` is stable under sums, differences, negation and real scalar multiples,
-   and contains the constants when `P` is finite (`IsSquareIntegrable.add`, `.sub`, `.neg`,
-   `.smul`, `.const`); a martingale with càdlàg paths whose `L²` norms are bounded by a constant is
+   `IsSquareIntegrable` is stable under sums, differences, negation and real scalar multiples, and
+   contains the constants when `P` is finite (`IsSquareIntegrable.add`, `.sub`, `.neg`, `.smul`,
+   `.const`); a martingale with càdlàg paths whose `L²` norms are bounded by a constant is
    square-integrable (`isSquareIntegrable_of_le_const`); a square-integrable martingale has values
    in `L²`, with `t ↦ ‖X_t‖_{L²}` nondecreasing, and is uniformly integrable when `P` is finite
    (`IsSquareIntegrable.memLp_two`, `.eLpNorm_mono`, `.uniformIntegrable`). A square-integrable
@@ -2477,8 +2477,8 @@ is finite where stated.
    submartingale for a square-integrable martingale `X` (`IsSquareIntegrable.submartingale_sq_norm`)
    and a local submartingale for a locally square-integrable one
    (`IsLocallySquareIntegrable.isLocalSubmartingale_sq_norm`). Under the usual conditions, with `ι`
-   Polish, a local martingale whose jumps are almost surely bounded by a constant is locally
-   square-integrable, in particular one without jumps
+   Polish and `P` finite, a local martingale whose jumps are almost surely bounded by a constant is
+   locally square-integrable, in particular one without jumps
    (`IsLocalMartingale.isLocallySquareIntegrable_of_jump_le`,
    `IsLocalMartingale.isLocallySquareIntegrable_of_jump_eq_zero`,
    `Martingale.isLocallySquareIntegrable_of_jump_le`).
@@ -2651,18 +2651,17 @@ process `sup_{s ≤ t} ‖X_s‖` and its local integrability (Karatzas–Shreve
 and the closure of a uniformly integrable family under a.e. limits is uniformly integrable (Mathlib
 `UniformIntegrable.uniformIntegrable_of_ae_tendsto`). Target 2: by §2.1 target 2,
 `X_τ = E[X_T | 𝓕_τ]` for `τ ≤ T`, and Tau Ceti's `MemLp.uniformIntegrable_condExp`; for the
-submartingale, §2.1 target 7 dominates `‖X_τ‖` by `E[‖X_T‖ | 𝓕_τ]`. Target 3: `‖1_{τ > ⊥}
-X_{τ ∧ σ}‖ ≤ ‖X_{τ ∧ σ}‖` with `τ ∧ σ` bounded when `σ` is. Target 4: for `K ≥ 0` and
-`ρ_K = leastGE ‖X‖ K` (§2.5 target 8),
-`sup_{s ≤ t} ‖X^{ρ_K}_s‖ ≤ K + 1_{ρ_K ≤ t} ‖X_{ρ_K}‖` (`sup_stoppedProcess_leastGE_le`), and the
-right side is integrable since `ρ_K ∧ t` is bounded. Target 6: for a real submartingale `X` with
-càdlàg paths, `X_τ` is integrable at bounded `τ` (§2.1 target 3), so target 4 applies; locally
-class D follows from target 4 and the stability of submartingales (§2.6 target 2). Target 7:
-`E[A_t] = E[X_t] − E[M_⊥]` is bounded by uniform integrability of `X`, and monotone convergence.
-Target 8: along the localizing sequence of the first times `‖X‖ ≥ n`, the stopped processes
-`stoppedAtNorm X n` are bounded by `n + C` when the jumps are bounded by `C` (§2.5 target 8); for a
-local martingale `M`, `‖M‖` is a local submartingale (Tau Ceti's `Martingale.norm` on each stage,
-§2.1 target 7), to which target 6 applies.
+submartingale, §2.1 target 7 dominates `‖X_τ‖` by `E[‖X_T‖ | 𝓕_τ]`. Target 3:
+`‖1_{τ > ⊥} X_{τ ∧ σ}‖ ≤ ‖X_{τ ∧ σ}‖` with `τ ∧ σ` bounded when `σ` is. Target 4: for `K ≥ 0` and
+`ρ_K = leastGE ‖X‖ K` (§2.5 target 8), `sup_{s ≤ t} ‖X^{ρ_K}_s‖ ≤ K + 1_{ρ_K ≤ t} ‖X_{ρ_K}‖`
+(`sup_stoppedProcess_leastGE_le`), and the right side is integrable since `ρ_K ∧ t` is bounded.
+Target 6: for a real submartingale `X` with càdlàg paths, `X_τ` is integrable at bounded `τ` (§2.1
+target 3), so target 4 applies; locally class D follows from target 4 and the stability of
+submartingales (§2.6 target 2). Target 7: `E[A_t] = E[X_t] − E[M_⊥]` is bounded by uniform
+integrability of `X`, and monotone convergence. Target 8: along the localizing sequence of the first
+times `‖X‖ ≥ n`, the stopped processes `stoppedAtNorm X n` are bounded by `n + C` when the jumps are
+bounded by `C` (§2.5 target 8); for a local martingale `M`, `‖M‖` is a local submartingale (Tau
+Ceti's `Martingale.norm` on each stage, §2.1 target 7), to which target 6 applies.
 
 *Needs:* §0.2, §1.7, §§2.1–2.6; Mathlib `UniformIntegrable`,
 `UniformIntegrable.uniformIntegrable_of_ae_tendsto`, `MeasureTheory.IsStronglyProgressive`,
@@ -3681,7 +3680,8 @@ conditional mean given `𝓕_{S−}` is a martingale. Values are in a Banach spa
 - *Single jump* (`singleJump S ξ`). For a random time `S` and `ξ : Ω → E`, the process
   `ξ 1_{[[S, ∞[[}`: `ξ(ω)` at times `t ≥ S(ω)` and `0` before.
 
-**Targets.**
+**Targets.** From target 5 on, `ι` is an index of the conventions, `P` is finite and the
+filtration satisfies the usual conditions.
 
 1. *API of `jumpAt`.* `jumpAt X τ = 0` on `{τ = ∞}` and `= Δ(X · ω)(t)` where `τ(ω) = t`
    (`jumpAt_of_eq_top`, `jumpAt_of_eq_coe`); `ΔM_τ 1_{τ < ∞} = M_τ 1_{τ < ∞} − M_{τ−} 1_{τ < ∞}`
@@ -4304,14 +4304,12 @@ roadmap differs from the code (a name, a hypothesis, the place of a lemma), foll
 - **Give credit.** Keep Tau Ceti's usual file header. In every Tau Ceti file that contains copied
   or adapted code, add a `## Provenance` section to the module docstring, for example:
 
-  ```
-  ## Provenance
+  `` ## Provenance
 
   Adapted from brownian-motion (https://github.com/RemyDegenne/brownian-motion), commit
-  `3d15729500be9c7306cd6afa050b24e05d0d98f5`, Apache 2.0, Copyright (c) 2026 Rémy Degenne:
-  file `BrownianMotion/GeneralTheory/SectionTheorem.lean` by Rémy Degenne, declarations
-  `exists_isStoppingTime_section`, `exists_isPredictableTime_section`.
-  ```
+  `3d15729500be9c7306cd6afa050b24e05d0d98f5`, Apache 2.0, Copyright (c) 2026 Rémy Degenne: file
+  `BrownianMotion/GeneralTheory/SectionTheorem.lean` by Rémy Degenne, declarations
+  `exists_isStoppingTime_section`, `exists_isPredictableTime_section`. ``
 
   Use the copyright year given in the table, and add the other contributors it names for the
   file. Name the source files in the pull request description as well.

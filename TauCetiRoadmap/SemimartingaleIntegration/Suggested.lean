@@ -2253,14 +2253,17 @@ theorem isSemimartingale_iff_exists_isControlProcess {X : ι → Ω → ℝ}
 
 /-! ### §6.7 No extension beyond semimartingales -/
 
-/-- **An extension of the elementary integral makes `X` a good integrator.** -/
-theorem IsElementaryIntegralExtension.isGoodIntegrator {E F G : Type*} [NormedAddCommGroup E]
+/-- **An extension of the elementary integral makes `X` a good integrator.** No topology on `ι`
+and no hypothesis on `P` or `𝓕`. -/
+theorem IsElementaryIntegralExtension.isGoodIntegrator {ι' Ω' E F G : Type*}
+    [ConditionallyCompleteLinearOrderBot ι'] {mΩ' : MeasurableSpace Ω'} {P' : Measure Ω'}
+    {𝓕' : Filtration ι' mΩ'} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
-    [NormedSpace ℝ G] {B : E →L[ℝ] F →L[ℝ] G} {X : ι → Ω → F}
-    {I : (ι → Ω → E) → ι → Ω → G} {S : Set (ι → Ω → E)}
-    (hI : IsElementaryIntegralExtension B X 𝓕 P I S) {Φ : ι → Ω → E} (hΦ : Φ ∈ S)
+    [NormedSpace ℝ G] {B : E →L[ℝ] F →L[ℝ] G} {X : ι' → Ω' → F}
+    {I : (ι' → Ω' → E) → ι' → Ω' → G} {S : Set (ι' → Ω' → E)}
+    (hI : IsElementaryIntegralExtension B X 𝓕' P' I S) {Φ : ι' → Ω' → E} (hΦ : Φ ∈ S)
     (hΦ_ge : ∀ t ω (e : E), ‖e‖ ≤ 1 → ‖e‖ ≤ ‖Φ t ω‖) :
-    IsGoodIntegrator B X 𝓕 P := sorry
+    IsGoodIntegrator B X 𝓕' P' := sorry
 
 /-- **No extension of the elementary integral for non-semimartingales.** -/
 theorem isSemimartingale_iff_exists_isElementaryIntegralExtension {X : ι → Ω → ℝ}
