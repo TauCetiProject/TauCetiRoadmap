@@ -8,7 +8,7 @@ NonsymmetricTannakaReconstruction supplies the native right-comodule realization
 
 - Coalgebras are over a field k; pointed and split-simple classification is over algebraically closed k. No finite-dimensionality is imposed on the whole coalgebra. Each use of an annihilator in the algebraic dual distinguishes a finite-dimensional coalgebra from a finite-dimensional subcoalgebra.
 - Use Tau Ceti right comodules, with coaction M→M⊗C. A subcoalgebra is the existing Tau Ceti subcoalgebra, not just a subspace.
-- Soc⁰(M)=0 and Soc¹(M)=soc(M); Loewy length of 0 is 0. C₀ is the sum of simple subcoalgebras (the prototype `coradical`). Define U∧V=Δ⁻¹(U⊗C+C⊗V), using the images of the tensor inclusions, and Cₙ=C₀∧Cₙ₋₁ for n≥1; `coradicalOne` is C₁.
+- Soc⁰(M)=0 and Soc¹(M)=soc(M); Loewy length of 0 is 0. C₀ is the sum of simple subcoalgebras (the target signature `coradical`). Define U∧V=Δ⁻¹(U⊗C+C⊗V), using the images of the tensor inclusions, and Cₙ=C₀∧Cₙ₋₁ for n≥1; `coradicalOne` is C₁.
 - A (g,h)-skew primitive satisfies Δ(x)=g⊗x+x⊗h. The trivial skew-primitive subspace is k(g−h), including the zero subspace when g=h.
 - The Chevalley property means that the tensor product of any two semisimple objects is semisimple. It is an extra property of a tensor category, not a consequence of rigidity or exact tensoring.
 
@@ -88,7 +88,7 @@ Source: EGNO §§4.12 and 5.11. The additional comparisons and APIs stated here 
 
 ### 2.3 Classical Chevalley theorem
 
-For any group or Lie algebra over characteristic-zero k prove that tensor products of simple finite-dimensional representations are semisimple. Construct the Zariski closure of the joint group image and the algebraic envelope of the joint Lie action and the solvable-radical/reductive reduction, prove the complete-reducibility comparisons needed by that reduction, and give scalar-extension/descent from an algebraic closure. Use the native group and Lie representation carriers. The proof supplies the Chevalley property for these actual representation categories without assuming every representation category is semisimple. The prototypes `chevalley` and `chevalley_lie` state the group and Lie-algebra instances.
+For any group or Lie algebra over characteristic-zero k prove that tensor products of simple finite-dimensional representations are semisimple. Construct the Zariski closure of the joint group image and the algebraic envelope of the joint Lie action and the solvable-radical/reductive reduction, prove the complete-reducibility comparisons needed by that reduction, and give scalar-extension/descent from an algebraic closure. Use the native group and Lie representation carriers. The proof supplies the Chevalley property for these actual representation categories without assuming every representation category is semisimple. The target signatures `chevalley` and `chevalley_lie` state the group and Lie-algebra instances.
 
 Source: EGNO Theorem 4.12.1. The algebraic-envelope, complete-reducibility and descent adapters are targets here and reuse existing representation theory.
 

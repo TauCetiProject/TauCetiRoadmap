@@ -27,11 +27,11 @@ Source: EGNO §3.1 and Definitions 3.4.1–3.4.3.
 
 ### 0.2 Categorical comparisons
 
-Identify the native simple basis, product and duality of a split semisimple rigid category with §0.1. For a finite nonsemisimple tensor category prove its ordinary Grothendieck ring is a transitive unital ℤ₊-ring. The fusion trace law is not imposed: [X⊗X*:𝟙] can exceed one. Identify ℤ₊-modules from semisimple module categories and prove their dual-adjointness identity using the adjunction (7.5) of §7.1. For an indecomposable exact module category M prove that Gr(M) is an irreducible ℤ₊-module over Gr(C), so §§2.1–2.2 apply.
+Identify the native simple basis, product and duality of a split semisimple rigid category with §0.1. For a finite nonsemisimple tensor category prove its ordinary Grothendieck ring is a transitive unital ℤ₊-ring. The fusion trace law is not imposed: [X⊗X*:𝟙] can exceed one. Identify ℤ₊-modules from semisimple module categories and prove their dual-adjointness identity using the adjunction (7.5) of §7.1. For an indecomposable exact module category M prove that Gr(M) is an irreducible ℤ₊-module over Gr(C). For a fusion category C, §§2.1–2.2 apply; for multifusion C, §2.2 applies. These based-ring bounds are not asserted here for a general nonsemisimple finite tensor category.
 
 Source: EGNO Proposition 4.5.4, Remark 4.9.2, adjunction (7.5) of §7.1 and Proposition 7.7.2.
 
-*Needs:* §0.1; Tau Ceti SplitK0.simpleBasis, fusionCoeff, fusionMatrix_dual and SplitK0.ringHom_apply_dual; FiniteTensorAndExactModuleCategories §§0.5, 1.1–1.2.
+*Needs:* §0.1; Tau Ceti SplitK0.simpleBasis, fusionCoeff, fusionMatrix_dual and SplitK0.ringHom_apply_dual; FiniteTensorAndExactModuleCategories §§0.5, 1.1–1.2, 2.1.
 
 ## Layer 1: Frobenius–Perron theory
 
@@ -138,7 +138,7 @@ Use `Module.Basis`, `Matrix`, `TensorProduct`, `RingHom` and finite free ℤ-mod
 
 ### From FiniteTensorAndExactModuleCategories
 
-§§0.5 and 1.1–1.2 supply finite simple families, ordinary Grothendieck rings and their actions. §0.2 here proves positivity/transitivity and the distinction from the fusion trace law. Categorical gradings use the existing coherent tensor-category structures; Layer 3 constructs the ring grading universal property and its comparison.
+§§0.5 and 1.1–1.2 supply finite simple families, ordinary Grothendieck rings and their actions; §2.1 supplies exactness and indecomposable module components. §0.2 here proves positivity/transitivity and the distinction from the fusion trace law. Categorical gradings use the existing coherent tensor-category structures; Layer 3 constructs the ring grading universal property and its comparison.
 
 ### From PivotalSpherical
 

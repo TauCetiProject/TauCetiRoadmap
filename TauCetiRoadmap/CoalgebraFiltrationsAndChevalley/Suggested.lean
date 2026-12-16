@@ -17,7 +17,7 @@ Yetter–Drinfeld and diagram interfaces of README 3.1–3.2. The
 Cartier–Gabriel–Kostant isomorphism additionally needs its smash-product carrier.
 The enveloping-map injectivity of README 4.1 additionally needs the primitive
 Lie-subalgebra carrier and the canonical Hopf map U(Prim(H)) → H; these are
-not constructed in this prototype.
+not constructed in these target signatures.
 None is replaced by an unconstrained proposition.
 -/
 

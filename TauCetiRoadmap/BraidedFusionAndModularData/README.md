@@ -168,7 +168,7 @@ balancing; [EGNO] §8.15, especially Proposition 8.15.4.
 
 ### 3.2 Projective modular action
 
-For modular C, prove (ST)^3=τ₋S² and S⁴=dim(C)²I, using the inverse-twist convention. The presentation is SL₂(ℤ)=⟨s,t | (st)³=s², s⁴=1⟩ ([EGNO] (8.63)). Its native realization `TauCeti.ModularGroup.slPresentation` uses generators s and r=st, sent to `ModularGroup.S` and `ModularGroup.R`, with relations s⁴=1 and s²=r³; `TauCeti.ModularGroup.slLift` is its universal property. Use this existing presentation to construct the homomorphism to the projective linear group of ℂ^(SimpleClasses C), with s↦S/sqrt(dim C) and t↦T. Verify the two presentation relations on these projective matrix classes. A projective representation need not factor through PSL₂ because the dual permutation need not be scalar; no canonical linear lift or congruence-kernel theorem is asserted.
+For modular C, prove (ST)^3=τ₋S² and S⁴=dim(C)²I, using the inverse-twist convention. The presentation is SL₂(ℤ)=⟨s,t | (st)³=s², s⁴=1⟩ ([EGNO] (8.63)). Its native realization `TauCeti.ModularGroup.slPresentation` uses generators s and r=st, sent to `ModularGroup.S` and `TauCeti.ModularGroup.R`, with relations s⁴=1 and s²=r³; `TauCeti.ModularGroup.slLift` is its universal property. Use this existing presentation to construct the homomorphism to the projective linear group of ℂ^(SimpleClasses C), with s↦S/sqrt(dim C) and t↦T. Verify the two presentation relations on these projective matrix classes. A projective representation need not factor through PSL₂ because the dual permutation need not be scalar; no canonical linear lift or congruence-kernel theorem is asserted.
 
 Source: [EGNO] Theorem 8.16.1 and presentation (8.63).
 
@@ -276,8 +276,10 @@ bounds. `TauCeti.exists_leftTrace_comp_ne_zero` and
 These are separate from the centre FP square, Müger transparency and
 S-matrix invertibility. Use the actual matrix,
 trace, finite simple-family and group-presentation APIs.
-`TauCeti.leftDim_ne_zero_of_surjective`, recorded in PivotalSpherical §6.1,
-supplies the simple-dimension nonvanishing used in §1.1.
+`TauCeti.leftDim_ne_zero_of_surjective` in
+`TauCeti/CategoryTheory/Monoidal/Pivotal/Nondegenerate.lean` realizes at the
+pinned library the simple-dimension nonvanishing stated by
+PivotalSpherical §6.1 and used in §1.1.
 `TauCeti.ModularGroup.slPresentation` and `TauCeti.ModularGroup.slLift`
 supply the presentation and universal property used in §3.2.
 
