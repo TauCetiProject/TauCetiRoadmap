@@ -34,21 +34,32 @@ not declared here:
   syntax and derivations);
 - IVT, uniform continuity, boundedness, and Extreme Value Theorem (§§3.2, 3.4: lacking coded
   continuous functions);
-- compositional product/finite-iteration reducibilities, `IPHP`, `PART`, `D²_k`, and the
-  Jockusch–Stephan `COH` characterization (§§0.2, 1.2, 1.4).
+- finite-iteration reducibilities, `IPHP`, `PART`, `D²_k`, and the Jockusch–Stephan `COH`
+  characterization (§§0.2, 1.2, 1.4).
 
 All internal definitions are universe-polymorphic over `SecondOrder.Model N` (`N : Type w`,
 `[L2.Structure N]`), `SecondOrder.CodedSet`, `SecondOrder.CodedReal`, and
 `SecondOrder.CodedRealSeq`, `[M ⊨ RCA0]`, `M ⊨ T`, with coded algebraic carriers
-(`CodedCommRing`, `CodedField`, `CodedVectorSpace`). Layer 0 defines instance–solution problems on
-`Set (Set ℕ)` and the five reducibilities (`≤_c`, `≤_sc`, `≤_W`, `≤_sW`, `≤_ω`) over
-`TauCeti.Oracle.Single.Code`.
+(`CodedCommRing`, `CodedField`, `CodedVectorSpace`, `CodedField.IsCodedRatField`, and
+`ModelsRatVectorSpaceBasis`). Layer 0 defines instance–solution problems on `Set (Set ℕ)`, the
+compositional product (`Problem.compProd`, `encodeCompProdInst`), and the five reducibilities
+(`≤_c`, `≤_sc`, `≤_W`, `≤_sW`, `≤_ω`) over `TauCeti.Oracle.Single.Code`, including
+`KL ≡_sW WKL * TJ`. Layer 1 pairs non-entailments with explicit `ω`-model witnesses
+(`not_modelsProblem_rec_rt2_2`, `exists_turingIdeal_models_rt2_not_jump`) and external↔internal
+`omegaModel` bridges (`modelsProblem_*_iff_models*`), feeding Layer 4's `WKL`/`COH` and
+`Id <_ω RT²₂ <_ω TJ` `ω`-model separations.
 
 References:
 - [S] S. G. Simpson, *Subsystems of Second Order Arithmetic*, 2nd ed., Cambridge University Press,
   2009.
 - [DM] D. D. Dzhafarov and C. Mummert, *Reverse Mathematics: Problems, Reductions, and Proofs*,
   Springer, 2022.
+- [BGM] V. Brattka, G. Gherardi, and A. Marcone, "The Bolzano–Weierstrass theorem is the jump of
+  Weak König's Lemma", *Ann. Pure Appl. Logic* 163 (2012), 623–655.
+- [BP] V. Brattka and A. Pauly, "On the algebraic structure of Weihrauch degrees", *Log. Methods
+  Comput. Sci.* 14 (2018), no. 4, 4:1–4:36.
+- [BGP] V. Brattka, G. Gherardi, and A. Pauly, "Weihrauch complexity in computable analysis", in
+  *Handbook of Computability and Complexity in Analysis*, Springer, 2021, 367–417.
 -/
 
 @[expose] public section
@@ -252,26 +263,54 @@ abbrev OmegaModelEquivalent (P Q : Problem) : Prop :=
 @[inherit_doc] scoped infix:50 " ≤_ω " => OmegaModelReducible
 @[inherit_doc] scoped infix:50 " ≡_ω " => OmegaModelEquivalent
 
-/-- The Turing jump is strongly Weihrauch reducible to König's lemma [DM, Prop. 3.6.10]. -/
+/-- Encode a compositional-product instance `(Z, U, e)` as `(Z ⊕ U) ⊕ {e.encodeCode}`. -/
+def encodeCompProdInst (Z U : Set ℕ) (e : TauCeti.Oracle.Single.Code) : Set ℕ :=
+  (Z.join U).join {e.encodeCode}
+
+/-- Compositional product `Q * P` of two problems, carrying an auxiliary oracle `Z` so the
+second query `Φ_e(Z ⊕ U ⊕ Y)` retains the original input and returning both answers `Y ⊕ V`
+(cf. [DM, Def. 4.5.7, Def. 4.5.11]; [BP]). -/
+def Problem.compProd (Q P : Problem) : Problem :=
+  Problem.of
+    { X | ∃ (Z U : Set ℕ) (e : TauCeti.Oracle.Single.Code),
+        X = encodeCompProdInst Z U e ∧ U ∈ P.instances ∧
+        ∀ Y ∈ P.solutions U, ∃ W ∈ Q.instances,
+          ComputesCharFun ((Z.join U).join Y).oracle e W }
+    fun X =>
+      { S | ∃ (Z U : Set ℕ) (e : TauCeti.Oracle.Single.Code),
+          X = encodeCompProdInst Z U e ∧ U ∈ P.instances ∧
+          (∀ Y ∈ P.solutions U, ∃ W ∈ Q.instances,
+            ComputesCharFun ((Z.join U).join Y).oracle e W) ∧
+          ∃ Y ∈ P.solutions U, ∃ W ∈ Q.instances,
+            ComputesCharFun ((Z.join U).join Y).oracle e W ∧
+            ∃ V ∈ Q.solutions W, S = Y.join V }
+
+/-- Multiplicative notation `Q * P` for `Problem.compProd Q P`. -/
+instance : Mul Problem := ⟨Problem.compProd⟩
+
+/-- The Turing jump is strongly Weihrauch reducible to König's lemma
+[DM, Prop. 3.6.10; cf. S, III.7.2(3)]. -/
 theorem tj_strongWeihrauchReducible_kl : Problem.tj ≤_sW Problem.kl := by
   sorry
 
-/-- König's lemma is not computably reducible to the Turing jump [DM, Prop. 4.2.9]. -/
+/-- Exact strong Weihrauch degree of König's lemma: `KL ≡_sW WKL * TJ` [BGM; BGP]. -/
+theorem kl_strongWeihrauchEquivalent_wkl_compProd_tj :
+    Problem.kl ≡_sW Problem.wkl * Problem.tj := by
+  sorry
+
+/-- König's lemma is not computably reducible to the Turing jump (via a computable finitely
+branching tree with no `∅'`-computable path, or `KL ≡_sW WKL * TJ`). -/
 theorem kl_not_computableReducible_tj : ¬ (Problem.kl ≤_c Problem.tj) := by
   sorry
 
-/-- König's lemma and the Turing jump are `ω`-model equivalent [DM, Prop. 4.6.8]. -/
+/-- König's lemma and the Turing jump are `ω`-model equivalent: in every jump ideal, `T''`
+computes the leftmost extendible path of a finitely branching tree `T`. -/
 theorem kl_omegaModelEquivalent_tj : Problem.kl ≡_ω Problem.tj := by
   sorry
 
 /-- Weak König's lemma is not computably reducible to cohesiveness [DM, Cor. 4.2.7]. -/
 theorem wkl_not_computableReducible_coh :
     ¬ (Problem.wkl ≤_c Problem.coh) := by
-  sorry
-
-/-- Cohesiveness is not `ω`-model reducible to Weak König's lemma [DM, Cor. 4.5.6]. -/
-theorem coh_not_omegaModelReducible_wkl :
-    ¬ (Problem.coh ≤_ω Problem.wkl) := by
   sorry
 
 /-- `RT¹_k` is computably reducible to `RT¹_j` for all `j, k ≥ 1` [DM, Prop. 4.2.10]. -/
@@ -345,6 +384,40 @@ def ModelsCOH (M : Model N) : Prop :=
 
 end Combinatorics
 
+section OmegaModelBridges
+
+open scoped L2
+
+/-- External `Problem.kl` satisfaction in a Turing ideal `S` agrees with internal `ModelsKL` in
+`omegaModel S`. -/
+theorem modelsProblem_kl_iff_modelsKL {S : Set (Set ℕ)} (hS : IsTuringIdeal S) :
+    ModelsProblem S Problem.kl ↔ ModelsKL (omegaModel S hS.nonempty) := by
+  sorry
+
+/-- External `Problem.rt n k` satisfaction in a Turing ideal `S` agrees with internal `ModelsRT`
+in `omegaModel S` for standard `n, k ≥ 1`. -/
+theorem modelsProblem_rt_iff_modelsRT {S : Set (Set ℕ)} (hS : IsTuringIdeal S) {n k : ℕ}
+    (hn : 1 ≤ n) (hk : 1 ≤ k) :
+    ModelsProblem S (Problem.rt n k) ↔
+      ModelsRT (omegaModel S hS.nonempty) (L2.numOfNat n) (L2.numOfNat k) := by
+  sorry
+
+/-- External `Problem.srt2 k` satisfaction in a Turing ideal `S` agrees with internal
+`ModelsSRT2` in `omegaModel S` for standard `k ≥ 1`. -/
+theorem modelsProblem_srt2_iff_modelsSRT2 {S : Set (Set ℕ)} (hS : IsTuringIdeal S) {k : ℕ}
+    (hk : 1 ≤ k) :
+    ModelsProblem S (Problem.srt2 k) ↔
+      ModelsSRT2 (omegaModel S hS.nonempty) (L2.numOfNat k) := by
+  sorry
+
+/-- External `Problem.coh` satisfaction in a Turing ideal `S` agrees with internal `ModelsCOH`
+in `omegaModel S`. -/
+theorem modelsProblem_coh_iff_modelsCOH {S : Set (Set ℕ)} (hS : IsTuringIdeal S) :
+    ModelsProblem S Problem.coh ↔ ModelsCOH (omegaModel S hS.nonempty) := by
+  sorry
+
+end OmegaModelBridges
+
 /-- `RCA₀ ⊢ KL ↔ ACA₀` [S, Thm. III.7.2]. -/
 theorem modelsKL_iff_models_ACA0 {N : Type w} [L2.Structure N] {M : SecondOrder.Model N}
     [M ⊨ RCA0] : ModelsKL M ↔ M ⊨ ACA0 := by
@@ -377,6 +450,11 @@ theorem modelsRT2_iff_modelsSRT2_and_COH {N : Type w} [L2.Structure N] {M : Seco
     ModelsRT M (L2.numOfNat 2) k ↔ ModelsSRT2 M k ∧ ModelsCOH M := by
   sorry
 
+/-- **Jockusch's `ω`-model witness**: `REC` does not satisfy `RT²₂`
+[DM, Thm. 8.2.2, Cor. 8.2.3]. -/
+theorem not_modelsProblem_rec_rt2_2 : ¬ ModelsProblem REC (Problem.rt 2 2) := by
+  sorry
+
 /-- `RCA₀ ⊬ RT²₂` (via Jockusch's diagonalization) [DM, Cor. 8.2.3]. -/
 theorem not_RCA0_entails_RT2_2 :
     ¬ ∀ (N : Type) [L2.Structure N] (M : SecondOrder.Model N),
@@ -386,6 +464,13 @@ theorem not_RCA0_entails_RT2_2 :
 /-- **Seetapun's theorem**: `RT²_k` admits cone avoidance (`k ≥ 1`) [DM, Thm. 8.3.1]. -/
 theorem rt2_admits_cone_avoidance {k : ℕ} (hk : 1 ≤ k) :
     (Problem.rt 2 k).AdmitsConeAvoidance := by
+  sorry
+
+/-- **Seetapun's `ω`-model witness**: there is a Turing ideal omitting `∅'` that satisfies
+`RT²_k` for all standard `k ≥ 1` simultaneously [DM, Thm. 8.3.1, Cor. 8.3.2, §§4.6.12–4.6.14]. -/
+theorem exists_turingIdeal_models_rt2_not_jump :
+    ∃ S : Set (Set ℕ), IsTuringIdeal S ∧ (∅ : Set ℕ).jump ∉ S ∧
+      ∀ k : ℕ, 1 ≤ k → ModelsProblem S (Problem.rt 2 k) := by
   sorry
 
 /-- Over `RCA₀`, `∀ k, RT²_k` does not entail `ACA₀` [DM, Cor. 8.3.2]. -/
@@ -472,6 +557,25 @@ end CodedCommRing
 structure CodedField {N : Type w} [L2.Structure N] (M : Model N) extends CodedCommRing M where
   inv_exists : ∀ {x}, x ∈ carrier → x ≠ zero → ∃ y ∈ carrier, mul x y = one
 
+/-- `K : CodedField M` is the canonical coded rational field `ℚ` of `M`, whose carrier is
+`L2.IsCodedRat` and whose `0, 1, +, -, ·` agree with signed rational arithmetic `L2.RatEq`
+[S, II.4.2, III.4.3]. -/
+def CodedField.IsCodedRatField {N : Type w} [L2.Structure N] {M : Model N}
+    (K : CodedField M) : Prop :=
+  (∀ q : N, q ∈ K.carrier ↔ L2.IsCodedRat q) ∧
+  (∀ a b d : N, L2.RatRep K.zero a b d → L2.RatEq a b d L2.zero L2.zero L2.one) ∧
+  (∀ a b d : N, L2.RatRep K.one a b d → L2.RatEq a b d L2.one L2.zero L2.one) ∧
+  (∀ q₁ q₂ a₁ b₁ d₁ a₂ b₂ d₂ a₃ b₃ d₃ : N, q₁ ∈ K.carrier → q₂ ∈ K.carrier →
+    L2.RatRep q₁ a₁ b₁ d₁ → L2.RatRep q₂ a₂ b₂ d₂ → L2.RatRep (K.add q₁ q₂) a₃ b₃ d₃ →
+    L2.RatEq a₃ b₃ d₃ (L2.add (L2.mul a₁ d₂) (L2.mul a₂ d₁))
+      (L2.add (L2.mul b₁ d₂) (L2.mul b₂ d₁)) (L2.mul d₁ d₂)) ∧
+  (∀ q a b d a' b' d' : N, q ∈ K.carrier →
+    L2.RatRep q a b d → L2.RatRep (K.neg q) a' b' d' → L2.RatEq a' b' d' b a d) ∧
+  (∀ q₁ q₂ a₁ b₁ d₁ a₂ b₂ d₂ a₃ b₃ d₃ : N, q₁ ∈ K.carrier → q₂ ∈ K.carrier →
+    L2.RatRep q₁ a₁ b₁ d₁ → L2.RatRep q₂ a₂ b₂ d₂ → L2.RatRep (K.mul q₁ q₂) a₃ b₃ d₃ →
+    L2.RatEq a₃ b₃ d₃ (L2.add (L2.mul a₁ a₂) (L2.mul b₁ b₂))
+      (L2.add (L2.mul a₁ b₂) (L2.mul b₁ a₂)) (L2.mul d₁ d₂))
+
 /-- A coded countable vector space over a coded field `K` in `M` [S, Def. III.4.1]. -/
 structure CodedVectorSpace {N : Type w} [L2.Structure N] {M : Model N}
     (K : CodedField M) where
@@ -553,6 +657,11 @@ def ModelsIntegralDomainMaximalIdeal (M : Model N) : Prop :=
 def ModelsVectorSpaceBasis (M : Model N) : Prop :=
   ∀ (K : CodedField M) (V : CodedVectorSpace K), ∃ E : CodedSet M, V.IsBasis E
 
+/-- Every coded vector space over the coded rationals `ℚ` in `M` has a basis [S, III.4.3]. -/
+def ModelsRatVectorSpaceBasis (M : Model N) : Prop :=
+  ∀ (K : CodedField M), K.IsCodedRatField →
+    ∀ (V : CodedVectorSpace K), ∃ E : CodedSet M, V.IsBasis E
+
 end Algebra
 
 /-- `RCA₀ ⊢ WKL₀ ↔` every countable commutative ring has a prime ideal [S, Thm. IV.6.4]. -/
@@ -577,6 +686,13 @@ theorem modelsIntegralDomainMaximalIdeal_iff_models_ACA0 {N : Type w} [L2.Struct
 theorem modelsVectorSpaceBasis_iff_models_ACA0 {N : Type w} [L2.Structure N]
     {M : SecondOrder.Model N} [M ⊨ RCA0] :
     ModelsVectorSpaceBasis M ↔ M ⊨ ACA0 := by
+  sorry
+
+/-- `RCA₀ ⊢ ACA₀ ↔` every countable vector space over the coded rationals `ℚ` has a basis
+[S, Thm. III.4.3]. -/
+theorem modelsRatVectorSpaceBasis_iff_models_ACA0 {N : Type w} [L2.Structure N]
+    {M : SecondOrder.Model N} [M ⊨ RCA0] :
+    ModelsRatVectorSpaceBasis M ↔ M ⊨ ACA0 := by
   sorry
 
 /-! ## Layer 3 (§§3.1, 3.3): Monotone convergence, Bolzano–Weierstrass, and Heine–Borel -/
@@ -632,6 +748,16 @@ theorem modelsHeineBorel_iff_models_WKL0 {N : Type w} [L2.Structure N] {M : Seco
   sorry
 
 /-! ## Layer 4: Zoo separations -/
+
+/-- Weak König's lemma is not `ω`-model reducible to cohesiveness (via PA avoidance of `COH`)
+[DM, Prop. 8.6.3, Cor. 4.6.15]. -/
+theorem wkl_not_omegaModelReducible_coh : ¬ (Problem.wkl ≤_ω Problem.coh) := by
+  sorry
+
+/-- Cohesiveness is not `ω`-model reducible to Weak König's lemma (via a low Scott set
+`exists_low_scottSet` and universal `COH` instances) [DM, Thm. 8.4.13, Cor. 8.4.14]. -/
+theorem coh_not_omegaModelReducible_wkl : ¬ (Problem.coh ≤_ω Problem.wkl) := by
+  sorry
 
 /-- Strict `ω`-model / zoo separations below `ACA₀`: `Id <_ω WKL <_ω TJ` and
 `Id <_ω RT²₂ <_ω TJ` [DM, §§4.6, 8.2–8.3, 9.12]. -/
