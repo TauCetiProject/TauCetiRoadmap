@@ -1147,9 +1147,9 @@ Layers 0–3; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.2–R07.3.3 
 
 Let k be perfect, K/W(k)[1/p] finite totally ramified, and L a crystalline Z_p-lattice with invariant tensors cutting out a reductive group over Z_p. Their images cut out a reductive group on the imported module 𝔐(L) for every such k. A tensor-preserving frame L⊗𝔖≅𝔐(L) exists if k is separably closed, or if k is finite and the integral group is connected. These additional residue-field hypotheses also accompany the resulting integral W-frame; they are not needed just for reductivity. (Kisin17, Theorem 1.1.4 and Corollary 1.1.7, pp.7–8; Kisin17 line 295).
 
-A proof can proceed as follows. Use the imported crystalline-lattice functor and integral reductive tensor-descent theorem. Trivialize its reductive torsor by strict henselianity in the first case and the finite-field connected-group vanishing in the second. Compare φ*𝔐/u with the contravariant crystal.
+A proof can proceed in the three steps of KP18, Lemma 3.3.5 and its proof (p.179), for the identity component G° of the integral group G, through which the Galois action ρ:Γ_K→G(Z_p) factors: in the second case G=G°, and in the first k, perfect and separably closed, is algebraically closed, so Γ_K permutes the components of G trivially, that action being crystalline with finite image and hence unramified. First, restricted to `U=Spec𝔖\{(p,u)}` the imported functor is exact and faithful: this is §4.1, whose argument uses only that k is perfect. Second, its composite with ρ is an exact tensor functor on finite free G°-representations, which the dictionary of VectorBundlesAndIsocrystals §6.7 turns into a G°-torsor on U; pushed out to G, it is the scheme of tensor-preserving isomorphisms L⊗𝔖≅𝔐(L) over U. Third, G°⊗W is the parahoric group scheme of a hyperspecial point, so this torsor extends to Spec𝔖 by parahoric purity, as in §4.3; the extension is trivial, by strict henselianity of 𝔖 in the first case and by Lang's theorem on its closed fibre and Hensel's lemma in the second, and the resulting frame over U extends through the closed point by Hartogs for finite free modules. Compare φ*𝔐/u with the contravariant crystal.
 
-*Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.16; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.25; ReductiveGroupsPartII §§RG2.3.3, RG2.3.5 and RG2.3.7; SchemeAndStackFoundations §§1.15 and 2.3; VectorBundlesAndIsocrystals §6.7, “Integral group torsors and Frobenius”.
+*Needs:* §4.1 (Exactness of the integral functor on the punctured disc); FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.16; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.25; ReductiveGroupsPartII §§RG2.3.3, RG2.3.5 and RG2.3.7; SchemeAndStackFoundations §§0.6, 1.15 and 2.3; VectorBundlesAndIsocrystals §6.7, “Integral group torsors and Frobenius”; gap:parahoric-disc-purity.
 
 
 ### 5.2 Relative evaluation of the crystalline period construction
@@ -1430,7 +1430,7 @@ For G_m and g=p acting on the linear dual Tate lattice, the specialized crystal 
 
 ### Dependencies
 
-Layers 0–4; DerivedDeRhamCohomology §PD.7; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1; CrystallineCohomology §CR.7.1; PadicHodgeTheory §5.5; GeometricSatakeAndFusion Layer GS0 §0.31; the relative-constants, perfect-residue, rational absolute-Hodge comparison and tensor-cutting contracts.
+Layers 0–4; DerivedDeRhamCohomology §PD.7; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1; CrystallineCohomology §CR.7.1; PadicHodgeTheory §5.5; GeometricSatakeAndFusion Layer GS0 §0.31; the relative-constants, perfect-residue, rational absolute-Hodge comparison, tensor-cutting and purity contracts.
 
 
 ## Layer 6: ordinary lifts and the rational centralizer action
