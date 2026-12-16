@@ -4,13 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.Analysis.Fourier.AddCircleMulti
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Analysis.Normed.Order.Lattice
 public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.Probability.IdentDistribIndep
 public import Mathlib.Probability.Process.Filtration
-public import TauCeti.Analysis.Fourier.FourierType.Basic
+public import TauCeti.Analysis.Fourier.FourierType.Torus
 public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Basic
 public import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean
 public import TauCeti.Analysis.Normed.Module.Complexification
@@ -26,7 +25,10 @@ public import TauCeti.Probability.Distributions.Rademacher.Basic
 /-!
 # Type and cotype of Banach spaces — target signatures
 
-The README is the roadmap. These signatures give proposed formulations. Open proofs mark work to do.
+The README is the specification. These signatures illustrate the proposed interfaces.
+All headline theorems can be stated with the pinned versions of Mathlib and Tau Ceti.
+Open proofs mark work to do. The proofs of `tau_le_iff`, `summing_le_iff` and `summing_diag`
+check that the proposed constants give the intended finite tests.
 The two exponents in the finite tests separate a sequence norm from a probability moment.
 We use the existing second-moment predicates through equivalences in §1.1.
 
@@ -58,13 +60,14 @@ variable {𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜]
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
 variable {Ω : Type*} [MeasurableSpace Ω]
 
+/-- The period-one circle used to sample uniform complex phases. -/
 abbrev Torus := AddCircle (1 : ℝ)
 
 /-- Law of a uniform scalar on the complex unit circle. -/
 def phaseLaw : Measure ℂ :=
   (AddCircle.haarAddCircle : Measure Torus).map (AddCircle.fourier 1)
 
-/-- The probability instance from RandomSums §1.1 for the shared phase law. -/
+/-- The phase law has mass one, as in the conventions of RandomSums. -/
 theorem phaseLaw_probability : IsProbabilityMeasure phaseLaw := by
   exact (Measure.isProbabilityMeasure_map_iff
     (AddCircle.fourier (T := (1 : ℝ)) 1).continuous.measurable.aemeasurable).2 inferInstance
@@ -125,11 +128,14 @@ end RandomSums
 section GaussianComplexification
 variable {X : Type*} [NormedAddCommGroup X]
 
+/-- The scalar Gaussian Lʳ norm for r > 0, with second moment one over either field. -/
 def gaussianMoment (𝕜 : Type*) [RCLike 𝕜] (r : ℝ) : ℝ :=
   if Module.finrank ℝ 𝕜 = 1 then
     Real.sqrt 2 * (Real.Gamma ((r + 1) / 2) / Real.sqrt Real.pi) ^ r⁻¹
   else (Real.Gamma (1 + r / 2)) ^ r⁻¹
 
+/-- The Gaussian Lᵖ norm of the pair of coordinates, normalized to preserve the norm on the real
+subspace. -/
 def gaussianPairNorm [NormedSpace ℝ X] (p : ℝ≥0∞) (z : TauCeti.Complexification X) : ℝ :=
   let γ := ProbabilityTheory.gaussianReal 0 1
   (eLpNorm (fun a : ℝ × ℝ => a.1 • z.re + a.2 • z.im) p (γ.prod γ)).toReal /
@@ -137,47 +143,33 @@ def gaussianPairNorm [NormedSpace ℝ X] (p : ℝ≥0∞) (z : TauCeti.Complexif
 
 end GaussianComplexification
 
-section FourierTests
-
-abbrev Euclid (d : ℕ) := EuclideanSpace ℝ (Fin d)
-
-abbrev FourierBound (X : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
-    (d : ℕ) (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] (A : ℝ≥0) : Prop :=
-  TauCeti.FourierBound X (Euclid d) p q A
-
-def TorusBound (X : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
-    (d : ℕ) (p q : ℝ≥0∞) (A : ℝ≥0) : Prop :=
-  ∀ f : UnitAddTorus (Fin d) → X, MemLp f p volume →
-    eLpNorm (UnitAddTorus.mFourierCoeff f) q Measure.count ≤ A * eLpNorm f p volume
-
-def LatticeBound (X : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X]
-    (d : ℕ) (p q : ℝ≥0∞) (A : ℝ≥0) : Prop :=
-  ∀ c : (Fin d → ℤ) →₀ X,
-    eLpNorm (fun t => c.sum (fun n x => UnitAddTorus.mFourier n t • x)) q volume ≤
-      A * eLpNorm c p Measure.count
-
-end FourierTests
-
 section CubeTests
 variable {E Ω : Type*} [NormedAddCommGroup E]
 
+/-- The uniform sign cube, with `true` representing +1. -/
 abbrev Cube (n : ℕ) := Fin n → Bool
 
+/-- The average of a vector-valued function over all sign choices. -/
 def cubeMean {n : ℕ} {V : Type*} [AddCommMonoid V] [Module ℝ V] (f : Cube n → V) : V :=
   (Fintype.card (Cube n) : ℝ)⁻¹ • ∑ w, f w
 
+/-- The Lᵖ norm for uniform probability on the cube, for finite p ≥ 1. -/
 def cubeNorm {n : ℕ} {V : Type*} [Norm V] (p : ℝ) (f : Cube n → V) : ℝ :=
   (cubeMean (fun w => ‖f w‖ ^ p)) ^ (1 / p)
 
+/-- An Lᵖ martingale difference sequence, tested on sets from the preceding filtration level. -/
 def LpDifferences [m : MeasurableSpace Ω] [NormedSpace ℝ E] [CompleteSpace E] (μ : Measure Ω)
     (F : Filtration ℕ m) (p : ℝ) {n : ℕ} (d : Fin n → Ω → E) : Prop :=
   ∀ i, AEStronglyMeasurable[F (i.val + 1)] (d i) μ ∧ MemLp (d i) (ENNReal.ofReal p) μ ∧
     ∀ A : Set Ω, MeasurableSet[F i.val] A → μ A < ∞ → ∫ w in A, d i w ∂μ = 0
 
+/-- The Lᵖ norm of the sum after adjoining independent signs on a separate cube. -/
 def randomNorm [MeasurableSpace Ω] (μ : Measure Ω) (p : ℝ) {n : ℕ} (d : Fin n → Ω → E) : ℝ≥0∞ :=
   eLpNorm (fun w => cubeNorm p (fun r : Cube n => ∑ i, if r i then d i w else -d i w))
     (ENNReal.ofReal p) μ
 
+/-- The randomized martingale inequality on finite probability spaces. `upper` selects the bound
+on the randomized sum. -/
 def RandomBound (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     (upper : Bool) (p : ℝ) (C : ℝ≥0) : Prop :=
   ∀ (N : ℕ) (μ : Measure (Fin N)) [IsProbabilityMeasure μ]
@@ -187,6 +179,7 @@ def RandomBound (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [Complete
     let rand := randomNorm μ p d
     if upper then rand ≤ C * plain else plain ≤ C * rand
 
+/-- The sign sum of a tuple evaluated at a vertex of the cube. -/
 def radSum {n : ℕ} (x : Fin n → E) (w : Cube n) : E := ∑ i, if w i then x i else -x i
 
 /-- The projection onto first-order Walsh characters. -/
@@ -224,9 +217,13 @@ def tau (ν : Measure 𝕜) (p s : ℝ≥0∞) := ⨆ n, typeAt X ν p s n
 /-- Uniform cotype constant for the given law and moment. -/
 def cot (ν : Measure 𝕜) (q s : ℝ≥0∞) := ⨆ n, cotypeAt X ν q s n
 
-/-- Test type on all finite tuples at a fixed probability moment. -/
-theorem tau_le_iff (hp : 1 ≤ p) (hs : 1 ≤ s) :
-    tau X ν p s ≤ A ↔ ∀ (k : ℕ) (x : Fin k → X), lawNorm ν s x ≤ A * seqNorm p x := by sorry
+omit [BorelSpace 𝕜] [IsProbabilityMeasure ν] in
+/-- The type supremum is bounded by `A` exactly when every finite tuple passes the test. -/
+theorem tau_le_iff :
+    tau X ν p s ≤ A ↔ ∀ (k : ℕ) (x : Fin k → X), lawNorm ν s x ≤ A * seqNorm p x := by
+  simp only [tau, typeAt, iSup_le_iff]
+  exact forall_congr' fun _ ↦ forall_congr' fun _ ↦
+    ENNReal.div_le_iff_le_mul (.inr ENNReal.coe_ne_top) (.inl ENNReal.ofReal_ne_top)
 
 /-- The finite moment prevents a zero cotype bound from multiplying an infinite moment. -/
 theorem cot_le_iff (hq : 1 ≤ q) (hs : 1 ≤ s) (hν : MemLp id s ν) :
@@ -239,16 +236,21 @@ theorem real_tests (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (cot E TauCeti.Probability.rademacherMeasure q 2 ≤ C ↔ TauCeti.HasCotype E q C) ∧
     (cot E (gaussianReal 0 1) q 2 ≤ C ↔ TauCeti.HasGaussianCotype E q C) := by sorry
 
+/-- An embedding into Y transfers both estimates to X at a cost of at most the distortion. -/
 theorem type_cotype_transport (hu : IsUnitLaw u) (hp : 1 ≤ p) (hq : 1 ≤ q)
     (hs : 1 ≤ s) (T : X →L[𝕜] Y) (hT : ∀ x, ‖x‖₊ ≤ A * ‖T x‖₊) :
     tau X u p s ≤ A * ‖T‖ₑ * tau Y u p s ∧ cot X u q s ≤ A * ‖T‖ₑ * cot Y u q s := by sorry
 
+/-- On a complex space, replacing phases by real signs increases either constant by at most a
+factor π/2. -/
 theorem realification (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
     (hp : 1 ≤ p) (hq : 1 ≤ q) (hs : 1 ≤ s) :
     let v := TauCeti.Probability.rademacherMeasure
     tau E phaseLaw p s ≤ tau E v p s ∧ tau E v p s ≤ ofReal (Real.pi / 2) * tau E phaseLaw p s ∧
     cot E phaseLaw q s ≤ cot E v q s ∧ cot E v q s ≤ ofReal (Real.pi / 2) * cot E phaseLaw q s := by sorry
 
+/-- With matching moments, decreasing the type exponent or increasing the cotype exponent
+preserves the bound. -/
 theorem matched_constants (hu : IsUnitLaw u) (hp : 1 ≤ p) (hp₂ : p ≤ 2) (hq : 2 ≤ q)
     (hr : r ∈ Icc 1 p) (hs : q ≤ s) :
     tau X u r r ≤ tau X u p p ∧ cot X u s s ≤ cot X u q q := by sorry
@@ -257,17 +259,21 @@ theorem matched_constants (hu : IsUnitLaw u) (hp : 1 ≤ p) (hp₂ : p ≤ 2) (h
 theorem unit_endpoints [Nontrivial X] (hu : IsUnitLaw u) :
     tau X u 1 1 = 1 ∧ cot X u ∞ 1 = 1 ∧ cot X u ∞ ∞ = 1 := by sorry
 
+/-- Type p of X gives cotype p′ of its dual with the same bound, including p = 1. -/
 theorem dual_cotype (hu : IsUnitLaw u) (hp : 1 ≤ p) (hp₂ : p ≤ 2)
     (h : p.HolderConjugate q) : cot (StrongDual 𝕜 X) u q q ≤ tau X u p p := by sorry
 
 /-! ## 1.2 Bochner and mixed norms -/
 
+/-- Passing to Lʳ(X) takes type p to min(p,r) and cotype q to max(q,r) at the indicated moments. -/
 theorem bochner_geometry (hu : IsUnitLaw u) (μ : Measure Ω)
     [Fact (1 ≤ r)] (hr : r ≠ ∞) (hp : 1 ≤ p) (hq : 1 ≤ q)
     (hs : r ≤ s) (hf : s ≠ ∞) {t : ℝ≥0∞} (ht : 1 ≤ t) (htr : t ≤ r) :
     tau (Lp X r μ) u (min p r) s ≤ tau X u p s ∧
     cot (Lp X r μ) u (max q r) t ≤ cot X u q t := by sorry
 
+/-- At moment r, infinite-dimensional scalar Lʳ has the scalar constants in the admissible
+ranges and infinite constants outside them. -/
 theorem scalar_lp_constants (hu : IsUnitLaw u) (μ : Measure Ω) [Fact (1 ≤ r)]
     (hr : r ≠ ∞) (hμ : ¬FiniteDimensional 𝕜 (Lp 𝕜 r μ)) (hp : 1 ≤ p) (hq : 1 ≤ q) :
     tau (Lp 𝕜 r μ) u p r = (if p ≤ min r 2 then tau 𝕜 u p r else ∞) ∧
@@ -285,14 +291,19 @@ def ContainsBlocks (𝕜 E : Type*) [RCLike 𝕜] [NormedAddCommGroup E] [Normed
     (p : ℝ≥0∞) [Fact (1 ≤ p)] (D : ℝ) :=
   ∀ n : ℕ, Embeds 𝕜 (PiLp p (fun _ : Fin n ↦ 𝕜)) E D
 
+/-- Sign patterns embed real ℓ¹ isometrically into ℓ∞. A grid of J phases gives complex
+distortion at most sec(π/J). -/
 theorem phase_grid (n J : ℕ) (hJ : 3 ≤ J) :
     Embeds ℝ (PiLp 1 (fun _ : Fin (n+1) ↦ ℝ)) (Fin (2^n) → ℝ) 1 ∧
     Embeds ℂ (PiLp 1 (fun _ : Fin (n+1) ↦ ℂ)) (Fin (J^n) → ℂ)
       (Real.cos (Real.pi / J))⁻¹ := by sorry
 
+/-- Every finite-dimensional space embeds into a finite ℓ∞ space with distortion arbitrarily
+close to one. -/
 theorem finite_net [FiniteDimensional 𝕜 X] {D : ℝ} (hD : 1 < D) :
     ∃ k : ℕ, Embeds 𝕜 X (Fin k → 𝕜) D := by sorry
 
+/-- Compute type on ℓ¹ₙ and cotype on ℓ∞ₙ and bound the type constant of ℓ∞ₙ on both sides. -/
 theorem block_constants (hu : IsUnitLaw u) (hn : 0 < n) (hp : 1 ≤ p) (hp₂ : p ≤ 2)
     (hq : 2 ≤ q) :
     let E := PiLp 1 (fun _ : Fin n ↦ 𝕜)
@@ -305,6 +316,8 @@ theorem block_constants (hu : IsUnitLaw u) (hn : 0 < n) (hp : 1 ≤ p) (hp₂ : 
 
 /-! ## 1.4 Symmetric summands and a preliminary converse -/
 
+/-- Type p bounds the p-moment of a sum of independent symmetric vectors by the ℓᵖ norm of their
+p-moments. -/
 theorem independent_type [MeasurableSpace X] [BorelSpace X]
     (hu : IsUnitLaw u) (μ : Measure Ω) [IsProbabilityMeasure μ] (z : Fin n → Ω → X)
     (hi : iIndepFun z μ) (hz : ∀ i, SymmetricLaw 𝕜 μ (z i))
@@ -312,6 +325,8 @@ theorem independent_type [MeasurableSpace X] [BorelSpace X]
     eLpNorm (fun w ↦ ∑ i, z i w) p μ ≤
       tau X u p p * seqNorm p (fun i ↦ (eLpNorm (z i) p μ).toReal) := by sorry
 
+/-- For independent symmetric summands, cotype q bounds the ℓ^q norm of the individual L^q norms
+by the L^q norm of the sum. -/
 theorem independent_cotype [MeasurableSpace X] [BorelSpace X]
     (hu : IsUnitLaw u) (μ : Measure Ω) [IsProbabilityMeasure μ] (z : Fin n → Ω → X)
     (hi : iIndepFun z μ) (hz : ∀ i, SymmetricLaw 𝕜 μ (z i))
@@ -319,16 +334,22 @@ theorem independent_cotype [MeasurableSpace X] [BorelSpace X]
     seqNorm q (fun i ↦ (eLpNorm (z i) q μ).toReal) ≤
       cot X u q q * eLpNorm (fun w ↦ ∑ i, z i w) q μ := by sorry
 
+/-- Compare type for symmetric coefficients with unit type using the first and p-th moments of
+the law. -/
 theorem symmetric_law (hu : IsUnitLaw u) (hν : SymmetricLaw 𝕜 ν id)
     (hp : 1 ≤ p) (hp₂ : p ≤ 2) (hm : MemLp id p ν)
     (hn : 0 < eLpNorm id 1 ν) :
     eLpNorm id 1 ν * tau X u p p ≤ tau X ν p p ∧
     tau X ν p p ≤ eLpNorm id p ν * tau X u p p := by sorry
 
+/-- The cotype constant for a symmetric law times its scalar L^q norm is bounded by the unit
+cotype constant. -/
 theorem symmetric_cotype (hu : IsUnitLaw u) (hν : SymmetricLaw 𝕜 ν id)
     (hq : 2 ≤ q) (hm : MemLp id q ν) (hn : 0 < eLpNorm id 1 ν) :
     eLpNorm id q ν * cot X ν q q ≤ cot X u q q := by sorry
 
+/-- One higher moment of the symmetric law recovers unit cotype at any prescribed larger
+exponent. -/
 theorem larger_cotype (hu : IsUnitLaw u) (hν : SymmetricLaw 𝕜 ν id)
     {a b : ℝ} (ha : 2 ≤ a) (hb : a < b)
     (hm : MemLp id (ofReal (3*b*a/(b-a))) ν) (hn : 0 < eLpNorm id 1 ν) :
@@ -345,20 +366,28 @@ def summing (q p : ℝ≥0∞) [Fact (1 ≤ p)] (T : X →L[𝕜] Y) :=
   ⨆ (k : ℕ) (x : Fin k → X), seqNorm q (T ∘ x) / ofReal (TauCeti.weakLpNorm (𝕜 := 𝕜) p x)
 
 omit [MeasurableSpace 𝕜] [BorelSpace 𝕜] in
+/-- At equal exponents the two-index constant agrees with Tau Ceti’s absolutely summing norm. -/
 theorem summing_diag [Fact (1 ≤ p)] (T : X →L[𝕜] Y) :
     summing p p T = T.summingENorm p := by
   simp only [summing, ContinuousLinearMap.summingENorm_def, seqNorm, Function.comp_def,
     ofReal_norm]
 
-theorem summing_le_iff [Fact (1 ≤ p)] (hq : 1 ≤ q) (T : X →L[𝕜] Y) :
+omit [MeasurableSpace 𝕜] [BorelSpace 𝕜] in
+/-- The summing supremum is bounded by `A` exactly when every finite tuple passes the weak ℓᵖ test. -/
+theorem summing_le_iff [Fact (1 ≤ p)] (T : X →L[𝕜] Y) :
     summing q p T ≤ A ↔ ∀ (k : ℕ) (x : Fin k → X),
-      seqNorm q (T ∘ x) ≤ A * ofReal (TauCeti.weakLpNorm (𝕜 := 𝕜) p x) := by sorry
+      seqNorm q (T ∘ x) ≤ A * ofReal (TauCeti.weakLpNorm (𝕜 := 𝕜) p x) := by
+  simp only [summing, iSup_le_iff]
+  exact forall_congr' fun _ ↦ forall_congr' fun _ ↦
+    ENNReal.div_le_iff_le_mul (.inr ENNReal.coe_ne_top) (.inl ENNReal.ofReal_ne_top)
 
+/-- Precomposition and postcomposition cost at most the product of the two operator norms. -/
 theorem summing_comp [Fact (1 ≤ p)] (hq : 1 ≤ q)
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     (T : X →L[𝕜] Y) (R : E →L[𝕜] X) (S : Y →L[𝕜] F) :
     summing q p (S.comp (T.comp R)) ≤ ‖S‖ₑ * summing q p T * ‖R‖ₑ := by sorry
 
+/-- Cotype q of the range makes every bounded operator into it (q,1)-summing. -/
 theorem summing_of_cotype (hu : IsUnitLaw u) (hq : 2 ≤ q) (hf : q ≠ ∞)
     (T : X →L[𝕜] Y) : summing q 1 T ≤ cot Y u q q * ‖T‖ₑ := by sorry
 
@@ -394,6 +423,8 @@ theorem lorentz_one_add_le {F : Type*} [TopologicalSpace F] [ESeminormedAddMonoi
 def lorentzEmbeddingConstant (a b : ℝ) : ℝ :=
   (a * (b - 1) / (b - a)) ^ (1 - 1 / b) / a
 
+/-- On a probability space the normalized Lorentz (a,1) norm is controlled by the Lᵇ norm for b
+> a. -/
 theorem lorentz_one_le_lp {F : Type*} [TopologicalSpace F] [ContinuousENorm F]
     (μ : Measure Ω) [IsProbabilityMeasure μ] {a b : ℝ} (ha : 1 ≤ a) (hb : a < b)
     (f : Ω → F) (hf : AEStronglyMeasurable f μ) :
@@ -408,16 +439,22 @@ theorem lorentz_one_le_lp_sharp {a b : ℝ} (ha : 1 ≤ a) (hb : a < b) :
 
 variable [MeasurableSpace K] [BorelSpace K]
 
+/-- Pisier’s domination theorem for (a,1)-summing operators on C(K), with a regular probability
+measure. -/
 theorem pisier_domination (T : C(K, 𝕜) →L[𝕜] X) {a : ℝ} (ha : 1 ≤ a)
     (hT : summing (ofReal a) 1 T ≤ A) :
     ∃ μ : Measure K, IsProbabilityMeasure μ ∧ μ.Regular ∧
     ∀ x : C(K, 𝕜), ‖T x‖ₑ ≤ ofReal (a ^ (1/a)) * A * tailIntegral μ a x := by sorry
 
+/-- For a fixed measure and constant, Lorentz domination is equivalent to the mixed L¹ and
+supremum estimate. -/
 theorem mixed_iff_lorentz (T : C(K, 𝕜) →L[𝕜] X) {a : ℝ} (ha : 1 ≤ a)
     (μ : Measure K) [IsProbabilityMeasure μ] [μ.Regular] (C₀ : ℝ≥0) :
     (∀ x : C(K, 𝕜), ‖T x‖ₑ ≤ C₀ * tailIntegral μ a x) ↔
     (∀ x : C(K, 𝕜), ‖T x‖ₑ ≤ C₀ * eLpNorm x 1 μ ^ (1/a) * ‖x‖ₑ ^ (1 - 1/a)) := by sorry
 
+/-- Domination by the normalized Lorentz (a,1) norm implies the (a,1)-summing estimate with the
+same bound. -/
 theorem summing_of_domination (T : C(K, 𝕜) →L[𝕜] X) {a : ℝ} (ha : 1 ≤ a)
     (μ : Measure K) [IsProbabilityMeasure μ] (h : ∀ x : C(K, 𝕜), ‖T x‖ₑ ≤ A * tailIntegral μ a x) :
     summing (ofReal a) 1 T ≤ A := by sorry
@@ -444,6 +481,7 @@ theorem lorentz_factorization [CompleteSpace X] (T : C(K, 𝕜) →L[𝕜] X)
         (∀ v, ‖S v‖ₑ ≤ A * tailIntegral μ a v.val) ∧
         ∀ v : L, ∀ ε : ℝ≥0∞, 0 < ε → ∃ x, tailIntegral μ a (v - J x).val < ε := by sorry
 
+/-- Extend a dominated operator from C(K) to Lᵇ with the sharp Lorentz embedding factor. -/
 theorem lorentz_extension [CompleteSpace X] (T : C(K, 𝕜) →L[𝕜] X)
     {a b : ℝ} (ha : 1 ≤ a) (hb : a < b) [Fact (1 ≤ ofReal b)]
     (μ : Measure K) [IsProbabilityMeasure μ] [μ.Regular]
@@ -454,9 +492,11 @@ end Summing
 
 /-! ## 2.3 Function coefficients -/
 
+/-- Integrate the a-th root of the largest coefficient tail at each threshold. -/
 def jointTail (μ : Measure Ω) (a : ℝ) (f : Fin n → Ω → 𝕜) : ℝ≥0∞ :=
   ∫⁻ t in Ioi (0 : ℝ), (⨆ i, μ {w | t < ‖f i w‖}) ^ (1 / a)
 
+/-- At a fixed sample point, take the q-moment norm of the unit sum with the sampled weights. -/
 def weightedMoment (u : Measure 𝕜) (q : ℝ≥0∞) (f : Fin n → Ω → 𝕜) (x : Fin n → X) (w : Ω) :=
   (lawNorm u q (fun i ↦ f i w • x i)).toReal
 
@@ -475,6 +515,8 @@ theorem coefficient_lp (hu : IsUnitLaw u) (μ : Measure Ω) {a b : ℝ} (ha : 2 
       A * ofReal (a ^ (1/a) * lorentzEmbeddingConstant a b) * (⨆ i, eLpNorm (f i) (ofReal b) μ) *
         lawNorm u (ofReal a) x := by sorry
 
+/-- Testing the coefficient estimate on disjoint sets of equal positive finite measure recovers
+cotype a. -/
 theorem cotype_of_disjoint_tests (hu : IsUnitLaw u) (μ : Measure Ω) {a : ℝ} (ha : 2 ≤ a)
     (hμ : ∀ k : ℕ, ∃ (s : Fin k → Set Ω) (b : ℝ≥0∞), 0 < b ∧ b < ∞ ∧
       Pairwise (fun i j ↦ Disjoint (s i) (s j)) ∧ ∀ i, MeasurableSet (s i) ∧ μ (s i) = b)
@@ -485,6 +527,7 @@ theorem cotype_of_disjoint_tests (hu : IsUnitLaw u) (μ : Measure Ω) {a : ℝ} 
 
 /-! ## 2.4 Changing the law without changing the cotype -/
 
+/-- The scalar law has finite moments of every positive finite order. -/
 def AllMoments (ν : Measure 𝕜) := ∀ t : ℝ, 0 < t → MemLp id (ofReal t) ν
 
 /-- The first comparison uses just one higher moment. -/
@@ -495,6 +538,8 @@ theorem sixfold_moment (hu : IsUnitLaw u) (hs : SymmetricLaw 𝕜 ν id)
     ∀ C : ℝ≥0, cot X ν b b ≤ C → ∀ (k : ℕ) (x : Fin k → X),
       lawNorm ν b x ≤ 24 * C * eLpNorm id (ofReal (6*a)) ν ^ 2 * lawNorm u b x := by sorry
 
+/-- For a symmetric law with all moments, compare its sums with unit sums using the better of
+two upper bounds. -/
 theorem comparable_law [Nontrivial X] (hu : IsUnitLaw u) (hs : SymmetricLaw 𝕜 ν id)
     (hm : AllMoments ν) (hn : 0 < eLpNorm id 1 ν) {a : ℝ} (ha : 2 ≤ a)
     (h : cot X ν (ofReal a) (ofReal a) ≤ A) (x : Fin n → X) :
@@ -503,6 +548,8 @@ theorem comparable_law [Nontrivial X] (hu : IsUnitLaw u) (hs : SymmetricLaw 𝕜
     lawNorm ν (ofReal a) x ≤ min (24 * A * M ^ 2)
       (6 * eLpNorm id (ofReal (4*a * Real.log (32*A*M.toReal))) ν) * lawNorm u (ofReal a) x := by sorry
 
+/-- The comparison of Gaussian sums with unit sums grows at most as the square root of the
+logarithm of the Gaussian cotype bound at fixed exponent. -/
 theorem gaussian_comparison (hu : IsUnitLaw u) (hg : IsStandardGaussianLaw g)
     {a : ℝ} (ha : 2 ≤ a) (h : cot X g (ofReal a) (ofReal a) ≤ A) (x : Fin n → X) :
     lawNorm g (ofReal a) x ≤ ofReal (12 * Real.sqrt (a * Real.log (80 * Real.sqrt a * A))) *
@@ -530,6 +577,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Lattice E]
 def LatticePower {ι : Type*} [Fintype ι] (a : ℝ) (x : ι → E) (y : E) :=
   IsLUB {v | ∃ b : ι → ℝ, seqNorm (if a = 1 then ∞ else ofReal (a/(a-1))) b ≤ 1 ∧ v = ∑ i, b i • x i} y
 
+/-- Every finite family in a real Banach lattice has a unique lattice ℓᵃ sum for 1 ≤ a < ∞. -/
 theorem exists_latticePower {ι : Type*} [Fintype ι] {a : ℝ} (ha : 1 ≤ a) (x : ι → E) :
     ∃! y, LatticePower a x y := by sorry
 
@@ -542,17 +590,22 @@ theorem continuousMap_latticePower {ι : Type*} [Fintype ι] {a : ℝ} (ha : 1 �
     (hg : ∀ t, g t = ‖WithLp.toLp (ofReal a) (fun i ↦ f i t)‖) :
     LatticePower a (fun i ↦ J (f i)) (J g) := by sorry
 
+/-- The order form of Khintchine’s inequalities compares the lattice square function with the
+sign average of order a. -/
 theorem lattice_khintchine (x : Fin n → E) {a : ℝ} (ha : 1 ≤ a)
     {y z : E} (hy : LatticePower 2 x y)
     (hz : LatticePower a (fun w : Fin n → Bool ↦
       ((2:ℝ) ^ (-(n:ℝ)/a)) • ∑ i, if w i then x i else -x i) z) :
     y ≤ (bestSignConstant 2 a : ℝ) • z ∧ z ≤ (bestSignConstant a 2 : ℝ) • y := by sorry
 
+/-- Cotype a implies lattice b-concavity for b > a with the Lorentz embedding factor. -/
 theorem lattice_concavity {a b : ℝ} (ha : 2 ≤ a) (hb : a < b)
     (h : cot E TauCeti.Probability.rademacherMeasure (ofReal a) (ofReal a) ≤ A)
     (x : Fin n → E) {y : E} (hy : LatticePower b x y) :
     seqNorm (ofReal b) x ≤ ofReal (a ^ (1/a) * lorentzEmbeddingConstant a b) * A * ‖y‖ₑ := by sorry
 
+/-- Compare the norm of the lattice square function with the mean norm of the sign sum under
+finite cotype. -/
 theorem khintchine_maurey {a : ℝ} (ha : 2 ≤ a)
     (h : cot E TauCeti.Probability.rademacherMeasure (ofReal a) (ofReal a) ≤ A)
     (x : Fin n → E) {y : E} (hy : LatticePower 2 x y) :
@@ -580,6 +633,8 @@ theorem exists_latticeComplexification (F : Type v) [NormedAddCommGroup F] [Norm
 
 variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℂ Z] [CompleteSpace Z]
 
+/-- The modulus extends real absolute value, is nonnegative and subadditive, scales by scalar
+modulus and is 1-Lipschitz. -/
 theorem lattice_modulus (L : LatticeComplexification E Z) :
     (∀ x : E, L.modulus (L.coords.symm (TauCeti.Complexification.ofReal x)) = |x|) ∧
     (∀ z, 0 ≤ L.modulus z) ∧
@@ -592,6 +647,8 @@ theorem lattice_taylor_bounds (z : TauCeti.Complexification E) {u : E}
     (hu : LatticePower 2 ![z.re, z.im] u) :
     ‖z‖ ≤ ‖u‖ ∧ ‖u‖ ≤ Real.pi / 2 * ‖z‖ := by sorry
 
+/-- The coordinate function on the circle in L¹ attains the factor π/2 between the lattice and
+Taylor norms. -/
 theorem lattice_taylor_sharp :
     let F := Lp ℝ 1 phaseLaw
     ∃ (z : TauCeti.Complexification F) (u : F), LatticePower 2 ![z.re, z.im] u ∧
@@ -630,6 +687,8 @@ theorem complex_lattice_concavity (L : LatticeComplexification E Z) {a b : ℝ}
     (x : Fin n → Z) {y : E} (hy : LatticePower b (fun i ↦ L.modulus (x i)) y) :
     seqNorm (ofReal b) x ≤ ofReal (a ^ (1/a) * lorentzEmbeddingConstant a b) * A * ‖y‖ₑ := by sorry
 
+/-- Phase cotype controls the mean norm of a real sign sum by the square function of the complex
+moduli. -/
 theorem complex_khintchine_maurey (L : LatticeComplexification E Z) {a : ℝ} (ha : 2 ≤ a)
     (h : cot Z phaseLaw (ofReal a) (ofReal a) ≤ A)
     (x : Fin n → Z) {y : E} (hy : LatticePower 2 (fun i ↦ L.modulus (x i)) y) :
@@ -639,6 +698,7 @@ end Lattice
 
 /-! ## 3.1 Gaussian extremality for scalar synthesis -/
 
+/-- Approximate a finite orthonormal system in L² by an orthonormal system of simple functions. -/
 theorem simple_orthonormal (μ : Measure Ω) (f : Fin n → Lp 𝕜 2 μ) (hf : Orthonormal 𝕜 f)
     {δ : ℝ} (hd : 0 < δ) :
     ∃ b : Fin n → Lp 𝕜 2 μ, Orthonormal 𝕜 b ∧ ∀ i, ‖b i - f i‖ ≤ δ ∧
@@ -654,6 +714,8 @@ theorem gaussian_synthesis (hg : IsStandardGaussianLaw g) (μ : Measure Ω)
     ((∀ a, B * seqNorm 2 a ≤ N a) →
       B * lawNorm g 2 x ≤ tau X g 2 2 * eLpNorm S 2 μ) := by sorry
 
+/-- After independent randomization, bounds on individual L² norms suffice for both Gaussian
+synthesis estimates. -/
 theorem randomized_synthesis (hu : IsUnitLaw u) (hg : IsStandardGaussianLaw g)
     (μ : Measure Ω) (f : Fin n → Ω → 𝕜) (hf : ∀ i, MemLp (f i) 2 μ)
     (hb : ∀ i, B ≤ eLpNorm (f i) 2 μ) (ha : ∀ i, eLpNorm (f i) 2 μ ≤ A)
@@ -661,6 +723,8 @@ theorem randomized_synthesis (hu : IsUnitLaw u) (hg : IsStandardGaussianLaw g)
     let M := eLpNorm (weightedMoment X u 2 f x) 2 μ
     M ≤ cot X g 2 2 * A * lawNorm g 2 x ∧ B * lawNorm g 2 x ≤ tau X g 2 2 * M := by sorry
 
+/-- At exponent two, compare Gaussian and unit sums and their cotype constants with a
+square-root logarithmic factor. -/
 theorem gaussian_two (hu : IsUnitLaw u) (hg : IsStandardGaussianLaw g)
     (h : cot X g 2 2 ≤ A) (x : Fin n → X) :
     let C := ofReal (4 * Real.sqrt (Real.log (2 * A)))
@@ -669,6 +733,8 @@ theorem gaussian_two (hu : IsUnitLaw u) (hg : IsStandardGaussianLaw g)
 
 /-! ## 3.2 A quadratic criterion and Maurey’s theorem -/
 
+/-- A linear functional meets the prescribed lower and upper bounds exactly when every positive
+linear relation respects those bounds. -/
 theorem cone_sandwich {V I J : Type*} [AddCommGroup V] [Module ℝ V]
     (x : I → V) (y : J → V) (f : I → ℝ) (h : J → ℝ)
     (span : ∀ v : V, ∃ (a : I →₀ ℝ≥0) (b : J →₀ ℝ≥0),
@@ -684,19 +750,26 @@ def Factors {X : Type v} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   ∃ (H : Type v) (_ : NormedAddCommGroup H) (_ : InnerProductSpace 𝕜 H) (_ : CompleteSpace H)
     (R : X →L[𝕜] H) (S : H →L[𝕜] Y), S.comp R = T ∧ ‖S‖ₑ * ‖R‖ₑ ≤ C
 
+/-- Hilbert factorization with cost at most C is equivalent to a quadratic test on pairs of
+finite tuples. -/
 theorem factors_iff [CompleteSpace Y] (T : X →L[𝕜] Y) (C : ℝ≥0) :
     Factors T C ↔ ∀ (k l : ℕ) (x : Fin k → X) (y : Fin l → X),
       (∀ f : StrongDual 𝕜 X, ∑ j, ‖f (y j)‖ ^ 2 ≤ ∑ i, ‖f (x i)‖ ^ 2) →
       seqNorm 2 (T ∘ y) ≤ C * seqNorm 2 x := by sorry
 
+/-- Maurey’s theorem bounds the cost of Hilbert factorization by the operator norm times the
+Gaussian type-two and cotype-two bounds. -/
 theorem maurey [CompleteSpace Y] (T : X →L[𝕜] Y) (hg : IsStandardGaussianLaw g)
     (ht : tau X g 2 2 ≤ A) (hc : cot Y g 2 2 ≤ B) :
     Factors T (A * B * ‖T‖ₑ) := by sorry
 
+/-- An isomorphism onto a Hilbert space with distortion at most C. -/
 def HilbertCopy (𝕜 : Type*) [RCLike 𝕜] [NormedSpace 𝕜 X] (C : ℝ≥0∞) : Prop :=
   ∃ (H : Type v) (_ : NormedAddCommGroup H) (_ : InnerProductSpace 𝕜 H) (_ : CompleteSpace H)
     (J : X ≃L[𝕜] H), ‖J.toContinuousLinearMap‖ₑ * ‖J.symm.toContinuousLinearMap‖ₑ ≤ C
 
+/-- Kwapień’s theorem characterizes Hilbert spaces up to isomorphism by type and cotype two. The
+Gaussian constants bound the distortion. -/
 theorem kwapien [CompleteSpace X] (hu : IsUnitLaw u) (hg : IsStandardGaussianLaw g) :
     (tau X u 2 2 < ∞ ∧ cot X u 2 2 < ∞ ↔ HilbertCopy X 𝕜 ∞) ∧
     (tau X g 2 2 < ∞ → cot X g 2 2 < ∞ → HilbertCopy X 𝕜 (tau X g 2 2 * cot X g 2 2)) := by sorry
@@ -706,13 +779,18 @@ theorem kwapien [CompleteSpace X] (hu : IsUnitLaw u) (hg : IsStandardGaussianLaw
 section Fourier
 variable (E : Type v) [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
+/-- Lattice synthesis gives type p and torus coefficients give cotype p′, each with its own
+Fourier bound. -/
 theorem fourier_geometry (hp : 1 ≤ p) (hp₂ : p ≤ 2) (h : p.HolderConjugate q) (C : ℝ≥0) :
-    (LatticeBound E 1 p q C → tau E phaseLaw p p ≤ C) ∧
-    (TorusBound E 1 p q C → cot E phaseLaw q q ≤ C) := by sorry
+    (TauCeti.LatticeBound E (Fin 1) p q C → tau E phaseLaw p p ≤ C) ∧
+    (TauCeti.TorusBound E (Fin 1) p q C → cot E phaseLaw q q ≤ C) := by sorry
 
+/-- At exponent two each Fourier bound, including either direction of the polynomial estimate
+alone, characterizes Hilbert spaces up to isomorphism. -/
 theorem fourier_two :
-    (HilbertCopy E ℂ ∞ ↔ ∃ C, FourierBound E 1 2 2 C) ∧
-    (HilbertCopy E ℂ ∞ ↔ ∃ C, LatticeBound E 1 2 2 C) ∧
+    (HilbertCopy E ℂ ∞ ↔ ∃ C, TauCeti.FourierBound E (EuclideanSpace ℝ (Fin 1)) 2 2 C) ∧
+    (HilbertCopy E ℂ ∞ ↔ ∃ C, TauCeti.LatticeBound E (Fin 1) 2 2 C) ∧
+    (HilbertCopy E ℂ ∞ ↔ ∃ C, TauCeti.TorusBound E (Fin 1) 2 2 C) ∧
     (HilbertCopy E ℂ ∞ ↔ ∃ C : ℝ≥0, ∀ c : (Fin 1 → ℤ) →₀ E,
        eLpNorm c 2 Measure.count ≤ C *
          eLpNorm (fun t ↦ c.sum (fun k x ↦ UnitAddTorus.mFourier k t • x)) 2 volume) := by sorry
@@ -720,17 +798,23 @@ end Fourier
 
 /-! ## 4.1 A strict gain at one length -/
 
+/-- The type constant is finite at some exponent strictly above one. -/
 def NontrivialType (u : Measure 𝕜) :=
   ∃ p : ℝ≥0∞, 1 < p ∧ p ≤ 2 ∧ tau X u p p < ∞
 
+/-- The cotype constant is finite at some finite exponent at least two. -/
 def FiniteCotype (u : Measure 𝕜) :=
   ∃ q : ℝ≥0∞, 2 ≤ q ∧ q < ∞ ∧ cot X u q q < ∞
 
+/-- Control the second-moment constants at length n by type p and cotype q after a change of
+moment. -/
 theorem length_bounds (hu : IsUnitLaw u) (hp : 1 ≤ p) (hp₂ : p ≤ 2) (hq : 2 ≤ q)
     (hA : MomentBound u X 2 p A) (hB : MomentBound u X q 2 B) (hn : 0 < n) :
     (n : ℝ≥0∞) ^ (1/2 - (p⁻¹).toReal) * typeAt X u 2 2 n ≤ A * tau X u p p ∧
     (n : ℝ≥0∞) ^ ((q⁻¹).toReal - 1/2) * cotypeAt X u 2 2 n ≤ B * cot X u q q := by sorry
 
+/-- Grouping a tuple into equal blocks makes both second-moment constants submultiplicative in
+the length. -/
 theorem block_product (hu : IsUnitLaw u) (n m : ℕ) :
     typeAt X u 2 2 (m*n) ≤ typeAt X u 2 2 m * typeAt X u 2 2 n ∧
     cotypeAt X u 2 2 (m*n) ≤ cotypeAt X u 2 2 m * cotypeAt X u 2 2 n := by sorry
@@ -739,10 +823,14 @@ theorem block_product (hu : IsUnitLaw u) (n m : ℕ) :
 def dyadic (a : ℝ) (b : ℕ → ℝ≥0∞) :=
   (∑' k : ℕ, (((2:ℝ≥0∞)^k) ^ (1/a - 1/2) * b (2^k)) ^ a) ^ (1/a)
 
+/-- Weighted dyadic sums of the length-dependent constants control the full type and cotype
+constants. -/
 theorem dyadic_geometry (hu : IsUnitLaw u) {a b : ℝ} (ha : 1 < a) (ha₂ : a ≤ 2) (hb : 2 ≤ b) :
     tau X u (ofReal a) (ofReal a) ≤ ofReal (2 ^ (1/a)) * dyadic (a/(a-1)) (typeAt X u 2 2) ∧
     cot X u (ofReal b) (ofReal b) ≤ ofReal (3 ^ (1/b)) * dyadic b (cotypeAt X u 2 2) := by sorry
 
+/-- A power saving over √n at one length gives a uniform power bound and quantitative dyadic
+summability. -/
 theorem submultiplicative_gain (f : ℕ → ℝ≥0∞) (hf : Monotone f)
     (hs : ∀ i j, f (i*j) ≤ f i * f j)
     (hb : ∀ i : ℕ, 0 < i → f i ≤ ofReal (Real.sqrt i))
@@ -752,12 +840,16 @@ theorem submultiplicative_gain (f : ℕ → ℝ≥0∞) (hf : Monotone f)
     (∀ b : ℝ, 1/δ < b → dyadic b f < ∞) ∧
     ∀ b : ℝ, 2/δ ≤ b → dyadic b f ≤ ofReal (2 * (n:ℝ)^δ) := by sorry
 
+/-- Nontrivial type and finite cotype are each detected by a strict gain over √n at a single
+length. -/
 theorem finite_test (hu : IsUnitLaw u) :
     (NontrivialType X u ↔ ∃ k : ℕ, typeAt X u 2 2 k < ofReal (Real.sqrt k)) ∧
     (FiniteCotype X u ↔ ∃ k : ℕ, cotypeAt X u 2 2 k < ofReal (Real.sqrt k)) := by sorry
 
 /-! ## 4.2 Almost isometric copies and Maurey–Pisier -/
 
+/-- Nearly maximal second-moment constants produce almost isometric copies of ℓ¹ₙ for type and
+ℓ∞ₙ for cotype. -/
 theorem near_extremizers (hu : IsUnitLaw u) (hn : 0 < n) {ε δ : ℝ}
     (he : ε ∈ Ioc 0 1) (hd : 0 < δ) :
     (δ ≤ (ε / (20*n))^(n+1) → ofReal (Real.sqrt ((1-δ)*n)) < typeAt X u 2 2 n →
@@ -765,22 +857,31 @@ theorem near_extremizers (hu : IsUnitLaw u) (hn : 0 < n) {ε δ : ℝ}
     (δ ≤ (ε / (20*n))^(2*(n+1)) → ofReal (Real.sqrt (n/(1+δ))) < cotypeAt X u 2 2 n →
       Embeds 𝕜 (PiLp ∞ (fun _ : Fin n ↦ 𝕜)) X (1+ε)) := by sorry
 
+/-- Excluding one almost isometric block gives an explicit range of type or cotype exponents
+with constant at most five. -/
 theorem missing_blocks (hu : IsUnitLaw u) (hn : 0 < n) {ε : ℝ} (he : ε ∈ Ioc 0 1) :
     (¬ Embeds 𝕜 (PiLp 1 (fun _ : Fin n ↦ 𝕜)) X (1+ε) →
       ∀ a ∈ Icc (1:ℝ) (1 + (ε/(50*n))^(n+1)), tau X u (ofReal a) (ofReal a) ≤ 5) ∧
     (¬ Embeds 𝕜 (PiLp ∞ (fun _ : Fin n ↦ 𝕜)) X (1+ε) →
       ∀ b : ℝ, (50*n/ε)^(2*(n+1)) ≤ b → cot X u (ofReal b) (ofReal b) ≤ 5) := by sorry
 
+/-- The Maurey–Pisier theorem characterizes nontrivial type and finite cotype by the exclusion
+of uniform ℓ¹ and ℓ∞ blocks, respectively. -/
 theorem maurey_pisier (hu : IsUnitLaw u) {D : ℝ} (hD : 1 < D) :
     (NontrivialType X u ↔ ¬ ContainsBlocks 𝕜 X 1 D) ∧
     (FiniteCotype X u ↔ ¬ ContainsBlocks 𝕜 X ∞ D) := by sorry
 
+/-- A space without finite cotype contains an almost isometric copy of every finite-dimensional
+normed space over the same field. -/
 theorem universal_blocks (hu : IsUnitLaw u) (h : ¬ FiniteCotype X u) [FiniteDimensional 𝕜 Y]
     {D : ℝ} (hD : 1 < D) : Embeds 𝕜 Y X D := by sorry
 
+/-- Every normed space is finitely representable in a space without finite cotype. -/
 theorem universal_representation (hu : IsUnitLaw u) (h : ¬ FiniteCotype X u) :
     TauCeti.FinitelyRepresentable 𝕜 Y X := by sorry
 
+/-- At any one positive finite moment, domination of Gaussian sums by unit sums characterizes
+finite cotype. -/
 theorem cotype_iff_gaussian_bound (hu : IsUnitLaw u) (hg : IsStandardGaussianLaw g)
     (hp : 0 < p) (hf : p < ∞) :
     FiniteCotype X u ↔ ∃ C : ℝ≥0, ∀ (k : ℕ) (x : Fin k → X),
@@ -793,13 +894,18 @@ def blockMinimum (u : Measure 𝕜) (s : ℝ≥0∞) (n : ℕ) :=
   ⨆ (k : ℕ) (x : Fin n × Fin k → X),
     (⨅ i, lawNorm u s (fun j ↦ x (i,j))) / lawNorm u s x
 
+/-- On a nonzero space the minimum block ratio starts at one and is nonincreasing in the number
+of blocks. -/
 theorem block_minimum_decreases [Nontrivial X] (hu : IsUnitLaw u) (hs : 1 ≤ s) (hf : s < ∞) :
     blockMinimum X u s 1 = 1 ∧ ∀ k : ℕ, 0 < k →
       blockMinimum X u s (k+1) ≤ blockMinimum X u s k := by sorry
 
+/-- Grouping rows into blocks makes the minimum block ratio submultiplicative. -/
 theorem block_minimum_mul (hu : IsUnitLaw u) (hs : 1 ≤ s) (hf : s < ∞) (hn : 0 < n) (hm : 0 < m) :
     blockMinimum X u s (m*n) ≤ blockMinimum X u s m * blockMinimum X u s n := by sorry
 
+/-- The König–Tzafriri estimate gives an explicit cotype exponent from a type bound, with cotype
+constant two over ℝ and three over ℂ. -/
 theorem konig_tzafriri (hu : IsUnitLaw u) {a : ℝ} (ha : 1 < a) (ha₂ : a ≤ 2)
     (h : tau X u (ofReal a) (ofReal a) ≤ A) :
     let J : ℝ := if (RCLike.I : 𝕜) = 0 then 2 else 3
@@ -809,30 +915,39 @@ theorem konig_tzafriri (hu : IsUnitLaw u) {a : ℝ} (ha : 1 < a) (ha₂ : a ≤ 
 
 /-! ## 5.1 The exact norm and its norming subspaces -/
 
+/-- The Hölder conjugate for 1 ≤ p ≤ ∞, with one and infinity interchanged. -/
 def partner (p : ℝ≥0∞) := (1 - p⁻¹)⁻¹
 
 /-- Dual coefficient tests, also with a norming subspace. -/
 def dualTest (ν : Measure 𝕜) (q : ℝ≥0∞) (J : Y →ₗᵢ[𝕜] StrongDual 𝕜 X) (x : Fin n → X) :=
   ⨆ (y : Fin n → Y) (_ : lawNorm ν q y ≤ 1), ‖∑ i, J (y i) (x i)‖ₑ
 
+/-- The best constant comparing the norm of an n-term sum with its dual coefficient test. -/
 def projectionAt (ν : Measure 𝕜) (p : ℝ≥0∞) (n : ℕ) :=
   ⨆ x : Fin n → X, lawNorm ν p x /
     dualTest X ν (partner p) (LinearIsometry.id : StrongDual 𝕜 X →ₗᵢ[𝕜] StrongDual 𝕜 X) x
 
+/-- The supremum of the finite projection constants at moment p. -/
 def kConst (ν : Measure 𝕜) (p : ℝ≥0∞) := ⨆ n, projectionAt X ν p n
 
+/-- Uniform boundedness of the first chaos projections at some exponent strictly between one and
+infinity. -/
 def KConvex (ν : Measure 𝕜) := ∃ p ∈ Ioo (1 : ℝ≥0∞) ∞, kConst X ν p < ∞
 
 /-- The moment conditions on a probability measure supplied by the theorem context. -/
 def NormalizedLaw (ν : Measure 𝕜) :=
   SymmetricLaw 𝕜 ν id ∧ AllMoments ν ∧ eLpNorm id 2 ν = 1
 
+/-- An isometric norming subspace suffices for the dual test. Its conjugate projection constant
+equals the primal one. -/
 theorem norming_projection [CompleteSpace X] (hν : NormalizedLaw ν)
     (hp : p ∈ Ioo 1 ∞) (J : Y →ₗᵢ[𝕜] StrongDual 𝕜 X)
     (hJ : ∀ x, ‖x‖ₑ = ⨆ (y : Y) (_ : ‖y‖ ≤ 1), ‖J y x‖ₑ) (n : ℕ) :
     projectionAt X ν p n = projectionAt Y ν (partner p) n ∧
     ∀ x : Fin n → X, lawNorm ν p x ≤ projectionAt X ν p n * dualTest X ν (partner p) J x := by sorry
 
+/-- The finite first chaos projection has norm exactly equal to the dual-test constant, on any
+independent realization of the law. -/
 theorem projection_norm [CompleteSpace X] [NormedSpace ℝ X] [IsScalarTower ℝ 𝕜 X]
     (hν : NormalizedLaw ν) (hp : p ∈ Ioo 1 ∞) [Fact (1 ≤ p)]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (a : Fin n → Ω → 𝕜)
@@ -847,10 +962,14 @@ theorem projectionAt_real_iff (E : Type*) [NormedAddCommGroup E] [NormedSpace �
     projectionAt E TauCeti.Probability.rademacherMeasure (ofReal a) n ≤ C ↔
       ∀ f : Cube n → E, cubeNorm a (rademacherProj f) ≤ C * cubeNorm a f := by sorry
 
+/-- Changing the projection exponent costs the product of the primal and dual moment comparison
+factors. -/
 theorem k_change_moment (hu : IsUnitLaw u) (hp : p ∈ Ioo 1 ∞) (hq : q ∈ Ioo 1 ∞)
     (h : MomentBound u X p q A) (h' : MomentBound u (StrongDual 𝕜 X) (partner p) (partner q) B)
     (n : ℕ) : projectionAt X u p n ≤ A * B * projectionAt X u q n := by sorry
 
+/-- The sign and phase projection constants on a complex space differ by at most a factor π²/4
+in either direction. -/
 theorem k_realification (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
     (hp : p ∈ Ioo 1 ∞) (n : ℕ) :
     let R := projectionAt E TauCeti.Probability.rademacherMeasure p n
@@ -870,12 +989,15 @@ theorem projectionAt_complexification (E Z : Type*) [NormedAddCommGroup E] [Norm
     R ≤ S ∧ S ≤ 2 * R ∧ P ≤ ofReal (Real.pi^2 / 2) * R ∧
       ((∀ z, ‖z‖ = gaussianPairNorm p (e z)) → S = R ∧ P ≤ ofReal (Real.pi^2 / 4) * R) := by sorry
 
+/-- At the same exponent, Bochner Lᵖ preserves the projection constant whenever scalar Lᵖ is
+nonzero. -/
 theorem k_bochner [CompleteSpace X] (hu : IsUnitLaw u) (μ : Measure Ω)
     (hp : p ∈ Ioo 1 ∞) [Fact (1 ≤ p)] [Nontrivial (Lp 𝕜 p μ)] :
     kConst (Lp X p μ) u p = kConst X u p := by sorry
 
 /-! ## 5.2 Complementation, dual type and the dual of the coefficient space -/
 
+/-- Cotype q gives type q′ on the dual at a cost of the projection constant at q. -/
 theorem dual_type (hu : IsUnitLaw u) (hq : 2 ≤ q) (hf : q < ∞) :
     tau (StrongDual 𝕜 X) u (partner q) (partner q) ≤ cot X u q q * kConst X u q := by sorry
 
@@ -884,6 +1006,7 @@ theorem k_lower_l1 (hp : p ∈ Ioo 1 ∞) (n : ℕ) :
     ofReal (Real.sqrt n) ≤ bestSignConstant 2 1 *
       kConst (PiLp 1 (fun _ : Fin (2^n) ↦ ℝ)) TauCeti.Probability.rademacherMeasure p := by sorry
 
+/-- Uniform first chaos bounds for the unit law imply both nontrivial type and finite cotype. -/
 theorem type_of_k [CompleteSpace X] (hu : IsUnitLaw u) (hk : KConvex X u) :
     NontrivialType X u ∧ FiniteCotype X u := by sorry
 
@@ -907,6 +1030,8 @@ theorem finite_chaos_dual [CompleteSpace X] {ι : Type*} [Fintype ι] (hu : IsUn
       (⨆ G : W, ‖G‖ₑ / ‖J G‖ₑ) = projectionAt X u p (Fintype.card ι) ∧
       ∀ (G : W) (F : V), J G F = ∫ w, G.val w (F.val w) ∂μ := by sorry
 
+/-- Under a uniform projection bound, integration identifies the dual of the first chaos with
+the conjugated dual-valued chaos. -/
 theorem chaos_dual [CompleteSpace X] {ι : Type*} (hu : IsUnitLaw u)
     (hp : p ∈ Ioo 1 ∞) (h : p.HolderConjugate q) [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     (hk : kConst X u p < ∞) (μ : Measure Ω) [IsProbabilityMeasure μ]
@@ -919,21 +1044,30 @@ theorem chaos_dual [CompleteSpace X] {ι : Type*} (hu : IsUnitLaw u)
 
 /-! ## 5.3 Normalized laws and Gaussian projections -/
 
+/-- The first absolute moment of a normalized law gives a lower bound for its projection
+constant. -/
 theorem k_law_lower (hu : IsUnitLaw u) (hν : NormalizedLaw ν) (hp : p ∈ Ioo 1 ∞) :
     eLpNorm id 1 ν ^ 2 * kConst X u p ≤ kConst X ν p := by sorry
 
+/-- Sum comparisons on the space and its dual give an upper bound for the projection constant of
+the new law. -/
 theorem k_law (hu : IsUnitLaw u) (hν : NormalizedLaw ν) (hp : p ∈ Ioo 1 ∞)
     (h : ∀ (k : ℕ) (x : Fin k → X), lawNorm ν p x ≤ A * lawNorm u p x)
     (h' : ∀ (k : ℕ) (y : Fin k → StrongDual 𝕜 X),
       lawNorm ν (partner p) y ≤ B * lawNorm u (partner p) y) :
     kConst X ν p ≤ A * B * kConst X u p := by sorry
 
+/-- K-convexity is equivalent for the unit law and any normalized symmetric law with all
+moments. -/
 theorem k_iff_law [CompleteSpace X] (hu : IsUnitLaw u) (hν : NormalizedLaw ν) :
     KConvex X ν ↔ KConvex X u := by sorry
 
+/-- Gaussian type two bounds the norm of the Gaussian first chaos projection on L². -/
 theorem gaussian_projection [CompleteSpace X] (hg : IsStandardGaussianLaw g) :
     kConst X g 2 ≤ tau X g 2 2 := by sorry
 
+/-- Gaussian type two bounds the sign projection on L² after division by the mean absolute value
+of a standard real Gaussian. -/
 theorem real_projection (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] :
     eLpNorm id 1 (gaussianReal 0 1) * kConst E TauCeti.Probability.rademacherMeasure 2 ≤
       tau E (gaussianReal 0 1) 2 2 := by sorry
@@ -957,6 +1091,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 def walsh (b : ℕ → ℂ) (x : Finset (Fin n) → E) (w : Cube n) :=
   ∑ s, (b s.card * ∏ i ∈ s, if w i then (1:ℂ) else -1) • x s
 
+/-- Average over the coordinates in the given set while keeping all other signs fixed. -/
 def eraseAverage (s : Finset (Fin n)) (f : Cube n → E) (w : Cube n) :=
   cubeMean (fun z : Cube n ↦ f (fun i ↦ if i ∈ s then z i else w i))
 
@@ -966,8 +1101,12 @@ theorem walsh_semigroup (x : Finset (Fin n) → E) {t : ℝ} (ht : 0 ≤ t) :
     walsh (fun k ↦ (r:ℂ)^k) x = fun w ↦ ∑ s : Finset (Fin n),
       ((1-r)^s.card * r^(n-s.card)) • eraseAverage s (walsh 1 x) w := by sorry
 
+/-- The dimension-independent constant in the imaginary-axis Walsh resolvent estimate for type a
+with bound T. -/
 def resolventConstant (a T : ℝ) := 4 * Real.pi * (2*T) ^ (a/(a-1))
 
+/-- Bound the Walsh degree resolvent on the imaginary axis and outside a sector about the
+positive real axis. -/
 theorem walsh_resolvent [CompleteSpace E] {a : ℝ} (ha : 1 < a) (ha₂ : a ≤ 2) (hA : 1 ≤ A)
     (ht : tau E TauCeti.Probability.rademacherMeasure (ofReal a) (ofReal a) ≤ A)
     (x : Finset (Fin n) → E) :
@@ -990,6 +1129,8 @@ theorem walsh_analytic [CompleteSpace E] {a : ℝ} (ha : 1 < a) (ha₂ : a ≤ 2
         (Real.exp 1 + 1/Real.pi) * (4*L^2+1) * cubeNorm a (walsh 1 x) := by sorry
 end Walsh
 
+/-- A real type bound gives an explicit dimension-independent estimate for the first Walsh
+projection. -/
 theorem k_of_type (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     {a : ℝ} (ha : 1 < a) (ha₂ : a ≤ 2) (hA : 1 ≤ A)
     (ht : tau E TauCeti.Probability.rademacherMeasure (ofReal a) (ofReal a) ≤ A) :
@@ -997,6 +1138,8 @@ theorem k_of_type (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [Comple
     kConst E TauCeti.Probability.rademacherMeasure (ofReal a) ≤
       ofReal (Real.exp (Real.pi*L) * (Real.exp 1 + 1/Real.pi) * (4*L^2+1)) := by sorry
 
+/-- Pisier’s theorem identifies K-convexity with nontrivial type. Nontrivial type is invariant
+under duality. -/
 theorem pisier [CompleteSpace X] (hu : IsUnitLaw u) :
     (KConvex X u ↔ NontrivialType X u) ∧
     (NontrivialType (StrongDual 𝕜 X) u ↔ NontrivialType X u) := by sorry
@@ -1015,30 +1158,41 @@ inductive Mask where
   | lower
   deriving DecidableEq
 
+/-- A full mask has entries in the scalar unit ball. The lower triangular mask includes the
+diagonal. -/
 def Allowed (M : Mask) (a : Fin n × Fin n → 𝕜) : Prop :=
   match M with
   | .full => ∀ ij, ‖a ij‖ ≤ 1
   | .lower => ∀ ij, a ij = if ij.2 ≤ ij.1 then 1 else 0
 
+/-- The best uniform multiplier bound on double sums for the specified class of masks. -/
 def maskConst (M : Mask) (u : Measure 𝕜) (p : ℝ≥0∞) :=
   ⨆ (k : ℕ) (x : Fin k × Fin k → X) (a : Fin k × Fin k → 𝕜) (_ : Allowed M a),
     doubleNorm X u p (fun ij ↦ a ij • x ij) / doubleNorm X u p x
 
+/-- Least factor αₚ⁺ bounding the independent-entry norm by the row-column product norm. -/
 def plus (ν : Measure 𝕜) (p : ℝ≥0∞) :=
   ⨆ (k : ℕ) (l : ℕ) (x : Fin k × Fin l → X), lawNorm ν p x / doubleNorm X ν p x
 
+/-- Least factor αₚ⁻ bounding the row-column product norm by the independent-entry norm. -/
 def minus (ν : Measure 𝕜) (p : ℝ≥0∞) :=
   ⨆ (k : ℕ) (l : ℕ) (x : Fin k × Fin l → X), doubleNorm X ν p x / lawNorm ν p x
 
+/-- Full contraction dominates both one-sided comparisons and triangular truncation. The product
+of the comparison constants bounds full contraction. -/
 theorem mask_bounds (hu : IsUnitLaw u) (hp : 1 ≤ p) (hf : p < ∞) :
     max (plus X u p) (minus X u p) ≤ maskConst X .full u p ∧
     maskConst X .full u p ≤ plus X u p * minus X u p ∧
     maskConst X .lower u p ≤ maskConst X .full u p := by sorry
 
+/-- The p-moment norm of an array randomized by one independent coefficient family per
+coordinate. -/
 def productNorm (u : Measure 𝕜) (p : ℝ≥0∞) {d : ℕ} (x : (Fin d → Fin n) → X) :=
   eLpNorm (fun z : Fin d × Fin n → 𝕜 ↦ ∑ i, (∏ j, z (j,i j)) • x i) p
     (Measure.pi fun _ ↦ u)
 
+/-- For d families each comparison with independent entries costs the corresponding two-family
+constant to the power d − 1. -/
 theorem higher_products (hu : IsUnitLaw u) (hp : 1 ≤ p) (hf : p < ∞)
     {d : ℕ} (hd : 2 ≤ d) (x : (Fin d → Fin n) → X) (a : (Fin d → Fin n) → 𝕜) :
     lawNorm u p x ≤ plus X u p ^ (d-1) * productNorm X u p x ∧
@@ -1057,25 +1211,35 @@ theorem higher_products_iff (hu : IsUnitLaw u) (hp : 1 ≤ p) (hf : p < ∞)
         lawNorm u p x ≤ C * productNorm X u p x ∧
         productNorm X u p x ≤ C * lawNorm u p x) := by sorry
 
+/-- Changing the exponent for a double sum costs at most the square of the two-way moment
+comparison factor. -/
 theorem mask_change_moment (M : Mask) (hu : IsUnitLaw u) (hp : 1 ≤ p) (hf : p < ∞)
     (hq : 1 ≤ q) (hg : q < ∞) (hA : MomentBound u X p q A) (hB : MomentBound u X q p B) :
     maskConst X M u p ≤ (A * B : ℝ≥0∞)^2 * maskConst X M u q := by sorry
 
 /-! ## 7.2 Stability, Stein’s inequality and a triangular obstruction -/
 
+/-- At the same exponent, Bochner Lᵖ preserves both mask constants whenever the scalar Lᵖ space
+is nonzero. -/
 theorem mask_bochner (M : Mask) (hu : IsUnitLaw u) (μ : Measure Ω)
     [Fact (1 ≤ p)] (hf : p < ∞) [Nontrivial (Lp 𝕜 p μ)] :
     maskConst (Lp X p μ) M u p = maskConst X M u p := by sorry
 
+/-- For K-convex X, each mask estimate passes to the dual at the conjugate exponent with two
+projection factors. -/
 theorem mask_dual [CompleteSpace X] (M : Mask) (hu : IsUnitLaw u) (hp : p ∈ Ioo 1 ∞)
     (hk : kConst X u p < ∞) :
     maskConst (StrongDual 𝕜 X) M u (partner p) ≤ kConst X u p ^ 2 * maskConst X M u p ∧
     (maskConst (StrongDual 𝕜 X) M u (partner p) < ∞ ↔ maskConst X M u p < ∞) := by sorry
 
+/-- The upper randomized martingale inequality controls lower triangular truncation with the
+same constant. -/
 theorem triangular_umd [CompleteSpace X] [NormedSpace ℝ X] [IsScalarTower ℝ 𝕜 X]
     (hu : IsUnitLaw u) {a : ℝ} (ha : 1 < a) (h : RandomBound X true a A) :
     maskConst X .lower u (ofReal a) ≤ A := by sorry
 
+/-- The discrete Hilbert transform on ℓ²(ℤ) converges absolutely at each coordinate and has norm
+at most π. -/
 theorem discrete_hilbert (x : ℤ → 𝕜) (hx : MemLp x 2 Measure.count) :
     (∀ i : ℤ, Summable (fun j : ℤ ↦ x j / ((i:𝕜) - j))) ∧
     eLpNorm (fun i : ℤ ↦ ∑' j : ℤ, x j / ((i:𝕜) - j)) 2 Measure.count ≤
@@ -1088,21 +1252,29 @@ theorem triangle_witness (𝕜 : Type*) [RCLike 𝕜] (hn : 0 < n) :
       ∀ i j, T (EuclideanSpace.single j 1) i =
         if j ≤ i then B (EuclideanSpace.single j 1) i else 0 := by sorry
 
+/-- Triangular truncation has a logarithmic lower bound on both operator and trace norms in
+dimension n. -/
 theorem triangle_lower (hu : IsUnitLaw u) (hn : 0 < n) (hp : 1 ≤ p) (hf : p < ∞) :
     let V := EuclideanSpace 𝕜 (Fin n)
     let L := ofReal ((Real.log n - 1) / Real.pi)
     L ≤ maskConst (V →L[𝕜] V) .lower u p ∧
     L ≤ maskConst (TauCeti.SchattenClass 𝕜 1 V V) .lower u p := by sorry
 
+/-- Bounded triangular truncation of double unit sums at one finite exponent forces finite
+cotype. -/
 theorem cotype_of_triangle (hu : IsUnitLaw u) (hp : 1 ≤ p) (hf : p < ∞)
     (h : maskConst X .lower u p < ∞) : FiniteCotype X u := by sorry
 
 /-! ## 7.3 Gaussian products and the lattice criterion -/
 
+/-- The second-moment norm of a diagonal sum with two independent copies of the coefficient
+family. -/
 def diagonalNorm (g : Measure 𝕜) (x : Fin n → X) :=
   eLpNorm (fun z : (Fin n → 𝕜) × (Fin n → 𝕜) ↦ ∑ i, (z.1 i * z.2 i) • x i) 2
     ((Measure.pi fun _ ↦ g).prod (Measure.pi fun _ ↦ g))
 
+/-- Domination of diagonal Gaussian products by a single Gaussian sum characterizes finite
+cotype. -/
 theorem diagonal_iff (hu : IsUnitLaw u) (hg : IsStandardGaussianLaw g) :
     FiniteCotype X u ↔ ∃ C : ℝ≥0, ∀ (k : ℕ) (x : Fin k → X),
       diagonalNorm X g x ≤ C * lawNorm g 2 x := by sorry
@@ -1111,6 +1283,8 @@ theorem diagonal_iff (hu : IsUnitLaw u) (hg : IsStandardGaussianLaw g) :
 theorem gaussian_products (hu : IsUnitLaw u) (hg : IsStandardGaussianLaw g) :
     maskConst X .full u 2 < ∞ ↔ plus X g 2 < ∞ ∧ minus X g 2 < ∞ := by sorry
 
+/-- In a real Banach lattice, finite cotype bounds full contraction of double sign sums at every
+finite exponent. -/
 theorem lattice_contraction (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [Lattice E]
     [IsOrderedAddMonoid E] [HasSolidNorm E] [IsOrderedModule ℝ E] [CompleteSpace E]
     {a b : ℝ} (ha : 2 ≤ a) (hb : 1 ≤ b)
@@ -1135,8 +1309,11 @@ variable {E F W V : Type*}
   [AddCommGroup V] [TopologicalSpace V] [ContinuousAdd V] [T1Space V]
   {a b θ : ℝ}
 
+/-- The geometric mean of the two endpoint bounds with weights 1 − θ and θ. -/
 def blend (θ : ℝ) (A B : ℝ≥0∞) := A ^ (1-θ) * B ^ θ
 
+/-- The interpolated type, projection, cotype and mask estimates, with one projection factor for
+cotype and two for masks. -/
 def InterpolationBounds (E F W : Type*) [NormedAddCommGroup E] [NormedAddCommGroup F]
     [NormedAddCommGroup W] [NormedSpace 𝕜 E] [NormedSpace 𝕜 F] [NormedSpace 𝕜 W]
     (u : Measure 𝕜) (θ : ℝ) (a b p : ℝ≥0∞) : Prop :=
@@ -1147,11 +1324,15 @@ def InterpolationBounds (E F W : Type*) [NormedAddCommGroup E] [NormedAddCommGro
   (1 < a → 1 < b → K < ∞ → ∀ M, maskConst W M u p ≤
     K^2 * blend θ (maskConst E M u a) (maskConst F M u b))
 
+/-- Complex interpolation gives the four estimates for uniform phases at the interpolated
+exponent. -/
 theorem complex_interpolation [NormedSpace ℂ E] [NormedSpace ℂ F] [Module ℂ V]
     (C : TauCeti.CompatibleCouple ℂ E F V) (ht : θ ∈ Ioo 0 1) (ha : 1 ≤ a) (hb : 1 ≤ b) :
     InterpolationBounds E F (C.ComplexMethodSpace θ) phaseLaw θ (ofReal a) (ofReal b)
       (ofReal (((1-θ)/a + θ/b)⁻¹)) := by sorry
 
+/-- The four estimates hold on any isometric realization of the finite domain of the second
+mean. -/
 theorem real_interpolation [NormedSpace 𝕜 E] [NormedSpace 𝕜 F] [NormedSpace 𝕜 W] [Module 𝕜 V]
     [NormedSpace ℝ E] [NormedSpace ℝ F] [IsScalarTower ℝ 𝕜 E] [IsScalarTower ℝ 𝕜 F]
     (hu : IsUnitLaw u) (C : TauCeti.CompatibleCouple 𝕜 E F V)
@@ -1184,18 +1365,23 @@ abbrev SpanCouple [NormedSpace 𝕜 E] [NormedSpace 𝕜 F] [Module 𝕜 V]
   TauCeti.CompatibleCouple 𝕜 ↥(firstChaos (X := E) μ z a) ↥(firstChaos (X := F) μ z b)
     (Lp C.SumSpace 1 μ)
 
+/-- The two embeddings of the span couple agree almost everywhere with the pointwise inclusions
+into the fibre sum. -/
 def IsSpanCouple [NormedSpace 𝕜 E] [NormedSpace 𝕜 F] [Module 𝕜 V]
     (C : TauCeti.CompatibleCouple 𝕜 E F V) (μ : Measure Ω) (z : ι → Ω → 𝕜)
     (D : SpanCouple C μ z p₀ p₁) : Prop :=
   (∀ x, ∀ᵐ w ∂μ, D.embed₀ x w = C.fstToSum (x.val w)) ∧
   (∀ y, ∀ᵐ w ∂μ, D.embed₁ y w = C.sndToSum (y.val w))
 
+/-- On a probability space the endpoint spans form a compatible couple in L¹ of the fibre sum. -/
 theorem exists_spanCouple [NormedSpace 𝕜 E] [NormedSpace 𝕜 F] [Module 𝕜 V]
     (C : TauCeti.CompatibleCouple 𝕜 E F V) (μ : Measure Ω) [IsProbabilityMeasure μ]
     (z : ι → Ω → 𝕜) (a b : ℝ≥0∞) [Fact (1 ≤ a)] [Fact (1 ≤ b)] :
     ∃ D : SpanCouple C μ z a b, IsSpanCouple C μ z D := by sorry
 
 open TauCeti.CompatibleCouple.ComplexMethodSpace in
+/-- Complex interpolation embeds contractively into the span of d-fold products. The inverse has
+norm at most Kᵈ when the interpolated projection bound K is finite. -/
 theorem complex_span_interpolation [NormedSpace ℂ E] [NormedSpace ℂ F] [Module ℂ V]
     (C : TauCeti.CompatibleCouple ℂ E F V) (ht : θ ∈ Ioo 0 1)
     (h₀ : p₀ ∈ Ioo 1 ∞) (h₁ : p₁ ∈ Ioo 1 ∞) (hp : p ∈ Ioo 1 ∞)
@@ -1239,6 +1425,8 @@ variable {H G : Type*} [NormedAddCommGroup H] [NormedAddCommGroup G]
     [InnerProductSpace 𝕜 H] [InnerProductSpace 𝕜 G] [CompleteSpace H] [CompleteSpace G]
     [Fact (1 ≤ p)]
 
+/-- At an even Schatten exponent p the scalar comparison from moment two to p bounds the
+type-two constant. -/
 theorem schatten_even (hu : IsUnitLaw u) (hn : 0 < n) (hp : p = (2*n : ℕ))
     (h : MomentBound u 𝕜 p 2 A) :
     tau (TauCeti.SchattenClass 𝕜 p H G) u 2 2 ≤ A := by sorry
@@ -1248,6 +1436,8 @@ theorem schatten_geometry (hu : IsUnitLaw u) (hp : 1 < p) (hf : p < ∞) :
     let S := TauCeti.SchattenClass 𝕜 p H G
     tau S u (min p 2) (min p 2) < ∞ ∧ cot S u (max p 2) (max p 2) < ∞ := by sorry
 
+/-- With both Hilbert spaces infinite-dimensional, full contraction holds exactly at two and
+triangular truncation exactly for 1 < p < ∞. -/
 theorem schatten_masks (hH : ¬FiniteDimensional 𝕜 H) (hG : ¬FiniteDimensional 𝕜 G) (hu : IsUnitLaw u) :
     let S := TauCeti.SchattenClass 𝕜 p H G
     (maskConst S .full u 2 < ∞ ↔ p = 2) ∧

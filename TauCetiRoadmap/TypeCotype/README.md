@@ -10,7 +10,7 @@ Layers 1 and 2 develop the finite tests and compare coefficient laws by factoriz
 
 ## Conventions
 
-Let X and Y be Banach spaces over 𝕂 = ℝ or ℂ. Finite tests also make sense before completion. Write Hₛ(x) for the Lˢ norm of Σ uᵢxᵢ with independent uniform scalar units, fair signs over ℝ and Haar phases over ℂ. Write R for real signs even on a complex space, G for standard Gaussians over the indicated field with E|g|²=1, and Hₛᵛ for the same construction with common law ν. Use `lawNorm` from [RandomSums §1.1][RS] for these norms on product measures. All laws here are probability measures. Theorems take this as a separate instance alongside `IsUnitLaw` or `NormalizedLaw`. For `phaseLaw` use `phaseLaw_probability` from [RandomSums §1.1][RS]. Symmetry means invariance under all scalar units. A nonzero law gives positive probability to a nonzero value.
+Let X and Y be Banach spaces over 𝕂 = ℝ or ℂ. Finite tests also make sense before completion. Write Hₛ(x) for the Lˢ norm of Σ uᵢxᵢ with independent uniform scalar units, fair signs over ℝ and Haar phases over ℂ. Write R for real signs even on a complex space, G for standard Gaussians over the indicated field with E|g|²=1, and Hₛᵛ for the same construction with common law ν. Use `lawNorm` on the product measure as in [RandomSums §2.4][RSM], which identifies it with the Rademacher moment for real signs. All laws here are probability measures. Theorems take this as a separate instance alongside `IsUnitLaw` or `NormalizedLaw`. For the uniform phase law `phaseLaw`, use `phaseLaw_probability` from the [conventions of RandomSums][RSC]. Symmetry means invariance under all scalar units. A nonzero law gives positive probability to a nonzero value.
 
 Use `seqNorm` for the counting ℓᵖ norm, p′ for the conjugate exponent, and 1/∞=0. Constants take values in [0,∞], with zero for the zero space. Statements of positive lower bounds and formulas for positive best constants assume a nonzero space. Use κ(b,a) for the uniform moment bound H_b ≤ κ(b,a) H_a of [RandomSums §2.4][RS], with superscript ℝ for real signs. Take κ(b,a)=1 for b≤a. For Gaussian sums the same multiplier follows by the block limit there. All chapter references below give printed locators in [Analysis in Banach Spaces II][book].
 
@@ -20,7 +20,7 @@ Use `seqNorm` for the counting ℓᵖ norm, p′ for the conjugate exponent, and
 
 For 1≤p≤2, 2≤q≤∞ and 1≤s≤∞ define `tau` and `cot` as the best constants in
 `Hₛᵛ(x) ≤ τᵛ(p;s) ‖x‖ₚ` and `‖x‖q ≤ cᵛ(q;s) Hₛᵛ(x)`.
-Use the unit law and s=p or s=q unless specified. Take the supremum of the fixed-length constants `typeAt` and `cotypeAt`. Prove the tests `tau_le_iff`, `cot_le_iff` for finite moments of the law, including bounded laws at s=∞. For an unbounded law the cotype infimum at s=∞ can vanish without being an admissible multiplier. Use [BanachSpaceTheory §B6.Cotype2][BST] for the real second-moment results on reindexing, zero padding, transport, Hilbert spaces and the obstructions obtained by repetition. Extend these to the indicated moments and fields. The transport estimate `type_cotype_transport` costs at most the distortion D of the embedding. At s=2, `real_tests` identifies the real constants with [Tau Ceti’s predicates][TC] and [Gaussian cotype][GC]. [II, 7.1.1–2 and 7.1.17, pp. 54–55, 67][book]
+Use the unit law and s=p or s=q unless specified. Take the supremum of the fixed-length constants `typeAt` and `cotypeAt`. The finite-tuple test `tau_le_iff` follows directly since the sequence norm is finite. For `cot_le_iff` assume the law has finite s-moment, or is essentially bounded when s=∞. For an unbounded law the cotype infimum at s=∞ can vanish without being an admissible multiplier. Use [BanachSpaceTheory §B6.Cotype2][BST] for the real second-moment results on reindexing, zero padding, transport, Hilbert spaces and the obstructions obtained by repetition. Extend these to the indicated moments and fields. The transport estimate `type_cotype_transport` costs at most the distortion D of the embedding. At s=2, `real_tests` identifies the real constants with [Tau Ceti’s predicates][TC] and [Gaussian cotype][GC]. [II, 7.1.1–2 and 7.1.17, pp. 54–55, 67][book]
 
 In `matched_constants` decrease p or increase q without increasing the matched constants. Finite positive moment changes cost κ in the direction in which the random norm is moved. The triangle inequality and recovery of each coefficient by pairing with its conjugate give `unit_endpoints`, τ(1)=c(∞;1)=c(∞)=1. Orthogonality gives both Hilbert constants at two. Repetition of one vector rules out type above two and cotype below two, by comparison at moment two. On a complex space each phase constant is at most the real-sign constant by independent rotation of each vector. For the reverse estimates in `realification` use `signs_phases` from [RandomSums §2.1][RS]. The cost is π/2, including at the essential supremum. For `dual_cotype`, pair a primal and a conjugated dual sum, average and apply finite ℓᵖ duality. This gives c(p′,X∗)≤τ(p,X), including p=1. [II, pp. 54–56, 7.1.13, p. 63][book]
 
@@ -69,7 +69,7 @@ Order the lengths decreasingly and apply ν-cotype to xⱼ/j^b with b=(1/q−1/r
 
 ### 2.1 Summing operators with two exponents
 
-For 1≤p,q<∞ write π(q,p;T) for `summing q p T`. The test `summing_le_iff` identifies it as the least C with `‖(Txᵢ)‖q ≤ C weakLpNorm(p,x)`. In `summing_comp` bound the effect of pre- and postcomposition by the product of the two operator norms. The diagonal is [`ContinuousLinearMap.summingENorm`][SUM] by `summing_diag`. For a subspace embedded isometrically in C(K), `weakLp_evaluation` expresses the weak norm as the maximum over t∈K of ‖(xᵢ(t))‖ₚ. Interchange the two suprema over the dual unit ball and the coefficient ℓ^(p′) ball, then use point evaluation. [II, 7.2.1–2, p. 74][book]
+For 1≤p,q<∞ write π(q,p;T) for `summing q p T`. The finite-tuple test `summing_le_iff` follows by unfolding the supremum. It identifies π(q,p;T) as the least C with `‖(Txᵢ)‖q ≤ C weakLpNorm(p,x)`. In `summing_comp` bound the effect of pre- and postcomposition by the product of the two operator norms. The diagonal is [`ContinuousLinearMap.summingENorm`][SUM] by `summing_diag`. For a subspace embedded isometrically in C(K), `weakLp_evaluation` expresses the weak norm as the maximum over t∈K of ‖(xᵢ(t))‖ₚ. Interchange the two suprema over the dual unit ball and the coefficient ℓ^(p′) ball, then use point evaluation. [II, 7.2.1–2, p. 74][book]
 
 If Y has cotype q<∞ then `summing_of_cotype` gives π(q,1;T)≤c(q,Y)‖T‖ for T from any X into Y. Every unit combination is bounded by the weak ℓ¹ norm. Apply T before taking the q-moment.
 
@@ -209,11 +209,13 @@ Now apply Gaussian covariance comparison between the two tests. Use Gaussian typ
 
 ### 3.3 One-sided Fourier estimates
 
-For complex X, 1≤p≤2, take counting measure on ℤ and probability Haar measure on the circle. A synthesis bound ℓᵖ→L^(p′) with constant A gives τ(p)≤A. A coefficient bound Lᵖ→ℓ^(p′) with constant B gives c(p′)≤B. Multiply the vectors by independent phases, apply the respective bound to finite polynomials and average. The random sum has the same distribution at every point. Use the elementary endpoints at p=1. These are `fourier_geometry` with `LatticeBound` and `TorusBound`. [II, 7.3.6, pp. 95–96][book]
+For complex X, 1≤p≤2, take counting measure on ℤ and probability Haar measure on the circle. A synthesis bound ℓᵖ→L^(p′) with constant A gives τ(p)≤A. A coefficient bound Lᵖ→ℓ^(p′) with constant B gives c(p′)≤B. Multiply the vectors by independent phases, apply the respective bound to finite polynomials and average. The random sum has the same distribution at every point. Use the elementary endpoints at p=1. The two implications in `fourier_geometry` use [`TauCeti.LatticeBound` and `TauCeti.TorusBound`][FT] with index type `Fin 1`. [II, 7.3.6, pp. 95–96][book]
 
-At two, the upper polynomial bound is exactly the synthesis test and the reverse polynomial bound gives the coefficient test by density. Each is equivalent to Euclidean Fourier type two by transference. Thus either alone implies both type and cotype two, and hence a Hilbert isomorphism with the §3.2 distortion. Conversely conjugate Hilbert-valued Plancherel by that isomorphism. This supplies the characterization cited in Volume I, 2.1.18. [II, 7.3.5, pp. 94–95][book]
+For 1<p≤2 and q=p′, [`TauCeti.FourierBound.latticeBound` and `TauCeti.FourierBound.torusBound`][FT] transfer a Euclidean bound to the lattice and the torus. In dimension one the factor is `sincLower(q)^(−1/q)`. At conjugate exponents [`TauCeti.latticeBound_strongDual_iff_torusBound`][FT] identifies the lattice bound on X∗ with the torus bound on X at the same constant. Use [OperatorsOnBochnerSpaces §§7.1–7.2][OB] for the converse transference.
 
-*Needs:* §§1.1 and 3.2; OperatorsOnBochnerSpaces §§7.1–7.2; Mathlib Fourier series on the unit torus.
+At two the upper polynomial bound is the synthesis test. The reverse polynomial bound is the coefficient test restricted to polynomials, which suffice by density. Each is equivalent to Euclidean Fourier type two by transference. Thus either alone implies both type and cotype two, and hence a Hilbert isomorphism with the §3.2 distortion. Conversely conjugate Hilbert-valued Plancherel by that isomorphism. This supplies the characterization cited in Volume I, 2.1.18. [II, 7.3.5, pp. 94–95][book]
+
+*Needs:* §§1.1 and 3.2; OperatorsOnBochnerSpaces §§7.1–7.2; Tau Ceti Fourier bounds; Mathlib Fourier series on the unit torus.
 
 **Check.** The one-frequency test forces A,B≥1. The proof of `fourier_two` uses just one direction of the polynomial estimate at a time.
 
@@ -247,9 +249,9 @@ For `missing_blocks`, absence at distortion 1+ε gives τ(p)≤5 for 1≤p≤1+(
 
 If X lacks finite cotype, `universal_blocks` embeds each finite-dimensional Y into X with any distortion D>1. Hence `universal_representation` gives [finite representability][FR] of every Y in X. Compose §1.3 with the uniform ℓ∞ embeddings, splitting the allowed distortion. Hence a local isomorphism-stable property that fails somewhere implies finite cotype. Here locality tests all finite subspaces with **one** parameter and transport may change that parameter as a function only of its old value and the distortion. For each fixed 0<s<∞, `cotype_iff_gaussian_bound` characterizes finite cotype by the uniform estimate Gₛ≤C Hₛ. Test on ℓ∞ blocks where Hₛ=1 and the Gaussian maximum is unbounded, and use §2.4 for sufficiency. Uniform ℓ∞ containment forces uniform ℓ¹ containment by the grid, so nontrivial type implies finite cotype. [II, 7.3.10–15, pp. 97–100][book]
 
-*Needs:* §§1.3, 2.4 and 4.1; RandomSums §2.1; UMDSpaces §6.1; Tau Ceti finite representability.
+*Needs:* §§1.3, 2.4 and 4.1; RandomSums §2.1; Tau Ceti finite representability.
 
-**Check.** For the qualitative real implication use [UMDSpaces §6.1][UMD]. Its `type_of_missing_l1_block` needs no UMD assumption. The quantitative test here allows complex-linear embeddings and detects cotype as well.
+**Check.** For this check only, compare the qualitative real implication with `type_of_missing_l1_block` in [UMDSpaces §6.1][UMD]. That result needs no UMD assumption. The quantitative test here allows complex-linear embeddings and detects cotype as well.
 
 ### 4.3 A quantitative cotype exponent from type
 
@@ -337,7 +339,7 @@ For real X use the Gaussian complexification of [OperatorsOnBochnerSpaces §2.5]
 
 For finite arrays let Dₚ be `doubleNorm`, using independent row and column units, and Fₚ the norm with independent entries. For 1≤p<∞ let αₚ bound Dₚ(ax) by αₚ‖a‖∞Dₚ(x) for entrywise products. Let Δₚ bound the lower triangular mask including the diagonal. These are `maskConst` for `Mask.full` and `Mask.lower`. Zero padding handles rectangles and transposition gives the upper triangle. Write α, Δ for p=2. Squaring the estimate squares the sup norm as well. [II, 7.5.1–2 and 7.5.7, pp. 130–131, 136][book] · [Erratum, p. 130][errata]
 
-Define `plus` and `minus` by Fₚ≤αₚ⁺Dₚ and Dₚ≤αₚ⁻Fₚ respectively. Then
+Following [II, Proposition 7.5.4(2), p. 132][book], let `plus` be the least αₚ⁺ with Fₚ≤αₚ⁺Dₚ and `minus` the least αₚ⁻ with Dₚ≤αₚ⁻Fₚ. Then
 `max(αₚ⁺,αₚ⁻) ≤ αₚ ≤ αₚ⁺αₚ⁻` and Δₚ≤αₚ.
 Average independent entry rotations, also applying contraction to the inverse rotations for the reverse inequality. For the upper bound pass through Fₚ. This identifies the coordinate bijection between the finite single and iterated spans, with norm ≤αₚ⁻ and inverse norm ≤αₚ⁺. Two applications of moment comparison and mixed Minkowski in `mask_change_moment` show that changing p to r costs at most (κ(r,p)κ(p,r))² for either mask. [II, 7.5.3–5, pp. 131–135][book]
 
@@ -423,7 +425,7 @@ Appendix F and II, 7.2.12–15 work over the reals. Section 2.6 extends the powe
 
 ### From OperatorsOnBochnerSpaces
 
-[OperatorsOnBochnerSpaces][OB] §§2.5, 3.2–3.3 and 7.1–7.2 give Gaussian complexification, the two isometric Bochner interpolation formulas, and equivalence of the Euclidean, lattice and torus Fourier bounds. We use only finite exponents for interpolation.
+[OperatorsOnBochnerSpaces][OB] §§2.5 and 3.2–3.3 give Gaussian complexification and the two isometric Bochner interpolation formulas. We use only finite exponents for interpolation. For Fourier type use §§7.1–7.2 to pass from the lattice or torus to Euclidean space and [Tau Ceti][FT] for the other direction.
 
 ### From UMDSpaces
 
@@ -453,6 +455,8 @@ T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I
 [volume]: https://doi.org/10.1007/978-3-319-69808-3
 [errata]: https://fa.ewi.tudelft.nl/~neerven/ABS/errata-vol2.pdf
 [RS]: ../RandomSums/README.md
+[RSC]: ../RandomSums/README.md#conventions
+[RSM]: ../RandomSums/README.md#24-moment-comparison-and-gaussian-limits
 [UMD]: ../UMDSpaces/README.md
 [OB]: ../OperatorsOnBochnerSpaces/README.md
 [BS]: ../BochnerSpaces/README.md
@@ -461,6 +465,7 @@ T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I
 [NC]: ../NoncommutativeIntegration/README.md
 [MS]: ../MarcinkiewiczSpaces/README.md
 [TC]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Normed/Module/RademacherSum/TypeCotype.lean
+[FT]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Fourier/FourierType/Torus.lean
 [CX]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Normed/Module/Complexification.lean
 [LPO]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/MeasureTheory/Function/Lp/Order.lean
 [LN]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/MeasureTheory/Function/Lorentz.lean
