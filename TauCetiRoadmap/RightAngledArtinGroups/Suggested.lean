@@ -22,6 +22,8 @@ Layer 4, which use the standard family and the definitions of other roadmaps.
 
 namespace TauCetiRoadmap.RightAngledArtinGroups
 
+open scoped commutatorElement
+
 variable {V W : Type*}
 
 /-! ## Layer 1: the groups -/
@@ -102,7 +104,7 @@ theorem piling_eq_iff (Γ : SimpleGraph V) [DecidableEq V] [DecidableRel Γ.Adj]
   sorry
 
 /-- Right-angled Artin groups are torsion-free (§2.3). -/
-theorem isTorsionFree (Γ : SimpleGraph V) : Monoid.IsTorsionFree (RightAngledArtinGroup Γ) := by
+theorem isTorsionFree (Γ : SimpleGraph V) : IsMulTorsionFree (RightAngledArtinGroup Γ) := by
   sorry
 
 /-- Raising the generators to the power `N` is an injective endomorphism (§2.3). -/
