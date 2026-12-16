@@ -8,13 +8,17 @@ import TauCeti.LinearAlgebra.Graded.FrobeniusDuality
 `README.md`. The statements here suggest Lean forms for particular milestones; discharging
 all of them finishes neither a layer nor the roadmap.
 
-The stated results are self-injectivity and finite-module biduality (§0.1), the abelian
-heart theorem (§2.1), the finite-length splitting lemma underlying the perverse weight
-filtration (§5.4), and the similitude signs and graded Frobenius reciprocity of §§8.1–8.2.
-The latter include generalized-eigenspace multiplicities, reciprocal polynomials, the
-middle-degree signs and the global determinant relation, without semisimplicity. The
-Euler characteristic and the alternating Frobenius determinant of §8.2 are Tau Ceti's
-`TauCeti.gradedEulerChar` and `TauCeti.gradedDelta`.
+The stated results are the finite-length splitting lemma
+underlying the perverse weight filtration (§5.4) and the similitude signs and graded
+Frobenius reciprocity of §§8.1–8.2. The latter include generalized-eigenspace
+multiplicities, reciprocal polynomials, the middle-degree signs and the global determinant
+relation, without semisimplicity. The Euler characteristic and the alternating Frobenius
+determinant of §8.2 are Tau Ceti's `TauCeti.gradedEulerChar` and `TauCeti.gradedDelta`.
+The self-injectivity and finite-module biduality of §0.1
+and the abelian heart theorem of §2.1 are proved in the pinned Tau Ceti
+(`Module.Injective.quotient_self`, `Module.IsReflexive.of_injective_of_finite`,
+`CategoryTheory.Triangulated.TStructure.instAbelianHeartFullSubcategory`) and are not
+restated here.
 
 The geometric headlines require objects absent at the pins: bounded constructible étale
 coefficient categories and their six operations for Verdier/Poincaré duality and flat
@@ -41,30 +45,6 @@ open CategoryTheory Limits Pretriangulated Triangulated
 universe u v
 
 namespace TauCetiRoadmap.EtaleDualityAndPerverseSheaves
-
-/-- Every positive uniformizer-power quotient of a DVR is self-injective.
-This includes equal-characteristic DVRs and ramified mixed-characteristic DVRs. -/
-theorem uniformizerQuotient_selfInjective
-    (O : Type u) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
-    (π : O) (hπ : Irreducible π) (m : ℕ) (hm : 0 < m) :
-    Module.Injective (O ⧸ Ideal.span {π ^ m}) (O ⧸ Ideal.span {π ^ m}) := by
-  sorry
-
-/-- Finite biduality over a Noetherian self-injective coefficient ring requires
-finite generation, but does not require projectivity. -/
-theorem finiteModule_eval_bijective
-    (R : Type u) [CommRing R] [IsNoetherianRing R] [Module.Injective R R]
-    (M : Type v) [AddCommGroup M] [Module R M] [Module.Finite R M] :
-    Function.Bijective (Module.Dual.eval R M) := by
-  sorry
-
-/-- The heart of a t-structure on a triangulated category admits an abelian structure.
-No boundedness or nondegeneracy of the t-structure is assumed. -/
-theorem heart_abelian {C : Type*} [Category C] [Preadditive C] [HasZeroObject C]
-    [HasShift C ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive]
-    [Pretriangulated C] [IsTriangulated C] (t : TStructure C) :
-    Nonempty (Abelian t.heart.FullSubcategory) := by
-  sorry
 
 section SplittingLemma
 variable {C : Type u} [Category.{v} C] [Abelian C]
@@ -141,7 +121,8 @@ def frobPoly {V : Type*} [AddCommGroup V] [Module E V] [FiniteDimensional E V]
 
 /-- §8.2: perfect complementary pairings with the Poincaré multiplier and Koszul sign
 imply reciprocal Frobenius polynomials, the middle determinant signs, and `Δ² = q^(dχ)`.
-Complementary integer degrees are indexed by the relation `i + j = 2d`. -/
+Complementary integer degrees are indexed by the relation `i + j = 2d`; `Δ` and `χ` are Tau Ceti's
+`TauCeti.gradedDelta` and `TauCeti.gradedEulerChar` over the degrees `0 ≤ i ≤ 2d`. -/
 theorem poincareReciprocityExport [CharZero E] (d : ℕ) (q : Eˣ)
     (F : ∀ i, H i ≃ₗ[E] H i)
     (B : ∀ i j : ℤ, i + j = 2 * (d : ℤ) → H i →ₗ[E] H j →ₗ[E] E)
@@ -167,9 +148,9 @@ theorem poincareReciprocityExport [CharZero E] (d : ℕ) (q : Eˣ)
         (-1) ^ (Module.finrank E (H d) - Module.finrank E
           (Module.End.maxGenEigenspace (F d).toLinearMap ((q : E) ^ (d / 2)))) *
           (q : E) ^ ((d / 2) * Module.finrank E (H d))) ∧
-    gradedDelta H d F ^ 2 =
-      q ^ ((d : ℤ) * gradedEulerChar d (fun i => Module.finrank E (H i))) ∧
-    Even ((d : ℤ) * gradedEulerChar d (fun i => Module.finrank E (H i))) := by
+    TauCeti.gradedDelta H d F ^ 2 =
+      q ^ ((d : ℤ) * TauCeti.gradedEulerChar d (fun i => Module.finrank E (H i))) ∧
+    Even ((d : ℤ) * TauCeti.gradedEulerChar d (fun i => Module.finrank E (H i))) := by
   sorry
 
 end GradedReciprocity
