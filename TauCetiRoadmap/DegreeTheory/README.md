@@ -366,9 +366,9 @@ Lemma, not a feature of the construction. Prove the corollaries:
 
 **Checks.**
 
-- Tau Ceti's `not_covBy_degree_of_rePred` (no c.e. degree covers `⊥` in `TuringDegree`) does not
-  prove the corollary: by the Check of §0.2 no set degree covers `⊥` in `TuringDegree`, so it says
-  nothing about `SetDegree`.
+- Tau Ceti's `TauCeti.not_covBy_degree_of_rePred` (no c.e. degree covers `⊥` in `TuringDegree`) does
+  not prove the corollary: by the Check of §0.2 no set degree covers `⊥` in `TuringDegree`, so it
+  says nothing about `SetDegree`.
 
 ### Examples
 
@@ -816,15 +816,17 @@ Outside this roadmap:
   `TauCeti.ArithmeticalHierarchy.isSigma_one_jump`,
   `TauCeti.ArithmeticalHierarchy.isSigma_two_iff_isSigma_one_jump`,
   `TauCeti.Approximation.computableIn_jump_iff_exists_converges`;
-- constructions: `TauCeti.friedberg_muchnik`, `TauCeti.exists_low_degree_mem_Ioo`.
+- constructions: `TauCeti.friedberg_muchnik`, `TauCeti.exists_low_degree_mem_Ioo`,
+  `TauCeti.not_covBy_degree_of_rePred` (the last for the Check of §2.3).
 
 ### From ComputabilityTheory
 
 - §0.2 (stage computations, use and the use principle), §§1.1–1.2 (relative c.e. sets, stages of
   enumerations), §2.2 (reducibility of sets, the parity join, degrees), §3.1 (the jump), §3.2 (the
-  arithmetical hierarchy and Post's theorem), §4.3 (the Limit Lemma, relativized), §4.4 (functions
-  of c.e. degree), §5.3 (Kleene–Post), §8.3 (Friedberg–Muchnik), §9.1 (length of agreement), §9.4
-  (the connective corollaries of Sacks splitting).
+  arithmetical hierarchy and Post's theorem), §4.3 (the Limit Lemma, relativized), §5.3
+  (Kleene–Post), §§6.1 and 6.3 (injury and initialization in finite-injury arguments, compared in
+  the Conventions), §8.3 (Friedberg–Muchnik), §9.1 (length of agreement), §9.4 (the connective
+  corollaries of Sacks splitting).
 
 ## References
 
@@ -859,7 +861,7 @@ Outside this roadmap:
   <https://people.math.wisc.edu/~awmille1/old/m773-07/cmpthy.pdf>.
 - G. E. Sacks, "On the degrees less than 0′", *Ann. of Math.* 77 (1963), 211–231.
 - G. E. Sacks, "Recursive enumerability and the jump operator", *Trans. Amer. Math. Soc.* 108
-  (1963).
+  (1963), 223–239.
 - G. E. Sacks, "The recursively enumerable degrees are dense", *Ann. of Math.* 80 (1964), 300–312.
 - J. R. Shoenfield, "On degrees of unsolvability", *Ann. of Math.* 69 (1959), 644–653.
 - R. A. Shore, *The Turing Degrees: Global and Local Structure*, draft of 2015-05-20;
