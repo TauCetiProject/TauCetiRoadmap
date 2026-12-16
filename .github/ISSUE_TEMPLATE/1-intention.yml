@@ -139,6 +139,7 @@ body:
         - BoundaryIntegralEquationsAndBoundaryElements
         - BoundsOnCodes
         - BraidedFusionAndModularData
+        - BranchingNumberAndTreePercolation
         - BranchingProcessesAndRandomGraphs
         - BranchingRandomWalks
         - BrauerOvalsAndMinimalGersgorinSets
@@ -536,6 +537,7 @@ body:
         - HomologicalStabilityOfGeneralLinearGroups
         - HomotopySpheres
         - HopfBraidingAndDoubles
+        - HopfieldModelThermodynamics
         - HopfieldNetworks
         - HopfologicalAlgebra
         - HorosphericalHomogeneousSpaces
@@ -622,6 +624,7 @@ body:
         - LefschetzPencilsAndVanishingCycles
         - LefschetzPencilsAndVanishingCyclesPartII
         - LevelOneAutomorphicFormsForClassicalGroups
+        - LevyItoDecomposition
         - LevyProcesses
         - LiCoefficientsArithmeticFormula
         - LieGroupoidsPoisson
