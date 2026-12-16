@@ -81,6 +81,17 @@ theorem numEnds_mulCayley_eq_zero_iff [Finite ι] (P : Group.Generators G ι) :
 
 /-! ## Layer 3: computations -/
 
+/-- The infinite cyclic group has two ends (§3.1). -/
+theorem numEnds_mulCayley_int [Finite ι] (P : Group.Generators (Multiplicative ℤ) ι) :
+    numEnds (SimpleGraph.mulCayley (Set.range P.val)) = 2 := by
+  sorry
+
+/-- A free abelian group of rank at least two has one end (§3.1). -/
+theorem numEnds_mulCayley_freeAbelian [Finite ι] {n : ℕ} (hn : 2 ≤ n)
+    (P : Group.Generators (Multiplicative (Fin n → ℤ)) ι) :
+    numEnds (SimpleGraph.mulCayley (Set.range P.val)) = 1 := by
+  sorry
+
 /-- A free group of rank at least two has infinitely many ends (§3.1). -/
 theorem numEnds_mulCayley_freeGroup {n : ℕ} (hn : 2 ≤ n) :
     numEnds (SimpleGraph.mulCayley
