@@ -664,6 +664,178 @@ the displayed five-group table is derived from them and the presentations,
 not copied from a complete table in either paper. Other nonsimple cases
 still belong to the complete L₉ target.
 
+### The nonsimple nonabelian α=2 portion of L₉
+
+[VLsocle86, Theorem 2, printed pp. 88–90] supplies the classification
+with exactly two conjugacy classes outside the socle. Here α(G) denotes
+that number, k(G) the class number, and r(G) the finite-double rank; the
+source instead writes r(G) for the class number. Its three cases are
+(a) a Frobenius group with complement C₃ and the specified elementary
+abelian Sylow actions, (b) C₄ or an inversion extension H⋊C₄, and
+(c) C₂×(H⋊C₂), where H in (b),(c) is nontrivial abelian of odd order
+with elementary abelian Sylow subgroups. Derive the following bounded
+subtable, and prove its presentations, socles, class families and
+centralizer isomorphisms. These are roadmap targets with primary-source
+support, rather than completed Lean classification proofs.
+
+Write Fₕ=H⋊⟨g⟩ with |g|=3 for case (a), Bₕ=Cₕ⋊⟨t⟩ with |t|=4
+acting by inversion for case (b), and Eₕ=C₂×(Cₕ⋊C₂) for case (c).
+The exact actions and presentations are fixed below.
+
+| Case | Group | k(G) | Order of G | r(G) |
+| --- | --- | --- | --- | --- |
+| (a) | F₄=(C₂×C₂)⋊C₃ ≅ A₄ | 4 | 12 | 14 |
+| (a) | F₇=C₇⋊C₃ | 5 | 21 | 25 |
+| (a) | F₁₃=C₁₃⋊C₃ | 7 | 39 | 65 |
+| (a) | F₁₆=C₂⁴⋊C₃ | 8 | 48 | 94 |
+| (a) | F₁₉=C₁₉⋊C₃ | 9 | 57 | 129 |
+| (b) | B₃=C₃⋊C₄ | 6 | 12 | 32 |
+| (b) | B₅=C₅⋊C₄ | 8 | 20 | 64 |
+| (c) | E₃=C₂×(C₃⋊C₂) | 6 | 12 | 32 |
+| (c) | E₅=C₂×(C₅⋊C₂) | 8 | 20 | 64 |
+
+#### Frobenius actions, finite restriction and presentations
+
+For case (a), write h=|H| and T(u)=gug⁻¹. The action is fixed-point-free.
+Theorem 2(a) begins on printed p. 88; its one-dimensional eigenvalue
+and two-dimensional irreducible formulas occur on printed p. 89, with
+their proof continuing on p. 90. For p≡1 modulo 3 the nontrivial
+C₃-action splits into the two nontrivial cube-root eigenvalues; for
+p≡2 modulo 3 the polynomial X²+X+1 is irreducible and each Sylow
+subgroup has even dimension over Fₚ. Exclude p=3: an order-three
+linear transformation on a nonzero F₃-vector space has a nonzero
+fixed vector, since (T−1)³=0.
+
+The class formula k(Fₕ)=3+(h−1)/3 gives h≤19 for k≤9. The smallest
+eligible 2-Sylow has order 4, and its next possible order is 16;
+positive even-dimensional Sylows at p=5,11,17 already have orders
+25,121,289. The remaining eligible primes below 20 are 7,13,19,
+and only their first powers fit the bound. Distinct eligible Sylow
+factors have product at least 4·7=28. Thus exactly
+H=C₂²,C₇,C₁₃,C₂⁴,C₁₉ occur. The trivial kernel would give C₃ with
+α=0. In particular, this case has k≥4.
+
+Fix these actual presentations:
+
+- F₄: `⟨x,y,g | x²=y²=g³=1, xy=yx, gxg⁻¹=y, gyg⁻¹=xy⟩`.
+- F₇: `⟨a,g | a⁷=g³=1, gag⁻¹=a²⟩`.
+- F₁₃: `⟨a,g | a¹³=g³=1, gag⁻¹=a³⟩`.
+- F₁₆: generators `x₁,y₁,x₂,y₂,g`, with every kernel generator
+  squaring to 1, all four commuting pairwise, `g³=1`,
+  `gxᵢg⁻¹=yᵢ` and `gyᵢg⁻¹=xᵢyᵢ` for i=1,2.
+- F₁₉: `⟨a,g | a¹⁹=g³=1, gag⁻¹=a⁷⟩`.
+
+Prove uniqueness up to group isomorphism under this bound. Over F₂
+there is one nontrivial irreducible C₃-module, of dimension two;
+semisimplicity gives one copy for h=4 and two copies for h=16.
+For h=7,13,19 the two allowable scalar roots are respectively
+{2,4}, {3,9} and {7,11}; replacing g by g⁻¹ identifies the two
+actions in each pair. No higher-dimensional odd-prime eigenspace
+multiplicity fits h≤19. Our left-conjugation convention is compared
+with the source's `uᵍ=g⁻¹ug` by inverting the chosen complement
+generator where required. Prove the displayed relations present the
+specified semidirect products, with the stated group orders and
+socle H; the irreducible kernel summands are minimal normal
+subgroups and generate H.
+
+For each of these five groups, give every class and centralizer:
+
+- The identity has centralizer Fₕ.
+- Each nonidentity kernel orbit `{u,T(u),T²(u)}`, counted once,
+  has centralizer H. There are (h−1)/3 such classes.
+- The two outside classes are Hg and Hg², represented by g and g²;
+  each has centralizer `⟨g⟩≅C₃`.
+
+Prove the outside cosets are single classes using the bijectivity
+of 1−T and 1−T² on the kernel. Fixed-point-freeness excludes
+nontrivial complement powers from a nonidentity kernel centralizer.
+Applying the supplied centralizer-character comparison then gives
+
+`r(Fₕ)=k(Fₕ)+((h−1)/3)h+6=(h²+26)/3`.
+
+Exactly F₄ and F₇ in this case satisfy r≤50.
+
+#### The two inversion families
+
+Cases (b),(c) and their class-number formula k=h+3 are displayed
+on printed p. 89, with their proof on pp. 89–90. For nontrivial odd
+H the bound k≤9 gives h≤6, so its elementary Sylow structure forces
+H=C₃ or C₅. Thus both nonabelian families have k≥6.
+
+For h=3,5, use the exact case-(b) presentation
+
+`Bₕ=⟨a,t | aʰ=1, t⁴=1, tat⁻¹=a⁻¹⟩`.
+
+The action has kernel `⟨t²⟩` and the socle is H×`⟨t²⟩`.
+For each h provide these exhaustive class and centralizer families:
+
+- The central singleton classes 1 and t² each have centralizer Bₕ.
+- Inside H×`⟨t²⟩`, the pairs
+  `{u t^(2j),u⁻¹ t^(2j)}` for nonidentity u∈H and j=0,1,
+  with each inverse pair counted once, give h−1 classes.
+  Every such centralizer is H×`⟨t²⟩≅H×C₂`.
+- The classes Ht and Ht³, represented by t and t³, each have
+  centralizer `⟨t⟩≅C₄`.
+
+For h=3,5, use the exact case-(c) presentation
+
+`Eₕ=⟨a,z,t | aʰ=z²=t²=1, za=az, zt=tz, tat⁻¹=a⁻¹⟩`.
+
+Here z generates the extra C₂ factor and the socle is H×`⟨z⟩`.
+Its exhaustive families are:
+
+- The central singleton classes 1 and z each have centralizer Eₕ.
+- The pairs `{u zʲ,u⁻¹ zʲ}` for nonidentity u∈H and j=0,1,
+  counted once per inverse pair, give h−1 classes, with
+  centralizer H×`⟨z⟩≅H×C₂` in every case.
+- The classes Ht and zHt, represented by t and zt, each have
+  centralizer `⟨z,t⟩≅C₂×C₂`.
+
+For both families, prove these class descriptions using the
+inversion action and bijectivity of squaring on odd H. The resulting
+class number and double rank are
+
+`k(Bₕ)=k(Eₕ)=h+3`,
+
+`r(Bₕ)=r(Eₕ)=2k+(h−1)(2h)+8=2h²+14`.
+
+Thus h=3 gives k=6 and r=32, whereas h=5 gives k=8 and r=64.
+Exactly B₃ and E₃ in these families satisfy r≤50. The centralizer
+C₄ in (b) and C₂×C₂ in (c) must remain distinct despite their equal
+class numbers.
+
+#### Nonisomorphism, the existing abelian entry and scope
+
+Prove the nine displayed nonabelian groups are pairwise
+nonisomorphic. Within case (a) their orders differ. Within each
+inversion family the orders distinguish h=3 from h=5; between the
+two families at fixed h, their Sylow-2 types are C₄ and C₂×C₂.
+At order 12, F₄≅A₄ has trivial center, whereas B₃ and E₃ have
+center C₂. Thus the repeated order, k or r values do not identify
+any two of the entries.
+
+Theorem 2(b) also includes the already listed abelian group C₄.
+Its presentation is `⟨t | t⁴=1⟩`, its socle is `⟨t²⟩`, and it
+has four singleton classes with centralizer C₄ each: α=2, k=4,
+r=16. Retain it in the abelian subtable once; it is a remark here,
+not a tenth new nonabelian entry. The nontrivial-H assertion of
+exactly two central classes in Bₕ is not applied to C₄. The
+trivial-H specialization of case (c) is C₂×C₂ with α=0 and is
+excluded.
+
+These nine nonabelian entries together with that existing C₄
+constitute the complete α=2 portion of L₉. Four of the nine
+nonabelian entries satisfy r≤50; including the existing C₄ gives
+five α=2 entries passing the filter. The finite restriction,
+presentations, class-centralizer calculations and rank filter
+above are derived targets from [VLsocle86, Theorem 2], not a
+claim that the source prints this particular bounded table or
+that its Lean proof is complete. The other α values and remaining
+nonsimple cases, complete L₉/centralizer theorem, independent
+r≤50⇒k≤9 reduction, corrected complete 33-group filtering and
+finite-list S-separation remain open obligations. Native
+validation of these classification and connecting proofs is UNRUN.
+
 Separately prove the reduction `r(G)≤50 ⇒ k(G)≤9` used in [CGR] Theorem 2.
 Spell out its lower bounds on class numbers of groups with nontrivial
 center and the centralizer-order/class-equation argument from printed
@@ -685,7 +857,7 @@ classification → finite-list S separation. The generic order bound does
 not replace the explicit complete table. [Landauer] supplies the
 nonabelian simple subtable stated above; [VL85, VL86] are the general
 classification sources cited by [CGR, reference 35]. The abelian entries
-and their centralizers are stated above. The α=1 and nonabelian nilpotent
+and their centralizers are stated above. The α=1, α=2 and nonabelian nilpotent
 subtables above specify their complete centralizer families and exact
 classification inputs from [VLsocle86, VLnil85]. The remaining nonsimple
 nonabelian entries, presentations and centralizer isomorphisms are also
@@ -831,7 +1003,10 @@ Verlinde under their hypotheses. TensorGroupActionsAndEquivariantization
   Theorem 1 and its proof on printed p. 87 characterize α=1 and give the
   class-number formula. The seven-entry k≤9 restriction, presentations,
   centralizer families and double-rank filter above are derived from
-  this theorem; the source is not cited as a complete L₉ table.
+  this theorem. Theorem 2 and its proof on printed pp. 88–90 supply
+  the α=2 classification; its nine nonabelian entries, the existing C₄
+  remark, actions, presentations, centralizers and rank filter above
+  are derived under k≤9. Neither theorem is cited as a complete L₉ table.
 - [VL85] A. Vera López and J. Vera López, *Classification of finite groups
   according to the number of conjugacy classes*, Israel J. Math. 51
   (1985), 305–338, [DOI 10.1007/BF02764723](https://doi.org/10.1007/BF02764723).
