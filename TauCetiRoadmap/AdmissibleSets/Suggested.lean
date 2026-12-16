@@ -672,9 +672,12 @@ theorem IsAdmissibleLanguage.withConstants {A : ZFSet.{0}} (hA : IsAdmissible A)
 
 /-- §4.2: the translation of codes along `L →ᴸ L[[ℕ]]` preserves membership in the fragment: the
 code of the image of `φ` lies in `A` iff the code of `φ` does. The translation and its inverse on
-codes are `Σ`-recursive in `A`. -/
+codes are `Σ`-recursive in `A`, by recursion on the tags of codes, so the `Δ₁` clauses of
+`IsAdmissibleLanguage` are not needed: the hypotheses are those `internalDerives_of_entails`
+supplies. -/
 theorem code_onBoundedFormulaInf_mem_iff {A : ZFSet.{0}} (hA : IsAdmissible A)
-    {κ : SymbolCoding L} (hL : IsAdmissibleLanguage A κ) {n : ℕ} (φ : L.BoundedFormulaω Empty n) :
+    {κ : SymbolCoding L} (hκ : κ.Injective) (hsym : ∀ f, κ.funCode f ∈ A)
+    (hrel : ∀ R, κ.relCode R ∈ A) {n : ℕ} (φ : L.BoundedFormulaω Empty n) :
     code κ.withConstants ((L.lhomWithConstants ℕ).onBoundedFormulaInf φ) ∈ A ↔ code κ φ ∈ A := by
   sorry
 
@@ -810,9 +813,11 @@ mapped at level `n + 1` with `j.castSucc`, so the generalized variable, the last
 inserting at the last slot would put the Henkin variable there instead. Hence the transfer is
 stated for every `j`: it carries an internal derivation from the image of `T` to one from `T`
 itself, each rule to the same rule, and an axiom used at level `m` to the same axiom used at
-level `m + 1`. -/
+level `m + 1`. The map is defined by recursion on the tags of codes, so it needs only an
+injective coding with symbol codes in `A`, not the `Δ₁` clauses of `IsAdmissibleLanguage`. -/
 theorem internalDerives_replaceConstants {A : ZFSet.{0}} (hA : IsAdmissible A)
-    {κ : SymbolCoding L} (hL : IsAdmissibleLanguage A κ) :
+    {κ : SymbolCoding L} (hκ : κ.Injective) (hsym : ∀ f, κ.funCode f ∈ A)
+    (hrel : ∀ R, κ.relCode R ∈ A) :
     ∃ r : (n : ℕ) → Fin (n + 1) → ZFSet.{0} → ZFSet.{0},
       (∀ {T : L.Theoryω} {n : ℕ} {x : ZFSet.{0}} (j : Fin (n + 1)),
         InternalDerives κ.withConstants A
@@ -832,9 +837,10 @@ free variable (`internalDerives_replaceConstants` at the position `Fin.last n`, 
 `mapBound (Fin.last n).succAbove` is the lift `castLE`).
 `T` and `φ` contain no Henkin constants, so this derives the lift of `φ` at level `n + 1`;
 generalize the new variable and discharge the vacuous quantifier by the vacuous-quantifier axiom.
--/
+The hypotheses on `κ` are those `internalDerives_of_entails` supplies. -/
 theorem internalDerives_withConstants_iff {A : ZFSet.{0}} (hA : IsAdmissible A)
-    {κ : SymbolCoding L} (hL : IsAdmissibleLanguage A κ) {T : L.Theoryω} {n : ℕ}
+    {κ : SymbolCoding L} (hκ : κ.Injective) (hsym : ∀ f, κ.funCode f ∈ A)
+    (hrel : ∀ R, κ.relCode R ∈ A) {T : L.Theoryω} {n : ℕ}
     {φ : L.BoundedFormulaω Empty n} :
     InternalDerives κ.withConstants A
         (code κ.withConstants '' (L.lhomWithConstants ℕ).onTheoryω T) n

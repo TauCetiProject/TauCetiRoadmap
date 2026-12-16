@@ -560,7 +560,9 @@ Ceti `FirstOrder.Language.Fragment`. Prove its closure fields from transitivity 
   that the translation along `L →ᴸ L[[ℕ]]` preserves membership in the fragment in both
   directions, the translation of codes and its inverse being `Σ`-recursive in `A`; and that the
   fragment of `κ⁺` contains Tau Ceti's constant instances of the fragment of `κ`, each
-  with finitely many Henkin constants.
+  with finitely many Henkin constants. The translation and the replacement of §4.5 recurse on the
+  tags of codes, so these transfer results need only an injective coding with symbol codes in
+  `A`, the hypotheses of §5.2, and not the `Δ₁` clauses of an admissible language.
 
 *Needs:* Mathlib `FirstOrder.Language.lhomWithConstants`; Tau Ceti
 `FirstOrder.Language.Fragment`, `FirstOrder.Language.BoundedFormulaInf.substBounds`,
