@@ -608,12 +608,22 @@ described by a flag (finite or cofinite) and a canonical finite set. Verificatio
   on the earlier columns computes `C`, a contradiction;
 - **(C)** permanent agreement lengths of `R_e` are bounded (§3.4, by (B)), so the uses of permanent
   commitments of `R_e` and `N_e` are bounded;
+- **`A` is infinite**, so that §3.4 provides true stages beyond every stage: if `A` were finite,
+  nothing would enter `A` after some stage, so no commitment would be injured afterwards and every
+  commitment made after that stage would be permanent. `A` would be computable, so `Φ_e^A ≠ C` at
+  some `y`, and since `C_t → C` the agreement lengths of `R_e` would eventually stay at most `y`;
+  with finitely many commitments at each of the earlier stages, the uses of the commitments of each
+  `R_e` and `N_e` would be bounded. `J ≠ ℕ`, since `J ≥_T ∅′` is not computable, so some column `i ∉
+  J` of `B` is full, and all but finitely many of its elements would enter `A`, a contradiction;
 - **(D)** at the coding step after a true stage, every current commitment of every `R_e`, `N_e`
   with `e ≤ i` is permanent, simultaneously for all `e`, so column `i` of `A` differs from column
   `i` of `B` only below a bound `U_i` (§3.4: simultaneous window and column lemma);
 - **`A′ ≤_T J`**, by induction on `i` uniformly in `J`: given the column descriptions below `i`,
-  `∅′` computes the bounds of (C), `J` says whether column `i` of `B` is finite, and `∅′` decides
-  which of the finitely many candidates below `U_i` never enter; `A′(e)` is decided by (A);
+  `∅′` computes the bounds of (C), and `J` says whether column `i` of `B` is finite. Column `i` of
+  `B` is an initial segment of `{i} × ℕ`, so if it is finite `∅′` finds its length `n₀` as the
+  least `y` with `⟨i, y⟩ ∉ B` (a `Π⁰₁` question); `∅′` then decides which of the finitely many
+  elements of column `i` of `B` below `U_i` never enter `A`, every other element of that column
+  entering by (D). This describes column `i` of `A`. `A′(e)` is decided by (A);
 - **`J ≤_T A′`**: `J(x) = 1 - lim_y A(⟨x, y⟩)`, by the Limit Lemma relative to `A`;
 - **`C ≰_T A`**: (B) for every `e`.
 
