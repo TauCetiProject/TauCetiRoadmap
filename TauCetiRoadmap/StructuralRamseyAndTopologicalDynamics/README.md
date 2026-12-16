@@ -40,7 +40,7 @@ discrete space, the logic action on relational configurations, the finite hyperg
 theorem, the Rado graph, amenability of topological groups with `UCB`, the non-amenability of free
 groups, and McDiarmid's inequality.
 
-Three other roadmaps supply the rest:
+Four other roadmaps supply the rest:
 
 - RandomGraphs: the Fraïssé limit of a Fraïssé class (§2.2), the transport between simple graphs
   and graph-language structures (§0.1), and the identification of Tau Ceti's Rado graph as the
@@ -48,7 +48,8 @@ Three other roadmaps supply the rest:
 - AmenableGroups: Day's fixed point theorem (§9.4) and invariant measures of amenable groups on
   compact spaces (§9.6);
 - CountableStructureSpaces: automorphism groups as stabilizers under the logic action, and their
-  closedness (§1.2).
+  closedness (§1.2);
+- ClassicalErgodicTheory: the natural extension of an endomorphism and its history law (§0.7).
 
 Layer 0 sets up automorphism groups, cosets and spaces of orders. Layer 1 develops the topological
 dynamics. Layer 2 is structural Ramsey theory. Layer 3 proves the Kechris–Pestov–Todorčević
@@ -229,7 +230,7 @@ of finite graphs), RandomGraphs §2.2 `exists_isFraisseLimit_of_isFraisse`, Rand
 ### Dependencies
 
 Mathlib model theory and topology; Tau Ceti's topology on `Equiv.Perm` and relational
-configurations; RandomGraphs §§2.2 and 4.2; CountableStructureSpaces §1.2.
+configurations; RandomGraphs Layer 1 and §§2.2 and 4.2; CountableStructureSpaces §1.2.
 
 ## Layer 1: topological dynamics of topological groups
 
