@@ -365,7 +365,10 @@ theorem depth_pgf [IsProbabilityMeasure μ]
 def standardized (α : ℝ) (n i : ℕ) (h : History) : ℝ :=
   ((depth h i : ℝ) - (1 - α) * Real.log n) / Real.sqrt ((1 - α) * Real.log n)
 
-/-- §5.1. Central limit theorems for the latest and a uniformly chosen vertex. -/
+/-- §5.1. Central limit theorems for the latest and a uniformly chosen vertex.
+The averaged distribution function in the second conjunct is that of the uniform sample.
+Its pointwise convergence is equivalent to convergence in distribution since the Gaussian
+limit has a continuous distribution function. -/
 theorem depth_clt [IsProbabilityMeasure μ]
     (ha : 0 ≤ α) (ha' : α < 1) (ht : -α < θ) (hg : FollowsGrowth μ α θ) :
     TendstoInDistribution (fun n : ℕ => standardized α n n) atTop (id : ℝ → ℝ)
@@ -379,9 +382,9 @@ theorem depth_clt [IsProbabilityMeasure μ]
 def familyLaw (b α : ℝ) : Measure Family := (gapLaw b α).map times
 
 /-- §5.2. The Laplace transform accounts for all children. -/
-theorem birth_transform {b : ℝ} (hb : 0 < b) (ha : 0 ≤ α) (s : ℝ) :
+theorem birth_transform {b : ℝ} (hb : 0 < b) (ha : 0 ≤ α) :
     IsProbabilityMeasure (familyLaw b α) ∧
-    m (familyLaw b α) s = if α < s then ENNReal.ofReal (b / (s - α)) else ∞ := by
+    ∀ s : ℝ, m (familyLaw b α) s = if α < s then ENNReal.ofReal (b / (s - α)) else ∞ := by
   sorry
 
 /-- §5.2. The reciprocal speed is the unique root above the typical scale. -/

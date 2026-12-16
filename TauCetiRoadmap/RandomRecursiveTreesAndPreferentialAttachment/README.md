@@ -226,8 +226,8 @@ probability zero. Compare [C] Proposition 11.1 for the choice of index.
 
 *Needs:* Mathlib `Measure.pi`, `expMeasure`, product integration; Tau Ceti exponential survival and memorylessness.
 
-**Check.** The law on a winning event has mass $1/3$ for the rate-one
-clock racing a rate-two clock. The winning residual is exactly zero.
+**Check.** When a rate-one clock races a rate-two clock, restricting
+to wins by the first clock gives mass $1/3$. Its residual is exactly zero.
 
 ### 3.2 A personal birth process
 
@@ -280,7 +280,7 @@ and uniform estimate follow by the arguments here.
 
 *Needs:* Mathlib `Measure.infinitePi`, `Real.tendsto_harmonic_sub_log`, integration of densities; Tau Ceti exponential moments and renewal counts, independent series, negative binomial masses.
 
-**Checks.** At time 0 the count is zero. At $b=\alpha=1$ and
+**Checks.** At time 0 the count is almost surely zero. At $b=\alpha=1$ and
 $t=\log 2$ it has mass $2^{-(k+1)}$ at $k\ge0$. The first event is
 included at $t=S_1$, an important endpoint when observing the tree at
 a birth.
@@ -390,8 +390,9 @@ and 11.12.
 
 *Needs:* §§3.2–3.4; Mathlib independent products and weak convergence.
 
-**Check.** At the seed time both ages are zero. The root has one
-child and vertex 1 has none. Omitting the extra term misses the seed.
+**Check.** In the embedding with $\tau_0=\tau_1=0$, both ages are
+zero at $n=1$. The root has one child and vertex 1 has none. Omitting
+the extra term misses the seed.
 
 ## Layer 4: Out-degrees
 
@@ -575,9 +576,10 @@ $\varepsilon$ to zero to discard the earlier labels.
 
 *Needs:* §§1.1–1.2; Mathlib finite products, polynomials, harmonic sums and weak convergence; Tau Ceti Lindeberg central limit theorem.
 
-**Checks.** $H_1=1$. At $(1/2,1/2)$ the probability $H_2=2$ is
-$1/3$. Treating the first edge as an ordinary weighted choice would
-lose the deterministic factor $z$.
+**Checks.** At $n=0$ the product is empty and the generating
+function is $z$ since $H_1=1$. Omitting the prefactor $z$ would
+give the constant 1, the generating function of depth zero.
+At $(1/2,1/2)$ the probability of $H_2=2$ is $1/3$.
 
 ### 5.2 The birth-time transform and its speed
 
@@ -611,7 +613,8 @@ $s=\alpha+\beta$ and has its maximum at $s=c+\alpha$ by differentiation.
 *Needs:* §3.2; BranchingRandomWalks §2.1, §5.1; Tau Ceti Poisson and negative binomial means; Mathlib measure uniqueness and calculus.
 
 **Checks.** At $s=\alpha$ the integral diverges even though division
-by zero in the reals would return zero. At $b=\beta$ one has $m(1)=1$.
+by zero in the reals would return zero. For $0\le\alpha<1$ and
+$b=\beta$ one has $m(1)=1$.
 
 ### 5.3 Height with a distinguished root
 
@@ -723,6 +726,8 @@ own history law and the two supplier carriers below.
   the homogeneous expected exponential sum at generation $k$.
 - §§5.1 and 5.3 supply `speedSet` and `speed` for offspring mean
   greater than one and some positive $s$ with $0<m(s)<\infty$.
+  The speed theorem uses `mean` and `Extinct` from BranchingRandomWalks §1.4
+  and the generation minimum `minimum` from BranchingRandomWalks §2.3.
   Section 5.3 here checks both hypotheses and survival in the seed
   field. Section 5.2 identifies the supremum.
 
