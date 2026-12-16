@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.AlgebraicGeometry.Cohomology.Genus
+import TauCeti.AlgebraicGeometry.EllipticCurve.BinaryModels
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.ProjModel
-import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Basic
 
 /-!
 # Genus-one fibrations and rational elliptic surfaces: headline target signatures
@@ -10,11 +10,15 @@ import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Basic
 `README.md`. Discharging these statements finishes neither a layer nor the roadmap.
 
 The statements are Ferrand's scheme pushout existence with its affine-neighborhood hypothesis
-(§1.5), the affine ADE matrix classification (§2.5), rational points on smooth genus-one curves
-over every finite field (§2.15), the classification of smooth proper genus-one curves over
-F₂ by five projective Weierstrass models (§2.22), and the characteristic-two-or-three restriction
-for regular nonsmooth genus-one curves (§4.16). The genus is the native coherent-cohomology
-genus; its finite-dimensionality instance is explicit because that definition requires it.
+(§1.5), rational points on smooth genus-one curves over every finite field (§2.15), the
+classification of smooth proper genus-one curves over F₂ by the five projective Weierstrass
+models `TauCeti.F2Model` (§2.22), and the characteristic-two-or-three restriction for regular
+nonsmooth genus-one curves (§4.16). The genus is the native coherent-cohomology genus; its
+finite-dimensionality instance is explicit because that definition requires it. The affine ADE
+matrix classification (§2.5) and the classification of smooth binary Weierstrass equations up to
+change of variables (§§2.23–2.24) are proved by the pinned Tau Ceti
+(`Matrix.exists_affineDynkinType_of_mulVec_eq_zero`,
+`WeierstrassCurve.existsUnique_variableChange_smul_eq_F2Model`) and are not restated here.
 
 Algebraic-space pinching (§§1.9–1.11) requires an algebraic-space carrier absent from the pin.
 The global conductor reconstruction needs the constructed conductor ideal sheaves and their
@@ -48,20 +52,6 @@ theorem ferrand_scheme_pushout_exists {Z Y Z' : Scheme.{u}}
       IsPushout i g a b ∧ IsPullback i g a b ∧ IsFinite a ∧ IsClosedImmersion b := by
   sorry
 
-/-- A connected integral fiber matrix with a positive primitive null vector is negative affine ADE,
-and its primitive coefficients are the diagram marks under the same reindexing. -/
-theorem canonicalFiber_affineMatrixClassification {ι : Type*}
-    [Fintype ι] [DecidableEq ι] [Nonempty ι] (M : Matrix ι ι ℤ) (m : ι → ℤ)
-    (hsymm : ∀ i j, M i j = M j i) (hdiag : ∀ i, M i i = -2)
-    (hoff : ∀ i j, i ≠ j → 0 ≤ M i j)
-    (hconn : ∀ i j, Relation.ReflTransGen (fun a b => a ≠ b ∧ 0 < M a b) i j)
-    (hpos : ∀ i, 0 < m i) (hprim : Finset.univ.gcd (fun i => (m i).natAbs) = 1)
-    (hnull : Matrix.mulVec M m = 0) :
-    ∃ t : TauCeti.AffineDynkinType, t.Valid ∧ ∃ e : ι ≃ Fin t.nodes,
-      (∀ i j, M i j = -t.cartanMatrix (e i) (e j)) ∧
-      (∀ i, m i = t.marks (e i)) := by
-  sorry
-
 /-- Every smooth proper geometrically connected genus-one curve over a finite field has
 an actual rational point, expressed as a section of its structure morphism. -/
 theorem genusOne_finiteField_hasPoint (k : Type u) [Field k] [Finite k]
@@ -72,22 +62,17 @@ theorem genusOne_finiteField_hasPoint (k : Type u) [Field k] [Finite k]
     ∃ p : Spec (.of k) ⟶ X, p ≫ (X ↘ Spec (.of k)) = 𝟙 _ := by
   sorry
 
-/-- The five binary equations, in increasing order of rational point count.
-Their native projective schemes represent the classes in `genusOne_F2_classification`. -/
-def F2Model : Fin 5 → WeierstrassCurve (ZMod 2) :=
-  ![⟨0, 1, 1, 0, 1⟩, ⟨1, 1, 0, 1, 0⟩, ⟨0, 0, 1, 0, 0⟩,
-    ⟨1, 0, 0, 1, 0⟩, ⟨0, 1, 1, 0, 0⟩]
-
 /-- Every smooth proper geometrically connected genus-one curve over F₂ is isomorphic
-over F₂ to exactly one of the five projective models. No rational point is assumed. -/
+over F₂ to exactly one of the five projective models `TauCeti.F2Model`, listed in increasing
+order of rational point count. No rational point is assumed. -/
 theorem genusOne_F2_classification (X : Scheme.{0}) [X.Over (Spec (.of (ZMod 2)))]
     [Smooth (X ↘ Spec (.of (ZMod 2)))] [IsProper (X ↘ Spec (.of (ZMod 2)))]
     [GeometricallyConnected (X ↘ Spec (.of (ZMod 2)))]
     [FiniteDimensional (ZMod 2)
       (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)]
     (hdim : topologicalKrullDim X = 1) (hg : X.genus (ZMod 2) = 1) :
-    ∃! i : Fin 5, ∃ e : X ≅ (F2Model i).projModel,
-      e.hom ≫ (F2Model i).projModelOver = (X ↘ Spec (.of (ZMod 2))) := by
+    ∃! i : Fin 5, ∃ e : X ≅ (TauCeti.F2Model i).projModel,
+      e.hom ≫ (TauCeti.F2Model i).projModelOver = (X ↘ Spec (.of (ZMod 2))) := by
   sorry
 
 /-- A regular nonsmooth proper geometrically integral genus-one curve can occur only

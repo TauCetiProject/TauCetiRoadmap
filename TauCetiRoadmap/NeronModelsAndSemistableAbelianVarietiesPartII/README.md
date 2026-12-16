@@ -3,8 +3,8 @@
 **Summary.** A genus-one fibration maps a surface onto a curve so that the generic fibre is a curve of
 arithmetic genus one. Its special fibres can be singular, reducible or a multiple mF of a smaller curve. This
 roadmap builds the geometry needed to compare multiple fibres with their Jacobians and to classify one
-explicit family of rational elliptic surfaces over F₂, following Schröer's paper *There is no Enriques surface
-over the integers*.
+explicit family of rational elliptic surfaces over F₂, the family on which Schröer's proof that there is no
+Enriques surface over the integers rests.
 
 All rings are commutative with identity. Precisely, a genus-one fibration is a proper flat map from a smooth
 proper geometrically integral surface onto a smooth proper geometrically integral curve, whose generic fibre
@@ -63,12 +63,11 @@ counts and marked graph arguments into Picard constancy. Layer 6 gives the fourt
 and resolved invariants as Checks. Layer 7 proves admissible equivalence and classification by normal-form case
 analysis, with uniqueness from the fibre and j-invariants. The README specifies every geometric target;
 `Suggested.lean` states Ferrand's scheme existence theorem
-(`ferrand_scheme_pushout_exists`), the affine matrix classification
-(`canonicalFiber_affineMatrixClassification`), finite-field genus-one rational points
+(`ferrand_scheme_pushout_exists`), finite-field genus-one rational points
 (`genusOne_finiteField_hasPoint`), the five-class geometric classification
 (`genusOne_F2_classification`) and the characteristic restriction for regular nonsmooth
-genus-one curves (`regularGenusOne_char_two_or_three`). Its only supporting definition is
-`F2Model`. The remaining targets are stated in this README.
+genus-one curves (`regularGenusOne_char_two_or_three`). Its five models are the pinned Tau Ceti's
+`TauCeti.F2Model`. The remaining targets are stated in this README.
 
 | Layer | Mathematical content |
 | --- | --- |
@@ -98,7 +97,7 @@ are different notions.
 Point counts include singular points and ignore nilpotent thickening, because maps from fields factor through
 reduction. `WeierstrassCurve.pointCount` counts all affine equation solutions plus the point at infinity; it
 is an elliptic group cardinality only under smoothness. In the tables Eᵢ denotes the smooth binary curve with
-i points. The five-curve list `F2Model` and the fourteen-equation list use zero-based Lean indices;
+i points. The five-curve list `TauCeti.F2Model` and the fourteen-equation list use zero-based Lean indices;
 mathematical model numbers start at one. Every extension-count assertion has r≥1; q is an actual
 finite-field size and is at least two.
 
@@ -3787,22 +3786,22 @@ Use the negative semidefiniteness of StableReduction Layer 4 together with its l
 proved here: for a symmetric matrix with nonnegative off-diagonal entries, connected graph and a positive
 vector m with Am=0, the form is negative semidefinite and vanishes exactly on the multiples of m, so every
 proper principal submatrix is negative definite (Stacks, Lemma 55.2.3, tag 0C5X). With adjunction this gives
-rational (−2)-components in the reducible case. Apply `canonicalFiber_affineMatrixClassification` below to the
+rational (−2)-components in the reducible case. Apply the affine matrix classification below to the
 intersection form. Classify integral genus1 curves by normalization and the length-one delta invariant; retain
 the incidence distinction between I₂/III and I₃/IV.
 
 ([Schröer, arXiv v3](https://arxiv.org/pdf/2004.07025v3), §3, equation (1), pp. 9–10; arXiv v3.)
 
-**Affine matrix classification.** Prove `canonicalFiber_affineMatrixClassification` before the Kodaira
-identification: a nonempty finite connected symmetric integral matrix with diagonal −2, nonnegative
+**Affine matrix classification.** Prove, before the Kodaira
+identification, that a nonempty finite connected symmetric integral matrix with diagonal −2, nonnegative
 off-diagonal entries and a positive primitive integral null vector is, under simultaneous reindexing,
 the negative Cartan matrix of a valid affine ADE diagram. The same reindexing sends the null vector to
 its marks.
 
-This statement is `canonicalFiber_affineMatrixClassification` in `Suggested.lean`.
+*In Tau Ceti:* `Matrix.exists_affineDynkinType_of_mulVec_eq_zero`.
 
 Use the native `TauCeti.AffineDynkinType` carrier from ZigzagPreprojective Layer 0, supplied
-by `TauCeti/LinearAlgebra/RootSystem/AffineDynkinType/Basic.lean`; this classification converse is local work.
+by `TauCeti/LinearAlgebra/RootSystem/AffineDynkinType/Basic.lean`.
 Connectedness means that positive off-diagonal entries connect every pair of indices. Primitive means
 the gcd of the positive entries is one. Prove the radical comparison, bound off-diagonal entries by two,
 and enumerate cycles and branched trees; an entry two forces the two-vertex case. Match the primitive
@@ -3811,7 +3810,7 @@ fiber coefficients with the marks before analyzing incidence schemes separately.
 (Kac, *Infinite dimensional Lie algebras*, 3rd edition, Chapter 4, Theorems 4.3 and 4.8,
 Table Aff 1; [Stacks, tag 0C5X](https://stacks.math.columbia.edu/tag/0C5X), Lemma 55.2.3.)
 
-**Checks for `canonicalFiber_affineMatrixClassification`.**
+**Checks for the affine matrix classification.**
 
 - The matrix [[−2,2],[2,−2]] with null vector (1,1) gives affine A₁, the common matrix of I₂ and III;
   their incidence schemes still differ.
@@ -4086,7 +4085,7 @@ Layer 2; ReductiveGroupsPartII §RG2.3.7, prose target *lang-theorem* (applied t
 
 Prove the E1 representative is smooth with discriminant one and has exactly one rational point, and compute its
 native invariant and group law. Count both affine solutions and infinity. Its coefficient tuple is the first
-entry of `F2Model`; the finite computation is then transported to the actual smooth projective pointed curve.
+entry of `TauCeti.F2Model`; the finite computation is then transported to the actual smooth projective pointed curve.
 
 Identify this source equation with F2Model at index 0. Use the separate model discriminant, point-count, j and
 cyclic point-group declarations, including the explicit native point cycles. Use the geometric
@@ -4104,7 +4103,7 @@ ordinary/supersingular comparison from EllipticCurves §3.3; j=0 alone is not de
 
 Prove the E2 representative is smooth with discriminant one and has exactly 2 rational points, and compute its
 native invariant and group law. Count both affine solutions and infinity. Its coefficient tuple is the second
-entry of `F2Model`; the finite computation is then transported to the actual smooth projective pointed curve.
+entry of `TauCeti.F2Model`; the finite computation is then transported to the actual smooth projective pointed curve.
 
 Identify this source equation with F2Model at index 1. Use the separate model discriminant, point-count, j and
 cyclic point-group declarations, including the explicit native point cycles. Use the geometric
@@ -4122,7 +4121,7 @@ ordinary/supersingular comparison from EllipticCurves §3.3; j=0 alone is not de
 
 Prove the E3 representative is smooth with discriminant one and has exactly 3 rational points, and compute its
 native invariant and group law. Count both affine solutions and infinity. Its coefficient tuple is the third
-entry of `F2Model`; the finite computation is then transported to the actual smooth projective pointed curve.
+entry of `TauCeti.F2Model`; the finite computation is then transported to the actual smooth projective pointed curve.
 
 Identify this source equation with F2Model at index 2. Use the separate model discriminant, point-count, j and
 cyclic point-group declarations, including the explicit native point cycles. Use the geometric
@@ -4140,7 +4139,7 @@ ordinary/supersingular comparison from EllipticCurves §3.3; j=0 alone is not de
 
 Prove the E4 representative is smooth with discriminant one and has exactly 4 rational points, and compute its
 native invariant and group law. Count both affine solutions and infinity. Its coefficient tuple is the 4th
-entry of `F2Model`; the finite computation is then transported to the actual smooth projective pointed curve.
+entry of `TauCeti.F2Model`; the finite computation is then transported to the actual smooth projective pointed curve.
 
 Identify this source equation with F2Model at index 3. Use the separate model discriminant, point-count, j and
 cyclic point-group declarations, including the explicit native point cycles. Use the geometric
@@ -4158,7 +4157,7 @@ ordinary/supersingular comparison from EllipticCurves §3.3; j=0 alone is not de
 
 Prove the E5 representative is smooth with discriminant one and has exactly 5 rational points, and compute its
 native invariant and group law. Count both affine solutions and infinity. Its coefficient tuple is the 5th
-entry of `F2Model`; the finite computation is then transported to the actual smooth projective pointed curve.
+entry of `TauCeti.F2Model`; the finite computation is then transported to the actual smooth projective pointed curve.
 
 Identify this source equation with F2Model at index 4. Use the separate model discriminant, point-count, j and
 cyclic point-group declarations, including the explicit native point cycles. Use the geometric
@@ -4201,10 +4200,12 @@ EllipticCurves Layer 3.
 
 ### 2.23 the five binary Weierstrass models
 
-Define `F2Model : Fin 5→WeierstrassCurve F₂` by the coefficient tuples (0,1,1,0,1), (1,1,0,1,0), (0,0,1,0,0),
+Define `TauCeti.F2Model : Fin 5→WeierstrassCurve F₂` by the coefficient tuples (0,1,1,0,1), (1,1,0,1,0), (0,0,1,0,0),
 (1,0,0,1,0), (0,1,1,0,0). Prove their discriminants are one, their counts are respectively 1,2,3,4,5 and their
 j-values are 0,1,0,1,0. Give all native variable-change orbit witnesses and transport them to pointed
 projective curves through the presentation comparison.
+
+*In Tau Ceti:* `TauCeti.F2Model`, `TauCeti.Δ_F2Model`, `TauCeti.pointCount_F2Model`, `TauCeti.setOf_equation_F2Model`, `TauCeti.j_F2Model`, `TauCeti.F2Model_injective`, `WeierstrassCurve.Δ_of_zmod_two`, `WeierstrassCurve.isElliptic_iff_of_zmod_two`, `WeierstrassCurve.variableChange_of_zmod_two`, `WeierstrassCurve.exists_variableChange_smul_eq_F2Model`, `TauCeti.exists_variableChange_smul_F2Model_eq_iff`, `TauCeti.F2Model_three_some_one_zero_add_self`, `TauCeti.F2Model_three_some_zero_zero_add_self`, `TauCeti.addOrderOf_F2Model_three_some_one_zero`; these are the statements over the coefficient tuples, and the transport to pointed projective curves is not among them.
 
 The coefficient field in every finite computation is exactly F₂=ZMod2; it is not an arbitrary field of
 characteristic two. Existing WeierstrassCurve and VariableChange carriers are used.
@@ -4312,8 +4313,10 @@ The equation-level count classifier assigns every smooth native binary equation 
 of a unique representative.
 
 For a native binary equation with Δ=1, prove its rational point count lies in {1,2,3,4,5} and determines its
-unique `F2Model` orbit under `VariableChange`. Establish invariance of the equation count under the projective
+unique `TauCeti.F2Model` orbit under `VariableChange`. Establish invariance of the equation count under the projective
 change. Exclude Δ=0 explicitly: the cuspidal tuple has count three as well.
+
+*In Tau Ceti:* `WeierstrassCurve.existsUnique_variableChange_smul_eq_F2Model`, `WeierstrassCurve.exists_variableChange_smul_eq_F2Model_iff`, `WeierstrassCurve.exists_variableChange_smul_eq_iff_pointCount_eq`, `WeierstrassCurve.variableChange_pointCount`.
 
 The coefficient field in every finite computation is exactly F₂=ZMod2; it is not an arbitrary field of
 characteristic two. Existing WeierstrassCurve and VariableChange carriers are used.
@@ -10264,7 +10267,8 @@ and commutes with the base maps and the zero-sections. Use it for the projective
 admissible coordinate changes; the pinching-chart comparisons of §2.43 and the global surface
 contraction of §4.13 are additional targets. Tau Ceti's `AlgebraicGeometry/EllipticCurve/PointCount.lean` supplies
 `WeierstrassCurve.pointCount`, `pointCount_eq_card_point` for smooth finite-field curves, and
-`frobeniusTrace=q+1−pointCount`. `TauCeti.Model`, from
+`frobeniusTrace=q+1−pointCount`. Tau Ceti's `AlgebraicGeometry/EllipticCurve/BinaryModels.lean` supplies the five
+models `TauCeti.F2Model` on which `genusOne_F2_classification` is stated. `TauCeti.Model`, from
 `AlgebraicGeometry/Curves/StableReduction/Model/Basic.lean`, is the native flat finite-presentation
 DVR model with specified generic-fiber comparison; regularity and minimality remain additional conditions. Native
 `TauCeti.IntegralLattice`, `IsEven`, `IsUnimodular`, the norm-one vector weight of type D
