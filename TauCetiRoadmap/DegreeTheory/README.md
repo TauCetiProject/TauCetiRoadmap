@@ -211,8 +211,8 @@ Prove:
 
 **Checks.**
 
-- The bound `B ≤_T A′` cannot be lowered to `B ≤_T A`: for `A = ∅′` every set computable from `A`
-  is comparable with `A`.
+- The bound `B ≤_T A′` cannot be lowered to `B ≤_T A`: every set computable from `A` is comparable
+  with `A`.
 
 ### 1.3 Independent sets and embeddings
 
@@ -244,12 +244,18 @@ Prove:
 ### 1.4 Exact pairs
 
 Prove **Spector's exact pair theorem** (Shore, Thm 5.2.15, p. 40): for every ascending sequence of
-set degrees `a₀ ≤ a₁ ≤ ⋯` there are `b, c` with `IsExactPair a b c`. The sets are built by finite
-extension of partial characteristic functions: at stage `n` the columns `⟨n, ·⟩` of both sets
-are filled with a set of degree `a_n` (up to finitely many positions), and requirement `e` forces
-any `X` computed by `Φ_e` from both to be computable from some `a_n`, by searching for
-`e`-splittings relative to the coded columns. Derive the general countable ideal (Shore,
-Thm 5.2.14, via Prop. 5.2.16). Prove the corollaries:
+set degrees `a₀ ≤ a₁ ≤ ⋯` there are `b, c` with `IsExactPair a b c`. The two sets `B, C` are built
+by approximations that are defined on finitely many full columns and finitely many further
+positions. A coding step for `a_n` fills the least fresh column of both with a set of degree
+`a_n`. A step for `e` searches for `x` and finite extensions of the two approximations, one for
+each set, on which `Φ_e(x)` converges to *different* values, and takes the first pair found.
+If `Φ_e^B = Φ_e^C = X`, then at that step no such pair existed, so `X(x)` is the value of
+`Φ_e(x)` on any finite extension of the approximation to `B` that makes it converge, a search
+computable from the codes `a_m` already placed, hence from some `a_n`. Define an **ideal** of
+`SetDegree` as a nonempty set of degrees closed downward and under joins, and derive the theorem
+for every countable ideal `I`: there are `b, c` such that `I` is exactly the set of degrees below
+both (Shore, Thm 5.2.14, via Prop. 5.2.16, applied to the joins of the first `n` members of an
+enumeration of `I`). Prove the corollaries:
 
 - **a strictly increasing sequence of set degrees has no least upper bound**: a least upper bound
   `u` lies below both halves of an exact pair, hence below some `a_n < a_{n+1} ≤ u`;
@@ -462,10 +468,10 @@ exactly when `β ⌢ ∞` is on the guess. Prove that **Miller's guesses satisfy
 every pattern of levels, every record of the stages at which positive requirements act and every
 agreement test.
 
-Miller's text (p. 71) says that after the first stage visiting `β = f↾n` no guess lies left of
-`β`; in general only "at all but finitely many stages" holds, and that is the form stated here. In
-Miller's construction the stronger form holds because the positive outcome is `act` from the first
-action on and the negative counters are monotone.
+Miller (p. 71) proves, for his construction, that after the first stage visiting `β = f↾n` no
+guess lies left of `β`: the positive outcome is `act` from the first action on and the negative
+counters are monotone. For general stage guesses satisfying `HasLiminfs`, the form stated here is
+"at all but finitely many stages".
 
 *Needs:* §3.1.
 
@@ -547,13 +553,14 @@ Build the framework of Lempp–Lerman (pp. 2–5) for `n + 1` trees:
   respects the finitely many constraints below each node;
 - the assignment of requirements to nodes by reverse induction on `i` and induction on length
   (p. 4, (6.1)–(6.2));
-- **the Splitting-Up Lemma** (Lemma 1, pp. 4–5): for a path `Λ₀` of `T₀` and `Λ_j = λ^j(Λ₀)`,
-  (i) no requirement sits on a finite `Λ_j`; (ii) every initial segment of `Λ_j` is eventually an
-  initial segment of `λ^j(Λ₀↾t')`, coherently in `j' < j`; (iii) the instances of a requirement of
-  level `i` on `Λ_n` are assigned along the `Λ_j`, `j < i`, in the pattern (a)–(c). Lempp–Lerman's
-  proof redefines `Λ₀` at a node with no requirement (p. 4), and density leaves the nodes below
-  the `∞` outcomes of `T₃` unassigned. Here the path `Λ₀` stops at the first node with no assigned
-  requirement, so that it may be a finite node, and the lemma is stated for paths so truncated;
+- **the Splitting-Up Lemma** (Lemma 1, pp. 4–5): for a path `Λ₀` of `T₀` and `Λ_j = λ^j(Λ₀)`, (i)
+  for `0 < j`, no requirement sits on a finite `Λ_j`; (ii) every initial segment of `Λ_j` is
+  eventually an initial segment of `λ^j(Λ₀↾t')`, coherently in `j' < j`; (iii) the instances of a
+  requirement of level `i` on `Λ_n` are assigned along the `Λ_j`, `j < i`, in the pattern (a)–(c).
+  Lempp–Lerman's proof redefines `Λ₀` at a node with no requirement (p. 4), and density leaves the
+  nodes below the `∞` outcomes of `T₃` unassigned. Here the path `Λ₀` stops at the first node with
+  no assigned requirement, so that it may be a finite node, and the lemma is stated for paths so
+  truncated;
 - **true paths** (p. 5): `Λ₀` is computable (each node on it acts and appends `∞` or `0`), and
   `Λ_i = λ^i(Λ₀)` is the true path on `T_i`, computable in `∅⁽ⁱ⁾`.
 
@@ -567,11 +574,11 @@ Build the framework of Lempp–Lerman (pp. 2–5) for `n + 1` trees:
 ### 3.6 Normalized uses
 
 Lempp–Lerman assume that the use of a given functional is bounded by the stage at which a
-computation first appears (p. 2), and that uses are increasing in the argument and nondecreasing
-in the stage (p. 14). The stage computations of ComputabilityTheory §0.2 have neither property
-(the Check of ComputabilityTheory §9.1 has uses `0, 2, 0` at arguments `0, 1, 2`). Prove the
-normalization: there is a computable map `e ↦ ê` on programs, with **recorded uses** `û`, such
-that for every oracle `X` and every sequence of oracle stages `X_s`:
+computation first appears (p. 2), and that uses are increasing in the argument and nondecreasing in
+the stage (p. 14). The stage computations of ComputabilityTheory §0.2 have neither property (the
+Check of ComputabilityTheory §9.1 has stage uses `0, 2, 0` at arguments `0, 1, 2`). Prove the
+normalization: there is a computable map `e ↦ ê` on programs, with **recorded uses** `û`, such that
+for every oracle `X` and every sequence of oracle stages `X_s`:
 
 - `Φ_ê^X ⊆ Φ_e^X`, with equality at `x` whenever `Φ_e^X(y)↓` for all `y ≤ x`; in particular
   `Φ_ê^X = Φ_e^X` when `Φ_e^X` is total;
@@ -706,7 +713,8 @@ functions, so the requirements are unchanged and the conventions on uses that Le
 - **verification of (20)** (pp. 14–16): if `C = Φ^{A⊕D}` then `Γ_α^D` is total; an error would be
   caused by an enumeration below its use, and the case analysis on the relative positions of the
   nodes on `T₃`, `T₂` and `T₁` derives a contradiction of the form `par γ < ⋯ < par δ` in every
-  case but one, which allows at most one injury per node above `α`; so `C =* Γ_α^D`;
+  case but one, which allows at most one injury per node above `α`; so `C =* Γ_α^D` (p. 16),
+  which gives `C ≤_T D`;
 - **verification of (21)** (pp. 17–18), symmetric, using the permitting;
 - **`A ≤_T C ⊕ D`** (pp. 18–19): a `(C ⊕ D)`-computable set `M ⊆ T₂ × ℕ` whose projection is the
   complement of the true path `Λ₂`, with `(β, t) ∈ M` implying that `β` is off the stage-`t'`
@@ -754,9 +762,10 @@ after which nodes left of `α` are not visited (§3.1) and positive nodes above 
 
 **Checks.**
 
-- The infinite injury falls on the negative node with outcome `∞`: below it one side of an
-  agreement is destroyed infinitely often, never both at once, and the surviving side carries the
-  value; a positive requirement is never injured.
+- At most one number enters `A₀ ∪ A₁` per stage. A construction that, between two `α ⌢ ∞`
+  stages, enumerated numbers below `u_α` into both sets would violate `one_side` of §3.3, and the
+  Check of §3.3 (`T = {0, 2}`, `l = U = 1`, both sides injured at stage `1`) shows that the agreed
+  value can then change, so `B` would not be computed by the search of §3.3.
 
 ### Examples
 
@@ -765,7 +774,7 @@ after which nodes left of `α` are not visited (§3.1) and positive nodes above 
 
 ### Dependencies
 
-Layer 4 uses Layers 0, 2 and 3 and ComputabilityTheory Layers 0–4 and 9.
+Layer 4 uses Layers 0 and 3 and ComputabilityTheory Layers 0–4 and 9.
 
 ## Scope and ownership
 
@@ -842,11 +851,11 @@ Outside this roadmap:
 | §0.2 `D` | Shore Thm 3.0.15 (p. 8) |
 | §1.1 `1`-generic sets | Shore §6.2: Prop. 6.2.13, Cor. 6.2.19, Prop. 6.2.23 |
 | §1.2 cone avoidance, minimal pair | Shore Thm 5.2.2 (p. 37), Thm 5.2.9 (p. 39), Exercise 5.2.11 |
-| §1.3 embeddings | Shore Thm 5.1.15 (p. 32), Cor. 5.1.23 (p. 35) |
+| §1.3 embeddings | Shore 5.1.15, 5.1.23, 5.1.25, 5.1.32 (pp. 32–36), 6.2.23 |
 | §1.4 exact pairs | Shore Thms 5.2.14–5.2.15, Prop. 5.2.16 (p. 40), Cor. 5.2.18; Spector 1956 |
-| §1.5 jump inversion | Shore Thms 5.3.1 (p. 44), 5.3.5 (p. 45); Friedberg 1957; Shoenfield 1959 |
-| §2.1 trees | Shore §9.2 (pp. 117–121), Def. 5.2.10 |
-| §2.2 Spector's minimal degree | Shore Thm 9.2.21 (p. 121); Spector 1956 |
+| §1.5 jump inversion | Shore 5.3.1, 5.3.4, 5.3.5 (pp. 44–46); Friedberg 1957; Shoenfield 1959 |
+| §2.1 trees | Shore §9.2 (pp. 117–121): Defs. 9.2.1, 9.2.10, 9.2.17; Def. 5.2.10 |
+| §2.2 Spector's minimal degree | Shore Thm 9.2.21 (p. 121), Exercise 9.2.37; Spector 1956 |
 | §2.3 Sacks's minimal degree | Shore Thm 9.3.1 (p. 124); Sacks 1963 (Annals) |
 | §§3.1–3.2 trees, Miller's outcomes | Miller §32 (pp. 68–71) |
 | §3.3 preservation | Miller §32 (p. 72, Figure 5 p. 73) |
