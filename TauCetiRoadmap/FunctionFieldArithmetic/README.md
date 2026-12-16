@@ -406,9 +406,11 @@ place of `F` above it; equivalently, for every `ν ∈ J_{F⁺}` the elements of
 
 and a **CM type** is a generalized CM type of weight one: the choice of one `σ ∈ J_F` above each
 `ν ∈ J_{F⁺}`. (Brownawell–Chang–Papanikolas–Wei, §3.1, Definition 3.1.1 and Remark 3.1.2 (1),
-pp. 18–19, and §3.3, Definition 3.3.2, p. 21, over `𝔽_q(t)`, with `J_F` read as the embeddings
-into `ℂ_∞` sending `t` to `θ`; their Remark 3.1.2 (1) also counts every totally real field as a
-CM field.) Prove cmType_basic: `J_L` has `[L : k(x)]` elements and its orbits are the places of
+pp. 18–19, over `𝔽_q(t)`, and §3.3, Definition 3.3.2, p. 21, for geometric CM fields over
+`𝔽_q(t)`, those with constant field `𝔽_q` (the general case is their Appendix A, Definition A.2.1,
+pp. 55–56), with `J_F` read as the embeddings into `ℂ_∞` sending `t` to `θ`; their Remark 3.1.2 (1)
+also counts every totally real field as a CM field.) Prove cmType_basic: `J_L` has `[L : k(x)]`
+elements and its orbits are the places of
 `L` above `∞` (for `L = F`, the places of the infinite chart `O_∞` of §1.1), the orbit of a place
 `w` having `e_w f_w` elements; `L` is totally real exactly when `∞` splits completely in `L`; the
 compositum of two totally real subfields of `F` is totally real, so `F⁺` exists; every totally real
@@ -1795,7 +1797,7 @@ SchemeAndStackFoundations §5.11 *The Weil bound via surfaces*, never derived he
 ### 5.1 The zeta series, its Euler product and point counts
 
 Define `effectiveDivisorCount n := #{D : Divisor k F | D effective, deg D = n}` (finite by
-`TauCeti.Divisor.finite_setOf_isEffective_degree_le`), the zeta series
+`TauCeti.Divisor.finite_setOf_nonneg_degree_le`), the zeta series
 `zeta F := Σ_{n ≥ 0} effectiveDivisorCount n · T^n ∈ ℤ[[T]]`, `placeCount d := #{v : deg v = d}`
 (finite by AlgebraicCurves Layer 5) and `pointCount r := Σ_{d ∣ r} d · placeCount d` for `r ≥ 1`.
 Prove `zeta_eulerProduct`: `zeta F = ∏_v (1 − T^(deg v))⁻¹` as formal power series (each coefficient
@@ -1827,7 +1829,7 @@ and the degree-one ones are counted by `d ∣ r`. (Roquette, *Class field theory
 characteristic p*, equation (4), p. 22, for the Euler product; §4.3.3, pp. 25–26,
 for the zeta-function setting.)
 
-*Needs:* Tau Ceti `Divisor.finite_setOf_isEffective_degree_le`, `Place.degree`,
+*Needs:* Tau Ceti `Divisor.finite_setOf_nonneg_degree_le`, `Place.degree`,
 `Place.one_le_degree_of_isFunctionField`; AlgebraicCurves Layers 5, 8 and 12; Layer 0.1.
 
 **Checks.**
@@ -2267,7 +2269,7 @@ function field `y² = x³ + x + 1` over `𝔽_5` (discriminant `−16·31 ≢ 0`
 Layers 0.1–0.2; AlgebraicCurves Layers 2, 3, 4, 5, 6, 8 and 12; DeligneWeightsAndPurity §§1.6 and 1.9; WeilConjectures WC.1 and §5.20; ArithmeticGaloisRepresentations §§2.5 and 5.13;
 EtaleCohomologyFoundations §§F.2.5, F.3 and
 F.10.2–F.10.3; PadicMeasuresIwasawaAlgebras §5.1; Tau Ceti
-`Divisor.finite_setOf_isEffective_degree_le`, `Place.degree`,
+`Divisor.finite_setOf_nonneg_degree_le`, `Place.degree`,
 `Place.one_le_degree_of_isFunctionField`, `Divisor.classNumber`, `Divisor.finite_ker_degreeClass`,
 `genus`, `Place.restrict`, `Place.ramificationIdx`, `Place.residueAut`,
 `Place.residueAut_residue`, `Place.residueAut_surjective` and `Place.ker_residueAut`; Mathlib
@@ -3901,7 +3903,7 @@ constants); `TauCeti.Place`, `TauCeti.Place.degree`, `TauCeti.Place.one_le_degre
 `TauCeti.Divisor.principal`, `TauCeti.Divisor.degree_principal`, `TauCeti.Divisor.dim`;
 `TauCeti.Divisor.degree_eq_zero_iff` (`TauCeti/FieldTheory/FunctionField/Divisor/Basic.lean`,
 for an effective divisor and an explicit function-field hypothesis);
-`TauCeti.riemannRochSpace`; `TauCeti.genus`; `TauCeti.Divisor.finite_setOf_isEffective_degree_le`,
+`TauCeti.riemannRochSpace`; `TauCeti.genus`; `TauCeti.Divisor.finite_setOf_nonneg_degree_le`,
 `TauCeti.Divisor.finite_ker_degreeClass`, `TauCeti.Divisor.classNumber`,
 `TauCeti.Divisor.classNumber_pos`; `TauCeti.weilDifferentialSpace`,
 `TauCeti.degree_weilDifferentialDivisor` (a nonzero Weil differential over exact constants has
@@ -4350,7 +4352,8 @@ connected reductive `G`, and to the closed unimodular subgroups `P(K)U_P(𝔸)` 
 - **Brownawell–Chang–Papanikolas–Wei**: W. D. Brownawell, C.-Y. Chang, M. A. Papanikolas and
   F.-T. Wei, *Function field analogue of Shimura's conjecture on period symbols*,
   [arXiv:2203.09131v2](https://arxiv.org/abs/2203.09131v2). §3.1, Definition 3.1.1 and
-  Remark 3.1.2, pp. 18–19; §3.3, Definition 3.3.2, p. 21.
+  Remark 3.1.2, pp. 18–19; §3.3, Definition 3.3.2, p. 21; Appendix A, Definition A.2.1,
+  pp. 55–56.
 - **Parshin**: A. N. Parshin, *Notes on the Poisson formula*,
   [arXiv:1011.3392v1](https://arxiv.org/abs/1011.3392v1). §2.1, p. 7; §2.2, pp. 9–10.
 - **Roquette**: P. Roquette, *Class field theory in characteristic p, its origin and development*,
