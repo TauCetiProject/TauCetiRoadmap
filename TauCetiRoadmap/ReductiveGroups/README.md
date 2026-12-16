@@ -657,6 +657,13 @@ prove them equivalent** rather than committing.
   (`TauCeti/Topology/Homotopy/SerreFibration/FiberBundle.lean`) makes the projection of every
   fibre bundle a Serre fibration, with no paracompactness hypothesis; the connecting maps and
   exactness of the homotopy sequence are not part of it.
+- **Balanced products.** `TauCeti.BalancedProduct`
+  (`TauCeti/Topology/Covering/BalancedProduct/Basic.lean`) is, for a group `H` acting on the
+  left on `E` and on `A`, the quotient of `E × A` by the orbits of the diagonal action of `H`
+  (Mathlib's `MulAction.orbitRel`), and
+  `TauCeti.BalancedProduct.mk_eq_mk_iff` (same file) says that the classes of `(e, a)` and
+  `(e′, a′)` agree exactly when `h·e′ = e` and `h·a′ = a` for some `h ∈ H`. Layer 7d takes its
+  fiber products `X ×_H Y` of bisets from it, with `H` acting on `X` by `x ↦ x·h⁻¹`.
 
 ### Native unipotent radical
 
@@ -1237,18 +1244,6 @@ applies it to the orbit maps of the orthogonal groups of the standard split form
 Layers 0–1 supply the groups of points `O(Q)`, `SO(Q)` over a field of characteristic not two, the
 spinor norm, and the image of `Spin → SO` on points as the kernel of the spinor norm. §9B.7 uses
 them for the field points of `Spin(q)` and its comparison with `SO(q)`.
-
-### From TauCetiRoadmap.ArithmeticDynamics
-
-Section 5.36a supplies `(G, H)`-bisets for any two groups `G` and `H`, a left `G`-action and a
-right `H`-action that commute, with no finiteness, freeness or faithfulness assumed; their
-morphisms; and the restriction of a biset along homomorphisms `G′ → G` and `H′ → H`. Section
-5.36b supplies the balanced product of a `(G, H)`-biset `X` and an `(H, K)`-biset `Y`, the quotient
-of `X × Y` by `(x·h, y) ∼ (x, h·y)` for `h ∈ H`, written with `⊗_H` there and `X ×_H Y` in
-Layer 7d, with its `(G, K)`-biset structure, its functoriality in each factor, and its unit and
-associativity isomorphisms. Layer 7d identifies each piece of its Mackey biset with such a product
-over `(L∩xMx⁻¹)^F`, with `L^F` acting on the left and `M^F` on the right through `m ↦ xmx⁻¹`. The
-linearization `Λ[X] ⊗_{ΛH} Λ[Y] ≃ Λ[X ×_H Y]` is a target of Layer 7d.
 
 ### Native quotient and isometry interfaces
 
@@ -3744,6 +3739,15 @@ at `p∈Λˣ`; prove that composition of these functors corresponds to tensoring
 bimodules by associativity. The composite bimodule for
 `*R^G_{L⊂P} ∘ R^G_{M⊂Q}` is `Λ[U^F\G^F/V^F]`, with left `L^F` and right `M^F` actions.
 
+A biset for groups `G` and `H`, or `(G, H)`-biset, is a set `X` with a left action of `G` and a
+right action of `H` that commute, Mathlib's `MulAction G X` and `MulAction Hᵐᵒᵖ X` with
+`SMulCommClass G Hᵐᵒᵖ X`. For a `(G, H)`-biset `X` and an `(H, K)`-biset `Y`, the fiber product
+`X ×_H Y` is Tau Ceti's balanced product `TauCeti.BalancedProduct H X Y`, the quotient of `X × Y`
+by the orbits of the action `h ⋆ (x, y) = (x·h⁻¹, h·y)` of `H`, where `H` acts on a type synonym
+of `X` by `h ⋆ x = x·h⁻¹` (the right action composed with Mathlib's `MulEquiv.inv'`, through
+`MulAction.compHom`) and on `Y` by its left action; it identifies `(x·h, y)` with `(x, h·y)`
+(`TauCeti.BalancedProduct.mk_eq_mk_iff`), and `G` acts on it through `X` and `K` through `Y`.
+
 For each `x∈S(L,M)^F`, prove the source piece bijection, with exact map and actions:
 
     L^F/(L∩xVx⁻¹)^F ×_{(L∩xMx⁻¹)^F}
@@ -3770,7 +3774,8 @@ where `[x]` ranges over `L^F\S(L,M)^F/M^F`. The intermediate functors use the fi
 parabolic, Levi, and unipotent-radical intersections from Layer 7b. Prove naturality and
 compatibility with the pinned conjugation convention. This supplies parabolic Mackey from explicit bisets.
 (Dudas–Michel, Theorem 9.6, p. 37, and Lemmas 9.9–9.11, pp. 38–39.) *Needs:* Layers 7a–7c;
-ArithmeticDynamics §§5.36a, 5.36b (bisets and their tensor product, `X ×_H Y` here).
+Tau Ceti's `TauCeti.BalancedProduct` and `TauCeti.BalancedProduct.mk_eq_mk_iff`; Mathlib's
+`MulAction`, `MulOpposite`, `SMulCommClass`, `MulAction.compHom` and `MulEquiv.inv'`.
 
 ### Examples
 
@@ -3799,7 +3804,7 @@ ArithmeticDynamics §§5.36a, 5.36b (bisets and their tensor product, `X ×_H Y`
 
 ### Dependencies
 
-Layers 7a–7c; Dudas–Michel §9; ArithmeticDynamics §§5.36a, 5.36b.
+Layers 7a–7c; Dudas–Michel §9; Mathlib's group actions and Tau Ceti's balanced product.
 
 ## Layer 7e: common-Levi independence
 
