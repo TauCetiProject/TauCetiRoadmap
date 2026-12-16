@@ -3557,7 +3557,10 @@ S₀-scheme on which p is locally nilpotent, E a locally free O_X-module of cons
 π:P=ℙ(E)→X its projective bundle with O_P(1) (SchemeAndStackFoundations §5.4), and
 ξ=c₁(O_P(1))∈H²_crys(P/S) the class of *The crystalline first Chern class and the hyperplane
 class*. Write π_crys:(P/S)_crys→(X/S)_crys for the morphism of crystalline topoi induced by π.
-(1) A class in H^(2i)_crys(P/S)=H^(2i)((X/S)_crys,Rπ_crys,*O_(P/S)) is a morphism
+Products in H^*_crys(P/S), the powers ξ^i among them, are cup products of the ringed topos
+((P/S)_crys,O_(P/S)), natural for the morphisms f_cris of *Morphisms and comparisons of crystalline
+sites*; for S affine they are the products of *Crystalline cup products*. (1) A class in
+H^(2i)_crys(P/S)=H^(2i)((X/S)_crys,Rπ_crys,*O_(P/S)) is a morphism
 O_(X/S)[−2i]→Rπ_crys,*O_(P/S) in the derived category of O_(X/S)-modules; the morphism
 ⊕_(i=0)^r O_(X/S)[−2i]→Rπ_crys,*O_(P/S) whose i-th component is ξ^i is an isomorphism. (2)
 Applying Ru_(X/S,*) gives ⊕_(i=0)^r Ru_(X/S,*)O_(X/S)[−2i]≅Rπ_*Ru_(P/S,*)O_(P/S), and for
@@ -3566,22 +3569,25 @@ isomorphism of Γ(S,O_S)-modules. (3) These isomorphisms are compatible with pul
 morphism of PD schemes (S′,I′,γ′)→(S,I,γ) and a morphism g:X′→X over S′₀→S₀, X′ an S′₀-scheme on
 which p is locally nilpotent, for which ℙ(g^*E)=X′×_X P; for a scheme X over a perfect field k of
 characteristic p this covers the reductions from W_(n+1)(k) to W_n(k). (4) Let k be a perfect field
-of characteristic p, W_n=W_n(k) (n≥1) and W(k) with the PD ideal (p), and X proper and smooth over
-k. Then ξ∈H²_crys(P/W(k)) is the compatible system of the classes ξ∈H²_crys(P/W_n) and
-(x_i)↦Σ_i ξ^i∪π^*x_i is an isomorphism ⊕_(i=0)^r H^(j−2i)_crys(X/W(k))≅H^j_crys(P/W(k)), hence
-also after ⊗_W W[1/p]. The bundle of rank-one quotients of E is ℙ(E^∨), so the statement covers
+of characteristic p, W_n=W_n(k) (n≥1) and W(k) with the PD ideal (p). For every k-scheme X, (2) for
+S=Spec W(k) is the isomorphism ⊕_(i=0)^r H^(j−2i)_crys(X/W(k))≅H^j_crys(P/W(k)),
+(x_i)↦Σ_i ξ^i∪π^*x_i, hence also after ⊗_W W[1/p]. If X is proper and smooth over k, then
+ξ∈H²_crys(P/W(k)) is the compatible system of the classes ξ∈H²_crys(P/W_n), and
+⊕_(i=0)^r RΓ_crys(X/W(k))[−2i]≅RΓ_crys(P/W(k)) is an isomorphism of perfect complexes of
+W(k)-modules whose reduction modulo p^n is that of (2) for S=Spec W_n. The bundle of rank-one
+quotients of E is ℙ(E^∨), so the statement covers
 both conventions for projective bundles.
 
 *Hypotheses.* (S,I,γ) is a PD scheme over Z_(p), S₀=V(I), and X is an S₀-scheme on which p is
 locally nilpotent; E is locally free of constant rank r+1≥1. In (3), (S′,I′,γ′)→(S,I,γ) is a
 morphism of PD schemes, X′ is an S′₀-scheme on which p is locally nilpotent and g:X′→X lies over
 S′₀→S₀. In (4), k is a perfect field of characteristic p, W_n(k) and W(k) carry the PD ideal (p),
-and X is proper and smooth over k.
+X is a k-scheme, and X is proper and smooth over k for the compatible system and perfectness.
 
 The API:
 
-- ⊕_(i=0)^r H^(j−2i)_crys(X/S)≅H^j_crys(P/S), (x_i)↦Σ_i ξ^i∪π^*x_i, for every j, and the same
-  over W(k) and W(k)[1/p] for X proper smooth over a perfect field k.
+- ⊕_(i=0)^r H^(j−2i)_crys(X/S)≅H^j_crys(P/S), (x_i)↦Σ_i ξ^i∪π^*x_i, for every j, among them
+  S=Spec W(k) for a perfect field k, and the same after ⊗_W W(k)[1/p].
 - The isomorphisms commute with pullback along morphisms of PD schemes S′→S and g:X′→X over them,
   among them the reductions from W_(n+1)(k) to W_n(k).
 - For S=Spec W_n(k) with k perfect, E=O_X^(r+1) and P=ℙ^r×X, ξ is the pullback of the hyperplane
@@ -3601,17 +3607,21 @@ the de Rham first Chern class h of O(1) and zero in odd degrees (the de Rham coh
 projective space over any ring in (a) of *Proper smooth tests and a crystalline torsion
 surface*); by (4) and (5) of *The crystalline first Chern class and the hyperplane class*, ξ
 restricts to h. Applying RΓ((X/S)_crys,−), with RΓ((X/S)_crys,Rπ_crys,*O_(P/S))=RΓ_crys(P/S),
-gives (2). (3) follows from the naturality of c₁ and of cup products and from *Derived crystalline
-base change*. For (4), both sides are perfect complexes over W(k) whose reductions modulo p^n are
-the complexes of (2) for S=Spec W_n(k) (*Proper smooth crystalline perfectness and reductions* (3)); a morphism of
-perfect complexes over W(k) whose reduction modulo p is an isomorphism is an isomorphism. ([Gros,
+gives (2). (3) follows from the naturality of c₁ and of cup products for pullback along the
+morphisms f_cris of *Morphisms and comparisons of crystalline sites*, the projection ℙ(g^*E)→P
+pulling O_P(1) back to O_(ℙ(g^*E))(1). In (4), the isomorphism is (2) for S=Spec W(k). For X proper and
+smooth, P is proper and smooth over k, so ξ is the compatible system by (6) of *The crystalline
+first Chern class and the hyperplane class*; both sides are perfect complexes over W(k) whose
+reductions modulo p^n are the complexes of (2) for S=Spec W_n(k) (*Proper smooth crystalline
+perfectness and reductions* (3)), and by (3) for Spec W_n(k)→Spec W(k) the reduction of the
+isomorphism is that of (2) over W_n(k). ([Gros,
 *Classes de Chern et classes de cycles en cohomologie de Hodge–Witt
 logarithmique*](http://www.numdam.org/item/MSMF_1985_2_21__1_0.pdf), Chapitre I, (5.1.3)–(5.1.4),
 printed pp. 23–24 (PDF pages 24–25), quoting Berthelot–Illusie for the isomorphism (1); Chapitre
 III, (2.1.2), printed p. 65, the decomposition (2), there for the projective bundle of the dual of a
 locally free module of rank r+1, printed p. 66; Gros takes X smooth over k throughout.)
-*Needs:* *The crystalline first Chern class and the hyperplane class* and *Crystalline cup products* (CR.3.3); *Derived crystalline base change*
-and *Proper smooth crystalline perfectness and reductions* (CR.3.2); *Proper smooth tests and a
+*Needs:* *The crystalline first Chern class and the hyperplane class* and *Crystalline cup products* (CR.3.3);
+*Proper smooth crystalline perfectness and reductions* (CR.3.2); *Proper smooth tests and a
 crystalline torsion surface* (CR.3.5); *Smooth-lift comparison and PD filtration* (Layer CR.2);
 *Morphisms and comparisons of crystalline sites* (Layer CR.1); EnhancedDerivedSheaves Layer E1
 (derived pushforward); SchemeAndStackFoundations §5.4 (`projectiveBundle`).
