@@ -30,7 +30,7 @@ The headline theorems stated here are:
 * README 3.1: Gromov's inequality with constant `δ` at one base point gives it at every base point
   with constant `2δ`;
 * README 3.3: in a geodesic space, `δ`-slim triangles (`δ ≥ 0`) give Gromov's inequality with
-  constant `3δ`; in any pseudometric space, Gromov's inequality with constant `δ` gives `4δ`-slim
+  constant `3δ`; in any pseudometric space, Gromov's inequality with constant `δ` gives `3δ`-slim
   geodesic triangles;
 * README 4.2: in a `K`-quasiconvex subgroup `H`, every `h` is a product of at most `|h|_P`
   elements of `H` of `P`-length at most `2K + 1`;
@@ -64,8 +64,10 @@ noncomputable section
 
 /-- 1.4 The word metric is the Cayley-graph distance: for every generating family `P` of `G`,
 finite or not, the distance from `g` to `h` in the Cayley graph of the set of generators (edges
-by right multiplication) is the word length of `g⁻¹h` (DK18, §7.9). -/
-theorem dist_mulCayley_eq_wordLength {G ι : Type*} [Group G] (P : Group.Generators G ι)
+by right multiplication) is the word length of `g⁻¹h` (DK18, §7.9). The name is taken from the
+Mathlib pull request adding `Geometry/Group/CayleySimpleGraph.lean`, whose `cayleySimpleGraph` of
+`P` is this graph. -/
+theorem dist_cayleySimpleGraph {G ι : Type*} [Group G] (P : Group.Generators G ι)
     (g h : G) :
     (SimpleGraph.mulCayley (Set.range P.val)).dist g h = P.wordLength (g⁻¹ * h) := sorry
 
@@ -95,8 +97,8 @@ def IsMetricallyProperAction (G X : Type*) [SMul G X] [PseudoMetricSpace X] : Pr
 
 /-- 2.2 An action of `G` on a pseudometric space `X` is *geometric* if `X` is nonempty and the
 action is isometric, metrically proper and cobounded (DK18, Definition 5.68, with metric
-properness in place of proper discontinuity; the two differ on spaces that are not proper, by its
-Example 5.42). -/
+properness in place of proper discontinuity; the two can differ on spaces that are not proper, by
+its Example 5.42). -/
 def IsGeometricAction (G X : Type*) [SMul G X] [PseudoMetricSpace X] : Prop :=
   Nonempty X ∧ IsIsometricSMul G X ∧ IsMetricallyProperAction G X ∧ IsCoboundedAction G X
 
@@ -110,36 +112,38 @@ theorem isGeometricAction_iff {G X : Type*} [Group G] [PseudoMetricSpace X] [Pro
 
 /-- 3.1 A pseudometric space is *`δ`-hyperbolic* if Gromov's inequality
 `(x|z)_w ≥ min((x|y)_w, (y|z)_w) − δ` holds for all `x, y, z, w`, with Mathlib's Gromov product,
-base point first (DK18, Definition 11.24). -/
-def IsGromovHyperbolicWith (δ : ℝ) (X : Type*) [PseudoMetricSpace X] : Prop :=
+base point first (DK18, Definition 11.24). The name and the argument order are taken from the
+Mathlib pull request adding `Topology/MetricSpace/Hyperbolic.lean`. -/
+def IsHyperbolicWith (X : Type*) [PseudoMetricSpace X] (δ : ℝ) : Prop :=
   ∀ x y z w : X, min (gromovProduct w x y) (gromovProduct w y z) - δ ≤ gromovProduct w x z
 
 /-- 3.1 A pseudometric space is *Rips `δ`-hyperbolic* if every geodesic triangle is `δ`-slim:
 each side, the image of `[0, 1]` under a Tau Ceti geodesic segment, lies in the closed
 `δ`-neighbourhood of the union of the other two (DK18, Definitions 11.1 and 11.2). Rotating the
 triangle and reversing segments shows that the condition on the first side covers all three. -/
-def IsRipsHyperbolicWith (δ : ℝ) (X : Type*) [PseudoMetricSpace X] : Prop :=
+def IsRipsHyperbolicWith (X : Type*) [PseudoMetricSpace X] (δ : ℝ) : Prop :=
   ∀ ⦃x y z : X⦄ ⦃γ₁ γ₂ γ₃ : ℝ → X⦄, IsGeodesicSegment γ₁ x y → IsGeodesicSegment γ₂ y z →
     IsGeodesicSegment γ₃ z x →
       γ₁ '' Icc 0 1 ⊆ cthickening δ (γ₂ '' Icc 0 1 ∪ γ₃ '' Icc 0 1)
 
 /-- 3.1 One base point suffices: if Gromov's inequality with constant `δ` holds at one base point
 `p` for all `x, y, z`, the space is `2δ`-hyperbolic (DK18, Exercise 11.23). -/
-theorem isGromovHyperbolicWith_two_mul_of_basepoint {X : Type*} [PseudoMetricSpace X] {δ : ℝ}
+theorem isHyperbolicWith_two_mul_of_basepoint {X : Type*} [PseudoMetricSpace X] {δ : ℝ}
     (p : X)
     (h : ∀ x y z : X, min (gromovProduct p x y) (gromovProduct p y z) - δ ≤ gromovProduct p x z) :
-    IsGromovHyperbolicWith (2 * δ) X := sorry
+    IsHyperbolicWith X (2 * δ) := sorry
 
 /-- 3.3 In a geodesic pseudometric space, `δ`-slim geodesic triangles with `δ ≥ 0` give Gromov's
 inequality with constant `3δ` (DK18, Lemma 11.27). -/
-theorem isGromovHyperbolicWith_three_mul {X : Type*} [PseudoMetricSpace X] [IsGeodesicSpace X]
-    {δ : ℝ} (hδ : 0 ≤ δ) (h : IsRipsHyperbolicWith δ X) :
-    IsGromovHyperbolicWith (3 * δ) X := sorry
+theorem isHyperbolicWith_three_mul {X : Type*} [PseudoMetricSpace X] [IsGeodesicSpace X]
+    {δ : ℝ} (hδ : 0 ≤ δ) (h : IsRipsHyperbolicWith X δ) :
+    IsHyperbolicWith X (3 * δ) := sorry
 
 /-- 3.3 In a pseudometric space, Gromov's inequality with constant `δ` makes every geodesic
-triangle `4δ`-slim. DK18, Lemma 11.28, states `2δ`; its proof supports `4δ`. -/
-theorem isRipsHyperbolicWith_four_mul {X : Type*} [PseudoMetricSpace X] {δ : ℝ}
-    (h : IsGromovHyperbolicWith δ X) : IsRipsHyperbolicWith (4 * δ) X := sorry
+triangle `3δ`-slim. DK18, Lemma 11.28, states `2δ`, but its proof treats only one of the two
+cases of Gromov's inequality. -/
+theorem isRipsHyperbolicWith_three_mul {X : Type*} [PseudoMetricSpace X] {δ : ℝ}
+    (h : IsHyperbolicWith X δ) : IsRipsHyperbolicWith X (3 * δ) := sorry
 
 /-! ## Layer 4: Hyperbolic groups -/
 

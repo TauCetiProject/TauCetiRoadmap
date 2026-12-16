@@ -23,10 +23,10 @@ The headline statements are these.
 - *Gromov products and slim triangles.* Gromov's inequality with constant δ at one base point gives
   it at every base point with constant 2δ. In a geodesic space, δ-slim triangles (δ ≥ 0) give
   Gromov's inequality with constant 3δ, and in any space Gromov's inequality with constant δ gives
-  4δ-slim geodesic triangles.
+  3δ-slim geodesic triangles.
 - *Geometric actions.* An isometric action on a nonempty proper pseudometric space is metrically
   proper and cobounded exactly when it is properly discontinuous and cocompact. On other spaces the
-  two notions differ.
+  two notions can differ.
 - *Dynamics.* On a compact Hausdorff space, Bowditch's convergence property implies proper
   discontinuity on distinct triples, and for an action by homeomorphisms it makes the limit set
   closed. If the stabiliser of a point is infinite and acts properly discontinuously on the
@@ -208,13 +208,15 @@ the word metric as the restriction of the Cayley-graph metric, Exercise 7.83 and
 
 API, proved here:
 
-- *Cayley-graph distance* (`dist_mulCayley_eq_wordLength`). For every generating family `P` and
+- *Cayley-graph distance* (`dist_cayleySimpleGraph`). For every generating family `P` and
   all `g, h`, the distance from `g` to `h` in `SimpleGraph.mulCayley (Set.range P.val)` (Mathlib
   `SimpleGraph.dist`) equals `|g⁻¹h|_P`. Mathlib's word-metric file does not relate the two at
-  the pin. Route: adjacent vertices differ by right multiplication by a letter
-  (`SimpleGraph.mulCayley_adj'`), so a walk of length `n` from `g` to `h` spells a word of length
-  `n` for `g⁻¹h`. Conversely, the prefix products of a geodesic word
-  (`Group.Generators.exists_isGeodesic`) form a walk. A geodesic word contains no letter equal to
+  the pin. A Mathlib pull request adding the file `Geometry/Group/CayleySimpleGraph.lean` calls
+  this graph the `cayleySimpleGraph` of `P` and states this theorem as `dist_cayleySimpleGraph` in
+  the namespace `Group.Generators`; the name here is taken from it. Route: adjacent vertices
+  differ by right multiplication by a letter (`SimpleGraph.mulCayley_adj'`), so a walk of length
+  `n` from `g` to `h` spells a word of length `n` for `g⁻¹h`. Conversely, the prefix products of a
+  geodesic word (`Group.Generators.exists_isGeodesic`) form a walk. A geodesic word contains no letter equal to
   `1`, so consecutive prefix products are distinct. The graph is connected
   (`TauCeti.connected_mulCayley_iff`), so the distance is attained.
 - Left multiplication is an isometry. Right multiplication by `h` is `|h|_P`-close to the identity
@@ -436,7 +438,7 @@ Let a group `G` act on a pseudometric space `X`. The action is *metrically prope
 properness for discrete groups, Definition 5.68, Exercise 5.41 and Example 5.42). DK18's
 Definition 5.68 says "properly discontinuous", and so does Sta24, §1, on locally compact CAT(0)
 spaces, which are complete by its §2.3 and geodesic, hence proper by the Hopf–Rinow theorem. On
-proper spaces the two notions agree (below). On spaces that are not proper they differ (DK18,
+proper spaces the two notions agree (below). On spaces that are not proper they can differ (DK18,
 Example 5.42), and this roadmap takes metric properness, under which no infinite group acts
 geometrically on a bounded space. *Needs:* 2.1; Mathlib `IsIsometricSMul`,
 `ProperlyDiscontinuousSMul`, `ProperSpace`.
@@ -501,13 +503,16 @@ Check uses 1.4.
 ### 3.1 Gromov hyperbolic spaces
 
 Let `X` be a pseudometric space and `δ` a real number. `X` is *`δ`-hyperbolic*
-(`IsGromovHyperbolicWith δ X`) if `(x|z)_w ≥ min((x|y)_w, (y|z)_w) − δ` for all `x, y, z, w ∈ X`,
+(`IsHyperbolicWith X δ`) if `(x|z)_w ≥ min((x|y)_w, (y|z)_w) − δ` for all `x, y, z, w ∈ X`,
 with Mathlib's
 `Metric.gromovProduct` (DK18, Definition 11.24). It is *Gromov hyperbolic* if it is
-`δ`-hyperbolic for some `δ`. A geodesic triangle with vertices `x, y, z` consists of three Tau Ceti
+`δ`-hyperbolic for some `δ`. A Mathlib pull request adding the file
+`Topology/MetricSpace/Hyperbolic.lean` defines the same predicate, with the same body, as
+`IsHyperbolicWith X δ` in the namespace `Metric`; the name and the argument order here are taken
+from it. A geodesic triangle with vertices `x, y, z` consists of three Tau Ceti
 geodesic segments `TauCeti.IsGeodesicSegment` joining the vertices in pairs. Its sides are the
 images of `[0, 1]`. The triangle is *`δ`-slim* if each side lies in `Metric.cthickening δ` of the
-union of the other two, and `X` is *Rips `δ`-hyperbolic* (`IsRipsHyperbolicWith δ X`) if all its
+union of the other two, and `X` is *Rips `δ`-hyperbolic* (`IsRipsHyperbolicWith X δ`) if all its
 geodesic triangles are `δ`-slim (DK18, Definitions 11.1 and 11.2, where "thin" means slim here). It
 suffices to ask this of the first side of every triangle with sides from `x` to `y`, from `y` to `z`
 and from `z` to `x`: rotating the triangle, and reversing a segment by `t ↦ γ(1 − t)`, which keeps
@@ -519,7 +524,7 @@ API, proved here:
 - *Four-point form.* `X` is `δ`-hyperbolic if and only if
   `d(x, y) + d(z, w) ≤ max(d(x, z) + d(y, w), d(x, w) + d(y, z)) + 2δ` for all `x, y, z, w`. This
   follows by expanding the Gromov products at the base point `w`.
-- *One base point suffices* (`isGromovHyperbolicWith_two_mul_of_basepoint`; DK18, Exercise
+- *One base point suffices* (`isHyperbolicWith_two_mul_of_basepoint`; DK18, Exercise
   11.23). If the inequality holds with constant `δ` for one base point `p` and all `x, y, z`, then
   `X` is `2δ`-hyperbolic. Route: the four-point form at
   base `p` reads `(x|y)_p + (z|w)_p ≥ min((x|z)_p + (y|w)_p, (y|z)_p + (x|w)_p) − 2δ`. Bound
@@ -618,14 +623,14 @@ Cited, not proved here: for a proper geodesic Gromov hyperbolic space, this map 
 
 Let `X` be a pseudometric space and `δ` a real number.
 
-- *Slim triangles give Gromov's inequality* (`isGromovHyperbolicWith_three_mul`). If `X` is
+- *Slim triangles give Gromov's inequality* (`isHyperbolicWith_three_mul`). If `X` is
   geodesic (Tau Ceti `TauCeti.IsGeodesicSpace`), `δ ≥ 0` and `X` is Rips `δ`-hyperbolic, then `X`
   is `3δ`-hyperbolic (DK18, Lemma 11.27).
-- *Gromov's inequality gives slim triangles* (`isRipsHyperbolicWith_four_mul`). If `X` is
-  `δ`-hyperbolic, it is Rips `4δ`-hyperbolic. No geodesic-space hypothesis is needed: the statement
-  concerns the geodesic triangles that exist. DK18, Lemma 11.28, states `2δ`. Its proof supports
-  `4δ`: Part 1 treats only one of the two cases of Gromov's inequality without loss of
-  generality, and the other case gives the bound `4δ`.
+- *Gromov's inequality gives slim triangles* (`isRipsHyperbolicWith_three_mul`). If `X` is
+  `δ`-hyperbolic, it is Rips `3δ`-hyperbolic. No geodesic-space hypothesis is needed: the statement
+  concerns the geodesic triangles that exist. DK18, Lemma 11.28, states `2δ`, but Part 1 of its
+  proof treats only one of the two cases of Gromov's inequality without loss of generality; the
+  route below gives `3δ`.
 - Hence Gromov hyperbolicity and Rips hyperbolicity agree for geodesic spaces (DK18, Corollary
   11.29).
 
@@ -635,12 +640,14 @@ Route: `(x|y)_p ≤ d(p, [x, y])` in every pseudometric space. If the triangle `
 `δ`-slim, the intermediate value theorem along `[x, y]` gives a point `z` with `(x|p)_z ≤ δ` and
 `(y|p)_z ≤ δ`, and then `d(p, [x, y]) ≤ (x|y)_p + 2δ` (DK18, Lemma 11.22). For the first statement,
 take the point of `[x, y]` nearest to `p` and a point within `δ` of it on another side (DK18, Lemma
-11.27). For the second, first show that a point `q` with `d(x, q) + d(q, y) ≤ d(x, y) + 2δ` lies
-within `4δ` of every geodesic from `x` to `y`. If `d(q, y) ≤ d(x, y)`, use both cases of Gromov's
-inequality at `q` for `x, y` and the point `z` of the geodesic with `d(z, y) = d(q, y)`. If
-`d(q, y) > d(x, y)`, the hypothesis already gives `d(x, q) < 2δ`, and `x` itself is the point of the
-geodesic sought. Then apply this to a point `q` of the side from `x` to `y` of a triangle with third
-vertex `z`: Gromov's inequality at `q` gives `(x|z)_q ≤ δ` or `(z|y)_q ≤ δ`, because `(x|y)_q = 0`.
+11.27). For the second, the same bound `d(p, [x, y]) ≤ (x|y)_p + 2δ` holds when `X` is
+`δ`-hyperbolic. The intermediate value theorem along `[x, y]` gives a point `m` with
+`(x|m)_p = (m|y)_p`, since `(x|m)_p − (m|y)_p` is `d(p, x) − (x|y)_p ≥ 0` at `m = x` and
+`(x|y)_p − d(p, y) ≤ 0` at `m = y`. Gromov's inequality at `p` for `x, m, y` bounds both products
+by `(x|y)_p + δ`, and `d(p, m) = (x|m)_p + (m|y)_p − (x|y)_p` because `d(x, m) + d(m, y) = d(x, y)`.
+Then let `q` be a point of the side from `x` to `y` of a triangle with third vertex `z`. Gromov's
+inequality at `q` gives `(x|z)_q ≤ δ` or `(z|y)_q ≤ δ`, because `(x|y)_q = 0`, so `q` lies within
+`3δ` of the side from `z` to `x` or of the side from `y` to `z`.
 
 **Checks.**
 
@@ -783,13 +790,13 @@ spaces induces a homeomorphism `∂X → ∂Y`, sending the class of `(x_n)` to 
 (DK18, Theorem 11.108). For two finite generating sets of a hyperbolic group `G`, the identity of
 `G` is such a quasi-isometry between the realised Cayley graphs (1.4), and the homeomorphism of
 boundaries it induces is `G`-equivariant (DK18, §11.15). For an orbit map of a geometric action of
-`G` on a proper geodesic hyperbolic space `X`, which is a quasi-isometry by the Švarc–Milnor lemma,
-the induced homeomorphism identifies `∂_S G` with `∂X`: for the fundamental group of a closed
-hyperbolic surface acting on the hyperbolic plane, with `∂ℍ²`. For a nonelementary hyperbolic
-group, the action on the boundary is a uniform convergence action (DK18, Definition 11.131 and
-Theorem 11.132, applied to the geometric action of `G` on a Cayley graph). Uniform is meant in
-DK18's sense: the quotient of the space of distinct triples by `G` is compact. BV25's "uniform",
-recorded in 5.4, means that every point is conical.
+`G` on a proper geodesic hyperbolic space `X`, which is a quasi-isometry by the Švarc–Milnor lemma
+(DK18, Theorem 8.37), the induced homeomorphism identifies `∂_S G` with `∂X`: for the fundamental
+group of a closed hyperbolic surface acting on the hyperbolic plane, with `∂ℍ²`. For a
+nonelementary hyperbolic group, the action on the boundary is a uniform convergence action (DK18,
+Definition 11.131 and Theorem 11.132, applied to the geometric action of `G` on a Cayley graph).
+Uniform is meant in DK18's sense: the quotient of the space of distinct triples by `G` is compact.
+BV25's "uniform", recorded in 5.4, means that every point is conical.
 
 **Checks.**
 
@@ -1250,6 +1257,31 @@ four-point predicate: it owns `δ`-hyperbolicity in the Gromov-product form, and
 space is `δ`-hyperbolic exactly when it satisfies that four-point condition with `δ′ = 2δ`.
 Neither roadmap supplies the other.
 
+QuasiIsometries, HyperbolicGroups and EndsOfGroups state some of the objects above in sections of
+their own. Those objects are owned here, and none of the three supplies anything to this roadmap.
+Object by object:
+
+- QuasiIsometries §§1.1–1.5 (coarse Lipschitz maps, maps at finite distance, quasi-isometric
+  embeddings, quasi-isometries and quasi-inverses, quasi-isometric spaces) are 1.1 and 1.2. Its
+  constants lie in `ℝ≥0` with no bound `L ≥ 1`, and its quasi-isometries are quasi-isometric
+  embeddings with quasi-dense image; 1.2 translates between that form and DK18's form used here.
+  Its §2.3 (quasi-geodesics) is 1.3. Its §§3.1–3.3 (the word metric as a metric space, the
+  Cayley-graph distance, change of generators), the Lipschitz property of homomorphisms in its
+  §3.4 and quasi-isometry of finitely generated groups in its §5.1 are 1.4, where
+  `dist_cayleySimpleGraph` and `wordLength_le_iSup_mul_wordLength` state the distance and the
+  change of generators. Its §4.1 (metrically proper and cobounded actions) is 2.1 and 2.2.
+- HyperbolicGroups §1.1 (Gromov's inequality, its four-point form and the one-base-point
+  statement) is 3.1: its predicate has the body of `IsHyperbolicWith`. Its §2.2 (slim triangles
+  and their comparison with Gromov's inequality, with the constant `3δ` in each direction) is 3.3,
+  with the same constants. Its §4.1 (hyperbolic groups, through the word metric of a finite
+  generating family) is 4.1.
+- EndsOfGroups §1.1 (the number of ends of a graph as the supremum of the number of infinite
+  components, and its equality with the cardinality of Mathlib's ends) and §2.1 (the number of
+  ends of a group) are 1.5, the count of ends by components and `e_S(G)`.
+
+HyperbolicGroups §2.1 builds the metric realisation of a connected simple graph, which this roadmap
+leaves to PolyhedralAndCubicalComplexesDictionary (below).
+
 Stated elsewhere and used here, not restated:
 
 - the Gromov product: Mathlib `Metric.gromovProduct`;
@@ -1294,13 +1326,14 @@ Compared, not consumed:
 
 Not treated here:
 
-- the Švarc–Milnor lemma, the Morse lemma, quasi-isometry invariance of hyperbolicity and of ends,
-  boundary extension of quasi-isometries, and quasi-isometric rigidity;
+- the Švarc–Milnor lemma (QuasiIsometries §§4.3–4.4), the Morse lemma (HyperbolicGroups §3.1),
+  quasi-isometry invariance of hyperbolicity (HyperbolicGroups §§3.2, 4.2) and of ends
+  (EndsOfGroups §§1.3, 2.2), boundary extension of quasi-isometries, and quasi-isometric rigidity;
 - compactness of the Gromov bordification and the comparison of the visual and sequential
   boundaries;
 - topologies on the visual boundary, among them the cone topology of a CAT(0) space;
-- Stallings' theorem on ends, growth, coarse homology and cohomology, and Roe algebras with their
-  K-theory;
+- Stallings' theorem on ends, growth (GrowthOfGroups), coarse homology and cohomology, and Roe
+  algebras with their K-theory;
 - Tukia's and Bowditch's characterisations of hyperbolic groups by uniform convergence actions,
   Yaman's theorem, and the equivalence of Bowditch's definitions of relative hyperbolicity;
 - combination theorems and classifications;
