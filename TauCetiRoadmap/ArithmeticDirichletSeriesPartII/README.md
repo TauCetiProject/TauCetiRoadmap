@@ -38,11 +38,11 @@ the boundary condition at `a` with a positive leading coefficient but a pole of 
 order.
 
 The roadmap also proves the rule for the transform of a derivative, with no condition on
-`Re s`, and Landau's theorem: the Laplace integral of a function that is nonnegative for large
-argument is singular at the real point of its abscissa of convergence when that abscissa is
-finite, with its Mellin form. For complex coefficients with a simple pole at `1` and continuous
-boundary values, it proves smoothed and interval forms of Wiener–Ikehara, under a growth bound
-and a majorant respectively.
+`Re s`, and states Landau's theorem, which Tau Ceti proves: the Laplace integral of a function
+that is nonnegative for large argument is singular at the real point of its abscissa of
+convergence when that abscissa is finite, with its Mellin form. For complex coefficients with a
+simple pole at `1` and continuous boundary values, it proves smoothed and interval forms of
+Wiener–Ikehara, under a growth bound and a majorant respectively.
 
 At `k = 0` the counting theorems are special cases of the parent's Wiener–Ikehara theorems. The
 model transform `k!/(s − a)^(k+1)` of `e^(at) t^k` comes from AnalyticNumberTheoryPartII.
@@ -122,8 +122,8 @@ The conventions carry explicit witnesses:
 This layer fixes the two hypotheses of Delange's theorem as predicates: the ordinary Laplace
 integral of the counting function converges on a half-plane, and its sum continues holomorphically
 across the boundary line except for a pole of order `k + 1` at the real point `a`. Both are
-phrased so that no junk value of a total function can satisfy or violate them. §0.1b proves Landau's
-theorem for the transforms of functions of one sign.
+phrased so that no junk value of a total function can satisfy or violate them. §0.1b states Landau's
+theorem for the transforms of functions of one sign, which Tau Ceti proves.
 
 ### 0.1 The one-sided Laplace transform
 
@@ -261,7 +261,7 @@ space; the boundary-term argument of the proof sketch supplies it.
 Throughout, `g : ℝ → ℝ` is cast to `ℂ` in `HasLaplace`, the measure is the default one, and a property
 holds *for large `u`* when it holds for almost every `u > u₀`, for some `u₀ ≥ 0`.
 
-**`hasLaplace_landau` (Landau's theorem).** Let `A` be real, let `g(u) ≥ 0` for large `u`, and let
+**Landau's theorem.** Let `A` be real, let `g(u) ≥ 0` for large `u`, and let
 `HasLaplace g s (F s)` for every `s` with `A < Re s`. If there are `r > 0` and `H : ℂ → ℂ` analytic
 on `Metric.ball (A : ℂ) r` with `F s = H s` for every `s` in that ball with `A < Re s`, then there is
 a real `A′ < A` such that
@@ -270,12 +270,20 @@ a real `A′ < A` such that
 abscissa of convergence `σ_c` of the Laplace integral of a function that is nonnegative for large `u`
 is finite, the transform is analytic on `Re s > σ_c` and singular at the real point `σ_c`. For a
 Dirichlet series with nonnegative coefficients this is Completed/ArithmeticDirichletSeries §8.1,
-which Tau Ceti proves as `TauCeti.LSeries.landau` (`TauCeti/NumberTheory/LSeries/Landau.lean`).
+which Tau Ceti proves as `TauCeti.LSeries.landau` (`TauCeti/NumberTheory/LSeries/Landau/Basic.lean`).
 
 **Mellin form.** For `G : ℝ → ℝ` and `g(u) = G(e^u)`, the substitution `y = e^u` gives
 `∫_1^∞ G(y) y^(−s−1) dy = ∫₀^∞ g(u) e^(−su) du`, either side converging absolutely when the other does,
 and `G(y) ≥ 0` for large `y` is `g(u) ≥ 0` for large `u`; so the theorem holds for the Mellin integrals
 `∫_1^∞ G(y) y^(−s−1) dy` of functions that are nonnegative for large `y`.
+
+*In Tau Ceti:* `TauCeti.integrableOn_cexp_neg_mul_smul_ofReal_of_ae_nonneg` (convergence on
+`A − r < Re s`) and `TauCeti.hasLaplace_ofReal_of_ae_nonneg_of_mem_ball` (the value `H s` at every
+`s` of the disc), in `TauCeti/Analysis/LaplaceTransform/Landau.lean`, for the predicate
+`TauCeti.HasLaplace`, whose body is that of `HasLaplace`. The theorem above follows from the first
+with any `A′` in `(A − r, A)`, by `TauCeti.differentiableOn_of_hasLaplace_re_gt` and
+`TauCeti.HasLaplace.unique`; the substitution of the Mellin form is `TauCeti.hasLaplace_comp_exp_iff`
+(`TauCeti/Analysis/LaplaceTransform/Mellin.lean`).
 
 *Proof sketch.* The theorem: `g` is integrable on `(0, u₀]`, since `e^(−su) g(u)` is integrable on
 `(0, ∞)` for one `s` and `|e^(−su)|` is bounded below on `(0, u₀]`. `F` is analytic on `Re s > A`, with
@@ -1009,6 +1017,12 @@ the integral converging absolutely. Summability in `ℂ` is absolute, so the hyp
 `c n = (b n : ℂ)` with `b : ℕ → ℝ`. Nothing is asserted about the sign or the monotonicity of `α`; for
 nonnegative coefficients these are part of §4.1.
 
+*In Tau Ceti:* `TauCeti.hasLaplace_logSummatory` (the first identity, for `TauCeti.logSummatory c`,
+which is `α` by `TauCeti.logSummatory_eq_sum_Icc`), `LSeriesSummable.integrableOn_summatory_mul_cpow`
+and `LSeriesSummable.integral_summatory_mul_cpow` (the second, with its absolute convergence), and
+`TauCeti.hasLaplace_logSummatory_ofReal` (the first, for real coefficients), in
+`TauCeti/NumberTheory/LSeries/SummatoryMellin.lean`.
+
 *Proof sketch.* Write `c = c₁ − c₂ + i(c₃ − c₄)` with the nonnegative sequences `c₁ = max(Re c, 0)`,
 `c₂ = max(−Re c, 0)`, `c₃ = max(Im c, 0)` and `c₄ = max(−Im c, 0)`; for real coefficients only `c₁` and
 `c₂` occur. Each `c_j` is bounded by `|c|`, so its series converges absolutely at `s`, with sum `F_j(s)`,
@@ -1026,8 +1040,8 @@ absolute convergence at `s`, the partial sums are `O(n^r)` for some `0 ≤ r < R
 integrability, and where the bound holds it is a route to the value. Without the bound it does not apply:
 for `c n = n^(−1/2)/(log n)²` (`n ≥ 2`, `c 1 = 0`) at `s = 1/2` the series converges absolutely, since
 `∑ 1/(n (log n)²) < ∞`, while `S_c(N)` is of order `√N/(log N)²`, which is not `O(N^r)` for any `r < 1/2`.
-The form here, at a single point of absolute convergence with no growth bound, is obtained in the proof
-sketch from §4.1 by linearity.
+The form here, at a single point of absolute convergence with no growth bound, is that of the Tau Ceti
+declarations above; the proof sketch obtains it from §4.1 by linearity.
 
 **Checks.**
 
@@ -1352,9 +1366,8 @@ Layer 4 (§5.1) and Layer 0 (§5.2). Mathlib `riemannZeta` and arithmetic functi
 **Owned here.**
 
 - The one-sided Laplace transform of a function, with a complex parameter, as the predicate
-  `HasLaplace` with its projection, uniqueness, linearity and dilation API, the rule for the
-  transform of a derivative (§0.1a), and Landau's theorem for the Laplace integral of a function
-  that is of one sign for large argument, with its Mellin form (§0.1b).
+  `HasLaplace` with its projection, uniqueness, linearity and dilation API, and the rule for the
+  transform of a derivative (§0.1a).
 - The boundary predicate `PoleBoundary F a k A` for a pole of order `k + 1` on the line of
   convergence, with uniqueness of the leading coefficient and of the order, division by the
   argument, rescaling, multiplication by regular functions and products.
@@ -1368,8 +1381,7 @@ Layer 4 (§5.1) and Layer 0 (§5.2). Mathlib `riemannZeta` and arithmetic functi
 - Delange's theorem for nondecreasing functions and pole orders `k + 1`, `k ∈ ℕ` (the
   integer-exponent case of his Theorem III).
 - The passage from a nonnegative Dirichlet series to the Laplace transform of its logarithmic
-  counting function, with the transform and its Mellin form for coefficients of any sign (§4.1a), the counting
-  theorems at abscissa one and at a positive abscissa,
+  counting function, the counting theorems at abscissa one and at a positive abscissa,
   invariance under finitely many altered coefficients, and the lower-pole perturbation theorem, at
   the scale `X^a (log X)^k`.
 - The Dirichlet series `ζ(s)^k` of the divisor functions `d_k = ζ^k` for every `k`, with absolute
@@ -1412,6 +1424,13 @@ supplier contracts*.
   of `(0, ∞)`, `x⁻¹ ∑ a(n) Ψ(n/x) → A ∫_(0,∞) Ψ`. The kept variant `wienerIkehara_smoothed` of
   §2.2a differs by allowing complex coefficients under a Chebyshev bound and continuous `ψ` that
   need not vanish near `0`.
+- Landau's theorem for the Laplace integral of a function that is nonnegative for large argument
+  and the transform of the counting function for coefficients of any sign, each with its Mellin
+  form, are proved in Tau Ceti, the Mellin form of Landau's theorem through the substitution
+  `y = eᵘ` (`TauCeti/Analysis/LaplaceTransform/Landau.lean`,
+  `TauCeti/Analysis/LaplaceTransform/Mellin.lean` and
+  `TauCeti/NumberTheory/LSeries/SummatoryMellin.lean`). §0.1b and §4.1a state them in the notation
+  above, name the declarations, and are the sections other roadmaps cite.
 - Arithmetic functions on ideals, ideal Euler products, prime counting functions and Dirichlet
   density are the parent's Layers 0–8 and 10.
 - The asymptotic expansion of `∑_{n≤X} d_(k+1)(n)` with error terms is AnalyticNumberTheoryPartI
@@ -1493,9 +1512,9 @@ supplier contracts*.
   `g` is integrable on `(e^a, ∞)`: the Mellin forms of §0.1b and §4.1a.
 - `LSeries_eq_mul_integral`, `LSeries_eq_mul_integral'` and `LSeries_eq_mul_integral_of_nonneg`
   (`Mathlib/NumberTheory/LSeries/SumCoeff.lean`):
-  `LSeries f s = s ∫_(1,∞) (∑_{1≤k≤⌊t⌋} f k) t^(−(s+1)) dt` for `0 ≤ r < Re s`, assuming
+  `LSeries f s = s ∫_(1,∞) (∑_{1≤k≤⌊t⌋} f k) t^(−(s+1)) dt` for `0 ≤ r < Re s`, assuming either
   `LSeriesSummable f s` (absolute convergence) and partial sums of `f` that are `O(n^r)`, or partial
-  sums of `‖f‖`, or of a nonnegative real `f`, that are `O(n^r)`; integrability of the integrand is not
+  sums of `‖f‖` (or of a nonnegative real `f`) that are `O(n^r)`; integrability of the integrand is not
   asserted. These are special cases of the value in §4.1a, which needs no growth bound.
 - `HasCompactSupport.toSchwartzMap` (`Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean`),
   Fourier inversion `FourierTransform.fourier_fourierInv_eq` on `𝓢(ℝ, ℂ)`
@@ -1550,6 +1569,23 @@ supplier contracts*.
   `SchwartzMap.tendsto_smulLeftCLM_comp_inv_smul_atTop`
   (`TauCeti/Analysis/Distribution/SchwartzSpace/Cutoff.lean`: truncations `χ(·/R) f` of a Schwartz
   function converge to it in `𝓢`), for §2.2a.
+- `TauCeti.integrableOn_cexp_neg_mul_smul_ofReal_of_ae_nonneg` and
+  `TauCeti.hasLaplace_ofReal_of_ae_nonneg_of_mem_ball` (`TauCeti/Analysis/LaplaceTransform/Landau.lean`):
+  for `f : ℝ → ℝ` nonnegative at almost every `u > u₀`, `r > 0` and `F₁` holomorphic on the disc of
+  radius `r` about the real point `a`, if the transform of `f` converges to `F₁ s` at every `s` of the
+  disc with `Re s > a`, then it converges on `Re s > a − r` and equals `F₁` on the disc. With
+  `TauCeti.HasLaplace` (`TauCeti/Analysis/LaplaceTransform/Basic.lean`, the body of `HasLaplace`),
+  `TauCeti.differentiableOn_of_hasLaplace_re_gt` (a transform on `Re s > a` is holomorphic there),
+  `TauCeti.HasLaplace.unique` and `TauCeti.hasLaplace_comp_exp_iff`
+  (`TauCeti/Analysis/LaplaceTransform/Mellin.lean`: the substitution `y = eᵘ`, with absolute
+  convergence on either side), they give Landau's theorem of §0.1b and its Mellin form.
+- `TauCeti.hasLaplace_logSummatory`, `TauCeti.logSummatory_eq_sum_Icc`,
+  `LSeriesSummable.integrableOn_summatory_mul_cpow`, `LSeriesSummable.integral_summatory_mul_cpow` and
+  `TauCeti.hasLaplace_logSummatory_ofReal` (`TauCeti/NumberTheory/LSeries/SummatoryMellin.lean`): for
+  `a : ℕ → ℂ` and `Re s > 0`, if `LSeriesHasSum a s F` then `t ↦ ∑_{1≤n≤⌊eᵗ⌋} a n` has transform
+  `F/s` at `s`, and if `LSeriesSummable a s` then `y ↦ (∑_{1≤n≤⌊y⌋} a n) y^(−(s+1))` is integrable
+  on `(1, ∞)` with integral `LSeries a s / s`; `TauCeti.hasLaplace_logSummatory_ofReal` is the first
+  for real coefficients. These are the two identities of §4.1a.
 
 ### From [ArithmeticDirichletSeries](../../Completed/ArithmeticDirichletSeries/README.md) (completed)
 
