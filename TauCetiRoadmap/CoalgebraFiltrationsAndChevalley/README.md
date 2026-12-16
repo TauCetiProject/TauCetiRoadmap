@@ -8,7 +8,7 @@ NonsymmetricTannakaReconstruction supplies the native right-comodule realization
 
 - Coalgebras are over a field k; pointed and split-simple classification is over algebraically closed k. No finite-dimensionality is imposed on the whole coalgebra. Each use of an annihilator in the algebraic dual distinguishes a finite-dimensional coalgebra from a finite-dimensional subcoalgebra.
 - Use Tau Ceti right comodules, with coaction M→M⊗C. A subcoalgebra is the existing Tau Ceti subcoalgebra, not just a subspace.
-- Soc⁰(M)=0 and Soc¹(M)=soc(M); Loewy length of 0 is 0. C₀ is the sum of simple subcoalgebras. Define U∧V=Δ⁻¹(U⊗C+C⊗V), using the images of the tensor inclusions, and Cₙ=C₀∧Cₙ₋₁ for n≥1.
+- Soc⁰(M)=0 and Soc¹(M)=soc(M); Loewy length of 0 is 0. C₀ is the sum of simple subcoalgebras (the prototype `coradical`). Define U∧V=Δ⁻¹(U⊗C+C⊗V), using the images of the tensor inclusions, and Cₙ=C₀∧Cₙ₋₁ for n≥1; `coradicalOne` is C₁.
 - A (g,h)-skew primitive satisfies Δ(x)=g⊗x+x⊗h. The trivial skew-primitive subspace is k(g−h), including the zero subspace when g=h.
 - The Chevalley property means that the tensor product of any two semisimple objects is semisimple. It is an extra property of a tensor category, not a consequence of rigidity or exact tensoring.
 
@@ -32,7 +32,7 @@ The indexing is Socⁿ⁺¹(C)=Cₙ for the regular comodule; a group coalgebra 
 
 Source: EGNO §1.13.
 
-*Needs:* §0.1; Tau Ceti Subcoalgebra and Subcoalgebra.exists_finiteDimensional_subcoalgebra_mem; Mathlib tensor products; NonsymmetricTannakaReconstruction §0.3 for matrix coefficients.
+*Needs:* §0.1; `TauCeti.Subcoalgebra` and `TauCeti.Subcoalgebra.exists_finiteDimensional_subcoalgebra_mem`; Mathlib tensor products; NonsymmetricTannakaReconstruction §0.3 for matrix coefficients.
 
 ### 0.3 Functoriality and graded coalgebras
 
@@ -58,7 +58,7 @@ Source: EGNO Corollary 1.13.6; Montgomery, Hopf algebras and their actions on ri
 
 ### 1.2 The first-layer injectivity criterion
 
-For a coalgebra map f:C→D prove that injectivity of f restricted to C₁ implies injectivity of f. Construct the kernel argument using the exhaustive filtration and the first nonzero layer. This criterion does not assume finite-dimensional C.
+For a coalgebra map f:C→D prove that injectivity of f restricted to C₁ implies injectivity of f. Construct the kernel argument using the exhaustive filtration and the first nonzero layer. This criterion does not assume finite-dimensional C. The target signature is `injective_of_injOn_coradicalOne`.
 
 Source: EGNO Proposition 1.13.8; Montgomery, Hopf algebras and their actions on rings, Theorem 5.3.1.
 
@@ -84,11 +84,11 @@ Source: EGNO §§4.12 and 5.11. The additional comparisons and APIs stated here 
 
 *Needs:* §§0.2–0.3, 2.1; NonsymmetricTannakaReconstruction §§0.2–0.3, 2.1–2.4.
 
-**Check.** For H=k^{S₃} in characteristic 2, the two-dimensional simple k[S₃]-module V is projective and V⊗V contains the nonsimple projective cover of the unit. Thus V⊗V is not semisimple and H₀H₀ is not contained in H₀ (EGNO Exercise 4.12.8).
+**Check.** For H=`k^(S₃)` in characteristic 2, the two-dimensional simple k[S₃]-module V is projective and V⊗V contains the nonsimple projective cover of the unit. Thus V⊗V is not semisimple and H₀H₀ is not contained in H₀ (EGNO Exercise 4.12.8).
 
 ### 2.3 Classical Chevalley theorem
 
-For any group or Lie algebra over characteristic-zero k prove that tensor products of simple finite-dimensional representations are semisimple. Construct the Zariski closure of the joint group image and the algebraic envelope of the joint Lie action and the solvable-radical/reductive reduction, prove the complete-reducibility comparisons needed by that reduction, and give scalar-extension/descent from an algebraic closure. Use the native group and Lie representation carriers. The proof supplies the Chevalley property for these actual representation categories without assuming every representation category is semisimple.
+For any group or Lie algebra over characteristic-zero k prove that tensor products of simple finite-dimensional representations are semisimple. Construct the Zariski closure of the joint group image and the algebraic envelope of the joint Lie action and the solvable-radical/reductive reduction, prove the complete-reducibility comparisons needed by that reduction, and give scalar-extension/descent from an algebraic closure. Use the native group and Lie representation carriers. The proof supplies the Chevalley property for these actual representation categories without assuming every representation category is semisimple. The prototypes `chevalley` and `chevalley_lie` state the group and Lie-algebra instances.
 
 Source: EGNO Theorem 4.12.1. The algebraic-envelope, complete-reducibility and descent adapters are targets here and reuse existing representation theory.
 
@@ -106,7 +106,7 @@ Source: EGNO §8.25; Andruskiewitsch–Schneider, Pointed Hopf algebras, Definit
 
 ### 3.2 Degree-zero projection and bosonization
 
-For pointed H identify (gr H)₀=k[G(H)], construct its inclusion and degree-zero projection, and form the braided coinvariant Hopf algebra R. Prove gr H≅R#k[G(H)] with explicit multiplication, comultiplication and antipode. Identify R₁ with the infinitesimal braiding and prove Prim(R)=R₁ using that gr H is coradically graded. If R is generated by R₁, prove the quotient R→B(R₁) from §3.1 is an isomorphism. For a general pre-Nichols algebra that is not a coradically graded diagram, the primitive-space condition remains necessary.
+For pointed H identify (gr H)₀=k[G(H)], construct its inclusion and degree-zero projection, and form the braided coinvariant Hopf algebra R. Prove gr H≅R#k[G(H)] with explicit multiplication, comultiplication and antipode. Identify the braiding of the Yetter–Drinfeld module R₁ as the infinitesimal braiding of H and prove Prim(R)=R₁ using that gr H is coradically graded. If R is generated by R₁, prove the quotient R→B(R₁) from §3.1 is an isomorphism. For a general pre-Nichols algebra that is not a coradically graded diagram, the primitive-space condition remains necessary.
 
 Source: EGNO Theorem 8.25.3, Proposition 8.25.5 and the discussion before Proposition 8.25.9; Andruskiewitsch–Schneider, Pointed Hopf algebras, §§1–2 and properties (a)–(b) before Definition 1.15.
 
@@ -130,7 +130,7 @@ Give Prim(H) its commutator Lie algebra and construct the natural Hopf map U(Pri
 
 Source: EGNO Proposition 5.10.1. The additional comparisons and APIs stated here are roadmap targets.
 
-*Needs:* §1.2; Mathlib Lie algebras and universal enveloping algebras; Tau Ceti UniversalEnvelopingAlgebra.isPrimitiveElem_iff_mem_range_ι and primitiveEquiv, enveloping Hopf structure and PBW.
+*Needs:* §1.2; Mathlib Lie algebras and universal enveloping algebras; `TauCeti.UniversalEnvelopingAlgebra.isPrimitiveElem_iff_mem_range_ι` and `TauCeti.UniversalEnvelopingAlgebra.primitiveEquiv`, enveloping Hopf structure and PBW.
 
 ### 4.2 Cartier–Gabriel–Kostant decomposition
 
@@ -151,7 +151,7 @@ This roadmap owns Loewy/coradical comparisons, pointed first layers, the Chevall
 
 ### From Mathlib and Tau Ceti
 
-Use Mathlib subobjects, `Abelian`, `TensorProduct`, quotient modules, `DirectSum`, `Representation`, `LieModule` and `UniversalEnvelopingAlgebra`. `Coalgebra.IsSkewPrimitiveElem` and `Coalgebra.skewPrimitive` fix skew-primitive handedness. Tau Ceti's `Subcoalgebra`, `Subcoalgebra.exists_finiteDimensional_subcoalgebra_mem` and `Comodule.matrixCoefficientSubcoalgebra` supply finite coalgebra/matrix-coefficient carriers. `UniversalEnvelopingAlgebra.isPrimitiveElem_iff_mem_range_ι` and `primitiveEquiv` supply the enveloping primitive comparison. Coradical/wedge and Loewy adapters are constructed here.
+Use Mathlib subobjects, `Abelian`, `TensorProduct`, quotient modules, `DirectSum`, `Representation`, `LieModule` and `UniversalEnvelopingAlgebra`. `Coalgebra.IsSkewPrimitiveElem` and `Coalgebra.skewPrimitive` fix skew-primitive handedness. `TauCeti.Subcoalgebra`, `TauCeti.Subcoalgebra.exists_finiteDimensional_subcoalgebra_mem` and `TauCeti.Comodule.matrixCoefficientSubcoalgebra` supply finite coalgebra/matrix-coefficient carriers. `TauCeti.UniversalEnvelopingAlgebra.isPrimitiveElem_iff_mem_range_ι` and `TauCeti.UniversalEnvelopingAlgebra.primitiveEquiv` supply the enveloping primitive comparison. Coradical/wedge and Loewy adapters are constructed here.
 
 ### From FiniteTensorAndExactModuleCategories and ArtinAlgebras
 
@@ -159,7 +159,7 @@ FiniteTensorAndExactModuleCategories §§0.1–0.2 and 0.6 supply finite abelian
 
 ### From NonsymmetricTannakaReconstruction
 
-§§0.2–0.3 and 2.1–2.4 supply finite coalgebra reconstruction; §5.3 group-like/weight-line comparison; §5.4 general Yetter–Drinfeld modules; §§6.2–6.4 pointed reconstruction. The graded projection, coinvariant diagram and general Nichols quotient are constructed here.
+§§0.2–0.3 and 2.1–2.4 supply finite coalgebra reconstruction; §5.3 group-like/weight-line comparison; §5.4 general Yetter–Drinfeld modules; §§6.2–6.4 sub-bialgebras, generated categories and finite generation. The graded projection, coinvariant diagram and general Nichols quotient are constructed here.
 
 ### From HopfBraidingAndDoubles and HopfologicalAlgebra
 

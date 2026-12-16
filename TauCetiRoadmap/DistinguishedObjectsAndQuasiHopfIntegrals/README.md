@@ -35,7 +35,7 @@ Use these identities to characterize ρ and D independently of choices and prove
 
 Source: EGNO Lemma 6.4.2, Corollary 6.4.3 and Definition 6.4.4. The additional comparisons and APIs stated here are roadmap targets.
 
-*Needs:* §0.1; FiniteTensorAndExactModuleCategories §0.2; rigid tensor adjunctions.
+*Needs:* §0.1; FiniteTensorAndExactModuleCategories §0.2 for the rigid tensor adjunctions.
 
 ### 1.2 Unimodularity and transport
 
@@ -67,7 +67,7 @@ Source: EGNO Definition 6.5.1 and Propositions 6.5.3 and 6.5.5. The additional c
 
 ### 2.3 Semisimplicity and trace criteria
 
-For a nonzero left integral Λ prove Λ²=ε(Λ)Λ and equivalence of semisimplicity, ε(Λ)≠0, Λ²≠0 and the existence of a scalar normalization making Λ idempotent. Construct the projection onto the trivial representation.
+For a nonzero left integral Λ prove Λ²=ε(Λ)Λ and equivalence of semisimplicity, ε(Λ)≠0, Λ²≠0 and the existence of a scalar normalization making Λ idempotent. Construct the projection onto the trivial representation. The ordinary Hopf prototype is `isSemisimpleRing_iff_counit_ne_zero`.
 
 Source: EGNO Proposition 6.5.6. The ordinary Hopf trace criterion is proved in §4.2 after its categorical trace input.
 
@@ -115,15 +115,15 @@ For a nonsemisimple finite tensor category and an additive natural isomorphism u
 
 Source: EGNO Theorem 6.6.1. The additional comparisons and APIs stated here are roadmap targets.
 
-*Needs:* §0.1; FiniteTensorAndExactModuleCategories §0.2 for tensoring projectives; Tau Ceti doubleDualTrace; Mathlib finite-dimensional traces and projective multiplicities.
+*Needs:* §0.1; FiniteTensorAndExactModuleCategories §0.2 for tensoring projectives and §0.5 for Jordan–Hölder multiplicities; `TauCeti.doubleDualTrace`; Mathlib `LinearMap.trace`.
 
 ### 4.2 Canonical-algebra trace and Hopf consequences
 
-For f:A→L²(A) prove that nonzero left double-dual trace implies semisimplicity of C, using §0.1's projective-unit criterion. Deduce for ordinary finite Hopf algebras that Tr(S²)≠0 implies semisimplicity and cosemisimplicity. Give the projective-unit argument and compare with Tr_H(S²) on Hopf representations. Use LinearMap.IsRightInvariantIntegral.apply_mul_eq_sum_modularCharacter for the right-invariant identity. Prove its left-integral counterpart and the dual coproduct formula of EGNO Proposition 7.18.14 used to show that the double of a semisimple and cosemisimple Hopf algebra is semisimple, retaining both hypotheses.
+For f:A→L²(A) prove that nonzero left double-dual trace implies semisimplicity of C, using §0.1's projective-unit criterion. Deduce for ordinary finite Hopf algebras that Tr(S²)≠0 implies semisimplicity and cosemisimplicity. Compare with Tr_H(S²) on Hopf representations. The ordinary Hopf prototype `isSemisimpleRing_of_trace_antipode_sq_ne_zero` states both conclusions, with cosemisimplicity expressed as semisimplicity of the convolution dual algebra. Use LinearMap.IsRightInvariantIntegral.apply_mul_eq_sum_modularCharacter for the right-invariant identity. Prove the left-integral identity of EGNO Proposition 7.18.12 and the dual coproduct formula of Proposition 7.18.14 used to show that the double of a semisimple and cosemisimple Hopf algebra is semisimple, retaining both hypotheses.
 
 Source: EGNO Propositions 7.18.9–7.18.15. The additional comparisons and APIs stated here are roadmap targets.
 
-*Needs:* §§0.1, 2.2–2.3, 3.1–3.2; HopfBraidingAndDoubles §§3.1–3.2; Tau Ceti doubleDualTrace, finrank_leftIntegral, antipode_bijective and Integral.Modular.
+*Needs:* §§0.1, 2.2–2.3, 3.1–3.2; HopfBraidingAndDoubles §§3.1–3.2; `TauCeti.doubleDualTrace`, `TauCeti.finrank_leftIntegral`, `TauCeti.antipode_bijective` and the native integral identities in `TauCeti/Algebra/HopfAlgebra/Integral/Modular.lean`.
 
 ## Scope and ownership
 
@@ -134,7 +134,7 @@ This roadmap owns general finite distinguished objects and Radford duality, quas
 
 ### From Mathlib and Tau Ceti
 
-Use projective objects, finite-dimensional duals and `LinearMap.trace`. Tau Ceti's `LinearMap.IsFrobeniusFunctional` supplies ordinary Frobenius functionals; `doubleDualTrace` supplies the categorical trace. `leftIntegral`, `finrank_leftIntegral`, `antipode_bijective` and `LinearMap.IsRightInvariantIntegral.apply_mul_eq_sum_modularCharacter` supply ordinary Hopf integral facts. The quasi-Hopf Frobenius/character comparison and the left-integral and dual-coproduct versions of EGNO Proposition 7.18.14 remain targets here.
+Use projective objects, finite-dimensional duals and `LinearMap.trace`. Tau Ceti's `LinearMap.IsFrobeniusFunctional` supplies ordinary Frobenius functionals; `TauCeti.doubleDualTrace` supplies the categorical trace. `TauCeti.leftIntegral`, `TauCeti.finrank_leftIntegral`, `TauCeti.antipode_bijective` and `LinearMap.IsRightInvariantIntegral.apply_mul_eq_sum_modularCharacter` supply ordinary Hopf integral facts. The quasi-Hopf Frobenius/character comparison and the left-integral identity of EGNO Proposition 7.18.12 and the dual coproduct formula of Proposition 7.18.14 remain targets here.
 
 ### From FiniteTensorAndExactModuleCategories and ArtinAlgebras
 

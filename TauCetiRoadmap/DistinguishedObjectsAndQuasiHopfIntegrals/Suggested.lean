@@ -2,6 +2,7 @@ import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.RingTheory.Coalgebra.Convolution
 import TauCeti.Algebra.HopfAlgebra.Integral.Basic
 
 /-!
@@ -23,12 +24,14 @@ theorem isSemisimpleRing_iff_counit_ne_zero {k H : Type*} [Field k] [Ring H]
     IsSemisimpleRing H ↔ Coalgebra.counit (R := k) Λ ≠ 0 := by
   sorry
 
-/-- README 4.2; EGNO Corollary 7.18.10, without adding characteristic zero. -/
+/-- README 4.2; EGNO Corollary 7.18.10, without adding characteristic zero.
+Cosemisimplicity is expressed by semisimplicity of the finite-dimensional
+convolution dual algebra. -/
 theorem isSemisimpleRing_of_trace_antipode_sq_ne_zero {k H : Type*}
     [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
     (h : LinearMap.trace k H
       ((HopfAlgebra.antipode k : H →ₗ[k] H) ∘ₗ HopfAlgebra.antipode k) ≠ 0) :
-    IsSemisimpleRing H := by
+    IsSemisimpleRing H ∧ IsSemisimpleRing (WithConv (H →ₗ[k] k)) := by
   sorry
 
 end TauCetiRoadmap.DistinguishedObjectsAndQuasiHopfIntegrals

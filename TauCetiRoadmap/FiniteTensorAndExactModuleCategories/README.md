@@ -173,9 +173,9 @@ foundation has no dependency on a fibre functor or a centre theorem.
 
 ### 0.6 Units, multitensor blocks and unit extensions
 
-For a locally finite k-linear abelian rigid monoidal category with bilinear tensor product, prove the unit is semisimple. Decompose it into finitely many pairwise nonisomorphic simples `𝟙_i`, prove `𝟙_i⊗𝟙_j=0` for i≠j and `𝟙_i⊗𝟙_i≅𝟙_i`, and construct the orthogonal unit idempotents. For finite multitensor categories construct `C_ij=𝟙_i⊗C⊗𝟙_j`, their abelian direct-sum decomposition, tensor products `C_ij⊗C_jl→C_il` and duality `C_ij↔C_ji`. Unmatched-middle products vanish; matched-middle products of nonzero objects are nonzero. Prove `C_ij≠0` is an equivalence relation on unit indices, its classes give the indecomposable multitensor summands, and C is indecomposable iff every `C_ij` is nonzero.
+For a locally finite k-linear abelian rigid monoidal category with bilinear tensor product, prove the unit is semisimple. Decompose it into finitely many pairwise nonisomorphic simples `𝟙_i`, prove `𝟙_i⊗𝟙_j=0` for i≠j and `𝟙_i⊗𝟙_i≅𝟙_i`, and construct the orthogonal unit idempotents. For finite multitensor categories construct `C_ij=𝟙_i⊗C⊗𝟙_j`, their abelian direct-sum decomposition, tensor products `C_ij⊗C_jl→C_il` and duality `C_ij↔C_ji`. Each diagonal block `C_ii` is a finite tensor category with unit `𝟙_i`. Unmatched-middle products vanish; matched-middle products of nonzero objects are nonzero. Prove `C_ij≠0` is an equivalence relation on unit indices, its classes give the indecomposable multitensor summands, and C is indecomposable iff every `C_ij` is nonzero.
 
-For a finite tensor category in characteristic zero prove `Ext¹_C(𝟙,𝟙)=0`, as splitting of every `0→𝟙→E→𝟙→0`, and compare with the native Ext group. Summands of the unit are not identified with the predicate for sums of copies of the whole unit.
+For a finite tensor category in characteristic zero prove `Ext¹_C(𝟙,𝟙)=0`, as splitting of every `0→𝟙→E→𝟙→0`, and compare with the native Ext group.
 
 Source: [EGNO] Theorems 4.3.1, 4.3.8 and 4.4.1; Remark 4.3.4 and Exercises 4.3.3, 4.3.6 and 4.3.11(1) for the block statements.
 
