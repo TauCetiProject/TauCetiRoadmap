@@ -260,7 +260,7 @@ Tensor the quasi-isomorphism `C → B` induced by `β⁻¹` with `U`. Right K-fl
 
 Restriction preserves acyclicity, so `X` is right K-flat over `B`. Apply the criterion on both sides and use `U ≃ L` in the derived category to identify `X ⊗ᴸ_B −` with the composite in T3.0a. This constructs a standard equivalence with the specified value and endomorphisms on the regular module. T3.0d compares this functor with the given equivalence on arbitrary objects.
 
-*Needs:* §T3.0a. DGAInfinity §§1.3, 5.1, 6.3. Mathlib exact filtered colimits of modules.
+*Needs:* §T3.0a. DGAInfinity §§1.3, 5.1, 6.3. Exactness of filtered colimits of modules via Mathlib’s instance `AB5 (ModuleCat.{u} R)` in `Mathlib/Algebra/Category/ModuleCat/AB.lean`.
 
 ### T3.0d Objectwise agreement and factorization
 
