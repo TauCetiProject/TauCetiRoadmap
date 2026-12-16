@@ -47,8 +47,8 @@ variables, Schwartz's finiteness theorem for Fréchet spaces, the two analytic s
 Rham comparison in forms the libraries allow, and, on open subsets of ℂⁿ, Hörmander's `L²` theorem
 for `∂̄u = g` with `g` a `(0,1)`-form, its form with the datum measured by the Levi form of a smooth
 weight, Skoda's division theorem, the Ohsawa–Takegoshi extension theorem and the strong openness of
-multiplier ideals. The others need objects missing from the libraries it is written against, such as
-analytic spaces, coherent analytic sheaves, Kähler manifolds and forms of every bidegree with
+multiplier ideals. Most of the others need objects missing from the libraries it is written against,
+such as analytic spaces, coherent analytic sheaves, Kähler manifolds and forms of every bidegree with
 distribution coefficients; the layers specify them.
 
 The roadmap builds on ComplexKahlerGeometry, which supplies Weierstrass preparation, local Dolbeault
