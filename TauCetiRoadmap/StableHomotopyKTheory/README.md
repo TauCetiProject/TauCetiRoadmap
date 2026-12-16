@@ -2922,3 +2922,4 @@ Consume [GeneralizedCohomology](../GeneralizedCohomology/README.md) at the follo
 - J. F. Jardine, [Lectures on Homotopy Theory, Lecture 06: Simplicial groups and simplicial modules](https://www.math.uwo.ca/faculty/jardine/courses/homth/homth-lecture006a.pdf), §§14–16, Lemmas 14.1 and 14.3, pp. 1–5.
 - D. Arlettaz, The Hurewicz homomorphism in algebraic K-theory, J. Pure Appl. Algebra 71 (1991), pp. 1–12.
 - D. Arlettaz, Algebraic K-theory of rings from a topological viewpoint, Publ. Mat. 44 (2000), pp. 3–84, Lemma 7.4, Prop. 7.10, Def. 7.11, Lemma 7.12, Cor. 7.13, Def. 7.14, Thm. 7.15, Cor. 7.16, Thm. 7.17 and Cor. 7.19.
+- H. Cartan, [Détermination des algèbres H_*(Π,n;ℤ)](http://www.numdam.org/item/SHC_1954-1955__7_1_A11_0/), Séminaire Henri Cartan 7, no. 1 (1954–1955), exposé 11, pp. 1–24, §6, Théorème 2.
