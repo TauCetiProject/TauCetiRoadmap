@@ -382,8 +382,8 @@ Theorem 3.4, §3.6 and Corollary 3.7, pp.16–17; §3.11, pp.18–19 for proper 
 *Needs:* CrystallineCohomology §CR.6.5 (*Log rigid Hyodo–Kato cohomology*, *Proper log rigid and
 crystalline Hyodo–Kato cohomology*) and §CR.6.2 (*Uniformizer-dependent Hyodo–Kato maps*, only
 for the proper compatibility); AdicSpacesPartIV F1.5 (*The Monsky–Washnitzer weak completion*),
-F1.7 (*Dagger spaces*) and F1.11 (*Finiteness of de Rham cohomology of tubes in a quasi-compact
-strictly semistable formal scheme*).
+F1.7 (*Dagger spaces*), F1.11 (*Finiteness of de Rham cohomology of tubes in a quasi-compact
+strictly semistable formal scheme*) and F1.17–F1.18 (weak formal schemes and their dagger generic fibres).
 
 **Checks.**
 
@@ -437,8 +437,8 @@ curve Hyodo–Kato cohomology, pp.10–12.)
 
 *Needs:* CrystallineCohomology §CR.6.5 (*Proper log rigid and crystalline Hyodo–Kato cohomology* and
 *Log rigid Hyodo–Kato cohomology*); AdicSpacesPartIV F1.5 (*The Monsky–Washnitzer weak completion*),
-F1.7 (*Dagger spaces*) and F1.11 (*Finiteness of de Rham cohomology of tubes in a quasi-compact
-strictly semistable formal scheme*); §0.0 (*Locally convex limits* and *Projective tensor and
+F1.7 (*Dagger spaces*), F1.11 (*Finiteness of de Rham cohomology of tubes in a quasi-compact
+strictly semistable formal scheme*) and F1.17–F1.18 (weak formal schemes and their dagger generic fibres); §0.0 (*Locally convex limits* and *Projective tensor and
 separated completion*); §0.2 (the finite-dimensional Mittag–Leffler cohomology comparison and
 *Strict sequences and three-space properties*); Mathlib `ModuleCat`.
 
@@ -678,7 +678,7 @@ The function x on the closed unit disc has Gauss valuation 0; `Σ xᵏ` converge
 
 ### Dependencies
 
-Mathlib (`PadicInt.mahlerEquiv`, `ZeroAtInftyContinuousMap`, `ContinuousLinearMap`, `LocallyConstant`, nonarchimedean infinite sums); PadicMeasuresIwasawaAlgebras Layer 0 (bounded measures and their topologies) and Layer 2 (the bounded Amice transform); PadicFunctionalAnalysis §4.3–§4.4 and §4.7 (the stages LA_h, Amice's theorem and the distributions); PadicLocalLanglandsForGL2Qp §0.1 (locally convex limits, completed tensors, compact-manifold function spaces, analytic pullback, strong duality and biduality on discretely valued coefficients); AdicSpacesPartIV F1.5, F1.7 and F1.11 (weak completions, dagger spaces and tube finiteness); CrystallineCohomology §CR.6.2 (proper uniformizer-dependent maps, for compatibility) and §CR.6.5 (log rigid Hyodo–Kato cohomology and its proper crystalline comparison); Mathlib `WittVector.map`, `CategoryTheory.Ind` and `CategoryTheory.Ind.lim`. No earlier layer.
+Mathlib (`PadicInt.mahlerEquiv`, `ZeroAtInftyContinuousMap`, `ContinuousLinearMap`, `LocallyConstant`, nonarchimedean infinite sums); PadicMeasuresIwasawaAlgebras Layer 0 (bounded measures and their topologies) and Layer 2 (the bounded Amice transform); PadicFunctionalAnalysis §4.3–§4.4 and §4.7 (the stages LA_h, Amice's theorem and the distributions); PadicLocalLanglandsForGL2Qp §0.1 (locally convex limits, completed tensors, compact-manifold function spaces, analytic pullback, strong duality and biduality on discretely valued coefficients); AdicSpacesPartIV F1.5, F1.7 and F1.11 (weak completions, dagger spaces and tube finiteness) and F1.17–F1.18 (weak formal schemes and their dagger generic fibres); CrystallineCohomology §CR.6.2 (proper uniformizer-dependent maps, for compatibility) and §CR.6.5 (log rigid Hyodo–Kato cohomology and its proper crystalline comparison); Mathlib `WittVector.map`, `CategoryTheory.Ind` and `CategoryTheory.Ind.lim`. No earlier layer.
 
 ## Layer 1: the unbounded Amice transform and operations on distributions
 
@@ -2593,7 +2593,7 @@ Layer 0: bounded measures `D(X, L) = C⁰(X, L)′` on `ℤ_p` and `ℤ_pˣ` wit
 
 | Use in this roadmap | Supplied by | Named supplier targets |
 |---|---|---|
-| §0.CR.6.6 Hyodo–Kato cohomology of Stein curves | AdicSpacesPartIV F1.5, F1.7 and F1.11 | The Monsky–Washnitzer weak completion; Dagger spaces; Finiteness of de Rham cohomology of tubes in a quasi-compact strictly semistable formal scheme |
+| §0.CR.6.6 Hyodo–Kato cohomology of Stein curves | AdicSpacesPartIV F1.5, F1.7, F1.11, F1.17 and F1.18 | The Monsky–Washnitzer weak completion; Dagger spaces; Finiteness of de Rham cohomology of tubes in a quasi-compact strictly semistable formal scheme; Weak formal schemes, their reductions and their completions; The dagger generic fibre of a weak formal scheme |
 | §0.CR.6.6 Hyodo–Kato cohomology of Stein curves | CrystallineCohomology §CR.6.5 | Log rigid Hyodo–Kato cohomology; Proper log rigid and crystalline Hyodo–Kato cohomology |
 | §0.CR.6.6 Nonproper finite-piece Hyodo–Kato comparison, proper compatibility | CrystallineCohomology §§CR.6.2 and CR.6.5 | Uniformizer-dependent Hyodo–Kato maps (proper models); Proper log rigid and crystalline Hyodo–Kato cohomology |
 

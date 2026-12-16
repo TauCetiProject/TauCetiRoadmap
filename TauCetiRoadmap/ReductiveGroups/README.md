@@ -54,7 +54,7 @@ for a commutative `C_G(s)`); they are the characteristic-zero case of §7.5 (a),
 Harish-Chandra series and the Gelfand–Graev representations of `G^F` for every connected reductive
 `G`; Deligne–Lusztig induction and the characters of `GL_n(𝔽_q)` are DeligneLusztigTheory's, which
 consumes these layers. The unitary groups of Hermitian and
-skew-Hermitian spaces over a separable quadratic field extension are §9D.10's. Layer 1.1 owns rational
+skew-Hermitian spaces over a separable quadratic field extension are §9D.11's. Layer 1.1 owns rational
 cohomology over flat commutative Hopf algebras, the comparison of comodule invariants with
 point-fixed vectors, and the exactness, transitivity and points description of cotensor
 induction, whose construction and reciprocity are pinned, together with their rational
@@ -409,14 +409,13 @@ prove them equivalent** rather than committing.
   `PseudoReductive/Basic.lean` defines `TauCeti.pseudoReductiveCommHopfAlgProperty` (smooth,
   geometrically connected, with trivial `k`-unipotent radical) over every field and proves
   `TauCeti.reductiveCommHopfAlgProperty.pseudoReductive` (reductive implies pseudo-reductive),
-  `TauCeti.pseudoReductiveCommHopfAlgProperty_iff_reductive` (equality over an algebraically
-  closed field), `TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`
+  `TauCeti.pseudoReductiveCommHopfAlgProperty_iff_reductive` (equality over a perfect
+  field), `TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`
   (for smooth geometrically connected `G` over any field, `G/R_(u,k)(G)` is pseudo-reductive),
-  `TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical` (over an
-  algebraically closed field the same quotient is reductive) and
+  `TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical` (over a
+  perfect field the same quotient is reductive) and
   `TauCeti.AdditiveGroup.not_pseudoReductiveCommHopfAlgProperty_coordinateHopfAlgebra` (`𝔾_a` is
-  not pseudo-reductive). Its module states that equality of the two notions over perfect fields
-  is not proved there. `Solvable/LinearlyReductive.lean` proves
+  not pseudo-reductive). `Solvable/LinearlyReductive.lean` proves
   `TauCeti.linearlyReductiveCommHopfAlgProperty_iff_torus_of_isSolvable`: over an algebraically
   closed field, in every characteristic, a reduced connected group of finite type with solvable
   rational points is linearly reductive exactly when it is a torus;
@@ -431,9 +430,12 @@ prove them equivalent** rather than committing.
   `TauCeti.Algebra.WeilRestriction.instSmooth` and
   `TauCeti.Algebra.WeilRestriction.instIsCocomm` make it smooth and commutative; and
   `TauCeti.Algebra.WeilRestriction.geometricallyConnectedCommHopfAlgProperty_multiplicativeGroup`
-  makes it geometrically connected when `A` is a field and `B` finite-dimensional. Neither
-  pseudo-reductivity nor the failure of reductivity of `Res_(K/k) 𝔾_m` for purely inseparable
-  `K/k` is proved there.
+  makes it geometrically connected when `A` is a field and `B` finite-dimensional.
+  `Algebra/AlgebraicGroup/MultiplicativeGroup/WeilRestriction/PseudoReductive.lean` proves
+  `Res_(K/k) 𝔾_m` pseudo-reductive for every finite extension of fields `K/k`
+  (`TauCeti.Algebra.WeilRestriction.pseudoReductive_multiplicativeGroup`) and not reductive for
+  `K/k` finite and purely inseparable with `[K:k] > 1`
+  (`TauCeti.Algebra.WeilRestriction.not_reductive_multiplicativeGroup_of_isPurelyInseparable`).
 - **Unipotent matrix groups: exponential, logarithm and contractibility.**
   `Algebra/AlgebraicGroup/GeneralLinear/Unipotent/` treats a closed subgroup `H ⊆ GLₙ` cut out by
   a Hopf ideal `I` over a commutative `ℚ`-algebra `R`, with no smoothness, connectedness or
@@ -678,6 +680,13 @@ prove them equivalent** rather than committing.
   (`TauCeti/Topology/Homotopy/SerreFibration/FiberBundle.lean`) makes the projection of every
   fibre bundle a Serre fibration, with no paracompactness hypothesis; the connecting maps and
   exactness of the homotopy sequence are not part of it.
+- **Balanced products.** `TauCeti.BalancedProduct`
+  (`TauCeti/Topology/Covering/BalancedProduct/Basic.lean`) is, for a group `H` acting on the
+  left on `E` and on `A`, the quotient of `E × A` by the orbits of the diagonal action of `H`
+  (Mathlib's `MulAction.orbitRel`), and
+  `TauCeti.BalancedProduct.mk_eq_mk_iff` (same file) says that the classes of `(e, a)` and
+  `(e′, a′)` agree exactly when `h·e′ = e` and `h·a′ = a` for some `h ∈ H`. Layer 7d takes its
+  fiber products `X ×_H Y` of bisets from it, with `H` acting on `X` by `x ↦ x·h⁻¹`.
 
 ### Native unipotent radical
 
@@ -1228,6 +1237,9 @@ to a finite stage; Layer 9D uses it for the reduction to a Noetherian base and, 
 to descend finite group-law diagrams.
 Section 2.11 supplies Hilbert 90, which §9B.7 uses for surjectivity of `GSpin(q)(F) → SO(q)(F)`
 over a field.
+Section 2.3 supplies, for a short exact sequence `1 → A → B → Q → 1` of sheaves of groups on a
+site C, the connecting map and the exactness, as pointed sets, of
+`1 → A(C) → B(C) → Q(C) → H¹(A) → H¹(B) → H¹(Q)`; §9D.10 uses it for the quasi-split inner form.
 
 ### From TauCetiRoadmap.ModularCurves
 
@@ -2554,6 +2566,17 @@ the pairing.
   torus and that `G_u` commutes with extension of `k` (Milne, Theorem 16.33(a)–(c),
   pp. 335–336), by the base-change comparison of the next item, since a torus over `k` is a
   group that becomes a split torus over `k̄`.
+  *In Tau Ceti:*
+  `TauCeti.geometricallySolvablePointsCommHopfAlgProperty.iff_exists_derivedSeriesDefiningIdeal_eq_augmentation`
+  (the derived-series criterion, for reduced `G` of finite type over an algebraically closed
+  field), `TauCeti.FiniteTypeCommHopfAlgCat.isIso_productMapOfNormal_unipotentRadical_of_torus`
+  (`G = G_u ⋊ T` over `k̄` for reduced connected `G` and a torus `T` whose Lie algebra is at least
+  as large as that of `G/G_u`; not the conjugacy of subgroups of multiplicative type),
+  `TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical_of_perfectField` and
+  `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_perfectField`
+  (the perfect-field case, `G_u` commuting with every extension of `k`), the latter through
+  `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_torus`
+  (over any field, `G_u` of a smooth `G` commutes with every extension once `G/G_u` is a torus).
   *Needs:* the unipotent theory above; the pinned Lie–Kolchin theorem and torus quotient;
   Layer 4's tori; Layer 3's quotients; for the perfect-field case, the next item.
 - **Radical descent and quotient comparison.** For a smooth connected G over any field k,
@@ -2567,15 +2590,22 @@ the pairing.
   change holds (`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_baseChange_le`).
   For a smooth connected G over a perfect field k, compare the native k-unipotent radical with
   the geometric radical: the base change of its closed inclusion to k̄ identifies with the
-  native radical inclusion of G over k̄. Over k̄ the represented quotient G/R_u(G)
-  is reductive and over every field the quotient by the k-radical is pseudo-reductive,
-  both pinned (`TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical`,
-  `TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`). Prove that
+  native radical inclusion of G over k̄. Over every field the quotient by the k-radical is
+  pseudo-reductive, pinned
+  (`TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`). Prove that
   over a perfect field k the quotient G/R_u(G) is reductive, by base change of the right
   coinvariants to k̄ and the radical comparison, and that this quotient identification commutes
   with arbitrary extension of k (Milne, Remark 17.94(a), p. 382, and
   Propositions 19.9 and 19.11, pp. 399–400). Over an imperfect field the radical of G over k̄ need not descend;
   Layer 9D treats the native k-radical and the pseudo-reductive distinction.
+  *In Tau Ceti:* `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal`
+  and, for the closed subgroup schemes,
+  `TauCeti.FiniteTypeCommHopfAlgCat.mapIso_baseChange_quotientClosedSubgroup_unipotentRadicalDefiningIdeal`
+  (the radical commutes with separable algebraic extensions, so with `k̄/k` when `k` is perfect),
+  `TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical` (over a perfect field
+  `G/R_u(G)` is reductive) and
+  `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalCoinvariantsBaseChangeIso` (the quotient
+  identification, along separable algebraic extensions only).
   *Needs:* the native radical and its maximality; the pinned quotient theorems; the unipotent
   theory above; Layer 3's normal quotients; Layer 0's base-change comparisons.
 
@@ -2714,9 +2744,9 @@ pp. 398–400). For a smooth connected `G` over a perfect field, prove `R(G)_k̄
 that `G/R(G)`, with its represented quotient map, is semisimple (Milne, Propositions
 19.1–19.2, pp. 397–398), by base change to `k̄` and the pinned
 `TauCeti.FiniteTypeCommHopfAlgCat.semisimple_coinvariants_solvableRadical`, as Layer 5 does for
-`R_u`. Prove that over a perfect field the radical is `(Z(G)_red)°`, and over an arbitrary
-field the descent of the geometric central torus. Prove that descent, rather than assuming
-reduction over an imperfect field commutes with base change (Milne, §19.a, p. 400, and
+`R_u`. Prove that for a reductive `G` over a perfect field the radical is `(Z(G)_red)°`, and
+over an arbitrary field the descent of the geometric central torus. Prove that descent, rather than assuming
+reduction over an imperfect field commutes with base change (Milne, §19.b, p. 400, and
 Corollary 17.62(b)–(c), pp. 372–373). Prove that `G = R(G)·G_der`, the multiplication map
 `R(G) × G_der → G` being a central isogeny, and that `Z(G)` is of multiplicative
 type (Conrad, Reductive Group Schemes, Theorem 3.3.4, p. 98, over a field).
@@ -3979,6 +4009,16 @@ at `p∈Λˣ`; prove that composition of these functors corresponds to tensoring
 bimodules by associativity. The composite bimodule for
 `*R^G_{L⊂P} ∘ R^G_{M⊂Q}` is `Λ[U^F\G^F/V^F]`, with left `L^F` and right `M^F` actions.
 
+A biset for groups `G` and `H`, or `(G, H)`-biset, is a set `X` with a left action of `G` and a
+right action of `H` that commute, Mathlib's `MulAction G X` and `MulAction Hᵐᵒᵖ X` with
+`SMulCommClass G Hᵐᵒᵖ X`. For a `(G, H)`-biset `X` and an `(H, K)`-biset `Y`, the fiber product
+`X ×_H Y` is Tau Ceti's balanced product `TauCeti.BalancedProduct H X Y`, the quotient of `X × Y`
+by the orbits of the action `h ⋆ (x, y) = (x·h⁻¹, h·y)` of `H`, where `H` acts on a type synonym
+of `X` by `h ⋆ x = x·h⁻¹` (the right action composed with Mathlib's `MulEquiv.inv'`, through
+`MulAction.compHom`) and on `Y` by its left action; it identifies `(x·h, y)` with `(x, h·y)`
+(`TauCeti.BalancedProduct.mk_eq_mk_iff`), and `G` acts on it through `X` and `K` through `Y`;
+prove that these two actions are well defined on the classes and commute.
+
 For each `x∈S(L,M)^F`, prove the source piece bijection, with exact map and actions:
 
     L^F/(L∩xVx⁻¹)^F ×_{(L∩xMx⁻¹)^F}
@@ -4004,7 +4044,9 @@ isomorphism
 where `[x]` ranges over `L^F\S(L,M)^F/M^F`. The intermediate functors use the finite-point
 parabolic, Levi, and unipotent-radical intersections from Layer 7b. Prove naturality and
 compatibility with the pinned conjugation convention. This supplies parabolic Mackey from explicit bisets.
-(Dudas–Michel, Theorem 9.6, p. 37, and Lemmas 9.9–9.11, pp. 38–39.) *Needs:* Layers 7a–7c.
+(Dudas–Michel, Theorem 9.6, p. 37, and Lemmas 9.9–9.11, pp. 38–39.) *Needs:* Layers 7a–7c;
+Tau Ceti's `TauCeti.BalancedProduct` and `TauCeti.BalancedProduct.mk_eq_mk_iff`; Mathlib's
+`MulAction`, `MulOpposite`, `SMulCommClass`, `MulAction.compHom` and `MulEquiv.inv'`.
 
 ### Examples
 
@@ -4033,7 +4075,7 @@ compatibility with the pinned conjugation convention. This supplies parabolic Ma
 
 ### Dependencies
 
-Layers 7a–7c; Dudas–Michel §9.
+Layers 7a–7c; Dudas–Michel §9; Mathlib's group actions and Tau Ceti's balanced product.
 
 ## Layer 7e: common-Levi independence
 
@@ -6242,8 +6284,7 @@ For any field k, the basic theory
 is pinned and consumed (supplier contracts): the native k-unipotent radical with its
 isomorphism transport, the predicate `TauCeti.pseudoReductiveCommHopfAlgProperty` (smooth,
 geometrically connected, trivial k-unipotent radical), reductive implies pseudo-reductive
-(`TauCeti.reductiveCommHopfAlgProperty.pseudoReductive`), equality over an algebraically closed
-field (`TauCeti.pseudoReductiveCommHopfAlgProperty_iff_reductive`), pseudo-reductivity of the
+(`TauCeti.reductiveCommHopfAlgProperty.pseudoReductive`), pseudo-reductivity of the
 represented quotient `G/R_(u,k)(G)` of a smooth geometrically connected `G`
 (`TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`), and the
 failure for `𝔾_a`. Prove equality of the two notions over perfect fields, by Galois descent of
@@ -6255,6 +6296,15 @@ pseudo-reductivity survives arbitrary inseparable extension: for an inseparable 
 K/k prove only that `R_(u,k)(G)_K` is contained in the K-unipotent radical of `G_K`.
 Identify the radical after algebraic closure and the obstruction to descending it. Keep the
 schematic center without an unproved smoothness assertion.
+
+*In Tau Ceti:* `TauCeti.pseudoReductiveCommHopfAlgProperty_iff_reductive` (equality over a
+perfect field), `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal`
+and `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalBaseChangeIso` (the k-unipotent radical
+and its base-change isomorphism, along every separable algebraic extension),
+`TauCeti.pseudoReductiveCommHopfAlgProperty.baseChange_iff` (pseudo-reductivity is preserved
+and reflected by every separable algebraic extension) and
+`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_baseChange_le` (for every
+extension K/k, `R_(u,k)(G)_K` is contained in the K-unipotent radical of `G_K`).
 
 For every nontrivial finite purely inseparable extension K/k, take `Res_(K/k) 𝔾_m` to be the
 pinned Weil restriction of the multiplicative group, with points
@@ -6282,10 +6332,81 @@ separable-extension compatibility of `R_(u,k)`; Milne, 6.47 and 6.48, p. 136, fo
 pseudo-reductive group that is not reductive and whose geometric unipotent radical is not
 defined over `k`.)
 
+*In Tau Ceti:* `TauCeti.Algebra.WeilRestriction.pseudoReductive_multiplicativeGroup`
+(`Res_(K/k) 𝔾_m` is pseudo-reductive for every finite extension K/k) and
+`TauCeti.Algebra.WeilRestriction.not_reductive_multiplicativeGroup_of_isPurelyInseparable` (it is
+not reductive for K/k finite and purely inseparable with `[K:k] > 1`).
+
 *Needs:* the pinned pseudo-reductive theory
 and Weil restriction of `𝔾_m`; Layer 5's radical comparison; Layer 0's Hopf dictionary.
 
-### 9D.10 Unitary groups of Hermitian spaces
+### 9D.10 Inner twists over an arbitrary field
+
+Let F be a field, `F^sep` a separable closure and `Γ = Gal(F^sep/F)` with its profinite
+topology, and let G be a connected reductive group over F with adjoint group `G_ad = G/Z(G)`
+(§9D.4). An **inner twist** of G is a pair `(G′, ψ)` of a connected reductive F-group `G′` and an
+isomorphism `ψ : G_(F^sep) → G′_(F^sep)` such that, for every `σ ∈ Γ`, `ψ⁻¹ ∘ σ(ψ)` is the
+conjugation by an element `c_ψ(σ)` of `G_ad(F^sep)`; two inner twists `(G′, ψ)` and `(G″, ψ′)`
+are **equivalent** when some F-isomorphism `f : G′ → G″` makes `ψ′⁻¹ ∘ f ∘ ψ` the conjugation by
+an element of `G_ad(F^sep)`. Inner automorphisms are conjugations by points of `G_ad`, not of G:
+in characteristic p the image of `G(F^sep)` in `G_ad(F^sep)` can be a proper subgroup. Since
+`G_ad` acts faithfully on G by conjugation, `c_ψ(σ)` is determined by ψ and σ.
+
+Prove the following.
+
+- `σ ↦ c_ψ(σ)` is a continuous 1-cocycle of Γ in the discrete group `G_ad(F^sep)`, because ψ is
+  defined over a finite separable extension of F; its class `[ψ]` depends only on the equivalence
+  class of `(G′, ψ)`.
+- `(G′, ψ) ↦ [ψ]` is a bijection from the equivalence classes of inner twists of G onto
+  `H¹(F, G_ad)`, the set of classes of `G_ad`-torsors over F (SchemeAndStackFoundations §1.15).
+  A torsor under the smooth group `G_ad` has a point over a finite separable extension; the
+  torsors trivialized by a finite Galois extension `F′/F` are classified by
+  `H¹(Gal(F′/F), G_ad(F′))`, because `F′ ⊗_F F′` is a product of copies of `F′` indexed by
+  `Gal(F′/F)`, and the colimit over `F′` is the continuous cohomology `H¹(Γ, G_ad(F^sep))`. The
+  inverse sends a torsor P to the inner form `P ×^(G_ad) G` for the conjugation action
+  (SchemeAndStackFoundations §1.16), with ψ given by a point of P over `F^sep`.
+- Composition and inverses: for inner twists `ψ : G → G′` and `η : G′ → G″` the composite
+  `η ∘ ψ` is an inner twist of G with `c_(η∘ψ)(σ) = ψ⁻¹(c_η(σ)) · c_ψ(σ)`, where `ψ⁻¹(c_η(σ))`
+  is the transport of `c_η(σ) ∈ G′_ad(F^sep)` to `G_ad(F^sep)`, and `ψ⁻¹` is an inner twist of
+  `G′`. Being inner forms of one another is an equivalence relation on connected reductive
+  F-groups, and composition respects the equivalence of inner twists.
+- The quasi-split inner form: there is an inner twist `ψ : G*_(F^sep) → G_(F^sep)` with `G*`
+  quasi-split, that is, with a Borel subgroup defined over F; and for any two such,
+  `ψ₁ : G*₁ → G` and `ψ₂ : G*₂ → G`, there is an F-isomorphism `f : G*₁ → G*₂` for which
+  `f⁻¹ ∘ ψ₂⁻¹ ∘ ψ₁` is inner.
+
+Route for the quasi-split inner form. Over `F^sep` the group G is split (§9D.5), so G is a form
+of the split group `G₀` of its root datum (§9D.3), with a class in `H¹(F, Aut(G₀))` (§9D.8). The
+pinned automorphisms split `Aut(G₀) → Out(G₀)` (§9D.8); twisting `G₀` by the image of the class
+of G under `H¹(F, Out(G₀)) → H¹(F, Aut(G₀))` along this splitting gives a form `G*` whose Galois
+action preserves the pinning, so that the pinned Borel subgroup descends and `G*` is
+quasi-split. The classes of G and `G*` have the same image in `H¹(F, Out(G₀))`, and the twisting
+bijection (SchemeAndStackFoundations §1.16) identifies the fibre of `H¹(F, Aut(G*)) →
+H¹(F, Out(G*))` through the class of G with classes coming from `H¹(F, G*_ad)`: G is an inner
+twist of `G*`. For uniqueness, a quasi-split group `G*` has a pinning over F, obtained from a
+Borel pair `(B, T)` over F (Layer 7) by choosing a root vector for one simple root of each
+Γ-orbit over the field of definition of that root and transporting it by Γ. Read through a
+pinned isomorphism with `G₀` over `F^sep`, the Galois action on `G*` then preserves the pinning,
+so `G*` is the twist of `G₀` by the pinned splitting of its class in `H¹(F, Out(G₀))`; inner forms
+share that class, so two quasi-split inner forms of G are F-isomorphic. The F-pinning also makes
+`Aut(G*)(F) → Out(G*)(F)` surjective, so the fibre of `H¹(F, G*_ad) → H¹(F, Aut(G*))` over the
+base point, the image of `Out(G*)(F)` under the connecting map, is the base point; an inner twist
+between two quasi-split groups therefore has the trivial class.
+
+Include as tests `GL₂` over a nonarchimedean local field of any characteristic, whose inner
+twists are classified by `H¹(F, PGL₂) = ℤ/2` (the split group and the unit group of the quaternion
+division algebra); a torus, which has only the trivial inner twist because its adjoint group is
+trivial; the unitary group of a separable quadratic extension, an outer and not an inner form of
+`GL_n` for every `n ≥ 1`; and `SL_p` over a separably closed field F of characteristic p with
+`F ≠ F^p`, where conjugation by `diag(t, 1, …, 1)` with `t ∉ F^p` is an inner automorphism, given
+by a point of `PGL_p(F)`, that is not the conjugation by any point of `SL_p(F)`.
+
+*Needs:* §§9D.3–9D.5 and 9D.8; Layer 7 for Borel pairs over a field; SchemeAndStackFoundations
+§§1.13–1.16 for group spaces, torsors, contracted products, twisting and the classification of
+forms by nonabelian H¹, and §2.3 for the exact sequence of torsor classes and its connecting map;
+ModularCurves §0.5 for descent along a finite Galois extension.
+
+### 9D.11 Unitary groups of Hermitian spaces
 
 Let `k` be a field, `K/k` a separable quadratic field extension with nontrivial
 automorphism `c`, and `(V, h)` a nondegenerate Hermitian or skew-Hermitian space over `K` (for `c`) of dimension
@@ -7630,7 +7751,7 @@ sections. OrthogonalTamagawaAndLatticeMass §0.1 sets `Spin` of rank zero to be 
   Monographs 43, American Mathematical Society (1995), §§2.2† and 2.11† (§7.5).
 - V. Platonov, A. Rapinchuk and I. Rapinchuk, *Algebraic Groups and Number Theory*, Volume I,
   second edition, Cambridge Studies in Advanced Mathematics 205, Cambridge University Press (2023),
-  §2.3.3 and Proposition 2.35 (3) (§9D.10).
+  §2.3.3 and Proposition 2.35 (3) (§9D.11).
 
 Locators marked † have not been checked against the source.
 
