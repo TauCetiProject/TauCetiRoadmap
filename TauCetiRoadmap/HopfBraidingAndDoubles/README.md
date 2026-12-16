@@ -580,9 +580,178 @@ Table I includes the smaller cases, rechecked in the thesis. The proof
 uses the class-equation search of §3 (printed pp. 10–31), the
 centralizer bounds and eliminations of §4 (printed pp. 32–49), and
 the group-theoretic inputs listed in §2. The proof here does not rely
-on the thesis's machine computation. This subtable gives neither the
-nonsimple entries of L₉ nor the isomorphism types of all their centralizers.
-The complete L₉ and centralizer target above includes those cases.
+on the thesis's machine computation. This classification subtable alone
+does not give the nonsimple entries of L₉ or centralizer isotypes.
+The source derivations below supply the seven simple centralizer tables;
+the complete L₉ and centralizer target retains all nonsimple cases.
+
+### Source-derived complete centralizers for the seven simple entries
+
+Landauer supplies the identities, orders and class numbers above. The
+following finite-field/permutation derivations supply explicit class
+representatives, centralizer isotypes and their class numbers as roadmap
+targets; these centralizer tables are not attributed to Landauer. Prove
+all the displayed comparisons in the owned group interface. Native
+validation remains UNRUN.
+
+#### One PSL2 model and complete matrix-class argument
+
+Use G_q=SL2(F_q)/Z with Z={cI:c²=1}. Take q=5,7,9,11,13,8; these give respectively A5,PSL(2,7),A6,PSL(2,11),PSL(2,13),PSL(2,8). The identifications A5/PSL(2,5) and A6/PSL(2,9) are the existing standard simple-group comparison inputs, not new carrier definitions. Put e=gcd(2,q−1), n_s=(q−1)/e, n_n=(q+1)/e. Then |G_q|=q(q²−1)/e.
+
+Fix a primitive rho in F_q*, and a primitive gamma in F_(q²)*. Put eta=gamma^(q−1), of orderq+1, and t=eta+eta⁻¹ in F_q, since eta^q=eta⁻¹. Define projective classes of determinant-one matrices
+
+`U_b=[[1,b],[0,1]], D=[[rho,0],[0,rho⁻¹]], N=[[0,−1],[1,t]]`.
+
+N has eigenvalues eta,eta⁻¹, so its characteristic polynomial is X²−tX+1 and its determinant is1. It is an F_q-rational matrix, not a matrix with entries outside F_q. D and N have projective orders n_s and n_n. For odd q one may choose rho=2,3,1+i,2,2 at q=5,7,9,11,13 respectively, with F9=F3[i], i²=−1. These are primitive: at q5,7,11 their half-order powers are−1; at q13,2⁶=−1 and2⁴≠1; at q9,(1+i)²=−i,(1+i)⁴=−1. For q8 use F2[a]/(a³+a+1), rho=a: the polynomial has no F2 root, and every nonidentity element of its order7 multiplicative group has order7. The choice of gamma specifies all nonsplit representatives; no group enumeration or numerical eigenvalue search is needed.
+
+Every determinant-one2x2 matrix is scalar, nontrivial Jordan with repeated eigenvalue, regular split semisimple or regular nonsplit semisimple. Repeated eigenvalues are±1 in odd characteristic and1 in characteristic2. Scalars disappear in the quotient; Jordan classes have representatives U_b, b≠0. For regular semisimple matrices, unordered eigenvalues determine the GL2-class. Any GL2-conjugator can be adjusted to determinant1 by multiplying it by an element of the target's ordinary matrix centralizer: the split centralizer has arbitrary nonzero diagonal determinant, while the nonsplit centralizer is the multiplicative group of the quadratic field and its determinant is the surjective norm. Thus no extra SL2 splitting occurs for regular semisimple classes.
+
+In the projective quotient, the only further identification of matrix lifts is multiplication by Z. Consequently the nonidentity split classes are D^j modulo j↔−j in Z/n_s; nonsplit classes are N^j modulo j↔−j in Z/n_n. Split and nonsplit types remain distinct, as do Jordan and semisimple types. This is an exhaustive class argument, not an inference from a sum of class sizes.
+
+For Jordan representatives, a conjugator between U_b and U_c preserves their unique eigenline; its diagonal entries are a,a⁻¹ and c=a²b. Hence odd q gives two classes, represented by U_1 and U_rho; q even gives one, since squaring is bijective on F_q*. Odd projective conjugacy cannot add a minus sign here: trace(U_b)=2 is nonzero and differs from trace(−U_c)=−2. This also proves the two odd-q classes do not fuse in PSL2. Their ordinary SL2 centralizer consists of `[[a,b],[0,a]]` with a²=1. After quotienting Z it is exactly the additive translation group (F_q,+), of orderq, so its own class number is q. At q9 this is C3²; at q8 it is C2³; at the odd prime q it is C_q.
+
+For a regular semisimple A, the ordinary SL2 centralizer is the norm-one/split determinant-one torus. Its projective image is cyclic C_(n_s) or C_(n_n). A projective centralizer may conjugate A to a scalar multiple lambda A with lambda²=1. In odd characteristic the additional possibility lambda=−1 forces trace(A)=0. Conversely trace-zero determinant-one A satisfies A²=−I, so its projective class is an involution. Its two eigenlines may then be interchanged and its entire projective torus normalizer centralizes it. For nonzero trace no such interchange centralizes the projective class. In characteristic2 lambda²=1 forces lambda=1, so there is no antipodal exception; semisimple torus orders are odd and there is no semisimple involution.
+
+These normalizers have explicit inversion lifts. In the split case use `W=[[0,−1],[1,0]]`, with W²=−I and detW=1. In the nonsplit field model let bar be the q-Frobenius, whose determinant as an F_q-linear map is−1, and choose b with norm(b)=−1. The linear map B(z)=b bar(z) has determinant1, B²=−I, and inverts the norm-one torus. Norm surjectivity provides b; in characteristic2 b=1 works. After quotienting Z each lift has order2 and lies outside the torus. The normalizer is therefore the explicit dihedral group `C_n ⋊ C2` with inversion, of order2n. There are no further centralizers, because a projective centralizer preserves or interchanges the two eigenlines. For odd q, exactly one of n_s,n_n is even, giving exactly one involution class: split when q≡1 mod4, with centralizer of orderq−1; nonsplit when q≡3 mod4, with centralizer of orderq+1.
+
+For even n, this dihedral centralizer has k=n/2+3, from its two central classes, n/2−1 rotation pairs and two reflection classes. At n=2 it is V4 with k4; at n=4 it is D8 with k5; at n=6 it is D12 with k6. All other displayed centralizers are abelian and their class number equals their order. The identity centralizer contributes the complete class number of G_q, obtained from the class argument itself and checked against Landauer. Odd q has two Jordan classes and the two inverse-pair torus families, yielding k=(q+5)/2; even q has one Jordan class and gives k=q+1.
+
+#### Complete PSL2 tables
+
+The following notation always refers to the exact matrices D,N,U above. Each listed representative is one class. Class sizes are |G_q|/|C_G(rep)|. For even torus order n, the exponent n/2 is listed separately as the unique involution; all other exponents j are the inverse-pair representatives. These powers specify actual elements, even when the representative's order is smaller than its centralizer's order.
+
+**q5: A5, order60, k5.**
+
+| Representative | Class size | Centralizer isotype | k(centralizer) |
+| --- | --- | --- | --- |
+| I | 1 | A5 | 5 |
+| U_1 | 12 | C5 | 5 |
+| U_2 | 12 | C5 | 5 |
+| D, split involution | 15 | V4 | 4 |
+| N | 20 | C3 | 3 |
+
+The sizes sum to60 and r=5+5+5+4+3=22.
+
+**q7: PSL(2,7), order168, k6.**
+
+| Representative | Class size | Centralizer isotype | k(centralizer) |
+| --- | --- | --- | --- |
+| I | 1 | G_7 | 6 |
+| U_1 | 24 | C7 | 7 |
+| U_3 | 24 | C7 | 7 |
+| D | 56 | C3 | 3 |
+| N | 42 | C4 | 4 |
+| N², nonsplit involution | 21 | D8 | 5 |
+
+The sizes sum to168 and r=6+7+7+3+4+5=32. This supplies explicit representatives for the existing six-type correction summary.
+
+**q9: A6=PSL(2,9), order360, k7.**
+
+| Representative | Class size | Centralizer isotype | k(centralizer) |
+| --- | --- | --- | --- |
+| I | 1 | A6 | 7 |
+| U_1 | 40 | C3² | 9 |
+| U_(1+i) | 40 | C3² | 9 |
+| D | 90 | C4 | 4 |
+| D², split involution | 45 | D8 | 5 |
+| N | 72 | C5 | 5 |
+| N² | 72 | C5 | 5 |
+
+The sizes sum to360 and r=7+9+9+4+5+5+5=44. The two order5 classes are represented by N,N², not N,N⁻¹; inverse exponents1,4 and2,3 are paired within their respective classes.
+
+**q11: PSL(2,11), order660, k8.**
+
+| Representative | Class size | Centralizer isotype | k(centralizer) |
+| --- | --- | --- | --- |
+| I | 1 | G_11 | 8 |
+| U_1 | 60 | C11 | 11 |
+| U_2 | 60 | C11 | 11 |
+| D | 132 | C5 | 5 |
+| D² | 132 | C5 | 5 |
+| N | 110 | C6 | 6 |
+| N² | 110 | C6 | 6 |
+| N³, nonsplit involution | 55 | D12 | 6 |
+
+The sizes sum to660 and r=8+11+11+5+5+6+6+6=58. N² has order3, but its centralizer is C6; the representative's order is not used as a substitute for the centralizer computation.
+
+**q13: PSL(2,13), order1092, k9.**
+
+| Representative | Class size | Centralizer isotype | k(centralizer) |
+| --- | --- | --- | --- |
+| I | 1 | G_13 | 9 |
+| U_1 | 84 | C13 | 13 |
+| U_2 | 84 | C13 | 13 |
+| D | 182 | C6 | 6 |
+| D² | 182 | C6 | 6 |
+| D³, split involution | 91 | D12 | 6 |
+| N | 156 | C7 | 7 |
+| N² | 156 | C7 | 7 |
+| N³ | 156 | C7 | 7 |
+
+The sizes sum to1092 and r=9+13+13+6+6+6+7+7+7=74. D² has order3 but centralizer C6.
+
+**q8: PSL(2,8), order504, k9.**
+
+| Representative | Class size | Centralizer isotype | k(centralizer) |
+| --- | --- | --- | --- |
+| I | 1 | G_8 | 9 |
+| U_1 | 63 | C2³ | 8 |
+| D | 72 | C7 | 7 |
+| D² | 72 | C7 | 7 |
+| D³ | 72 | C7 | 7 |
+| N | 56 | C9 | 9 |
+| N² | 56 | C9 | 9 |
+| N³ | 56 | C9 | 9 |
+| N⁴ | 56 | C9 | 9 |
+
+The sizes sum to504 and r=9+8+3*7+4*9=74. N³ has order3 but centralizer C9. The unipotent centralizer is elementary abelian C2³, not cyclic C8.
+
+#### A7: cycle types, splitting and the parity-fiber centralizer
+
+Use the ordinary alternating group on {1,…,7}, with permutation composition. The even cycle partitions of7 are precisely 1^7,2²1³,3·1⁴,3²1,3·2²,4·2·1,5·1²,7. The symmetric-group centralizer of a permutation is the product of its cyclic-cycle rotations and equal-length cycle permutations, including the symmetric group on fixed points. Intersect this actual permutation subgroup with A7 by the sign character; do not replace it with an arbitrary group of the same order.
+
+For any even permutation, its S7-class stays one A7-class iff its S7-centralizer contains an odd permutation: an odd centralizer element compensates an odd conjugator. Otherwise the class splits into two equal A7-classes. All the displayed types except7 have an odd centralizer: for3/5 use a swap of fixed points, for3² use the swap of its two length3 blocks, and for the other nontrivial types use an odd cycle rotation or a swap within one transposition. A7 therefore has the seven unsplit types and two7-cycle classes, for nine classes in total.
+
+For g=(12)(34), the full S7 centralizer is D8 on {1,2,3,4} times S3 on {5,6,7}. Its A7 centralizer is the **literal parity fiber**
+
+`K={(a,b) in D8×S3 : sign(a)=sign(b)}`,
+
+of order24. The even subgroup of that D8 is V4={1,(12)(34),(13)(24),(14)(23)}; the even subgroup of S3 is C3=⟨(567)⟩. Thus H0=V4×C3 is abelian of order12 and index2 in K. The actual odd-pair lift tau=(12)(56) has order2, centralizes g, inverts C3 and swaps (13)(24) with (14)(23), fixing g. Hence
+
+`K=(V4×C3) ⋊ ⟨tau⟩`,
+
+with this exact action. The fixed subgroup H0^tau has order2. Inside H0, its two fixed elements are singleton K-classes and the remaining ten elements form five pairs, giving seven classes. Conjugating an outside element h tau by H0 changes h by an element of (1−tau)H0, which has order12/2=6. The two cosets of that image give two outside classes; tau acts trivially on H0/(1−tau)H0, so it does not fuse them. Thus k(K)=7+2=9. This is not S4 (whose class number is5), and not D24: elements of H0 have order at most6, while (h tau)²=h tau(h) lies in V4, so outside elements have order at most4; K has no order12 element. Retain the parity fiber/action model as its isotype.
+
+For (123), intersecting C3×S4 with A7 gives C3×A4, order36 and k=3*4=12. A4 has four classes: identity, its three double transpositions, and two length3-cycle classes. For (123)(456), its C3² base is even and the equal-block swap (14)(25)(36) is odd; the A7 centralizer is exactly C3², order9. For (123)(45)(67), the C3 factor is even and the even part of the two-transposition D8 factor is V4, giving C3×V4, order12. For (1234)(56), the S7 centralizer C4×C2 has parity a+b mod2 on powers of its two generators; its even kernel is generated by (1234)(56) itself and is C4. For (12345), the fixed-point transposition is odd, so the A7 centralizer is C5. A7's7-cycle centralizer is C7 and entirely even.
+
+Let z=(1234567). The inverse z⁻¹ is in the other A7-class: a reversal conjugator has three transpositions and is odd; every other conjugator differs by an element of C7, which is even. This gives explicit representatives for the two split classes. By contrast, for a5-cycle in A5 or A6, reversal has two transpositions and is even, so its inverse is in the same class. A conjugator carrying it to its square is a4-cycle on the nonzero residues modulo5, hence odd, and its symmetric centralizer (C5 with at most one fixed point) has no odd element. Thus the two5-cycle classes in A5/A6 are represented by z,z², not z,z⁻¹, consistently with the PSL2 tables above. In A7 the two fixed points supply an odd centralizer, so its5-cycle type does not split.
+
+| Representative in A7 | Class size | Centralizer isotype | k(centralizer) |
+| --- | --- | --- | --- |
+| I | 1 | A7 | 9 |
+| (12)(34) | 105 | K=D8×_(sign)S3 as above | 9 |
+| (123) | 70 | C3×A4 | 12 |
+| (123)(456) | 280 | C3² | 9 |
+| (123)(45)(67) | 210 | C3×V4 | 12 |
+| (1234)(56) | 630 | C4 | 4 |
+| (12345) | 504 | C5 | 5 |
+| z=(1234567) | 360 | C7 | 7 |
+| z⁻¹ | 360 | C7 | 7 |
+
+The class sizes sum to2520, agreeing with |A7|=7!/2; exhaustion and splitting were established before this check. The invariant is r(A7)=9+9+12+9+12+4+5+7+7=74.
+
+The independent ranks are 22,32,44,58,74,74,74 for
+A5,PSL(2,7),A6,PSL(2,11),PSL(2,8),PSL(2,13),A7 respectively.
+Precisely the first three satisfy r≤50 in this simple subtable.
+Equal ranks do not identify groups. All seven have socle G, beta=1
+and alpha=0. Formal suppliers include finite-field cyclicity and norms,
+Jordan classification, determinant-adjusted conjugacy, the trace-zero
+projective exception, actual torus normalizers, cycle centralizers,
+parity-fiber comparisons, class partitions and class-number transport.
+The standard A5/PSL2(5) and A6/PSL2(9) isomorphisms are inputs that
+must be proved or consumed. These source tables do not complete L9,
+the remaining solvable-socle classification, the corrected complete
+33-group filtering or S-separation. Full F01 remains OPEN.
 
 The abelian part of L₉ consists of exactly the following 13 groups.
 Here `Zₙ` is the cyclic group of order n; each has k equal to its order.
