@@ -11,8 +11,8 @@ theorem with `sorry`; the forms are suggestions.
 
 Stated here: quasi-isometric embeddings, quasi-isometries and quasi-inverses (§§1.1–1.5); chains
 and coarsely geodesic spaces (§2.1); the Cayley graph of a generating family and its distance
-(§3.2); change of generators (§3.3); metrically proper and cobounded actions and the
-Milnor–Schwarz lemma (§§4.1–4.3); finite-index subgroups (§5.2).
+(§3.2); change of generators (§3.3); Lipschitz maps out of a group (§3.4); metrically proper and
+cobounded actions and the Milnor–Schwarz lemma (§§4.1–4.3); finite-index subgroups (§5.2).
 
 Not stated here: the type synonym `Group.Generators.WithWordMetric` (§3.1). The statements about
 word metrics are given as inequalities between word lengths and distances, which is what the
@@ -169,8 +169,8 @@ theorem fg_of_isCoboundedSMul [MulAction G X] [IsIsometricSMul G X] [IsMetricall
 
 /-- **The Milnor–Schwarz lemma** (§4.3): the orbit map is a quasi-isometry from the word metric
 of a finite generating family. -/
-theorem milnorSchwarz [Nonempty X] [MulAction G X] [IsIsometricSMul G X]
-    [IsMetricallyProperSMul G X] [IsCoboundedSMul G X] {r L C : ℝ≥0}
+theorem Group.Generators.isQuasiIsometry_smul_const [Nonempty X] [MulAction G X]
+    [IsIsometricSMul G X] [IsMetricallyProperSMul G X] [IsCoboundedSMul G X] {r L C : ℝ≥0}
     (hX : IsCoarselyGeodesicSpaceWith X r L C) [Finite ι] (P : Group.Generators G ι) (x₀ : X) :
     (∃ c b : ℝ≥0, ∀ g h : G,
         dist (g • x₀) (h • x₀) ≤ c * P.wordLength (g⁻¹ * h) + b ∧
@@ -181,10 +181,11 @@ theorem milnorSchwarz [Nonempty X] [MulAction G X] [IsIsometricSMul G X]
 /-! ## Layer 5: consequences -/
 
 /-- The inclusion of a finite-index subgroup is a quasi-isometry of word metrics (§5.2): word
-lengths in `H` are bounded by those in `G`, and `H` is quasi-dense. -/
-theorem exists_wordLength_subgroup_le [Finite ι] [Finite κ] (P : Group.Generators G ι)
+lengths in `H` and in `G` bound each other, and `H` is quasi-dense. -/
+theorem Subgroup.isQuasiIsometry_subtype [Finite ι] [Finite κ] (P : Group.Generators G ι)
     (H : Subgroup G) [H.FiniteIndex] (Q : Group.Generators H κ) :
-    ∃ c : ℕ, (∀ h : H, Q.wordLength h ≤ c * P.wordLength (h : G) + c) ∧
+    ∃ c : ℕ, (∀ h : H, P.wordLength (h : G) ≤ c * Q.wordLength h + c ∧
+        Q.wordLength h ≤ c * P.wordLength (h : G) + c) ∧
       ∀ g : G, ∃ h : H, P.wordLength (g⁻¹ * (h : G)) ≤ c := by
   sorry
 
