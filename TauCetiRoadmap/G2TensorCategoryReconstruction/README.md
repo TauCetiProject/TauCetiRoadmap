@@ -41,7 +41,9 @@ At k=0 the category is Vec and V is absent.
 Use q for the quantum parameter and Q=q²; finite Q has order k+12.
 Generic Q is not a root of unity. Record all braiding conventions
 before matching the eigenvalues Q,−1,−Q⁻³,Q⁻⁶ on the respective
-2Λ₁,Λ₁,Λ₂,0 channels when they exist.
+2Λ₁,Λ₂,Λ₁,0 channels when they exist. This is the channel order
+specified in MW, Section 3 and its ribbon-eigenvalue proposition;
+the seven-dimensional V channel has eigenvalue −Q⁻³, not −1.
 
 Use the native braid generators with source indices shifted by one.
 A change of path basis is an explicit invertible diagonal matrix.
