@@ -71,7 +71,7 @@ The interface includes the following facts.
 - Rank one with I(z) = αz: the coordinate is α; replacing the Betti basis b by 2b multiplies the coordinate by 2, and replacing the de Rham basis d by 2d divides it by 2. A definition that used P′ = A⁻¹ P C reverses both factors and fails.
 - For H¹(𝔾_m) with integration matrix [2πi], the matrix of I is [(2πi)⁻¹]; a definition that takes the integration matrix itself gives the inverse and fails.
 
-*Needs:* MotivesAndAlgebraicCycles MC.2 (realization equivalence); ComplexComparisonPartII C5 (proper smooth de Rham–Betti comparison and the multiplicative period interface); TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1; Mathlib `Matrix.det`, `Matrix.det_mul`, `Matrix.det_fin_zero`.
+*Needs:* MotivesAndAlgebraicCycles §§2.1–2.8 (realization equivalence); ComplexComparisonPartII C5 (proper smooth de Rham–Betti comparison and the multiplicative period interface); TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1; Mathlib `Matrix.det`, `Matrix.det_mul`, `Matrix.det_fin_zero`.
 
 ### PS.0.2 The real comparison and the infinity involution
 
@@ -95,7 +95,7 @@ The interface includes the following facts.
 - A swapped pair `H^{p,q}` ⊕ `H^{q,p}` with p ≠ q contributes exactly one dimension to B⁺ and one to B⁻.
 - On ℚ(0), F∞ = 1, so d⁺ = 1 and d⁻ = 0.
 
-*Needs:* Layer PS.0.1; MotivesAndAlgebraicCycles MC.2 (classical Weil cohomology realizations); ComplexComparisonPartII C5.
+*Needs:* Layer PS.0.1; MotivesAndAlgebraicCycles §§2.1–2.8 (classical Weil cohomology realizations); ComplexComparisonPartII C5.
 
 ### PS.0.3 The period class modulo the coefficient field
 
@@ -205,7 +205,7 @@ The interface includes the following facts.
 
 ### Dependencies
 
-MotivesAndAlgebraicCycles MC.2; ComplexComparisonPartII C5; AlgebraicTopology Stage 6; TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1; TauCetiRoadmap EllipticCurves Layer 1; EllipticIntegrals Milestone 1; Tau Ceti `TauCeti.Hodge.tate`; Mathlib `Matrix.det`.
+MotivesAndAlgebraicCycles §§2.1–2.8; ComplexComparisonPartII C5; AlgebraicTopology Stage 6; TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1; TauCetiRoadmap EllipticCurves Layer 1; EllipticIntegrals Milestone 1; Tau Ceti `TauCeti.Hodge.tate`; Mathlib `Matrix.det`.
 
 ## Layer PS.1: critical values and algebraicity statements
 
@@ -355,7 +355,7 @@ The interface includes the following facts.
 - Passing from the primitive conductor to an induced modulus multiplies by the missing factors (1 − `χ(p)p^{−s});` if one of them vanishes at the point, no normalized quotient is formed.
 - For the character χ mod 5 with χ(2) = i (odd, E = ℚ(i)), geometric Frobenius at 2 acts on A_χ by i and P₂(T) = 1 − iT, the Euler factor of L(χ, s); Deligne's [χ] gives 1 + iT, the factor of L(χ̄, s). Its critical integers are the positive odd and the nonpositive even integers, and c⁺(A_χ(1)) ~ 2πi·τ(χ).
 
-*Needs:* Layer PS.1.4; Layer PS.0.5; DirichletPadicLFunctions Layer 0 (normalized values in a complex embedding); MotivesAndAlgebraicCycles Layer 1 (projectors), §6.10 (Artin motives and Galois representations) and MC.2 (realizations and comparison); AutomorphicLFunctionsAndLocalFactors AL.1 (local epsilon and gamma factors) and AL.5 (Euler correction and leading term); Mathlib DirichletCharacter.IsPrimitive.completedLFunction_one_sub, DirichletCharacter.rootNumber, hurwitzZeta_neg_nat, `riemannZeta_neg_nat_eq_bernoulli`.
+*Needs:* Layer PS.1.4; Layer PS.0.5; DirichletPadicLFunctions Layer 0 (normalized values in a complex embedding); MotivesAndAlgebraicCycles Layer 1 (projectors), §6.10 (Artin motives and Galois representations) and §§2.1–2.8 (realizations and comparison); AutomorphicLFunctionsAndLocalFactors AL.1 (local epsilon and gamma factors) and AL.5 (Euler correction and leading term); Mathlib DirichletCharacter.IsPrimitive.completedLFunction_one_sub, DirichletCharacter.rootNumber, hurwitzZeta_neg_nat, `riemannZeta_neg_nat_eq_bernoulli`.
 
 ### PS.1.6 The modular period adapter
 
@@ -401,7 +401,7 @@ The interface includes the following facts.
 - Replacing Ω by uΩ with u ∈ E^× changes the exact coefficient by u⁻¹ and preserves the E^×-class.
 - A vanishing local correction factor is handled at the correct derivative order through AL.5, not by division.
 
-*Needs:* Layer PS.1.4; Layer PS.0.5 (for the weight-two witness); EllipticIntegrals Milestones 1 and 3 (canonical first/second kind integrals and Legendre relation); ModularSymbolsPadicLFunctions §§1.1–1.2 (signed periods and critical-value algebraicity); AutomorphicLFunctionsAndLocalFactors AL.5 (finite Euler corrections and leading terms); MotivesAndAlgebraicCycles Layers 1–2 (Chow projectors and realizations); ModularCurvesPartII §§14.1–14.4a (parabolic coefficient realization) and §§16.1–16.4 (the weight-two quotient A_f); AlgebraicModularFormsAndSerreWeights §6.1 (filtered de Rham comparison, newspace projector and level-independent primitive rank-two multiplicity); WeightsInEtaleCohomology §§5.2, 5.5 (the compactification W_r and the Scholl correspondence); TauCetiRoadmap ModularForms Layer 8.
+*Needs:* Layer PS.1.4; Layer PS.0.5 (for the weight-two witness); EllipticIntegrals Milestones 1 and 3 (canonical first/second kind integrals and Legendre relation); ModularSymbolsPadicLFunctions §§1.1–1.2 (signed periods and critical-value algebraicity); AutomorphicLFunctionsAndLocalFactors AL.5 (finite Euler corrections and leading terms); MotivesAndAlgebraicCycles Layer 1 and §§2.1–2.8 (Chow projectors and realizations); ModularCurvesPartII §§14.1–14.4a (parabolic coefficient realization) and §§16.1–16.4 (the weight-two quotient A_f); AlgebraicModularFormsAndSerreWeights §6.1 (filtered de Rham comparison, newspace projector and level-independent primitive rank-two multiplicity); WeightsInEtaleCohomology §§5.2, 5.5 (the compactification W_r and the Scholl correspondence); TauCetiRoadmap ModularForms Layer 8.
 
 ### PS.1.7 Serre's functional-equation predicate
 
@@ -451,7 +451,7 @@ The interface includes the following facts.
 - For g = 1, the H¹ factor occurs inversely in the local zeta product, with an exponent independent of s; a sign exponent depending on s (as printed in the source display, see Corrections) fails at every s.
 - For an abelian surface over a totally real field, H¹ has `Γ_{ℂ,B}(s)²` at each real place, and the full product still involves H⁰ through H⁴.
 
-*Needs:* Layer PS.1.7; NeronModelsAndSemistableAbelianVarieties §6.10; WeilConjectures WC.1 (cohomological formula from the trace formula); EtaleDualityAndPerverseSheaves Layer 0, §§0.5–0.6 (geometric Poincaré duality and Galois equivariance); MotivesAndAlgebraicCycles MC.2 (realization compatibility).
+*Needs:* Layer PS.1.7; NeronModelsAndSemistableAbelianVarieties §6.10; WeilConjectures WC.1 (cohomological formula from the trace formula); EtaleDualityAndPerverseSheaves Layer 0, §§0.5–0.6 (geometric Poincaré duality and Galois equivariance); MotivesAndAlgebraicCycles §§2.1–2.8 (realization compatibility).
 
 ### Examples
 
@@ -462,7 +462,7 @@ The interface includes the following facts.
 
 ### Dependencies
 
-Layer PS.0; ArithmeticGaloisRepresentations §§2.4–2.6, §3.3; AutomorphicLFunctionsAndLocalFactors AL.1, AL.3, AL.4, AL.5; DirichletPadicLFunctions L0; MotivesAndAlgebraicCycles Layer 1, MC.2 and §6.10; ModularCurvesPartII §§14.1–14.4a, 16.1–16.4; AlgebraicModularFormsAndSerreWeights §6.1; WeightsInEtaleCohomology §§5.2, 5.5; NeronModelsAndSemistableAbelianVarieties §6.10; WeilConjectures WC.1–WC.2; EtaleDualityAndPerverseSheaves Layer 0, §§0.5–0.6; TauCetiRoadmap ModularForms Layer 8; Mathlib `Complex.Gammaℝ`, `Complex.Gammaℂ`, riemannZeta, DirichletCharacter.completedLFunction; SmallRamificationAndAbelianVarietyBaseCases §5.0d; AutomorphicGaloisRepresentationsPartII AG2.P, ‘Arbitrary-rank compatible data and operations’; PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15; EllipticIntegrals Milestones 1 and 3.
+Layer PS.0; ArithmeticGaloisRepresentations §§2.4–2.6, §3.3; AutomorphicLFunctionsAndLocalFactors AL.1, AL.3, AL.4, AL.5; DirichletPadicLFunctions L0; MotivesAndAlgebraicCycles Layer 1, §§2.1–2.8 and §6.10; ModularCurvesPartII §§14.1–14.4a, 16.1–16.4; AlgebraicModularFormsAndSerreWeights §6.1; WeightsInEtaleCohomology §§5.2, 5.5; NeronModelsAndSemistableAbelianVarieties §6.10; WeilConjectures WC.1–WC.2; EtaleDualityAndPerverseSheaves Layer 0, §§0.5–0.6; TauCetiRoadmap ModularForms Layer 8; Mathlib `Complex.Gammaℝ`, `Complex.Gammaℂ`, riemannZeta, DirichletCharacter.completedLFunction; SmallRamificationAndAbelianVarietyBaseCases §5.0d; AutomorphicGaloisRepresentationsPartII AG2.P, ‘Arbitrary-rank compatible data and operations’; PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15; EllipticIntegrals Milestones 1 and 3.
 
 ## Layer PS.2: formal periods and the evaluation comparison
 
@@ -655,7 +655,7 @@ The interface includes the following facts.
 - A real quadratic F has d₂ = 0 and d₃ = 2, with signed ratios 1 and (−2)² = 4; ψ² acts on its rank-two K₅ ⊗ ℚ by 8 with determinant 64, and on the zero space at j = 2 with determinant 1. Its degree-one unit rank 1 belongs to the Dirichlet regulator, outside j ≥ 2.
 - Over ℚ, P₂(1) = 1 and P₂(i) = 0, so V₃(ℚ) is a line, while P₁(1) = 0 and V₂(ℚ) = 0. Projecting onto the other Tate axis exchanges these dimensions and contradicts d₂ = 0, d₃ = 1.
 
-*Needs:* Layers PS.3.2, PS.0.2 and PS.0.5; ArithmeticKTheory §§3.3–3.4; BorelRegulators §§2.1–2.3 and 6.0a–6.3; MotivesAndAlgebraicCycles MC.2; Layer PS.3.0; [NumberFieldArithmetic](../../Completed/NumberFieldArithmetic/README.md) (embeddings and the degree-one boundary).
+*Needs:* Layers PS.3.2, PS.0.2 and PS.0.5; ArithmeticKTheory §§3.3–3.4; BorelRegulators §§2.1–2.3 and 6.0a–6.3; MotivesAndAlgebraicCycles §§2.1–2.8; Layer PS.3.0; [NumberFieldArithmetic](../../Completed/NumberFieldArithmetic/README.md) (embeddings and the degree-one boundary).
 
 ### PS.3.3 Leading terms and their rationality
 
@@ -711,7 +711,7 @@ The interface includes the following facts.
 - j = 1 is excluded: ζ_F(s + 1) has a pole at s = 0, H_f¹(h⁰(Spec F)(1)) = O_F^× ⊗ ℚ is the degree-one case of [NumberFieldArithmetic](../../Completed/NumberFieldArithmetic/README.md), and the odd-weight count r₁ + r₂ is not the unit rank r₁ + r₂ − 1.
 - Nothing fixes the rational factor: for F = ℚ, j = 2 it is −24, and the lattices ℤ·ξ and 2ℤ·ξ give the same rational line; the integral refinement is PS.5.2.
 
-*Needs:* Layers PS.3.2a, PS.3.3, PS.3.2, PS.3.1, PS.1.1 and PS.0.5; BorelRegulators §§5.3–5.4 (integral lattice, zeta covolume and the rational-basis determinant), §§6.1–6.2 (point coordinates and r_Bo = −2·r_Be); ArithmeticKTheory §3.4; MotivesAndAlgebraicCycles MC.2 and §6.10 (the Artin motive of Spec F and its realizations); [NumberFieldArithmetic](../../Completed/NumberFieldArithmetic/README.md) (degree-one boundary); Mathlib `NumberField.dedekindZeta`, `NumberField.discr`.
+*Needs:* Layers PS.3.2a, PS.3.3, PS.3.2, PS.3.1, PS.1.1 and PS.0.5; BorelRegulators §§5.3–5.4 (integral lattice, zeta covolume and the rational-basis determinant), §§6.1–6.2 (point coordinates and r_Bo = −2·r_Be); ArithmeticKTheory §3.4; MotivesAndAlgebraicCycles §§2.1–2.8 and §6.10 (the Artin motive of Spec F and its realizations); [NumberFieldArithmetic](../../Completed/NumberFieldArithmetic/README.md) (degree-one boundary); Mathlib `NumberField.dedekindZeta`, `NumberField.discr`.
 
 ### Examples
 
@@ -720,7 +720,7 @@ The interface includes the following facts.
 
 ### Dependencies
 
-Layers PS.0–PS.1; MotivesAndAlgebraicCycles §§4.17–4.19; MotivicEtaleKTheory §§2.2–2.4; TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1; AlgebraicKTheory §§2.2, 3.2–3.3; GeneralAlgebraicKTheory §§4.16–4.17, 6.19, 12.11; NoncommutativeAndEquivariantIwasawa §§2.7, F.3, 7.9; ArithmeticKTheory §§3.3–3.4; BorelRegulators §§2.1–2.3, 5.3–5.4, 6.0a–6.3; Layer PS.3.0; MotivesAndAlgebraicCycles MC.2 and §6.10; [NumberFieldArithmetic](../../Completed/NumberFieldArithmetic/README.md) (boundary).
+Layers PS.0–PS.1; MotivesAndAlgebraicCycles §§4.17–4.19; MotivicEtaleKTheory §§2.2–2.4; TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1; AlgebraicKTheory §§2.2, 3.2–3.3; GeneralAlgebraicKTheory §§4.16–4.17, 6.19, 12.11; NoncommutativeAndEquivariantIwasawa §§2.7, F.3, 7.9; ArithmeticKTheory §§3.3–3.4; BorelRegulators §§2.1–2.3, 5.3–5.4, 6.0a–6.3; Layer PS.3.0; MotivesAndAlgebraicCycles §§2.1–2.8 and §6.10; [NumberFieldArithmetic](../../Completed/NumberFieldArithmetic/README.md) (boundary).
 
 ## Layer PS.4: integral fundamental lines and local corrections
 
@@ -1008,7 +1008,7 @@ The interface includes the following facts.
 - The unit pair ℚ(0) has V_∞^+ ≠ 0 and D_∞⁰ = D_∞, so it fails weight ≤ −3 at i = 0.
 - For E : y² = x³ − 2, P = (3, 5) has 2P with x-coordinate 129/100, which is not integral, so P has infinite order (Nagell–Lutz). For h¹(E)(1), of weight −1, D_∞ has dimension 2 and D_∞⁰ and V_∞^+ are complementary lines, so D_∞/(D_∞⁰ + V_∞^+) = 0, while the Kummer map puts E(ℚ) ⊗ ℚ_p ≠ 0 into H¹_f(ℚ, V_p) (BK Proposition 5.4). No triple exists for this pair.
 
-*Needs:* MotivesAndAlgebraicCycles MC.2 (realization equivalence); the explicit regulator comparisons of the triple; SelmerIwasawaCohomology §2.9 (Galois Selmer groups) and §§4.7, 4.9 (small-weight comparison and finite condition); FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P3, R07.P5 (period sequences and realizations).
+*Needs:* MotivesAndAlgebraicCycles §§2.1–2.8 (realization equivalence); the explicit regulator comparisons of the triple; SelmerIwasawaCohomology §2.9 (Galois Selmer groups) and §§4.7, 4.9 (small-weight comparison and finite condition); FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P3, R07.P5 (period sequences and realizations).
 
 ### PS.6.2 Bloch–Kato points, the Tamagawa measure and Sha
 
@@ -1189,7 +1189,7 @@ The interface includes the following facts.
 
 ### Dependencies
 
-Layers PS.4–PS.5; MotivesAndAlgebraicCycles MC.2; SelmerIwasawaCohomology L2–L4; AutomorphicLFunctionsAndLocalFactors AL.3, AL.5; AutomorphicGaloisRepresentationsPartII AG2.5–AG2.6; TauCetiRoadmap EllipticCurves Layers 2, 4, 6, 7; Mathlib MeasureTheory.Measure.haarMeasure, MeasureTheory.Measure.infinitePi.
+Layers PS.4–PS.5; MotivesAndAlgebraicCycles §§2.1–2.8; SelmerIwasawaCohomology L2–L4; AutomorphicLFunctionsAndLocalFactors AL.3, AL.5; AutomorphicGaloisRepresentationsPartII AG2.5–AG2.6; TauCetiRoadmap EllipticCurves Layers 2, 4, 6, 7; Mathlib MeasureTheory.Measure.haarMeasure, MeasureTheory.Measure.infinitePi.
 ## Layer PS.7: period integrals and normalization
 
 This layer proves period-integral transformations, convergence and explicit error inequalities, stability of a normalized quotient when its denominator stays away from zero, and exact normalization covariance. It keeps the period conjecture as a separate injectivity predicate. Small exact values distinguish signs and branches; numerical agreement supplies no arithmetic conjecture.
@@ -1335,7 +1335,7 @@ The interface includes the following facts.
 - t = 0 belongs to B although z = (4t)⁻⁴ has a pole there: a singular point of the differential equation in a quotient coordinate need not be a singular fibre.
 - The order of G is 4⁴/4/4 = 16; a definition without the product-one condition has order 64.
 
-*Needs:* MotivesAndAlgebraicCycles MC.2; SchemeAndStackFoundations §§1.17, 1.23 and 4.11; TauCetiRoadmap StableReduction Layer 4.
+*Needs:* MotivesAndAlgebraicCycles §§2.1–2.8; SchemeAndStackFoundations §§1.17, 1.23 and 4.11; TauCetiRoadmap StableReduction Layer 4.
 
 ### PS.8.2 The normalized quartic residue form
 
@@ -1590,7 +1590,7 @@ The interface includes the following facts.
 - The group has order 125, so the averaging projector is not integral at p = 5; λ = −1/5 satisfies 1 + 5⁵λ⁵ = 0 and is a singular parameter.
 - At p=3, 125 is a unit but |S₅|=120 is not. A transposition sends the nonzero holomorphic residue to its negative; averaging the natural S₅ action would kill it even over ℚ₃. This distinguishes the G-invariant summand from an incorrectly selected S₅-invariant summand.
 
-*Needs:* MotivesAndAlgebraicCycles MC.2.
+*Needs:* MotivesAndAlgebraicCycles §§2.1–2.8.
 
 ### PS.8.13 The formal quintic cohomology and its connection
 
@@ -1822,7 +1822,7 @@ The interface includes the following facts.
 
 ### Dependencies
 
-Layers PS.0–PS.2; MotivesAndAlgebraicCycles MC.2; ComplexComparisonPartII C5; SchemeAndStackFoundations §§1.17, 1.23, 4.11; TauCetiRoadmap StableReduction Layer 4; K3Surfaces K2; K3SurfacesAndSymplecticBoundedness §§3.1, 4.2; IntegralLattices Layer 5 milestones 5G–5H and Layer 6 milestone 6A; ModularCurvesPartII §3.6; CrystallineCohomology CR.5–CR.7; PadicDifferentialEquationsAndRigidCohomology RD.1.46, RD.1.63, RD.3, RD.4.20–RD.4.24, RD.4.29, RD.4.31, RD.4.36–RD.4.38, RD.5.107–RD.5.109, RD.5.115, RD.7.1; Mathlib PowerSeries, `ordinaryHypergeometric`, `Complex.Gamma`.
+Layers PS.0–PS.2; MotivesAndAlgebraicCycles §§2.1–2.8; ComplexComparisonPartII C5; SchemeAndStackFoundations §§1.17, 1.23, 4.11; TauCetiRoadmap StableReduction Layer 4; K3Surfaces K2; K3SurfacesAndSymplecticBoundedness §§3.1, 4.2; IntegralLattices Layer 5 milestones 5G–5H and Layer 6 milestone 6A; ModularCurvesPartII §3.6; CrystallineCohomology CR.5–CR.7; PadicDifferentialEquationsAndRigidCohomology RD.1.46, RD.1.63, RD.3, RD.4.20–RD.4.24, RD.4.29, RD.4.31, RD.4.36–RD.4.38, RD.5.107–RD.5.109, RD.5.115, RD.7.1; Mathlib PowerSeries, `ordinaryHypergeometric`, `Complex.Gamma`.
 ## Layer PS.9: multiple zeta values and mixed Tate periods
 
 This layer develops multiple zeta values from their series through Brown's theorem. The numerical part (indices, the supplied two-letter shuffle product and the index-specific stuffle product, iterated integrals, the two regularizations and the comparison operator of Ihara–Kaneko–Zagier, and Zagier's evaluation of ζ(2, …, 2, 3, 2, …, 2)) uses only analysis. The motivic part constructs the category of mixed Tate motives over ℤ, its Galois group, the motivic torsor of paths on ℙ¹ ∖ {0, 1, ∞}, Brown's algebra of motivic multiple zeta values with its coaction, and proves that the Hoffman elements (indices made of 2s and 3s) form a basis; numerical spanning follows by applying the period map of Layer PS.2. Numerical linear independence, exact numerical dimensions, completeness of the double shuffle relations and injectivity of the period map remain predicates; no theorem depends on them.
@@ -2413,7 +2413,7 @@ The following are imported from their named owners and sections:
 - **TauCetiRoadmap SchemeAndStackFoundations** §§1.17, 1.23 and 4.11: quotients by finite groups, coarse spaces, modifications and strict transforms; general blow-ups are supplied by **TauCetiRoadmap StableReduction** Layer 4.
 - **IntegralHeckeAndGaloisDeterminants** Layer 0, §0.6: the Azumaya reduced-norm determinant law, with duals and projective modules.
 
-Other roadmaps supply the following, as specified in Exact supplier contracts: MotivesAndAlgebraicCycles (Layer 1 projectors, MC.2 realizations and Layers 3–6: Tannakian categories, geometric motives, Nori diagrams and the marked period torsor); ComplexComparisonPartII C5 (de Rham–Betti comparison, Gauss–Manin connection); AlgebraicTopology Stage 6; ArithmeticGaloisRepresentations §§2.4–2.6, §3.3; AutomorphicLFunctionsAndLocalFactors AL.1, AL.3, AL.4, AL.5; AutomorphicGaloisRepresentationsPartII AG2.P and AG2.5–AG2.6; PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15; ModularSymbolsPadicLFunctions §§1.1–1.2; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P3, R07.P5; NeronModelsAndSemistableAbelianVarieties Layer 6 (§6.10); WeilConjectures WC.1–WC.2; EtaleDualityAndPerverseSheaves Layer 0, §§0.5–0.6; DirichletPadicLFunctions L0; ArithmeticGaloisDuality D7; SelmerIwasawaCohomology L2–L4; AlgebraicKTheory §§2.2, 3.2–3.3; GeneralAlgebraicKTheory §§4.16–4.17, 6.19, 12.11; NoncommutativeAndEquivariantIwasawa §§2.7, F.3, 7.9 and NE.7; IntegralIwasawaTheory Layer 11; K3Surfaces K1–K2; K3SurfacesAndSymplecticBoundedness §§3.1, 4.2; MotivicEtaleKTheory §§2.2–2.4; CrystallineCohomology CR.3, CR.5–CR.7; PadicDifferentialEquationsAndRigidCohomology RD.1, RD.3–RD.5 and RD.7; ModularCurvesPartII §3.6, §§14.1–14.4a and §§16.1–16.4; AlgebraicModularFormsAndSerreWeights §6.1; WeightsInEtaleCohomology §§5.2, 5.5; PolylogarithmFunctions; AnabelianGeometryAndNonabelianChabauty NC.2; ArithmeticKTheory §§3.3–3.4; BorelRegulators §§2.1–2.3, 5.3–5.4, 6.0a–6.3.
+Other roadmaps supply the following, as specified in Exact supplier contracts: MotivesAndAlgebraicCycles (Layer 1 projectors, §§2.1–2.8 realizations and Layers 3–6: Tannakian categories, geometric motives, Nori diagrams and the marked period torsor); ComplexComparisonPartII C5 (de Rham–Betti comparison, Gauss–Manin connection); AlgebraicTopology Stage 6; ArithmeticGaloisRepresentations §§2.4–2.6, §3.3; AutomorphicLFunctionsAndLocalFactors AL.1, AL.3, AL.4, AL.5; AutomorphicGaloisRepresentationsPartII AG2.P and AG2.5–AG2.6; PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15; ModularSymbolsPadicLFunctions §§1.1–1.2; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P3, R07.P5; NeronModelsAndSemistableAbelianVarieties Layer 6 (§6.10); WeilConjectures WC.1–WC.2; EtaleDualityAndPerverseSheaves Layer 0, §§0.5–0.6; DirichletPadicLFunctions L0; ArithmeticGaloisDuality D7; SelmerIwasawaCohomology L2–L4; AlgebraicKTheory §§2.2, 3.2–3.3; GeneralAlgebraicKTheory §§4.16–4.17, 6.19, 12.11; NoncommutativeAndEquivariantIwasawa §§2.7, F.3, 7.9 and NE.7; IntegralIwasawaTheory Layer 11; K3Surfaces K1–K2; K3SurfacesAndSymplecticBoundedness §§3.1, 4.2; MotivicEtaleKTheory §§2.2–2.4; CrystallineCohomology CR.3, CR.5–CR.7; PadicDifferentialEquationsAndRigidCohomology RD.1, RD.3–RD.5 and RD.7; ModularCurvesPartII §3.6, §§14.1–14.4a and §§16.1–16.4; AlgebraicModularFormsAndSerreWeights §6.1; WeightsInEtaleCohomology §§5.2, 5.5; PolylogarithmFunctions; AnabelianGeometryAndNonabelianChabauty NC.2; ArithmeticKTheory §§3.3–3.4; BorelRegulators §§2.1–2.3, 5.3–5.4, 6.0a–6.3.
 
 PS.1.6 assembles the newform motive in homological motives from the supplied Kuga–Sato compactification, Scholl projector and primitive rank-two summand, with its marked comparison, PS.3.0 compares the motivic and Adams-weight carriers, and PS.9.15 constructs the configuration-pair framings needed for motivic stuffle. IntegralLattices 5G–5H and 6A own the abstract lattice theorems, K3Surfaces K2 owns the geometric K3 cup lattice, and MotivicEtaleKTheory §§2.2–2.4 owns the higher Chern comparison. These supplied theorems are not targets here. The arbitrary-pair comparison and marked period evaluation are MotivesAndAlgebraicCycles §§5.7, 6.7–6.9. The noncommutative determinant functor is NoncommutativeAndEquivariantIwasawa §2.7. PS.3 defines the Burns–Flach orientation of the imported rational fundamental object, and PS.4 constructs its integral pullback under an explicit rational comparison hypothesis. PS.6.4 and PS.6.7 transport explicitly given arithmetic witnesses; neither asserts a theorem supplied by an unnamed arithmetic continuation.
 
@@ -2463,9 +2463,9 @@ Section 3.1 supplies the integral geometric étale ranks (1,0,22,0,1), the perfe
 
 Categorical and geometric quotients, coarse spaces of finite group quotients (`finite_quotient_coarse`), and modifications with strict transforms. For blow-ups §4.11 imports TauCetiRoadmap StableReduction Layer 4 (Rees algebra, relative Proj, affine charts and flat base change). Used for the quotient and resolution of PS.8.1; the resolution of the six A₃ sections is explicit and belongs to PS.8.1.
 
-### MotivesAndAlgebraicCycles Layer 1, MC.2 and Layers 3–6
+### MotivesAndAlgebraicCycles Layer 1, §§2.1–2.8 and Layers 3–6
 
-MC.2 supplies tensor-compatible geometric realization functors for motives with rational coefficients, including the finite-group actions and cycle maps for PS.8; a ℚ-algebra map E → End(M) makes the realizations E-modules (PS.0.1). Layer 1 supplies Chow motives with their projectors and §6.10 the equivalence of Artin motives with rational Galois representations; PS.1.5 builds the character motive A_χ from them with Deligne's construction M ⊗_ℚ E. Layers 3–4 supply Tannakian categories and Tate-stabilized geometric motives. §5.7 supplies the relative de Rham comparison for arbitrary finite-type pairs, with hypercover independence, excision, triple boundaries and products. §§6.7–6.9 supply P = P_eff[L⁻¹], its tensor-isomorphism torsor and the marked evaluation per : P → ℂ with per(L) = 2πi. PS.2 compares this β-point with PS.0's I = β⁻¹; it does not construct a second evaluation.
+§§2.1–2.8 supply tensor-compatible geometric realization functors for motives with rational coefficients, including the finite-group actions and cycle maps for PS.8; a ℚ-algebra map E → End(M) makes the realizations E-modules (PS.0.1). Layer 1 supplies Chow motives with their projectors and §6.10 the equivalence of Artin motives with rational Galois representations; PS.1.5 builds the character motive A_χ from them with Deligne's construction M ⊗_ℚ E. Layers 3–4 supply Tannakian categories and Tate-stabilized geometric motives. §5.7 supplies the relative de Rham comparison for arbitrary finite-type pairs, with hypercover independence, excision, triple boundaries and products. §§6.7–6.9 supply P = P_eff[L⁻¹], its tensor-isomorphism torsor and the marked evaluation per : P → ℂ with per(L) = 2πi. PS.2 compares this β-point with PS.0's I = β⁻¹; it does not construct a second evaluation.
 
 ### From TauCetiRoadmap.MotivicEtaleKTheory, §§2.2–2.4
 
