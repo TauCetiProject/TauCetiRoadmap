@@ -253,8 +253,11 @@ bigon, rather than citing a circle dimension as the entire comparison.
 The circle is
 Q⁵+Q⁴+Q+1+Q⁻¹+Q⁻⁴+Q⁻⁵
 =v¹⁰+v⁸+v²+1+v⁻²+v⁻⁸+v⁻¹⁰.
-Compare the positive vertex normalization in [MW] §6.4 by the actual
-unit rescaling; it is not the same marking merely because the circle agrees.
+For comparison with [MW] §6.4, construct the tensor-order, transpose
+and cyclic-rotation identifications of its two vertex maps, including
+the relevant braiding/permutation maps and unit rescalings. A positive
+transpose bigon need not be the pivotal-rotation bigon. Agreement of
+the circle does not identify these markings or their triangle coefficients.
 Transport the native braiding through the completed equivalence and
 state its crossing maps in the polynomial diagram basis.
 
