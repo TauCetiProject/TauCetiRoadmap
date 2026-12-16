@@ -444,7 +444,7 @@ contraction and normalization comparison; §2.1 supplies oriented
 bordism gluing; §§2.2–2.3 supply the generic cylinder-image interface
 and the ordinary state-sum TQFT. Hom degrees, target maps and graded
 move identities are constructed here. This supplier is proposed in
-PR #6681, at head 72c9a7cd7670b027bb0b80853cfe8e954129f41b.
+PR #6681, at head 708c8cc42d922539c6517a198f0089c15a2340ea.
 
 ### From PivotalSpherical and DiagrammaticCoherence
 
