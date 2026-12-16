@@ -3601,6 +3601,8 @@ and the matrix exponential `NormedSpace.exp`.
 
 ## D9. Quantum spin systems and the thermodynamic limit
 
+### D9.Core Finite-volume spins and the thermodynamic API
+
 Let L be a countable site set and S a finite set of d≥1 single-site basis
 states. Tau Ceti supplies the local matrix algebras
 `A_Λ=⊗_(x∈Λ) M_d(ℂ)`, modelled as `Matrix (Λ→S) (Λ→S) ℂ`, for finite Λ with
@@ -3772,20 +3774,14 @@ the on-site model.
   `H_Φ(Λ)=|Λ|`, so `p(βΦ)=−β`, mean energy `e_Φ=1` and mean entropy
   `s=0`, and `s−βe_Φ=−β=p(βΦ)`.
 
-*Needs:* D7 (KMS states, ground states, bounded perturbations and their
-sign); Tau Ceti's quantum spin systems (`TauCeti.QuantumSpin.Interaction`
-with its local dynamics and finite-volume Gibbs states); Tau Ceti's matrix
-entropy (`Matrix.vonNeumannEntropy`, `Matrix.relativeEntropy`,
-`Matrix.PosSemidef.re_trace_sub_trace_le_relativeEntropy`,
-`Matrix.PosSemidef.relativeEntropy_nonneg`,
-`Matrix.PosSemidef.vonNeumannEntropy_le_partialTraceRight_add_partialTraceLeft`,
-`Matrix.partialTraceRight`, `Matrix.partialTraceLeft`,
-`Matrix.cfc_one_kronecker`); Nielsen–Petz for strong subadditivity;
-CStarAlgebras C5.1–C5.2 and C5.4 (tensor products, inductive limits) and
-C2.1–C2.2 (states); Mathlib `Matrix.trace`, the matrix exponential `NormedSpace.exp`,
-the logarithm of a positive-definite matrix as the Hermitian functional
-calculus `cfc Real.log` of `Matrix.IsHermitian`, `Matrix.PosSemidef` and
-Schur complements; Bratteli–Robinson as cited.
+*Needs:* D7; TauCetiRoadmap.CStarAlgebras §§2.1–2.2, 5.1–5.2, 5.4;
+Mathlib matrix spectral analysis, positive functional calculus and entropy;
+Tau Ceti native QuantumSpin interactions, local dynamics, Gibbs states,
+support inclusions and partial traces, and the matrix entropy identities
+named above.
+
+Source: Nielsen–Petz for strong subadditivity and Bratteli–Robinson as
+cited in this section and the References.
 
 ### Examples
 
@@ -3801,6 +3797,92 @@ quantum spin systems and matrix entropy as in the supplier contract; Mathlib mat
 (`Matrix.trace`,
 `Matrix.PosSemidef`, the exponential `NormedSpace.exp` and the logarithm
 of a positive-definite matrix through the Hermitian functional calculus).
+
+### D9.LiebRobinson Finite-volume interaction locality
+
+For finite periodic cubic lattices with native local spin algebras and
+fixed site-dimension bound, construct the spatially weighted per-site
+interaction norm and compare it with D9's cardinality-based norm where
+both hypotheses hold. Prove lattice shell and convolution estimates with
+constants uniform in volume. For self-adjoint exponentially decaying
+interactions construct the actual finite-volume dynamics and prove
+Lieb–Robinson commutator bounds for observables with disjoint supports,
+with explicit support cardinality, distance, absolute time and velocity.
+Establish finite-volume restriction/comparison, time-dependent interaction
+bounds and norm-contractive conditional-expectation localization.
+
+For supported O_B and anti-Hermitian interaction S, give supported
+approximants to e^(tS)O_B e^(−tS) using S restricted to a collar, including
+bounds on the difference and on its first derivative. Prove bounds
+uniform for t∈[0,1] and weak local strength, and give the fixed-dimensional
+counting constants needed for local decompositions. No total matrix-norm
+smallness or thermodynamic spectral gap is assumed in place of locality.
+
+*Needs:* D9.Core; Mathlib C*-operator norms, finite-dimensional exponentials,
+commutators, sums and exponential estimates; Tau Ceti QuantumSpin inclusions,
+disjoint-support commutation and conditional expectations.
+
+Source: BHM sec:LR, lemma:QLD, HVloc and lrqad. Their cited
+Hastings–Koma/Nachtergaele–Sims locality proof is a construction target
+here, through the finite-volume iterated-commutator/convolution argument.
+
+### D9.SecondOrder Local second-order unitary conjugation
+
+For actual supported decompositions of anti-Hermitian S and O, construct
+R_S(O)=e^S O e^(−S)−O−[S,O]. Prove the integral second-derivative formula
+and local decompositions by successive collars, with norm and support
+bounds controlled by D9.LiebRobinson. Prove the quadratic strength
+estimate and polynomial/decay-rate losses. In the two-dimensional BHM
+model, with S (K,μ,α)-decaying and O (J,μ,β)-decaying, α,β≥6, recover the
+(cJK²,μ/2,−1)-decaying remainder. Include r at the largest lattice scale,
+truncation errors and finite-volume norm remainders; the support labels
+are part of the decomposition. Extend the estimates to fixed dimensions
+with the stated stronger polynomial summability bounds.
+
+*Needs:* D9.LiebRobinson; Mathlib operator exponentials, commutators,
+Bochner integrals and finite/convergent sums.
+
+Source: BHM lemma:second_order, lemma:QLD, omega(O), Dbounds.
+
+### D9.SpectralFlow Exact finite-volume band transport
+
+For a C¹ path of actual finite-dimensional self-adjoint spin operators,
+construct a smoothly separated spectral-band projector by functional
+calculus, and prove its differentiability with the off-diagonal matrix-
+element formula. No differentiable choice of individual eigenvectors is
+required. Build a purely imaginary odd integrable filter F with physical
+transform F̂(ω)=−1/ω outside the given gap and faster-than-every-power
+tails. Construct it from a real even smooth compact-frequency cutoff χ,
+χ=1 near zero: its inverse Schwartz transform φ has integral one, and
+F(t)=i(sign(t)/2−∫₀ᵗφ(u)du), with the corresponding frequency normalization.
+Prove the transform identity by the two half-line integration-by-parts
+formulas, including the jump at zero, and all norm/decay estimates.
+Relate this transform to Mathlib's Fourier convention explicitly.
+
+Construct the Bochner-integral anti-Hermitian generator
+A_s=∫F(t)e^(iH_st)H′_se^(−iH_st)dt and solve U′_s=A_sU_s, U_0=1, by
+norm-convergent Picard/Dyson integrals. Prove uniqueness, unitarity and
+P′=[A_s,P], hence P(s)=U_sP(0)U_s†, and parameter-path composition.
+Equivalently G_s=−iA_s is Hermitian and U′=iG_sU; multiplying by i again
+with the opposite sign changes the transported projector. Establish
+quasi-locality of both U_s and U_s† under spatial per-site bounds on H_s
+and H′_s, with a specified superpolynomial decay function and supported
+generator approximants. An exact filter is not assumed exponentially
+localized, and band transport is not preservation of each eigenvalue.
+
+*Needs:* D9.LiebRobinson; Mathlib finite-dimensional self-adjoint functional
+calculus, Schwartz Fourier transforms, smooth cutoffs, Bochner integrals,
+linear operator ODEs and convergent series.
+
+**Check.** At s=0 for H_s=[[0,s],[s,1]], the low-band projector has
+derivative [[0,−1],[−1,0]]. The filter gives
+A=[[0,1],[−1,0]], so [A,diag(1,0)] is that derivative. The source's
+D=iA together with U′=iDU instead gives its negative; D is Hermitian,
+not anti-Hermitian. This determines the corrected sign convention.
+
+Source: BHM correct, Usdef, lemma:samespace, diff, HVloc, normbound and
+DlocBnd. Its original i/Hermitian prose and derivative signs are checked
+through the displayed actual matrix identity.
 
 ## Downstream consumers
 
@@ -4521,6 +4603,8 @@ supply the analytic norms or completions here. The C*-module convention is
 the one fixed in Conventions and D1.Modules.
 
 ## References
+
+- Bravyi–Hastings–Michalakis, [Topological quantum order: stability under local perturbations](https://arxiv.org/abs/1001.0344v1), sec:LR, lemma:second_order and sec:continue (finite-volume locality and exact spectral flow).
 
 - Dana Williams, *Crossed Products of C*-Algebras*, draft 3.1 (the author's
   page at Dartmouth; page numbers are the printed ones):
