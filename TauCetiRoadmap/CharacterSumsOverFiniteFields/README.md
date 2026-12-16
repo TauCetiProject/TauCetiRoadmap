@@ -582,7 +582,7 @@ normalizations of 2.3, `LegendreSymbol.QuadraticChar.Quadric` for the quadric ca
 ## Layer 3: the polynomial `L`-series and the Hasse–Davenport relations
 
 This layer isolates one piece of machinery, the `L`-series of a multiplicative function on monic
-polynomials, and uses it four times here and twice more in Layers 4 and 5. Its content is
+polynomials, and uses it three times here and twice more in Layers 4 and 5. Its content is
 Ireland–Rosen's proof of the Hasse–Davenport relation (Ch. 11 §4) written once, generically.
 
 ### 3.1 The `L`-series of a multiplicative function on monic polynomials
@@ -624,21 +624,24 @@ The supporting API comprises:
   sum is `(q − 1)q^{d−1}` for `d ≥ 1` and `L = (1 − T)/(1 − qT)`: over `𝔽_3`
   the expansion begins `1 + 2T + 6T²`. Polynomials with zero constant coefficient contribute zero.
 
-### 3.1a The number of monic irreducible polynomials
+### 3.1a The number of monic irreducible polynomials (not a target)
 
 For `n ≥ 1` let `Π_q(n)` be the number of monic irreducible polynomials of degree `n` in `F[X]`.
-Prove **Gauss's formula** `n·Π_q(n) = ∑_{d ∣ n} μ(n/d) q^d` (Rosen, *Number Theory in Function
-Fields*, Chapter 2) and deduce the lower bound `n·Π_q(n) ≥ q^n − 2q^{n/2}`. With the upper bound
-`n·Π_q(n) ≤ q^n` of `SieveMethodsAndPrimePatterns` §0.10 this reads
-`(q^n − 2q^{n/2})/n ≤ Π_q(n) ≤ q^n/n` (for `F` of prime order: Bary-Soroker–Koukoulopoulos–Kozma,
-Proposition 8.1).
+**Gauss's formula** `n·Π_q(n) = ∑_{d ∣ n} μ(n/d) q^d` (Rosen, *Number Theory in Function
+Fields*, Chapter 2) and the bounds `q^n − 2q^{⌊n/2⌋} ≤ n·Π_q(n) ≤ q^n` hold for every `n ≥ 1`;
+since `q^{⌊n/2⌋} ≤ q^{n/2}`, they give `(q^n − 2q^{n/2})/n ≤ Π_q(n) ≤ q^n/n` (for `F` of prime
+order: Bary-Soroker–Koukoulopoulos–Kozma, Proposition 8.1). Tau Ceti proves all three over every
+finite field, with `Π_q(n)` the cardinality of `Polynomial.monicIrreduciblesOfDegree F n`:
+`Polynomial.natCast_mul_ncard_monicIrreduciblesOfDegree` (Gauss's formula, in `ℤ`),
+`Polynomial.mul_ncard_monicIrreduciblesOfDegree_le` and
+`Polynomial.pow_sub_two_mul_pow_le_mul_ncard_monicIrreduciblesOfDegree` (*From Tau Ceti*). They
+are not targets of this roadmap, and nothing in it depends on them.
 
-At `λ = 1`, `L(1, T) = (1 − qT)⁻¹`, and the logarithmic derivative identity of 3.1 gives
-`∑_{d ∣ n} d·Π_q(d) = S_n(1) = q^n` (3.1, Checks). Möbius inversion of this identity is Gauss's
-formula. Every divisor `d < n` of `n` satisfies `d ≤ n/2`, so
-`|∑_{d ∣ n, d < n} μ(n/d) q^d| ≤ ∑_{1 ≤ d ≤ n/2} q^d ≤ 2q^{n/2}`. Gauss's formula then gives
-`n·Π_q(n) ≥ q^n − 2q^{n/2}`. *Needs:* 3.1; `SieveMethodsAndPrimePatterns` §0.10 (the upper bound,
-for the two-sided form); Mathlib's `ArithmeticFunction.moebius`.
+All three follow from the degree identity `∑_{d ∣ n} d·Π_q(d) = q^n`
+(`Polynomial.sum_divisors_mul_ncard_monicIrreduciblesOfDegree`), which is the case `λ = 1` of the
+logarithmic derivative identity of 3.1 (3.1, Checks): Möbius inversion gives the formula, the term
+`d = n` gives the upper bound, and the terms with `d < n`, each with `d ≤ ⌊n/2⌋` and
+`d·Π_q(d) ≤ q^d`, total less than `2q^{⌊n/2⌋}`, which gives the lower bound.
 
 **Checks.**
 
@@ -834,9 +837,8 @@ characters and every `m ∣ 12`).
 
 ### Dependencies
 
-3.1, 3.1a and 3.2 are polynomial algebra over `F`; 3.1 and 3.2 need Mathlib only, and 3.1a needs
-3.1, Mathlib's `ArithmeticFunction.moebius` and `SieveMethodsAndPrimePatterns` §0.10 (the upper
-bound); 3.3–3.5 need Layers 0 (0.6) and 1
+3.1 and 3.2 are polynomial algebra over `F`: 3.1 needs Mathlib only, and 3.2 needs 3.1 and Mathlib.
+3.1a records theorems of Tau Ceti and is not a target. 3.3–3.5 need Layers 0 (0.6) and 1
 (1.4), and 2.2; 3.4 consumes `ClassicalArithmeticCompletion` §7.29. 3.6 is background and not a
 target; nothing in this roadmap depends on it.
 
@@ -2034,9 +2036,8 @@ smooth conic has zeta numerator `1` and two rational points at infinity.
   `p = a² + b²` (Layer 2).
 - The **`L`-series of a completely multiplicative function on monic polynomials**, its Euler
   product, the identity between its logarithmic derivative and the lifted sums over `𝔽_{q^n}`, and
-  the root-power identity `S_n = −∑ ω_i^n` for an `L`-polynomial; Gauss's formula for the number
-  of monic irreducible polynomials of degree `n` and its lower bound (3.1a); the
-  **Hasse–Davenport lifting relation** for Gauss and Jacobi sums, and the sign of
+  the root-power identity `S_n = −∑ ω_i^n` for an `L`-polynomial; the **Hasse–Davenport lifting
+  relation** for Gauss and Jacobi sums, and the sign of
   the quadratic Gauss sum over every `𝔽_q` (Layer 3).
 - **Stepanov's method**: the uniform point-count bounds for `y^d = f(x)`, `y^q − y = f(x)` and
   `y^q − y = a x^d + b x^{−d}`; the power-sum lemma; the polynomiality and degree of the
@@ -2125,8 +2126,6 @@ smooth conic has zeta numerator `1` and two rational points at infinity.
 - From `EllipticLegendreCharacterInterfaces` 5.1: the character-sum point count of a normal-form
   Weierstrass equation over an odd finite field and `symmetric_cubic_trace_zero`, which 2.5 reads
   as the elliptic form of its Jacobsthal sums.
-- From `SieveMethodsAndPrimePatterns` §0.10 (item "Finite-field irreducible counts for the
-  vector sieve"): the upper bound `n·Π_q(n) ≤ q^n`, which 3.1a pairs with its lower bound.
 
 ### Not owned here
 
@@ -2193,6 +2192,10 @@ smooth conic has zeta numerator `1` and two rational points at infinity.
   a character by its Conrey index, spelled out in prose for prime `q` (the character is determined
   by its value on the Conrey generator, the least primitive root modulo `q²`), and nothing depends
   on the name.
+- **The number `Π_q(n)` of monic irreducible polynomials** of degree `n` over `F`, Gauss's formula
+  for it and the bounds `q^n − 2q^{⌊n/2⌋} ≤ n·Π_q(n) ≤ q^n`: Tau Ceti's
+  `TauCeti.FieldTheory.Finite.Irreducible.Count` (*From Tau Ceti*), recorded in 3.1a and not
+  targets of this roadmap.
 
 ## Exact supplier contracts
 
@@ -2389,6 +2392,15 @@ Conrey labels: `TauCeti.conreyCharacter N : (ZMod N)ˣ ≃* DirichletCharacter �
 `DirichletCharacter.galoisOrbitIndex` (`TauCeti.NumberTheory.DirichletCharacter.GaloisOrbitLabel`);
 7.7 and the worked examples name characters by them.
 
+Monic irreducible polynomials over `F` (`TauCeti.FieldTheory.Finite.Irreducible.Count`), with
+`Π_q(n)` the `ncard` of `Polynomial.monicIrreduciblesOfDegree F n`
+(`TauCeti.RingTheory.Polynomial.Monic.Irreducible`):
+`Polynomial.sum_divisors_mul_ncard_monicIrreduciblesOfDegree` (`∑_{d ∣ n} d·Π_q(d) = q^n` for
+`n ≠ 0`) and, for every `n`, `Polynomial.natCast_mul_ncard_monicIrreduciblesOfDegree`
+(`n·Π_q(n) = ∑_{d ∣ n} μ(n/d) q^d` in `ℤ`), `Polynomial.mul_ncard_monicIrreduciblesOfDegree_le`
+(`n·Π_q(n) ≤ q^n`) and `Polynomial.pow_sub_two_mul_pow_le_mul_ncard_monicIrreduciblesOfDegree`
+(`q^n − 2q^{⌊n/2⌋} ≤ n·Π_q(n)` in `ℤ`); recorded in 3.1a.
+
 ### From ClassicalArithmeticCompletion
 
 1.19, 1.23 (`powerResidueSymbol`, `powerResidueSymbol_spec`), 1.36, 1.46, 1.47, 1.53, 1.55, 1.60,
@@ -2429,11 +2441,6 @@ the statements listed under *Consumed, not redefined*. Consumed in 6.4–6.5.
 5.1, the character-sum point count `q + 1 + ∑_x η(f(x))` of a Weierstrass equation
 `y² = f(x) = x³ + a₂x² + a₄x + a₆` over an odd finite field and `symmetric_cubic_trace_zero`.
 Consumed in 2.5.
-
-### From SieveMethodsAndPrimePatterns
-
-§0.10, item "Finite-field irreducible counts for the vector sieve": the upper bound
-`n·Π_q(n) ≤ q^n`. Consumed in 3.1a.
 
 ## References
 
