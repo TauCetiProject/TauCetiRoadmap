@@ -83,13 +83,13 @@ Source: DMNO Definition 5.10, Lemma 5.12, Theorem 5.13 and Corollary 5.14.
 
 ### 3.2 Pointed Witt classes and Ising examples
 
-Use `TauCeti.FiniteQuadraticModule`, `TauCeti.FiniteQuadraticModule.IsMetabolic`, `TauCeti.FiniteQuadraticModule.primaryDecomposition` and `TauCeti.FiniteQuadraticModule.nonempty_isometry_iff_bilinear_isometry_and_gaussSign_eq`, as recorded by IntegralLattices milestones 1G–1H. Along a specified compatible root-of-unity embedding ℚ/ℤ→k× compare these forms with the k×-valued metric groups of ConcreteFusionCategories §2.1. Construct the metric Witt quotient, product and inverse, isotropic reduction and its injective map to the categorical Witt group.
+Use `TauCeti.FiniteQuadraticModule`, `TauCeti.FiniteQuadraticModule.IsMetabolic`, `TauCeti.FiniteQuadraticModule.primaryDecomposition` and `TauCeti.FiniteQuadraticModule.nonempty_isometry_iff_bilinear_isometry_and_gaussSign_eq`, as recorded by IntegralLattices milestones 1G–1H. Along a specified compatible root-of-unity embedding ℚ/ℤ→k× compare these forms with the k×-valued metric groups of ConcreteFusionCategories §2.1. Consume the arithmetic Witt quotient, product/inverse, isotropic reduction and prime-primary relations from FiniteQuadraticModuleWittTheory §§1.1, 2.1–2.2. Construct its injective map to the categorical Witt group, identifying each arithmetic isotropic reduction with local modules over the regular algebra of the associated Tannakian subgroup.
 
-Compute its prime-primary pieces: W_pt(2)≅ℤ/8⊕ℤ/2; W_pt(p)≅ℤ/4 for p≡3 mod 4; W_pt(p)≅ℤ/2⊕ℤ/2 for p≡1 mod 4. Give explicit cyclic metric generators and relations, using square and nonsquare parameters at odd p. For Ising braidings construct a pointed metric ℤ/4 representative of the square of the Witt class and prove this pointed class has order 8. Injectivity of W_pt→W then gives exact order 16 for the Ising class. Over ℂ also compute the positive spherical Gauss-sum comparison.
+Transport the supplier’s explicit prime-primary generators and relations to pointed metric categories, preserving the chosen root-of-unity embedding. No second arithmetic Witt quotient or prime-primary classification is constructed here. For Ising braidings construct a pointed metric ℤ/4 representative of the square of the Witt class and prove this pointed class has order 8. Injectivity of W_pt→W then gives exact order 16 for the Ising class. Over ℂ also compute the positive spherical Gauss-sum comparison.
 
 Source: DMNO §5.3, Proposition 5.17, Lemma 5.27 and §6.4 item (3); DGNO Lemma B.24.
 
-*Needs:* §§2.1–2.2, 3.1; `TauCeti.FiniteQuadraticModule`, `TauCeti.FiniteQuadraticModule.IsMetabolic`, `TauCeti.FiniteQuadraticModule.primaryDecomposition` and quadratic-module classification; ConcreteFusionCategories §§2.1–2.2, 3.1–3.2; BraidedFusionAndModularData §§3.1, 4.1; PivotalSpherical §6.3 for the complex Gauss-sum comparison.
+*Needs:* §§2.1–2.2, 3.1; FiniteQuadraticModuleWittTheory §§1.1, 2.1–2.2; `TauCeti.FiniteQuadraticModule`, `TauCeti.FiniteQuadraticModule.IsMetabolic`, `TauCeti.FiniteQuadraticModule.primaryDecomposition` and quadratic-module classification; ConcreteFusionCategories §§2.1–2.2, 3.1–3.2; BraidedFusionAndModularData §§3.1, 4.1; PivotalSpherical §6.3 for the complex Gauss-sum comparison.
 
 **Check.** The semion form on ℤ/2 with q(1)=i has Witt order 8. It is not a centre, since a Lagrangian algebra would have FP dimension √2.
 
@@ -117,14 +117,14 @@ Source: EGNO §8.27.3; DGNO Theorem 5.9, Proposition 5.14, Corollary 5.15 and §
 
 ## Scope and ownership
 
-This roadmap owns categorical Witt equivalence, anisotropic representatives, braided cores and the finite-quadratic-module Witt quotient and categorical comparison of §3.2. Its carriers and primary classification are the native Tau Ceti ones. IntegralLattices names the future standalone successor FiniteQuadraticModuleWittTheory: the Gauss-sign homomorphism to ℤ/8 and the equivalence between trivial Witt class and existence of a Lagrangian subgroup remain in that successor’s charter. They are not prerequisites or implementation targets of this roadmap. FusionArithmeticAndLifting owns group-theoretical recognition. FusionExtensionsAndBrauerPicard owns Brauer–Picard and G-extension obstruction theory. Physical anyon models and general braid-image finiteness conjectures are outside these targets.
+This roadmap owns categorical Witt equivalence, anisotropic representatives, braided cores and the categorical comparison of §3.2. FiniteQuadraticModuleWittTheory owns the arithmetic quotient, isotropic reduction, prime-primary Witt relations, Gauss-sign homomorphism and trivial-class/Lagrangian theorem; §3.2 consumes its quotient and metric-group dictionary. Native quadratic carriers and classification remain in Tau Ceti. This implements the successor boundary named by IntegralLattices, with no reverse categorical dependency. FusionArithmeticAndLifting owns group-theoretical recognition. FusionExtensionsAndBrauerPicard owns Brauer–Picard and G-extension obstruction theory. Physical anyon models and general braid-image finiteness conjectures are outside these targets.
 
 
 ## Exact supplier contracts
 
 ### From Mathlib and Tau Ceti
 
-Use `CategoryTheory.MonObj` and `CategoryTheory.IsCommMonObj` for algebra objects; §0.1 constructs separability and general-field local right modules. `TauCeti.FiniteQuadraticModule`, `TauCeti.FiniteQuadraticModule.IsMetabolic`, `TauCeti.FiniteQuadraticModule.primaryDecomposition` and finite quadratic-module classification (the carriers used by IntegralLattices milestones 1G/1H) supply the pointed arithmetic side. §3.2 constructs its Witt quotient and comparison with metric categories, not another quadratic-module classification.
+Use `CategoryTheory.MonObj` and `CategoryTheory.IsCommMonObj` for algebra objects; §0.1 constructs separability and general-field local right modules. `TauCeti.FiniteQuadraticModule`, `TauCeti.FiniteQuadraticModule.IsMetabolic`, `TauCeti.FiniteQuadraticModule.primaryDecomposition` and finite quadratic-module classification (the carriers used by IntegralLattices milestones 1G/1H) supply the pointed arithmetic side. FiniteQuadraticModuleWittTheory constructs their arithmetic Witt quotient and metric-group dictionary. Section 3.2 here constructs the categorical homomorphism and Ising comparisons, not another quotient or quadratic-module classification.
 
 ### From FiniteTensorAndExactModuleCategories, TensorMoritaAndCentres and TensorGroupActionsAndEquivariantization
 
