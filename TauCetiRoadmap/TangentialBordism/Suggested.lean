@@ -64,7 +64,13 @@ The other headline theorems are not statable at the pins:
   no `KO` spectrum;
 - the unoriented/oriented projective-transfer image theorems (B6.5): there are no geometric
   bordism groups or associated-family transfer maps;
-- the Cayley-plane theorems (B3.6–B3.9): the compact Albert algebra is not at the pins.
+- the Cayley-plane theorems on OP² as a smooth manifold, B3.6's charts, B3.7's diffeomorphism
+  `F₄/Spin(9) ≃ OP²` and B3.8's normal Bott comparison: the pins have the compact Albert algebra
+  `TauCeti.CompactAlbertAlgebra ℝ` with its trace form, its Jordan product and its diagonal
+  idempotents, but no smooth structure on its trace-one idempotents, which B3.6's charts
+  construct;
+- B3.8's sign witness, which fixes `u` by `p₂ = 6u`, and B3.9's formula for `p(T HP^k)`: there
+  are no Pontryagin classes of real vector bundles.
 -/
 
 public section
