@@ -5,21 +5,19 @@ public import Mathlib
 /-!
 # Equivariant intersection theory and Picard groups of quotient stacks: target signatures
 
-The roadmap is `README.md`. This file states the roadmap's headline theorems against the pinned
-Mathlib, each with `sorry`, together with the definitions their statements need, all with real
-bodies on native carriers. The API around each target, the special cases and the Checks stay in
-the README.
-
-No theorem is stated: Tau Ceti proves those of Layer 0, and those of Layers 1–3 are not statable.
+The roadmap is `README.md`; this file is not the roadmap. It is where the roadmap's headline
+theorems that the pinned libraries do not prove would be stated against the pinned Mathlib and Tau
+Ceti, each with `sorry`. It states none: Tau Ceti proves those of Layer 0, which the README's
+`*In Tau Ceti:*` lines name, and those of Layers 1–3 are not statable at the pins. The API around
+each target, the special cases and the Checks stay in the README.
 
 Not statable at the pins, with the carrier each lacks:
 
 * 1.1–1.3 (the groupoid of `G`-linearised invertible sheaves, `Pic^G(X)`, the graded description
-  over `Spec A`, the exact sequences), 1.4 (`Pic [X/G] ≅ Pic^G(X)`, change of group, slices) and
-  1.5 (descent to the quotient by a finite group): they lack linearised invertible sheaves, which
-  rest on the actions of group spaces (SchemeAndStackFoundations §1.13), and `Stacks.QCoh` (§1.22)
-  on the quotient stack, the stack itself being Tau Ceti's `CategoryTheory.Over.actionQuotient`;
-  1.5 lacks in addition the quotient `X/G` of a projective scheme by a finite group (§1.17).
+  over `Spec A`, the exact sequences) and 1.4 (`Pic [X/G] ≅ Pic^G(X)`, change of group, slices):
+  they lack linearised invertible sheaves, which rest on the actions of group spaces
+  (SchemeAndStackFoundations §1.13), and `Stacks.QCoh` (§1.22) on the quotient stack, the stack
+  itself being Tau Ceti's `CategoryTheory.Over.actionQuotient`.
 * 2.1–2.3 (equivariant Chow groups, their operations, classifying spaces) and 2.4
   (`Pic^G(X) ≅ A¹_G(X)`): they lack, in addition, the mixed spaces `X ×^G U` and the equivariant
   Chow groups built from them on Tau Ceti's `TauCeti.AlgebraicGeometry.Chow.ChowGroup`, with the
