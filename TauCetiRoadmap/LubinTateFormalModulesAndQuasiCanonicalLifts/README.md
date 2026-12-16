@@ -1335,8 +1335,9 @@ finitely many variables `X = (X_1, …, X_n)`, let `τ_*f` be the tuple with `τ
 coefficients, `X^(q^i) = (X_1^(q^i), …, X_n^(q^i))`, and
 `D(f) = f − Σ_(i≥1) s_i·(τ_*^i f)(X^(q^i))`, a sum with finitely many terms in each degree. A
 system of `m` series in `m` variables over a commutative ring, without constant terms and with
-invertible linear part, has a unique two-sided substitution inverse over that ring; prove this
-first (for `m = 1` it is `PowerSeries.substInv`). Let `f` be an `m`-tuple in `m` variables with
+invertible linear part, has a unique two-sided substitution inverse over that ring
+(FormalLagrangeInversion §3.2, the formal inverse function theorem; for `m = 1` it is Mathlib's
+`PowerSeries.substInv`). Let `f` be an `m`-tuple in `m` variables with
 `D(f)` over `S` and `f(X) ≡ b_1·X` modulo degree two, `b_1` an `m × m` matrix invertible over `S`,
 and let `f^(−1)` be its substitution inverse over `Q`. Prove:
 
@@ -1383,8 +1384,8 @@ the proof of the lemma).
 - `g = X + X²/p` has `D(g)` with coefficient `1/p` at `X²`, since `p² > 2`; its law is not
   integral (§4.2, Checks).
 
-*Needs:* §§4.1–4.2; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.12; Mathlib
-`MvPowerSeries`, `MvPowerSeries.subst`, `PowerSeries.substInv`.
+*Needs:* §§4.1–4.2; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.12; FormalLagrangeInversion
+§3.2; Mathlib `MvPowerSeries`, `MvPowerSeries.subst`, `PowerSeries.substInv`.
 
 ### 4.2b The Dieudonné–Dwork lemma in several variables
 
@@ -1423,7 +1424,8 @@ and the quotient lies in `1 + p·O[[X]]`; conversely, if the quotient lies in `1
   `1 + (ζ − ζ^p)X_1^p` modulo `p` and degree `p + 1`, so it does not: the criterion with
   `σ = id` rejects an integral series.
 
-*Needs:* §4.2a; Mathlib `PowerSeries.exp`, `MvPowerSeries`, `MvPowerSeries.subst`, `PadicInt`.
+*Needs:* §4.2a; Mathlib `PowerSeries.exp`, `PowerSeries.log`, `PowerSeries.subst_exp_log`,
+`PowerSeries.subst_log_exp_sub_one`, `MvPowerSeries`, `MvPowerSeries.subst`, `PadicInt`.
 
 ### 4.3 The unramified Honda–Lubin–Tate comparison
 
@@ -1581,12 +1583,12 @@ Over `W(𝔽_(p²))` choose the Honda model of the Lubin–Tate module for `−p
 ### Dependencies
 
 §§0.1, 1.3; EllipticCurves Layers 1 and 3; ModularCurves §§7C, 7E;
-RamificationOfCompleteDiscretelyValuedFields §4a.3;
+RamificationOfCompleteDiscretelyValuedFields §4a.3; FormalLagrangeInversion §3.2;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.1, R07.1.7, R07.1.12–R07.1.15, R07.2.8; Tau
 Ceti's elliptic formal group, its multiplication series `FormalGroup.zsmulSeries`, logarithm,
 homomorphisms and strict isomorphisms; Mathlib `WittVector`, `GaloisField`, Weierstrass curves,
 `MvPowerSeries` with its substitution, `PowerSeries.substInv`, `PowerSeries.exp`,
-`PowerSeries.derivative` and `PadicInt`.
+`PowerSeries.log`, `PowerSeries.derivative` and `PadicInt`.
 
 ## Layer 5: Lattice kernels and integral quotient isogenies
 
@@ -2538,6 +2540,9 @@ correction of traces between differently indexed generators and the trace-compat
   Layers 0–1 and Tau Ceti. The maximal unramified extension `K^ur` and arithmetic Frobenius:
   LocalFieldsRamification Layer 2. Its completion `K̂^ur`, with `G_(K̂^ur) ≅ I_K`:
   RamificationOfCompleteDiscretelyValuedFields §4a.3.
+- The formal inverse function theorem for `m` series in `m` variables over a commutative ring,
+  without constant terms and with invertible Jacobian at `0`: FormalLagrangeInversion §3.2; §4.2a
+  uses it for the substitution inverse of its tuples.
 
 ## Exact supplier contracts
 
@@ -2556,7 +2561,10 @@ correction of traces between differently indexed generators and the trace-compat
   constant term and invertible linear coefficient.
 - `MvPowerSeries`, `PowerSeries.exp`, `PowerSeries.derivative` and `PadicInt`: power series in
   several variables, the exponential series over `ℚ`-algebras, the formal derivative and the
-  `p`-adic integers (§§4.2a, 4.2b, 4.3a).
+  `p`-adic integers (§§4.2a, 4.2b, 4.3a). `PowerSeries.log`, the series `log(1 + X)` over
+  `ℚ`-algebras, with `PowerSeries.subst_exp_log` and `PowerSeries.subst_log_exp_sub_one`:
+  substituting `log(1 + X)` into `exp` gives `1 + X`, and substituting `exp(X) − 1` into
+  `log(1 + X)` gives `X` (§4.2b).
 - `PowerSeries.eval₂Hom` and `PowerSeries.comp_eval₂`: evaluation at an element with
   `PowerSeries.HasEval` in a complete separated linearly topologized ring, and its compatibility
   with continuous ring maps.
@@ -2807,6 +2815,15 @@ are assumed with the hypotheses stated there. Sections 2.5–2.6 use `K̂^ur` as
 Lubin–Tate modules of different uniformizers become isomorphic, §4.3a uses the integers of `K̂^ur`
 as the base of the standard formal `O_K`-modules, and §6.6 uses `F̂^ur` for Gross's formulation of
 the field of moduli.
+
+### From TauCetiRoadmap.FormalLagrangeInversion
+
+§3.2 supplies the formal inverse function theorem (`existsUnique_subst_inverse_iff`): over a
+commutative ring, `m` series in `m` variables with zero constant coefficients have a two-sided
+compositional inverse with zero constant coefficients, which is then unique, if and only if their
+Jacobian matrix at `0` is invertible; substitution is Mathlib's `MvPowerSeries.subst`. Section 4.2a
+uses the direction from an invertible Jacobian, over `Q`, for the substitution inverse `f^(−1)` of
+a tuple whose linear part `b_1` is invertible over `S`.
 
 ## References
 
