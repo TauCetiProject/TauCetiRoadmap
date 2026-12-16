@@ -171,7 +171,7 @@ theorem basedRing_complexification_isSemisimpleRing (B : BasedRingData ι A) :
 
 section CategoricalCharacters
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open TauCeti CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 variable (k : Type w') [Field k] [IsAlgClosed k] [CharZero k]
   (C : Type u) [Category.{v} C] [Abelian C] [MonoidalCategory C]
