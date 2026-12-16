@@ -1882,6 +1882,9 @@ Layers 3–5; GrothendieckEulerForms §3.7; Tau Ceti as named in the sections.
   pretriangulated envelopes, derived Morita theory and DG quotients of Layers 5–7.
 - [McKaySkewGroup](../McKaySkewGroup/README.md) §3.3 instantiates the relative quadratic duality of
   §11.1 at the base `k[Γ]`.
+- [TensorTriangularGeometryDictionary](../TensorTriangularGeometryDictionary/README.md) uses the
+  compact objects of §5.5 and their thickness (§5.6) in its compactly generated triangulated
+  categories (its §§5.1, 5.3 and 6.1), and states their generation as §6.4 does.
 
 ## Scope and ownership
 
@@ -2327,3 +2330,8 @@ quotients.
   American Mathematical Society 212, no. 996 (2011), Chapter 6 and Appendices A--B: conilpotent
   and nonconilpotent Koszul duality, second-kind derived categories, homogeneous Koszul duality,
   and DG bar--cobar duality.
+- Amnon Neeman, [“The connection between the K-theory localization theorem of Thomason, Trobaugh
+  and Yao and the smashing subcategories of Bousfield and
+  Ravenel,”](https://doi.org/10.24033/asens.1659) *Annales scientifiques de l'École Normale
+  Supérieure* 25 (1992), 547--566: Def 0.2, p. 548 (the compact objects form a thick subcategory,
+  §5.6).

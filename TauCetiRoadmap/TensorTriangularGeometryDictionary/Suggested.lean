@@ -57,12 +57,15 @@ Not statable at the pins:
 * Everything stated on the spectrum of the compact objects of a big category: the smashing and
   finite localizations of README §6.3, the Balmer–Favi support formula of README §7.1(iv),
   stratification (README §7.2), cohomological stratification (README §8.3) and cosupport (README
-  Layer 9). `Spc(T^c)` needs the tensor-triangulated structure on the full subcategory of compact
-  objects; Mathlib's `Functor.CommShift₂` has precomposition instances only, so the shift
-  commutation of the tensor product does not pass to a full subcategory at the pins. The
-  hypothesis "rigidly-compactly generated" also asks the internal hom to be exact in each
-  variable, which needs a shift commutation of the internal-hom bifunctor compatible with that of
-  the tensor product through the adjunction; the pins have none.
+  Layer 9). `Spc` itself applies to Mathlib's `ObjectProperty.FullSubcategory` of a property with
+  `ObjectProperty.IsTriangulated` and `ObjectProperty.IsMonoidal` instances, but the pins have
+  neither instance for the compact objects (their thickness is DGAInfinity §5.6, their closure
+  under ⊗ README §6.1(iii)), and they have none of the notions these statements are written in:
+  compactly and rigidly-compactly generated categories (README §§5.1, 6.1), Thomason subsets of a
+  spectral space, the finite localizations at Thomason subsets with their idempotent triangles,
+  whose existence is itself a theorem (README §§5.3, 6.3), and the Balmer–Favi idempotents and
+  support built from them (README §7.1). Stating these theorems would mean encoding those layers
+  here.
 * The ring actions of README Layer 8: they take values in the graded centre `Z*(T)` of a
   triangulated category (LocalizationOfDGCategories §0.3), which the pins do not have.
 -/
