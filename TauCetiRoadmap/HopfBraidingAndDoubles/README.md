@@ -1027,6 +1027,410 @@ L₉ theorem, other α cases, independent rank reduction, corrected complete
 33-group filter and finite-list S-separation retain their full scope and
 remain open obligations.
 
+### The α=4 source subtable with solvable socle
+
+[VLsocle86, Theorem 4, printed pp. 92–95] supplies a necessary list
+under α(G)=4 and S(G) solvable. Derive its bounded constructions for
+k(G)≤9, prove the displayed presentations/actions and socles, and
+provide exhaustive conjugacy classes and centralizer isomorphisms.
+The source's class-number r is written k below, separate from our
+double rank r. All bounded class-centralizer tables are derived
+roadmap targets, not tables claimed to be printed or proved in Lean.
+The odd-order auxiliary H has elementary abelian Sylow subgroups.
+
+#### Cases (a),(b): no bounded nontrivial-H entry
+
+(a) is C2^2 x Dih(H). Write W=<y1,y2>=C2^2 and let y3 be the
+inversion involution. All three yi commute and have order 2.
+They satisfy y1 h y1^-1=y2 h y2^-1=h and y3 h y3^-1=h^-1.
+Use the ordinary finite abelian presentation for H. For nontrivial
+odd H the socle is W x H, and the complete class families are:
+
+- Four central singleton classes w, w in W: centralizer G.
+- Pairs {wh,wh^-1}, h nonidentity, each inverse pair counted once:
+  2(h0-1) classes, where h0=|H|; centralizer W x H, order 4h0.
+- Four outside classes wHy3, represented by wy3:
+  centralizer W x <y3>=C2^3, order and class number 8.
+
+(b) is C2 x B(H), where B(H)=H semidirect C4 with inversion action.
+Its presentation adds commuting generators z1,z2 of orders 4,2
+with z1 h z1^-1=h^-1 and z2 h z2^-1=h. The socle is
+H x <z1^2,z2>. There are four central classes represented by
+z1^(2j) z2^l, 2(h0-1) inverse-pair classes represented by
+h z1^(2j) z2^l with centralizer H x C2^2, and four outside classes
+Hz1 z2^l and Hz1^3 z2^l. Each outside centralizer is
+<z1,z2>=C4 x C2, order and class number 8.
+
+Both cases have k=2h0+6 and
+r=4k+2(h0-1)(4h0)+4*8=8h0^2+56. Nontrivial H has h0≥3,
+so k>=12: neither supplies a k≤9 entry. The H=1 specialization
+in (a) is C2^3, whose socle is the whole group and α=0, so
+it is excluded. The H=1 specialization in (b) is C4 x C2,
+the already abelian case (g), and must not be counted again.
+The class-family assertions above are for nontrivial H.
+
+#### Case (c): t=0 is permitted, but not the trivial kernel
+
+The source gives
+G=(C2 x (C2^2)^t x E) semidirect C3,
+t≥0, E=1 or H, (t,E)!=(0,1). A central generator z of order 2
+is fixed. With generator g of order 3, each F2 block has action
+x_i maps to y_i, y_i maps to x_i y_i; E has the fixed-point-free
+C3 action of Theorem 2(a). Put K=(C2^2)^t x E and h0=|K|.
+Then G=C2 x (K semidirect C3), and the socle is C2 x K.
+
+The class formula is k=2(3+(h0-1)/3); k≤9 gives h0≤11/2.
+If t=0 and E is nontrivial odd H, the smallest eligible C3-action
+kernel has order 7 (odd p=1 mod 3), or 25 for p=5; p=3 is
+excluded and other p=2 mod 3 need positive even dimension. Thus
+there is no bounded t=0 case. If t>=1, only t=1,E=1 fits.
+The excluded t=0,E=1 would give C6 with α=0. No t>0
+restriction is silently imposed on the source.
+
+The single bounded group is C2 x A4, order 24. A presentation is
+`<z,x,y,g | z^2=x^2=y^2=g^3=1, z central, xy=yx,
+gxg^-1=y, gyg^-1=xy>`.
+The socle is <z,x,y>=C2^3. Its exhaustive families are two central
+singletons 1,z with centralizer G; two nonidentity kernel orbits
+z^j{ x,y,xy } with centralizer <z,x,y>=C2^3; and four outside
+classes z^j K g^l, j=0,1 and l=1,2, with centralizer
+<z,g>=C6. Thus k=8 and r=2*8+2*8+4*6=56.
+In general r=4(h0^2+26)/3 follows from the product with C2.
+The bounded candidate fails r≤50.
+
+#### Case (d): the cyclic-kernel group of order 18
+
+The source explicitly gives C9 semidirect C2 by inversion:
+`<a,t | a^9=t^2=1, tat^-1=a^-1>`.
+Its socle is <a^3>=C3. Classes are the identity; inverse pairs
+{a^i,a^-i}, i=1,2,3,4; and the single outside-kernel class <a>t.
+Centralizers are respectively G, C9 for each pair, and <t>=C2.
+Consequently k=6 and r=6+4*9+2=44.
+Exactly the pairs i=1,2,4 and the reflection class lie outside the
+socle, so α=4. This is the dihedral group of order 18 with
+cyclic kernel C9; it is not the elementary-kernel C3^2 inversion
+group in α=1, despite equal order,k,r. Its order-nine elements
+distinguish it. It passes r≤50.
+
+#### Case (e): complement C5
+
+The source specifies a Frobenius group with kernel S(G) and
+complement C5. Write h0=|S(G)|. Since the socle is solvable,
+its Sylow groups are elementary abelian. Fixed-point-freeness
+excludes p=5; the dimension of each p-Sylow is a positive multiple
+of the multiplicative order of p modulo 5. This comes from the
+factor degrees of the fifth cyclotomic polynomial over Fp.
+There are (h0-1)/5 nonidentity kernel classes and four complement
+classes, giving k=5+(h0-1)/5 and h0≤21.
+
+For p=2 the minimum is 2^4=16; for p=3,7,13,17 the minimum
+orders already exceed 21; for p=19 the minimum is 19^2; p=11
+has degree one and minimum 11. Products of eligible factors exceed
+the bound. Thus only kernels C11 and C2^4 fit. H=1 would give
+C5 with α=0 and is not a Frobenius-kernel entry here.
+
+For C11 use `<a,g | a^11=g^5=1, gag^-1=a^3>`.
+The primitive fifth roots are 3,9,5,4 modulo 11; changing the
+complement generator identifies their actions. For C2^4 use
+commuting involutions x1,...,x4, g^5=1, with
+g x1 g^-1=x2, g x2 g^-1=x3, g x3 g^-1=x4,
+g x4 g^-1=x1 x2 x3 x4. The fifth cyclotomic polynomial is
+irreducible of degree four over F2, so the permitted action is
+unique. These kernels are irreducible modules and equal the socles.
+
+All classes and centralizers: identity with centralizer G;
+nonidentity kernel orbits of size 5 with centralizer the kernel;
+four outside classes K g^j, j=1,...,4, with centralizer C5.
+Fixed-point-freeness makes 1-g^j bijective and each coset one
+class. Hence r=k+((h0-1)/5)h0+20=(h0^2+124)/5.
+
+| Kernel | Order G | k | r | r≤50 |
+| --- | --- | --- | --- | --- |
+| C11 | 55 | 7 | 49 | yes |
+| C2^4 | 80 | 8 | 76 | no |
+
+#### Case (f): complement Q8 and exact two-dimensional modules
+
+The source specifies a Frobenius group with kernel S(G) and
+complement Q8. The kernel has odd order: the central involution
+cannot act fixed-point-freely on a nonzero F2-vector space.
+On every odd-characteristic kernel component that involution must
+act as -I. A one-dimensional representation cannot have this
+property, since it kills the Q8 commutator. Semisimplicity applies
+because the characteristic is coprime to 8.
+
+The nonidentity kernel orbits have size 8. The four nonidentity
+Q8 classes are its central involution and its three inverse pairs.
+They lift to four outside classes in G. Thus
+k=5+(h0-1)/8, and k≤9 implies h0≤33.
+Every occurring p-Sylow needs dimension at least two; the only
+possible odd prime powers are 3^2=9 and 5^2=25. Dimension three
+at p=3 is also excluded: all constituents with central involution
+-I have even dimension. The latter fact follows from the
+quaternion algebra argument below, independently of group counts.
+Products exceed 33. H=1 gives Q8 with α=3 and is excluded.
+
+Here are exact actions, avoiding a name inferred from order or rank.
+Write Q8=<u,v | u^4=1, v^2=u^2, vuv^-1=u^-1>. On Fp^2 take
+column-vector matrices
+A=[[0,1],[-1,0]] for u,
+and B=[[a,b],[b,-a]] for v, with (a,b)=(1,1) at p=3 and
+(a,b)=(2,0) at p=5. In both fields a^2+b^2=-1, so
+A^2=B^2=-I, AB=-BA, and these matrices give Q8 faithfully.
+Every nonidentity image either is -I or squares to -I; none has
+eigenvalue 1. Thus both actions are fixed-point-free.
+
+An explicit presentation for each G_p uses commuting x,y of order
+p and the Q8 generators above, with
+u x u^-1=y^-1, u y u^-1=x,
+v x v^-1=x^a y^b, v y v^-1=x^b y^-a.
+These relations specify K=Fp^2 additively, G_p=K semidirect Q8,
+not a presumed M9 or any other unqualified name.
+
+Bounded action uniqueness has the following concrete algebra
+argument to prove. A fixed-point-free module factors
+through the algebra with generators U,V satisfying
+U^2=V^2=-1 and UV=-VU. It is spanned by 1,U,V,UV.
+For p=3 or 5 the displayed matrices make I,A,B,AB independent:
+their trace pairing is diagonal with entries 2,-2,-2,-2.
+Thus this four-dimensional algebra is M2(Fp). Its simple module
+is uniquely Fp^2, and every module is a sum of such modules.
+This proves even dimension and, within h0≤33, one permitted
+two-dimensional module per eligible prime. The irreducible kernel
+is a minimal normal subgroup, so its socle is K. These are
+source-derived algebra targets, not completed native module-classification proofs.
+
+All classes and centralizers:
+
+- Identity: centralizer G_p.
+- Each orbit of a nonzero kernel vector under Q8, counted once:
+  centralizer K; (h0-1)/8 such classes.
+- The class K u^2: centralizer Q8 (class number 5).
+- Classes K{u,u^-1}, K{v,v^-1}, K{uv,(uv)^-1}:
+  centralizer respectively <u>,<v>,<uv>, each C4.
+
+Conjugation by K fills each coset by fixed-point-freeness, and
+quotient conjugation merges the inverse cosets. The centralizer
+of a complement element is its centralizer in Q8 because no
+nonzero kernel vector is fixed. Hence
+r=k+((h0-1)/8)h0+5+3*4=(h0^2+175)/8.
+
+| Kernel | Order G | k | r | r≤50 |
+| --- | --- | --- | --- | --- |
+| C3^2 | 72 | 6 | 32 | yes |
+| C5^2 | 200 | 8 | 100 | no |
+
+Both have exactly four outside-socle classes. No M9 identification
+is made: that symbol's definition in the separate source remains
+unqualified and cannot be deduced from these numerical invariants.
+
+#### Case (g), duplicates and independent-review gate
+
+C4 x C2 is the existing abelian entry with presentation
+`<s,z | s^4=z^2=1, sz=zs>`. Its socle is <s^2,z>=C2^2;
+it has eight singleton classes, all with centralizer G, so k=8,
+r=64 and α=4. Keep it once in the abelian table; case (b)
+at H=1 is this same entry. It fails r≤50.
+
+The derived bounded candidates are six nonabelian groups:
+C2 x A4 (24,8,56), cyclic-kernel D18 (18,6,44),
+C11 semidirect C5 (55,7,49), C2^4 semidirect C5 (80,8,76),
+C3^2 semidirect Q8 (72,6,32), C5^2 semidirect Q8 (200,8,100),
+where triples mean (order,k,r); plus the existing C4 x C2 remark.
+Different orders distinguish these seven entries. Exactly three
+of the six nonabelian candidates pass r≤50. Each constructed
+socle is abelian and thus satisfies the required solvability
+hypothesis. No conclusion about α=4 nonsolvable socles follows.
+
+
+The solvability hypothesis stays part of this subtable. Prove the stated
+module-degree exclusions, quaternion algebra comparison and exact
+class-centralizer descriptions. The complete L₉ theorem and its other
+α cases, independent rank reduction, corrected complete 33-group
+filter and finite-list S-separation remain open; native classification
+and connecting proofs are UNRUN.
+
+### Nonsolvable socles: the defect bound and PGL(2,7)
+
+[VLproperties86, Theorem 2 and Corollary, printed pp. 28–30] supplies
+a necessary reduction for the nonsolvable-socle part of L₉. Keep its
+minimal-normal-subgroup count, defect and outside-socle count distinct.
+Its defined PGL(2,7) case below is an additional explicit construction;
+precise interpretation of the remaining printed group label stays an
+obligation before this source can supply a complete L₉ interface.
+
+Use β(G)=number of minimal normal subgroups, k(G)=class number,
+α(G)=number of conjugacy classes outside S(G), and defect
+a=k(G)-β(G). These are three different counts. The source
+calls k(G) r(G); here r(G) instead denotes finite-double rank.
+In particular β is NOT a class number and the defect a is NOT
+α. Theorem 2 gives a>=1+3(β-1)+α when S(G) is
+nonsolvable. Its Corollary concerns the larger numerical scope
+S(G) nonsolvable and β=k-a with a≤8.
+
+If S(G) is nonsolvable and k≤9, then G is nontrivial and has at
+least one minimal normal subgroup: β≥1. Thus a=k-β<=8,
+so the Corollary applies. Also β<=k-1, since distinct minimal
+normal subgroups intersect trivially and each contains a distinct
+nonidentity conjugacy class; hence a>=1. This is a valid necessary
+reduction for the target, not an equivalence between k≤9 and
+the Corollary's hypotheses.
+
+#### Corollary scope and unresolved group-name comparison
+
+The printed p. 29 list is seven simple groups
+A7,A5,PSL(2,7),PSL(2,9),PSL(2,11),SL(2,8),PSL(2,13),
+together with S5,PGL(2,7),A5 x C2, and the printed symbol M9.
+SL(2,8) equals PSL(2,8), since the scalar center over F8 is
+trivial; the proof itself lists PSL(2,8). The seven simple groups
+already belong to the original simple subtable, and S5 to the
+preceding α=3 subtable; none is added again here.
+
+A5 x C2 has k=5*2=10, so is excluded by k≤9. It does satisfy
+the larger defect condition: its two minimal normal subgroups are
+A5 and C2, giving β=2 and a=8. This demonstrates why the
+Corollary's list must be filtered by actual k rather than copied
+unchanged into L₉.
+
+M9 has no qualified definition in this four-page primary. Printed
+p. 29 also uses it in the α=3 discussion. Do not identify it
+with M10, a Q8 semidirect product or any other group by numerical
+coincidence, and do not declare a cross-source contradiction.
+Its exact definition, model, class number and centralizers remain
+an isolated source-compatibility obligation. The seven simple
+groups and S5 can be matched with already owned tables; the
+undefined entry prevents claiming this subtable completes the
+nonsolvable-socle interface.
+
+#### The additional defined group: PGL(2,7)
+
+Use the actual model G=GL2(F7)/{cI | c in F7 nonzero}, with
+matrix multiplication and the scalar quotient. This defines the
+group independently of its order or class number. Its order is
+((7^2-1)(7^2-7))/(7-1)=2016/6=336.
+The determinant modulo squares is well-defined on G because
+scalar multiplication changes determinant by a square. Its
+kernel A is PSL2(F7), of index 2 and order 168. The primary
+proof on p. 30 identifies this simple socle and G=PGL(2,7).
+Simplicity of PSL2(F7) is a named group-theoretic input to prove
+or consume in the existing simple-group interface; it is not a
+native theorem established here.
+
+There is one minimal normal subgroup, A. Indeed A is normal
+simple; any normal subgroup N disjoint from A commutes with A
+because [N,A] is contained in N intersect A. The centralizer of
+A in G is trivial: A contains upper and lower unipotent matrices
+with off-diagonal entry 1. A projective centralizer of either
+unipotent actually commutes with its matrix lift, since its
+nonzero trace 2 forces the projective scalar factor to be 1.
+Commuting with both upper and lower unipotents forces the lift
+to be scalar. Hence no nontrivial minimal normal subgroup can
+be disjoint from A, and every minimal normal subgroup meeting
+A is A. Therefore β=1 and S(G)=A is nonsolvable.
+
+#### Explicit split and nonsplit models
+
+The split torus T_s consists of classes diag(c,1), c in F7 nonzero;
+it is C6, generated by D=diag(3,1). Its normalizer adds the swap
+matrix W=[[0,1],[1,0]], giving C6 semidirect C2 by inversion,
+the dihedral group D12 of order 12.
+
+For the nonsplit torus use F49=F7[theta]/(theta^2+1), since -1
+is a nonsquare in F7. Multiplication by eta=1+2theta in the
+basis 1,theta has matrix N=[[1,5],[2,1]]. Its norm is 5, a
+generator of F7 nonzero, so eta has order 48: for a divisor d
+of 48, d/gcd(d,8)=6 forces d=48. Thus eta generates F49
+nonzero and its class generates T_n=F49 nonzero/F7 nonzero,
+a cyclic group of order 8.
+
+The field Frobenius fixes 1 and negates theta, represented by
+F=diag(1,-1). Since eta^7=norm(eta)/eta, it acts on the
+quotient torus by inversion. Thus its normalizer is D16 of
+order 16, with actual presentation <N,F | N^8=F^2=1,
+FNF^-1=N^-1> in projective classes. The split normalizer has
+the analogous presentation <D,W | D^6=W^2=1, WDW^-1=D^-1>.
+
+#### Exhaustive conjugacy classes and centralizers
+
+Every invertible two-by-two matrix is scalar, nontrivial Jordan,
+split with two distinct eigenvalues, or nonsplit with irreducible
+characteristic polynomial. Taking the scalar quotient gives the
+following exhaustive projective types.
+
+1. Scalars give the identity.
+2. Nontrivial Jordan matrices give one unipotent class, represented
+   by U=[[1,1],[0,1]]. All nonzero Jordan off-diagonal entries are
+   conjugate by diagonal matrices. Its matrix centralizer has form
+   [[c,b],[0,c]], and its nonzero trace excludes extra projective
+   centralizers; quotienting scalars yields the additive F7 group C7.
+3. Split regular classes are classified by eigenvalue ratio c!=1
+   in F7 nonzero modulo inversion. The ratio classes are {2,4},
+   {3,5}, and {6}; choose diag(2,1),diag(3,1),diag(6,1).
+   Except c=-1, commuting projectively preserves the two eigenlines,
+   so the centralizer is T_s=C6. Swapping them centralizes a
+   projective class precisely when c=c^-1; for c=-1 the centralizer
+   is the entire normalizer D12.
+4. Nonsplit classes are parametrized by T_n minus identity modulo
+   inversion. With the generator N their exponent classes are
+   {1,7},{2,6},{3,5},{4}. Representatives are N,N^2,N^3,N^4.
+   A regular projective centralizer preserves the two conjugate
+   eigenlines, giving T_n=C8. Frobenius swaps those eigenlines
+   and centralizes precisely the involution N^4, whose centralizer
+   is D16. A projective conjugacy is determined by eigenvalue ratio
+   up to inversion; scalar rescaling and eigenline exchange account
+   for exactly these identifications and no others.
+
+The resulting full table is:
+
+| Representative | Centralizer | Centralizer order | Class size | k(C_G(x)) |
+| --- | --- | --- | --- | --- |
+| 1 | G=PGL2(7) | 336 | 1 | 9 |
+| U | C7 | 7 | 48 | 7 |
+| diag(2,1) | C6 | 6 | 56 | 6 |
+| diag(3,1) | C6 | 6 | 56 | 6 |
+| diag(6,1), split involution | D12 | 12 | 28 | 6 |
+| N | C8 | 8 | 42 | 8 |
+| N^2 | C8 | 8 | 42 | 8 |
+| N^3 | C8 | 8 | 42 | 8 |
+| N^4, nonsplit involution | D16 | 16 | 21 | 7 |
+
+The class sizes total 1+48+56+56+28+42+42+42+21=336.
+Together with the eigenratio classification this verifies k=9;
+the sum alone is a consistency check, not a replacement for the
+classification argument. For dihedral groups of order 2n with
+even n, the two central classes, n/2-1 rotation pairs and two
+reflection classes give k=n/2+3; hence k(D12)=6 and k(D16)=7.
+The other centralizers are cyclic, so their k is their order.
+
+#### Socle membership and finite-double rank
+
+Squares in F7 nonzero are {1,2,4}. The unipotent has determinant
+1. The split representatives have determinants 2,3,6, so only
+the first split regular class lies in A. The norm of eta is the
+nonsquare 5; thus N^j belongs to A exactly when j is even.
+The four classes outside A are diag(3,1),diag(6,1),N,N^3.
+Therefore α=4, agreeing with printed p. 30, while β=1,
+k=9 and the independent defect a=8.
+
+The explicit centralizer table gives
+r=9+7+2*6+6+3*8+7=65.
+Thus PGL2(7) is an additional defined k≤9 nonsolvable-socle
+entry, but fails the r≤50 filter. Excluding it from that rank
+filter does not remove the need for its full L₉ centralizer data.
+The primary states k and α; these centralizer models and
+r=65 are derived targets, not assertions that the paper printed
+or formally verified the table.
+
+
+Prove the defect reduction, projective matrix/field models, PSL simplicity
+input, torus normalizers, full eigenratio classification and exact
+centralizers in the owned group interface. The undefined M₉ source
+label and cross-source comparison remain open obligations; this subtable
+does not assert the complete nonsolvable-socle or L₉ theorem. The
+independent rank reduction, complete corrected 33-group filter and
+finite-list S-separation retain their full scope. Native validation
+is UNRUN.
+
 Separately prove the reduction `r(G)≤50 ⇒ k(G)≤9` used in [CGR] Theorem 2.
 Spell out its lower bounds on class numbers of groups with nontrivial
 center and the centralizer-order/class-equation argument from printed
@@ -1048,9 +1452,9 @@ classification → finite-list S separation. The generic order bound does
 not replace the explicit complete table. [Landauer] supplies the
 nonabelian simple subtable stated above; [VL85, VL86] are the general
 classification sources cited by [CGR, reference 35]. The abelian entries
-and their centralizers are stated above. The α=1, α=2, source-derived α=3 and nonabelian nilpotent
-subtables above specify their complete centralizer families and exact
-classification inputs from [VLsocle86, VLnil85]. The remaining nonsimple
+and their centralizers are stated above. The α=1, α=2, source-derived α=3, α=4 with solvable socle,
+PGL(2,7) with nonsolvable socle and nonabelian nilpotent subtables specify their complete centralizer families and exact
+classification inputs from [VLsocle86, VLnil85, VLproperties86]. The remaining nonsimple
 nonabelian entries, presentations and centralizer isomorphisms are also
 required for the complete L₉ theorem. These subtables retain the full
 L₉ target and its independent rank-filtering and S-separation dependencies;
@@ -1201,7 +1605,24 @@ Verlinde under their hypotheses. TensorGroupActionsAndEquivariantization
   proof on pp. 91–92, supplies the bounded α=3 constructions, actions
   and class-number restrictions derived above; repeated S₅ and the
   existing D₈/Q₈ are counted once. Full classification-name comparisons
-  remain obligations. These statements are not cited as a complete L₉ table.
+  remain obligations. Theorem 4, printed pp. 92–95, supplies the
+  α=4 necessary constructions under solvable socle; its six bounded
+  nonabelian groups and existing C₄×C₂ remark are derived above.
+  The t≥0 boundary and stated actions are retained. These statements
+  are not cited as a complete L₉ table.
+- [VLproperties86] A. Vera López, *Dos propiedades relativas al problema
+  de la clasificación de los grupos finitos por el número de clases de
+  conjugación y el de normales minimales*, Revista de la Real Academia de
+  Ciencias Exactas Físicas y Naturales 80 (1–2) (1986), 27–30,
+  [primary article](https://dmle.icmat.es/pdf/RRACEFN_1986_80_01-02_04.pdf),
+  [bibliographic record](https://eudml.org/doc/42752).
+  Printed p. 27 defines β as the number of distinct minimal normal
+  subgroups; Theorem 2 and Corollary, printed pp. 28–30, concern the
+  defect k−β for nonsolvable socles. Printed p. 30 identifies PGL(2,7)
+  with k=9 and α=4; the projective matrix models, complete centralizer
+  table and r=65 above are derived targets. The printed M₉ label still
+  requires a precise model before using the corollary as a complete
+  L₉ input; it is not silently changed or matched by numerical data.
 - [VL85] A. Vera López and J. Vera López, *Classification of finite groups
   according to the number of conjugacy classes*, Israel J. Math. 51
   (1985), 305–338, [DOI 10.1007/BF02764723](https://doi.org/10.1007/BF02764723).
