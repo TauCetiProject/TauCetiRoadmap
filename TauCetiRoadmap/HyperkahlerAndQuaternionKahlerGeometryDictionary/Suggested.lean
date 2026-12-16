@@ -83,7 +83,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 /-- **§1.1. Hyperkähler structures.** Three smooth almost complex structures `J₁, J₂, J₃` on a
 smooth Riemannian manifold `(M, g)` form a hyperkähler structure when each is orthogonal for `g`,
 `J₁J₂ = J₃`, and each is parallel for the Levi-Civita connection of `g`, that is its covariant
-derivative as a section of `End(TM)` vanishes (CVZ24, Definition 1.1; Hit92 §2.1). By Tau Ceti's
+derivative as a section of `End(TM)` vanishes (CVZ24, Definition 1.1; Hit92 §1.1). By Tau Ceti's
 `TauCeti.SmoothAlmostComplexStructure.hom_eq_zero_iff_isClosed_and_nijenhuis_eq_zero`, for this
 metric and its Levi-Civita connection, each `J_a` then has closed Kähler form and vanishing
 Nijenhuis tensor, so each `(g, J_a)` is Kähler

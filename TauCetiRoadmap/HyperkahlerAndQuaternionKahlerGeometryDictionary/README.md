@@ -246,7 +246,7 @@ structures; Tau Ceti compact symplectic groups.
 Let (M, g) be a smooth Riemannian manifold, with Levi-Civita connection ∇ (Conventions). Define
 `IsHyperkahler`: three smooth almost complex structures I, J, K (J₁, J₂, J₃ in the formal
 statements) form a *hyperkähler structure* on (M, g) when each is g-orthogonal, IJ = K, and each is ∇-parallel (CVZ24,
-Definition 1.1, in dimension 4; Hit92 §2.1). The conditions on K follow from those on I and J and
+Definition 1.1, in dimension 4; Hit92 §1.1). The conditions on K follow from those on I and J and
 IJ = K (g(IJu, IJv) = g(Ju, Jv) = g(u, v), and ∇K = (∇I)J + I(∇J)); they are listed so that the
 three structures enter alike. By §0.1, dim M is then a multiple of 4. Equivalently
 (g, I), (g, J), (g, K) are Kähler in the sense of ComplexKahlerGeometry §6.1 and IJ = K: by Tau
