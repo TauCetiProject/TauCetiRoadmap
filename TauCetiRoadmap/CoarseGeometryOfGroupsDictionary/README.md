@@ -3,15 +3,15 @@
 **Summary.** Recent work on one-relator groups, cubulations, Anosov representations, strong
 convergence of representations, lamplighters, subgroups of hyperbolic groups, Coxeter groups,
 CAT(0) rigidity, mapping class groups, positivity and divisible convex sets states its theorems in
-the shared vocabulary of geometric group theory: quasi-isometries, word metrics and ends, cocompact
-and geometric actions, Gromov hyperbolic spaces and their boundaries, hyperbolic and relatively
-hyperbolic groups, convergence actions, and operators of finite propagation. This roadmap is a
-dictionary of those notions. It defines each one at the generality the papers use, with the
-elementary facts and examples that show the formal definition is the intended one. It proves no
-theorem of the papers. Spaces are arbitrary pseudometric spaces unless a statement says otherwise,
-groups carry no topology, and word metrics come from arbitrary generating families. The dynamical
-notions concern group actions on topological spaces, in the applications by homeomorphisms of a
-compact metrisable space with at least three points.
+the shared vocabulary of geometric group theory: quasi-isometries and coarse equivalences, word
+metrics and ends, cocompact and geometric actions, Gromov hyperbolic spaces and their boundaries,
+hyperbolic and relatively hyperbolic groups, convergence actions, and operators of finite
+propagation. This roadmap is a dictionary of those notions. It defines each one at the generality
+the papers use, with the elementary facts and examples that show the formal definition is the
+intended one. It proves no theorem of the papers. Spaces are arbitrary pseudometric spaces unless
+a statement says otherwise, groups carry no topology, and word metrics come from arbitrary
+generating families. The dynamical notions concern group actions on topological spaces, in the
+applications by homeomorphisms of a compact metrisable space with at least three points.
 
 The headline statements are these.
 
@@ -43,12 +43,12 @@ realisations of graphs with unit edges, which this roadmap does not build.
 HigherTeichmullerTheoryDictionary builds Anosov representations and convex cocompactness on the
 hyperbolic groups, boundaries and actions defined here.
 
-Below, Layer 1 treats coarse maps, quasi-geodesics, word metrics and ends; Layer 2 cocompact,
-cobounded, metrically proper and geometric actions; Layer 3 Gromov hyperbolic spaces, their
-boundaries and slim triangles; Layer 4 hyperbolic groups, quasiconvex subgroups and their
-boundaries; Layer 5 convergence actions, limit sets, conical and parabolic points and geometric
-finiteness; Layer 6 fine graphs and relative hyperbolicity; Layer 7 propagation and bounded
-geometry.
+Below, Layer 1 treats quasi-isometries, quasi-geodesics, word metrics, ends, bornologous maps,
+coarse embeddings and coarse equivalences; Layer 2 cocompact, cobounded, metrically proper and
+geometric actions; Layer 3 Gromov hyperbolic spaces, their boundaries and slim triangles; Layer 4
+hyperbolic groups, quasiconvex subgroups and their boundaries; Layer 5 convergence actions, limit
+sets, conical and parabolic points and geometric finiteness; Layer 6 fine graphs and relative
+hyperbolicity; Layer 7 propagation and uniformly locally finite spaces.
 
 ## Conventions
 
@@ -95,10 +95,11 @@ geometry.
   with `γ_n = 1`. Without the hypothesis this action would make `ℤ²` hyperbolic relative to the empty
   family, and `ℤ²` is not hyperbolic (4.1).
 - **Peripheral structures.** In Bowditch's definitions the peripheral subgroups form a set closed
-  under conjugation. A *family* of subgroups `(P_i)` stands for the set of all conjugates of its
-  members. Witness: in `A ∗ B` with `A`, `B` infinite, the conjugates of `A` are infinite vertex
+  under conjugation. A *family* of subgroups `(P_i)` has pairwise non-conjugate members and stands
+  for the set of all conjugates of its members, listing one member of each conjugacy class of that
+  set. Witness: in `A ∗ B` with `A`, `B` infinite, the conjugates of `A` are infinite vertex
   stabilisers of the Bass–Serre tree too, so the set `{A, B}` fails the definition while the family
-  `(A, B)` satisfies it (6.2).
+  `(A, B)` satisfies it, and the family `(A, A, B)` fails it (6.2).
 - **Matrix coefficients.** For a bounded operator `T` on `ℓ²(X; H)`, the coefficient `T_yx` is the
   operator `h ↦ (T(δ_x ⊗ h))(y)` on `H`, with `δ_x ⊗ h` Mathlib's `lp.single 2 x h`. SpW13 writes
   this coefficient as `e_yy T e_xx`. Propagation is `sup {d(x, y) : T_yx ≠ 0}` in `[0, ∞]`,
@@ -253,8 +254,9 @@ set of ends: compatible choices of a component of the complement of every finite
 `G` is one-ended if `e_S(G) = 1` for some finite generating set `S` (DK18, Definitions 9.3, 9.6
 and 9.8). DK18's number of ends `η` and its set of ends `ϵ` have the same cardinality when either
 is finite. Both are infinite otherwise, and `ENat.card` is then `⊤`. *Needs:* 1.4; Mathlib
-`SimpleGraph.end`, `SimpleGraph.ComponentCompl`, `ENat.card`; Tau Ceti
-`TauCeti.connected_mulCayley_iff`, `TauCeti.fintypeNeighborSetMulCayley`.
+`SimpleGraph.end`, `SimpleGraph.ComponentCompl`, `SimpleGraph.componentCompl_finite`,
+`SimpleGraph.end_componentCompl_infinite`, `nonempty_sections_of_finite_inverse_system`,
+`ENat.card`; Tau Ceti `TauCeti.connected_mulCayley_iff`, `TauCeti.fintypeNeighborSetMulCayley`.
 
 API, proved here:
 
@@ -264,37 +266,104 @@ API, proved here:
   and locally finite
   (`TauCeti.fintypeNeighborSetMulCayley`), so `SimpleGraph.nonempty_ends_of_infinite` applies.
   Both Mathlib facts are stated for vertex types in `Type`.
+- *Counting ends by components.* Let `Γ` be a connected locally finite simple graph on a vertex
+  type in `Type`. For a finite set `K` of vertices, `Γ` minus `K` has finitely many components
+  (Mathlib `SimpleGraph.componentCompl_finite`); let `n(K)` be the number of infinite ones. Then
+  `n` is monotone in `K`, and `ENat.card Γ.end` is the supremum of `n(K)` over all finite `K`,
+  hence over any family of finite sets in which every finite set is contained in a member, such as
+  balls about a vertex. Monotonicity: for `K ⊆ L` and an infinite component `C` of `Γ` minus `K`,
+  the set `C ∖ L` is infinite and is the union of the finitely many components of `Γ` minus `L`
+  that lie in `C`, so one of them is infinite, and different `C` give different ones. From ends to
+  components: an end chooses an infinite component for each `K` (Mathlib
+  `SimpleGraph.end_componentCompl_infinite`), and `m` distinct ends choose `m` distinct components
+  at the union of finite sets at which they pairwise differ, since the choices are compatible.
+  From components to ends: every infinite component `C` of `Γ` minus `K` carries an end, a section
+  of the inverse system that sends each finite `L ⊇ K` to the set of infinite components of `Γ`
+  minus `L` inside `C`, which is finite and nonempty (Mathlib
+  `nonempty_sections_of_finite_inverse_system`, as in Mathlib's proof of
+  `SimpleGraph.nonempty_ends_of_infinite`), and ends carried by different components differ.
 
 Cited, not proved here: `e_S(G)` does not depend on `S`, because the number of ends is a
 quasi-isometry invariant (DK18, Lemma 9.5 and Corollary 9.20, with 1.4). DK18's ends are those of
 the Cayley graph realised with unit edges as a locally compact space (DK18, Definitions 9.3, 9.6
-and 9.8), which neither library builds (4.1). The citation reaches `e_S(G)` through the
-identification of those ends with Mathlib's ends of the vertex graph, for a connected locally
-finite graph: the unions of the closed edges at finite sets of vertices are cofinal among the
-compact subsets of the realisation, and the complement of such a union has, apart from finitely
+and 9.8): Tau Ceti's ends of a topological space, `TauCeti.EndComponents`, of a realisation that
+neither library builds (4.1). The citation reaches `e_S(G)` through the identification of those
+ends with Mathlib's ends of the vertex graph, for a connected locally finite graph. The unions of
+the closed edges at the balls about a vertex form an increasing sequence of compact sets in which
+every compact subset of the realisation is contained in a member, so the ends of the realisation
+are the compatible choices of components of the complements of these unions
+(`TauCeti.endComponentsEquivSections`). The complement of such a union has, apart from finitely
 many open edges, which lie in no end, one component for each component of the vertex graph with
 those vertices and their neighbours removed.
 
 **Checks.**
 
 - Finite groups have `0` ends.
-- `ℤ` with `{1}` has `2` ends: removing `[−n, n]` leaves two infinite components.
+- `ℤ` with `{1}` has `2` ends, by counting ends by components: removing `[−n, n]` leaves two
+  infinite components.
 - `ℤ²` with the standard basis has `1` end: removing a box leaves a single infinite component.
 - The free group on a basis `{a, b}` has `⊤` ends. Removing the ball of radius `n` leaves
   `4·3^n` components, all infinite.
 
+### 1.6 Bornologous maps, coarse embeddings and coarse equivalences
+
+Let `X` and `Y` be pseudometric spaces. A map `f : X → Y` is *bornologous* if for every `R ≥ 0`
+there is `S` such that `d(x, x′) ≤ R` implies `d(f x, f x′) ≤ S`. It is a *coarse embedding* if it
+is bornologous and for every `S ≥ 0` there is `R` such that `d(f x, f x′) ≤ S` implies
+`d(x, x′) ≤ R`. It is a *coarse equivalence* if it is bornologous and has a bornologous coarse
+inverse `f̄ : Y → X`: `f̄ ∘ f` is close to the identity of `X` and `f ∘ f̄` to the identity of `Y`
+(1.1). `X` and `Y` are *coarsely equivalent* if there is a coarse equivalence `X → Y` (SpW13,
+Definition 1.1, where bornologous maps are called uniformly expansive; LV23, Definitions 2.4.1,
+2.4.5 and 2.4.6, where they are called controlled, with Examples 2.4.3 and 2.4.8 for metric
+spaces). *Needs:* 1.1, 1.2.
+
+API, proved here:
+
+- *Closeness and composition.* Composites of bornologous maps, of coarse embeddings and of coarse
+  equivalences are maps of the same kind, and a map close to one of these is one too. If
+  `f, g : T → X` are close and `φ : X → Y` is bornologous, then `φ ∘ f` and `φ ∘ g` are close. So
+  being coarsely equivalent is an equivalence relation.
+- *Quasi-isometries.* `(L, C)`-coarse Lipschitz maps are bornologous, with `S = LR + C`.
+  Quasi-isometric embeddings are coarse embeddings and quasi-isometries are coarse equivalences
+  (1.2).
+- *Control functions* (LV23, Example 2.4.8). `f` is a coarse embedding if and only if there are
+  nondecreasing `ρ₋, ρ₊ : [0, ∞) → [0, ∞)` with `ρ₋` unbounded and
+  `ρ₋(d(x, x′)) ≤ d(f x, f x′) ≤ ρ₊(d(x, x′))` for all `x, x′`. Route: take for `ρ₊(t)` the
+  supremum of `d(f x, f x′)` over `d(x, x′) ≤ t`, and for `ρ₋(t)` the smaller of `t` and the
+  infimum of `d(f x, f x′)` over `d(x, x′) ≥ t`, which is `t` when no pair is that far apart.
+- *The two forms* (LV23, Lemma 2.4.9). A map is a coarse equivalence if and only if it is a coarse
+  embedding with `D`-dense image for some `D`. Route: as for quasi-isometries (1.2), with coarse
+  inverse any choice of `f̄(y)` such that `d(f(f̄ y), y) ≤ D`.
+
+**Checks.**
+
+- `log(1 + |m − n|)` is a metric on `ℤ`, since `1 + a + b ≤ (1 + a)(1 + b)`. The identity from
+  `(ℤ, |m − n|)` to `(ℤ, log(1 + |m − n|))` is a coarse equivalence with the identity as coarse
+  inverse: `|m − n| ≤ R` gives `log(1 + |m − n|) ≤ log(1 + R)`, and `log(1 + |m − n|) ≤ R` gives
+  `|m − n| ≤ e^R − 1`. It is not a quasi-isometric embedding, because
+  `L⁻¹|m − n| − C ≤ log(1 + |m − n|)` fails for large `|m − n|`.
+- `t ↦ √t` on `[0, ∞)` is bornologous, since `|√s − √t| ≤ √|s − t|`, and preimages of bounded sets
+  are bounded. It is not a coarse embedding: `k²` and `(k + 1)²` are at distance `2k + 1`, and their
+  images at distance `1`.
+- `n ↦ (n, 0)` from `ℤ` to `ℤ²` with the `ℓ¹` word metric (1.4) is an isometric embedding, hence a
+  coarse embedding. It is not a coarse equivalence, since its image is `D`-dense for no `D`.
+- A nonempty bounded space is coarsely equivalent to a point (1.2). The empty space is coarsely
+  equivalent only to itself, since there is no map from a nonempty space to it.
+
 ### Examples
 
 The line `ℤ ⊂ ℝ`; `x + sin x` on `ℝ`; integer lattices with their `ℓ¹` word metrics; `ℤ` with the
-family `{2, 3}`; the Baumslag–Solitar group `BS(1, 2)`; the free group on two generators.
+family `{2, 3}`; the Baumslag–Solitar group `BS(1, 2)`; the free group on two generators; `ℤ` with
+the metric `log(1 + |m − n|)`; the square root on `[0, ∞)`.
 
 ### Dependencies
 
 1.1 uses Mathlib's pseudometric spaces. 1.2 uses 1.1. 1.3 uses 1.2 and Tau Ceti's geodesic
 segments. 1.4 uses 1.1, 1.2, Mathlib's generating families, word length, Cayley graphs and graph
 distance, and Tau Ceti's connectivity of Cayley graphs (GraphSymmetryAndCayleyGraphs 3.1); its
-Baumslag–Solitar Check uses 1.3. 1.5 uses 1.4, Mathlib's ends and Tau Ceti's local finiteness
-instance for Cayley graphs (`TauCeti.fintypeNeighborSetMulCayley`).
+Baumslag–Solitar Check uses 1.3. 1.5 uses 1.4, Mathlib's ends, their components and finite
+inverse systems, and Tau Ceti's local finiteness instance for Cayley graphs
+(`TauCeti.fintypeNeighborSetMulCayley`). 1.6 uses 1.1 and 1.2; its lattice Check uses 1.4.
 
 ## Layer 2: Cocompact and geometric actions
 
@@ -305,8 +374,15 @@ space (Mathlib `MulAction.orbitRel.Quotient G X`, with the quotient topology) is
 *cocompact* (`IsCocompactAction G X`) if `G · K = X` for some compact `K ⊆ X`. For an action on a
 pseudometric space it is *cobounded* (`IsCoboundedAction G X`) if `G · B = X` for some bounded
 `B ⊆ X` (DK18, §5.6, Exercise 5.39 and Lemma 5.40;
-DK18 phrases coboundedness with a ball `B(x, D)`). *Needs:* Mathlib
-`MulAction.orbitRel.Quotient`, `IsCompact`, `Bornology.IsBounded`, `ContinuousConstSMul`.
+DK18 phrases coboundedness with a ball `B(x, D)`). If `X` carries a CW structure, Mathlib's
+`Topology.CWComplex (Set.univ : Set X)`, the action is *cellular* if every `g` maps each open cell
+(`Topology.RelCWComplex.openCell`) onto an open cell. Since the open cells partition `X` and `g⁻¹`
+has the same property, `G` then permutes the open cells, and its *orbits of cells* are the orbits
+of this permutation. *Needs:* Mathlib `MulAction.orbitRel.Quotient`, `IsCompact`,
+`Bornology.IsBounded`, `ContinuousConstSMul`, `Topology.CWComplex`,
+`Topology.RelCWComplex.openCell`, `Topology.RelCWComplex.isCompact_closedCell`,
+`Topology.CWComplex.iUnion_openCell_eq_complex`,
+`Topology.CWComplex.cellFrontier_subset_finite_openCell`, `Topology.CWComplex.closed`.
 
 API, proved here:
 
@@ -315,9 +391,18 @@ API, proved here:
   5.40). The quotient map is open (Mathlib `isOpenMap_quotient_mk'_mul`), so the images of
   relatively compact open sets cover the compact quotient, and finitely many of them do.
 - If a `G`-invariant family of compact sets covers `X` and has finitely many `G`-orbits, the
-  action is cocompact. In particular, a cellular action on a CW complex (Mathlib
-  `Topology.CWComplex`) with finitely many orbits of cells is cocompact, because closed cells are
-  compact (`Topology.RelCWComplex.isCompact_closedCell`).
+  action is cocompact.
+- *Cellular actions.* A cellular action with finitely many orbits of cells is cocompact: the union
+  `K` of the closed cells of one cell from each orbit is compact
+  (`Topology.RelCWComplex.isCompact_closedCell`), and its translates contain every open cell, so
+  `G · K = X` (`Topology.CWComplex.iUnion_openCell_eq_complex`). Conversely, if `X` is Hausdorff, a
+  cocompact cellular action has finitely many orbits of cells; no local finiteness is assumed.
+  Route: a compact `K` meets only finitely many open cells. Choose one point of `K` in each open
+  cell that meets `K`. The frontier of a cell lies in finitely many open cells
+  (`Topology.CWComplex.cellFrontier_subset_finite_openCell`), so every set of chosen points meets
+  each closed cell in a finite set and is closed (`Topology.CWComplex.closed`). The chosen points
+  thus form a closed discrete subset of the compact `K`, which is finite. If `G · K = X`, every
+  open cell `e` contains a point `g·k` with `k ∈ K`, and `g⁻¹e` is an open cell meeting `K`.
 - On a proper pseudometric space, cocompact and cobounded agree. On a nonempty space, cobounded means
   `G · B(x, R) = X` for some `R`, for any one `x`, which is DK18's form.
 
@@ -327,6 +412,10 @@ API, proved here:
 - A trivial action is quotient-cocompact if and only if `X` is compact.
 - `ℤ` acting on `ℝ` with its CW structure (vertices `ℤ`, edges `[n, n + 1]`) has one orbit of
   vertices and one of edges.
+- For the trivial group the two directions for cellular actions say that a Hausdorff CW complex
+  is compact exactly when it has finitely many cells. So a wedge of infinitely many circles, with
+  one vertex and infinitely many edges, is not compact; it is not locally finite either, which the
+  converse does not need.
 - The empty space is cobounded with `B = ∅`. DK18's ball form excludes it.
 - Local compactness cannot be dropped. A countable dense subgroup `D` of the infinite-dimensional
   Hilbert space `ℓ²(ℕ)` (for instance, finitely supported rational sequences) acts by translation
@@ -394,14 +483,15 @@ API, proved here:
 
 ### Examples
 
-Translations of `ℝ`, `ℝ²` and `ℝⁿ`; trivial actions; the CW line; translations of a countable dense
-subgroup of `ℓ²(ℕ)`; groups acting on their word metrics; an infinite group with the discrete
-`{0, 1}` metric; two points at distance `0`.
+Translations of `ℝ`, `ℝ²` and `ℝⁿ`; trivial actions; the CW line; a wedge of infinitely many
+circles; translations of a countable dense subgroup of `ℓ²(ℕ)`; groups acting on their word
+metrics; an infinite group with the discrete `{0, 1}` metric; two points at distance `0`.
 
 ### Dependencies
 
-2.1 uses Mathlib's orbit spaces, open quotient maps and CW complexes. 2.2 uses 2.1 and Mathlib's
-isometric and properly discontinuous actions; its word-metric Check uses 1.4.
+2.1 uses Mathlib's orbit spaces, open quotient maps and CW complexes with their open and closed
+cells. 2.2 uses 2.1 and Mathlib's isometric and properly discontinuous actions; its word-metric
+Check uses 1.4.
 
 ## Layer 3: Gromov hyperbolic spaces and their boundaries
 
@@ -505,7 +595,7 @@ API, proved here:
   sequences (DK18, Exercise 11.102). This defines a map `∂_∞X → ∂X`.
 
 Cited, not proved here: for a proper geodesic Gromov hyperbolic space, this map is a bijection
-(DK18, Lemma 11.103) and extends to a homeomorphism of bordifications (DK18, Theorem 11.104).
+(DK18, Lemma 11.103). The visual boundary is a set here and carries no topology.
 
 **Checks.**
 
@@ -644,7 +734,15 @@ API, proved here:
   `h_(k−1)⁻¹ h_k` of `T`.
 
 Cited, not proved here: a quasiconvex subgroup of a hyperbolic group is hyperbolic (DK18, Remark
-11.128 with Theorem 11.50, through the quasi-isometric embedding above). In a hyperbolic group,
+11.128 with Theorem 11.50, through the quasi-isometric embedding above). The converse of finite
+generation holds in hyperbolic groups. Let `P` be a finite generating family of a hyperbolic group
+`G` and `H ≤ G` a subgroup with a finite generating set `T` such that the inclusion of `(H, d_T)`
+into `(G, d_P)` is a quasi-isometric embedding (1.2). Then `H` is quasiconvex for `P`: a geodesic
+word in `T` for `h ∈ H` gives a discrete quasi-geodesic (1.3) of `(G, d_P)` through points of `H`,
+consecutive ones at distance at most `max_{t ∈ T} |t|_P`, and the Morse lemma (DK18, Theorem
+11.40) puts every prefix product of a geodesic word in `P` for `h` within a distance of it that
+depends only on the constants. So a finitely generated subgroup of a hyperbolic group is
+quasiconvex exactly when its inclusion is a quasi-isometric embedding. In a hyperbolic group,
 quasiconvexity does not depend on the finite generating family `P`. DK18 does not state this; it is
 the standard consequence of the Morse lemma (DK18, Theorem 11.40), applied as in the proof of DK18,
 Theorem 11.49 to the identity of `G`, which is a quasi-isometry from `d_P` to `d_Q` (1.4).
@@ -668,18 +766,27 @@ Theorem 11.49 to the identity of `G`, which is a quasi-isometry from `d_P` to `d
 
 For a group `G` and a finite generating set `S` such that `(G, d_S)` is Gromov hyperbolic, the
 boundary is `∂_S G = ∂(G, d_S)` (3.2). `G` acts on it and on the bordification by
-homeomorphisms, induced by left multiplication (1.4, 3.2) (DK18, §11.15). DK18 defines the boundary
-of `G` as the visual boundary of a Cayley graph, realised with unit edges. That boundary agrees with
-`∂_S G`: the vertex set is isometrically embedded and `½`-dense in the realised graph, so the two
-sequential boundaries agree, and sequential and visual boundaries agree for proper geodesic
-hyperbolic spaces (DK18, Theorem 11.104, cited in 3.2). *Needs:* 3.2, 4.1, 1.4.
+homeomorphisms, induced by left multiplication (1.4, 3.2) (DK18, §11.15). *Needs:* 3.2, 4.1, 1.4.
 
-Cited, not proved here: for two such generating sets, the identity of `G` extends to a
-`G`-equivariant homeomorphism of boundaries (DK18, Theorem 11.108 and §11.15). For a nonelementary
-hyperbolic group, the action on the boundary is a uniform convergence action (DK18, Definition
-11.131 and Theorem 11.132, applied to the geometric action of `G` on a Cayley graph). Uniform is
-meant in DK18's sense: the quotient of the space of distinct triples by `G` is compact. BV25's
-"uniform", recorded in 5.4, means that every point is conical.
+DK18 defines the boundary of `G` as the visual boundary of a Cayley graph realised with unit edges,
+with a topology that DK18 puts on visual boundaries of proper geodesic hyperbolic spaces and that
+is not defined here. The statements cited below are read through `∂_S G`: the vertex set is
+isometrically embedded and `½`-dense in the realised graph, so the two sequential boundaries agree,
+and DK18, Theorem 11.104, identifies the visual and the sequential boundary of a proper geodesic
+hyperbolic space, topologies included.
+
+Cited, not proved here: a quasi-isometry `f : X → Y` between proper geodesic Gromov hyperbolic
+spaces induces a homeomorphism `∂X → ∂Y`, sending the class of `(x_n)` to the class of `(f x_n)`
+(DK18, Theorem 11.108). For two finite generating sets of a hyperbolic group `G`, the identity of
+`G` is such a quasi-isometry between the realised Cayley graphs (1.4), and the homeomorphism of
+boundaries it induces is `G`-equivariant (DK18, §11.15). For an orbit map of a geometric action of
+`G` on a proper geodesic hyperbolic space `X`, which is a quasi-isometry by the Švarc–Milnor lemma,
+the induced homeomorphism identifies `∂_S G` with `∂X`: for the fundamental group of a closed
+hyperbolic surface acting on the hyperbolic plane, with `∂ℍ²`. For a nonelementary hyperbolic
+group, the action on the boundary is a uniform convergence action (DK18, Definition 11.131 and
+Theorem 11.132, applied to the geometric action of `G` on a Cayley graph). Uniform is meant in
+DK18's sense: the quotient of the space of distinct triples by `G` is compact. BV25's "uniform",
+recorded in 5.4, means that every point is conical.
 
 **Checks.**
 
@@ -943,8 +1050,10 @@ Let `G` be a group and `𝒫` a set of subgroups.
     Gromov hyperbolic (3.1);
   - there are finitely many `G`-orbits of edges, and edge stabilisers are finite;
   - `𝒫` is exactly the set of infinite vertex stabilisers.
-- *Family form.* A family `(P_i)` of subgroups is hyperbolic relative if the set of all conjugates
-  of the `P_i` is.
+- *Family form.* `G` is hyperbolic relative to a family `(P_i)` of subgroups, in the graph or the
+  dynamical form, if the `P_i` are pairwise non-conjugate and `G` is hyperbolic relative, in that
+  form, to the set of all conjugates of the `P_i`. The family then lists one member of each
+  conjugacy class of that set.
 - *Dynamical form* (BV25, Definition 6.7, after Yaman). `G` admits a geometrically finite
   convergence action (5.4) on a compact metrisable space with at least three points whose
   peripheral subgroups form `𝒫`.
@@ -978,6 +1087,11 @@ Definition 6.7, statement (1), after Yaman). DK18, Definition 11.221, gives a fu
   infinite vertex stabilisers are the conjugates of `ℤ²` and of `ℤ`, so `(ℤ², ℤ)` is
   hyperbolic relative in the family form. The set `{ℤ², ℤ}` is not, because it is not closed under
   conjugation. This is the Bass–Serre tree of FreeGroupsAndLimitGroups 4.7 for a free product.
+- A family does not repeat a conjugacy class. For `ℤ² ∗ ℤ` and any `g`, the families
+  `(ℤ², ℤ², ℤ)` and `(ℤ², gℤ²g⁻¹, ℤ)` have the same set of conjugates as `(ℤ², ℤ)`, but `ℤ² ∗ ℤ`
+  is not hyperbolic relative to them in the family form, since their first two members are
+  conjugate. Without that clause it would be, while `P_1 ∩ hP_2h⁻¹` is the infinite group `ℤ²` for
+  `h = 1`, respectively `h = g⁻¹`.
 - Fineness cannot be dropped. Tau Ceti's coned-off Cayley graph `TauCeti.Group.conedOffCayleyGraph`
   of `ℤ²`, for the standard basis and the subgroup `H = ℤ × 0`, is connected. Its distance is
   within `2` of the difference of second coordinates, so it is Gromov hyperbolic. It has finitely
@@ -1007,16 +1121,21 @@ coned-off Cayley graphs.
 
 ## Layer 7: Finite propagation
 
-### 7.1 Propagation and bounded geometry
+### 7.1 Propagation and uniformly locally finite spaces
 
 Let `X` be a metric space, `H` a complex Hilbert space and `ℓ²(X; H)` Mathlib's
 `lp (fun _ : X => H) 2`. For `A ⊆ X`, `χ_A` is multiplication by the indicator of `A`. A bounded
 operator `T` has *propagation at most `R`* if `T_yx = 0` (Conventions) whenever `d(x, y) > R`. Its
 propagation `prop T ∈ [0, ∞]` is `sup {d(x, y) : T_yx ≠ 0}`, which is the least such `R`, and `T`
-has *finite propagation* when `prop T < ∞` (SpW13, Definitions 1.3 and 2.1). `X` has *bounded
-geometry* if for every `R ≥ 0` there is `N` such that every closed ball of radius `R` has at most
-`N` points (SpW13, Definition 1.2). *Needs:* Mathlib `lp`, `lp.single`, `lp.instInnerProductSpace`,
-`ContinuousLinearMap.adjoint`, `Set.indicator`.
+has *finite propagation* when `prop T < ∞` (SpW13, Definitions 1.3 and 2.1). `X` is *uniformly
+locally finite* if for every `R ≥ 0` there is `N` such that every closed ball of radius `R` has at
+most `N` points (MV25, Definition 2.1; SpW13, Definition 1.2, calls this bounded geometry).
+*Needs:* Mathlib `lp`, `lp.single`, `lp.instInnerProductSpace`, `ContinuousLinearMap.adjoint`,
+`Set.indicator`.
+
+The name "bounded geometry" is not used here, because sources differ on it: MV25, Remark 1.1, uses
+it for the spaces coarsely equivalent (1.6) to a uniformly locally finite one, such as `ℝ`, whose
+balls are infinite.
 
 API, proved here:
 
@@ -1038,8 +1157,11 @@ API, proved here:
   coefficients are nonzero.
 - The zero operator has propagation `0`. On a space of diameter `D`, every operator has
   propagation at most `D`.
-- `ℤⁿ` with the `ℓ¹` metric, and `(G, d_S)` for a finite generating set `S`, have bounded
-  geometry. An infinite set with the metric that is `1` off the diagonal does not.
+- `ℤⁿ` with the `ℓ¹` metric, and `(G, d_S)` for a finite generating set `S`, are uniformly locally
+  finite. An infinite set with the metric that is `1` off the diagonal is not.
+- `ℝ` is not uniformly locally finite, although it is coarsely equivalent to `ℤ`, which is: the
+  inclusion `ℤ ⊂ ℝ` is a quasi-isometry (1.2), hence a coarse equivalence (1.6). So uniform local
+  finiteness is not invariant under coarse equivalence.
 
 ### Examples
 
@@ -1049,7 +1171,7 @@ infinite discrete metric spaces.
 ### Dependencies
 
 7.1 uses Mathlib's `ℓ²` spaces, adjoints and indicators. Its Checks use OperatorAlgebraDynamics
-D2.BoundedSequenceTranslation and 1.4.
+D2.BoundedSequenceTranslation; 1.2, 1.4 and 1.6.
 
 ## Downstream consumers
 
@@ -1083,7 +1205,8 @@ and 3.2. Research roadmaps would use the following:
 | GLW26 | Theorem A, Corollary B | 1.2, 4.3 |
 | OS24 | Theorem 1.1 | 2.1 |
 | BV25 | Definition 6.7, Remark 6.8 | 5.1–5.4, 6.2 |
-| SpW13 | Definitions 1.2, 1.3, 2.1 | 7.1 |
+| SpW13 | Definitions 1.1, 1.2, 1.3, 2.1 | 1.6, 7.1 |
+| MV25 | Theorem A | 1.6, 7.1 |
 
 None of these supplies anything to this roadmap.
 
@@ -1093,21 +1216,28 @@ This roadmap owns the following:
 
 - close maps, coarse Lipschitz maps, quasi-isometric embeddings, coarse inverses and
   quasi-isometries, with the translation between their two forms;
+- bornologous maps, coarse embeddings and coarse equivalences of pseudometric spaces;
 - quasi-geodesics, continuous and discrete;
 - the word metric as a metric space, its identification with the Cayley-graph distance, the
   bi-Lipschitz change of finite generating families, and quasi-isometry of finitely generated
   groups;
-- the number of ends of a finitely generated group;
-- quotient-cocompact, cocompact, cobounded, metrically proper and geometric actions;
+- the number of ends of a finitely generated group, and its count by the infinite components left
+  by finite sets of vertices in a connected locally finite graph;
+- quotient-cocompact, cocompact, cobounded, metrically proper, geometric and cellular actions;
 - Gromov hyperbolicity in its Gromov-product form, its characterisation by the four-point
-  inequality, Rips hyperbolicity and their comparison;
-- the sequential Gromov boundary, the extended Gromov product, the Gromov bordification with its
-  topology, and the visual boundary;
+  inequality, slim geodesic triangles, Rips hyperbolicity and their comparison;
+- the sequential Gromov boundary, the extended Gromov product and the Gromov bordification with its
+  topology;
+- geodesic rays, their asymptoty and the visual boundary as a set, in every pseudometric space,
+  CAT(0) spaces included;
 - hyperbolic groups, quasiconvex subgroups and the boundary of a hyperbolic group;
 - convergence actions, the convergence property and limit sets, elliptic, parabolic and loxodromic
   elements, conical, parabolic and bounded parabolic points, and geometrically finite actions;
 - fine graphs and relatively hyperbolic groups in their graph, family and dynamical forms;
-- propagation of operators on `ℓ²(X; H)` and bounded geometry.
+- propagation of operators on `ℓ²(X; H)` and uniformly locally finite metric spaces.
+
+CATZeroSpaces leaves the boundary at infinity out (its Scope and ownership), so the visual boundary
+of a CAT(0) space is the one defined in 3.2.
 
 InjectiveMetricSpacesAndTightSpans states the four-point condition with a constant `δ′` as a
 predicate of its own (its Conventions and 4.5, in Lang's normalisation). This roadmap defines no
@@ -1121,7 +1251,10 @@ Stated elsewhere and used here, not restated:
 - generating families, word length and geodesic words: Mathlib `Group.Generators`,
   `Group.Generators.wordLength`, `Group.Generators.IsGeodesic`;
 - Cayley graphs, graph distance, cycles and ends: Mathlib `SimpleGraph.mulCayley`,
-  `SimpleGraph.dist`, `SimpleGraph.Walk.IsCycle`, `SimpleGraph.end`;
+  `SimpleGraph.dist`, `SimpleGraph.Walk.IsCycle`, `SimpleGraph.end`, with the finiteness of the
+  components outside a finite set (`SimpleGraph.componentCompl_finite`) and sections of finite
+  inverse systems (`nonempty_sections_of_finite_inverse_system`);
+- CW complexes and their cells: Mathlib `Topology.CWComplex`;
 - connectivity of Cayley graphs: Tau Ceti `TauCeti.connected_mulCayley_iff`
   (GraphSymmetryAndCayleyGraphs 3.1); their local finiteness: Tau Ceti
   `TauCeti.fintypeNeighborSetMulCayley`;
@@ -1137,6 +1270,10 @@ Stated elsewhere and used here, not restated:
 
 Compared, not consumed:
 
+- ends of a topological space, Tau Ceti `TauCeti.EndComponents`, which are DK18's ends of the
+  realised Cayley graph (1.5);
+- the case of one end of the count of ends by components, for the graphs of locally finite maps,
+  UniformInfinitePlanarTriangulation §1.4 (1.5);
 - the limit set of a Fuchsian group, Tau Ceti `Subgroup.limitSet` and FuchsianOrbifoldsPartII 0.1,
   whose definition uses orbits in the upper half-plane (5.1);
 - bandwidth on `ℓ²(ℤ)`, OperatorAlgebraDynamics D2.BoundedSequenceTranslation (7.1);
@@ -1156,6 +1293,7 @@ Not treated here:
   boundary extension of quasi-isometries, and quasi-isometric rigidity;
 - compactness of the Gromov bordification and the comparison of the visual and sequential
   boundaries;
+- topologies on the visual boundary, among them the cone topology of a CAT(0) space;
 - Stallings' theorem on ends, growth, coarse homology and cohomology, and Roe algebras with their
   K-theory;
 - Tukia's and Bowditch's characterisations of hyperbolic groups by uniform convergence actions,
@@ -1189,10 +1327,14 @@ Not treated here:
   multiplication), `SimpleGraph.mulCayley_adj'`, `SimpleGraph.mulCayley_insert_one`;
   `Combinatorics/SimpleGraph/Metric.lean`: `SimpleGraph.dist`;
   `Combinatorics/SimpleGraph/Paths.lean`: `SimpleGraph.Walk.IsCycle`;
-  `Combinatorics/SimpleGraph/Ends/Defs.lean`: `SimpleGraph.ComponentCompl`, `SimpleGraph.end`;
-  `Combinatorics/SimpleGraph/Ends/Properties.lean`: `SimpleGraph.nonempty_ends_of_infinite` and
+  `Combinatorics/SimpleGraph/Ends/Defs.lean`: `SimpleGraph.ComponentCompl`, `SimpleGraph.end`,
+  `SimpleGraph.componentCompl_finite` (finitely many components outside a finite set, for a
+  locally finite preconnected graph);
+  `Combinatorics/SimpleGraph/Ends/Properties.lean`: `SimpleGraph.nonempty_ends_of_infinite`,
+  `SimpleGraph.end_componentCompl_infinite` (the components an end chooses are infinite) and
   the unnamed instance `[Finite V] : IsEmpty G.end` (a graph on a finite vertex type has no ends),
-  both for vertex types in `Type`;
+  all for vertex types in `Type`; `CategoryTheory/CofilteredSystem.lean`:
+  `nonempty_sections_of_finite_inverse_system`;
   `Combinatorics/SimpleGraph/Finite.lean`: `SimpleGraph.LocallyFinite`;
   `SetTheory/Cardinal/Finite.lean`: `ENat.card`.
 - `Topology/Algebra/ConstMulAction.lean`: `ProperlyDiscontinuousSMul`, `ContinuousConstSMul`,
@@ -1216,7 +1358,10 @@ Not treated here:
   `OnePoint`; `Topology/Defs/Filter.lean`: `AccPt`; `Topology/Order.lean`:
   `TopologicalSpace.mkOfNhds`, `TopologicalSpace.nhds_mkOfNhds`;
   `Topology/CWComplex/Classical/Basic.lean`: `Topology.CWComplex`,
-  `Topology.RelCWComplex.isCompact_closedCell`.
+  `Topology.RelCWComplex.openCell`, `Topology.RelCWComplex.isCompact_closedCell`,
+  `Topology.CWComplex.iUnion_openCell_eq_complex`,
+  `Topology.CWComplex.cellFrontier_subset_finite_openCell`, `Topology.CWComplex.closed` (for a
+  Hausdorff ambient space).
 - `Analysis/Complex/UpperHalfPlane/Metric.lean`: `UpperHalfPlane.dist_eq`,
   `UpperHalfPlane.cosh_dist` (curvature `−1`).
 - `Analysis/Normed/Lp/lpSpace.lean`: `lp`, `lp.single`; `Analysis/InnerProductSpace/l2Space.lean`:
@@ -1231,6 +1376,9 @@ Not treated here:
   local finiteness instance `TauCeti.fintypeNeighborSetMulCayley` for the Cayley graph of a finite
   set.
 - `TauCeti/GroupTheory/ConedOffCayleyGraph.lean`: `TauCeti.Group.conedOffCayleyGraph`.
+- `TauCeti/Topology/Connected/Ends/Basic.lean`: `TauCeti.EndComponents` (ends of a topological
+  space), `TauCeti.endComponentsEquivSections` (along an increasing cofinal sequence of compact
+  sets, the ends are the compatible choices of components of the complements). Compared in 1.5.
 - `TauCeti/Analysis/Complex/Conformal/Poincare/MetricSpace.lean`: `TauCeti.PoincareDisc`;
   `Poincare/Geodesic.lean`: `TauCeti.PoincareDisc.radialGeodesic`,
   `TauCeti.PoincareDisc.isometry_radialGeodesic`; `Poincare/Topology.lean`:
@@ -1259,6 +1407,9 @@ Not treated here:
   Down Under (Canberra, 1996), de Gruyter (1999), 23–54; the author's preprint.
 - [SpW13] J. Špakula, R. Willett, *On rigidity of Roe algebras*, Adv. Math. 249 (2013), 289–310;
   arXiv:1110.1532v2.
+- [LV23] A. Leitner, F. Vigolo, *An invitation to coarse groups*, arXiv:2203.08591v3 (2023).
+- [MV25] D. Martínez, F. Vigolo, *C\*-rigidity of bounded geometry metric spaces*,
+  arXiv:2501.03128v1 (2025).
 - [BV25] P.-L. Blayac, G. Viaggi, *Divisible convex sets with properly embedded cones*, Publ. Math.
   IHÉS 141 (2025), 99–189; arXiv:2302.07177v1.
 - [Lin25] M. Linton, *One-relator hierarchies*, Duke Math. J. 174 (2025); arXiv:2202.11324v3.
