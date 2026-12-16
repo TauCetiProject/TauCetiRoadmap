@@ -25,10 +25,12 @@ test finite coresolutions and the correspondence on additive classes. Use
 for T1.3 and T4.1.
 
 T3.0a tests Rickard's criterion and the image of the regular module. T3.0b tests
-the existence criterion for bounded derived categories of finite modules. T3.3 specializes to a module.
+the existence criterion for bounded derived categories of finite modules.
+T3.3 specializes to a module.
 The formulas for the implementing bimodule and its inverse in T3.0c and T3.1–3
 require the derived bimodule tensor and comparison with ordinary left modules
-of DGAInfinity §5.1. The right DG module adjunction alone is underived.
+of DGAInfinity §5.1. T3.0c proves the K-flat tensor criterion for one-sided DG
+modules. The right DG module adjunction alone is underived.
 
 T3.0d tests the bounded factorization step once two realizations of the same
 tilting pair are given. Constructing its standard factor uses the bimodule
@@ -226,7 +228,8 @@ theorem boundedRickard_iff [IsNoetherianRing A] [IsNoetherianRing B]
     [HasDerivedCategory.{v} (FGModuleCat.{u} A)]
     [HasDerivedCategory.{w} (FGModuleCat.{u} B)]
     [HasDerivedCategory.{u} (ModuleCat.{u} A)] :
-    (∃ e : DerivedCategory.Bounded (FGModuleCat.{u} B) ≌ DerivedCategory.Bounded (FGModuleCat.{u} A),
+    (∃ e : DerivedCategory.Bounded (FGModuleCat.{u} B) ≌
+        DerivedCategory.Bounded (FGModuleCat.{u} A),
       ∃ _ : e.functor.CommShift ℤ, e.functor.IsTriangulated) ↔
     ∃ P : DerivedCategory (ModuleCat.{u} A), IsTiltingComplex P ∧
       Nonempty (Bᵐᵒᵖ ≃+* CategoryTheory.End P) := by
@@ -252,7 +255,8 @@ theorem factor_of_agreement_on_regular
     [IsNoetherianRing A] [IsNoetherianRing B]
     [HasDerivedCategory.{v} (FGModuleCat.{u} A)]
     [HasDerivedCategory.{w} (FGModuleCat.{u} B)]
-    (F G : DerivedCategory.Bounded (FGModuleCat.{u} B) ≌ DerivedCategory.Bounded (FGModuleCat.{u} A))
+    (F G : DerivedCategory.Bounded (FGModuleCat.{u} B) ≌
+      DerivedCategory.Bounded (FGModuleCat.{u} A))
     [F.functor.CommShift ℤ] [F.functor.IsTriangulated]
     [G.functor.CommShift ℤ] [G.functor.IsTriangulated]
     (e : F.functor.obj ((singleFunctor _ 0).obj (FGModuleCat.of B B)) ≅
@@ -400,11 +404,11 @@ theorem concentrationClass_eq_miyashitaExtClass
     (i : ℕ) : concentrationClass e.inverse (i : ℤ) = miyashitaExtClass T i := by
   sorry
 
-/-- T3.6. The source torsion pair of Brenner–Butler, including existence
-of the decomposing short exact sequence in finitely generated modules. -/
+/-- T3.6. Over a left Noetherian ring the Brenner–Butler source torsion pair
+and its decomposing short exact sequences restrict to finitely generated modules. -/
 theorem brennerButler_torsion
-    {R : Type u} [CommRing R] [IsArtinianRing R] [Algebra R A] [Module.Finite R A]
-    (T : FGModuleCat.{u} A) (hT : IsClassicalTilting T.obj) (hd : HasProjectiveDimensionLE T.obj 1) :
+    (T : FGModuleCat.{u} A) (hT : IsClassicalTilting T.obj)
+    (hd : HasProjectiveDimensionLE T.obj 1) :
     Abelian.TorsionTheory (miyashitaExtClass T 0) (miyashitaExtClass T 1) ∧
     ∀ M : FGModuleCat.{u} A, ∃ S : ShortComplex (FGModuleCat.{u} A), S.X₂ = M ∧
       S.ShortExact ∧ miyashitaExtClass T 0 S.X₁ ∧ miyashitaExtClass T 1 S.X₃ := by
