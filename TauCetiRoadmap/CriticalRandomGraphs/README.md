@@ -24,8 +24,10 @@ heights by n¹ᐟ³ and interpolate linearly. **Jointly in distribution** as n t
   excursions above the running minimum.
 
 In particular, at every fixed rank the size divided by n²ᐟ³ stays bounded above and away
-from zero with arbitrarily high probability. Norm convergence also controls the sum of
-squared sizes, which determines the mean size seen from a uniformly chosen vertex.
+from zero with arbitrarily high probability. Given a graph on n > 0 vertices, a uniform
+vertex sees a component of conditional mean size n⁻¹ ∑_C |C|², summed over components C.
+Dividing this random conditional mean by n¹ᐟ³ gives the squared norm of the rescaled
+sizes. It therefore converges in distribution to the sum of squared excursion lengths.
 
 BranchingProcessesAndRandomGraphs supplies single-component comparisons and total progeny
 laws. StochasticCalculus supplies Donsker's theorem. Tau Ceti's Brownian motion library
@@ -67,11 +69,13 @@ in Uₖ. Move current to processed and replace it in waiting by the discoveries.
 Our state is **before** choosing the next root. Choosing it takes no extra step
 ([C, §7.1, pp. 104–105, (7.1)], which records the stack after restart).
 
-Prove `exploration_state`. Up to and including n the sets are disjoint, processed has size k
-and waiting is empty exactly at 0 and at strict descending records of S. At k < n current
-exists uniquely. The number of other waiting vertices, `slots`, satisfies
+Prove `exploration_state`. For k ≤ n, processed and waiting are disjoint, processed has
+size k and waiting is empty exactly at 0 and at strict descending records of S. Current
+is a singleton for k < n. At k = n all vertices have been processed, so both waiting
+and current are empty. The number of other waiting vertices, `slots`, satisfies
 
-    Rₖ = Sₖ − min_{j≤k} Sⱼ,      |Uₖ| = n − k − 1 − Rₖ.
+    Rₖ = Sₖ − min_{j≤k} Sⱼ        (k ≤ n),
+    |Uₖ| = n − k − 1 − Rₖ         (k < n).
 
 Prove the state recurrences, monotonicity of processed and of the discovered set, and
 that every vertex is current exactly once. For the induction, if the waiting size is W
@@ -82,6 +86,7 @@ that sum is zero, and lowers the minimum by precisely one. Include n as a bounda
 
 **Check.** On the path 0–1–2, S is (0,0,0,−1). There is one block. Cutting at each
 return to the running minimum gives three. For the edgeless graph `Sₖ = −k` for k ≤ n.
+When n = 0 the initial state is already terminal, with no current vertex.
 
 ### 1.2 Components and surplus
 
@@ -386,11 +391,11 @@ The following route uses only deterministic-time properties of Brownian motion.
 
 1. Almost surely `B(t)/t → 0`, so the negative quadratic dominates and
    `(X(t+δ)−X(t))/t → −δ` for every δ > 0 on the same event. There is almost surely
-   no interval of nonincrease. On a rational compact interval divide into m equal
-   pieces. The drift is Lipschitz there, so each Gaussian increment with drift has
-   probability at most 3/4 of being nonpositive for all large m. Use independence and
-   a countable union. An interval on which the reflection vanishes would be one of
-   nonincrease.
+   no nondegenerate interval of nonincrease. Divide any compact interval with distinct
+   rational endpoints into m equal pieces. The drift is Lipschitz there, so each
+   Gaussian increment with drift has probability at most 3/4 of being nonpositive
+   for all large m. Use independence and a countable union. If the reflection vanished
+   throughout a nondegenerate interval, the path would be nonincreasing there.
 2. Almost surely the minimum on [0,q] is unique for each positive rational q. For
    rational 0 ≤ a < b ≤ q, the difference between the minima on [0,a] and [b,q]
    contains the independent nondegenerate Gaussian increment across (a,b), after
@@ -421,6 +426,8 @@ Prove `match_blocks` along every such sequence.
 - If scaled blocks converge to finite endpoints l < r, these bound an excursion of x.
   For every fixed λ the corresponding conditional means
   `pₙ ∑_{i in block} Rᵢ` converge to its area.
+- For every T ≥ 0 there is a finite U ≥ 0 such that eventually all blocks with
+  scaled start at most T have scaled end at most U.
 
 At the grid times the polygon's reflection equals `Rᵢ/h` by linearity between knots.
 At the two boundary times it vanishes and the raw polygon decreases by precisely 1/h
@@ -436,9 +443,10 @@ start. Its end is bounded as well. Choose a future time where x lies strictly be
 the minimum through the interior time. Compact convergence at nearby grid points
 forces a strict record by then. Any subsequential endpoint limit contains the interior
 time strictly inside, since both endpoints have zero reflection. Thus it is the desired
-excursion by the preceding argument. Include the same bounded-end conclusion uniformly
-over all blocks whose scaled starts lie in a fixed compact interval, using a drop below
-the minimum of that entire interval.
+excursion by the preceding argument. For the uniform bound choose a time after T
+where x drops strictly below the minimum on [0,T]. At a nearby grid point the polygon
+is eventually below every possible starting value through T, forcing all those blocks
+to end by that grid point. Any fixed U larger than the chosen time works.
 
 *Needs:* §1.1, §1.2, §2.4, §3.1, §3.2; Mathlib compactness and Riemann sums.
 
@@ -504,10 +512,13 @@ Work on the representation in §3.4. Prove convergence in probability there.
    path-dependent bounded interval by §3.3, and along a subsequence converges to an
    excursion at least as long as rank J−1. It must coincide with one of the first J.
    But disjoint blocks cannot both converge to the same positive interval. Strict
-   separation of the J limit lengths fixes their order. Apply this argument to
-   the indicator of an error **and** absence of the late-block event, then bounded
-   convergence. This gives convergence in probability at all fixed ranks, including
-   the means, without assuming eventual absence of late blocks almost surely.
+   separation of the J limit lengths fixes their order. For any ε > 0 let an error mean
+   a size or mean discrepancy of at least ε at one of the first J ranks. The indicator
+   of the intersection of the good limit event, an error and absence of the late-block
+   event tends almost surely to zero. Apply bounded convergence. Bound the remaining
+   error probability by the probability of the bad limit event plus that of the
+   late-block event, both arbitrarily small by step 1. This proves convergence in
+   probability without assuming almost sure eventual absence of late blocks.
 3. For any b > 0, the finite squared tail beyond the first K+1 terms exceeds b with
    probability at most `4/((T−λ)b)` eventually if `T²/K ≤ b/2`. First increase T,
    then K. The Brownian tail tends to zero almost surely by §3.4. Combine with

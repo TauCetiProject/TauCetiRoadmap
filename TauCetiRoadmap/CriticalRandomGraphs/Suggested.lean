@@ -71,12 +71,16 @@ def slots (G : SimpleGraph (Fin n)) (k : ℕ) : ℕ :=
 def boundary (G : SimpleGraph (Fin n)) (k : ℕ) : Prop :=
   k = 0 ∨ ∀ j < k, walk G k < walk G j
 
-/-- 1.1 Restart times, reflection and the untouched count. -/
+/-- 1.1 Restart times, reflection and the untouched count. The two sets are disjoint
+through the terminal state. The current vertex exists uniquely before that state. -/
 theorem exploration_state (G : SimpleGraph (Fin n)) (k : ℕ) (hk : k ≤ n) :
     (state G k).processed.card = k ∧
     ((state G k).waiting = ∅ ↔ boundary G k) ∧
     (slots G k : ℤ) = walk G k - ⨅ j : Fin (k + 1), walk G j ∧
-    (k < n → (unseen (state G k)).card + k + 1 + slots G k = n) := by
+    (k < n → (unseen (state G k)).card + k + 1 + slots G k = n) ∧
+    Disjoint (state G k).processed (state G k).waiting ∧
+    (k < n → (current (state G k)).card = 1) ∧
+    (k = n → (state G k).waiting = ∅ ∧ current (state G k) = ∅) := by
   sorry
 
 /-- Consecutive strict descending records, including the boundary at zero. -/
@@ -319,7 +323,8 @@ def meanMarks (lam : ℝ) (G : SimpleGraph (Fin n)) (b : ℕ × ℕ) : ℝ :=
   (criticalProb lam n : ℝ) * opportunities G b
 
 /-- 3.3 Matching in both directions along arbitrary subsequences. When a nondegenerate
-interval converges, its mean surplus tends to the area. -/
+interval converges, its mean surplus tends to the area. Blocks starting by any fixed
+scaled time have uniformly bounded scaled ends for all sufficiently large indices. -/
 theorem match_blocks {j : ℕ → ℕ} (hj : Tendsto j atTop atTop)
     (G : ∀ m : ℕ, SimpleGraph (Fin (j m))) {x : PathSpace} (hx : Regular x)
     (hG : Tendsto (fun m ↦ polygon (G m)) atTop (𝓝 x)) (lam : ℝ) :
@@ -329,7 +334,9 @@ theorem match_blocks {j : ℕ → ℕ} (hj : Tendsto j atTop atTop)
     (∀ b : ℕ → ℕ × ℕ, (∀ᶠ m in atTop, b m ∈ blocks (G m)) →
       ∀ e : Ends, e.1 < e.2 → Tendsto (fun m ↦ scaled (j m) (b m)) atTop (𝓝 e) →
         IsExcursion x e ∧
-        Tendsto (fun m ↦ meanMarks lam (G m) (b m)) atTop (𝓝 (area x e))) := by
+        Tendsto (fun m ↦ meanMarks lam (G m) (b m)) atTop (𝓝 (area x e))) ∧
+    (∀ T : ℝ≥0, ∃ U : ℝ≥0, ∀ᶠ m : ℕ in atTop, ∀ b ∈ blocks (G m),
+      (scaled (j m) b).1 ≤ T → (scaled (j m) b).2 ≤ U) := by
   sorry
 
 /-- Ranked lengths as an unbundled sequence. -/
