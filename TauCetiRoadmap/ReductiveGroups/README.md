@@ -416,9 +416,12 @@ prove them equivalent** rather than committing.
   `TauCeti.Algebra.WeilRestriction.instSmooth` and
   `TauCeti.Algebra.WeilRestriction.instIsCocomm` make it smooth and commutative; and
   `TauCeti.Algebra.WeilRestriction.geometricallyConnectedCommHopfAlgProperty_multiplicativeGroup`
-  makes it geometrically connected when `A` is a field and `B` finite-dimensional. Neither
-  pseudo-reductivity nor the failure of reductivity of `Res_(K/k) 𝔾_m` for purely inseparable
-  `K/k` is proved there.
+  makes it geometrically connected when `A` is a field and `B` finite-dimensional.
+  `Algebra/AlgebraicGroup/MultiplicativeGroup/WeilRestriction/PseudoReductive.lean` proves
+  `Res_(K/k) 𝔾_m` pseudo-reductive for every finite extension of fields `K/k`
+  (`TauCeti.Algebra.WeilRestriction.pseudoReductive_multiplicativeGroup`) and not reductive for
+  `K/k` finite and purely inseparable with `[K:k] > 1`
+  (`TauCeti.Algebra.WeilRestriction.not_reductive_multiplicativeGroup_of_isPurelyInseparable`).
 - **Unipotent matrix groups: exponential, logarithm and contractibility.**
   `Algebra/AlgebraicGroup/GeneralLinear/Unipotent/` treats a closed subgroup `H ⊆ GLₙ` cut out by
   a Hopf ideal `I` over a commutative `ℚ`-algebra `R`, with no smoothness, connectedness or
@@ -2684,8 +2687,8 @@ pp. 398–400). For a smooth connected `G` over a perfect field, prove `R(G)_k̄
 that `G/R(G)`, with its represented quotient map, is semisimple (Milne, Propositions
 19.1–19.2, pp. 397–398), by base change to `k̄` and the pinned
 `TauCeti.FiniteTypeCommHopfAlgCat.semisimple_coinvariants_solvableRadical`, as Layer 5 does for
-`R_u`. Prove that over a perfect field the radical is `(Z(G)_red)°`, and over an arbitrary
-field the descent of the geometric central torus. Prove that descent, rather than assuming
+`R_u`. Prove that for a reductive `G` over a perfect field the radical is `(Z(G)_red)°`, and
+over an arbitrary field the descent of the geometric central torus. Prove that descent, rather than assuming
 reduction over an imperfect field commutes with base change (Milne, §19.b, p. 400, and
 Corollary 17.62(b)–(c), pp. 372–373). Prove that `G = R(G)·G_der`, the multiplication map
 `R(G) × G_der → G` being a central isogeny, and that `Z(G)` is of multiplicative
@@ -3746,7 +3749,8 @@ right action of `H` that commute, Mathlib's `MulAction G X` and `MulAction Hᵐ�
 by the orbits of the action `h ⋆ (x, y) = (x·h⁻¹, h·y)` of `H`, where `H` acts on a type synonym
 of `X` by `h ⋆ x = x·h⁻¹` (the right action composed with Mathlib's `MulEquiv.inv'`, through
 `MulAction.compHom`) and on `Y` by its left action; it identifies `(x·h, y)` with `(x, h·y)`
-(`TauCeti.BalancedProduct.mk_eq_mk_iff`), and `G` acts on it through `X` and `K` through `Y`.
+(`TauCeti.BalancedProduct.mk_eq_mk_iff`), and `G` acts on it through `X` and `K` through `Y`;
+prove that these two actions are well defined on the classes and commute.
 
 For each `x∈S(L,M)^F`, prove the source piece bijection, with exact map and actions:
 
@@ -5823,7 +5827,9 @@ perfect field), `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentR
 and `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalBaseChangeIso` (the k-unipotent radical
 and its base-change isomorphism, along every separable algebraic extension),
 `TauCeti.pseudoReductiveCommHopfAlgProperty.baseChange_iff` (pseudo-reductivity is preserved
-and reflected by every separable algebraic extension).
+and reflected by every separable algebraic extension) and
+`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_baseChange_le` (for every
+extension K/k, `R_(u,k)(G)_K` is contained in the K-unipotent radical of `G_K`).
 
 For every nontrivial finite purely inseparable extension K/k, take `Res_(K/k) 𝔾_m` to be the
 pinned Weil restriction of the multiplicative group, with points
@@ -5850,6 +5856,11 @@ compatibility of the `k`-split unipotent radical with separable extensions; Conr
 separable-extension compatibility of `R_(u,k)`; Milne, 6.47 and 6.48, p. 136, for a
 pseudo-reductive group that is not reductive and whose geometric unipotent radical is not
 defined over `k`.)
+
+*In Tau Ceti:* `TauCeti.Algebra.WeilRestriction.pseudoReductive_multiplicativeGroup`
+(`Res_(K/k) 𝔾_m` is pseudo-reductive for every finite extension K/k) and
+`TauCeti.Algebra.WeilRestriction.not_reductive_multiplicativeGroup_of_isPurelyInseparable` (it is
+not reductive for K/k finite and purely inseparable with `[K:k] > 1`).
 
 *Needs:* the pinned pseudo-reductive theory
 and Weil restriction of `𝔾_m`; Layer 5's radical comparison; Layer 0's Hopf dictionary.
