@@ -836,6 +836,197 @@ r≤50⇒k≤9 reduction, corrected complete 33-group filtering and
 finite-list S-separation remain open obligations. Native
 validation of these classification and connecting proofs is UNRUN.
 
+### Source-derived nonsimple α=3 subtable
+
+[VLsocle86, Theorem 3(a)–(d), printed p. 90, with proof on pp. 91–92]
+supplies the following constructions. Derive the bounded subtable under
+k(G)≤9, prove each presentation and socle, and give exhaustive conjugacy
+classes and centralizer isomorphisms. These are primary-source-supported
+roadmap targets with explicit mathematical derivations, not completed
+Lean classification proofs. The source's r(G) means class number; k(G)
+and finite-double rank r(G) retain their separate conventions here.
+The odd-order auxiliary H has elementary abelian Sylow subgroups as in
+printed p. 87. Trivial-H boundaries are checked separately below.
+
+#### Case (a): central C3 times an inversion group
+
+The source presents (C3 x H) semidirect C2, where the involution fixes
+the first C3 and inverts H. Thus G=C3 x Dih(H). Its formula
+k=6+(3h-3)/2, h=|H|, gives h≤3 when k≤9. For nontrivial H of
+type (*) only H=C3 fits. The H=1 specialization would be C6 with
+socle C6 and α=0; it is excluded, although the numerical formula
+k=6 still holds there.
+
+The bounded nontrivial candidate is C3 x S3, order 18, with
+presentation
+`<a,z,t | a^3=z^3=t^2=1, za=az, zt=tz, tat^-1=a^-1>`.
+Its socle is <a,z>=C3 x C3. The exhaustive families are:
+
+- Three central singleton classes z^j, j=0,1,2: centralizer G.
+- Three pairs {z^j a,z^j a^-1}: centralizer <z,a>=C3 x C3.
+- Three outside classes z^j Ht, represented by z^j t:
+  centralizer <z,t>=C3 x C2=C6.
+
+Hence k=9 and r=3*9+3*9+3*6=72. For nontrivial general H the same
+product model has 3 central classes, 3(h-1)/2 inverse-pair classes
+with centralizer C3 x H, and 3 outside classes with centralizer C6.
+Thus r=3k+(3(h-1)/2)(3h)+18=(9h^2+63)/2. The sole bounded entry
+fails r≤50. The socle and exactly three outside classes follow from
+the normal prime-order lines in H and the inversion action.
+
+#### Case (b): only the trivial auxiliary factor fits
+
+The source uses (A5 x H) semidirect C2, with A5 extended to S5 and
+H inverted, and gives k=6+(5h-3)/2. The bound k≤9 implies
+h≤9/5. Every nontrivial H of type (*) has h≥3 and k>=12, so
+there are no bounded nontrivial-H entries.
+
+For the trivial auxiliary factor h=1, the source's condition
+A5<z> is S5 identifies S5, with k=7. This is already explicitly
+listed in case (d), so count it once. The initial type (*) notation
+must not silently authorize H=1 in every case: here the proof's E=1
+alternative and the explicit S5 entry qualify this identification.
+The bounded S5 centralizer table appears below; no centralizers for
+unbounded nontrivial-H case (b) are claimed by this packet.
+
+#### Case (c): Frobenius groups with complement C4
+
+Theorem 3(c), printed p. 90, requires every nonidentity complement
+element to act fixed-point-freely. At odd q=1 modulo 4 the Sylow
+action splits into eigenvalues i,-i with i^2=-1; at q=3 modulo 4,
+X^2+1 is irreducible and the Sylow dimension is even. The source's
+paired action is z^u=w, w^u=z^-1. No nonzero 2-Sylow kernel is
+possible: an order-two linear action in characteristic 2 has a
+nonzero fixed vector. The initial H notation already uses odd primes.
+
+The class formula k=4+(h-1)/4 gives h≤21. The eligible odd primes
+1 modulo 4 below the bound are 5,13,17, with only their first powers
+fitting. Among primes 3 modulo 4, only 3^2=9 fits; 7^2,11^2,19^2
+already exceed 21. Products of distinct eligible factors have minimum
+5*9=45. Thus precisely H=C5,C3^2,C13,C17 fit. The formal H=1 gives
+C4 with α=2 and is excluded. Nontrivial case (c) has k>=5.
+
+Choose left action T(v)=uvu^-1. For cyclic H use
+`<a,u | a^p=u^4=1, uau^-1=a^j>` with the following exact parameters:
+
+| H | p | j | j^2 modulo p | Order G | k | r |
+| --- | --- | --- | --- | --- | --- | --- |
+| C5 | 5 | 2 | -1 | 20 | 5 | 22 |
+| C13 | 13 | 5 | -1 | 52 | 7 | 58 |
+| C17 | 17 | 4 | -1 | 68 | 8 | 88 |
+
+The two fourth roots are inverse; u maps to u^-1 identifies the two
+actions. For H=C3^2 use
+`<x,y,u | x^3=y^3=u^4=1, xy=yx, uxu^-1=y, uyu^-1=x^-1>`.
+Here T^2=-1 on F3^2. The irreducible C4 representation with
+minimal polynomial X^2+1 is unique, and fixed-point-freeness excludes
+the linear characters, so this bounded action is unique up to kernel
+basis change and complement inversion. Its group has order 36,
+k=6 and r=36. These left actions compare with the source's right
+conjugation by inverting the complement generator as necessary.
+
+For each group the socle is H: its irreducible kernel summands are
+minimal normal subgroups. All classes and centralizers are:
+
+- Identity: centralizer G.
+- Each orbit {v,T(v),T^2(v),T^3(v)}, v nonidentity in H, counted
+  once: centralizer H; there are (h-1)/4 classes.
+- Three outside classes Hu,Hu^2,Hu^3, represented by u,u^2,u^3:
+  centralizer <u>=C4 in each case.
+
+The bijectivity of 1-T^j for j=1,2,3 makes each outside coset one
+class. Fixed-point-freeness excludes an outside element from a
+nonidentity kernel centralizer. Hence
+`r=k+((h-1)/4)h+12=(h^2+63)/4`.
+The rows (h,k,r) are (5,5,22),(9,6,36),(13,7,58),(17,8,88).
+Only the first two satisfy r≤50.
+
+#### Case (d): symmetric groups and existing nilpotent entries
+
+Theorem 3(d), printed p. 90, explicitly lists S5,S4,D8,Q8.
+The proof on pp. 91-92 identifies the A5 extension, derives S4
+in the quotient-S3 case and D8/Q8 in the order-four quotient case.
+The tables below are elementary cycle/presentation derivations,
+not centralizer tables printed by this source.
+
+For S4 use adjacent transpositions s1,s2,s3 with si^2=1,
+(s1s2)^3=(s2s3)^3=1 and (s1s3)^2=1. Its socle is the normal
+Klein four subgroup {1,(12)(34),(13)(24),(14)(23)}.
+
+| Representative | Centralizer type | Order | k(centralizer) |
+| --- | --- | --- | --- |
+| 1 | S4 | 24 | 5 |
+| (12) | C2 x C2 | 4 | 4 |
+| (12)(34) | D8 | 8 | 5 |
+| (123) | C3 | 3 | 3 |
+| (1234) | C4 | 4 | 4 |
+
+These five exhaustive cycle types give k(S4)=5 and
+r(S4)=5+4+5+3+4=21. Types 2,3,4 are exactly the three classes
+outside the socle.
+
+For S5 use adjacent generators s1,...,s4 with si^2=1,
+(si s(i+1))^3=1 for i=1,2,3 and (si sj)^2=1 for |i-j|>=2.
+Its socle is A5.
+
+| Representative | Centralizer type | Order | k(centralizer) |
+| --- | --- | --- | --- |
+| 1 | S5 | 120 | 7 |
+| (12) | C2 x S3 | 12 | 6 |
+| (12)(34) | D8 | 8 | 5 |
+| (123) | C3 x C2=C6 | 6 | 6 |
+| (123)(45) | C3 x C2=C6 | 6 | 6 |
+| (1234) | C4 | 4 | 4 |
+| (12345) | C5 | 5 | 5 |
+
+These seven exhaustive cycle partitions give k(S5)=7 and
+r(S5)=7+6+5+6+6+4+5=39. Exactly the odd types 2,3+2,4 lie
+outside A5, confirming α=3. This is the same S5 as case (b)
+at h=1; S4 is only case (d).
+
+D8 and Q8 are already owned by the nilpotent subtable and are
+remarks here, not new entries. For
+`D8=<a,t | a^4=t^2=1, tat^-1=a^-1>`, the socle is <a^2>=C2;
+classes are {1},{a^2},{a,a^-1},{t,a^2t},{at,a^3t}, with
+centralizers G,G,C4,C2 x C2,C2 x C2 respectively.
+For `Q8=<a,b | a^4=1, b^2=a^2, bab^-1=a^-1>`, the socle is
+<a^2>=C2; classes are {1},{a^2},{a,a^-1},{b,b^-1},
+{ab,(ab)^-1}, with centralizers G,G,<a>,<b>,<ab>, the last
+three C4. Both have k=5, r=5+5+4+4+4=22, and three outside
+classes. Their involution counts (five for D8, one for Q8) distinguish
+them despite equal k,r. These two entries remain in the existing nilpotent subtable once.
+
+#### Consolidation and classification boundary
+
+| Origin | Candidate | Order | k | r | r≤50 |
+| --- | --- | --- | --- | --- | --- |
+| (a) | C3 x S3 | 18 | 9 | 72 | no |
+| (c) | C5 semidirect C4, action 2 | 20 | 5 | 22 | yes |
+| (c) | C3^2 semidirect C4, irreducible action | 36 | 6 | 36 | yes |
+| (c) | C13 semidirect C4, action 5 | 52 | 7 | 58 | no |
+| (c) | C17 semidirect C4, action 4 | 68 | 8 | 88 | no |
+| (d) | S4 | 24 | 5 | 21 | yes |
+| (d), also (b) at H=1 | S5 | 120 | 7 | 39 | yes |
+| (d), existing nilpotent | D8 | 8 | 5 | 22 | yes |
+| (d), existing nilpotent | Q8 | 8 | 5 | 22 | yes |
+
+All orders differ except D8,Q8, distinguished above. The per-case
+argument yields seven nonnilpotent candidates and two existing
+nilpotent entries; six of the nine pass r≤50. This count describes the displayed constructions; it is not a completed
+classification proof or the complete L₉ theorem.
+
+
+The displayed seven nonnilpotent constructions and the two existing
+nilpotent entries specify this bounded source subtable. Qualifying the
+full α=3 classification interface still requires precise interpretation
+and comparison of names in the other classification sources; no
+undefined name is silently identified with a displayed group. Prove
+these constructions and their exhaustive class/centralizer descriptions
+in the owned group interface. Native validation is UNRUN. The complete
+L₉ theorem, other α cases, independent rank reduction, corrected complete
+33-group filter and finite-list S-separation retain their full scope and
+remain open obligations.
+
 Separately prove the reduction `r(G)≤50 ⇒ k(G)≤9` used in [CGR] Theorem 2.
 Spell out its lower bounds on class numbers of groups with nontrivial
 center and the centralizer-order/class-equation argument from printed
@@ -857,7 +1048,7 @@ classification → finite-list S separation. The generic order bound does
 not replace the explicit complete table. [Landauer] supplies the
 nonabelian simple subtable stated above; [VL85, VL86] are the general
 classification sources cited by [CGR, reference 35]. The abelian entries
-and their centralizers are stated above. The α=1, α=2 and nonabelian nilpotent
+and their centralizers are stated above. The α=1, α=2, source-derived α=3 and nonabelian nilpotent
 subtables above specify their complete centralizer families and exact
 classification inputs from [VLsocle86, VLnil85]. The remaining nonsimple
 nonabelian entries, presentations and centralizer isomorphisms are also
@@ -1006,7 +1197,11 @@ Verlinde under their hypotheses. TensorGroupActionsAndEquivariantization
   this theorem. Theorem 2 and its proof on printed pp. 88–90 supply
   the α=2 classification; its nine nonabelian entries, the existing C₄
   remark, actions, presentations, centralizers and rank filter above
-  are derived under k≤9. Neither theorem is cited as a complete L₉ table.
+  are derived under k≤9. Theorem 3(a)–(d), printed p. 90, with
+  proof on pp. 91–92, supplies the bounded α=3 constructions, actions
+  and class-number restrictions derived above; repeated S₅ and the
+  existing D₈/Q₈ are counted once. Full classification-name comparisons
+  remain obligations. These statements are not cited as a complete L₉ table.
 - [VL85] A. Vera López and J. Vera López, *Classification of finite groups
   according to the number of conjugacy classes*, Israel J. Math. 51
   (1985), 305–338, [DOI 10.1007/BF02764723](https://doi.org/10.1007/BF02764723).
