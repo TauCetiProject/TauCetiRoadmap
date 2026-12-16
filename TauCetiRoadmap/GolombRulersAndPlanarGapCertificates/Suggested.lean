@@ -6,7 +6,6 @@ import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Logic.Function.Iterate
 import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 import Mathlib.Tactic.NormNum
-import Lean.Elab.Tactic.Omega
 import TauCeti.Combinatorics.Additive.Sidon.Basic
 import TauCeti.Combinatorics.Additive.Sidon.Singer
 import TauCeti.Combinatorics.Additive.Sidon.SidonNumber
@@ -183,7 +182,7 @@ theorem lagCount_le_one_of_isSidon {A : Finset ℤ} (hA : A.IsSidon) {d : ℤ} (
     lagCount A d ≤ 1 := by
   sorry
 
-/-- Target 1.2.7: in a Sidon set, used and missing short lags give the triangular budget. -/
+/-- Target 1.2.7: for any finite integer set, used and missing short lags give the triangular budget. -/
 theorem usedLagWeight_add_shortLagDeficit (A : Finset ℤ) (u : ℕ) :
     usedLagWeight A u + shortLagDeficit A u = (u : ℚ) * (u - 1) / 2 := by
   sorry
@@ -267,7 +266,7 @@ theorem window_014_moments :
 example : 81 * 611 ^ 3 < (8 * 131 ^ 2 - 8 * 131 + 2) ^ 2 := by norm_num
 
 /-- The planar modulus is always nonzero, including at order zero. -/
-instance neZero_planarModulus (q : ℕ) : NeZero (q ^ 2 + q + 1) := ⟨by omega⟩
+instance neZero_planarModulus (q : ℕ) : NeZero (q ^ 2 + q + 1) := ⟨Nat.succ_ne_zero _⟩
 
 /-! ## Layer 2: general cyclic planar difference sets, gaps, cuts and multipliers -/
 
@@ -302,10 +301,12 @@ def orientedGaps (D : Finset (ZMod v)) : Finset (ZMod v × ZMod v) := by
 /-- The gap-length inventory; multiplicities, if any, are forgotten. -/
 def gapInventory (D : Finset (ZMod v)) : Finset ℕ := (orientedGaps D).image fun xd => xd.2.val
 
-/-- Successor of a mark, using the empty-gap fallback `x` when there is no outgoing gap. -/
-def nextMark (D : Finset (ZMod v)) (x : ZMod v) : ZMod v := by
-  classical
-  exact if h : ∃ d, IsOrientedGap D x d then x + Classical.choose h else x
+/-- Nearest distinct clockwise mark from `x`; return `x` for a nonmark or no successor. -/
+def nextMark (D : Finset (ZMod v)) (x : ZMod v) : ZMod v :=
+  if x ∈ D then
+    let distances := (D.erase x).image (cyclicDistance x)
+    if h : distances.Nonempty then x + (distances.min' h : ZMod v) else x
+  else x
 
 /-- Oriented sum of `w` consecutive gaps starting at `x`, represented by its two endpoints. -/
 def orientedBlockSum (D : Finset (ZMod v)) (w : ℕ) (x : ZMod v) : ℕ :=
@@ -585,9 +586,6 @@ theorem gap_division_of_invariant_not_planar {v p : ℕ} [NeZero v] {D : Finset 
 
 /-! ### 3.2 Prime-root chains and signed integer scores -/
 
-/-- Remove every factor `p` from `g`, for a prime `p`; `0` at `g = 0`. -/
-def primeRoot (p g : ℕ) : ℕ := g / p ^ g.factorization p
-
 /-- Roots indexing chains below a cap. -/
 def chainRoots (p G : ℕ) : Finset ℕ := (Finset.Icc 1 G).filter fun r => ¬ p ∣ r
 
@@ -629,7 +627,7 @@ def ternaryC3 : ℚ := 152063 / 1010880
 /-- Exact five-characteristic coefficient at the recorded score `11/30`. -/
 def characteristicFiveC5 : ℚ := 458299 / 2615625
 
-/-- The improved coefficient in the joint binary/ternary-chain argument. -/
+/-- Upper bound on the joint binary/ternary coefficient from paired chains in §3.5. -/
 def jointSixC : ℚ := binaryC2 - 1 / 1296
 
 /-- Positive root of `C*x²+t*x-1`, for `C>0`. -/
@@ -638,7 +636,7 @@ def quadraticRoot (C t : ℝ) : ℝ := (-t + Real.sqrt (t ^ 2 + 4 * C)) / (2 * C
 /-- Leading root associated with `binaryC2` and `t=11/27`. -/
 def binaryRoot : ℝ := quadraticRoot binaryC2 (11 / 27)
 
-/-- Leading root for the joint chains when `6|q`. -/
+/-- Positive root for the joint upper bound when `6|q`. -/
 def jointSixRoot : ℝ := quadraticRoot jointSixC (11 / 27)
 
 /-- Target 3.2.2: a chain-closed capped inventory is exactly a union of root prefixes. -/
@@ -646,7 +644,7 @@ theorem primeChainClosed_iff_prefix_selection {p G : ℕ} (hp : p.Prime) (I : Fi
     (hI : I ⊆ Finset.Icc 1 G) :
     PrimeChainClosed p I ↔
       ∀ r ∈ chainRoots p G, ∃ m, m ≤ chainLength p G r ∧
-        I.filter (fun g => primeRoot p g = r) = rootPrefixWithin p G r m := by
+        I.filter (fun g => ordCompl[p] g = r) = rootPrefixWithin p G r m := by
   sorry
 
 /-- Target 3.2.3: the sum of lengths in a root prefix is its geometric sum. -/
@@ -727,11 +725,11 @@ theorem characteristicFiveC5_and_q625_floor :
         977 ≤ largestGap D := by
   sorry
 
-/-- Target 3.3.7: the joint coefficient in lowest terms, `C₂ - 1/1296 = 293827/2177280`. -/
+/-- Target 3.3.7: the joint upper bound in lowest terms, `C₂ - 1/1296 = 293827/2177280`. -/
 theorem jointSixC_exact : jointSixC = (293827 : ℚ) / 2177280 := by
   sorry
 
-/-- Target 3.3.8: the joint floor is uniform over all planar orders divisible by six. -/
+/-- Target 3.3.8: the paired chains give a uniform floor for positive orders divisible by six. -/
 theorem exists_add_const_six_order_gap_floor :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ q : ℕ, ∀ D : Finset (ZMod (q ^ 2 + q + 1)), 0 < q → 6 ∣ q →
       IsCyclicPlanar q D → jointSixRoot * q - B ≤ largestGap D := by
@@ -815,7 +813,7 @@ theorem exists_multiRunCover_planar_short_gaps {q L : ℕ}
       totalRunGaps runs = ((gapInventory D).filter fun g => g ≤ L).card := by
   sorry
 
-/-- Target 4.1.5: the thirteen-mark witness and the twelve-gap exclusion give `L_max(13) = 60`. -/
+/-- Target 4.1.5: assuming the through-61 exclusion, the witness gives `L_max(13) = 60`. -/
 theorem singleRunCoverMaximumMarks_thirteen_of_exclusion
     (h : ¬ ∃ runs, totalRunGaps runs ≤ 12 ∧ MultiRunCover runs 61) :
     singleRunCoverMaximumMarks 13 = 60 := by
