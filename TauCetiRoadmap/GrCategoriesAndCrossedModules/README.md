@@ -308,4 +308,3 @@ prerequisites here.
 - R. Brown and C. B. Spencer, *G-groupoids, crossed modules and the
   fundamental groupoid of a topological group*, Proceedings of the
   Koninklijke Nederlandse Akademie van Wetenschappen A 79 (1976), 296–302.
-undefined
