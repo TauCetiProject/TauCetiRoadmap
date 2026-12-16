@@ -9,11 +9,9 @@ import Mathlib
 `README.md`. This file is the acceptance test for the roadmap’s headline theorems against the
 pinned APIs. It contains no substitutes for headlines whose carriers are missing.
 
-No headline theorem is statable against the pinned Mathlib
-`1b1ccf4b088b32fa3f23f2de1127433254a81e1e` and Tau Ceti
-`2fd255d997f47c0b5d834ee416c7015d55444ce5`, the pins of `lake-manifest.json`. The
-signatures require the following mathematical objects, whose construction is specified in
-the README:
+No headline theorem is statable against Mathlib and Tau Ceti at the pins of
+`lake-manifest.json`. The signatures require the following mathematical objects, whose
+construction is specified in the README:
 
 * The integral-isomorphism criterion of §0.1 requires the category of O-torsion-free,
   ϖ-adically admissible representations over a complete local noetherian O-algebra,

@@ -7,8 +7,10 @@ categories it proves the S-matrix square identity, Verlinde formula, Gauss-sum
 relations and the resulting projective action of the modular group.
 
 Layers 0 and the pivot-free part of 1.2 work over any algebraically
-closed field `k` of characteristic zero. Trace/matrix Layers 1.1 and
-2–3 work over `ℂ`. Braided fusion categories need not start with a
+closed field `k` of characteristic zero. Trace/matrix Layers 1.1, 2 and §§3.1–3.2 work over `ℂ`;
+§3.3 proves the pre-modular fusion-character and transparent-centre
+criteria, followed by the modular matrix identities over general `k`,
+without a square-root normalization. Braided fusion categories need not start with a
 pivotal structure; the modular-data layers explicitly assume a spherical
 structure and its ribbon twist. PivotalSpherical supplies traces, dimensions,
 ribbon compatibility and the fusion centre. Existing braided and centre APIs
@@ -85,7 +87,8 @@ Source: [EGNO] §8.22; [DGNO] Lemma 3.15, Definitions 3.18–3.19 and Propositio
 Under a spherical structure, construct `S`, prove symmetry, duality and
 unit-row formulas, and show independence of simple representatives.
 Establish the multiplicative character identities
-`h_j(i)=S_ij/d_j`, using simple-dimension nonvanishing from PivotalSpherical §6.1 and the
+`h_j(i)=S_ij/d_j`, using `TauCeti.leftDim_ne_zero_of_surjective` for the
+simple-dimension nonvanishing stated by PivotalSpherical §6.1 and the
 fusion-coefficient relation. Distinguish the ordinary trace-pairing
 nondegeneracy from invertibility of this matrix.
 *Needs:* Layer 0, PivotalSpherical §6.1, existing spherical traces and split Grothendieck ring;
@@ -174,6 +177,92 @@ Source: [EGNO] Theorem 8.16.1 and presentation (8.63).
 
 *Needs:* §3.1; `TauCeti.ModularGroup.slPresentation` and `TauCeti.ModularGroup.slLift`; the projectivization of the matrix action constructed here.
 
+### 3.3 Modular identities over algebraically closed characteristic-zero fields
+
+Let `k` be algebraically closed of characteristic zero, and let `C` be a
+`k`-linear braided spherical fusion category with simple tensor unit,
+finite-dimensional Hom spaces, scalar simple endomorphism algebras and a
+finite nonempty set `I` of simple classes. Use PivotalSpherical's actual
+pivotal trace and the ribbon twist furnished by its §10.1. Define `S`,
+`d_i`, `E` and `T=diag(θ_i⁻¹)` by the same categorical formulas as in
+Conventions, read through `End(𝟙_C) ≃ₐ[k] k`. Before assuming modularity,
+prove independence of representatives, `S_ij=S_ji`, `S_0j=d_j`, `d_j≠0`,
+and the fusion-character identity
+
+    Σ_b N_ij^b S_ba = S_ia S_ja / d_a.
+
+These statements hold for a pre-modular (braided spherical fusion)
+category over `k`; they do not assume invertibility of `S`.
+Here [EGNO] (8.49), Proposition 8.13.11(i), printed pp. 225–226,
+identify each `χ_a(v_i)=S_ia/d_a` as a unital algebra character.
+The basis/actual Hom-multiplicity comparison belongs to this target.
+
+Also prove, over the same `k`, that `S` is invertible if and only if
+the tensor unit is the only transparent simple class, equivalently
+`C′ ≃ Vec_k`. Consume the transparent-centre and simple-class
+characterization of §0.1. Prove the rank/centralizer comparison of
+[EGNO] Theorem 8.20.7, printed pp. 241–243, and compare its normalized
+matrix with the spherical `S`: `s̃_ij=S_ij/(d_i d_j)`. The nonzero
+`d_i` make the two diagonal changes of basis invertible, so the rank
+criterion applies to this actual `S`. This is the general-field
+transparency target tested by `GeneralField.sMatrix_det_ne_zero_iff`;
+`GeneralField.verlinde_diagonalization` tests the preceding pre-modular
+fusion-character identity. Neither criterion is deduced from a trace
+pairing or from an unrelated numerical matrix.
+
+For the remaining modular identities, assume this actual `S` is
+invertible. No unitarity, ordered scalar field, positivity of simple
+dimensions, or chosen square root is an input.
+
+Prove `D=Σ_i d_i²=dim(C)≠0`. For the split fusion algebra `K_k(C)`
+with basis `v_i`, use the pre-modular unital characters
+`χ_a(v_i)=S_ia/d_a` established above. Prove these characters are pairwise
+distinct and every `k`-algebra homomorphism `K_k(C)→k` is exactly one
+`χ_a`. This is an exhaustive character comparison in the actual basis,
+not an eigenvalue claim for an unrelated numerical matrix.
+
+Let `N_ij^k=dim_k Hom(V_k,V_i⊗V_j)` be the actual fusion multiplicity,
+and `N_i` have row `j`, column `k` equal to `N_ij^k`. Prove
+
+    S² = D E,
+    N_i · (S_ja)_j = (S_ia/d_a) (S_ja)_j,
+    N_ij^k = D⁻¹ Σ_a S_ia S_ja S_(k*,a) / d_a.
+
+The Hom-multiplicity dictionary with the split Grothendieck ring is part
+of the proof. State the transposed multiplication convention separately.
+Inversion follows from `S⁻¹=D⁻¹ E S` and duality. For the actual
+Gauss sums `τ±=Σ_i θ_i^±1 d_i²`, prove
+
+    τ+ τ- = D ≠ 0,
+    (S T)³ = τ- S²,
+    S⁴ = D² I.
+
+Prove the resulting projective modular action over `k`, with
+`s↦[S]`, `t↦[T]`, using the pinned modular-group presentation.
+This constructs the general-field projective action without importing the
+complex positive-square-root construction of §3.1. The center modularity
+and congruence theorems are separate consumers, not assumptions of these
+identities. This section retains ownership of all these general-field
+matrix and fusion-character statements; ModularCategoryCongruenceAndGalois
+owns the dual-first-index/forward-twist adapter and its congruence results.
+
+Sources: [EGNO] §§8.13–8.16 and Theorem 8.20.7, especially (8.49),
+Proposition 8.13.11(i), Proposition 8.14.2,
+Corollaries 8.14.4–8.14.5, Proposition 8.15.4 and Theorem 8.16.1.
+Construct the algebraic character and balancing proofs over `k`; do not
+transport all of `k` into `ℂ` or infer an exhaustive character theorem
+from invertibility of an arbitrary pair of matrices.
+
+*Needs:* this roadmap §0.1 for transparent-centre structure and simple
+classes; PivotalSpherical §§2.1, 6.9, 10.1; Mathlib finite matrices,
+`card_algHom_le_finrank` for the exhaustive character comparison;
+Tau Ceti actual spherical traces, `TauCeti.leftDim_ne_zero_of_surjective`
+with nonzero simple objects and surjective scalar endomorphism maps,
+`TauCeti.globalDim_ne_zero`, the split Grothendieck ring, and
+`TauCeti.ModularGroup.slPresentation` / `TauCeti.ModularGroup.slLift` in
+`TauCeti/NumberTheory/Modular/SpecialLinearPresentation.lean`.
+
+
 ## Layer 4: finite-order twists and projective character estimates
 
 ### 4.1 Vafa finite-order theorem
@@ -215,6 +304,7 @@ Source: [EGNO] Definitions 8.19.1–8.19.2, Remark 8.19.4 and Lemma 8.19.5, equa
 *Needs:* §§0.1, 1.2; PivotalSpherical §§6.1, 6.8–6.9 for double-dual traces, simple squared norms and canonical spherical pivotalization; Tau Ceti Drinfeld isomorphisms, left/right dual cancellation, finite Hom spaces and partial traces; Mathlib matrix and linear trace APIs.
 
 **Check.** A natural ψ that is not monoidal need not have T=N. Normalization makes S̃ invariant without silently asserting a pivotal or spherical structure.
+
 
 ## Checks
 
