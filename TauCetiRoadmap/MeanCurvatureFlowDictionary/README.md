@@ -428,7 +428,7 @@ is j = 1, …, n.
   dimension n, has the entropy of Hʲ⌞S^j(r), S^j(r) ⊂ ℝʲ⁺¹ read in dimension j
   (`entropy_generalizedCylinder`). The Gaussian area of a product with a Euclidean factor factors,
   and the Euclidean factor contributes 1 at every centre (CMS2023 Remark 1.7).
-- λ(S¹) ≥ √(2π/e) and λ(S²) ≥ 4/e: the last Check of 1.4 evaluates the Gaussian area of
+- λ(S¹) ≥ √(2π/e) and λ(S²) ≥ 4/e: the third Check of 1.4 evaluates the Gaussian area of
   S^k(√(2k)) at x₀ = 0, t₀ = 1, and λ does not depend on the radius (1.4).
 
 **Checks.**
