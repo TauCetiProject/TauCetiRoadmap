@@ -85,9 +85,9 @@ groups, Salvetti complexes and specialness.
   direct. Witness: the Klein-bottle square of 8.2.
 - **Universes.** A complex is indexed by a type of an arbitrary universe. Where a property of a
   group G quantifies over cube complexes (property FW_n in 7.4, special groups in 9.4), the cube
-  complexes are those indexed by types of the universe of G. Witness: the Salvetti complex of a
-  graph on a vertex type V is indexed by the finite cliques, finite subsets of V, so it lies in the
-  universe of V and of A_Γ.
+  complexes are those indexed by types of the universe of G; the restriction loses nothing (7.4,
+  9.4). Witness: the Salvetti complex of a graph on a vertex type V is indexed by the finite
+  cliques, finite subsets of V, so it lies in the universe of V and of A_Γ.
 
 ## Layer 1: Model spaces and convex cells
 
@@ -514,7 +514,13 @@ For s > 0, a *cube complex of side s* is an M_0-polyhedral complex (2.1) all of 
 cubes `[0,s]^k` in `EuclideanSpace ℝ (Fin k)`, k ≥ 0; a *cube complex* has side 1 (HW08,
 Definition 2.1, p. 4; Mun25, §2.2, p. 7). The faces of a
 cube fix some coordinates at 0 or s, and the isometries between faces are the cube isometries,
-coordinate permutations followed by reflections. A strict cube complex is a *cubical complex*:
+coordinate permutations followed by reflections. A cube complex is a `CubeComplex`: an index type,
+a dimension for each index, and an equivalence relation on the disjoint union of the cubes
+`unitCube k` satisfying (a) and (b) of 2.1 for the faces `cubeFace f`, where f fixes each
+coordinate at 0 or 1 or leaves it free, and their relative interiors `cubeFaceInterior f`. Its
+space is the quotient `CubeComplex.Space` by `CubeComplex.proj`, its dimension is
+`CubeComplex.dimension`, and its vertices, the images of the vertices of its cubes, are the points
+satisfying `CubeComplex.IsVertex`. A strict cube complex is a *cubical complex*:
 LR24, §2.1.2, p. 13, calls a complex of cubes cubical when every cube embeds and two cubes are
 disjoint or meet in a cell, which is strictness (2.1), since a cell of K inside the image of an
 embedded cube is the image of one of its faces. Leary uses the same term and separates cube
@@ -525,7 +531,8 @@ Bridson–Haefliger, Example I.7.40, as Appendix A, p. 23, and Appendix C say. T
 orientation and the source being the initial vertex; condition (a) of 2.1 makes the two
 orientations of an edge distinct, loops included. The *product* X × Y of two cube complexes has the
 cubes C_λ × C_μ, with the product relation (products as HW08, Lemma 3.5, p. 11, uses them).
-*Needs:* 2.1, 2.2, 3.3; Mathlib `EuclideanSpace`, `Topology.IsQuotientMap.continuous_lift_prod_left`,
+*Needs:* 2.1, 2.2, 3.3; Mathlib `EuclideanSpace`, `IsometryEquiv`,
+`Topology.IsQuotientMap.continuous_lift_prod_left`,
 `Topology.IsQuotientMap.continuous_lift_prod_right`; Tau Ceti `TauCeti.SerreGraph`,
 `TauCeti.PolygonalComplex`.
 
@@ -679,7 +686,12 @@ the face of this simplex spanned by the edges of G at c is the *corner simplex o
 such faces G of C_λ through c and G′ of C_μ through c′, the corner simplices of G at c and of G′ at
 c′ are identified through the linear part of the canonical isometry h : G → G′ of 2.1 whenever it
 exists and h(c) = c′, as the links of 5.1 are glued; G and G′ need not be model cubes.
-Its vertices are the germs at x, and every edge has length π/2. K is *simple* if every vertex link
+Its vertices are the germs at x, and every edge has length π/2. A corner simplex is a
+`CubeComplex.Corner`: a cube, a vertex of it and the free directions of a face G through the
+vertex, with G as `CubeComplex.Corner.face` and the edges of G at the vertex as
+`CubeComplex.Corner.germ`; two corner simplices are identified exactly when
+`CubeComplex.CornerRel` holds, and `CubeComplex.SpansGerms` says that a corner simplex has, up to
+this identification, a given set of germs. K is *simple* if every vertex link
 is simplicial (3.1) (Mun25, §2.2, pp. 7–8; HW08, Definition 2.1, p. 4). *Needs:* 5.1, 4.1, 3.1,
 2.1; Tau Ceti `TauCeti.PolygonalComplex.vertexLink`.
 
@@ -814,15 +826,17 @@ locally injective (LW24, Remark 2.14, p. 10).
 
 A *combinatorial map* f : X → Y of cube complexes is a map of spaces such that for every cube C_λ
 of X there are a cube C_μ of Y, a face G of C_μ of the dimension of C_λ and an isometry
-g : C_λ → G with f ∘ p_X = p_Y ∘ g on C_λ; G need not be a model cube of Y, so that the notion
-depends only on the cells of Y and not on how Y is indexed. It induces a map of vertex links
-Link(x) → Link(f x), the corner simplex of (λ, c) going onto the corner simplex of G at g(c) (5.2),
-independent of the choices of μ, G and g up to the canonical isometries of Y. f is an *immersion* if
+g : C_λ → G with f ∘ p_X = p_Y ∘ g on C_λ (`CubeComplex.IsCombinatorialMap`); G need not be a model
+cube of Y, so that the notion depends only on the cells of Y and not on how Y is indexed. It
+induces a map of vertex links Link(x) → Link(f x), the corner simplex of (λ, c) going onto the
+corner simplex of G at g(c) (5.2), independent of the choices of μ, G and g up to the canonical
+isometries of Y. f is an *immersion* if
 every induced map of vertex links is injective, a *covering* if every one is an isomorphism, and,
 for simple X and Y, a *local isometry* if it is an immersion and the image of every vertex link is a
 full subcomplex (3.4). An *automorphism* is a combinatorial map with a combinatorial inverse (HW08,
 Definitions 2.1 and 2.9 and Remark 2.10, pp. 4–7; LR24, §2.1.2, p. 13). *Needs:* 5.2, 4.1, 3.4,
-2.1.
+3.3, 2.1; Mathlib `IsCoveringMap`; Tau Ceti
+`IsCoveringMap.existsUnique_continuousMap_lifts_of_convex`, `TauCeti.cwComplexPreimage`.
 
 API, proved here:
 
@@ -833,6 +847,17 @@ API, proved here:
   kind; a full subcomplex of a full subcomplex is full. Coverings between simple cube complexes are
   local isometries.
 - The automorphisms of a cube complex form a group under composition.
+- *Covering spaces.* Let X be a cube complex and q : Y → X a covering map (Mathlib
+  `IsCoveringMap`). For each cube C_λ and each point y of Y over p(c), c ∈ C_λ, there is exactly
+  one continuous lift ℓ : C_λ → Y of p with ℓ(c) = y, a cube being convex (Tau Ceti
+  `IsCoveringMap.existsUnique_continuousMap_lifts_of_convex`). Y is then a cube complex, with one
+  cube C_λ for each pair (λ, ℓ) of a cube of X and such a lift, two points being equivalent when
+  their lifts agree: (a) holds because q ∘ ℓ = p, and (b) because, for the canonical isometry h of
+  X between two faces, ℓ′ ∘ h and ℓ lift the same map on a connected face and agree at one point;
+  the weak topology is the topology of Y because q is a local homeomorphism, as for the lifted CW
+  structure (Tau Ceti `TauCeti.cwComplexPreimage`). For this structure q is a covering in the sense
+  above, the corners at y corresponding to the corners at q(y), and every homeomorphism g of Y with
+  q ∘ g = q is an automorphism, permuting the lifts.
 
 **Checks.**
 
@@ -855,7 +880,8 @@ square tiling over the one-square torus, the boundary of a square in the square.
 6.1 uses Tau Ceti's Serre graphs, their morphisms, quivers, prefunctors, isomorphisms, roses and
 segments, its Stallings graphs, and Mathlib's coverings of quivers. 6.2 uses 6.1 and Tau Ceti's
 morphisms of Serre graphs, polygonal complexes, corners, vertex links, face paths and cyclically
-reduced paths. 6.3 uses 5.2, 4.1, 3.4 and 2.1.
+reduced paths. 6.3 uses 5.2, 4.1, 3.4, 3.3 and 2.1, Mathlib's covering maps, and Tau Ceti's lifting
+through covering maps and lifted CW structures.
 
 ## Layer 7: Cubical nonpositive curvature
 
@@ -863,8 +889,11 @@ reduced paths. 6.3 uses 5.2, 4.1, 3.4 and 2.1.
 
 A cube complex is *nonpositively curved* if every vertex link (5.2) is simplicial (3.1) and flag
 (3.4). No local finiteness, finite dimension or simple connectivity is assumed (HW08, Definition
-2.1, p. 4; Mun25, §2.2, p. 8; Cha07, §2.4, pp. 7–8). *Needs:* 5.2, 3.4, 3.1, 4.1, 6.3; Tau Ceti
-`AbstractSimplicialComplex.join`.
+2.1, p. 4; Mun25, §2.2, p. 8; Cha07, §2.4, pp. 7–8). Read through corner simplices
+(`CubeComplex.IsNonpositivelyCurved`): the germs of a corner in two distinct directions are
+distinct, two corner simplices with the same germs are identified, and a finite nonempty set of
+germs any two of which are germs of one corner simplex is the set of germs of one. *Needs:* 5.2,
+3.4, 3.1, 4.1, 6.3; Tau Ceti `AbstractSimplicialComplex.join`.
 
 API, proved here:
 
@@ -898,15 +927,36 @@ cubical subdivision of a locally CAT(0) cube complex is cubical (Lea13, Corollar
 
 A *CAT(0) cube complex* is a nonpositively curved cube complex that is simply connected for the
 weak topology (Mathlib `SimplyConnectedSpace`, which includes connectedness), of any dimension and
-possibly not locally finite (HW08, Definition 2.1, p. 4; Mun25, §2.2, p. 8).
-*Needs:* 7.1, 4.1, 3.3; Mathlib `SimplyConnectedSpace`; Tau Ceti
-`TauCeti.simplyConnectedSpace_prod_iff`, `AddCircle.fundamentalGroupMulEquiv`.
+possibly not locally finite (HW08, Definition 2.1, p. 4; Mun25, §2.2, p. 8);
+`CubeComplex.IsCAT0` is this definition.
+*Needs:* 7.1, 6.3, 4.1, 3.3; Mathlib `SimplyConnectedSpace`, `LocallyContractibleSpace`,
+`DeltaGeneratedSpace`; Tau Ceti `TauCeti.simplyConnectedSpace_prod_iff`,
+`AddCircle.fundamentalGroupMulEquiv`, `TauCeti.finite_setOf_nonempty_inter_openCell_of_isCompact`,
+`TauCeti.instDeltaGeneratedSpaceOfCWComplexUniv`,
+`TauCeti.SemilocallySimplyConnectedSpace.of_locallyContractibleSpace`, `TauCeti.UniversalCover`,
+`TauCeti.UniversalCover.isCoveringMap`, `TauCeti.UniversalCover.simplyConnectedSpace`.
 
 API, proved here:
 
-- If X is a CAT(0) cube complex and Y a finite one, X × Y is a CAT(0) cube complex: it is
-  nonpositively curved (7.1), and its space is the product of the two spaces (4.1), which is simply
-  connected (`TauCeti.simplyConnectedSpace_prod_iff`).
+- If X and Y are CAT(0) cube complexes, so is X × Y. It is nonpositively curved (7.1). Its space is
+  simply connected: the bijection onto the product of the two spaces is continuous (4.1), and a
+  path or a homotopy of paths in the product has compact image, whose projections meet finitely
+  many open cells (`TauCeti.finite_setOf_nonempty_inter_openCell_of_isCompact`), so that it lies in
+  the product of two finite subcomplexes, on which the bijection is a homeomorphism (4.1). Paths and
+  their homotopies therefore correspond, and the product of the two spaces is simply connected
+  (`TauCeti.simplyConnectedSpace_prod_iff`; Hat02, Appendix, Theorem A.6, p. 524, for CW
+  complexes). Neither factor need be finite or locally finite: the product of two trees is
+  CAT(0).
+- *Universal covers.* A cube complex is locally path connected, being a Hausdorff CW complex (3.3;
+  `TauCeti.instDeltaGeneratedSpaceOfCWComplexUniv` and Mathlib `DeltaGeneratedSpace`), and
+  semilocally simply connected, being locally contractible as every CW complex is (Hat02,
+  Appendix, Proposition A.4, p. 522;
+  `TauCeti.SemilocallySimplyConnectedSpace.of_locallyContractibleSpace`). So for a connected
+  nonpositively curved cube complex X and a point x, the universal cover `TauCeti.UniversalCover x`,
+  a covering space of X (`TauCeti.UniversalCover.isCoveringMap`) that is simply connected
+  (`TauCeti.UniversalCover.simplyConnectedSpace`), is, with the cubes of 6.3, a CAT(0) cube
+  complex: its vertex links are isomorphic to those of X. The fundamental group π₁(X, x) acts on it
+  by deck transformations, which are automorphisms (6.3), and the action on points is free.
 
 Cited, not proved here: the ℓ² metric of a CAT(0) cube complex is CAT(0) in the sense of
 CATZeroSpaces (Lea13, Theorem C.9, p. 33, whose proof shows that the universal cover of a cube
@@ -932,20 +982,27 @@ cube complex that is CAT(0) as a metric space is a connected cubical complex, Th
 
 For a cube complex X, d₂ is the string pseudometric of 2.2, built from the Euclidean distance on
 each cube, and d₁ is the same construction with the ℓ¹ distance on each cube, which cube isometries
-preserve. The *combinatorial distance* between two vertices is the least number of edges of an edge
+preserve: with strings `CubeComplex.IsString` and the string pseudometric of a distance on cubes
+`CubeComplex.stringDist`, they are `CubeComplex.ell2Dist` and `CubeComplex.ell1Dist`. The
+*combinatorial distance* between two vertices is the least number of edges of an edge
 path joining them, ∞ when there is none: the distance `TauCeti.SerreGraph.dist` of the 1-skeleton
 graph (4.1) between joined vertices (Mun25, §2.2, pp. 8–9, for the ℓ² metric and the graph metric;
-Cha07, §2.4, p. 7). *Needs:* 2.2, 4.1, 4.2; Mathlib `PiLp`, `PseudoEMetricSpace`; Tau Ceti
-`TauCeti.SerreGraph.dist`.
+Cha07, §2.4, p. 7). It is also the extended distance (Mathlib `SimpleGraph.edist`) of
+`CubeComplex.oneSkeleton`, the simple graph on the points of X in which two distinct vertices are
+adjacent when they are the ends of an edge; loops and multiple edges change no distance.
+*Needs:* 2.2, 4.1, 4.2; Mathlib `PiLp`, `PseudoEMetricSpace`, `SimpleGraph.fromRel`,
+`SimpleGraph.edist`, `ENat.toENNReal`; Tau Ceti `TauCeti.SerreGraph.dist`.
 
 API, proved here:
 
 - d₁ is an extended pseudometric for which X is a length space, as in 2.2.
-- d₂ ≤ d₁ ≤ √n·d₂ when X has dimension at most n, for n ≥ 1: on a k-cube with k ≤ n,
+- d₂ ≤ d₁ ≤ √n·d₂ when X has dimension at most n, for n ≥ 1 (`CubeComplex.ell2Dist_le_ell1Dist`,
+  which needs no bound, and `CubeComplex.ell1Dist_le_sqrt_mul_ell2Dist`): on a k-cube with k ≤ n,
   ‖v‖₂ ≤ ‖v‖₁ ≤ √k·‖v‖₂, and the inequalities pass to strings. For n = 0 the bound fails: in the
   complex of two 0-cubes the two points are at d₁- and d₂-distance ∞, while √0·∞ = 0 in `ℝ≥0∞`; a
   0-dimensional complex has dimension at most 1, so n ≥ 1 loses nothing.
-- *Vertices.* On vertices, d₁ is the combinatorial distance. An edge path of length m is a string
+- *Vertices.* On vertices, d₁ is the combinatorial distance
+  (`CubeComplex.ell1Dist_eq_edist_oneSkeleton`). An edge path of length m is a string
   of d₁-length m. Conversely, for a vertex x, the function sending a point z of a cube to the
   minimum over the vertices v of that cube of the combinatorial distance from x to v plus the
   ℓ¹ distance from z to v is well defined on X (projecting a vertex of a cube onto a face containing
@@ -970,7 +1027,10 @@ automorphisms of X (6.3); a fixed point is a point of the space X fixed by every
 has *property FW_n* if every cubical action of G on an n-dimensional CAT(0) cube complex has a fixed
 point, *property FW_∞* if it has FW_n for every n, and *property FW* if every cubical action on a
 CAT(0) cube complex has a fixed point (Mun25, Definition 1.1, p. 2). The cube complexes are those
-indexed by types of the universe of G (Conventions). *Needs:* 7.2, 6.3, 4.1; Mathlib `MonoidHom`.
+indexed by types of the universe of G (Conventions). `HasPropertyFW G n` is property FW_n, a
+cubical action being a homomorphism to `Equiv.Perm` of the space whose values are combinatorial
+maps, hence automorphisms. *Needs:* 7.2, 6.3, 4.1, 3.3; Mathlib `MonoidHom`, `Equiv.Perm`;
+Tau Ceti `TauCeti.finite_setOf_nonempty_inter_openCell_of_isCompact`.
 
 API, proved here:
 
@@ -978,8 +1038,21 @@ API, proved here:
   most n has a fixed point: replace X of dimension m ≤ n by X × `[0,1]^(n−m)`, a CAT(0) cube complex
   of dimension n (7.2) on which G acts trivially on the second factor; a fixed point projects to a
   fixed point of X.
-- Hence FW_(n+1) implies FW_n, and FW implies FW_∞.
+- Hence FW_(n+1) implies FW_n (`HasPropertyFW.of_succ`), and FW implies FW_∞.
 - Every group has FW_0: a 0-dimensional CAT(0) cube complex is connected, hence a point.
+- *Universes.* If G has FW_n, every cubical action of G on an n-dimensional CAT(0) cube complex X
+  indexed by a type of any universe has a fixed point, and likewise for FW_∞ and FW: the
+  restriction to the universe of G loses nothing. Choose a vertex v and build a G-invariant
+  subcomplex Y as an increasing union: start with edge paths from v to its G-translates, and at
+  each later step add a finite subcomplex containing a nullhomotopy in X of each edge loop already
+  present (a compact set meets finitely many open cells,
+  `TauCeti.finite_setOf_nonempty_inter_openCell_of_isCompact`) and every cube of X at a vertex
+  already present whose edges there are present, together with all their G-translates. The union
+  Y is connected and simply connected (3.3 compresses loops to edge loops, each of which appears
+  at some step), and its vertex links are full subcomplexes of those of X, hence simplicial and
+  flag, so Y is a CAT(0) cube complex of dimension at most n. It has at most max(|G|, ℵ₀) cubes,
+  so it is isomorphic to a cube complex indexed by a type of the universe of G, to which the item
+  on dimension above applies, and a fixed point in Y is a fixed point in X.
 
 Cited, not proved here: property FW_1 is Serre's property FA (Mun25, p. 2), and finite groups have
 FW (Lea13, Theorem B.11, p. 29, for CAT(0) cubical complexes, with the remark of 7.2, from Lea13,
@@ -1002,9 +1075,12 @@ the flip of an edge.
 
 ### Dependencies
 
-7.1 uses 5.2, 3.4, 3.1, 4.1 and 6.3 and Tau Ceti's joins. 7.2 uses 7.1, 4.1 and 3.3, Mathlib's
-simple connectivity, and Tau Ceti's simple connectivity of products and fundamental group of the
-circle. 7.3 uses 2.2, 4.1 and 4.2, and Tau Ceti's graph distance. 7.4 uses 7.2, 6.3 and 4.1.
+7.1 uses 5.2, 3.4, 3.1, 4.1 and 6.3 and Tau Ceti's joins. 7.2 uses 7.1, 6.3, 4.1 and 3.3,
+Mathlib's simple connectivity, local contractibility and delta-generated spaces, and Tau Ceti's
+simple connectivity of products, fundamental group of the circle, compact sets in CW complexes,
+local path-connectedness and semilocal simple connectivity of CW complexes, and universal covers.
+7.3 uses 2.2, 4.1 and 4.2, Mathlib's distance in simple graphs, and Tau Ceti's graph distance. 7.4
+uses 7.2, 6.3, 4.1 and 3.3, and Tau Ceti's compact sets in CW complexes.
 
 ## Layer 8: Hyperplanes
 
@@ -1139,7 +1215,7 @@ The Salvetti complex S_Γ of a simple graph Γ is the cube complex with one cube
 finite clique σ of Γ, the empty clique included, in which for every s ∈ σ both faces x_s = 0 and
 x_s = 1 of `[0,1]^σ` are glued to `[0,1]^(σ∖{s})` by forgetting x_s. It has one vertex v, and one
 loop for each vertex of Γ (Cha07, §2.6, pp. 9–10; HW08, §2.3, p. 8, where it is ART(Γ)).
-*Needs:* 9.1, 7.1, 5.2, 4.1, 3.4, 3.3; AlgebraicTopology §1.7; Mathlib `PresentedGroup`,
+*Needs:* 9.1, 7.2, 7.1, 5.2, 4.1, 3.4, 3.3; AlgebraicTopology §1.7; Mathlib `PresentedGroup`,
 `FundamentalGroup.mul_def`, `Subgroup.normalClosure`; Tau Ceti `TauCeti.TwoCellAttachment`,
 `TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`,
 `TauCeti.WedgeSum.circleFundamentalGroupMulEquiv_expLoop`, `Circle.expLoop`.
@@ -1170,9 +1246,11 @@ API, proved here:
   `TauCeti.PresentationComplex.attachingLoop`, unspecified representatives of the relators, so S_Γ,
   glued along given loops, uses AlgebraicTopology §1.7 rather than a homeomorphism with
   `TauCeti.PresentationComplex`.
+- *Universal cover.* The universal cover of S_Γ is a CAT(0) cube complex on which A_Γ, through the
+  isomorphism above, acts freely by automorphisms: S_Γ is connected and nonpositively curved, so
+  7.2 applies (Cha07, §2.6 and Theorem 2.6, p. 10, for finite Γ).
 
-Cited, not proved here: the universal cover of S_Γ is a CAT(0) cube complex (Cha07, §2.6 and
-Theorem 2.6, p. 10); the name Salvetti complex sometimes denotes a cover of S_Γ (Cha07, §2.6,
+Cited, not proved here: the name Salvetti complex sometimes denotes a cover of S_Γ (Cha07, §2.6,
 footnote, p. 9).
 
 **Checks.**
@@ -1271,8 +1349,9 @@ the strict cube complexes of 4.1, and of Lin25, Theorem 7.2, stated in the intro
 which uses virtual specialness; the comparison of LR24's cubical form with the cube-complex form
 here passes through cubical subdivision, which this roadmap does not treat. Special and compact
 special groups are this roadmap's names for the two cases over which the virtual forms quantify.
-*Needs:* 9.3, 9.2, 4.1; Mathlib `FundamentalGroup`,
-`FundamentalGroup.fundamentalGroupMulEquivOfPath`, `Subgroup.FiniteIndex`.
+*Needs:* 9.3, 9.2, 8.2, 7.1, 6.3, 4.1, 3.3; Mathlib `FundamentalGroup`,
+`FundamentalGroup.fundamentalGroupMulEquivOfPath`, `Subgroup.FiniteIndex`; Tau Ceti
+`TauCeti.finite_setOf_nonempty_inter_openCell_of_isCompact`.
 
 API, proved here:
 
@@ -1280,6 +1359,22 @@ API, proved here:
   and are invariant under isomorphism of groups; compact special implies special, and each notion
   implies its virtual form.
 - Right-angled Artin groups are special, and compact special for finite graphs (9.2, 9.3).
+- *Universes.* If G is isomorphic to π₁(X, x) for a nonempty connected special cube complex X
+  indexed by a type of any universe, G is special, and compact special when X is finite: the
+  restriction to the universe of G loses nothing. A finite X is reindexed by a finite type. In
+  general, choose a vertex v, so that G is isomorphic to π₁(X, v), and build a connected
+  subcomplex Y containing v as an increasing union: start with one edge loop at v in each class of
+  π₁(X, v), and at each later step add a finite subcomplex containing a
+  nullhomotopy in X of each edge loop already present that is nullhomotopic in X (a compact set
+  meets finitely many open cells, `TauCeti.finite_setOf_nonempty_inter_openCell_of_isCompact`) and
+  every cube of X at a vertex already present whose edges there are present. Then Y has at most
+  max(|G|, ℵ₀) cubes, the inclusion of Y is a local isometry (6.3) and induces an isomorphism of
+  fundamental groups at v (3.3 compresses loops to edge loops), and Y is special: it is
+  nonpositively curved (7.1), and its hyperplanes lie in hyperplanes of X, so that a
+  self-intersection, a one-sided hyperplane, a direct self-osculation or an inter-osculation of Y
+  would give one of X (8.2), osculations being kept because the vertex links of Y are full in
+  those of X, and two crossing hyperplanes of Y lying in distinct hyperplanes of X because X has
+  no self-intersection.
 
 **Checks.**
 
@@ -1299,11 +1394,12 @@ Klein bottle group.
 ### Dependencies
 
 9.1 uses 3.4, Mathlib's presented groups, normal closures and Coxeter matrices, and Tau Ceti's
-Artin–Tits groups. 9.2 uses 9.1, 7.1, 5.2, 4.1, 3.4 and 3.3, the fundamental group of a two-cell
-attachment from AlgebraicTopology §1.7, Mathlib's presented groups, normal closures and its order
-of multiplication in fundamental groups, and Tau Ceti's two-cell attachments and wedges of circles.
-9.3 uses 8.2, 7.1, 9.2 and 6.3. 9.4 uses 9.3, 9.2, 4.1 and Mathlib's fundamental groups and
-finite-index subgroups.
+Artin–Tits groups. 9.2 uses 9.1, 7.2, 7.1, 5.2, 4.1, 3.4 and 3.3, the fundamental group of a
+two-cell attachment from AlgebraicTopology §1.7, Mathlib's presented groups, normal closures and
+its order of multiplication in fundamental groups, and Tau Ceti's two-cell attachments and wedges
+of circles.
+9.3 uses 8.2, 7.1, 9.2 and 6.3. 9.4 uses 9.3, 9.2, 8.2, 7.1, 6.3, 4.1 and 3.3, Mathlib's
+fundamental groups and finite-index subgroups, and Tau Ceti's compact sets in CW complexes.
 
 ## Downstream consumers
 
@@ -1344,7 +1440,8 @@ This roadmap owns the following:
 - links of cells and vertex links of cube complexes, simple cube complexes;
 - immersions and coverings of Serre graphs; combinatorial maps of polygonal complexes, branched maps,
   branched immersions, degrees, strong and weak immersions, and combinatorial 2-complexes;
-- combinatorial maps, immersions, coverings, local isometries and automorphisms of cube complexes;
+- combinatorial maps, immersions, coverings, local isometries and automorphisms of cube complexes,
+  and the cube structure of covering spaces and universal covers of cube complexes;
 - nonpositively curved and CAT(0) cube complexes, the ℓ¹, ℓ² and combinatorial metrics, cubical
   actions and the properties FW_n, FW_∞ and FW;
 - midcubes, hyperplanes, walls, oriented walls, carriers, and the pathologies of hyperplanes;
@@ -1353,14 +1450,16 @@ This roadmap owns the following:
 
 Stated elsewhere and used here, not restated:
 
-- Euclidean spaces, angles, convex hulls, exposed sets, abstract simplicial complexes, cliques, CW
-  complexes, fundamental groups, simple connectivity, presented and free groups: Mathlib;
+- Euclidean spaces, angles, convex hulls, exposed sets, abstract simplicial complexes, cliques,
+  distances in simple graphs, CW complexes, covering maps, local contractibility, fundamental
+  groups, simple connectivity, presented and free groups: Mathlib;
 - convex polyhedra and their faces, realizations of abstract simplicial complexes with their
   topology and CW structure, combinatorial links, joins, restrictions and order complexes, Rips
   complexes, Serre graphs and their distance, Stallings graphs, polygonal complexes and their vertex
   links, presentation complexes, two-cell attachments, wedges of circles and their fundamental
-  groups, cellular compression, length spaces, the round distance on spheres and the fundamental
-  group of the circle: Tau Ceti;
+  groups, cellular compression, compact sets in CW complexes, local path-connectedness of CW
+  complexes, lifting through covering maps, lifted CW structures, universal covers, length spaces,
+  the round distance on spheres and the fundamental group of the circle: Tau Ceti;
 - that immersions of Serre graphs (6.1) preserve and reflect reduced and cyclically reduced paths:
   Tau Ceti `TauCeti.SerreGraph.Hom.isReduced_mapPath_iff` and
   `TauCeti.SerreGraph.Hom.isCyclicallyReduced_mapPath_iff`, stated for morphisms injective on the
@@ -1420,21 +1519,25 @@ Not treated here:
 ### From Mathlib
 
 - Euclidean geometry: `EuclideanSpace`, `PiLp`, `InnerProductGeometry.angle`, `Real.arcosh`,
-  `Dilation`, `Isometry`, `Submodule.orthogonal`, `PointedCone`.
+  `Dilation`, `Isometry`, `IsometryEquiv`, `Submodule.orthogonal`, `PointedCone`.
 - Convexity: `convexHull`, `IsExposed` (the empty set is exposed, so faces are required nonempty),
   `intrinsicInterior`, `gaugeRescaleHomeomorph`.
 - Quotients and topology: `Setoid`, `Quotient`, `Topology.IsQuotientMap`,
   `Topology.IsQuotientMap.continuous_lift_prod_left`,
   `Topology.IsQuotientMap.continuous_lift_prod_right` (products with a locally compact factor),
   `T2Space`, `connectedComponent`, `Topology.CWComplex` (no Hausdorff field: Hausdorffness is proved
-  separately in 3.3).
+  separately in 3.3), `IsCoveringMap`, `LocallyContractibleSpace` (every neighbourhood contains one
+  whose inclusion is nullhomotopic), `DeltaGeneratedSpace` (delta-generated spaces are locally path
+  connected).
 - Metrics: `PseudoEMetricSpace`, `eVariationOn`, `ENat`, `round`.
 - Combinatorics: `AbstractSimplicialComplex` (every singleton is a face), `SimpleGraph`,
-  `SimpleGraph.IsClique`.
+  `SimpleGraph.IsClique`, `SimpleGraph.fromRel` (symmetrised, without loops), `SimpleGraph.edist`
+  (`⊤` between vertices joined by no walk), `ENat.toENNReal`.
 - Homotopy and groups: `FundamentalGroup`, `FundamentalGroup.fundamentalGroupMulEquivOfPath`,
   `FundamentalGroup.mul_def` (p * q is the class of q followed by p),
   `SimplyConnectedSpace` (nonempty and path-connected), `PresentedGroup`, `PresentedGroup.toGroup`,
   `FreeGroup`, `Subgroup.normalClosure`, `Monoid.Coprod`, `Subgroup.FiniteIndex`, `MonoidHom`,
+  `Equiv.Perm`,
   `CoxeterMatrix` (entry 0 for no relation), `Prefunctor.IsCovering` (bijective on stars and
   costars).
 
@@ -1457,6 +1560,10 @@ Not treated here:
   `TauCeti.ripsComplex` (faces with pairwise distances at most 2r, none for r < 0).
 - CW complexes and fundamental groups: `TauCeti.exists_path_homotopic_skeletonLT`,
   `TauCeti.exists_homotopicRel_skeletonLT_finrank` (Hausdorff spaces),
+  `TauCeti.finite_setOf_nonempty_inter_openCell_of_isCompact` (a compact set in a Hausdorff CW
+  complex meets finitely many open cells, with no local finiteness),
+  `TauCeti.instDeltaGeneratedSpaceOfCWComplexUniv` (a Hausdorff space with a CW structure is
+  delta-generated), `TauCeti.SemilocallySimplyConnectedSpace.of_locallyContractibleSpace`,
   `TauCeti.simplyConnectedSpace_prod_iff`, `AddCircle.fundamentalGroupMulEquiv`,
   `TauCeti.PresentationComplex`, `TauCeti.PresentationComplex.attachingLoop` (an unspecified
   representative of each relator, chosen by `Quotient.out`),
@@ -1467,6 +1574,12 @@ Not treated here:
   `TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`,
   `TauCeti.WedgeSum.circleFundamentalGroupMulEquiv_expLoop` (the loop once counterclockwise around
   the s-th circle is the generator s), `Circle.expLoop`.
+- Covering spaces: `IsCoveringMap.existsUnique_continuousMap_lifts_of_convex` (unique lifts from a
+  convex set with one prescribed value), `TauCeti.cwComplexPreimage` (a CW structure on a Hausdorff
+  base lifts along a covering map), `TauCeti.UniversalCover` with its free action of the
+  fundamental group by deck transformations, `TauCeti.UniversalCover.isCoveringMap` and
+  `TauCeti.UniversalCover.simplyConnectedSpace` (locally path connected and semilocally simply
+  connected base).
 - Coxeter groups: `TauCeti.ArtinGroup` (relators s t (t s)⁻¹ for an entry 2, trivial for 0).
 - Graphs and 2-complexes: `TauCeti.SerreGraph`, `TauCeti.SerreGraph.Hom`,
   `TauCeti.SerreGraph.toQuiver` (arrows the darts), `TauCeti.SerreGraph.Hom.toPrefunctor`,
