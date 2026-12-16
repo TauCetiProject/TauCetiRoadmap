@@ -18,10 +18,10 @@ of stability conditions.
 The roadmap builds on BridgelandStability, which supplies slicings, pre-stability conditions, the
 support property, and the tilted heart with its boundedness. It also builds on
 EtaleDualityAndPerverseSheaves, which supplies the heart of a t-structure with its cohomology,
-torsion theories, and the tilt of a t-structure along a torsion theory. Downstream,
-GeometricStabilityConditions builds slope stability and tilt stability on this theory,
-StabilityConditionsOnThreefolds builds the second tilt on it, and StabilityConditionsInFamilies
-takes from it the absolute theory behind its relative tilt.
+torsion theories, and the tilt of a t-structure along a torsion theory. Three roadmaps are planned
+downstream: GeometricStabilityConditions, to build slope stability and tilt stability on this
+theory; StabilityConditionsOnThreefolds, to build the second tilt on it; and
+StabilityConditionsInFamilies, to take from it the absolute theory behind its relative tilt.
 
 Layer 0 treats weak stability functions on an abelian category: slopes, the zero-charge
 subcategory, Harder–Narasimhan filtrations and the torsion pair at a slope. Layer 1 defines weak
@@ -67,7 +67,8 @@ factors; the support property is the quadratic one. In addition:
 zero-charge subcategory `A⁰ = {E : Z[E] = 0}` (BLMNPS Definition 14.3), and semistable and stable
 objects (W4). Prove:
 
-- (a) `A⁰` is a Serre subcategory: it is closed under subobjects, quotients and extensions;
+- (a) `A⁰` is a Serre class (`ObjectProperty.IsSerreClass`): it contains `0` and is closed under
+  subobjects, quotients and extensions;
 - (b) the weak see-saw, for `0 → A → E → B → 0` with `A` and `B` nonzero:
   - `μ(A) ≤ μ(E)` iff `μ(A) ≤ μ(B)`; both imply `μ(E) ≤ μ(B)`, and the converse holds when
     `Z(A) ≠ 0` (compare BMT §3.1);
@@ -80,7 +81,7 @@ objects (W4). Prove:
   `A⁰ = 0`; its phase is `φ(μ)`, and its semistable objects are those of W4.
 
 *Needs:* BridgelandStability §2.1; Tau Ceti `AbelianK0`, `AbelianK0.of`, `AbelianK0.of_shortExact`;
-Mathlib `Subobject`, `Real.arctan`, `WithTop`.
+Mathlib `Subobject`, `ObjectProperty.IsSerreClass`, `Real.arctan`, `WithTop`.
 
 **Checks.**
 
@@ -106,10 +107,10 @@ as in Definition 12.5). `Z` has the HN property when every nonzero object has on
   Remark 4.14, which extends their Proposition 4.10 to weak stability functions; BLMS Remark 2.5
   assumes the image of `Z` discrete in `ℂ`; the proofs of BMT Lemma 3.2.4 and PT Lemma 2.18 use the
   form stated here). The proof follows MS Lemma 4.9 and Proposition 4.10, whose printed proof also
-  assumes `−Re Z` discrete (the general case is their Exercise 4.11), with one extra step (their
-  Remark 4.14): an object has a largest subobject with `Im Z = 0`, because `A` is Noetherian; split
-  it off, run the convex-hull argument on the quotient, and at each vertex take the largest
-  subobject with that charge.
+  assumes `−Re Z` discrete (the general case is their Exercise 4.11), with two extra steps. An
+  object has a largest subobject with `Im Z = 0`, because `A` is Noetherian: split it off and run
+  the convex-hull argument on the quotient. At each vertex, take the largest subobject with that
+  charge (their Remark 4.14).
 
 *Needs:* §0.1; BridgelandStability §2.1; Mathlib `IsNoetherianObject`.
 
@@ -164,7 +165,8 @@ t-structure `t` with heart `A` and an additive `Z : Λ →+ ℂ` such that `Z �
 stability function on `A` with the HN property (BLMNPS Lemma 14.4, which credits PT §2.1). The
 heart of a weak pre-stability condition is `P((0, 1])`, and the semistable objects of `A` of slope
 `μ` are the nonzero objects of `P(φ(μ))`. The two constructions are mutually inverse. For
-`A⁰ = 0` the correspondence is that of BridgelandStability §2.3.
+`A⁰ = 0` the correspondence is that of BridgelandStability §2.3. `Suggested.lean` states it as
+`exists_equiv_weakHeartPair`, between `WeakPreStabilityCondition` and `WeakHeartPair`.
 
 *Needs:* §§0.1–0.2, 1.1; BridgelandStability §§1.1, 1.2, 2.3.
 
@@ -183,10 +185,10 @@ heart of a weak pre-stability condition is `P((0, 1])`, and the semistable objec
 A Noetherian torsion subcategory of `A` is an abelian subcategory `B` that is Noetherian as an
 abelian category and such that `(B, B^⊥)` is a torsion pair (BLMNPS Definition 14.6). Prove:
 
-- for a Serre subcategory `B ⊆ A`, such as `A⁰` (§0.1(a)): `B` is a Noetherian torsion subcategory
-  iff every increasing chain of subobjects of an object of `A`, all lying in `B`, terminates
-  (BLMNPS Remark 14.7, which assumes only that `B` is extension-closed; see Corrections to the
-  sources);
+- for a Serre class `B` of `A` (`ObjectProperty.IsSerreClass`), such as `A⁰` (§0.1(a)): `B` is a
+  Noetherian torsion subcategory iff every increasing chain of subobjects of an object of `A`, all
+  lying in `B`, terminates (BLMNPS Remark 14.7, which assumes only that `B` is extension-closed;
+  see Corrections to the sources);
 - if `E` is semistable and `E ↠ V` with `V ∈ A⁰`, a nonzero kernel is semistable of the slope of
   `E`;
 - if `E` is semistable of slope `μ`, and `0 → E → E′ → V → 0` is exact with `V ∈ A⁰` and
@@ -194,9 +196,11 @@ abelian category and such that `(B, B^⊥)` is a torsion pair (BLMNPS Definition
 - BLMNPS Lemma 14.8: let `σ` be a weak pre-stability condition with heart `A`. If `A⁰` is a
   Noetherian torsion subcategory and `Z(Λ) ⊆ ℚ ⊕ iℚ`, then `A` is Noetherian. (Finite generation of
   `Λ` makes the values of `Z` discrete, which the proof uses. BLMNPS credit PT Lemma 2.17; see
-  Corrections to the sources.)
+  Corrections to the sources.) `Suggested.lean` defines `IsNoetherianTorsion` and states the lemma
+  as `isNoetherianObject_of_isNoetherianTorsion`.
 
-*Needs:* §§0.1–0.3, 1.2; EtaleDualityAndPerverseSheaves §2.3; Mathlib `IsNoetherianObject`.
+*Needs:* §§0.1–0.3, 1.2; EtaleDualityAndPerverseSheaves §2.3; Mathlib `IsNoetherianObject`,
+`ObjectProperty.IsSerreClass`.
 
 **Checks.**
 
@@ -289,8 +293,8 @@ Give the weak pre-stability conditions with respect to `(Λ, v)` the coarsest to
 `σ ↦ Z` and, for every nonzero object `E`, `σ ↦ φ⁺_σ(E)` and `σ ↦ φ⁻_σ(E)` are continuous, with
 `Λ →+ ℂ` topologized as in BridgelandStability §4.1 (BMS Appendix B, before Proposition B.2, for
 very weak stability conditions on a threefold). PT §2.1 use a finer topology, induced from the
-charges and the slicings with Bridgeland's metric. The continuity of tilt stability that
-GeometricStabilityConditions states is BMS Proposition B.2, in the topology of this section.
+charges and the slicings with Bridgeland's metric. The continuity of tilt stability, for the
+planned GeometricStabilityConditions, is BMS Proposition B.2, in the topology of this section.
 
 *Needs:* §1.1; BridgelandStability §§0.2, 4.1.
 
@@ -308,7 +312,7 @@ the condition is equivalent to `μ⁺(Fᵢ) < +∞`, and it holds when every `F�
 `b`. The proof extends `F ↪ F̃` along each `Fᵢ ⊂ Fᵢ₊₁`, with obstruction in `Ext¹(Fᵢ₊₁/Fᵢ, F̃) = 0`.
 Each extension is injective, because its kernel lies in `A⁰` and `Hom(A⁰, Fᵢ) = 0`. So the `Fᵢ/F`
 form an increasing chain of subobjects of `F⁰`, which terminates because `A⁰` is a Noetherian
-torsion subcategory.
+torsion subcategory. `Suggested.lean` states the property as `WeakHeartPair.TiltingProperty`.
 
 *Needs:* §§0.2, 1.2, 2.1.
 
@@ -325,7 +329,7 @@ torsion subcategory.
 ### 3.2 Tilting a weak pre-stability condition
 
 Let `σ` have the tilting property, with heart `A`, and fix `b ∈ ℝ`. Prove (BLMNPS Proposition 14.16
-and Lemma 14.17):
+and Lemma 14.17; `exists_tilt` and `isWeakSemistable_tilt_iff` in `Suggested.lean`):
 
 - (a) `Z_b = Z/(i − b)` is a weak stability function on `A♯b` with the HN property, so it defines a
   weak pre-stability condition `σ_b` by §1.2;
@@ -376,21 +380,23 @@ If `A⁰ = 0`, then `σ_b = λ · σ` for the action of BridgelandStability §5.
 
 ## Downstream consumers
 
+None of these roadmaps exists yet. The first three are planned under the names given.
+
 - GeometricStabilityConditions: slope stability as a weak stability condition with the tilting
   property, tilt stability, and the topology of §2.4 for its continuity.
 - StabilityConditionsOnThreefolds: the tilting property of tilt stability, and the second tilt.
-- StabilityConditionsInFamilies: the relative tilt (BLMNPS §19) cites the absolute one.
-- A roadmap on stability conditions on varieties of every dimension uses Liu's weak stability
-  conditions on products with a curve.
-- A roadmap on Kuznetsov components uses BLMS Proposition 5.1, which induces stability conditions
-  from weak ones.
+- StabilityConditionsInFamilies: its relative tilt (BLMNPS §19) rests on the absolute one.
+- A future roadmap on stability conditions on varieties of every dimension would use Liu's weak
+  stability conditions on products with a curve.
+- A future roadmap on Kuznetsov components would use BLMS Proposition 5.1, which induces stability
+  conditions from weak ones.
 
 ## Corrections to the sources
 
 Numbers refer to the arXiv versions listed under References.
 
 - **BLMNPS Remark 14.7** (error). The "if" direction needs `B` closed under quotients (§2.1,
-  Checks). Effect here: §2.1 states it for Serre subcategories; BLMNPS apply it only to `A⁰`.
+  Checks). Effect here: §2.1 states it for Serre classes; BLMNPS apply it only to `A⁰`.
 - **BLMNPS Lemma 14.8** (gap). The proof needs discrete values of `Z`; `Z` with values in `ℚ[i]` on
   `K(A)` does not give them, a finitely generated `Λ` does. Effect here: §2.1 states it over `Λ`.
 - **BLMNPS Lemma 14.8, heading** (wording). The heading credits PT Lemma 2.17, which is about the
@@ -407,9 +413,9 @@ Numbers refer to the arXiv versions listed under References.
   Remark 14.14.
 - **BLMNPS Remark 14.14** (error). The extension `Fᵢ → F̃` is injective only when `Hom(A⁰, Fᵢ) = 0`;
   on a surface, `O_X ⊂ O_X ⊕ k(x)^{⊕i}` gives a chain that does not terminate. Effect here: §3.1
-  adds the condition. BLMNPS use the remark twice, and both chains satisfy it: those in §3.2(b)'s
-  proof of Proposition 14.16 lie in `F^β`, and those in the proof of Theorem 16.1 are semistable of
-  finite slope.
+  adds the condition. BLMNPS use the remark once, in the proof of Theorem 16.1, whose chains are
+  semistable of finite slope and satisfy it; so do the chains of §3.2(b)'s route, which lie in
+  `F^β`.
 - **BLMNPS proof of Lemma 14.11** (misprint). `Z(F) ∈ ℝ_{>0}` for the first HN factor of an object
   with `μ⁺ = +∞` should be `ℝ_{≤0}`. Effect here: none.
 - **BLMS Remark 2.5; BMT Lemma 3.2.4; PT Lemma 2.18** (gap). The HN criterion for weak stability
@@ -437,11 +443,11 @@ Numbers refer to the arXiv versions listed under References.
   and 7.1–7.2; EtaleDualityAndPerverseSheaves §§2.1 and 2.3. Torsion pairs come through
   BridgelandStability §7.1, which relates EtaleDualityAndPerverseSheaves §2.3's torsion theories to
   Mathlib's.
-- **Not owned here:** families (BLMNPS Definitions 18.5, 20.5, 21.9, 21.15) belong to
-  StabilityConditionsInFamilies; slope and Gieseker stability of sheaves, and their HN filtrations,
-  belong to SemistableSheaves; slope stability as a weak stability condition and tilt stability
-  belong to GeometricStabilityConditions; the BMT inequality and the second tilt belong to
-  StabilityConditionsOnThreefolds.
+- **Not owned here**, and left to roadmaps that are planned but not yet written: families (BLMNPS
+  Definitions 18.5, 20.5, 21.9, 21.15) to StabilityConditionsInFamilies; slope and Gieseker
+  stability of sheaves, and their HN filtrations, to SemistableSheaves; slope stability as a weak
+  stability condition and tilt stability to GeometricStabilityConditions; the BMT inequality and
+  the second tilt to StabilityConditionsOnThreefolds.
 - The `ℂ`-action of BridgelandStability §5.2 does not preserve weak pre-stability conditions with
   `A⁰ ≠ 0` (§1.1, Checks), so this roadmap has no section on group actions; §3.3 uses the action
   only when `A⁰ = 0`.
@@ -453,8 +459,9 @@ Numbers refer to the arXiv versions listed under References.
 - `CategoryTheory.Triangulated.TStructure` with `heart` and `bounded`,
   `CategoryTheory.IsTriangulated`: t-structures, their hearts and bounded objects.
 - `CategoryTheory.Abelian`, `CategoryTheory.Subobject`, `CategoryTheory.IsNoetherianObject`,
-  `CategoryTheory.ShortComplex.ShortExact`, `EssentiallySmall`: abelian categories, subobjects,
-  Noetherian objects and short exact sequences.
+  `CategoryTheory.ObjectProperty.IsSerreClass`, `CategoryTheory.ShortComplex.ShortExact`,
+  `CategoryTheory.EssentiallySmall`: abelian categories, subobjects, Noetherian objects, Serre
+  classes, short exact sequences and essentially small categories.
 - `Real.arctan`, `WithTop`, `QuadraticForm`: phases of slopes, slopes with the value `+∞`, and the
   support property.
 
@@ -529,14 +536,14 @@ extreme phases of slicings, the slicing of a bounded t-structure, and
 under this roadmap.*
 
 - Deformation of weak stability conditions in general, the analogue of BridgelandStability §6.1: no
-  consumer. GeometricStabilityConditions owns the case of tilt stability (BMS Appendix B, Definition
-  B.1 and Proposition B.2).
+  consumer. The planned GeometricStabilityConditions would own the case of tilt stability (BMS
+  Appendix B, Definition B.1 and Proposition B.2).
 - Jordan–Hölder filtrations of semistable objects of non-integer phase (BLMNPS Remark 14.10): no
   consumer.
 - Toda's weak stability conditions on a filtered lattice (Toda 2010, §2.2, Definition 2.3): a
   different notion, which PT §2 mention as the model for theirs; no consumer.
-- Tilting more than twice, beyond the double tilt of StabilityConditionsOnThreefolds: no consumer
-  in the refereed literature.
+- Tilting more than twice, beyond the double tilt of the planned StabilityConditionsOnThreefolds:
+  no consumer in the refereed literature.
 
 ## Provenance
 

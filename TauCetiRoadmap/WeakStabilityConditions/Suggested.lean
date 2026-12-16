@@ -1,5 +1,4 @@
 import Mathlib
-import TauCeti.CategoryTheory.GrothendieckGroup.Abelian
 import TauCeti.CategoryTheory.GrothendieckGroup.Triangulated.Basic
 import TauCeti.CategoryTheory.Triangulated.Slicing.Basic
 import TauCeti.CategoryTheory.Triangulated.TStructure.Heart
@@ -27,10 +26,10 @@ BridgelandStability §0.1. The theorems are stated for the heart form of BLMNPS,
 bounded t-structure with a central charge that is a weak stability function with the
 Harder–Narasimhan property on the heart, which Tau Ceti makes an abelian category
 (`CategoryTheory.Triangulated.TStructure.instAbelianHeartFullSubcategory`). The README states the
-heart condition through the isomorphism `K₀(A) ≅ K₀(C)` of BridgelandStability §1.1, which is not
-in Tau Ceti; on objects it is the function `X ↦ Z(v[X])` used here, so semistability and
-Harder–Narasimhan filtrations are defined below for a function on the objects of an abelian
-category.
+heart condition through the isomorphism `K₀(A) ≅ K₀(C)` of BridgelandStability §1.1, which Tau
+Ceti has neither at this repository's pin nor on its main branch; on objects it is the function
+`X ↦ Z(v[X])` used here, so semistability and Harder–Narasimhan filtrations are defined below for
+a function on the objects of an abelian category.
 
 Headline theorems stated here:
 
@@ -45,14 +44,14 @@ Headline theorems stated here:
 
 Every headline theorem assumes `[IsTriangulated C]`, which the abelian structure on a heart needs.
 
-Headline theorems of the README that are not stated here, each for the reason given:
+Not stated here:
 
-* the comparison of the variants of the definition (Layer 2, §2.3): it needs the definitions of
-  BLMS, PT and BMS, which this file does not prototype;
-* the topology (Layer 2, §2.4): it needs the extreme phases of BridgelandStability §0.2, which
-  are on Tau Ceti's main branch but not at this repository's pin;
-* the tilt as the action of `ℂ` when no nonzero object has charge zero (Layer 3, §3.3): the
-  action is that of BridgelandStability §5.2, which is not in Tau Ceti.
+* the comparison with the variants of the definition in BLMS, PT and BMS (Layer 2, §2.3), a
+  dictionary for readers of those papers rather than a headline theorem;
+* the topology (Layer 2, §2.4), a definition that no headline theorem needs;
+* the tilt as the action of `ℂ` when no nonzero object has charge zero (Layer 3, §3.3), which
+  needs the action of BridgelandStability §5.2; Tau Ceti has it neither at this repository's pin
+  nor on its main branch.
 -/
 
 namespace TauCetiRoadmap.WeakStabilityConditions
@@ -119,31 +118,6 @@ def HasWeakHNProperty (z : A → ℂ) : Prop :=
 
 end Abelian
 
-/-- A weak stability function on an essentially small abelian category `A` (BLMNPS,
-Definition 14.2; README §0.1): an additive map `Z : K₀(A) → ℂ` taking every nonzero object to
-`ℍ ∪ {0}`. -/
-structure WeakStabilityFunction (A : Type u) [Category.{v} A] [Abelian A]
-    [EssentiallySmall.{w} A] where
-  /-- The central charge. -/
-  Z : AbelianK0 A →+ ℂ
-  /-- Every nonzero object has central charge in `ℍ ∪ {0}`. -/
-  mem_weakHalfPlane : ∀ E : A, ¬ IsZero E → Z (AbelianK0.of E) ∈ weakHalfPlane
-
-namespace WeakStabilityFunction
-
-variable {A : Type u} [Category.{v} A] [Abelian A] [EssentiallySmall.{w} A]
-  (W : WeakStabilityFunction A)
-
-/-- The central charge of an object. -/
-noncomputable def charge (E : A) : ℂ :=
-  W.Z (AbelianK0.of E)
-
-/-- The zero-charge subcategory `A⁰ = {E : Z(E) = 0}` (BLMNPS, Definition 14.3). -/
-def zeroCharge : ObjectProperty A :=
-  fun E => W.charge E = 0
-
-end WeakStabilityFunction
-
 /-! ## Layer 1: weak pre-stability conditions -/
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
@@ -173,16 +147,6 @@ structure WeakPreStabilityCondition where
   mem_ray : ∀ (φ : ℝ) (E : C), slicing.P φ E → ¬ IsZero E →
     ∃ m : ℝ, 0 ≤ m ∧ (m = 0 → ∃ n : ℤ, φ = n) ∧
       Z (v (TriangulatedK0.of E)) = (m : ℂ) * Complex.exp (((Real.pi * φ : ℝ) : ℂ) * Complex.I)
-
-namespace WeakPreStabilityCondition
-
-variable {v}
-
-/-- The zero-charge part `A⁰(σ)`: the objects of `P(1)` of central charge zero (README §1.1). -/
-def zeroCharge (σ : WeakPreStabilityCondition v) : ObjectProperty C :=
-  fun E => σ.slicing.P 1 E ∧ σ.Z (v (TriangulatedK0.of E)) = 0
-
-end WeakPreStabilityCondition
 
 section Heart
 
@@ -236,40 +200,20 @@ section Abelian
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
-/-- A Noetherian torsion subcategory (BLMNPS, Definition 14.6), for an object property `B` closed
-under subobjects, quotients and extensions, such as a zero-charge subcategory (README §0.1(a)):
-every object of `B` is Noetherian, and `(B, B^⊥)` is a torsion pair, that is, every object `E`
-has a subobject in `B` whose quotient receives no nonzero map from an object of `B`. The
-README's §2.1 proves the chain form of BLMNPS, Remark 14.7, for such `B`. -/
+/-- Torsion sequences for an object property `B` (README §2.1): every object `E` has a subobject
+in `B` whose quotient lies in the right orthogonal `B^⊥`, so that `(B, B^⊥)` is a torsion pair.
+The subobject is then the largest subobject of `E` in `B`. -/
+def HasTorsionSequences (B : ObjectProperty A) : Prop :=
+  ∀ E : A, ∃ T : Subobject E, B (T : A) ∧ B.rightOrthogonal (cokernel T.arrow)
+
+/-- A Noetherian torsion subcategory (BLMNPS, Definition 14.6), for a Serre class `B`
+(`ObjectProperty.IsSerreClass`), such as a zero-charge subcategory (README §0.1(a)): every object
+of `B` is Noetherian, and `B` has torsion sequences. The README's §2.1 proves the chain form of
+BLMNPS, Remark 14.7, for such `B`. -/
 def IsNoetherianTorsion (B : ObjectProperty A) : Prop :=
-  (∀ X : A, B X → IsNoetherianObject X) ∧
-    ∀ E : A, ∃ T : Subobject E, B (T : A) ∧ ∀ X : A, B X → ∀ f : X ⟶ cokernel T.arrow, f = 0
+  (∀ X : A, B X → IsNoetherianObject X) ∧ HasTorsionSequences B
 
 end Abelian
-
-namespace WeakPreStabilityCondition
-
-variable {v}
-
-/-- The real-linear extension `Λ ⊗ ℝ → ℂ` of the central charge. -/
-noncomputable def realCharge (σ : WeakPreStabilityCondition v) : ℝ ⊗[ℤ] Λ →ₗ[ℝ] ℂ :=
-  σ.Z.toIntLinearMap.liftBaseChange ℝ
-
-/-- The support property with respect to a quadratic form `Q` on `Λ ⊗ ℝ` (README,
-Convention W6): `Q` is negative definite on the kernel of the central charge, and `Q (v E) ≥ 0`
-for every semistable `E`, including those of charge zero. -/
-def SupportProperty (σ : WeakPreStabilityCondition v) (Q : QuadraticForm ℝ (ℝ ⊗[ℤ] Λ)) : Prop :=
-  (∀ x : ℝ ⊗[ℤ] Λ, σ.realCharge x = 0 → x ≠ 0 → Q x < 0) ∧
-    ∀ (φ : ℝ) (E : C), σ.slicing.P φ E → 0 ≤ Q ((1 : ℝ) ⊗ₜ v (TriangulatedK0.of E))
-
-end WeakPreStabilityCondition
-
-/-- A weak stability condition with respect to `v` (README, Convention W6): a weak pre-stability
-condition with the support property with respect to some quadratic form. -/
-structure WeakStabilityCondition extends WeakPreStabilityCondition v where
-  /-- The support property holds with respect to some quadratic form on `Λ ⊗ ℝ`. -/
-  exists_supportProperty :
-    ∃ Q : QuadraticForm ℝ (ℝ ⊗[ℤ] Λ), toWeakPreStabilityCondition.SupportProperty Q
 
 section Heart
 
@@ -364,9 +308,11 @@ tilt of `p` at `b`, and let `E` be an object of its heart with nonzero charge. T
 semistable for the tilt if and only if either `Im Z(E) ≥ 0` and `E` is a semistable object of
 the old heart with `Hom(A⁰, E) = 0`, or `Im Z(E) < 0` and `E` is an extension `U[1] → E → V`
 with `U` semistable and `V ∈ A⁰`, with `Hom(A⁰, E) = 0` when `Im Z_b(E) > 0`. BLMNPS print the
-last condition as a consequence; the README's §3.2(d) explains why it is a condition. -/
-theorem isWeakSemistable_tilt_iff (p : WeakHeartPair v) (hp : p.TiltingProperty) (b : ℝ)
-    (p' : WeakHeartPair v) (hZ : p'.Z = (Complex.I - (b : ℂ))⁻¹ • p.Z)
+last condition as a consequence; the README's §3.2(d) explains why it is a condition. Of the
+tilting property, the statement assumes only that `A⁰` has torsion sequences, which give the
+largest subobject in `A⁰`: with the Harder–Narasimhan property, that is all the proof uses. -/
+theorem isWeakSemistable_tilt_iff (p : WeakHeartPair v) (hp : HasTorsionSequences p.zeroCharge)
+    (b : ℝ) (p' : WeakHeartPair v) (hZ : p'.Z = (Complex.I - (b : ℂ))⁻¹ • p.Z)
     (ht : p'.t.heart = p.tiltedHeart b) (E : p'.t.heart.FullSubcategory)
     (hE : p'.charge E ≠ 0) :
     IsWeakSemistable p'.charge E ↔
