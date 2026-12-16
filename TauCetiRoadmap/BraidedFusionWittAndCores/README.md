@@ -19,11 +19,11 @@ TensorGroupActionsAndEquivariantization supplies local modules and de-equivarian
 
 ### 0.1 Connected étale algebras and modules
 
-Use CategoryTheory.MonObj and IsCommMonObj for algebra objects. Define separability by an A-bimodule section of multiplication. Construct algebra maps, connected components and finite right A-module categories; prove semisimplicity from separability. Construct the actual relative tensor product, rigid right-module category, free-module central functor and forgetful adjoints. Define local modules by the double-braiding equation and prove their braided fusion structure over the stated characteristic-zero field.
+Use `CategoryTheory.MonObj` and `CategoryTheory.IsCommMonObj` for algebra objects. Define separability by an A-bimodule section of multiplication. Construct algebra maps, connected components and finite right A-module categories; prove semisimplicity from separability. Construct the actual relative tensor product, rigid right-module category, free-module central functor and forgetful adjoints. Define local modules by the double-braiding equation and prove their braided fusion structure over the stated characteristic-zero field.
 
 Source: DMNO Definition 2.5, Proposition 2.7, Definition 3.1, §§3.3–3.4 and Lemma 3.11. EGNO §8.8 is a construction input.
 
-*Needs:* Mathlib CategoryTheory.MonObj and IsCommMonObj; TensorMoritaAndCentres §0.1; TensorGroupActionsAndEquivariantization §0.3 for the balanced product and complex local-module convention.
+*Needs:* Mathlib `CategoryTheory.MonObj` and `CategoryTheory.IsCommMonObj`; TensorMoritaAndCentres §0.1; TensorGroupActionsAndEquivariantization §0.3 for the balanced product and complex local-module convention.
 
 ### 0.2 Étale algebras in Deligne products
 
@@ -83,13 +83,13 @@ Source: DMNO Definition 5.10, Lemma 5.12, Theorem 5.13 and Corollary 5.14.
 
 ### 3.2 Pointed Witt classes and Ising examples
 
-Use TauCeti.FiniteQuadraticModule, IsMetabolic, primaryDecomposition and nonempty_isometry_iff_bilinear_isometry_and_gaussSign_eq, as recorded by IntegralLattices milestones 1G–1H. Along a specified compatible root-of-unity embedding ℚ/ℤ→k× compare these forms with the k×-valued metric groups of ConcreteFusionCategories §2.1. Construct the metric Witt quotient, product and inverse, isotropic reduction and its injective map to the categorical Witt group.
+Use `TauCeti.FiniteQuadraticModule`, `TauCeti.FiniteQuadraticModule.IsMetabolic`, `TauCeti.FiniteQuadraticModule.primaryDecomposition` and `TauCeti.FiniteQuadraticModule.nonempty_isometry_iff_bilinear_isometry_and_gaussSign_eq`, as recorded by IntegralLattices milestones 1G–1H. Along a specified compatible root-of-unity embedding ℚ/ℤ→k× compare these forms with the k×-valued metric groups of ConcreteFusionCategories §2.1. Construct the metric Witt quotient, product and inverse, isotropic reduction and its injective map to the categorical Witt group.
 
 Compute its prime-primary pieces: W_pt(2)≅ℤ/8⊕ℤ/2; W_pt(p)≅ℤ/4 for p≡3 mod 4; W_pt(p)≅ℤ/2⊕ℤ/2 for p≡1 mod 4. Give explicit cyclic metric generators and relations, using square and nonsquare parameters at odd p. For Ising braidings construct a pointed metric ℤ/4 representative of the square of the Witt class and prove this pointed class has order 8. Injectivity of W_pt→W then gives exact order 16 for the Ising class. Over ℂ also compute the positive spherical Gauss-sum comparison.
 
 Source: DMNO §5.3, Proposition 5.17, Lemma 5.27 and §6.4 item (3); DGNO Lemma B.24.
 
-*Needs:* §§2.1–2.2, 3.1; Tau Ceti FiniteQuadraticModule, IsMetabolic, primaryDecomposition and quadratic-module classification; ConcreteFusionCategories §§2.1–2.2, 3.1–3.2; BraidedFusionAndModularData §§3.1, 4.1; PivotalSpherical §6.3 for the complex Gauss-sum comparison.
+*Needs:* §§2.1–2.2, 3.1; `TauCeti.FiniteQuadraticModule`, `TauCeti.FiniteQuadraticModule.IsMetabolic`, `TauCeti.FiniteQuadraticModule.primaryDecomposition` and quadratic-module classification; ConcreteFusionCategories §§2.1–2.2, 3.1–3.2; BraidedFusionAndModularData §§3.1, 4.1; PivotalSpherical §6.3 for the complex Gauss-sum comparison.
 
 **Check.** The semion form on ℤ/2 with q(1)=i has Witt order 8. It is not a centre, since a Lagrangian algebra would have FP dimension √2.
 
@@ -101,6 +101,8 @@ For a braided fusion C choose a maximal Tannakian subcategory E≃Rep(G), prove 
 
 Source: DGNO Definition 5.8, Remark 5.10 and Proposition 4.56(i); EGNO §8.27.3 is a survey.
 
+**Check.** For C=E=Rep(G) with G nontrivial, the core is Vec and the action of G on it is trivial: Γ=1. Neither that action nor the grading is required to be faithful in this general braided example.
+
 *Needs:* BraidedFusionAndModularData §§0.1, 4.2; TannakianCategories §4.4; TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.1–3.2.
 
 ### 4.2 Independence and anisotropy
@@ -109,24 +111,24 @@ Prove that choices of maximal E yield braided equivalent cores with conjugate id
 FPdim(Core_E(C))=FPdim(E′)/|G|=FPdim(C)FPdim(E∩C′)/|G|².
 Prove that the core is nondegenerate iff the Müger centre C′ is Tannakian, and in particular that a nondegenerate C has nondegenerate core. Keep this condition distinct from complete anisotropy.
 
-Source: EGNO §8.27.3; DGNO Theorem 5.9, Proposition 5.14, Corollary 5.15 and §5.5.2. The cited papers supply the detailed targets.
+Source: EGNO §8.27.3; DGNO Theorem 5.9, Proposition 5.14, Corollary 5.15 and §5.5.2.
 
-*Needs:* §4.1; §§0.2, 1.1; TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.2.
+*Needs:* §4.1; §§0.1–0.2; TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.2.
 
 ## Scope and ownership
 
-This roadmap owns categorical Witt equivalence, anisotropic representatives, braided cores and the finite-quadratic-module Witt quotient that IntegralLattices leaves to a successor. Its carriers and primary classification are the native Tau Ceti ones. FusionArithmeticAndLifting owns group-theoretical recognition. FusionExtensionsAndBrauerPicard owns Brauer–Picard and G-extension obstruction theory. Physical anyon models and general braid-image finiteness conjectures are outside these targets.
+This roadmap owns categorical Witt equivalence, anisotropic representatives, braided cores and the finite-quadratic-module Witt quotient and categorical comparison of §3.2. Its carriers and primary classification are the native Tau Ceti ones. IntegralLattices names the future standalone successor FiniteQuadraticModuleWittTheory: the Gauss-sign homomorphism to ℤ/8 and the equivalence between trivial Witt class and existence of a Lagrangian subgroup remain in that successor’s charter. They are not prerequisites or implementation targets of this roadmap. FusionArithmeticAndLifting owns group-theoretical recognition. FusionExtensionsAndBrauerPicard owns Brauer–Picard and G-extension obstruction theory. Physical anyon models and general braid-image finiteness conjectures are outside these targets.
 
 
 ## Exact supplier contracts
 
 ### From Mathlib and Tau Ceti
 
-Use `CategoryTheory.MonObj` and `IsCommMonObj` for algebra objects; §0.1 constructs separability and general-field local right modules. Tau Ceti's `FiniteQuadraticModule`, `IsMetabolic`, `primaryDecomposition` and finite quadratic-module classification (the carriers used by IntegralLattices milestones 1G/1H) supply the pointed arithmetic side. §3.2 constructs its Witt quotient and comparison with metric categories, not another quadratic-module classification.
+Use `CategoryTheory.MonObj` and `CategoryTheory.IsCommMonObj` for algebra objects; §0.1 constructs separability and general-field local right modules. `TauCeti.FiniteQuadraticModule`, `TauCeti.FiniteQuadraticModule.IsMetabolic`, `TauCeti.FiniteQuadraticModule.primaryDecomposition` and finite quadratic-module classification (the carriers used by IntegralLattices milestones 1G/1H) supply the pointed arithmetic side. §3.2 constructs its Witt quotient and comparison with metric categories, not another quadratic-module classification.
 
 ### From FiniteTensorAndExactModuleCategories, TensorMoritaAndCentres and TensorGroupActionsAndEquivariantization
 
-FiniteTensorAndExactModuleCategories §§0.4–0.5 supplies finite Deligne products and FP dimension. TensorMoritaAndCentres §§0.1, 2.1–2.2 and 3.1–3.3 supplies balanced tensor products, Morita and centre reconstruction. TensorGroupActionsAndEquivariantization §§0.3, 2.1–2.2 and 3.1–3.2 supplies the complex local-module convention, de-equivariantization and its faithful neutral-component action. §0.1 here generalizes the local-module construction to algebraically closed characteristic-zero fields without importing extra Frobenius data as a hypothesis.
+FiniteTensorAndExactModuleCategories §§0.4–0.5 supplies finite Deligne products and FP dimension. TensorMoritaAndCentres §§0.1, 2.1–2.2 and 3.1–3.3 supplies balanced tensor products, Morita and centre reconstruction. TensorGroupActionsAndEquivariantization §§0.3, 2.1–2.2 and 3.1–3.2 supplies the complex local-module convention, de-equivariantization, its G-grading (faithful when the original braided category is nondegenerate) and the action of G on the neutral component, whose image is the Γ retained in §4.1. §0.1 here generalizes the local-module construction to algebraically closed characteristic-zero fields without importing extra Frobenius data as a hypothesis.
 
 ### From ConcreteFusionCategories, BraidedFusionAndModularData, PivotalSpherical and TannakianCategories
 

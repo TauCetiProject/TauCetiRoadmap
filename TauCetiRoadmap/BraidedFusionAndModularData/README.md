@@ -85,10 +85,10 @@ Source: [EGNO] §8.22; [DGNO] Lemma 3.15, Definitions 3.18–3.19 and Propositio
 Under a spherical structure, construct `S`, prove symmetry, duality and
 unit-row formulas, and show independence of simple representatives.
 Establish the multiplicative character identities
-`h_j(i)=S_ij/d_j`, using simple-dimension nonvanishing from PivotalSpherical §6.9 and the
+`h_j(i)=S_ij/d_j`, using simple-dimension nonvanishing from PivotalSpherical §6.1 and the
 fusion-coefficient relation. Distinguish the ordinary trace-pairing
 nondegeneracy from invertibility of this matrix.
-*Needs:* Layer 0, existing spherical traces and split Grothendieck ring;
+*Needs:* Layer 0, PivotalSpherical §6.1, existing spherical traces and split Grothendieck ring;
 [EGNO] §§8.13–8.14.
 
 ### 1.2 Transparent centre and factorizability
@@ -168,11 +168,11 @@ balancing; [EGNO] §8.15, especially Proposition 8.15.4.
 
 ### 3.2 Projective modular action
 
-For modular C, prove (ST)^3=τ₋S² and S⁴=dim(C)²I, using the inverse-twist convention. Use the native Tau Ceti presentation and lift of SL₂(ℤ) to construct the homomorphism to the projective linear group of ℂ^(SimpleClasses C), with s↦S/sqrt(dim C) and t↦T. Verify the presentation relations on these matrices. A projective representation need not factor through PSL₂ because the dual permutation need not be scalar; no canonical linear lift or congruence-kernel theorem is asserted.
+For modular C, prove (ST)^3=τ₋S² and S⁴=dim(C)²I, using the inverse-twist convention. The presentation is SL₂(ℤ)=⟨s,t | (st)³=s², s⁴=1⟩ ([EGNO] (8.63)). Its native realization `TauCeti.ModularGroup.slPresentation` uses generators s and r=st, sent to `ModularGroup.S` and `ModularGroup.R`, with relations s⁴=1 and s²=r³; `TauCeti.ModularGroup.slLift` is its universal property. Use this existing presentation to construct the homomorphism to the projective linear group of ℂ^(SimpleClasses C), with s↦S/sqrt(dim C) and t↦T. Verify the two presentation relations on these projective matrix classes. A projective representation need not factor through PSL₂ because the dual permutation need not be scalar; no canonical linear lift or congruence-kernel theorem is asserted.
 
 Source: [EGNO] Theorem 8.16.1 and presentation (8.63).
 
-*Needs:* §3.1; Tau Ceti `ModularGroup.slPresentation` and `ModularGroup.slLift`; the projectivization of the matrix action constructed here.
+*Needs:* §3.1; `TauCeti.ModularGroup.slPresentation` and `TauCeti.ModularGroup.slLift`; the projectivization of the matrix action constructed here.
 
 ## Layer 4: finite-order twists and projective character estimates
 
@@ -188,11 +188,13 @@ Source: [EGNO] Theorem 8.18.1 and Corollary 8.18.2(i); Vafa, Toward classificati
 
 For nondegenerate braided fusion C prove D″=D and FPdim(D)FPdim(D′)=FPdim(C). For general braided fusion C in characteristic zero prove FPdim(D)FPdim(D′)=FPdim(C)FPdim(D∩C′). Prove the adjoint/commutator centralizer identities with their double-centralizer hypotheses, and derive the symmetric and Lagrangian dimension consequences.
 
+*Needs:* §§0.1–0.3, 1.2; FiniteTensorAndExactModuleCategories §0.5, for these pivot-free dimension formulas.
+
 Over ℂ prove that a weakly integral fusion category is pseudo-unitary (EGNO Proposition 9.6.5 and Corollary 9.6.6). Use PivotalSpherical §6.3 for its canonical spherical structure with positive simple dimensions d_X=FPdim(X). In this structure prove |s_XY|=d_Xd_Y iff the double braiding on X⊗Y is a nonzero scalar. For integral braided fusion C and simples with coprime integer FP dimensions prove the dichotomy: X,Y projectively centralize or s_XY=0. Construct the cyclotomic/algebraic-integer estimates; if a centre or sphericalization is used, prove the required comparison and descent.
 
 Source: [EGNO] Theorems 8.21.1 and 8.21.5, Corollary 8.21.7, Lemma 8.22.1, Propositions 8.22.5–8.22.6, Corollary 8.22.7 and Lemma 9.15.1; [DGNO] Theorems 3.10 and 3.14 and Propositions 3.22 and 3.25.
 
-*Needs:* §§0.1–0.3, 1.1–1.2, 2.1–2.3, 4.1; FiniteTensorAndExactModuleCategories §0.5; PivotalSpherical §§6.3, 6.8–6.9.
+*Needs:* the preceding centralizer formulas; §§1.1–1.2, 2.1–2.3, 4.1; PivotalSpherical §§6.3, 6.8–6.9, for the positive spherical character estimates and coprime dichotomy.
 
 **Check.** In Z(Rep(S₃)), X=(e,ρ) for the two-dimensional irreducible ρ and Y=(τ,1) on the transposition class have FP dimensions 2 and 3. Their S-entry is zero because χ_ρ(τ)=0; they do not projectively centralize.
 
@@ -200,7 +202,7 @@ Source: [EGNO] Theorems 8.21.1 and 8.21.5, Corollary 8.21.7, Lemma 8.22.1, Propo
 
 For a braided fusion category choose a natural isomorphism ψ_X:X→L²(X), not assumed monoidal, with unit normalization. Construct the positive and negative double-dual traces Tr₊ and Tr₋ and nonzero simple dimensions d₊(X),d₋(X). Define the mixed partial trace and
 s̃_XY=(Tr₋⊗Tr₊)(c_(Y,X)c_(X,Y))/(d₋(X)d₊(Y)).
-Prove independence of ψ by its scalar change on simple classes, independence of representatives, and the comparison with the spherical S-matrix. Use TauCeti.drinfeldNatIso for the right double dual and transport through left/right cancellation to the chosen left double-dual functor L²; construct and extend simple choices to the whole category rather than assuming a pivotal structure exists.
+Prove independence of ψ by its scalar change on simple classes, independence of representatives, and the comparison with the spherical S-matrix. Use `TauCeti.drinfeldNatIso` for the right double dual and transport through left/right cancellation to the chosen left double-dual functor L²; construct and extend simple choices to the whole category rather than assuming a pivotal structure exists.
 
 Let F_YZ:Y⊗Z→L²(Y⊗Z) be the double-dual tensorator applied to ψ_Y⊗ψ_Z, and a_YZ=ψ_(Y⊗Z)⁻¹F_YZ. Define T^W_YZ as the trace of g↦a_YZ g on Hom(W,Y⊗Z). Prove the transformation factor α_Yα_Z/α_W under ψ↦ψα and define
 Ñ^W_YZ=d₊(W)T^W_YZ/(d₊(Y)d₊(Z)).
@@ -274,12 +276,18 @@ bounds. `TauCeti.exists_leftTrace_comp_ne_zero` and
 These are separate from the centre FP square, Müger transparency and
 S-matrix invertibility. Use the actual matrix,
 trace, finite simple-family and group-presentation APIs.
+`TauCeti.leftDim_ne_zero_of_surjective`, recorded in PivotalSpherical §6.1,
+supplies the simple-dimension nonvanishing used in §1.1.
+`TauCeti.ModularGroup.slPresentation` and `TauCeti.ModularGroup.slLift`
+supply the presentation and universal property used in §3.2.
 
 ### From FuchsianOrbifolds
 
 Layer 2 supplies the presentation of `PSL₂(ℤ)` obtained from the modular
-triangle. Section 3.2 here constructs the `SL₂(ℤ)` presentation and its
-central-extension comparison.
+triangle. It is a related comparison, not a supplier of §3.2: that section
+reuses the pinned `TauCeti.ModularGroup.slPresentation` and
+`TauCeti.ModularGroup.slLift`, rather than reconstructing the presentation
+or a central-extension proof.
 
 ### From PresentationsOfMonoidalCategories
 

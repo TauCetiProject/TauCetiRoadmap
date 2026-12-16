@@ -20,7 +20,8 @@ placeholder here. The modular-centre theorem of README 2.3 additionally
 needs finite semisimplicity and finite simple classes of `Center C`, supplied
 by PivotalSpherical 11.3; inherited pivotal/spherical structures alone do not
 provide these. The projective SL₂(ℤ) representation of README 3.2 uses native
-ModularGroup.slPresentation and slLift; converting these numerical matrices
+`TauCeti.ModularGroup.slPresentation` and `TauCeti.ModularGroup.slLift`;
+converting these numerical matrices
 into its projective action is a separate construction.
 Layer 4 below records finite-order twists and the coprime dichotomy; the latter
 explicitly requires the canonical positive spherical dimension comparison.
@@ -128,7 +129,8 @@ def ProjectivelyCentralize (X Y : C) : Prop :=
   ∃ c : ℂ, c ≠ 0 ∧
     (β_ X Y).hom ≫ (β_ Y X).hom = c • 𝟙 (X ⊗ Y)
 
-/-- README 4.1; EGNO Theorem 8.18.1. No modularity hypothesis is added. -/
+/-- The complex spherical instance of README 4.1 and EGNO Theorem 8.18.1,
+for the twist of the chosen spherical structure. No modularity hypothesis is added. -/
 theorem twist_pow_eq_one :
     ∃ N : ℕ, 0 < N ∧ ∀ i : SimpleClasses C, tMatrix C i i ^ N = 1 := by
   sorry
