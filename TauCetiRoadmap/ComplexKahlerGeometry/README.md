@@ -886,11 +886,9 @@ values, hence for all values, since they are holomorphic in the other variables;
 across the regular points of `V(f)`. It then extends across the singular locus of `V(f)`, of codimension at
 least two (3.4), by 3.5's Hartogs extension.
 
-*Needs:* 3.3's circle Laurent coefficients (the expansion with coefficients holomorphic in the other variables,
-and the extension when the coefficients of negative order vanish, are proved in this target); 3.4's singular
-locus with its smaller dimension; 3.5's Hartogs extension; DifferentialGeometry's integration of top-degree
-forms with 1.1's complex orientation; Mathlib's one-variable Cauchy integral formula, local integrability and
-Fubini theorem.
+*Needs:* 3.3's circle Laurent coefficients; 3.4's singular locus with its smaller dimension; 3.5's Hartogs
+extension; DifferentialGeometry 5.2's integration of top-degree forms; 1.1's complex orientation; Mathlib's
+one-variable Cauchy integral formula, local integrability and Fubini theorem.
 
 ### Examples
 
@@ -901,7 +899,7 @@ against the Hartogs and Riemann extension theorems.
 ### Dependencies
 
 Tau Ceti's several-variable Cauchy theory, realified atlas, holomorphic structure sheaf, stalk API
-and meromorphic germ field; ContourIntegration; DifferentialGeometry's integration of top-degree
+and meromorphic germ field; ContourIntegration; DifferentialGeometry 5.2's integration of top-degree
 forms, for 3.5a; Layer 1; RealAnalyticGeometry R1 for the finite
 regular-piece partition. 3.1 (K3.0) precedes Layer 1; the convergent local algebra and
 singular-locus targets precede RealAnalyticGeometry R1, which does not consume the later partition,
@@ -1000,7 +998,7 @@ conjugate-linear in `b`, as in Demailly, Chapter V. In the convention of this ro
 `E` is Griffiths semipositive (seminegative) when `θ_E(ξ ⊗ v) ≥ 0` (`≤ 0`) for all `ξ` and `v`. For
 `u = Σ_j ∂/∂z_j ⊗ u_j ∈ T^(1,0)_x X ⊗ E_x` put `θ_E(u) = Σ_(j,k) ⟨Θ_(jk̄) u_j, u_k⟩`; `E` is Nakano
 semipositive (seminegative) when `θ_E(u) ≥ 0` (`≤ 0`) for all `u` (Demailly, Chapter VII, (6.1)–(6.4),
-pp. 338–339).
+pp. 338–339, where Definition (6.4) credits Griffiths positivity to Griffiths 1969).
 
 Prove the following.
 
@@ -1029,7 +1027,7 @@ So curvature decreases on sub-bundles and increases on quotients: Griffiths and 
 sub-bundles, and Griffiths semipositivity passes to quotients. (Demailly, Chapter V, Th. 14.3 and 14.5 and
 (14.6)–(14.7), pp. 273–275, for the block form and the curvature of `S` and `Q`; Chapter VII, Proposition (6.10),
 p. 340, for the three formulas and the statements on semipositivity and seminegativity; Griffiths 1970, §4,
-Lemmas 4.3, 4.5, 4.13 and 4.14, pp. 137–139; Griffiths 1969.)
+Lemmas 4.3, 4.5, 4.13 and 4.14, pp. 137–139.)
 
 (b) *Flat bundles with an indefinite form.* Let `V` be a holomorphic vector bundle with a flat connection `∇` such
 that `∇^(0,1) = ∂̄_V`, and with a `∇`-parallel nondegenerate Hermitian form `k_V`. Let `S ⊂ V` be a holomorphic
@@ -1066,8 +1064,10 @@ values in `W`, so `Θ(S) = −σ* ∧ σ`.
   curvature forms of opposite signs. A formula with `+|β|²` for the sub-bundle would make `O(−1)` positive.
 - `E = O^p` on an open set of `ℂⁿ` with the flat metric, `g = (g_1, …, g_p)` holomorphic without common zero,
   `S = ker(g : O^p → O)`: the quotient `Q = O^p/S ≅ O` (via `g`) has quotient metric `|g|^(−2)`, and
-  `θ_Q = |β*|²` is `|w|²·Σ_(j,k) (∂_j∂̄_k log|g|²) ξ_j ξ̄_k`, nonnegative, as the semipositivity of (a)
-  requires.
+  `θ_Q = |β*|²` is `|g|^(−2)|w|²·Σ_(j,k) (∂_j∂̄_k log|g|²) ξ_j ξ̄_k`, with `w ∈ Q_x` read as a number
+  through `g`, so that `|g|^(−2)|w|²` is its quotient norm; this is nonnegative, as the semipositivity of (a)
+  requires. For `g = (1, z)` on `ℂ` it is `|w|²|ξ|²(1+|z|²)^(−3)`; dropping the quotient norm would give the
+  exponent `−2`.
 - In (b) the sign of `θ_S` is that of `−k_V` on the image of `σ`: when `k_V` is positive definite on all of `V`,
   (a) applies with `β = σ` and gives `θ_S = −|σ|² ≤ 0`. So when `k_V` is positive somewhere on `S^(⊥k)`,
   `W = S^(⊥k)` is not available, and the hypothesis on `W` is needed.
@@ -3877,7 +3877,8 @@ connection, through P1.0) and HodgeStructures (linear Hodge structures).
   102–109, for the holomorphic structure defined by an integrable `(0,1)` connection in 4.2.
 - Griffiths, *Hermitian differential geometry, Chern classes, and positive vector bundles*, in
   *Global Analysis. Papers in Honor of K. Kodaira* (D. C. Spencer and S. Iyanaga, eds.), University
-  of Tokyo Press and Princeton University Press, 1969, 185–251, for 4.2a(a).
+  of Tokyo Press and Princeton University Press, 1969, 185–251, for the notion of Griffiths positivity in
+  4.2a, which Demailly, Chapter VII, Definition (6.4), credits to it.
 - Griffiths, *Periods of integrals on algebraic manifolds III*, Publ. Math. IHÉS 38 (1970),
   125–180, §4, Lemmas 4.3, 4.5, 4.13 and 4.14, pp. 137–139, and Theorem 5.2, p. 139, for 4.2a.
 - Webster, *A new proof of the Newlander–Nirenberg theorem*, Math. Z. 201 (1989), 303–316, for the convex-domain homotopy and rapidly converging iteration route.
