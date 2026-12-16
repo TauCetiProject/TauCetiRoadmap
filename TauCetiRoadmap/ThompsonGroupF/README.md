@@ -226,7 +226,7 @@ and at `1`. Prove:
   of the elements that are the identity near `0` and near `1`; so the abelianization of `F` is
   `ℤ × ℤ` (clayMargalit17, §16.4, Exercises 26, 31–35; cannonFloydParry96, Theorem 4.1).
 
-*Needs:* §§1.2, 3.2; Mathlib `Abelianization`, `commutator`.
+*Needs:* §§1.2, 3.2; Mathlib `Group.Abelianization`, `commutator`.
 
 **Checks.**
 
@@ -260,7 +260,7 @@ Prove (clayMargalit17, §16.1, Exercises 5 and 6):
   product of `ℤ` by `ℤ`;
 - the centre of `F` is trivial.
 
-*Needs:* §§1.2, 4.2; LamplighterGroups §1.1; Mathlib `Monoid.IsTorsionFree`.
+*Needs:* §§1.2, 4.2; LamplighterGroups §1.1; Mathlib `IsMulTorsionFree`.
 
 **Checks.**
 
@@ -343,8 +343,8 @@ HyperbolicGroups §6.2.
 - `OrderIso` and the group structure on `α ≃o α` (`Mathlib/Order/RelIso/Group.lean`);
   `unitInterval`; the group structure on `X ≃ₜ X` (`Mathlib/Topology/Homeomorph/Defs.lean`).
 - `BinaryTree`, `BinaryTree.numLeaves`, the notation `△` (`Mathlib/Data/Tree/Basic.lean`).
-- `PresentedGroup`, `Group.IsFinitelyPresented`, `Abelianization`, `commutator`,
-  `IsSimpleGroup`, `Monoid.IsTorsionFree`.
+- `PresentedGroup`, `Group.IsFinitelyPresented`, `Group.Abelianization`, `commutator`,
+  `IsSimpleGroup`, `IsMulTorsionFree`.
 
 ### From other roadmaps
 
