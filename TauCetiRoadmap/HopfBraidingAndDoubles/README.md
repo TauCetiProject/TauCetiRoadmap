@@ -1431,6 +1431,222 @@ independent rank reduction, complete corrected 33-group filter and
 finite-list S-separation retain their full scope. Native validation
 is UNRUN.
 
+### Source-derived α=5 constructions
+
+[CGR, Theorem 2, printed p. 13 / PDF page 14] explicitly lists
+`Z₇⋊Z₆` with order 42 and rank 44, and `SL₂(F₃)` with order 24
+and rank 42. Use these as construction and count source pointers;
+derive their actual models, socles, conjugacy classes and centralizer
+isomorphisms below. The bounded C₆ family also supplies two further
+k≤9 constructions. These are source-supported roadmap targets,
+not completed Lean proofs. The 33-group conclusion of [CGR] is
+not an input to L₉ completeness or to a complete α=5 classification.
+Here α counts classes outside the socle, k is class number and
+r is finite-double rank.
+
+#### Fixed-point-free C₆ complements
+
+Let H be a nontrivial abelian group with elementary abelian Sylow
+subgroups, and let `⟨g⟩≅C₆` act so that every nonidentity complement
+element is fixed-point-free on H. With h=|H|, the nonidentity kernel
+orbits have size six and the five nonidentity complement cosets are
+single classes. Thus `k=6+(h−1)/6`, and k≤9 implies h≤19.
+
+Exclude 2- and 3-Sylow kernel components: the complement subgroup
+of order equal to the characteristic has a nonzero fixed vector on
+any nonzero elementary abelian module. At other primes the C₆
+representation is semisimple, and every eigenvalue has exact order
+six, since a smaller order would fix a vector under a nonidentity
+complement power. For p≡1 modulo 6 the primitive roots lie in Fₚ;
+for p≡5 modulo 6 their degree is two, whose smallest eligible
+kernel order is 5²=25. Among eligible primes at most 19, only
+7,13,19 remain; higher powers and products exceed the bound.
+Consequently this bounded family has exactly H=C₇,C₁₃,C₁₉.
+The two primitive sixth roots at each prime are inverse, and
+g↦g⁻¹ identifies the two actions. The trivial kernel would give
+C₆ with α=0 and is excluded.
+
+Fix the exact presentations
+
+`Gₚ=⟨a,g | aᵖ=g⁶=1, gag⁻¹=aʲ⟩`
+
+with these parameters:
+
+| p | j | Inverse root | j³ modulo p | Order of Gₚ | k(Gₚ) | r(Gₚ) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 7 | 3 | 5 | −1 | 42 | 7 | 44 |
+| 13 | 4 | 10 | −1 | 78 | 8 | 64 |
+| 19 | 8 | 12 | −1 | 114 | 9 | 96 |
+
+Prove that each j has order six and these presentations give the
+specified semidirect products. Their normal kernel Cₚ is minimal
+normal, and `C_(Gₚ)(Cₚ)=Cₚ`. A normal subgroup disjoint from Cₚ
+would commute with it, so cannot be nontrivial. Thus the socle is
+Cₚ, and the five outside coset classes give α(Gₚ)=5.
+
+For every Gₚ give the following exhaustive classes and centralizers:
+
+- The identity has centralizer Gₚ.
+- Each orbit `{aⁱ,a^(ji),…,a^(j⁵i)}`, i≠0 modulo p, counted once,
+  has centralizer Cₚ. There are (p−1)/6 such classes.
+- The five classes Cₚgˡ, represented by gˡ for l=1,…,5, each
+  have centralizer `⟨g⟩≅C₆`.
+
+Prove each outside coset is one class using the bijectivity of
+1−jˡ on the kernel. Fixed-point-freeness excludes outside elements
+from a nonidentity kernel centralizer and nonidentity kernel
+elements from a complement centralizer. Applying the preceding
+centralizer-character comparison gives
+
+`r(Gₚ)=k(Gₚ)+((h−1)/6)h+5·6=(h²+215)/6`.
+
+Exactly G₇ passes r≤50; G₁₃ and G₁₉ still supply k≤9 entries for
+this construction family. They are derived extensions of the
+same model, not additional rows asserted by the CGR r≤50 list.
+
+#### SL₂(F₃) as Q₈⋊C₃
+
+Use the actual determinant-one matrix group over F₃. A nonzero
+first column has eight choices and the determinant-one equation
+has three second-column solutions, so its order is 24. Take
+
+`A=[[0,1],[−1,0]]`, `B=[[1,1],[1,−1]]`,
+`t=[[0,1],[−1,−1]]`.
+
+Prove the matrix identities
+`A²=B²=−I`, `AB=−BA`, `t³=I`, `t≠I`,
+`tAt⁻¹=B` and `tBt⁻¹=AB`.
+They identify the actual normal quaternion subgroup
+`Q₈={I,−I,±A,±B,±AB}`; t cyclically permutes A,B,AB and has
+order three. Thus `⟨A,B,t⟩=Q₈⋊C₃` has order 24 and is all of
+SL₂(F₃). Compare it with the exact presentation
+
+`⟨u,v,t | u⁴=1, v²=u², vuv⁻¹=u⁻¹,
+t³=1, tut⁻¹=v, tvt⁻¹=uv⟩`.
+
+The relations reduce every word to a quaternion word times tʲ,
+j=0,1,2, giving at most 24 elements. The matrix image has 24,
+so the comparison is an isomorphism, rather than merely a
+surjective representation.
+
+Prove the socle is `{I,−I}≅C₂`. Commuting with A and B forces
+a matrix to be scalar, so the centralizer of Q₈ in SL₂(F₃) is
+{I,−I}. The only normal subgroups of the whole group contained
+in Q₈ are 1,{I,−I},Q₈: conjugation by t permutes the three
+cyclic order-four subgroups. A minimal normal subgroup disjoint
+from Q₈ would commute with it and lie in its centralizer;
+a minimal normal subgroup meeting Q₈ lies in Q₈. Hence {I,−I}
+is the unique minimal normal subgroup.
+
+Inside Q₈ the six noncentral elements form one conjugacy class:
+Q₈ conjugation supplies the inverse pairs, and t permutes them.
+Its representative A has centralizer `⟨A⟩≅C₄`. The remaining
+sixteen elements have four class representatives t,−t,t²,−t²,
+each with centralizer `⟨−I,t⟩≅C₆`. Indeed t is nontrivial
+unipotent in characteristic three; every commuting matrix has
+form `cI+b(t−I)` with `(t−I)²=0`, and determinant c².
+In SL₂(F₃), c=±1 and b∈F₃, giving exactly six matrices and
+the displayed cyclic subgroup. The same centralizer applies
+to all four representatives.
+
+The abelian quotient by Q₈ distinguishes the two outside cosets;
+within either coset, tʲ and −tʲ have distinct traces 2 and 1 in F₃.
+Each class therefore has size 24/6=4, and the four classes fill
+both cosets. This gives every class and centralizer:
+
+| Representative | Class size | Element order | Centralizer type | k(C_G(x)) |
+| --- | --- | --- | --- | --- |
+| I | 1 | 1 | SL₂(F₃) | 7 |
+| −I | 1 | 2 | SL₂(F₃) | 7 |
+| A | 6 | 4 | C₄ | 4 |
+| t | 4 | 3 | C₆ | 6 |
+| −t | 4 | 6 | C₆ | 6 |
+| t² | 4 | 3 | C₆ | 6 |
+| −t² | 4 | 6 | C₆ | 6 |
+
+The class arguments and sizes `1+1+6+4+4+4+4=24` give k=7.
+Only the first two classes lie in the socle, so α=5. The exact
+centralizer sum is `r=2·7+4+4·6=42`, agreeing with [CGR].
+Thus this group passes r≤50.
+
+#### Distinctness and retained obligations
+
+These four constructions have different orders 42,78,114,24.
+At order 24, SL₂(F₃) has k=7, distinguishing it from S₄ with
+k=5 and C₂×A₄ with k=8; its matrix model and presentation
+remain the identifying data. Exactly G₇ and SL₂(F₃) among
+these four pass r≤50.
+
+The scope is these explicit constructions and the stated bounded
+fixed-point-free C₆ family. Other α=5 groups and the complete
+L₉/centralizer theorem still require their classification inputs.
+The independent r≤50⇒k≤9 reduction, complete corrected 33-group
+filtering and finite-list S-separation targets retain their full
+scope. CGR's published list is a source pointer for the two
+constructions, not a circular completeness proof. All presentation,
+socle, class-centralizer and connecting proofs remain roadmap
+targets; native validation is UNRUN.
+
+### An explicit independent rank-reduction contract
+
+[CGR, proof of Theorem 2, printed p. 14 / PDF page 15] reports the
+maximum-order bounds `ℓ(2)=2`, `ℓ(3)=3`, `ℓ(4)=4`, `ℓ(5)=8` for finite
+groups with nontrivial centre and class number at most the argument.
+The following elementary argument supplies their mathematical derivation;
+its formal proof remains a prerequisite, independent of the desired 33-group list.
+Only these four order upper bounds are needed for the r≤50 reduction.
+
+#### Elementary proofs of the four order upper bounds
+
+For finite G with nontrivial centre, put g=|G|, z=|Z(G)| and k=k(G).
+If G is abelian then g=k. Otherwise z≥2 and G/Z(G) is noncyclic:
+a cyclic centre quotient makes every element a power of one lift
+times a central element, hence makes G abelian. Groups of order
+1,2,3 are cyclic, so the quotient cardinality identity gives g≥4z.
+Each noncentral x has two disjoint cosets Z(G), xZ(G) inside C_G(x),
+so |C_G(x)|≥2z and its class size is at most g/(2z).
+There are exactly z central singleton classes and k−z other classes.
+When k≤5, the class equation gives
+
+`g ≤ z+(5−z)g/(2z)` and
+`1 ≤ z/g+(5−z)/(2z) ≤ 1/4+(5−z)/(2z)`.
+
+All quantities divided by are positive. Rearranging yields z≤2,
+hence z=2, and `g≤2+3g/4` gives g≤8. If k≤4, the same argument
+first gives z=2 and then `g≤2+g/2`, so g≤4, contradicting g≥4z=8.
+Thus centred groups with k≤4 are abelian; their order equals their
+class number. This proves precisely the upper bounds 2,3,4,8 needed
+above, without classifying all groups of class number at most five.
+
+Formalize the centre-quotient cyclicity implication, the prime-order
+quotient cases, subgroup/quotient and orbit-centralizer cardinalities,
+central singleton classes, class partition and these rational
+inequalities in the existing finite-group interface. Use Mathlib's
+class-equation supplier already named here; do not introduce custom
+group or conjugacy-class carriers. These elementary arguments and the
+following reduction received independent mathematical source review;
+their Lean proofs are still native UNRUN, not supplied as axioms.
+
+For a nonidentity representative a, its centralizer has nontrivial
+centre, containing a. If its class number is at most j, its order
+is at most ℓ(j) and its conjugacy class has size at least |G|/ℓ(j).
+Disjointness inside G minus the identity then gives strictly fewer
+than ℓ(j) such classes, hence at most ℓ(j)−1. Thus, when k(G)≥10,
+the nine smallest nonidentity-centralizer class numbers are bounded
+below by `2,3,4,5,5,5,5,6,6`. Every further nonidentity centralizer
+has class number at least two. The identity centralizer contributes
+k(G), so
+
+`r(G) ≥ k(G)+41+2(k(G)−10) = 3k(G)+21 ≥ 51`.
+
+Prove the class partition, the strict counting bound, these sorted
+bounds and the finite sum in the owned interface. With the four
+independently formalized order bounds this gives `r(G)≤50 ⇒ k(G)≤9`
+without importing the complete L₉ table or the filtered 33-group
+conclusion. It does not replace the complete L₉/centralizer table
+needed for the next filtering step. These are derived proof targets;
+native validation is UNRUN.
+
 Separately prove the reduction `r(G)≤50 ⇒ k(G)≤9` used in [CGR] Theorem 2.
 Spell out its lower bounds on class numbers of groups with nontrivial
 center and the centralizer-order/class-equation argument from printed
@@ -1453,8 +1669,9 @@ not replace the explicit complete table. [Landauer] supplies the
 nonabelian simple subtable stated above; [VL85, VL86] are the general
 classification sources cited by [CGR, reference 35]. The abelian entries
 and their centralizers are stated above. The α=1, α=2, source-derived α=3, α=4 with solvable socle,
+α=5 construction and bounded C₆-family targets,
 PGL(2,7) with nonsolvable socle and nonabelian nilpotent subtables specify their complete centralizer families and exact
-classification inputs from [VLsocle86, VLnil85, VLproperties86]. The remaining nonsimple
+classification/construction inputs from [VLsocle86, VLnil85, VLproperties86, CGR]. The remaining nonsimple
 nonabelian entries, presentations and centralizer isomorphisms are also
 required for the complete L₉ theorem. These subtables retain the full
 L₉ target and its independent rank-filtering and S-separation dependencies;
