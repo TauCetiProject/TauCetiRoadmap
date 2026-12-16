@@ -1791,7 +1791,8 @@ theorem Martingale.isClassDL [NormedSpace ℝ E] [CompleteSpace E] [IsFiniteMeas
   sorry
 
 /-- A real local submartingale is locally of class D. -/
-theorem IsLocalSubmartingale.locally_isClassD_real {ι : Type*} [ConditionallyCompleteLinearOrderBot ι]
+theorem IsLocalSubmartingale.locally_isClassD_real {ι : Type*}
+    [ConditionallyCompleteLinearOrderBot ι]
     [TopologicalSpace ι] [OrderTopology ι] [MeasurableSpace ι] [BorelSpace ι] [PolishSpace ι]
     [IsFiniteMeasure P] {𝓕 : Filtration ι mΩ} [𝓕.IsComplete P] [𝓕.IsRightContinuous]
     {X : ι → Ω → ℝ} (hX : IsLocalSubmartingale X 𝓕 P) :
@@ -2521,7 +2522,8 @@ theorem IsLocalMartingale.ae_eq_zero_of_isStronglyPredictable (hC_mart : IsLocal
     ∀ᵐ ω ∂P, ∀ t, C t ω = 0 := sorry
 
 /-- **Uniqueness of the compensator**: two compensators of a process are indistinguishable. -/
-theorem IsPredictableCompensator.ae_eq (h₁ : IsPredictableCompensator A C 𝓕 P) (h₂ : IsPredictableCompensator A D 𝓕 P) :
+theorem IsPredictableCompensator.ae_eq (h₁ : IsPredictableCompensator A C 𝓕 P)
+    (h₂ : IsPredictableCompensator A D 𝓕 P) :
     ∀ᵐ ω ∂P, ∀ t, C t ω = D t ω := sorry
 
 variable [𝓕.IsRightContinuous] [𝓕.IsComplete P]
@@ -2624,12 +2626,14 @@ theorem IsPredictableCompensator.jumpAt_ae_eq_condExp (hC : IsPredictableCompens
     jumpAt C S =ᵐ[P] P[jumpAt A S | leftMeasurableSpace 𝓕 S] := sorry
 
 /-- **Bounded jumps of the compensator** (He-Wang-Yan 5.28). -/
-theorem IsPredictableCompensator.ae_norm_jump_le (hC : IsPredictableCompensator A C 𝓕 P) (hA : StronglyAdapted 𝓕 A)
+theorem IsPredictableCompensator.ae_norm_jump_le (hC : IsPredictableCompensator A C 𝓕 P)
+    (hA : StronglyAdapted 𝓕 A)
     (hA_fv : HasFiniteVariation A) {K : ℝ} (hK : ∀ᵐ ω ∂P, ∀ t, ‖Δ (A · ω) t‖ ≤ K) :
     ∀ᵐ ω ∂P, ∀ t, ‖Δ (C · ω) t‖ ≤ K := sorry
 
 /-- **A compensator does not jump at totally inaccessible times.** -/
-theorem IsPredictableCompensator.jumpAt_ae_eq_zero_of_isTotallyInaccessibleTime (hC : IsPredictableCompensator A C 𝓕 P)
+theorem IsPredictableCompensator.jumpAt_ae_eq_zero_of_isTotallyInaccessibleTime
+    (hC : IsPredictableCompensator A C 𝓕 P)
     {T : Ω → WithTop ι} (hT : IsTotallyInaccessibleTime 𝓕 T P) :
     jumpAt C T =ᵐ[P] 0 := sorry
 

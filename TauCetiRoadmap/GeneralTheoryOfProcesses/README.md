@@ -24,12 +24,12 @@ predictable and optional projections, and compensators. Its headline theorems:
   This holds for every filtration and every finite measure.
 - *Predictable times.* A random time τ is predictable when the interval [[τ, ∞[[ is a predictable
   set. Under the usual conditions and for a finite measure, a stopping time is predictable exactly
-  when it is announced by a sequence of stopping times; on ℕ, τ − 1 announces τ. Every stopping
-  time splits into an accessible and a totally inaccessible part. Under the usual conditions, the
-  jump set of a càdlàg adapted process is the disjoint union of the graphs of countably many
-  stopping times, each accessible or totally inaccessible; it is covered by the disjoint graphs of
-  countably many predictable and totally inaccessible times, and for a predictable process it is
-  the disjoint union of the graphs of countably many predictable times.
+  when it is announced by a sequence of stopping times; on ℕ, the times `min(τ − 1, n)` announce τ.
+  Every stopping time splits into an accessible and a totally inaccessible part. Under the usual
+  conditions, the jump set of a càdlàg adapted process is the disjoint union of the graphs of
+  countably many stopping times, each accessible or totally inaccessible; it is covered by the
+  disjoint graphs of countably many predictable and totally inaccessible times, and for a
+  predictable process it is the disjoint union of the graphs of countably many predictable times.
 - *Doob–Meyer decomposition.* Assume the usual conditions and a finite measure. A càdlàg real
   submartingale of class DL is the sum of a càdlàg martingale and a predictable càdlàg
   nondecreasing process that vanishes at the initial time. A càdlàg local submartingale is
@@ -102,8 +102,9 @@ martingales.
 - **Probability space and filtration.** `(Ω, mΩ)` carries a measure `P`, assumed finite
   (`[IsFiniteMeasure P]`) where a statement needs it, and a filtration `𝓕 : Filtration ι mΩ`
   (Mathlib `MeasureTheory.Filtration`). The usual conditions are Mathlib's
-  `[𝓕.IsRightContinuous] [𝓕.IsComplete P]`. They are assumed only where a statement says so. On
-  ℕ, right-continuity is automatic.
+  `[𝓕.IsRightContinuous] [𝓕.IsComplete P]`. They are assumed only where a statement says so. On ℕ,
+  right-continuity is automatic. The Checks and the illustrative examples are on probability spaces
+  unless they say otherwise.
 - **Processes.** A process is `X : ι → Ω → E`. Path properties hold for every `ω`, for instance
   `∀ ω, IsCadlag (X · ω)` (Mathlib `IsCadlag`). Identities between processes hold up to
   indistinguishability (Mathlib `ProbabilityTheory.Indistinguishable`), unless a statement says
@@ -118,7 +119,7 @@ martingales.
   everywhere, because on ℕ (discrete topology) every path is continuous.
 - **Announcing sequences.** A sequence `(τ_n)` announces `τ` when it is monotone, `τ_n ≤ τ`,
   `τ_n < τ` on `{⊥ < τ}`, and `f(τ_n) → f(τ−)` for every path `f` with left limits (§1.5). On ℕ,
-  `τ_n = τ − 1` announces `τ`; strict convergence `τ_n ↑ τ` is impossible there.
+  `τ_n = min(τ − 1, n)` announces `τ`; strict convergence `τ_n ↑ τ` is impossible there.
 - **Values.** Real values where the theory is order-based: submartingales, Doob–Meyer, increasing
   processes. Real Banach spaces elsewhere, with the Radon–Nikodym property (BochnerSpaces §7.2)
   where limits or densities of vector measures appear. Separability is assumed only where a
@@ -1022,7 +1023,8 @@ A sequence of stopping times announces `τ` (He–Wang–Yan IV §2) if it incre
 below, in the sense
 that every path with left limits, evaluated along the sequence, converges to its left value at `τ`
 with the predecessor convention of §0.2. On ℕ strict convergence `τₙ ↑ τ` with `τₙ < τ` is
-impossible, and the natural announcing sequence of a predictable time `τ` is `τ - 1`. This section
+impossible, and the natural announcing sequence of a predictable time `τ` is `min(τ − 1, n)`
+(a constant sequence cannot announce `τ = ∞`). This section
 defines announcing sequences at every index of the conventions, characterizes them by the order,
 proves that an announced stopping time is predictable, and replaces Tau Ceti's announcing sequences
 on `ℝ≥0`.
@@ -1044,10 +1046,12 @@ on `ℝ≥0`.
    `t ≤ s` iff `t ≤ ⊥` or `u n < s` for all `n` (`Announces.le_coe_iff`); along an announcing
    sequence of `s`, every path with values in a normed group having a left limit at `s` converges
    to its left value `f s - Δ f s` (`Announces.tendsto_sub_jump`).
-2. Operations: the constant `⊥` announces `⊥`; minima, maxima and countable suprema of announcing
-   sequences announce the minima, maxima and suprema; every `t : WithTop ι` has an announcing
-   sequence of times (`announces_bot`, `Announces.min`, `Announces.max`, `announces_iSup`,
-   `Announces.lt_of_lt`, `Announces.const_max`, `exists_announces`).
+2. Operations: the constant `⊥` announces `⊥`; minima and maxima of announcing sequences announce
+   the minima and maxima; if `u_i` announces `t_i` for every `i`, the diagonal maxima
+   `n ↦ max_{i ≤ n} u_i(n)` announce `sup_i t_i` (the pointwise supremum `sup_i u_i(n)` need not: on
+   ℕ, `u_i(n) = i + n` announces `∞` for every `i`, while `sup_i u_i(n) = ∞`); every `t : WithTop ι`
+   has an announcing sequence of times (`announces_bot`, `Announces.min`, `Announces.max`,
+   `announces_iSup`, `Announces.lt_of_lt`, `Announces.const_max`, `exists_announces`).
 3. **A stopping time with an announcing sequence of stopping times is predictable**
    (`IsAnnouncingSequence.isPredictableTime`); for a filtration complete for `P`, a stopping time
    almost surely announced by stopping times is predictable (`isPredictableTime_of_ae_announces`).
@@ -1093,7 +1097,8 @@ Tau Ceti `TauCeti.Probability.Process.Predictable.StoppingTime`,
   bounded by `τ ω`, strictly below `τ ω` when `0 < τ ω`, and eventually above every `v < τ ω`.)
 - On ℕ, a random time announced by stopping times need not be a stopping time: a time `τ` with
   values in `{0, 1}` and `{τ = 0} ∉ 𝓕 0` is announced by the stopping times `σ n = 0`; hence the
-  stopping-time hypothesis of target 3. On a densely ordered index this hypothesis is automatic.
+  stopping-time hypothesis of target 3. On a densely ordered index with at least two points this
+  hypothesis is automatic (target 5).
 
 ### 1.6 Analytic sets and Choquet capacities
 
@@ -1911,7 +1916,7 @@ Statements about Hilbert-valued processes need no such hypothesis: they obtain i
 2. *Products and embeddings.* If `E` and `F` have the Radon–Nikodym property, so do `E × F`,
    `WithLp p (E × F)` and, for a finite family, `Π i, G i` and `PiLp p G` (`p ≥ 1`); a Banach space
    which embeds into a space with the property by a continuous linear map bounded below has it
-   (`HasRadonNikodymProp.prod`, `.withLpProd`, `.pi`, `.piLp`, `.of_antilipschitzWith`).
+   (`HasRNP.prod`, `.withLpProd`, `.pi`, `.piLp`, `.of_antilipschitzWith`).
    `ℝ`, `ℂ` (Tau Ceti `hasRNP_rclike`), finite-dimensional spaces (`HasRNP.of_finiteDimensional`),
    reflexive spaces (`hasRNP_of_surjective_inclusionInDoubleDual`), closed subspaces
    (`HasRNP.submodule`), continuous linear equivalences (`ContinuousLinearEquiv.hasRNP_iff`) and
@@ -1975,18 +1980,21 @@ optional sampling at stopping times which may take the value `⊤`, where the st
 
 1. *Algebra of uniform integrability.* Sums, differences and negatives of uniformly integrable
    families (`p ≥ 1`) are uniformly integrable (`UniformIntegrable.add`, `.sub`, `.neg`); a family
-   is uniformly integrable iff the family of norms is (`UniformIntegrable.norm`,
-   `uniformIntegrable_iff_norm`); reindexing preserves it (`UniformIntegrable.comp`); a uniformly
-   integrable family is bounded in `Lᵖ` (`UniformIntegrable.exists_eLpNorm_le`), and a uniformly
-   integrable family in the measure-theoretic sense bounded in `Lᵖ` is uniformly integrable
+   is uniformly integrable iff the family of norms is, the converse for families whose members are
+   a.e. strongly measurable (`UniformIntegrable.norm`, `uniformIntegrable_iff_norm`); reindexing
+   preserves it (`UniformIntegrable.comp`); a uniformly integrable family is bounded in `Lᵖ`
+   (`UniformIntegrable.exists_eLpNorm_le`), and a uniformly integrable family in the
+   measure-theoretic sense bounded in `Lᵖ` is uniformly integrable
    (`UnifIntegrable.toUniformIntegrable`).
-2. *Domination.* A family each member of which is dominated a.e. by a member of a uniformly
-   integrable family is uniformly integrable (`uniformIntegrable_of_dominated`); so is a family
-   dominated by one function of `Lᵖ` (`uniformIntegrable_of_dominated_singleton`), or by one
-   `ℝ≥0∞`-valued function of finite integral (`uniformIntegrable_of_dominated_enorm_singleton`); and
-   a real family bounded below by a constant and bounded above by conditional expectations
-   `E[g | 𝓜_i]` of one integrable `g` (`uniformIntegrable_of_le_condExp`).
-3. *Tails.* On a finite measure space, uniform integrability in `L¹` is equivalent to
+2. *Domination.* A family of a.e. strongly measurable functions each of which is dominated a.e. by a
+   member of a uniformly integrable family is uniformly integrable
+   (`uniformIntegrable_of_dominated`); so is a family dominated by one function of `Lᵖ`
+   (`uniformIntegrable_of_dominated_singleton`), or by one `ℝ≥0∞`-valued function of finite integral
+   (`uniformIntegrable_of_dominated_enorm_singleton`); and a real family bounded below by a constant
+   and bounded above by conditional expectations `E[g | 𝓜_i]` of one integrable `g`
+   (`uniformIntegrable_of_le_condExp`).
+3. *Tails.* On a finite measure space, for a family of a.e. strongly measurable functions (and,
+   for the integral forms, of integrable functions), uniform integrability in `L¹` is equivalent to
    `sup_k E[‖X_k‖ 1_{‖X_k‖ > c}] → 0` as `c → ∞`, with strict or non-strict inequalities, in
    `eLpNorm` or integral form, and for nonnegative families with `X_k` in place of `‖X_k‖`
    (`uniformIntegrable_iff'`, `uniformIntegrable_iff_tendsto_iSup_eLpNorm_indicator_norm`,
@@ -1996,7 +2004,8 @@ optional sampling at stopping times which may take the value `⊤`, where the st
    space and any family of sub-σ-algebras `(𝓜_k)`, the doubly indexed family `E[X_i | 𝓜_k]` is
    uniformly integrable (`UniformIntegrable.condExp'`, `UniformIntegrable.condExp`); for one
    integrable function this is Tau Ceti's `MemLp.uniformIntegrable_condExp`.
-5. *Vitali for set integrals.* If a uniformly integrable sequence converges a.e. to `g`, its
+5. *Vitali for set integrals.* For `P` finite, if a uniformly integrable sequence converges a.e. to
+   `g`, its
    integrals over every set converge to that of `g` (`UniformIntegrable.tendsto_setIntegral`).
 6. *Countable time sets.* For `ι` countable, the values of a martingale at stopping times bounded by
    `n` are uniformly integrable (`Martingale.uniformIntegrable_stoppedValue`), and on a first
@@ -2273,8 +2282,8 @@ from them: the selected limit is predictable. Target 12: pass to the usual augme
 Ceti `Filtration.nullAugment`, target 9), under which `M` is still a martingale. Let `τ_n` be the
 début (§1.7) of `{(t, ω) : t ≤ T, M_t(ω) ≤ 1/n}`; it is nondecreasing in `n`. By right continuity
 `M_{τ_n} ≤ 1/n` on `{τ_n ≤ T}`, and optional sampling (§2.1) gives
-`E[M_T 1_{τ_n ≤ T}] = E[M_{τ_n} 1_{τ_n ≤ T}] ≤ 1/n`. Hence `M_T = 0` a.s. on `{τ_n ≤ T for all n}`,
-and off this event some `τ_n > T`, that is `M_t > 1/n` for all `t ≤ T`.
+`E[M_T 1_{τ_n ≤ T}] = E[M_{τ_n} 1_{τ_n ≤ T}] ≤ P(Ω)/n`. Hence `M_T = 0` a.s. on
+`{τ_n ≤ T for all n}`, and off this event some `τ_n > T`, that is `M_t > 1/n` for all `t ≤ T`.
 
 *Needs:* §0.1, §0.2, §0.4, §1.2, §1.7, §1.12, §§2.1–2.3; Mathlib `Filtration.rightCont`,
 `Filtration.IsRightContinuous`, `Filtration.IsComplete`, `Filtration.rightCont_eq_of_nhdsGT_eq_bot`,
@@ -2627,7 +2636,8 @@ process `sup_{s ≤ t} ‖X_s‖` and its local integrability (Karatzas–Shreve
    adapted right-continuous processes are closed under sums, scalar multiples and differences, and
    under subtracting the initial value (`HasIntegrableSup.add`, `HasIntegrableSup.const_smul`,
    `HasLocallyIntegrableSup.add`, `.const_smul`, `.sub`, `.sub_bot`); a process with integrable
-   supremum is integrable at each time (`HasIntegrableSup.integrable`). An adapted real process with
+   supremum whose values are a.e. strongly measurable is integrable at each time
+   (`HasIntegrableSup.integrable`). An adapted real process with
    right-continuous paths is locally "a.s. nondecreasing with `E[sup_t |A_t|] < ∞`" iff it is a.s.
    nondecreasing with locally integrable supremum (`locally_monotone_lintegral_iff`).
 6. *Local submartingales.* Under the usual conditions, with `ι` Polish and `P` finite: a real
@@ -2767,8 +2777,8 @@ closed intervals of `ℝ` and finite orders.
    (`predictableSeqStep`, `isStronglyPredictable_predictableSeqStep`,
    `stronglyAdapted_predictableSeqStep`).
 2. *Uniform integrability.* If `S` is a submartingale of class D, the terminal values `A^n_⊤` and
-   `M^n_⊤` are uniformly integrable in `n` (Tau Ceti `IsClassDL.uniformIntegrable_predictablePart`,
-   `uniformIntegrable_martingaleSeqTop`).
+   `M^n_⊤` are uniformly integrable in `n` (Tau Ceti `IsClassDL.uniformIntegrable_predictablePart`;
+   then `uniformIntegrable_martingaleSeqTop`, since `M^n_⊤ = S_⊤ − A^n_⊤`).
 3. **Doob–Meyer decomposition** (`IsClassD.doob_meyer`; Beiglböck–Schachermayer–Veliyev 2012,
    Theorem 1.1;
    He–Wang–Yan, Chapter V). Let `S` be a real submartingale of class D (`TauCeti.IsClassD S 𝓕 P`)
@@ -4304,12 +4314,14 @@ roadmap differs from the code (a name, a hypothesis, the place of a lemma), foll
 - **Give credit.** Keep Tau Ceti's usual file header. In every Tau Ceti file that contains copied
   or adapted code, add a `## Provenance` section to the module docstring, for example:
 
-  `` ## Provenance
+  ```
+  ## Provenance
 
   Adapted from brownian-motion (https://github.com/RemyDegenne/brownian-motion), commit
-  `3d15729500be9c7306cd6afa050b24e05d0d98f5`, Apache 2.0, Copyright (c) 2026 Rémy Degenne: file
-  `BrownianMotion/GeneralTheory/SectionTheorem.lean` by Rémy Degenne, declarations
-  `exists_isStoppingTime_section`, `exists_isPredictableTime_section`. ``
+  `3d15729500be9c7306cd6afa050b24e05d0d98f5`, Apache 2.0, Copyright (c) 2026 Rémy Degenne:
+  file `BrownianMotion/GeneralTheory/SectionTheorem.lean` by Rémy Degenne, declarations
+  `exists_isStoppingTime_section`, `exists_isPredictableTime_section`.
+  ```
 
   Use the copyright year given in the table, and add the other contributors it names for the
   file. Name the source files in the pull request description as well.

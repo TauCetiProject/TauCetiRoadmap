@@ -128,6 +128,9 @@ addition:
   take a finite measure and the usual conditions as instance arguments. Unlike in
   GeneralTheoryOfProcesses, the theorems of this roadmap assume a finite measure and the usual
   conditions `[𝓕.IsRightContinuous] [𝓕.IsComplete P]` unless they say otherwise.
+- **Examples.** The Checks and the illustrative examples are on probability spaces unless they say
+  otherwise: for `P = 0` every process is a good integrator and every predictable process is in
+  `L(X)`.
 - **Notation.** `V ●[B] X` is the elementary integral (GeneralTheoryOfProcesses §1.12).
   `V ●[B; 𝓕, P] X` is the integral on `L(X)` (`semimartIntegral`, §5.3), and `V ●[𝓕, P] X` its
   case of real integrands. `⟨M⟩` is the predictable quadratic variation, `[X]` the quadratic
@@ -1183,7 +1186,8 @@ path properties; the proof of the Bichteler–Dellacherie theorem uses them in �
 2. If the path of `X` is càdlàg, so is the path of `X^{τ−}` (`isCadlag_stoppedProcessBefore`), and
    it does not jump at `τ` (`jump_stoppedProcessBefore`).
 3. For a path with a left limit at `t` and `f_⊥ = 0`, `‖f_t − Δf_t‖ ≤ sup_{s<t} ‖f_s‖`
-   (`enorm_sub_jump_le_iSup_lt`); hence if `X` is càdlàg, `X_⊥ = 0` and `‖X_s‖ ≤ c` for `s < τ`,
+   (`enorm_sub_jump_le_iSup_lt`); hence if `X` is càdlàg, `X_⊥ = 0`, `0 ≤ c` and `‖X_s‖ ≤ c` for
+   `s < τ`,
    then `‖X^{τ−}_t‖ ≤ c` for all `t` (`norm_stoppedProcessBefore_le`).
 
 *Needs:* GeneralTheoryOfProcesses §0.2, §1.1, §4.5.
@@ -1904,7 +1908,7 @@ conventions, `F` and `G` Hilbert.
 **Route.** Target 2: approximate `V` by simple processes `Wₙ` in `L²(ν)`, `ν` the Doléans measure of
 `⟨M⟩ + J`, finite by target 1. The elementary integrals converge in `ℳ²` to the isometric integral
 (§2.3), so a subsequence converges almost surely uniformly (target 1); at the localizing times
-`τ_k` of `martingaleControl`, `controlNormSq` of `Wₙ − V` is at most `4k‖B‖²` times its
+`τ_k` of `martingaleControl`, `controlNormSq` of `Wₙ − V` is at most `4k‖B‖²` times its squared
 `L²(ν)` norm, so §4.3 target 4 identifies the limit with `∫ B(V, dM)`. Target 3: along a
 localizing sequence of `M`, the integral against the stopped martingale `1_{σₙ > ⊥} M^{σₙ} ∈ ℳ²`
 is the stopped integral (§4.4 target 3), an element of `ℳ²` by target 2; glue. Target 4: linearity
@@ -2121,7 +2125,7 @@ that the construction needs. The class is the construction step of §5.3.
    integrands (`IsLocallySquareIntegrable.stochIntegral_add_of_ae`), and `∫ B(V, dN)` is
    indistinguishable from an adapted càdlàg element of `ℳ²_loc` vanishing at `⊥`
    (`IsLocallySquareIntegrable.exists_isLocallySquareIntegrable_stochIntegral_of_ae`). For
-   `M ∈ ℳ²` and `N`-integrable `V ∈ L²(μ_M)`, `∫ B(V, dM)` is the isometric integral
+   `M ∈ ℳ²` and `M`-integrable `V ∈ L²(μ_M)`, `∫ B(V, dM)` is the isometric integral
    (`IsSquareIntegrable.ae_stochIntegral_eq_stochasticIntegralL2_of_isStochIntegrable`, with
    `IsStronglyPredictable.memLp_two_of_lintegral_lt_top`).
 7. **Independence of the decomposition.** Processes in the class are predictable
@@ -2979,21 +2983,20 @@ and to absolutely continuous finite measures.
 
 **Targets.**
 
-1. *Stricker's theorem* (`IsSemimartingale.of_le`; Protter, Chapter III; He–Wang–Yan, Chapter
-   XII). On an index of the conventions, with `P` finite, let `𝓖 ≤ 𝓕` be filtrations satisfying the
-   usual conditions and `X` a semimartingale for `𝓕` with values in a separable real Hilbert space.
-   If `X` is adapted to `𝓖`, it is a semimartingale for `𝓖`.
-2. *Change of measure* (`IsSemimartingale.of_absolutelyContinuous`). On an index of the
-   conventions, for finite measures `Q ≪ P` such that `𝓕` satisfies the usual conditions for both,
-   a semimartingale under `P` with values in a separable real Hilbert space is a semimartingale
-   under `Q`; in particular under every equivalent finite measure.
+1. *Stricker's theorem* (`IsSemimartingale.of_le`; Stricker 1977; Protter, Theorem II.4;
+   He–Wang–Yan, Chapter XII). On an index of the conventions, with `P` finite, let `𝓖 ≤ 𝓕` be
+   filtrations satisfying the usual conditions and `X` a semimartingale for `𝓕` with values in a
+   separable real Hilbert space. If `X` is adapted to `𝓖`, it is a semimartingale for `𝓖`.
+2. *Change of measure* (`IsSemimartingale.of_absolutelyContinuous`; Protter, Theorem II.2). On an
+   index of the conventions, for finite measures `Q ≪ P` such that `𝓕` satisfies the usual
+   conditions for both, a semimartingale under `P` with values in a separable real Hilbert space is
+   a semimartingale under `Q`; in particular under every equivalent finite measure.
 
 **Route.** A semimartingale is a good integrator for the dual integrands (§6.1 target 5), hence for
 `𝓖` (§6.1 target 2) or under `Q` (§6.1 target 3); it is adapted and càdlàg for `𝓖` (resp. under
 `Q`), and §6.4 target 3 concludes.
 
-The textbook statements of target 2 assume `Q` equivalent to `P`; absolute continuity suffices
-here because boundedness in probability passes from `P` to `Q ≪ P`.
+Absolute continuity `Q ≪ P` suffices because boundedness in probability passes from `P` to `Q`.
 
 *Needs:* §6.1, §6.4.
 
@@ -3347,8 +3350,9 @@ integrable against the semimartingale `∫ B(U, dX)`.
   gives `V ∈ L(X)` if and only if `1 + ‖V‖ ∈ L(Z)`, with `∫ B(V, dX) = ∫ (1 + ‖V‖) dZ`; for real
   integrands `L(Z)` is the decomposition class (§5.5).
 
-Neither control process of target 2 can be dropped in infinite dimension. Without the control for
-the dual integrands: on a one-point space, let `X_t = ∑_k a_k 1_{t ≥ t_k} e_k` in `ℓ²` with
+Neither control process of target 3 can be dropped in infinite dimension. Without the control for
+the dual integrands: on a one-point space, let `t_k ↑ 1` as in §7.2 and
+`X_t = ∑_k a_k 1_{t ≥ t_k} e_k` in `ℓ²` with
 `∑_k |a_k| < ∞`, and `V_{t_k} = c_k` with `∑_k c_k² a_k² < ∞ = ∑_k |c_k a_k|`; the increments of `X`
 are orthogonal, so `V` is integrable with respect to the control process of §6.6 target 4 for the
 real integrands, but `∫ V dX = ∑_k c_k a_k e_k 1_{t ≥ t_k}` is deterministic with infinite
@@ -4598,12 +4602,14 @@ roadmap differs from the code (a name, a hypothesis, the place of a lemma), foll
 - **Give credit.** Keep Tau Ceti's usual file header. In every Tau Ceti file that contains copied
   or adapted code, add a `## Provenance` section to the module docstring, for example:
 
-  `` ## Provenance
+  ```
+  ## Provenance
 
   Adapted from brownian-motion (https://github.com/RemyDegenne/brownian-motion), commit
-  `3d15729500be9c7306cd6afa050b24e05d0d98f5`, Apache 2.0, Copyright (c) 2026 Rémy Degenne: file
-  `BrownianMotion/GeneralTheory/SectionTheorem.lean` by Rémy Degenne, declarations
-  `exists_isStoppingTime_section`, `exists_isPredictableTime_section`. ``
+  `3d15729500be9c7306cd6afa050b24e05d0d98f5`, Apache 2.0, Copyright (c) 2026 Rémy Degenne:
+  file `BrownianMotion/GeneralTheory/SectionTheorem.lean` by Rémy Degenne, declarations
+  `exists_isStoppingTime_section`, `exists_isPredictableTime_section`.
+  ```
 
   Use the copyright year given in the table, and add the other contributors it names for the
   file. Name the source files in the pull request description as well.
@@ -4749,6 +4755,7 @@ roadmap differs from the code (a name, a hypothesis, the place of a lemma), foll
 - M. Beiglböck and P. Siorpaes, Riemann-integration and a new proof of the Bichteler–Dellacherie
   theorem, *Stochastic Processes and their Applications* 124, 2014,
   [arXiv:1201.1996](https://arxiv.org/abs/1201.1996).
+- K. M. Rao, Quasi-martingales, *Mathematica Scandinavica* 24, 1969.
 - C. Stricker, Quasimartingales, martingales locales, semimartingales et filtration naturelle,
   *Zeitschrift für Wahrscheinlichkeitstheorie und verwandte Gebiete* 39, 1977.
 - E. Lenglart, Relation de domination entre deux processus, *Annales de l'Institut Henri
