@@ -19,6 +19,8 @@ is not needed to derive Verlinde from a modular category. Layers 0–1 build
 centralizers and S-data; Layers 2–3 prove modular identities and the centre
 example, followed by Gauss sums and the projective modular-group action.
 
+The final layer extends the finite categorical centralizer and tensor-decomposition theorems to nonsemisimple braided tensor categories. It constructs topologizing subcategories, relative centres, the required FP-dimension formulas and double centralizers, then proves nondegenerate ribbon factorization and finite prime decomposition. It uses finite-category and Morita suppliers without assuming an S-matrix criterion remains valid outside fusion categories.
+
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
 **sol 6.1**, using **the textbooks and papers cited in References** as
@@ -258,6 +260,53 @@ with nonzero simple objects and surjective scalar endomorphism maps,
 `TauCeti.ModularGroup.slPresentation` / `TauCeti.ModularGroup.slLift` in
 `TauCeti/NumberTheory/Modular/SpecialLinearPresentation.lean`.
 
+## Layer 4: finite nonsemisimple centralizers and decomposition
+
+This layer works over an algebraically closed field of characteristic zero with finite braided tensor categories, without semisimplicity or a pivotal structure unless specified. Nondegenerate here means the transparent centre consists of finite sums of the unit. Compare with the fusion predicates above; a finite nondegenerate ribbon category is not called a fusion category. The internal-coend Hopf-pairing and weak-factorizability equivalences are outside this layer; the categorical factorization and transparent-centre comparison needed below are proved here.
+
+### 4.1 Topologizing finite subcategories and centralizers
+
+Construct full replete subcategories closed under finite sums and subquotients, with induced finite abelian structures and exact fully faithful inclusions. Construct the right adjoint by largest subobjects lying in the subcategory and the left adjoint by the dual quotient argument; prove existence from finite length, not arbitrary infinite coproducts. With tensor and both dual closure obtain finite tensor subcategories. For a set of objects construct its Müger centralizer, prove subquotient, tensor and both dual closure and finiteness, and define the transparent centre. Prove symmetry of centralization and its intersection/join identities. Compare with §0.1 on fusion categories; closure under extensions is not inserted into the definition of topologizing.
+Source: S `def:ten-ful-subcat`, `lem:topologizing`; LW `eq:centralizer`, `lem:cent-finite`.
+*Needs:* FiniteTensorAndExactModuleCategories §§0.1–0.3; Mathlib full subcategories, abelian subobjects and braided rigid categories.
+
+### 4.2 Relative centres, adjoints and their finite dimensions
+
+For a tensor full S⊆C construct Z(S;C) with half-braidings only against S, its category, rigid tensor structure and the restriction Z(C)→Z(S;C). Compare it with the dual of S⊠C^rev acting on C by (X,Y)⋅m=X⊗m⊗Y. Prove that action is exact because projective Y makes X⊗m⊗Y projective, even though projective X in S need not remain projective in C. Deduce finiteness, FPdim Z(S;C)=FPdim(S)FPdim(C) and dominance of restriction by the fully faithful inclusion and its dual. Construct the finite relative central coends Z_S(V)=∫^X∈S X*⊗V⊗X through finite Deligne/Eilenberg–Watts and the largest-subobject adjoint, their universal maps and central Hopf-monad/free-module comparison. Prove FPdim Z_S(1)=FPdim(S), also for ∫^X∈S X⊠X in C^op⊠C, using the actual adjoint dimension formula. These coends supply the dimension proof below; no arbitrary coends in a finite category are assumed to exist.
+Source: S `lem:coend-adj`, `lem:coend-exist`, `lem:Hopf-monad-ZS`, `lem:FPdim-center-wrt-S`, `lem:FPdim-coend`.
+*Needs:* §4.1; FiniteTensorAndExactModuleCategories §§0.3–0.5, 2.1–2.2; TensorMoritaAndCentres §§1.1–1.2, 2.2, 3.1; Mathlib ends, coends and monoidal natural transformations.
+
+### 4.3 Intersections, generated images and FP dimension
+
+For tensor full A,B⊆C whose tensor-product functor is strong monoidal, define A∨B as the subquotient-closed image of A⊠B→C and construct its finite tensor structure. Prove FPdim(A∨B)FPdim(A∩B)=FPdim(A)FPdim(B). Use F:A^(op,rev)⊠B→A∨B, X⊠Y↦X*⊗Y, its right adjoint and the finite Eilenberg–Watts/relative-coend identification R(1)≃∫^X∈A∩B X⊠X. Prove all dual/opposite conversions and the adjoint dimension ratio. An object in the generated image is a subquotient of F(X), not necessarily isomorphic to F(X); use dominance rather than asserting essential surjectivity from the definition of image.
+Source: S `lem:FPdim-cap`, `eq:FPdim-cap-pf-1` and its proof.
+*Needs:* §§4.1–4.2; FiniteTensorAndExactModuleCategories §§0.3–0.5; Mathlib finite tensor/dual functors.
+
+### 4.4 Categorical factorization and the transparent centre
+
+Construct the exact braided strong monoidal functor C⊠C̄→Z(C), (V,W)↦V⊗W, with half-braiding (c_(V,X)⊗id)(id⊗c_(X,W)⁻¹). Here C̄ uses the source's reversed tensor product/inverse braiding; prove its conversion to the existing same-tensor reverse-braiding convention explicitly. Identify its two fully faithful images C_+,C_- and their intersection with C'. Apply 4.3 and FPdim Z(C)=FPdim(C)² to prove the functor is an equivalence iff C'≃Vect_fd(k). Supply the finite dominant-equal-FPdim equivalence argument and the fact FPdim(C')=1 iff C'≃Vect_fd(k). This is the finite categorical factorizability theorem, independent of an S-matrix on simple classes.
+Source: S `eq:factor-functor`, `eq:factor-functor-def-c`, `eq:C-embeds-ZC`, `eq:FPdim-Im-G`, `thm:factor-tricen`.
+*Needs:* §§4.1–4.3; FiniteTensorAndExactModuleCategories §§0.4–0.5; TensorMoritaAndCentres §3.1; Mathlib monoidal centres and braided functors.
+
+### 4.5 Double centralizers and their FP dimension
+
+For a tensor full E⊆D prove FPdim(E)FPdim(E')=FPdim(D)FPdim(E∩D') and E''=E∨D'. First prove the nondegenerate-D case by the relative-centre restriction, two images from 4.4 and 4.3. Then prove the general case by embedding D in its nondegenerate centre, comparing the relative centralizers and both intersection/join dimensions; construct the centre's nondegenerate factorization from its regular bimodule description rather than assuming the theorem being proved. In particular nondegenerate D gives E''=E and FPdim(E')=FPdim(D)/FPdim(E). Inclusion plus equal FP dimension is converted to an actual equivalence of finite categories.
+Source: S `thm:dim-muger-cent`, `eq:FPdim-centralizer-1`, `eq:FPdim-centralizer-2`, with both cases of its proof.
+*Needs:* §§4.1–4.4; TensorMoritaAndCentres §§1.1–1.2, 3.1–3.2; FiniteTensorAndExactModuleCategories §0.5.
+
+### 4.6 Nondegenerate centralizers and ribbon factorization
+
+For nondegenerate D and topologizing tensor full E, prove the intrinsic transparent centres of E' and E are equivalent by identifying both with E∩E' using 4.5. Thus the relative centralizer is nondegenerate iff E is. For a chosen ribbon D construct the inherited ribbon structures on E and E'; twists are morphisms of these full subcategories. If E is nondegenerate, construct the braided tensor equivalence E⊠E'≃D from tensoring, prove dominance and equal FP dimension, and compare its twist so it is ribbon. The given E is not assumed semisimple.
+Source: LW `lem:ribbon-subcat`, `thm:centmodular`, `thm:decomp` and their proofs.
+*Needs:* §§4.1, 4.3–4.5; FiniteTensorAndExactModuleCategories §§0.4–0.5; PivotalSpherical §10.1; Mathlib braided functors and equivalences.
+
+### 4.7 Finite prime ribbon decomposition
+
+Define prime finite nondegenerate ribbon categories by every topologizing nondegenerate tensor full subcategory being either Vect_fd(k) or the whole category. Prove every such category is a finite Deligne product of prime categories by repeatedly applying 4.6 to a proper nontrivial subcategory. Prove termination: every nontrivial finite tensor category has FP dimension at least 2 from its projective-weighted regular object (including the one-simple nonsemisimple case); each split has two factors of dimension at least 2. Bound the number of nontrivial leaves by 2^r≤FPdim(D). Treat Vect_fd(k) as the empty product. No uniqueness of the prime factors is claimed. This is tensor-factor primality, not prime numeric FP dimension.
+Source: LW `def:prime`, `cor:primedecomp`; the termination estimate is proved here.
+*Needs:* §§4.5–4.6; FiniteTensorAndExactModuleCategories §0.5; Mathlib finite products and real inequalities.
+
+
 ## Checks
 
 - Symmetric `Rep(C₂)` has `τ+τ-=4` but dimension `2`; its S matrix
@@ -282,7 +331,7 @@ with nonzero simple objects and surjective scalar endomorphism maps,
 This roadmap owns centralizers, Müger transparency, factorizability in the
 fusion case and modular matrix identities. It does not own quantum-group
 construction, RT/Turaev–Viro TQFT, G-crossed extensions, Witt-group
-classification, nonsemisimple factorizability or congruence results.
+classification or congruence results. Layer 4 owns finite nonsemisimple categorical factorizability, centralizers and ribbon tensor decomposition; the internal-coend Hopf-pairing/weak-factorizability equivalences remain separate.
 
 ## Exact supplier contracts
 
@@ -301,7 +350,14 @@ FiniteTensorAndExactModuleCategories §§0.4–0.5 supplies finite monoidal
 Deligne products and their FP-dimension formula. TensorMoritaAndCentres
 §§3.1–3.2 supplies the finite centre and braided Morita comparison.
 The braided Deligne refinement and the equal-FP-dimension fully faithful
-equivalence criterion are constructed in 0.2 and 1.2 here.
+equivalence criterion are constructed in 0.2 and 1.2 here. Layer 4 also
+uses FiniteTensorAndExactModuleCategories §§0.3–0.5 for finite abelian
+models, adjoints, projective-weighted FP dimension and Deligne products,
+and TensorMoritaAndCentres §§1.1–1.3, 2.1–2.2, 3.1–3.2 for exact
+module categories, their duals and the regular bimodule centre. The
+relative-centre/coend constructions, topologizing subcategories and
+centralizer dimension and decomposition theorems are constructed in
+4.1–4.7 here; they are not assumed from the fusion S-matrix results.
 
 ### From Mathlib and Tau Ceti
 
@@ -349,3 +405,7 @@ Theorem 8.16.1 and Proposition 8.20.12.
 - [DGNO] V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik,
   *On braided fusion categories I*, arXiv:0906.0620, Proposition 3.7
   for the pivot-free general characteristic-zero criterion.
+
+
+- [S] K. Shimizu, *Non-degeneracy conditions for braided finite tensor categories*, arXiv:1602.06534v2, §4, especially the relative-coend/FP-dimension construction, Lemma 4.8, Theorems 4.2 and 4.9. Original TeX labels in Layer 4 identify the statements and proofs.
+- [LW] R. Laugwitz and C. Walton, *Constructing non-semisimple modular categories with relative monoidal centers*, arXiv:2010.11872v2, §4.1 and §4.4: `thm:centmodular`, `thm:decomp`, `cor:primedecomp`. Layer 4 treats finite transparent-centre nondegeneracy with a chosen ribbon structure; it does not supply the separate distinguished-object square-root condition for ribbon structures on an arbitrary centre.
