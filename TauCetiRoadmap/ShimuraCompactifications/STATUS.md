@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"ShimuraCompactifications","to_sha":"dfc51369fece4ab1f97325cd589e1cb30b9400b9","ts":"2026-12-10T13:41:51Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"torsor-relative targets 0.8-0.12 and 0.21, refinements 0.14-0.15, support criterion 0.17, 0.19 naturality, 0.20 normalization, series rings 0.22-0.23","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","remaining":"cusp stabilizer sequence (8.56), ideal-level moduli and cusp data (8.13-8.14), and all geometry from 8.9 onward","state":"partial"}],"readme_sha":"38a0b576750ffdab0ca47c9bba4d032c57c67f9e77c624d79e88e48a2867447b","roadmap":"ShimuraCompactifications","to_sha":"dfc51369fece4ab1f97325cd589e1cb30b9400b9"}-->
+# Status: ShimuraCompactifications
+
+This file documents the status of the ShimuraCompactifications roadmap up until `dfc5136` (2026-12-10T13:41:51Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Two parts are well under way. One is Layer 0's toric geometry over arbitrary rings: toric schemes of finite fans, finite maps for a change of lattice, the integral boundary and its completion, and arithmetic cone systems. The other is the elementary Hilbert-cusp arithmetic of Layer 8, including the Koecher support theorem. Relative torus embeddings over a base have not started, nothing in the Shimura-theoretic Layers 1–7 has landed, and no compactification exists yet.
+
+### Named results
+
+- **Koecher support for Hilbert cusps** — for a totally real field of degree greater than one, take a coefficient family that is covariant under squares of a finite-index unit group with unit multipliers. If its trace pairing with a positive weight vector is bounded below on its support, then that support consists of 0 and totally positive elements. This is the theorem of `Suggested.lean` ([`bounded_cusp_support_is_positive`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Hilbert/Koecher.html#TauCeti.HilbertCusp.bounded_cusp_support_is_positive)).
+- **Units expanding at one place** — if a number field has at least two infinite places, every finite-index subgroup of its units contains, for each infinite place, a unit that is large there and small at all the others ([`exists_mem_one_lt_and_forall_ne_lt_one`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Units/Dirichlet.html#NumberField.Units.exists_mem_one_lt_and_forall_ne_lt_one)).
+- **Finite toric maps for a change of lattice** — for a finite fan and a compatible map `N′ → N` of lattices in the same real vector space, the glued toric morphism `X_{N′} → X_N` is finite over every commutative ring ([`isFinite_changeLatticeMap`](https://taucetiproject.org/docs/TauCeti/Geometry/Toric/Algebraic/BaseChange/ChangeLattice.html#TauCeti.Toric.Fan.isFinite_changeLatticeMap)).
+- **Base change for toric schemes** — the toric scheme of a finite fan over an `R`-algebra `S` is the base change of the one over `R` ([`isPullback_finiteFanSchemeMap`](https://taucetiproject.org/docs/TauCeti/Geometry/Toric/Algebraic/BaseChange/Fan.html#TauCeti.Toric.Fan.isPullback_finiteFanSchemeMap)).
+- **Completed regular charts with the boundary inverted** — when there is at least one ray, the localization `Â_R[1/t]` of the completion along `t = x_1⋯x_r` is identified with the Laurent coefficient families that are finite outside every diagonal tail, multiplied by convolution ([`completedChartLaurentCoeffEquiv`](https://taucetiproject.org/docs/TauCeti/Geometry/Toric/Algebraic/CompletedChart.html#TauCeti.Toric.completedChartLaurentCoeffEquiv)).
+
+### Notable definitions and infrastructure
+
+- **Toric schemes over any commutative ring** — a fan's affine charts glued as a colimit along open face immersions. Morphisms out of it can be built [chart by chart](https://taucetiproject.org/docs/TauCeti/Geometry/Toric/Algebraic/BaseChange/Fan.html#TauCeti.Toric.Fan.finiteFanSchemeDesc) and over ℂ it [agrees with the existing complex realization](https://taucetiproject.org/docs/TauCeti/Geometry/Toric/Algebraic/BaseChange/Complex.html#TauCeti.Toric.Fan.finiteFanSchemeComplexIso) ([`finiteFanScheme`](https://taucetiproject.org/docs/TauCeti/Geometry/Toric/Algebraic/BaseChange/Fan.html#TauCeti.Toric.Fan.finiteFanScheme)).
+- **Arithmetic cone systems** — Pink's possibly infinite, group-invariant, locally finite cone decompositions. Their [coarsest common refinement](https://taucetiproject.org/docs/TauCeti/Geometry/Toric/Arithmetic/CommonRefinement.html#TauCeti.Toric.ArithmeticFan.commonRefinement) preserves completeness ([`ArithmeticFan`](https://taucetiproject.org/docs/TauCeti/Geometry/Toric/Arithmetic/Fan.html#TauCeti.Toric.ArithmeticFan)).
+- **Veronese residue spans** — a graded algebra splits into `A^(d)`-submodules, one for each residue class of degrees modulo `d`. This gives [finiteness of a finite-type graded algebra over its Veronese subalgebra](https://taucetiproject.org/docs/TauCeti/RingTheory/GradedAlgebra/Veronese/Finite.html#TauCeti.GradedAlgebra.module_finite_veronese_of_finiteType), which is the algebraic shape of the residue-class step in 7.14 and 8.33 ([`veroneseResidueSpan`](https://taucetiproject.org/docs/TauCeti/RingTheory/GradedAlgebra/Veronese/Finite.html#TauCeti.GradedAlgebra.veroneseResidueSpan)).
+
+### Roadmap coverage
+
+**Layer 0** is partial. 0.6–0.7, 0.13 and 0.18 are done. The supplied evidence does not show the `FaceProjection` API that the revised README now states separately as 0.1–0.5. 0.16 is done except for the torus action on the glued scheme. 0.20 now has the glued finite morphism over every ring, but normalization over a normal domain only chart by chart. 0.19 has the completion and its localization `Â[1/t]`, but not naturality in `R` or the comparison with formal completion. 0.9 and 0.12 hold for absolute charts only, not over a torsor. 0.14 holds along a single equivariant lattice map rather than a finite family. The targets 0.8, 0.10–0.11, 0.15, 0.17, 0.21 and the new 0.22–0.23 (series rings on monoids, completed toric charts along closed strata) are untouched. **Layer 8** is partial. 8.1–8.3, 8.5, 8.7–8.8 and 8.16–8.20 are done. 8.6 has its positivity statements but not their divisibility consequence. 8.56 has the cusp unit group, its finite index and the multiplier `u²ε`, but not the stabilizer exact sequence. Everything else from 8.9 onward is untouched. **Layers 1–7** are untouched.
+
+## The frontier
+
+- **Finish 0.19 and 0.20.** 0.19 needs naturality in the coefficient ring and agreement with the formal completion of AdicSpacesPartIII F0. 0.20 needs the chartwise normalization statement glued over a normal domain.
+- **Character decomposition of torus torsors (0.21), then relative torus embeddings (0.8–0.11).** This needs the relative spectrum and fpqc descent from AlgebraicVectorBundles and SchemeAndStackFoundations.
+- **Series rings on monoids (0.22) and completed toric charts (0.23).** 0.22 draws on ScatteringDiagrams §§0.1 and 0.3. 0.23 also needs the torsor charts of 0.8–0.12.
+- **The stabilizer of a Hilbert cusp (8.56).** The exact sequence, translation classes and the full pullback rule remain. They need the cusp data of 8.13–8.14.
+- **Mixed boundary data (Layer 1).** This gates Layers 2–7, and the finite-overlap input of 0.14–0.15. It draws on ShimuraVarieties 2.1 and ReductiveGroups Layer 7.
