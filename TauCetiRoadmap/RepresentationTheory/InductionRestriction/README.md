@@ -1418,6 +1418,24 @@ isotypic-category equivalence of §7.7 is not an input of the Clifford correspon
   EndoscopicTransferAndUnitaryTraceComparison cite Layer 6 (virtual characters and Brauer
   induction).
 
+### 7.9 Invariant projective scalar blocks and their dimensions
+
+Over an algebraically closed field k of characteristic zero, let F be finite, E a normal subgroup, α a normalized scalar 2-cocycle on F and ρ:k^α[E]→k an algebra character. State invariance under the actual conjugations by the units u_f in k^α[F], not ordinary invariance of the function ρ(e). Construct e_ρ=|E|⁻¹Σ_e ρ(u_e)⁻¹u_e and prove it is the scalar-line idempotent in k^α[E], central in k^α[F] exactly under the invariance condition. Construct Ind_E^F(ρ)≃k^α[F]e_ρ, with its coset basis and dimension [F:E]. Prove this finite twisted algebra is split semisimple and the block has dimension [F:E]. Prove its irreducibles are exactly V with u_e acting as ρ(u_e)id, and
+
+Σ_(V with this scalar restriction)(dim V)²=[F:E].
+
+Construct the projection, restriction and induction maps; in particular the block is nonzero, so such irreducibles exist. The line need not extend to a one-dimensional projective F-module. Compare α=1 with ordinary invariant-line Clifford/Frobenius theory; normalize and transport cohomologous cocycles and their characters.
+
+Source: Naidu–Nikshych–Witherspoon, arXiv:0810.0032v2, §§3.3 and 5.3 (original TeX labels `FR`, `lem-KE`); the central scalar-idempotent/coset-basis proof supplies the projective refinement explicitly.
+*Needs:* §§7.2–7.4, 7.7–7.8; SemisimpleAlgebras §§1.1–1.3, 2.1–2.4; Mathlib finite-dimensional split algebras and subgroup cosets.
+
+### 7.10 Invariant projective scalar induction traces
+
+For 7.9's invariant projective line, prove the trace of u_a on Ind_E^F(ρ) is [F:E]ρ(u_a) for a∈E and zero for a∉E. Inside E use the conjugation-invariant scalar on every coset block; outside E prove the coset permutation has no fixed point by normality. Compare the full decomposition Ind(ρ)≃Σ_V V^(dim V) and obtain the exact identity Σ_V dim(V)χ_V(a)=Tr(u_a|Ind(ρ)) over the complete scalar-block irreducibles. Construct representative-independent maps and compare conjugation and cocycle gauges. These formulas use the same α on F, its restriction on E and the actual basis unit u_a; they do not create a tensor product on the fixed-α projective representation category.
+
+Source: Naidu–Nikshych–Witherspoon, arXiv:0810.0032v2, §4.2 and §6.2, original `prop:gauss sum` and its twisted counterpart; the block trace proof is specified here.
+*Needs:* §7.9; Mathlib finite direct sums, traces and scalar multiplication.
+
 ## Scope and ownership
 
 **This roadmap owns** Layers 0–7 above, with every statement in them: the functorial core
@@ -1569,6 +1587,8 @@ consume the following.
   `TauCeti.CliffordExtension.commutantAction`, `FDRep.commutantAction_gauge`,
   `FDRep.factorSetFun_clifford_gauge` (every field, no simplicity or finiteness unless stated).
 
+The invariant scalar-block refinements in §§7.9–7.10 feed finite-group double subcategory dimensions and Gauss sums. They use the existing projective-algebra carrier and do not classify fusion categories.
+
 ## References
 
 - J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977). Part II, §7
@@ -1595,3 +1615,5 @@ consume the following.
   presentation and the universal central extension of a perfect group), for §7.1.
 - Lean Zulip, [Category Rep and restriction of scalars](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Category.20Rep.20and.20restriction.20of.20scalars/with/607304102):
   representation maps are constructed first and categorical wrappers derived from them.
+
+- D. Naidu, D. Nikshych and S. Witherspoon, *Fusion subcategories of representation categories of twisted quantum doubles of finite groups*, arXiv:0810.0032v2, original TeX labels `FR`, `lem-KE`, `prop:gauss sum` and §6.2.
