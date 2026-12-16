@@ -149,18 +149,13 @@ theorem dehnEquiv_dehn_two_pow (P : Group.Presentation G (Fin 2))
 
 /-! ## Layer 6: the word problem -/
 
-/-- The word problem of a finite presentation is decidable iff its Dehn function is computable
-(§6.2). -/
-theorem computablePred_wordProd_eq_one_iff {k : ℕ} (P : Group.Presentation G (Fin k))
+/-- For a finite presentation, the word problem is decidable iff the Dehn function has a
+computable upper bound, iff the Dehn function is computable (§6.2). -/
+theorem computablePred_wordProd_eq_one_tfae {k : ℕ} (P : Group.Presentation G (Fin k))
     (hP : P.rel.Finite) :
-    (ComputablePred fun l : List (Fin k × Bool) ↦ P.wordProd l = 1) ↔ Computable (dehn P) := by
-  sorry
-
-/-- The word problem is decidable iff the Dehn function has a computable upper bound (§6.2). -/
-theorem computablePred_wordProd_eq_one_iff_exists {k : ℕ} (P : Group.Presentation G (Fin k))
-    (hP : P.rel.Finite) :
-    (ComputablePred fun l : List (Fin k × Bool) ↦ P.wordProd l = 1) ↔
-      ∃ g : ℕ → ℕ, Computable g ∧ ∀ n, dehn P n ≤ g n := by
+    List.TFAE [ComputablePred fun l : List (Fin k × Bool) ↦ P.wordProd l = 1,
+      ∃ g : ℕ → ℕ, Computable g ∧ ∀ n, dehn P n ≤ g n,
+      Computable (dehn P)] := by
   sorry
 
 end TauCetiRoadmap.DehnFunctions

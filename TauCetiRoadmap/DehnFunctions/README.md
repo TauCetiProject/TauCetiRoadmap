@@ -406,7 +406,7 @@ relator or of its inverse; a word of length `n` in the kernel has `p` letters `a
 letters `b^{±1}` with `p + q ≤ n`, and is sorted by at most `p q ≤ n²/4` exchanges, after which
 it is freely trivial. (clayMargalit17, Office Hour 8, §8.2 and Exercise 5.)
 
-*Needs:* §§1.2, 3.1, 4.2; Mathlib `Abelianization`, `FreeGroup.lift`.
+*Needs:* §§1.2, 3.1, 4.2; Mathlib `Group.Abelianization`, `FreeGroup.lift`.
 
 **Checks.**
 
