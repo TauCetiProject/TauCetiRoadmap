@@ -84,7 +84,8 @@ Prove: if `D` and `Q` are solvable then `D ≀ᵣ Q` and its restricted subgroup
 derived length is at most the sum of the derived lengths. If `D` and `Q` are commutative then
 the second derived subgroup is trivial.
 
-*Needs:* §1.1; Mathlib `IsSolvable`, `isSolvable_of_ker_le_range`, `derivedSeries`.
+*Needs:* §1.1; Mathlib `Group.IsSolvable`, `Group.isSolvable_of_ker_le_range`,
+`Subgroup.derivedSeries`.
 
 **Checks.**
 
@@ -93,7 +94,7 @@ the second derived subgroup is trivial.
 
 ### Dependencies
 
-Mathlib `RegularWreathProduct`, `IsSolvable`.
+Mathlib `RegularWreathProduct`, `Group.IsSolvable`.
 
 ## Layer 2: the lamplighter group
 
@@ -110,7 +111,7 @@ Define `Lamplighter`, its group structure, `a` and `t` as in the conventions. Pr
 - the abelianization is `ZMod 2 × ℤ`, by the parity of `|S|` and `m`; the derived subgroup
   consists of the `(S, 0)` with `|S|` even, and is commutative.
 
-*Needs:* §1.1; Mathlib `Finset`, `symmDiff`, `Finset.map`, `Abelianization`.
+*Needs:* §1.1; Mathlib `Finset`, `symmDiff`, `Finset.map`, `Group.Abelianization`.
 
 **Checks.**
 
@@ -298,7 +299,8 @@ AmenableGroups §9.5.
 - `HNNExtension`, `HNNExtension.of_injective`,
   `HNNExtension.ReducedWord.toList_eq_nil_of_mem_of_range`
   (`Mathlib/GroupTheory/HNNExtension.lean`).
-- `IsSolvable`, `isSolvable_of_ker_le_range`, `derivedSeries`; `Abelianization`.
+- `Group.IsSolvable`, `Group.isSolvable_of_ker_le_range`, `Subgroup.derivedSeries`;
+  `Group.Abelianization`.
 - `Group.IsFinitelyPresented`, `PresentedGroup`, `Group.FG`.
 - `LaurentPolynomial`, `LaurentPolynomial.T`; `Matrix.GeneralLinearGroup`.
 - `Group.Generators`, `Group.Generators.wordLength`, `Group.Generators.wordLength_le_iff`.

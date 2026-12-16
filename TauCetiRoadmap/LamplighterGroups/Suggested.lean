@@ -77,7 +77,7 @@ theorem nonempty_mulEquiv_restricted :
 
 /-- The universal property of the presentation (§2.2). -/
 theorem existsUnique_hom {H : Type*} [Group H] (x y : H) (hx : x ^ 2 = 1)
-    (hxy : ∀ n : ℕ, Commute x (y ^ n * x * y⁻¹ ^ n)) :
+    (hxy : ∀ n : ℕ, 1 ≤ n → Commute x (y ^ n * x * y⁻¹ ^ n)) :
     ∃! φ : Lamplighter →* H, φ a = x ∧ φ t = y := by
   sorry
 
@@ -124,7 +124,7 @@ theorem lt_deadEndDepth (P : Group.Generators Lamplighter (Fin 2)) (hP : P.val =
 /-! ## Layer 4: large-scale properties -/
 
 /-- The lamplighter group is solvable (§4.1). -/
-theorem isSolvable : IsSolvable Lamplighter := by
+theorem isSolvable : Group.IsSolvable Lamplighter := by
   sorry
 
 end Lamplighter
