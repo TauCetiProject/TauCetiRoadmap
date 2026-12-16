@@ -1,0 +1,14 @@
+# Progress log: FiniteTensorAndExactModuleCategories
+
+An append-only record of what landed on the FiniteTensorAndExactModuleCategories roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"d5e4b007439949cfcbb35f3c5a1b8b0efa96df06","prs":[60640],"roadmap":"FiniteTensorAndExactModuleCategories","to_sha":"ec0b2391049c65f769596bc04b3403a83c2e617e"}-->
+## FiniteTensorAndExactModuleCategories: 2026-12-15 to 2026-12-16 (`d5e4b00` to `ec0b239`)
+
+The roadmap's first work lays the floor of Layer 0: a native notion of a finite linear abelian category, [`IsFiniteLinear`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Linear/Finite.html#TauCeti.IsFiniteLinear), with recognition theorems that reduce finiteness to a single object. A category is finite exactly when one projective separator has the right Hom spaces out of it ([`isFiniteLinear_iff_exists_projective_separator`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Linear/Finite.html#TauCeti.isFiniteLinear_iff_exists_projective_separator)), and there is a companion criterion phrased through a projective generator with a finite-dimensional endomorphism algebra ([`isFiniteLinear_iff_exists_projective_generator`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Linear/Finite.html#TauCeti.isFiniteLinear_iff_exists_projective_generator)). Finitely generated modules over a finite-dimensional algebra are the [basic example](https://taucetiproject.org/docs/TauCeti/Algebra/Category/FGModuleCat/Finite.html#TauCeti.isFiniteLinear_fgModuleCat). Finiteness also transfers along linear equivalences and forces essential smallness (TauCeti#60640).
+
+Behind this is the generator construction that opens README §0.1, done without projective covers. If subobject lattices are coatomic, a projective object is a separator [exactly when it maps onto every simple](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Generator/Simple.html#TauCeti.isSeparator_iff_forall_exists_epi_simple), so summing projectives that map onto the simple representatives [gives a projective generator](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Generator/Simple.html#TauCeti.exists_projective_separator_of_finite_simpleClasses). The supporting lemmas are about separators. An Artinian separator allows only finitely many simple classes. Noetherian objects are quotients of finite biproducts of a separator and have two-term biproduct presentations. Artinian and Noetherian properties can be read off from the Hom module out of a detector.
+
+None of the finite algebra model is here yet. That means the linear equivalence with modules over the endomorphism algebra of the generator, and the projective covers transported through it. Nothing from tensor exactness onward has landed, and no module-category work has begun.
