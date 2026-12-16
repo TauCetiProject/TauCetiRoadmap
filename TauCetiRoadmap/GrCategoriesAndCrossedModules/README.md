@@ -11,8 +11,8 @@ compares its invariants with this classification.
 
 Mathlib supplies monoidal categories, groupoids and group cohomology.
 DiagrammaticCoherence supplies general monoidal strictification;
-SchemeAndStackFoundations supplies the abstract crossed-module data and its
-quotient groupoid. These are ordinary categorical groups, distinct from
+The pinned Tau Ceti library already supplies `TauCeti.CrossedModule`, its
+underlying quotient groupoid, kernel/cokernel comparisons and induced functors. These are ordinary categorical groups, distinct from
 the categorical 2-group of bimodule categories, equivalences and natural
 isomorphisms in FusionExtensionsAndBrauerPicard. Layer 0 develops the
 intrinsic invariants, Layer 1 the cocycle models and classification, and
@@ -145,19 +145,25 @@ strict with the same normalized skeletal presentation.
 
 ### 2.1 The monoidal quotient groupoid
 
-Use the abstract crossed-module datum ∂:H→G and G-action on H supplied by
-SchemeAndStackFoundations §1.24, with
-∂(g·h)=g∂(h)g⁻¹ and ∂(h)·h′=hh′h⁻¹. On its quotient groupoid use objects
-g∈G and arrows (h,g):g→∂(h)g. Composition is (k,∂(h)g)∘(h,g)=(kh,g),
-and tensor is (h,g)⊗(k,g′)=(h(g·k),gg′). Prove the interchange law from
-the Peiffer identity, give strict associativity/unit transports and inverse
-objects, and establish the Gr-category structure. Prove its components are
-coker(∂), its unit automorphisms ker(∂), and the induced action agrees with
-§0.2. Include functoriality for crossed-module maps and comparison with
-the supplier's underlying quotient groupoid.
+Use the implemented datum `M : TauCeti.CrossedModule H G`, with boundary
+∂:H→G and action `M.act`, satisfying ∂(g·h)=g∂(h)g⁻¹ and
+∂(h)·h′=hh′h⁻¹. Equip the existing `M.QuotientCategory` with tensor,
+using `QuotientCategory.objEquiv`, `homEquiv`, `homMk` and `label`.
+In these coordinates the objects are g∈G and arrows (h,g):g→∂(h)g.
+The existing `label_comp` gives (k,∂(h)g)∘(h,g)=(kh,g); define tensor
+by (h,g)⊗(k,g′)=(h(g·k),gg′). Prove interchange from Peiffer, give
+strict associativity/unit transports and inverse objects, and establish the
+Gr-category structure on this same underlying groupoid.
 
-*Needs:* §§0.1–0.2; SchemeAndStackFoundations §1.24 for the abstract
-crossed-module definition and groupoid API; Mathlib semidirect products.
+Reuse `isomorphismClassesEquiv` and `autMulEquiv` for the already proved
+component/cokernel and automorphism/kernel identifications. Extend them
+to the group structure on §0.2 components and identify its induced action
+with the action of coker(∂) on ker(∂). Reuse `CrossedModule.Hom.functor`,
+`kerMap` and `cokerMap`; equip the induced functors with tensor/unit
+comparisons and prove compatibility with the intrinsic invariants.
+
+*Needs:* §§0.1–0.2; the implemented Tau Ceti crossed-module and quotient
+category APIs listed below; Mathlib semidirect products.
 
 **Checks.** ∂=id with conjugation gives one component and zero unit
 automorphisms; H=1 gives the discrete group G; G=1 requires H abelian and
@@ -186,8 +192,8 @@ by only these invariants is claimed.
 
 This roadmap owns ordinary Gr-category invariants, cocycle models and
 equivalence classification, and monoidal crossed-module comparisons.
-SchemeAndStackFoundations keeps the crossed-module datum and underlying
-quotient groupoid. FusionExtensionsAndBrauerPicard keeps its bimodule
+The Tau Ceti library keeps the crossed-module datum and underlying quotient
+groupoid; SchemeAndStackFoundations §1.24 is its related existing roadmap. FusionExtensionsAndBrauerPicard keeps its bimodule
 categorical 2-groups and O₃/O₄ extension obstructions. Braided/Picard
 groupoid classification, topological realizations and Picard stacks are
 outside this scope. General strictification belongs to DiagrammaticCoherence.
@@ -208,13 +214,27 @@ monoidal equivalence. Section 1.3 here preserves the groupoid and
 tensor-invertibility properties under that equivalence; it does not use
 the geometric diagram layers.
 
-### From SchemeAndStackFoundations
+### From the implemented Tau Ceti crossed-module library
 
-Section 1.24 supplies the abstract crossed-module data, quotient groupoid,
-kernel centrality and component/automorphism identifications. The group
-target is used for arbitrary groups, without Galois or algebraic-group
-hypotheses. Layer 2 here constructs the additional tensor and classification
-comparisons; it does not reconstruct semilinear descent.
+At the dependency pin
+[`f98bd9c3c208db35fc8f57a4d28b8c152fb83008`](https://github.com/TauCetiProject/TauCeti/tree/f98bd9c3c208db35fc8f57a4d28b8c152fb83008),
+use these existing modules directly:
+
+- [`TauCeti/Algebra/Group/CrossedModule/Basic.lean`](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Algebra/Group/CrossedModule/Basic.lean):
+  `TauCeti.CrossedModule`, `ker_le_center`, `act_mem_ker`,
+  `normal_range_boundary`, `Hom`, `Hom.kerMap` and `Hom.cokerMap`.
+- [`TauCeti/Algebra/Group/CrossedModule/QuotientCategory.lean`](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Algebra/Group/CrossedModule/QuotientCategory.lean):
+  the underlying `ActionCategory`, `objEquiv`, `homEquiv`, `homMk`,
+  `label_comp`, `isomorphismClassesEquiv`, `autMulEquiv` and
+  `CrossedModule.Hom.functor`, including the existing naturality results.
+
+These are implementations, not future targets. Their group data have no
+Galois, algebraic-group or finiteness hypotheses. Layer 2 adds the monoidal
+structure and comparisons with the new Gr-category invariants and
+classification; it does not reprove the underlying groupoid or its
+kernel/cokernel identifications. SchemeAndStackFoundations §1.24 records
+related crossed-module scope, but its semilinear descent layers are not
+prerequisites here.
 
 ## References
 
