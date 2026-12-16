@@ -4489,6 +4489,24 @@ along `θ` of the given ones. Then for every `N ≥ 1` there are open neighbourh
 isomorphism of polarized families `𝒢′^an|_{V′ ∖ D′(ℂ)} ≅ β^*𝒢^M|_{V′ ∖ D′(ℂ)}`, linear for any
 ring acting on the data and on `𝒢′` compatibly.
 
+Prove also the following, which the routes of (2)–(4) below use and no section cited there states:
+(a) for a compatible rational polyhedral decomposition, the relatively complete model of 6.5 of
+the data, built from the relative torus embeddings of 0.8 over `A` with the multiplication given by
+`τ`, is analytic near `D(ℂ)`, and `Y` acts on it properly discontinuously there;
+(b) for `x ∈ D(ℂ)`, the data pulled back to `Spec Ô_{S,x}` and a compatible rational polyhedral
+decomposition, the semi-abelian degeneration of 6.5 is an open subscheme of the algebraization of
+the projective formal quotient of 6.5, equal to it over the complement of `D`;
+(c) for `x ∈ D(ℂ)`, a proper flat family of complex spaces with a relatively ample line bundle over
+a neighbourhood of `x`, with the complements of its closed analytic subspaces, comes from schemes
+over the ring `O_{S^an,x}` of germs at `x` of holomorphic functions, and for `P^M`, `ℒ^M` and `𝒢^M`
+of (2) the scheme that comes from `𝒢^M` is semi-abelian;
+(d) for `x ∈ D(ℂ)`, the ring `O_{S^an,x}` is henselian and a G-ring, as
+AlgebraicModuliForArithmeticGeometry Layer 6 requires;
+(e) homomorphisms and polarizations are determined modulo the maximal ideal: a homomorphism of
+semi-abelian schemes over a complete local ring by its reduction, a semi-abelian variety having no
+nonzero homomorphism to `G_a`, and a polarization of a degeneration by its abelian part and its
+lattice map (6.4, 6.6).
+
 The route of (1), with `B` the form of AbelianSchemesAndArithmeticModuli A7.9: `m` is
 integral, symmetric by the symmetry of `τ`, and positive on nonzero `y ∈ Y`, so it is positive
 semidefinite with a radical defined over `ℚ` and without rational
@@ -4499,35 +4517,37 @@ continuous metric on the Poincaré bundle of `A` over `S^an`, so `B` is positive
 
 (2), (3) and (4) are part of this target. For (2), the relatively complete model of 6.5, built
 from the relative torus embeddings of 0.8 over `A` with the multiplication given by `τ`, is analytic
-near `D(ℂ)`, `Y` acts on it properly discontinuously there, the quotient, with the line bundle
+near `D(ℂ)`, `Y` acts on it properly discontinuously there ((a)), the quotient, with the line bundle
 descended as in 6.5, is `(P^M, ℒ^M)` and the image of `G^an` in it is `𝒢^M`; off `D(ℂ)` the model is
 `G`, and both are `G^an/u(Y)`. Near `x ∈ D(ℂ)` the family `P^M` is cut out, through a power of
 `ℒ^M`, by homogeneous equations whose coefficients are germs at `x` of holomorphic functions, so
 `P^M`, `ℒ^M` and `𝒢^M` come there from a projective scheme, an ample line bundle on it and a
-semi-abelian scheme over the ring `O_{S^an,x}` of these germs, a noetherian local ring with
+semi-abelian scheme over the ring `O_{S^an,x}` of these germs ((c)), a noetherian local ring with
 completion `Ô_{S,x}` (ComplexComparisonPartII C-1.1). Over `Spec Ô_{S,x}` the first two are those of
 6.5, by (2), GAGA over the artinian quotients of `Ô_{S,x}` (ComplexComparisonPartII C1.9 and C4.4)
 and Grothendieck's existence theorem (SchemeAndStackFoundations §4.10), and the third is the
-semi-abelian degeneration of 6.5 by 6.8: over the complement of `D` both are the algebraization, an
+semi-abelian degeneration of 6.5 by 6.8 and (b): over the complement of `D`
+both are the algebraization, an
 abelian scheme with the zero section that its infinitesimal neighbourhoods determine. For (3),
 the isomorphism that 6.6 gives over `Spec Ô_{S,x}` between `𝒢` and Mumford's degeneration, with the
 polarizations of the generic fibres, is approximated modulo the maximal ideal by one over
-`O_{S^an,x}` between `𝒢` and the scheme of `𝒢^M` (AlgebraicModuliForArithmeticGeometry Layer 6),
-which is defined over a neighbourhood of `x`. For (4), `β` is one more unknown, which enters the
+`O_{S^an,x}` between `𝒢` and the scheme of `𝒢^M` (AlgebraicModuliForArithmeticGeometry Layer 6,
+which applies by (d)), which is defined over a neighbourhood of `x`.
+For (4), `β` is one more unknown, which enters the
 equations through the holomorphic coefficients of `P^M`, and the formal solution given by `θ` and
 6.6 is approximated by a convergent one. In both, the approximation keeps the polarizations and the
-ring actions, which are determined modulo the maximal ideal: a homomorphism of semi-abelian schemes
-over a complete local ring by its reduction, a semi-abelian variety having no nonzero homomorphism
-to `G_a`, and a polarization of a degeneration by its abelian part and its lattice map (6.4, 6.6).
-The inputs of this paragraph that no section cited in it states are proved as part of this target:
-the convergence of the model and the proper discontinuity of the action near `D(ℂ)`; that the
-semi-abelian degeneration of 6.5 is an open subscheme of the algebraization, equal to it over the
-complement of `D`; that a proper flat family with a relatively ample line bundle over a
-neighbourhood of `x`, with the complements of its closed analytic subspaces, comes from schemes over
-`O_{S^an,x}`, the one from `𝒢^M` being semi-abelian; that this
-ring is henselian and a G-ring, as AlgebraicModuliForArithmeticGeometry Layer 6 requires; the
-determination of homomorphisms and polarizations modulo the maximal ideal; and, for (4), the
-approximation of a formal solution of analytic equations by a convergent one.
+ring actions, which are determined modulo the maximal ideal by (e). The remaining input of this
+paragraph that no section cited in it states, for (4) the approximation of a formal solution of
+analytic equations by a convergent one, is proved as part of this target.
+
+The comparison of the analytic toroidal compactifications of Ash, Mumford, Rapoport and Tai with
+the algebraic toroidal compactifications of PEL-type Shimura varieties over `ℂ` is [Lan12] Theorem
+4.1.1, p. 41, an isomorphism of algebraic spaces at neat level, for smooth cone decomposition data
+and for PEL data in which the action of the order on the lattice extends to a maximal order (his
+Condition 1.2.5, p. 6), with Remark 4.1.2, p. 41, which treats other levels by quotients by finite
+groups, for coarse spaces (his Remark 2.5.5, p. 15); the identification of the analytic
+Fourier–Jacobi morphisms on canonical extensions of automorphic bundles with the analytifications
+of the algebraic ones, at neat level, is his Theorem 5.3.5, p. 59.
 
 *Needs:* 6.3, 6.4, 6.5, 6.6 and 6.8; AbelianSchemesAndArithmeticModuli A2.2, A2.3, A2.5, A7.8
 and A7.9; ComplexComparisonPartII C-1.1, C1.9 and C4.4; SchemeAndStackFoundations §4.10;
@@ -4609,7 +4629,9 @@ AlgebraicModuliForArithmeticGeometry Layer 6.
 - **PELModuliPartII** §10.2(i): the complex boundary charts of the toroidal compactifications of
   the wedge and Krämer models of unitary Shimura varieties, through the analytic form of Mumford's
   construction with its comparison with a semi-abelian family on another base that has the same
-  degeneration data (9.2).
+  degeneration data (9.2). That section is not reached through [Lan12] Theorem 4.1.1 (9.2): the
+  identifications of its cusp labels and level-`K` stacks with Lan's adelic cusp labels and
+  neat-level spaces that this would need are stated in no roadmap.
 - **AnalyticToricGeometryPartII**: face projections and stratum quotients (0.1, 0.4–0.7), face
   charts and regular coordinates (0.9, 0.10), toric schemes over arbitrary rings, the support
   criterion and the integral boundary (0.16–0.18).
@@ -4957,6 +4979,10 @@ in the regular case of 0.23, and its §4.1 (the degree completion of positive de
   errata https://www.kwlan.org/articles/cpt-ram-flat-err.pdf.
 - [LanHK] K.-W. Lan, *Higher Koecher's principle*, Math. Res. Lett. 23 (2016), 163–199;
   author copy https://www.kwlan.org/articles/Koecher.pdf (author-copy pagination used here).
+- [Lan12] K.-W. Lan, *Comparison between analytic and algebraic constructions of toroidal
+  compactifications of PEL-type Shimura varieties*, J. Reine Angew. Math. 664 (2012), 163–228;
+  author copy https://www.kwlan.org/articles/cpt-ana-alg.pdf, with the errata incorporated
+  (author-copy pagination used here).
 - [FC] G. Faltings and C.-L. Chai, *Degeneration of Abelian Varieties*, Ergebnisse der Mathematik und ihrer
   Grenzgebiete (3) 22, Springer, 1990.
 - [Dimitrov] M. Dimitrov, *Compactifications arithmétiques des variétés de Hilbert et formes modulaires de

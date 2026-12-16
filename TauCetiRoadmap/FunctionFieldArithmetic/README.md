@@ -2891,10 +2891,15 @@ relativeConstantTerm_basic:
 
 Over number fields, constant terms and cusp forms on `[G]` are ArithmeticLocallySymmetricSpaces
 §ALS.F.6, with their transitivity in AutomorphicFormsOnReductiveGroups §4.1, and holomorphic cusp
-forms are AutomorphicBundles §11.2; this section adds cuspidality relative to a parabolic, on
-`X_P`, over a function field. Cuspidality relative to `P` is the kernel predicate
-`IsCuspidalFor(CT,v)` of AutomorphicFormsOnReductiveGroups §4.1, stated there over a number field,
-for the family `(C_{P,Q})_{Q ⊊ P}`.
+forms are AutomorphicBundles §11.2. AutomorphicSpectralTheoryPartII §2.16 has, for standard
+parabolics `P ⊂ Q` of a group over a number field `F`, the constant term `CT_P^Q` from
+`M_Q(F)N_Q(𝔸)∖G(𝔸)` to `M_P(F)N_P(𝔸)∖G(𝔸)`, extending that of AutomorphicFormsOnReductiveGroups
+§§4.1–4.2, as a continuous map on its space `T₀` of measures of moderate growth and on its spaces
+`T_N` of functions of uniform moderate growth. This section does not state the number-field case of
+the composition law `C_{Q,Q′} ∘ C_{P,Q} = C_{P,Q′}` or of cuspidality relative to a parabolic, and
+AutomorphicSpectralTheoryPartII §2.16 states neither. Cuspidality relative to `P` is the kernel
+predicate `IsCuspidalFor(CT,v)` of AutomorphicFormsOnReductiveGroups §4.1, stated there over a
+number field, for the family `(C_{P,Q})_{Q ⊊ P}`.
 
 *Needs:* §§6.3 and 6.10; ReductiveGroups §7.3 (parabolic subgroups and Levi decompositions);
 AutomorphicLFunctionsAndLocalFactors §AL.0.6.1 *Curve additive analysis* (compact

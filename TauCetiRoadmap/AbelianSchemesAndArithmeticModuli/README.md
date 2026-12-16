@@ -3926,6 +3926,74 @@ AbelianHodgeLine.coefficientSplitting.
 - For `n` invertible on `S`, `[n]^*` is multiplication by the unit `n^{gk}` on every
   `H⁰(S, λ_H^{⊗k})`, `k ∈ ℤ`.
 
+### A6.39a Line bundles of Siegel–Jacobi forms
+
+Define SiegelJacobiLine (A, λ) k m for a principally polarized abelian scheme `π : A → S`, that is
+an abelian scheme with a principal polarization `λ : A → A^∨` (A2.5), and integers `k` and `m`: the
+line bundle of Siegel–Jacobi forms of weight `k` and index `m`,
+
+```text
+𝒥_{k,m}(A, λ) = π^*λ_H^{⊗k} ⊗ M_λ^{⊗m}
+```
+
+on `A`, where `λ_H^{⊗k}` is the power of the Hodge line `λ_H = det ω_A` of A6.39 and `M_λ^{⊗m}` the
+integer tensor power, formed in the same way, of the graph bundle `M_λ = (id, λ)^*P` of A2.6, `P`
+being the Poincaré bundle of A2.2 and `M_λ` rigidified along `e` by its rigidifications. Through 2
+and 3 below it is defined on the universal family of any moduli problem of principally polarized
+abelian schemes once that family is given, as the Hodge line is in A6.38. Prove
+siegelJacobiLine_basic:
+
+1. *Zero section and inversion.* The rigidification of `M_λ` gives `e^*𝒥_{k,m}(A, λ) ≅ λ_H^{⊗k}`,
+   and the symmetry of `M_λ` (A2.6) gives `[−1]^*𝒥_{k,m}(A, λ) ≅ 𝒥_{k,m}(A, λ)`, compatibly with
+   it.
+2. *Base change.* For `b : T → S`, with `b_A : A_T → A`, the base-change comparisons of the dual and
+   the Poincaré bundle (A2.2), of the graph bundle (A2.6) and of the Hodge line (A6.38) give
+   `b_A^*𝒥_{k,m}(A, λ) ≅ 𝒥_{k,m}(A_T, λ_T)`, compatible with 1, the identity for `b = id_S` and
+   satisfying the cocycle condition for `c : T′ → T`.
+3. *Isomorphisms.* An isomorphism `f : (A, λ) → (B, μ)` of principally polarized abelian schemes
+   (`f^∨ ∘ μ ∘ f = λ`, A2.5) gives `f^*𝒥_{k,m}(B, μ) ≅ 𝒥_{k,m}(A, λ)`, from
+   `f^*M_μ = (f, μ ∘ f)^*P_B ≅ (id, f^∨ ∘ μ ∘ f)^*P_A = M_λ`, by the definition of `f^∨` through the
+   Poincaré bundles (A2.2), and from `det(f^*)` on the Hodge line (A6.39(3)); these isomorphisms are
+   functorial and compatible with 2, so `Aut_S(A, λ)` acts on `H⁰(A, 𝒥_{k,m}(A, λ))`. For
+   `f = [−1]` this isomorphism is `(−1)^{gk}` times that of 1, `det([−1]^*)` being `(−1)^g` on `λ_H`
+   (A6.39).
+4. *Weight and index.* The product isomorphisms of A6.39(1), which hold for every line bundle,
+   applied to `λ_H` and to `M_λ` give `𝒥_{k,m} ⊗ 𝒥_{k′,m′} ≅ 𝒥_{k+k′,m+m′}`, associative,
+   commutative and unital with `𝒥_{0,0} = O_A`, and compatible with 1–3. On sections they make
+   `⊕_{k,m ∈ ℤ} H⁰(A, 𝒥_{k,m}(A, λ))` a commutative `ℤ²`-graded `H⁰(S, O_S)`-algebra: the product of
+   a form of weight `k` and index `m` with one of weight `k′` and index `m′` has weight `k + k′` and
+   index `m + m′`.
+5. *Products of abelian schemes.* For principally polarized `(A, λ)` and `(B, μ)` over `S`,
+   `𝒥_{k,m}(A ×_S B, λ × μ) ≅ pr_A^*𝒥_{k,m}(A, λ) ⊗ pr_B^*𝒥_{k,m}(B, μ)`, by
+   `λ_{H,A×B} ≅ λ_{H,A} ⊗ λ_{H,B}` (A6.38) and the duality of products of A2.2, under which
+   `M_{λ×μ} ≅ pr_A^*M_λ ⊗ pr_B^*M_μ`.
+
+These are consequences of the definitions with A2.2, A2.6, A6.38 and A6.39. The API is
+SiegelJacobiLine.zeroSection, SiegelJacobiLine.baseChange, SiegelJacobiLine.ofIso,
+SiegelJacobiLine.mul and SiegelJacobiLine.prod.
+
+*Needs:* A2.2, A2.5, A2.6, A6.38 and A6.39.
+
+**Checks.**
+
+- For relative dimension `0`, `A = S`, `λ_H = O_S` and `M_λ = O_S`, so every `𝒥_{k,m}` is `O_S`
+  and the algebra of 4 is the Laurent polynomial ring in two variables over `H⁰(S, O_S)`.
+- The index is measured against twice the polarization. For `m ≥ 1` and relative dimension `g`,
+  `M_λ^{⊗m}` is relatively ample with Mumford map `2mλ` (A2.3, A2.6), of degree `(2m)^{2g}`, so by
+  A2.4 `π_*𝒥_{k,m}(A, λ) = λ_H^{⊗k} ⊗ π_*M_λ^{⊗m}` is locally free of rank `(2m)^g`, commuting with
+  base change. A line bundle `L` with `φ_L = λ`, which exists only locally (A2.6), in place of
+  `M_λ` would give rank `m^g`. For `m ≤ −1` and `g ≥ 1` no fibre of `𝒥_{k,m}` has a nonzero
+  section: a section of the inverse `N^{−1}` of an ample `N` on an abelian variety of dimension
+  `g ≥ 1` would have an effective divisor `D` with `(N^{g−1} · D) = −(N^g) < 0`, against A2.7 if
+  `D ≠ 0`, and `D = 0` would make `N` trivial.
+- Elliptic curves. For an elliptic curve `E/S` with `λ_E^can` (Conventions), `λ_H = ω_E` (A6.38),
+  and by the elliptic comparison of A2.2 the graph bundle of `λ_E^can` is `(id, [−1])^*𝒫`, for the
+  Poincaré bundle `𝒫` of ModularCurves §2.4 on `E ×_S E` that classifies `a ↦ O([a] − [0])`. So
+  `𝒥_{k,m}(E, λ_E^can) = ((id, [−1])^*𝒫)^{⊗m} ⊗ π^*ω_E^{⊗k}`, of degree `2m` on every fibre (A2.6,
+  first Check), with `e^*𝒥_{k,m} = ω_E^{⊗k}`; for `m ≥ 1`, `π_*𝒥_{0,m}` has rank `2m`.
+- On `E × E′` with the product polarization, 5 gives a bundle of bidegree `(2m, 2m)` on the fibres,
+  and `π_*𝒥_{0,m}` has rank `4m² = (2m)²`, as the second Check says for `g = 2`.
+
 ### A6.40 Saturation of Hom under specialization
 
 Prove homSpecializationSaturation. Let `S` be a connected locally Noetherian scheme, `A, B` abelian
@@ -4666,6 +4734,9 @@ polarizations and Lie exponentials.
   bundles (A2.5–A2.6), full level structures and level rigidity (A3.8, A6.18), the Siegel family (A5.8),
   coefficient Hom, localized isogeny categories, weak polarizations and torsor twists (A6.22–A6.29) and the
   Hodge line bundle (A6.38).
+- **ModularCurvesPartII** §18.1 takes its line bundles of Jacobi forms on an elliptic curve as the
+  line bundles of Siegel–Jacobi forms (A6.39a) of the elliptic curve with its principal
+  polarization `λ_E^can`.
 - **FiniteFlatGroupsAndIntegralPadicHodgeTheory** imports the Barsotti–Tate
   interface (A4.5), the shared TruncatedBT carrier with its basic operations (A4.5a),
   the degree-one divided-power realization (A4.6), and the contravariant
@@ -4757,8 +4828,10 @@ Weil restriction of abelian schemes and its Tate module, quadratic twists, curve
 subvarieties, the Matsusaka–Morikawa endomorphism, the CM isotypic decomposition and the Hodge line
 bundle. Over a base: additive Hom groups, endomorphism rings and ring actions, with the kernels of
 ideals and the induced actions on invariant differentials and Lie algebras (A1.9); integral powers
-of the Hodge line with their section maps (A6.39). Semi-abelian schemes, with the extension of an
-abelian scheme by a torus where the toric rank is locally constant, and the classification of
+of the Hodge line with their section maps (A6.39); the line bundles of Siegel–Jacobi forms of a
+principally polarized abelian scheme, with their weight and index laws (A6.39a). Semi-abelian
+schemes, with the extension of an abelian scheme by a torus where the toric rank is locally
+constant, and the classification of
 extensions of abelian schemes by tori; 1-motives over a scheme and their symmetric description by
 abelian schemes, lattices, maps to the dual pair and trivializations of the Poincaré biextension;
 over `ℂ`, their Hodge realization, Deligne's equivalence with the torsion-free mixed Hodge
