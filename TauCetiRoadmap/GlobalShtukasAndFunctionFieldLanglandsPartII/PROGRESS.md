@@ -1,0 +1,12 @@
+# Progress log: GlobalShtukasAndFunctionFieldLanglandsPartII
+
+An append-only record of what landed on the GlobalShtukasAndFunctionFieldLanglandsPartII roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"dae7a392cf3e074a6644b7b52c9595eaa0ca78f0","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#15415"],"roadmap":"GlobalShtukasAndFunctionFieldLanglandsPartII","to_sha":"ec0b2391049c65f769596bc04b3403a83c2e617e"}-->
+## GlobalShtukasAndFunctionFieldLanglandsPartII: 2026-12-16 to 2026-12-16 (`dae7a39` to `ec0b239`)
+
+The roadmap's first result is Ciubotaru and Harris's Property A, the combinatorial lemma behind the elimination of extraneous points in Layer 8 (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/15415). Take a finitely supported array of natural numbers on ℤ × ℤ whose rows are symmetric about the diagonal, a(i, i+j) = a(i, i−j). Then either it is diagonal, or at the largest index where its row and column sums differ, the column sum is the larger ([`Finsupp.mapDomain_fst_lt_mapDomain_snd_of_isGreatest`](https://taucetiproject.org/docs/TauCeti/Data/Finsupp/RowSymmetric.html#Finsupp.mapDomain_fst_lt_mapDomain_snd_of_isGreatest)). As the roadmap asks, the margins are push-forwards along the two projections and no bounding window is chosen. The proof goes through an [inductive form](https://taucetiproject.org/docs/TauCeti/Data/Finsupp/RowSymmetric.html#Finsupp.mapDomain_fst_le_mapDomain_snd_of_forall_lt) of the statement. Two further results describe the diagonal alternative: [an array supported on the diagonal has equal margins](https://taucetiproject.org/docs/TauCeti/Data/Finsupp/Prod.html#Finsupp.mapDomain_fst_eq_mapDomain_snd_of_support_subset_diagonal), and [for row-symmetric arrays the converse holds](https://taucetiproject.org/docs/TauCeti/Data/Finsupp/RowSymmetric.html#Finsupp.mapDomain_fst_eq_mapDomain_snd_iff_support_subset_diagonal).
+
+This is the one part of the roadmap that can be stated today, and the roadmap itself calls it an auxiliary lemma rather than a headline. None of its geometric inputs exists yet. Those are the weight array that a global parameter produces at a ramified place, and the comparisons of weight multiplicities at extraneous points.
