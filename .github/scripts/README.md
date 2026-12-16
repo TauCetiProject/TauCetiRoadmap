@@ -232,57 +232,6 @@ each pull request that touches a roadmap, fails on a new error, and writes the
 findings to the job summary; it reads only the changed roadmaps and what they
 need, usually a few seconds.
 
-## `check_sections.py`
-
-Checks that roadmap READMEs, whether or not a goal contains them, state their
-dependencies in a form goals can be computed from. It reads them with
-`gen_goals.py`'s reader and prints one line per finding, starting with its
-kind:
-
-- `CYCLE: A -> B -> A (path:line; ...)`: sections mutually reachable through
-  stated needs, one shortest cycle per group, with the README line of each
-  edge (the edges `goals/cycle-exceptions.toml` sets aside are not followed);
-- `UNRESOLVED: path:line: <reference>: <why>`: a reference on a `*Needs:*` or
-  `*Prerequisites:*` line, or in Dependencies text, that names no unit;
-- `HELD: path:line: <unit>: <reason>`: a route choice (`A or B` on a `*Needs:*`
-  line), or Dependencies text that names the layer's sections in more than one
-  place;
-- `NO-NEEDS: path:line: <unit>`: a section with no `*Needs:*` or
-  `*Prerequisites:*` line (`*Needs:* none.` counts as one) and no sentence of
-  its layer's Dependencies subsection about it, or a layer without sections
-  that has neither such a line nor a Dependencies subsection;
-- `UNSECTIONED: path:line: <layer>: N characters`: a layer without sections
-  longer than `--layer-limit` (8000 by default), which cannot be cited or
-  scheduled in parts.
-
-CYCLE, UNRESOLVED and HELD are errors and exit 1; NO-NEEDS and UNSECTIONED are
-warnings unless `--strict`. A last line counts the findings by kind.
-
-Before opening a pull request, check the roadmaps it changes, each named by an
-id, a directory name or a path:
-
-    python3 .github/scripts/check_sections.py --roadmap NAME [--roadmap NAME ...]
-    python3 .github/scripts/check_sections.py --all     # every roadmap, about fifty seconds
-
-`--base REV` compares the working tree with the commit `REV` and prints only
-what is new in the READMEs whose text differs: a cycle group with a unit in
-one of them whose units were not all in one group at `REV`, and any other
-finding that `REV` did not have for the same unit and reference or reason,
-line numbers aside. When a changed README loses a unit id that `REV` has (a
-section removed or renumbered), the READMEs that cite its roadmap are read
-too, and their references to the lost id are new, each line ending with the
-README that removed it. A README the change deletes loses all its ids, and
-its roadmap's name is still read where it is cited; one moved to `Completed/`
-(where the archived roadmap has its id) loses only the ids the archived README
-lacks. A README that `REV` does not have is held to everything:
-all its findings are new, and its warnings are errors. With `--roadmap NAME`,
-`--base` compares only the named roadmaps' READMEs: an unchanged one reports
-nothing new, and no other README is read for a lost id. The `sections` job of
-[`goals.yml`](../workflows/goals.yml) runs `--base HEAD^1` on GitHub's merge of
-each pull request that touches a roadmap, fails on a new error, and writes the
-findings to the job summary; it reads only the changed roadmaps and what they
-need, usually a few seconds.
-
 ## `check_fingerprint_changes.py`
 
 Checks that a change classifies every section whose fingerprint it alters,
@@ -329,8 +278,8 @@ The `sections` job of [`goals.yml`](../workflows/goals.yml) runs it with
 `--base HEAD^1` on GitHub's merge of each pull request that touches a
 roadmap and writes its output to the job summary;
 `test_check_fingerprint_changes.py` runs in the `check` job. It fingerprints
-only the roadmaps whose files differ: about eleven seconds for a change that
-alters twelve thousand units of two hundred roadmaps.
+only the roadmaps whose files differ: about seventeen seconds for a change
+that alters thirteen thousand units of 232 roadmaps (`--base 51d880d50`).
 
 ## `gen_umbrella.py`
 
