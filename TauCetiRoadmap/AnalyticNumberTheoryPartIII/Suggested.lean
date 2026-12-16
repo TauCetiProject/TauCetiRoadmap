@@ -10,10 +10,8 @@ import TauCeti.NumberTheory.LFunctions.Hecke.Basic
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
 definitions they need: the delta spike `deltaSpike` and the smoothed cutoff `smoothCutoff`
-(Layer 9), the Ingham exponent `inghamExponent` of a zero-free width (Layer 10), the divisor
-functions `sigmaC` and `generalizedDivisor` with complex parameter (Layer 11), the least number
-`factorialFactorCount` of bounded factors of `n!` and the Goldbach-range propositions
-`EvenGoldbachUpTo` and `OddGoldbachUpTo` (Layer 13).
+(Layer 9), the Ingham exponent `inghamExponent` of a zero-free width (Layer 10) and the divisor
+functions `sigmaC` and `generalizedDivisor` with complex parameter (Layer 11).
 
 Stated here:
 
@@ -36,17 +34,18 @@ Stated here:
 * Layer 11: the Dirichlet series and abscissas of `σ_ν` and `d_z`; Ramanujan's four-shift
   identity; the series of `2^ω`, `μ²`, `λ` and `φ` with their abscissas;
 * Layer 12: the Hardy–Landau Tauberian theorem for Cesàro means, one-sided for real sequences and
-  two-sided in a real normed space;
-* Layer 13: the asymptotics of the least number of factors of `n!` bounded by `n²` (Erdős problem
-  392) and by `n`; the transfer of Goldbach ranges along a short-interval prime hypothesis at
-  integers.
+  two-sided in a real normed space.
 
-Every headline theorem of the roadmap is statable at the pins. The remaining targets of the
+Every headline theorem of the roadmap is statable at the pins. Those of Layer 13, the two
+asymptotics of 13.1 and the interval transfer of 13.2, are proved in the pinned Tau Ceti
+(`Nat.factorialFactorCount_sq_sub_isLittleO`, `Nat.factorialFactorCount_self_sub_isLittleO`,
+`TauCeti.oddGoldbachUpTo_of_primeGaps`) and are not restated here. The remaining targets of the
 README (the Dirichlet-integral bounds of 7.2, the Mellin convolution of 9.1 and the bump
 transforms of 9.2, the comparison of smoothed and sharp sums in 10.1, complete multiplicativity in
 11.1, the `τ(n²)` series of 11.3, the waste-and-score framework of 13.1, the elementary Goldbach
 transfers and the derived ranges of 13.2) are lemmas on the way to these statements, or instances
-of them, and stay in the README.
+of them, and stay in the README. Hadamard's three-circles theorem of 8.2a is a general target of
+complex analysis, on which no statement here depends, and also stays in the README.
 -/
 
 namespace TauCetiRoadmap.AnalyticNumberTheoryPartIII
@@ -425,49 +424,6 @@ theorem tendsto_of_cesaro_of_norm_mul_le {E : Type*} [NormedAddCommGroup E] [Nor
       atTop (𝓝 S))
     (ha : ∀ n : ℕ, n * ‖a n‖ ≤ K) :
     Tendsto (fun N : ℕ ↦ ∑ n ∈ Finset.range N, a n) atTop (𝓝 S) :=
-  sorry
-
-/-! ## Layer 13: arithmetic applications -/
-
-/-- **13.1, the least number of bounded factors of `n!`**: the least `t` such that
-`n! = a₁ ⋯ a_t` with integers `1 ≤ a_i ≤ B`. Such a factorization exists for `B ≥ n` (the factors
-`1, 2, …, n`); the value is the junk `0` when none exists. -/
-noncomputable def factorialFactorCount (B n : ℕ) : ℕ :=
-  sInf {t | ∃ a : Fin t → ℕ, (∀ i, 1 ≤ a i ∧ a i ≤ B) ∧ ∏ i, a i = n.factorial}
-
-/-- **13.1, Erdős problem 392.** The least number of factors at most `n²` whose product is `n!`
-is `n/2 − n/(2 log n) + o(n/log n)` (Kontorovich–Tao, Theorem 8.1.2). -/
-theorem factorialFactorCount_sq_sub_isLittleO :
-    (fun n : ℕ ↦ (factorialFactorCount (n ^ 2) n : ℝ) - (n / 2 - n / (2 * Real.log n)))
-      =o[atTop] fun n : ℕ ↦ (n : ℝ) / Real.log n :=
-  sorry
-
-/-- **13.1, factors at most `n`.** The least number of factors at most `n` whose product is `n!`
-is `n − n/log n + o(n/log n)` (Kontorovich–Tao, Theorem 8.1.1). -/
-theorem factorialFactorCount_self_sub_isLittleO :
-    (fun n : ℕ ↦ (factorialFactorCount n n : ℝ) - (n - n / Real.log n))
-      =o[atTop] fun n : ℕ ↦ (n : ℝ) / Real.log n :=
-  sorry
-
-/-- **13.2, the even Goldbach range**: every even `n` with `4 ≤ n ≤ H` is a sum of two primes. -/
-def EvenGoldbachUpTo (H : ℝ) : Prop :=
-  ∀ n : ℕ, Even n → 4 ≤ n → (n : ℝ) ≤ H → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ n = p + q
-
-/-- **13.2, the odd Goldbach range**: every odd `n` with `7 ≤ n ≤ H` is a sum of three primes,
-primes being allowed to repeat. -/
-def OddGoldbachUpTo (H : ℝ) : Prop :=
-  ∀ n : ℕ, Odd n → 7 ≤ n → (n : ℝ) ≤ H → ∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧ n = p + q + r
-
-/-- **13.2, the interval transfer.** Let `x₀`, `H` and `Δ` be real, and suppose that for every
-natural number `x ≥ x₀` the interval `(x(1 − 1/Δ), x]` contains a prime. Then the even range up
-to `H` and the odd range up to `x₀ + 4` give the odd range up to `(H − 4)Δ + 4` (the prime-ladder
-argument recalled by Helfgott–Platt, §1). The hypothesis is needed at integers only, and no
-condition on `Δ` or `x₀` is imposed: for `Δ ≤ 0` the hypothesis fails at every natural
-`x ≥ max(x₀, 1)`. -/
-theorem oddGoldbachUpTo_of_primeGaps {Δ x₀ H : ℝ}
-    (hgap : ∀ x : ℕ, x₀ ≤ x → ∃ p : ℕ, p.Prime ∧ (x : ℝ) * (1 - 1 / Δ) < p ∧ p ≤ x)
-    (hE : EvenGoldbachUpTo H) (hO : OddGoldbachUpTo (x₀ + 4)) :
-    OddGoldbachUpTo ((H - 4) * Δ + 4) :=
   sorry
 
 end TauCetiRoadmap.AnalyticNumberTheoryPartIII
