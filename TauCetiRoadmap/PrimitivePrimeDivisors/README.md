@@ -674,6 +674,9 @@ a proof-specific interface for one base.
   `ZMod.natCast_eq_zero_iff` (`(a : ZMod b) = 0 ↔ b ∣ a`), `ZMod.intCast_zmod_eq_zero_iff_dvd`,
   `ZMod.natCast_eq_natCast_iff`, `ZMod.unitOfCoprime`, `ZMod.inv`, `ZMod.mul_inv_of_unit`,
   `ZMod.inv_coe_unit`, and the field instance on `ZMod p` for `[Fact p.Prime]`.
+- *Geometric sums and divisor sums* (`Algebra/Ring/GeomSum.lean`,
+  `NumberTheory/ArithmeticFunction/Misc.lean`): `geom_sum_mul` and
+  `ArithmeticFunction.sigma_one_apply_prime_pow`.
 - *Arithmetic* : `Nat.Coprime`, `Nat.divisors`, `Nat.totient`, `Nat.primeFactors`, `padicValNat`,
   `padicValInt`, `Int.natAbs`, `Nat.cast_sub`, `Int.ModEq`, `Nat.ModEq`.
 
