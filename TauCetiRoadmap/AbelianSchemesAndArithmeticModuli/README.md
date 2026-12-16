@@ -3992,7 +3992,7 @@ SiegelJacobiLine.mul and SiegelJacobiLine.prod.
   `𝒥_{k,m}(E, λ_E^can) = ((id, [−1])^*𝒫)^{⊗m} ⊗ π^*ω_E^{⊗k}`, of degree `2m` on every fibre (A2.6,
   first Check), with `e^*𝒥_{k,m} = ω_E^{⊗k}`; for `m ≥ 1`, `π_*𝒥_{0,m}` has rank `2m`.
 - On `E × E′` with the product polarization, 5 gives a bundle of bidegree `(2m, 2m)` on the fibres,
-  and `π_*𝒥_{0,m}` has rank `4m² = (2m)²`, as the second Check says for `g = 2`.
+  and for `m ≥ 1`, `π_*𝒥_{0,m}` has rank `4m² = (2m)²`, as the second Check says for `g = 2`.
 
 ### A6.40 Saturation of Hom under specialization
 
