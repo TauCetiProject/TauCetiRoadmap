@@ -683,9 +683,10 @@ to `ℝⁿ`.
   of the plane would carry each small sphere `S(o, ε)` onto a circle of radius `ε`. For `β < 1`,
   `S(o, ε)` has diameter `2ε sin(πβ/2) < 2ε`; for `β > 1`, it holds six points pairwise more than
   `ε` apart, which no circle of radius `ε` does.
-- For a finite group `Γ ⊂ O(n)` acting freely on `S^(n−1)`, `ℝⁿ/Γ` is the cone over `S^(n−1)/Γ`
-  and is flat of dimension `n`; for `Γ ≠ 1` the vertex is not locally Euclidean, because
-  `S^(n−1)/Γ` has diameter less than `π`.
+- For `n ≥ 1` and a finite group `Γ ⊂ O(n)` acting freely on `S^(n−1)`, `ℝⁿ/Γ` is the cone over
+  `S^(n−1)/Γ` and is flat of dimension `n`; for `Γ ≠ 1` the vertex is not locally Euclidean,
+  because `S^(n−1)/Γ` has diameter less than `π`. For `n = 0` the quotient is `C(∅) = {o}`, which
+  is not a flat cone (last Check).
 - The closed half-plane is the cone over an arc of length `π` and is locally Euclidean off its
   boundary line, but it is not a flat cone. At a boundary point `x` with inward unit normal `ν`,
   the point `x + εν` of the circle `S(x, ε)` has no point of that circle at distance `2ε`, since
