@@ -1,0 +1,12 @@
+# Progress log: RuntimeAnalysisOfEvolutionaryAlgorithms
+
+An append-only record of what landed on the RuntimeAnalysisOfEvolutionaryAlgorithms roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"9d28d12d4a01650951ef7dc3f6604ab84e1b11f4","prs":[59333],"roadmap":"RuntimeAnalysisOfEvolutionaryAlgorithms","to_sha":"46823f4f3d63688b79a29b2ea7f40ec858f0d2fe"}-->
+## RuntimeAnalysisOfEvolutionaryAlgorithms: 2026-12-15 to 2026-12-15 (`9d28d12` to `46823f4`)
+
+The roadmap's first results are the two halves of the additive drift theorem, for a real process adapted to a filtration and an arbitrary stopping time τ (TauCeti#59333). The [upper bound](https://taucetiproject.org/docs/TauCeti/Probability/Process/AdditiveDrift.html#MeasureTheory.IsStoppingTime.additiveDrift_upper) says that a potential that stays nonnegative up to τ and drops by at least δ > 0 in conditional expectation before τ gives E[τ; A] ≤ E[X 0; A]/δ on every event A known at time zero. The [lower bound](https://taucetiproject.org/docs/TauCeti/Probability/Process/AdditiveDrift.html#MeasureTheory.IsStoppingTime.additiveDrift_lower) is the reverse inequality, for a potential that is nonpositive when stopped, drops by at most δ, and has bounded expected steps. Both are stated in the form the roadmap's Layer 1 asks for, with drift required only before τ, rather than only for the first time the process reaches zero.
+
+The supporting work is a small stopped-process calculus. The decrease of a [stopped process](https://taucetiproject.org/docs/TauCeti/Probability/Process/Stopping.html#MeasureTheory.stoppedProcess_sub_stoppedProcess_succ) over one step is the decrease of the process itself on the event {t < τ} and zero elsewhere. Integrated over an event known at time t, this decrease is the [one-step drift on the paths still running](https://taucetiproject.org/docs/TauCeti/Probability/Process/AdditiveDrift.html#MeasureTheory.IsStoppingTime.setIntegral_stoppedProcess_sub_succ). The step length obeys a [matching bound](https://taucetiproject.org/docs/TauCeti/Probability/Process/AdditiveDrift.html#MeasureTheory.IsStoppingTime.setIntegral_norm_stoppedProcess_sub_succ_le), and there is a set-integral estimate under an almost-everywhere bound. Variable and multiplicative drift, the multiplicative tail bound, and everything about Markov chains and bit strings have not started.

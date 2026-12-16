@@ -574,7 +574,7 @@ Theorems 5.1–5.2). Use the pulled-back integral H¹ classes and their nonzero 
 product pairing with [M], from AlgebraicTopology's cup and cap products, Poincaré
 duality and degree, and DifferentialGeometry's degree and pullback integration.
 Minimize an integral hypersurface representing the Poincaré dual of one class by
-GeometricCurrents G3–G7. Its regular support has finitely many compact connected
+GeometricCurrents G3, G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7. Its regular support has finitely many compact connected
 embedded components, each oriented and two-sided with constant positive integer
 multiplicity; each is stable minimal, since a normal variation in a tube disjoint
 from the others is a homologous competitor by G5's homotopy formula. Apply G6 and
@@ -608,7 +608,7 @@ common edges with their endpoint-angle terms, are RiemannianGeometry/Surfaces S3
 whose route carries the Stokes argument. A closed index formula alone is not the
 boundary theorem.
 
-*Needs:* for the torus obstruction, GeometricCurrents G1–G7; RiemannianGeometry R1,
+*Needs:* for the torus obstruction, GeometricCurrents G1–G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7; RiemannianGeometry R1,
 R5a–R5b; AlgebraicTopology Stages 2–3, 6–7; DifferentialGeometry 2, 10, 12.2–12.5; 3.0;
 and the Gauss–Bonnet theorem of this subsection. For Gauss–Bonnet, RiemannianGeometry
 R1, R5a; RiemannianGeometry/Surfaces S3; GeometricTopology, smoothing-and-triangulation
@@ -690,7 +690,7 @@ the finite-ended theorem (Lee–Parker, remark after Theorem 10.3).
 
 Construct the coordinate-plane Plateau problems and confining barriers in 2.1's
 reduced negative-mass end; prove uniform local mass bounds, fixed-core intersection
-and boundary avoidance; apply GeometricCurrents G3–G7 to obtain a complete two-sided
+and boundary avoidance; apply GeometricCurrents G3, G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7 to obtain a complete two-sided
 stable minimal hypersurface; prove the AE-family estimates for G7's sheeting and
 no-cancellation interface (Schoen–Yau 1979, §3–§4, uncertified). In the harmonically
 flat end the limit is one graph outside a compact set. For n≥4 its height is
@@ -702,7 +702,7 @@ topology estimates, extend stability to the limiting constant test by logarithmi
 cutoffs, and combine 3.1's boundary Gauss–Bonnet with the positive core
 contribution of `Scal_M + |A|²` (Schoen–Yau 1979, §4, uncertified).
 
-*Needs:* 2.1; 3.1; Layer 1; GeometricCurrents G1–G7; RiemannianGeometry R5a–R5b.
+*Needs:* 2.1; 3.1; Layer 1; GeometricCurrents G1–G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7; RiemannianGeometry R5a–R5b.
 
 **Checks.**
 
@@ -723,7 +723,7 @@ as the model closed manifold of the obstruction.
 
 ### Dependencies
 
-Layers 0–2; GeometricCurrents G1–G7; RiemannianGeometry R1, R5a–R5c;
+Layers 0–2; GeometricCurrents G1–G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7; RiemannianGeometry R1, R5a–R5c;
 RiemannianGeometry/Surfaces S3; AlgebraicTopology Stages 2–3, 6–7; DifferentialGeometry
 2, 10, 12.2–12.5; GeometricTopology, smoothing-and-triangulation comparison, item 1;
 UnboundedOperators UO-D06; VariationalMethods V2.3, V5.1; ComplexKahlerGeometry K5a.
@@ -1131,7 +1131,7 @@ It leaves to other roadmaps:
 - Spin lifts, spinor bundles, the Dirac operator and the Schrödinger–Lichnerowicz
   formula: SpinGeometry G3–G6;
 - integral-current minimization, compactness and codimension-one regularity in
-  ambient dimension at most 7: GeometricCurrents G1–G7;
+  ambient dimension at most 7: GeometricCurrents G1–G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7;
 - smooth triangulation of compact surfaces with boundary: GeometricTopology, the
   smoothing-and-triangulation comparison, item 1 (smooth implies PL);
 - cup and cap products, Poincaré duality, degree and Euler characteristic:
@@ -1242,7 +1242,7 @@ spectrum, which is Layer 1 here.
 
 ### From TauCetiRoadmap.GeometricCurrents (on main)
 
-G1–G7: integral-current minimization, compactness, barriers and homology-class
+G1–G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7: integral-current minimization, compactness, barriers and homology-class
 closure, codimension-one interior regularity in ambient dimension at most 7, and
 G7's smooth stable-limit and no-cancellation interfaces.
 
