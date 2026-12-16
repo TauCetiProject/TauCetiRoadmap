@@ -562,6 +562,24 @@ class CheckFingerprintChangesTest(unittest.TestCase):
         rm = tree.roadmap("LFunctions")
         self.assertEqual(cf.gg.named_ids(tree, [rm])[rm], {("aux", False)})
 
+    def test_glued_prefix(self) -> None:
+        # the reader writes a name's package prefix as spaces, so `§aux.TauCetiRoadmap.K3Surfaces` is `§aux` and a
+        # roadmap whose name has a digit: the README is read for its references, though the word has a digit
+        self.write("K3Surfaces", "# Roadmap: K3 surfaces\n\n### 1.1 Base\n\n*Needs:* none.\n\nProve it.\n")
+        for tail in ("K3Surfaces §1.1.", "K3Surfaces Layer 1."):
+            with self.subTest(tail=tail):
+                beta = f"# Roadmap: beta\n\n### 1.1 Base\n\n*Needs:* Alpha §aux.TauCetiRoadmap.{tail}\n"
+                self.write("Alpha", aux())
+                self.write("Beta", beta)
+                tree = cf.gg.GoalTree(self.root)
+                rm = tree.roadmap("Alpha")
+                self.assertEqual({(r.key[1], r.key[0] == "layer") for r in tree.refs(tree.roadmap("Beta"))
+                                  if r.target is not None and r.target.roadmap is rm}, {("aux", False)})
+                self.assertEqual(cf.gg.named_ids(tree, [rm])[rm], {("aux", False)})
+                self.named_item(aux(), *EDIT, "Alpha.aux", "Alpha.1.1", 7, beta=beta, roots=('roadmap = "Beta"',))
+                self.setUp()
+                self.write("K3Surfaces", "# Roadmap: K3 surfaces\n\n### 1.1 Base\n\n*Needs:* none.\n\nProve it.\n")
+
     def test_not_a_goal(self) -> None:
         self.record("")
         self.assertEqual(cf.gg.goal_paths(self.root), [])

@@ -421,6 +421,7 @@ def section_id(word: str) -> bool:
 
 # a section sign and the id after it, as a citation writes it (`gen_umbrella.CITE_TAIL`, `extra_patterns`)
 SIGNED_ID = re.compile(r"§§?\s?(" + gu.SIGNED_TOK + ")")
+PACKAGE_PREFIX = gu.ROADMAP_DIR + "."     # `TauCetiRoadmap.K3Surfaces`, as `gen_umbrella.PREFIXED_NAME` reads it
 
 
 def named_ids(tree: GoalTree, targets) -> dict[Roadmap, set[tuple[str, bool]]]:
@@ -433,15 +434,20 @@ def named_ids(tree: GoalTree, targets) -> dict[Roadmap, set[tuple[str, bool]]]:
     such an id only as its first id after a section sign (`Alpha §aux`, `§aux of Alpha`): a bare id, an id
     a list or range goes on with, an id of a README's own and a layer's id have a digit or are lettered
     (`gen_umbrella.read_citations`, `clause_ids`). So a README is read for its references only when it
-    writes a section sign before a word of no section's shape (`SIGNED_ID`) and holds a target's name in a
-    form a citation may write it in (`gen_umbrella.named_in_words`: `L-functions` for `LFunctions`)."""
+    writes a section sign before a word of no section's shape (`SIGNED_ID`), or before one that holds a
+    name's package prefix (`§aux.TauCetiRoadmap.K3Surfaces`, which the reader reads as `§aux`), and holds
+    a target's name in a form a citation may write it in (`gen_umbrella.named_in_words`: `L-functions` for
+    `LFunctions`)."""
     out: dict[Roadmap, set[tuple[str, bool]]] = {rm: set() for rm in targets}
     names = {rm.name.lower() for rm in out}
     for citer in sorted(tree.roadmaps.values(), key=lambda r: r.rel):
         if citer.completed:                   # its references are never followed (`GoalTree.refs`)
             continue
         text = citer.readme.text
-        if all(section_id(m.group(1).rstrip(".")) for m in SIGNED_ID.finditer(text)):
+        # the reader writes a name's package prefix as spaces (`gen_umbrella.plain_names`), which ends a word
+        # glued to it (`§aux.TauCetiRoadmap.K3Surfaces` reads as `§aux`): a word holding it has no shape here
+        if all(section_id(m.group(1).rstrip(".")) and PACKAGE_PREFIX not in m.group(1)
+               for m in SIGNED_ID.finditer(text)):
             continue
         letters = "".join(text.lower().split()).replace("-", "")
         if not any(n in letters for n in names):
