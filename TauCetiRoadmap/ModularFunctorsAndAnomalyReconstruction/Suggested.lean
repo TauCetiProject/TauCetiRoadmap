@@ -29,7 +29,7 @@ noncomputable section
 /-- The integer signature used by the Maslov supplier, on its actual quadratic form. -/
 def signedSignature {E : Type*} [AddCommGroup E] [Module ℝ E]
     (Q : QuadraticForm ℝ E) : ℤ :=
-  (Q.sigPos : ℤ) - (Q.sigNeg : ℤ)
+  (QuadraticForm.sigPos Q : ℤ) - (QuadraticForm.sigNeg Q : ℤ)
 
 /-- Reversing the form reverses the signature, including its radical. -/
 theorem signedSignature_neg {E : Type*} [AddCommGroup E] [Module ℝ E]
