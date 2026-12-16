@@ -119,7 +119,7 @@ meets them. `Suggested.lean` states the headline theorems of every layer.
     `r = (1, 1, 1)`, Kigami's `H_m` is the graph Laplacian of the level-`m` graph with unit
     conductances, `H_m f (p) = ∑_(q ∼ p) (f(q) − f(p))`, so the Laplacian `L_m` of the level
     network of 1.3 is `−(5/3)^m H_m`, and Kigami's form `𝓔_m(u, v) = −λ^m ᵗu H_m v`
-    (Definition 6.6, p. 742) is `∑_x u(x) (L_m v)(x)`, which is `E_m` for `u = v`.
+    (Kig93, Definition 6.6, p. 742) is `∑_x u(x) (L_m v)(x)`, which is `E_m` for `u = v`.
 - **The walk (Layer 6).** In Layer 6 the level of a graph is `n` and `m ≤ n` is a lower level.
   `G_n` is the level-`n` graph, with vertices `V_n` and edges `edges n`, and `deg_n(y)` is the
   number of neighbours of `y` in it (`2` at the corners and `4` elsewhere, 1.1). The simple random
@@ -128,12 +128,13 @@ meets them. `Suggested.lean` states the headline theorems of every layer.
   `x` is a probability measure on paths `ℕ → V_n`; `P_x` and `E_x`, or `P` and `E` when the start
   is fixed, are probability and expectation under it (this `E` is not the energy). Points of `V_m`
   are vertices of `G_n`, and paths on different levels are compared as paths in the plane.
-- **Successive disjoint hits.** For a set `A` and a path `ω`, `σ₀` is the first time `t ≥ 0`
-  with `ω t ∈ A`, and `σ_(k+1)` is the first time `t > σ_k` with `ω t ∈ A` and `ω t ≠ ω σ_k`. A
-  time that does not exist is `∞`, and every later one is `∞`. The *skeleton* is `s_k = ω σ_k`
-  and the *durations* are `D_k = σ_(k+1) − σ_k`. Junk values: the skeleton reads `ω 0` at an
-  infinite `σ_k`, and a duration reads `0` when `σ_(k+1) = ∞`; for the walks of Layer 6 every
-  `σ_k` is finite almost surely, so no law sees the junk.
+- **Successive disjoint hits.** For a set `A` and a path `ω`, `σ₀` (not the shift maps `σᵢ` of
+  the coding map) is the first time `t ≥ 0` with `ω t ∈ A`, and `σ_(k+1)` is the first time
+  `t > σ_k` with `ω t ∈ A` and `ω t ≠ ω σ_k`. A time that does not exist is `∞`, and every later
+  one is `∞`. The *skeleton* is `s_k = ω σ_k` and the *durations* are `D_k = σ_(k+1) − σ_k`. Junk
+  values: the skeleton reads `ω 0` at an infinite `σ_k`, and a duration reads `0` when
+  `σ_(k+1) = ∞`; for the walks of Layer 6 every `σ_k` is finite almost surely, so no law sees the
+  junk.
 - **Crossing time.** `τ_n` is the first time `t ≥ 0` at which the walk on `G_n` started at `p₀`
   is at `p₁` or at `p₂`, and `∞` if there is none (read as `0` after division by `5^n`, and in the
   mean and variance of 6.6; this happens with probability `0`). On `G₀` it is `1`.
@@ -1098,7 +1099,7 @@ Prove `exists_tendstoInDistribution_scaledCrossingTime`: there is a probability 
 `∫ x² dρ = 8/5` (so variance `3/5`) and `ρ{0} = 0` (Barlow, p. 17, from the limit theorem for
 supercritical branching processes). The limit theorem itself is PopulationDynamics 1.5; what this
 section adds is its transfer to the crossing times through the equality of laws of 6.4, so it
-is a corollary of 6.4.
+is a corollary of 6.4 and PopulationDynamics 1.5.
 
 - `ρ` is carried by `[0, ∞)`, as a weak limit of laws carried by that closed set.
 - The convergence holds in law only: the walks on different levels live on different spaces.
@@ -1234,7 +1235,13 @@ Taken from other roadmaps and not restated:
   (2.2) and the metric property of effective resistance (2.5). The structure `Network` and the
   definitions of 1.3 above are copied verbatim; the level networks are instances, and Layer 4
   consumes the theorems. Its random walk (1.1) is implemented in Tau Ceti, and Layer 6 uses the
-  pinned walk; its commute time identity (3.2) enters a Check of 6.9 only.
+  pinned walk; its commute time identity (3.2) enters a Check of 6.9 only. Pinned Tau Ceti has
+  the same structure, with the same three fields, as `TauCeti.ElectricalNetwork`, together with
+  its `weight`, `graph`, `laplacian`, `groundedLaplacian`, `voltage`, `effResistance` and
+  `dirichletEnergy`, and has `IFS`, `Plane`, `corner` and `cellMap` as `TauCeti.IFS` and
+  `TauCeti.SierpinskiGasket.Plane`, `corner` and `cellMap`. Layers 1 to 5 are stated on the
+  copies; 6.1 carries `levelNetwork` over to the pinned structure, conductance for conductance,
+  so that Layer 6 uses the pinned walk.
 - PopulationDynamics owns the Galton–Watson process and the convergence of `Z_n / m^n` almost
   surely and in `L²` for a supercritical offspring law with a second moment (1.5); 6.7 applies
   it to the crossing times. Its generation kernel, Galton–Watson predicate and extinction
