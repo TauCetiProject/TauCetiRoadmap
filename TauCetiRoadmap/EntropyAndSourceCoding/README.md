@@ -33,8 +33,9 @@ The headline theorems are these.
   letter of a prefix code for blocks of `n` letters tends to `H / log D`.
 
 The entropy and conditional entropy of a variable with finitely many values, the chain rule, the
-bound by the logarithm of the number of values, additivity for independent variables and the
-nonnegativity of mutual information come from the roadmap ProbabilisticAndMetricNumberTheory.
+bound by the logarithm of the number of values and additivity for independent variables are in
+Tau Ceti, where they realise statements of the roadmap ProbabilisticAndMetricNumberTheory; the
+nonnegativity of mutual information comes from that roadmap.
 Mathlib supplies prefix-free and uniquely decodable sets of words with the Kraft and Kraft–McMillan
 inequalities, the binary entropy function, independence and the strong law of large numbers.
 
@@ -55,10 +56,10 @@ and its last section uses 2.2.
   `μ.real (X ⁻¹' {a})` is the probability that `X = a`. Its entropy is `labelEntropy μ X`, the sum
   of `Real.negMulLog (μ.real (X ⁻¹' {a}))` over `a`, and the conditional entropy is
   `condLabelEntropy μ X Y`, the sum over `a, b` of `p_ab · log (p_b / p_ab)` with
-  `p_ab = μ (X = a, Y = b)` and `p_b = μ (Y = b)`. These are the finite-label entropy and
-  conditional entropy of ProbabilisticAndMetricNumberTheory §5.1a, copied into `Suggested.lean`
-  with that citation; values of probability zero contribute `0` through Mathlib's conventions
-  `log 0 = 0` and division by zero.
+  `p_ab = μ (X = a, Y = b)` and `p_b = μ (Y = b)`. These are Tau Ceti's `TauCeti.labelEntropy`
+  and `TauCeti.condLabelEntropy`, which realise the finite-label entropy and conditional entropy
+  of ProbabilisticAndMetricNumberTheory §5.1a, and `Suggested.lean` imports them; values of
+  probability zero contribute `0` through Mathlib's conventions `log 0 = 0` and division by zero.
 - **Logarithms.** Logarithms are natural. Base-`D` quantities appear as `L* · log D`, so that a
   fair bit has entropy `log 2` and its optimal binary code has length `1`.
 - **Families of labels.** For a family `X i : Ω → A i` indexed by a type `ι` with decidable
@@ -88,10 +89,10 @@ and its last section uses 2.2.
 
 ### 1.1 Joint labels and submodularity
 
-Define `labelEntropy` and `condLabelEntropy` as in the conventions (copied from
-ProbabilisticAndMetricNumberTheory §5.1a) and `subLabel X S` as the joint label of the members of
-the family indexed by `S`. Prove `labelEntropy_subLabel_union_add_inter_le`: for a family of
-measurable labels into finite types and finite sets `S`, `T` of indices,
+Take `labelEntropy` and `condLabelEntropy` from Tau Ceti as in the conventions, and define
+`subLabel X S` as the joint label of the members of the family indexed by `S`. Prove
+`labelEntropy_subLabel_union_add_inter_le`: for a family of measurable labels into finite types and
+finite sets `S`, `T` of indices,
 
 `H(X_(S ∪ T)) + H(X_(S ∩ T)) ≤ H(X_S) + H(X_T)`
 
@@ -109,6 +110,16 @@ API, proved here:
 - Conditional entropy as an average: `H(X | Y)` is the sum, over the values `b` with
   `μ (Y = b) > 0`, of `μ (Y = b)` times the entropy of `X` under the conditional probability
   `μ[· | Y = b]`, since `μ (X = a | Y = b) = p_ab / p_b`.
+
+*In Tau Ceti:* `TauCeti.labelEntropy`, `TauCeti.condLabelEntropy`,
+`TauCeti.labelEntropy_restrict_union_add_inter_le`, `TauCeti.labelEntropy_comp_of_injective`,
+`TauCeti.condLabelEntropy_nonneg`, `TauCeti.labelEntropy_restrict_mono`,
+`TauCeti.condLabelEntropy_pair_le_left`.
+
+There the joint label of `S` is written `ω ↦ S.restrict (fun i ↦ X i ω)` with Mathlib's
+`Finset.restrict`, which is the label `subLabel X S` of this section; submodularity is proved for
+every finite measure, assuming only that the joint labels of `S \ T` and `T \ S` have measurable
+fibres.
 
 Route: write `A`, `B`, `C` for the joint labels of `S \ T`, `S ∩ T`, `T \ S`. By relabelling the
 claim is `H(A, B, C) + H(B) ≤ H(A, B) + H(B, C)`, and by the chain rule it is
@@ -141,6 +152,14 @@ in at least `k` of the `Fⱼ`.
   any types `A i` with decidable equality, every finite set `T` of families `(i : ι) → A i`
   satisfies `|T|^k ≤ ∏ⱼ |{x restricted to Fⱼ : x ∈ T}|` (Galvin, Lemma 2.9, p. 6, for families of
   subsets of `[n]`, that is `A i` with two elements; the proof given there applies to any `A i`).
+
+*In Tau Ceti:* `TauCeti.mul_labelEntropy_le_sum_labelEntropy_restrict`,
+`Finset.card_pow_le_prod_card_image_restrict`.
+
+There the sets are `F j` for `j` in a finite set `s` of any index type rather than for `j` in
+`Fin m`, the counting is `#{j ∈ s | i ∈ F j}`, the entropy form holds for a probability measure or
+the zero measure and labels with measurable fibres, the whole family is the label
+`ω ↦ (i ↦ X i ω)`, and the counting form assumes `k ≠ 0`.
 
 Route: for the entropy form, argue by uncrossing (the roadmap's own route; Galvin's proof of
 Lemma 2.8 goes through the chain rule with dropped conditioning instead). Replacing two sets
@@ -462,12 +481,14 @@ for block codes; uniform and constant sources for smallest sets.
 
 ## Scope and ownership
 
-This roadmap owns the statements above: submodularity of the entropy of subfamilies, Shearer's
-lemma in its entropy and counting forms, Fano's inequality in conditional-entropy form; prefix
-codes, the converse of Kraft's inequality, the optimal expected length with its entropy bounds, the
-comparison with uniquely decodable codes, the sibling property and the merge identity for binary
-codes; typical sets, the asymptotic equipartition property for memoryless sources, smallest sets of
-high probability and the source coding theorem for blocks.
+This roadmap states the statements above for Tau Ceti: submodularity of the entropy of subfamilies,
+Shearer's lemma in its entropy and counting forms, Fano's inequality in conditional-entropy form;
+prefix codes, the converse of Kraft's inequality, the optimal expected length with its entropy
+bounds, the comparison with uniquely decodable codes, the sibling property and the merge identity
+for binary codes; typical sets, the asymptotic equipartition property for memoryless sources,
+smallest sets of high probability and the source coding theorem for blocks. Several statements of
+Layers 2 and 3, or their analogues for a probability mass function on a finite set, are proved in
+Lean libraries outside Tau Ceti; see the paragraph on prior formalization below.
 
 Already in the libraries and therefore not targets:
 
@@ -488,7 +509,8 @@ Already in the libraries and therefore not targets:
   `Matrix.PosSemidef.vonNeumannEntropy_le_partialTraceRight_add_partialTraceLeft`
   (`TauCeti/Analysis/Matrix/Entropy.lean`) is subadditivity of the von Neumann entropy of a
   bipartite density matrix. Neither is stated for labels on a probability space, and neither is
-  strong subadditivity; 1.1 takes subadditivity for labels from the roadmap on main named below.
+  strong subadditivity. For labels, strong subadditivity is 1.1, realised in Tau Ceti, and the
+  subadditivity its route uses is stated by the roadmap on main named below.
 
 Stated by roadmaps on main and consumed here:
 
@@ -496,8 +518,9 @@ Stated by roadmaps on main and consumed here:
   label with finitely many values and proves the chain rule, the bounds `0 ≤ H(X) ≤ log |A|` and
   additivity for independent labels; the paragraph on finite mutual information in its §5.2 proves
   that mutual information is nonnegative, that is `H(X | Y) ≤ H(X)` and
-  `H(X, Y) ≤ H(X) + H(Y)`. None of these is restated; the two definitions are copied into
-  `Suggested.lean` with that citation.
+  `H(X, Y) ≤ H(X) + H(Y)`. None of these is restated. Tau Ceti realises the two definitions, the
+  chain rule, the bounds and the additivity (see the supplier contracts), and `Suggested.lean`
+  imports the definitions from there.
 - GeometryOfNumbersAndQuadraticArithmetic §4.2 owns the entropy of labels with countably many
   values and measure-theoretic entropy; nothing here concerns them.
 - MathematicalStatisticsNonparametric §2.4 owns Fano's method: a lower bound on the error of
@@ -506,26 +529,123 @@ Stated by roadmaps on main and consumed here:
   on the conditional entropy of an arbitrary label in terms of the error probability of an
   arbitrary estimate. Neither is used for the other.
 
-Different statements in open roadmaps (not on main); this roadmap does not depend on any of them:
+Different statements in other roadmaps on main; this roadmap does not depend on any of them:
 
-- ArithmeticDynamics §2.7 (an open roadmap, not on main) states the Shannon–McMillan–Breiman
-  theorem for finite partitions of measure-preserving maps, and ClassicalErgodicTheory (an open
-  roadmap, not on main) states an amenable form. Applied to a Bernoulli shift, these give the
-  almost sure convergence of `−n⁻¹ log` of the probability of the first `n` letters. 3.1 and 3.2
-  are statements about the counting and the probability of typical and high-probability sets for
-  independent identically distributed labels on any probability space, proved from the strong law
-  of large numbers. ClassicalErgodicTheory §4.6 also states strong subadditivity and a finite-set
-  Shearer inequality for the window labels of a group action, the translates of one label with
-  countably many values of finite entropy; 1.1 and 1.2 here are for an arbitrary finite family of
-  finite-valued labels, and contain the finite-valued case of that statement.
-- MeansMajorizationAndDiscreteInequalities §5.4 (an open roadmap, not on main) defines the entropy
-  of a vector and proves its Schur-concavity and its maximum at the uniform vector; nothing here
-  uses or restates them.
-- ComparisonSortingAndSelection §1.3 (an open roadmap, not on main) proves, through Kraft's
-  inequality for comparison trees, that the total cost over `|A|` rankings is at least
-  `|A| log₂ |A|`. Read through the prefix code formed by the branches of the tree, that bound is the
-  case of the uniform law and `D = 2` of the lower bound in 2.2; it is stated there for comparison
-  trees, and neither roadmap depends on the other.
+- ArithmeticDynamics §2.7 states the Shannon–McMillan–Breiman theorem for finite partitions of
+  measure-preserving maps, and ClassicalErgodicTheory §4.7 states an amenable form. Applied to a
+  Bernoulli shift, these give the almost sure convergence of `−n⁻¹ log` of the probability of the
+  first `n` letters. 3.1 and 3.2 are statements about the counting and the probability of typical
+  and high-probability sets for independent identically distributed labels on any probability space,
+  proved from the strong law of large numbers. ClassicalErgodicTheory §4.6 also states strong
+  subadditivity and a finite-set Shearer inequality for the window labels of a group action, the
+  translates of one label with countably many values of finite entropy; 1.1 and 1.2 here are for an
+  arbitrary finite family of finite-valued labels, and contain the finite-valued case of that
+  statement.
+- MeansMajorizationAndDiscreteInequalities §5.4 defines the entropy of a vector and proves its
+  Schur-concavity and its maximum at the uniform vector; nothing here uses or restates them.
+- ComparisonSortingAndSelection §1.3 proves, through Kraft's inequality for comparison trees, that
+  the total cost over `|A|` rankings is at least `|A| log₂ |A|`. Read through the prefix code formed
+  by the branches of the tree, that bound is the case of the uniform law and `D = 2` of the lower
+  bound in 2.2; it is stated there for comparison trees, and neither roadmap depends on the other.
+
+**Prior formalization.** Lean libraries outside Tau Ceti prove several statements of Layers 2 and 3,
+mostly for a probability mass function or a weight function on a finite set rather than for a label
+on a probability space, and often with entropy in bits. They are not dependencies of Tau Ceti, so
+the statements here that Tau Ceti does not yet prove remain the targets for the library.
+
+- 2.1. google-deepmind/formal-papers (Apache-2.0) proves, for finite types `X` and `A` with `A`
+  nonempty, that lengths `ℓ : X → ℕ` with `∑ₓ (1/|A|)^(ℓ x) ≤ 1` are the lengths of an injective
+  code `X → List A` with prefix-free range
+  (`InformationTheory.exists_isPrefixFreeCode_of_sum_le_one`,
+  `PaperLib/InformationTheory/Entropy/SourceCoding.lean`), the statement of 2.1. Its predicate
+  `InformationTheory.IsPrefixFreeCode` and `IsPrefixCode` here are both the conjunction of
+  injectivity with Mathlib's prefix-freeness of the range.
+- 2.2. In the same file formal-papers proves, for `p : PMF X` on a finite type and `2 ≤ |A|`, that
+  every injective code with prefix-free range has expected length at least `H(p)/log |A|`
+  (`InformationTheory.IsPrefixFreeCode.pmfEntropyBase_le_expectedCodeLength`), and that if `p x ≠ 0`
+  for every `x` some such code has expected length less than `H(p)/log |A| + 1`
+  (`InformationTheory.exists_isPrefixFreeCode_shannon_bounds`). For binary codes on `Fin L` and any
+  `p : PMF (Fin L)` it proves that an optimal code exists
+  (`PaperLib.InformationTheory.exists_isOptimalPrefixFreeCode`) and, for `2 ≤ L`, that its expected
+  length is at most `H(p)/log 2 + 1`
+  (`PaperLib.InformationTheory.IsOptimalPrefixFreeCode.expectedCodeLength_le_entropy_add_one`,
+  `PaperLib/InformationTheory/Coding/DirectAccess/TrimmedCode.lean`).
+  gokhanmergen/agentic-information-theory (Apache-2.0) proves, for every `P : ProbDist α` on a
+  finite type, zero masses allowed, and `2 ≤ |β|`, that some injective code `α → List β` with
+  prefix-free image has `∑ₐ P(a) |c a| ≤ H(P)/log₂ |β| + 1`, with `H(P)` in bits
+  (`InfoTheory.Bridge.shannon_fano_achievability_le`, `lean/InfoTheory/Bridge/Coding.lean`).
+  AlexeyMilovanov/kolmogorov-complexity-lean (Apache-2.0) proves that for nonnegative weights on a
+  finite type an optimal binary prefix code exists
+  (`Kolmogorov.exists_isOptimalPrefixCode_of_nonneg`,
+  `KolmogorovMathlib/Entropy/Codes/Huffman.lean`); its prefix codes have nonempty codewords, so its
+  optimal length differs from `L*` here only for a source with one value.
+  facebookresearch/atlas-lean, `MathlibExt/InformationTheory/ShannonSourceCoding.lean`,
+  `MathlibExt.InformationTheory.ShannonSourceCodingWanted.shannon_source_coding_upper_bound`: a
+  prefix-free code of expected length below `H/log D + 1` for positive weights of sum `1`.
+  google-deepmind/formal-papers-2022 (Apache-2.0), in its formalization of arXiv:2203.09988,
+  proves for `p : PMF X` on a finite type and `2 ≤ |A|` that some injective code `X → List A`
+  with prefix-free range has the least expected length among such codes
+  (`Papers.arxiv_2203_09988.exists_isOptimalPrefixFreeCode`,
+  `arxiv/2203.09988/Papers/arxiv_2203_09988/EntropyBounds.lean`).
+- 2.3. kolmogorov-complexity-lean proves that every uniquely decodable binary code on a finite type
+  has a prefix code with the same codeword lengths
+  (`Kolmogorov.Code.exists_isPrefixFree_lengths_eq_of_isUniquelyDecodable`,
+  `KolmogorovMathlib/Entropy/Codes/Kraft.lean`), and formal-papers proves that for `2 ≤ |A|` every
+  injective code with uniquely decodable range has expected length at least `H(p)/log |A|`
+  (`InformationTheory.IsUniquelyDecodableCode.pmfEntropyBase_le_expectedCodeLength`,
+  `PaperLib/InformationTheory/Entropy/SourceCoding.lean`). google-deepmind/formal-papers-2021
+  (Apache-2.0), in its formalization of arXiv:2105.07073, proves for `n ≥ 2` and nonnegative
+  weights on a nonempty list of distinct symbols that the weighted path length of its `n`-ary
+  Huffman tree is at most the weighted length of every code into `List (Fin n)` that is injective
+  on the symbols with uniquely decodable image
+  (`Papers.arxiv_2105_07073.naryHuffman_optimal_isUniquelyDecodable`,
+  `arxiv/2105.07073/Papers/arxiv_2105_07073/NaryHuffman.lean`).
+- 2.4. kolmogorov-complexity-lean proves, for nonnegative weights `p` on `Fin (k + 3)` in
+  increasing order and an optimal prefix code `c` for the weights in which `p 0` and `p 1` are
+  merged into one letter, that giving the letters `0` and `1` the codewords `c 0 ++ [false]` and
+  `c 0 ++ [true]` yields an optimal prefix code for `p`
+  (`Kolmogorov.isOptimalPrefixCode_huffmanSplit`) whose average length is that of `c` plus
+  `p 0 + p 1` (`Kolmogorov.avgLength_huffmanSplit`, both in
+  `KolmogorovMathlib/Entropy/Codes/Huffman.lean`). FujiHaruka/information-theory (Apache-2.0)
+  proves that for a probability measure on a finite linearly ordered type charging every point,
+  Huffman's binary lengths minimise the expected length among positive length functions with binary
+  Kraft sum at most `1` (`InformationTheory.Shannon.Huffman.huffmanLength_optimal`,
+  `InformationTheory/Shannon/Huffman/StrongForm.lean`). The sibling property in the codeword form of
+  2.4, for two given symbols of least mass and with no codeword longer than `c b`, was not found
+  outside.
+- 3.1. formal-papers proves, for every `p : PMF X` on a finite type, that the words of length `n`
+  whose product probability lies between `2^(−n(H₂ + δ))` and `2^(−n(H₂ − δ))`, with `H₂` the
+  entropy of `p` in bits (the typical set here with `ε = δ log 2`), number at most `2^(n(H₂ + δ))`
+  for every `n` and `δ` (`PaperLib.InformationTheory.card_weakTypicalSet_le`), and that for `δ > 0`
+  their complement has product probability tending to `0`, through an exponential tail bound rather
+  than the strong law (`PaperLib.InformationTheory.tendsto_weakTypicalSet_compl_prob_zero`,
+  `PaperLib/InformationTheory/Entropy/TypicalSet.lean`). gokhanmergen/agentic-information-theory
+  proves, for every `P : ProbDist α`, `ε > 0` and `δ > 0`, that the same set in bits eventually has
+  at least `(1 − δ) 2^(n(H(P) − ε))` elements (`InfoTheory.Bridge.weakTypicalSet_card_ge`,
+  `lean/InfoTheory/Bridge/CoverThomas.lean`). FujiHaruka/information-theory proves the probability
+  limit on a probability space for pairwise independent identically distributed labels, for the
+  typical set defined by the sample average of `−log μ (X 0 = xᵢ)` with strict inequality
+  (`InformationTheory.Shannon.typicalSet_prob_tendsto_one`,
+  `InformationTheory/Shannon/AEP/Basic/Core.lean`). facebookresearch/atlas-lean,
+  `MathlibExt/InformationTheory/Typical/TypicalSets.lean`,
+  `InformationTheory.finite_iid_typical_sets`: the probability limit and cardinality bounds for the
+  typical words of a probability mass function.
+- 3.2. gokhanmergen/agentic-information-theory proves the strong converse of Stein's lemma: for
+  `P ≪ Q`, `ε < 1` and `δ > 0`, eventually every set `A` of words of length `n` with `Pⁿ(A) ≥ 1 − ε`
+  has `Qⁿ(A) ≥ 2^(−n(D(P‖Q) + δ))`, with `D` in bits
+  (`InfoTheory.Bridge.chernoff_stein_strong_converse`,
+  `lean/InfoTheory/Bridge/ErrorExponents.lean`). The statement of 3.2 was not found outside.
+- 3.3. formal-papers proves, for `p x ≠ 0` for every `x`, `2 ≤ |A|` and `n ≥ 1`, that some
+  injective code on the words of length `n` with prefix-free range has
+  `H(p)/log |A| ≤ Lₙ/n < H(p)/log |A| + 1/n`, where `Lₙ` is its expected length under the product
+  law (`InformationTheory.exists_isPrefixFreeCode_blockRate_bounds`), and the lower bound for every
+  such block code and every `p` (`InformationTheory.IsPrefixFreeCode.pmfEntropyBase_le_blockRate`,
+  both in `PaperLib/InformationTheory/Entropy/SourceCoding.lean`).
+  DakeBU/Auto-Bandit-RL-Proof-In-Sleep (MIT) proves for every probability vector a family of binary
+  prefix codes for blocks whose expected length per letter tends to the entropy in bits
+  (`BanditRLProof.LowerBounds.exists_sourceBlock_code_family_tendsto_entropy`,
+  `BanditRLProof/LowerBounds/BlockEntropy.lean`). The limit of `L*ₙ / n` itself was not found stated
+  outside.
 
 Outside the scope: channel coding and capacity; rate–distortion theory; universal, arithmetic and
 Lempel–Ziv coding and every coding procedure; sources with memory, entropy rates and the
@@ -576,12 +696,20 @@ alphabets of more than two letters; non-Shannon information inequalities; quantu
 
 ### From Tau Ceti
 
-Nothing is consumed.
+- `TauCeti/InformationTheory/LabelEntropy.lean`: `TauCeti.labelEntropy` and
+  `TauCeti.condLabelEntropy` (the entropy and conditional entropy of the conventions, for any
+  measure and any map into a finite type), used by every statement about entropy;
+  `TauCeti.labelEntropy_pair_eq_add` (the chain rule `H((X, Y)) = H(Y) + H(X | Y)` for a finite
+  measure and a measurable `X`), `TauCeti.labelEntropy_nonneg_le_log_card`
+  (`0 ≤ H(X) ≤ log |A|` for a probability measure and a measurable `X`) and
+  `TauCeti.labelEntropy_pair_of_indepFun` (`H((X, Y)) = H(X) + H(Y)` for independent measurable
+  labels under a probability measure). These realise the targets of
+  ProbabilisticAndMetricNumberTheory §5.1a listed below.
 
 ### From TauCetiRoadmap.ProbabilisticAndMetricNumberTheory
 
-- §5.1a: the finite-label entropy and conditional entropy (copied as `labelEntropy` and
-  `condLabelEntropy`), the chain rule `H((X, Y)) = H(Y) + H(X | Y)` (its target
+- §5.1a: the finite-label entropy and conditional entropy (in Tau Ceti as `TauCeti.labelEntropy`
+  and `TauCeti.condLabelEntropy`), the chain rule `H((X, Y)) = H(Y) + H(X | Y)` (its target
   labelEntropy_pair_eq_add), the bounds `0 ≤ H(X) ≤ log |A|` for a nonempty alphabet (its target
   labelEntropy_nonneg_le_log_card), and `H((X, Y)) = H(X) + H(Y)` for independent labels (its target
   labelEntropy_pair_of_indepFun). These are stated for measurable labels into finite types on a

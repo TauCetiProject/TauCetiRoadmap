@@ -1,19 +1,20 @@
 import Mathlib
+import TauCeti.InformationTheory.LabelEntropy
 
 /-!
 # Entropy and source coding: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-headline theorems against the pinned Mathlib, each with `sorry`, together with the few
+headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
 definitions they need; every definition has a real body. Every headline theorem of the README is
 statable at the pins and is stated here. The README's remaining targets, API lists and Checks are
 not restated.
 
-A source is a label `X : Ω → ι` into a finite type on a probability space; its entropy is the
-finite-label entropy `labelEntropy` of ProbabilisticAndMetricNumberTheory §5.1a, in nats, whose
-definition is copied here together with that of `condLabelEntropy`, because a roadmap's Lean file
-does not import another roadmap. Codes are maps `ι → List α` into words over a finite code
-alphabet `α` with `D = Fintype.card α` letters; prefix-freeness is Mathlib's
+A source is a label `X : Ω → ι` into a finite type on a probability space; its entropy is Tau
+Ceti's finite-label entropy `TauCeti.labelEntropy`, in nats, and its conditional entropy is
+`TauCeti.condLabelEntropy`. Both are imported from `TauCeti.InformationTheory.LabelEntropy`, which
+realises ProbabilisticAndMetricNumberTheory §5.1a. Codes are maps `ι → List α` into words over a
+finite code alphabet `α` with `D = Fintype.card α` letters; prefix-freeness is Mathlib's
 `InformationTheory.IsPrefixFree`, under which the empty word alone is a prefix-free set, so a
 one-symbol source has optimal expected length `0`.
 -/
@@ -21,6 +22,7 @@ one-symbol source has optimal expected length `0`.
 noncomputable section
 
 open MeasureTheory ProbabilityTheory Finset Filter Topology InformationTheory
+open TauCeti (labelEntropy condLabelEntropy)
 
 namespace TauCetiRoadmap.EntropyAndSourceCoding
 
@@ -28,21 +30,9 @@ variable {Ω : Type*} [MeasurableSpace Ω]
 
 /-! ## Layer 1: entropy of families of labels -/
 
-/-- 1.1 The entropy, in nats, of a label `X : Ω → A` into a finite type:
-`∑ a, negMulLog (μ (X = a))`. Copied from ProbabilisticAndMetricNumberTheory §5.1a. -/
-def labelEntropy {A : Type*} [Fintype A] (μ : Measure Ω) (X : Ω → A) : ℝ :=
-  ∑ a, Real.negMulLog (μ.real (X ⁻¹' {a}))
-
-/-- 1.1 The conditional entropy `H(X | Y) = ∑_{a,b} p_ab log (p_b / p_ab)`, with
-`p_ab = μ (X = a, Y = b)` and `p_b = μ (Y = b)`. Copied from ProbabilisticAndMetricNumberTheory
-§5.1a. -/
-def condLabelEntropy {A B : Type*} [Fintype A] [Fintype B] (μ : Measure Ω) (X : Ω → A)
-    (Y : Ω → B) : ℝ :=
-  ∑ a, ∑ b, μ.real (X ⁻¹' {a} ∩ Y ⁻¹' {b}) *
-    Real.log (μ.real (Y ⁻¹' {b}) / μ.real (X ⁻¹' {a} ∩ Y ⁻¹' {b}))
-
 /-- 1.1 The joint label `X_S = (X i)_{i ∈ S}` of the members of a family of labels indexed by a
-finite set `S`. -/
+finite set `S`; it is the label `fun ω ↦ S.restrict (fun i ↦ X i ω)` written with Mathlib's
+`Finset.restrict`. -/
 def subLabel {ι : Type*} {A : ι → Type*} (X : (i : ι) → Ω → A i) (S : Finset ι) :
     Ω → ((i : S) → A i) :=
   fun ω i => X i ω
