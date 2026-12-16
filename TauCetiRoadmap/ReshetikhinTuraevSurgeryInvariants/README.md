@@ -5,8 +5,12 @@ connected oriented 3-manifolds from an actual modular category. Reuse
 framed ribbon-link evaluation, construct Kirby-color sliding and the
 surgery normalization, and prove independence of surgery presentation.
 Extend the invariant to embedded colored framed links and compare the
-two normalizations below. This is the surgery-invariant subject suggested
-by EGNO §8.27.9, not another free-ribbon coherence or modular-matrix theorem.
+two normalizations below. DiagrammaticCoherence supplies framed ribbon-link
+evaluation, GeometricTopology supplies Dehn filling and surgery presentations,
+and BraidedFusionAndModularData supplies the categorical modular identities.
+Layer 0 connects evaluation with geometric surgery; Layer 1 proves sliding
+and presentation independence; Layer 2 compares normalizations and extends
+the invariant to colored links inside manifolds.
 
 ## Conventions
 
@@ -43,8 +47,7 @@ and negative-one-framed unknots colored by Ω: Dim(C), Δ+ and Δ−.
 
 *Needs:* DiagrammaticCoherence §§7.1, 8.1–8.2; PivotalSpherical Layer 10;
 BraidedFusionAndModularData §§1.1, 3.3; native simple objects, categorical
-traces, finite sums and scalar endomorphisms. The geometric ribbon
-evaluation theorem remains with DiagrammaticCoherence.
+traces, finite sums and scalar endomorphisms.
 
 **Checks.** In Vec, the Ω-colored zero-framed unknot evaluates to 1.
 For a semion category with d=(1,1), θ=(1,i), its n-framed unknot evaluates
@@ -63,8 +66,8 @@ disjoint ±1-framed unknot, and an oriented framed handle slide with its
 specified band. Prove that they preserve the oriented surgery manifold.
 Prove the converse Kirby theorem for this model, and combine it with
 GeometricTopology's Lickorish–Wallace theorem to represent every closed
-connected oriented smooth 3-manifold. This converse is a new required
-construction, not a property assumed of an abstract link quotient.
+connected oriented smooth 3-manifold. The converse is proved for
+the actual geometric surgery model.
 
 For the integer symmetric linking matrix B_L, define e± as its real
 positive/negative inertia counts, excluding zero eigenvalues. Prove
@@ -74,13 +77,11 @@ the actual filling presentation, not just a matrix assigned to a manifold.
 
 *Needs:* GeometricTopology §5.2, its smooth link/filling and neighborhood
 comparisons; DiagrammaticCoherence §7.1; native finite integer matrices,
-real symmetric-form inertia and first homology. Kirby's converse theorem
-and these cross-model comparisons are owned here.
+real symmetric matrices and first homology.
 
 Source: Kirby, *A calculus for framed links in S³*, Inventiones
 Mathematicae 45 (1978), 35–56; Sözer–Virelizier §4.1 uses this surgery
-calculus. The original Kirby paper is a source locator, not claimed read
-in the source audit.
+calculus.
 
 ## Layer 1: Kirby colors and the invariant
 
@@ -101,7 +102,9 @@ not only an equation postulated for every pair of links.
 
 *Needs:* §0.1; BraidedFusionAndModularData §§1.1, 2.1–2.2, 3.3;
 DiagrammaticCoherence §7.1; native finite simple decompositions and
-categorical traces. Source: Sözer–Virelizier §2.8 and Theorem 4.1.
+categorical traces.
+
+Source: Sözer–Virelizier §2.8 and Theorem 4.1.
 
 **Check.** For Vec, encircling is identity. In a modular category the
 encircling operator annihilates every nonunit simple; this is not the
@@ -127,6 +130,7 @@ order; do not assert complex conjugation without an additional compatible
 unitary structure.
 
 *Needs:* §§0.1–0.2, 1.1; scalar inverses and native modular Gauss identities.
+
 Source: Sözer–Virelizier Theorem 4.1 and §4.2; the original construction is
 Reshetikhin–Turaev (1991).
 
@@ -159,6 +163,7 @@ of this target, not inferred from the undecorated Kirby theorem alone.
 
 *Needs:* §§0.1–0.2, 1.1–1.2; the first-Betti/inertia comparison and relative
 surgery bridge of §0.2, extended here to the fixed decorated pair.
+
 Source: Sözer–Virelizier §§4.2–4.3; Turaev–Virelizier §13.2 for the
 anomaly-free categorical-center specialization.
 
@@ -173,14 +178,45 @@ S/Gauss identities. Their implementations and specified constructions
 are reused at their existing generality.
 
 General surface state spaces, mapping-class actions, gluing, Maslov/weight
-anomaly corrections and a full modular functor/TQFT are further subjects,
-not supplied by this closed-manifold invariant. No genuine TQFT is
+anomaly corrections and a full modular functor/TQFT are outside this scope.
+No genuine TQFT is
 asserted for an arbitrary anomalous modular category. Turaev–Viro state
 sums, their comparison with RT of the center, nonsemisimple invariants,
-homotopy TQFTs and knot homology are outside this scope. Open PR #4041
-(TensorProductAlgebrasAndKnotHomology) constructs Webster’s categorified
-tangle/link theory; it does not supply this surgery invariant and is not
-a prerequisite or duplicated target.
+homotopy TQFTs and knot homology are outside this scope.
+TensorProductAlgebrasAndKnotHomology specifies Webster’s categorified
+tangle/link theory, a distinct subject with no dependency on this invariant.
+
+## Exact supplier contracts
+
+### From DiagrammaticCoherence
+
+Use §§7.1, 8.1–8.2 for the typed framed ribbon-link category, its evaluation
+functor, closure/trace identity and mirror/orientation comparisons. Section
+0.1 supplies finite formal-color extension; §0.2 supplies the comparison
+with geometric surgery presentations.
+
+### From GeometricTopology
+
+Use §5.2 for smooth links, solid-torus neighborhoods, Dehn filling and
+Lickorish–Wallace surgery presentations. Section 0.2 constructs Kirby moves,
+their converse, the linking-matrix homology comparison and the cross-model
+bridge. Section 2.1 proves the relative decorated-pair version.
+
+### From PivotalSpherical and BraidedFusionAndModularData
+
+Use PivotalSpherical Layer 10 for ribbon/pivotal dimensions and traces.
+Use BraidedFusionAndModularData §§1.1, 2.1–2.2, 3.3 for finite simple classes,
+nonzero simple dimensions, categorical S, twist and Gauss identities. In
+particular §3.3 supplies the general-field Δ+Δ− identity; positive or unitary
+specializations are not substituted. Section 1.1 proves the link-level
+sliding identity from these categorical inputs.
+
+### From the native algebra and topology libraries
+
+Reuse finite sums, scalar endomorphisms, integer matrices, real symmetric
+matrices and first homology. Section 0.2 constructs inertia counts and their
+congruence/stabilization properties together with the filling homology
+comparison; an abstract assigned matrix is not a surgery presentation.
 
 ## References
 
