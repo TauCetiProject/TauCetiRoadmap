@@ -782,7 +782,7 @@ ComplexComparisonPartII C1.3–C1.4.
 `Θ_E = D_E² = Σ_{j,k}Θ_{jk̄}dz_j ∧ dz̄_k` (`Θ_{jk̄}` sections of `End E`, in local coordinates), the *Griffiths form* is
 `θ_E(ξ ⊗ v) = Σ_{j,k}ξ_jξ̄_k⟨Θ_{jk̄}v, v⟩` for `ξ ∈ T^{1,0}_xX`, `v ∈ E_x`, and `E` is Griffiths semipositive when it is
 `≥ 0`; `θ_E(u) = Σ_{j,k}⟨Θ_{jk̄}u_j, u_k⟩` for `u = Σ_j ∂/∂z_j ⊗ u_j ∈ T^{1,0}_xX ⊗ E_x` is the hermitian form on
-`T^{1,0}X ⊗ E` by which ComplexKahlerGeometry §6.1 (K6.0) defines Nakano positivity (the *Nakano form*). For a line
+`T^{1,0}X ⊗ E` by which ComplexKahlerGeometry §4.2a defines Nakano positivity (the *Nakano form*). For a line
 bundle with weight `φ` both are `|v|²` times the Levi form
 `Σφ_{jk̄}ξ_jξ̄_k` (Conventions). For an `E`-valued `(n,1)`-form `u = Σ_j u_j dz_1 ∧ ⋯ ∧ dz_n ∧ dz̄_j`, in coordinates
 orthonormal for `ω` at the point, `⟨[iΘ_E, Λ_ω]u, u⟩ = θ_E(Σ_j ∂/∂z_j ⊗ u_j)` (ComplexKahlerGeometry §6.1 (K6.0)).

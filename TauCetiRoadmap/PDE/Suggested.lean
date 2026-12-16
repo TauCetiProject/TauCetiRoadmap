@@ -187,7 +187,7 @@ noncomputable def w1pVanishingOnSubmodule (mu : Measure (EuclideanSpace ℝ (Fin
         (W1p.value u : EuclideanSpace ℝ (Fin (n + 1)) → ℝ) =ᵐ[mu.restrict Ω] φ}
       zero_mem' := ⟨0, contDiff_const, HasCompactSupport.zero, by simp, by
         rw [show W1p.value (0 : W1p mu Ω p) = 0 by
-          simpa using map_zero (W1p.value (mu := mu) (Omega := Ω) (p := p))]
+          simp]
         exact Lp.coeFn_zero ..⟩
       add_mem' := by
         rintro u v ⟨φ, hφ, hφc, hφd, hφu⟩ ⟨ψ, hψ, hψc, hψd, hψv⟩
