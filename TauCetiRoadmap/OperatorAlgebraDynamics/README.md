@@ -3601,6 +3601,8 @@ and the matrix exponential `NormedSpace.exp`.
 
 ## D9. Quantum spin systems and the thermodynamic limit
 
+*Needs:* D9.Core; D9.LiebRobinson; D9.SecondOrder; D9.SpectralFlow.
+
 ### D9.Core Finite-volume spins and the thermodynamic API
 
 Let L be a countable site set and S a finite set of d≥1 single-site basis
