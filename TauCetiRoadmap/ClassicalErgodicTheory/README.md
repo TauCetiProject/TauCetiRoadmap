@@ -1550,6 +1550,10 @@ This makes the escape radius and finite horizon explicit for the circle case. [L
 research #251064](https://github.com/lefttosolve2/open-math-agents/pull/251064) · [Pinned checked
 source by Ilakkuvaselvi Manoharan](https://github.com/ilakkmanoharan/mathlib4/blob/3eae74e6a928c86b0ca67833afb8512439025c4e/Mathlib/Analysis/Normed/Group/AddCircle.lean#L256-L268)
 
+The positivity assumptions isolate the case that needs the norm-growth argument. If `p ≤ 0`,
+`(b + 1) * r ≤ p` gives `r ≤ 0`. If `b = 0`, the initial bound gives `r ≤ ‖x‖` when `k = 0`
+and `r ≤ 0` when `k > 0`. In each of these cases `j = 0` gives the conclusion.
+
 **Checks.**
 
 - An irrational rotation is not expansive: it preserves distances.
