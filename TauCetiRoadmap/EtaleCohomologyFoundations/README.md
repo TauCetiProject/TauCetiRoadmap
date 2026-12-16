@@ -1720,10 +1720,11 @@ affine opens `Spec A`, whose invariant quotients `Spec A^Γ` glue to `X/Γ`. Wri
 `Hⁱ_c(Y) = Hⁱ_c(Y, ℚ̄_ℓ)` for compact-support cohomology (§F.2.5) with the `ℚ̄_ℓ` coefficients of
 §F.4.5, and let a group acting on `Y` act on `Hⁱ_c(Y)` on the left by `γ ↦ (γ⁻¹)^*`. Prove that for
 every `i` there is a canonical isomorphism `Hⁱ_c(X/Γ) ≅ Hⁱ_c(X)^Γ`, compatible with the action of
-every automorphism `g` of `X` of finite order that commutes with `Γ` (such a `g` descends to `X/Γ`).
+every automorphism `g` of `X` that commutes with `Γ` (such a `g` descends to `X/Γ`).
 (Dudas and Michel, *Lectures on finite reductive groups and their representations*, Proposition
-13.6(i), for quasi-projective varieties over an algebraic closure of `𝔽_q`, where the existence of
-the quotient is noted in its proof; the route below does not use the finite field. For the
+13.6(i), for quasi-projective varieties over an algebraic closure of `𝔽_q` and `g` of finite order,
+where the existence of the quotient is noted in its proof; the route below uses neither the finite
+field nor the finite order. For the
 quotient, SGA 1, Exposé V, Propositions 1.1 and 1.8.)
 
 Route. Existence: once `X` is covered by `Γ`-stable affine opens
@@ -2269,7 +2270,12 @@ is `RΓc(X, Λ)`. No invertibility of `|Γ|` in `Λ` is assumed. (L. Illusie and
 ends on finite group actions and traces*, Theorem 3.2 (b), for `RΓc(X, ℤ_ℓ)` over `ℤ_ℓ[Γ]`, over an
 algebraically closed field and for separated algebraic spaces of finite type; its proof gives
 (3.2.1)–(3.2.2) for `RΓ` and says, at the end of the argument for (b), that the case of `RΓc` is
-analogous. The finite-level statement is its derived reduction along `ℤ_ℓ[Γ] → Λ[Γ]`.)
+analogous. The finite-level statement is its derived reduction along `ℤ_ℓ[Γ] → Λ[Γ]`.) The
+section stops at quasi-projective `X` because its `Λ[Γ]`-structure is that of `π_*Λ` on the
+quotient scheme of §F.2.5a: for a separated `X` of finite type the quotient by a free action is in
+general an algebraic space, the setting in which Illusie and Zheng take `RΓc` and reduce by
+induction on `dim X` to a quotient that is a separated scheme, and this roadmap builds its
+compact-support cohomology on schemes only.
 
 Route. For a free action `π` is a finite étale `Γ`-torsor (SGA 1, Exposé V, Corollaire 2.3 and
 Proposition 2.6). For the quotient of §F.2.5a this is Tau Ceti's
@@ -2288,9 +2294,14 @@ triangulated functors of `N` and the natural map an isomorphism at `N = Λ[Γ]`;
 complex is perfect: in a resolution by finitely generated free modules the cokernel of the
 differential into the lowest degree of the Tor interval is flat and finitely presented, hence
 projective, and truncating there leaves a bounded projective representative. The derived
-reduction to `(ℤ/ℓ^μ)[Γ]` is the projection comparison with `N = (ℤ/ℓ^μ)[Γ]`. The `ℤ_ℓ[Γ]` limit is
-Illusie and Zheng's Theorem 3.2 (b), cited; its derived reduction to `Λ[Γ]` is their projection
-formula (3.2.2) with `M = Λ[Γ]`, stated for `RΓ` and analogous for `RΓc`, or equally §F.4.4.
+reduction to `(ℤ/ℓ^μ)[Γ]` is the projection comparison with `N = (ℤ/ℓ^μ)[Γ]`. The `ℤ_ℓ[Γ]` clause
+follows from the finite levels: the argument above makes `RΓc(X, ℤ/ℓ^μ)` perfect over `(ℤ/ℓ^μ)[Γ]`
+for every `μ ≥ 1`, each the derived reduction of the next, and finitely generated projective
+modules, their maps and homotopies lift along `(ℤ/ℓ^{μ+1})[Γ] → (ℤ/ℓ^μ)[Γ]`, whose kernel is
+nilpotent. So the levels have bounded representatives `Q_μ` by finitely generated projective
+modules with `Q_{μ+1}/ℓ^μ ≅ Q_μ`, and their termwise limit is a bounded complex of finitely
+generated projective modules over the `ℓ`-adically complete ring `ℤ_ℓ[Γ]` that represents the
+limit `RΓc(X, ℤ_ℓ)` of §F.4.4 and reduces modulo `ℓ^ν` to `Q_ν`, a representative of `RΓc(X, Λ)`.
 *Needs:* §§F.0.2 (finite étale torsors), F.2.5, F.2.5a, F.3, F.4.4 (the limit `RΓc(X, ℤ_ℓ)`),
 F.10.4 (right–left derived tensor over a group ring on the enhanced module sheaves, and the
 projection comparison); EnhancedDerivedSheaves §§0.1–0.4; §§0.7–0.8; Tau Ceti
@@ -2340,7 +2351,7 @@ projectivity and trace algebra; EnhancedDerivedSheaves §§0.1–0.4.
 
 ## Downstream consumers
 
-The consumer roadmaps include FourierDeligneTransform, WeilConjectures, LefschetzPencilsAndVanishingCycles, ClassicalAdicEtaleCohomology, ComplexComparisonPartII, InverseGaloisAndArithmeticFundamentalGroups, AbelianSchemesAndArithmeticModuli, NeronModelsAndSemistableAbelianVarieties, NeronModelsAndSemistableAbelianVarietiesPartII, ArithmeticGaloisRepresentations, ArithmeticGaloisDuality, DeligneWeightsAndPurity, FiniteFlatGroupsAndIntegralPadicHodgeTheory, ArithmeticLocallySymmetricSpaces, ModularCurvesPartII, DiamondEtaleCohomology, AutomorphicLFunctionsAndLocalFactors, GL2AutomorphicRepresentationsAndTransfer, EtaleDualityAndPerverseSheaves, ReductiveGroups and FiniteReductiveGroups. Consumers use each interface on its stated coefficient and geometric domain.
+The consumer roadmaps include FourierDeligneTransform, WeilConjectures, LefschetzPencilsAndVanishingCycles, ClassicalAdicEtaleCohomology, ComplexComparisonPartII, InverseGaloisAndArithmeticFundamentalGroups, AbelianSchemesAndArithmeticModuli, NeronModelsAndSemistableAbelianVarieties, NeronModelsAndSemistableAbelianVarietiesPartII, ArithmeticGaloisRepresentations, ArithmeticGaloisDuality, DeligneWeightsAndPurity, FiniteFlatGroupsAndIntegralPadicHodgeTheory, ArithmeticLocallySymmetricSpaces, ModularCurvesPartII, DiamondEtaleCohomology, AutomorphicLFunctionsAndLocalFactors, GL2AutomorphicRepresentationsAndTransfer, EtaleDualityAndPerverseSheaves, ReductiveGroups, FiniteReductiveGroups and DeligneLusztigTheory. Consumers use each interface on its stated coefficient and geometric domain.
 
 - Scheme targets ClassicalCoefficients and ClassicalAlgebraic in §§0.5–0.11 are the common algebraic interfaces; analytic instantiations use these interfaces.
 - Sections F.0–F.8, F.3a and F.10 supply the finite/adic coefficient, trait and trace inputs to nearby-cycle and pencil constructions.
