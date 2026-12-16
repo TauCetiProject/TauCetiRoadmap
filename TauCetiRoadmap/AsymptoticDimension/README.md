@@ -49,6 +49,10 @@ permanence. Layer 3 computes examples. Layer 4 is about groups.
   `y ∈ V`. The inequality is strict, as in clayMargalit17 and bellDranishnikov08.
 - **Uniformly bounded.** A family of subsets is `D`-bounded when `dist x y ≤ D` for any two
   points `x`, `y` of one member.
+- **Neighbourhoods.** The *closed `r`-neighbourhood* of `s` is `⋃ x ∈ s, Metric.closedBall x r`,
+  the set of points whose closed ball of radius `r` meets `s`. Mathlib's `Metric.cthickening r s`
+  can be larger: it contains every point whose infimum of distances to `s` is `r`. The proof
+  sketches of §§1.2 and 2.3 need the smaller set.
 - **Families of subsets** are sets of sets, `𝒰 : Set (Set X)`.
 - **Values.** `Metric.asdim X : ℕ∞`, with `⊤` for infinite asymptotic dimension. The empty space
   has asymptotic dimension `0`; some authors assign it `−1`.
@@ -98,7 +102,9 @@ Prove that the following are equivalent, for a pseudometric space `X` and `n : �
   in at most `n + 1` members and every closed ball of radius `λ` is contained in a member.
 
 *Proof sketch.* (a) ⟹ (b): take the families of (a) at scale `2 r`; a ball of radius `r` meets at
-most one member of each colour. (b) ⟹ (c): replace each member by its closed `λ`-neighbourhood.
+most one member of each colour. (b) ⟹ (c): apply (b) with `r = λ`, and replace each member by its
+closed `λ`-neighbourhood; a point lies in as many of these as its closed ball of radius `λ` meets
+members.
 (c) ⟹ (a), with `λ = (n + 1)(r + 1)`: for `U ∈ 𝒰` let `φ_U x` be the infimum of the distances
 from `x` to the points outside `U`, capped at `λ` (so `λ` if `U` is the whole space), and let
 `a₀ x ≥ a₁ x ≥ ⋯` be the values `φ_U x` in decreasing order. Then `a₀ x = λ`, `a_{n+1} x = 0`
@@ -177,8 +183,8 @@ Prove:
 
 *Proof sketch.* For the first, pass from `m` families at scale `3 r` to `m + 1` families at
 scale `r`: enlarge every member to its closed `r`-neighbourhood, and add the family of the sets
-`⋂ i ∈ S, Uᵢ`, minus the `r`-neighbourhoods of all members of the families outside `S`, for `S`
-of cardinality `m − n` and `Uᵢ ∈ 𝒰ᵢ`. For the second, with `asdim X ≤ a` and `asdim Y ≤ b`,
+`⋂ i ∈ S, Uᵢ`, minus the closed `r`-neighbourhoods of all members of the families outside `S`, for
+`S` of cardinality `m − n` and `Uᵢ ∈ 𝒰ᵢ`. For the second, with `asdim X ≤ a` and `asdim Y ≤ b`,
 take `a + b + 1` families for each space; a point of `X` lies in at least `b + 1` of them and a
 point of `Y` in at least `a + 1`, so both lie in families of a common index `i`, and the products
 `U × V` with `U ∈ 𝒰ᵢ`, `V ∈ 𝒱ᵢ` form `a + b + 1` families covering `X × Y`.
