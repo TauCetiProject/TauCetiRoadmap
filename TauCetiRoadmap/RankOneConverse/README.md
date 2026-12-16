@@ -46,6 +46,8 @@ Let f,N,p,λ,K,V satisfy the conventions. If the residual representation is irre
 
 The argument uses the actual residual local reduction: semisimplifying a characteristic-zero local parameter cannot establish residual ramification. Its conclusion concerns the restriction; global irreducibility alone does not imply irreducibility over an index-two subgroup. *Needs:* TauCetiRoadmap.AutomorphicGaloisRepresentations §§4.1 and 6.2–6.4, for the residual carrier, squarefree local compatibility and nontrivial local inertia.
 
+*In Tau Ceti:* `Representation.IsIrreducible.comp_subtype_of_isNilpotent_sub_one`, the group theory for any group and field: a two-dimensional irreducible representation stays irreducible on a normal subgroup containing g^n, when g acts by a nontrivial unipotent operator and n is invertible in the field. The Galois instance, with n=2 and g an inertia element at q, remains.
+
 **Checks.**
 
 - Over 𝔽₅, U=(1 1;0 1) has square (1 2;0 1), with the same unique fixed line spanned by (1,0); the off-diagonal entry remains nonzero.
@@ -74,6 +76,8 @@ Its API is:
 - Source and target linear equivalences transport the condition through a commuting square: for e:S₀≃S₁ and h:P₀≃P₁, use h∘loc∘e⁻¹:S₁→P₁.
 
 *Needs:* Mathlib `Module.finrank`, `LinearMap.ker`; for the arithmetic instance, the SelmerIwasawaCohomology Kummer/finite-condition contracts.
+
+*In Tau Ceti:* `TauCeti.IsRankOneLocalization`, `TauCeti.isRankOneLocalization_iff_ker_eq_bot`, `TauCeti.isRankOneLocalization_congr`, for modules over any semiring, finiteness of the source being part of the condition.
 
 **Checks.**
 
@@ -119,6 +123,8 @@ The kernel API is:
 - Under the one-dimensional finite-image hypothesis the three kernels coincide.
 - Under the additional dimension-one source hypothesis their common dimension is 0.
 
+*In Tau Ceti:* `LinearMap.ker_eq_ker_of_finrank_map_comap_prod_eq_one`, `LinearMap.ker_prod_eq_ker_left_of_finrank_map_comap_prod_eq_one`, `LinearMap.injective_and_injective_of_finrank_comap_prod_eq_one`, the conjugation argument for two abstract linear maps with finite subspaces exchanged by a conjugation. The instance on H¹(G_(K,S),V), with §1.3 supplying the two-dimensional image, remains.
+
 **Checks.**
 
 - In P=L² with finite line Le₁, the diagonal image X={(x,x):x∈P}⊂P⊕P has dimension 2 and finite intersection {(ae₁,ae₁)} of dimension 1. Both coordinate projections have zero kernel.
@@ -132,7 +138,7 @@ For a diagonal semilocal image the two local coordinates of (e₁,e₁) are nonz
 
 ### Dependencies
 
-Layer 0; SelmerIwasawaCohomology §§2.12a, 2.16–2.20, 4.24, 4.26 and the coefficient, quadratic and parity gaps; ArithmeticGaloisDuality R02.1.3 and R02.4.2–R02.4.4; GrossZagierAndArithmeticHeights §§9.13 and 9.20; AutomorphicGaloisRepresentations §§6.1 and 7.2. The arithmetic localization theorem uses the Kummer/logarithm comparison; the pure semilocal argument uses duality and dimensions without an arithmetic-rank assumption.
+Layer 0; SelmerIwasawaCohomology §§2.12a, 2.16–2.20, 4.24, 4.26 and the coefficient and parity gaps; ArithmeticGaloisDuality R02.1.3 and R02.4.2–R02.4.4; GrossZagierAndArithmeticHeights §§9.13 and 9.20; AutomorphicGaloisRepresentations §§6.1 and 7.2. The arithmetic localization theorem uses the Kummer/logarithm comparison; the pure semilocal argument uses duality and dimensions without an arithmetic-rank assumption.
 
 ## Layer 2: reverse divisibility and augmentation control
 
@@ -230,7 +236,7 @@ The ordinary parity contract gives global sign −1. Residual restriction and th
 
 For full Sha, the two nonnegative orders ord₁L(f) and ord₁L(f⊗χ_D) sum to 1. Apply the full GL₂-type forward theorem to each factor, including the possibly nonsquarefree twist, and use the quadratic isogeny/Sha comparison. This step proves entire Sha finiteness, not just finiteness at the coefficient prime. The supplied height and logarithm criteria refer to the same rational Hodge representative, coefficient projector, quotient and differential; no point or period is changed between them.
 
-*Needs:* §0.1, §1.3–§1.4, §2.4; SelmerIwasawaCohomology gaps:gl2-rational-kummer, quadratic-abelian-sha and ordinary-root-number-parity; GrossZagierAndArithmeticHeights §§8.13, 8.17, 9.13, 9.16–9.22; GL2AutomorphicRepresentationsAndTransfer R17.4.18 with GrossZagierAndArithmeticHeights §§4.2 and 8.3; HeegnerPointEulerSystems gap:gl2-full-forward; AutomorphicLFunctionsAndLocalFactors gap:gl2-analytic-products. The nonzero-value-to-point direction only needs the squared-log identity; the full point/value equivalence also uses the eigenlogarithm theorem.
+*Needs:* §0.1, §1.3–§1.4, §2.4; SelmerIwasawaCohomology §§2.27–2.28 and gaps:gl2-rational-kummer and ordinary-root-number-parity; GrossZagierAndArithmeticHeights §§8.13, 8.17, 9.13, 9.16–9.22; GL2AutomorphicRepresentationsAndTransfer R17.4.18 with GrossZagierAndArithmeticHeights §§4.2 and 8.3; HeegnerPointEulerSystems gap:gl2-full-forward; AutomorphicLFunctionsAndLocalFactors gap:gl2-analytic-products. The nonzero-value-to-point direction only needs the squared-log identity; the full point/value equivalence also uses the eigenlogarithm theorem.
 
 **Checks.**
 
@@ -310,7 +316,7 @@ Let f be a normalized weight-two newform of trivial character and squarefree N. 
 
 Squarefree level excludes CM by the self-twist derivation in the GL2AutomorphicRepresentationsAndTransfer contract. Choose a sufficiently large ordinary coefficient prime satisfying the residual conditions. The arithmetic Kummer and parity contracts give w(f)=−1. Choose K by §4.2. EllipticCurveModularityPartII §6.0e makes the complementary twist rank 0; its entire Sha is finite by ArithmeticStatisticsPartVI, “Heegner logarithm and low rank”, when d=1, the twist then being an elliptic curve, and by the full-forward contract when d≥2. Quadratic descent gives rank A_f(K)=d and finite Sha, so §1.2 supplies B(e) at the chosen λ. Apply B and subtract the twist’s order 0. Run the same deduction for every conjugate f^σ: its rational abelian isogeny class, rank/Sha hypotheses and special local alternatives are unchanged. Each factor has order 1, and only then does the conjugate product give order d.
 
-*Needs:* §1.2, §3.1, §4.2; AutomorphicGaloisRepresentations §§7.5–7.7; GL2AutomorphicRepresentationsAndTransfer R17.4.18, with R16.3.2 and R16.4.6 for the non-CM derivation; SelmerIwasawaCohomology coefficient, quadratic and root-parity contracts; EllipticCurveModularityPartII §6.0e; ArithmeticStatisticsPartVI “Heegner logarithm and low rank” for d=1 or the HeegnerPointEulerSystems full-forward contract for d≥2; AutomorphicLFunctionsAndLocalFactors analytic-product contract.
+*Needs:* §1.2, §3.1, §4.2; AutomorphicGaloisRepresentations §§7.5–7.7; GL2AutomorphicRepresentationsAndTransfer R17.4.18, with R16.3.2 and R16.4.6 for the non-CM derivation; SelmerIwasawaCohomology §§2.27–2.28 with the coefficient and root-parity contracts; EllipticCurveModularityPartII §6.0e; ArithmeticStatisticsPartVI “Heegner logarithm and low rank” for d=1 or the HeegnerPointEulerSystems full-forward contract for d≥2; AutomorphicLFunctionsAndLocalFactors analytic-product contract.
 
 **Checks.**
 
@@ -336,7 +342,7 @@ The first local pattern ramifies an odd St⊗ξ prime. The second makes two odd 
 
 ### Dependencies
 
-Layers 0–3; MetaplecticAutomorphicForms §§8.85–8.87; the general twisting, analytic-factor and squarefree-density inputs of §4.1; AutomorphicGaloisRepresentations §§7.5–7.7; GL2AutomorphicRepresentationsAndTransfer R16.3, R16.4.6 and R17.4; EllipticCurveModularity R29.5–R29.6; EllipticCurveModularityPartII §6.0e; ArithmeticStatisticsPartVI “Heegner logarithm and low rank” for coefficient degree one; ModularForms Layers 4, 5 and 9 for the primitive-twist predicate; the full-forward, quadratic and root-parity supplier contracts. The general nonvanishing theorem precedes the arithmetic converses and is independent of them.
+Layers 0–3; MetaplecticAutomorphicForms §§8.85–8.87; the general twisting, analytic-factor and squarefree-density inputs of §4.1; AutomorphicGaloisRepresentations §§7.5–7.7; GL2AutomorphicRepresentationsAndTransfer R16.3, R16.4.6 and R17.4; EllipticCurveModularity R29.5–R29.6; EllipticCurveModularityPartII §6.0e; ArithmeticStatisticsPartVI “Heegner logarithm and low rank” for coefficient degree one; ModularForms Layers 4, 5 and 9 for the primitive-twist predicate; SelmerIwasawaCohomology §§2.27–2.28; the full-forward and root-parity supplier contracts. The general nonvanishing theorem precedes the arithmetic converses and is independent of them.
 
 ## Layer 5: the finite-Selmer criterion
 
@@ -346,7 +352,7 @@ Let E/ℚ have good reduction at p≥5 and irreducible E[p]. Suppose the actual 
 
 Irreducibility implies E(ℚ)[p]=0, so finite-to-infinite comparison identifies Sel_(p∞)[p] with Sel_p. Finite cotype leaves either a divisible line or a nonzero finite cyclic p-group. In the finite case the Mordell–Weil rank is zero and Sha[p∞] is finite cyclic. The elliptic perfect alternating Cassels–Tate pairing excludes this case: every alternating pairing on a cyclic group vanishes. Thus the p∞ Selmer group is the divisible line. At good p≥5 the kernel of reduction E₁(ℚ_p) is torsion-free (the pinned Tau Ceti proves this for every odd p; see the supplier contracts below), so E(ℚ_p)[p∞] injects into Ẽ(𝔽_p), and the Hasse bound #Ẽ(𝔽_p)<p² gives E(ℚ_p)[p∞]=E(ℚ_p)[p]. The torsion-avoidance condition makes the localization of that divisible line nonzero; rational Kummer comparison then gives a nonzero map on a one-dimensional source, hence injectivity.
 
-*Needs:* EllipticCurves Layers 1, 3–4 and 7; Tau Ceti `WeierstrassCurve.eq_zero_of_mem_kerReduction_of_nsmul_eq_zero_of_forall_prime_dvd` and `WeierstrassCurve.Affine.Point.injOn_reductionHom_torsion`; SelmerIwasawaCohomology §§2.12–2.12a, 4.26, 4.29 and gap:good-local-torsion-comparison. This theorem uses the local Kummer condition, not a raw unramified finite-level replacement.
+*Needs:* EllipticCurves Layers 1, 3–4 and 7; Tau Ceti `WeierstrassCurve.eq_zero_of_mem_kerReduction_of_nsmul_eq_zero_of_forall_prime_dvd` and `WeierstrassCurve.Affine.Point.injOn_reductionHom_torsion`; SelmerIwasawaCohomology §§2.12–2.12a, 2.26, 4.26, 4.29 and 4.31. This theorem uses the local Kummer condition, not a raw unramified finite-level replacement.
 
 **Checks.**
 
@@ -374,7 +380,7 @@ Let E/ℚ be semistable with a nonsplit multiplicative odd prime or two distinct
 
 Section 5.1 gives the rational Selmer line and local injection; parity gives sign −1. Section 5.2 selects an odd residual-ramified q for this very p. Section 4.2 keeps q nonsplit, choosing it ramified for St⊗ξ, or choosing it and another odd q′ inert for St. The complementary twist E^D has analytic order 0; EllipticCurveModularityPartII §6.0e gives rank 0 and ArithmeticStatisticsPartVI, “Heegner logarithm and low rank”, finite Sha of this elliptic twist, hence zero rational Selmer. Quadratic decomposition now gives the base-change Selmer line with injective semilocal restriction. Theorem B and subtraction of the twist’s order give ord₁L(E)=1. The elliptic forward theorem over ℚ, the same ArithmeticStatisticsPartVI target, gives arithmetic rank 1 and finite entire Sha.
 
-*Needs:* §5.1–§5.2, §4.2, §3.1; SelmerIwasawaCohomology quadratic and ordinary-root-number parity contracts; EllipticCurveModularityPartII §6.0e; ArithmeticStatisticsPartVI “Heegner logarithm and low rank” (the elliptic forward theorem over ℚ); the modular and actual analytic-product comparisons. The global finite-Sha conclusion is obtained after the analytic converse and is not inserted as a premise.
+*Needs:* §5.1–§5.2, §4.2, §3.1; SelmerIwasawaCohomology §§2.27–2.28 and the ordinary-root-number parity contract; EllipticCurveModularityPartII §6.0e; ArithmeticStatisticsPartVI “Heegner logarithm and low rank” (the elliptic forward theorem over ℚ); the modular and actual analytic-product comparisons. The global finite-Sha conclusion is obtained after the analytic converse and is not inserted as a premise.
 
 **Checks.**
 
@@ -389,7 +395,7 @@ For the local model ℤ_p⊕ℤ/p, the residue (1,0) detects the rational line w
 
 ### Dependencies
 
-Layers 1, 3 and 4; EllipticCurves Layers 1, 3–5 and 7; the pinned Tau Ceti torsion-freeness of the kernel of reduction at odd primes; SelmerIwasawaCohomology §§2.12–2.12a, 4.26, 4.29 and the local-torsion, quadratic and root-parity contracts; SerreWeightAndLevelOptimisation §§2.10 and 4.7–4.8; ModularForms Layer 10B and ModularCurvesPartII §7.2; EllipticCurveModularity; EllipticCurveModularityPartII §6.0e; ArithmeticStatisticsPartVI “Heegner logarithm and low rank”. The rank-one counting applications use this conclusion without entering its proof.
+Layers 1, 3 and 4; EllipticCurves Layers 1, 3–5 and 7; the pinned Tau Ceti torsion-freeness of the kernel of reduction at odd primes; SelmerIwasawaCohomology §§2.12–2.12a, 2.26–2.28, 4.26, 4.29, 4.31 and the root-parity contract; SerreWeightAndLevelOptimisation §§2.10 and 4.7–4.8; ModularForms Layer 10B and ModularCurvesPartII §7.2; EllipticCurveModularity; EllipticCurveModularityPartII §6.0e; ArithmeticStatisticsPartVI “Heegner logarithm and low rank”. The rank-one counting applications use this conclusion without entering its proof.
 
 ## Layer 6: the rational rank-zero converse
 
@@ -399,7 +405,7 @@ Let f satisfy the squarefree and local alternatives of A, with A_f(ℚ) finite a
 
 Kummer and parity give rational Selmer dimension 0 and w(f)=+1. The local pattern still gives w(f/K)=−1, hence the twist has sign −1. Choose D₀ with this pattern and apply §4.1 to g=f⊗χ_(D₀) using the derivative branch: ε(g)=−1 forces δ>0. Take all primes of 2pND₀ cond(g) in the split set. Then D=D₀δ remains negative fundamental with the same full local characters, and its primitive twist has a simple zero. The full forward theorem makes A_f^D rank d with finite entire Sha; quadratic comparison gives the corresponding arithmetic conditions over K. Section 1.2 supplies B(e) at the selected λ. This construction uses no rank-one or negative-sign assumption on the original f.
 
-*Needs:* §4.1 and the local prescriptions of §4.2; §1.2; AutomorphicGaloisRepresentations §§7.5–7.7; GL2AutomorphicRepresentationsAndTransfer R17.4.18 with GrossZagierAndArithmeticHeights §§4.2 and 8.3; SelmerIwasawaCohomology coefficient, quadratic and root-parity contracts; HeegnerPointEulerSystems full-forward contract. The analytic simple zero is obtained before invoking B.
+*Needs:* §4.1 and the local prescriptions of §4.2; §1.2; AutomorphicGaloisRepresentations §§7.5–7.7; GL2AutomorphicRepresentationsAndTransfer R17.4.18 with GrossZagierAndArithmeticHeights §§4.2 and 8.3; SelmerIwasawaCohomology §§2.27–2.28 with the coefficient and root-parity contracts; HeegnerPointEulerSystems full-forward contract. The analytic simple zero is obtained before invoking B.
 
 **Checks.**
 
@@ -426,7 +432,7 @@ With rational arithmetic rank 0 and a derivative twist of arithmetic rank d, qua
 
 ### Dependencies
 
-Layers 1, 3 and 4; GL2AutomorphicRepresentationsAndTransfer R17.4.18; the full-forward, quadratic, parity and analytic-product supplier contracts. Layer 6 changes the analytic branch in the quadratic nonvanishing theorem, while retaining every local condition used for B.
+Layers 1, 3 and 4; GL2AutomorphicRepresentationsAndTransfer R17.4.18; SelmerIwasawaCohomology §§2.27–2.28; the full-forward, parity and analytic-product supplier contracts. Layer 6 changes the analytic branch in the quadratic nonvanishing theorem, while retaining every local condition used for B.
 
 ## Downstream consumers
 
@@ -491,13 +497,13 @@ Use §§2.1–2.12a for the canonical rational/compact Selmer kernels, propagati
 
 What SelmerIwasawaCohomology must provide (gap:gl2-rational-kummer): Extend the canonical abelian Kummer and Bloch–Kato comparison to every coefficient component of A_f, identifying the rational Selmer cokernel with the corresponding rational Tate module of Sha, proving rational local vanishing away from p and compatibility with finite coefficient extension.
 
-What SelmerIwasawaCohomology must provide (gap:quadratic-abelian-sha): For every abelian variety A over a number field and quadratic extension K, supply the isogeny A × A^D → Res_(K/F) A of degree a power of two, the identification of (Res_(K/F) A)(F), its Selmer groups and its Sha over F with those of A over K, and the rational ± point and Selmer decompositions, with the finite two-primary restriction/corestriction errors retained.
+Sections 2.27–2.28 supply, for an abelian variety A of dimension g over a number field F and a quadratic extension K, the identification of the points, Selmer groups and Sha of Res_(K/F) A over F with those of A over K, the sum–difference isogeny A × A^D → Res_(K/F) A of degree 2^(2g), whose maps on points, Selmer groups and Sha have finite kernels and cokernels killed by 2, and the rational ± point and Selmer decompositions.
 
 What SelmerIwasawaCohomology must provide (gap:ordinary-root-number-parity): For weight-two trivial-character newforms at good ordinary odd coefficient primes over ℚ and imaginary quadratic K, prove (−1)^(dim H¹_f(F,V)) = w(f/F) for the geometric Tate realization, including the ramified quadratic twists used here, with the realization and local hypotheses proved from those arithmetic assumptions.
 
 What SelmerIwasawaCohomology must provide (gap:strict-anticyclotomic-control): For Skinner’s geometric ordinary rank-two representation in both admissible Heegner cases and a finite set S of places of ℚ containing ∞ and every prime dividing pND, prove finite generation of its G_(K,S) one-inertia-strict otherwise-relaxed dual, exact ψ₀-twisted two-variable specialization after inverting p, injective augmentation control with finite cokernel computed from local inertia invariants, and identification of its rational Tate module with the full one-sided local kernel using vanishing of the unramified local kernel.
 
-What SelmerIwasawaCohomology must provide (gap:good-local-torsion-comparison): For an elliptic curve with good reduction at p ≥ 5 and E(ℚ)[p] = 0, compare finite Sel_p with Sel_(p∞)[p] and prove that a local mod-p Kummer image outside the image of E(ℚ_p)[p], using E(ℚ_p)[p∞] = E(ℚ_p)[p], detects a nonzero rational localization.
+For an elliptic curve E over a number field F and a prime p, §2.26 supplies Sel_(p^m)(E/F) ≅ Sel_(p∞)(E/F)[p^m] for every m ≥ 1 when E(F)[p] = 0. Section 4.31 supplies, when moreover Sel_(p∞)(E/F) ≅ ℚ_p/ℤ_p, injectivity of H¹_f(F,V_pE) → H¹_f(F_v,V_pE) at v | p once the localization of Sel_p(E/F) in E(F_v)/pE(F_v) is not contained in the image of E(F_v)[p∞], which is that of E(F_v)[p] when E(F_v)[p∞] = E(F_v)[p]; neither section needs a reduction hypothesis.
 
 The GL₂-type Kummer comparison has source (A(K)⊗ℚ_p)⊗_(M⊗ℚ_p)L and target H¹_f(K,V); its cokernel is V_p(Sha(A/K))⊗_(M⊗ℚ_p)L. At v|p the local source is the completed point group tensored with ℚ_p and the analogous coefficient factor. The quadratic map is (x,y)↦x+y over K, with y in the χ_D-twisted factor; its inverse up to [2] uses x+c(x) and x−c(x). These are statements about these actual maps.
 
