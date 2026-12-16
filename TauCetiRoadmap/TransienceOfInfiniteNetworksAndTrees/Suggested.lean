@@ -18,9 +18,8 @@ normalized conductances, recurrence and transience are the pinned `Kernel.IsRecu
 `TauCeti.LocallyFiniteTree`.
 
 Every headline is statable at the pins and stated. The bound of section 3.1 is proved here.
-Thomson's bound at infinity in section 1.5, `resistanceToInfty_le_flowEnergyToInfty`, is
-PaperLib's bound restated on the pinned networks: it is credited to PaperLib and is not one of the
-new targets.
+Thomson's bound at infinity in section 1.5, `resistanceToInfty_le_flowEnergyToInfty`, is one of
+the targets; it was first formalized, on its own networks, in PaperLib.
 
 The definitions `IsRay`, `IsCutset`, `IsFlow`, `strength` and `branchingNumber` are copied verbatim
 from the roadmap BranchingNumberAndTreePercolation (sections 1.1, 1.2, 1.3 and 2.1), whose
@@ -164,10 +163,9 @@ conductance count `0`). -/
 noncomputable def flowEnergyToInfty (θ : V → V → ℝ) : ℝ≥0∞ :=
   (∑' x, ∑' y, ENNReal.ofReal (θ x y ^ 2 / N.cond x y)) / 2
 
-/-- 1.5 (Thomson's bound at infinity; credited to PaperLib, which proves it on its own networks,
-and not a new target here): on a locally finite network, every unit flow from `a` to infinity has
-energy at least `R(a ↔ ∞)`, in `[0, ∞]`; neither connectivity, nor an infinite type, nor
-`R(a ↔ ∞) < ∞` is assumed. -/
+/-- 1.5 (Thomson's bound at infinity; Lyons–Peres, proof of Theorem 2.11): on a locally finite
+network, every unit flow from `a` to infinity has energy at least `R(a ↔ ∞)`, in `[0, ∞]`;
+neither connectivity, nor an infinite type, nor `R(a ↔ ∞) < ∞` is assumed. -/
 theorem resistanceToInfty_le_flowEnergyToInfty (hlf : IsLocallyFiniteNetwork N) {a : V}
     {θ : V → V → ℝ} (hθ : IsUnitFlowToInfty N a θ) :
     resistanceToInfty N a ≤ flowEnergyToInfty N θ :=

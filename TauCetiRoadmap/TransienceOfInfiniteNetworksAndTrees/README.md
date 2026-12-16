@@ -9,7 +9,7 @@ vertices outside a finite set are merged into one. The headline theorems:
 
 - **Exhaustions and Dirichlet's principle.** Along every increasing sequence of finite sets
   covering the vertices, the wired resistances increase to `R(a ↔ ∞)`, and `1/R(a ↔ ∞)` is the
-  least energy of a finitely supported potential equal to `1` at `a`.
+  infimum of the energies of the finitely supported potentials equal to `1` at `a`.
 - **The Nash-Williams criterion and the current.** Pairwise disjoint finite cutsets `Π_k`
   separating `a` from infinity give `R(a ↔ ∞) ≥ ∑_k (∑_{e ∈ Π_k} c(e))⁻¹`. When `R(a ↔ ∞) < ∞`
   the wired currents converge to the unique unit flow from `a` to infinity of least energy, and
@@ -33,13 +33,12 @@ about it. Layer 2 links the two. Layer 3 applies both to trees.
 ## How to read the build
 
 Layer 1 defines the networks, the wired networks, the resistance to infinity, potentials and unit
-flows, and states five theorems on them. One of them, Thomson's bound at infinity in §1.5, is
-PaperLib's bound restated on the pinned networks: it is credited to PaperLib and is not a new
-target. Layer 2 defines nothing new and states two theorems on the walk; it uses Layer 1. Layer 3
-copies the tree notions of its supplier, defines the vertex type and the biased network of a tree,
-and states three theorems; it uses Layers 1 and 2. One result, §3.1, is proved in `Suggested.lean`.
-The new targets are the eight `sorry` theorems of §§1.2, 1.3, 1.4, 1.5 (the current), 2.1, 2.2,
-3.2 and 3.3; the ninth `sorry`, Thomson's bound of §1.5, is the credited statement.
+flows, and states five theorems on them. Layer 2 defines nothing new and states two theorems on
+the walk; it uses Layer 1. Layer 3 copies the tree notions of its supplier, defines the vertex type
+and the biased network of a tree, and states three theorems; it uses Layers 1 and 2. One result,
+§3.1, is proved in `Suggested.lean`.
+The targets are the nine `sorry` theorems of §§1.2, 1.3, 1.4, 1.5 (Thomson's bound at infinity
+and the current), 2.1, 2.2, 3.2 and 3.3.
 
 ## Conventions
 
@@ -135,9 +134,8 @@ supremum.
 ### 1.3 Dirichlet's principle at infinity
 
 On a locally finite connected network on an infinite type, `1/R(a ↔ ∞)` is the infimum of
-`E(f)` over the finitely supported `f` with `f(a) = 1`, in `[0, ∞]` (Lyons–Peres §2.5, p. 38,
-where the infimum defines the effective conductance to infinity; the equality with the
-exhaustion value is proved in the route). Define `potentialEnergy` and prove
+`E(f)` over the finitely supported `f` with `f(a) = 1`, in `[0, ∞]` (Lyons–Peres Exercise 2.93,
+p. 68; proved in the route). Define `potentialEnergy` and prove
 `inv_resistanceToInfty`.
 
 - The walk is recurrent exactly when this infimum is `0` (by §2.1).
@@ -194,14 +192,14 @@ crosses `Π_k`, so the real and extended inverses agree. Take the supremum over 
 Define `IsUnitFlowToInfty` and `flowEnergyToInfty` as in the Conventions.
 
 Thomson's bound at infinity: on a locally finite network, every unit flow `θ` from `a` to
-infinity has `R(a ↔ ∞) ≤ E(θ)` in `[0, ∞]`. Neither connectivity, nor an infinite type, nor
-`R(a ↔ ∞) < ∞` is assumed: when `R(a ↔ ∞) = ∞` the bound says that every unit flow from `a` to
-infinity has infinite energy, and on a finite type no unit flow from `a` to infinity exists, since
-the net outflows of an antisymmetric function sum to `0`. State
-`resistanceToInfty_le_flowEnergyToInfty`. This bound is PaperLib's (Prior formalization, §1.5),
-proved there on its own networks; it is stated here on the pinned networks for this section,
-§§2.2 and 3.2 and the worked example, is credited to PaperLib, and is not one of this roadmap's
-new targets.
+infinity has `R(a ↔ ∞) ≤ E(θ)` in `[0, ∞]` (Lyons–Peres, proof of Theorem 2.11, p. 39, for
+connected networks and flows of finite energy; the restriction to a wired network is written out
+in the route). Neither connectivity, nor an infinite type, nor `R(a ↔ ∞) < ∞` is assumed: when
+`R(a ↔ ∞) = ∞` the bound says that every unit flow from `a` to infinity has infinite energy, and
+on a finite type no unit flow from `a` to infinity exists, since the net outflows of an
+antisymmetric function sum to `0`. Prove `resistanceToInfty_le_flowEnergyToInfty`. This section
+owns the bound on the pinned networks; the current below, §3.2 and the worked example use it. It
+was first formalized, on its own networks, in PaperLib (Prior formalization, §1.5).
 
 On a locally finite connected network on an infinite type with `R(a ↔ ∞) < ∞`, there is a unit
 flow `i` from `a` to infinity with `E(i) = R(a ↔ ∞)`; every unit flow `θ` with
@@ -462,18 +460,18 @@ BranchingNumberAndTreePercolation §§1.2, 2.1.
 
 Owned here: locally finite networks on infinite vertex types with their walk, wired networks and
 the resistance to infinity (§1.1), the exhaustion theorem (§1.2), Dirichlet's principle at
-infinity (§1.3), the Nash-Williams criterion for arbitrary disjoint finite cutsets (§1.4), the
-current to infinity (§1.5), the Green function formula (§2.1), the direction of T. Lyons's
-criterion from transience (§2.2), the energy bound for dominated flows on trees (§3.1, proved),
-the biased networks of trees and Lyons's theorem on transience and recurrence (§§3.2–3.3). The
-definitions `IsLocallyFiniteNetwork`, `vertexWeight`, `walkPMF`, `walk`, `wired`,
+infinity (§1.3), the Nash-Williams criterion for arbitrary disjoint finite cutsets (§1.4),
+Thomson's bound at infinity and the current to infinity (§1.5), the Green function formula
+(§2.1), the direction of T. Lyons's criterion from transience (§2.2), the energy bound for
+dominated flows on trees (§3.1, proved), the biased networks of trees and Lyons's theorem on
+transience and recurrence (§§3.2–3.3).
+The definitions `IsLocallyFiniteNetwork`, `vertexWeight`, `walkPMF`, `walk`, `wired`,
 `wiredVoltage`, `wiredResistance`, `resistanceToInfty`, `potentialEnergy`, `IsUnitFlowToInfty`,
 `flowEnergyToInfty`, `Vertex`, `root` and `biasedNetwork` are this roadmap's; `IsRay`,
 `IsCutset`, `IsFlow`, `strength` and `branchingNumber` are verbatim copies of
 BranchingNumberAndTreePercolation (§§1.1–1.3, 2.1), to be replaced by its declarations.
-Thomson's bound at infinity (§1.5, `resistanceToInfty_le_flowEnergyToInfty`) is not owned here:
-it is PaperLib's bound, restated on the pinned networks for use in §§1.5, 2.2 and 3.2, credited to
-PaperLib and not counted among the new targets.
+Thomson's bound at infinity (§1.5, `resistanceToInfty_le_flowEnergyToInfty`) is owned here on
+the pinned networks; it was first formalized, on its own networks, in PaperLib (below).
 
 Already in the library: finite networks with their walk, voltages, effective resistance,
 Dirichlet and Thomson principles, the Nash-Williams inequality between two vertices and the
@@ -495,7 +493,7 @@ Not treated here: networks that are not locally finite (Lyons–Peres Exercise 2
 of §2.2 and the recurrence criterion `C = 0`, proved in PaperLib (below); Pólya's theorem
 (RandomWalkFluctuationTheory); Rayleigh monotonicity at infinity and rough isometries
 (Lyons–Peres §§2.4, 2.6); random paths and the flows they induce (Lyons–Peres (2.17)); the
-critical case `λ = br T` in general; biased walks on Galton–Watson trees (Lyons–Peres §16.1);
+critical case `λ = br T` in general; biased walks on Galton–Watson trees (Lyons–Peres Chapter 17);
 uniform spanning forests.
 
 Prior formalization. Target by target, what the Lean developments read for this roadmap prove
@@ -525,10 +523,10 @@ commit `704d409a`):
   `c : V → V → ℝ≥0` with `IsLocallyFiniteConductance c` (symmetric, every `c x` of finite
   support), `flow` with `IsUnitFlowToInf c a flow`, and a real `E` with `0 < E` and
   `flowEnergy c flow ≤ ENNReal.ofReal E`, it gives `E⁻¹ ≤ effectiveConductanceInf c a`. This is
-  Thomson's bound at infinity on PaperLib's networks; §1.5 states it on the pinned networks and
-  against the wired resistances, with no finiteness of the energy, as
-  `resistanceToInfty_le_flowEnergyToInfty`, credited to PaperLib and not a new target. New here:
-  existence of the current, `E(i) = R(a ↔ ∞)`, uniqueness and the limit of wired currents.
+  Thomson's bound at infinity on PaperLib's networks, where it was first formalized; §1.5 owns
+  it on the pinned networks and against the wired resistances, with no finiteness of the energy,
+  as `resistanceToInfty_le_flowEnergyToInfty`. Not in PaperLib: existence of the current,
+  `E(i) = R(a ↔ ∞)`, uniqueness and the limit of wired currents.
 - §2.1. PaperLib `NashWilliams.lean`,
   `isRecurrent_infConductanceKernel_iff_effectiveConductanceInf_eq_zero` (and the transient form
   with `> 0`): for a countable type with singletons measurable and at least two points, locally
@@ -608,15 +606,14 @@ differ from PaperLib's.
   the networks, their graph (distinct vertices of positive conductance) and the conductance of an
   unordered pair; no finiteness in the structure.
 - `TauCeti.ElectricalNetwork.voltage`, `TauCeti.ElectricalNetwork.effResistance`,
+  `TauCeti.ElectricalNetwork.harmonicAt_voltage`,
   `TauCeti.ElectricalNetwork.sum_cond_mul_voltage_sub_eq_one`
   (`TauCeti/Combinatorics/ElectricalNetwork/EffectiveResistance.lean`): for a finite type, the
-  voltage of a unit current and the resistance, `0` when disconnected; on a preconnected network
-  with `a ≠ z` the voltage sends a unit current out of `a`.
-- `TauCeti.ElectricalNetwork.harmonicAt_voltage`,
-  `TauCeti.ElectricalNetwork.exists_mem_le_of_harmonicAt`
-  (`TauCeti/Combinatorics/ElectricalNetwork/Harmonic.lean`): the voltage is harmonic off `{a, z}`;
-  a function harmonic off `B` on the component of `x` is at least its value at `x` somewhere in
-  `B` reachable from `x`.
+  voltage of a unit current and the resistance, `0` when disconnected; the voltage is harmonic off
+  `{a, z}`; on a preconnected network with `a ≠ z` the voltage sends a unit current out of `a`.
+- `TauCeti.ElectricalNetwork.exists_mem_le_of_harmonicAt`
+  (`TauCeti/Combinatorics/ElectricalNetwork/Harmonic.lean`): a function harmonic off `B` on the
+  component of `x` is at least its value at `x` somewhere in `B` reachable from `x`.
 - `TauCeti.ElectricalNetwork.isLeast_dirichletEnergy`
   (`TauCeti/Combinatorics/ElectricalNetwork/Energy.lean`): on a preconnected finite network with
   `a ≠ z`, `1/R(a ↔ z)` is the least energy of a potential equal to `1` at `a` and `0` at `z`.
@@ -670,7 +667,8 @@ differ from PaperLib's.
 - R. Lyons and Y. Peres, *Probability on Trees and Networks*, Cambridge University Press, 2016;
   authors' corrected version at `https://rdlyons.pages.iu.edu/prbtree/book.pdf`. §2.2 (Theorem 2.3
   and Exercise 2.4, pp. 26–27), §2.5 ((2.13), (2.14), Theorem 2.11, Proposition 2.12, (2.16),
-  pp. 36–40), Exercise 2.82, §3.2 (Proposition 3.4, Theorem 3.5, Exercise 3.5, pp. 81–82).
+  pp. 36–40), Exercises 2.82 (p. 67) and 2.93 (p. 68), §3.2 (Proposition 3.4, Theorem 3.5,
+  Exercise 3.5, pp. 81–82), Chapter 17 (from p. 559).
 - R. Lyons, *Random walks and percolation on trees*, Ann. Probab. 18 (1990), 931–958; cited
   through Lyons–Peres as the origin of Theorem 3.5.
 - T. Lyons, *A simple criterion for transience of a reversible Markov chain*, Ann. Probab. 11
