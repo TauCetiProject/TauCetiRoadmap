@@ -54,8 +54,8 @@ References:
   2009.
 - [DM] D. D. Dzhafarov and C. Mummert, *Reverse Mathematics: Problems, Reductions, and Proofs*,
   Springer, 2022.
-- [BGM] V. Brattka, G. Gherardi, and A. Marcone, "The Bolzano–Weierstrass theorem is the jump of
-  Weak König's Lemma", *Ann. Pure Appl. Logic* 163 (2012), 623–655.
+- [BR] V. Brattka and T. Rakotoniaina, "On the uniform computational content of Ramsey's theorem",
+  *J. Symbolic Logic* 82 (2017), no. 4, 1278–1316.
 - [BP] V. Brattka and A. Pauly, "On the algebraic structure of Weihrauch degrees", *Log. Methods
   Comput. Sci.* 14 (2018), no. 4, 4:1–4:36.
 - [BGP] V. Brattka, G. Gherardi, and A. Pauly, "Weihrauch complexity in computable analysis", in
@@ -293,7 +293,9 @@ instance : Mul Problem := ⟨Problem.compProd⟩
 theorem tj_strongWeihrauchReducible_kl : Problem.tj ≤_sW Problem.kl := by
   sorry
 
-/-- Exact strong Weihrauch degree of König's lemma: `KL ≡_sW WKL * TJ` [BGM; BGP]. -/
+/-- Exact strong Weihrauch degree of König's lemma: `KL ≡_sW WKL * TJ` (cf. `KL ≡_sW WKL'`
+and `C'_{2^ℕ}` [BR; BGP] and `f' ≡_W f * lim` [BP], realized directly under `≡_sW` for our
+two-answer `Problem.compProd`). -/
 theorem kl_strongWeihrauchEquivalent_wkl_compProd_tj :
     Problem.kl ≡_sW Problem.wkl * Problem.tj := by
   sorry
