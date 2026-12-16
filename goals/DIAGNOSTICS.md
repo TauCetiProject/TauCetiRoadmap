@@ -9,15 +9,59 @@ FILE`.
 
 Marked `[~]` with a `held:` clause in the items files until the README says what the item needs.
 
-- `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.4.3` (TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:5354): unresolved reference LocalFieldsRamification Layer 3. Goals: GRH.
-- `PadicLocalLanglandsForGL2Qp.0.5` (TauCetiRoadmap/PadicLocalLanglandsForGL2Qp/README.md:164): Dependencies line 186 names sections of the layer in more than one place. Goals: GRH.
+- `AbhyankarLemma.3.3` (TauCetiRoadmap/AbhyankarLemma/README.md:286): unresolved reference PurityOfBranchLocus §0.3. Goals: KatoEulerSystem.
+- `AlgebraicModuliForArithmeticGeometry.7.4` (TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:9034): unresolved reference AdicSpacesPartIII Layer 3. Goals: KatoEulerSystem.
+- `ClassicalAdicEtaleCohomology.9.4` (TauCetiRoadmap/ClassicalAdicEtaleCohomology/README.md:4886): unresolved reference ClassicalAdicEtaleCohomology §2d. Goals: KatoEulerSystem.
+- `ComplexComparisonPartII.C5.6` (TauCetiRoadmap/ComplexComparisonPartII/README.md:3633): unresolved reference ResolutionOfSingularitiesCharacteristicZero §C1.9. Goals: KatoEulerSystem.
+- `ComplexComparisonPartII.C6.1` (TauCetiRoadmap/ComplexComparisonPartII/README.md:4024): unresolved reference Hyperfunctions §HF3a. Goals: KatoEulerSystem.
+- `CrystallineCohomology.CR.5-log-algebra.4` (TauCetiRoadmap/CrystallineCohomology/README.md:8098): unresolved reference PurityOfBranchLocus §0.1. Goals: KatoEulerSystem.
+- `DeligneWeightsAndPurity.4.4` (TauCetiRoadmap/DeligneWeightsAndPurity/README.md:884): route choice DeligneWeightsAndPurity §4.3 or DeligneWeightsAndPurity §7.15. Goals: KatoEulerSystem.
+- `DeligneWeightsAndPurity.5.13` (TauCetiRoadmap/DeligneWeightsAndPurity/README.md:1323): unresolved reference NewtonPolygons §0.7. Goals: KatoEulerSystem.
+- `EllipticCohomology.E4.U` (TauCetiRoadmap/EllipticCohomology/README.md:1174): unresolved reference EllipticCohomology §E1, unresolved reference EllipticCohomology §E6. Goals: KatoEulerSystem.
+- `EllipticCohomology.Layer6` (TauCetiRoadmap/EllipticCohomology/README.md:1739): unresolved reference EllipticCohomology §E6, unresolved reference EllipticCohomology §E4, unresolved reference EllipticCohomology §E3. Goals: KatoEulerSystem.
+- `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.1.26` (TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:1658): unresolved reference LocalFieldsRamification Layer 4. Goals: KatoEulerSystem.
+- `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.4.3` (TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:5354): unresolved reference LocalFieldsRamification Layer 3. Goals: GRH, KatoEulerSystem.
+- `FourManifolds.2.4` (TauCetiRoadmap/FourManifolds/README.md:492): unresolved reference IntegralLattices Layer 0F. Goals: KatoEulerSystem.
+- `GL2AutomorphicRepresentationsAndTransfer.R17.1.5` (TauCetiRoadmap/GL2AutomorphicRepresentationsAndTransfer/README.md:1259): unresolved reference GlobalQuadraticForms §4.4. Goals: KatoEulerSystem.
+- `IntegralHeckeAndGaloisDeterminants.3a.1` (TauCetiRoadmap/IntegralHeckeAndGaloisDeterminants/README.md:1200): unresolved reference IntegralHeckeAndGaloisDeterminants §IHG.0. Goals: KatoEulerSystem.
+- `IntegralHeckeAndGaloisDeterminants.3a.2` (TauCetiRoadmap/IntegralHeckeAndGaloisDeterminants/README.md:1312): unresolved reference IntegralHeckeAndGaloisDeterminants §IHG.0. Goals: KatoEulerSystem.
+- `IntegralIwasawaTheory.7.1` (TauCetiRoadmap/IntegralIwasawaTheory/README.md:1044): unresolved reference LocalFieldsRamification Layer 3. Goals: KatoEulerSystem.
+- `IntegralIwasawaTheory.7.2` (TauCetiRoadmap/IntegralIwasawaTheory/README.md:1072): unresolved reference LocalFieldsRamification Layer 3. Goals: KatoEulerSystem.
+- `LefschetzPencilsAndVanishingCycles.0.1` (TauCetiRoadmap/LefschetzPencilsAndVanishingCycles/README.md:151): unresolved reference LocalFieldsRamification Layer 4. Goals: KatoEulerSystem.
+- `MotivesAndAlgebraicCycles.4.4` (TauCetiRoadmap/MotivesAndAlgebraicCycles/README.md:655): Dependencies line 1005 names sections of the layer in more than one place. Goals: KatoEulerSystem.
+- `MotivesAndAlgebraicCycles.4.7` (TauCetiRoadmap/MotivesAndAlgebraicCycles/README.md:728): Dependencies line 1005 names sections of the layer in more than one place. Goals: KatoEulerSystem.
+- `MotivesAndAlgebraicCycles.4.8` (TauCetiRoadmap/MotivesAndAlgebraicCycles/README.md:743): Dependencies line 1005 names sections of the layer in more than one place. Goals: KatoEulerSystem.
+- `MotivesAndAlgebraicCycles.4.8a` (TauCetiRoadmap/MotivesAndAlgebraicCycles/README.md:763): Dependencies line 1005 names sections of the layer in more than one place. Goals: KatoEulerSystem.
+- `MotivesAndAlgebraicCycles.4.17` (TauCetiRoadmap/MotivesAndAlgebraicCycles/README.md:924): Dependencies line 1005 names sections of the layer in more than one place. Goals: KatoEulerSystem.
+- `MotivesAndAlgebraicCycles.4.18` (TauCetiRoadmap/MotivesAndAlgebraicCycles/README.md:938): Dependencies line 1005 names sections of the layer in more than one place. Goals: KatoEulerSystem.
+- `PadicHodgeTheory.4.4` (TauCetiRoadmap/PadicHodgeTheory/README.md:826): Dependencies line 923 names sections of the layer in more than one place. Goals: KatoEulerSystem.
+- `PadicHodgeTheory.7.1` (TauCetiRoadmap/PadicHodgeTheory/README.md:1170): unresolved reference RigidAnalyticGeometry §7.4. Goals: KatoEulerSystem.
+- `PadicHodgeTheory.7.2` (TauCetiRoadmap/PadicHodgeTheory/README.md:1195): unresolved reference RigidAnalyticGeometry §7.4. Goals: KatoEulerSystem.
+- `PadicHodgeTheory.7.3` (TauCetiRoadmap/PadicHodgeTheory/README.md:1223): unresolved reference RigidAnalyticGeometry §7.4. Goals: KatoEulerSystem.
+- `PadicHodgeTheory.7.4` (TauCetiRoadmap/PadicHodgeTheory/README.md:1248): unresolved reference RigidAnalyticGeometry §7.4. Goals: KatoEulerSystem.
+- `PadicHodgeTheory.7.5` (TauCetiRoadmap/PadicHodgeTheory/README.md:1263): unresolved reference RigidAnalyticGeometry §7.4. Goals: KatoEulerSystem.
+- `PadicHodgeTheory.7.6` (TauCetiRoadmap/PadicHodgeTheory/README.md:1285): unresolved reference RigidAnalyticGeometry §7.4. Goals: KatoEulerSystem.
+- `PadicHodgeTheory.8.1` (TauCetiRoadmap/PadicHodgeTheory/README.md:1323): Dependencies line 1413 names sections of the layer in more than one place, unresolved reference RigidAnalyticGeometry §8.4. Goals: KatoEulerSystem.
+- `PadicHodgeTheory.8.2` (TauCetiRoadmap/PadicHodgeTheory/README.md:1355): unresolved reference RigidAnalyticGeometry §8.4. Goals: KatoEulerSystem.
+- `PadicLocalLanglandsForGL2Qp.0.3` (TauCetiRoadmap/PadicLocalLanglandsForGL2Qp/README.md:111): unresolved reference LocalFieldsRamification Layer 3. Goals: KatoEulerSystem.
+- `PadicLocalLanglandsForGL2Qp.0.5` (TauCetiRoadmap/PadicLocalLanglandsForGL2Qp/README.md:164): Dependencies line 186 names sections of the layer in more than one place. Goals: GRH, KatoEulerSystem.
+- `PerfectoidQuotients.0.2` (TauCetiRoadmap/PerfectoidQuotients/README.md:372): Dependencies line 804 names sections of the layer in more than one place. Goals: KatoEulerSystem.
+- `PrismaticCohomology.1.18` (TauCetiRoadmap/PrismaticCohomology/README.md:1883): unresolved reference DerivedDeRhamCohomology §0.78. Goals: KatoEulerSystem.
+- `PrismaticCohomology.1.23` (TauCetiRoadmap/PrismaticCohomology/README.md:1955): unresolved reference DerivedDeRhamCohomology §1.5, unresolved reference DerivedDeRhamCohomology §0.81. Goals: KatoEulerSystem.
+- `PseudodifferentialOperators.7.1` (TauCetiRoadmap/PseudodifferentialOperators/README.md:1543): unresolved reference PseudodifferentialOperators §K5a. Goals: KatoEulerSystem.
+- `PseudodifferentialOperators.7.3` (TauCetiRoadmap/PseudodifferentialOperators/README.md:1832): unresolved reference PseudodifferentialOperators §K5a. Goals: KatoEulerSystem.
 - `QuadraticFormInvariants.7B` (TauCetiRoadmap/QuadraticFormInvariants/README.md:1898): unresolved reference QuadraticFormInvariants §2.8. Goals: GRH.
-- `ReductiveGroups.9A.1` (TauCetiRoadmap/ReductiveGroups/README.md:4065): Dependencies line 5567 names sections of the layer in more than one place. Goals: GRH.
-- `ReductiveGroups.9A.1c` (TauCetiRoadmap/ReductiveGroups/README.md:4534): Dependencies line 5567 names sections of the layer in more than one place. Goals: GRH.
-- `ReductiveGroups.9A.5` (TauCetiRoadmap/ReductiveGroups/README.md:4629): Dependencies line 5567 names sections of the layer in more than one place. Goals: GRH.
-- `QuiverRepresentations.3.1` (TauCetiRoadmap/RepresentationTheory/QuiverRepresentations/README.md:200): unresolved reference SemisimpleAlgebras Layer 1.5. Goals: GRH.
-- `SchemeAndStackFoundations.1.1a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:2738): unresolved reference ModularCurves §0E. Goals: GRH.
-- `SchemeAndStackFoundations.1.9a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:3153): unresolved reference ModularCurves §0C. Goals: GRH.
+- `ReductiveGroups.9A.1` (TauCetiRoadmap/ReductiveGroups/README.md:4065): Dependencies line 5567 names sections of the layer in more than one place. Goals: GRH, KatoEulerSystem.
+- `ReductiveGroups.9A.1c` (TauCetiRoadmap/ReductiveGroups/README.md:4534): Dependencies line 5567 names sections of the layer in more than one place. Goals: GRH, KatoEulerSystem.
+- `ReductiveGroups.9A.5` (TauCetiRoadmap/ReductiveGroups/README.md:4629): Dependencies line 5567 names sections of the layer in more than one place. Goals: GRH, KatoEulerSystem.
+- `QuiverRepresentations.3.1` (TauCetiRoadmap/RepresentationTheory/QuiverRepresentations/README.md:200): unresolved reference SemisimpleAlgebras Layer 1.5. Goals: GRH, KatoEulerSystem.
+- `SchemeAndStackFoundations.1.1a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:2738): unresolved reference ModularCurves §0E. Goals: GRH, KatoEulerSystem.
+- `SchemeAndStackFoundations.1.9a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:3153): unresolved reference ModularCurves §0C. Goals: GRH, KatoEulerSystem.
+- `SelmerIwasawaCohomology.2.14` (TauCetiRoadmap/SelmerIwasawaCohomology/README.md:643): unresolved reference LocalFieldsRamification Layer 4. Goals: KatoEulerSystem.
+- `SelmerIwasawaCohomology.3.5` (TauCetiRoadmap/SelmerIwasawaCohomology/README.md:1839): unresolved reference LocalFieldsRamification Layer 4. Goals: KatoEulerSystem.
+- `SelmerIwasawaCohomology.3.15` (TauCetiRoadmap/SelmerIwasawaCohomology/README.md:2041): unresolved reference LocalFieldsRamification Layer 4. Goals: KatoEulerSystem.
+- `SmallRamificationAndAbelianVarietyBaseCases.5.0d` (TauCetiRoadmap/SmallRamificationAndAbelianVarietyBaseCases/README.md:2012): unresolved reference SmallRamificationAndAbelianVarietyBaseCases §A1. Goals: KatoEulerSystem.
+- `StableHomotopyKTheory.4.27` (TauCetiRoadmap/StableHomotopyKTheory/README.md:1768): unresolved reference IntegralLattices §0A, unresolved reference IntegralLattices §0E, unresolved reference IntegralLattices §2C. Goals: KatoEulerSystem.
 - `ZerosOfLFunctions.8.7` (TauCetiRoadmap/ZerosOfLFunctions/README.md:2164): unresolved reference ZerosOfLFunctions §6.4b. Goals: GRH.
 - `IntegralLattices.Layer0` (TauCetiRoadmap/IntegralLattices/README.md:262): unresolved reference IntegralLattices §0A, unresolved reference IntegralLattices §0G. Goals: LMFDB.
 - `Rank24LatticeConstructions.3.1` (TauCetiRoadmap/Rank24LatticeConstructions/README.md:483): route choice Rank24LatticeConstructions §2.1 or Rank24LatticeConstructions §2.2. Goals: LMFDB.
@@ -29,13 +73,51 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 On a *Needs:* or *Prerequisites:* line or in a Dependencies subsection read for an item: the id
 names no unit of that roadmap, so the item is held until the README is corrected.
 
-- TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:5382: LocalFieldsRamification Layer 3: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/AbhyankarLemma/README.md:328: PurityOfBranchLocus §0.3: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:9087: AdicSpacesPartIII Layer 3: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/ClassicalAdicEtaleCohomology/README.md:4920: ClassicalAdicEtaleCohomology §2d: in a heading or label, in a form the reader does not take as its definition. Goals: KatoEulerSystem.
+- TauCetiRoadmap/ComplexComparisonPartII/README.md:3691: ResolutionOfSingularitiesCharacteristicZero §C1.9: not in the README. Goals: KatoEulerSystem.
+- TauCetiRoadmap/ComplexComparisonPartII/README.md:4109: Hyperfunctions §HF3a: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/CrystallineCohomology/README.md:8208: PurityOfBranchLocus §0.1: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/DeligneWeightsAndPurity/README.md:1360: NewtonPolygons §0.7: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/EllipticCohomology/README.md:1298: EllipticCohomology §E1: in a heading or label, in a form the reader does not take as its definition. Goals: KatoEulerSystem.
+- TauCetiRoadmap/EllipticCohomology/README.md:1298: EllipticCohomology §E6: in a heading or label, in a form the reader does not take as its definition. Goals: KatoEulerSystem.
+- TauCetiRoadmap/EllipticCohomology/README.md:1836: EllipticCohomology §E4: in a heading or label, in a form the reader does not take as its definition. Goals: KatoEulerSystem.
+- TauCetiRoadmap/EllipticCohomology/README.md:1836: EllipticCohomology §E6: in a heading or label, in a form the reader does not take as its definition. Goals: KatoEulerSystem.
+- TauCetiRoadmap/EllipticCohomology/README.md:1851: EllipticCohomology §E3: in a heading or label, in a form the reader does not take as its definition. Goals: KatoEulerSystem.
+- TauCetiRoadmap/EllipticCohomology/README.md:1851: EllipticCohomology §E4: in a heading or label, in a form the reader does not take as its definition. Goals: KatoEulerSystem.
+- TauCetiRoadmap/EllipticCohomology/README.md:1851: EllipticCohomology §E6: in a heading or label, in a form the reader does not take as its definition. Goals: KatoEulerSystem.
+- TauCetiRoadmap/EllipticCohomology/README.md:1868: EllipticCohomology §E4: in a heading or label, in a form the reader does not take as its definition. Goals: KatoEulerSystem.
+- TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:1722: LocalFieldsRamification Layer 4: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:5382: LocalFieldsRamification Layer 3: mentioned in the README, never defined. Goals: GRH, KatoEulerSystem.
+- TauCetiRoadmap/FourManifolds/README.md:529: IntegralLattices Layer 0F: not in the README. Goals: KatoEulerSystem.
+- TauCetiRoadmap/GL2AutomorphicRepresentationsAndTransfer/README.md:1290: GlobalQuadraticForms §4.4: in a heading or label, in a form the reader does not take as its definition. Goals: KatoEulerSystem.
+- TauCetiRoadmap/IntegralHeckeAndGaloisDeterminants/README.md:1216: IntegralHeckeAndGaloisDeterminants §IHG.0: in a heading or label, in a form the reader does not take as its definition. Goals: KatoEulerSystem.
+- TauCetiRoadmap/IntegralHeckeAndGaloisDeterminants/README.md:1339: IntegralHeckeAndGaloisDeterminants §IHG.0: in a heading or label, in a form the reader does not take as its definition. Goals: KatoEulerSystem.
+- TauCetiRoadmap/IntegralIwasawaTheory/README.md:1063: LocalFieldsRamification Layer 3: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/IntegralIwasawaTheory/README.md:1172: LocalFieldsRamification Layer 3: mentioned in the README, never defined. Goals: KatoEulerSystem.
 - TauCetiRoadmap/IntegralLattices/README.md:281: IntegralLattices §0A: mentioned in the README, never defined. Goals: LMFDB.
 - TauCetiRoadmap/IntegralLattices/README.md:281: IntegralLattices §0G: in a heading or label, in a form the reader does not take as its definition. Goals: LMFDB.
+- TauCetiRoadmap/LefschetzPencilsAndVanishingCycles/README.md:163: LocalFieldsRamification Layer 4: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/PadicHodgeTheory/README.md:1319: RigidAnalyticGeometry §7.4: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/PadicHodgeTheory/README.md:1411: RigidAnalyticGeometry §8.4: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/PadicLocalLanglandsForGL2Qp/README.md:133: LocalFieldsRamification Layer 3: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/PrismaticCohomology/README.md:1891: DerivedDeRhamCohomology §0.78: not in the README. Goals: KatoEulerSystem.
+- TauCetiRoadmap/PrismaticCohomology/README.md:1963: DerivedDeRhamCohomology §0.81: not in the README. Goals: KatoEulerSystem.
+- TauCetiRoadmap/PrismaticCohomology/README.md:1963: DerivedDeRhamCohomology §1.5: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:1633: PseudodifferentialOperators §K5a: in a heading or label, in a form the reader does not take as its definition. Goals: KatoEulerSystem.
+- TauCetiRoadmap/PseudodifferentialOperators/README.md:1863: PseudodifferentialOperators §K5a: in a heading or label, in a form the reader does not take as its definition. Goals: KatoEulerSystem.
 - TauCetiRoadmap/QuadraticFormInvariants/README.md:2106: QuadraticFormInvariants §2.8: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/RepresentationTheory/QuiverRepresentations/README.md:254: SemisimpleAlgebras Layer 1.5: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/SchemeAndStackFoundations/README.md:2844: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH, LMFDB.
-- TauCetiRoadmap/SchemeAndStackFoundations/README.md:3219: ModularCurves §0C: mentioned in the README, never defined. Goals: GRH, LMFDB.
+- TauCetiRoadmap/RepresentationTheory/QuiverRepresentations/README.md:254: SemisimpleAlgebras Layer 1.5: mentioned in the README, never defined. Goals: GRH, KatoEulerSystem.
+- TauCetiRoadmap/SchemeAndStackFoundations/README.md:2844: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH, KatoEulerSystem, LMFDB.
+- TauCetiRoadmap/SchemeAndStackFoundations/README.md:3219: ModularCurves §0C: mentioned in the README, never defined. Goals: GRH, KatoEulerSystem, LMFDB.
+- TauCetiRoadmap/SelmerIwasawaCohomology/README.md:655: LocalFieldsRamification Layer 4: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/SelmerIwasawaCohomology/README.md:1851: LocalFieldsRamification Layer 4: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/SelmerIwasawaCohomology/README.md:2141: LocalFieldsRamification Layer 4: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/SmallRamificationAndAbelianVarietyBaseCases/README.md:2120: SmallRamificationAndAbelianVarietyBaseCases §A1: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:1780: IntegralLattices §0A: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:1780: IntegralLattices §0E: mentioned in the README, never defined. Goals: KatoEulerSystem.
+- TauCetiRoadmap/StableHomotopyKTheory/README.md:1780: IntegralLattices §2C: in a heading or label, in a form the reader does not take as its definition. Goals: KatoEulerSystem.
 - TauCetiRoadmap/ZerosOfLFunctions/README.md:2270: ZerosOfLFunctions §6.4b: mentioned in the README, never defined. Goals: GRH.
 
 ## Dependencies set aside
