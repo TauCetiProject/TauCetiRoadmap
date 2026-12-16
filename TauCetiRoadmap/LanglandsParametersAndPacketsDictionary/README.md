@@ -829,9 +829,10 @@ component and component group); ReductiveGroupsPartII §RG2.5.2 (*dual-centre-an
   and fixed-split groups of ExceptionalThetaCorrespondencesForG2 §0.8, and for quasi-split classical
   groups `S̄_φ` is the group `S_ϱ` of ModularityAndLanglandsExtensions §3.13.
 - For `GLₙ` over a p-adic field the supercuspidal parameters are the irreducible n-dimensional
-  representations of `W_F`, with trivial `SL₂(ℂ)` part. The principal parameter is discrete, its
-  centralizer being the centre, but not supercuspidal; for characters χ, χ' of `W_F`, `χ ⊕ χ'` is
-  trivial on `SL₂(ℂ)` but not discrete, its image lying in the diagonal torus.
+  representations of `W_F`, with trivial `SL₂(ℂ)` part. For `n ≥ 2` the principal parameter is
+  discrete, its centralizer being the centre, but not supercuspidal (for `n = 1` it is the trivial
+  character, which is supercuspidal); for characters χ, χ' of `W_F`, `χ ⊕ χ'` is trivial on
+  `SL₂(ℂ)` but not discrete, its image lying in the diagonal torus.
 
 ### 4.2 Tempered and essentially tempered parameters
 
@@ -1068,8 +1069,9 @@ parameters).
 - `s_ψ` is central in `S_ψ`; for split `SO_{2n}`, each `O_{2n}(ℂ)`-class contains one or two
   `Ĝ(ℂ)`-classes.
 
-*Needs:* §6.1; §4.1; ReductiveGroups §9B.6 (orthogonal groups); ReductiveGroupsPartII §RG2.5.1
-(*galois-action-on-dual-group*, check *galoisAction_unitary*).
+*Needs:* §6.1; §4.1; §0.1 (the Artin map, through which `χ_κ` is read on `W_E`); ReductiveGroups
+§9B.6 (orthogonal groups); ReductiveGroupsPartII §RG2.5.1 (*galois-action-on-dual-group*, check
+*galoisAction_unitary*).
 
 **Checks.**
 
@@ -1079,6 +1081,13 @@ parameters).
   p. 12), which are the characters of `Eˣ/Fˣ ≅ E¹`; here `S_φ = O(1, ℂ) = {±1}` and `S̄_φ = 1`. The
   sign `(−1)^N` would give instead the characters restricting to `ω_{E/F}` on `Fˣ`, which are not
   characters of `Eˣ/Fˣ`.
+- Over local fields of characteristic 0 and for tempered L-parameters these are the groups of
+  GanGrossPrasadUnitaryGroups §3.1, which takes the same sign `(−1)^{N−1}`: its `C_φ`, the
+  form-preserving centralizer of the conjugate-dual restriction, is `S_φ`, its `A_φ = π₀(C_φ)` is
+  `π₀(S_φ)`, and its quotient `A_φ/⟨z_φ⟩` by `z_φ = [−Id]` is `S̄_φ`. For `φ_E = M ⊕ M` with M
+  irreducible and conjugate self-dual of sign `(−1)^{N−1}`, `S_φ = O(2, ℂ)`, `−1` lies in
+  `SO(2, ℂ)` and `S̄_φ` has order 2, as there; dividing `π₀(S_φ)` by `Σ_i a_i` instead of
+  `Σ_i m_i a_i` would make it trivial.
 - For split `SO₂ ≅ GL₁` and ψ a character χ with `χ² ≠ 1`, the classes of χ and of its composite
   `χ⁻¹` with the outer automorphism differ (Ĝ is commutative), and the `O₂(ℂ)`-class contains both;
   for `χ² = 1` the two coincide.
@@ -1384,8 +1393,10 @@ It leaves to named roadmaps:
 Narrower forms, recorded as agreement Checks: ExceptionalThetaCorrespondencesForG2 §§0.7–0.8 (split
 groups, p-adic fields of characteristic 0; §§3.1, 3.2, 4.1, 4.2, 5.3);
 ModularityAndLanglandsExtensions §3.8 (discrete parameters; §7.2) and §3.13 (§§4.1, 5.3);
-EndoscopicTransferAndUnitaryTraceComparison §11.0e (§7.2); AutomorphicFormsOnReductiveGroups §2.5
-(`IsBoundedParameter`, §4.2); Tau Ceti's Weil–Deligne parameters (§3.2).
+EndoscopicTransferAndUnitaryTraceComparison §11.0e (§7.2); GanGrossPrasadUnitaryGroups §3.1
+(tempered parameters of unitary groups over local fields of characteristic 0; §6.2);
+AutomorphicFormsOnReductiveGroups §2.5 (`IsBoundedParameter`, §4.2); Tau Ceti's Weil–Deligne
+parameters (§3.2).
 
 Rigid inner twists over local fields of positive characteristic, which need Dillery's gerbes for
 the non-smooth profinite group scheme u (Dillery, *Rigid inner forms over local function fields*,
@@ -1539,6 +1550,11 @@ Layer 2 (Jacobson–Morozov and conjugacy of `sl₂`-triples), in §3.2.
 
 §§0.7–0.8 (complex local parameters and component groups of split groups), agreement Checks of
 §§3.1, 3.2, 4.1, 4.2 and 5.3.
+
+### From TauCetiRoadmap.GanGrossPrasadUnitaryGroups
+
+§3.1 (the centralizer of a tempered unitary parameter as a form-preserving centralizer, its
+component group and the central element `[−Id]`), agreement Check of §6.2.
 
 ## References
 
