@@ -74,7 +74,13 @@ k-linear tensor equivalences with the actual transported Hom maps.
 Construct homogeneous regular objects and their products, with
 regular-word comparison isomorphisms. Define the determinant of an
 isomorphism between differently parenthesized regular words by these
-specified comparisons. Prove all subsequent gauge changes explicitly;
+specified comparisons. Fix pair maps p_f,g : R_f⊗R_g ≅ D R_fg.
+For a triple, the left comparison applies p_f,g and then D p_fg,h;
+the right comparison applies p_g,h and then D p_f,gh, using the
+specified distributivity maps for finite direct sums. Thus α is
+transported to an automorphism of D² R_fgh before taking det_C.
+Define longer comparisons recursively and prove their change-of-pair-map
+cochain formula. Prove all subsequent gauge changes explicitly;
 do not apply an automorphism determinant to an untyped associator.
 Define
 
