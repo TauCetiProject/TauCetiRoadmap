@@ -939,7 +939,8 @@ The following are outside this roadmap:
 ### From ClassicalErgodicTheory
 
 - §0.7: the natural extension of an endomorphism, its forward and backward shifts, and the
-  history law with its uniqueness (`existsUnique_naturalExtensionHistoryLaw`), for §§1.6 and 4.5.
+  history law with its uniqueness, for §§1.6 and 4.5 (in the library,
+  `TauCeti.existsUnique_naturalExtensionHistoryLaw`).
 
 ### From CountableStructureSpaces
 
