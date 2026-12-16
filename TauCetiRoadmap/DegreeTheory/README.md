@@ -89,8 +89,10 @@ Mathlib's `RecursiveIn.mono` is monotonicity in the *set* of oracles and does no
 
 **Checks.**
 
-- Oracle extension is not monotonicity of degrees: the function undefined everywhere is extended by
-  every function, and it is computable, while most functions extending it are not.
+- Oracle extension does not give reducibility: for a set `X` that is not c.e., the constant
+  function `0` extends `zeroOn X` (`0` on `X`, undefined off `X`), but `zeroOn X` is not partial
+  computable, since its domain `X` is not c.e., so it is not reducible to the constant `0`. The
+  extension lemma transfers only the computations that converge against the smaller oracle.
 
 ### 0.2 Set degrees
 

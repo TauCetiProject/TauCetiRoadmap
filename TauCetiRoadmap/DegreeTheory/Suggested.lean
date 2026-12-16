@@ -38,12 +38,12 @@ Definitions:
 Not prototyped: the conditions of §§1.1–1.5 beyond `1`-genericity, the function trees of Layer 2,
 the iterated trees of strategies of §3.5, and the constructions of Layer 4.
 
-Proved: oracle extension and the constant simulation (§0.1); the Checks of §0.2 (no set degree
-covers `⊥` among the degrees of partial functions; a partial degree above `⊥` bounding no
-nonzero set degree); the join, bottom and jump of `SetDegree`; the Friedberg–Muchnik Check of
-§0.3; the corollaries of §1.4 from Spector's theorem; the corollaries of §2.3 (a minimal set
-degree contains no c.e. set; `R ⊊ D(≤0′)`); everything in §§3.1–3.4; the corollaries of §§4.2–4.4
-from the headline statements, and the Check of §4.3 (`SetDegree` is not densely ordered).
+Proved: oracle extension, the constant simulation and the Check of §0.1; the Checks of §0.2 (no set
+degree covers `⊥` among the degrees of partial functions; a partial degree above `⊥` bounding no
+nonzero set degree); the join, bottom and jump of `SetDegree`; the Friedberg–Muchnik Check of §0.3;
+the corollaries of §1.4 from Spector's theorem; the corollaries of §2.3 (a minimal set degree
+contains no c.e. set; `R ⊊ D(≤0′)`); everything in §§3.1–3.4; the corollaries of §§4.2–4.4 from the
+headline statements, and the Check of §4.3 (`SetDegree` is not densely ordered).
 
 Admitted, with `sorry`: every other theorem below.
 -/
@@ -147,6 +147,12 @@ theorem rePred_of_partrec_zeroOn {D : Set ℕ} (h : Partrec (zeroOn D)) : REPred
   refine (h.map (Computable.const ()).to₂).of_eq fun n => ?_
   ext u
   simp [zeroOn, Part.mem_assert_iff, Part.mem_mk_iff]
+
+/-- **Check (§0.1).** Oracle extension does not give reducibility: the constant `0` extends
+`zeroOn X`, but for `X` not c.e., `zeroOn X` is not reducible to it. -/
+theorem not_zeroOn_turingReducible_const {X : Set ℕ} (hX : ¬REPred (· ∈ X)) :
+    ¬TuringReducible (zeroOn X) (fun _ => Part.some 0) := fun h =>
+  hX (rePred_of_partrec_zeroOn (TuringReducible.partrec_of_const h))
 
 /-- `zeroOn D` is computable from the oracle of `D`: search for a witness that `n ∈ D`. -/
 theorem zeroOn_turingReducible (D : Set ℕ) : TuringReducible (zeroOn D) D.oracle := by
