@@ -180,7 +180,7 @@ The section-module API includes:
 - With f=2 and s(x)=x, both smooth-function multiplication and real scalar multiplication
   give 6 at x=3; restricting to an open interval containing 3 preserves that value.
 
-*Needs:* SmoothBundlesConnections B2's bundle operations; Mathlib smooth sections and
+*Needs:* SmoothBundlesConnections Layer 2's bundle operations; Mathlib smooth sections and
 `ContMDiff.smul_section`.
 
 #### First jets of a vector bundle
@@ -217,8 +217,8 @@ The first-jet API includes:
 - Replacing d by d+a dt on the trivial line sends the jet of the constant section 1 from
   (1,0) to (1,a), leaving its value and the underlying jet unchanged.
 
-*Needs:* the smooth section module; SmoothBundlesConnections B2's tensor/dual operations;
-B3's connection only for the splitting.
+*Needs:* the smooth section module; SmoothBundlesConnections Layer 2's tensor/dual operations;
+SmoothBundlesConnections Layer 3's connection only for the splitting.
 
 #### Global derivations and higher jets
 
@@ -308,7 +308,7 @@ The complex smooth-function and section API includes:
 - Complex conjugation takes i to −i, whereas i times its value on 1 is i; it is real-linear
   but not a complex-linear operator and does not satisfy the complex scalar splitting.
 
-*Needs:* the real dictionary and section modules; SmoothBundlesConnections B2 complexification;
+*Needs:* the real dictionary and section modules; SmoothBundlesConnections Layer 2 complexification;
 real smoothness of complex addition and multiplication.
 
 For an ℝ-linear endomorphism D of A, or an ℂ-linear endomorphism of A_ℂ,
@@ -365,7 +365,7 @@ The differential-operator, higher-jet and transpose API includes:
   at a=x the zeroth-order term is −1, so merely negating the leading derivative is wrong.
 
 *Needs:* the section module, finite Taylor jets and chart Hadamard factorization; for adjoints,
-SmoothBundlesConnections B2–B4 metrics and the density bundle in ComplexKahlerGeometry K5a.
+SmoothBundlesConnections Layers 2–4 metrics and the density bundle in ComplexKahlerGeometry K5a.
 
 Identify the top jet quotient with symmetric cotangent tensors. Construct the
 homogeneous principal symbol on the actual cotangent bundle, its restriction,
@@ -408,7 +408,7 @@ The symbol and connection-Laplacian API includes:
   are necessary for the one-order drop.
 
 *Needs:* the differential/jet construction and formal adjoints; Mathlib's
-`CovariantDerivative.leviCivitaConnection` and SmoothBundlesConnections B3 induced connections.
+`CovariantDerivative.leviCivitaConnection` and SmoothBundlesConnections Layer 3 induced connections.
 
 For D of Dirac type use the polarized anticommutator
 `σ_geom(D)(α)*σ_geom(D)(β)+σ_geom(D)(β)*σ_geom(D)(α)=2g*(α,β)Id`.
@@ -445,7 +445,7 @@ The Laplace-type and Bochner API includes:
   is 1/2; metric compatibility on the unit constant section would require 0=1, which fails.
 
 *Needs:* the symbol and formal-adjoint calculus, chosen metrics and canonical Riemannian density;
-SmoothBundlesConnections B3 connections.
+SmoothBundlesConnections Layer 3 connections.
 
 ### 1.2 Locality and Peetre's theorem (P1.1)
 
@@ -855,7 +855,7 @@ The global-class and quantization API includes:
   value at t=0 is D+2Id. Dropping the correction would start at D.
 
 *Needs:* §4.1 calculus; P3 kernels; P2 symbols; P1 differential polynomial symbols and
-SmoothBundlesConnections B2 frame transitions; P2–P3 localized seminorm estimates
+SmoothBundlesConnections Layer 2 frame transitions; P2–P3 localized seminorm estimates
 and native Fourier injectivity for the parameter and recovery deductions.
 
 ### Examples
@@ -973,7 +973,7 @@ The weak-derivative bundle API includes:
   excluding smooth norm density in W^(1,∞).
 
 *Needs:* PDE Lane A.3–A.7 weak derivatives, trace, extension and scalar embeddings;
-SmoothBundlesConnections B3 connections; P1 finite-rank local frames.
+SmoothBundlesConnections Layer 3 connections; P1 finite-rank local frames.
 
 ### 5.3 Interpolation and Bessel/Besov comparisons
 
@@ -1825,7 +1825,7 @@ The equivariant-index and product API includes:
   are 8 and 7, giving index 1=(2−1)(3−2).
 
 *Needs:* §7.1 powers and product eigen-expansions; P4 quantization; P5 averaging;
-P6 Fredholm estimates; VonNeumannAlgebras V2 Hilbert tensor products;
+P6 Fredholm estimates; VonNeumannAlgebras Layer 2 Hilbert tensor products;
 RepresentationTheory CompactGroups Layers 0–3; TopologicalKTheory T6.1–T6.2
 continuous actions and representation ring; native Fredholm openness.
 
@@ -2090,7 +2090,7 @@ The distribution-operation API includes:
   gives ⟨id_*u,φ⟩=⟨u,φ⟩; pushing the constant density on ℝ to a point is excluded
   because its support is not proper over that point.
 
-*Needs:* §9.1 wavefront sets; K5a LF tests and distributions; P1–P5 coordinate/frame
+*Needs:* §9.1 wavefront sets; ComplexKahlerGeometry §5.1 LF tests and distributions; P1–P5 coordinate/frame
 comparisons; Brouder–Dang–Hélein v2, Theorem 4.6, Proposition 5.1, Theorems 6.1 and 6.3.
 
 ### Examples

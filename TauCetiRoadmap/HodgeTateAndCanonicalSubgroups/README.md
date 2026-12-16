@@ -814,7 +814,7 @@ Use ModularCurves §0G's shared finite locally free Grassmannian, universal quot
 
 Sources: [SCH15], §3.3, the affinoids `Fℓ_J`, p. 58; §3.3, Lem. 3.3.4 (arXiv v2, III.3.4), p. 55.
 
-*Needs:* §2.5; §0.3; `Module.Grassmannian`; ModularCurves §0G (relative Grassmannian); `ShimuraData` Layer 3 (compact dual); `PELModuli` M0 (symplectic o lattice); `AlgebraicModuliForArithmeticGeometry` §1.3 (flag bundle).
+*Needs:* §2.5; §0.3; `Module.Grassmannian`; ModularCurves §0.7 (relative Grassmannian); `ShimuraData` Layer 3 (compact dual); `PELModuli` M0 (symplectic o lattice); `AlgebraicModuliForArithmeticGeometry` §1.3 (flag bundle).
 
 ### 2.8 PEL and Hodge-type conditions on the Hodge–Tate filtration
 

@@ -125,7 +125,7 @@ The geometric point has `N_r=1` and Frobenius `1`; a degree-two point has counts
 
 ### Dependencies
 
-*Needs:* Mathlib finite-field extensions; EtaleCohomologyFoundations §§F.4, F.10.1–F.10.2b; SchemeAndStackFoundations §0.29.
+*Needs:* Mathlib finite-field extensions; EtaleCohomologyFoundations §§F.4.0–F.4.6, F.10.1–F.10.2b; SchemeAndStackFoundations §0.29.
 
 ## Layer WC.1: Integral zeta arithmetic, masses and configurations
 
@@ -513,7 +513,7 @@ The groupoid, configuration and arithmetic-product Checks above fix denominators
 
 ### Dependencies
 
-*Needs:* WC.0; SchemeAndStackFoundations §§1.1–1.21; EtaleCohomologyFoundations §§F.4–F.6; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T1–IG.0.T4; DeligneWeightsAndPurity §§0.10, 1.10, 8.24; ReductiveGroupsPartII §RG2.3.
+*Needs:* WC.0; SchemeAndStackFoundations §§1.1–1.21; EtaleCohomologyFoundations §§F.4.0–F.4.6, F.5, F.6; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T1–IG.0.T4; DeligneWeightsAndPurity §§0.10, 1.10, 8.24; ReductiveGroupsPartII §RG2.3.
 
 ## Layer WC.2: Duality and the signed functional equation
 
@@ -673,7 +673,7 @@ A supplied smooth proper family with a complex projective-line fibre has Betti d
 
 ### Dependencies
 
-*Needs:* WC.0; EtaleCohomologyFoundations §§F.2, F.4; ComplexComparisonPartII §§C6.3–C6.6.
+*Needs:* WC.0; EtaleCohomologyFoundations §§F.2.1–F.2.7, F.4.0–F.4.6; ComplexComparisonPartII §§C6.3–C6.6.
 
 ## Layer WC.5: Counts, finite spectra and polynomial consequences
 

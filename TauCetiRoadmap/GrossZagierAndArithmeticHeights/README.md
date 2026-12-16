@@ -103,7 +103,7 @@ Its API consists of the following facts:
 
 ([Gross, Heegner points on X₀(N)](https://www.wstein.org/papers/bib/gross-heegner_points_on_X0N.pdf), §I.4, (4.1)–(4.2), pp.89–90, for conjugation, ring-class rationality and arithmetic Artin action; the tower square is the order-inclusion specialization of the cited class-field functoriality.)
 
-*Needs:* TauCetiRoadmap.GlobalNumberFields Layer 11 (`NumberFieldOrder`, `Pic`, `NumberFieldOrder.Hom.mapPic`); TauCetiRoadmap.ImaginaryQuadraticClassNumber H1.4 (conductor sequence and class-number formula of O_f); TauCetiRoadmap.ClassFieldTheory Layer 11 (globalArtinMap, tower compatibility), Layer 12 (globalClassFieldCorrespondence, globalClassField_unique) and Layer 13 (ringClassIdeleQuotient, ringClassNormSubgroup, ringClassArtinMap, gal_ringClassField_equiv_pic); ImaginaryQuadraticClassNumber H3.1 (full-order reciprocity and complex conjugation).
+*Needs:* TauCetiRoadmap.GlobalNumberFields Layer 11 (`NumberFieldOrder`, `Pic`, `NumberFieldOrder.Hom.mapPic`); TauCetiRoadmap.ImaginaryQuadraticClassNumber §1.4 (conductor sequence and class-number formula of O_f); TauCetiRoadmap.ClassFieldTheory Layer 11 (globalArtinMap, tower compatibility), Layer 12 (globalClassFieldCorrespondence, globalClassField_unique) and Layer 13 (ringClassIdeleQuotient, ringClassNormSubgroup, ringClassArtinMap, gal_ringClassField_equiv_pic); ImaginaryQuadraticClassNumber §3.1 (full-order reciprocity and complex conjugation).
 
 ### 0a.2 The Heegner cyclic-isogeny pair at every quadratic discriminant
 
@@ -133,7 +133,7 @@ Its API consists of the following facts:
 
 ([Gross, Heegner points on X₀(N)](https://www.wstein.org/papers/bib/gross-heegner_points_on_X0N.pdf), §§I.1–I.4, pp.87–90, especially the lattice construction in I.2 and (4.2); [Gross–Zagier, Heegner points and derivatives of L-series](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf), I §3 p.227 and II §1 pp.235–236, maximal-order specialization; [Cai–Shu–Tian](https://arxiv.org/abs/1408.1733v2), §1.1 pp.1–2, cyclic proper-ideal points at conductor c.)
 
-*Needs:* TauCetiRoadmap.ImaginaryQuadraticClassNumber H3.1 (all-order CM curves, ideal-isogeny degrees, actual units and finite-level arithmetic reciprocity); TauCetiRoadmap.GlobalNumberFields Layer 11; TauCetiRoadmap.ClassFieldTheory Layer 13; TauCetiRoadmap.ModularCurves Layers 2A–2E (isogenies), 3B (exact order and cyclic subgroups), 8D (Γ₀(N) cyclicity) and 9 (coarse moduli); ModularCurvesPartII §§1.1–1.5 and §3.14 (analytic and algebraic comparison). ArithmeticStatisticsPartVI, “Heegner logarithm and low rank”, for the shared marked CM point in its scope.
+*Needs:* TauCetiRoadmap.ImaginaryQuadraticClassNumber §3.1 (all-order CM curves, ideal-isogeny degrees, actual units and finite-level arithmetic reciprocity); TauCetiRoadmap.GlobalNumberFields Layer 11; TauCetiRoadmap.ClassFieldTheory Layer 13; TauCetiRoadmap.ModularCurves Layers 2.1–2.5 (isogenies), 4.1 (exact order and cyclic subgroups), 9.4 (Γ₀(N) cyclicity) and 9 (coarse moduli); ModularCurvesPartII §§1.1–1.5 and §3.14 (analytic and algebraic comparison). ArithmeticStatisticsPartVI, “Heegner logarithm and low rank”, for the shared marked CM point in its scope.
 
 ### 0a.3 Optimal embeddings and the cyclic-level dictionary
 
@@ -157,7 +157,7 @@ Its API consists of the following facts:
 
 ([Gross, Heegner points on X₀(N)](https://www.wstein.org/papers/bib/gross-heegner_points_on_X0N.pdf), §§I.1–I.3, pp.87–89, lattice and quadratic-equation descriptions; [Gross–Zagier](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf), II §1, (1.3)–(1.5), pp.235–236. The embedding dictionary follows by the displayed multiplication matrices.)
 
-*Needs:* [0a.2 The Heegner cyclic-isogeny pair](#0a2-the-heegner-cyclic-isogeny-pair-at-every-quadratic-discriminant); TauCetiRoadmap.IntegralLattices B2 (forms and ideal classes) and B5 (reduction of forms); ImaginaryQuadraticClassNumber H1.3 and H3.1 (proper forms, ideal classes and the CM lattice dictionary); Mathlib `Matrix`, `Matrix.det`; ModularCurvesPartII §§1.1–1.5.
+*Needs:* [0a.2 The Heegner cyclic-isogeny pair](#0a2-the-heegner-cyclic-isogeny-pair-at-every-quadratic-discriminant); TauCetiRoadmap.IntegralLattices B2 (forms and ideal classes) and B5 (reduction of forms); ImaginaryQuadraticClassNumber §1.3 and §3.1 (proper forms, ideal classes and the CM lattice dictionary); Mathlib `Matrix`, `Matrix.det`; ModularCurvesPartII §§1.1–1.5.
 
 ### 0a.4 Quaternionic CM points, levels and canonical-model descent
 
@@ -217,7 +217,7 @@ Its API consists of the following facts:
 
 ([Brooks, Shimura curves and special values of p-adic L-functions](https://infoscience.epfl.ch/server/api/core/bitstreams/c151dcd9-ff05-4c82-90d5-de19eec6f189/content), §§2.1–2.5 pp.4182–4188, Theorem 2.2 p.4185 and Proposition 2.3 pp.4185–4186; §8.3 p.4233 for triples and transport; §8.4 p.4236 for the chosen H-differential and its periods. General PEL fibres, CM reciprocity and stack descent are imported from the named supplier targets.)
 
-*Needs:* [0a.4 Quaternionic CM points](#0a4-quaternionic-cm-points-levels-and-canonical-model-descent); PELModuli M1.13 (heckeTranslate), M2.8–M2.9 (`representability`, `universal`), M4.1 (cmReciprocity), M6.2 (arbitraryLevelStack) and M6.9 (hodgeBundle, `hodgeLine`); AbelianSchemesAndArithmeticModuli A1.3 (invariant differentials) and A6 (invariant differentials and isogeny degrees); ImaginaryQuadraticClassNumber H3.1 (the full-order elliptic ideal-isogeny dictionary).
+*Needs:* [0a.4 Quaternionic CM points](#0a4-quaternionic-cm-points-levels-and-canonical-model-descent); PELModuli M1.13 (heckeTranslate), M2.8–M2.9 (`representability`, `universal`), M4.1 (cmReciprocity), M6.2 (arbitraryLevelStack) and M6.9 (hodgeBundle, `hodgeLine`); AbelianSchemesAndArithmeticModuli A1.3 (invariant differentials) and A6 (invariant differentials and isogeny degrees); ImaginaryQuadraticClassNumber §3.1 (the full-order elliptic ideal-isogeny dictionary).
 
 ### Examples
 
@@ -325,7 +325,7 @@ Its API consists of the following facts:
 
 ([Explicit Gross–Zagier and Waldspurger formulae](https://arxiv.org/abs/1408.1733v2), §1, Theorem 1.1, p. 2 (arXiv v2); [Gross–Zagier revisited](https://library.slmath.org/books/Book49/files/05conrad.pdf), §1, 'Some conventions', p. 69; with u equal to half the full automorphism count; [Heegner points and derivatives of L-series](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf), Published Invent. Math. 84 (1986), Chapter I, §6, p.230.)
 
-*Needs:* Mathlib `NumberField.Units.torsionOrder`, Mathlib `NumberField.Units.mem_torsion`, TauCetiRoadmap.ImaginaryQuadraticClassNumber H1.2 (the unit count of an imaginary quadratic field).
+*Needs:* Mathlib `NumberField.Units.torsionOrder`, Mathlib `NumberField.Units.mem_torsion`, TauCetiRoadmap.ImaginaryQuadraticClassNumber §1.2 (the unit count of an imaginary quadratic field).
 
 ### 0.5 The Artin-map convention and the Galois action on Heegner points
 
@@ -348,7 +348,7 @@ Assume K imaginary quadratic with Hilbert class field H; a primitive norm-N idea
 
 ([Gross–Zagier revisited](https://library.slmath.org/books/Book49/files/05conrad.pdf), §1, 'Some conventions', p. 69.)
 
-*Needs:* Mathlib `IsGalois`, TauCetiRoadmap.ClassFieldTheory (the Artin map of the Hilbert class field), [0a.1 Ring-class tower comparisons](#0a1-ring-class-tower-comparisons), [0a.2 The Heegner cyclic-isogeny pair](#0a2-the-heegner-cyclic-isogeny-pair-at-every-quadratic-discriminant), ImaginaryQuadraticClassNumber H3.1 (proper ideal action, Picard quotient, full-order and finite-level arithmetic reciprocity, and complex conjugation).
+*Needs:* Mathlib `IsGalois`, TauCetiRoadmap.ClassFieldTheory (the Artin map of the Hilbert class field), [0a.1 Ring-class tower comparisons](#0a1-ring-class-tower-comparisons), [0a.2 The Heegner cyclic-isogeny pair](#0a2-the-heegner-cyclic-isogeny-pair-at-every-quadratic-discriminant), ImaginaryQuadraticClassNumber §3.1 (proper ideal action, Picard quotient, full-order and finite-level arithmetic reciprocity, and complex conjugation).
 
 ### 0.6 Full real period, identity-component period and c∞
 
@@ -478,7 +478,7 @@ Assume the classical Rankin data (C) and the classical Heegner local data (H).
 
 ([Gross, Heegner points on X₀(N)](https://www.wstein.org/papers/bib/gross-heegner_points_on_X0N.pdf), §I.5, (5.1)–(5.2), p.90; [Heegner points and derivatives of L-series](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf), published Invent. Math. 84 (1986), Chapter II, §1, pp. 235–236 (i), (ii); p. 243.)
 
-*Needs:* [0a.3 Optimal embeddings](#0a3-optimal-embeddings-and-the-cyclic-level-dictionary), [0.5 The Artin-map convention and the Galois action on Heegner points](#05-the-artin-map-convention-and-the-galois-action-on-heegner-points), [0.9 Trace versus normalised average of a Galois orbit](#09-trace-versus-normalised-average-of-a-galois-orbit), [0a.1 Ring-class tower comparisons](#0a1-ring-class-tower-comparisons), ImaginaryQuadraticClassNumber H3.1 (full-order reciprocity and complex conjugation), ImaginaryQuadraticClassNumber H1.3 and H3.1 (proper forms, ideal classes and the CM lattice dictionary).
+*Needs:* [0a.3 Optimal embeddings](#0a3-optimal-embeddings-and-the-cyclic-level-dictionary), [0.5 The Artin-map convention and the Galois action on Heegner points](#05-the-artin-map-convention-and-the-galois-action-on-heegner-points), [0.9 Trace versus normalised average of a Galois orbit](#09-trace-versus-normalised-average-of-a-galois-orbit), [0a.1 Ring-class tower comparisons](#0a1-ring-class-tower-comparisons), ImaginaryQuadraticClassNumber §3.1 (full-order reciprocity and complex conjugation), ImaginaryQuadraticClassNumber §1.3 and §3.1 (proper forms, ideal classes and the CM lattice dictionary).
 
 ### Examples
 
@@ -976,7 +976,7 @@ Its API consists of the following facts:
 
 ([Heegner points and derivatives of L-series](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf), published Invent. Math. 84 (1986), Chapter II, §4, first two displays, p. 248.)
 
-*Needs:* [2.11 Squared-norm complex height symbol](#211-squared-norm-complex-height-symbol), [0.9 Trace versus normalised average of a Galois orbit](#09-trace-versus-normalised-average-of-a-galois-orbit), [0.5 The Artin-map convention and the Galois action on Heegner points](#05-the-artin-map-convention-and-the-galois-action-on-heegner-points), [0a.1 Ring-class tower comparisons](#0a1-ring-class-tower-comparisons), ImaginaryQuadraticClassNumber H1.3 and H3.1 (proper forms, ideal classes and the CM lattice dictionary).
+*Needs:* [2.11 Squared-norm complex height symbol](#211-squared-norm-complex-height-symbol), [0.9 Trace versus normalised average of a Galois orbit](#09-trace-versus-normalised-average-of-a-galois-orbit), [0.5 The Artin-map convention and the Galois action on Heegner points](#05-the-artin-map-convention-and-the-galois-action-on-heegner-points), [0a.1 Ring-class tower comparisons](#0a1-ring-class-tower-comparisons), ImaginaryQuadraticClassNumber §1.3 and §3.1 (proper forms, ideal classes and the CM lattice dictionary).
 
 ### Examples
 
@@ -1182,7 +1182,7 @@ Assume Optimal means the Jacobian quotient has connected kernel, equivalently mi
 
 ([The Manin constant and the modular degree](https://arxiv.org/pdf/1911.09446), Introduction p.2; Lemma6.5; [Global divisibility of Heegner points and Tamagawa numbers](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/475417137355BE27B3888862CADB0286/S0010437X08003497a.pdf/global_divisibility_of_heegner_points_and_tamagawa_numbers.pdf), §1, p.812.)
 
-*Needs:* [3.5 Manin constant](#35-manin-constant), [3.1 Integral modular differential lattices at bad primes](#31-integral-modular-differential-lattices-at-bad-primes), NeronModelsAndSemistableAbelianVarieties §6.4d (`SemistableQuotientCotangent`) and R11.1 (Néron lattices and their functoriality).
+*Needs:* [3.5 Manin constant](#35-manin-constant), [3.1 Integral modular differential lattices at bad primes](#31-integral-modular-differential-lattices-at-bad-primes), NeronModelsAndSemistableAbelianVarieties §6.4d (`SemistableQuotientCotangent`) and Layer 1 (Néron lattices and their functoriality).
 
 ### 3.8 Manin constant and modular degree
 
@@ -1196,7 +1196,7 @@ Assume Néron differential and normalized newform fixed; all constants taken up 
 
 ([The Manin constant and the modular degree](https://arxiv.org/pdf/1911.09446), Theorems1.1–1.2, p.3; §3, Theorems 3.14–3.15, p.21; Theorem 4.6, p.30; Theorem 5.15 and Proposition 6.2; Lemma 7.1 and Theorem 7.2, pp. 46–47.)
 
-*Needs:* [3.5 Manin constant](#35-manin-constant), [3.1 Integral modular differential lattices at bad primes](#31-integral-modular-differential-lattices-at-bad-primes), [3.6 Volume-normalized composition pairing](#36-volume-normalized-composition-pairing), `AutomorphicLFunctionsAndLocalFactors:AL.3`, AutomorphicLFunctionsAndLocalFactors AL.2, GL₂ newvectors (the normalized Whittaker newvector), NeronModelsAndSemistableAbelianVarieties R11.1 (Néron lattices and isogeny pullback), TauCetiRoadmap.JacobianChallenge Layers E–F (Jacobians, Abel–Jacobi and Albanese functoriality).
+*Needs:* [3.5 Manin constant](#35-manin-constant), [3.1 Integral modular differential lattices at bad primes](#31-integral-modular-differential-lattices-at-bad-primes), [3.6 Volume-normalized composition pairing](#36-volume-normalized-composition-pairing), `AutomorphicLFunctionsAndLocalFactors:AL.3`, AutomorphicLFunctionsAndLocalFactors AL.2, GL₂ newvectors (the normalized Whittaker newvector), NeronModelsAndSemistableAbelianVarieties Layer 1 (Néron lattices and isogeny pullback), TauCetiRoadmap.JacobianChallenge Layers E–F (Jacobians, Abel–Jacobi and Albanese functoriality).
 
 ### 3.9 Petersson and modular-degree comparison
 
@@ -2865,7 +2865,7 @@ Its API consists of the following facts:
 
 ([ARGOS seminar](https://www.math.uni-bonn.de/people/rapoport/myalggeom/preprints/argos.pdf), Meusers, Chapter 9 §2 Proposition 2.1, p. 102, §3 Propositions 3.4–3.5, pp. 104–105; [Heegner points and derivatives of L-series](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf), III §§3–6, pp. 257–260; [On the averaged Colmez conjecture](https://annals.math.princeton.edu/wp-content/uploads/annals-v187-n2-p04-p.pdf), §§8.2–8.3, pp. 614–619.)
 
-*Needs:* TauCetiRoadmap.ModularCurves Layer 7F ST-1 for the elliptic deformation equivalence, AbelianSchemesAndArithmeticModuli A4.10 (`SerreTate.homCriterion`) for the ordinary coordinate and its Hom criterion, HilbertModularVarietiesAndShimuraCurves R18.2.6, HilbertModularVarietiesAndShimuraCurves R18.5.15 for division-place charts, Mathlib length of finite modules.
+*Needs:* TauCetiRoadmap.ModularCurves Layer 7.5 ST-1 for the elliptic deformation equivalence, AbelianSchemesAndArithmeticModuli A4.10 (`SerreTate.homCriterion`) for the ordinary coordinate and its Hom criterion, HilbertModularVarietiesAndShimuraCurves R18.2.6, HilbertModularVarietiesAndShimuraCurves R18.5.15 for division-place charts, Mathlib length of finite modules.
 
 ### 7.2 CM lifts and the integral endomorphism filtration
 
@@ -2908,7 +2908,7 @@ Its API consists of the following facts:
 
 ([ARGOS seminar on intersections of modular correspondences](https://www.math.uni-bonn.de/people/rapoport/myalggeom/preprints/argos.pdf), Wewers, Chapter 8 §1 Theorem 1.4, p. 79 and §3 Theorem 3.2, p. 84; Vollaard, Chapter 11 §2 Theorems 2.1 and 2.3, pp. 114–115; [On the averaged Colmez conjecture](https://annals.math.princeton.edu/wp-content/uploads/annals-v187-n2-p04-p.pdf), §8.3, p. 618.)
 
-*Needs:* EndoscopicTransferAndUnitaryTraceComparison §10.2 (marked deformation rings of finite-height strict formal O-modules, used at O_(K_v)-height two and at O_L-height one) and §12.3 (the same deformation spaces over an algebraically closed residue field), TauCetiRoadmap.ModularCurves Layer 7F ST-1 for transport between elliptic and p-divisible deformations, `FiniteFlatGroupsAndIntegralPadicHodgeTheory:R07.2` for Dieudonné theory of formal groups, SerreWeightAndLevelOptimisation §2.6 (Deuring–Eichler supersingular comparison, for positive cyclic level prime to the residue characteristic) for the special-fibre quaternion/Eichler orders. The canonical and quasi-canonical lifts with their markings, orders O_s, orbit sizes and fields of definition M′, the endomorphism filtration End(F_n)=O_L+π_L^nO_D and the lifting lengths n_ℓ are owned by this target.
+*Needs:* EndoscopicTransferAndUnitaryTraceComparison §10.2 (marked deformation rings of finite-height strict formal O-modules, used at O_(K_v)-height two and at O_L-height one) and §12.3 (the same deformation spaces over an algebraically closed residue field), TauCetiRoadmap.ModularCurves Layer 7.5 ST-1 for transport between elliptic and p-divisible deformations, `FiniteFlatGroupsAndIntegralPadicHodgeTheory:R07.2` for Dieudonné theory of formal groups, SerreWeightAndLevelOptimisation §2.6 (Deuring–Eichler supersingular comparison, for positive cyclic level prime to the residue characteristic) for the special-fibre quaternion/Eichler orders. The canonical and quasi-canonical lifts with their markings, orders O_s, orbit sizes and fields of definition M′, the endomorphism filtration End(F_n)=O_L+π_L^nO_D and the lifting lengths n_ℓ are owned by this target.
 
 ### 7.3 Hom of actual integral CM isogeny diagrams
 
@@ -2937,7 +2937,7 @@ Its API consists of the following facts:
 
 ([Heegner points and derivatives of L-series](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf), III §§1–2, pp. 255–256; §4 Proposition 4.4, p. 258; §6 Proposition 6.1, pp. 259–260.)
 
-*Needs:* AbelianSchemesAndArithmeticModuli A1.2 for injectivity of Hom under nilpotent reduction, AbelianSchemesAndArithmeticModuli Layer A6 for degrees, TauCetiRoadmap.ModularCurves Layer 7F ST-1 for the deformations of elliptic curves and their p-divisible groups, ModularCurvesPartII §§3.4, 5.1 and 9.9 for the Γ₀(N) moduli problem and its isogeny correspondences.
+*Needs:* AbelianSchemesAndArithmeticModuli A1.2 for injectivity of Hom under nilpotent reduction, AbelianSchemesAndArithmeticModuli Layer A6 for degrees, TauCetiRoadmap.ModularCurves Layer 7.5 ST-1 for the deformations of elliptic curves and their p-divisible groups, ModularCurvesPartII §§3.4, 5.1 and 9.9 for the Γ₀(N) moduli problem and its isogeny correspondences.
 
 ### 7.4 Degenerate Schwartz classes
 
@@ -3265,7 +3265,7 @@ At an archimedean place with the standard Gaussian, the archimedean kernel and t
 
 ([On the averaged Colmez conjecture](https://annals.math.princeton.edu/wp-content/uploads/annals-v187-n2-p04-p.pdf), Annals 187 (2018), §7.2, Lemma 7.3, pp. 590–592; Lemma 7.4(1) and the formula following it, pp. 592–594; Lemma 7.5(1), p. 594; Lemma 7.6(2), p. 599; Lemma 8.7 and its proof, pp. 617–619; §9.1, items (1)–(3), pp. 625–626, which identify the book's counterparts as [YZZ13] Propositions 8.1 and 8.8; the all-g function d_(φ_v)(g,y,u), with its term 2log δ(g), is defined on p. 626 (yuan-zhang line 4334), and δ_v on p. 580 (yuan-zhang line 1967). These Yuan–Zhang computations use only the local data at v listed above. The Weil action of the diagonal torus on S(V×F_v^×) is restated from [YZZ13, §2.1.3] by [Disegni, The p-adic Gross–Zagier formula on Shimura curves](https://arxiv.org/abs/1510.02114v3), §3.1, p. 27, disegni line 1297.)
 
-*Needs:* [7.4 Degenerate Schwartz classes](#74-degenerate-schwartz-classes), [6.50 Local derivative and zero-term corrections](#650-local-derivative-and-zero-term-corrections), [7.12 Finite local multiplicities and diagonal omission](#712-finite-local-multiplicities-and-diagonal-omission), [7.2 CM lifts and the integral endomorphism filtration](#72-cm-lifts-and-the-integral-endomorphism-filtration), [6.24 Incoherent central derivative](#624-incoherent-central-derivative), [6.1 Petersson projectors and their growth domains](#61-petersson-projectors-and-their-growth-domains), MetaplecticAutomorphicForms §5.9 (`extendedSchwartzWeil`) for the Weil action of P(F_v) and GL₂(O_(F_v)), `GL2AutomorphicRepresentationsAndTransfer:R16.1/iwasawa-cartan`, HilbertModularVarietiesAndShimuraCurves R18.5.15, TauCetiRoadmap.ModularCurves Layer 7F ST-1.
+*Needs:* [7.4 Degenerate Schwartz classes](#74-degenerate-schwartz-classes), [6.50 Local derivative and zero-term corrections](#650-local-derivative-and-zero-term-corrections), [7.12 Finite local multiplicities and diagonal omission](#712-finite-local-multiplicities-and-diagonal-omission), [7.2 CM lifts and the integral endomorphism filtration](#72-cm-lifts-and-the-integral-endomorphism-filtration), [6.24 Incoherent central derivative](#624-incoherent-central-derivative), [6.1 Petersson projectors and their growth domains](#61-petersson-projectors-and-their-growth-domains), MetaplecticAutomorphicForms §5.9 (`extendedSchwartzWeil`) for the Weil action of P(F_v) and GL₂(O_(F_v)), `GL2AutomorphicRepresentationsAndTransfer:R16.1/iwasawa-cartan`, HilbertModularVarietiesAndShimuraCurves R18.5.15, TauCetiRoadmap.ModularCurves Layer 7.5 ST-1.
 
 ### 7.28 Diagonal coefficient and modified self-intersection
 
@@ -3463,7 +3463,7 @@ The model construction is Yuan–Zhang–Zhang's §7.2 (yzz-book), whose integra
 
 - F = ℚ, 𝔅 ramified only at ∞, CM discriminant −7: the CM point has j = −3375, an integer, so its section meets neither the cusp of j = ∞ nor any cusp of a principal-level cover at any prime.
 
-*Needs:* HilbertModularVarietiesAndShimuraCurves R18.2.6, R18.2.9, R18.2.10, R18.5.3, R18.5.15 and R18.5.20–R18.5.21; ModularCurvesPartII §§4.1–4.8, 5.1–5.3 and 5.15; TauCetiRoadmap.StableReduction Layers 4–5 and 7 (regular proper models, canonical resolution by normalized blowups, common resolution, intersection multiplicities, semistable reduction); TauCetiRoadmap.ModularCurves Layer 7F (Serre–Tate, ST-1, ST-2 and ST-4, the height-two deformation space when F = ℚ); EndoscopicTransferAndUnitaryTraceComparison §§10.2 and 12.3 (deformations of height-two formal O_(F_v)-modules and their framed tower, when [F:ℚ] > 1); `FiniteFlatGroupsAndIntegralPadicHodgeTheory:R07.2` (Dieudonné classification, false elliptic case); AbelianSchemesAndArithmeticModuli A4.9 (Serre–Tate equivalence with endomorphisms and polarizations, false elliptic case); SerreWeightAndLevelOptimisation §2.6 (Deuring–Eichler supersingular comparison); PELModuli M1.2 and M2.9; [2.5 Finite-place Néron symbol on curves](#25-finite-place-néron-symbol-on-curves); [2.9 Admissible arithmetic extension](#29-admissible-arithmetic-extension); [0a.4 Quaternionic CM points](#0a4-quaternionic-cm-points-levels-and-canonical-model-descent); [3.2 Normalized Hodge class](#32-normalized-hodge-class).
+*Needs:* HilbertModularVarietiesAndShimuraCurves R18.2.6, R18.2.9, R18.2.10, R18.5.3, R18.5.15 and R18.5.20–R18.5.21; ModularCurvesPartII §§4.1–4.8, 5.1–5.3 and 5.15; TauCetiRoadmap.StableReduction Layers 4–5 and 7 (regular proper models, canonical resolution by normalized blowups, common resolution, intersection multiplicities, semistable reduction); TauCetiRoadmap.ModularCurves Layers 7.5 and 8.6 (Serre–Tate, ST-1, ST-2 and ST-4, the height-two deformation space when F = ℚ); EndoscopicTransferAndUnitaryTraceComparison §§10.2 and 12.3 (deformations of height-two formal O_(F_v)-modules and their framed tower, when [F:ℚ] > 1); `FiniteFlatGroupsAndIntegralPadicHodgeTheory:R07.2` (Dieudonné classification, false elliptic case); AbelianSchemesAndArithmeticModuli A4.9 (Serre–Tate equivalence with endomorphisms and polarizations, false elliptic case); SerreWeightAndLevelOptimisation §2.6 (Deuring–Eichler supersingular comparison); PELModuli M1.2 and M2.9; [2.5 Finite-place Néron symbol on curves](#25-finite-place-néron-symbol-on-curves); [2.9 Admissible arithmetic extension](#29-admissible-arithmetic-extension); [0a.4 Quaternionic CM points](#0a4-quaternionic-cm-points-levels-and-canonical-model-descent); [3.2 Normalized Hodge class](#32-normalized-hodge-class).
 
 ### 7.47 Nearby quaternionic approximation
 
@@ -4517,7 +4517,7 @@ Assume N > 1 (the N = 1 boundary has S₂(SL₂(ℤ))=0). D odd, so D ≡ 1 mod 
 
 ([Heegner points and derivatives of L-series](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf), Chapter I §6, Theorem (6.1)–(6.2), p. 230; [Heegner points and derivatives of L-series](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf), Chapter V §1, p. 307.)
 
-*Needs:* [6.76 Projected Rankin derivative cusp form](#676-projected-rankin-derivative-cusp-form), [6.78 Projected Rankin derivative coefficients](#678-projected-rankin-derivative-coefficients), [6.11 Hecke height-series cuspidality](#611-hecke-height-series-cuspidality), [6.13 Prime-to-level newform detection](#613-prime-to-level-newform-detection), [7.108 Total archimedean CM formula](#7108-total-archimedean-cm-formula), [7.102 Total finite CM height formula](#7102-total-finite-cm-height-formula), [0.5 The Artin-map convention and the Galois action on Heegner points](#05-the-artin-map-convention-and-the-galois-action-on-heegner-points), [3.2 Normalized Hodge class](#32-normalized-hodge-class), [3.3 Rational ξ-normalized realization](#33-rational-ξ-normalized-realization), Mathlib `CuspForm`, Mathlib `CongruenceSubgroup.Gamma0`, Tau Ceti `UpperHalfPlane.peterssonInner`, TauCetiRoadmap.ModularForms Layer 4, TauCetiRoadmap.ModularForms Layer 8G, Tau Ceti `CuspForm.peterssonInnerCosets`, Tau Ceti `TauCeti.cuspFormsOld`, Tau Ceti `TauCeti.cuspFormsNew`, Tau Ceti `TauCeti.isCompl_cuspFormsOld_cuspFormsNew`, Tau Ceti `HeckeRing.GL2.Newform`, Tau Ceti `HeckeRing.GL2.Newform.eq_of_forall_notMem_qExpansion_coeff_eq`, [0a.2 The Heegner cyclic-isogeny pair](#0a2-the-heegner-cyclic-isogeny-pair-at-every-quadratic-discriminant).
+*Needs:* [6.76 Projected Rankin derivative cusp form](#676-projected-rankin-derivative-cusp-form), [6.78 Projected Rankin derivative coefficients](#678-projected-rankin-derivative-coefficients), [6.11 Hecke height-series cuspidality](#611-hecke-height-series-cuspidality), [6.13 Prime-to-level newform detection](#613-prime-to-level-newform-detection), [7.108 Total archimedean CM formula](#7108-total-archimedean-cm-formula), [7.102 Total finite CM height formula](#7102-total-finite-cm-height-formula), [0.5 The Artin-map convention and the Galois action on Heegner points](#05-the-artin-map-convention-and-the-galois-action-on-heegner-points), [3.2 Normalized Hodge class](#32-normalized-hodge-class), [3.3 Rational ξ-normalized realization](#33-rational-ξ-normalized-realization), Mathlib `CuspForm`, Mathlib `CongruenceSubgroup.Gamma0`, Tau Ceti `UpperHalfPlane.peterssonInner`, TauCetiRoadmap.ModularForms Layer 4, TauCetiRoadmap.ModularForms §8.2, Tau Ceti `CuspForm.peterssonInnerCosets`, Tau Ceti `TauCeti.cuspFormsOld`, Tau Ceti `TauCeti.cuspFormsNew`, Tau Ceti `TauCeti.isCompl_cuspFormsOld_cuspFormsNew`, Tau Ceti `HeckeRing.GL2.Newform`, Tau Ceti `HeckeRing.GL2.Newform.eq_of_forall_notMem_qExpansion_coeff_eq`, [0a.2 The Heegner cyclic-isogeny pair](#0a2-the-heegner-cyclic-isogeny-pair-at-every-quadratic-discriminant).
 
 ### 8.7 The L-linear Néron–Tate pairing on A(χ) × A^∨(χ^(-1))
 
@@ -4838,7 +4838,7 @@ Assume (a)–(b): the Heegner hypothesis and D odd, as in 8.6; the order-one par
 
 ([Heegner points and derivatives of L-series](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf), Chapter V §1, Corollaries (1.1)–(1.2), pp. 308–309; [Heegner points and derivatives of L-series](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf), Chapter V §1, Corollary (1.3), p. 309.)
 
-*Needs:* [8.15 The Gross–Zagier formula on X₀(N) for ring-class characters](#815-the-grosszagier-formula-on-xn-for-ring-class-characters), [8.13 Heegner points detect a nonzero central derivative](#813-heegner-points-detect-a-nonzero-central-derivative), [8.7 The L-linear Néron–Tate pairing on A(χ) × A^∨(χ^(-1))](#87-the-l-linear-nérontate-pairing-on-aχ--aχ-1), `AutomorphicLFunctionsAndLocalFactors:AL.3`, TauCetiRoadmap.ModularForms Layer 8G, Tau Ceti `CuspForm.peterssonInnerCosets_self_eq_zero`, ModularSymbolsPadicLFunctions Layer 1, Tau Ceti CuspForm.peterssonInnerCosets_self_re_nonneg, Tau Ceti CuspForm.peterssonInnerCosets_self_im.
+*Needs:* [8.15 The Gross–Zagier formula on X₀(N) for ring-class characters](#815-the-grosszagier-formula-on-xn-for-ring-class-characters), [8.13 Heegner points detect a nonzero central derivative](#813-heegner-points-detect-a-nonzero-central-derivative), [8.7 The L-linear Néron–Tate pairing on A(χ) × A^∨(χ^(-1))](#87-the-l-linear-nérontate-pairing-on-aχ--aχ-1), `AutomorphicLFunctionsAndLocalFactors:AL.3`, TauCetiRoadmap.ModularForms §8.2, Tau Ceti `CuspForm.peterssonInnerCosets_self_eq_zero`, ModularSymbolsPadicLFunctions Layer 1, Tau Ceti CuspForm.peterssonInnerCosets_self_re_nonneg, Tau Ceti CuspForm.peterssonInnerCosets_self_im.
 
 ### Examples
 
@@ -4970,7 +4970,7 @@ Its API consists of the following facts:
 
 ([Shimura curves and special values of p-adic L-functions](https://infoscience.epfl.ch/server/api/core/bitstreams/c151dcd9-ff05-4c82-90d5-de19eec6f189/content), §3, Serre–Tate theory and p-adic differential operators; [On the non-triviality of generalised Heegner cycles modulo p, II](https://arxiv.org/abs/1504.02342v1), §5.2 Lemma 5.5 and equation (5.8), pp. 27–29.)
 
-*Needs:* [7.1 Ordinary CM lift charts and split intersection lengths](#71-ordinary-cm-lift-charts-and-split-intersection-lengths), [9.3 CM coefficient rings, Amice series and interpolation uniqueness](#93-cm-coefficient-rings-amice-series-and-interpolation-uniqueness), `AbelianSchemesAndArithmeticModuliPartII:§§P4.1–P4.3` for the fixed-CM Poincaré/connection trivialization, HilbertModularVarietiesAndShimuraCurves R18.2.6; ComplexMultiplicationAndExplicitReciprocity §1.2 (full CM Lie/Hodge and period comparisons, with its stated hypotheses); ImaginaryQuadraticClassNumber H3.1 (full-order elliptic lattice/differential comparison); AbelianSchemesAndArithmeticModuli A5.6–A5.7 (integration pairing); [0a.5 CM level triples](#0a5-from-cm-moduli-points-to-level-triples) (marked eigensummand and differential).
+*Needs:* [7.1 Ordinary CM lift charts and split intersection lengths](#71-ordinary-cm-lift-charts-and-split-intersection-lengths), [9.3 CM coefficient rings, Amice series and interpolation uniqueness](#93-cm-coefficient-rings-amice-series-and-interpolation-uniqueness), `AbelianSchemesAndArithmeticModuliPartII:§§P4.1–P4.3` for the fixed-CM Poincaré/connection trivialization, HilbertModularVarietiesAndShimuraCurves R18.2.6; ComplexMultiplicationAndExplicitReciprocity §1.2 (full CM Lie/Hodge and period comparisons, with its stated hypotheses); ImaginaryQuadraticClassNumber §3.1 (full-order elliptic lattice/differential comparison); AbelianSchemesAndArithmeticModuli A5.6–A5.7 (integration pairing); [0a.5 CM level triples](#0a5-from-cm-moduli-points-to-level-triples) (marked eigensummand and differential).
 
 ### 9.5 The semistable integration adapter for p-new weight two
 

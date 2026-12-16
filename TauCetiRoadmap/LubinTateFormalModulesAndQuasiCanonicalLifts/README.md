@@ -681,7 +681,7 @@ API:
 `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`,
 `TauCeti.finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat`;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.12–R07.1.13 (the formal Lie group
-`Spf R[[X]]`, `BarsottiTate.equivFormalLieGroup`); ModularCurves §§0B, 0.10 (exactness of short sequences
+`Spf R[[X]]`, `BarsottiTate.equivFormalLieGroup`); ModularCurves §§0.2, 0.10 (exactness of short sequences
 of finite locally free commutative group schemes).
 
 ### 2.2 The π-adic Tate module
@@ -1216,7 +1216,7 @@ compose ModularCurves §§7C, 7F with `BarsottiTate.equivFormalLieGroup`, keepin
 - The comparison identifies the parameters through the functor isomorphism, not by name: a
   coordinate change `t ↦ ut + ⋯` on one side is matched by the induced change on the other.
 
-*Needs:* §§3.1, 3.6, 2.1; ModularCurves §§7C, 7D, 7E, 7F;
+*Needs:* §§3.1, 3.6, 2.1; ModularCurves §§7.1–7.5;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.13; EllipticCurves Layer 1.
 
 ### Examples
@@ -1397,7 +1397,7 @@ endomorphism ring of `W̄` has no nonzero nilpotents by positivity of the degree
 *Needs:* §§4.3, 1.3, 0.1; Tau Ceti `WeierstrassCurve.formalGroup`, `WeierstrassCurve.isComm_formalGroup`,
 `WeierstrassCurve.map_formalGroup`, `FormalGroup.zsmulSeries`;
 Mathlib `WittVector`, `GaloisField`, `WeierstrassCurve.map`, `WeierstrassCurve.Affine.Point`;
-EllipticCurves Layers 1 and 3; ModularCurves §§7C, 7E.
+EllipticCurves Layers 1 and 3; ModularCurves §§7.1–7.3.
 
 ### Examples
 
@@ -1454,7 +1454,7 @@ API:
   setwise while moving its nonzero points: setwise stability is weaker than rationality of points.
 
 *Needs:* §§2.1, 2.2; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.20
-(`schematicClosure_flat`); ModularCurves §§0B, 0C.
+(`schematicClosure_flat`); ModularCurves §§0.2, 0.3.
 
 ### 5.2 Integral lattice quotients
 
@@ -1495,7 +1495,7 @@ API:
 
 *Needs:* §5.1; §0.2; Mathlib `PowerSeries.exists_isWeierstrassFactorization`,
 `PowerSeries.IsWeierstrassFactorizationAt.algEquivQuotient`; FiniteFlatGroupsAndIntegralPadicHodgeTheory
-§R07.1.20a (for `F₀/ℚ_p` finite); ModularCurves §0C.
+§R07.1.20a (for `F₀/ℚ_p` finite); ModularCurves §0.3.
 
 ### 5.3 Homomorphisms in the lattice isogeny class
 
@@ -1591,7 +1591,7 @@ Tate modules and logarithms agree (BKO21, §5, pp.957–959, for the use of this
 - A subgroup not supported at the zero section of the special fibre (an étale subgroup of an
   ordinary curve) is not a subgroup of the formal group, and the comparison does not apply.
 
-*Needs:* §§2.1, 5.1, 5.2; §3.7; ModularCurves §§0B, 2B, 7C, 7E (PD-2, for the connected part);
+*Needs:* §§2.1, 5.1, 5.2; §3.7; ModularCurves §§0.2, 2.2, 7.2, 7.1 (PD-2, for the connected part);
 EllipticCurves Layer 1.
 
 ### Examples

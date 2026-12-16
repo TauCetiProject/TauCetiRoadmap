@@ -1,37 +1,69 @@
-<!--tauceti-status:v1 {"roadmap":"ModularSymbolsPadicLFunctions","to_sha":"f98bd9c3c208db35fc8f57a4d28b8c152fb83008","ts":"2026-12-07T14:32:33Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"Manin presentation, Hecke equivariance of delta, diamond-Hecke commutation, Gamma1(N) Hecke ops and characters, duality, period symbol, Eichler-Shimura, Drinfeld-Manin","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"b495db0239ece8bb4ef1efaa7c2cb08dc3025ce35236adcfca886fc16644331d","roadmap":"ModularSymbolsPadicLFunctions","to_sha":"f98bd9c3c208db35fc8f57a4d28b8c152fb83008"}-->
+<!--tauceti-status:v1 {"roadmap":"ModularSymbolsPadicLFunctions","to_sha":"7b8485ad8edc8ff2f9cb318fdef0573ad2cc3e0f","ts":"2026-12-13T02:42:15Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"Hecke adapter and Hecke-equivariant δ, Γ₁(N) characters, fundamental-domain criterion, flat base change, duality, period symbol, Eichler–Shimura, Drinfeld–Manin","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"5f12bdbbf9de0fad6cdb340eeada078dc9996cc05dc958dc4efbef34775c7652","roadmap":"ModularSymbolsPadicLFunctions","to_sha":"7b8485ad8edc8ff2f9cb318fdef0573ad2cc3e0f"}-->
 # Status: ModularSymbolsPadicLFunctions
 
-This file documents the status of the ModularSymbolsPadicLFunctions roadmap up until `f98bd9c` (2026-12-07T14:32:33Z). There may have been subsequent updates.
+This file documents the status of the ModularSymbolsPadicLFunctions roadmap up until `7b8485a` (2026-12-13T02:42:15Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layer 0 is partial. Symbols, the Γ₀(N) Hecke operators with their commutation, the involution at infinity and signs, and the integral parabolic comparison are done, and level Γ₁(N) has begun with diamond operators. Manin's presentation, Hecke equivariance of δ, the Γ₁(N) Hecke and character theory, and the road to Eichler–Shimura are still open. Layers 1–4 have not begun.
+**At a glance.** Layer 0 is partial, but most of its algebra is now in place:
+- §0.1 through §0.3 are essentially done, now that Manin's presentation is proved.
+- The boundary and parabolic theory of §0.4 is done except for the Hecke equivariance of δ.
+- At level Γ₁(N), Hecke and diamond operators exist, but there is no character theory yet.
+- Duality has only its pairing, the period symbol only its analytic inputs, and the Drinfeld–Manin splitting nothing.
+
+Layers 1–4 have not begun.
 
 ### Named results
 
-- **Modular symbols modulo Eisenstein symbols are parabolic cohomology** — for every Γ ≤ SL₂(ℤ) and every coefficient module V, the connecting map δ induces Symb_Γ(V)/Eis_Γ(V) ≅ H¹_par(Γ, V), integrally ([`symbQuotEisEquiv`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Hom/Parabolic.html#TauCeti.ModularSymbol.symbQuotEisEquiv)). It is not yet shown to respect the Hecke operators.
-- **The boundary exact sequence** — 0 → V^Γ → BSymb_Γ(V) → Symb_Γ(V) → H¹(Γ, V) → ⊕ H¹(Γ_c, V) is exact. In particular, the kernel of δ is the Eisenstein symbols ([`ker_toH1`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Hom/Cohomology.html#TauCeti.ModularSymbol.ker_toH1)).
-- **The Γ₀(N) Hecke operators commute** — T_p and T_q commute on Symb_{Γ₀(N)}(V) for all primes p and q ([`commute_heckeTSymb`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Hom/Hecke.html#TauCeti.ModularSymbol.commute_heckeTSymb)). U_q commutes with both kinds of operator, and the U-operators are multiplicative in the level.
-- **The plus/minus decomposition** — when 2 is a unit, the symbols of a subgroup of Γ₀(N) that is stable under ι split as the direct sum of the ±1-eigenspaces of the involution at infinity ([`isCompl_eigenspace_iotaSymb`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Hom/Involution.html#TauCeti.ModularSymbol.isCompl_eigenspace_iotaSymb)). The involution commutes with T_p and U_q, so the splitting is Hecke-stable.
-- **Descent of modular symbols** — if Γ normalises Γ′, a Γ′-symbol is a Γ-symbol exactly when Γ fixes it, with no index inverted ([`coe_mem_symb_iff_forall_symbNormalizerRep_eq`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Hom/Diamond.html#TauCeti.ModularSymbol.coe_mem_symb_iff_forall_symbNormalizerRep_eq)). At level N this says that the diamond-fixed Γ₁(N)-symbols are the Γ₀(N)-symbols.
+- **Manin's presentation** — the map ℤ[PSL₂(ℤ)] → Δ₀, g ↦ {g0} − {g∞}, is surjective, and its kernel is the left ideal generated by 1 + σ and 1 + τ + τ² ([`ker_maninMapPSL`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Presentation.html#TauCeti.ModularSymbols.ker_maninMapPSL)).
+- **Modular symbols as functions on cosets** — for a transversal of Γ\SL₂(ℤ), the values on unimodular divisors identify Symb_Γ(V) with the families that satisfy Manin's relations, with an explicit change of representatives ([`symbEquivCosetRelations`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Hom/Cosets.html#TauCeti.ModularSymbol.symbEquivCosetRelations)).
+- **Modular symbols modulo Eisenstein symbols are parabolic cohomology** — for every Γ and V, the map δ induces Symb_Γ(V)/Eis_Γ(V) ≅ H¹_par(Γ, V), integrally ([`symbQuotEisEquiv`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Hom/Parabolic.html#TauCeti.ModularSymbol.symbQuotEisEquiv)). Eis_Γ(V) is now stable under T_p, U_q and ι, but δ is not yet shown to be Hecke-equivariant.
+- **The Γ₀(N) Hecke operators commute** — T_p and T_q commute on Symb_{Γ₀(N)}(V) for all primes p and q ([`commute_heckeTSymb`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Hom/Hecke.html#TauCeti.ModularSymbol.commute_heckeTSymb)). U_q commutes with both kinds of operator.
+- **The plus/minus decomposition** — when 2 is a unit, ι splits the symbols into ±1-eigenspaces, and the splitting is Hecke-stable ([`isCompl_eigenspace_iotaSymb`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Hom/Involution.html#TauCeti.ModularSymbol.isCompl_eigenspace_iotaSymb)).
 
 ### Notable definitions and infrastructure
 
-- **Hom-side modular symbols** Symb_Γ(V) = Hom_{ℤ[Γ]}(Δ₀, V) ([`symb`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Hom/Basic.html#TauCeti.ModularSymbol.symb)). Every later layer works with this object, together with the Hecke monoid Σ₀(N) and its slash action, which now contains ι.
-- **The coefficient modules V_k(R)** with the right action (P|γ)(X, Y) = P(dX − cY, −bX + aY) of integral matrices ([`vkSlashRep`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Hom/Coefficients.html#TauCeti.ModularSymbol.vkSlashRep)). This action is matched with Tau Ceti's binary-form action. It is the coefficient module that the period symbol ψ_f and Eichler–Shimura take values in.
-- **Diamond operators** on Γ₁(N)-symbols and on boundary symbols ([`diamondSymb`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Hom/Diamond.html#TauCeti.ModularSymbol.diamondSymb)). They preserve Eisenstein symbols and are compatible with restriction, and they are the starting point for character spaces.
+- **Hom-side modular symbols with polynomial coefficients** — Symb_Γ(V) = Hom_{ℤ[Γ]}(Δ₀, V) ([`symb`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Hom/Basic.html#TauCeti.ModularSymbol.symb)), with the adjugate action on V_k ([`vkSlashRep`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Hom/Coefficients.html#TauCeti.ModularSymbol.vkSlashRep)).
+- **Level Γ₁(N) operators** — the Γ₁(N) operators T_p and U_q ([`heckeTGamma1Symb`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Hom/Gamma1.html#TauCeti.ModularSymbol.heckeTGamma1Symb)) and the [diamond operators](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/ModularSymbols/Hom/Diamond.html#TauCeti.ModularSymbol.diamondSymb). The T_p and U_q commute with the diamonds, and there is a formula for T_p on diamond eigensymbols.
+- **The Eichler functional** — P ↦ ∫_τ^{i∞} f(z)P(z, 1)dz, for a cusp form f ([`eichlerFunctional`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/EichlerIntegral/Functional.html#TauCeti.eichlerFunctional)). It transforms under the level with a modular-symbol period as correction.
 
 ### Roadmap coverage
 
-Layer 0 is partial. §0.1 is done except the free-group-algebra lemma: the Hecke monoid and the V_k interface are in place. In §0.2, symbols and unimodular extensionality are done, but Manin's presentation, the coset description and the fundamental-domain criterion are not. §0.3 is done: the Hecke operators with their commutation, ι, and the Hecke-stable plus/minus splitting. Its Γ₀(11) characteristic-polynomial checks wait on Manin's presentation. In §0.4, the boundary sequence, H¹_par, the quotient isomorphism and integral symbol descent are done. Still missing there are the cohomological Hecke adapter, Hecke and ι stability of Eis and H¹_par, the orbit decomposition of BSymb, flat base change and cohomological descent. In §0.5, diamond operators exist, with diamond stability of Eis and the identification of their fixed symbols. Their commutation with T_ℓ, U_q and ι, the Γ₁(N) Hecke operators, character spaces, the character decomposition and flat base change are not done. Nothing has landed for §§0.6–0.8. Layers 1–4 are untouched.
+**Layer 0 is partial.**
+- **§0.1 is done.** This includes the free-group-algebra lemma, in the form "equivariant maps out of a restricted regular representation are families on a transversal" ([`leftRegularCompMapEquivOfBijective`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/LeftRegular.html#Representation.leftRegularCompMapEquivOfBijective)).
+- **§0.2 is done except two items:** the fundamental-domain generator criterion and the Γ₀(11) rank check.
+- **§0.3 is done except its Γ₀(11) characteristic-polynomial checks.**
+- **§0.4 has its boundary-symbol target complete:** the orbit decomposition and Eis stability under T_p, U_q and ι. The boundary sequence, H¹_par, the quotient isomorphism and integral symbol descent are done. Still missing are:
+  - the cohomological Hecke adapter;
+  - the Hecke equivariance of δ;
+  - Hecke stability of H¹_par;
+  - flat base change of H¹_par;
+  - cohomological descent.
+- **§0.5 has:**
+  - diamond operators;
+  - Γ₁(N) operators T_p and U_q that restrict to the Γ₀(N) operators and commute with the diamonds.
+
+  It lacks:
+  - commutation of the Γ₁(N) operators with each other;
+  - commutation of the diamonds with ι;
+  - Γ₁(N) Eis stability and equivariance of δ;
+  - character spaces;
+  - the character decomposition;
+  - flat base change.
+- **§0.6 has only the [invariant determinant pairing](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/BinaryForms.html#TauCeti.binaryFormDetPairing).**
+- **§0.7 has analytic preparation but none of its targets:** there is no Hom-side period symbol, dimension formula, Petersson detection or Eichler–Shimura isomorphism.
+- **§0.8 is untouched.**
+
+**Layers 1–4 are untouched.**
 
 ## The frontier
 
-- **Hecke-equivariant parabolic comparison** — prove that Eis_Γ(V) is stable under T_ℓ, U_q and ι and that δ(φ|T) = δ(φ)|T, which makes the quotient isomorphism a Hecke isomorphism. This needs the cohomological Hecke adapter, which rests on ArithmeticLocallySymmetricSpaces §ALS.3.1.
-- **Finish the diamond theory at Γ₁(N)** — show that ⟨d⟩ commutes with T_ℓ, U_q and ι. After that come the Γ₁(N) Hecke operators with the σ_ℓ·diag(ℓ, 1) term, and the character spaces Symb_{Γ₁(N)}(V)[ε].
-- **Manin's presentation and the coset criterion** — identify the kernel of g ↦ {g0} − {g∞}. This unlocks the README's Γ₀(11) checks (rank 3, the T₂ characteristic polynomial) and flat base change.
-- **The V_k–Sym^k pairing and the period symbol** — §0.6's invariant pairing and the period symbol ψ_f can now be stated on the V_k coefficients. They lead to the Eichler–Shimura isomorphism, which is the layer's summit.
+- **Hecke-equivariant parabolic comparison.** Eis stability is done. What remains is the cohomological Hecke adapter, the identity δ(φ|T) = δ(φ)|T and the stability of H¹_par. The adapter rests on ArithmeticLocallySymmetricSpaces §ALS.3.1, which has no declarations in the tree index.
+- **The period symbol ψ_f.** Its inputs are now present, including the homological period map with its Hecke equivariance. What remains is to package ψ_f as a Hom-side symbol in Symb_Γ(V_k(ℂ)) and prove ψ_{Tf} = ψ_f|T and the identity relating ψ_f|ι to the conjugate form.
+- **Finish Γ₁(N).** Show that the Γ₁(N) operators T_ℓ commute with each other and that ⟨d⟩ commutes with ι. Then build the character spaces Symb_{Γ₁(N)}(V)[ε] and their decomposition.
+- **Flat base change, the fundamental-domain criterion and the Γ₀(11) checks.** Manin's presentation and the coset description now give the finite system of equations these arguments need.
+- **Eichler–Shimura.** It still needs the dimension formula for parabolic cohomology and Petersson detection. Tau Ceti already has a level-one Eichler–Shimura isomorphism for period polynomials, [`periodPolynomialEquiv`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/LevelOne/PeriodPolynomial/EichlerShimura.html#TauCeti.periodPolynomialEquiv), but it is not the roadmap's Hom-side statement.

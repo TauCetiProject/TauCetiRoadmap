@@ -373,7 +373,7 @@ and `(1 + i)/2 · (1 + (−i)^p)` is `(1 + i)(1 − i)/2 = 1` for `p ≡ 1 (mod 
 `(1 + i)(1 + i)/2 = i` for `p ≡ 3 (mod 4)`. Hence **`g(η_p) = ε_p √p`**: `√p` for
 `p ≡ 1 (mod 4)` and `i√p` for `p ≡ 3 (mod 4)`. This roadmap proves no sign over the prime field;
 the sign over `𝔽_q` for `f > 1` is 3.3, derived from this one, and the case `f = 1` of
-`gauss_quadChar_eq` is this statement. *Needs:* 1.2, the classical arithmetic roadmap 4.19,
+`gauss_quadChar_eq` is this statement. *Needs:* 1.2, ClassicalArithmeticCompletion §4.19,
 Tau Ceti's `JacobiTheta.GaussSum`.
 
 ### 1.5 Gauss sums of characters of small order

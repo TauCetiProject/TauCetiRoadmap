@@ -84,7 +84,7 @@ The construction has the following properties:
 
 For h=3,d=1 the SW kernel has rank 2.
 
-*Needs:* §0.1; ModularCurves §0G.
+*Needs:* §0.1; ModularCurves §0.7.
 
 ### 0.3 Quasi-tame, essentially tame and non-exceptional data
 
@@ -264,7 +264,7 @@ One proof proceeds as follows. Build the modification from the kernel of the uni
 
 For h=3,d=1 distinguish P² of lines from the SW rank 1 quotient description by the duality dictionary.
 
-*Needs:* §0.4; SchemeAndStackFoundations §0.8; ModularCurves §0G; GeometricSatakeAndFusion GS0, §0.32 “Integral parahoric ind-properness”.
+*Needs:* §0.4; SchemeAndStackFoundations §0.8; ModularCurves §0.7; GeometricSatakeAndFusion GS0, §0.32 “Integral parahoric ind-properness”.
 
 ### Examples
 
@@ -319,7 +319,7 @@ The restriction map has the following properties:
 - For the same torus and μ=(1,0), ν=(1,0), the source flag is one point, the target is P¹ and the total weight-one rank is 1.
 - For [K:F]=e with constant embedding-wise weights 0,1 of weight-one multiplicity d in rank n, the total subspace rank is ed and the quotient rank is e(n−d); at d=0 both Schubert bounds are points, with quotient rank en.
 
-*Needs:* §1.2; ReductiveGroupsPartII RG2.0a; gap:polynomial-bd-projectivity; gap:polynomial-closed-immersion-criterion; gap:algebraic-loop-representability; SchemeAndStackFoundations §0.28; ModularCurves §0G.
+*Needs:* §1.2; ReductiveGroupsPartII RG2.0a; gap:polynomial-bd-projectivity; gap:polynomial-closed-immersion-criterion; gap:algebraic-loop-representability; SchemeAndStackFoundations §0.28; ModularCurves §0.7.
 
 ### 2.4 Closed embeddings after a representation power
 
@@ -372,7 +372,7 @@ Its API consists of the following properties:
 - For a single symplectic lattice of rank 4 the model is the Lagrangian Grassmannian of dimension 3, whereas Gr(2,4) has dimension 4; the annihilator condition is essential.
 - In the standard symplectic basis e₁,e₂,f₁,f₂, the plane spanned by e₁,f₁ has pairing value 1 and is excluded in every characteristic, including 2; a rank condition alone would admit it.
 
-*Needs:* §1.2; ReductiveGroupsPartII RG2.3; ModularCurves §0G; GeometricSatakeAndFusion GS0, §0.29 “Equal-characteristic Schubert models and coefficient comparison”; gap:algebraic-loop-representability; gap:algebraic-schubert-normality; GeometricSatakeAndFusion GS0, §0.41 “Compatible Frobenius splitting of SL_n and Sp_2n Schubert models”; SchemeAndStackFoundations §§0.8 and 1.1. The route includes the ambient refinement projection, the scheme-theoretic Schubert-intersection realization of X_I and lifting of maximal component generic points.
+*Needs:* §1.2; ReductiveGroupsPartII RG2.3; ModularCurves §0.7; GeometricSatakeAndFusion GS0, §0.29 “Equal-characteristic Schubert models and coefficient comparison”; gap:algebraic-loop-representability; gap:algebraic-schubert-normality; GeometricSatakeAndFusion GS0, §0.41 “Compatible Frobenius splitting of SL_n and Sp_2n Schubert models”; SchemeAndStackFoundations §§0.8 and 1.1. The route includes the ambient refinement projection, the scheme-theoretic Schubert-intersection realization of X_I and lifting of maximal component generic points.
 
 ### 2.6 The tame symplectic lattice-chain embedding
 
@@ -394,7 +394,7 @@ Consequently a chain integral Hodge embedding of §0.6 is good if and only if it
 
 For two rank 1 summands of rank 2 lattices the target is Gr(2,Λ₀⊕Λ₁); requiring only total rank 2 admits wrong component ranks.
 
-*Needs:* §2.5; §2.6; §0.6; ModularCurves §0G.
+*Needs:* §2.5; §2.6; §0.6; ModularCurves §0.7.
 
 ### 2.8 Trace symplectic restriction of scalars
 
@@ -447,7 +447,7 @@ One proof proceeds as follows. Take the scheme map supplied by D10.15(2). Use ge
 
 Normalizing an image is not the same statement as image normality. The theorem does not require the standard range: for p=5, G=G_m×H with H simply connected of trialitarian type D₄ split by a tame cubic extension, V the scalar twist of the Galois-stable sum of the three eight-dimensional minuscule representations and μ(z)=(z,1), the datum is of Hodge type with h=d=24 but outside the standard range; the target Gr(24,Λ) is a point and the normalization map is the identity.
 
-*Needs:* §0.5; §0.6; §1.6; DiamondsAndVStacksPartII §D10.15; DiamondsAndVStacksPartII §D10.12; GeometricSatakeAndFusion GS0, §0.32 “Integral parahoric ind-properness”; SchemeAndStackFoundations §§0.20–0.21 and 0.30; ModularCurves §0G.
+*Needs:* §0.5; §0.6; §1.6; DiamondsAndVStacksPartII §D10.15; DiamondsAndVStacksPartII §D10.12; GeometricSatakeAndFusion GS0, §0.32 “Integral parahoric ind-properness”; SchemeAndStackFoundations §§0.20–0.21 and 0.30; ModularCurves §0.7.
 
 ### 3.3 Good embeddings cut out by descent endomorphisms
 
@@ -631,7 +631,7 @@ The construction has the following properties:
 
 Do not replace Weyl-module duals by Weyl modules of dual highest weight in positive characteristic.
 
-*Needs:* §4.3; ReductiveGroupsPartII RG2.1; ReductiveGroups §10B, “Induction, Weyl modules and simple heads”; gap:algebraic-loop-representability; ModularCurves §0G.
+*Needs:* §4.3; ReductiveGroupsPartII RG2.1; ReductiveGroups §10B, “Induction, Weyl modules and simple heads”; gap:algebraic-loop-representability; ModularCurves §0.7.
 
 ### 4.7 Root tangent equality using minuscule test modules
 
@@ -847,7 +847,7 @@ The construction has the following properties:
 
 Checking determinants only at geometric points loses conditions on nilpotent bases.
 
-*Needs:* §6.1; §0.2; ModularCurves §0G; PELModuli M0.18.
+*Needs:* §6.1; §0.2; ModularCurves §0.7; PELModuli M0.18.
 
 ### 6.4 The de Rham kernel comparison
 
@@ -914,7 +914,7 @@ One proof proceeds as follows. Use the unibranch generic Schubert comparison to 
 
 A minuscule generic flag has IC=F_ℓ[d], so the formula reduces directly to H⁰ of the tube.
 
-*Needs:* §3.5; GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres”; DiamondsAndVStacksPartII §D11.5; DiamondsAndVStacksPartII D11; gap:general-tube-cohomology; gap:schubert-geometric-unibranchness; gap:central-nearby-cycles-algebraicity.
+*Needs:* §3.5; GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres”; DiamondsAndVStacksPartII §D11.5; DiamondsAndVStacksPartII Layers D11a–D11c; gap:general-tube-cohomology; gap:schubert-geometric-unibranchness; gap:central-nearby-cycles-algebraicity.
 
 ### 7.2 Two maximal translations above a divisor
 
@@ -956,7 +956,7 @@ One proof proceeds as follows. Reduce to Iwahori level: the bounded map is prope
 
 The use of algebraicity concerns extending a tube splitting to an étale neighbourhood; the individual tube-stalk formula alone does not suffice.
 
-*Needs:* §7.1; §7.3; §7.4; §3.5; GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres”; DiamondsAndVStacksPartII D11; gap:general-tube-cohomology; gap:connected-fibre-tube-transfer; gap:central-nearby-cycles-algebraicity; gap:central-nearby-cycles-perversity; GeometricSatakeAndFusion GS0, §0.40 “Connected fibres of the Iwahori-to-parahoric admissible projection”.
+*Needs:* §7.1; §7.3; §7.4; §3.5; GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres”; DiamondsAndVStacksPartII Layers D11a–D11c; gap:general-tube-cohomology; gap:connected-fibre-tube-transfer; gap:central-nearby-cycles-algebraicity; gap:central-nearby-cycles-perversity; GeometricSatakeAndFusion GS0, §0.40 “Connected fibres of the Iwahori-to-parahoric admissible projection”.
 
 ### 7.6 General normal minuscule local models
 

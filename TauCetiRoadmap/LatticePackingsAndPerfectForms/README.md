@@ -457,7 +457,7 @@ API:
 - For I₂, the radius is 1/2 and density π/4; multiplying the Gram matrix by 4 doubles the radius and keeps density π/4.
 - In rank zero radius = 0 and the open-ball union is empty, of volume 0, while the total density definition gives 1; the volume interpretation requires positive rank.
 
-*Needs:* M `InnerProductSpace.volume_ball`, `ZLattice.covolume`, `IsAddFundamentalDomain`; GoN 4.4.1; L 0.3, 1.1.
+*Needs:* M `InnerProductSpace.volume_ball`, `ZLattice.covolume`, `IsAddFundamentalDomain`; GeometryOfNumbersAndQuadraticArithmetic §4.4; L 0.3, 1.1.
 
 ### 1.5 The covolume and the Hermite invariant
 
@@ -813,7 +813,7 @@ the distance to the full lattice; no integral basis attaining every minimum is r
   gives the junk value `0` there, and the last inequality would become the false `1 ≤ 0`.
 - In rank zero `coveringRadius A = 0` and GoN's covering radius of the zero lattice is `0 = ENNReal.ofReal 0`; Jarník's inequalities are stated only for `n ≥ 1`, where every `λᵢ` is a genuine minimum.
 
-*Needs:* GoN 4.4.2; SM 1.1, 1.5; L 3.2.
+*Needs:* GeometryOfNumbersAndQuadraticArithmetic §4.4; SM 1.1, 1.5; L 3.2.
 
 ### 3.4 Covering values and the covering constant
 

@@ -127,7 +127,7 @@ For continuous scalar f of compact support K the integrand `g↦f(g)•π(g)v` i
 
 Prove associativity, support `tsupport(f*h)⊆tsupport(f)·tsupport(h)`, smoothness of test convolution, and `π(f*h)=π(f)π(h)`, using compact localized Fubini and changes of variables (Bernstein–Krötz, §2.5, pp.11–12, for the convolution algebra of compactly supported and rapidly decreasing measures and the multiplicativity of the integrated action). Prove left covariance `π(g)π(f)=π(L_g f)`, `L_g f(x)=f(g⁻¹x)`. Prove the modular right-translation and involution comparisons with A7; for unitary representations obtain `π(f*)=π(f)*`. These statements precede the derived action.
 
-*Needs:* Layers 1.1–1.3; BanachAlgebras A7 localized Fubini and modular convention.
+*Needs:* Layers 1.1–1.3; BanachAlgebras Layer 7 localized Fubini and modular convention.
 
 ### 1.5 Smooth approximate identities
 
@@ -240,7 +240,7 @@ For smooth v prove the other integration-by-parts formula
 
    Derive it from the stated modular change of variables; prove q is real linear, vanishes on brackets and agrees with `tr(ad X)` in this modular convention. In the unimodular case q=0. For star-algebra actions prove the distinct star-derivation law in Layer 8. State all integration-by-parts domains explicitly.
 
-*Needs:* Layers 1.4,3.1; BanachAlgebras A7 modular convention; LieGroups Layer 1 for the adjoint trace.
+*Needs:* Layers 1.4,3.1; BanachAlgebras Layer 7 modular convention; LieGroups Layer 1 for the adjoint trace.
 
 The derived-action comparison API includes:
 
@@ -486,7 +486,7 @@ The headline `smooth_inverse` states inverse closure over either field and needs
 
 For a `TauCeti.CStarAction G A` on a complex C\*-algebra A, §2.1, §4.1 and the results above show that A∞ with its inclusion into A satisfies the hypotheses of OperatorKTheory K3 §3.5: a dense \*-subalgebra carrying a metrizable complete Hausdorff locally convex topology with continuous multiplication and star, continuously and injectively included in A, and inverse-closed at every matrix level and, for nonunital A, after unitization. K3 §3.5 states the K₀/K₁ comparison for every such subalgebra and does not depend on this roadmap.
 
-*Needs:* Layers 0–4; BanachAlgebras A1–A2; Mathlib `contDiffAt_ringInverse`; Tau Ceti `TauCeti.CStarAction` with the generator laws listed in the Tau Ceti contract, `oneParameterSubgroup`, and the cycle and resolvent-integral declarations listed there; Layer 6 only for exact Gårding identification.
+*Needs:* Layers 0–4; BanachAlgebras Layers 1–2; Mathlib `contDiffAt_ringInverse`; Tau Ceti `TauCeti.CStarAction` with the generator laws listed in the Tau Ceti contract, `oneParameterSubgroup`, and the cycle and resolvent-integral declarations listed there; Layer 6 only for exact Gårding identification.
 
 The smooth algebra API includes continuous multiplication and star, invariant units, equivariant homomorphisms, scalar unitization, real and complex derivation rules, the `TauCeti.CStarAction` adapter with its first-order laws read off the pinned generator, all matrix levels of inverse closure and complex holomorphic closure through the cycle resolvent integral.
 

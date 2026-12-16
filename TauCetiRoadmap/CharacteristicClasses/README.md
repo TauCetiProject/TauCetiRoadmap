@@ -913,8 +913,8 @@ m≥1. No new infinite-projective carrier, characteristic-class definition
 or finite-projective comparison is constructed here; C1.6 consumes these
 comparisons. *Needs:* T1.6's carriers with their universal double cover
 and principal circle bundle and the contractibility of their sphere total
-spaces; C1.1b's homotopy exact sequence; AT8.3, AT8.5, AT8.8, AT8.10
-and AT8.12; CKG K7.2's u normalized on CP¹.
+spaces; C1.1b's homotopy exact sequence; AlgebraicTopology §8.3, AlgebraicTopology §8.5, AlgebraicTopology §8.8, AlgebraicTopology §8.10
+and AlgebraicTopology §8.12; CKG K7.2's u normalized on CP¹.
 
 **Checks.**
 - The composite CP¹→CP∞→K(ℤ,2) represents the generator of
@@ -1485,9 +1485,9 @@ chosen classifying-map representative in this embedded-bordism sense. It
 does not identify all smooth submanifolds with their homology classes. The
 circle case of this bordism, with c=1, is AT8.13's.
 
-*Needs:* AT6.4, AT8.7's dimension-m triangulation, AT8.10, AT8.12 and
-AT8.13's smoothing, parametric and relative transversality and transverse
-circle classifying map; AT4.5's cellular approximation and AT4.6's
+*Needs:* AlgebraicTopology §6.4, AlgebraicTopology §8.7's dimension-m triangulation, AlgebraicTopology §8.10, AlgebraicTopology §8.12 and
+AlgebraicTopology §8.13's smoothing, parametric and relative transversality and transverse
+circle classifying map; AlgebraicTopology §4.5's cellular approximation and AlgebraicTopology §4.6's
 real-projective atlas; CKG K7.1's complex-projective atlas; C1.5's classes
 and finite-stage comparisons, C1.5a and C2.1–C2.4.
 

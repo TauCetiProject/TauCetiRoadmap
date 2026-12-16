@@ -1341,7 +1341,7 @@ comparison, and the analytification functor with its compatibilities); AdicEtale
 (the étale site with its base change and slices, the corrected pro-étale site with its slices and
 the projection `ν`, étale morphisms by local description, strongly sheafy pairs, and geometric
 points with the splitting of their étale covers and Scholze's point morphisms `i_x`);
-SchemeAndStackFoundations layer SF.4 (strict normal crossings divisors of schemes, for the
+SchemeAndStackFoundations Layer 4 (strict normal crossings divisors of schemes, for the
 comparison in *analytification-of-smooth-pair*); Tau Ceti `TauCeti.ValuationSpectrum.closedPolydisc`;
 Mathlib `CategoryTheory.GrothendieckTopology` with `over`, `overPullback` and `Point`,
 `CategoryTheory.Functor.IsContinuous`, `CoverPreserving`, `compatiblePreservingOfFlat`,
@@ -2498,9 +2498,9 @@ local-description sense, *finite-etale-affinoid-algebra*, *strongly-sheafy-huber
 *basis-comparison*, *etale-covering-reduction*, *etale-structure-sheaf*);
 DerivedModuleAlgebra §S.1 `DoubleComplex.totalCohomology_of_exact_rows` and its transpose,
 with the canonical edge maps and their naturality, applied to a sheaf resolution on the rational basis.
-R5.5 uses PerfectoidSpaces P1.10, P2.9–P2.10 and P3.17a–P3.17b, and AdicSpacesPartII
+R5.5 uses PerfectoidSpaces P1.10, P2.9–P2.10 and P3.17a.1–P3.17b, and AdicSpacesPartII
 R0.20.1–R0.20.2 ([*tilde-limits-affinoid-criterion*](../AdicSpacesPartII/README.md#r0201-tilde-limits-of-adic-spaces) (AdicSpacesPartII §R0.20.1), [*tilde-limit-base-change*](../AdicSpacesPartII/README.md#r0202-base-change-of-tilde-limits) (AdicSpacesPartII §R0.20.2)).
-The frame and class examples use PerfectoidSpaces P1.1, P1.30–P1.31 and P3.17a.
+The frame and class examples use PerfectoidSpaces P1.1, P1.30–P1.31 and P3.17a.1–P3.17a.4.
 AdicEtaleGeometry A1.6 supplies *etale-covering-reduction* and A1.6a supplies
 [*stable-basis-etale-vector-bundles*](../AdicEtaleGeometry/README.md#a16a-vector-bundles-on-a-stable-étale-basis) (AdicEtaleGeometry §A1.6a) for the sousperfectoid applications.
 AdicSpaces layers 4.2 and 5 (uniformity and affinoid adic spaces); Mathlib and Tau Ceti as listed at

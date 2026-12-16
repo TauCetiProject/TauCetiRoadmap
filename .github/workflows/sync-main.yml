@@ -101,15 +101,22 @@ jobs:
 
       # The goals' items files land with the umbrellas, on the same schedule. A problem the check reports
       # (a cycle nothing sets aside, a root a README no longer defines) is a warning here: the files are
-      # written all the same, and goals.yml fails the next pull request that touches the goals.
+      # written all the same, an assignable goal's without its target-list marker, and goals.yml fails the
+      # next pull request that touches the goals. --fix also writes into an umbrella's target list the
+      # state a goal's list records for a section they share; that is staged only when the umbrellas'
+      # own step passed, so a failed umbrella regeneration still lands nothing of the umbrellas.
       - name: Regenerate the goals
         id: goals
         if: ${{ !cancelled() }}
+        env:
+          UMBRELLAS: ${{ steps.umbrellas.outcome }}
         run: |
           set -euo pipefail
           python3 .github/scripts/gen_goals.py --fix || echo "::warning::gen_goals.py reports a problem; see its output"
-          git add goals
-          git diff --cached --quiet -- goals || echo "changed=true" >> "$GITHUB_OUTPUT"
+          paths=(goals)
+          if [ "$UMBRELLAS" = success ]; then paths+=(umbrellas); fi
+          git add "${paths[@]}"
+          git diff --cached --quiet -- "${paths[@]}" || echo "changed=true" >> "$GITHUB_OUTPUT"
 
       # Writes `subject`, what the generators changed, empty if nothing; `go`, whether anything lands
       # in this run; `hold`, whether the gate is to look at the queue itself before it moves `main`;
@@ -283,12 +290,12 @@ jobs:
       contents: read
       pull-requests: write
     # Pinned to a full TauCetiProgress SHA, and `progress_ref` must be the SAME SHA.
-    uses: TauCetiProject/TauCetiProgress/.github/workflows/merge.yml@f662e92aa4fb86eaf15dc51a7e9c0f47095ea516
+    uses: TauCetiProject/TauCetiProgress/.github/workflows/merge.yml@07b1a6ba97fc8d6b21094c6f9e21d654b6b5cd9c
     with:
       runs_on: '"ubuntu-latest"'
       prs: ${{ needs.prepare.outputs.prs || '[]' }}
       onto: ${{ needs.prepare.outputs.onto }}
-      progress_ref: f662e92aa4fb86eaf15dc51a7e9c0f47095ea516
+      progress_ref: 07b1a6ba97fc8d6b21094c6f9e21d654b6b5cd9c
       # `tau-ceti-roadmap-sync`; see progress-merge.yml for why it must be this App.
       app_id: ${{ vars.SYNC_BOT_APP_ID }}
       hold_while_queue_busy: ${{ needs.prepare.outputs.hold == 'true' }}

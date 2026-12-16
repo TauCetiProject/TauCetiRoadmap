@@ -1833,7 +1833,7 @@ outside the local norm group exchanges the two norm-support cosets (IP23, Lemma 
 - The hyperspecial condition at `v₀` keeps the finite vectors fixed by the translation.
 - The two cosets are those of `F^×N(𝔸_E^×)` in `𝔸^×`, of index two.
 
-*Needs:* §§2.5, 7.5; ClassFieldTheory §5.4 and Layer 8.
+*Needs:* §§2.5, 7.5; ClassFieldTheory §W.4 and Layer 8.
 
 ### 7.7 The auxiliary finite-order character
 
@@ -2351,7 +2351,7 @@ ensures at the finite places and `E` being CM at the real ones.
   `2·½ = 0`, and `E` embeds. For `B = M₂(ℚ)` every invariant is `0` and every quadratic field embeds.
 
 *Needs:* §0.4; GlobalNumberFields Layer 1; EndoscopicTransferAndUnitaryTraceComparison §8.3;
-ClassFieldTheory Layers 5 and 10 and §5.4; Tau Ceti `TauCeti.brauerCohomologyEquiv`,
+ClassFieldTheory Layers 5 and 10 and §W.4; Tau Ceti `TauCeti.brauerCohomologyEquiv`,
 `TauCeti.brauerCohomologyEquiv_baseChange`.
 
 ### 10.3 The realization-compatible restriction map

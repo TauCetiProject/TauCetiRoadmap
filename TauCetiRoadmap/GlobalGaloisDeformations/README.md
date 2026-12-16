@@ -581,7 +581,7 @@ through the torsion and free filtration are the constructions here (KW final, §
 Proposition 2.5 and its proof, pp. 11–12; Proposition 2.6, pp. 12–13).
 
 *Needs:* §4.5; LocalGaloisDeformationRings §F.0.2; SchemeAndStackFoundations §§4.3–4.4;
-`ModularCurves` Layer 0C.
+`ModularCurves` Layer 0.3.
 
 **Checks.**
 

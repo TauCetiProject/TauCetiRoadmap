@@ -5427,7 +5427,7 @@ Exclude polygons with more than one component: unmarked components have log degr
 
 ([knudsen2](#references), Theorem 2.7 and its genus-one argument, p. 179. Requires the genus-one pointed base; the displayed independent route uses the existing one-gon supplier instead of deriving it from a triangle.; ModularCurvesPartII §§2.1–2.3 and 2.11, polygon-count-one specialization. The integral stack and its cusp inertia are imported; the pointed cubic comparison uses ModularCurves §§1C–1D and 4A–4B.)
 
-*Needs:* ModularCurvesPartII §§2.1–2.3 and 2.11, ModularCurves §§1C–1D and 4A–4B, StableReduction Layer 1, StableReduction Layer 2, SchemeAndStackFoundations §4.15, [approximation of pointed nodal families](#2245-approximation-of-pointed-nodal-families).
+*Needs:* ModularCurvesPartII §§2.1–2.3 and 2.11, ModularCurves §§1.3–1.4 and 3.1, 3.4, StableReduction Layer 1, StableReduction Layer 2, SchemeAndStackFoundations §4.15, [approximation of pointed nodal families](#2245-approximation-of-pointed-nodal-families).
 
 ### 2.251 Recovery of the labelled rational triangle
 
@@ -5543,7 +5543,7 @@ At s=t=0 and γ=1, δ=0 in characteristic two, q=X(X+Y) has discriminant 1. At �
 
 ### Dependencies
 
-Layers 0–1; StableReduction Layers 1–3 and 9; StablePeriodicCurved Layer 2; SchemeAndStackFoundations §§0.3, 0.8–0.9, 0.11, 0.17–0.21, 1.18–1.23, 4.8, 4.15; AlgebraicModuliForArithmeticGeometry §§1.1–1.7, 7.3, 8.1–8.3; DeformationAndDerivedPatchingAlgebra §3.3; ModularCurves §§1C–1D, 4A–4B; ModularCurvesPartII §§2.1–2.3, 2.11; native polynomial, tensor, dual, categorical Ext, completion and limit APIs. Polynomial matrix and bidual comparisons precede relative criteria; completed coefficient exchange precedes formal-to-geometric transfer; expansion charts precede flatness and coherent inverse comparison.
+Layers 0–1; StableReduction Layers 1–3 and 9; StablePeriodicCurved Layer 2; SchemeAndStackFoundations §§0.3, 0.8–0.9, 0.11, 0.17–0.21, 1.18–1.23, 4.8, 4.15; AlgebraicModuliForArithmeticGeometry §§1.1–1.7, 7.3, 8.1–8.3; DeformationAndDerivedPatchingAlgebra §3.3; ModularCurves §§1.3–1.4, 3.1, 3.4; ModularCurvesPartII §§2.1–2.3, 2.11; native polynomial, tensor, dual, categorical Ext, completion and limit APIs. Polynomial matrix and bidual comparisons precede relative criteria; completed coefficient exchange precedes formal-to-geometric transfer; expansion charts precede flatness and coherent inverse comparison.
 
 ## Layer 3: clutching, boundary strata and cotangent lines
 
@@ -7092,7 +7092,7 @@ Over k of characteristic 2 or 3 use the coefficient-ring theorem `coarseJLine` o
 
 ([chen-moduli-consumer-LwkQQl](#references), Introduction pp. 2–3, notation M(1). The consumer distinguishes the elliptic moduli stack from its coarse scheme.; ModularCurves §§1C, 1D, 2D, 4A, 4B, 9D and 9E, with `coarseJLine_int` and `coarseJLine`. The elliptic-family category and the coarse j-line are owned there; only their comparison with the stack of SchemeAndStackFoundations §4.15 is added.)
 
-*Needs:* AlgebraicModuliForArithmeticGeometry §§5.1–5.4, SchemeAndStackFoundations §§1.18–1.23, ModularCurves §§1C–1D, 2D, 4A–4C, 9D–9E, SchemeAndStackFoundations §4.15, [the one-pointed genus-one base stack](#2255-the-one-pointed-genus-one-base-stack), [coarse spaces of pointed curve stacks](#41-coarse-spaces-of-pointed-curve-stacks).
+*Needs:* AlgebraicModuliForArithmeticGeometry §§5.1–5.4, SchemeAndStackFoundations §§1.18–1.23, ModularCurves §§1.3–1.4, 2.4, 3.1, 3.4–3.5, 6.3, 6.5, SchemeAndStackFoundations §4.15, [the one-pointed genus-one base stack](#2255-the-one-pointed-genus-one-base-stack), [coarse spaces of pointed curve stacks](#41-coarse-spaces-of-pointed-curve-stacks).
 
 ### 7.13 Fine-level and Picard export for DGH
 

@@ -206,7 +206,7 @@ inertia invariants, and base change along `Y_et → s_et` gives the general glui
 separable closure are handled by conjugate Galois descent. (SGA 7 II, Exposé XIII, Construction
 1.2.4, p. 10, and 1.2.2(b), p. 9; Illusie 1994, §4.1, pp. 44–45.) The geometric restriction
 is an exact inverse image of topoi; it preserves cohomology, shifts and distinguished triangles.
-*Needs:* EtaleCohomologyFoundations §F.3a; EtaleCohomologyFoundations §F.0.
+*Needs:* EtaleCohomologyFoundations §F.3a; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2.
 
 **Checks.**
 
@@ -230,7 +230,7 @@ triples `U → V ← W` with its covering families, describe its points by speci
 identify the strict-local tube, and compare the universal gluing maps on a trait with XIII 1.2–1.3.
 (Illusie 2006, §§2.1–2.3, pp. 3–5, especially 2.2.3 and 2.3.4.) *Needs:* this subsection; EtaleCohomologyFoundations §F.3a;
 EtaleCohomologyFoundations §F.1 (derived sheaves on the oriented site); TauCetiRoadmap ModularCurves
-Layer 4D (strict henselization).
+Layer 0.9 (strict henselization).
 
 **Checks.**
 
@@ -261,8 +261,8 @@ inverse-image comparison. All of this is on the actual sites, for sheaves of set
 *Proof sketch.* `Ψ_η` is pullback to `η̄`, direct image to `X̄` and restriction to `X_s̄`, with the Galois
 action by transport of structure; the triple is assembled from the adjunction unit, and the
 functorialities come from the base-change maps of EtaleCohomologyFoundations §§F.2–F.3, proper base change being the theorem of EtaleCohomologyFoundations §F.2. (SGA 7 II, Exposé XIII, 1.3.1–1.3.3, p. 13, and
-1.3.6, p. 15.) *Needs:* EtaleCohomologyFoundations §F.3a, 0.2; EtaleCohomologyFoundations §§F.1–F.2;
-EtaleCohomologyFoundations §§F.2–F.3.
+1.3.6, p. 15.) *Needs:* EtaleCohomologyFoundations §F.3a, 0.2; EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7;
+EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3.
 
 **Checks.**
 
@@ -371,8 +371,8 @@ pullback has the needed acyclicity, so the closed and generic parts are as state
 and variation construction of 0.4. Compute a geometric stalk by strict localization and the stalk
 theorem for direct images. Smooth local acyclicity of locally constant coefficients is
 EtaleCohomologyFoundations §§F.2–F.3. (SGA 7 II, Exposé XIII, 2.1.1, p. 17; Proposition 2.1.4 and Reformulation
-2.1.5, p. 19.) *Needs:* 0.2, 0.3, 0.4; EtaleCohomologyFoundations §§F.1–F.2;
-EtaleCohomologyFoundations §F.1; EtaleCohomologyFoundations §§F.2–F.3.
+2.1.5, p. 19.) *Needs:* 0.2, 0.3, 0.4; EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7;
+EtaleCohomologyFoundations §F.1; EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3.
 
 **Checks.**
 
@@ -409,8 +409,8 @@ its isomorphy on this finite-type domain is SGA 4½ [Th. finitude], recalled by
 Illusie 2006 §1.1(b), p. 2. Apply `RΓ` and proper
 base change to the triangle; naturality gives inertia equivariance. (SGA 7 II, Exposé XIII,
 2.1.7.1–2.1.7.5, pp. 20–21; 1.3.9, p. 16; 2.1.8.9, p. 22.) *Needs:* 0.3, 0.5;
-EtaleCohomologyFoundations §§F.1–F.2, EtaleCohomologyFoundations §F.5 (exceptional inverse image);
-EtaleCohomologyFoundations §§F.2–F.3 and EtaleCohomologyFoundations §F.2.
+EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7, EtaleCohomologyFoundations §F.5 (exceptional inverse image);
+EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3 and EtaleCohomologyFoundations §§F.2.1–F.2.7.
 
 **Checks.**
 
@@ -433,8 +433,8 @@ recalled with exactly these hypotheses in Illusie 2006, §1.1(b), p. 2, and Illu
 pp. 103–104; it rests on the finiteness of `Rf_*` for proper maps (EtaleCohomologyFoundations §§F.2–F.3), and no
 excellence of the trait is required. Finite cohomological and Tor amplitude come
 from the strict-local stalk formula of 0.5 and XIII 2.1.13, pp. 25–26. The triangle passes bounded
-constructibility from `RΨ` to `RΦ`. *Needs:* 0.5; EtaleCohomologyFoundations §§F.1–F.2 (constructible complexes of
-finite Tor dimension); SchemeAndStackFoundations §§0.9 and 0.12–0.14 (finite-presentation limits, henselization, henselian traits and strict local rings); SchemeAndStackFoundations §§2.1–2.2, 2.5 and 2.15 (direct images and spectral sequences on sites, filtered colimits, limits and Gabber's theorem in étale cohomology); TauCetiRoadmap ModularCurves Layer 4D (strict henselization); EtaleCohomologyFoundations §§F.2–F.3.
+constructibility from `RΨ` to `RΦ`. *Needs:* 0.5; EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7 (constructible complexes of
+finite Tor dimension); SchemeAndStackFoundations §§0.9 and 0.12–0.14 (finite-presentation limits, henselization, henselian traits and strict local rings); SchemeAndStackFoundations §§2.1–2.2, 2.5 and 2.15 (direct images and spectral sequences on sites, filtered colimits, limits and Gabber's theorem in étale cohomology); TauCetiRoadmap ModularCurves Layer 0.9 (strict henselization); EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3.
 
 **Checks.**
 
@@ -454,9 +454,9 @@ tensor product is not substituted for the derived one.
 terms; XIII 2.1.7.5 constructs trait exchange with restriction on inertia, and
 SGA 4½ [Th. finitude] proves isomorphy for finite-type schemes (Illusie 2006 §1.1(b), p. 2); check that the
 unit/counit construction of specialization and the enhanced cone commute with both comparisons.
-(SGA 7 II, Exposé XIII, 2.1.7.5, p. 21, and 2.1.13, pp. 25–26.) *Needs:* EtaleCohomologyFoundations §F.3a (tame character under
-ramified extension), 0.6 and the constructibility theorem; EtaleCohomologyFoundations §§F.1–F.2;
-EtaleCohomologyFoundations §F.1 and EtaleCohomologyFoundations §F.4.
+(SGA 7 II, Exposé XIII, 2.1.7.5, p. 21, and 2.1.13, pp. 25–26.) *Needs:* 0.6 and the constructibility theorem;
+EtaleCohomologyFoundations §F.3a (tame character under ramified extension); EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7;
+EtaleCohomologyFoundations §F.1 and EtaleCohomologyFoundations §§F.4.0–F.4.6.
 
 **Checks.**
 
@@ -475,8 +475,8 @@ finite-level construction of 0.5, not a second definition of nearby cycles. A no
 system is not realized by an ordinary inverse limit. (Illusie 1994, §4.4, p. 47.) *Proof sketch.*
 Apply 0.7 to the transition maps, use the adic completion and realization equivalence with derived
 inverse-limit control, and rationalize, keeping integral Tor and inverse-limit terms visible.
-*Needs:* 0.7; EtaleCohomologyFoundations §F.1 and EtaleCohomologyFoundations §F.4; EtaleCohomologyFoundations §F.0 (Tate
-twists); EtaleCohomologyFoundations §F.4 and ComplexComparisonPartII §C6.6 (adic and rational realization); EtaleCohomologyFoundations §F.4.
+*Needs:* 0.7; EtaleCohomologyFoundations §F.1 and EtaleCohomologyFoundations §§F.4.0–F.4.6; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 (Tate
+twists); EtaleCohomologyFoundations §§F.4.0–F.4.6 and ComplexComparisonPartII §C6.6 (adic and rational realization); EtaleCohomologyFoundations §§F.4.0–F.4.6.
 
 **Checks.**
 
@@ -509,7 +509,7 @@ chosen étale inertia paths with analytic loops via riemannExistence and prove t
 specialization, variation, cup pairings and Picard–Lefschetz generators correspond, with
 the pinned Tate orientation. This target is the nearby-cycle adapter of the supplied
 general comparisons. (SGA 7 XIII–XV; SGA 4 XVI §4; Weil I §4.1.)
-*Needs:* EtaleCohomologyFoundations §§F.0–F.6; 0.2–0.8 (nearby cycles and variation);
+*Needs:* EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.3a, F.4.0–F.4.6, F.5, F.6; 0.2–0.8 (nearby cycles and variation);
 ComplexComparisonPartII §§C6.0–C6.6 and §C5.2 (`relativeBettiLocalSystem`).
 The LPV.0 constructions use the general supplied comparison, independently of this adapter.
 
@@ -534,7 +534,7 @@ under strict henselization and completion, reduction of `ℤ/n` to `ℤ/ℓ`, an
 of general regular local schemes to regular integral quasi-projective schemes flat over strictly
 henselian mixed-characteristic traits. (ILO XVI §§3.2–3.3, especially 3.2.3–3.2.5; §3.7 citing
 Fujiwara 2002 Corollary 6.1.5.) *Needs:* EtaleCohomologyFoundations §§F.1–F.6; SchemeAndStackFoundations §§0.12–0.14, 0.21;
-ModularCurves Layer 4D (completion).
+ModularCurves Layer 0.9 (completion).
 
 **Checks.**
 
@@ -651,7 +651,7 @@ if an fs log scheme `X` is log smooth over a trait with its canonical log struct
 underlying scheme is regular, then `(X, Λ)` is pointwise pure. Reduce by charts to monomial models,
 prove the semistable monomial case by Kummer cohomology and smooth purity, and handle general
 exponents by the coefficient and Kummer reductions of ILO XVI §3.5. (ILO XVI Theorem 3.6.2,
-Propositions 3.5.12 and 3.6.5.) *Needs:* pointwise reduction and log charts above; EtaleCohomologyFoundations §F.2, EtaleCohomologyFoundations §F.6;
+Propositions 3.5.12 and 3.6.5.) *Needs:* pointwise reduction and log charts above; EtaleCohomologyFoundations §§F.2.1–F.2.7, EtaleCohomologyFoundations §F.6;
 ArithmeticGaloisDuality R02.1–R02.2 (continuous Kummer cohomology).
 
 **Checks.**
@@ -665,7 +665,7 @@ for a proper dominant generically étale map of regular integral finite-type sch
 trait, both admitting ample bundles, of degree `d` invertible in `Λ`, pointwise purity of the
 source implies pointwise purity of the target. Construct trace and Gysin maps whose composites
 are `d id`, so the target fundamental-class map is a retract of the pushed-forward source map.
-(ILO XVI Proposition 3.5.7 and Lemmas 3.5.8–3.5.9.) *Needs:* EtaleCohomologyFoundations §F.2, EtaleCohomologyFoundations §F.5, EtaleCohomologyFoundations §F.6 and pointwise reduction.
+(ILO XVI Proposition 3.5.7 and Lemmas 3.5.8–3.5.9.) *Needs:* EtaleCohomologyFoundations §§F.2.1–F.2.7, EtaleCohomologyFoundations §F.5, EtaleCohomologyFoundations §F.6 and pointwise reduction.
 
 **Checks.**
 
@@ -893,7 +893,7 @@ inertia, to be roots of unity. (Illusie 1994, Théorème 1.2, pp. 11–12.)
 field, coefficient prime invertible in its residue field, and finite-dimensional continuous ℓ-adic
 representation. It uses the native valuation inertia subgroup in the algebraic closure and its Krull topology.
 The residue-field extension generated by all ℓ-power roots of unity is required to be infinite.
-*Needs:* EtaleCohomologyFoundations §F.3a, EtaleCohomologyFoundations §F.4; ArithmeticGaloisRepresentations §2.4.
+*Needs:* EtaleCohomologyFoundations §F.3a, EtaleCohomologyFoundations §§F.4.0–F.4.6; ArithmeticGaloisRepresentations §2.4.
 
 **Checks.**
 
@@ -920,7 +920,7 @@ residue field satisfying the roots-of-unity hypothesis of the arithmetic theorem
 quasi-unipotence of its local inertia (SGA 7 I 1.4). Construct the diagram comparing trait
 inertia with divisor inertia, identifying tame characters; its pullback recovers the original
 cohomology representation. (SGA 7 I 0.5.1–0.5.3, 1.3–1.4; BLR §3.1 Theorem 3 and §3.6
-Lemma 5; Illusie 1994 §1.4, p. 12.) *Needs:* EtaleCohomologyFoundations §F.3a, EtaleCohomologyFoundations §§F.0–F.4;
+Lemma 5; Illusie 1994 §1.4, p. 12.) *Needs:* EtaleCohomologyFoundations §F.3a, EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6;
 SchemeAndStackFoundations §§0.9, 0.12–0.15, 0.21 (finite-presentation limits, henselization,
 Néron–Popescu approximation and completion); the arithmetic theorem above. Separability
 of both field extensions makes `R₀→R` regular; prove the trait and regular-divisor inertia
@@ -946,7 +946,7 @@ by EtaleCohomologyFoundations §F.3. Apply the smooth-stage trait descent and th
 to the descended local system, then pull back its quasi-unipotent inertia action through the
 comparison diagram. On an open subgroup with unipotent action the finite wild image is trivial
 in characteristic zero, so the action factors through `t_ℓ`.
-(Illusie 1994, Théorème 1.4, pp. 11–12.) *Needs:* EtaleCohomologyFoundations §F.3a, 0.8, EtaleCohomologyFoundations §§F.0–F.4;
+(Illusie 1994, Théorème 1.4, pp. 11–12.) *Needs:* 0.8; EtaleCohomologyFoundations §F.3a, EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6;
 the smooth-stage trait descent above; the arithmetic theorem and its
 regular-divisor variant above; ArithmeticGaloisRepresentations §2.4.
 
@@ -998,7 +998,7 @@ on `ℚ_ℓ(−1)` by `q`. The ramified extension uses `t_ℓ|_{I'} = e t'_ℓ`.
 (1.5.1)–(1.5.4), pp. 12–13; Weil II, 1.6.14 and 1.7.2, pp. 169–172.) *Needs:* EtaleCohomologyFoundations §F.3a, 1.1;
 Mathlib `IsNilpotent.exp`; Tau Ceti `IsNilpotent.log`, `IsNilpotent.exp_log`, `IsNilpotent.log_exp`;
 SmoothRepresentationsOfLocalGroups SR.5.2 (*nilpotent-exp-log*, the continuous `ℤ_ℓ` interpolation
-`h(x) = exp(x log h(1))`); ArithmeticGaloisRepresentations Layer 2, §2.4; EtaleCohomologyFoundations §F.0 (Tate twists).
+`h(x) = exp(x log h(1))`); ArithmeticGaloisRepresentations Layer 2, §2.4; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 (Tate twists).
 
 **Checks.**
 
@@ -1047,7 +1047,7 @@ ArithmeticGaloisRepresentations Layer 2, §2.6, given by the kernel–image form
 to `ker N^d / im N^d` with the induced endomorphism. Uniqueness uses the same extreme graded pieces.
 Scalar invariance: the defining conditions are unchanged by `N ↦ aN`, `a` invertible. (Weil II,
 1.6.1–1.6.7 and 1.6.14, pp. 165–170.) *Needs:* ArithmeticGaloisRepresentations Layer 2, §2.6; Mathlib
-abelian categories (`CategoryTheory.Abelian`), images and kernels; EtaleCohomologyFoundations §F.0 (Tate twists).
+abelian categories (`CategoryTheory.Abelian`), images and kernels; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 (Tate twists).
 *Lean:* `Suggested.lean` states existence, uniqueness and strictness in every abelian category as
 `monodromyFiltration_exists_unique`, using `IsMonodromyFiltration` for the defining conditions.
 For each `r ≥ 0`, the subobject equalities
@@ -1318,7 +1318,7 @@ complex and its square vanishes because there are only two components. Absolute 
 `Ri^!Λ` for the regular divisors over the trait. (Illusie 2021, §6.3, pp. 104–105, formulas (6.2)–(6.4);
 Illusie 1994 errata.) *Needs:* 0.5, 0.10, 1.2; EtaleCohomologyFoundations §F.1 (the stable
 enhancement, unbounded derived sheaves and coherent diagrams from which the filtered derived category is built);
-EtaleCohomologyFoundations §§F.1–F.2, EtaleCohomologyFoundations §F.6 (Gysin sequence and cycle classes over the residue field).
+EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7, EtaleCohomologyFoundations §F.6 (Gysin sequence and cycle classes over the residue field).
 
 **Checks.**
 
@@ -1364,7 +1364,7 @@ inertia quotient in characteristic zero makes invariants exact, so the trace is 
 refinement. On graded inertia invariants, changing `F` by an inertia element acts trivially. Additivity
 factors through the Grothendieck group, and the cohomology sequence of a triangle gives the complex
 version. (Haines–Ngô 2002, §3.1, Lemma 8 and Corollary 9, pp. 126–127; Kisin–Pappas 2018, §4.7.1,
-p. 212.) *Needs:* 1.1, 1.2; 0.8 (the nearby-cycle stalks it is applied to); EtaleCohomologyFoundations §§F.1–F.2.
+p. 212.) *Needs:* 1.1, 1.2; 0.8 (the nearby-cycle stalks it is applied to); EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7.
 
 **Checks.**
 
@@ -1739,7 +1739,7 @@ no division by two.
 because `f` has no linear term, and ordinarity is invariant under both. Polar-nondegeneracy is the criterion of
 2.1 for the form in `n + 1` variables. (SGA 7 II, Exposé XV, Définition 1.2.1, p. 4; 1.2.2, pp. 4–5;
 Exemple 1.2.4, p. 5.) *Needs:* 2.1; Mathlib `MvPowerSeries`, `MvPowerSeries.order`, `AdicCompletion`
-(completed local rings); TauCetiRoadmap ModularCurves Layer 4D.
+(completed local rings); TauCetiRoadmap ModularCurves Layer 0.9.
 
 **Checks.**
 
@@ -1872,7 +1872,7 @@ it induces `f^* : H^*(V, L) → H^*(U, K)`. Two such morphisms are homotopic if 
 chain of smooth connected curves mapping to `T`; for a smooth connected curve, smooth base change makes
 `R^n pr_{2*}(pr_1^*K)` the constant sheaf `H^n(U, K)`, and evaluation at the two points of a connected curve
 agree on a constant sheaf. (SGA 7 II, Exposé XV, Lemme 2.1.3, p. 14.) *Needs:*
-EtaleCohomologyFoundations §§F.2–F.3 (smooth base change); EtaleCohomologyFoundations §§F.1–F.2.
+EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3 (smooth base change); EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7.
 
 **Checks.**
 
@@ -1908,7 +1908,7 @@ change, and the sequence of `(X̃_(0), Y_0)` maps to the second row. *Proof sket
 `O(Y)` or `O(Y_0)`; commutativity reduces, through the triangles `y^*Ry^!F → R h_*F → R(h|X*)_*F →` whose
 cohomology lies in degrees 0–2, to `Y` a point. (SGA 7 II, Exposé XV, Lemme 2.1.6 and 2.1.7, p. 16.)
 *Needs:* the cone proposition; EtaleCohomologyFoundations §F.6 (Gysin sequence, cycle classes);
-EtaleCohomologyFoundations §§F.2–F.3.
+EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3.
 
 **Checks.**
 
@@ -2012,7 +2012,7 @@ The surjective towers of these local lines have no higher inverse-limit term; Et
 in their torsion-free integral Hom module before reduction, never in a finite ring or
 in arbitrary global cohomology. (SGA 7 II, Exposé XII 3.5–3.7; XIII 1.4.3 and 2.1.8;
 XV 2.2.5–2.2.7, pp. 20–23; Illusie 2021 §6.3, pp. 104–105, for the compatible
-semistable maps.) *Needs:* EtaleCohomologyFoundations §F.4, EtaleCohomologyFoundations §F.6, 0.4, 0.8, 2.3, the nearby-cycle theorem above.
+semistable maps.) *Needs:* 0.4, 0.8, 2.3, the nearby-cycle theorem above; EtaleCohomologyFoundations §§F.4.0–F.4.6, EtaleCohomologyFoundations §F.6.
 
 **Checks.**
 
@@ -2290,7 +2290,7 @@ compatibility and the Riemann existence identification of paths (0.8a); identify
 sphere through the ordinary local normal form; compare the specialization sequences and monodromy; check
 the four entries of Weil I (4.1); replacing `δ` by `−δ` does not change the operator. (Weil I, §4.1,
 pp. 287–288.) *Needs:* the Picard–Lefschetz formula, the local description of the vanishing cycle;
-0.8a; EtaleCohomologyFoundations §F.4 and 0.8a.
+0.8a; EtaleCohomologyFoundations §§F.4.0–F.4.6.
 
 **Checks.**
 
@@ -2496,7 +2496,7 @@ is a finite extension; descend the incidence equation and the finite-presentatio
 transport the ℓ-adic realization along the base extension. (Weil I, §7.1, p. 299.) *Needs:* 3.4;
 Mathlib `finite_of_finite_type_of_isJacobsonRing` (residue fields of closed points of schemes of finite type
 over a field); SchemeAndStackFoundations Layer 0, §0.9 (spreading out of finitely presented data); SchemeAndStackFoundations §0.29 (`qPowerFrobenius`); EtaleCohomologyFoundations §§F.10.1–F.10.2b (finite-field descent);
-EtaleCohomologyFoundations §§F.1–F.2.
+EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7.
 
 **Checks.**
 
@@ -2544,7 +2544,7 @@ characteristic. Boundary stabilizers recover full inertia images; the compatible
 local vanishing-cycle maps transport their distinguished lines and reflections.
 (Weil II Proposition 1.11.1 and Remarks 1.11.2–1.11.3, pp. 184–185; Proposition
 4.4.5, p. 229.) *Needs:* 0.6–0.8, 2.7–2.8, 3.1–3.5;
-EtaleCohomologyFoundations §§F.0–F.4, F.6;
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.3a, F.4.0–F.4.6, F.6;
 SchemeAndStackFoundations §§0.9, 0.20–0.21, 0.23–0.23a (descent, finite
 normalization, universal homeomorphisms and étale invariance);
 InverseGaloisAndArithmeticFundamentalGroups §IG.1.3 (prime-to-residue-characteristic
@@ -2678,7 +2678,7 @@ local description of the direct images holds at `s`. A sheaf lisse on all of `D 
 `π_1(P¹_k) = 1`: a connected finite étale cover `Y → P¹_k` of degree `d` has `g_Y − 1 = −d` by Riemann–Hurwitz
 (SchemeAndStackFoundations Layer 3, §3.2, `scheme_riemann_hurwitz`), so `d = 1`; this gives (a) and, in
 degree `n + 1`, (b), where the local skyscraper sequences glue and `ℱ = j_*j^*R^{n+1}f_*ℚ_ℓ`. (Weil I, §5, (5.8)
-and (5.8) a) 1)–2), b), pp. 292–293; (5.13) D), p. 294.) *Needs:* 3.1, 2.8; EtaleCohomologyFoundations §§F.2–F.3; InverseGaloisAndArithmeticFundamentalGroups §§IG.1.2–IG.1.3.
+and (5.8) a) 1)–2), b), pp. 292–293; (5.13) D), p. 294.) *Needs:* 3.1, 2.8; EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3; InverseGaloisAndArithmeticFundamentalGroups §§IG.1.2–IG.1.3.
 
 **Checks.**
 
@@ -2715,7 +2715,7 @@ identifies that fibre functor with the one at `u`; a change of path is an elemen
 all transports is stable and so is its span; the local monodromy is the Picard–Lefschetz formula of 2.8
 transported along the path; in the wild branch use 2.7 instead. (Weil I, §5, (5.2), p. 290;
 (5.8) a) 3), p. 292; Weil II 4.2.3.) *Needs:* 3.1, 2.7 (all characteristics), 2.8 (tame branch);
-EtaleCohomologyFoundations §F.0 and EtaleCohomologyFoundations §§F.2–F.3 (paths and transport).
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 and EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3 (paths and transport).
 
 **Checks.**
 
@@ -2783,7 +2783,7 @@ together with those of cup product, give a morphism of lisse sheaves
 Thus `π_1(U, u)` preserves the pairing without a connectedness hypothesis on the fibres;
 it preserves `E` by 4.2, hence also `E^⊥` and the quotient.
 (Weil I, §5, (5.9), p. 293; SGA 4 XVIII 3.2; Stacks §59.66, tag 03SH for dimension zero.)
-*Needs:* 4.2; EtaleCohomologyFoundations §F.6 (Poincaré duality and the relative trace, with EtaleCohomologyFoundations §F.4's adic realization);
+*Needs:* 4.2; EtaleCohomologyFoundations §F.6 (Poincaré duality and the relative trace, with EtaleCohomologyFoundations §§F.4.0–F.4.6's adic realization);
 EtaleCohomologyFoundations §0.8 (`ClassicalAlgebraic.finiteTrace`) for dimension zero;
 Mathlib `LinearMap.BilinForm.orthogonal`, `LinearMap.IsAlt`,
 `Submodule.mkQ`. The descended form is Mathlib's `LinearMap.IsRefl.liftQ₂` of the restriction to `E`;
@@ -2953,7 +2953,7 @@ closed normal subgroup of a profinite group. Apply the continuous surjection to 
 and use compactness to identify its quotient by the closed normal closure. Intersect
 the fixed spaces of all transported local operators to obtain the invariant-space equality.
 (Weil II 4.2.4–4.2.5, p. 220; Stacks Project Proposition 0BQM, unramified extensions.)
-*Needs:* EtaleCohomologyFoundations §F.0 (finite-cover Galois categories and paths), EtaleCohomologyFoundations §F.3a (boundary-trait inertia);
+*Needs:* EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 (finite-cover Galois categories and paths), EtaleCohomologyFoundations §F.3a (boundary-trait inertia);
 SchemeAndStackFoundations §3.2
 (`scheme_riemann_hurwitz`); 2.7 and 4.2–4.4 for the pencil application.
 
@@ -3041,8 +3041,8 @@ isotropic case with `E ≠ 0`, form `F` from `j_*E^⊥`; each `δ_s` is nonzero 
 evaluation onto its Tate line is surjective and identifies the local defect; the two long
 exact sequences give the injection and the surjective boundary. Transport the middle maps through the
 blow-up restriction and Gysin maps of 4.5. (Weil I, §7.1, (7.1.2)–(7.1.5), pp. 299–300; §5.8,
-pp. 292–293.) *Needs:* 4.1, 4.2, 4.4, 4.5, 5.2, 5.3; 3.5; EtaleCohomologyFoundations §§F.2–F.3
-(Leray); EtaleCohomologyFoundations §F.7.
+pp. 292–293.) *Needs:* 4.1, 4.2, 4.4, 4.5, 5.2, 5.3; 3.5; SchemeAndStackFoundations §2.2 (Leray);
+EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3; EtaleCohomologyFoundations §F.7.
 
 **Checks.**
 
@@ -3141,7 +3141,7 @@ across different pencils is not asserted (Weil II 4.2.5 notes that it needs a th
 higher-dimensional bases), and no tame generation statement is made for this branch. *Proof sketch.* Keep the wild quadratic character in the local formula; choose the axis in the generic open of 4.2.7; apply 4.2.6–4.2.8
 to connect critical fibres and compare transported local cycles; take the span of the orbit. (Weil II,
 4.2.3–4.2.8, pp. 220–221.) *Needs:* 2.7, 3.4, 4.2; InverseGaloisAndArithmeticFundamentalGroups §§IG.1.2–IG.1.3;
-EtaleCohomologyFoundations §§F.1–F.2.
+EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7.
 
 **Checks.**
 
@@ -3431,7 +3431,7 @@ and the strict-local stalk formula (0.5); the opposite bound follows from right 
 nearby duality (6.1), over rational coefficients or finite fields; for `Λ = ℤ/ℓ^ν` this is the finite-coefficient
 statement with the conventions of EtaleCohomologyFoundations §F.8. (Illusie 1994, Corollaire 4.5 and its proof, p. 47, which uses the right t-exactness of
 Beilinson–Bernstein–Deligne, 4.4.2; Illusie 2021, §1.1, p. 85, and §6.2, p. 104.) *Needs:* 0.5, 0.7, 6.1, the definition above; EtaleCohomologyFoundations §F.8 (perverse
-t-structures, support and cosupport conditions) and EtaleCohomologyFoundations §§F.2–F.3 (affine Artin vanishing).
+t-structures, support and cosupport conditions) and EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3 (affine Artin vanishing).
 
 **Checks.**
 
@@ -3486,7 +3486,7 @@ argument with stalks. The colimit need not be constructible: the conclusion is a
 unbounded derived category, not membership in the constructible perverse heart. *Proof sketch.* Express the lower bound by
 vanishing of costalk cohomology below the threshold; use the costalk–colimit commutation above (not an assumption
 that `Ri^!` commutes with every colimit); conclude by exactness of filtered colimits of modules. (Caraiani–Scholze,
-§4.6, pp. 60–63.) *Needs:* 6.2; EtaleCohomologyFoundations §§F.1–F.2, EtaleCohomologyFoundations §F.8; EtaleCohomologyFoundations §F.1.
+§4.6, pp. 60–63.) *Needs:* 6.2; EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7, EtaleCohomologyFoundations §F.8; EtaleCohomologyFoundations §F.1.
 
 **Checks.**
 
@@ -3514,7 +3514,7 @@ rational coefficients, a uniformly ℓ-power-torsion integral boundary system va
 rationalization. *Proof sketch.* Apply the preceding criterion to the specified coherent
 diagram on `Y`, using its assumed constructibility, uniform bound and costalk commutation. The boundary triangle may be discarded only after its
 colimit vanishes. (Caraiani–Scholze, §4.6, Theorem 4.6.1 and Lemma 4.6.2, pp. 60–63.) *Needs:*
-the filtered-colimit criterion; 0.2, 0.5, 0.7–0.8, 6.2; EtaleCohomologyFoundations §F.8 and §F.4;
+the filtered-colimit criterion; 0.2, 0.5, 0.7–0.8, 6.2; EtaleCohomologyFoundations §F.8 and §§F.4.0–F.4.6;
 EtaleCohomologyFoundations §F.1 (the common category and coherent diagram).
 
 **Checks.**
@@ -3641,7 +3641,7 @@ quotient. Branch ordering identifies `Λ(e)` with `Λ`, with the sign of the nor
 sections the map `H^0(Ỹ, Λ) → ⊕Λ(e)` is that differential. This is an étale constant-sheaf statement, distinct from the
 coherent normalization and conductor sequence. *Proof sketch.* Check stalks at smooth points and at the two-branch
 nodes, using conservativity of geometric stalks. (Illusie 1991, §2.3, (2.3.1)–(2.3.5), and Lemme 2.4.) *Needs:* the
-construction above; StableReduction Layer 1; EtaleCohomologyFoundations §§F.1–F.2.
+construction above; StableReduction Layer 1; EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7.
 
 **Checks.**
 
@@ -3927,7 +3927,7 @@ The columns lie in `[−d, d]`, so the sequence degenerates at the page `2d + 2`
 *Proof sketch.* Apply the spectral sequence of a filtered complex to 7a.7; compute `E_1` from the graded pieces and proper
 pushforward from the strata; convergence from the bounded filtration and proper base change. (Saito 2003, Corollary 2.2.4
 and its proof, published as Corollary 2.8; Liu–Tian–Xiao–Zhang–Zhu 2022, §5.9, Construction 5.9.1, p. 231, and the proof
-of Lemma 5.9.3, pp. 233–240, for the nonproper form.) *Needs:* 7a.7, 0.6; EtaleCohomologyFoundations §§F.1–F.2;
+of Lemma 5.9.3, pp. 233–240, for the nonproper form.) *Needs:* 7a.7, 0.6; EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7;
 Mathlib `CategoryTheory.Abelian.SpectralObject`, `CategoryTheory.CohomologicalSpectralSequence`, `ModuleCat`.
 
 **Checks.**
@@ -4020,7 +4020,8 @@ surjectivity is a theorem only under the hypotheses of 7b.5, 7b.6 and 7b.8.
 
 *Source.* Weil II, introduction to §3.6, p. 212, and 6.2.9. *Needs:* 0.6; Mathlib `Representation.invariants`,
 `Representation.mem_invariants`, `Representation.trivial`, `LinearMap.codRestrict`; ArithmeticGaloisDuality Layer R02.1
-(continuous coefficients); DerivedModuleAlgebra §1.T.1 (inverse limits); EtaleCohomologyFoundations §§F.1–F.2.
+(continuous coefficients); Tau Ceti's module towers (`TauCeti.ModuleTower`, `TauCeti.ModuleTower.lim`) for inverse limits;
+EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7.
 
 **Checks.**
 
@@ -4045,9 +4046,10 @@ invariants and coinvariants exact on compatible `ℤ/ℓ^n`-systems, with `W = V
 cohomological dimension one: `H^0(ℤ_ℓ(1), W) = V^I`, `H^1(ℤ_ℓ(1), W) = V_I(−1)`, `H^j = 0` for `j ≥ 2`. The two-column spectral
 sequence gives the exact sequence at each finite level; pass to the limit and rationalize under finite
 constructibility. Discrete group cohomology of the underlying abstract group is not this theorem. (Weil II, proof
-of 3.6.1, equations (1)–(5), p. 213; proof of 6.2.9, p. 249.) *Needs:* EtaleCohomologyFoundations §F.3a, 0.8; ArithmeticGaloisDuality Layers R02.1
+of 3.6.1, equations (1)–(5), p. 213; proof of 6.2.9, p. 249.) *Needs:* 0.8; EtaleCohomologyFoundations §F.3a; ArithmeticGaloisDuality Layers R02.1
 (continuous cochains and lattices) and R02.2 (Hochschild–Serre, the case of a quotient of cohomological
-dimension one); DerivedModuleAlgebra §1.T.1 (inverse limits); EtaleCohomologyFoundations §§F.1–F.2.
+dimension one); Tau Ceti's module towers (`TauCeti.ModuleTower`, `TauCeti.ModuleTower.lim`) for inverse limits;
+EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7.
 
 **Checks.**
 
@@ -4075,7 +4077,7 @@ retaining their finite initial covers and congruence towers. Its boundary-stabil
 comparison identifies the full inertia images, including finite wild inertia;
 equivariance identifies their invariants
 and the specialization image. (Weil II §§1.11.1–1.11.3, pp. 184–185; proofs of 3.6.1 and 6.2.9.)
-*Needs:* 0.6–0.8, 3.6, 7b.1; EtaleCohomologyFoundations §§F.0–F.4; SchemeAndStackFoundations §§0.8–0.9, 0.21, 0.23 (quasi-sections, descent, finite
+*Needs:* 0.6–0.8, 3.6, 7b.1; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.3a, F.4.0–F.4.6; SchemeAndStackFoundations §§0.8–0.9, 0.21, 0.23 (quasi-sections, descent, finite
 normalization and universal homeomorphisms); InverseGaloisAndArithmeticFundamentalGroups §IG.1.3 only for the pro-ℓ tower
 of compactified smooth curves with finite étale boundary; ArithmeticGaloisDuality R02.1.
 
@@ -4100,7 +4102,7 @@ the full local monodromy theorem under arithmetic specialization above preserves
 including finite wild inertia, on a small enough parameter open; proper and smooth base change
 transport the cohomology maps. (Weil II, proof of 3.6.1, p. 213, referring to 1.11.1–1.11.3.)
 *Needs:* 7b.1, the full local monodromy theorem of 7b.3; SchemeAndStackFoundations Layer 0, §0.9
-(limits of finitely presented data); EtaleCohomologyFoundations §§F.2–F.3; ArithmeticGaloisDuality
+(limits of finitely presented data); EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3; ArithmeticGaloisDuality
 Layer R02.1.
 
 **Checks.**
@@ -4288,7 +4290,7 @@ arithmetic model of `(X, K)` consists of an integral scheme `A_0` of finite type
   when all scheme, map, complex and realization data agree (proof fields are irrelevant; schemes and isomorphisms are
   data).
 
-*Source.* Weil II §6.2.7 and Définition 6.2.8(a)–(d), p. 248. *Needs:* EtaleCohomologyFoundations §§F.1–F.4;
+*Source.* Weil II §6.2.7 and Définition 6.2.8(a)–(d), p. 248. *Needs:* EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6;
 SchemeAndStackFoundations §0.9 (models and pullback squares).
 
 **Checks.**
@@ -4309,7 +4311,7 @@ point, keeping the section).
 *Source.* Weil II, Définition 6.2.8(a)–(d), p. 248; 6.2.7; proof of 6.2.12, p. 250. *Needs:* Mathlib
 `AlgebraicGeometry.Scheme`, `IsProper`, `IsIntegral`, `LocallyOfFiniteType`, `QuasiCompact`, `IsOpenImmersion`,
 `SmoothOfRelativeDimension`, `IsGenericPoint`, `CategoryTheory.IsPullback`, `HasDerivedCategory.standard`,
-`CategoryTheory.shiftFunctor`; EtaleCohomologyFoundations §§F.1–F.2; SchemeAndStackFoundations Layer 0.
+`CategoryTheory.shiftFunctor`; EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7; SchemeAndStackFoundations Layer 0.
 
 **Checks.**
 
@@ -4330,7 +4332,7 @@ estimates and this duality identity make the pulled-back model pure (Weil II, pr
 to the theory of weights. *Proof sketch.* Spread the incidence diagram, the line and its section along the model;
 apply the generic noncharacteristic hyperplane restriction and the shifted Verdier duality exchanges for smooth and generic-locally-acyclic
 pullback. (Weil II, proof of 6.2.12, p. 250; the duality comparison in the proof of 6.2.11.) *Needs:* the two definitions
-above, the generic noncharacteristic hyperplane restriction, the hyperplane incidence; EtaleCohomologyFoundations §§F.1–F.2, EtaleCohomologyFoundations §F.5 (biduality, exchange with pullback).
+above, the generic noncharacteristic hyperplane restriction, the hyperplane incidence; EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7, EtaleCohomologyFoundations §F.5 (biduality, exchange with pullback).
 
 **Checks.**
 
@@ -4365,8 +4367,8 @@ Théorème 6.2.9 and its proof, pp. 248–249.) *Needs:* 7b.1, 7b.2, 7b.3 (full 
 complement `A = X − Y`, which is affine, `H^i_c(A, K) = 0` for `i ≤ n`. Neither smoothness of `X` nor purity of `K` is assumed. *Proof sketch.* Affine Artin vanishing for constructible sheaves
 (`H^a(A, F) = 0` for `a > dim Supp F`, EtaleCohomologyFoundations §§F.2–F.3) applied to the cohomology sheaves of `DK` gives
 `H^a(A, ℋ^q DK) = 0` for `a + q ≥ −n`, hence `H^{−i}(A, DK) = 0` for `i ≤ n`; duality `H^i_c(A, K)^∨ ≅ H^{−i}(A, DK)` concludes. (Weil II,
-Proposition 6.2.11 and its proof, pp. 249–250; compare 4.1.6.) *Needs:* EtaleCohomologyFoundations §§F.1–F.2, EtaleCohomologyFoundations §F.5;
-EtaleCohomologyFoundations §§F.2–F.3.
+Proposition 6.2.11 and its proof, pp. 249–250; compare 4.1.6.) *Needs:* EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7, EtaleCohomologyFoundations §F.5;
+EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3.
 
 **Checks.**
 
@@ -4380,7 +4382,7 @@ singular ones included, restriction `H^i(X, K) → H^i(Y, K|_Y)` is an isomorphi
 general `Y`, the generic noncharacteristic hyperplane restriction gives `D_Y(K|_Y) = DK|_Y(−1)[−2]`, and the same bound holds on `Y` with `n` replaced by `n − 1`.
 *Proof sketch.* The localization sequence of `A ⊂ X ⊃ Y` and the lemma; the generic noncharacteristic hyperplane restriction for the general section, keeping
 its shifts; the support dimensions drop by one on a general hyperplane. (Weil II, Proposition 6.2.11(i) and the first two
-paragraphs of its proof, pp. 249–250.) *Needs:* the lemma, 7b.7 (generic noncharacteristic hyperplane restriction); EtaleCohomologyFoundations §§F.1–F.2, EtaleCohomologyFoundations §F.5.
+paragraphs of its proof, pp. 249–250.) *Needs:* the lemma, 7b.7 (generic noncharacteristic hyperplane restriction); EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7, EtaleCohomologyFoundations §F.5.
 
 **Checks.**
 
@@ -4396,7 +4398,7 @@ general line `D` and `u ∈ V = D ∩ U`, the images of `π_1(V, u)` and `π_1(U
 relevant `j`, and so do their invariant subspaces. This is an equality of images, not an isomorphism of fundamental groups.
 *Proof sketch.* Choose `U` by generic lissity (EtaleCohomologyFoundations §§F.1–F.2); apply the Bertini theorem 5.1 to the finitely many lisse sheaves
 `R^j f_*q^*K` on `U`; compare images and invariants with the same base points and paths. (Weil II, 6.2.10, formulas
-(6.2.10.1)–(6.2.10.2), p. 249.) *Needs:* the hyperplane incidence (7b.7), 5.1; EtaleCohomologyFoundations §§F.1–F.2; Mathlib
+(6.2.10.1)–(6.2.10.2), p. 249.) *Needs:* the hyperplane incidence (7b.7), 5.1; EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7; Mathlib
 `Representation.invariants`.
 
 **Checks.**
@@ -4419,9 +4421,9 @@ Prove the strict-local comparison used here and naturality in `L`. Changing `σ`
 this last arrow by the corresponding stalk transport; compositions obey the transport
 cocycle and induce the same compatibilities on fibres and cohomology. The kernels of
 individual `λ_{b,σ}` need not be independent of `σ`. (Weil II §§4.3.4–4.3.5, pp. 223–224.)
-*Needs:* EtaleCohomologyFoundations §F.0 (geometric points and paths), EtaleCohomologyFoundations §§F.1–F.4;
+*Needs:* EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 (geometric points and paths), EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7, F.3.0, F.3, F.3a, F.4.0–F.4.6;
 EnhancedDerivedSheaves §§0.1–0.4 (`ClassicalDerived.enhancedCategory`, replacements
-and functor coherence); strict henselization from ModularCurves Layer 4D.
+and functor coherence); strict henselization from ModularCurves Layer 0.9.
 
 **Checks.**
 
@@ -4451,7 +4453,7 @@ torsor extends trivially over `ℙ¹`, with its trivialization at `t`. Apply thi
 axis comparison using 7b.9. (Weil II Proposition 4.3.6 and §§4.3.7–4.3.8, pp. 224–226;
 proof of 6.2.11.) *Needs:* the preceding relative-cohomology construction;
 the hyperplane incidence (7b.7), including its regular-sequence axis comparison for a sufficiently
-general line; 7b.9; EtaleCohomologyFoundations §§F.1–F.4; 5.3 (all-characteristic normal generation).
+general line; 7b.9; EtaleCohomologyFoundations §§F.1, F.2.1–F.2.7, F.3.0, F.3, F.3a, F.4.0–F.4.6; 5.3 (all-characteristic normal generation).
 
 **Checks.**
 

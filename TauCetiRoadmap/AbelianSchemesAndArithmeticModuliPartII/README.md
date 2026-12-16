@@ -2662,7 +2662,7 @@ own double-coset class set; in the commutative genus of R itself this is Pic(R).
 ([LT][LT], §3 and §3.2(15), v1 pp.6,11).
 
 *Needs:* ArithmeticStatisticsPartI, Supporting constructions, “Finiteness of an isogeny class and of unpolarized classes” (rational-orbit quotient); [AdelicAlgebraicGroups,
-AA.1](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#layer-1-adelic-points-of-algebraic-groups).
+Layer 1](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#layer-1-adelic-points-of-algebraic-groups).
 
 ### F4.2 The prime-field p-component reduction
 
@@ -2735,9 +2735,9 @@ group; ArithmeticStatisticsPartI, Supporting constructions, “Finiteness of an 
 [F3](#layer-f3-hondatate-and-lattice-classifications), Prime-field marked and unmarked classification;
 [F4](#layer-f4-adelic-class-sets-and-local-bounds), The prime-field p-component reduction;
 F4, Local semisimple stable-lattice bounds; [AdelicAlgebraicGroups,
-AA.1](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#layer-1-adelic-points-of-algebraic-groups);
+Layer 1](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#layer-1-adelic-points-of-algebraic-groups);
 [AdelicAlgebraicGroups,
-AA.4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#layer-4-approximation-neat-levels-and-hecke-maps);
+Layer 4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#layer-4-approximation-neat-levels-and-hecke-maps);
 ArithmeticStatisticsPartI, Supporting constructions (Tate's theorem over a finite field);
 [F3](#layer-f3-hondatate-and-lattice-classifications), Prime-field p-realization Frobenius polynomial.
 
@@ -2754,7 +2754,7 @@ mixed class set. The d=1 quaternion factor remains its own class set; d=0 omits 
 
 *Needs:* [F4](#layer-f4-adelic-class-sets-and-local-bounds), Adelic class set of the endomorphism
 group; **GeometryOfNumbersAndQuadraticArithmetic**, §2.5; [AdelicAlgebraicGroups,
-AA.4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#layer-4-approximation-neat-levels-and-hecke-maps).
+Layer 4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#layer-4-approximation-neat-levels-and-hecke-maps).
 
 ### F4.7 Conditional rational-orbit bound from local lattices
 
@@ -2792,14 +2792,14 @@ numerical index bound: Mathlib's subgroup index and `Nat.card` assign zero to in
 
 *Needs:* [F4](#layer-f4-adelic-class-sets-and-local-bounds), Adelic class set of the endomorphism
 group; [AdelicAlgebraicGroups,
-AA.4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#layer-4-approximation-neat-levels-and-hecke-maps).
+Layer 4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#layer-4-approximation-neat-levels-and-hecke-maps).
 
 ### F4.8 Coarse prime-field isomorphism count at fixed adelic level
 
 For A₀/F_p of dimension g>0, put m=2g, take D_* and K₀ from the finite-support adelic stabilizer
 theorem above, and suppose h=#(G(Q)\G(A_f)/K₀) is finite. Then the number of F_p-isomorphism
 classes in the isogeny class of A₀ is at most `D_*⁸h≤(2√p)^{8m(m−1)}h`. Class-set finiteness is
-imported from AA.3 with its exact group hypotheses; no numerical bound on h is included.
+imported from AdelicAlgebraicGroups Layer 3 with its exact group hypotheses; no numerical bound on h is included.
 
 ([Lee][Lee], §3.1(5)–(10), PDF pp.4–5; coarse orbit-count adaptation).
 
@@ -2808,7 +2808,7 @@ classification; [F4](#layer-f4-adelic-class-sets-and-local-bounds), Finite-suppo
 in a prime-field isogeny class; [F4](#layer-f4-adelic-class-sets-and-local-bounds), Conditional
 rational-orbit bound from local lattices; [F4](#layer-f4-adelic-class-sets-and-local-bounds),
 Discriminant and ordered-root bounds; [AdelicAlgebraicGroups,
-AA.3](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#layer-3-reduction-and-arithmetic-quotients).
+Layer 3](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#layer-3-reduction-and-arithmetic-quotients).
 
 ### F4.9 Construction requirements
 
@@ -2817,12 +2817,12 @@ induced quotient profiles, rather than the generally smaller intersections M ∩
 local characteristic polynomial as ∏ f_i^n_i with distinct monic irreducibles, put δ_i = v_ℓ
 disc(f_i), ρ_ij = v_ℓ Res(f_i,f_j), and Δ_ℓ = ∑ n_i² δ_i + `2∑_{i<j}` n_i n_j ρ_ij. Bound local
 orbit counts by ℓ^(4Δ_ℓ) and stabilizer indices by ℓ^(4Δ_ℓ), the exponents of LT (13)–(14) and
-(17)–(20); a smaller exponent is not claimed. AA.1 and AA.4 assemble only finitely
+(17)–(20); a smaller exponent is not claimed. AdelicAlgebraicGroups Layers 1 and 4 assemble only finitely
 many nontrivial local conjugators; obtain globally at most D_*⁴ orbits and total stabilizer
 index at most D_*⁴. At p use the prime-field linear-dual centralizer, while keeping F- and
 V-stable integral lattices. Reduced norms give ordinary ideal classes in the CM matrix case and
 narrow classes for the real quaternion case in matrix degree at least two; dimension one and
-zero have their separate cases. AA.3 gives fixed-level class-set finiteness. A quantitative
+zero have their separate cases. AdelicAlgebraicGroups Layer 3 gives fixed-level class-set finiteness. A quantitative
 bound for that class set must be established explicitly before it can enter a uniform counting
 estimate.
 
@@ -2832,7 +2832,7 @@ For P=(X²+p)² the ordinary discriminant is zero but D_*=(4p)^4>0; unequal valu
 
 ### Dependencies
 
-F0–F3 supply Frobenius, the prime-field realization and lattice classification, and ArithmeticStatisticsPartI supplies integral Tate at every prime. GeometryOfNumbersAndQuadraticArithmetic §2.5 supplies invariant factors; the semisimple bounds are proved in this layer. AdelicAlgebraicGroups AA.1,AA.3,AA.4 supplies restricted products, class-set finiteness and approximation. Discriminant, local stabilizer and fixed-level inputs precede rational-orbit counting.
+F0–F3 supply Frobenius, the prime-field realization and lattice classification, and ArithmeticStatisticsPartI supplies integral Tate at every prime. GeometryOfNumbersAndQuadraticArithmetic §2.5 supplies invariant factors; the semisimple bounds are proved in this layer. AdelicAlgebraicGroups Layers 1,3,4 supplies restricted products, class-set finiteness and approximation. Discriminant, local stabilizer and fixed-level inputs precede rational-orbit counting.
 
 ## Layer F5: Polarizations and CM powers
 
@@ -2930,7 +2930,7 @@ separate interfaces; no replacement of a unitary group by an orthogonal group en
   Σ_(k=1)^(g−1)(g−k)log k, with leading coefficient 1/2.
 
 *Needs:* GeometryOfNumbersAndQuadraticArithmetic §§2.7,3.3 for Hermitian carriers and
-weighted genus sums; AdelicAlgebraicGroups AA.1,AA.3; LT §§5.3–5.5, including ramified and
+weighted genus sums; AdelicAlgebraicGroups Layers 1,3; LT §§5.3–5.5, including ramified and
 dyadic local factors and the genus enumeration proof.
 
 ### F5.8 Principal polarizations on CM elliptic powers
@@ -3010,7 +3010,7 @@ Over ℤ[i], the rank-one form has mass 1/4 and one unweighted class. At p=2, tr
 
 ### Dependencies
 
-F0–F4 supply Frobenius, endomorphism orders, local lattice bounds and discriminants. AbelianSchemesAndArithmeticModuli A2,A3,A6.14,A6.18 supplies line bundles, Rosati and finite polarized automorphisms; ClassFieldTheory Layer 13 supplies norm theory; Completed/EffectiveBounds Layer 1 supplies class-number bounds. ImaginaryQuadraticClassNumber H3.6 and Chebotarev Layer 14 supply the density inputs. The unitary mass theorem precedes its CM-polarization transport.
+F0–F4 supply Frobenius, endomorphism orders, local lattice bounds and discriminants. AbelianSchemesAndArithmeticModuli A2,A3,A6.14,A6.18 supplies line bundles, Rosati and finite polarized automorphisms; ClassFieldTheory Layer 13 supplies norm theory; Completed/EffectiveBounds Layer 1 supplies class-number bounds. ImaginaryQuadraticClassNumber §3.6 and Chebotarev Layer 14 supply the density inputs. The unitary mass theorem precedes its CM-polarization transport.
 
 ## Layer F6: Counting isogeny and isomorphism classes
 
@@ -3249,8 +3249,8 @@ supplies differences for a given curve family. B4 constructs the fine full-level
 underlying Jacobian and curve Picard geometry.
 
 For arithmetic groups use **AdelicAlgebraicGroups**:
-AA.1 constructs adelic points and compact open levels, AA.3 supplies reduction
-theory and finite class sets, and AA.4 supplies approximation and level double
+AdelicAlgebraicGroups Layer 1 constructs adelic points and compact open levels, AdelicAlgebraicGroups Layer 3 supplies reduction
+theory and finite class sets, and AdelicAlgebraicGroups Layer 4 supplies approximation and level double
 quotients. F4 specializes these constructions to the units of an endomorphism
 algebra. **GeometryOfNumbersAndQuadraticArithmetic**, §2.5 and §3.3, supplies
 invariant-factor and quadratic genus-mass prerequisites. F4 owns semisimple stable-lattice bounds; F5 owns the unitary CM mass asymptotic. **ClassFieldTheory**,
@@ -3630,7 +3630,7 @@ unit thickenings, formal completion and formal functions; AlgebraicVectorBundles
 finite locally free sheaves, their tensor operations and vector groups;
 DifferentialGeometry Layers 0–1 for forms and exterior differentiation and
 12.1 for existence of smooth Riemannian metrics;
-AdelicAlgebraicGroups AA.1, AA.3 and AA.4 for restricted products, compact
+AdelicAlgebraicGroups Layers 1, 3 and 4 for restricted products, compact
 open levels, class-set finiteness and level double quotients with the group
 hypotheses retained; ReductiveGroupsPartII §RG2.3.7 for Lang's theorem and
 H¹(F_q,H)=1 for smooth connected groups H over F_q, specialized in F5.1 to an

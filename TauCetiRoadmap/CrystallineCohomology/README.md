@@ -32,7 +32,7 @@ The layers are:
 | CR.1 | Crystalline sites, structure sheaves and crystals | PD schemes, the crystalline sites, crystals, F-crystals and isocrystals, PD differentials, quasi-nilpotent connections, crystals ≃ connections |
 | CR.2 | The PD Poincaré lemma and de Rham computations | `Ru_{X/S,*}`, linearization, the PD Poincaré lemma, crystalline cohomology from an embedding, independence of the embedding, the étale crystalline site |
 | CR.DDR.4.1, CR.DDR.4.3–4.4, CR.DDR.5.8–5.10 | Derived de Rham and crystalline cohomology | comparison map, base-linear realization, lci comparison, p-adic comparison |
-| CR.3 | Descent, finiteness, base change and Frobenius | Čech and hypercover descent, derived base change, perfectness, cup products, Künneth, `c₁`, Frobenius, weak Lefschetz, curves and elliptic curves |
+| CR.3 | Descent, finiteness, base change and Frobenius | Čech and hypercover descent, derived base change, perfectness, cup products, Künneth, `c₁`, Frobenius, weak Lefschetz, curves and elliptic curves, the projective-bundle formula |
 | CR.3:Frobenius-isogeny | The Frobenius isogeny | p-power control of inseparable pullback, the rational Frobenius isogeny |
 | CR.4 | Ordinary and relative de Rham–Witt complexes | Dieudonné complexes, saturation, `W_r(M)`, strict completion, the saturated and classical de Rham–Witt complexes, the relative complex, the crystalline comparison, slopes, Nygaard |
 | CR.DDR.4.5, CR.DDR.5.18, CR.DDR.5.20–5.22 | Derived Witt and quasiregular crystalline theory | derived Nygaard filtration, QRSP envelopes, `A_crys`, crystalline Čech complex |
@@ -58,7 +58,8 @@ linearization, the PD Poincaré lemma, the Čech–Alexander and smooth-ambient 
 independence of the embedding, the filtered and smooth-lift comparisons and the formal comparison
 for a proper smooth lift. Čech, Mayer–Vietoris and étale hypercover descent for crystalline
 cohomology, derived base change, perfectness of proper smooth crystalline cohomology, cup
-products, the Künneth formula, the crystalline first Chern class, the Leray spectral sequence,
+products, the Künneth formula, the crystalline first Chern class, the projective-bundle formula,
+the Leray spectral sequence,
 the semilinear Frobenius and its linearization, weak Lefschetz, curves, elliptic curves and the
 torsion surface of Bhatt–Morrow–Scholze §2; the Frobenius isogeny. Dieudonné complexes and their
 morphisms, saturation, décalage `η_p`, the Verschiebung filtration and the finite quotients
@@ -113,10 +114,10 @@ target says so, and are otherwise outside it. Comparisons with étale, prismatic
   and descent on those supplied constructors (§§CR.DDR.6.1–CR.DDR.6.20).
   EnhancedDerivedSheaves supplies the ringed-site enhancement; module completion uses
   DerivedModuleAlgebra and the filtered interfaces use DerivedDeRhamCohomology.
-- **PadicPeriodRings** supplies the completed algebraic closure `C_K` (§2.1), the ordinary
+- **PadicPeriodRings** supplies the completed algebraic closure `C_K` (§1.1), the ordinary
   principal Fontaine envelope and its p-adic completion `A_cris(O_C)` (§§4.1–4.3), and their period
   structures (§5.1). It owns the topological period carriers, invariant functors and fixed-field
-  identities (Layers 5–7). The supplier order is PadicPeriodRings, DerivedDeRhamCohomology, then
+  identities (Layers 3 and 5–7). The supplier order is PadicPeriodRings, DerivedDeRhamCohomology, then
   CrystallineCohomology. DerivedDeRhamCohomology §PD.7 identifies its general envelope at `O_C`
   with the supplied principal envelope; CR.5.5 places the log structure on that shared carrier.
 - **DiamondsAndVStacks** D6.9 owns ring seminormality, subintegral ring maps and the
@@ -397,24 +398,51 @@ In particular the sign remains part of the integral convention at `p=2`.
   `AlgebraicGeometry.Scheme.smallEtaleTopology`, `AlgebraicGeometry.Scheme.IdealSheafData`,
   `AlgebraicGeometry.Proj`, `CategoryTheory.Ind`.
 
-### From Tau Ceti (pinned at `a91d3aafa8cd3e6bc33dfde0d7677ed0f1625039`)
+### From Tau Ceti (pinned at `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`)
 
 - `TauCeti.Associative.dividedPower` and `TauCeti.Associative.dividedPower_eq_dpow` (`xⁿ/n!` in a
   `ℚ`-algebra, agreeing with Mathlib's rational divided powers), `TauCeti.nilpotentExpUnit`
   (the exponential of a nilpotent element), and `TauCeti.teichmuller` (Teichmüller units of a local
   field with finite residue field), from `TauCeti.RingTheory.DividedPowers.Associative`,
-  `TauCeti.RingTheory.Nilpotent.Exp` and `TauCeti.RingTheory.Henselian.Teichmuller`, respectively.
+  `TauCeti.RingTheory.Nilpotent.Exp.Basic` and `TauCeti.RingTheory.Henselian.Teichmuller.Basic`,
+  respectively.
   The last map is defined on residue-field units of any Henselian local ring with finite residue
   field; reduction composed with it is the identity.
 - **Witt completeness and Frobenius.** `TauCeti.RingTheory.WittVector.Complete` supplies
   `WittVector.isAdicComplete_span_p_teichmuller`: for a perfect characteristic-p commutative ring
   `R` complete for `(ϖ)`, `W(R)` is complete for `(p, [ϖ])`. It also supplies
   `TauCeti.WittVector.completeSpace_and_t2Space_adicTopology_span_p_teichmuller` for the corresponding
-  complete Hausdorff adic topology. `TauCeti.RingTheory.WittVector.Frobenius` supplies
+  complete Hausdorff adic topology. `TauCeti.RingTheory.WittVector.Frobenius.Basic` supplies
   `WittVector.frobenius_teichmuller` (`F([r]) = [r]^p` in characteristic p),
   `WittVector.frobeniusEquiv_symm_teichmuller` for perfect `R`, and
   `TauCeti.WittVector.continuous_frobenius` and `continuous_frobeniusEquiv_symm` for the
   `(p, [ϖ])`-adic topology. These inputs are consumed as library results.
+- **Local rings for log regularity** (§CR.5:log-algebra.8 and §CR.5:log-algebra.9).
+  `TauCeti.exists_residueFieldSection` (`TauCeti.RingTheory.LocalRing.CoefficientField`): a
+  complete local ring containing a field has a coefficient field. `MvPowerSeries.eval₂_surjective`
+  (`TauCeti.RingTheory.MvPowerSeries.Evaluation.Basic`): let S be complete and Hausdorff for the
+  I-adic topology, `a₁, …, a_r` generate I, and `φ : R → S` be continuous with `R → S/I` onto;
+  then every element of S is a power series over R evaluated through φ at the `a_i`.
+  `AddSubmonoid.FG.ringKrullDim_addMonoidAlgebra` (`TauCeti.Algebra.MonoidAlgebra.KrullDimension`):
+  over a field, the algebra of a finitely generated submonoid of a torsion-free abelian group has
+  Krull dimension the rank of the group it generates.
+  `TauCeti.ringKrullDim_eq_of_hasGoingDown_of_map_maximalIdeal_eq`
+  (`TauCeti.RingTheory.KrullDimension.Fiber`): a homomorphism of local rings with going down, into a
+  noetherian ring, under which the maximal ideal of the source generates that of the target,
+  preserves Krull dimension. For the colimit of the étale neighbourhoods of a local ring R pointed
+  in a field Ω through a local homomorphism `R → Ω` (the strict henselization when Ω is a separable
+  closure of the residue field): `TauCeti.StrictHenselization.indEtale` (it is ind-étale, for any
+  commutative ring pointed in any commutative ring), `TauCeti.StrictHenselization.isNoetherianRing`
+  (it is noetherian when R is), `TauCeti.StrictHenselization.maximalIdeal_eq_map` (the maximal
+  ideal of R generates its maximal ideal), `TauCeti.StrictHenselization.quotientAlgEquiv` (for an
+  ideal I of R, when Ω is a separable algebraic extension of the residue field of R and an
+  `R/I`-algebra compatibly with R: its quotient by the ideal generated by I is the colimit for `R/I`
+  pointed in Ω) and `TauCeti.StrictHenselization.isRegularLocalRing_iff` (it is regular exactly
+  when R is), from `TauCeti.RingTheory.StrictHenselization.IndEtale`,
+  `TauCeti.RingTheory.StrictHenselization.Noetherian`,
+  `TauCeti.RingTheory.StrictHenselization.MaximalIdeal`,
+  `TauCeti.RingTheory.StrictHenselization.Quotient` and
+  `TauCeti.RingTheory.RegularLocalRing.StrictHenselization`.
 
 ### From TauCetiRoadmap roadmaps
 
@@ -502,7 +530,7 @@ In particular the sign remains part of the integral convention at `p=2`.
   `snRing_seminormal`, `sn_lift` (the reflection property) and `sn_compare` (uniqueness of
   the reflection). All these names are in namespace `DiamondsAndVStacks`; the de Rham–Witt
   applications use these same predicates, carriers and unit.
-- **PadicPeriodRings**: §2.1 (`PadicFieldCompletion`, the completed algebraic closure of a complete
+- **PadicPeriodRings**: §1.1 (`PadicFieldCompletion`, the completed algebraic closure of a complete
   discretely valued mixed-characteristic field with perfect residue field); §§4.1–4.3
   (`periodPDEnvelope`, its ordinary p-adic completion, `θ_cris`, logarithm and functorial maps);
   §5.1 (Frobenius and the compatible period structures). CR.5.5 uses this `A_cris(O_C)` carrier,
@@ -571,9 +599,18 @@ In particular the sign remains part of the integral convention at `p=2`.
   `schemeFrobeniusTwist`, `relativeFrobenius`, their factorization, naturality and arbitrary relative
   base change, independently of the Dieudonné-theory layers. Log Frobenius uses these underlying
   scheme maps and the p-power map on the log monoids.
+- **SchemeAndStackFoundations**, §5.4: `projectiveBundle E` of a locally free sheaf `E` of
+  constant rank, with `O(1)`, the base-change identification `pullback` and the comparison
+  `projectiveBundle_dual_convention` with the quotient convention. CR.3.6 computes the crystalline
+  cohomology of these bundles.
 - **DerivedModuleAlgebra**, §S.1: the spectral sequence of a first-quadrant double
   complex. **SchemeAndStackFoundations**, §§2.1–2.2: `cech_to_cohomology` and
   `leray_spectral_sequence`, for general sites.
+- **SchemeAndStackFoundations**, §0.12: *Scheme.isHenselization_strictLocalRing*, the
+  identification of the étale local ring at a geometric point with the strict henselization of
+  the Zariski local ring. CR.5:log-algebra.8 (*Kato's structure theorem at a point*) and
+  CR.5:log-algebra.9 use it to read log regularity at a geometric point on the Zariski local ring
+  at its image.
 
 ## How to read the build
 
@@ -2353,7 +2390,8 @@ Tags 0FPK, 0FPL, 0FPM; [StacksCoh] §20.25, Tag 01FP.
 
 *Needs:* §CR.2.1 (*Enhanced crystalline direct image and global sections*); DerivedDeRhamCohomology
 §5.8 (*Base-linear ringed-site realization*), §5.8.1 (*Raw lci sheaves and realization*),
-§§1.14–1.15; DerivedModuleAlgebra §§0.2, 1.1, 1.T.1;
+§§1.14–1.15; DerivedModuleAlgebra §§0.2 and 1.1; Tau Ceti's module towers (`TauCeti.ModuleTower`,
+`TauCeti.ComplexTower`);
 EnhancedDerivedSheaves §§0.1–0.3, E1.4 (`ClassicalDerived.enhancedCategory`,
 `ClassicalDerived.replacements`, `ClassicalDerived.tensorHom`, `ClassicalDerived.inverseLimits`,
 `enhancedPullback`, `enhancedPushforward`); SchemeAndStackFoundations §2.18.
@@ -2438,7 +2476,10 @@ reduction of arbitrary rings to `π₀` is not allowed.
 exchanges of completion and derived operations*); DerivedDeRhamCohomology §2.26 (*p-completed
 derived de Rham*); DerivedDeRhamCohomology §2.23 (*Derived base change and Künneth*); §CR.DDR.5.9
 (*The lci crystalline comparison theorem*); DerivedModuleAlgebra §1.1 (*Derived limits of towers*);
-DerivedModuleAlgebra §1.T.1 / *The Milnor sequence for towers of complexes*.
+Tau Ceti's module towers / *The Milnor sequence for towers of complexes*
+(`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim` and
+`TauCeti.ComplexTower.homologyToLim_surjective`).
 
 **Checks.**
 
@@ -2628,9 +2669,10 @@ DerivedDeRhamCohomology (Layer 1); Mathlib.
 
 This layer proves the structural theorems for crystalline cohomology of proper smooth schemes:
 descent along finite affine covers, Mayer–Vietoris and étale hypercovers; derived base change and
-perfectness; cup products, the Künneth formula, the crystalline first Chern class and the Leray
-spectral sequence; the semilinear Frobenius; weak Lefschetz; and computations for curves, elliptic
-curves over finite fields and the crystalline torsion surface of Bhatt–Morrow–Scholze.
+perfectness; cup products, the Künneth formula, the crystalline first Chern class, the
+projective-bundle formula and the Leray spectral sequence; the semilinear Frobenius; weak Lefschetz;
+and computations for curves, elliptic curves over finite fields and the crystalline torsion surface
+of Bhatt–Morrow–Scholze.
 
 ### CR.3.1 Descent
 
@@ -2782,8 +2824,8 @@ A/p^e)=K′⊗^L_(A′)A. The lci generalization of Stacks Remark 60.24.9 is not
 lifts of the divided-power equations are Koszul-regular fails over nonflat PD bases. ([Stacks
 Project](https://stacks.math.columbia.edu), Crystalline Cohomology, §60.24, Remark 60.24.8 (tag
 07MS), Base change map, and Remark 60.24.9 (tag 07MU), Base change isomorphism, conditions (1)–(7)
-and the hints; [Stacks Project](https://stacks.math.columbia.edu), Cohomology on Sites, Cohomology
-on Sites, Remark 07A7 (base change map for a commutative square of ringed topoi).) *Needs:*
+and the hints; [Stacks Project](https://stacks.math.columbia.edu), Cohomology on Sites, Remark
+07A7 (base change map for a commutative square of ringed topoi).) *Needs:*
 *Crystalline cohomology from a finite affine cover: the alternating Čech complex*; *Smooth-lift comparison and PD filtration* (Layer CR.2);
 SchemeAndStackFoundations §4.6 (smooth lifting across nilpotent thickenings);
 *Crystalline cohomology from an embedding* (Layer CR.2); *Differentials of a smooth envelope* (Layer
@@ -3055,7 +3097,7 @@ base-change map of *Derived crystalline base change* is the compatibility of the
 commutative square of ringed topoi (Stacks tag 0H9A). ([Stacks
 Project](https://stacks.math.columbia.edu), Crystalline Cohomology, §60.23, Proposition 60.23.1 (tag
 07LM) and the restriction map (60.23.2.1); §60.21, Proposition 60.21.3 (tag 07LG); [Stacks
-Project](https://stacks.math.columbia.edu), Cohomology on Sites, Cohomology on Sites, Section "Cup
+Project](https://stacks.math.columbia.edu), Cohomology on Sites, Section "Cup
 product" (tag 0FPJ); Lemmas 0FPL (associativity), 0FPM (commutativity) and 0H9A (base change).)
 *Needs:* *Enhanced crystalline direct image and global sections* (Layer CR.2); *Crystalline
 cohomology from an embedding* (Layer CR.2); *Smooth-lift comparison and PD filtration* (Layer CR.2);
@@ -3508,6 +3550,94 @@ SchemeAndStackFoundations Layer 2 (*Proper coherent Serre duality*).
   trace.
 - The ordinary polynomial has det=5 and trace=2; the supersingular polynomial has det=3 and trace=0.
 
+### CR.3.6 Projective bundles
+
+**Crystalline projective-bundle formula.** Let (S,I,γ) be a PD scheme over Z_(p), S₀=V(I), X an
+S₀-scheme on which p is locally nilpotent, E a locally free O_X-module of constant rank r+1 (r≥0),
+π:P=ℙ(E)→X its projective bundle with O_P(1) (SchemeAndStackFoundations §5.4), and
+ξ=c₁(O_P(1))∈H²_crys(P/S) the class of *The crystalline first Chern class and the hyperplane
+class*. Write π_crys:(P/S)_crys→(X/S)_crys for the morphism of crystalline topoi induced by π.
+Products in H^*_crys(P/S), the powers ξ^i among them, are cup products of the ringed topos
+((P/S)_crys,O_(P/S)), natural for the morphisms f_cris of *Morphisms and comparisons of crystalline
+sites*; for S affine they are the products of *Crystalline cup products*. (1) A class in
+H^(2i)_crys(P/S)=H^(2i)((X/S)_crys,Rπ_crys,*O_(P/S)) is a morphism
+O_(X/S)[−2i]→Rπ_crys,*O_(P/S) in the derived category of O_(X/S)-modules; the morphism
+⊕_(i=0)^r O_(X/S)[−2i]→Rπ_crys,*O_(P/S) whose i-th component is ξ^i is an isomorphism. (2)
+Applying Ru_(X/S,*) gives ⊕_(i=0)^r Ru_(X/S,*)O_(X/S)[−2i]≅Rπ_*Ru_(P/S,*)O_(P/S), and for
+every j the map ⊕_(i=0)^r H^(j−2i)_crys(X/S)→H^j_crys(P/S), (x_i)↦Σ_i ξ^i∪π^*x_i, is an
+isomorphism of Γ(S,O_S)-modules. (3) These isomorphisms are compatible with pullback along a
+morphism of PD schemes (S′,I′,γ′)→(S,I,γ) and a morphism g:X′→X over S′₀→S₀, X′ an S′₀-scheme on
+which p is locally nilpotent, for which ℙ(g^*E)=X′×_X P; for a scheme X over a perfect field k of
+characteristic p this covers the reductions from W_(n+1)(k) to W_n(k). (4) Let k be a perfect field
+of characteristic p, W_n=W_n(k) (n≥1) and W(k) with the PD ideal (p). For every k-scheme X, (2) for
+S=Spec W(k) is the isomorphism ⊕_(i=0)^r H^(j−2i)_crys(X/W(k))≅H^j_crys(P/W(k)),
+(x_i)↦Σ_i ξ^i∪π^*x_i, hence also after ⊗_W W[1/p]. If X is proper and smooth over k, then
+ξ∈H²_crys(P/W(k)) is the compatible system of the classes ξ∈H²_crys(P/W_n), and
+⊕_(i=0)^r RΓ_crys(X/W(k))[−2i]≅RΓ_crys(P/W(k)) is an isomorphism of perfect complexes of
+W(k)-modules whose reduction modulo p^n is that of (2) for S=Spec W_n. The bundle of rank-one
+quotients of E is ℙ(E^∨), so the statement covers
+both conventions for projective bundles.
+
+*Hypotheses.* (S,I,γ) is a PD scheme over Z_(p), S₀=V(I), and X is an S₀-scheme on which p is
+locally nilpotent; E is locally free of constant rank r+1≥1. In (3), (S′,I′,γ′)→(S,I,γ) is a
+morphism of PD schemes, X′ is an S′₀-scheme on which p is locally nilpotent and g:X′→X lies over
+S′₀→S₀. In (4), k is a perfect field of characteristic p, W_n(k) and W(k) carry the PD ideal (p),
+X is a k-scheme, and X is proper and smooth over k for the compatible system and perfectness.
+
+The API:
+
+- ⊕_(i=0)^r H^(j−2i)_crys(X/S)≅H^j_crys(P/S), (x_i)↦Σ_i ξ^i∪π^*x_i, for every j, among them
+  S=Spec W(k) for a perfect field k, and the same after ⊗_W W(k)[1/p].
+- The isomorphisms commute with pullback along morphisms of PD schemes S′→S and g:X′→X over them,
+  among them the reductions from W_(n+1)(k) to W_n(k).
+- For S=Spec W_n(k) with k perfect, E=O_X^(r+1) and P=ℙ^r×X, ξ is the pullback of the hyperplane
+  class h, and H^*_crys(P/W_n) is the free H^*_crys(X/W_n)-module on 1,ξ,…,ξ^r with ξ^(r+1)=0.
+
+*Proof sketch.* Whether the morphism of (1) is an isomorphism is local on the crystalline site. On
+an object (U,T,δ) with U affine and E|_U free, P_U=ℙ^r_U, and R^qπ_crys,*O_(P/S) is the sheaf
+associated with (U,T,δ)↦H^q_crys(ℙ^r_U/T), the crystalline cohomology of ℙ^r_U over the PD scheme
+(T,J_T,δ), J_T the ideal of U in T: an object of Cris(P/S) with a morphism to (U,T,δ) over π is an
+object of Cris(P_U/T), so the localisation of (P/S)_crys over (U,T,δ) is (P_U/T)_crys, with the same
+structure sheaf. This identification is part of this target; *Morphisms and comparisons of crystalline
+sites* (Layer CR.1) states the localisation only for open subschemes. T, a thickening of the affine
+U, is affine, and p is locally nilpotent on T, so p is nilpotent on T; since
+ℙ^r_T is a smooth lift of ℙ^r_U over T, *Smooth-lift comparison and PD filtration* (Layer CR.2) identifies RΓ_crys(ℙ^r_U/T)
+with RΓ(ℙ^r_T,Ω^•_(ℙ^r_T/T)), whose cohomology is free over Γ(T,O_T) on the powers 1,h,…,h^r of
+the de Rham first Chern class h of O(1) and zero in odd degrees (the de Rham cohomology of
+projective space over any ring in (a) of *Proper smooth tests and a crystalline torsion
+surface*); by (4) and (5) of *The crystalline first Chern class and the hyperplane class*, ξ
+restricts to h. Applying RΓ((X/S)_crys,−), with RΓ((X/S)_crys,Rπ_crys,*O_(P/S))=RΓ_crys(P/S),
+gives (2). (3) follows from the naturality of c₁ and of cup products for pullback along the
+morphisms f_cris of *Morphisms and comparisons of crystalline sites*, the projection ℙ(g^*E)→P
+pulling O_P(1) back to O_(ℙ(g^*E))(1). In (4), the isomorphism is (2) for S=Spec W(k). For X proper and
+smooth, P is proper and smooth over k, so ξ is the compatible system by (6) of *The crystalline
+first Chern class and the hyperplane class*; both sides are perfect complexes over W(k) whose
+reductions modulo p^n are the complexes of (2) for S=Spec W_n(k) (*Proper smooth crystalline
+perfectness and reductions* (3)), and by (3) for Spec W_n(k)→Spec W(k) the reduction of the
+isomorphism is that of (2) over W_n(k). ([Gros,
+*Classes de Chern et classes de cycles en cohomologie de Hodge–Witt
+logarithmique*](http://www.numdam.org/item/MSMF_1985_2_21__1_0.pdf), Chapitre I, (5.1.3)–(5.1.4),
+printed pp. 23–24 (PDF pages 24–25), quoting Berthelot–Illusie for the isomorphism (1); Chapitre
+III, (2.1.2), printed p. 65, the decomposition (2), there for the projective bundle of the dual of a
+locally free module of rank r+1, printed p. 66; Gros takes X smooth over k throughout.)
+*Needs:* *The crystalline first Chern class and the hyperplane class* and *Crystalline cup products* (CR.3.3);
+*Proper smooth crystalline perfectness and reductions* (CR.3.2); *Proper smooth tests and a
+crystalline torsion surface* (CR.3.5); *Smooth-lift comparison and PD filtration* (Layer CR.2);
+*Morphisms and comparisons of crystalline sites* (Layer CR.1); EnhancedDerivedSheaves Layer E1
+(derived pushforward); SchemeAndStackFoundations §5.4 (`projectiveBundle`).
+
+**Checks.**
+
+- For S=Spec W_n(k), X=Spec k and E=k^(r+1), P=ℙ^r_k and (2) is
+  H^*_crys(ℙ^r_k/W_n)=⊕_(i=0)^r W_n·h^i, the computation of (a) of *Proper smooth tests and a
+  crystalline torsion surface*.
+- For S=Spec W_1(k) and X smooth over k, crystalline cohomology over W_1=k is de Rham cohomology
+  and ξ is the de Rham class c₁^dR(O_P(1)); (2) is the de Rham projective-bundle formula
+  H^j_dR(P/k)≅⊕_(i=0)^r H^(j−2i)_dR(X/k)·c₁^dR(O_P(1))^i.
+- For a geometrically connected smooth proper curve C of genus g over k and E of rank two, (4)
+  and (b) of *Proper smooth tests and a crystalline torsion surface* give H^*_crys(P/W(k)) free of
+  ranks 1, 2g, 2, 2g, 1; the term ξ·H⁰ in degree 2 is what a formula with π^* alone would miss.
+
 ### Examples
 
 - For an elliptic curve `E/𝔽_p` with `a = p + 1 − #E(𝔽_p)`, crystalline Frobenius on
@@ -3523,7 +3653,8 @@ AdicSpacesPartIII (F0.6); TauCetiRoadmap JacobianChallenge (Layer B, Layer C); D
 (§S.1); SchemeAndStackFoundations (§§2.1–2.2, `cech_to_cohomology`, `leray_spectral_sequence`);
 TauCetiRoadmap EllipticCurves (Layer 3); EtaleCohomologyFoundations (§F.7,
 `VanishingCycles.etaleWeakLefschetz`; §§F.4.1–F.4.4, normalized adic realization and derived
-reduction); SchemeAndStackFoundations (§2.15, `hochschildSerre_galois_covering`); Mathlib.
+reduction); SchemeAndStackFoundations (§2.15, `hochschildSerre_galois_covering`);
+SchemeAndStackFoundations (§5.4, `projectiveBundle`); Mathlib.
 
 ## Layer CR.3:Frobenius-isogeny: The Frobenius isogeny
 
@@ -7505,7 +7636,7 @@ Frobenius and linearization* (Layer CR.3); *Finite étale crystalline transfer a
 EnhancedDerivedSheaves Layer E1 (*Derived sheaf tensor*); *Witt schemes on locally p-nilpotent schemes*
 (CR.4.6); *Finite and infinite crystalline de Rham–Witt comparison*
 (Layer CR.4); SchemeAndStackFoundations §2.7 (`supportedSubsheaf`,
-`localCohomologySheaf`, `rHZ_adjunction`, `supports_localization_triangle`); Layer 2
+`localCohomologySheaf`, `rHZ_adjunction`, `supports_localization_triangle`); SchemeAndStackFoundations Layer 2
 (*Coherent Grothendieck duality*, from which this target constructs the supported
 closed-immersion comparison; *Tor-independent base change for quasi-coherent complexes*).
 
@@ -7603,7 +7734,9 @@ associated and inverse-image log structures, characteristic monoids and charts; 
 integral, Kummer and vertical morphisms and log fibre products; log smoothness and Kato's chart
 criterion; divisorial log structures, log regularity and the logarithmic Abhyankar lemma; integral
 quasi-coherent log schemes after Beilinson and Binda–Kato–Vezzani; valuation log structures and
-semistable formal charts.
+semistable formal charts; cancellation for log étale morphisms; Kato's structure theorem for the
+completed local rings of log regular schemes, log regularity read on a chart and its generization,
+and Kato's Tor-independence of log regular charts.
 
 ### CR.5:log-algebra.1 Prelog rings, log structures and charts
 
@@ -8445,6 +8578,308 @@ O_K-schemes*).
 - Changing a local chart by multiplying a parameter by a unit preserves the associated log
   structure.
 
+### CR.5:log-algebra.7 Cancellation for log étale morphisms
+
+**Log étale cancellation.** Let `g : X → Y` and `h : Y → S` be morphisms of fine log schemes,
+locally of finite presentation. If h and `h∘g` are log étale (*Log smooth morphisms*), then g is
+log étale. More precisely, take a test diagram for g: an exact closed immersion `T₀ → T` of fine
+log schemes defined by a square-zero ideal, with `a : T₀ → X` and `b : T → Y` such that
+`g∘a = b|_{T₀}`. A morphism `c : T → X` with `c|_{T₀} = a` satisfies `g∘c = b` exactly when it
+satisfies `h∘g∘c = h∘b`, and the same holds over every étale `T′ → T`, with `T′₀ = T′ ×_T T₀`. So
+the lifts for g of this diagram are the lifts for `h∘g` of the diagram `(a, h∘b)`; they exist
+étale locally on T and are unique.
+
+*Proof sketch.* If `g∘c = b` then `h∘g∘c = h∘b`. Conversely, if `h∘g∘c = h∘b`, then `g∘c` and b
+both restrict to `g∘a` on T₀ and both compose with h to `h∘b`, so they are two lifts for h of the
+test diagram `(g∘a, h∘b)`; lifts for the log étale h are unique, so `g∘c = b`. Restriction along
+an étale `T′ → T` turns a test diagram into a test diagram, so the same argument applies over T′,
+and the étale-local existence and the uniqueness of lifts for `h∘g` give those for g.
+([Illusie, *An overview of the work of K. Fujiwara, K. Kato, and C. Nakayama on logarithmic étale
+cohomology*](https://www.numdam.org/item/AST_2002__279__271_0/), §1.5, p.274.)
+
+*Needs:* §CR.5:log-algebra.3 (*Log smooth morphisms*).
+
+**Checks.**
+
+- Let S be a fine log scheme with a chart `ℕ → M_S`, let n, m ≥ 1 with nm invertible on S, let
+  `h : Y → S` be the root cover of exponent n and `g : X → Y` the root cover of exponent m
+  (*Kummer étale morphisms*). Then `h∘g` is the root cover of exponent nm, h and `h∘g` are log
+  étale, and cancellation makes g log étale, as the root-cover criterion does directly since m is
+  invertible.
+- Over a field k with trivial log structures, let h be the structure map `𝔸¹_k → Spec k` and g
+  the origin `Spec k → 𝔸¹_k`, so that `h∘g` is the identity. For `T₀ = Spec k → T =
+  Spec k[ε]/(ε²)`, a the identity and b given by `x ↦ ε`, no c satisfies `g∘c = b`, so g is not
+  log étale; h is strict and smooth, hence log smooth, but the different lifts `x ↦ λε` (λ ∈ k)
+  of the origin show that it is not log étale. Log étaleness of h cannot be weakened to log
+  smoothness.
+
+### CR.5:log-algebra.8 Completed local rings of log regular schemes
+
+**Kato's structure theorem.** Let (X, M) be an fs log scheme with X locally noetherian and x̄ a
+geometric point of X at which (X, M) is log regular (*Log regular schemes*). Let `A = O_{X,x̄}` be
+the strict local ring, k its residue field, Â its completion, `I = I_x̄` the ideal of *Log regular
+schemes*, `P = M̄_x̄`, and `c : P → M_x̄` a homomorphism whose composite with `M_x̄ → M̄_x̄` is the
+identity; put `β = α∘c : P → (A, ×)`. Let `n = dim A/I`, so that `dim A = n + rank P^gp`, and let
+`t₁, …, t_n ∈ A` lift a regular system of parameters of the regular local ring A/I. For a ring R
+let `R[[P]][[T₁, …, T_n]]` be the ring of formal sums `Σ r_{q,a} e^q T^a` over `q ∈ P` and
+`a ∈ ℕ^n`, with `e^q e^{q′} = e^{q+q′}`. Then:
+
+- P is fine, saturated and sharp; homomorphisms c as above exist; I is generated by
+  `β(P ∖ {0})`; and the maximal ideal of A is generated by `β(P ∖ {0})` and `t₁, …, t_n`.
+- If Â contains a field, it has a coefficient field (a subfield mapped isomorphically onto k),
+  and for every coefficient field the homomorphism `k[[P]][[T₁, …, T_n]] → Â` that identifies k
+  with this field and sends `e^q` to `β(q)` and `T_i` to `t_i` is an isomorphism.
+- If Â contains no field, then k has characteristic p > 0, and there are a Cohen ring `C(k)` of k
+  (a complete discrete valuation ring with maximal ideal `p·C(k)` and residue field k) and a local
+  homomorphism `λ : C(k) → Â` inducing the identity of k such that the homomorphism
+  `ψ : C(k)[[P]][[T₁, …, T_n]] → Â` extending λ by `e^q ↦ β(q)` and `T_i ↦ t_i` is surjective,
+  its kernel contains an element θ with `θ ≡ p` modulo the ideal generated by the `e^q` (q ≠ 0)
+  and the `T_i`, and every such element of the kernel generates it; so
+  `Â ≅ C(k)[[P]][[T₁, …, T_n]]/(θ)`.
+
+*Proof sketch.* P is fine and saturated (*Log charts*, *Saturated monoids*) and sharp
+(*Characteristic monoids*). An element of `P^gp` with a positive multiple equal to 0 lies in P
+together with its negative, so `P^gp` is free of finite rank; a splitting of `M_x̄^gp → P^gp`
+(*Characteristic monoids*) maps P into `M_x̄`, which is the preimage of P because `M_x̄` is
+integral, and gives c. Every element of `M_x̄` is `c(q)` times a unit and is a unit exactly when
+q = 0, so I is generated by `β(P ∖ {0})`, and the `t_i` generate the maximal ideal of A/I. For
+each N only finitely many q ∈ P lie outside `N·(P ∖ {0})`, so the displayed homomorphisms are
+defined on formal sums. Given a coefficient field, or a homomorphism λ, the homomorphism is
+surjective: its source is complete, it induces the identity on residue fields, and the images of
+the `e^q` (q ≠ 0) and the `T_i` generate the maximal ideal of the complete ring Â. In the first
+case its source is a domain (P embeds into some `ℕ^m` through integral generators of its dual
+cone), the completion of the local ring of `k[P][T₁, …, T_n]` at its monomial maximal ideal, of
+dimension `rank P^gp + n = dim Â`; a nonzero ideal of a noetherian local domain has a quotient of
+smaller dimension, so the kernel is zero. A coefficient field exists by Tau Ceti
+`TauCeti.exists_residueFieldSection`. The existence of λ (Cohen's structure theorem in mixed
+characteristic) and the description of the kernel of ψ are not derived here and are part of this
+target (Kato, *Toric singularities*, (3.2); Illusie, *Log régularité, actions très modérées*, Exposé
+VI, §1.6; Abramovich–Temkin, *Torification of diagonalizable group actions on toroidal schemes*,
+Lemma 2.3.9).
+
+*Needs:* §CR.5:log-algebra.1 (*Characteristic monoids*, *Integral monoids*, *Saturated monoids*,
+*Log charts*); §CR.5:log-algebra.4 (*Log regular schemes*); Tau Ceti
+`TauCeti.exists_residueFieldSection`, `AddSubmonoid.FG.ringKrullDim_addMonoidAlgebra`; Mathlib
+`IsRegularLocalRing`, `AdicCompletion`, `ringKrullDim`.
+
+**Checks.**
+
+- For the trivial log structure, P = 0 and I = 0, and the statement is Cohen's structure theorem
+  for the regular local ring A. For A the strict henselization of `ℤ_(p)` (n = 1, `t₁ = p`), Â
+  contains no field, `θ = p − T₁` lies in the kernel, and `Â ≅ C(k)[[T₁]]/(p − T₁) ≅ C(k)`.
+- For `Spec ℤ_(p)` with the log structure of `ℕ → ℤ_(p)`, `1 ↦ p`, at a geometric point over the
+  closed point: P = ℕ, n = 0 (A/pA is the field k), `ψ(e¹) = p`, and the kernel is generated by
+  `θ = p − e¹`. The element p itself is not in the kernel, so θ is congruent, not equal, to p.
+- Over a separably closed field k with the divisorial log structure of `xy = 0` on `𝔸²_k`: at the
+  origin P = ℕ², n = 0 and `Â = k[[x, y]] = k[[ℕ²]]`; at a k-point `(a, 0)` with a ≠ 0, P = ℕ
+  (the branch `y = 0`), n = 1, `t₁ = x − a` and `Â ≅ k[[ℕ]][[T₁]]`.
+- Over a separably closed field k, for `P = ⟨(2,0), (1,1), (0,2)⟩` and `Spec k[P]` with the log
+  structure of its chart, at the vertex: n = 0 and `Â ≅ k[[P]] ≅ k[[u, v, w]]/(uw − v²)`, of
+  dimension 2 = rank P^gp but of embedding dimension 3. The factor `k[[P]]` cannot be replaced by
+  a power series ring in rank P^gp variables.
+
+**Kato's structure theorem at a point.** Let (X, M) be an fs log scheme with X locally noetherian,
+x a point of X and x̄ a geometric point over x such that (X, M) is log regular at x (*Log regular
+schemes*, a condition read at x̄). Assume that M has a chart on a Zariski open neighbourhood of x:
+an open subscheme U of X containing x and a chart `Q → Γ(U, M)` of `M|_U` by a fine monoid Q
+(*Log charts*). Let `A = O_{X,x}` be the local ring of X at x, `k = k(x)` its residue field, which
+need not be separably closed, Â its completion, and `F_x` the face of those q ∈ Q whose image
+α(q) is a unit of A. Let `M_x` be the colimit of the `Γ(V, M)` over the open neighbourhoods V of x
+in X, with `α : M_x → A`; by the unit condition of *Étale log structures* on each V, the units of
+`M_x` are the elements with image in `A^×`, α identifies them with `A^×`, and `M̄_x = M_x/A^×`.
+Then:
+
+- The maps `Q → M̄_x → M̄_x̄` induce isomorphisms `Q/F_x ≅ M̄_x ≅ M̄_x̄`.
+- Put `P = M̄_x`. Then P is fine, saturated and sharp; there are homomorphisms `c : P → M_x`
+  whose composite with `M_x → M̄_x` is the identity; for such c put `β = α∘c : P → (A, ×)`. The
+  ideal I of A generated by the α(m), m a non-unit of `M_x`, is generated by `β(P ∖ {0})`; A/I is
+  regular and, with `n = dim A/I`, `dim A = n + rank P^gp`; and for `t₁, …, t_n ∈ A` lifting a
+  regular system of parameters of A/I, the maximal ideal of A is generated by `β(P ∖ {0})` and
+  `t₁, …, t_n`.
+- If Â contains a field, it has a coefficient field, and for every coefficient field the
+  homomorphism `k[[P]][[T₁, …, T_n]] → Â` that identifies k with this field and sends `e^q` to
+  `β(q)` and `T_i` to `t_i` is an isomorphism.
+- If Â contains no field, then k has characteristic p > 0, and there are a Cohen ring `C(k)` of k
+  and a local homomorphism `λ : C(k) → Â` inducing the identity of k such that the homomorphism
+  `ψ : C(k)[[P]][[T₁, …, T_n]] → Â` extending λ by `e^q ↦ β(q)` and `T_i ↦ t_i` is surjective,
+  its kernel contains an element θ with `θ ≡ p` modulo the ideal generated by the `e^q` (q ≠ 0)
+  and the `T_i`, and every such element of the kernel generates it; so
+  `Â ≅ C(k)[[P]][[T₁, …, T_n]]/(θ)`.
+
+*Proof sketch.* The strict local ring `O_{X,x̄}` is a local A-algebra, so α(q) is a unit of A
+exactly when it is one of `O_{X,x̄}`, and *Log charts* gives `M̄_x̄ = Q/F_x`; as Q maps onto `M̄_x̄`
+through `M̄_x`, the map `M̄_x → M̄_x̄` is surjective. It is injective for every integral log
+structure: if m, m′ ∈ Γ(V, M) have the same image in `M̄_x̄`, the image of `m′m⁻¹ ∈ Γ(V, M^gp)` in
+`M̄^gp` vanishes on an étale neighbourhood of x̄, hence on its image V′, an open neighbourhood of x
+over which that neighbourhood is an étale covering; as `O_X^×` is the kernel of `M^gp → M̄^gp`
+(*Characteristic monoids*, *Integral monoids*), `m′ = u·m` with `u ∈ Γ(V′, O_X^×)`. So `P ≅ M̄_x̄`
+is fine, saturated and sharp, as in *Kato's structure theorem*. The monoid `M_x`, a filtered colimit
+of the integral monoids `Γ(V, M)`, is integral with units `A^×`, so a splitting of `M_x^gp → P^gp`
+gives c as there, every element of `M_x` is c(q) times a unit, a unit exactly when q = 0, and I is
+generated by `β(P ∖ {0})`. Composed with `M_x → M_x̄`, c lifts the isomorphism `M̄_x ≅ M̄_x̄`, so
+the ideal `I_x̄` of *Log regular schemes* is `I·O_{X,x̄}`. By SchemeAndStackFoundations §0.12,
+`O_{X,x̄}` is the strict henselization of A, so `O_{X,x̄}/I_x̄` is that of A/I; a noetherian local
+ring and its strict henselization are regular together and have the same dimension (the extension is
+flat, so it has going down, and the maximal ideal of the base generates that of the strict
+henselization). So log regularity at x̄ says that A/I is regular and `dim A = dim A/I + rank P^gp`,
+and the `t_i` with `β(P ∖ {0})` generate the maximal ideal of A. The rest of the proof of *Kato's
+structure theorem* uses only these facts about A, never that the residue field is separably closed,
+and applies here: a coefficient field exists (Tau Ceti `TauCeti.exists_residueFieldSection`); each
+coefficient field, and each λ, gives a surjection by applying Tau Ceti
+`MvPowerSeries.eval₂_surjective` to the images of a finite generating set of `P` and the `t_i` (with
+the coefficient ring discrete and `Â` given its maximal-ideal topology), then factoring this
+evaluation through the displayed monoid power-series map; and in the equal-characteristic case its
+source is a noetherian local domain of dimension `rank P^gp + n = dim Â`, so the kernel is zero for
+every coefficient field. The existence of λ and the description of the kernel of ψ are not derived
+here and are part of this target; Abramovich–Temkin state this description for a local ring with
+arbitrary residue field and a homomorphism from a sharp fs monoid into it that sends the non-zero
+elements into the maximal ideal and satisfies the regularity and dimension conditions above (Kato,
+*Toric singularities*, (3.2); Abramovich–Temkin, *Torification of diagonalizable group actions on
+toroidal schemes*, Lemma 2.3.9).
+
+*Needs:* §CR.5:log-algebra.1 (*Étale log structures*, *Characteristic monoids*, *Integral monoids*,
+*Saturated monoids*, *Log charts*); §CR.5:log-algebra.4 (*Log regular schemes*);
+SchemeAndStackFoundations §0.12; Tau Ceti `TauCeti.StrictHenselization.indEtale`,
+`TauCeti.StrictHenselization.isNoetherianRing`, `TauCeti.StrictHenselization.maximalIdeal_eq_map`,
+`TauCeti.StrictHenselization.quotientAlgEquiv`,
+`TauCeti.StrictHenselization.isRegularLocalRing_iff`,
+`TauCeti.ringKrullDim_eq_of_hasGoingDown_of_map_maximalIdeal_eq`,
+`TauCeti.exists_residueFieldSection`, `MvPowerSeries.eval₂_surjective`,
+`AddSubmonoid.FG.ringKrullDim_addMonoidAlgebra`; Mathlib
+`AlgebraicGeometry.UniversallyOpen.of_flat`, `Algebra.HasGoingDown.of_flat`, `IsRegularLocalRing`,
+`AdicCompletion`, `ringKrullDim`.
+
+**Checks.**
+
+- On `X = Spec ℚ[x, y]` with the log structure of the chart `ℕ² → ℚ[x, y]`, `e₁ ↦ x`, `e₂ ↦ y`, a
+  chart on X itself, at the origin: no `e_i` maps to a unit, so `M̄ = ℕ²` at the origin and at a
+  geometric point over it, `I = (x, y)`, n = 0 and `dim A = 2 = 0 + 2`. A coefficient field of
+  `Â = ℚ[[x, y]]` contains ℚ and maps isomorphically onto `k = ℚ`, so it is ℚ, and *Kato's
+  structure theorem at a point* gives `ℚ[[ℕ²]] ≅ ℚ[[x, y]]`, `e^{(a,b)} ↦ x^a y^b`. *Kato's
+  structure theorem* at a geometric point over the origin describes the completion of the strict
+  local ring, `ℚ̄[[ℕ²]] ≅ ℚ̄[[x, y]]` with ℚ̄ an algebraic closure of ℚ: the two rings have the
+  residue fields ℚ and ℚ̄.
+- For `Spec ℤ_(p)` with the chart `ℕ → ℤ_(p)`, `1 ↦ p`, at the closed point: `k = 𝔽_p`, P = ℕ,
+  n = 0, `C(𝔽_p) = ℤ_p = Â` with λ the identity, and `θ = p − e¹` generates the kernel of
+  `ψ : ℤ_p[[ℕ]] → ℤ_p`, `e¹ ↦ p`. At a geometric point over it, *Kato's structure theorem* gives
+  `C(k̄)[[ℕ]]/(p − e¹) ≅ C(k̄)` instead, with residue field an algebraic closure k̄ of `𝔽_p`.
+- For `X = Spec 𝔽_p[s, t]` with the chart `ℕ → 𝔽_p[s, t]`, `1 ↦ t`, at the generic point of
+  `t = 0`: `A = 𝔽_p[s, t]_{(t)}`, `k = 𝔽_p(s)`, P = ℕ, n = 0 and `Â = 𝔽_p(s)[[t]]`. The subfields
+  `𝔽_p(s)` and `𝔽_p(s + t)` of Â are two different coefficient fields (the only element of the
+  second that reduces to s modulo t is `s + t`), and each gives an isomorphism `k[[ℕ]] → Â`,
+  `e¹ ↦ t`.
+- The chart on a Zariski neighbourhood cannot be dropped. On `X = 𝔸²_ℚ` let C be the nodal cubic
+  `f = y² − x²(x + 1) = 0`, `j : U → X` its complement and `M = O_X ∩ j_*O_U^×`. Away from the
+  origin o the curve C is smooth; near a point over o of an étale neighbourhood on which `1 + x`
+  has a square root s with `s(o) = 1`, C is the strict normal crossings divisor
+  `(y − sx)(y + sx) = 0`. So M is étale locally the log structure of *Divisorial log structures*:
+  it is fs, and log regular at o, with `M̄_ō = ℕ²` at a geometric point ō over o, `I_ō` the maximal
+  ideal and `2 = 0 + 2`. The polynomial f is prime in the factorial ring `A = ℚ[x, y]_{(x, y)}`, so
+  the elements of A invertible off C are the unit multiples of the powers of f, `M̄_o = ℕ`, and
+  `M̄_o → M̄_ō` is the diagonal `ℕ → ℕ²`, not onto: M has no chart on a Zariski neighbourhood of o.
+  With `P = M̄_o` the conclusions fail: `I = fA` with `f ∈ (x, y)²`, so A/I is not regular, and
+  `(x, y)` is not generated by f and one further element.
+
+### CR.5:log-algebra.9 Log regularity on a chart and its generization
+
+**Log regularity read on a chart.** Let (X, M) be an fs log scheme with X locally noetherian,
+`V → X` étale, `P → Γ(V, M)` a chart of `M|_V` by a fine monoid P, y a point of V and `F_y` the
+face of those p ∈ P whose image α(p) is invertible at y. Then (X, M) is log regular at the image
+of y exactly when `O_{V,y}/(P ∖ F_y)O_{V,y}` is regular and
+`dim O_{V,y} = dim O_{V,y}/(P ∖ F_y)O_{V,y} + rank(P^gp/F_y^gp)`; here `(P ∖ F_y)O_{V,y}` is the
+ideal generated by the α(p) with p ∉ F_y.
+
+*Proof sketch.* By *Log charts*, `M̄_ȳ = P/F_y` at a geometric point ȳ over y, every element of
+`M_ȳ` is the image of an element of P times a unit, and it is a unit exactly when that element
+lies in `F_y`; so `I_ȳ` is generated by the image of `P ∖ F_y`, and the rank in *Log regular
+schemes* is `rank(P^gp/F_y^gp)`. The stalk `O_{V,ȳ}` is the strict henselization of `O_{V,y}`
+(SchemeAndStackFoundations §0.12), a flat local noetherian extension whose maximal ideal is
+generated by that of `O_{V,y}` and which commutes with quotients. So `O_{V,ȳ}/I_ȳ` is regular
+exactly when `O_{V,y}/(P ∖ F_y)O_{V,y}` is, and the strict henselization keeps the dimension of each
+of the two local rings (Tau Ceti `TauCeti.ringKrullDim_eq_of_hasGoingDown_of_map_maximalIdeal_eq`, a
+flat extension having going down).
+
+**Generization of log regularity.** Let A be a noetherian local ring with closed point x,
+`X = Spec A`, and M an fs log structure on X that has a chart by a fine monoid over some étale
+`V → X` whose image contains x. If (X, M) is log regular at x, then it is log regular at every
+point of X.
+
+*Proof sketch.* Choose a point v of V over x. As `A → O_{V,v}` is flat and local, every point of
+X is the image of a point of `Spec O_{V,v}`, whose strict local rings and log stalks are those of
+X; so assume that the chart `P → M` is defined on X. With `F = F_x`, the localization
+`P_F = P + (−F)` is again a chart, `P_F/P_F^× = P/F = M̄_x̄` is fs and sharp, so `P_F^gp/P_F^×` is
+free and `P_F ≅ P_F^× ⊕ Q` with `Q ≅ M̄_x̄`; then `Q → A` is a chart sending `Q ∖ {0}` into the
+maximal ideal of A. By the chart criterion at x, `A/(Q ∖ {0})A` is regular and
+`dim A = dim A/(Q ∖ {0})A + rank Q^gp`: these are the hypotheses of Abramovich–Temkin's
+generization theorem for `Spec A → Spec ℤ[Q]`. Its conclusion, that the log structure of this
+chart is log regular at every point y in their sense (the log stratum through y, cut out near y
+by the image of `Q ∖ F_y`, is regular at y, and `dim A_y` is its rank plus the dimension of the
+stratum at y), is the chart criterion at every y. Kato states this generization as (7.1);
+Abramovich–Temkin give a complete proof from the completed local presentation of
+§CR.5:log-algebra.8 (their Lemma 2.3.9). That proof is not reproduced here and is part of this
+target. (Kato, *Toric singularities*, (7.1); Abramovich–Temkin, *Torification of diagonalizable
+group actions on toroidal schemes*, Theorem 2.3.11.)
+
+*Needs:* §CR.5:log-algebra.1 (*Characteristic monoids*, *Log charts*); §CR.5:log-algebra.4 (*Log
+regular schemes*); §CR.5:log-algebra.8; SchemeAndStackFoundations §0.12; Tau Ceti
+`TauCeti.StrictHenselization.indEtale`, `TauCeti.StrictHenselization.isNoetherianRing`,
+`TauCeti.StrictHenselization.maximalIdeal_eq_map`, `TauCeti.StrictHenselization.quotientAlgEquiv`,
+`TauCeti.StrictHenselization.isRegularLocalRing_iff`,
+`TauCeti.ringKrullDim_eq_of_hasGoingDown_of_map_maximalIdeal_eq`; Mathlib
+`Algebra.HasGoingDown.of_flat`.
+
+**Checks.**
+
+- For the trivial log structure (P = 0) the chart criterion says that log regularity is
+  regularity, and the generization says that the localizations of a regular local ring are
+  regular.
+- For `A = k[x, y]_{(x, y)}` over a field k with the chart `ℕ² → A`, `e₁ ↦ x`, `e₂ ↦ y`: at the
+  closed point `F = 0` and `dim A = 2 = 0 + 2`; at the prime `(y)`, `F = ℕe₁`, `A_{(y)}/(y) = k(x)`
+  is a field and `dim A_{(y)} = 1 = 0 + 1`, as the generization predicts.
+- The converse of the generization fails: for the chart `ℕ → A`, `1 ↦ xy`, the log structure is
+  log regular at the prime `(x)` (there y is a unit, `A_{(x)}/(xy) = k(y)` and `1 = 0 + 1`) but
+  not at the closed point, where `A/(xy)` is not regular.
+
+### CR.5:log-algebra.10 Tor-independence of log regular charts
+
+**Kato's Tor-independence.** Let (X, M) be a log regular fs log scheme with X locally noetherian,
+`V = Spec A` an affine scheme étale over X, and `P → Γ(V, M)` a chart of `M|_V` by an fs monoid
+P, which makes A a `ℤ[P]`-algebra through α. For an ideal I of P (a subset with `I + P ⊆ I`)
+write `ℤ[P]/I` for the quotient of `ℤ[P]` by the span of the monomials of I. Then
+`Tor_i^{ℤ[P]}(A, ℤ[P]/I) = 0` for every `i ≥ 1`. In particular `A ⊗_{ℤ[P]} Iℤ[P] → A` is
+injective, with image the ideal of A generated by α(I).
+
+*Proof sketch.* Tor commutes with localization on A, so fix a prime 𝔭 of A and let F be the face
+of the p ∈ P with α(p) invertible at 𝔭. The map `ℤ[P] → A_𝔭` factors through the flat
+localization `ℤ[P_F]`, so the Tor group is computed over `ℤ[P_F]` against
+`ℤ[P_F] ⊗_{ℤ[P]} ℤ[P]/I`, which is 0 if I meets F and is `ℤ[P_F]/(I + P_F)` otherwise. Split
+`P_F ≅ P_F^× ⊕ Q` as in §CR.5:log-algebra.9, with Q sharp and fs; the ideal `I + P_F` is
+`P_F^× ⊕ J` for an ideal J of Q, and `ℤ[P_F]` is free over `ℤ[Q]`, so the Tor group is
+`Tor_i^{ℤ[Q]}(A_𝔭, ℤ[Q]/J)`. By the chart criterion of §CR.5:log-algebra.9,
+`A_𝔭/(Q ∖ {0})A_𝔭` is regular and `dim A_𝔭 = dim A_𝔭/(Q ∖ {0})A_𝔭 + rank Q^gp`, with `Q ∖ {0}`
+mapping into the maximal ideal: `A_𝔭` with the chart Q is a log regular local ring in Kato's
+sense, and the vanishing for it is Kato's theorem (Kato, *Toric singularities*, (6.1)), not
+derived here and part of this target. The case i = 1, which gives the injectivity, is the one
+applied in [Nizioł, *Toric singularities: log-blow-ups and global
+resolutions*](https://webusers.imj-prg.fr/~wieslawa.niziol/resol7.pdf), proof of Proposition 4.3,
+and in Illusie–Temkin, *Gabber's modification theorem (absolute case)*, Exposé VIII, proof of
+Lemma 3.4.3 and §3.4.5.
+
+*Needs:* §CR.5:log-algebra.1 (*Log charts*); §CR.5:log-algebra.4 (*Log regular schemes*);
+§CR.5:log-algebra.9; Mathlib `AddMonoidAlgebra`, `Module.Flat`, `CategoryTheory.Tor`.
+
+**Checks.**
+
+- For `A = 𝔽_p[t]` with the chart `ℕ → A`, `1 ↦ t` (log regular by the chart criterion of
+  §CR.5:log-algebra.9: at `t = 0` the quotient is `𝔽_p` and `1 = 0 + 1`, elsewhere the log
+  structure is trivial and A is regular), A is not flat over `ℤ[ℕ] = ℤ[t]`, since
+  `Tor_1^{ℤ[t]}(A, ℤ[t]/(p)) = A`. For the ideal `m + ℕ` the quotient is `ℤ[t]/(t^m)`, resolved by
+  multiplication by `t^m` on `ℤ[t]`, which is injective on A, so all positive Tor groups vanish:
+  the vanishing is special to monomial quotients.
+- Log regularity cannot be dropped: for `A = k[t]/(t²)` with the chart `ℕ → A`, `1 ↦ t`,
+  `Tor_1^{ℤ[t]}(A, ℤ[t]/(t))` is the t-torsion `tA ≠ 0`; this log scheme is not log regular,
+  since `dim A = 0` while `dim A/tA + 1 = 1`.
+
 ### Examples
 
 - The standard log point `k^log` has characteristic monoid `ℕ`; the log structure of `xy = 0` in
@@ -8457,6 +8892,8 @@ O_K-schemes*).
 
 EnhancedDerivedSheaves (Layer E1); AdicSpacesPartIII (F0.3, R2.2); PerfectoidSpaces (Layer P1);
 Mathlib.
+
+SchemeAndStackFoundations §0.12.
 
 ## Layer CR.5: Logarithmic differentials and log crystalline cohomology
 
@@ -9221,7 +9658,7 @@ CR.5:log-algebra); *Characteristic monoids* (Layer CR.5:log-algebra); *Exact log
 
 **The induced log structure on A_cris.** Let K be a complete discretely valued field of
 characteristic zero with perfect residue field of characteristic p, and let C=C_K be the
-completed algebraic closure supplied by PadicPeriodRings §2.1. Normalize v(p)=1. Then v(C×)=ℚ:
+completed algebraic closure supplied by PadicPeriodRings §1.1. Normalize v(p)=1. Then v(C×)=ℚ:
 the algebraic closure has the divisible hull of the discrete value group, and completion of a
 rank-one valued field preserves the values of nonzero elements. Take A_cris=A_cris(O_C) to be the
 p-adic completion of `periodPDEnvelope` from PadicPeriodRings §§4.1–4.3, with its finite PD quotients
@@ -9245,7 +9682,7 @@ The API:
   K′/K finite, the log crystalline computation over A_cris/pⁿ agrees with the computation from
   a fine chart model after integral log base change.
 
-*Proof sketch.* Use PadicPeriodRings §§2.1, 4.1–4.3 for C_K and the completed principal envelope, §5.1 for
+*Proof sketch.* Use PadicPeriodRings §§1.1, 4.1–4.3 for C_K and the completed principal envelope, §5.1 for
 Frobenius, and DerivedDeRhamCohomology §PD.7 for the general-envelope identification. The tilt
 and Teichmüller map are supplied by PerfectoidSpaces Layer P1 and Mathlib. Use the sharp uniquely
 p-divisible valuation characteristic for canonical lifts at every finite p-level. Compare with the
@@ -9259,7 +9696,7 @@ semistable case*](https://arxiv.org/abs/1710.06145v3), §5.2, p.32; §§5.9–5.
 lifting lemma and absolute crystalline cohomology, pp.25–26.) *Needs:* *Unique lifting of
 p-divisible log structures*; *Valuation log structures and tilt charts* (Layer CR.5:log-algebra);
 *Log structures on semistable formal charts* (Layer CR.5:log-algebra); *Derived p-adic log
-crystalline cohomology*; PadicPeriodRings §2.1 (`PadicFieldCompletion`), §§4.1–4.3 (`periodPDEnvelope`,
+crystalline cohomology*; PadicPeriodRings §1.1 (`PadicFieldCompletion`), §§4.1–4.3 (`periodPDEnvelope`,
 completion and θ_cris), §5.1 (Frobenius); PerfectoidSpaces §§P1.17–P1.18 (tilt and Fontaine's θ);
 DerivedDeRhamCohomology §PD.7 (*Specialization to the ordinary period envelope*); Mathlib
 `WittVector.teichmuller`.
@@ -9807,8 +10244,10 @@ crystalline comparison map*); §CR.DDR.6.11 (*Integral log smooth Cartier-type c
 transitivity*); §CR.DDR.6.8 (*Log de Rham base change and Künneth*); §CR.DDR.4.3 (*Regular quotients
 and classical PD envelopes*); §CR.DDR.5.9 (*The lci crystalline comparison theorem*); §CR.DDR.5.10
 (*p-adic crystalline comparison by derived limits*); §CR.5.2–§CR.5.4; DerivedModuleAlgebra §1.1
-(*Derived limits of towers*); DerivedModuleAlgebra §1.T.1 / *The Milnor sequence for towers of
-complexes*.
+(*Derived limits of towers*); Tau Ceti's module towers / *The Milnor sequence for towers of
+complexes* (`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim` and
+`TauCeti.ComplexTower.homologyToLim_surjective`).
 
 **Checks.**
 
@@ -9948,7 +10387,10 @@ décalage*); DerivedDeRhamCohomology §5.6 (*Descent of raw and completed cotang
 DerivedDeRhamCohomology §5.7 (*Descent of Hodge quotients and completion*); DerivedDeRhamCohomology
 §5.17 (*Descent of p-completed uncompleted de Rham*); DerivedDeRhamCohomology §1.22 (*Valid
 exchanges of completion and derived operations*); DerivedModuleAlgebra §1.1 (*Derived limits of
-towers*); DerivedModuleAlgebra §1.T.1 / *The Milnor sequence for towers of complexes*.
+towers*); Tau Ceti's module towers / *The Milnor sequence for towers of complexes*
+(`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim` and
+`TauCeti.ComplexTower.homologyToLim_surjective`).
 
 **Checks.**
 
@@ -11551,6 +11993,16 @@ DerivedDeRhamCohomology (Layer 1); Mathlib.
   **HabiroCohomologyFoundations** import log structures, crystals and connections, Hyodo–Kato
   cohomology and Gauss–Manin connections from the layers named in their own
   documents.
+- **ToroidalEmbeddings** imports log structures, log smoothness and log regularity
+  (§§CR.5:log-algebra.1–CR.5:log-algebra.4) and the log differentials of CR.5.1; its 4.4 uses the
+  cancellation of log étale morphisms (§CR.5:log-algebra.7), its 9.1 and 9.2 the completed local
+  rings of log regular schemes (§CR.5:log-algebra.8), its 9.1 the generization of log regularity
+  (§CR.5:log-algebra.9) and its 5.3 the Tor-independence of log regular charts
+  (§CR.5:log-algebra.10).
+- **MotivesAndAlgebraicCycles** §2.9 (the crystalline realization),
+  **CrystallineCohomologyPartII** §4.7 (logarithmic Chern classes and their crystalline images) and
+  **CohomologyComparisons** §6.8 (higher crystalline Chern classes) use the projective-bundle formula
+  of §CR.3.6.
 
 ## References
 
@@ -11693,3 +12145,12 @@ and printed page (or PDF page where stated).
   Theorem 16.12.1 (Popescu), Tag 07GC.
 
 [StacksSmoothing]: https://stacks.math.columbia.edu/tag/07GC
+
+- K. Kato, *Toric singularities*, Amer. J. Math. 116 (1994), 1073–1099.
+- D. Abramovich, M. Temkin, *Torification of diagonalizable group actions on toroidal schemes*,
+  J. Algebra 472 (2017), 279–338; numbering of arXiv:1407.2629v4.
+- L. Illusie, *Log régularité, actions très modérées*, Exposé VI in *Travaux de Gabber sur
+  l'uniformisation locale et la cohomologie étale des schémas quasi-excellents*, Astérisque
+  363–364 (2014), 77–97.
+- L. Illusie, M. Temkin, *Gabber's modification theorem (absolute case)*, Exposé VIII, ibid.,
+  103–160.

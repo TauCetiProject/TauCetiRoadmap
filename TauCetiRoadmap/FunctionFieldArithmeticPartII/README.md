@@ -6668,7 +6668,7 @@ The ordinary rigidification-change action without squaring would lose the relati
 
 ([YZ19](https://math.mit.edu/~zyun/GZW_ramified_published.pdf) line 6943 — A.1.1, p. 515; [StacksRes](https://stacks.math.columbia.edu/tag/05Y8) line 729 — Section 97.11, Lemmas 97.11.1–97.11.3 and Proposition 97.11.5, tag 05Y8; online edition, no fixed page Restriction of scalars is a sheaf, commutes with base change and has the representability and local-lifting properties used for finite-étale root frames.)
 
-*Needs:* SchemeAndStackFoundations §1.15 (line-frame torsors); ModularCurves §0F (finite-locally-free Weil restriction); §4.4 (root Picard fibres and descent); SchemeAndStackFoundations §3.4; SchemeAndStackFoundations §3.7; SchemeAndStackFoundations §§1.18–1.23; SchemeAndStackFoundations §1.1.
+*Needs:* SchemeAndStackFoundations §1.15 (line-frame torsors); ModularCurves §0.6 (finite-locally-free Weil restriction); §4.4 (root Picard fibres and descent); SchemeAndStackFoundations §3.4; SchemeAndStackFoundations §3.7; SchemeAndStackFoundations §§1.18–1.23; SchemeAndStackFoundations §1.1.
 
 ### 4.7 Root degree components in every integer degree
 
