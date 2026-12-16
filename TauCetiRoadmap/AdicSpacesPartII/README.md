@@ -8231,8 +8231,9 @@ Tau Ceti `TauCeti.Excellence.IsExcellentRing`.
   *affinoid-jacobson*; the rational subset `{|T| ≤ |p|}` is `Spa(ℚ_p⟨T/p⟩, ℤ_p⟨T/p⟩)`, as (i) says.
 - For `A = O⟦t⟧⟨u⟩/(tu − π)` with `t` inverted, written `O⟦t⟧⟨π/t⟩[1/t]`, `A/πA = k((t))`, since
   `tu = 0` and `t` is a unit modulo `π`. So `πA` is a maximal ideal with residue field the complete
-  field `k((t))`, and its rank-one point lies on the special fibre `|π| = 0`; when `O` has
-  characteristic zero, `A` contains no field.
+  field `k((t))`, and its rank-one point lies on the special fibre `|π| = 0`. When `O` has mixed
+  characteristic, `A` contains no field: `t ↦ π`, `u ↦ 1` maps `A` to `Frac O`, of characteristic
+  zero, while `A/πA` has the positive characteristic of `k`. For `O = k⟦π⟧`, `A` contains `k`.
 - The zero algebra is pseudoaffinoid, with `Max A` and `Spa(A, A°)` both empty.
 
 
@@ -11066,6 +11067,7 @@ DiamondsAndVStacksPartII D7.1 uses R0.22 (*finite-morphism-completed-residue-fie
 uses R0.21 (*integral-stalk-mod-pseudouniformizer*). EtaleHomotopyTypes §1.2 uses R0.19.11
 (*pro-group-monomorphism-level-injective*), and its §§0.1, 3.0a, 3.1 and 6.2 use R0.19.12
 (*pro-universe-enlargement*).
+DiamondsAndVStacksPartII D10.7 uses R0.23 (*pseudoaffinoid-jacobson*).
 
 ## Scope and ownership
 
