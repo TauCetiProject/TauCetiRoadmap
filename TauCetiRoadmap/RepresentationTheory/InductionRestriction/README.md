@@ -978,25 +978,32 @@ of `H` with values in `kˣ`. In the notation of Layer 6: for `V : FDRep k G`, th
 `V.character − finrank k V` (the second term constant) lies in the `ℤ`-span of the class functions
 `indClassFun χ − indClassFun 1`, over the elementary subgroups `H ≤ G` and the homomorphisms
 `χ : H →* kˣ`. This is Deligne's form of Brauer's induction theorem (Deligne, Proposition 1.5 and
-Scholie 1.6, p. 510).
-*Route.* Over an algebraically closed `k`, Deligne's: Brauer's induction theorem for the trivial
-representation, with the projection formula (Layer 0) and transitivity of induction, reduces the
-statement to elementary groups; an irreducible representation of an elementary group is induced
-from a linear character of a subgroup, which then contains the centre; and an induction on the
-order, through the quotient by the centre, concludes. On the way prove the compatibility of
-induction with inflation along `G → G/Z` for subgroups containing the centre `Z` (the inflation is
-Mathlib's `Rep.res` along `QuotientGroup.mk' Z`). For general `k`, extend scalars to an algebraic
+Scholie 1.6, p. 510). For an algebraically closed `k`, with `H` running over all subgroups of `G`,
+it is Tau Ceti's `FDRep.character_sub_finrank_mem_indLinearCharacterDiffSpanInt`, whose span is
+`TauCeti.ClassFunction.indLinearCharacterDiffSpanInt k G`; the target restricts `H` to elementary
+subgroups and asks of `k` only a primitive `e`-th root of unity.
+*Route.* Over an algebraically closed `k`, Deligne's reduction to elementary groups, with Tau Ceti's
+theorem on each: by Brauer's induction theorem for the trivial representation, `1` is an integral
+combination of characters `Ind_E^G ψ`, with `E` elementary and `ψ` the character of a
+representation `W` of `E`. For `f = tr ρ − dim ρ` the projection formula (Layer 0) gives
+`f · Ind_E^G ψ = Ind_E^G (f|_E · ψ)`, and `f|_E · ψ` is
+`(tr(ρ|_E ⊗ W) − dim(ρ|_E ⊗ W)) − dim ρ · (tr W − dim W)`. By
+`FDRep.character_sub_finrank_mem_indLinearCharacterDiffSpanInt` for the group `E`, both terms are
+integral combinations of `Ind_L^E χ − Ind_L^E 1` over subgroups `L ≤ E`, which are elementary
+(`TauCeti.IsElementary.subgroup`), and transitivity of induction carries these to
+`Ind_L^G χ − Ind_L^G 1` (as in `Subgroup.indClassFun_mem_indLinearCharacterDiffSpanInt`). For
+general `k`, extend scalars to an algebraic
 closure `k̄`, where the character of `k̄ ⊗ V` is the image of that of `V`: a linear character of a
 subgroup of `G` takes its values in the `e`-th roots of unity of `k̄`, which are the images of those
 of `k`, and `k → k̄` is injective and commutes with induction of class functions, so the identity
 over `k̄` gives the one over `k`.
 *Needs:* Layer 6's Brauer induction theorem, the elementary-subgroup predicates,
 `Subgroup.indClassFun` and the virtual-character lattice; Layer 0's projection formula and
-transitivity of induction; Layer 2's induced characters; Tau Ceti `TauCeti.IsElementary.subgroup`
-(elementarity passes to subgroups), `TauCeti.IsElementary.isNilpotent`,
-`FDRep.exists_character_eq_indClassFun_of_isNilpotent` (monomiality of finite nilpotent groups)
-and `FDRep.character_baseChange` (the character of a scalar extension); Mathlib `Rep.res`,
-`QuotientGroup.mk'` and `AlgebraicClosure`.
+transitivity of induction; Layer 2's induced characters; Tau Ceti
+`FDRep.character_sub_finrank_mem_indLinearCharacterDiffSpanInt` (the algebraically closed case,
+over all subgroups), `Subgroup.indClassFun_mem_indLinearCharacterDiffSpanInt` (its span is stable
+under induction), `TauCeti.IsElementary.subgroup` (elementarity passes to subgroups) and
+`FDRep.character_baseChange` (the character of a scalar extension); Mathlib `AlgebraicClosure`.
 
 **Checks.**
 - On `S₃`, with values on the classes of `1`, the transpositions and the 3-cycles, and `ω` a linear
@@ -1022,9 +1029,9 @@ formula, for the `R(G)`-module structure; Tau Ceti's virtual-character lattice, 
 ring and linear independence of characters; Mathlib's Maschke theorem. The cyclotomic splitting
 field rests on character fields and Schur indices, not on Brauer induction alone. §6.2 needs
 Brauer's induction theorem and the elementary-subgroup predicates above, Layer 0's projection
-formula and transitivity of induction, Layer 2's induced characters, and Tau Ceti's closure of
-elementarity under subgroups, nilpotence of elementary groups, monomiality of finite nilpotent
-groups and characters of scalar extensions.
+formula and transitivity of induction, Layer 2's induced characters, and Tau Ceti's theorem in
+degree zero over an algebraically closed field, closure of elementarity under subgroups and
+characters of scalar extensions.
 
 ## Layer 7: projective representations, factor sets, and the Schur multiplier
 
@@ -1534,8 +1541,7 @@ minimal degree is made.
   `Subgroup.subgroupOfEquivOfLe`, `Subgroup.inclusion`, `MulAut.conj` with
   `Subgroup.Normal.conj_smul_eq_self`, `DoubleCoset.Quotient`, `DoubleCoset.mk`, `Group.IsPerfect`,
   `FreeGroup`, `FreeGroup.prod`, `commutator`, `Subgroup.center`, `QuotientGroup.lift`,
-  `QuotientGroup.ker_lift`, `QuotientGroup.mk'`, `GroupExtension`, `QuaternionGroup`,
-  `DihedralGroup`, `Quaternion`.
+  `QuotientGroup.ker_lift`, `GroupExtension`, `QuaternionGroup`, `DihedralGroup`, `Quaternion`.
 - *Cohomology and projective linear groups*: `groupCohomology.cocycles₂`,
   `groupCohomology.IsMulCocycle₂`, `groupCohomology.cocyclesOfIsMulCocycle₂`,
   `groupCohomology.H2`, `Rep.ofMulDistribMulAction`, `Matrix.ProjGenLinGroup`.
@@ -1602,11 +1608,13 @@ consume the following.
 - *Layer 6* (`RepresentationTheory/CharacterTable/`, `RepresentationTheory/RepresentationRing/`):
   `TauCeti.irreducibleCharacters`, `TauCeti.irreducibleCharacters_subset_range` and
   `TauCeti.ClassFunction.linearIndependent_character_fdRep` (algebraically closed, invertible
-  `|G|`); for §6.2, `TauCeti.IsElementary.subgroup` and `TauCeti.IsElementary.isNilpotent`
-  (`GroupTheory/Elementary.lean`, elementarity passes to subgroups and a finite elementary group is
-  nilpotent), `FDRep.exists_character_eq_indClassFun_of_isNilpotent`
-  (`RepresentationTheory/Induction/Monomial.lean`, monomiality of finite nilpotent groups:
-  algebraically closed, characteristic zero, `W` simple) and `FDRep.character_baseChange`
+  `|G|`); for §6.2, `FDRep.character_sub_finrank_mem_indLinearCharacterDiffSpanInt`,
+  `TauCeti.ClassFunction.indLinearCharacterDiffSpanInt` and
+  `Subgroup.indClassFun_mem_indLinearCharacterDiffSpanInt`
+  (`RepresentationTheory/Induction/Brauer/DegreeZero.lean`, Brauer's theorem in degree zero with
+  `H` over all subgroups: finite `G`, algebraically closed, characteristic zero; the span is stable
+  under induction from a subgroup), `TauCeti.IsElementary.subgroup` (`GroupTheory/Elementary.lean`,
+  elementarity passes to subgroups) and `FDRep.character_baseChange`
   (`RepresentationTheory/BaseChange.lean`, the character of a scalar extension is the image of the
   character; both fields in one universe).
 - *Layer 7*: `TauCeti.trivialMulDistribMulAction`; `TauCeti.FactorSet`,
