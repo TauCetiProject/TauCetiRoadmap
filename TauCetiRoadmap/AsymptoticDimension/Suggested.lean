@@ -93,10 +93,9 @@ theorem asdimLE_one_of_isTree (T : SimpleGraph X) (hT : T.IsTree)
 
 /-- The covering theorem for the simplex (§3.3). -/
 theorem exists_mem_of_closed_cover_stdSimplex {n : ℕ} {κ : Type*} [Finite κ]
-    (F : κ → Set (Fin (n + 1) → ℝ)) (hF : ∀ j, IsClosed (F j))
-    (hcover : stdSimplex ℝ (Fin (n + 1)) ⊆ ⋃ j, F j)
-    (hfacet : ∀ j, ∃ i, ∀ x ∈ F j, x ∈ stdSimplex ℝ (Fin (n + 1)) → x i ≠ 0) :
-    ∃ x ∈ stdSimplex ℝ (Fin (n + 1)), ∃ t : Finset κ, t.card = n + 1 ∧ ∀ j ∈ t, x ∈ F j := by
+    (F : κ → Set (Convexity.StdSimplex ℝ (Fin (n + 1)))) (hF : ∀ j, IsClosed (F j))
+    (hcover : ⋃ j, F j = Set.univ) (hfacet : ∀ j, ∃ i, ∀ x ∈ F j, x.weights i ≠ 0) :
+    ∃ x, ∃ t : Finset κ, t.card = n + 1 ∧ ∀ j ∈ t, x ∈ F j := by
   sorry
 
 /-- The asymptotic dimension of a finite-dimensional real normed space (§3.3). -/

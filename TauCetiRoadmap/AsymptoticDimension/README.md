@@ -241,27 +241,28 @@ Hour 11, Exercises 17 and 18).
 ### 3.3 Euclidean spaces
 
 Prove:
-- the **covering theorem**: let finitely many closed subsets of `stdSimplex ℝ (Fin (n + 1))`
-  cover it, each disjoint from one of the facets `{x | x i = 0}`. Then some point lies in
-  `n + 1` of them (engelking78, Lebesgue's covering theorem, there for the cube; the form here
-  follows from the lemma of Knaster, Kuratowski and Mazurkiewicz);
+- the **covering theorem**: let finitely many closed subsets of
+  `Convexity.StdSimplex ℝ (Fin (n + 1))` cover it, each disjoint from one of the facets
+  `{x | x.weights i = 0}`. Then some point lies in `n + 1` of them (engelking78, Lebesgue's
+  covering theorem, there for the cube; the form here follows from the lemma of Knaster,
+  Kuratowski and Mazurkiewicz);
 - for a finite-dimensional real normed space `E`, `Metric.asdim E = Module.finrank ℝ E`;
 - `Metric.asdim (Fin n → ℤ) = n`;
 - finite-dimensional real normed spaces `E`, `F` are quasi-isometric iff they have the same
   dimension.
 
 *Proof sketch.* Covering theorem: label each member `A` by the least `i` with `A` disjoint from
-`{x | x i = 0}`, and let `G i` be the union of the members with label `i`. A point of the face
-spanned by the vertices in `S` lies in a member that meets every facet `{x | x k = 0}`, `k ∉ S`,
-so its label is in `S`. By the lemma the `G i` have a common point, which lies in `n + 1`
-members with different labels. Upper bound for `E`: §§2.1, 2.3 and 3.1, as `E` is bi-Lipschitz
+`{x | x.weights i = 0}`, and let `G i` be the union of the members with label `i`. A point of
+the face spanned by the vertices in `S` lies in a member that meets every facet
+`{x | x.weights k = 0}`, `k ∉ S`, so its label is in `S`. By the lemma the `G i` have a common
+point, which lies in `n + 1` members with different labels. Upper bound for `E`: §§2.1, 2.3 and 3.1, as `E` is bi-Lipschitz
 to `Fin n → ℝ`. Lower bound: if `AsdimLE E (n − 1)`, take the families at scale `1`, with bound
 `D`. Their closures are disjoint within each colour, and finitely many of them meet a bounded
 set. In an `n`-dimensional simplex so large that no set of diameter `D` meets all its facets,
 they give a finite closed cover with no point in `n + 1` members.
 
 *Needs:* §§2.1, 2.3, 3.1; KakutaniFixedPointAndContinuousGames §4.1; QuasiIsometries §§1.5,
-5.3; Mathlib `stdSimplex`, `Module.finrank`, `LinearEquiv.toContinuousLinearEquiv`.
+5.3; Mathlib `Convexity.StdSimplex`, `Module.finrank`, `LinearEquiv.toContinuousLinearEquiv`.
 
 **Checks.**
 
@@ -385,7 +386,7 @@ Layers 1–3; QuasiIsometries §§3.1–3.4, 5.1–5.3; EndsOfGroups §3.1; Hype
   finite products.
 - `SimpleGraph.IsTree`, `SimpleGraph.dist` (`Mathlib/Combinatorics/SimpleGraph/Acyclic.lean`,
   `Mathlib/Combinatorics/SimpleGraph/Metric.lean`).
-- `stdSimplex`; `Module.finrank`; `LinearEquiv.toContinuousLinearEquiv`.
+- `Convexity.StdSimplex`; `Module.finrank`; `LinearEquiv.toContinuousLinearEquiv`.
 - `Group.FG`, `Group.Generators`.
 
 ### From other roadmaps
