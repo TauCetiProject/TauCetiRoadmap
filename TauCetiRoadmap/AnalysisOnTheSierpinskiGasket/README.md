@@ -920,7 +920,7 @@ by `5^n`; and `crossingLaw`, the law `ν`. (Definitions; the bullets are proved 
 ### 6.2 The level-one crossing
 
 Prove `map_crossingTime_one`: the crossing time `τ₁` of `G₁` for the walk started at `p₀` has law
-`ν` (Barlow, Lemma 2.16, p. 16). Equivalently `E s^(τ₁) = Ψ(s)`, so `τ₁ − 2` is geometric with
+`ν` (Barlow, Lemma 2.16, p. 15). Equivalently `E s^(τ₁) = Ψ(s)`, so `τ₁ − 2` is geometric with
 success probability `1/4`.
 
 - `E τ₁ = Ψ′(1) = 5` and `Var τ₁ = 32 + 5 − 25 = 12`.
@@ -954,7 +954,7 @@ the law of the path stopped at `τ₁`.
 Prove `map_skeleton_durations_succ`: let `x ∈ V_n` and run the walk on `G_(n+1)` from `x`. Watch
 it at its successive disjoint hits of `V_n`. The pair (skeleton, durations) has the law of the
 product of the path law of the walk on `G_n` from `x` and the infinite product of copies of `ν`
-(Barlow, Lemma 2.15, p. 15, for the skeleton; the paragraph after Lemma 2.16, p. 17, for the
+(Barlow, Lemma 2.15, p. 14, for the skeleton; the paragraph after Lemma 2.16, p. 16, for the
 durations). The skeleton and the durations are compared as a path in the plane and a sequence of
 natural numbers.
 
@@ -996,12 +996,19 @@ Route (proved here; Barlow gives the symmetry argument in a few lines).
    `p₀`: at `y` each of the two neighbours of `p₀` receives total probability `1/2`, and inside a
    cell the fold is a graph isomorphism. So the excursion lasts a time of law `ν` (6.2). The
    reflections inside each cell fixing `y`, and the exchange of the two cells when there are two,
-   are automorphisms of the subgraph on `U(y)` fixing `y` and preserving the degrees in
-   `G_(n+1)`; they preserve the law of the path stopped at the exit and act transitively on the
-   exits. So `P_y(exit at z, duration d) = ν{d}/deg_n(y)` for every neighbour `z` of `y` in `G_n`.
+   are automorphisms of the subgraph on `U(y)` fixing `y`. They need not preserve the degrees of
+   the exits (for `n = 1` and `y = q₁` the reflection of `F₀(T)` fixing `q₁` exchanges `p₀`, of
+   degree `2` in `G₂`, with `q₂`, of degree `4`), but the law of the path stopped at the exit
+   depends only on the steps taken from the points of `U(y)` that are not exits: `y` itself and
+   the points `F_w(q)`, `q ∈ V₁ \ V₀`. By step 1 these have all their neighbours in `G_(n+1)`
+   inside `U(y)`, and the maps fix `y` and carry the others, all of degree `4`, to one another. So
+   the maps preserve the law of the stopped path, and they act transitively on the exits. Hence
+   `P_y(exit at z, duration d) = ν{d}/deg_n(y)` for every neighbour `z` of `y` in `G_n`.
 3. *Strong Markov property.* The `σ_k` are stopping times (6.1), finite almost surely by
    induction on `k` (step 2). At `σ_k` the future path is the walk from the skeleton point
-   `s_k`, independent of the past up to `σ_k`; the next skeleton point and the duration are
+   `s_k`, independent of the past up to `σ_k`: the strong Markov property is applied to the
+   events `{s₁ = y₁, …, s_k = y_k, D₀ = d₀, …, D_(k−1) = d_(k−1)}`, which lie in the σ-algebra
+   of `σ_k` because `σ_j ≤ σ_k` for `j ≤ k`. The next skeleton point and the duration are
    functions of the future path. By step 2 and induction on `k`,
    `P(s₁ = y₁, …, s_k = y_k, D₀ = d₀, …, D_(k−1) = d_(k−1))` is the product over `j < k` of
    `1/deg_n(y_j)` (zero unless `y_(j+1)` is a neighbour of `y_j`) and of `ν{d_j}`, with
@@ -1013,7 +1020,7 @@ Route (proved here; Barlow gives the symmetry argument in a few lines).
 ### 6.4 The crossing time is a Galton–Watson generation
 
 Prove `map_crossingTime`: for every `n`, `τ_n` has law `ν_n`, generation `n` of the Galton–Watson
-process with offspring law `ν` started from one individual (Barlow, p. 17, the paragraph after
+process with offspring law `ν` started from one individual (Barlow, p. 16, the paragraph after
 Lemma 2.16, (2.10), and Proposition 2.17). In particular `τ_n` is finite almost surely and
 `τ₀ = 1`; 6.2 is the case `n = 1`. Equivalently `E s^(τ_n) = Ψ^[n](s)` for `|s| ≤ 1`.
 
@@ -1039,7 +1046,7 @@ power as one step after the first `n`, induction gives the law `ν_n`.
 Prove `map_skeleton_durations`: for `m ≤ n` and `x ∈ V_m`, the walk on `G_n` from `x` watched at
 its successive disjoint hits of `V_m` has skeleton and durations with the law of the product of
 the path law of the walk on `G_m` from `x` and the infinite product of copies of `ν_(n−m)`
-(Barlow, (2.9), p. 16, for the skeleton, and Proposition 2.17, p. 17, for the durations, stated
+(Barlow, (2.9), p. 15, for the skeleton, and Proposition 2.17, p. 16, for the durations, stated
 there on a space carrying all levels at once and without proof). For `m = n − 1` this is 6.3;
 for `m = n` the skeleton is the path itself and every duration is `1`.
 
@@ -1074,7 +1081,7 @@ independence of `s′` and `D′` and the kernel step of 6.4.
 
 Prove `integral_crossingTime_and_variance`: `E τ_n = 5^n` and
 `Var τ_n = (3/5)(25^n − 5^n)`, which is `3 · 5^(n−1) (5^n − 1)` for `n ≥ 1` and `0` for `n = 0`
-(Barlow, p. 17, states the mean; the variance is proved here).
+(Barlow, p. 16, states the mean; the variance is proved here).
 
 *Needs:* 5.1, 6.1, 6.4; Tau Ceti `MeasureTheory.Measure.integral_gwKernel_pow_apply`,
 `MeasureTheory.Measure.variance_gwKernel_pow_apply`,
@@ -1096,7 +1103,7 @@ and the empty sum `0` for `n = 0`.
 
 Prove `exists_tendstoInDistribution_scaledCrossingTime`: there is a probability measure `ρ` on
 `ℝ` such that `5^(−n) τ_n` converges in distribution to `ρ`, with `∫ x dρ = 1`,
-`∫ x² dρ = 8/5` (so variance `3/5`) and `ρ{0} = 0` (Barlow, p. 17, from the limit theorem for
+`∫ x² dρ = 8/5` (so variance `3/5`) and `ρ{0} = 0` (Barlow, p. 16, from the limit theorem for
 supercritical branching processes). The limit theorem itself is PopulationDynamics 1.5; what this
 section adds is its transfer to the crossing times through the equality of laws of 6.4, so it
 is a corollary of 6.4 and PopulationDynamics 1.5.
@@ -1135,7 +1142,7 @@ it holds for `5^(−n) τ_n`.
 
 Prove `laplace_functional_equation`: if `5^(−n) τ_n` converges in distribution to `ρ` and
 `Φ(u) = ∫ e^(−ux) dρ(x)`, then `Φ(5u) = Ψ(Φ(u)) = Φ(u)²/(4 − 3Φ(u))` for every `u ≥ 0`, and `Φ`
-has right derivative `−1` at `0` (Barlow, (2.11), p. 17, stated without proof).
+has right derivative `−1` at `0` (Barlow, (2.11), p. 16, stated without proof).
 
 *Needs:* 5.1, 6.1, 6.4, 6.7; Tau Ceti `MeasureTheory.Measure.isGaltonWatson_coord`,
 `MeasureTheory.Measure.IsGaltonWatson.pgf_eq_iterate`; Mathlib
@@ -1361,9 +1368,9 @@ decimation identity or branching identity.
   probabilities).
 - `TauCeti/Probability/MarkovChain/StrongMarkov/Basic.lean`:
   `MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate` (for a finite
-  initial measure, a stopping time `τ` of the coordinate filtration and a measurable set `A`, the
-  law of the path after `τ` on `A ∩ {τ < ∞}` is the chain law started from the law of the
-  position at `τ` on that event).
+  initial measure, a stopping time `τ` of the coordinate filtration and a set `A` of the
+  σ-algebra of `τ`, the law of the path after `τ` on `A ∩ {τ < ∞}` is the chain law started from
+  the law of the position at `τ` on that event).
 - `TauCeti/Probability/GaltonWatson/Kernel.lean`: `MeasureTheory.Measure.gwKernel` and
   `MeasureTheory.Measure.gwKernel_apply` (from `n` individuals, the next generation has the
   `n`-fold convolution power of the offspring law).
@@ -1434,8 +1441,8 @@ decimation identity or branching identity.
 - M. T. Barlow, Diffusions on fractals, lecture notes of the Saint-Flour summer school 1995, in
   Lectures on probability theory and statistics, Lecture Notes in Mathematics 1690, Springer, 1998,
   1–121; the author's copy, [stfr.pdf][stfr]. Cited in Layer 6 for §2: Definition 2.14 and Lemma
-  2.15 (p. 15), (2.9) and Lemma 2.16 with its proof (p. 16), (2.10), (2.11) and Proposition 2.17
-  (p. 17); numbering and pages of the author's copy.
+  2.15 (p. 14), (2.9) and Lemma 2.16 with its proof (p. 15), (2.10), (2.11) and Proposition 2.17
+  (p. 16); numbering and pages of the author's copy.
 
 [kig93]: https://www.ams.org/journals/tran/1993-335-02/S0002-9947-1993-1076617-1/
 [stfr]: https://personal.math.ubc.ca/~barlow/preprints/stfr.pdf
