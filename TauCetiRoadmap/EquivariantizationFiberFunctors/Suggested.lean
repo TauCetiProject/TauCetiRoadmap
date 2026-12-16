@@ -25,7 +25,7 @@ theorem changeScalarCocycle_normalized (α : G → G → kˣ) (b : G → kˣ)
     IsNormalizedScalarCocycle (changeScalarCocycle α b) := by
   sorry
 
-/-- Left inverse-multiplier and right multiplier modules have the same nondegeneracy test. -/
+/-- Inversion retains normalization and the scalar cocycle equation. -/
 theorem inverseScalarCocycle_normalized (α : G → G → kˣ)
     (hα : IsNormalizedScalarCocycle α) :
     IsNormalizedScalarCocycle (fun g h ↦ (α g h)⁻¹) := by
