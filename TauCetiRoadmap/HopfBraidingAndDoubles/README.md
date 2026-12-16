@@ -572,6 +572,44 @@ of finite abelian groups. This identifies their complete centralizer
 families. The nonsimple nonabelian entries and their per-class
 centralizer tables are also required for the complete L₉ target.
 
+The nonsimple nonabelian subtable with exactly one conjugacy class outside
+the socle is determined by [VLsocle86, Theorem 1, printed p. 87]. Write
+α(G) for that number and S(G) for the socle. The theorem characterizes
+α(G)=1 as `G=H⋊Z₂`, where H is a nontrivial abelian group of odd order
+whose Sylow subgroups are elementary abelian, and the involution acts
+by inversion. It gives `k(G)=2+(|H|−1)/2`. Thus k≤9 forces |H|≤15,
+and the complete α=1 part of L₉ consists of these seven groups:
+
+| k(G) | H in G=H⋊Z₂, with inversion action | Order of G | r(G) |
+|---|---|---|---|
+| 3 | Z₃ | 6 | 8 |
+| 4 | Z₅ | 10 | 16 |
+| 5 | Z₇ | 14 | 28 |
+| 6 | Z₃×Z₃ | 18 | 44 |
+| 7 | Z₁₁ | 22 | 64 |
+| 8 | Z₁₃ | 26 | 88 |
+| 9 | Z₁₅ | 30 | 116 |
+
+For cyclic H=Zₕ, use the presentation
+`⟨a,t | aʰ=1, t²=1, tat⁻¹=a⁻¹⟩`. For H=Z₃×Z₃, use
+`⟨a,b,t | a³=b³=t²=1, ab=ba, tat⁻¹=a⁻¹, tbt⁻¹=b⁻¹⟩`.
+The identity has centralizer G; each nonidentity h∈H represents the
+class {h,h⁻¹} and has centralizer H; all elements outside H form one
+class, represented by t, with centralizer ⟨t⟩≅Z₂. These descriptions
+follow directly from the inversion action and odd order. They give
+`r(G)=k(G)+((|H|−1)/2)|H|+2=(|H|²+7)/2`, using the particular
+centralizer-character comparison above. Consequently exactly the first
+four entries pass r≤50. The order-18 entry has elementary abelian H;
+it is not the dihedral group of order 18, whose cyclic kernel Z₉ is not
+elementary abelian. The two groups have the same k and r, so the
+presentation, not those numbers, distinguishes them.
+
+This subtable is complete only under α(G)=1. Cases with α=0,2,3 or
+larger values require their own classification inputs; in particular,
+α=0 does not force G abelian (nonabelian simple groups also have G=S(G)).
+The abelian and simple subtables above and this nonsimple subtable do
+not together assert the complete L₉ classification.
+
 Separately prove the reduction `r(G)≤50 ⇒ k(G)≤9` used in [CGR] Theorem 2.
 Spell out its lower bounds on class numbers of groups with nontrivial
 center and the centralizer-order/class-equation argument from printed
@@ -592,10 +630,13 @@ and the independent reduction → exact rank filtering → the 33-group
 classification → finite-list S separation. The generic order bound does
 not replace the explicit complete table. [Landauer] supplies the
 nonabelian simple subtable stated above; [VL85, VL86] are the general
-classification sources cited by [CGR, reference 35]. The abelian entries and their centralizers are stated above. The
-nonsimple nonabelian entries, their presentations, and remaining centralizer
-isomorphisms are additional inputs to the complete L₉ theorem. Neither the simple
-subtable nor a list of centralizer orders supplies that theorem.
+classification sources cited by [CGR, reference 35]. The abelian entries
+and their centralizers are stated above; [VLsocle86] supplies the α=1
+subtable with its complete centralizer families. The remaining nonsimple
+nonabelian entries, presentations and centralizer isomorphisms are also
+required for the complete L₉ theorem. These subtables retain the full
+L₉ target and its independent rank-filtering and S-separation dependencies;
+neither they nor a list of centralizer orders supplies that theorem.
 
 ## Scope and ownership
 
@@ -714,6 +755,15 @@ Verlinde under their hypotheses. TensorGroupActionsAndEquivariantization
   printed p. 35 for the untwisted congruence statement. The explicit block,
   basis, trace and conductor comparisons above are derived targets.
 
+- [VLsocle86] A. Vera López, *Grupos finitos con un número pequeño de
+  clases de conjugación fuera del socle*, Revista de la Real Academia de
+  Ciencias Exactas Físicas y Naturales 80 (1–2) (1986), 87–95,
+  [primary article](https://dmle.icmat.es/pdf/RRACEFN_1986_80_01-02_11.pdf),
+  [bibliographic record](https://eudml.org/doc/42759).
+  Theorem 1 and its proof on printed p. 87 characterize α=1 and give the
+  class-number formula. The seven-entry k≤9 restriction, presentations,
+  centralizer families and double-rank filter above are derived from
+  this theorem; the source is not cited as a complete L₉ table.
 - [VL85] A. Vera López and J. Vera López, *Classification of finite groups
   according to the number of conjugacy classes*, Israel J. Math. 51
   (1985), 305–338, [DOI 10.1007/BF02764723](https://doi.org/10.1007/BF02764723).
