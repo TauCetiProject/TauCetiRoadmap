@@ -27,6 +27,10 @@ def clocks (V : Type*) : Measure (Sym2 V → I) :=
 def atTime (U : Sym2 V → I) (t : I) : SimpleGraph V :=
   SimpleGraph.fromEdgeSet {e | U e ≤ t}
 
+/-- §1.1. Window parameters, clipped to handle every finite order. -/
+def logTime (a b : ℝ) (n : ℕ) : I :=
+  Set.projIcc 0 1 zero_le_one ((a * Real.log n + b) / n)
+
 /-- A pair enters step m when fewer than m eligible edges precede it.
 A tied group enters together. -/
 def atStep [Fintype V] (U : Sym2 V → I) (m : ℕ) : SimpleGraph V :=
@@ -58,6 +62,16 @@ theorem two_times [Finite V] (s t : I) (hst : s ≤ t) (hs : s < 1)
       (SimpleGraph.binomialRandom V q).real {H | G ⊔ H ∈ A} := by
   sorry
 
+/-- §1.1. The transition depends on the past only through the graph at s. -/
+theorem history_transition [Finite V] {k : ℕ} (u : Fin k → I) (F : Fin k → SimpleGraph V)
+    (s t : I) (hu : ∀ i, u i ≤ s) (hst : s ≤ t) (hs : s < 1)
+    (q : I) (hq : (q : ℝ) = ((t : ℝ) - s) / (1 - (s : ℝ)))
+    (G : SimpleGraph V) (A : Set (SimpleGraph V)) :
+    (clocks V).real {U | (∀ i, atTime U (u i) = F i) ∧ atTime U s = G ∧ atTime U t ∈ A} =
+      (clocks V).real {U | (∀ i, atTime U (u i) = F i) ∧ atTime U s = G} *
+      (SimpleGraph.binomialRandom V q).real {H | G ⊔ H ∈ A} := by
+  sorry
+
 /-- §1.2. At every threshold the rank and time versions give the same graph. -/
 theorem rank_coupling [Fintype V] :
     ∀ᵐ U ∂clocks V, ∀ t : I, atStep U (atTime U t).edgeSet.ncard = atTime U t := by
@@ -67,6 +81,14 @@ theorem rank_coupling [Fintype V] :
 theorem full_range [Fintype V] :
     ∀ᵐ U ∂clocks V, ∀ m : ℕ, m ≤ (Fintype.card V).choose 2 →
       (atStep U m).edgeSet.ncard = m ∧ ∃ t : I, atTime U t = atStep U m := by
+  sorry
+
+/-- §1.2. Each prescribed ordered prefix of eligible edges has the same mass. -/
+theorem prefix_mass [Fintype V] {m : ℕ} (e : Fin m ↪ Sym2 V) (he : ∀ i, ¬ (e i).IsDiag) :
+    (clocks V).real {U | ∀ i : Fin m,
+      (atStep U (i.val + 1)).edgeSet \ (atStep U i.val).edgeSet = {e i}} =
+      (((Fintype.card V).choose 2 - m).factorial : ℝ) /
+        (((Fintype.card V).choose 2).factorial : ℝ) := by
   sorry
 
 /-- §1.2. The process at a fixed feasible step is uniform. -/
@@ -110,8 +132,8 @@ def cutSum (n : ℕ) (p : I) : ℝ :=
       (p : ℝ) ^ (k - 1) * (1 - (p : ℝ)) ^ (k * (n - k))
 
 /-- §2.1. A bad graph has a nontrivial component on at most half the vertices. -/
-theorem fail_singleBlock_le (n : ℕ) (p : I) :
-    (SimpleGraph.binomialRandom (Fin n) p).real {G | ¬ singleBlock G} ≤ cutSum n p := by
+theorem fail_singleBlock_le [Fintype V] (p : I) :
+    (SimpleGraph.binomialRandom V p).real {G | ¬ singleBlock G} ≤ cutSum (Fintype.card V) p := by
   sorry
 
 /-- §2.2. A designated edge is the first of all 2n−3 incident clocks, after s. -/
@@ -121,15 +143,11 @@ theorem pairBirth_mass [Fintype V] (s : I) (x y : V) (hxy : x ≠ y) :
   sorry
 
 /-- §2.2. A uniform-in-time estimate, including the endpoints. -/
-theorem fail_later_le (n : ℕ) (hn : 2 ≤ n) (s : I) :
-    (clocks (Fin n)).real {U | ∃ t : I, s ≤ t ∧ ¬ singleBlock (atTime U t)} ≤
-      cutSum n s + (n.choose 2 : ℝ) * (1 - (s : ℝ)) ^ (2 * n - 3) /
-        ((2 * n - 3 : ℕ) : ℝ) := by
+theorem fail_later_le [Fintype V] (hn : 2 ≤ Fintype.card V) (s : I) :
+    (clocks V).real {U | ∃ t : I, s ≤ t ∧ ¬ singleBlock (atTime U t)} ≤
+      cutSum (Fintype.card V) s + ((Fintype.card V).choose 2 : ℝ) *
+        (1 - (s : ℝ)) ^ (2 * Fintype.card V - 3) / ((2 * Fintype.card V - 3 : ℕ) : ℝ) := by
   sorry
-
-/-- Window parameters, clipped to handle every finite order. -/
-def logTime (a b : ℝ) (n : ℕ) : I :=
-  Set.projIcc 0 1 zero_le_one ((a * Real.log n + b) / n)
 
 /-- §2.3. The cut estimate vanishes above the half-threshold scale. -/
 theorem cutSum_tendsto_zero (a : ℝ) (ha : 1 / 2 < a) :
@@ -196,13 +214,13 @@ theorem connected_zero_one (p : ℕ → I) :
   sorry
 
 /-- §4.1. Transfer an increasing event from two binomial samples at one order. -/
-theorem sandwich (n m : ℕ) (p q : I) (A : Set (SimpleGraph (Fin n))) (hA : IsUpperSet A) :
-    (SimpleGraph.binomialRandom (Fin n) p).real A -
-      (SimpleGraph.binomialRandom (Fin n) p).real {G | m < G.edgeSet.ncard} ≤
-      (clocks (Fin n)).real {U | atStep U m ∈ A} ∧
-    (clocks (Fin n)).real {U | atStep U m ∈ A} ≤
-      (SimpleGraph.binomialRandom (Fin n) q).real A +
-      (SimpleGraph.binomialRandom (Fin n) q).real {G | G.edgeSet.ncard < m} := by
+theorem sandwich [Fintype V] (m : ℕ) (p q : I) (A : Set (SimpleGraph V)) (hA : IsUpperSet A) :
+    (SimpleGraph.binomialRandom V p).real A -
+      (SimpleGraph.binomialRandom V p).real {G | m < G.edgeSet.ncard} ≤
+      (clocks V).real {U | atStep U m ∈ A} ∧
+    (clocks V).real {U | atStep U m ∈ A} ≤
+      (SimpleGraph.binomialRandom V q).real A +
+      (SimpleGraph.binomialRandom V q).real {G | G.edgeSet.ncard < m} := by
   sorry
 
 /-- §4.1. Concentration on the scale needed in the connectivity window. -/

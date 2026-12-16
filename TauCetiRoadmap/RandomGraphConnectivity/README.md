@@ -31,10 +31,10 @@ and the binomial window. Layer 4 transfers the window to a fixed edge count.
 
 ## Conventions
 
-- Use `SimpleGraph V` on any finite vertex type for finite identities,
+- Use `SimpleGraph V` on any finite vertex type for finite identities and bounds,
   with $n=|V|$, $N=\binom n2$. Use `Fin n` for limits. For an edge time
   $p$ use `unitInterval` and write $G(n,p)$ for
-  `SimpleGraph.binomialRandom (Fin n) p`. A parameter $m$ in $G(n,m)$
+  `SimpleGraph.binomialRandom V p` on that vertex type. A parameter $m$ in $G(n,m)$
   is a natural number of edges. Limits concern probabilities for each $n$.
   There is no coupling between different orders.
 - The threshold is closed, including all ties. At a fixed parameter this
@@ -62,6 +62,8 @@ the adjacency criterion and `law_atTime`, the native binomial law at
 each $t$. Identify $G_1$ with the complete graph everywhere and $G_0$
 with the edgeless graph almost surely. Show invariance in law under
 permutations of all eligible pairs, acting on the clocks.
+Define the clipped times `logTime` of the conventions for use in all
+three subsequent layers.
 
 For $0\le s\le t\le1$, $s<1$, put $q=(t-s)/(1-s)\in[0,1]$. For every
 fixed graph $F$ and every set $A$ of graphs prove `two_times`,
@@ -71,10 +73,10 @@ $$
  =\Pr(G_s=F)\Pr(F\cup H\in A),\qquad H\sim G(n,q).
 $$
 
-At $s=1$ the pair of graphs is deterministic. Give the same factorization
-with the first event intersected with any finite collection of prescribed
-earlier snapshots, whose probabilities on the right include the same
-earlier restrictions. Thus the transition gives the finite-dimensional laws.
+At $s=1$ the pair of graphs is deterministic. Prove `history_transition`
+by intersecting $\{G_s=F\}$ on both sides with any finite collection of
+prescribed snapshots at times at most $s$. On the right this changes
+only the first factor. The transition thus gives the finite-dimensional laws.
 
 **Route.** Finite edge indicators read measurable comparisons. For a fixed
 $t$ remove the null union of coordinate equalities and apply the uniform
@@ -107,8 +109,9 @@ Prove the following on a common event of probability one.
   Conversely `full_range` gives $|E(H_m)|=m$ and $H_m=G_t$ for some
   $t$ for each $m\le N$.
 
-Give the joint probabilities of specified prefixes of distinct eligible
-edges. An ordered prefix of length $m\le N$ has probability $(N-m)!/N!$.
+Prove `prefix_mass` for any ordered list of $m$ distinct eligible edges.
+The probability that the first $m$ steps add exactly those edges, in
+order, is $(N-m)!/N!$. Eligibility and distinctness imply $m\le N$.
 Derive `law_atStep`, assigning probability $1/\binom Nm$ to each graph
 with $m$ edges and zero to all others. Given the prefix of length $m<N$,
 the next edge is uniform on the remaining pairs.
@@ -262,7 +265,7 @@ $O(n^{1-2a})$, using $e^{3s_n}=O(1)$. This gives the full range of
 fractions asserted here. [C], Lemma 5.3 and (5.1), use the particular
 starting fraction $2/3$ and an upper time $2\log n/n$.
 
-*Needs:* §§2.1–2.2; Mathlib `Nat.choose_le_pow_div`,
+*Needs:* §§1.1, 2.1–2.2; Mathlib `Nat.choose_le_pow_div`,
 `Real.pow_div_factorial_le_exp`, `Real.add_one_le_exp`, geometric series
 and logarithms dominated by positive powers.
 
@@ -292,7 +295,7 @@ law at the point $j=0$, namely $e^{-\lambda_n}$, which tends to zero
 in this regime. For $a\le0$ every vertex is isolated. Compare [C],
 Proposition 5.1, pp. 82–83.
 
-*Needs:* §2.3 for the time convention; RandomGraphs §11.3;
+*Needs:* §1.1 for the time convention; RandomGraphs §11.3;
 NormalAndPoissonApproximationForDependentSums §5.2;
 Mathlib `MeasureTheory.tvDist`, `ProbabilityTheory.poissonMeasure_real_singleton`,
 real logarithm and exponential estimates.
@@ -372,8 +375,8 @@ $$
  \le\Pr(G_q\in A)+\Pr(M_q<m).
 $$
 
-No ordering of $p,q$ is required. Also prove `edgeCount_window`:
-for each fixed real $b$, at $p_n=$ `logTime 1 b n`,
+No ordering of $p,q$ is required. For each fixed real $b$ prove
+`edgeCount_window` at $p_n=$ `logTime 1 b n`. The quantity
 $2M_{p_n}/n-\log n$ converges in probability to $b$.
 
 **Route.** The two set inclusions follow from rank coupling and
@@ -383,7 +386,7 @@ pairs. The mean is $Np_n$ and variance $Np_n(1-p_n)$.
 The centered scaled mean is $b-(\log n+b)/n$ eventually and the
 scaled variance is $O((\log n)/n)$. Apply Chebyshev.
 
-*Needs:* §§1.1–1.2, 2.3 for the clock and time definitions;
+*Needs:* §§1.1–1.2 for the clock and time definitions;
 Tau Ceti `SimpleGraph.iIndepFun_mem_edgeSet_binomialRandom`;
 Mathlib `ProbabilityTheory.IndepFun.variance_sum`,
 `ProbabilityTheory.meas_ge_le_variance_div_sq`.
