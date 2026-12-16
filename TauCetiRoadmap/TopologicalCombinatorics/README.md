@@ -722,7 +722,7 @@ adjacent. Basic facts, proved here:
 - Two distinct points are adjacent exactly when they are two vertices of one simplex
   `z, z + e_(σ 0), z + e_(σ 0) + e_(σ 1), …` of the Freudenthal triangulation of `ℝᵈ`, the
   triangulation that carries the staircase cells of 1.1 in the coordinates `z`; here it is
-  restricted to a cube instead of the order simplex. The route of 6.2 does not use this.
+  restricted to a box instead of the order simplex. The route of 6.2 does not use this.
 - A point `x` of the board with `0 < x j < n j` for every `j` has `2 (2ᵈ − 1)` neighbours other
   than itself. For `d = 2` they are the six points at `(±1, 0)`, `(0, ±1)`, `±(1, 1)` from it,
   the neighbours of a cell of a hexagonal Hex board.
@@ -741,15 +741,17 @@ are a colour `i` and a chain of colour `i` from a point `x` of `hexBoard n` with
 point `y` with `y i = n i`. (Björner–Matoušek–Ziegler, Theorem 1.3, p. 6, for the cube
 surrounded by an extra layer of points with prescribed colours, Definition 1.2, p. 5, and
 Theorem 1.1, p. 4, for `d = 2` on boards with sides of any lengths; they name Gale's paper as
-the source of their treatment. The statement here, on boxes without the extra layer, is proved
-here from Brouwer's theorem.) For `d = 0` the board is one point and there is no colour, so no
-colouring exists and the statement holds vacuously. If `n i = 0` for some `i`, every point of
-the board has `i`-th coordinate `0`, and a point of colour `i`, if there is one, is a chain by
-itself. A colour that is not used has no chain, so the colour found is one that is used.
+the source of their treatment. The statement here, on boxes with sides of any lengths, is
+proved here from Brouwer's theorem.) For `d = 0` the board is one point and there is no
+colour, so no colouring exists and the statement holds vacuously. If `n i = 0` for some `i`,
+every point of the board has `i`-th coordinate `0`, and a point of colour `i`, if there is
+one, is a chain by itself. A colour that is not used has no chain, so the colour found is one
+that is used.
 
-Björner–Matoušek–Ziegler derive the theorem from Brouwer's theorem through the
-piecewise-linear map on the triangulation of the cube by the cliques of the board (p. 9). The
-route below averages along the diagonal direction instead, which needs no facts about
+Björner–Matoušek–Ziegler derive the theorem on the cube `{0, …, n}ᵈ` from Brouwer's theorem
+(p. 9), with the signs of step 1 and the one-sign observation of step 5, extending `g` linearly
+over the triangulation of the cube by the cliques of the board. The route below replaces that
+extension by an average along the diagonal direction, which needs no facts about
 triangulations.
 
 Route (proved here). Let `d ≥ 1` and suppose that no colour has such a chain. Write `K` for the
@@ -767,8 +769,8 @@ vectors.
    `0 ≤ t ≤ t' < 1` and real `a`, `⌈a − t'⌉ ≤ ⌈a − t⌉ ≤ ⌈a − t'⌉ + 1`, so every coordinate of
    `u x t − u x t'` is `0` or `1`: any two of the points `u x t` are adjacent. With
    `r = a − ⌊a⌋`, `⌈a − t⌉` equals `⌊a⌋ + 1` for `t < r` and `⌊a⌋` for `r ≤ t < 1`, so its
-   integral over `[0, 1]` is `a`; hence the integral of `u x t` over `t` in `[0, 1]` is `x`.
-3. *The map.* Let `F x` be the integral of `g (u x t)` over `t` in `[0, 1]`, coordinatewise.
+   integral over `[0, 1)` is `a`; hence the integral of `u x t` over `t` in `[0, 1)` is `x`.
+3. *The map.* Let `F x` be the integral of `g (u x t)` over `t` in `[0, 1)`, coordinatewise.
    The integrand is measurable, each coordinate of `u x t` being antitone in `t`, and takes
    finitely many values, all in `K`, so `F` maps `K` into `K`. For reals `a ≤ a'`, the `t` in
    `[0, 1)` with `⌈a − t⌉ ≠ ⌈a' − t⌉` are those for which `[a − t, a' − t)` contains an integer;
@@ -780,7 +782,7 @@ vectors.
    `F` to all of `Fin d → ℝ` by the same formula, with `g v = v` off the board; Tau Ceti's
    Brouwer theorem gives `x` in `K` with `F x = x`.
 5. *No fixed point.* By step 2, `F x − x` is the integral of `s (u x t) · e_(c (u x t))` over
-   `t` in `[0, 1]`. Any two of the points `u x t` are adjacent, so by step 1 those of colour
+   `t` in `[0, 1)`. Any two of the points `u x t` are adjacent, so by step 1 those of colour
    `i` all carry one sign `σᵢ`, and the `i`-th coordinate of the integral is `σᵢ` times the
    measure of the set of `t` in `[0, 1)` with `c (u x t) = i`. These `d` sets cover `[0, 1)`, so
    one of them has positive measure and `F x ≠ x`, a contradiction.
@@ -805,14 +807,16 @@ piecewise-linear interpolation of `g` (a remark; the route does not use it).
   `16` colourings for sides `(1, 1)` and `118` of the `512` for sides `(2, 2)` have none.
 
 *Needs:* 6.1; Tau Ceti `TauCeti.brouwerFixedPoint_compactConvex_continuousOn`; Mathlib
-`Int.ceil`, `Int.measurable_ceil`, `intervalIntegral`, `LipschitzOnWith.continuousOn`. (Proved
-here.)
+`Int.ceil`, `Int.measurable_ceil`, `intervalIntegral`, `LipschitzOnWith.continuousOn`,
+`isCompact_univ_pi`, `isCompact_Icc`, `convex_pi`, `convex_Icc`, `Convex.set_average_mem`.
+(Proved here.)
 
 ### Dependencies
 
 6.1 uses Mathlib `Fintype.piFinset`, `Finset.Icc`. 6.2 uses 6.1 and Tau Ceti's
 `TauCeti.brouwerFixedPoint_compactConvex_continuousOn`; Mathlib `Int.ceil`,
-`Int.measurable_ceil`, `intervalIntegral`, `LipschitzOnWith.continuousOn`. No other layer.
+`Int.measurable_ceil`, `intervalIntegral`, `LipschitzOnWith.continuousOn`, `isCompact_univ_pi`,
+`isCompact_Icc`, `convex_pi`, `convex_Icc`, `Convex.set_average_mem`. No other layer.
 
 ## Downstream consumers
 
@@ -863,9 +867,10 @@ continuous splitting that this roadmap does not specify; Schrijver's theorem and
 `±1, …, ±n` on a flag, is part of the route of 2.1); Kneser hypergraphs; the
 Lusternik–Schnirelmann–Borsuk covering theorem; the equivalence of Borsuk–Ulam with its other
 classical forms; that two-dimensional Hex has only one winner, and winning strategies for Hex
-(Björner–Matoušek–Ziegler, §1.3); the derivation of Brouwer's theorem from the Hex theorem,
-which would reprove a theorem Tau Ceti has; Sperner's lemma for arbitrary triangulations and
-polytopal subdivisions; every algorithm or path-following procedure as a target.
+(Björner–Matoušek–Ziegler, §1.3, and Exercise 13, p. 12); the derivation of Brouwer's theorem
+from the Hex theorem, which would reprove a theorem Tau Ceti has; Sperner's lemma for
+arbitrary triangulations and polytopal subdivisions; every algorithm or path-following
+procedure as a target.
 
 Prior formalization. The two-dimensional Hex theorem, on the board `{0, …, a} × {0, …, b}` with
 the same six neighbours and two colours, is proved without `sorry` as
@@ -878,7 +883,17 @@ strategy stealing for positional games on a finite board in which both players h
 the same winning family, closed under taking supersets
 (`Combinatorics.MoverWins.of_opponentWins_empty`, `Combinatorics.not_opponentWins_empty`). The
 two players of Hex have different winning families, and nothing about strategies is stated
-here.
+here. Two results near 6.2 are also proved outside Tau Ceti, and neither gives it directly:
+PaperLib's `exists_zero_poincare_miranda_unitCube` (in
+`PaperLib/Topology/FixedPoint/AcuteAngleZero.lean`) gives a zero in `[−1, 1]ᵈ` of a map
+continuous on that cube whose `i`-th coordinate is at most `0` on the face `y i = −1` and at
+least `0` on the face `y i = 1`, so it still needs a continuous map built from the colouring as
+in steps 2–3; and the cubical Sperner lemma `weaker_cubical_sperner` of the repository
+harfe/fixed-point-theorems-lean4 (file `FixedPointTheorems/cubical_sperner.lean`, copied into
+several other repositories) gives a simplex with all labels `0, …, n` for a labelling of the
+grid `{0, …, p}ⁿ` that avoids label `k` where the `k`-th coordinate is `0` and has label at
+most `k` where it is `p`, which needs equal sides and a labelling with these face conditions
+that a Hex colouring does not supply.
 
 ## Exact supplier contracts
 
@@ -922,7 +937,13 @@ here.
   `Mathlib/MeasureTheory/Function/Floor.lean`: `Int.measurable_ceil` (the ceiling is
   measurable). `intervalIntegral` (the integral over an interval).
   `Mathlib/Topology/EMetricSpace/Lipschitz.lean`: `LipschitzOnWith.continuousOn` (a map
-  Lipschitz on a set is continuous on it).
+  Lipschitz on a set is continuous on it). `Mathlib/Topology/Compactness/Compact.lean`:
+  `isCompact_univ_pi` (a product of compact sets is compact).
+  `Mathlib/Topology/Order/Compact.lean`: `isCompact_Icc` (closed intervals of `ℝ` are compact).
+  `Mathlib/Analysis/Convex/Basic.lean`: `convex_pi`, `convex_Icc` (products of convex sets, and
+  closed intervals, are convex). `Mathlib/Analysis/Convex/Integral.lean`:
+  `Convex.set_average_mem` (the average, over a set of positive finite measure, of an integrable
+  function with values almost everywhere in a closed convex set lies in that set).
 
 ### From Tau Ceti
 
