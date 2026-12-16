@@ -95,12 +95,12 @@ def IsQuasiGeodesicWith (c b : ℝ≥0) (γ : ℝ → X) (t t' : ℝ) : Prop :=
     dist (γ s) (γ s') ≤ c * |s - s'| + b ∧ |s - s'| ≤ c * dist (γ s) (γ s') + c * b
 
 /-- **Stability of quasi-geodesics** (§3.1): a quasi-geodesic stays within bounded Hausdorff
-distance of a geodesic with the same endpoints. -/
-theorem HasSlimTrianglesWith.exists_hausdorffDist_le [TauCeti.IsGeodesicSpace X] {δ : ℝ}
-    (h : HasSlimTrianglesWith X δ) (c b : ℝ≥0) :
-    ∃ R : ℝ, ∀ (γ σ : ℝ → X) (t t' : ℝ), IsQuasiGeodesicWith c b γ t t' →
-      TauCeti.IsGeodesicSegment σ (γ t) (γ t') →
-      Metric.hausdorffDist (γ '' Set.Icc t t') (σ '' Set.Icc (0 : ℝ) 1) ≤ R := by
+distance of a geodesic with the same endpoints. The bound does not depend on the space. -/
+theorem HasSlimTrianglesWith.exists_hausdorffDist_le (δ : ℝ) (c b : ℝ≥0) :
+    ∃ R : ℝ, ∀ (X : Type*) [PseudoMetricSpace X] [TauCeti.IsGeodesicSpace X],
+      HasSlimTrianglesWith X δ → ∀ (γ σ : ℝ → X) (t t' : ℝ), IsQuasiGeodesicWith c b γ t t' →
+        TauCeti.IsGeodesicSegment σ (γ t) (γ t') →
+        Metric.hausdorffDist (γ '' Set.Icc t t') (σ '' Set.Icc (0 : ℝ) 1) ≤ R := by
   sorry
 
 /-! ## Layer 4: hyperbolic groups -/
@@ -108,27 +108,27 @@ theorem HasSlimTrianglesWith.exists_hausdorffDist_le [TauCeti.IsGeodesicSpace X]
 variable {G ι : Type*} [Group G]
 
 /-- The four-point condition for the word metric of `P`, in distance form (§4.1). -/
-def IsHyperbolicWithGenerators (P : Group.Generators G ι) (δ : ℝ) : Prop :=
+def Group.Generators.IsHyperbolicWith (P : Group.Generators G ι) (δ : ℝ) : Prop :=
   ∀ w x y z : G,
     (P.wordLength (x⁻¹ * z) + P.wordLength (w⁻¹ * y) : ℝ) ≤
       max (P.wordLength (x⁻¹ * y) + P.wordLength (w⁻¹ * z) : ℝ)
         (P.wordLength (y⁻¹ * z) + P.wordLength (w⁻¹ * x) : ℝ) + 2 * δ
 
 /-- A hyperbolic group: some finite generating family has a hyperbolic word metric (§4.1). -/
-class IsHyperbolicGroup (G : Type*) [Group G] : Prop where
+class Group.IsHyperbolic (G : Type*) [Group G] : Prop where
   exists_isHyperbolicWith :
-    ∃ (n : ℕ) (P : Group.Generators G (Fin n)) (δ : ℝ), IsHyperbolicWithGenerators P δ
+    ∃ (n : ℕ) (P : Group.Generators G (Fin n)) (δ : ℝ), Group.Generators.IsHyperbolicWith P δ
 
 /-- Hyperbolicity does not depend on the finite generating family (§4.1). -/
-theorem isHyperbolicGroup_iff [Finite ι] (P : Group.Generators G ι) :
-    IsHyperbolicGroup G ↔ ∃ δ, IsHyperbolicWithGenerators P δ := by
+theorem Group.isHyperbolic_iff [Finite ι] (P : Group.Generators G ι) :
+    Group.IsHyperbolic G ↔ ∃ δ, Group.Generators.IsHyperbolicWith P δ := by
   sorry
 
 /-! ## Layer 5: Dehn's algorithm -/
 
 /-- In a hyperbolic group, a nonempty word all of whose short subwords are geodesic does not
 represent the identity (§5.2). -/
-theorem exists_forall_wordProd_ne_one [IsHyperbolicGroup G] [Finite ι]
+theorem exists_forall_wordProd_ne_one [Group.IsHyperbolic G] [Finite ι]
     (P : Group.Generators G ι) :
     ∃ k : ℕ, ∀ l : List (ι × Bool), l ≠ [] →
       (∀ l' : List (ι × Bool), l' <:+: l → l'.length ≤ k → P.IsGeodesic l') →
@@ -138,19 +138,19 @@ theorem exists_forall_wordProd_ne_one [IsHyperbolicGroup G] [Finite ι]
 /-! ## Layer 6: cyclic subgroups and centralizers -/
 
 /-- An element of infinite order generates a quasi-isometrically embedded subgroup (§6.1). -/
-theorem exists_mul_abs_le_wordLength_zpow [IsHyperbolicGroup G] [Finite ι]
+theorem exists_mul_abs_le_wordLength_zpow [Group.IsHyperbolic G] [Finite ι]
     (P : Group.Generators G ι) {g : G} (hg : ¬IsOfFinOrder g) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ n : ℤ, ε * |(n : ℝ)| ≤ P.wordLength (g ^ n) := by
   sorry
 
 /-- The centralizer of an element of infinite order is virtually cyclic (§6.2). -/
-theorem finiteIndex_zpowers_subgroupOf_centralizer [IsHyperbolicGroup G] {g : G}
+theorem finiteIndex_zpowers_subgroupOf_centralizer [Group.IsHyperbolic G] {g : G}
     (hg : ¬IsOfFinOrder g) :
     ((Subgroup.zpowers g).subgroupOf (Subgroup.centralizer {g})).FiniteIndex := by
   sorry
 
 /-- A hyperbolic group has no subgroup isomorphic to `ℤ²` (§6.2). -/
-theorem not_injective_of_int_prod_int [IsHyperbolicGroup G] (f : Multiplicative (ℤ × ℤ) →* G) :
+theorem not_injective_of_int_prod_int [Group.IsHyperbolic G] (f : Multiplicative (ℤ × ℤ) →* G) :
     ¬Function.Injective f := by
   sorry
 
