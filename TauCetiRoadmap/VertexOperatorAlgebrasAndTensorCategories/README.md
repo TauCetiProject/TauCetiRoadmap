@@ -102,6 +102,48 @@ translation covariance additionally need the full covariance/Jacobi comparison.
 Integer grading and finite pieces do not alone supply conformal data. Super
 or complex-weight analogues retain their own parity and grading hypotheses.
 
+For the finite-Laurent part of this field comparison, use the ordinary
+coefficient family f:ℤ→M and the existing scoped AddMonoidAlgebra action
+from `Mathlib.Algebra.MonoidAlgebra.PointwiseSMul`. Under Ring R,
+AddCommGroup M and Module R M, take g:LaurentPolynomial R and reuse the
+existing scalar Laurent derivative. Prove, for every n:ℤ,
+
+`(n+1:ℤ) • (g • f)(n+1) = (LaurentPolynomial.derivative g • f)n
+  + (g • (fun i:ℤ => (i+1:ℤ) • f(i+1)))n`,
+
+and its residue consequence
+
+`(g • (fun i:ℤ => (i+1:ℤ) • f(i+1)))(−1)
+  = −(LaurentPolynomial.derivative g • f)(−1)`.
+
+Expand the existing finite coefficient formula and reindex its derivative
+sum on all integers. The derivative support is contained in the translated
+support of g; equality is unnecessary for constants or torsion-killed
+coefficients. Only canonical integer scalars commute with the coefficient
+action. No characteristic-zero, lower-bound, support condition on f, or
+polynomial-action Module instance is required. No unconditional
+R-linear-in-f bundle is asserted over noncommutative R.
+
+Over ℂ, identify each finite scalar family with its Laurent polynomial,
+and conversely recover the finite coefficient family of every Laurent
+polynomial. Use `Finsupp.ofSupportFinite_coe` and the finite-support finsum
+identity to identify original lpSMul with this action at every coefficient,
+original deriv with the coefficient expression above, and original res
+with evaluation at −1. Transport through the j=−n−1 field dictionary.
+The generic Ring R law needs its independent finite-sum proof, rather
+than a deduction from the complex specialization. This supplier proves
+neither operator translation nor all-state Jacobi; Layer 2.1a's infinite
+negative-binomial finite-contribution argument remains separate.
+
+Dependency direction: existing scalar Laurent derivative and scoped
+coefficient action → these two all-integer laws → the complete complex
+lpSMul/deriv/res dictionary → the formal-field comparison. Reuse existing
+carriers and scalar calculus. Before native adoption check current-main
+and open-PR semantic overlap, final names/placement, actual Mathlib-pin
+compatibility and scoped-instance inference; validate the native closure,
+full original coefficient consumers and stock/axiom checks on OD.
+The new generic native laws and comparison consumers remain UNRUN.
+
 Keep state differentiation `Y(Tu)=∂Y(u)` separate from operator translation
 `[T,Y(u)]=∂Y(u)`. Vacuum, creation, regularity and all-state locality together
 with the first law do not supply the second. For example, on ℂ[X] put
