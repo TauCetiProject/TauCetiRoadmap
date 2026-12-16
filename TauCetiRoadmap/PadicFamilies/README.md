@@ -2313,8 +2313,6 @@ Layer 2 supplies the global family symbol charts, coherent eigensymbols and clas
 
 ## Layer 4: Galois representations, Selmer conditions and family reciprocity
 
-<a id="40-finite-level-modular-zeta-classes-and-cyclotomic-bounds"></a>
-
 ### 4.0 Finite-level inputs and the family Euler-system bound
 
 #### 4.0.1 Geometric classes, moments and norm relations
