@@ -9492,10 +9492,12 @@ laws) with `FormalGroup.IsComm`.
   with the pinned local-field Herbrand and upper-numbering declarations when `k` is finite
   (§3a.2); the absolute upper filtration `G_K^v` of `G_K` (closed normal, decreasing,
   `G_K^0 = I_K`, trivial intersection, mapping onto the upper group of every finite Galois
-  subextension) (§4a.1); and the equivalence of finite separable extensions of `K^un` and
-  `K̂^un` identifying `I_K` with `G_{K̂^un}` and preserving the lower and nonnegative upper
-  filtrations of inertia, `ord_K(p)` and the normalized different (§4a.3). Sections R07.6.2 and
-  R07.6.5 consume exactly these.
+  subextension) (§4a.1); the Herbrand function for a finite separable extension `L/K` and the
+  open-subgroup identity `G_K^u ∩ G_L = G_L^(ψ_{L/K}(u))` (§4a.2); and the equivalence of finite
+  separable extensions of `K^un` and `K̂^un` identifying `I_K` with `G_{K̂^un}` and preserving
+  the lower and nonnegative upper filtrations of inertia, `ord_K(p)` and the normalized different
+  (§4a.3). §§R07.6.2 and R07.6.5 consume §§3a.1–3a.2, 4a.1 and 4a.3. §R07.4.3 consumes
+  §§3a.2 and 4a.1–4a.2 for the Kummer tower.
 - **PadicPeriodRings.** §§1.1–1.2, 1.6, 1.9, 2.1, 2.8, 3.1–3.3 supply `C_p`, `A_inf`, `θ`,
   `B_dR^+`, `B_dR`, the period `t` with `g(t) = χ(g)t`, the continuous Galois action,
   `padicComplex_fixed_eq`, `tate_normalizedTrace`, `tate_almostEtale`,

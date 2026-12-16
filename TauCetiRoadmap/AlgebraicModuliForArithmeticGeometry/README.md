@@ -9084,7 +9084,9 @@ Here K is complete and nontrivially valued; the source is the étale ringed site
 
 For the proof, construct the morphism of étale ringed topoi using analytic charts and flat local stalk comparisons; then use coherent-module equivalence between rigid Tate and étale sites; then apply Chow modifications and coherent dévissage for algebraic spaces to reduce to proper scheme GAGA; use cohomological descent rather than claiming proper spaces are projective schemes.
 
-*Needs:* `analytification_descent`; §2.3 (`devissageViaChow`); SchemeAndStackFoundations §2.10 and
+*Needs:* `analytification_descent`; §2.3 (`devissageViaChow` for the scheme argument, carried out
+on Noetherian algebraic spaces using [Stacks, Lemma 69.14.6](https://stacks.math.columbia.edu/tag/08AN));
+SchemeAndStackFoundations §2.10 and
 §4.15 (`spaceChowModification` for proper integral spaces over a field, using
 [Stacks 088U](https://stacks.math.columbia.edu/tag/088U) for relative Chow modifications);
 AdicSpacesPartIII §R3.7 (*proper-gaga* and *proper-gaga-coherent-equivalence*); Layer 3.

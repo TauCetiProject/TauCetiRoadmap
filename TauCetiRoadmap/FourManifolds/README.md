@@ -544,7 +544,7 @@ and 8.16's Hopf projection, on which §2.2 defines the Hopf invariant and
 Whitehead products; gap:top-manifold-cw-type supplies the CW type of the
 punctured manifold; TangentialBordism
 5.2 supplies the finite embedded collapse; IntegralLattices §6A supplies the normal forms and
-Tau Ceti’s `TauCeti.IntegralLattice.orthogonalSplittingIsometry` supplies the splitting.
+Tau Ceti's `TauCeti.IntegralLattice.orthogonalSplittingIsometry` supplies the splitting.
 
 ## Layer 3: Topological surgery, realization and classification
 
