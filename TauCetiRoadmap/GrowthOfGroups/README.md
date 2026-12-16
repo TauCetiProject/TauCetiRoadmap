@@ -316,7 +316,7 @@ bridsonHaefliger99, Chapter III.Γ, Theorem 2.18). Two geodesic words with the s
 within `k` of each other, prefix by prefix. So whether a geodesic word is least is decided by
 an automaton whose state, after a prefix `l`, is the set of `h` with `P.wordLength h ≤ k` such
 that `P.wordProd l * h` is the product of a word of the length of `l`, less than `l`, that has
-stayed within `k` of `l` (epsteinEtAl92, Theorems 2.5.1 and 3.4.5).
+stayed within `k` of `l` (epsteinEtAl92, Proposition 2.5.11 and Theorem 3.4.5).
 
 *Needs:* §§3.1–3.3; HyperbolicGroups §§2.2, 4.1.
 
