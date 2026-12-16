@@ -1,0 +1,12 @@
+# Progress log: MarkovBranchingTrees
+
+An append-only record of what landed on the MarkovBranchingTrees roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"5e2ec33b3ab73ee92eccaef74b8c41e569da44f0","prs":[60088],"roadmap":"MarkovBranchingTrees","to_sha":"ec0b2391049c65f769596bc04b3403a83c2e617e"}-->
+## MarkovBranchingTrees: 2026-12-15 to 2026-12-16 (`5e2ec33` to `ec0b239`)
+
+The roadmap's first work gives unordered rooted trees two statistics from its opening section, leaf count and truncation at a given depth (TauCeti#60088). The [leaf count](https://taucetiproject.org/docs/TauCeti/Combinatorics/ButcherTree/LeafCount.html#TauCeti.ButcherTree.leafCount) is computed on ordered representatives, counting one at a childless root and summing over the children otherwise. It is shown to be unchanged by [sibling swaps](https://taucetiproject.org/docs/TauCeti/Combinatorics/ButcherTree/LeafCount.html#TauCeti.OrderedTree.Swap.orderedLeaves_eq), so it descends to unordered shapes. Its [node equation](https://taucetiproject.org/docs/TauCeti/Combinatorics/ButcherTree/LeafCount.html#TauCeti.ButcherTree.leafCount_node) covers both the empty and the nonempty graft, and the bounds [one leaf at least](https://taucetiproject.org/docs/TauCeti/Combinatorics/ButcherTree/LeafCount.html#TauCeti.ButcherTree.one_le_leafCount) and [no more leaves than vertices](https://taucetiproject.org/docs/TauCeti/Combinatorics/ButcherTree/LeafCount.html#TauCeti.ButcherTree.leafCount_le_order) are proved. [Truncation](https://taucetiproject.org/docs/TauCeti/Combinatorics/ButcherTree/LeafCount.html#TauCeti.ButcherTree.trunc) keeps the vertices of depth at most r and comes with its recursion and the [composition rule](https://taucetiproject.org/docs/TauCeti/Combinatorics/ButcherTree/LeafCount.html#TauCeti.ButcherTree.trunc_trunc): truncating at r after s is truncating at their minimum. A supporting lemma shows that [every multiset of shapes is the child multiset of some ordered tree](https://taucetiproject.org/docs/TauCeti/Combinatorics/ButcherTree/Basic.html#TauCeti.ButcherTree.exists_eq_childMultiset).
+
+The rest of §1.1 has not landed. That includes height, the facts that truncation fixes short trees and separates shapes, countability and measurability of the shape space, and the comparison with plane trees. Nothing from the root splits of §1.2 onward exists yet, so there is no branching law.
