@@ -745,8 +745,6 @@ sets, the jump, the arithmetical hierarchy with Post's theorem, the Limit Lemma,
 calculus, the low simple set, the Friedberg–Muchnik theorem and Sacks splitting with its
 corollaries, and names infinite injury, permitting, density arguments and jump inversion as outside
 its scope. SecondOrderArithmetic owns Kleene's tree, the low basis theorem and PA degrees.
-HigherRecursionTheory owns hyperarithmetic sets and hyperdegrees, and AdmissibleSets owns Sacks's
-theorem on countable admissible ordinals.
 
 Outside this roadmap:
 
@@ -755,7 +753,8 @@ Outside this roadmap:
 - Robinson's jump interpolation theorem, Shoenfield's thickness lemma as a stand-alone theorem,
   and a second proof of density by index sets;
 - hypersimple, hyperhypersimple and maximal sets and the lattice of c.e. sets;
-- algorithmic randomness, computable structure theory and Weihrauch reducibility.
+- algorithmic randomness, computable structure theory and Weihrauch reducibility;
+- hyperarithmetic sets and hyperdegrees, and Sacks's theorem on countable admissible ordinals.
 
 ## Exact supplier contracts
 
