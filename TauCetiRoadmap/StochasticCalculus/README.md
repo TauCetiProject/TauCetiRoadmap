@@ -2797,7 +2797,7 @@ has full support in that closed set of paths as well.
   closed set of paths vanishing at both ends, not all of C([0, 1], ℝ).
 
 *Needs:* §1.2 (Wiener space), §1.4 (the bridge law), Tau Ceti `TauCeti.standardBrownianBridgePath`
-and `TauCeti.standardBrownianBridgeMeasure` (the bridge map and its image of Wiener measure),
+and `TauCeti.standardBrownianBridgeMeasure` (the bridge map and its image of Wiener measure);
 §6.1 (restart at deterministic times), §6.2 (reflection), §8.2 and §8.3 (the Cameron–Martin
 density and polygonal interpolation).
 
