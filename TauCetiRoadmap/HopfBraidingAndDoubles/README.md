@@ -524,6 +524,41 @@ conjugacy class, provide a representative and a proved isomorphism type
 and order of its centralizer. A table of orders alone does not supply the
 centralizers' own conjugacy-class counts.
 
+### Bounds on the remaining socle-classification slices
+
+For a finite group, let β be the number of distinct minimal normal
+subgroups, α the number of G-conjugacy classes outside its socle,
+γ=k−α the number inside, and d=k−β. The defect d is distinct from α.
+For nontrivial G, prove β≥1 and γ≥β+1: distinct minimal normal
+subgroups intersect only at the identity, and each contains a distinct
+nonidentity G-conjugacy class, because it is normal. These classes
+and the identity class all lie in the socle. Consequently
+α+1≤d≤k−1. With k≤9 this gives α≤7 and d≤8.
+The trivial group is handled separately: k=1, β=0 and α=0.
+
+Thus the still unclassified α≥5 slices have only the following
+necessary parameter combinations; the rows do not assert existence.
+
+| α | k | Allowed β | Corresponding d=k−β |
+|---|---|---|---|
+| 5 | 7 | 1 | 6 |
+| 5 | 8 | 1,2 | 7,6 |
+| 5 | 9 | 1,2,3 | 8,7,6 |
+| 6 | 8 | 1 | 7 |
+| 6 | 9 | 1,2 | 8,7 |
+| 7 | 9 | 1 | 8 |
+
+The remaining classification supplier must explicitly present all
+members of these restricted defect-6, defect-7 and defect-8 slices,
+with their parameter/action restrictions, socles, complete conjugacy
+classes and centralizer isomorphisms, and prove completeness and
+nonduplication. The displayed C₆-family and SL₂(F₃) constructions
+are examples in these slices, not that classification theorem.
+Complete restricted classification statements and exact theorem/table
+locators from [VL85, VL86] are required inputs. The complete L₉ theorem, corrected
+33-group filtering and S-separation targets remain unchanged.
+Native validation of this elementary bound is UNRUN.
+
 The nonabelian simple part of L₉ is explicitly given by [Landauer,
 printed p. 3 and Table I, printed p. 50]:
 
