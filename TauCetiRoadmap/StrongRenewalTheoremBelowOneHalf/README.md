@@ -16,8 +16,10 @@ After Caravenna and Doney:
 - *Explicit conditions.* For `α ≤ 1/2`: a bound `F((x − y, x]) ≤ C (y/x)^γ F̄(x)` on
   `1 ≤ y ≤ x/2` with some `γ > 1 − 2α` suffices, and the theorem forces such a bound for every
   `γ < 1 − 2α`; at `α = 1/2`, `F̄(x) √x ≤ C F̄(s) √s` for `1 ≤ s ≤ x` suffices.
-- *Counterexamples.* For `α < 1/2`, no local bound weaker than `F((x − h, x]) = O(F̄(x)/x)`
-  suffices; at `α = 1/2` the bound above cannot be dropped.
+- *Counterexamples.* For `α < 1/2` and each nondecreasing `ζ(x) → ∞`, there is a law `F` with
+  `F̄` regularly varying with index `−α` and `F((x − h, x]) = O(ζ(x) F̄(x)/x)` for every `h > 0`,
+  for which the strong renewal theorem fails; at `α = 1/2` the condition of the previous bullet
+  cannot be dropped.
 
 The roadmap builds on RenewalTheoryInInfiniteMean (the stable limit of the sums, the untruncated
 local bound, the theorem for `α > 1/2`), on Igor Kortchemski's StableLocalLimitTheorems (local
@@ -60,9 +62,13 @@ targets of `Suggested.lean`; none is proved there.
   point of `hℕ`.
 - **The strong renewal theorem** `HasStrongRenewal F α h` is
   `x F̄(x) U((x − h, x]) → h sin(πα)/π` as the real `x → ∞`. In the lattice case with `x = nh`
-  it reads `n U({nh}) F̄(nh) → sin(πα)/π`, the form of RenewalTheoryInInfiniteMean §4.1. The
-  constant: `sin(πα)/π = 1/(Γ(α) Γ(1 − α)) = α/(Γ(1 + α) Γ(1 − α))`, Caravenna–Doney's `C` of
-  (1.9) for laws on `[0, ∞)`.
+  it reads `n U({nh}) F̄(nh) → sin(πα)/π`, the form of RenewalTheoryInInfiniteMean §4.1. In the
+  nonlattice case RenewalTheoryInInfiniteMean §4.2 states the limit for the windows `[x, x + h]`;
+  the two forms, each required for every `h > 0`, are equivalent:
+  `[x − h + η, x] ⊆ (x − h, x] ⊆ [x − h, x]` and `(x, x + h] ⊆ [x, x + h] ⊆ (x − η, x + h]` for
+  `0 < η < h`, while `(x + u) F̄(x + u) ∼ x F̄(x)` for fixed `u`. The constant:
+  `sin(πα)/π = 1/(Γ(α) Γ(1 − α)) = α/(Γ(1 + α) Γ(1 − α))`, Caravenna–Doney's `C` of (1.9) for
+  laws on `[0, ∞)`.
 - **Negligibility.** `IsAsymptoticallyNegligible F k J`, for `J(δ, x) ≥ 0`, says: for every
   `ε > 0` there is `δ₀ > 0` such that for every `δ ∈ (0, δ₀)`, eventually in `x`,
   `x F̄(x)^k J(δ, x) ≤ ε`. This is exactly `lim_{δ→0} limsup_{x→∞} J(δ, x)/b_k(x) = 0`, in that
@@ -127,7 +133,7 @@ Theorem 1.1, cited through Caravenna–Doney, §3, Step 1, p. 11; proved here.)
   so for `0 < γ ≤ 1` and `x > 0`, `P(Sₙ ≥ x, Mₙ ≤ γx) ≤ e^(1/γ) (K_γ n F̄(x))^(1/γ)`.
 
 *Needs:* InfinitelyDivisibleLawsAndTriangularArrays §§6.1, 6.2; Mathlib
-`ProbabilityTheory.measure_ge_le_exp_mul_mgf`, `ProbabilityTheory.iIndepFun.mgf_sum`.
+`ProbabilityTheory.measure_ge_le_exp_mul_mgf`, `ProbabilityTheory.iIndepFun.mgf_sum₀`.
 
 **Checks.**
 - At `n = 1`, `t = 1`, `X ≡ x = y`: the left side is `1`, the right side `e`.
@@ -395,9 +401,10 @@ point of the lattice of `Sₙ`. StableLocalLimitTheorems §4.1 gives `P(Sₙ ∈
 `C` with `n F([C aₙ, ∞)) c₂/a(n − 1) ≤ c₁/(2aₙ)`, so that
 `P(Sₙ ∈ z + J, Mₙ < C aₙ) ≥ c₁/(2aₙ)` in that range.
 (c) The events "the `i`-th gap is `≥ C aₙ` and the others are below it" are disjoint, so
-`P(S_(n+1) ∈ x + J) ≥ (c₁/2)(n/aₙ) ∫ F(x − dz) 1{z/aₙ ∈ [κ₁, κ₂], z ≤ x − C aₙ}`. For
+`P(S_(n+1) ∈ x + J) ≥ (c₁/2)(n/aₙ) ∫ F(x − dz) 1{κ₁ ≤ z/aₙ < κ₂, z ≤ x − C aₙ}`. For
 `n ≤ N(δx)`, `aₙ ≤ δx` by (N3), so `C aₙ ≤ x/2` once `δ ≤ 1/(2C)`.
-(d) For `z ∈ [z₂, κ₁δx]`, (N1) gives `{n : z/aₙ ∈ [κ₁, κ₂]} = (A(z/κ₂), A(z/κ₁)]`, inside
+(d) For `z ∈ [z₂, κ₁δx]`, `κ₁ ≤ z/aₙ < κ₂` means `z/κ₂ < aₙ ≤ z/κ₁`, so (N1) gives
+`{n : κ₁ ≤ z/aₙ < κ₂} = (A(z/κ₂), A(z/κ₁)]`, inside
 `[n₁, N(δx)]`, and `∑ n/aₙ` over it is at least
 `(A(z/κ₁) − A(z/κ₂) − 1) A(z/κ₂) κ₁/z ≥ c b₂(z)`, since `A(z/κ₁)/A(z/κ₂) → (κ₂/κ₁)^α > 1`.
 Summing (c) over `n₁ ≤ n ≤ N(δx)` gives
@@ -475,7 +482,7 @@ Prove `isAsymptoticallyNegligible_bigJumpIntegral_of_smoothed`: if `F̄` is regu
 index `−α`, `0 < α ≤ 1/2`, then negligibility of `Ĩ₁⁺` implies that of `I₁⁺`, and for `α < 1/2`
 the two are equivalent. (Caravenna–Doney, Proposition 1.11, p. 5; proof §9.3, p. 39.)
 
-*Needs:* §4.2; StableLocalLimitTheorems §1.4.
+*Needs:* StableLocalLimitTheorems §1.4.
 
 **Checks.**
 - By Fubini, `Ĩ₁⁺(δ; x) = ∫ F(dp) 1{0 ≤ x − p < δx} ∫_{max(1, x − p)}^{δx} b₂(z)/z dz`, since
@@ -503,7 +510,7 @@ Conversely, if it holds, then for every `γ < 1 − 2α` there is `C` with such 
   then covering `(x − y, x]` by `⌈y/h⌉ + 1` windows gives the bound with `γ = 1 > 1 − 2α`, so the
   theorem holds (Caravenna–Doney, (1.15) and Remark 1.8).
 
-*Needs:* §§4.2, 4.3, 5.1; InfinitelyDivisibleLawsAndTriangularArrays §6.2; StableLocalLimitTheorems
+*Needs:* §§4.3, 5.1; InfinitelyDivisibleLawsAndTriangularArrays §6.2; StableLocalLimitTheorems
 §1.4.
 
 **Checks.**
@@ -560,7 +567,7 @@ concludes.
 
 ### Dependencies
 
-§5.1 uses §4.2 and StableLocalLimitTheorems §1.4; §5.2 uses §§4.2, 4.3, 5.1,
+§5.1 uses StableLocalLimitTheorems §1.4; §5.2 uses §§4.3, 5.1,
 InfinitelyDivisibleLawsAndTriangularArrays §6.2 and StableLocalLimitTheorems §1.4; §5.3 uses §4.3.
 
 ## Layer 6: counterexamples
@@ -680,7 +687,7 @@ measure, convolution powers, lattice spans, the inversion theorem and unique erg
 irrational rotations.
 
 **Consumers.** None verified. The only pointers are the Scope line of RenewalTheoryInInfiniteMean
-quoted above and a reviewer's remark there that Caravenna–Doney, Theorem 1.4, explains why the
+quoted above and the bullet of its §3.2 on Caravenna–Doney, Theorem 1.4, which explains why the
 conclusion is automatic above one half.
 
 **Not treated here.** Random walks with a negative part and Lévy processes (Caravenna–Doney,
@@ -691,8 +698,11 @@ not measurable.
 
 **Prior formalization.** None of the targets is formalized in a public Lean library that we found.
 Related work, for comparison only: google-deepmind/formal-papers (PaperLib, Apache-2.0),
-`PaperLib/Probability/Renewal/HeavyTail/Basic.lean`, defines the Erickson and Dynkin–Lamperti
-constants and proves `ericksonRenewalConst_eq_sin_div`, with no limit theorem;
+`PaperLib/Probability/Renewal/HeavyTail/Basic.lean`, defines regularly varying right tails and the
+Erickson and Dynkin–Lamperti constants, proves `ericksonRenewalConst_eq_sin_div`, and proves, for
+`0 < α < 1`, that the law of the renewal excess divided by `t` cannot converge to the integral
+of `c*(α) y^(−α) (y + 1)^(−1)` over `(0, x]`, whose limit as `x → ∞` is `1/(1 − α) > 1`; it has
+no local renewal theorem;
 `PaperLib/Probability/Martingale/FukNagaev.lean` proves martingale Fuk–Nagaev inequalities with
 moments of order `p ≥ 2`. igor-kortchemski/random-trees-lean (Apache-2.0),
 `BGW/Probability/OneLargeJump/FukNagaev.lean`, `fukNagaev_truncated_le`, is a Bennett-type truncated
@@ -708,15 +718,16 @@ nitromannitol/Lattice-Probability, `LatticeProb/Prob/BernsteinMomentBounds/FukNa
 independent vectors of mean `0` in a Hilbert space with moments of an integer order `q ≥ 3`; and
 competemath/tengoku, `Tengoku/Randomsettheory/RandomSetTheory/MartingaleFukNagaev.lean`, steps
 toward a martingale version: centring a truncation does not increase the (conditional) second
-moment, and Bernstein's exponent splits into a Gaussian and a polynomial term. None treats
-`0 < t ≤ 1`, infinite mean, or the strong renewal theorem.
+moment, and Bernstein's exponent splits into a Gaussian and a polynomial term. None of these
+proves a Fuk–Nagaev bound with a truncated moment of order `0 < t ≤ 1`, the strong renewal
+theorem, or a criterion for it.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
 - `ProbabilityTheory.measure_ge_le_exp_mul_mgf` (`Mathlib/Probability/Moments/Basic.lean`) and
-  `ProbabilityTheory.iIndepFun.mgf_sum` (`Mathlib/Probability/Moments/MGFAnalytic.lean`), in 1.1.
+  `ProbabilityTheory.iIndepFun.mgf_sum₀` (same file; a.e.-measurable summands), in 1.1.
 - `ProbabilityTheory.iIndepFun_infinitePi` (`Mathlib/Probability/Independence/InfinitePi.lean`),
   for building the gaps, in 2.1.
 - `Real.Gamma_eq_integral` and `Real.Gamma_mul_Gamma_one_sub`
@@ -777,9 +788,10 @@ moment, and Bernstein's exponent splits into a Gaussian and a polynomial term. N
 
 - [CD] F. Caravenna and R. Doney, *Local large deviations and the strong renewal theorem*,
   Electron. J. Probab. 24 (2019), paper no. 72; arXiv:1612.07635v3,
-  https://arxiv.org/abs/1612.07635v3. Theorem 1.1, (1.4)–(1.6), p. 2; (1.7)–(1.9), p. 3;
-  Definition 1.3, Theorems 1.4 and 1.5, p. 4; Propositions 1.6, 1.7, 1.11, Remark 1.8, p. 5;
-  §§2–4, pp. 9–14; §5.1, pp. 15–16; §6, pp. 18–21; §§9.1–9.3, pp. 37–39; §§10.1–10.2, pp. 41–43.
+  https://arxiv.org/abs/1612.07635v3; page numbers are those of arXiv v3. Theorem 1.1,
+  (1.4)–(1.6), p. 2; (1.7)–(1.9), p. 3; Definition 1.3, Theorems 1.4 and 1.5, p. 4;
+  Propositions 1.6, 1.7, 1.11, Remark 1.8, p. 5; §§2–4, pp. 9–14; §5.1, pp. 15–16; §6,
+  pp. 18–21; §§9.1–9.3, pp. 37–39; §§10.1–10.2, pp. 41–43.
 - S. V. Nagaev, *Large deviations of sums of independent random variables*, Ann. Probab. 7
   (1979), 745–789, Theorem 1.1 (cited through [CD]).
 - Z. Chi, *Strong renewal theorems with infinite mean beyond local large deviations*, Ann. Appl.
