@@ -5,14 +5,19 @@ exactly when their Drinfeld centres are equivalent as braided tensor categories.
 This roadmap builds the module-functor and bimodule infrastructure, the dual
 category and double-centralizer theorem, and the two directions of that criterion.
 It includes relative tensor products with a balanced universal property, so
-Morita equivalence has an explicit composition law.
+Morita equivalence has an explicit composition law. It also constructs the
+two induction functors of a braided action, duality for tensor functors on
+faithful exact modules, and the algebraic-integer index theorem for a full
+finite tensor subcategory.
 
 FiniteTensorAndExactModuleCategories supplies exact module categories and
 algebra reconstruction. Existing centre and bimodule APIs supply the underlying
 structures; the finite, nonsemisimple central induction and algebra comparisons
 are specified here. PivotalSpherical supplies fusion specializations, not the
-general nonsemisimple proof. Layers 0–1 establish bimodules and duality, Layer 2
-establishes Morita composition, and Layer 3 connects it to braided centres.
+general nonsemisimple proof. Layers 0–1 establish bimodules, duality and
+braided induction; Layer 2 establishes Morita composition and tensor-functor
+duality; Layer 3 connects these to braided centres and proves categorical
+Lagrange.
 
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
@@ -83,6 +88,39 @@ Include the regular-module and algebra-bimodule comparisons.
 *Needs:* 1.1 and FiniteTensorAndExactModuleCategories §3.2
 for reconstruction; [EGNO] Theorem 7.12.11 and preceding lemmas.
 
+### 1.3 Braided actions and the two induction functors
+
+Let C be a braided finite tensor category and M a nonzero finite exact
+left C-module category. Construct the two strong monoidal functors
+α⁺,α⁻:C→Fun_C(M,M). Both send X to the endofunctor X⊲−. Write
+m_(X,Y,N):(X⊗Y)⊲N≅X⊲(Y⊲N) for the module associator. Their module-functor
+comparison from X⊲(Y⊲N) to Y⊲(X⊲N) is respectively
+m_(X,Y,N)⁻¹, followed by c_(X,Y)⊲id_N or c_(Y,X)⁻¹⊲id_N, followed by
+m_(Y,X,N). The tensorator α(X)∘α(Y)→α(X⊗Y) has components m_(X,Y,N)⁻¹.
+Give the unit comparison, maps on morphisms and monoidal naturality; prove
+the module-functor axioms and tensorator pentagon/triangle from the module
+and braided hexagons. These constructions do not require M invertible or
+C nondegenerate.
+
+Construct the corresponding right action and its commuting left/right
+constraints. Compare the two conventions through the explicit strong
+monoidal identity-on-objects functor C^rev→C with tensorator
+c_(X,Y):X⊗Y→Y⊗X. Here rev reverses tensor order, not arrows. Relate the
+induction functors and bimodule action to EGNO (8.20), Proposition 8.7.1 and
+Remark 8.7.2 by their component maps and unit/tensor comparisons, rather than
+identifying the notation alone. For the regular module, identify the dual
+with C^rev and compute both functors under this comparison. The equivalence
+criterion for invertible braided modules remains the consumer's theorem.
+
+*Needs:* §1.1; FiniteTensorAndExactModuleCategories §§1.1, 2.2;
+Mathlib `BraidedCategory` and `Functor.Monoidal`.
+
+**Checks.** For C=Vec, the two comparisons coincide. For a nonsymmetric
+braiding the maps c_(X,Y) and c_(Y,X)⁻¹ need not coincide; their ratio detects
+double braiding. A noninvertible exact module still has both functors, so
+equivalence is not part of their definition.
+
+
 ## Layer 2: Morita equivalence and composition
 
 ### 2.1 Relative module-category tensor products
@@ -123,7 +161,38 @@ left action. Include module functors, transformations and the inverse.
 With `D^rev ≃ C*_M` this is an equivalence to exact left `D`-modules.
 Relate it to composition by 2.1. Source: [EGNO] Theorem 7.12.16. Keep tensor equivalence
 and braided equivalence as different conclusions.
-*Needs:* Layers 0–1, 2.1; [EGNO] Definition 7.12.17 and §7.12.
+*Needs:* Layer 0, §§1.1–1.2, 2.1; [EGNO] Definition 7.12.17 and §7.12.
+
+### 2.3 Exact pairs and duality of tensor functors
+
+Take finite tensor categories C,D, a tensor functor F:C→D and a finite
+nonzero D-module category M which is faithful and exact both over D and
+over C by restriction along F. Keep both exactness assumptions explicit.
+Construct the dual tensor functor F*:D*_M→C*_M by forgetting part of the
+module-functor structure: a D-module endofunctor and its natural
+transformations become C-module ones through F. Give the induced module
+constraint, its naturality, unit/composition comparisons and functoriality
+in composable tensor functors and module equivalences. The duals may be
+multitensor categories when M is decomposable.
+
+Prove dualizing twice recovers F through the canonical double-dual
+equivalences of §1.2, including the resulting natural tensor square. Prove
+that F is dominant exactly when F* is fully faithful, and F is fully
+faithful exactly when F* is dominant. Dominance is the subquotient condition
+of the finite-tensor supplier, not essential surjectivity. These are the
+exact-pair and dual exact-pair constructions of EGNO Definitions 7.17.1–7.17.3
+and Theorem 7.17.4, with the stated faithful-module generality. Prove the
+comparison of diagonal components used in Proposition 7.17.5 with its
+explicit Morita witnesses.
+
+*Needs:* §§1.1–1.2, 2.2; FiniteTensorAndExactModuleCategories §§0.1, 0.3,
+0.5, 2.1–2.2, 3.2.
+
+**Checks.** F=id gives the identity dual functor. The regular module
+comparison retains the reversal C*_C≃C^rev. Forgetful Rep_k(G)→Vec_k over
+an algebraically closed characteristic-zero field is dominant but not
+fully faithful for nontrivial G; its dual has the exchanged property.
+
 
 ## Layer 3: the braided-centre criterion
 
@@ -152,7 +221,7 @@ Prove exactness of the `Z(C)`-module structure on `C` and the reconstruction
 hypotheses, with the projection formula and dominance argument used in the
 proof. Supply finite ends/coends or a finite-algebra-model realization of
 the adjunction. The fusion simple-object sum does not construct it in the
-nonsemisimple case. *Needs:* Layers 0–2,
+nonsemisimple case. *Needs:* Layer 0, §§1.1–1.2, 2.1–2.2,
 FiniteTensorAndExactModuleCategories §§0.4–0.5, 3.1–3.2;
 [EGNO] §§7.13, 7.16, Proposition 8.8.8 and Lemmas 8.12.1–8.12.2.
 
@@ -210,6 +279,36 @@ this section, FiniteTensorAndExactModuleCategories §§0.5, 3.1–3.2;
 [CSZ] Theorem 7.1; [OU] Proposition 5.6(2), Theorem 5.13,
 Corollary 5.14; [EGNO] Corollary 7.16.2 and Remark 7.16.3.
 
+### 3.4 Categorical Lagrange theorem
+
+For a full finite tensor subcategory C⊂D, prove that FPdim(D)/FPdim(C) is
+an algebraic integer (EGNO Theorem 7.17.6). State finiteness, fullness,
+closure under subquotients and duals, and the inherited tensor structure.
+FPdim is the general finite-tensor dimension
+Σ_i FPdim(S_i) FPdim(P_i); do not replace it by a sum of squares in the
+nonsemisimple case. Supply the exact-module and diagonal-component
+comparisons required by the duality proof, proving their exactness and
+faithfulness from the finite algebra models and projective-action criterion.
+In particular, restriction of the regular D-module along C⊂D is not assumed
+exact. Establish the algebraic-integrality step on the resulting component
+dimension ratios, and then transport it to the displayed ratio through
+the Morita dimension comparison.
+
+For weakly integral C,D deduce that this ratio is a positive integer,
+using rational algebraic integers. For C=Vec_H⊂Vec_G it is [G:H], recovering
+ordinary Lagrange. Include the scalar and unit comparisons of the inclusion;
+an equality of abstract Grothendieck rings is not a subcategory witness.
+
+*Needs:* §§2.3, 3.1 for the Morita dimension comparison;
+FiniteTensorAndExactModuleCategories §§0.1, 0.5, 2.1, 3.2.
+
+**Checks.** Vec⊂Fibonacci has ratio (5+√5)/2, an algebraic integer and not
+an integer; general finite tensor categories do not have an integer index.
+Vec⊂Rep_k(G) in characteristic dividing |G| detects the invalid assertion
+that restriction of the regular module is exact: the Vec-projective unit
+acts as identity on nonprojective objects of Rep_k(G).
+
+
 ## Checks
 
 - The regular module gives `C*_C ≃ C^rev`, detecting an incorrect tensor order.
@@ -226,7 +325,8 @@ Corollary 5.14; [EGNO] Corollary 7.16.2 and Remark 7.16.3.
 
 This roadmap owns module-functor/bimodule comparisons, dual tensor categories,
 relative module tensor products, categorical Morita and the braided-centre
-criterion. It does not own Picard/Brauer–Picard group computations,
+criterion, general braided-action induction, exact-pair tensor-functor
+duality and the finite-tensor Lagrange index. It does not own Picard/Brauer–Picard group computations,
 classification of extensions, G-crossed categories or Witt groups.
 
 ## Exact supplier contracts
@@ -267,7 +367,8 @@ module products and Morita/centre comparisons.
 
 [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
 Mathematical Surveys and Monographs 205, AMS, 2015, §§7.11–7.12, 7.16,
-8.5 and 8.12, especially Theorems 7.12.11, 7.12.16 and 8.12.3.
+8.5 and 8.12, especially Theorems 7.12.11, 7.12.16, 7.17.4, 7.17.6, Proposition 8.7.1
+and Theorem 8.12.3.
 
 [DSPS] C. L. Douglas, C. Schommer-Pries and N. Snyder, *The balanced tensor
 product of module categories*, [arXiv:1406.4204v3](https://arxiv.org/abs/1406.4204v3),

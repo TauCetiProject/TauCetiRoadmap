@@ -67,7 +67,7 @@ laws, opposite/dual realizations and composition. Keep the bimodule
 structure in the equivalences; an equivalence of underlying finite
 abelian categories alone is insufficient. Construct transport along
 Morita witnesses and its effect on invertible bimodules.
-*Needs:* TensorMoritaAndCentres Layers 0–2.
+*Needs:* TensorMoritaAndCentres Layer 0, §§1.1–1.2, 2.1–2.2.
 
 ### 0.2 BrPic and the regular bimodule's automorphisms
 
@@ -89,13 +89,14 @@ Source: [ENO] §4.1 and Proposition 7.1 (proof in §7.2).
 For braided fusion B, equip a B-module with the right action induced by
 the braiding and define the Picard categorical 2-group of invertible
 B-modules under balanced products. Construct the comparison to BrPic(B)
-with its coherent product maps. Define the two α-induction functors
-B→Fun_B(M,M) using braiding and inverse braiding, respectively. For
+with its coherent product maps. Consume the two α-induction functors
+B→Fun_B(M,M) and their general bimodule-action comparisons from
+TensorMoritaAndCentres §1.3, using braiding and inverse braiding, respectively. For
 invertible M prove these are equivalences and define the induced braided
 autoequivalence `∂_M=(α⁻_M)⁻¹ α⁺_M` for every braided B. Specify composition order and
 prove the resulting Pic(B)→Aut_br(B) comparison is an isomorphism in
 the nondegenerate case. Do not claim this is an isomorphism for arbitrary
-braided B. *Needs:* 0.1–0.2 and
+braided B. *Needs:* 0.1–0.2; TensorMoritaAndCentres §1.3;
 BraidedFusionAndModularData §§0.1–0.2, 1.2 over algebraically closed
 characteristic-zero k. Source: [DN] §2.9, Theorem 4.3, Lemma 4.4,
 Remark 4.5 and Corollary 4.6. The latter proves the isomorphism
