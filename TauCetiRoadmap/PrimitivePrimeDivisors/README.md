@@ -554,28 +554,32 @@ even, `p ∣ q^k + 1 ↔ n/2 ∣ k ∧ ¬ n ∣ k`. Consume `orderOf_dvd_iff_pow
 - `p = 3`, `q = 3`: `orderOf (0 : ZMod 3) = 0`, `3 ∣ 3^k − 1` only for `k = 0`, and `0 ∣ k` only
   for `k = 0`.
 
-### 3.5 A large prime divisor of an odd prime-power divisor sum
+### 3.5 Prime divisors of geometric sums
 
-For an odd prime `q` and a natural exponent `a ≥ 2`, prove
-`exists_odd_prime_dvd_sigma_prime_pow_ge`: there is an odd prime `r` with
-`r ∣ ArithmeticFunction.sigma 1 (q ^ a)` and `a + 2 ≤ r`. The exact statement is H3 in
-Ilakkuvaselvi Manoharan’s [OEIS A374464 reduction](https://github.com/lefttosolve2/open-math-agents/blob/f1bd509e7e6d41649afc4e1928709150f7d20fcf/reductions/oeis-a374464.R1.lean#L20-L23).
+For natural `q ≥ 2` and `a ≥ 1`, exclude `a = 1` with `q + 1` a power of two and the pair
+`(q, a) = (2, 5)`. Prove that there is a prime `r` such that `q` has order `a + 1` in `ZMod r`
+and `r` divides the geometric sum `1 + q + ⋯ + q^a`. The order gives `a + 1 ∣ r − 1` and
+in particular `r ≥ a + 2`. We propose the name `exists_prime_orderOf_eq_and_dvd_geom_sum`.
 
-Apply §3.2 to `q ≥ 3` and `a + 1 ≥ 3`, obtaining a prime `r` at which the order of `q` is
-`a + 1`. The order is less than `r`, so `a + 2 ≤ r` and `r` is odd. In `ZMod r`, the identity
-`(1 + q + ⋯ + q^a) * (q - 1) = q^(a + 1) - 1` shows that the sum is zero, because `q - 1`
-is nonzero by the order condition. `ArithmeticFunction.sigma_one_apply_prime_pow` identifies
-the natural sum with the divisor sum, and `ZMod.natCast_eq_zero_iff` gives divisibility.
-This uses the existing primitive-divisor theorem without a second proof of it.
+Apply the base-one order statement of §3.2 at exponent `a + 1` (Roitman 1997, Theorem 3, p. 1914). Since this order is at least two,
+`q − 1` is nonzero in `ZMod r`. The identity `(1 + q + ⋯ + q^a) * (q − 1) = q^(a + 1) − 1`
+then gives divisibility by reducing modulo `r`. The order divides the size `r − 1` of the
+multiplicative group of the field.
 
-**Checks.** For `(q,a) = (3,2)`, the divisor sum is `13`, and `3` has order `3` modulo `13`.
-For `(3,3)`, the divisor sum is `40`, and `3` has order `4` modulo `5`, reaching the bound
-`a + 2`. With the order witness at `(q,a) = (2,5)`, the order would have to be `6`, precisely
-the exceptional base-two case. The result concerns one prime power. The uniform prime-factor
-bound for nonsquarefree members in the motivating reduction remains a separate open condition.
+For prime `q` and `a ≥ 2`, deduce that `σ(q^a)` has an odd prime divisor `r ≥ a + 2`.
+Mathlib's prime-power formula identifies the divisor sum with the geometric sum. In the exceptional
+case `(q, a) = (2, 5)`, use `r = 7` directly. The proposed name for this corollary is
+`exists_odd_prime_dvd_sigma_prime_pow_ge`.
 
-*Needs:* §3.2; Mathlib `ZMod.orderOf_lt`, `pow_orderOf_eq_one`, `geom_sum_mul`,
-`ArithmeticFunction.sigma_one_apply_prime_pow`, and `ZMod.natCast_eq_zero_iff`.
+**Checks.**
+- For `(q, a) = (4, 2)`, the sum is `21` and `4` has order `3` modulo `7`, so the base need not be prime.
+- For `(q, a) = (2, 1)`, the sum is `3` and `2` has order `2` modulo `3`.
+- For `(q, a) = (3, 1)`, the sum is `4`, and its only prime divisor `2` gives order `1`.
+- For `(q, a) = (2, 5)`, the sum is `63`. The divisor `7` meets `a + 2 = 7`, although `2` has
+  order `3` modulo `7`.
+
+*Needs:* §3.2 and Mathlib `pow_orderOf_eq_one`, `geom_sum_mul`, `ZMod.natCast_eq_zero_iff`,
+`ZMod.orderOf_dvd_card_sub_one`, and `ArithmeticFunction.sigma_one_apply_prime_pow`.
 
 ### Examples
 
