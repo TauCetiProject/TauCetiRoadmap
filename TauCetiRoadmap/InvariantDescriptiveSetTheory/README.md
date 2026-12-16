@@ -935,9 +935,10 @@ is derived here from Tau Ceti's Scott analysis; it is not taken from those sourc
    well-founded iff no automorphism of `f x` sends `a` to `b`. So
    `P_i = {x ∈ C | T(x, i) well-founded}` is coanalytic, and by step 1 contains a Borel `B_i`
    with `P_i \ B_i` meagre. By the boundedness theorem (CountableStructureSpaces Layer 3) the
-   heights of `T(x, i)` for `x ∈ B_i` are below some `γ_i < ω₁`. Let `γ = sup_i γ_i < ω₁`. For
-   `x` outside the meagre set `⋃ i, P_i \ B_i`, any two tuples of `f x` that are back-and-forth
-   equivalent at level `γ` are automorphic (`lt_treeHeight_bfTree`), so `f x` self-stabilizes at
+   heights of `T(x, i)` for `x ∈ B_i` are below some `γ_i < ω₁`. Let `γ = sup_i γ_i < ω₁`. The
+   trees are built only on `C`, so the conclusion is restricted to `C`: for `x ∈ C` outside the
+   meagre set `⋃ i, P_i \ B_i`, any two tuples of `f x` that are back-and-forth equivalent at
+   level `γ` are automorphic (`lt_treeHeight_bfTree`), so `f x` self-stabilizes at
    `γ` and has Scott height at most `γ + ω` (Tau Ceti
    `scottHeight_le_selfStabilizationOrdinal_add_omega0`). The comparison of the levels of the
    expanded structures with those of the tuples is proved here.
@@ -951,7 +952,7 @@ is derived here from Tau Ceti's Scott analysis; it is not taken from those sourc
    to `E_c` (`measurableSet_setOf_bfEquiv`), so it is constant on a comeagre invariant set, which
    with `C_α` gives `C_(α+1)`. At a limit `λ`, code each tuple by the sequence, over the countably
    many `α < λ`, of its least indices at level `α`, and apply `E_c`-ergodicity again.
-4. **Conclusion.** For `x, y` in `C_(γ+ω)` outside the meagre set of step 2, `f x` and `f y` are
+4. **Conclusion.** For `x, y` in `C_(γ+ω) ∩ C` outside the meagre set of step 2, `f x` and `f y` are
    back-and-forth equivalent at level `γ + ω` and `f x` has Scott height at most `γ + ω`, so they
    are isomorphic (`nonempty_equiv_of_bfEquiv_of_scottHeight_le`).
 
