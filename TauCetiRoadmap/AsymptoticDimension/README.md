@@ -255,11 +255,12 @@ Prove:
 `{x | x.weights i = 0}`, and let `G i` be the union of the members with label `i`. A point of
 the face spanned by the vertices in `S` lies in a member that meets every facet
 `{x | x.weights k = 0}`, `k ∉ S`, so its label is in `S`. By the lemma the `G i` have a common
-point, which lies in `n + 1` members with different labels. Upper bound for `E`: §§2.1, 2.3 and 3.1, as `E` is bi-Lipschitz
-to `Fin n → ℝ`. Lower bound: if `AsdimLE E (n − 1)`, take the families at scale `1`, with bound
-`D`. Their closures are disjoint within each colour, and finitely many of them meet a bounded
-set. In an `n`-dimensional simplex so large that no set of diameter `D` meets all its facets,
-they give a finite closed cover with no point in `n + 1` members.
+point, which lies in `n + 1` members with different labels. Upper bound for `E`: §§2.1, 2.3 and
+3.1, as `E` is bi-Lipschitz to `Fin n → ℝ`. Lower bound: if `AsdimLE E (n − 1)`, take the
+families at scale `1`, with bound `D`. Their closures are disjoint within each colour, and
+finitely many of them meet a bounded set. In an `n`-dimensional simplex so large that no set of
+diameter `D` meets all its facets, they give a finite closed cover with no point in `n + 1`
+members.
 
 *Needs:* §§2.1, 2.3, 3.1; KakutaniFixedPointAndContinuousGames §4.1; QuasiIsometries §§1.5,
 5.3; Mathlib `Convexity.StdSimplex`, `Module.finrank`, `LinearEquiv.toContinuousLinearEquiv`.
