@@ -2275,7 +2275,7 @@ coefficient changes and the local comparisons. GL2AutomorphicRepresentationsAndT
 descent, twisting and quadratic induction. CM eigenspaces use the
 endomorphism/realization interface A6, the geometric-character theorem
 of AutomorphicGaloisRepresentations §3.13 and the all-prime avatar/local
-dictionary of AG2.0; general CM reciprocity is not redeveloped here.
+dictionary of AutomorphicGaloisRepresentationsPartII §AG2.0.4; general CM reciprocity is not redeveloped here.
 
 ## Downstream consumers and boundaries
 
