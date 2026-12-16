@@ -490,6 +490,17 @@ centralizer table specified in the following subsection. The coarse order
 bound alone does not prove the 33-item classification. In the printed list, the dihedral group
 of order 18 has 44 primaries, by `(m²+7)/2` at m=9, and `Z₂×S₃` has 32,
 by `r(Z₂)r(S₃)=4·8`; the source prints 43 and 44 respectively.
+Two further printed counts are corrected by equation (2.25): the Frobenius
+group `Z₇⋊Z₃` of order 21 has `r=5+7+7+3+3=25`, rather than 32,
+and `PSL(2,7)` has `r=6+5+3+4+7+7=32`, rather than 35.
+For the order-21 group, the five centralizers have types
+`G, Z₇, Z₇, Z₃, Z₃`; the two nonidentity `Z₇` classes are the
+orbits `{a,a²,a⁴}` and `{a³,a⁵,a⁶}` in the presentation
+`⟨a,b | a⁷=b³=1, bab⁻¹=a²⟩`. For `PSL(2,7)`, the six
+centralizers have types `G, D₈, Z₃, Z₄, Z₇, Z₇`, where `D₈`
+has order 8 and five conjugacy classes. These formulas state the
+centralizer data needed for the four count corrections; the corrected
+counts do not change membership in the 33-group list.
 
 *Needs:* Mathlib `sum_conjClasses_card_eq_card` in
 `GroupTheory/ClassEquation.lean`, conjugacy classes and the
@@ -533,11 +544,33 @@ for k=9. The theorem on printed p. 3 supplies the nine-class case;
 Table I includes the smaller cases, rechecked in the thesis. The proof
 uses the class-equation search of §3 (printed pp. 10–31), the
 centralizer bounds and eliminations of §4 (printed pp. 32–49), and
-the group-theoretic inputs listed in §2. Its historical computation
-must be replaced by proved enumeration and elimination in the target
-implementation. This subtable gives neither the nonsimple and abelian
-entries of L₉ nor the isomorphism types of all their centralizers.
+the group-theoretic inputs listed in §2. The proof here does not rely
+on the thesis's machine computation. This subtable gives neither the
+nonsimple entries of L₉ nor the isomorphism types of all their centralizers.
 The complete L₉ and centralizer target above includes those cases.
+
+The abelian part of L₉ consists of exactly the following 13 groups.
+Here `Zₙ` is the cyclic group of order n; each has k equal to its order.
+
+| k | Abelian entries, up to isomorphism | Number |
+|---|---|---|
+| 1 | trivial group | 1 |
+| 2 | Z₂ | 1 |
+| 3 | Z₃ | 1 |
+| 4 | Z₄, Z₂×Z₂ | 2 |
+| 5 | Z₅ | 1 |
+| 6 | Z₆ | 1 |
+| 7 | Z₇ | 1 |
+| 8 | Z₈, Z₄×Z₂, Z₂×Z₂×Z₂ | 3 |
+| 9 | Z₉, Z₃×Z₃ | 2 |
+
+For each abelian entry A, every element is a separate conjugacy class
+and its centralizer is A itself, so `r(A)=|A|²`. A presentation uses
+one commuting generator for each displayed cyclic factor, with that
+factor's order relation; these give all entries by the classification
+of finite abelian groups. This identifies their complete centralizer
+families. The nonsimple nonabelian entries and their per-class
+centralizer tables are also required for the complete L₉ target.
 
 Separately prove the reduction `r(G)≤50 ⇒ k(G)≤9` used in [CGR] Theorem 2.
 Spell out its lower bounds on class numbers of groups with nontrivial
@@ -547,7 +580,7 @@ L₉ classification, without invoking the desired 33-group conclusion.
 Then apply `card_irreducibleCharacters` to every centralizer, compute
 `r(G)=Σ_[a]k(C_G(a))` for the complete table, and prove that precisely the
 33 explicitly presented groups of [CGR] Theorem 2 satisfy r≤50, with the
-two corrected counts above. Finally prove S distinguishes those 33 groups,
+four corrected counts above. Finally prove S distinguishes those 33 groups,
 using the same label/character formulas and allowed simultaneous relabeling.
 This finite-list comparison is separate from general isomorphism transport.
 
@@ -559,9 +592,9 @@ and the independent reduction → exact rank filtering → the 33-group
 classification → finite-list S separation. The generic order bound does
 not replace the explicit complete table. [Landauer] supplies the
 nonabelian simple subtable stated above; [VL85, VL86] are the general
-classification sources cited by [CGR, reference 35]. The nonsimple and
-abelian entries, their presentations, and all centralizer isomorphisms
-are additional inputs to the complete L₉ theorem. Neither the simple
+classification sources cited by [CGR, reference 35]. The abelian entries and their centralizers are stated above. The
+nonsimple nonabelian entries, their presentations, and remaining centralizer
+isomorphisms are additional inputs to the complete L₉ theorem. Neither the simple
 subtable nor a list of centralizer orders supplies that theorem.
 
 ## Scope and ownership
