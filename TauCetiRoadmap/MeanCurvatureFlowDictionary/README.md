@@ -748,7 +748,7 @@ one. CHHW Definition 1.16 is the level-set counterpart of a neck, stated without
 evolution of a closed embedded hypersurface bounding a compact region has an inward (outward) neck
 singularity at X if, with 𝓕 and 𝓕′ the level set flows of the region and of the closure of its
 complement (5.4, below), the parabolic rescalings of 𝓕 (of 𝓕′) about X by factors tending to ∞
-converge locally smoothly with multiplicity one (3.4, for their families of slices) to the
+converge locally smoothly (3.4, for their families of slices) to the
 shrinking solid cylinder B̄ⁿ(√(−2(n − 1)s)) × ℝ, s < 0, up to rotation. It carries an inside and
 an outside and no Brakke flow, so its comparison with the necks defined here goes through such a
 Brakke flow. That the tangent flow at a cylindrical point is unique is a theorem not used here.
