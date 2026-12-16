@@ -15,8 +15,7 @@ Every numbered target of the README is statable at the pins and is stated here u
 number. Two sections are credited and not counted as new targets: 1.1 (`markovChainLaw_mulWalk`),
 the multiplicative form of Tau Ceti's `TauCeti.Probability.hasLaw_markovChainLaw_partialSums`, and
 3.1 (`tendsto_integral_div_walkSpeed`), which PaperLib (google-deepmind/formal-papers) proves on
-the space of steps. Both are stated on this roadmap's objects because later targets use them; the
-other eleven sections are the new targets.
+the space of steps. Both are stated on this roadmap's objects because later targets use them.
 
 Conventions. A group `Γ` is countable with the discrete σ-algebra, and a step law is a probability
 measure `μ` on `Γ`. The walk moves by right multiplication: `mulWalk μ` sends `x` to the law of
@@ -211,11 +210,13 @@ section Harmonic
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- 4.1: `u` is harmonic for the kernel `κ`: `u x = ∫ u dκ(x)` at every `x`. -/
+/-- 4.1: `u` is harmonic for the kernel `κ`: `u x = ∫ u dκ(x)` at every `x`. It is meant for a
+countable space with measurable singletons, where every function is measurable. -/
 def IsHarmonic (κ : Kernel α α) (u : α → ℝ) : Prop :=
   ∀ x, u x = ∫ y, u y ∂κ x
 
-/-- 4.1: the Liouville property of `κ`: every bounded harmonic function is constant. -/
+/-- 4.1: the Liouville property of `κ`: every bounded harmonic function is constant. It is meant
+for a countable space with measurable singletons, where every function is measurable. -/
 def HasLiouvilleProperty (κ : Kernel α α) : Prop :=
   ∀ u : α → ℝ, (∃ C, ∀ x, |u x| ≤ C) → IsHarmonic κ u → ∀ x y, u x = u y
 

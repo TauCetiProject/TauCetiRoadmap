@@ -16,8 +16,9 @@ The headline theorems are:
   σ-algebra and triviality of the shift-invariant σ-algebra of the path space are equivalent;
 - the theorem of Karlsson and Ledrappier: under the Liouville property and a finite first moment
   the speed is the mean of a homomorphism `Γ → ℝ`, so a symmetric walk with the Liouville property
-  has speed `0`; hence, for symmetric generating steps with finite first moment, positive speed,
-  positive entropy, a nontrivial tail and the failure of the Liouville property are equivalent;
+  has speed `0`; hence, for the word length of a finite generating family and symmetric generating
+  steps with finite first moment, positive speed, positive entropy, a nontrivial tail and the
+  failure of the Liouville property are equivalent;
 - on the free group of rank `k ≥ 2` the simple random walk has speed `(k − 1)/k`, entropy at least
   `2 log (k/√(2k − 1))`, and nonconstant bounded harmonic functions.
 
@@ -36,12 +37,9 @@ properties of the Avez entropy and its relation to the tail. Layer 3 treats the 
 exponent and the pathwise entropy. Layer 4 relates bounded harmonic functions to invariant events
 for any Markov chain on a countable space, and compares tail and invariant events for lazy chains.
 Layer 5 proves the Liouville criteria for walks on groups. Layer 6 is the free group.
-`Suggested.lean` states sixteen theorems for the thirteen sections; all sixteen are `sorry` and no
-theorem is proved there. Its only proof is that of the instance making the step kernel a Markov
-kernel. Two sections are credited and not counted as new targets: 1.1, the multiplicative form of
-a theorem of Tau Ceti, and 3.1, which PaperLib proves on the space of steps (Prior formalization).
-Both are kept on this roadmap's carrier because later sections use them in that form. The other
-eleven sections are the new targets.
+Two sections are credited and not counted as new targets: 1.1, the multiplicative form of a
+theorem of Tau Ceti, and 3.1, which PaperLib proves on the space of steps (Prior formalization).
+Both are kept on this roadmap's carrier because later sections use them in that form.
 
 ## Conventions
 
@@ -58,8 +56,8 @@ eleven sections are the new targets.
   `l(μ, ℓ) = inf_{n ≥ 1} E ℓ(X_n)/n`; it is used only when `ℓ` is `μ`-integrable (otherwise the
   expectations take the value `0` of Mathlib's integral of a non-integrable function). For a
   generating family `P` of `Γ`, `|g|` is the word length of `g`, `B(n) = {g : |g| ≤ n}`, and
-  `v = inf_{n ≥ 1} log |B(n)|/n`; `P` is finite wherever `v` appears (for an infinite family the
-  cardinality is taken as `0` and `log 0 = 0`).
+  `v = inf_{n ≥ 1} log |B(n)|/n`; `P` is finite wherever `v` appears (an infinite ball has
+  cardinality `0` in the convention of `Set.ncard`, and `log 0 = 0`).
 - A function `u : α → ℝ` on a countable space is harmonic for a Markov kernel `κ` when
   `u(x) = ∫ u dκ(x)` for every `x`; for the walk, `u(x) = ∫ u(xg) dμ(g)`. The Liouville property
   of `κ`: every bounded harmonic function is constant. The kernel is irreducible when every state
@@ -259,10 +257,10 @@ theorem.
 Tau Ceti `TauCeti.sum_mul_log_div_le`.
 
 **Checks.**
-- Free group of rank `k`, free generators: `|B(n)| = 1 + 2k((2k − 1)ⁿ − 1)/(2k − 2)`, `5` and `17`
-  for `k = 2`, `n = 1, 2`, so `v = log (2k − 1)`; with `l = (k − 1)/k` (6.1) the bound is
+- Free group of rank `k ≥ 2`, free generators: `|B(n)| = 1 + 2k((2k − 1)ⁿ − 1)/(2k − 2)`, `5`
+  and `17` for `k = 2`, `n = 1, 2`, so `v = log (2k − 1)`; with `l = (k − 1)/k` (6.1) the bound is
   `h ≤ ((k − 1)/k) log (2k − 1)`, above the lower bound `2 log (k/√(2k − 1))` of 2.2 for every
-  `k ≥ 2` (for `k = 2`, `3`: `0.2877 ≤ 0.5493`, `0.5878 ≤ 1.0730`).
+  such `k` (for `k = 2`, `3`: `0.2877 ≤ 0.5493`, `0.5878 ≤ 1.0730`).
 - `Γ = ℤ` with generator `1`: `|B(n)| = 2n + 1`, `v = 0`, so `h = 0` for every step law with finite
   first moment, including the walk with drift, whose speed is positive.
 - The first-moment hypothesis cannot be dropped for `H(μ) < ∞`: a step law on `ℤ` with masses
@@ -401,20 +399,41 @@ almost surely, and `B = {limsup u(Xₙ) = 1}` is invariant.
 Prove `avezEntropy_lazyStep`: `h(μ̃) = h(μ)/2`, and `l(μ̃, ℓ) = l(μ, ℓ)/2` for every length `ℓ`
 with `∫ ℓ dμ < ∞` (Lyons–Peres, Lemma 14.19 and its proof, p. 481).
 
-*Needs:* §2.1, §3.1.
+*Needs:* §2.1, §3.1; Mathlib `MeasureTheory.Measure.dirac_one_mconv`,
+`MeasureTheory.Measure.add_mconv`, `MeasureTheory.Measure.mconv_add`,
+`MeasureTheory.Measure.mconv_smul_left`, `MeasureTheory.Measure.mconv_smul_right`; Tau Ceti
+`MeasureTheory.Measure.mconvolutionPower_succ'`, `MeasureTheory.Measure.mconvolutionPower_one`,
+`TauCeti.countablePartitionEntropy_id_compProd`, `TauCeti.countablePartitionEntropy_comp_le`,
+`TauCeti.countablePartitionEntropy_pair_le_add`, `TauCeti.sum_mul_log_div_le`.
 
 **Checks.**
 - `Γ = ℤ`, `μ = δ₁`, `ℓ = |·|`: `l = 1`, and the lazy walk has `E|X̃ₙ| = n/2` exactly (binomial
   mean), so `l̃ = 1/2`.
 - `H(μ) = ∞`: then `H(μ̃) = ∞`, both entropies are `∞`, and `∞/2 = ∞`.
 
-Route. Since `δ₁` commutes with everything, `μ̃^{*n} = Σ_j wⱼ μ^{*j}` with `wⱼ = C(n, j) 2^{−n}`.
-For `H(μ) < ∞`: the entropy of a mixture lies between `Σ wⱼ H(μ^{*j})` and that plus the entropy of
-the weights, at most `log (n + 1)`; and `H(μ^{*j}) = j h + o(j)` with `H(μ^{*j}) ≤ j H(μ)` (§2.1),
-so `Σ wⱼ H(μ^{*j})/n → h/2` because the binomial weights concentrate at `j ≈ n/2`. For `H(μ) = ∞`:
-`μ̃{x} = μ{x}/2` for `x ≠ 1`, so `H(μ̃) ≥ (1/2) Σ_{x ≠ 1} −μ{x} log (μ{x}/2) = ∞`, and both Avez
-entropies are `∞` (§2.1). For the speed, `E ℓ(X̃ₙ) = Σ wⱼ E ℓ(X_j)` with `E ℓ(X_j)/j → l` and
-`E ℓ(X_j) ≤ j ∫ ℓ dμ` (§3.1), and the same concentration gives `l/2`.
+Route. Write `wⱼ = C(n, j) 2^{−n}` for `0 ≤ j ≤ n`. Since `μ̃ = (δ₁ + μ)/2`, `δ₁ ∗ ν = ν` and
+convolution is additive and homogeneous in each argument, induction on `n` with
+`μ̃^{*(n+1)} = μ̃ ∗ μ̃^{*n}` and Pascal's rule gives `μ̃^{*n} = Σ_j wⱼ μ^{*j}`. So `μ̃^{*n}` is the
+second marginal of the law `π` on `ℕ × Γ` that draws `j` with probability `wⱼ` and then a point of
+law `μ^{*j}`. The log-sum inequality on `{0, …, n}` with `a = w` and `b ≡ 1` gives
+`H(w) ≤ log (n + 1)`.
+
+For `H(μ) < ∞`: the chain rule for this composition product gives
+`H(π) = H(w) + Σ wⱼ H(μ^{*j})`; the second coordinate is a function of the pair, so
+`H(μ̃^{*n}) ≤ H(π)`; and the pair bound gives `H(π) ≤ H(w) + H(μ̃^{*n})`. As `H(w)` is finite,
+`Σ wⱼ H(μ^{*j}) ≤ H(μ̃^{*n}) ≤ Σ wⱼ H(μ^{*j}) + log (n + 1)`. By §2.1, `H(μ^{*j})/j → h` with
+`H(μ^{*j}) ≤ j H(μ)` for `j ≥ 1`, and the term `j = 0` vanishes. Since `Σ_j wⱼ j/n = 1/2` and,
+for each fixed `J`, the weights of `j < J` tend to `0`, `Σ wⱼ H(μ^{*j})/n → h/2`; so
+`H(μ̃^{*n})/n → h/2`, which is `h(μ̃)` by §2.1. For `H(μ) = ∞`: `μ̃{x} = μ{x}/2` for `x ≠ 1`, so
+`H(μ̃) ≥ (1/2) Σ_{x ≠ 1} −μ{x} log (μ{x}/2) = ∞`, and both Avez entropies are `∞` (§2.1).
+
+For the speed, `ℓ` is `μ̃`-integrable (`∫ ℓ dμ̃ = (ℓ(1) + ∫ ℓ dμ)/2`), and the mixture gives
+`E ℓ(X̃ₙ) = Σ_j wⱼ E ℓ(X_j)`. The term `j = 0` is `2^{−n} ℓ(1)`, which divided by `n` tends to
+`0`; `ℓ(1)` need not vanish for a general length (the constant `1` is a length), though it does
+for a word length. For `j ≥ 1`, `E ℓ(X_j) ≤ j ∫ ℓ dμ` by induction from `μ^{*1} = μ`, since
+`μ^{*(j+1)} = μ ∗ μ^{*j}` and `ℓ(xy) ≤ ℓ(x) + ℓ(y)`; and `E ℓ(X_j)/j → l` (§3.1). The argument
+used for the entropy gives `Σ_{j ≥ 1} wⱼ E ℓ(X_j)/n → l/2`. By §3.1 for `μ̃`, `E ℓ(X̃ₙ)/n` tends
+to `l(μ̃, ℓ)`, which is therefore `l/2`.
 
 ### 5.2 The theorem of Kaimanovich, Vershik and Derriennic
 
@@ -542,14 +561,15 @@ halving; the theorems of Kaimanovich, Vershik and Derriennic and of Karlsson and
 the free-group example.
 
 - Generality. The entropy, speed and Liouville theorems are stated for random walks on groups,
-  not for the transitive Markov chains of Lyons and Peres; Layer 4 is stated for every Markov chain
-  on a countable space. No consumer of these statements is known; the speed of the walk is listed
-  under "Not treated here" in KestenAmenabilityAndSpectralRadius, which owns the spectral radius,
-  its even-time limit (1.2) and the free-group value (3.1), all used here and not restated.
+  not for the transitive Markov chains of Lyons and Peres; Layer 4 is stated, as in Lyons–Peres,
+  for every Markov chain on a countable space. No consumer of these statements is known; the speed
+  of the walk is listed under "Not treated here" in KestenAmenabilityAndSpectralRadius, which owns
+  the spectral radius, its even-time limit (1.2) and the free-group value (3.1), all used here and
+  not restated.
 - Credited and not counted as new targets: 1.1, the multiplicative form of the pinned
   `TauCeti.Probability.hasLaw_markovChainLaw_partialSums`, and 3.1, proved in PaperLib on the space
   of steps. Both are stated here, on the path law and the convolution powers, as providers for
-  later sections; eleven of the thirteen sections are new targets.
+  later sections.
 - SubadditiveAndMultiplicativeErgodicTheorems (Bastiaan Braams) owns Kingman's subadditive ergodic
   theorem, used in 3.3 through its sections 2.1 and 2.5 exactly as stated there.
 - Already in the library: the Markov-chain path law and its Markov property, conditional entropy
@@ -634,6 +654,11 @@ the free-group example.
   `Group.Generators.wordLength_inv` (`Mathlib/Geometry/Group/WordMetric.lean`). Used in 3.2, 5.3.
 - `FreeGroup.norm`, `FreeGroup.norm_mul_le` (`Mathlib/GroupTheory/FreeGroup/Reduce.lean`). Used
   in 6.1.
+- `MeasureTheory.Measure.dirac_one_mconv`, `MeasureTheory.Measure.add_mconv`,
+  `MeasureTheory.Measure.mconv_add`, `MeasureTheory.Measure.mconv_smul_left`
+  (`Mathlib/MeasureTheory/Group/Convolution.lean`) and `MeasureTheory.Measure.mconv_smul_right`
+  (`Mathlib/MeasureTheory/Measure/WithDensity.lean`): `δ₁ ∗ ν = ν`, and convolution of s-finite
+  measures is additive in each argument and commutes with scalars. Used in 5.1.
 - `MeasurableSpace.invariants` (`Mathlib/MeasureTheory/MeasurableSpace/Invariants.lean`) and
   `MeasureTheory.Measure.infinitePi` (`Mathlib/Probability/ProductMeasure.lean`).
 
@@ -656,10 +681,13 @@ the free-group example.
   `TauCeti.countablePartitionEntropy_pair_le_add`
   (`TauCeti/InformationTheory/PartitionEntropy.lean`; the entropy of a function of a countable
   label is at most that of the label, and the pair bound for a probability measure and measurable
-  countable labels). Used in 2.1.
+  countable labels). Used in 2.1, 5.1.
+- `TauCeti.countablePartitionEntropy_id_compProd`
+  (`TauCeti/InformationTheory/PartitionEntropy/CompProd.lean`): for a probability measure `w` on a
+  countable space and a Markov kernel `κ`, `H(w ⊗ κ) = H(w) + ∫ H(κ(j)) dw(j)`. Used in 5.1.
 - `TauCeti.sum_mul_log_div_le` (`TauCeti/Analysis/MeanInequalities/LogSum.lean`): the log-sum
   inequality `(Σ a) log ((Σ a)/(Σ b)) ≤ Σ a log (a/b)` on a finset, for `a ≥ 0` and `b > 0`. Used
-  in 3.2.
+  in 3.2, 5.1.
 - `TauCeti.condExpCountablePartitionEntropy`, `TauCeti.condExpCountablePartitionEntropy_le`,
   `TauCeti.condExpCountablePartitionEntropy_anti`,
   `TauCeti.condExpCountablePartitionEntropy_comap_eq_conditionalPartitionEntropy`
@@ -673,8 +701,8 @@ the free-group example.
   measure, an antitone sequence of σ-algebras below the ambient one and a label of finite entropy,
   convergence to the conditional entropy given the intersection. Used in 2.3.
 - `MeasureTheory.Measure.mconvolutionPower`, `MeasureTheory.Measure.mconvolutionPower_succ'`,
-  `MeasureTheory.Measure.mconvolutionPower_add`
-  (`TauCeti/MeasureTheory/Group/Convolution/Power.lean`). Used in 1.1, 3.1, 5.3.
+  `MeasureTheory.Measure.mconvolutionPower_add`, `MeasureTheory.Measure.mconvolutionPower_one`
+  (`TauCeti/MeasureTheory/Group/Convolution/Power.lean`). Used in 1.1, 3.1, 5.1, 5.3.
 - `MeasureTheory.Measure.ergodic_shift_infinitePi_const`
   (`TauCeti/Probability/Ergodic/Bernoulli/Shift.lean`): the shift is ergodic for the product of
   copies of a probability measure. Used in 3.3.
