@@ -37,7 +37,7 @@ The completed absolute cotangent line gives the Breuil–Kisin twist {1}. Fontai
 
 ### 0.1 Almost coherent sheaves on formal models
 
-For a qcqs admissible formal O_C-scheme 𝔛, with I=(p) and almost ideal 𝔪_C, an almost sheaf Fᵃ is almost adically quasi-coherent when its left-adjoint representative F! is I-adically complete with quasi-coherent reductions on every formal affine. It is almost coherent when locally its module of sections is almost finitely presented. D_acoh(𝔛)ᵃ is the full subcategory of D(O_𝔛ᵃ) whose cohomology sheaves have this property. The same notation on 𝔛₀ denotes almost quasi-coherent almost coherent sheaves on the scheme modulo p. (AC §§4.5, 4.8, Definitions 4.5.3, 4.5.6, Lemma 4.5.22, Definition 4.8.9, pp. 94–100, 109; AC line 4286.)
+For a qcqs admissible formal O_C-scheme 𝔛, with I=(p) and almost ideal 𝔪_C, an almost sheaf Fᵃ is almost adically quasi-coherent when its left-adjoint representative F! is I-adically complete with quasi-coherent reductions on every formal affine. It is almost coherent when locally its module of sections is almost finitely presented. D_acoh(𝔛)ᵃ is the full subcategory of D(O_𝔛ᵃ) whose cohomology sheaves have this property. The same notation on 𝔛₀ denotes almost quasi-coherent almost coherent sheaves on the scheme modulo p. (AC §§4.5, 4.8, Definitions 4.5.3, 4.5.6, Lemma 4.5.22, Definition 4.8.9, pp. 94–100, 109.)
 
 The API includes the following facts.
 
@@ -59,9 +59,9 @@ The formal and scheme-modulo-p categories agree on sheaves killed by p.
 
 ### 0.2 Affine comparison and almost coherent calculus
 
-For 𝔛=Spf A topologically finitely presented over O_C, RΓ identifies D_acoh(𝔛)ᵃ with D_acoh(A)ᵃ, compatibly with completed localization and reduction. For F∈D⁻_acoh and G∈D⁺_acoh, RalHom(F,G) is bounded below almost coherent and is computed by the affine derived Hom. Proper topologically finitely presented maps preserve almost coherent cohomology; boundedness is retained in the almost category. All derived completeness claims are derived p-completeness, not exactness of ordinary completion on arbitrary modules. (AC Theorem 4.8.6, Corollary 4.8.16, Lemma 4.9.7(1), Theorem 5.1.6, pp. 108–118; AC line 4725.)
+For 𝔛=Spf A topologically finitely presented over O_C, RΓ identifies D_acoh(𝔛)ᵃ with D_acoh(A)ᵃ, compatibly with completed localization and reduction. For F∈D⁻_acoh and G∈D⁺_acoh, RalHom(F,G) is bounded below almost coherent and is computed by the affine derived Hom. Proper topologically finitely presented maps preserve almost coherent cohomology; boundedness is retained in the almost category. All derived completeness claims are derived p-completeness, not exactness of ordinary completion on arbitrary modules. (AC Theorem 4.8.6, Corollary 4.8.16, Lemma 4.9.7(1), Theorem 5.1.6, pp. 108–118.)
 
-One proof route is as follows. Use derived completed localization and the affine equivalence for derived complete complexes; almost coherent cohomology makes the associated-sheaf functor t-exact. Approximate almost finitely presented sheaves to any prescribed finitely generated subideal of 𝔪_C by coherent sheaves, as in AC Theorem 4.7.6. Apply the valuation-formal-proper-mapping contract of AdicSpacesPartIII §§R2.2–R2.8 to each coherent approximation, using its associated-sheaf comparison as well as coherence of Hⁱ (AC Theorem 5.1.5, pp.116–117, AC line 4990). Then use finite Čech descent and these approximations to obtain the almost proper-mapping assertion of AC Theorem 5.1.6 (AC line 5058); apply affine Ext comparison to internal Hom. Use AC Corollary 4.9.6 and the almostification comparison in the proof of Lemma 4.9.7 (pp.112–114, AC line 4834 and AC line 4854): the first argument is bounded above and the second bounded below. The signs in the printed Lemma 4.9.7(2) are reversed.
+One proof route is as follows. Use derived completed localization and the affine equivalence for derived complete complexes; almost coherent cohomology makes the associated-sheaf functor t-exact. Approximate almost finitely presented sheaves to any prescribed finitely generated subideal of 𝔪_C by coherent sheaves, as in AC Theorem 4.7.6. Apply the valuation-formal-proper-mapping contract of AdicSpacesPartIII §§R2.2–R2.8 to each coherent approximation, using its associated-sheaf comparison as well as coherence of Hⁱ (AC Theorem 5.1.5, pp.116–117). Then use finite Čech descent and these approximations to obtain the almost proper-mapping assertion of AC Theorem 5.1.6; apply affine Ext comparison to internal Hom. Use AC Corollary 4.9.6 and the almostification comparison in the proof of Lemma 4.9.7 (pp.112–114): the first argument is bounded above and the second bounded below. The signs in the printed Lemma 4.9.7(2) are reversed.
 
 On an affine, Hⁱ(RΓF)=ΓHⁱ(F) in the almost category; proper pushforward need not preserve honest finite presentation.
 
@@ -79,7 +79,7 @@ On an affine, Hⁱ(RΓF)=ΓHⁱ(F) in the almost category; proper pushforward ne
 
 ### 0.3 Almost coherent proper duality
 
-Let R=O_C/pⁿ⁺¹, n≥0, and f:Y→T be a proper finitely presented morphism between separated finitely presented R-schemes. Using coherent upper shriek over the valuation quotient, define f!ᵃ(Fᵃ)=(f!(F!))ᵃ. It is right adjoint to R f_* on bounded-below almost quasi-coherent categories. For A∈D⁻_acoh(Y)ᵃ and B∈D⁺_aqc(T)ᵃ, R f_* RalHom_Y(A,f!ᵃB)≅RalHom_T(R f_*A,B), naturally on T. For a smooth relative-d map, f!ᵃB=f^*B⊗Ωᵈ[d]. (AC §5.5, Definition 5.5.2, Theorem 5.5.5, Lemma 5.5.6 and Theorem 5.5.7, pp. 129–131; AC line 5504.)
+Let R=O_C/pⁿ⁺¹, n≥0, and f:Y→T be a proper finitely presented morphism between separated finitely presented R-schemes. Using coherent upper shriek over the valuation quotient, define f!ᵃ(Fᵃ)=(f!(F!))ᵃ. It is right adjoint to R f_* on bounded-below almost quasi-coherent categories. For A∈D⁻_acoh(Y)ᵃ and B∈D⁺_aqc(T)ᵃ, R f_* RalHom_Y(A,f!ᵃB)≅RalHom_T(R f_*A,B), naturally on T. For a smooth relative-d map, f!ᵃB=f^*B⊗Ωᵈ[d]. (AC §5.5, Definition 5.5.2, Theorem 5.5.5, Lemma 5.5.6 and Theorem 5.5.7, pp. 129–131.)
 
 One proof route is as follows. Use flatness of the almost tensor ideal and preservation of almost-zero objects by the coherent f! to descend to the quotient. Obtain adjunction from coherent proper duality and the almost projection formula. Construct the internal-Hom comparison by cup, evaluation and the counit, then prove it is an isomorphism by testing against quasi-coherent objects. The valuation-upper-shriek contract supplies this construction over the valuation quotient.
 
@@ -91,11 +91,11 @@ For f=id the counit and comparison are identities; the Hom comparison lives on T
 - For a smooth curve, f! of the unit is Ω¹[1], in degree −1.
 - For a split two-point finite map, the counit is (a,b)↦a+b, so (1,0) maps to 1.
 
-*Needs:* §0.1; SchemeAndStackFoundations §§2.18–2.21 with the valuation-upper-shriek contract; AdicCoefficientsAndComparisons L2/fp-compactification-limit and L2/fp-strict-cofiltered; EnhancedDerivedSheaves §§0.1–0.4, E1.1–E1.5 (ringed-site enhancement and tensor–Hom).
+*Needs:* §0.1; SchemeAndStackFoundations §§2.18–2.21 with the valuation-upper-shriek contract; AdicCoefficientsAndComparisons §§L2.4, L2.5; EnhancedDerivedSheaves §§0.1–0.4, E1.1–E1.5 (ringed-site enhancement and tensor–Hom).
 
 ### 0.4 Almost nearby-cycle complexes
 
-For an admissible formal O_C-scheme 𝔛 with d-dimensional generic fibre X, write ν:X_proét→𝔛_Zar for the specialization morphism of ringed sites and μ:X_proét→X_an for the analytic one. Set `A_𝔛=Rν_*Ô_X^{+a}` and K_𝔛=Rν_*(O_X⁺/p)ᵃ on 𝔛₀; `K_𝔛≅A_𝔛⊗ᴸ_{O_𝔛}O_𝔛₀`. Both have almost coherent cohomology and almost amplitude [0,d]; A_𝔛 is derived p-complete. Their formation commutes with étale maps of formal schemes. (Z §3.1, p. 30; AC Theorems 6.13.5–6.13.6, pp. 170–172; AC line 7390.)
+For an admissible formal O_C-scheme 𝔛 with d-dimensional generic fibre X, write ν:X_proét→𝔛_Zar for the specialization morphism of ringed sites and μ:X_proét→X_an for the analytic one. Set `A_𝔛=Rν_*Ô_X^{+a}` and K_𝔛=Rν_*(O_X⁺/p)ᵃ on 𝔛₀; `K_𝔛≅A_𝔛⊗ᴸ_{O_𝔛}O_𝔛₀`. Both have almost coherent cohomology and almost amplitude [0,d]; A_𝔛 is derived p-complete. Their formation commutes with étale maps of formal schemes. (Z §3.1, p. 30; AC Theorems 6.13.5–6.13.6, pp. 170–172.)
 
 The API includes the following facts.
 
@@ -119,7 +119,7 @@ The honest integral complex may have almost-zero cohomology outside [0,d]; trunc
 
 ### 0.5 Generic fibres of almost coherent complexes
 
-For the specialization map sp:X_an→𝔛_Zar, define `F_K=Lsp^*F=sp⁻¹F⊗ᴸ_{sp⁻¹O_𝔛}O_X`. It kills 𝔪_C-almost-zero objects, hence descends from almost complexes to ordinary O_X-complexes. It sends bounded almost coherent complexes to bounded coherent complexes and commutes with proper pushforward between admissible models. When X is smooth, `(Rν_*Ô_X^{+a})_K≅Rμ_*Ô_X`. (Z Appendix C, Definitions C.1, C.3, Lemmas C.4–C.9, pp. 92–95; Z line 4369.)
+For the specialization map sp:X_an→𝔛_Zar, define `F_K=Lsp^*F=sp⁻¹F⊗ᴸ_{sp⁻¹O_𝔛}O_X`. It kills 𝔪_C-almost-zero objects, hence descends from almost complexes to ordinary O_X-complexes. It sends bounded almost coherent complexes to bounded coherent complexes and commutes with proper pushforward between admissible models. When X is smooth, `(Rν_*Ô_X^{+a})_K≅Rμ_*Ô_X`. (Z Appendix C, Definitions C.1, C.3, Lemmas C.4–C.9, pp. 92–95.)
 
 The API includes the following facts.
 
@@ -141,7 +141,7 @@ A sheaf killed by a power of p has zero generic fibre; this assertion concerns g
 
 ### Examples
 
-For the formal point, A=O_Cᵃ and K=O_Cᵃ/p have amplitude [0,0]. Generic fibre takes the first to C and the second to zero. For a smooth two-torus the torsion-free nearby ranks are 1,2,1. (AC Theorems 6.13.5–6.13.6, pp.171–172, AC line 7390; Z Lemma C.4, p.92, Z line 4369.)
+For the formal point, A=O_Cᵃ and K=O_Cᵃ/p have amplitude [0,0]. Generic fibre takes the first to C and the second to zero. For a smooth two-torus the torsion-free nearby ranks are 1,2,1. (AC Theorems 6.13.5–6.13.6, pp.171–172; Z Lemma C.4, p.92.)
 
 ### Dependencies
 
@@ -152,7 +152,7 @@ Use PerfectoidSpaces P0 and §§P3.11–P3.22; AdicSpacesPartIII §§F0.6–F0.8
 
 ### 1.1 Formal dualizing complexes and canonical sheaves
 
-For a separated flat admissible formal O_K-scheme 𝔛 with pure relative dimension d, put 𝔛_n=𝔛×Spec(O_K/ϖⁿ⁺¹), n≥0. Choose compatible scheme dualizing complexes `ω•_{𝔛_n}=f_n!O_K/ϖⁿ⁺¹` and define ω•_𝔛=Rlim_n `ω•_{𝔛_n}`. Thus 𝔛₀ is the modulo-ϖ fibre. Its isomorphism class is independent of choices, but no canonical identification of these complexes is asserted. The bottom sheaf ω_𝔛=H⁻ᵈ(ω•_𝔛) is canonical and O_K-flat. The complex is coherent of amplitude [−d,0], reduces derivedly to `ω•_{𝔛_n}`, and for smooth 𝔛 is `Ω̂ᵈ_{𝔛/O_K}[d]`. (Z Definition 2.4.1, Warning 2.4.2, Theorem 2.4.4, Corollary 2.4.5, pp. 19–20; Z line 831.)
+For a separated flat admissible formal O_K-scheme 𝔛 with pure relative dimension d, put 𝔛_n=𝔛×Spec(O_K/ϖⁿ⁺¹), n≥0. Choose compatible scheme dualizing complexes `ω•_{𝔛_n}=f_n!O_K/ϖⁿ⁺¹` and define ω•_𝔛=Rlim_n `ω•_{𝔛_n}`. Thus 𝔛₀ is the modulo-ϖ fibre. Its isomorphism class is independent of choices, but no canonical identification of these complexes is asserted. The bottom sheaf ω_𝔛=H⁻ᵈ(ω•_𝔛) is canonical and O_K-flat. The complex is coherent of amplitude [−d,0], reduces derivedly to `ω•_{𝔛_n}`, and for smooth 𝔛 is `Ω̂ᵈ_{𝔛/O_K}[d]`. (Z Definition 2.4.1, Warning 2.4.2, Theorem 2.4.4, Corollary 2.4.5, pp. 19–20.)
 
 The API includes the following facts.
 
@@ -171,11 +171,11 @@ The modulo-ϖ dualizing complex is a derived reduction of ω•_𝔛, not genera
 - Over K=𝔽₂((t)) with ϖ=t, the formal line has ω=𝔽₂[[t]]⟨T⟩·dT and ω•=ω[1], so its generator is in degree −1. Its n=0 and n=1 reductions are modulo t and t²; using p=2 instead would give the unchanged ring at every quotient level, since 2=0, rather than the required t-power thickenings.
 - Let R be the p-adic completion of the subalgebra ℤ_p[pT,T²,T³] of ℤ_p[T]. Its generic fibre is the smooth closed unit disc. Modulo p, the class x=pT is nonzero, x²=0 and xT²=xT³=0. This embedded point makes the one-dimensional reduction non-Cohen–Macaulay, so the dualizing complex has more than its bottom cohomology.
 
-*Needs:* SchemeAndStackFoundations §§2.18–2.21 with the valuation-upper-shriek and valuation-duality-amplitude contracts; AdicCoefficientsAndComparisons L2/fp-compactification-limit and L2/fp-strict-cofiltered; AdicSpacesPartIII §§R2.2–R2.8; DerivedModuleAlgebra §§1.1–1.8.
+*Needs:* SchemeAndStackFoundations §§2.18–2.21 with the valuation-upper-shriek and valuation-duality-amplitude contracts; AdicCoefficientsAndComparisons §§L2.4, L2.5; AdicSpacesPartIII §§R2.2–R2.8; DerivedModuleAlgebra §§1.1–1.8.
 
 ### 1.2 Étale and algebraic comparison of formal duality
 
-Bounded coherent complexes on an admissible formal model are derived ϖ-complete. For an étale g:𝔜→𝔛 of separated pure-d models, g^*ω_𝔛≅ω_𝔜 canonically and g^*ω•_𝔛≅ω•_𝔜 as isomorphism classes. If 𝔛 is the ϖ-adic completion of a separated flat finitely presented O_K-scheme with pure-d generic fibre, its formal dualizing complex is the derived completion of the scheme one, and their bottom sheaves agree under completion. (Z Lemmas 2.4.6–2.4.8 and Corollary 2.4.9, pp. 20–22; Z line 901.)
+Bounded coherent complexes on an admissible formal model are derived ϖ-complete. For an étale g:𝔜→𝔛 of separated pure-d models, g^*ω_𝔛≅ω_𝔜 canonically and g^*ω•_𝔛≅ω•_𝔜 as isomorphism classes. If 𝔛 is the ϖ-adic completion of a separated flat finitely presented O_K-scheme with pure-d generic fibre, its formal dualizing complex is the derived completion of the scheme one, and their bottom sheaves agree under completion. (Z Lemmas 2.4.6–2.4.8 and Corollary 2.4.9, pp. 20–22.)
 
 One proof route is as follows. Use coherent completeness and reduction to each finite thickening. Apply étale f! comparison and flatness to the bottom sheaves. Compare completion with the inverse system of algebraic dualizing complexes; avoid claiming canonical identifications not furnished by the inverse limit.
 
@@ -191,7 +191,7 @@ One proof route is as follows. Use coherent completeness and reduction to each f
 
 ### 1.3 Gluing generic and smooth-open sections
 
-Let 𝔘⊂𝔛 be a formal open and F a coherent O_𝔛-module, with coherent generic fibre F_K supplied by AdicSpacesPartIII §§R2.2–R2.8 and R3.1–R3.8. Define Glue_𝔘(F) as the kernel of `j_K,*F_K⊕j_𝔘,*(F|𝔘)→j_{𝔘_K},*(F_K|𝔘_K)`, with the difference of the two restriction maps. There is a natural map F→Glue_𝔘(F). The notation as an intersection of lattices is used only after proving both restriction maps injective. (Z Definition 2.5.1 and Warning 2.5.2, p. 22; Z line 956.)
+Let 𝔘⊂𝔛 be a formal open and F a coherent O_𝔛-module, with coherent generic fibre F_K supplied by AdicSpacesPartIII §§R2.2–R2.8 and R3.1–R3.8. Define Glue_𝔘(F) as the kernel of `j_K,*F_K⊕j_𝔘,*(F|𝔘)→j_{𝔘_K},*(F_K|𝔘_K)`, with the difference of the two restriction maps. There is a natural map F→Glue_𝔘(F). The notation as an intersection of lattices is used only after proving both restriction maps injective. (Z Definition 2.5.1 and Warning 2.5.2, p. 22.)
 
 The API includes the following facts.
 
@@ -213,7 +213,7 @@ Compatible pairs, rather than arbitrary pairs, are the sections.
 
 ### 1.4 Hartogs extension for the canonical sheaf
 
-Suppose 𝔛 is separated admissible, has smooth pure-d generic fibre and geometrically reduced residue special fibre 𝔛̄=𝔛⊗k. Then ω_𝔛 is reflexive. For every dense formal open 𝔘, ω_𝔛→Glue_𝔘(ω_𝔛) is an isomorphism. More generally, on an admissible formal model with reduced residue special fibre, every coherent reflexive F satisfies F≅Glue_𝔘(F) for every dense formal open 𝔘; this last assertion needs neither smooth generic fibre nor smoothness of 𝔘. (Z Lemmas 2.5.3–2.5.4 and Theorem 2.5.5, pp. 22–24; Z line 987.)
+Suppose 𝔛 is separated admissible, has smooth pure-d generic fibre and geometrically reduced residue special fibre 𝔛̄=𝔛⊗k. Then ω_𝔛 is reflexive. For every dense formal open 𝔘, ω_𝔛→Glue_𝔘(ω_𝔛) is an isomorphism. More generally, on an admissible formal model with reduced residue special fibre, every coherent reflexive F satisfies F≅Glue_𝔘(F) for every dense formal open 𝔘; this last assertion needs neither smooth generic fibre nor smoothness of 𝔘. (Z Lemmas 2.5.3–2.5.4 and Theorem 2.5.5, pp. 22–24.)
 
 One proof route is as follows. Reduce on formal affines to an algebraic model using refined algebraization (AdicSpacesPartIII §R2.13). Use reflexivity of the scheme canonical sheaf over a valuation ring with geometrically reduced special fibre; its extension beyond Noetherian bases is the valuation-canonical-reflexivity contract. Recover sections from the generic and dense smooth open using the reflexive extension criterion, then complete and glue.
 
@@ -229,7 +229,7 @@ Reduced residue special fibre is an explicit hypothesis; smooth generic fibre al
 
 ### 1.5 Traces between formal canonical sheaves
 
-For proper f:𝔜→𝔛 between separated flat admissible pure-d models, the proper duality counits on all reductions give compatible bottom traces f_*ω_𝔜→ω_𝔛. Here f_* denotes underived direct image. These traces compose and agree with the scheme trace under algebraization/completion. This construction does not assert a general formal-scheme exceptional inverse image. (Z Lemmas 2.6.1–2.6.2, pp. 24–25; Z line 1060.)
+For proper f:𝔜→𝔛 between separated flat admissible pure-d models, the proper duality counits on all reductions give compatible bottom traces f_*ω_𝔜→ω_𝔛. Here f_* denotes underived direct image. These traces compose and agree with the scheme trace under algebraization/completion. This construction does not assert a general formal-scheme exceptional inverse image. (Z Lemmas 2.6.1–2.6.2, pp. 24–25.)
 
 The API includes the following facts.
 
@@ -251,7 +251,7 @@ A rig-isomorphism need not induce an isomorphism on the full underived direct im
 
 ### 1.6 Generic canonical sheaf and top differentials
 
-Let K be algebraically closed, in either characteristic. For a separated qcqs admissible O_K-model 𝔛 with smooth pure-d generic fibre X and geometrically reduced residue special fibre, there is a canonical `s_𝔛:Ωᵈ_{X/K}≅(ω_𝔛)_K` and an identification Ωᵈ_X[d]≅(ω•_𝔛)_K. The bottom identification is independent of algebraization and compatible with proper rig-isomorphisms between models with these hypotheses. The complex comparison is not asserted to be canonical. (Z Theorem 2.7.1, Lemmas 2.7.3, 2.7.5 and Remark 2.7.4, pp. 25–27; Z line 1142.)
+Let K be algebraically closed, in either characteristic. For a separated qcqs admissible O_K-model 𝔛 with smooth pure-d generic fibre X and geometrically reduced residue special fibre, there is a canonical `s_𝔛:Ωᵈ_{X/K}≅(ω_𝔛)_K` and an identification Ωᵈ_X[d]≅(ω•_𝔛)_K. The bottom identification is independent of algebraization and compatible with proper rig-isomorphisms between models with these hypotheses. The complex comparison is not asserted to be canonical. (Z Theorem 2.7.1, Lemmas 2.7.3, 2.7.5 and Remark 2.7.4, pp. 25–27.)
 
 One proof route is as follows. Use refined local algebraization (AdicSpacesPartIII §R2.13) for models with geometrically reduced residue special fibre. Apply smooth algebraic duality after inverting ϖ and compare completions. Check independence using algebraization comparisons and the bottom trace for proper rig-isomorphisms.
 
@@ -267,7 +267,7 @@ On the formal torus, s sends the wedge of dlog coordinates to the generic canoni
 
 ### 1.7 Coherent traces on smooth rigid spaces
 
-Over an algebraically closed complete rank-one valued field K, for a proper morphism f:Y→X of smooth separated qcqs rigid K-spaces, both pure of dimension d, define Tr_f:f_*Ωᵈ_Y→Ωᵈ_X by a proper map of admissible models and their bottom trace, transported by s. The map is independent of models, composes, and for finite étale f equals the coefficient trace under Ωᵈ_Y≅f^*Ωᵈ_X. Pullback in this last formula is the usual inverse image of differential bundles. (Z Theorem/Definition 2.7.6 and Lemma 2.7.9, pp. 27–29; Z line 1200.)
+Over an algebraically closed complete rank-one valued field K, for a proper morphism f:Y→X of smooth separated qcqs rigid K-spaces, both pure of dimension d, define Tr_f:f_*Ωᵈ_Y→Ωᵈ_X by a proper map of admissible models and their bottom trace, transported by s. The map is independent of models, composes, and for finite étale f equals the coefficient trace under Ωᵈ_Y≅f^*Ωᵈ_X. Pullback in this last formula is the usual inverse image of differential bundles. (Z Theorem/Definition 2.7.6 and Lemma 2.7.9, pp. 27–29.)
 
 The API includes the following facts.
 
@@ -285,13 +285,13 @@ For a finite étale map of degree r, Tr_f(f^*α)=rα, including r divisible by t
 - For r disjoint copies of X the trace is summation. The pair (1,0) maps to 1.
 - For r≥1 nonzero in K, on the finite étale map T↦Tʳ, Tr(dlog T)=dlog S and Tr(f^*dlog S)=r dlog S, since dlog S=r dlog T. In mixed characteristic at r=p these values are 1 and p, respectively; in characteristic p the map T↦Tᵖ is inseparable and is outside this finite étale Check.
 
-- The reduced-model cofinality of AdicSpacesPartIII §R2.12 requires algebraically closed fraction field. Over K=ℚ_p the ramified point L=K(π), π²=p, has power-bounded ring O_L with residue special fibre 𝔽_p[t]/(t²). By Z Lemma B.7, p.90, Z line 4253, a reduced-special-fibre model would equal O_L, which still has this nonreduced fibre. This point has no reduced-special-fibre model over O_K; after extension to C it splits into two points with reduced model Spf(O_C×O_C).
+- The reduced-model cofinality of AdicSpacesPartIII §R2.12 requires algebraically closed fraction field. Over K=ℚ_p the ramified point L=K(π), π²=p, has power-bounded ring O_L with residue special fibre 𝔽_p[t]/(t²). By Z Lemma B.7, p.90, a reduced-special-fibre model would equal O_L, which still has this nonreduced fibre. This point has no reduced-special-fibre model over O_K; after extension to C it splits into two points with reduced model Spf(O_C×O_C).
 
 *Needs:* §1.6; §1.5; AdicSpacesPartIII §§R2.2–R2.8 and R2.12; AdicSpacesPartIII §§R3.1–R3.8 (coherent sheaves, GAGA, differentials and finite traces).
 
 ### Examples
 
-For r≥1 nonzero in K and S=Tʳ on a smooth one-torus, pullback sends dlog S to r dlog T, while coherent trace sends dlog T to dlog S. Thus trace after pullback is multiplication by r, also at r=p in mixed characteristic. The identity model has bottom trace 1→1. (Z Lemma 2.7.9, pp.28–29, Z line 1266.)
+For r≥1 nonzero in K and S=Tʳ on a smooth one-torus, pullback sends dlog S to r dlog T, while coherent trace sends dlog T to dlog S. Thus trace after pullback is multiplication by r, also at r=p in mixed characteristic. The identity model has bottom trace 1→1. (Z Lemma 2.7.9, pp.28–29.)
 
 ### Dependencies
 
@@ -301,7 +301,7 @@ Use SchemeAndStackFoundations §§0.6, 2.18–2.21 with the upper-shriek, amplit
 
 ### 2.1 Torsion-free nearby cohomology
 
-For n≥0 and any admissible formal O_C-model, define R̃ⁿν_*Ô⁺ as Rⁿν_*Ô⁺ modulo its p-power torsion, equivalently modulo its (ζ_p−1)-power torsion. It is an honest O_𝔛-module with no O_C-scalar torsion. Cup products descend, and cup of n degree-one classes factors through the exterior power, also for p=2. (Z Definition 3.2.1 and Lemma 3.2.2, p. 31; Z line 1326.)
+For n≥0 and any admissible formal O_C-model, define R̃ⁿν_*Ô⁺ as Rⁿν_*Ô⁺ modulo its p-power torsion, equivalently modulo its (ζ_p−1)-power torsion. It is an honest O_𝔛-module with no O_C-scalar torsion. Cup products descend, and cup of n degree-one classes factors through the exterior power, also for p=2. (Z Definition 3.2.1 and Lemma 3.2.2, p. 31.)
 
 The API includes the following facts.
 
@@ -323,7 +323,7 @@ The infinite-power torsion quotient cannot be replaced by the kernel of one scal
 
 ### 2.2 BMS maps on admissible models
 
-For every admissible formal O_C-model and n≥1, construct `Φⁿ:Ω̂ⁿ_{𝔛/O_C}{−n}→R̃ⁿν_*Ô⁺`. In degree one use the p-completed absolute cotangent map and `H⁰(L̂_{O_𝔛/ℤ_p})=Ω̂¹`, `H⁰(Rν_*L̂_{Ô⁺/ℤ_p})=R¹ν_*Ô⁺{1}`; then quotient torsion. Higher Φⁿ are exterior cup powers. These maps are functorial under flat morphisms and commute with étale restriction. (Z Lemmas 3.2.3–3.2.4, Definition 3.2.5, Remarks 3.2.6–3.2.8, pp. 31–33; Z line 1373.)
+For every admissible formal O_C-model and n≥1, construct `Φⁿ:Ω̂ⁿ_{𝔛/O_C}{−n}→R̃ⁿν_*Ô⁺`. In degree one use the p-completed absolute cotangent map and `H⁰(L̂_{O_𝔛/ℤ_p})=Ω̂¹`, `H⁰(Rν_*L̂_{Ô⁺/ℤ_p})=R¹ν_*Ô⁺{1}`; then quotient torsion. Higher Φⁿ are exterior cup powers. These maps are functorial under flat morphisms and commute with étale restriction. (Z Lemmas 3.2.3–3.2.4, Definition 3.2.5, Remarks 3.2.6–3.2.8, pp. 31–33.)
 
 The API includes the following facts.
 
@@ -345,7 +345,7 @@ The input twist is the Breuil–Kisin twist {−n}, not the Tate twist (−n).
 
 ### 2.3 Smooth integral Hodge–Tate inverse
 
-For a smooth pure-d formal model, Rⁿν_*Ô⁺/Rⁿν_*Ô⁺[ζ_p−1]=R̃ⁿ is finite locally free, and Φⁿ identifies Ω̂ⁿ{−n} with (ζ_p−1)ⁿR̃ⁿ. Divide onto this image and use the dual Fontaine dlog map to obtain the canonical Ψ′ⁿ:R̃ⁿ→Ω̂ⁿ(−n). In degree d, compose the quotient and Ω̂ᵈ≅ω to get Ψᵈ:Rᵈν_*Ô⁺→ω(−d). Here n≥1; set Φ⁰=Ψ′⁰=id on the unit sheaf, which defines the dimension-zero trace. (Z Lemmas 3.3.1–3.3.2, Theorem/Definition 3.3.4 and Definition 3.3.5, pp. 33–37; Z line 1657.)
+For a smooth pure-d formal model, Rⁿν_*Ô⁺/Rⁿν_*Ô⁺[ζ_p−1]=R̃ⁿ is finite locally free, and Φⁿ identifies Ω̂ⁿ{−n} with (ζ_p−1)ⁿR̃ⁿ. Divide onto this image and use the dual Fontaine dlog map to obtain the canonical Ψ′ⁿ:R̃ⁿ→Ω̂ⁿ(−n). In degree d, compose the quotient and Ω̂ᵈ≅ω to get Ψᵈ:Rᵈν_*Ô⁺→ω(−d). Here n≥1; set Φ⁰=Ψ′⁰=id on the unit sheaf, which defines the dimension-zero trace. (Z Lemmas 3.3.1–3.3.2, Theorem/Definition 3.3.4 and Definition 3.3.5, pp. 33–37.)
 
 The API includes the following facts.
 
@@ -367,7 +367,7 @@ Do not select an isomorphism O_C{1}≅O_C(1) without its dlog scaling factor.
 
 ### 2.4 Nice formal models
 
-A nice model of dimension d is a qcqs separated admissible formal O_C-scheme whose generic fibre is smooth of pure dimension d and whose residue special fibre modulo 𝔪_C is reduced. Its reduction modulo p need not be reduced. A separated qcqs smooth model of pure dimension d is nice; the local theory is extended to non-quasi-compact spaces by restriction to the qcqs opens to which the statements apply. (Z Definition 3.5.1, p. 44; conventions §1.4, pp. 7–10; Z line 2088.)
+A nice model of dimension d is a qcqs separated admissible formal O_C-scheme whose generic fibre is smooth of pure dimension d and whose residue special fibre modulo 𝔪_C is reduced. Its reduction modulo p need not be reduced. A separated qcqs smooth model of pure dimension d is nice; the local theory is extended to non-quasi-compact spaces by restriction to the qcqs opens to which the statements apply. (Z Definition 3.5.1, p. 44; conventions §1.4, pp. 7–10.)
 
 The API includes the following facts.
 
@@ -389,7 +389,7 @@ Niceness is stable under étale restriction; it is not a chosen smooth formal mo
 
 ### 2.5 Rational Hodge–Tate normalization and traces
 
-For a nice model, the generic fibre of Φⁿ is Scholze’s canonical Ωⁿ_X(−n)≅Rⁿμ_*Ô_X, after applying the Fontaine dlog change of twists. In torus coordinates dlog T_i corresponds to the i-th coordinate character of Γ=ℤ_p(1)ᵈ. Consequently the generic Ψ is its inverse, and it commutes with finite étale traces on top differentials and pro-étale cohomology. (Z Lemmas 3.4.5, 3.4.7–3.4.8, Corollary 3.4.9, Theorem 3.4.12, Definitions 3.4.13–3.4.14 and Remark 3.4.15, pp. 38–44; equation (3.7) with the normalization determined by equation (3.6); Z line 1957.)
+For a nice model, the generic fibre of Φⁿ is Scholze’s canonical Ωⁿ_X(−n)≅Rⁿμ_*Ô_X, after applying the Fontaine dlog change of twists. In torus coordinates dlog T_i corresponds to the i-th coordinate character of Γ=ℤ_p(1)ᵈ. Consequently the generic Ψ is its inverse, and it commutes with finite étale traces on top differentials and pro-étale cohomology. (Z Lemmas 3.4.5, 3.4.7–3.4.8, Corollary 3.4.9, Theorem 3.4.12, Definitions 3.4.13–3.4.14 and Remark 3.4.15, pp. 38–44; equation (3.7) with the normalization determined by equation (3.6).)
 
 One proof route is as follows. Compare the cotangent and Kummer cocycles on the one-torus, then take exterior powers and use étale descent. With j the dlog-dual change of twists, equation (3.6) gives Φ=Sch∘j; define the rational inverse as j∘Φ⁻¹=Sch⁻¹. Compare finite étale traces on toric coordinates and extend using equality of coherent maps on the generic fibre.
 
@@ -405,7 +405,7 @@ Coordinate tori suffice for normalization; no splitting of the entire Hodge–Ta
 
 ### 2.6 Integral and mod-p Faltings traces
 
-For a nice d-model, there is a unique honest integral map `Tr_F^{d,+}:Rᵈν_*Ô⁺→ω_𝔛(−d)` agreeing with Ψᵈ on the formal smooth locus and with the generic inverse Hodge–Tate map. Truncate the almost integral complex to obtain A_𝔛→ω_𝔛ᵃ(−d)[−d]. Derived reduction modulo p and the canonical bottom inclusion give `Tr_F:K_𝔛→ω•_{𝔛₀}ᵃ(−d)[−2d]`. (Z Theorem 3.5.2, Definitions 3.5.3, 3.5.5 and Lemma 3.5.4, pp. 44–45; Z line 2093.)
+For a nice d-model, there is a unique honest integral map `Tr_F^{d,+}:Rᵈν_*Ô⁺→ω_𝔛(−d)` agreeing with Ψᵈ on the formal smooth locus and with the generic inverse Hodge–Tate map. Truncate the almost integral complex to obtain A_𝔛→ω_𝔛ᵃ(−d)[−d]. Derived reduction modulo p and the canonical bottom inclusion give `Tr_F:K_𝔛→ω•_{𝔛₀}ᵃ(−d)[−2d]`. (Z Theorem 3.5.2, Definitions 3.5.3, 3.5.5 and Lemma 3.5.4, pp. 44–45.)
 
 The API includes the following facts.
 
@@ -427,7 +427,7 @@ For a smooth model `ω•_{𝔛₀}=Ωᵈ[d]`, so the target becomes Ωᵈᵃ(�
 
 ### 2.7 Pseudo-finite formal morphisms
 
-A proper morphism f:𝔜→𝔛 between nice d-models is pseudo-finite if f_C is finite and R f_* A_𝔜 has almost cohomology only in [0,d]. The amplitude condition is part of the definition, not a consequence of generic finiteness. Finite morphisms and proper rig-isomorphisms are examples. (Z Definition 3.6.1 and Example 3.6.2, p. 46; Z line 2168.)
+A proper morphism f:𝔜→𝔛 between nice d-models is pseudo-finite if f_C is finite and R f_* A_𝔜 has almost cohomology only in [0,d]. The amplitude condition is part of the definition, not a consequence of generic finiteness. Finite morphisms and proper rig-isomorphisms are examples. (Z Definition 3.6.1 and Example 3.6.2, p. 46.)
 
 The API includes the following facts.
 
@@ -449,7 +449,7 @@ There is no assumed finite flatness of f on integral models.
 
 ### 2.8 Finite pro-étale traces and model pushforwards
 
-For finite étale f:Y→X, the exact pro-étale pushforward has its counit Tr:f_*Ô_Y⁺→Ô_X⁺, defined by summation on a splitting cover. It extends to Ô and O⁺/pⁿ, and to R f₀_*K_𝔜→K_𝔛 for formal representatives. Its generic fibre agrees with the rational trace. On a perfectoid section this is the finite algebra trace, with no division by the degree. (Z Appendix D, Definitions D.3, D.5–D.9, Lemmas D.4, D.11–D.13, pp. 96–99; Z line 4538.)
+For finite étale f:Y→X, the exact pro-étale pushforward has its counit Tr:f_*Ô_Y⁺→Ô_X⁺, defined by summation on a splitting cover. It extends to Ô and O⁺/pⁿ, and to R f₀_*K_𝔜→K_𝔛 for formal representatives. Its generic fibre agrees with the rational trace. On a perfectoid section this is the finite algebra trace, with no division by the degree. (Z Appendix D, Definitions D.3, D.5–D.9, Lemmas D.4, D.11–D.13, pp. 96–99.)
 
 The API includes the following facts.
 
@@ -471,7 +471,7 @@ All mod-p and mod-pⁿ coefficient labels stay consistent through the constructi
 
 ### 2.9 Trace compatibility and étale locality
 
-For a rig-étale pseudo-finite f:𝔜→𝔛 between nice d-models, `Tr_F,𝔛∘Tr_f=Tr_{f₀,ω}∘R f₀_*Tr_F,𝔜`, as maps to `ω•_{𝔛₀}ᵃ(−d)[−2d]`, with the analogous integral top-degree square. For the associated pairings, tracing the first argument and restricting the second agrees with tracing the product. Faltings traces also commute with étale base change on models. (Z Lemmas 3.6.4, 3.6.6 and Corollary 3.6.5, pp. 46–48; Z line 2195.)
+For a rig-étale pseudo-finite f:𝔜→𝔛 between nice d-models, `Tr_F,𝔛∘Tr_f=Tr_{f₀,ω}∘R f₀_*Tr_F,𝔜`, as maps to `ω•_{𝔛₀}ᵃ(−d)[−2d]`, with the analogous integral top-degree square. For the associated pairings, tracing the first argument and restricting the second agrees with tracing the product. Faltings traces also commute with étale base change on models. (Z Lemmas 3.6.4, 3.6.6 and Corollary 3.6.5, pp. 46–48.)
 
 One proof route is as follows. Use Hartogs to compare the honest top-degree maps on the generic fibre and dense smooth opens; reduce to the finite étale algebra trace there. Use the pseudo-finite amplitude to pass through truncation, then reduce modulo p and compare bottom inclusions. Apply the trace projection formula to get the pairing square; for étale locality use étale pullback of canonical sheaves and nearby cycles.
 
@@ -487,7 +487,7 @@ The argument uses flatness of ω from Z Corollary 2.4.5, not a scheme-only flatn
 
 ### Examples
 
-On the one-torus the rational inverse sends the normalized character to dlog T. For a smooth curve, ω•₀=Ω¹₀[1], so the mod-p Faltings trace target ω•₀(−1)[−2] is Ω¹₀(−1)[−1]. At the formal point it is the identity. (Z Theorem 3.4.12 and Remark 3.4.15, pp.42–44, Z line 1957; Definition 3.5.5, p.45, Z line 2143.)
+On the one-torus the rational inverse sends the normalized character to dlog T. For a smooth curve, ω•₀=Ω¹₀[1], so the mod-p Faltings trace target ω•₀(−1)[−2] is Ω¹₀(−1)[−1]. At the formal point it is the identity. (Z Theorem 3.4.12 and Remark 3.4.15, pp.42–44; Definition 3.5.5, p.45.)
 
 ### Dependencies
 
@@ -497,7 +497,7 @@ Use Layers 0–1; AInfCohomology §AI.0:integral.1, AI.1 and §AI.4.1; DerivedMo
 
 ### 3.1 Polystable formal models
 
-For blocks i=1,…,l with n_i≥0 and 0≠ϖ_i∈O_C, a standard polystable algebra is `R⁺=O_C⟨t_{i,j}:0≤j≤n_i⟩/(∏_j t_{i,j}−ϖ_i for every i)`. Its relative dimension is d=Σ_i n_i. A polystable formal scheme admits an étale cover with étale maps to such models. Unit ϖ_i are allowed; zero ϖ_i are excluded. A separated qcqs polystable model of pure dimension d is nice; on such a model ω is invertible with ω•≅ω[d]. (Z Definitions 4.2.1–4.2.2 and Lemmas 4.2.4–4.2.7, pp. 49–50; Z line 2353.)
+For blocks i=1,…,l with n_i≥0 and 0≠ϖ_i∈O_C, a standard polystable algebra is `R⁺=O_C⟨t_{i,j}:0≤j≤n_i⟩/(∏_j t_{i,j}−ϖ_i for every i)`. Its relative dimension is d=Σ_i n_i. A polystable formal scheme admits an étale cover with étale maps to such models. Unit ϖ_i are allowed; zero ϖ_i are excluded. A separated qcqs polystable model of pure dimension d is nice; on such a model ω is invertible with ω•≅ω[d]. (Z Definitions 4.2.1–4.2.2 and Lemmas 4.2.4–4.2.7, pp. 49–50.)
 
 The API includes the following facts.
 
@@ -519,7 +519,7 @@ A polystable chart is a product of blocks, not just a single semistable equation
 
 ### 3.2 Polystable root towers
 
-Choose compatible p-power roots of each nonzero ϖ_i. Let R_m⁺ be the same block algebra in `t_{i,j}^{1/p^m}` with block product `ϖ_i^{1/p^m}`, and R_∞⁺ the p-completed direct limit. The generic inverse limit is affinoid perfectoid and a pro-étale Γ-torsor over Spa(R⁺[1/p],R⁺), where Γ consists of the root-of-unity actions with product one in each block, hence Γ≅ℤ_p(1)ᵈ. Each finite stage is finite and finitely presented over R⁺ and O_C-flat; it need not be R⁺-flat. (Z §4.2.2, equations (4.2)–(4.5), Lemmas 4.2.8 and 4.2.11, pp. 50–52; Z line 2420.)
+Choose compatible p-power roots of each nonzero ϖ_i. Let R_m⁺ be the same block algebra in `t_{i,j}^{1/p^m}` with block product `ϖ_i^{1/p^m}`, and R_∞⁺ the p-completed direct limit. The generic inverse limit is affinoid perfectoid and a pro-étale Γ-torsor over Spa(R⁺[1/p],R⁺), where Γ consists of the root-of-unity actions with product one in each block, hence Γ≅ℤ_p(1)ᵈ. Each finite stage is finite and finitely presented over R⁺ and O_C-flat; it need not be R⁺-flat. (Z §4.2.2, equations (4.2)–(4.5), Lemmas 4.2.8 and 4.2.11, pp. 50–52.)
 
 The API includes the following facts.
 
@@ -541,7 +541,7 @@ Keep O_C-flatness distinct from R⁺-flatness at finite level.
 
 ### 3.3 Character summands of polystable towers
 
-Let T be the block-product-one torus and `L=X*(T)=⊕_i(ℤ^{n_i+1}/Z·(1,…,1))`. Every χ∈L[1/p] has a unique representative with nonnegative rational exponents and minimum zero in each block. Let V_χ be the O_C-line generated by that monomial. Then R_m⁺ is the p-completed sum of V_χ for χ∈p⁻ᵐL. For χ̄∈L[1/p]/L define `R⁺_{χ̄}` as the completed sum over χ+L. This yields a finite direct sum at level m and a completed direct sum at infinity. Multiplication `V_χV_ψ⊂V_{χ+ψ}` has a parameter factor and is not generally an isomorphism. (Z Remark 4.2.14, Lemma 4.2.15 with normalized multiplication, Definition 4.2.17 and Lemma 4.2.19, pp. 53–55; Z line 2560.)
+Let T be the block-product-one torus and `L=X*(T)=⊕_i(ℤ^{n_i+1}/Z·(1,…,1))`. Every χ∈L[1/p] has a unique representative with nonnegative rational exponents and minimum zero in each block. Let V_χ be the O_C-line generated by that monomial. Then R_m⁺ is the p-completed sum of V_χ for χ∈p⁻ᵐL. For χ̄∈L[1/p]/L define `R⁺_{χ̄}` as the completed sum over χ+L. This yields a finite direct sum at level m and a completed direct sum at infinity. Multiplication `V_χV_ψ⊂V_{χ+ψ}` has a parameter factor and is not generally an isomorphism. (Z Remark 4.2.14, Lemma 4.2.15 with normalized multiplication, Definition 4.2.17 and Lemma 4.2.19, pp. 53–55.)
 
 The API includes the following facts.
 
@@ -563,7 +563,7 @@ The character decomposition is additive. Its multiplication is the normalized mo
 
 ### 3.4 Character cohomology and nearby-cycle comparison
 
-For a standard polystable chart, sheafified continuous cochains C_cont(Γ,R_∞⁺)→Rν_*Ô⁺ are an almost isomorphism. Choose a basis of Γ. Koszul cochains compute the completed character summands: the trivial character has exterior cohomology of ranks binomial(d,i); every nontrivial finite-level character cohomology is annihilated by ζ_p−1, and is almost finitely presented with no 𝔪_C-torsion. The annihilator estimates improve with growing p-power denominators, giving the small tails used in completed sums. (Z Lemma 4.2.13, Lemma 4.2.23 and Corollaries 4.2.25–4.2.26, pp. 52–53, 55–57; Z line 2629.)
+For a standard polystable chart, sheafified continuous cochains C_cont(Γ,R_∞⁺)→Rν_*Ô⁺ are an almost isomorphism. Choose a basis of Γ. Koszul cochains compute the completed character summands: the trivial character has exterior cohomology of ranks binomial(d,i); every nontrivial finite-level character cohomology is annihilated by ζ_p−1, and is almost finitely presented with no 𝔪_C-torsion. The annihilator estimates improve with growing p-power denominators, giving the small tails used in completed sums. (Z Lemma 4.2.13, Lemma 4.2.23 and Corollaries 4.2.25–4.2.26, pp. 52–53, 55–57.)
 
 One proof route is as follows. Apply almost purity and Cartan–Leray on the generic perfectoid Γ-torsor, then sheafify over formal affines. For a character of order pᵐ, one Koszul scalar generates the ideal `(ζ_{pᵐ}−1)`; compute its exterior residual complex and annihilator. Use uniform torsion bounds and completed-sum cohomology. Distinguish annihilation by ζ_p−1 from almost-zero annihilation by all of 𝔪_C.
 
@@ -579,7 +579,7 @@ For a nontrivial character, H⁰ vanishes because the summand is O_C-torsion-fre
 
 ### 3.5 Integral décalage and the polystable top map
 
-For a polystable chart, applying `Lη_{1−ζ_p}` to the almost continuous-cochain comparison gives an honest isomorphism. Rⁱν_*Ô⁺ modulo its (1−ζ_p)-torsion is locally free of rank binomial(d,i). The top integral Faltings map induces an isomorphism Rᵈν_*Ô⁺/[1−ζ_p]≅ω_𝔛(−d), where brackets mean the torsion submodule, not the principal-ideal quotient. (Z Lemma 4.2.27 and Corollaries 4.2.28–4.2.29, Theorem 4.2.30, pp. 57–59; Z line 2774.)
+For a polystable chart, applying `Lη_{1−ζ_p}` to the almost continuous-cochain comparison gives an honest isomorphism. Rⁱν_*Ô⁺ modulo its (1−ζ_p)-torsion is locally free of rank binomial(d,i). The top integral Faltings map induces an isomorphism Rᵈν_*Ô⁺/[1−ζ_p]≅ω_𝔛(−d), where brackets mean the torsion submodule, not the principal-ideal quotient. (Z Lemma 4.2.27 and Corollaries 4.2.28–4.2.29, Theorem 4.2.30, pp. 57–59.)
 
 One proof route is as follows. Prove the special décalage criterion using the cone’s almost-zero cohomology and absence of 𝔪_C-torsion in the relevant derived reductions. An arbitrary almost isomorphism does not become an isomorphism under Lη. Use the character computations to verify that criterion, then compute Lη cohomology by the imported formula. On the top trivial-character line identify the trace on the generic fibre and use the torsion-free line to conclude.
 
@@ -595,7 +595,7 @@ The quotient removes scalar torsion; reducing a locally free module modulo 1−�
 
 ### 3.6 Root-stage projection traces
 
-For a standard polystable chart, define tr_m⁺:R_m⁺→R⁺ by projection onto the integral-character coset summand in the finite decomposition. In characteristic p the analogous map tr_m:A_m→A for A=𝔽_p[t₀,…,t_n]/(t₀⋯t_n) is the monomial projection onto the base-ring summand in the pᵐ-root algebra A_m. These are module maps normalized by tr_m(1)=1; they are not the ordinary algebra trace of a degree-divisible-by-p extension. (Z Definitions 4.3.1 and 4.3.3, pp. 59–60; Z line 2818.)
+For a standard polystable chart, define tr_m⁺:R_m⁺→R⁺ by projection onto the integral-character coset summand in the finite decomposition. In characteristic p the analogous map tr_m:A_m→A for A=𝔽_p[t₀,…,t_n]/(t₀⋯t_n) is the monomial projection onto the base-ring summand in the pᵐ-root algebra A_m. These are module maps normalized by tr_m(1)=1; they are not the ordinary algebra trace of a degree-divisible-by-p extension. (Z Definitions 4.3.1 and 4.3.3, pp. 59–60.)
 
 The API includes the following facts.
 
@@ -617,13 +617,13 @@ For m=0 the map is identity.
 
 ### 3.7 Derived duality of finite root algebras
 
-The acceptance theorem `monomial_root_duality` uses `monomialRootAlgebra` for A=𝔽_p[t₀,…,tₙ]/(t₀⋯tₙ), n≥0, `monomialClass` for the class of the monomial with exponent vector e, and `monomialRootModule` for A restricted along the m-fold Frobenius, m≥0: a synonym of A whose additive group `monomialRootModuleAddCommGroup` is that of A, whose A-action `monomialRootModuleModule` is the restricted one, and whose identification with A is `monomialRootModule.of`. The quotient, monomial classes, `monomialRootAlgebraCharP` instance, root-stage synonym and its additive group are defined for all natural p using ZMod p; the restricted action and the duality theorem require p prime. The instance supplies its characteristic: evaluation at all coordinates zero shows that the defining ideal kills no nonzero constant. Under the identification `t_i^(1/p^m) <-> t_i`, its A-action sends (a,x) to `a^(p^m)*x`. For every prime p and n,m≥0 the theorem asserts an A-linear τ with `tau(t^e)=t^(e/p^m)` when every exponent is divisible by pᵐ and zero otherwise; its multiplication adjoint x↦(y↦τ(xy)) is bijective and Ext_Aᵏ(A_m,A)=0 for every k>0. Equivalently, for the characteristic-p monomial hypersurface A and every m≥0, multiplication followed by tr_m induces A_m≅RHom_A(A_m,A). For every standard polystable R⁺, the integral projection similarly gives `R_m⁺≅RHom_{R⁺}(R_m⁺,R⁺)`; characterwise `R⁺_χ≅RHom_{R⁺}(R⁺_{−χ},R⁺)`. These modules need not be projective or flat over the singular base. (Z Theorem 4.3.2, Lemmas 4.3.4–4.3.5, Proposition 4.3.6 and Corollary 4.3.7, pp. 59–62; Z line 2834.)
+The acceptance theorem `monomial_root_duality` uses `monomialRootAlgebra` for A=𝔽_p[t₀,…,tₙ]/(t₀⋯tₙ), n≥0, `monomialClass` for the class of the monomial with exponent vector e, and `monomialRootModule` for A restricted along the m-fold Frobenius, m≥0: a synonym of A whose additive group `monomialRootModuleAddCommGroup` is that of A, whose A-action `monomialRootModuleModule` is the restricted one, and whose identification with A is `monomialRootModule.of`. The quotient, monomial classes, `monomialRootAlgebraCharP` instance, root-stage synonym and its additive group are defined for all natural p using ZMod p; the restricted action and the duality theorem require p prime. The instance supplies its characteristic: evaluation at all coordinates zero shows that the defining ideal kills no nonzero constant. Under the identification `t_i^(1/p^m) <-> t_i`, its A-action sends (a,x) to `a^(p^m)*x`. For every prime p and n,m≥0 the theorem asserts an A-linear τ with `tau(t^e)=t^(e/p^m)` when every exponent is divisible by pᵐ and zero otherwise; its multiplication adjoint x↦(y↦τ(xy)) is bijective and Ext_Aᵏ(A_m,A)=0 for every k>0. Equivalently, for the characteristic-p monomial hypersurface A and every m≥0, multiplication followed by tr_m induces A_m≅RHom_A(A_m,A). For every standard polystable R⁺, the integral projection similarly gives `R_m⁺≅RHom_{R⁺}(R_m⁺,R⁺)`; characterwise `R⁺_χ≅RHom_{R⁺}(R⁺_{−χ},R⁺)`. These modules need not be projective or flat over the singular base. (Z Theorem 4.3.2, Lemmas 4.3.4–4.3.5, Proposition 4.3.6 and Corollary 4.3.7, pp. 59–62.)
 
 One proof route is as follows. In characteristic p, use the hypersurface resolution/duality and the explicit monomial projection to identify Hom and prove higher Ext vanishing; retain the singular relation in this computation. For a single nonunit-parameter block choose a nonzero π∈𝔪_C with `max(|ϖ^{1/pᵐ}|,|p|)<|π|<1`; reduce to the characteristic-p hypersurface after derived reduction. Use derived completeness, Hom base change and derived Nakayama to lift the isomorphism; for unit parameters use the free torus decomposition. Combine blocks by the completed derived Künneth comparison, whose finite-presentation and O_C-flatness hypotheses hold for the root stages; extract opposite-character pairs.
 
 For a nodal chart, duality must be formulated by derived Hom; a declaration requiring all R⁺_χ to be free over R⁺ would reject the required example.
 
-The API of the supporting native definitions includes the following facts (Z Definition 4.3.1 and Theorem 4.3.2, p.59, Z line 2825).
+The API of the supporting native definitions includes the following facts (Z Definition 4.3.1 and Theorem 4.3.2, p.59).
 
 - In the quotient algebra the product of all coordinates is zero, and evaluation at all coordinates zero retracts the constant inclusion. Thus the quotient retains the characteristic of ZMod p.
 - The zero exponent vector has monomial class 1; adding exponent vectors multiplies their classes; a vector with every entry positive has class zero.
@@ -644,7 +644,7 @@ The API of the supporting native definitions includes the following facts (Z Def
 
 ### 3.8 Oriented continuous-cochain traces
 
-For an ordered basis γ₁,…,γ_d of Γ≅ℤ_pᵈ and a coefficient module M, the top cohomology of the Koszul complex on γ₁−1,…,γ_d−1 is M/Σᵢ(γᵢ−1)M; for trivial coefficient action it is M itself. For trivial Γ action on R⁺, projection to Hᵈ defines tr_Γ:C_cont(Γ,R⁺)→R⁺[−d]. Compose C_cont(Γ,R_∞⁺)→C_cont(Γ,R⁺), induced by projection to the integral-character summand, with tr_Γ. A basis change multiplies this scalar trace by its determinant; restoring the Tate orientation line makes the geometric pairing intrinsic. (Z Definitions 4.3.9, 4.3.13 and Remark 4.3.14, pp. 62–63; Z line 3008.)
+For an ordered basis γ₁,…,γ_d of Γ≅ℤ_pᵈ and a coefficient module M, the top cohomology of the Koszul complex on γ₁−1,…,γ_d−1 is M/Σᵢ(γᵢ−1)M; for trivial coefficient action it is M itself. For trivial Γ action on R⁺, projection to Hᵈ defines tr_Γ:C_cont(Γ,R⁺)→R⁺[−d]. Compose C_cont(Γ,R_∞⁺)→C_cont(Γ,R⁺), induced by projection to the integral-character summand, with tr_Γ. A basis change multiplies this scalar trace by its determinant; restoring the Tate orientation line makes the geometric pairing intrinsic. (Z Definitions 4.3.9, 4.3.13 and Remark 4.3.14, pp. 62–63.)
 
 The API includes the following facts.
 
@@ -667,7 +667,7 @@ For d=0 the trace is the identity on the trivial coefficient ring.
 
 ### 3.9 Almost duality of polystable continuous cochains
 
-Let B=C_cont(Γ,R_∞⁺). The oriented cup trace pairing `B⊗ᴸ_{R⁺}B→R⁺[−d]` is perfect after almostification: `Bᵃ≅RalHom_{R⁺ᵃ}(Bᵃ,R⁺ᵃ)[−d]`. Before passing to all characters, the Koszul pairing for each opposite pair `R⁺_χ,R⁺_{−χ}` is a derived duality. The comparison of the completed character sum with its dual product is an almost isomorphism. (Z Lemmas 4.3.10–4.3.12 and Theorem 4.3.15, pp. 62–64; Z line 3066.)
+Let B=C_cont(Γ,R_∞⁺). The oriented cup trace pairing `B⊗ᴸ_{R⁺}B→R⁺[−d]` is perfect after almostification: `Bᵃ≅RalHom_{R⁺ᵃ}(Bᵃ,R⁺ᵃ)[−d]`. Before passing to all characters, the Koszul pairing for each opposite pair `R⁺_χ,R⁺_{−χ}` is a derived duality. The comparison of the completed character sum with its dual product is an almost isomorphism. (Z Lemmas 4.3.10–4.3.12 and Theorem 4.3.15, pp. 62–64.)
 
 One proof route is as follows. Use Koszul self-duality and opposite-character root-module duality for each finite character. Show the internal Homs are derived p-complete before passing to the completed sum. Estimate the cokernel of the sum-to-product map using the improving high-denominator annihilators; it is killed by every small ideal, hence almost zero.
 
@@ -683,7 +683,7 @@ Ordinary direct sums cannot simply be interchanged with dual products; the almos
 
 ### 3.10 Local almost duality on polystable models
 
-For every separated qcqs polystable pure-d model, the cup Faltings trace induces A_𝔛≅RalHom(A_𝔛,ω_𝔛ᵃ(−d))[−d]. Reducing derivedly modulo p yields `K_𝔛≅RalHom(K_𝔛,ω•_{𝔛₀}ᵃ(−d))[−2d]`. These are perfect pairings in the sense of isomorphic adjoints; no finite-projective claim for K_𝔛 is made. (Z Theorem 4.3.16 and Corollary 4.3.17, pp. 64–66; Z line 3106.)
+For every separated qcqs polystable pure-d model, the cup Faltings trace induces A_𝔛≅RalHom(A_𝔛,ω_𝔛ᵃ(−d))[−d]. Reducing derivedly modulo p yields `K_𝔛≅RalHom(K_𝔛,ω•_{𝔛₀}ᵃ(−d))[−2d]`. These are perfect pairings in the sense of isomorphic adjoints; no finite-projective claim for K_𝔛 is made. (Z Theorem 4.3.16 and Corollary 4.3.17, pp. 64–66.)
 
 One proof route is as follows. Compare the cochain trace and Faltings trace on the top torsion-free line; their generic normalizations agree, and the top Faltings isomorphism identifies the integral lattices. Use the sheafified almost cochain comparison to transport the duality on charts. Glue by étale locality and reduce using derived Hom base change and `ω•_{𝔛₀}≅(ω_𝔛/p)[d]` on polystable models.
 
@@ -699,7 +699,7 @@ For d=1 the integral target is ω(−1)[−1] and the mod-p target is ω•₀(�
 
 ### Examples
 
-For uv=ϖ, the two opposite normalized monomials multiply to ϖ; if ϖ is a nonunit, their product misses 1. At p=2 the first root stage modulo the closed-node ideal has basis 1,x,y and length 3, while its generic degree is 2. The derived root-module duality retains these singular relations. On two torus coordinates, reversing the ordered basis changes the scalar top trace by −1. (Z §§4.2.2–4.3.3, pp.50–64, Z line 2560 and Z line 2834.)
+For uv=ϖ, the two opposite normalized monomials multiply to ϖ; if ϖ is a nonunit, their product misses 1. At p=2 the first root stage modulo the closed-node ideal has basis 1,x,y and length 3, while its generic degree is 2. The derived root-module duality retains these singular relations. On two torus coordinates, reversing the ordered basis changes the scalar top trace by −1. (Z §§4.2.2–4.3.3, pp.50–64.)
 
 ### Dependencies
 
@@ -709,7 +709,7 @@ Use Layers 0–2; the almost-to-honest and continuous Koszul comparisons of AInf
 
 ### 4.1 Faltings pairings and adjoints
 
-For a nice d-model set `D_𝔛=ω•_{𝔛₀}ᵃ(−d)[−2d]`. Define `β_𝔛:K_𝔛⊗ᴸ_{O_𝔛₀ᵃ}K_𝔛→D_𝔛` as cup followed by Tr_F, and its adjoint 𝒟_𝔛:K_𝔛→RalHom(K_𝔛,D_𝔛). Say β is perfect when both tensor–Hom adjoints are isomorphisms. This means derived self-duality relative to D_𝔛; it does not assert that K_𝔛 is a perfect complex over O_𝔛₀. (Z §1.4, p. 9 and Definition 4.1.1, pp. 48–49; Z line 2301.)
+For a nice d-model set `D_𝔛=ω•_{𝔛₀}ᵃ(−d)[−2d]`. Define `β_𝔛:K_𝔛⊗ᴸ_{O_𝔛₀ᵃ}K_𝔛→D_𝔛` as cup followed by Tr_F, and its adjoint 𝒟_𝔛:K_𝔛→RalHom(K_𝔛,D_𝔛). Say β is perfect when both tensor–Hom adjoints are isomorphisms. This means derived self-duality relative to D_𝔛; it does not assert that K_𝔛 is a perfect complex over O_𝔛₀. (Z §1.4, p. 9 and Definition 4.1.1, pp. 48–49.)
 
 The API includes the following facts.
 
@@ -731,7 +731,7 @@ Degree-zero ordinary pairings recover bijectivity of both maps to the module dua
 
 ### 4.2 Local duality descends along rig-isomorphisms
 
-For a proper rig-isomorphism f:𝔜→𝔛 between nice d-models, perfection of β_𝔜 implies perfection of β_𝔛. The nearby-cycle comparison R f₀_*K_𝔜≅K_𝔛, trace compatibility and almost proper duality identify the pushed-forward adjoint with 𝒟_𝔛. (Z Lemma 4.4.3, p. 67; Z line 3227.)
+For a proper rig-isomorphism f:𝔜→𝔛 between nice d-models, perfection of β_𝔜 implies perfection of β_𝔛. The nearby-cycle comparison R f₀_*K_𝔜≅K_𝔛, trace compatibility and almost proper duality identify the pushed-forward adjoint with 𝒟_𝔛. (Z Lemma 4.4.3, p. 67.)
 
 One proof route is as follows. Identify generic fibres and their pro-étale complexes. Push forward the local adjoint and use the almost internal-Hom proper-duality comparison. Use the Faltings trace square to identify the resulting map with the target adjoint.
 
@@ -747,7 +747,7 @@ No averaging or special-fibre isomorphism is used for an admissible blow-up.
 
 ### 4.3 Good formal quotients
 
-A good quotient is a finite quotient morphism f:𝔛′→𝔛=𝔛′/G between nice d-models, for a finite group G acting over O_C, with 𝔛′ having quasiprojective residue special fibre and f_C a finite étale G-torsor. The group order may be divisible by p. Quasiprojectivity of that fibre and the formal quotient theorem are the geometric existence hypotheses, supplied through the finite-formal-quotients contract; this node names the proof-specific class of quotient diagrams. (Z Definition 4.4.2, p. 67; Z line 3219.)
+A good quotient is a finite quotient morphism f:𝔛′→𝔛=𝔛′/G between nice d-models, for a finite group G acting over O_C, with 𝔛′ having quasiprojective residue special fibre and f_C a finite étale G-torsor. The group order may be divisible by p. Quasiprojectivity of that fibre and the formal quotient theorem are the geometric existence hypotheses, supplied through the finite-formal-quotients contract; this node names the proof-specific class of quotient diagrams. (Z Definition 4.4.2, p. 67.)
 
 The API includes the following facts.
 
@@ -769,7 +769,7 @@ The special fibre may have fixed points and wild ramification.
 
 ### 4.4 Almost homotopy invariants and orbits
 
-On a ringed O_C-site (T,O) with trivial action on the base, equivariant almost modules mean modules over Oᵃ[G], with O_C central even if G is nonabelian. For F∈D(O[G])ᵃ define `F^{hG}=RalHom_{Oᵃ[G]}(Oᵃ,F)` and `F_{hG}=F⊗ᴸ_{Oᵃ[G]}Oᵃ`, using the trivial action on Oᵃ. Use the usual inversion anti-involution to convert left and right actions where necessary. In geometric pushforwards the action is retained in the derived equivariant category, not only on cohomology. (Z Definitions 4.4.4, 4.4.10, 4.4.12, 4.4.14 and Remarks 4.4.5–4.4.9, 4.4.13, pp. 67–69; Z line 3328.)
+On a ringed O_C-site (T,O) with trivial action on the base, equivariant almost modules mean modules over Oᵃ[G], with O_C central even if G is nonabelian. For F∈D(O[G])ᵃ define `F^{hG}=RalHom_{Oᵃ[G]}(Oᵃ,F)` and `F_{hG}=F⊗ᴸ_{Oᵃ[G]}Oᵃ`, using the trivial action on Oᵃ. Use the usual inversion anti-involution to convert left and right actions where necessary. In geometric pushforwards the action is retained in the derived equivariant category, not only on cohomology. (Z Definitions 4.4.4, 4.4.10, 4.4.12, 4.4.14 and Remarks 4.4.5–4.4.9, 4.4.13, pp. 67–69.)
 
 The API includes the following facts.
 
@@ -791,7 +791,7 @@ When p divides |G|, invariants and orbits are derived and cannot be replaced by 
 
 ### 4.5 Pushforward and duality for equivariant nearby cycles
 
-For t:(X_ét,O_X⁺/p)→(𝔛₀,O_𝔛₀) and finite G acting trivially on the base site, R t_* commutes with homotopy invariants and homotopy orbits. For equivariant F and a nonequivariant target D, there is `RalHom_O(F,D)^{hG}≅RalHom_O(F_{hG},D)`, with the contragredient action on Hom. No order-of-G invertibility is assumed. (Z Lemmas 4.4.11 and 4.4.15, pp. 68–69; Z line 3288.)
+For t:(X_ét,O_X⁺/p)→(𝔛₀,O_𝔛₀) and finite G acting trivially on the base site, R t_* commutes with homotopy invariants and homotopy orbits. For equivariant F and a nonequivariant target D, there is `RalHom_O(F,D)^{hG}≅RalHom_O(F_{hG},D)`, with the contragredient action on Hom. No order-of-G invertibility is assumed. (Z Lemmas 4.4.11 and 4.4.15, pp. 68–69.)
 
 One proof route is as follows. Work locally on a d-dimensional formal affine. Use coherence of the site map and the ordinary étale bound 2d for every p-primary torsion sheaf from ClassicalAdicEtaleCohomology §11.2 to commute R t_* with sequential homotopy colimits, including unbounded bar complexes. Use preservation of homotopy limits for invariants and finite-free bar terms for both comparisons. Apply tensor–Hom adjunction to the bar resolution and almostify; central scalar flatness gives the almost comparison.
 
@@ -807,7 +807,7 @@ The orbit comparison needs the finite-cohomological-dimension input, not just th
 
 ### 4.6 Almost local duality descends along good quotients
 
-For a good quotient f:𝔛′→𝔛 put B=R f₀_*K_𝔛′ with its derived G-action. Restriction gives `K_𝔛≅B^{hG}`, while trace gives `B_{hG}≅K_𝔛`. If β_𝔛′ is perfect, then β_𝔛 is perfect. These two isomorphisms come from torsor Shapiro descent, not a norm isomorphism for arbitrary G-modules. (Z Constructions 4.4.16–4.4.18 and Lemmas 4.4.19, 4.4.21–4.4.23, pp. 70–74; Z line 3392.)
+For a good quotient f:𝔛′→𝔛 put B=R f₀_*K_𝔛′ with its derived G-action. Restriction gives `K_𝔛≅B^{hG}`, while trace gives `B_{hG}≅K_𝔛`. If β_𝔛′ is perfect, then β_𝔛 is perfect. These two isomorphisms come from torsor Shapiro descent, not a norm isomorphism for arbitrary G-modules. (Z Constructions 4.4.16–4.4.18 and Lemmas 4.4.19, 4.4.21–4.4.23, pp. 70–74.)
 
 One proof route is as follows. On a split generic torsor the coefficient pushforward is induced; apply Shapiro and commute t* with derived invariants/orbits to identify restriction and trace. Use the cup trace square and truncation bounds to lift the comparison needed for the duality morphism into the equivariant category, as in Lemmas 4.4.21–4.4.22. Apply almost proper duality and the Hom/invariants–orbits adjunction; substitute the two torsor isomorphisms to obtain 𝒟_𝔛. Do not assume a G-equivariant action on the entire pushed-forward dualizing complex.
 
@@ -823,7 +823,7 @@ For a split torsor with |G|=p, the trace and restriction descent still work desp
 
 ### 4.7 Local almost Poincaré duality
 
-For every nice admissible formal O_C-model of pure dimension d, the Faltings pairing β_𝔛 is perfect: `K_𝔛≅RalHom_{O_𝔛₀ᵃ}(K_𝔛,ω•_{𝔛₀}ᵃ(−d))[−2d]`. (Z Theorem 4.4.1, Theorem 4.4.24 = Theorem 4.1.2, pp. 49, 66–67, 74–75; Z line 3587.)
+For every nice admissible formal O_C-model of pure dimension d, the Faltings pairing β_𝔛 is perfect: `K_𝔛≅RalHom_{O_𝔛₀ᵃ}(K_𝔛,ω•_{𝔛₀}ᵃ(−d))[−2d]`. (Z Theorem 4.4.1, Theorem 4.4.24 = Theorem 4.1.2, pp. 49, 66–67, 74–75.)
 
 One proof route is as follows. Use local altered uniformization (the polystable-uniformization-zigzag contract): after a finite zigzag of Zariski covers and rig-isomorphisms, obtain finite good quotients 𝔛′_i/G_i=𝔛_i and rig-isomorphisms from polystable models to 𝔛′_i. Over algebraically closed C the finite field-extension part is unnecessary. Apply polystable duality and descend through rig-isomorphisms and good quotients. Reverse the zigzag, using étale/Zariski locality and rig-isomorphism descent; conclude on 𝔛.
 
@@ -839,7 +839,7 @@ The theorem is not claimed for arbitrary smooth-generic models with nonreduced r
 
 ### Examples
 
-For a split C_p-torsor the unit trace is p, hence zero modulo p; the trace of a single component is 1. Shapiro identifies the induced module’s invariants and coinvariants with the coefficient module even in this case. A trivial C_p-module instead has nonzero H¹ in characteristic p. (Z Lemma 4.4.19, pp.70–71, Z line 3392.)
+For a split C_p-torsor the unit trace is p, hence zero modulo p; the trace of a single component is 1. Shapiro identifies the induced module’s invariants and coinvariants with the coefficient module even in this case. A trivial C_p-module instead has nonzero H¹ in characteristic p. (Z Lemma 4.4.19, pp.70–71.)
 
 ### Dependencies
 
@@ -849,7 +849,7 @@ Use §0.3, §2.9 and §3.10, valuation models from AdicSpacesPartIII R2, Arithme
 
 ### 5.1 Global almost trace
 
-For X/C smooth proper pure of dimension d, choose a proper nice formal model 𝔛 and let q₀:𝔛₀→Spec O_C/p. Define `Tr_X:RΓ(X,O_X^{+a}/p)→O_Cᵃ/p(−d)[−2d]` by RΓ of Tr_F followed by the almost coherent proper-duality counit R `q₀_*ω•_{𝔛₀}ᵃ→O_Cᵃ/p`. The result is independent of the proper nice model. (Z Definitions 5.2.1, 5.2.3 and Lemma 5.2.2, pp. 75–76; Z line 3640.)
+For X/C smooth proper pure of dimension d, choose a proper nice formal model 𝔛 and let q₀:𝔛₀→Spec O_C/p. Define `Tr_X:RΓ(X,O_X^{+a}/p)→O_Cᵃ/p(−d)[−2d]` by RΓ of Tr_F followed by the almost coherent proper-duality counit R `q₀_*ω•_{𝔛₀}ᵃ→O_Cᵃ/p`. The result is independent of the proper nice model. (Z Definitions 5.2.1, 5.2.3 and Lemma 5.2.2, pp. 75–76.)
 
 The API includes the following facts.
 
@@ -871,7 +871,7 @@ The target is shifted by −2d; Z Definition 5.2.1 has the opposite sign in one 
 
 ### 5.2 Global almost Poincaré duality
 
-For smooth proper pure-d X/C let `C_X=RΓ(X,O_X^{+a}/p)`. The global cup trace pairing induces `C_X≅RalHom_{O_Cᵃ/p}(C_X,O_Cᵃ/p)(−d)[−2d]`. For every i, Hⁱ(C_X) and `H^{2d−i}(C_X)` are almost finite free and their pairing into O_Cᵃ/p(−d) is almost perfect. (Z Theorem 5.2.4 = Theorem 5.1.1 and Theorem 5.2.5, pp. 74, 76–77; Z line 3677.)
+For smooth proper pure-d X/C let `C_X=RΓ(X,O_X^{+a}/p)`. The global cup trace pairing induces `C_X≅RalHom_{O_Cᵃ/p}(C_X,O_Cᵃ/p)(−d)[−2d]`. For every i, Hⁱ(C_X) and `H^{2d−i}(C_X)` are almost finite free and their pairing into O_Cᵃ/p(−d) is almost perfect. (Z Theorem 5.2.4 = Theorem 5.1.1 and Theorem 5.2.5, pp. 74, 76–77.)
 
 One proof route is as follows. Push the local adjoint along q₀ and apply almost proper duality to identify the resulting Hom with the global dual. Identify the map using the definition of the global trace and cup/evaluation. For degreewise perfection first apply primitive comparison to obtain almost finite free cohomology; only then split or use the universal-coefficient comparison to extract the cohomological adjoints.
 
@@ -887,7 +887,7 @@ Degreewise perfection is justified by almost finite freeness, not by derived per
 
 ### 5.3 Top étale trace and almost detection
 
-A map between finite-dimensional 𝔽_p-vector spaces is an isomorphism exactly when its scalar extension to O_Cᵃ/p is an almost isomorphism. If X/C is connected smooth proper pure-d, the analytic torsion trace t_X:H²ᵈ_ét(X,𝔽_p(d))→𝔽_p imported from ClassicalAdicEtaleCohomology §§9.5, 9.7 is an isomorphism. For disconnected X its trace is the sum over its finitely many components. (Z Theorem 5.4.2 and Lemma 5.4.3, pp. 78–79; Theorem 5.3.3, pp. 77–78; Z line 3805.)
+A map between finite-dimensional 𝔽_p-vector spaces is an isomorphism exactly when its scalar extension to O_Cᵃ/p is an almost isomorphism. If X/C is connected smooth proper pure-d, the analytic torsion trace t_X:H²ᵈ_ét(X,𝔽_p(d))→𝔽_p imported from ClassicalAdicEtaleCohomology §§9.5, 9.7 is an isomorphism. For disconnected X its trace is the sum over its finitely many components. (Z Theorem 5.4.2 and Lemma 5.4.3, pp. 78–79; Theorem 5.3.3, pp. 77–78.)
 
 One proof route is as follows. A nonzero finite 𝔽_p-vector space becomes a nonzero almost O_C/p-module: multiplication by a sufficiently small nonzero ε∈𝔪_C does not kill O_C/p. Apply this to kernel and cokernel. Use H⁰(X,𝔽_p)=𝔽_p and global almost duality to prove dim H²ᵈ(X,𝔽_p)=1. Use the nonzero/surjective geometric-fibre normalization of the supplied analytic trace to identify the one-dimensional top trace as an isomorphism. The trace surjectivity used here is part of ClassicalAdicEtaleCohomology §9.5. For disconnected X use the finite component decomposition and trace composition.
 
@@ -903,7 +903,7 @@ The Faltings trace need not be identified with the analytic trace by an equality
 
 ### 5.4 Mod-p Poincaré duality
 
-Let K be complete rank one of mixed characteristic (0,p), C its completed algebraic closure, and X/K smooth proper pure of dimension d. For every integer i the cup product and analytic trace give a perfect Gal(C/K)-equivariant pairing `Hⁱ_ét(X_C,𝔽_p)⊗H^{2d−i}_ét(X_C,𝔽_p(d))→𝔽_p`. All groups outside [0,2d] vanish. The trace on the top twisted group is an isomorphism when X is geometrically connected. (Z Theorem 5.4.4 = Theorems 1.1.4, 5.1.2, pp. 3, 75, 79–80; Z line 3831.)
+Let K be complete rank one of mixed characteristic (0,p), C its completed algebraic closure, and X/K smooth proper pure of dimension d. For every integer i the cup product and analytic trace give a perfect Gal(C/K)-equivariant pairing `Hⁱ_ét(X_C,𝔽_p)⊗H^{2d−i}_ét(X_C,𝔽_p(d))→𝔽_p`. All groups outside [0,2d] vanish. The trace on the top twisted group is an isomorphism when X is geometrically connected. (Z Theorem 5.4.4 = Theorems 1.1.4, 5.1.2, pp. 3, 75, 79–80.)
 
 One proof route is as follows. Reduce to C and a connected component; use the top trace isomorphism. Compare the cup adjoint to its almost scalar extension via primitive comparison and finite-dimensional Hom base change. Use degreewise almost duality and almost detection to prove bijectivity. Recover the Galois action from the canonical étale trace and functorial cup products; do not choose a Galois-trivialization of the Tate twist.
 
@@ -920,7 +920,7 @@ For P¹ the trace sends c₁(O(1)) to 1; in characteristic p the analogous p-tor
 
 ### 5.5 Poincaré duality for finite mod-p local systems
 
-Let K, C and smooth proper pure-d X/K be as in §5.4. For every integer i and every finite-rank étale 𝔽_p-local system L on X, cup, evaluation L⊗L∨→𝔽_p and t_X give perfect Galois-equivariant pairings `Hⁱ(X_C,L)⊗H^{2d−i}(X_C,L∨(d))→𝔽_p`. Duals, twists and evaluation use the supplied local-system operations. (Z Theorem 5.4.5 and proof, pp. 80–81; Z line 3877.)
+Let K, C and smooth proper pure-d X/K be as in §5.4. For every integer i and every finite-rank étale 𝔽_p-local system L on X, cup, evaluation L⊗L∨→𝔽_p and t_X give perfect Galois-equivariant pairings `Hⁱ(X_C,L)⊗H^{2d−i}(X_C,L∨(d))→𝔽_p`. Duals, twists and evaluation use the supplied local-system operations. (Z Theorem 5.4.5 and proof, pp. 80–81.)
 
 One proof route is as follows. Trivialize L on a finite Galois cover and pass to its Sylow-p intermediate cover, whose degree is prime to p. The imported fixed-vector theorem gives a filtration of the residual p-group representation with trivial line quotients. Apply constant duality and the five lemma along the filtration. Restriction followed by finite trace is multiplication by the prime-to-p degree, hence splits L off the pushforward. This uses the Tate evaluation and cohomological connecting-map signs.
 
@@ -936,7 +936,7 @@ The mod-p filtration argument includes p=2. A degree-p trace alone would not spl
 
 ### 5.6 Finite p-power derived Poincaré duality
 
-For X/K smooth proper pure-d as above and Λ_n=ℤ/pⁿ, n≥1, the canonical analytic trace induces a perfect Galois-equivariant derived pairing `RΓ_ét(X_C,Λ_n)⊗ᴸ_{Λ_n}RΓ_ét(X_C,Λ_n(d))→Λ_n[−2d]`. Equivalently the adjoint is `RΓ(X_C,Λ_n)≅RHom_{Λ_n}(RΓ(X_C,Λ_n(d)),Λ_n)[−2d]`. (Z Theorem 5.5.2, pp. 81–82 (cohomological degree shift and coefficient base change); Z line 3920.)
+For X/K smooth proper pure-d as above and Λ_n=ℤ/pⁿ, n≥1, the canonical analytic trace induces a perfect Galois-equivariant derived pairing `RΓ_ét(X_C,Λ_n)⊗ᴸ_{Λ_n}RΓ_ét(X_C,Λ_n(d))→Λ_n[−2d]`. Equivalently the adjoint is `RΓ(X_C,Λ_n)≅RHom_{Λ_n}(RΓ(X_C,Λ_n(d)),Λ_n)[−2d]`. (Z Theorem 5.5.2, pp. 81–82 (cohomological degree shift and coefficient base change).)
 
 One proof route is as follows. Form the derived trace using amplitude ≤2d and the normalized top trace. Use perfectness to commute duality with Λ_n→𝔽_p base change; both cup and traces reduce compatibly. The reduced adjoint is the mod-p isomorphism, so derived Nakayama proves the Λ_n adjoint is an isomorphism. Base change is over Λ_n, not an accidental tensor over ℤ_p.
 
@@ -952,7 +952,7 @@ For P¹ the two nonzero cohomology degrees are 0 and 2; a trace target Λ_n in d
 
 ### 5.7 Integral and rational p-adic traces
 
-For smooth proper pure-d X/K, compatible finite torsion traces define `t_{X,ℤ_p}:H²ᵈ(X_C,ℤ_p(d))→ℤ_p` by inverse limit, using the cohomology-limit identification. When X has a smooth proper formal model, `t_{X,Z_p}` is the geometric-fibre trace of ClassicalAdicEtaleCohomology §9.7; the variant here needs no model. Its derived trace map RΓ(X_C,ℤ_p(d))→ℤ_p[−2d] is the integral derived trace. (Z Definition 5.5.3, p. 82; Z line 3964.)
+For smooth proper pure-d X/K, compatible finite torsion traces define `t_{X,ℤ_p}:H²ᵈ(X_C,ℤ_p(d))→ℤ_p` by inverse limit, using the cohomology-limit identification. When X has a smooth proper formal model, `t_{X,Z_p}` is the geometric-fibre trace of ClassicalAdicEtaleCohomology §9.7; the variant here needs no model. Its derived trace map RΓ(X_C,ℤ_p(d))→ℤ_p[−2d] is the integral derived trace. (Z Definition 5.5.3, p. 82.)
 
 Rational coefficients are not a separate construction: they are the image of the integral ones under the derived rationalization functor. On the pro-étale site of a rigid space, rationalization is derived scalar extension of module objects along the coefficient map Ẑ_p→Ẑ_p[1/p], where Ẑ_p is the completed coefficient sheaf of ClassicalAdicEtaleCohomology §1.3: a complex M of Ẑ_p-modules goes to `Ẑ_p[1/p]⊗ᴸ_{Ẑ_p}M`. This is the functor that EtaleCohomologyFoundations §F.4.5 uses from 𝒪_E- to E-coefficients, here with 𝒪_E=ℤ_p and E=ℚ_p, formed with the ringed-site derived tensor and coefficient change of EnhancedDerivedSheaves §§0.3–0.4. On a point it is `−⊗ᴸ_{ℤ_p}ℚ_p` from D(ℤ_p) to D(ℚ_p). The scheme statements of §F.4.5 assume ℓ invertible on the base; the functor itself does not, so ℓ=p is allowed here. Define ℚ_p(r) as the rationalization of Ẑ_p(r), and RΓ(X_C,ℚ_p(r)) as its pro-étale cohomology.
 
@@ -968,7 +968,7 @@ is an isomorphism, naturally in M and compatibly with cup products, the Galois a
 RΓ(X_C,ℚ_p(d)) ≅ RΓ(X_C,ℤ_p(d))⊗ᴸ_{ℤ_p}ℚ_p → ℤ_p[−2d]⊗ᴸ_{ℤ_p}ℚ_p = ℚ_p[−2d].
 ```
 
-Its H²ᵈ is the degree-2d rational trace H²ᵈ(X_C,ℚ_p(d))→ℚ_p. Z defines the rational trace on groups as `t_{X,ℤ_p}[1/p]`; here that formula is a theorem about the rationalized derived trace, not its definition (Z Definition 5.5.5 and the paragraph before it, p. 82; Z line 3964).
+Its H²ᵈ is the degree-2d rational trace H²ᵈ(X_C,ℚ_p(d))→ℚ_p. Z defines the rational trace on groups as `t_{X,ℤ_p}[1/p]`; here that formula is a theorem about the rationalized derived trace, not its definition (Z Definition 5.5.5 and the paragraph before it, p. 82).
 
 The API includes the following facts.
 
@@ -994,7 +994,7 @@ The construction keeps the continuous Galois action and the Tate line.
 
 ### 5.8 Integral derived Poincaré duality
 
-For smooth proper pure-d X/K, cup and `t_{X,ℤ_p}` induce a perfect Galois-equivariant pairing `RΓ(X_C,ℤ_p)⊗ᴸ_{ℤ_p}RΓ(X_C,ℤ_p(d))→ℤ_p[−2d]`. Both factors are perfect; the statement retains the integral derived dual and its possible Ext contributions. (Z Theorem 5.5.4, p. 82 (with target shift −2d); Z line 3968.)
+For smooth proper pure-d X/K, cup and `t_{X,ℤ_p}` induce a perfect Galois-equivariant pairing `RΓ(X_C,ℤ_p)⊗ᴸ_{ℤ_p}RΓ(X_C,ℤ_p(d))→ℤ_p[−2d]`. Both factors are perfect; the statement retains the integral derived dual and its possible Ext contributions. (Z Theorem 5.5.4, p. 82 (with target shift −2d).)
 
 One proof route is as follows. Form the integral adjoint on perfect derived p-complete complexes. Reduce modulo p and identify it with the mod-p adjoint through coefficient-compatible traces. Apply derived p-complete Nakayama; the two-sided pairing follows by symmetry.
 
@@ -1010,7 +1010,7 @@ The result is not a degreewise perfect pairing into ℤ_p on arbitrary torsion c
 
 ### 5.9 Rational p-adic Poincaré duality
 
-For smooth proper pure-d X/K, cup and `t_{X,ℚ_p}` give a perfect Galois-equivariant derived pairing RΓ(X_C,ℚ_p)⊗ᴸRΓ(X_C,ℚ_p(d))→ℚ_p[−2d]. Consequently every degreewise pairing `Hⁱ(X_C,ℚ_p)⊗H^{2d−i}(X_C,ℚ_p(d))→ℚ_p` is perfect. (Z Theorem 5.5.6, pp. 82–83 (with target shift −2d); Z line 3979.)
+For smooth proper pure-d X/K, cup and `t_{X,ℚ_p}` give a perfect Galois-equivariant derived pairing RΓ(X_C,ℚ_p)⊗ᴸRΓ(X_C,ℚ_p(d))→ℚ_p[−2d]. Consequently every degreewise pairing `Hⁱ(X_C,ℚ_p)⊗H^{2d−i}(X_C,ℚ_p(d))→ℚ_p` is perfect. (Z Theorem 5.5.6, pp. 82–83 (with target shift −2d).)
 
 One proof route is as follows. Apply the rationalization functor of §5.7 to the integral perfect-complex adjoint of §5.8. The rationalization comparison of §5.7 and the definition of `t_{X,ℚ_p}` identify its source, target and trace with the rational ones. Use finite-dimensional field duality to extract the degreewise perfect pairings.
 
@@ -1026,7 +1026,7 @@ Degrees i<0 and i>2d vanish; local coefficients beyond the finite 𝔽_p case ar
 
 ### Examples
 
-On ℙ¹_C, each of 𝔽_p, ℤ/pⁿ, ℤ_p and ℚ_p has one cohomology generator in degrees 0 and 2, the latter with twist −1; cup followed by twisted trace pairs them to 1. PadicHodgeTheory §2.7 supplies perfect proper cohomology also for singular proper X. A two-term free complex [ℤ_p →p ℤ_p] has torsion H¹=ℤ_p/p, illustrating why the integral conclusion uses derived Hom. (Z §§5.4–5.5, pp.79–83, Z line 3831 and Z line 3968; PS Theorem 3.17, pp.19–20, PS line 766.)
+On ℙ¹_C, each of 𝔽_p, ℤ/pⁿ, ℤ_p and ℚ_p has one cohomology generator in degrees 0 and 2, the latter with twist −1; cup followed by twisted trace pairs them to 1. PadicHodgeTheory §2.7 supplies perfect proper cohomology also for singular proper X. A two-term free complex [ℤ_p →p ℤ_p] has torsion H¹=ℤ_p/p, illustrating why the integral conclusion uses derived Hom. (Z §§5.4–5.5, pp.79–83; PS Theorem 3.17, pp.19–20.)
 
 ### Dependencies
 
@@ -1036,14 +1036,14 @@ Use Layers 0–4; PadicHodgeTheory §2.7 for primitive comparison and perfect pr
 
 ### 7.1 Zariski-constructible torsion complexes
 
-For a rigid K-space in characteristic zero and Λ=ℤ/n, n>0, an étale Λ-sheaf is Zariski-constructible when X admits one locally finite stratification by Zariski-locally closed rigid subspaces on each of which it is finite locally constant. `D_zc^{(b)}(X,Λ)` consists of complexes whose cohomology is Zariski-constructible and which are bounded on every qcqs open. On qcqs X this is D_zcᵇ. This is distinct from Huber’s adic constructibility on Boolean combinations of qc opens. (BH Definition 3.1 and Warning 3.2, pp. 14–15; BH line 594.)
+For a rigid K-space in characteristic zero and Λ=ℤ/n, n>0, an étale Λ-sheaf is Zariski-constructible when X admits one locally finite stratification by Zariski-locally closed rigid subspaces on each of which it is finite locally constant. `D_zc^{(b)}(X,Λ)` consists of complexes whose cohomology is Zariski-constructible and which are bounded on every qcqs open. On qcqs X this is D_zcᵇ. This is distinct from Huber’s adic constructibility on Boolean combinations of qc opens. (BH Definition 3.1 and Warning 3.2, pp. 14–15.)
 
 The API includes the following facts.
 
 - On qcqs X, locally bounded Zariski-constructible complexes are globally bounded.
 - Rigid pullback preserves Zariski-constructible cohomology and local boundedness.
 - For a Zariski-locally closed stratum, extension by zero of a finite local system is Zariski-constructible.
-- A Zariski-constructible sheaf is overconvergent. Locally constant sheaves are overconvergent; geometric specializations preserve membership in a Zariski stratum, so extension by zero along Zariski locally closed immersions preserves this property, and the exact closure properties of ClassicalAdicEtaleCohomology §3.2 give the assertion by finite stratification (BH Theorem 3.15 proof, p.20, BH line 878).
+- A Zariski-constructible sheaf is overconvergent. Locally constant sheaves are overconvergent; geometric specializations preserve membership in a Zariski stratum, so extension by zero along Zariski locally closed immersions preserves this property, and the exact closure properties of ClassicalAdicEtaleCohomology §3.2 give the assertion by finite stratification (BH Theorem 3.15 proof, p.20).
 
 One proof route is as follows. Use the supplied rigid Zariski closed/locally closed subspace operations. Define finite local constancy on strata using the supplied étale local-system category. Take the cohomological full derived subcategory and the locally bounded convention.
 
@@ -1059,9 +1059,9 @@ Global boundedness cannot be imposed on every non-quasi-compact proper-map probl
 
 ### 7.2 Affinoid constructible algebraization
 
-Let K have characteristic zero, A be a K-affinoid algebra, S_alg=Spec A and S=Spa(A,A°). For a finite-type S_alg-scheme Z and n≥1, analytification induces a fully faithful t-exact functor D_cᵇ(Z,ℤ/n)→D_zcᵇ(Z_an,ℤ/n); it is an equivalence when Z is proper over S_alg, in particular for Z=S_alg. For every finite-type map h:Z→W of finite-type S_alg-schemes, (Rh_*F)_an≅Rh_an,*F_an for F∈D_cᵇ(Z,ℤ/n), without a properness hypothesis on h. It also identifies the lisse subcategories for every such Z. (BH Proposition 3.7 and proof, pp. 15–16; BH line 672.)
+Let K have characteristic zero, A be a K-affinoid algebra, S_alg=Spec A and S=Spa(A,A°). For a finite-type S_alg-scheme Z and n≥1, analytification induces a fully faithful t-exact functor D_cᵇ(Z,ℤ/n)→D_zcᵇ(Z_an,ℤ/n); it is an equivalence when Z is proper over S_alg, in particular for Z=S_alg. For every finite-type map h:Z→W of finite-type S_alg-schemes, (Rh_*F)_an≅Rh_an,*F_an for F∈D_cᵇ(Z,ℤ/n), without a properness hypothesis on h. It also identifies the lisse subcategories for every such Z. (BH Proposition 3.7 and proof, pp. 15–16.)
 
-One proof route follows Han Propositions 4.3–4.7. Affinoid excellence and scheme constructibility on quasi-excellent bases permit the reduction by algebraic compactification, finite-cover coefficient generators and a resolution preserving the regular open. The comparison on regular open immersions follows from the regular-boundary purity theorem on its finite-coefficient characteristic-zero domain. For each étale test scheme, combine the relative direct-image comparison with absolute affinoid comparison from ClassicalAdicEtaleCohomology §2.5 to identify its scheme and analytic cohomology (Han line 946). This makes the unit F→Rμ_*μ*F an isomorphism; adjunction then proves full faithfulness. For proper Z, induct over a normal lisse open. Extend its finite étale covers to finite normal branched covers, apply relative rigid GAGA, and restrict back. Finite descent and a normal proper compactification identify the lisse subcategories on nonproper Z. (Han Theorems 1.8, 1.10(ii), pp.5–6, Han line 196 and Han line 226; §§4.2–4.3, pp.19–23, Han line 817 and Han line 946; BH Proposition 3.7 proof, p.16, BH line 684.)
+One proof route follows Han Propositions 4.3–4.7. Affinoid excellence and scheme constructibility on quasi-excellent bases permit the reduction by algebraic compactification, finite-cover coefficient generators and a resolution preserving the regular open. The comparison on regular open immersions follows from the regular-boundary purity theorem on its finite-coefficient characteristic-zero domain. For each étale test scheme, combine the relative direct-image comparison with absolute affinoid comparison from ClassicalAdicEtaleCohomology §2.5 to identify its scheme and analytic cohomology. This makes the unit F→Rμ_*μ*F an isomorphism; adjunction then proves full faithfulness. For proper Z, induct over a normal lisse open. Extend its finite étale covers to finite normal branched covers, apply relative rigid GAGA, and restrict back. Finite descent and a normal proper compactification identify the lisse subcategories on nonproper Z. (Han Theorems 1.8, 1.10(ii), pp.5–6; §§4.2–4.3, pp.19–23; BH Proposition 3.7 proof, p.16.)
 
 For Z=Spec A the equivalence identifies scheme constructibility with rigid Zariski-constructibility. It does not identify it with Huber constructibility.
 
@@ -1075,7 +1075,7 @@ For Z=Spec A the equivalence identifies scheme constructibility with rigid Zaris
 
 ### 7.3 Locality and finite-cover generators
 
-Zariski-constructibility of finite torsion étale sheaves in characteristic-zero rigid geometry is étale local. Consequently the global locally finite stratification condition of §7.1 is equivalent to the existence of a finite such stratification on every affinoid open (BH Theorem 3.5, p.15, BH line 647). On a qcqs X, D_zcᵇ(X,ℤ/n) is the thick triangulated subcategory generated by finite direct images f_*M of finite constant sheaves on finite Y→X. The affinoid algebraization input identifies these categories with constructible sheaves on Spec A when X=Spa A. (BH Theorem 3.5, Proposition 3.6, Proposition 3.7 and proof of Theorem 3.5, pp. 15–17; BH line 647.)
+Zariski-constructibility of finite torsion étale sheaves in characteristic-zero rigid geometry is étale local. Consequently the global locally finite stratification condition of §7.1 is equivalent to the existence of a finite such stratification on every affinoid open (BH Theorem 3.5, p.15). On a qcqs X, D_zcᵇ(X,ℤ/n) is the thick triangulated subcategory generated by finite direct images f_*M of finite constant sheaves on finite Y→X. The affinoid algebraization input identifies these categories with constructible sheaves on Spec A when X=Spa A. (BH Theorem 3.5, Proposition 3.6, Proposition 3.7 and proof of Theorem 3.5, pp. 15–17.)
 
 One proof route is as follows. Use the affine constructible comparison (§7.2, with the finite-branched-covers contract) and the maximal lisse open; flat restriction maps preserve it, so the complement glues to a coherent closed subset. Induct on dimension to prove locality, using descent of coherent ideals. For generators, pass to a prime-to-ℓ finite étale cover on a dense lisse stratum, with unipotent residual monodromy, and extend it to a finite normal branched cover; use localization and direct summands. The finite-branched-covers contract supplies the cover extension used here. The unipotent filtration is a finite-group representation argument; reuse Tau Ceti’s fixed-vector results, or the pinned Mathlib fixed-point baseline, without invoking geometric Poincaré duality.
 
@@ -1091,7 +1091,7 @@ Use the affinoid comparison owned by this Part II; §7.2 supplies its nonproper 
 
 ### 7.4 Zariski-constructible proper pushforward
 
-For any proper morphism f:X→Y of rigid spaces over a characteristic-zero complete nonarchimedean field K, and any n>0, R f_* carries `D_zc^{(b)}(X,ℤ/n)` into `D_zc^{(b)}(Y,ℤ/n)`. If source and target are qcqs, it carries bounded objects to bounded objects. The theorem allows residue characteristic dividing n. (BH Theorem 3.10 and proof, pp. 17–18; BH line 764.)
+For any proper morphism f:X→Y of rigid spaces over a characteristic-zero complete nonarchimedean field K, and any n>0, R f_* carries `D_zc^{(b)}(X,ℤ/n)` into `D_zc^{(b)}(Y,ℤ/n)`. If source and target are qcqs, it carries bounded objects to bounded objects. The theorem allows residue characteristic dividing n. (BH Theorem 3.10 and proof, pp. 17–18.)
 
 One proof route is as follows. Work over an affinoid target, use finite-cover generators, and reduce to the constant sheaf on a proper space. Use rigid resolution and proper cohomological descent: DiamondEtaleCohomology §§C0.1, C0.23 and C2.10 for residue characteristic p>0, and ClassicalAdicEtaleCohomology §8.4 proper base change when n is invertible in O⁺, including every n in residue characteristic zero. Use DiamondsAndVStacks §D2.2 on perfectoid covers to obtain the proper v-covers. Apply EnhancedDerivedSheaves §E5:animation.3 (`tot_filteredColimit_of_bounded`) in D≥0(Λ) after RΓ(V,−) for each étale affinoid V→Y: derived sections preserve totalization limits and RΓ(V,`Rf_{q,*}`Λ)=RΓ(X_q×_Y V,Λ) has no negative cohomology. Sheafification of the resulting hypercohomology isomorphisms gives Hⁱ(Tot)≅Hⁱ(`Tot_{i+1}`) on Y_ét, naturally in the hypercover; thus finitely many smooth hypercover terms suffice for each i≥0. Use proper generic smoothness (the proper-generic-smoothness contract) separately for each of those proper maps, then intersect their finitely many dense Zariski opens in the reduced target. For ℓ=p apply HodgeTateAndCanonicalSubgroups §7.6; for ℓ≠p use ClassicalAdicEtaleCohomology §10.5’s smooth proper prime-to-residue local constancy. Induct over the closed complement and use the rank-one stalk formula of ClassicalAdicEtaleCohomology §1.5(c) plus the uniform local cohomological bound, after obtaining overconvergence from §3.2 and proper-image overconvergence from §9.1. This proof does not use the arbitrary base change theorem it precedes.
 
@@ -1111,7 +1111,7 @@ Over a non-qc target, neither global fibre dimension bounds nor one global cohom
 
 ### 7.5 Proper cohomology under algebraically closed field extension
 
-For C′/C/ℚ_p an extension of complete algebraically closed nonarchimedean fields, proper rigid X/C, a≥1 and F∈D_zcᵇ(X,ℤ/pᵃ), the canonical map `RΓ(X,F)→RΓ(X_{C′},F_{C′})` is an isomorphism. The field extension need not have transcendence dimension zero. (BH Lemma 3.25 and proof, p. 25; BH line 1102.)
+For C′/C/ℚ_p an extension of complete algebraically closed nonarchimedean fields, proper rigid X/C, a≥1 and F∈D_zcᵇ(X,ℤ/pᵃ), the canonical map `RΓ(X,F)→RΓ(X_{C′},F_{C′})` is an isomorphism. The field extension need not have transcendence dimension zero. (BH Lemma 3.25 and proof, p. 25.)
 
 One proof route is as follows. Use finite generators and coefficient induction to reduce to 𝔽_p on a proper finite cover Y. Resolve the matching objects successively to obtain a proper hypercover Y_•→Y by smooth proper C-spaces, using AdicSpacesPartV RZ.5/rigid-resolution and RZ.5/resolution-consequences: resolving the reduction of each matching object gives a proper surjection from a smooth space, and that source is proper over C because the matching object is. Apply proper hyperdescent via DiamondEtaleCohomology §§C0.1, C0.23 and C2.10 before and after extension; DiamondsAndVStacks §D2.2 supplies the v-cover criterion on perfectoid covers, and EnhancedDerivedSheaves §E5:animation.3 applies to the cosimplicial modules RΓ(Y_q,𝔽_p) and RΓ(`Y_{q,C'}`,𝔽_p), whose terms have no negative cohomology. Derived sections preserve totalization limits, so each fixed degree i≥0 reduces to levels at most i+1, naturally for the canonical field-extension map. On every smooth term apply primitive comparison over both fields. Cover it by smooth affinoids étale over tori and use the pulled-back perfectoid toric towers. The integral-toric-field-extension contract compares their power-bounded rings almostly, compatibly with the finite Koszul cochains. Glue on these smooth terms, use almost detection of finite 𝔽_p cohomology, then descend the canonical field-extension map along the truncated hypercover. The hyperdescent input has no prime-to-p restriction and does not use §7.6.
 
@@ -1130,7 +1130,7 @@ This field-extension step supplies the missing all-p comparison at rank-one geom
 
 ### 7.6 Proper base change with all torsion coefficients
 
-In a cartesian square of rigid spaces over a complete characteristic-zero nonarchimedean field, with f:X→Y proper and arbitrary g:Y′→Y, let f′:X′→Y′ and g′:X′→X be the base changes. For every n>0 and `F∈D_zc^{(b)}(X,ℤ/n)`, the canonical exchange map g^*R f_*F→R f′_*g′^*F is an isomorphism. No prime-to-residue-characteristic restriction is imposed. (BH Theorem 3.15 and proof, pp. 19–20; BH line 864.)
+In a cartesian square of rigid spaces over a complete characteristic-zero nonarchimedean field, with f:X→Y proper and arbitrary g:Y′→Y, let f′:X′→Y′ and g′:X′→X be the base changes. For every n>0 and `F∈D_zc^{(b)}(X,ℤ/n)`, the canonical exchange map g^*R f_*F→R f′_*g′^*F is an isomorphism. No prime-to-residue-characteristic restriction is imposed. (BH Theorem 3.15 and proof, pp. 19–20.)
 
 One proof route is as follows. Construct the exchange natural transformation from the site adjunctions, respecting composition. Both sides are Zariski-constructible by proper pushforward and hence overconvergent; use the maximal-stalk detection of ClassicalAdicEtaleCohomology §3.2 and its rank-one strict-localisation formula §1.5(c), with proper-image overconvergence from §9.1, to reduce the map to field-valued proper cohomology. For residue-prime-to-n coefficients apply the inherited Huber theorem; for p-power coefficients use the algebraically closed field-extension comparison. Use coefficient decomposition and local boundedness to conclude for all n and the stated derived range.
 
@@ -1163,7 +1163,7 @@ For Y with its own nonzero higher cohomology, the product cohomology need not be
 
 ### Examples
 
-The finite inclusion of a classical point in a disc pushes the unit to a Zariski-constructible skyscraper with no positive direct images. For a proper point Z and Y=ℙ¹, the big smooth-site sheaf in degree 2 is zero although H²(Z×Y,Λ)=Λ(−1); the big-site assertion is sheafification of cohomology, not an equality of all product groups. (BH Definition 3.1 and Theorem 3.10, pp.14,17–18, BH line 594 and BH line 764; H Proposition 2.18, p.279, H line 802.)
+The finite inclusion of a classical point in a disc pushes the unit to a Zariski-constructible skyscraper with no positive direct images. For a proper point Z and Y=ℙ¹, the big smooth-site sheaf in degree 2 is zero although H²(Z×Y,Λ)=Λ(−1); the big-site assertion is sheafification of cohomology, not an equality of all product groups. (BH Definition 3.1 and Theorem 3.10, pp.14,17–18; H Proposition 2.18, p.279.)
 
 ### Dependencies
 
@@ -1175,9 +1175,9 @@ Diamond étale cohomology and six-operation applications consume the classical a
 
 ## Worked examples
 
-On a connected smooth proper curve over C, the mod-p cup pairing is between degrees 0 and 2 and between degree 1 and itself, with target 𝔽_p after twisting the second factor by (1). On ℙ¹ the middle group is zero and the endpoint generators pair to 1. For an elliptic curve the dimensions are 1,2,1, and a symplectic basis e,f of H¹ has e∪f equal to the point generator and f∪e its negative; in characteristic two the alternating form still has zero diagonal. The almost local curve calculation instead pairs degrees 0 and 1 on the formal model, because coherent duality contributes ω•₀=ω₀[1]. Proper pushforward adds the other dimension and produces the global degree 2. (Z Theorems 4.3.16–4.3.17 and 5.4.4, pp.64–66,79–80, Z line 3106 and Z line 3831.)
+On a connected smooth proper curve over C, the mod-p cup pairing is between degrees 0 and 2 and between degree 1 and itself, with target 𝔽_p after twisting the second factor by (1). On ℙ¹ the middle group is zero and the endpoint generators pair to 1. For an elliptic curve the dimensions are 1,2,1, and a symplectic basis e,f of H¹ has e∪f equal to the point generator and f∪e its negative; in characteristic two the alternating form still has zero diagonal. The almost local curve calculation instead pairs degrees 0 and 1 on the formal model, because coherent duality contributes ω•₀=ω₀[1]. Proper pushforward adds the other dimension and produces the global degree 2. (Z Theorems 4.3.16–4.3.17 and 5.4.4, pp.64–66,79–80.)
 
-For a proper nodal rigid curve, resolve the node and include the point fibres in the proper hypercover. Each fixed total cohomological degree uses only finitely many levels. The output is Zariski-constructible after pushforward to an affinoid base, even for coefficients ℤ/pⁿ. In the generic-smoothness step the dense open lies in that reduced base; deleting only the source's singular locus would not make the restricted map a family over an open base. (BH Theorems 2.29 and 3.10, pp.13,17–18, BH line 567 and BH line 764.)
+For a proper nodal rigid curve, resolve the node and include the point fibres in the proper hypercover. Each fixed total cohomological degree uses only finitely many levels. The output is Zariski-constructible after pushforward to an affinoid base, even for coefficients ℤ/pⁿ. In the generic-smoothness step the dense open lies in that reduced base; deleting only the source's singular locus would not make the restricted map a family over an open base. (BH Theorems 2.29 and 3.10, pp.13,17–18.)
 
 ## Existing formalizations outside Tau Ceti
 
@@ -1195,7 +1195,7 @@ ClassicalAdicEtaleCohomology §§1.1–1.4 supplies the classical sites and coef
 
 The roadmap owns the formal almost-coherent specialization and its derived duality, formal canonical sheaves, integral Faltings traces, product-polystable character calculations and local duality descent, global p-primary duality, affinoid constructible algebraization, constructible proper pushforward and all-torsion proper base change. AInfCohomology §§AI.6.1–AI.6.2 owns the semistable chart and tower with one branch block, parameter `p^q` for positive rational q, and fixed compatible roots; §3.1 here extends the geometry to products of blocks with arbitrary nonzero parameters, including units. Its normalized multiplication retains every block parameter. Abstract almost modules belong to PerfectoidSpaces P0; abstract module-derived tensor, Hom, cotangent complexes and completion belong to DerivedModuleAlgebra §§0.2–0.17 and 1.1–1.8; ringed-site enhancements belong to EnhancedDerivedSheaves §§0.1–0.4 and E1.
 
-Proper singular primitive comparison, finite-level and integral proper cohomology perfectness are stated by PadicHodgeTheory §2.7 and are consumed here. Proper smooth mod-p, finite p-power and finitely generated integral local systems are stated by HodgeTateAndCanonicalSubgroups §7.6 and are consumed here, including its geometric-fibre and rigid base-change comparisons. Scholze–Weinstein Theorem 10.5.1, with the §10.5 module estimates of its proof, is owned by HodgeTateAndCanonicalSubgroups §7.6 (SW Theorem 10.5.1 and proof, pp.82–89, SW line 3295). Finite p-group fixed vectors are already in the library as `Representation.exists_common_fixed_vector_of_isPGroup` and `Representation.invariants_ne_bot_of_isPGroup`; no new fixed-vector or abstract perfect-pairing theorem is assigned here. Scheme compactification belongs to EtaleCohomologyFoundations §§G.1–G.3; its finitely presented compactifications and strict cofilteredness belong to AdicCoefficientsAndComparisons L2/fp-compactification-limit and L2/fp-strict-cofiltered. Rigid Zariski geometry is stated by AdicSpacesPartV and consumed here: Zariski closed subsets, local dimension, nowhere density and proper images (RZ.0), normalization, irreducible components and Riemann extension (RZ.1), singular and smooth loci (RZ.2), weakly Shilov points (RZ.4) and functorial rigid resolution over every characteristic-zero field (RZ.5). That resolution is the only analytic resolution consumed here. The analytic log resolution of PadicHodgeTheory §2.7 is not used: it resolves reduced proper spaces over an algebraically closed p-adic field and adds a normal-crossings boundary, whereas §7.4 resolves spaces that are proper only over an affinoid base, over every characteristic-zero K, including residue characteristic zero. The same supplier serves the proper spaces of §7.5. Formal model geometry, coherent GAGA and finite algebra traces belong to AdicSpacesPartIII F0, R2 and R3. The additional valuation-base formal and duality statements, nearby coherence, toric field extension, quasi-excellent direct images, branched covers and proper generic smoothness are exact supplier contracts below, each with its destination section in the supplier.
+Proper singular primitive comparison, finite-level and integral proper cohomology perfectness are stated by PadicHodgeTheory §2.7 and are consumed here. Proper smooth mod-p, finite p-power and finitely generated integral local systems are stated by HodgeTateAndCanonicalSubgroups §7.6 and are consumed here, including its geometric-fibre and rigid base-change comparisons. Scholze–Weinstein Theorem 10.5.1, with the §10.5 module estimates of its proof, is owned by HodgeTateAndCanonicalSubgroups §7.6 (SW Theorem 10.5.1 and proof, pp.82–89). Finite p-group fixed vectors are already in the library as `Representation.exists_common_fixed_vector_of_isPGroup` and `Representation.invariants_ne_bot_of_isPGroup`; no new fixed-vector or abstract perfect-pairing theorem is assigned here. Scheme compactification belongs to EtaleCohomologyFoundations §§G.1–G.3; its finitely presented compactifications and strict cofilteredness belong to AdicCoefficientsAndComparisons §§L2.4, L2.5. Rigid Zariski geometry is stated by AdicSpacesPartV and consumed here: Zariski closed subsets, local dimension, nowhere density and proper images (RZ.0), normalization, irreducible components and Riemann extension (RZ.1), singular and smooth loci (RZ.2), weakly Shilov points (RZ.4) and functorial rigid resolution over every characteristic-zero field (RZ.5). That resolution is the only analytic resolution consumed here. The analytic log resolution of PadicHodgeTheory §2.7 is not used: it resolves reduced proper spaces over an algebraically closed p-adic field and adds a normal-crossings boundary, whereas §7.4 resolves spaces that are proper only over an affinoid base, over every characteristic-zero K, including residue characteristic zero. The same supplier serves the proper spaces of §7.5. Formal model geometry, coherent GAGA and finite algebra traces belong to AdicSpacesPartIII F0, R2 and R3. The additional valuation-base formal and duality statements, nearby coherence, toric field extension, quasi-excellent direct images, branched covers and proper generic smoothness are exact supplier contracts below, each with its destination section in the supplier.
 
 The [headline acceptance file](Suggested.lean) records which headline statements have the required carriers at the pins. Its module docstring identifies each missing geometric carrier.
 
@@ -1303,7 +1303,7 @@ What SchemeAndStackFoundations must provide (gap:valuation-duality-amplitude): F
 
 What SchemeAndStackFoundations must provide (gap:valuation-canonical-reflexivity): For a separated flat finitely presented pure-d scheme X over a rank-one valuation ring O_K, with smooth generic fibre and geometrically reduced residue special fibre, the canonical bottom sheaf H⁻ᵈ(f!O_K) is reflexive.
 
-These contracts use Z Theorem 2.2.3 and Lemmas 2.2.4, 2.2.11, 2.2.13, pp.11–14, Z line 507 and Z line 635, and Z Theorem 2.3.7, pp.17–18, Z line 755. AdicCoefficientsAndComparisons L2/fp-compactification-limit (`fpCompactificationLimit`) and L2/fp-strict-cofiltered (`fpStrictCofiltered`) supply the finitely presented compactifications and their strict refinements over every qcqs base (Z Corollary 2.1.5, p.11, Z line 475). Noetherian upper shriek alone does not give the valuation-quotient statement. The three SchemeAndStackFoundations contracts extend its §§2.19–2.21; gap:valuation-canonical-reflexivity also extends its §0.6.
+These contracts use Z Theorem 2.2.3 and Lemmas 2.2.4, 2.2.11, 2.2.13, pp.11–14, and Z Theorem 2.3.7, pp.17–18. AdicCoefficientsAndComparisons §L2.4 and §L2.5 (`fpStrictCofiltered`) supply the finitely presented compactifications and their strict refinements over every qcqs base (Z Corollary 2.1.5, p.11). Noetherian upper shriek alone does not give the valuation-quotient statement. The three SchemeAndStackFoundations contracts extend its §§2.19–2.21; gap:valuation-canonical-reflexivity also extends its §0.6.
 
 ### From TauCetiRoadmap.DerivedModuleAlgebra and TauCetiRoadmap.DerivedDeRhamCohomology
 

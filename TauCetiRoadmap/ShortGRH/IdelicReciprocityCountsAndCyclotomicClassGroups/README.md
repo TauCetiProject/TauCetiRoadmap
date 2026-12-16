@@ -1936,7 +1936,7 @@ For a CM field `L ⊃ K`, the avatar of `θ∘N_{L/K}` is the restriction of `r_
 (b) For `E` a CM field containing a primitive `5040`-th root of unity, every split place `w` of `E` and every weight,
 there is an eigenform of that weight on the definite unitary group of rank one, spherical at `w`.
 
-**In standard terms.** AutomorphicGaloisRepresentationsPartII, Layer AG2.0 (the `l`-adic character of an algebraic
+**In standard terms.** AutomorphicGaloisRepresentationsPartII, §AG2.0.4 (the `l`-adic character of an algebraic
 Hecke character), gives, for every number field, the character of the first statement of (a) with its local
 components away from `ℓ` and its Hodge–Tate numbers; it states neither the restriction to `G_L` in (a) nor potential
 crystallinity and the action of inertia and Frobenius on the periods above `ℓ`. `r_θ` is the character

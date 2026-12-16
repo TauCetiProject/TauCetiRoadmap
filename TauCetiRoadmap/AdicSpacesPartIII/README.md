@@ -8305,6 +8305,87 @@ Mathlib `IsNoetherianRing`, `IsAdicComplete`, `MaximalSpectrum`.
   contains `π` and gives no point.
 - `A = R/(π)`: `A[1/π] = 0` has no maximal ideal, and `(Spf A)^rig` is empty.
 
+### R2.15 the specialization of `Spa(A, A)` onto `Spf A` for an adic ring of finite ideal type
+
+**The specialization of `Spa(A, A)` onto `Spf A`.** (*finite-ideal-spa-specialization*) Let `A` be
+an adic ring of finite ideal type (Tau Ceti `TauCeti.IsAdicRing`) with a finitely generated ideal
+of definition `I`, with no noetherian hypothesis and no base ring. Then `(A, A)` is a complete
+Huber pair, `A` being its own ring of definition, and `|a(x)| ≤ 1` for every point `x` of
+`Spa(A, A)` and every `a ∈ A`. The specialization `sp : Spa(A, A) → Spf A` and its section `ι` are
+those of the pinned Tau Ceti, which constructs them for every commutative ring with a topology.
+For an open prime `𝔭` of `A`, `ι(𝔭)` is the trivial valuation with support `𝔭`, and `ι` is a
+homeomorphism of `Spf A` (*formal-spectrum*) onto the subspace of points with trivial value group
+(`TauCeti.ValuationSpectrum.spaTrivialHomeomorph`, onto `TauCeti.ValuationSpectrum.spaTrivial`).
+The map `sp` is Tau Ceti's retraction of `Spa(A, A)` onto that subspace
+(`TauCeti.ValuationSpectrum.spaTrivialRetraction`) followed by the inverse of `ι`: `sp(x)` is the
+open prime `{a ∈ A : |a(x)| < 1}` (`TauCeti.ValuationSpectrum.mem_supp_spaTrivialRetraction_iff`),
+`sp(ι(𝔭)) = 𝔭` (`TauCeti.ValuationSpectrum.spaTrivialRetraction_coe`), and `sp` is continuous
+(`TauCeti.ValuationSpectrum.continuous_spaTrivialRetraction`), the preimage of `D(g)` for `g ∈ A`
+being the rational subset `R(1/g) = {x : |1| ≤ |g(x)| ≠ 0}`, which is `{|g| = 1}`
+(`TauCeti.ValuationSpectrum.mem_rationalSubset_singleton_one_iff`). The prime `sp(x)` is also the
+one that Tau Ceti's specialization map `TauCeti.ValuationSpectrum.specialization` of the pair
+`(A, A)` assigns to `x`, and its naturality `TauCeti.ValuationSpectrum.specialization_spaComap`
+makes `sp` commute with the maps `Spa(A, A) → Spa(B, B)` and `Spf A → Spf B` induced by a
+continuous homomorphism `φ : B → A`. Prove:
+
+(i) every point `x` of `Spa(A, A)` specializes to `ι(sp(x))`;
+(ii) the rational localization of `(A, A)` at `R(1/g)` is `(A_{g}, A_{g})`
+(*completed-localization*), the whole ring being its plus ring, and on
+`R(1/g) = Spa(A_{g}, A_{g})` the map `sp` is the specialization of `A_{g}` followed by
+`Spf A_{g} ≅ D(g)`; for `g ∈ √(fA + I)` the restriction from `R(1/f)` to `R(1/g)` is the
+restriction map `A_{f} → A_{g}` of *completed-localization*;
+(iii) for a continuous homomorphism `φ : B → A` of adic rings of finite ideal type, `ι` commutes
+with the maps `Spa(A, A) → Spa(B, B)` and `Spf A → Spf B` induced by `φ`;
+(iv) for noetherian `A`, `sp` and `ι` are R2.3's `π_X` and `ι_X` for `X = Spf A`, where
+`t(X) = Spa(A, A)` (*noetherian-formal-scheme-as-adic-space*).
+
+([SW13] §2.2, proof of Proposition 2.2.1, gives `ι`, the continuous map `sp` and (i) for adic
+algebras over the ring of integers of a complete nonarchimedean field whose ideal of definition
+contains a pseudouniformiser; the route below uses no base.) Suggested name:
+*AdicRing.rationalLocalizationOne_completedAway*.
+
+*Proof sketch.* (i) The rational subsets form a basis of `Spa(A, A)`
+(`TauCeti.ValuationSpectrum.isTopologicalBasis_spaRationalFamily`), and
+`TauCeti.ValuationSpectrum.trivialSection_mem_rationalSubset_iff` gives `ι⁻¹(R(T/s)) = D(s)`; if
+`ι(sp(x)) ∈ R(T/s)` then `|s(x)| = 1 ≥ |t(x)|` for `t ∈ T`, so `x ∈ R(T/s)`. (ii) Tau Ceti
+`TauCeti.AdicRing.CompletedAway.completionLocEquiv` identifies `A_{g}` with `A⟨1/g⟩`
+homeomorphically over `A`; with numerator `1` the plus ring before completion is `A[1/g]`,
+integrally closed in itself; two continuous ring maps from `A⟨1/f⟩` to a separated ring that agree
+on `A` agree on the dense image of `A_f`, hence are equal. (iii) The trivial valuation with support
+`𝔭` composed with `φ` is the one with support `φ⁻¹(𝔭)`. (iv) R2.3's affine formula for `π_X`.
+
+*Needs:* §F0.1 *completed-localization*; §F0.2 *formal-spectrum*; §R2.3
+*noetherian-formal-scheme-as-adic-space*; Tau Ceti `TauCeti.IsAdicRing`,
+`TauCeti.ValuationSpectrum.spa`, `TauCeti.ValuationSpectrum.rationalSubset`,
+`TauCeti.ValuationSpectrum.spaTrivial`, `TauCeti.ValuationSpectrum.spaTrivialHomeomorph`,
+`TauCeti.ValuationSpectrum.spaTrivialRetraction`,
+`TauCeti.ValuationSpectrum.mem_supp_spaTrivialRetraction_iff`,
+`TauCeti.ValuationSpectrum.spaTrivialRetraction_coe`,
+`TauCeti.ValuationSpectrum.continuous_spaTrivialRetraction`,
+`TauCeti.ValuationSpectrum.mem_rationalSubset_singleton_one_iff`,
+`TauCeti.ValuationSpectrum.specialization`, `TauCeti.ValuationSpectrum.specialization_spaComap`,
+`TauCeti.ValuationSpectrum.isTopologicalBasis_spaRationalFamily`,
+`TauCeti.ValuationSpectrum.trivialSection_mem_rationalSubset_iff`,
+`TauCeti.ValuationSpectrum.spaComap`, `TauCeti.AdicRing.CompletedAway.completionLocEquiv`.
+
+**Checks.**
+
+- `A = O_C` with `I = (ϖ)`, for a complete algebraically closed nonarchimedean field `C` with
+  pseudouniformiser `ϖ` (`ℂ_p` with `ϖ = p`, or the completion of an algebraic closure of
+  `ℂ((t))` with `ϖ = t`, in which `p` is a unit): `O_C` is not noetherian, `Spa(O_C, O_C)` has two
+  points, the norm `η` of `C` and the trivial valuation `s` of `k_C` with support `𝔪_C`, and
+  `Spf O_C` is the one point `𝔪_C`; `sp(η) = sp(s) = 𝔪_C`, `ι(𝔪_C) = s`, and `η` specializes to
+  `s`. The support of `η` is `0`, which is not open: the support in place of
+  `{a : |a(x)| < 1}` would not land in `Spf A`.
+- `A = ℤ_p⟨T⟩` with `I = (p)` is noetherian, so `sp` is R2.3's `π`. For `g = T`,
+  `R(1/T) = {|T| = 1}` is `sp⁻¹(D(T))`, with ring `A_{T} = ℤ_p⟨T, T⁻¹⟩` whose plus ring contains
+  `T⁻¹`, which is not integral over `A` (an integral equation of `T⁻¹` times a power of `T` would
+  make `T` a unit of `A`, which the homomorphism `A → ℤ_p`, `T ↦ 0`, excludes): the plus ring is
+  not the integral closure of `A`. For `A = ℤ_p⟦T⟧` with `I = (p, T)`, `T` is topologically
+  nilpotent: `D(T)` and `{|T| = 1}` are empty and `A_{T} = 0`.
+- `A = 𝔽_p` with `I = 0`: `Spa(𝔽_p, 𝔽_p)` is one point, the trivial valuation,
+  `Spf 𝔽_p = Spec 𝔽_p`, and `sp` and `ι` are inverse bijections; there is no analytic point.
+
 ### Examples
 
 The worked examples of this layer are the checks above and the instances recorded at the lemmas. On
@@ -11935,6 +12016,7 @@ residue discs of R2.
 
 SchemeKTheoryOperationsPartII §4.7 uses F0.10 (*proper-formal-higher-direct-images*).
 DiamondsAndVStacksPartII D9.7 and D11.1 use F0.11 (*reduction-finite-ideal-type*).
+DiamondsAndVStacksPartII D9.7 and D11.4 use R2.15 (*finite-ideal-spa-specialization*).
 ClassicalAdicEtaleCohomologyPartII §§1.7 and 5.1 use R2.12 (*reduced-special-fibre-models*), and
 its §§1.4 and 1.6 use R2.13 (*smooth-generic-fibre-algebraization*).
 CompletedCohomologyAndLocalGlobalCompatibilityPartII §§5.2 and 6.1 use R2.14
@@ -12554,3 +12636,4 @@ identified with their adic forms through Part II R1's *rigid-adic-quasi-separate
 - [EGA IV] A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique IV*, Publ. Math. IHÉS 20, 24, 28, 32 (1964–1967) (cited through Conrad-MR and the Stacks Project).
 - [EGA I_new] A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I*, Grundlehren der mathematischen Wissenschaften 166, Springer 1971.
 - [Zavyalov-PD] Bogdan Zavyalov, *Mod-p Poincaré Duality in p-adic analytic geometry*, arXiv:2111.01830v3 (21 February 2024). https://arxiv.org/abs/2111.01830v3
+- [SW13] Peter Scholze, Jared Weinstein, *Moduli of p-divisible groups*, arXiv:1211.6357v2 (13 April 2013); Cambridge Journal of Mathematics 1 (2013). https://arxiv.org/abs/1211.6357v2

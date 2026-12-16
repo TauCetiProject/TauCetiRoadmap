@@ -18,7 +18,7 @@ The following headline theorems are not statable at the pins:
 * README §3.4: Two-lattice CM criterion and nonbasic CM graded pieces lacks period-latticed admissible pairs, both rational lattice structures and their CM predicate.
 * README §4.5, 4.7: Relative goodness and the lattice–filtered-connection equivalence lacks bilatticed period local systems and their trace functors.
 * README §5.3–5.5: Non-reductive Grassmannian geometry and rigid-source transversality lacks the connected-linear-group de Rham Grassmannian and its BB map.
-* README §6.2–6.4: Neutral family Tannakian theory, canonical reduction and type constancy lacks neutral admissible families and their tensor realization functors; type constancy also uses the stated independent supplier criterion.
+* README §6.2–6.4: Neutral family Tannakian theory, canonical reduction and type constancy lacks neutral admissible families and their tensor realization functors; type constancy also assumes the arbitrary-field full-rank de Rham criterion of the README's Conventions.
 * README §6.5–6.8: Represented admissible loci, nonemptiness and geometric connectedness lacks the admissible-locus diamond and its period modification map.
 * README §6.7: Connected product theorem for cohomologically smooth diamonds lacks locally spatial diamonds, cohomological smoothness and their fibre products.
 * README §7.2–7.6, 8.1–8.4: Hodge domains and closed line/subgroup loci lacks neutral Hodge families, period domains and represented period-line loci.

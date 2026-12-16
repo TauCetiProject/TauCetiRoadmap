@@ -616,13 +616,13 @@ For a simple isocrystal `D(a,h)` of slope `λ=a/h, gcd(a,h)=1` and `h>0`, set `A
 
 Hypotheses: The local field and arithmetic Frobenius conventions of VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”, apply; `λ` is the isocrystal slope, so the bundle slope is `−λ`. Right modules use `Hom(E_b, E)`; the functor `Hom(E, E_b)` of FS Example III.4.4 uses left modules.
 
-*Proof outline.* Take the presentation of the simple-block endomorphism algebra and its arithmetic Brauer invariant from VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”, (its parameter is the bundle slope `−λ`) and the stable-bundle endomorphism comparison of VectorBundlesAndIsocrystals Layer 4, “Stable-bundle division endomorphism comparison”. Then apply basic inner twisting (§1.19) and the explicit right-module Hom/tensor adjunction.
+*Proof outline.* Take the presentation of the simple-block endomorphism algebra and its arithmetic Brauer invariant from VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”, (its parameter is the bundle slope `−λ`) and the stable-bundle endomorphism comparison of VectorBundlesAndIsocrystals §4.2, “Stable-bundle division endomorphism comparison”. Then apply basic inner twisting (§1.19) and the explicit right-module Hom/tensor adjunction.
 
 *Remark.* For isocrystal slope `1/3` the bundle slope is `−1/3` and `inv_E(A_λ)=2/3` mod `Z`, rather than `1/3`. The quaternion slope `1/2` example cannot distinguish the signs. The chosen `Hom` functor is covariant in `E` and right A_λ-linear by precomposition; exchanging the `Hom` arguments exchanges sidedness.
 
 Source: FS, Example III.4.4 pp. 101–102.
 
-*Needs:* §1.19 Basic inner form equivalence; ReductiveGroups Layer 7 (structure theory); VectorBundlesAndIsocrystals Layer 1, “Division endomorphisms of a simple isocrystal”; VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”; VectorBundlesAndIsocrystals Layer 4, “Stable-bundle division endomorphism comparison”.
+*Needs:* §1.19 Basic inner form equivalence; ReductiveGroups Layer 7 (structure theory); VectorBundlesAndIsocrystals Layer 1, “Division endomorphisms of a simple isocrystal”; VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”; VectorBundlesAndIsocrystals §4.2, “Stable-bundle division endomorphism comparison”.
 
 ### 1.22 Representations detect Newton dominance
 
@@ -1184,13 +1184,13 @@ Source: FS, Lemma III.2.6, p. 92; Remark III.2.5 supplies the inverse-limit desc
 
 `Bun_G^1` is open and `[*/G(E)]→Bun_G^1` is an equivalence, where `G(E)` has its locally profinite topology and torsors are pro-étale. Prove openness before `κ`-local-constancy: on strictly disconnected bases the `ν=0` locus yields `E`-local systems; their continuous fibre functor is a reductive torsor over `C^0(π_0S,E)`, whose triviality is open by henselian local rings.
 
-*Proof outline.* Use the equivalence of VectorBundlesAndIsocrystals Layer 6, “Slope-zero bundles and E-local systems”, between bundles that are trivial at every geometric point and pro-étale `E`-local systems. On a strictly disconnected base trivialize each local system, preserving its tensor structure. Henselian continuity makes triviality of the fibre-functor torsor an open condition. Identify the automorphism sheaf of the trivial bundle with the constant locally profinite `G(E)` sheaf.
+*Proof outline.* Use the equivalence of VectorBundlesAndIsocrystals §6.1, “Slope-zero bundles and E-local systems”, between bundles that are trivial at every geometric point and pro-étale `E`-local systems. On a strictly disconnected base trivialize each local system, preserving its tensor structure. Henselian continuity makes triviality of the fibre-functor torsor an open condition. Identify the automorphism sheaf of the trivial bundle with the constant locally profinite `G(E)` sheaf.
 
 *Remark.* The entire `ν=0` locus can contain nontrivial torsion `κ`; it is not automatically `Bun_G^1`.
 
 Source: FS, Theorem III.2.4 pp. 91–92.
 
-*Needs:* VStackSheavesAndLisseCategories §VS4.0; §2.7 Pro-étale torsors on strictly disconnected bases; VectorBundlesAndIsocrystals Layer 6, “Geometric family filtrations and cohomology”; ReductiveGroups Layer 7 (structure theory); DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks); VectorBundlesAndIsocrystals Layer 6, “Slope-zero bundles and E-local systems”.
+*Needs:* VStackSheavesAndLisseCategories §VS4.0; §2.7 Pro-étale torsors on strictly disconnected bases; VectorBundlesAndIsocrystals §6.1, “Geometric family filtrations and cohomology”; ReductiveGroups Layer 7 (structure theory); DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks); VectorBundlesAndIsocrystals §6.1, “Slope-zero bundles and E-local systems”.
 
 ### 2.9 Diagonalizable Weil–curve comparison
 
@@ -1524,7 +1524,7 @@ Over affinoid perfectoid `S`, every J̃_b-torsor is induced from a J_b(E)-torsor
 
 Source: FS, Remark III.5.4 p. 106.
 
-*Needs:* VStackSheavesAndLisseCategories §VS4.0; §2.7 Pro-étale torsors on strictly disconnected bases; VectorBundlesAndIsocrystals Layer 5, “Two-term Banach–Colmez geometry”; DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks); VectorBundlesAndIsocrystals Layer 6, “Slope-zero bundles and E-local systems”.
+*Needs:* VStackSheavesAndLisseCategories §VS4.0; §2.7 Pro-étale torsors on strictly disconnected bases; VectorBundlesAndIsocrystals Layer 5, “Two-term Banach–Colmez geometry”; DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks); VectorBundlesAndIsocrystals §6.1, “Slope-zero bundles and E-local systems”.
 
 ### 3.11 Cohomological dimension of Newton strata
 
@@ -1609,7 +1609,7 @@ For graded bundle `O⊕O(1), M̃_b=BC(O(−1)[1])` parametrizes framed extension
 
 Source: FS, Example V.3.1 p. 173.
 
-*Needs:* §4.7 Smooth specialization neighborhoods; VectorBundlesAndIsocrystals Layer 5, “Two-term Banach–Colmez geometry”; VectorBundlesAndIsocrystals Layer 5, “Ordinary Banach–Colmez properness”; VectorBundlesAndIsocrystals Layer 4, “Geometric classification of vector bundles”; VectorBundlesAndIsocrystals Layer 6, “Geometric family filtrations and cohomology”.
+*Needs:* §4.7 Smooth specialization neighborhoods; VectorBundlesAndIsocrystals Layer 5, “Two-term Banach–Colmez geometry”; VectorBundlesAndIsocrystals Layer 5, “Ordinary Banach–Colmez properness”; VectorBundlesAndIsocrystals §4.2, “Geometric classification of vector bundles”; VectorBundlesAndIsocrystals §6.1, “Geometric family filtrations and cohomology”.
 
 ### Examples
 
@@ -1878,7 +1878,7 @@ Tau Ceti also supplies `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf` in `Ta
 
 ### From geometric and arithmetic roadmaps
 
-- **VectorBundlesAndIsocrystals.** Layer 0, “Ramified coefficient rings and coefficient changes”: ramified Witt rings, equal-characteristic power series and Frobenius. Layer 1, “Finite isocrystals over the completed maximal unramified coefficient field”, “Dieudonné–Manin classification of finite isocrystals”, “Tensor and dual calculus for isocrystals”, “Division endomorphisms of a simple isocrystal” and “Arithmetic Brauer invariant and slope normalization”: the exact tensor coefficient category, slope decomposition and division algebras. Layer 2, “Finite locally free bundles on the curve”, “V-descent of bundles and their derived cohomology” and “The exact tensor isocrystal-to-bundle functor”: relative bundles and the normalization E(π^m)=O(−m). Layer 3, “GAGA for the relative schematic curve”, and Layer 4, “Geometric classification of vector bundles” and “Stable-bundle division endomorphism comparison”: algebraization, classification and endomorphisms. Layer 5, “Two-term Banach–Colmez geometry”, “Ordinary Banach–Colmez properness” and “Quotients by contracting automorphisms”: relative representability, partial properness, cohomological smoothness and dimension, and properness of the punctured scalar quotient. Layer 6, “Upper semicontinuity of geometric HN polygons”, “Relative HN filtration and pro-étale splitting”, “Slope-zero bundles and E-local systems” and “Slope-dependent cohomology vanishing”: the family inputs.
+- **VectorBundlesAndIsocrystals.** Layer 0, “Ramified coefficient rings and coefficient changes”: ramified Witt rings, equal-characteristic power series and Frobenius. Layer 1, “Finite isocrystals over the completed maximal unramified coefficient field”, “Dieudonné–Manin classification of finite isocrystals”, “Tensor and dual calculus for isocrystals”, “Division endomorphisms of a simple isocrystal” and “Arithmetic Brauer invariant and slope normalization”: the exact tensor coefficient category, slope decomposition and division algebras. Layer 2, “Finite locally free bundles on the curve”, “V-descent of bundles and their derived cohomology” and “The exact tensor isocrystal-to-bundle functor”: relative bundles and the normalization E(π^m)=O(−m). Layer 3, “GAGA for the relative schematic curve”, and Layer 4, “Geometric classification of vector bundles” and “Stable-bundle division endomorphism comparison”: algebraization, classification and endomorphisms. Layer 5, “Two-term Banach–Colmez geometry”, “Ordinary Banach–Colmez properness”, “Quotients by contracting automorphisms” and “Slope-dependent cohomology vanishing”: relative representability, partial properness, cohomological smoothness and dimension, properness of the punctured scalar quotient, and the vanishing of `H⁰` for negative slopes and the local vanishing of `H¹` for nonnegative slopes. Layer 6, “Upper semicontinuity of geometric HN polygons”, “Relative HN filtration and pro-étale splitting” and “Slope-zero bundles and E-local systems”: the family inputs.
 - **RelativeFarguesFontaine.** Layer 1 (relative period annuli and the exhaustion of the period domain), §4.7 (the degree-one divisor space Div¹ and its projection), §§4.12–4.13 (`B_dR⁺` as the completed local ring at an untilt), §7.0 (the tensor–torsor dictionary: scheme and sousperfectoid tensor–torsor comparisons, associated bundles, pullback, change of structure group and faithful tensor generators), and §§7.2 and 7.7 (Beauville–Laszlo gluing of `G`-bundles and the modification of a `G`-bundle by a B_dR⁺-lattice, with base change).
 - **HodgeTateAndCanonicalSubgroups.** §2.14: the integer-filtered fibre-functor carrier, fpqc-local splitting torsor, filtration parabolic, unipotent radical and Levi/type dictionary, with base change. Sections 0.2 and 3.3 use these constructions after clearing rational denominators; affine global splitting and the higher rational-threshold Lie and graded-vector-group API are targets here.
 - **DiamondsAndVStacks.** §§D0.25–D0.26 (stackification, groupoid quotients and two-fibre products), §§D1.4 and D1.9 (strictly totally disconnected spaces and universally open covers by them), Layer D2 (pro-étale and v-sites), Layer D3 (effective descent; §D3.10 representability of locally profinite torsors over charted perfectoid bases, separated étale open-subgroup quotients, finite étale finite-index transition maps and their inverse-limit identification), Layer D4 (diamonds and small v-stacks, §D4.7; underlying spaces and open substacks), §D5.12 (maps representable in locally spatial diamonds) and §D6.5 (étale sites of an analytic adic space over `ℤ_p` and of its diamond).
@@ -1899,7 +1899,7 @@ Page numbers are the printed pages of the version listed, unless a PDF page is n
 - **[FS]** Laurent Fargues, Peter Scholze, *Geometrization of the local Langlands correspondence*. [https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf](https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf).
 - **[SW]** Peter Scholze, Jared Weinstein, *Berkeley Lectures on `p`-adic Geometry*. [https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf](https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf).
 - **[Kot85]** Robert Kottwitz, *Isocrystals with additional structure*. [https://www.numdam.org/article/CM_1985__56_2_201_0.pdf](https://www.numdam.org/article/CM_1985__56_2_201_0.pdf).
-- **[Kot97]** Robert Kottwitz, *Isocrystals with additional structure II*. [https://people.dm.unipi.it/maffei/didattica/male/lacci/Kottwitz.pdf](https://people.dm.unipi.it/maffei/didattica/male/lacci/Kottwitz.pdf).
+- **[Kot97]** Robert Kottwitz, *Isocrystals with additional structure II*, Compositio Mathematica 109 (1997), 255–339, DOI [10.1023/A:1000102604688](https://doi.org/10.1023/A:1000102604688).
 - **[RR96]** Michael Rapoport, Melanie Richartz, *On the classification and specialization of F-isocrystals with additional structure*. [https://www.numdam.org/article/CM_1996__103_2_153_0.pdf](https://www.numdam.org/article/CM_1996__103_2_153_0.pdf).
 - **[Kot14]** Robert Kottwitz, *B(G) for all local and global fields*. [https://arxiv.org/pdf/1401.5728](https://arxiv.org/pdf/1401.5728).
 - **[Ans19]** Johannes Anschütz, *Reductive group schemes over the Fargues-Fontaine curve*. [https://arxiv.org/pdf/1703.00700](https://arxiv.org/pdf/1703.00700).

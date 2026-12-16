@@ -138,7 +138,7 @@ One proof route uses the following steps. Specialize the imported proper closed 
 - The plus sign in the transform and the negative-geometric-slope convention give positive slopes for π-[a] when 0<|a|<1.
 - For v_F(a)=2 the linear-factor transform is min(r,2); at r=1 and 3 its values are 1 and 2. A monomial [a]π² gives 2+2r for r≥0 and −∞ for r<0.
 
-*Needs:* §0.2; TauCetiRoadmap.OptimalTransport Layer 5(1)–(2); TauCetiRoadmap.NewtonPolygons §§0.1–0.6.
+*Needs:* §0.2; TauCetiRoadmap.OptimalTransport Layer 5(1)–(2); TauCetiRoadmap.NewtonPolygons §§0.1–0.6; Tau Ceti `TauCeti.infLegendre_infConv` and `TauCeti.isGreatest_of_infLegendre_eq_add`.
 
 ### 0.5 Newton products and Jensen formula
 
@@ -1296,7 +1296,7 @@ Refine eigenspace topology and construct full orbit products and their finite-je
 
 ### 6.1 Banach topology of Frobenius eigenspaces
 
-Refine the supplied equality B^(φ^h=π^d)=(B⁺)^(φ^h=π^d), for d≥0,h≥1 and the required residue constants, by its Banach E_h-topology. That topology and its independence of sufficiently small annular radii are imported from VectorBundlesAndIsocrystals Layer 3, Norm topology on twisted Frobenius invariants, for the finite projective Robba Frobenius module of the standard slope-d/h bundle. Prove here that for any 0<ρ<1 the compact fundamental interval [ρ,ρ^(1/q^h)] gives an equivalent norm. For d>0 the boundary quotient induces an algebraic E_h-linear isomorphism onto barB^(φ^h=π^d), whose inverse sends a lift x to lim_k π^(−kd)φ^(kh)(x). Transport the Banach topology through this isomorphism. The inherited boundary-valuation topology is discrete on the positive eigenspace and cannot replace it. Degree zero gives E_h and negative degrees give zero.
+Refine the supplied equality B^(φ^h=π^d)=(B⁺)^(φ^h=π^d), for d≥0,h≥1 and the required residue constants, by its Banach E_h-topology. That topology and its independence of sufficiently small annular radii are imported from VectorBundlesAndIsocrystals §3.2, Norm topology on twisted Frobenius invariants, for the finite projective Robba Frobenius module of the standard slope-d/h bundle. Prove here that for any 0<ρ<1 the compact fundamental interval [ρ,ρ^(1/q^h)] gives an equivalent norm. For d>0 the boundary quotient induces an algebraic E_h-linear isomorphism onto barB^(φ^h=π^d), whose inverse sends a lift x to lim_k π^(−kd)φ^(kh)(x). Transport the Banach topology through this isomorphism. The inherited boundary-valuation topology is discrete on the positive eigenspace and cannot replace it. Degree zero gives E_h and negative degrees give zero.
 
 For the E_h-scalar description assume F contains F_(q^h); otherwise use the corresponding unramified constant subfield actually present in F.
 
@@ -1309,7 +1309,7 @@ One proof route uses the following steps. Use the imported eigenvector compariso
 - The quotient-limit formula is for d>0. The norm is on the stated eigenspace with its usual local-field scalars, not the endpoint-1 ring topology.
 - For q=2, h=1,d=1 a nonzero quotient eigenvector has boundary value v₀=0; its inherited norm is 1. For d=0 the fixed space is E; for d=−1 it is 0.
 
-*Needs:* §1.15; TauCetiRoadmap.VectorBundlesAndIsocrystals Layer 0, Rank-one Frobenius twists and Homogeneous section ring; TauCetiRoadmap.VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; TauCetiRoadmap.VectorBundlesAndIsocrystals Layer 3, Norm topology on twisted Frobenius invariants.
+*Needs:* §1.15; TauCetiRoadmap.VectorBundlesAndIsocrystals Layer 0, Rank-one Frobenius twists and Homogeneous section ring; TauCetiRoadmap.VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; TauCetiRoadmap.VectorBundlesAndIsocrystals §3.2, Norm topology on twisted Frobenius invariants.
 
 ### 6.2 Coefficient and uniformizer transport of eigenvectors
 
@@ -1932,7 +1932,7 @@ One proof route uses the following steps. Split the extension into its unramifie
 
 For finite Galois L/F, X_(L,E)→X_(F,E) is finite étale Galois with group Gal(L/F), of degree [L:F]. Closed-point stabilizers act faithfully as Gal(K_z/K_y) on the corresponding residue fields, so inertia is trivial. Non-Galois finite separable extensions give finite étale maps by passage to a Galois closure.
 
-One proof route uses the following steps. Use the finite-orbit point dictionary to identify quotient orbits and the stabilizer action on residue fields. Radius preservation prevents a Galois element from identifying a point with a nontrivial Frobenius translate. Choose invariant degree-one sections nonvanishing on a given finite orbit, using positive-eigenvector cohomology, to put each orbit in an invariant Dedekind affine chart. Identify the invariant chart ring with the F-chart. Faithfulness of the stabilizer on residue fields makes the action free on geometric points; apply the SchemeAndStackFoundations §1.23 scheme-torsor contract to obtain the finite étale torsor.
+One proof route uses the following steps. Use the finite-orbit point dictionary to identify quotient orbits and the stabilizer action on residue fields. Radius preservation prevents a Galois element from identifying a point with a nontrivial Frobenius translate. Choose invariant degree-one sections nonvanishing on a given finite orbit, using positive-eigenvector cohomology, to put each orbit in an invariant Dedekind affine chart. Identify the invariant chart ring with the F-chart. Faithfulness of the stabilizer on residue fields makes the action free on geometric points; apply the free finite-group quotient of the Tau Ceti contract below to obtain the finite étale torsor.
 
 (FF17, Proposition 7.6.1, pp. 269–270.)
 
@@ -1941,7 +1941,7 @@ One proof route uses the following steps. Use the finite-orbit point dictionary 
 - Residue stabilizer faithfulness is the no-inertia input; it is stronger than knowing only the quotient set of closed points.
 - A nonidentity automorphism of a separable quadratic residue field fixes its underlying closed point but exchanges its two geometric embeddings. Thus a closed-point stabilizer need not be inertia.
 
-*Needs:* §4.4; §7.4; TauCetiRoadmap.SchemeAndStackFoundations §1.23; §7.3.
+*Needs:* §4.4; §7.4; TauCetiRoadmap.SchemeAndStackFoundations §1.23; §7.3; Tau Ceti `TauCeti.InvariantQuotient.etale_projection_of_free`, `TauCeti.InvariantQuotient.isFinite_projection_of_free` and `TauCeti.InvariantQuotient.isPullback_projection_of_free`.
 
 ### 10.4 Curve of the uncompleted algebraic closure
 
@@ -2007,7 +2007,7 @@ One proof route uses the following steps. Use the imported annular Frobenius-des
 - For Φ(e)=π⁻¹e, deg=−v_π(π⁻¹)=1; for the dual the degree is −1 and their tensor degree is 0. Only the degree-zero geometric line has a one-dimensional fixed E-space.
 - For c in F×, the line with Φ(e)=[c]⁻¹e has degree −v_π([c]⁻¹)=0; over C its fixed line is E·[w]e with w^(q−1)=c, and its character is σ↦σ(w)/w, valued in μ_(q−1)=𝔽_q×⊂E× and trivial exactly when c is a (q−1)-st power in F. For q=2 every such class is trivial, as 𝔽₂×=1; for q=3, F the completed perfection of 𝔽₃((t)) and c=t, w²=t has no solution in F since 1/2 is not in ℤ[1/3], so the class has order 2. A model reading the class off c alone, without the (q−1)-st power quotient, would separate c=t from c=t·s² for s in F×.
 
-*Needs:* §10.5; §6.5; §9.4; TauCetiRoadmap.VectorBundlesAndIsocrystals Layer 2, Annular Frobenius descent for bundles; TauCetiRoadmap.VectorBundlesAndIsocrystals Layer 4, Classification and Hom/Ext calculations; §1.3.
+*Needs:* §10.5; §6.5; §9.4; TauCetiRoadmap.VectorBundlesAndIsocrystals Layer 2, Annular Frobenius descent for bundles; TauCetiRoadmap.VectorBundlesAndIsocrystals §4.2, Classification and Hom/Ext calculations; §1.3.
 
 ### 10.7 Every positive Frobenius line presents the same curve
 
@@ -2221,6 +2221,10 @@ Use `TauCeti.AlgebraicGeometry.WeilDivisor`, `TauCeti.AlgebraicGeometry.WeilDivi
 
 For E=ℚ_p use `TauCeti.FarguesFontaine.spaY` in `TauCeti/AlgebraicGeometry/AdicSpace/FarguesFontaine/Y.lean` and `TauCeti.FarguesFontaine.spaX` with `TauCeti.FarguesFontaine.isOpenQuotientMap_quotientMap` in `TauCeti/AlgebraicGeometry/AdicSpace/FarguesFontaine/Quotient.lean`. The companion `Window.lean` gives the rational wandering windows, radius inequalities and free iterated action. These are topological carriers and quotient maps; sheaf and affinoid-chart identifications use the roadmap contracts below.
 
+For §0.4 use `TauCeti.infConv` and `TauCeti.fenchelConjugate_infConv` in `TauCeti/Analysis/Convex/InfimalConvolution.lean` (lines 59 and 112): for every real bilinear pairing, the conjugate of the infimal convolution of two EReal-valued functions that never take the value −∞ is the sum of their conjugates, with no convexity hypothesis. The transform L of §0.4 is `TauCeti.infLegendre` in `TauCeti/Analysis/Convex/InfLegendre.lean` (line 62); there `TauCeti.infLegendre_infConv` (line 148) gives L(P star Q)=L(P)+L(Q) when neither P nor Q is identically +∞, and `TauCeti.isGreatest_of_infLegendre_eq_add` (line 169) identifies a lower-semicontinuous convex function, never −∞, whose transform is L(P)+L(Q) as the greatest such function below P star Q, its closure. The value +∞ is allowed, so this covers the polygons with infinite endpoint values.
+
+For §10.3 use `TauCeti.InvariantQuotient.quotient` and `TauCeti.InvariantQuotient.projection` in `TauCeti/AlgebraicGeometry/Quotient/FiniteGroup/Glued/Basic.lean` (lines 444 and 563): for a finite group G acting on a scheme X by automorphisms whose invariant affine opens cover X, the quotient X/G glued from the spectra of invariant sections, with an integral surjective projection that is a categorical quotient among all schemes. In `TauCeti/AlgebraicGeometry/Quotient/FiniteGroup/Glued/Fppf.lean` (lines 93, 101, 108), `TauCeti.InvariantQuotient.etale_projection_of_free`, `TauCeti.InvariantQuotient.isFinite_projection_of_free` and `TauCeti.InvariantQuotient.isPullback_projection_of_free` assume X covered by invariant affine opens U on which, for every g≠1, the elements g·a−a with a∈Γ(X,U) generate the unit ideal; then the projection is finite étale and the disjoint union of copies of X indexed by G, mapped by the identity and by g, is X×_(X/G)X, so X→X/G is a finite étale G-torsor. No invertible-order hypothesis is used. On an invariant affine chart Spec A the condition says that no g≠1 fixes a geometric point: a prime p containing every g·a−a gives a geometric point A→κ(p)^alg fixed by g, and the kernel of a fixed geometric point contains every g·a−a.
+
 ### From TauCetiRoadmap.VectorBundlesAndIsocrystals
 
 Layer 0, Ramified coefficient rings and coefficient changes, supplies W_OE(A) for every O_E-algebra A, with ghost polynomials, universal integral operations defined without ghost injectivity, functoriality, reduction and Frobenius–Verschiebung relations; on perfect inputs it supplies the strict lift, one-sided expansion, Frobenius and finite coefficient comparison. Relative annuli and their section rings supplies the rings, restriction maps and ramified norms on general perfectoid bases. Marked untilt Cartier divisors and Cartier descent supplies the ramified theta and primitive degree-one dictionary, regular inclusions and closed multiplication; Completed local period rings supplies finite thickenings and geometric complete DVRs. Rank-one Frobenius twists and Homogeneous section ring and partial schematic charts supplies P, twists, homogeneous localization and X. At an absolute field identify the sections of O(d) with P_d, with the usual eigenvalue sign. Radius dictionary: Layer 0's Gauss norm sup_n|π|^n|x_n|^(ρ_VB) at ρ_VB=1/r is the normalized norm n_ρ at our raw radius ρ=q^(−r); on x=[a]π^n with v_F(a)=v both equal q^(−(n+v/r)). Layer 0's Frobenius on points is precomposition with φ, sending ρ_VB to qρ_VB (raw radius ρ to ρ^(1/q)); it is the inverse of the ideal action (a)↦(φ(a)) of the Conventions, which sends π−[a] with v_F(a)=r to π−[a^q] of valuation radius qr. On functions both use the same Witt Frobenius.
@@ -2245,9 +2249,7 @@ Section R07.2.28a supplies the p-typical Witt covectors CW over a perfect 𝔽_p
 
 ### From TauCetiRoadmap.CrystallineCohomology
 
-Use §CR.1.1, PD schemes and crystalline sites, for the ring/affine-thickening variance, the structure sheaf and the p-adic pro-system. Generic PD envelopes and their completions are supplied by DerivedDeRhamCohomology §§PD.1–PD.2 and PD.4–PD.7, rather than a second PD construction here.
-
-What CrystallineCohomology must provide (the pro-final-radius contract): Identify the p-completed PD envelope of ker(W(O_F)→O_F/a_ρ), compatible with the base divided powers on p, as the pro-final p-adic thickening computing degree-zero crystalline sections, with the ring and affine universal-property directions specified.
+Use §CR.1.1, PD schemes and crystalline sites, for the ring/affine-thickening variance, the structure sheaf and the p-adic pro-system. Generic PD envelopes and their completions are supplied by DerivedDeRhamCohomology §§PD.1–PD.2 and PD.4–PD.7, rather than a second PD construction here. The identification of the p-completed PD envelope of b_ρ as a final pro-object of the crystalline site, computing degree-zero crystalline sections, is §1.13's own statement.
 
 ### From TauCetiRoadmap.LubinTateFormalModulesAndQuasiCanonicalLifts
 
@@ -2257,15 +2259,11 @@ What LubinTateFormalModulesAndQuasiCanonicalLifts must provide (the all-local-fi
 
 ### From TauCetiRoadmap.OptimalTransport
 
-Layer 5(1)–(2) supplies proper lower-semicontinuous EReal-valued convex functions, conjugation and Fenchel–Moreau for the real dual pair with its Hausdorff locally convex topology. Section 0.4 specializes this to decreasing coefficient polygons and fixes the minus-conjugate convention. The additional convolution law is the following exact contract.
-
-What OptimalTransport must provide (the closed infimal-convolution contract): Provide the closed infimal-convolution conjugacy identity for proper lower-semicontinuous extended-real convex functions whenever the closed convolution is proper, including the real one-dimensional decreasing polygons with infinite endpoint values.
+Layer 5(1)–(2) supplies proper lower-semicontinuous EReal-valued convex functions, conjugation and Fenchel–Moreau for the real dual pair with its Hausdorff locally convex topology. Section 0.4 specializes this to decreasing coefficient polygons and fixes the minus-conjugate convention. The closed infimal-convolution law that §0.4 uses is Tau Ceti's, as stated in the Tau Ceti contract above.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
-Section 0.3 supplies arbitrary graded relative Proj, base change and every positive Veronese comparison, with no degree-one-generation or finite-generation assumption for the last comparison. Section 1.23 supplies coarse finite affine quotients; §10.3 requires the following scheme-torsor extension with geometric freeness and affine orbit neighborhoods.
-
-What SchemeAndStackFoundations must provide (the scheme-torsor contract): For a finite constant group action on a scheme whose every orbit lies in an affine open, construct the scheme quotient and prove that freeness on geometric points makes the quotient map a finite étale torsor, without assuming the group order is invertible.
+Section 0.3 supplies arbitrary graded relative Proj, base change and every positive Veronese comparison, with no degree-one-generation or finite-generation assumption for the last comparison. Section 1.23 supplies coarse finite affine quotients; the finite étale torsor of a free finite-group quotient that §10.3 uses is Tau Ceti's, as stated in the Tau Ceti contract above.
 
 ### From TauCetiRoadmap.LocallyAnalyticDistributions
 
