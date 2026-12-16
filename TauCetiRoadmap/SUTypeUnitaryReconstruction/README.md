@@ -185,8 +185,14 @@ carry_d(a,b)=⌊(a+b)/d⌋−⌊a/d⌋−⌊b/d⌋, and prove representative
 independence, pentagon and unit laws. Extend the twist from tensor powers
 to finite sums and subobjects using the degree grading. Compute
 τ_J(C^ζ)=ζ⁻¹τ_J(C). This formula fixes which phase enters reconstruction.
-Compare the conventions in [NY]'s introduction:
-τ_NY=ζ⁻¹μ^(d−1), hence τ_J=Qτ_NY. These are different invariants.
+Compare the conventions in [NY]'s introduction and [PR]'s explicit
+Hecke operator: h_i²=(1−Q)h_i+Q and h_i=μT_i⁻¹, whereas
+the native g_i=μT_i satisfies g_i²=(Q−1)g_i+Q. Construct
+the source determinant contractions and compare their word order,
+coherence and cyclic phase with τ_J. In the untwisted model their
+scalar is μ^(d−1), whereas τ_J=μ^(d+1). Prove the full
+twisted comparison on actual maps; a factor Q alone is not a
+replacement for the inverse-generator and cyclic-phase adapters.
 
 *Needs:* §§0.1–0.2 and 1.1–1.2; TypeAHeckeAlgebras §§1.1–1.3, 2.2;
 CategoricalOperatorAlgebras §§CA1a, CA2a;
@@ -415,6 +421,10 @@ group/representation, based-ring and monoidal APIs throughout.
   Part 2 (1993), 111–136. Consumed through [J]'s restated Hecke/kernel
   and reconstruction results; the original volume was not independently
   inspected for this charter.
+- [PR] C. Pinzari and J. E. Roberts, *A rigidity result for extensions
+  of braided tensor C*-categories derived from compact matrix quantum
+  groups*, arXiv:1007.4480v2, §3's opposite quadratic convention and
+  its final section's determinant normalization and printed Lemma 8.1.
 - [FH] W. Fulton and J. Harris, *Representation Theory*, §15;
   classical source consumed through the supplied representation interfaces.
 - [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik,
