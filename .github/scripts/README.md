@@ -304,7 +304,11 @@ anything cites it, or that a citation or id on a `*Needs:*` line or in a
 (`**aux. Auxiliary bound.**` cited as `Alpha §aux`) at either commit
 (`gen_goals.named_ids`).
 An edit to such an item changes its section's fingerprint too, and both are
-listed. A unit whose id is at both commits and whose
+listed. A key that two lines of a README have (`**A.**` and `**Aα.**`,
+`### 1.1` and `- Bound (§1.1): ...`) names each, as `gen_goals.py
+--material` says when it calls the key ambiguous: each line is compared
+with the line the same id reaches at `REV` (`paired_lines`), and each that
+changes is a transition of its own. A unit whose id is at both commits and whose
 fingerprint differs is classified by an entry of any of those files: a
 `[[section]]` entry with its
 `key`, `from_fp` and `to_fp`, or by a `[[roadmap]]` entry whose `digest`

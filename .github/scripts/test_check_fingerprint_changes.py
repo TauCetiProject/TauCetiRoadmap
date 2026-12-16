@@ -580,6 +580,198 @@ class CheckFingerprintChangesTest(unittest.TestCase):
                 self.setUp()
                 self.write("K3Surfaces", "# Roadmap: K3 surfaces\n\n### 1.1 Base\n\n*Needs:* none.\n\nProve it.\n")
 
+    def asked(self, output: str) -> list[tuple[int, str, str, str]]:
+        """(line, key, from_fp, to_fp) of each unclassified section, as printed."""
+        return [(int(n), k, a, b) for n, k, a, b in
+                re.findall(r"^UNCLASSIFIED: \S+:(\d+): (\S+): fp (\w+) → (\w+)", output, re.M)]
+
+    def published(self, root: str, key: str) -> tuple[int, str]:
+        """(line, fp) of the item `key` that a goal with the root `root` publishes from the working tree."""
+        tree = cf.gg.GoalTree(self.root)
+        path = self.goal("Goal", root)
+        try:
+            closure = cf.gg.GoalFile(tree, path).closure
+            [u] = [u for u in closure.units if closure.slug[u] == key]
+            return u.line, tree.fingerprint(u)[:cf.gg.FP_SHOWN]
+        finally:
+            path.unlink()
+
+    def record_each(self, output: str, kind: str = "editorial", name: str = "change.toml") -> None:
+        self.record("\n\n".join(self.chosen(e, kind) for e in self.suggested(output, "section")) + "\n", name)
+
+    def one_key(self, text: str, edits: list[tuple[str, str]], key: str, lines: list[int],
+                roots: dict[int, str], material: tuple[int, ...] | None, named: str | None = None,
+                also: tuple[tuple[int, str], ...] = ()) -> None:
+        """`text` (Alpha) gives `key` to two lines. With a goal rooted at `named` at both commits (if any),
+        `edits` change the lines `lines` and the units `also` (line, key); each is asked for by its own
+        transition, which for a line of `roots` (line -> root) is what a goal with that root publishes;
+        recording all but one transition leaves that one open. `material`: the lines `--material KEY`
+        names, None when it names one of `lines`."""
+        self.write("Alpha", text)
+        if named is not None:
+            self.goal("Named", f'roadmap = "Alpha"\nsections = ["{named}"]')
+        self.commit()
+        new = text
+        for edit in edits:
+            new = new.replace(*edit)
+        self.write("Alpha", new)
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        asked = self.asked(output)
+        self.assertEqual(sorted((n, k) for n, k, _a, _b in asked), sorted([(n, key) for n in lines] + list(also)))
+        for n, root in roots.items():
+            [(_n, _k, _a, to_fp)] = [a for a in asked if a[:2] == (n, key)]
+            self.assertEqual(self.published(f'roadmap = "Alpha"\nsections = ["{root}"]', key), (n, to_fp))
+        tree = cf.gg.GoalTree(self.root)
+        rm = tree.roadmap("Alpha")
+        rid, ident = key.split(".", 1)
+        listed = cf.gg.assignable_titles(rm, cf.gg.named_ids(tree, [rm])[rm])[ident]
+        self.assertTrue(set(lines) <= set(listed), listed)
+        if material is not None:
+            self.assertTrue(set(material) <= set(listed), listed)
+            with self.assertRaisesRegex(cf.gg.GoalError, re.escape(f"{key} is ambiguous: it names ") + " and ".join(
+                    re.escape(f"TauCetiRoadmap/Alpha/README.md:{n}") for n in material)):
+                cf.gg.find_item(tree, key)
+        if len(lines) > 1:
+            self.assertIn(f"; line {lines[0]} has the key too", output)
+        # each transition needs its own entry: one left out is still asked for
+        entries = self.suggested(output, "section")
+        for left in [e for e in entries if f'key = "{key}"' in e]:
+            self.record("\n\n".join(self.chosen(e, "editorial") for e in entries if e != left) + "\n")
+            code, again = self.run_check()
+            self.assertEqual(code, 1, again)
+            self.assertEqual(len(self.asked(again)), 1, again)
+        self.record_each(output)
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+
+    def test_one_key_two_labels(self) -> None:
+        # a slug keeps only some characters, so `**A.**` and `**Aα.**` are both `Alpha.A`, and a goal publishes the
+        # line its root reaches. Each line is compared with the line the same id reaches before, in either order,
+        # and `Aα` counts whether or not a goal names it, as `--material` reads the key: it calls the key ambiguous
+        first = "**A. First.**\n\nProve first over a field.\n"
+        second = "**Aα. Second.**\n\nProve the bound over a ring.\n"
+        head = "# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n"
+        for labels in ((first, second), (second, first)):
+            lines = {"A": 7, "Aα": 11} if labels[0] is first else {"A": 11, "Aα": 7}
+            for named in ("Aα", None):
+                with self.subTest(first=labels[0][:6], named=named):
+                    self.setUp()
+                    text = head + "\n".join(labels)
+                    self.one_key(text, [("over a ring", "over any ring")], "Alpha.A", [lines["Aα"]],
+                                 {lines["Aα"]: "Aα"}, (7, 11), named=named, also=((3, "Alpha.1.1"),))
+                    self.setUp()
+                    self.one_key(text, [("over a ring", "over any ring"), ("over a field", "over any field")],
+                                 "Alpha.A", sorted(lines.values()), {lines["Aα"]: "Aα", lines["A"]: "A"}, (7, 11),
+                                 named=named, also=((3, "Alpha.1.1"),))
+        # `PGLₙ` has no digit and is named by a goal's root; `PGL₂` is of a section's shape
+        text = head + "**PGLₙ.** Prove first over a field.\n\n**PGL₂.** Prove the bound over a ring.\n"
+        for edit, line, root in ((("over a field", "over any field"), 7, "PGLₙ"),
+                                 (("over a ring", "over any ring"), 9, "PGL₂")):
+            with self.subTest(root=root):
+                self.setUp()
+                self.one_key(text, [edit], "Alpha.PGL", [line], {line: root}, (7, 9), named="PGLₙ",
+                             also=((3, "Alpha.1.1"),))
+
+    def test_one_key_unnamed_line(self) -> None:
+        # `**(iii′) ...**` names no id of its own, so a root at `iii′` gives it no key (`Goal.name_units` names such
+        # a line by a citation, and no citation writes `iii′`): it is not listed under `Alpha.iii`, and `--material`
+        # does not root it (it did, and the generator stopped with a ValueError)
+        text = ("# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n**(iii) First.** Prove first.\n\n"
+                "**(iii′) Second.** Prove the bound over a field.\n")
+        self.write("Alpha", text)
+        self.commit()
+        self.write("Alpha", text.replace(*EDIT))
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertEqual([(n, k) for n, k, _a, _b in self.asked(output)], [(3, "Alpha.1.1")])
+        tree = cf.gg.GoalTree(self.root)
+        self.assertEqual(sorted(cf.gg.assignable_titles(tree.roadmap("Alpha"))["iii"]), [7])
+        with self.assertRaisesRegex(cf.gg.GoalError, r"Alpha\.iii: TauCetiRoadmap/Alpha/README\.md:7 is not an item"):
+            cf.gg.find_item(tree, "Alpha.iii")
+        # a citation names it by the id it writes, and lists it
+        self.write("Beta", cites("iii"))
+        self.assertEqual(cf.gg.find_item(cf.gg.GoalTree(self.root), "Alpha.iii")[1].line, 7)
+
+    def test_one_key_heading_and_parenthesis(self) -> None:
+        # `- Bound (§1.1): ...` names itself `§1.1`, which is `Alpha.1.1` as the heading `### 1.1` is: a goal rooted
+        # at `§1.1` publishes the line under that key, and the check compares it whether or not one does
+        text = ("# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* none.\n\nProve first over a field.\n\n### 1.2 Second\n\n"
+                "*Needs:* 1.1.\n\n- Bound (§1.1): prove the bound over a ring.\n")
+        for named, material in (("§1.1", (3, 13)), (None, None)):
+            with self.subTest(named=named):
+                self.setUp()
+                self.one_key(text, [("over a ring", "over any ring")], "Alpha.1.1", [13], {13: "§1.1"}, material,
+                             named=named, also=((9, "Alpha.1.2"),))
+                self.setUp()
+                self.one_key(text, [("over a ring", "over any ring"), ("over a field", "over any field")], "Alpha.1.1",
+                             [3, 13], {13: "§1.1", 3: "1.1"}, material, named=named, also=((9, "Alpha.1.2"),))
+        tree = cf.gg.GoalTree(self.root)
+        self.assertEqual(cf.gg.find_item(tree, "Alpha.1.1")[1].line, 3)   # no goal roots `§1.1`: the heading
+
+    def test_one_key_layer_parenthesis(self) -> None:
+        # a line that names itself `Layer 1` in a parenthesis is `Alpha.Layer1`, as the layer is. A root `Layer 1` is
+        # the layer, and no citation writes a section id with a space, so the line is an item only through a word of
+        # no section's shape that a goal names (`Equifiers`), and then `--material` finds it
+        for label, title, item, parent in (
+                ("- **Equifiers (Layer 1).** ", "Equifiers", 17, "Alpha.2.1"),
+                ("### Mod-ℓ representations (Layer 1)\n\n", "Mod-ℓ", 17, "Alpha.Layer2")):
+            text = ("# Roadmap: alpha\n\n## Layer 1: Base\n\n### 1.1 First\n\n*Needs:* none.\n\nProve first.\n\n"
+                    f"## Layer 2: More\n\n### 2.1 Second\n\n*Needs:* 1.1.\n\n{label}Prove the bound over a field.\n")
+            parent_line = 13 if parent == "Alpha.2.1" else 11
+            for named in (None, "Layer 1", title):
+                with self.subTest(label=label[:10], named=named):
+                    self.setUp()
+                    self.write("Alpha", text)
+                    if named is not None:
+                        self.goal("Named", f'roadmap = "Alpha"\nsections = ["{named}"]')
+                    self.commit()
+                    self.write("Alpha", text.replace(*EDIT))
+                    code, output = self.run_check()
+                    self.assertEqual(code, 1, output)
+                    asked = self.asked(output)
+                    if named != title:
+                        self.assertEqual([(n, k) for n, k, _a, _b in asked], [(parent_line, parent)])
+                        continue
+                    self.assertEqual([(n, k) for n, k, _a, _b in asked],
+                                     [(parent_line, parent), (item, "Alpha.Layer1")])
+                    self.assertEqual(self.published(f'roadmap = "Alpha"\nsections = ["{title}"]', "Alpha.Layer1"),
+                                     (item, asked[1][3]))
+                    self.assertEqual(cf.gg.find_item(cf.gg.GoalTree(self.root), "Alpha.Layer1")[1].line, item)
+                    self.record_each(output)
+                    self.assertEqual(self.run_check()[0], 0)
+
+    def test_citation_order(self) -> None:
+        # `1. **aux.** ...` is `Alpha.1.1.1`, which `§1.1.1` and `§aux` both reach. The check gives it the span of its
+        # own name, item 1, whichever README is read first; the generator gives it the span of the id it reads first
+        # (the bold label's runs to the end of the list), which is left to a change of the generator
+        text = ("# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n"
+                "1. **aux.** Prove the bound over a field.\n2. Prove the converse.\n")
+        transitions = set()
+        for first, second in (("1.1.1", "aux"), ("aux", "1.1.1")):
+            with self.subTest(first=first):
+                self.setUp()
+                self.write("Alpha", text)
+                self.write("Beta", cites(first))
+                self.write("Gamma", cites(second, "gamma"))
+                self.commit()
+                self.write("Alpha", text.replace(*EDIT))
+                code, output = self.run_check()
+                self.assertEqual(code, 1, output)
+                asked = {k: (n, a, b) for n, k, a, b in self.asked(output)}
+                self.assertEqual(sorted(asked), ["Alpha.1.1", "Alpha.1.1.1"])
+                transitions.add(asked["Alpha.1.1.1"])
+                self.assertEqual(self.published('roadmap = "Alpha"\nsections = ["1.1.1"]', "Alpha.1.1.1"),
+                                 (7, asked["Alpha.1.1.1"][2]))
+                cited_aux = "Beta" if first == "aux" else "Gamma"
+                self.assertNotEqual(self.published(f'roadmap = "{cited_aux}"', "Alpha.1.1.1"),
+                                    (7, asked["Alpha.1.1.1"][2]))
+                tree = cf.gg.GoalTree(self.root)
+                rm = tree.roadmap("Alpha")
+                [(u, _title, _ids)] = cf.gg.assignable_titles(rm, cf.gg.named_ids(tree, [rm])[rm])["1.1.1"].values()
+                self.assertEqual((u.line, u.end), (7, 7))
+        self.assertEqual(len(transitions), 1, transitions)
+
     def test_not_a_goal(self) -> None:
         self.record("")
         self.assertEqual(cf.gg.goal_paths(self.root), [])

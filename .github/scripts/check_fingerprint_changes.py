@@ -39,7 +39,11 @@ structural sections and layers that `gen_goals.py --changed` compares, and the n
 paragraphs and other lines an id resolves to (`gen_goals.defined_lines`): those an id of a section's shape
 names whether or not anything cites them, and those a reference in a statement of needs or a goal root
 names by any other id (`**aux. Auxiliary bound.**` as `Alpha §aux`) at REV or here (`gen_goals.named_ids`).
-An item's text is also its section's, so an edit to it changes both. A unit whose id is
+An item's text is also its section's, so an edit to it changes both. A slug keeps only some characters,
+so two lines can have one key (`**A.**` and `**Aα.**` are both `A`; `### 1.1` and `- Bound (§1.1): ...`
+both `1.1`), and a goal publishes whichever its id reaches: each is compared with the line the same id
+reaches at REV (`paired_lines`), and each that changes is a transition of its own, which an entry
+classifies by key, from_fp and to_fp together. A unit whose id is
 at both and whose fingerprint differs must be classified, by an entry of any record file; one only at
 REV (removed, which `check_sections.py` reports to the READMEs that cite it) or only here (new) needs
 nothing, and an id whose title changed beyond editing is classified like any other, its line saying
@@ -91,6 +95,12 @@ class Change:
     to_fp: str
     parts: tuple[str, ...]
     reassigned: str | None     # "old title → new title" when the title changed beyond editing
+    shared: tuple[int, ...] = ()    # the other lines of the README given the key here
+
+    @property
+    def transition(self) -> tuple[str, str, str]:
+        """What an entry classifies: (key, from_fp, to_fp)."""
+        return self.key, self.from_fp, self.to_fp
 
 
 def bulk_digest(changes, rule: int = gg.FP_RULE) -> str:
@@ -99,32 +109,55 @@ def bulk_digest(changes, rule: int = gg.FP_RULE) -> str:
     return hashlib.sha256((f"fingerprint-rule {rule}\n" + "".join(lines)).encode("utf-8")).hexdigest()
 
 
+def paired_lines(before: dict, after: dict) -> list[tuple[tuple, tuple]]:
+    """The (then, now) pairs of the lines that one key is given at two commits (`gen_goals.assignable_titles`:
+    line -> (unit, title, ids)) that a list can carry from one to the other: the one line at each, else the
+    lines that one id reaches at both (a goal names a line by an id, so the line it publishes under the key
+    follows that id), and then a line left at each, if one."""
+    if len(before) == 1 and len(after) == 1:
+        return [(next(iter(before.values())), next(iter(after.values())))]
+    out, left, rest = [], dict(after), []
+    for line, then in sorted(before.items()):
+        match = next((n for n, now in sorted(left.items()) if now[2] & then[2]), None)
+        if match is None:
+            rest.append(then)
+        else:
+            out.append((then, left.pop(match)))
+    if len(rest) == 1 and len(left) == 1:
+        out.append((rest[0], next(iter(left.values()))))
+    return out
+
+
 def fingerprint_changes(old: gg.GoalTree, new: gg.GoalTree) -> list[Change]:
-    """The units of the active roadmaps of `new` whose id `old` has and whose fingerprint differs there.
-    The units are those of `gen_goals.assignable_titles` at each commit, with the ids that a reference or a
-    goal root names at either commit (`gen_goals.named_ids`) tried at both, so that a change that also
-    drops or adds the citation of an item it edits is still asked about it."""
+    """The units of the active roadmaps of `new` whose id `old` has and whose fingerprint differs there,
+    one per transition (key, from_fp, to_fp). The units are those of `gen_goals.assignable_titles` at each
+    commit, with the ids that a reference or a goal root names at either commit (`gen_goals.named_ids`)
+    tried at both, so that a change that also drops or adds the citation of an item it edits is still asked
+    about it. A key that a README gives to two lines is compared line by line (`paired_lines`), and each
+    line that changes is a transition of its own."""
     paired, _removed = gg.paired_roadmaps(old, new)
     changed = {rm: o for rm, o in paired.items()
                if not rm.completed and gg.fp_files(old, o) != gg.fp_files(new, rm)}
     named_then, named_now = gg.named_ids(old, changed.values()), gg.named_ids(new, changed)
-    out = []
+    out, seen = [], set()
     for rm, o in changed.items():
         rid = new.id_of[rm]
         named = named_then[o] | named_now[rm]
         before, after = gg.assignable_titles(o, named), gg.assignable_titles(rm, named)
-        for ident, (ou, otitle) in before.items():
+        for ident, then in before.items():
             if ident not in after:
                 continue
-            nu, ntitle = after[ident]
-            was, now = old.fingerprint(ou), new.fingerprint(nu)
-            if was == now:
-                continue
-            parts = tuple(label for label, a, b in zip(PART_LABELS, old.fingerprint.parts(ou),
-                                                        new.fingerprint.parts(nu)) if a != b)
-            out.append(Change(rid, f"{rid}.{ident}", f"{rm.rel}/README.md", nu.line,
-                              was[:gg.FP_SHOWN], now[:gg.FP_SHOWN], parts,
-                              None if gg.similar_titles(otitle, ntitle) else f"“{otitle}” → “{ntitle}”"))
+            for (ou, otitle, _ids), (nu, ntitle, _jds) in paired_lines(then, after[ident]):
+                was, now = old.fingerprint(ou), new.fingerprint(nu)
+                c = Change(rid, f"{rid}.{ident}", f"{rm.rel}/README.md", nu.line, was[:gg.FP_SHOWN],
+                           now[:gg.FP_SHOWN], (), None, tuple(sorted(set(after[ident]) - {nu.line})))
+                if was == now or c.transition in seen:
+                    continue
+                seen.add(c.transition)
+                parts = tuple(label for label, a, b in zip(PART_LABELS, old.fingerprint.parts(ou),
+                                                            new.fingerprint.parts(nu)) if a != b)
+                out.append(dataclasses.replace(c, parts=parts, reassigned=None if gg.similar_titles(otitle, ntitle)
+                                               else f"“{otitle}” → “{ntitle}”"))
     return out
 
 
@@ -208,7 +241,7 @@ def entry_text(table: str, fields: list[tuple[str, object]]) -> str:
 
 
 def classify(changes: list[Change], records: dict[str, dict], added: set[str]) -> tuple[dict, list[str]]:
-    """Each change's kind by key, or None when no entry classifies it; and the problems: a change that
+    """Each change's kind by its transition, or None when no entry classifies it; and the problems: a change that
     entries classify both ways, a bulk entry whose `sections` is wrong, an entry of a file in `added`
     that classifies nothing. The records have no `record_problems`."""
     problems, kinds, used = [], {}, set()
@@ -231,8 +264,8 @@ def classify(changes: list[Change], records: dict[str, dict], added: set[str]) -
             bulk[(e["roadmap"], e["digest"])].append((at, e))
     rest = collections.defaultdict(list)
     for c in changes:
-        found = by_transition.get((c.key, c.from_fp, c.to_fp), [])
-        kinds[c.key] = kind_of(found, f"`{c.key}` {c.from_fp} → {c.to_fp}")
+        found = by_transition.get(c.transition, [])
+        kinds[c.transition] = kind_of(found, f"`{c.key}` {c.from_fp} → {c.to_fp}")
         if not found:
             rest[c.rid].append(c)
     for rid, cs in rest.items():
@@ -244,7 +277,7 @@ def classify(changes: list[Change], records: dict[str, dict], added: set[str]) -
                 problems.append(f"{at[0]}: the [[roadmap]] entry for {rid} says sections = {e['sections']}; "
                                 f"its digest is of {len(cs)}")
         for c in cs:
-            kinds[c.key] = kind
+            kinds[c.transition] = kind
     for at, e in entries(records):
         if at[0] in added and at not in used:
             problems.append(f"{at[0]}: an entry this change adds classifies nothing in it: {pretty(at[1], e)}")
@@ -307,7 +340,7 @@ def against(base: str) -> int:
               f"none is read as classified until the record files are fixed.")
         return 1
     kinds, problems = classify(changes, now, set(raw) - set(had))
-    unclassified = [c for c in changes if kinds.get(c.key) is None]
+    unclassified = [c for c in changes if kinds.get(c.transition) is None]
     shown, hidden = collections.Counter(), collections.Counter()
     for c in sorted(unclassified, key=lambda c: (c.readme, c.line)):
         # a conventions edit alters every section of a roadmap; the job summary holds about 1 MB
@@ -316,14 +349,15 @@ def against(base: str) -> int:
             continue
         shown[c.rid] += 1
         print(f"UNCLASSIFIED: {c.readme}:{c.line}: {c.key}: fp {c.from_fp} → {c.to_fp} ({', '.join(c.parts)})"
-              + (f"; the id now names another section, {c.reassigned}" if c.reassigned else ""))
+              + (f"; the id now names another section, {c.reassigned}" if c.reassigned else "")
+              + (f"; line {', '.join(map(str, c.shared))} has the key too" if c.shared else ""))
     for rid, n in sorted(hidden.items()):
         print(f"UNCLASSIFIED: … and {n} more section{'' if n == 1 else 's'} of {rid}")
     for p in problems:
         print(f"ERROR: {p}")
     if unclassified:
         print("\n".join(suggestions(unclassified)))
-    counts = collections.Counter(kinds.get(c.key) for c in changes)
+    counts = collections.Counter(kinds.get(c.transition) for c in changes)
     roadmaps = len({c.rid for c in changes})
     print(f"\ncheck_fingerprint_changes: {len(changes)} section{'' if len(changes) == 1 else 's'} of {roadmaps} "
           f"roadmap{'' if roadmaps == 1 else 's'} change fingerprint against {base}: {counts['editorial']} editorial, "

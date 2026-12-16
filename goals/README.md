@@ -341,6 +341,14 @@ also its enclosing section's, so an edit to it changes both fingerprints, and ea
 they have different keys, and the section's entry says nothing about the item. A `[[roadmap]]`
 entry's set holds the items as well.
 
+A key keeps only the letters, digits and a few signs of an id, so two lines of one README can have
+the same key: `**A.**` and `**Aα.**` are both `A`, and `### 1.1` and `- Bound (§1.1): ...` are both
+`1.1`. A goal publishes the line its id reaches (`gen_goals.py --material` calls such a key
+ambiguous), so the check compares each of them with the line the same id reaches before the
+change, and a change to either is a transition of its own: two `[[section]]` entries with one key
+and different fingerprints. A word of no section's shape that the README writes as such a key
+(`Aα` beside `A`) counts for this as a goal's root would read it, whether or not anything names it.
+
 A section that is new needs no entry. A section the change removes, or whose id a renumbering takes
 away, needs none either; `check_sections.py` reports the READMEs that still cite its id. A title is
 part of the section's text, so a retitled section is classified like any other; where the title
