@@ -2922,6 +2922,70 @@ canonical finite semisimple/strong ribbon APIs; independent categorical
 projective congruence, exact linear lifting and Galois-twist suppliers only
 for the indicated downstream branches.
 
+### 10.4 Moderately rational conformal VOAs
+
+On the canonical general integer-graded conformal VOA of 0.2a, define
+moderately rational to mean simple, self-contragredient, rational and
+C₂-cofinite. Rational means complete reducibility of admissible modules,
+with their nonnegative level grading distinguished from actual conformal
+weights. The carrier still has finite-dimensional integer weight spaces
+and a uniform lower bound; neither nonnegative conformal grading nor
+V₀=ℂ·1 is part of this predicate. Define regularity separately as complete
+reducibility of every weak module into ordinary modules. Give transport
+of these predicates under conformal-VOA isomorphisms, and prove the
+strongly rational specialization implies moderately rational. Do not
+identify rationality, regularity or modularity by definition.
+
+*Needs:* §§0.2a, 1.1, 1.2, 1.2a, 4.0; Mathlib complex linear algebra.
+
+### 10.5 Finite conformal extensions and actual local modules
+
+Let V be the canonical lower-bounded integer-graded conformal VOA and
+let C be a specified vertex tensor category of grading-restricted
+V-modules, with the actual HLZ products and analytic comparisons.
+For a finite commutative associative algebra A in C with injective unit,
+θ_A=id and integer conformal weights, construct the extension on A's
+actual underlying vector space. Its field comes from the multiplication
+intertwiner; its vacuum and conformal state are the images of those of V.
+Prove all-state truncation, creation, translation, Jacobi/locality,
+Virasoro identities, finite weight spaces and the uniform lower bound.
+Construct inverse maps between such conformal extensions and such
+algebras, and the braided equivalence between actual extension modules
+whose restrictions lie in C and local A-modules in C. Prove it on
+all-mode maps, with the same associator, braiding and conformal twist.
+An algebra's trivial twist does not alone prove grading restriction,
+simplicity, rationality or that every weak extension module lies in C.
+Sources: HKL Theorems 3.2/3.4; CKM, *Tensor categories for vertex
+operator superalgebra extensions*; CKM, *Gluing vertex algebras*,
+the HKL and finite-sum extension theorems.
+
+*Needs:* §§0.2a, 1.1, 1.2, 1.2b, 1.6, 6.3a, 8.1, 9.2a, 9.2b;
+Mathlib algebra objects and module categories.
+
+### 10.6 Regular finite extensions and moderately rational realization
+
+Specialize 10.5 to a regular, simple self-contragredient C₂-cofinite V
+whose full ordinary category is finite ribbon, with its verified
+vertex tensor category structure. Let A be connected, separable,
+commutative with injective unit and trivial twist, finite as an ordinary
+V-module with nonzero categorical dimension, and equip it with the invariant nondegenerate pairing induced
+by its algebra multiplication and counit. Prove simplicity of the actual
+extension and self-contragredience via that same pairing. Prove C₂
+cofiniteness from finite generation over V, with the actual mode
+filtration and finite-dimensional quotient, and regularity by restricting
+an arbitrary weak extension module, constructing its A-action in the
+appropriate direct-sum category, and decomposing it into ordinary local
+simples using separability. Retain finite support of multiplication,
+finite Hom spaces and all-mode compatibility; ordinary semisimplicity
+alone does not cover arbitrary weak modules. Deduce rationality and
+moderate rationality, and prove that every ordinary extension module is
+captured by 10.5. Give the corresponding tensor-product preservation
+theorem for the same regular bases. No CFT-type conclusion is asserted
+when the extension has negative conformal weights or a larger V₀.
+
+*Needs:* §§10.4, 1.2, 3.0, 4.3, 10.5;
+Mathlib separable algebra objects, direct sums and exact module functors.
+
 ## Worked examples and downstream consumers
 
 - Adjoint/zero module morphisms, quotients and restricted duals; zero Zhu-module

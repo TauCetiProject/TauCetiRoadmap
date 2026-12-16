@@ -735,6 +735,47 @@ groups*, §8.1.4; Kac, *Introduction to vertex algebras…*, §4). *Needs:* A6.2
   the graded free family, since it involves infinitely many PBW basis vectors: the two families
   differ.
 
+### A6.5 Quantum principal Drinfeld–Sokolov reduction
+
+For sl_N over ℂ, N≥2, fix the principal nilpotent, triangular
+decomposition, normalized invariant form and level k≠−N. Construct
+the actual charged-ghost vertex superalgebra and the BRST complex of
+the canonical affine vacuum V^k(sl_N). Specify the ghost parity,
+cohomological degrees, Clifford anticommutators, all-state differential
+and its normal-ordering formula. Prove Q²=0, translation covariance,
+compatibility with every state product, and the induced conformal
+structure on H⁰. Identify W^k(sl_N) with this cohomology and construct
+its unique simple quotient W_k(sl_N). Prove the strong-generator/PBW
+and conformal-weight APIs, the Virasoro normalization and
+c=(N−1)(1−N(N+1)(u−v)²/(uv)) when k=−N+u/v.
+Build reduction of actual affine modules, functoriality on all-mode
+maps, and the vanishing and simple-quotient comparison statements
+needed for principal minimal-series modules. Classical Poisson W and
+critical vacuum centers do not define this quantum BRST object.
+
+*Needs:* Mathlib cochain complexes, Lie algebras and Clifford algebras;
+§A6.2; VertexOperatorAlgebrasAndTensorCategories §§0.2a, 1.1, 1.2, 1.2b.
+
+### A6.6 Principal minimal-series rationality and labels
+
+For coprime integers u,v≥N≥2, at k=−N+u/v, prove that the actual
+simple principal W_k(sl_N) of A6.5 is simple, self-contragredient,
+CFT-type, rational and C₂-cofinite. Prove regularity with the canonical
+module definitions. Classify its ordinary simples by
+(λ,μ)∈P⁺_(u−N)×P⁺_(v−N) modulo simultaneous affine-Dynkin rotation
+(J_uλ,J_vμ). Define the alcoves and rotation explicitly, prove the
+orbit equivalence and exhaustive/irredundant module classification,
+and compute conformal weights, contragredients and fusion rules.
+Construct the actual characters and compare their S/T transformations
+with these same labelled modules. Include N=2 and u=N or v=N;
+no denominator or nonzero rank is cancelled without its hypothesis.
+Sources: Arakawa, *Rationality of W-algebras: principal nilpotent cases*,
+Main Theorem; Arakawa–van Ekeren, *Modularity of relatively rational
+vertex algebras and fusion rules of regular affine W-algebras*.
+
+*Needs:* §A6.5; VertexOperatorAlgebrasAndTensorCategories §§10.4, 3.0,
+4.3, 5.1, 6.3a, 10.1, 10.2, 10.3; Mathlib type-A root data.
+
 ### A6.4 The weight-one Lie algebra
 
 Over a characteristic-zero field `𝕜`, define `GradedFormalVertexAxioms` as a formal vertex algebra with an `ℕ`-grading by an internal direct sum
