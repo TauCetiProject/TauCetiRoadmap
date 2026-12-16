@@ -333,14 +333,29 @@ The evaluation functor is identity on each Hom and has tensorator χ⁻¹ and
 identity unit map. Its strong monoidal quasi-inverse sends X to [X] and f to
 ρ_X.hom ≫ f ≫ ρ_Y.inv. Construct its tensorator and both monoidal natural
 inverse comparisons, using the right unitor E([X])=X⊗𝟙≅X. Give the formulas
-for transport under a strong monoidal functor C→D, and prove naturality and
-compatibility with identity/composition up to the specified monoidal
-isomorphisms. Transport braiding and chosen rigid duals when they are given;
-neither is an assumption of the base theorem.
+for a strong monoidal functor F:C→D: applying F to each letter defines a
+strict monoidal S(F):S(C)→S(D), with a monoidal natural isomorphism
+E_D ∘ S(F) ≅ F ∘ E_C. Prove compatibility with identity and composition:
+S(G∘F) and S(G)∘S(F) agree on words and on morphisms after the specified
+evaluation comparisons. A braiding on C induces a braiding on S(C) for which
+E is braided. If C is right (left) rigid, S(C) is right (left) rigid, with
+the dual of a word the reversed word of chosen duals. Neither braiding nor
+rigidity is an assumption of the base theorem.
+
+For symmetric monoidal C, the transported symmetry gives the permutative
+strictification owned by StableHomotopyKTheory §4.23. Compare its
+left-parenthesised evaluation L with E by structural isomorphisms
+η_s:E(s)≅L(s). Construct the strict monoidal isomorphism between the two
+word models that is identity on words and sends f:E(s)→E(t) to
+η_s.inv ≫ f ≫ η_t.hom; prove compatibility with both evaluation functors
+and their symmetries. The symmetric word model and its group-completion
+applications remain owned by that section; the comparison identifies the
+two bracketing conventions rather than introducing a second library owner.
 
 *Needs:* Mathlib `MonoidalCategory`, `Functor.Monoidal`,
 `NatTrans.IsMonoidal`, `List.append_assoc`, `eqToIso` and
-`CategoryTheory.FreeMonoidalCategory.project`; native structural coherence.
+`CategoryTheory.FreeMonoidalCategory.project`, `BraidedCategory`,
+`Functor.Braided` and `ExactPairing`; native structural coherence.
 
 **Checks.** Hom([],[]) is End_C(𝟙), not a singleton: for vector spaces over ℚ
 it contains distinct scalar maps 1 and 2. E([X]) is X⊗𝟙, so the inverse
@@ -1362,8 +1377,10 @@ result each source proves; a citation does not discharge this extension.
 
 The six rows are the coherence endpoints. Section 0.4 additionally owns
 general monoidal strictification, independently of the geometric layers;
-its list model is also the common strictification comparison for the
-free word models. Symmetric/compact-closed coherence,
+the symmetric word model is StableHomotopyKTheory §4.23, with the explicit
+bracketing comparison of §0.4. The free word model of §2.1 is the full
+subcategory of S(P), for the presented category P, on lists of generating
+objects; it has the same tensor and structural maps. Symmetric/compact-closed coherence,
 independent balanced or traced coherence, spherical graphical coherence,
 Frobenius/surface-bordism presentations, higher categorical coherence and the
 higher tangle hypothesis are outside this roadmap. Balanced/ribbon definitions
@@ -1499,6 +1516,8 @@ One-parameter birth/death and coupon normal forms are Layer 1 targets here.
   curve specialization. Use its method for G0; its unlabelled knot theorem
   does not itself supply the coupon/height/framing completeness required here.
 
-- P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
-  AMS, 2015, Definition 2.8.1, Theorem 2.8.5 and Remark 2.8.7, for
-  general monoidal strictification and its distinction from a skeleton.
+- [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik,
+  [*Tensor Categories*](https://bookstore.ams.org/surv-205), AMS, 2015,
+  Definition 2.8.1 and Theorem 2.8.5, printed p. 36, and Remark 2.8.7,
+  printed p. 39: general monoidal strictification and its distinction from
+  a skeleton.

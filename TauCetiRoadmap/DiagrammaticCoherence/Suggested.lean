@@ -43,6 +43,11 @@ The following headline theorems are not statable at the pins:
   ordinary-knot endpoints additionally need these evaluation and framing
   comparisons; bare scalar identities would not state those endpoints.
 
+Section 0.4 is a supporting strictification result kept in the README,
+including its comparison with the existing symmetric word model. Its
+signature is statable against the pinned monoidal APIs; it is not among
+the geometric headline theorems listed above.
+
 Layer 0's functor-level twist/pivotal comparison also needs the supplier's
 pivotal, twist and double-dual structures. The generic monoidal presentation
 belongs to TemperleyLieb Layer 2. Neither a second syntax development nor
