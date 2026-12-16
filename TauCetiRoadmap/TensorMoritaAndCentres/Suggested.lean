@@ -17,6 +17,11 @@ The general finite braided-centre criterion of 3.3 additionally requires
 exact algebra objects, maximal two-sided ideal quotients and the canonical
 central-algebra reconstruction built in 3.1/3.3. An ordinary unmarked
 category equivalence or a dummy Prop field does not encode that result.
+The induction functors of §1.3 require the monoidal category of module
+endofunctors; the exchange theorem of §§2.3–2.4 additionally requires its
+restriction and dual tensor functor; §3.4 requires nonsemisimple finite-tensor
+FP dimension. The pinned LeftLinear functors and their transformations do
+not supply those carriers.
 These complete carriers are absent at the pins, so the headlines cannot
 be stated before those constructions.
 -/

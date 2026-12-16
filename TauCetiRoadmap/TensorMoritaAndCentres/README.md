@@ -165,42 +165,88 @@ and braided equivalence as different conclusions.
 
 ### 2.3 Exact pairs and duality of tensor functors
 
-Take finite tensor categories C,D, a tensor functor F:C→D and a finite
-nonzero D-module category M which is faithful and exact both over D and
-over C by restriction along F. Keep both exactness assumptions explicit.
-Construct the dual tensor functor F*:D*_M→C*_M by forgetting part of the
-module-functor structure: a D-module endofunctor and its natural
-transformations become C-module ones through F. Give the induced module
-constraint, its naturality, unit/composition comparisons and functoriality
-in composable tensor functors and module equivalences. The duals may be
-multitensor categories when M is decomposable.
+Take finite multitensor categories C,D, a tensor functor F:C→D and a finite
+nonzero D-module category M faithful and exact both over D and over C
+by restriction along F. Construct F*:D*_M→C*_M by restriction of module
+constraints, including naturality, unit/composition maps, transformations,
+composition of tensor functors and transport along module equivalences.
+Keep the duals as multitensor categories. Extend the double-centralizer
+and module 2-equivalence of §§1.2 and 2.2 to faithful exact multitensor
+actions using the unit-block decomposition and finite algebra models.
+Prove that the dual exact pair satisfies the same faithfulness and
+exactness conditions and that F** identifies with F in the resulting
+natural tensor square. These are the exact-pair constructions of EGNO
+Definitions 7.17.1–7.17.3, with their actual multitensor inputs.
 
-Prove dualizing twice recovers F through the canonical double-dual
-equivalences of §1.2, including the resulting natural tensor square. Prove
-that F is dominant exactly when F* is fully faithful, and F is fully
-faithful exactly when F* is dominant. Dominance is the subquotient condition
-of the finite-tensor supplier, not essential surjectivity. These are the
-exact-pair and dual exact-pair constructions of EGNO Definitions 7.17.1–7.17.3
-and Theorem 7.17.4, with the stated faithful-module generality.
+For the dominance/full-faithfulness exchange in this section require C,D
+to be tensor categories and M to be indecomposable over C. Prove
+F dominant ⇔ F* fully faithful and F fully faithful ⇔ F* dominant.
+Use the subquotient notion of dominance, and compare the images and
+their FP dimensions by EGNO Corollaries 6.3.5–6.3.6, as in Theorem 7.17.4.
+This is the case proved there; §2.4 supplies the general multitensor
+extension as a separate target, rather than attributing it to this proof.
 
-For an indecomposable finite multitensor category E with
-𝟙=⊕_i𝟙_i its decomposition into simple unit summands, define E_ij as the
-full category of objects isomorphic to 𝟙_i⊗X⊗𝟙_j. Prove each E_ii is a
-finite tensor category and each E_ij is a nonzero exact E_ii-E_jj bimodule
-category. Construct the tensor equivalence E_jj^rev≃(E_ii)*_(E_ij), and
-the balanced inverse comparisons E_ij⊠_(E_jj)E_ji≃E_ii and
-E_ji⊠_(E_ii)E_ij≃E_jj. These give the diagonal-component Morita
-witnesses of EGNO Proposition 7.17.5. State unit summands as objects with
-their decomposition maps, not as scalar labels alone.
+For an indecomposable finite multitensor E, construct its simple unit
+summands 𝟙_i with decomposition maps. Prove semisimplicity of End(𝟙),
+orthogonality 𝟙_i⊗𝟙_j=0 for i≠j, and nonvanishing of all blocks E_ij,
+where E_ij consists of objects isomorphic to 𝟙_i⊗X⊗𝟙_j.
+Prove each E_ii is a finite tensor category and each E_ij is a nonzero
+exact E_ii-E_jj bimodule category (EGNO Theorem 4.3.1, Remark 4.3.4).
+Use the faithful exact column module E⊗𝟙_i, compute its dual as E_ii^rev,
+and apply the module 2-equivalence to the column E⊗𝟙_j and its image
+E_ij. Construct E_jj^rev≃(E_ii)*_(E_ij) and the two balanced inverse
+comparisons with E_ji (Proposition 7.17.5). This route does not apply
+the restricted exchange theorem to the diagonal inclusion in E.
 
 *Needs:* §§1.1–1.2, 2.2; FiniteTensorAndExactModuleCategories §§0.1, 0.3,
 0.5, 2.1–2.2, 3.2.
 
-**Checks.** F=id gives the identity dual functor. The regular module
-comparison retains the reversal C*_C≃C^rev. Forgetful Rep_k(G)→Vec_k over
-an algebraically closed characteristic-zero field is dominant but not
-fully faithful for nontrivial G; its dual has the exchanged property.
+**Checks.** F=id gives the identity dual. The regular module retains
+C*_C≃C^rev. Rep_k(G)→Vec_k in characteristic zero is dominant and
+not fully faithful for nontrivial G; its dual has the exchanged property.
+For E=Mat_n(Vec_k) the unit has n summands, every block is Vec_k,
+and each column has tensor dual Vec_k with the stated reversal.
 
+### 2.4 The general multitensor exchange
+
+For the exact pairs of §2.3, without assuming simple units or
+indecomposability over C, prove the two exchange equivalences
+F dominant ⇔ F* fully faithful and F fully faithful ⇔ F* dominant.
+This is the extension asserted in EGNO §7.17 before Definition 7.17.3;
+the target includes its missing argument.
+
+If F is dominant, prove a C-module transformation between D-module
+endofunctors is D-linear: propagate its action square from F(X) to
+each subquotient of F(X), using exactness of the action and module
+functors. This proves full faithfulness of restriction.
+
+For fully faithful F, construct the right adjoint to restriction between
+the finite categories of module endofunctors using their finite algebra
+and bimodule presentations. Prove its counit F*R(T)→T onto each C-module
+endofunctor is epic. Give the proof on unit blocks and internal Homs:
+a fully faithful F identifies the source and target unit summands,
+the induced diagonal tensor functors are fully faithful, and the
+finite projective presentations of action-compatible transformations
+identify the counit image on every off-diagonal module-functor block.
+Prove the block assembly and action compatibility, not only an
+ordinary functor-category induction. This establishes that every
+C-module endofunctor is a quotient of a restricted D-module endofunctor,
+hence dominance of F*. The finite adjoint and epic-counit construction
+are explicit targets of this section.
+
+Apply these two implications to F* and use §2.3's double-dual square
+to obtain their converses. Compare the conclusion with the
+indecomposable tensor case and with the diagonal-component Morita
+equivalences, with no simplicity assumption on a unit hidden in
+an FP-dimension argument.
+
+*Needs:* §2.3; FiniteTensorAndExactModuleCategories §§0.1, 0.3,
+2.1–2.2, 3.1–3.2.
+
+**Check.** The diagonal functor Vec→Vec⊕Vec is dominant and not fully
+faithful. On M=Vec⊕Vec its dual is the fully faithful diagonal-block
+inclusion Vec⊕Vec→Mat₂(Vec), which is not dominant. This tests
+both the nonsimple unit and the C-decomposable module.
 
 ## Layer 3: the braided-centre criterion
 
@@ -297,10 +343,11 @@ FPdim is the general finite-tensor dimension
 nonsemisimple case. Supply the exact-module and diagonal-component
 comparisons required by the duality proof, proving their exactness and
 faithfulness from the finite algebra models and projective-action criterion.
-In particular, restriction of the regular D-module along C⊂D is not assumed
-exact. Establish the algebraic-integrality step on the resulting component
-dimension ratios, and then transport it to the displayed ratio through
-the Morita dimension comparison.
+Use the inclusion C⊠D^rev→D⊠D^rev acting on D, and prove its exactness
+over both categories. The right regular factor supplies projectivity;
+restriction of the regular D-module to C alone is not assumed exact.
+Apply EGNO Corollary 6.2.2 to the resulting surjective tensor functor
+for algebraic integrality, then transport the ratio by Morita dimensions.
 
 For weakly integral C,D deduce that this ratio is a positive integer,
 using rational algebraic integers. For C=Vec_H⊂Vec_G it is [G:H], recovering
@@ -308,7 +355,7 @@ ordinary Lagrange. Include the scalar and unit comparisons of the inclusion;
 an equality of abstract Grothendieck rings is not a subcategory witness.
 
 *Needs:* §§2.3, 3.1 for the Morita dimension comparison;
-FiniteTensorAndExactModuleCategories §§0.1, 0.5, 2.1, 3.2.
+FiniteTensorAndExactModuleCategories §§0.1, 0.4–0.5, 2.1, 3.2.
 
 **Checks.** Vec⊂Fibonacci has ratio (5+√5)/2, an algebraic integer and not
 an integer; general finite tensor categories do not have an integer index.
@@ -374,8 +421,8 @@ module products and Morita/centre comparisons.
 ## References
 
 [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
-Mathematical Surveys and Monographs 205, AMS, 2015, §§7.11–7.12, 7.16,
-8.5 and 8.12, especially Theorems 7.12.11, 7.12.16, 7.17.4, 7.17.6, Proposition 8.7.1
+Mathematical Surveys and Monographs 205, AMS, 2015, §§7.11–7.12, 7.16–7.17,
+8.5, 8.7 and 8.12, especially Theorems 7.12.11, 7.12.16, 7.17.4, 7.17.6, Proposition 8.7.1
 and Theorem 8.12.3.
 
 [DSPS] C. L. Douglas, C. Schommer-Pries and N. Snyder, *The balanced tensor
