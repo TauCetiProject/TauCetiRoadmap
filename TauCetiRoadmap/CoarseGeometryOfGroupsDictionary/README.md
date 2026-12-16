@@ -140,9 +140,10 @@ are quasi-isometric if there is a quasi-isometry `X → Y` (DK18, Definitions 8.
 API, proved here:
 
 - *The two forms.* An `(L, C)`-quasi-isometry is an `(L, 3C)`-quasi-isometric embedding with
-  `C`-dense image: `d(x, x′) ≤ 2C + d(f̄ f x, f̄ f x′) ≤ L·d(f x, f x′) + 3C`. Conversely, an
-  `(L, C)`-quasi-isometric embedding with `D`-dense image is an `(L, L(2D + C))`-quasi-isometry,
-  with coarse inverse any choice of `f̄(y)` such that `d(f(f̄ y), y) ≤ D`.
+  `C`-dense image: `d(x, x′) ≤ 2C + d(f̄ f x, f̄ f x′) ≤ L·d(f x, f x′) + 3C`. Conversely, for
+  `D ≥ 0`, an `(L, C)`-quasi-isometric embedding with `D`-dense image is an
+  `(L, L(2D + C))`-quasi-isometry, with coarse inverse any choice of `f̄(y)` such that
+  `d(f(f̄ y), y) ≤ D`.
 - *Composition and closeness.* If `f, g : S → X` are `C`-close and `φ : X → Y` is
   `(L, A)`-coarse Lipschitz, then `φ ∘ f` and `φ ∘ g` are `(LC + A)`-close (DK18, Exercise
   8.11(5)). Composites of coarse Lipschitz maps, of quasi-isometric embeddings and of
@@ -379,17 +380,19 @@ DK18 phrases coboundedness with a ball `B(x, D)`). If `X` carries a CW structure
 (`Topology.RelCWComplex.openCell`) onto an open cell. Since the open cells partition `X` and `g⁻¹`
 has the same property, `G` then permutes the open cells, and its *orbits of cells* are the orbits
 of this permutation. *Needs:* Mathlib `MulAction.orbitRel.Quotient`, `IsCompact`,
-`Bornology.IsBounded`, `ContinuousConstSMul`, `Topology.CWComplex`,
+`Bornology.IsBounded`, `ContinuousConstSMul`, `WeaklyLocallyCompactSpace`, `Topology.CWComplex`,
 `Topology.RelCWComplex.openCell`, `Topology.RelCWComplex.isCompact_closedCell`,
 `Topology.CWComplex.iUnion_openCell_eq_complex`,
 `Topology.CWComplex.cellFrontier_subset_finite_openCell`, `Topology.CWComplex.closed`.
 
 API, proved here:
 
-- Cocompact actions are quotient-cocompact. Conversely, if `X` is locally compact and `G` acts by
+- Cocompact actions are quotient-cocompact. Conversely, if every point of `X` has a compact
+  neighbourhood (Mathlib `WeaklyLocallyCompactSpace`; `X` need not be Hausdorff) and `G` acts by
   homeomorphisms, then quotient-cocompact actions are cocompact (DK18, Exercise 5.39 and Lemma
-  5.40). The quotient map is open (Mathlib `isOpenMap_quotient_mk'_mul`), so the images of
-  relatively compact open sets cover the compact quotient, and finitely many of them do.
+  5.40). The quotient map is open (Mathlib `isOpenMap_quotient_mk'_mul`), so the images of the
+  interiors of compact neighbourhoods cover the compact quotient, finitely many of them do, and
+  the union `K` of those finitely many compact neighbourhoods has `G · K = X`.
 - If a `G`-invariant family of compact sets covers `X` and has finitely many `G`-orbits, the
   action is cocompact.
 - *Cellular actions.* A cellular action with finitely many orbits of cells is cocompact: the union
@@ -1124,12 +1127,13 @@ coned-off Cayley graphs.
 ### 7.1 Propagation and uniformly locally finite spaces
 
 Let `X` be a metric space, `H` a complex Hilbert space and `ℓ²(X; H)` Mathlib's
-`lp (fun _ : X => H) 2`. For `A ⊆ X`, `χ_A` is multiplication by the indicator of `A`. A bounded
-operator `T` has *propagation at most `R`* if `T_yx = 0` (Conventions) whenever `d(x, y) > R`. Its
-propagation `prop T ∈ [0, ∞]` is `sup {d(x, y) : T_yx ≠ 0}`, which is the least such `R`, and `T`
-has *finite propagation* when `prop T < ∞` (SpW13, Definitions 1.3 and 2.1). `X` is *uniformly
-locally finite* if for every `R ≥ 0` there is `N` such that every closed ball of radius `R` has at
-most `N` points (MV25, Definition 2.1; SpW13, Definition 1.2, calls this bounded geometry).
+`lp (fun _ : X => H) 2`. For `A ⊆ X`, `χ_A` is multiplication by the indicator of `A`. For
+`R ≥ 0`, a bounded operator `T` has *propagation at most `R`* if `T_yx = 0` (Conventions) whenever
+`d(x, y) > R`. Its propagation `prop T ∈ [0, ∞]` is `sup {d(x, y) : T_yx ≠ 0}`, which is the least
+such `R`, and `T` has *finite propagation* when `prop T < ∞` (SpW13, Definitions 1.3 and 2.1). `X`
+is *uniformly locally finite* if for every `R ≥ 0` there is `N` such that every closed ball of
+radius `R` has at most `N` points (MV25, Definition 2.1; SpW13, Definition 1.2, calls this bounded
+geometry).
 *Needs:* Mathlib `lp`, `lp.single`, `lp.instInnerProductSpace`, `ContinuousLinearMap.adjoint`,
 `Set.indicator`.
 
@@ -1139,10 +1143,11 @@ balls are infinite.
 
 API, proved here:
 
-- *Set form.* `T` has propagation at most `R` if and only if `χ_B T χ_A = 0` whenever every point
-  of `A` is at distance more than `R` from every point of `B`. Equivalently, `T` maps vectors
-  supported in `A` to vectors supported in the closed `R`-neighbourhood of `A`. Route: expand a
-  vector supported in `A` as an `ℓ²`-convergent sum of `lp.single` terms and use continuity of `T`.
+- *Set form.* For `R ≥ 0`, `T` has propagation at most `R` if and only if `χ_B T χ_A = 0` whenever
+  every point of `A` is at distance more than `R` from every point of `B`. Equivalently, `T` maps
+  vectors supported in `A` to vectors supported in the closed `R`-neighbourhood of `A`. Route:
+  expand a vector supported in `A` as an `ℓ²`-convergent sum of `lp.single` terms and use
+  continuity of `T`.
 - `prop(T*) = prop T`, `prop(T + S) ≤ max(prop T, prop S)`, `prop(λT) ≤ prop T` and
   `prop(TS) ≤ prop T + prop S`, by the support form. Multiplication operators have propagation
   `0`. Operators of finite propagation form a `*`-subalgebra.
