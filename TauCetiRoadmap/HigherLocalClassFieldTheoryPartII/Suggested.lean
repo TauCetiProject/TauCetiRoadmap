@@ -18,9 +18,10 @@ characteristic `p` (§1.4), with `IsHigherLocalField` from HigherLocalClassField
 
 The remaining headlines are README targets and are not stated here. Kato's groups away from the
 characteristic are Galois cohomology of the finite Tate twists `ℤ/m(j)`, which have no carrier at
-the pins. The products `{w, a}`, the reciprocity map, the isomorphism theorem and the existence
-theorem are statements about Milnor K-groups (K2SymbolsBrauer §5.4), which have no declaration at
-the pins either. Kato's openness needs the categories `F_n` of Layer 3.
+the pins. Milnor K-groups are at the pins (`TauCeti.MilnorK`, with its graded pieces, symbols,
+residues and the Bass–Tate sequence), but the reciprocity map, the isomorphism theorem and the
+existence theorem also need Kato's norm `N_{L/F}` (K2SymbolsBrauer §10.24) and the groups `H^q`
+away from `p`, which are not. Kato's openness needs the categories `F_n` of Layer 3.
 -/
 
 @[expose] public section
@@ -62,8 +63,9 @@ abbrev KatoHp : Type :=
   KatoPre p i r k ⧸ katoRel p i r k
 
 /-- README §0.3: in degree one, Artin–Schreier–Witt theory identifies
-`H^1_{p^i}(k) = W_i(k)/(F − 1)` with the continuous characters `G_k → ℤ/p^i`. -/
-theorem katoHp_zero_equiv :
+`H^1_{p^i}(k) = W_i(k)/(F − 1)` with the continuous characters `G_k → ℤ/p^i`. Only the existence
+of an isomorphism is stated; the README fixes it as the Artin–Schreier–Witt map. -/
+theorem nonempty_katoHp_zero_equiv :
     Nonempty (KatoHp p i 0 k ≃+
       Additive (ContinuousMonoidHom (Field.absoluteGaloisGroup k)
         (Multiplicative (ZMod (p ^ i))))) :=
@@ -76,8 +78,9 @@ theorem katoHp_subsingleton_of_rank_lt {d : ℕ} (hd : Module.rank k (Ω[k⁄ℤ
   sorry
 
 /-- README §1.4, characteristic `p`: for an `n`-dimensional local field `F` of characteristic `p`,
-`H^{n+1}_{p^i}(F) ≅ ℤ/p^i`. The README pins the isomorphism by the residue normalization. -/
-theorem katoHp_top_equiv {F : Type} [Field F] [ValuativeRel F] [CharP F p] {n : ℕ}
+`H^{n+1}_{p^i}(F) ≅ ℤ/p^i`. Only the existence of an isomorphism is stated; the README pins it
+by the residue normalization. -/
+theorem nonempty_katoHp_top_equiv {F : Type} [Field F] [ValuativeRel F] [CharP F p] {n : ℕ}
     (h : IsHigherLocalField n F) : Nonempty (KatoHp p i n F ≃+ ZMod (p ^ i)) :=
   sorry
 
