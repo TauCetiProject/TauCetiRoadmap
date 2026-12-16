@@ -50,14 +50,16 @@ identifies, up to signs, the classical complexes of `A` with coefficients in `A`
 there, `A` being placed in degree zero. For an algebra flat over `k`, the classical Hochschild
 homology agrees with the derived one of KTheoryFiniteLocalFields, by a comparison from
 RefinedTraceMethods. The smooth case is reduced to the polynomial one by étale localisation, with
-the étale base change of Hochschild homology from RefinedTraceMethods. No other roadmap builds on
-this one; those that use Hochschild theory build on DGAInfinity directly, and the comparison lets
-them read their statements on the classical complexes.
+the étale base change of Hochschild homology from RefinedTraceMethods. ArithmeticNicholsRigidity
+builds on its arithmetic scalar-coefficient targets in Layer 10; other roadmaps that use
+Hochschild theory build on DGAInfinity directly, and the comparison lets them read their
+statements on the classical complexes.
 
 The first two layers build the complexes and normalise them; the next three treat the low
 degrees, `Ext` and `Tor`, and the cup product. Layer 6 makes the comparisons above, Layer 7 builds
 polyvector fields and the HKR maps, Layer 8 treats polynomial rings, and Layer 9 proves the HKR
-theorems for smooth algebras. The next section describes each layer.
+theorems for smooth algebras. Layer 10 adds arithmetic scalar-coefficient base change and
+minimal-relation duality, independently of the smooth HKR targets. The next section describes each layer.
 
 ## How to read the build
 
@@ -1973,9 +1975,36 @@ differentials and exterior algebras under étale base change, and the local crit
 bijectivity (§9.1); Tau Ceti's bijectivity of the Kronecker map and projectivity of exterior powers
 (§9.2, through §7.2).
 
+## Layer 10: Arithmetic cohomology of finite augmented algebras
+
+### 10.1 Tensor universal coefficients over a discrete valuation ring
+
+For a cochain complex C of finite projective modules over a discrete valuation ring D and a field extension k of its residue field κ, construct the natural exact sequence
+`0 → Hⁿ(C) ⊗_D k → Hⁿ(C ⊗_D k) → Tor₁ᴰ(Hⁿ⁺¹(C),k) → 0`.
+Construct the first and connecting maps, prove exactness by the short exact sequence of complexes for a uniformizer followed by flat extension κ→k, and identify the final term with uniformizer torsion tensored from κ. Prove naturality in chain maps and compatibility with internal direct-sum gradings and commuting cochain projectors. Do not assume Hⁿ(C) is projective or that the sequence splits canonically. For a finite projective augmented D-algebra, apply this to the normalized scalar-coefficient cochains of §2.2, with their termwise base-change comparison.
+
+*Needs:* §§1.2, 2.2; Mathlib discrete valuation rings, projective modules, homological complexes, long exact cohomology sequences, tensor products and `CategoryTheory.Tor`.
+
+**Check.** For the free complex D→D with differential multiplication by a uniformizer in degrees n,n+1, Hⁿ=0 and Hⁿ⁺¹=κ, but the reduced differential is zero and Hⁿ(C⊗κ)=κ. This is the Tor₁ term, not a base-change isomorphism.
+
+### 10.2 Finite graded augmented models and torsion support
+
+For a connected nonnegatively graded augmented algebra B over a Dedekind domain A, finite projective as an A-module and generated in degree one, construct its normalized scalar-coefficient cochains with internal degree equal to total input degree. Prove their terms in each cochain/internal degree are finite projective and their cohomology is finitely generated. At a nonzero prime localization D prove HH²_D(B_D,D) is torsion-free: multiplication onto each positive graded piece splits over D, so the image of d¹ is a direct summand of degree-two cochains. Carry §10.1 to these localizations, and prove the torsion of any finite sum of cohomology components has support at finitely many nonzero prime ideals. For A a localization of the ring of integers of a number field, prove the corresponding residue characteristics form a finite set. Preserve compatible internal gradings and finite-order cochain projectors; do not equate nonzero HH³ torsion with existence of a deformation.
+
+*Needs:* §§1.2, 2.2, 10.1; Mathlib graded algebras, finite projective modules, Dedekind domains, localization, number-field integers and finitely generated torsion modules.
+
+### 10.3 Minimal relations and scalar second cohomology
+
+For a connected graded algebra B=T(V)/J over a field k, with finite-dimensional V and J concentrated in tensor degrees at least two, construct the natural isomorphism
+`HH²(B,k)_n ≅ (J/(T₊J+JT₊))_n*`
+for every n≥2, using scalar coefficients via the augmentation. Construct the resolution segment `0 → Z → B⊗V → B₊ → 0`, identify `Z≅J/JT₊` by splitting tensor words at the last letter, and use dimension shifting and the normalized bar resolution. Prove compatibility with graded algebra maps induced by the presentation, linear group actions and any additional multiplicative group grading, with the contragredient grading and reversed tensor-factor convention on duals. For finite-dimensional B, assemble the internal components. This is cohomology with coefficients k, not HH²(B,B), and does not assert that all classes integrate to Hopf deformations.
+
+*Needs:* §§1.2, 2.2, 4.2–4.4; Mathlib tensor algebras, augmentation ideals, graded quotients, dual modules, projective resolutions and `CategoryTheory.Tor`.
+
 ## Downstream consumers
 
-No other roadmap imports this one. The roadmaps that use Hochschild theory import DGAInfinity
+ArithmeticNicholsRigidity consumes §§1.2, 2.2, 4.4 and 10.1–10.3 for normalized scalar cochains,
+minimal relations and arithmetic base change. Other roadmaps that use Hochschild theory import DGAInfinity
 Layer 8 directly: KTheoryFiniteLocalFields §4.0 and
 RefinedTraceMethods §§1.9–1.10 (homological HKR and cyclic theory), LanglandsParameterStacks
 §1.17 (the Hochschild action on self-Ext), ZigzagPreprojective Layer 7 (bigraded Hochschild
@@ -2679,6 +2708,8 @@ canonical map, and the determinant map is identified as `n!` times it.
   in `k → A`, and `ε₁` an isomorphism inverse to `a₀ ⊗ a₁ ↦ a₀ da₁`.
 
 ## References
+
+- Rongchuan Xiong, [Pre-Nichols algebras and generation of pointed Hopf algebras in positive characteristic](https://arxiv.org/abs/2610.25242v1), §3, original TeX `prop:relation-module`, `prop:base-change` and `eq:UCT`, for the arithmetic scalar-coefficient targets of Layer 10.
 
 A locator `line N` counts the lines of the plain-text layout (as produced by `pdftotext -layout`) of
 the PDF named in the entry: the American Mathematical Society's PDF of the article for HKR62, and
