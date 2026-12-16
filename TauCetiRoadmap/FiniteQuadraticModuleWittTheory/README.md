@@ -7,7 +7,10 @@ and the prime-primary classification. Compare this arithmetic group with
 metric groups over an algebraically closed characteristic-zero field.
 BraidedFusionWittAndCores owns the subsequent map to the categorical Witt
 group and Ising computations. This is the successor explicitly named by
-IntegralLattices, not another lattice or quadratic-module classification.
+IntegralLattices, which supplies the native quadratic-module vocabulary.
+Layer 0 constructs anisotropic representatives; Layer 1 constructs the
+quotient and its Gauss invariant; Layer 2 classifies its prime components
+and compares additive forms with multiplicative metric groups.
 
 ## Conventions
 
@@ -42,9 +45,11 @@ Keep the chosen comparison maps; they are not asserted to obey a canonical
 three-choice cocycle identity. Construct the iterated-reduction comparison
 for nested isotropic subgroups, using the native quotient maps.
 
-*Needs:* the native quadratic, orthogonal-quotient and finite-group APIs
-listed below. IntegralLattices 1G/1H identifies the same carriers and
-conventions; no lattice-classification milestone is a prerequisite.
+IntegralLattices 1G/1H identifies the same carriers and conventions.
+The construction uses the implemented quadratic-module APIs directly.
+
+*Needs:* Tau Ceti finite quadratic modules, orthogonal quotients and
+finite-group APIs; Mathlib finite subgroups.
 
 **Checks.** The diagonal subgroup of A⊕(−A) is quadratic Lagrangian.
 For q(x)=x²/4 on ℤ/2, the nonzero element is not isotropic. For two copies,
@@ -130,7 +135,7 @@ prime-primary groups and generators.
 
 *Needs:* §§0.1, 1.1–1.2; native `primaryDecomposition`, dyadic/odd-cyclic
 forms, quadratic classification and Gauss sums; Mathlib finite direct sums,
-`ZMod`, primes and quadratic residues. The Witt-level relations are new.
+`ZMod`, primes and quadratic residues.
 
 **Checks.** The class a has order 8 and sign 1. The class b−a has sign 0
 and is nonzero: its representative has order 8, which is not a square.
@@ -182,7 +187,9 @@ owns the pointed braided categories and their metric-group comparison.
 This roadmap does not consume either categorical roadmap, so the
 arithmetic-to-categorical dependency has one direction.
 
-## Exact native suppliers
+## Exact supplier contracts
+
+### From the Tau Ceti finite quadratic-module library
 
 At the existing Tau Ceti dependency pin
 `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`, use:
