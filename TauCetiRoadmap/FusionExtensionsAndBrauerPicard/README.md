@@ -116,7 +116,7 @@ full faithfulness of the categorical transport on equivalences, not
 merely the assertion that equal centres imply existence of some Morita
 witness. Prove the equivalence of the associated categorical 1-group
 truncations and its identification of the Z_inv coefficient action. *Needs:* Layer 0 and
-TensorMoritaAndCentres Layer 3; [ENO] Theorems 1.1 and 5.2.
+TensorMoritaAndCentres §§3.1–3.3; [ENO] Theorems 1.1 and 5.2.
 
 ### 1.2 Pointed metric coordinates and Lagrangian correspondences
 
@@ -302,7 +302,10 @@ are not required to discharge the algebraic targets.
 
 Use §§0.1–0.2, 2.1 for mixed balanced bimodule products,
 §§1.1–1.2, 2.2 for inverse witnesses and the module 2-equivalence,
-and §§3.1–3.2 for braided centre transport. The stronger
+§1.3 for the two induction functors of a braided action on a nonzero exact
+module and their left/right action comparison,
+and §§3.1–3.3 for braided centre transport. Their equivalence for invertible
+modules is proved in §0.3 here. The stronger
 categorical 1-group truncation/full-faithfulness argument for 1.1 is a target
 here; do not infer it solely from existence of a Morita witness with given centres.
 
