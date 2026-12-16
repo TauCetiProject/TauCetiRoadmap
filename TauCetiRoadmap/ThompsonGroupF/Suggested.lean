@@ -57,11 +57,11 @@ theorem isFinitelyPresented : Group.IsFinitelyPresented ThompsonF := by
 
 /-- The abelianization of `F` is `ℤ × ℤ` (§4.1). -/
 theorem nonempty_abelianization_mulEquiv :
-    Nonempty (Abelianization ThompsonF ≃* Multiplicative (ℤ × ℤ)) := by
+    Nonempty (Group.Abelianization ThompsonF ≃* Multiplicative (ℤ × ℤ)) := by
   sorry
 
 /-- `F` is torsion-free (§4.3). -/
-theorem isTorsionFree : Monoid.IsTorsionFree ThompsonF := by
+theorem isTorsionFree : IsMulTorsionFree ThompsonF := by
   sorry
 
 /-- `F` contains free abelian groups of every finite rank (§4.3). -/
