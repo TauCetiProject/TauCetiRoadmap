@@ -280,7 +280,7 @@ Prove every adapter commutes with determinant insertion, tensor
 padding and the reconstruction equivalence.
 
 *Needs:* §§1.2–1.3, 2.1–2.4, 3.1–3.2;
-SUTypeUnitaryReconstruction §§0.2, 2.1;
+TauCetiRoadmap.SUTypeUnitaryReconstruction §§0.2, 2.1;
 Mathlib algebra and monoidal equivalences.
 
 ### 4.2 The unitary specialization and compact realizations
@@ -295,7 +295,7 @@ construction to every complex parameter. The full unitary classification
 and realization remain owned by the cited roadmap; this section
 proves compatibility of the two reconstructions.
 
-*Needs:* §§3.1–3.3, 4.1; SUTypeUnitaryReconstruction §§2.1–2.2, 3.1, 4.1;
+*Needs:* §§3.1–3.3, 4.1; TauCetiRoadmap.SUTypeUnitaryReconstruction §§2.1–2.2, 3.1, 4.1;
 Mathlib monoidal natural isomorphisms and group cochains.
 
 ### 4.3 Marking changes and functorial invariant API
