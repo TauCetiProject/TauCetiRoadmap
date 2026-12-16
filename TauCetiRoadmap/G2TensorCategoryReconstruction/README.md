@@ -1,20 +1,29 @@
 # Reconstruction of G₂ tensor categories
 
-Construct and classify semisimple ℂ-linear ribbon categories with the
-marked G₂ representation ring or its finite quantum fusion rings.
-Build native path representations, their compatible endomorphism
-algebras and full tensor functors. Include the small levels
-k=−2,−1,0,3,6 explicitly; the four-object level includes equal-factor
-Fibonacci products and therefore does not satisfy blanket braid
-surjectivity.
+**Summary.** A non-symmetric split semisimple complex ribbon category
+with the marked G₂ representation ring is reconstructed as the native
+generic quantum category, with squared quantum parameter not a root of
+unity. For the finite quantum fusion rings at positive level other than
+three and six, the reconstruction gives the corresponding negligible
+tilting quotient. This roadmap constructs the native path representations,
+compatible endomorphism algebras and full tensor functors that establish
+these comparisons. It also classifies the small levels k=−2,−1,0,3,6
+explicitly. The four-object level includes equal-factor Fibonacci products
+and therefore does not satisfy blanket braid surjectivity.
 
 The main suppliers are QuantumGroupsAtRootsOfUnity for actual generic
 and finite quantum categories; CubicBraidAlgebrasAndPathRigidity for
 cubic quotients, exceptional B₄ modules and AB₂ matrix rigidity;
-SpidersAndWebs and G2PolynomialRecognitionAndDeformations for graph
+SpidersAndWebs for graph
 presentations; BraidedFusionAndModularData for centralizers and product
 decomposition; and PivotalSpherical for norms and Deligne products.
 Each comparison uses their native objects and maps.
+
+Layer 0 constructs based rings and coherent power/Karoubi models;
+Layer 1 constructs quantum categories and channel data. Layer 2 proves
+braid/path rigidity, Layer 3 reconstructs the generic and regular finite
+families, Layer 4 constructs all exceptional levels, and Layer 5 gives
+the graph comparisons and ordinary, braided and ribbon marking criteria.
 
 ## Conventions
 
