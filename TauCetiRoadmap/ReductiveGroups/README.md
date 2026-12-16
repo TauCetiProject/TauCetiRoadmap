@@ -395,14 +395,13 @@ prove them equivalent** rather than committing.
   `PseudoReductive/Basic.lean` defines `TauCeti.pseudoReductiveCommHopfAlgProperty` (smooth,
   geometrically connected, with trivial `k`-unipotent radical) over every field and proves
   `TauCeti.reductiveCommHopfAlgProperty.pseudoReductive` (reductive implies pseudo-reductive),
-  `TauCeti.pseudoReductiveCommHopfAlgProperty_iff_reductive` (equality over an algebraically
-  closed field), `TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`
+  `TauCeti.pseudoReductiveCommHopfAlgProperty_iff_reductive` (equality over a perfect
+  field), `TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`
   (for smooth geometrically connected `G` over any field, `G/R_(u,k)(G)` is pseudo-reductive),
-  `TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical` (over an
-  algebraically closed field the same quotient is reductive) and
+  `TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical` (over a
+  perfect field the same quotient is reductive) and
   `TauCeti.AdditiveGroup.not_pseudoReductiveCommHopfAlgProperty_coordinateHopfAlgebra` (`𝔾_a` is
-  not pseudo-reductive). Its module states that equality of the two notions over perfect fields
-  is not proved there. `Solvable/LinearlyReductive.lean` proves
+  not pseudo-reductive). `Solvable/LinearlyReductive.lean` proves
   `TauCeti.linearlyReductiveCommHopfAlgProperty_iff_torus_of_isSolvable`: over an algebraically
   closed field, in every characteristic, a reduced connected group of finite type with solvable
   rational points is linearly reductive exactly when it is a torus;
@@ -658,6 +657,13 @@ prove them equivalent** rather than committing.
   (`TauCeti/Topology/Homotopy/SerreFibration/FiberBundle.lean`) makes the projection of every
   fibre bundle a Serre fibration, with no paracompactness hypothesis; the connecting maps and
   exactness of the homotopy sequence are not part of it.
+- **Balanced products.** `TauCeti.BalancedProduct`
+  (`TauCeti/Topology/Covering/BalancedProduct/Basic.lean`) is, for a group `H` acting on the
+  left on `E` and on `A`, the quotient of `E × A` by the orbits of the diagonal action of `H`
+  (Mathlib's `MulAction.orbitRel`), and
+  `TauCeti.BalancedProduct.mk_eq_mk_iff` (same file) says that the classes of `(e, a)` and
+  `(e′, a′)` agree exactly when `h·e′ = e` and `h·a′ = a` for some `h ∈ H`. Layer 7d takes its
+  fiber products `X ×_H Y` of bisets from it, with `H` acting on `X` by `x ↦ x·h⁻¹`.
 
 ### Native unipotent radical
 
@@ -2500,6 +2506,17 @@ the pairing.
   torus and that `G_u` commutes with extension of `k` (Milne, Theorem 16.33(a)–(c),
   pp. 335–336), by the base-change comparison of the next item, since a torus over `k` is a
   group that becomes a split torus over `k̄`.
+  *In Tau Ceti:*
+  `TauCeti.geometricallySolvablePointsCommHopfAlgProperty.iff_exists_derivedSeriesDefiningIdeal_eq_augmentation`
+  (the derived-series criterion, for reduced `G` of finite type over an algebraically closed
+  field), `TauCeti.FiniteTypeCommHopfAlgCat.isIso_productMapOfNormal_unipotentRadical_of_torus`
+  (`G = G_u ⋊ T` over `k̄` for reduced connected `G` and a torus `T` whose Lie algebra is at least
+  as large as that of `G/G_u`; not the conjugacy of subgroups of multiplicative type),
+  `TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical_of_perfectField` and
+  `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_perfectField`
+  (the perfect-field case, `G_u` commuting with every extension of `k`), the latter through
+  `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_torus`
+  (over any field, `G_u` of a smooth `G` commutes with every extension once `G/G_u` is a torus).
   *Needs:* the unipotent theory above; the pinned Lie–Kolchin theorem and torus quotient;
   Layer 4's tori; Layer 3's quotients; for the perfect-field case, the next item.
 - **Radical descent and quotient comparison.** For a smooth connected G over any field k,
@@ -2513,15 +2530,22 @@ the pairing.
   change holds (`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_baseChange_le`).
   For a smooth connected G over a perfect field k, compare the native k-unipotent radical with
   the geometric radical: the base change of its closed inclusion to k̄ identifies with the
-  native radical inclusion of G over k̄. Over k̄ the represented quotient G/R_u(G)
-  is reductive and over every field the quotient by the k-radical is pseudo-reductive,
-  both pinned (`TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical`,
-  `TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`). Prove that
+  native radical inclusion of G over k̄. Over every field the quotient by the k-radical is
+  pseudo-reductive, pinned
+  (`TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`). Prove that
   over a perfect field k the quotient G/R_u(G) is reductive, by base change of the right
   coinvariants to k̄ and the radical comparison, and that this quotient identification commutes
   with arbitrary extension of k (Milne, Remark 17.94(a), p. 382, and
   Propositions 19.9 and 19.11, pp. 399–400). Over an imperfect field the radical of G over k̄ need not descend;
   Layer 9D treats the native k-radical and the pseudo-reductive distinction.
+  *In Tau Ceti:* `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal`
+  and, for the closed subgroup schemes,
+  `TauCeti.FiniteTypeCommHopfAlgCat.mapIso_baseChange_quotientClosedSubgroup_unipotentRadicalDefiningIdeal`
+  (the radical commutes with separable algebraic extensions, so with `k̄/k` when `k` is perfect),
+  `TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical` (over a perfect field
+  `G/R_u(G)` is reductive) and
+  `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalCoinvariantsBaseChangeIso` (the quotient
+  identification, along separable algebraic extensions only).
   *Needs:* the native radical and its maximality; the pinned quotient theorems; the unipotent
   theory above; Layer 3's normal quotients; Layer 0's base-change comparisons.
 
@@ -2662,7 +2686,7 @@ that `G/R(G)`, with its represented quotient map, is semisimple (Milne, Proposit
 `TauCeti.FiniteTypeCommHopfAlgCat.semisimple_coinvariants_solvableRadical`, as Layer 5 does for
 `R_u`. Prove that over a perfect field the radical is `(Z(G)_red)°`, and over an arbitrary
 field the descent of the geometric central torus. Prove that descent, rather than assuming
-reduction over an imperfect field commutes with base change (Milne, §19.a, p. 400, and
+reduction over an imperfect field commutes with base change (Milne, §19.b, p. 400, and
 Corollary 17.62(b)–(c), pp. 372–373). Prove that `G = R(G)·G_der`, the multiplication map
 `R(G) × G_der → G` being a central isogeny, and that `Z(G)` is of multiplicative
 type (Conrad, Reductive Group Schemes, Theorem 3.3.4, p. 98, over a field).
@@ -3715,6 +3739,15 @@ at `p∈Λˣ`; prove that composition of these functors corresponds to tensoring
 bimodules by associativity. The composite bimodule for
 `*R^G_{L⊂P} ∘ R^G_{M⊂Q}` is `Λ[U^F\G^F/V^F]`, with left `L^F` and right `M^F` actions.
 
+A biset for groups `G` and `H`, or `(G, H)`-biset, is a set `X` with a left action of `G` and a
+right action of `H` that commute, Mathlib's `MulAction G X` and `MulAction Hᵐᵒᵖ X` with
+`SMulCommClass G Hᵐᵒᵖ X`. For a `(G, H)`-biset `X` and an `(H, K)`-biset `Y`, the fiber product
+`X ×_H Y` is Tau Ceti's balanced product `TauCeti.BalancedProduct H X Y`, the quotient of `X × Y`
+by the orbits of the action `h ⋆ (x, y) = (x·h⁻¹, h·y)` of `H`, where `H` acts on a type synonym
+of `X` by `h ⋆ x = x·h⁻¹` (the right action composed with Mathlib's `MulEquiv.inv'`, through
+`MulAction.compHom`) and on `Y` by its left action; it identifies `(x·h, y)` with `(x, h·y)`
+(`TauCeti.BalancedProduct.mk_eq_mk_iff`), and `G` acts on it through `X` and `K` through `Y`.
+
 For each `x∈S(L,M)^F`, prove the source piece bijection, with exact map and actions:
 
     L^F/(L∩xVx⁻¹)^F ×_{(L∩xMx⁻¹)^F}
@@ -3740,7 +3773,9 @@ isomorphism
 where `[x]` ranges over `L^F\S(L,M)^F/M^F`. The intermediate functors use the finite-point
 parabolic, Levi, and unipotent-radical intersections from Layer 7b. Prove naturality and
 compatibility with the pinned conjugation convention. This supplies parabolic Mackey from explicit bisets.
-(Dudas–Michel, Theorem 9.6, p. 37, and Lemmas 9.9–9.11, pp. 38–39.) *Needs:* Layers 7a–7c.
+(Dudas–Michel, Theorem 9.6, p. 37, and Lemmas 9.9–9.11, pp. 38–39.) *Needs:* Layers 7a–7c;
+Tau Ceti's `TauCeti.BalancedProduct` and `TauCeti.BalancedProduct.mk_eq_mk_iff`; Mathlib's
+`MulAction`, `MulOpposite`, `SMulCommClass`, `MulAction.compHom` and `MulEquiv.inv'`.
 
 ### Examples
 
@@ -3769,7 +3804,7 @@ compatibility with the pinned conjugation convention. This supplies parabolic Ma
 
 ### Dependencies
 
-Layers 7a–7c; Dudas–Michel §9.
+Layers 7a–7c; Dudas–Michel §9; Mathlib's group actions and Tau Ceti's balanced product.
 
 ## Layer 7e: common-Levi independence
 
@@ -5770,8 +5805,7 @@ For any field k, the basic theory
 is pinned and consumed (supplier contracts): the native k-unipotent radical with its
 isomorphism transport, the predicate `TauCeti.pseudoReductiveCommHopfAlgProperty` (smooth,
 geometrically connected, trivial k-unipotent radical), reductive implies pseudo-reductive
-(`TauCeti.reductiveCommHopfAlgProperty.pseudoReductive`), equality over an algebraically closed
-field (`TauCeti.pseudoReductiveCommHopfAlgProperty_iff_reductive`), pseudo-reductivity of the
+(`TauCeti.reductiveCommHopfAlgProperty.pseudoReductive`), pseudo-reductivity of the
 represented quotient `G/R_(u,k)(G)` of a smooth geometrically connected `G`
 (`TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`), and the
 failure for `𝔾_a`. Prove equality of the two notions over perfect fields, by Galois descent of
@@ -5783,6 +5817,13 @@ pseudo-reductivity survives arbitrary inseparable extension: for an inseparable 
 K/k prove only that `R_(u,k)(G)_K` is contained in the K-unipotent radical of `G_K`.
 Identify the radical after algebraic closure and the obstruction to descending it. Keep the
 schematic center without an unproved smoothness assertion.
+
+*In Tau Ceti:* `TauCeti.pseudoReductiveCommHopfAlgProperty_iff_reductive` (equality over a
+perfect field), `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal`
+and `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalBaseChangeIso` (the k-unipotent radical
+and its base-change isomorphism, along every separable algebraic extension),
+`TauCeti.pseudoReductiveCommHopfAlgProperty.baseChange_iff` (pseudo-reductivity is preserved
+and reflected by every separable algebraic extension).
 
 For every nontrivial finite purely inseparable extension K/k, take `Res_(K/k) 𝔾_m` to be the
 pinned Weil restriction of the multiplicative group, with points
