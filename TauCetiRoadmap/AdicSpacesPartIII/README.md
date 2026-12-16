@@ -8311,49 +8311,60 @@ Mathlib `IsNoetherianRing`, `IsAdicComplete`, `MaximalSpectrum`.
 an adic ring of finite ideal type (Tau Ceti `TauCeti.IsAdicRing`) with a finitely generated ideal
 of definition `I`, with no noetherian hypothesis and no base ring. Then `(A, A)` is a complete
 Huber pair, `A` being its own ring of definition, and `|a(x)| ≤ 1` for every point `x` of
-`Spa(A, A)` and every `a ∈ A`. For such `x` put `sp(x) = {a ∈ A : |a(x)| < 1}`, and for an open
-prime `𝔭` of `A` let `ι(𝔭)` be the trivial valuation with support `𝔭`. Prove:
+`Spa(A, A)` and every `a ∈ A`. The specialization `sp : Spa(A, A) → Spf A` and its section `ι` are
+those of the pinned Tau Ceti, which constructs them for every commutative ring with a topology.
+For an open prime `𝔭` of `A`, `ι(𝔭)` is the trivial valuation with support `𝔭`, and `ι` is a
+homeomorphism of `Spf A` (*formal-spectrum*) onto the subspace of points with trivial value group
+(`TauCeti.ValuationSpectrum.spaTrivialHomeomorph`, onto `TauCeti.ValuationSpectrum.spaTrivial`).
+The map `sp` is Tau Ceti's retraction of `Spa(A, A)` onto that subspace
+(`TauCeti.ValuationSpectrum.spaTrivialRetraction`) followed by the inverse of `ι`: `sp(x)` is the
+open prime `{a ∈ A : |a(x)| < 1}` (`TauCeti.ValuationSpectrum.mem_supp_spaTrivialRetraction_iff`),
+`sp(ι(𝔭)) = 𝔭` (`TauCeti.ValuationSpectrum.spaTrivialRetraction_coe`), and `sp` is continuous
+(`TauCeti.ValuationSpectrum.continuous_spaTrivialRetraction`), the preimage of `D(g)` for `g ∈ A`
+being the rational subset `R(1/g) = {x : |1| ≤ |g(x)| ≠ 0}`, which is `{|g| = 1}`
+(`TauCeti.ValuationSpectrum.mem_rationalSubset_singleton_one_iff`). The prime `sp(x)` is also the
+one that Tau Ceti's specialization map `TauCeti.ValuationSpectrum.specialization` of the pair
+`(A, A)` assigns to `x`, and its naturality `TauCeti.ValuationSpectrum.specialization_spaComap`
+makes `sp` commute with the maps `Spa(A, A) → Spa(B, B)` and `Spf A → Spf B` induced by a
+continuous homomorphism `φ : B → A`. Prove:
 
-(i) `sp(x)` is an open prime ideal of `A`, so `sp` maps `Spa(A, A)` to the points of `Spf A`
-(*formal-spectrum*);
-(ii) for `g ∈ A`, `sp⁻¹(D(g))` is the rational subset `R(1/g) = {x : |1| ≤ |g(x)| ≠ 0}`, which is
-`{|g| = 1}`; hence `sp` is continuous;
-(iii) `ι(𝔭)` is a point of `Spa(A, A)` with `sp(ι(𝔭)) = 𝔭`, `ι` is a homeomorphism of `Spf A`
-onto the subspace of points with trivial value group, and every point `x` specializes to
-`ι(sp(x))`;
-(iv) the rational localization of `(A, A)` at `R(1/g)` is `(A_{g}, A_{g})`
+(i) every point `x` of `Spa(A, A)` specializes to `ι(sp(x))`;
+(ii) the rational localization of `(A, A)` at `R(1/g)` is `(A_{g}, A_{g})`
 (*completed-localization*), the whole ring being its plus ring, and on
 `R(1/g) = Spa(A_{g}, A_{g})` the map `sp` is the specialization of `A_{g}` followed by
 `Spf A_{g} ≅ D(g)`; for `g ∈ √(fA + I)` the restriction from `R(1/f)` to `R(1/g)` is the
 restriction map `A_{f} → A_{g}` of *completed-localization*;
-(v) for a continuous homomorphism `φ : B → A` of adic rings of finite ideal type, `sp` and `ι`
-commute with the maps `Spa(A, A) → Spa(B, B)` and `Spf A → Spf B` induced by `φ`;
-(vi) for noetherian `A`, `sp` and `ι` are R2.3's `π_X` and `ι_X` for `X = Spf A`, where
+(iii) for a continuous homomorphism `φ : B → A` of adic rings of finite ideal type, `ι` commutes
+with the maps `Spa(A, A) → Spa(B, B)` and `Spf A → Spf B` induced by `φ`;
+(iv) for noetherian `A`, `sp` and `ι` are R2.3's `π_X` and `ι_X` for `X = Spf A`, where
 `t(X) = Spa(A, A)` (*noetherian-formal-scheme-as-adic-space*).
 
-([SW13] §2.2, proof of Proposition 2.2.1, gives (i)–(iii) for adic algebras over the ring of
-integers of a complete nonarchimedean field whose ideal of definition contains a pseudouniformiser;
-the route below uses no base.) Suggested names: *AdicRing.spaSpecialization*,
-*AdicRing.spaSpecialization_preimage_basicOpen*, *AdicRing.spaSpecialization_trivialSection*,
+([SW13] §2.2, proof of Proposition 2.2.1, gives `ι`, the continuous map `sp` and (i) for adic
+algebras over the ring of integers of a complete nonarchimedean field whose ideal of definition
+contains a pseudouniformiser; the route below uses no base.) Suggested name:
 *AdicRing.rationalLocalizationOne_completedAway*.
 
-*Proof sketch.* (i) A value below `1` times a value at most `1` is below `1`, and `|1| = 1`, so
-`sp(x)` is a prime ideal; it is open because `x` is continuous. (ii) On `Spa(A, A)`, `|1| ≤ |g|`
-holds exactly when `|g| = 1`, that is when `g ∉ sp(x)`. (iii) Tau Ceti
-`TauCeti.ValuationSpectrum.trivialSection_mem_spa_iff` puts `ι(𝔭)` in `Spa(A, A)`, and
+*Proof sketch.* (i) The rational subsets form a basis of `Spa(A, A)`
+(`TauCeti.ValuationSpectrum.isTopologicalBasis_spaRationalFamily`), and
 `TauCeti.ValuationSpectrum.trivialSection_mem_rationalSubset_iff` gives `ι⁻¹(R(T/s)) = D(s)`; if
-`ι(sp(x)) ∈ R(T/s)` then `|s(x)| = 1 ≥ |t(x)|` for `t ∈ T`, so `x ∈ R(T/s)`. (iv) Tau Ceti
+`ι(sp(x)) ∈ R(T/s)` then `|s(x)| = 1 ≥ |t(x)|` for `t ∈ T`, so `x ∈ R(T/s)`. (ii) Tau Ceti
 `TauCeti.AdicRing.CompletedAway.completionLocEquiv` identifies `A_{g}` with `A⟨1/g⟩`
 homeomorphically over `A`; with numerator `1` the plus ring before completion is `A[1/g]`,
 integrally closed in itself; two continuous ring maps from `A⟨1/f⟩` to a separated ring that agree
-on `A` agree on the dense image of `A_f`, hence are equal. (v) `{b ∈ B : |φ(b)(x)| < 1}` is
-`φ⁻¹(sp(x))`, and the trivial valuation with support `𝔭` composed with `φ` is the one with support
-`φ⁻¹(𝔭)`. (vi) R2.3's affine formula for `π_X`.
+on `A` agree on the dense image of `A_f`, hence are equal. (iii) The trivial valuation with support
+`𝔭` composed with `φ` is the one with support `φ⁻¹(𝔭)`. (iv) R2.3's affine formula for `π_X`.
 
 *Needs:* §F0.1 *completed-localization*; §F0.2 *formal-spectrum*; §R2.3
 *noetherian-formal-scheme-as-adic-space*; Tau Ceti `TauCeti.IsAdicRing`,
 `TauCeti.ValuationSpectrum.spa`, `TauCeti.ValuationSpectrum.rationalSubset`,
-`TauCeti.ValuationSpectrum.trivialSection_mem_spa_iff`,
+`TauCeti.ValuationSpectrum.spaTrivial`, `TauCeti.ValuationSpectrum.spaTrivialHomeomorph`,
+`TauCeti.ValuationSpectrum.spaTrivialRetraction`,
+`TauCeti.ValuationSpectrum.mem_supp_spaTrivialRetraction_iff`,
+`TauCeti.ValuationSpectrum.spaTrivialRetraction_coe`,
+`TauCeti.ValuationSpectrum.continuous_spaTrivialRetraction`,
+`TauCeti.ValuationSpectrum.mem_rationalSubset_singleton_one_iff`,
+`TauCeti.ValuationSpectrum.specialization`, `TauCeti.ValuationSpectrum.specialization_spaComap`,
+`TauCeti.ValuationSpectrum.isTopologicalBasis_spaRationalFamily`,
 `TauCeti.ValuationSpectrum.trivialSection_mem_rationalSubset_iff`,
 `TauCeti.ValuationSpectrum.spaComap`, `TauCeti.AdicRing.CompletedAway.completionLocEquiv`.
 
