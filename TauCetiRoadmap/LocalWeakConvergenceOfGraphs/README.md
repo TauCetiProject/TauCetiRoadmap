@@ -35,8 +35,8 @@ Layers 5 and 6 apply these to binomial graphs and Cayley trees independently.
 * Use `SimpleGraph V` for $V$ in `Type`. A representative can be disconnected, and only
   the root component is observed. Local finiteness means that each neighbour set is
   finite, equivalently there exists a `SimpleGraph.LocallyFinite` instance. No uniform
-  degree bound is implicit. Rooted isomorphisms preserve the root and all distinguished
-  vertices and reflect adjacency.
+  degree bound is implicit. Rooted isomorphisms match the roots and all distinguished
+  vertices. They preserve and reflect adjacency.
 * $B_r(G,v)$ is **induced** on the vertices at extended distance at most $r$ from $v$.
   Mathlib's ball is open, so use `G.induce (G.ball v (r + 1))` for $r\in\mathbb N$.
   Write $C_{r,i}$ for the event that the radius-$r$ ball has code $i$.
@@ -105,22 +105,24 @@ each $r$ the attained codes partition the space into these cylinders.
 
 Give the compatible complete ultrametric `localDist`, zero at equality, otherwise the
 reciprocal of the first differing radius ([H] Definition 2.5 and Propositions A.10,
-A.12). Prove the metric axioms, the strong triangle inequality and that the closed
-ball of radius $1/(r+1)$ about a point is exactly its $r$-cylinder (`localDist_spec`).
-The first difference is positive since all unmarked zero-balls agree. Cauchy sequences
-stabilize at each coordinate and give a point of the closed range. Also prove
-`isCompact_boundedDegree` for the set `boundedDegree d` of classes with degree at
-most $d$ everywhere. A violation is witnessed at finite radius and each radius has
+A.12). Prove the metric axioms. The first difference is positive since all unmarked
+zero-balls agree. Prove `localDist_spec`, which gives the strong triangle inequality
+and identifies the closed ball of radius $1/(r+1)$ about a point with its $r$-cylinder.
+Cauchy sequences stabilize at each coordinate and give a point of the closed range.
+
+Prove `isCompact_boundedDegree` for the set `boundedDegree d` of classes with degree
+at most $d$ everywhere. A violation is witnessed at finite radius and each radius has
 only finitely many possible balls under this bound. Embed in the product of those
 finite coordinate sets and use closedness.
 
 *Needs:* §1.1; Mathlib `IsClosed.polishSpace`, product and subtype topologies and
 Borel spaces, compactness of products of compact spaces.
 
-**Checks.** An isolated root with any disjoint graph gives the singleton class.
-The triangle and rooted path of §1.1 have distance $1$. A path of length two rooted
-at an end and an edge rooted at an end have distance $1/2$. Stars rooted at their
-centres with strictly increasing degrees have no convergent subsequence.
+**Checks.** An isolated root with any disjoint locally finite graph gives the
+singleton class. The triangle and rooted path of §1.1 have distance $1$. A path
+of length two rooted at an end and an edge rooted at an end have distance $1/2$.
+Stars rooted at their centres with strictly increasing degrees have no convergent
+subsequence.
 
 ### 1.3 Laws determined by balls
 
@@ -280,9 +282,13 @@ are $2$ outgoing and $0$ incoming. For the uniform root they both equal $2/3$.
 Define `addressGraph` on lists of natural numbers. Join $u$ to the address
 $u\mathbin{+\!\!+}[j]$ for $1\le j\le T(u)$ in the Ulam–Harris degree field.
 Only valid addresses are reachable from the empty list. Other words are isolated
-by canonicity. Prove that the root component is a tree and the distance of each valid address
-is its length, by repeatedly taking the unique parent. Identify the vertex
-set of the radius-$r$ ball exactly (`ball_addressGraph`). The finiteness proof in
+by canonicity. Identify the vertex predicates in the plane tree supplier and in
+Tau Ceti by induction on words, generalizing the degree field. Both recursions
+check the first letter and then pass to the subtree at that letter. Hence the
+predicates of finiteness agree as well. Prove that the root component is a tree
+and the distance of each valid address is its length, by repeatedly taking the
+unique parent. Identify the vertex set of the radius-$r$ ball exactly
+(`ball_addressGraph`). The finiteness proof in
 `finite_address_neighbors` bounds the neighbours by the parent and the finite
 set of children.
 
@@ -365,12 +371,15 @@ set eligible.
 Route. At each radius, a finite collection of distinct tree cylinders has total
 $\mu$-mass arbitrarily close to one. The first assumption gives the same lower
 bound up to vanishing error for the averaged root. Thus every other cylinder
-of limit mass zero has vanishing first and second moments. In particular at
-radius $2r$ the size of the ball of a uniform root is tight. Two independent
-uniform roots have intersecting radius-$r$ balls with probability bounded by
-$\Pr(|B_{2r}|>K)+K/n$. Let $n$ and then $K$ go to infinity. Hence the second
-assumption, averaged over ordered distinct labels and multiplied by $(n-1)/n$,
-gives the correct diagonal second moment up to vanishing error. Use §2.2.
+of limit mass zero has vanishing first and second moments. At radius $2r$ the
+largest size among the finitely many chosen patterns gives tightness of the
+uniform root's ball size. Two radius-$r$ balls intersect exactly when the second
+root lies in the first root's radius-$2r$ ball. For independent uniform roots
+in the same graph this has conditional probability $|B_{2r}|/n$ given the graph
+and first root. The unconditional bound is $\Pr(|B_{2r}|>K)+K/n$. Let $n$
+and then $K$ go to infinity. Hence the second assumption, averaged over ordered
+distinct labels and multiplied by $(n-1)/n$, gives the correct diagonal second
+moment up to vanishing error. Use §2.2.
 
 *Needs:* §§2.2, 4.2.
 
@@ -460,20 +469,23 @@ vertices in the other cycle.
 
 ### 5.3 The supercritical split
 
-Fix $c>1$. Let $q$ be the extinction probability of Poisson($c$) offspring.
-Identify it as the smallest root in $[0,1]$ of $q=\exp(c(q-1))$ by the pinned
-generating function and least fixed point theorem. It lies strictly between zero
-and one. Indeed the exponential is positive and its derivative at one exceeds one,
-so there is a smaller fixed point. Strict convexity gives $cq<1$.
-Prove `poissonTree_infinite`, the identity $\mathrm{poissonTree}(c)(I)=1-q$
-for all $c\ge0$, using §4.1 and the BGW finiteness identity.
+For $c\ge0$ let $q$ be the extinction probability of Poisson($c$) offspring.
+Prove `poissonTree_infinite`, the identity $\mathrm{poissonTree}(c)(I)=1-q$,
+using §4.1 and the BGW finiteness identity. Identify $q$ as the smallest root in
+$[0,1]$ of $q=\exp(c(q-1))$ by the pinned generating function and least fixed
+point theorem.
+
+Now fix $c>1$. Then $0<q<1$. Indeed the exponential is positive and its derivative
+at one exceeds one, so there is a smaller fixed point. Strict convexity gives
+$cq<1$.
 
 Prove `poissonTree_cond_finite`. Conditional on $I^c$ the graph law is
 `poissonTree (c*q)`. On each plane truncation with $b$ vertices at the last
 level the remaining descendants die out with probability $q^b$ by branching.
-Thus conditioning multiplies that truncation probability by $q^{b-1}$.
+Thus conditioning multiplies that truncation probability by $q^b/q$, including
+the factor $1/q$ when $b=0$.
 With $a=k-b$, the ratio between the §4.2 probabilities at $cq$ and $c$ is
-$q^{k-1}\exp(c(1-q)a)=q^{b-1}$. These agree on every tree pattern and both
+$q^{k-1}\exp(c(1-q)a)=q^b/q$. These agree on every tree pattern and both
 measures give the other patterns zero mass. This argument identifies the entire
 rooted law beyond the generation sizes in process duality.
 
@@ -638,16 +650,19 @@ realizable as limits of finite graphs.
   the size of level $r$ divided by $m^r$ for finite positive mean $m$. Use $m=1$
   for size bias in §4.2.
 * The generation form of §3.2 and finite-tree probability of §3.3 apply to
-  Poisson($c$) in §5.3, giving independent offspring subtrees and extinction mass
-  equal to the process extinction probability.
+  Poisson($c$) in §5.3. Given a positive-probability truncation through height $r$,
+  the subtrees rooted at that height are independent copies of the original tree.
+  The probability that the tree is finite equals the process extinction probability.
+  Both the supplier and Tau Ceti start the process at one and use the same kernel
+  of convolution powers.
 
 ### From BranchingProcessesAndRandomGraphs
 
 * Use the component conventions of §2.1 and Layer 4, with size the cardinality of
   the component support and maximum zero on the empty graph. For $c>1$ and
-  $\zeta>0$ satisfying $1-\zeta=e^{-c\zeta}$, §4.1 bounds the probability of
-  absolute deviation at least $n^\alpha$ from $\zeta n$ by $O(n^{-\delta})$
-  for some $\delta>0$ for every $1/2<\alpha<1$. Use it at the clipped parameter
+  $\zeta>0$ satisfying $1-\zeta=e^{-c\zeta}$, §4.1 gives for each $1/2<\alpha<1$
+  some $\delta>0$ such that the probability of absolute deviation at least
+  $n^\alpha$ from $\zeta n$ is $O(n^{-\delta})$. Use it at the clipped parameter
   `edgeProb c n` in §5.3.
 
 ### From SpanningTreesAndShortestPaths
