@@ -1,9 +1,10 @@
 # Roadmap: higher Teichmüller theory, a dictionary
 
-**Summary.** This roadmap gives research papers in higher Teichmüller theory the definitions in
-which they state their main theorems, each with the basic facts and checks that show it is the
-intended notion. It proves no classification and no research theorem: a later roadmap that needs
-one states it and cites the definitions here.
+**Summary.** This roadmap gives research papers in higher Teichmüller theory the general definitions
+on which they build the statements of their main theorems, each with the basic facts and checks
+that show it is the intended notion. It proves no classification and no research theorem: a later
+roadmap that needs one states it and cites the definitions here. The representations that many of
+those theorems are about, Hitchin, maximal and Θ-positive representations, are not defined here.
 
 It has two strands that share no layer. The geometric strand, over a real vector space `V` of
 finite positive dimension, a real reductive group `G` with a Cartan involution and a finitely
@@ -700,6 +701,11 @@ The definitions have the following API.
   notion by GGKW17, Fact 2.18, p. 17.
 - *Automorphisms.* All three notions are invariant under precomposing `ρ` with an automorphism `φ`
   of `Γ`, since `|φ^{±1}(γ)|_S ≤ m·|γ|_S` with `m = max_{s ∈ S} max(|φ(s)|_S, |φ⁻¹(s)|_S)`.
+- *Opposition.* `ρ` is `P_Θ`-Anosov in Cartan-projection form exactly when it is `P_{ι(Θ)}`-Anosov
+  in that form, with the same constants: `ι(α)(μ(ρ(γ))) = α(μ(ρ(γ⁻¹)))` by `μ(g⁻¹) = ι(μ(g))`
+  (3.2), and `|γ⁻¹|_S = |γ|_S` (Mathlib `Group.Generators.wordLength_inv`). For `GL_d(ℝ)` and
+  `SL_d(ℝ)`, where `ι(α_k) = α_{d−k}`, the comparison item below turns this into: `ρ` is `k`-Anosov
+  exactly when it is `(d − k)`-Anosov.
 - *Comparison.* For `GL_d(ℝ)` and `SL_d(ℝ)` with the standard data, `P_{α_k}`-Anosov and `k`-Anosov
   agree (3.2). For `𝕜 = ℂ`, `ρ` is `k`-Anosov if and only if its realification into `GL_{2d}(ℝ)` is
   `2k`-Anosov (3.2).
@@ -728,6 +734,9 @@ The definitions have the following API.
 - For finite `Γ`, every representation is Anosov: take `C ≥ c·max_γ |γ|_S`.
 - The unipotent representation `n ↦ u_n` of `ℤ` is not `1`-Anosov: `gap_1(u_n) = 2 log |n| + o(1)`
   (3.2).
+- Opposition: for `g = diag(8, 2, 1)`, `g⁻¹` has singular values `1, 1/2, 1/8`, so
+  `gap_1(g⁻¹) = log 2 = gap_2(g)` and `gap_2(g⁻¹) = log 4 = gap_1(g)`. Reading `ι` as the identity
+  would give `gap_1(g⁻¹) = gap_1(g) = log 4`.
 - Over a discrete valuation ring with uniformiser `ϖ`, `n ↦ diag(ϖ, ϖ⁻¹)ⁿ` is `1`-Anosov with
   `ν_1 = 2|n|`. Every homomorphism `ℤ → GL_2(R)` has `ν_1 = 0` and is not.
 - Conjugation moves the integral gap by a bounded amount, not by zero. For `g = diag(ϖ, ϖ⁻¹)` and
@@ -737,8 +746,8 @@ The definitions have the following API.
   `a_0` by at most `2`, and `ν_1`, which is the valuation of the determinant minus `2a_0`, by at
   most `4`.
 
-*Needs:* 3.1, 3.2; Mathlib `Group.Generators`, `Group.Generators.wordLength`;
-CoarseGeometryOfGroupsDictionary §1.4.
+*Needs:* 3.1, 3.2; Mathlib `Group.Generators`, `Group.Generators.wordLength`,
+`Group.Generators.wordLength_inv`; CoarseGeometryOfGroupsDictionary §1.4.
 
 ### 4.2 Transverse dynamics-preserving boundary maps
 
@@ -747,8 +756,10 @@ Boundary maps for `ρ` are continuous `ρ`-equivariant maps `ξ⁺ : ∂Γ → F
 are transverse when `(ξ⁺(η), ξ⁻(η′))` is transverse (3.1) for all `(η, η′) ∈ ∂Γ⁽²⁾`. They are
 dynamics-preserving when, for every `γ ∈ Γ` such that `(γⁿ)_{n ≥ 1}` converges in `Γ̄` to some
 `η_γ⁺ ∈ ∂Γ`, the points `ξ⁺(η_γ⁺)` and `ξ⁻(η_γ⁺)` are attracting fixed points of `ρ(γ)` (GGKW17,
-Definition 2.31, p. 22). An attracting fixed point has an open neighbourhood whose points converge
-to it under iteration.
+Definition 2.31, p. 22). A fixed point `x ∈ F_Θ` of `g ∈ G` is attracting when the derivative of `g`
+at `x`, a linear endomorphism of `T_x F_Θ`, has spectral radius `< 1`, and likewise in `F_Θ⁻`
+(GGKW17, Definition 2.25(1), p. 20). A fixed point to which every point of a neighbourhood converges
+under iteration need not be attracting (Checks).
 
 The definitions have the following API.
 
@@ -767,8 +778,14 @@ The definitions have the following API.
   `ξ^±(−∞) = ℝe₂`, and they are transverse.
 - In real rank one, with `F_Π⁻` identified with `F_Π` through `w₀`, a pair of boundary maps with
   `ξ⁻ = ξ⁺` is transverse exactly when `ξ⁺` is injective.
+- The unipotent `u = [[1, 1], [0, 1]] ∈ SL₂(ℝ)` has `uⁿ·[x : y] = [x + ny : y] → ℝe₁` for every
+  point of `ℙ¹`, and so does `u⁻¹`. In the chart `[1 : t]`, `u` acts by `t ↦ t/(1 + t)`, whose
+  derivative at `t = 0` is `1`, so `ℝe₁` is not an attracting fixed point. For `Γ = ℤ` and
+  `ρ(n) = uⁿ`, the constant maps `ξ^± ≡ ℝe₁` are continuous and equivariant but neither
+  dynamics-preserving nor transverse. Asking only that the points of a neighbourhood converge would
+  make them dynamics-preserving.
 
-*Needs:* 3.1; CoarseGeometryOfGroupsDictionary §§3.2, 4.3.
+*Needs:* 3.1; CoarseGeometryOfGroupsDictionary §§3.2, 4.3; SmoothBundlesConnections B1.4.
 
 ### 4.3 Anosov representations of hyperbolic groups, flow form
 
@@ -886,7 +903,8 @@ unipotent representations.
 ### Dependencies
 
 Layer 3; SurfaceGroupCharacterVarieties §4.2; SmoothBundlesConnections B1.4;
-CoarseGeometryOfGroupsDictionary §§1.4, 3.2, 4.3; Mathlib `Group.Generators.wordLength`.
+CoarseGeometryOfGroupsDictionary §§1.4, 3.2, 4.3; Mathlib `Group.Generators.wordLength`,
+`Group.Generators.wordLength_inv`.
 
 ## Layer 5: limit sets and convex cocompactness
 
@@ -1288,7 +1306,10 @@ The definitions have the following API.
   is the degree of `E ×^H k_{χ_λ}`.
 - *Dictionary.* Over `ℂ`, with `B` matched to the invariant form of GGM09 and `−dλ(1) = c·s`
   (6.2), `deg(σ, λ) = −c·deg(E)(σ, χ_s)` for GGM09's degree of Definition 2.7, p. 9. The
-  Chern–Weil degree of BCGGO24, §6.1, p. 39, agrees with GGM09's (GGM09, §2.6, p. 9, cited).
+  Chern–Weil degree of BCGGO24, §6.1, p. 39, agrees with GGM09's (GGM09, §2.6, p. 9, cited). For
+  `H` not connected, which GGM09 excludes, `deg(σ, λ)` is `−c` times BCGGO24's Chern–Weil degree by
+  the same computation, made on the line bundle `E_σ ×^{P(λ)} ℂ_{Nχ_λ}` for a multiple `Nχ_λ` that
+  is a character of `P(λ)`.
 
 **Checks.**
 
@@ -1375,14 +1396,22 @@ The definitions have the following API.
     gives rational points with equality outside `Z_V ⊗ ℚ`, and equality at a real `λ` gives
     equality at the rational points of `U`, which have the same `L(λ)` and `V(λ)⁰`;
   - integral and rational cocharacters give the same tests, by homogeneity (7.2).
-- *Dictionary.* Over `ℂ`, for connected `H` (GGM09, §2.7, p. 9, assumes `H^ℂ` connected), with the
-  matchings of 6.2 and 7.2:
-  - α-semistability and α-polystability are those of GGM09, Definition 2.9, p. 10, and of
-    BCGGO24, Definition 6.1, p. 39;
-  - α-stability is that of GGM09, which excludes `s ∈ ker(ρ|_{𝔷_ℝ})`, the counterpart of `Z_V`.
+- *Dictionary.* Over `ℂ`, with the matchings of 6.2 and 7.2:
+  - for every `H`, connected or not, α-semistability and α-polystability are those of BCGGO24,
+    Definition 6.1, p. 39, for its parameters `α ∈ i𝔷^ℝ` fixed by `H` (Conventions), `α = 0` among
+    them. BCGGO24 allows disconnected groups, such as those of the real forms `SO(p, q)` (BCGGO24,
+    §2.3, p. 10);
+  - for connected `H` (GGM09, §2.7, p. 9, assumes `H^ℂ` connected), they are also those of GGM09,
+    Definition 2.9, p. 10, and α-stability is that of GGM09, which excludes `s ∈ ker(ρ|_{𝔷_ℝ})`,
+    the counterpart of `Z_V`.
 
-  Route: real cocharacters, the dictionary items of 6.2 and 7.2, and GGM09, Lemma 2.5, p. 7, for
-  the conjugacy of every `P_s` with a standard parabolic subgroup.
+  Route: real cocharacters, the dictionary items of 6.2 and 7.2, and the identification, for `s`
+  conjugated into `i𝔱` by `K⁰` and the real `λ` with `−dλ(1) = c·s`, of `P_s` and `L_s` with the
+  `P(λ)` and `L(λ)` of the real-cocharacter item. For connected `H` this is GGM09, Lemma 2.5, p. 7.
+  In general, `g ∈ P_s` has a limit `g₀ = lim_{t→∞} e^{ts}ge^{−ts}`, which centralises `s`. The
+  element `g₀⁻¹g` has limit `1`, so it lies in `H⁰` and is a product of root subgroup elements with
+  `⟨β, λ⟩ > 0`, by GGM09, Lemma 2.5, for `H⁰`. The centraliser of `s` in `H⁰` moves `g₀` into
+  `N_H(T)`, as in the real-cocharacter item.
 - Stable implies polystable, and polystable implies semistable. For the first, equality forces
   `λ ∈ Z_V`. Then `P(λ) = L(λ)` (7.2), and `V(λ)⁰ = V(λ) = V` because `λ` acts trivially on `V`, so
   `σ` itself is the required reduction to `L(λ)`.
@@ -1448,11 +1477,17 @@ Keep the setting of 8.1 with `k` algebraically closed. An isotrivial degeneratio
 to its fibre over `0`. S-equivalence, in the formulation of this roadmap, is the equivalence
 relation on α-semistable pairs generated by isomorphism and isotrivial degeneration. Define
 `M^α_L(H, V)` as the set of isomorphism classes of α-polystable pairs. Over `ℂ`, for `L`-twisted
-`G^ℝ`-Higgs bundles with `G^ℝ` connected, so that `K` and `H` are connected (`G^ℝ = K·exp(𝔭)`,
-and `π₀(H) = π₀(K)` by 6.1) and the dictionary of 8.1 applies, and for `α = 0`, this is the moduli
-set of BCGGO24, §6.1, p. 40, gauge orbits of polystable objects. For `L = ω_X` it is the disjoint
-union, over the topological classes `d` of the torsors, of the sets `M_d(G^ℝ)` of GGM09, §3.2,
-p. 25, isomorphism classes of polystable objects of class `d`.
+`G^ℝ`-Higgs bundles and `α = 0`, this is the moduli set of BCGGO24, §6.1, p. 40, gauge orbits of
+polystable objects, by the dictionary of 8.1, which holds for disconnected `H`. When `G^ℝ` is
+connected, so that `K` and `H` are connected (`G^ℝ = K·exp(𝔭)`, and `π₀(H) = π₀(K)` by 6.1), and
+`L = ω_X`, it is the disjoint union, over the topological classes `d` of the torsors, of the sets
+`M_d(G^ℝ)` of GGM09, §3.2, p. 25, isomorphism classes of polystable objects of class `d`, which
+GGM09 defines for connected `G^ℝ`.
+
+`M^α_L(H, V)` is a set, and no topology on it is defined here. BCGGO24 topologises its moduli set
+through Sobolev completions of the gauge-theoretic description (BCGGO24, §6.1, p. 40), and its
+Theorem B, p. 4, that the Cayley map is injective, open and closed, refers to that topology. GGM09
+makes each `M_d(G^ℝ)` a complex analytic variety (9.2).
 
 The definitions have the following API.
 
@@ -1463,8 +1498,16 @@ The definitions have the following API.
   functoriality). Route: twist the constant family by `λ(t)`. It is an isotrivial degeneration when
   both of its ends are α-semistable.
 - When `(E, φ)` is α-semistable and `deg(σ, λ) = ⟨α, λ⟩`, the associated graded pair has
-  `deg = ⟨α, λ⟩` for `λ` itself, which is central in `L(λ)`. Its semistability is part of the
-  hypothesis of the previous item, not a consequence.
+  `deg = ⟨α, λ⟩` for `λ` itself, which is central in `L(λ)`. For `H = GL_n` with the adjoint
+  representation, the trace form and `α = μ·1`, the associated graded pair is α-semistable, so the
+  Rees degeneration along every such test pair is an isotrivial degeneration. Proof: by the Abel
+  summation of 8.1, Checks, every subbundle `F_j` of the filtration at a jump of `λ` has
+  `deg F_j = μj`. The preimage in `W` of a `φ`-invariant subbundle of a graded piece `F_j/F_i` is a
+  `φ`-invariant subbundle, so each graded piece, with the Higgs field that `φ` induces on it, is
+  slope semistable of slope `μ`. A direct sum of slope semistable twisted Higgs bundles of slope `μ`
+  is slope semistable: a `φ`-invariant subbundle meets the partial sums of the summands in a
+  filtration whose quotients are `φ`-invariant subsheaves of the summands, and their saturations
+  have the same ranks and at least the same degrees.
 - Cited, not proved here, for `H = GL_n` with the adjoint representation: every α-semistable pair
   `(W, φ)` has a Jordan–Hölder filtration by `φ`-invariant subbundles whose associated graded pair
   is a direct sum of stable twisted Higgs bundles of slope `μ` (Lan14, §1, p. 4, for Gieseker
@@ -1562,7 +1605,8 @@ consumers, and this roadmap supplies its definitions. The research roadmaps that
 one, by the papers they formalise:
 
 - Θ-positive representations of surface groups (GLW26, abstract, p. 1, and §1) and the general
-  Cayley correspondence (BCGGO24, §§5–6, pp. 33–40) use Layers 3, 4 and 6–9.
+  Cayley correspondence (BCGGO24, §§5–6, pp. 33–40) use Layers 3, 4 and 6–9. The topology in which
+  BCGGO24's Cayley map is open and closed is not defined here (9.1).
 - Divisible convex sets with properly embedded cones (BV25, §3.1, pp. 21–22) use Layers 1–2.
 - Robust quasi-isometric embeddings that are not limits of Anosov representations (Tso26, §1,
   p. 2, and Definition 2.3, p. 4) use §§3.2 and 4.1–4.4.
@@ -1572,8 +1616,11 @@ one, by the papers they formalise:
 - Exponential mixing for geometrically finite and convex cocompact groups in rank one (Kha26,
   §2.1, pp. 6–7) uses §§5.1–5.2.
 - Unstable minimal surfaces in symmetric spaces (SS26, §2.4.3, Definition 2.26, p. 17) use §7.1.
-- Counting and mirror symmetry for Higgs moduli (GWZ20, §7.1, Definition 7.1, p. 42; S16, §6,
-  p. 22; Yu23, §3.2.3, p. 16) use §§7.1, 8.1 and 9.2 for `GL_n`, `SL_n` and `PGL_n`.
+- Counting and mirror symmetry for Higgs moduli (GWZ20, §7.1, Definitions 7.1(b) and 7.4,
+  pp. 42–43; S16, §6, p. 22; Yu23, §3.2.3, p. 16) use §§7.1, 8.1 and 9.2 for `GL_n` and `PGL_n`.
+  GWZ20's `SL_n` moduli (Definition 7.1(c), p. 42) fix the determinant to a line bundle `L` of
+  degree `d`. Unless `L ≅ O_X`, for instance when `d ≠ 0`, their objects are not `(SL_n, 𝔰𝔩_n)`-pairs
+  of 7.1, since the vector bundle of an `SL_n`-torsor has trivial determinant.
 
 ## Scope and ownership
 
@@ -1618,15 +1665,15 @@ Cited and not stated as targets here:
 - existence and uniqueness of flow spaces;
 - the Hilbert metric and the structure theory of divisible convex sets;
 - the Hitchin–Kobayashi correspondence and nonabelian Hodge theory;
-- existence of moduli spaces of semistable pairs, and Jordan–Hölder filtrations of twisted Higgs
-  bundles;
+- existence of moduli spaces of semistable pairs, with their analytic or gauge-theoretic topology
+  over `ℂ`, and Jordan–Hölder filtrations of twisted Higgs bundles;
 - GAGA, and the comparison of Chern–Weil and algebraic degrees.
 
-They are outside this roadmap, and so is the uniqueness of polystable representatives in
-S-equivalence classes, which no source cited here states for the relation of 9.1 and no roadmap
-owns. The Hilbert metric `d_Ω` of a properly convex domain `Ω = ℙ(C)` (DGK24, §2.1, (2.1), p. 16)
-is half the Hilbert distance of ProbabilisticAndMetricNumberTheoryPartII §3.3 on the closed cone
-`C̄` of 1.2, evaluated on lifts.
+They are outside this roadmap. So are Hitchin, maximal and Θ-positive representations, and the
+uniqueness of polystable representatives in S-equivalence classes, which no source cited here
+states for the relation of 9.1 and no roadmap owns. The Hilbert metric `d_Ω` of a properly convex
+domain `Ω = ℙ(C)` (DGK24, §2.1, (2.1), p. 16) is half the Hilbert distance of
+ProbabilisticAndMetricNumberTheoryPartII §3.3 on the closed cone `C̄` of 1.2, evaluated on lifts.
 
 Comparisons, not suppliers:
 
@@ -1662,9 +1709,13 @@ Comparisons, not suppliers:
   to locally free sheaves: a Higgs subsheaf and its saturation, a Higgs subbundle, have the same
   rank, and the saturation has degree at least as large (8.1, Checks).
 - CountingBundlesAndHallAlgebrasOfCurves §7.3 constructs stable canonical Higgs moduli for
-  `GL_r` in coprime degree. TopologicalMirrorSymmetryForHitchinSystems §3.1 constructs
-  `μ_n`-rigidified stable `SL_n` and `PGL_n` moduli. Both are coarse spaces of stable loci, the
-  coprime case of 9.2, where S-equivalence is isomorphism. The stack of 9.2 is not rigidified.
+  `GL_r` in coprime degree, a coarse space of a stable locus: the coprime case of 9.2, where
+  S-equivalence is isomorphism. TopologicalMirrorSymmetryForHitchinSystems §3.1 constructs the
+  `μ_n`-rigidified moduli of stable trace-free Higgs bundles whose determinant is fixed to a line
+  bundle of degree `d` prime to `n`, and the quotient stack of stable `PGL_n`-Higgs bundles of class
+  `d`. For `n ≥ 2` the first is no moduli space of `(SL_n, 𝔰𝔩_n)`-pairs, since `d ≠ 0` while the
+  vector bundle of an `SL_n`-torsor has trivial determinant, and the second is a stack, not a coarse
+  space. The stack of 9.2 is not rigidified.
 
 Notions moved down from later roadmaps: none. Every notion here is new to the content tree,
 except those listed above as used without restating.
@@ -1687,7 +1738,8 @@ except those listed above as used without restating.
   `Irreducible`, `DoubleCoset.doubleCoset`, `Matrix.GeneralLinearGroup.map`, used to state the
   Cartan exponents of 3.2.
 - Groups and actions: `Group.Generators`, `Group.Generators.wordLength`,
-  `Group.Generators.normedGroup`, `ProperlyDiscontinuousSMul`, `IsIsometricSMul`, `ProperSpace`.
+  `Group.Generators.wordLength_inv`, `Group.Generators.normedGroup`, `ProperlyDiscontinuousSMul`,
+  `IsIsometricSMul`, `ProperSpace`.
 - The hyperbolic plane: `UpperHalfPlane`, `UpperHalfPlane.cosh_dist`.
 
 ### From Tau Ceti
