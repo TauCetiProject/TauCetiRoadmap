@@ -3,8 +3,9 @@
 **Summary.** Centre an open ball at each point of a Poisson process of intensity `γ` on `ℝ^d`,
 with independent radii of law `ν`, and let `Σ` be the union of the balls, `S` the connected
 component of `Σ` containing the origin (empty when the origin is not covered), `D` its diameter,
-`|C|` its volume and `#C` the number of balls centred in it. Write `m_t = ∫ ρ^t ν(dρ)` for the
-moments of the radius. The roadmap proves, for random radii and in every dimension `d ≥ 1`:
+`|C|` its volume and `#C` the number of balls centred in it. Write `m_t = ∫ ρ_+^t ν(dρ)`,
+with `ρ_+ = max(ρ, 0)`, for the moments of the radius. The roadmap proves, for random radii and in
+every dimension `d ≥ 1`:
 
 - the covering dichotomy: the balls cover `ℝ^d` almost surely when `γ > 0` and `m_d = ∞`, and
   with probability `0` otherwise;
@@ -12,9 +13,9 @@ moments of the radius. The roadmap proves, for random radii and in every dimensi
   bounded almost surely; so a subcritical phase exists exactly when `m_d < ∞`;
 - the moment theorems: for `s > 0`, `E D^s` is finite for small `γ` when `m_{d+s} < ∞`, and
   infinite for every `γ > 0` when `m_{d+s} = ∞`; the same holds for `E |C|^{s/d}` and
-  `E #C^{s/d}`, and when `m_{d+s} < ∞` all three are finite at every intensity at which the
-  probability of crossing the annulus between the spheres of radii `r` and `2r` tends to `0`;
-  that set of intensities is open.
+  `E #C^{s/d}`, and when `m_{d+s} < ∞` all three are finite at every positive intensity at which
+  the probability of crossing the annulus between the spheres of radii `r` and `2r` tends to `0`;
+  that set of positive intensities is open.
 
 The proofs rest on a renormalisation inequality bounding a crossing probability at scale `10α` by
 the square of the one at scale `α`, up to the contribution of balls of radius at least `α`, and on
@@ -86,8 +87,11 @@ of the support of `μ`, and `y` lies in the connected component of `Σ(μ)` cont
 when there are finitely many support points `p₀, …, pₙ` with `x ∈ B(p₀)`, `y ∈ B(pₙ)` and
 `B(pᵢ) ∩ B(pᵢ₊₁) ≠ ∅` for `i < n`.
 
-- For a configuration that is a sum of Dirac masses, the support points are the atoms whose balls
-  are counted, and the components of `Σ` are the classes of balls linked by chains.
+- For a configuration that is a sum of Dirac masses, the support is the closure of the set of
+  atoms and may contain points of mass `0`: in `ℝ`, `∑_{n ≥ 1} δ_{(0, 1 + 1/n)}` has `(0, 1)` in its
+  support. Every condition on a support point used here is open, so `Σ` is still the union of the
+  balls of the atoms, `(−2, 2)` in that example, and the components of `Σ` are the classes of
+  nonempty balls of the atoms linked by chains.
 - The components of `Σ(μ)` are open, so each is path-connected.
 
 *Needs:* Mathlib `MeasureTheory.Measure.support`, `connectedComponentIn`.
@@ -103,12 +107,14 @@ when there are finitely many support points `p₀, …, pₙ` with `x ∈ B(p₀
 Route. The open set `{(c, r) : ‖x − c‖ < r}` has positive mass exactly when it meets the support,
 because `Eucl d × ℝ` is second countable, so an open set disjoint from the support is null. This
 first clause is PaperLib's
-`ProbabilityTheory.germGrainSet_inter_nonempty_iff_measure_ne_zero_of_isOpen` with grains
-`B(c, r)` and test set `{x}` (Prior formalization); 1.1 adds the description of the components.
-The relation "linked by a finite chain of meeting balls" partitions the balls of the support; the
-union of a class is open and connected (consecutive balls meet), two classes have disjoint unions
-(meeting balls are linked), and the unions cover `Σ`. Disjoint open connected sets covering `Σ`
-are its components. When `x ∉ Σ` both sides are false.
+`ProbabilityTheory.germGrainSet_inter_nonempty_iff_measure_ne_zero_of_isOpen` (not in the
+pinned libraries) with grains `B(c, r)` and test set `{x}` (Prior formalization); 1.1 adds the
+description of the components. Only nonempty balls enter a chain, since its first ball contains
+`x` and consecutive balls meet; a support point of radius `≤ 0` contributes no component. The
+relation "linked by a finite chain of meeting balls" partitions the nonempty balls of the
+support; the union of a class is open and connected (consecutive balls meet), two classes have
+disjoint unions (meeting balls are linked), and the unions cover `Σ`. Disjoint open connected sets
+covering `Σ` are its components. When `x ∉ Σ` both sides are false.
 
 ### 1.2 Measurability
 
@@ -169,9 +175,8 @@ translating all centres by a fixed `x ∈ ℝ^d`.
   crossing and `{D ≥ t}` events are closed upwards, since `Σ` grows with `μ` and so does each
   component. Hence `P_γ(percolation) = 0` for all `γ` below `γ_c(ν)`, and `Λ̂(ν)` is an interval
   with left end `0`.
-- **Stationarity.** The probabilities of the events `G(x, α)` of 3.1 do not depend on `x`.
 
-*Needs:* Tau Ceti `MeasureTheory.Measure.isPoissonRandomMeasure_poissonLaw`,
+*Needs:* §§1.1, 1.2; Tau Ceti `MeasureTheory.Measure.isPoissonRandomMeasure_poissonLaw`,
 `TauCeti.Probability.isPoissonRandomMeasure_add`,
 `TauCeti.Probability.IsPoissonRandomMeasure.map`,
 `TauCeti.Probability.IsPoissonRandomMeasure.hasLaw_poissonLaw`.
@@ -239,8 +244,10 @@ For `d ≥ 1`, `r > 0` and every real `a`:
 - the probability that some ball of radius `ρ > a` has its centre in `B(0, ρ/2)` is
   `1 − expNeg(γ ∫_{(a, ∞)} λ_d(B(0, ρ/2)) ν(dρ))` [GT18, proof of Lemma 10, p. 6].
 
-The last event is `{A > a}` for `A`, the supremum of the radii `ρ` of the balls
-centred in `B(0, ρ/2)`; every such ball contains `B(0, ρ/2)`, so `B(0, A/2) ⊆ S` and `D ≥ A`.
+Let `A` be the supremum of the radii `ρ` of the balls centred in `B(0, ρ/2)`, with `A = 0` when
+there is none [GT18, p. 6]. For `a ≥ 0` the last event is `{A > a}`; for `a < 0` it is `{A > 0}`,
+since no ball of radius `ρ ≤ 0` is centred in `B(0, ρ/2)`, and the formula holds for every real
+`a`. Every such ball contains `B(0, ρ/2)`, so `B(0, A/2) ⊆ S` and `D ≥ A`.
 
 *Needs:* §2.1; Tau Ceti `MeasureTheory.Measure.isPoissonRandomMeasure_poissonLaw`,
 `TauCeti.Probability.IsPoissonRandomMeasure.measure_apply_eq_zero_eq_expNeg`; Mathlib
@@ -266,7 +273,7 @@ void probability of a Poisson random measure gives the formula. For `ρ ≥ 2r`,
 ### 2.4 The covering dichotomy
 
 For `d ≥ 1`: `P(Σ = ℝ^d) = 1` if `γ > 0` and `m_d = ∞`, and `P(Σ = ℝ^d) = 0` otherwise
-([LP, Theorem 16.4, pp. 169–170] and [G, Lemma 3.9, p. 11] for the first case; the proof of
+([LP, Theorem 16.4, p. 169] and [G, Lemma 3.9, p. 11] for the first case; the proof of
 the second case below is not taken from these sources).
 
 *Needs:* §§1.2, 2.1, 2.3; Tau Ceti `MeasureTheory.Measure.isPoissonRandomMeasure_poissonLaw`,
@@ -293,8 +300,8 @@ convergence), then `n → ∞`.
 
 ### Dependencies
 
-§2.1 uses Tau Ceti only; §2.2 uses §§1.1, 2.1 and RandomClosedSetsAndBooleanModels §4.1; §2.3
-uses §2.1, Tau Ceti and Mathlib; §2.4 uses §§1.2, 2.1, 2.3.
+§2.1 uses §§1.1, 1.2 and Tau Ceti; §2.2 uses §§1.1, 2.1 and RandomClosedSetsAndBooleanModels
+§4.1; §2.3 uses §2.1, Tau Ceti and Mathlib; §2.4 uses §§1.2, 2.1, 2.3.
 
 ## Layer 3: the renormalisation inequality
 
@@ -311,6 +318,13 @@ and `π(α) = P(G(0, α))`. For every `γ`, `ν` and `α > 0`:
 [G, Proposition 3.1 with Lemmas 3.2–3.6, pp. 4–8]; the constants are made explicit here.
 
 - **Definitions.** `RenormEvent x α`, `renormProb`, `radiusTail` (Conventions).
+- **Stationarity.** `P(G(x, α)) = π(α)` for every `x`: translating every centre by `−x` maps
+  `G(x, α)` onto `G(0, α)`, and the law is invariant under translation (2.1).
+- **Measurability.** `G(x, α)` is an event, by the device of 1.2:
+  `μ ↦ μ|_{B(x, 10α) × ℝ} + δ_{(x, α)}` is measurable, and for `d ≥ 1` the component of `x`,
+  being open, leaves `B(x, 8α)` exactly when it contains a rational point `q` with
+  `‖q − x‖ > 8α`, and each event "`q` is in the component of `x`" is measurable (1.2); for
+  `d = 0` the event is empty.
 - `κ_d ≤ 2^d`, since the unit ball lies in the cube `[−1, 1]^d`; so `κ_d 100^d ≤ 200^d ≤ 3381^d`
   and `λ_d(B(0, 10)) ≤ 20^d`, and all three bounds hold with the single constant `C₀ = 3381^d`:
   `π(10α) ≤ C₀ π(α)² + γ C₀ ε(α)`, `P(D ≥ 18α) ≤ π(α) + γ C₀ ε(α)` and `π(α) ≤ γ C₀ α^d`.
@@ -387,9 +401,10 @@ For every `γ`, `ν` and `α > 0`,
 **Checks.**
 - `21^d` bounds a net of the unit sphere at mutual distances `≥ 1/10`: the balls of radius `1/20`
   around its points are disjoint and lie in `B(0, 21/20)`.
-- Negative control for the strict inequality used in Layer 4: the configuration `δ_{(0, 2α)}` has
-  `D = 4α` and no crossing from the sphere of radius `α` to that of radius `2α`, which `Σ` does not
-  reach. So `{D ≥ 4α}` is not contained in the crossing event; `{D > 4α}` is.
+- Negative control for the strict inequality used in Layer 4, for `d ≥ 1`: the configuration
+  `δ_{(0, 2α)}` has `D = 4α` and no crossing from the sphere of radius `α` to that of radius `2α`,
+  which `Σ` does not reach. So `{D ≥ 4α}` is not contained in the crossing event; `{D > 4α}` is.
+  On `Eucl 0` the same configuration has `D = 0`.
 
 Route. If `G(0, α)` holds, a path in the component from `0` to a point outside `B(0, 8α)` leaves
 the closed ball of radius `α` for the last time at a point of norm `α` lying in a ball centred in
@@ -513,21 +528,21 @@ the proof uses it.
   two moments are `1` whatever `ν`.
 
 Route. Finite case [GT18, Theorem 8]: by 3.3, `π_γ → 0`; with `K` as in 4.4, choose `α₀` with
-`10^s K π_γ ≤ 1/2` beyond `α₀/10` and apply 3.2 as in 4.3 to get `∑ₙ 10^{ns} π_γ(α₀ 10ⁿ) < ∞`, then
-`∑ₙ 10^{ns} P(S(α₀10ⁿ) ↔ S(2α₀10ⁿ)) < ∞` by 3.3. As `0 ∈ S`, `D > 4α` gives a point of `S` of
-norm `> 2α`, and the path in `S` from `0` crosses from norm `α` to norm `2α`; so
-`E D^s < ∞`. `|C| ≤ κ_d D^d` since `S ⊆ B̄(0, D)`. For `#C` put `ℓ` with `γ κ_d ℓ^d = 1/2`; if
-`#C ≥ u`, either `S ⊄ B(0, ℓ u^{1/d})`, so `D ≥ ℓ u^{1/d}`, or at least `u` centres lie in
-`B(0, ℓ u^{1/d})`, a Poisson count of mean `u/2`; the Chernoff bound of the Checks and
-`E D^s < ∞` make `∫ (s/d) u^{s/d − 1} P(#C ≥ u) du` finite. Infinite case [GT18, Lemmas 7, 10]:
+`10^s K π_γ ≤ 1/2` beyond `α₀/10` and `γ K² ε(α₀) ≤ 1/4` (possible since `m_d < ∞` by 2.4, so
+`ε(t) → 0`), and apply 3.2 as in 4.3, with `f(α) = K π_γ(α₀ α)` and `g(α) = γ K² ε(α₀ α/10)`,
+to get `∑ₙ 10^{ns} π_γ(α₀ 10ⁿ) < ∞`, then `∑ₙ 10^{ns} P(S(α₀10ⁿ) ↔ S(2α₀10ⁿ)) < ∞` by 3.3.
+As `0 ∈ S`, `D > 4α` gives a point of `S` of norm `> 2α`, and the path in `S` from `0` crosses from
+norm `α` to norm `2α`; so `E D^s < ∞`. `|C| ≤ κ_d D^d` since `S ⊆ B̄(0, D)`. For `#C` put `ℓ` with
+`γ κ_d ℓ^d = 1/2`; if `#C ≥ u`, either `S ⊄ B(0, ℓ u^{1/d})`, so `D ≥ ℓ u^{1/d}`, or at least `u`
+centres lie in `B(0, ℓ u^{1/d})`, a Poisson count of mean `u/2`; the Chernoff bound of the Checks
+and `E D^s < ∞` make `∫ (s/d) u^{s/d − 1} P(#C ≥ u) du` finite. Infinite case [GT18, Lemmas 7, 10]:
 if `m_d = ∞`, `S = ℝ^d` almost surely (2.4), so `|C| = ∞`, `D = ∞`, and `#C = ∞` because the
-intensity of all centres is infinite. Otherwise `E A^s = ∞` by the law of `A` (2.3) and Tonelli,
-and `D ≥ A`, `|C| ≥ κ_d (A/2)^d`. For `#C` fix `r₀` with `ν((−∞, r₀]) > 0` and let `A'` be `A`
-computed from the balls of radius `> r₀` (so `A' = A` when `A > r₀`, and `E A'^s = ∞`); the
-centres of balls of radius `≤ r₀` in `B(0, A'/2)` lie in `S`, and given the independent
-restriction to radii `> r₀` their number is Poisson with mean `a A'^d`,
-`a = γ ν((−∞, r₀]) κ_d 2^{−d}`. By the Chebyshev bound of the Checks,
-`E #C^{s/d} ≥ ½ (a/2)^{s/d} E[A'^s ; a A'^d ≥ 8] = ∞`.
+intensity of all centres is infinite. Otherwise `E A^s = ∞` by the law of `A` (2.3) and Tonelli, and
+`D ≥ A`, `|C| ≥ κ_d (A/2)^d`. For `#C` fix `r₀` with `ν((−∞, r₀]) > 0` and let `A'` be `A` computed
+from the balls of radius `> r₀` (so `A' = A` when `A > r₀`, and `E A'^s = ∞`); the centres of balls
+of radius `≤ r₀` in `B(0, A'/2)` lie in `S`, and given the independent restriction to radii `> r₀`
+their number is Poisson with mean `a A'^d`, `a = γ ν((−∞, r₀]) κ_d 2^{−d}`. By the Chebyshev bound
+of the Checks, `E #C^{s/d} ≥ ½ (a/2)^{s/d} E[A'^s ; a A'^d ≥ 8] = ∞`.
 
 ### Dependencies
 
@@ -545,8 +560,8 @@ restriction to radii `> r₀` their number is Poisson with mean `a A'^d`,
   section lists "continuum percolation, which takes the Boolean model of 4.1"; this roadmap is that
   consumer, and it uses the supplier's statements as stated. The Poisson random measures,
   superposition, mapping, restriction and void probabilities are those of the pinned Tau Ceti
-  library. Bastiaan Braams's SpatialPointProcessFoundations states the same facts in §§5.1, 5.3 and
-  6.1–6.2 as copies of the pinned declarations, so this roadmap cites the pinned names; its
+  library. Bastiaan Braams's SpatialPointProcessFoundations states the same facts in §§5.1, 5.2 and
+  6.1 as copies of the pinned declarations, so this roadmap cites the pinned names; its
   mixing and ergodicity theorems (§7.4) concern the unmarked stationary process and are not
   needed, because the covering dichotomy is proved here by independence on disjoint windows.
 - **Fixed radius:** the zero–one law, the threshold, its scaling and the bounds for one radius are
@@ -579,10 +594,12 @@ measurable connection profile `φ(s, t, r)` in `[0, 1]`, symmetric, antitone in 
 integrable mean degree), the critical intensity of crossing from `B(0, r)` to the complement of
 `B(0, 2r)` in the connection graph is positive exactly when long edges are absent (`theorem_1`,
 `criticalAnnulusIntensity_pos`). A Boolean model with `m_d < ∞` is such a model with
-`φ(s, t, r) = 1{r < R(s) + R(t)}` for the quantile function `R` of `ν`, long edges are then absent,
-and the qualitative positivity of a subcritical intensity for graph crossings follows; 4.1 and 4.4
-instead give the explicit constant for crossings of `Σ`, and 2.4, 4.2 (converse), 4.3 and 4.5 are
-not there.
+`φ(s, t, r) = 1{R(s) > 0, R(t) > 0, r < R(s) + R(t)}` for the quantile function `R` of `ν` (for
+`d ≥ 1` two open balls meet exactly when both radii are positive and the distance of the centres
+is less than their sum; without the positivity, radii `0` and `1` at distance `1/2` would give
+an edge to an empty ball), long edges are then absent, and the qualitative positivity of a
+subcritical intensity for graph crossings follows; 4.1 and 4.4 instead give the explicit constant
+for crossings of `Σ`, and 2.4, 4.2 (converse), 4.3 and 4.5 are not there.
 
 ## Exact supplier contracts
 
@@ -633,7 +650,8 @@ not there.
 
 - [G] J.-B. Gouéré, Subcritical regimes in the Poisson Boolean model of continuum percolation,
   Ann. Probab. 36 (2008), 1209–1220; arXiv math/0611369v2,
-  https://arxiv.org/abs/math/0611369v2. Theorems 2.1–2.2, Proposition 3.1, Lemmas 3.2–3.9.
+  https://arxiv.org/abs/math/0611369v2 (page numbers refer to this version). Theorems 2.1–2.2,
+  Proposition 3.1, Lemmas 3.2–3.9.
 - [GT17] J.-B. Gouéré and M. Théret, Positivity of the time constant in a continuous model of first
   passage percolation, Electron. J. Probab. 22 (2017); arXiv 1610.05901v2,
   https://arxiv.org/abs/1610.05901v2. Appendix A: Theorem 11, Proposition 12, Lemma 13.
@@ -642,7 +660,7 @@ not there.
   Theorem 8, Proposition 9.
 - [LP] G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
   IMS Textbooks 7, 2018; authors' version https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf.
-  Theorem 16.4, pp. 169–170.
+  Theorem 16.4, p. 169.
 - E. Jacob, Only long edges can erase the subcritical annulus-crossing phase of weight-dependent
   random connection models, arXiv 2311.04023v3, https://arxiv.org/abs/2311.04023v3 (Prior
   formalization).
