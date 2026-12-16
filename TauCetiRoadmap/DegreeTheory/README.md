@@ -340,7 +340,7 @@ for each `e` the diagonalization requirement `G ≠ Φ_e^C` and the minimality r
 relative to `C`: if `Φ_e^{C ⊕ G}` is total, then `Φ_e^{C ⊕ G} ≤_T C` or
 `C ⊕ G ≤_T C ⊕ Φ_e^{C ⊕ G}`); the cover is the degree of `C ⊕ G`, where `G` is the common path.
 
-*Needs:* §§0.4, 2.1.
+*Needs:* §§0.3, 0.4, 2.1.
 
 ### 2.3 Sacks's minimal degree below `0′`
 
@@ -359,7 +359,8 @@ Lemma, not a feature of the construction. Prove the corollaries:
   degree strictly between;
 - **`R ⊊ D(≤0′)`**: some degree below `0′` is not c.e.
 
-*Needs:* §§0.4, 2.1; ComputabilityTheory §§4.3, 9.4; Tau Ceti `TauCeti.exists_low_degree_mem_Ioo`.
+*Needs:* §§0.3, 0.4, 2.1; ComputabilityTheory §§4.3, 9.4; Tau Ceti
+`TauCeti.exists_low_degree_mem_Ioo`.
 
 **Checks.**
 
@@ -733,7 +734,7 @@ after which nodes left of `α` are not visited (§3.1) and positive nodes above 
 (each acts at most once). Its derivation uses that the action at stage `s + 1` is chosen below
 `f_s`.
 
-*Needs:* §§0.4, 3.1–3.3; ComputabilityTheory §§0.2, 9.1.
+*Needs:* §§0.3, 0.4, 3.1–3.3; ComputabilityTheory §§0.2, 9.1.
 
 **Checks.**
 
