@@ -136,9 +136,10 @@ theorem wordAsdimLE_freeAbelian_iff {d : ℕ}
     WordAsdimLE P n ↔ d ≤ n := by
   sorry
 
-/-- A free group has asymptotic dimension at most `1` (§4.2). -/
-theorem wordAsdimLE_one_freeGroup {k : ℕ} (P : Group.Generators (FreeGroup (Fin k)) (Fin k))
-    (hP : P.val = FreeGroup.of) : WordAsdimLE P 1 := by
+/-- The asymptotic dimension of a free group of positive rank is `1` (§4.2). -/
+theorem wordAsdimLE_freeGroup_iff {k : ℕ} (hk : k ≠ 0)
+    (P : Group.Generators (FreeGroup (Fin k)) (Fin k)) (hP : P.val = FreeGroup.of) (n : ℕ) :
+    WordAsdimLE P n ↔ 1 ≤ n := by
   sorry
 
 /-- A group whose word metric satisfies the four-point condition has finite asymptotic
