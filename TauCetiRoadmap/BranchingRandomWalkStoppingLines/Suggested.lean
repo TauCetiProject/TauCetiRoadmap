@@ -47,6 +47,7 @@ abbrev past (B : Rule) : MeasurableSpace Environment :=
 theorem line_properties (B : Rule) :
     (∀ ω : Environment, ∀ u ∈ line B ω, ∀ v ∈ line B ω, u <+: v → u = v) ∧
     Measurable (observe B) ∧
+    (∀ u : Address, MeasurableSet[below u.length] {ω | u ∈ line B ω}) ∧
     (∀ u : Address, MeasurableSet[past B] {ω | u ∈ line B ω}) ∧
     (∀ u : Address, Measurable[past B]
       ({ω | u ∈ line B ω}.indicator (fun ω ↦ path u.length ω u))) := by
@@ -284,12 +285,23 @@ theorem killed_spine {t a : ℝ} (ht : Admissible L t) (ha : 0 ≤ a) {h : ℝ �
 
 /-- §4.2. Escape from every bounded interval under the transformed law follows from
 a positive step probability for the tilted walk and local boundedness of h. -/
+theorem killed_unbounded {t a : ℝ} (ht : Admissible L t) (ha : 0 ≤ a) {h : ℝ → ℝ}
+    (hh : IsKilledHarmonic L t h) (hb : ∀ b : ℝ, BddAbove (h '' Icc 0 b))
+    (hp : 0 < stepLaw L t (Ioi 0))
+    {Q' : Measure (Environment × (ℕ → ℕ))} (hQ' : IsSpine L (killedWeight L t a h) Q') :
+    ∀ᵐ z ∂Q', ∀ b : ℝ, ∃ n : ℕ, b ≤ ray z n := by
+  sorry
+
+/-- §4.2. The upper-line limit at integer levels. -/
 theorem killed_upper_limit {t a : ℝ} (ht : Admissible L t) (ha : 0 ≤ a) {h : ℝ → ℝ}
     (hh : IsKilledHarmonic L t h) (hb : ∀ b : ℝ, BddAbove (h '' Icc 0 b))
     (hp : 0 < stepLaw L t (Ioi 0)) :
     ∀ᵐ ω ∂fieldLaw L, Tendsto (fun k : ℕ ↦ mass (upper k) (killedWeight L t a h) ω)
       atTop (𝓝 (limitMass (killedWeight L t a h) ω)) := by
-  sorry
+  have hw := (killed_spine L ht ha hh).1
+  obtain ⟨Q', hQ', _⟩ := existsUnique_spine L hw
+  exact upper_limit hw hQ' (killed_unbounded L ht ha hh hb hp hQ')
+    (fun k : ℕ ↦ (k : ℝ)) Nat.mono_cast tendsto_natCast_atTop_atTop
 
 /-- §4.2. A concrete harmonic function for the tilted fair-sign walk, including
 noninteger starting heights. -/

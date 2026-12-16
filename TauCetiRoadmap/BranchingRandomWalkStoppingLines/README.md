@@ -296,7 +296,7 @@ expectations gives the limit $q/p$ on $\{p>0\}$, of full $P$-measure.
 For any such $U$, identify $r/p$ there with `U.rnDeriv P` by restricting $U$
 to $\{p>0\}$ and observing that its remaining part on $\{p=0\}$ is singular.
 
-*Needs:* §1.2, §§2.1–2.2; BranchingRandomWalks §1.2; Mathlib conditional expectation, `Integrable.tendsto_ae_condExp` and Lebesgue decomposition.
+*Needs:* §1.2, §§2.1–2.2; BranchingRandomWalks §§1.1–1.2; Mathlib conditional expectation, `Integrable.tendsto_ae_condExp` and Lebesgue decomposition.
 
 ### 3.2 Which mass survives at the limit?
 
@@ -376,7 +376,7 @@ side integrated over the independent increments. For the unweighted
 sum the walk integrand at a finite hit time $n$ gains the factor
 $m(t)^n e^{tS_n}$.
 
-*Needs:* §§2.1–2.3, §§3.1–3.3; BranchingRandomWalks §§2.1–2.2, §3.1, §§3.3–3.4; Mathlib nonnegative integration.
+*Needs:* §§2.1–2.3, §§3.1–3.3; BranchingRandomWalks §2.1, §3.1, §§3.3–3.4; Mathlib nonnegative integration.
 
 **Checks.** For deterministic children at $0,2$ and $t=0$, the line at
 level one contains one vertex at each positive depth. Its mass is
@@ -472,16 +472,18 @@ killing.
 
 ### From BranchingRandomWalks
 
-- §§1.1–1.3 and §2.1 use §§1.1–1.2 for positions on present addresses,
+- Sections 1.1, 1.3 and 2.1 use §§1.1–1.2 for positions on present addresses,
   the full product law including unused addresses, measurability and
-  integration below a fixed depth, and the path measure. Section 3.1
-  uses §1.2 for generation of the full σ-algebra.
+  integration below a fixed depth. Section 1.2 uses these through §1.1
+  of this roadmap. Section 3.1 uses the path measure of §1.1 and the
+  generation of the full σ-algebra in §1.2.
 - Section 2.1 uses §2.1 for the intensity integral as the expected sum
   over occupied slots, and the slot-to-address convention of §3.3.
-- Sections 4.1–4.2 use §§2.1–2.2 for the admissible tilt and path
-  intensity, §3.1 for the generation sums and their limit, and §§3.3–3.4
-  for the marked law with independent tilted increments and the joint
-  selection identity on the full generation past. The prototype imports
+- Sections 4.1–4.2 use §2.1 for the admissible tilt and §3.3 for the
+  marked law with independent tilted increments. Section 4.1 also uses
+  §3.1 for the generation sums and their limit and §3.4 for the joint
+  selection identity on the full generation past. The stopped path
+  formula follows from §2.3 of this roadmap. The prototype imports
   the supplier to share its proposed carriers and laws.
 
 ### From Tau Ceti
