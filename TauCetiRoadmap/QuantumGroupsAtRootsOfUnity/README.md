@@ -1639,6 +1639,22 @@ the evaluation functors); Tau Ceti's comodule categories, the coordinate Hopf al
 forms, `GL_n` point separation, the permutation action on tensor powers and the spin model; the
 SchurWeyl roadmap's §9.3 for a comparison Check.
 
+### 10.8 Bounded tilting complexes and the derived category
+
+For k algebraically closed of characteristic zero and q≠±1 a root of unity, construct the triangulated strong monoidal equivalence Kᵇ(Tilt_q(SL₂))≌Dᵇ(Rep_q(SL₂)) induced by inclusion. Use finite saturated weight ideals in the highest-weight structure: prove higher Ext vanishing between tiltings, construct finite tilting resolutions in each finite ideal, and extend the comparison to every bounded complex using a common finite ideal. Prove independence of the ideal and compatibility with tensor. Do not assume finite global dimension of the entire infinite-weight category or that all tiltings are projective. Identify the standard t-structure on the bounded derived side. Compare the divided-power representations with Ostrik's finite coordinate-Hopf-comodule category, respecting the q/inverse convention; build this comparison rather than identifying categories by name.
+
+Source: Ostrik, *Module categories over representations of SL_q(2) in the non-semisimple case*, arXiv:math/0509530, §2.5, citing Beilinson–Bezrukavnikov–Mirković §1.5.
+
+*Needs:* §§1.1, 1.5, 8.1–8.2, 10.2; BoundedTensorHomotopyCategories §§0.1–0.2, 1.1; Mathlib `DerivedCategory` and native t-structures.
+
+### 10.9 Steinberg detection and non-semisimple blocks
+
+Under §10.8's hypotheses put ℓ=order(q²) and St=T(ℓ−1). Prove St is projective, St⊗Y is projective for every finite-dimensional representation Y, and every indecomposable projective is tilting. In each non-semisimple tilting block identify the endpoint L₀ and chain Lᵢ, i>0, of indecomposable projectives with negligible identity. In singleton blocks the unique indecomposable is negligible and projective. Give neighboring arrows, loop relations and comparison with native Temperley–Lieb blocks, including the pivotal sign. Prove each negligible tilting is a retract of St⊗Y for a tilting Y, and St⊗K splits into projective cohomology for every bounded tilting complex. Deduce that the standard t-structure transported along §10.8 is characterized by Hom(K,Lᵢ[n])=0 for i>0 and n<0 for its ≤0 part, and n>0 for its ≥0 part; singleton blocks test their sole object. Prove finite length of block hearts, enough projectives and generation by subquotients of finite sums of powers of the standard representation. Include the alternative loop convention δ=q+q⁻¹ by replacing the quantum parameter by −q.
+
+Source: Comes–Ostrik arXiv:1304.3491, §2.4 and §4.3.3, citing Andersen–Polo–Wen and Andersen. These projectivity and retract statements are targets, not consequences of a zero-dimensional trace alone.
+
+*Needs:* §§8.1–8.3, 10.2, 10.8; TemperleyLieb §§6.4–6.5, 6.8, 7.1, 7.5; BoundedTensorHomotopyCategories §§1.1–1.3; Mathlib `Projective`, derived homology and native shifts.
+
 ## Scope and ownership
 
 - **Root datum.** Every root datum of finite type (Lusztig 1993, Chapter 2), that is, every
