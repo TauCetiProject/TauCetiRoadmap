@@ -1,0 +1,372 @@
+# Roadmap: ends of graphs and of groups
+
+**Summary.** Remove a finite set of vertices from an infinite graph and count the infinite pieces
+that remain. The largest such count, over all finite sets, is the number of ends of the graph:
+the line has two, the planar grid has one, and the regular tree of degree three has infinitely
+many. For a finitely generated group the number of ends of a Cayley graph does not depend on the
+finite generating family, and it is one of the first invariants that tell groups apart up to
+quasi-isometry. This roadmap builds the number of ends of a locally finite graph and of a
+finitely generated group, and proves the classical theorems about it. It follows Office Hour 10 of
+*Office Hours with a Geometric Group Theorist*.
+
+The headline theorems are these.
+
+- *Invariance.* Quasi-isometric locally finite connected graphs have the same number of ends.
+  The number of ends of a finitely generated group does not depend on the finite generating
+  family, and quasi-isometric finitely generated groups have the same number of ends. In
+  particular a subgroup of finite index has as many ends as the group.
+- *Freudenthal–Hopf.* A finitely generated group has zero, one, two or infinitely many ends, and
+  it has none if and only if it is finite.
+- *Computations.* `ℤ` has two ends, `ℤⁿ` has one for `n ≥ 2`, and a free group of rank at least
+  two has infinitely many. A semidirect product of two infinite finitely generated groups has one
+  end.
+- *Two ends.* A finitely generated group has two ends if and only if it is infinite and has an
+  infinite cyclic subgroup of finite index. Hence a finitely generated group quasi-isometric to
+  `ℤ` has a subgroup of finite index isomorphic to `ℤ`.
+
+Neighbours:
+- **Mathlib** supplies the ends of a graph as a type (`SimpleGraph.end`), the components of the
+  complement of a set of vertices, and virtually cyclic groups.
+- **QuasiIsometries** supplies the Cayley graph of a generating family with its distance,
+  change of generators and quasi-isometry of groups; it cites this roadmap for the fact that `ℝ`
+  is not quasi-isometric to a half-line and for groups quasi-isometric to `ℤ`.
+- **GraphSymmetryAndCayleyGraphs** supplies the automorphisms of a Cayley graph given by left
+  multiplication, used to translate finite sets in the Freudenthal–Hopf argument.
+- **GraphConnectivityAndFlows** owns connectivity of finite graphs; nothing of it is used.
+- **FreeGroupsAndLimitGroups** owns splittings of groups; Stallings' theorem on groups with more
+  than one end would connect the two roadmaps and is not a target here.
+
+How to read the build: Layer 1 is the number of ends of a graph. Layer 2 is the number of ends of
+a group and its invariance, with the Freudenthal–Hopf theorem. Layer 3 holds the computations.
+Layer 4 is two-ended groups.
+
+## Conventions
+
+- **Graphs** are Mathlib's simple graphs on a vertex type `V`. The theorems are for graphs that
+  are locally finite (`SimpleGraph.LocallyFinite`) and connected; the definition of the number of
+  ends is made for every graph.
+- **Components of a complement.** For a set `K` of vertices, `G.ComponentCompl K` is Mathlib's
+  type of connected components of the graph induced on the complement of `K`, and `C.supp` is the
+  set of vertices of the component `C`.
+- **The number of ends** is an element of `ℕ∞`, with `⊤` for infinitely many. No distinction is
+  made between infinite cardinalities.
+- **Quasi-isometries of graphs** are stated with Mathlib's `SimpleGraph.dist`, without putting a
+  metric space structure on the vertices: a map `f : V → W` between connected graphs `G` and `H`
+  is a quasi-isometry when there is `c : ℕ` with `H.dist (f u) (f v) ≤ c * G.dist u v + c` and
+  `G.dist u v ≤ c * H.dist (f u) (f v) + c` for all `u, v`, and every vertex of `H` is within
+  `H.dist` at most `c` of the range of `f`.
+- **Groups.** `Group.numEnds G` is defined for groups with `Group.FG G`. The Cayley graph is that
+  of QuasiIsometries §3.2, `P.cayleySimpleGraph`, for a generating family `P`.
+- **Names.** A name in code font that is neither in Mathlib or Tau Ceti nor declared in
+  `Suggested.lean` is a proposed name for a target of this roadmap.
+
+## Layer 1: ends of graphs
+
+### 1.1 The number of ends
+
+Define `SimpleGraph.numEnds G : ℕ∞` as the supremum, over finite sets `K : Finset V`, of the
+number `ENat.card {C : G.ComponentCompl K // C.supp.Infinite}` of infinite components of the
+complement of `K`. Prove, for a locally finite connected graph `G`:
+- every `G.ComponentCompl K`, for finite `K`, is finite, and for `K ⊆ L` every infinite component
+  of the complement of `K` contains an infinite component of the complement of `L`; hence the
+  number of infinite components is monotone in `K`;
+- the supremum may be taken over any family of finite sets such that every finite set is
+  contained in one of them, for example the balls `{v | G.dist v₀ v ≤ n}` about a vertex;
+- `numEnds_eq_card_end`: `G.numEnds = ENat.card G.end`, for Mathlib's `SimpleGraph.end`; that
+  the right-hand side is not `0` for infinite `V` is Mathlib's
+  `SimpleGraph.nonempty_ends_of_infinite`;
+- `G.numEnds = 0` iff `V` is finite;
+- a graph isomorphism preserves `numEnds`.
+
+*Needs:* Mathlib `SimpleGraph.ComponentCompl`, `SimpleGraph.ComponentCompl.supp`,
+`SimpleGraph.end`, `SimpleGraph.nonempty_ends_of_infinite`, `SimpleGraph.LocallyFinite`,
+`ENat.card`.
+
+**Checks.**
+
+- For a graph with finitely many vertices, `numEnds = 0`.
+- Local finiteness is needed for monotonicity: in the star with centre `o` and leaves indexed by
+  `ℕ`, the complement of `∅` has one infinite component and the complement of `{o}` has none.
+- For a graph that is not connected the definition still counts: the disjoint union of two
+  copies of the ray `SimpleGraph.hasse ℕ` has `numEnds = 2`.
+
+### 1.2 First examples
+
+Prove:
+- `(SimpleGraph.hasse ℕ).numEnds = 1`, the ray;
+- `(SimpleGraph.hasse ℤ).numEnds = 2`, the line;
+- `(SimpleGraph.hasse ℤ □ SimpleGraph.hasse ℤ).numEnds = 1`, the planar grid;
+- a locally finite tree in which every vertex has degree at least `3` has `numEnds = ⊤`.
+
+*Needs:* §1.1; Mathlib `SimpleGraph.hasse`, `SimpleGraph.boxProd`, `SimpleGraph.IsTree`,
+`SimpleGraph.degree`.
+
+**Checks.**
+
+- In the grid, removing the square `{(i, j) | |i| ≤ n ∧ |j| ≤ n}` leaves one component, infinite;
+  removing its boundary `{(i, j) | max |i| |j| = n}`, for `n ≥ 1`, leaves two, of which one is
+  infinite (clayMargalit17, Office Hour 10, §10.2).
+- In the regular tree of degree `4`, removing one vertex leaves `4` infinite components, removing
+  two adjacent vertices leaves `6`, and removing two vertices at distance `2` leaves `7`
+  (clayMargalit17, Office Hour 10, §10.2 and Exercise 3).
+- A tree in which every vertex has degree `2` is the line, with two ends: degree at least `3` is
+  needed.
+
+### 1.3 Invariance under quasi-isometry
+
+Prove (`SimpleGraph.numEnds_eq_of_quasiIsometry`): if `G` and `H` are locally finite connected
+graphs and `f : V → W` is a quasi-isometry in the sense of the conventions, then
+`G.numEnds = H.numEnds`.
+
+Deduce that `ℝ` and `Set.Ici (0 : ℝ)` are not quasi-isometric as metric spaces
+(`Metric.QuasiIsometric` of QuasiIsometries §1.5): otherwise `ℤ` and `ℕ`, with the restricted
+metrics, which are the graph distances of `SimpleGraph.hasse ℤ` and `SimpleGraph.hasse ℕ`, would
+be quasi-isometric.
+
+*Proof sketch.* For a finite `K ⊆ W` let `K'` be the set of vertices of `G` whose image is within
+`2 c` of `K`; it is finite. Two vertices in one component of the complement of `K'` have images
+in one component of the complement of `K`, because adjacent vertices have images joined by a path
+of length at most `2 c`, which avoids `K`. The fibres of `f` are finite, so this gives a map from
+infinite components for `K'` to infinite components for `K`. It is onto, because the range of `f`
+is `c`-dense and the finite components for `K'` have finitely many vertices in all. Hence
+`H.numEnds ≤ G.numEnds`, and symmetrically with a quasi-inverse.
+
+*Needs:* §1.1; QuasiIsometries §§1.4, 1.5; Mathlib `SimpleGraph.dist`.
+
+**Checks.**
+
+- The map `ℤ → ℤ`, `n ↦ 2 n`, is a quasi-isometry of `SimpleGraph.hasse ℤ` that is not surjective.
+- The map `ℕ → ℤ`, `n ↦ n`, satisfies both distance inequalities and is not a quasi-isometry: its
+  range is not coarsely dense, and the numbers of ends differ.
+
+### Dependencies
+
+QuasiIsometries §§1.4, 1.5; Mathlib `SimpleGraph.end`, `SimpleGraph.ComponentCompl`.
+
+## Layer 2: ends of groups
+
+### 2.1 The number of ends of a group
+
+Define `Group.Generators.numEnds P` as `P.cayleySimpleGraph.numEnds`, and prove that for
+generating families `P`, `Q` of the same group with finite index types,
+`P.numEnds = Q.numEnds` (clayMargalit17, Theorem 10.2). Define `Group.numEnds G : ℕ∞`, for a
+group with `Group.FG G`, as this common value, and prove `Group.numEnds G = P.numEnds` for every
+generating family `P` with finite index type.
+
+*Needs:* §1.3; QuasiIsometries §§3.2, 3.3; GraphSymmetryAndCayleyGraphs §3.1; Mathlib
+`Group.Generators`, `Group.fg_iff_nonempty_finite_generators`.
+
+**Checks.**
+
+- For `ℤ` with the family `(1)` the Cayley graph is `SimpleGraph.hasse ℤ`; with the family
+  `(2, 3)` it is a different graph, and both have two ends.
+- With an infinite index type the count changes: for the family of all elements of `ℤ` the
+  Cayley graph is complete, and the complement of every finite set is one infinite component.
+
+### 2.2 Invariance
+
+Prove:
+- `Group.numEnds_eq_of_quasiIsometric`: if `Group.QuasiIsometric G H` then
+  `Group.numEnds G = Group.numEnds H` (clayMargalit17, Theorem 10.3);
+- for a subgroup `H` of finite index in a finitely generated group `G`,
+  `Group.numEnds H = Group.numEnds G` (clayMargalit17, Theorem 10.6);
+- for a finite normal subgroup `N`, `Group.numEnds (G ⧸ N) = Group.numEnds G`.
+
+*Needs:* §§1.3, 2.1; QuasiIsometries §§3.2, 5.1, 5.2.
+
+**Checks.**
+
+- The infinite dihedral group `DihedralGroup 0` has two ends.
+
+### 2.3 The Freudenthal–Hopf theorem
+
+Prove:
+- `Group.numEnds G = 0` iff `G` is finite;
+- `Group.numEnds G ∈ ({0, 1, 2, ⊤} : Set ℕ∞)` (clayMargalit17, Theorem 10.4).
+
+*Proof sketch.* Suppose a finite set `K` of vertices of a Cayley graph has `m ≥ 3` infinite
+components in its complement; enlarging `K`, it is connected. The group is infinite and the graph
+locally finite, so some `g` has `g K` disjoint from `K` and contained in an infinite component
+`C` of the complement of `K`. Left multiplication by `g` is an automorphism, so the complement of
+`g K` has `m` infinite components; the connected set `K` lies in one of them, and at least `m - 1`
+others lie inside `C` and are components of the complement of `K ∪ g K`. That complement has at
+least `(m - 1) + (m - 1) > m` infinite components.
+
+*Needs:* §§1.1, 2.1; QuasiIsometries §3.2; GraphSymmetryAndCayleyGraphs §3.2.
+
+**Checks.**
+
+- The theorem is about groups: the graph obtained from three rays by identifying their initial
+  vertices is locally finite and connected with exactly three ends.
+
+### Dependencies
+
+Layer 1; QuasiIsometries §§3.2, 3.3, 5.1, 5.2; GraphSymmetryAndCayleyGraphs §§3.1, 3.2.
+
+## Layer 3: computations
+
+### 3.1 Free abelian and free groups
+
+Prove:
+- `Group.numEnds (Multiplicative ℤ) = 2`;
+- `Group.numEnds (Multiplicative (Fin n → ℤ)) = 1` for `n ≥ 2`;
+- the Cayley graph of `FreeGroup α` for the family `FreeGroup.of` is a tree
+  (`SimpleGraph.IsTree`), in which every vertex has `2 |α|` neighbours when `α` is finite;
+- `Group.numEnds (FreeGroup (Fin n)) = ⊤` for `n ≥ 2`.
+
+*Proof sketch.* The Cayley graph of `ℤⁿ` for the standard family is the `n`-fold box product of
+lines; the complement of a finite set in it has one infinite component for `n ≥ 2`, as in §1.2.
+For the free group, a closed walk without backtracking in the Cayley graph would give a nonempty
+reduced word with trivial product.
+
+*Needs:* §§1.2, 2.1; QuasiIsometries §3.2; Mathlib `FreeGroup.norm`.
+
+**Checks.**
+
+- `ℤ`, `ℤ²` and `FreeGroup (Fin 2)` have `2`, `1` and `⊤` ends, so no two of them are
+  quasi-isometric.
+- `FreeGroup (Fin 1)` is `ℤ` and has two ends: rank at least `2` is needed.
+
+### 3.2 Semidirect products
+
+Prove that `N ⋊[φ] G` is finitely generated when `N` and `G` are, and (clayMargalit17, Theorem
+10.5): if `N` and `G` are infinite finitely generated groups and `φ : G →* MulAut N`, then
+`Group.numEnds (N ⋊[φ] G) = 1`. In particular `Group.numEnds (N × G) = 1`.
+
+*Proof sketch.* Use the union of finite generating families of `N` and `G`. Every element is
+uniquely `n g`. For a finite set `K` of vertices, all but finitely many cosets `n G` and all but
+finitely many cosets `g N` avoid `K`, each such coset spans a connected subgraph, and any two of
+these subgraphs are joined through a third; every vertex outside a larger finite set is joined to
+one of them. (clayMargalit17, Office Hour 10, Exercises 14–16.)
+
+*Needs:* §2.1; QuasiIsometries §3.2; Mathlib `SemidirectProduct`.
+
+**Checks.**
+
+- `FreeGroup (Fin 2) × ℤ/2` has infinitely many ends, by §2.2: both factors must be infinite.
+- `ℤ × ℤ` is the case `N = G = ℤ` with the trivial action.
+
+### Dependencies
+
+Layers 1–2; QuasiIsometries §3.2; Mathlib `SemidirectProduct`.
+
+## Layer 4: groups with two ends
+
+### 4.1 The characterization
+
+Prove, for a finitely generated group `G`:
+- `Group.numEnds G = 2` iff `G` is infinite and `Group.IsVirtuallyCyclic G`;
+- hence `Group.IsVirtuallyCyclic G` iff `Group.numEnds G = 0` or `Group.numEnds G = 2`.
+
+*Proof sketch.* If `G` is infinite and virtually cyclic, it has a subgroup of finite index
+isomorphic to `ℤ`, and §§2.2, 3.1 apply. Conversely let `G` have two ends, let `K` be a finite
+connected set of vertices of a Cayley graph whose complement has two infinite components, and let
+`A` be one of them together with the finite components. For `g : G` the symmetric difference of
+`A` and `g A` is finite or cofinite; the elements for which it is finite form a subgroup `H` of
+index at most `2`. On `H` the function `g ↦ |g A \ A| - |A \ g A|` is a homomorphism to `ℤ`, with
+finite kernel and nonzero image. (clayMargalit17, Office Hour 7, §7.5; stallings71; scottWall79,
+Theorem 5.12.)
+
+*Needs:* §§2.2, 2.3, 3.1; Mathlib `Group.IsVirtuallyCyclic`.
+
+**Checks.**
+
+- `ℤ²` has one end and is not virtually cyclic, so having at most two ends does not characterize
+  virtually cyclic groups; the statement in the module documentation of Mathlib's
+  `VirtuallyCyclic.lean` is to be read as the second item above.
+- `DihedralGroup 0` has two ends; it is virtually cyclic and not cyclic.
+
+### 4.2 Groups quasi-isometric to the integers
+
+Prove (clayMargalit17, Theorem 7.6): if `Group.QuasiIsometric G (Multiplicative ℤ)`, then `G` has
+a subgroup of finite index isomorphic to `Multiplicative ℤ`.
+
+*Needs:* §§2.2, 3.1, 4.1; QuasiIsometries §5.1.
+
+**Checks.**
+
+- The converse is QuasiIsometries §5.2.
+- `ℤ × ℤ/2` and `DihedralGroup 0` are both quasi-isometric to `ℤ`, and are not isomorphic.
+
+### Dependencies
+
+Layers 1–3; QuasiIsometries §5.1; Mathlib `Group.IsVirtuallyCyclic`.
+
+## Downstream consumers
+
+- **QuasiIsometries**: the Checks of its §§1.4 and 5.4 refer to §1.3 and §3.1 here, and its scope
+  statement to §4.2.
+- **AsymptoticDimension**: its §4.2 uses §3.1, the Cayley graph of a free group as a tree.
+- **RightAngledArtinGroups**, **LamplighterGroups** and **ThompsonGroupF** leave the number of
+  ends of their groups out of scope; it would be computed with §§2.3 and 3.2.
+
+## Scope and ownership
+
+- **Owned here.** The number of ends of a graph, its description by Mathlib's ends and its
+  invariance under quasi-isometry (Layer 1); the number of ends of a finitely generated group,
+  its invariance and the Freudenthal–Hopf theorem (Layer 2); the ends of `ℤⁿ`, of free groups and
+  of semidirect products (Layer 3); the characterization of two-ended groups and of groups
+  quasi-isometric to `ℤ` (Layer 4).
+- **Supplied by Mathlib at the pin.** Components of complements, the type of ends of a graph and
+  its nonemptiness for infinite locally finite connected graphs, Hasse diagrams and box products
+  of graphs, semidirect products, virtually cyclic groups.
+- **Left to QuasiIsometries.** Cayley graphs and their distance, quasi-isometries of groups.
+- **Left to GraphSymmetryAndCayleyGraphs.** The action of a group on its Cayley graphs.
+- **Left to SurfaceBundlesAndMappingClassGroupsOfSpheres.** That the braid groups on at least
+  three strands have one end (clayMargalit17, Theorem 10.7); it follows from §§2.2 and 3.2 once
+  the pure braid group is written as a semidirect product of a free group by a pure braid group
+  on one strand less.
+- **Not in scope.** Stallings' theorem, that a finitely generated group with more than one end
+  splits over a finite subgroup; the topology on the space of ends, the space of ends of a tree
+  as a Cantor set, and the action of a group on its ends (clayMargalit17, §10.5); ends of
+  topological spaces and their comparison with ends of graphs; ends of groups that are not
+  finitely generated; ends of pairs of groups and of Schreier graphs; the cohomological
+  description of the number of ends.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- `SimpleGraph.ComponentCompl`, `SimpleGraph.ComponentCompl.supp`,
+  `SimpleGraph.ComponentCompl.hom`, `SimpleGraph.end`
+  (`Mathlib/Combinatorics/SimpleGraph/Ends/Defs.lean`); `SimpleGraph.nonempty_ends_of_infinite`
+  (`Mathlib/Combinatorics/SimpleGraph/Ends/Properties.lean`).
+- `SimpleGraph.LocallyFinite`, `SimpleGraph.degree`
+  (`Mathlib/Combinatorics/SimpleGraph/Finite.lean`); `SimpleGraph.dist`
+  (`Mathlib/Combinatorics/SimpleGraph/Metric.lean`); `SimpleGraph.IsTree`.
+- `SimpleGraph.hasse` (`Mathlib/Combinatorics/SimpleGraph/Hasse.lean`); `SimpleGraph.boxProd`
+  (`Mathlib/Combinatorics/SimpleGraph/Prod.lean`).
+- `ENat.card` (`Mathlib/SetTheory/Cardinal/Finite.lean`).
+- `Group.FG`, `Group.Generators`, `Group.fg_iff_nonempty_finite_generators`
+  (`Mathlib/GroupTheory/Generators.lean`).
+- `SemidirectProduct` (`Mathlib/GroupTheory/SemidirectProduct.lean`);
+  `Group.IsVirtuallyCyclic` (`Mathlib/GroupTheory/SpecificGroups/VirtuallyCyclic.lean`);
+  `DihedralGroup`.
+
+### From other roadmaps
+
+- **QuasiIsometries**: §1.4 (quasi-inverses), §1.5 (`Metric.QuasiIsometric`), §3.2
+  (`Group.Generators.cayleySimpleGraph`, `dist_cayleySimpleGraph`), §3.3 (change of generators),
+  §5.1 (`Group.QuasiIsometric`), §5.2 (finite index and finite kernels).
+- **GraphSymmetryAndCayleyGraphs**: §3.1 (`connected_mulCayley_iff`), §3.2 (`mulLeftIso`).
+
+## References
+
+- **clayMargalit17.** M. Clay and D. Margalit (eds.), *Office Hours with a Geometric Group
+  Theorist*, Princeton University Press (2017). Office Hour 10 (N. Koban, J. Meier, *Ends of
+  groups*): Theorems 10.2–10.6, Exercises 14–16. Office Hour 7, Theorem 7.6.
+- **freudenthal45.** H. Freudenthal, *Über die Enden diskreter Räume und Gruppen*, Comment. Math.
+  Helv. 17 (1945), 1–38.
+- **hopf44.** H. Hopf, *Enden offener Räume und unendliche diskontinuierliche Gruppen*, Comment.
+  Math. Helv. 16 (1944), 81–100.
+- **meier08.** J. Meier, *Groups, Graphs and Trees*, London Math. Soc. Student Texts 73, Cambridge
+  University Press (2008), Chapter 11.
+- **scottWall79.** P. Scott and C. T. C. Wall, *Topological methods in group theory*, in
+  *Homological Group Theory*, London Math. Soc. Lecture Note Ser. 36, Cambridge University Press
+  (1979), 137–203, Section 5.
+- **stallings71.** J. Stallings, *Group Theory and Three-Dimensional Manifolds*, Yale University
+  Press (1971).
+- **Existing formalizations.** Mathlib's ends of graphs (A. Rao, R. Bottinelli). D. Kaysin,
+  `lean-coarse-geometry` (<https://github.com/dkaysin/lean-coarse-geometry>): the number of ends
+  of a locally finite graph, its equality with the cardinality of `SimpleGraph.end`, and its
+  invariance under quasi-isometry.
