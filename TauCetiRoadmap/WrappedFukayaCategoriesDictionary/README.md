@@ -1186,7 +1186,8 @@ Check). If `λ_X|_L ≡ 0` and `λ_Y|_K ≡ 0`, that is, if both branes are coni
 needed (GPS24a §1.2, after Theorem 1.5; §7.2). The **Künneth functor** is the `A∞`-functor with two
 entries `W(X, 𝔣), W(Y, 𝔤) → W((X, 𝔣) × (Y, 𝔤))` sending `(L, K)` to `L ×̃ K`. Functors with two
 entries are DGAInfinity §2.5 (Exact supplier contracts, below): components `F^(k,l)`,
-`k + l ≥ 1`, of degree `1 − k − l`, on pairs of composable chains (Lyu15 §0.25). The Künneth functor
+`k + l ≥ 1`, of degree `1 − k − l`, on pairs of composable chains; for one-object categories, that
+is `A∞`-algebras, they are the morphisms with two arguments of Lyu15 §0.25. The Künneth functor
 is built from product Floer data and the Künneth **trimodule**, a functor with two entries with
 values in modules (GPS24a §8.2, (8.12)), shown to be representable (GPS24a §§8.1–8.3). GPS24a
 footnote 1 explains that its `W(X) ⊗ W(Y) → W(X × Y)` denotes such a functor, and no tensor
@@ -1987,10 +1988,10 @@ Assumed of §2.5, the section at the end of DGAInfinity Layer 2: for `A∞`-cate
 an `A∞`-functor with two entries `F : A, B → C` is a map `Ob A × Ob B → Ob C` with multilinear
 components `F^(k,l)`, `k + l ≥ 1`, on pairs of composable chains of `A` and `B`, of degree
 `1 − k − l`, whose equations say that the induced map `Tᶜ(sA) ⊠ Tᶜ(sB) → Tᶜ(sC)` of coaugmented
-bar coalgebras is a coalgebra map intertwining `b ⊗ 1 + 1 ⊗ b` with `b` (Lyu15 §0.2, §0.25 and
-(0.10), §2.6); fixing an object of either entry gives an `A∞`-functor of the other (§2.3), and on
-cohomology the two composites agree up to the Koszul sign. §7.1 builds the Künneth functor as such
-a functor.
+bar coalgebras is a coalgebra map intertwining `b ⊗ 1 + 1 ⊗ b` with `b` (for one-object
+categories, that is `A∞`-algebras, Lyu15 §0.25 and (0.10)); fixing an object of either entry
+gives an `A∞`-functor of the other (§2.3), and on cohomology the two composites agree up to the
+Koszul sign. §7.1 builds the Künneth functor as such a functor.
 
 ### From TauCetiRoadmap.MorseTheory
 
