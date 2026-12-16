@@ -41,9 +41,9 @@ the iterated trees of strategies of §3.5, and the constructions of Layer 4.
 Proved: oracle extension, the constant simulation and the Check of §0.1; the Checks of §0.2 (no set
 degree covers `⊥` among the degrees of partial functions; a partial degree above `⊥` bounding no
 nonzero set degree); the join, bottom and jump of `SetDegree`; the Friedberg–Muchnik Check of §0.3;
-the corollaries of §1.4 from Spector's theorem; the corollaries of §2.3 (a minimal set degree
-contains no c.e. set; `R ⊊ D(≤0′)`); everything in §§3.1–3.4; the corollaries of §§4.2–4.4 from the
-headline statements, and the Check of §4.3 (`SetDegree` is not densely ordered).
+the corollaries of §1.4 from Spector's theorem; the Check of §2.2 (`SetDegree` is not densely
+ordered); the corollaries of §2.3 (a minimal set degree contains no c.e. set; `R ⊊ D(≤0′)`);
+everything in §§3.1–3.4; the corollaries of §§4.2–4.4 from the headline statements.
 
 Admitted, with `sorry`: every other theorem below.
 -/
@@ -481,6 +481,14 @@ theorem jump_bot : jump ⊥ = zeroJump := by
 theorem exists_isMinimal_le_jump_zeroJump : ∃ d, IsMinimal d ∧ d ≤ jump zeroJump := by
   obtain ⟨d, hd, hle⟩ := exists_covBy_le_jump_jump ⊥
   exact ⟨d, hd, jump_bot ▸ hle⟩
+
+/-- **Check (§2.2).** The set degrees are not dense: a minimal degree has nothing strictly between
+it and `⊥`. -/
+theorem not_denselyOrdered : ¬DenselyOrdered SetDegree := by
+  intro h
+  obtain ⟨d, hd, -⟩ := exists_isMinimal_le_jump_zeroJump
+  obtain ⟨c, h₁, h₂⟩ := exists_between hd.lt
+  exact hd.2 h₁ h₂
 
 /-- **Sacks's minimal degree below `0′`** (Shore, Thm 9.3.1). -/
 theorem exists_isMinimal_le_zeroJump : ∃ d, IsMinimal d ∧ d ≤ zeroJump := by
@@ -1527,14 +1535,6 @@ theorem exists_isCE_mem_Ioo {a b : SetDegree} (ha : IsCE a) (hb : IsCE b) (hab :
   refine ⟨of (A.turingJoin D), ?_, h₁, h₂⟩
   rw [of_sup]
   exact IsCE.sup ⟨A, hA, rfl⟩ ⟨D, hD, rfl⟩
-
-/-- **Check (§4.3).** The set degrees are not dense: a minimal degree has nothing strictly between
-it and `⊥`. -/
-theorem not_denselyOrdered : ¬DenselyOrdered SetDegree := by
-  intro h
-  obtain ⟨d, hd, -⟩ := exists_isMinimal_le_zeroJump
-  obtain ⟨c, h₁, h₂⟩ := exists_between hd.lt
-  exact hd.2 h₁ h₂
 
 /-! ### §4.4 The Lachlan–Yates minimal pair -/
 

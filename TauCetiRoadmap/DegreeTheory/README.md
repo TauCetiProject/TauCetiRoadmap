@@ -344,6 +344,10 @@ relative to `C`: if `Φ_e^{C ⊕ G}` is total, then `Φ_e^{C ⊕ G} ≤_T C` or
 
 *Needs:* §§0.3, 0.4, 2.1.
 
+**Checks.**
+
+- `D` is not dense: a minimal degree has nothing strictly between it and `0`.
+
 ### 2.3 Sacks's minimal degree below `0′`
 
 Prove **Sacks's theorem** (Shore, Thm 9.3.1, p. 124): there is a minimal degree below `0′`.
@@ -710,11 +714,13 @@ functions, so the requirements are unchanged and the conventions on uses that Le
 
 Lempp–Lerman's variant (21′) (pp. 16–17) is a remark there and is not the route.
 
-*Needs:* §§0.3, 2.2, 3.5, 3.6; ComputabilityTheory §§0.2, 1.2.
+*Needs:* §§0.3, 3.5, 3.6; ComputabilityTheory §§0.2, 1.2, 9.4.
 
 **Checks.**
 
-- Density fails in `D`: a minimal degree (§2.2) has nothing strictly between it and `0`.
+- With `D` computable, the theorem gives a nonzero c.e. degree strictly below every noncomputable
+  c.e. degree; ComputabilityTheory §9.4 obtains this from Sacks splitting by finite injury, so the
+  infinite injury is needed only when `D` is not computable.
 
 ### 4.4 The Lachlan–Yates minimal pair
 
