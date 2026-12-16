@@ -435,6 +435,7 @@ body:
         - GammaBetaAndLaplaceIntegralsOnMatrixCones
         - GanGrossPrasadUnitaryGroups
         - GaugeQuiltFieldTheory
+        - GaussManinAndKatzPCurvature
         - GaussQuadratureErrorsAndExtrapolation
         - GaussianComparisonInequalities
         - GaussianFieldsSupremaAndExcursions
@@ -614,6 +615,7 @@ body:
         - LaguerreJacobi
         - LangevinAndHamiltonianMonteCarlo
         - LanglandsParameterStacks
+        - LanglandsParametersAndPacketsDictionary
         - LaplaceTransformConditionalConvergenceAndAbscissae
         - LaplacianEigenvaluesOfGraphs
         - LaplacianSpectraAndSpanningTrees
@@ -641,6 +643,7 @@ body:
         - LinearQuadraticControl
         - LinearSystemsAndControl
         - LocalAnabelianGeometry
+        - LocalAnabelianGeometryPartII
         - LocalExplicitReciprocity
         - LocalFieldsRamificationPartII
         - LocalGaloisDeformationRings
@@ -954,6 +957,7 @@ body:
         - RealSurfacePeriodIndex
         - RealVariableHarmonicAnalysis
         - RealZerosOfRandomPolynomials
+        - RedeiReciprocityAndEightRanks
         - ReductiveGroups
         - ReductiveGroupsPartII
         - ReductiveGroupsPartIII
@@ -1044,6 +1048,7 @@ body:
         - SoftmaxCrossEntropyAndAttention
         - SolidAnalyticRings
         - SolitaryWavesAndBlowUp
+        - SolvingPolynomialEquationsByRadicals
         - SpanningTreesAndShortestPaths
         - SpatialCoxAndClusterProcesses
         - SpatialLinearPredictionAndLikelihood
@@ -1201,6 +1206,7 @@ body:
         - WidthsOfFunctionClasses
         - WienerChaosAndMalliavinCalculus
         - WilksLambdaAndMANOVA
+        - WrappedFukayaCategoriesDictionary
         - Yamabe
         - YangMillsConnectionsAndCaloricGauge
         - YoungIntegrationAndRoughPaths
