@@ -3604,9 +3604,10 @@ sites* (Layer CR.1) states the localisation only for open subschemes. T, a thick
 U, is affine, and p is locally nilpotent on T, so p is nilpotent on T; since
 ℙ^r_T is a smooth lift of ℙ^r_U over T, *Smooth-lift comparison and PD filtration* (Layer CR.2) identifies RΓ_crys(ℙ^r_U/T)
 with RΓ(ℙ^r_T,Ω^•_(ℙ^r_T/T)), whose cohomology is free over Γ(T,O_T) on the powers 1,h,…,h^r of
-the de Rham first Chern class h of O(1) and zero in odd degrees (the de Rham cohomology of
-projective space over any ring in (a) of *Proper smooth tests and a crystalline torsion
-surface*); by (4) and (5) of *The crystalline first Chern class and the hyperplane class*, ξ
+the de Rham first Chern class h of O(1) and zero in odd degrees, by the projective-space
+de Rham calculation over the affine base ring `Γ(T,O_T)`
+([Stacks, Lemma 50.11.4](https://stacks.math.columbia.edu/tag/0FMJ), also used in (a) of
+*Proper smooth tests and a crystalline torsion surface*); by (4) and (5) of *The crystalline first Chern class and the hyperplane class*, ξ
 restricts to h. Applying RΓ((X/S)_crys,−), with RΓ((X/S)_crys,Rπ_crys,*O_(P/S))=RΓ_crys(P/S),
 gives (2). (3) follows from the naturality of c₁ and of cup products for pullback along the
 morphisms f_cris of *Morphisms and comparisons of crystalline sites*, the projection ℙ(g^*E)→P
@@ -7434,14 +7435,10 @@ Theorem 4.1; I.5; II.Lemma 2.1, p.199.) *Needs:*
 *Finite and infinite crystalline de Rham–Witt comparison* (Layer CR.4); *Semilinear crystalline
 Frobenius and linearization* (Layer CR.3); *Graded and crystalline Frobenius conventions* (Layer
 CR.4); EnhancedDerivedSheaves Layer E1 (*The enhanced derived
-category*); SchemeAndStackFoundations Layer 2 (*Coherent Grothendieck duality*,
-from which this target constructs the coherent external-product and counit comparison);
-SchemeAndStackFoundations Layer 2 (*Coherent Grothendieck duality*: f^! ≅ f^*(−) ⊗ Ω^d[d] for
-smooth f); SchemeAndStackFoundations Layer 2 (*Proper coherent trace*); SchemeAndStackFoundations
-Layer 2 (*Coherent Grothendieck duality*: the formula for finite morphisms);
-SchemeAndStackFoundations Layer 2 (*Coherent Grothendieck duality*: (g∘f)^! ≅ f^!g^!);
-SchemeAndStackFoundations Layer 2; *Vanishing of the top coherent de Rham differential* (Layer
-CR.3).
+category*); SchemeAndStackFoundations §§2.18–2.19 (derived quasi-coherent categories,
+the proper coherent trace, and the smooth, finite and composition formulas for the upper
+shriek functor, used to construct the coherent external-product and counit comparison);
+*Vanishing of the top coherent de Rham differential* (Layer CR.3).
 
 **Checks.**
 

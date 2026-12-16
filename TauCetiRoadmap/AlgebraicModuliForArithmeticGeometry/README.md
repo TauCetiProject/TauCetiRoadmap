@@ -170,7 +170,7 @@ The API provides:
 - On `P(L)`, the universal quotient line is `L`, fixing the quotient
   convention against its dual.
 
-Prove `rankOneGrassmannComparison`. Identify `P(E)` with the rank-one quotient Grassmannian, including the actual universal quotient, structure map and arbitrary base change. On finite locally free E this compares with ModularCurves §0G; on general finite-type E it uses the coherent extension below.
+Prove `rankOneGrassmannComparison`. Identify `P(E)` with the rank-one quotient Grassmannian, including the actual universal quotient, structure map and arbitrary base change. On finite locally free E this compares with ModularCurves §0.7; on general finite-type E it uses the coherent extension below.
 
 Here S arbitrary; E quasi-coherent finite type.
 
@@ -418,7 +418,7 @@ For the proof, restrict to affine opens of S and apply absolute Serre `A/B`. The
 
 ### 1.3 Coherent quotients, Plücker and partial flags
 
-Define `coherentGrassmannian`. For a quasi-coherent finite-type E on arbitrary S and `d≥0`, represent T↦locally free rank-d quotients `f*E` modulo quotient isomorphism by `Gr_d(E)`. Locally choose `O^N→E` and impose vanishing of its relation sheaf in the universal quotient of the Grassmannian of `O^N` (ModularCurves §0G). This is a closed Zariski-locally-projective S-scheme, finitely presented if E is finitely presented. It has universal quotient Q and commutes with arbitrary base change. Smoothness is not claimed for general E.
+Define `coherentGrassmannian`. For a quasi-coherent finite-type E on arbitrary S and `d≥0`, represent T↦locally free rank-d quotients `f*E` modulo quotient isomorphism by `Gr_d(E)`. Locally choose `O^N→E` and impose vanishing of its relation sheaf in the universal quotient of the Grassmannian of `O^N` (ModularCurves §0.7). This is a closed Zariski-locally-projective S-scheme, finitely presented if E is finitely presented. It has universal quotient Q and commutes with arbitrary base change. Smoothness is not claimed for general E.
 
 Here S arbitrary; E finite type and quasi-coherent; quotient Q finite locally free of fixed rank d.
 
@@ -432,7 +432,7 @@ The API provides:
 - `Gr_1(E)≅P(E)`, preserving `O(1)`.
 - For `S=Spec R` and E=tilde M, S-points are equivalent to `Module.Grassmannian R M d`.
 
-For `S=Spec R` and `E` the sheaf of a finite `R`-module `M`, `Gr_d(E)` is proper over `Spec R`, and of finite presentation when `M` is finitely presented: it is the closed subscheme of the Grassmannian of `R^N` cut out by the relations of a presentation `R^N→M`, and that Grassmannian is projective, hence proper, and finitely presented over `Spec R` by ModularCurves §0G. Its functor on affine `Spec R`-schemes is Mathlib's `Module.Grassmannian.functor R M d` through `coherentGrassmannian`, naturally in the `R`-algebra.
+For `S=Spec R` and `E` the sheaf of a finite `R`-module `M`, `Gr_d(E)` is proper over `Spec R`, and of finite presentation when `M` is finitely presented: it is the closed subscheme of the Grassmannian of `R^N` cut out by the relations of a presentation `R^N→M`, and that Grassmannian is projective, hence proper, and finitely presented over `Spec R` by ModularCurves §0.7. Its functor on affine `Spec R`-schemes is Mathlib's `Module.Grassmannian.functor R M d` through `coherentGrassmannian`, naturally in the `R`-algebra.
 
 *Needs:* ModularCurves §0.7, Mathlib `AlgebraicGeometry.Scheme.Modules`, Mathlib `Module.Grassmannian`, Mathlib `Module.Grassmannian.functor`, Mathlib `AlgebraicGeometry.tilde`, `ProjectiveBundles.projectiveBundle`, Mathlib `SheafOfModules.IsFiniteType`, Mathlib `SheafOfModules.IsFinitePresentation`, Mathlib `SheafOfModules.IsLocallyFree`.
 
@@ -444,7 +444,7 @@ For `S=Spec R` and `E` the sheaf of a finite `R`-module `M`, `Gr_d(E)` is proper
 - Affine S-points give the finite projective quotient Grassmannian, not arbitrary submodules of kernel rank d.
 
 Prove `grassmannSmoothness`. Let `E` be finite locally free of constant rank `n` on `S` and
-`0 ≤ d ≤ n`. The Grassmannian `Gr_d(E)` of locally free rank-`d` quotients (ModularCurves §0G) is
+`0 ≤ d ≤ n`. The Grassmannian `Gr_d(E)` of locally free rank-`d` quotients (ModularCurves §0.7) is
 smooth over `S` of relative dimension `d(n−d)`, its relative tangent sheaf is
 `Hom(K, Q)` for the universal quotient `π^*E → Q` with kernel `K`, and its formation commutes with
 arbitrary base change. The extreme ranks give `Gr_0(E) = S` and `Gr_n(E) = S`, and `Gr_d(E)` is empty
@@ -827,11 +827,11 @@ The API provides:
 - For two rank-one quotient kernels U,W in `k²`, a point of incidenceLocus of type `(n,a,b,k)=(2,1,1,1)` over `(U,W)` exists exactly when `U=W`.
 - K>min(a,b) gives the empty scheme; for `(n,a,b,k)=(2,0,1,1)` the locus is empty although `U=0` makes `U→E/W` the zero map, which a truncated bound `a−k=0` would admit everywhere.
 
-Define `frobeniusStableLocus`. On a characteristic-p scheme X with finite locally free E, write `F_X` for absolute Frobenius and let `Φ:F_X*E→E` be an `O_X`-linear map. On a Grassmann parameter scheme G carrying universal `U⊂E_G` and `Q=E_G/U`, equip the pulled-back bundle with the induced Frobenius-linear map, using the natural square `F_X∘π=π∘F_G`. The Frobenius-stable locus is the zero scheme of `F_G*U→F_G*E_G→E_G→Q`. It is a closed subscheme of G; a G-valued family factors through it exactly when this composite is the zero sheaf map. Absolute-Frobenius naturality gives arbitrary characteristic-p base-change compatibility. It is distinct from the O-linear invariant locus of ModularCurves §0G.
+Define `frobeniusStableLocus`. On a characteristic-p scheme X with finite locally free E, write `F_X` for absolute Frobenius and let `Φ:F_X*E→E` be an `O_X`-linear map. On a Grassmann parameter scheme G carrying universal `U⊂E_G` and `Q=E_G/U`, equip the pulled-back bundle with the induced Frobenius-linear map, using the natural square `F_X∘π=π∘F_G`. The Frobenius-stable locus is the zero scheme of `F_G*U→F_G*E_G→E_G→Q`. It is a closed subscheme of G; a G-valued family factors through it exactly when this composite is the zero sheaf map. Absolute-Frobenius naturality gives arbitrary characteristic-p base-change compatibility. It is distinct from the O-linear invariant locus of ModularCurves §0.7.
 
 Here p prime; characteristic-p schemes and absolute Frobenius; locally free U and Q. Φ need not be invertible; an invertible Φ models the étale case.
 
-([Ulrich Görtz](https://math.ug/alggeom3-ws2324/pdf/AG3-WS2324-Goertz-20240526.pdf), §5, Lemma 5.8, pp.58–59, for the graph charts only; the source has no Frobenius statement.) The theorem is deduced here: the zero scheme of the composite `F_G*U→Q` of finite locally free sheaves is `rankLocus` with `r=0`, which gives the closed immersion, the factorization property and base change; naturality of absolute Frobenius, `F_T∘g=g∘F_G` for every `g:T→G` of characteristic-p schemes, identifies the pulled-back composite with the one built on T; on a graph chart the generator `(1,t)` of U pulls back to `(1,t^p)`, which gives the chart equation. The O-linear invariant locus of ModularCurves §0G uses the composite `U→E_G→E_G→Q` without Frobenius pullback, so its chart equation has t where this one has `t^p`.
+([Ulrich Görtz](https://math.ug/alggeom3-ws2324/pdf/AG3-WS2324-Goertz-20240526.pdf), §5, Lemma 5.8, pp.58–59, for the graph charts only; the source has no Frobenius statement.) The theorem is deduced here: the zero scheme of the composite `F_G*U→Q` of finite locally free sheaves is `rankLocus` with `r=0`, which gives the closed immersion, the factorization property and base change; naturality of absolute Frobenius, `F_T∘g=g∘F_G` for every `g:T→G` of characteristic-p schemes, identifies the pulled-back composite with the one built on T; on a graph chart the generator `(1,t)` of U pulls back to `(1,t^p)`, which gives the chart equation. The O-linear invariant locus of ModularCurves §0.7 uses the composite `U→E_G→E_G→Q` without Frobenius pullback, so its chart equation has t where this one has `t^p`.
 
 The API provides:
 
@@ -849,13 +849,13 @@ The API provides:
 - On a line graph in rank two with semilinear identity coefficients, the equation is `t^p−t=0`.
 - If `t^p≠t`, its graph is excluded even though the ordinary identity linear operator preserves it. Over `𝔽₄` with `t²=t+1` and `p=2`, the semilinear identity equation takes the value `t²−t=1`, so this graph is excluded, while the ordinary identity equation `t−t=0` keeps it.
 
-Prove `coefficientFrobeniusLattice`. For the arithmetic operation on `R((u))` that fixes every coefficient of R and sends u to `u^p`, a finite lattice cutoff expresses stability by the ordinary coefficient-linear composite `U→V→V/U`, after choosing a sufficiently large target cutoff. It is represented by the invariant (zero-map) locus of ModularCurves §0G, with relations for the changed u-exponents. This operation is not absolute Frobenius on R: the graph coefficient t is fixed, rather than sent to `t^p`. Determinantal bounds on the cutoff and nestedness use the rank and flag constructions separately.
+Prove `coefficientFrobeniusLattice`. For the arithmetic operation on `R((u))` that fixes every coefficient of R and sends u to `u^p`, a finite lattice cutoff expresses stability by the ordinary coefficient-linear composite `U→V→V/U`, after choosing a sufficiently large target cutoff. It is represented by the invariant (zero-map) locus of ModularCurves §0.7, with relations for the changed u-exponents. This operation is not absolute Frobenius on R: the graph coefficient t is fixed, rather than sent to `t^p`. Determinantal bounds on the cutoff and nestedness use the rank and flag constructions separately.
 
 Here Finite truncations with explicit source and target bounds ensuring τ maps source to target; base R has characteristic p for the arithmetic use but `τ|R`=id. No claim of a single cutoff representing all unbounded lattices.
 
 ([Ulrich Görtz](https://math.ug/alggeom3-ws2324/pdf/AG3-WS2324-Goertz-20240526.pdf), §5, Lemma 5.8 and Proposition 5.16, pp.58–59,61–62).
 
-For the proof, describe τ on the finite monomial basis by `u^j↦u^(pj)`; its matrix entries are 0 or 1 and it is R-linear. If source and target truncations differ, use the corresponding two quotient Grassmannians and their zero-map incidence; then apply the O-linear invariant-locus construction of ModularCurves §0G when the same cutoff is preserved. Use larger target quotients otherwise; no new Grassmann representability is required.
+For the proof, describe τ on the finite monomial basis by `u^j↦u^(pj)`; its matrix entries are 0 or 1 and it is R-linear. If source and target truncations differ, use the corresponding two quotient Grassmannians and their zero-map incidence; then apply the O-linear invariant-locus construction of ModularCurves §0.7 when the same cutoff is preserved. Use larger target quotients otherwise; no new Grassmann representability is required.
 
 *Needs:* ModularCurves §0.7, `incidenceLocus`, `flagBundle`, `rankLocus`, Mathlib `Matrix.mulVecLin`.
 
@@ -867,7 +867,7 @@ For the proof, describe τ on the finite monomial basis by `u^j↦u^(pj)`; its m
 
 ### 1.7a Finite coefficient transport
 
-`ProjectiveBundles.coefficientFrobeniusCutoff R p N` is the coefficient-linear map from N coefficients to pN+1 coefficients obtained by placing coefficient j at exponent pj and summing if exponents coincide. It is an `R`-linear map, so additivity, scalar compatibility and the value on `0` are Mathlib's linear-map API; for every `p : ℕ` its value on a monomial keeps the coefficient and moves it from exponent j to exponent pj. This finite linear map supplies the coefficient formula for `coefficientFrobeniusLattice`; it is separate from absolute Frobenius on the coefficient ring. At `p = 0` all source exponents map to degree zero, so the image coefficient is their sum; for `N = 0` the source is zero. The full lattice stability target uses a sufficiently large target cutoff and an actual quotient map. (The coefficient formula gives the proof directly; ModularCurves §0G supplies its zero-map locus.)
+`ProjectiveBundles.coefficientFrobeniusCutoff R p N` is the coefficient-linear map from N coefficients to pN+1 coefficients obtained by placing coefficient j at exponent pj and summing if exponents coincide. It is an `R`-linear map, so additivity, scalar compatibility and the value on `0` are Mathlib's linear-map API; for every `p : ℕ` its value on a monomial keeps the coefficient and moves it from exponent j to exponent pj. This finite linear map supplies the coefficient formula for `coefficientFrobeniusLattice`; it is separate from absolute Frobenius on the coefficient ring. At `p = 0` all source exponents map to degree zero, so the image coefficient is their sum; for `N = 0` the source is zero. The full lattice stability target uses a sufficiently large target cutoff and an actual quotient map. (The coefficient formula gives the proof directly; ModularCurves §0.7 supplies its zero-map locus.)
 
 **Checks.**
 
@@ -9084,7 +9084,10 @@ Here K is complete and nontrivially valued; the source is the étale ringed site
 
 For the proof, construct the morphism of étale ringed topoi using analytic charts and flat local stalk comparisons; then use coherent-module equivalence between rigid Tate and étale sites; then apply Chow modifications and coherent dévissage for algebraic spaces to reduce to proper scheme GAGA; use cohomological descent rather than claiming proper spaces are projective schemes.
 
-*Needs:* `analytification_descent`, SchemeAndStackFoundations §4.12, SchemeAndStackFoundations §2.10, AdicSpacesPartIII §R3.7 (*proper-gaga* and *proper-gaga-coherent-equivalence*); Layer 3.
+*Needs:* `analytification_descent`; §2.3 (`devissageViaChow`); SchemeAndStackFoundations §2.10 and
+§4.15 (`spaceChowModification` for proper integral spaces over a field, using
+[Stacks 088U](https://stacks.math.columbia.edu/tag/088U) for relative Chow modifications);
+AdicSpacesPartIII §R3.7 (*proper-gaga* and *proper-gaga-coherent-equivalence*); Layer 3.
 
 ### 7.5 Valuations, boundary duality and K/O
 
@@ -9330,7 +9333,7 @@ Equality of classes means equality after fppf sheafification. A global formula `
 
 `RelativePicard.relativePicardPresheaf f` sends `T→B` to line-bundle classes on `T×_B X`, using the existing `LineBundleClass` carrier. This is the raw scheme version. Its API `RelativePicard.relativePicardPresheaf_id_obj`, `RelativePicard.relativePicardPresheaf.map`, `RelativePicard.relativePicardPresheaf.map_id`, `RelativePicard.relativePicardPresheaf.map_comp` gives the identity-family comparison and contravariant pullback of classes. Its fppf sheafification gives the relative Picard sheaf, including quotienting base classes locally. The algebraic-space construction of §7.7 uses the ringed small étale site. (Stacks, §99.11, Situation 99.11.1 and the pullback discussion preceding it, tag 0D24.)
 
-*Needs:* §7.6.1 (`relativePicardSheaf`), Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass`, Mathlib `CategoryTheory.presheafToSheaf`, Mathlib `AlgebraicGeometry.Scheme.Pullback`.
+*Needs:* §7.6.1 (`relativePicardSheaf`), Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass`, Mathlib `CategoryTheory.presheafToSheaf`, Mathlib’s fibre products of schemes.
 
 **Checks.**
 
@@ -10401,13 +10404,13 @@ The specific uses:
   finiteness of all `H^q(X, F)`, with a threshold depending on `F` and `L`; the relative version over
   a Noetherian base is StableReduction Layer 2 and JacobianChallenge Layer C (Stacks, Lemmas 30.14.1
   and 30.16.1, tags 01YS and 0B5T).
-- *Grassmannians.* ModularCurves §0G constructs `Gr_d(E)` for finite locally free `E` with its affine
+- *Grassmannians.* ModularCurves §0.7 constructs `Gr_d(E)` for finite locally free `E` with its affine
   graph charts, gluing and universal property; its smoothness of relative dimension `d(n−d)` for `E`
   of constant rank `n`, its tangent space `Hom(ker(E→Q), Q)` and the extreme ranks are targets of
   §1.3 (charts and smoothness over ℤ: Görtz, Algebraic Geometry III, §5, Lemma 5.8 and Theorem 5.9,
   pp. 58–59; the tangent space is proved in §1.3). The quotient
   convention is that of Mathlib's `Module.Grassmannian`; the scheme construction is ModularCurves
-  §0G, and §1.3 here constructs the coherent extension and its comparisons.
+  §0.7, and §1.3 here constructs the coherent extension and its comparisons.
 - *Coarse moduli by finite quotients.* ModularCurves §9D supplies the level-`3/4` rigidifier quotient
   presentations, the comparison of coarse finite quotients and the four base-change alternatives of
   Katz–Mazur 8.1.6 (`P` representable, flat base change, `6` invertible, or `P = P′/G` with `P′`
