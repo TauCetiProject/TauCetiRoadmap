@@ -1,6 +1,6 @@
 # Roadmap: finite-dimensional vector-valued modular functions
 
-**Summary.** This roadmap supplies integral-weight specializations and comparison tools for holomorphic vector-valued functions on the upper half-plane. It reuses the automorphic spaces of QSeriesPartitionsAndMockModularForms §8.1 and their cusp expansions in §8.4a. The new targets are central compatibility on the actual value subspace, invariant Hermitian transport, uniqueness from augmented principal parts in unitary weight zero, and reduction to scalar finite-coefficient comparison when a congruence kernel is independently known.
+**Summary.** This roadmap supplies integral-weight specializations and comparison tools for holomorphic vector-valued functions on the upper half-plane. It reuses the automorphic spaces of QSeriesPartitionsAndMockModularForms §8.1 and their cusp expansions in §8.4a. The targets include central compatibility on the actual value subspace, invariant Hermitian transport, representation-dependent coefficient bounds and lower-weight vanishing, fixed-basis nonnegative-coefficient rigidity, uniqueness from augmented principal parts in unitary weight zero, and reduction to scalar finite-coefficient comparison when a congruence kernel is independently known.
 
 ## Conventions
 
@@ -81,6 +81,82 @@ and exact representation/inclusion data are certificate inputs.
 before transport changes the estimates. A nonunitary odd ambient summand
 does not invalidate a supplied invariant H_U on the even subspace. A singular
 H_U cannot furnish m>0 or the inverse norm comparison.
+
+### 1.5 Representation-dependent coefficient growth and lower weights
+
+For Γ=SL₂(ℤ), fix one finite-dimensional representation ρ. Prove that
+there exists A_ρ≥0, depending only on ρ, such that for every integer weight
+k and actual holomorphic form F with complete rational entire expansions,
+the coefficients are `O(n^(k+2A_ρ))`. Use the full expansion dictionary of
+§3.3 without its coefficient-nonnegativity hypothesis. If every constant coefficient
+vanishes, prove the stronger `O(n^(k/2+A_ρ))` bound. Also prove `F=0` when
+`k<−2A_ρ`. Supply all-degree versions with `(1+n)` and an enlarged constant,
+retaining n=0. These are the integral-weight specializations of the
+Knopp–Mason (2003) coefficient theorem and Lemma 4.1. No coefficient positivity,
+congruence kernel, independent components or ambient finite-image premise
+is imposed. The polynomial bounds do not apply directly to weak forms with
+a pole.
+
+Construct the quantitative adapters on the existing carriers as follows.
+For R=ρ(T), let W be the sum of the ordinary eigenspaces with root-of-unity
+eigenvalues. Choose a positive Hermitian form on W making R unitary and
+extend it to V. This choice depends on ρ, not F. For U the span of actual
+values, full covariance makes U stable, and the supplied periods give
+`R^N|U=id` for their common multiple N. Separability gives U⊆W. Only T
+acts unitarily on this actual subspace; no invariant Hermitian form for the
+whole representation is assumed. Supply `L≥1`, `C_-≥1` bounding ρ(S) and
+ρ(−I) in this fixed Hermitian model and put `A_ρ=log L/(2 log2)`.
+
+For `γ=[[a,b],[c,d]]`, define `μ=a²+b²+c²+d²`. Prove a decomposition into
+integral T powers, one central sign and at most `1+log|c|/log2` S factors
+when c≠0; c=0 has none. Use integer nearest quotients with
+`|a−qc|≤|c|/2`, the new bottom entry of `S T^(−q)γ`, and induction on |c|.
+The count excludes the unbounded T exponents. Deduce
+`‖ρ(γ)|U‖≤C_- L μ^A_ρ`. For each left ⟨T⟩ coset, construct a representative
+M by subtracting a nearest multiple of the bottom row from the top row.
+The determinant identity gives `μ(M)≤(9/4)(c²+d²)`.
+
+Use Mathlib's standard modular fundamental-domain cover. For z=x+iv in
+that domain, prove `c²+d²≤2|cz+d|²`; for y=Im(Mz), retain the c=0 branch
+and prove `v≤y+1/y`. Complete expansions supply bounds on the domain,
+or exponential cusp decay. Consume the native compact-domain bound rather
+than rebuilding its compactness argument. For `σ=k/2+A_ρ`, transport to
+an all-height cusp bound `‖F(τ)‖≤C_F y^(−σ)`. In the entire case, σ≥0
+gives `‖F(τ)‖≤C_F(1+y^(−2))^σ`; σ<0 instead uses v≥√3/2 and gives
+`‖F(τ)‖≤C_F y^(−σ)`. Do not raise the upper bound for v to a negative
+power without reversing the inequality.
+
+Use native scalar period/q-expansion coefficient extraction in each original
+component and identify its coefficients with the supplied complete sums.
+For n≥1, height y=1/n gives the polynomial bounds. For σ<0, hold each n
+fixed and let y→0⁺ to prove that every coefficient, including zero, vanishes;
+full expansion gives F=0. Norm, basis and period comparison constants are
+retained. The scalar Hecke theorems remain native, and do not supply a scalar
+modular transformation law for an arbitrary component of a nonunitary ρ.
+
+Existence of a representation-dependent metric and analytic bound is
+distinct from a numerical certificate. Explicit H, L, C_-, component norms
+and cusp/domain bounds make these estimates quantitative. Rank alone does
+not bound these inputs or all representations and pole lifts. All coefficient
+integrality and nonnegativity requirements remain separate.
+
+*Needs:* §1.1 and value-span stability in §1.2; §1.3's native finite-group
+unitarization on the finite cyclic action on W, with its exact restriction
+and positive extension; integer division and SL₂ matrix algebra; Mathlib
+`ModularGroup.exists_smul_mem_fd`, `three_le_four_mul_im_sq_of_mem_fd`, and
+`exists_bound_fundamental_domain_of_isBigO`; native
+`UpperHalfPlane.qExpansion_coeff_eq_exp_mul_fourierCoeffOn` and the exact
+same-function coefficient dictionary. Full expansions are inputs as in
+§3.3; its rigidity conclusion is not a prerequisite. No reverse edge from
+coefficient arithmetic or a desired classification supplies them.
+
+**Checks.** c=0, |c|=1, negative c and half-integer quotient ties retain
+their actual matrix factorizations. The zero representation space has only
+zero forms. Scalar E₄ and Δ give the classical polynomial exponents with
+A_ρ=0; a weak form with a pole is outside the entire bound. Unused ambient
+Jordan directions do not change the finite-order conclusion on U. Neither
+this bound nor its constants classify the allowed representations.
+
 
 ## Layer 2: semisimple shifted Fourier and Laurent coordinates
 
@@ -192,6 +268,53 @@ Gannon §3.2, equation (23) and Theorem 3.2 define exponent-dependent `P_λ`; it
 
 **Checks.** Constants 0 and 1 for the trivial representation have the same strictly negative part and are distinguished by exponent zero. If the trivial summand is absent, `V^Γ=0` and all-cusp polar parts alone are injective. No prescribed polar part is asserted realizable.
 
+### 3.3 Nonnegative-coefficient rigidity without unitarity
+
+Specialize §1.1 to Γ=SL₂(ℤ) and any integer weight k. In a fixed component
+basis, supply, for every τ in the upper half-plane, the complete convergent expansions
+
+`F_j(τ)=Σ_(n≥0)a_j(n)exp(2πi nτ/N_j)`, with `N_j≥1`.
+
+Require every a_j(n) to be real and nonnegative, for every component and
+every n. Prove that if every a_j(0)=0, then F=0. At weight zero, without
+that vanishing premise, prove F is constant with value in V^ρ. These are
+the integral-weight specializations of Knopp–Mason 2003 Lemma 4.2, printed
+pp. 123–124. No unitarity, congruence kernel, component independence or
+full-value-span premise is imposed.
+
+For the cuspidal conclusion, complete expansions at i/y give exponential
+decay as y→0⁺ after the actual S transformation; the fixed matrix and weight
+factor preserve that limit. Nonnegative full sums give
+`0≤F_j(iy₀)≤F_j(iy)` for `0<y<y₀`, hence vanish on the positive imaginary
+axis. Holomorphic identity then gives F=0 on the whole upper half-plane.
+For weight zero, prove that `(2πi)⁻¹F′` is a weight-two form for the same
+representation, with coefficients `(n/N_j)a_j(n)` and zero constant terms.
+Apply the cuspidal conclusion and the connected-domain constant theorem.
+All derivative, complete-sum and same-representation comparisons are targets.
+
+The fixed basis and all-degree nonnegativity are essential; arbitrary basis
+changes or a finite coefficient prefix do not supply them. Entire rational
+nonnegative exponents are required, so weak forms with a pole and logarithmic
+expansions are outside this statement. This supplies neither integrality nor
+an existence or classification theorem. Translation-period information acts
+on the actual value span; no conclusion about an unused ambient summand is
+needed. The supplied expansions do not require semisimplicity of an unused
+ambient monodromy; §2.1 may construct them only when its own hypotheses hold.
+
+*Needs:* §1.1; the supplied full rational entire expansions, with the
+QSeriesPartitionsAndMockModularForms §8.4a coefficient dictionary wherever
+its hypotheses apply; native
+scalar holomorphic differentiation, coefficient uniqueness and identity
+theorem; exact full-sum comparison and exponential decay. This branch is
+independent of §§1.3, 3.1–3.2 and the congruence/Sturm branch.
+
+**Checks.** A nonnegative invariant constant is allowed at weight zero.
+E₄ has nonnegative coefficients and positive weight, and is not cuspidal.
+The nonconstant weak weight-zero j function has a pole and does not qualify.
+The empty component family gives the zero function. Positivity in another
+basis is a different hypothesis.
+
+
 ## Layer 4: scalar finite-coefficient comparison adapter
 
 ### 4.1 Independently proved congruence kernel
@@ -222,10 +345,12 @@ To test F-G directly, it suffices to compare each component's scalar Laurent coe
 
 ## Mathematical interfaces
 
-Suggested.lean states the bounded unitary weight-zero theorem and the native scalar-Sturm comparison. The remaining proposed interfaces are described below in prose; their function spaces are the QSeries specialization fixed above.
+Suggested.lean states the bounded unitary weight-zero theorem, the native scalar-Sturm comparison, §1.5’s representation-dependent coefficient growth with its cuspidal and lower-weight clauses, and §3.3’s nonnegative cuspidal vanishing and weight-zero invariant constancy. The remaining proposed interfaces are described below in prose; their function spaces are the QSeries specialization fixed above.
 
 | Proposed interface | Mathematical input/output |
 | --- | --- |
+| `representation_dependent_coefficient_growth` (§1.5) | Fixed ρ and complete actual rational entire expansions → one A_ρ for all weights/forms, the cuspidal bound and lower-weight vanishing |
+| `nonneg_cuspidal_vanishes`, `nonneg_weight_zero_is_invariant_constant` (§3.3) | Complete nonnegative entire coefficients → zero if cuspidal, invariant constant at weight zero; no unitarity premise |
 | central on value span | Automorphy, `-I∈Γ` → stability of U and `ρ(-I)|U=(-1)^k id` |
 | weighted norm comparison | Supplied positive H_U and certified mI≤H_U≤MI → explicit infinity/Hermitian constants, in the fixed compatible coordinates |
 | actual nonpositive key injective | Fixed full-group unitary weight-zero family and pole cutoff → finite augmented key injectivity, preserving actual exponent zero |
@@ -246,6 +371,10 @@ Suggested.lean states the bounded unitary weight-zero theorem and the native sca
 `§1.1 + independently supplied congruence kernel + all-cusp pole bounds + native Δ/WeakForm → §4.1 → §4.2 (native Sturm/Laurent)`.
 
 The §4 branch is independent of §3 and of unitarity. Minimal scalar differential operators and the general existence problem for vector-valued forms are owned elsewhere and are not prerequisites here. Mathlib `Derivative.normalizedDerivOfComplex`, `Derivative.serreDerivative` and `Derivative.serreDerivative_slash_equivariant` remain the scalar calculus suppliers; this roadmap does not redefine them.
+
+The §3.3 nonnegative-coefficient branch uses §1.1, supplied full rational entire expansions and native scalar holomorphic calculus. It is independent of the Hermitian and scalar-Sturm branches and supplies no all-coefficient integrality theorem.
+
+Section 1.5 uses value-span and finite cyclic Hermitian transport, elementary SL₂ arithmetic, native modular-domain bounds and scalar full coefficient extraction. Its supplied rational entire expansions do not require §3.3 rigidity, a congruence kernel or any coefficient admissibility conclusion.
 
 The finite key definition uses §2.1; its weight-zero injectivity uses §3.2. Neither depends on collocation. The coordinate-projection affine identity of §2.2 is self-contained finite linear algebra: CertifiedModularFunctionComputation §3.5 owns its analytic scaled-coordinate consumer and independent minor checks. No reverse proof edge from that consumer establishes this key.
 
@@ -271,6 +400,7 @@ QSeriesPartitionsAndMockModularForms owns the general finite-dimensional carrier
 
 - Terry Gannon, *The theory of vector-valued modular forms for the modular group*, [arXiv:1310.4458v1](https://arxiv.org/abs/1310.4458v1), §2 (multiplier/exponent conventions), §3.2, equation (23) and Theorem 3.2 (pp.10–11), and §3.5 (p.24, unitary boundary). Theorem 3.2 concerns exponent-dependent principal parts and does not assert that canonical exponents are always bijective. The constant warning is explicitly illustrated on p.11. Section 3.1 here gives its own bounded weight-zero argument and claims no general existence theorem from this source.
 - Marvin Knopp and Geoffrey Mason, *Logarithmic vector-valued modular forms*, [arXiv:0910.3976v1](https://arxiv.org/abs/0910.3976v1), §2.2, Lemma 2.1 (p.4), Theorem 2.2 and Lemma 2.3 (p.5), and equations (12)–(13) (p.6): convergent holomorphic expansions with polynomial/logarithmic Jordan terms. Section 2.1 uses these expansion conventions (Knopp–Mason Lemma 2.1, Theorem 2.2 and Lemma 2.3); its exponential-growth cutoff remains an explicit additional input. The lower-truncated cusp condition is specified in §2.3 (p.6). Finite lower bounds in §2.1 here come from its explicit exponential-growth hypothesis and the QSeries supplier, not from unrestricted holomorphy alone.
+- Marvin Knopp and Geoffrey Mason, *On vector-valued modular forms and their Fourier coefficients*, Acta Arithmetica 110.2 (2003), 117–124, [DOI](https://doi.org/10.4064/aa110-2-2), the coefficient theorem (p.118), its proof (pp.121–123), Lemma 4.1 (p.123) and Lemma 4.2 (pp. 123–124). The source uses entire rational-power expansions (pp.117–118). Sections 1.5 and 3.3 use the integral-weight, multiplier-free specializations, with the explicit SL₂ nearest-quotient and same-function adapters stated here. Neither statement supplies the separate 2004 Poincaré-series existence theorem.
 - Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, GTM 228, Springer (2005), §§1.2 and 2.4, [DOI](https://doi.org/10.1007/b138781): scalar modular forms and cusp conventions, as cited by the native WeakForm supplier.
 - F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*, JAMS 38 (2025), 627–702, [DOI](https://doi.org/10.1090/jams/1053), Definition 7.3.1 and Remark 7.3.2 (pp.688–689), for the existing narrower vector-valued specialization and induction convention.
 - TauCetiRoadmap `QSeriesPartitionsAndMockModularForms` §§8.1, 8.4a; `ModularFormsPartII` §§1.1,1.4,7.3,7.5–7.8; `ModularForms` §0.2 for the eta multiplier and its squared character; `FuchsianOrbifolds` §§3.3–3.5, 4.1–4.3 for cusp compactification and local bounded extension.
