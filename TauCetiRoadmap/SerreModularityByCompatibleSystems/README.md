@@ -167,7 +167,7 @@ API of the bundled insertion datum, which needs the compatible systems of Classi
 - for `q = 13` the prime `N = 406561` satisfies `N ≡ 1` modulo `8, 3, 5, 7, 11` and `N ≡ −1 (mod 13)`.
 - `13 | 406561 + 1` and `13 ∤ 406561 − 1`, so `κ` has niveau two.
 - an inert degree-two coefficient place gives an `𝔽_{q²}`-valued reduction, without certifying descent to `𝔽_q`. A Frobenius trace outside `𝔽_q` obstructs that descent and prevents an application of Lemma 8.2.
-- `q = 5` is excluded, because Definition 2.1 asks for `t > 5` and Lemma 2.1 takes `t = q`; the Dickson step alone uses only that `q` divides neither `|A₄| = 12` nor `|S₄| = 24`, so that a solvable projective image of order divisible by `q` is dihedral.
+- `q = 5` is excluded, because Khare–Wintenberger's Definition 2.1 ([KW-I], pp. 4–5) asks for `t > 5` and Lemma 2.1 takes `t = q`; the Dickson step alone uses only that `q` divides neither `|A₄| = 12` nor `|S₄| = 24`, so that a solvable projective image of order divisible by `q` is dihedral.
 - the construction gives Paso 2 only, not the four cases of Theorem 1.9.
 - residual weight `q + 1` at `q` selects the Steinberg case of Theorem 1.9(4) and cannot give the crystalline Paso 2 lift.
 
