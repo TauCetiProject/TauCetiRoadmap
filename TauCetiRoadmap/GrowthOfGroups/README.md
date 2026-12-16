@@ -148,8 +148,8 @@ under quasi-isometry, pass to finitely generated subgroups (polynomial) and from
 
 Prove:
 - for `Multiplicative (Fin d → ℤ)` with its standard family,
-  `(2 * (n / d) + 1) ^ d ≤ growth n ≤ (2 * n + 1) ^ d` for `d ≥ 1`, so that
-  `GrowthEquiv growth (fun n ↦ (n + 1) ^ d)`;
+  `(2 * (n / d) + 1) ^ d ≤ growth n ≤ (2 * n + 1) ^ d` (for `d = 0` all three are `1`), so
+  that `GrowthEquiv growth (fun n ↦ (n + 1) ^ d)`;
 - `Group.GrowthEquiv (fun n ↦ (n + 1) ^ d) (fun n ↦ (n + 1) ^ e)` iff `d = e`; hence
   `Multiplicative (Fin d → ℤ)` and `Multiplicative (Fin e → ℤ)` are quasi-isometric iff `d = e`;
 - a finitely generated abelian group has polynomial growth;
