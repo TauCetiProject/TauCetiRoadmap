@@ -111,7 +111,7 @@ transported to `(T, B)`); `φ(gU) = τ(g⁻¹F(g))` is a morphism from the preim
 `Y_U` is therefore the pullback of the Lang torsor of `T` (ReductiveGroups §7a.6 for `T`), and being a torsor is local on the base.
 For `Ỹ = {g ∈ G : g⁻¹F(g) ∈ F(U)}`, the map `Ỹ → Y_U`, `g ↦ gU`, used in §§1.4, 1.5 and 1.8, is a torsor under
 `U ∩ F(U)`, an affine space, and is Zariski-locally trivial because `G → G/U` is.
-(Deligne–Lusztig 1976, §1†; Dudas–Michel 2015, Definition 14.2 and the models after it, p. 61.)
+(Deligne–Lusztig 1976, §1†; Dudas–Michel 2015, Definition 14.2 and the models after it, pp. 61–62.)
 *Needs:* ReductiveGroups §7a.6 for `G` and for `T` (with ReductiveGroups Layer 9E for Steinberg endomorphisms); ReductiveGroups Layer 7's Bruhat decomposition; ReductiveGroups Layer
 7C's cell coordinates; SchemeAndStackFoundations §§1.1 and 1.15.
 
@@ -398,13 +398,21 @@ Notation for this layer.
   `GL_{n₁} × ⋯ × GL_{n_r}`, its standard parabolic subgroup the block upper triangular one. `R_L^G` and `*R_L^G`
   are the Harish-Chandra induction and restriction of ReductiveGroups Layer 7c (for a standard parabolic `P = L ⋉ U_P`, `R_L^G = Ind_P^G ∘ Inf_L^P` and `*R_L^G` takes `U_P`-invariants),
   independent of `P` by its Layer 7e. For representations or class functions `π₁` of `GL_a(F)` and `π₂` of `GL_b(F)`,
-  `π₁ × π₂ = R_{GL_a × GL_b}^{GL_{a+b}}(π₁ ⊠ π₂)`, with `⊠` the external tensor product of RepresentationTheory/CharacterTheory §3.6. An irreducible
+  `π₁ × π₂ = R_{GL_a × GL_b}^{GL_{a+b}}(π₁ ⊠ π₂)`, with `⊠` the external tensor product of RepresentationTheory/CharacterTheory §3.6.
+  For representations, `R_L^G` is Tau Ceti's `Rep.harishChandraInd` from the block upper triangular subgroup
+  `TauCeti.blockTriangularGroup` along its projection `TauCeti.BlockTriangularGroup.diagBlocks` onto the diagonal
+  blocks, and the product `π₁ × ⋯ × π_r` of representations of `GL_{d_1}(F), …, GL_{d_r}(F)` is `harishChandraProduct`,
+  on `GL` of the index set `Σ_a {1, …, d_a}` of the blocks. An irreducible
   representation is **cuspidal** if `*R_L^G` kills it for every proper standard Levi subgroup `L` (ReductiveGroups
   §7h.1); `IsCuspidal` says this of a representation of `G` through the unipotent radicals `U_P`: no nonzero vector
   is fixed by `U_P` for a proper standard parabolic subgroup `P`.
-- **Gelfand–Graev.** `ψ₀` is a fixed nontrivial character of `(F, +)` and `ψ(u) = ψ₀(u_{12} + u_{23} + ⋯ + u_{n−1,n})`
-  the standard regular character of `U` (`stdChar`); `Γ_n = Ind_U^G ψ` is the Gelfand–Graev representation, with
-  character `gelfandGraevCharacter`. An irreducible `π` is **generic** if `Hom_U(π, ψ) ≠ 0` (`IsGeneric`).
+- **Gelfand–Graev.** `ψ₀` is a fixed nontrivial character of `(F, +)`. A character of `U` is **regular** if it is
+  nontrivial on each simple root subgroup `{1 + cE_{i,i+1}}` (Tau Ceti's `TauCeti.UpperUnitriangularGroup.IsRegularChar`);
+  `ψ` is one of them, for instance the standard one `ψ(u) = ψ₀(u_{12} + u_{23} + ⋯ + u_{n−1,n})`. The diagonal torus
+  permutes the regular characters transitively (Tau Ceti's
+  `TauCeti.UpperUnitriangularGroup.exists_comp_diagGLConj_eq_of_isRegularChar`), so nothing below depends on the
+  choice. `Γ_n = Ind_U^G ψ` is the Gelfand–Graev representation (Tau Ceti's `TauCeti.gelfandGraev`). An irreducible
+  `π` is **generic** if `Hom_U(π, ψ) ≠ 0` (`IsGeneric`).
 - **Combinatorics.** Partitions are Mathlib's `Nat.Partition`; `ℓ(μ)` is the number of parts, `n(μ) = Σ_i (i−1)μ_i`,
   `H̃_μ(t) = ∏_{boxes} (t^{h(box)} − 1)` with `h` the hook length (Tau Ceti's `YoungDiagram.hookLength`), `f^μ` the
   number of standard tableaux, and `z_μ` the order of the centraliser in `S_{|μ|}` of a permutation of cycle type
@@ -564,7 +572,8 @@ Brundan–Dipper–Kleshchev, (2.4a), (2.5.2), (2.5.3) and Theorem 2.5d (v) for 
 
 In `Suggested.lean`: from (b), `isGeneric_and_finrank_of_isCuspidal` (a cuspidal irreducible representation is
 generic of degree `ϖ_{n−1}(q)`) and `isCuspidal_iff_character_mirabolic` (the criterion by the restriction to `P_n`,
-compared through characters); (c) is `character_unipotent_of_isCuspidal`.
+compared through characters); (c) is `character_unipotent_of_isCuspidal`; (d) without the restriction to `P_{2d}` is
+`exists_iso_biprod_harishChandraProduct_self`.
 
 **Checks.**
 - `n = 2`: `P₂ ≅ F ⋊ F^×`; its irreducible representations are the `q − 1` characters (`i = 1`, `Ψ⁺` of the characters
@@ -618,6 +627,10 @@ In `Suggested.lean`: `HasCuspidalValues` (the values of `σ_θ` at every `su` di
 the units of an extension of `F` of degree `n`, which determine a class function) and `exists_cuspidal_of_regular`
 (for regular `θ`, an irreducible cuspidal representation with these values).
 
+Tau Ceti has these characters in the form of its Hall algebra of class functions, as Green's cuspidal functions `τ_P`
+of the monic irreducible polynomials `P` (`TauCeti.HallAlgebra.greenTau`), and their cuspidality
+(`TauCeti.HallAlgebra.isCuspidal_greenTau`); see Scope and ownership.
+
 **Checks.**
 - `n = 1`: `σ_θ = θ`.
 - `n = 2`: the degree `q − 1` and the `½q(q−1)` Frobenius orbits of regular characters of `𝔽_{q²}^×` are those of the
@@ -661,6 +674,10 @@ cuspidal representations); TypeAHeckeAlgebras §§1.1, 1.2.
 (pp. 48, 56–57), and `L = GL_d^m` is their Example 4.15 (pp. 57–58). Iwahori 1964 for `L = T`, `σ = 1`. Dudas–Michel 2015,
 §11.1 (the case `L = T`) and §11.3, Lemmas 11.8–11.10 and Theorem 11.11, pp. 48–50: the products when lengths add,
 the quadratic relation from a Levi subgroup of relative rank one, explicit in the dimensions of the two summands.)
+
+In `Suggested.lean`: the case of one cuspidal type, `L = GL_d^m` with `σ = σ₁^{⊠m}`, is
+`nonempty_algEquiv_end_harishChandraProduct` (`End_G(R_L^G σ) ≅ H_m(q^d)`, with `H_m(q^d)` Tau Ceti's
+`TauCeti.TypeAHeckeAlgebra` at a square root of `q^d`).
 
 **Checks.**
 - `GL₂`, `σ = 1`: `Ind_B^G 1 = 1 + St`, of degrees `1` and `q`, so `a = q`; `T_s` acts by `q` on the `B`-fixed line of the
@@ -775,6 +792,10 @@ bijection from the irreducible characters onto the Green data in the labelled fo
 polynomials `f ≠ X` with `q_f = q^{deg f}`, under which each character has the degree of its datum; the bijection
 `λ ↦ χ_λ` itself is defined through `ch_κ` and is not stated there).
 
+For a Green datum whose nonempty partitions are all `(1)` the degree is `ϖ_n(q)/∏_{λ(O)=(1)}(q_O − 1)`; Tau Ceti has it
+in its Hall algebra, for Green's character `Ξ_c` of a squarefree polynomial `c`
+(`TauCeti.HallAlgebra.toClassFunction_labelChar_one_mul_prod`; §2.9).
+
 **Checks.**
 - `λ = (n)` at the orbit of `1` gives degree `1` (the trivial character); `λ = (1^n)` there gives `q^{n(n−1)/2}`, the
   Steinberg character; `λ = (1)` at an orbit of size `n` gives `ϖ_{n−1}(q)`, `σ_θ`. Exchanging `λ(O)` with its conjugate
@@ -888,8 +909,14 @@ Zelevinsky, LNM 869; S. I. Gelfand 1970; Brundan–Dipper–Kleshchev, Theorem 2
 the case of Green's formula (Green 1955) for a column and a row. `⟨Γ_n, Γ_n⟩ = q^n − q^{n−1}`: Brundan–Dipper–Kleshchev,
 Theorem 2.5d (ii), (iii), after I. M. Gelfand–Graev and S. I. Gelfand; Zelevinsky, LNM 869, Proposition 9.4.)
 
-In `Suggested.lean`: `gelfandGraevCharacter_pairing_self` (`⟨Γ_n, Γ_n⟩ = q^n − q^{n−1}`) and
+In `Suggested.lean`: `gelfandGraev_character_pairing_self` (`⟨Γ_n, Γ_n⟩ = q^n − q^{n−1}`) and
 `ncard_generic_characters_GL` (the number of generic irreducible characters).
+
+For a label with every `κ(O) ≤ 1` (squarefree in the labelled form) the generic and the semisimple character coincide:
+every `λ(O)` is `(1)`, and the degree is `ϖ_n(q)/∏_{κ(O)=1}(q_O − 1)`. Tau Ceti has this character in its Hall algebra as
+Green's character `Ξ_c` of the squarefree polynomial `c`, with its irreducibility
+(`TauCeti.HallAlgebra.toClassFunction_labelChar_mem_irreducibleCharacters`) and its degree
+(`TauCeti.HallAlgebra.toClassFunction_labelChar_one_mul_prod`); see Scope and ownership.
 
 **Checks.**
 - The unipotent label `(X − 1)^n` has generic character `St` (degree `q^{n(n−1)/2}`) and semisimple character `1`.
@@ -1022,10 +1049,21 @@ ClassicalArithmeticCompletion §3.56 (the rational canonical form).
 Corollary; (c) Lemmas 2-8 and 2-9; (d) Lemmas 1-1 to 1-4, Definition 2-5 and Lemma 2-10 (Green's theorem), Lemma 2-11,
 Lemma 2-7, Theorem 1.)
 
-In `Suggested.lean`: `frobGL` (`Fr`) and `normGL` (`Nm`); (a) is `norm_isConj_bijective` with
-`card_norm_fiber_mul_card`, (b) is `shintaniLift_isometry` with `shintaniLift_det`, and (d) is
-`exists_shintaniCorrespondence`, with the extension `ρ̃` given by the operator `A = ρ̃(Fr)`, which satisfies
-`A ρ(g) = ρ(Fr(g)) A` and `A^d = 1`, so that `χ_{ρ̃}(δ·Fr) = tr(ρ(δ)A)`.
+From Tau Ceti: `Fr` is the entrywise action (`TauCeti.glMapMulAut`) of the `F`-automorphism `σ : x ↦ x^q` of `F′`, and
+`Nm` is `AlgEquiv.shintaniNorm` along `σ`. The first clause of (a), that `Nm(δ)` is conjugate to an element of `G`
+unique up to conjugacy in `G`, is `AlgEquiv.exists_isConj_map_shintaniNorm` (for every `σ ∈ Gal(F′/F)`, with its fixed
+field in place of `F`) with `Matrix.GeneralLinearGroup.isConj_of_isConj_map`. Tau Ceti also has the lift of class
+functions written in its Hall algebra (`AlgEquiv.shintaniLift`); the lift of `ω∘det` in (b), in that form
+(`MulChar.liftsTo_detChar_liftNorm`) and as the value of the extension of `(ω∘N_{F′/F})∘det` to `G′ ⋊ Gal(F′/F)` on the coset
+of `Fr` (`TauCeti.HallAlgebra.character_ofLinearCharacter_detCharExtend_eq_detChar_of_pow_eq_inl`); and (c), as the
+statement that Shintani descent commutes with induction from `P(F′) ⋊ Gal(F′/F)` to `G′ ⋊ Gal(F′/F)`
+(`MonoidHom.IsTwistedRoot.descendsOnCoset_indClassFun`; in the Hall-algebra form, with the Harish-Chandra product,
+`TauCeti.HallAlgebra.DescendsTo.indClassFun_parabolic`), since on the coset of `Fr` the class function induced from
+`p·Fr ↦ φ(pr_M(p))` on `P(F′) ⋊ Gal(F′/F)` is `R_M^{Fr}(φ)`.
+
+In `Suggested.lean`: the rest of (a) is `norm_isConj_bijective` with `card_norm_fiber_mul_card`, the isometry in (b) is
+`shintaniLift_isometry`, and (d) is `exists_shintaniCorrespondence`, with the extension `ρ̃` given by the operator
+`A = ρ̃(Fr)`, which satisfies `A ρ(g) = ρ(Fr(g)) A` and `A^d = 1`, so that `χ_{ρ̃}(δ·Fr) = tr(ρ(δ)A)`.
 
 **Checks.**
 - `n = 1`: `Sh_d(ω) = ω∘N_{F′/F}`, and every element of `F^×` is a norm from `F′^×`.
@@ -1054,15 +1092,6 @@ ClassicalArithmeticCompletion §§3.56, 3.59; Mathlib `GaloisField`, `Matrix.cha
   (classes, degrees and counts); `GL₃(𝔽_q)` (`c₃(q) = q³ − q`, the constituents of `Ind_B 1`); the
   Gauss sum `w(σ_θ) = −qg_2(θ)`; the norm fibres of `GL₂(𝔽₂) ⊂ GL₂(𝔽₄)`.
 
-## Downstream consumers
-
-- **FiniteReductiveGroups**: Layer 1 for its Layer 4 and its 5.2, 5.5, 5.6 and 5.11; Layer 2 for
-  its 0.4, 1.4, 2.4, 2.7, Layers 4 and 5 and 6.3.
-- **BaseChangeAndGaloisRepresentationsForUnitaryGroups**: §§2.6 (d) and 2.9, the Harish-Chandra
-  series of a label of `GL_n` over a finite field, for its 10.33d, 10.34 and 14.2.
-- **OrbitMeasuresOnAdelicGroups**: the notation of Layer 1, `F(C_G(s)°) = C_G(s)°` for a
-  semisimple `s` fixed by a Frobenius or Steinberg endomorphism `F`, for its 4.1.
-
 ## Scope and ownership
 
 This roadmap owns:
@@ -1090,6 +1119,16 @@ it: for a split connected reductive group over `𝔽_q` with its `q`-Frobenius,
 §1.6 differs in its generality: every connected reductive group with the `q`-Frobenius of an
 `𝔽_q`-structure, `F` acting on `W` trivially or not, and every Steinberg endomorphism, with the
 values of `St_G`, its pairings with the `R_T^G(1)` and the two averages.
+
+IntegralRepresentationsOfGeneralLinearGroups Layers 4 and 5 and §§7.3 and 7.5 state special
+cases of Layer 2 in the form of the Hall algebra of class functions on `GL_n` over a finite field,
+and Tau Ceti proves them: Green's cuspidal functions `τ_P` and their cuspidality (§2.4); the
+irreducibility and the degree of Green's character `Ξ_c` of a squarefree label `c`, the character
+of §§2.7 and 2.9 whose partitions are all `(1)`; and, for every `σ ∈ Gal(F′/F)` with its fixed
+field, the norm classes, the Shintani lift of class functions, its compatibility with parabolic
+induction, and the lift of the characters of labels in prime degree, with `ε = +1` (§2.12). Layer 2
+differs in its generality: every irreducible character of `GL_n(𝔽_q)` and every Green datum, and
+Shintani's lifting theorem for every degree `d`.
 
 It does not own, and consumes by name:
 
@@ -1120,6 +1159,7 @@ It does not own, and consumes by name:
 | Use here | Exact declarations |
 |---|---|
 | finite fields, polynomials, partitions, power series and Gauss sums (Layer 2) | `GaloisField`, `Matrix.GeneralLinearGroup`, `Matrix.charpoly`, `Polynomial.Monic`, `Irreducible`, `Nat.Partition`, `YoungDiagram.ofPartition`, `PowerSeries`, `AddChar`, `MulChar`, `gaussSum`, `Algebra.trace` |
+| representations, the outer tensor product over a family of blocks, direct sums and endomorphism algebras (Layer 2) | `Representation`, `Rep`, `FDRep`, `PiTensorProduct.mapMonoidHom`, `Matrix.GeneralLinearGroup.reindex`, `Equiv.sigmaSubtype`, `CategoryTheory.Simple`, `CategoryTheory.Limits.biprod`, `CategoryTheory.End` |
 
 ### From Tau Ceti
 
@@ -1127,6 +1167,11 @@ It does not own, and consumes by name:
 |---|---|
 | class functions, the pairing and virtual characters (Layers 1 and 2), recorded in RepresentationTheory/CharacterTheory Layers 0 and 3 | `TauCeti.ClassFunction`, `TauCeti.ClassFunction.equivConjClasses`, `TauCeti.ClassFunction.characterPairing`, `TauCeti.virtualCharacters` |
 | the upper unitriangular group `U` of `GL_n(𝔽_q)` and hook lengths (Layer 2) | `TauCeti.upperUnitriangularGroup`, `YoungDiagram.hookLength` |
+| regular characters of `U` and the Gelfand–Graev representation (§§2.2, 2.9) | `TauCeti.UpperUnitriangularGroup.IsRegularChar`, `TauCeti.UpperUnitriangularGroup.exists_comp_diagGLConj_eq_of_isRegularChar`, `TauCeti.gelfandGraev` |
+| Harish-Chandra induction from the block upper triangular subgroups of `GL_n(𝔽_q)` (§§2.2, 2.5) | `Rep.harishChandraInd`, `TauCeti.blockTriangularGroup`, `TauCeti.BlockTriangularGroup.diagBlocks` |
+| the Iwahori–Hecke algebra of `S_m` at a square root of `q^d` (§2.5) | `TauCeti.TypeAHeckeAlgebra` |
+| the Frobenius of `GL_n(F′)`, the norm and the norm classes (§2.12) | `TauCeti.glMapMulAut`, `AlgEquiv.shintaniNorm`, `AlgEquiv.exists_isConj_map_shintaniNorm`, `Matrix.GeneralLinearGroup.isConj_of_isConj_map` |
+| the Hall-algebra form of Green's cuspidal functions, of the characters of squarefree labels and of Shintani descent (§§2.4, 2.7, 2.9, 2.12) | `TauCeti.HallAlgebra.greenTau`, `TauCeti.HallAlgebra.isCuspidal_greenTau`, `TauCeti.HallAlgebra.toClassFunction_labelChar_mem_irreducibleCharacters`, `TauCeti.HallAlgebra.toClassFunction_labelChar_one_mul_prod`, `AlgEquiv.shintaniLift`, `MulChar.liftsTo_detChar_liftNorm`, `TauCeti.HallAlgebra.character_ofLinearCharacter_detCharExtend_eq_detChar_of_pow_eq_inl`, `MonoidHom.IsTwistedRoot.descendsOnCoset_indClassFun`, `TauCeti.HallAlgebra.DescendsTo.indClassFun_parabolic` |
 
 ### From `TauCetiRoadmap.ReductiveGroups`
 

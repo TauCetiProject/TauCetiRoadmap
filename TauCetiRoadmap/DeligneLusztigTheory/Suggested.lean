@@ -1,6 +1,11 @@
 import Mathlib
+import TauCeti.Algebra.TypeAHeckeAlgebra.Finite
 import TauCeti.Combinatorics.Young.HookLength.Basic
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Shintani.Norm
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Block.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Basic
+import TauCeti.RepresentationTheory.CharacterTable.GLn.GelfandGraev
+import TauCeti.RepresentationTheory.HarishChandra.Basic
 
 /-!
 # Deligne–Lusztig theory: target signatures
@@ -12,8 +17,15 @@ need, and names the headline theorems that are not statable at the pins and what
 `F` is a finite field with `q = Nat.card F` elements and `GL (Fin n) F` is `GL_n(𝔽_q)`.
 Representations are Mathlib's `FDRep ℂ (GL (Fin n) F)`, the irreducible ones those that are
 `CategoryTheory.Simple`; the upper unitriangular group `U` is Tau Ceti's
-`TauCeti.upperUnitriangularGroup (Fin n) F`, and hook lengths are Tau Ceti's
-`YoungDiagram.hookLength`.
+`TauCeti.upperUnitriangularGroup (Fin n) F`, its regular characters are those satisfying Tau Ceti's
+`TauCeti.UpperUnitriangularGroup.IsRegularChar`, the Gelfand–Graev representation is Tau Ceti's
+`TauCeti.gelfandGraev`, and hook lengths are Tau Ceti's `YoungDiagram.hookLength`. Harish-Chandra
+induction is Tau Ceti's `Rep.harishChandraInd`, from the block upper triangular subgroup
+`TauCeti.blockTriangularGroup` along its Levi projection `TauCeti.BlockTriangularGroup.diagBlocks`;
+for blocks indexed by `β` of sizes `d a`, the group is `GL` of the index type `Σ a, Fin (d a)`. The
+Frobenius `Fr` of `𝔽_{q^d}` is an `F`-algebra automorphism `σ` with `σ x = x ^ q`, acting entrywise on
+matrices by Tau Ceti's `TauCeti.glMapMulAut`, and the norm `δ·Fr(δ)⋯Fr^{d−1}(δ)` is Tau Ceti's
+`AlgEquiv.shintaniNorm`.
 
 ## Stated here: Layer 2
 
@@ -22,29 +34,38 @@ Representations are Mathlib's `FDRep ℂ (GL (Fin n) F)`, the irreducible ones t
   of the centraliser of the semisimple part; the number `q^n − q^{n−1}` of semisimple classes
   (`card_semisimple_conjClasses_GL`); the generating function of the number `c_n(q)` of classes
   (`coeff_card_conjClasses_GL_mul_prod`).
-* §2.2 (b), (c): every irreducible cuspidal representation is generic of degree `ϖ_{n−1}(q)`
+* §2.2 (b), (c), (d): every irreducible cuspidal representation is generic of degree `ϖ_{n−1}(q)`
   (`isGeneric_and_finrank_of_isCuspidal`); the cuspidality criterion by the restriction to the
   mirabolic subgroup, through characters (`isCuspidal_iff_character_mirabolic`); the values of
-  cuspidal characters at unipotent elements (`character_unipotent_of_isCuspidal`). Cuspidality,
-  genericity, `P_n` and `ψ` are written out (`IsCuspidal`, `IsGeneric`, `IsMirabolic`, `stdChar`).
+  cuspidal characters at unipotent elements (`character_unipotent_of_isCuspidal`); the two
+  constituents of `σ × σ`, their degrees and which of them is generic
+  (`exists_iso_biprod_harishChandraProduct_self`). Cuspidality, genericity and `P_n` are written
+  out (`IsCuspidal`, `IsGeneric`, `IsMirabolic`), and so is the Harish-Chandra product
+  `π₁ × ⋯ × π_r` (`harishChandraProduct`).
 * §2.4: Green's cuspidal characters (`exists_cuspidal_of_regular`). The character `σ_θ` is given by
   its values at every element (`HasCuspidalValues`), which determine a class function.
+* §2.5 for one cuspidal type: `End_G(R_L^G σ^{⊠m}) ≅ H_m(q^d)` for `L = GL_d^m`
+  (`nonempty_algEquiv_end_harishChandraProduct`), with `H_m(q^d)` Tau Ceti's
+  `TauCeti.TypeAHeckeAlgebra` at a square root of `q^d`.
 * §2.7: every irreducible cuspidal character is some `σ_θ` (`exists_regular_of_isCuspidal`), and
   Green's degree formula (`exists_equiv_irreducibleCharacters_GL`).
-* §2.9: `⟨Γ_n, Γ_n⟩ = q^n − q^{n−1}` (`gelfandGraevCharacter_pairing_self`, with
-  `gelfandGraevCharacter` the induced character of `ψ`) and the number of generic irreducible
-  characters (`ncard_generic_characters_GL`).
+* §2.9: `⟨Γ_n, Γ_n⟩ = q^n − q^{n−1}` for the character of `TauCeti.gelfandGraev`
+  (`gelfandGraev_character_pairing_self`) and the number of generic irreducible characters
+  (`ncard_generic_characters_GL`).
 * §2.10: the bounds `q^n − q^{n−1} ≤ c_n(q) ≤ q^n` (`card_conjClasses_GL_bounds`), the generating
   function (with §2.1), and the numbers of cuspidal and of generic irreducible characters
   (`ncard_cuspidal_characters_GL`, `ncard_generic_characters_GL`). The number of irreducible
   characters is the number `c_n(q)` of conjugacy classes by RepresentationTheory/CharacterTheory
   Layer 2.
 * §2.11: Kondo's Gauss sums of the cuspidal characters (`gaussSum_of_hasCuspidalValues`).
-* §2.12 (a), (b): the norm map from the `Fr`-conjugacy classes of `GL_n(𝔽_{q^d})` onto the
-  conjugacy classes of `GL_n(𝔽_q)` and the count of its fibres (`norm_isConj_bijective`,
-  `card_norm_fiber_mul_card`); the isometry of the Shintani lift and its value on `ω∘det`
-  (`shintaniLift_isometry`, `shintaniLift_det`), with `frobGL` and `normGL` the entrywise
-  `q`-Frobenius and the norm `δ·Fr(δ)⋯Fr^{d−1}(δ)`.
+* §2.12 (a), (b): the norm classes exhaust the conjugacy classes of `GL_n(𝔽_q)` and separate the
+  `Fr`-conjugacy classes of `GL_n(𝔽_{q^d})`, with the count of the fibres (`norm_isConj_bijective`,
+  `card_norm_fiber_mul_card`); the isometry of the Shintani lift (`shintaniLift_isometry`). That
+  the norm of every `δ` is conjugate to an element of `GL_n(𝔽_q)`, unique up to conjugacy there, is
+  Tau Ceti's `AlgEquiv.exists_isConj_map_shintaniNorm` and
+  `Matrix.GeneralLinearGroup.isConj_of_isConj_map`, and the lift of `ω∘det` is Tau Ceti's
+  `TauCeti.HallAlgebra.character_ofLinearCharacter_detCharExtend_eq_detChar_of_pow_eq_inl`; they
+  are not restated.
 * §2.12 (d): Shintani's lifting theorem (`exists_shintaniCorrespondence`). An extension of a
   representation `W` of `GL_n(𝔽_{q^d})` to `GL_n(𝔽_{q^d}) ⋊ ⟨Fr⟩` is written as the operator `A` by
   which `Fr` acts: `A ∘ W(g) = W(Fr g) ∘ A` and `A^d = 1`; its value at `δ·Fr` is `tr(W(δ) ∘ A)`.
@@ -56,33 +77,38 @@ Representations are Mathlib's `FDRep ℂ (GL (Fin n) F)`, the irreducible ones t
   cohomology and the virtual characters `R_T^G(θ)` and Green functions defined from it by Lefschetz
   numbers. Compactly supported `ℓ`-adic cohomology with the action of finite groups
   (EtaleCohomologyFoundations §F.2.5) is not at the pins, nor are the rational maximal tori with
-  their types (ReductiveGroups §7a.5) and the Harish-Chandra functors (ReductiveGroups Layer 7c).
+  their types (ReductiveGroups §7a.5).
   Tau Ceti has reductive groups over a field as Hopf algebras (`TauCeti.ReductiveCommHopfAlgCat`)
   and identifies the points fixed by the `q`-Frobenius with the rational points
   (`TauCeti.FiniteField.rationalPointsMulEquiv`), which gives `G^F` for the `q`-Frobenius, but no
   `ℓ`-adic cohomology.
 * §2.1: the count of the classes of pairs `(T, θ)` of a rational maximal torus and a character, as
   the rational maximal tori of `GL_n` and their twisted classes are ReductiveGroups' (§7a.5).
-* §2.2 (a), the description of the derivatives `π^{(i)}` in (b), and (d): they concern the
-  derivative functors `Ψ^±`, `Φ^±` and the Harish-Chandra product `σ × σ`. Mathlib's
-  `Representation.ind` induces along a group homomorphism, but the standard parabolic subgroups of
-  `GL_n` with their Levi projections, and so Harish-Chandra induction (ReductiveGroups Layer 7c),
-  are not at the pins; writing them out here would be a long ad hoc encoding.
+* §2.2 (a), the description of the derivatives `π^{(i)}` in (b), and the restriction of the
+  non-generic constituent of `σ × σ` to `P_{2d}` in (d): they concern the derivative functors
+  `Ψ^±`, `Φ^±` between representations of the mirabolic subgroups `P_n = GL_{n−1} ⋉ V_n`, which are
+  not at the pins (Tau Ceti has the mirabolic subgroup of `GL₂` only, `TauCeti.GL2Mirabolic`);
+  writing them out here would be a long ad hoc encoding.
 * §2.4 and §2.7 in the form of the README: `σ_θ` is `(−1)^{n−1}R_{T_{(n)}}^G(θ)` and the character
   `χ_λ` of a Green datum is `ch_κ(⊗_O s_{λ(O)})`, both defined through Deligne–Lusztig characters.
   The file states `σ_θ` through its values, which determine it, and Green's degree formula as a
   bijection from the irreducible characters onto the Green data carrying the degrees; the bijection
   `λ ↦ χ_λ` itself needs `ch_κ`.
-* §2.5: `End_G(R_L^G σ)` needs the Harish-Chandra induction of a cuspidal representation, which is
-  not at the pins. The Iwahori–Hecke algebras `H_m(a)` are at the pins: Tau Ceti's
-  `TauCeti.TypeAHeckeAlgebra` at the parameter `√a` with `T_s ↦ √a·T_s` (TypeAHeckeAlgebras §1.1).
+* §2.5 for a Levi subgroup `∏_i GL_{d_i}^{m_i}` carrying several cuspidal types, with
+  `End_G(R_L^G σ) ≅ ⊗_i H_{m_i}(q^{d_i})`: the statement needs the grouping of the blocks by type,
+  blocks of different sizes in one family and a tensor product of a family of algebras, a long ad
+  hoc encoding; the file states the case of one type.
 * §§2.6 and 2.8: the characteristic maps `ch_κ`, uniformity, the expansions in the `R_T^G(θ)`, the
-  Green functions and the identification of Green's `J_n(θ̃)` (defined by a recursion through
-  Harish-Chandra products) all need Deligne–Lusztig characters or Harish-Chandra induction.
+  Green functions and the identification `J_n(θ̃) = R_{T_{(n)}}^G(θ̃|_{𝔽_{q^n}^×})` of Green's
+  virtual characters all need Deligne–Lusztig characters.
 * §2.9: the labels and the semisimple characters, defined through the characters `χ_λ` of §2.6, and
   so the degrees of the generic and semisimple characters of a given label.
 * §2.10: the number of semisimple irreducible characters, defined through §2.9.
-* §2.12 (c), whose `R_M^G` and `R_M^{Fr}` are Harish-Chandra inductions.
+* §2.12 (c) is not restated: Tau Ceti proves that Shintani descent commutes with induction from a
+  parabolic subgroup `P(F′) ⋊ Gal(F′/F)` of `GL_n(F′) ⋊ Gal(F′/F)`
+  (`MonoidHom.IsTwistedRoot.descendsOnCoset_indClassFun`), and in the Hall-algebra form with
+  Harish-Chandra induction (`TauCeti.HallAlgebra.DescendsTo.indClassFun_parabolic`); on the coset of
+  `Fr` the class function induced from `P(F′) ⋊ Gal(F′/F)` of `p·Fr ↦ φ(pr_M(p))` is `R_M^{Fr}(φ)`.
 -/
 
 open Polynomial
@@ -96,9 +122,9 @@ section Classes
 variable {F : Type*} [Field F] [Finite F]
 
 /-- §2.1 The conjugacy classes of `GL_n(𝔽_q)`. They correspond to the functions `μ` from the
-monic irreducible polynomials `f ≠ X` over `F` to partitions with `Σ_f deg(f)·|μ(f)| = n`; the
-class of `g` has `μ(f)` the Jordan type of the unipotent part of `g` in the factor of `f` of the
-centraliser of its semisimple part, equivalently the partition whose parts are the exponents of
+monic irreducible polynomials `f ≠ X` over `F` to partitions with `Σ_f deg(f)·|μ(f)| = n`;
+the class of `g` has `μ(f)` the Jordan type of the unipotent part of `g` in the factor of `f` of
+the centraliser of its semisimple part, equivalently the partition whose parts are the exponents of
 the elementary divisors `f^m` of `g`. The kernel of `f(g)^k` then has dimension
 `deg f · Σ_i min(μ(f)_i, k)`, which determines `μ(f)`. -/
 theorem exists_equiv_conjClasses_GL (n : ℕ) :
@@ -149,20 +175,6 @@ variable {F : Type} [Field F] [Finite F] {n : ℕ}
 def IsMirabolic (p : GL (Fin n) F) : Prop :=
   ∀ i j : Fin n, (i : ℕ) + 1 = n → (p : Matrix (Fin n) (Fin n) F) i j = if i = j then 1 else 0
 
-/-- The standard regular character `ψ(u) = ψ₀(u₁₂ + ⋯ + u_{n−1,n})` of `U`, for an additive
-character `ψ₀` of `F`. -/
-def stdChar (ψ₀ : AddChar F ℂ) (u : GL (Fin n) F) : ℂ :=
-  ψ₀ (∑ i : Fin n, ∑ j : Fin n, if (j : ℕ) = i + 1 then (u : Matrix (Fin n) (Fin n) F) i j else 0)
-
-open scoped Classical in
-/-- The character of the Gelfand–Graev representation `Γ_n = Ind_U^G ψ`, by the induced-character
-formula `Γ_n(g) = |U|⁻¹ Σ_{x ∈ G, xgx⁻¹ ∈ U} ψ(xgx⁻¹)`. -/
-noncomputable def gelfandGraevCharacter (ψ₀ : AddChar F ℂ) (g : GL (Fin n) F) : ℂ :=
-  (Nat.card (TauCeti.upperUnitriangularGroup (Fin n) F) : ℂ)⁻¹ *
-    ∑ᶠ x : GL (Fin n) F,
-      if x * g * x⁻¹ ∈ TauCeti.upperUnitriangularGroup (Fin n) F then stdChar ψ₀ (x * g * x⁻¹)
-      else 0
-
 /-- Cuspidality (§2.2, after ReductiveGroups §7h.1): the Harish-Chandra restriction to every
 proper standard Levi subgroup vanishes, that is, no nonzero vector is fixed by the unipotent
 radical of a proper standard parabolic subgroup. A standard parabolic subgroup is given by a
@@ -175,33 +187,40 @@ def IsCuspidal (V : FDRep ℂ (GL (Fin n) F)) : Prop :=
       (∀ i j, b i < b j ∨ (g : Matrix (Fin n) (Fin n) F) i j = if i = j then 1 else 0) →
         V.ρ g v = v) → v = 0
 
-/-- Genericity (§2.2) for the standard regular character `ψ` of `U`, `ψ₀` a nontrivial additive
-character of `F`: there is a nonzero linear form `λ` with `λ(u·v) = ψ(u)λ(v)` for `u ∈ U`, that is
-`Hom_U(V, ψ) ≠ 0`. -/
-def IsGeneric (ψ₀ : AddChar F ℂ) (V : FDRep ℂ (GL (Fin n) F)) : Prop :=
-  ∃ l : V →ₗ[ℂ] ℂ, l ≠ 0 ∧
-    ∀ u ∈ TauCeti.upperUnitriangularGroup (Fin n) F, ∀ v : V, l (V.ρ u v) = stdChar ψ₀ u * l v
+/-- Genericity (§2.2) for a character `χ` of `U = U_{n+1}`, in the statements a regular one
+(`TauCeti.UpperUnitriangularGroup.IsRegularChar`): a representation `ρ` of `GL_{n+1}(𝔽_q)` on `V`
+is generic when there is a nonzero linear form `λ` with `λ(ρ(u)v) = χ(u)λ(v)` for `u ∈ U`, that is
+`Hom_U(ρ, χ) ≠ 0`. -/
+def IsGeneric {V : Type*} [AddCommGroup V] [Module ℂ V]
+    (χ : TauCeti.upperUnitriangularGroup (Fin (n + 1)) F →* ℂˣ)
+    (ρ : Representation ℂ (GL (Fin (n + 1)) F) V) : Prop :=
+  ∃ l : V →ₗ[ℂ] ℂ, l ≠ 0 ∧ ∀ (u : TauCeti.upperUnitriangularGroup (Fin (n + 1)) F) (v : V),
+    l (ρ u v) = ((χ u : ℂˣ) : ℂ) * l v
 
-/-- §2.2 (b) Every irreducible cuspidal representation of `GL_n(𝔽_q)` is generic and has degree
-`ϖ_{n−1}(q) = ∏_{i=1}^{n−1} (q^i − 1)`. -/
-theorem isGeneric_and_finrank_of_isCuspidal (ψ₀ : AddChar F ℂ) (hψ₀ : ψ₀ ≠ 1)
-    (V : FDRep ℂ (GL (Fin n) F)) [CategoryTheory.Simple V] (hV : IsCuspidal V) :
-    IsGeneric ψ₀ V ∧
-      (Module.finrank ℂ V : ℤ) = ∏ i ∈ Finset.Icc 1 (n - 1), ((Nat.card F : ℤ) ^ i - 1) := by
+/-- §2.2 (b) Every irreducible cuspidal representation of `GL_{n+1}(𝔽_q)` is generic, for every
+regular character `χ` of `U`, and has degree `ϖ_n(q) = ∏_{i=1}^{n} (q^i − 1)`. -/
+theorem isGeneric_and_finrank_of_isCuspidal
+    (χ : TauCeti.upperUnitriangularGroup (Fin (n + 1)) F →* ℂˣ)
+    (hχ : TauCeti.UpperUnitriangularGroup.IsRegularChar χ)
+    (V : FDRep ℂ (GL (Fin (n + 1)) F)) [CategoryTheory.Simple V] (hV : IsCuspidal V) :
+    IsGeneric χ V.ρ ∧
+      (Module.finrank ℂ V : ℤ) = ∏ i ∈ Finset.Icc 1 n, ((Nat.card F : ℤ) ^ i - 1) := by
   sorry
 
 open scoped Classical in
-/-- §2.2 (b) The cuspidality criterion by the restriction to the mirabolic subgroup: for `n ≥ 1`
-an irreducible representation is cuspidal exactly when its restriction to `P_n` is
-`Ind_U^{P_n} ψ`, compared here through characters by the induced-character formula
-`|U|⁻¹ Σ_{x ∈ P_n, xpx⁻¹ ∈ U} ψ(xpx⁻¹)`. -/
-theorem isCuspidal_iff_character_mirabolic (hn : 1 ≤ n) (ψ₀ : AddChar F ℂ) (hψ₀ : ψ₀ ≠ 1)
-    (V : FDRep ℂ (GL (Fin n) F)) [CategoryTheory.Simple V] :
-    IsCuspidal V ↔ ∀ p : GL (Fin n) F, IsMirabolic p →
-      V.character p = (Nat.card (TauCeti.upperUnitriangularGroup (Fin n) F) : ℂ)⁻¹ *
-        ∑ᶠ x : GL (Fin n) F,
-          if IsMirabolic x ∧ x * p * x⁻¹ ∈ TauCeti.upperUnitriangularGroup (Fin n) F then
-            stdChar ψ₀ (x * p * x⁻¹)
+/-- §2.2 (b) The cuspidality criterion by the restriction to the mirabolic subgroup: an
+irreducible representation of `GL_{n+1}(𝔽_q)` is cuspidal exactly when its restriction to
+`P_{n+1}` is `Ind_U^{P_{n+1}} χ`, for a regular character `χ` of `U`, compared here through
+characters by the induced-character formula `|U|⁻¹ Σ_{x ∈ P_{n+1}, xpx⁻¹ ∈ U} χ(xpx⁻¹)`. -/
+theorem isCuspidal_iff_character_mirabolic
+    (χ : TauCeti.upperUnitriangularGroup (Fin (n + 1)) F →* ℂˣ)
+    (hχ : TauCeti.UpperUnitriangularGroup.IsRegularChar χ)
+    (V : FDRep ℂ (GL (Fin (n + 1)) F)) [CategoryTheory.Simple V] :
+    IsCuspidal V ↔ ∀ p : GL (Fin (n + 1)) F, IsMirabolic p →
+      V.character p = (Nat.card (TauCeti.upperUnitriangularGroup (Fin (n + 1)) F) : ℂ)⁻¹ *
+        ∑ᶠ x : GL (Fin (n + 1)) F,
+          if h : IsMirabolic x ∧ x * p * x⁻¹ ∈ TauCeti.upperUnitriangularGroup (Fin (n + 1)) F then
+            ((χ ⟨x * p * x⁻¹, h.2⟩ : ℂˣ) : ℂ)
           else 0 := by
   sorry
 
@@ -216,6 +235,42 @@ theorem character_unipotent_of_isCuspidal (V : FDRep ℂ (GL (Fin n) F)) [Catego
         ∏ i ∈ Finset.Icc 1
             (Module.finrank F (LinearMap.ker (Matrix.toLin' ((u : Matrix (Fin n) (Fin n) F) - 1))) - 1),
           ((Nat.card F : ℂ) ^ i - 1) := by
+  sorry
+
+/-- The Harish-Chandra product `π_1 × ⋯ × π_r` (§2.2) of representations `π_a` of `GL_{d_a}(𝔽_q)`,
+indexed by a finite linearly ordered `β`: the Harish-Chandra induction `R_L^G(⊠_a π_a)` from the
+standard Levi subgroup `L = ∏_a GL_{d_a}` of `G = GL_{Σ_a d_a}` through the block upper triangular
+parabolic subgroup, the blocks in the order of `β`. The group is `GL` of the index type
+`Σ a, Fin (d a)`, whose block `a` is `{s // s.1 = a}`, identified with `Fin (d a)` by
+`Equiv.sigmaSubtype`; the outer tensor product `⊠_a π_a` is the tensor product over `β`. -/
+noncomputable def harishChandraProduct {β : Type} [Fintype β] [LinearOrder β] {d : β → ℕ}
+    (π : ∀ a, FDRep ℂ (GL (Fin (d a)) F)) : Rep ℂ (GL (Σ a, Fin (d a)) F) :=
+  (Rep.harishChandraInd ℂ (TauCeti.blockTriangularGroup F (Sigma.fst : (Σ a, Fin (d a)) → β))
+      (TauCeti.BlockTriangularGroup.diagBlocks F Sigma.fst)).obj
+    (Rep.of (PiTensorProduct.mapMonoidHom.comp (MonoidHom.pi fun a =>
+      (π a).ρ.comp ((Matrix.GeneralLinearGroup.reindex F (Equiv.sigmaSubtype a)).toMonoidHom.comp
+        (Pi.evalMonoidHom (fun a => GL {s : Σ a, Fin (d a) // s.1 = a} F) a)))))
+
+/-- §2.2 (d) For an irreducible cuspidal representation `σ` of `GL_d(𝔽_q)`, `σ × σ` is the direct
+sum of two non-isomorphic irreducible representations: a generic one `V`, of degree `q^d·D`, and a
+non-generic one `W`, of degree `D`, where `D = ϖ_{2d−1}(q)/(q^d − 1)`; the degrees are written
+multiplied by `q^d − 1`. Genericity is read on `GL_{n+1}(𝔽_q)`, `n + 1 = 2d`, through a bijection
+`e` from the index type `Σ _ : Fin 2, Fin d` of the blocks onto `Fin (n + 1)`, which exists only for
+`d ≥ 1`; it does not depend on `e`, as two bijections differ by conjugation by a permutation
+matrix. -/
+theorem exists_iso_biprod_harishChandraProduct_self {d : ℕ} (σ : FDRep ℂ (GL (Fin d) F))
+    [CategoryTheory.Simple σ] (hσ : IsCuspidal σ) (e : (Σ _ : Fin 2, Fin d) ≃ Fin (n + 1))
+    (χ : TauCeti.upperUnitriangularGroup (Fin (n + 1)) F →* ℂˣ)
+    (hχ : TauCeti.UpperUnitriangularGroup.IsRegularChar χ) :
+    ∃ V W : Rep ℂ (GL (Σ _ : Fin 2, Fin d) F),
+      CategoryTheory.Simple V ∧ CategoryTheory.Simple W ∧ IsEmpty (V ≅ W) ∧
+      Nonempty (harishChandraProduct (fun _ : Fin 2 => σ) ≅ V ⊞ W) ∧
+      IsGeneric χ (V.ρ.comp (Matrix.GeneralLinearGroup.reindex F e.symm).toMonoidHom) ∧
+      ¬ IsGeneric χ (W.ρ.comp (Matrix.GeneralLinearGroup.reindex F e.symm).toMonoidHom) ∧
+      (Module.finrank ℂ V : ℤ) * ((Nat.card F : ℤ) ^ d - 1) =
+        (Nat.card F : ℤ) ^ d * ∏ i ∈ Finset.Icc 1 (2 * d - 1), ((Nat.card F : ℤ) ^ i - 1) ∧
+      (Module.finrank ℂ W : ℤ) * ((Nat.card F : ℤ) ^ d - 1) =
+        ∏ i ∈ Finset.Icc 1 (2 * d - 1), ((Nat.card F : ℤ) ^ i - 1) := by
   sorry
 
 /-- §2.4 The values of Green's cuspidal character `σ_θ`, for a character `θ` of the multiplicative
@@ -254,6 +309,19 @@ theorem exists_cuspidal_of_regular (hn : 1 ≤ n) (L : Type*) [Field L] [Algebra
       HasCuspidalValues θ V.character := by
   sorry
 
+/-- §2.5 for one cuspidal type: for an irreducible cuspidal representation `σ` of `GL_d(𝔽_q)`,
+`d ≥ 1`, the endomorphism algebra of `R_L^G(σ^{⊠m}) = σ × ⋯ × σ`, `L = GL_d^m`, is the Iwahori–Hecke
+algebra `H_m(q^d)` of `S_m`, with quadratic relation `(T − q^d)(T + 1) = 0`. Tau Ceti's
+`TauCeti.TypeAHeckeAlgebra ℂ u m` has the relation `(T − u)(T + u⁻¹) = 0`, and `T ↦ uT` identifies
+it with `H_m(u²)`, so `u` is a square root of `q^d`. For `d = 0` the product is the trivial
+representation of the trivial group and the statement fails once `m ≥ 2`. -/
+theorem nonempty_algEquiv_end_harishChandraProduct {d m : ℕ} (hd : 1 ≤ d)
+    (σ : FDRep ℂ (GL (Fin d) F)) [CategoryTheory.Simple σ] (hσ : IsCuspidal σ) (u : ℂˣ)
+    (hu : (u : ℂ) ^ 2 = (Nat.card F : ℂ) ^ d) :
+    Nonempty (CategoryTheory.End (harishChandraProduct (fun _ : Fin m => σ)) ≃ₐ[ℂ]
+      TauCeti.TypeAHeckeAlgebra ℂ u m) := by
+  sorry
+
 /-- §2.7 Every irreducible cuspidal character is some `σ_θ`. Let `L` be an extension of `F` of
 degree `n ≥ 1`. The character of every irreducible cuspidal representation of `GL_n(F)` has the
 values `HasCuspidalValues θ` for a regular character `θ` of `Lˣ`. -/
@@ -284,12 +352,17 @@ theorem exists_equiv_irreducibleCharacters_GL :
               YoungDiagram.hookLength (YoungDiagram.ofPartition ((e χ).1 f).2) c - 1) := by
   sorry
 
-/-- §2.9 `⟨Γ_n, Γ_n⟩ = q^n − q^{n−1}` for `n ≥ 1`, the number of generic irreducible
-representations and of semisimple classes. -/
-theorem gelfandGraevCharacter_pairing_self (hn : 1 ≤ n) (ψ₀ : AddChar F ℂ) (hψ₀ : ψ₀ ≠ 1) :
-    (Nat.card (GL (Fin n) F) : ℂ)⁻¹ *
-        ∑ᶠ g : GL (Fin n) F, gelfandGraevCharacter ψ₀ g * gelfandGraevCharacter ψ₀ g⁻¹ =
-      ((Nat.card F ^ n - Nat.card F ^ (n - 1) : ℕ) : ℂ) := by
+/-- §2.9 `⟨Γ_{n+1}, Γ_{n+1}⟩ = q^{n+1} − q^n` for the Gelfand–Graev representation
+`Γ_{n+1} = Ind_U^G χ` of `GL_{n+1}(𝔽_q)` and a regular character `χ` of `U`: the number of generic
+irreducible representations and of semisimple classes. -/
+theorem gelfandGraev_character_pairing_self
+    (χ : TauCeti.upperUnitriangularGroup (Fin (n + 1)) F →* ℂˣ)
+    (hχ : TauCeti.UpperUnitriangularGroup.IsRegularChar χ) :
+    (Nat.card (GL (Fin (n + 1)) F) : ℂ)⁻¹ *
+        ∑ᶠ g : GL (Fin (n + 1)) F,
+          (TauCeti.gelfandGraev ⟨χ, hχ⟩).character g *
+            (TauCeti.gelfandGraev ⟨χ, hχ⟩).character g⁻¹ =
+      ((Nat.card F ^ (n + 1) - Nat.card F ^ n : ℕ) : ℂ) := by
   sorry
 
 /-- §2.10 For `n ≥ 1` the number of cuspidal irreducible characters of `GL_n(𝔽_q)` is
@@ -301,13 +374,15 @@ theorem ncard_cuspidal_characters_GL (hn : 1 ≤ n) :
       Nat.card {f : F[X] // f.Monic ∧ Irreducible f ∧ f.natDegree = n ∧ f ≠ X} := by
   sorry
 
-/-- §§2.9, 2.10 For `n ≥ 1` the number of generic irreducible characters of `GL_n(𝔽_q)` is
-`q^n − q^{n−1}`. -/
-theorem ncard_generic_characters_GL (hn : 1 ≤ n) (ψ₀ : AddChar F ℂ) (hψ₀ : ψ₀ ≠ 1) :
-    {χ : GL (Fin n) F → ℂ |
-        ∃ V : FDRep ℂ (GL (Fin n) F), CategoryTheory.Simple V ∧ IsGeneric ψ₀ V ∧
-          V.character = χ}.ncard =
-      Nat.card F ^ n - Nat.card F ^ (n - 1) := by
+/-- §§2.9, 2.10 The number of generic irreducible characters of `GL_{n+1}(𝔽_q)`, for a regular
+character `χ` of `U`, is `q^{n+1} − q^n`. -/
+theorem ncard_generic_characters_GL
+    (χ : TauCeti.upperUnitriangularGroup (Fin (n + 1)) F →* ℂˣ)
+    (hχ : TauCeti.UpperUnitriangularGroup.IsRegularChar χ) :
+    {φ : GL (Fin (n + 1)) F → ℂ |
+        ∃ V : FDRep ℂ (GL (Fin (n + 1)) F), CategoryTheory.Simple V ∧ IsGeneric χ V.ρ ∧
+          V.character = φ}.ncard =
+      Nat.card F ^ (n + 1) - Nat.card F ^ n := by
   sorry
 
 /-- §2.11 Kondo's Gauss sums of the cuspidal characters. Let `L` be an extension of `F` of degree
@@ -333,65 +408,47 @@ section Shintani
 
 variable {F F' : Type*} [Field F] [Finite F] [Field F'] [Finite F'] [Algebra F F'] {n : ℕ}
 
-variable (F) in
-/-- The automorphism `Fr` of `GL_n(F′)` raising every entry to the `q`-th power, `q = Nat.card F`. -/
-noncomputable def frobGL : GL (Fin n) F' →* GL (Fin n) F' :=
-  letI := Fintype.ofFinite F
-  Matrix.GeneralLinearGroup.map (FiniteField.frobeniusAlgHom F F').toRingHom
-
-variable (F) in
-/-- The norm `Nm(δ) = δ·Fr(δ)⋯Fr^{d−1}(δ)`, `d = [F′ : F]`. -/
-noncomputable def normGL (δ : GL (Fin n) F') : GL (Fin n) F' :=
-  ((List.range (Module.finrank F F')).map fun i => (frobGL F)^[i] δ).prod
-
-/-- §2.12 (a) Norm classes. For `δ ∈ GL_n(F′)`, `Nm(δ)` is conjugate in `GL_n(F′)` to an element of
-`GL_n(F)`; elements of `GL_n(F)` conjugate in `GL_n(F′)` are conjugate in `GL_n(F)`; every class of
-`GL_n(F)` is a norm class; and two elements of `GL_n(F′)` are `Fr`-conjugate, `δ′ = y⁻¹δFr(y)`,
-exactly when they have the same norm class. So the norm class is a bijection from the
-`Fr`-conjugacy classes of `GL_n(F′)` onto the conjugacy classes of `GL_n(F)`. -/
-theorem norm_isConj_bijective :
-    (∀ δ : GL (Fin n) F', ∃ γ : GL (Fin n) F,
-        IsConj (normGL F δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ)) ∧
-      (∀ γ γ' : GL (Fin n) F,
-        IsConj (Matrix.GeneralLinearGroup.map (algebraMap F F') γ)
-          (Matrix.GeneralLinearGroup.map (algebraMap F F') γ') → IsConj γ γ') ∧
-      (∀ γ : GL (Fin n) F, ∃ δ : GL (Fin n) F',
-        IsConj (normGL F δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ)) ∧
+/-- §2.12 (a) Norm classes. Let `σ` be the Frobenius `x ↦ x^q` of `F′` over `F`, acting entrywise
+on `GL_n(F′)` as `Fr`, and `Nm(δ) = δ·Fr(δ)⋯Fr^{d−1}(δ)`, `d = [F′ : F]`. Every conjugacy class of
+`GL_n(F)` is a norm class, and two elements of `GL_n(F′)` are `Fr`-conjugate, `δ′ = y⁻¹δFr(y)`,
+exactly when they have the same norm class. With Tau Ceti's
+`AlgEquiv.exists_isConj_map_shintaniNorm` (every norm is conjugate to an element of `GL_n(F)`) and
+`Matrix.GeneralLinearGroup.isConj_of_isConj_map` (which is unique up to conjugacy there), taking
+the norm class is a bijection from the `Fr`-conjugacy classes of `GL_n(F′)` onto the conjugacy
+classes of `GL_n(F)`. -/
+theorem norm_isConj_bijective (σ : F' ≃ₐ[F] F') (hσ : ∀ x, σ x = x ^ Nat.card F) :
+    (∀ γ : GL (Fin n) F, ∃ δ : GL (Fin n) F',
+        IsConj (σ.shintaniNorm δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ)) ∧
       (∀ δ δ' : GL (Fin n) F',
-        (∃ y : GL (Fin n) F', δ' = y⁻¹ * δ * frobGL F y) ↔
+        (∃ y : GL (Fin n) F', δ' = y⁻¹ * δ * TauCeti.glMapMulAut (Fin n) F' (F' ≃ₐ[F] F') σ y) ↔
           ∃ γ : GL (Fin n) F,
-            IsConj (normGL F δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ) ∧
-              IsConj (normGL F δ') (Matrix.GeneralLinearGroup.map (algebraMap F F') γ)) := by
+            IsConj (σ.shintaniNorm δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ) ∧
+              IsConj (σ.shintaniNorm δ') (Matrix.GeneralLinearGroup.map (algebraMap F F') γ)) := by
   sorry
 
-/-- §2.12 (a) The fibres of the norm: `#{δ ∈ GL_n(F′) : Nm(δ) ∼ γ}·|GL_n(F)| =
-#(class of γ)·|GL_n(F′)|`. -/
-theorem card_norm_fiber_mul_card (γ : GL (Fin n) F) :
+/-- §2.12 (a) The fibres of the norm, for the Frobenius `σ : x ↦ x^q` of `F′` over `F`:
+`#{δ ∈ GL_n(F′) : Nm(δ) ∼ γ}·|GL_n(F)| = #(class of γ)·|GL_n(F′)|`. -/
+theorem card_norm_fiber_mul_card (σ : F' ≃ₐ[F] F') (hσ : ∀ x, σ x = x ^ Nat.card F)
+    (γ : GL (Fin n) F) :
     Nat.card {δ : GL (Fin n) F' //
-        IsConj (normGL F δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ)} *
+        IsConj (σ.shintaniNorm δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ)} *
         Nat.card (GL (Fin n) F) =
       Nat.card {γ' : GL (Fin n) F // IsConj γ γ'} * Nat.card (GL (Fin n) F') := by
   sorry
 
-/-- §2.12 (b) The Shintani lift is an isometry. For class functions `f`, `f′` on `GL_n(F)` and
-their lifts `L = Sh_d f`, `L′ = Sh_d f′` (`L(δ) = f(γ)` for `γ` in the norm class of `δ`),
+/-- §2.12 (b) The Shintani lift is an isometry. Let `σ : x ↦ x^q` be the Frobenius of `F′` over
+`F`. For class functions `f`, `f′` on `GL_n(F)` and their lifts `L = Sh_d f`, `L′ = Sh_d f′`
+(`L(δ) = f(γ)` for `γ` in the norm class of `δ`),
 `|GL_n(F′)|⁻¹ Σ_δ L(δ)·conj(L′(δ)) = |GL_n(F)|⁻¹ Σ_γ f(γ)·conj(f′(γ))`. -/
-theorem shintaniLift_isometry (f f' : GL (Fin n) F → ℂ) (hf : ∀ g h, IsConj g h → f g = f h)
+theorem shintaniLift_isometry (σ : F' ≃ₐ[F] F') (hσ : ∀ x, σ x = x ^ Nat.card F)
+    (f f' : GL (Fin n) F → ℂ) (hf : ∀ g h, IsConj g h → f g = f h)
     (hf' : ∀ g h, IsConj g h → f' g = f' h) (L L' : GL (Fin n) F' → ℂ)
-    (hL : ∀ δ γ, IsConj (normGL F δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ) →
+    (hL : ∀ δ γ, IsConj (σ.shintaniNorm δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ) →
       L δ = f γ)
-    (hL' : ∀ δ γ, IsConj (normGL F δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ) →
+    (hL' : ∀ δ γ, IsConj (σ.shintaniNorm δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ) →
       L' δ = f' γ) :
     (Nat.card (GL (Fin n) F') : ℂ)⁻¹ * ∑ᶠ δ : GL (Fin n) F', L δ * starRingEnd ℂ (L' δ) =
       (Nat.card (GL (Fin n) F) : ℂ)⁻¹ * ∑ᶠ γ : GL (Fin n) F, f γ * starRingEnd ℂ (f' γ) := by
-  sorry
-
-/-- §2.12 (b) `Sh_d(ω∘det) = (ω∘N_{F′/F})∘det` for every character `ω` of `F^×`: if `γ` is in the
-norm class of `δ`, then `ω(det γ) = ω(N_{F′/F}(det δ))`. -/
-theorem shintaniLift_det (ω : MulChar F ℂ) (δ : GL (Fin n) F') (γ : GL (Fin n) F)
-    (h : IsConj (normGL F δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ)) :
-    ω (Matrix.det (γ : Matrix (Fin n) (Fin n) F)) =
-      ω (Algebra.norm F (Matrix.det (δ : Matrix (Fin n) (Fin n) F'))) := by
   sorry
 
 end Shintani
@@ -400,24 +457,26 @@ section ShintaniLifting
 
 variable {F F' : Type} [Field F] [Finite F] [Field F'] [Finite F'] [Algebra F F'] {n : ℕ}
 
-/-- §2.12 (d) Shintani's lifting theorem. There is a bijection `χ ↦ χ′` from the irreducible
-characters of `GL_n(F)` onto the irreducible characters of `GL_n(F′)` fixed by `Fr`
+/-- §2.12 (d) Shintani's lifting theorem. Let `σ : x ↦ x^q` be the Frobenius of `F′` over `F`,
+acting entrywise on `GL_n(F′)` as `Fr`, and `d = [F′ : F]`. There is a bijection `χ ↦ χ′` from the
+irreducible characters of `GL_n(F)` onto the irreducible characters of `GL_n(F′)` fixed by `Fr`
 (`χ′ ∘ Fr = χ′`, that is `ρ ∘ Fr ≅ ρ`), such that for every `χ` there are a representation `W` of
 `GL_n(F′)` with character `χ′`, an operator `A` on `W` with `A ∘ W(g) = W(Fr g) ∘ A` for every `g`
-and `A^d = 1`, `d = [F′ : F]` (the extension of `W` to `GL_n(F′) ⋊ ⟨Fr⟩` in which `Fr` acts by
-`A`), and a sign `ε = ±1` with `χ(γ) = ε·tr(W(δ) ∘ A)` whenever `Nm(δ)` is conjugate to `γ`: the
-Shintani lift of `χ` is `ε` times the character of the extension on the coset `GL_n(F′)·Fr`. -/
-theorem exists_shintaniCorrespondence :
+and `A^d = 1` (the extension of `W` to `GL_n(F′) ⋊ ⟨Fr⟩` in which `Fr` acts by `A`), and a sign
+`ε = ±1` with `χ(γ) = ε·tr(W(δ) ∘ A)` whenever `Nm(δ)` is conjugate to `γ`: the Shintani lift of `χ`
+is `ε` times the character of the extension on the coset `GL_n(F′)·Fr`. -/
+theorem exists_shintaniCorrespondence (σ : F' ≃ₐ[F] F') (hσ : ∀ x, σ x = x ^ Nat.card F) :
     ∃ e : {χ : GL (Fin n) F → ℂ //
           ∃ V : FDRep ℂ (GL (Fin n) F), CategoryTheory.Simple V ∧ V.character = χ} ≃
         {χ' : GL (Fin n) F' → ℂ //
           (∃ W : FDRep ℂ (GL (Fin n) F'), CategoryTheory.Simple W ∧ W.character = χ') ∧
-            ∀ g, χ' (frobGL F g) = χ' g},
+            ∀ g, χ' (TauCeti.glMapMulAut (Fin n) F' (F' ≃ₐ[F] F') σ g) = χ' g},
       ∀ χ, ∃ (W : FDRep ℂ (GL (Fin n) F')) (A : W →ₗ[ℂ] W) (ε : ℂ),
-        W.character = (e χ).1 ∧ (∀ g, A ∘ₗ W.ρ g = W.ρ (frobGL F g) ∘ₗ A) ∧
+        W.character = (e χ).1 ∧
+          (∀ g, A ∘ₗ W.ρ g = W.ρ (TauCeti.glMapMulAut (Fin n) F' (F' ≃ₐ[F] F') σ g) ∘ₗ A) ∧
           A ^ Module.finrank F F' = 1 ∧ (ε = 1 ∨ ε = -1) ∧
           ∀ (δ : GL (Fin n) F') (γ : GL (Fin n) F),
-            IsConj (normGL F δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ) →
+            IsConj (σ.shintaniNorm δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ) →
               χ.1 γ = ε * LinearMap.trace ℂ W (W.ρ δ ∘ₗ A) := by
   sorry
 
