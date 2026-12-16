@@ -125,7 +125,7 @@ $e^{-a}$ is omitted.
 
 *Needs:* §1.1; BranchingRandomWalks §1.2, §2.2; RandomWalksConditionedToStayPositive §1.1, §1.3, §2.1; Mathlib nonnegative integration and martingale convergence.
 
-**Check.** At time zero these sums are $e^{-a}$ and $h(a)$. A path
+**Check.** For $a\ge0$ the time-zero sums are $e^{-a}$ and $h(a)$. A path
 $0,-1,1$ relative to the root contributes nothing at $a=0$ even though
 its endpoint is positive. At $a=1$ it contributes $e^{-2}$ to $U_2(1)$.
 
@@ -592,7 +592,7 @@ independent sums, `eLpNorm` at one and `TendstoInMeasure` on probability spaces.
   [Measure change in multitype branching](https://warwick.ac.uk/fac/sci/statistics/staff/academic-research/kyprianou/BK2004.pdf),
   Adv. Appl. Probab. 36 (2004), Theorem 2.1, §5, Theorem 5.1 and §11.1.
 - [C] X. Chen, [A necessary and sufficient condition for the non-trivial limit of the derivative martingale in a branching random walk](https://arxiv.org/abs/1402.5864v1),
-  v1, (1.3)–(1.8), Theorem 1.1, Proposition 2.6 and §3.
+  v1, (1.3)–(1.8), Theorem 1.1, (2.7)–(2.8), Proposition 2.6 and §3.
 - [A] É. Aïdékon, [Convergence in law of the minimum of a branching random walk](https://arxiv.org/abs/1101.1810v6),
   v6, §5, (5.1), for the truncation.
 - [AS] É. Aïdékon and Z. Shi, [The Seneta–Heyde scaling for the branching random walk](https://arxiv.org/abs/1102.0217v4),

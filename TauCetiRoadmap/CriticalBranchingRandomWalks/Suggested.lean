@@ -55,11 +55,13 @@ def derivativeLimit (ω : Environment) : ℝ :=
 variable [IsProbabilityMeasure L]
 
 /-- §1.1. The additive martingale vanishes and eventually every position exceeds any
-fixed level. The signed integral is absolutely convergent at every generation a.s. -/
+fixed level. At each generation the sum of absolute contributions has finite expectation. -/
 theorem boundary_sums (hb : Boundary L) :
     IsProbabilityMeasure (stepLaw L 1) ∧ TiltedFirstMoment L 1 ∧
     Martingale derivative below (fieldLaw L) ∧
     (∀ n, (∫ ω, derivative n ω ∂fieldLaw L) = 0) ∧
+    (∀ n : ℕ, (∫⁻ ω, ∫⁻ y, ENNReal.ofReal (|y| * Real.exp (-y))
+      ∂population n ω ∂fieldLaw L) < ∞) ∧
     ∀ᵐ ω ∂fieldLaw L,
       (∀ n, Integrable (fun y ↦ y * Real.exp (-y)) (population n ω)) ∧
       Tendsto (fun n ↦ W L 1 n ω) atTop (𝓝 0) ∧
