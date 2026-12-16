@@ -610,6 +610,60 @@ larger values require their own classification inputs; in particular,
 The abelian and simple subtables above and this nonsimple subtable do
 not together assert the complete L₉ classification.
 
+The nonabelian nilpotent part of L₉ is exactly the following five groups.
+Here the subscripts denote group orders, and V₄ means Z₂×Z₂.
+
+| Group | Presentation | k(G) | r(G) |
+|---|---|---|---|
+| D₈ | a⁴=t²=1, tat⁻¹=a⁻¹ | 5 | 22 |
+| Q₈ | a⁴=1, t²=a², tat⁻¹=a⁻¹ | 5 | 22 |
+| D₁₆ | a⁸=t²=1, tat⁻¹=a⁻¹ | 7 | 46 |
+| Q₁₆ | a⁸=1, t²=a⁴, tat⁻¹=a⁻¹ | 7 | 46 |
+| SD₁₆ | a⁸=t²=1, tat⁻¹=a³ | 7 | 46 |
+
+For D₈ and Q₈ the two central singleton classes are {1},{a²},
+with centralizer G. The rotation class {a,a³} has centralizer ⟨a⟩≅Z₄.
+The two outside classes have representatives t,at and centralizers
+V₄,V₄ for D₈ and Z₄,Z₄ for Q₈. Thus their ranks are `2·5+3·4=22`.
+
+For D₁₆ and Q₁₆ the central classes {1},{a⁴} have centralizer G;
+the rotation classes {a,a⁷},{a²,a⁶},{a³,a⁵} have centralizer ⟨a⟩≅Z₈.
+Each outside class has four elements and representative t or at;
+their centralizers are V₄,V₄ for D₁₆ and Z₄,Z₄ for Q₁₆.
+For SD₁₆ the three rotation classes instead are {a,a³},{a²,a⁶},{a⁵,a⁷},
+again with centralizer Z₈. Its even outside class has centralizer V₄
+and its odd outside class Z₄, since `(aⁱt)²=a⁴ⁱ`. All three order-16
+ranks are `2·7+3·8+2·4=46`. These are centralizer isomorphism types,
+not just orders; they follow directly from the presentations.
+Every entry passes r≤50. Different orders separate the two sizes;
+involution counts 5,1 in order 8 and 9,1,5 in order 16 distinguish
+respectively D₈,Q₈ and D₁₆,Q₁₆,SD₁₆.
+
+The completeness proof consumes [VLnil85, Example 1(b), printed p. 212;
+Theorem 2 and Examples 1–2, printed p. 213]. A nilpotent group is the
+direct product of its Sylow groups, and class numbers multiply. For an
+odd prime p, a nonabelian group of order p³ has `k=p²+p−1≥11`;
+for orders pᵐ with m≥4, the lower bound from d₄(p)=2p²−1 is at least 17.
+For p=2, the order-32 lower bound `k≥11`, reported as d₅(2)=11
+in Example 2, combines with Theorem 2 to exclude every order ≥32.
+The proof includes this order-32 lower bound as a separate prerequisite;
+the paper cites Hall–Senior and Rodemich for the reported minimum.
+Orders 8 and 16 have respectively k=5 and k∈{7,10}; a nontrivial
+additional Sylow factor would multiply k≥5 by at least 2 and is excluded.
+
+For each remaining 2-group P, let L be its number of complex linear
+characters. The standard character comparison gives L=|P/P′|, a power
+of 2 with L≤k. The character-degree sum gives
+`|P|=Σχχ(1)²≥L+4(k−L)`. At (|P|,k)=(8,5) or (16,7), this forces L=4.
+Apply [VLsocle86, Lemma 4, printed p. 88], which classifies nonabelian
+2-groups with |P/P′|=4 as dihedral, generalized quaternion or semidihedral,
+citing Gorenstein, *Finite Groups*, printed p. 194. The semidihedral
+family starts at order 16 here. The stated reduction, character identities
+and needed orders of this classification lemma are explicit proof inputs;
+the displayed five-group table is derived from them and the presentations,
+not copied from a complete table in either paper. Other nonsimple cases
+still belong to the complete L₉ target.
+
 Separately prove the reduction `r(G)≤50 ⇒ k(G)≤9` used in [CGR] Theorem 2.
 Spell out its lower bounds on class numbers of groups with nontrivial
 center and the centralizer-order/class-equation argument from printed
@@ -631,8 +685,9 @@ classification → finite-list S separation. The generic order bound does
 not replace the explicit complete table. [Landauer] supplies the
 nonabelian simple subtable stated above; [VL85, VL86] are the general
 classification sources cited by [CGR, reference 35]. The abelian entries
-and their centralizers are stated above; [VLsocle86] supplies the α=1
-subtable with its complete centralizer families. The remaining nonsimple
+and their centralizers are stated above. The α=1 and nonabelian nilpotent
+subtables above specify their complete centralizer families and exact
+classification inputs from [VLsocle86, VLnil85]. The remaining nonsimple
 nonabelian entries, presentations and centralizer isomorphisms are also
 required for the complete L₉ theorem. These subtables retain the full
 L₉ target and its independent rank-filtering and S-separation dependencies;
@@ -755,6 +810,19 @@ Verlinde under their hypotheses. TensorGroupActionsAndEquivariantization
   printed p. 35 for the untwisted congruence statement. The explicit block,
   basis, trace and conductor comparisons above are derived targets.
 
+- [VLnil85] A. Vera López, *The Number of Conjugacy Classes in a Finite
+  Nilpotent Group*, Rendiconti del Seminario Matematico della Università
+  di Padova 73 (1985), 209–216,
+  [primary article](https://www.numdam.org/item/RSMUP_1985__73__209_0.pdf).
+  Example 1(b), printed p. 212, gives the nonabelian p³/p⁴ class counts;
+  Theorem 2 and Examples 1–2, printed p. 213, give the order reductions
+  and report the low-order minima with Hall–Senior/Rodemich references.
+  The printed p. 212 formula, `p²+p(p²−1)`, is used for the larger
+  nonabelian p⁴ value; the p. 213 summary prints `p³+p`, which agrees
+  only at p=2. The minimum d₄(p)=2p²−1 and the present p=2 table are
+  unaffected by that misprint. The paper does not give the presentations
+  or complete centralizer table; those are derived above using the
+  stated classification and character inputs.
 - [VLsocle86] A. Vera López, *Grupos finitos con un número pequeño de
   clases de conjugación fuera del socle*, Revista de la Real Academia de
   Ciencias Exactas Físicas y Naturales 80 (1–2) (1986), 87–95,
