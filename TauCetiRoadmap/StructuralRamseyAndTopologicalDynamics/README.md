@@ -185,11 +185,16 @@ Prove:
 
 - KPT Proposition 5.2: for a Fraïssé order class `K*`, the reduct of its Fraïssé limit to `L` is
   the Fraïssé limit of the reducts iff `K*` is reasonable;
-- if `K` has strong amalgamation (RandomGraphs Layer 1), then `K ∗ LO` has amalgamation: order
-  the new points of one factor above, and those of the other below, the image of the base. This
-  is the direction the roadmap uses, and it holds with empty bases;
+- if `K` has strong amalgamation (RandomGraphs Layer 1), then `K ∗ LO` has amalgamation: take a
+  strong amalgam of the reducts. The orders of the two factors agree on the image of the base, and
+  the two images meet only there, so their union extends to a linear order of the amalgam: among
+  new points lying in the same cut of the base, put those of the first factor before those of the
+  second, and put points outside both images after everything else. This is the direction the
+  roadmap uses, and it holds with empty bases;
 - KPT Proposition 5.3, in KPT's setting of nonempty structures: `K ∗ LO` has amalgamation over
-  nonempty bases iff `K` has strong amalgamation over nonempty bases;
+  nonempty bases iff `K` has strong amalgamation over nonempty bases. For the forward half, order
+  the new points of one factor above, and those of the other below, the image of the base; an
+  amalgam of these ordered structures is then strong;
 - finite `K_n`-free graphs (`n ≥ 3`) have strong amalgamation, by RandomGraphs' free amalgam (a
   clique of a free amalgam lies in one factor), and form a Fraïssé class. For finite graphs,
   strong amalgamation and the free amalgam are RandomGraphs Layer 1, and the Fraïssé class is
