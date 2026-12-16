@@ -167,7 +167,8 @@ with parameters (κ, Λ, V) if:
 
 The scalar field is neutral: it does not couple to F. The system of Angelopoulos–Kehle–Unger is
 (κ, Λ, V) = (2, 0, 0), the Einstein–Maxwell–Λ system of Hintz is (2, Λ, ·) with φ = 0, and the
-system of Kommemi with a neutral field is (2, 0, 0) after the rescaling of the Conventions.
+system of Kommemi with a real field and charge coupling 0 is (2, 0, V) with V(s) = ½m²s², m² ∈ ℝ
+his mass parameter, after the rescaling of the Conventions; it is (2, 0, 0) when m² = 0.
 
 At a point, with G the metric and F̂ = G⁻¹ ∘ F the endomorphism with G(F̂v, w) = F(v, w), the
 Maxwell stress is `maxwellStress`: T^EM(F)(v, w) = F(v, F̂w) + ¼ tr(F̂²) G(v, w), since
