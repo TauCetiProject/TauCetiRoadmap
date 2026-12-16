@@ -42,6 +42,7 @@ T3.4–7 use the bounded cohomology comparison, the Ext classes, both torsion
 sequences and the tilted heart. Identifying the inverse cohomology with Tor
 as a functor with its outer module action uses the outer action on balanced Tor of
 NoncommutativeFlatness §1.1 and the comparison in T3.4.
+T0.0e tests the injective model and stalk criterion. T3.8 transports T3.4–6 by Artin duality.
 The Artin signatures take the base ring, algebra and module carriers in one universe.
 -/
 
@@ -74,6 +75,12 @@ theorem isTiltingObject_map_iff [IsTriangulated C]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [IsTriangulated D]
     (e : C ≌ D) [e.functor.CommShift ℤ] [e.functor.IsTriangulated] (T : C) :
     IsTiltingObject (e.functor.obj T) ↔ IsTiltingObject T := by
+  sorry
+
+open scoped CategoryTheory.Pretriangulated.Opposite in
+/-- T0.0a. The canonical shift on the opposite category reverses degrees. -/
+theorem isTiltingObject_op_iff [IsTriangulated C] (T : C) :
+    IsTiltingObject (Opposite.op T) ↔ IsTiltingObject T := by
   sorry
 
 end TiltingObjects
@@ -116,6 +123,26 @@ theorem exists_short_coresolution_of_tiltingStalk {A : Type u} [Ring A]
     (d : ℕ) (hd : HasProjectiveDimensionLE T d) :
     ∃ m ≤ d, (TauCeti.additiveClosure T).op.hasFiniteResolutionOfLength m
       (Opposite.op (ModuleCat.of A A)) := by
+  sorry
+
+/-- T0.0e. Use an additive generator I of the finite injectives as the reference stalk. -/
+def IsCotiltingComplex {A : Type u} [Ring A] [HasDerivedCategory.{v} (ModuleCat.{u} A)]
+    (I : ModuleCat.{u} A) (Q : DerivedCategory (ModuleCat.{u} A)) : Prop :=
+  (∀ n : ℤ, n ≠ 0 → Subsingleton (Q ⟶ Q⟦n⟧)) ∧
+    (ObjectProperty.singleton Q).triangEnvelope =
+      (ObjectProperty.singleton ((DerivedCategory.singleFunctor _ 0).obj I)).triangEnvelope
+
+/-- T0.0e. Dual stalk criterion with the additive generator characterized by its summands. -/
+theorem cotiltingStalk_iff {R A : Type u} [CommRing R] [IsArtinianRing R] [Ring A]
+    [Algebra R A] [Module.Finite R A] [HasDerivedCategory.{v} (ModuleCat.{u} A)]
+    (I M : ModuleCat.{u} A)
+    (hI : ∀ X : ModuleCat.{u} A, TauCeti.additiveClosure I X ↔
+      Module.Finite A X ∧ CategoryTheory.Injective X)
+    (hM : Module.Finite A M) :
+    IsCotiltingComplex I ((DerivedCategory.singleFunctor _ 0).obj M) ↔
+      (∃ d : ℕ, HasInjectiveDimensionLE M d) ∧
+      (∀ n : ℕ, Subsingleton (Abelian.Ext M M (n + 1))) ∧
+      (TauCeti.additiveClosure M).hasFiniteResolution I := by
   sorry
 
 section RelativeAlmostSplit

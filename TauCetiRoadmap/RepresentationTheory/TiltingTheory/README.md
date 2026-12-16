@@ -4,7 +4,7 @@
 
 For finite-dimensional algebras over a field, every linear triangle equivalence of the bounded derived categories of finite modules agrees on objects with a derived tensor equivalence. Even the identity on objects and morphisms can have a shift comparison that makes the resulting triangle functor nonstandard. For classical tilting modules, cohomology in one degree gives Miyashita’s equivalences. Two-term tilting complexes induce torsion pairs and recover the Brenner–Butler theorem for modules of projective dimension at most one.
 
-Over an Artin algebra, the Auslander–Reiten correspondence identifies basic tilting modules of projective dimension at most a given bound with contravariantly finite resolving subcategories satisfying the same bound. The roadmap also develops approximations, almost split sequences in subcategories, cotilting and rejective subcategories.
+Over an Artin algebra, the Auslander–Reiten correspondence identifies basic tilting modules of projective dimension at most a given bound with contravariantly finite resolving subcategories satisfying the same bound. Artin duality identifies tilting complexes over the opposite algebra with classical cotilting complexes and gives the dual stalk criterion, Miyashita equivalences and Brenner–Butler torsion pairs. The roadmap also develops approximations, almost split sequences in subcategories, cotilting and rejective subcategories.
 
 **DGAInfinity** supplies the derived equivalence associated to a compact generator. **DerivedModuleAlgebra** supplies finite projective models and resolutions. **NoncommutativeFlatness** supplies the ordinary bimodule adjunction and Tor. **ArtinAlgebras** supplies duality and almost split theory. **StratifiedAlgebras** uses the module correspondence and the derived equivalence for Ringel duality.
 
@@ -29,6 +29,7 @@ Layer 0 passes from tilting objects to complexes and stalks, then develops subca
 | Approximations and transport | A category and a full subcategory, with additive structure for sums and summands |
 | Minimal approximations, Wakamatsu's lemma, resolving and coresolving subcategories | Artin modules for existence of minimal approximations, the stated closure conditions in the abelian results |
 | Restriction of almost split sequences | Functorially finite extension-closed full additive subcategory of Artin modules |
+| Classical cotilting complexes, stalk criterion and dual equivalences | Artin algebras and finite modules |
 | Tilting and cotilting correspondences | Artin algebra and a uniform finite projective or injective dimension bound |
 | Classical tilting bimodule and the bounded equivalence it induces | Artin algebra, with no flatness over the base or global dimension bound |
 | Rejective subcategories and chains | Additive category, with Krull–Schmidt and the categorical radical for cosemisimplicity |
@@ -44,9 +45,11 @@ Let `𝒟` be a triangulated category. Define `IsTiltingObject T` by the two con
 
 Use `(ObjectProperty.singleton T).IsClassicalTriangulatedGenerator` for the second condition. Its envelope allows a different finite number of cone steps for each object. Prove equivalence with the formulation for `add T` in [AI, Definition 2.1(b,c)] by extending vanishing to pairs of finite sums and retracts. Establish invariance under isomorphisms, simultaneous shift, replacement by an object with the same additive closure and triangle equivalences in both directions (`isTiltingObject_map_iff`). For a fully faithful triangle functor `F` identify `F(thick(T))`, up to isomorphism, with the thick closure of `F(T)` inside the essential image. If the essential image is closed under ambient retracts, prove the same equality for the ambient thick closure.
 
+Prove `isTiltingObject_op_iff` for the canonical triangulation on `𝒟ᵒᵖ`. The shift of `Tᵒᵖ` by `n` is `(T[−n])ᵒᵖ`, so the Hom group identifies with `Hom(T[−n],T) ≅ Hom(T,T[n])`. Taking opposites exchanges thick subcategories in both directions since it reverses triangles and preserves retracts. Thus the classical abstract notion is self-dual. Deduce the dual detection test using `Hom(X,T[n])`.
+
 Neither a ground ring, Hom-finiteness, an enhancement nor idempotent completeness is required. The transport statements use the shift isomorphism of the functor. Record the detection consequence of generation. If `Hom(T,X[n]) = 0` for all integers `n`, then `X = 0`, since the objects `Y` with `Hom(Y,X[n]) = 0` for all `n` form a thick subcategory.
 
-*Needs:* Mathlib `Pretriangulated`, `IsTriangulated`, `ObjectProperty.triangEnvelope`, `ObjectProperty.triangEnvelope_le_iff` and `ObjectProperty.IsClassicalTriangulatedGenerator`. Tau Ceti `TauCeti.additiveClosure`.
+*Needs:* Mathlib `Mathlib.CategoryTheory.Triangulated.Opposite.Pretriangulated`, `Pretriangulated`, `IsTriangulated`, `ObjectProperty.triangEnvelope`, `ObjectProperty.triangEnvelope_le_iff` and `ObjectProperty.IsClassicalTriangulatedGenerator`. Tau Ceti `TauCeti.additiveClosure`.
 
 **Check.** For a field `k`, the object `k[0] ⊕ k[1]` generates `Perf(k)`. Projection onto the second summand followed by inclusion into the first summand of its shift is nonzero. Generation alone does not suffice.
 
@@ -95,6 +98,24 @@ Represent `A[0]` by `C ∈ Kᵇ(add T)`. If the lowest occupied degree is `p < 0
 For a left Noetherian ring `A`, identify `Dᵇ(A-mod)` with the full subcategory of `D(A)` having bounded, finitely generated cohomology. Use `FGModuleCat.extLinearEquiv` on stalks, negative vanishing, then truncation triangles in both variables for full faithfulness. Construct the image by the same triangles. Identify the bounded perfect predicate on `FGModuleCat A` with T0.0b under this embedding. Use the agreement of projectivity for finitely generated modules and their images in all modules.
 
 *Needs:* §T0.0b. Mathlib bounded derived categories and truncations. Tau Ceti `FGModuleCat.extLinearEquiv`, `FGModuleCat.projective_obj_iff` and `DerivedCategory.Bounded.perfect_iff`.
+
+### T0.0e Classical cotilting complexes and stalks
+
+Let `A` be an Artin algebra, `inj A` its finite injectives and `I = D(A_A)`. Extend Artin duality to a triangle equivalence
+
+    D : Dᵇ(Aᵒᵖ-mod)ᵒᵖ ≃ Dᵇ(A-mod).
+
+Dualize termwise with degree reversal, using `(DX)ⁱ = D(X⁻ⁱ)` and differential `(−1)ⁱ⁺¹ D(d_X⁻ⁱ⁻¹)`. Check the shift and cone isomorphisms, descent through homotopies and quasi-isomorphisms, and biduality with the degree sign `(−1)ⁱ`. Prove naturally `Hⁱ(DX) ≅ D H⁻ⁱ(X)`. Restrict to
+
+    Kᵇ(proj Aᵒᵖ)ᵒᵖ ≃ Kᵇ(inj A).
+
+By T0.0b and T0.0d the second category embeds fully faithfully in the bounded derived category with image `thick(I[0])`. Use `inj A = add I` and stupid truncations for the generators, and transport closure under retracts from the perfect side. The same image description holds in `D(A)` since bounded finite cohomology is stable under retracts.
+
+A **classical cotilting complex** is a tilting object in `Kᵇ(inj A)`. Equivalently, `IsCotiltingComplex I Q` requires vanishing of `Hom(Q,Q[n])` for all nonzero shifts and `thick(Q) = thick(I[0])` in `D(A)`. Show independence of the choice of additive generator of `inj A`, invariance under shift and replacement with the same additive closure, and prove by T0.0a that `Q` is cotilting exactly when `DQ` is tilting over `Aᵒᵖ` for bounded finite `Q`. Identify the endomorphism rings as opposites.
+
+For a finite left module `C`, prove `cotiltingStalk_iff` by applying T0.0c to `DC` over the Noetherian ring `Aᵒᵖ`. Thus `C[0]` is cotilting exactly when `C` has finite injective dimension, all positive self-Ext groups vanish and `I` has a finite `add C`-resolution. Duality identifies `pd(DC)` with `id C` and reverses the coresolution of the right regular module. Prove that the resolution of `I` can be taken of length at most `id C`.
+
+*Needs:* §§T0.0a–T0.0d. ArtinAlgebras §§2.2–2.3 for finite duality and the projective–injective exchange. Mathlib shifts on opposite categories, mapping cones and localization.
 
 ### T0.1 Native subcategory operations
 
@@ -162,9 +183,9 @@ Over a left Noetherian ring, a finitely generated module of finite projective di
 
 Keep `IsClassicalTilting` available in module terms for the correspondence. It requires finite generation, finite projective dimension, `Ext^q_A(T,T) = 0` for every `q > 0`, and a finite `add T`-coresolution of `A`. Over an Artin algebra compare the predicates and additive closures computed in `FGModuleCat A` and `ModuleCat A` by the exact fully faithful inclusion. For finite `T`, a finite coresolution of the regular module with terms in `add T` has finitely generated kernels and cokernels.
 
-Over an Artin algebra a finitely generated module `C` is cotilting if it has finite injective dimension, `Ext^q_A(C,C) = 0` for every `q > 0`, and `D(A_A)` has a finite `add C`-resolution. Prove equivalence invariance, independence of multiplicities of indecomposable summands, existence of basic representatives, and transport between tilting and cotilting by Artin duality. Show that the coresolution of `A` can be chosen of length at most `pd_A T`, with the dual length assertion for cotilting. [Miy86, p. 113, conditions (1)–(3); AR, §5; IZ, Introduction and Theorem 2.1.]
+Over an Artin algebra a finitely generated module `C` is cotilting if it has finite injective dimension, `Ext^q_A(C,C) = 0` for every `q > 0`, and `D(A_A)` has a finite `add C`-resolution. Identify this condition with the stalk test of T0.0e. Prove equivalence invariance, independence of multiplicities of indecomposable summands, existence of basic representatives, and transport between tilting and cotilting by Artin duality. Show that the coresolution of `A` can be chosen of length at most `pd_A T`, with the dual length assertion for cotilting. [Miy86, p. 113, conditions (1)–(3); AR, §5; IZ, Introduction and Theorem 2.1.]
 
-*Needs:* §§T0.0c, T0.1–T0.3. ArtinAlgebras §§2.2–2.3. Tau Ceti `FGModuleCat.extLinearEquiv`.
+*Needs:* §§T0.0c, T0.0e, T0.1–T0.3. ArtinAlgebras §§2.2–2.3. Tau Ceti `FGModuleCat.extLinearEquiv`.
 
 ### T2.2 Finite coresolutions and perpendicular categories
 
@@ -420,6 +441,24 @@ For T3.6 this identifies `B-Mod` with the heart for `(Gen∞ T, ker Hom_A(T,−)
 
 *Needs:* §§T3.5–T3.6. EtaleDualityAndPerverseSheaves §2.3. BridgelandStability §7.1.
 
+### T3.8 Derived equivalence and module classes for cotilting
+
+For a classical cotilting complex `Q` over an Artin algebra `A`, put `B = End(Q)ᵒᵖ`. This is again an Artin algebra by finiteness of Hom between bounded complexes of finite injectives. Apply T3.0a and T3.0b to `P = DQ` over `Aᵒᵖ`, with `End(P)ᵒᵖ ≅ Bᵒᵖ`. Write `F′ : Dᵇ(Bᵒᵖ-mod) ≃ Dᵇ(Aᵒᵖ-mod)` for the resulting equivalence and `G′` for its inverse. Construct the mutually inverse triangle equivalences
+
+    Fᶜ = D F′ D : Dᵇ(B-mod) ≃ Dᵇ(A-mod),
+    Gᶜ = D G′ D : Dᵇ(A-mod) ≃ Dᵇ(B-mod).
+
+Use biduality to identify `Fᶜ(D(B_B)[0]) ≅ Q` compatibly with the endomorphism identification. Show that the equivalence restricts to bounded complexes of finite injectives by comparing thick closures.
+
+For `Q = C[0]` use T3.3–4 with `T = DC`. Write `𝓔′ᵢ, 𝓣′ᵢ` for the finite Miyashita classes of `T` over `Aᵒᵖ, Bᵒᵖ` respectively. Define `𝓔ᶜᵢ = {M | DM ∈ 𝓔′ᵢ}` and `𝓣ᶜᵢ = {N | DN ∈ 𝓣′ᵢ}`. For `0 ≤ i ≤ id C` prove the natural inverse equivalences
+
+    H⁻ⁱ Gᶜ ≅ D Extⁱ_{Aᵒᵖ}(DC,D−) : 𝓔ᶜᵢ ≃ 𝓣ᶜᵢ,
+    Hⁱ Fᶜ ≅ D Torᵢ^{Bᵒᵖ}(DC,D−) : 𝓣ᶜᵢ ≃ 𝓔ᶜᵢ.
+
+Here cohomology functors are evaluated on stalks. Identify the source condition with `Extʲ_A(M,C) = 0` for all nonnegative `j ≠ i` by duality. For `id C ≤ 1` dualize both functorial torsion sequences of T3.6, obtaining the torsion pairs `(𝓔ᶜ₁,𝓔ᶜ₀)` and `(𝓣ᶜ₀,𝓣ᶜ₁)` in that order. Identify `𝓔ᶜ₀` with the submodules of finite sums of `C` by dualizing the generation criterion.
+
+*Needs:* §§T0.0e, T2.1–T2.2, T3.0a–T3.0b, T3.3–T3.4, T3.6. ArtinAlgebras §2.2.
+
 ## Layer 4: Rejective subcategories
 
 ### T4.1 Adjoints and approximations
@@ -446,7 +485,7 @@ For an additive, replete, summand-closed subcategory `𝒞′` represented by `P
 
 ## Scope and ownership
 
-This roadmap owns tilting objects, one-sided tilting complexes, the stalk comparison, Rickard's criterion for rings, two-sided realizations, pseudo-identity factorizations and the two nonstandard examples. It also owns the concentration equivalences, the two-term torsion pairs, the Brenner–Butler and Miyashita theorems, approximation theory, cotilting and rejective subcategories. DGAInfinity owns DG Morita theory. StratifiedAlgebras uses T2 for characteristic modules, T3.1 for the derived functors in recollements and T3.3 for the module equivalence. Characteristic tilting modules, standard and proper filtrations, Ringel duality, stratified finitistic-dimension bounds, strong heredity-chain recognition, and integral and semi-infinite tilting theory are outside this roadmap.
+Large cotilting and cosilting theory with arbitrary products lie outside this roadmap. This roadmap owns classical cotilting complexes, their stalk criterion and dual equivalences, tilting objects, one-sided tilting complexes, the stalk comparison, Rickard's criterion for rings, two-sided realizations, pseudo-identity factorizations and the two nonstandard examples. It also owns the concentration equivalences, the two-term torsion pairs, the Brenner–Butler and Miyashita theorems, approximation theory, cotilting and rejective subcategories. DGAInfinity owns DG Morita theory. StratifiedAlgebras uses T2 for characteristic modules, T3.1 for the derived functors in recollements and T3.3 for the module equivalence. Characteristic tilting modules, standard and proper filtrations, Ringel duality, stratified finitistic-dimension bounds, strong heredity-chain recognition, and integral and semi-infinite tilting theory are outside this roadmap.
 
 Higher filtration theory beyond the counterexample, large tilting modules, tilting theory in arbitrary exact categories, classification and mutation of tilting complexes, derived Picard groups, silting, `τ`-tilting and cluster tilting are outside this scope. Cellularity, graded/Koszul highest weight theory, highest weight covers, double-centralizer theory and exact Borel subalgebras are also outside this roadmap.
 
