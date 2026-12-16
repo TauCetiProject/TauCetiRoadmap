@@ -80,19 +80,19 @@ inductive Bead
 def Bead.ofSign (ε : Bool) : Bead :=
   if ε then Bead.pos else Bead.neg
 
-/-- One step of the piling: push the letter `x` (§2.1). -/
+/-- One step of the piling: push the vertex `v` with sign `ε` (§2.1). -/
 def pilingPush (Γ : SimpleGraph V) [DecidableEq V] [DecidableRel Γ.Adj] (π : V → List Bead)
-    (x : V × Bool) : V → List Bead :=
-  if (π x.1).getLast? = some (Bead.ofSign (!x.2)) then
-    fun w ↦ if Γ.Adj x.1 w then π w else (π w).dropLast
+    (v : V) (ε : Bool) : V → List Bead :=
+  if (π v).getLast? = some (Bead.ofSign (!ε)) then
+    fun w ↦ if Γ.Adj v w then π w else (π w).dropLast
   else
-    fun w ↦ if w = x.1 then π w ++ [Bead.ofSign x.2]
-      else if Γ.Adj x.1 w then π w else π w ++ [Bead.zero]
+    fun w ↦ if w = v then π w ++ [Bead.ofSign ε]
+      else if Γ.Adj v w then π w else π w ++ [Bead.zero]
 
 /-- The piling of a word (§2.1). -/
 def piling (Γ : SimpleGraph V) [DecidableEq V] [DecidableRel Γ.Adj] (l : List (V × Bool)) :
     V → List Bead :=
-  l.foldl (pilingPush Γ) fun _ ↦ []
+  l.foldl (fun π x ↦ pilingPush Γ π x.1 x.2) fun _ ↦ []
 
 /-- The element represented by a word. -/
 def wordElt (Γ : SimpleGraph V) (l : List (V × Bool)) : RightAngledArtinGroup Γ :=

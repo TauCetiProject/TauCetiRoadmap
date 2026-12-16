@@ -68,15 +68,15 @@ Define `SimpleGraph.RightAngledArtinGroup Γ` and
   to maps `f : V → H` with `Commute (f v) (f w)` for adjacent `v`, `w`; two homomorphisms that
   agree on the `of v` are equal;
 - `Γ.RightAngledArtinGroup ≃* TauCeti.ArtinGroup Γ.coxeterMatrix`, matching generators;
-- the abelianization is free abelian on `V`: `Abelianization Γ.RightAngledArtinGroup ≃*
+- the abelianization is free abelian on `V`: `Group.Abelianization Γ.RightAngledArtinGroup ≃*
   Multiplicative (V →₀ ℤ)` (clayMargalit17, Office Hour 14, Exercise 1); hence `of` is
   injective, and for each `v` there is the exponent sum `expSum v : Γ.RightAngledArtinGroup →*
   Multiplicative ℤ`;
 - `(⊥ : SimpleGraph V).RightAngledArtinGroup ≃* FreeGroup V` and
   `(⊤ : SimpleGraph V).RightAngledArtinGroup ≃* Multiplicative (V →₀ ℤ)`.
 
-*Needs:* Mathlib `PresentedGroup`, `PresentedGroup.toGroup`, `Abelianization`, `CoxeterMatrix`;
-Tau Ceti `TauCeti.ArtinGroup`, `TauCeti.ArtinGroup.lift`.
+*Needs:* Mathlib `PresentedGroup`, `PresentedGroup.toGroup`, `Group.Abelianization`,
+`CoxeterMatrix`; Tau Ceti `TauCeti.ArtinGroup`, `TauCeti.ArtinGroup.lift`.
 
 **Checks.**
 
@@ -203,7 +203,7 @@ of `u` has its vertex adjacent to that of `x`. Prove, for the standard family `P
 ### 2.3 Torsion and powers
 
 Prove:
-- `Monoid.IsTorsionFree Γ.RightAngledArtinGroup` (clayMargalit17, Office Hour 14, Exercise 21);
+- `IsMulTorsionFree Γ.RightAngledArtinGroup` (clayMargalit17, Office Hour 14, Exercise 21);
 - for `N ≥ 1`, the endomorphism with `of v ↦ of v ^ N` is injective; hence every subgroup of
   finite index contains a subgroup isomorphic to the whole group (Exercise 22).
 
@@ -211,7 +211,7 @@ Prove:
 permutations are reduced; then the powers of `l` are reduced. For the second, replacing each
 letter of a reduced word by its `N`-th power gives a reduced word.
 
-*Needs:* §§1.1, 2.2; Mathlib `Monoid.IsTorsionFree`.
+*Needs:* §§1.1, 2.2; Mathlib `IsMulTorsionFree`.
 
 **Checks.**
 
@@ -376,8 +376,8 @@ Layers 1–2; GrowthOfGroups §§2.1, 2.2; HyperbolicGroups §§4.3, 6.2; Asympt
 
 - `SimpleGraph`, `SimpleGraph.induce`, `SimpleGraph.sum`, `SimpleGraph.IsClique`,
   `SimpleGraph.Connected`.
-- `PresentedGroup`, `PresentedGroup.toGroup`, `Abelianization`, `Monoid.Coprod`,
-  `SemidirectProduct`, `Monoid.IsTorsionFree`.
+- `PresentedGroup`, `PresentedGroup.toGroup`, `Group.Abelianization`, `Monoid.Coprod`,
+  `SemidirectProduct`, `IsMulTorsionFree`.
 - `CoxeterMatrix`, `CoxeterMatrix.Group`, `CoxeterMatrix.simple`
   (`Mathlib/GroupTheory/Coxeter/Matrix.lean`, `Mathlib/GroupTheory/Coxeter/Basic.lean`).
 - `Group.Generators`, `Group.Generators.wordProd`, `Group.Generators.wordLength`,
