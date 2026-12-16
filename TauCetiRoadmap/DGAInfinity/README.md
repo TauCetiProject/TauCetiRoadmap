@@ -31,9 +31,9 @@ category `D(C)` of a small DG category `C`, then `D(C)` is equivalent to the der
 the DG endomorphism algebra `RHom(G, G)`, and the compact objects correspond to the perfect
 modules.
 
-The fourth is relative Koszul duality. Let `S` be a finite-dimensional separable semisimple
-algebra over a field and `A = T_S(V)/(R)` a quadratic algebra on a finitely generated projective
-`S`-bimodule `V`. If `A` is Koszul, its quadratic dual `A!` is Koszul, and the Ext algebra of the
+The fourth is relative Koszul duality. Let `S` be a finite-dimensional semisimple
+algebra over a field and `A = T_S(V)/(R)` a quadratic algebra on an `S`-bimodule `V`
+that is finitely generated projective on the side used for the dual. If `A` is Koszul, its quadratic dual `A!` is Koszul, and the Ext algebra of the
 augmentation module `S` over `A`, computed with right modules, is `A!`.
 
 Mathlib's cochain complexes, enriched categories, localizations and triangulated categories carry
@@ -1745,7 +1745,6 @@ supplies the conilpotent and nonconilpotent bar constructions, coderived and con
 categories and the finiteness boundaries; Keller, Introduction, Section 3.5, supplies the
 `S`-relative `A∞` presentation.
 
-
 At the classical level use a small nonnegatively graded `k`-linear category `C`; composition
 adds weights. Its degree-zero category `S` has no off-object morphisms and each `S(i,i)` is
 a finite-dimensional semisimple `k`-algebra. Each homogeneous morphism space is finite-dimensional;
@@ -1797,7 +1796,7 @@ comparison with `qA` and `A!`. The local finiteness conditions justify the finit
 used here, not the existence of a sum of all identities. The extension from split vertex
 rings to semisimple vertex rings uses the relative duality of §11.1; it is not an
 application of MOS with unchanged hypotheses.
-*Needs:* §11.1; the path-algebra construction and the opposite conventions of Layer 1.
+*Needs:* §11.1 and `TauCeti.PathAlgebra` for path algebras, Layer 1 for opposites.
 
 ### 11.2 Koszulity
 
@@ -1826,6 +1825,13 @@ graded modules and minimal projective resolutions of these augmentation modules,
 the objectwise diagonal criterion by reusing the linearity tools of §11.2. Use pointwise
 finite dimensions and the support hypotheses when forming sums of shifted projectives.
 
+Build the normalized relative bar resolution of each inflated `S(-,i)` from the bar
+construction of §4.1. Its term in homological degree `n` is
+`S(-,i) ⊗_S (C_{>0})^{⊗_S n} ⊗_S C`, summed over composable strings of objects.
+Use the augmentation and multiplication for the differential. Prove exactness by
+the extra degeneracy of the augmented bar complex before normalization and prove
+projectivity of each term by induction of graded modules from the semisimple vertex rings.
+
 For any such `C`, identify the graded right-module diagonal Ext category
 `Ext^{p,p}(S(-,i), S(-,j))` with `C!`, including composition and vertex actions; compute
 this comparison through the right/left opposite convention of §11.2. The weight-`p` part of
@@ -1845,26 +1851,35 @@ Use the graded shift category with objects `(i,n)` and morphisms
 `C_{m-n}(i,j)` from `(i,n)` to `(j,m)` to express grading-preserving module maps.
 Prove the theorem over the split category first in this common API; extend the comparison
 over the semisimple vertex rings with the same relative evaluations and coefficient modules.
-*Needs:* §11.1a; §11.2; §4.1 (normalized bar); GrothendieckEulerForms §3.7.
+*Needs:* §§11.1a, 11.2, the bar construction on the augmentation ideal in §4.1
+and GrothendieckEulerForms §3.7.
 
 ### 11.2b Quadratic-duality adjunction and truncation
 
-For bigraded complexes `X^p_q`, use the MOS support regions: `↓` means both `p ≤ b` and
+For complexes `X^p_q` of arbitrary graded modules use the MOS support regions. `↓` means both `p ≤ b` and
 `p + q ≥ a` on nonzero pieces, and `↑` means both `p ≥ a` and `p + q ≤ b`, for some
 bounds depending on the complex. Form the respective derived categories by localizing
 at quasi-isomorphisms. Construct the universal linear complex as a bimodule complex over the
 two shift categories and apply tensor and Hom totalization. Prove finite contributions in
 each component, preservation of the specified support and of quasi-isomorphisms, and the
 unit, counit and triangle identities. This gives
-`K' : D↑(C!-modules) ⇄ D↓(C-modules) : K` with `K' ⊣ K`, not requiring Koszulity.
-Prove `K(X⟨j⟩[i]) ≅ K(X)⟨-j⟩[i+j]` and the corresponding formula for `K'`;
+`K' : D↑(C!-modules) ⇄ D↓(C-modules) : K` with `K' ⊣ K` before imposing Koszulity
+[MOS, Proposition 20, (5.6) and Theorem 22(i)].
+
+For the following comparisons restrict on both sides to complexes whose terms have
+finite-dimensional graded pieces at every object. Verify that both functors preserve
+this local finiteness under the stated support bounds. Prove `K(X⟨j⟩[i]) ≅ K(X)⟨-j⟩[i+j]` and the corresponding formula for `K'`;
 check their action on augmentation modules and on representables. Prove that the unit and
 counit are isomorphisms exactly in the Koszul case [MOS, Theorems 22 and 30], checking the
-right-module transport explicitly. Bounded derived categories of finitely generated
-modules require separate finite-generation and noetherian hypotheses; use the bounded
-comparison of [BGS, Theorem 2.12.6] after passage to the opposite: the algebra is finite over
-the degree-zero base on both sides and the dual in the transported statement is noetherian on
-the module side in use.
+right-module transport explicitly.
+
+For the separate bounded comparison [BGS, Definition 2.8.1 and Theorem 2.12.6],
+write `A!_L` for the left dual of §11.1. Assume that `A` is Koszul and finitely generated
+over `A₀` on both sides and that `A!_L` is left Noetherian. Prove the BGS equivalence of
+the bounded derived categories of finitely generated graded left modules over `A` and
+`A!_L`. For right modules apply this result to `Aᵒᵖ`. Under the opposite comparison
+`(Aᵒᵖ)!_L ≅ (A!)ᵒᵖ` the Noetherian hypothesis says that the right dual `A!` is right
+Noetherian.
 
 For a full subcategory on a subset of split vertices, identify its dual with the quotient
 of `C!` by the ideal of morphisms factoring through excluded vertices, restricted to retained
@@ -1885,7 +1900,6 @@ its natural DG structure or its transferred `A∞` structure. Compare it with th
 dual rather than replacing a direct sum by an unjustified product. The split-augmentation,
 conilpotence and K-flatness or cofibrancy hypotheses of Layer 4 are reused; the notation `B∞A`
 does not erase them.
-*Needs:* §§3.4, 4.1–4.2, 5.1.
 
 For a many-object category, form an Ext DG category with objects the inflated degree-zero
 representables `S(-,i)` and morphism complexes
@@ -1896,15 +1910,20 @@ recovers the algebra version; in the infinite case make no assertion about a glo
 of simples or a unital Ext algebra. Use the same multiplication direction as in §11.2a.
 
 For an ordinary positive weight grading, prove `E^{p,q} = 0` for `q < p` from the
-normalized bar resolution (each positive-weight factor has weight at least one).
-Under the homogeneous splitting hypotheses of Layer 3 choose a minimal weight-preserving
+normalized relative bar resolution of §11.2a. Each factor from the augmentation ideal
+has weight at least one. Under the splitting hypotheses of Layer 3 choose a contraction
+whose inclusion, projection and homotopy all have weight zero. Prove that the transfer
+of §3.3 preserves total weight by checking each tree. Its vertices add the incoming
+weights and its edges preserve weight. Apply §3.4 to obtain a minimal weight-preserving
 uncurved `A∞` model `E∞(A)` of the derived dual. Use §11.2a to identify its diagonal
 algebra with `A!`. In a minimal model the projection to the diagonal with no higher
 components is a strict `A∞` morphism: `m₂` adds the defects `q-p` and for `n ≥ 3`
 the output defect is `Σ(qᵢ-pᵢ)+n-2 > 0`. Prove that this projection is a
 quasi-isomorphism exactly when the augmentation module is Koszul. The diagonal inclusion
-need not be an `A∞` morphism. Needs: §11.2a and §§3.4, 4.1 (weight-preserving transfer and
-normalized bar).
+need not be an `A∞` morphism.
+
+*Needs:* §§3.3–3.4, 4.1–4.2, 5.1 and §11.2a for the normalized relative bar resolution
+and the diagonal Ext comparison.
 
 ### 11.4 Double duality
 
@@ -1927,7 +1946,9 @@ equivalence is asserted for arbitrary augmented DG algebras.
 
 Koszul checks. Over a field, compute the quadratic and derived Koszul duals of the symmetric
 algebra on a finite-dimensional space `V` and obtain the exterior algebra on `V*` with the fixed
-internal shift. Repeat over a finite separable semisimple base for a relative quadratic algebra.
+internal shift. For a finite-dimensional semisimple base `S`, repeat the classical calculation for
+`S ⊗_k Sym_k(V)` and identify its right dual with `S ⊗_k Λ_k(V*)`. For the transferred model require the bimodule splittings
+of §11.3.
 Over `S = k^{1,2,3}`, take the quiver `1 → 2 → 3` with arrows `a : 1 → 2` and `b : 2 → 3`, so
 that `V ⊗_S V = k·(ba)`. For `R = 0`, `A = kQ` is six-dimensional and `A!` is the path algebra of
 the reversed quiver modulo its length-two path, five-dimensional; for `R = k(ba)`, `A = kQ/(ba)`
@@ -2417,17 +2438,18 @@ quotients.
   theorems,”](https://arxiv.org/abs/math/0508101) *Fundamenta Mathematicae* 189 (2006), 61--97:
   the `K₀` sequence of a Verdier quotient by a thick subcategory (sequence (3), p. 10 of the arXiv
   version, citing Grothendieck, SGA 5).
-- Alexander Beilinson, Victor Ginzburg, and Wolfgang Soergel, [“Koszul duality patterns in
+- [BGS] Alexander Beilinson, Victor Ginzburg, and Wolfgang Soergel, [“Koszul duality patterns in
   representation theory,”](https://www.ams.org/journals/jams/1996-9-02/S0894-0347-96-00192-0/)
   *Journal of the American Mathematical Society* 9 (1996), 473--527, Section 2: quadratic Koszul
   rings, diagonal Ext, dual Koszulity, and locally finite double duality.
-- Volodymyr Mazorchuk, Serge Ovsienko, and Catharina Stroppel, [“Quadratic duals, Koszul dual
+- [MOS] Volodymyr Mazorchuk, Serge Ovsienko, and Catharina Stroppel, [“Quadratic duals, Koszul dual
   functors, and applications,”](https://doi.org/10.1090/S0002-9947-08-04539-X) *Transactions of the
   American Mathematical Society* 361 (2009), 1129–1172: Definition 1 and §2.4 (local support),
   Lemma 6 (covers), Theorem 12 (linear complexes), Proposition 17 (diagonal Ext), Proposition 20
   and Theorem 22 (quadratic duality), Lemma 27 and Theorem 28 (truncation), and Theorem 30
-  (Koszul equivalence criterion).
-- Di-Ming Lu, John H. Palmieri, Quan-Shui Wu, and James J. Zhang, [“A-infinity structure on
+  (Koszul equivalence criterion). The locators follow
+  [arXiv v3](https://arxiv.org/abs/math/0603475v3).
+- [LPWZ] Di-Ming Lu, John H. Palmieri, Quan-Shui Wu, and James J. Zhang, [“A-infinity structure on
   Ext-algebras,”](https://arxiv.org/abs/math/0606144) Theorem A and Example 6.3: recovery of
   higher-degree relations by higher multiplications in minimal Ext models.
 - Leonid Positselski, [*Two Kinds of Derived Categories, Koszul Duality, and
