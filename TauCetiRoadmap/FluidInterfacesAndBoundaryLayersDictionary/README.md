@@ -1086,8 +1086,10 @@ X → ±∞ to those of one laminar flow: for every ε > 0 there is R such that 
 section of Ω at X is within ε of (0, d) in Hausdorff distance, and |ψ(X, Y) − Ψ_S(Y)| < ε and
 |∇ψ(X, Y) − (0, Ψ_S′(Y))| < ε on it. Here Ψ_S is a laminar stream function on [0, d],
 Ψ_S″ = −γ(Ψ_S), with Ψ_S(d) = 0 at the surface and Ψ_S(0) = −m at the bed (DdPMW26, (1.6)–(1.9),
-p. 2). DdPMW26 leave the mode of convergence implicit; this is the mode here. For constant
-vorticity ω, in DdPMW26's coordinates (surface at height 0, bed at −d),
+p. 2), continued to a C¹ function on [0, ∞), since the section may reach above d; two such
+continuations differ, with their derivatives, by o(1) as Y ↓ d, so the notion does not depend on
+the continuation. DdPMW26 leave the mode of convergence implicit; this is the mode here. For
+constant vorticity ω, in DdPMW26's coordinates (surface at height 0, bed at −d),
 Ψ_S(x₂) = −c x₂ − ω x₂²/2 (DdPMW26, (1.7), p. 2).
 
 *Needs:* §6.3, §6.1, §6.2, §2.2; Mathlib `Metric.hausdorffDist`.
