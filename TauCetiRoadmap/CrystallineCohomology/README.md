@@ -3603,9 +3603,9 @@ sites* (Layer CR.1) states the localisation only for open subschemes. T, a thick
 U, is affine, and p is locally nilpotent on T, so p is nilpotent on T; since
 ℙ^r_T is a smooth lift of ℙ^r_U over T, *Smooth-lift comparison and PD filtration* (Layer CR.2) identifies RΓ_crys(ℙ^r_U/T)
 with RΓ(ℙ^r_T,Ω^•_(ℙ^r_T/T)), whose cohomology is free over Γ(T,O_T) on the powers 1,h,…,h^r of
-the de Rham first Chern class h of O(1) and zero in odd degrees (the de Rham cohomology of
-projective space over any ring in (a) of *Proper smooth tests and a crystalline torsion
-surface*); by (4) and (5) of *The crystalline first Chern class and the hyperplane class*, ξ
+the de Rham first Chern class h of O(1) and zero in odd degrees (by the argument of (a) of *Proper
+smooth tests and a crystalline torsion surface*, which holds over every base ring: H^j(ℙ^r_T,Ω^i)
+vanishes for i≠j and is free of rank one on the i-th power of the Hodge class of O(1) for i=j≤r); by (4) and (5) of *The crystalline first Chern class and the hyperplane class*, ξ
 restricts to h. Applying RΓ((X/S)_crys,−), with RΓ((X/S)_crys,Rπ_crys,*O_(P/S))=RΓ_crys(P/S),
 gives (2). (3) follows from the naturality of c₁ and of cup products for pullback along the
 morphisms f_cris of *Morphisms and comparisons of crystalline sites*, the projection ℙ(g^*E)→P
