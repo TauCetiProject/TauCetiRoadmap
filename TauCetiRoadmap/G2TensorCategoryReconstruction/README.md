@@ -1,4 +1,4 @@
-# G₂ tensor-category reconstruction
+# Reconstruction of G₂ tensor categories
 
 Construct and classify semisimple ℂ-linear ribbon categories with the
 marked G₂ representation ring or its finite quantum fusion rings.
