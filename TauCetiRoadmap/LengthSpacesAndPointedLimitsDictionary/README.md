@@ -62,7 +62,14 @@ which Layers 1 and 2 apply.
 - **Spaces and balls.** A metric space is Mathlib's `MetricSpace`; a pointed space is a pair
   `(X, p)`. Balls are closed balls `B̄(p, R)` (Mathlib `Metric.closedBall`), and the
   `ε`-neighbourhood of a set is its closed thickening (Mathlib `Metric.cthickening`). Replacing
-  closed balls by open ones, or `≤ ε` by `< ε`, changes no notion of convergence below.
+  closed balls by open ones, or `≤ ε` by `< ε`, changes neither pointed nor pointed measured
+  Gromov–Hausdorff convergence, hence no tangent or asymptotic cone, but it changes two
+  statements. In 1.4, when the limit is not a length space: the rescalings of 2.2, Check 4,
+  converge to `({0, 1}, 0)` and their closed unit balls converge to `{0}`, not to `{0, 1}`, while
+  for every `D > 0` their open balls of radius `D` converge to that of the limit (`{0}` for
+  `D ≤ 1`, `{0, 1}` for `D > 1`). In 2.3, the normalizing masses: for `m = Σ_k 2^(−k) δ_(4^(−k))`
+  on `{0} ∪ {4^(−k) : k ≥ 0}`, the closed ball of radius `4^(−n)` about `0` has twice the mass of
+  the open one.
 - **Distortion.** The distortion of a map `f` on a set `A` is the supremum of
   `|d(f x, f x′) − d(x, x′)|` over `x, x′ ∈ A`, and the distortion of a relation is Tau Ceti's
   `TauCeti.distortion`. Neither is halved: a map from `{0, 2} ⊂ ℝ` to a point has distortion `2`,
@@ -311,8 +318,9 @@ the restrictions of `m_n` to `B̄(p_n, R)` converge weakly to the restriction of
 (GMS, Definition 3.24). Weak convergence of measures finite on bounded sets is tested on bounded
 continuous functions with bounded support (GMS, §2.1, (2.1)). The whole carriers enter, not only
 the supports (GMS, Remark 3.25), and properness of the spaces is not assumed (GMS, Remark 3.27).
-*Needs:* 1.1; Tau Ceti `TauCeti.MetricMeasureSpace`, `TauCeti.MetricMeasureSpace.support`;
-Mathlib `MeasureTheory.Measure.map`, `MeasureTheory.Measure.restrict`, `BorelSpace`.
+*Needs:* 1.1, 1.3; Tau Ceti `TauCeti.MetricMeasureSpace`, `TauCeti.MetricMeasureSpace.support`;
+Mathlib `MeasureTheory.Measure.map`, `MeasureTheory.Measure.restrict`, `BorelSpace`,
+`MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported`.
 
 API, proved here:
 
@@ -324,6 +332,21 @@ API, proved here:
   implication from the single sequence uses that only countably many spheres about `q` carry
   `m`-mass, and the portmanteau theorem on the other radii.
 - pmGH convergence implies pointed convergence of the underlying spaces (1.1).
+- *Uniqueness of proper limits.* If `(X_n, m_n, p_n)` converges in the pmGH sense to `(Y, m, q)`
+  and to `(Y′, m′, q′)` with `Y` and `Y′` proper, there is an isometry `e : Y ≃ Y′` with
+  `e(q) = q′` and `e_* m = m′`. Route: take single sequences of approximations as in the first
+  bullet, `f_n` to `Y` and `f′_n` to `Y′`, with common `R_n → ∞` and `ε_n → 0` (restricting as in
+  1.1, API), and build `e` from them as in 1.3, the limit along an ultrafilter `𝒰` on `ℕ` of the
+  maps `h_n`. For `x ∈ B̄(p_n, R_n)` with `f_n(x)` in the domain of `h_n`,
+  `d(h_n(f_n(x)), f′_n(x)) ≤ 4ε_n`, and on each compact ball the `h_n` converge to `e` uniformly
+  along `𝒰`, because their distortion tends to `0`; so `d(e ∘ f_n, f′_n)` tends to `0` uniformly
+  on `B̄(p_n, R)` along `𝒰`, for every `R`. For `φ` continuous with bounded support on `Y′`, `φ ∘ e`
+  is such a function on `Y`; both `φ ∘ e ∘ f_n` and `φ ∘ f′_n` vanish off a ball `B̄(p_n, S)` whose
+  `m_n`-mass stays bounded (the first bullet, tested on a bump function), and `φ` is uniformly
+  continuous, so `∫ φ ∘ e dm = ∫ φ dm′`. Both measures are finite on compact sets of a proper
+  space, hence regular, and regular measures with the same integrals of continuous functions with
+  compact support are equal (Mathlib
+  `MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported`), so `e_* m = m′`.
 
 **Checks.**
 
@@ -350,7 +373,8 @@ spaces. 1.2 uses 1.1, Tau Ceti's metric couplings and
 distortion, and the formula of GromovHausdorffProkhorov 1.4. 1.3 uses 1.1 and Tau Ceti's ultrafilter
 limits and compact isometries. 1.4 uses 1.1 and Tau Ceti's length spaces, and its first Check the
 example of 2.2. 1.5 uses 1.1–1.3 and Tau Ceti's
-couplings. 1.6 uses 1.1 and Tau Ceti's metric measure spaces.
+couplings. 1.6 uses 1.1, 1.3, Tau Ceti's metric measure spaces and, for the uniqueness of proper
+limits, Mathlib's determination of regular measures by their integrals.
 
 ## Layer 2: Rescaled spaces, tangent cones and asymptotic cones
 
@@ -436,16 +460,26 @@ metric measure space `(Y, m_Y, y)` with `Y` proper such that, for some `t_n → 
 spaces `(X, t_n⁻¹d, m(B̄(x, t_n))⁻¹ m, x)` converge to it in the pmGH sense (1.6). The
 normalization gives the unit ball of each rescaled space mass `1`, the renormalization of
 Sun–Zhang §2.2 applied to rescalings; `m(B̄(x, t)) > 0` because `x` lies in the support. Prove
-(proved here): if `m(B̄(x, t))/t^N → θ ∈ (0, ∞)`, the rescalings normalized by `t^(−N)` converge
-along the same sequence to `(Y, θ·m_Y, y)` (2.1). *Needs:* 1.6, 2.1, 2.2; Tau Ceti
-`TauCeti.MetricMeasureSpace`.
+(proved here):
+
+- two measured tangent cones at `x` along the same sequence `t_n` are isometric by an isometry
+  that matches the base points and carries one measure to the other (1.6, uniqueness of proper
+  limits); if the normalized rescalings converge to a proper `(Y, m_Y, y)` along every sequence
+  `t_n → 0⁺`, every measured tangent cone at `x` is isometric to it in this way, and it is called
+  the measured tangent cone at `x`;
+- if `m(B̄(x, t))/t^N → θ ∈ (0, ∞)`, the rescalings normalized by `t^(−N)` converge along the same
+  sequence to `(Y, θ·m_Y, y)` (2.1).
+
+*Needs:* 1.6, 2.1, 2.2; Tau Ceti `TauCeti.MetricMeasureSpace`.
 
 **Checks.**
 
 - `(ℝⁿ, Lebesgue)` has at every point the measured tangent cone `(ℝⁿ, Leb/ω_n, 0)`, `ω_n` the volume
-  of the unit ball, and `(ℝⁿ, Leb, 0)` with the normalization `t^(−n)` (`θ = ω_n`).
+  of the unit ball: for every `t`, `y ↦ (y − x)/t` is an isometry of the normalized rescaling onto
+  it, carrying `(ω_n tⁿ)⁻¹ Leb` to `Leb/ω_n`. With the normalization `t^(−n)` the limit is
+  `(ℝⁿ, Leb, 0)` (`θ = ω_n`).
 - `([0, ∞), Lebesgue)` at `0`: the unit ball has mass `1`, and the measured tangent cone is
-  `([0, ∞), Leb, 0)`.
+  `([0, ∞), Leb, 0)`, through the isometries `y ↦ y/t`.
 
 ### 2.4 Asymptotic cones
 
@@ -534,10 +568,22 @@ API, proved here:
 
 ### 3.2 Cross-sections, properness and length structure
 
+A cross-section of a pointed metric space `(Y, y)` is a metric space `Z` all of whose distances
+are at most `π`, together with an isometry of `C(Z)` onto `Y` sending `o` to `y`. The bound is the
+normalization that makes `Z` determined: the cone distance sees only `min(π, d_Z)`, so `d_Z` and
+`min(π, d_Z)` give the same cone (3.1, second Check). The bound is on every distance, not on
+Mathlib's `Metric.diam`, which is `0` for an unbounded space and would admit `ℝ` as a cross-section
+of `C(ℝ)` beside `(ℝ, min(π, d))`.
+
 Prove (proved here unless cited):
 
 - The unit sphere about `o` is isometric to `Z` with the metric `2 sin(min(π, d_Z)/2)`, not `d_Z`;
   this metric has the same topology and the same Cauchy sequences as `d_Z`.
+- Every `C(Z)` has the cross-section `(Z, min(π, d_Z))`, through the identity of carriers, and any
+  two cross-sections of `(Y, y)` are isometric: an isometry of cones matching the vertices maps
+  the unit sphere about one vertex onto the unit sphere about the other, and on distances in
+  `[0, π]` the metric `2 sin(d_Z/2)` of the previous bullet determines `d_Z`, since `2 sin(θ/2)` is
+  increasing on `[0, π]`.
 - `C(Z)` is complete exactly when `Z` is, separable exactly when `Z` is, and proper exactly when
   `Z` is compact (the last is `properSpace_euclideanCone_iff`, for every metric structure on
   `EuclideanCone Z` whose distance is `coneDist`): closed balls about `o` are images of
@@ -576,7 +622,9 @@ Prove (proved here unless cited):
 
 For `k ≥ 0` a pointed metric space is `k`-symmetric if it is isometric, with base points matched,
 to `ℝ^k × C(Z)` with the `ℓ²` product metric (`WithLp 2`) and base point `(0, o)`, for some metric
-space `Z` (BPS, Theorem 1.4 (ii) and Lemma 12.16). Prove (proved here): `ℝ^k × C(Z)` is proper
+space `Z` (BPS, Theorem 1.4 (ii) and Lemma 12.16). The space `Z` is not part of the data: `ℝⁿ` is
+`k`-symmetric for several `k` with different `Z` (first Check), and nothing here asserts or uses
+that `Z` is determined by the pointed space and `k`. Prove (proved here): `ℝ^k × C(Z)` is proper
 exactly when `Z` is compact; the maps `(v, [r, z]) ↦ (cv, [cr, z])` are surjective dilations of ratio
 `c`, so for compact `Z` it is its own unique tangent cone at `(0, o)`. *Needs:* 2.2, 3.1, 3.2;
 Mathlib `WithLp`, `WithLp.prod_dist_eq_of_L2`, `EuclideanSpace`.
@@ -614,14 +662,19 @@ of the cone measure `μ` by `δ_c` is `c^(−N) μ`.
 
 A point of a metric space is locally Euclidean of dimension `n` if it has a neighbourhood that is
 isometric, with the restricted metrics, to an open subset of `ℝⁿ`. A flat metric cone of dimension
-`n` is a cone `C(Z)` all of whose points other than `o` are locally Euclidean of dimension `n`
-(Sun–Zhang, Theorem 1.2 and Example 3.12; the cones with no cone points outside the apex of DSS,
-§1). This is the roadmap's reading of a term that those passages use without defining it.
-*Needs:* 2.2, 3.1, 3.2; Mathlib `EuclideanSpace`, `IsOpen`.
+`n` is a cone `C(Z)` over a nonempty `Z` that is a length space (Tau Ceti `TauCeti.IsLengthSpace`)
+and all of whose points other than `o` are locally Euclidean of dimension `n` (Sun–Zhang,
+Theorem 1.2 and Example 3.12; the cones with no cone points outside the apex of DSS, §1). This is
+the roadmap's reading of a term that those passages use without defining it; nonemptiness and the
+length condition exclude the degenerate cones of the last Check. *Needs:* 2.2, 3.1, 3.2; Mathlib
+`EuclideanSpace`, `IsOpen`, `IsometryEquiv.toRealLinearIsometryEquivOfMapZero`; Tau Ceti
+`TauCeti.IsLengthSpace`.
 
 API, proved here: every point other than `o` of a flat metric cone of dimension `n` is regular of
-dimension `n` (2.2), and for compact `Z` the vertex is regular of dimension `n` exactly when `C(Z)`
-is isometric to `ℝⁿ`.
+dimension `n` (2.2), so `n` is determined by the cone, since `Z` is nonempty and a pointed isometry
+of `ℝⁿ` onto `ℝᵐ` is linear (Mathlib `IsometryEquiv.toRealLinearIsometryEquivOfMapZero`), forcing
+`n = m`; and for compact `Z` the vertex is regular of dimension `n` exactly when `C(Z)` is isometric
+to `ℝⁿ`.
 
 **Checks.**
 
@@ -640,6 +693,11 @@ is isometric to `ℝⁿ`.
 - The half-line `C(point)` and the tripod over three points at mutual distance `π` are flat of
   dimension `1`, with a vertex that is not locally Euclidean: `S(o, ε)` has one point, respectively
   three points pairwise `2ε` apart, instead of two.
+- Nonemptiness and the length condition are both needed. Without the first, `C(∅) = {o}` would be
+  flat of every dimension. Without the second, the two rays at angle `1` over two points at
+  distance `1` would be flat of dimension `1`: a ball of radius less than `r sin 1` about a point at
+  radius `r` stays on its ray and is an open interval, but the cone is not a length space (3.2,
+  first Check).
 
 ### Examples
 
@@ -653,7 +711,8 @@ cones `C_β`, `ℝⁿ/Γ` and the half-line.
 its first Check the length criterion of 3.2. 3.2 uses 2.2, 2.4,
 3.1, Tau Ceti's smooth cone metric and Mathlib's Riemannian distance. 3.3 uses 2.2, 3.1, 3.2 and
 Mathlib's `WithLp` products. 3.4 uses 3.1, 3.2, Tau Ceti's metric measure spaces and Mathlib's
-polar decomposition. 3.5 uses 2.2, 3.1 and 3.2.
+polar decomposition. 3.5 uses 2.2, 3.1, 3.2, Tau Ceti's length spaces and Mathlib's Mazur–Ulam
+theorem.
 
 ## Layer 4: Piecewise Riemannian metrics on simplicial complexes
 
@@ -845,12 +904,12 @@ same step (5.1, API); scaling the fibre inner product by `t⁻²` divides every 
 
 A curve `γ : [0, 1] → M` is Lipschitz in charts if every `t` has a neighbourhood in `[0, 1]` that
 `γ` maps into the domain of the chart at `γ(t)` and on which `γ`, read in the extended chart at
-`γ(t)`, is Lipschitz. It is admissible (`SubRiemannianStructure.IsAdmissible`) if it is Lipschitz in
-charts and there is a control `u(t) ∈ U_γ(t)`, measurable as a map to the total space of `U` and
-essentially bounded for the fibre metric, with `γ̇(t) = f(γ(t), u(t))` for almost every `t` (ABB,
-Definition 3.4, there on intervals `[0, T]`: an affine change of parameter changes neither
-admissibility nor length). Its length is `∫ ‖γ̇(t)‖ dt`, the integral of the norm of its minimal
-control (ABB, Definitions 3.11 and 3.14, with Lemma 3.12). The Carnot–Carathéodory distance
+`γ(t)`, is Lipschitz. It is admissible, or horizontal (`SubRiemannianStructure.IsAdmissible`), if it
+is Lipschitz in charts and there is a control `u(t) ∈ U_γ(t)`, measurable as a map to the total
+space of `U` and essentially bounded for the fibre metric, with `γ̇(t) = f(γ(t), u(t))` for almost
+every `t` (ABB, Definition 3.4, there on intervals `[0, T]`: an affine change of parameter changes
+neither admissibility nor length). Its length is `∫ ‖γ̇(t)‖ dt`, the integral of the norm of its
+minimal control (ABB, Definitions 3.11 and 3.14, with Lemma 3.12). The Carnot–Carathéodory distance
 `d_CC(x, y) ∈ [0, ∞]` (`SubRiemannianStructure.ccEDist`) is the infimum of the lengths of
 admissible curves from `x` to `y`, equivalently of `∫ |u(t)| dt` over admissible pairs `(γ, u)`, and
 is defined for every structure, bracket-generating or not (ABB, Definition 3.30 and §3.2.2).
@@ -985,13 +1044,20 @@ supplies anything to this roadmap.
 
 This roadmap owns: pointed approximations and pointed Gromov–Hausdorff convergence of arbitrary
 metric spaces, their equivalent forms, the uniqueness of proper limits, the ball criterion and the
-capped pointed distance; pointed measured Gromov–Hausdorff convergence; rescaled spaces, tangent
-cones (also along moving base points and measured), regular points and asymptotic cones; the
-Euclidean cone over a metric space with its cross-sections, the angle metric of the round sphere,
-cones with Euclidean factors, cone measures, locally Euclidean points and flat cones; piecewise
-Riemannian metrics on simplicial complexes and their length pseudometric; bracket-generating
-families, sub-Riemannian structures, admissible curves, the Carnot–Carathéodory distance and the
-Rashevskii–Chow theorem.
+capped pointed distance; pointed measured Gromov–Hausdorff convergence and the uniqueness of its
+proper limits; rescaled spaces, tangent cones (also along moving base points and measured), regular
+points and asymptotic cones; the Euclidean cone over a metric space with its cross-sections, the
+angle metric of the round sphere, cones with Euclidean factors, cone measures, locally Euclidean
+points and flat cones; piecewise Riemannian metrics on simplicial complexes and their length
+pseudometric; bracket-generating families, sub-Riemannian structures, admissible curves, the
+Carnot–Carathéodory distance and the Rashevskii–Chow theorem.
+
+DifferentialGeometry Layer 4 owns smooth distributions of constant rank, involutivity, the
+Frobenius theorem and leaves. The sub-Riemannian notions are owned here: the bracket-generating
+(Hörmander) condition (5.1), sub-Riemannian structures (5.2), whose distributions `f(U_q)` may
+change rank and are then not distributions in that layer's sense, horizontal (admissible) curves
+and the Carnot–Carathéodory distance (5.3), and the Rashevskii–Chow theorem (5.4). Layer 5 takes
+from DifferentialGeometry only the distributions and involutivity used in a Check of 5.1.
 
 Stated elsewhere and used here, not restated:
 
@@ -1023,13 +1089,12 @@ used by OptimalTransport 14.5.
 
 Not treated here: Gromov's precompactness theorem and the compactness and connectedness of sets of
 tangent cones (Sun–Zhang, Lemmas 2.2 and 2.3); the Polish structure of pointed classes and the
-pointed Gromov–Hausdorff–Prokhorov metric of locally finite measures; uniqueness of pmGH limits; the
-ball-box theorem and the computation of sub-Riemannian tangent cones (Mohsen, Theorem A); "volume
-cone implies metric cone"; curvature-dimension and RCD conditions (OptimalTransport Layer 14);
-smooth Cheeger–Gromov convergence; CAT(0) spaces, owned by CATZeroSpaces, and CAT(κ) spaces for
-`κ ≠ 0`; `M_κ`-polyhedral complexes, complexes of simplices with self-gluings and cube complexes,
-and the completeness theorem for
-`M_κ`-complexes with finitely many shapes (Bridson–Haefliger, Theorem I.7.50, as used by
+pointed Gromov–Hausdorff–Prokhorov metric of locally finite measures; the ball-box theorem and the
+computation of sub-Riemannian tangent cones (Mohsen, Theorem A); "volume cone implies metric cone";
+curvature-dimension and RCD conditions (OptimalTransport Layer 14); smooth Cheeger–Gromov
+convergence; CAT(0) spaces, owned by CATZeroSpaces, and CAT(κ) spaces for `κ ≠ 0`; `M_κ`-polyhedral
+complexes, complexes of simplices with self-gluings and cube complexes, and the completeness theorem
+for `M_κ`-complexes with finitely many shapes (Bridson–Haefliger, Theorem I.7.50, as used by
 Lafont–Ruffoni §2.1.4); and measurable (`L^∞`) Riemannian metrics and the rectifiable Riemannian
 spaces of Lee–Naber–Neumayer, Definition 2.2.
 
@@ -1120,6 +1185,13 @@ spaces of Lee–Naber–Neumayer, Definition 2.2.
   `x, y ↦ inf over (x′, y′) ∈ C of d(x, x′) + η + d(y′, y)`, with cross distance at most `η` on `C`,
   for carriers in `Type`. Used in 1.2, which applies the same formula to a relation of distortion
   at most `2η` between metric spaces in any universe and verifies its four inequalities there.
+
+### From TauCetiRoadmap.DifferentialGeometry
+
+- Layer 4: smooth distributions of constant rank with local frames and their involutivity,
+  delivered as `TauCeti.IsContMDiffDistribution` and `TauCeti.IsInvolutiveDistribution`; used in
+  the third Check of 5.1, that a family tangent to an involutive distribution of rank `k < dim M`
+  is not bracket-generating.
 
 ### From [HopfRinow](../../Completed/HopfRinow/README.md) (completed)
 
