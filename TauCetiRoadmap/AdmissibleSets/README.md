@@ -610,10 +610,15 @@ in `s`, which exists since `T'` and `φ'` have none, and uses **constant general
 does not occur in a set `Γ` of sentences nor in `ψ`, and `Γ` derives `ψ(c)`, then `Γ` derives
 `∀ v, ψ(v)`. Prove constant generalization, and **conservativity**: a derivation in `L[[ℕ]]` of
 `φ'` from `T'` gives a derivation in `L` of `φ` from `T`. Route: replace *all* Henkin constants at
-once by one new free variable, the last slot of the next level, the bound slots moving up by one
-as in `castLE`. Each rule goes to the same rule, each logical axiom to a logical axiom, and the
-members of `T'` and `φ'`, which contain no Henkin constant, go to their lifts by one level. This
-gives a derivation of the lift of `φ` from `T` at level `1`. Generalize the new variable and
+once by one new free variable, inserted at a fixed position. For `j ≤ n`, the replacement at level
+`n` puts the new variable in slot `j` of level `n + 1` and moves the slots at and above `j` up by
+one; on formulas of `L` it is `φ.mapBound j.succAbove`. Under a quantifier `j` stays fixed: the
+premise of a generalization at level `n` lives at level `n + 1`, and its last slot, the variable
+being generalized, goes to the last slot of level `n + 2`, which is the slot the image rule
+generalizes. Each rule goes to the same rule, each logical axiom to a logical axiom, and the
+members of `T'` and `φ'`, which contain no Henkin constant, go to their lifts by one level.
+Starting at level `0` with `j = 0`, this gives a derivation of the lift of `φ` from `T` at
+level `1`. Generalize the new variable and
 discharge the vacuous quantifier by the vacuous-quantifier axiom of §4.3. Then apply
 `FirstOrder.Language.ConsistencyProperty.model_existence` and restrict the model to `L`.
 
@@ -630,6 +635,10 @@ discharge the vacuous quantifier by the vacuous-quantifier axiom of §4.3. Then 
   introduction may have premises mentioning infinitely many constants `c₀, c₁, …`, and a level has
   only finitely many slots. One variable for all of them suffices, since the conclusion and the
   axioms mention none.
+- The insertion position must stay fixed under quantifiers. Putting the new variable in the last
+  slot of the next level at every level would, inside the premise of a generalization at level
+  `n`, put it in slot `n + 1` and move the generalized variable to slot `n`. The image rule
+  generalizes the last slot, so it would bind the Henkin variable instead.
 
 ### 4.5 The internal calculus
 
@@ -654,15 +663,18 @@ Jensen's rule (p. 20) and of the external rule (§4.3). Prove:
 - **retagging preserves derivability**: the translation of §4.2 along `L →ᴸ L[[ℕ]]` preserves
   internal derivability in both directions. Forward, each rule goes to the same rule. Backward
   (**conservativity**): a derivation for `κ⁺` of the image of `x` from the image of `S` may
-  mention any Henkin constants. Replace all of them at once by one new free variable, the last
-  slot of the next level, the bound slots moving up by one as in `castLE`, and undo the
-  retagging. This is one
-  `Σ`-recursive map on codes in `A`; it carries each rule to the same rule and each logical
-  axiom to a logical axiom, and it sends the image of a code without Henkin constants, such as a
-  member of `S` or `x`, to its lift by one level; an axiom used at level `m` goes to the same
-  axiom used at level `m + 1`. The result is a derivation for `κ` of the lift of `x` from `S` at
-  level `n + 1`. Generalize the new variable (with antecedent `⊤`) and discharge the vacuous
-  quantifier by the vacuous-quantifier axiom (§4.3);
+  mention any Henkin constants. Replace all of them at once by one new free variable and undo
+  the retagging. The replacement is a family of `Σ`-recursive maps on codes in `A` indexed by an
+  insertion position `j ≤ n`: at level `n` it puts the new variable in slot `j` of level `n + 1`
+  and moves the slots at and above `j` up by one, and under a quantifier `j` stays fixed, as in
+  §4.4. It carries each rule to the same rule (the premise of a generalization at level `n` is
+  mapped at level `n + 1` with the same `j`, so the generalized variable stays in the last slot)
+  and each logical axiom to a logical axiom. It sends the image of a code without Henkin
+  constants, such as a member of `S` or `x`, to its lift by one level (`mapBound j.succAbove`),
+  and an axiom used at level `m` to the same axiom used at level `m + 1`. With `j` the last slot
+  of level `n + 1` the lift is `castLE`, and the result is a derivation for `κ` of the code of
+  `x.castLE` from `S` at level `n + 1`. Generalize the new variable (with antecedent `⊤`) and
+  discharge the vacuous quantifier by the vacuous-quantifier axiom (§4.3);
 - **constant generalization**: for the retagged coding of §4.2, if a Henkin constant `c` occurs
   neither in the codes of `S` nor in `ψ`, and `ψ(c)` is internally derivable from `S`, so is
   `∀ v, ψ(v)`. Replacing `c` by a fresh slot is a `Σ`-recursive map on codes in `A` that carries

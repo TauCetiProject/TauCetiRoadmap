@@ -790,23 +790,37 @@ theorem InternalDerives.deduction {A : ZFSet.{0}} (hA : IsAdmissible A) {S : Set
     InternalDerives κ A S n (impCode (code κ (σ.castLE (Nat.zero_le n))) x) := by
   sorry
 
-/-- §4.5: **replacing all Henkin constants by one variable**. There is a map `r` on codes,
-`Σ`-recursive in `A`, taking a code for `κ.withConstants` at level `n` to a code for `κ` at level
-`n + 1`: every Henkin constant becomes the new free variable of slot `n`, the bound slots move up
-by one as in `castLE`, and the retagging of the symbols of `L` is undone. It carries an internal
-derivation from the image of `T` to one from `T` itself, an axiom used at level `m` going to the
-same axiom used at level `m + 1`, and on the image of an `L`-formula it is the lift by one
-level. -/
+/-- §4.5, Check: inserting the new slot at the last position is the lift `castLE`. -/
+theorem mapBound_last_succAbove {n : ℕ} (φ : L.BoundedFormulaω Empty n) :
+    φ.mapBound (Fin.last n).succAbove = φ.castLE (Nat.le_succ n) := by
+  rw [BoundedFormulaInf.castLE_def, Fin.succAbove_last]
+  rfl
+
+/-- §4.5: **replacing all Henkin constants by one variable**, at an insertion position. For each
+level `n` and position `j : Fin (n + 1)` there is a map `r n j` on codes, `Σ`-recursive in `A`,
+taking a code for `κ.withConstants` at level `n` to a code for `κ` at level `n + 1`: every Henkin
+constant becomes the new free variable of slot `j`, the slots at and above `j` move up by one, and
+the retagging of the symbols of `L` is undone. On the image of an `L`-formula it is
+`mapBound j.succAbove`; for `j = Fin.last n` that is the lift `castLE`
+(`mapBound_last_succAbove`).
+
+Under a quantifier the position stays fixed: the premise of a generalization at level `n` is
+mapped at level `n + 1` with `j.castSucc`, so the generalized variable, the last slot of level
+`n + 1`, goes to the last slot of level `n + 2`, the slot the image rule generalizes. Always
+inserting at the last slot would put the Henkin variable there instead. Hence the transfer is
+stated for every `j`: it carries an internal derivation from the image of `T` to one from `T`
+itself, each rule to the same rule, and an axiom used at level `m` to the same axiom used at
+level `m + 1`. -/
 theorem internalDerives_replaceConstants {A : ZFSet.{0}} (hA : IsAdmissible A)
     {κ : SymbolCoding L} (hL : IsAdmissibleLanguage A κ) :
-    ∃ r : ℕ → ZFSet.{0} → ZFSet.{0},
-      (∀ {T : L.Theoryω} {n : ℕ} {x : ZFSet.{0}},
+    ∃ r : (n : ℕ) → Fin (n + 1) → ZFSet.{0} → ZFSet.{0},
+      (∀ {T : L.Theoryω} {n : ℕ} {x : ZFSet.{0}} (j : Fin (n + 1)),
         InternalDerives κ.withConstants A
             (code κ.withConstants '' (L.lhomWithConstants ℕ).onTheoryω T) n x →
-          InternalDerives κ A (code κ '' T) (n + 1) (r n x)) ∧
-      ∀ {n : ℕ} (φ : L.BoundedFormulaω Empty n),
-        r n (code κ.withConstants ((L.lhomWithConstants ℕ).onBoundedFormulaInf φ)) =
-          code κ (φ.castLE (Nat.le_succ n)) := by
+          InternalDerives κ A (code κ '' T) (n + 1) (r n j x)) ∧
+      ∀ {n : ℕ} (j : Fin (n + 1)) (φ : L.BoundedFormulaω Empty n),
+        r n j (code κ.withConstants ((L.lhomWithConstants ℕ).onBoundedFormulaInf φ)) =
+          code κ (φ.mapBound j.succAbove) := by
   sorry
 
 /-- §4.5: internal derivability transfers along the retagging of §4.2: the image of `φ` is
@@ -814,8 +828,8 @@ internally derivable from the image of `T` for `κ.withConstants` iff `φ` is fr
 Forward, the translation on codes carries each rule to the same rule. Backward
 (conservativity), the derivation may mention any Henkin constants, infinitely many across the
 premises of one rule, so they cannot go to distinct slots: replace all of them at once by one new
-free variable, the last slot of the next level, with the bound slots moving up as in `castLE`
-(`internalDerives_replaceConstants`).
+free variable (`internalDerives_replaceConstants` at the position `Fin.last n`, where
+`mapBound (Fin.last n).succAbove` is the lift `castLE`).
 `T` and `φ` contain no Henkin constants, so this derives the lift of `φ` at level `n + 1`;
 generalize the new variable and discharge the vacuous quantifier by the vacuous-quantifier axiom.
 -/
