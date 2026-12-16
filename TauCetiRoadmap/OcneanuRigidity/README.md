@@ -1162,6 +1162,38 @@ Each item is implemented at the pin.
   extensions.
 - CategoricalOperatorAlgebras CA6: the unitary relative centre.
 
+### 9.2 Finite tensor functors and tensor-autoequivalence classes
+
+For fixed complex fusion categories C,D, prove finiteness of exact
+complex-linear strong tensor functors C→D up to monoidal natural
+isomorphism. Bound the multiplicities of their images on the finite
+simple family using FP dimensions. For each of the finitely many
+possible image matrices construct the finite-dimensional tensorator
+and unit-constraint variety, its coherence equations and change-of-basis
+action. Prove vanishing of the relative tensor-functor deformation
+cohomology, openness of every isomorphism orbit and finiteness of
+orbits by finite type. Construct transport to the actual functor
+category, not only numerical assignments to simples. Deduce that
+π₀ Aut_⊗(C) is a finite group under composition, with inverse and
+choice independence. An action trivial on objects need not be trivial
+on morphisms before a monoidal natural comparison is supplied.
+Source: ENO, *On fusion categories*, Theorem 2.31.
+
+For the identity tensor functor include Davydov–Yetter cohomology with
+specified central coefficients, not only the trivial coefficient complex.
+Prove positive-degree vanishing for a fusion category in characteristic
+zero. In the slightly degenerate case compare the central-coefficient
+2-cocycle for the fermion f with this complex and prove
+Nat(f⊗id,id)=0 by the free action of f on simple objects. Give the
+actual tensor-constraint coboundary maps. This is the coefficient
+vanishing used to eliminate odd derivations in accessible reconstruction;
+ordinary finiteness of tensor functors alone does not eliminate them.
+Source: Gainutdinov–Haferkamp–Schweigert, Davydov–Yetter cohomology,
+Definition 3.3 and Corollary 3.18.
+
+*Needs:* §§0.1–0.4, 1.1, 3.1–3.4, 4.1, 8.1, 9.1;
+PivotalSpherical §6.2; Mathlib finite-type affine schemes and group actions.
+
 ## References
 
 - [ENO] P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, Ann. of Math. 162 (2005),
