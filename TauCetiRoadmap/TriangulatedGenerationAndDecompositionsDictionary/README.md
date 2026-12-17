@@ -706,8 +706,8 @@ SchemeAndStackFoundations §§2.18, 2.19, 2.20; MinimalModelProgramDictionary §
   after Remark 3.3, records this for Y with rational singularities.
 
 **Remark.** For a geometric resolution with Y Gorenstein, crepancy in this sense is equivalent to
-crepancy of p (MinimalModelProgramDictionary §1.1). The right adjoint of Rp_* is
-p^! = Lp*(−) ⊗ ω_(Ỹ/Y) on perfect complexes (Kuznetsov2014 p. 12; Kuznetsov2008 after Def 3.4).
+crepancy of p (MinimalModelProgramDictionary §1.1; Kuznetsov2008 after Def 3.4). The right adjoint
+of Rp_* is p^! = Lp*(−) ⊗ ω_(Ỹ/Y) on perfect complexes (Kuznetsov2014 p. 12).
 Coherent duality is SchemeAndStackFoundations §2.19 (the upper shriek functor) and §2.20 (relative
 dualising complexes).
 
@@ -891,11 +891,11 @@ Prove:
   A ≥ 0, and only the second half of (i) and condition (ii) are in question.
 
 **Remark.** If T is weakly approximable, its t-structure lies in a preferred equivalence class
-(Neeman2026 Def 0.14), and every compact generator with every t-structure of that class satisfies
-the conditions for some A (Facts 0.26). D_qc(X) is approximable for X quasi-compact and separated
-(Facts 0.27). For X quasi-compact and quasi-separated and Z ⊆ X closed with quasi-compact
-complement, D_qc,Z(X) is weakly approximable and not approximable in general (Neeman2024Acta
-Thm 3.2(iv), Remark 8.1). These are theorems.
+(Neeman2026 Def 0.18, Facts 0.26(i)), and every compact generator with every t-structure of that
+class satisfies the conditions for some A (Facts 0.26(ii)). D_qc(X) is approximable for X
+quasi-compact and separated (Facts 0.27). For X quasi-compact and quasi-separated and Z ⊆ X
+closed with quasi-compact complement, D_qc,Z(X) is weakly approximable and not approximable in
+general (Neeman2024Acta Thm 3.2(iv), Remark 8.1). These are theorems.
 
 ### 7.3 Relative homological and cohomological functors
 
@@ -1087,7 +1087,8 @@ Layer 1; DGAInfinity §§5.2, 5.4, 5.5, 5.6, and §3.5 for the Remark; Tau Ceti
 ## Downstream consumers
 
 - WrappedFukayaCategoriesDictionary uses generation of wrapped Fukaya categories (by cocores, by
-  linking disks and by Lefschetz thimbles), a notion of 9.1.
+  linking disks and by Lefschetz thimbles), a notion of 9.1 once the category W(X, 𝔣) of its §6.5
+  has a strictly unital model (over a field, by the 9.1 Remark).
 - Research roadmaps on Kuznetsov components and categorical resolutions of Fano threefolds and
   their degenerations (Layers 2, 3 and 5), which MinimalModelProgramDictionary foresees among its
   consumers; on phantoms (Layer 4); on Neeman's representability theorems and bounded t-structures
@@ -1376,7 +1377,7 @@ Numbering is that of the versions named. Pages are printed pages.
   Remark 2.3, Thm 3.2(iv), Remarks 8.1–8.2.
 - [Neeman2026] A. Neeman, *Triangulated categories with a single compact generator and two Brown
   representability theorems*, Invent. Math. 244 (2026), arXiv:1804.02240v5: Def 0.1, Remarks
-  0.2–0.3, Reminder 0.12, Lemma 0.13, Def 0.14, Observation 0.15, Example 0.17, Def 0.25
+  0.2–0.3, Reminder 0.12, Lemma 0.13, Observation 0.15, Example 0.17, Def 0.18, Def 0.25
   (pp. 10–11), Facts 0.26–0.27.
 - [Orlov2009] D. Orlov, *Remarks on generators and dimensions of triangulated categories*, Mosc.
   Math. J. 9 (2009), arXiv:0804.1163v2: Defs 1–2.
