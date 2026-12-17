@@ -466,16 +466,12 @@ handles the non-unit local volumes needed for Tamagawa measure.
   the idele group and that `d^×x` of
   `∏_v 𝒪_v^×` times a box at infinity is the archimedean volume of the box. The normalization
   `vol(𝒪_v^×) = 1` is this roadmap's convention; [Rosengarten], §1, p. 2, forms restricted products
-  of local Haar measures on adelic points. It is `|d_K|^{1/2}` times the measure `d^×x` of
-  AnalyticNumberTheoryPartII §5.3j, which has the same archimedean factors and gives `𝒪_v^×` the
-  mass `N(𝔇_v)^{−1/2}`, `𝔇_v` the local different, so the two differ only at the finitely many
-  places dividing the different, where `∏_v N(𝔇_v) = |d_K|`. The archimedean factor `d^×x_∞` is fixed
+  of local Haar measures on adelic points. The archimedean factor `d^×x_∞` is fixed
   by an equation: carried to `K_∞`, it is the additive measure
   `μ_∞` (`dx`, `2 dx dy`) restricted to the units with density `∏_w |x_w|_w⁻¹`, the
   normalized absolute value being squared at complex places (Mathlib
   `NumberField.mixedEmbedding.norm`). Without this equation the statement about `∏_v 𝒪_v^×` would only tie
-  `d^×x` to an archimedean measure left unspecified. *Needs:* AnalyticNumberTheoryPartII §5.3f,
-  and §5.3j for the comparison; Mathlib
+  `d^×x` to an archimedean measure left unspecified. *Needs:* AnalyticNumberTheoryPartII §5.3f; Mathlib
   `NumberField.IdeleGroup`, `RestrictedProduct.unitsEquiv`, `NumberField.mixedEmbedding.norm`;
   GlobalNumberFields, layer 6.
   *Lean:* none; specified in the README only.
@@ -488,10 +484,6 @@ handles the non-unit local volumes needed for Tamagawa measure.
     `d^×x` mass `(1 − 2⁻¹)⁻¹ · 4⁻¹ = 1/2`; without the factor at `2` it would be `1/4`.
   - At the complex place of an imaginary quadratic field the annulus `1 ≤ |z| ≤ e` has
     `d^×x_∞` mass `2 · 2π · log e = 4π`; the density `dx dy/(x² + y²)` would give `2π`.
-  - Over `ℚ(i)`, `∏_v 𝒪_v^×` times that annulus has mass `4π` here and `2π` under the
-    measure of AnalyticNumberTheoryPartII §5.3j: the different of `ℤ[i]` is `(2) = (1+i)²`, of
-    norm `4 = |d_{ℚ(i)}|`, so the finite masses there multiply to `4^{−1/2} = 1/2`. Over `ℚ` the
-    two measures agree.
 - **Products of form measures need convergence factors.** For `K = ℚ` and `ω = dx/x` on `G_m`,
   prove that the local measures `|ω|_p` built from the additive normalization `μ_p(ℤ_p) = 1` give
   `vol(ℤ_p^×) = 1 − p⁻¹`, and that `∏_p (1 − p⁻¹)` diverges to `0`. Hence the family `|ω|_p` does
@@ -515,7 +507,7 @@ that the form measures `|dx/x|_p` are not a restricted product of Haar measures.
 Mathlib's restricted products, product and Haar measures, and number-field adeles; Tau Ceti's
 nonarchimedean local fields at finite places; GlobalNumberFields, layers 4 and 6, for the finite
 adeles and the ideles; AnalyticNumberTheoryPartII §5.3f for the restricted product of Haar
-measures, and §§5.3h and 5.3j for the self-dual normalizations compared in §0.4.
+measures, and §5.3h for the self-dual normalization compared in §0.4.
 
 ## Layer 1: adelic points of algebraic groups
 
@@ -6293,9 +6285,8 @@ measure with the box formula, its restriction to the level subgroups and the nor
 measures `dx_v`), consumed by Layer 0; §5.3k (quotient measures and the two quotient conventions,
 `TauCetiRoadmap.AnalyticNumberTheoryPartII.exists_unique_quotientMeasure`), consumed by
 §§2.2–2.3 and the quotient-measure arguments of §3.4; §5.3h (the self-dual measure on
-`𝔸_F`, under which `𝔸_F/F` has volume one) and §5.3j (the multiplicative measure `d^×x` on
-`𝔸_F^×` built from the self-dual local measures), against which §0.4 compares its own
-normalizations.
+`𝔸_F`, under which `𝔸_F/F` has volume one), against which §0.4 compares its own normalization, and §5.3j (the
+multiplicative measure `d^×x` on `𝔸_F^×`), which is the idele measure of §0.4.
 
 ### From other roadmaps
 
