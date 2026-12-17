@@ -18,7 +18,7 @@ are not replaced here by weaker statements about rings or natural numbers.
 namespace TauCetiRoadmap.FusionCategoriesOverArbitraryFields
 
 open Module CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open scoped BigOperators
+open scoped BigOperators Classical
 
 universe w v u
 
