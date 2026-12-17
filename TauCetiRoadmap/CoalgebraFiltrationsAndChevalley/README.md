@@ -130,7 +130,7 @@ Give Prim(H) its commutator Lie algebra and construct the natural Hopf map U(Pri
 
 Source: EGNO Proposition 5.10.1. The additional comparisons and APIs stated here are roadmap targets.
 
-*Needs:* §1.2; Mathlib Lie algebras and universal enveloping algebras; `TauCeti.UniversalEnvelopingAlgebra.isPrimitiveElem_iff_mem_range_ι` and `TauCeti.UniversalEnvelopingAlgebra.primitiveEquiv`, enveloping Hopf structure and PBW.
+*Needs:* §1.2; Mathlib Lie algebras and universal enveloping algebras; `UniversalEnvelopingAlgebra.isPrimitiveElem_iff_mem_range_ι` and `TauCeti.UniversalEnvelopingAlgebra.primitiveEquiv`, enveloping Hopf structure and PBW.
 
 ### 4.2 Cartier–Gabriel–Kostant decomposition
 
