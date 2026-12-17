@@ -1288,8 +1288,10 @@ Not owned here, with owners:
   surfaces, link cobordisms between knots, concordance, the slice genus and the signature
   bounds, neat local flatness: GeometricTopology (Layers 1, 2.1, 3.3, 4.1, 4.3, 6.1, 6.5).
 - The collared link-cobordism category of `S³ × [0, 1]` and `ℝ³ × [0, 1]`, its composition and
-  boundary-fixed equivalence, collar straightening and cylindrical ends in `ℝ³ × [0, 1]`, movies of diagrams, the movie presentation theorem and movie
-  moves, the movie Euler count and the Khovanov maps of cobordisms: KhovanovHomology (Layer 7).
+  boundary-fixed equivalence, collar straightening and cylindrical ends in `ℝ³ × [0, 1]`, movies of diagrams, the statement of the movie presentation
+  theorem there, the movie Euler count and the Khovanov maps of cobordisms: KhovanovHomology
+  (Layer 7). The movie theorem itself, with the movie moves, relative to the boundary in thickened
+  surfaces: KnottedSurfaceMovies (Layer 4).
 - Immersed discs and spheres, their double points, the invariants `λ` and `μ`, Whitney moves,
   gropes and Casson handles, locally flat surfaces and the intersection form of closed
   topological four-manifolds: FourManifolds (Conventions, Layer 3).
