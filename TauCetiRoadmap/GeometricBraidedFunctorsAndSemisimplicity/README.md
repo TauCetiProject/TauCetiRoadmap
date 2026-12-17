@@ -90,7 +90,7 @@ semisimplicity of the ambient endomorphism algebra proves nothing about it.
 ### 0.2 One finite level without an initial pivotal structure
 
 Use PivotalSpherical §6.8's finite spherical pivotalization and its
-braided forgetful comparison, supplied in this PR. Apply Vafa's
+braided forgetful comparison in unmerged #6418. Apply Vafa's
 finite-order theorem there, and descend the
 monodromy identities faithfully to the original category. For unequal
 colors the double braiding is c_(Y,X)∘c_(X,Y). Produce one common
@@ -297,6 +297,10 @@ to geometric braided functors and the resulting braid semisimplicity.
 Induction/restriction owns generic finite-index transfer; semisimple
 algebras owns radical and Wedderburn theory. No proof of property F,
 unitarizability or localization follows just from semisimplicity.
+
+## Exact finite-level supplier ownership
+
+PivotalSpherical §6.8 and BraidedFusionAndModularData §4.1 are supplied by unmerged #6418. That original PR owns the braided spherical cover, detailed Vafa determinant/exponent-matrix proof and one common level for all tensor arities. This consumer proves the root-stack and geometric functor comparisons; it does not duplicate those generic supplier files. The determinant signature retained here is an admitted algebraic control, not an independently proved Vafa theorem.
 
 ## References
 
