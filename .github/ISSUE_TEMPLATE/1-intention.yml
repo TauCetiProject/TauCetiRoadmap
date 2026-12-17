@@ -616,6 +616,7 @@ body:
         - KleinianGroups
         - KloostermanMomentsAndPotentialAutomorphy
         - KloostermanSheavesAndBesselIsocrystals
+        - KnottedSurfaceMovies
         - KrylovMethodsAndOrthogonalPolynomials
         - KrylovSubspaceMethodsAndOptimalRelaxation
         - LFunctions
@@ -1135,6 +1136,7 @@ body:
         - StrongRenewalTheoremBelowOneHalf
         - StronglyRegularAndMooreGraphs
         - StronglyRegularGraphsAndDesigns
+        - StructuralRamseyAndTopologicalDynamics
         - SubadditiveAndMultiplicativeErgodicTheorems
         - SubcriticalBooleanPercolation
         - Subfactors
