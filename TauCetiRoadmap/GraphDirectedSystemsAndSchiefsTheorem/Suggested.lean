@@ -246,8 +246,8 @@ end GraphIFS
 
 /-- 5.2: the theorem of Mauldin and Williams. For a strongly connected graph-directed system of
 similarities of a finite-dimensional real normed space satisfying the open set condition, with
-finitely many vertices and edges, every set of the attractor has positive and finite
-`s`-dimensional Hausdorff measure and Hausdorff dimension `s`, where `s` is the exponent at which
+finitely many vertices and edges, every set of the attractor has positive `s`-dimensional
+Hausdorff measure (finite by 5.1) and Hausdorff dimension `s`, where `s` is the exponent at which
 the Perron root is one (Mauldin and Williams 1988, Theorem 3 and Lemma V). -/
 theorem GraphIFS.hausdorffMeasure_pos_of_openSetCondition {V ι : Type*} [Fintype V]
     [DecidableEq V] [Fintype ι] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

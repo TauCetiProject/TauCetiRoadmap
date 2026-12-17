@@ -360,8 +360,8 @@ variable {F : Type*} [Field F] (Ω : Type*) [Field Ω] [Algebra F Ω] [IsAlgClos
 
 /-- **The Kummer correspondence preserves and reflects inclusions** (Lang, Chapter VI,
 Theorem 8.2, p. 295, for `B` and `B'` both containing `F^{×n}`): for subgroups `B, B'` of `F^×`
-with `F^{×n} ⊆ B'`, `F(B^{1/n}) ⊆ F(B'^{1/n})` exactly when `B ⊆ B'`. Inside a finite Kummer field this follows from
-Tau Ceti's `TauCeti.finrank_eq_relIndex_inf_comap`
+with `F^{×n} ⊆ B'`, `F(B^{1/n}) ⊆ F(B'^{1/n})` exactly when `B ⊆ B'`. Inside a finite Kummer
+field this follows from Tau Ceti's `TauCeti.finrank_eq_relIndex_inf_comap`
 (`TauCeti/FieldTheory/Kummer/IntermediateField.lean`); here `B` and `B'` are arbitrary. -/
 theorem kummerField_le_kummerField_iff {B B' : Subgroup Fˣ}
     (hB' : (powMonoidHom n : Fˣ →* Fˣ).range ≤ B') :

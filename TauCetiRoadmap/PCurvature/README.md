@@ -636,8 +636,9 @@ needs 4.3.
 ## Downstream consumers
 
 GaussManinAndKatzPCurvature globalizes 1.1–1.3, 1.5 and 2.0–2.2 to schemes and uses them for the
-`p`-curvature of Gauss–Manin connections and Katz's `p`-curvature formula. The research that uses
-Layers 0–2 is listed under *Research context*.
+`p`-curvature of Gauss–Manin connections and Katz's `p`-curvature formula. K3Surfaces §0.2
+uses 0.1–0.3 for the restricted structure on the vector fields of a scheme in characteristic `p`.
+The research that uses Layers 0–2 is listed under *Research context*.
 
 ## Research context
 

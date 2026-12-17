@@ -460,7 +460,8 @@ For `ι` finite define `GraphIFS.weightMatrix G β`, the matrix `A_β`;
 
 Let `V` be nonempty and finite, `ι` finite, and every vertex the source of an edge. Prove
 `GraphIFS.strictAnti_perronRoot`: `Φ` is strictly decreasing and continuous on `ℝ`, `1 ≤ Φ(0)`, and
-`Φ(s) = 1` for exactly one real `s` (Mauldin and Williams, Theorem 2, p. 812). The proof in the
+`Φ(s) = 1` for exactly one real `s` (Mauldin and Williams, Theorem 2, p. 812, there for graphs
+with one edge per ordered pair and cycle products below `1`). The proof in the
 source goes through a variational formula for `log Φ` and Varadhan's large-deviation theorem; the
 route here is a Perron–Frobenius argument, proved here.
 
@@ -755,8 +756,9 @@ self-similar tilings.
   `AntilipschitzWith.le_hausdorffMeasure_image` (`μH[d] s ≤ K^d μH[d](f '' s)`, `d ≥ 0`);
   `MeasureTheory.isAddHaarMeasure_hausdorffMeasure` (`μH[finrank ℝ E]` is a Haar measure).
 - `Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean`: `MeasureTheory.Measure.addHaar_closedBall`.
-  `MeasureTheory.measure_union_add_inter`, `IsOpen.measure_pos`,
-  `Bornology.IsBounded.measure_lt_top`.
+  `Mathlib/MeasureTheory/Measure/Basic.lean`: `MeasureTheory.measure_union_add_inter`.
+  `Mathlib/MeasureTheory/Measure/OpenPos.lean`: `IsOpen.measure_pos`.
+  `Mathlib/MeasureTheory/Measure/Typeclasses/Finite.lean`: `Bornology.IsBounded.measure_lt_top`.
 - `Mathlib/Topology/MetricSpace/HausdorffDimension.lean`: `dimH_of_hausdorffMeasure_ne_zero_ne_top`,
   `dimH_iUnion` (countable index type).
 - `Mathlib/Topology/UniformSpace/Closeds.lean`:
@@ -776,7 +778,8 @@ self-similar tilings.
 - `Mathlib/Topology/MetricSpace/Antilipschitz.lean`: `AntilipschitzWith.isClosedEmbedding`.
   `Mathlib/Topology/Connected/Clopen.lean`: `IsClopen.eq_univ` (a nonempty clopen set of a
   preconnected space is everything).
-- `Real.rpow_add`, `Real.rpow_le_rpow`, `intermediate_value_Icc'`.
+- `Mathlib/Analysis/SpecialFunctions/Pow/Real.lean`: `Real.rpow_add`, `Real.rpow_le_rpow`.
+  `Mathlib/Topology/Order/IntermediateValue.lean`: `intermediate_value_Icc'`.
 
 ### From Tau Ceti
 

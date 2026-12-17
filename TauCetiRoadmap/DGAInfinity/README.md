@@ -1230,8 +1230,10 @@ For summands, if `X` is a retract of a compact `Y`, the canonical map for `X` is
 canonical map for `Y`, by naturality in the first variable, and a retract of a bijection is a
 bijection.
 *Needs:* §5.5; Mathlib `CategoryTheory.Pretriangulated`, `CategoryTheory.Limits.HasCoproducts`,
-`CategoryTheory.preadditiveCoyoneda`, `ObjectProperty.IsTriangulated`,
-`ObjectProperty.IsStableUnderRetracts`.
+`CategoryTheory.preadditiveCoyoneda`, `CategoryTheory.preadditiveYoneda` (its objects are
+homological functors, `Mathlib/CategoryTheory/Triangulated/Yoneda.lean`),
+`AddMonoidHom.bijective_of_surjective_of_bijective_of_bijective_of_injective` (the five lemma),
+`ObjectProperty.IsTriangulated`, `ObjectProperty.IsStableUnderRetracts`.
 
 **Checks.**
 - For `C` the one-object DG category of a field `k` (§5.5's Check), `k` is compact in `D(C)`, and
