@@ -33,16 +33,15 @@ continuity and the Harnack inequality in every dimension for non-symmetric inver
 coefficients (§5.4); the Krylov–Safonov Hölder estimate and Harnack inequality for strong solutions
 (§5.5); and the interior Schauder estimate (§5.6). The strong-type maximal inequality of §2.1 is a
 theorem at the pin (`TauCeti.lintegral_rpow_maximalFunction_le`) and is not restated, nor are
-Meyers–Serrin density in every order (§1.2, `TauCeti.Wkp.dense_contDiffOn_representatives`) and
+Meyers–Serrin density in every order (§1.2, `TauCeti.Wkp.dense_contDiffOn_representatives`),
+Calderón's agreement of `W^{k,p}(ℝⁿ)` with the Bessel-potential scale for `1 < p < ∞`, with
+equivalent norms (§1.3, `MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`,
+`TauCeti.Wkp.exists_norm_le_mul_norm_toBesselPotentialSpace`), and
 interior `H²` regularity for locally Lipschitz coefficients (§5.1,
 `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`).
 
 Headline theorems not statable at the pins, and what each lacks:
 
-* §1.3 (Calderón's agreement of `W^{k,p}(ℝⁿ)` with the Bessel-potential scale for
-  `1 < p < ∞`): the identification is statable only through the complex tempered
-  distribution attached to a real `Lᵖ` function, whose `H^{k,2}` half exists at the pin; the
-  general-`p` statement needs the real Bessel-potential carrier of §1.3.
 * §2.1 (the Fefferman–Stein vector-valued inequality), §2.2 (Riesz–Thorin, off-diagonal
   Marcinkiewicz) and §2.3 (Mihlin–Hörmander): a sequence-valued `Lᵖ` function with its square
   function, an operator defined on `L^{p₀} + L^{p₁}`, respectively a Fourier multiplier acting on

@@ -59,7 +59,7 @@ follows from §5.1 as for Dirichlet.
   for weak derivatives, the Gagliardo–Nirenberg–Sobolev embedding of `W^{1,p}_0`, Morrey's
   theorem on `ℝⁿ`, zero-boundary Poincaré on slabs and balls, Poincaré–Wirtinger on convex
   sets, the hyperplane trace, Rellich compactness of `W^{1,p}_0` and of `W^{1,p}(Ω)` restricted to
-  a relatively compact open subset, the `H^{1,2} ⊆ W^{1,2}` half of the Bessel comparison, the
+  a relatively compact open subset, the Bessel comparison with equivalent norms, the
   bounded `C^{0,α}`, `C^{1,α}` and `C^{2,α}` Banach spaces on a whole normed space, the weak-type
   `(1,1)` and strong-type `(p,p)` maximal inequalities, diagonal Marcinkiewicz interpolation,
   the energy form on `H¹` and `H¹₀`, the coercive Dirichlet problem with `L²` forcing, the
@@ -814,6 +814,8 @@ theory.
   polynomial symbols.
 - The norms are equivalent with constants depending on `n, k, p`; at `p = 2` the Plancherel
   identity gives explicit constants.
+
+*In Tau Ceti:* `MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq` (the agreement for `1 < p < ∞` and every natural `k`), `TauCeti.Wkp.toBesselPotentialSpace` and `TauCeti.Wkp.exists_norm_le_mul_norm_toBesselPotentialSpace` (the equivalence of norms, with constants depending on `n, k, p` and not made explicit), `TauCeti.Wkp.toDistr_toBesselPotentialSpace_iteratedLineDerivL` and `TauCeti.Wkp.fourierMultiplierCLM_toDistr_toBesselPotentialSpace` (weak derivatives and polynomial multipliers).
 
 **Checks.**
 
@@ -1631,9 +1633,10 @@ over every ball containing `B(x, r)` is `−∞`, `u` being bounded above, so `u
 neighbourhood of `x`; the set of points near which `u` is integrable is therefore open and closed
 in `Ω`, hence all of `Ω` when `u ≢ −∞`, and a locally integrable function is finite almost
 everywhere. Ball means are averages of sphere means. For the monotonicity, the convolutions
-`u ∗ ρ_ε` with a smooth radial mollifier are smooth, subharmonic and decrease to `u`; the derivative
-in the radius of the sphere mean of a smooth function is the normalised integral of its Laplacian
-over the ball, which is `≥ 0` here; upper semicontinuity bounds the `limsup` of the means by
+`u ∗ ρ_ε` with a smooth radial mollifier are smooth, subharmonic and decrease to `u`; for `r′ < r`,
+`u ∗ ρ_ε` lies on `B̄(x, r)` below the Poisson integral `h` of its values on `∂B(x, r)`
+(`SubharmonicOn.le_of_le_sphere`), so its mean over `∂B(x, r′)` is at most that of `h`, which is
+`h(x)`, the mean of `u ∗ ρ_ε` over `∂B(x, r)` (§3.1); upper semicontinuity bounds the `limsup` of the means by
 `u(x)`, and the sub-mean-value inequality gives the reverse bound. For (b), if `u(x₀) = sup u`, the
 sub-mean-value inequality on balls about `x₀` forces `u = u(x₀)` almost everywhere there, and the
 limit of the ball means in (a) gives it everywhere; the set where the supremum is attained is open
@@ -2434,19 +2437,16 @@ almost everywhere, a weak solution of the homogeneous equation,
 `u(x) ≤ C(n, Λ/λ) u(y)` for almost every `x, y ∈ B(x₀, r)`, that is
 `ess sup_{B(x₀,r)} u ≤ C ess inf_{B(x₀,r)} u`, stated pairwise so that no junk value of a real
 essential supremum enters (`harnack_of_isWeakSolution_ball` in `Suggested.lean`); these give the
-strong maximum principle of §3.2 for weak solutions (Theorem 8.19). In every dimension
-`n ≥ 1` the route is the pinned chain: Caccioppoli, the energy recursion between truncation
-levels, local boundedness, level-set decay and oscillation decay, and the ball statement is the
-pinned oscillation estimate rewritten as a Hölder bound on the precise representative, exactly
-as the pinned Hölder theorem does, with §4.1's adapter between the ellipticity predicates;
-Moser's iteration, as in the Armstrong–Kempe formalization (arXiv:2604.05984, `holder_Moser` in
-`DeGiorgi/Holder/PublicEstimate.lean`), is an alternative route whose unit-ball, `λ = 1`,
-`p₀ > 1` and representative conventions transfer to the statement above by scaling. For
-`n = 1, 2` the one-dimensional absolutely continuous flux argument of §1.1 and the
-two-dimensional iteration with the finite-`q` critical Sobolev–Poincaré inequality of
-§1.4–§1.5 are alternative routes, with their own constants; the pinned energy recursion applies there
-verbatim once a Sobolev inequality with some exponent `q > 2` is supplied on `W^{1,2}_0` of the
-ball, which is the finite-`q` inequality for `n = 2` and the `L^∞` bound of §1.1 for `n = 1`.
+strong maximum principle of §3.2 for weak solutions (Theorem 8.19).
+
+*In Tau Ceti:* `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE` (the ball statement, for the precise representative), `TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value_of_isUniformlyEllipticAE` (the weak Harnack inequality for nonnegative supersolutions, for every `s > 0` with `(n − 2)s < n`, on `B(x₀, r)` when `B(x₀, 8√n r) ⊆ Ω`) and `TauCeti.PDE.exists_ae_ae_value_le_mul_value_of_isUniformlyEllipticAE` (the Harnack inequality), in every dimension `n ≥ 1`.
+
+Their proofs apply the corresponding operator-bound theorems, with constants `1` and a bound for
+`Λ/λ`, to `a/λ` changed on a null set (§4.1's adapter); Moser's iteration, as in the Armstrong–Kempe
+formalization (arXiv:2604.05984, `holder_Moser` in `DeGiorgi/Holder/PublicEstimate.lean`), and,
+for `n = 1, 2`, the one-dimensional absolutely continuous flux argument of §1.1 and the
+two-dimensional iteration with the finite-`q` critical Sobolev–Poincaré inequality of §1.4–§1.5
+are alternative routes.
 
 - The exponent `α` depends only on `n` and `Λ/λ` and tends to `0` as `Λ/λ → ∞`.
 - The Harnack constant depends only on `n` and `Λ/λ` on balls of fixed ratio.
