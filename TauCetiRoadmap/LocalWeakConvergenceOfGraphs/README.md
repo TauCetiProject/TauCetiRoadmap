@@ -22,7 +22,8 @@ The applications give convergence in probability of the entire empirical rooted 
 
 Mathlib supplies simple graphs and their binomial law. Tau Ceti supplies independent edge
 patterns and locally finite plane trees. BienaymeGaltonWatsonTrees gives the branching and
-spine laws. BranchingProcessesAndRandomGraphs gives the giant's asymptotic size, while
+spine laws. MarkovBranchingTrees represents unordered trees by their successive balls.
+BranchingProcessesAndRandomGraphs gives the giant's asymptotic size, while
 SpanningTreesAndShortestPaths supplies the Prüfer correspondence used to count simultaneous
 neighbourhoods in labelled trees.
 
@@ -130,15 +131,16 @@ Prove that two probability measures agreeing on all cylinders agree everywhere,
 and `weak_iff_cylinders`. For probability laws $\mu_n,\mu$, convergence against all
 bounded continuous real tests is equivalent to $\mu_n(C_{r,i})\to\mu(C_{r,i})$ for
 each $r,i$. State the bridge to weak convergence in `ProbabilityMeasure Rooted`.
-This extends [H] Theorem 2.7, p. 51, from empirical laws to all laws. See also
-[H] Proposition A.15, p. 469.
+This extends [H] Theorem 2.7, p. 51, from empirical laws to all laws. For
+uniqueness see the statement of [H] Proposition A.15, p. 469. The sets of graphs
+sharing a radius-$r$ ball with some member of a set decrease to its closure.
 
 Route. Cylinder indicators are continuous. For the converse and a bounded continuous
 test $f$, cover by basic cylinders of oscillation at most $\delta>0$. Keep finitely
 many with union of $\mu$-mass greater than $1-\delta$, removing contained cylinders
 to make them disjoint. Replace $f$ on each by one value there. The lost mass for
-$\mu_n$ has limsup at most $\delta$. The same argument for the constant sequence of
-one of two laws gives uniqueness, or use the generating π-system with the empty set.
+$\mu_n$ has limsup at most $\delta$. For uniqueness, use the generating π-system
+of cylinders together with the empty set. Two intersecting cylinders are nested.
 
 *Needs:* §1.2; Mathlib `ProbabilityMeasure.tendsto_iff_forall_integral_tendsto`,
 uniqueness of finite measures and continuity from below.
@@ -298,13 +300,34 @@ is the unordered rooted graph of the truncation at height $r$. Deduce
 measurability from the Borel instances. Prove that the preimage of the finite
 components is the event that the tree is finite.
 
-*Needs:* §§1.1–1.2; BienaymeGaltonWatsonTrees §§1.3–1.4; Tau Ceti
+Let `treeClasses` consist of the classes in `Rooted` whose root component is a
+tree. This subspace is closed since every cycle in the component is visible at
+some finite radius. Prove `treeClasses_homeomorph`. Sending each class to the
+sequence of unordered shapes of its induced balls is a homeomorphism onto the
+`Coherent` sequences of MarkovBranchingTrees §5.1. At `forgetOrder T` its
+coordinate at radius $r$ must be `planeBall r T`. Deduce `treeClasses_eq_range`
+from this equation and `planeBall_quotient`.
+
+Route. Read a finite rooted tree as a `TauCeti.ButcherTree` by grafting
+the multiset of child shapes. Induction on height shows that equality of shapes
+is equivalent to rooted isomorphism. Match the children of each given shape
+and combine the resulting branch isomorphisms. Cutting back a ball gives
+`trunc`, so the sequence is coherent. On plane trees the recursion gives
+`planeBall`, agreeing on finite trees with truncation after `forgetPlane`.
+Now §1.2 gives injectivity and the supplier's realization by plane trees gives
+surjectivity. Both directions are continuous because fixing one ball fixes
+exactly the corresponding shape at that radius.
+
+*Needs:* §§1.1–1.2; BienaymeGaltonWatsonTrees §§1.3–1.4;
+MarkovBranchingTrees §§1.1, 5.1; Tau Ceti `TauCeti.ButcherTree.node`,
 `TauCeti.LocallyFiniteTree`, `TauCeti.isAddress_append_singleton`,
 `TauCeti.LocallyFiniteTree.val_eq_zero_of_not_isVertex`; Mathlib `SimpleGraph.fromRel`,
 `SimpleGraph.IsTree` and `List.dropLast_concat`.
 
-**Check.** A root with two children, one a leaf and one itself having one child,
-has two distinct orderings at the root and only one image.
+**Check.** Give the root a leaf and a two-vertex chain as children. At radius
+one the branches agree, giving one plane truncation and two rooted automorphisms.
+At radius two there are two plane truncations with the same unordered image
+and only the identity automorphism.
 
 ### 4.2 Unordered patterns and Poisson trees
 
@@ -326,9 +349,24 @@ labels avoiding the prescribed roots. Two choices give the same result exactly
 when they differ by a rooted automorphism on each copy. The counts vanish if
 there are too few labels.
 
+Prove `Pattern.existsUnique_shape`. There is a unique unordered shape $t$
+of order $k$ and symmetry $h$ such that, for every plane tree $U$,
+`forgetOrder U` belongs to `T.event` exactly when `planeBall r U = t`.
+Take the shape of the pattern as in §4.1. Ordering the children of the
+pattern gives a witness that forces this shape. To identify $h$, group
+the root's branches by shape. A rooted automorphism permutes branches of
+each shape and chooses an isomorphism for each matched pair. Each pair
+has as many isomorphisms as the source branch has automorphisms. Induction
+therefore gives `ButcherTree.symmetry_node`, including the factorial of
+each multiplicity.
+
 Push forward the Poisson($c$) BGW law by `forgetOrder` to obtain `poissonTree c`
 for $c\ge0$. Use the same projection on Kesten's tree for Poisson(1) offspring
-to obtain `kestenTree`. Prove `tree_laws`. Both measures are probability laws
+to obtain `kestenTree`. Under the homeomorphism of §4.1, prove that both
+laws on the tree subspace, viewed in the product of shapes, are the images
+of the respective plane laws by `U ↦ (fun r ↦ planeBall r U)`.
+This follows by composition of measurable maps, factoring `forgetOrder`
+through `treeClasses`. Prove `tree_laws`. Both measures are probability laws
 supported at each radius on tree patterns. Prove `tree_probabilities`, giving
 the masses of the pattern under these laws respectively,
 
@@ -336,19 +374,24 @@ $$
 \frac{c^{k-1}e^{-ca}}{h},\qquad \frac{b e^{-a}}{h}.
 $$
 
-Route. The automorphism group acts freely on the choices of a linear order of
-the children at each vertex. An automorphism preserving all those orders fixes
-each vertex by induction on depth. Prove that the orbits give exactly the plane
-truncations with underlying pattern $T$. Thus there are $\prod_u d_u!/h$
-such truncations, where $d_u$ counts children. Sum the plane cylinder masses
+Route. Use the node-preserving equivalences of BienaymeGaltonWatsonTrees §1.2
+and the description of `forgetPlane` in MarkovBranchingTrees §1.1. The plane
+truncations giving $T$ correspond exactly to ordered representatives of $t$.
+Every representative has height at most $r$. By RungeKuttaOrderTheoryAndBSeries
+§2.2, `ButcherTree.symmetry_mul_orderingCount`, their number is
+$\prod_u d_u!/h$, where $d_u$ counts children in the truncated tree.
+Sum the plane cylinder masses
 ([H] (2.4.17)–(2.4.18), p. 61). Only depths $|u|<r$ contribute offspring
 probabilities, and the total number of children counted is $k-1$.
 The factorials cancel. The first factorial moment of Poisson(1) equals one.
 Hence size bias at level $r$ multiplies the critical mass by $b$ using the
 supplier's Kesten cylinder formula.
 
-*Needs:* §4.1; BienaymeGaltonWatsonTrees §§3.1, 5.1; Mathlib finite group
-actions, `Sym2.map`, `Nat.descFactorial`, `poissonMeasure` and `poissonMeasure_singleton`;
+*Needs:* §4.1; BienaymeGaltonWatsonTrees §§1.2, 3.1, 5.1;
+MarkovBranchingTrees §§1.1, 5.1; RungeKuttaOrderTheoryAndBSeries §2.2;
+Tau Ceti `TauCeti.ButcherTree.symmetry_node`, `TauCeti.ButcherTree.orderedWeight_node`;
+Mathlib finite group actions, `Sym2.map`, `Nat.descFactorial`, `poissonMeasure`
+and `poissonMeasure_singleton`;
 Tau Ceti `TauCeti.Probability.hasSum_descFactorial_poissonMeasure`.
 
 **Checks.** At $r=0$, $(k,a,b,h)=(1,0,1,1)$, giving mass one in both laws,
@@ -455,11 +498,11 @@ the empirical mass of $D_K$ minus the largest fraction. The bound tends in
 probability to $\mu(D_K)-\zeta$, which goes to zero. Then subtract from the full
 frequency and divide by fractions tending to strictly positive limits. This proves
 the normalized conclusion from the two convergence assumptions directly. [G]
-Theorem 2.5, (2.37)–(2.40), p. 7, gives the unnormalized limits under its own
-criterion for the giant.
+Theorem 2.5, (2.37)–(2.38), p. 7, gives the limits normalized by the full vertex
+count under its own criterion for the giant. See (2.40) for the cutoff.
 
-*Needs:* §§1.2, 2.1; BranchingProcessesAndRandomGraphs §2.1 for `componentSize`
-and `maxComponentSize` as specified in its Conventions; Mathlib
+*Needs:* §§1.2, 2.1; BranchingProcessesAndRandomGraphs, Conventions (Random graphs)
+for `componentSize` and `maxComponentSize`; Mathlib
 `ProbabilityTheory.cond` and continuity of finite measures from above.
 
 **Check.** Along orders $4j$ with $j\ge3$, take two $j$-cycles and $2j$ isolates.
@@ -596,6 +639,16 @@ realizable as limits of finite graphs.
   conditioned plane tree limits. Its Layer 4 example already relates conditioned
   Poisson trees to uniform labelled trees. Here the graph projection and the
   empirical theorem for unordered balls require controlling two roots.
+* MarkovBranchingTrees owns the space of coherent unordered tree balls and
+  the projection from plane trees. Its §4.1 projects the finite part of a BGW
+  law under its offspring hypotheses. Our §4.1 identifies the coherent sequences
+  of MarkovBranchingTrees §5.1 with the tree subspace of rooted graphs.
+  Our §4.2 transports the full Poisson BGW and critical Kesten laws.
+* RungeKuttaOrderTheoryAndBSeries owns the ordering count for a finite
+  unordered shape. Here §4.2 identifies its symmetry factor with the number
+  of rooted graph automorphisms. SymbolicMethodAndCombinatorialClasses §5.1
+  takes the quotient by rooted isomorphism on a fixed label set. Our
+  patterns retain the labels to count embeddings with prescribed roots.
 * UniformInfinitePlanarTriangulation §§1.2–1.3 uses dart-rooted maps whose balls can
   omit an edge between two boundary vertices. The present induced balls retain it.
 * SpanningTreesAndShortestPaths owns Prüfer coding and the two labelled tree counts.
@@ -630,6 +683,9 @@ realizable as limits of finite graphs.
 
 * `TauCeti.Combinatorics.Tree.LocallyFinite` provides the canonical degree-field
   carrier, its vertex predicate and the address and invalid-word lemmas used by §4.1.
+* `TauCeti.Combinatorics.ButcherTree.Basic` provides `ButcherTree.node` for the
+  shape of a ball and the recursions `symmetry_node` and `orderedWeight_node`
+  for its symmetry factor and product of child-count factorials.
 * `TauCeti.Probability.Combinatorics.BinomialRandomGraph.Basic` provides
   `SimpleGraph.binomialRandom_real_setOf_subset_and_disjoint_edgeSet`. In §5.1 the
   prescribed present and absent finite sets are disjoint and consist of non-diagonal
@@ -642,6 +698,8 @@ realizable as limits of finite graphs.
 
 ### From BienaymeGaltonWatsonTrees
 
+* §1.2 identifies finite plane trees with `PlaneTree Unit` and `OrderedTree`
+  by equivalences preserving the ordered children. Use these in §4.2.
 * §§1.3–1.4 give truncation through height $r$ and the convergence criterion for
   the degree field. §4.1 forgets order after truncating.
 * §3.1 gives the probability law of the BGW tree for any offspring probability
@@ -656,11 +714,32 @@ realizable as limits of finite graphs.
   Both the supplier and Tau Ceti start the process at one and use the same kernel
   of convolution powers.
 
+### From MarkovBranchingTrees
+
+* §1.1 gives `trunc` and identifies `forgetPlane` with taking the unordered
+  shape of an ordered representative via `ButcherTree.mk`. It commutes with
+  truncation. Use this for finite balls in §§4.1–4.2.
+* §5.1 gives the closed subspace of `Coherent` sequences in the product of
+  discrete shapes. By `planeBall_quotient` the map from plane trees to these
+  sequences is continuous and onto. Use it for the comparison in §4.1
+  and for the images of the plane laws in §4.2.
+
+### From RungeKuttaOrderTheoryAndBSeries
+
+* §2.2 gives `ButcherTree.symmetry_mul_orderingCount`. On the finite
+  `TauCeti.ButcherTree` of §4.2 the symmetry factor times the number of ordered
+  representatives is the ordered weight. Use the theorem on this carrier.
+  In the supplier's prototype the ordered trees and their quotient are local
+  types. Recursing on nodes in both directions identifies the ordered trees,
+  preserves sibling swaps and hence identifies the quotients and the fibres
+  of `mk`. The two weight recursions agree under this identification.
+
 ### From BranchingProcessesAndRandomGraphs
 
-* Use the component conventions of §2.1 and Layer 4, with size the cardinality of
-  the component support and maximum zero on the empty graph. For $c>1$ and
-  $\zeta>0$ satisfying $1-\zeta=e^{-c\zeta}$, §4.1 gives for each $1/2<\alpha<1$
+* Use Conventions (Random graphs) for `componentSize` and `maxComponentSize`,
+  with size the cardinality of the component support and maximum zero on the
+  empty graph. For $c>1$ and $\zeta>0$ satisfying $1-\zeta=e^{-c\zeta}$,
+  §4.1 gives for each $1/2<\alpha<1$
   some $\delta>0$ such that the probability of absolute deviation at least
   $n^\alpha$ from $\zeta n$ is $O(n^{-\delta})$. Use it at the clipped parameter
   `edgeProb c n` in §5.3.
@@ -683,4 +762,5 @@ realizable as limits of finite graphs.
   version 3, §2.3.
 * [J] S. Janson, [*Simply generated trees, conditioned Galton–Watson trees, random
   allocations and condensation*](https://doi.org/10.1214/11-PS188),
-  Probability Surveys 9 (2012), 103–252, Example 10.2.
+  Probability Surveys 9 (2012), 103–252, Example 10.2,
+  [pp. 130–131](https://emis.de/ft/46862#page=28).

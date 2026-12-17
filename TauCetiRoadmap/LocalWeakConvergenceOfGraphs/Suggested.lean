@@ -1,19 +1,27 @@
-import Mathlib
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Combinatorics.SimpleGraph.Metric
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Probability.ConditionalProbability
+import Mathlib.Probability.UniformOn
+import TauCeti.Combinatorics.ButcherTree.Basic
 import TauCeti.Combinatorics.Tree.LocallyFinite
 import TauCeti.Probability.Combinatorics.BinomialRandomGraph.Basic
 import TauCeti.Probability.GaltonWatson.Extinction
 import TauCeti.Probability.Distributions.Poisson.Basic
 import TauCetiRoadmap.BienaymeGaltonWatsonTrees.Suggested
 import TauCetiRoadmap.BranchingProcessesAndRandomGraphs.Suggested
+import TauCetiRoadmap.MarkovBranchingTrees.Suggested
 
 /-!
 # Local weak convergence of graphs
 
 **This file is not the roadmap.** The specification is in `README.md`. These are suggested
 definitions and theorem statements for the main targets. The proofs of the targets are `sorry`.
-The two roadmap imports supply the tree laws, component sizes and clipped edge parameter.
-Their tree carrier is definitionally equal to the pinned `TauCeti.LocallyFiniteTree`.
-No supplier theorem is used to define data.
+The roadmap imports keep the interfaces shared with their suppliers. We use `bgwLaw` and
+`kestenLaw` on the pinned `TauCeti.LocallyFiniteTree`, `componentSize`, `maxComponentSize`
+and `edgeProb` for the giant, and `Coherent` and `planeBall` for the comparison with
+unordered trees. The last two use `TauCeti.ButcherTree` with the supplier's discrete
+topology. No supplier theorem is used to define data.
 -/
 
 noncomputable section
@@ -30,7 +38,8 @@ namespace TauCetiRoadmap.LocalWeakConvergenceOfGraphs
 /-- 1.1. A labelled finite graph with a root and a possible additional vertex mark. -/
 abbrev Piece := Σ n : ℕ, SimpleGraph (Fin n) × Fin n × Option (Fin n)
 
-/-- 1.1. Any fixed injection suffices. -/
+/-- 1.1. Any fixed injection suffices. The codes depend on it, but equality of
+observations and the resulting convergence criteria are independent of it. -/
 def number : Piece → ℕ := (exists_injective_nat Piece).choose
 
 /-- 1.1. Labelled presentations of the whole induced ball. An invisible mark is absent. -/
@@ -264,6 +273,38 @@ theorem ball_addressGraph (T : TauCeti.LocallyFiniteTree) (r : ℕ) :
 theorem continuous_forgetOrder : Continuous forgetOrder := by
   sorry
 
+/-- 4.1. Classes whose root component is a tree. Other components are immaterial. -/
+def treeClasses : Set Rooted :=
+  {x | ∃ M : Model, M.toRooted = x ∧
+    (M.G.induce (M.G.connectedComponentMk M.root).supp).IsTree}
+
+open MarkovBranchingTrees (Coherent planeBall)
+
+open scoped MarkovBranchingTrees in
+/-- 4.1. The comparison sends every projected plane tree to its unordered balls. -/
+theorem treeClasses_homeomorph :
+    ∃ e : ↥treeClasses ≃ₜ {b : ℕ → TauCeti.ButcherTree // Coherent b},
+      ∀ T : TauCeti.LocallyFiniteTree, ∃ h : forgetOrder T ∈ treeClasses,
+        (e ⟨forgetOrder T, h⟩).val = fun r ↦ planeBall r T := by
+  sorry
+
+open scoped MarkovBranchingTrees in
+/-- 4.1. Check that the comparison and the supplier's surjectivity give every tree class. -/
+theorem treeClasses_eq_range : treeClasses = Set.range forgetOrder := by
+  obtain ⟨e, he⟩ := treeClasses_homeomorph
+  ext x
+  constructor
+  · intro hx
+    have hb := (e ⟨x, hx⟩).property
+    change (e ⟨x, hx⟩).val ∈ {b | Coherent b} at hb
+    rw [← MarkovBranchingTrees.planeBall_quotient.2] at hb
+    obtain ⟨T, hT⟩ := hb
+    obtain ⟨h, heT⟩ := he T
+    have hEq : e ⟨forgetOrder T, h⟩ = e ⟨x, hx⟩ := Subtype.ext (heT.trans hT)
+    exact ⟨T, congrArg Subtype.val (e.injective hEq)⟩
+  · rintro ⟨T, rfl⟩
+    exact (he T).choose
+
 /-- 4.2. Tree shapes that can be observed up to radius r. -/
 structure Pattern (r : ℕ) where
   /-- Number of vertices. -/
@@ -292,6 +333,13 @@ def symmetries : ℕ := Nat.card {e : T.H ≃g T.H // e T.x = T.x}
 
 /-- 4.2. Event of observing this pattern. -/
 def event : Set Rooted := cylinder r (traceAt T.H T.x none r)
+
+/-- 4.2. The unordered ball representing a labelled pattern has exactly its rooted
+automorphism count as symmetry factor. -/
+theorem existsUnique_shape :
+    ∃! t : TauCeti.ButcherTree, t.order = T.k ∧ t.symmetry = T.symmetries ∧
+      ∀ U : TauCeti.LocallyFiniteTree, forgetOrder U ∈ T.event ↔ planeBall r U = t := by
+  sorry
 
 /-- 4.2. Observation at one specified label. -/
 def occurs {n : ℕ} (v : Fin n) : Set (SimpleGraph (Fin n)) :=
