@@ -814,6 +814,92 @@ class CheckFingerprintChangesTest(unittest.TestCase):
                     self.assertEqual((before[goal][:2], after[goal][:2]), ((7, end), (7, end)))
                     self.assertEqual((7, before[goal][2], after[goal][2]), asked)
 
+    def rename_beside(self, before: list[str], after: list[str]) -> None:
+        """Alpha's paragraphs `before` become `after`, labels whose keys are all `Alpha.A` (`one_key`), and a goal's
+        root follows `Aα`, renamed `Aβ` and edited: the check asks for the transition the goal's list carries."""
+        def text(labels: list[str]) -> str:
+            ordinal = {"A": "first", "Aα": "second", "Aβ": "second", "Aγ": "third", "Aδ": "third"}
+            return "# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n" + "".join(
+                f"\n**{a}. Result {a}.**\n\nProve the {ordinal[a]} bound over "
+                f"{'every commutative ring' if a == 'Aβ' else 'a field'}.\n" for a in labels)
+        self.write("Alpha", text(before))
+        self.goal("Named", 'roadmap = "Alpha"\nsections = ["Aα"]')
+        self.commit()
+        then = self.carried("Alpha.A")["Named"]
+        self.write("Alpha", text(after))
+        self.goal("Named", 'roadmap = "Alpha"\nsections = ["Aβ"]')
+        now = self.carried("Alpha.A")["Named"]
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn((now[0], "Alpha.A", then[2], now[2]), self.asked(output))
+        self.assertNotIn("ERROR", output)
+        if len(after) > 2:
+            others = ", ".join(str(n) for n in sorted({7, 11, 15} - {now[0]}))
+            self.assertIn(f"; lines {others} have the key too", output)
+        self.record_each(output)
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+
+    def test_one_key_rename_beside_sibling(self) -> None:
+        # a line whose label is renamed within its key (`Aα` to `Aβ`) is compared with each line of the key that no
+        # id pairs, so it is asked for when another line of the key is added, removed or renamed in the same change:
+        # each line left before is compared with each line left after
+        for before, after in ((["A", "Aα"], ["Aβ"]), (["Aα"], ["A", "Aβ"]), (["A", "Aα"], ["A", "Aβ", "Aγ"]),
+                              (["A", "Aα", "Aγ"], ["A", "Aβ"]), (["A", "Aα", "Aγ"], ["A", "Aβ", "Aδ"]),
+                              (["A", "Aα"], ["A", "Aβ"])):
+            with self.subTest(before=before, after=after):
+                self.setUp()
+                self.rename_beside(before, after)
+
+    def test_root_moves_within_key(self) -> None:
+        # `**A.**` and `**Aα.**` are both `Alpha.A`: a goal file the change edits so that it publishes the key from
+        # the other line moves what its list records for the item to another section, and the check refuses it,
+        # whether or not the README changes too, and while it lasts no entry passes it
+        text = ("# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n**A. Result A.**\n\n"
+                "Prove the first bound over a field.\n\n**Aα. Result Aα.**\n\nProve the second bound over a field.\n")
+        moves = (("README unchanged", "Aα", "A", text, 7, 11), ("README unchanged", "A", "Aα", text, 11, 7),
+                 ("A edited", "Aα", "A", text.replace("first bound over a field", "first bound over any ring"), 7, 11),
+                 ("Aα removed", "Aα", "A", text.split("\n**Aα.")[0], 7, 11))
+        for case, was, now, new, line, earlier in moves:
+            with self.subTest(case, was=was, now=now):
+                self.setUp()
+                self.write("Alpha", text)
+                self.goal("Named", f'roadmap = "Alpha"\nsections = ["{was}"]')
+                self.commit()
+                self.write("Alpha", new)
+                self.goal("Named", f'roadmap = "Alpha"\nsections = ["{now}"]')
+                code, output = self.run_check()
+                self.assertEqual(code, 1, output)
+                self.assertIn(f"ERROR: goals/Named.toml: `Alpha.A` is TauCetiRoadmap/Alpha/README.md:{line} here and "
+                              f"was line {earlier} at HEAD", output)
+                self.assertIn("; 1 item that a goal moves to another line of its key.", output)
+                self.record_each(output)
+                code, output = self.run_check()
+                self.assertEqual(code, 1, output)
+                self.assertIn("ERROR: goals/Named.toml: `Alpha.A`", output)
+        # not a move: the root kept while the lines change places; a root moved to a line of another key; a goal file
+        # edited elsewhere; a new goal; and the line the goal moves to given a label of a key of its own
+        swapped = text.replace("**A. Result A.**", "**X.**").replace("**Aα. Result Aα.**", "**A. Result A.**") \
+            .replace("**X.**", "**Aα. Result Aα.**")
+        for was, now, new, description in (("Aα", "Aα", swapped, "Named"), ("Aα", "1.1", text, "Named"),
+                                           ("Aα", "Aα", text, "Edited"), (None, "A", text, "Named"),
+                                           ("Aα", "B", text.replace("**A. Result A.**", "**B. Result B.**"), "Named")):
+            with self.subTest(was=was, now=now, description=description):
+                self.setUp()
+                self.write("Alpha", text)
+                if was is not None:
+                    self.goal("Named", f'roadmap = "Alpha"\nsections = ["{was}"]')
+                self.commit()
+                self.write("Alpha", new)
+                path = self.goal("Named", f'roadmap = "Alpha"\nsections = ["{now}"]')
+                path.write_text(path.read_text(encoding="utf-8").replace('"Named."', f'"{description}."'),
+                                encoding="utf-8")
+                code, output = self.run_check()
+                self.assertNotIn("ERROR", output)
+                self.record_each(output)
+                code, output = self.run_check()
+                self.assertEqual(code, 0, output)
+
     def test_not_a_goal(self) -> None:
         self.record("")
         self.assertEqual(cf.gg.goal_paths(self.root), [])

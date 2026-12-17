@@ -348,6 +348,16 @@ ambiguous), so the check compares each of them with the line the same id reaches
 change, and a change to either is a transition of its own: two `[[section]]` entries with one key
 and different fingerprints. A word of no section's shape that the README writes as such a key
 (`Aα` beside `A`) counts for this as a goal's root would read it, whether or not anything names it.
+A line whose label is renamed within its key (`Aα` to `Aβ`) is compared with each line of the key
+that no id pairs with it.
+
+A goal that comes to publish a key from the other of its lines, its root moved from `Aα` to `A`,
+publishes another section under the same key, and its list would keep the mark it recorded for the
+key: the check fails on a goal file the change edits so, and names the item and both lines. Keep the
+root on the line it named, or give the line it now names a label of a key no other line has, which
+makes it a new item. A citation among the goal's items that comes to name the other line
+(`Alpha §Aα1` for `Alpha §A1`) moves the item in the same way, and the check does not see it: such
+an item is new too, and its mark must be reset by hand.
 
 A section that is new needs no entry. A section the change removes, or whose id a renumbering takes
 away, needs none either; `check_sections.py` reports the READMEs that still cite its id. A title is

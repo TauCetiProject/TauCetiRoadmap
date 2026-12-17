@@ -42,8 +42,10 @@ names by any other id (`**aux. Auxiliary bound.**` as `Alpha §aux`) at REV or h
 An item's text is also its section's, so an edit to it changes both. A slug keeps only some characters,
 so two lines can have one key (`**A.**` and `**Aα.**` are both `A`; `### 1.1` and `- Bound (§1.1): ...`
 both `1.1`), and a goal publishes whichever its id reaches: each is compared with the line the same id
-reaches at REV (`paired_lines`), and each that changes is a transition of its own, which an entry
-classifies by key, from_fp and to_fp together. A unit whose id is
+reaches at REV, or else with each line of the key that no id pairs (`paired_lines`), and each that changes
+is a transition of its own, which an entry classifies by key, from_fp and to_fp together. A goal file the
+change edits so that it publishes such a key from another line than at REV fails the check
+(`moved_items`): its list would carry the item's mark to another section. A unit whose id is
 at both and whose fingerprint differs must be classified, by an entry of any record file; one only at
 REV (removed, which `check_sections.py` reports to the READMEs that cite it) or only here (new) needs
 nothing, and an id whose title changed beyond editing is classified like any other, its line saying
@@ -113,7 +115,9 @@ def paired_lines(before: dict, after: dict) -> list[tuple[tuple, tuple]]:
     """The (then, now) pairs of the lines that one key is given at two commits (`gen_goals.assignable_titles`:
     line -> (unit, title, ids)) that a list can carry from one to the other: the one line at each, else the
     lines that one id reaches at both (a goal names a line by an id, so the line it publishes under the key
-    follows that id), and then a line left at each, if one."""
+    follows that id), and then each line left at the first with each line left at the second: a goal whose
+    root follows a renamed line (`Aα` to `Aβ`) while another line of the key is added, removed or renamed
+    may carry any of them to any, and a pair of unrelated lines costs an entry where none is silent."""
     if len(before) == 1 and len(after) == 1:
         return [(next(iter(before.values())), next(iter(after.values())))]
     out, left, rest = [], dict(after), []
@@ -123,8 +127,7 @@ def paired_lines(before: dict, after: dict) -> list[tuple[tuple, tuple]]:
             rest.append(then)
         else:
             out.append((then, left.pop(match)))
-    if len(rest) == 1 and len(left) == 1:
-        out.append((rest[0], next(iter(left.values()))))
+    out += [(then, now) for then in rest for _n, now in sorted(left.items())]
     return out
 
 
@@ -158,6 +161,48 @@ def fingerprint_changes(old: gg.GoalTree, new: gg.GoalTree) -> list[Change]:
                                                             new.fingerprint.parts(nu)) if a != b)
                 out.append(dataclasses.replace(c, parts=parts, reassigned=None if gg.similar_titles(otitle, ntitle)
                                                else f"“{otitle}” → “{ntitle}”"))
+    return out
+
+
+def moved_items(old: gg.GoalTree, new: gg.GoalTree, base: str) -> list[str]:
+    """For each goal file at both commits that the change edits, each item it publishes under one key from
+    one line at `base` and from another here, not that line carried across (`paired_lines`; the same line
+    when the README is unchanged): two lines have the key (`**A.**` and `**Aα.**`), and a root moved from
+    one to the other (`Aα` to `A`) carries what the list records for the key, its mark, to another
+    section, though no fingerprint the check compares changes. Nothing is read for a change that edits no
+    goal file; a goal that does not resolve is `gen_goals.py --validate`'s to report."""
+    then = {p.name: p for p in gg.goal_paths(old.root)}
+    paired, _removed = gg.paired_roadmaps(old, new)
+    out, inventory = [], {}
+    for path in gg.goal_paths(new.root):
+        was = then.get(path.name)
+        if was is None or was.read_bytes() == path.read_bytes():
+            continue
+        try:
+            before, after = gg.GoalFile(old, was).closure, gg.GoalFile(new, path).closure
+        except (gg.GoalError, SystemExit):
+            continue
+        earlier = {slug: u for u, slug in before.slug.items()}
+        for nu, slug in sorted(after.slug.items(), key=lambda kv: kv[1]):
+            ou, rm = earlier.get(slug), nu.roadmap
+            if ou is None or rm.completed or paired.get(rm) is not ou.roadmap:
+                continue
+            o = ou.roadmap
+            if gg.fp_files(old, o) == gg.fp_files(new, rm):
+                if ou.line == nu.line:
+                    continue
+            else:
+                if rm not in inventory:
+                    named = gg.named_ids(old, [o])[o] | gg.named_ids(new, [rm])[rm]
+                    inventory[rm] = gg.assignable_titles(o, named), gg.assignable_titles(rm, named)
+                key = slug[len(new.id_of[rm]) + 1:]
+                if (ou.line, nu.line) in {(a[0].line, b[0].line) for a, b in paired_lines(
+                        inventory[rm][0].get(key, {}), inventory[rm][1].get(key, {}))}:
+                    continue
+            out.append(f"{gg.GOAL_DIR}/{path.name}: `{slug}` is {rm.rel}/README.md:{nu.line} here and was line "
+                       f"{ou.line} at {base}, another line with that key, so the list would carry what it records "
+                       "for the item, its mark, to another section. Keep the goal on the line it published, or give "
+                       "the line it now publishes a label whose key no other line has")
     return out
 
 
@@ -328,13 +373,15 @@ def against(base: str) -> int:
         old_root = pathlib.Path(tmp)
         gg.checkout_at(ROOT, base, old_root, lists=True)
         had, _then, _p = read_records(old_root)
-        changes = fingerprint_changes(gg.GoalTree(old_root, strict=False), gg.GoalTree(ROOT, strict=False))
+        old, new = gg.GoalTree(old_root, strict=False), gg.GoalTree(ROOT, strict=False)
+        changes = fingerprint_changes(old, new)
+        moved = moved_items(old, new, base)
     for where, data in sorted(had.items()):
         if raw.get(where) != data:
             problems.append(f"{where}: the change {'edits' if where in raw else 'removes'} a record file {base} "
                             "has; a record file is never changed once it has landed")
     if problems:
-        for p in problems:
+        for p in problems + moved:
             print(f"ERROR: {p}")
         print(f"\ncheck_fingerprint_changes: {len(changes)} sections change fingerprint against {base}; "
               f"none is read as classified until the record files are fixed.")
@@ -350,10 +397,11 @@ def against(base: str) -> int:
         shown[c.rid] += 1
         print(f"UNCLASSIFIED: {c.readme}:{c.line}: {c.key}: fp {c.from_fp} → {c.to_fp} ({', '.join(c.parts)})"
               + (f"; the id now names another section, {c.reassigned}" if c.reassigned else "")
-              + (f"; line {', '.join(map(str, c.shared))} has the key too" if c.shared else ""))
+              + (f"; line{'s' if len(c.shared) > 1 else ''} {', '.join(map(str, c.shared))} "
+                 f"ha{'ve' if len(c.shared) > 1 else 's'} the key too" if c.shared else ""))
     for rid, n in sorted(hidden.items()):
         print(f"UNCLASSIFIED: … and {n} more section{'' if n == 1 else 's'} of {rid}")
-    for p in problems:
+    for p in problems + moved:
         print(f"ERROR: {p}")
     if unclassified:
         print("\n".join(suggestions(unclassified)))
@@ -362,8 +410,10 @@ def against(base: str) -> int:
     print(f"\ncheck_fingerprint_changes: {len(changes)} section{'' if len(changes) == 1 else 's'} of {roadmaps} "
           f"roadmap{'' if roadmaps == 1 else 's'} change fingerprint against {base}: {counts['editorial']} editorial, "
           f"{counts['strengthened']} strengthened, {len(unclassified)} unclassified; "
-          f"{len(problems)} problem{'' if len(problems) == 1 else 's'} with the record files.")
-    return 1 if unclassified or problems else 0
+          f"{len(problems)} problem{'' if len(problems) == 1 else 's'} with the record files"
+          + (f"; {len(moved)} item{'' if len(moved) == 1 else 's'} that a goal moves to another line of "
+             f"{'its' if len(moved) == 1 else 'their'} key" if moved else "") + ".")
+    return 1 if unclassified or problems or moved else 0
 
 
 def main(argv: list[str]) -> int:

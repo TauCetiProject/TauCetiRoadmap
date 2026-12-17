@@ -256,7 +256,8 @@ An edit to such an item changes its section's fingerprint too, and both are
 listed. A key that two lines of a README have (`**A.**` and `**Aα.**`,
 `### 1.1` and `- Bound (§1.1): ...`) names each, as `gen_goals.py
 --material` says when it calls the key ambiguous: each line is compared
-with the line the same id reaches at `REV` (`paired_lines`), and each that
+with the line the same id reaches at `REV`, or else with each line of the key
+that no id pairs (`paired_lines`), and each that
 changes is a transition of its own. A unit whose id is at both commits and whose
 fingerprint differs is classified by an entry of any of those files: a
 `[[section]]` entry with its
@@ -272,7 +273,10 @@ is `"editorial or strengthened"`, which the check refuses, so an entry
 pasted unedited classifies nothing. It fails as well on a malformed entry,
 a file `REV` has that the change edits or removes, an entry of a file the
 change adds that classifies nothing in it, a section classified both ways,
-and a file in the directory other than `NAME.toml` and its `README.md`.
+a file in the directory other than `NAME.toml` and its `README.md`, and a
+goal file the change edits so that it publishes an item from another line
+of the item's key than at `REV` (`moved_items`: a root moved from `Aα` to
+`A`), which would carry the item's mark to another section.
 
 The `sections` job of [`goals.yml`](../workflows/goals.yml) runs it with
 `--base HEAD^1` on GitHub's merge of each pull request that touches a
