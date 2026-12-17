@@ -6,8 +6,8 @@ the line has two, the planar grid has one, and the regular tree of degree three 
 many. For a finitely generated group the number of ends of a Cayley graph does not depend on the
 finite generating family, and it is one of the first invariants that tell groups apart up to
 quasi-isometry. This roadmap builds the number of ends of a locally finite graph and of a
-finitely generated group, and proves the classical theorems about it. It follows Office Hour 10 of
-*Office Hours with a Geometric Group Theorist*.
+finitely generated group, and proves the classical theorems about it. Its main source is Office
+Hour 10 of *Office Hours with a Geometric Group Theorist*.
 
 The headline theorems are these.
 
