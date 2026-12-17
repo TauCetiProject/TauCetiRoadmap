@@ -275,6 +275,39 @@ parameters zero recover the original biproduct. This is the stated
 two-generator abelian-group example, not classification over an arbitrary
 odd-order ambient group.
 
+### 4.2 No associative coinvariants for the linked quantum plane
+
+In §4.1 take r>2, a₁=a₂=1 and a≠0. Prove that **every** H-bilinear
+coalgebra retraction π of σ has nonassociative coinvariant multiplication.
+This is not merely a calculation for the PBW projection. Use the PBW
+independence of x₁,x₂ and the fact q²≠1 throughout.
+
+For any such π, H-bilinearity gives π(x₁^nx₂^m)=0 when n≠m and
+0≤n,m<r. The coproduct then gives
+π(x₁x₂)=β(g₁g₂−1) for some β∈k, using the classification of skew
+primitives in a group algebra. Set g=g₁g₂. Construct τ from §1.2 and
+prove τ(σ(h)x_i)=χ_i(h)x_i, τ(σ(h))=ε_H(h)1_R, and
+x₁⋅_R x₂=x₁x₂−β(g−1).
+
+Associativity on (x₁,x₂,x₂) forces
+−β(q⁻²−1)x₂=0, hence β=0. Associativity on (x₂,x₁,x₁) then forces
+a(1−q²)x₁=0, a contradiction. Give both actual differences of the
+two parenthesized products. In the second calculation use
+x₂x₁=q x₁x₂+a(1−g) and τ((1−g)x₁)=(1−q²)x₁.
+The source switches to a(g−1) in one intermediate line and prints the
+opposite final coefficient; these sign slips leave the contradiction
+valid but must not be copied into the equations.
+
+Source: §2, `ex: qlp`, `ndifferentfromm` and the full example proof.
+
+*Needs:* §§1.2, 4.1; Mathlib group algebra bases and primitive roots.
+
+**Checks.** r=2 does not satisfy q²≠1, and a=0 does not give the
+contradiction. Do not infer that every nontrivial cocycle forces
+nonassociativity: §1.3 allows cocycles whose images act trivially.
+The cocycle equivalence of finite comodules in §4.1 still applies to this
+nonassociative coinvariant presentation.
+
 ## Implementation interfaces
 
 `Suggested.lean` gives the splitting datum and bilinear/balanced predicates
