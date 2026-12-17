@@ -282,7 +282,7 @@ def doubleLayerPotential (σ : Measure (Ambient E)) (ν : Ambient E → Ambient 
     (φ : Ambient E → ℝ) (x : Ambient E) : ℝ :=
   ∫ y, doubleLayerKernel ν x y * φ y ∂σ
 
-/-- The adjoint boundary operator `K' φ x = ∫ ∂Φ(x, y)/∂ν(x) φ y dσ(y)` (README 2.4). -/
+/-- The adjoint boundary operator `K' φ x = ∫ ∂Φ(x, y)/∂ν(x) φ y dσ(y)` (README 2.2). -/
 def adjointDoubleLayer (σ : Measure (Ambient E)) (ν : Ambient E → Ambient E)
     (φ : Ambient E → ℝ) (x : Ambient E) : ℝ :=
   ∫ y, doubleLayerKernel ν y x * φ y ∂σ
@@ -412,6 +412,135 @@ theorem exists_boundaryOperators (hΩ : IsC2Domain Ω) (hb : Bornology.IsBounded
           (fun x y ↦ doubleLayerKernel (outerUnitNormal Ω) y x) B ∧
         IsCompactOperator A ∧ IsCompactOperator B ∧
         ∀ φ ψ, ∫ x, A φ x * ψ x ∂surfaceMeasure Ω = ∫ x, φ x * B ψ x ∂surfaceMeasure Ω := by
+  sorry
+
+/-- **The surface estimate** (README 2.5): for `0 < α ≤ d`, with `d = finrank ℝ E` the dimension
+of the boundary, the integral of `|x - y| ^ (α - d)` over the boundary points within distance `r`
+of any point `x` is at most `C r ^ α`. -/
+theorem lintegral_rpow_le_of_isC2Domain (hΩ : IsC2Domain Ω) (hb : Bornology.IsBounded Ω)
+    (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2) {α : ℝ} (hα : 0 < α)
+    (hαd : α ≤ finrank ℝ E) :
+    ∃ C : ℝ, ∀ (x : Ambient E) (r : ℝ), 0 < r →
+      ∫⁻ y in Metric.ball x r, ENNReal.ofReal (‖x - y‖ ^ (α - finrank ℝ E)) ∂boundaryMeasure Ω ≤
+        ENNReal.ofReal (C * r ^ α) := by
+  sorry
+
+/-- **Green's representation** (README 2.5; Kress, Chapter 6): a function harmonic in `Ω`,
+continuous on its closure, whose normal derivative along the inner normals converges uniformly to
+`g` is `S g - D u` in `Ω`, and `S g - D u` vanishes outside the closure. -/
+theorem eq_singleLayerPotential_sub_doubleLayerPotential (hΩ : IsC2Domain Ω)
+    (hb : Bornology.IsBounded Ω) (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2)
+    [CompactSpace (frontier Ω)] {u : Ambient E → ℝ} (hu : InnerProductSpace.HarmonicOnNhd u Ω)
+    (huc : ContinuousOn u (closure Ω)) (g : C(frontier Ω, ℝ))
+    (hg : TendstoUniformly (fun (h : ℝ) (x : frontier Ω) ↦
+      ⟪outerUnitNormal Ω x, gradient u (x - h • outerUnitNormal Ω x)⟫) g (𝓝[>] 0)) :
+    (∀ x ∈ Ω, u x = singleLayerPotential (boundaryMeasure Ω) (extendBoundary g) x -
+      doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) u x) ∧
+      ∀ x ∉ closure Ω, singleLayerPotential (boundaryMeasure Ω) (extendBoundary g) x -
+        doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) u x = 0 := by
+  sorry
+
+/-- **Uniform jump of the double layer** (README 2.5; Kress, Theorem 6.18), with the continuous
+extensions of its restrictions to both closed sides. -/
+theorem tendstoUniformly_doubleLayerPotential (hΩ : IsC2Domain Ω) (hb : Bornology.IsBounded Ω)
+    (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2) [CompactSpace (frontier Ω)]
+    (φ : C(frontier Ω, ℝ)) :
+    TendstoUniformly (fun (h : ℝ) (x : frontier Ω) ↦ doubleLayerPotential (boundaryMeasure Ω)
+        (outerUnitNormal Ω) (extendBoundary φ) (x - h • outerUnitNormal Ω x))
+      (fun x ↦ doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ) x -
+        φ x / 2) (𝓝[>] 0) ∧
+      TendstoUniformly (fun (h : ℝ) (x : frontier Ω) ↦ doubleLayerPotential (boundaryMeasure Ω)
+          (outerUnitNormal Ω) (extendBoundary φ) (x + h • outerUnitNormal Ω x))
+        (fun x ↦ doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ)
+          x + φ x / 2) (𝓝[>] 0) ∧
+      (∃ G : Ambient E → ℝ, ContinuousOn G (closure Ω) ∧
+        EqOn G (doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ))
+          Ω) ∧
+      ∃ G : Ambient E → ℝ, ContinuousOn G (closure (closure Ω)ᶜ) ∧
+        EqOn G (doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ))
+          (closure Ω)ᶜ := by
+  sorry
+
+/-- **Uniform jump of the normal derivative of the single layer** (README 2.5; Kress,
+Theorem 6.19). -/
+theorem tendstoUniformly_normalDerivative_singleLayerPotential (hΩ : IsC2Domain Ω)
+    (hb : Bornology.IsBounded Ω) (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2)
+    [CompactSpace (frontier Ω)] (φ : C(frontier Ω, ℝ)) :
+    TendstoUniformly (fun (h : ℝ) (x : frontier Ω) ↦ ⟪outerUnitNormal Ω x,
+        gradient (singleLayerPotential (boundaryMeasure Ω) (extendBoundary φ))
+          (x - h • outerUnitNormal Ω x)⟫)
+      (fun x ↦ adjointDoubleLayer (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ) x +
+        φ x / 2) (𝓝[>] 0) ∧
+      TendstoUniformly (fun (h : ℝ) (x : frontier Ω) ↦ ⟪outerUnitNormal Ω x,
+          gradient (singleLayerPotential (boundaryMeasure Ω) (extendBoundary φ))
+            (x + h • outerUnitNormal Ω x)⟫)
+        (fun x ↦ adjointDoubleLayer (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ) x -
+          φ x / 2) (𝓝[>] 0) := by
+  sorry
+
+/-- **The normal derivative of the double layer has no jump**, uniformly (README 2.5; Kress,
+Theorem 6.20). -/
+theorem tendstoUniformly_normalDerivative_doubleLayerPotential_sub (hΩ : IsC2Domain Ω)
+    (hb : Bornology.IsBounded Ω) (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2)
+    [CompactSpace (frontier Ω)] (φ : C(frontier Ω, ℝ)) :
+    TendstoUniformly (fun (h : ℝ) (x : frontier Ω) ↦ ⟪outerUnitNormal Ω x,
+        gradient (doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary φ))
+            (x + h • outerUnitNormal Ω x) -
+          gradient (doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω)
+            (extendBoundary φ)) (x - h • outerUnitNormal Ω x)⟫) 0 (𝓝[>] 0) := by
+  sorry
+
+/-- `f` is the restriction to `s` of a `C¹` function whose derivative is `α`-Hölder on `s`: the
+class `C^{1,α}` of a boundary function (README 2.6). -/
+def IsC1HolderOn (s : Set (Ambient E)) (α : ℝ≥0) (f : Ambient E → ℝ) : Prop :=
+  ∃ F : Ambient E → ℝ, ContDiff ℝ 1 F ∧ (∃ C : ℝ≥0, HolderOnWith C α (fderiv ℝ F) s) ∧ EqOn F f s
+
+/-- **Hölder continuity of the single layer** (README 2.6; Colton–Kress, Chapter 2): for a
+continuous density the single layer is `α`-Hölder on the boundary. -/
+theorem exists_holderWith_singleLayerPotential (hΩ : IsC2Domain Ω) (hb : Bornology.IsBounded Ω)
+    (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2) [CompactSpace (frontier Ω)] {α : ℝ≥0}
+    (hα : 0 < α) (hα1 : α < 1) (φ : C(frontier Ω, ℝ)) :
+    ∃ C : ℝ≥0, HolderWith C α (fun x : frontier Ω ↦
+      singleLayerPotential (boundaryMeasure Ω) (extendBoundary φ) x) := by
+  sorry
+
+/-- **`C^{1,α}` regularity of the single layer** (README 2.6; Colton–Kress, Chapter 2; Kress,
+Chapter 7): for an `α`-Hölder density. -/
+theorem isC1Holder_singleLayerPotential (hΩ : IsC2Domain Ω) (hb : Bornology.IsBounded Ω)
+    (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2) [CompactSpace (frontier Ω)] {α : ℝ≥0}
+    (hα : 0 < α) (hα1 : α < 1) (φ : C(frontier Ω, ℝ)) (hφ : ∃ C : ℝ≥0, HolderWith C α φ) :
+    IsC1HolderOn (frontier Ω) α (singleLayerPotential (boundaryMeasure Ω) (extendBoundary φ)) := by
+  sorry
+
+/-- **The hypersingular operator `T`** (README 2.6): for a `C^{1,α}`
+density the normal derivatives of `D φ` converge uniformly from both sides to one `α`-Hölder
+limit. This `T` is minus the hypersingular operator of README 4.2 and 5.1. -/
+theorem tendstoUniformly_normalDerivative_doubleLayerPotential_of_isC1HolderOn (hΩ : IsC2Domain Ω)
+    (hb : Bornology.IsBounded Ω) (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2)
+    [CompactSpace (frontier Ω)] {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {φ : Ambient E → ℝ}
+    (hφ : IsC1HolderOn (frontier Ω) α φ) :
+    ∃ T : frontier Ω → ℝ, (∃ C : ℝ≥0, HolderWith C α T) ∧
+      TendstoUniformly (fun (h : ℝ) (x : frontier Ω) ↦ ⟪outerUnitNormal Ω x,
+        gradient (doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) φ)
+          (x - h • outerUnitNormal Ω x)⟫) T (𝓝[>] 0) ∧
+      TendstoUniformly (fun (h : ℝ) (x : frontier Ω) ↦ ⟪outerUnitNormal Ω x,
+        gradient (doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) φ)
+          (x + h • outerUnitNormal Ω x)⟫) T (𝓝[>] 0) := by
+  sorry
+
+/-- **Calderón's identity** (README 2.6): `T S χ = K' K' χ - χ / 4` for an `α`-Hölder density
+`χ`, with `T S χ` the normal limit of the double layer of `S χ`. -/
+theorem normalDerivative_doubleLayerPotential_singleLayerPotential (hΩ : IsC2Domain Ω)
+    (hb : Bornology.IsBounded Ω) (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2)
+    [CompactSpace (frontier Ω)] {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) (χ : C(frontier Ω, ℝ))
+    (hχ : ∃ C : ℝ≥0, HolderWith C α χ) (x : frontier Ω) :
+    Tendsto (fun h : ℝ ↦ ⟪outerUnitNormal Ω x,
+        gradient (doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω)
+          (singleLayerPotential (boundaryMeasure Ω) (extendBoundary χ)))
+          (x - h • outerUnitNormal Ω x)⟫) (𝓝[>] 0)
+      (𝓝 (adjointDoubleLayer (boundaryMeasure Ω) (outerUnitNormal Ω)
+        (adjointDoubleLayer (boundaryMeasure Ω) (outerUnitNormal Ω) (extendBoundary χ)) x -
+          χ x / 4)) := by
   sorry
 
 /-! ## Layer 3: the integral equations of potential theory -/
@@ -652,5 +781,8 @@ end Garding
 #check @TauCeti.eqOn_of_harmonicOnNhd_of_eqOn_frontier
 #check @TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_of_exterior_sphere
 #check @TauCeti.CircleSobolev.slobodeckijEnergy
+#check @TendstoUniformly
+#check @HolderWith
+#check @HolderOnWith
 
 end TauCetiRoadmap.BoundaryIntegralEquationsAndBoundaryElements

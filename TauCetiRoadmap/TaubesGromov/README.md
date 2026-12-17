@@ -119,7 +119,7 @@ positive target-block rescaling `(f, η) ↦ (2f, η/√2)` to SeibergWittenTheo
 `T = (−2d*, d⁺)` (Tau Ceti's `TauCeti.SeibergWitten.abelianDeformationOperator`), and construct
 its comparison with the harmonic forms and the homology orientation, in the declared target order
 `H¹`, then `H⁰ ⊕ H⁺`. This fixes the canonical homology orientation `h_can` geometrically.
-*Needs:* SeibergWittenTheory SW3.4 and SW7.1; HeegaardFloer §2.2 (determinant lines of Fredholm
+*Needs:* SeibergWittenTheory §3.4 and §7.1; HeegaardFloer §2.2 (determinant lines of Fredholm
 families); ComplexKahlerGeometry §5.1 and §5.7 (Hodge star, harmonic forms); Tau Ceti
 `TauCeti.SeibergWitten.deformationSymbol`, `TauCeti.SeibergWitten.deformationComplexStructure`,
 `TauCeti.SeibergWitten.abelianDeformationOperator`.
@@ -155,7 +155,7 @@ differ by the sign `ε_det (−1)^k`. For `b₂⁺ > 1` apply SeibergWittenTheor
 independence: at independently chosen regular wall-free data, `SW⁰_X(s_ω ⊗ E) ≠ 0` if and only if
 `SW⁰_X(s_ω ⊗ K ⊗ E⁻¹) ≠ 0`. Equality of determinant Chern classes alone does not determine the
 `Spinᶜ` lift, so the bundle and orientation maps are constructed, not inferred.
-*Needs:* §0.1; SeibergWittenTheory SW1.2, SW7.1, SW7.2 and SW8.3; FourManifolds §4.1 (`Spinᶜ`
+*Needs:* §0.1; SeibergWittenTheory §1.2, §7.1, §7.2 and §8.3; FourManifolds §4.1 (`Spinᶜ`
 lifts and twists); Tau Ceti `TauCeti.SeibergWitten.quadraticEnd_map`,
 `TauCeti.SeibergWitten.quadraticEndPolar_map_map` and `TauCeti.SeibergWitten.quadraticTwoForm`.
 
@@ -176,7 +176,7 @@ orientations between the conventions above and the chosen Seiberg–Witten suppl
 count is compared, and fix that isomorphism once, with no class-dependent unexplained sign. The
 principal comparison has `b₂⁺ > 1`; the `b₂⁺ = 1` application is the minimal product chamber of
 Layers 9–11.
-*Needs:* SeibergWittenTheory SW11.1–SW11.2 (canonical lift, twists and the dimension formula);
+*Needs:* SeibergWittenTheory §§11.1–11.2 (canonical lift, twists and the dimension formula);
 FourManifolds §4.1–§4.2 (Wu identities); CharacteristicClasses (Chern and Stiefel–Whitney
 classes); §0.1.
 
@@ -726,7 +726,7 @@ the bundle-level statements and the frame and intertwiner comparison, constructe
 projected formula is transported from another convention. For `ρ = 0` the connection `A₀`, the
 section `u₀` and the projected equations are Taubes, *SW ⇒ Gr*, §1(c)–(d), (1.12)–(1.20),
 pp. 850–851.
-*Needs:* Layer 0; SeibergWittenTheory SW1–SW3 and SW11.1–SW11.3; Tau Ceti
+*Needs:* Layer 0; SeibergWittenTheory Layers 1–3 and §§11.1–11.3; Tau Ceti
 `TauCeti.SeibergWitten.cliffordProjection`, `TauCeti.SeibergWitten.quadraticTwoForm`,
 `TauCeti.SeibergWitten.coe_quadraticTwoForm_add_of_cliffordProjection`.
 
@@ -758,7 +758,7 @@ Green's functions, and the Chern identities, including `F_(A₀)⁺`, `ρ` and t
 `F_a = (F_A − F_(A₀))/2`. For a fixed metric and `ρ = 0` the pointwise bounds are those of Taubes,
 *SW ⇒ Gr*, (1.24) with Propositions 2.1, 2.3, 2.4 and 2.8, pp. 853–860, and the `L¹` bound on the
 defect is its Lemma 2.6, p. 858.
-*Needs:* §5.1; SeibergWittenTheory SW3.2 (Weitzenböck constants) and SW5.2 (weak maximum and
+*Needs:* §5.1; SeibergWittenTheory §3.2 (Weitzenböck constants) and §5.2 (weak maximum and
 energy bounds); ComplexKahlerGeometry §5.7.
 
 ### 5.3 The Hermitian curvature theorem
@@ -831,7 +831,7 @@ stronger estimate, and prove compact-family uniformity and stability for the sma
 tolerance used later, keeping the integral line labels. For a fixed metric and `ρ = 0` the
 rescaled limits on `ℝ⁴` are Taubes, *SW ⇒ Gr*, Proposition 4.2, p. 872, and the exponential decay
 of `F_a`, `∇_a α`, `β` and `1 − |α|²` away from `α⁻¹(0)` is its Proposition 4.4, p. 875.
-*Needs:* §5.2–§5.3; SeibergWittenTheory SW5.3–SW5.4.
+*Needs:* §5.2–§5.3; SeibergWittenTheory §§5.3–5.4.
 
 ### 5.6 Quantitative low-α zero localization
 
@@ -1054,7 +1054,7 @@ on square-zero tori orthogonal to `κ` (`TauCeti.IsCanonicalCycle.mult_eq_one_of
 `SW⁰_X(s_ω ⊗ E) = 0`. Independently, positivity of admissible configurations gives that
 `not good_J(e)` implies `Gr_J(PD(e)) = 0`. This proves the point simple-type consequence from raw
 forward cycles and conjugation, before the inverse construction and the count equality.
-*Needs:* §0.2, §1.3, §6.1–§6.1c; SeibergWittenTheory SW6.1–SW6.3 and SW8.3; HeegaardFloer §4.6e
+*Needs:* §0.2, §1.3, §6.1–§6.1c; SeibergWittenTheory §§6.1–6.3 and §8.3; HeegaardFloer §4.6e
 (singular adjunction); Tau Ceti `TauCeti.IsCanonicalCycle`.
 
 **Checks.**
@@ -1097,7 +1097,7 @@ its multiplicities and point incidences, including for sequences whose invariant
 Construct the controlled homotopy and local incidence comparison that §8.2 needs for these
 cutdowns; their Chern classes alone do not give a local degree correspondence. Keep this
 constrained refinement separate from the general raw theorem.
-*Needs:* §3.2, §5.6, §6.1–§6.1c; SeibergWittenTheory SW4.5 and SW7.2.
+*Needs:* §3.2, §5.6, §6.1–§6.1c; SeibergWittenTheory §4.5 and §7.2.
 
 ### Examples
 
@@ -1152,7 +1152,7 @@ each finite `r`; construct the comparison maps and constants, and prove their qu
 equivalence under changes of bundle, tube and gauge charts. The reference derivatives, finite
 regularity budgets and parameter identifications are part of the data, and no power bound on a
 right inverse is implicit in the definition.
-*Needs:* SeibergWittenTheory SW4.1; ComplexKahlerGeometry §5.4.
+*Needs:* SeibergWittenTheory §4.1; ComplexKahlerGeometry §5.4.
 
 **Checks.**
 - In the rescaled normal coordinate `w = λy` of §4.7 a one-form `b` has plane coefficient
@@ -1193,7 +1193,7 @@ Prove that it maps the declared domain to `F_(r,s−1)`, that it is smooth, and 
 product and norm formulas. Compare this charge-one rescaled slice with SeibergWittenTheory's slice
 of determinant connections and its orientation; the target orders and scalar factors of its
 gauge-fixed curvature and Dirac rows enter every determinant comparison.
-*Needs:* §5.1, §7.1–§7.2; SeibergWittenTheory SW4.4 and SW7.1.
+*Needs:* §5.1, §7.1–§7.2; SeibergWittenTheory §4.4 and §7.1.
 
 ### 7.4 The full normal model
 
@@ -1830,7 +1830,7 @@ gap-preserving family used. Different normal labels are not assumed to connect t
 through such a family; they use the enlarged wall models and their isolation and degree
 comparison.
 *Needs:* §0.1, §1.3, §2.1, §7.35; SymplecticGeometry/CotangentLagrangian Layer 4; SeibergWittenTheory
-SW7.1; HeegaardFloer §2.2 and §4.4; AnalyticStableMaps §2.18–§2.21.
+§7.1; HeegaardFloer §2.2 and §4.4; AnalyticStableMaps §2.18–§2.21.
 
 ### 7.37 Quantitative unforced recovery
 
@@ -1865,7 +1865,7 @@ solution with `‖ρ‖_(C^ℓ_late) < η_r^rec` lands in the same union of char
 unforced sector is empty, prove emptiness nearby by the same properness argument. Shrink
 `η_r^rec` within the wall gap and the domains of the fixed sections and charts. This is a positive
 radius at fixed `r`, not a rate uniform in `r` and not a substitute for §7.37.
-*Needs:* §6.3, §7.37; SeibergWittenTheory SW5.4.
+*Needs:* §6.3, §7.37; SeibergWittenTheory §5.4.
 
 ### 7.39 The unforced finite models
 
@@ -2001,7 +2001,7 @@ theorem excludes missing solutions, and the oriented local degrees give the comp
 count. All directions are induced by curvature and section variations; no unproved Kuranishi
 perturbation is used. A selected large-`r` sequence suffices, and the prescribed ray `η_r` is not
 asserted to be regular. This regular count precedes the equality of the invariants in each branch.
-*Needs:* §6.3, §7.40–§7.42, §8.1; SeibergWittenTheory SW6.1–SW6.3 and SW7.2.
+*Needs:* §6.3, §7.40–§7.42, §8.1; SeibergWittenTheory §§6.1–6.3 and §7.2.
 
 ### 8.3 Determinant lines and the universal divisor line
 
@@ -2031,7 +2031,7 @@ codimension one on the `d`-dimensional configuration moduli, and multiple torus 
 contribute their divisor multiplicities. These are definite geometric and class statements; the
 count theorem below is limited to point insertions. The determinant sign and degree theorems fix
 the weights and the sign of the point count, and the kernel correspondence cannot replace them.
-*Needs:* Layer 0, §2.1, §7.36, §8.1–§8.2; SeibergWittenTheory SW7.1–SW7.3; HeegaardFloer §2.2;
+*Needs:* Layer 0, §2.1, §7.36, §8.1–§8.2; SeibergWittenTheory §§7.1–7.3; HeegaardFloer §2.2;
 CharacteristicClasses (Thom classes); AlgebraicTopology Layer 6 (slant and cross products).
 
 **Checks.**
@@ -2070,7 +2070,7 @@ solution, its uniqueness and the determinant normalization `+1`, matching the em
 Prove the vanishing for nonpositive area and for nontrivial torsion labels; real Chern pairings do
 not identify a torsion line with the vacuum. This theorem compares point-only invariants; it does
 not identify the full exterior invariant with insertions from `H₁` with curve insertions.
-*Needs:* §0.1–§0.3, §3.3, §6.2, §8.1–§8.3; SeibergWittenTheory SW8.
+*Needs:* §0.1–§0.3, §3.3, §6.2, §8.1–§8.3; SeibergWittenTheory Layer 8.
 
 **Checks.**
 - For `E` trivial both sides are `1`: the empty configuration on the curve side, and on the
@@ -2087,7 +2087,7 @@ symplectic families, in this `b₂⁺ > 1` scope, by applying the equality at bo
 invariance of SeibergWittenTheory SW8.3, including when exceptional configurations change. This
 corollary uses no classification of paths through exceptional degenerations and is no input to the
 point equality. Define `Gr_(X,ω)` on the comparison labels as this common endpoint value.
-*Needs:* §9.1; SeibergWittenTheory SW8.3.
+*Needs:* §9.1; SeibergWittenTheory §8.3.
 
 ### 9.3 The large-`r` chamber when `b₂⁺ = 1`
 
@@ -2104,7 +2104,7 @@ projection; so `Δ < 0` is `C₊` in this convention. The large-`r` chamber is i
 displayed calculation; no sign or scale identification with a chamber coordinate of a cited source
 is presumed, and this calculation does not replace the comparison of determinant and homology
 orientations.
-*Needs:* §5.1; SeibergWittenTheory SW6.2 and SW10.
+*Needs:* §5.1; SeibergWittenTheory §6.2 and Layer 10.
 
 **Checks.**
 - At `ρ = 0` and `η = 0`, `F_ref` represents `−2πi l` because `c₁(L)_ℝ = [iF_A/(2π)]`, so
@@ -2145,7 +2145,7 @@ symplectic product families, from that equality and SeibergWittenTheory's chambe
 invariance. This is a consequence of §9.4, not an input to it, not a consequence of the `b₂⁺ > 1`
 theorem and not a general nonminimal `b₂⁺ = 1` statement. Define `Gr_Ω` on these labels as this
 common endpoint value; the notation asserts no further comparison.
-*Needs:* §9.4; SeibergWittenTheory SW8.3.
+*Needs:* §9.4; SeibergWittenTheory §8.3.
 
 ### Examples
 
@@ -2216,7 +2216,7 @@ Bianchi and Cartan then make `F_A` a basic closed two-form. For a fixed-point-fr
 and a perturbation pulled back from the quotient, the integrated identity is Baldridge,
 *Seiberg–Witten invariants, orbifolds, and circle actions*, Theorem 15, from which its Theorem A
 (§4.1 of the arXiv version) derives the pullback support.
-*Needs:* §10.1; SeibergWittenTheory SW1.4, SW3.2 and SW5.3; SpinGeometry.
+*Needs:* §10.1; SeibergWittenTheory §1.4, §3.2 and §5.3; SpinGeometry.
 
 **Checks.**
 - With `F = i(ds ∧ a + b)`, `ι_T F = ia`, `(iF) ∧ (iF) = 2 ds ∧ a ∧ b`, and
@@ -2243,7 +2243,7 @@ components vanish globally. For every pullback `E = p*E_Y` and canonical `K = p*
 positive-degree `μ` and `ν` insertions vanish in the pullback sector. The complete product
 exterior invariant thus reduces to the pullback point invariant, through the energy and
 empty-neighbourhood theorem, with no general SW = Gr theorem with `H₁` insertions.
-*Needs:* §10.1–§10.2; SeibergWittenTheory SW5.4, SW8.2–SW8.3; AlgebraicTopology §5.1 and Layer 6
+*Needs:* §10.1–§10.2; SeibergWittenTheory §5.4, §§8.2–8.3; AlgebraicTopology §5.1 and Layer 6
 (Künneth, cup products); SmoothBundlesConnections Layer 6.
 
 ### 10.4 Mapping-torus chambers with `b₁(Y) = 1` and wall values
@@ -2273,7 +2273,7 @@ these line, slant and determinant comparisons, then transport to the canonical o
 The product theorem thus treats the full insertion invariant by energy, the wall theorem and
 dimension. It supplies no three-dimensional gauge definition, no descent of connections on
 nonproduct orbifold circle bundles and no nonminimal symplectic `b₂⁺ = 1` curve theorem.
-*Needs:* §9.3, §10.1–§10.3; SeibergWittenTheory SW9–SW10; Tau Ceti
+*Needs:* §9.3, §10.1–§10.3; SeibergWittenTheory Layers 9–10; Tau Ceti
 `TauCeti.SmoothMappingTorus.apply_two_smul_sub_add_mul_apply_eq`.
 
 **Checks.**
@@ -2371,7 +2371,7 @@ the reciprocal-polynomial identity `p′(1) = g p(1)` for `p(t) = det(I − tP)`
 of `p(t)/(1 − t)²`, which for `det(I − P) = ±1` is the Gromov series of Ionel–Parker, Theorem 5.1.
 Keep individual torsion labels separate before the coarse specialization. A wall difference is not a
 single-chamber pullback value without a proved vanishing in the opposite chamber.
-*Needs:* §0.1, §10.1–§10.4; MorseNovikov Layers 4 and 6; SeibergWittenTheory SW7.1 and SW10; Tau
+*Needs:* §0.1, §10.1–§10.4; MorseNovikov Layers 4 and 6; SeibergWittenTheory §7.1 and Layer 10; Tau
 Ceti `TauCeti.MappingTorus.finrank_homology_one_eq_one_iff`,
 `TauCeti.MappingTorus.card_torsion_homology_one_eq_natAbs_det`,
 `SymplecticGroup.derivative_eval_one_charpolyRev`, `SymplecticGroup.coeff_coe_charpolyRev_mul_mk_one_sq`.

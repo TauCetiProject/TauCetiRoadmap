@@ -59,7 +59,7 @@ discrete-series type with cusp forms, algebraic forms with their `p`-adic integr
 place with supercusp forms, and the traces of Layer 7 with sums over cuspidal automorphic representations.
 
 The first headline theorem is the comparison of traces for test functions cuspidal at a split place (7.13), under the
-hypotheses of 7.13 (the 5040 condition, an even number of infinite places, `n ≥ 2`, every `l_w` of gap `500n³ + 10n⁵`
+hypotheses of 7.13 (an even number of infinite places, `n ≥ 2`, every `l_w` of gap `500n³ + 10n⁵`
 for both sign vectors). In standard terms it equates, for a Hecke function `h` cuspidal at a split place in the sense
 of 7.1 (a supercusp form there, of a special kind, 8.7), the sums of `m_cusp(Π)·tr Π_f(h)` over the cuspidal
 automorphic representations `Π` of the unitary groups of two hermitian spaces with adelic frames that differ only in
@@ -743,10 +743,12 @@ element of `G(s)`.
 
 *Origin:* adapted from Landherr (1936), the Hasse principle for Hermitian forms over a quadratic extension of number
 fields, and from Kneser (1969), §5.5: here for spaces that are isometric to the standard form at every finite place,
-with the same signs at all infinite places, over a CM field with the 5040 condition; with the representation of `1`
-by a possibly degenerate form and the Hasse principle for unitary cocycles of a cyclic extension of prime degree. The
+with the same signs at all infinite places, over a CM field; with the representation of `1`
+by a possibly degenerate form and the Hasse principle for unitary cocycles of a cyclic extension of prime degree.
+[ShortProof] works over a CM field with the 5040 condition; here (a), (b) and (c) are stated for every CM field. The
 statements (a) and (b) are consequences of Landherr's theorem in the form of HermitianFormsAndLattices §3.1 and of the
-local–global principle for representations, HermitianFormsAndLattices §3.5 (a).
+local–global principle for representations, HermitianFormsAndLattices §3.5 (a), and (c) is a consequence of (a) and
+Hilbert's theorem 90.
 
 *Method of the formal proof:* the route does not pass through quadratic forms over `E⁺`: its global inputs are the
 cyclic Hasse norm theorem and strong approximation (2.3). A totally positive element of `E⁺` that is locally a sum of
@@ -755,6 +757,16 @@ this gives (b), representing `1` over `E` one column at a time, and an induction
 orthogonal frame with the prescribed signs, which is (a). For (c), Hilbert's theorem 90 for `GL_n` gives a rational
 splitting, which (a) corrects to a unitary one. The library has Hasse's norm theorem for cyclic extensions
 (`TauCeti.ClassFieldTheory.cyclicHasseNorm`).
+
+*What this method does not reach:* [ShortProof] carries the method out under the 5040 condition. Tau Ceti's inputs
+to this method, `NumberField.IsCMField.exists_sq_add_sq_add_mul_eq_of_isPrimitiveRoot` and
+`NumberField.IsCMField.exists_star_mul_self_eq_neg_one` (a unit `ν` of `Ô` with `ν̄ν = −1`, as in 3.2 (d)), assume
+primitive fourth and seventh roots of unity in `E`, and a form of (a) proved from them carries the same hypothesis,
+as does a form of (c) obtained from such a form of (a). Such a field has degree at least `12` over `ℚ`, so such a form
+says nothing about `ℚ(i)` or any CM field of smaller degree. A proof of (a), (b) or (c) under a hypothesis on roots of
+unity does not complete the target, and neither does the first sentence of (a) alone: (a), (b) and (c) are targets
+for every CM field, with both sentences of (a), and are reached by the proof route below, (a) and (b) through
+HermitianFormsAndLattices §3.1 and §3.5 (a), and (c) through (a).
 
 *Proof route:* (a) By 3.2 (c), `J` and `J′` are invertible and hermitian. At every finite place `v`
 of `E⁺`, `x_v` and `x′_v` carry the standard form to `h_J` and to `h_{J′}` over `E ⊗_{E⁺} E⁺_v`, and at every real
@@ -769,13 +781,20 @@ invertible, and `m ≥ 1` because `K ≠ 0`. Every `z ∈ 𝔸^n` is `r + wu` wi
 `z*Kz = u*K_Wu` because `Kr = 0` and `r*K = (Kr)* = 0`. So `K_W` represents `1` over `𝔸`, hence at every place of
 `E⁺`: the line `⟨1⟩` embeds isometrically in `(E^m, h_{K_W})` at every place. HermitianFormsAndLattices §3.5 (a), with
 `U = ⟨1⟩` and `1 ≤ m`, gives a global embedding, that is, `u₀ ∈ E^m` with `u₀*K_Wu₀ = 1`; then `z₀ = wu₀` satisfies
-`z₀*Kz₀ = 1`. These two derivations do not use the 5040 condition. (c) as in the method line, with (a) derived as
-above. Hilbert's theorem 90 for `GL_n` over `E′/E` is the Galois descent of `E′`-vector spaces, Tau Ceti
+`z₀*Kz₀ = 1`. (c) Hilbert's theorem 90 for `GL_n` over `E′/E` is the Galois descent of `E′`-vector spaces, Tau Ceti
 `TauCeti.MulSemiringAction.baseChangeInvariantsEquiv`, applied to `E′^n` with `σ` acting by `v ↦ s·σ(v)`, which is
 an action of the group of `E′/E` because of the condition on `s·σ(s)·…`: an `E`-basis of the invariants is an
-`E′`-basis of `E′^n`, and its matrix `h` satisfies `s·σ(h) = h`, so `s = hσ(h)⁻¹`.
+`E′`-basis of `E′^n`, and its matrix `h` satisfies `s·σ(h) = h`, so `s = hσ(h)⁻¹`. Complex conjugation of the CM
+field `E′` commutes with `σ`, so `σ(h*) = σ(h)*`. Put `J = h*h`, hermitian and invertible. As `σ(h) = s⁻¹h` and
+`ss* = 1`, `σ(J) = h*(ss*)⁻¹h = J`, so `J ∈ M_n(E)`; at every infinite place `w`, `Φ_w(J) = φ(h)*φ(h)` is positive
+definite, for an embedding `φ` of `E′` extending `Φ_w`, as `φ(h*) = φ(h)*` because `E′` is CM. As `σ(u) = s⁻¹u` too,
+the finite adele `c = h⁻¹u` satisfies `σ(c) = (s⁻¹h)⁻¹s⁻¹u = c`, so `c ∈ GL_n(𝔸_f)`, the `σ`-invariants of
+`𝔸_{E′,f}` being `𝔸_f`, and `c*Jc = u*u = 1_n`. With `x_w` such that `x_w*Φ_w(J)x_w = 1_n` at each infinite place,
+`J` and the frame `((x_w)_w, c)` form a space with an adelic frame of signs `(1, …, 1)`, and (a) for it and the
+standard space `I_n` gives `a ∈ GL_n(E)` with `a*Ja = 1_n`. Then `g = ha ∈ GL_n(E′)` has `g*g = a*Ja = 1_n` and, as
+`σ(a) = a`, `gσ(g)⁻¹ = hσ(h)⁻¹ = s`. These three derivations do not use the 5040 condition.
 
-Let `E` be a CM field with the 5040 condition.
+Let `E` be a CM field. Statements (a), (b) and (c) are for every CM field: no root of unity in `E` is assumed.
 
 (a) If `V = (J, x)` and `V′ = (J′, x′)` are spaces with adelic frames of the same signs `s`, there is `a ∈ GL_n(E)` with
 `a*Ja = J′`. Moreover `a` and `g ∈ G(s)` can be chosen with `x′ = a⁻¹xg` and `x⁻¹(aγa⁻¹)x = g·(x′⁻¹γx′)·g⁻¹` for all
@@ -790,8 +809,8 @@ as the preservation of the sign form, by 3.2 (c).
 with `s·σ(s)·…·σ^{[E′:E]−1}(s) = 1`. If `s = uσ(u)⁻¹` for some `u` in the finite adelic unitary group `U(1_n)(𝔸_{E′,f})`,
 then `s = gσ(g)⁻¹` for some `g ∈ U(1_n)(E′)`.
 
-**In standard terms.** Through 8.2, (a) is the case of Landherr's theorem (HermitianFormsAndLattices §3.1), under the
-5040 condition, for hermitian spaces over `E` that are isometric to the standard form at every finite place of `E⁺`
+**In standard terms.** Through 8.2, (a) is the case of Landherr's theorem (HermitianFormsAndLattices §3.1),
+for hermitian spaces over `E` that are isometric to the standard form at every finite place of `E⁺`
 and have one signature `(p, n − p)` at every real place: two such spaces with the same `p` are isometric, an isometry
 `a` carries the unitary group `U(J′)` over `E⁺` onto `U(J)` by conjugation, and the second sentence of (a) writes this
 conjugation in `G(s)` through `θ_V` and `θ_{V′}`.
@@ -802,6 +821,15 @@ conjugation in `G(s)` through `θ_V` and `θ_{V′}`.
 [ShortProof], `Lib/Adelic/Landherr.lean` (`New.Space.landherr`, `New.Space.exists_x_eq_and_ratEmbed_conj_eq`,
 `New.Core.exists_form_eq_one`, `New.Core.exists_rat_frame_of_adelic`, `New.exists_sq_add_sq_quadraticAlgebra`,
 `New.U.hasse_principle_coboundary`)
+
+**Checks.**
+
+- (a) applies to `E = ℚ(i)`, which contains no primitive seventh root of unity. Take `n = 1` and `s = (1)`. Then
+  `V = (1, 1)` and `V′ = (2, (1 + i)⁻¹)`, with `(1 + i)⁻¹` read in `𝔸`, are spaces with adelic frames of signs `s`,
+  as `2 = (1 − i)(1 + i)`; and `a = 1 + i`, `g = 1` satisfy `a*Ja = J′` and `x′ = a⁻¹xg`.
+- Over `E = ℚ(i)` with `n = 1`, no `x` makes `(3, x)` a space with an adelic frame: at the place `3` of `ℚ`, which
+  is inert in `E`, the frame condition asks that `3⁻¹` be a norm from `ℚ_3(i)`, and norms from this unramified
+  extension have even valuation. So (a) does not say that `⟨1⟩` and `⟨3⟩` are isometric over `ℚ(i)`; they are not.
 
 ### 3.4 Witt's theorem over the integral finite adeles
 
@@ -1977,8 +2005,9 @@ the roots, so that (a) holds with a constant `c` that does not see the signs: th
 matched by 7.9, which needs the product of the signs to be one, available because the number of infinite places is
 even, and by Landherr's theorem (3.3).
 
-Let `E` be a CM field with the 5040 condition and an even number `f` of infinite places, `n ≥ 2`, and `φ` a test function on
-`G_f`.
+Let `E` be a CM field with an even number `f` of infinite places, `n ≥ 2`, and `φ` a test function on `G_f`. No root of
+unity in `E` is assumed: the method uses no statement under the 5040 condition, Landherr's theorem (3.3 (a)) and the
+change of signs (7.9) being stated for every CM field.
 
 (a) Let `R` be an irreducible monic polynomial over `E` all of whose complex roots under every `Φ_w` lie on the unit
 circle, numbered `z_{w,1}, …, z_{w,n}`, and `B ≥ 13n³`. There is `c ∈ ℂ` such that for every sign vector `s`, every space
@@ -2090,10 +2119,10 @@ level `K′` of 7.12 (b) at `v`, the element `(t⁺)^{m+1} ∗ (h′)^{l+1}` of 
 simple zero at `v` on its support (7.12 (c), 7.11 (c)); 7.10 (b) compares its traces for `V` and `V′`, the spaces of
 level `K′` being finite-dimensional (5.4 (e)), and 7.12 (b) passes back to `K`.
 
-Let `E` be a CM field with the 5040 condition and an even number of infinite places, `n ≥ 2`, `V`, `V′` spaces with
-adelic frames of signs `s`, `s′`, and `l` with each `l_w` of gap `500n³ + 10n⁵` for `s` and for `s′`. Let `K` be a
-level, `w` a split place and `h ∈ ℋ(G_f, K)` cuspidal at `w`. Then `π(h)` has the same trace on `𝒜(V, l, K)` and on
-`𝒜(V′, l, K)`.
+Let `E` be a CM field with an even number of infinite places, `n ≥ 2`, `V`, `V′` spaces with adelic frames of signs
+`s`, `s′`, and `l` with each `l_w` of gap `500n³ + 10n⁵` for `s` and for `s′`. Let `K` be a level, `w` a split place
+and `h ∈ ℋ(G_f, K)` cuspidal at `w`. Then `π(h)` has the same trace on `𝒜(V, l, K)` and on `𝒜(V′, l, K)`. As in 7.10,
+no root of unity in `E` is assumed.
 
 The formal proof states it for an `a ∈ 𝔄(G_f, K)` with `a ⋆ 1_K = h` (1.4 (b)), acting on the two spaces as `π(h)`.
 

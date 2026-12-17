@@ -1,0 +1,14 @@
+# Progress log: ModularDataClassificationCertificates
+
+An append-only record of what landed on the ModularDataClassificationCertificates roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"91e62f5e9989f3581dc3c50380da9dbc5ace1094","prs":[58561],"roadmap":"ModularDataClassificationCertificates","to_sha":"5979d7ef2c5457804270452c081457ab4442741f"}-->
+## ModularDataClassificationCertificates: 2026-12-12 to 2026-12-13 (`91e62f5` to `5979d7e`)
+
+The roadmap's first work is the Verlinde formula as pure matrix algebra (TauCeti#58561). For any square matrix S whose rows are orthogonal with a common squared length, written S S† = c·1, the raw [Verlinde coefficients](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/Verlinde.html#Matrix.verlinde) are now defined relative to a chosen unit label. They are shown to be [associative](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/Verlinde.html#Matrix.verlinde_assoc) and commutative, and the unit label acts as a [two-sided unit](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/Verlinde.html#Matrix.verlinde_unit_left) once the unit row and column agree and every dimension is nonzero. This is the spectral associativity and unit rule of §1.2, under hypotheses no stronger than the roadmap asks for.
+
+The same file proves the [Verlinde contraction](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/Verlinde.html#Matrix.sum_verlinde_mul): each row of S is an eigenvector of every fusion matrix, which is the starting point of §3.3.3's finite-fibre argument. It also proves the [Verlinde triangle bound](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/Verlinde.html#Matrix.norm_verlinde_le), |N_ij^k| ≤ √δ · Σ_l 1/|d_l|. Its [uniform version](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ModularData/Verlinde.html#Matrix.exists_norm_verlinde_le_of_finite) gives one integer bound on all fusion coefficients once the absolute dimension tuples range over a fixed finite set. That is the purely spectral half of §3.3.5's fusion bound. The S-unit argument that would supply the finite set is not here. Supporting lemmas in a new row-orthogonality file show that row orthogonality implies [column orthogonality](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/RowOrthogonal.html#Matrix.conjTranspose_mul_eq_smul_one_of_mul_conjTranspose_eq_smul_one) and bound every entry by a row's length.
+
+Nothing yet defines a modular datum. There is no numerical-input structure, no admissibility predicate, no raw equivalence by relabeling and no linear SL₂(ℤ) lift, and the rank-one and rank-two classifications have not begun.

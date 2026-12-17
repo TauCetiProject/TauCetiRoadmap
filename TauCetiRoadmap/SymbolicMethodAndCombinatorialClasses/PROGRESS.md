@@ -1,0 +1,14 @@
+# Progress log: SymbolicMethodAndCombinatorialClasses
+
+An append-only record of what landed on the SymbolicMethodAndCombinatorialClasses roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"e88205e0df19d695c3d7dac03c614b53233ac4ae","prs":[57629,57630,58348],"roadmap":"SymbolicMethodAndCombinatorialClasses","to_sha":"51781f97055ac92adb859626970950eefba37125"}-->
+## SymbolicMethodAndCombinatorialClasses: 2026-12-12 to 2026-12-13 (`e88205e` to `51781f9`)
+
+The symbolic method now has its foundation. A [combinatorial class](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/CombinatorialClass/Basic.html#TauCeti.CombinatorialClass) is a type with a size function, its [ordinary generating function](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/CombinatorialClass/Basic.html#TauCeti.CombinatorialClass.ogf) records how many objects there are of each size, and the [sum and product rules](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/CombinatorialClass/Basic.html#TauCeti.CombinatorialClass.ogf_sum_and_ogf_prod) of Flajolet–Sedgewick's Theorem I.1 hold for classes with finitely many objects of each size. The [sequence construction](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/CombinatorialClass/Basic.html#TauCeti.CombinatorialClass.ogf_seq) comes with them: if no object has size 0, then SEQ(A) again has finite sizes and (1 − A(x))·SEQ(A)(x) = 1, and over any semiring SEQ(A) = 1 + A·SEQ(A) (TauCeti#57629). Multisets, powersets, unordered pairs and cycles are not there yet.
+
+On the Catalan side, triangulations of a convex polygon are defined directly: diagonals, crossing as interlacing endpoints, and a triangulation as a maximal set of non-crossing diagonals. With these definitions, [the convex (n + 2)-gon has Cₙ triangulations](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Catalan/Triangulation.html#TauCeti.card_triangulations) (TauCeti#57630).
+
+The inversion layer gained [subset inversion](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Inversion.html#Finset.sum_subset_eq_iff), together with its [superset form](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Inversion.html#Finset.sum_superset_eq_iff), and [binomial inversion](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/Inversion.html#TauCeti.sum_choose_eq_iff), both stated as equivalences over any additive commutative group. Binomial inversion also has an [exponential form](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/ExponentialFormula.html#TauCeti.egf_eq_egf_mul_exp_iff): b is the binomial transform of a exactly when B(x) = A(x)eˣ. Möbius inversion with finite principal ideals and the divisor poset are still to come.

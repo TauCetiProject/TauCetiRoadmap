@@ -579,7 +579,7 @@ be the two fixed fields, and apply 4.1 and 4.2; a ring isomorphism of number fie
 `Polynomial.HasFullSymmetricGaloisGroup`, `Polynomial.SplittingField.instNumberField`,
 `TauCeti.exists_S16_gassmann_pair`, `Subgroup.AlmostConjugate.comap`,
 `Subgroup.exists_map_conj_comap_eq_iff`; Mathlib `IsGalois.of_separable_splitting_field`,
-`IntermediateField.finrank_eq_fixingSubgroup_index`; the base roadmap Layer 9.
+`IntermediateField.finrank_eq_fixingSubgroup_index`; PolynomialGaloisGroups Layer 9.
 
 **Checks.**
 

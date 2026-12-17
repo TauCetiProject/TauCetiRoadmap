@@ -162,7 +162,7 @@ For primitive `q≥400000` these give `L(1,χ)≥12/√q`; above `26500000000` t
 
 See [48][R48], Proposition 1.11, p.436, and its proof, pp.491–494; Bennett–Siksek §12, p.387, uses this estimate.
 
-*Needs:* `DirichletCharacter.LFunction`; ImaginaryQuadraticClassNumber H2.2.
+*Needs:* `DirichletCharacter.LFunction`; ImaginaryQuadraticClassNumber §2.2.
 
 ### 0.8 Weighted-prime sum input to the factorial estimate
 
@@ -1333,7 +1333,7 @@ See [64][R64], Theorem 3.2 and proof of Corollary 3.3, pp.383–384.
 
 ### 2.7 Quadratic zeta factorization and the residue quotient
 
-For a quadratic extension `E/F` of number fields with its canonical nontrivial finite-order Hecke character `η`, the primitive quadratic ray character of conductor `D_(E/F)`, `ζ_E(s)=ζ_F(s)L_f(s,η)` on `Re s>1`, including every ramified Euler factor.
+For a quadratic extension `E/F` of number fields with its canonical nontrivial finite-order Hecke character `η`, the primitive quadratic ray character of conductor `D_(E/F)`, `ζ_E(s)=ζ_F(s)L_f(s,η)` on `Re s>1`, including every ramified Euler factor. Here `η` is the quadratic character `η_{E/F}` of [ClassFieldTheory §11.3][R27], read as a ray class character.
 
 Route: §2.18a's ramified induction formula with `L=E`, `H=1` and `σ` trivial gives, at each prime `p` of `F`, `P_(p,Ind 1)(T)=∏_(q|p)(1−T^(f(q/p)))`, and `Ind_1^(Gal(E/F))1=1⊕η_Artin` splits it as `(1−T)P_(p,η_Artin)(T)`: a split `p` gives `(1−T)²`, an inert `p` gives `1−T²=(1−T)(1+T)`, and a ramified `p` gives `1−T`, with `η_Artin` inertia-nontrivial there so that `P_(p,η_Artin)=1`. The one-dimensional Artin–Hecke comparison of §2.18a and ClassFieldTheory Layer 11 identify `L_F(s,η_Artin)` with `L_f(s,η)` factor by factor, the conductor `D_(E/F)` coming from ClassFieldTheory Layer 13, so `η(p)=0` exactly at the ramified primes. Extend the identity to the canonical continuations; the residue quotient `κ_E/κ_F=L(1,η)` is a separate result.
 
@@ -1341,7 +1341,7 @@ Checks: `F=ℚ` recovers ImaginaryQuadraticClassNumber H2.2's `ζ_K=ζ·L(s,χ_D
 
 See Neukirch [98], Chapter VII §10, Definition (10.1) with its inertia-invariant local factors and the corollary expressing `ζ_L` as the product of the Artin `L`-series `L(L|K,χ,s)^(χ(1))` over the irreducible characters, specialized to a quadratic extension.
 
-*Needs:* §2.18a; [GlobalNumberFields Layer 9][R19]; [ClassFieldTheory §11.1][R27]; [ClassFieldTheory §13.1][R28].
+*Needs:* §2.18a; [GlobalNumberFields Layer 9][R19]; [ClassFieldTheory §11.1][R27]; [ClassFieldTheory §11.3][R27]; [ClassFieldTheory §13.1][R28].
 
 ### 2.8 Partial ideal zeta series
 
@@ -1566,7 +1566,7 @@ Multiply the continued quadratic factorization by `s−1` and take the limit at 
 
 See [64][R64], proof of Corollary 3.3, p.384 (it bounds `L(1,ρ)` through Brauer's induction theorem and Brauer–Siegel; for a quadratic `η` the residue quotient above is that step); [73][R73], equations (2-1)–(2-7).
 
-*Needs:* §2.7 (the continued quadratic factorization); §2.5 (the positive Dedekind residues); §2.3a (holomorphy of the nontrivial Hecke factor at 1); [LFunctions Layer 5][R57]; ClassFieldTheory §11.1 (the character `η` attached by global Artin reciprocity).
+*Needs:* §2.7 (the continued quadratic factorization); §2.5 (the positive Dedekind residues); §2.3a (holomorphy of the nontrivial Hecke factor at 1); [LFunctions Layer 5][R57]; ClassFieldTheory §11.1 (global Artin reciprocity); ClassFieldTheory §11.3 (the quadratic character `η_{E/F}`, as in §2.7).
 
 ### 2.18 Norm-regrouped Artin coefficient comparison
 

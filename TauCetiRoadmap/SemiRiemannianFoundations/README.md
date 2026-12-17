@@ -506,7 +506,7 @@ and the Lorentzian-base/Riemannian-fibre formulas are specializations. Lorentzia
   value `−f″/f` copied without the metric sign would give `−1` for both.
 - The base `((0, ∞), −dt²)`, the fibre `(ℝ, dx²)` and `f(t) = t` give the Milne metric `−dt² + t² dx²`, whose curvature `K = f″/f = 0` (§2.5) shows it is flat.
 
-*Needs:* §2.2, §2.4–§2.5; Tau Ceti's product and warped-product APIs; RiemannianGeometry R1.3.
+*Needs:* §2.2, §2.4–§2.5; Tau Ceti's product and warped-product APIs; RiemannianGeometry §1.3.
 
 ### 2.7 Extensions and inextendibility
 

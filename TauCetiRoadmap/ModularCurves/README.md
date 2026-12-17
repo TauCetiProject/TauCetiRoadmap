@@ -416,7 +416,7 @@ whose structure morphism `structureMap` carries the three finiteness conditions,
 homomorphisms, isomorphisms, base change and the kernel `ofKernel` of a finite locally free
 homomorphism (supplier contracts). Scheme-theoretic kernels of arbitrary homomorphisms of
 group schemes, their description as the fibre over the identity section, and their compatibility with base
-change are Tau Ceti's (`TauCeti.GroupScheme.isPullback_kernel_scheme`,
+change are Tau Ceti's (`TauCeti.GroupScheme.isPullback_kernel_left`,
 `TauCeti.GroupScheme.kernelBaseChangeIso`); do not assert that such a kernel is always finite
 locally free: its rank can jump. The quotient by a closed finite locally free subgroup is §0.10's.
 Construct separately the constant finite group scheme and the diagonalizable group scheme:
@@ -462,7 +462,7 @@ endomorphism. This is the input which turns a Drinfeld point of exact order `N` 
 
 *Needs:* Mathlib's affine group schemes and Hopf algebras
 (`AlgebraicGeometry/Group/Affine.lean`) and `Scheme.Hom.isLocallyConstant_finrank`; Tau Ceti
-`TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme`, `TauCeti.GroupScheme.isPullback_kernel_scheme`,
+`TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme`, `TauCeti.GroupScheme.isPullback_kernel_left`,
 `TauCeti.GroupScheme.kernelBaseChangeIso`, `FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDuality`
 with `cartierDualDualIso`, `cartierDualBaseChangeIso` and `finrank_cartierDual`,
 `ConstantGroup.cartierDualIso`, `DiagonalizableGroup.cartierDualIso` and
@@ -907,7 +907,7 @@ roadmap uses:
   `TauCeti.AdicCompletion.isRegularLocalRing_iff`, Stacks, Tag 07NY; the supplier contracts)
   and are consumed, not restated;
 - locality and invariance under isomorphism and étale morphisms, whose étale invariance is Tau
-  Ceti's `Scheme.Hom.isRegularLocalRing_stalk_iff_of_etale` and
+  Ceti's `Scheme.Hom.isRegularLocalRing_stalk_iff_of_flat_of_formallyUnramified` and
   `Scheme.Hom.isRegularOfDim_iff_of_etale_of_surjective`;
 - openness of the regular locus for schemes locally of finite type over an excellent base,
   as in the finite-type integral rigidifiers of Layer 3.5; openness of the flat locus for the
@@ -922,8 +922,8 @@ roadmap uses:
 - descent of regularity and the corrected dimension condition along the finite faithfully flat
   covers occurring in KM's Notes Added in Proof, from Tau Ceti's
   `TauCeti.AlgebraicGeometry.IsRegular.of_flat_of_surjective` and
-  `Scheme.Hom.topologicalKrullDim_opens_eq_of_flat_of_surjective` (which need the cover locally
-  quasi-finite, as a finite cover is);
+  `Scheme.Hom.topologicalKrullDim_opens_eq_of_flat_of_surjective_of_locallyQuasiFinite` (which
+  need the cover locally quasi-finite, as a finite cover is);
 - local constancy of the rank of a finite locally free morphism, and constancy when the
   target is connected. Over arbitrary bases, keep the local finite-presentation hypothesis
   from Layer 0.2; finite and flat alone does not supply it.
@@ -1141,7 +1141,7 @@ Checks for the strict henselisation:
 
 *Needs:* §0.2 for the rank statement; Mathlib `IsRegularLocalRing`, `AdicCompletion`,
 `HenselianLocalRing`; Tau Ceti `TauCeti.AlgebraicGeometry.IsRegular`, `IsRegularOfDim`,
-`Scheme.Hom.isRegularLocalRing_stalk_iff_of_etale`, `Scheme.Hom.flat_stalkMap_of_isCohenMacaulay_of_quasiFiniteAt`,
+`Scheme.Hom.isRegularLocalRing_stalk_iff_of_flat_of_formallyUnramified`, `Scheme.Hom.flat_stalkMap_of_isCohenMacaulay_of_quasiFiniteAt`,
 `TauCeti.IsRegularLocalRing.isCohenMacaulay`, `TauCeti.AlgebraicGeometry.IsRegular.of_flat_of_surjective`,
 `TauCeti.HenselianLocalRing.comp_bijective` (the étale-retraction ingredient of Stacks 04GG) and the
 strict-henselisation carriers named above. Nothing outside Layer 0 is used.
@@ -2040,7 +2040,10 @@ needed only where the two sides must be identified.
 `gammaNaiveAction`, `gammaNaiveToGammaOneNaive`, `gammaNaiveRelRepData`, `gammaOneNaiveRelRepData`
 with their `hasProperty_etale_…`, `hasProperty_isFinite_…` and `hasProperty_surjective_…`,
 `eq_one_of_gammaNaiveAction_hom_app_eq_self`, `EllipticCurveGeom.IsFiberwiseInjective` and
-`isFiberwiseInjective_iff_range_eq_ker`. There is no dependency on §0.8 or Layer 4.
+`isFiberwiseInjective_iff_range_eq_ker`.
+
+The statements of this section do not depend on §0.8 or Layer 4; the second Check names the
+Drinfeld problem of §4.2 only for contrast.
 
 ### 3.3 Rigidity of naive level structures
 
@@ -2592,11 +2595,11 @@ The direct Tate-atlas construction, items 1–5, is Tau Ceti's (supplier contrac
    `hasProperty_isFinite_gammaOneNaiveRelRepData` of Layer 3.2.
 
 6. **Relative dimension one.** For `N ≥ 4` invertible on `B`, the morphism `Y₁(N) ⟶ B` is smooth
-   of relative dimension one: `smoothOfRelativeDimension_one_yOne_structureMap` in
-   `Suggested.lean`. This is more than item 4. The pinned `smooth_yOne_structureMap` proves
-   Mathlib's `Smooth`, which does not determine the dimension of the fibres: the base
+   of relative dimension one. This is more than item 4. Mathlib's `Smooth`, which
+   `smooth_yOne_structureMap` proves, does not determine the dimension of the fibres: the base
    `B × Spec ℤ[a,b,Δ⁻¹]` of the universal Tate normal form, in which `Y₁(N)` is a subscheme, is
    smooth over `B` of relative dimension two. Layers 6.4 and 10 use `Y₁(N)` as a relative curve.
+   *In Tau Ceti:* `EllObj.smoothOfRelativeDimension_one_yOne_structureMap`.
    Route. Let `𝒫` be the naive `[Γ₁(N)]`-problem and let `δ` be the level-three rigidifier of
    Layer 3.5 over `B[1/3]`. Its base `T = B × Spec ℤ[1/3, ζ₃][μ, 1/(μ³ − 1)]` is étale over an
    open subscheme of `𝔸¹_B`, hence smooth of relative dimension one over `B`. The scheme `𝕄(𝒫, δ)`
@@ -2615,7 +2618,8 @@ The direct Tate-atlas construction, items 1–5, is Tau Ceti's (supplier contrac
 
 For `N≥4`, this construction directly represents `Y₁(N)`; it is not routed through KM 4.7.0. No
 fine representability assertion is made for `N≤3`, where the indicated point structure does not
-rigidify every elliptic curve. Items 1–5 are Tau Ceti's and are not restated in `Suggested.lean`.
+rigidify every elliptic curve. Items 1–5 are Tau Ceti's and item 6 is proved there; none of them is
+restated in `Suggested.lean`.
 
 **Checks.**
 
@@ -4300,7 +4304,7 @@ every `E/S` on whose base `N` is a unit. KM §6.8's stronger theorem
 that the whole `[N-Isog]`-problem is finite flat requires an additional lifting theorem for
 homomorphisms and is outside this roadmap's endpoint; only its finiteness from Layer 9.1 is used here.
 
-*Needs:* §§0.9, 3.2, 3.6, 4.2–4.4, 8.8, 9.1–9.3; Tau Ceti `ModuliProblem.gammaZero`, `gammaOneToGammaZero`, `TauCeti.AlgebraicGeometry.IsRegular.of_flat_of_surjective`, `Scheme.Hom.topologicalKrullDim_opens_eq_of_flat_of_surjective`.
+*Needs:* §§0.9, 3.2, 3.6, 4.2–4.4, 8.8, 9.1–9.3; Tau Ceti `ModuliProblem.gammaZero`, `gammaOneToGammaZero`, `TauCeti.AlgebraicGeometry.IsRegular.of_flat_of_surjective`, `Scheme.Hom.topologicalKrullDim_opens_eq_of_flat_of_surjective_of_locallyQuasiFinite`.
 
 **Further sources.** Česnavičius, Proposition 4.2.7(c): the cyclicity locus is a closed subscheme of
 finite presentation, for generalized elliptic curves. Conrad, Lemma 4.2.3(4), is the finite flat
@@ -5198,7 +5202,7 @@ The following are consumed as they stand.
   a monoid `G` acting on `A` through ring homomorphisms, its universal property for affine
   targets, and, for `G` finite, finiteness of the projection when `A` is of finite type over a
   base ring `R` whose action commutes with that of `G`.
-- `TauCeti.GroupScheme.kernelBaseChangeIso`, `isPullback_kernel` and `isPullback_kernel_scheme`
+- `TauCeti.GroupScheme.kernelBaseChangeIso`, `isPullback_kernel` and `isPullback_kernel_left`
   (file `TauCeti/AlgebraicGeometry/GroupScheme/Kernel.lean`): for group objects of `Over S`
   (Convention 2), the kernel of a homomorphism is the fibre over the identity section and its
   formation commutes with base change. Layer 2.1's `E[N]` is this kernel.
@@ -5444,14 +5448,15 @@ The following are consumed as they stand.
   `[Γ(N)]`-structures are Drinfeld bases. Layer 4.3 consumes them.
 - `EllipticCurveGeom.existsUnique_tateNormalForm` (file `Geom/TateNormalForm.lean`),
   `EllObj.universalTate`, `EllObj.yOne B N`, `ModuliProblem.gammaOneNaiveRepresentableBy`,
-  `EllObj.isAffineHom_yOne_structureMap` and `EllObj.smooth_yOne_structureMap` (file
+  `EllObj.isAffineHom_yOne_structureMap`, `EllObj.smooth_yOne_structureMap` and
+  `EllObj.smoothOfRelativeDimension_one_yOne_structureMap` (file
   `ModularCurve/YOne/Basic.lean`): a section `P` with `P`, `2P` and `3P` nowhere the zero section is
   the pullback of `(0, 0)` on the universal Tate normal form `Y² + aXY + bY = X³ + bX²` over
   `Spec ℤ[a, b][Δ⁻¹]` along a unique cartesian pointed morphism, over any base; that form as an
   object of `Ell/B`; `Y₁(N)`, its restriction to the closed subscheme of `B × Spec ℤ[a, b][Δ⁻¹]`
   on which `(0, 0)` has naive exact order `N`, for `N` invertible on `B`, which for `N ≥ 4`
-  represents the naive `[Γ₁(N)]` over `Ell/B` and is affine and smooth over `B`. Layer 5.1
-  consumes these.
+  represents the naive `[Γ₁(N)]` over `Ell/B` and is affine and smooth of relative dimension one
+  over `B`. Layer 5.1 consumes these; the last realises its item 6.
 - `EllipticCurveGeom.existsUnique_levelThreeNormalForm` (file `Geom/LevelThreeNormalForm.lean`),
   `EllObj.universalLevelThree` and `ModuliProblem.gammaNaiveThreeRepresentableBy` (file
   `ModularCurve/Rigidifier/LevelThree.lean`): the universal level-three normal form
@@ -5542,8 +5547,10 @@ The following are consumed as they stand.
   (file `TauCeti/AlgebraicGeometry/Morphisms/Smooth/PureRelativeDimension.lean`): a morphism of
   schemes is smooth of relative dimension `n` exactly when it is smooth and of pure relative
   dimension `n` (`PureRelativeDimension n`). Mathlib's `Smooth` and `SmoothOfRelativeDimension n`
-  are different classes, and the pinned `EllObj.smooth_yOne_structureMap` proves the first:
-  `𝔸²_B ⟶ B` is `Smooth` and is not `SmoothOfRelativeDimension 1`. The dimension of the fibres of
+  are different classes: `𝔸²_B ⟶ B` is `Smooth` and is not `SmoothOfRelativeDimension 1`. For
+  `Y₁(N) ⟶ B` with `N ≥ 4` invertible on `B`, the pin proves the first in
+  `EllObj.smooth_yOne_structureMap` and the second, with `n = 1`, in
+  `EllObj.smoothOfRelativeDimension_one_yOne_structureMap`. The dimension of the fibres of
   `Y₁(N)` and `Y_full(N)` is owned by Layer 5.1, item 6, and Layer 5.2.
 - `WeierstrassCurve.IsSupersingular` and `IsOrdinary` with
   `WeierstrassCurve.isSupersingular_iff_of_isAlgClosed`,
@@ -5669,13 +5676,13 @@ The following are consumed as they stand.
   `μ_{p²}` example of KM 1.11.4–1.11.5); and `FiniteFlatCommGroupScheme.isIso_tensorHom_torsionι_comp_mul`
   (the coprime decomposition of a finite locally free group scheme, KM 1.10.14).
 - *Regularity and flatness* (§§0.9, 8.3, 8.5, 9.4, 10.4): regular schemes
-  `TauCeti.AlgebraicGeometry.IsRegular`; `Scheme.Hom.isRegularLocalRing_stalk_iff_of_etale` and
+  `TauCeti.AlgebraicGeometry.IsRegular`; `Scheme.Hom.isRegularLocalRing_stalk_iff_of_flat_of_formallyUnramified` and
   `Scheme.Hom.isRegularOfDim_iff_of_etale_of_surjective`; miracle flatness
   `Scheme.Hom.flat_stalkMap_of_isCohenMacaulay_of_quasiFiniteAt` with
   `TauCeti.IsRegularLocalRing.isCohenMacaulay` and the ring form `TauCeti.Algebra.flat_of_isCohenMacaulay`
   (Stacks 00R4); descent of regularity `TauCeti.AlgebraicGeometry.IsRegular.of_flat_of_surjective`,
   `TauCeti.IsRegularLocalRing.of_flat_of_isLocalHom` and
-  `Scheme.Hom.topologicalKrullDim_opens_eq_of_flat_of_surjective`; the regular locus
+  `Scheme.Hom.topologicalKrullDim_opens_eq_of_flat_of_surjective_of_locallyQuasiFinite`; the regular locus
   `TauCeti.Excellence.regularLocus` (a definition, with no openness theorem); the fibrewise flatness
   criterion `Scheme.Hom.flat_of_flat_pullback_fiberι`; and the ingredient of 04GG
   `TauCeti.HenselianLocalRing.comp_bijective`.

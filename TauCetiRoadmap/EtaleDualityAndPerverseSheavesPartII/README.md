@@ -64,7 +64,7 @@ Its interface consists of the following facts.
 
 A proof route is as follows. Define the subcategory and the functor T ↦ T^md on finite-type S-schemes; T^md is right adjoint to the inclusion of reduced maximally dominant finite-type S-schemes (ILO II 1.2.5). Existence of fibre products in alt/S: apply (−)^md to the ordinary fibre product and use the adjunction (ILO II 1.2.6). Every morphism of alt/S is maximally finite dominant (ILO II 1.1.10), and S_red is final (ILO II 1.2.3).
 
-*Needs:* AdicCoefficientsAndComparisonsPartII §§PA.0.2–PA.0.8, PA.0.11; Mathlib `AlgebraicGeometry.LocallyOfFiniteType`; Mathlib `AlgebraicGeometry.IsReduced`.
+*Needs:* AdicCoefficientsAndComparisonsPartII §§0.2–0.8, §0.11; Mathlib `AlgebraicGeometry.LocallyOfFiniteType`; Mathlib `AlgebraicGeometry.IsReduced`.
 
 **Checks.**
 
@@ -122,7 +122,7 @@ X noetherian, irreducible, quasi-excellent (quasi-excellence is used for the red
 
 A proof route is as follows. Étale case: an ℓ′-decomposed étale covering is dominated by a Nisnevich covering of a finite maximally ℓ′-finite surjective Y → X; pass to a normal limit with pro-ℓ absolute Galois group, where ℓ′-decomposed étale maps are completely decomposed (ILO II 3.1.1). Proper case and composition: combine (i) and (ii) using the exchange of a finite flat map of degree prime to ℓ with a Nisnevich covering after henselization (ILO II 3.2.1–3.2.3). Flatten Y → X by an admissible blow-up (Raynaud–Gruson; AdicCoefficientsAndComparisonsPartII §§PA.0.2–PA.0.8, PA.0.11) to obtain the birational-then-finite-flat form (2).
 
-*Needs:* §0.2; SchemeAndStackFoundations §0.21; AdicCoefficientsAndComparisonsPartII §§PA.0.2–PA.0.8, PA.0.11; SchemeAndStackFoundations §§0.12–0.16, 0.21.
+*Needs:* §0.2; SchemeAndStackFoundations §0.21; AdicCoefficientsAndComparisonsPartII §§0.2–0.8, §0.11; SchemeAndStackFoundations §§0.12–0.16, 0.21.
 
 **Checks.**
 
@@ -138,7 +138,7 @@ X noetherian; V ranges over valuation rings with the stated fraction fields; the
 
 A proof route is as follows. Necessity: proper surjective generators lift over a valuation ring with algebraically closed fraction field by the valuative criterion and lifting of the generic point; an étale cover lifts because such a valuation ring is strictly henselian (ILO II 4.2.1). Sufficiency: normalize integral components, use the quasi-compact Riemann–Zariski space to select finitely many local lifts, and descend these lifts from the algebraic closure of the generic field to a finite extension and a proper modification. Their finite open covering gives an alteration refinement (published ILO II 4.2.1, pp. 33–34). This argument does not assume quasi-excellence. For the prime-to-ℓ variant use the fixed field of an ℓ-Sylow subgroup in a separable closure of the generic field; take its perfection only when ℓ differs from the characteristic. The purely inseparable degrees introduced in that case are prime to ℓ (ILO-final-II, Remark 4.2.2, p. 34; ILO-final-II lines 522–527).
 
-*Needs:* §0.2; AdicCoefficientsAndComparisonsPartII §§PA.1.2–PA.1.4; Mathlib `ValuationRing`.
+*Needs:* §0.2; AdicCoefficientsAndComparisonsPartII §§1.2–1.4; Mathlib `ValuationRing`.
 
 **Checks.**
 
@@ -184,7 +184,7 @@ Z nowhere dense (rare) closed; snc supports in the sense of AdicCoefficientsAndC
 
 A proof route is as follows. Normalisation is an alt_ℓ′-covering and preserves rareness of Z, so reduce to X normal integral. For x ∈ X the henselisation X_(x) is quasi-excellent and henselian, hence excellent (SchemeAndStackFoundations §0.21, the henselian quasi-excellence and universal catenarity contract), and normal because henselization is a regular map (SchemeAndStackFoundations §0.21), with Z_(x) rare; a uniformizing family over X_(x) is dominated by a standard covering (§0.3) which spreads out to an étale neighbourhood of x by limit arguments. Noetherian induction and quasi-compactness assemble the local families (ILO II 4.1.1–4.1.2, 4.3.3).
 
-*Needs:* §0.3; SchemeAndStackFoundations §§0.12–0.14; SchemeAndStackFoundations §0.21, the henselian quasi-excellence and universal catenarity contract; AdicCoefficientsAndComparisonsPartII §§PA.0.2–PA.0.8, PA.0.11; SchemeAndStackFoundations §§0.12–0.16, 0.21.
+*Needs:* §0.3; SchemeAndStackFoundations §§0.12–0.14; SchemeAndStackFoundations §0.21, the henselian quasi-excellence and universal catenarity contract; AdicCoefficientsAndComparisonsPartII §§0.2–0.8, §0.11; SchemeAndStackFoundations §§0.12–0.16, 0.21.
 
 **Checks.**
 
@@ -462,7 +462,7 @@ Y excellent integral noetherian; X_η smooth geometrically irreducible of dimens
 
 A proof route is as follows. Apply de Jong's Theorem 2.4 to the triple (f, G = 1, Z): after an alteration of Y with group action and a stable-curve modification, the family becomes a projective semistable curve with disjoint sections through the smooth locus covering Z (DJ97, 2.4 (i)–(vii)(a)); the extra boundary is T′ (Remark 2.5) and the sections form D. The marked stable extension, flattening, marked-section construction, preservation of group actions by simultaneous translates and the nodal quotient are the curve step of the plurinodal alteration theorem of ClassicalAdicEtaleCohomology §5.4 (DJ97, Corollary 5.10, p. 618), which rests on the same Theorem 2.4 and Remark 2.5; they are used here, not rebuilt, and the stable modification is also available from AdicCoefficientsAndComparisonsPartII §§PA.5.1–PA.5.4. What this section adds is read off from Theorem 2.4 (iv)–(vi) under the stated hypotheses (ILO IX 1.2). Geometric irreducibility of X_η gives condition (2.1.5) and smoothness with Z_η étale gives (2.1.1), so the alteration satisfies (2.2.1) and (2.2.5): the invariant function field of Y′ is purely inseparable over that of Y by (2.2.1) and separable over it by (2.2.5), hence equal to it, and then (2.2.1) makes the invariant function field of X′ equal to that of X. This is the birational quotient conclusion; the supplier's plurinodal corollary records only a purely inseparable invariant extension.
 
-*Needs:* ClassicalAdicEtaleCohomology §5.4, the curve step of its plurinodal alteration theorem; AdicCoefficientsAndComparisonsPartII §§PA.5.1–PA.5.4; AdicCoefficientsAndComparisonsPartII §§PA.0.2–PA.0.8, PA.0.11; SchemeAndStackFoundations §§4.16–4.20; SchemeAndStackFoundations §0.21.
+*Needs:* ClassicalAdicEtaleCohomology §5.4, the curve step of its plurinodal alteration theorem; AdicCoefficientsAndComparisonsPartII §§5.1–5.4; AdicCoefficientsAndComparisonsPartII §§0.2–0.8, §0.11; SchemeAndStackFoundations §§4.16–4.20; SchemeAndStackFoundations §0.21.
 
 **Checks.**
 
@@ -480,7 +480,7 @@ X noetherian quasi-excellent (possibly of infinite dimension; the statement is l
 
 A proof route is as follows. Reduce to X local, normal, complete of dimension d by §0.6 and §0.7; argue by induction on d, the case d = 1 being normalisation (ILO VII 2.1–2.3). Realise X (after a finite cover) as the completion of a finite-type relative curve X′ → S over a regular local S of dimension d − 1 at a closed point, with Z coming from a rare closed subset (§1.7, geometric form; §1.6). Apply §2.1, uniformize the base by induction, and note that the resulting pair is log regular (AdicCoefficientsAndComparisonsPartII §PA.4.1); resolve by Kato–Nizioł monoidal desingularization (AdicCoefficientsAndComparisonsPartII §PA.4.3; ILO VII 4.3).
 
-*Needs:* §0.7; §0.6; §1.6; §1.7; §2.1; AdicCoefficientsAndComparisonsPartII §§PA.4.1–PA.4.8; §0.2.
+*Needs:* §0.7; §0.6; §1.6; §1.7; §2.1; AdicCoefficientsAndComparisonsPartII §§4.1–4.8; §0.2.
 
 **Checks.**
 
@@ -496,7 +496,7 @@ X noetherian quasi-excellent; ℓ invertible on X; Z nowhere dense.
 
 A proof route is as follows. Reduce to X complete local normal of dimension d by §0.6 and §0.7, by induction on d (ILO IX 1). Use the prime-to-ℓ partial algebraization (§1.7) and de Jong's equivariant nodal-curve alteration (§2.1) with a group G; apply the induction hypothesis to Y′/H with H an ℓ-Sylow of G and use Abhyankar's lemma, reaching G an ℓ-group acting on log regular pairs (ILO IX 1.2–2.1, VI 1.9, 2.1). Make the action very tame by Gabber's equivariant modification theorem (AdicCoefficientsAndComparisonsPartII §PA.4.4, extending the separated modification of LefschetzPencilsAndVanishingCycles §0.10; ILO VIII 1.1), pass to the log regular quotient (LefschetzPencilsAndVanishingCycles §0.10, very tame quotients; ILO VI 3.2) and resolve it by monoidal desingularization (AdicCoefficientsAndComparisonsPartII §PA.4.3) (ILO IX 2.3).
 
-*Needs:* §0.7; §0.6; §1.7; §1.6; §2.1; §1.4; AdicCoefficientsAndComparisonsPartII §§PA.4.1–PA.4.8; LefschetzPencilsAndVanishingCycles §0.10 (very tame quotients); §0.2.
+*Needs:* §0.7; §0.6; §1.7; §1.6; §2.1; §1.4; AdicCoefficientsAndComparisonsPartII §§4.1–4.8; LefschetzPencilsAndVanishingCycles §0.10 (very tame quotients); §0.2.
 
 **Checks.**
 
@@ -1104,7 +1104,7 @@ For the top class X is normal strictly local excellent of dimension d; for group
 
 A proof route is as follows. Use the affine Lefschetz cohomological bounds for vanishing above 2d (ILO XVII 3.2). Prove the top-class generator in dimension two by resolving an excellent surface and computing the exceptional-curve cohomology with absolute purity (ILO XVII §3.4). Construct arbitrary-codimension group transitions by chains of immediate specializations. The surface computation and connectedness arguments give independence of the chain and finite-map compatibility (ILO XVII §3.5). This is part of the simultaneous induction proving Theorems 3.1.1 and 3.1.2, rather than an invocation of the final top-class theorem in the immediate-transition construction. For higher-dimensional normal strict local X, coniveau and the lower-dimensional classes show that [x] generates H²ᵈ_x (ILO XVII §3.6.2). Formal base change reduces injectivity to complete X. Embed complete X in a regular complete local scheme using Cohen structure; exceptional pullback of the already constructed regular potential complex supplies the putative pinnings and their immediate compatibility (2.4.4.1). The normal-scheme lemma Λ ≅ τ_(≤0)K and the transition square force [x] to be injective (ILO XVII §3.6.3–3.6.4, pp. 279–280). This uses the regular case, not general existence of potential dualizing complexes.
 
-*Needs:* §6.1; §5.7; AdicCoefficientsAndComparisonsPartII §§PA.0.2–PA.0.8, PA.0.11; LefschetzPencilsAndVanishingCycles §0.10; EtaleCohomologyFoundations §F.6; EtaleDualityAndPerverseSheaves §1.1; ArcTopologyAndDescent §§8.6–8.9; DeformationAndDerivedPatchingAlgebra §1.10 and the coefficient-field contract; EtaleCohomologyFoundations §F.5; EtaleDualityAndPerverseSheaves §§0.1–0.2; EtaleCohomologyFoundations §0.7 and EnhancedDerivedSheaves §§0.3–0.4 for open-immersion tensor–Hom exchange; EtaleCohomologyFoundations §0.7 for the closed-immersion support functor; the regular pinned construction in §6.3.
+*Needs:* §6.1; §5.7; AdicCoefficientsAndComparisonsPartII §§0.2–0.8, §0.11; LefschetzPencilsAndVanishingCycles §0.10; EtaleCohomologyFoundations §F.6; EtaleDualityAndPerverseSheaves §1.1; ArcTopologyAndDescent §§8.6–8.9; DeformationAndDerivedPatchingAlgebra §1.10 and the coefficient-field contract; EtaleCohomologyFoundations §F.5; EtaleDualityAndPerverseSheaves §§0.1–0.2; EtaleCohomologyFoundations §0.7 and EnhancedDerivedSheaves §§0.3–0.4 for open-immersion tensor–Hom exchange; EtaleCohomologyFoundations §0.7 for the closed-immersion support functor; the regular pinned construction in §6.3.
 
 **Checks.**
 

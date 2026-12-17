@@ -46,7 +46,8 @@ The arithmetic of lattices (duals, discriminant forms, genera) belongs to the
 [completed integral-lattices](../../Completed/IntegralLattices/README.md) roadmaps; the latter
 provides the lattices themselves. The [theta-series roadmap](../ThetaSeries/README.md) provides
 Poisson summation and the modularity of ordinary theta series; theta series with harmonic
-coefficients, used for Venkov's theorem, are built here.
+coefficients are built here at every level, cusp forms with the character of the lattice in
+positive degree, and used at level one for Venkov's theorem.
 [Geometry of numbers, quadratic forms and homogeneous arithmetic](../GeometryOfNumbersAndQuadraticArithmetic/README.md)
 provides harmonic polynomials and the packing and covering radii of a Euclidean lattice, and
 [Probabilistic and metric number theory](../ProbabilisticAndMetricNumberTheory/README.md)
@@ -457,7 +458,7 @@ API:
 - For I₂, the radius is 1/2 and density π/4; multiplying the Gram matrix by 4 doubles the radius and keeps density π/4.
 - In rank zero radius = 0 and the open-ball union is empty, of volume 0, while the total density definition gives 1; the volume interpretation requires positive rank.
 
-*Needs:* M `InnerProductSpace.volume_ball`, `ZLattice.covolume`, `IsAddFundamentalDomain`; GoN 4.4.1; L 0.3, 1.1.
+*Needs:* M `InnerProductSpace.volume_ball`, `ZLattice.covolume`, `IsAddFundamentalDomain`; GeometryOfNumbersAndQuadraticArithmetic §4.4; L 0.3, 1.1.
 
 ### 1.5 The covolume and the Hermite invariant
 
@@ -813,7 +814,7 @@ the distance to the full lattice; no integral basis attaining every minimum is r
   gives the junk value `0` there, and the last inequality would become the false `1 ≤ 0`.
 - In rank zero `coveringRadius A = 0` and GoN's covering radius of the zero lattice is `0 = ENNReal.ofReal 0`; Jarník's inequalities are stated only for `n ≥ 1`, where every `λᵢ` is a genuine minimum.
 
-*Needs:* GoN 4.4.2; SM 1.1, 1.5; L 3.2.
+*Needs:* GeometryOfNumbersAndQuadraticArithmetic §4.4; SM 1.1, 1.5; L 3.2.
 
 ### 3.4 Covering values and the covering constant
 
@@ -1363,7 +1364,9 @@ cusp form of weight `k + d` for `SL₂(ℤ)` (Venkov, Theorem 16.1, p.59; Poisso
 term vanishes because `P(0) = 0`; the `T`-law is immediate from evenness). Construct it as a Mathlib
 `CuspForm 𝒮ℒ (k + d)`. For d = 0 the polynomial is constant, say P = c, and
 `Θ_{L,c} = c · Θ_L` by linearity. In particular P = 1 recovers Theta Series'
-Θ_L ∈ M_k(SL₂(ℤ)) (its Layer 5).
+Θ_L ∈ M_k(SL₂(ℤ)) (its Layer 5). The general form is 5.10: for an even lattice of any level `N` and
+`d > 0`, `Θ_{L,P}` is a cusp form of weight `k + d` on `Γ₀(N)` with the character of `L`; this
+milestone is its case `N = 1`.
 
 API and acceptance statements:
 
@@ -1417,6 +1420,209 @@ API and acceptance statements:
 
 *Needs:* M `CuspForm.rank_eq_zero_of_weight_lt_twelve`, `discriminantEquiv`; T `mvPolynomialEquivModularForms`, `IsEven`, `IsUnimodular`, `TauCeti.leechLattice`, `TauCeti.isPosDef_leechLattice`, `TauCeti.isEven_leechLattice`, `TauCeti.isUnimodular_leechLattice`, `TauCeti.finrank_leechLattice`, `TauCeti.minimum_leechLattice`, `TauCeti.kissingNumber_leechLattice`; TS 8B; IL 6C, 6D; L 5.3, 5.4, 5.6.
 
+### 5.8 Coset theta series with polynomial coefficients
+
+For `A ∈ PosDefForm n`, `P ∈ MvPolynomial (Fin n) ℝ` read in Gram coordinates as in 5.4–5.6, and
+`v ∈ ℝⁿ`, define
+
+```text
+θ_{A,v,P}(τ) := ∑_{x ∈ ℤⁿ} P(v + x) e^{π i τ A[v + x]},
+```
+
+so that `θ_{A,0,P} = Θ_{A,P}` of 5.6. In `FormSpace A` this is the sum of `P(u) e^{π i τ ‖u‖²}` over
+the coset `v + stdLattice A` of the full lattice of 0.3: at `P = 1` it is the theta-series roadmap's
+coset series `θ_{v+L}` of `L = stdLattice A` (TS 3A), and `Θ_{A,1}` is its `Θ_L`. Through this
+identification the lattice notions of that roadmap are read for `A`: `A` is *even* when
+`stdLattice A` is (TS 2A), that is, when `A` has integer entries and even diagonal; its dual lattice
+is `A⁻¹ℤⁿ` in coordinates (0.5); and for even `A` its *level* `N` is the level of `stdLattice A`
+(TS 2E), the least `N > 0` for which `N A⁻¹` is integral with even diagonal. In 5.8–5.10 the degree
+of `P` is written `ν`, the letter `d` being the lower-right entry of a matrix of `SL₂(ℤ)`.
+
+Prove absolute and locally uniform convergence on `ℍ` and holomorphy, as in 5.6, uniformly in `v`;
+linearity in `P`; `θ_{A,v+x,P} = θ_{A,v,P}` for `x ∈ ℤⁿ`; and, for `P` homogeneous of degree `ν`,
+`θ_{A,−v,P} = (−1)^ν θ_{A,v,P}` (substitute `x ↦ −x`), so that `Θ_{A,P} = 0` for odd `ν`. For `A`
+even of level `N` and `w ∈ A⁻¹ℤⁿ`, prove
+`θ_{A,w,P}(τ) = ∑_{m ≥ 0} (∑_{x ∈ ℤⁿ, A[w+x] = 2m/N} P(w + x)) q_N^m` with `q_N = e^{2πiτ/N}`,
+a sum over finite shells, whose coefficient vanishes unless `m ≡ N A[w]/2 (mod N)`; at `w = 0`
+the constant coefficient is `P(0)`. For `P` homogeneous of degree `ν ≥ 1`, `P(0) = 0` and `0` is the
+only vector of norm `0`, so every `θ_{A,w,P}` tends to `0` at `i∞`.
+
+API:
+
+- The coset series depends only on `v` modulo `ℤⁿ`, is linear in `P`, and has parity `(−1)^ν` under `v ↦ −v`.
+- For even `A` its `q_N`-coefficients are shell sums of `P`; positive degree removes the constant term of every coset series.
+
+**Checks.**
+
+- For `A = 2I₂` (the lattice `√2 ℤ²`) and `P = x₁⁴ − 6x₁²x₂² + x₂⁴ = Re (x₁ + i x₂)⁴`, harmonic since
+  the Gram Laplacian is `½(∂₁² + ∂₂²)`, `Θ_{A,P} = ∑_{a,b} Re (a + bi)⁴ q^{a²+b²}`, which is
+  `4 (q − 4q² + 16q⁴ − 14q⁵ − 64q⁸ + 81q⁹ + 56q¹⁰ + …)`, with constant coefficient `P(0) = 0`. For
+  the harmonic `x₁² − x₂²` and `x₁x₂` every coefficient is `0`, by `(a, b) ↦ (b, a)` and
+  `(a, b) ↦ (−a, b)`: a harmonic coefficient can give the zero series.
+- The norm `P = A[x]` is not harmonic (Gram Laplacian `2n`): `Θ_{A,P} = (π i)⁻¹ dΘ_A/dτ`, whose
+  coefficients for even `A` are `2m r(2m)`, `r(2m)` the number of `x` with `A[x] = 2m`; for
+  `A = 2I₂` they begin `8q + 16q² + 32q⁴ + 80q⁵`.
+
+*Needs:* §§0.3, 0.5, 5.4, 5.6; ThetaSeries §§2.1, 2.5, 2.7, 3.1, 3.3; M `UpperHalfPlane.IsZeroAtImInfty`.
+
+### 5.9 Transformation laws with a harmonic coefficient
+
+Let `n = 2k`. **Translation.** For `A` even, `w ∈ A⁻¹ℤⁿ` and every `P`, prove
+`θ_{A,w,P}(τ + 1) = e(A[w]/2) θ_{A,w,P}(τ)`, term by term as in TS 4A (`e(x) = e^{2πix}`); hence
+`Θ_{A,P}(τ + 1) = Θ_{A,P}(τ)` and, at the level `N`, `θ_{A,w,P}(τ + N) = θ_{A,w,P}(τ)`.
+**Inversion.** For every `A ∈ PosDefForm n` (no integrality), `P` homogeneous of degree `ν` with
+`IsHarmonic A P`, `v ∈ ℝⁿ` and `τ ∈ ℍ`, prove
+
+```text
+θ_{A,v,P}(−1/τ) = (det A)^{−1/2} (−i)^k (−1)^ν τ^{k+ν} ∑_{y ∈ ℤⁿ} P(A⁻¹y) e(v · y) e^{π i τ A⁻¹[y]}
+```
+
+by TS 1A, Poisson summation for `stdLattice A` in `FormSpace A` (covolume `√(det A)`, 0.3; dual
+lattice `A⁻¹ℤⁿ`, on which `⟪v, A⁻¹y⟫ = v · y` and `‖A⁻¹y‖² = A⁻¹[y]`, 0.5), applied to the Schwartz
+function `u ↦ P(u) e^{π i σ A[u]}`, `σ = −1/τ`, translated by `v`. Its Fourier transform is 5.5's,
+in `FormSpace A` as 5.5's acceptance statement `fourier_harmonic_gaussian_complex` states it
+(obtained from the identity on `ℝⁿ` with the standard norm through an orthonormal basis of
+`FormSpace A`, 5.4 intertwining the two Laplacians and Mathlib's `Real.fourier_comp_linearIsometry`
+the two Fourier transforms): at even rank `(σ/i)^{−k} σ^{−ν} = i^k σ^{−k−ν}`, and at `σ = −1/τ`,
+`i^k (−τ)^{k+ν} = (−i)^k (−1)^ν τ^{k+ν}`. At `v = 0` this reads
+`Θ_{A,P}(−1/τ) = (det A)^{−1/2} (−i)^k (−1)^ν τ^{k+ν} Θ_{A⁻¹,P∘A⁻¹}(τ)`, where `P ∘ A⁻¹` is
+`y ↦ P(A⁻¹y)`, harmonic for `A⁻¹` because the isometry `x ↦ Ax` of 0.5 intertwines the Gram
+Laplacians (5.4); in slash form `Θ_{A,P} ∣[k+ν] S = (−1)^ν (−i)^k (det A)^{−1/2} Θ_{A⁻¹,P∘A⁻¹}`. For
+integral `A` and `w ∈ A⁻¹ℤⁿ` the sum breaks into the classes of `A⁻¹ℤⁿ/ℤⁿ`, since
+`e(w · Ax) = 1` for `x ∈ ℤⁿ`:
+
+```text
+θ_{A,w,P}(−1/τ) = (det A)^{−1/2} (−i)^k (−1)^ν τ^{k+ν} ∑_{δ ∈ A⁻¹ℤⁿ/ℤⁿ} e(A[w, δ]) θ_{A,δ,P}(τ)
+```
+
+At `ν = 0` these are TS 4A–4C for `stdLattice A`. ⚠ The constant `(−i)^k (−1)^ν τ^{k+ν}` is
+`(−i)^ν (τ/i)^{k+ν}`: the eigenvalue of 5.5 at `τ = i` times the automorphy factor of weight
+`k + ν`. The sign `(−1)^ν` is invisible on `Θ_{A,P}`, which vanishes for odd `ν` (5.8), and visible
+on the coset series (Checks).
+
+API:
+
+- Translation multiplies each coset series by `e(A[w]/2)`; inversion exchanges `A` and `A⁻¹`, with the constant `(det A)^{−1/2} (−i)^k (−1)^ν τ^{k+ν}`.
+- For integral `A` the inversion permutes the coset series of `A⁻¹ℤⁿ/ℤⁿ` up to the characters `e(A[w, δ])`.
+
+**Checks.**
+
+- `A₂ = [[2,1],[1,2]]` (`det = 3`, `k = 1`), `w = A₂⁻¹e₁ = (2/3, −1/3)` (`A₂[w] = 2/3`, a class of
+  order `3`) and `P = x₁x₂(x₁ + x₂)`, of degree `3` and harmonic: its Hessian is
+  `[[2x₂, 2x₁ + 2x₂], [2x₁ + 2x₂, 2x₁]]` and `A₂⁻¹ = (1/3)[[2,−1],[−1,2]]`, so the Gram Laplacian is
+  `(4x₂ + 4x₁ − 4(x₁ + x₂))/3 = 0`. As `Θ_{A₂,P} = 0` and `θ_{A₂,−w,P} = −θ_{A₂,w,P}` (5.8), the
+  coset law reads `θ_{A₂,w,P}(−1/τ) = (1/√3)(−i)(−1) τ⁴ (e(2/3) − e(−2/3)) θ_{A₂,w,P}(τ) = τ⁴ θ_{A₂,w,P}(τ)`,
+  since `e(2/3) − e(−2/3) = −i√3`: `θ_{A₂,w,P} ∣[4] S = θ_{A₂,w,P}`, where the law without `(−1)^ν`
+  would give `−θ_{A₂,w,P}`. The series is not zero: the three vectors `w`, `w − e₁`, `w − e₁ + e₂`
+  of norm `2/3` each give `P = −2/27`, so its first coefficient, at `q_3`, is `−2/9`.
+- `ν = 0`, `P = 1`: TS 4B–4C for `stdLattice A`.
+
+*Needs:* §§0.3, 0.5, 5.4, 5.5, 5.8; ThetaSeries §§1.1, 2.3, 4.1, 4.2, 4.3; T `ZLattice.IsEven.cexp_pi_mul_I_mul_norm_add_sq`; M `Real.fourier_comp_linearIsometry`, `ModularGroup.S` and the slash action.
+
+### 5.10 Theta series with harmonic coefficients at every level
+
+Let `A ∈ PosDefForm n` be even, `n = 2k`, of level `N` (5.8), with *character* `χ_A`, the
+nebentypus of `stdLattice A` (TS 6F): `χ_A(d) = ((−1)^k det A / d)` for `d` prime to `N`, with
+`χ_A(−1) = (−1)^k`. Let `P` be homogeneous of degree `ν ≥ 0` with `IsHarmonic A P`. Prove:
+
+- for every `M = !![a, b; c, d] ∈ Γ₀(N)`, `Θ_{A,P} ∣[k+ν] M = χ_A(d) Θ_{A,P}`: the character is that
+  of `A`, whatever `P` and `ν`;
+- for every `w ∈ A⁻¹ℤⁿ` and every `M ∈ Γ(N)`, `θ_{A,w,P} ∣[k+ν] M = θ_{A,w,P}`;
+- for every `M ∈ SL₂(ℤ)` and `w ∈ A⁻¹ℤⁿ`, `Θ_{A,P} ∣[k+ν] M` and `θ_{A,w,P} ∣[k+ν] M` are bounded at
+  `i∞`, and for `ν ≥ 1` they tend to `0` there: the series vanish at every cusp, not only at `i∞`;
+- *the per-term coefficients*: for `M ∈ Γ(N)` with `c > 0` and `a` odd and positive, and
+  `w ∈ A⁻¹ℤⁿ`, the splitting below writes `θ_{A,w,P} ∣[k+ν] M` as
+  `(−1)^ν ∑_{m ∈ A⁻¹ℤⁿ} κ_M(w, m) P(m) e^{π i τ A[m]}`, with `κ_M(w, m)` independent of `P`; then
+  `κ_M(w, m) = 1` for `m ∈ −w + ℤⁿ` and `0` otherwise. For `w = 0` and `M ∈ Γ₀(N)` with `c > 0` and
+  `a` odd and positive, `κ_M(0, m) = χ_A(d)` for `m ∈ ℤⁿ` and `0` otherwise;
+- hence `Θ_{A,P}` is the underlying function of a modular form of weight `k + ν` on `Γ₁(N)` in
+  `modFormCharSpace (k + ν) (MulChar.toUnitHom χ_A)`, and for `ν ≥ 1` of a Mathlib `CuspForm` on
+  `Γ₁(N)` in `cuspFormCharSpace (k + ν) (MulChar.toUnitHom χ_A)`, which through
+  `mem_cuspFormCharSpace_iff_nebentypus` is `Θ_{A,P} ∈ S_{k+ν}(Γ₀(N), χ_A)`; each `θ_{A,w,P}` is the
+  underlying function of a modular form of weight `k + ν` on `Γ(N)`, a cusp form for `ν ≥ 1`.
+
+For `L` positive definite and even with basis `b`, at `A = gramForm hL b` this is
+`Θ_{L,P} ∈ M_{k+ν}(Γ₀(N_L), χ_L)`, in `S_{k+ν}(Γ₀(N_L), χ_L)` for `ν ≥ 1`, with the level and
+character of `L` (0.4, TS 2D). The case `N = 1`, where `A` is even unimodular, `χ_A` is trivial
+and `Γ₀(1) = SL₂(ℤ)`, is 5.6; the case `ν = 0`, `P = c` constant, is `c` times TS 7C–7E for
+`stdLattice A`.
+
+*Route.* The transformation laws with a polynomial weight are 5.9; the rest is the argument of
+TS 7B–7E with the weight `P(m)` carried along each term and the Gauss sums untouched.
+
+- *The splitting.* For `M = !![a, b; c, d] ∈ SL₂(ℤ)` with `c > 0` and no level condition, split
+  `ℤⁿ` into the classes `y + cℤⁿ`: since `A` is even, `e^{π i A[y + cx] a/c} = e(a A[y]/(2c))`, and
+  `P(y + cx) = c^ν P(y/c + x)`. Applying 5.9 at `v = y/c` and `σ = (cτ + d)/c`, as TS 7B applies
+  TS 4C, gives
+  `Θ_{A,P}(Mτ) = (det A)^{−1/2} (−1)^ν ((cτ + d)/(ic))^k (cτ + d)^ν ∑_{m ∈ A⁻¹ℤⁿ} G_A(a, c; m) e(d A[m]/(2c)) P(m) e^{π i τ A[m]}`,
+  with `G_A(a, c; m) = ∑_{y ∈ ℤⁿ/cℤⁿ} e(a A[y]/(2c) + A[y, m]/c)`, TS 6A's twisted Gauss sum of
+  `stdLattice A`; the factor `c^ν` cancels against `σ^{k+ν}`. For `θ_{A,w,P}` the same holds with
+  `w + ℤⁿ` split modulo `cℤⁿ` and TS 7E's Gauss sums over translates `ZLattice.cosetGaussSum` in
+  place of `G_A(a, c; m)`. So `κ_M(w, m) = (det A)^{−1/2} (ic)^{−k} e(d A[m]/(2c))` times the Gauss
+  sum, the coefficient of `e^{π i τ A[m]}` at `P = 1`.
+- *`Γ₀(N)`.* By TS 7A reduce to `c > 0` and `a` odd and positive: `T` fixes `Θ_{A,P}` (5.9), and `εI`
+  acts in weight `k + ν` by `ε^{k+ν}` (`ModularForm.slash_neg_one`), which on `Θ_{A,P}` is
+  `ε^k = χ_A(ε)` because `Θ_{A,P} = 0` for odd `ν`; this also settles `c = 0`. For `c > 0` and
+  `N ∣ c`, TS 6A removes every `m ∉ ℤⁿ` and completing the square gives
+  `G_A(a, c; m) e(d A[m]/(2c)) = G_A(a, c)` for `m ∈ ℤⁿ`, as in TS 7B, and TS 6E turns
+  `(det A)^{−1/2} (ic)^{−k} G_A(a, c)` into `(D_A / a) = χ_A(d)`, `D_A = (−1)^k det A`, as in TS 7C.
+  So `Θ_{A,P} ∣[k+ν] M = (−1)^ν χ_A(d) Θ_{A,P} = χ_A(d) Θ_{A,P}`.
+- *`Γ(N)`.* By TS 7A's reduction in `Γ(N)`: `T^N` fixes `θ_{A,w,P}` (5.9); if `c = 0` and `ε = −1`,
+  then `N ∣ 2`, so `k` is even (TS 6C) and `2w ∈ ℤⁿ`, whence
+  `θ_{A,w,P} = θ_{A,−w,P} = (−1)^ν θ_{A,w,P}` and `−I`, acting by `(−1)^ν`, fixes it. For `c > 0` and
+  `a` odd and positive, `ZLattice.cosetGaussSum_eq_zero` gives `κ_M(w, m) = 0` unless `m ∈ −w + ℤⁿ`.
+  At `m = −aw + ℓ`, `ℓ ∈ ℤⁿ` (the same class, as `N ∣ a − 1` and `N w ∈ ℤⁿ`), the phase of
+  `ZLattice.cosetGaussSum_eq_of_mem` times `e(d A[m]/(2c))` is
+  `e(b (a A[w]/2 − A[w, ℓ] − d A[ℓ]/2)) = 1`, since `ad − bc = 1`, `N ∣ b`, `N A[w]/2 ∈ ℤ`,
+  `A[w, ℓ] ∈ ℤ` and `A[ℓ]/2 ∈ ℤ`; and TS 6E gives `(det A)^{−1/2} (ic)^{−k} G_A(a, c) = χ_A(a) = 1`.
+  So `κ_M(w, m) = 1` on `−w + ℤⁿ` and `θ_{A,w,P} ∣[k+ν] M = (−1)^ν θ_{A,−w,P} = θ_{A,w,P}` (5.8).
+  ⚠ For odd `ν` this is where the sign of 5.9 is needed: it cancels `θ_{A,−w,P} = −θ_{A,w,P}`.
+- *Every cusp.* For `c > 0` the splitting bounds `|(Θ_{A,P} ∣[k+ν] M)(τ)|` by
+  `(det A)^{−1/2} c^k ∑_{m ∈ A⁻¹ℤⁿ} |P(m)| e^{−π A[m] Im τ}`, since `|G_A(a, c; m)| ≤ c^{2k}`, the
+  number of classes, and the same bound holds for the coset series. For `ν ≥ 1` the term `m = 0` is
+  `P(0) = 0`, and for `Im τ ≥ 1` every other term is at most `e^{−π μ (Im τ − 1)}` times its value at
+  `Im τ = 1`, with `μ = min A⁻¹ > 0` (1.1 for the dual form, 0.5); so the slash tends to `0` as
+  `Im τ → ∞`, and for `ν = 0` it is bounded. For `c = 0`, `M = ±T^b` and 5.8–5.9 apply; for `c < 0`,
+  `−M` has `c > 0` and the same slash up to the sign `(−1)^{k+ν}`. Mathlib's
+  `OnePoint.isZeroAt_iff_exists_SL2Z` turns these limits into the vanishing at every cusp;
+  holomorphy is 5.8, and the bundled forms and the two spellings are built as in TS 7D.
+
+API and acceptance statements:
+
+- `exists_cuspForm_harmonicTheta_level`: For `A` even of rank `n = 2k`, with the level `N` and nebentypus `χ_A` of `stdLattice A`, and a homogeneous `P` of degree `ν > 0` with `IsHarmonic A P`, `Θ_{A,P}` is the underlying function of a Mathlib `CuspForm` of weight `k + ν` on `Γ₁(N)` in `cuspFormCharSpace (k + ν) (MulChar.toUnitHom χ_A)`.
+
+API:
+
+- The theta series with a harmonic coefficient has the character of its form at every level; the coset series are invariant under `Γ(N)`.
+- Positive harmonic degree gives cusp forms, vanishing at every cusp; degree zero gives the modular forms of the theta-series roadmap.
+
+**Checks.**
+
+- `A = 2I₂` (`k = 1`, `det = 4`, `N = 4`, `χ_A = (−4/·)`) and `P = Re (x₁ + i x₂)⁴`:
+  `Θ_{A,P} = 4 (q − 4q² + 16q⁴ − 14q⁵ − …)` (5.8) is a nonzero cusp form of weight `5` on `Γ₀(4)`
+  with character `(−4/·)`; `!![3, 2; 4, 3]` changes its sign, `(−4/3) = −1`, and
+  `χ_A(−1) = −1 = (−1)^5` is the parity a nonzero cusp form of odd weight needs
+  (`TauCeti.char_neg_one_of_cuspFormCharSpace_ne_bot`). With `P = x₁² − x₂²` the series is `0`, a
+  cusp form of weight `3`.
+- Harmonicity is needed: `P = A[x]` has Gram Laplacian `2n`, and differentiating
+  `Θ_A(Mτ) = χ_A(d) (cτ + d)^k Θ_A(τ)` (TS 7C), with `Θ_{A,A[·]} = (π i)⁻¹ Θ_A'` (5.8), gives
+  `Θ_{A,A[·]} ∣[k+2] M = χ_A(d) (Θ_{A,A[·]} + k c (π i (cτ + d))⁻¹ Θ_A)` for `M ∈ Γ₀(N)`: the
+  quasimodular term `k c (π i (cτ + d))⁻¹ Θ_A` survives. For `A = 2I₂`, `M = !![1, 0; 4, 1]` and
+  `τ = i` it is `4 (π i (1 + 4i))⁻¹ Θ_A(i) ≠ 0`, as `Θ_A(i) ≥ 1` (TS 3C).
+- Degree two: `P_u(x) = (uᵀAx)² − A[u] A[x]/n` is harmonic for every `u ∈ ℝⁿ`, its Hessian
+  `2 (Au)(Au)ᵀ − (2A[u]/n) A` having `tr(A⁻¹ ·) = 2A[u] − 2A[u] = 0`. For `F = ℚ(√−7)`, the Gram matrix
+  of `O_F` for `⟪x, y⟫ = Tr_{F/ℚ}(x ȳ)` on `1, (1 + √−7)/2` is `A = [[2,1],[1,4]]`: even, `det = 7`,
+  level `7` (`7A⁻¹ = [[4,−1],[−1,2]]`), `χ_A = (−7/·)`. At `u = e₁`,
+  `P_u = 2x₁² + 2x₁x₂ − 3x₂²` (that is, `2 Re(x²)` for `x ∈ O_F`), and
+  `Θ_{A,P_u} = 4 (q − 3q² + 5q⁴ − 7q⁷ − 3q⁸ + 9q⁹ − 6q¹¹ + …)` is a cusp form of weight `3` on
+  `Γ₀(7)` with character `(−7/·)`, which `!![3, 1; 14, 5]` multiplies by `(−7/5) = −1`.
+- Odd degree on the coset series: for `A₂`, `w` and `P = x₁x₂(x₁ + x₂)` of 5.9's Check (`N = 3`),
+  `Θ_{A₂,P} = 0` while `θ_{A₂,w,P}`, with first coefficient `−2/9`, is fixed in weight `4` by
+  `!![4, 3; 9, 7]` and `!![−2, −3; 3, 4]` in `Γ(3)` and multiplied by `e(1/3)` under `T`: a version on
+  `Γ₁(3)` would be false.
+
+*Needs:* §§0.4, 1.1, 5.8, 5.9; ThetaSeries §§2.4, 6.1, 6.3, 6.5, 6.6, 7.1, 7.2, 7.3, 7.4, 7.5; M `CuspForm`, `ModularForm.slash_neg_one`, `OnePoint.isZeroAt_iff_exists_SL2Z`, `CongruenceSubgroup.Gamma`, `CongruenceSubgroup.Gamma0`, `CongruenceSubgroup.Gamma1`, `MulChar.toUnitHom`; T `modFormCharSpace`, `cuspFormCharSpace`, `mem_modFormCharSpace_iff_nebentypus`, `mem_cuspFormCharSpace_iff_nebentypus`, `ZLattice.cosetGaussSum`, `ZLattice.cosetGaussSum_eq_zero`, `ZLattice.cosetGaussSum_eq_of_mem`, and for the Checks `TauCeti.char_neg_one_of_cuspFormCharSpace_ne_bot`.
+
 ### Examples
 
 The local Checks above and the worked examples below fix the normalizations used in this layer.
@@ -1432,6 +1638,9 @@ The local Checks above and the worked examples below fix the normalizations used
 | 5.5 | GoN §4.3 `fourier_harmonic_gaussian`; M `SchwartzMap.fourierTransformCLM`; TS Layer 1 `gaussian`, `fourier_gaussian`; L 5.4 |
 | 5.6 | TS Layer 1 `poissonSummation`, Layer 5; M `CuspForm`; T `IsEven`, `IsUnimodular`; IL 6C (`E₈` even unimodular); L 0.3, 5.4, 5.5 |
 | 5.7 | M `CuspForm.rank_eq_zero_of_weight_lt_twelve`, `discriminantEquiv`; T `mvPolynomialEquivModularForms`, `IsEven`, `IsUnimodular`, `TauCeti.leechLattice`, `TauCeti.isPosDef_leechLattice`, `TauCeti.isEven_leechLattice`, `TauCeti.isUnimodular_leechLattice`, `TauCeti.finrank_leechLattice`, `TauCeti.minimum_leechLattice`, `TauCeti.kissingNumber_leechLattice`; TS 8B; IL 6C, 6D; L 5.3, 5.4, 5.6 |
+| 5.8 | TS 2A, 2E, 2G, 3A, 3C; M `UpperHalfPlane.IsZeroAtImInfty`; L 0.3, 0.5, 5.4, 5.6 |
+| 5.9 | TS 1A, 2C, 4A–4C; T `ZLattice.IsEven.cexp_pi_mul_I_mul_norm_add_sq`; M `Real.fourier_comp_linearIsometry`, `ModularGroup.S`, the slash action; L 0.3, 0.5, 5.4, 5.5, 5.8 |
+| 5.10 | TS 2D, 6A, 6C, 6E, 6F, 7A–7E; M `CuspForm`, `ModularForm.slash_neg_one`, `OnePoint.isZeroAt_iff_exists_SL2Z`, `CongruenceSubgroup.Gamma`, `CongruenceSubgroup.Gamma0`, `CongruenceSubgroup.Gamma1`, `MulChar.toUnitHom`; T `modFormCharSpace`, `cuspFormCharSpace`, `mem_modFormCharSpace_iff_nebentypus`, `mem_cuspFormCharSpace_iff_nebentypus`, `ZLattice.cosetGaussSum`, `ZLattice.cosetGaussSum_eq_zero`, `ZLattice.cosetGaussSum_eq_of_mem`; L 0.4, 1.1, 5.8, 5.9 |
 
 ## Layer 6: universality
 
@@ -1803,13 +2012,18 @@ not equality to a floating-point number. The universality, design, perfection an
 results explain the corresponding mathematical predicates. The completeness of a stored list of
 classes is IntegralLattices §9B's (exhaustion from the mass); no database procedure is a target here.
 
+[Gross–Zagier formulas and arithmetic heights, part II](../GrossZagierAndArithmeticHeightsPartII/README.md)
+consumes 5.10 in its §12.5: for an imaginary quadratic field `F` of odd discriminant `−D`, the theta
+series of the even lattice `L_0(Φ)` of rank `2n − 4` and level `D`, with the harmonic coefficients
+`P_u` of degree `2`, are cusp forms of weight `n` on `Γ₀(D)` with character `χ_F^n`.
+
 ## Explicit scope exclusions
 
 Beyond *Not owned here*: exact values of the covering constants Θₙ and the covering analogue of Voronoi's
 theory; the classification of the shallow holes of the Leech lattice (Borcherds–Conway–Queen,
 Conway–Sloane, Ch. 25), which 3.4 does not use; the kissing number problem for non-lattice arrangements and the lattice kissing maxima in
 ranks `9`–`23`; dual-extreme theory beyond the definition of `γ'`; designs that are not shells of
-lattices and the Delsarte–Goethals–Seidel bounds; harmonic theta series at level `N > 1`; the
+lattices and the Delsarte–Goethals–Seidel bounds; the
 enumeration of universal lattices beyond the two theorems; regular ternary forms; counterexamples
 to tensor-minimum multiplicativity as constructions; the K3-surface applications of the
 Festi–Veniani index. None of them replaces a milestone above.
@@ -1871,8 +2085,10 @@ Layers 1–7 ──► downstream applications
 
 Layer 0 first. Layers 3, 6 and 7 are independent of one another and of Layers 2, 4 and 5 once Layer
 1 is in place, and can proceed in parallel. Layer 2 needs 1.7–1.9 and ProbabilisticAndMetricNumberTheory §4.9b; Layer 4 needs
-Layer 2 for 4.3 and 4.10; Layer 1.9 consumes SM 0.1.2 and 1.1 and Tau Ceti's Minkowski upper inequality; Layer 5 needs 4.1–4.5 for 5.3 and Theta Series
-Layer 1 for 5.5–5.6. The downstream applications consume these results.
+Layer 2 for 4.3 and 4.10; Layer 1.9 consumes SM 0.1.2 and 1.1 and Tau Ceti's Minkowski upper inequality; Layer 5 needs 4.1–4.5 for 5.3, Theta Series
+Layer 1 for 5.5–5.6, and, for 5.8–5.10, Theta Series §§1.1, 2.1, 2.3, 2.4, 2.5, 2.7, 3.1, 3.3, 4.1,
+4.2, 4.3, 6.1, 6.3, 6.5, 6.6, 7.1, 7.2, 7.3, 7.4 and 7.5. The downstream applications consume these
+results.
 
 ## Scope and ownership
 
@@ -1895,8 +2111,9 @@ Layer 1 for 5.5–5.6. The downstream applications consume these results.
   neighbour relation; finite classifications for ranks `≤ 8`; the finiteness of eutactic
   forms up to similarity (Layer 4).
 - Spherical `t`-designs in a real inner product space, the moment criterion, design lattices,
-  strongly perfect lattices, Gram-metric harmonicity, theta series with harmonic coefficients and
-  their modularity, Venkov's theorem (Layer 5).
+  strongly perfect lattices, Gram-metric harmonicity, theta series with harmonic coefficients, their
+  coset series and transformation laws, and their modularity at every level (cusp forms with the
+  character of the lattice in positive degree), Venkov's theorem (Layer 5).
 - Universality, the truant, escalators, the escalation lemma, the 15 theorem and the 290 theorem
   (Layer 6).
 - Tensor products of forms and lattices, their rank, determinant, definiteness and minimum,
@@ -1955,7 +2172,13 @@ Layer 1 for 5.5–5.6. The downstream applications consume these results.
   number is Tau Ceti's `TauCeti.kissingNumber_leechLattice`, not Theta Series 8D, whose `Λ` is
   the sphere-packing project's model of the Leech lattice. Layer 5 here builds
   theta series *with harmonic coefficients*, which that roadmap explicitly leaves out; the scalar
-  theta series is never redefined.
+  theta series is never redefined. For 5.8–5.10 that roadmap's lattice notions are read for the
+  lattice `stdLattice A` of 0.3: evenness and the dual, the covolume and the finite discriminant
+  group, the level and coset shells (2A, 2C, 2E, 2G), the theta and coset series (3A, 3C), the
+  translation and inversion laws (4A–4C), the Gauss sums, Milgram's corollary on
+  the parity of `k`, their closed form and the nebentypus (6A, 6C, 6E, 6F), and the reductions, the
+  coset splitting, the Hecke–Schoeneberg theorem, the theta form of level `N` and the coset series on
+  `Γ(N)` (7A–7E); their analogues with a harmonic coefficient are stated and proved in 5.8–5.10.
 - **From Successive Minima** (cited by milestone, no Lean declaration here): `successiveMin L K i` (1.1),
   `minkowski_second_lower` (2.1.4); the upper theorem is Tau Ceti's
   `ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume`
@@ -2052,7 +2275,16 @@ lines, is cited as it is at those revisions.
   bridge, 2G shells and representation numbers of the real model, Layer 5 the level-one modularity
   of the theta series of an even unimodular lattice (5.6), Layer 7 (7C–7D) the Hecke–Schoeneberg
   theorem `Θ_L ∈ M_k(Γ₀(N), χ_L)` for an even lattice of rank `2k` and level `N` (6.4), 8B
-  `r_{E₈}(2) = 240` as a corollary of the theta identity `Θ_{E₈} = E₄`.
+  `r_{E₈}(2) = 240` as a corollary of the theta identity `Θ_{E₈} = E₄`. For 5.8–5.10, applied to the
+  full lattice `stdLattice A` of `FormSpace A`: 1A Poisson summation; 2A evenness and the dual, 2C
+  the covolume and the finite discriminant group, 2D the comparison of levels with the rational
+  model, 2E the level, 2G coset shells; 3A the theta and coset series, 3C their `q`-expansions; 4A the
+  translation law, 4B and 4C the inversion laws, compared at `ν = 0`; 6A the twisted Gauss sums
+  with their vanishing and completed square, 6C the evenness of `k` at level dividing `2`, 6E the
+  closed form of the Gauss sum, 6F the nebentypus `χ_L` with its values and parity; 7A the
+  reductions in `Γ₀(N)` and `Γ(N)`, 7B the coset splitting, 7C the Hecke–Schoeneberg theorem, 7D the
+  theta form of level `N` in the character space, 7E the coset series on `Γ(N)` with the Gauss sums
+  over translates.
 - [Successive minima and Minkowski's theorems](../SuccessiveMinima/README.md): 1.1 the real
   successive minima `successiveMin L K i` of a convex body with respect to a lattice, 2.1.4 the lower half of Minkowski's second theorem. The upper half is Tau Ceti's
   `ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume`, as Successive Minima
@@ -2095,7 +2327,11 @@ lines, is cited as it is at those revisions.
 | `fderiv`, `HasFDerivAt` | `Mathlib/Analysis/Calculus/FDeriv/` | 4.5, 4.7 |
 | `MvPolynomial`, `MvPolynomial.pderiv`, `MvPolynomial.totalDegree`, `MvPolynomial.restrictTotalDegree`, `MvPolynomial.eval` | `Mathlib/Algebra/MvPolynomial/{Basic,PDeriv,Degrees,Eval}.lean`, `Mathlib/RingTheory/MvPolynomial/Basic.lean` | 5.1, 5.4 |
 | `SchwartzMap.fourierTransformCLM` | `Mathlib/Analysis/Distribution/SchwartzSpace/Fourier.lean` | 5.5 |
-| `ModularForm`, `CuspForm`, `CuspForm.rank_eq_zero_of_weight_lt_twelve`, `CuspForm.rank_eq_one_of_weight_eq_twelve`, `ModularForm.levelOne_odd_weight_eq_zero`, `discriminantEquiv` | `Mathlib/NumberTheory/ModularForms/Basic.lean`, `Mathlib/NumberTheory/ModularForms/LevelOne/DimensionFormula.lean` | 5.6, 5.7 |
+| `Real.fourier_comp_linearIsometry` (the Fourier transform commutes with a linear isometry) | `Mathlib/Analysis/Fourier/FourierTransform.lean` | 5.9 |
+| `ModularForm`, `CuspForm`, `CuspForm.rank_eq_zero_of_weight_lt_twelve`, `CuspForm.rank_eq_one_of_weight_eq_twelve`, `ModularForm.levelOne_odd_weight_eq_zero`, `discriminantEquiv` | `Mathlib/NumberTheory/ModularForms/Basic.lean`, `Mathlib/NumberTheory/ModularForms/LevelOne/DimensionFormula.lean` | 5.6, 5.7, 5.10 |
+| `ModularForm.slash_neg_one` (`−I` acts by `(−1)^k`), `ModularGroup.S`, `CongruenceSubgroup.Gamma`, `CongruenceSubgroup.Gamma0`, `CongruenceSubgroup.Gamma1` | `Mathlib/NumberTheory/ModularForms/SlashActions.lean`, `Mathlib/LinearAlgebra/Matrix/SpecialLinearGroup.lean`, `Mathlib/NumberTheory/ModularForms/CongruenceSubgroups.lean` | 5.9, 5.10 |
+| `UpperHalfPlane.IsZeroAtImInfty`, `OnePoint.isZeroAt_iff_exists_SL2Z` (at a cusp of `SL₂(ℤ)`, vanishing is the decay at `i∞` of one slash) | `Mathlib/Analysis/Complex/UpperHalfPlane/FunctionsBoundedAtInfty.lean`, `Mathlib/NumberTheory/ModularForms/BoundedAtCusp.lean` | 5.8, 5.10 |
+| `MulChar.toUnitHom` | `Mathlib/NumberTheory/MulChar/Basic.lean` | 5.10 |
 | `Nat.sum_four_squares` | `Mathlib/NumberTheory/SumFourSquares.lean` | 6.1, worked examples |
 | `TensorProduct`, `LinearMap.BilinForm.tensorDistrib`, `tensorDistrib_tmul`, `Basis.tensorProduct` | `Mathlib/LinearAlgebra/TensorProduct/Defs.lean`, `Mathlib/LinearAlgebra/BilinearForm/TensorProduct.lean`, `Mathlib/LinearAlgebra/TensorProduct/Basis.lean` | 7.1 |
 | `Matrix.kronecker`, `Matrix.det_kronecker`, `Matrix.kroneckerMap` | `Mathlib/LinearAlgebra/Matrix/Kronecker.lean` | 7.1, 7.2 |
@@ -2125,7 +2361,9 @@ dimension formula gives `S_k(SL₂(ℤ)) = 0` for `k < 12` and `dim S₁₂ = 1`
 | `TauCeti.leechLattice`, `TauCeti.finrank_leechLattice`, `TauCeti.isEven_leechLattice`, `TauCeti.isUnimodular_leechLattice`, `TauCeti.isPosDef_leechLattice`, `TauCeti.discriminant_leechLattice`, `TauCeti.minimum_leechLattice`, `TauCeti.vectorsOfNorm_two_leechLattice`, `TauCeti.kissingNumber_leechLattice` | `…/Rank24/Leech/{Basic,Minimum,MinimalVectors}.lean` | 3.4, 4.11, 5.7, worked examples |
 | `TauCeti.ModularForm.mvPolynomialEquivModularForms`, the level-one graded ring | `TauCeti/NumberTheory/ModularForms/LevelOne/GradedRing.lean` | 5.7 |
 | `TauCeti.ModularForm.valence_formula_weighted`, `TauCeti.ModularForm.valence_formula_finiteIndex` | `TauCeti/NumberTheory/ModularForms/LevelOne/ValenceFormula.lean`, `TauCeti/NumberTheory/ModularForms/Norm/Cusps.lean` | 4.11 |
-| `modFormCharSpace`, `cuspFormCharSpace`, `TauCeti.forall_heckeTCompositeGamma0_eq_coeff_smul_iff`, `HeckeRing.GL2.Newform`, `HeckeRing.GL2.Newform.basis`, `TauCeti.isCompl_cuspFormsOld_cuspFormsNew`, `HeckeRing.GL2.Newform.qExpansion_coeff_prime_sq_of_factorization_eq_one`, `HeckeRing.GL2.Newform.norm_qExpansion_coeff_prime_of_factorization_conductor_eq`, `HeckeRing.GL2.Newform.qExpansion_coeff_prime_eq_zero_of_factorization_conductor_lt` | `TauCeti/NumberTheory/ModularForms/DiamondOperators.lean`, `TauCeti/NumberTheory/ModularForms/HeckeSlash/Nebentypus/CoefficientCriterion.lean`, `TauCeti/NumberTheory/ModularForms/Newforms/{Newform,OrthogonalBasis,Basic}.lean`, `TauCeti/NumberTheory/ModularForms/Newforms/BadPrime/Classification.lean` | 6.4 |
+| `mem_modFormCharSpace_iff_nebentypus`, `mem_cuspFormCharSpace_iff_nebentypus` (membership in a character space is the transformation law on `Γ₀(N)`), `TauCeti.char_neg_one_of_cuspFormCharSpace_ne_bot` (a nonzero `S_k(Γ₁(N), χ)` has `χ(−1) = (−1)^k`) | `TauCeti/NumberTheory/ModularForms/DiamondOperators.lean`, `TauCeti/NumberTheory/ModularForms/Parity.lean` | 5.10 |
+| `ZLattice.cosetGaussSum`, `ZLattice.cosetGaussSum_eq_zero`, `ZLattice.cosetGaussSum_eq_of_mem` (the Gauss sums over a translate of an even lattice, their vanishing off one class and their evaluation by completing the square), `ZLattice.IsEven.cexp_pi_mul_I_mul_norm_add_sq` (`e^{π i ‖w + x‖²} = e^{π i ‖w‖²}` for `w` in the dual of an even lattice) | `TauCeti/Algebra/Module/ZLattice/CosetGaussSum.lean`, `TauCeti/NumberTheory/ModularForms/ThetaSeries/Translation.lean` | 5.9, 5.10 |
+| `modFormCharSpace`, `cuspFormCharSpace`, `TauCeti.forall_heckeTCompositeGamma0_eq_coeff_smul_iff`, `HeckeRing.GL2.Newform`, `HeckeRing.GL2.Newform.basis`, `TauCeti.isCompl_cuspFormsOld_cuspFormsNew`, `HeckeRing.GL2.Newform.qExpansion_coeff_prime_sq_of_factorization_eq_one`, `HeckeRing.GL2.Newform.norm_qExpansion_coeff_prime_of_factorization_conductor_eq`, `HeckeRing.GL2.Newform.qExpansion_coeff_prime_eq_zero_of_factorization_conductor_lt` | `TauCeti/NumberTheory/ModularForms/DiamondOperators.lean`, `TauCeti/NumberTheory/ModularForms/HeckeSlash/Nebentypus/CoefficientCriterion.lean`, `TauCeti/NumberTheory/ModularForms/Newforms/{Newform,OrthogonalBasis,Basic}.lean`, `TauCeti/NumberTheory/ModularForms/Newforms/BadPrime/Classification.lean` | 5.10 (the two character spaces), 6.4 |
 | `TauCeti.IntegralLattice.successiveMinimum`, `IsPosSemidef.successiveMinimum_zero`, `IsPosDef.minimum_le_rpow_mul_determinant_rpow`, `minimum_typeARootLattice_two_eq_rpow_mul_determinant_rpow`, `LinearMap.BilinForm.exists_isPrimitive_forall_apply_self_le`, `LinearMap.BilinForm.exists_ne_zero_three_pow_mul_pow_le_four_pow_mul_det` | `…/PosDef/{SuccessiveMinima,Hermite}.lean`, `…/RootLattice/TypeA/Hermite.lean`, `TauCeti/LinearAlgebra/BilinearForm/Hermite.lean` | 1.6; 1.8 (the model of its route) |
 | `TauCeti.IntegralLattice.IsPosDef.minimum_le_mul_determinant_rpow`, `TauCeti.IntegralLattice.IsMinkowskiReduced`, `TauCeti.IntegralLattice.IsPosSemidef.exists_isMinkowskiReduced`, `TauCeti.IntegralLattice.IsMinkowskiReduced.monotone_integralNorm`, `TauCeti.IntegralLattice.IsMinkowskiReduced.two_mul_abs_integralForm_le`, `TauCeti.IntegralLattice.IsMinkowskiReduced.integralNorm_le_factorial_sq_mul_successiveMinimum`, `TauCeti.IntegralLattice.IsMinkowskiReduced.prod_integralNorm_mul_pi_pow_le`, `TauCeti.IntegralLattice.kissingNumber_typeE₈RootLattice` | `…/PosDef/{Minkowski,Reduction,ReducedGram}.lean`, `…/RootLattice/TypeE/Roots.lean` | 1.6, 1.9, 7.2, worked examples |
 | `ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume` (the upper half of Minkowski's second theorem) | `TauCeti/NumberTheory/GeometryOfNumbers/MinkowskiSecond.lean` | 1.9 |

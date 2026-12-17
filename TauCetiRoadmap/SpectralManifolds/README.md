@@ -392,7 +392,7 @@ matrix acting on the right). Its Hermitian form, conjugate-linear in the first a
 `h(ξ, η) = Σ_i η_i ξ_i*`, so that `h(aξ, bη) = b h(ξ, η) a*` (Connes 2008, §2, condition 5, stated
 there with columns).
 *Needs:* §§1.2, 2.2; NoncommutativeGeometry N4 linear Dixmier trace; §4.4 for the choice of `Tr_ω`;
-HilbertModules H1 for the opposite-algebra convention; Mathlib `Matrix.mulVecLin_transpose`,
+HilbertModules Layer 1 for the opposite-algebra convention; Mathlib `Matrix.mulVecLin_transpose`,
 `IsStarProjection`, `isStarProjection_iff'`, `Matrix.star_eq_conjTranspose`.
 
 It comes with the following API.
@@ -616,7 +616,7 @@ self-adjoint idempotent from local frames on the open sets where minors are inve
 continuous image bundle is Tau Ceti's `TauCeti.rangeVectorBundle`). This needs only smooth bundles
 and sections, not a Dirac operator or Layer 6.
 *Needs:* PseudodifferentialOperators P1.0; SmoothBundlesConnections Layer 2; ComplexKahlerGeometry K5a;
-TopologicalKTheory T1; HilbertModules H1, H5; Tau Ceti `TauCeti.rangeVectorBundle`,
+TopologicalKTheory T1; HilbertModules Layer 1, Layer 5; Tau Ceti `TauCeti.rangeVectorBundle`,
 `TauCeti.exists_continuous_injective_fin_of_compactSpace`; Mathlib `ContMDiffSection`,
 `ContMDiffVectorBundle`, `Module.Projective`, `Module.Finite`.
 
@@ -682,7 +682,7 @@ Under the commutative strongly regular package, prove that for `T ∈ A″` the 
 equivalent: `T ∈ 𝒜`; `T` and `[D, T]` lie in the domain of every power of `δ`; `T` lies in the
 domain of every power of `δ`; `T(H∞) ⊂ H∞` (Connes 2008, Lemma 2.1; the API below is Propositions
 2.2–2.3). *Route:* the centre formula of §3.4 and binomial domain estimates for powers of `|D|`.
-*Needs:* §§1.2–1.3, 2.2, 3.4; BanachAlgebras A1–A3 (spectrum, holomorphic calculus, characters);
+*Needs:* §§1.2–1.3, 2.2, 3.4; BanachAlgebras Layers 1–3 (spectrum, holomorphic calculus, characters);
 Tau Ceti `AlgHom.spectrum_apply_eq`; §3.2; §3.6 for nuclearity.
 
 It comes with the following API.
@@ -1144,7 +1144,7 @@ from local coordinates and partitions of unity, with the factor `i^(−p(p+1)/2)
 Clifford convention, and verify smooth projectivity, absolute continuity with its correctly scaled
 Hermitian form (§7.6), dimension, and regularity of every smooth bundle endomorphism by the `D²`-test
 of §1.3. Zero-dimensional compact manifolds are §11.3, not this construction with `p = 0`.
-*Needs:* SpinGeometry G2, G3.4 and G6.4 (chirality, exterior connection, exterior Dirac operator);
+*Needs:* SpinGeometry Layer 2, G3.4 and G6.4 (chirality, exterior connection, exterior Dirac operator);
 PseudodifferentialOperators P6 (ellipticity); the geometric part of §7.6 (leading trace), which uses
 no part of this layer; §§1.3, 1.7, 3.3.
 
@@ -1463,7 +1463,7 @@ line-twist formulas against that carrier (Plymen 1986, §2.9 and the proof of Th
 representations `CliffordAlgebra.spinCGroupHalfSpinRep`, whose chirality `CliffordAlgebra.chirality`
 is the same `Γ`. No second Spinᶜ group or torsor is defined; the Spin-lift theory of SpinGeometry G4
 stays its single owner.
-*Needs:* FourManifolds F4 (§4.1); SpinGeometry G4 (Spin lifts) and its rank-zero convention; Tau Ceti
+*Needs:* FourManifolds Layer 4 (§4.1); SpinGeometry Layer 4 (Spin lifts) and its rank-zero convention; Tau Ceti
 `CliffordAlgebra.spinCGroup`, `CliffordAlgebra.spinCGroup.det`,
 `CliffordAlgebra.spinCGroup.toSpecialOrthogonal`, `CliffordAlgebra.chirality`,
 `CliffordAlgebra.spinCGroupHalfSpinRep`; Mathlib `spinGroup`, `Circle`.
@@ -1541,7 +1541,7 @@ hypothesis. Compare the resulting Spin lift with SpinGeometry G4–G5 and its li
 connection. Then `D = D_spin + Φ` with `Φ` a symmetric zero-order term compatible with the parity and
 `J`; `D_spin` itself corresponds to `Φ = 0`, and no spectral-action variational theorem is used to
 force this choice (Ćaćić 2012, §§1.1, 2.1–2.4).
-*Needs:* §§1.5, 3.4, 7.5, 7.8, 7.10, 8.2–8.3; SpinGeometry G1, G4, G5.
+*Needs:* §§1.5, 3.4, 7.5, 7.8, 7.10, 8.2–8.3; SpinGeometry Layer 1, Layer 4, Layer 5.
 
 **Checks.**
 - On the circle with the periodic spin structure, `S` is the trivial line, `c(dt) = i` and `C` is
@@ -1860,7 +1860,7 @@ inferring them for every abstract algebraic product. Compare Spin, Spinᶜ and r
 Layer 8 and SpinGeometry G2 and G5, and prove compatibility of bounded transforms and fundamental
 classes with OperatorKTheory K6's ordered exterior product and its odd/odd convention.
 *Needs:* §§3.6, 7.6, 8.2–8.5, 9.1, 10.1–10.5; AutomorphicSpectralTheory §0.13; NoncommutativeGeometry
-N1; PseudodifferentialOperators P7 (§7.2); SpinGeometry G2, G5; OperatorKTheory K6.
+N1; PseudodifferentialOperators P7 (§7.2); SpinGeometry Layer 2, Layer 5; OperatorKTheory K6.
 
 **Checks.**
 - The Hermitian-form normalization of a product is not the product of the factors': for two circles
@@ -1986,7 +1986,7 @@ intersection form rules out Spin through the Wu identities of FourManifolds §4.
 the corresponding irreducible Clifford module. On round spheres consume SpinGeometry's
 scalar-curvature kernel vanishing (G6.3 and G6.5), and check the geometric spectral conditions and the
 distance independently of a closed formula for all eigenvalues.
-*Needs:* §§6.8, 7.8, 7.10, 8.2, 10.2; FourManifolds F4 (§§4.1–4.2); SpinGeometry G6.3, G6.5.
+*Needs:* §§6.8, 7.8, 7.10, 8.2, 10.2; FourManifolds Layer 4 (§§4.1–4.2); SpinGeometry G6.3, G6.5.
 
 **Checks.**
 - On the circle, with `c(dt) = [[0, −1], [1, 0]]` on `Ω⁰ ⊕ Ω¹`: `Γ = −i c(dt) = [[0, i], [−i, 0]]`,

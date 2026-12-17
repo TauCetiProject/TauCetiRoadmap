@@ -1169,7 +1169,7 @@ Two models A→B with B⊆A^tic, in particular two models with the same total in
 
 The bound c is uniform in n; allowing c to depend on n would give the entire localization.
 
-(BM21, Example 6.20(4), p. 53.) Text locators: BM21 line 2213. *Needs:* §9.3; PerfectoidSpacesPartII §RA.2 (target p-root-closure); Mathlib `IsAlmostIntegral.isIntegral_of_nonZeroDivisors_le_comap`; SchemeAndStackFoundations §§0.9, 0.11–0.14, 0.24 and 4.7–4.8.
+(BM21, Example 6.20(4), p. 53.) Text locators: BM21 line 2213. *Needs:* §9.3; PerfectoidSpacesPartII §2.1 (target p-root-closure); Mathlib `IsAlmostIntegral.isIntegral_of_nonZeroDivisors_le_comap`; SchemeAndStackFoundations §§0.9, 0.11–0.14, 0.24 and 4.7–4.8.
 
 ### 9.8 Invariance under arc_t-equivalences
 
@@ -1199,7 +1199,7 @@ Factor through A′=B×_(B/t) A/t; the map (A′,tB)→(B,tB) is a Milnor square
 
 Only elementwise nilpotence of the special-fibre kernel is needed; do not assert a uniform nilpotence exponent in arbitrary nonnoetherian rings.
 
-(BM21, Theorem 6.25, pp. 54–55.) Text locators: BM21 line 2283. *Needs:* §9.7; PerfectoidSpacesPartII §RA.2 (target p-root-closure); §5.5; §9.9; SchemeAndStackFoundations §§0.9, 0.11–0.14, 0.24 and 4.7–4.8.
+(BM21, Theorem 6.25, pp. 54–55.) Text locators: BM21 line 2283. *Needs:* §9.7; PerfectoidSpacesPartII §2.1 (target p-root-closure); §5.5; §9.9; SchemeAndStackFoundations §§0.9, 0.11–0.14, 0.24 and 4.7–4.8.
 
 ### Examples
 

@@ -356,7 +356,7 @@ Give complete coordinate calculations for the vibrating string with fixed-endpoi
 
 The scalar/ODE comparisons are Borcherds pp.37–40; the cyclic bijection follows directly from the stated left-module universal property.
 
-*Needs:* §3.1; IntegrableSystems I3; native module quotients; the prolonged Euler ideal of Layer 2.
+*Needs:* §3.1; IntegrableSystems Layer 3; native module quotients; the prolonged Euler ideal of Layer 2.
 
 The construction has the following API.
 
@@ -501,7 +501,7 @@ pp.19–20 explicitly; no identity is asserted for arbitrary velocity dependence
 
 These are the stated interaction comparison and the UNSW pp.13–14 and p.41 model tests.
 
-*Needs:* §§3.3–3.6; IntegrableSystems I3 for regular finite-dimensional Legendre comparison.
+*Needs:* §§3.3–3.6; IntegrableSystems Layer 3 for regular finite-dimensional Legendre comparison.
 
 The construction has the following API.
 

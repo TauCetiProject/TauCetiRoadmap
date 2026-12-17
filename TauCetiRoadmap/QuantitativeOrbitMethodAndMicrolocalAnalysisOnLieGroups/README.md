@@ -74,7 +74,7 @@ For a strongly continuous unitary representation π of G and a fixed basis B of 
 - `⋂_s π^s` is exactly the space of smooth vectors with its Fréchet topology; equivalently, smooth vectors are the vectors in the domain of every power of Δ (NV21 §3.1(ii), p. 28).
 - For each integer r, `Δ^r` is an isomorphism `π^s → π^{s−2r}`.
 
-*Needs:* NoncompactQuantumSymmetry M0, item 1 (Nelson operator, power cores, enveloping Sobolev bounds and elliptic regularity adapters); UnboundedOperators UO-A01 (powers of Δ); SmoothBanachRepresentations Layer 2, §2.1 (smooth vectors and their topology).
+*Needs:* NoncompactQuantumSymmetry Layer 3, item 1 (Nelson operator, power cores, enveloping Sobolev bounds and elliptic regularity adapters); UnboundedOperators UO-A01 (powers of Δ); SmoothBanachRepresentations Layer 2, §2.1 (smooth vectors and their topology).
 
 **Checks.**
 
@@ -412,7 +412,7 @@ For every compact subset Ω of the regular part `[i𝔤^*]_reg` there is `h₀ >
 
 *Proof route.* (i) In a Cartan-compatible orthonormal basis `Δ = 2Δ_K − 1 − C_𝔤`, with `Δ_K = 1 − Σ_{x ∈ B(𝔨)} x²` and `C_𝔤 = −Σ_{x ∈ B(𝔨)} x² + Σ_{y ∈ B(𝔭)} y²` the Casimir of the Cartan-signed invariant form, which acts by a quadratic expression in λ_π; a minimal K-type gives the eigenvalue bound. (ii) Use PBW and the ρ-translation: the top homogeneous component of `γ(sym p)` is p.
 
-*Needs:* NoncompactQuantumSymmetry M0 (Nelson operator); §2.1; LieHighestWeight Layers 3, 5 and 7; gap:vogan-minimal-ktype.
+*Needs:* NoncompactQuantumSymmetry Layer 3 (Nelson operator); §2.1; LieHighestWeight Layers 3, 5 and 7; gap:vogan-minimal-ktype.
 
 **Checks.**
 
@@ -473,7 +473,7 @@ On a coadjoint orbit O ⊂ 𝔤^∧ put `σ_ξ(ad*_x ξ, ad*_y ξ) = [x,y]ξ / i
 - The number of regular orbits in one fibre of `𝔤^∧ → [𝔤^∧]` is bounded by a constant depending only on G (NV21 §6.1, p. 42).
 - `ω_O` extends to a Radon measure on 𝔤^∧ (§3.2).
 
-*Needs:* §0.1, §2.1; SymplecticGeometry HamiltonianReduction R2 (KKS form) and ConvexityToric T4 (Liouville measure); LieGroups Layer 1.
+*Needs:* §0.1, §2.1; SymplecticGeometry HamiltonianReduction R2 (KKS form) and ConvexityToric Layer 4 (Liouville measure); LieGroups Layer 1.
 
 **Checks.**
 
@@ -488,7 +488,7 @@ For a real reductive group, the normalized measure of every coadjoint orbit is l
 
 *Proof route.* Transport by an invariant nondegenerate form to adjoint orbits and apply Ranga Rao's theorem on orbital integrals (rangarao72), converting its invariant measure to the KKS normalization of §3.1. The fibre count has two inputs, both background cited by locator. Over ℂ: by Jordan decomposition, the fibre of the adjoint quotient χ over λ consists of the elements whose semisimple part lies in the closed orbit of one semisimple element s and whose nilpotent part is a nilpotent element of the reductive centralizer `𝔤^s`; its `G(ℂ)`-orbits correspond to the nilpotent orbits of that centralizer, which are finite in number, and only finitely many centralizers `𝔤^s` occur up to conjugacy, so every fibre is a finite union of `G(ℂ)`-orbits with a bound depending only on G (kostant63, Theorem 3 and Remark 16, as cited at NV21 §6.1, p. 42). Over ℝ: the real points of a complex orbit O meeting 𝔤 form a semialgebraic set on which the `G(ℝ)`-orbits are open, hence unions of its connected components, and a real algebraic set has finitely many connected components, their number bounded in terms of its degree data; so the real fibre is a finite union of `G(ℝ)`-orbits with a bound depending only on G (whitney57, §3, as cited at NV21 §6.1, p. 42). For one fixed fibre, finiteness of the components alone is at the pin: a cylindrical algebraic decomposition on whose cells the defining polynomials are sign-invariant exists (`TauCeti.exists_isCAD_signInvariant`), has finitely many cells (`TauCeti.IsCAD.finite`), each connected (`TauCeti.IsCAD.isConnected`), and a set defined by sign conditions on those polynomials is a union of its cells; the bound uniform in the fibre is Whitney's.
 
-*Needs:* §3.1; NilpotentOrbits N1.1 (the quotient map χ) and N2.2 (finiteness of the nilpotent orbits of a complex semisimple Lie algebra, applied to the derived algebra of each centralizer); kostant63, Theorem 3 and Remark 16, and whitney57, §3 (background, cited by locator); Tau Ceti `TauCeti.exists_isCAD_signInvariant`, `TauCeti.IsCAD.finite`, `TauCeti.IsCAD.isConnected` (`TauCeti/Geometry/RealAlgebraic/CAD/`).
+*Needs:* §3.1; NilpotentOrbits §1.1 (the quotient map χ) and §2.2 (finiteness of the nilpotent orbits of a complex semisimple Lie algebra, applied to the derived algebra of each centralizer); kostant63, Theorem 3 and Remark 16, and whitney57, §3 (background, cited by locator); Tau Ceti `TauCeti.exists_isCAD_signInvariant`, `TauCeti.IsCAD.finite`, `TauCeti.IsCAD.isConnected` (`TauCeti/Geometry/RealAlgebraic/CAD/`).
 
 **Checks.**
 
@@ -808,7 +808,7 @@ On the standard models the algebraically closed statement is `stableFibre_isTors
 
 *Proof route.* Open orbit: for the standard models compute the stabilizer in H of a generic pair of flags and check that the dimensions match, `dim B_G + dim B_H = dim G` (the source cites Beuzart-Plessis for this standard fact). Surjectivity (NV21 Lemma 14.6, pp. 99–100): choose a Borel B of G × H whose open orbit on X, on which it acts simply transitively, contains the base point x₀ = diag H; the fibre `T*_{x₀}X` is mapped by the moment map onto the annihilator `(diag 𝔥)^⊥ = {(ξ, −ξ_H) : ξ ∈ 𝔤^*}`, and restriction to 𝔟 is an isomorphism of this annihilator onto 𝔟^*, since `𝔟 + diag 𝔥 = 𝔤 ⊕ 𝔥` and the dimensions agree. Every functional λ on 𝔟 vanishing on its nilradical has extensions to 𝔤^* ⊕ 𝔥^* that all have the same invariants, namely the Weyl class of λ restricted to the Cartan (Chevalley restriction), so every point of `[𝔤] × [𝔥]` is attained as `([ξ], [−ξ_H])`; negate the second coordinate. An open orbit alone is not enough: the trivial stabilizer is what makes the restriction to 𝔟 bijective. For stable x the cyclicity criterion of §5.2 shows that the two characteristic polynomials determine the moments `⟨x^j e, e⟩` (Cramer's identities), so two points of one fibre have isometric cyclic spans; Witt's theorem extends the isometry, and in even orthogonal dimension the Pfaffian fixes the orientation. The induced morphism from the quotient of the stable locus to the stable pairs is surjective by Lemma 14.6 and injective by the torsor property, hence an isomorphism onto the normal variety of stable pairs by Zariski's main theorem (Mathlib `AlgebraicGeometry.Scheme.Hom.exists_isIso_morphismRestrict_toNormalization`, characteristic zero); trivial stabilizers and gap:free-stable-quotient-bundle then give the principal bundle structure. Over ℝ the unique conjugator of two real points of a geometric fibre is fixed by complex conjugation.
 
-*Needs:* §5.1, §5.2; AlgebraicModuliForArithmeticGeometry gap:free-stable-quotient-bundle; Mathlib `AlgebraicGeometry.Scheme.Hom.exists_isIso_morphismRestrict_toNormalization`; Tau Ceti quadratic-form Witt theorems; NilpotentOrbits N1.1 (the quotient map `𝔤 → 𝔤//G`); FormalConnectionsOpers F4.3 (Chevalley restriction for the reductive groups G × H, central factors included).
+*Needs:* §5.1, §5.2; AlgebraicModuliForArithmeticGeometry gap:free-stable-quotient-bundle; Mathlib `AlgebraicGeometry.Scheme.Hom.exists_isIso_morphismRestrict_toNormalization`; Tau Ceti quadratic-form Witt theorems; NilpotentOrbits §1.1 (the quotient map `𝔤 → 𝔤//G`); FormalConnectionsOpers F4.3 (Chevalley restriction for the reductive groups G × H, central factors included).
 
 **`InvariantlyEquivalent`.** For a set A of matrices and a set Γ of invertible matrices, x and y are invariantly equivalent if every polynomial in the entries whose restriction to A is invariant under conjugation by Γ takes the same value at x and y. With A the skew-symmetric matrices and Γ = `Matrix.specialOrthogonalGroup`, or A all matrices and Γ the invertible ones, this is `[x] = [y]` in the GIT quotient over an algebraically closed field.
 
@@ -883,7 +883,7 @@ For an ℝ-rational top form, the attached measure gives each real coordinate di
 - For smooth fibrations with compatible forms, the measures disintegrate by Fubini in charts (GeometricMeasureTheory G2 coarea, DifferentialGeometry 5.5 densities).
 - Integration over an empty real stable fibre is 0.
 
-*Needs:* §0.1, §3.1, §5.5, §5.6; DifferentialGeometry Layer 5; GeometricMeasureTheory G2.
+*Needs:* §0.1, §3.1, §5.5, §5.6; DifferentialGeometry Layer 5; GeometricMeasureTheory Layer 2.
 
 **Checks.**
 
@@ -911,7 +911,7 @@ For a Schwartz symbol a supported in the stable locus, `∫_{O^λ_reg} a dω = �
 
 *Proof route.* Use the single real H-orbit description of nonempty stable fibres (§5.3) and the three compatible forms (§5.6); apply the coarea formula in charts with the normalized densities (§5.7); use §5.8 for absolute convergence and dominated continuity, patching compact parameter neighbourhoods.
 
-*Needs:* §3.5, §5.3, §5.6, §5.7, §5.8; GeometricMeasureTheory G2.
+*Needs:* §3.5, §5.3, §5.6, §5.7, §5.8; GeometricMeasureTheory Layer 2.
 
 **Checks.**
 
@@ -1198,7 +1198,7 @@ For a quasi-split real reductive group G, a nilpotent element in the nilradical 
 
 *Proof route.* Complexify and use NilpotentOrbits N2.1 (Jacobson–Morozov) and N2.3 (the regular orbit and its centralizer dimension, compared with simple-root coefficients); a real Borel exists by quasi-splitness and Kostant's criterion descends (kostant59, Theorem 5.3). For rigidity, containing the full centralizer forces equal rank and the centre; choose a compatible Cartan and positive system for S, compare simple-root components and the regular centralizer dimension, and conclude that every root space of G lies in S.
 
-*Needs:* §3.1; LieGroups Layer 1; NilpotentOrbits N2.1, N2.3.
+*Needs:* §3.1; LieGroups Layer 1; NilpotentOrbits §2.1, §2.3.
 
 **Checks.**
 

@@ -345,7 +345,7 @@ Use the supplied epsilon multiplicativity for irreducible generic normalized pri
 - At m=1 the local formula is τ(χ)q⁻ˢ. At s=1/2 its norm is sqrt(q)/sqrt(q)=1; at m=2 the norm is q²/q²=1.
 - At a ramified place away from q with factor (1−T)⁻¹ and conductor exponent 2, unramified η(p)=−1 gives (1+T)⁻¹ and epsilon multiplier (−1)²=1. The linear coefficient changes from 1 to −1 and the place is retained.
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors AL.3 all-prime-self-pair-positivity and self-pair-local-character-transport contracts; AutomorphicSpectralTheory §7.0b, Unitary induction classification, finite-place prefix only; SmoothRepresentationsOfLocalGroups SR.2–SR.3 for normalized induction and tempered support, and SR.5.2, Segments and their two representations, for the generalized Steinberg blocks; AutomorphicLFunctionsAndLocalFactors AL.3 Rankin–Selberg local L-factor, Nonarchimedean factors under normalized induction, The local Rankin–Selberg functional equation and Continuation and the Rankin–Selberg pole criterion; AL.1 rank-one local functional equation and explicit epsilon factors; formal power series over ℂ and nonnegative real series.
+*Needs:* AutomorphicLFunctionsAndLocalFactors AL.3 all-prime-self-pair-positivity and self-pair-local-character-transport contracts; AutomorphicSpectralTheory §7.0b, Unitary induction classification, finite-place prefix only; SmoothRepresentationsOfLocalGroups SR.2–SR.3 for normalized induction and tempered support, and SR.5.2, Segments and their two representations, for the generalized Steinberg blocks; AutomorphicLFunctionsAndLocalFactors AL.3 Rankin–Selberg local L-factor, Nonarchimedean factors under normalized induction, The local Rankin–Selberg functional equation and Continuation and the Rankin–Selberg pole criterion; AutomorphicLFunctionsAndLocalFactors Layer AL.1 rank-one local functional equation and explicit epsilon factors; formal power series over ℂ and nonnegative real series.
 
 ### 2.1 Prime-twist functional equation
 
@@ -367,7 +367,7 @@ Apply the finite-rs-polynomial-strips contract to the twisted canonical pair: it
 
 (lrs95, §2.1 pp.391–392 and Lemma 2.1 pp.392–394.)
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors AL.3 finite-rs-polynomial-strips contract, Global Whittaker factorization, Rankin–Selberg local factors, induced products, poles, functional equation, boundary nonvanishing and Hecke, eigensystem and Rankin–Selberg data; AL.1 Canonical archimedean factors; §2.0; AutomorphicFormsOnReductiveGroups §2.6; `TauCeti.LSeries.wienerIkehara`.
+*Needs:* AutomorphicLFunctionsAndLocalFactors AL.3 finite-rs-polynomial-strips contract, Global Whittaker factorization, Rankin–Selberg local factors, induced products, poles, functional equation, boundary nonvanishing and Hecke, eigensystem and Rankin–Selberg data; AutomorphicLFunctionsAndLocalFactors Layer AL.1 Canonical archimedean factors; §2.0; AutomorphicFormsOnReductiveGroups §2.6; `TauCeti.LSeries.wienerIkehara`.
 
 ### 2.2 Archimedean trivial zero
 

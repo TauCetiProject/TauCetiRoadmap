@@ -1,32 +1,42 @@
-<!--tauceti-status:v1 {"roadmap":"KazhdanLusztigCombinatorics","to_sha":"fd6b18ab4dabd8983d8c8e1adfd7fe974cef65e1","ts":"2026-12-10T22:04:01Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"§1.2 R-polynomial existence/uniqueness, bar involution and Eulerian/Möbius identities; §1.3 KL existence, uniqueness and recurrence","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"}],"readme_sha":"c2894f2b91c4439120d6ad59cd1f42dd8d000724ad76101b6f625b5dbdbf3426","roadmap":"KazhdanLusztigCombinatorics","to_sha":"fd6b18ab4dabd8983d8c8e1adfd7fe974cef65e1"}-->
+<!--tauceti-status:v1 {"roadmap":"KazhdanLusztigCombinatorics","to_sha":"ef762a2a2c090713f7a39fecd7d8cf0e5785a772","ts":"2026-12-13T22:06:13Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"§1.2 bar involution, twisted convolution, Eulerian/Möbius identities and S₃ check; §1.3 KL existence/uniqueness/recurrence; §1.4 inverse KL family","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"}],"readme_sha":"53e1907c614b31d1ffc8f7285cc29a3b8fe58af8ce4761890efef87afdf03e10","roadmap":"KazhdanLusztigCombinatorics","to_sha":"ef762a2a2c090713f7a39fecd7d8cf0e5785a772"}-->
 # Status: KazhdanLusztigCombinatorics
 
-This file documents the status of the KazhdanLusztigCombinatorics roadmap up until `fd6b18a` (2026-12-10T22:04:01Z). There may have been subsequent updates.
+This file documents the status of the KazhdanLusztigCombinatorics roadmap up until `ef762a2` (2026-12-13T22:06:13Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Only the opening step is in place: Bruhat intervals of an arbitrary Coxeter system are finite, which completes the interval infrastructure of §1.1. Neither polynomial family has been constructed, so the rest of Layer 1 and all of Layers 2 and 3 have not begun.
+**At a glance.** The R-polynomial family exists. Bruhat intervals are finite (§1.1), and the R-polynomials of an arbitrary Coxeter system are constructed, unique and given their descent recursion, degree and constant term (§1.2). §1.2's bar-involution identities, Eulerian identity and Möbius identity are still open. The Kazhdan–Lusztig family, its inverse, and Layers 2 and 3 have not begun.
 
 ### Named results
 
-**[Finiteness of Bruhat intervals](https://taucetiproject.org/docs/TauCeti/GroupTheory/Coxeter/Bruhat.html#CoxeterSystem.interval_finite)** — every closed Bruhat interval [u, v] is finite, for any Coxeter system including infinite ones, and is empty when u and v are incomparable. It follows from the finiteness of [every principal lower set](https://taucetiproject.org/docs/TauCeti/GroupTheory/Coxeter/Bruhat.html#CoxeterSystem.finite_setOf_bruhatLE) (TauCeti#57489).
+**[Existence and uniqueness of the R-polynomials](https://taucetiproject.org/docs/TauCeti/GroupTheory/Coxeter/KazhdanLusztig/RPolynomial.html#CoxeterSystem.existsUnique_rConditions)** — exactly one family of integer polynomials is zero outside Bruhat order, one on the diagonal, and satisfies R(u,v) = R(us,vs) or q·R(us,vs) + (q−1)·R(u,vs) at a right descent s of v. This is Björner–Brenti Theorem 5.1.1 (TauCeti#59191).
+
+**[The R-polynomials in the Hecke algebra](https://taucetiproject.org/docs/TauCeti/GroupTheory/Coxeter/KazhdanLusztig/RPolynomial.html#CoxeterSystem.basisTw_repr_inverse_Tw_inv)** — over ℤ[v, v⁻¹] with T_s² = (v − v⁻¹)T_s + 1, the coefficient of T_u in the inverse of T_(w⁻¹) is (−1)^(ℓ(u)+ℓ(w)) v^(ℓ(u)−ℓ(w)) R(u,w)(v²). This is where existence comes from, and it settles that the recursion does not depend on the choice of descent.
+
+**[Degree of the R-polynomials](https://taucetiproject.org/docs/TauCeti/GroupTheory/Coxeter/KazhdanLusztig/Degree.html#TauCeti.RConditions.isMonicOfDegree)** — on comparable endpoints R(u,v) is monic of degree ℓ(v) − ℓ(u), with [constant coefficient (−1)^(ℓ(v)−ℓ(u))](https://taucetiproject.org/docs/TauCeti/GroupTheory/Coxeter/KazhdanLusztig/RConditions.html#TauCeti.RConditions.coeff_zero). As a result, [R(u,v) vanishes exactly outside Bruhat order](https://taucetiproject.org/docs/TauCeti/GroupTheory/Coxeter/KazhdanLusztig/RPolynomial.html#CoxeterSystem.rPolynomial_eq_zero_iff).
+
+**[Finiteness of Bruhat intervals](https://taucetiproject.org/docs/TauCeti/GroupTheory/Coxeter/Bruhat.html#CoxeterSystem.interval_finite)** — every closed Bruhat interval is finite, even in an infinite Coxeter group, and is empty when its endpoints are incomparable.
 
 ### Notable definitions and infrastructure
 
-**[The locally finite order on Bruhat order](https://taucetiproject.org/docs/TauCeti/GroupTheory/Coxeter/Bruhat.html#CoxeterSystem.bruhatLocallyFiniteOrder)** — the instance the roadmap's ownership section asks §1.1 to supply. It gives Bruhat intervals as finite sets, which the finite sums in the R/P recursions, the interval convolution and Mathlib's incidence algebra and Möbius function all need.
+**[The R-polynomial conditions](https://taucetiproject.org/docs/TauCeti/GroupTheory/Coxeter/KazhdanLusztig/RConditions.html#TauCeti.RConditions)** — the support, normalization and right-descent recursion, packaged as a structure whose solutions form a subsingleton. Through [any solution equals the R-polynomials](https://taucetiproject.org/docs/TauCeti/GroupTheory/Coxeter/KazhdanLusztig/RPolynomial.html#TauCeti.RConditions.eq_rPolynomial), any later family can be identified with R by checking the recursion. That is the route §2.1's R̃ comparison needs.
+
+**[The R-polynomials](https://taucetiproject.org/docs/TauCeti/GroupTheory/Coxeter/KazhdanLusztig/RPolynomial.html#CoxeterSystem.rPolynomial)** — the concrete family, defined by Hecke-algebra coefficients. The convolutions of §1.3 and the enumerators of Layers 2 and 3 will be stated against it.
+
+**[The locally finite order on Bruhat order](https://taucetiproject.org/docs/TauCeti/GroupTheory/Coxeter/Bruhat.html#CoxeterSystem.bruhatLocallyFiniteOrder)** — gives Bruhat intervals as finite sets. That makes interval sums and Mathlib's incidence algebra and Möbius function available for §§1.2–1.4.
 
 ### Roadmap coverage
 
-Layer 1 is partial. §1.1 is done: finite intervals are proved, and the Bruhat order, subword criterion and lifting property it relies on are consumed from existing Tau Ceti Coxeter declarations. §1.2 (existence, uniqueness and descent recursion of the R-polynomials, the Hecke bar involution, and the Eulerian and Möbius identities) and §1.3 (Kazhdan–Lusztig existence, uniqueness, `P(0)=1` and the right-descent recurrence) have nothing yet. Layer 2 (the R̃ normalization, Deodhar's distinguished subexpressions, reflection orders and increasing paths) and Layer 3 (the chain formula, Brenti's lattice-path formula and the S₃/S₄ checks) are untouched.
+Layer 1 is partial. §1.1 is done. In §1.2, existence, uniqueness, the descent recursion, monicity, degree, the constant coefficient and R(e,s) = q − 1 are proved. The rest of §1.2 has not landed: the bar involution as a map, the twisted-convolution identity, reciprocal symmetry, the Eulerian and Möbius consequences, and the S₃ check R(e,w₀) = q³ − 2q² + 2q − 1. A search of the tree turned up none of these. §1.3 (Kazhdan–Lusztig existence, uniqueness and recurrence) and the newly specified §1.4 (inverse Kazhdan–Lusztig polynomials via the incidence algebra) have nothing. Layers 2 and 3 are untouched. No R̃ family, distinguished masks, reflection orders, chain formula or lattice-path enumerators were found in the tree.
 
 ## The frontier
 
-- **R-polynomial existence and uniqueness (§1.2)** — construct the unique family with diagonal one, support on Bruhat order and the right-descent recursion. The hard part is existence: the recursion must give the same answer for every choice of right descent, which the README proposes to obtain via the bar involution on the algebra generated by the supplied left Hecke operators. Monicity, the constant coefficient `(-1)^d` and the S₃ value `q³−2q²+2q−1` follow.
-- **Eulerian and Möbius identities (§1.2)** — the twisted convolution identity from `bar² = id`, then `Σ(−1)^ℓ(a) = 0` on nontrivial intervals and `μ(u,v) = (−1)^d(u,v)` through the incidence-algebra recursion, which the new locally finite order makes available. Needs the R family first.
-- **Kazhdan–Lusztig existence and uniqueness (§1.3)** — the truncation construction of P, including the proof that the upper coefficients satisfy the reciprocal relation, `P_(u,v)(0) = 1`, and the right-descent recurrence with its μ-correction. Needs §1.2.
-- **The R̃ normalization (§2.1)** — the positive enumerator and its Laurent-polynomial comparison with R. It depends only on §1.2, so it can start as soon as R exists, ahead of the rest of Layer 2.
-- **Reflection orders and the positive-root/reflection bijection (§2.3)** — largely independent of the polynomial work, but it consumes positive roots and the sign criterion from RootSystems §§1.1–1.2, which this roadmap does not own.
+- **Twisted convolution and the Eulerian/Möbius identities (§1.2)** — prove Σ(−1)^d(u,a) R(u,a)R(a,v) = δ(u,v) and reciprocal symmetry. Then set q = 0 to get Σ(−1)^ℓ(a) = 0 on nontrivial intervals and μ(u,v) = (−1)^d(u,v). The README routes this through a semilinear bar involution with bar² = id. The new description of R as coefficients of the inverse of T_(w⁻¹) is the natural starting point, but no bar map is in the tree yet.
+- **The S₃ check (§1.2)** — R(e,w₀) = q³ − 2q² + 2q − 1, now a finite computation with the recursion.
+- **The R̃ normalization (§2.1)** — the positive enumerator with recursion R̃(us,vs) + q·R̃(u,vs) and the identity R(u,v)(v²) = v^d R̃(u,v)(v − v⁻¹). It depends only on the R-family, so it can start now, ahead of §1.3.
+- **Kazhdan–Lusztig existence and uniqueness (§1.3)** — the truncation construction, including the proof that the upper coefficients satisfy the reciprocal relation, P(u,v)(0) = 1 and the μ-corrected right-descent recurrence. It needs the twisted-convolution and Eulerian identities above. §1.4's inverse family then follows from §1.3.
+- **Reflection orders and the positive-root/reflection bijection (§2.3)** — largely independent of the polynomial work, but it consumes positive roots and the sign criterion from RootSystems §§1.1–1.2.

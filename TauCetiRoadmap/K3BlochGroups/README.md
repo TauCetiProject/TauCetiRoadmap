@@ -221,7 +221,7 @@ The topological input starts with FourManifolds F2's normalized finite-wedge dec
 
 The source locators for these statements are Weibel, K-book IV, IV.1, Exercise 1.11 and Corollary 1.20, IV.14–15; Weibel, K-book IV, IV.1, Lemma 1.19 and Remark 1.19.1, IV.13; Hatcher, Algebraic Topology, Section 4.2, Examples 4.51–4.52, printed pp.380–381; Exercise 37, p.392; Weibel, K-book IV, IV.1, Exercise 1.12(a),(e), IV.15; IV.4, Theorem 4.9.3, IV.43; Weibel, K-book IV, IV.1, Corollary 1.20, IV.13–14.
 
-*Needs:* §1.1, §1.2, §1.4; FourManifolds F2; the Steinberg, plus, covering, Hurewicz and external-product contracts; the preceding comparisons in this layer.
+*Needs:* §1.1, §1.2, §1.4; FourManifolds Layer 2; the Steinberg, plus, covering, Hurewicz and external-product contracts; the preceding comparisons in this layer.
 
 ### Examples
 
