@@ -318,4 +318,57 @@ theorem slashHomology_subsingleton_iff_projective
 
 end SlashHomology
 
+/-! ## Layer 7.3a–7.3b: native Taft convention controls
+
+These are suggested forms, never an exhaustive checklist; README.md is
+definitive for the actual Hopf presentation and module-category comparison.
+The four theorem signatures below are admitted targets, not completed proofs.
+-/
+
+/-- The grouplike generator in the EGNO presentation, §7.3a. -/
+def taftBookG {H : Type v} [Monoid H] (K : Hˣ) : H := ↑(K⁻¹)
+
+/-- The skew-primitive generator, using the same underlying algebra. -/
+def taftBookX {H : Type v} [Monoid H] (K : Hˣ) (d : H) : H := d * ↑(K⁻¹)
+
+/-- The root also inverts: changing just the grouplike is insufficient. -/
+def taftBookParameter {k : Type u} [Monoid k] (Q : kˣ) : k := ↑(Q⁻¹)
+
+theorem taftBook_comul {k : Type u} [Field k] {H : Type v}
+    [Ring H] [HopfAlgebra k H] (K : Hˣ) (d : H)
+    (hK : Coalgebra.comul (R := k) (K : H) = (K : H) ⊗ₜ[k] (K : H))
+    (hd : Coalgebra.comul (R := k) d = d ⊗ₜ[k] 1 + (K : H) ⊗ₜ[k] d) :
+    Coalgebra.comul (R := k) (taftBookG K) =
+        taftBookG K ⊗ₜ[k] taftBookG K ∧
+      Coalgebra.comul (R := k) (taftBookX K d) =
+        taftBookX K d ⊗ₜ[k] taftBookG K + 1 ⊗ₜ[k] taftBookX K d := by
+  sorry
+
+theorem taftBook_conjugation {k : Type u} [Field k] {H : Type v}
+    [Ring H] [Algebra k H] (K : Hˣ) (d : H) (Q : kˣ)
+    (hKd : (K : H) * d = (Q : k) • (d * (K : H))) :
+    taftBookG K * taftBookX K d * (K : H) =
+      taftBookParameter Q • taftBookX K d := by
+  sorry
+
+theorem taftBook_antipode_square {k : Type u} [Field k] {H : Type v}
+    [Ring H] [HopfAlgebra k H] (K : Hˣ) (d : H) (Q : kˣ)
+    (hK : Coalgebra.comul (R := k) (K : H) = (K : H) ⊗ₜ[k] (K : H))
+    (hd : Coalgebra.comul (R := k) d = d ⊗ₜ[k] 1 + (K : H) ⊗ₜ[k] d)
+    (hKd : (K : H) * d = (Q : k) • (d * (K : H))) :
+    HopfAlgebra.antipode k (HopfAlgebra.antipode k (taftBookX K d)) =
+      taftBookParameter Q • taftBookX K d := by
+  sorry
+
+theorem taftBook_tensor_operator {k : Type u} [Field k]
+    {M : Type v} {L : Type w} [AddCommGroup M] [Module k M]
+    [AddCommGroup L] [Module k L]
+    (P U D : M →ₗ[k] M) (V E : L →ₗ[k] L)
+    (hPU : P.comp U = LinearMap.id) :
+    (TensorProduct.map D (LinearMap.id : L →ₗ[k] L) + TensorProduct.map P E).comp
+        (TensorProduct.map U V) =
+      TensorProduct.map (D.comp U) V +
+        TensorProduct.map (LinearMap.id : M →ₗ[k] M) (E.comp V) := by
+  sorry
+
 end TauCetiRoadmap.HopfologicalAlgebra
