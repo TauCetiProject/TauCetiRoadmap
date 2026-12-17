@@ -7765,7 +7765,7 @@ Prove `generic_flatness`: for `f : X → S` of finite type with `S` integral, th
 (Raynaud–Gruson): for `f : X → S` proper with `S` Noetherian integral and `U ⊆ S` dense open over
 which `f` is flat, there is a `U`-admissible blow-up `S' → S` (StableReduction Layer 4) such that the
 strict transform of `X` (§4.11, with witness `U`) is flat over `S'`; and the module version for
-finite-type quasi-coherent `F` (Stacks, Theorem 38.30.7 (0815), Lemma 38.31.1 (081R), Definition
+finite-type quasi-coherent `F` flat over `U` (Stacks, Theorem 38.30.7 (0815), Lemma 38.31.1 (081R), Definition
 31.35.1 (080K), Lemma 31.35.2 (080L)). Prove `modification_domination`: every modification of a
 Noetherian integral scheme is dominated by a `U`-admissible blow-up, and two modifications are
 dominated by a common one (Stacks, Lemmas 38.31.3 (081S), 38.31.4 (081T), 38.11.5 (081M), 31.33.14
