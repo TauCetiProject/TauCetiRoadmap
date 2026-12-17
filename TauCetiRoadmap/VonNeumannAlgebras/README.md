@@ -2519,6 +2519,10 @@ of a unimodular locally compact group G, which need not be second-countable,
 construct coefficient maps into L²(G), prove their Schur orthogonality, define formal degree
 d_π relative to Haar measure, and prove the normalized coefficient map is an isometry
 (Goodman–de la Harpe–Jones, *Coxeter Graphs and Towers of Algebras*, §3.3, pp. 142–148).
+*In Tau Ceti:* `ContRepresentation.IsTopologicallyIrreducible.exists_hasFormalDegree`,
+`ContRepresentation.formalDegree`, `ContRepresentation.HasFormalDegree.matrixCoeffLp`,
+`ContRepresentation.HasFormalDegree.normalizedMatrixCoeffLp`,
+`ContRepresentation.HasFormalDegree.integral_conj_inner_mul_inner`.
 For an ICC lattice compute its range-projection trace and prove
 `dim_(LΓ) H_π = d_π · covol(Γ)` (Goodman–de la Harpe–Jones, §3.3); prove covariance under Haar
 rescaling.
@@ -2550,7 +2554,8 @@ holomorphic functions on the upper half-plane) and `UpperHalfPlane`; Goodman–d
 
 **V9.IntegrableDiscreteSeries — projectors of integrable discrete series.** Let G be a unimodular
 locally compact group with a fixed Haar measure, π an irreducible unitary representation of G with
-a nonzero square-integrable matrix coefficient, `d_π` its formal degree for that Haar measure (as
+a nonzero vector `w₀` such that `g↦⟪w₀,π(g)ξ⟫` is in `L²(G)` for every vector ξ, `d_π` its formal
+degree for that Haar measure (as
 defined above), w a unit vector of π, and `e_π(g)=d_π·conj⟪w,π(g)w⟫`, with the inner product of
 the Conventions, conjugate-linear in its first variable. Assume `e_π∈L¹(G)`. Then `e_π*e_π=e_π`
 and `e_π(g⁻¹)=conj e_π(g)`, so that `e_π` is a self-adjoint idempotent of the involutive Banach
@@ -2563,8 +2568,9 @@ the construction before it, pp. 230–231; proved there for every unimodular loc
 
 Route. Schur orthogonality for square-integrable representations (above) gives `e_π*e_π=e_π`,
 `e_π*=e_π` and, for every `f∈L¹(G)`, `e_π*f*e_π=⟪w,π(f)w⟫·e_π`; in particular `π(e_π)` is the
-orthogonal projection onto ℂw. For a unitary ρ prove `ρ(f*)=ρ(f)*` from the definition of the
-integrated operator; then `ρ(e_π)` is an orthogonal projection, bounded since `e_π∈L¹`, and for
+orthogonal projection onto ℂw. For a unitary ρ, `ρ(f*)=ρ(f)*` is Tau Ceti's
+`ContRepresentation.adjoint_integratedOperatorL1` (stated for a group written additively); then
+`ρ(e_π)` is an orthogonal projection, bounded since `e_π∈L¹`, and for
 `T∈Hom_G(π,ρ)`, `ρ(e_π)T(w)=T(π(e_π)w)=T(w)`. Conversely, for x in the range of `ρ(e_π)` and
 `f∈L¹(G)`, `‖ρ(f)x‖²=⟪x,ρ(e_π*f**f*e_π)x⟫=‖π(f)w‖²·‖x‖²`, so `π(f)w↦ρ(f)x` is well defined on
 the dense subspace `π(L¹(G))w` and extends to a bounded operator T which intertwines the actions
@@ -2578,7 +2584,8 @@ is square integrable but not integrable, and the statement is not claimed there.
 *Needs:* Layer 9's coefficient maps, Schur orthogonality for square-integrable representations and
 formal degree (above); BanachAlgebras §7.2 (convolution and the involution on `L¹(G)`) and §7.3
 A7.IntegratedRepresentations (the integrated operator ρ(f), its multiplicativity for convolution,
-and the passage between intertwiners of the group action and of the `L¹(G)` action); Mathlib's
+and the passage between intertwiners of the group action and of the `L¹(G)` action); Tau Ceti's
+`ContRepresentation.adjoint_integratedOperatorL1` (the adjoint law `ρ(f*)=ρ(f)*`); Mathlib's
 Haar measure and Bochner integral.
 
 **Checks.**
@@ -5355,7 +5362,9 @@ complete real inner product space, not assumed symmetric
 the measurability lemmas `ContinuousOn.aestronglyMeasurable_of_sigmaFinite` and
 `AEFinStronglyMeasurable.aestronglyMeasurable_smul`
 (`TauCeti/MeasureTheory/Function/StronglyMeasurable/InnerRegular.lean`);
-`ContRepresentation.integratedOperatorL1`
+`ContRepresentation.integratedOperatorL1` and, for V9.IntegrableDiscreteSeries, its adjoint law
+`ContRepresentation.adjoint_integratedOperatorL1` for a unitary representation and an
+inversion-invariant measure
 (`TauCeti/RepresentationTheory/Continuous/Integrated/Basic.lean`); the Pontryagin-dual
 modules `TauCeti/Analysis/Fourier/Pontryagin/{DualEval,Continuity,Measure,Uniqueness,StronglyContinuous}`,
 in particular the cyclic spectral theorem
