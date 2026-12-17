@@ -44,6 +44,8 @@ and use the nondegenerate pairing between the remaining subgroups.
 Keep the chosen comparison maps; they are not asserted to obey a canonical
 three-choice cocycle identity. Construct the iterated-reduction comparison
 for nested isotropic subgroups, using the native quotient maps.
+`maximal_isotropic_quotients_isometric` states the two-choice comparison
+on the existing quadratic quotient and isometry carriers.
 
 IntegralLattices 1G/1H identifies the same carriers and conventions.
 The construction uses the implemented quadratic-module APIs directly.
@@ -51,7 +53,7 @@ The construction uses the implemented quadratic-module APIs directly.
 *Needs:* Tau Ceti finite quadratic modules, orthogonal quotients and
 finite-group APIs; Mathlib finite subgroups.
 
-**Checks.** The diagonal subgroup of A⊕(−A) is quadratic Lagrangian.
+**Checks.** For nondegenerate A, the diagonal subgroup of A⊕(−A) is quadratic Lagrangian.
 For q(x)=x²/4 on ℤ/2, the nonzero element is not isotropic. For two copies,
 the diagonal is bilinear-isotropic but has q(1,1)=1/2, so it is not a
 quadratic Lagrangian. These use the native metabolic predicates.
@@ -63,7 +65,10 @@ quadratic Lagrangian. These use the native metabolic predicates.
 Define A∼B when they have isometric orthogonal quotients for some
 quadratic-isotropic subgroups. Prove reflexivity, symmetry and transitivity
 through §0.1, and identify this with isometry of their anisotropic
-representatives. Construct the quotient `FiniteQuadraticWittGroup`, with
+representatives. `WittEquivalent` has the explicit reduction definition;
+`wittEquivalent_trans` and `wittEquivalent_iff_isMetabolic` state
+transitivity and the metabolic criterion on nondegenerate forms.
+Construct the quotient (proposed name `FiniteQuadraticWittGroup`), with
 sum induced by orthogonal sum, zero represented by the trivial form, and
 inverse represented by −A. Give the unit, associativity, commutativity and
 inverse comparisons on native forms before descending operations.
@@ -94,7 +99,8 @@ vanishing. Descend it by §1.1 to a homomorphism
 `FiniteQuadraticWittGroup →+ ZMod 8`. Prove that its value on [A] is the
 native sign and prove compatibility with isotropic reduction. The
 metric-group comparison belongs to §2.2. Prove surjectivity using the native
-discriminant form of A₁, whose sign is 1.
+discriminant form of A₁, whose sign is 1. This uses the proposed quotient
+name of §1.1; neither the quotient type nor this map is declared yet.
 
 This target does not prove the eighth-root Gauss-sum theorem again.
 It does not identify the kernel with zero. The stronger prime-local Gauss
@@ -151,13 +157,21 @@ from the sign computation.
 ### 2.2 From additive quadratic forms to metric groups
 
 Fix an algebraically closed characteristic-zero field k and a compatible
-root-of-unity embedding ε:ℚ/ℤ→k× whose image is the torsion subgroup of k×. Send q to Q=ε∘q, and identify polar
+root-of-unity embedding ε:ℚ/ℤ→k× whose image is the torsion subgroup of k×.
+A finite metric group is a finite abelian group A with Q:A→k× satisfying
+Q(−x)=Q(x) and with nondegenerate polar bicharacter
+B(x,y)=Q(x+y)/(Q(x)Q(y)). This is the nondegenerate version of the
+pre-metric groups also used in ConcreteFusionCategories §2.1.
+Send q to Q=ε∘q, and identify polar
 pairings, nondegeneracy, isometries, orthogonal sums, negation and
 quadratic-isotropic subgroups. Construct the inverse on finite metric
 groups by deriving Q(nx)=Q(x)^(n²) from evenness and the polar identity,
 proving their quadratic values have finite order, and using ε on torsion
 units. Prove the resulting bijection on isometry classes and
-isotropic reductions, and the isomorphism between the two Witt groups.
+isotropic reductions. Construct the metric-group Witt group independently
+by the same isotropic-reduction relation and orthogonal-sum operations as
+§§0.1–1.1, rather than defining it by transport along ε. Then prove the
+induced isomorphism between the two Witt groups.
 
 This section owns the arithmetic dictionary, not the construction of
 pointed braided categories. Over ℂ with the standard exponential embedding,
@@ -184,7 +198,8 @@ runs back from IntegralLattices to this roadmap.
 BraidedFusionWittAndCores consumes §§1.1, 2.1–2.2 for its injective map
 to categorical Witt classes and Ising computations. ConcreteFusionCategories
 owns the pointed braided categories and their metric-group comparison.
-This roadmap does not consume either categorical roadmap, so the
+The mention of ConcreteFusionCategories §2.1 identifies shared terminology,
+not a construction dependency. This roadmap does not consume either categorical roadmap, so the
 arithmetic-to-categorical dependency has one direction.
 
 ## Exact supplier contracts
@@ -195,14 +210,18 @@ At the existing Tau Ceti dependency pin
 `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`, use:
 
 - `TauCeti/LinearAlgebra/FiniteBilinearModule/Quadratic/Basic.lean`:
-  `FiniteQuadraticModule`, `Isometry`, `IsNondegenerate`, `IsIsotropic`,
-  `IsLagrangian`, `prod`, `neg`, `shrink` and `shrinkIsometry`.
+  `TauCeti.FiniteQuadraticModule`; within its namespace, `Isometry`,
+  `IsNondegenerate`, `IsIsotropic`, `IsLagrangian`, `prod`, `neg`, `shrink`
+  and `shrinkIsometry`.
 - `Quadratic/Quotient.lean` in that directory: `orthogonalQuotient`, its
   underlying equivalence and projection, quadratic formula, isometry
   transport, nondegeneracy and cardinality identity.
-- `Metabolic.lean`: `IsMetabolic`, isometry invariance and square-order
+- `TauCeti/LinearAlgebra/FiniteBilinearModule/Metabolic.lean`:
+  `TauCeti.FiniteQuadraticModule.IsMetabolic`, isometry invariance and square-order
   consequence. These are implementations, not targets to reprove.
-- `GaussSum.lean`: `gaussSum`, `gaussSign` and the invariance, sum, negation
+- `TauCeti/LinearAlgebra/FiniteBilinearModule/GaussSum.lean`:
+  `TauCeti.FiniteQuadraticModule.gaussSum`, `TauCeti.FiniteQuadraticModule.gaussSign`
+  and the invariance, sum, negation
   and metabolic-vanishing results used by §1.2. The eighth-root theorem is
   already implemented.
 - The primary decomposition and quadratic classification cited by

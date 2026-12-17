@@ -158,7 +158,7 @@ to the stated arXiv versions.
 
 *Needs:* §§3.2, 4.1–4.2; FusionArithmeticAndLifting §§0.1–0.3;
 BasedRingsAndFusionGradings §3.3; ConcreteFusionCategories §§2.1–2.2,
-3.1–3.2; BraidedFusionAndModularData §§0.1–0.2, 3.1, 4.1–4.2;
+3.1–3.2; BraidedFusionAndModularData §§0.1–0.2, 1.2, 2.3, 3.1, 4.1–4.2;
 TensorGroupActionsAndEquivariantization §§1.1–1.2, 2.1–2.2, 3.1–3.2;
 TensorMoritaAndCentres §§3.1–3.2; PivotalSpherical §§6.3, 6.9.
 
@@ -190,7 +190,7 @@ ConcreteFusionCategories §§2.1–2.2 and 3.1–3.2 supplies metric pointed and
 
 ### From FusionArithmeticAndLifting and BasedRingsAndFusionGradings
 
-FusionArithmeticAndLifting §§0.1–0.3 supply actual extension/Morita witnesses, closure of weakly group-theoretical categories and finite field descent. BasedRingsAndFusionGradings §3.3 supplies the square-class/adjoint integrality input. Section4.3 here owns the weak-anisotropic and core classification, not the arithmetic closure theorem.
+FusionArithmeticAndLifting §§0.1–0.3 supply actual extension/Morita witnesses, closure of weakly group-theoretical categories and finite field descent. BasedRingsAndFusionGradings §3.3 supplies the square-class/adjoint integrality input. Section 4.3 here owns the weak-anisotropic and core classification, not the arithmetic closure theorem.
 
 ## References
 
@@ -200,5 +200,5 @@ FusionArithmeticAndLifting §§0.1–0.3 supply actual extension/Morita witnesse
 
 - Davydov, Nikshych and Ostrik, [On the structure of the Witt group of braided fusion categories](https://arxiv.org/html/1109.5558), Selecta Mathematica 19 (2013), §3.2.
 
-- Natale, [The core of a weakly group-theoretical braided fusion category](https://arxiv.org/abs/1704.03523), arXiv v1, Theorem1.1 and Theorems4.1–4.2.
-- Green and Nikshych, [On the braid group representations coming from weakly group-theoretical fusion categories](https://arxiv.org/abs/1911.02633), arXiv v1, Proposition3.10.
+- Natale, [The core of a weakly group-theoretical braided fusion category](https://arxiv.org/abs/1704.03523), arXiv v1, Theorem 1.1 and Theorems 4.1–4.2.
+- Green and Nikshych, [On the braid group representations coming from weakly group-theoretical fusion categories](https://arxiv.org/abs/1911.02633), arXiv v1, Proposition 3.10.
