@@ -2720,7 +2720,9 @@ These give (1), and elementary divisors that are stable under `Γ_F`, hence of t
 Proposition II.3.1). The exponents are computed inside this route. `β_{0,j} = 0` because `Γ_F` acts
 trivially on `N(V)/πN(V)`. For `s ≥ 1`, the computation in the route of §6.5, which does not use the values
 of the exponents, shows that `Γ_s` acts on `N(V)/φ^{s−1}(q)N(V)` diagonally by the `χ(γ)^{−β_{s,j}}`;
-`θ∘φ^{−s}` embeds this `m`-dimensional `F_s`-space, `F_s`-linearly and `Γ_F`-equivariantly, in
+`θ∘φ^{−s}` embeds this `m`-dimensional `F_s`-space, linearly over `B_F^+/φ^{s−1}(q)` (so
+`σ^{−s}`-semilinearly over `F_s`, `σ` the Witt Frobenius of `F` extended by `σ(ζ_{p^s}) = ζ_{p^s}`) and
+`Γ_F`-equivariantly, in
 `(C⊗V)^{H_F} ≅ ⊕_j F̂_∞(−r_j)`, in which the vectors on which `Γ_s` acts by `χ^{−b}` form an `F_s`-space
 of dimension `#{j : r_j = b}` (Tate's calculation, PadicPeriodRings §1.9); so `#{j : β_{s,j} = b}` is at
 most `#{j : r_j = b}` for every `b`, both sum to `m`, and `β_{s,j} = r_j` (Berger-Wach-2004
