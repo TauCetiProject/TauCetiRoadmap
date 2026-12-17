@@ -4,22 +4,22 @@
 
 ## Conventions
 
-- **Hyperbola.** For `a, τ : ℝ`, `hyperbolaTime a τ = Real.sinh (a * τ) / a` and `hyperbolaSpace a τ = Real.cosh (a * τ) / a`; their complexifications `hyperbolaTimeC a τ` and `hyperbolaSpaceC a τ` take `τ : ℂ`. Witness: at `a = 1`, `τ = 0` the point is `(0, 1)`, and `1² - 0² = 1 / 1²`.
+- **Hyperbola.** For `a, τ : ℝ`, `hyperbolaSinh a τ = Real.sinh (a * τ) / a` and `hyperbolaCosh a τ = Real.cosh (a * τ) / a`; their complexifications `hyperbolaSinhC a τ` and `hyperbolaCoshC a τ` take `τ : ℂ`. Witness: at `a = 1`, `τ = 0` the point is `(0, 1)`, and `1² - 0² = 1 / 1²`.
 - **Inverse period.** `periodInverse a = a / (2 * Real.pi)`. Witness: `periodInverse (2 * Real.pi) = 1`, and `2π / (2π) = 1`.
 - **Ramp integral.** `rampIntegral c A l₀ = ∫ l in l₀..0, (-c * l) * A`. Witness: `rampIntegral 1 1 (-1) = 1 / 2`.
 - **Balance.** `RampBalance η κ R T A l₀` means `rampIntegral (κ * T) A l₀ = periodInverse κ * (η * rampIntegral R A l₀)`. Witness: at `η = 1`, `κ = 2π`, `R = T = A = 1`, `l₀ = -1` both sides equal `π`.
 
 ## Layer 1: Hyperbolas, complex periods, and strip reversal
 
-### 1.1 Real identities (`hyperbolaSpace_sq_sub_hyperbolaTime_sq`, `hyperbolaDeriv_norm`, `hyperbolaDeriv2_norm`)
+### 1.1 Real identities (`hyperbolaCosh_sq_sub_hyperbolaSinh_sq`, `hyperbolaDeriv_norm`, `hyperbolaDeriv2_norm`)
 
-Prove `hyperbolaSpace a τ ^ 2 - hyperbolaTime a τ ^ 2 = 1 / a ^ 2` and `deriv (deriv (hyperbolaSpace a)) τ ^ 2 - deriv (deriv (hyperbolaTime a)) τ ^ 2 = a ^ 2` (for all `a : ℝ`), and `deriv (hyperbolaTime a) τ ^ 2 - deriv (hyperbolaSpace a) τ ^ 2 = 1` for `a ≠ 0`.
+Prove `hyperbolaCosh a τ ^ 2 - hyperbolaSinh a τ ^ 2 = 1 / a ^ 2` and `deriv (deriv (hyperbolaCosh a)) τ ^ 2 - deriv (deriv (hyperbolaSinh a)) τ ^ 2 = a ^ 2` (for all `a : ℝ`), and `deriv (hyperbolaSinh a) τ ^ 2 - deriv (hyperbolaCosh a) τ ^ 2 = 1` for `a ≠ 0`.
 *Source:* `Real.cosh_sq`, `Real.hasDerivAt_sinh`, `Real.hasDerivAt_cosh` in `Mathlib`.
 *Needs:* Mathlib `Real.cosh_sq`, `Real.hasDerivAt_sinh`, `Real.hasDerivAt_cosh`.
 
-### 1.2 Complex periods (`hyperbolaC_antiperiodic_pi`, `hyperbolaC_periodic_two_pi`, `hyperbolaSpaceC_period_ge`)
+### 1.2 Complex periods (`hyperbolaC_antiperiodic_pi`, `hyperbolaC_periodic_two_pi`, `hyperbolaCoshC_period_ge`)
 
-For `a ≠ 0`, prove that `hyperbolaTimeC a` and `hyperbolaSpaceC a` are antiperiodic with antiperiod `(Real.pi / a : ℝ) * Complex.I` and periodic with period `(2 * Real.pi / a : ℝ) * Complex.I`. For `0 < a` and `0 < β`, prove `2 * Real.pi / a ≤ β` for any imaginary period `β * Complex.I` of `hyperbolaSpaceC a`.
+For `a ≠ 0`, prove that `hyperbolaSinhC a` and `hyperbolaCoshC a` are antiperiodic with antiperiod `(Real.pi / a : ℝ) * Complex.I` and periodic with period `(2 * Real.pi / a : ℝ) * Complex.I`. For `0 < a` and `0 < β`, prove `2 * Real.pi / a ≤ β` for any imaginary period `β * Complex.I` of `hyperbolaCoshC a`.
 *Source:* `Complex.sinh_antiperiodic`, `Complex.cosh_antiperiodic`, `Complex.sinh_periodic`, `Complex.cosh_periodic` in `Mathlib`.
 *Needs:* Mathlib `Complex.sinh_antiperiodic`, `Complex.cosh_antiperiodic`, `Complex.sinh_periodic`, `Complex.cosh_periodic`.
 
@@ -49,7 +49,7 @@ For `κ ≠ 0`, `A ≠ 0`, `l₀ ≠ 0` and `η ≠ 0`, prove `RampBalance η κ
 
 ## Scope and ownership
 
-- This roadmap owns `hyperbolaTime`, `hyperbolaSpace`, `hyperbolaTimeC`, `hyperbolaSpaceC`, `periodInverse`, `rampIntegral` and `RampBalance`.
+- This roadmap owns `hyperbolaSinh`, `hyperbolaCosh`, `hyperbolaSinhC`, `hyperbolaCoshC`, `periodInverse`, `rampIntegral` and `RampBalance`.
 
 ## References
 

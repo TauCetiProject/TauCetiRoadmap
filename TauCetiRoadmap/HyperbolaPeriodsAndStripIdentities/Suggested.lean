@@ -17,48 +17,48 @@ open Real Complex
 
 /-! ## Layer 1: Hyperbolas `(sinh, cosh) / a`, their complexification, and strip reversal -/
 
-/-- Time coordinate `t(τ) = sinh(a τ) / a` of the hyperbola of parameter `a`. -/
-noncomputable def hyperbolaTime (a τ : ℝ) : ℝ := Real.sinh (a * τ) / a
+/-- First coordinate `sinh(a τ) / a` of the hyperbola of parameter `a`. -/
+noncomputable def hyperbolaSinh (a τ : ℝ) : ℝ := Real.sinh (a * τ) / a
 
-/-- Space coordinate `x(τ) = cosh(a τ) / a` of the hyperbola of parameter `a`. -/
-noncomputable def hyperbolaSpace (a τ : ℝ) : ℝ := Real.cosh (a * τ) / a
+/-- Second coordinate `cosh(a τ) / a` of the hyperbola of parameter `a`. -/
+noncomputable def hyperbolaCosh (a τ : ℝ) : ℝ := Real.cosh (a * τ) / a
 
 /-- `README.md`, Layer 1, `1.1`: `x(τ)² - t(τ)² = 1 / a²`. -/
-theorem hyperbolaSpace_sq_sub_hyperbolaTime_sq (a τ : ℝ) :
-    hyperbolaSpace a τ ^ 2 - hyperbolaTime a τ ^ 2 = 1 / a ^ 2 := by
+theorem hyperbolaCosh_sq_sub_hyperbolaSinh_sq (a τ : ℝ) :
+    hyperbolaCosh a τ ^ 2 - hyperbolaSinh a τ ^ 2 = 1 / a ^ 2 := by
   sorry
 
 /-- `README.md`, Layer 1, `1.1`: `(dt/dτ)² - (dx/dτ)² = 1` for `a ≠ 0`. -/
 theorem hyperbolaDeriv_norm {a : ℝ} (ha : a ≠ 0) (τ : ℝ) :
-    deriv (hyperbolaTime a) τ ^ 2 - deriv (hyperbolaSpace a) τ ^ 2 = 1 := by
+    deriv (hyperbolaSinh a) τ ^ 2 - deriv (hyperbolaCosh a) τ ^ 2 = 1 := by
   sorry
 
 /-- `README.md`, Layer 1, `1.1`: `(d²x/dτ²)² - (d²t/dτ²)² = a²`. -/
 theorem hyperbolaDeriv2_norm (a τ : ℝ) :
-    deriv (deriv (hyperbolaSpace a)) τ ^ 2 - deriv (deriv (hyperbolaTime a)) τ ^ 2 = a ^ 2 := by
+    deriv (deriv (hyperbolaCosh a)) τ ^ 2 - deriv (deriv (hyperbolaSinh a)) τ ^ 2 = a ^ 2 := by
   sorry
 
-/-- Complexified time coordinate `sinh(a τ) / a` on `τ : ℂ`. -/
-noncomputable def hyperbolaTimeC (a : ℝ) (τ : ℂ) : ℂ := Complex.sinh (a * τ) / a
+/-- Complexified first coordinate `sinh(a τ) / a` on `τ : ℂ`. -/
+noncomputable def hyperbolaSinhC (a : ℝ) (τ : ℂ) : ℂ := Complex.sinh (a * τ) / a
 
-/-- Complexified space coordinate `cosh(a τ) / a` on `τ : ℂ`. -/
-noncomputable def hyperbolaSpaceC (a : ℝ) (τ : ℂ) : ℂ := Complex.cosh (a * τ) / a
+/-- Complexified second coordinate `cosh(a τ) / a` on `τ : ℂ`. -/
+noncomputable def hyperbolaCoshC (a : ℝ) (τ : ℂ) : ℂ := Complex.cosh (a * τ) / a
 
 /-- `README.md`, Layer 1, `1.2`: antiperiodicity at `(π / a) * I` for `a ≠ 0`. -/
 theorem hyperbolaC_antiperiodic_pi {a : ℝ} (ha : a ≠ 0) :
-    Function.Antiperiodic (hyperbolaTimeC a) ((Real.pi / a : ℝ) * Complex.I) ∧
-      Function.Antiperiodic (hyperbolaSpaceC a) ((Real.pi / a : ℝ) * Complex.I) := by
+    Function.Antiperiodic (hyperbolaSinhC a) ((Real.pi / a : ℝ) * Complex.I) ∧
+      Function.Antiperiodic (hyperbolaCoshC a) ((Real.pi / a : ℝ) * Complex.I) := by
   sorry
 
 /-- `README.md`, Layer 1, `1.2`: periodicity at `(2π / a) * I` for `a ≠ 0`. -/
 theorem hyperbolaC_periodic_two_pi {a : ℝ} (ha : a ≠ 0) :
-    Function.Periodic (hyperbolaTimeC a) ((2 * Real.pi / a : ℝ) * Complex.I) ∧
-      Function.Periodic (hyperbolaSpaceC a) ((2 * Real.pi / a : ℝ) * Complex.I) := by
+    Function.Periodic (hyperbolaSinhC a) ((2 * Real.pi / a : ℝ) * Complex.I) ∧
+      Function.Periodic (hyperbolaCoshC a) ((2 * Real.pi / a : ℝ) * Complex.I) := by
   sorry
 
 /-- `README.md`, Layer 1, `1.2`: minimality of the positive imaginary period `2π / a`. -/
-theorem hyperbolaSpaceC_period_ge {a : ℝ} (ha : 0 < a) {β : ℝ} (hβ : 0 < β)
-    (hper : Function.Periodic (hyperbolaSpaceC a) (β * Complex.I)) :
+theorem hyperbolaCoshC_period_ge {a : ℝ} (ha : 0 < a) {β : ℝ} (hβ : 0 < β)
+    (hper : Function.Periodic (hyperbolaCoshC a) (β * Complex.I)) :
     2 * Real.pi / a ≤ β := by
   sorry
 
