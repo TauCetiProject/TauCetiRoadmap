@@ -15,6 +15,12 @@ using those APIs and a few simple definitions.
 
 The following headline theorems are not statable at the pins:
 
+* Layer 9's unframed unoriented geometric category and tensor, and the
+  forgetful comparison from the ribbon model, also need the independently
+  constructed collared interval/circle realization and isotopy carriers.
+  Their precise targets are in README 9.1–9.3. An endpoint matching or a
+  list of strands is not the geometric Hom type. No dummy carrier is used.
+
 * Layer 2 (C1), monoidal coherence: the free monoidal category on an arbitrary
   tensor signature with coupon generators and the independently defined category
   of progressive planar diagrams modulo relative isotopy are missing.
