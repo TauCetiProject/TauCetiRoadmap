@@ -19,8 +19,14 @@ is not inferred merely from diagonal braiding.
 ## Conventions and source
 
 Work over a field k, in arbitrary characteristic in Layers 0–3. H is a
-Mathlib `HopfAlgebra`, without an assumed bijective antipode. A is a
-bialgebra. Products, coproducts and coactions below are k-linear maps;
+Mathlib `HopfAlgebra` with **bijective antipode**. This explicit extra
+hypothesis allows the left-left YD braiding to be packaged as an actual
+`BraidedCategory`: its inverse uses S_H⁻¹. The source's formulas only
+use the forward switches, but do not install a categorical braiding for
+a general Mathlib Hopf algebra without proving its invertibility.
+The preliminary splitting-data definitions in `Suggested.lean` need no
+braiding and retain the weaker hypothesis. A is a bialgebra.
+Products, coproducts and coactions below are k-linear maps;
 Sweedler notation denotes finite sums, not a choice of tensor factors.
 Yetter–Drinfeld modules are left-left modules, with action h⋅r and
 coaction r↦r₋₁⊗r₀, and braiding r⊗s↦r₋₁⋅s⊗r₀.
@@ -195,7 +201,10 @@ changes the theorem unless the action-triviality criterion is established.
 
 ### 3.1 Twisted coinvariants and the biproduct comparison
 
-For v=Ωγ construct m_R^v=v*m_R*v⁻¹ and
+For v=Ωγ construct m_R^v=v*m_R*v⁻¹, explicitly
+m_R^v(z)=(v(z¹)v⁻¹(z³))⋅m_R(z²), where ⋅ is scalar multiplication,
+using the iterated braided coproduct of C. No associative convolution
+algebra with codomain R is assumed. Construct
 ξ_v=(u_Hv)*ξ*Ψ(v⁻¹). Prove (R^v,ξ_v) is a pre-bialgebra with cocycle.
 Prove (A^γ,H,π,σ) is a splitting datum with the **same** maps π and σ,
 the same coinvariant YD coalgebra and the same τ. Construct the bialgebra
