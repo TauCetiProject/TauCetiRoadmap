@@ -4571,9 +4571,10 @@ over `S` under `G` (§1.15, through *GroupSpace.ofGroupScheme* of §1.13), and
 
 Prove *contractedProduct_quasiProjective*: `P ×^G X` is represented by a scheme `Y` over `S` with
 an invertible `O_Y`-module `L_P` whose class is relatively ample for `Y → S`; `Y` is flat over `S`
-if `X` is, and of finite presentation over `S` if `X` is (Poonen 2017, §5.12.5.2, p. 155, for `G`
-smooth over a field and `X` quasi-projective, and §6.5.6.3, p. 182, for `G` and `X` affine over
-`S`; the general case by the route below, from §1.28). The module `L_P` is `L` twisted by `P`:
+if `X` is, and of finite presentation over `S` if `X` is (for the representability: Poonen 2017,
+§5.12.5.2, p. 155, for `G` smooth over a field and `X` quasi-projective, and §6.5.6.3, p. 182, for
+`G` and `X` affine over `S`; the module `L_P` and the general case by the route below, from
+§1.28). The module `L_P` is `L` twisted by `P`:
 for every scheme `T` over `S` and section `p ∈ P(T)`, the isomorphism `X_T ≅ Y_T`, `x ↦ [p, x]`,
 carries the pullback of `L_P` to the pullback of `L`, and for two sections the two
 identifications differ by the action of the element of `G(T)` relating them on `X_T` and by `φ`
