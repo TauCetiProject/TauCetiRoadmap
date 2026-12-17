@@ -333,7 +333,7 @@ theorem isPermutationPolynomial_X_pow_mul_comp_pow {r s : ℕ} (hr : 0 < r)
 
 /-- 3.3 **Dickson permutation polynomials** (Lidl–Niederreiter, Theorem 7.16): for `a ≠ 0`, the
 Dickson polynomial `D_k(X, a)` is a permutation polynomial of `𝔽_q` exactly when
-`gcd(k, q² − 1) = 1`. The route uses Tau Ceti's `Polynomial.dickson_one_eval₂_add`. -/
+`gcd(k, q² − 1) = 1`. The route uses Tau Ceti's `Polynomial.dickson_one_eval_add`. -/
 theorem isPermutationPolynomial_dickson_iff (k : ℕ) {a : K} (ha : a ≠ 0) :
     IsPermutationPolynomial (dickson 1 a k) ↔ Nat.Coprime k (Nat.card K ^ 2 - 1) := by
   sorry
