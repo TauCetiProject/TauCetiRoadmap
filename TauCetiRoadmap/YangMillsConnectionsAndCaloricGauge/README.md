@@ -345,6 +345,22 @@ lines 860–866; OhTataru-YMHF Lemma 6.9, lines 2892–2902; Bogomolnyi-Stabilit
 *Needs:* Tau Ceti `Orientation.formHodgeStar`, `Orientation.wedge_formHodgeStar_apply`,
 `Orientation.formHodgeStar_formHodgeStar_of_even`; 1.1.
 
+*In Tau Ceti:* `Orientation.vectorFormHodgeStar`, `Orientation.vectorFormSelfDualPart`,
+`Orientation.vectorFormAntiSelfDualPart`, `LinearMap.BilinForm.vectorFormInner` (the star, `F^±` and
+the pairing of forms with values in a space carrying a bilinear form), with
+`Orientation.vectorFormHodgeStar_vectorFormSelfDualPart`,
+`Orientation.vectorFormHodgeStar_vectorFormAntiSelfDualPart` (`⋆F^± = ±F^±`);
+`Orientation.vectorFormSelfDualPart_add_vectorFormAntiSelfDualPart`,
+`Orientation.vectorFormInner_vectorFormSelfDualPart_vectorFormAntiSelfDualPart`,
+`Orientation.vectorFormInner_eq_add` (the first bullet); `LinearMap.BilinForm.wedgeDensity`,
+`Orientation.wedgeDensity_eq_sub`, `Orientation.abs_wedgeDensity_le`,
+`Orientation.abs_wedgeDensity_eq_iff` (the second, in a positively oriented orthonormal frame);
+`Orientation.vectorFormHodgeStar_comp`, `Orientation.vectorFormSelfDualPart_comp`,
+`Orientation.vectorFormAntiSelfDualPart_comp`,
+`TauCeti.CompactMatrixStructureGroup.vectorFormInner_matrixAdjointRepresentation_comp`,
+`Orientation.vectorFormSelfDualPart_neg_orientation`,
+`Orientation.vectorFormAntiSelfDualPart_neg_orientation` (the third).
+
 ### 1.6 The structure constant and the cubic bound
 
 Define `γ₀(𝔤, ⟨·,·⟩)` as the maximum of `|[X,Y]|` over `|X| ≤ 1`, `|Y| ≤ 1`.
@@ -400,7 +416,14 @@ LieGroups Layer 5A; 1.1, 1.5.
 *In Tau Ceti:* `QuadraticMap.lieBracketNorm`, `QuadraticMap.exists_sqrt_apply_lie_eq_lieBracketNorm`,
 `QuadraticMap.lieBracketNorm_eq_sSup_div`, `QuadraticMap.lieBracketNorm_smul`,
 `QuadraticMap.lieBracketNorm_eq_zero_iff` (`γ₀` for the quadratic form `X ↦ ⟨X, X⟩`, and the first
-bullet); `QuadraticMap.lieBracketNorm_prod` (an orthogonal product of two Lie algebras, as in the third).
+bullet); `QuadraticMap.lieBracketNorm_prod` (an orthogonal product of two Lie algebras, as in the third);
+`TauCeti.weitzenbockCurvatureTerm` (`𝔉`), `TauCeti.weitzenbockCurvatureTerm_vectorFormSelfDualPart`
+(`𝔉_F(ω) = 𝔉_{F⁺}(ω)` for self-dual `ω`), `TauCeti.abs_vectorFormInner_weitzenbockCurvatureTerm_le`
+and `TauCeti.CompactMatrixStructureGroup.abs_vectorFormInner_weitzenbockCurvatureTerm_le` (the cubic
+bound, for a finite-dimensional Lie algebra with a symmetric, positive definite, `ad`-invariant
+form, and for the Lie algebra of a structure group);
+`TauCeti.vectorFormInner_weitzenbockCurvatureTerm_of_vectorFormHodgeStar_eq_self` (the fourth bullet,
+as `⟨ω, 𝔉_ω(ω)⟩ = −24 ⟨ω₁₂, [ω₁₃, ω₁₄]⟩` in the coefficients of a positive frame).
 
 ### Examples
 
