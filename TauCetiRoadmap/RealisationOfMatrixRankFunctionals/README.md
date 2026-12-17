@@ -812,7 +812,7 @@ Route:
   - N′((d), (c), (1)) = N((−c), (−d), (1)) = e^(c−d). So N′ has the shift law with the same signs, not the inverse ones.
 - *Without the shift law.* Rank over K, ignoring the labels, is a tag functional. Raising the column labels leaves rank((1)) = 1 unchanged, not multiplied by e^u.
 
-(AAC26, TFR/TagPreorder.lean.)
+(AAC26, TFR/TagPreorder.lean, for tags, the exponential shift law and N′; TFR/Reindex.lean, for the shift law of N′.)
 
 ### Examples
 
@@ -1028,7 +1028,7 @@ Route:
 - *No functional when two levels are equivalent.* Suppose o_φ and o_φ″ are equivalent for some φ < φ″, as in a one-point preorder. Take κ empty and ρ a point in (r2). For φ′ ≥ φ″ it gives r_φ′((1), (o_φ)) = φ′ − φ and r_φ′((1), (o_φ″)) = φ′ − φ″. These are equal by the third law, a contradiction.
 - In the example of 9.1, o_φ = −φ decreases in φ, as the last law requires.
 
-(AAC26, TFR/Below.lean, TFR/ShiftPreorder.lean.)
+(AAC26, TFR/Below.lean, TFR/ShiftPreorder.lean, for the first two laws.) The last two laws are this roadmap's, by the route above.
 
 ### 9.3 Level realisation
 
