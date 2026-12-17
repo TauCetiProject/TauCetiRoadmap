@@ -87,7 +87,7 @@ Every eigenvalue `E` of `staggeredCubeHamiltonian t m N` satisfies `|m| ≤ |E|`
 
 ### From Tau Ceti
 
-- `signDiagonal_mul_lapMatrix_mul_signDiagonal` (`TauCeti/Combinatorics/SimpleGraph/LapMatrix/Signless.lean`), used in §1.1.
+- `signDiagonal_mul_lapMatrix_mul_signDiagonal` (`TauCeti/Combinatorics/SimpleGraph/LapMatrix/Signless/Basic.lean`), used in §1.1.
 - `TauCeti.pathSinVec` and `SimpleGraph.adjMatrix_pathGraph_mulVec_pathSinVec` (`TauCeti/Combinatorics/SimpleGraph/PathGraph/AdjSpectrum.lean`), used in §1.3 and §2.1.
 - `SimpleGraph.instDecidableRelBoxProd` (`TauCeti/Combinatorics/SimpleGraph/Prod.lean`), used for `openCubeAdj`.
 
