@@ -411,11 +411,6 @@ FiniteTensorAndExactModuleCategories §0.1 supplies the finite-algebra model
 with enough projectives. The reconstruction and classification above
 retain those actual finite hypotheses.
 
-The finite tensor-category section exists on main. The coalgebra roadmap
-is an explicitly unmerged supplier in [PR #6418](https://github.com/TauCetiProject/TauCetiRoadmap/pull/6418),
-head `a6dcfe1546798104a14daad09874aaea3e35cc9b`; the stated section contracts
-are prospective dependencies, not claims that its proofs are complete.
-
 ### From Mathlib
 
 Reuse native Hopf objects, algebras, tensor products, group representations,
