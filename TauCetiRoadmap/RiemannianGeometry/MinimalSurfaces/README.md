@@ -1711,7 +1711,10 @@ basis on the two-torus, from Mathlib's Fourier series on the circle, is part of 
 R5b's second variation, normal Jacobi operator, Dirichlet realization, scalar form and
 double-cover description; R5c's index on smooth sections, simplicity of the lowest eigenvalue,
 strict domain monotonicity and Rayleigh characterization of `λ₁`; R7.0, R7.6, R7.9 and R8.2; S5
-and S6 for the catenoid and for 6.3d; Mathlib's Fourier series. Independent of Layers 2–5.
+and S6 for the catenoid and for 6.3d; Mathlib's Fourier series. Independent of Layers 2–5,
+except that a Check of 6.3b uses 2.1. Another Check of 6.3b uses the Examples of MS8, a Check
+of 6.3c the opening of MS7, and the comparison in 6.3d the opening of MS7 and 7.8; none of the
+three uses 6.3a–6.3d.
 §6.3b also uses HopfRinow Layer 1, RiemannianGeometry §R4.3 and PseudoholomorphicCurveAnalysis
 §1.2, §2.4, §3.2 and §3.5.
 
