@@ -41,10 +41,10 @@ names whether or not anything cites them, and those a reference in a statement o
 names by any other id (`**aux. Auxiliary bound.**` as `Alpha §aux`) at REV or here (`gen_goals.named_ids`).
 An item's text is also its section's, so an edit to it changes both. A slug keeps only some characters,
 so two lines can have one key (`**A.**` and `**Aα.**` are both `A`; `### 1.1` and `- Bound (§1.1): ...`
-both `1.1`), and a goal publishes whichever its id reaches: each is compared with the line the same id
-reaches at REV, or else with each line of the key that no id pairs (`paired_lines`), and each that changes
-is a transition of its own, which an entry classifies by key, from_fp and to_fp together. A goal file the
-change edits so that it publishes such a key from another line than at REV fails the check
+both `1.1`), and a goal publishes whichever its id reaches: each is compared with each line one of its
+ids reaches at REV, or else with each line of the key that no id pairs (`paired_lines`), and each that
+changes is a transition of its own, which an entry classifies by key, from_fp and to_fp together. A goal
+file the change edits so that it publishes such a key from another line than at REV fails the check
 (`moved_items`): its list would carry the item's mark to another section. A unit whose id is
 at both and whose fingerprint differs must be classified, by an entry of any record file; one only at
 REV (removed, which `check_sections.py` reports to the READMEs that cite it) or only here (new) needs
@@ -113,22 +113,20 @@ def bulk_digest(changes, rule: int = gg.FP_RULE) -> str:
 
 def paired_lines(before: dict, after: dict) -> list[tuple[tuple, tuple]]:
     """The (then, now) pairs of the lines that one key is given at two commits (`gen_goals.assignable_titles`:
-    line -> (unit, title, ids)) that a list can carry from one to the other: the one line at each, else the
-    lines that one id reaches at both (a goal names a line by an id, so the line it publishes under the key
-    follows that id), and then each line left at the first with each line left at the second: a goal whose
-    root follows a renamed line (`Aα` to `Aβ`) while another line of the key is added, removed or renamed
-    may carry any of them to any, and a pair of unrelated lines costs an entry where none is silent."""
+    line -> (unit, title, ids)) that a list can carry from one to the other: the one line at each, else every
+    two lines that one id reaches at both (a goal names a line by an id, so the line it publishes under the
+    key follows that id, even to a line of the key that another id reaches: `A1` passes from `**Aα1. Bound
+    (A1).**` to an added `**A1. Other.**`), and then each line that no id pairs at the first with each such
+    line at the second: a goal whose root follows a renamed line (`Aα` to `Aβ`) while another line of the
+    key is added, removed or renamed may carry any of them to any, and a pair of unrelated lines costs an
+    entry where none is silent."""
     if len(before) == 1 and len(after) == 1:
         return [(next(iter(before.values())), next(iter(after.values())))]
-    out, left, rest = [], dict(after), []
-    for line, then in sorted(before.items()):
-        match = next((n for n, now in sorted(left.items()) if now[2] & then[2]), None)
-        if match is None:
-            rest.append(then)
-        else:
-            out.append((then, left.pop(match)))
-    out += [(then, now) for then in rest for _n, now in sorted(left.items())]
-    return out
+    then_, now_ = [v for _l, v in sorted(before.items())], [v for _l, v in sorted(after.items())]
+    out = [(then, now) for then in then_ for now in now_ if then[2] & now[2]]
+    rest = [then for then in then_ if not any(then is a for a, _b in out)]
+    left = [now for now in now_ if not any(now is b for _a, b in out)]
+    return out + [(then, now) for then in rest for now in left]
 
 
 def fingerprint_changes(old: gg.GoalTree, new: gg.GoalTree) -> list[Change]:

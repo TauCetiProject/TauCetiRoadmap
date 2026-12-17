@@ -344,8 +344,8 @@ entry's set holds the items as well.
 A key keeps only the letters, digits and a few signs of an id, so two lines of one README can have
 the same key: `**A.**` and `**Aα.**` are both `A`, and `### 1.1` and `- Bound (§1.1): ...` are both
 `1.1`. A goal publishes the line its id reaches (`gen_goals.py --material` calls such a key
-ambiguous), so the check compares each of them with the line the same id reaches before the
-change, and a change to either is a transition of its own: two `[[section]]` entries with one key
+ambiguous), so the check compares each of them with each line that one of its ids reached before
+the change, and a change to either is a transition of its own: two `[[section]]` entries with one key
 and different fingerprints. A word of no section's shape that the README writes as such a key
 (`Aα` beside `A`) counts for this as a goal's root would read it, whether or not anything names it.
 A line whose label is renamed within its key (`Aα` to `Aβ`) is compared with each line of the key

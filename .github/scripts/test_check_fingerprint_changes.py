@@ -962,6 +962,42 @@ class CheckFingerprintChangesTest(unittest.TestCase):
                 code, output = self.run_check()
                 self.assertEqual(code, 0, output)
 
+    def test_id_passes_to_another_line_of_its_key(self) -> None:
+        # `**Aα1. Bound (A1).**` is `Alpha.A1`, reached by `Aα1` and by `A1` in its parenthesis. An added `**A1. Other.**`
+        # takes `A1`, since a label that starts with an id comes before one that names it in a parenthesis, and a
+        # goal that reaches `A1`, by a root or a citation, publishes the new line under the key while `Aα1` still
+        # pairs the first: every two lines that share an id are compared. The same holds for an alias `(B2.1)` moved
+        # to a line `Aα1` that the change adds
+        head = "# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n"
+        first = "**Aα1. Bound (A1).**\n\nProve the first bound over a field.\n"
+        other = "\n**A1. Other.**\n\nProve the second bound over a field.\n"
+        alias = ("**A1. Bound (B2.1).**\n\nProve the first bound over a field.\n",
+                 "**A1. Bound.**\n\nProve the first bound over a field.\n\n**Aα1. Other (B2.1).**\n\n"
+                 "Prove the second bound over a field.\n")
+        for case, before, after, root, cited in (
+                ("root A1", first, first + other, 'roadmap = "Alpha"\nsections = ["A1"]', None),
+                ("Beta needs Alpha §A1", first, first + other, 'roadmap = "Beta"', "A1"),
+                ("alias B2.1 moved", *alias, 'roadmap = "Alpha"\nsections = ["B2.1"]', None)):
+            with self.subTest(case):
+                self.setUp()
+                self.write("Alpha", head + before)
+                if cited is not None:
+                    self.write("Beta", cites(cited))
+                self.goal("Named", root)
+                self.commit()
+                then = self.carried("Alpha.A1")["Named"]
+                self.write("Alpha", head + after)
+                now = self.carried("Alpha.A1")["Named"]
+                self.assertEqual((then[0], now[0]), (7, 11))
+                code, output = self.run_check()
+                self.assertEqual(code, 1, output)
+                self.assertIn((11, "Alpha.A1", then[2], now[2]), self.asked(output))
+                self.assertIn(f"Alpha.A1: fp {then[2]} → {now[2]} (own text)", output)
+                self.assertIn("; line 7 has the key too", output)
+                self.assertNotIn("ERROR", output)
+                self.record_each(output)
+                self.assertEqual(self.run_check()[0], 0)
+
     def test_not_a_goal(self) -> None:
         self.record("")
         self.assertEqual(cf.gg.goal_paths(self.root), [])

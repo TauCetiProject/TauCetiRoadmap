@@ -256,8 +256,8 @@ An edit to such an item changes its section's fingerprint too, and both are
 listed. A key that two lines of a README have (`**A.**` and `**Aα.**`,
 `### 1.1` and `- Bound (§1.1): ...`) names each, as `gen_goals.py
 --material` says when it calls the key ambiguous: each line is compared
-with the line the same id reaches at `REV`, or else with each line of the key
-that no id pairs (`paired_lines`), and each that
+with each line one of its ids reaches at `REV`, or else with each line of the
+key that no id pairs (`paired_lines`), and each that
 changes is a transition of its own. A unit whose id is at both commits and whose
 fingerprint differs is classified by an entry of any of those files: a
 `[[section]]` entry with its
