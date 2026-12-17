@@ -206,9 +206,9 @@ Let C=Rep(D(G)), C^(0)=C and C_(0)=Vec. For every n≥1 prove the actual embedde
     C^(n) = S(γₙ(G), C_G(γₙ₋₁(G))∩Zₙ(G), 1),
     C_(n) = S(C_G(γₙ₋₁(G))∩Zₙ(G), γₙ(G), 1).
 
-For the upper formula induct through 6.2 and prove the group quotient-centre/intersection recurrence explicitly; for the lower formula use the proved (C^(n))'=C_(n) and the ordinary inverse-transpose triple. Compare γₙ with (⊤ : Subgroup G).lowerCentralSeries n and Zₙ with Subgroup.upperCentralSeries G n, including zero and successor indices. Prove C_ad=S([G,G],Z(G),1), C_pt=S(Z(G),[G,G],1) and FPdim(C_pt)=|Z(G)|[G:[G,G]]. The n=0 terms are handled separately; γₙ₋₁ is not silently interpreted by truncated subtraction there.
+For the upper formula induct through 6.2 and prove the group quotient-centre/intersection recurrence explicitly; for the lower formula use the proved (C^(n))'=C_(n) and the ordinary inverse-transpose triple. Compare γₙ with (⊤ : Subgroup G).lowerCentralSeries n and Zₙ with Subgroup.upperCentralSeries G n, including zero and successor indices. Prove C_ad=S([G,G],Z(G),1), C_pt=S(Z(G),[G,G],1) and FPdim(C_pt)=|Z(G)|[G:[G,G]]. Identify the group of invertible objects with Z(G)×(G/[G,G])∨ by its actual degree/one-dimensional representation, and use the perfect modular monodromy pairing to obtain U(C)≃Z(G)∨×G/[G,G]. Construct these finite abelian comparisons rather than identifying a group with its dual. The n=0 terms are handled separately; γₙ₋₁ is not silently interpreted by truncated subtraction there.
 Source: [NNW] §4.3's two-part unlabelled corollary immediately following `adjoint of S(K,H,1)`; [GN] Theorem `low = centralizer up`. The unlabelled source is located by its predecessor label and displayed formulas, not assigned an invented theorem number.
-*Needs:* §§1.2–1.4, 6.2; BraidedFusionAndModularData §4.5; Mathlib Subgroup.lowerCentralSeries, Subgroup.upperCentralSeries and subgroup induction.
+*Needs:* §§1.2–1.4, 6.2; BraidedFusionAndModularData §§4.5–4.6; Mathlib Subgroup.lowerCentralSeries, Subgroup.upperCentralSeries and subgroup induction.
 
 ### 6.4 Nilpotence, exact class and controls
 
@@ -272,4 +272,4 @@ Reuse groups, normal subgroups, centralizers, group centres, semidirect products
 - [Z] K. Zhou, *Constructing Modular Tensor Categories with Hopf Algebras*, arXiv:2403.02643v2, `pro4.3`, for the ordinary nonabelian prime-order semidirect-product example. The criterion here comes from NNW's subgroup classification and uses an action of exact order q, avoiding a general low-dimensional Hopf classification or a statement excluding the identity quotient.
 - [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*, AMS, 2015: centres and doubles §§7.14–7.17, braided categories §§8.3–8.6, modular categories §§8.13–8.14, equivariantization/de-equivariantization §8.23 and group-theoretical categories §9.7.
 
-- [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, arXiv:math/0610726v1, §§4 and 6.3, for the generic commutator/centralizer comparison consumed by the ordinary central-series layer.
+- [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, arXiv:math/0610726v1, §§4 and 6.2, for the generic commutator/centralizer comparison consumed by the ordinary central-series layer.
