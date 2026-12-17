@@ -147,7 +147,7 @@ Use ZerosOfLFunctions §§6.2–6.4 through §0.30. For `q,|t|≤T`, `log(q(|t|+
 - Trivial zeros (`Re ρ≤0`) satisfy the bound once `c≤log 2`, and Mathlib's totalized `riemannZeta 1=(γ−log(4π))/2≈−0.98` is not a zero, so the pole at 1 is not counted.
 - A zero on the critical line satisfies the bound once `c≤(log T)/2`; at `T=3` this asks `c≤0.549`, so the constant must be chosen below both thresholds.
 
-See [47][R47], §12 opening, p. 386; Bombieri §6 p.39; Iwaniec–Kowalski Theorem 5.26; [109], §1 and Theorem 1.
+See [47][R47], §12 opening, p. 386; [99][R99], §6, p. 39; [117], Theorem 5.26; [109], §1 and Theorem 1.
 
 *Needs:* `DirichletCharacter.LFunction`; `DirichletCharacter.conductor`; §0.30; §0.34.
 
@@ -478,7 +478,7 @@ Use the character explicit formula. The conductor-uniform region of ZerosOfLFunc
 - For `N>X` the bound is trivial: the error is at least `C X e^(−c)(log 3)^4`, while `|Σ_{m≤X}χ(m)Λ(m)|≤ψ(X)`, which is `O(X)` by Chebyshev.
 - The principal character is excluded: `Σ_{m≤X}Λ(m)=ψ(X)∼X`, while at `N=1` the stated error vanishes identically because `log 1=0`.
 
-See [47][R47], Theorem 5, (26), p. 374; Iwaniec–Kowalski Theorem 5.27; both carry the exceptional term that §0.34 removes.
+See [47][R47], Theorem 5, (26), p. 374; [117], Theorem 5.27; both carry the exceptional term that §0.34 removes.
 
 *Needs:* §0.1; §0.30; §0.34.
 
@@ -1280,7 +1280,7 @@ as an identity of meromorphic germs.
 - The unbalanced completion `Λ(s,ω)=A^(−s/2)Λ_H(ω,s)=L_∞(s,ω)∏_vL_v(s,ω_v)` satisfies `Λ(s,ω)=W(ω)A^(1/2−s)Λ(1−s,ω⁻¹)`.
 - Complex norm twists translate: `Λ_H(ω|·|^u,s)=A^(−u/2)Λ_H(ω,s+u)`.
 - On `Re s>1` the Euler product is the ideal series `Σ_𝔞χ(𝔞)N𝔞^(−s)` of the ideal character `χ` of `ω` over ideals prime to `𝔣(ω)`, with `χ(𝔭_v)=ω_v(ϖ_v)`.
-- For finite-order `ω`, `Λ_H` is the primitive completion of [LFunctions Layer 5][R57], with the same root number. For an algebraic type-`A₀` character `χ₀` of primitive conductor `𝔣₀`, written `χ₀=χ₀,u|·|^σ` with `χ₀,u` unitary and `σ` LFunctions Layer 6's ideal-side shift, and for `t∈ℂ`, LFunctions' balanced completion of `χ₀` at `s+t` is `Λ_H(χ₀,u,s+t−σ)`, with the same root number and polar divisor transported by `s↦s+t−σ`. The conductor power uses the primitive conductor `A=|D_K|N𝔣₀`, never a presentation modulus; an imprimitive presentation at `𝔪` multiplies the finite series by LFunctions Layer 5's `eulerCorrection` at the primes dividing `𝔪` and not `𝔣₀`.
+- For finite-order `ω`, `Λ_H` is the primitive completion of [LFunctions Layer 5][R57], with the same root number. For an algebraic type-`A₀` character `χ₀` of primitive conductor `𝔣₀`, written `χ₀=χ₀,u|·|^(−σ)` with `χ₀,u` unitary and `σ` LFunctions Layer 6's ideal-side shift, and for `t∈ℂ`, LFunctions' balanced completion of `χ₀` at `s+t` is `Λ_H(χ₀,u,s+t−σ)`, with the same root number and polar divisor transported by `s↦s+t−σ`. The conductor power uses the primitive conductor `A=|D_K|N𝔣₀`, never a presentation modulus; an imprimitive presentation at `𝔪` multiplies the finite series by LFunctions Layer 5's `eulerCorrection` at the primes dividing `𝔪` and not `𝔣₀`.
 - Any continuation agreeing with the full Euler product and archimedean factors on `Re s>1` is this one, including its principal parts.
 - `W(ω)` is the normalized Gauss sum of the finite part of `ω` times the archimedean signs.
 
@@ -3573,7 +3573,7 @@ Completed ContourIntegration Layer 4 and `TauCeti.Contour.Cycle.classicalResidue
 - [96][R96] `H`. Kösters, *The Riemann Zeta-Function and the Sine Kernel*, arXiv:0803.1141v1, §3 pp.9–15 and Appendix A p.20.
 - [97][R97] Matti Jutila, *On Linnik's constant*, Math. Scand. 41 (1977), 45–62; Theorem 1 and §3.
 - [98] Jürgen Neukirch, *Algebraic Number Theory*, Grundlehren der mathematischen Wissenschaften 322, Springer, 1999; Chapter VII §§6–8 (Hecke's theta method), §10 (Artin `L`-series) and §11 (Artin conductors).
-- [99][R99] Enrico Bombieri, *Le grand crible dans la théorie analytique des nombres*, Astérisque 18 (second edition, 1987); §10, Théorème 20.
+- [99][R99] Enrico Bombieri, *Le grand crible dans la théorie analytique des nombres*, Astérisque 18 (second edition, 1987); §6 (Lemme de Landau–Page and Théorème 13, p. 39) and §10, Théorème 20.
 - [100] Hugh L. Montgomery, *Topics in Multiplicative Number Theory*, Lecture Notes in Mathematics 227, Springer, 1971; Theorem 12.1.
 - [101][R55] Gergő Nemes, *Error bounds and exponential improvements for the asymptotic expansions of the gamma function and its reciprocal*, Proc. Roy. Soc. Edinburgh Sect. A 145 (2015), 571–596; arXiv:1310.0166v2.
 - [102][R68] Habiba Kadiri and Nathan Ng, *Explicit zero density theorems for Dedekind zeta functions*, J. Number Theory 132 (2012), 748–775; arXiv:1201.3932v1.
@@ -3591,6 +3591,7 @@ Completed ContourIntegration Layer 4 and `TauCeti.Contour.Cycle.classicalResidue
 - [114] Walter Rudin, *Real and Complex Analysis*, 3rd ed., McGraw–Hill, 1987; Chapter 15 (infinite products and Weierstrass factorization).
 - [115] Jean-Pierre Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer, 1979; Chapter VI (Artin and Swan representations, conductors) and Chapter XV §2 (upper numbering and local reciprocity).
 - [116][R116] Alex Kontorovich, Terence Tao and contributors, *Prime Number Theorem and More* (PrimeNumberTheoremAnd), Lean formalization, GitHub repository, 2024–2026, commit `127b50e` of 20 October 2026, which the link names. Paths are from the repository root; its folder `PrimeNumberTheoremAnd/Mathlib/` holds the project's own files, not Mathlib's; names in parentheses are blueprint labels or declarations of the file named. Cited for §§0.8, 0.11, 0.11a, 0.11d, 0.14, 0.15, 0.21, 0.23, 0.26, 0.26a, 0.30a, 0.33, 0.33a, 1.8a, 2.1b and 3.4.
+- [117] H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53, 2004; Theorems 5.26 and 5.27.
 
 - **Bessel functions.** [NIST Digital Library of Mathematical Functions, Chapter 10][DLMF-Bessel], particularly §§10.2,10.4,10.6,10.9,10.16; equation numbers are the locators in this unpaginated reference.
 - **Nemes.** [Gergő Nemes — Error bounds for the large-argument asymptotic expansions of the Hankel and Bessel functions][Nemes], arXiv:1606.07961v2, 2017; positive-axis remainder theory and Appendix A.
