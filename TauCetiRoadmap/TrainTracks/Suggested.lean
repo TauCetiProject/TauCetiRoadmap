@@ -1,20 +1,29 @@
 module
 
 import Mathlib
+import TauCeti.Combinatorics.Graph.Serre.Fold
+import TauCeti.Combinatorics.Graph.Serre.Degree
+import TauCeti.Combinatorics.Graph.Serre.Tree
+import TauCeti.Combinatorics.Graph.Serre.Path.Functoriality
+import TauCeti.GroupTheory.Automorphism.Outer.Basic
 
 /-!
 # TrainTracks: target signatures
 
 **This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`.
-It states the roadmap's main definitions and headline theorems against the pinned Mathlib, each
-theorem with `sorry`; the forms are suggestions.
+It states the roadmap's main definitions and headline theorems against the pinned Mathlib and
+Tau Ceti, each theorem with `sorry`; the forms are suggestions.
 
 A turn `{x, y}` is given by its two directions. Iterates of an endomorphism are written with
 function iteration, `(⇑φ)^[k]`.
 
 Stated here: substitution and the transition matrix (§1.1); legal turns, the train track
 property, its criterion and positive endomorphisms (§1.2); exact stretching (§1.3); growth
-(§2.2); the example of the book (§3.1). Not stated here: the growth rate (§2.3).
+(§2.2); the example of the book (§3.1); path maps, homotopy equivalences, markings and free factor
+families (Layer 4); train track maps of graphs and the graph criterion for irreducibility (§§5.1,
+5.2); comparison and exchange (§§6.1, 6.2); the entry bound, the existence theorem and the growth
+of conjugacy classes (Layer 7); the class without a train track map on a rose (§8.2). Not stated
+here: the growth rate (§2.3); the moves as constructions (§§5.3, 6.2–6.5); the folds of §8.1.
 -/
 
 namespace TauCetiRoadmap.TrainTracks
@@ -106,5 +115,283 @@ theorem charpoly_transitionMatrix_bookExample :
     ((transitionMatrix bookExample).map (Nat.cast : ℕ → ℤ)).charpoly =
       Polynomial.X ^ 3 - Polynomial.X - 1 := by
   sorry
+
+/-! ## Layer 4: marked graphs -/
+
+section Graphs
+
+open TauCeti TauCeti.SerreGraph
+
+/-- A path map of Serre graphs: vertices go to vertices and darts to paths, compatibly with
+reversal (§4.1). -/
+structure PathMap (Γ Δ : SerreGraph) where
+  /-- The map on vertices. -/
+  mapV : Γ.V → Δ.V
+  /-- The path assigned to a dart. -/
+  map {a b : Γ.V} : (a ⟶ b) → Δ.Path (mapV a) (mapV b)
+  map_reverse {a b : Γ.V} (e : a ⟶ b) : map (Quiver.reverse e) = (map e).reverse
+
+namespace PathMap
+
+variable {Γ Δ Θ : SerreGraph}
+
+/-- The action on paths, without reducing (§4.1). -/
+def mapPath (f : PathMap Γ Δ) {a b : Γ.V} : Γ.Path a b → Δ.Path (f.mapV a) (f.mapV b)
+  | .nil => .nil
+  | .cons p e => (f.mapPath p).comp (f.map e)
+
+/-- The path assigned to a dart, as a dart of the graph. -/
+def mapDart (f : PathMap Γ Δ) (e : Γ.E) : Δ.Path (f.mapV (Γ.src e)) (f.mapV (Γ.tgt e)) :=
+  f.map (Γ.dart e)
+
+/-- The identity path map. -/
+def id (Γ : SerreGraph) : PathMap Γ Γ where
+  mapV := _root_.id
+  map e := e.toPath
+  map_reverse := by sorry
+
+/-- Composition, without reducing (§4.1). -/
+def comp (g : PathMap Δ Θ) (f : PathMap Γ Δ) : PathMap Γ Θ where
+  mapV := g.mapV ∘ f.mapV
+  map e := g.mapPath (f.map e)
+  map_reverse := by sorry
+
+/-- The path map of a morphism of Serre graphs (§4.1). -/
+def ofHom (f : Γ.Hom Δ) : PathMap Γ Δ where
+  mapV := f.mapV
+  map e := (f.toPrefunctor.map e).toPath
+  map_reverse := by sorry
+
+/-- Every dart is sent to a reduced path (§4.1). -/
+def IsTight (f : PathMap Γ Δ) : Prop :=
+  ∀ e, Path.IsReduced Δ (f.mapDart e)
+
+/-- Homotopy of path maps (§4.1). -/
+def Homotopic (f g : PathMap Γ Δ) : Prop :=
+  ∃ h : ∀ a, Δ.Path (f.mapV a) (g.mapV a), ∀ {a b : Γ.V} (e : a ⟶ b),
+    SerreGraph.Path.Homotopic Δ ((f.map e).comp (h b)) ((h a).comp (g.map e))
+
+/-- Homotopy equivalences (§4.2). -/
+def IsHomotopyEquiv (f : PathMap Γ Δ) : Prop :=
+  ∃ g : PathMap Δ Γ, (g.comp f).Homotopic (.id Γ) ∧ (f.comp g).Homotopic (.id Δ)
+
+/-- The induced map of path groups (§4.1). -/
+noncomputable def mapPathGroup (f : PathMap Γ Δ) (v : Γ.V) :
+    PathGroup Γ v →* PathGroup Δ (f.mapV v) where
+  toFun g := .ofPath (f.mapPath g.toPath)
+  map_one' := by sorry
+  map_mul' := by sorry
+
+/-- Between connected graphs, homotopy equivalences are the path maps that induce an isomorphism
+of path groups (§4.2). -/
+theorem isHomotopyEquiv_iff (f : PathMap Γ Δ) (hΓ : Γ.Connected) (hΔ : Δ.Connected) (v : Γ.V) :
+    f.IsHomotopyEquiv ↔ Function.Bijective (f.mapPathGroup v) := by
+  sorry
+
+/-- Folding two darts with the same source and different targets is a homotopy equivalence
+(§4.2). -/
+theorem isHomotopyEquiv_ofHom_foldHom {c c' : Γ.E} (h : Γ.tgt c ≠ Γ.tgt c')
+    (hsrc : Γ.src c = Γ.src c') : (ofHom (foldHom h hsrc)).IsHomotopyEquiv := by
+  sorry
+
+end PathMap
+
+/-- A marking of a graph: a base vertex and an identification of its path group with a free group
+(§4.3). -/
+structure Marking (ι : Type*) (Γ : SerreGraph) where
+  /-- The base vertex. -/
+  base : Γ.V
+  /-- The identification of the path group. -/
+  equiv : FreeGroup ι ≃* PathGroup Γ base
+
+variable {ι : Type*} {Γ : SerreGraph}
+
+/-- The path map `f` represents the outer automorphism `φ` (§4.3). -/
+def Marking.Represents (m : Marking ι Γ) (f : PathMap Γ Γ) (φ : OuterAut (FreeGroup ι)) : Prop :=
+  ∃ (δ : Γ.Path (f.mapV m.base) m.base) (Φ : MulAut (FreeGroup ι)), OuterAut.mk Φ = φ ∧
+    ∀ g, m.equiv (Φ g) = PathGroup.mulEquivOfPath δ (f.mapPathGroup m.base (m.equiv g))
+
+/-- A finite family of subgroups that, with some complement, decomposes `G` as a free product
+(§4.4). -/
+def IsFreeFactorFamily {G κ : Type*} [Group G] (A : κ → Subgroup G) : Prop :=
+  ∃ K : Subgroup G, Function.Bijective
+    (Monoid.Coprod.lift (Monoid.CoprodI.lift fun k ↦ (A k).subtype) K.subtype)
+
+/-- An automorphism that maps a free factor of a free group of finite rank into itself maps it onto
+itself (§4.4). -/
+theorem map_eq_of_map_le [Finite ι] (A K : Subgroup (FreeGroup ι))
+    (hA : Function.Bijective (Monoid.Coprod.lift A.subtype K.subtype))
+    (Ψ : MulAut (FreeGroup ι)) (h : A.map Ψ.toMonoidHom ≤ A) : A.map Ψ.toMonoidHom = A := by
+  sorry
+
+/-- A finite connected graph of rank `n ≥ 2` with all valences at least three has at most `3n − 3`
+edges (§4.4). -/
+theorem card_geomEdge_le [Finite Γ.V] [Finite Γ.E] (hΓ : Γ.Connected) {n : ℕ} (hn : 2 ≤ n)
+    (hrank : Nat.card Γ.GeomEdge + 1 = Nat.card Γ.V + n) (h : ∀ a, 3 ≤ Γ.degree a) :
+    Nat.card Γ.GeomEdge ≤ 3 * n - 3 := by
+  sorry
+
+/-! ## Layer 5: train track maps on graphs and irreducibility -/
+
+namespace PathMap
+
+open Classical in
+/-- The transition matrix: entry `(i, j)` counts the darts over `i` in the image of `j` (§5.1). -/
+noncomputable def transitionMatrix {Δ : SerreGraph} (f : PathMap Γ Δ) :
+    Matrix Δ.GeomEdge Γ.GeomEdge ℕ :=
+  Matrix.of fun i j ↦ (Path.darts Δ (f.mapDart j.out)).countP fun x ↦ Δ.toGeomEdge x = i
+
+theorem transitionMatrix_comp {Δ Θ : SerreGraph} [Fintype Δ.GeomEdge] (g : PathMap Δ Θ)
+    (f : PathMap Γ Δ) :
+    (g.comp f).transitionMatrix = g.transitionMatrix * f.transitionMatrix := by
+  sorry
+
+/-- The map on darts: the first dart of the image, or the dart itself if that is empty (§5.1). -/
+noncomputable def dir (f : PathMap Γ Γ) (e : Γ.E) : Γ.E :=
+  (Path.darts Γ (f.mapDart e)).headD e
+
+/-- The turn `{x, y}` is legal (§5.1). -/
+def IsLegalTurn (f : PathMap Γ Γ) (x y : Γ.E) : Prop :=
+  ∀ k : ℕ, f.dir^[k] x ≠ f.dir^[k] y
+
+/-- Every dart is sent to a nonempty reduced path (§4.3). -/
+def IsTopological (f : PathMap Γ Γ) : Prop :=
+  f.IsTight ∧ ∀ e, Path.darts Γ (f.mapDart e) ≠ []
+
+/-- Train track maps of graphs: the image of every dart takes only legal turns (§5.1). -/
+def IsTrainTrack (f : PathMap Γ Γ) : Prop :=
+  f.IsTopological ∧
+    ∀ e, (Path.darts Γ (f.mapDart e)).IsChain fun x y ↦ f.IsLegalTurn (Γ.rev x) y
+
+/-- The criterion: no cancellation occurs in the iterated images of darts (§5.1). -/
+theorem isTrainTrack_iff (f : PathMap Γ Γ) (hf : ∀ e, Path.darts Γ (f.mapDart e) ≠ []) :
+    f.IsTrainTrack ↔ ∀ k : ℕ, ((f.comp ·)^[k] (.id Γ)).IsTight := by
+  sorry
+
+/-- The transition matrix is irreducible (§5.1). -/
+def IsIrreducible (f : PathMap Γ Γ) : Prop :=
+  (f.transitionMatrix.map (Nat.cast : ℕ → ℝ)).IsIrreducible
+
+/-- The only invariant forest of `f` is empty (§5.2). -/
+def HasNoInvariantForest (f : PathMap Γ Γ) : Prop :=
+  ∀ (S : Set Γ.E) (hS : ∀ e ∈ S, Γ.rev e ∈ S), (Γ.restrict S hS).IsAcyclic →
+    (∀ e ∈ S, ∀ x ∈ Path.darts Γ (f.mapDart e), x ∈ S) → S = ∅
+
+end PathMap
+
+/-- Irreducible outer automorphisms: no free factor family with proper nontrivial members is
+permuted up to conjugacy (§5.2). -/
+def IsIrreducibleOuter {G : Type*} [Group G] (φ : OuterAut G) : Prop :=
+  ∀ (r : ℕ) (A : Fin (r + 1) → Subgroup G) (σ : Equiv.Perm (Fin (r + 1))),
+    IsFreeFactorFamily A → (∀ k, A k ≠ ⊥ ∧ A k ≠ ⊤) →
+      ¬ ∀ k, ∃ Φ : MulAut G, OuterAut.mk Φ = φ ∧ (A k).map Φ.toMonoidHom = A (σ k)
+
+/-- The graph criterion for irreducibility (§5.2). -/
+theorem isIrreducibleOuter_iff [Finite ι] [Nonempty ι] (φ : OuterAut (FreeGroup ι)) :
+    IsIrreducibleOuter φ ↔ ∀ (Γ : SerreGraph.{0, 0}) (m : Marking ι Γ) (f : PathMap Γ Γ),
+      Finite Γ.V → Finite Γ.E → Γ.Connected → m.Represents f φ → f.IsTopological →
+      (∀ a, Γ.degree a ≠ 1) → f.HasNoInvariantForest → f.IsIrreducible := by
+  sorry
+
+/-! ## Layer 6: moves on representatives -/
+
+/-- The Perron–Frobenius eigenvalue of a matrix with entries in `ℕ`, as its spectral radius
+(§2.1). -/
+noncomputable def perronRoot {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n n ℕ) : ℝ :=
+  (spectralRadius ℂ (M.map (Nat.cast : ℕ → ℂ))).toReal
+
+/-- Comparison of eigenvalues, with the case of equality (§6.1). -/
+theorem perronRoot_le_of_injective {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n]
+    [DecidableEq n] (A : Matrix m m ℕ) (B : Matrix n n ℕ)
+    (hA : (A.map (Nat.cast : ℕ → ℝ)).IsIrreducible)
+    (hB : (B.map (Nat.cast : ℕ → ℝ)).IsIrreducible) (j : m → n) (hj : j.Injective)
+    (h : ∀ i i', A i i' ≤ B (j i) (j i')) :
+    perronRoot A ≤ perronRoot B ∧
+      (perronRoot A = perronRoot B ↔ j.Surjective ∧ ∀ i i', A i i' = B (j i) (j i')) := by
+  sorry
+
+/-- Exchange: `A * B` and `B * A` are irreducible together and have the same eigenvalue (§6.2). -/
+theorem isIrreducible_mul_comm {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n]
+    [DecidableEq n] (A : Matrix m n ℕ) (B : Matrix n m ℕ)
+    (h : ((A * B).map (Nat.cast : ℕ → ℝ)).IsIrreducible) (hA : ∀ j, ∃ i, A i j ≠ 0)
+    (hB : ∀ i, ∃ j, B i j ≠ 0) :
+    ((B * A).map (Nat.cast : ℕ → ℝ)).IsIrreducible ∧ perronRoot (B * A) = perronRoot (A * B) := by
+  sorry
+
+/-! ## Layer 7: existence of train track maps -/
+
+/-- The entries of an irreducible matrix are bounded by its eigenvalue and its size (§7.1). -/
+theorem entry_le_perronRoot_pow {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n n ℕ)
+    (hM : (M.map (Nat.cast : ℕ → ℝ)).IsIrreducible) (i j : n) :
+    (M i j : ℝ) ≤ perronRoot M ^ Fintype.card n := by
+  sorry
+
+/-- An irreducible representative of `φ`: a topological representative on a finite marked graph
+whose transition matrix is irreducible (§5.3). -/
+structure IrreducibleRepresentative (φ : OuterAut (FreeGroup ι)) where
+  /-- The graph. -/
+  graph : SerreGraph.{0, 0}
+  finite_V : Finite graph.V
+  finite_E : Finite graph.E
+  connected : graph.Connected
+  /-- The marking. -/
+  marking : Marking ι graph
+  /-- The path map. -/
+  map : PathMap graph graph
+  represents : marking.Represents map φ
+  isTopological : map.IsTopological
+  isIrreducible : map.IsIrreducible
+
+open Classical in
+/-- The eigenvalue of an irreducible representative (Layer 6). -/
+noncomputable def IrreducibleRepresentative.eigenvalue {φ : OuterAut (FreeGroup ι)}
+    (R : IrreducibleRepresentative φ) : ℝ :=
+  have := R.finite_E
+  have := Fintype.ofFinite R.graph.GeomEdge
+  perronRoot R.map.transitionMatrix
+
+/-- The eigenvalues of the irreducible representatives have a least element (§7.2). -/
+theorem exists_eigenvalue_le [Finite ι] [Nonempty ι] {φ : OuterAut (FreeGroup ι)}
+    (hφ : IsIrreducibleOuter φ) :
+    ∃ R : IrreducibleRepresentative φ, ∀ R' : IrreducibleRepresentative φ,
+      R.eigenvalue ≤ R'.eigenvalue := by
+  sorry
+
+/-- Folding: a representative that is not a train track map can be improved (§§6.5, 7.2). -/
+theorem exists_eigenvalue_lt [Finite ι] [Nonempty ι] {φ : OuterAut (FreeGroup ι)}
+    (hφ : IsIrreducibleOuter φ) (R : IrreducibleRepresentative φ) (h : ¬ R.map.IsTrainTrack) :
+    ∃ R' : IrreducibleRepresentative φ, R'.eigenvalue < R.eigenvalue := by
+  sorry
+
+/-- The theorem of Bestvina and Handel: every irreducible outer automorphism of a free group of
+finite positive rank has a train track representative with irreducible matrix (§7.2). -/
+theorem exists_isTrainTrack [Finite ι] [Nonempty ι] {φ : OuterAut (FreeGroup ι)}
+    (hφ : IsIrreducibleOuter φ) : ∃ R : IrreducibleRepresentative φ, R.map.IsTrainTrack := by
+  sorry
+
+/-- The stretch factor is the growth rate of conjugacy classes, so it does not depend on the train
+track representative (§7.3). -/
+theorem growth_conjugacy [Finite ι] [Nonempty ι] [DecidableEq ι] {φ : OuterAut (FreeGroup ι)}
+    (hφ : IsIrreducibleOuter φ) (R : IrreducibleRepresentative φ) (h : R.map.IsTrainTrack)
+    (Φ : MulAut (FreeGroup ι)) (hΦ : OuterAut.mk Φ = φ) :
+    (∀ g, ∃ C : ℝ, ∀ k : ℕ,
+      ((FreeGroup.reduceCyclically ((Φ ^ k) g).toWord).length : ℝ) ≤ C * R.eigenvalue ^ k) ∧
+    ∃ g ≠ 1, ∃ c > 0, ∀ k : ℕ,
+      c * R.eigenvalue ^ k ≤ ((FreeGroup.reduceCyclically ((Φ ^ k) g).toWord).length : ℝ) := by
+  sorry
+
+/-! ## Layer 8: examples on graphs -/
+
+/-- The class of an automorphism `Φ` with `Φ a = b` and `Φ b = b⁻¹ a⁻¹` is irreducible, and no
+automorphism in it is a train track map in any basis (§8.2). -/
+theorem not_isTrainTrack_of_order_three (Φ : MulAut (FreeGroup (Fin 2)))
+    (ha : Φ (FreeGroup.of 0) = FreeGroup.of 1)
+    (hb : Φ (FreeGroup.of 1) = (FreeGroup.of 1)⁻¹ * (FreeGroup.of 0)⁻¹) :
+    IsIrreducibleOuter (OuterAut.mk Φ) ∧
+      ∀ Ψ : MulAut (FreeGroup (Fin 2)), OuterAut.mk Ψ = OuterAut.mk Φ →
+        ∀ ψ : MulAut (FreeGroup (Fin 2)), ¬ IsTrainTrack (ψ⁻¹ * Ψ * ψ).toMonoidHom := by
+  sorry
+
+end Graphs
 
 end TauCetiRoadmap.TrainTracks
