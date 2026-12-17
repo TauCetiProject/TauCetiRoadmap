@@ -1,0 +1,12 @@
+# Progress log: RandomSums
+
+An append-only record of what landed on the RandomSums roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"fa9131e24b78d3815f48242f374e2c5cf1a6b943","prs":[61077],"roadmap":"RandomSums","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a"}-->
+## RandomSums: 2026-12-17 to 2026-12-17 (`fa9131e` to `c30a3a6`)
+
+The roadmap's first result is the randomization identity [`randomize_joint`](https://taucetiproject.org/docs/TauCeti/Probability/RandomSums/Symmetry.html#ProbabilityTheory.iIndepFun.randomize_joint) (TauCeti#61077). For a countable independent family of field-symmetric random vectors, multiplying each coordinate by a random unit scalar does not change the joint law, provided the vector of units is independent of the family. The units may depend on one another and have any distribution, so the statement covers deterministic units, one common random phase and independent Haar phases. A stronger form, [`randomize_joint_with_multipliers`](https://taucetiproject.org/docs/TauCeti/Probability/RandomSums/Symmetry.html#ProbabilityTheory.iIndepFun.randomize_joint_with_multipliers), keeps the multipliers in the joint law alongside the randomized vectors. The proof follows the roadmap's outline. The fixed-tuple case is [`identDistrib_smul_of_symmetricLaw`](https://taucetiproject.org/docs/TauCeti/Probability/RandomSums/Symmetry.html#ProbabilityTheory.iIndepFun.identDistrib_smul_of_symmetricLaw), and a general independence lemma, [`IndepFun.identDistrib_prodMk_of_map_eq`](https://taucetiproject.org/docs/TauCeti/Probability/Independence/Randomization.html#ProbabilityTheory.IndepFun.identDistrib_prodMk_of_map_eq), integrates it against the law of the multipliers.
+
+The same work defines field symmetry, [`SymmetricLaw`](https://taucetiproject.org/docs/TauCeti/Probability/RandomSums/Symmetry.html#TauCeti.SymmetricLaw), as invariance of the law under every scalar of norm one. Over the reals, [`symmetricLaw_real_iff`](https://taucetiproject.org/docs/TauCeti/Probability/RandomSums/Symmetry.html#TauCeti.symmetricLaw_real_iff) shows that this is exactly almost-everywhere measurability together with invariance under negation. The rest of §1.1 has not yet appeared, in particular the polar factorization of a symmetric scalar, the contraction principles for random summands, deletion of symmetric noise and the tail comparison with factor two.
