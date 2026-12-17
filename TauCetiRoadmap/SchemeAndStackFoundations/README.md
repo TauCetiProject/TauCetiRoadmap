@@ -4442,37 +4442,42 @@ p. 2362). Over a base scheme `S`, prove for a good moduli space `φ`:
   its classes onto `Y(k)`;
 - *IsGoodModuliSpace.isLocallyNoetherian* and *.pushforward_coherent*: if `X` is locally
   Noetherian, so is `Y`, and `φ_*` carries coherent modules to coherent modules (Alper 2013,
-  Theorem 4.16 (i), (ii), (iv), (x), pp. 2367–2368);
-- *IsGoodModuliSpace.universal*: if `X` is locally Noetherian, every morphism from `X` to an
-  algebraic space factors uniquely through `φ` (Alper 2013, Theorem 6.6, p. 2375).
+  Theorem 4.16 (i), (ii), (iv), (x), pp. 2367–2368). A quasi-coherent module (§1.22) on a locally
+  Noetherian algebraic stack, `Y` included, is coherent when its pullback to one, equivalently
+  every, smooth atlas by a scheme is of finite type (Stacks, Lemma 103.17.1 (0GR5) and
+  Definition 103.17.2 (0GR6));
+- *IsGoodModuliSpace.universal*: if `X` is locally Noetherian, every morphism from `X` to a
+  quasi-separated algebraic space factors uniquely through `φ` (Alper 2013, Theorem 6.6, p. 2375).
 
 These four rest on that source and are not derived here. Prove also
-*IsGoodModuliSpace.affineQuotient*: for a commutative ring `R`, a linearly reductive group scheme
-`G` over `Spec R` (§1.22a's *Groups.IsLinearlyReductive*) and an action of `G` on an affine scheme
-`Spec A` over `R`, the morphism `φ : [Spec A/G] → Spec A^G` (§1.21) is a good moduli space. Here
-`A^G = Γ([Spec A/G], O)` is the ring of invariants. Route: §1.22a's quotient Check makes
+*IsGoodModuliSpace.affineQuotient*: for a commutative ring `R`, a separated linearly reductive
+group scheme `G` over `Spec R` (§1.22a's *Groups.IsLinearlyReductive*) and an action of `G` on an
+affine scheme `Spec A` over `R`, the morphism `φ : [Spec A/G] → Spec A^G` (§1.21) is a good moduli
+space. Here `A^G = Γ([Spec A/G], O)` is the ring of invariants. Route: §1.22a's quotient Check makes
 `q : [Spec A/G] → Spec R` cohomologically affine. `q` factors as `φ` followed by the affine
 `a : Spec A^G → Spec R`, which is separated, so `φ` is quasi-compact and quasi-separated. The
-diagonal of `[Spec A/G]` becomes `G × Spec A → Spec A ×_R Spec A` after base change, a morphism of
-affine schemes. `a_*` is restriction of scalars from `A^G`-modules to `R`-modules, which is exact
-and reflects epimorphisms and isomorphisms. So `φ_*` is exact because `a_* φ_* = q_*` is. Applied to
-`O_{Spec A^G} → φ_* O`, `a_*` gives the identity of `A^G` (Alper 2013, Example 12.9,
-pp. 2394–2395).
+diagonal of `[Spec A/G]` becomes `G × Spec A → Spec A ×_R Spec A` after base change, which is
+quasi-compact and separated because `G → Spec R` is. `a_*` is restriction of scalars from
+`A^G`-modules to `R`-modules, which is exact and reflects epimorphisms and isomorphisms. So `φ_*` is
+exact because `a_* φ_* = q_*` is. Applied to `O_{Spec A^G} → φ_* O`, `a_*` gives the identity of
+`A^G` (Alper 2013, Example 12.9, pp. 2394–2395).
 
 *Needs:* §1.18–§1.21, §1.22, §1.22a; §1.23 (for the Checks).
 
 **Checks.**
 - For `𝔾_m` scaling `𝔸¹_k` with weight one, `[𝔸¹_k/𝔾_m] → Spec k` is a good moduli space by
-  *affineQuotient*, since `k[x]^{𝔾_m} = k` and `𝔾_m` is linearly reductive (§1.22a). Its two
-  `k`-points, the origin and the open orbit, are identified by *points_bijective*, because the
-  closure of the open orbit contains the origin.
+  *affineQuotient*, since `k[x]^{𝔾_m} = k` and `𝔾_m` is linearly reductive (§1.22a). For `k`
+  algebraically closed, its two `k`-points, the origin and the open orbit, are identified by
+  *points_bijective*, because the closure of the open orbit contains the origin.
 - For `𝔾_m` acting on `ℙ¹_k` by `t·[x : y] = [tx : y]`, the unit `k → Γ([ℙ¹_k/𝔾_m], O) = k` is an
-  isomorphism, but `[ℙ¹_k/𝔾_m] → Spec k` is not a good moduli space. The fixed points `0` and `∞`
-  are closed and distinct, and both lie in the closure of the open orbit. So the relation of
-  *points_bijective* is not transitive (Alper 2013, Examples 8.2 and 8.4, p. 2380).
-- The coarse space `ρ` of a tame stack (§1.23) is a good moduli space (Alper 2013, Remark 4.2,
-  p. 2362). Over `𝔽_p`, `B(ℤ/p) → Spec 𝔽_p` is not a good moduli space although its unit is an
-  isomorphism: it is not cohomologically affine (§1.22a). `Bμ_p → Spec 𝔽_p` is a good moduli space.
+  isomorphism, but `[ℙ¹_k/𝔾_m] → Spec k` is not a good moduli space. For `k` algebraically closed,
+  the fixed points `0` and `∞` are closed and distinct, and both lie in the closure of the open
+  orbit. So the relation of *points_bijective* is not transitive (Alper 2013, Examples 8.2 and 8.4,
+  p. 2380).
+- The coarse space `ρ` of a tame stack (§1.23) with quasi-compact separated diagonal and
+  quasi-separated coarse space is a good moduli space (Alper 2013, Remark 4.2, p. 2362). Over
+  `𝔽_p`, `B(ℤ/p) → Spec 𝔽_p` is not a good moduli space although its unit is an isomorphism: it is
+  not cohomologically affine (§1.22a). `Bμ_p → Spec 𝔽_p` is a good moduli space.
 
 ### Examples
 
