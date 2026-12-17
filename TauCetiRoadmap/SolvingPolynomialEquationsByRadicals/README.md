@@ -892,7 +892,9 @@ the quintic family (Layer 5); the density theorem for factorization patterns (La
   of Abel and Ruffini; 5.2 owns the fixed field of `Sₙ` on `F(t₁, …, tₙ)` and the degree `n!`, which
   5.59 does not state.
 - Multiquadratic extensions `K(√d₁, …, √dₙ)` with radicands in the base field, their degree `2ⁿ`
-  under square-class independence and their Galois group are the [Multiquadratic] roadmap.
+  under square-class independence and their Galois group are the [Multiquadratic] roadmap; the
+  Checks of 3.2 and 3.3 at `n = 2` (`ℚ(√2, √3)`, of degree `4` with group `V₄`) agree with its
+  Layer 0.
 - The Galois group over a finite field of a polynomial, of order the least common multiple of
   the degrees of its distinct irreducible factors, is [PolynomialsOverFiniteFields] 6.1, whose
   Scope leaves the density of factorization patterns modulo primes to 7.2 here.
@@ -1098,6 +1100,10 @@ the quintic family (Layer 5); the density theorem for factorization patterns (La
   of the general polynomial, which 5.3 states for every `n` and every field, as a target of its
   own with the route through 5.1 and 5.2.
   Named in the Summary, in 5.3 and in *Scope*; not used.
+
+### From [Multiquadratic]
+
+- Layer 0: multiquadratic fields with radicands in the base field, named in *Scope*; not used.
 
 ### From [PolynomialsOverFiniteFields]
 
