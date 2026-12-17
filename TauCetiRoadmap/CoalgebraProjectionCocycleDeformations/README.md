@@ -327,6 +327,61 @@ nonassociativity: §1.3 allows cocycles whose images act trivially.
 The cocycle equivalence of finite comodules in §4.1 still applies to this
 nonassociative coinvariant presentation.
 
+### 4.3 An equivariant nonprincipal root-power example
+
+Construct a derived worked example over a characteristic-zero field k
+with a primitive fifth root ζ. Let N=(ℤ/25)³, written multiplicatively
+with generators g₁,g₂,g₃, and G=N⋊C₃ where t rotates these generators.
+The three-dimensional YD module has x_i in degree g_i,
+g_j⋅x_i=ζ^(δ_ij)x_i and t⋅x_i=x_(i+1), with indices cyclic.
+Check the group-action and YD identities, and prove that its braiding has
+q_ii=ζ and q_ij=1 for i≠j. Its Nichols algebra R is the tensor product
+of three truncated quantum lines, with commuting x_i and x_i⁵=0;
+prove this with the PBW construction used in §4.1.
+
+For a∈k and PBW monomials x^u,x^w, 0≤u_i,w_i<5, define v(x^u,x^w)
+to be zero unless every u_i+w_i belongs to {0,5}; otherwise set it to
+a^s, where s is the number of coordinates with sum 5. Prove this is
+the convolution product of the three single-coordinate root-power maps.
+Their cross-coordinate switches are trivial because q_ij=1. Prove the
+normalized modified cocycle identity by the coordinate calculation of
+§4.1 and tensor factorization, and prove v⁻¹ by replacing a with −a.
+
+Prove N-invariance from ζ⁵=1 and C₃-invariance by permuting coordinates.
+Thus v is H-linear for H=k[G], although the separate coordinate maps
+are not C₃-invariant. Apply §2.2 to construct γ=Ω′v on A=R#k[G].
+Show its twist has commuting x_i, unchanged G-action and coproduct,
+and x_i⁵=a(1−g_i⁵), with an actual generator-level Hopf comparison.
+Its dimension is 5³·3·25³=5,859,375. For a≠0 the root-power relations
+are nonzero, since g_i⁵ has order five.
+
+Prove this realization over G is not principal: t does not preserve
+the individual degree-g_i lines, and χ_i(g_j)=ζ^(δ_ij) is not invariant
+under conjugation by t, so χ_i does not extend to an algebra character
+of k[G]. No different principal labeling of the same graded G-module
+can make every degree central. The normal abelian support subgroup N
+is not replaced by the nonabelian ambient group G.
+
+As a check of §1.3, compute the deformed coinvariant product and the
+values ξ_v(x_i^m,x_i^(5−m))=a(1−g_i⁵), 0<m<5. The latter are nonzero
+for a≠0 but act trivially on R; the coinvariant multiplication remains
+the associative truncated-polynomial product. Give the actual action
+calculation, rather than inferring centrality in k[G].
+
+This is a new explicit specialization of the source's root-power
+calculation, combined with the cocycle correspondence. It is not a
+theorem asserted in that paper and does not settle arbitrary
+nonprincipal odd-order ambient-group liftings.
+
+*Needs:* §§1.2, 1.3, 2.2, 3.1, 4.1; Mathlib semidirect products,
+finite cyclic groups and group algebras.
+
+**Checks.** G has order 46,875 and is nonabelian of odd order. Taking
+a=0 recovers the graded biproduct. The symmetric product v, rather than
+an individual noninvariant coordinate map, is extended to H. Nonzero ξ_v
+with trivial action illustrates precisely why associativity is weaker
+than triviality of the H-valued cocycle.
+
 ## Implementation interfaces
 
 `Suggested.lean` gives the splitting datum and bilinear/balanced predicates
