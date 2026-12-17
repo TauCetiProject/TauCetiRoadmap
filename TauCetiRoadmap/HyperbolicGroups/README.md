@@ -5,8 +5,8 @@ arranged as four points of a tree would be, up to a fixed error `δ`. In a geode
 says that every geodesic triangle is slim: each side lies within a fixed distance of the union of
 the other two. A finitely generated group is hyperbolic when its word metric is. This roadmap
 builds hyperbolic spaces in both forms, the stability of quasi-geodesics, hyperbolic groups with
-their invariance under quasi-isometry, Dehn's algorithm, and the structure of centralizers. It
-follows Office Hour 9 of *Office Hours with a Geometric Group Theorist*.
+their invariance under quasi-isometry, Dehn's algorithm, and the structure of centralizers. Its
+main source is Office Hour 9 of *Office Hours with a Geometric Group Theorist*.
 
 The headline theorems are these.
 
