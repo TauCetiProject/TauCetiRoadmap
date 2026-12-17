@@ -34,7 +34,7 @@ Below, Layers 1–2 treat shift lattices; Layers 3–7 lattice and closed system
   - the closed system of a module of finite positive length (6.1) is written out with its data;
   - the closed system around a lattice system (10.1) is existentially quantified together with its module, its data and the comparison maps, and chain and tails are hypotheses written out.
 
-  Every headline statement is in the Lean file. The other targets and their Checks are not restated there; they include the reduction to mass 1 (9.1) and the computation of the pairing by local heights (13.5), which serve later roadmaps and are not headlines. 12.1(a)–(c) are in the Lean file in the generality of 12.1 (a pseudometric space, CAT(0) for the concavity and inequality (c)), and the form of 12.1(b) on X is part of the statement for 12.3.
+  Every headline statement is in the Lean file, and so is the reduction to mass 1 (9.1), on which the downstream consumers rest. The other targets and their Checks are not restated there; they include the computation of the pairing by local heights (13.5), which serves later roadmaps and is not a headline. 12.1(a)–(c) are in the Lean file in the generality of 12.1 (a pseudometric space, CAT(0) for the concavity and inequality (c)), and the form of 12.1(b) on X is part of the statement for 12.3.
 
 ## Layer 1: Shift lattices and their L² points
 
@@ -766,6 +766,8 @@ There are a finite-mass system M over R of mass 1 (ContinuousRankLatticesAndFilt
 - rank(X′) = lr(e X′) for X′ ∈ Sub_M(ι);
 - e(tX′) = t·e(X′) + scale_1(o^κ) and e(t⁻¹Y) = t⁻¹e(Y) ∩ o^ι for κ × ι matrices t over R;
 - e preserves ∩, + and ⊕, e(⊤) = o^ι and e(0) = scale_1(o^ι).
+
+Lean: `IsClosedSystem.exists_reduction`, with M, its module and the maps e existentially quantified, and mass 1 written as rel(W′, 0) = 1 in one coordinate.
 
 Route: take the sub-quotient o/scale_1(o) of T (ContinuousRankLatticesAndFiltrations 12.3), which is a finite-mass system of mass rel(o, scale_1 o) = 1, by (L6) and 4.4(c). Its distinguished subspaces in ι coordinates correspond to the distinguished subspaces of T between scale_1(o)^ι = scale_1(o^ι) (4.4(b)) and o^ι. Keep those that correspond to closed subspaces, and let e send a subspace to its preimage. These form a submodule system: scale_1(o^ι) is closed, and closed subspaces are stable under +, ∩, S ↦ tS + scale_1(o^κ) and S′ ↦ t⁻¹S′ ∩ o^ι by (C1). They form a measured, strict system with the same rel. They are complete by 5.1: for a monotone sequence of closed subspaces between scale_1(o^ι) and o^ι, the closed bound of 5.1 lies between them as well, and trunc_1 is the identity there. rank(X′) = rel(eX′, scale_1 o^ι) = lr(eX′).
 

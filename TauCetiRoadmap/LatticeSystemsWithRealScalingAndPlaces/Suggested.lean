@@ -34,6 +34,9 @@ Every headline of the README is statable at the pins and is stated here:
 * squared Busemann limits and the pairing (12.1, 12.2, 12.3): `exists_tendsto_sqBusemann`,
   `IsClosedSystem.integral_centred_mul_le_sqBusemann`.
 
+The reduction to a finite-mass system of mass 1 (README 9.1), on which the downstream consumers
+rest, is stated as well: `IsClosedSystem.exists_reduction`.
+
 Conventions of the formal statements:
 
 * Real-valued and continuous rank lattices, L² filtrations, joint rank measures, the distance of
@@ -58,14 +61,15 @@ Conventions of the formal statements:
   distance `latticeDist`; its relative ranks are the relative sizes of the system (README 3.2).
 * Least closed upper bounds, saturations and squared Busemann limits are given by predicates
   (`IsFiltrationLattice`, `IsPureSubspace` with leastness, `Tendsto`), never by choice.
+* The finite-mass system of README 9.1 is existentially quantified together with its module and
+  the maps `e ι`; mass 1 is `rel(W', 0) = 1` in one coordinate.
 * The closed system of README 10.1 is existentially quantified together with its module, its
   data and the comparison maps `e ι`; chain and tails are hypotheses written out.
 * The finite-length system of README 6.1 is written out: a submodule of `ι → ℝ → E` is read
   levelwise through `levelEval`, and `[V]` is `levelBracket V`.
 
-Targets other than the headlines are not restated here; README.md states them. They include the
-reduction to a finite-mass system of mass 1 (README 9.1) and the computation of the pairing by
-local heights (README 13.5), which serve later roadmaps and are not headlines.
+Other targets are not restated here; README.md states them. They include the computation of the
+pairing by local heights (README 13.5), which serves later roadmaps and is not a headline.
 -/
 
 @[expose] public section
@@ -590,6 +594,42 @@ theorem IsClosedSystem.rel_coordPower_map_eq {R : Type u} {W : Type v} [CommRing
       ∀ Y ∈ C ι, Y ≤ coordPower o ι →
         rel ι (coordPower o ι) (Y.map (matrixAct (p.map (Int.castRingHom R)))) =
           ENNReal.ofReal (v p.det) + rel ι (coordPower o ι) Y := by
+  sorry
+
+/-! ## Layer 9: Reduction to a finite-mass system of mass 1 -/
+
+/-- README 9.1: every closed system over `R` has a reduction to mass 1: a finite-mass system `M`
+over `R` of mass 1 (a strict complete measured system with `rel(W', 0) = 1` in one coordinate), on
+an `R`-module `W'`, and order embeddings `e ι` of its distinguished subspaces onto the closed `S`
+with `scale_1(o^ι) ⊆ S ⊆ o^ι`, such that `rank(X') = lr(e X')`, `e(⊤) = o^ι`,
+`e(0) = scale_1(o^ι)`, `e` preserves `∩`, `+` and `⊕`, and `e(tX') = t·e(X') + scale_1(o^κ)` and
+`e(t⁻¹Y') = t⁻¹e(Y') ∩ o^ι` for every `κ × ι` matrix `t` over `R`. -/
+theorem IsClosedSystem.exists_reduction {R : Type u} {W : Type v} [CommRing R]
+    [AddCommGroup W] [Module R W] {D : (ι : Type) → Set (Submodule R (ι → W))}
+    {rel : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → ℝ≥0∞}
+    {o : Submodule R W} {L : (ι : Type) → Set (Submodule R (ι → W))}
+    {shift : (ι : Type) → ℝ → Submodule R (ι → W) → Submodule R (ι → W)}
+    {C : (ι : Type) → Set (Submodule R (ι → W))}
+    {scale : (ι : Type) → ℝ → Submodule R (ι → W) → Submodule R (ι → W)}
+    (h : IsClosedSystem D rel o L shift C scale) :
+    ∃ (W' : Type v) (_ : AddCommGroup W') (_ : Module R W')
+      (D' : (ι : Type) → Set (Submodule R (ι → W')))
+      (rel' : (ι : Type) → Submodule R (ι → W') → Submodule R (ι → W') → ℝ≥0∞)
+      (e : (ι : Type) → Submodule R (ι → W') → Submodule R (ι → W)),
+      IsStrictCompleteSystem D' rel' ∧ rel' Unit ⊤ ⊥ = 1 ∧
+      (∀ (ι : Type) [Finite ι],
+        e ι '' D' ι = {S | S ∈ C ι ∧ scale ι 1 (coordPower o ι) ≤ S ∧ S ≤ coordPower o ι} ∧
+        e ι ⊤ = coordPower o ι ∧ e ι ⊥ = scale ι 1 (coordPower o ι) ∧
+        ∀ X ∈ D' ι,
+          rel' ι X ⊥ = ENNReal.ofReal (closedLocalRank rel o scale ι (e ι X)) ∧
+          ∀ Y ∈ D' ι, (e ι X ≤ e ι Y ↔ X ≤ Y) ∧ e ι (X ⊓ Y) = e ι X ⊓ e ι Y ∧
+            e ι (X ⊔ Y) = e ι X ⊔ e ι Y) ∧
+      (∀ {ι κ : Type} [Fintype ι] [Finite κ] (t : Matrix κ ι R),
+        (∀ X ∈ D' ι, e κ (X.map (matrixAct t)) =
+          (e ι X).map (matrixAct t) ⊔ scale κ 1 (coordPower o κ)) ∧
+        ∀ Y ∈ D' κ, e ι (Y.comap (matrixAct t)) = (e κ Y).comap (matrixAct t) ⊓ coordPower o ι) ∧
+      ∀ {ι κ : Type} [Finite ι] [Finite κ], ∀ X ∈ D' ι, ∀ Y ∈ D' κ,
+        e (ι ⊕ κ) (coordSum X Y) = coordSum (e ι X) (e κ Y) := by
   sorry
 
 /-! ## Layer 10: The closed system around a lattice system -/
