@@ -3,6 +3,8 @@ module
 public import Mathlib
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.GroupFunctor
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
+public import TauCeti.CategoryTheory.Sites.LocallyConstant.Tensor
+public import TauCeti.CategoryTheory.Sites.LocallyConstant.Module
 
 /-!
 # Tannakian categories over general bases: target signatures
@@ -178,5 +180,19 @@ abbrev RationalRep (k H : Type u) [Field k] [CommRing H] [HopfAlgebra k H] :=
 condition on the coordinate algebra. All native Hom and tensor data remain. -/
 abbrev FiniteRationalRep (k H : Type u) [Field k] [CommRing H] [HopfAlgebra k H] :=
   TauCeti.FGComoduleCat.{u, u, u} k H
+
+/-- README 6.3: an actual finite-local-constancy property on native sheaves.
+The topological-site instances and tensor/stalk comparisons remain targets. -/
+def finiteLocalSystemProperty (C : Type u) [Category.{v} C]
+    (J : GrothendieckTopology C) (k : Type u) [Field k]
+    [HasWeakSheafify J (ModuleCat.{u} k)] :
+    ObjectProperty (Sheaf J (ModuleCat.{u} k)) :=
+  fun F => F.IsLocallyConstantIn J fun M : ModuleCat.{u} k => Module.Finite k M
+
+/-- README 6.3: all sheaf morphisms between finite-dimensional local systems. -/
+abbrev FiniteLocalSystems (C : Type u) [Category.{v} C]
+    (J : GrothendieckTopology C) (k : Type u) [Field k]
+    [HasWeakSheafify J (ModuleCat.{u} k)] :=
+  (finiteLocalSystemProperty C J k).FullSubcategory
 
 end TauCetiRoadmap.TannakianCategories

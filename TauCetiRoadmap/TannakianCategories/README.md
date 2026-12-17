@@ -876,6 +876,74 @@ colimit uses finitely many coefficients and equations and therefore
 descends after a sufficiently large stage. Keep this eventual-stage
 claim separate from surjectivity of group points at any fixed stage.
 
+### 6.3 Finite-dimensional local systems and the stalk tensor comparison
+
+For a topological space `X` and a field `k`, use sheaves of `k`-modules
+on the open-cover site of `X`. A finite-dimensional local system is
+locally isomorphic to the sheafification of a constant presheaf with
+value a finite-dimensional vector space. Use native
+`Sheaf.IsLocallyConstantIn` with the property `Module.Finite k` and
+its actual full subcategory, retaining all sheaf morphisms. Finiteness
+is local: ranks may vary on disconnected components, with no uniform
+rank bound over infinitely many components. Do not use a discrete
+category of stalks or replace the constant sheaf by the raw constant
+presheaf.
+
+Construct the strong symmetric monoidal full-subcategory inclusion
+with tensor the sheafification of the pointwise tensor over `k` and
+unit the constant sheaf `k`. Reuse `constantSheafTensorIso` and
+`Sheaf.IsLocallyConstantIn.tensor` for closure. Supply the native
+sheafification and restriction-to-slices instances for this open-cover
+site: the sheafification class is monoidal, equals locally bijective
+maps on the site and its slices, and the needed sheafification and
+cokernel preservation on each slice hold. These are proof obligations,
+not unconditional claims about every Grothendieck site.
+
+Use the native finite-type kernel/cokernel closure to obtain the
+abelian, k-linear category and exact inclusion into sheaves. Give the
+local matrix description of sheaf morphisms, the simultaneous
+trivializations used for kernels/cokernels and the finite-dimensional
+stalk comparisons. Construct the dual by finite local duals, gluing
+with inverse-transpose transition matrices; give its actual sheaf,
+evaluation, coevaluation and bidual maps. Prove independence of local
+bases and charts. The category is rigid and tensoring is exact, by the
+stalk/local-vector-space comparisons. The sheaf dual here is not
+declared to be an arbitrary sectionwise Hom presheaf.
+
+For every `x∈X`, prove that taking the stalk is an exact k-linear
+strong symmetric monoidal functor to finite-dimensional vectors,
+with the tensor and unit maps induced by germ representatives. When
+`X` is connected and nonempty, prove that this one stalk is faithful,
+identifies unit endomorphisms with `k`, detects subobjects and gives
+finite length and finite-dimensional Hom. This gives the neutral
+Tannakian example after comparison with the chosen Tannakian axioms,
+not a finite tensor category or a semisimplicity theorem. For arbitrary
+`X`, use the family of all stalks as jointly faithful; one chosen stalk
+need not be faithful, and the unit need not be simple. No local
+path-connectedness or semilocal simple-connectedness is assumed for
+the sheaf/tensor/stalk construction. A monodromy-classification
+equivalence requires its own topology hypotheses and is not supplied
+by this target.
+
+*Needs:* Tau Ceti `CategoryTheory/Sites/LocallyConstant/Basic`,
+`LocallyConstant/Tensor`, `LocallyConstant/Module` and their actual
+slice/sheafification comparisons; Mathlib sheaves, the topological
+open-cover site, constant sheaves, stalks, sheafification-compatible
+tensor, finite-dimensional duals and abelian full subcategories.
+
+Checks: a discrete two-point space gives a pair of finite-dimensional
+vector spaces with componentwise tensor. Evaluation at the first point
+misses a nonzero map supported at the second; the unit has a proper
+summand. On a connected contractible open interval, compare with
+finite-dimensional vectors. On the circle over `ℚ`, construct the
+rank-one local systems with scalar monodromy `λ∈ℚˣ` and the rank-two
+unipotent example by explicit local gluing. The former give infinitely
+many simples, the latter a nonsplit extension of the unit by itself.
+These examples distinguish finite-dimensional local systems from
+finite tensor categories and semisimple categories. The smooth flat-
+bundle/monodromy dictionary and Kähler deformation remain separate
+suppliers, not hypotheses used for general `X`.
+
 ## Scope and ownership
 
 This roadmap owns: fiber functors on tensor categories over commutative `k`-algebras and over
@@ -896,7 +964,8 @@ the Coulembier–Etingof–Ostrik theorems in characteristic `p` (Layer 4); tens
 algebras of fundamental groups and groupoids, first-order lifts of fiber functors and first-order
 deformations of the group (Layer 5); the elementary all/finite rational
 representation dictionary, inverse-coordinate-Hopf comparison,
-finite-stage descent and formal-power-series jet-group examples (Layer 6).
+finite-stage descent, formal-power-series jet-group examples and the
+finite-dimensional local-system tensor/stalk comparison (Layer 6).
 Layer 6 consumes the known-group comodule floor, without making earlier
 reconstruction/descent/deformation targets wait for these examples.
 
@@ -945,6 +1014,18 @@ It does not own:
 `DualNumber`, `TrivSqZeroExt.fstHom`, `Derivation`, `Algebra.FormallySmooth`, `Algebra.Smooth`.
 
 ### From Tau Ceti
+
+For §6.3, the actual local-constancy predicate and its slice
+trivializations are in
+`TauCeti/CategoryTheory/Sites/LocallyConstant/Basic.lean`.
+`constantSheafTensorIso`, `Sheaf.overTensorIsoOfIso` and
+`Sheaf.IsLocallyConstantIn.tensor` are in `LocallyConstant/Tensor.lean`;
+`Sheaf.locallyConstantMapSieve` and the finite-type
+`Sheaf.IsLocallyConstantIn.kernel`/`cokernel` results are in
+`LocallyConstant/Module.lean`. The kernel uses a Noetherian coefficient
+ring and sheafification; the cokernel uses slice preservation of
+parallel-pair colimits. §6.3 discharges these native hypotheses over
+the open-cover site with field coefficients before using them.
 
 For Layer 6, reuse the native `TauCeti.ComoduleCat` carrier and its
 abelian/exact-forgetful structure
@@ -1054,3 +1135,6 @@ is the Verlinde category `Ver_p`; used in §4.4.
   AMS, 2015, Example 2.3.5: all/finite algebraic representations and
   the proalgebraic formal-power-series example. Layer 6 gives explicit
   coordinate/comodule comparisons and their finite-stage hypotheses.
+- [EGNO] Example 2.3.13, for finite-dimensional local systems; see also
+  SGA 4, Exposé IX, §2 and the Stacks Project, Section 59.64, for the
+  site-level locally constant sheaf suppliers used in §6.3.
