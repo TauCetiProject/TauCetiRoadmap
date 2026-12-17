@@ -968,6 +968,10 @@ Layers 1–3; K3Surfaces §0.1; NeronModelsAndSemistableAbelianVarietiesPartII �
   minimality, `ratFuncMapDegree` and the functional j-invariant), §3.2 (`HasWeightAtMost`, reduction
   to short form), §3.3 (the Weierstrass model), §3.4 (χ(O_S) = d) and §3.7 (fibrations without a
   section). Applications of its quartic j-maps use §4.1 here to conclude non-uniruledness.
+- The HilbertModularSurfaces roadmap, §§5.1–5.2, consumes Convention 4 and §0.3 (the invariants
+  of a smooth projective surface, with h^(1,0) = q over ℂ), §§1.2 and 1.4 (birational invariance
+  of P_m, p_g, q and χ along its contractions to a minimal model) and §1.3 (P_m = 0 on rational
+  surfaces), in the case n = 2, k = ℂ.
 
 ## Scope and ownership
 
@@ -1005,9 +1009,9 @@ symbols are EllipticCurves Layer 4. Bertini's irreducibility theorem is
 LefschetzPencilsAndVanishingCycles §5.1, and relative generic smoothness in characteristic zero is
 GenericDoublePointInterpolation §2.0.
 
-**Corollaries elsewhere.** HilbertModularSurfaces §5.1 states the complex surface case of the
-birational invariance of the plurigenera for its minimal-model API; it is the case n = 2,
-k = ℂ of §1.2.
+**Corollaries elsewhere.** HilbertModularSurfaces §5.1 cites the complex surface case of the
+birational invariance of P_m, p_g, q and χ for its minimal-model API: the case n = 2, k = ℂ of
+§§1.2 and 1.4.
 
 **Not owned here.** The Enriques–Kodaira classification, the Kodaira dimension, minimal models and
 Castelnuovo's contractibility criterion (over ℂ these are HilbertModularSurfaces §§5.1–5.2);

@@ -116,9 +116,13 @@ support; its docstring identifies each geometric headline that requires a constr
     (unique up to unique isomorphism); it is smooth, projective and connected, and it is
     **not** in general a minimal surface. `K² = K_X·K_X`, `e = c₂(X) = Σ(−1)^i b_i(X)`,
     `χ = χ(𝒪_X) = h^{0,0} − h^{0,1} + h^{0,2}`, `h^{p,q} = dim H^q(X, Ω^p)`, `p_g = h^{2,0}`,
-    `q = h^{1,0}`. The **arithmetic genus** is `p_a = χ − 1`; the LMFDB column chi is `χ`, and
-    the knowl `hmsurface.arithmetic_genus` calls `χ` itself the arithmetic genus. Both numbers
-    are defined and named here; chi means `χ(𝒪_X)`.
+    `q = h^{1,0}`, and `P_m = dim H⁰(X, ω_X^{⊗m})` is the `m`-th plurigenus. `P_m`, `p_g`,
+    `h^{1,0}` and `χ` are the invariants of EllipticSurfacesAndUniruledness Convention 4
+    (`plurigenus`, `geometricGenus`, `hodgeOneZero`, `eulerCharStructureSheaf`) for the smooth
+    projective surface `X(Γ)` over `ℂ`, and its `irregularity` `h¹(𝒪_X)` equals `h^{1,0}` by
+    its §0.3. The **arithmetic genus** is `p_a = χ − 1`; the LMFDB column chi is `χ`, and the
+    knowl `hmsurface.arithmetic_genus` calls `χ` itself the arithmetic genus. Both numbers are
+    defined and named here; chi means `χ(𝒪_X)`.
 11. **Kodaira dimension.** `κ(X) ∈ {−1, 0, 1, 2}` is the Kodaira dimension of `X(Γ)`, equal to
     that of its minimal model; `−1` is the value for `P_m = 0` for all `m`. Two finite sets are
     defined in Layer 5: kodairaPossibilitiesMinimal χ K² is the set of κ allowed by the coarse numerical rows for a **minimal**
@@ -1332,11 +1336,19 @@ birational morphism `X → X′` contracting `E` to a point and an isomorphism e
 `K²(X′) = K²(X) + 1`, `e(X′) = e(X) − 1`, `χ(X′) = χ(X)` (Beauville, Theorem II.17; Hartshorne,
 V.3). A surface is **minimal** when it has no exceptional curve; every `X` dominates a minimal
 surface by finitely many contractions; for `κ(X) ≥ 0` the minimal model is unique, and
-`K²_{min} = K²(X) + (number of contractions)`. The plurigenera and `κ` are birational invariants.
-*Needs:* SchemeAndStackFoundations §§5.9–5.10.
+`K²_{min} = K²(X) + (number of contractions)`.
 
-The exceptional-curve and minimal-model API includes preservation of the function field,
-plurigenera and χ under contraction, and pullback and strict-transform intersection formulas.
+The plurigenera `P_m`, `p_g`, `q` and `χ` are birational invariants of smooth projective
+surfaces, in particular unchanged by each contraction and equal on `X` and its minimal model:
+this is the case `n = 2`, `k = ℂ` of EllipticSurfacesAndUniruledness §1.2
+(`plurigenus_eq_of_partialIso`) and of its §1.4 (`irregularity_eq_of_partialIso`,
+`eulerCharStructureSheaf_eq_of_partialIso`), and is cited, not proved again. Hence `κ`, which
+is read from the `P_m` (convention 11), is a birational invariant.
+
+*Needs:* SchemeAndStackFoundations §§5.9–5.10; EllipticSurfacesAndUniruledness §§1.2, 1.4.
+
+The exceptional-curve and minimal-model API includes preservation of the function field
+under contraction and pullback and strict-transform intersection formulas.
 
 **Checks.**
 
@@ -1352,7 +1364,8 @@ is rational (`ℙ²` or a Hirzebruch surface), and then `χ = 1`, `K² ∈ {8, 9
 Enriques surface (`χ = 1`, `K² = 0`) or a K3 surface (`χ = 2`, `K² = 0`); `κ = 1` iff it is an
 honestly elliptic surface, and then `K² = 0`, `χ ≥ 1`; `κ = 2` iff it is of general type, and
 then `K² ≥ 1`, `χ ≥ 1` (Beauville, Chapters V–VIII, summarised in Assaf et al., Table 1;
-apply the supplied Castelnuovo–Zariski criterion when q = P₂ = 0). The
+apply the supplied Castelnuovo–Zariski criterion when q = P₂ = 0; conversely a rational surface
+has `P_m = 0` for `m ≥ 1` and `q = 0` by EllipticSurfacesAndUniruledness §§1.3–1.4). The
 derived definitions, both computable: kodairaPossibilitiesMinimal (χ K² : ℤ) : Finset ℤ is
 `{−1, 2}` if `χ = 1`, `K² ∈ {8, 9}`; `{0, 1}` if `χ = 1`, `K² = 0`; `{0, 1}` if `χ = 2`,
 `K² = 0`; `{1}` if `χ ≥ 3`, `K² = 0`; `{2}` if `χ ≥ 1`, `K² ≥ 1`, `(χ, K²) ∉ {(1,8), (1,9)}`;
@@ -1365,7 +1378,8 @@ kodairaDims(1, −2) = {−1, 0, 1, 2}, kodairaDims(2, −4) = {0, 1, 2}, kodair
 kodairaDims(4, −4) = {1, 2}, kodairaDims(1, 8) = {−1, 2}, `kodairaPossibilitiesMinimal(2, 0) =
 {0, 1}`, by the displayed finite formulas. A negative `K²(X)` with `χ = 1` therefore leaves every `κ` open, and the
 rationality of the small-`D` surfaces (6.3) is a theorem about configurations, not about numbers.
-*Needs:* 5.1; SchemeAndStackFoundations §5.10 (Riemann–Roch, Hodge index).
+*Needs:* 5.1; SchemeAndStackFoundations §5.10 (Riemann–Roch, Hodge index);
+EllipticSurfacesAndUniruledness §§1.3–1.4; NeronModelsAndSemistableAbelianVarietiesPartII §6.1.
 
 The numerical possibility-set API includes inclusion under weakening the lower bound on
 K², membership of the actual geometric Kodaira dimension, and the empty value for impossible
@@ -1458,7 +1472,7 @@ A blow-up of ℙ² has (K²,e,χ) = (8,4,1). The blown-up genus-two K3 curves of
 
 ### Dependencies
 
-SchemeAndStackFoundations §§5.9–5.10; NeronModelsAndSemistableAbelianVarietiesPartII §§2.3, 2.5 for geometric Kodaira types and §6.1 for rationality; no Hilbert surface is an input to these criteria.
+SchemeAndStackFoundations §§5.9–5.10; NeronModelsAndSemistableAbelianVarietiesPartII §§2.3, 2.5 for geometric Kodaira types and §6.1 for rationality; EllipticSurfacesAndUniruledness §§1.2–1.4 for the birational invariants; no Hilbert surface is an input to these criteria.
 
 ## Layer 6: Kodaira dimension of the level-one surfaces
 
@@ -1923,6 +1937,7 @@ Dependency graph: `0 → {1, 3}`, `1 → 2`, `{2, 3} → 4`, `5 ∥ {0,…,4}`, 
 | Reduced irrationals and periodic minus cycles of narrow ideal classes of a real quadratic maximal order, with transport under change of representative | AutomorphicSpectralTheory §4.17a |
 | Geometric Kodaira fibre types, including normalization genera, primitive multiplicities and incidence schemes | NeronModelsAndSemistableAbelianVarietiesPartII §§2.3, 2.5; §5.3 here applies these configurations to divisors without assuming a fibration |
 | Rationality iff q = P₂ = 0 for smooth projective surfaces over an algebraically closed field | NeronModelsAndSemistableAbelianVarietiesPartII §6.1 |
+| The plurigenera, `p_g`, `q`, `h^{1,0}` and `χ(𝒪)` of a smooth projective surface; their birational invariance; `P_m = 0` (`m ≥ 1`) and `q = 0` for rational surfaces; `h^{1,0} = h¹(𝒪)` in characteristic zero | EllipticSurfacesAndUniruledness Convention 4, §§0.3, 1.2–1.4 (the case `n = 2`, `k = ℂ`) |
 
 ### Not owned here
 
@@ -2045,6 +2060,10 @@ Kähler metrics, decomposition and symmetry; ComplexManifolds Milestone 4 for fr
 quotients; FuchsianOrbifolds Layers 1 and 3 and §6.1 for the one-dimensional charts and X(1).
 Consume NeronModelsAndSemistableAbelianVarietiesPartII §6.1 for the Castelnuovo–Zariski
 rationality criterion over an algebraically closed field. Consume
+EllipticSurfacesAndUniruledness Convention 4 and §0.3 for the plurigenera, `p_g`, `q` and
+`h^{1,0}` of a smooth projective surface, §1.2 for the birational invariance of the plurigenera,
+§1.3 for their vanishing on rational surfaces and §1.4 for the birational invariance of `q`,
+`p_g` and `χ(𝒪)`, all in the case `n = 2`, `k = ℂ`. Consume
 HilbertModularVarietiesAndShimuraCurves §§H0.3, H1.1, H1.10 and H5.2 for polarization modules,
 complex moduli and the tame-level comparison. Generic toric charts come from
 AnalyticToricGeometry Layers 0, 2–3. These inputs retain their own hypotheses.
