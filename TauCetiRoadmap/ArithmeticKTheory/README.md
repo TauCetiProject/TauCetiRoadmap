@@ -4541,12 +4541,15 @@ there with arithmetic degrees of Euclidean lattices.)
   boundary has norm `b`, `a = 1`, and the bound `b` is attained.
 - The complex `ℤ² → ℤ²` in degrees 1 and 0 whose basis elements have boundaries `(2, 1)` and
   `(−1, 2)`: `H₀` has order `|det| = 5`, each boundary has Euclidean norm `√5`, and the bound
-  `(√5)² = 5` is attained. The largest coordinate, `2`, would give `2² = 4 < 5`: the norm must be
-  Euclidean.
+  `(√5)² = 5` is attained. The largest coordinate, `2`, would give `2² = 4 < 5`: the largest
+  coordinate cannot replace the Euclidean norm.
 
 *Needs:* Mathlib `Matrix.det`, `LinearIndependent`, `AddCommGroup.torsion` and
 `AddSubgroup.index_eq_natAbs_det`; Tau Ceti `OrthonormalBasis.norm_det_le_prod_norm`
-(Hadamard's inequality).
+and its matrix form `Matrix.abs_det_le_prod_norm_toLp` (Hadamard's inequality), and
+`Submodule.natCard_torsion_quotient_le_of_disjoint` for the last step (the torsion of `M ⧸ N` has
+at most `Nat.card (M ⧸ L)` elements when `M ⧸ L` is finite and the image of `L` in `M ⧸ N` meets
+that torsion trivially).
 
 ### Examples
 
@@ -4558,7 +4561,9 @@ replaced by the largest coordinate.
 
 No other layer. Mathlib's `Matrix.det`, `LinearIndependent`, `AddCommGroup.torsion` and
 `AddSubgroup.index_eq_natAbs_det`; Tau Ceti's Hadamard inequality
-`OrthonormalBasis.norm_det_le_prod_norm`.
+`OrthonormalBasis.norm_det_le_prod_norm` with its matrix form `Matrix.abs_det_le_prod_norm_toLp`,
+and its torsion bound through a lattice of finite index
+`Submodule.natCard_torsion_quotient_le_of_disjoint`.
 
 ## Downstream consumers
 
@@ -4820,6 +4825,21 @@ For §9.1, `OrthonormalBasis.norm_det_le_prod_norm` (in
 `TauCeti/Analysis/InnerProductSpace/Gram/Hadamard.lean`) supplies Hadamard's
 inequality: the determinant of a finite family in the coordinates of an
 orthonormal basis has norm at most the product of the norms of its members.
+`Matrix.abs_det_le_prod_norm_toLp` in the same file is its form for a real
+square matrix, with the Euclidean norms of the rows.
+`Submodule.natCard_torsion_quotient_le_of_disjoint` (in
+`TauCeti/Algebra/Module/Torsion/Cokernel.lean`) supplies the last step of the
+route of §9.1: if `M ⧸ L` is finite and the image of `L` in `M ⧸ N` meets the
+torsion of `M ⧸ N` trivially, that torsion has at most `Nat.card (M ⧸ L)`
+elements. The same file has the route with ℓ¹ norms (sums of the absolute
+values of the coordinates) in place of Euclidean ones:
+for a set `Λ₀` of vectors of `ℤ^ι`,
+`Set.exists_natCard_torsion_quotient_span_le_prod` bounds the torsion of
+`ℤ^ι ⧸ ⟨Λ₀⟩` by the product of the ℓ¹ norms of a subfamily of `Λ₀` that is a
+basis of its rational span, and `TauCeti.natCard_torsion_quotient_span_le_pow`
+by `b^|ι|` when every vector of `Λ₀` has ℓ¹ norm at most `b ≥ 1`. The latter
+is weaker than §9.1, since the ℓ¹ norm of a vector is at least its Euclidean
+norm and the exponent `a` of §9.1 is at most the rank `|ι|` of `ℤ^ι`.
 
 ### From TauCetiRoadmap.StableHomotopyKTheory
 
