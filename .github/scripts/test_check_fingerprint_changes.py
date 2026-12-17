@@ -921,7 +921,9 @@ class CheckFingerprintChangesTest(unittest.TestCase):
                 "Prove the first bound over a field.\n\n**Aα. Result Aα.**\n\nProve the second bound over a field.\n")
         moves = (("README unchanged", "Aα", "A", text, 7, 11), ("README unchanged", "A", "Aα", text, 11, 7),
                  ("A edited", "Aα", "A", text.replace("first bound over a field", "first bound over any ring"), 7, 11),
-                 ("Aα removed", "Aα", "A", text.split("\n**Aα.")[0], 7, 11))
+                 ("Aα removed", "Aα", "A", text.split("\n**Aα.")[0], 7, 11),
+                 ("A removed", "A", "Aα", text.replace("**A. Result A.**\n\nProve the first bound over a field.\n\n", ""),
+                  7, 7))
         for case, was, now, new, line, earlier in moves:
             with self.subTest(case, was=was, now=now):
                 self.setUp()
@@ -932,8 +934,9 @@ class CheckFingerprintChangesTest(unittest.TestCase):
                 self.goal("Named", f'roadmap = "Alpha"\nsections = ["{now}"]')
                 code, output = self.run_check()
                 self.assertEqual(code, 1, output)
-                self.assertIn(f"ERROR: goals/Named.toml: `Alpha.A` is TauCetiRoadmap/Alpha/README.md:{line} here and "
-                              f"was line {earlier} at HEAD", output)
+                self.assertIn(f"ERROR: goals/Named.toml: `Alpha.A` is TauCetiRoadmap/Alpha/README.md:{line} here; at "
+                              f"HEAD it was line {earlier}, a line with the same key that the change does not carry to "
+                              "this one", output)
                 self.assertIn("; 1 item that a goal moves to another line of its key.", output)
                 self.record_each(output)
                 code, output = self.run_check()
@@ -961,6 +964,24 @@ class CheckFingerprintChangesTest(unittest.TestCase):
                 self.record_each(output)
                 code, output = self.run_check()
                 self.assertEqual(code, 0, output)
+        # a goal file renamed in the change that moves its root is followed: the file the change adds is compared
+        # with each file it removes whose roots name the same roadmaps. A rename alone, or a goal on another
+        # roadmap in place of the one removed, moves nothing
+        for case, now, error in (("renamed, root moved", 'roadmap = "Alpha"\nsections = ["A"]', True),
+                                 ("renamed", 'roadmap = "Alpha"\nsections = ["Aα"]', False),
+                                 ("another goal", 'roadmap = "Beta"', False)):
+            with self.subTest(case):
+                self.setUp()
+                self.write("Alpha", text)
+                self.goal("Named", 'roadmap = "Alpha"\nsections = ["Aα"]')
+                self.commit()
+                (self.root / "goals" / "Named.toml").unlink()
+                self.goal("Renamed", now)
+                code, output = self.run_check()
+                self.assertEqual(code, 1 if error else 0, output)
+                self.assertEqual("ERROR: goals/Renamed.toml (goals/Named.toml at HEAD): `Alpha.A` is "
+                                 "TauCetiRoadmap/Alpha/README.md:7 here; at HEAD it was line 11" in output, error, output)
+                self.assertEqual("ERROR" in output, error, output)
 
     def test_id_passes_to_another_line_of_its_key(self) -> None:
         # `**Aα1. Bound (A1).**` is `Alpha.A1`, reached by `Aα1` and by `A1` in its parenthesis. An added `**A1. Other.**`

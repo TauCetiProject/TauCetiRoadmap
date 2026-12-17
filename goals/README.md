@@ -353,11 +353,12 @@ that no id pairs with it.
 
 A goal that comes to publish a key from the other of its lines, its root moved from `Aα` to `A`,
 publishes another section under the same key, and its list would keep the mark it recorded for the
-key: the check fails on a goal file the change edits so, and names the item and both lines. Keep the
-root on the line it named, or give the line it now names a label of a key no other line has, which
-makes it a new item. A citation among the goal's items that comes to name the other line
-(`Alpha §Aα1` for `Alpha §A1`) moves the item in the same way, and the check does not see it: such
-an item is new too, and its mark must be reset by hand.
+key: the check fails on a goal file the change edits or renames so, and names the item and both
+lines. Keep the root on the line it named, or give the line it now names a label of a key no other
+line has, which makes it a new item. A citation among the goal's items that comes to name the other
+line (`Alpha §Aα1` for `Alpha §A1`) moves the item in the same way, and the check sees it only when
+the change edits that goal's roots or exclusions too: such an item is new too, and its mark must be
+reset by hand.
 
 A section that is new needs no entry. A section the change removes, or whose id a renumbering takes
 away, needs none either; `check_sections.py` reports the READMEs that still cite its id. A title is

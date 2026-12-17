@@ -44,8 +44,8 @@ so two lines can have one key (`**A.**` and `**Aα.**` are both `A`; `### 1.1` a
 both `1.1`), and a goal publishes whichever its id reaches: each is compared with each line one of its
 ids reaches at REV, or else with each line of the key that no id pairs (`paired_lines`), and each that
 changes is a transition of its own, which an entry classifies by key, from_fp and to_fp together. A goal
-file the change edits so that it publishes such a key from another line than at REV fails the check
-(`moved_items`): its list would carry the item's mark to another section. A unit whose id is
+file the change edits, or renames, so that it publishes such a key from another line than at REV fails the
+check (`moved_items`): its list would carry the item's mark to another section. A unit whose id is
 at both and whose fingerprint differs must be classified, by an entry of any record file; one only at
 REV (removed, which `check_sections.py` reports to the READMEs that cite it) or only here (new) needs
 nothing, and an id whose title changed beyond editing is classified like any other, its line saying
@@ -162,27 +162,50 @@ def fingerprint_changes(old: gg.GoalTree, new: gg.GoalTree) -> list[Change]:
     return out
 
 
-def moved_items(old: gg.GoalTree, new: gg.GoalTree, base: str) -> list[str]:
-    """For each goal file at both commits whose roots or excluded layers the change edits, each item it
-    publishes under one key from one line at `base` and from another here, not that line carried across
-    (`paired_lines`; the same line when the README is unchanged): two lines have the key (`**A.**` and
-    `**Aα.**`), and a root moved from one to the other (`Aα` to `A`) carries what the list records for the
-    key, its mark, to another section, though no fingerprint the check compares changes. Nothing is built
-    for a change that edits no goal file's roots or exclusions; a goal that does not resolve is
-    `gen_goals.py --validate`'s to report."""
+def edited_goals(old: gg.GoalTree, new: gg.GoalTree, paired: dict) -> list[tuple[pathlib.Path, pathlib.Path]]:
+    """(goal file at the base, goal file here) of each goal the change may have given other roots or
+    exclusions: a file of one name at both whose bytes differ, and a file the change adds beside each it
+    removes whose roots name the same roadmaps (`paired`: roadmap here -> roadmap at the base), a goal
+    renamed with its roots edited. A goal file that does not parse or resolve pairs with nothing."""
     then = {p.name: p for p in gg.goal_paths(old.root)}
+    now = {p.name: p for p in gg.goal_paths(new.root)}
+    out = [(then[n], p) for n, p in now.items() if n in then and then[n].read_bytes() != p.read_bytes()]
+    removed, added = [p for n, p in then.items() if n not in now], [p for n, p in now.items() if n not in then]
+    if not (removed and added):
+        return out
+
+    def roadmaps(tree: gg.GoalTree, path: pathlib.Path, to_base) -> frozenset | None:
+        try:
+            return frozenset(to_base(tree.roadmap(r["roadmap"])) for r in gg.load_goal(path)["root"])
+        except gg.GoalError:
+            return None
+
+    was = {p: roadmaps(old, p, lambda rm: rm) for p in removed}
+    for path in added:
+        named = roadmaps(new, path, paired.get)
+        out += [(w, path) for w in removed if named is not None and was[w] == named]
+    return out
+
+
+def moved_items(old: gg.GoalTree, new: gg.GoalTree, base: str) -> list[str]:
+    """For each goal whose roots or excluded layers the change edits (`edited_goals`: a goal file renamed
+    with them is followed), each item it publishes under one key from one line at `base` and from another
+    here, not that line carried across (`paired_lines`; the same line when the README is unchanged): two
+    lines have the key (`**A.**` and `**Aα.**`), and a root moved from one to the other (`Aα` to `A`)
+    carries what the list records for the key, its mark, to another section, though no fingerprint the
+    check compares changes. Nothing is built for a change that edits no goal file's roots or exclusions;
+    a goal that does not resolve is `gen_goals.py --validate`'s to report."""
     paired, _removed = gg.paired_roadmaps(old, new)
     out, inventory = [], {}
-    for path in gg.goal_paths(new.root):
-        was = then.get(path.name)
-        if was is None or was.read_bytes() == path.read_bytes():
-            continue
+    for was, path in edited_goals(old, new, paired):
         try:
             if all(gg.load_goal(was).get(k) == gg.load_goal(path).get(k) for k in ("root", "exclude")):
                 continue        # a description or `assignable` edited: the goal names what it named
             before, after = gg.GoalFile(old, was).closure, gg.GoalFile(new, path).closure
         except (gg.GoalError, SystemExit):
             continue
+        where = f"{gg.GOAL_DIR}/{path.name}" + (f" ({gg.GOAL_DIR}/{was.name} at {base})" if was.name != path.name
+                                                 else "")
         earlier = {slug: u for u, slug in before.slug.items()}
         for nu, slug in sorted(after.slug.items(), key=lambda kv: kv[1]):
             ou, rm = earlier.get(slug), nu.roadmap
@@ -200,10 +223,11 @@ def moved_items(old: gg.GoalTree, new: gg.GoalTree, base: str) -> list[str]:
                 if (ou.line, nu.line) in {(a[0].line, b[0].line) for a, b in paired_lines(
                         inventory[rm][0].get(key, {}), inventory[rm][1].get(key, {}))}:
                     continue
-            out.append(f"{gg.GOAL_DIR}/{path.name}: `{slug}` is {rm.rel}/README.md:{nu.line} here and was line "
-                       f"{ou.line} at {base}, another line with that key, so the list would carry what it records "
-                       "for the item, its mark, to another section. Keep the goal on the line it published, or give "
-                       "the line it now publishes a label whose key no other line has")
+            out.append(f"{where}: `{slug}` is {rm.rel}/README.md:{nu.line} here; at {base} it was line {ou.line}, "
+                       "a line with the same key that the change does not carry to this one, so the list would carry "
+                       "what it records for the item, its mark, to another section. Point the goal's root, or the "
+                       "citation among its items that moved the item, back at the line it published, or give the "
+                       "line it now publishes a label whose key no other line has")
     return out
 
 

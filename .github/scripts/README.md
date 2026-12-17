@@ -274,9 +274,9 @@ pasted unedited classifies nothing. It fails as well on a malformed entry,
 a file `REV` has that the change edits or removes, an entry of a file the
 change adds that classifies nothing in it, a section classified both ways,
 a file in the directory other than `NAME.toml` and its `README.md`, and a
-goal file the change edits so that it publishes an item from another line
-of the item's key than at `REV` (`moved_items`: a root moved from `Aα` to
-`A`), which would carry the item's mark to another section.
+goal file the change edits or renames so that it publishes an item from
+another line of the item's key than at `REV` (`moved_items`: a root moved
+from `Aα` to `A`), which would carry the item's mark to another section.
 
 The `sections` job of [`goals.yml`](../workflows/goals.yml) runs it with
 `--base HEAD^1` on GitHub's merge of each pull request that touches a
