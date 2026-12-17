@@ -6,8 +6,8 @@ whose product is `g⁻¹h`. The metric depends on the family, but only up to qua
 equivalence of metric spaces that lets distances be distorted by a bounded factor and a bounded
 additive error. This roadmap builds quasi-isometries of pseudometric spaces, the word metric and
 the Cayley graph of a generating family, and the Milnor–Schwarz lemma, which makes a group
-quasi-isometric to every space on which it acts geometrically. It follows Office Hours 2 and 7 of
-*Office Hours with a Geometric Group Theorist*.
+quasi-isometric to every space on which it acts geometrically. Its main sources are Office Hours
+2 and 7 of *Office Hours with a Geometric Group Theorist*.
 
 The headline theorems are these.
 

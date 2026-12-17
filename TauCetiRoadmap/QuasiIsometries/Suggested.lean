@@ -85,12 +85,15 @@ theorem CoarseLipschitzWith.isQuasiIsometry {L₁ C₁ L₂ C₂ : ℝ≥0} {f :
     (hgf : HasFiniteDist (g ∘ f) id) (hfg : HasFiniteDist (f ∘ g) id) : IsQuasiIsometry f := by
   sorry
 
+/-- Being quasi-isometric is reflexive (§1.5). -/
 theorem QuasiIsometric.refl (X : Type*) [PseudoMetricSpace X] : QuasiIsometric X X := by
   sorry
 
+/-- Being quasi-isometric is symmetric (§1.5). -/
 theorem QuasiIsometric.symm (h : QuasiIsometric X Y) : QuasiIsometric Y X := by
   sorry
 
+/-- Being quasi-isometric is transitive (§1.5). -/
 theorem QuasiIsometric.trans (h₁ : QuasiIsometric X Y) (h₂ : QuasiIsometric Y Z) :
     QuasiIsometric X Z := by
   sorry
