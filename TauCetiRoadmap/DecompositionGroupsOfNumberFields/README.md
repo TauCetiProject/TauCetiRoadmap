@@ -639,7 +639,9 @@ It does not own:
 - **The invariants of a `p`-adic field read off from `G_κ`**: LocalAnabelianGeometry. Its filtered
   theorems (Mochizuki, Hyeon) are not used.
 - **Centre-freeness for sub-`p`-adic fields** and the anabelian geometry of curves:
-  AnabelianGeometryAndNonabelianChabauty, whose §3.9 cites §1.3 here for number fields.
+  AnabelianGeometryAndNonabelianChabauty. Its §3.9 proves the sub-`p`-adic case, number fields
+  included, by another route, through the local case and punctured elliptic curves; §1.3 here
+  proves the number-field case from F. K. Schmidt's theorem, with no curves.
 - **Real places.** Artin's theorem that finite subgroups of `G_k` are decomposition groups of real
   places [NSW 12.1.7] is not stated; real places enter only through §2.4.
 - **Function fields.** Uchida's theorem for global function fields [Uchida 1977] and the
