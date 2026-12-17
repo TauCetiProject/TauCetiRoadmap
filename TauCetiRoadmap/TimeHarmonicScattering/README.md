@@ -1937,8 +1937,8 @@ are consumed.
 - **Bessel functions.** `Complex.besselY` (`TauCeti/Analysis/SpecialFunctions/Bessel/Y.lean`),
   copied as `besselY` (the conventions), and `TauCeti.laplacian_cylindricalWave`
   (`TauCeti/Analysis/SpecialFunctions/Bessel/CylindricalWave.lean`), the planar regular waves
-  (2.1). `H⁽¹⁾_ν` (SpecialFunctionsBessel §1.1) is not at the pinned revision; `Suggested.lean`
-  uses a local copy.
+  (2.1). `H⁽¹⁾_ν` (SpecialFunctionsBessel §1.1) is `Complex.hankelH1`
+  (`TauCeti/Analysis/SpecialFunctions/Bessel/Hankel.lean`); `Suggested.lean` uses a local copy.
 - **Spheres.** `TauCeti.toSphere_volume_eq_comap_euclideanHausdorffMeasure`
   (`TauCeti/Geometry/Euclidean/Volume/Sphere.lean`), `σ` as Hausdorff measure (1.2).
 - **Weak divergence.** `TauCeti.HasWeakDivergenceOn`

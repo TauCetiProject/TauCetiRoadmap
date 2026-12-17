@@ -37,7 +37,9 @@ one lacks at the pins:
 
 * the unpacking theorem of 0.1, cartesian double functors (0.2) and the
   cocartesian dual (0.3): lax and pseudo double functors, tight transformations
-  and the 2-categories `DblCat`, `DblCatLax` of Equipments Layer 1;
+  and the 2-categories `DblCat`, `DblCatLax` of Equipments Layer 1 over this
+  file's `PseudoDoubleCategory` (the pinned Tau Ceti has them over its own, in
+  `TauCeti/CategoryTheory/DoubleCategory/Pseudo/`);
 * the converse of 1.2, preservation of local products by restriction and the
   Frobenius comparison cell (1.4): the categories `D(a, b)` of Equipments 0.3
   and the functors `(f, g)^*` and `∐_{f,g}` of Equipments 3.4 with their
@@ -45,14 +47,19 @@ one lacks at the pins:
 * `HasTabulators D` iff `unit` has a right adjoint (2.1): the category
   `LooseArrow D` and the functor `unit` of Equipments 0.2;
 * the characterization of unit-purity through the tight 2-category (2.3): the
-  tight 2-category of Equipments 3.6;
+  tight 2-category of Equipments 3.6 over this file's `PseudoDoubleCategory`
+  (the pinned Tau Ceti has a tight 2-category, `TauCeti.TightBicat`, over its
+  own, in `TauCeti/CategoryTheory/DoubleCategory/Pseudo/TightBicat.lean`);
 * the external Beck–Chevalley condition (3.3): the comparison of Equipments 3.4;
 * the span comparison functor (3.4): `SpanDbl` of Equipments 4.2 and oplax
-  double functors;
+  double functors over this file's `PseudoDoubleCategory` (the pinned Tau Ceti
+  has `TauCeti.SpanDbl` and `TauCeti.OplaxDoubleFunctor` over its own);
 * functoriality of sliding for tight transformations (4.2) and comonoid
   homomorphisms (4.3): the functors `×` and `I` of a cartesian double category;
 * Layer 5: the double categories `RelDbl`, `SpanDbl`, `CospanDbl`, `ProfDbl` of
-  Equipments Layer 4.
+  Equipments Layer 4 over this file's `PseudoDoubleCategory` (the pinned
+  Tau Ceti has them over its own, in
+  `TauCeti/CategoryTheory/DoubleCategory/Examples/`).
 -/
 
 universe u v w x
