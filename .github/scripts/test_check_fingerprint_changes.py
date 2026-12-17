@@ -1019,6 +1019,26 @@ class CheckFingerprintChangesTest(unittest.TestCase):
                 self.record_each(output)
                 self.assertEqual(self.run_check()[0], 0)
 
+    def test_goal_that_does_not_build(self) -> None:
+        # a root at a line that names no id of its own, which no citation names, gives the item no key: the generator
+        # refuses the goal, which is `gen_goals.py --validate`'s to report, and the check reads on
+        text = ("# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n### Remarks\n\n"
+                "1. Prove the bound over a field.\n\n   It holds at every prime.\n\n2. Prove the converse.\n")
+        self.write("Alpha", text)
+        self.goal("Named", 'roadmap = "Alpha"\nsections = ["1.1"]')
+        self.commit()
+        path = self.goal("Named", 'roadmap = "Alpha"\nsections = ["1.1", "1"]')
+        with self.assertRaisesRegex(cf.gg.GoalError, r"README\.md:9 names no id of its own"):
+            cf.gg.GoalFile(cf.gg.GoalTree(self.root), path)
+        for edit in ((), EDIT):
+            with self.subTest(edit=edit):
+                self.write("Alpha", text.replace(*edit) if edit else text)
+                code, output = self.run_check()
+                self.assertNotIn("Traceback", output)
+                self.assertEqual(code, 1 if edit else 0, output)
+                self.assertEqual({k for _n, k, _a, _b in self.asked(output)},
+                                 {"Alpha.1", "Alpha.Remarks.1"} if edit else set())
+
     def test_not_a_goal(self) -> None:
         self.record("")
         self.assertEqual(cf.gg.goal_paths(self.root), [])

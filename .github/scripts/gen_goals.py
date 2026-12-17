@@ -286,7 +286,9 @@ class Closure(gu.Goal):
 
     def name_units(self, all_keys) -> None:
         """As `gen_umbrella.Goal.name_units`: a slug starts with the roadmap's id, so an archived roadmap
-        and an active one of the same directory name never share a slug."""
+        and an active one of the same directory name never share a slug. A root at a line that names no id of
+        its own (`**(iii′) ...**`), which no citation of the closure names either, leaves the item no key, and
+        the goal does not resolve."""
         self.name, self.aliases = {}, {}
         self.naming = collections.Counter({"alias": 0, "ordinal": 0, "cited": 0})
         slugs = {}
@@ -294,6 +296,10 @@ class Closure(gu.Goal):
             key, how, aliases = u.roadmap.unit_name(u)
             if key is None:
                 pool = all_keys[u]
+                if not pool:
+                    raise GoalError(f"{u.roadmap.rel}/README.md:{u.line} names no id of its own and no citation the "
+                                    "goal reads names it, so its list has no key for it: reach it through a section "
+                                    "that cites it, or give the line a label of its own")
                 key, how = max(pool, key=lambda k: (len(pool[k]), k)), "cited"
             self.naming[how] += 1
             self.name[u], self.aliases[u] = key, aliases

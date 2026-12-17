@@ -292,6 +292,27 @@ class GenGoalsTest(unittest.TestCase):
             self.assertIn(message, self.error(root, stem), stem)
             self.assertTrue(self.error(root, stem).startswith(f"goals/{stem}.toml"), stem)
 
+    def test_a_root_at_a_line_that_names_no_id(self) -> None:
+        # `**(iii) ...**` and the item `1.` under a heading that is a word name no id of their own: a list names such a
+        # line by a citation that reaches it, so a root alone gives the item no key, and the goal does not resolve
+        # (it stopped the generator with a ValueError)
+        alpha = ("# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n**(iii) First.** Prove first.\n\n"
+                 "### Remarks\n\n1. Prove the bound.\n\n2. Prove the converse.\n")
+        beta = "# Roadmap: beta\n\n### 1.1 Base\n\n*Needs:* Alpha §Remarks.1, Alpha §iii.\n"
+        root = self.tree("unnamed", {"Alpha": alpha, "Beta": beta}, goals={
+            "Lettered": goal(("Alpha", ["iii"])), "Numbered": goal(("Alpha", ["1.1", "1"])),
+            "Cited": goal(("Alpha", ["1", "iii"]), ("Beta", None))})
+        for stem, line in (("Lettered", 7), ("Numbered", 11)):
+            self.assertEqual(self.error(root, stem), f"goals/{stem}.toml: TauCetiRoadmap/Alpha/README.md:{line} names no "
+                             "id of its own and no citation the goal reads names it, so its list has no key for it: "
+                             "reach it through a section that cites it, or give the line a label of its own")
+        # a citation among the goal's items names it
+        self.assertEqual(sorted(self.items(self.generate(root, "Cited"))), ["Alpha.Remarks.1", "Alpha.iii", "Beta.1.1"])
+        # the check reports the goal, and writes the other lists
+        code, output = self.command(root)()
+        self.assertEqual(code, 1, output)
+        self.assertIn("goals/Numbered.toml: TauCetiRoadmap/Alpha/README.md:11 names no id of its own", output)
+
     def test_archived_roadmaps(self) -> None:
         # Lattices is archived and a new roadmap takes its directory name; the archived one has an explicit id
         goals = {"Old": goal(("LatticesWithForms", None)), "New": goal(("TauCetiRoadmap/Lattices", None)),
