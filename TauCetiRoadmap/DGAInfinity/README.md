@@ -1233,6 +1233,8 @@ bijection.
 `CategoryTheory.preadditiveCoyoneda`, `CategoryTheory.preadditiveYoneda` (its objects are
 homological functors, `Mathlib/CategoryTheory/Triangulated/Yoneda.lean`),
 `AddMonoidHom.bijective_of_surjective_of_bijective_of_bijective_of_injective` (the five lemma),
+the instance `AB4 AddCommGrpCat` (a direct sum of exact sequences of abelian groups is exact,
+`Mathlib/Algebra/Category/Grp/AB.lean`),
 `ObjectProperty.IsTriangulated`, `ObjectProperty.IsStableUnderRetracts`.
 
 **Checks.**
@@ -2088,7 +2090,12 @@ graded linear quivers, and Tau Ceti's `TauCeti.GradedLinearQuiver` follows them.
   localization) and `ObjectProperty.triangEnvelope` (thick closure),
   `CategoryTheory.Idempotents.Karoubi`, and `CategoryTheory.Abelian.Ext` with its composition.
 - `CategoryTheory.Limits.HasCoproducts`, `CategoryTheory.preadditiveCoyoneda` (sending `X` to
-  `Hom(X, −)` as a functor to abelian groups) and
+  `Hom(X, −)` as a functor to abelian groups), `CategoryTheory.preadditiveYoneda` (sending `Y` to
+  `Hom(−, Y)`, whose objects are homological functors on the opposite category,
+  `Mathlib/CategoryTheory/Triangulated/Yoneda.lean`), the five lemma
+  `AddMonoidHom.bijective_of_surjective_of_bijective_of_bijective_of_injective`
+  (`Mathlib/Algebra/FiveLemma.lean`), the instance `AB4 AddCommGrpCat` (coproducts of exact
+  sequences of abelian groups are exact, `Mathlib/Algebra/Category/Grp/AB.lean`) and
   `CategoryTheory.ObjectProperty.IsStableUnderRetracts`, for the compact objects of §5.6.
 
 ### From Tau Ceti
