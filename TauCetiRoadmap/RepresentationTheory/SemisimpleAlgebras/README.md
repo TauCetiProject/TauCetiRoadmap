@@ -1,11 +1,12 @@
 # Roadmap: semisimple algebras, Artin–Wedderburn, and the structure of their modules
 
 **Summary.** Develop the structure theory of semisimple rings and finite-dimensional central
-simple algebras from simple modules and the Artin–Wedderburn decomposition. Layers 0–4 and 6
-record, notion by notion, the pinned declarations of Mathlib and Tau Ceti that supply the
+simple algebras from simple modules and the Artin–Wedderburn decomposition. Layers 0–4 and
+§§6.1–6.4 record, notion by notion, the pinned declarations of Mathlib and Tau Ceti that supply the
 Jacobson radical, Schur's lemma and isotypic components, the Wedderburn decomposition with its
 uniqueness, density, central simple algebras and their tensor products, the Brauer group,
-splitting fields, the index, and the real classification. The end theorem, in Layer 5, is
+splitting fields, the index, and the real classification. Section 6.5 adds Brauer's theorem that
+period and index have the same prime support. The other end theorem, in Layer 5, is
 Skolem–Noether for a merely simple source in a finite-dimensional central simple algebra. The
 simplicity, dimension and double-centralizer theorems for a merely simple subalgebra of such an
 algebra are pinned theorems and are consumed in Layer 5 beside it. All of these include
@@ -15,8 +16,9 @@ and arithmetic.
 ## How to read the build
 
 Layers 0–3 are the semisimple theory over a ring; Layers 4 and 6 are the central simple and
-Brauer theory over a field. Each of these layers names, notion by notion, the pinned declaration
-that supplies it, with its hypotheses, and has no construction target. Layer 5 holds the
+Brauer theory over a field. Layers 0–4 and §§6.1–6.4 name, notion by notion, the pinned declaration
+that supplies them, with its hypotheses. Section 6.5 and Layer 5 hold the construction targets.
+Layer 5
 construction: §5.1 proves conjugacy for a simple source by module classification and tensor
 simplicity. Its §5.2 and §5.3 record, in the same way as the consumed layers, the pinned
 simplicity and double-centralizer theorems for a simple subalgebra, which share the ambient
@@ -691,6 +693,31 @@ multiplicative image of 1. *Needs:* `TauCeti.subsingleton_brauerGroup_of_finite`
 - The equivalence sends [ℝ] to the identity and [ℍ] to the generator; a map sending [ℍ] to the
   identity would not be injective.
 
+### 6.5 Prime support of the period and index
+
+For a finite-dimensional central division algebra D over an arbitrary field K, define its period
+as the order of `[D]` in `BrauerGroup K` and its index as `TauCeti.Algebra.deg K D`. Prove that the
+period divides the index and that they have exactly the same prime divisors. Equivalently, for
+every prime p, the p-primary component of `[D]` has a division representative whose degree is the
+p-primary part of `deg D`, and tensoring those representatives recovers D up to K-algebra
+equivalence.
+
+Deduce that a division algebra whose Brauer class has order dividing two has degree `2^m` and
+dimension `4^m`. Do not strengthen this to period equals index over an arbitrary field: that
+equality holds for local and global fields but fails in general. Likewise, an exponent-two class
+need not have degree two.
+
+*Needs:* §§4.1–4.3, 6.1–6.3; primary decomposition of finite-dimensional central simple algebras.
+Source: Brauer's prime-divisor theorem; [EG] Theorem 4.3(iii) uses precisely this consequence.
+
+**Checks.**
+
+- The real quaternion algebra has period and index two.
+- A biquaternion division algebra can have period two and index four: both have prime support
+  `{2}`, while period equals index fails.
+- A split matrix algebra has period and index one after passing to its division representative;
+  its matrix degree is not the index.
+
 ### Examples
 
 Br(ℝ) with its two classes and Br(𝔽_q) = 1 are the worked cases; ℂ and 𝔽₄ are the
@@ -698,8 +725,9 @@ non-central controls.
 
 ### Dependencies
 
-Mathlib and Tau Ceti only, with §4.1–4.3 for the tensor, degree, and opposite inputs; §6.2
-uses §6.1, and §6.3 uses §6.1–6.2.
+Mathlib and Tau Ceti only for §§6.1–6.4, with §4.1–4.3 for the tensor, degree, and opposite inputs;
+§6.2 uses §6.1, §6.3 uses §6.1–6.2, and §6.5 uses §§6.1–6.3 together with the stated primary
+decomposition target.
 
 ## Downstream consumers
 
@@ -728,6 +756,8 @@ uses §6.1, and §6.3 uses §6.1–6.2.
   fields and of ℝ).
 - FaltingsFinitenessAndIsogenyTheoremsPartII consumes Layers 2–3 and Layer 6, including the
   index.
+- FusionCategoriesOverArbitraryFields consumes §6.5 to turn a two-torsion endomorphism division
+  algebra into the fourth-power restriction on its weak Grothendieck-ring weight.
 - ReductiveGroups, Layer 1, uses representations and their endomorphism algebras; it supplies
   no prerequisites to the algebra theory here.
 
@@ -786,8 +816,9 @@ Cₐ(B) for every subalgebra B of A such that B ⊗ₖ Aᵒᵖ is simple, which 
 central simple A (§4.4, §5.2), and it proves Cₐ(Cₐ(B)) = B for such B (§5.3).
 
 The following parts of this roadmap's subject are already in the pinned libraries. They are
-consumed through the contracts below and laid out in Layers 0–4 and 6, which name the supplying
-declaration of each notion and contain no construction target:
+consumed through the contracts below and laid out in Layers 0–4 and §§6.1–6.4, which name the
+supplying declaration of each notion and contain no construction target. Section 6.5 is the
+remaining Brauer-arithmetic target:
 
 - Mathlib: simple and semisimple modules, Schur's division ring, occurrence of simple modules
   as minimal left ideals, Artin–Wedderburn existence, the Jacobson radical, density, and Maschke.
@@ -918,3 +949,5 @@ needed; the layer that consumes a declaration states them.
   Lemma 8.3, and Proposition 8.5 (tags 074Y, 0750, 0752), p. 7.
   The source uses right modules; the left-module tensor actions and conjugation orientation
   are specified above.
+- P. Etingof and S. Gelaki, *Descent and forms of tensor categories*, International Mathematics
+  Research Notices 2012, no. 9, 2063–2088; arXiv:1102.0657, Theorem 4.3(iii).
