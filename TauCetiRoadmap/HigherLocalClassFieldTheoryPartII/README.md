@@ -109,7 +109,8 @@ transition maps, and the colimit is a torsion abelian group with these `ℓ`-par
 
 - `k = 𝔽_q`, `q = p^f`: `H^1_p(𝔽_q) = 𝔽_q/(F − 1)𝔽_q ≅ ℤ/p` through `Tr_{𝔽_q/𝔽_p}`, and
   `H^2_p(𝔽_q) = 0`, since `𝔽_q ⊗_ℤ 𝔽_qˣ = 0`: the second factor has order prime to `p`.
-- `H^1_{p^i}(k) = W_i(k)/(F − 1)W_i(k)` for every `k` of characteristic `p`.
+- `H^1_{p^i}(k) = W_i(k)/(F − 1)W_i(k)` for every `k` of characteristic `p`, through
+  `[w] ↦ w` (`exists_katoHp_zero_equiv` in `Suggested.lean`).
 
 *Needs:* ProfiniteCohomology Layer 10; EtaleCohomologyFoundations §F.0.3;
 SchemeAndStackFoundations §2.15; Mathlib `WittVector`, `TruncatedWittVector`, `TensorProduct`.

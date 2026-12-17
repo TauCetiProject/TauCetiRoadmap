@@ -66,18 +66,14 @@ abbrev KatoHp : Type :=
   KatoPre p i r k ⧸ katoRel p i r k
 
 /-- README §0.1 Check: with no unit factors, Kato's presentation is the cokernel
-`W_i(k)/℘W_i(k)` of the truncated Artin–Schreier–Witt operator, through `w ↦ w`. Its
-identification with the continuous characters `G_k → ℤ/p^i` (README §0.3) is FunctionFieldArithmetic
-§3.1's. -/
-noncomputable def katoHpZeroEquiv :
-    KatoHp p i 0 k ≃+
-      TruncatedWittVector p i k ⧸ (TauCeti.truncatedArtinSchreierWitt p i k).range :=
-  sorry
-
-/-- The equivalence `katoHpZeroEquiv` sends the class of `w ⊗ 1` to the class of `w`. -/
-theorem katoHpZeroEquiv_mk (w : TruncatedWittVector p i k) :
-    katoHpZeroEquiv p i k (QuotientAddGroup.mk (katoTmul w Fin.elim0)) =
-      QuotientAddGroup.mk w :=
+`W_i(k)/℘W_i(k)` of the truncated Artin–Schreier–Witt operator, through `w ⊗ 1 ↦ w`; since the
+classes of `w ⊗ 1` generate, the equivalence is determined. Its identification with the
+continuous characters `G_k → ℤ/p^i` (README §0.3) is FunctionFieldArithmetic §3.1's. -/
+theorem exists_katoHp_zero_equiv :
+    ∃ e : KatoHp p i 0 k ≃+
+        TruncatedWittVector p i k ⧸ (TauCeti.truncatedArtinSchreierWitt p i k).range,
+      ∀ w : TruncatedWittVector p i k,
+        e (QuotientAddGroup.mk (katoTmul w Fin.elim0)) = QuotientAddGroup.mk w :=
   sorry
 
 /-- README §0.4: if `Ω¹_k` has dimension `d` over `k`, that is `[k : k^p] = p^d`, then
