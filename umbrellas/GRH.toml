@@ -61,11 +61,15 @@ sections = [
   "§A0.1",
   "§A0.2",
   "§A0.3",
+  "§A0.4",
   "§A1.1",
   "§A1.2",
   "§A1.3",
   "§A1.4",
   "§A1.5",
+  "§A1.6",
+  "§A1.7",
+  "§A1.9",
   "§A2.1",
   "§A2.2",
   "§A2.3",
@@ -205,6 +209,7 @@ sections = [
   "§R1.7",
   "§R1.8",
   "§R1.9",
+  "§R1.10",
 ]
 
 [[area]]
@@ -838,11 +843,13 @@ sections = [
   "§5.1",
   "§6.1",
   "§7.1",
+  "§7.2",
   "§8.1",
   "§9.1",
   "§10.1",
   "§11.1",
   "§11.2",
+  "§11.3",
   "§12.1",
   "§13.1",
   "§13.2",
@@ -967,6 +974,7 @@ sections = [
   "§2.2",
   "§2.3",
   "§2.4",
+  "§2.5",
   "§4.1",
   "§4.2",
   "§4.3",
@@ -976,6 +984,7 @@ sections = [
   "§5.3",
   "§5.4",
   "§5.5",
+  "§5.6",
 ]
 
 [[area]]
@@ -1262,6 +1271,8 @@ sections = [
   "§E1.8",
   "§E1.8.DMA.1",
   "§E1.9",
+  "§E3.1",
+  "§E3.2",
   "§E3.4",
   "§E2:towers.1",
   "§E5:abstract.1",
@@ -1275,6 +1286,7 @@ sections = [
   "§E2.7",
   "§E2.8",
   "§E2.9",
+  "§E2.10",
 ]
 
 [[area]]
@@ -2706,6 +2718,7 @@ sections = [
   "§9D.7",
   "§9D.8",
   "§9D.9",
+  "§9D.10",
   "Layer 9E",
   "§10A",
   "§10B",
@@ -2905,6 +2918,7 @@ sections = [
   "LieGroups §6.7",
   "LieGroups §6.8",
   "LieGroups §6.9",
+  "LieGroups §6.10",
   "LieGroups §7.1",
   "LieGroups §7.2",
   "LieGroups §7.3",
@@ -2932,6 +2946,7 @@ sections = [
   "LieHighestWeight §9.1",
   "LieHighestWeight §9.2",
   "LieHighestWeight §9.3",
+  "LieHighestWeight §9.4",
   "ModularInduction §0.1",
   "ModularInduction §0.2",
   "ModularInduction §0.3",
@@ -3011,6 +3026,8 @@ sections = [
   "SchurWeyl §7.7",
   "SchurWeyl §7.8",
   "SchurWeyl §7.9",
+  "SchurWeyl §7.10",
+  "SchurWeyl §7.11",
   "SchurWeyl §8.1",
   "SchurWeyl §8.2",
   "SchurWeyl §8.3",
