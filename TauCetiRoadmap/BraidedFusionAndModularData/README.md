@@ -306,6 +306,26 @@ Source: [EGNO] Definitions 8.19.1–8.19.2, Remark 8.19.4 and Lemma 8.19.5, equa
 **Check.** A natural ψ that is not monoidal need not have T=N. Normalization makes S̃ invariant without silently asserting a pivotal or spherical structure.
 
 
+### 4.4 Positive modular adjoint/commutator comparison
+
+Work over ℂ with a pseudounitary modular fusion category, using its canonical spherical structure d_X=FPdim(X)>0 and the actual unnormalized S-matrix. Prove |S_XY|≤d_Xd_Y and Re(d_Xd_Y−S_XY)≥0 with equality iff S_XY=d_Xd_Y. Use the finite-order twists of 4.1, ribbon balancing and positive fusion multiplicities; do not apply the equality argument to arbitrary spherical dimensions. Through §3.3's unital fusion characters prove that X centralizes every constituent of Y⊗Y* iff |S_XY|=d_Xd_Y. In the converse use the positive weighted real-part sum, with the actual fusion-character factor 1/d_X retained.
+
+For a fusion full K⊆C identify the full semisimple category of X satisfying |S_XY|=d_Xd_Y for every simple Y∈K with (K')^co and (K_ad)'. Construct equality of embedded subcategories, not merely an equality of numeric ranks. Use BasedRingsAndFusionGradings 3.4 for the commutator's closure and the simple-basis comparison; verify the actual double-braiding predicate and both directions of centralization. This refines 4.2's generic adjoint/commutator target under the source's explicit positive modular hypotheses.
+
+Source: [GN] Lemmas `inequality`, `lemma1` and Proposition `key step`, arXiv:math/0610726v1. The original source's dual-first-index S convention is transported to the native convention; the fusion-character identity is derived from §3.3, not an uncorrected printed Verlinde formula.
+*Needs:* §§0.1, 1.1–1.2, 3.3, 4.1–4.2; BasedRingsAndFusionGradings §3.4; PivotalSpherical §§6.3, 10.1; Mathlib complex norms, real parts and finite positive sums.
+
+### 4.5 Modular central series and nilpotent symmetric terms
+
+For the positive modular category of 4.4 define C^(0)=C, C^(n+1)=(C^(n))_ad, C_(0)=Vec and C_(n+1)=(C_(n))^co using the existing adjoint and the based-ring lower series. Prove (C^(n))'=C_(n) for every n by the explicit 4.4 identity and C'=Vec. Deduce C_ad=(C_pt)' by double centralization, and combine with the endpoint comparison to prove that a nilpotent category of class c has symmetric C^(n) whenever 2n≥c. For n≤c use C^(c−n)⊆C_(n); for n>c first prove C^(n)=Vec, avoiding natural-number subtraction outside its induction range.
+
+For a nilpotent braided fusion category over ℂ, derive integer FPdim from the successive finite universal gradings and their neutral adjoint components, terminating at Vec. Apply 4.2's weak-integrality/pseudounitarity theorem to supply the canonical positive structure when the category is modular; do not impose an unrelated prechosen spherical structure. Use the least endpoint for class, with Vec of class zero; no class is assigned to a nonnilpotent category by an unguarded least-number definition.
+
+Source: [GN] Theorem `low = centralizer up`, Corollaries `cor1`, `cor2`; Theorem `upp=low` and the nilpotent-pseudounitary argument cited in `long remark`, arXiv:math/0610726v1. EGNO §4.14 supplies the categorical nilpotence/universal-grading convention.
+*Needs:* §§0.1, 4.2, 4.4; BasedRingsAndFusionGradings §§3.1–3.2, 3.4; PivotalSpherical §6.3; Mathlib finite orders, natural induction and endpoint minima.
+
+**Checks.** Vec has class zero. A nontrivial pointed modular category has class one: C_ad=Vec and C_pt=C. For Rep(D(G)), the ordinary group-specific formulas and class comparison belong to FiniteGroupDoubleSubcategories, rather than being assumptions of the modular induction here.
+
 ## Checks
 
 - Symmetric `Rep(C₂)` has `τ+τ-=4` but dimension `2`; its S matrix
@@ -407,3 +427,5 @@ Theorem 8.16.1 and Proposition 8.20.12.
   for the pivot-free general characteristic-zero criterion.
 
 - Vafa, *Toward classification of conformal theories*, Physics Letters B 206 (1988).
+
+- [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, arXiv:math/0610726v1, §§4 and 6.3. Original TeX labels above identify the commutator, endpoint and positive modular comparison proofs.

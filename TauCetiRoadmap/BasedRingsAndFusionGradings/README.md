@@ -105,6 +105,17 @@ Source: EGNO Proposition 3.5.7 and Corollary 3.5.8. The additional comparisons a
 
 **Check.** The matrix-unit based ring M₂(ℤ) has no unital character to ℝ and is excluded from scalar-dimension targets. The Ising ring has dimensions 1,1,√2, total dimension 4 and square-class group C₂. Fibonacci does not meet the total-integrality hypothesis.
 
+### 3.4 Commutator closure and upper/lower nilpotence
+
+For a commutative fusion ring R and a based subring S, prove that the basis elements b with bb*∈S already span a based subring: for a basis constituent c of ab, cc* is supported in (aa*)(bb*), using nonnegative coefficients and dual reciprocity. Thus this span equals S^co of §3.2; prove unit, dual and multiplication closure, monotonicity and (S^co)_ad⊆S⊆(S_ad)^co. Keep the single unit basis hypothesis explicit; this target does not assert a scalar nilpotence convention for arbitrary multifusion rings.
+
+Define R_(0)=ℤ𝟙 and R_(n+1)=(R_(n))^co, and prove the series is increasing, R_(1)=R_pt and R^(n)=ℤ𝟙 iff R_(n)=R. At an endpoint of length c prove R^(j)⊆R_(c−j) for 0≤j≤c by the two adjoint/commutator inclusions, without a modular or positivity assumption. Transfer the construction through the actual simple basis to fusion categories with commutative Grothendieck ring, in particular braided fusion categories. The categorical lower series begins at Vec and its first term is the maximal pointed subcategory; it is not the group upper central series with the same name.
+
+Source: [GN] Definitions `com`, `comfus`, `lower central series`, `low central series`; Lemma `coad in adco`; Theorem `upp=low` and their proofs, arXiv:math/0610726v1. EGNO Definition 3.6.9 supplies the existing commutator convention.
+*Needs:* §§0.1–0.2, 3.2; Mathlib finite basis support, nonnegative integer coefficients and induction.
+
+**Checks.** For ℤ[A] with finite abelian A, R_ad=ℤ𝟙 and R_(1)=R. The Fibonacci ring x²=1+x has R_ad=R and R_(n)=ℤ𝟙 for every n, so neither series reaches the nilpotent endpoint. The trivial fusion ring has class zero.
+
 ## Layer 4: complex characters
 
 ### 4.1 Positive trace and semisimplicity
@@ -154,3 +165,5 @@ Use `Module.Basis`, `Matrix`, `TensorProduct`, `RingHom` and finite free ℤ-mod
 - Gelaki and Nikshych, Nilpotent fusion categories, Advances in Mathematics 217 (2008).
 - Ostrik, On formal codegrees of fusion categories, Mathematical Research Letters 16 (2009).
 - Etingof, Nikshych and Ostrik, On fusion categories, Annals of Mathematics 162 (2005).
+
+- [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, arXiv:math/0610726v1, §§4 and 6.3. Original TeX labels above identify the commutator, endpoint and positive modular comparison proofs.
