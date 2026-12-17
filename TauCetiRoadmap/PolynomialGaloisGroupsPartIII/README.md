@@ -1458,7 +1458,9 @@ same base; neither part uses the other.
   does not use the Galois group, and the theorem of Abel and Ruffini; 6.3 owns the fixed field of
   `Sₙ` on `F(t₁, …, tₙ)` and the degree `n!`, which 5.59 does not state.
 - Multiquadratic extensions `K(√d₁, …, √dₙ)` with radicands in the base field, their degree `2ⁿ`
-  under square-class independence and their Galois group are the [Multiquadratic] roadmap.
+  under square-class independence and their Galois group are the [Multiquadratic] roadmap; the
+  Checks of 5.4 and 5.5 at `n = 2` (`ℚ(√2, √3)`, of degree `4` with group `V₄`) agree with its
+  Layer 0.
 - The Galois group over a finite field of a polynomial, of order the least common multiple of
   the degrees of its distinct irreducible factors, is [PolynomialsOverFiniteFields] 6.1, whose
   Scope leaves the density of factorization patterns modulo primes to 7.2 here.
@@ -1770,6 +1772,8 @@ it is implemented by the Tau Ceti declarations listed above.
 
 ### Named, not used
 
+- [Multiquadratic] Layer 0: multiquadratic fields with radicands in the base field, named in
+  *Scope*.
 - [Reflection invariant theory] 2.4 uses the Galois correspondence of `Sym M` over `Sym(M)^G` from
   `TauCeti/RepresentationTheory/SymmetricAlgebra/Galois.lean`, and the Examples of its Layer 2 state
   the invariants of the permutation representation of `Sₙ`
