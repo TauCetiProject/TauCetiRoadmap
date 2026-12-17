@@ -17,20 +17,24 @@
 
 Prove `hyperbolaSpace a τ ^ 2 - hyperbolaTime a τ ^ 2 = 1 / a ^ 2` and `deriv (deriv (hyperbolaSpace a)) τ ^ 2 - deriv (deriv (hyperbolaTime a)) τ ^ 2 = a ^ 2` (for all `a : ℝ`), and `deriv (hyperbolaTime a) τ ^ 2 - deriv (hyperbolaSpace a) τ ^ 2 = 1` for `a ≠ 0`.
 *Source:* `Real.cosh_sq`, `Real.hasDerivAt_sinh`, `Real.hasDerivAt_cosh` in `Mathlib`.
+*Needs:* Mathlib `Real.cosh_sq`, `Real.hasDerivAt_sinh`, `Real.hasDerivAt_cosh`.
 
 ### 1.2 Complex periods (`hyperbolaC_antiperiodic_pi`, `hyperbolaC_periodic_two_pi`, `hyperbolaSpaceC_period_ge`)
 
 For `a ≠ 0`, prove that `hyperbolaTimeC a` and `hyperbolaSpaceC a` are antiperiodic with antiperiod `(Real.pi / a : ℝ) * Complex.I` and periodic with period `(2 * Real.pi / a : ℝ) * Complex.I`. For `0 < a` and `0 < β`, prove `2 * Real.pi / a ≤ β` for any imaginary period `β * Complex.I` of `hyperbolaSpaceC a`.
 *Source:* `Complex.sinh_antiperiodic`, `Complex.cosh_antiperiodic`, `Complex.sinh_periodic`, `Complex.cosh_periodic` in `Mathlib`.
+*Needs:* Mathlib `Complex.sinh_antiperiodic`, `Complex.cosh_antiperiodic`, `Complex.sinh_periodic`, `Complex.cosh_periodic`.
 
 ### 1.3 The inverse period (`periodInverse_mul_period`, `periodInverse_pos`)
 
 Prove `periodInverse a * (2 * Real.pi / a) = 1` for `a ≠ 0` and `0 < periodInverse a` for `0 < a`.
+*Needs:* Mathlib `Real.pi_pos`.
 
 ### 1.4 Reversal of the strip (`stripReverse`)
 
 For any `β > 0` and any complex function `F` continuous on `{ z : ℂ | 0 ≤ z.im ∧ z.im ≤ β }` and holomorphic on `{ z : ℂ | 0 < z.im ∧ z.im < β }` satisfying `F s = g s` and `F (s + β * I) = h s` for `s : ℝ`, prove that `G z := F (-z)` is continuous on `{ z : ℂ | -β ≤ z.im ∧ z.im ≤ 0 }` and holomorphic on `{ z : ℂ | -β < z.im ∧ z.im < 0 }` with `G s = g (-s)` and `G (s - β * I) = h (-s)`.
 *Source:* Composition of `F` with `Neg` in `Mathlib` (`ContinuousOn.comp`, `DifferentiableOn.comp`).
+*Needs:* Mathlib `ContinuousOn.comp`, `DifferentiableOn.comp`.
 
 ## Layer 2: The ramp integral and its balance equation
 
@@ -38,6 +42,7 @@ For any `β > 0` and any complex function `F` continuous on `{ z : ℂ | 0 ≤ z
 
 Prove `rampIntegral c A l₀ = c * A * l₀ ^ 2 / 2`.
 *Proof sketch:* `intervalIntegral.integral_const_mul` and `integral_id`.
+*Needs:* Mathlib `intervalIntegral.integral_const_mul`, `integral_id`.
 
 ### 2.2 The balance equation (`rampBalance_iff`)
 
