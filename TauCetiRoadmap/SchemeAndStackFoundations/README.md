@@ -7823,14 +7823,21 @@ scheme-theoretic closure of that preimage. In the same way (ii) gives §4.12's m
 
 One proof route is as follows. (ii) is the module flattening theorem in the precise form of Stacks
 0815. (i) reduces to (ii) as in the proof of Stacks 081R. Cover `X` by finitely many affine opens `W`.
-Each `W` has an `S`-immersion into `𝔸^n_S`, closed in a quasi-compact open `V ⊆ 𝔸^n_S`, and `V` is of
+Each `W` has an `S`-immersion into `𝔸^n_S` (Stacks, Lemma 29.40.2 (04II)), closed in a quasi-compact
+open `V ⊆ 𝔸^n_S`, and `V` is of
 finite presentation over `S`; apply (ii) to the pushforward of `O_W` to `V`, which is of finite type
 and, over `U`, flat and of finite presentation, because `W_U → U` is flat and locally of finite
 presentation. The blow-up along the product of the finitely many centre ideals so obtained is
 `U`-admissible, dominates each of them and flattens every `W`, since along a further blow-up the strict
 transform of a piece that is already flat is its base change; the strict transform of `X` is then flat
 and locally of finite presentation over `S'`, and of finite presentation because `f` is quasi-compact
-and quasi-separated. No finite presentation of `f` itself is needed in (i), only over `U`. Generic
+and quasi-separated. These steps use three properties of *blowupStrictTransformModule*: the blow-up in
+`J_1 J_2` is the blow-up in `J_1` followed by the blow-up in the pullback of `J_2` (Stacks, Lemma
+31.33.12 (080A)), and the strict transform along it is the strict transform of the strict transform
+(Lemma 31.34.6 (080I)); the strict transform of an `F` flat over `S` at the points over the centre is
+its pullback (Lemma 31.34.3 (080F)); and for an affine morphism `g` of `S`-schemes the strict
+transform of `g_* F` is the pushforward of the strict transform of `F` (Lemma 31.34.4 (080G)).
+No finite presentation of `f` itself is needed in (i), only over `U`. Generic
 flatness (§4.12; Stacks, Proposition 29.28.1 (052A)) gives a dense open over which `f` is flat when
 `S` is integral; over a Noetherian `S` such an open is a `U` as above.
 
