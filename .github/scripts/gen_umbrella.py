@@ -1322,12 +1322,18 @@ class Roadmap:
         """The unit defined at `line`: the structural one, or a unit found through a citation,
         whose text ends at the next heading of its level (for a heading), the next heading or
         bold label (for a bold label), the next numbered item (for an item of a numbered list),
-        or the end of its paragraph."""
+        or the end of its paragraph. A line that names an id of its own (`unit_name`) has the span of that
+        id's definition, whichever id reached it first: `1. **aux.** ...` is item 1, whether `§1.1.1` or
+        `§aux` is read first."""
         units = self.units()
         if line in units:
             return units[line]
         if line in self.extra:
             return self.extra[line]
+        name = self.unit_name(Unit(self, line, 8, None, "section", line, False, ""))[0]
+        d = self.readme.find_definition(name[1], name[0] == "layer") if name else None
+        if d is not None and d[0] == line:
+            how = d[3]
         rd = self.readme
         lines = rd.lines
         self.row(line)

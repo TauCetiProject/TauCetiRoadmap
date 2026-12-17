@@ -526,9 +526,10 @@ def defining_ids(rm: Roadmap, named=frozenset()) -> dict[int, list[tuple[str, bo
 
 def span_at(rm: Roadmap, line: int, how: str) -> Unit:
     """The unit at `line` with the span that `how` (how an id's definition was found) gives it
-    (`Roadmap.unit_at`), whatever span a citation read earlier gave the line: `unit_at` keeps the first span it
-    gives a line, so that a line that two ids reach (`1. **aux.** ...`, as `§1.1.1` and as `§aux`) has the span
-    of the one read first. The roadmap's spans are left as they were."""
+    (`Roadmap.unit_at`), whatever span a citation read earlier gave the line; the roadmap's spans are left as
+    they were. A line that names an id of its own has that id's span however it is reached (`1. **aux.** ...`,
+    as `§1.1.1` and as `§aux`, is item 1); `unit_at` gives a line that names none the span of the id read
+    first, and this the span of the id `how` is for."""
     first = rm.extra.pop(line, None)
     try:
         return rm.unit_at(line, how)

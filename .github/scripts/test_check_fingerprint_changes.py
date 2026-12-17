@@ -742,9 +742,9 @@ class CheckFingerprintChangesTest(unittest.TestCase):
                     self.assertEqual(self.run_check()[0], 0)
 
     def test_citation_order(self) -> None:
-        # `1. **aux.** ...` is `Alpha.1.1.1`, which `§1.1.1` and `§aux` both reach. The check gives it the span of its
-        # own name, item 1, whichever README is read first; the generator gives it the span of the id it reads first
-        # (the bold label's runs to the end of the list), which is left to a change of the generator
+        # `1. **aux.** ...` is `Alpha.1.1.1`, which `§1.1.1` and `§aux` both reach. The check and the lists give it
+        # the span of its own name, item 1, whichever README is read first (`Roadmap.unit_at`): the bold label's
+        # would run to the end of the list
         text = ("# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n"
                 "1. **aux.** Prove the bound over a field.\n2. Prove the converse.\n")
         transitions = set()
@@ -761,16 +761,58 @@ class CheckFingerprintChangesTest(unittest.TestCase):
                 asked = {k: (n, a, b) for n, k, a, b in self.asked(output)}
                 self.assertEqual(sorted(asked), ["Alpha.1.1", "Alpha.1.1.1"])
                 transitions.add(asked["Alpha.1.1.1"])
-                self.assertEqual(self.published('roadmap = "Alpha"\nsections = ["1.1.1"]', "Alpha.1.1.1"),
-                                 (7, asked["Alpha.1.1.1"][2]))
-                cited_aux = "Beta" if first == "aux" else "Gamma"
-                self.assertNotEqual(self.published(f'roadmap = "{cited_aux}"', "Alpha.1.1.1"),
-                                    (7, asked["Alpha.1.1.1"][2]))
+                for root in ('roadmap = "Alpha"\nsections = ["1.1.1"]', 'roadmap = "Alpha"\nsections = ["aux"]',
+                             'roadmap = "Beta"', 'roadmap = "Gamma"'):
+                    self.assertEqual(self.published(root, "Alpha.1.1.1"), (7, asked["Alpha.1.1.1"][2]), root)
                 tree = cf.gg.GoalTree(self.root)
                 rm = tree.roadmap("Alpha")
                 [(u, _title, _ids)] = cf.gg.assignable_titles(rm, cf.gg.named_ids(tree, [rm])[rm])["1.1.1"].values()
                 self.assertEqual((u.line, u.end), (7, 7))
         self.assertEqual(len(transitions), 1, transitions)
+
+    def carried(self, key: str) -> dict[str, tuple[int, int, str]]:
+        """goal -> (line, end, fp) of the item `key` in each goal's list, every goal file read on one tree in file
+        order, as the generator reads them (`gen_goals.assess`), so that the id read first reaches a line first."""
+        tree = cf.gg.GoalTree(self.root)
+        goals, problems, _withdrawn, _own = cf.gg.assess(self.root, tree, frozenset())
+        self.assertEqual(problems, [])
+        return {g.stem: (u.line, u.end, tree.fingerprint(u)[:cf.gg.FP_SHOWN])
+                for g in goals for u in g.closure.units if g.closure.slug[u] == key}
+
+    def test_span_of_own_name(self) -> None:
+        # a line that two ids reach has the span of its own name in the lists, as in the check, whichever id a list
+        # reads first and whether one id or two name it. `1. **aux.** ...` is item 1 of §1.1, `Alpha.1.1.1`, which a
+        # root or a citation `1.1.1` or `aux` reaches; the label's span would run to the end of the list. The item
+        # `1. ...` of two paragraphs is named by `1` as a paragraph, whose span ends at the blank line; its own name
+        # `1.1.1` is the item up to the next number
+        labelled = ("# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n"
+                    "1. **aux.** Prove the bound over a field.\n2. Prove the converse.\n")
+        paragraphs = ("# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n"
+                      "1. Prove the bound over a field.\n\n   It holds at every prime.\n\n2. Prove the converse.\n")
+        rows = ((labelled, 7, {"Named": "1.1.1"}), (labelled, 7, {"Named": "aux"}), (labelled, 7, {"Beta": "aux"}),
+                (labelled, 7, {"Beta": "1.1.1", "Gamma": "aux"}), (labelled, 7, {"Beta": "aux", "Gamma": "1.1.1"}),
+                (paragraphs, 10, {"Named": "1"}), (paragraphs, 10, {"Beta": "1"}))
+        for text, end, names in rows:
+            with self.subTest(end=end, names=names):
+                self.setUp()
+                self.write("Alpha", text)
+                for goal, ident in names.items():
+                    if goal == "Named":
+                        self.goal(goal, f'roadmap = "Alpha"\nsections = ["{ident}"]')
+                    else:
+                        self.write(goal, cites(ident, goal.lower()))
+                        self.goal(goal, f'roadmap = "{goal}"')
+                self.commit()
+                before = self.carried("Alpha.1.1.1")
+                self.write("Alpha", text.replace(*EDIT))
+                after = self.carried("Alpha.1.1.1")
+                code, output = self.run_check()
+                self.assertEqual(code, 1, output)
+                [asked] = [(n, a, b) for n, k, a, b in self.asked(output) if k == "Alpha.1.1.1"]
+                self.assertEqual(sorted(after), sorted(names))
+                for goal in names:
+                    self.assertEqual((before[goal][:2], after[goal][:2]), ((7, end), (7, end)))
+                    self.assertEqual((7, before[goal][2], after[goal][2]), asked)
 
     def test_not_a_goal(self) -> None:
         self.record("")
