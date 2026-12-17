@@ -47,8 +47,8 @@ theorem ext (P Q : FactorProfile) (h : P.factors = Q.factors) : P = Q := by
     | mk qLength qFactors qCard =>
       dsimp at h
       subst qFactors
-      have hLength : pLength = qLength := pCard.symm.trans qCard
-      subst qLength
+      cases pCard
+      cases qCard
       rfl
 
 /-- The native factor profile of a finite group's composition series. -/
