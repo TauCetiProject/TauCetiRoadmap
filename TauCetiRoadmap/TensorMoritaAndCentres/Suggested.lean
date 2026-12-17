@@ -1,4 +1,5 @@
 import Mathlib.CategoryTheory.Monoidal.Action.End
+import Mathlib.Algebra.Category.FGModuleCat.Basic
 
 /-!
 # Tensor Morita and centres
@@ -73,5 +74,12 @@ abbrev actionThroughTensorFunctor {C D : Type u} [Category.{v} C]
     (F : C ⥤ D) [F.Monoidal] : MonoidalCategory.MonoidalLeftAction C D :=
   MonoidalCategory.MonoidalLeftAction.actionOfMonoidalFunctorToEndofunctorMop
     (F ⋙ tensoringLeftSource D)
+
+/-- EGNO 7.4.13: finite-dimensional vectors act on all vector spaces.
+The target has no finite-dimensionality condition; the native inclusion
+is monoidal, and the action/coherence use the preceding native alias. -/
+noncomputable abbrev finiteVectorAction (k : Type u) [Field k] :
+    MonoidalCategory.MonoidalLeftAction (FGModuleCat.{u} k) (ModuleCat.{u} k) :=
+  actionThroughTensorFunctor (ModuleCat.isFG.{u} k).ι
 
 end TauCetiRoadmap.TensorMoritaAndCentres

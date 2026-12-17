@@ -106,6 +106,13 @@ the native inverse action construction. Record the explicit action
 `(ε_F⁻¹ ⊗ id_Y)` followed by `λ_Y`. This is the regular-action
 restriction in EGNO Examples 7.4.1/7.4.7 and Exercise 7.4.8; its general
 carrier and coherence are already native and need no finiteness hypothesis.
+Specialize to the native monoidal inclusion `FGModuleCat k → ModuleCat k`
+to obtain the finite-dimensional-vector action on all vector spaces of
+EGNO Example 7.4.13. Use `ModuleCat.isFG` and the native full monoidal
+subcategory inclusion; only the acting vector space is finite-dimensional.
+The target category contains arbitrary-dimensional vector spaces and is
+not declared a finite category. Its tensor and unit/associator maps are
+the native module tensor and canonical vector-space comparisons.
 Compare the right-module version
 of §0.2 with this left-module version, including both opposite algebra
 and tensor-order transports. The equivalence of module categories and
