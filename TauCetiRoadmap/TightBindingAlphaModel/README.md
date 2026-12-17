@@ -24,6 +24,7 @@
 
 Sanity checks on the large-diameter spherical geometry definitions: prove `Tendsto sphereNormalCurvature atTop (𝓝 0)`, `Tendsto sphereGaussianCurvature atTop (𝓝 0)`, and `Tendsto (fun n => sphereChordStep n a) atTop (𝓝 a)`.
 *Source:* Elementary differential/Euclidean geometry over `Mathlib` (`tendsto_const_div_atTop_nhds_zero_nat`, `Real.hasDerivAt_sin`).
+*Needs:* Mathlib `tendsto_const_div_atTop_nhds_zero_nat`, `Real.hasDerivAt_sin`.
 
 ## Layer 3: Attenuation and attenuated rank-one matrices
 
@@ -31,6 +32,7 @@ Sanity checks on the large-diameter spherical geometry definitions: prove `Tends
 
 Sanity check: for `0 ≤ κ`, prove `0 < attenuation κ ∧ attenuation κ ≤ 1`.
 *Source:* Elementary real analysis over `Mathlib`.
+*Needs:* Mathlib `one_div_pos`, `div_le_one`.
 
 ### 3.2 Positive semidefiniteness of the attenuated rank-one matrix (`posSemidef_attenuatedRankOne`)
 
