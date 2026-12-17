@@ -244,7 +244,7 @@ indexed by the right cosets of `S`, and, through `Sg ↦ g⁻¹S`, the free left
 with value `a` corrected by the right-coset factor of `g`, and `x : G` moves the value at a coset
 `q` to the coset `x q`, corrected by an element of `S`. The two carriers are not definitionally
 equal.
-*In Tau Ceti:* `TauCeti.Rep.finiteDimensional_ind`, `TauCeti.Rep.finrank_ind`, `TauCeti.Rep.indSubtypeEquivPi`, `Rep.indLeftCosetCoinvariantEquiv`, `Rep.indLeftCosetCoinvariantEquiv_mk`, `Rep.indLeftCosetCoinvariantEquiv_ρ_apply`, `TauCeti.indFDRep`, `TauCeti.indFDRepFunctor`, `TauCeti.indFDRepForgetEquiv`, `TauCeti.indFDRepForgetIso`, `TauCeti.indFDRepForgetNatIso`, `TauCeti.finrank_indFDRep`.
+*In Tau Ceti:* `TauCeti.Rep.finiteDimensional_ind`, `Representation.finrank_indV`, `Representation.indVEquivPi`, `Rep.indLeftCosetCoinvariantEquiv`, `Rep.indLeftCosetCoinvariantEquiv_mk`, `Rep.indLeftCosetCoinvariantEquiv_ρ_apply`, `TauCeti.indFDRep`, `TauCeti.indFDRepFunctor`, `TauCeti.indFDRepForgetEquiv`, `TauCeti.indFDRepForgetIso`, `TauCeti.indFDRepForgetNatIso`, `TauCeti.finrank_indFDRep`.
 
 **The induced-character formula.** For a field `k`, `S` of finite index, `A : FDRep k S` and
 `g : G`, the induced character is the sum over the chosen representatives `t` of the left cosets
@@ -949,7 +949,7 @@ representations are linearly independent, so that they form a basis of the latti
 character map identifies the representation ring with it (over `ℂ`: Serre, Part II, §9–10). For
 an algebraically closed field these are Tau Ceti's
 `TauCeti.virtualCharacters_eq_closure_irreducibleCharacters` and
-`TauCeti.ClassFunction.linearIndependent_character_fdRep`; the target removes algebraic closure.
+`TauCeti.ClassFunction.linearIndependent_ofFDRep`; the target removes algebraic closure.
 *Route.* By Maschke's theorem every character is a natural-number combination of irreducible
 characters; the characters of pairwise non-isomorphic simple representations are orthogonal for
 the pairing (`TauCeti.ClassFunction.characterPairing_ofFDRep_eq_zero`), with
@@ -1607,7 +1607,7 @@ consume the following.
   (`RingTheory/SimpleModule/Isotypic.lean`, `RingTheory/Semisimple/Multiplicity.lean`).
 - *Layer 6* (`RepresentationTheory/CharacterTable/`, `RepresentationTheory/RepresentationRing/`):
   `TauCeti.irreducibleCharacters`, `TauCeti.irreducibleCharacters_subset_range` and
-  `TauCeti.ClassFunction.linearIndependent_character_fdRep` (algebraically closed, invertible
+  `TauCeti.ClassFunction.linearIndependent_ofFDRep` (algebraically closed, invertible
   `|G|`); for §6.2, `FDRep.character_sub_finrank_mem_indLinearCharacterDiffSpanInt`,
   `TauCeti.ClassFunction.indLinearCharacterDiffSpanInt` and
   `Subgroup.indClassFun_mem_indLinearCharacterDiffSpanInt`
