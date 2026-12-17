@@ -110,7 +110,7 @@ Source: Z `thm4.4`, `coro4.2` and following reduced-data quotient theorem; ident
 
 Assume 1.4's factorizability, 2.3's ribbon pivot and 3.2's Γ=⟨cᵢ⟩ endpoint. By 2.2 identify every topologizing tensor full subcategory with either Vec or Rep_fd(U). Prove Rep_fd(U) is prime: a nontrivial factor decomposition supplies a proper nontrivial actual tensor inclusion, contradicting that correspondence. Record its dimension through the finite Hopf fibre functor and its inverse-braiding version. The conclusion concerns nondegenerate ribbon finite categories and does not need fusion or a simple-object S-matrix.
 Source: Z `coro4.2` and H-family prime passage; generic definition and factor embeddings from BraidedFusionAndModularData.
-*Needs:* §§1.4, 2.2–2.3, 3.2; HopfCentralQuotients §0.3; BraidedFusionAndModularData §§4.1, 4.6–4.7; FiniteTensorAndExactModuleCategories §§1.1, 2.1.
+*Needs:* §§1.4, 2.2–2.3, 3.2; HopfCentralQuotients §0.3; BraidedFusionAndModularData §§5.1, 5.6–5.7; FiniteTensorAndExactModuleCategories §§1.1, 2.1.
 
 ## Layer 4: the full H(ω,n) construction
 
@@ -172,7 +172,7 @@ Sections 4.2 and 5.4 supply Hopf convolution twists, Yetter–Drinfeld modules a
 
 ### From BraidedFusionAndModularData and FiniteTensorAndExactModuleCategories
 
-The former's 4.1, 4.6–4.7 supply finite topologizing tensor subcategories and nondegenerate ribbon factor inclusions. The latter's 1.1 and 2.1 supply finite models and FP dimension/Deligne products. No fusion hypothesis is imported into the prime theorem here.
+The former's 5.1, 5.6–5.7 supply finite topologizing tensor subcategories and nondegenerate ribbon factor inclusions. The latter's 1.1 and 2.1 supply finite models and FP dimension/Deligne products. No fusion hypothesis is imported into the prime theorem here.
 
 ### From Mathlib and Tau Ceti
 
