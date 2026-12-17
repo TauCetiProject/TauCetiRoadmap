@@ -49,4 +49,6 @@ theorem compatibleAction_conjugation (φ : G →* (H ≃ₐ[k] H))
     π (φ g h) = ρ g * π h * ρ g⁻¹ := by
   sorry
 
+end
+
 end TauCetiRoadmap.TensorGroupActionsAndEquivariantization
