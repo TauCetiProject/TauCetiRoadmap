@@ -114,4 +114,6 @@ theorem monodromy (h2 : (2 : k) ≠ 0) (c : H) (x : Fin n → H)
 
 end TensorAlgebra
 
+end
+
 end TauCetiRoadmap.ExteriorBosonizationTensorCategories
