@@ -35,6 +35,8 @@ small-universe API to independent arbitrary universes. A
 tensor-invertibility witness consists of Y and isomorphisms X⊗Y≅𝟙 and
 Y⊗X≅𝟙; it is not an equality of objects. A Gr-category is this property on
 a monoidal groupoid, not a replacement category structure.
+`IsGrCategory` states this tensor-invertibility property on the native
+monoidal groupoid, with actual inverse-object isomorphisms.
 
 Write G multiplicatively, A additively, and use a left G-action on A by
 automorphisms. Associators point (X⊗Y)⊗Z→X⊗(Y⊗Z). Cocycle models use
@@ -62,7 +64,11 @@ its tensor-invertible objects and isomorphisms, and construct its Gr-category
 structure. EGNO Definitions 2.11.1 and 2.11.4 state these notions for
 rigid categories through evaluation and coevaluation. Prove agreement
 with the two-sided-inverse definition here through the exact-pairing
-and triangle comparison above (Proposition 2.11.3); printed pages 43–44.
+and triangle comparison above. Proposition 2.11.3 supplies closure under
+tensor and duals, and its proof supplies the evaluation-to-two-sided-inverse
+direction. The converse, constructing an exact pairing from two-sided
+inverse isomorphisms, is a target here, not attributed to that proposition;
+printed pages 43–44.
 
 *Needs:* Mathlib monoidal categories, groupoids, full subcategories and
 `ExactPairing`.
@@ -138,6 +144,10 @@ monoidally isomorphic to a unit-normalized one, so normalization loses no
 equivalence classes. Prove identity/composition formulas,
 the equivalence criterion (f and φ are isomorphisms), and invariance of
 the equivalence class under coboundary change of α.
+For arbitrary Gr-categories, `isEquivalence_of_bijective` states that a
+strong monoidal functor bijective on object classes and on endomorphisms
+of the unit is an equivalence. Prove the intrinsic criterion through the
+Hom torsors under Aut(𝟙), and compare it with the model criterion above.
 
 *Needs:* §1.1; Mathlib strong monoidal functors and monoidal natural
 transformations.
@@ -175,13 +185,24 @@ this class. General strictification alone does not contradict this test.
 
 Use the datum `M : TauCeti.CrossedModule H G`, with boundary
 ∂:H→G and action `M.act`, satisfying ∂(g·h)=g∂(h)g⁻¹ and
-∂(h)·h′=hh′h⁻¹. Equip the existing `M.QuotientCategory` with tensor,
+∂(h)·h′=hh′h⁻¹. Equip the native `M.QuotientCategory` with tensor,
 using `QuotientCategory.objEquiv`, `homEquiv`, `homMk` and `label`.
 In these coordinates the objects are g∈G and arrows (h,g):g→∂(h)g.
-The existing `label_comp` gives (k,∂(h)g)∘(h,g)=(kh,g); define tensor
+The native `label_comp` gives (k,∂(h)g)∘(h,g)=(kh,g); define tensor
 by (h,g)⊗(k,g′)=(h(g·k),gg′). Prove interchange from Peiffer, give
 strict associativity/unit transports and inverse objects, and establish the
 Gr-category structure on this same underlying groupoid.
+`exists_monoidal` fixes the unit coordinate 1 and requires the associator
+and both unitors to have label 1, in addition to the object/arrow tensor
+formulas. Merely constraining the latter two would admit a different H³
+class and would not specify this strict crossed-module construction.
+
+For abelian H,G and trivial action, compare with the additive two-term
+complex d:A→B after converting the groups by Multiplicative. Tau Ceti's
+`AddMonoidHom.QuotientGroupoid` already has addition of object coordinates
+and arrow labels, zero-labelled associator/unitors, a symmetric structure
+and a PicardGroupoid instance. Construct the coordinate equivalence and
+its monoidal comparison; reuse that abelian model and its component map.
 
 Reuse `isomorphismClassesEquiv` and `autMulEquiv` for the
 component/cokernel and automorphism/kernel identifications. Extend them
@@ -195,15 +216,22 @@ category APIs listed below; Mathlib semidirect products.
 
 **Checks.** ∂=id with conjugation gives one component and zero unit
 automorphisms; H=1 gives the discrete group G; G=1 requires H abelian and
-gives its one-object categorical group. The identity map on S₃ with trivial
+gives its one-object categorical group. For trivial boundary and action
+on H=G=C₂, using additive coordinates 0,1, the cocycle α(g,h,k)=ghk has the same object/arrow tensor
+formulas but a nonidentity associator at (1,1,1); it is excluded by the
+coherence-label conditions. The identity map on S₃ with trivial
 action fails Peiffer and is excluded.
 
 ### 2.2 Group objects in groupoids and the extracted class
 
-Construct the Brown–Spencer comparison between crossed modules and
-group objects in Mathlib's cartesian monoidal `Cat` whose underlying
-category is a groupoid. Give their full subcategory and group-object
-homomorphisms; no cartesian structure on `Grpd` is presumed. Compare
+Construct `brownSpencer`, the equivalence between `TauCeti.CrossedModuleCat`
+and `Grp Cat` using Mathlib's cartesian monoidal Cat. First prove
+`groupObject_isGroupoid`: every internal group in Cat has an underlying
+groupoid, so no restricted full subcategory is needed. For an arrow f:x→y,
+the arrow-group product id_x·f⁻¹·id_y has source y and target x; interchange
+makes it the categorical inverse. Distinguish the arrow-group inverse
+f⁻¹ from the categorical inverse being constructed. Use native
+crossed-module Hom maps and group-object homomorphisms. Compare
 the internal group maps with the object and arrow groups, and prove
 source, target, identity and composition are compatible homomorphisms.
 In the reverse construction take G to be the
@@ -227,7 +255,7 @@ quotient groups, groupoids, cartesian monoidal `Cat` and group objects.
 This roadmap owns ordinary Gr-category invariants, cocycle models and
 equivalence classification, and monoidal crossed-module comparisons.
 The Tau Ceti library keeps the crossed-module datum and underlying quotient
-groupoid; SchemeAndStackFoundations §1.24 is its related existing roadmap. FusionExtensionsAndBrauerPicard keeps its bimodule
+groupoid; SchemeAndStackFoundations §1.24 records related scope. FusionExtensionsAndBrauerPicard keeps its bimodule
 categorical 2-groups and O₃/O₄ extension obstructions. Braided/Picard
 groupoid classification, topological realizations and Picard stacks are
 outside this scope. General strictification belongs to DiagrammaticCoherence.
@@ -248,6 +276,10 @@ semidirect products and `groupCohomology`. `Skeleton C`,
 monoid and its functoriality; cartesian monoidal `Cat` supplies internal
 group objects. The group inverse without braiding, invariant action and
 skeletal classification are constructed here.
+`Mathlib/CategoryTheory/Monoidal/Cartesian/Cat.lean` supplies cartesian
+monoidal Cat; `Mathlib/CategoryTheory/Monoidal/Grp.lean` supplies
+`CategoryTheory.Grp`, its morphisms and Category instance. The Brown–Spencer
+signature uses these actual bundled categories.
 
 ### From CohomologyOfGroups
 
@@ -277,7 +309,7 @@ the geometric diagram layers.
 
 At the dependency pin
 [`f98bd9c3c208db35fc8f57a4d28b8c152fb83008`](https://github.com/TauCetiProject/TauCeti/tree/f98bd9c3c208db35fc8f57a4d28b8c152fb83008),
-use these existing modules directly:
+use these native modules directly:
 
 - [`TauCeti/Algebra/Group/CrossedModule/Basic.lean`](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Algebra/Group/CrossedModule/Basic.lean):
   `TauCeti.CrossedModule`, `ker_le_center`, `act_mem_ker`,
@@ -285,7 +317,17 @@ use these existing modules directly:
 - [`TauCeti/Algebra/Group/CrossedModule/QuotientCategory.lean`](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Algebra/Group/CrossedModule/QuotientCategory.lean):
   the underlying `ActionCategory`, `objEquiv`, `homEquiv`, `homMk`,
   `label_comp`, `isomorphismClassesEquiv`, `autMulEquiv` and
-  `CrossedModule.Hom.functor`, including the existing naturality results.
+  `CrossedModule.Hom.functor`, including its naturality results.
+- `TauCeti/Algebra/Category/CrossedModuleCat/Basic.lean`:
+  `TauCeti.CrossedModuleCat`, its Category instance, bundled Hom maps,
+  `TauCeti.CrossedModuleCat.ker` to CommGrpCat and
+  `TauCeti.CrossedModuleCat.coker` to GrpCat. These are the native source
+  category and invariant functors for the Brown–Spencer comparison.
+- `TauCeti/CategoryTheory/Groupoid/ActionCategory/TwoTermComplex/Monoidal.lean`:
+  the monoidal, symmetric and Picard structures on
+  `AddMonoidHom.QuotientGroupoid`, `label_tensorHom`,
+  `label_associator_hom`, `label_leftUnitor_hom`, `label_rightUnitor_hom`
+  and `pi0MulEquiv` in that namespace, reused by the abelian comparison.
 
 Their group data have no
 Galois, algebraic-group or finiteness hypotheses. Layer 2 adds the monoidal

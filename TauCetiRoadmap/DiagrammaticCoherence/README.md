@@ -355,7 +355,8 @@ two bracketing conventions rather than introducing a second library owner.
 *Needs:* Mathlib `MonoidalCategory`, `Functor.Monoidal`,
 `NatTrans.IsMonoidal`, `List.append_assoc`, `eqToIso` and
 `CategoryTheory.FreeMonoidalCategory.project`, `BraidedCategory`,
-`Functor.Braided` and `ExactPairing`; native structural coherence.
+`Functor.Braided` and `ExactPairing`; native structural coherence;
+StableHomotopyKTheory §4.23 for the symmetric word-model comparison only.
 
 **Checks.** Hom([],[]) is End_C(𝟙), not a singleton: for vector spaces over ℚ
 it contains distinct scalar maps 1 and 2. E([X]) is X⊗𝟙, so the inverse
@@ -373,7 +374,8 @@ nullary coupon still carries its label after word normalization.
 ### Dependencies
 
 Mathlib monoidal, braided and rigid APIs; TemperleyLieb Layer 2;
-PivotalSpherical Layers 0–2 and 10. No geometric coherence theorem is an
+PivotalSpherical Layers 0–2 and 10; StableHomotopyKTheory §4.23 for the
+symmetric word-model comparison only. No geometric coherence theorem is an
 input to the algebraic comparison.
 
 ## Layer 1: geometric diagrams, gluing and generic presentations (G0)
@@ -1393,6 +1395,7 @@ planar and three-dimensional diagram applications.
 | --- | --- |
 | Mathlib `CategoryTheory/Monoidal/Free/{Basic,Coherence}` | Consume `FreeMonoidalCategory`, `project`, and the proved thin structural category. Add arbitrary morphism generators and geometric models; do not reprove structural Mac Lane coherence behind new names. |
 | Mathlib `CategoryTheory/Monoidal/{Functor,NaturalTransformation,Braided/*,Rigid/*}` | Consume strong monoidal functors, `NatTrans.IsMonoidal`, braidings, chosen duals, `ExactPairing` and mate maps. |
+| StableHomotopyKTheory §4.23 | Owns the symmetric word category with left-parenthesised evaluation and its strong symmetric monoidal evaluation equivalence; §0.4 consumes these only for the bracketing comparison. |
 | [PivotalSpherical, Layers 0–2, 7 and 10](../PivotalSpherical/README.md) | Owns double duals, pivotal structures/functors, traces, representation-category rigidity, balanced/ribbon structures and their algebraic relationships. This roadmap owns their free constructions and graphical coherence. The functor-level compatibility of the Drinfeld comparison is constructed in Layer 0.3 here. |
 | [GeometricTopology, Layers 1–4](../GeometricTopology/README.md) | Owns general manifold/embedding/isotopy foundations, knot presentations and braid groups. Its closed Reidemeister comparison is shared with Khovanov G. This roadmap constructs boundary- and coupon-labelled tangles and their Morse-word presentation against those same realization and isotopy definitions. |
 | [KhovanovHomology, G](../KhovanovHomology/README.md#g-plane-geometry-relative-extension-and-smooth-link-comparison) | Owns the common finite-dimensional relative jet/multijet general-position floor, relative ambient extension and finite-labelled smooth projection/Reidemeister comparison. Consume these in their shared manifold namespaces, independent of Khovanov complexes. G0 adds strip/boundary/coupon adapters, height/progressive constraints and framing sections; the closed coupon-free specialization compares with G's supported plane-event words and GT's presentations. |
@@ -1410,6 +1413,12 @@ strong-monoidal universal property. The other five presentation structures and
 the functor-level Drinfeld compatibility are extensions owned here.
 
 ## Exact supplier contracts
+
+**From TauCetiRoadmap.StableHomotopyKTheory.** Section 4.23 supplies the
+symmetric word category with left-parenthesised evaluation and its strong
+symmetric monoidal evaluation equivalence. Section 0.4 compares its
+bracketing and symmetry with the right-parenthesised model. This supplier
+is needed only for that comparison, not general monoidal strictification.
 
 **From Mathlib.** In `Mathlib/CategoryTheory/Monoidal/Free/Basic.lean`,
 `CategoryTheory.FreeMonoidalCategory.projectObj` and
