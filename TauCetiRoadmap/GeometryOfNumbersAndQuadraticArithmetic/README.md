@@ -594,7 +594,7 @@ The carrier `SignedHermitianSpace K V ε` and its adjoint apply to any commutati
 Construct `signedHermitianTwist` (2.9.3): for perfect ε-hermitian h and invertible endomorphism a with adjoint(a)=ηa, η=±1, put `h_a(v,w)=h(v,aw)`. This is perfect ηε-hermitian and its adjoint is `b↦a^−1 adjoint(b)a`.
 The basic theory includes composition of the perfect sesquilinear form in its second variable with the given unit endomorphism; evaluation as h(v,aw); the endomorphism adjoint is conjugated by a, with the displayed order.
 (Source: Kurinczuk–Skodlerack–Stevens, §3.3, printed pp.13–14.)
-*Needs:* 2.7.1 `IntegralHermitianLattice.ofCarrier`.
+*Needs:* the carrier `SignedHermitianSpace` and `signedHermitianAdjoint` of this section's opening paragraph.
 **Checks.**
 
 - a=1 leaves h unchanged.
