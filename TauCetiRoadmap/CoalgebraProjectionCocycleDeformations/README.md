@@ -258,6 +258,16 @@ and x₂x₁=q x₁x₂. Reuse the quantum-linear-space PBW theorem or prove
 this two-generator case directly with native algebra presentations and
 q-binomial polynomials; do not divide by a vanishing q-factorial.
 
+Construct Gaussian binomial polynomials G(n,j) in k[Q] by
+G(n,0)=1, G(0,j+1)=0 and
+G(n+1,j+1)=G(n,j)+Q^(j+1)G(n,j+1). Prove truncation for j>n,
+the q-Chu–Vandermonde and inverse-q identities used in the cocycle
+calculation (`eq: kassel`, `eq: qminus1`). For q primitive of order r,
+prove G(r+k,k)(q)=1 for **0≤k<r**. The source's `eq: gm equality`
+includes k=r, which is not valid in characteristic zero: for example
+G(6,3)(q)=2 at a primitive cube root. The cocycle calculation uses
+only the strict range, since the PBW exponents are less than r.
+
 For a₁,a₂,a∈k define bilinear balanced extensions of the maps which equal
 ε⊗ε except for γ_i(x_i^m,x_i^(r−m))=a_i for 0<m<r, and
 γ_a(x₂^m,x₁^m)=[m]_q! a^m for 0<m<r. Prove γ₁,γ₂ are cocycles,
@@ -276,7 +286,7 @@ Source: §5, `pr: gamma(ai)`, `co: gammai cocycle`,
 §2 `de: qls` and `pr: lift` for the presentation conventions.
 
 *Needs:* §§2.2, 3.1, 3.2; Mathlib group algebras, algebra presentations,
-primitive roots and q-binomial polynomials.
+primitive roots and polynomial rings.
 
 **Checks.** γ_a need not commute with γ_i, so the convolution order is
 fixed. Verify root-power and linking signs on the generators. With all
