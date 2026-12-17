@@ -1297,9 +1297,6 @@ Layers 1, 3, 4, 5, 6 and 8; RiemannianGeometry R5b and R5c; FunctionSpacesOnDoma
   calculus among the topics it does not treat, and it is not part of this roadmap either: that
   calculus is for pseudodifferential boundary problems, and this roadmap treats differential ones by
   the half-line ordinary differential equation.
-- **HalfSpaceElasticityAndHertzContact** owns the explicit point
-  loads on the elastic half-space; Layer 2's half-space kernels are the general Poisson kernels and
-  do not restate them.
 - **Prior formalization.** Google DeepMind's
   [formal-papers](https://github.com/google-deepmind/formal-papers) folder
   `PaperLib/Analysis/EllipticBoundarySystems/` has, at commit `92f7e90c`, files named

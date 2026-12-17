@@ -620,10 +620,7 @@ and `λ + 2μ ≠ 0`, and the route above does not use positivity. Alternatively
 left side, a sum of integrals of the locally integrable kernels `|x|^{2−d}`, `log|x|` and
 `x_ix_j|x|^{−d}` against test functions, is `P(λ, μ)/(μ(λ + 2μ))` for a polynomial `P`, and
 `P(λ, μ) = −μ(λ + 2μ)φ_j(0)` on the open set where both are positive, hence everywhere. For `d = 3`,
-`Γ e_j` is Kelvin's displacement of HalfSpaceElasticityAndHertzContact §1.2 for the force `e_j`, and
-the identity is its distributional identity, under the same hypotheses; this section adds the other
-dimensions, the matrix form, the symmetry and homogeneity of `Γ`, and `u = Γ * f` (Scope and
-ownership).
+`Γ e_j` is Kelvin's displacement in `ℝ³` for the point force `e_j` at the origin.
 
 **Checks.**
 
@@ -1216,15 +1213,6 @@ in the plane; and the stationary Stokes system on bounded Lipschitz domains with
   only for the divergence of vector fields, the top degree of the de Rham complex.
 - **BanachSpaceTheory** owns the duality `(Lᵖ(μ))* ≅ L^q(μ)` (§5.6), which de Rham's theorem in
   §3.1 consumes.
-- **HalfSpaceElasticityAndHertzContact** states, in its §1.2, Kelvin's solution in `ℝ³` for
-  `μ ≠ 0`, `λ + 2μ ≠ 0`, with its smoothness and decay; its distributional identity is the case
-  `d = 3` of the identity of §4.4. §4.4 states the identity in every dimension `d ≥ 2`, in matrix
-  form, with the symmetry and homogeneity of `Γ` and the solution formula `u = Γ * f`, and consumes
-  nothing from that roadmap. Either identity gives the other at `d = 3` (take `F = e_j`, or sum over
-  `j`, each column being integrable), after identifying `ι` with `Fin 3`, computing `ω₃ = 4π` and
-  matching the two forms of the operator. Its point loads on the half-space and Hertz's contact
-  theory are outside this roadmap, and it leaves Korn's inequalities, the Lamé system on bounded
-  domains and Betti's and Clapeyron's theorems, which Layers 3 and 4 own, outside its scope.
 - **ClassicalCalculusOfVariations** owns, in its §2.2, Legendre's necessary condition for curves at
   weak local minima; for a Lagrangian `F(y′)` it implies the case `d = 1` of §1.2, which §1.2 proves
   with the other dimensions without consuming it.

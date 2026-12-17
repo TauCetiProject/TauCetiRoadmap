@@ -522,15 +522,6 @@ Already in the libraries and therefore not targets:
 
 Neighbouring roadmaps:
 
-- UtilityRepresentationTheorems owns preferences and their utility representations; the
-  statements here are about a utility function. Its 2.3, Debreu's theorem
-  (`exists_continuous_isUtility_of_secondCountable`), gives a continuous utility `w` for every
-  continuous total preorder on a second-countable space, in particular on the subtype
-  `Set.Ici (0 : Fin ℓ → ℝ)`. Then `u x = w (x ⊔ 0)` is continuous and represents the preference
-  on the orthant, so it satisfies the hypotheses of continuity and upper semicontinuity here.
-  Local nonsatiation, a unique demand and the differentiability of the value functions or of
-  demand, which other statements here assume, are not given by 2.3. Nothing of that roadmap is
-  used, and this roadmap does not depend on it.
 - ConvexAnalysisAndDuality defines the support function of a set as a supremum in the extended
   reals (its 2.1), characterizes the differentiability of a convex function at an interior point
   of its domain by a singleton subdifferential (its 3.3), and proves Danskin's theorem for a
