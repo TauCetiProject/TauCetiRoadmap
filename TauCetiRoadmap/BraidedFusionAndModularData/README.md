@@ -273,6 +273,65 @@ Source: [EGNO] Theorem 8.18.1 and Corollary 8.18.2(i); Vafa, Toward classificati
 
 *Needs:* Tau Ceti ribbon, associator, simple-family and fusion-multiplicity APIs; Mathlib integer matrices and roots of unity; PivotalSpherical §10.1 for the spherical/ribbon comparison.
 
+**Complex finite-level refinement.**
+
+Let C be a complex ribbon fusion category, with finite simple family
+(V_i), unit label 0, dual-label involution, twist scalars θ_i∈ℂˣ and
+actual fusion multiplicities N_ij^r=dim Hom(V_r,V_i⊗V_j).
+No invertibility of S, positivity of ribbon dimensions or unitary
+structure is assumed. Prove that all θ_i are roots of unity.
+
+Construct the three-strand braid operators on Hom(V_l,V_i⊗V_j⊗V_k),
+with the associator comparisons and the simple-channel decompositions.
+Take determinants of the full-twist/balancing identities to prove the
+Vafa equations. Writing m=Σ_r N_ij^r N_rk^l, they are
+
+(θ_i θ_j θ_k θ_l)^m =
+∏_r θ_r^(N_ij^r N_rk^l + N_ik^r N_rj^l + N_jk^r N_ri^l).
+
+Include zero multiplicities, θ_0=1 and θ_(i*)=θ_i. The multiplicity
+formulas are those of the actual category; an arbitrary numerical
+matrix is not a substitute for its fusion rules.
+
+Form the integer exponent matrix with rows e_0, e_i−e_(i*) and
+the displayed Vafa equations. Prove that these rows span the full
+rational label space, by the finite fusion-matrix argument of [EGNO]
+§8.18, including the positive eigenvector and duality steps of that
+argument. Construct those finite-matrix steps here against the actual
+fusion ring rather than assuming the exponent matrix nonsingular.
+Choose a full-rank square minor with nonzero integer determinant Δ.
+Its adjugate gives θ_i^|Δ|=1 for every i. This produces a common
+positive integer exponent from the finite coefficients; no assertion
+that |Δ| is the smallest exponent is made. Show invariance of the
+finite-order conclusion under relabeling and braided ribbon equivalence.
+
+For arbitrary objects X,Y, decompose X⊗Y into simple channels. Balancing
+makes the double braiding c_(Y,X)∘c_(X,Y) act on each channel by
+θ_r/(θ_iθ_j) for simple X=V_i,Y=V_j. Thus the same exponent kills all
+double braidings, including mixed colors; extend by direct sums.
+For an arbitrary complex braided fusion category use PivotalSpherical
+§6.8's finite braided spherical pivotalization and faithful braided
+forgetful functor. Lift simple colors, use the conclusion upstairs,
+and descend equality of the actual maps. This does not put a pivotal
+structure on the original category.
+
+Construct the boundary-full-twist identities on colored multiplicity
+spaces: in a simple-output channel the full twist of an input block
+is its twist divided by the product of its input twists. The common
+exponent therefore works in every tensor arity and for every boundary
+Dehn twist, not merely for a chosen arity. It supplies the level for
+the geometric braided-functor root-stack construction. It does not
+make the full braid image finite.
+
+**Checks.** The trivial ribbon category has exponent 1. In Fibonacci
+fusion rules the (τ,τ,τ;τ) equation is θ_τ^8=θ_τ^3, hence θ_τ^5=1.
+Pointed ribbon categories reduce the equation to the quadratic identity
+q(i)q(j)q(k)q(i+j+k)=q(i+j)q(i+k)q(j+k). Symmetric categories remain
+in scope although S is singular; Vafa's theorem must not require modularity.
+
+
+Additional prerequisites for this complex refinement: PivotalSpherical §§2.1, 6.8; actual finite simple families, fusion Hom decompositions and braided spherical forgetting. The exponent matrix and its finite fusion-ring full-rank proof are targets here.
+
 ### 4.2 Centralizer dimensions and projective character criteria
 
 For nondegenerate braided fusion C prove D″=D and FPdim(D)FPdim(D′)=FPdim(C). For general braided fusion C in characteristic zero prove FPdim(D)FPdim(D′)=FPdim(C)FPdim(D∩C′). Prove the adjoint/commutator centralizer identities with their double-centralizer hypotheses, and derive the symmetric and Lagrangian dimension consequences.
