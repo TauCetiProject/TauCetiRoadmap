@@ -46,7 +46,11 @@ matrices by Tau Ceti's `TauCeti.glMapMulAut`, and the norm `δ·Fr(δ)⋯Fr^{d�
   its values at every element (`HasCuspidalValues`), which determine a class function.
 * §2.5 for one cuspidal type: `End_G(R_L^G σ^{⊠m}) ≅ H_m(q^d)` for `L = GL_d^m`
   (`nonempty_algEquiv_end_harishChandraProduct`), with `H_m(q^d)` Tau Ceti's
-  `TauCeti.TypeAHeckeAlgebra` at a square root of `q^d`.
+  `TauCeti.TypeAHeckeAlgebra` at a square root of `q^d`. An isomorphism of abstract algebras
+  does not see the parameter, as every `H_m(a)` with `a > 0` is isomorphic to `ℂ[S_m]`. The
+  operators supported on the double cosets `P ẇ P` and their quadratic relation, which fix `q^d`,
+  are not stated: the pinned Harish-Chandra induction has no description of its endomorphisms by
+  double cosets, and writing one out here would be a long ad hoc encoding.
 * §2.7: every irreducible cuspidal character is some `σ_θ` (`exists_regular_of_isCuspidal`), and
   Green's degree formula (`exists_equiv_irreducibleCharacters_GL`).
 * §2.9: `⟨Γ_n, Γ_n⟩ = q^n − q^{n−1}` for the character of `TauCeti.gelfandGraev`
@@ -58,14 +62,6 @@ matrices by Tau Ceti's `TauCeti.glMapMulAut`, and the norm `δ·Fr(δ)⋯Fr^{d�
   characters is the number `c_n(q)` of conjugacy classes by RepresentationTheory/CharacterTheory
   Layer 2.
 * §2.11: Kondo's Gauss sums of the cuspidal characters (`gaussSum_of_hasCuspidalValues`).
-* §2.12 (a), (b): the norm classes exhaust the conjugacy classes of `GL_n(𝔽_q)` and separate the
-  `Fr`-conjugacy classes of `GL_n(𝔽_{q^d})`, with the count of the fibres (`norm_isConj_bijective`,
-  `card_norm_fiber_mul_card`); the isometry of the Shintani lift (`shintaniLift_isometry`). That
-  the norm of every `δ` is conjugate to an element of `GL_n(𝔽_q)`, unique up to conjugacy there, is
-  Tau Ceti's `AlgEquiv.exists_isConj_map_shintaniNorm` and
-  `Matrix.GeneralLinearGroup.isConj_of_isConj_map`, and the lift of `ω∘det` is Tau Ceti's
-  `TauCeti.HallAlgebra.character_ofLinearCharacter_detCharExtend_eq_detChar_of_pow_eq_inl`; they
-  are not restated.
 * §2.12 (d): Shintani's lifting theorem (`exists_shintaniCorrespondence`). An extension of a
   representation `W` of `GL_n(𝔽_{q^d})` to `GL_n(𝔽_{q^d}) ⋊ ⟨Fr⟩` is written as the operator `A` by
   which `Fr` acts: `A ∘ W(g) = W(Fr g) ∘ A` and `A^d = 1`; its value at `δ·Fr` is `tr(W(δ) ∘ A)`.
@@ -104,6 +100,17 @@ matrices by Tau Ceti's `TauCeti.glMapMulAut`, and the norm `δ·Fr(δ)⋯Fr^{d�
 * §2.9: the labels and the semisimple characters, defined through the characters `χ_λ` of §2.6, and
   so the degrees of the generic and semisimple characters of a given label.
 * §2.10: the number of semisimple irreducible characters, defined through §2.9.
+* §2.12 (a) and (b) are not restated: Tau Ceti proves them for every `σ ∈ Gal(F′/F)`, with its
+  fixed field in place of `F`, on the coset of `σ` in `GL_n(F′) ⋊ Gal(F′/F)`. The norm of every `δ`
+  is conjugate to an element of `GL_n(F)`, unique up to conjugacy there
+  (`AlgEquiv.exists_isConj_map_shintaniNorm`, `Matrix.GeneralLinearGroup.isConj_of_isConj_map`); a
+  twisted root function `ρ` with `Nm(ρ(γ)) = γ` exists (`TauCeti.exists_isTwistedRoot_glMapMulAut`,
+  with `GL_n(F)` the fixed subgroup through `TauCeti.fixedSubgroupGlMapMulAutEquiv`), and every
+  element over `σ` whose `d`-th power is `γ` is conjugate by `GL_n(F′)` to `ρ(γ)·σ`
+  (`MonoidHom.IsTwistedRoot.exists_inl_mul_mul_inv_eq_of_pow_orderOf`), which together give the
+  bijection of norm classes; the count of the fibres is `MonoidHom.IsTwistedRoot.card_smul_sum_eq`, the isometry
+  of the Shintani lift `MonoidHom.IsTwistedRoot.inv_card_mul_sum_star_mul_eq`, and the lift of
+  `ω∘det` `TauCeti.HallAlgebra.character_ofLinearCharacter_detCharExtend_eq_detChar_of_pow_eq_inl`.
 * §2.12 (c) is not restated: Tau Ceti proves that Shintani descent commutes with induction from a
   parabolic subgroup `P(F′) ⋊ Gal(F′/F)` of `GL_n(F′) ⋊ Gal(F′/F)`
   (`MonoidHom.IsTwistedRoot.descendsOnCoset_indClassFun`), and in the Hall-algebra form with
@@ -310,11 +317,15 @@ theorem exists_cuspidal_of_regular (hn : 1 ≤ n) (L : Type*) [Field L] [Algebra
   sorry
 
 /-- §2.5 for one cuspidal type: for an irreducible cuspidal representation `σ` of `GL_d(𝔽_q)`,
-`d ≥ 1`, the endomorphism algebra of `R_L^G(σ^{⊠m}) = σ × ⋯ × σ`, `L = GL_d^m`, is the Iwahori–Hecke
-algebra `H_m(q^d)` of `S_m`, with quadratic relation `(T − q^d)(T + 1) = 0`. Tau Ceti's
-`TauCeti.TypeAHeckeAlgebra ℂ u m` has the relation `(T − u)(T + u⁻¹) = 0`, and `T ↦ uT` identifies
-it with `H_m(u²)`, so `u` is a square root of `q^d`. For `d = 0` the product is the trivial
-representation of the trivial group and the statement fails once `m ≥ 2`. -/
+`d ≥ 1`, the endomorphism algebra of `R_L^G(σ^{⊠m}) = σ × ⋯ × σ`, `L = GL_d^m`, is isomorphic to the
+Iwahori–Hecke algebra `H_m(q^d)` of `S_m`. Tau Ceti's `TauCeti.TypeAHeckeAlgebra ℂ u m` has the
+relation `(T − u)(T + u⁻¹) = 0`, and `T ↦ uT` identifies it with `H_m(u²)`, so `u` is a square root
+of `q^d`. As an isomorphism of abstract `ℂ`-algebras the statement does not determine the
+parameter: `H_m(a) ≅ ∏_{λ⊢m} M_{f^λ}(ℂ) ≅ ℂ[S_m]` for every `a > 0` (TypeAHeckeAlgebras §1.2), so it
+says that the endomorphism algebra is isomorphic to `ℂ[S_m]`. The README's statement fixes the
+parameter: the operator supported on the double coset of a block transposition, suitably scaled,
+satisfies `(T − q^d)(T + 1) = 0`. For `d = 0` the product is the trivial representation of the
+trivial group and the statement fails once `m ≥ 2`. -/
 theorem nonempty_algEquiv_end_harishChandraProduct {d m : ℕ} (hd : 1 ≤ d)
     (σ : FDRep ℂ (GL (Fin d) F)) [CategoryTheory.Simple σ] (hσ : IsCuspidal σ) (u : ℂˣ)
     (hu : (u : ℂ) ^ 2 = (Nat.card F : ℂ) ^ d) :
@@ -403,55 +414,6 @@ theorem gaussSum_of_hasCuspidalValues (hn : 1 ≤ n) (L : Type*) [Field L] [Alge
   sorry
 
 end Representations
-
-section Shintani
-
-variable {F F' : Type*} [Field F] [Finite F] [Field F'] [Finite F'] [Algebra F F'] {n : ℕ}
-
-/-- §2.12 (a) Norm classes. Let `σ` be the Frobenius `x ↦ x^q` of `F′` over `F`, acting entrywise
-on `GL_n(F′)` as `Fr`, and `Nm(δ) = δ·Fr(δ)⋯Fr^{d−1}(δ)`, `d = [F′ : F]`. Every conjugacy class of
-`GL_n(F)` is a norm class, and two elements of `GL_n(F′)` are `Fr`-conjugate, `δ′ = y⁻¹δFr(y)`,
-exactly when they have the same norm class. With Tau Ceti's
-`AlgEquiv.exists_isConj_map_shintaniNorm` (every norm is conjugate to an element of `GL_n(F)`) and
-`Matrix.GeneralLinearGroup.isConj_of_isConj_map` (which is unique up to conjugacy there), taking
-the norm class is a bijection from the `Fr`-conjugacy classes of `GL_n(F′)` onto the conjugacy
-classes of `GL_n(F)`. -/
-theorem norm_isConj_bijective (σ : F' ≃ₐ[F] F') (hσ : ∀ x, σ x = x ^ Nat.card F) :
-    (∀ γ : GL (Fin n) F, ∃ δ : GL (Fin n) F',
-        IsConj (σ.shintaniNorm δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ)) ∧
-      (∀ δ δ' : GL (Fin n) F',
-        (∃ y : GL (Fin n) F', δ' = y⁻¹ * δ * TauCeti.glMapMulAut (Fin n) F' (F' ≃ₐ[F] F') σ y) ↔
-          ∃ γ : GL (Fin n) F,
-            IsConj (σ.shintaniNorm δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ) ∧
-              IsConj (σ.shintaniNorm δ') (Matrix.GeneralLinearGroup.map (algebraMap F F') γ)) := by
-  sorry
-
-/-- §2.12 (a) The fibres of the norm, for the Frobenius `σ : x ↦ x^q` of `F′` over `F`:
-`#{δ ∈ GL_n(F′) : Nm(δ) ∼ γ}·|GL_n(F)| = #(class of γ)·|GL_n(F′)|`. -/
-theorem card_norm_fiber_mul_card (σ : F' ≃ₐ[F] F') (hσ : ∀ x, σ x = x ^ Nat.card F)
-    (γ : GL (Fin n) F) :
-    Nat.card {δ : GL (Fin n) F' //
-        IsConj (σ.shintaniNorm δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ)} *
-        Nat.card (GL (Fin n) F) =
-      Nat.card {γ' : GL (Fin n) F // IsConj γ γ'} * Nat.card (GL (Fin n) F') := by
-  sorry
-
-/-- §2.12 (b) The Shintani lift is an isometry. Let `σ : x ↦ x^q` be the Frobenius of `F′` over
-`F`. For class functions `f`, `f′` on `GL_n(F)` and their lifts `L = Sh_d f`, `L′ = Sh_d f′`
-(`L(δ) = f(γ)` for `γ` in the norm class of `δ`),
-`|GL_n(F′)|⁻¹ Σ_δ L(δ)·conj(L′(δ)) = |GL_n(F)|⁻¹ Σ_γ f(γ)·conj(f′(γ))`. -/
-theorem shintaniLift_isometry (σ : F' ≃ₐ[F] F') (hσ : ∀ x, σ x = x ^ Nat.card F)
-    (f f' : GL (Fin n) F → ℂ) (hf : ∀ g h, IsConj g h → f g = f h)
-    (hf' : ∀ g h, IsConj g h → f' g = f' h) (L L' : GL (Fin n) F' → ℂ)
-    (hL : ∀ δ γ, IsConj (σ.shintaniNorm δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ) →
-      L δ = f γ)
-    (hL' : ∀ δ γ, IsConj (σ.shintaniNorm δ) (Matrix.GeneralLinearGroup.map (algebraMap F F') γ) →
-      L' δ = f' γ) :
-    (Nat.card (GL (Fin n) F') : ℂ)⁻¹ * ∑ᶠ δ : GL (Fin n) F', L δ * starRingEnd ℂ (L' δ) =
-      (Nat.card (GL (Fin n) F) : ℂ)⁻¹ * ∑ᶠ γ : GL (Fin n) F, f γ * starRingEnd ℂ (f' γ) := by
-  sorry
-
-end Shintani
 
 section ShintaniLifting
 

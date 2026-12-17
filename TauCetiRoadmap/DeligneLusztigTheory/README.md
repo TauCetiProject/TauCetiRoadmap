@@ -36,8 +36,8 @@ for the `q`-Frobenius and for every Steinberg endomorphism. Layer 2 builds on La
 RepresentationTheory/CharacterTheory Layers 0–3 and 9 and on the finite reductive groups of
 ReductiveGroups, applied to `GL_n` with the standard Frobenius. Each layer ends with its Examples
 and Dependencies. `Suggested.lean` states the headline theorems of Layer 2 that can be stated
-with the pinned Mathlib and Tau Ceti and says, section by section, which headline theorems of
-either layer cannot be stated at the pins and why.
+with the pinned Mathlib and Tau Ceti and that Tau Ceti does not prove, and says, section by
+section, which headline theorems of either layer cannot be stated at the pins and why.
 
 ## Conventions
 
@@ -677,7 +677,9 @@ the quadratic relation from a Levi subgroup of relative rank one, explicit in th
 
 In `Suggested.lean`: the case of one cuspidal type, `L = GL_d^m` with `σ = σ₁^{⊠m}`, is
 `nonempty_algEquiv_end_harishChandraProduct` (`End_G(R_L^G σ) ≅ H_m(q^d)`, with `H_m(q^d)` Tau Ceti's
-`TauCeti.TypeAHeckeAlgebra` at a square root of `q^d`).
+`TauCeti.TypeAHeckeAlgebra` at a square root of `q^d`). As an isomorphism of abstract algebras it does not determine the
+parameter: by TypeAHeckeAlgebras §1.2, `H_m(a) ≅ ∏_{λ⊢m} M_{f^λ}(ℂ) ≅ ℂ[S_m]` for every `a > 0`. The parameter `q^d` is
+fixed by the statement above, through the relation `(T_s − q^d)(T_s + 1) = 0` of the operator supported on `P ṡ P`.
 
 **Checks.**
 - `GL₂`, `σ = 1`: `Ind_B^G 1 = 1 + St`, of degrees `1` and `q`, so `a = q`; `T_s` acts by `q` on the `B`-fixed line of the
@@ -1050,9 +1052,22 @@ Corollary; (c) Lemmas 2-8 and 2-9; (d) Lemmas 1-1 to 1-4, Definition 2-5 and Lem
 Lemma 2-7, Theorem 1.)
 
 From Tau Ceti: `Fr` is the entrywise action (`TauCeti.glMapMulAut`) of the `F`-automorphism `σ : x ↦ x^q` of `F′`, and
-`Nm` is `AlgEquiv.shintaniNorm` along `σ`. The first clause of (a), that `Nm(δ)` is conjugate to an element of `G`
-unique up to conjugacy in `G`, is `AlgEquiv.exists_isConj_map_shintaniNorm` (for every `σ ∈ Gal(F′/F)`, with its fixed
-field in place of `F`) with `Matrix.GeneralLinearGroup.isConj_of_isConj_map`. Tau Ceti also has the lift of class
+`Nm` is `AlgEquiv.shintaniNorm` along `σ`, the `d`-th power of `δ·Fr` in `G′ ⋊ Gal(F′/F)`
+(`AlgEquiv.inl_mul_inr_pow_orderOf_eq_shintaniNorm`). Tau Ceti proves (a) and the isometry in (b) for every
+`σ ∈ Gal(F′/F)`, with its fixed field in place of `F`. That `Nm(δ)` is conjugate to an element of `G` unique up to
+conjugacy in `G` is `AlgEquiv.exists_isConj_map_shintaniNorm` with `Matrix.GeneralLinearGroup.isConj_of_isConj_map`. A
+twisted root function `ρ : G → G′` with `Nm(ρ(γ)) = γ` and `ρ(vγv⁻¹) = vρ(γ)v⁻¹` exists
+(`TauCeti.exists_isTwistedRoot_glMapMulAut`, with `G` the subgroup fixed by `Fr` through
+`TauCeti.fixedSubgroupGlMapMulAutEquiv`), which gives surjectivity; every `δ·Fr` whose `d`-th power is `γ` is conjugate by
+`G′` to `ρ(γ)·Fr` (`MonoidHom.IsTwistedRoot.exists_inl_mul_mul_inv_eq_of_pow_orderOf`), which gives injectivity; an
+element of `G′` conjugating `ρ(γ)·Fr` to itself lies in `G` and commutes with `γ`
+(`MonoidHom.IsTwistedRoot.map_eq_self_and_mul_mul_inv_eq`), and conversely (`MonoidHom.IsTwistedRoot.inl_mul_mul_inv`),
+so the `Fr`-stabiliser of `ρ(γ)` is the centraliser of `γ` in `G`; the fibre count is
+`MonoidHom.IsTwistedRoot.card_smul_sum_eq` at the indicator function of a norm class; and the isometry in (b) is
+`MonoidHom.IsTwistedRoot.inv_card_mul_sum_star_mul_eq`. For a group with an endomorphism `φ` such that every point fixed
+by `φ^d` is `x⁻¹φ(x)` and every point fixed by `φ` is `φ^d(x)x⁻¹` for some `x`, the bijection, the stabiliser and the
+fibre count of (a), by the route above, are `Monoid.End.shintaniNormClassEquiv`, `Monoid.End.shintaniStabilizerEquivCentralizer` and
+`Monoid.End.card_shintaniNormClassEquiv_comp_quotientMk_fiber_mul`. Tau Ceti also has the lift of class
 functions written in its Hall algebra (`AlgEquiv.shintaniLift`); the lift of `ω∘det` in (b), in that form
 (`MulChar.liftsTo_detChar_liftNorm`) and as the value of the extension of `(ω∘N_{F′/F})∘det` to `G′ ⋊ Gal(F′/F)` on the coset
 of `Fr` (`TauCeti.HallAlgebra.character_ofLinearCharacter_detCharExtend_eq_detChar_of_pow_eq_inl`); and (c), as the
@@ -1061,8 +1076,7 @@ statement that Shintani descent commutes with induction from `P(F′) ⋊ Gal(F�
 `TauCeti.HallAlgebra.DescendsTo.indClassFun_parabolic`), since on the coset of `Fr` the class function induced from
 `p·Fr ↦ φ(pr_M(p))` on `P(F′) ⋊ Gal(F′/F)` is `R_M^{Fr}(φ)`.
 
-In `Suggested.lean`: the rest of (a) is `norm_isConj_bijective` with `card_norm_fiber_mul_card`, the isometry in (b) is
-`shintaniLift_isometry`, and (d) is `exists_shintaniCorrespondence`, with the extension `ρ̃` given by the operator
+In `Suggested.lean`: (d) is `exists_shintaniCorrespondence`, with the extension `ρ̃` given by the operator
 `A = ρ̃(Fr)`, which satisfies `A ρ(g) = ρ(Fr(g)) A` and `A^d = 1`, so that `χ_{ρ̃}(δ·Fr) = tr(ρ(δ)A)`.
 
 **Checks.**
@@ -1130,6 +1144,13 @@ induction, and the lift of the characters of labels in prime degree, with `ε = 
 differs in its generality: every irreducible character of `GL_n(𝔽_q)` and every Green datum, and
 Shintani's lifting theorem for every degree `d`.
 
+RiemannHypothesisForDirichletLFunctions/FiniteReductiveGroups states the theorems of both layers
+for the same groups, in its own numbering: those of §§1.1–1.11 in its §§4.1–4.11, and those of
+§§2.1, 2.2, 2.4, 2.5, 2.6–2.9, 2.10, 2.11 and 2.12 in its §§0.4, 2.4, 5.2, 1.4, 5.4–5.7, 5.9, 5.10
+and 5.11. Layer 2 differs in its generality in §2.12 (d), Shintani's lifting theorem for every
+irreducible character and every degree `d`, where its §5.11 (d) lifts the cuspidal characters in
+prime degree and its §5.11 (e) the labels of Harish-Chandra products in prime degree.
+
 It does not own, and consumes by name:
 
 - the finite reductive groups `G^F`, Lang's theorem and the Lang torsor, rational Borel pairs and
@@ -1170,7 +1191,8 @@ It does not own, and consumes by name:
 | regular characters of `U` and the Gelfand–Graev representation (§§2.2, 2.9) | `TauCeti.UpperUnitriangularGroup.IsRegularChar`, `TauCeti.UpperUnitriangularGroup.exists_comp_diagGLConj_eq_of_isRegularChar`, `TauCeti.gelfandGraev` |
 | Harish-Chandra induction from the block upper triangular subgroups of `GL_n(𝔽_q)` (§§2.2, 2.5) | `Rep.harishChandraInd`, `TauCeti.blockTriangularGroup`, `TauCeti.BlockTriangularGroup.diagBlocks` |
 | the Iwahori–Hecke algebra of `S_m` at a square root of `q^d` (§2.5) | `TauCeti.TypeAHeckeAlgebra` |
-| the Frobenius of `GL_n(F′)`, the norm and the norm classes (§2.12) | `TauCeti.glMapMulAut`, `AlgEquiv.shintaniNorm`, `AlgEquiv.exists_isConj_map_shintaniNorm`, `Matrix.GeneralLinearGroup.isConj_of_isConj_map` |
+| the Frobenius of `GL_n(F′)`, the norm and the norm classes (§2.12) | `TauCeti.glMapMulAut`, `AlgEquiv.shintaniNorm`, `AlgEquiv.inl_mul_inr_pow_orderOf_eq_shintaniNorm`, `AlgEquiv.exists_isConj_map_shintaniNorm`, `Matrix.GeneralLinearGroup.isConj_of_isConj_map` |
+| the bijection of norm classes, the stabilisers, the fibre count and the isometry of the Shintani lift (§2.12 (a), (b)) | `TauCeti.exists_isTwistedRoot_glMapMulAut`, `TauCeti.fixedSubgroupGlMapMulAutEquiv`, `MonoidHom.IsTwistedRoot`, `MonoidHom.IsTwistedRoot.exists_inl_mul_mul_inv_eq_of_pow_orderOf`, `MonoidHom.IsTwistedRoot.map_eq_self_and_mul_mul_inv_eq`, `MonoidHom.IsTwistedRoot.inl_mul_mul_inv`, `MonoidHom.IsTwistedRoot.card_smul_sum_eq`, `MonoidHom.IsTwistedRoot.inv_card_mul_sum_star_mul_eq`, `Monoid.End.shintaniNormClassEquiv`, `Monoid.End.shintaniStabilizerEquivCentralizer`, `Monoid.End.card_shintaniNormClassEquiv_comp_quotientMk_fiber_mul` |
 | the Hall-algebra form of Green's cuspidal functions, of the characters of squarefree labels and of Shintani descent (§§2.4, 2.7, 2.9, 2.12) | `TauCeti.HallAlgebra.greenTau`, `TauCeti.HallAlgebra.isCuspidal_greenTau`, `TauCeti.HallAlgebra.toClassFunction_labelChar_mem_irreducibleCharacters`, `TauCeti.HallAlgebra.toClassFunction_labelChar_one_mul_prod`, `AlgEquiv.shintaniLift`, `MulChar.liftsTo_detChar_liftNorm`, `TauCeti.HallAlgebra.character_ofLinearCharacter_detCharExtend_eq_detChar_of_pow_eq_inl`, `MonoidHom.IsTwistedRoot.descendsOnCoset_indClassFun`, `TauCeti.HallAlgebra.DescendsTo.indClassFun_parabolic` |
 
 ### From `TauCetiRoadmap.ReductiveGroups`
