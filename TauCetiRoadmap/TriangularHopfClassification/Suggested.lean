@@ -68,4 +68,6 @@ theorem nilpotentExp_mul_neg {k : Type u} [Field k] [CharZero k]
     nilpotentExp (k := k) N b * nilpotentExp (k := k) N (-b) = 1 := by
   sorry
 
+end
+
 end TauCetiRoadmap.TriangularHopfClassification
