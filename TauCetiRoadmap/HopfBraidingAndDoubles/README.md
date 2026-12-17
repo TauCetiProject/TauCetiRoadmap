@@ -292,8 +292,8 @@ Forgetting the algebra action is not by itself this monoidal comparison:
 the tensor on `U(L)`-modules here is over `k` via the Hopf coproduct.
 
 For the abelian one-dimensional example, restriction along `x↦cx`
-sends `N` to `cN`, including `c=0`. Over characteristic zero, compare
-with the rational `G_a` dictionary of TannakianCategories §6.1 only after
+sends `N` to `cN`, including `c=0`. As a consistency check in
+characteristic zero, compare with rational `G_a` representations only after
 restricting to nilpotent `N`; `N=id` is a Lie representation that does
 not integrate to a rational `G_a` representation. This is a comparison
 boundary, not an equivalence between all Lie representations and all
@@ -302,9 +302,8 @@ Lie-module/enveloping equivalence.
 
 *Needs:* §4.1; Tau Ceti enveloping `Functoriality`, `Abelian`, native
 action pullback and module restriction; Mathlib polynomial algebra and
-Lie module maps. The optional integration comparison consumes
-TannakianCategories §6.1, without making the native restriction
-construction depend on that comparison.
+Lie module maps. Rational integration is an independent consistency
+check; the native restriction construction does not assume it.
 
 Checks: `f=id` and `c=0` give identity and trivial actions; restriction
 commutes with `N⊗id+id⊗N` and `−Nᵀ`. An intertwiner is unchanged as a
