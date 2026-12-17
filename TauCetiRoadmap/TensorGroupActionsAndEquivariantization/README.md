@@ -243,6 +243,15 @@ left antipode product m(S⊗id)Δ is
 `φ_(g^-1)(S_H(h_1)h_2)#e`; the right product m(id⊗S)Δ is
 `h_1 S_H(h_2)#e`. This equips that supplied algebra with its Hopf maps.
 
+Prove uniqueness of the Hopf structure on this fixed smash algebra when
+the two specified embeddings of H and k[G] are Hopf maps. Their images
+generate the algebra, with `h#g=(h#e)(1#g)`, so the coproduct and counit
+algebra maps are determined by their values on these embeddings. The
+antipode is then unique as the convolution inverse of the identity.
+State equality of these structure maps, not merely an unmarked Hopf
+isomorphism. No finite-group, averaging or finite-dimensional-H
+hypothesis enters this uniqueness statement.
+
 Construct the k-linear tensor equivalence on all modules
 `Rep_all(H#k[G]) ≃ Rep_all(H)^G` and restrict it to
 `Rep_fd(H#k[G]) ≃ Rep_fd(H)^G`, with action
