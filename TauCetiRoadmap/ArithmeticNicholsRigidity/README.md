@@ -131,7 +131,7 @@ For odd-order G, nonmodular algebraically closed k and finite B(V) with dimensio
 
 Source: X `lem:odd-supports`, `thm:odd-general`; Graña's multiplicity result as cited there.
 
-*Needs:* §§0.2, 1.2, 3.2–3.3; NicholsObstructionsAndIntegralReduction §2.1; RepresentationTheory.CharacterTheory §4.7; Mathlib finite-group representations and roots of unity.
+*Needs:* §§0.2, 1.2, 3.2–3.3; NicholsObstructionsAndIntegralReduction §2.1; RepresentationTheory.CharacterTheory §4.8; Mathlib finite-group representations and roots of unity.
 
 ## Layer 4: pointed Hopf and category generation
 

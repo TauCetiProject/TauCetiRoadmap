@@ -715,7 +715,7 @@ and strong induction on the order with `IsPGroup.center_nontrivial`, `Subgroup.i
 - `S₃`: the transpositions form a class of size `3 = 3¹` and `χ(t) = 0` for the two-dimensional
   `χ`, the "zero" branch of the alternative; the sign character has scalar action, the other branch.
 
-### 4.7 Nonmodular degree preservation
+### 4.8 Nonmodular degree preservation
 
 For finite G and an algebraically closed field k with char k∤|G|, construct a bijection from ordinary characteristic-zero irreducibles over a splitting cyclotomic number field to the irreducibles over k that preserves their integer dimensions. Over the ring of integers with |G| inverted, construct the orthogonal central character idempotents, their sum to one, and the finite projective group-algebra blocks. Prove their generic ranks are d_χ² and remain those ranks at every nonmodular residue prime. Use Maschke and the common class-count center dimension to show each reduced block is one matrix algebra, so its simple module has dimension d_χ. Construct the field-extension and splitting-root comparisons to arbitrary algebraically closed k. This compares integer dimensions, not character traces reduced modulo p; §3.4's congruence does not by itself prove it. Deduce that every irreducible dimension divides |G| and is odd when |G| is odd.
 
