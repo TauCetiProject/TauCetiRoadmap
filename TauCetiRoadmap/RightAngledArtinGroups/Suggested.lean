@@ -40,6 +40,7 @@ abbrev RightAngledArtinGroup (Γ : SimpleGraph V) : Type _ :=
 def of (Γ : SimpleGraph V) (v : V) : RightAngledArtinGroup Γ :=
   PresentedGroup.of v
 
+/-- The generators of adjacent vertices commute (§1.1). -/
 theorem commute_of {Γ : SimpleGraph V} {v w : V} (h : Γ.Adj v w) :
     Commute (of Γ v) (of Γ w) := by
   sorry
@@ -119,9 +120,11 @@ theorem exists_injective_hom_pow (Γ : SimpleGraph V) {N : ℕ} (hN : N ≠ 0) :
 def coxeterMatrix (Γ : SimpleGraph V) [DecidableEq V] [DecidableRel Γ.Adj] :
     CoxeterMatrix V where
   M := Matrix.of fun v w ↦ if v = w then 1 else if Γ.Adj v w then 2 else 0
-  isSymm := by sorry
-  diagonal := by sorry
-  off_diagonal := by sorry
+  isSymm := Matrix.IsSymm.ext fun v w ↦ by simp [eq_comm, Γ.adj_comm]
+  diagonal v := by simp
+  off_diagonal v w h := by
+    simp only [Matrix.of_apply, h, ↓reduceIte]
+    split_ifs <;> decide
 
 /-- The graph of Davis and Januszkiewicz (§3.1). -/
 def davisJanuszkiewicz (Γ : SimpleGraph V) : SimpleGraph (V × Bool) where

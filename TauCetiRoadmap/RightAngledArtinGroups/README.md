@@ -5,7 +5,7 @@ vertex, and two generators commute exactly when the vertices are adjacent. A gra
 gives a free group and a complete graph gives a free abelian group. This roadmap builds these
 groups, their behaviour under graph operations, the solution of the word problem by pilings with
 the normal form theorem, the embedding into a right-angled Coxeter group, and the first
-invariants. It follows Office Hour 14 of *Office Hours with a Geometric Group Theorist*.
+invariants. Its main source is Office Hour 14 of *Office Hours with a Geometric Group Theorist*.
 
 Write `G(Γ)` for the group. The headline theorems are these.
 
