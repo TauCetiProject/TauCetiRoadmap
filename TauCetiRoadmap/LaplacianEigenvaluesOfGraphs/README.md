@@ -778,10 +778,10 @@ The star `K_(1,3)` and the path on four vertices, with the values in the Checks.
 ## Layer 10: uncertainty relations on the path
 
 Layer 10 computes the uncertainty inequalities of Robertson and Schrödinger for the adjacency
-matrix of the path and a diagonal matrix of equally spaced points. For `d ≥ 2` write `N = d + 1`,
-`θ = π/N`, `ρ_d = 2cos θ`, vertices `j = 1, …, d`, `A_d = (pathGraph d).adjMatrix ℝ`,
-`T_d = ρ_d⁻¹A_d`, `P_d = diag(p_j)` with `p_j = (2j − N)/(d − 1)`, `K_d = [T_d, P_d]`, `J` the
-exchange matrix `J_{jk} = δ_{j, d+1−k}` and `ψ_d(j) = (−i)^{j−1}√(2/N) sin(jθ)`. For a Hermitian
+matrix of the path and a diagonal matrix of equally spaced points. For `d ≥ 2` write
+`θ = π/(d+1)`, `ρ_d = 2cos θ`, vertices `j = 1, …, d`, `A_d = (pathGraph d).adjMatrix ℝ`,
+`T_d = ρ_d⁻¹A_d`, `P_d = diag(p_j)` with `p_j = (2j − d − 1)/(d − 1)`, `K_d = [T_d, P_d]`, `J` the
+exchange matrix `J_{jk} = δ_{j, d+1−k}` and `ψ_d(j) = (−i)^{j−1}√(2/(d+1)) sin(jθ)`. For a Hermitian
 matrix `M` and a unit vector `ψ` the mean is `⟨M⟩ = ⟨ψ, Mψ⟩`, the variance
 `Var_ψ(M) = ⟨ψ, M²ψ⟩ − ⟨M⟩²`, the standard deviation `σ_ψ(M) = √Var_ψ(M)`, and
 `R(d) = (d − 1) σ_{ψ_d}(T_d) σ_{ψ_d}(P_d)`.
@@ -809,13 +809,13 @@ Route: `⟨(M − ⟨M⟩)ψ, (N − ⟨N⟩)ψ⟩ = Cov_ψ(M,N) + ½⟨ψ, [M,N
 
 ### 10.2 The path as the odd part of a Cayley graph
 
-Prove `pathGraph_adjMatrix_eq_oddRestriction`: on `ZMod (2N)` the Cayley graph
+Prove `pathGraph_adjMatrix_eq_oddRestriction`: on `ZMod (2(d+1))` the Cayley graph
 `C = addCayley {1, −1}` is the cycle of length `2N`; its adjacency matrix maps the subspace of
-odd functions `f(−x) = −f(x)` (which vanish at `0` and at `N`) to itself, and in the basis
+odd functions `f(−x) = −f(x)` (which vanish at `0` and at `d+1`) to itself, and in the basis
 `e_j − e_{−j}`, `j = 1, …, d`, it acts as `A_d`. By the characters of GraphSymmetryAndCayleyGraphs
-5.1, `x ↦ exp(2πi m x/(2N))` has eigenvalue `2cos(mπ/N)` for `C`, and the odd parts
-`x ↦ sin(mπ x/N)` of the characters `m` and `−m`, `m = 1, …, d`, give for `A_d` the eigenvalues
-`2cos(kθ)`, `k = 1, …, d`, with orthonormal eigenvectors `v_k(j) = √(2/N) sin(jkθ)`. Deduce that
+5.1, `x ↦ exp(πi m x/(d+1))` has eigenvalue `2cos(mπ/(d+1))` for `C`, and the odd parts
+`x ↦ sin(mπ x/(d+1))` of the characters `m` and `−m`, `m = 1, …, d`, give for `A_d` the eigenvalues
+`2cos(kθ)`, `k = 1, …, d`, with orthonormal eigenvectors `v_k(j) = √(2/(d+1)) sin(jkθ)`. Deduce that
 `ρ_d` is the largest eigenvalue, `‖T_d‖ = 1`, and `det(A_d − λ) = U_d(λ/2)` for the Chebyshev
 polynomial `U_d` of the second kind (the recursion `U_{d+1}(x) = 2xU_d(x) − U_{d−1}(x)` is the
 three-term expansion of the tridiagonal determinant).
@@ -824,8 +824,8 @@ three-term expansion of the tridiagonal determinant).
 - `d = 2`: `A_2 = [[0,1],[1,0]]`, the odd part of `C₆` spanned by `e₁ − e₋₁, e₂ − e₋₂`; spectrum
   `{±1}`, `ρ_2 = 1`. `d = 3`: spectrum `{−√2, 0, √2}`, `ρ_3 = √2`. `d = 4`:
   `ρ_4 = (1 + √5)/2`.
-- The odd part of the adjacency matrix of `C₈` (`N = 4`, `d = 3`) equals `A_3` entry by entry; the
-  even part carries the eigenvalues `±2`, which `A_3` does not.
+- The odd part of the adjacency matrix of `C₈` (`d = 3`, cycle length `2(d+1)`) equals `A_3` entry
+  by entry; the even part carries the eigenvalues `±2`, which `A_3` does not.
 - The path is not itself a Cayley graph: on `d = 3` vertices the degrees `1, 2, 1` are not constant.
 
 *Needs:* 1.1; GraphSymmetryAndCayleyGraphs 3.1 and 5.1; Mathlib `SimpleGraph.addCayley`,
@@ -851,17 +851,16 @@ tridiagonal with zero diagonal and `({T_d,P_d})_{j,j+1} = (p_j + p_{j+1})/ρ_d`,
 
 ### 10.4 The algebraic connectivity, the vector `ψ_d` and the closed form of `R(d)`
 
-Prove `pathDirichlet_leastEigenvalue`: the matrix `2I − A_d`, the Dirichlet discretization of
-`−u''` on `d` interior nodes with step `1/N`, has least eigenvalue `2 − ρ_d = 2 − 2cos(π/N)` with
-eigenvector `v_1`, and this is the algebraic connectivity `a(P_N)` of the path on `N` vertices and
-also `a(C)` of the cycle of 10.2 (Fiedler): `a(P_n) = 2 − 2cos(π/n)` for `n ≥ 2` is the general
+Prove `pathDirichlet_leastEigenvalue`: the matrix `2I − A_d`, the Dirichlet discretization of `−u''`
+on `d` interior nodes with step `1/(d+1)`, has least eigenvalue `2 − ρ_d = 2 − 2cos(π/(d+1))` with
+eigenvector `v_1`, and this is the algebraic connectivity `a(P_{d+1})` of the path on `d+1` vertices
+and also `a(C)` of the cycle of 10.2 (Fiedler): `a(P_n) = 2 − 2cos(π/n)` for `n ≥ 2` is the general
 form of the Check of 1.1, and the cycle has least nonzero Laplacian eigenvalue `2 − 2cos(2π/2N)`.
 Prove `pathVector_eigenvector`: `ψ_d = Dv_1` is a unit eigenvector of `iK_d` for its largest
 eigenvalue `2/(d − 1)`, and `⟨T_d⟩ = ⟨P_d⟩ = 0` in `ψ_d`. Prove `pathVariance_transport`:
-`σ_{ψ_d}(T_d)² = (d − 1) tan²θ / N`, and `pathRatio_sq_eq`: `R(d) ≥ 1` by 10.1
-(`σσ ≥ ½|⟨ψ_d, K_dψ_d⟩| = 1/(d − 1)`) and
-`R(d)² = (2(d − 1)/(N cos²θ)) · (((N² + 2)/6) sin²θ − 1)`, with
-`σ_{ψ_d}(P_d)² = R(d)² N / ((d − 1)³ tan²θ)`.
+`σ_{ψ_d}(T_d)² = (d − 1) tan²θ / (d+1)`, and `pathRatio_sq_eq`: `R(d) ≥ 1` by 10.1 (`σσ ≥ ½|⟨ψ_d,
+K_dψ_d⟩| = 1/(d − 1)`) and `R(d)² = (2(d − 1)/((d+1) cos²θ)) · ((((d+1)² + 2)/6) sin²θ − 1)`, with
+`σ_{ψ_d}(P_d)² = R(d)² (d+1) / ((d − 1)³ tan²θ)`.
 
 **Checks.**
 - The least eigenvalue of `2I − A_d` for `d = 2, 3, 4, 7` is `1`, `2 − √2`, `2 − 2cos(π/5)`,
@@ -874,14 +873,17 @@ eigenvalue `2/(d − 1)`, and `⟨T_d⟩ = ⟨P_d⟩ = 0` in `ψ_d`. Prove `path
 
 ### 10.5 Niven's theorem and the saturation of the inequality
 
-Prove `pathRatio_eq_one_iff_tan`: `R(d) = 1` iff equality holds in Robertson's inequality in
-`ψ_d`, iff `(T_d − ⟨T_d⟩)ψ_d` and `(P_d − ⟨P_d⟩)ψ_d` are linearly dependent with purely imaginary
-ratio, iff `F(j) = p_j tan(jθ)` is constant in `j`; `F(1) = F(2)` is equivalent to
-`cos²θ = (d − 1)/4`. Niven's theorem: if `r` is rational and `cos(rπ)` is rational then
-`cos(rπ) ∈ {0, ±1/2, ±1}` (Mathlib `NumberTheory.Niven`). Prove `pathRatio_sq_eq_one_iff`:
-saturation forces `cos(2π/(d + 1)) = (d − 3)/2` to be rational, hence `d − 3 ∈ {0, ±1, ±2}`, and
-the equation holds only for `d = 2` and `d = 3`: `R(d) = 1 ↔ d = 2 ∨ d = 3`, and `R(d) > 1` for
-every `d ≥ 4`.
+The statement is known: it is proved for the open tight-binding chain with `d` sites in PhyslibAlpha
+(`uncertaintyRatio_eq_one_iff`, `one_lt_uncertaintyRatio`), where `R(d)` is the ratio of the
+uncertainty product of the maximal-current state to its Robertson bound. Here it is stated for
+`A_d`, `P_d` and `ψ_d` alone and proved by Niven's theorem. Prove `pathRatio_eq_one_iff_tan`: `R(d)
+= 1` iff equality holds in Robertson's inequality in `ψ_d`, iff `(T_d − ⟨T_d⟩)ψ_d` and `(P_d −
+⟨P_d⟩)ψ_d` are linearly dependent with purely imaginary ratio, iff `F(j) = p_j tan(jθ)` is constant
+in `j`; `F(1) = F(2)` is equivalent to `cos²θ = (d − 1)/4`. Niven's theorem: if `r` is rational and
+`cos(rπ)` is rational then `cos(rπ) ∈ {0, ±1/2, ±1}` (Mathlib `NumberTheory.Niven`). Prove
+`pathRatio_sq_eq_one_iff`: saturation forces `cos(2π/(d + 1)) = (d − 3)/2` to be rational, hence `d
+− 3 ∈ {0, ±1, ±2}`, and the equation holds only for `d = 2` and `d = 3`: `R(d) = 1 ↔ d = 2 ∨ d = 3`,
+and `R(d) > 1` for every `d ≥ 4`.
 
 **Checks.**
 - `F(1) = F(2) = −√3` for `d = 2`; `F(1) = F(3) = −1` for `d = 3`.
@@ -893,13 +895,15 @@ every `d ≥ 4`.
 
 ### 10.6 Monotonicity, bounds and the Szegő limit
 
-Prove `pathRatio_sq_strictMonoOn`: `d ↦ R(d)²` is strictly increasing on `{d | 3 ≤ d}` and
-`1 < R(d)² < π²/3 − 2` for `d ≥ 4`. Prove `tendsto_cos_sum`: for every continuous `g`,
-`(1/d) ∑_{k=1}^d g(2cos(kθ)) → (1/π) ∫₀^π g(2cos x) dx`, by Riemann sums on the explicit spectrum
-of 10.2 (Szegő's limit theorem for the tridiagonal Toeplitz sequence `A_d` with symbol `2cos x`).
-Prove `tendsto_pathRatio`: `(d − 1) σ_{ψ_d}(T_d) → π`,
-`σ_{ψ_d}(P_d)² → (π² − 6)/(3π²) = ∫₀¹ (2t − 1)² · 2 sin²(πt) dt` and
-`R(d) → √(π²/3 − 2)`, so `R(d) − 1 → √(π²/3 − 2) − 1 ≈ 0.135724 > 0`.
+These too are known for the same chain in PhyslibAlpha (`uncertaintyRatioSqForm_strictMonoOn`,
+`tendsto_uncertaintyRatio`, `uncertaintyRatio_lt_sqrt_pi_sq_div_three_sub_two`, with the closed form
+of `R(d)²` of 10.4 as `uncertaintyRatio_sq_eq`). Here they are stated on the matrices of 10.2 and
+10.3. Prove `pathRatio_sq_strictMonoOn`: `d ↦ R(d)²` is strictly increasing on `{d | 3 ≤ d}` and `1
+< R(d)² < π²/3 − 2` for `d ≥ 4`. Prove `tendsto_cos_sum`: for every continuous `g`, `(1/d) ∑_{k=1}^d
+g(2cos(kθ)) → (1/π) ∫₀^π g(2cos x) dx`, by Riemann sums on the explicit spectrum of 10.2 (Szegő's
+limit theorem for the tridiagonal Toeplitz sequence `A_d` with symbol `2cos x`). Prove
+`tendsto_pathRatio`: `(d − 1) σ_{ψ_d}(T_d) → π`, `σ_{ψ_d}(P_d)² → (π² − 6)/(3π²) = ∫₀¹ (2t − 1)² · 2
+sin²(πt) dt` and `R(d) → √(π²/3 − 2)`, so `R(d) − 1 → √(π²/3 − 2) − 1 ≈ 0.135724 > 0`.
 
 **Checks.**
 - `R(4) ≈ 1.008479`, `R(5) ≈ 1.018350`, `R(10) ≈ 1.055806`, `R(50) ≈ 1.114641`, below
@@ -1117,5 +1121,10 @@ every procedure for computing eigenvalues or cuts.
 - Gábor Szegő, "Beiträge zur Theorie der Toeplitzschen Formen", Math. Z. 6 (1920), 167–202.
 - A. Cantoni and P. Butler, "Properties of the eigenvectors of persymmetric matrices with
   applications to communication theory", IEEE Trans. Commun. 24 (1976), 804–809.
+- The open tight-binding chain, its maximal-current state and the constant `R(d)`: PhyslibAlpha,
+  `PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState` (`UncertaintyRatio`,
+  `Variances`, `LongChainLimit`, `LongChainMonotonicity`) and `Cube`, Eduardo Nava-Hernandez; the
+  closed form of `R(d)²` and the three statements of 10.5 and 10.6 are proved there, in chain
+  notation with `d` written as the number of sites.
 - The work of Fiedler, Anderson and Morley, Grone and Merris, Grone, and Bai is named as the
   sources above attribute it; no locator into it is given.
