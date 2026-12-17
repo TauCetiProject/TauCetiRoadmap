@@ -1499,6 +1499,9 @@ Layers 5–7; SemiRiemannianFoundations §§3.2–3.4.
 - Roadmaps on the Einstein equations consume Layer 5, the solution theory of Layers 6–7 for the
   reduced equations in wave coordinates, and Layer 11 for the conformal picture of Minkowski space;
   the stability of Minkowski space in wave coordinates is among them.
+  EinsteinEvolutionAndBlackHolesDictionary uses the Conventions and §1.3 for its Einstein–matter
+  systems and explicit stationary families, §§10.2 and 10.4 for the Einstein–Maxwell–scalar
+  system, and §§11.1–11.3 for null infinity and radiation fields.
 - Roadmaps on fundamental solutions consume Layers 2–4 (Riesz distributions, Hadamard's
   coefficients and the tail), and roadmaps on microlocal analysis on manifolds consume Layer 1 and
   the Gaussian beams of Layer 12.
