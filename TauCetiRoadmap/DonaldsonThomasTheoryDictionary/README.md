@@ -46,7 +46,8 @@ moduli.
 - Layer 3: twisted perverse sheaves, vanishing cycles, the DT perverse sheaf.
 - Layer 4: derived moduli of objects, quiver and flag stacks, slope stability of quiver
   representations, perfect complexes, homology with coefficients.
-- Layer 5: Gieseker and tilt stability, Mukai vectors, semistable moduli.
+- Layer 5: Joyce's weak stability conditions, Gieseker and tilt stability, Mukai vectors,
+  semistable moduli.
 - Layer 6: stack functions, motivic Hall algebras, ε and Joyce–Song invariants.
 - Layer 7: cohomological and categorical Hall products.
 - Layer 8: Lie algebra objects and BPS sheaves.
@@ -1044,27 +1045,45 @@ MixedHodgeModulesAndIrregularHodgeTheory and Tau Ceti.
 
 ### 5.1 Pure sheaves and Gieseker stability
 
-Let X be a projective scheme over a field K with an ample line bundle O_X(1) (JS12 Example 3.8,
-pp. 27–28; JOY07C Definitions 4.1 and 4.2, p. 15, Definition 4.7, p. 19, Example 4.16, pp. 22–23,
-and Theorem 4.20, p. 24; PT09 §0, p. 3).
+Let X be a projective scheme over a field K with an ample line bundle O_X(1) (JS12 Definitions 3.5
+and 3.7, pp. 26–27, and Example 3.8, pp. 27–28; JOY07C Assumption 3.7, p. 11, Definitions 4.1 and
+4.2, p. 15, Definition 4.3, p. 16, Definitions 4.6 and 4.7, p. 19, Example 4.16, pp. 22–23, and
+Theorem 4.20, p. 24; PT09 §0, p. 3).
 
 - **Purity.** A coherent sheaf E is pure of dimension e when E and all its nonzero subsheaves have
   support of dimension e.
 - **Reduced Hilbert polynomials.** P_E(n) = χ(E(n)). The reduced Hilbert polynomial p_E is P_E
   divided by its leading coefficient, a monic polynomial.
+- **Joyce's weak stability conditions.** Let A be an abelian category, K(A) the quotient of K₀(A)
+  by a fixed subgroup, and C(A) ⊆ K(A) the set of classes of nonzero objects. A weak stability
+  condition on A in Joyce's sense is a triple (τ, T, ≤) of a totally ordered set (T, ≤) and a map
+  τ : C(A) → T with the weak seesaw property: whenever β = α + γ in C(A), either
+  τ(α) ≤ τ(β) ≤ τ(γ) or τ(α) ≥ τ(β) ≥ τ(γ) (JOY07C Definition 4.1). No central charge is involved.
+  A nonzero object E is τ-semistable when τ([S]) ≤ τ([E/S]) for every subobject S ⊂ E with
+  S ≠ 0, E, and τ-stable when < holds (JOY07C Definition 4.2). A is τ-artinian when there is no
+  infinite chain of subobjects ⋯ ⊂ A₂ ⊂ A₁ ⊂ E with A_(n+1) ≠ A_n and
+  τ([A_(n+1)]) ≥ τ([A_n/A_(n+1)]) for all n (JOY07C Definition 4.3). Now let K be algebraically
+  closed and A a K-linear noetherian abelian category with finite-dimensional Ext groups, in which a
+  nonzero object has a nonzero class, with algebraic K-stacks 𝔐^α of objects of class α (JOY07C
+  Assumption 3.7, cited; it holds for coherent sheaves on a projective K-scheme, Example 4.16, and
+  for finite-dimensional representations of a quiver with relations, §4.3). The τ-semistable
+  objects of class α form an open substack 𝔐^α_ss(τ) of 𝔐^α (JOY07C Definition 4.6; JS12
+  Definition 3.7; cited). (τ, T, ≤) is permissible when A is τ-artinian and, for every α ∈ C(A),
+  the set of K-points of 𝔐^α_ss(τ) is constructible in the sense of 0.1, that is, 𝔐^α_ss(τ) is of
+  finite type (JOY07C Definition 4.7; JS12 Definition 3.7).
 - **Gieseker stability as a weak stability condition.** On the classes of nonzero sheaves,
   τ(E) = p_E with the order of the Conventions, in which lower degree is larger. For K
-  algebraically closed, τ is a permissible weak stability condition on coh(X): for X smooth this is
-  JS12 Example 3.8, and for any projective X it is JOY07C Example 4.16 (pp. 22–23) with Theorem 4.20
-  (p. 24), cited. E is τ-semistable when τ(F) ≤ τ(E/F) for every subsheaf 0 ≠ F ⊊ E, and τ-stable
-  when < holds.
+  algebraically closed, τ is a permissible weak stability condition on coh(X) in the sense above:
+  for X smooth this is JS12 Example 3.8, and for any projective X it is JOY07C Example 4.16
+  (pp. 22–23) with Theorem 4.20 (p. 24), cited. As there, E is τ-semistable when τ(F) ≤ τ(E/F) for
+  every subsheaf 0 ≠ F ⊊ E, and τ-stable when < holds.
 - **Purity of semistable sheaves.** A τ-semistable sheaf is pure: a subsheaf of smaller dimension has
   larger τ. On pure sheaves of dimension e, semistability says p_F ≤ p_E for all 0 ≠ F ⊊ E, and
   stability says p_F < p_E.
 
-*Needs:* SchemeAndStackFoundations §2.6 (cohomology of coherent sheaves), §4.14 (Hilbert
-polynomials); MinimalModelProgramDictionary §7.3 (Gieseker stability of torsion-free sheaves, for
-the agreement Check).
+*Needs:* 0.1 (constructible sets); SchemeAndStackFoundations §1.19 (algebraic stacks), §2.6
+(cohomology of coherent sheaves), §4.14 (Hilbert polynomials); MinimalModelProgramDictionary §7.3
+(Gieseker stability of torsion-free sheaves, for the agreement Check).
 
 **Checks.**
 
@@ -1081,6 +1100,12 @@ the agreement Check).
   each has p ≤ p_(O_X); and the summand O_X ⊕ 0 has the same reduced Hilbert polynomial. On X = ℙ¹ ⊔
   pt it is not semistable: the subsheaf O_pt ⊕ 0 has τ of degree 0, larger than τ of its quotient
   O_(ℙ¹) ⊕ O_X, of degree 1.
+- A constant τ, with T a point, is a weak stability condition on every A, and every nonzero object
+  is τ-semistable. On finite-dimensional representations of a quiver with relations it is
+  permissible, as is every weak stability condition there (JOY07C Corollary 4.13, p. 21). On
+  coh(ℙ¹) it is not: the chain ⋯ ⊂ O(−2) ⊂ O(−1) ⊂ O shows that coh(ℙ¹) is not τ-artinian, and the
+  sheaves O(n) ⊕ O(−n), n ≥ 0, all of rank 2 and degree 0, have h⁰ ≥ n + 1, so no substack of
+  finite type contains them all.
 
 ### 5.2 Tilt stability on threefolds
 
@@ -1158,10 +1183,13 @@ pp. 2381–2382; TV07 introduction, pp. 8–9; BM14 §5, pp. 17–18).
 - **Universally gluable complexes.** For a base T, a T-perfect complex E on X × T is universally
   gluable when Ext^i(E_t, E_t) = 0 for i < 0 at every geometric point t. These form an algebraic
   stack locally of finite presentation (LIE06 Theorem 4.2.1, cited).
-- **Semistable loci.** For σ Bridgeland or tilt, M^σ(v) is the substack of universally gluable
-  complexes whose fibres at geometric points are σ-semistable of class v with phase in the fixed
-  interval. For Gieseker stability, M(v) is the stack of flat families of semistable sheaves of
-  class v.
+- **Semistable loci.** For σ Bridgeland, M^σ(v) is the substack of universally gluable complexes
+  whose fibres at geometric points are σ-semistable of class v with phase in the fixed interval.
+  Tilt stability is defined in 5.2 on a heart, not through phases: for σ = ν_(ω,B) on a threefold
+  X, M^σ(v) is the substack of universally gluable complexes whose fibres at geometric points lie in
+  B_(ω,B) and are ν_(ω,B)-semistable of class v, and for σ = ν_(b,w), with an integer k fixed, the
+  substack of those whose fibres E satisfy E[k] ∈ A_b and are ν_(b,w)-semistable of class v. For Gieseker stability, M(v) is the
+  stack of flat families of semistable sheaves of class v.
 - **Gieseker stability (cited).** M(v) is open and quasi-compact in the stack of coherent sheaves on
   X and has a proper good moduli space M(v) → M(v)^gms (AHLH23 Examples 7.25 and 7.28 with Theorem
   7.27). Two ℂ-points of M(v) have the same image exactly when the sheaves are S-equivalent (ALP13
@@ -1195,7 +1223,8 @@ SchemeAndStackFoundations §1.33 (good moduli spaces); AlgebraicModuliForArithme
   and M(v) is the Picard stack Pic^d of AlgebraicModuliForArithmeticGeometry §7.3.
 - On a K3 surface with v = (0, 0, 1), the semistable sheaves are the skyscrapers k(x), each with
   automorphism group 𝔾_m. So M(v) ≅ S × B𝔾_m, with good moduli space S.
-- The shift [1] identifies M^σ(v) with M^σ(−v) for the phase interval shifted by 1.
+- For σ Bridgeland, the shift [1] identifies M^σ(v) with M^σ(−v) for the phase interval shifted
+  by 1.
 - On a smooth projective curve, σ = (Coh, Z) with Z = −deg + i·rank and cl = (rank, deg) onto Γ = ℤ²
   meets the conditions of the Bridgeland bullet with σ₀ = σ: Z(Γ) ⊆ ℤ + iℤ, the support property
   holds because Z is injective on Γ ⊗ ℝ, Coh is the standard heart and has generic flatness by the
@@ -1212,7 +1241,7 @@ SchemeAndStackFoundations §1.33 (good moduli spaces); AlgebraicModuliForArithme
 
 ### Dependencies
 
-Layer 5 depends on Layer 4, SchemeAndStackFoundations, BridgelandStability,
+Layer 5 depends on Layers 0 and 4, SchemeAndStackFoundations, BridgelandStability,
 EtaleDualityAndPerverseSheaves, AlgebraicModuliForArithmeticGeometry and its Part II, K3Surfaces,
 and MinimalModelProgramDictionary.
 
@@ -1335,11 +1364,11 @@ SchemeAndStackFoundations §4.14 (Quot schemes).
 
 ### 6.3 Joyce's ε stack functions
 
-Let (τ, T, ≤) be a permissible weak stability condition on A, for example Gieseker stability (5.1),
-and δ^α_ss(τ) the characteristic stack function of the τ-semistable locus of class α (JS12
-Definition 3.10 with (3.4), p. 28; Theorem 3.11, p. 29; §3.1 with Proposition 3.4, p. 26; JOY07C
-Definition 8.1, (112), p. 58, and Theorem 8.7, p. 63; JOY07A Definition 5.5, p. 33, Definition
-5.13, p. 37, and Theorem 5.17, p. 45).
+Let (τ, T, ≤) be a permissible weak stability condition on A in Joyce's sense (5.1), for example
+Gieseker stability (5.1), and δ^α_ss(τ) the characteristic stack function of the τ-semistable locus
+𝔐^α_ss(τ) of class α (JS12 Definition 3.10 with (3.4), p. 28; Theorem 3.11, p. 29; §3.1 with
+Proposition 3.4, p. 26; JOY07C Definition 8.1, (112), p. 58, and Theorem 8.7, p. 63; JOY07A
+Definition 5.5, p. 33, Definition 5.13, p. 37, and Theorem 5.17, p. 45).
 
 - **ε.** ε̄^α(τ) = Σ_(n≥1) ((−1)^(n−1)/n) Σ δ^(α₁)_ss * ⋯ * δ^(α_n)_ss, summed over
   α₁ + ⋯ + α_n = α with τ(α_i) = τ(α) and all semistable loci nonempty. The sum is finite by
@@ -2133,8 +2162,9 @@ algebras); Tau Ceti `TauCeti.twistedMonoidAlgebra`; BridgelandStability §0.1 (s
   have different phases. Its Ext¹ is 0, the orientation factor is 1 and dim Ext⁰ = 2, so
   w(E₁ ⊕ E₂) = 𝕃, and its stabiliser 𝔾_m² is special, so the coefficient of ê_(γ₁+γ₂) in A^mot_V is
   𝕃/(𝕃 − 1)². This is the product of the coefficients 𝕃^(1/2)/(𝕃 − 1) of ê_(γ₁) and ê_(γ₂) on the
-  two rays ℝ_(>0)Z(γ_i), as the Factorization Property requires (KS08 Theorem 7, p. 95). Integrating
-  over the semistable objects of class γ₁ + γ₂ alone would give 0.
+  two rays ℝ_(>0)Z(γ_i), as the Factorization Property requires; KS08 Theorem 7 (p. 95) proves that
+  property assuming the integral identity, KS08 Conjecture 4 (§4.4, p. 69). Integrating over the
+  semistable objects of class γ₁ + γ₂ alone would give 0.
 
 ### Examples
 
@@ -2326,8 +2356,9 @@ stacks, framed representations and noncommutative Hilbert schemes; slope stabili
 representations and semistable quiver moduli; the stack of perfect complexes with its direct sum,
 scalar action, rigidification, components and pairs; topological realisations and Borel–Moore
 homology of stacks with operations computed on approximations, and cohomology and pushforward with
-perverse coefficients; Gieseker stability for pure sheaves of any dimension, tilt stability on
-threefolds, Mukai vectors and moduli of semistable objects; stack functions with their virtual-rank
+perverse coefficients; Joyce's weak stability conditions on abelian categories and their
+permissibility, Gieseker stability for pure sheaves of any dimension, tilt stability on threefolds,
+Mukai vectors and moduli of semistable objects; stack functions with their virtual-rank
 projections and Euler-characteristic quotients, motivic Hall algebras, ε and Joyce–Song invariants;
 cohomological Hall algebras of quivers with and without potential and the categorical Hall product;
 Lie algebra objects and half Kac–Moody objects in perverse sheaves, and BPS sheaves; graded vertex
