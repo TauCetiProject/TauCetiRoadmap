@@ -142,7 +142,7 @@ splitting field of `f` over `K`; `τ` is the composite of the two isomorphisms o
 
 *Needs:* Mathlib `Polynomial.IsSplittingField`,
 `IntermediateField.adjoin_rootSet_isSplittingField`; Tau Ceti
-`Polynomial.natCard_gal_dvd_factorial_natDegree` (for the comparison).
+`TauCeti.natCard_gal_dvd_factorial_natDegree` (for the comparison).
 
 - **Splitting fields of cofactors** (`IsSplittingField.of_map_eq_mul`): if `L` is a splitting
   field of `f ≠ 0` over `K`, `E` is an intermediate field and `f = r q` over `E` with every root of
@@ -151,7 +151,7 @@ splitting field of `f` over `K`; `τ` is the composite of the two isomorphisms o
 - **Degree bound** (`IsSplittingField.finrank_dvd_factorial_natDegree`): for every `f ∈ K[X]` of
   degree `n`, `[L : K]` divides `n!` (Lang, Chapter V, Exercise 8, p. 253; Milne, Proposition
   2.7, p. 29, has the weaker bound `[L : K] ≤ n!`). No separability is assumed; for separable `f`
-  this is Tau Ceti's `Polynomial.natCard_gal_dvd_factorial_natDegree`, since then
+  this is Tau Ceti's `TauCeti.natCard_gal_dvd_factorial_natDegree`, since then
   `[L : K] = |Gal(f/K)|`.
 
 *Proof route.* Strong induction on `n`, over all fields at once. If `n ≤ 1`, `L = K`. If `f` has
@@ -580,7 +580,7 @@ Escofier's count: `[F(t) : F(t)^{Sₙ}] = n!` by Artin's theorem, `F(t)` is a sp
 `Equiv.Perm.not_isSolvable`; Tau Ceti `Polynomial.HasFullSymmetricGaloisGroup`,
 `Polynomial.hasFullSymmetricGaloisGroup_iff_natCard_gal_eq_factorial_natDegree`,
 `Polynomial.HasFullSymmetricGaloisGroup.nonempty_mulEquiv`; for the Checks,
-`Polynomial.isSolvable_gal_of_natDegree_le_four` and [Galois groups of polynomials, part III] 3.2
+`TauCeti.isSolvable_gal_of_natDegree_le_four` and [Galois groups of polynomials, part III] 3.2
 (Tau Ceti `TauCeti.isSolvable_gal_iff_forall_rootSet_mem_solvableByRad`).
 
 **Definition** (`genericPolynomial F n`): `Xⁿ + a₁Xⁿ⁻¹ + ⋯ + aₙ` over `F(a₁, …, aₙ)`, the image
@@ -642,7 +642,7 @@ solvable (`Equiv.Perm.not_isSolvable`).
 - `n = 0, 1`: the general polynomial is `1` or `X + a₁`, separable with at most one root; its
   splitting field is `F(a)` itself, of degree `1 = 0! = 1!`, and the Galois group is trivial.
 - `n ≤ 4` over a field `F` of characteristic `0`: the Galois group is solvable (Tau Ceti's
-  `Polynomial.isSolvable_gal_of_natDegree_le_four`), so the roots are expressible by radicals by
+  `TauCeti.isSolvable_gal_of_natDegree_le_four`), so the roots are expressible by radicals by
   [Galois groups of polynomials, part III] 3.2 (Tau Ceti's
   `TauCeti.isSolvable_gal_iff_forall_rootSet_mem_solvableByRad`), and `n ≥ 5` cannot be weakened
   there.
@@ -956,7 +956,7 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
   `TauCeti/FieldTheory/AbelRuffini/PrimeDegree.lean`). The route to Abel–Ruffini uses only
   Mathlib's direction (`isSolvable_gal_of_irreducible`); that the roots of polynomials of degree
   at most four in characteristic `0` are expressible by radicals is its 3.2 applied to Tau Ceti's
-  `Polynomial.isSolvable_gal_of_natDegree_le_four`, and Layer 4 gives the explicit formulas. That
+  `TauCeti.isSolvable_gal_of_natDegree_le_four`, and Layer 4 gives the explicit formulas. That
   the roots of the quintics of 5.4 are not expressible by radicals is the prime-degree corollary
   of its 3.2.
 - The Galois groups of cubics and quartics (by discriminant and resolvent cubic), the resolvent
@@ -1104,7 +1104,7 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
 
 ### From Tau Ceti
 
-- `Polynomial.natCard_gal_dvd_factorial_natDegree` (`TauCeti/FieldTheory/GaloisGroups/Degree.lean`):
+- `TauCeti.natCard_gal_dvd_factorial_natDegree` (`TauCeti/FieldTheory/GaloisGroups/Degree.lean`):
   `|Gal(f/K)|` divides `n!` (1.2, comparison).
 - `TauCeti.kummerField`, `TauCeti.kummerField_mono`, `TauCeti.kummerField_le_iff`,
   `TauCeti.finrank_kummerField`, `TauCeti.isAbelianGalois_kummerField`,
@@ -1159,7 +1159,7 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
   carried by the coordinates onto the symmetric polynomials, and form a polynomial algebra on
   the elementary symmetric invariants. Together they are the theorem of which 5.2 is the form
   on `F(t₁, …, tₙ)` (5.2, and *Scope*).
-- `Polynomial.isSolvable_gal_of_natDegree_le_four` (`TauCeti/FieldTheory/GaloisGroups/Degree.lean`):
+- `TauCeti.isSolvable_gal_of_natDegree_le_four` (`TauCeti/FieldTheory/GaloisGroups/Degree.lean`):
   degree at most four (5.3, Checks; *Scope*).
 - `TauCeti.isSolvable_iff_forall_mem_solvableByRad`,
   `TauCeti.isSolvable_gal_iff_forall_rootSet_mem_solvableByRad`
