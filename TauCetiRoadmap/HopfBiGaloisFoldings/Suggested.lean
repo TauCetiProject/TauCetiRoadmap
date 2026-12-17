@@ -19,15 +19,15 @@ theorem blockIdempotent_mul_of_ne {K k : Type*} [DecidableEq K] [Semiring k]
   sorry
 
 /-- Complex specialization of the algebraic Fourier idempotent in §0.3. -/
-noncomputable def fourierIdempotent {Σ : Type*} [CommGroup Σ] [Fintype Σ]
-    (t : Σ →* ℂˣ) : MonoidAlgebra ℂ Σ := by
+noncomputable def fourierIdempotent {SigmaGroup : Type*} [CommGroup SigmaGroup] [Fintype SigmaGroup]
+    (t : SigmaGroup →* ℂˣ) : MonoidAlgebra ℂ SigmaGroup := by
   classical
-  exact (Fintype.card Σ : ℂ)⁻¹ •
-    ∑ p : Σ, MonoidAlgebra.single p ((t p : ℂ)⁻¹)
+  exact (Fintype.card SigmaGroup : ℂ)⁻¹ •
+    ∑ p : SigmaGroup, MonoidAlgebra.single p ((t p : ℂ)⁻¹)
 
 /-- The inverse character and cardinality normalization give an idempotent. -/
-theorem fourierIdempotent_mul_self {Σ : Type*} [CommGroup Σ] [Fintype Σ]
-    (t : Σ →* ℂˣ) :
+theorem fourierIdempotent_mul_self {SigmaGroup : Type*} [CommGroup SigmaGroup] [Fintype SigmaGroup]
+    (t : SigmaGroup →* ℂˣ) :
     fourierIdempotent t * fourierIdempotent t = fourierIdempotent t := by
   sorry
 
