@@ -576,30 +576,48 @@ Build the framework of Lempp–Lerman (pp. 2–5) for `n + 1` trees:
 Lempp–Lerman assume that the use of a given functional is bounded by the stage at which a
 computation first appears (p. 2), and that uses are increasing in the argument and nondecreasing in
 the stage (p. 14). The stage computations of ComputabilityTheory §0.2 have neither property (the
-Check of ComputabilityTheory §9.1 has stage uses `0, 2, 0` at arguments `0, 1, 2`). Prove the
-normalization: there is a computable map `e ↦ ê` on programs, with **recorded uses** `û`, such that
-for every oracle `X` and every sequence of oracle stages `X_s`:
+Check of ComputabilityTheory §9.1 has stage uses `0, 2, 0` at arguments `0, 1, 2`).
 
-- `Φ_ê^X ⊆ Φ_e^X`, with equality at `x` whenever `Φ_e^X(y)↓` for all `y ≤ x`; in particular
-  `Φ_ê^X = Φ_e^X` when `Φ_e^X` is total;
-- convergence of `Φ_{ê,s}^{X_s}` at `x` implies convergence at every `y < x`;
-- the recorded use bounds the queries: if `Φ_{ê,s}^{X_s}(x)↓` with recorded use `û(x, s)` and
-  `X_t` agrees with `X_s` below `û(x, s)`, then `Φ_{ê,t}^{X_t}(x)↓` with the same value for `t ≥ s`;
-- `û(x, s) ≤ s`; `û` is strictly increasing in `x` among the arguments converging at stage `s`;
-  and `û(x, s) ≤ û(x, s')` for `s ≤ s'` at which `x` converges.
+Define a **normalized stage approximation**, separate from ComputabilityTheory's stage evaluation,
+for a program `e` and a sequence of stage answers `X_s`. At stage `s`, simulate `e` on each argument
+`y` with the stage evaluation of ComputabilityTheory §0.2 at stage `⌊s/2⌋` against `X_s`; these
+restricted simulations have arguments and uses at most `⌊s/2⌋`. The **recorded use** `û(x, s)` is
+`x + 1` plus the largest use of a convergent restricted simulation at an argument `y ≤ x` and a
+stage `t ≤ s`. The normalized computation `Φ̂_{e,s}^{X}(x)` converges when `x < ⌊s/2⌋` and the
+restricted simulations at stage `s` converge at every `y ≤ x`, with the value of the simulation at
+`x`. The recorded use depends on the answers of all stages up to `s`, not only on `X_s`. Prove:
 
-The recorded use at `(x, s)` is `x + 1` plus the largest use of a convergent `Φ_{e,t}^{X_t}(y)`
-with `y ≤ x` and `t ≤ s`, and `Φ_{ê,s}^{X_s}(x)` converges when `Φ_{e,s}^{X_s}(y)` converges for
-all `y ≤ x` and the recorded use is at most `s`.
+- `û(x, s) ≤ s` whenever `x < ⌊s/2⌋`; `û` is strictly increasing in `x` and nondecreasing in `s`;
+- convergence at `x` implies convergence at every `y < x`, at the same stage;
+- persistence: if `Φ̂_{e,s}^{X}(x)↓ = v`, `s ≤ t` and `X_t` agrees with `X_s` below `û(x, s)`, then
+  `Φ̂_{e,t}^{X}(x)↓ = v`; if the answers agree with `X_s` below `û(x, s)` at every stage from `s`
+  to `t`, then `û(x, t) = û(x, s)`, so the use stays bounded by the stage at which the computation
+  first appears;
+- eventual convergence and stabilization: if the answers converge pointwise to answers `Y` and
+  `Φ_e^Y(y)↓` for every `y ≤ x`, then from some stage on `Φ̂_{e,s}^{X}(x)↓ = Φ_e^Y(x)` and `û(x, s)`
+  is constant;
+- the answers of a c.e. approximation `A_s` converge pointwise to the answers of `⋃_s A_s`, so the
+  previous item applies to the stage approximations of c.e. sets.
 
-*Needs:* ComputabilityTheory §0.2.
+The functional with these stage computations is an index transformation `e ↦ ê` with
+`Φ_ê^Y(x) = Φ_e^Y(x)` whenever `Φ_e^Y(y)↓` for all `y ≤ x`; in particular `Φ_ê^Y = Φ_e^Y` when
+`Φ_e^Y` is total, which is the case in which §4.3 applies it.
+
+*Needs:* ComputabilityTheory §0.2 (Tau Ceti `TauCeti.Oracle.Single.Code.evalStage`,
+`TauCeti.Oracle.Single.Code.evalStage_use_le`,
+`TauCeti.Oracle.Single.Code.evalStage_eq_some_of_eqOn`).
 
 **Checks.**
 
-- Let `Φ_e` return the oracle's answer at `1` on input `0` (use `2`) and return `0` without queries
-  on input `1` (use `0`). The recorded uses are `1 + 2 = 3` at `0` and `2 + 2 = 4` at `1`, so the
-  two arguments converge from stages `3` and `4` on. The running maximum of the uses alone, `2, 2`,
-  is not strictly increasing.
+- The halving is what makes persistence hold. Take the recorded use over unrestricted stage
+  computations, with convergence when it is at most `s`, and the program that queries `0` and, on
+  answer `1`, also `3` (use `4`; otherwise use `1`). At `x = 2` the computation converges at stage
+  `4` with recorded use `4`. If the answer at `0` is `1` at stage `5` only, the recorded use at
+  stage `6` is `7 > 6`, so the computation diverges at stage `6` although its answers agree with
+  those of stage `4` everywhere.
+- The running maximum of the raw uses is not strictly increasing: a program returning the answer
+  at `1` on input `0` (use `2`) and `0` without queries on input `1` (use `0`) has running maxima
+  `2, 2`; the summand `x + 1` makes them `3, 4`.
 
 ### Examples
 
@@ -832,6 +850,9 @@ Outside this roadmap:
   `TauCeti.ArithmeticalHierarchy.isSigma_one_jump`,
   `TauCeti.ArithmeticalHierarchy.isSigma_two_iff_isSigma_one_jump`,
   `TauCeti.Approximation.computableIn_jump_iff_exists_converges`;
+- stage evaluation (§3.6): `TauCeti.Oracle.Single.Code.evalStage`,
+  `TauCeti.Oracle.Single.Code.evalStage_use_le`,
+  `TauCeti.Oracle.Single.Code.evalStage_eq_some_of_eqOn`, `TauCeti.Oracle.Single.Code.setAnswers`;
 - constructions: `TauCeti.friedberg_muchnik`, `TauCeti.exists_low_degree_mem_Ioo`,
   `TauCeti.not_covBy_degree_of_rePred` (the last for the Check of §2.3).
 

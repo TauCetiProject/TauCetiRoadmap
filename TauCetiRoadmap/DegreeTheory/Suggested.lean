@@ -33,7 +33,9 @@ Definitions:
 * `TruePath.MillerOutcome` and Miller's stage guesses `TruePath.Miller.guess` (§3.2);
 * `Preservation.Successive`, `Preservation.Hyp` (§3.3);
 * `TrueStages.limSet`, `TrueStages.IsTrueStage`, `TrueStages.Survives`, `TrueStages.Permanent`,
-  `TrueStages.Commitment`, `TrueStages.Current`, `TrueStages.HatConvention` (§3.4).
+  `TrueStages.Commitment`, `TrueStages.Current`, `TrueStages.HatConvention` (§3.4);
+* `Normalization.sim`, `Normalization.recUse`, `Normalization.normStage`,
+  `Normalization.Converges`: the normalized stage approximation and its recorded uses (§3.6).
 
 Not prototyped: the conditions of §§1.1–1.5 beyond `1`-genericity, the function trees of Layer 2,
 the iterated trees of strategies of §3.5, and the constructions of Layer 4.
@@ -43,7 +45,7 @@ degree covers `⊥` among the degrees of partial functions; a partial degree abo
 nonzero set degree); the join, bottom and jump of `SetDegree`; the Friedberg–Muchnik Check of §0.3;
 the corollaries of §1.4 from Spector's theorem; the Check of §2.2 (`SetDegree` is not densely
 ordered); the corollaries of §2.3 (a minimal set degree contains no c.e. set; `R ⊊ D(≤0′)`);
-everything in §§3.1–3.4; the corollaries of §§4.2–4.4 from the headline statements.
+everything in §§3.1–3.4 and 3.6; the corollaries of §§4.2–4.4 from the headline statements.
 
 Admitted, with `sorry`: every other theorem below.
 -/
@@ -1483,6 +1485,259 @@ theorem eq_lim_of_unbounded_needs_finite :
 
 
 end TauCetiRoadmap.DegreeTheory.TrueStages
+
+/-! ### §3.6 Normalized uses
+
+A normalized stage approximation built on Tau Ceti's stage evaluation `Code.evalStage`. At stage
+`s` the program is simulated with fuel `s / 2` against the stage-`s` answers, so arguments, outputs
+and uses of the simulations are below `s / 2`; the recorded use at `(x, s)` is `x + 1` plus the
+largest use of these restricted simulations at arguments `y ≤ x` and stages `t ≤ s`. It is at most
+`s` at every converging argument, strictly increasing in the argument and nondecreasing in the
+stage, and a convergent computation persists while the answers below its recorded use are
+unchanged. -/
+
+namespace TauCetiRoadmap.DegreeTheory.Normalization
+
+open TauCeti.Oracle.Single Code
+
+variable (σ : ℕ → ℕ → Option ℕ) (c : Code)
+
+/-- The restricted raw simulation at stage `s`: Tau Ceti's stage evaluation with fuel `s / 2`
+against the stage-`s` answers. Its inputs, outputs and uses are below `s / 2`. -/
+def sim (s y : ℕ) : Option Halt := evalStage (σ s) (s / 2) c y
+
+/-- The use contributed by argument `y` at stage `t`, or `0` when the simulation fails. -/
+def contrib (t y : ℕ) : ℕ := ((sim σ c t y).map Halt.use).getD 0
+
+/-- The historical maximum of the restricted uses at arguments `y ≤ x` and stages `t ≤ s`. -/
+def histUse (x s : ℕ) : ℕ :=
+  ((Finset.range (s + 1)) ×ˢ (Finset.range (x + 1))).sup fun p => contrib σ c p.1 p.2
+
+/-- The recorded use at `(x, s)`. -/
+def recUse (x s : ℕ) : ℕ := x + 1 + histUse σ c x s
+
+/-- The normalized stage computation: it converges at `x` at stage `s` when `x < s / 2` and the
+restricted simulations at all `y ≤ x` converge; its value is that of the simulation at `x`. -/
+def normStage (s x : ℕ) : Option ℕ :=
+  if x < s / 2 ∧ ∀ y ≤ x, (sim σ c s y).isSome then (sim σ c s x).map Halt.output else none
+
+variable {σ c}
+
+theorem contrib_le (t y : ℕ) : contrib σ c t y ≤ t / 2 := by
+  unfold contrib
+  cases h : sim σ c t y with
+  | none => simp
+  | some d => simpa using evalStage_use_le h
+
+theorem contrib_le_histUse {x s t y : ℕ} (ht : t ≤ s) (hy : y ≤ x) :
+    contrib σ c t y ≤ histUse σ c x s :=
+  Finset.le_sup (f := fun p : ℕ × ℕ => contrib σ c p.1 p.2) (b := (t, y))
+    (Finset.mem_product.2 ⟨Finset.mem_range.2 (by omega), Finset.mem_range.2 (by omega)⟩)
+
+theorem histUse_le (x s : ℕ) : histUse σ c x s ≤ s / 2 :=
+  Finset.sup_le fun _p hp => (contrib_le _ _).trans (Nat.div_le_div_right
+    (Nat.lt_succ_iff.1 (Finset.mem_range.1 (Finset.mem_product.1 hp).1)))
+
+/-- The recorded use is bounded by the stage at every argument below `s / 2`. -/
+theorem recUse_le {x s : ℕ} (hx : x < s / 2) : recUse σ c x s ≤ s := by
+  have := histUse_le (σ := σ) (c := c) x s
+  unfold recUse; omega
+
+/-- The recorded use is strictly increasing in the argument. -/
+theorem recUse_strictMono (s : ℕ) : StrictMono fun x => recUse σ c x s := by
+  intro x x' h
+  have : histUse σ c x s ≤ histUse σ c x' s :=
+    Finset.sup_mono (Finset.product_subset_product (subset_refl _)
+      (Finset.range_mono (by omega)))
+  simp only [recUse]; omega
+
+/-- The recorded use is nondecreasing in the stage. -/
+theorem recUse_mono_stage (x : ℕ) : Monotone fun s => recUse σ c x s := by
+  intro s s' h
+  have : histUse σ c x s ≤ histUse σ c x s' :=
+    Finset.sup_mono (Finset.product_subset_product (Finset.range_mono (by omega))
+      (subset_refl _))
+  simp only [recUse]; omega
+
+theorem normStage_eq_some_iff {s x v : ℕ} :
+    normStage σ c s x = some v ↔
+      x < s / 2 ∧ (∀ y ≤ x, (sim σ c s y).isSome) ∧ (sim σ c s x).map Halt.output = some v := by
+  unfold normStage
+  split_ifs with h
+  · exact ⟨fun hv => ⟨h.1, h.2, hv⟩, fun hv => hv.2.2⟩
+  · simp only [false_iff]
+    exact fun hv => h ⟨hv.1, hv.2.1⟩
+
+/-- Convergence at `x` implies convergence at every smaller argument, at the same stage. -/
+theorem normStage_isSome_of_le {s x y : ℕ} (h : (normStage σ c s x).isSome) (hy : y ≤ x) :
+    (normStage σ c s y).isSome := by
+  obtain ⟨v, hv⟩ := Option.isSome_iff_exists.1 h
+  obtain ⟨hx, hall, -⟩ := normStage_eq_some_iff.1 hv
+  obtain ⟨d, hd⟩ := Option.isSome_iff_exists.1 (hall y hy)
+  exact Option.isSome_iff_exists.2 ⟨d.output, normStage_eq_some_iff.2
+    ⟨by omega, fun z hz => hall z (hz.trans hy), by simp [hd]⟩⟩
+
+/-- **Persistence.** A convergent normalized computation persists, with the same value, at every
+subsequent stage whose answers agree with the current ones below the recorded use. -/
+theorem normStage_persist {s t x v : ℕ} (h : normStage σ c s x = some v) (hst : s ≤ t)
+    (hagree : Set.EqOn (σ s) (σ t) (Set.Iio (recUse σ c x s))) :
+    normStage σ c t x = some v := by
+  obtain ⟨hx, hall, hv⟩ := normStage_eq_some_iff.1 h
+  have hdiv : s / 2 ≤ t / 2 := Nat.div_le_div_right hst
+  have key : ∀ y ≤ x, ∀ d, sim σ c s y = some d → sim σ c t y = some d := by
+    intro y hy d hd
+    have hu : d.use ≤ histUse σ c x s := by
+      have := contrib_le_histUse (σ := σ) (c := c) (le_refl s) hy
+      simpa [contrib, hd] using this
+    exact evalStage_eq_some_of_eqOn hd
+      (hagree.mono fun z hz => by simp only [Set.mem_Iio, recUse] at hz ⊢; omega) hdiv
+  refine normStage_eq_some_iff.2 ⟨by omega, fun y hy => ?_, ?_⟩
+  · obtain ⟨d, hd⟩ := Option.isSome_iff_exists.1 (hall y hy)
+    simp [key y hy d hd]
+  · obtain ⟨d, hd⟩ := Option.isSome_iff_exists.1 (hall x le_rfl)
+    rw [key x le_rfl d hd]; rwa [hd] at hv
+
+/-- While the answers agree with those of stage `s` below the recorded use of a convergent
+computation at `x`, the restricted simulations at `y ≤ x` are unchanged. -/
+theorem sim_eq_of_eqOn {s t x v : ℕ} (h : normStage σ c s x = some v) (hst : s ≤ t)
+    (hagree : Set.EqOn (σ s) (σ t) (Set.Iio (recUse σ c x s))) {y : ℕ} (hy : y ≤ x) :
+    sim σ c t y = sim σ c s y := by
+  obtain ⟨-, hall, -⟩ := normStage_eq_some_iff.1 h
+  obtain ⟨d, hd⟩ := Option.isSome_iff_exists.1 (hall y hy)
+  have hu : d.use ≤ histUse σ c x s := by
+    have := contrib_le_histUse (σ := σ) (c := c) (le_refl s) hy
+    simpa [contrib, hd] using this
+  rw [hd]
+  exact evalStage_eq_some_of_eqOn hd
+    (hagree.mono fun z hz => by simp only [Set.mem_Iio, recUse] at hz ⊢; omega)
+    (Nat.div_le_div_right hst)
+
+/-- The recorded use of a convergent computation does not change while the answers agree with
+those of stage `s` below it, so it stays bounded by the stage at which the computation first
+appears (Lempp–Lerman, p. 2). -/
+theorem recUse_eq_of_eqOn {s x v : ℕ} (h : normStage σ c s x = some v) {t : ℕ} (hst : s ≤ t)
+    (hagree : ∀ t' ∈ Set.Icc s t, Set.EqOn (σ s) (σ t') (Set.Iio (recUse σ c x s))) :
+    recUse σ c x t = recUse σ c x s := by
+  induction t, hst using Nat.le_induction with
+  | base => rfl
+  | succ t hst ih =>
+    rw [← ih fun t' ht' => hagree t' ⟨ht'.1, ht'.2.trans (Nat.le_succ t)⟩]
+    refine le_antisymm ?_ (recUse_mono_stage x (Nat.le_succ t))
+    simp only [recUse, add_le_add_iff_left]
+    refine Finset.sup_le fun p hp => ?_
+    obtain ⟨hp1, hp2⟩ := Finset.mem_product.1 hp
+    rw [Finset.mem_range] at hp1 hp2
+    rcases Nat.lt_succ_iff_lt_or_eq.1 hp1 with hp1 | hp1
+    · exact contrib_le_histUse (by omega) (by omega)
+    · have hc : contrib σ c p.1 p.2 = contrib σ c s p.2 := by
+        simp only [contrib, hp1, sim_eq_of_eqOn h (by omega)
+          (hagree (t + 1) ⟨by omega, le_rfl⟩) (Nat.lt_succ_iff.1 hp2)]
+      rw [hc]; exact contrib_le_histUse (by omega) (by omega)
+
+/-- Pointwise convergence of the answers to `τ`. -/
+def Converges (σ : ℕ → ℕ → Option ℕ) (τ : ℕ → Option ℕ) : Prop :=
+  ∀ z, ∃ s₀, ∀ s ≥ s₀, σ s z = τ z
+
+theorem Converges.eventually_eqOn {τ : ℕ → Option ℕ} (h : Converges σ τ) (U : ℕ) :
+    ∃ s₀, ∀ s ≥ s₀, Set.EqOn τ (σ s) (Set.Iio U) := by
+  induction U with
+  | zero => exact ⟨0, fun _ _ z hz => absurd hz (by simp)⟩
+  | succ U ih =>
+    obtain ⟨s₁, h₁⟩ := ih
+    obtain ⟨s₂, h₂⟩ := h U
+    refine ⟨max s₁ s₂, fun s hs z hz => ?_⟩
+    rcases Nat.lt_succ_iff_lt_or_eq.1 hz with hz | rfl
+    · exact h₁ s (le_of_max_le_left hs) hz
+    · exact (h₂ s (le_of_max_le_right hs)).symm
+
+/-- From some stage on, the restricted simulations at every `y ≤ x` reproduce fixed convergent
+stage computations against the limit answers. -/
+theorem eventually_sim_eq {τ : ℕ → Option ℕ} (hconv : Converges σ τ) {x : ℕ}
+    (hlim : ∀ y ≤ x, ∃ k d, evalStage τ k c y = some d) :
+    ∃ D : ℕ → Halt, (∀ y ≤ x, ∃ k, evalStage τ k c y = some (D y)) ∧
+      ∃ s₀, x < s₀ / 2 ∧ ∀ s ≥ s₀, ∀ y ≤ x, sim σ c s y = some (D y) := by
+  classical
+  have hlim' : ∀ y, ∃ k d, y ≤ x → evalStage τ k c y = some d := by
+    intro y
+    by_cases hy : y ≤ x
+    · obtain ⟨k, d, h⟩ := hlim y hy; exact ⟨k, d, fun _ => h⟩
+    · exact ⟨0, ⟨0, 0⟩, fun h => absurd h hy⟩
+  choose k D hD using hlim'
+  set K := (Finset.range (x + 1)).sup k
+  set U := (Finset.range (x + 1)).sup fun y => (D y).use
+  obtain ⟨s₁, h₁⟩ := hconv.eventually_eqOn U
+  refine ⟨D, fun y hy => ⟨k y, hD y hy⟩, max s₁ (2 * (K + x + 1)), by omega, ?_⟩
+  intro s hs y hy
+  have hyr : y ∈ Finset.range (x + 1) := Finset.mem_range.2 (by omega)
+  have hk : k y ≤ K := Finset.le_sup (f := k) hyr
+  have hu : (D y).use ≤ U := Finset.le_sup (f := fun y => (D y).use) hyr
+  exact evalStage_eq_some_of_eqOn (hD y hy)
+    ((h₁ s (le_of_max_le_left hs)).mono fun z hz => lt_of_lt_of_le hz hu |>.trans_le le_rfl)
+    (by have := le_of_max_le_right hs; omega)
+
+/-- **Eventual convergence.** If the answers converge pointwise to `τ` and the program converges
+against `τ` at every `y ≤ x`, the normalized computations at `x` eventually converge to the value
+against `τ`. -/
+theorem eventually_normStage {τ : ℕ → Option ℕ} (hconv : Converges σ τ) {x : ℕ}
+    (hlim : ∀ y ≤ x, ∃ k d, evalStage τ k c y = some d) :
+    ∃ d k, evalStage τ k c x = some d ∧ ∃ s₀, ∀ s ≥ s₀, normStage σ c s x = some d.output := by
+  obtain ⟨D, hD, s₀, hx, hs⟩ := eventually_sim_eq hconv hlim
+  obtain ⟨k, hk⟩ := hD x le_rfl
+  refine ⟨D x, k, hk, s₀, fun s hs' => normStage_eq_some_iff.2 ⟨?_, fun y hy => ?_, ?_⟩⟩
+  · have : s₀ / 2 ≤ s / 2 := Nat.div_le_div_right hs'; omega
+  · simp [hs s hs' y hy]
+  · simp [hs s hs' x le_rfl]
+
+/-- **Stabilization.** Under the same hypotheses the recorded use at `x` is eventually constant. -/
+theorem eventually_const_recUse {τ : ℕ → Option ℕ} (hconv : Converges σ τ) {x : ℕ}
+    (hlim : ∀ y ≤ x, ∃ k d, evalStage τ k c y = some d) :
+    ∃ s₀, ∀ s ≥ s₀, recUse σ c x s = recUse σ c x s₀ := by
+  obtain ⟨D, -, s₀, -, hs⟩ := eventually_sim_eq hconv hlim
+  have hc : ∀ t ≥ s₀, ∀ y ≤ x, contrib σ c t y = contrib σ c s₀ y := by
+    intro t ht y hy; simp [contrib, hs t ht y hy, hs s₀ le_rfl y hy]
+  refine ⟨s₀, fun s hs' => ?_⟩
+  induction s, hs' using Nat.le_induction with
+  | base => rfl
+  | succ s hs' ih =>
+    rw [← ih]
+    refine le_antisymm ?_ (recUse_mono_stage x (Nat.le_succ s))
+    simp only [recUse, add_le_add_iff_left]
+    refine Finset.sup_le fun p hp => ?_
+    obtain ⟨hp1, hp2⟩ := Finset.mem_product.1 hp
+    rw [Finset.mem_range] at hp1 hp2
+    rcases Nat.lt_succ_iff_lt_or_eq.1 hp1 with hp1 | hp1
+    · exact contrib_le_histUse (by omega) (by omega)
+    · rw [hp1, hc (s + 1) (by omega) p.2 (by omega)]
+      exact contrib_le_histUse (by omega) (by omega)
+
+/-- The answers of a c.e. approximation converge to the answers of its union. -/
+theorem converges_setAnswers {A : ℕ → Set ℕ} (hA : Monotone A) :
+    Converges (fun s => setAnswers (A s)) (setAnswers (⋃ s, A s)) := by
+  intro z
+  by_cases hz : z ∈ ⋃ s, A s
+  · obtain ⟨s₀, hs₀⟩ := Set.mem_iUnion.1 hz
+    exact ⟨s₀, fun s hs => by simp [Set.indicator_of_mem (hA hs hs₀), Set.indicator_of_mem hz]⟩
+  · refine ⟨0, fun s _ => ?_⟩
+    have : z ∉ A s := fun h => hz (Set.mem_iUnion.2 ⟨s, h⟩)
+    simp [Set.indicator_of_notMem this, Set.indicator_of_notMem hz]
+
+/-! ### Check -/
+
+/-- The recorded use `x + 1 + max {u(y, t) : y ≤ x, t ≤ s}` taken over the raw computations of
+every earlier stage, with convergence when it is at most `s`, is not persistent. The program
+queries `0` and, on answer `1`, also `3` (use `4`; otherwise use `1`). At `x = 2` the computation
+converges at stage `4`; the answers change at `0` at stage `5` and are restored at stage `6`, where
+the recorded use `7` exceeds the stage, so the computation diverges although the answers agree with
+those of stage `4` everywhere. -/
+theorem not_persistent_historyUse :
+    let X : ℕ → ℕ → Bool := fun t => if t = 5 then fun z => z == 0 else fun _ => false
+    let run : (ℕ → Bool) → ℕ → ℕ := fun Y _ => if Y 0 then 4 else 1
+    let old : ℕ → ℕ → ℕ := fun x s =>
+      x + 1 + ((Finset.range (s + 1)) ×ˢ (Finset.range (x + 1))).sup fun p => run (X p.1) p.2
+    old 2 4 ≤ 4 ∧ (∀ z, X 6 z = X 4 z) ∧ 6 < old 2 6 := by
+  refine ⟨by decide, fun z => rfl, by decide⟩
+
+end TauCetiRoadmap.DegreeTheory.Normalization
 
 namespace TauCetiRoadmap.DegreeTheory
 
