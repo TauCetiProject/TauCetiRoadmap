@@ -262,14 +262,24 @@ TauCetiRoadmap.SU2ModularInvariantClassification §4.1.
 ### 3.2 Exponents, diagonal coefficients and module rank
 
 Prove Z_(a−1,a−1) is the multiplicity of 2 cos(πa/h) in A,
-1 ≤ a ≤ h−1. Build this comparison: decompose the complexified
-action representation using SU(2) Verlinde characters; identify
-character multiplicities with α⁺/α⁻ intertwiner spaces using the
-full centre. Establish the needed semisimple double-centralizer and
-trace pairing in this finite matrix model. Prove rank(M) = Tr(Z).
-Compute graph exponent multisets, including repeated D exponents.
+1 ≤ a ≤ h−1. With normalized SU(2) S and zero-based indices,
+define P_a = S_(0,a−1) Σ_b S_(b,a−1) N_b on ℂ^I. Prove
+P_a P_c = δ_ac P_a, Σ_a P_a = I, and N_b acts on image(P_a)
+by S_(b,a−1)/S_(0,a−1). This gives the precise eigenspace
+projectors, not a definition of the desired Z.
 
-*Needs:* §§0.2, 0.3, 2.1, 3.1; TensorMoritaAndCentres §1.2;
+Prove the categorical trace identity
+dim Hom(α⁺(V_(a−1)),α⁻(V_(a−1))) = Tr(P_a). Expand the
+module-natural-transformation equations in the matrix category, use
+the internal-Hom adjunction to close the two action strands, and
+apply the nondegenerate trace pairing of §2.3 and the full-centre
+comparison of §3.1. Supply the resulting finite-sum identity
+S_(0,a−1) Σ_b S_(b,a−1) Tr(N_b); neither the exponent theorem
+nor a general unproved α-induction claim is an input. Deduce the
+eigenspace multiplicity formula and rank(M) = Tr(Z). Compute all
+graph exponent multisets, including repeated D exponents.
+
+*Needs:* §§0.2, 0.3, 2.1, 2.3, 3.1; TensorMoritaAndCentres §1.2;
 TauCetiRoadmap.SU2ModularInvariantClassification §§0.1–0.2.
 
 ### 3.3 Realize every CIZ matrix
