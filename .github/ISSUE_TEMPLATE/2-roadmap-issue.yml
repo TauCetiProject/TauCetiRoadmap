@@ -180,6 +180,7 @@ body:
         - ClassicalSerreModularity
         - ClassifyingSpaces
         - ClusterAlgebras
+        - CoarseGeometryOfGroupsDictionary
         - CoboundaryExpansion
         - CocliquesColouringsAndTheta
         - CohomologyComparisons
@@ -623,7 +624,6 @@ body:
         - LaplacianSpectraAndSpanningTrees
         - LargeDeviations
         - LatticePackingsAndPerfectForms
-        - LatticeTransferMatrixZ2Gauge
         - LawOfTheIteratedLogarithm
         - LaxEquivalenceAndFiniteDifferenceSchemes
         - LefschetzPencilsAndVanishingCycles
@@ -792,7 +792,6 @@ body:
         - OneStepMethodsForODEs
         - OnlineConvexOptimization
         - OnlineLearningAndLittlestoneDimension
-        - OpenTightBindingChain
         - OperatorAlgebraDynamics
         - OperatorKTheory
         - OperatorMonotoneFunctionsAndMatrixMeans
@@ -1116,7 +1115,6 @@ body:
         - StableRegularity
         - StableSupremumLadder
         - StackPointsAndResidualGerbes
-        - StaggeredMassBipartiteLattices
         - StandardDistributions
         - StatisticalLearningTheory
         - SteinFunctionAlgebras
@@ -1166,7 +1164,6 @@ body:
         - TensorTriangularGeometryDictionary
         - ThetaSeries
         - ThresholdFunctionsAndMargins
-        - TightBindingCoherenceConstant
         - TimeFrequencyAnalysis
         - TimeHarmonicScattering
         - TimeReversalOfMarkovChains
@@ -1211,8 +1208,10 @@ body:
         - VirtualFundamentalClassPartII
         - VonNeumannAlgebras
         - WaveEquationsOnLorentzianManifolds
+        - WeakFactorizationOfBirationalMaps
         - WeakStabilityConditions
         - WeightedBlowUps
+        - WeightedResolutionCharacteristicZero
         - WeightsInEtaleCohomology
         - WeilConjectures
         - WeilPositivityAndLiCriterion
