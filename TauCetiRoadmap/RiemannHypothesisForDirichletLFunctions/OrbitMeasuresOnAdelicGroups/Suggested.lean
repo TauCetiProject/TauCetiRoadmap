@@ -29,8 +29,9 @@ gauge forms, convergence factors, the Tamagawa measure or the Tamagawa number. A
 fixed only up to a scalar does not suffice: the normalisation is the content of each statement.
 
 * The Tamagawa number of `G_m` (3.4a): for every number field `F`, `τ(G_m) = 1`; equivalently, for
-  the measure induced by Tate's measure `d^×x` on the norm-one ideles, `F^×\𝔸_F^1` has volume
-  `κ_F = Res_{s=1} ζ_F(s)`. It lacks Tate's measure `d^×x` (the restricted product of the
+  the measure induced on the norm-one ideles by the idele measure `d^×x` that gives the local units
+  mass `1` at every finite place, `F^×\𝔸_F^1` has volume `|d_F|^{1/2} κ_F` with
+  `κ_F = Res_{s=1} ζ_F(s)`. It lacks the measure `d^×x` (the restricted product of the
   normalised local multiplicative Haar measures), the measure it induces on the norm-one ideles and
   on their quotient by `F^×`, and the Tamagawa measure of `G_m`.
 * The comparison of Tamagawa measures on a homogeneous space (2.6): for a smooth connected affine
