@@ -3504,7 +3504,9 @@ equalizer is `0 ≠ R`), which is why the finite quasicompact image condition, n
 pro-étaleness or flatness, is the covering condition. *Needs:* Mathlib
 `CategoryTheory.GrothendieckTopology.Subcanonical`, `Module.FaithfullyFlat`; D1.6; D1.8; D2.6; D2.2;
 PerfectoidSpaces §§P0.5 and P1.9 (almost modules over a perfectoid base); PerfectoidSpaces §P2.5
-(completed residue fields); PerfectoidSpaces §P2.7
+(completed residue fields); PerfectoidSpaces §P1.1 (uniformity); AdicSpacesPartII §R0.4 (the Tate
+norm and the spectral seminorm); AdicSpacesPartIII §R3.9 (Berkovich's maximum formula);
+PerfectoidSpaces §P2.7
 (*almost-exactness-from-reduction-mod-pseudouniformizer*); PerfectoidSpaces §P2.13 (the
 completed-tensor plus-ring almost formula).
 
