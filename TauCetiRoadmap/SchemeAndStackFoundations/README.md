@@ -3715,6 +3715,9 @@ Define *StackInGroupoids*: a `SchPseudofunctor` whose fibre categories are group
 4.41.2 (004B)), `isFiberedInGroupoids` (the Grothendieck construction is fibred in
 groupoids), `limit` (stacks in groupoids are closed under limits). The trivial-torsor
 prestack is compared with its stackification in the Checks below.
+
+*In Tau Ceti:* `TauCeti.AlgebraicGeometry.StackInGroupoids`, `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom`, `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsFiberwiseEquiv`, `TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheaf`, `TauCeti.AlgebraicGeometry.StackInGroupoids.ofScheme`, `TauCeti.AlgebraicGeometry.StackInGroupoids.yonedaEquiv`, `TauCeti.AlgebraicGeometry.StackInGroupoids.isFiberedInGroupoids`, `TauCeti.AlgebraicGeometry.StackInGroupoids.limit`.
+
 Define the generic, site-level stackification first, and the scheme/fppf/groupoid version as
 its specialisation: for any small site `(C, J)` (a category `C : Type u` with `Category.{u} C` and
 `J : GrothendieckTopology C`) and any category-valued pseudofunctor
@@ -4362,6 +4365,161 @@ p. 35, for the passage from `k'/k`-gerbs to Galois gerbs).
   `ℚ`, the direct limit of the integral character lattices of its torus stages.
   Stagewise nonempty conjugator sets alone do not give compatible witnesses: the
   inverse-limit argument must use transition maps and additional compactness hypotheses.
+
+### 1.26 Coarse moduli spaces of quotients by finite locally free groupoids and group schemes
+
+Let `S` be a scheme and `(U, R, s, t, c, e, i)` a groupoid scheme over `S` (§1.14) with `U = Spec A`
+and `R = Spec C` affine and `s, t : R → U` finite locally free (finite, flat and of finite
+presentation). Let `A^R ⊆ A` be the ring of invariant functions, the equaliser of
+`s^♯, t^♯ : A ⇉ C`. The morphism `U → Spec A^R` is invariant and descends to
+`π : quotientStack (U, R) → Spec A^R` (§1.21, `.desc`; the stack is algebraic by
+`quotientStack_algebraic`), and `U → quotientStack (U, R)` is surjective, flat, finite and of
+finite presentation, its base changes along itself being `s` and `t` (§1.21,
+`R ≃ U ×_{[U/R]} U`). Prove *finiteLocallyFreeGroupoid_coarse*: `π` is a coarse moduli space
+(§1.23, `IsCoarseModuliSpace`) and is uniform (§1.23, `IsUniform`). The statement rests on its
+source, and no route is given here (Stacks, Lemmas 106.13.2, 106.13.4 (0DUP) and 106.13.6 (0DUR),
+with Lemmas 106.12.2 (0DUH) and 106.12.3 (0DUI) for the passage between quotients of `U` and
+moduli spaces of `[U/R]`; Rydh 2013, Theorem (4.1), pp. 19–20, for the geometric quotient, which
+gives the bijection on geometric points).
+
+Prove *finiteLocallyFree_quotient_coarse*. Let `S = Spec Λ` be affine, `G = Spec H` a finite
+locally free group scheme over `S` (`H` a commutative Hopf `Λ`-algebra that is finitely generated
+and projective as a `Λ`-module, such as `μ_d` or a finite constant group), and
+`a : G ×_S X → X` an action (§1.13, through *GroupSpace.ofGroupScheme*) on an affine `S`-scheme
+`X = Spec A`, with comorphism `a^♯ : A → H ⊗_Λ A`; let `A^G = {f ∈ A : a^♯(f) = 1 ⊗ f}`. Then
+`π : [X/G] → Spec A^G` (`actionQuotient G X`, §1.21) is a coarse moduli space and is uniform. For
+every flat `A^G`-algebra `A′`, the ring of invariants of the action of `G` on
+`Spec(A ⊗_{A^G} A′)` through the first factor is `A′`, and `[Spec(A ⊗_{A^G} A′)/G] → Spec A′` is
+again a coarse moduli space. Route: the action groupoid (`Groupoid.ofAction`, §1.14) has `U = X`,
+`R = G ×_S X = Spec(H ⊗_Λ A)`, `s = pr₂` and `t = a`; `s` is the base change of `G → S` along
+`X → S`, hence finite locally free, and so is `t = s ∘ σ`, for the automorphism
+`σ(g, x) = (g, g·x)` of `G ×_S X` with inverse `(g, y) ↦ (g, g⁻¹·y)`; the equaliser of
+`s^♯ = (f ↦ 1 ⊗ f)` and `t^♯ = a^♯` is `A^G`; and `actionQuotient G X` is `quotientStack` of this
+groupoid, both being §1.21's `Stack.quotient` of it. So *finiteLocallyFreeGroupoid_coarse*
+applies. For the invariants after base change, `a^♯` and `f ↦ 1 ⊗ f` are homomorphisms of
+`A^G`-algebras (`a^♯(b f) = (1 ⊗ b) a^♯(f)` for `b ∈ A^G`), so their equaliser commutes with the
+flat `A′ ⊗_{A^G} −` (Mathlib `AlgHom.tensorEqualizerEquiv`), and
+`A′ ⊗_{A^G} (H ⊗_Λ A) = H ⊗_Λ (A ⊗_{A^G} A′)` carries `A′ ⊗ a^♯` to the comorphism of the action on
+`Spec(A ⊗_{A^G} A′)`; the last clause is the theorem for that action.
+
+The ring-level part is Tau Ceti's: `A^G` is `TauCeti.ComoduleAlgebra.coinvariants` of the right
+coaction of the right action `x·g = g⁻¹·x` (the antipode identifies the two equalisers), and
+`X → Spec A^G` is `TauCeti.ComoduleAlgebra.AffineQuotient.projection`, universal among invariant
+morphisms to affine schemes (`existsUnique_desc`) and, for `H` finite and projective, integral and
+surjective (`isIntegralHom_projection`, `surjective_projection`).
+
+*Needs:* §1.13, §1.14, §1.21, §1.23; Mathlib `AlgHom.tensorEqualizerEquiv`, `HopfAlgebra`,
+`Module.Finite`, `Module.Projective`; Tau Ceti `TauCeti.ComoduleAlgebra.coinvariants`,
+`TauCeti.ComoduleAlgebra.AffineQuotient.projection`,
+`TauCeti.ComoduleAlgebra.AffineQuotient.existsUnique_desc`,
+`TauCeti.ComoduleAlgebra.AffineQuotient.isIntegralHom_projection`,
+`TauCeti.ComoduleAlgebra.AffineQuotient.surjective_projection`.
+
+**Checks.**
+- For the trivial group `A^G = A`, and `π` is the identity of `X = [X/1]` (§1.21, Checks). For the
+  constant group `Γ_S` of a finite group `Γ` (Tau Ceti's `ConstantGroup.groupScheme`, base-changed
+  to `S`), `H ⊗_Λ A = ∏_{γ ∈ Γ} A` and the `γ`-component of `a^♯(f)` is the pullback of `f` along
+  `x ↦ γ·x`, so `A^G = A^Γ` and the statement is §1.23's `finite_quotient_coarse`.
+- `μ_p = Spec 𝔽_p[ζ]/(ζ^p − 1)` acting on `𝔸¹ = Spec 𝔽_p[x]` by `ζ·x = ζx`:
+  `a^♯(Σ c_n xⁿ) = Σ c_n ζⁿ ⊗ xⁿ`, and the `ζ^j ⊗ xⁿ` with `0 ≤ j < p` and `n ≥ 0` are a basis of
+  `H ⊗ A`, so `A^G = 𝔽_p[x^p]`. Over an algebraically closed `k ⊇ 𝔽_p`, every `μ_p`-torsor over
+  `Spec k` is trivial and `μ_p(k) = 1`, so the objects of `[𝔸¹/μ_p](k)` up to isomorphism are the
+  `x ∈ k`, and `π` sends `x` to `x^p`, a bijection onto `k`. The stabiliser of the origin is `μ_p`,
+  which is not étale; `finite_quotient_coarse` does not cover this case.
+- `G` must be finite: for `𝔾_m = Spec k[u, u⁻¹]` scaling `𝔸¹_k`, `a^♯(x) = u ⊗ x` gives
+  `A^G = k`, and `Spec k` is categorical but not coarse (§1.23, Checks).
+- Uniformity is for flat base change only: for `ℤ/2` acting on `ℤ[i]` by conjugation, `A^G = ℤ`,
+  while after the base change `ℤ → 𝔽₂`, which is not flat, the action is trivial and the
+  invariants are `𝔽₂[ε]/(ε²)`, not `𝔽₂` (§1.23, Checks).
+
+*finiteLocallyFreeGroupoid_coarse* and *finiteLocallyFree_quotient_coarse* are specified in this
+README only.
+
+### 1.27 Graded quasi-coherent algebras on stacks
+
+Construct *GradedQCohAlg.pseudofunctor*, the `SchPseudofunctor` sending a scheme `T` to Tau Ceti's
+`GradedQuasicoherentAlgebra T` and `h : T′ → T` to `h^* = GradedQuasicoherentAlgebra.pullback h`,
+with `GradedQuasicoherentAlgebra.pullbackId` and `GradedQuasicoherentAlgebra.pullbackComp` as its
+identity and composition isomorphisms. In each degree these are Mathlib's
+`Scheme.Modules.pullbackId` and `Scheme.Modules.pullbackComp`, and two morphisms of graded algebras
+agree when their components do, so the coherence conditions are those of Mathlib's
+`Scheme.Modules.pseudofunctor` (`pseudofunctor_associativity`, `pseudofunctor_left_unitality`,
+`pseudofunctor_right_unitality`).
+
+For a `SchPseudofunctor` `X` whose fibres `X(T)` are groupoids, such as a stack in groupoids
+(§1.18), define *Stacks.GradedQCohAlg X*, the category of `ℕ`-graded quasi-coherent
+`O_X`-algebras, as the category of strong transformations `X → GradedQCohAlg.pseudofunctor` and
+their modifications. As for `Stacks.QCoh` in §1.22, an object `R` is a compatible family: a graded
+quasi-coherent algebra `R_x` on `T` for each object `x` of `X(T)`, an isomorphism `R_{x′} ≅ R_x`
+for each arrow `x′ → x` of `X(T)`, functorial in the arrow, and an isomorphism
+`R_{X(h) x} ≅ h^* R_x` for each `h : T′ → T`, natural in `x` and compatible with `pullbackId`,
+`pullbackComp` and the identity and composition isomorphisms of `X`; a morphism `R → R′` is a
+family of morphisms `R_x → R′_x` of graded algebras commuting with these isomorphisms. Construct:
+
+- *GradedQCohAlg.degree n* `: Stacks.GradedQCohAlg X ⥤ Stacks.QCoh X` for a stack in groupoids
+  `X`, sending `R` to the family of its degree-`n` components `(R_x)_n` in §1.22's family
+  description, with the isomorphisms given by Tau Ceti `GradedQuasicoherentAlgebra.degree` and
+  `GradedQuasicoherentAlgebra.pullbackDegreeIso`;
+- *GradedQCohAlg.pullback f* `: Stacks.GradedQCohAlg X ⥤ Stacks.GradedQCohAlg Y` for a strong
+  transformation `f : Y → X` (for stacks in groupoids, a 1-morphism of §1.18, Tau Ceti
+  `StackInGroupoids.Hom`), the composite with `f`, so that `(f^*R)_y = R_{f(y)}` for `y` in
+  `Y(T)`; with isomorphisms `𝟙^* ≅ 𝟭` and `(f ∘ g)^* ≅ g^* ∘ f^*`, the isomorphism `f^*R ≅ f′^*R` induced by a
+  2-isomorphism `f ≅ f′`, and, for stacks in groupoids, the isomorphism of the degree-`n`
+  components of `f^*R` with §1.22's *QCoh.pullback* `f` of those of `R`;
+- *GradedQCohAlg.ofSchemeEquiv*: for a scheme `T` and its stack `h_T` (Tau Ceti
+  `TauCeti.AlgebraicGeometry.StackInGroupoids.ofScheme`), evaluation at `𝟙_T` is an equivalence
+  `Stacks.GradedQCohAlg h_T ≌ GradedQuasicoherentAlgebra T`, under which *GradedQCohAlg.pullback* along a morphism of schemes `g : T′ → T` is
+  `GradedQuasicoherentAlgebra.pullback g`. Use Tau Ceti `CategoryTheory.Pseudofunctor.yonedaEquiv`
+  with `F = GradedQCohAlg.pseudofunctor` for this equivalence; *GradedQCohAlg.ofSchemeEquiv* is its
+  specialization. Its inverse sends `R` to the family `g ↦ g^*R`, so the pullback comparison follows
+  from `pullbackComp`. For a stack in groupoids `X` and a scheme point `x : T → X`, an object of
+  `X(T)` through Tau Ceti `StackInGroupoids.yonedaEquiv`, the pullback `x^*R` therefore
+  corresponds to the value `R_x`;
+- the polynomial algebra `O_X[t]`, *GradedQCohAlg.polynomial X*: the pullback, along the morphism
+  from `X` to the stack of the terminal scheme `Spec ℤ` (Mathlib
+  `AlgebraicGeometry.specULiftZIsTerminal`), of the family that *ofSchemeEquiv* attaches to
+  `Sym O_{Spec ℤ} = ℤ[t]`, with `t` in degree one (Tau Ceti `gradedSymmetricAlgebra` of the
+  structure sheaf). For `x` in `X(T)`, `(O_X[t])_x ≅ Sym O_T = O_T[t]` (Tau Ceti
+  `pullbackGradedSymmetricAlgebraIso`, the pullback of the structure sheaf being the structure
+  sheaf), every arrow of `X(T)` acts on it by the identity, and `f^*O_X[t] ≅ O_Y[t]` for every
+  `f : Y → X`, since the morphisms to the stack of `Spec ℤ` are unique up to unique 2-isomorphism.
+
+A graded homomorphism `ψ : R → O_X[t]` is a morphism of *Stacks.GradedQCohAlg X*; its pullback
+along `f : Y → X` is `f^*ψ : f^*R → O_Y[t]`, and along a scheme point `x : T → X` it is the
+morphism `ψ_x : R_x → O_T[t]` of `GradedQuasicoherentAlgebra T`.
+
+*Needs:* §1.18, §1.22; Mathlib `CategoryTheory.Pseudofunctor.StrongTrans`,
+`CategoryTheory.Pseudofunctor.StrongTrans.Modification`,
+`AlgebraicGeometry.Scheme.Modules.pseudofunctor`, `AlgebraicGeometry.Scheme.Modules.pullbackId`,
+`AlgebraicGeometry.Scheme.Modules.pullbackComp`, `AlgebraicGeometry.specULiftZIsTerminal`; Tau Ceti
+`TauCeti.AlgebraicGeometry.SchPseudofunctor`, `CategoryTheory.Pseudofunctor.yonedaEquiv`,
+`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom`,
+`TauCeti.AlgebraicGeometry.StackInGroupoids.ofScheme`,
+`TauCeti.AlgebraicGeometry.StackInGroupoids.yonedaEquiv`,
+`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra`,
+`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullback`,
+`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackId`,
+`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackComp`,
+`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.degree`,
+`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackDegreeIso`,
+`TauCeti.AlgebraicGeometry.gradedSymmetricAlgebra`,
+`TauCeti.AlgebraicGeometry.pullbackGradedSymmetricAlgebraIso`.
+
+**Checks.**
+- For the stack `h_T` of a scheme, *ofSchemeEquiv* carries `O_{h_T}[t]` to `Sym O_T = O_T[t]`,
+  whose degree-`n` component is `O_T` for every `n ≥ 0`.
+- The arrows of `X` are part of the data. Let `X` be the `SchPseudofunctor` of invertible sheaves
+  and their isomorphisms (`X(T)` the invertible `O_T`-modules, `X(h)` their pullback), and `Sym ℒ`
+  the family `L ↦ Sym L` (Tau Ceti `gradedSymmetricAlgebra`, with
+  `pullbackGradedSymmetricAlgebraIso`). Its value at `L = O_T` is `O_T[t]`, as is that of `O_X[t]`,
+  but the two are not isomorphic: over `T = Spec ℤ[λ, λ⁻¹]` the automorphism `λ` of `O_T` acts on
+  the degree-one part of `Sym ℒ` by `λ` and on that of `O_X[t]` by `1`, so the degree-one
+  component at `O_T` of a morphism `Sym ℒ → O_X[t]`, multiplication by some `c ∈ ℤ[λ, λ⁻¹]`,
+  satisfies `cλ = c`, and `c = 0`. The values at the trivial line bundles `O_T` alone do
+  not distinguish these families; the automorphism actions do.
+
+*GradedQCohAlg.pseudofunctor*, *Stacks.GradedQCohAlg* and its API above are specified in this
+README only.
 
 ### 1.31 Lifting objects of smooth algebraic stacks over henselian pairs
 
@@ -9843,6 +10001,10 @@ finite-cover form (§2.22). JacobianChallenge Layer C's Grothendieck Picard cons
 proper-cohomology finiteness and coherent-pushforward prerequisites. The same
 completion and coherent-cohomology carriers serve both sides. StableReduction and ModularCurves
 consume nothing from this roadmap.
+WeightedBlowUps §0.3 uses §1.26 (*finiteLocallyFree_quotient_coarse*) for the coarse spaces of
+quotients of affine schemes by finite diagonalizable groups, and through it its §§1.3, 2.2, 2.3,
+4.5 and 6.3; its §§1.5 and 3.5 use §1.27 (*Stacks.GradedQCohAlg*, *GradedQCohAlg.pullback* and
+`O_X[t]`), and through them its §§4.7, 4.8 and 6.5.
 
 FlatCohomologyOfHenselianAndCompleteRings uses the G-rings of §0.31 in its §2.2; the henselian
 lifting of §1.31 and the henselian torsor and `H²` comparisons of §1.32 in its §§1.2 and 2.2;
