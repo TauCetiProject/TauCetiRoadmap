@@ -31,14 +31,15 @@ The headline theorems are these.
   pairs of vertices is `2n Σ 1/νᵢ`, over the nonzero eigenvalues (the Kirchhoff index formula).
 - *The dual Cheeger inequality.* With `σ(G)` the least value of `xᵀ(D + A)x / xᵀDx` and `β(G)` the
   bipartiteness ratio of Trevisan, `σ/2 ≤ β ≤ √(2σ)`.
-- *Robertson's inequality on the path.* For Hermitian `M, N` and a unit vector `ψ`,
-  `σ_ψ(M) σ_ψ(N) ≥ ½|⟨ψ, [M,N]ψ⟩|` (Robertson) and its refinement by the covariance
-  (Schrödinger). For the normalized adjacency matrix `T_d` of the path on `d` vertices, the
-  diagonal matrix `P_d` of equally spaced points of `[−1, 1]` and the eigenvector `ψ_d` of
-  `i[T_d, P_d]`, the ratio `R(d) = (d − 1) σ(T_d) σ(P_d)` is at least `1`, equals `1` exactly for
-  `d = 2` and `d = 3` (Niven), and increases for `d ≥ 3` to `√(π²/3 − 2)`; its spectral data is
-  that of the cycle of length `2(d + 1)` and the algebraic connectivity `2 − 2cos(π/(d + 1))`
-  of the path.
+- *Robertson's inequality on the path.* For Hermitian `M, N` and a unit vector `ψ`, the Gram defect
+  `Δ_ψ(M,N) = Var_ψ(M) Var_ψ(N) − Cov_ψ(M,N)² − ¼|⟨ψ, [M,N]ψ⟩|²`, the Gram determinant of the
+  centered vectors `(M − ⟨M⟩)ψ` and `(N − ⟨N⟩)ψ`, is nonnegative (Schrödinger), and dropping it
+  gives `σ_ψ(M) σ_ψ(N) ≥ ½|⟨ψ, [M,N]ψ⟩|` (Robertson). For the normalized adjacency matrix `T_d` of
+  the path on `d` vertices, the diagonal matrix `P_d` of equally spaced points of `[−1, 1]` and the
+  eigenvector `ψ_d` of `i[T_d, P_d]`, the defect `Δ_d` vanishes exactly for `d = 2` and `d = 3`
+  (Niven) and is positive for `d ≥ 4`; scaled by `(d − 1)²` it increases for `d ≥ 3` to
+  `π²/3 − 3 > 0`. Its spectral data is that of the cycle of length `2(d + 1)` and the algebraic
+  connectivity `2 − 2cos(π/(d + 1))` of the path.
 
 The roadmap builds on Mathlib's graph Laplacian and on Tau Ceti's min-max theory of eigenvalues.
 The spectrum of the cycle in Layer 10 is that of GraphSymmetryAndCayleyGraphs 5.1.
@@ -784,23 +785,25 @@ matrix of the path and a diagonal matrix of equally spaced points. For `d ≥ 2`
 exchange matrix `J_{jk} = δ_{j, d+1−k}` and `ψ_d(j) = (−i)^{j−1}√(2/(d+1)) sin(jθ)`. For a Hermitian
 matrix `M` and a unit vector `ψ` the mean is `⟨M⟩ = ⟨ψ, Mψ⟩`, the variance
 `Var_ψ(M) = ⟨ψ, M²ψ⟩ − ⟨M⟩²`, the standard deviation `σ_ψ(M) = √Var_ψ(M)`, and
-`R(d) = (d − 1) σ_{ψ_d}(T_d) σ_{ψ_d}(P_d)`.
+`R(d) = (d − 1) σ_{ψ_d}(T_d) σ_{ψ_d}(P_d)`. The *Gram defect* of two Hermitian matrices in `ψ` is
+`Δ_ψ(M,N) = Var_ψ(M) Var_ψ(N) − Cov_ψ(M,N)² − ¼|⟨ψ, [M,N]ψ⟩|²` (10.1). Write
+`Δ_d = Δ_{ψ_d}(T_d, P_d)` and `D(d) = (d − 1)² Δ_d`; then `R(d)² = 1 + D(d)` (10.4).
 
 ### 10.1 Variance and the inequalities of Schrödinger and Robertson
 
-Prove `robertson_vec` and `schrodinger_vec`: for Hermitian `M, N` and a unit vector `ψ`,
-`Var_ψ(M) = ‖(M − ⟨M⟩)ψ‖² ≥ 0`, with equality iff `ψ` is an eigenvector of `M`, and with
-`Cov_ψ(M,N) = Re⟨ψ, ½(MN + NM)ψ⟩ − ⟨M⟩⟨N⟩`,
-`Var_ψ(M) Var_ψ(N) ≥ Cov_ψ(M,N)² + ¼|⟨ψ, [M,N]ψ⟩|²` and
-`σ_ψ(M) σ_ψ(N) ≥ ½|⟨ψ, [M,N]ψ⟩|`. Equality holds in the first iff `(M − ⟨M⟩)ψ` and
-`(N − ⟨N⟩)ψ` are linearly dependent, and in the second iff in addition `Cov_ψ(M,N) = 0`
-(Robertson 1929; Schrödinger 1930).
+Prove `robertson_vec`, `vecGramDefect_nonneg` and `vecGramDefect_eq_zero_iff`: for Hermitian
+`M, N` and a unit vector `ψ`, `Var_ψ(M) = ‖(M − ⟨M⟩)ψ‖² ≥ 0`, with equality iff `ψ` is an
+eigenvector of `M`. With `Cov_ψ(M,N) = Re⟨ψ, ½(MN + NM)ψ⟩ − ⟨M⟩⟨N⟩`, the Gram defect
+`Δ_ψ(M,N)` is the Gram determinant `‖a‖²‖b‖² − |⟨a,b⟩|²` of `a = (M − ⟨M⟩)ψ` and
+`b = (N − ⟨N⟩)ψ`. Hence `Δ_ψ(M,N) ≥ 0` (Schrödinger 1930), and `Δ_ψ(M,N) = 0` iff `a` and `b` are
+linearly dependent. Dropping `Cov²` and `Δ` gives `σ_ψ(M) σ_ψ(N) ≥ ½|⟨ψ, [M,N]ψ⟩|` (Robertson
+1929), with equality iff `Δ_ψ(M,N) = 0` and `Cov_ψ(M,N) = 0`.
 
 Route: `⟨(M − ⟨M⟩)ψ, (N − ⟨N⟩)ψ⟩ = Cov_ψ(M,N) + ½⟨ψ, [M,N]ψ⟩` with `Cov` real and
 `⟨ψ, [M,N]ψ⟩` purely imaginary, and the Cauchy–Schwarz inequality.
 
 **Checks.**
-- `M = N` gives `Var Var ≥ Var²` with equality. For commuting `M, N` the commutator term is `0`.
+- `M = N` gives `Δ = 0`, that is `Var Var = Var²`. For commuting `M, N` the commutator term is `0`.
 - `d = 2`, `ψ = e₁`, `M = diag(1, −1)`: `Var = 0`. For `M = [[0,1],[1,0]]`: `⟨M⟩ = 0`, `Var = 1`.
 - The Pauli matrices `σ_x, σ_y` and `ψ = e₁`: `σ(σ_x) σ(σ_y) = 1 = ½|⟨ψ, [σ_x,σ_y]ψ⟩| = ½|2i|`,
   an equality.
@@ -849,7 +852,7 @@ tridiagonal with zero diagonal and `({T_d,P_d})_{j,j+1} = (p_j + p_{j+1})/ρ_d`,
 
 *Needs:* 10.2.
 
-### 10.4 The algebraic connectivity, the vector `ψ_d` and the closed form of `R(d)`
+### 10.4 The algebraic connectivity, the vector `ψ_d` and the closed form of the Gram defect
 
 Prove `pathDirichlet_leastEigenvalue`: the matrix `2I − A_d`, the Dirichlet discretization of `−u''`
 on `d` interior nodes with step `1/(d+1)`, has least eigenvalue `2 − ρ_d = 2 − 2cos(π/(d+1))` with
@@ -858,28 +861,32 @@ and also `a(C)` of the cycle of 10.2 (Fiedler): `a(P_n) = 2 − 2cos(π/n)` for 
 form of the Check of 1.1, and the cycle has least nonzero Laplacian eigenvalue `2 − 2cos(2π/2N)`.
 Prove `pathVector_eigenvector`: `ψ_d = Dv_1` is a unit eigenvector of `iK_d` for its largest
 eigenvalue `2/(d − 1)`, and `⟨T_d⟩ = ⟨P_d⟩ = 0` in `ψ_d`. Prove `pathVariance_transport`:
-`σ_{ψ_d}(T_d)² = (d − 1) tan²θ / (d+1)`, and `pathRatio_sq_eq`: `R(d) ≥ 1` by 10.1 (`σσ ≥ ½|⟨ψ_d,
-K_dψ_d⟩| = 1/(d − 1)`) and `R(d)² = (2(d − 1)/((d+1) cos²θ)) · ((((d+1)² + 2)/6) sin²θ − 1)`, with
-`σ_{ψ_d}(P_d)² = R(d)² (d+1) / ((d − 1)³ tan²θ)`.
+`σ_{ψ_d}(T_d)² = (d − 1) tan²θ / (d+1)`. Prove `pathCovariance_eq_zero`:
+`Cov_{ψ_d}(T_d, P_d) = 0`. Prove `pathGramDefect_closed_form`: since `½|⟨ψ_d, K_dψ_d⟩| = 1/(d − 1)`,
+`D(d) = (d − 1)² Δ_d = R(d)² − 1 = (2(d − 1)/((d+1) cos²θ)) · ((((d+1)² + 2)/6) sin²θ − 1) − 1`,
+and `σ_{ψ_d}(P_d)² = (1 + D(d)) (d+1) / ((d − 1)³ tan²θ)`.
 
 **Checks.**
 - The least eigenvalue of `2I − A_d` for `d = 2, 3, 4, 7` is `1`, `2 − √2`, `2 − 2cos(π/5)`,
   `2 − 2cos(π/8)`, equal to `a(P_{d+1})` and to the least nonzero Laplacian eigenvalue of `C₆`,
   `C₈`, `C₁₀`, `C₁₆`.
-- `σ_{ψ_2}(T_2)² = 1`, `σ_{ψ_3}(T_3)² = 1/2`; `R(2)² = R(3)² = 1`, `R(4)² = 1.017029…`,
-  `R(5)² = 1.037037…`, `R(6)² = 1.056223…`.
+- `σ_{ψ_2}(T_2)² = 1`, `σ_{ψ_3}(T_3)² = 1/2`; `D(2) = D(3) = 0`, `D(4) = 0.017029…`,
+  `D(5) = 1/27 = 0.037037…`, `D(6) = 0.056223…`.
+- `Cov_{ψ_d}(T_d, P_d) = 0` and `½|⟨ψ_d, K_dψ_d⟩| (d − 1) = 1` for `d = 2, …, 6, 10, 50, 500`; `Δ_d`
+  equals the determinant of the `2 × 2` Gram matrix of `a` and `b`.
 
 *Needs:* 1.1, 10.1, 10.2, 10.3.
 
-### 10.5 Niven's theorem and the saturation of the inequality
+### 10.5 Niven's theorem and the zeros of the Gram defect
 
-Prove `pathRatio_eq_one_iff_tan`: `R(d) = 1` iff equality holds in Robertson's inequality in `ψ_d`,
-iff `(T_d − ⟨T_d⟩)ψ_d` and `(P_d − ⟨P_d⟩)ψ_d` are linearly dependent with purely imaginary ratio,
-iff `F(j) = p_j tan(jθ)` is constant in `j`; `F(1) = F(2)` is equivalent to `cos²θ = (d − 1)/4`.
-Niven's theorem: if `r` is rational and `cos(rπ)` is rational then `cos(rπ) ∈ {0, ±1/2, ±1}`
-(Mathlib `NumberTheory.Niven`). Prove `pathRatio_sq_eq_one_iff`: saturation forces `cos(2π/(d + 1))
-= (d − 3)/2` to be rational, hence `d − 3 ∈ {0, ±1, ±2}`, and the equation holds only for `d = 2`
-and `d = 3`: `R(d) = 1 ↔ d = 2 ∨ d = 3`, and `R(d) > 1` for every `d ≥ 4`.
+Prove `pathGramDefect_eq_zero_iff_tan`: `Δ_d = 0` iff `(T_d − ⟨T_d⟩)ψ_d` and `(P_d − ⟨P_d⟩)ψ_d` are
+linearly dependent, iff `F(j) = p_j tan(jθ)` is constant in `j`; since `Cov = 0`, this is also
+equality in Robertson's inequality, `R(d) = 1`. `F(1) = F(2)` is equivalent to
+`cos²θ = (d − 1)/4`. Niven's theorem: if `r` is rational and `cos(rπ)` is rational then
+`cos(rπ) ∈ {0, ±1/2, ±1}` (Mathlib `NumberTheory.Niven`). Prove `pathGramDefect_eq_zero_iff`: a
+zero of `Δ_d` forces `cos(2π/(d + 1)) = (d − 3)/2` to be rational, hence `d − 3 ∈ {0, ±1, ±2}`, and
+the equation holds only for `d = 2` and `d = 3`: `Δ_d = 0 ↔ d = 2 ∨ d = 3`. Prove
+`pathGramDefect_pos`: `0 < Δ_d` for every `d ≥ 4`.
 
 **Checks.**
 - `F(1) = F(2) = −√3` for `d = 2`; `F(1) = F(3) = −1` for `d = 3`.
@@ -891,15 +898,18 @@ and `d = 3`: `R(d) = 1 ↔ d = 2 ∨ d = 3`, and `R(d) > 1` for every `d ≥ 4`.
 
 ### 10.6 Monotonicity, bounds and the Szegő limit
 
-Prove `pathRatio_sq_strictMonoOn`: `d ↦ R(d)²` is strictly increasing on `{d | 3 ≤ d}` and `1 <
-R(d)² < π²/3 − 2` for `d ≥ 4`. Prove `tendsto_cos_sum`: for every continuous `g`, `(1/d) ∑_{k=1}^d
-g(2cos(kθ)) → (1/π) ∫₀^π g(2cos x) dx`, by Riemann sums on the explicit spectrum of 10.2 (Szegő's
-limit theorem for the tridiagonal Toeplitz sequence `A_d` with symbol `2cos x`). Prove
-`tendsto_pathRatio`: `(d − 1) σ_{ψ_d}(T_d) → π`, `σ_{ψ_d}(P_d)² → (π² − 6)/(3π²) = ∫₀¹ (2t − 1)² · 2
-sin²(πt) dt` and `R(d) → √(π²/3 − 2)`, so `R(d) − 1 → √(π²/3 − 2) − 1 ≈ 0.135724 > 0`.
+Prove `pathGramDefectScaled_strictMonoOn`: `D(d)` is strictly increasing on `{d | 3 ≤ d}`, and
+`pathGramDefectScaled_bounds`: `0 < D(d) < π²/3 − 3` for `d ≥ 4`. Prove `tendsto_cos_sum`: for every
+continuous `g`, `(1/d) ∑_{k=1}^d g(2cos(kθ)) → (1/π) ∫₀^π g(2cos x) dx`, by Riemann sums on the
+explicit spectrum of 10.2 (Szegő's limit theorem for the tridiagonal Toeplitz sequence `A_d` with
+symbol `2cos x`). Prove `tendsto_pathGramDefectScaled`: `(d − 1) σ_{ψ_d}(T_d) → π`, `σ_{ψ_d}(P_d)² →
+(π² − 6)/(3π²) = ∫₀¹ (2t − 1)² · 2 sin²(πt) dt` and `D(d) → π²/3 − 3`, and
+`pathGramDefect_limit_pos`: `0 < π²/3 − 3`. So the defect, scaled by `(d − 1)²`, does not tend to
+`0`; in terms of `R`, `R(d) = √(1 + D(d)) → √(π²/3 − 2)`.
 
 **Checks.**
-- `R(4) ≈ 1.008479`, `R(5) ≈ 1.018350`, `R(10) ≈ 1.055806`, `R(50) ≈ 1.114641`, below
+- `D(4) ≈ 0.017029`, `D(5) = 1/27`, `D(10) ≈ 0.114727`, `D(50) ≈ 0.242425`, `D(500) ≈ 0.284753`,
+  below `π²/3 − 3 ≈ 0.289868`; equivalently `R(10) ≈ 1.055806`, `R(50) ≈ 1.114641`, below
   `√(π²/3 − 2) ≈ 1.135724`.
 - `d = 3000`: `(d − 1)σ_{ψ_d}(T_d) ≈ 3.13845`, `σ_{ψ_d}(P_d)² ≈ 0.130865`, against `π` and
   `(π² − 6)/(3π²) ≈ 0.130691`.

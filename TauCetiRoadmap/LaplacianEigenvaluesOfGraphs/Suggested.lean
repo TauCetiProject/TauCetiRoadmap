@@ -281,6 +281,11 @@ def vecCovariance {n : Type*} [Fintype n] [DecidableEq n] (M N : Matrix n n ℂ)
     ℝ :=
   (star ψ ⬝ᵥ (((1 / 2 : ℂ)) • (M * N + N * M)) *ᵥ ψ).re - vecMean M ψ * vecMean N ψ
 
+/-- The Gram defect of two matrices in a vector: `Var M * Var N - Cov² - (½ |⟨ψ, [M, N] ψ⟩|)²`. -/
+def vecGramDefect {n : Type*} [Fintype n] [DecidableEq n] (M N : Matrix n n ℂ) (ψ : n → ℂ) : ℝ :=
+  vecVariance M ψ * vecVariance N ψ -
+    (vecCovariance M N ψ ^ 2 + (‖star ψ ⬝ᵥ (M * N - N * M) *ᵥ ψ‖ / 2) ^ 2)
+
 /-- The normalized adjacency matrix `A_d / (2 cos (π / (d + 1)))` of the path on `d` vertices. -/
 def pathTransport (d : ℕ) : Matrix (Fin d) (Fin d) ℝ :=
   (2 * Real.cos (Real.pi / (d + 1)))⁻¹ • (pathGraph d).adjMatrix ℝ
@@ -321,11 +326,17 @@ theorem robertson_vec {n : Type*} [Fintype n] [DecidableEq n] {M N : Matrix n n 
       Real.sqrt (vecVariance M ψ) * Real.sqrt (vecVariance N ψ) := by
   sorry
 
-/-- 10.1 (Schrödinger): `Var(M) Var(N) ≥ Cov(M, N)² + ¼ |⟨ψ, [M, N] ψ⟩|²`. -/
-theorem schrodinger_vec {n : Type*} [Fintype n] [DecidableEq n] {M N : Matrix n n ℂ}
+/-- 10.1 (Schrödinger): the Gram defect is nonnegative. -/
+theorem vecGramDefect_nonneg {n : Type*} [Fintype n] [DecidableEq n] {M N : Matrix n n ℂ}
     (hM : M.IsHermitian) (hN : N.IsHermitian) {ψ : n → ℂ} (hψ : star ψ ⬝ᵥ ψ = 1) :
-    vecCovariance M N ψ ^ 2 + (‖star ψ ⬝ᵥ (M * N - N * M) *ᵥ ψ‖ / 2) ^ 2 ≤
-      vecVariance M ψ * vecVariance N ψ := by
+    0 ≤ vecGramDefect M N ψ := by
+  sorry
+
+/-- 10.1: the Gram defect vanishes iff the centered vectors are linearly dependent. -/
+theorem vecGramDefect_eq_zero_iff {n : Type*} [Fintype n] [DecidableEq n] {M N : Matrix n n ℂ}
+    (hM : M.IsHermitian) (hN : N.IsHermitian) {ψ : n → ℂ} (hψ : star ψ ⬝ᵥ ψ = 1) :
+    vecGramDefect M N ψ = 0 ↔ ∃ c e : ℂ, (c ≠ 0 ∨ e ≠ 0) ∧
+      c • ((M - (vecMean M ψ : ℂ) • 1) *ᵥ ψ) + e • ((N - (vecMean N ψ : ℂ) • 1) *ᵥ ψ) = 0 := by
   sorry
 
 /-- 10.3: the exchange matrix `J` fixes the normalized adjacency matrix of the path. -/
@@ -369,37 +380,51 @@ theorem pathVariance_transport (d : ℕ) (hd : 2 ≤ d) :
       ((d : ℝ) - 1) * Real.tan (Real.pi / (d + 1)) ^ 2 / (d + 1) := by
   sorry
 
-/-- 10.4: the closed form of the square of `R(d) = (d - 1) σ(T_d) σ(P_d)` in `ψ_d`. -/
-theorem pathRatio_sq_eq (d : ℕ) (hd : 2 ≤ d) :
-    ((d : ℝ) - 1) ^ 2 * vecVariance ((pathTransport d).map (algebraMap ℝ ℂ)) (pathVector d) *
-        vecVariance ((pathPosition d).map (algebraMap ℝ ℂ)) (pathVector d) =
-      2 * ((d : ℝ) - 1) / (((d : ℝ) + 1) * Real.cos (Real.pi / (d + 1)) ^ 2) *
-        ((((d : ℝ) + 1) ^ 2 + 2) / 6 * Real.sin (Real.pi / (d + 1)) ^ 2 - 1) := by
+/-- 10.4: the symmetrized covariance of `T_d` and `P_d` in `ψ_d` vanishes. -/
+theorem pathCovariance_eq_zero (d : ℕ) (hd : 2 ≤ d) :
+    vecCovariance ((pathTransport d).map (algebraMap ℝ ℂ))
+      ((pathPosition d).map (algebraMap ℝ ℂ)) (pathVector d) = 0 := by
   sorry
 
-/-- 10.5: `R(d) = 1` iff `p_j tan (j θ)` does not depend on `j`. -/
-theorem pathRatio_eq_one_iff_tan (d : ℕ) (hd : 2 ≤ d) :
-    ((d : ℝ) - 1) ^ 2 * vecVariance ((pathTransport d).map (algebraMap ℝ ℂ)) (pathVector d) *
-        vecVariance ((pathPosition d).map (algebraMap ℝ ℂ)) (pathVector d) = 1 ↔
+/-- 10.4: the Gram defect of `T_d` and `P_d` in `ψ_d`. -/
+def pathGramDefect (d : ℕ) : ℝ :=
+  vecGramDefect ((pathTransport d).map (algebraMap ℝ ℂ))
+    ((pathPosition d).map (algebraMap ℝ ℂ)) (pathVector d)
+
+/-- 10.4: the Gram defect scaled by `(d - 1)²`, which equals `R(d)² - 1`. -/
+def pathGramDefectScaled (d : ℕ) : ℝ := ((d : ℝ) - 1) ^ 2 * pathGramDefect d
+
+/-- 10.4: the closed form of the scaled Gram defect. -/
+theorem pathGramDefect_closed_form (d : ℕ) (hd : 2 ≤ d) :
+    pathGramDefectScaled d =
+      2 * ((d : ℝ) - 1) / (((d : ℝ) + 1) * Real.cos (Real.pi / (d + 1)) ^ 2) *
+        ((((d : ℝ) + 1) ^ 2 + 2) / 6 * Real.sin (Real.pi / (d + 1)) ^ 2 - 1) - 1 := by
+  sorry
+
+/-- 10.5: the Gram defect vanishes iff `p_j tan (j θ)` does not depend on `j`. -/
+theorem pathGramDefect_eq_zero_iff_tan (d : ℕ) (hd : 2 ≤ d) :
+    pathGramDefect d = 0 ↔
       ∃ Λ : ℝ, ∀ j : Fin d,
         (2 * ((j : ℝ) + 1) - (d + 1)) / (d - 1) * Real.tan (((j : ℝ) + 1) * Real.pi / (d + 1)) =
           Λ := by
   sorry
 
-/-- 10.5 (Niven): `R(d) = 1` exactly for `d = 2` and `d = 3`. -/
-theorem pathRatio_sq_eq_one_iff (d : ℕ) (hd : 2 ≤ d) :
-    ((d : ℝ) - 1) ^ 2 * vecVariance ((pathTransport d).map (algebraMap ℝ ℂ)) (pathVector d) *
-        vecVariance ((pathPosition d).map (algebraMap ℝ ℂ)) (pathVector d) = 1 ↔
-      d = 2 ∨ d = 3 := by
+/-- 10.5 (Niven): the Gram defect vanishes exactly for `d = 2` and `d = 3`. -/
+theorem pathGramDefect_eq_zero_iff (d : ℕ) (hd : 2 ≤ d) :
+    pathGramDefect d = 0 ↔ d = 2 ∨ d = 3 := by
   sorry
 
-/-- 10.6: `R(d)²` is strictly increasing on `{d | 3 ≤ d}` and lies in `(1, π² / 3 - 2)` for
-`d ≥ 4`. -/
-theorem pathRatio_sq_strictMonoOn :
-    StrictMonoOn (fun d : ℕ =>
-      ((d : ℝ) - 1) ^ 2 * vecVariance ((pathTransport d).map (algebraMap ℝ ℂ)) (pathVector d) *
-        vecVariance ((pathPosition d).map (algebraMap ℝ ℂ)) (pathVector d))
-      {d : ℕ | 3 ≤ d} := by
+/-- 10.5: the Gram defect is positive for `d ≥ 4`. -/
+theorem pathGramDefect_pos (d : ℕ) (hd : 4 ≤ d) : 0 < pathGramDefect d := by
+  sorry
+
+/-- 10.6: the scaled Gram defect is strictly increasing on `{d | 3 ≤ d}`. -/
+theorem pathGramDefectScaled_strictMonoOn : StrictMonoOn pathGramDefectScaled {d : ℕ | 3 ≤ d} := by
+  sorry
+
+/-- 10.6: the scaled Gram defect lies in `(0, π² / 3 - 3)` for `d ≥ 4`. -/
+theorem pathGramDefectScaled_bounds (d : ℕ) (hd : 4 ≤ d) :
+    0 < pathGramDefectScaled d ∧ pathGramDefectScaled d < Real.pi ^ 2 / 3 - 3 := by
   sorry
 
 /-- 10.6 (Szegő): Riemann sums of a continuous function on the spectrum of the path. -/
@@ -409,13 +434,13 @@ theorem tendsto_cos_sum {g : ℝ → ℝ} (hg : Continuous g) :
       (𝓝 ((1 / Real.pi) * ∫ x in (0 : ℝ)..Real.pi, g (2 * Real.cos x))) := by
   sorry
 
-/-- 10.6: the limit of the ratio is `√(π² / 3 - 2)`. -/
-theorem tendsto_pathRatio :
-    Tendsto (fun d : ℕ =>
-      Real.sqrt (((d : ℝ) - 1) ^ 2 *
-        vecVariance ((pathTransport d).map (algebraMap ℝ ℂ)) (pathVector d) *
-        vecVariance ((pathPosition d).map (algebraMap ℝ ℂ)) (pathVector d)))
-      atTop (𝓝 (Real.sqrt (Real.pi ^ 2 / 3 - 2))) := by
+/-- 10.6: the scaled Gram defect tends to `π² / 3 - 3`. -/
+theorem tendsto_pathGramDefectScaled :
+    Tendsto pathGramDefectScaled atTop (𝓝 (Real.pi ^ 2 / 3 - 3)) := by
+  sorry
+
+/-- 10.6: the limit of the scaled Gram defect is positive. -/
+theorem pathGramDefect_limit_pos : 0 < Real.pi ^ 2 / 3 - 3 := by
   sorry
 
 end Layer10
