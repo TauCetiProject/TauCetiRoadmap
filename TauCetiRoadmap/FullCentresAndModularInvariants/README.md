@@ -20,6 +20,10 @@ algebra-valued invariant explains the categorical input behind numerical
 modular-invariant certificates; the matrix alone does not recover its
 algebra structure.
 
+**Authorship and sources.** Jin-Cheng Guu selected and reviewed the scope;
+Muse Spark and Codex assisted with the source survey, drafting and interface
+checks. The mathematical sources used are listed in the references below.
+
 Layer 0 builds central maps, left centres and existence. Layer 1 transports
 full centres through module equivalences and identifies the doubled-category
 model. Layer 2 proves the Morita classification criterion and the matrix
@@ -27,13 +31,19 @@ identities, with explicit tests for their hypotheses and indexing.
 
 ## Conventions
 
-- General constructions use an algebraically closed field k of
-  characteristic zero and a k-linear rigid fusion category C: finite
-  dimensional Hom spaces, finite split simple family, finite direct sums,
-  simple tensor unit and bilinear tensor product. The classification and
-  S/T targets use k = ℂ and a modular tensor category, meaning a ribbon
-  fusion category with nondegenerate braiding. No unitarity or
-  pseudo-unitarity assumption is imposed.
+- The universal property of §0.1 and the module-centre construction and
+  transport in the first two paragraphs of §1.1 are stated for a monoidal
+  category whenever the displayed full centres exist. The conditional
+  adjoint theorem of §0.2 is stated for a monoidal category in which the
+  centre forgetful functor has a right adjoint, the required left centre
+  exists and the counit is epic. Existence and the remaining general
+  constructions use an algebraically closed field k of characteristic zero
+  and a k-linear rigid fusion category C: finite-dimensional Hom spaces,
+  finite split simple family, finite direct sums, simple tensor unit and
+  bilinear tensor product. The classification and S/T targets use k = ℂ
+  and a modular tensor category, meaning a ribbon fusion category with
+  nondegenerate braiding. No unitarity or pseudo-unitarity assumption is
+  imposed.
 - Algebra objects and their maps use the native monoidal-object API;
   categories, functors, natural transformations, adjunctions, limits and
   equivalences use Mathlib's CategoryTheory vocabulary. Preserve actual
@@ -80,7 +90,10 @@ identities, with explicit tests for their hypotheses and indexing.
   pairing, not an arbitrary Frobenius form.
 - For categorical S use the spherical trace of double braiding, with
   S_0i = dim(U_i); rescaling all of S does not change the commutation
-  theorem. T is the diagonal matrix of ribbon twists. Do not identify
+  theorem. As in BraidedFusionAndModularData, T is the diagonal matrix of
+  inverse ribbon twists. Commutation with T is equivalent to commutation
+  with the diagonal matrix of forward twists, but the modular relations use
+  the inverse-twist convention. Do not identify
   either matrix with braid-group images or a chosen anomaly-normalized
   linear representation of SL₂(ℤ).
 
@@ -115,10 +128,10 @@ centrality against the image of A.
 objects and centre half-braidings; TensorMoritaAndCentres §3.1.
 
 **Check.** In finite-dimensional Vec_k the universal property is the
-ordinary algebra centre, with its inclusion into A. For the inclusion
-k → Mat₂(k), the composite of an arbitrary central map into Mat₂(k)
-lands in scalars; this statement uses centrality against all matrices,
-not only scalar matrices.
+ordinary algebra centre, with its inclusion into A. The diagonal inclusion
+k × k → Mat₂(k) does not induce a compatible covariant map of centres:
+e₁₁ is central in k × k but does not commute with e₁₂ in Mat₂(k),
+and no map k × k → k can make the two centre inclusions commute.
 
 ### 0.2 Left centres and the adjoint construction
 
@@ -133,15 +146,16 @@ rather than treating the phrase “largest central subobject” as a
 construction.
 
 Give R(A) its algebra structure through the lax monoidal right adjoint
-of F. Assuming that every component of the adjunction counit F R → Id
-is epic, construct the terminal central map on the left centre of R(A)
-and prove the canonical algebra isomorphism Z(A) ≅ C_l(R(A)). Prove the
-counit's epimorphism hypothesis for the fusion setting by the finite
-simple-object model of R, including its tensor-unit summand. Compare
-that model to the existing centre adjunction by the adjunction
+of F. In any monoidal category where F has this right adjoint, assume
+that the left centre C_l(R(A)) exists and every component of the
+adjunction counit F R → Id is epic. Construct its terminal central map
+and prove the canonical algebra isomorphism Z(A) ≅ C_l(R(A)). Prove existence of the
+left centre and the counit's epimorphism hypothesis in the fusion setting
+by the finite simple-object model of R, including its tensor-unit summand.
+Compare that model to the existing centre adjunction by the adjunction
 isomorphism. This proves existence for every algebra A in the fusion
-scope of the conventions. Keep the conditional general theorem with
-its epic-counit hypothesis intact.
+scope of the conventions. The conditional theorem retains both the
+left-centre-existence and epic-counit hypotheses outside that scope.
 
 For trace-nondegenerate algebras in a ribbon fusion category construct
 the canonical symmetric Frobenius coproduct and counit from the inverse
@@ -167,7 +181,9 @@ categories merely from the existence of F ⊣ R.
 
 ### 1.1 The centre of a module category and Morita transport
 
-For a C-module category M construct the strong monoidal action functor
+For a C-module category M in the general monoidal scope of the conventions,
+whenever the terminal object below exists, construct the strong monoidal
+action functor
 E_M : Z(C) → End_C(M). Its component sends Z to F(Z) ⊗ −, with
 C-module constraint supplied by z. Form the category of pairs
 (Z,τ : E_M(Z) → Id_M), with τ a C-module natural transformation.
@@ -204,13 +220,15 @@ the original algebra objects have different dimensions when n > 1.
 ### 1.2 The nondegenerate braided product model
 
 For a nondegenerate braided fusion C use the specified equivalence
-E : C ⊠ C^rev ≃ Z(C). Transport the adjunction F ⊣ R through E,
-construct the canonical commutative algebra Q = E⁻¹ R(𝟙), and prove
-its underlying object is ⨁_i U_i ⊠ U_i∨. Identify its multiplication
-and unit via the transported lax adjunction, and prove independence
-from representatives and dual bases. Give the finite-sum multiplication
-formula using dual bases of fusion Hom spaces and prove that it is
-the same algebra, not just the same underlying object.
+E : C ⊠ C^rev ≃ Z(C). Take the canonical algebra in C ⊠ Cᴹᵒᵖ,
+including its internal-End multiplication, dual-basis formula and
+independence from choices, from PivotalSpherical §6.5. Transport its second
+factor along the braided monoidal identification Cᴹᵒᵖ ≃ C^rev. Prove
+that the transported algebra is isomorphic as an algebra to
+Q = E⁻¹ R(𝟙), with the multiplication and unit induced by the lax
+centre adjunction, and prove its commutativity in C ⊠ C^rev. Thus its
+underlying object is ⨁_i U_i ⊠ U_i∨; no second construction of its
+dual-basis multiplication is made here.
 
 Prove the algebra isomorphism E⁻¹ R(A) ≅ (A ⊠ 𝟙) ⊗ Q, using the
 projection formula, with the braided tensor-product multiplication.
@@ -221,7 +239,7 @@ twist and Frobenius comparisons, including the precise choice of
 positive embedding on the A factor.
 
 *Needs:* §§0.2, 1.1; BraidedFusionAndModularData §§0.2, 1.2;
-PivotalSpherical §§3.1–3.4, 6.4; TensorMoritaAndCentres §3.1.
+PivotalSpherical §§3.1–3.4, 6.4–6.5; TensorMoritaAndCentres §3.1.
 
 **Check.** Z(𝟙) transports to Q, with one copy of each
 U_i ⊠ U_i∨. For Vec_ℂ the equivalence is the usual vector-space
@@ -241,7 +259,8 @@ The forward implication is the algebra comparison of §1.1. For the
 converse construct a bimodule Morita witness from the full-centre
 algebra isomorphism. Develop the reconstruction used in [KR]:
 split relative tensor products by the canonical Frobenius idempotents;
-construct the algebra obtained by applying the central tensor functor
+construct the algebra obtained by applying the tensor-product functor
+F ∘ E : C ⊠ C^rev → C
 to the doubled full centre; decompose it into internal endomorphism
 algebras of simple A-modules; and prove that each resulting simple
 summand is Morita equivalent to A. Show that the full-centre
@@ -301,8 +320,8 @@ conditions for realization; it does not assert that nonnegativity,
 M(0,0) = 1 and S/T commutation suffice. It does not recover the
 Morita class from the matrix without the algebra structure.
 
-*Needs:* §§1.2, 2.1; BraidedFusionAndModularData §§1.1, 2.1–2.2,
-3.1–3.2; PivotalSpherical §§2.1, 3.1–3.4, 10.1; Mathlib finite
+*Needs:* §§1.2, 2.1; BraidedFusionAndModularData §§1.1, 2.1–2.2;
+PivotalSpherical §§2.1, 3.1–3.4, 10.1; Mathlib finite
 matrices, finite-dimensional Hom spaces and sums.
 
 **Check.** M_𝟙(i,j) = δ_i,j, whereas the undualized coefficients
@@ -324,8 +343,10 @@ module-category Morita theory.
 
 TensorMoritaAndCentres owns the Drinfeld centre and the braided-centre
 criterion for Morita equivalence of *tensor categories*. Its canonical
-central algebra R(𝟙) is reused, with its fusion product model developed
-here. TensorGroupActionsAndEquivariantization owns commutative
+central algebra R(𝟙) is reused. PivotalSpherical §6.5 owns the canonical
+algebra and its fusion-product/dual-basis model; this roadmap owns only
+the braided transport and comparison with E⁻¹R(𝟙).
+TensorGroupActionsAndEquivariantization owns commutative
 algebras and categories of local modules; its references to the entire
 transparent centre do not mean the full centre of an algebra.
 BraidedFusionAndModularData owns nondegeneracy and S/T identities.
@@ -367,7 +388,9 @@ intertwiner proving matrix commutation is a target here.
 
 §2.1 supplies scalar traces; §§3.1–3.4 supply composition pairings,
 dual bases and split simple decompositions; §§6.2, 6.4 supply global
-dimension and the finite Deligne product. §10.1 supplies ribbon
+dimension and the finite Deligne product. §6.5 supplies the canonical
+algebra, its internal-End and dual-basis multiplications and its
+independence from choices. §10.1 supplies ribbon
 compatibility and §11.1 the fusion centre-adjoint model.
 
 ### From Mathlib and Tau Ceti
@@ -380,15 +403,17 @@ central-map and module-transformation subcategories introduced here
 carry their actual commutation laws. No private placeholder carriers
 or unrestricted proposition fields substitute for those laws.
 
-For the Vec specialization follow the designs of Mathlib's
-`FrobeniusAlgebra` and `Coalgebra.IsFrobenius` in [M1], and the explicit
-functional parameter of `IsSymmAlg` and `IsSeparatingLeftAlg` in [M2].
+For the Vec specialization reuse Mathlib's existing
+`Coalgebra.IsFrobenius`. Follow the proposed `FrobeniusAlgebra` design in
+[M1], and the proposed explicit-functional interfaces `IsSymmAlg` and
+`IsSeparatingLeftAlg` in [M2], as prior art for interfaces not present at
+the pin.
 The canonical regular trace in this roadmap is a specified choice of
 functional; it does not assert that every Frobenius functional equals
 that trace. Extend the categorical structure through native monoidal
-algebra/coalgebra objects, and prove the Vec comparison. Adopt the
-Mathlib interfaces when they land; build the needed comparisons here
-without waiting for their merge.
+algebra/coalgebra objects, and prove the Vec comparison. Use native Mathlib
+interfaces wherever present; otherwise build the required local interfaces
+in the cited proposed shape.
 
 ## References
 
@@ -406,19 +431,19 @@ without waiting for their merge.
   the proposition on properties of Z(A) in §2.3.
 - [DG] Alexei Davydov,
   [Modular invariants for group-theoretical modular data I](https://arxiv.org/abs/0908.1044),
-  §§2.3–2.5 (full centres, algebra realizations and modular invariants).
+  §§2.4–2.6 (full centres, algebra realizations and modular invariants).
   Its conventions for second-factor labels are compared explicitly
   here; use [D] and [KR] for the canonical doubled algebra with duals.
 - [EGNO] Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych and Victor Ostrik,
   [Tensor Categories](https://bookstore.ams.org/surv-205), AMS 2015,
-  §§7.12–7.16 (module Morita theory and centres), §§8.20–8.21
-  (nondegeneracy and modular data), and §8.27 (questions and further
-  developments).
-- [M1] Mathlib [PR #42067](https://github.com/leanprover-community/mathlib4/pull/42067),
-  Frobenius algebras and `Coalgebra.IsFrobenius`; the pairing is defined
-  from a chosen linear functional composed with multiplication.
-- [M2] Mathlib [PR #45067](https://github.com/leanprover-community/mathlib4/pull/45067),
-  symmetric nondegenerate algebras and trace representatives; symmetry
-  and separation retain an explicit functional parameter.
-
-Prepared aided by Muse Spark and Codex.
+  §§7.12–7.16 (module Morita theory and centres), §§8.13–8.17
+  (modular data), and §§8.20–8.21 (centralizers and nondegeneracy).
+- [M1] Monica Omar,
+  [Define Frobenius algebras](https://github.com/leanprover-community/mathlib4/pull/42067),
+  the proposed `FrobeniusAlgebra` interface; the pairing is defined from a
+  chosen linear functional composed with multiplication. The pinned Mathlib
+  already contains `Coalgebra.IsFrobenius`.
+- [M2] JX-Mo,
+  [Add symmetric nondegenerate algebra and trace representative](https://github.com/leanprover-community/mathlib4/pull/45067),
+  proposed interfaces in which symmetry and separation retain an explicit
+  functional parameter.
