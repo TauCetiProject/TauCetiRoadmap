@@ -262,7 +262,7 @@ theorem sum_lapEigenvalues_le_sum_card_le_degree (G : SimpleGraph V) [DecidableR
 
 end GroneMerris
 
-/-! ## Layer 10: uncertainty relations on the path -/
+/-! ## Layer 10: Robertson's inequality on the path graph -/
 
 section Layer10
 

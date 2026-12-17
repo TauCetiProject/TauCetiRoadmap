@@ -31,7 +31,7 @@ The headline theorems are these.
   pairs of vertices is `2n Σ 1/νᵢ`, over the nonzero eigenvalues (the Kirchhoff index formula).
 - *The dual Cheeger inequality.* With `σ(G)` the least value of `xᵀ(D + A)x / xᵀDx` and `β(G)` the
   bipartiteness ratio of Trevisan, `σ/2 ≤ β ≤ √(2σ)`.
-- *Uncertainty on the path.* For Hermitian `M, N` and a unit vector `ψ`,
+- *Robertson's inequality on the path.* For Hermitian `M, N` and a unit vector `ψ`,
   `σ_ψ(M) σ_ψ(N) ≥ ½|⟨ψ, [M,N]ψ⟩|` (Robertson) and its refinement by the covariance
   (Schrödinger). For the normalized adjacency matrix `T_d` of the path on `d` vertices, the
   diagonal matrix `P_d` of equally spaced points of `[−1, 1]` and the eigenvector `ψ_d` of
@@ -46,7 +46,7 @@ Effective resistance is that of the roadmap ElectricalNetworksAndRandomWalks.
 
 Layer 1 defines the sorted eigenvalues and counts the zero ones, and Layer 2 treats complements
 and added edges. Layers 3 to 8 take up the remaining themes in the order listed, except the
-Grone–Merris inequality, which is Layer 9. Layer 10 computes the uncertainty inequalities of
+Grone–Merris inequality, which is Layer 9. Layer 10 computes the variance inequalities of
 Robertson and Schrödinger on the path, using the spectrum of the cycle of length `2(d + 1)` from
 GraphSymmetryAndCayleyGraphs and the algebraic connectivity of Layer 3.
 
@@ -775,9 +775,9 @@ The star `K_(1,3)` and the path on four vertices, with the values in the Checks.
 `LinearMap.IsSymmetric.eigenvalues_eq_iSup_iInf_re_inner`,
 `Submodule.projectionGap_le_norm_sub_div`, `Matrix.IsHermitian.abs_eigenvalues₀_sub_le_norm`.
 
-## Layer 10: uncertainty relations on the path
+## Layer 10: Robertson's inequality on the path graph
 
-Layer 10 computes the uncertainty inequalities of Robertson and Schrödinger for the adjacency
+Layer 10 computes the variance inequalities of Robertson and Schrödinger for the adjacency
 matrix of the path and a diagonal matrix of equally spaced points. For `d ≥ 2` write
 `θ = π/(d+1)`, `ρ_d = 2cos θ`, vertices `j = 1, …, d`, `A_d = (pathGraph d).adjMatrix ℝ`,
 `T_d = ρ_d⁻¹A_d`, `P_d = diag(p_j)` with `p_j = (2j − d − 1)/(d − 1)`, `K_d = [T_d, P_d]`, `J` the
@@ -873,17 +873,13 @@ K_dψ_d⟩| = 1/(d − 1)`) and `R(d)² = (2(d − 1)/((d+1) cos²θ)) · ((((d+
 
 ### 10.5 Niven's theorem and the saturation of the inequality
 
-The statement is known: it is proved for the open tight-binding chain with `d` sites in PhyslibAlpha
-(`uncertaintyRatio_eq_one_iff`, `one_lt_uncertaintyRatio`), where `R(d)` is the ratio of the
-uncertainty product of the maximal-current state to its Robertson bound. Here it is stated for
-`A_d`, `P_d` and `ψ_d` alone and proved by Niven's theorem. Prove `pathRatio_eq_one_iff_tan`: `R(d)
-= 1` iff equality holds in Robertson's inequality in `ψ_d`, iff `(T_d − ⟨T_d⟩)ψ_d` and `(P_d −
-⟨P_d⟩)ψ_d` are linearly dependent with purely imaginary ratio, iff `F(j) = p_j tan(jθ)` is constant
-in `j`; `F(1) = F(2)` is equivalent to `cos²θ = (d − 1)/4`. Niven's theorem: if `r` is rational and
-`cos(rπ)` is rational then `cos(rπ) ∈ {0, ±1/2, ±1}` (Mathlib `NumberTheory.Niven`). Prove
-`pathRatio_sq_eq_one_iff`: saturation forces `cos(2π/(d + 1)) = (d − 3)/2` to be rational, hence `d
-− 3 ∈ {0, ±1, ±2}`, and the equation holds only for `d = 2` and `d = 3`: `R(d) = 1 ↔ d = 2 ∨ d = 3`,
-and `R(d) > 1` for every `d ≥ 4`.
+Prove `pathRatio_eq_one_iff_tan`: `R(d) = 1` iff equality holds in Robertson's inequality in `ψ_d`,
+iff `(T_d − ⟨T_d⟩)ψ_d` and `(P_d − ⟨P_d⟩)ψ_d` are linearly dependent with purely imaginary ratio,
+iff `F(j) = p_j tan(jθ)` is constant in `j`; `F(1) = F(2)` is equivalent to `cos²θ = (d − 1)/4`.
+Niven's theorem: if `r` is rational and `cos(rπ)` is rational then `cos(rπ) ∈ {0, ±1/2, ±1}`
+(Mathlib `NumberTheory.Niven`). Prove `pathRatio_sq_eq_one_iff`: saturation forces `cos(2π/(d + 1))
+= (d − 3)/2` to be rational, hence `d − 3 ∈ {0, ±1, ±2}`, and the equation holds only for `d = 2`
+and `d = 3`: `R(d) = 1 ↔ d = 2 ∨ d = 3`, and `R(d) > 1` for every `d ≥ 4`.
 
 **Checks.**
 - `F(1) = F(2) = −√3` for `d = 2`; `F(1) = F(3) = −1` for `d = 3`.
@@ -895,11 +891,8 @@ and `R(d) > 1` for every `d ≥ 4`.
 
 ### 10.6 Monotonicity, bounds and the Szegő limit
 
-These too are known for the same chain in PhyslibAlpha (`uncertaintyRatioSqForm_strictMonoOn`,
-`tendsto_uncertaintyRatio`, `uncertaintyRatio_lt_sqrt_pi_sq_div_three_sub_two`, with the closed form
-of `R(d)²` of 10.4 as `uncertaintyRatio_sq_eq`). Here they are stated on the matrices of 10.2 and
-10.3. Prove `pathRatio_sq_strictMonoOn`: `d ↦ R(d)²` is strictly increasing on `{d | 3 ≤ d}` and `1
-< R(d)² < π²/3 − 2` for `d ≥ 4`. Prove `tendsto_cos_sum`: for every continuous `g`, `(1/d) ∑_{k=1}^d
+Prove `pathRatio_sq_strictMonoOn`: `d ↦ R(d)²` is strictly increasing on `{d | 3 ≤ d}` and `1 <
+R(d)² < π²/3 − 2` for `d ≥ 4`. Prove `tendsto_cos_sum`: for every continuous `g`, `(1/d) ∑_{k=1}^d
 g(2cos(kθ)) → (1/π) ∫₀^π g(2cos x) dx`, by Riemann sums on the explicit spectrum of 10.2 (Szegő's
 limit theorem for the tridiagonal Toeplitz sequence `A_d` with symbol `2cos x`). Prove
 `tendsto_pathRatio`: `(d − 1) σ_{ψ_d}(T_d) → π`, `σ_{ψ_d}(P_d)² → (π² − 6)/(3π²) = ∫₀¹ (2t − 1)² · 2
@@ -932,7 +925,7 @@ edges, Fiedler's superadditivity and vertex-cut bound for the algebraic connecti
 Anderson–Morley and Grone–Merris bounds on the largest eigenvalue, Grone's degree bound in the
 form of Brouwer–Haemers' second proof, Fiedler's nodal domain theorem and the strong and weak
 nodal domain theorems of Davies, Leydold and Stadler for the Laplacian, the Kirchhoff index
-formula, the signless dual Cheeger inequality, the Grone–Merris inequality, and the uncertainty
+formula, the signless dual Cheeger inequality, the Grone–Merris inequality, and the variance
 inequalities of Robertson and Schrödinger on the path with the saturation dimensions of Niven and
 the limit of Szegő.
 
@@ -1121,10 +1114,5 @@ every procedure for computing eigenvalues or cuts.
 - Gábor Szegő, "Beiträge zur Theorie der Toeplitzschen Formen", Math. Z. 6 (1920), 167–202.
 - A. Cantoni and P. Butler, "Properties of the eigenvectors of persymmetric matrices with
   applications to communication theory", IEEE Trans. Commun. 24 (1976), 804–809.
-- The open tight-binding chain, its maximal-current state and the constant `R(d)`: PhyslibAlpha,
-  `PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState` (`UncertaintyRatio`,
-  `Variances`, `LongChainLimit`, `LongChainMonotonicity`) and `Cube`, Eduardo Nava-Hernandez; the
-  closed form of `R(d)²` and the three statements of 10.5 and 10.6 are proved there, in chain
-  notation with `d` written as the number of sites.
 - The work of Fiedler, Anderson and Morley, Grone and Merris, Grone, and Bai is named as the
   sources above attribute it; no locator into it is given.
