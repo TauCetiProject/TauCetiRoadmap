@@ -1212,6 +1212,7 @@ body:
         - VonNeumannAlgebras
         - WaveEquationsOnLorentzianManifolds
         - WeakStabilityConditions
+        - WeightedBlowUps
         - WeightsInEtaleCohomology
         - WeilConjectures
         - WeilPositivityAndLiCriterion
