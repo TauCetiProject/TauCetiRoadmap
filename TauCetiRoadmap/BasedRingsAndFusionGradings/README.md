@@ -17,7 +17,7 @@ Tau Ceti supplies semisimple Grothendieck rings and fusion-rule carriers; Pivota
 
 ### 0.1 Data, morphisms and components
 
-Use an ordinary Ring with a finite ℤ-basis, a finite set of unit indices whose basis sum is 1, and explicit positivity and involution equations (`BasedRingData`). A single unit basis index gives `FusionRingData`. Finite-basis computations use decidable equality and an inhabited unit index. Compare the structure constants with TauCeti.FusionRules, and prove coefficient identities, cyclicity, basis-preserving morphisms, based subrings and multifusion-unit blocks. Define ℤ₊-modules, basis-preserving module maps, restriction and direct sums. For modules with the transpose law construct their direct-sum decomposition into irreducible coordinate components.
+Use an ordinary Ring with a finite ℤ-basis and a finite set of unit indices whose basis sum is 1. `PositiveRingData` retains only these fields and coefficient nonnegativity. Add the explicit positivity and involution equations of `BasedRingData`; a single unit basis index gives `FusionRingData`. Construct the forgetful maps to the positive data, preserving the basis and action matrices. Finite-basis computations use decidable equality and an inhabited unit index for the single-unit case. Compare the structure constants with TauCeti.FusionRules, and prove coefficient identities, cyclicity, basis-preserving morphisms, based subrings and multifusion-unit blocks. Define ℤ₊-modules, basis-preserving module maps, restriction and direct sums. For modules with the transpose law construct their direct-sum decomposition into irreducible coordinate components.
 
 Source: EGNO §3.1 and Definitions 3.4.1–3.4.3.
 
@@ -27,17 +27,31 @@ Source: EGNO §3.1 and Definitions 3.4.1–3.4.3.
 
 ### 0.2 Categorical comparisons
 
-Identify the native simple basis, product and duality of a split semisimple rigid category with §0.1. For a finite nonsemisimple tensor category prove its ordinary Grothendieck ring is a transitive unital ℤ₊-ring. The fusion trace law is not imposed: [X⊗X*:𝟙] can exceed one. Identify ℤ₊-modules from semisimple module categories and prove their dual-adjointness identity using the adjunction (7.5) of §7.1. For an indecomposable exact module category M prove that Gr(M) is an irreducible ℤ₊-module over Gr(C). For a fusion category C, §§2.1–2.2 apply; for multifusion C, §2.2 applies. These based-ring bounds are not asserted here for a general nonsemisimple finite tensor category.
+Identify the native simple basis, product and duality of a split semisimple rigid category with §0.1. For a finite nonsemisimple tensor category construct the data of §0.3 and deduce its ordinary Grothendieck ring is a transitive unital ℤ₊-ring. The fusion trace law is not imposed: [X⊗X*:𝟙] can exceed one. Identify ℤ₊-modules from semisimple module categories and prove their dual-adjointness identity using the adjunction (7.5) of §7.1. For an indecomposable exact module category M prove that Gr(M) is an irreducible ℤ₊-module over Gr(C). For a fusion category C, §§2.1–2.2 apply; for multifusion C, §2.2 applies. The positive-ring bound of §2.3 also applies to the stated nonsemisimple Grothendieck-module realization once its irreducibility comparison is proved.
 
 Source: EGNO Proposition 4.5.4, Remark 4.9.2, adjunction (7.5) of §7.1 and Proposition 7.7.2.
 
-*Needs:* §0.1; Tau Ceti SplitK0.simpleBasis, fusionCoeff, fusionMatrix_dual and SplitK0.ringHom_apply_dual; FiniteTensorAndExactModuleCategories §§0.5, 1.1–1.2, 2.1.
+*Needs:* §§0.1, 0.3, 2.3; Tau Ceti SplitK0.simpleBasis, fusionCoeff, fusionMatrix_dual and SplitK0.ringHom_apply_dual; FiniteTensorAndExactModuleCategories §§0.5, 1.1–1.2, 2.1.
+
+### 0.3 Dual-positive rings and nonsemisimple transitivity
+
+On an ordinary finite ℤ-basis ring require a single unit basis element, nonnegative multiplication coefficients, and a basis-permuting anti-automorphism D, with permutation d. Require only N_(i,d(i))^unit>0 and N_(d(i),i)^unit>0. `DualPositiveRingData` states these data. Do not require d²=id or the exact Kronecker unit-coefficient law. This is a derived interface; it is not claimed to reproduce the literal weak-based-ring definition of EGNO §3.8.
+
+Prove right transitivity ∀j,l, Σ_i N_ji^l>0 by expanding b_j(b_d(j)b_l): the positive unit coefficient of b_jb_d(j) makes its b_l coefficient positive, so some intermediate basis element has N_ji^l>0. Expand (b_l b_d(j))b_j for the separate left-transitivity identity ∀j,l, Σ_i N_ij^l>0. Feed the exact native hypotheses to §1.1's character and spectral-radius APIs. Composing χ with D, followed by passage from ℝᵐᵒᵖ to the commutative ring ℝ, gives another nonnegative character; uniqueness proves χ(b_d(i))=χ(b_i) without an involutivity assumption.
+
+For a finite tensor category with simple unit, use an exact contravariant duality to obtain a permutation of simple classes and an anti-automorphism of Gr(C). Coevaluation 𝟙→S_i⊗D(S_i) is monic and evaluation D(S_i)⊗S_i→𝟙 is epic: the triangle identities make them nonzero, and the unit is simple. Hence both indicated unit composition coefficients are positive. Keep left and right dual conventions explicit, as in the projective-action comparison of FiniteTensorAndExactModuleCategories §0.5; a pivotal structure, semisimplicity and equality of the two duals are not assumed.
+
+Source: the rigid finite-category constructions in [EO] §2, labels `tensprod` and `tensprod1`; the transitivity and character arguments here are derived targets. The literal EGNO §3.8 weak-based-ring definition remains a source-review task.
+
+*Needs:* §§0.1, 1.1; FiniteTensorAndExactModuleCategories §§0.1–0.2, 0.5; Mathlib opposite rings, finite basis coefficients and rigid duality.
+
+**Check.** ℤ[x]/(x²−2), with basis 1,x and D(x)=x, satisfies these positive duality hypotheses but has unit coefficient 2 in x². Its nonnegative character sends x to √2. The fusion regular-element formula r=1+√2x fails: xr=2√2+x whereas χ(x)r=√2+2x. Likewise z_+=1+√2x evaluates to −1 under the other character x↦−√2. Thus §§1.2 and 4.2 retain their based/fusion trace hypotheses; they do not extend just by replacing that law with positivity.
 
 ## Layer 1: Frobenius–Perron theory
 
 ### 1.1 Common positive characters and vectors
 
-Use Module.Basis.existsUnique_ringHom_nonneg in TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Character.lean for the unique nonnegative character χ. Its right-transitivity hypothesis is ∀j,l, Σ_i N_ji^l>0; obtain the left version through the opposite ring. Use Module.Basis.spectralRadius_leftMulMatrix for spectralRadius_ℂ(L_i)=ENNReal.ofReal(χ(b_i)). Construct common regular eigenvectors and prove their involution and left/right comparisons.
+Use Module.Basis.existsUnique_ringHom_nonneg in TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Character.lean for the unique nonnegative character χ. Its right-transitivity hypothesis is ∀j,l, Σ_i N_ji^l>0; obtain the left version through the opposite ring. Use Module.Basis.spectralRadius_leftMulMatrix for spectralRadius_ℂ(L_i)=ENNReal.ofReal(χ(b_i)). Construct the appropriate positive eigenvectors with their stated left/right hypotheses. The explicit fusion regular-element formula and involution comparison are the narrower targets of §1.2, not formulas for every transitive positive ring.
 
 Source: EGNO §§3.2–3.3.
 
@@ -45,7 +59,7 @@ Source: EGNO §§3.2–3.3.
 
 ### 1.2 Arithmetic and functoriality
 
-Use the ring-homomorphism laws for additivity and multiplicativity and Module.Basis.ringHom_apply_pos_of_nonneg for strict basis positivity. Prove algebraic integrality and dual invariance. In A⊗ℝ put R=Σ_i χ(b_i)b_i and FPdim(A)=Σ_i χ(b_i)². Prove b_iR=χ(b_i)R=Rb_i and uniqueness up to scale of the common regular eigenvector. Prove χ(b_i)=1 iff b_i b_(i*)=b_(i*) b_i=1: the inverse is a basis element.
+Use the ring-homomorphism laws for additivity and multiplicativity and Module.Basis.ringHom_apply_pos_of_nonneg for strict basis positivity. Prove algebraic integrality and dual invariance under their stated hypotheses; §0.3 gives the latter for dual-positive rings. For a fusion ring, in A⊗ℝ put R=Σ_i χ(b_i)b_i and FPdim(A)=Σ_i χ(b_i)². Prove b_iR=χ(b_i)R=Rb_i and uniqueness up to scale of the common regular eigenvector. Prove χ(b_i)=1 iff b_i b_(i*)=b_(i*) b_i=1: the inverse is a basis element. These regular-element and inverse assertions retain the fusion unit-coefficient law, as the check in §0.3 demonstrates.
 
 For a nonnegative unital homomorphism f between finite-rank transitive unital ℤ₊-rings prove χ_B∘f=χ_A. If moreover every basis element of B occurs with nonzero coefficient in the image of some basis element of A, prove that f sends regular elements to regular elements. For fusion rings prove χ(b_i)<2 ⇒ ∃ n≥3, χ(b_i)=2 cos(π/n), using the algebraic-integer and Kronecker argument developed here.
 
@@ -74,6 +88,20 @@ For a fixed finite based ring prove finiteness of irreducible ℤ₊-modules up 
 Source: EGNO Proposition 3.4.6.
 
 *Needs:* §0.1; Tau Ceti irreducible nonnegative matrices; Mathlib finite integer matrices and quotient APIs.
+
+### 2.3 Finiteness without the based-ring trace law
+
+For a fixed finite `PositiveRingData` prove finiteness of nonzero irreducible positive modules up to basis-preserving isomorphism. `PositiveRingModule` has nonnegative integer action matrices, the unit-sum identity and the multiplication identities, with no ring duality, transpose law or transitivity assumption. Let s=Σ_i b_i, let N be the largest coefficient of s² and put P=Σ_i M_i. `positive_ring_module_explicit_bound` states rank d≤N and (M_i)_ab≤N² with this explicit `moduleBound`, rather than an unspecified bound.
+
+The unit-sum identity implies P≥I, while nonnegative coefficients give P²≤NP entrywise. Coordinate irreducibility makes P irreducible. The inequality implies P^m≤N^(m−1)P for m≥1, so every nonzero path compresses to a positive entry; together with irreducibility and positive diagonal this makes every entry of P positive. For its positive Perron vector, the row sums give λ(P)≥d and P²≤NP gives λ(P)≤N. For each a, P_aa²≤(P²)_aa≤N P_aa implies P_aa≤N. Then P_ab P_ba≤(P²)_aa≤N² and P_ba≥1 imply P_ab≤N². Each M_i≤P, yielding finitely many matrices for d≤N. Construct the quotient by simultaneous basis permutations, not arbitrary module equivalence.
+
+Recover §2.2 by the basis-preserving forgetful maps from based/fusion data and actions. The nonsemisimple categorical application of §0.2 requires its actual irreducibility comparison; this theorem does not classify module categories or prove that a positive action is categorifiable. The stronger based-module arithmetic of §§3.5–3.6 still requires its dual-transpose law.
+
+Source: a derived generalization of the positive-matrix argument for EGNO Proposition 3.4.6, with the weaker hypotheses explicitly stated here; it is not asserted to be the book's literal statement.
+
+*Needs:* §0.1; Tau Ceti irreducible nonnegative matrices and Perron vectors; Mathlib finite integer matrices, support paths and permutation quotients.
+
+**Check.** For ℤ[x]/(x²−2), s²=3+2x gives N=3, so the target bounds rank by 3 and each action entry by 9. The rank-two action M_x=[[0,2],[1,0]] with M_1=I is irreducible and has M_x²=2I, while M_x is not equal to its transpose. Neither the based trace law nor the categorical transpose law is needed for this bound.
 
 ## Layer 3: grading and nilpotence
 
@@ -185,5 +213,6 @@ Use `Module.Basis`, `Matrix`, `TensorProduct`, `RingHom` and finite free ℤ-mod
 - Gelaki and Nikshych, Nilpotent fusion categories, Advances in Mathematics 217 (2008).
 - Ostrik, On formal codegrees of fusion categories, Mathematical Research Letters 16 (2009).
 - Etingof, Nikshych and Ostrik, On fusion categories, Annals of Mathematics 162 (2005).
+- [EO] P. Etingof and V. Ostrik, *Finite tensor categories*, arXiv:math/0301027, original `nonss3.tex` dated March 2003, §2. Labels `tensprod` and `tensprod1` supply the rigid projective-action comparisons; the new positive-ring interfaces are derived targets.
 
 - [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, arXiv:math/0610726v1, §§4 and 6.2. Original TeX labels above identify the commutator, endpoint and positive modular comparison proofs.

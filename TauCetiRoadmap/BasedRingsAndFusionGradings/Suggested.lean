@@ -28,6 +28,76 @@ namespace TauCetiRoadmap.BasedRingsAndFusionGradings
 open scoped TensorProduct
 universe u v w w'
 
+/-- README 0.1 and 2.3: positive ring data without a duality or trace law. -/
+structure PositiveRingData (ι : Type v) (A : Type u) [Fintype ι] [DecidableEq ι]
+    [Ring A] where
+  basis : Module.Basis ι ℤ A
+  units : Finset ι
+  unit_eq : (∑ i ∈ units, basis i) = 1
+  coeff_nonneg : ∀ i j l, 0 ≤ basis.repr (basis i * basis j) l
+
+/-- README 0.3: a single unit and a basis-permuting anti-automorphism.
+No involutivity or Kronecker unit-coefficient identity is assumed. -/
+structure DualPositiveRingData (ι : Type v) (A : Type u) [Fintype ι] [DecidableEq ι]
+    [Ring A] where
+  basis : Module.Basis ι ℤ A
+  unitIndex : ι
+  unit_eq : basis unitIndex = 1
+  coeff_nonneg : ∀ i j l, 0 ≤ basis.repr (basis i * basis j) l
+  dual : ι ≃ ι
+  antiEquiv : A ≃+* Aᵐᵒᵖ
+  antiEquiv_basis : ∀ i, antiEquiv (basis i) = MulOpposite.op (basis (dual i))
+  right_dual_unit_pos : ∀ i, 0 < basis.repr (basis i * basis (dual i)) unitIndex
+  left_dual_unit_pos : ∀ i, 0 < basis.repr (basis (dual i) * basis i) unitIndex
+
+section PositiveRingTargets
+
+variable {ι : Type v} {A : Type u} [Fintype ι] [DecidableEq ι] [Ring A]
+
+/-- README 0.3: the right-transitivity convention of the native character API. -/
+theorem dualPositive_right_transitive (D : DualPositiveRingData ι A) :
+    ∀ j l, 0 < ∑ i, D.basis.repr (D.basis j * D.basis i) l := by
+  sorry
+
+/-- README 0.3: the separate left-transitivity identity. -/
+theorem dualPositive_left_transitive (D : DualPositiveRingData ι A) :
+    ∀ j l, 0 < ∑ i, D.basis.repr (D.basis i * D.basis j) l := by
+  sorry
+
+/-- README 0.3: uniqueness of the positive character gives dual invariance. -/
+theorem dualPositive_character_dual (D : DualPositiveRingData ι A)
+    (χ : A →+* ℝ) (hχ : ∀ i, 0 ≤ χ (D.basis i)) :
+    ∀ i, χ (D.basis (D.dual i)) = χ (D.basis i) := by
+  sorry
+
+/-- README 2.3: the unital positive matrix action, with no dual-transpose law. -/
+structure PositiveRingModule (B : PositiveRingData ι A) (n : ℕ) where
+  action : ι → Matrix (Fin n) (Fin n) ℤ
+  nonneg : ∀ i x y, 0 ≤ action i x y
+  unit_action : (∑ i ∈ B.units, action i) = 1
+  mul_action : ∀ i j, action i * action j =
+    ∑ l, B.basis.repr (B.basis i * B.basis j) l • action l
+
+/-- README 2.3: no nonempty proper coordinate span is invariant. -/
+def PositiveRingModule.IsIrreducible {B : PositiveRingData ι A} {n : ℕ}
+    (M : PositiveRingModule B n) : Prop :=
+  ∀ s : Finset (Fin n), s.Nonempty → s ≠ Finset.univ →
+    ∃ i x y, x ∈ s ∧ y ∉ s ∧ 0 < M.action i y x
+
+/-- README 2.3: largest coefficient of the square of the basis sum. -/
+noncomputable def PositiveRingData.moduleBound (B : PositiveRingData ι A) : ℕ :=
+  Finset.univ.sup fun l =>
+    Int.toNat (B.basis.repr ((∑ i, B.basis i) * (∑ i, B.basis i)) l)
+
+/-- README 2.3: explicit rank and entry bounds for every irreducible positive action.
+This is a derived generalization of the based-ring bound, not a quoted EGNO statement. -/
+theorem positive_ring_module_explicit_bound (B : PositiveRingData ι A)
+    (n : ℕ) (hn : 0 < n) (M : PositiveRingModule B n) (hirr : M.IsIrreducible) :
+    n ≤ B.moduleBound ∧ ∀ i x y, M.action i x y ≤ (B.moduleBound : ℤ) ^ 2 := by
+  sorry
+
+end PositiveRingTargets
+
 /-- README 0.1: finite based-ring data, allowing a multifusion unit. -/
 structure BasedRingData (ι : Type v) (A : Type u) [Fintype ι] [DecidableEq ι]
     [Ring A] where
