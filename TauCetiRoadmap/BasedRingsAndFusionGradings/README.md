@@ -186,4 +186,4 @@ Use `Module.Basis`, `Matrix`, `TensorProduct`, `RingHom` and finite free ℤ-mod
 - Ostrik, On formal codegrees of fusion categories, Mathematical Research Letters 16 (2009).
 - Etingof, Nikshych and Ostrik, On fusion categories, Annals of Mathematics 162 (2005).
 
-- [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, arXiv:math/0610726v1, §§4 and 6.3. Original TeX labels above identify the commutator, endpoint and positive modular comparison proofs.
+- [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, arXiv:math/0610726v1, §§4 and 6.2. Original TeX labels above identify the commutator, endpoint and positive modular comparison proofs.

@@ -385,6 +385,19 @@ Source: [GN] Theorem `low = centralizer up`, Corollaries `cor1`, `cor2`; Theorem
 
 **Checks.** Vec has class zero. A nontrivial pointed modular category has class one: C_ad=Vec and C_pt=C. For Rep(D(G)), the ordinary group-specific formulas and class comparison belong to FiniteGroupDoubleSubcategories, rather than being assumptions of the modular induction here.
 
+### 4.6 Universal grading and invertible monodromy characters
+
+For the pseudounitary modular category over ℂ of 4.4 construct the canonical group isomorphism G(C)≃Aut_⊗(Id_C), sending an invertible Y to the natural tensor automorphism whose scalar on a simple X is S_XY/(d_Xd_Y). Derive this scalar from the actual double braiding, extend through finite simple decompositions, and prove naturality, tensor compatibility, the unit and product law from the braided hexagons. The automorphism's multiplication is composition, not an arbitrary choice of a character table.
+
+Conversely a tensor automorphism has root-of-unity simple scalars Φ_X from the finite universal grading. The rule [X]↦Φ_Xd_X is a unital fusion-ring character. Use §3.3's exhaustive character theorem to select its unique S-column, and prove that column represents an invertible object: |S_XY|=d_Xd_Y for all X, the actual S-column squared norm is D=FPdim(C), hence d_Y²=1, and positivity plus the dimension-one/basis-inverse theorem gives Y invertible. Establish the needed conjugate-duality and normalized S-unitarity identities from the actual positive ribbon S-data; a unitary category structure or dagger is not assumed. Prove the two constructions inverse and compare their simple scalars.
+
+Through the universal-grading character description identify Aut_⊗(Id_C)≃U(C)∨, where the dual is the finite group of complex-valued unit characters. Use finite abelian biduality to construct U(C)≃G(C)∨, with degree of X sent to the character Y↦S_XY/(d_Xd_Y). Prove the evaluation pairing is perfect and this formula is independent of representatives and compatible with tensor degrees. Keep U(C), G(C), their dual groups and their specified isomorphisms distinct; no noncanonical identification with the dual is silently chosen.
+
+Source: [GN] Lemma `invertible`, Lemma `action of Aut`, Theorem `Schneider's iso`, equations `Phi to h`, `ss=s` and their proofs, arXiv:math/0610726v1 §6.1. The source's dual-first-index S convention is transported to the actual native monodromy character here. This scope retains positive modular hypotheses for the column-norm proof.
+*Needs:* §§0.1, 1.1–1.2, 3.3, 4.1, 4.4; BasedRingsAndFusionGradings §§1.2, 3.2; PivotalSpherical §6.3; Mathlib finite abelian characters and biduality; Tau Ceti universal gradings and monoidal natural automorphisms.
+
+**Checks.** The semion category has G=U=C₂, with nontrivial monodromy character -1. For Rep(D(S₃)) both groups have order two, consistent with its adjoint dimension 18 and total dimension 36. Symmetric Rep(C₂) has invertible objects but trivial monodromy characters, so modular nondegeneracy is essential. S-unitarity here does not assert unitarizability of the category.
+
 ## Checks
 
 - Symmetric `Rep(C₂)` has `τ+τ-=4` but dimension `2`; its S matrix
@@ -487,4 +500,4 @@ Theorem 8.16.1 and Proposition 8.20.12.
 
 - Vafa, *Toward classification of conformal theories*, Physics Letters B 206 (1988).
 
-- [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, arXiv:math/0610726v1, §§4 and 6.3. Original TeX labels above identify the commutator, endpoint and positive modular comparison proofs.
+- [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, arXiv:math/0610726v1, §§4 and 6.2. Original TeX labels above identify the commutator, endpoint and positive modular comparison proofs.
