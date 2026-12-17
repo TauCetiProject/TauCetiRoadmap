@@ -424,7 +424,7 @@ A proof route is the following.
 
 ### 1.6 Rational Witt vector cohomology is an h-sheaf
 
-Let S be a noetherian F_p-scheme of finite Krull dimension. Then X ↦ RΓ(X, WO_X)[1/p] is an h-sheaf of spectra on Sch^fp_S. In particular, for a proper surjective map f: X → Y of finite type k-schemes (k perfect) whose Čech nerve is `X^{•/Y}`, there is a convergent descent spectral sequence `E_1^{a,b}` = `H^b(X^{a+1/Y}, WO)_K` ⇒ `H^{a+b}(Y, WO)_K`. (BS17, Theorem 11.40 and the sentence after Proposition 11.41, p. 51; BBE07, Theorem 2.4 and Proposition 3.2, pp. 9, 18).
+Let S be a noetherian F_p-scheme of finite Krull dimension. Then X ↦ RΓ(X, WO_X)[1/p] is an h-sheaf of spectra on Sch^fp_S. In particular, for a proper surjective map f: X → Y of finite type k-schemes (k perfect) whose Čech nerve is `X^{•/Y}`, there is a convergent descent spectral sequence `E_1^{a,b}` = `H^b(X^{a+1/Y}, WO)_K` ⇒ `H^{a+b}(Y, WO)_K`. (BS17, Theorem 11.40 and the sentence before Proposition 11.41, p. 51; BBE07, Theorem 2.4 and Proposition 3.2, pp. 9, 18).
 
 S noetherian of finite Krull dimension.
 
