@@ -29,7 +29,7 @@ be stated before those constructions.
 
 namespace TauCetiRoadmap.TensorMoritaAndCentres
 
-open CategoryTheory
+open CategoryTheory MonoidalCategory
 
 universe u v
 
