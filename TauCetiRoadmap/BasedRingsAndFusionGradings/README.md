@@ -116,6 +116,26 @@ Source: [GN] Definitions `com`, `comfus`, `lower central series`, `low central s
 
 **Checks.** For ℤ[A] with finite abelian A, R_ad=ℤ𝟙 and R_(1)=R. The Fibonacci ring x²=1+x has R_ad=R and R_(n)=ℤ𝟙 for every n, so neither series reaches the nilpotent endpoint. The trivial fusion ring has class zero.
 
+### 3.5 Universal grading acts on adjoint-module components
+
+Let R be a fusion ring, not assumed commutative, and M a finite indecomposable based R-module with its nonnegative matrices and transpose law M_(i*)=(M_i)ᵗ. Decompose M into indecomposable coordinate R_ad-submodules M_x. Construct the canonical transitive action of U(R) on their index set: a·x=y precisely when a nonzero basis action from degree a and component x has support in component y; prove all such supports lie in that same y, independently of the chosen basis elements. Prove nonzero support, the unit and composition laws, inverse action, and transitivity from indecomposability of M. Use the transpose law and powers of the adjoint regular element for the support argument, not the weaker positive-module interface of §2.1 alone.
+
+Choose any positive FP module ray Q=Σ_j m_j V_j, and write Q_x for its coordinate component. For the degree regular element E_a prove E_aQ_x=D_ad Q_(a·x), with D_ad=FPdim(R_ad). Prove Σ_(V_j∈M_x)m_j² is independent of x by the corresponding left positive dimension functional and transitivity. Retain the ray's common rescaling: component-mass ratios are intrinsic, while the masses themselves need no arbitrary normalization.
+
+Source: [GN] Proposition `constructing a Aset`, equation `action of A` and its proof, arXiv:math/0610726v1 §5.
+*Needs:* §§0.1, 1.1–1.2, 2.1, 3.1–3.2; Mathlib finite coordinate decompositions, permutation actions and positive matrix eigenvectors.
+
+### 3.6 Integer dimension-square ratios in nilpotent based modules
+
+For a nilpotent fusion ring R and the finite indecomposable based module M of 3.5, prove (Σ_j m_j²)/m_v² is a positive integer for every basis element V_v. The assertion is invariant under rescaling the FP ray. Induct on the adjoint nilpotency class: the trivial ring has rank-one indecomposable modules; pointed rings are ℤ[G] and their nonnegative inverse action matrices are permutations, so indecomposable modules are transitive G-sets with constant m_j. At a higher class, restrict to R_ad, use its indecomposable components and 3.5's equal masses, and multiply the inductive integer by the number of components. Do not apply this induction to an arbitrary positive module without the based-module duality law.
+
+Prove every universal component R_a is an indecomposable based R_ad-module with the inherited simple basis and FPdim(R_a)=FPdim(R_ad). Apply the module result to get FPdim(R_ad)/FPdim(b_i)²∈ℤ₊ for every basis element of R. Construct the support-connectivity and transpose comparison for this regular-component application rather than substituting the whole regular R-module, which would give only the weaker total-dimension ratio. No commutativity, categorification or pivotal structure is required for these ring statements.
+
+Source: [GN] Theorem `inductive step` and its complete induction, arXiv:math/0610726v1 §5.
+*Needs:* §§1.1–1.2, 3.2, 3.5; Mathlib finite integer ratios, positive rays and natural induction.
+
+**Checks.** The Ising fusion ring has FPdim(R_ad)=2 and simple squared dimensions 1,1,2, giving integer ratios 2,2,1. In the Fibonacci ring the ratio FPdim(R_ad)/FPdim(x)²=3−φ is not an integer, so the nilpotence hypothesis cannot be removed. A transitive G-set of size d has module ratio d independently of the ray's scale.
+
 ## Layer 4: complex characters
 
 ### 4.1 Positive trace and semisimplicity

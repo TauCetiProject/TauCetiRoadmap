@@ -41,6 +41,17 @@ Source: EGNO Remark 9.8.2 for weak integrality; Etingof–Nikshych–Ostrik, Wea
 
 *Needs:* §§0.1–0.2; BasedRingsAndFusionGradings §§2.1, 3.3, 4.1–4.2; FiniteTensorAndExactModuleCategories §§1.1–1.2, 2.1–2.2; BraidedFusionAndModularData §4.2.
 
+### 0.4 Nilpotent module-square divisibility
+
+For a nilpotent fusion category C over algebraically closed characteristic-zero k, identify every finite indecomposable semisimple module category's Grothendieck module with the actual based module, including the dual-adjoint transpose law. Apply BasedRingsAndFusionGradings 3.5–3.6 to prove (Σ_j m_j²)/m_a² is a positive integer for its FP dimension ray. With the normalization Σ_j m_j²=FPdim(C), state FPdim(C)/m_a²∈ℤ₊; no canonical unnormalized module dimensions are chosen. This is the nilpotent square-ratio theorem, distinct from 0.3's normalized algebraic-integer ratio FPdim(C)/m_a for weakly group-theoretical categories.
+
+For every simple X prove FPdim(C_ad)/FPdim(X)²∈ℤ₊ by the actual universal-component application. Specify “divides” through this positive integer ratio; do not use an integer-divisibility predicate on an untyped real FP dimension. Derive integer squared simple dimensions from the finite grading tower and algebraic integrality. For C=Rep(G) with G finite nilpotent identify C_ad=Rep(G/Z(G)) and recover χ(1)²∣[G:Z(G)], with the actual group representation and Grothendieck comparisons. Include Vec and the class-one pointed cases. No braided structure or fibre functor is an input to the general categorical theorem.
+
+Source: [GN] Theorem `inductive step`, Corollary `nilpotent divisibility` and the following group-representation remark, arXiv:math/0610726v1 §5; EGNO §4.14 supplies the nilpotence convention.
+*Needs:* §0.1; BasedRingsAndFusionGradings §§0.2, 1.2, 2.1, 3.1–3.2, 3.5–3.6; FiniteTensorAndExactModuleCategories §§1.1–1.2, 2.1; Mathlib representation kernels, group centres and positive integer divisibility.
+
+**Checks.** Ising has adjoint dimension two and ratios 2,2,1. For the dihedral group of order eight, its centre has order two and irreducible dimensions 1,1,1,1,2; the last squared degree is four, equal to the centre index. These are dimension controls, not categorification or nilpotence proofs.
+
 ## Layer 1: group-theoretical recognition
 
 ### 1.1 Pointed centres and Lagrangian subcategories
@@ -189,3 +200,5 @@ Use `WittVector`, discrete valuation rings, finite free modules and matrices. `T
 - Etingof, [On faithfulness of the lifting for Hopf algebras and fusion categories](https://arxiv.org/html/1704.07855), Algebra & Number Theory 12 (2018), §§3–5.
 - Ostrik, Fusion categories of rank 2, Mathematical Research Letters 10 (2003), Main Theorem.
 - Zhu, Hopf algebras of prime dimension, International Mathematics Research Notices (1994).
+
+- [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, arXiv:math/0610726v1, §5, for the based-module and nilpotent square-divisibility results, with explicit normalization and transpose-law hypotheses.
