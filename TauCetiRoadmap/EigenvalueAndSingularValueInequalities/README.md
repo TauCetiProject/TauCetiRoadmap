@@ -804,7 +804,7 @@ Paths are relative to `TauCeti/`.
 - `Algebra/BigOperators/Finset/PartialSum.lean`: `TauCeti.prefixSum`.
 - `Analysis/Convex/Majorization.lean`: `TauCeti.IsWeaklyMajorizedBy`.
 - `Analysis/Convex/PermutationOrbit.lean`: `TauCeti.mem_convexHull_range_comp_perm_iff`.
-- `Analysis/InnerProductSpace/CourantFischer.lean`:
+- `Analysis/InnerProductSpace/CourantFischer/Basic.lean`:
   `LinearMap.IsSymmetric.eigenvalues_eq_iSup_iInf_re_inner`,
   `LinearMap.IsSymmetric.eigenvalue_mono`, `LinearMap.IsSymmetric.eigenvalues_add_le`,
   `LinearMap.IsSymmetric.le_eigenvalues_add`.

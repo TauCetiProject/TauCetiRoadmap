@@ -4806,7 +4806,7 @@ versions. The G2.1, G2.2, G2.10 and G4.0 carriers below are Tau Ceti's.
   marked edges containing the degenerate edges, with limits and colimits (`Marked/Limits.lean`)
   and the mapping functors `TauCeti.MarkedSSet.mapFlat` and `TauCeti.MarkedSSet.mapSharp`
   (`Marked/MappingSpace.lean`); `SSet.join` (`SimplicialSet/Join/Basic.lean`); `SSet.slice`
-  (`SimplicialSet/Slice.lean`); `SSet.Edge.IsCartesian` and `SSet.CartesianFibration`
+  (`SimplicialSet/Slice/Basic.lean`); `SSet.Edge.IsCartesian` and `SSet.CartesianFibration`
   (`Quasicategory/Cartesian.lean`); `SSet.Edge.IsEquivalence` and `SSet.core`
   (`Quasicategory/Core.lean`).
 - Homotopy: `HomotopyGroup.hurewiczHom` (`AlgebraicTopology/Homotopy/Hurewicz/Basic.lean`), the

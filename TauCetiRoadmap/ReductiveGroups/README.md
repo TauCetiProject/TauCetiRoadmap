@@ -463,7 +463,7 @@ prove them equivalent** rather than committing.
   (`TauCeti.SpecialLinear.eq_top_of_lcoeff_comp_subtype_mem`), and that in characteristic `p`
   the functional `δ_(x^(p−1)y)` spans a second `B⁺`-stable line of the dual of the degree-`p`
   forms. It does not identify the binary forms or their duals with induced or Weyl modules.
-  `Algebra/AlgebraicGroup/GeneralLinear/Polynomial.lean` proves, over a field, that a rational
+  `Algebra/AlgebraicGroup/GeneralLinear/Polynomial/Basic.lean` proves, over a field, that a rational
   `GLₙ` coaction extends uniquely to the matrix monoid exactly when it takes values in the
   polynomial coordinates (`TauCeti.GeneralLinear.existsUnique_matrixMonoidComodule_iff`), and,
   for a finite basis, exactly when every coefficient is polynomial
@@ -2514,13 +2514,15 @@ the pairing.
   group that becomes a split torus over `k̄`.
   *In Tau Ceti:*
   `TauCeti.geometricallySolvablePointsCommHopfAlgProperty.iff_exists_derivedSeriesDefiningIdeal_eq_augmentation`
-  (the derived-series criterion, for reduced `G` of finite type over an algebraically closed
+  (the derived-series criterion, for geometrically reduced `G` of finite type over any
   field), `TauCeti.FiniteTypeCommHopfAlgCat.isIso_productMapOfNormal_unipotentRadical_of_torus`
   (`G = G_u ⋊ T` over `k̄` for reduced connected `G` and a torus `T` whose Lie algebra is at least
   as large as that of `G/G_u`; not the conjugacy of subgroups of multiplicative type),
   `TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical_of_perfectField` and
   `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_perfectField`
-  (the perfect-field case, `G_u` commuting with every extension of `k`), the latter through
+  (the perfect-field case, `G_u` commuting with every extension of `k`; the latter holds for
+  every `G` of finite type and is in `Algebra/AlgebraicGroup/Unipotent/Radical/Descent.lean`),
+  and
   `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_torus`
   (over any field, `G_u` of a smooth `G` commutes with every extension once `G/G_u` is a torus).
   *Needs:* the unipotent theory above; the pinned Lie–Kolchin theorem and torus quotient;

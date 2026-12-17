@@ -1980,7 +1980,7 @@ For the period-kernel cover of §2.3 consume the space of local primitives
 `TauCeti.PrimitiveSpace.translate` and `TauCeti.PrimitiveSpace.value_translate`, and
 `TauCeti.PrimitiveSpace.isCoveringMap_proj`, that its projection to the manifold is a
 covering map when the form is closed and of class Cʳ, r≥1
-(Geometry/Manifold/DifferentialForm/LocalPrimitive.lean); and
+(Geometry/Manifold/DifferentialForm/LocalPrimitive/Basic.lean); and
 `TauCeti.PrimitiveSpace.value_monodromy` (Geometry/Manifold/DeRham/Period.lean), that the
 monodromy of this covering along a path class adds the integral of the form along it.
 

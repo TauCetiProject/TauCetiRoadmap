@@ -742,7 +742,7 @@ same base; neither part uses the other.
   irreducible, degree five, **specialized sextic separable**: solvable iff the sextic has a root in
   the base field) and the collision example
   `TauCeti.not_forall_exists_le_map_conj_of_isRoot_specialize_quinticF20Spec`.
-- `GroupTheory/Solvable.lean`: `Group.IsSolvable.exists_normal_index_prime` (a nontrivial finite
+- `GroupTheory/Solvable/Basic.lean`: `Group.IsSolvable.exists_normal_index_prime` (a nontrivial finite
   solvable group has a normal subgroup of prime index).
 - `FieldTheory/Galois/FixedField.lean`: `Subgroup.fixedField_map_conj` (for a subgroup `H` of
   `E ≃ₐ[F] E` and an automorphism `g`, the fixed field of `g H g⁻¹` is the image of `fixedField H`

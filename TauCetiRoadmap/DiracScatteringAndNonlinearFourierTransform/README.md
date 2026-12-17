@@ -2609,7 +2609,7 @@ All at the pinned Tau Ceti; paths under `TauCeti/`.
   for an additive Haar measure) and `TauCeti.lintegral_rpow_maximalFunction_le` (line 439, strong
   type `(p,p)` for `1 < p`), applied on `ℝ` with Lebesgue measure.
 - `TauCeti.norm_convolutionLp_le` and `TauCeti.convolutionLp_ae_eq_convolution`
-  (`MeasureTheory/Function/Lp/Convolution.lean` lines 117, 197): Young's inequality. On a
+  (`MeasureTheory/Function/Lp/Convolution/Basic.lean` lines 117, 197): Young's inequality. On a
   finite-dimensional real normed space with an additive Haar measure, for `1 ≤ p < ∞` and a real
   integrable kernel `k`, convolution with `k` is a continuous linear operator on `Lᵖ` of norm at most
   `∫ |k|`, represented almost everywhere by the pointwise convolution `∫ k(y) f(x − y) dy` for a

@@ -1348,7 +1348,7 @@ a self-adjoint `A` on a complex Hilbert space has exactly one unitary group with
 `Submodule.singularValues_tanThetaMap` (when the directed gap from `Z` to `U` is below `1`, its
 singular values are the principal tangents).
 
-*Eigenvalues, singular values and orthonormal families* (`InnerProductSpace/CourantFischer.lean`,
+*Eigenvalues, singular values and orthonormal families* (`InnerProductSpace/CourantFischer/Basic.lean`,
 `…/SingularValues.lean`, `…/Adjoint.lean`, `…/Gram/Perturbation.lean`, `…/Orthonormal/`): Weyl's
 inequality `LinearMap.IsSymmetric.abs_eigenvalue_sub_eigenvalue_le` (for symmetric `A`, `B` with
 `‖(B − A)x‖ ≤ ε‖x‖`, `|λ_j(B) − λ_j(A)| ≤ ε`);
