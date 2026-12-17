@@ -3,7 +3,7 @@ module
 public import Mathlib
 
 /-!
-# Boost hyperbolas, strip reversal, and a ramp-integral balance: target signatures
+# Hyperbola periods, strip reversal, and a ramp-integral balance: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 definitions and targets against Mathlib alone, with proofs left as `sorry`.
@@ -11,7 +11,7 @@ definitions and targets against Mathlib alone, with proofs left as `sorry`.
 
 @[expose] public section
 
-namespace TauCetiRoadmap.BoostHyperbolaAndStripIdent
+namespace TauCetiRoadmap.HyperbolaPeriodsAndStripIdent
 
 open Real Complex
 
@@ -29,12 +29,12 @@ theorem hyperbolaSpace_sq_sub_hyperbolaTime_sq (a τ : ℝ) :
   sorry
 
 /-- `README.md`, Layer 1, `1.1`: `(dt/dτ)² - (dx/dτ)² = 1` for `a ≠ 0`. -/
-theorem hyperbolaVelocity_norm {a : ℝ} (ha : a ≠ 0) (τ : ℝ) :
+theorem hyperbolaDeriv_norm {a : ℝ} (ha : a ≠ 0) (τ : ℝ) :
     deriv (hyperbolaTime a) τ ^ 2 - deriv (hyperbolaSpace a) τ ^ 2 = 1 := by
   sorry
 
 /-- `README.md`, Layer 1, `1.1`: `(d²x/dτ²)² - (d²t/dτ²)² = a²`. -/
-theorem hyperbolaAcceleration_norm (a τ : ℝ) :
+theorem hyperbolaDeriv2_norm (a τ : ℝ) :
     deriv (deriv (hyperbolaSpace a)) τ ^ 2 - deriv (deriv (hyperbolaTime a)) τ ^ 2 = a ^ 2 := by
   sorry
 
@@ -105,4 +105,4 @@ theorem rampBalance_iff {η κ R T A l₀ : ℝ} (hκ : κ ≠ 0) (hA : A ≠ 0)
     (hη : η ≠ 0) : RampBalance η κ R T A l₀ ↔ R = 2 * Real.pi / η * T := by
   sorry
 
-end TauCetiRoadmap.BoostHyperbolaAndStripIdent
+end TauCetiRoadmap.HyperbolaPeriodsAndStripIdent

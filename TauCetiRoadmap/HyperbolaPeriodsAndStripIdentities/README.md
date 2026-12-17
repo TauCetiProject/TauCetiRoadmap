@@ -1,8 +1,6 @@
-# Roadmap: Boost hyperbolas, strip reversal, and a ramp-integral balance
+# Roadmap: Hyperbola periods, strip reversal, and a ramp-integral balance
 
-**Summary.** This roadmap collects three elementary identities over `Mathlib`: (1) the hyperbola `(sinh(a τ) / a, cosh(a τ) / a)`, whose real form satisfies `x² - t² = 1 / a²` with unit speed and constant acceleration `a`, and whose complexification is antiperiodic with antiperiod `(π / a) i` and periodic with period `(2π / a) i`, the least positive imaginary period being `2π / a`; (2) the reversal `z ↦ -z` of the strip `0 ≤ Im z ≤ β`, which carries continuous functions holomorphic in the interior to the strip `-β ≤ Im z ≤ 0`; and (3) the ramp integral `∫_{l₀}^{0} (-c l) A dl = c A l₀² / 2` and the equivalence, for nonzero parameters, between the balance of two ramp integrals and the proportionality `R = (2π / η) T`.
-
-**Motivation (not part of the formalisation).** These identities are the elementary steps of the Rindler-wedge and light-sheet arguments of horizon thermodynamics. The statements below use no physical constants and no field-theoretic structure, and the physical reading is not claimed here. The wedge KMS state of a free scalar field, the area law, boundary bits and Einstein's coupling are outside this roadmap.
+**Summary.** This roadmap collects three elementary identities over `Mathlib`: (1) the hyperbola `(sinh(a τ) / a, cosh(a τ) / a)`, whose real form satisfies `x² - t² = 1 / a²` with first derivative of unit norm and second derivative of norm `a`, and whose complexification is antiperiodic with antiperiod `(π / a) i` and periodic with period `(2π / a) i`, the least positive imaginary period being `2π / a`; (2) the reversal `z ↦ -z` of the strip `0 ≤ Im z ≤ β`, which carries continuous functions holomorphic in the interior to the strip `-β ≤ Im z ≤ 0`; and (3) the ramp integral `∫_{l₀}^{0} (-c l) A dl = c A l₀² / 2` and the equivalence, for nonzero parameters, between the balance of two ramp integrals and the proportionality `R = (2π / η) T`.
 
 ## Conventions
 
@@ -13,7 +11,7 @@
 
 ## Layer 1: Hyperbolas, complex periods, and strip reversal
 
-### 1.1 Real identities (`hyperbolaSpace_sq_sub_hyperbolaTime_sq`, `hyperbolaVelocity_norm`, `hyperbolaAcceleration_norm`)
+### 1.1 Real identities (`hyperbolaSpace_sq_sub_hyperbolaTime_sq`, `hyperbolaDeriv_norm`, `hyperbolaDeriv2_norm`)
 
 Prove `hyperbolaSpace a τ ^ 2 - hyperbolaTime a τ ^ 2 = 1 / a ^ 2` and `deriv (deriv (hyperbolaSpace a)) τ ^ 2 - deriv (deriv (hyperbolaTime a)) τ ^ 2 = a ^ 2` (for all `a : ℝ`), and `deriv (hyperbolaTime a) τ ^ 2 - deriv (hyperbolaSpace a) τ ^ 2 = 1` for `a ≠ 0`.
 *Source:* `Real.cosh_sq`, `Real.hasDerivAt_sinh`, `Real.hasDerivAt_cosh` in `Mathlib`.
@@ -52,8 +50,6 @@ For `κ ≠ 0`, `A ≠ 0`, `l₀ ≠ 0` and `η ≠ 0`, prove `RampBalance η κ
 ## Scope and ownership
 
 - This roadmap owns `hyperbolaTime`, `hyperbolaSpace`, `hyperbolaTimeC`, `hyperbolaSpaceC`, `periodInverse`, `rampIntegral` and `RampBalance`.
-- The general KMS strip characterization belongs to `VonNeumannAlgebras` (`V10.KMS`) and `TauCeti.CStarAction.IsKMSState`; 1.4 states only the elementary reversal of the strip.
-- Horizon thermodynamics, boundary bits, the cosmological constant and Einstein's coupling are not part of this roadmap and are not used by it.
 
 ## References
 
