@@ -30,7 +30,9 @@ the kernel object locus and its presently justified invariance/unit witnesses.
 
 namespace TauCetiRoadmap.ExactSequencesOfTensorCategories
 
-open CategoryTheory Limits
+noncomputable section
+
+open CategoryTheory Limits MonoidalCategory
 
 universe v u v' u' v'' u''
 
