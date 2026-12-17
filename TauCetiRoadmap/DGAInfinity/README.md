@@ -701,6 +701,51 @@ module over `Aᵒᵖ ⊗ B` need not have operations of this product form.
   `A ⊗ Tᶜ(sA) ⊗ A`, is the two-sided bar resolution and is quasi-isomorphic to `A`; the plain
   tensor product `A ⊗_k A = k[x, y]` is not.
 
+### 2.5 `A∞` functors with two entries
+
+For `A∞` categories `A`, `B` and `C` over `k`, an `A∞` functor with two entries `F : A, B → C` is a
+map on objects `Ob A × Ob B → Ob C` with multilinear components `F^{(k,l)}` for `k + l ≥ 1`: a
+composable string `a_k, …, a_1` of `A`, with `a_i : X_{i−1} → X_i`, and a composable string
+`b_l, …, b_1` of `B`, with `b_j : Y_{j−1} → Y_j`, go to an element of
+`C(F(X_0, Y_0), F(X_k, Y_l))` of degree `1 − k − l` (either string may be empty, not both). In the
+suspended form of Convention 8 the components are the Taylor coefficients of a map
+`Tᶜ(sA) ⊠ Tᶜ(sB) → Tᶜ(sC)` from the external tensor product of the coaugmented tensor coalgebras of
+composable strings (§0.2), indexed by pairs of objects, to that of `C`; the equations of a functor
+with two entries say that this map is a coalgebra map, sending the pair of empty words at `(X, Y)`
+to the empty word at `F(X, Y)`, and that it intertwines the coderivation `b ⊗ 1 + 1 ⊗ b` with `b`
+(Lyubashenko, *Category of A∞-categories*, §3.2 and §5.3, numbered as in arXiv v7). No tensor
+product of `A∞` categories is formed: the external tensor product of the two bar coalgebras carries
+the two entries.
+
+Define `A∞` functors with two entries, their components and their unsuspended equations, with the
+Koszul signs of Convention 5. Prove that for each object `Y` of `B` the components `F^{(k,0)}`, with
+the string of `B` empty at `Y`, form an `A∞` functor `F(−, Y) : A → C` (§2.3), and symmetrically
+that the components `F^{(0,l)}` form `A∞` functors `F(X, −) : B → C`. Prove that the equation with
+`k = l = 1`, for `f : X_0 → X_1` and `g : Y_0 → Y_1`, says that the difference of the two
+composites `F^{(0,1)}(g) ∘ F^{(1,0)}(f)` and `(−1)^{|f||g|} F^{(1,0)}(f) ∘ F^{(0,1)}(g)`, maps
+`F(X_0, Y_0) → F(X_1, Y_1)` composed by `m₂`, is
+`(−1)^{|f||g|} (m₁ F^{(1,1)}(f, g) + F^{(1,1)}(m₁ f, g) + (−1)^{|f|} F^{(1,1)}(f, m₁ g))`,
+`(−1)^{|f||g|}` times the differential of `F^{(1,1)}` in its Hom complex, when the components are
+unsuspended as Convention 8 unsuspends `b_n`, `φ_{kl} ∘ (s^{⊗k} ⊗ s^{⊗l}) = s ∘ F^{(k,l)}` for the
+Taylor coefficients `φ_{kl}`; so that on cohomology `F` is a functor in each variable whose two
+composites agree up to the Koszul sign. Prove that precomposing with `A∞` functors `A′ → A` and
+`B′ → B` and postcomposing with an `A∞` functor `C → C′` gives `A∞` functors with two entries, by
+composing coalgebra maps.
+*Needs:* Convention 5, Convention 8; §§0.2, 2.3; Tau Ceti `TauCeti.tensorEnrichedCategory`.
+
+**Checks.**
+- For one-object categories, an `A∞` functor with two entries is Lyubashenko's `A∞` morphism with
+  two arguments from `A∞` algebras `A` and `B` to `C` (*A∞-morphisms with several entries*, §0.25).
+- A DG functor `G` out of the DG category `A ⊗ B` of two DG categories, Tau Ceti's
+  `TauCeti.tensorEnrichedCategory`, gives an `A∞` functor with two entries, with
+  `F^{(1,0)}(f) = G(f ⊗ id)`, `F^{(0,1)}(g) = G(id ⊗ g)` and all other components zero. The
+  `k = l = 1` equation holds strictly: `(id ⊗ g)(f ⊗ id) = (−1)^{|f||g|} (f ⊗ id)(id ⊗ g)`, both
+  equal to `f ⊗ g` up to that sign, by the Koszul rule for the composition of `A ⊗ B`. Without the
+  sign, the two composites would be claimed equal although they differ by `2 f ⊗ g` up to sign when
+  `f` and `g` both have odd degree.
+- For `k + l = 1` the components have degree `0`: they are the linear parts of the one-entry
+  functors `F(−, Y)` and `F(X, −)`.
+
 ### Examples
 
 A DG algebra is an `A∞` algebra. For a unital DG algebra `A`, `m₁ = d`, `m₂` the product and
@@ -1164,6 +1209,41 @@ as a thick subcategory of `D(C)`.
 - For `C` the one-object DG category of a field `k`, `D(C)` is the derived category of
   `k`-vector spaces, the compact objects are the complexes with finite-dimensional total
   cohomology, and `Perf(C) = tria(C)`; the infinite direct sum `⨁_n k` is not compact.
+
+### 5.6 Compact objects form a thick subcategory
+
+Let `T` be a pretriangulated category with small coproducts, indexed by types in the universe of
+its morphisms. Call `X` compact, as in §5.5, when the canonical map `⨁_i Hom(X, Y_i) →
+Hom(X, ⨁_i Y_i)` of abelian groups is bijective for every small family `(Y_i)`. Prove that the
+compact objects form a thick subcategory of `T` (Neeman, *The connection between the K-theory
+localization theorem of Thomason, Trobaugh and Yao and the smashing subcategories of Bousfield and
+Ravenel*, Ann. Sci. Éc. Norm. Supér. 25 (1992), Def 0.2, p. 548): they contain `0`, are closed
+under isomorphisms, under `X ↦ X[1]` and `X ↦ X[−1]`, under extensions (if two vertices of a
+distinguished triangle are compact, so is the third) and under direct summands. For the shifts,
+`[n]` is an equivalence, so it commutes with coproducts and `Hom(X[n], ⨁_i Y_i) ≅
+Hom(X, ⨁_i Y_i[−n])`. For a distinguished triangle `X → Y → Z → X[1]` with `X` and `Y` compact,
+the five-term exact sequences `Hom(Y[1], W) → Hom(X[1], W) → Hom(Z, W) → Hom(Y, W) → Hom(X, W)`
+for `W = Y_i`, summed over `i`, map by the canonical maps to the one for `W = ⨁_i Y_i` (a direct
+sum of exact sequences of abelian groups is exact), and the five lemma gives bijectivity at `Z`
+from bijectivity at the four outer terms; the other two positions follow by rotating the triangle.
+For summands, if `X` is a retract of a compact `Y`, the canonical map for `X` is a retract of the
+canonical map for `Y`, by naturality in the first variable, and a retract of a bijection is a
+bijection.
+*Needs:* §5.5; Mathlib `CategoryTheory.Pretriangulated`, `CategoryTheory.Limits.HasCoproducts`,
+`CategoryTheory.preadditiveCoyoneda`, `ObjectProperty.IsTriangulated`,
+`ObjectProperty.IsStableUnderRetracts`.
+
+**Checks.**
+- For `C` the one-object DG category of a field `k` (§5.5's Check), `k` is compact in `D(C)`, and
+  so is the cone of `0 : k → k`, which is `k ⊕ k[1]`; the coproduct `⨁_n k` over `n ∈ ℕ` is not
+  compact, so the compact objects are closed under finite sums but not under infinite ones.
+- In the derived category of abelian groups, the triangle `ℤ → ℤ → ℤ/p → ℤ[1]`, with first map
+  multiplication by `p`, makes `ℤ/p` compact. Directly: `Hom(ℤ/p, ⨁_n ℤ/p)` over `n ∈ ℕ` is
+  `Hom` of abelian groups out of the finitely generated group `ℤ/p`, which lands in finitely many
+  summands, so it is `⨁_n ℤ/p`, as the five-lemma argument predicts.
+- The abelian-group reading of `Hom(X, −)` is the one that makes sense: read as a functor to sets
+  sending coproducts to disjoint unions, no object would be compact, since for the empty family
+  the coproduct is `0` and `Hom(X, 0)` is a point, not the empty set.
 
 ### Examples
 
@@ -1900,6 +1980,9 @@ Layers 3–5; GrothendieckEulerForms §3.7; Tau Ceti as named in the sections.
   §11.1 at the base `k[Γ]`.
 - [ProfiniteCohomologyPartII](../ProfiniteCohomologyPartII/README.md) §0.4 specializes the gauge
   invariance of degree-one matric Massey products of §8.5 to continuous cochains.
+- [TensorTriangularGeometryDictionary](../TensorTriangularGeometryDictionary/README.md) uses the
+  compact objects of §5.5 and their thickness (§5.6) in its compactly generated triangulated
+  categories (its §§5.1, 5.3 and 6.1), and states their generation as §6.4 does.
 
 ## Scope and ownership
 
@@ -2002,6 +2085,9 @@ graded linear quivers, and Tau Ceti's `TauCeti.GradedLinearQuiver` follows them.
   subcategories (`CategoryTheory.ObjectProperty.IsTriangulated`) with `ObjectProperty.trW` (Verdier
   localization) and `ObjectProperty.triangEnvelope` (thick closure),
   `CategoryTheory.Idempotents.Karoubi`, and `CategoryTheory.Abelian.Ext` with its composition.
+- `CategoryTheory.Limits.HasCoproducts`, `CategoryTheory.preadditiveCoyoneda` (sending `X` to
+  `Hom(X, −)` as a functor to abelian groups) and
+  `CategoryTheory.ObjectProperty.IsStableUnderRetracts`, for the compact objects of §5.6.
 
 ### From Tau Ceti
 
@@ -2275,6 +2361,10 @@ quotients.
 - Volodymyr Lyubashenko, [“Category of A-infinity-categories,”](https://www2.math.ethz.ch/EMIS/journals/HHA/volumes/2003/n1a1/v5n1a1.pdf)
   *Homology, Homotopy and Applications* 5 (2003), 1--48: functors, transformations, functor
   categories, and unital variants.
+- Volodymyr Lyubashenko, [“A-infinity-morphisms with several
+  entries,”](https://arxiv.org/abs/1205.6072) *Theory and Applications of Categories* 30 (2015),
+  No. 45, 1501--1551: `A∞` morphisms with several arguments between `A∞` algebras (numbered as
+  in arXiv v1).
 - Bernhard Keller, [“Deriving DG
   categories,”](https://webusers.imj-prg.fr/~bernhard.keller/publ/deriving.pdf) *Annales
   scientifiques de l'École Normale Supérieure* 27 (1994), 63--102: DG modules, compact
@@ -2345,3 +2435,8 @@ quotients.
   American Mathematical Society 212, no. 996 (2011), Chapter 6 and Appendices A--B: conilpotent
   and nonconilpotent Koszul duality, second-kind derived categories, homogeneous Koszul duality,
   and DG bar--cobar duality.
+- Amnon Neeman, [“The connection between the K-theory localization theorem of Thomason, Trobaugh
+  and Yao and the smashing subcategories of Bousfield and
+  Ravenel,”](https://doi.org/10.24033/asens.1659) *Annales scientifiques de l'École Normale
+  Supérieure* 25 (1992), 547--566: Def 0.2, p. 548 (the compact objects form a thick subcategory,
+  §5.6).

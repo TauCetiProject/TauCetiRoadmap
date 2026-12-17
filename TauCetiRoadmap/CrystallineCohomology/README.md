@@ -582,9 +582,13 @@ In particular the sign remains part of the integral convention at `p=2`.
   specialisation and tubes.
 - **AdicEtaleGeometry**: §A1.6, the analytic étale site and its base-change morphisms.
   **AdicSpacesPartIV**: §§R4.1–R4.2, its restriction to locally noetherian analytic carriers,
-  functoriality and slices; §F1.5, weak completions; §F1.7 (`dagger-space`), dagger spaces;
-  §F1.11, finiteness of de Rham cohomology of semistable tubes under its stated finiteness
-  inputs.
+  functoriality and slices; §F1.5, weak completions and their universal property; §F1.7
+  (`dagger-space`), dagger spaces; §§F1.8–F1.10, the dagger–rigid comparison, differentials and
+  overconvergent de Rham complexes, with the integral differentials of weak completions, and
+  supports; §F1.11, finiteness of de Rham cohomology of semistable tubes under its stated
+  finiteness inputs; §§F1.17–F1.18, weak formal schemes with their reductions, completions, étale
+  morphisms and closed immersions, their dagger generic fibres, specialisation maps and dagger
+  tubes.
 - **EnhancedDerivedSheaves**, §E1.9: for `f : X → Spec R` proper, flat and
   of finite presentation and `F` finite locally free,
   `RΓ(X, F)` is perfect and commutes with every base change.
@@ -11493,7 +11497,19 @@ semistable residue maps* (Layer CR.5); *Sato’s homological de Rham–Witt comp
 characteristic discrete valuation ring with residue k and fraction field K₀, and Z a smooth
 finite-type k-scheme. Construct RΓ_rig(Z/K₀) with constant coefficients from dagger frames:
 choose local closed embeddings in smooth weak formal A₀-schemes, take overconvergent de Rham
-complexes on their tubes, and descend over a finite affine cover. Prove independence of frames,
+complexes on their tubes, and descend over a finite affine cover. A morphism `𝔛 → 𝔜` of weak
+formal schemes (AdicSpacesPartIV F1.17) is smooth, resp. flat, if every reduction `𝔛_m → 𝔜_m`
+modulo `π^m`, `π` a uniformiser of A₀, is a smooth, resp. flat, morphism of schemes, as F1.17
+defines étale morphisms; over `Spwf(A₀)` flatness is F1.17's absence of `π`-torsion. For morphisms
+`𝔛 → 𝔜 ← 𝔛′` and affine opens `Spwf(B) ⊆ 𝔛`, `Spwf(B′) ⊆ 𝔛′` over `Spwf(C) ⊆ 𝔜`, with `B = A₀⟨Y⟩†/J` and
+`B′ = A₀⟨Y′⟩†/J′`, the ring `(B ⊗_C B′)† = A₀⟨Y, Y′⟩†/(J, J′, b − b′)`, where `b` and `b′` lift
+the images in B and B′ of each element of C, is their pushout among weakly complete finitely
+generated A₀-algebras (AdicSpacesPartIV F1.5, *weak-completion-universal-property*), with
+reductions `B/π^m ⊗_(C/π^m) B′/π^m`; the `Spwf((B ⊗_C B′)†)` glue to the fibre product `𝔛 ×_𝔜 𝔛′`
+of weak formal schemes, which forms the product frames. The differentials of `Spwf(B)` are
+`Ω¹_(B/A₀) = ⊕_i B dY_i/(dJ)` (AdicSpacesPartIV F1.9, *dagger-differentials*); tensored with ℚ they
+give the overconvergent de Rham complex of the frame on its dagger generic fibre. Prove
+independence of frames,
 finite-dimensionality of each H^i, and, for k perfect and A₀=W(k), bijectivity of semilinear
 Frobenius. Tensoring with a finite-dimensional constant coefficient space preserves these
 conclusions. For proper smooth Z identify the rigid complex with the rational crystalline
@@ -11526,8 +11542,9 @@ These finiteness, trace and comparison steps are proof obligations of this targe
 Theorem 1.2.1, §4 (frames and overconvergent cohomology), §9.1 (smooth-case finiteness);
 [Grosse-Klönne, *Frobenius and monodromy operators in rigid analysis, and Drinfel’d’s symmetric
 space*](https://arxiv.org/abs/1408.3346v1), §1.5 and proof of Theorem 5.3, pp.28–29.)
-*Needs:* AdicSpacesPartIV F1.5 (*The Monsky–Washnitzer weak completion*), F1.7 (*Dagger spaces*)
-and F1.8–F1.10 (dagger de Rham complexes and proper comparison, without F1.11 finiteness);
+*Needs:* AdicSpacesPartIV F1.5 (*The Monsky–Washnitzer weak completion* and its universal
+property), F1.7 (*Dagger spaces*), F1.8–F1.10 (dagger de Rham complexes and proper comparison,
+without F1.11 finiteness) and F1.17–F1.18 (weak formal schemes, their dagger generic fibres and tubes);
 AdicSpacesPartIII Layer R2 (tubes); *Crystalline cohomology from an embedding* (Layer CR.2);
 *Proper smooth crystalline perfectness and reductions* (Layer CR.3);
 SchemeAndStackFoundations Layer 4 (alterations); EnhancedDerivedSheaves Layer E2 (descent).
@@ -11552,6 +11569,22 @@ reduction generically smooth over the special fibre of S†, whose fibre at t = 
 crossings divisor defining
 N_Z, with (U, N_U) ≅ (Z, N_Z) ×_(S†) (Spec k, 1 ↦ 0). Write
 Y_Z=(Z,N_Z)×_(S†) S₀ for the A₀-lift of U, so U=Y_Z×_(A₀)k; such lifts exist locally on Y.
+Smoothness, flatness, weak formal products and differentials are those of *Rigid cohomology of
+smooth strata*. A log structure on a weak formal scheme is one on its locally ringed space for the
+Zariski topology, defined as in *Étale log structures* and *Associated log structures* (Layer
+CR.5:log-algebra) with Zariski open sets in place of étale maps. The fibre V(t) is a normal
+crossings divisor when near each point of Z, t is a unit times `x_1⋯x_r` for part `x_1, …, x_r`
+(r ≥ 0) of coordinates `x_1, …, x_n` that give an étale map to `Spwf(A₀⟨x_1, …, x_n⟩†)`
+(AdicSpacesPartIV F1.17), and N_Z is the log structure associated with the chart `ℕ^r → O_Z`,
+`e_i ↦ x_i`, there. Log de Rham complexes of weak formal log schemes are built from these
+differentials as in *Log de Rham complexes* (Layer CR.5). For an affine open `Spwf(B)`,
+`B = A₀⟨Y⟩†/J`, and a finitely generated B-algebra `R = B[T]/𝔞`, the ring `R† = A₀⟨Y, T⟩†/𝔞̃`,
+with 𝔞̃ generated by the preimage of 𝔞 in `A₀⟨Y⟩†[T]`, is universal among maps from R to weakly
+complete finitely generated A₀-algebras, and its reductions modulo the powers of a uniformiser π
+of A₀ are those of R. The weak formal blow-up of `Spwf(B)` along `Spwf(B/I)` is glued from the
+`Spwf(R†)` of the affine charts `Spec R` of the blow-up of `Spec B` along V(I); its exceptional
+divisor and strict transforms are cut out on these charts by the ideals that cut them out on that
+blow-up, and the construction glues over the affine opens of a weak formal scheme.
 For a covering Y = ⋃_h U_h with admissible lifts, form for each finite set G of indices the weak
 formal blow-up of the weak formal product of the lifts over Spf A₀
 along the products of their flat boundary components, remove the strict transforms, and take the
@@ -11596,8 +11629,11 @@ operators in rigid analysis, and Drinfel’d’s symmetric space*](https://arxiv
 Notations, p.6; §1.1, p.7; §§5.1–5.2, pp.26–28, spectral sequence (4); Theorem 5.3, p.28;
 §5.4 and Proposition 5.5, pp.28–29; §3.11, p.18).
 *Needs:* *Rigid cohomology of smooth strata*;
-AdicSpacesPartIV F1.7 (*Dagger spaces*) and F1.5 (*The Monsky–Washnitzer weak
-completion*); AdicSpacesPartIII Layer R2 (*Specialisation, tubes and rig-points*); *Log de Rham
+AdicSpacesPartIV F1.7 (*Dagger spaces*), F1.5 (*The Monsky–Washnitzer weak
+completion* and its universal property) and F1.17–F1.18 (weak formal schemes, their dagger
+generic fibres and tubes);
+AdicSpacesPartIII Layer R2 (*Specialisation, tubes and rig-points*); *Étale log structures* and
+*Associated log structures* (Layer CR.5:log-algebra); *Log de Rham
 complexes* (Layer CR.5); *Integral Hyodo–Kato complexes*; *Hyodo–Kato monodromy*.
 
 **Checks.**
@@ -11623,6 +11659,13 @@ complexes* (Layer CR.5); *Integral Hyodo–Kato complexes*; *Hyodo–Kato monodr
   Over `𝔽₉` there are four nodes, so the dual graph has `b₁=4−2+1=3`. The normalization
   sequence gives `χ(O_Y)=2−4=−2` and arithmetic genus three; the weight spectral sequence (4)
   gives two three-dimensional weight pieces in `H¹_rig(Y/S₀)`, hence dimension six.
+- `Spwf(A₀⟨t, x⟩†/(tx))` has no `π`-torsion, so it is flat over `Spwf(A₀)`, but it is not flat
+  over S†: its reduction `k[t, x]/(tx)` is not flat over `k[t]`, since t kills x ≠ 0.
+- On `Spwf(A₀⟨x, y⟩†)` with t = xy, `x − π = x(1 − πyT)` is a unit on the complement `D(x̄ȳ)` of
+  V(t), where `xyT = 1` and π lies in the Jacobson radical; at the origin it is neither a unit nor
+  in `(x, y)`, being `−π ≠ 0` modulo `(x, y)`, so it is not a unit times a monomial in x and y.
+  So N_Z is not `O_Z ∩ j_*O^×` for that complement, the description *Divisorial log structures*
+  gives on regular schemes.
 
 **Proper log rigid and crystalline Hyodo–Kato cohomology.** For a proper strictly semistable special
 log fiber Y over a perfect field, the log rigid Hyodo–Kato complex RΓ_rig(Y/S₀) of *Log rigid
@@ -11674,7 +11717,7 @@ CR.5:log-algebra); *Log rigid Hyodo–Kato cohomology*.
 ### Dependencies
 
 Layers CR.2, CR.3, CR.4, CR.5:log-algebra, CR.5; EnhancedDerivedSheaves (Layer E1);
-AdicSpacesPartIII (Layer R2); AdicSpacesPartIV (§§F1.5, F1.7, F1.11, Layer R4);
+AdicSpacesPartIII (Layer R2); AdicSpacesPartIV (§§F1.5, F1.7–F1.11, F1.17–F1.18, Layer R4);
 SchemeAndStackFoundations (Layer 2);
 Mathlib and Tau Ceti.
 

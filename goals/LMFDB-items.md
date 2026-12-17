@@ -221,7 +221,7 @@ the reader could not settle.
 - [ ] `GrothendieckEulerForms.3.7` — §3.7 Linear resolutions and the Koszul boundary (serves: SchemeAndStackFoundations; fp: f28091375e68; needs: GrothendieckEulerForms.3.5, GrothendieckEulerForms.3.6)
 
 ## ModularCurvesPartII
-- [ ] `ModularCurvesPartII.1.1` — §1.1 The normalized lattice Weierstrass model (serves: ImaginaryQuadraticClassNumber; fp: 80b6ee2ab4af; needs: ComplexComparisonPartII.C-1.1, ComplexComparisonPartII.C-1.2, ComplexComparisonPartII.C-1.3, ComplexComparisonPartII.C4.4, ModularCurves.1.1, ModularCurves.1.4)
+- [ ] `ModularCurvesPartII.1.1` — §1.1 The normalized lattice Weierstrass model (serves: ImaginaryQuadraticClassNumber; fp: d6387c7d30b8; needs: ComplexComparisonPartII.C-1.1, ComplexComparisonPartII.C-1.2, ComplexComparisonPartII.C-1.3, ComplexComparisonPartII.C4.4, ModularCurves.1.1, ModularCurves.1.4)
 
 ## PDE
 - [ ] `PDE.1.1` — §1.1 [A1] Weak derivatives and Sobolev classes on intervals (serves: ComplexCurveModuli; fp: f27834169e52; needs: none)
@@ -313,14 +313,14 @@ the reader could not settle.
 - [ ] `RealAnalyticGeometry.3.2` — §3.2 [R3.2] Coherent Cartan theory from compact generation (fp: ab00c80cee50; needs: RealAnalyticGeometry.3.1, ComplexKahlerGeometry.2.1, ComplexKahlerGeometry.2.2, ComplexKahlerGeometry.2.3, ComplexKahlerGeometry.2.4, ComplexKahlerGeometry.2.5, ComplexKahlerGeometry.3.1, ComplexKahlerGeometry.3.2, ComplexKahlerGeometry.3.3, ComplexKahlerGeometry.3.4, ComplexKahlerGeometry.3.5, ComplexKahlerGeometry.4.1, ComplexKahlerGeometry.4.2, ComplexKahlerGeometry.4.3, ComplexKahlerGeometry.4.4, ComplexKahlerGeometry.4.5)
 
 ## ReductiveGroups
-- [ ] `ReductiveGroups.Layer0` — Layer 0: the functor of points and the three-way dictionary (fp: cef91f123cf7; needs: ModularCurves.0.5, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.1.14, SchemeAndStackFoundations.1.14a, SchemeAndStackFoundations.1.15)
-- [ ] `ReductiveGroups.Layer1` — Layer 1: representations = comodules (fp: b4e7a4ec8daa; needs: ReductiveGroups.Layer0)
-- [ ] `ReductiveGroups.1.1` — §1.1 Rational cohomology and algebraic induction (fp: bb3437f271e6; needs: ReductiveGroups.Layer0)
-- [ ] `ReductiveGroups.Layer2` — Layer 2: Lie algebra and the adjoint representation (fp: 49dcdbea2a85; needs: ReductiveGroups.Layer0, ReductiveGroups.Layer1, ReductiveGroups.1.1)
-- [ ] `ReductiveGroups.3A.5b` — §3A.5b Points with values in a local topological algebra (fp: 77f09d5f1a28; needs: none)
-- [ ] `ReductiveGroups.3A.5c` — §3A.5c Classical complex points (fp: 45ec0c153b31; needs: ReductiveGroups.3A.5b, SchemeAndStackFoundations.4.12)
-- [ ] `ReductiveGroups.3A.5d` — §3A.5d Smooth charts (fp: df3c771fce02; needs: ReductiveGroups.3A.5c, SchemeAndStackFoundations.0.8)
-- [ ] `ReductiveGroups.3A.5e` — §3A.5e The complex Lie group G[ℂ] (fp: 5521c06d5f2e; needs: ReductiveGroups.Layer1, ReductiveGroups.1.1, ReductiveGroups.Layer2, ReductiveGroups.3A.5b, ReductiveGroups.3A.5c, ReductiveGroups.3A.5d)
+- [ ] `ReductiveGroups.Layer0` — Layer 0: the functor of points and the three-way dictionary (fp: ac3daeb1e2c8; needs: ModularCurves.0.5, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.1.14, SchemeAndStackFoundations.1.14a, SchemeAndStackFoundations.1.15)
+- [ ] `ReductiveGroups.Layer1` — Layer 1: representations = comodules (fp: 502a55ad6722; needs: ReductiveGroups.Layer0)
+- [ ] `ReductiveGroups.1.1` — §1.1 Rational cohomology and algebraic induction (fp: 67c6599cf4d4; needs: ReductiveGroups.Layer0)
+- [ ] `ReductiveGroups.Layer2` — Layer 2: Lie algebra and the adjoint representation (fp: eeb68fe09351; needs: ReductiveGroups.Layer0, ReductiveGroups.Layer1, ReductiveGroups.1.1)
+- [ ] `ReductiveGroups.3A.5b` — §3A.5b Points with values in a local topological algebra (fp: feed52ca2c45; needs: none)
+- [ ] `ReductiveGroups.3A.5c` — §3A.5c Classical complex points (fp: bf0af9bc6529; needs: ReductiveGroups.3A.5b, SchemeAndStackFoundations.4.12)
+- [ ] `ReductiveGroups.3A.5d` — §3A.5d Smooth charts (fp: 0195e7aba53c; needs: ReductiveGroups.3A.5c, SchemeAndStackFoundations.0.8)
+- [ ] `ReductiveGroups.3A.5e` — §3A.5e The complex Lie group G[ℂ] (fp: 5bb061cf320a; needs: ReductiveGroups.Layer1, ReductiveGroups.1.1, ReductiveGroups.Layer2, ReductiveGroups.3A.5b, ReductiveGroups.3A.5c, ReductiveGroups.3A.5d)
 
 ## ReductiveGroupsPartII
 - [ ] `ReductiveGroupsPartII.RG2.0a.1` — §RG2.0a.1 the functor and its representing algebra (fp: 4e8ca1115c47; needs: ReductiveGroups.Layer0, ModularCurves.0.6)
@@ -550,13 +550,15 @@ the reader could not settle.
 - [ ] `ClassFieldTheory.5.1` — §5.1 Mathematical interface (serves: SchemeAndStackFoundations; fp: 240a1590edbf; needs: ClassFieldTheory.0.1)
 - [ ] `ClassFieldTheory.6.1` — §6.1 Mathematical interface (fp: dd9f03f475a0; needs: ClassFieldTheory.1.1, ClassFieldTheory.2.1, ClassFieldTheory.3.1, ClassFieldTheory.4.1, ClassFieldTheory.5.1)
 - [ ] `ClassFieldTheory.7.1` — §7.1 Local reciprocity and conductor comparisons (fp: 67b8505c538e; needs: ClassFieldTheory.5.1, ClassFieldTheory.6.1)
-- [ ] `ClassFieldTheory.10.1` — §10.1 Mathematical interface (serves: ImaginaryQuadraticClassNumber; fp: 4459655447f5; needs: ClassFieldTheory.1.1, ClassFieldTheory.2.1, ClassFieldTheory.4.1, ClassFieldTheory.5.1, ClassFieldTheory.6.1, ClassFieldTheory.7.1)
-- [ ] `ClassFieldTheory.11.1` — §11.1 Mathematical interface (serves: ImaginaryQuadraticClassNumber; fp: 1d4ce25da4e1; needs: ClassFieldTheory.1.1, ClassFieldTheory.2.1, ClassFieldTheory.3.1, ClassFieldTheory.4.1, ClassFieldTheory.6.1, ClassFieldTheory.7.1, ClassFieldTheory.10.1)
-- [ ] `ClassFieldTheory.11.2` — §11.2 Change of base field for the ideal-theoretic Artin map (serves: ImaginaryQuadraticClassNumber; fp: b39981ae3f6f; needs: none)
-- [ ] `ClassFieldTheory.12.1` — §12.1 Mathematical interface (serves: ImaginaryQuadraticClassNumber; fp: 09885eecad2f; needs: ClassFieldTheory.4.1, ClassFieldTheory.10.1, ClassFieldTheory.11.1, ClassFieldTheory.11.2)
-- [ ] `ClassFieldTheory.13.1` — §13.1 Class fields and the global comparisons (serves: ImaginaryQuadraticClassNumber; fp: 7d5403096bca; needs: ClassFieldTheory.7.1, ClassFieldTheory.10.1, ClassFieldTheory.11.1, ClassFieldTheory.11.2, ClassFieldTheory.12.1)
-- [ ] `ClassFieldTheory.13.2` — §13.2 The ray class tower of a modulus f·p^∞ (serves: ImaginaryQuadraticClassNumber; fp: 7b94f5c4078a; needs: ClassFieldTheory.11.1, ClassFieldTheory.11.2, ClassFieldTheory.12.1, ClassFieldTheory.13.1)
-- [ ] `ClassFieldTheory.13.3` — §13.3 Norms from a CM quadratic extension to the narrow class group (serves: ImaginaryQuadraticClassNumber; fp: 9835091c84a1; needs: ClassFieldTheory.7.1, ClassFieldTheory.10.1, ClassFieldTheory.11.1, ClassFieldTheory.11.2, ClassFieldTheory.12.1, ClassFieldTheory.13.1)
+- [ ] `ClassFieldTheory.7.2` — §7.2 The norm character of a quadratic étale algebra over a local field (fp: 40ff2dd4a7e6; needs: ClassFieldTheory.6.1, ClassFieldTheory.7.1)
+- [ ] `ClassFieldTheory.10.1` — §10.1 Mathematical interface (serves: ImaginaryQuadraticClassNumber; fp: 4459655447f5; needs: ClassFieldTheory.1.1, ClassFieldTheory.2.1, ClassFieldTheory.4.1, ClassFieldTheory.5.1, ClassFieldTheory.6.1, ClassFieldTheory.7.1, ClassFieldTheory.7.2)
+- [ ] `ClassFieldTheory.11.1` — §11.1 Mathematical interface (serves: ImaginaryQuadraticClassNumber; fp: ba9777544ece; needs: ClassFieldTheory.1.1, ClassFieldTheory.2.1, ClassFieldTheory.3.1, ClassFieldTheory.4.1, ClassFieldTheory.6.1, ClassFieldTheory.7.1, ClassFieldTheory.7.2, ClassFieldTheory.10.1)
+- [ ] `ClassFieldTheory.11.2` — §11.2 Change of base field for the ideal-theoretic Artin map (serves: ImaginaryQuadraticClassNumber; fp: 571ac41fbe56; needs: none)
+- [ ] `ClassFieldTheory.11.3` — §11.3 The quadratic character of a quadratic extension of number fields (serves: ImaginaryQuadraticClassNumber; fp: 3229e5557d02; needs: ClassFieldTheory.7.2, ClassFieldTheory.10.1, ClassFieldTheory.11.1)
+- [ ] `ClassFieldTheory.12.1` — §12.1 Mathematical interface (serves: ImaginaryQuadraticClassNumber; fp: 09885eecad2f; needs: ClassFieldTheory.4.1, ClassFieldTheory.10.1, ClassFieldTheory.11.1, ClassFieldTheory.11.2, ClassFieldTheory.11.3)
+- [ ] `ClassFieldTheory.13.1` — §13.1 Class fields and the global comparisons (serves: ImaginaryQuadraticClassNumber; fp: 7d5403096bca; needs: ClassFieldTheory.7.1, ClassFieldTheory.7.2, ClassFieldTheory.10.1, ClassFieldTheory.11.1, ClassFieldTheory.11.2, ClassFieldTheory.11.3, ClassFieldTheory.12.1)
+- [ ] `ClassFieldTheory.13.2` — §13.2 The ray class tower of a modulus f·p^∞ (serves: ImaginaryQuadraticClassNumber; fp: 7b94f5c4078a; needs: ClassFieldTheory.11.1, ClassFieldTheory.11.2, ClassFieldTheory.11.3, ClassFieldTheory.12.1, ClassFieldTheory.13.1)
+- [ ] `ClassFieldTheory.13.3` — §13.3 Norms from a CM quadratic extension to the narrow class group (serves: ImaginaryQuadraticClassNumber; fp: 9835091c84a1; needs: ClassFieldTheory.7.1, ClassFieldTheory.7.2, ClassFieldTheory.10.1, ClassFieldTheory.11.1, ClassFieldTheory.11.2, ClassFieldTheory.11.3, ClassFieldTheory.12.1, ClassFieldTheory.13.1)
 
 ## ClassicalArithmeticCompletion
 - [ ] `ClassicalArithmeticCompletion.1.11` — §1.11 The norm of a prime not dividing n is one modulo n (fp: c8d26b250b05; needs: none)
@@ -640,7 +642,7 @@ the reader could not settle.
 - [ ] `ComplexKahlerGeometry.7.1` — §7.1 [K7.1] Projective charts and orientation (fp: 2378023ae984; needs: ComplexKahlerGeometry.1.1, ComplexKahlerGeometry.3.1)
 
 ## ComplexManifolds
-- [ ] `ComplexManifolds.4.1` — §4.1 The orbit projection is a local diffeomorphism (fp: 3ec88d38cb2c; needs: none)
+- [ ] `ComplexManifolds.4.1` — §4.1 The orbit projection is a local diffeomorphism (fp: 273333b379e0; needs: none)
 
 ## ComplexTori
 - [ ] `ComplexTori.1.1` — §1.1 The translation quotient (fp: 075d944781f9; needs: none)
@@ -793,7 +795,7 @@ the reader could not settle.
 - [ ] `ImaginaryQuadraticClassNumber.1.4` — §1.4 Orders and conductor comparisons (fp: 21051c7d5d37; needs: ImaginaryQuadraticClassNumber.1.1, ImaginaryQuadraticClassNumber.1.2, ImaginaryQuadraticClassNumber.1.3)
 - [ ] `ImaginaryQuadraticClassNumber.2.1` — §2.1 The quadratic character (fp: a1ca404c026d; needs: ImaginaryQuadraticClassNumber.1.2)
 - [ ] `ImaginaryQuadraticClassNumber.2.2` — §2.2 Analytic specialization and the exact constants (fp: 95b8b4618101; needs: ImaginaryQuadraticClassNumber.2.1)
-- [ ] `ImaginaryQuadraticClassNumber.3.1` — §3.1 Modular functions and the imaginary-quadratic CM dictionary (fp: 04da58941beb; needs: ModularCurvesPartII.1.1, ClassFieldTheory.10.1, ClassFieldTheory.11.1, ClassFieldTheory.11.2, ClassFieldTheory.12.1, ClassFieldTheory.13.1, ClassFieldTheory.13.2, ClassFieldTheory.13.3, ImaginaryQuadraticClassNumber.1.1, ImaginaryQuadraticClassNumber.1.2, ImaginaryQuadraticClassNumber.1.3, ImaginaryQuadraticClassNumber.1.4, ModularForms.10D)
+- [ ] `ImaginaryQuadraticClassNumber.3.1` — §3.1 Modular functions and the imaginary-quadratic CM dictionary (fp: 04da58941beb; needs: ModularCurvesPartII.1.1, ClassFieldTheory.10.1, ClassFieldTheory.11.1, ClassFieldTheory.11.2, ClassFieldTheory.11.3, ClassFieldTheory.12.1, ClassFieldTheory.13.1, ClassFieldTheory.13.2, ClassFieldTheory.13.3, ImaginaryQuadraticClassNumber.1.1, ImaginaryQuadraticClassNumber.1.2, ImaginaryQuadraticClassNumber.1.3, ImaginaryQuadraticClassNumber.1.4, ModularForms.10D)
 - [ ] `ImaginaryQuadraticClassNumber.3.2` — §3.2 Siegel functions with exact phases (fp: 22fc1d3b180e; needs: ImaginaryQuadraticClassNumber.3.1)
 - [ ] `ImaginaryQuadraticClassNumber.3.3` — §3.3 Level-two norms and the genuine small-power CM comparison (fp: 5056152757a4; needs: ImaginaryQuadraticClassNumber.3.1, ImaginaryQuadraticClassNumber.3.2)
 - [ ] `ImaginaryQuadraticClassNumber.3.4` — §3.4 Effective analytic bounds and the two easy splitting branches (fp: 0f7730671c08; needs: ImaginaryQuadraticClassNumber.3.1, ImaginaryQuadraticClassNumber.3.3)
@@ -1057,7 +1059,7 @@ the reader could not settle.
 - [ ] `LieGroups.2.1` — §2.1 The Lie subalgebra of any subgroup (fp: 26ae1e79ab8f; needs: LieGroups.0.2, LieGroups.0.3, LieGroups.1.2)
 - [ ] `LieGroups.2.2` — §2.2 The closed-subgroup theorem (fp: d15e80aabec3; needs: LieGroups.2.1)
 - [ ] `LieGroups.2.3` — §2.3 The matrix groups (fp: 74dae8db3a89; needs: LieGroups.2.2)
-- [ ] `LieGroups.2.4` — §2.4 The simply connected rank-one source (fp: 59d22b10b86e; needs: LieGroups.2.2, LieGroups.2.3)
+- [ ] `LieGroups.2.4` — §2.4 The simply connected rank-one source (fp: b72ba6fad8e3; needs: LieGroups.2.2, LieGroups.2.3)
 - [ ] `LieGroups.3.1` — §3.1 The functor on morphisms (fp: e28e36b1d134; needs: LieGroups.0.1, LieGroups.0.2, LieGroups.0.3, LieGroups.0.4, LieGroups.1.1, LieGroups.1.2, LieGroups.1.3, LieGroups.1.4, LieGroups.2.1, LieGroups.2.2, LieGroups.2.3, LieGroups.2.4)
 - [ ] `LieGroups.3.2` — §3.2 Injectivity on connected groups (fp: 4c04fd6c0668; needs: LieGroups.0.2, LieGroups.3.1)
 - [ ] `LieGroups.3.3` — §3.3 The Baker–Campbell–Hausdorff series (fp: 074bf24fbb95; needs: LieGroups.0.2, LieGroups.3.1)
@@ -1311,6 +1313,8 @@ the reader could not settle.
 - [x] `GlobalNumberFields.Layer2` — Layer 2: moduli and ray class carriers (archived: Completed/GlobalNumberFields; fp: 3bef80b974b8; needs: none)
 - [x] `GlobalNumberFields.Layer7` — Layer 7: congruence subgroups and the ray-class dictionary (archived: Completed/GlobalNumberFields; fp: a9ce13c616b8; needs: none)
 - [x] `GlobalNumberFields.Layer8` — Layer 8: finite extensions of adeles and ideles (archived: Completed/GlobalNumberFields; fp: 1870c42074b5; needs: none)
+- [x] `GlobalNumberFields.Layer9` — Layer 9: Hecke and ray class characters (archived: Completed/GlobalNumberFields; fp: 60c2905dc079; needs: none)
+- [x] `GlobalNumberFields.Layer10` — Layer 10: archimedean characters, infinity types, and cyclotomic arithmetic (archived: Completed/GlobalNumberFields; fp: 4c22bde985f4; needs: none)
 - [x] `GlobalNumberFields.Layer11` — Layer 11: orders and Picard groups (archived: Completed/GlobalNumberFields; fp: f5581b82ca25; needs: none)
 
 ## Completed/HopfRinow

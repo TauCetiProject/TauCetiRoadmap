@@ -89,6 +89,7 @@ body:
         - ArithmeticStatisticsPartVI
         - ArithmeticStatisticsPartVII
         - ArithmeticStatisticsPartVIII
+        - ArithmeticTensorPrices
         - ArtinRepresentations
         - AssociationSchemes
         - AsymptoticExpansions
@@ -137,6 +138,7 @@ body:
         - BraidedFusionAndModularData
         - BranchingNumberAndTreePercolation
         - BranchingProcessesAndRandomGraphs
+        - BranchingRandomWalkStoppingLines
         - BranchingRandomWalks
         - BrauerOvalsAndMinimalGersgorinSets
         - BreuilKisinModules
@@ -240,7 +242,9 @@ body:
         - CountingBundlesAndHallAlgebrasOfCurves
         - CouplingFromThePast
         - CoverTimeBoundsByEffectiveResistance
+        - CriticalBranchingRandomWalks
         - CriticalDispersiveScattering
+        - CriticalRandomGraphs
         - CrystallineCohomology
         - CrystallineCohomologyPartII
         - CrystallineLocalGlobalCompatibilityCM
@@ -329,6 +333,7 @@ body:
         - EnriquesSurfacesAndIntegralNonexistence
         - EntropyAndSourceCoding
         - EntropyMethodAndProductConcentration
+        - EntropySpeedAndLiouvillePropertyOfRandomWalks
         - EquiangularLinesAndTwoGraphs
         - Equidistribution
         - Equipments
@@ -431,6 +436,7 @@ body:
         - GammaBetaAndLaplaceIntegralsOnMatrixCones
         - GanGrossPrasadUnitaryGroups
         - GaugeQuiltFieldTheory
+        - GaussManinAndKatzPCurvature
         - GaussQuadratureErrorsAndExtrapolation
         - GaussianComparisonInequalities
         - GaussianFieldsSupremaAndExcursions
@@ -575,6 +581,7 @@ body:
         - IrreducibilityCriteriaAndPrimeDivisors
         - IrregularSingularitiesOfLinearSystems
         - Isoperimetry
+        - IsotropicConvexBodies
         - IterativeMethodsForLinearSystems
         - JackIntegralTransforms
         - JacobiOperatorsAndIndeterminateMomentProblems
@@ -587,6 +594,7 @@ body:
         - K3Surfaces
         - K3SurfacesAndSymplecticBoundedness
         - KLRAlgebras
+        - KPZUniversalityClassDictionary
         - KTheoryFiniteLocalFields
         - KTheoryLowDegrees
         - KacMoody
@@ -609,6 +617,7 @@ body:
         - LaguerreJacobi
         - LangevinAndHamiltonianMonteCarlo
         - LanglandsParameterStacks
+        - LanglandsParametersAndPacketsDictionary
         - LaplaceTransformConditionalConvergenceAndAbscissae
         - LaplacianEigenvaluesOfGraphs
         - LaplacianSpectraAndSpanningTrees
@@ -636,6 +645,7 @@ body:
         - LinearQuadraticControl
         - LinearSystemsAndControl
         - LocalAnabelianGeometry
+        - LocalAnabelianGeometryPartII
         - LocalExplicitReciprocity
         - LocalFieldsRamificationPartII
         - LocalGaloisDeformationRings
@@ -774,6 +784,7 @@ body:
         - NonordinaryCMSpecialValues
         - NonsymmetricTannakaReconstruction
         - NormalAndPoissonApproximationForDependentSums
+        - NormalFormOfSmoothMaps
         - NumberFieldEnumeration
         - OcneanuRigidity
         - OddOrderTheorem
@@ -826,6 +837,7 @@ body:
         - PartitionFunctionAsymptotics
         - PatternRacesAndPenneysGame
         - PeckOrdersAndGaussianUnimodality
+        - PercolationOnGaltonWatsonTrees
         - PerfectAndChordalGraphs
         - PerfectSamplingAndMixingTimes
         - PerfectoidQuotients
@@ -920,14 +932,17 @@ body:
         - QuaternionicModularForms
         - QueueingModels
         - QueueingNetworksAndReversibility
+        - QueueingTheory
         - QuiverRepresentationsPartII
         - RamanujanGraphs
         - RamificationOfCompleteDiscretelyValuedFields
         - RamseyNumbers
         - RandomClosedSetsAndBooleanModels
+        - RandomGraphConnectivity
         - RandomGraphs
         - RandomMatrices
         - RandomProjectionsAndSketching
+        - RandomRecursiveTreesAndPreferentialAttachment
         - RandomSums
         - RandomTelegraphProcess
         - RandomTessellations
@@ -949,6 +964,7 @@ body:
         - RealSurfacePeriodIndex
         - RealVariableHarmonicAnalysis
         - RealZerosOfRandomPolynomials
+        - RedeiReciprocityAndEightRanks
         - ReductiveGroups
         - ReductiveGroupsPartII
         - ReductiveGroupsPartIII
@@ -1004,6 +1020,7 @@ body:
         - SecondOrderArithmetic
         - SecondOrderRandomFields
         - SeibergWittenTheory
+        - SelfSimilarFragmentations
         - SelmerIwasawaCohomology
         - SelmerIwasawaCohomologyPartII
         - SemiRiemannianFoundations
@@ -1039,6 +1056,7 @@ body:
         - SoftmaxCrossEntropyAndAttention
         - SolidAnalyticRings
         - SolitaryWavesAndBlowUp
+        - SolvingPolynomialEquationsByRadicals
         - SpanningTreesAndShortestPaths
         - SpatialCoxAndClusterProcesses
         - SpatialLinearPredictionAndLikelihood
@@ -1112,9 +1130,11 @@ body:
         - StokesReciprocity
         - StringOrientation
         - StrongPerfectGraphTheorem
+        - StrongRenewalTheoremBelowOneHalf
         - StronglyRegularAndMooreGraphs
         - StronglyRegularGraphsAndDesigns
         - SubadditiveAndMultiplicativeErgodicTheorems
+        - SubcriticalBooleanPercolation
         - Subfactors
         - SubspaceTheorem
         - SuccessiveMinima
@@ -1143,6 +1163,7 @@ body:
         - TensorGroupActionsAndEquivariantization
         - TensorMoritaAndCentres
         - TensorProductCombinatorics
+        - TensorTriangularGeometryDictionary
         - ThetaSeries
         - ThresholdFunctionsAndMargins
         - TightBindingCoherenceConstant
@@ -1169,6 +1190,7 @@ body:
         - TwistedAutomorphicDescents
         - TwoKacMoodyAlgebras
         - TypeAHeckeAlgebras
+        - TypeCotype
         - TypeTwoComputability
         - UMDSpaces
         - UniformInfinitePlanarTriangulation
@@ -1189,6 +1211,7 @@ body:
         - VirtualFundamentalClassPartII
         - VonNeumannAlgebras
         - WaveEquationsOnLorentzianManifolds
+        - WeakStabilityConditions
         - WeightsInEtaleCohomology
         - WeilConjectures
         - WeilPositivityAndLiCriterion
@@ -1196,6 +1219,7 @@ body:
         - WidthsOfFunctionClasses
         - WienerChaosAndMalliavinCalculus
         - WilksLambdaAndMANOVA
+        - WrappedFukayaCategoriesDictionary
         - Yamabe
         - YangMillsConnectionsAndCaloricGauge
         - YoungIntegrationAndRoughPaths
