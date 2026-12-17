@@ -1179,7 +1179,7 @@ const_c as the canonical filtration of c·val; the rank-two example with slopes 
 ## Downstream consumers
 
 - *Other roadmaps drawing on AAC26.*
-  - LatticeSystemsWithRealScalingAndPlaces treats shift lattices and their L² points, with the L² filtrations of a continuous rank lattice as an instance. For geodesic points, squared Busemann limits, cone structures and the cone of L² filtrations, the statements here that apply are 1.1, 3.1, 4.1, 7.1 and 7.2.
+  - LatticeSystemsWithRealScalingAndPlaces treats shift lattices and their L² points, with the L² filtrations of a continuous rank lattice as an instance. It uses nothing here: it states the Hadamard property of its L² points (its 2.2, 2.4) and squared Busemann limits (its 12.1) itself.
   - RealisationOfMatrixRankFunctionals realises matrix rank functionals by submodule systems. It rests on the base and uses nothing here.
 
   For the other topics of AAC26, the statements here that apply are the cone of Layer 7 and the canonical filtration of 10.3. These topics are entropy profiles and Gaussian models, arithmetic Gaussian geometries and their degrees, heights of filtered binary forms, and the comparison of ranks with dimensions of polynomial spaces.
