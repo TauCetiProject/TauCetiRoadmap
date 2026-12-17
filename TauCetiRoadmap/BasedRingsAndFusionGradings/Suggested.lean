@@ -15,11 +15,9 @@ import Mathlib.RingTheory.Adjoin.Basic
 The README is the specification. These signatures use a finite integral
 basis; every data field and axiom has its mathematical meaning spelled out.
 They state fusion-ring arithmetic and gradings, universal grading, positive
-module bounds and complex semisimplicity for general finite based rings,
-and categorical cyclotomic characters on the native `TauCeti.SplitK0`.
-The categorical character/centre-induction and spherical-pivotalization
-comparisons of 0.2 and 4.2 are proof targets, not missing statement carriers.
-Central-series comparisons, regular eigenvectors and formal-codegree
+module bounds and complex semisimplicity for general finite based rings.
+The component action and nilpotent divisibility targets of 3.5–3.6, the
+central-series comparisons, regular eigenvectors and formal-codegree
 definitions remain README targets without signatures in this file.
 -/
 
@@ -238,29 +236,5 @@ theorem positive_based_module_bound (B : BasedRingData ι A) :
 theorem basedRing_complexification_isSemisimpleRing (B : BasedRingData ι A) :
     IsSemisimpleRing (ℂ ⊗[ℤ] A) := by
   sorry
-
-section CategoricalCharacters
-
-open TauCeti CategoryTheory CategoryTheory.Limits MonoidalCategory
-
-variable (k : Type w') [Field k] [IsAlgClosed k] [CharZero k]
-  (C : Type u) [Category.{v} C] [Abelian C] [MonoidalCategory C]
-  [MonoidalPreadditive C] [RigidCategory C] [Linear k C] [MonoidalLinear k C]
-  [IsFiniteSemisimpleCategory C] [∀ X Y : C, FiniteDimensional k (X ⟶ Y)]
-  [Simple (𝟙_ C)] [EssentiallySmall.{w} C] [Finite (SimpleClasses C)]
-  (E : Type*) [AddCommGroup E] [Module k E] [FiniteDimensional k E] [Nontrivial E]
-
-/-- README 4.2; EGNO Theorem 9.3.11: one root of unity contains all character values. -/
-theorem cyclotomic_character_values
-    (ρ : TauCeti.SplitK0 C →+* Module.End k E)
-    (hirr : ∀ S : Submodule k E,
-      (∀ a x, x ∈ S → ρ a x ∈ S) → S = ⊥ ∨ S = ⊤) :
-    ∃ (ξ : k) (n : ℕ), 0 < n ∧ ξ ^ n = 1 ∧
-      ∀ S : SimpleClasses C,
-        LinearMap.trace k E (ρ (TauCeti.SplitK0.simpleBasis C S)) ∈
-          Algebra.adjoin ℤ ({ξ} : Set k) := by
-  sorry
-
-end CategoricalCharacters
 
 end TauCetiRoadmap.BasedRingsAndFusionGradings

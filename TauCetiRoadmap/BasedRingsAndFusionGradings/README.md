@@ -1,6 +1,6 @@
 # Roadmap: based rings, positive modules and fusion gradings
 
-**Summary.** This roadmap develops finite based rings and their positive modules before assuming a categorification. It constructs the Frobenius–Perron character, regular eigenvectors, positive-module dimensions, faithful gradings, the adjoint subring and universal grading group. It proves the square-class grading of weakly integral fusion rings and the character theory of complexified based rings.
+**Summary.** This roadmap develops finite based rings and their positive modules before assuming a categorification. It constructs the Frobenius–Perron character, regular eigenvectors, positive-module dimensions, faithful gradings, the adjoint subring and universal grading group. It proves the square-class grading of weakly integral fusion rings, the upper/lower central-series comparison, the universal-grading action and nilpotent module-square divisibility, and the character theory of complexified based rings.
 
 Tau Ceti supplies semisimple Grothendieck rings and fusion-rule carriers; PivotalSpherical supplies dimension comparisons. FiniteTensorAndExactModuleCategories supplies nonsemisimple Grothendieck rings and module actions; its projective regular element differs from a fusion ring's sum of squared dimensions. FusionArithmeticAndLifting consumes grading and arithmetic. Layers 0–2 establish rings, Perron theory and positive modules; Layers 3–4 establish gradings and character theory.
 
@@ -35,13 +35,13 @@ Source: EGNO Proposition 4.5.4, Remark 4.9.2, adjunction (7.5) of §7.1 and Prop
 
 ### 0.3 Dual-positive rings and nonsemisimple transitivity
 
-On an ordinary finite ℤ-basis ring require a single unit basis element, nonnegative multiplication coefficients, and a basis-permuting anti-automorphism D, with permutation d. Require only N_(i,d(i))^unit>0 and N_(d(i),i)^unit>0. `DualPositiveRingData` states these data. Do not require d²=id or the exact Kronecker unit-coefficient law. This is a derived interface; it is not claimed to reproduce the literal weak-based-ring definition of EGNO §3.8.
+On an ordinary finite ℤ-basis ring require a single unit basis element, nonnegative multiplication coefficients, and a basis-permuting anti-automorphism D, with permutation d. Require only N_(i,d(i))^unit>0 and N_(d(i),i)^unit>0. `DualPositiveRingData` states these data. Do not require d²=id or the exact Kronecker unit-coefficient law. This is a derived interface; it is weaker than the weak-based-ring definition of EGNO §3.8, which retains an involution and requires τ(b_i b_j)=d_i δ_(i,j*) for positive integers d_i. For example, ℤ[x]/(x²−2) is a weak fusion ring in that sense with d_x=2.
 
 Prove right transitivity ∀j,l, Σ_i N_ji^l>0 by expanding b_j(b_d(j)b_l): the positive unit coefficient of b_jb_d(j) makes its b_l coefficient positive, so some intermediate basis element has N_ji^l>0. Expand (b_l b_d(j))b_j for the separate left-transitivity identity ∀j,l, Σ_i N_ij^l>0. Feed the exact native hypotheses to §1.1's character and spectral-radius APIs. Composing χ with D, followed by passage from ℝᵐᵒᵖ to the commutative ring ℝ, gives another nonnegative character; uniqueness proves χ(b_d(i))=χ(b_i) without an involutivity assumption.
 
 For a finite tensor category with simple unit, use an exact contravariant duality to obtain a permutation of simple classes and an anti-automorphism of Gr(C). Coevaluation 𝟙→S_i⊗D(S_i) is monic and evaluation D(S_i)⊗S_i→𝟙 is epic: the triangle identities make them nonzero, and the unit is simple. Hence both indicated unit composition coefficients are positive. Keep left and right dual conventions explicit, as in the projective-action comparison of FiniteTensorAndExactModuleCategories §0.5; a pivotal structure, semisimplicity and equality of the two duals are not assumed.
 
-Source: the rigid finite-category constructions in [EO] §2, labels `tensprod` and `tensprod1`; the transitivity and character arguments here are derived targets. The literal EGNO §3.8 weak-based-ring definition remains a source-review task.
+Source: the rigid finite-category constructions in [EO] §2, Propositions 2.1–2.2; the transitivity and character arguments here are derived targets.
 
 *Needs:* §§0.1, 1.1; FiniteTensorAndExactModuleCategories §§0.1–0.2, 0.5; Mathlib opposite rings, finite basis coefficients and rigid duality.
 
@@ -67,7 +67,7 @@ The signatures are `dimension_one_iff_basis_inverse` and `dimension_lt_two`; `fp
 
 Source: EGNO Propositions 3.3.4, 3.3.9 and 3.3.6(2), Corollary 3.3.10, Propositions 3.3.11–3.3.13, Lemma 3.3.14, Proposition 3.3.15 and Corollary 3.3.16.
 
-*Needs:* §1.1; Mathlib algebraic integers, embeddings and roots of unity; the required Kronecker theorem proved here.
+*Needs:* §§0.3, 1.1; Mathlib algebraic integers, embeddings and roots of unity; the required Kronecker theorem proved here.
 
 **Check.** In the Fibonacci ring x²=1+x, χ(x)=(1+√5)/2 and FPdim(A)=(5+√5)/2. Although x(x−1)=1, x has no basis-element inverse and χ(x)≠1. The inclusion ℤ→ℤ[C₂] sends the regular element 1 to the non-regular element 1; the basis element g has no support in its image, so the extra morphism hypothesis fails.
 
@@ -137,9 +137,10 @@ Source: EGNO Proposition 3.5.7 and Corollary 3.5.8. The additional comparisons a
 
 For a commutative fusion ring R and a based subring S, prove that the basis elements b with bb*∈S already span a based subring: for a basis constituent c of ab, cc* is supported in (aa*)(bb*), using nonnegative coefficients and dual reciprocity. Thus this span equals S^co of §3.2; prove unit, dual and multiplication closure, monotonicity and (S^co)_ad⊆S⊆(S_ad)^co. Keep the single unit basis hypothesis explicit; this target does not assert a scalar nilpotence convention for arbitrary multifusion rings.
 
-Define R_(0)=ℤ𝟙 and R_(n+1)=(R_(n))^co, and prove the series is increasing, R_(1)=R_pt and R^(n)=ℤ𝟙 iff R_(n)=R. At an endpoint of length c prove R^(j)⊆R_(c−j) for 0≤j≤c by the two adjoint/commutator inclusions, without a modular or positivity assumption. Transfer the construction through the actual simple basis to fusion categories with commutative Grothendieck ring, in particular braided fusion categories. The categorical lower series begins at Vec and its first term is the maximal pointed subcategory; it is not the group upper central series with the same name.
+Define R_(0)=ℤ𝟙 and R_(n+1)=(R_(n))^co, and prove the series is increasing, R_(1)=R_pt and R^(n)=ℤ𝟙 iff R_(n)=R. At an endpoint of length c prove R^(j)⊆R_(c−j) for 0≤j≤c by the two adjoint/commutator inclusions, without a pseudo-unitarity assumption. Transfer the construction through the actual simple basis to fusion categories with commutative Grothendieck ring, in particular braided fusion categories. The categorical lower series begins at Vec and its first term is the maximal pointed subcategory. For Rep(G), the ascending categorical series is Rep(G/L_n(G)) for the lower central series L_n(G), although the categorical sequence ascends.
 
-Source: [GN] Definitions `com`, `comfus`, `lower central series`, `low central series`; Lemma `coad in adco`; Theorem `upp=low` and their proofs, arXiv:math/0610726v1. EGNO Definition 3.6.9 supplies the existing commutator convention.
+Source: [GN] Definitions 4.8, 4.10 and 4.12–4.13, Remark 4.9, Lemma 4.15 and Theorem 4.16, arXiv:math/0610726v2. EGNO Definition 3.6.9 supplies the existing commutator convention.
+
 *Needs:* §§0.1–0.2, 3.2; Mathlib finite basis support, nonnegative integer coefficients and induction.
 
 **Checks.** For ℤ[A] with finite abelian A, R_ad=ℤ𝟙 and R_(1)=R. The Fibonacci ring x²=1+x has R_ad=R and R_(n)=ℤ𝟙 for every n, so neither series reaches the nilpotent endpoint. The trivial fusion ring has class zero.
@@ -150,7 +151,8 @@ Let R be a fusion ring, not assumed commutative, and M a finite indecomposable b
 
 Choose any positive FP module ray Q=Σ_j m_j V_j, and write Q_x for its coordinate component. For the degree regular element E_a prove E_aQ_x=D_ad Q_(a·x), with D_ad=FPdim(R_ad). Prove Σ_(V_j∈M_x)m_j² is independent of x by the corresponding left positive dimension functional and transitivity. Retain the ray's common rescaling: component-mass ratios are intrinsic, while the masses themselves need no arbitrary normalization.
 
-Source: [GN] Proposition `constructing a Aset`, equation `action of A` and its proof, arXiv:math/0610726v1 §5.
+Source: [GN] Proposition 5.1 and equation (12), arXiv:math/0610726v2 §5.
+
 *Needs:* §§0.1, 1.1–1.2, 2.1, 3.1–3.2; Mathlib finite coordinate decompositions, permutation actions and positive matrix eigenvectors.
 
 ### 3.6 Integer dimension-square ratios in nilpotent based modules
@@ -159,7 +161,8 @@ For a nilpotent fusion ring R and the finite indecomposable based module M of 3.
 
 Prove every universal component R_a is an indecomposable based R_ad-module with the inherited simple basis and FPdim(R_a)=FPdim(R_ad). Apply the module result to get FPdim(R_ad)/FPdim(b_i)²∈ℤ₊ for every basis element of R. Construct the support-connectivity and transpose comparison for this regular-component application rather than substituting the whole regular R-module, which would give only the weaker total-dimension ratio. No commutativity, categorification or pivotal structure is required for these ring statements.
 
-Source: [GN] Theorem `inductive step` and its complete induction, arXiv:math/0610726v1 §5.
+Source: [GN] Theorem 5.2 and its complete induction, arXiv:math/0610726v2 §5.
+
 *Needs:* §§1.1–1.2, 3.2, 3.5; Mathlib finite integer ratios, positive rays and natural induction.
 
 **Checks.** The Ising fusion ring has FPdim(R_ad)=2 and simple squared dimensions 1,1,2, giving integer ratios 2,2,1. In the Fibonacci ring the ratio FPdim(R_ad)/FPdim(x)²=3−φ is not an integer, so the nilpotence hypothesis cannot be removed. A transitive G-set of size d has module ratio d independently of the ray's scale.
@@ -174,15 +177,13 @@ Source: EGNO §3.7. The additional comparisons and APIs stated here are roadmap 
 
 *Needs:* §0.1; finite-dimensional complex inner-product spaces and semisimple algebra theory, with missing structure results proved here.
 
-### 4.2 Formal codegrees and categorical characters
+### 4.2 Formal codegrees
 
 For an irreducible complex representation E form z_E=Σ_i Tr_E(b_i)b_(i*). Prove that z_E is central, acts on E by a scalar f_E and vanishes on inequivalent irreducibles; define f_E as its formal codegree. Prove positivity, algebraic integrality and regular-representation trace identities. Distinguish z_E from the Casimir Σ_i b_i b_(i*), which acts on E by dim(E)f_E.
 
-For a fusion-category realization prove the cyclotomic character theorem of EGNO §9.3: one root of unity ξ suffices for all Tr_E(b_i) to belong to ℤ[ξ] (`cyclotomic_character_values` on `TauCeti.SplitK0 C`). Construct the irreducible-character/centre-induction comparison and root-of-unity argument here. First use the canonical spherical pivotalization and prove descent of the character statement to the original Grothendieck ring; its two-to-one simple-lift map and tensor/trace comparison are part of this target. This statement is not made for all abstract based rings and does not assume a pivotal structure on the original fusion category.
+Source: Ostrik, On formal codegrees of fusion categories, Lemmas 2.3 and 2.6.
 
-Source: Ostrik, On formal codegrees of fusion categories, Lemmas 2.3 and 2.6; EGNO Theorem 9.3.11 for categorical cyclotomic characters.
-
-*Needs:* §4.1; PivotalSpherical §§6.8, 11.1–11.5; BraidedFusionAndModularData §§1.1–1.2, 2.1–2.3, 3.1–3.2, 4.1–4.2.
+*Needs:* §4.1.
 
 ## Scope and ownership
 
@@ -199,20 +200,10 @@ Use `Module.Basis`, `Matrix`, `TensorProduct`, `RingHom` and finite free ℤ-mod
 
 §§0.5 and 1.1–1.2 supply finite simple families, ordinary Grothendieck rings and their actions; §2.1 supplies exactness and indecomposable module components. §0.2 here proves positivity/transitivity and the distinction from the fusion trace law. Categorical gradings use the existing coherent tensor-category structures; Layer 3 constructs the ring grading universal property and its comparison.
 
-### From PivotalSpherical
-
-§6.8 supplies the canonical spherical pivotalization and §§11.1–11.5 centre induction, finiteness and dimension formulas. §4.2 here constructs the character/induction comparison and its descent to the original ring.
-
-### From BraidedFusionAndModularData
-
-§§1.1–1.2 and 2.1–2.3 supply fusion characters and modular-centre identities. §§3.1–3.2 and 4.1–4.2 supply Gauss/modular data, finite-order twists and projective character estimates under their explicit hypotheses. They are inputs to the categorical cyclotomic theorem, not assertions about arbitrary based rings.
-
 ## References
 
 - Etingof, Gelaki, Nikshych and Ostrik, Tensor Categories, AMS, 2015, §§3.1–3.7, 4.9–4.10, 4.14, 7.7 and 9.3.
-- Gelaki and Nikshych, Nilpotent fusion categories, Advances in Mathematics 217 (2008).
+- [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, arXiv:math/0610726v2, §§4–5.
 - Ostrik, On formal codegrees of fusion categories, Mathematical Research Letters 16 (2009).
 - Etingof, Nikshych and Ostrik, On fusion categories, Annals of Mathematics 162 (2005).
-- [EO] P. Etingof and V. Ostrik, *Finite tensor categories*, arXiv:math/0301027, original `nonss3.tex` dated March 2003, §2. Labels `tensprod` and `tensprod1` supply the rigid projective-action comparisons; the new positive-ring interfaces are derived targets.
-
-- [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, arXiv:math/0610726v1, §§4 and 6.2. Original TeX labels above identify the commutator, endpoint and positive modular comparison proofs.
+- [EO] P. Etingof and V. Ostrik, *Finite tensor categories*, arXiv:math/0301027, §§2.1–2.2. The new positive-ring interfaces are derived targets.

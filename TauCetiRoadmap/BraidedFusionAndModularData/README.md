@@ -4,7 +4,8 @@
 the Müger centre, and the equivalence between trivial transparent centre,
 factorizability and invertibility of the modular S-matrix. For modular
 categories it proves the S-matrix square identity, Verlinde formula, Gauss-sum
-relations and the resulting projective action of the modular group.
+relations, the resulting projective action of the modular group, and the
+cyclotomic character-value theorem for fusion Grothendieck rings.
 
 Layers 0 and the pivot-free part of 1.2 work over any algebraically
 closed field `k` of characteristic zero. Trace/matrix Layers 1.1, 2 and §§3.1–3.2 work over `ℂ`;
@@ -173,9 +174,11 @@ balancing; [EGNO] §8.15, especially Proposition 8.15.4.
 
 For modular C, prove (ST)^3=τ₋S² and S⁴=dim(C)²I, using the inverse-twist convention. The presentation is SL₂(ℤ)=⟨s,t | (st)³=s², s⁴=1⟩ ([EGNO] (8.63)). Its native realization `TauCeti.ModularGroup.slPresentation` uses generators s and r=st, sent to `ModularGroup.S` and `TauCeti.ModularGroup.R`, with relations s⁴=1 and s²=r³; `TauCeti.ModularGroup.slLift` is its universal property. Use this existing presentation to construct the homomorphism to the projective linear group of ℂ^(SimpleClasses C), with s↦S/sqrt(dim C) and t↦T. Verify the two presentation relations on these projective matrix classes. A projective representation need not factor through PSL₂ because the dual permutation need not be scalar; no canonical linear lift or congruence-kernel theorem is asserted.
 
+Compare the central extension `1 → {±1} → SL₂(ℤ) → PSL₂(ℤ) → 1` of this presentation with the FuchsianOrbifolds Layer 2 quotient. Under r=st, quotienting by the centre ⟨s²⟩ changes `⟨s,r | s⁴=1, s²=r³⟩` to `⟨s,r | s²=1, r³=1⟩`, the presentation there. Keep this group-presentation comparison separate from the projective representation: the latter need not kill the centre.
+
 Source: [EGNO] Theorem 8.16.1 and presentation (8.63).
 
-*Needs:* §3.1; `TauCeti.ModularGroup.slPresentation` and `TauCeti.ModularGroup.slLift`; the projectivization of the matrix action constructed here.
+*Needs:* §3.1; `TauCeti.ModularGroup.slPresentation` and `TauCeti.ModularGroup.slLift`; FuchsianOrbifolds Layer 2 for the quotient comparison only; the projectivization of the matrix action constructed here.
 
 ### 3.3 Modular identities over algebraically closed characteristic-zero fields
 
@@ -398,6 +401,14 @@ Source: [GN] Lemma `invertible`, Lemma `action of Aut`, Theorem `Schneider's iso
 
 **Checks.** The semion category has G=U=C₂, with nontrivial monodromy character -1. For Rep(D(S₃)) both groups have order two, consistent with its adjoint dimension 18 and total dimension 36. Symmetric Rep(C₂) has invertible objects but trivial monodromy characters, so modular nondegeneracy is essential. S-unitarity here does not assert unitarizability of the category.
 
+### 4.7 Cyclotomic character values
+
+For a fusion category C over an algebraically closed characteristic-zero field k and a finite-dimensional irreducible representation ρ of `TauCeti.SplitK0 C`, prove that one root of unity ξ∈k suffices for every character value Tr(ρ([X])) to lie in ℤ[ξ] (`cyclotomic_character_values`). Use BasedRingsAndFusionGradings §§4.1–4.2 for complex semisimplicity, irreducible characters and formal codegrees. Construct the irreducible-character/centre-induction comparison and the root-of-unity argument. Use the canonical spherical pivotalization and prove descent to the original Grothendieck ring, including the two-to-one simple-lift map and its tensor/trace comparison. The statement does not require C itself to be braided or pivotal; the centre supplies the modular data, and descent removes the auxiliary pivotalization.
+
+Source: [EGNO] Theorem 9.3.11.
+
+*Needs:* §§1.1–1.2, 2.1–2.3, 3.1–3.2, 4.1–4.2; BasedRingsAndFusionGradings §§4.1–4.2; PivotalSpherical §§6.8, 11.1–11.5.
+
 ## Checks
 
 - Symmetric `Rep(C₂)` has `τ+τ-=4` but dimension `2`; its S matrix
@@ -468,10 +479,10 @@ supply the presentation and universal property used in §3.2.
 ### From FuchsianOrbifolds
 
 Layer 2 supplies the presentation of `PSL₂(ℤ)` obtained from the modular
-triangle. It is a related comparison, not a supplier of §3.2: that section
-reuses the pinned `TauCeti.ModularGroup.slPresentation` and
-`TauCeti.ModularGroup.slLift`, rather than reconstructing the presentation
-or a central-extension proof.
+triangle. Section 3.2 owns the comparison of the pinned SL₂(ℤ)
+presentation and its central extension with that quotient. It reuses
+`TauCeti.ModularGroup.slPresentation` and `TauCeti.ModularGroup.slLift`
+for the SL₂(ℤ) side rather than reconstructing their presentation proof.
 
 ### From PresentationsOfMonoidalCategories
 

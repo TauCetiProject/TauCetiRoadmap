@@ -28,6 +28,8 @@ converting these numerical matrices
 into its projective action is a separate construction.
 Layer 4 below records finite-order twists and the coprime dichotomy; the latter
 explicitly requires the canonical positive spherical dimension comparison.
+Section 4.7 owns the categorical cyclotomic-character statement on the native
+`TauCeti.SplitK0`, after the based-ring and modular-data suppliers.
 General fusion-subcategory centralizers and normalized double-dual traces
 still need the interfaces specified in the README.
 The README defines the mathematical targets; this Suggested file is
@@ -153,6 +155,32 @@ theorem projectivelyCentralize_or_sMatrix_eq_zero
   sorry
 
 end TauCetiRoadmap.BraidedFusionAndModularData
+
+namespace TauCetiRoadmap.BraidedFusionAndModularData.CategoricalCharacters
+
+open TauCeti CategoryTheory CategoryTheory.Limits MonoidalCategory
+
+universe u_k v_k u_c w_c
+
+variable (k : Type u_k) [Field k] [IsAlgClosed k] [CharZero k]
+  (C : Type u_c) [Category.{v_k} C] [Abelian C] [MonoidalCategory C]
+  [MonoidalPreadditive C] [RigidCategory C] [Linear k C] [MonoidalLinear k C]
+  [IsFiniteSemisimpleCategory C] [∀ X Y : C, FiniteDimensional k (X ⟶ Y)]
+  [Simple (𝟙_ C)] [EssentiallySmall.{w_c} C] [Finite (SimpleClasses C)]
+  (E : Type*) [AddCommGroup E] [Module k E] [FiniteDimensional k E] [Nontrivial E]
+
+/-- README 4.7; EGNO Theorem 9.3.11: one root of unity contains all character values. -/
+theorem cyclotomic_character_values
+    (ρ : TauCeti.SplitK0 C →+* Module.End k E)
+    (hirr : ∀ S : Submodule k E,
+      (∀ a x, x ∈ S → ρ a x ∈ S) → S = ⊥ ∨ S = ⊤) :
+    ∃ (ξ : k) (n : ℕ), 0 < n ∧ ξ ^ n = 1 ∧
+      ∀ S : SimpleClasses C,
+        LinearMap.trace k E (ρ (TauCeti.SplitK0.simpleBasis C S)) ∈
+          Algebra.adjoin ℤ ({ξ} : Set k) := by
+  sorry
+
+end TauCetiRoadmap.BraidedFusionAndModularData.CategoricalCharacters
 
 /-! ## General-field acceptance interfaces for README §3.3
 

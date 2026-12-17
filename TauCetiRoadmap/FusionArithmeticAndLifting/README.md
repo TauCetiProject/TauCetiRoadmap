@@ -47,7 +47,8 @@ For a nilpotent fusion category C over algebraically closed characteristic-zero 
 
 For every simple X prove FPdim(C_ad)/FPdim(X)²∈ℤ₊ by the actual universal-component application. Specify “divides” through this positive integer ratio; do not use an integer-divisibility predicate on an untyped real FP dimension. Derive integer squared simple dimensions from the finite grading tower and algebraic integrality. For C=Rep(G) with G finite nilpotent identify C_ad=Rep(G/Z(G)) and recover χ(1)²∣[G:Z(G)], with the actual group representation and Grothendieck comparisons. Include Vec and the class-one pointed cases. No braided structure or fibre functor is an input to the general categorical theorem.
 
-Source: [GN] Theorem `inductive step`, Corollary `nilpotent divisibility` and the following group-representation remark, arXiv:math/0610726v1 §5; EGNO §4.14 supplies the nilpotence convention.
+Source: [GN] Theorem 5.2, Corollary 5.3 and Remark 5.4(1), arXiv:math/0610726v1, printed pp. 12–13; EGNO §4.14 supplies the nilpotence convention.
+
 *Needs:* §0.1; BasedRingsAndFusionGradings §§0.2, 1.2, 2.1, 3.1–3.2, 3.5–3.6; FiniteTensorAndExactModuleCategories §§1.1–1.2, 2.1; Mathlib representation kernels, group centres and positive integer divisibility.
 
 **Checks.** Ising has adjoint dimension two and ratios 2,2,1. For the dihedral group of order eight, its centre has order two and irreducible dimensions 1,1,1,1,2; the last squared degree is four, equal to the centre index. These are dimension controls, not categorification or nilpotence proofs.
@@ -169,7 +170,7 @@ This roadmap owns characteristic-zero arithmetic/closure and the stated recognit
 
 ### From BasedRingsAndFusionGradings
 
-§§0.2, 1.2, 2.1, 3.1–3.3 and 4.1–4.2 supply positive characters, normalized module rays, faithful/universal/square-class gradings and character theory. Here the abstract dimension results are applied only with the specified categorification and field descent.
+§§0.2, 1.2, 2.1, 3.1–3.3, 3.5–3.6 and 4.1–4.2 supply positive characters, normalized module rays, faithful/universal/square-class gradings, nilpotent based-module square ratios and character theory. Here the abstract dimension results are applied only with the specified categorification and field descent.
 
 ### From TensorMoritaAndCentres, TensorGroupActionsAndEquivariantization and FusionExtensionsAndBrauerPicard
 
