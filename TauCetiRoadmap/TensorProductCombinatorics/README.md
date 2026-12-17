@@ -774,7 +774,13 @@ threshold, not a limit of all fibres simultaneously. For GLₙ with n ≥ 2
 state the type-A root model here: the root pairing of type `A (n−1)` on the
 sum-zero hyperplane of ℚⁿ with the dot pairing, roots and coroots `e_i − e_j`
 for i ≠ j, and base the simple roots `e_k − e_(k+1)`; its Weyl group is Sₙ
-by RootSystems §3.2. Using ClassicalGroups Layer 3's weight dictionary, map
+by RootSystems §3.2. It is `TauCeti.SplitTorus.coordinateRootDatum (Fin n)`
+(roots and coroots `e_i − e_j` on ℤⁿ and its dual, with the dot pairing)
+base-changed to ℚ and restricted on both sides to the sum-zero hyperplane,
+which its roots and its coroots span; the pinned rational system of type
+`A (n−1)`, whose Weyl group `TauCeti.DynkinType.typeARationalWeylGroupEquiv`
+identifies with Sₙ, is the same type in the coordinates of the fundamental
+weights and the simple coroots. Using ClassicalGroups Layer 3's weight dictionary, map
 ζ ∈ ℤⁿ with sum 0 into that root model by
 `ζ = Σ_(k<n) (Σ_(i≤k) ζ_i)(e_k − e_(k+1))`; prove injectivity, positive-root
 indexing `(i,j) ↦ e_i − e_j` and base/pairing compatibility. Compare this map with native
@@ -787,7 +793,9 @@ ClassicalGroups Layers 3–4; ReductiveGroups Layer 6;
 RootSystems §3.2; Tau Ceti `TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator`,
 `TauCeti.formalCharacter_coeff_eq_kostantMultiplicity`,
 `TauCeti.kostantPartition`, `TauCeti.kostantMultiplicity`,
-`TauCeti.rationalWeylFDRep`, `TauCeti.simple_rationalWeylFDRep`.
+`TauCeti.rationalWeylFDRep`, `TauCeti.simple_rationalWeylFDRep`,
+`TauCeti.SplitTorus.coordinateRootDatum`,
+`TauCeti.DynkinType.typeARationalWeylGroupEquiv`.
 
 - For polynomial dominant weights λ, μ of
   GLₙ, `s_λ s_μ = Σᶠ_γ hiveCount(λ,μ,γ*) s_γ` in n variables, the sum over all
@@ -2531,6 +2539,14 @@ the README carries every target, API and Check.
   `TauCeti.kostantMultiplicity` (`KostantPartition/Multiplicity.lean`) and
   `TauCeti.posRoots` (`RootSystem/Positive.lean`): the generic Kostant
   partition function of a `RootPairing` with a base.
+- `TauCeti.SplitTorus.coordinateRootDatum`
+  (`TauCeti/Algebra/AlgebraicGroup/SplitTorus/RootDatum/Basic.lean`): the
+  reduced root datum of all `e_i − e_j` on ℤⁿ and its dual with the dot
+  pairing, from which §2.3's sum-zero model is cut out over ℚ; and
+  `TauCeti.DynkinType.typeARationalWeylGroupEquiv`
+  (`TauCeti/LinearAlgebra/RootSystem/Weyl/TypeA/Basic.lean`): the Weyl group
+  of the pinned rational system of type `A r` (r ≥ 1) is the symmetric group
+  on r + 1 letters.
 - `TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator`
   (`TauCeti/Algebra/Lie/HighestWeight/Weyl/Character.lean`),
   `TauCeti.weylNumerator` (`LinearAlgebra/RootSystem/Weyl/Numerator.lean`) and
