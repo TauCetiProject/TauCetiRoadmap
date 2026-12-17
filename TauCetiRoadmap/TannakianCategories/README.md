@@ -755,6 +755,127 @@ roadmap's.)
 Layers 1–3; Mathlib (formal smoothness, dual numbers); SchemeAndStackFoundations §§1.15, 2.3;
 MotivesAndAlgebraicCycles §6.8.
 
+## Layer 6: elementary rational and proalgebraic representation comparisons
+
+### 6.1 Rational actions and native comodules, with both size conventions
+
+For a field `k` and a commutative coordinate Hopf algebra `H`, put
+`G_H(A) = Hom_k-alg(H,A)` with its convolution group for every commutative
+`k`-algebra `A`. Construct the category of rational representations on
+arbitrary `k`-vector spaces: an object has a vector space `V`, an
+`A`-linear action of `G_H(A)` on `V_A = V⊗_k A` for every `A`, and
+compatibility with every algebra map `A→B`. Morphisms are linear maps
+whose scalar extensions intertwine all these actions. Specify the group
+action and base-change diagrams as actual equations, not empty predicates.
+Actions on `G_H(k)` alone are not this data.
+
+Construct the k-linear equivalence with native **right** `H`-comodules.
+A coaction `δ(v)=Σv₀⊗v₁` gives
+`ρ_A(g)(v⊗a)=Σv₀⊗g(v₁)a`. Conversely evaluate at the universal point
+`id_H∈G_H(H)` on `v⊗1` to recover `δ`. Prove the counit,
+coassociativity, inverse-action, naturality and mutually inverse
+comparisons by the universal points over `H` and `H⊗H`. Include Hom
+formulas, scalar-extension functors and their identity/composition
+comparisons. No finite-dimensionality of `H` or finite-type assumption
+on `G_H` is needed.
+
+Build the all-comodule monoidal category on the native carrier and its
+diagonal tensor: `δ(v⊗w)=Σ(v₀⊗w₀)⊗v₁w₁`. The unit is `k` with
+coaction `a↦a⊗1`. Reuse the existing tensor/coaction and finite-comodule
+coherence APIs, supplying the all-object bundled instances and forgetful
+comparisons when needed. Prove that the dictionary is strong symmetric
+monoidal, with its actual tensorator/unit and associator formulas. It is
+commutativity of the coordinate algebra, not cocommutativity of its
+coproduct or commutativity of the group, that makes the usual flip a
+comodule braiding. The all-object category is abelian with exact
+forgetful functor as in the native comodule library; it is not declared
+rigid or finite.
+
+Restrict the dictionary to finite-dimensional `V`, using native
+`TauCeti.FGComoduleCat k H`. Preserve its existing abelian, linear,
+symmetric monoidal and finite-projective dual structures from §1.1,
+and compare its underlying modules with `FGModuleCat k`. On the
+dual representation use `g` acting by the transpose of `ρ(g⁻¹)`;
+give the evaluation/coevaluation comparison. The forgetful functor to
+finite-dimensional vectors is faithful and exact. Record both the
+all/finite inclusion and the filtered-union comparison of §1.1.
+These are the all/finite rational affine-group examples of EGNO 2.3.5;
+they are not obtained by replacing `G` with the abstract group `G(k)`.
+
+For `G_m`, compare with the integer-weight description in the Check of
+§1.1. For `G_a` in characteristic zero, prove that a finite-dimensional
+rational representation is `exp(tN)` for a nilpotent `N`; arbitrary
+endomorphisms give representations of its one-dimensional Lie algebra,
+but do not all integrate to rational `G_a` representations. Establish the
+tensor generator `N⊗id+id⊗N` and unit generator `0` in this comparison.
+
+*Needs:* §1.1; Tau Ceti `ComoduleCat`, `FGComoduleCat`, the right-comodule
+tensor and finite monoidal APIs, scalar extension and
+`HopfAlgebra.pointsFunctor`; Mathlib `FGModuleCat`, module tensor,
+linear maps, polynomial identities and finite-dimensional duals.
+
+Checks: for `N²=0`, `ρ(t)=id+tN` and
+`ρ(s)ρ(t)=ρ(s+t)`. Over `ℚ(i)`, the abstract additive-group action
+`ρ(z)=[[1,conj(z)],[0,1]]` is not rational over `ℚ(i)`: a regular
+additive polynomial in characteristic zero is `ct`, whereas its values
+at `1` and `i` would require both `c=1` and `ci=−i`. Prove the
+additive-polynomial assertion used by this negative comparison. The
+trivial coordinate Hopf algebra gives all vector spaces in the all-size
+category and finite-dimensional vector spaces in the finite-size category.
+
+### 6.2 Inverse affine groups, finite-stage descent and jet groups
+
+For a small directed preorder and compatible coordinate Hopf maps
+`H_i→H_j` for `i≤j`, construct their filtered colimit `H` as a
+commutative Hopf algebra. Start with the native commutative-algebra
+colimit and construct the coalgebra, counit and antipode maps using
+the tensor/filtered-colimit comparisons and their equations. Prove
+`G_H(A)≅lim_i G_{H_i}(A)` naturally as groups for every `A`.
+Finite-type stages define the proalgebraic example; finite type of an
+algebra is not finite dimension as a vector space.
+
+Every finite-dimensional rational representation of `G_H` descends to
+some stage, and every intertwiner descends after enlarging to a common
+stage. Give the coefficient-matrix construction, all comodule equations,
+and the eventual-equality criterion for choices. Build the comparison
+category with objects `(i,V_i)` and Hom represented at common upper
+stages modulo eventual equality; define identity, composition, tensor
+and unit and prove their independence/coherence. Its functor to finite
+`H`-comodules is a k-linear strong monoidal equivalence. Use native
+corestriction on comodules for the transition functors. Prove that
+injective coordinate transitions give fully faithful transition
+functors, retaining that hypothesis. General transitions are not
+assumed injective or fully faithful. Arbitrary-dimensional rational
+representations need not descend to one stage; compare them instead
+with the filtered union of their finite-dimensional subcomodules.
+
+For a finite-type affine group `G`, construct the jet group functor
+`J_nG(A)=G(A[t]/(t^(n+1)))`. Give a finite-presentation coordinate
+model: introduce coefficient variables for every algebra generator and
+impose the coefficients, through degree `n`, of its defining relations.
+Prove independence of the presentation, the represented group structure
+and truncation maps. Identify the inverse limit with `A↦G(A[[t]])`
+via compatibility of algebra maps into the truncated power-series rings,
+and apply the representation comparison above. When using surjectivity
+of jet truncation on `A`-points, assume and prove it from formal
+smoothness of the coordinate algebra; do not impose it on arbitrary
+affine groups. Include the constant-jet inclusion and evaluation at
+`t=0`, with their actual action/pullback comparisons.
+
+*Needs:* §6.1; §1.1; Tau Ceti finite-comodule corestriction;
+Mathlib commutative-algebra filtered colimits,
+tensor/colimit comparisons, multivariate polynomial quotients, finite
+presentation, power series and `Algebra.FormallySmooth`.
+
+Checks: for `α₂` over `F₂`, `t∈α₂(F₂[t]/t²)` has no lift to
+`α₂(F₂[t]/t³)`: every `t+a t²` squares to the nonzero `t²`.
+In coefficient coordinates the transition from order 1 to order 2
+kills the nonzero square of the degree-one coefficient, so it need not
+be injective. In contrast, a finite-dimensional comodule over the
+colimit uses finitely many coefficients and equations and therefore
+descends after a sufficiently large stage. Keep this eventual-stage
+claim separate from surjectivity of group points at any fixed stage.
+
 ## Scope and ownership
 
 This roadmap owns: fiber functors on tensor categories over commutative `k`-algebras and over
@@ -773,7 +894,11 @@ category, scalar extension, faithfully flat descent of representation categories
 theorem on tensor categories of moderate growth, Deligne's dimension criterion as its corollary, and
 the Coulembier–Etingof–Ostrik theorems in characteristic `p` (Layer 4); tensor derivations and Lie
 algebras of fundamental groups and groupoids, first-order lifts of fiber functors and first-order
-deformations of the group (Layer 5).
+deformations of the group (Layer 5); the elementary all/finite rational
+representation dictionary, inverse-coordinate-Hopf comparison,
+finite-stage descent and formal-power-series jet-group examples (Layer 6).
+Layer 6 consumes the known-group comodule floor, without making earlier
+reconstruction/descent/deformation targets wait for these examples.
 
 It does not own:
 
@@ -820,6 +945,20 @@ It does not own:
 `DualNumber`, `TrivSqZeroExt.fstHom`, `Derivation`, `Algebra.FormallySmooth`, `Algebra.Smooth`.
 
 ### From Tau Ceti
+
+For Layer 6, reuse the native `TauCeti.ComoduleCat` carrier and its
+abelian/exact-forgetful structure
+(`TauCeti/Algebra/Coalgebra/Comodule/Abelian.lean`), together with the
+existing right-comodule tensor operations. Supply any missing all-object
+bundled monoidal coherence rather than assuming a finite-comodule
+instance applies to arbitrary objects. The transition functor is
+`TauCeti.FGComoduleCat.corestrict` along the underlying coalgebra map
+(`TauCeti/Algebra/Coalgebra/Comodule/Finite/Corestrict/Basic.lean`), with
+its existing object/coaction and map formulas. Compare rational actions
+with `HopfAlgebra.pointsFunctor`; its Tannaka comparison in
+`TauCeti/Algebra/AlgebraicGroup/Representation/Tannaka/GroupFunctor.lean`
+does not itself supply the all-object rational-action dictionary or
+finite-stage descent theorem.
 
 `CategoryTheory.Functor.mapExactPairing`, `CategoryTheory.Functor.mapExactPairing_evaluation`,
 `CategoryTheory.Functor.mapExactPairing_coevaluation` and `CategoryTheory.Functor.mapRightDualIso`
@@ -911,3 +1050,7 @@ is the Verlinde category `Ver_p`; used in §4.4.
 - A. Bruguières, *Théorie tannakienne non commutative*, Comm. Algebra 22 (1994), 5817–5860.
 - Phùng Hồ Hải, *Tannaka–Krein duality for Hopf algebroids*, Israel J. Math. 167 (2008), 193–225,
   arXiv:math/0206113. §§1.1–1.2, 1.6–1.8; Theorems 2.1.2, 2.2.4, 2.2.6 and Corollary 2.2.5.
+- [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*,
+  AMS, 2015, Example 2.3.5: all/finite algebraic representations and
+  the proalgebraic formal-power-series example. Layer 6 gives explicit
+  coordinate/comodule comparisons and their finite-stage hypotheses.

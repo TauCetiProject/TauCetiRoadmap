@@ -168,4 +168,15 @@ theorem tannakian_iff_dim_nat [CharZero k]
 
 end TensorCategory
 
+/-- README 6.1: all rational representations use the native right-comodule
+carrier of the commutative coordinate Hopf algebra. The universal-point
+action dictionary is a target; actions on k-points alone are insufficient. -/
+abbrev RationalRep (k H : Type u) [Field k] [CommRing H] [HopfAlgebra k H] :=
+  TauCeti.ComoduleCat.{u, u, u} k H
+
+/-- README 6.1: the finite-dimensional restriction, not a finite-dimensional
+condition on the coordinate algebra. All native Hom and tensor data remain. -/
+abbrev FiniteRationalRep (k H : Type u) [Field k] [CommRing H] [HopfAlgebra k H] :=
+  TauCeti.FGComoduleCat.{u, u, u} k H
+
 end TauCetiRoadmap.TannakianCategories
