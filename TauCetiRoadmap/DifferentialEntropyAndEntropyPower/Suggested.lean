@@ -10,20 +10,21 @@ import TauCeti.Probability.Moments.Covariance
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
 headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
 one definition they need that the pinned Tau Ceti lacks, the entropy power, which has a real body.
-Every headline theorem of the README is statable at the pins and is stated here: the affine change
-of variables (1.2), the divergence from a Gaussian and the Gaussian maximum entropy (1.3), the
-monotonicity under convolution (1.4), de Bruijn's identity (2.2), the two ends of the heat flow
-(2.3), the weighted and the reciprocal forms of Stam's inequality for smoothed laws (3.2, 3.3),
-Lieb's form (4.1) and the entropy power inequality (4.2). The lemmas recorded in 2.1 and 3.1 of
-the README, its API lists and its Checks are not restated.
+Every headline theorem of the README is statable at the pins. The affine change of variables (1.2)
+is proved in the pinned Tau Ceti as `TauCeti.differentialEntropy_map_affine` and is not restated.
+The others are stated here: the divergence from a Gaussian and the Gaussian maximum entropy (1.3),
+the monotonicity under convolution (1.4), de Bruijn's identity (2.2), the two ends of the heat
+flow (2.3), the weighted and the reciprocal forms of Stam's inequality for smoothed laws (3.2,
+3.3), Lieb's form (4.1) and the entropy power inequality (4.2). The lemmas recorded in 2.1 and 3.1
+of the README, its API lists and its Checks are not restated.
 
 Laws are probability measures on `EuclideanSpace ℝ (Fin d)`. The differential entropy is Tau
 Ceti's `TauCeti.differentialEntropy`, the negative of its signed Boltzmann entropy against Lebesgue
 measure, an extended real that is `⊥` for a law without a density. The law of `X + √t Z` is
-`μ ∗ multivariateGaussian 0 (t • 1)`, whose density is `smoothedDensity μ 1 √t`, Tau Ceti's
-`TauCeti.Probability.smoothedDensity` (the definition of DenoisingDiffusion 3.1). The Fisher
-information `∫⁻ ‖∇p‖² / p` of a density is Tau Ceti's `TauCeti.locationFisherInformation`, which
-the README writes `fisherInformation`.
+`μ ∗ multivariateGaussian 0 (t • 1)`, whose density for `t > 0` is `smoothedDensity μ 1 √t`,
+with Tau Ceti's `TauCeti.Probability.smoothedDensity` (the definition of DenoisingDiffusion 3.1).
+The Fisher information `∫⁻ ‖∇p‖² / p` of a density is Tau Ceti's
+`TauCeti.locationFisherInformation`, which the README writes `fisherInformation`.
 -/
 
 noncomputable section
@@ -44,14 +45,10 @@ local notation "E" => EuclideanSpace ℝ (Fin d)
 `TauCeti.differentialEntropy`, the negative of its signed Boltzmann entropy against `volume`; it
 is `⊥` when `μ` has no density. -/
 
-/-- 1.2 Affine change of variables: for every law `μ`, every invertible linear map `A` and every
-`b`, the image of `μ` under `x ↦ A x + b` has differential entropy `h(μ) + log |det A|`, in `EReal`
-(infinite values included). -/
-theorem differentialEntropy_map_affine (μ : Measure E) [IsProbabilityMeasure μ] (A : E ≃L[ℝ] E)
-    (b : E) :
-    differentialEntropy (μ.map fun x ↦ A x + b) =
-      differentialEntropy μ + ((Real.log |LinearMap.det (A : E →ₗ[ℝ] E)| : ℝ) : EReal) :=
-  sorry
+/- 1.2 The affine change of variables, by which the image of a law `μ` under `x ↦ A x + b` has
+differential entropy `h(μ) + log |det A|` in `EReal`, is Tau Ceti's
+`TauCeti.differentialEntropy_map_affine` (stated for the map `x ↦ c + A x` and a finite measure,
+with the shift `μ(E) log |det A|`). -/
 
 /-- 1.3 The divergence of a law with a finite second moment from an arbitrary nondegenerate
 Gaussian law, in `EReal`. -/
@@ -86,10 +83,11 @@ theorem differentialEntropy_le_conv (μ ν : Measure E) [IsProbabilityMeasure μ
 
 /-! ## Layer 2: Fisher information and the heat flow -/
 
-/- 2.1 The density `smoothedDensity μ₀ c s` of `c • X + s • Z`, for `X ~ μ₀` and an independent
-standard Gaussian `Z`, is Tau Ceti's `TauCeti.Probability.smoothedDensity`; the Fisher information
-`∫⁻ ‖∇p‖² / p` of a density, in `[0, ∞]`, is Tau Ceti's `TauCeti.locationFisherInformation`. It is
-meant for positive differentiable densities and is applied here to smoothed densities only. -/
+/- 2.1 For `s ≠ 0`, the density `smoothedDensity μ₀ c s` of `c • X + s • Z`, for `X ~ μ₀` and an
+independent standard Gaussian `Z`, is Tau Ceti's `TauCeti.Probability.smoothedDensity`; the Fisher
+information `∫⁻ ‖∇p‖² / p` of a density, in `[0, ∞]`, is Tau Ceti's
+`TauCeti.locationFisherInformation`. It is meant for positive differentiable densities and is
+applied here to smoothed densities only. -/
 
 /-- 2.2 De Bruijn's identity: for a law with a finite second moment and `t > 0`, the entropy of
 `X + √u Z` has derivative half the Fisher information of `X + √t Z` at `u = t`. -/

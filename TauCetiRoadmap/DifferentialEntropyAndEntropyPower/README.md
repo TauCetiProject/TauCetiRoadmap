@@ -109,7 +109,8 @@ Definition 2.6 and (2.16), p. 27; Rioul, (1), p. 4, with the extension by `−�
 **Checks.**
 - The uniform law on `[0, 2]` (`d = 1`) has `h = log 2`; Tau Ceti's entropy of that law is
   `−log 2`, as OptimalTransport 11.2 computes. A definition without the minus sign gives `−log 2`.
-- A Dirac mass has `h = −∞`, and so does the law `(δ₋₁ + δ₁)/2`; both have entropy power `0`.
+- For `d ≥ 1` a Dirac mass has `h = −∞`, and so does the law `(δ₋₁ + δ₁)/2` on the line; both
+  have entropy power `0`.
 - For `d = 0`, `E` is a point, `volume` is the Dirac mass there, the only law is `volume`, and
   `h = 0`.
 
@@ -124,12 +125,11 @@ OptimalTransport 11.2.
 
 ### 1.2 Affine changes of variables
 
-Prove `differentialEntropy_map_affine`: for every law `μ`, every invertible linear map `A` of `E`
-and every `b : E`, the image of `μ` under `x ↦ A x + b` has differential entropy
-`h(μ) + log |det A|`, in `EReal` (so `±∞` are kept). In particular `h` is translation invariant,
-and the image under `x ↦ a • x`, `a ≠ 0`, has entropy `h(μ) + d log |a|` (Polyanskiy–Wu,
-Theorem 2.7 (b), p. 27, stated there for finite entropies; Rioul, (5), p. 6). For `d ≥ 1` the
-entropy power of the image under `x ↦ a • x` is `a² N(μ)`.
+For every law `μ`, every invertible linear map `A` of `E` and every `b : E`, the image of `μ`
+under `x ↦ A x + b` has differential entropy `h(μ) + log |det A|`, in `EReal` (so `±∞` are kept).
+In particular `h` is translation invariant, and the image under `x ↦ a • x`, `a ≠ 0`, has entropy
+`h(μ) + d log |a|` (Polyanskiy–Wu, Theorem 2.7 (b), p. 27, stated there for finite entropies;
+Rioul, (5), p. 6). For `d ≥ 1` the entropy power of the image under `x ↦ a • x` is `a² N(μ)`.
 
 Route: the image of `volume.withDensity p` is `volume.withDensity (|det A|⁻¹ p ∘ A⁻¹(· − b))`, by
 Tau Ceti's `MeasureTheory.Measure.map_affine_withDensity`; after the substitution the positive and
@@ -141,14 +141,18 @@ of Tau Ceti's `TauCeti.internalEnergy_map_gradient` with `U(r) = r log r`; the g
 `A` and the laws without density are the target here. (Proved here.)
 
 **Checks.**
-- The Laplace law `e^(−|x|)/2` has `h = 1 + log 2 = 1.6931`; its image under `x ↦ 2x` has
-  `h = 2.3863` and under `x ↦ −2x` the same value, matching `1.6931 + log 2`; a rule with
-  `log a` in place of `log |a|` has no real value at `a = −2`.
-- `d = 2`, `A = diag(2, 3)`: the standard Gaussian has `h = log(2πe) = 2.8379` and its image
-  `N(0, diag(4, 9))` has `h = 2.8379 + log 6 = 4.6297`.
+- The Laplace law `e^(−|x|)/2` on the line has `h = 1 + log 2 = 1.6931`; its image under
+  `x ↦ 2x` has `h = 1.6931 + log 2 = 2.3863`.
+- `d = 2`, `A = 2 • 1`, both coordinates doubled: the standard Gaussian has
+  `h = log(2πe) = 2.8379` and its image `N(0, 4 • 1)` has `h = 2.8379 + log 4 = 4.2242`. A rule
+  adding `log |a|` in place of `log |det A| = d log |a|` would give `3.5310`.
+- `d = 2`, `A = diag(2, 3)`: the image `N(0, diag(4, 9))` of the standard Gaussian has
+  `h = 2.8379 + log 6 = 4.6296`.
 
 *Needs:* 1.1; Tau Ceti `MeasureTheory.Measure.map_affine_withDensity`; Mathlib
 `MeasureTheory.Measure.withDensity`.
+
+*In Tau Ceti:* `TauCeti.differentialEntropy_map_affine`, `TauCeti.differentialEntropy_map_smul`.
 
 ### 1.3 Comparison with a Gaussian and the Gaussian maximum
 
@@ -269,12 +273,15 @@ integral.
   on `[0, 1]` the junk value on its density is `0` (Conventions), while at `t = 2` the smoothed
   law has Fisher information `0.4800`.
 
-*Needs:* DenoisingDiffusion 3.1 (`smoothedDensity`, `hasLaw_smoothedDensity`, `noisyScore`) and
-3.3 (`memLp_noisyScore`); Tau Ceti
+*Needs:* DenoisingDiffusion §§3.1, 3.3; Tau Ceti
 `TauCeti.Probability.multivariateGaussian_conv_multivariateGaussian`; Mathlib `gradient`,
 `ProbabilityTheory.IndepFun.map_add_eq_map_conv_map`.
 
-*In Tau Ceti:* `TauCeti.Probability.smoothedDensity`, `TauCeti.locationFisherInformation`.
+*In Tau Ceti:* `TauCeti.Probability.smoothedDensity`, `TauCeti.locationFisherInformation`,
+`TauCeti.locationFisherInformation_smoothedDensity_eq_lintegral_conv`,
+`TauCeti.locationFisherInformation_smoothedDensity_multivariateGaussian`,
+`TauCeti.locationFisherInformation_smoothedDensity_dirac`,
+`TauCeti.locationFisherInformation_smoothedDensity_map_smul`.
 
 ### 2.2 De Bruijn's identity
 
@@ -350,7 +357,7 @@ and by 1.3 applied to `μ ∗ N(0, t • 1)`, whose covariance is `Σ + t • 1`
 
 ### Examples
 
-The two-point law `(δ₋₁ + δ₁)/2` on the line, whose smoothed density is
+The two-point law `(δ₋₁ + δ₁)/2` on the line, whose smoothed density at time `t > 0` is
 `(φ_t(y − 1) + φ_t(y + 1))/2` and whose entropy along the heat flow rises from `−∞`; Gaussian
 laws, for which `h_t = (1/2) log((2πe)^d det(S + t • 1))` and the derivative
 `(1/2) trace (S + t • 1)⁻¹` is half the Fisher information.
@@ -416,12 +423,15 @@ have mean `0` (`∫ ∇p = 0`, a consequence of the bounds of 2.1) and `Y₁`, `
 
 ### 3.3 Stam's inequality
 
-Prove `inv_fisherInformation_add_le`: `(fisherInformation p)⁻¹ + (fisherInformation q)⁻¹ ≤
-(fisherInformation r)⁻¹` in `[0, ∞]` (Rioul, Proposition 3, (17a), p. 8, attributed there to
-Stam).
+Prove `inv_fisherInformation_add_le`:
+`(fisherInformation p)⁻¹ + (fisherInformation q)⁻¹ ≤ (fisherInformation r)⁻¹` in `[0, ∞]` (Rioul,
+Proposition 3, (17a), p. 8; the weighted form (17c) is credited there to Stam and its equivalence
+with (17a) to de Bruijn).
 
-Route: the Fisher informations are finite by 2.1, and positive for `d ≥ 1`, since a positive
-integrable function on `E` has a nonzero gradient somewhere on a set of positive measure. Take
+Route: the Fisher informations are finite by 2.1. They are positive for `d ≥ 1`: `p` is a positive
+smooth density (2.1), so `‖∇p‖²/p` is continuous, and if `fisherInformation p = 0` it vanishes
+almost everywhere, hence everywhere; then `∇p = 0` on `E`, `p` is a positive constant, and it is
+not integrable, since `E` has infinite volume when `d ≥ 1`. The same holds for `q`. Take
 `λ = J(q)/(J(p) + J(q))` in 3.2. For `d = 0` every Fisher information is `0` and both sides are
 `∞`. (Proved here.)
 
@@ -532,7 +542,8 @@ second moment follows; the image of a density under an affine map, and the affin
 entropy for absolutely continuous laws and maps that are gradients of convex quadratics (Tau
 Ceti, used in 1.2); the lower semicontinuity of the divergence (Tau Ceti); the Gaussian laws,
 their convolution and density (Mathlib and Tau Ceti). OptimalTransport 11.2 states that a finite
-second moment makes the negative part of `p log p` integrable (1.1).
+second moment makes the negative part of `p log p` integrable (1.1). The pinned Tau Ceti proves the
+affine change of variables 1.2 and the three facts recorded in 2.1 (their *In Tau Ceti:* lines).
 
 Stated by other roadmaps and consumed:
 
@@ -551,10 +562,17 @@ Stated by other roadmaps and consumed:
   between the Fisher information of `X + √t Z` and the minimum mean-square error of estimating
   `X` (Rioul, Proposition 6, p. 11) is not treated here.
 - MathematicalStatisticsFoundations 4.3 owns the Fisher information `∫ (∂_θ log f_θ)² dP_θ` of a
-  real-parameter family and the information inequality. For the location family
-  `f_θ(x) = p(x − θ)` on the line with `p` positive and differentiable, that parametric Fisher
-  information at `θ = 0` is `fisherInformation p`, and the information inequality with `W(x) = x`
-  gives the Cramér–Rao bound `J ≥ 1/Var`; neither is restated here.
+  real-parameter family, a real Bochner integral, and the information inequality. Take the location
+  family `f_θ(x) = p(x − θ)` on the line, `P_θ` the law with density `f_θ`, for a positive
+  differentiable probability density `p` whose score `p′/p` is square integrable against `p(x) dx`.
+  Then that parametric Fisher information at `θ = 0` is the real value of `fisherInformation p`,
+  which is finite. Without the square integrability the two differ: for `p` proportional to `q²`
+  with `q(x) = (2 + sin(x³))/(1 + x²)`, a smooth positive density with a finite second moment,
+  `fisherInformation p = ∞` because `q′(x) = 3 cos(x³) + O(x⁻²)`, while the parametric value is the
+  junk value `0` of the integral of a nonintegrable function. The information inequality with
+  `W(x) = x` gives the Cramér–Rao bound `J ≥ 1/Var` under the hypotheses of 4.3: a finite second
+  moment of `p`, the differentiation of `θ ↦ ∫ f_θ` and of `θ ↦ ∫ x f_θ(x) dx` under the integral
+  sign at `θ`, and a positive parametric Fisher information. Neither is restated here.
 - OptimalTransport 11.2 and 11.7 to 11.9 own the Boltzmann entropy as a functional on Wasserstein
   space and the heat and Fokker–Planck flows as its gradient flows; this roadmap uses the explicit
   Gaussian convolution only.
@@ -644,9 +662,9 @@ dependencies of Tau Ceti, so the statements here remain the targets for the libr
   their convolution (`InfoTheory.Bridge.de_bruijn_identity`,
   `InfoTheory.Bridge.stam_inequality_awgn`, `InfoTheory.Bridge.entropyPower_add_ge`,
   `lean/InfoTheory/Bridge/EntropyPower.lean`).
-- *Not found in these libraries, nor in a search of other public Lean repositories.* Stam's
-  inequality and its weighted form for smoothed laws in dimension `d ≥ 2` (3.2, 3.3), and the
-  small-time limit of 2.3 in dimension `d ≥ 2`.
+- *Not in these libraries in December 2026.*
+  Stam's inequality and its weighted form for smoothed laws in dimension `d ≥ 2` (3.2, 3.3), and
+  the small-time limit of 2.3 in dimension `d ≥ 2`.
 
 ## Exact supplier contracts
 
@@ -692,8 +710,21 @@ dependencies of Tau Ceti, so the statements here remain the targets for the libr
   `TauCeti.boltzmannEntropy_ne_bot_of_integrable_exp` (under the same hypotheses, `Ent_m(μ) ≠ ⊥`).
 - `TauCeti/InformationTheory/DifferentialEntropy/Basic.lean`: `TauCeti.differentialEntropy μ`,
   defined as `−TauCeti.boltzmannEntropy volume μ`; the differential entropy of 1.1.
+  `TauCeti.differentialEntropy_map_affine`: for a finite measure `μ`, an invertible continuous
+  linear `A` and `c`, the image of `μ` under `x ↦ c + A x` has differential entropy
+  `h(μ) + μ(E) log |det A|`, infinite values included; and `TauCeti.differentialEntropy_map_smul`,
+  for `a ≠ 0` the shift `μ(E) d log |a|` under `x ↦ a • x`. For a law `μ(E) = 1`: this is 1.2.
 - `TauCeti/InformationTheory/FisherInformation/Basic.lean`: `TauCeti.locationFisherInformation p`,
   defined as `∫⁻ y, ENNReal.ofReal (‖∇p y‖²/p y)`; the Fisher information of 2.1.
+- `TauCeti/InformationTheory/FisherInformation/SmoothedDensity.lean`, for `s ≠ 0`, the three facts
+  of 2.1: `TauCeti.locationFisherInformation_smoothedDensity_eq_lintegral_conv` (for a finite
+  `μ₀`, the Fisher information of `smoothedDensity μ₀ 1 s` is the second moment of
+  `noisyScore μ₀ 1 s` under `μ₀ ∗ N(0, s² • 1)`);
+  `TauCeti.locationFisherInformation_smoothedDensity_multivariateGaussian` (for `S` positive
+  semidefinite, the value `trace (S + s² • 1)⁻¹` at `μ₀ = N(m, S)`) and
+  `TauCeti.locationFisherInformation_smoothedDensity_dirac` (the value `d/s²` at a point mass);
+  `TauCeti.locationFisherInformation_smoothedDensity_map_smul` (for `a ≠ 0`, the image of `μ₀`
+  under `x ↦ a • x` smoothed at level `a s` has `a⁻²` times the Fisher information).
 - `TauCeti/Probability/DenoisingDiffusion/SmoothedDensity.lean`:
   `TauCeti.Probability.smoothedDensity μ₀ c s y = ∫ φ_{s²}(y − c • x) dμ₀(x)`, the definition of
   DenoisingDiffusion 3.1.
@@ -721,7 +752,7 @@ dependencies of Tau Ceti, so the statements here remain the targets for the libr
   covariances `cov[x ↦ x i, x ↦ x j; μ]` of the coordinates of a measure on
   `EuclideanSpace ℝ ι`, used in 1.3; and `TauCeti.posSemidef_covMatrix` (for a finite measure
   with `MemLp id 2 μ`, the covariance matrix is positive semidefinite), used in 2.3.
-- `TauCeti/Probability/Distributions/Gaussian/Sum.lean`:
+- `TauCeti/Probability/Distributions/Gaussian/Sum/Multivariate.lean`:
   `TauCeti.Probability.multivariateGaussian_conv_multivariateGaussian`, for positive semidefinite
   covariances, `N(m₁, S₁) ∗ N(m₂, S₂) = N(m₁ + m₂, S₁ + S₂)`.
 - `TauCeti/Analysis/PDE/HeatKernel/Derivatives.lean`:
