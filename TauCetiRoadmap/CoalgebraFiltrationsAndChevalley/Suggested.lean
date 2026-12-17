@@ -72,12 +72,14 @@ theorem primitive_eq_zero {k H : Type*} [Field k] [CharZero k] [Ring H]
 /-! ## Native skew-primitive calculus, README 1.0
 
 These are suggested forms, never an exhaustive checklist; README.md is
-definitive. The three new signatures reuse the native predicate and remain
-admitted targets, in addition to the original filtration/Chevalley goals.
+definitive. These signatures reuse the native predicate and record the
+antipode, translation-index and trivial-skew-primitive checks of README 1.0.
 -/
 
 universe u v
 
+/-- README 1.0; EGNO Exercise 5.5.7(ii): the antipode reverses the skew-primitive
+indices and conjugates by the inverse grouplikes. -/
 theorem skewPrimitive_antipode {k : Type u} [Field k] {H : Type v}
     [Ring H] [HopfAlgebra k H] (g h : Hˣ) (x : H)
     (hg : Coalgebra.comul (R := k) (g : H) = (g : H) ⊗ₜ[k] (g : H))
@@ -86,6 +88,8 @@ theorem skewPrimitive_antipode {k : Type u} [Field k] {H : Type v}
     HopfAlgebra.antipode k x = -(↑(g⁻¹) * x * ↑(h⁻¹)) := by
   sorry
 
+/-- README 1.0; EGNO Exercise 5.5.7(i): translation fixes the intended index order
+`(agb, ahb)`. The roadmap separately asks for the induced linear equivalence. -/
 theorem skewPrimitive_translate {k : Type u} [Field k] {H : Type v}
     [Ring H] [Bialgebra k H] (a b : Hˣ) (g h x : H)
     (ha : Coalgebra.comul (R := k) (a : H) = (a : H) ⊗ₜ[k] (a : H))
@@ -95,6 +99,8 @@ theorem skewPrimitive_translate {k : Type u} [Field k] {H : Type v}
       ((a : H) * h * (b : H)) ((a : H) * x * (b : H)) := by
   sorry
 
+/-- README 1.0; the difference of two grouplikes is the corresponding trivial
+skew-primitive element. -/
 theorem skewPrimitive_difference {k : Type u} [Field k] {H : Type v}
     [Ring H] [Bialgebra k H] (g h : Hˣ)
     (hg : Coalgebra.comul (R := k) (g : H) = (g : H) ⊗ₜ[k] (g : H))

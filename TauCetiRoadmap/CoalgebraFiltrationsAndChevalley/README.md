@@ -53,24 +53,32 @@ counit-zero clause is a consequence, not an additional book hypothesis.
 Reuse the native additive, scalar, negation and coalgebra-map lemmas.
 For a bialgebra prove g−h is (g,h)-skew primitive and identify the
 trivial subspace k(g−h), including g = h. For grouplike a,b prove
-axb is (agb,ahb)-skew primitive and construct the induced linear
-equivalence and trivial-subspace/quotient comparison, with inverse
+axb is (agb,ahb)-skew primitive. For invertible grouplikes a,b
+(in particular, all grouplikes in a Hopf algebra), construct the induced
+linear equivalence and trivial-subspace/quotient comparison, with inverse
 multiplication by a⁻¹,b⁻¹. Do not assume the grouplikes commute.
 
-For a Hopf algebra construct the unit associated with each grouplike,
-using Sg = g⁻¹. Prove Sx = −g⁻¹xh⁻¹ and that Sx is
+For a Hopf algebra use Mathlib's `GroupLike.toUnits` for the unit associated
+with each grouplike, together with the native antipode cancellation lemmas.
+Prove Sx = −g⁻¹xh⁻¹ and that Sx is
 (h⁻¹,g⁻¹)-skew primitive; when S is bijective give the inverse-antipode
 comparison as well. Prove functoriality under Hopf maps and scalar
 extension where the native tensor/base-change comparison applies.
-For g = h = 1 recover primitives, Sx = −x, and the existing native
-commutator Lie algebra. These are the calculus and quotient adapters
-used by the first-layer decomposition, not a replacement for it.
+For g = h = 1 recover primitives and use
+`Bialgebra.IsPrimitiveElem.antipode_eq_neg` for Sx = −x and
+`Bialgebra.IsPrimitiveElem.commutator` for the native commutator lemma;
+the primitive Lie algebra itself remains the target of §4.1. These are the
+calculus and quotient adapters used by the first-layer decomposition, not a
+replacement for it.
 
 Source: EGNO Definition 1.9.10 and Exercise 5.5.7.
 
 *Needs:* §0.2; Mathlib `Coalgebra.IsSkewPrimitiveElem`,
 `Coalgebra.isSkewPrimitiveElem_iff_comul_eq_tmul_add_tmul`,
-`Coalgebra.skewPrimitive`, Hopf antipode, units and tensor maps.
+`Coalgebra.skewPrimitive`, `GroupLike.toUnits`, `IsGroupLikeElem.isUnit`,
+`IsGroupLikeElem.antipode_mul_cancel`, `IsGroupLikeElem.mul_antipode_cancel`,
+`Bialgebra.IsPrimitiveElem.antipode_eq_neg`,
+`Bialgebra.IsPrimitiveElem.commutator`, and tensor maps.
 
 **Checks.** A multiple of g−h is trivial even when nonzero. In the
 Taft convention Δx = x⊗g + 1⊗x the indices are (1,g), so
