@@ -1620,14 +1620,14 @@ components (Check *cohenMacaulay_product_dimensions*). Serre's conditions are Ta
 `Module.SatisfiesSerreS n R M`
 (`TauCeti/RingTheory/SerreCondition/Basic.lean:87`; `depth M_p ≥ min(n, dim Supp M_p)` at every prime,
 compared in `WithBot ℕ∞`, so that `depth 0 = ⊤` and `dim ∅ = ⊥` make primes outside the support
-impose nothing; Definition 10.157.1 (031P)) and `Ring.SatisfiesSerreR n R` (`:199`; every prime of
+impose nothing; Definition 10.157.1 (031P)) and `Ring.SatisfiesSerreR n R` (`:214`; every prime of
 height `≤ n` lies in `TauCeti.Excellence.regularLocus R`, that is `R_p` is regular,
-`satisfiesSerreR_iff` `:205`), with `satisfiesSerreS_zero`
-(`:103`), `satisfiesSerreS_of_subsingleton` (`:108`), `SatisfiesSerreS.mono` (`:112`),
-`forall_satisfiesSerreS_iff_forall_isCohenMacaulay` (`:118`) and
-`Module.IsCohenMacaulay.satisfiesSerreS` (`:136`),
-`satisfiesSerreS_one_iff` (`:145`; for finite `M` over a Noetherian ring, `(S_1)` iff `Ass M` is the
-set of minimal primes of `Ann M`; Lemma 10.157.2 (031Q)), `satisfiesSerreS_self_iff` (`:166`),
+`satisfiesSerreR_iff` `:220`), with `satisfiesSerreS_zero`
+(`:104`), `satisfiesSerreS_of_subsingleton` (`:109`), `SatisfiesSerreS.mono` (`:114`),
+`forall_satisfiesSerreS_iff_forall_isCohenMacaulay` (`:120`) and
+`Module.IsCohenMacaulay.satisfiesSerreS` (`:138`),
+`satisfiesSerreS_one_iff` (`:146`; for finite `M` over a Noetherian ring, `(S_1)` iff `Ass M` is the
+set of minimal primes of `Ann M`; Lemma 10.157.2 (031Q)), `satisfiesSerreS_self_iff` (`:169`),
 `SatisfiesSerreS.localization_self` (`:175`), `SatisfiesSerreR.mono` and
 `SatisfiesSerreR.localization` (`:226`, `:232`), `IsRegularRing.satisfiesSerreR`,
 `IsRegularRing.satisfiesSerreS` and `IsReduced.satisfiesSerreR_zero` (`:246`, `:252`, `:258`) and
