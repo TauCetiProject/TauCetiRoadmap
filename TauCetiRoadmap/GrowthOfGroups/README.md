@@ -7,7 +7,8 @@ family only up to a rescaling of `n`, so its type (polynomial of a given degree,
 an invariant of the group, and of its quasi-isometry class. The growth series depends on the
 family, and for many groups it is a rational function. This roadmap builds growth functions and
 their invariance, growth series with their product formulas, and cone types with the rationality
-theorems they give. It follows Office Hour 12 of *Office Hours with a Geometric Group Theorist*.
+theorems they give. Its main source is Office Hour 12 of *Office Hours with a Geometric Group
+Theorist*.
 
 Write `f ≼ g` for functions `ℕ → ℕ` when `f(n) ≤ C · g(Cn)` for some `C` and all `n`, and `f ≃ g`
 when `f ≼ g` and `g ≼ f`. The headline theorems are these.
