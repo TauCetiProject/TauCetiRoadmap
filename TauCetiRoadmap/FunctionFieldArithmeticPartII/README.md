@@ -9165,7 +9165,7 @@ Zero upstairs sections map to zero sections with their root lines retained.
 
 ### 10.17 The quadratic root-curve local system
 
-For the geometrically connected double cover, ν_*ℚ̄_ℓ decomposes into the ± eigensheaves of σ; its anti-invariant restriction to U is rank one, geometrically nontrivial and has inertia −1 exactly at R. Extend it to the root curve through the tame correspondence. FunctionFieldArithmetic §0.1’s arithmetic reciprocity gives η_(F′/F):F×\A_F×→{±1}, which is trivial on the image of O_(√R)×.
+For the geometrically connected double cover, ν_*ℚ̄_ℓ decomposes into the ± eigensheaves of σ; its anti-invariant restriction to U is rank one, geometrically nontrivial and has inertia −1 exactly at R. Extend it to the root curve through the tame correspondence. FunctionFieldArithmetic §4.11 gives η_(F′/F):F×\A_F×→{±1}, which by §10.14 is trivial on the image of O_(√R)×.
 
 Throughout this subsection, k is finite of characteristic p≠2; X/k is smooth, projective and geometrically connected; R⊂X is a reduced finite divisor, possibly empty; ρ=deg R, and g is the curve genus. Coefficients are ℚ̄_ℓ with ℓ≠p; geometric Frobenius is used. ν:X′→X is finite flat of degree two, X′ smooth projective geometrically connected, R its reduced branch divisor, R′≃R.
 
