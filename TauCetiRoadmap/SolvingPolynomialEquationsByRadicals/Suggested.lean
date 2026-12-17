@@ -201,7 +201,7 @@ theorem IsSplittingField.of_map_eq_mul {f : K[X]} (hf : f ≠ 0) [Polynomial.IsS
 
 /-- **The degree of a splitting field divides `n!`** (Lang, Chapter V, Exercise 8, p. 253), for
 every polynomial, separable or not. For separable `f` the degree is the order of the Galois group
-and the statement is Tau Ceti's `TauCeti.natCard_gal_dvd_factorial_natDegree`
+and the statement is Tau Ceti's `Polynomial.natCard_gal_dvd_factorial_natDegree`
 (`TauCeti/FieldTheory/GaloisGroups/Degree.lean`). -/
 theorem IsSplittingField.finrank_dvd_factorial_natDegree (f : K[X])
     [Polynomial.IsSplittingField K L f] :
@@ -755,9 +755,9 @@ p. 211): for `n ≥ 5` no root of the general polynomial in an algebraic closure
 `irreducible_genericPolynomial` and `hasFullSymmetricGaloisGroup_genericPolynomial`: a root
 expressible by radicals would make the Galois group solvable, and the group is isomorphic to the
 group of permutations of `n ≥ 5` points. For `n ≤ 4` the Galois group is solvable, by Tau Ceti's
-`TauCeti.isSolvable_gal_of_natDegree_le_four` (`TauCeti/FieldTheory/GaloisGroups/Degree.lean`), and
-in characteristic `0` the roots are then expressible by radicals, by Tau Ceti's radical criterion
-`TauCeti.isSolvable_iff_forall_mem_solvableByRad` in its polynomial form
+`Polynomial.isSolvable_gal_of_natDegree_le_four` (`TauCeti/FieldTheory/GaloisGroups/Degree.lean`),
+and in characteristic `0` the roots are then expressible by radicals, by Tau Ceti's radical
+criterion `TauCeti.isSolvable_iff_forall_mem_solvableByRad` in its polynomial form
 `TauCeti.isSolvable_gal_iff_forall_rootSet_mem_solvableByRad`
 (`TauCeti/FieldTheory/AbelRuffini.lean`, PolynomialGaloisGroupsPartIII 3.1–3.2). -/
 theorem notMem_solvableByRad_of_mem_rootSet_genericPolynomial (hn : 5 ≤ n)
