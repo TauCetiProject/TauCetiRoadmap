@@ -22,8 +22,9 @@ GL_n, and prove the following.
   a field, the Karoubi envelope of the additive closure Mat_(OWeb_N) is the category of tilting
   modules for quantum GL_N.
 - **Skew Howe duality and the q-Schur category.** For N ≥ 2, ladders give a fully faithful functor,
-  constructed through τ_N⁻¹, from Lusztig's idempotented U̇(gl_m), restricted to the N-bounded
-  weights [0, N]^m, to OWeb_N over ℚ(q), and a functor over ℤ[q,q⁻¹]. On upward words, OWeb_N is the
+  constructed through τ_N⁻¹, from the quotient of Lusztig's idempotented U̇(gl_m) by the
+  idempotents of the weights outside [0, N]^m, restricted to the N-bounded weights, to OWeb_N
+  over ℚ(q), and a functor over ℤ[q,q⁻¹]. On upward words, OWeb_N is the
   upward gl_N web category of SpidersAndWebs, which is the full subcategory of Brundan's truncated
   q-Schur category on words with labels at most N, over every ℤ[q,q⁻¹]-algebra.
 - **Crossings.** OWeb_N(ℤ[q,q⁻¹]) is a ribbon category with integral crossings and no root of q.
@@ -454,9 +455,9 @@ Layer 1; SpidersAndWebs §§0.4, 1.2 and 1.3; PivotalSpherical §2.1.
 
 This layer builds Brundan's q-Schur category over A: its standard basis, its presentation by
 merges and splits, its realization by polynomial representations of quantum GL_n, its
-codeterminant basis and its truncations. It follows Brundan's paper, whose numbering is cited
-throughout. Layer 4 consumes the integral realization of the truncation (§3.9) and the
-codeterminant spanning (§3.8). Layer 5 consumes the presentation (§3.5).
+codeterminant basis and its truncations. Brundan's numbering is cited throughout; the
+arrangement is this roadmap's own. Layer 4 consumes the integral realization of the truncation
+(§3.9) and the codeterminant spanning (§3.8). Layer 5 consumes the presentation (§3.5).
 
 **Notation.**
 
@@ -1412,7 +1413,7 @@ Prove the following.
   U̇_A(gl_m) on N-bounded weights to OWeb_N(A). Base change gives the same over every A-algebra
   𝕜.
 
-*Needs:* §§1.3, 4.2, 4.4; SpidersAndWebs §§5.1, 5.3 and 5.4; QuantumEnvelopingAlgebras §5.3.
+*Needs:* §§1.3, 4.2, 4.4; SpidersAndWebs §§5.1–5.4; QuantumEnvelopingAlgebras §5.3.
 
 **Checks.**
 
@@ -1486,7 +1487,7 @@ QuantumGroupsAtRootsOfUnity §8.1.
 
 ### Dependencies
 
-Layers 1–4; SpidersAndWebs §§0.3, 5.1, 5.3, 5.4 and 6.1; QuantumEnvelopingAlgebras §5.3;
+Layers 1–4; SpidersAndWebs §§0.3, 5.1–5.4 and 6.1; QuantumEnvelopingAlgebras §5.3;
 TemperleyLieb §7.1; QuantumGroupsAtRootsOfUnity §8.1.
 
 ## Layer 6: crossings and link invariants
@@ -1634,7 +1635,7 @@ Prove the following, in OWeb_N(A).
 *Source:* TVW Lemmas 2.19–2.20, Proposition 2.22 and Corollary 2.23; CKM Theorem 6.1.4 and
 Corollary 6.2.3; Lusztig §5.2.
 
-*Needs:* §§1.1–1.2, 4.2, 4.4–4.5, 6.1; SpidersAndWebs §§1.2, 1.3, 3.2, 3.3, 5.5 and 6.2;
+*Needs:* §§1.1–1.2, 4.2, 4.4–4.5, 6.1; SpidersAndWebs §§1.2, 1.3, 2.3, 3.2, 3.3, 5.5 and 6.2;
 QuantumGroupsAtRootsOfUnity §§2.1–2.3; Tau Ceti `TauCeti.PivotalCategory`,
 `TauCeti.BalancedCategory`, `TauCeti.RibbonCategory`.
 
@@ -1751,7 +1752,7 @@ TypeAHeckeAlgebras §4.7's compact positive model stays outside this roadmap (*S
 
 ### Dependencies
 
-Layers 1, 2 and 4; SpidersAndWebs §§1.2, 1.3, 3.2, 3.3, 5.5 and 6.2; QuantumGroupsAtRootsOfUnity §§2.1–2.3;
+Layers 1, 2 and 4; SpidersAndWebs §§1.2, 1.3, 2.3, 3.2, 3.3, 5.5 and 6.2; QuantumGroupsAtRootsOfUnity §§2.1–2.3;
 TypeAHeckeAlgebras §§1.1 and 2.4; GeometricTopology §4.6; Tau Ceti's braid, Jimbo, Hecke, HOMFLYPT
 and pivotal libraries (see *From Tau Ceti*).
 
@@ -1773,12 +1774,15 @@ and pivotal libraries (see *From Tau Ceti*).
 
 ## Downstream consumers
 
-- **Functorial link homology**, as in [EquivariantGlNLinkHomology](../EquivariantGlNLinkHomology/README.md), consumes the integral oriented web category, closed-web
-  evaluation and the crossings of Layer 6, whose ladder expansions are the decategorified
-  crossing complexes. It does so through Foams, as the polynomial side of its
-  Euler-characteristic statements. Foams' *Downstream consumers* section names the web-calculus
-  and quantum-group comparison as the consumer of its labelled web syntax; this roadmap is that
-  consumer for oriented webs with downward strands, and SpidersAndWebs §6.1 for upward webs.
+- **Functorial link homology.** The ladder expansions of the crossings of Layer 6 are the
+  decategorified crossing complexes of
+  [EquivariantGlNLinkHomology §2.2](../EquivariantGlNLinkHomology/README.md#22-crossing-complexes),
+  and a comparison of that roadmap's Euler characteristics (its §2.4) with closed-web evaluation
+  here would use them. That roadmap does not consume this one: it takes the HOMFLY polynomial of
+  braid closures and its sl(N) specializations from Tau Ceti. Foams' *Downstream consumers*
+  section names the web-calculus and quantum-group comparison as the consumer of its labelled
+  web syntax; this roadmap is that consumer for oriented webs with downward strands, and
+  SpidersAndWebs §6.1 for upward webs.
 
 ## Scope and ownership
 
@@ -1975,9 +1979,9 @@ Names and paths are those of the TauCeti commit `f98bd9c` pinned by TauCetiRoadm
 | [SpidersAndWebs §1.1](../SpidersAndWebs/README.md#11-quantum-binomials-in-δ) | The quantum binomials in δ, whose images in A are the binomials of *Conventions* |
 | [SpidersAndWebs §1.2](../SpidersAndWebs/README.md#12-the-integral-quantum-exterior-algebra) | The integral quantum exterior algebra Λ_A as a U_A(GL_N)-module algebra, its basis, Λ^k_A ≅ V_A(ε₁ + ⋯ + ε_k), and the maps M_(k,l), M′_(k,l), p_k with their linearity and coassociativity, over every A-algebra (§§2.1, 3.2, 3.6, 3.9, 4.1, 6.2) |
 | [SpidersAndWebs §1.3](../SpidersAndWebs/README.md#13-the-fundamental-representation-categories) | FundRep_𝕜(GL_N) and FundRep_𝕜(SL_N); preservation of weights by U_𝕜-linear maps over every A-algebra, for both data; over a field, FundRep_𝕜(GL_N) as a full pivotal subcategory of Rep_q(GL_N) inside Tilt_q(GL_N) (§§2.1, 3.6, 4.1, 4.4–4.5, 6.2) |
-| [SpidersAndWebs §§2.1–2.4](../SpidersAndWebs/README.md#21-the-free-spider-and-the-spider) | The SL_N spider Sp_𝕜(SL_N) over ℤ[δ]-algebras, its tag webs, its upward part, its ladders and the functor TL(𝕜, −δ) ⥤ Sp_𝕜(SL₂) (§§4.2–4.4) |
+| [SpidersAndWebs §§2.1–2.4](../SpidersAndWebs/README.md#21-the-free-spider-and-the-spider) | The SL_N spider Sp_𝕜(SL_N) over ℤ[δ]-algebras, its tag webs, its upward part, its ladders and the functor TL(𝕜, −δ) ⥤ Sp_𝕜(SL₂) (§§4.2–4.4); the rungs of §2.3 (§6.2(9)) |
 | [SpidersAndWebs §§3.1–3.3](../SpidersAndWebs/README.md#31-the-functor-γ_n) | The functor Γ^sl, pivotal for g, with tags sent to the dualities of the pairings p_k; the double ladder basis of every Hom module over every ℤ[δ]-algebra; Γ^sl an equivalence over every A-algebra (§§4.2–4.4, 6.2) |
-| [SpidersAndWebs §§5.1, 5.3 and 5.4](../SpidersAndWebs/README.md#51-the-n-bounded-quotient) | U̇^n(gl_m), its action on Λ_q(ℚ(q)^n ⊗ ℚ(q)^m), and the ladder functor Ψ^n_m, bijective on Hom spaces between weights of equal total (§5.1) |
+| [SpidersAndWebs §§5.1–5.4](../SpidersAndWebs/README.md#51-the-n-bounded-quotient) | U̇^n(gl_m), its action on Λ_q(ℚ(q)^n ⊗ ℚ(q)^m), the identification of its weight spaces with tensor products of the Λ^k (§5.2), and the ladder functor Ψ^n_m, bijective on Hom spaces between weights of equal total (§5.1) |
 | [SpidersAndWebs §5.5](../SpidersAndWebs/README.md#55-the-braiding) | The braiding of Sp_R(SL_N) over every A[s]-algebra R with s^N = q, in particular over B = A[s]/(s^N − q), and its comparison with QuantumGroupsAtRootsOfUnity's braiding for L = N (§6.2(9)) |
 | [SpidersAndWebs §6.1](../SpidersAndWebs/README.md#61-the-gl_n-spider) | The upward gl_N web category Web_𝕜(GL_N), presented by merges and splits with bigon removal, square switch and associativity, labels > N zero (§5.2) |
 | [SpidersAndWebs §6.2](../SpidersAndWebs/README.md#62-super-webs-and-the-presentation-theorem) | The super web category N-Web_gr over ℚ(q), its pivotal extension with downward edges and its presentation theorem as braided monoidal categories (§6.2(10)) |
@@ -1987,7 +1991,7 @@ Names and paths are those of the TauCeti commit `f98bd9c` pinned by TauCetiRoadm
 | [QuantumEnvelopingAlgebras §4.1](../QuantumEnvelopingAlgebras/README.md#41-the-lattices-v_aλ) | The Weyl lattices V_A(λ) = U_A · v_λ, generated by the highest weight vector over U_A^−, and their base changes (§3.7) |
 | [QuantumEnvelopingAlgebras §5.3](../QuantumEnvelopingAlgebras/README.md#53-the-modified-algebra-and-its-frobenius-map) | U̇_A = ⊕_λ U_A 1_λ, generated as an A-algebra by the Eᵢ^(n)1_λ, Fᵢ^(n)1_λ (§5.1) |
 | [PivotalSpherical §2.1](../PivotalSpherical/README.md#21-scalar-traces-over-a-commutative-ring) | Scalar traces over a commutative ring, used only for objects with scalar endomorphisms; traces on arbitrary words are computed directly (§2.2) |
-| [QuantumGroupsAtRootsOfUnity §§1.3–1.5, 3.2, 4.2 and 4.3](../QuantumGroupsAtRootsOfUnity/README.md#13-weyl-modules) | Weyl modules with their universal property, End Δ(λ) = k and the Weyl character; Hom(Δ(λ), ∇(μ)) = δ_(λμ)k and Ext¹(M, N) = 0 for M Weyl-filtered and N dual-Weyl-filtered, over every field and every q (§3.7); complete reducibility over ℚ(q), and the dimension-count lemma, giving Weyl filtrations of Δ(ν) ⊗ V and Δ(ν) ⊗ Λ^k V (§§3.6, 3.9) |
+| [QuantumGroupsAtRootsOfUnity §§1.1, 1.3–1.5, 3.2, 4.2 and 4.3](../QuantumGroupsAtRootsOfUnity/README.md#11-the-category-rep_qg) | The category Rep_q(G) of finite-dimensional weight modules; Weyl modules with their universal property, End Δ(λ) = k and the Weyl character; Hom(Δ(λ), ∇(μ)) = δ_(λμ)k and Ext¹(M, N) = 0 for M Weyl-filtered and N dual-Weyl-filtered, over every field and every q (§3.7); complete reducibility over ℚ(q), and the dimension-count lemma, giving Weyl filtrations of Δ(ν) ⊗ V and Δ(ν) ⊗ Λ^k V (§§3.6, 3.9) |
 | [QuantumGroupsAtRootsOfUnity §§2.1–2.3](../QuantumGroupsAtRootsOfUnity/README.md#22-the-braiding) | The quasi-R-matrix with entries in A, the braiding c = τ ∘ D ∘ Θ of Rep_q(GL_N) and its ribbon twist, acting on Δ(λ) by q^((λ, λ+2ρ)), for the trace form and s = q (§6.2) |
 | [QuantumGroupsAtRootsOfUnity §§8.1, 8.2 and 8.4](../QuantumGroupsAtRootsOfUnity/README.md#81-classification) | Indecomposable tilting modules and the decomposition of tilting modules, closure under summands and tensor products, and Tilt_q(G) = Rep_q(G) for ℓ = ∞, at G = GL_N (§§4.5, 5.2) |
 | [TypeAHeckeAlgebras §§1.1 and 2.4](../TypeAHeckeAlgebras/README.md#11-the-finite-and-infinite-hecke-algebras) | The Hecke algebra and the finite-colour Jimbo convention, implemented in Tau Ceti with the Jimbo trace and its comparison with the Ocneanu braid invariant (*From Tau Ceti*); the identification of the normalized functionals on the Hecke tower is §2.4's statement (§§6.3–6.4); the finite Hecke algebra with its basis `TauCeti.TypeAHeckeAlgebra.basisTw`, acting on tensor space (§3.4) |
