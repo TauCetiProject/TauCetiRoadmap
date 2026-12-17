@@ -367,7 +367,13 @@ cocycle comparison* and *Trace-zero adjoint duality without division by n*; Selm
 equivalence, fixed determinant) and §§F.2.1, F.2.9 (`Φ_p` for topologically finitely generated
 groups, and fixed-determinant representability); LocalGaloisDeformationRings §8.6 (the same
 construction for local Galois groups and categories of finite-length modules, with its
-fixed-determinant tangent space); Tau Ceti `TauCeti.ContCohomology.H1`.
+fixed-determinant tangent space); Tau Ceti `TauCeti.ContCohomology.H1`;
+Tau Ceti `MonoidHom.IsSchur.exists_mem_ker_map_conj_eq` and
+`TauCeti.Deformation.StrictClass.mk_eq_mk_iff_of_isSchur` (lifts of a Schur `ρ̄` that are conjugate
+are strictly conjugate); Tau Ceti `TauCeti.DualNumberLift.hasConstDet_iff_exists_trace_eq_zero` and
+`TauCeti.DualNumberDeformation.hasConstDet_iff_equivH1_mem_range` (over any commutative ring, a
+dual-number lift has constant determinant exactly when its class in `H¹(G, End M)` comes from
+`H¹(G, End⁰ M)`; stated for the cohomology of `G` as an abstract group, so the algebraic step only).
 
 **Checks.**
 
