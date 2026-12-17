@@ -146,6 +146,18 @@ A monomorphism of equal FP dimension is an isomorphism. Construct
 the split Grothendieck group `K₀(proj C)` of projective objects, with
 direct-sum relations and its projective-cover basis. Exact tensoring gives
 left and right actions of the ordinary Grothendieck ring on this group.
+Give their actual integer matrices. Write `N_ij^l=[S_i⊗S_j:S_l]`.
+Let `d(j)` index the dual with coevaluation `𝟙→S_j⊗S_d(j)` and
+evaluation `S_d(j)⊗S_j→𝟙`, and `e(j)` index the dual with
+coevaluation `𝟙→S_e(j)⊗S_j` and evaluation `S_j⊗S_e(j)→𝟙`.
+Prove `P_i⊗S_j ≅ ⊕_l N_(l,d(j))^i P_l` and
+`S_j⊗P_i ≅ ⊕_l N_(e(j),l)^i P_l`, using the rigid adjunctions
+and `dim_k Hom(P_i,S_l)=δ_il`. Construct the Cartan comparison
+`K₀(proj C)→Gr(C)`, `[P_i]↦Σ_l[P_i:S_l][S_l]`, and prove that it
+intertwines both actions. No involutivity of `d` or equality `d=e` is
+assumed in this nonsemisimple setting. These formulas are the projective
+action calculation of [EO] §2, original TeX labels `tensprod` and
+`tensprod1` (arXiv:math/0301027).
 In `K₀(proj C) ⊗_ℤ ℝ`, define
 `R_C = Σ_i FPdim(S_i)[P_i]`, where `P_i` is the projective cover of `S_i`
 from 0.1, and prove
@@ -355,3 +367,7 @@ especially the p. 9 correction to Definition 1.8.3.
 [DSPS] C. L. Douglas, C. Schommer-Pries and N. Snyder, *The balanced tensor
 product of module categories*, [arXiv:1406.4204v3](https://arxiv.org/abs/1406.4204v3),
 §§1–2, especially Proposition 1.4, Theorem 2.18 and Corollary 2.26.
+
+[EO] P. Etingof and V. Ostrik, *Finite tensor categories*,
+[arXiv:math/0301027](https://arxiv.org/abs/math/0301027), §2's projective
+tensor-product calculation, original TeX labels `tensprod`, `tensprod1`.
