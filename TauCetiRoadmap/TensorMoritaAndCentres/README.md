@@ -673,6 +673,60 @@ shift and inverse rather than silently normalizing them away.
 The rank is |G:L| for the pointed simple-object model, not the number
 of irreducible projective L-representations in §4.4.
 
+### 4.6 Vector-space actions and fibre functors
+
+For a finite tensor category C over k, construct the equivalence between
+finite linear C-module structures on `Vec_fd(k)` and k-linear exact
+strong monoidal functors `F:C→Vec_fd(k)`. Fix the underlying vector-space
+category and include the natural constraint comparisons. Use §0.3 at
+A=k to identify the ordinary k-linear right-exact endofunctor category,
+with source composition, with Vec_fd by `V↦V⊗−` and evaluation at k.
+This endofunctor category has no C-module constraints imposed on its
+objects. It is distinct from `Fun_C(Vec_fd,Vec_fd)`, the dual category
+of a specified C-action.
+
+Given the action, set `F(X)=X⊲k`. Eilenberg–Watts gives natural
+`τ_(X,V):X⊲V≅F(X)⊗V`. Its inverse, followed by the inverse module
+associator at k, gives the tensorator
+`F(X)⊗F(Y)→X⊲(Y⊲k)→(X⊗Y)⊲k=F(X⊗Y)`.
+The inverse action unit gives `k→F(𝟙)`.
+Prove all naturality, monoidal pentagon and unit diagrams and compare
+these maps with §0.3's native source-ordered action construction.
+Exactness in X gives exactness of F. Prove faithfulness from the simple
+unit and rigidity: an exact strong monoidal functor with nonzero unit
+cannot kill a nonzero object, and its preservation of images then
+reflects nonzero morphisms. There is no semisimplicity assumption on C.
+
+Conversely, F gives `X⊲V=F(X)⊗V`, with the inverse tensorator in
+the action associator and inverse unit followed by the vector unitor.
+Tensoring vector spaces is exact, and every finite vector space is
+projective, so this is an exact finite module category. Construct the
+mutually inverse natural comparisons on actions and fibre functors.
+On the fixed underlying Vec carrier, identity-underlying module
+constraints correspond to monoidal natural isomorphisms of F. Compare
+arbitrary k-linear autoequivalences using their one-dimensional
+Eilenberg–Watts factor and its cancellation maps rather than assuming
+that every equivalence is literally the identity functor.
+
+Give the all-dimensional version using colimit-preserving k-linear
+endofunctors and all vector spaces. A strong monoidal F from rigid C
+still has finite-dimensional F(X), since it preserves dualizable objects.
+The all-dimensional target is not a finite module category; do not
+apply finite Morita conclusions to that target without restricting it.
+*Needs:* §0.3; FiniteTensorAndExactModuleCategories §§0.2, 1.1 for
+rigid exactness and the linear action convention; Mathlib
+`FGModuleCat`, `ModuleCat`, rigid duality and images;
+EGNO Example 7.4.6, p. 136, and the finite-vector action in 7.4.13.
+
+**Checks.** C=Vec_fd gives the usual tensor action and identity fibre
+functor. For C=Rep_k(G), the forgetful fibre functor gives the vector
+module; in characteristic zero its C-module endofunctor category has
+one simple per g∈G, with the Vec_G tensor/reversal comparison of §2.2.
+For a nontrivial G this category is not Vec, although the ordinary
+right-exact linear endofunctor category of Vec_fd is Vec. Thus a
+subscript on End changes the mathematical object and cannot be erased
+by the ordinary Eilenberg–Watts equivalence.
+
 ## Scope and ownership
 
 This roadmap owns module-functor/bimodule comparisons, dual tensor categories,
@@ -720,7 +774,7 @@ module products and Morita/centre comparisons.
 
 [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
 Mathematical Surveys and Monographs 205, AMS, 2015, Remark 7.1.5,
-Examples 7.4.2, 7.4.5, 7.4.9–7.4.10, Exercises 7.4.4 and 7.4.11,
+Examples 7.4.2, 7.4.5–7.4.6, 7.4.9–7.4.10, Exercises 7.4.4 and 7.4.11,
 Remark 7.4.12, §§7.11–7.12, 7.16–7.17,
 8.5, 8.7 and 8.12, especially Theorems 7.12.11, 7.12.16, 7.17.4, 7.17.6, Proposition 8.7.1
 and Theorem 8.12.3.
