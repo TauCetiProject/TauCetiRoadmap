@@ -3089,7 +3089,7 @@ The declarations and roadmap layers below are the existing starting point, consu
 
 ### From Mathlib and Tau Ceti
 
-Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`; Tau Ceti `2fd255d997f47c0b5d834ee416c7015d55444ce5`. These declarations supply only the interfaces described below; scheme and site constructions come from the roadmaps listed after them.
+Mathlib `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`; Tau Ceti `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`. These declarations supply only the interfaces described below; scheme and site constructions come from the roadmaps listed after them.
 
 - `TauCeti.Bialgebra.AugmentationIdeal` (abbrev, `TauCeti/Algebra/AlgebraicGroup/Tangent/Cotangent.lean`): Augmentation ideal `ker ε` of a commutative bialgebra over a commutative ring.
 - `TauCeti.Bialgebra.CotangentSpace` (abbrev, `TauCeti/Algebra/AlgebraicGroup/Tangent/Cotangent.lean`): `(ker ε)/(ker ε)²`, the affine group/monoid's conormal over any commutative ring.
@@ -3136,14 +3136,14 @@ Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`; Tau Ceti `2fd255d997f47c0b5d
 
 Tau Ceti at the same pin further supplies the following, which are used as they stand and are not restated here.
 
-- Fitting ideals: `TauCeti.fittingIdeal`, `TauCeti.fittingIdeal_eq_minorsIdeal_ker` (`TauCeti/RingTheory/FittingIdeal/Basic.lean`), `TauCeti.fittingIdeal_baseChange` and `IsBaseChange.fittingIdeal_eq_map` (`TauCeti/RingTheory/FittingIdeal/BaseChange.lean`) for finite modules over an arbitrary commutative ring, and the scheme-level ideal sheaf `AlgebraicGeometry.Scheme.Modules.fittingIdeal` with its pullback formula `AlgebraicGeometry.Scheme.Modules.fittingIdeal_pullback` (`TauCeti/AlgebraicGeometry/Modules/FittingIdeal/`) for quasicoherent modules of finite type. The rank-one valuation specialization used for Fargues's degree (valuation of a principal Fitting ideal over a nondiscrete valuation ring) is not there and is 0.24.
+- Fitting ideals: `TauCeti.fittingIdeal`, `TauCeti.fittingIdeal_eq_minorsIdeal_ker` (`TauCeti/RingTheory/FittingIdeal/Basic.lean`), `TauCeti.fittingIdeal_baseChange` and `IsBaseChange.fittingIdeal_eq_map` (`TauCeti/RingTheory/FittingIdeal/BaseChange.lean`) for finite modules over an arbitrary commutative ring, and the scheme-level ideal sheaf `AlgebraicGeometry.Scheme.Modules.fittingIdeal` with its pullback formula `AlgebraicGeometry.Scheme.Modules.fittingIdeal_pullback` (`TauCeti/AlgebraicGeometry/Modules/FittingIdeal/`) for quasicoherent modules of finite type. Fargues's degree, the valuation of a generator of a principal `Fitt₀`, is there as well, over valuation rings with no discreteness hypothesis: `AddValuation.fittingDegree`, with its additivity on short exact sequences and its invariance under base change (`TauCeti/RingTheory/FittingIdeal/Degree.lean`); 0.24 states the degree over rank-one valuation rings.
 - Relative differentials: `AlgebraicGeometry.Scheme.relativeDifferentials` with its universal derivation (`TauCeti/AlgebraicGeometry/Modules/Differentials/Basic.lean`); `ω_H` of 0.1 is its pullback along the unit section.
 - Test groups and twists: the group scheme `μ_n` over any ring (`TauCeti.RootsOfUnityGroup.groupScheme`), the Hopf algebra of `α_p` (`TauCeti.AlphaP.CoordinateRing`) and `ℤ_p(1)` with its Galois action (`TauCeti.PadicTateTwist`); the Checks of 0.1, 0.2 and 0.11 and the Tate twists of 2.10 and 7.35 use these.
 - Monogenic differents: `TauCeti.natCast_differentExponent_eq_addVal_aeval_derivative_minpoly` computes the different exponent of a monogenic extension of local fields as the valuation of f′(x); the monogenic case of 0.20 has the same shape over nondiscrete valuation rings, which this discretely valued statement does not cover.
 
-Tau Ceti also provides `TauCeti.RestrictedProducts.CompactOpenSubgroups` in `TauCeti/Topology/Algebra/RestrictedProduct/Basic.lean`: a chosen family of compact open subgroups, with one subgroup in each factor. Layer 2 uses the poset of all compact open levels of one group and its intersection cones, built from the existing subgroup/topology notions.
+Tau Ceti also provides `TauCeti.CompactOpenSubgroups` in `TauCeti/Topology/Algebra/RestrictedProduct/Basic.lean`: a chosen family of compact open subgroups, with one subgroup in each factor. Layer 2 uses the poset of all compact open levels of one group and its intersection cones, built from the existing subgroup/topology notions.
 
-Sections 5.14–5.15 use the following declarations as they stand at Mathlib `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52` and Tau Ceti `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`.
+Sections 5.14–5.15 use the following declarations.
 
 - `TauCeti.FiniteEtaleScheme` (abbrev, `TauCeti/AlgebraicGeometry/FiniteEtale/Basic.lean`): Finite étale schemes over a scheme S, with all morphisms over S; the Igusa covers of 5.14–5.15 are objects over the ordinary locus.
 - `TauCeti.FiniteEtaleScheme.fiber` (def, `TauCeti/AlgebraicGeometry/FiniteEtale/Fiber.lean`): Geometric fibre functor at a geometric point; over a connected base it is a fibre functor of the Galois category of finite étale schemes, whose automorphism group is the `π₁` of 5.15.
