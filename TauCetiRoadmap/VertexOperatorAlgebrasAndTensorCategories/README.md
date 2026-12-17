@@ -105,8 +105,8 @@ or complex-weight analogues retain their own parity and grading hypotheses.
 For the finite-Laurent part of this field comparison, use the ordinary
 coefficient family f:ℤ→M and the existing scoped AddMonoidAlgebra action
 from `Mathlib.Algebra.MonoidAlgebra.PointwiseSMul`. Under Ring R,
-AddCommGroup M and Module R M, take g:LaurentPolynomial R and reuse the
-existing scalar Laurent derivative. Prove, for every n:ℤ,
+AddCommGroup M and Module R M, take g:LaurentPolynomial R and reuse Tau Ceti's
+existing scalar `LaurentPolynomial.derivative`. Prove, for every n:ℤ,
 
 `(n+1:ℤ) • (g • f)(n+1) = (LaurentPolynomial.derivative g • f)n
   + (g • (fun i:ℤ => (i+1:ℤ) • f(i+1)))n`,
@@ -138,10 +138,7 @@ negative-binomial finite-contribution argument remains separate.
 Dependency direction: existing scalar Laurent derivative and scoped
 coefficient action → these two all-integer laws → the complete complex
 lpSMul/deriv/res dictionary → the formal-field comparison. Reuse existing
-carriers and scalar calculus. Before native adoption check current-main
-and open-PR semantic overlap, final names/placement, actual Mathlib-pin
-compatibility and scoped-instance inference; validate the native closure,
-full original coefficient consumers and stock/axiom checks on OD.
+carriers and scalar calculus.
 
 Keep state differentiation `Y(Tu)=∂Y(u)` separate from operator translation
 `[T,Y(u)]=∂Y(u)`. Vacuum, creation, regularity and all-state locality together
@@ -234,8 +231,9 @@ and bilinearity APIs. An arbitrary two-variable family does not acquire a
 well-defined diagonal convolution without these finite-contribution proofs.
 
 Compare the source uniform lower truncation `∃B, ∀m n, n<B → f(m,n)=0`
-with the native eventual-zero condition on each antidiagonal. A source
-bound B supplies the native tail bound −B on every antidiagonal after T₂.
+with the native condition that, for every m,n∈ℤ and N∈ℕ, there is K∈ℕ such
+that `c(m+N−j,n+j)=0` for every natural j with K≤j. A source bound B supplies
+the native tail bound −B on every antidiagonal after T₂.
 Prove this implication and transport the all-N cancellation conclusion
 under the original uniform source hypothesis and power annihilation.
 The bare antidiagonal-tail condition need not imply uniform truncation;
@@ -256,8 +254,9 @@ residue, binomial/Pascal and finite-support APIs.
 *Needs:* 0.1–0.2; AffineLieAlgebras' canonical all-state formal VA and
 translation contracts; exact linear/field/grade comparison; Tau Ceti canonical
 formal distributions, delta expansion, residue recovery, coefficientwise
-vertex-operator locality and normal-order field producers; Mathlib generalized
-integer binomial coefficients and finite-support sums.
+vertex-operator locality and normal-order field producers; Tau Ceti
+`LaurentPolynomial.derivative`; Mathlib's scoped convolution action of `R[ℤ]`
+on `ℤ → M`, generalized integer binomial coefficients and finite-support sums.
 
 0.3 Supply actual grading for canonical Heisenberg/Fock and affine vacuum
 constructions, including zero spaces and degenerate forms. Conformal/Sugawara
