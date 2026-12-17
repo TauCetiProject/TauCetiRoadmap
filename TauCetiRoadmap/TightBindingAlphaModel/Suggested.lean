@@ -4,15 +4,13 @@ public import Mathlib
 public import TauCeti.Combinatorics.SimpleGraph.PathGraph.AdjSpectrum
 
 /-!
-# Tight-Binding Alpha Model: boundary bit threshold, curvature, and soft-coupling transfer
+# Open lattice operators: dimensional gap, curvature limits, attenuated rank-one matrices, and the Dirac form of the open chain
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 definitions and targets against Mathlib and Tau Ceti, with proofs left as `sorry`. Every supplier
 definition used here (the full list is the second bullet of the README's Scope and ownership
 section: `theta`, `coherenceConstantSq`, `CM`, `chainSpectralGap`, `stringTension`, `openChainAdj`,
-`pathSublattice`, `staggeredPathHamiltonian`, `maxCurrent`, `tauStep`, `planckLengthSq`,
-`bitArea`, `areaEntropy`, `horizonBitEnergy`, `unruhTemperature`, `areaChange`, `heat`,
-`Clausius` and `bitEta`, and for Layer 5 `openHamiltonian`, `positionOp`, `expectation`,
+`pathSublattice`, `staggeredPathHamiltonian`, `maxCurrent`, `tauStep`, and for Layer 5 `openHamiltonian`, `positionOp`, `expectation`,
 `variance` and `modeOneState`) is redeclared locally only so the file elaborates against Mathlib
 and Tau Ceti; `Nreal` is a local abbreviation.
 -/
@@ -24,7 +22,7 @@ namespace TauCetiRoadmap.TightBindingAlphaModel
 open Real Filter Matrix
 open scoped Topology InnerProductSpace
 
-/-! ## Layer 1: Elemental dimensional uncertainty bit threshold (`CM` and `bitsAvailable`) -/
+/-! ## Layer 1: The dimensional gap `CM` -/
 
 /-- Local abbreviation for `(d : ℝ) + 1`, which the supplier
 `TightBindingCoherenceConstant` writes in full. -/
@@ -40,36 +38,11 @@ noncomputable def coherenceConstantSq (d : ℕ) : ℝ :=
   2 * ((d : ℝ) - 1) / (Nreal d * Real.cos (theta d) ^ 2) *
     (((Nreal d ^ 2 + 2) / 6) * Real.sin (theta d) ^ 2 - 1)
 
-/-- Dimensional bit-gate `CM d = coherenceConstantSq d - 1`: the supplier's `massConstantSq d`
+/-- Dimensional gap `CM d = coherenceConstantSq d - 1`: the supplier's `massConstantSq d`
 (`TightBindingCoherenceConstant`, §2.2). -/
 noncomputable def CM (d : ℕ) : ℝ := coherenceConstantSq d - 1
 
-/-- Squared Planck length `ℓ_P² = G ħ / c³` (supplier: `HorizonThermodynamicsAndUnruh`). -/
-noncomputable def planckLengthSq (G hbar c : ℝ) : ℝ := G * hbar / c ^ 3
-
-/-- Area of one boundary bit `a₀ = 4 ℓ_P² log 2` (supplier: `HorizonThermodynamicsAndUnruh`). -/
-noncomputable def bitArea (G hbar c : ℝ) : ℝ := 4 * planckLengthSq G hbar c * Real.log 2
-
-/-- Number of boundary bits available on area `A` when `2 ≤ d` and the dimensional gate
-`0 < CM d` is open. -/
-noncomputable def bitsAvailable (G hbar c : ℝ) (d : ℕ) (A : ℝ) : ℕ :=
-  if 2 ≤ d ∧ 0 < CM d then ⌊A / bitArea G hbar c⌋₊ else 0
-
-/-- `README.md`, Layer 1, `1.2`: for `4 ≤ d`, at least one boundary bit is available iff
-`bitArea G hbar c ≤ A`. -/
-theorem one_le_bitsAvailable_iff {G hbar c : ℝ} (hG : 0 < G) (hhb : 0 < hbar) (hc : 0 < c)
-    {d : ℕ} (hd : 4 ≤ d) (A : ℝ) :
-    1 ≤ bitsAvailable G hbar c d A ↔ bitArea G hbar c ≤ A := by
-  sorry
-
-/-- `README.md`, Layer 1, `1.2` (sanity check): the instance `d = 4` of
-`one_le_bitsAvailable_iff`. -/
-theorem one_le_bitsAvailable_four_iff {G hbar c : ℝ} (hG : 0 < G) (hhb : 0 < hbar) (hc : 0 < c)
-    (A : ℝ) :
-    1 ≤ bitsAvailable G hbar c 4 A ↔ bitArea G hbar c ≤ A := by
-  sorry
-
-/-! ## Layer 2: Curvature convergence and boundary-bit cosmological constant -/
+/-! ## Layer 2: Large-diameter curvature limits -/
 
 /-- Principal (normal) curvature `2 / n` of a 2-sphere of diameter `n`. -/
 noncomputable def sphereNormalCurvature (n : ℕ) : ℝ := 2 / (n : ℝ)
@@ -95,30 +68,14 @@ theorem tendsto_sphereChordStep (a : ℝ) :
     Tendsto (fun n : ℕ => sphereChordStep n a) atTop (𝓝 a) := by
   sorry
 
-/-- Effective cosmological constant `Λ = 3 π / (ℓ² N log 2)` fixed by `N` boundary bits. -/
-noncomputable def cosmologicalConstantBits (N : ℕ) (ℓ : ℝ) : ℝ :=
-  3 * Real.pi / (ℓ ^ 2 * ((N : ℝ) * Real.log 2))
+/-! ## Layer 3: Attenuation and attenuated rank-one matrices -/
 
-/-- `README.md`, Layer 2, `2.2` (sanity check): strict positivity of `cosmologicalConstantBits`
-for `1 ≤ N` and `ℓ ≠ 0`. -/
-theorem cosmologicalConstantBits_pos {N : ℕ} (hN : 1 ≤ N) {ℓ : ℝ} (hℓ : ℓ ≠ 0) :
-    0 < cosmologicalConstantBits N ℓ := by
-  sorry
+/-- Attenuation factor `1 / (1 + κ)` for `κ ≥ 0`. -/
+noncomputable def attenuation (κ : ℝ) : ℝ := 1 / (1 + κ)
 
-/-- `README.md`, Layer 2, `2.2` (sanity check): the de Sitter horizon area `12 π / Λ` equals
-the `N`-bit boundary area `N * (4 ℓ² log 2)`. -/
-theorem horizonArea_cosmologicalConstantBits (N : ℕ) (ℓ : ℝ) :
-    12 * Real.pi / cosmologicalConstantBits N ℓ = (N : ℝ) * (4 * ℓ ^ 2 * Real.log 2) := by
-  sorry
-
-/-! ## Layer 3: Soft-coupling attenuation and dark-ring transfer matrix -/
-
-/-- Soft-coupling attenuation factor `1 / (1 + κ)` for dimensionless coupling `κ ≥ 0`. -/
-noncomputable def softCoupling (κ : ℝ) : ℝ := 1 / (1 + κ)
-
-/-- `README.md`, Layer 3, `3.1` (sanity check): for `0 ≤ κ`, `0 < softCoupling κ ≤ 1`. -/
-theorem softCoupling_bounds {κ : ℝ} (hκ : 0 ≤ κ) :
-    0 < softCoupling κ ∧ softCoupling κ ≤ 1 := by
+/-- `README.md`, Layer 3, `3.1` (sanity check): for `0 ≤ κ`, `0 < attenuation κ ≤ 1`. -/
+theorem attenuation_bounds {κ : ℝ} (hκ : 0 ≤ κ) :
+    0 < attenuation κ ∧ attenuation κ ≤ 1 := by
   sorry
 
 /-- Maximal group velocity of the open chain (supplier:
@@ -126,38 +83,18 @@ theorem softCoupling_bounds {κ : ℝ} (hκ : 0 ≤ κ) :
 noncomputable def maxCurrent (t a : ℝ) (N : ℕ) : ℝ :=
   2 * |a * t| * Real.cos (Real.pi / ((N : ℝ) + 1))
 
-/-- Effective mass `m* = 1 / (2 t a²)` of the band at `k = 0` (`ħ = 1`). -/
-noncomputable def effMass (t a : ℝ) : ℝ := 1 / (2 * t * a ^ 2)
-
-/-- Gravitational coupling `α_G = G m*² / c` with `c = maxCurrent` (`ħ = 1`), that is
-`(m* / m_P)²`. -/
-noncomputable def gravitationalCoupling (G t a : ℝ) (N : ℕ) : ℝ :=
-  G * effMass t a ^ 2 / maxCurrent t a N
-
-/-- `README.md`, Layer 3, `3.3`: the Planck-scale coupling is positive. -/
-theorem gravitationalCoupling_pos {G t a : ℝ} {N : ℕ} (hG : 0 < G) (ht : 0 < t) (ha : a ≠ 0)
-    (hN : 2 ≤ N) : 0 < gravitationalCoupling G t a N := by
-  sorry
-
-/-- `README.md`, Layer 3, `3.3`: the soft coupling of the Planck-scale coupling is a strict
-attenuation. -/
-theorem softCoupling_gravitationalCoupling_mem_Ioo {G t a : ℝ} {N : ℕ} (hG : 0 < G) (ht : 0 < t)
-    (ha : a ≠ 0) (hN : 2 ≤ N) :
-    softCoupling (gravitationalCoupling G t a N) ∈ Set.Ioo 0 1 := by
-  sorry
-
-/-- Dark-ring transfer matrix `softCoupling κ • vecMulVec v v` on an index type `ι`: the
+/-- Attenuated rank-one matrix `attenuation κ • vecMulVec v v` on an index type `ι`: the
 attenuated rank-one coupling through the mode `v`, not the transfer matrix of a recursion. -/
-noncomputable def darkRingTransfer {ι : Type*} (κ : ℝ) (v : ι → ℝ) : Matrix ι ι ℝ :=
-  softCoupling κ • Matrix.vecMulVec v v
+noncomputable def attenuatedRankOne {ι : Type*} (κ : ℝ) (v : ι → ℝ) : Matrix ι ι ℝ :=
+  attenuation κ • Matrix.vecMulVec v v
 
-/-- `README.md`, Layer 3, `3.2` (sanity check): `darkRingTransfer κ v` is positive
+/-- `README.md`, Layer 3, `3.2` (sanity check): `attenuatedRankOne κ v` is positive
 semidefinite for `0 ≤ κ`. -/
-theorem posSemidef_darkRingTransfer {ι : Type*} {κ : ℝ} (hκ : 0 ≤ κ) (v : ι → ℝ) :
-    (darkRingTransfer κ v).PosSemidef := by
+theorem posSemidef_attenuatedRankOne {ι : Type*} {κ : ℝ} (hκ : 0 ≤ κ) (v : ι → ℝ) :
+    (attenuatedRankOne κ v).PosSemidef := by
   sorry
 
-/-! ## Layer 4: The closing chain on the finite discrete lattice -/
+/-! ## Layer 4: Gap bounds and the closing statement on the finite lattice -/
 
 /-- Spectral gap of the open chain in units of `|t|` (supplier:
 `TightBindingCoherenceConstant`, §2.1). -/
@@ -171,7 +108,7 @@ noncomputable def stringTension (β : ℝ) : ℝ := -Real.log (Real.tanh β)
 /-- Total lattice gap: the minimum of the chain gap, the dimensional gap `CM d` and the
 string tension, that is the supplier's `latticeUnifiedGap N d`
 (`TightBindingCoherenceConstant` §2.3) together with the string tension. -/
-noncomputable def latticeTotalGap (N d : ℕ) (β : ℝ) : ℝ :=
+noncomputable def minLatticeGap (N d : ℕ) (β : ℝ) : ℝ :=
   min (chainSpectralGap N) (min (CM d) (stringTension β))
 
 /-- Adjacency matrix of the open chain (supplier:
@@ -194,29 +131,6 @@ noncomputable def staggeredPathHamiltonian (t m : ℝ) (N : ℕ) : Matrix (Fin N
 noncomputable def tauStep (t : ℝ) (N : ℕ) : ℝ :=
   1 / (2 * |t| * Real.cos (Real.pi / ((N : ℝ) + 1)))
 
-/-- Area-law entropy `S(A) = k_B c³ A / (4 G ħ)` (supplier: `HorizonThermodynamicsAndUnruh`). -/
-noncomputable def areaEntropy (kB G hbar c A : ℝ) : ℝ := kB * c ^ 3 * A / (4 * G * hbar)
-
-/-- Energy `H c³ a₀ / (8 π G)` of one horizon bit (supplier: `HorizonThermodynamicsAndUnruh`). -/
-noncomputable def horizonBitEnergy (G hbar c H : ℝ) : ℝ :=
-  H * c ^ 3 / (8 * Real.pi * G) * bitArea G hbar c
-
-/-- Unruh temperature `κ / (2π)` (supplier: `HorizonThermodynamicsAndUnruh`, 1.3). -/
-noncomputable def unruhTemperature (κ : ℝ) : ℝ := κ / (2 * Real.pi)
-
-/-- Area change of a light sheet (supplier: `HorizonThermodynamicsAndUnruh`, Layer 4). -/
-noncomputable def areaChange (Rkk A l₀ : ℝ) : ℝ := ∫ l in l₀..0, (-Rkk * l) * A
-
-/-- Heat through a light sheet (supplier: `HorizonThermodynamicsAndUnruh`, Layer 4). -/
-noncomputable def heat (κ Tkk A l₀ : ℝ) : ℝ := ∫ l in l₀..0, κ * (-l) * Tkk * A
-
-/-- Clausius relation on a light sheet (supplier: `HorizonThermodynamicsAndUnruh`, Layer 4). -/
-def Clausius (η κ Rkk Tkk A l₀ : ℝ) : Prop :=
-  heat κ Tkk A l₀ = unruhTemperature κ * (η * areaChange Rkk A l₀)
-
-/-- Bit area law `log 2 / a²` (supplier: `HorizonThermodynamicsAndUnruh`, Layer 4). -/
-noncomputable def bitEta (a : ℝ) : ℝ := Real.log 2 / a ^ 2
-
 /-- `README.md`, Layer 4, `4.1`: for `4 ≤ d` the dimensional gap lies in
 `[(94 - 42 √5) / 5, π² / 3 - 3)`. -/
 theorem CM_mem_Ico {d : ℕ} (hd : 4 ≤ d) :
@@ -224,31 +138,25 @@ theorem CM_mem_Ico {d : ℕ} (hd : 4 ≤ d) :
   sorry
 
 /-- `README.md`, Layer 4, `4.2`: the total lattice gap is positive. -/
-theorem latticeTotalGap_pos {N d : ℕ} (hN : 2 ≤ N) (hd : 4 ≤ d) {β : ℝ} (hβ : 0 < β) :
-    0 < latticeTotalGap N d β := by
+theorem minLatticeGap_pos {N d : ℕ} (hN : 2 ≤ N) (hd : 4 ≤ d) {β : ℝ} (hβ : 0 < β) :
+    0 < minLatticeGap N d β := by
   sorry
 
-/-- `README.md`, Layer 4, `4.3`: the closing chain of the model on the finite discrete
-lattice. -/
-theorem tightBindingAlphaModel_closing
-    {kB G hbar c H A ℓ a t m v β κs Rkk Tkk As l₀ : ℝ} {N d K n : ℕ}
-    (hG : 0 < G) (hhb : 0 < hbar) (hc : 0 < c) (hH : 0 < H)
-    (hArea : bitArea G hbar c ≤ A) (hN : 2 ≤ N) (hd : 4 ≤ d) (hβ : 0 < β) (ht : 0 < t)
-    (hv : 0 < v) (hvc : v ≤ maxCurrent t a N) (ha : a ≠ 0)
-    (hbit : a ^ 2 = 4 * ℓ ^ 2 * Real.log 2) (hκs : κs ≠ 0) (hAs : As ≠ 0) (hl₀ : l₀ ≠ 0) :
-    (0 < CM d ∧ 1 ≤ bitsAvailable G hbar c d A) ∧
-    (areaEntropy kB G hbar c (bitArea G hbar c) = kB * Real.log 2 ∧
-      0 < horizonBitEnergy G hbar c H) ∧
+/-- `README.md`, Layer 4, `4.3`: the closing chain on the finite lattice, with no physical
+hypothesis: the dimensional gap, the curvature limits, the total gap, the staggered-mass bound,
+the step bound and the attenuation bounds hold together. -/
+theorem openLatticeGaps_closing
+    {a t m v β κ : ℝ} {N d n : ℕ}
+    (hN : 2 ≤ N) (hd : 4 ≤ d) (hβ : 0 < β) (ht : 0 < t) (hv : 0 < v)
+    (hvc : v ≤ maxCurrent t a N) (ha : a ≠ 0) (hκ : 0 ≤ κ) :
+    0 < CM d ∧
     (Tendsto sphereNormalCurvature atTop (𝓝 0) ∧
       Tendsto (fun k : ℕ => sphereChordStep k a) atTop (𝓝 a)) ∧
-    12 * Real.pi / cosmologicalConstantBits K ℓ = (K : ℝ) * (4 * ℓ ^ 2 * Real.log 2) ∧
-    0 < latticeTotalGap N d β ∧
+    0 < minLatticeGap N d β ∧
     (∀ (E : ℝ) (w : Fin N → ℝ), w ≠ 0 →
       staggeredPathHamiltonian t m N *ᵥ w = E • w → |m| ≤ |E|) ∧
     (n : ℝ) * tauStep t N ≤ n * |a| / v ∧
-    (Clausius (bitEta a) κs Rkk Tkk As l₀ ↔ Rkk = 8 * Real.pi * ℓ ^ 2 * Tkk) ∧
-    softCoupling (gravitationalCoupling G t a N) ∈ Set.Ioo 0 1 ∧
-    2 * Real.pi * a ^ 2 = 8 * Real.pi * ℓ ^ 2 * Real.log 2 := by
+    (0 < attenuation κ ∧ attenuation κ ≤ 1) := by
   sorry
 
 /-! ## Layer 5: The Dirac form of the open chain and the meaning of `C_N(d)` -/

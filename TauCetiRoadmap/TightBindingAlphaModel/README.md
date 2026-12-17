@@ -1,63 +1,44 @@
-# Roadmap: Tight-Binding Alpha Model (boundary bit threshold, curvature, and soft-coupling transfer)
+# Roadmap: Open lattice operators (dimensional gap, curvature limits, attenuated rank-one matrices, and the Dirac form of the open chain)
 
-**Summary.** This roadmap formalizes the unified discrete-lattice interface of the *Tight-Binding Alpha Model* (downstream consumer of `OpenTightBindingChain`, `TightBindingCoherenceConstant`, `StaggeredMassBipartiteLattices`, `LatticeTransferMatrixZ2Gauge` and `HorizonThermodynamicsAndUnruh`, tying together the dimensional bit-gate, continuum curvature limits, boundary-bit cosmological constant, and soft-coupling transfer matrix): (1) the dimensional bit-gate `CM d = coherenceConstantSq d - 1` and available boundary-bit count `bitsAvailable`, restricted to `d ≥ 2`, which vanishes at `d = 2, 3` and opens at `d = 4` (`CM` is the supplier's `massConstantSq`, `TightBindingCoherenceConstant` §2.2); (2) the sphere-diameter normal-curvature, Gaussian-curvature, and chord-step limits (`2 / n → 0`, `4 / n² → 0`, `n sin(a / n) → a`) and the boundary-bit cosmological constant `Λ = 3 π / (ℓ² N log 2)` matching the de Sitter horizon area `12 π / Λ = N a₀`; (3) the dimensionless soft-coupling attenuation `softCoupling κ = 1 / (1 + κ)`, the positive semidefinite dark-ring transfer matrix `darkRingTransfer κ v`, and the soft coupling at the Planck scale; and (4) the closing chain on the finite discrete lattice: the uniform floor `(94 - 42√5) / 5 ≤ CM d < π² / 3 - 3` of the dimensional gap for every `d ≥ 4`, the total lattice gap `latticeTotalGap N d β = min (chainSpectralGap N) (min (CM d) (stringTension β)) > 0`, and one statement joining the bit gate, the horizon bit, the curvature limits, the boundary-bit cosmological constant, the total lattice gap, the staggered-mass bound, the step bound, Einstein's coupling from the bit (Clausius), the Planck-scale soft coupling, and the assumed common scale of the lattice spacing and the bit; and (5) the Dirac form of the open tight-binding chain on `ℂ^d`, which identifies `C_N(d)²` with the Robertson ratio of position and transport in the fundamental mode and with the energy–position uncertainty ratio of the maximal-current state, gives the velocity band of the speed limit that opens exactly from `d = 4`, and carries the ratio to each axis of the open cube. Together, these layers provide a single discrete-lattice / semiclassical-horizon interface combining bit availability, large-diameter continuum convergence, and positive-semidefinite coupling.
+**Summary.** This roadmap collects the finite-lattice operator statements built on the adjacency matrix `A(P_d)` of the path graph and its open Hamiltonian `-t · A(P_d)`, over `Mathlib` and `TauCeti` alone. (1) The dimensional gap `CM d = coherenceConstantSq d - 1` (the supplier's `massConstantSq`, `TightBindingCoherenceConstant` §2.2), which vanishes at `d = 2, 3` and is positive for every `d ≥ 4`. (2) The large-diameter limits of the sphere `2 / n → 0`, `4 / n² → 0` and `n sin(a / n) → a`. (3) The attenuation `attenuation κ = 1 / (1 + κ)` and the attenuated rank-one matrix `attenuatedRankOne κ v = attenuation κ • v vᵀ`, positive semidefinite for `0 ≤ κ`. (4) The uniform floor `(94 - 42√5) / 5 ≤ CM d < π² / 3 - 3` for every `d ≥ 4`, the positive minimum `minLatticeGap N d β = min (chainSpectralGap N) (min (CM d) (stringTension β)) > 0`, and one statement joining these with the staggered-mass bound and the step bound of the open chain. (5) The Dirac form of the open chain on `ℂ^d`, which identifies `C_N(d)²` with the Robertson ratio of position and transport in the fundamental mode and with the energy–position uncertainty ratio of the maximal-current state, gives the velocity band that opens exactly from `d = 4`, and carries the ratio to each axis of the open cube.
 
-**Scope note on novelty.** Classical sphere curvature is used as background geometry. The combined framework (*Tight-Binding Alpha Model* / *Elemental Dimensional Uncertainty*) and its definitions (`bitsAvailable`, `cosmologicalConstantBits`, `softCoupling`, `darkRingTransfer`) are **new definitions and results proposed by this roadmap**, formalized directly over `Mathlib`.
+**Motivation (not part of the formalisation).** These objects arise in a tight-binding model of a lattice with a speed limit. The statements below do not use physical constants, and the physical reading is not claimed here; the pieces of that model that need `G`, `ħ`, `c`, horizons or a cosmological constant are outside this roadmap.
 
 ## Conventions
 
-- **Dimensional bit-gate.** `Nreal d = (d : ℝ) + 1` is a local abbreviation; with it, `theta d = Real.pi / Nreal d` and `coherenceConstantSq d = 2 * (d - 1) / (Nreal d * Real.cos (theta d) ^ 2) * (((Nreal d ^ 2 + 2) / 6) * Real.sin (theta d) ^ 2 - 1)` are the supplier's definitions (`TightBindingCoherenceConstant`, Conventions, where `(d : ℝ) + 1` is written in full), and `CM d = coherenceConstantSq d - 1` is the supplier's `massConstantSq d` (same roadmap, Conventions and §2.2).
-- **Planck bit area and boundary bits.** `planckLengthSq G hbar c = G * hbar / c ^ 3` and `bitArea G hbar c = 4 * planckLengthSq G hbar c * Real.log 2` (from `HorizonThermodynamicsAndUnruh`, Conventions and Layer 3), and `bitsAvailable G hbar c d A = if 2 ≤ d ∧ 0 < CM d then ⌊A / bitArea G hbar c⌋₊ else 0`.
-- **Curvature and cosmological constant.** `sphereNormalCurvature n = 2 / n` (principal / normal curvature of a 2-sphere of diameter `n`), `sphereGaussianCurvature n = 4 / n²`, `sphereChordStep n a = n * Real.sin (a / n)`, and `cosmologicalConstantBits N ℓ = 3 * Real.pi / (ℓ ^ 2 * (N * Real.log 2))`.
+- **Dimensional gap.** `Nreal d = (d : ℝ) + 1` is a local abbreviation; with it, `theta d = Real.pi / Nreal d` and `coherenceConstantSq d = 2 * (d - 1) / (Nreal d * Real.cos (theta d) ^ 2) * (((Nreal d ^ 2 + 2) / 6) * Real.sin (theta d) ^ 2 - 1)` are the supplier's definitions (`TightBindingCoherenceConstant`, Conventions, where `(d : ℝ) + 1` is written in full), and `CM d = coherenceConstantSq d - 1` is the supplier's `massConstantSq d` (same roadmap, Conventions and §2.2).
+- **Curvature.** `sphereNormalCurvature n = 2 / n` (principal / normal curvature of a 2-sphere of diameter `n`), `sphereGaussianCurvature n = 4 / n²` and `sphereChordStep n a = n * Real.sin (a / n)`.
 - **The chain on `ℂ^d`.** `openChainAdj`, `positionOp`, `expectation`, `variance`, `modeOneState` and `maxCurrent` are the definitions of `OpenTightBindingChain` (Conventions). On `ℂ^d`, `diracExpect A ψ = star ψ ⬝ᵥ (A *ᵥ ψ)`, `diracVariance A ψ = (diracExpect (A * A) ψ).re - (diracExpect A ψ).re ^ 2`, `positionOpC a d` and `openHamiltonianC t d` are the complexifications of `positionOp a d` and `-t • openChainAdj d`, `currentOp t a d = Complex.I • (H X - X H)` with `H = openHamiltonianC t d` and `X = positionOpC a d`, `modeOneVec d` is `modeOneState d` as a vector of `ℂ^d`, and `maxCurrentVec d x = Complex.I ^ x * modeOneVec d x`. On the cube `ℂ^(N³)`, `alongX A = (A ⊗ₖ 1) ⊗ₖ 1`, `alongY A = (1 ⊗ₖ A) ⊗ₖ 1`, `alongZ A = (1 ⊗ₖ 1) ⊗ₖ A`, and `cubeModeOneVec N` is the product of the three chain modes.
-- **Soft-coupling and dark-ring transfer.** `softCoupling κ = 1 / (1 + κ)` and, on an index type `ι` and for `v : ι → ℝ`, `darkRingTransfer κ v = softCoupling κ • Matrix.vecMulVec v v`: the attenuated rank-one coupling through the single mode `v` (rank at most one; for `0 ≤ κ`, exactly one when `v ≠ 0`, while at `κ = -1` the junk value `softCoupling (-1) = 0` makes it the zero matrix). It is not the transfer matrix `(ψ (n + 1), ψ n) ↦ (ψ (n + 2), ψ (n + 1))` of a one-dimensional recursion, which is invertible; for `v ≠ 0` and at least two indices it is singular.
+- **Attenuation and attenuated rank-one matrix.** `attenuation κ = 1 / (1 + κ)` and, on an index type `ι` and for `v : ι → ℝ`, `attenuatedRankOne κ v = attenuation κ • Matrix.vecMulVec v v`: the attenuated rank-one matrix of the vector `v` (rank at most one; for `0 ≤ κ`, exactly one when `v ≠ 0`, while at `κ = -1` the junk value `attenuation (-1) = 0` makes it the zero matrix). It is not the transfer matrix `(ψ (n + 1), ψ n) ↦ (ψ (n + 2), ψ (n + 1))` of a one-dimensional recursion, which is invertible; for `v ≠ 0` and at least two indices it is singular.
 
-## Layer 1: Elemental dimensional uncertainty bit threshold (`BitThreshold`)
+## Layer 1: The dimensional gap (`CM`)
 
-### 1.1 Dimensional bit-gate saturation and opening (`CM`)
+### 1.1 Saturation and opening of the dimensional gap (`CM`)
 
-`CM d = coherenceConstantSq d - 1` is the supplier's `massConstantSq d`. By `TightBindingCoherenceConstant` §2.2 (`massConstantSq_two`, `massConstantSq_three`, and `massConstantSq_pos`), `CM 2 = 0`, `CM 3 = 0`, and `0 < CM d` for all `d ≥ 4`. `CM` is the dimensional gap (saturation at `d = 2, 3`, opening at `d = 4`); its dynamical form is the velocity band of `c` (§5.3), which, for `2 ≤ d` and `t, a ≠ 0`, is empty exactly at `d = 2, 3` and non-empty for `d ≥ 4`, where every state moving in the band has positive uncertainty defect. So, for `2 ≤ d` and `t, a ≠ 0`, the gate `0 < CM d` of `bitsAvailable` is also the condition under which lattice transport in the band of `c` cannot reach the Robertson bound (at `a = 0` the band is empty for every `d`: the speed limit is `0`).
+`CM d = coherenceConstantSq d - 1` is the supplier's `massConstantSq d`. By `TightBindingCoherenceConstant` §2.2 (`massConstantSq_two`, `massConstantSq_three`, and `massConstantSq_pos`), `CM 2 = 0`, `CM 3 = 0`, and `0 < CM d` for all `d ≥ 4`. `CM` is the dimensional gap (saturation at `d = 2, 3`, opening at `d = 4`); its dynamical form is the velocity band of `c` (§5.3), which, for `2 ≤ d` and `t, a ≠ 0`, is empty exactly at `d = 2, 3` and non-empty for `d ≥ 4`, where every state moving in the band has positive uncertainty defect. So, for `2 ≤ d` and `t, a ≠ 0`, the condition `0 < CM d` is also the condition under which transport in the velocity band cannot reach the Robertson bound (at `a = 0` the band is empty for every `d`: the speed limit is `0`).
 *Needs:* `TightBindingCoherenceConstant` §2.2.
 
-### 1.2 Boundary-bit availability (`one_le_bitsAvailable_iff`, `one_le_bitsAvailable_four_iff`)
-
-For `0 < G, hbar, c` and `4 ≤ d`, prove `1 ≤ bitsAvailable G hbar c d A ↔ bitArea G hbar c ≤ A`, and its instance `d = 4` (sanity check: one application of `one_le_bitsAvailable_iff`).
-*Needs:* §1.1; `TightBindingCoherenceConstant` §2.2; `HorizonThermodynamicsAndUnruh` Layer 3.
-*Source:* New framework definition combining Layer 1.1 with `HorizonThermodynamicsAndUnruh`.
-
-## Layer 2: Curvature convergence and boundary-bit cosmological constant
+## Layer 2: Large-diameter curvature limits
 
 ### 2.1 Sphere-diameter curvature limits (`tendsto_sphereNormalCurvature`, `tendsto_sphereGaussianCurvature`, `tendsto_sphereChordStep`)
 
 Sanity checks on the large-diameter spherical geometry definitions: prove `Tendsto sphereNormalCurvature atTop (𝓝 0)`, `Tendsto sphereGaussianCurvature atTop (𝓝 0)`, and `Tendsto (fun n => sphereChordStep n a) atTop (𝓝 a)`.
 *Source:* Elementary differential/Euclidean geometry over `Mathlib` (`tendsto_const_div_atTop_nhds_zero_nat`, `Real.hasDerivAt_sin`).
 
-### 2.2 Boundary-bit cosmological constant (`cosmologicalConstantBits_pos`, `horizonArea_cosmologicalConstantBits`)
+## Layer 3: Attenuation and attenuated rank-one matrices
 
-For `1 ≤ N` and `ℓ ≠ 0`, prove `0 < cosmologicalConstantBits N ℓ` (sanity check), and for all `N : ℕ` and `ℓ : ℝ` (with `1 ≤ N` and `ℓ ≠ 0` in the physical reading), prove `12 * Real.pi / cosmologicalConstantBits N ℓ = (N : ℝ) * (4 * ℓ ^ 2 * Real.log 2)` (sanity check).
-*Needs:* `HorizonThermodynamicsAndUnruh`, Conventions (`bitAreaOfLength`).
-*Source:* *Definition proposed in this roadmap* (no external source; the statements are checks of the stated definitions).
+### 3.1 Attenuation bounds (`attenuation_bounds`)
 
-## Layer 3: Soft-coupling attenuation and dark-ring transfer matrix
+Sanity check: for `0 ≤ κ`, prove `0 < attenuation κ ∧ attenuation κ ≤ 1`.
+*Source:* Elementary real analysis over `Mathlib`.
 
-### 3.1 Soft-coupling bounds (`softCoupling_bounds`)
+### 3.2 Positive semidefiniteness of the attenuated rank-one matrix (`posSemidef_attenuatedRankOne`)
 
-Sanity check: for `0 ≤ κ`, prove `0 < softCoupling κ ∧ softCoupling κ ≤ 1`.
-*Source:* New framework definition (`Tight-Binding Alpha Model`).
+For `0 ≤ κ`, an index type `ι` and `v : ι → ℝ`, prove `(attenuatedRankOne κ v).PosSemidef` (sanity check). For finite `ι` this is `Matrix.posSemidef_vecMulVec_self_star` (stated under `[Finite n]` at the pin) and `Matrix.PosSemidef.smul`; for a general `ι`, `Matrix.PosSemidef` quantifies over finitely supported `x`, and the quadratic form is `attenuation κ * (∑ i, x i * v i) ^ 2 ≥ 0`.
+*Needs:* Layer 3.1 (`0 < attenuation κ` for `0 ≤ κ`).
+*Source:* Proved directly over `Mathlib` (`Mathlib/LinearAlgebra/Matrix/PosDef.lean`).
 
-### 3.2 Positive semidefiniteness of the dark-ring transfer matrix (`posSemidef_darkRingTransfer`)
-
-For `0 ≤ κ`, an index type `ι` and `v : ι → ℝ`, prove `(darkRingTransfer κ v).PosSemidef` (sanity check). For finite `ι` this is `Matrix.posSemidef_vecMulVec_self_star` (stated under `[Finite n]` at the pin) and `Matrix.PosSemidef.smul`; for a general `ι`, `Matrix.PosSemidef` quantifies over finitely supported `x`, and the quadratic form is `softCoupling κ * (∑ i, x i * v i) ^ 2 ≥ 0`.
-*Needs:* Layer 3.1 (`0 < softCoupling κ` for `0 ≤ κ`).
-*Source:* New framework definition (`Tight-Binding Alpha Model`), proved directly over `Mathlib` (`Mathlib/LinearAlgebra/Matrix/PosDef.lean`).
-
-### 3.3 The soft coupling at the Planck scale (`gravitationalCoupling_pos`, `softCoupling_gravitationalCoupling_mem_Ioo`)
-
-The band `E(k) = E₀ - 2 t cos (k a)` of the chain has curvature `2 t a²` at `k = 0`, so its effective mass is `effMass t a = 1 / (2 * t * a ^ 2)` (`ħ = 1`). With the lattice speed limit `maxCurrent t a N` as the speed `c`, the gravitational coupling is `gravitationalCoupling G t a N = G * effMass t a ^ 2 / maxCurrent t a N`, that is `G m*² / (ħ c) = (m* / m_P)²`: the dimensionless coupling of the band mass at the Planck scale. For `0 < G`, `0 < t`, `a ≠ 0` and `2 ≤ N`, prove `0 < gravitationalCoupling G t a N` and `softCoupling (gravitationalCoupling G t a N) ∈ Set.Ioo 0 1`: the soft coupling of 3.1, fed with the Planck-scale coupling, is a strict attenuation.
-*Needs:* §3.1; `OpenTightBindingChain` Layer 2.
-*Source:* `naype888-cloud/Proper-Time-General-Relativity` (Apache 2.0), `Mass.lean` (`ProperTimeGR.effMass_eq`, `ProperTimeGR.gravitationalCoupling_pos`), formalized over Mathlib and Physlib `TightBindingChain`.
-
-## Layer 4: The closing chain on the finite discrete lattice
+## Layer 4: Gap bounds and the closing statement on the finite lattice
 
 Every object of this layer is a finite matrix or a real number attached to a finite chain of `N` sites, a finite Hilbert space `ℂ^d`, or a finite plaquette complex. No continuum limit is taken and no statement on `ℝ⁴` or Minkowski space is made; `N → ∞` means `N` finite and as large as one likes.
 
@@ -67,31 +48,27 @@ For `4 ≤ d`, prove `(94 - 42 * Real.sqrt 5) / 5 ≤ CM d ∧ CM d < Real.pi ^ 
 *Needs:* `TightBindingCoherenceConstant` §1.2, §2.2.
 *Proof sketch:* `CM 4 ≤ CM d` by strict monotonicity on `{d | 3 ≤ d}`; the upper bound is `coherenceConstantSq d < π² / 3 - 2` minus `1`.
 
-### 4.2 The total lattice gap (`latticeTotalGap_pos`)
+### 4.2 The total lattice gap (`minLatticeGap_pos`)
 
-Define `latticeTotalGap N d β = min (chainSpectralGap N) (min (CM d) (stringTension β))`: the spectral gap of the open chain (in units of `|t|`), the dimensional gap, and the string tension of the Z₂ lattice gauge field, which is the log-ratio of the two eigenvalues of its transfer matrix. By associativity of `min` it is the supplier's `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d)` (`TightBindingCoherenceConstant` §2.3), together with the string tension: `latticeTotalGap N d β = min (latticeUnifiedGap N d) (stringTension β)`. For `2 ≤ N`, `4 ≤ d` and `0 < β`, prove `0 < latticeTotalGap N d β`.
+Define `minLatticeGap N d β = min (chainSpectralGap N) (min (CM d) (stringTension β))`: the spectral gap of the open chain (in units of `|t|`), the dimensional gap, and the string tension of the Z₂ lattice gauge field, which is the log-ratio of the two eigenvalues of its transfer matrix. By associativity of `min` it is the supplier's `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d)` (`TightBindingCoherenceConstant` §2.3), together with the string tension: `minLatticeGap N d β = min (latticeUnifiedGap N d) (stringTension β)`. For `2 ≤ N`, `4 ≤ d` and `0 < β`, prove `0 < minLatticeGap N d β`.
 Only the dimensional component has a floor uniform in `N` (4.1); `chainSpectralGap N` tends to `0` as `N` grows.
 *Needs:* `TightBindingCoherenceConstant` §§2.1–2.3; `LatticeTransferMatrixZ2Gauge` §2.1, §2.3.
 
-### 4.3 The closing chain (`tightBindingAlphaModel_closing`)
+### 4.3 The closing statement (`openLatticeGaps_closing`)
 
-For `0 < G, hbar, c, H`, `bitArea G hbar c ≤ A`, `2 ≤ N`, `4 ≤ d`, `0 < β`, `0 < t`, `a ≠ 0`, `0 < v ≤ maxCurrent t a N`, a lattice spacing equal to the side of one bit, `a ^ 2 = 4 * ℓ ^ 2 * Real.log 2`, and a light sheet with `κs ≠ 0`, `As ≠ 0`, `l₀ ≠ 0`, prove the conjunction of:
-- the bit gate: `0 < CM d` and `1 ≤ bitsAvailable G hbar c d A`;
-- the horizon bit: `areaEntropy kB G hbar c (bitArea G hbar c) = kB * Real.log 2` and `0 < horizonBitEnergy G hbar c H`;
-- the curvature limits: `sphereNormalCurvature → 0` and `sphereChordStep n a → a`, with `a` the lattice spacing;
-- the boundary-bit cosmological constant: `12 * Real.pi / cosmologicalConstantBits K ℓ = K * (4 * ℓ ^ 2 * Real.log 2)`;
-- the total lattice gap: `0 < latticeTotalGap N d β`;
+For `2 ≤ N`, `4 ≤ d`, `0 < β`, `0 < t`, `a ≠ 0`, `0 < v ≤ maxCurrent t a N`, `0 ≤ κ`, `m : ℝ` and `n : ℕ`, prove the conjunction of:
+- the dimensional gap: `0 < CM d`;
+- the curvature limits: `sphereNormalCurvature → 0` and `sphereChordStep n a → a`;
+- the total gap: `0 < minLatticeGap N d β`;
 - the staggered (Kogut–Susskind) mass `m`, an arbitrary real (the Yukawa mass of `StaggeredMassBipartiteLattices` Layer 1): every eigenvalue `E` of `staggeredPathHamiltonian t m N` has `|m| ≤ |E|`;
 - the step bound (the lattice speed limit, of Lieb–Robinson type): `n * tauStep t N ≤ n * |a| / v`;
-- Einstein's coupling from the bit: `Clausius (bitEta a) κs Rkk Tkk As l₀ ↔ Rkk = 8 * Real.pi * ℓ ^ 2 * Tkk`, with the same `ℓ` as in the cosmological constant;
-- the Planck-scale soft coupling: `softCoupling (gravitationalCoupling G t a N) ∈ Set.Ioo 0 1`;
-- the common scale, restated: `2 * Real.pi * a ^ 2 = 8 * Real.pi * ℓ ^ 2 * Real.log 2`. This conjunct is the hypothesis `a ^ 2 = 4 * ℓ ^ 2 * Real.log 2` multiplied by `2π` and asks for nothing new: that the lattice spacing `a` (the step of the chain and of the speed limit), the side of one bit and the Planck length `ℓ` of the cosmological constant are one scale is assumed. What the assumption buys is the Clausius conjunct above: with it, the coupling `2π a² / log 2` of the bit (`HorizonThermodynamicsAndUnruh` 4.3) is Einstein's `8π ℓ²` with the `ℓ` of the cosmological constant.
+- the attenuation bounds: `0 < attenuation κ ∧ attenuation κ ≤ 1`.
 
-This is the statement that closes the model; each conjunct other than the restated hypothesis is a result of a supplier node or of Layers 1–3 and 4.2, and no conjunct is proved again here.
-*Needs:* §§1.1–1.2, §§2.1–2.2, §3.3, §4.2; `HorizonThermodynamicsAndUnruh` §3.1, §3.3, §4.3; `StaggeredMassBipartiteLattices` §1.2; `OpenTightBindingChain` §3.1.
+Each conjunct is a result of a supplier node or of Layers 1–3 and 4.2, and no conjunct is proved again here.
+*Needs:* §§1.1, 2.1, 3.1, 4.2; `StaggeredMassBipartiteLattices` §1.2; `OpenTightBindingChain` §3.1.
 *Source:* Combination proposed in this roadmap; every conjunct is cited above.
 
-## Layer 5: The Dirac form of the open chain and the meaning of `C_N(d)`
+## Layer 5: The Dirac form of the open chain and the ratio `C_N(d)²`
 
 This layer joins the open chain of `OpenTightBindingChain` with the closed form of `TightBindingCoherenceConstant`: it proves that `C_N(d)²` is an uncertainty ratio of the chain. The Hilbert space is `ℂ^d`, because the transport `J = i (H X − X H)` has purely imaginary entries.
 
@@ -169,13 +146,12 @@ On `ℂ^(N³)`, put each chain operator on one axis with `alongX`, `alongY` and 
 
 ## Scope and ownership
 
-- This roadmap owns the *Tight-Binding Alpha Model* definitions and combined chain targets (`bitsAvailable`, `sphereNormalCurvature`, `sphereGaussianCurvature`, `sphereChordStep`, `cosmologicalConstantBits`, `softCoupling`, `darkRingTransfer`, `effMass`, `gravitationalCoupling`, `latticeTotalGap`). It also owns the Dirac form of the open chain of Layer 5: `diracExpect`, `diracVariance`, `positionOpC`, `openHamiltonianC`, `currentOp`, `modeOneVec`, `maxCurrentVec`, `diracFluc`, `uncertaintyDefect`, `minUncertainty`, `speedThreshold`, `velocityBand`, `alongX`, `alongY`, `alongZ` and `cubeModeOneVec`.
-- `theta`, `coherenceConstantSq`, `CM` (the supplier's `massConstantSq`), `chainSpectralGap`, `stringTension`, `openChainAdj`, `pathSublattice`, `staggeredPathHamiltonian`, `maxCurrent`, `tauStep`, `planckLengthSq`, `bitArea`, `areaEntropy`, `horizonBitEnergy`, `unruhTemperature`, `areaChange`, `heat`, `Clausius`, and `bitEta` together with `positionOp`, `expectation`, `variance` and `modeOneState`, are the suppliers' definitions (`OpenTightBindingChain` and `TightBindingCoherenceConstant` Conventions, `StaggeredMassBipartiteLattices` Conventions, `LatticeTransferMatrixZ2Gauge` Conventions; `HorizonThermodynamicsAndUnruh` Conventions and Layers 1, 3 and 4), repeated in `Suggested.lean` solely so the statements elaborate against `Mathlib`; `Nreal` is a local abbreviation for `(d : ℝ) + 1`.
-- The identification `12 π / Λ = N (4 ℓ² log 2)` (`cosmologicalConstantBits`) is proposed in this roadmap (no external source); the bit area `4 ℓ² log 2` is supplied by `HorizonThermodynamicsAndUnruh`.
+- This roadmap owns `attenuation`, `attenuatedRankOne`, `minLatticeGap`, the curvature definitions of Layer 2, and the Dirac form of the open chain of Layer 5: `diracExpect`, `diracVariance`, `positionOpC`, `openHamiltonianC`, `currentOp`, `modeOneVec`, `maxCurrentVec`, `diracFluc`, `uncertaintyDefect`, `minUncertainty`, `speedThreshold`, `velocityBand`, `alongX`, `alongY`, `alongZ` and `cubeModeOneVec`.
+- `theta`, `coherenceConstantSq`, `CM` (the supplier's `massConstantSq`), `chainSpectralGap`, `stringTension`, `openChainAdj`, `pathSublattice`, `staggeredPathHamiltonian`, `maxCurrent` and `tauStep`, together with `positionOp`, `expectation`, `variance` and `modeOneState`, are the suppliers' definitions (`OpenTightBindingChain` and `TightBindingCoherenceConstant` Conventions, `StaggeredMassBipartiteLattices` Conventions, `LatticeTransferMatrixZ2Gauge` Conventions), repeated in `Suggested.lean` solely so the statements elaborate against `Mathlib`; `Nreal` is a local abbreviation for `(d : ℝ) + 1`.
+- Horizon thermodynamics, boundary bits, the cosmological constant and the Planck-scale coupling are not part of this roadmap and are not used by it.
 
 ## References
 
 - [AW09] M. H. Al-Hashimi and U.-J. Wiese, *Minimal Position-Velocity Uncertainty Wave Packets in Relativistic and Non-relativistic Quantum Mechanics*, Ann. Physics 324 (2009), 2599–2621, doi:10.1016/j.aop.2009.09.001, arXiv:0907.5178. Eqs. (2.13), (3.10), (3.11) (numbering of arXiv v1), used in 5.2.
 - `leanprover-community/physlib` (Apache 2.0): `PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/LongChainLimit.lean` (5.1) and `PhyslibAlpha/CondensedMatter/TightBindingChain/VelocityBand/Basic.lean`, `VelocityBand/Width.lean` (5.3).
-- `naype888-cloud/Proper-Time-General-Relativity` (Apache 2.0), `Mass.lean` (3.3).
 - Standard `Mathlib` analysis and matrix modules (`tendsto_const_div_atTop_nhds_zero_nat`, `Real.hasDerivAt_sin`, `Matrix.posSemidef_vecMulVec_self_star`).
