@@ -1170,7 +1170,7 @@ quotients of polynomials with constant term `1`, hence power series in `O_E[[X]]
 by descending finitely many representations and maps to one coefficient field (§1.5).
 *Needs:* §§1.2 and 1.5–1.9; the virtual-class target above.
 
-For a finite group `Γ`, discrete, `d` is the decomposition map of
+For a finite group `Γ`, discrete, `d` is the decomposition map of the downstream
 RepresentationTheory/ModularCharactersAndBlocks §2.4 for the `ℓ`-modular system `(E, O_E, k_E)`:
 both send `[V]` to the class of the reduction of any `Γ`-stable lattice in `V`.
 
@@ -3847,7 +3847,7 @@ and subquotients; that the predicate is preserved by restriction to `G_{K'}`, an
 for a finite separable `K'/K_C`, the function field of a smooth projective curve
 geometrically connected over its constant field `𝔽_{q^a}`; and that for a faithful `r` the
 `G`-valued notion is the linear one for `r ∘ ρ`, a closed immersion being injective on `E`-points.
-*Needs:* §§2.8 and 5.13; the number-field target above; ReductiveGroups Layer 1.
+*Needs:* §§1.2, 1.7, 2.8 and 5.13; the number-field target above; ReductiveGroups Layer 1.
 
 **Checks.**
 - `ℚ_ℓ(n)` of `G_K`, `n ∈ ℤ`, is geometric: it is ramified only above `ℓ` (§2.3) and crystalline,
