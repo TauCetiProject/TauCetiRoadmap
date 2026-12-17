@@ -411,8 +411,9 @@ For outcomes in a linear order `O` and stage guesses `δ : ℕ → List O`, defi
   - **restraint change**: the value of `β`'s restraint changes from `s` to `s + 1`, including its
     release; this is not by itself an injury;
   - **injury**: the action taken with the guess `δ s` enumerates a number below a use that `β`
-    protects. In Miller's minimal-pair construction the action taken with `δ s = f_s` is the
-    action of stage `s + 1`, which is chosen below `f_s`.
+    protects. In Miller's minimal-pair construction the action taken with `δ s = f_s` is Miller's
+    stage `s + 1`, which is stage `s` in the convention of this roadmap (it enumerates
+    `A_{s+1} ∖ A_s`) and is chosen below `f_s`.
 
 Prove, under `HasLiminfs δ`:
 
@@ -485,22 +486,30 @@ past a threshold), the length of agreement `l s` and a use bound `U s`. Hypothes
 - `pres` (use principle): a stage computation persists while nothing below its use enters;
 - `agree`: at stages of `T`, both sides converge and agree below `l t`;
 - `use_le`: those uses are at most `U t`;
-- `one_side`: at stage `t + 1`, at most one side receives a number below `U t`;
-- `restrain`: from `t + 1` to the next stage of `T`, nothing below `U t` enters either side;
+- `one_side`: at stage `t`, that is in `A_i(t + 1) ∖ A_i(t)`, at most one side receives a number
+  below `U t`;
+- `restrain`: at the stages strictly between `t` and the next stage `t'` of `T`, that is in
+  `A_i(t') ∖ A_i(t + 1)`, nothing below `U t` enters either side;
 - `l_mono`: `l` does not decrease along `T`.
 
 Prove: from one stage of `T` to the next, and along any two stages `t ≤ t'` of `T`, the side-`0`
 value below `l t` survives and both sides agree on it; if `T` is infinite and the stage values
-converge to `B`, every stage of `T` with `x < l t` already carries `B x`; hence `B x` is the value
-at the first stage of `T` with `x < l t`, a search that computes `B` when `T`, `l` and the stage
-values are computable.
+converge to `B`, every stage of `T` with `x < l t` already carries `B x`; hence, if moreover the
+lengths of agreement are unbounded along `T` (for every `x` some `t ∈ T` has `x < l t`), `B x` is
+the value at the first stage of `T` with `x < l t`, a search that computes `B` when `T`, `l` and
+the stage values are computable.
 
 *Needs:* Mathlib `Nat.findGreatest`, `Nat.find`.
 
 **Checks.**
 
-- `one_side` cannot be dropped: with `T = {0, 2}`, `l = U = 1`, and both sides injured at stage `1`,
-  the other hypotheses hold and the agreed value at stage `0` differs from the one at stage `2`.
+- `one_side` cannot be dropped: with `T = {0, 2}`, `l = U = 1`, and `0` entering both sides at
+  stage `0`, the other hypotheses hold and the agreed value at stage `0` differs from the one at
+  stage `2`.
+- Unboundedness cannot be dropped from the search: with both sides empty at every stage, every
+  value `0` with use `0`, `T = ℕ` and constant length `l = 1`, all six hypotheses hold, `T` is
+  infinite and the stage values converge, but no stage of `T` has `1 < l t`, so the search at `1`
+  never ends.
 
 ### 3.4 True stages and permanent commitments
 
@@ -759,9 +768,10 @@ pair of c.e. degrees. The route is Miller's construction on the tree of §3.2:
   `N_{e₀,e₁}`: `Φ_{e₀}^{A₀} = Φ_{e₁}^{A₁} = B` total implies `B` computable, on even levels with
   outcomes `∞ < ⋯ < 1 < 0`. Positive nodes `β` carry a restraint `R_β` and followers; negative nodes
   `α` carry a length counter `l_α` and a use bound `u_α`; parameters are never reset;
-- **stage `s + 1`**: first the action, chosen below the previous guess `f_s`: the least positive
-  node on `f_s` with outcome `wait` and a follower `x > R_β` with `ψ_{e,s}(x)↓ = 0` puts `x` into
-  `A_i` (at most one number enters `A₀ ∪ A₁` per stage); then the update building `f_{s+1}`
+- **stage `s`** (Miller's stage `s + 1`), which forms `A_{i,s+1}` from `A_{i,s}`: first the
+  action, chosen below the guess `f_s`: the least positive node on `f_s` with outcome `wait` and a
+  follower `x > R_β` with `ψ_{e,s}(x)↓ = 0` puts `x` into `A_{i,s+1}` (at most one number enters
+  `A₀ ∪ A₁` per stage); then the update building `f_{s+1}`
   (§3.2), with `R_β` the maximum of `u_α` over nodes `α` left of `β` and over `α ⊂ β` with
   `β(|α|) ≠ ∞`, and `u_α` raised to the uses of the agreeing computations at `∞` stages;
 - **verification**: each positive requirement acts at most once and is never injured; the true path
@@ -773,8 +783,9 @@ The hypothesis `restrain` of §3.3 is the substantive obligation: between succes
 stages past the threshold, an acting node extends `α ⌢ l_α` or lies right of `α`, so its restraint
 includes `u_α` by the clauses of `R_β`, and it enumerates above it; the threshold is the stage
 after which nodes left of `α` are not visited (§3.1) and positive nodes above `α` have acted
-(each acts at most once). Its derivation uses that the action at stage `s + 1` is chosen below
-`f_s`.
+(each acts at most once). Its derivation uses that the action at stage `s`, which enumerates
+`A_{i,s+1} ∖ A_{i,s}`, is chosen below `f_s`; at an `α ⌢ ∞` stage `t` this is the transition
+`one_side` controls.
 
 *Needs:* §§0.3, 0.4, 3.1–3.3; ComputabilityTheory §§0.2, 9.1.
 
@@ -782,8 +793,8 @@ after which nodes left of `α` are not visited (§3.1) and positive nodes above 
 
 - At most one number enters `A₀ ∪ A₁` per stage. A construction that, between two `α ⌢ ∞`
   stages, enumerated numbers below `u_α` into both sets would violate `one_side` of §3.3, and the
-  Check of §3.3 (`T = {0, 2}`, `l = U = 1`, both sides injured at stage `1`) shows that the agreed
-  value can then change, so `B` would not be computed by the search of §3.3.
+  Check of §3.3 (`T = {0, 2}`, `l = U = 1`, `0` entering both sides at stage `0`) shows that the
+  agreed value can then change, so `B` would not be computed by the search of §3.3.
 
 ### Examples
 

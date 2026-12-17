@@ -1234,9 +1234,9 @@ theorem eq_find (h : Hyp A val use T l U) (hT : T.Infinite) {B : ℕ → ℕ}
 
 /-! ### Check -/
 
-/-- **`one_side` cannot be dropped.** With `T = {0, 2}`, `l = U = 1` and both sides injured at
-stage `1`, the other hypotheses hold (`l_mono` trivially) and `one_side` fails, and the agreed
-value at `0` is replaced by a different agreed value at `2`. -/
+/-- **`one_side` cannot be dropped.** With `T = {0, 2}`, `l = U = 1` and `0` entering both sides at
+stage `0` (in `A i 1 ∖ A i 0`), the other hypotheses hold (`l_mono` trivially) and `one_side`
+fails, and the agreed value at `0` is replaced by a different agreed value at `2`. -/
 theorem not_preserve_without_one_side :
     let A : Fin 2 → ℕ → Set ℕ := fun _ s => if s = 0 then ∅ else {0}
     let val : Fin 2 → ℕ → ℕ → Option ℕ := fun _ s _ => if s = 0 then some 0 else some 1
@@ -1270,6 +1270,20 @@ theorem not_preserve_without_one_side :
     · simpa [A, this, ht'] using hy
   · obtain ⟨i, hi⟩ := h 0 (by simp [T])
     simpa [A] using hi 0 one_pos (by simp [A])
+
+/-- **Unboundedness cannot be dropped from the search.** With both sides empty, every value `0` with
+use `0`, `T = ℕ` and constant length `1`, all hypotheses hold, `T` is infinite and the stage values
+converge, but no stage of `T` has `1 < l t`. -/
+theorem not_unbounded_const_length :
+    Hyp (fun _ _ => ∅) (fun _ _ _ => some 0) (fun _ _ _ => 0) Set.univ (fun _ => 1) (fun _ => 0) ∧
+      (Set.univ : Set ℕ).Infinite ∧
+      (∀ x, ∃ N, ∀ t ≥ N, (fun (_ : Fin 2) (_ _ : ℕ) => some 0) 0 t x = some 0) ∧
+      ¬∀ x, ∃ t, t ∈ (Set.univ : Set ℕ) ∧ x < (fun _ => 1) t := by
+  refine ⟨⟨fun _ _ _ _ _ _ hv _ => hv, fun _ _ _ _ => ⟨0, rfl, rfl⟩, fun _ _ _ _ _ => le_rfl,
+    fun _ _ => ⟨0, fun _ _ h => h⟩, fun _ _ _ _ _ _ h => h, fun _ _ _ => le_rfl⟩,
+    Set.infinite_univ, fun _ => ⟨0, fun _ _ => rfl⟩, fun h => ?_⟩
+  obtain ⟨t, -, ht⟩ := h 1
+  exact lt_irrefl 1 ht
 
 end TauCetiRoadmap.DegreeTheory.Preservation
 
