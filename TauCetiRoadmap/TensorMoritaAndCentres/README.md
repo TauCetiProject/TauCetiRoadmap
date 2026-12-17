@@ -91,7 +91,22 @@ monoidal closure; its objects retain the actual functor and its properties.
 Use Mathlib's monoidal opposite of the endofunctor category to express
 source composition, with object formula F(G(X)) and tensor transformation
 formula α_(G(X)) followed by F'(β_X). Give unitors, associator and the
-left-tensoring strong monoidal functor. Compare the right-module version
+left-tensoring strong monoidal functor. Reuse
+`MonoidalCategory.selfLeftAction`, `curriedActionMop` and its proved
+`curriedActionMopMonoidal` instance, together with
+`actionOfMonoidalFunctorToEndofunctorMop` for the inverse action comparison.
+The generic regular action and the source-ordered action/endofunctor
+construction already exist in Mathlib; the component and algebra-module
+comparisons here use them, rather than rebuilding their monoidal data.
+For a strong monoidal `F : C → D`, obtain the action on `D` by composing
+`F` with this native source-ordered left-tensoring functor and applying
+the native inverse action construction. Record the explicit action
+`X⊲Y = F(X)⊗Y`, associativity map
+`(μ_F(X,X')⁻¹ ⊗ id_Y)` followed by `α_(F(X),F(X'),Y)`, and unit map
+`(ε_F⁻¹ ⊗ id_Y)` followed by `λ_Y`. This is the regular-action
+restriction in EGNO Examples 7.4.1/7.4.7 and Exercise 7.4.8; its general
+carrier and coherence are already native and need no finiteness hypothesis.
+Compare the right-module version
 of §0.2 with this left-module version, including both opposite algebra
 and tensor-order transports. The equivalence of module categories and
 the equivalence of endofunctor tensor categories are distinct comparisons.
@@ -111,7 +126,10 @@ arbitrary colimits in that finite category.
 
 *Needs:* §0.1; Mathlib `ModuleCat`, linear/additive functors, finite
 presentations, right-exactness, filtered colimits, `MonoidalOpposite`
-and `CategoryTheory.endofunctorMonoidalCategory`; Tau Ceti native
+and `CategoryTheory.endofunctorMonoidalCategory`,
+`MonoidalCategory.MonoidalLeftAction.curriedActionMop`,
+`curriedActionMopMonoidal` and `actionOfMonoidalFunctorToEndofunctorMop`;
+Tau Ceti native
 preadditive module/bimodule tensor, Yoneda and Eilenberg–Watts comparisons
 integrated and specialized in this target.
 

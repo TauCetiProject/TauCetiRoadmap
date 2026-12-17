@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.CategoryTheory.Monoidal.Action.End
 
 /-!
 # Tensor Morita and centres
@@ -40,9 +40,9 @@ abbrev SourceEndofunctors (C : Type u) [Category.{v} C] :=
   MonoidalOpposite (C ⥤ C)
 
 /-- The actual left-tensoring functor into source-ordered endofunctors. -/
-def tensoringLeftSource (C : Type u) [Category.{v} C] [MonoidalCategory C] :
+abbrev tensoringLeftSource (C : Type u) [Category.{v} C] [MonoidalCategory C] :
     C ⥤ SourceEndofunctors C :=
-  (MonoidalCategory.tensoringLeft C) ⋙ MonoidalOpposite.mopFunctor (C ⥤ C)
+  MonoidalCategory.MonoidalLeftAction.curriedActionMop C C
 
 /-- Native component formula for the source tensor, not F⋙G. -/
 theorem sourceEndTensor_obj (C : Type u) [Category.{v} C]
@@ -58,11 +58,20 @@ theorem sourceEndTensorHom_app (C : Type u) [Category.{v} C]
       α.app (G.obj X) ≫ F'.map (β.app X) := by
   sorry
 
-/-- README 0.3: actual tensorator/unit data and their coherence are targets.
+/-- README 0.3 reuses Mathlib's proved source-ordered regular-action instance.
 These are suggested forms, never an exhaustive checklist; README is definitive.
-The two component lemmas and this monoidal instance remain admitted. -/
-noncomputable instance tensoringLeftSourceMonoidal (C : Type u)
+Only the two displayed component theorem proofs remain admitted here. -/
+instance tensoringLeftSourceMonoidal (C : Type u)
     [Category.{v} C] [MonoidalCategory C] : (tensoringLeftSource C).Monoidal := by
-  sorry
+  infer_instance
+
+/-- Native restriction of the regular action, README 0.3 and EGNO 7.4.7.
+Its associator uses the inverse tensorator; all action data/coherence come
+from the existing Mathlib inverse action construction. -/
+abbrev actionThroughTensorFunctor {C D : Type u} [Category.{v} C]
+    [Category.{v} D] [MonoidalCategory C] [MonoidalCategory D]
+    (F : C ⥤ D) [F.Monoidal] : MonoidalCategory.MonoidalLeftAction C D :=
+  MonoidalCategory.MonoidalLeftAction.actionOfMonoidalFunctorToEndofunctorMop
+    (F ⋙ tensoringLeftSource D)
 
 end TauCetiRoadmap.TensorMoritaAndCentres
