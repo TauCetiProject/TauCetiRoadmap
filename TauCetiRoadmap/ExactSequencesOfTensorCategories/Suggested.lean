@@ -149,4 +149,6 @@ abbrev tensorKernelInclusionFullyFaithful (F : C ⥤ D) :
     (tensorKernelInclusion F).FullyFaithful :=
   (tensorKernelObjects F).fullyFaithfulι
 
+end
+
 end TauCetiRoadmap.ExactSequencesOfTensorCategories
