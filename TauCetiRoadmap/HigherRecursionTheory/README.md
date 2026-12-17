@@ -62,7 +62,7 @@ infinitary logic, Barwise–Kreisel compactness, and the effective Nadel bound w
 
 - **Carriers.** Baire space is `ℕ → ℕ` and Cantor space `ℕ → Bool`, with the product
   topologies. Pointsets are subsets of `ℕ^k × (ℕ → ℕ)^m`, with tuples of numbers coded by
-  `Nat.pair` and tuples of reals joined coordinatewise.
+  `Nat.pair` and tuples of reals joined by TypeTwoComputability's `join` (§0.1 there), iterated.
 - **Programs.** `φ_e` is Mathlib's `Nat.Partrec.Code.eval (ofNat Nat.Partrec.Code e)`. Oracle
   programs are Tau Ceti's `TauCeti.Oracle.Single.Code`, evaluated by
   `TauCeti.Oracle.Single.Code.eval (O : ℕ →. ℕ)`. A set `Z ⊆ ℕ` is the oracle `Set.oracle Z` (Tau
@@ -93,15 +93,18 @@ infinitary logic, Barwise–Kreisel compactness, and the effective Nadel bound w
 
 ### 0.1 Oracles of reals
 
-A real `x : ℕ → ℕ` is the oracle `(x : ℕ →. ℕ)`. Define the join of finitely many reals. As a
-sanity check on the two conventions, prove that a set `Z ⊆ ℕ` and its indicator function
-`Z.indicator 1 : ℕ → ℕ` give the same oracle computations (`Set.oracle Z` against the coerced
+A real `x : ℕ → ℕ` is the oracle `(x : ℕ →. ℕ)`. The join of two reals is TypeTwoComputability's
+`join` (its §0.1: `join x y (2k) = x k` and `join x y (2k + 1) = y k`), and the join of finitely
+many reals iterates it, `join x₀ (join x₁ (⋯ (join x_{m-2} x_{m-1})))`. As a sanity check on
+the two conventions, prove that a set `Z ⊆ ℕ` and its indicator function `Z.indicator 1 : ℕ → ℕ`
+give the same oracle computations (`Set.oracle Z` against the coerced
 indicator), so set oracles are a special case of real oracles. It holds by definition: Tau Ceti
 defines `Set.oracle Z` as `fun n => Part.some (Z.indicator 1 n)`, which is the coerced indicator by
 `PFun.coe_val`.
 
 *Needs:* Mathlib `PFun.lift`, `PFun.coe_val`; Tau Ceti `Set.oracle`,
-`TauCeti.Oracle.Single.Code.eval`, `TauCeti.Oracle.Single.Code.eval_oracle`.
+`TauCeti.Oracle.Single.Code.eval`, `TauCeti.Oracle.Single.Code.eval_oracle`;
+TypeTwoComputability §0.1.
 
 **Checks.**
 
@@ -1392,6 +1395,9 @@ perfect set theorem, Harrison orders, the Baire property of analytic sets, the G
 topology with the coanalytic form of Silver's theorem, computable infinitary formulas with
 Barwise–Kreisel compactness, and the effective Nadel bound with its sharpness.
 
+Joins of reals are TypeTwoComputability's (§0.1), used here as the oracles of §§1.1, 1.2, 3.1
+and 8.4.
+
 Outside this roadmap:
 
 - admissible sets, Kripke–Platek set theory, `L_α`, `ω₁ᶜᵏ` as the least admissible ordinal above
@@ -1458,6 +1464,11 @@ Outside this roadmap:
   `TauCeti.internalScottRank_le_iff`, `TauCeti.bfEquiv_orbitRank_iff_exists_equiv_comp_eq`,
   `TauCeti.internalScottRank_eq_add_one_of_mem_orbitStable_of_orbitRank_eq`,
   `TauCeti.IsTupleBFSystem`, `TauCeti.IsTupleBFSystem.exists_equiv_comp_eq`.
+
+### From TypeTwoComputability
+
+- §0.1: the join of two streams, `join p x` with `join p x (2k) = p k` and
+  `join p x (2k + 1) = x k`, for the oracles of §§0.1, 1.1, 1.2, 3.1 and 8.4.
 
 ## References
 
