@@ -1,6 +1,7 @@
 import Mathlib
 import TauCeti.RepresentationTheory.Invariants
 import TauCeti.RepresentationTheory.Induction.Mackey.Decomposition
+import TauCeti.RepresentationTheory.Induction.Clifford.Basic
 import TauCeti.RepresentationTheory.Induction.Clifford.Equivalence
 import TauCeti.RepresentationTheory.Induction.Clifford.Correspondence
 import TauCeti.RepresentationTheory.Induction.Clifford.Obstruction.Basic
@@ -13,7 +14,7 @@ The roadmap is `README.md`; this file is not the roadmap. It states the roadmap'
 theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
 definitions those statements need.
 
-The headline theorems are the four of the README's overview:
+The headline theorems are those of the README's overview:
 * Clifford's theorem over every field, in structural and in character form (README §5.2,
   `exists_resFDRep_iso_cliffordSum`, `clifford_restrict_character`);
 * the Clifford correspondence over every field (README §5.3, `clifford_correspondence`);
@@ -25,7 +26,11 @@ The headline theorems are the four of the README's overview:
   proves that the multiplicity functor is fully faithful on these representations
   (`FDRep.cliffordMultiplicityFunctor_map_bijective`); the statement here,
   `exists_cliffordMultiplicityFunctor_obj_iso`, is that every finite-dimensional module is in its
-  essential image.
+  essential image;
+* finite-index semisimplicity transfer (README §5.4): ascent over any field with invertible
+  subgroup index, finite-dimensional restriction with invertible normal-core relative index,
+  and their characteristic-zero equivalence. The native normal-core and Clifford examples at
+  the end of the file exhibit the supplied inputs; the three target statements are admitted.
 
 The compatibility of that description with restriction and induction between intermediate
 subgroups `N ≤ T' ≤ T` (README §7.8) is not stated: the pins define the multiplicity functor only
@@ -145,6 +150,47 @@ theorem clifford_correspondence {k : Type u} {G : Type u} [Field k] [Group G]
         U'.LiesOver (Subgroup.inclusion (TauCeti.le_inertia V)) V →
         Nonempty (TauCeti.indFDRep U ≅ TauCeti.indFDRep U') → Nonempty (U ≅ U')) := by
   sorry
+
+section FiniteIndexSemisimplicity
+
+variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
+
+/-- Mathlib already supplies finite index of the normal core. -/
+example (H : Subgroup G) [H.FiniteIndex] : H.normalCore.FiniteIndex := inferInstance
+
+/-- Tau Ceti already supplies the simple finite-dimensional normal-restriction input. -/
+example (ρ : Representation k G V) (N : Subgroup G) [N.Normal]
+    [ρ.IsIrreducible] [FiniteDimensional k V] :
+    Representation.IsSemisimpleRepresentation (ρ.comp N.subtype) :=
+  Representation.isSemisimpleRepresentation_comp_subtype_of_isIrreducible ρ
+
+/-- README §5.4: average a retraction over left cosets. Neither G nor V need be finite. -/
+theorem semisimple_of_finite_index_restriction
+    (ρ : Representation k G V) (H : Subgroup G) [H.FiniteIndex]
+    (hindex : IsUnit (H.index : k))
+    (hres : Representation.IsSemisimpleRepresentation (ρ.comp H.subtype)) :
+    Representation.IsSemisimpleRepresentation ρ := by
+  sorry
+
+/-- README §5.4: normal restriction followed by ascent from the core inside H.
+Invertibility of [G:H] alone does not suffice for this direction. -/
+theorem semisimple_restriction_of_normalCore_index
+    (ρ : Representation k G V) (H : Subgroup G) [H.FiniteIndex]
+    [FiniteDimensional k V]
+    (hcore : IsUnit (H.normalCore.relIndex H : k))
+    (hρ : Representation.IsSemisimpleRepresentation ρ) :
+    Representation.IsSemisimpleRepresentation (ρ.comp H.subtype) := by
+  sorry
+
+/-- README §5.4: in characteristic zero both finite indices are invertible. -/
+theorem semisimple_iff_finite_index_restriction [CharZero k]
+    (ρ : Representation k G V) (H : Subgroup G) [H.FiniteIndex]
+    [FiniteDimensional k V] :
+    Representation.IsSemisimpleRepresentation ρ ↔
+      Representation.IsSemisimpleRepresentation (ρ.comp H.subtype) := by
+  sorry
+
+end FiniteIndexSemisimplicity
 
 end TauCetiRoadmap.RepresentationTheory.InductionRestriction
 
