@@ -1267,7 +1267,7 @@ Statements placed here whose natural home is elsewhere:
 The following belong to other roadmaps of the family and are not in this roadmap:
 
 - binary, seed, represented and power-invariant Gaussian models, Gaussian geometries over a field, the representation theorem and its consequences, the passage from binary to mixed alphabets, the lift limit, and the weighted central limit theorem with power invariance (EntropyProfilesAndGaussianModelsPartII);
-- the existence of a binary model from a planar price (GaussianModelsFromPlanarPrices and its Part II).
+- the existence of a binary model from a planar price, a statement outside this roadmap that GaussianModelsFromPlanarPrices and its Part II are planned to state.
 
 No statement is about tensors.
 
