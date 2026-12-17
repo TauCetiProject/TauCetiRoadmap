@@ -760,7 +760,7 @@ permutation criterion (Layer 4); Warning's second theorem with Lemma 6.10 and
   modulo `p`) is [NumberFieldArithmetic] 3.10. That the degrees of the irreducible factors of a
   squarefree polynomial over a finite field are the orbit sizes of the Frobenius on its roots is
   Layer 5 of [Galois groups of polynomials], and is in Tau Ceti. The density of factorization
-  patterns modulo primes of a polynomial over `ℤ` is 7.2 of SolvingPolynomialEquationsByRadicals.
+  patterns modulo primes of a polynomial over `ℤ` is 7.2 of PolynomialGaloisGroupsPartIII.
   6.1 is the finite-field statement next to them.
 
 ## Exact supplier contracts
