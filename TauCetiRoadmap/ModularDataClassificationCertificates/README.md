@@ -15,7 +15,10 @@ finite raw fibres of each fusion key, total finiteness conditional on the
 fusion bound derived by §3.3.5 from SubspaceTheorem §8.2 and the owned
 arithmetic adapters, and finite-list bookkeeping for specified complete
 branches. Section 3.3.5 retains those unproved adapters and the separate
-effective-enumeration requirements.
+effective-enumeration requirements. Section 3.4 records the joint eight-part
+completion contract across classification, principal parts, finite equality,
+all-degree arithmetic and orbit bookkeeping, with each source limitation and
+acceptance gate kept explicit.
 
 ## Conventions
 
@@ -1181,6 +1184,189 @@ theorem is not an unrestricted numerical classification theorem or an explicit
 height bound. This numerical conditional reduction retains all its stated
 hypotheses; the native number-field adapters are owned here and unit-equation
 finiteness is owned by SubspaceTheorem §8.2.
+
+### 3.4 Cross-roadmap eight-obligation completion contract
+
+The following ledger fixes the eight logically distinct obligations used by a
+certified rank-at-most-twelve classification.  It is a specification of the
+complete theorem boundary, not a claim that the presently named native or
+prose suppliers have all been proved.  Each acceptance clause is independent:
+a green finite computation, a passing documentation build, or a proof of a
+different row does not discharge it.
+
+1. **Classification scope and exhaustive boundary.**
+   **Statement.**  Rank one has the single normalized raw member and rank two
+   has exactly the eight raw members of §3.1.  For ranks three through eleven,
+   the Appendix G list is exhaustive only for a `FullAdmissible` datum realized
+   by a modular tensor category and satisfying every categorical input listed
+   in §3.2.  Rank twelve additionally assumes `ExceptionalFree`, meaning that
+   none of the twelve lifted levels is 5, 7 or 14.  Unrestricted numerical
+   rank-twelve exhaustiveness is not asserted.
+   **Sources and assumptions.**  Ng–Rowell–Wen v2, Proposition II.1,
+   Proposition II.4, Definition II.5, §III and Appendix G, together with the
+   categorical inputs explicitly itemized in §3.2.  Numerical admissibility,
+   finite search, MTC realization and the categorical hypotheses remain
+   separate assumptions.
+   **Owner and dependencies.**  This roadmap §§1.1–3.2 owns the raw predicate,
+   lift convention, membership and conditional exhaustive theorem;
+   BraidedFusionAndModularData owns only its named categorical suppliers.
+   **Acceptance.**  Produce exact member proofs and pairwise raw-inequivalence
+   proofs, plus one forward theorem whose type retains all realization,
+   categorical and exceptional-level hypotheses.  No finite search log or
+   Appendix table readback substitutes for that theorem.
+
+2. **Exponent and pole bounds.**
+   **Statement.**  Every actual function admitted to a bounded comparison must
+   carry a fixed cusp, translation eigenbasis, exponent lift and componentwise
+   integer bounds `N_i` such that every coefficient below `−N_i` vanishes.
+   These data must be transported exactly under a gauge, cusp or basis change.
+   Rank, finite translation order and a fixed representation do not supply a
+   uniform pole bound: the family `J^m` is the scalar weight-zero control.
+   **Sources and assumptions.**  VectorValuedModularFunctions §§2.1–2.2 fixes
+   actual exponents and their integer-lift transport;
+   PrincipalPartsOfVectorValuedModularForms §§1.1,4.1 fixes the bounded actual
+   space.  Gannon 2013 §2 and §3.2 supplies the exponent-dependent
+   principal-part conventions, not a uniform bound for an arbitrary family.
+   **Owner and dependencies.**  The consumer defining `Allowed` owns its
+   no-loss bounds; the two vector-valued roadmaps own the coefficient and gauge
+   dictionaries.
+   **Acceptance.**  Prove the all-object vanishing statement in the selected
+   coordinates and every required transport equivalence.  A sampled prefix,
+   asymptotic estimate or input-by-input bound is insufficient for a uniform
+   family claim.
+
+3. **Allowed-space parameterization.**
+   **Statement.**  For the bounded space `W_N=P_λ⁻¹(Q_N)`, use the actual image
+   `R_N=range(P_λ)∩Q_N` and kernel `K=ker(P_λ)`.  After choosing actual bases
+   and lifts, every `F∈W_N` has unique coordinates
+   `F=Σ_a z_a X_a+Σ_b t_b H_b`; every displayed combination lies in `W_N`.
+   The range may be proper and the kernel may be nonzero.
+   **Sources and assumptions.**  PrincipalPartsOfVectorValuedModularForms
+   §§2.1,4.1 and Gannon 2013 Theorem 3.2(a),(b), with that source's stated
+   sketch/in-preparation limitation retained.  The independently qualified
+   congruence or finite-index specializations may replace the general
+   finite-kernel input.
+   **Owner and dependencies.**  PrincipalPartsOfVectorValuedModularForms owns
+   the actual principal map, finite kernel, bounded exact sequence and lifts;
+   native finite-dimensional linear algebra owns only the abstract basis
+   manipulations.
+   **Acceptance.**  Verify the exact sequence, actual lifts, both directions of
+   the coordinate identity and uniqueness.  Coordinates over `ℂ` do not become
+   a finite integer catalogue without a separately proved lattice and bounds.
+
+4. **Finite data imply complete equality.**
+   **Statement.**  Equality follows from a finite key only inside one qualified
+   branch: an injective principal/augmented key on the same bounded actual
+   space; the unit-circle direct cutoff of
+   PrincipalPartsOfVectorValuedModularForms §4.2a; the scalar Sturm interval of
+   VectorValuedModularFunctions §§4.1–4.2 after kernel containment and all-cusp
+   pole clearing; or full initial jets for two actual solutions of the same
+   exact regular ODE.  Matching an unqualified Fourier prefix is not enough.
+   **Sources and assumptions.**  Gannon 2013 §3.2 and §3.5 provide source
+   context for principal coordinates; the Sturm branch uses the native
+   finite-index Sturm theorem with the exact subgroup width; the direct cutoff
+   is the deduction stated in PrincipalPartsOfVectorValuedModularForms §2.1d.
+   **Owner and dependencies.**  The corresponding vector-valued roadmap owns
+   each injectivity theorem; CertifiedModularFunctionComputation consumes it
+   and does not infer it from collocation.
+   **Acceptance.**  The theorem type must quantify over two actual members,
+   retain the common representation, gauge, pole and membership hypotheses,
+   and conclude equality on all of the upper half-plane.  Repeated eigenvalues,
+   zero components and linear value relations must follow the degenerate-case
+   rules of PrincipalPartsOfVectorValuedModularForms §4.2.
+
+5. **All-coefficient integrality.**
+   **Statement.**  In one fixed actual coordinate system prove
+   `∀i,n, ∃z:ℤ, c_i(n)=(z:ℂ)`.  Valid sufficient routes are membership in an
+   all-degree integer coefficient module, stabilized products of integer
+   formal units followed by the exact same-object analytic bridge, or an exact
+   recurrence with denominator clearing, all-index divisibility and separately
+   integral resonant data.
+   **Sources and assumptions.**  CertifiedModularFunctionComputation
+   §§4.1–4.2,4.6 and the native power-series coefficient/unit APIs named there.
+   This is an elementary arithmetic target; no public Gannon result is cited
+   as an automatic integrality theorem for arbitrary candidates.
+   **Owner and dependencies.**  CertifiedModularFunctionComputation owns the
+   arithmetic induction and formal-to-actual transport; any lattice, product,
+   recurrence and divisibility provider retains its own hypotheses.
+   **Acceptance.**  Kernel-check every degree, including initial and resonant
+   indices, and identify the formal realization with the same actual function.
+   Integer-looking enclosures or any fixed finite prefix do not qualify.
+
+6. **All-coefficient nonnegativity.**
+   **Statement.**  In the same fixed coordinates prove reality and
+   `0≤Re(c_i(n))` for every component and degree.  A sufficient certificate is
+   an exact finite prefix together with an effective cutoff and, for every
+   later degree, a real grouped main term and whole-tail error satisfying
+   `|c_i(n)−M_i(n)|≤E_i(n)≤M_i(n)`, with explicit zero or next-scale treatment
+   of every cancellation class.
+   **Sources and assumptions.**  CertifiedModularFunctionComputation §4.7.
+   Its Bessel/Rademacher subbranches retain their precise multiplier,
+   convergence and effective-constant hypotheses.  Whalen's convergence and
+   Kloosterman estimates do not identify an arbitrary selected function or
+   furnish the required certified constants automatically.
+   **Owner and dependencies.**  The exact coefficient-expansion provider owns
+   the main term and tail; CertifiedModularFunctionComputation owns the final
+   real-order deduction.  Integrality is independent and is combined only
+   afterwards to obtain natural-number witnesses.
+   **Acceptance.**  Verify the prefix and the quantified whole-tail theorem,
+   including the cutoff boundary and exceptional sets.  Plots, implicit
+   asymptotics and finitely many large-degree checks are not evidence for this
+   row.
+
+7. **Candidate-enumeration completeness.**
+   **Statement.**  For specified finite branch data `(I,X_i,f_i,Z_i)`, prove
+   the four hypotheses of §3.3.4: branch coverage, exact raw-fibre reduction,
+   member soundness and invariance of `FullAdmissible`; then derive the finite
+   list iff.  Abstract total finiteness additionally needs the uniform fusion
+   bound supplied by §3.3.5.  An effective enumeration further needs explicit
+   height or coordinate bounds, certified ideal/unit enumeration and a stopping
+   theorem.
+   **Sources and assumptions.**  This roadmap §§3.3.1–3.3.5; Evertse Theorem 1
+   and SubspaceTheorem §8.2 for nondegenerate affine S-unit finiteness; BNRW
+   Theorem 3.19 and Algorithm 4.1 for rank-finiteness context.  A bound on the
+   number of solutions is not an effective list.
+   **Owner and dependencies.**  This roadmap owns fixed-field transport,
+   formal-codegree integrality, ideal-support transport, the spectral fusion
+   bound and branch assembly.  SubspaceTheorem owns its S-unit theorem.
+   **Acceptance.**  Supply exact finite carriers and a no-loss/stopping proof,
+   then check every retained member and every excluded branch.  A solver's
+   termination or a list matching a published count is insufficient without
+   these proofs.
+
+8. **Equivalence, duplicates and degeneracies.**
+   **Statement.**  Quotient only by `RawEquivalent`: simultaneous relabeling
+   fixing the unit and transporting S, T and duality.  Do not quotient by
+   Galois conjugation, a different linear lift, a direct-sum decomposition or
+   a basis change unless a separate theorem explicitly enlarges the relation.
+   Choose one representative per raw orbit and prove pairwise inequivalence.
+   Preserve repeated translation eigenvalues, zero components or spaces,
+   proper principal images, nonzero kernels, resonant recurrence freedoms and
+   empty coordinate intervals exactly as specified in
+   PrincipalPartsOfVectorValuedModularForms §4.2.
+   **Sources and assumptions.**  Ng–Rowell–Wen Definition II.5/equation (41)
+   for the raw convention; this roadmap §§1.2,3.3.4 and
+   PrincipalPartsOfVectorValuedModularForms §4.2 for the degeneracies.
+   **Owner and dependencies.**  This roadmap owns raw-equivalence invariance
+   and orbit bookkeeping; each analytic or recurrence owner transports its own
+   degenerate carriers.
+   **Acceptance.**  Prove equivalence-relation laws, predicate invariance,
+   orbit coverage and pairwise inequivalence, and exercise each applicable
+   boundary case without dividing by a zero coordinate or silently deleting a
+   kernel/free parameter.
+
+The global completion theorem may compose these rows only in the forward DAG:
+actual classified input → bounded actual space and exact coordinates →
+qualified finite key and same-function reconstruction → all-degree arithmetic
+predicates → no-loss finite candidate list modulo raw equivalence.  No reverse
+edge from a surviving finite key, a formal series, or an accepted external
+certificate establishes actual modularity, categorical realization or one of
+the omitted all-index obligations.
+
+*Needs:* This roadmap §§1.1–3.3; VectorValuedModularFunctions §§2.1–2.2,
+4.1–4.2; PrincipalPartsOfVectorValuedModularForms §§1.1,2.1,4.1–4.3; and
+CertifiedModularFunctionComputation §§4.1–4.2,4.6–4.8.  This ledger records
+their joint acceptance boundary and does not transfer ownership among them.
 
 ## Ownership, references and credits
 
