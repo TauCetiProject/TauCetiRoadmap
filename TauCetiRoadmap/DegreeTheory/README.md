@@ -655,7 +655,11 @@ construction with persistent commitments and true stages, with no tree:
   agreement `Φ_{e,t}^{A}(y) = C_t(y)`, `y < n`; those of `N_e` record a convergent `Φ_{e,t}^A(e)`;
 - **stage `s`**: code (each element of `B` in column `i` enters `A` unless it is below a current
   commitment of some `R_e` or `N_e` with `e ≤ i`; elements wait, they are not discarded), then
-  discard injured commitments, then commit under the hat convention.
+  discard injured commitments, then commit under the hat convention. Only the requirements `R_e`,
+  `N_e` with `e < s` commit at stage `s`, and each of them commits once for every eligible length:
+  `R_e` makes a commitment of length `n` for every `n > 0` such that `Φ_{e,s}^{A}(y) = C_s(y)` for
+  all `y < n` with uses at most `s`, and `N_e` commits when `Φ_{e,s}^A(e)↓`. So every stage makes
+  finitely many new commitments, as §3.4 requires.
 
 Invariants: only coding enumerates `A`; column `i` respects every current commitment of `R_e`,
 `N_e` with `e ≤ i`; a commitment is released only by injury, never because `C_s` changes; the
@@ -668,7 +672,13 @@ described by a flag (finite or cofinite) and a canonical finite set. Verificatio
   commitment permanent, so permanent lengths are unbounded, and searching for a commitment correct
   on the earlier columns computes `C`, a contradiction;
 - **(C)** permanent agreement lengths of `R_e` are bounded (§3.4, by (B)), so the uses of permanent
-  commitments of `R_e` and `N_e` are bounded;
+  commitments of `R_e` and `N_e` are bounded. Given computable descriptions of the columns below
+  `e`, the question "is there a permanent commitment of `R_e` of length at least `n`?" is c.e., by
+  (A): search the stages for a commitment of that length whose segment is correct on those columns.
+  So `∅′` finds the bound on lengths as the least `n` with a negative answer, and likewise the bound
+  on the uses of permanent commitments of `R_e` and `N_e`, as the least `u` for which "is there a
+  permanent commitment with use at least `u`?" has a negative answer. This is what makes the
+  induction below uniform;
 - **`A` is infinite**, so that §3.4 provides true stages beyond every stage: if `A` were finite,
   nothing would enter `A` after some stage, so no commitment would be injured afterwards and every
   commitment made after that stage would be permanent. `A` would be computable, so `Φ_e^A ≠ C` at
@@ -680,11 +690,12 @@ described by a flag (finite or cofinite) and a canonical finite set. Verificatio
   with `e ≤ i` is permanent, simultaneously for all `e`, so column `i` of `A` differs from column
   `i` of `B` only below a bound `U_i` (§3.4: simultaneous window and column lemma);
 - **`A′ ≤_T J`**, by induction on `i` uniformly in `J`: given the column descriptions below `i`,
-  `∅′` computes the bounds of (C), and `J` says whether column `i` of `B` is finite. Column `i` of
-  `B` is an initial segment of `{i} × ℕ`, so if it is finite `∅′` finds its length `n₀` as the
-  least `y` with `⟨i, y⟩ ∉ B` (a `Π⁰₁` question); `∅′` then decides which of the finitely many
-  elements of column `i` of `B` below `U_i` never enter `A`, every other element of that column
-  entering by (D). This describes column `i` of `A`. `A′(e)` is decided by (A);
+  `∅′` computes the bounds of (C) by the searches described there, and `J` says whether column `i`
+  of `B` is finite. Column `i` of `B` is an initial segment of `{i} × ℕ`, so if it is finite `∅′`
+  finds its length `n₀` as the least `y` with `⟨i, y⟩ ∉ B` (a `Π⁰₁` question); `∅′` then decides
+  which of the finitely many elements of column `i` of `B` below `U_i` never enter `A`, every other
+  element of that column entering by (D). This describes column `i` of `A`. `A′(e)` is decided by
+  (A);
 - **`J ≤_T A′`**: `J(x) = 1 - lim_y A(⟨x, y⟩)`, by the Limit Lemma relative to `A`;
 - **`C ≰_T A`**: (B) for every `e`.
 
