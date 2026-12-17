@@ -85,7 +85,7 @@ Source: DMNO Definition 5.10, Lemma 5.12, Theorem 5.13 and Corollary 5.14.
 
 Use `TauCeti.FiniteQuadraticModule`, `TauCeti.FiniteQuadraticModule.IsMetabolic`, `TauCeti.FiniteQuadraticModule.primaryDecomposition` and `TauCeti.FiniteQuadraticModule.nonempty_isometry_iff_bilinear_isometry_and_gaussSign_eq`, as recorded by IntegralLattices milestones 1G–1H. Along a specified compatible root-of-unity embedding ℚ/ℤ→k× compare these forms with the k×-valued metric groups of ConcreteFusionCategories §2.1. Consume the arithmetic Witt quotient, product/inverse, isotropic reduction and prime-primary relations from FiniteQuadraticModuleWittTheory §§1.1, 2.1–2.2. Construct its injective map to the categorical Witt group, identifying each arithmetic isotropic reduction with local modules over the regular algebra of the associated Tannakian subgroup.
 
-Transport the supplier’s explicit prime-primary generators and relations to pointed metric categories, preserving the chosen root-of-unity embedding. No second arithmetic Witt quotient or prime-primary classification is constructed here. For Ising braidings construct a pointed metric ℤ/4 representative of the square of the Witt class and prove this pointed class has order 8. Injectivity of W_pt→W then gives exact order 16 for the Ising class. Over ℂ also compute the positive spherical Gauss-sum comparison.
+Transport the supplier’s explicit prime-primary generators and relations to pointed metric categories, preserving the chosen root-of-unity embedding. No second arithmetic Witt quotient or prime-primary classification is constructed here. Starting from the supplied Ising fusion category TY(ℤ/2,χ,τ), classify its braidings, prove that they are nondegenerate and compute their multiplicative central charges as primitive sixteenth roots of unity (DGNO Appendix B). Construct a pointed metric ℤ/4 representative of the square of the Witt class and prove this pointed class has order 8. Injectivity of W_pt→W then gives exact order 16 for the Ising class. Over ℂ also compute the positive spherical Gauss-sum comparison.
 
 Source: DMNO §5.3, Proposition 5.17, Lemma 5.27 and §6.4 item (3); DGNO Lemma B.24.
 
@@ -128,12 +128,18 @@ Prove the weak-anisotropic classification used in this deduction, with
 induction on FP dimension: the integral case is pointed, and the
 nonintegral case splits off an Ising factor. Include the characteristic
 pointed/adjoint subcategory and centralizer comparisons, the Tannakian
-versus sVec reduction, and the multiplicity-free generalized
-Tambara–Yamagami step. Establish closure of the selected subcategories
-and de-equivariantizations under weak group-theoreticalness through the
-actual witnesses of FusionArithmeticAndLifting, rather than replacing
-that property by weak integrality. Use finite simple families to make
-the induction and choices explicit.
+versus sVec reduction. Prove the existence input: an integral weakly
+group-theoretical braided fusion category is pointed or contains a
+nontrivial Tannakian subcategory, and in the Γ-anisotropic case the latter
+may be chosen of prime dimension (Natale Theorem 3.1 and Corollary 3.2).
+For the multiplicity-free generalized Tambara–Yamagami step, prove that a
+nondegenerate braided category with those fusion rules is braided equivalent
+to I ⊠ D for an Ising category I and a pointed category D (the earlier paper
+cited as [21] in Natale 2017, Theorem 5.5). Establish closure of the selected
+subcategories and de-equivariantizations under weak group-theoreticalness
+through the actual witnesses of FusionArithmeticAndLifting, rather than
+replacing that property by weak integrality. Use finite simple families to
+make the induction and choices explicit.
 
 For any weakly group-theoretical fusion category A, not assumed braided
 or integral, choose a maximal Tannakian subcategory of Z(A), form its
@@ -144,17 +150,21 @@ Construct the transported centre/equivariantization equivalence,
 including its tensorators, braiding and forgetful comparison.
 
 For this centre specialization, transport the canonical positive
-spherical structure over ℂ. Its multiplicative central charge is 1
-and is unchanged by the core construction; pointed factors have
+spherical structure over ℂ. Prove τ⁺(Z(A)) = dim(A), hence that its
+multiplicative central charge is 1, and prove that multiplicative central
+charge is unchanged on passing to the neutral component in the core
+construction (DGNO §6.2). Pointed factors have
 eighth-root central charge and an Ising factor has primitive
 sixteenth-root charge, so the Ising alternative is impossible. This
 argument does not declare Z(A) integral when A is merely weakly
 group-theoretical. For a general algebraically closed characteristic-zero
 field use the finite field-of-definition and descent comparison.
 
-Source: Natale, arXiv:1704.03523v1, Theorem 1.1 and Theorems 4.1–4.2;
-Green–Nikshych, arXiv:1911.02633v1, Proposition 3.10. Their locators are
-to the stated arXiv versions.
+Source: Natale, arXiv:1704.03523v1, Theorem 1.1, Theorem 3.1,
+Corollary 3.2 and Theorems 4.1–4.2, including its citation [21],
+Theorem 5.5; DGNO §6.2 and Appendix B; Green–Nikshych,
+arXiv:1911.02633v1, Proposition 3.10. The arXiv locators are to the
+stated versions.
 
 *Needs:* §§3.2, 4.1–4.2; FusionArithmeticAndLifting §§0.1–0.3;
 BasedRingsAndFusionGradings §3.3; ConcreteFusionCategories §§2.1–2.2,
@@ -186,7 +196,7 @@ FiniteTensorAndExactModuleCategories §§0.4–0.5 supplies finite Deligne produ
 
 ### From ConcreteFusionCategories, BraidedFusionAndModularData, PivotalSpherical and TannakianCategories
 
-ConcreteFusionCategories §§2.1–2.2 and 3.1–3.2 supplies metric pointed and Ising examples. BraidedFusionAndModularData §§0.1–0.2, 1.2, 2.3, 3.1 and 4.1–4.2 supplies centralizers, centre nondegeneracy, twists and Gauss data. PivotalSpherical §6.3 supplies canonical positive structures only in the complex comparison; the algebraic Ising Witt relation is proved separately. TannakianCategories §4.4 supplies Tannakian recognition for the core.
+ConcreteFusionCategories §§2.1–2.2 and 3.1–3.2 supplies metric pointed examples and the Ising fusion category TY(ℤ/2,χ,τ), but not its braidings or central charge. BraidedFusionAndModularData §§0.1–0.2, 1.2, 2.3, 3.1 and 4.1–4.2 supplies centralizers, centre nondegeneracy, twists and Gauss data. PivotalSpherical §6.3 supplies canonical positive structures only in the complex comparison; the algebraic Ising Witt relation is proved separately. TannakianCategories §4.4 supplies Tannakian recognition for the core.
 
 ### From FusionArithmeticAndLifting and BasedRingsAndFusionGradings
 
@@ -196,7 +206,7 @@ FusionArithmeticAndLifting §§0.1–0.3 supply actual extension/Morita witnesse
 
 - Etingof, Gelaki, Nikshych and Ostrik, Tensor Categories, AMS, 2015, §8.27.1 and §8.27.3, with §§8.8 and 8.23 as construction inputs.
 - Davydov, Müger, Nikshych and Ostrik, [The Witt group of non-degenerate braided fusion categories](https://arxiv.org/html/1009.2117), Journal für die reine und angewandte Mathematik 677 (2013), especially §§3–5 and Theorem 5.13.
-- Drinfeld, Gelaki, Nikshych and Ostrik, [On braided fusion categories I](https://arxiv.org/html/0906.0620), Selecta Mathematica 16 (2010), §5 for cores and their symmetry images.
+- Drinfeld, Gelaki, Nikshych and Ostrik, [On braided fusion categories I](https://arxiv.org/html/0906.0620), Selecta Mathematica 16 (2010), §5 for cores and their symmetry images, §6.2 for central charge under modularization, and Appendix B for Ising braidings and central charge.
 
 - Davydov, Nikshych and Ostrik, [On the structure of the Witt group of braided fusion categories](https://arxiv.org/html/1109.5558), Selecta Mathematica 19 (2013), §3.2.
 

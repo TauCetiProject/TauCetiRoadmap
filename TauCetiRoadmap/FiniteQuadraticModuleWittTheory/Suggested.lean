@@ -22,7 +22,7 @@ open TauCeti TauCeti.FiniteQuadraticModule
 
 universe u v w
 
-/-- README 1.1; DGNO Definition A.33: isometric isotropic reductions. -/
+/-- README 1.1; DGNO §A.7.1 and Lemma A.32: isometric isotropic reductions. -/
 def WittEquivalent (A : FiniteQuadraticModule.{u})
     (B : FiniteQuadraticModule.{v}) : Prop :=
   ∃ (H : AddSubgroup A) (hH : A.IsIsotropic H)
@@ -47,8 +47,9 @@ theorem wittEquivalent_trans (A : FiniteQuadraticModule.{u})
     WittEquivalent A C := by
   sorry
 
-/-- README 1.1; DGNO Lemma A.35: the metabolic criterion is a theorem,
-not the definition of the Witt relation. -/
+/-- README 1.1; derived from DGNO §A.7.1, Remark A.34 and the proof of
+Lemma A.35: the metabolic criterion is a theorem, not the definition of the
+Witt relation. -/
 theorem wittEquivalent_iff_isMetabolic (A : FiniteQuadraticModule.{u})
     (B : FiniteQuadraticModule.{v}) (hA : A.IsNondegenerate) (hB : B.IsNondegenerate) :
     WittEquivalent A B ↔ (A.prod B.neg).IsMetabolic := by

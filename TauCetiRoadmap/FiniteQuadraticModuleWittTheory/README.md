@@ -100,7 +100,8 @@ vanishing. Descend it by §1.1 to a homomorphism
 native sign and prove compatibility with isotropic reduction. The
 metric-group comparison belongs to §2.2. Prove surjectivity using the native
 discriminant form of A₁, whose sign is 1. This uses the proposed quotient
-name of §1.1; neither the quotient type nor this map is declared yet.
+name of §1.1; the quotient type and this map are README targets, not
+declarations of `Suggested.lean`.
 
 This target does not prove the eighth-root Gauss-sum theorem again.
 It does not identify the kernel with zero. The stronger prime-local Gauss
@@ -183,7 +184,7 @@ Source: DGNO §§2.11.1–2.11.3 and A.7; DMNO §5.3. The categorical
 homomorphism and its injectivity are DMNO Proposition 5.17 and belong to
 BraidedFusionWittAndCores §3.2.
 
-*Needs:* §§1.1–1.2; Mathlib roots of unity, torsion units and
+*Needs:* §§0.1, 1.1–1.2; Mathlib roots of unity, torsion units and
 algebraically closed fields; the native quadratic/polar pairing API.
 
 ## Scope and ownership
