@@ -49,9 +49,9 @@ theorem exists_monoidal (M : TauCeti.CrossedModule T H) :
           (objEquiv M).symm X * (objEquiv M).symm Y) ∧
         (∀ {X X' Y Y' : M.QuotientCategory} (f : X ⟶ X') (g : Y ⟶ Y'),
           label (f ⊗ₘ g) = label f * M.act ((objEquiv M).symm X) (label g)) ∧
-        (∀ X Y Z : M.QuotientCategory, label (α_ X Y Z).hom = (1 : H)) ∧
+        (∀ X Y Z : M.QuotientCategory, label (α_ X Y Z).hom = (1 : T)) ∧
         (∀ X : M.QuotientCategory,
-          label (λ_ X).hom = (1 : H) ∧ label (ρ_ X).hom = (1 : H)) := by
+          label (λ_ X).hom = (1 : T) ∧ label (ρ_ X).hom = (1 : T)) := by
   sorry
 
 /-- README 2.2: every internal group in Cat has an underlying groupoid. -/
