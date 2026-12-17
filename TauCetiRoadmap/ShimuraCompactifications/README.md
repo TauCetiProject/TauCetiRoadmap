@@ -56,7 +56,9 @@ the characteristic-zero compactification. Layer 4 builds Hecke maps and shows th
 cohomology of a locally free sheaf of finite rank, and of its twist by the boundary ideal, does not
 depend on the cone system. Layers 3 and 5 extend Layers 2 and 4 to general pure Shimura data. Layer
 6 treats degenerating abelian schemes; Layers 7 and 8 build the integral PEL and Hilbert
-compactifications.
+compactifications. Layer 9 identifies the generic 1-motive of degeneration data with that of its
+symmetric data and, over `ℂ`, the analytic quotients of polarized 1-motives near the boundary with
+the fibres of Mumford's construction.
 
 ## How to read the build
 
@@ -70,7 +72,8 @@ Klingen correspondence, uses Layer 4). Layer 7 assembles Layers 0–6 into integ
 compactifications. Layer 8 uses Layers 0, 1, 4 and 6 and the generic results 7.32–7.33, but not the
 good-prime models of Layer 7: its Hilbert models at primes dividing the discriminant are built
 directly, by Layer 0 charts, Layer 6 families and the gluing theorem 8.57. The elementary arithmetic of 8.1–8.8 and 8.16–8.20 is independent of everything else.
-Its Koecher support theorem 8.5 is a theorem of Tau Ceti.
+Its Koecher support theorem 8.5 is a theorem of Tau Ceti. Layer 9 uses 6.3–6.6 and 6.8 and the
+1-motives of AbelianSchemesAndArithmeticModuli, and no later layer uses it.
 
 Numerical labels are reference labels. Build 0.21 before 0.8; 2.8 before 2.5 and 2.10 before
 2.9; 6.8 before 6.6; 7.32–7.33 before 7.13–7.16, and 7.31 before 7.20–7.22. In Layer 8,
@@ -113,7 +116,7 @@ Build 8.33 before 8.32, and 8.55 before 8.44.
   discriminant come from Layer 8, never from Layer 7.
 - Cross-roadmap references use the named roadmap's sections: SchemeAndStackFoundations Layers 0–4;
   AdicSpacesPartII Layer R1; AdicSpacesPartIII Layers F0, R2 and R3;
-  AbelianSchemesAndArithmeticModuli A0–A6; PELModuli M0–M6;
+  AbelianSchemesAndArithmeticModuli A0–A7; PELModuli M0–M6;
   HilbertModularVarietiesAndShimuraCurves H0–H5; ShimuraVarieties §§P.1–P.3 and Layers 0–8;
   ShimuraData §1.1 and Layers 3–4; NeronModelsAndSemistableAbelianVarieties Layers 1–3;
   ModularCurvesPartII Layers 3–9; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2;
@@ -1821,9 +1824,10 @@ Standing hypotheses of the layer:
 
 ### 6.1 Semi-abelian schemes
 
-Use the semi-abelian family predicate of ArakelovGeometryAndAbelianHeights §2.0.
-`SemiAbelianScheme` denotes a smooth separated commutative group scheme of finite presentation with
-that supplied fibrewise predicate, rather than a second predicate or a chosen torus extension. Its
+Use the semi-abelian schemes of AbelianSchemesAndArithmeticModuli A7.1, which are the semi-abelian
+families of ArakelovGeometryAndAbelianHeights §2.0. `SemiAbelianScheme` denotes a smooth separated
+commutative group scheme of finite presentation with that supplied fibrewise predicate, rather than
+a second predicate or a chosen torus extension. Its
 geometric fibres are extensions of abelian varieties by tori. The relative dimension and the
 character sheaf of the maximal fibrewise torus (6.2) are part of its API. A global extension by a
 relative torus exists only on loci where the toric rank is locally constant; it is not part of the
@@ -1834,9 +1838,10 @@ under base change ([Lan], Definition 3.3.1.1 and Remarks 3.3.1.2–3.3.1.3, pp. 
 
 The API: `SemiAbelianScheme.baseChange`; `SemiAbelianScheme.characterSheaf`;
 `SemiAbelianScheme.ofAbelian` (an abelian scheme, with zero character sheaf);
-`SemiAbelianScheme.constantRankExtension` (on a locus of constant toric rank, an extension of an
-abelian scheme by a torus); `SemiAbelianScheme.ofGroup` and `SemiAbelianScheme.ext` (the conditions
-are properties of a group scheme, so no torus splitting is chosen); and `SemiAbelianScheme.hodgeBundle`:
+`SemiAbelianScheme.constantRankExtension` (on a locus of constant toric rank, the extension of an
+abelian scheme by a torus of AbelianSchemesAndArithmeticModuli A7.1); `SemiAbelianScheme.ofGroup`
+and `SemiAbelianScheme.ext` (the conditions are properties of a group scheme, so no torus splitting
+is chosen); and `SemiAbelianScheme.hodgeBundle`:
 the Hodge bundle `E = e^*Ω¹_{G/S}`, locally free of rank the relative dimension, with determinant
 `ω = det E`, compatible with base change, and on a constant-rank stratum with extension
 `0 → T → G → A → 0` an exact sequence `0 → e^*Ω¹_A → E → X(T) ⊗ O_S → 0`, dual to
@@ -1844,7 +1849,8 @@ the Hodge bundle `E = e^*Ω¹_{G/S}`, locally free of rank the relative dimensio
 `χ ↦ dχ/χ`). This Hodge bundle is the one used in
 Layers 6–8, and AutomorphicBundles builds its coefficient bundles on it. *Needs:*
 ArakelovGeometryAndAbelianHeights §2.0;
-AbelianSchemesAndArithmeticModuli A0.1 (abelian schemes), A1.3 (invariant differentials);
+AbelianSchemesAndArithmeticModuli A0.1 (abelian schemes), A1.3 (invariant differentials), A7.1
+(semi-abelian schemes);
 SchemeAndStackFoundations Layer 0; SchemeAndStackFoundations §§1.3 and 1.8 (étale atlases of
 algebraic-space bases, étale-local properties); Tau Ceti `TauCeti.SplitTorus.groupScheme`.
 
@@ -1877,18 +1883,22 @@ pp. 192–193; [FC], Chapter I, Proposition 2.9, Theorem 2.10 and Corollary 2.11
 
 ### 6.3 Torus extensions of abelian schemes
 
-Prove `TorusExtension.classification`: for an abelian scheme `A` and an isotrivial torus `T` with
-character sheaf `X`, commutative extensions `0 → T → G → A → 0` correspond to homomorphisms
-`c : X → A^∨` (an anti-equivalence of categories, and for fixed `A`, `T` a classification of extension
+Use `TorusExtension.classification` of AbelianSchemesAndArithmeticModuli A7.2: for an abelian scheme
+`A` and an isotrivial torus `T` with character sheaf `X`, commutative extensions
+`0 → T → G → A → 0` correspond to homomorphisms `c : X → A^∨` (an anti-equivalence of categories,
+and for fixed `A`, `T` a classification of extension
 classes). With Lan's convention, the rigidified line bundle attached to `χ` corresponds to the
 pushout of the torsor `G → A` along `−χ`; this sign, equivalently the use of the inverse Poincaré
 biextension, is kept in reconstruction, multiplication, base change and duality. Use the locally
 noetherian base and isotrivial character data of Lan 4.2.1; a split torus is not assumed without an
-étale trivialization. The extension law puts each class in `Pic⁰ = A^∨`, and the graded algebra
-`⊕_χ L_χ` of 0.21 reconstructs `G`, with multiplication from the Poincaré biextension ([Lan],
+étale trivialization. The extension law puts each class in `Pic⁰ = A^∨`. Prove that, over an étale
+cover splitting `T`, the graded algebra `⊕_χ L_χ` of 0.21 of the torsor `G → A` is the algebra
+`⊕_χ c(χ)` of AbelianSchemesAndArithmeticModuli A7.2, with `L_χ = c(χ)` and the multiplication from
+the Poincaré biextension, so that it reconstructs `G` ([Lan],
 Proposition 3.1.5.1, p. 183, and 4.2.1.7, 4.2.1.13, pp. 210 and 213). *Needs:* 0.21, 6.1, 6.2;
 AbelianSchemesAndArithmeticModuli A2.2 (dual abelian scheme and Poincaré bundle), A2.3 (biextension
-identities); SchemeAndStackFoundations §§1.1, 1.15 and 1.16 (descent along an étale trivialization,
+identities), A7.2 (extensions of abelian schemes by tori); SchemeAndStackFoundations §§1.1, 1.15
+and 1.16 (descent along an étale trivialization,
 torsors, pushforward of torsors).
 
 **Checks.**
@@ -1919,8 +1929,8 @@ the Raynaud extension and period lattice of NeronModelsAndSemistableAbelianVarie
 `.period_pairing` (bilinear and symmetric with the stated `φ` and sign); `.genericOneMotive`;
 `.iso_iff` (isomorphisms are isomorphisms of `A`, `X`, `Y` commuting with all data); `.toAmple`
 (`M = (Id, λ_A)^*P_A`, `L^♮ = π^*M`, `ψ = (Id_Y, φ)^*τ`, with `2λ_A`). *Needs:* 6.3;
-NeronModelsAndSemistableAbelianVarieties 3.13, 3.14; AbelianSchemesAndArithmeticModuli A2.2, A2.5
-(polarizations).
+NeronModelsAndSemistableAbelianVarieties 3.13, 3.14; AbelianSchemesAndArithmeticModuli A2.2,
+A2.5 (polarizations), A7.3 (1-motives).
 
 **Checks.**
 
@@ -2247,7 +2257,7 @@ SchemeAndStackFoundations §§0.29 and 1.1 (absolute and relative Frobenius, fpp
 
 Layers 0 and 1 (0.8, 0.15, 0.21, 1.3), Layer 4 (4.3, 4.5 for 6.16–6.17);
 NeronModelsAndSemistableAbelianVarieties Layer 1, 3.10, 3.13, 3.14; AbelianSchemesAndArithmeticModuli
-A0–A4; PELModuli M1, M2.10, M4.5–M4.6; ModularCurvesPartII 3.6, 3.7, 4.8;
+A0–A4, A7.1, A7.2 and A7.3; PELModuli M1, M2.10, M4.5–M4.6; ModularCurvesPartII 3.6, 3.7, 4.8;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2.21; ArithmeticGaloisDuality R02.1.1;
 AdicSpacesPartIII Layers F0, R2–R3; AdicSpacesPartII Layer R1; SchemeAndStackFoundations Layer 0, Layer 1 and Layer 4.
 
@@ -3062,14 +3072,15 @@ then by Zarhin's trick (PadicDifferentialEquationsAndRigidCohomology §RD.5.116)
 polarizations; all sections of `ω^{⊗n}` are then zero or nowhere zero, so the theta constants are
 constant and `G` has potentially good reduction everywhere and constant moduli ([FC], Chapter V,
 Proposition 2.2, pp. 149–150; Moret-Bailly, *Pinceaux*, Chapter XI, Theorem 4.5, pp. 235–236,
-especially (v bis) implies (iv), with Proposition 4.4). Here isotrivial means constant after a
-finite étale cover. The determinant of the torus character local system has finite sign monodromy,
+especially (v bis) implies (iv), with Proposition 4.4). Here isotrivial is
+AbelianSchemesAndArithmeticModuli A1.6a's isotriviality over the base field: constant after a finite
+étale cover. The determinant of the torus character local system has finite sign monodromy,
 so its square is trivial; the torus Hodge line itself need not be trivial. On principal Siegel data
 use ArakelovGeometryAndAbelianHeights §5.0b and identify this interface with its supplied
 specialization. Apply the trick on the polarized abelian locus, with its étale-local polarization
 hypotheses; use 6.8 to extend the resulting homomorphisms and identities across the boundary.
 *Needs:* 6.8; PadicDifferentialEquationsAndRigidCohomology §RD.5.116;
-ArakelovGeometryAndAbelianHeights §5.0b; 6.2, 7.32; AbelianSchemesAndArithmeticModuli A2.5, A3.6;
+ArakelovGeometryAndAbelianHeights §5.0b; 6.2, 7.32; AbelianSchemesAndArithmeticModuli A1.6a, A2.5, A3.6;
 NeronModelsAndSemistableAbelianVarieties §§1.8 and 1.9 (good reduction, abelian-scheme models over
 Dedekind bases).
 
@@ -3324,7 +3335,7 @@ normalization of algebraic spaces by étale descent, Stein factorization).
 ### Dependencies
 
 Layers 0–6; PELModuli M2.8–M2.10 and M4.5–M4.6; AlgebraicModuliForArithmeticGeometry Layer 6;
-NeronModelsAndSemistableAbelianVarieties Layer 1 and 3.10; AbelianSchemesAndArithmeticModuli A2.5,
+NeronModelsAndSemistableAbelianVarieties Layer 1 and 3.10; AbelianSchemesAndArithmeticModuli A1.6a, A2.5,
 A2.8, A3.6; ShimuraVarieties 2.1, 2.5, 2.7; AdicSpacesPartIII F0 and R2; SchemeAndStackFoundations Layer 0,
 Layer 1, Layer 2 and Layer 4. 7.35 also uses PELModuli M2.2–M2.3 and M6.1–M6.4, ShimuraVarieties §P.1, 5.0, 5.13 and 8.1–8.2, PadicDifferentialEquationsAndRigidCohomology §RD.5.116, NeronModelsAndSemistableAbelianVarieties §§5.1–5.2 and AbelianSchemesAndArithmeticModuli §A1.2; 7.36 uses ShimuraVarieties §P.1, §7.0i and 8.1, NeronModelsAndSemistableAbelianVarieties 3.13–3.14 and §5.3, PadicHodgeTheory §§0.5 and 8.5, CrystallineCohomology §CR.5.3, AbelianSchemesAndArithmeticModuli §A4.CR.7.2, AdicSpacesPartIII §R2.9 and ReductiveGroupsPartII §RG2.1.1.
 
@@ -4315,7 +4326,7 @@ and formal parameter agree with ModularCurvesPartII 3.6 and 4.8: at a cusp of wi
 degeneracy maps of ModularCurvesPartII 9.1 commute with this. The character inclusion at the cusp
 has index `w`, computed from 8.21 and the finite lattice map 0.20. At the level of stacks inertia
 is kept; on coarse spaces the width is kept. *Needs:* 0.20, 6.12, 8.21, 8.52;
-ModularCurvesPartII 3.6, 4.8, 9.1; AdicSpacesPartIII F0, R2.
+ModularCurvesPartII §§3.6, 4.8 and 9.1; AdicSpacesPartIII F0, R2.
 
 **Checks.**
 
@@ -4599,10 +4610,179 @@ SchemeAndStackFoundations §§2.5–2.6; Tau Ceti `TauCeti.HilbertCusp.unitMulti
 ### Dependencies
 
 Layers 0–7 (7.32–7.33); HilbertModularVarietiesAndShimuraCurves H1–H5; NeronModelsAndSemistableAbelianVarieties
-3.10, 3.13, 3.14; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2.21; ModularCurvesPartII 3.6, 3.11,
-4.8, 5.2, 5.13, 9.1; ModularCurves Layer 10; AdicSpacesPartIII F0, R2, R3;
+3.10, 3.13, 3.14; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2.21; ModularCurvesPartII §§3.6, 3.11,
+4.8, 5.2, 5.13 and 9.1; ModularCurves Layer 10; AdicSpacesPartIII F0, R2, R3;
 AlgebraicModuliForArithmeticGeometry Layer 6; SchemeAndStackFoundations Layer 0, Layer 1, Layer 2 and Layer 4;
 Mathlib's units of number fields and trace duals; Tau Ceti's total positivity.
+
+## Layer 9: 1-motives of degenerations
+
+Polarized degeneration data (6.4) carry a 1-motive, a homomorphism from a lattice to an extension
+of an abelian scheme by a torus. 1-motives, their symmetric description and, over `ℂ`, their Hodge
+realization, Deligne's equivalence, polarizations and the abelian variety `G(ℂ)/u(Y)` of a positive
+polarized complex 1-motive are AbelianSchemesAndArithmeticModuli §§A7.3–A7.9. This layer identifies
+the generic 1-motive of the data of 6.4 with the 1-motive of their symmetric data, and proves that
+over `ℂ`, near the boundary, these abelian varieties are the fibres of Mumford's construction of 6.5
+and, up to a biholomorphism of the base, of any semi-abelian family with the same degeneration data.
+
+### 9.1 The generic 1-motive of polarized degeneration data
+
+Prove `PolarizedDegenerationData.genericOneMotive_eq_ofSymmetricData`: for polarized degeneration
+data `(A, λ_A, X, Y, φ, c, c^∨, τ)` of 6.4 over `R`, with generic point `η`, the restrictions of
+`A`, `X`, `Y`, `c`, `c^∨` and `τ` to `η`, the ideal `I` and positivity forgotten, are symmetric data
+over `η` in the sense of AbelianSchemesAndArithmeticModuli A7.8, and the 1-motive that
+AbelianSchemesAndArithmeticModuli A7.8 attaches to them is the generic 1-motive `[Y → G_η]` of 6.4
+(`.genericOneMotive`), `G` being the extension of `A` defined by `c` (6.3) and the period map being
+defined by `τ`. The pair `(λ_A, φ)` satisfies the hypotheses of AbelianSchemesAndArithmeticModuli
+A7.8(b), so the base change of the generic 1-motive along a morphism `Spec ℂ → η` is a complex
+1-motive with the polarization of AbelianSchemesAndArithmeticModuli A7.8(b) for `(λ_A, φ)`.
+
+*Needs:* 6.3, 6.4; AbelianSchemesAndArithmeticModuli A7.3 and A7.8.
+
+**Checks.**
+
+- `X = Y = 0`: the generic 1-motive is `[0 → A_η]`, the generic fibre of `A`.
+- The Tate datum of 6.4 (`A = 0`, `X = Y = ℤ`, the standard principal polarization and period `q`):
+  the generic 1-motive is the Kummer 1-motive `[ℤ → G_m, 1 ↦ q]` over `η`, and for `φ = 1` its
+  complex fibres carry the polarization with `ψ(e₁, e₀) = 1` of the first Check of
+  AbelianSchemesAndArithmeticModuli A7.8.
+
+### 9.2 The analytic form of Mumford's construction
+
+Prove `ComplexOneMotive.analyticMumford`: let `S` be a scheme smooth over `ℂ` and `D ⊂ S` a
+divisor smooth over `ℂ`, and over `S` let `(A, λ_A, X, Y, φ, c, c^∨, τ)` be polarized degeneration
+data along `D` as in 6.4: `A` an abelian scheme with a polarization `λ_A`, `X` and `Y` constant free
+`ℤ`-modules of finite rank, `φ : Y → X` injective with finite cokernel, `c : X → A^∨` and
+`c^∨ : Y → A` with `λ_A ∘ c^∨ = c ∘ φ`, and `τ` a symmetric bimultiplicative trivialization over
+`S ∖ D` of the pullback along `c^∨ × c` of the inverse Poincaré biextension, a rational section along
+`D`, with `τ(y, φ(y))` regular and vanishing on `D` for every `y ≠ 0`. Over `S ∖ D` these are a
+1-motive `[u : Y → G]` with polarizations `λ_s` (AbelianSchemesAndArithmeticModuli A7.8). Then:
+(1) on each component of `D` the bilinear form `m(y, y′) = ord_D τ(y, φ(y′))` is positive definite,
+so there is an open neighbourhood `U` of `D(ℂ)` in `S^an` with `U ∖ D(ℂ) ⊆ (S ∖ D)^+`, the positive
+locus of AbelianSchemesAndArithmeticModuli A7.9;
+(2) shrinking `U`, there are a proper flat family `P^M` of complex spaces over `U` with a
+relatively ample line bundle `ℒ^M`, and an open subspace `𝒢^M ⊆ P^M`, the complement of a closed
+analytic subspace, that is a holomorphic family of commutative complex Lie groups over `U` with
+semi-abelian fibres, such that over `U ∖ D(ℂ)` the two coincide and are the family of polarized
+abelian varieties of AbelianSchemesAndArithmeticModuli A7.9, and such that for each
+`x ∈ D(ℂ)` the base changes of `P^M`, `ℒ^M` and `𝒢^M` to the infinitesimal neighbourhoods of `x`
+are, compatibly with the inclusions of these neighbourhoods, the analytifications of those of the
+algebraization of the projective formal quotient of 6.5, of its descended ample line and of the
+semi-abelian degeneration that it gives, an open subscheme of that algebraization equal to it over
+the complement of `D`, the inclusions corresponding, for the data pulled back to `Spec Ô_{S,x}`, a
+complete regular local ring that is also complete for the ideal of `D`, and for a compatible rational
+polyhedral decomposition (6.5); on the fibres over `U ∖ D(ℂ)`, `ℒ^M` induces the same multiple of
+the polarization of that family as the descended ample line of 6.5 induces of the polarization of its
+generic fibre, and any ring acting on the data acts on `𝒢^M`, compatibly with these
+identifications;
+(3) for a semi-abelian scheme `𝒢` over `S`, abelian over `S ∖ D` and polarized there, whose
+pullback to `Spec Ô_{S,x}` has, for every `x ∈ D(ℂ)`, polarized degeneration data (6.6) isomorphic
+to the pullback of the given ones, every `x ∈ D(ℂ)` has an open neighbourhood `V ⊆ U` with an
+isomorphism of polarized families `𝒢^an|_{V ∖ D(ℂ)} ≅ 𝒢^M|_{V ∖ D(ℂ)}`, linear for any ring acting
+on the data and on `𝒢` compatibly: the fibre of `𝒢` at `s ∈ V ∖ D(ℂ)` is `G_s(ℂ)/u_s(Y)` with the
+polarization of `ψ_{λ_s}`, holomorphically in `s`;
+(4) the same holds for a semi-abelian scheme on another base: let `S′` be a scheme smooth over
+`ℂ`, `D′ ⊂ S′` a divisor smooth over `ℂ`, `𝒢′` a semi-abelian scheme over `S′`, abelian over
+`S′ ∖ D′` and polarized there, `x′ ∈ D′(ℂ)`, `x ∈ D(ℂ)` and `θ : Ô_{S,x} → Ô_{S′,x′}` an
+isomorphism of `ℂ`-algebras carrying the ideal of `D` onto that of `D′`, such that the polarized
+degeneration data (6.6) of the pullback of `𝒢′` to `Spec Ô_{S′,x′}` are isomorphic to the pullback
+along `θ` of the given ones. Then for every `N ≥ 1` there are open neighbourhoods `V′` of `x′` in
+`S′^an` and `V ⊆ U` of `x` and a biholomorphism `β : V′ → V` with `β(x′) = x` and
+`β⁻¹(D(ℂ)) = D′(ℂ) ∩ V′`, inducing `θ` modulo the `N`-th power of the maximal ideal, with an
+isomorphism of polarized families `𝒢′^an|_{V′ ∖ D′(ℂ)} ≅ β^*𝒢^M|_{V′ ∖ D′(ℂ)}`, linear for any
+ring acting on the data and on `𝒢′` compatibly.
+
+Prove also the following, which the routes of (2)–(4) below use and no section cited there states:
+(a) for a compatible rational polyhedral decomposition, the relatively complete model of 6.5 of
+the data, built from the relative torus embeddings of 0.8 over `A` with the multiplication given by
+`τ`, is analytic near `D(ℂ)`, and `Y` acts on it properly discontinuously there;
+(b) for `x ∈ D(ℂ)`, the data pulled back to `Spec Ô_{S,x}` and a compatible rational polyhedral
+decomposition, the semi-abelian degeneration of 6.5 is an open subscheme of the algebraization of
+the projective formal quotient of 6.5, equal to it over the complement of `D`;
+(c) for `x ∈ D(ℂ)`, a proper flat family of complex spaces with a relatively ample line bundle over
+a neighbourhood of `x`, with the complements of its closed analytic subspaces, comes from schemes
+over the ring `O_{S^an,x}` of germs at `x` of holomorphic functions, and for `P^M`, `ℒ^M` and `𝒢^M`
+of (2) the scheme that comes from `𝒢^M` is semi-abelian;
+(d) for `x ∈ D(ℂ)`, the ring `O_{S^an,x}` is henselian and a G-ring, as
+AlgebraicModuliForArithmeticGeometry Layer 6 requires;
+(e) homomorphisms and polarizations are determined modulo the maximal ideal: a homomorphism of
+semi-abelian schemes over a complete local ring by its reduction, a semi-abelian variety having no
+nonzero homomorphism to `G_a`, and a polarization of a degeneration by its abelian part and its
+lattice map (6.4, 6.6).
+
+The route of (1), with `B` the form of AbelianSchemesAndArithmeticModuli A7.9: `m` is
+integral, symmetric by the symmetry of `τ`, and positive on nonzero `y ∈ Y`, so it is positive
+semidefinite with a radical defined over `ℚ` and without rational
+points, hence positive definite; near `x ∈ D(ℂ)`, with `t` a local equation of `D`,
+`B = −log|t|·m + C` with `C` a continuous family of forms, the metrics of the fibres forming a
+continuous metric on the Poincaré bundle of `A` over `S^an`, so `B` is positive definite where
+`|t|` is small.
+
+(2), (3) and (4) are part of this target. For (2), the relatively complete model of 6.5, built
+from the relative torus embeddings of 0.8 over `A` with the multiplication given by `τ`, is analytic
+near `D(ℂ)`, `Y` acts on it properly discontinuously there ((a)), the quotient, with the line bundle
+descended as in 6.5, is `(P^M, ℒ^M)` and the image of `G^an` in it is `𝒢^M`; off `D(ℂ)` the model is
+`G`, and both are `G^an/u(Y)`. Near `x ∈ D(ℂ)` the family `P^M` is cut out, through a power of
+`ℒ^M`, by homogeneous equations whose coefficients are germs at `x` of holomorphic functions, so
+`P^M`, `ℒ^M` and `𝒢^M` come there from a projective scheme, an ample line bundle on it and a
+semi-abelian scheme over the ring `O_{S^an,x}` of these germs ((c)), a noetherian local ring with
+completion `Ô_{S,x}` (ComplexComparisonPartII C-1.1). Over `Spec Ô_{S,x}` the first two are those of
+6.5, by (2), GAGA over the artinian quotients of `Ô_{S,x}` (ComplexComparisonPartII C1.9 and C4.4)
+and Grothendieck's existence theorem (SchemeAndStackFoundations §4.10), and the third is the
+semi-abelian degeneration of 6.5 by 6.8 and (b): over the complement of `D`
+both are the algebraization, an
+abelian scheme with the zero section that its infinitesimal neighbourhoods determine. For (3),
+the isomorphism that 6.6 gives over `Spec Ô_{S,x}` between `𝒢` and Mumford's degeneration, with the
+polarizations of the generic fibres, is approximated modulo the maximal ideal by one over
+`O_{S^an,x}` between `𝒢` and the scheme of `𝒢^M` (AlgebraicModuliForArithmeticGeometry Layer 6,
+which applies by (d)), which is defined over a neighbourhood of `x`.
+For (4), `β` is one more unknown, which enters the
+equations through the holomorphic coefficients of `P^M`, and the formal solution given by `θ` and
+6.6 is approximated by a convergent one. In both, the approximation keeps the polarizations and the
+ring actions, which are determined modulo the maximal ideal by (e). The remaining input of this
+paragraph that no section cited in it states, for (4) the approximation of a formal solution of
+analytic equations by a convergent one, is proved as part of this target.
+
+The comparison of the analytic toroidal compactifications of Ash, Mumford, Rapoport and Tai with
+the algebraic toroidal compactifications of PEL-type Shimura varieties over `ℂ` is [Lan12] Theorem
+4.1.1, p. 41, an isomorphism of algebraic spaces at neat level, for smooth cone decomposition data
+and for PEL data in which the action of the order on the lattice extends to a maximal order (his
+Condition 1.2.5, p. 6), with Remark 4.1.2, p. 41, which treats other levels by quotients by finite
+groups, for coarse spaces (his Remark 2.5.5, p. 15); the identification of the analytic
+Fourier–Jacobi morphisms on canonical extensions of automorphic bundles with the analytifications
+of the algebraic ones, at neat level, is his Theorem 5.3.5, p. 59.
+
+*Needs:* 6.3, 6.4, 6.5, 6.6 and 6.8; AbelianSchemesAndArithmeticModuli A2.2, A2.3, A2.5, A7.8
+and A7.9; ComplexComparisonPartII C-1.1, C1.9 and C4.4; SchemeAndStackFoundations §4.10;
+AlgebraicModuliForArithmeticGeometry Layer 6.
+
+**Checks.**
+
+- The proper model is needed in (2). Over the unit disc in `S = 𝔸¹` with coordinate `t` and
+  `D = {0}`, let `q(t)` be `t` or `t²`, and take the quotient of `ℂ^×` by `q(t)^ℤ` off `0`,
+  extended by `ℂ^×` over `0`: the family `𝒢^M` of (2) for `A = 0`, `X = Y = ℤ`, `φ = 1` and
+  `τ(1, 1) = q(t)`. The points `(z, t)` with `|q(t)|^{1/2} < |z| < |q(t)|^{−1/2}` or `t = 0` form an
+  open neighbourhood of the fibre over `0` in `ℂ^× × disc` that maps isomorphically onto an open
+  subset of the family, so for both choices the base changes to all infinitesimal neighbourhoods
+  of `0` are those of the constant group `ℂ^×`. The two families are not isomorphic near `0`: the
+  invariant `j` has a pole of order `1` for `q = t` and `2` for `q = t²`. Their proper models with
+  one cell per period, the Tate curve of 6.12, whose node is `xy = q` up to a unit, pulled back
+  along `q = t` and `q = t²`, have at the node the completed local rings `ℂ[[t, x, y]]/(xy − t)`
+  and `ℂ[[t, x, y]]/(xy − t²)`, which differ modulo `t²`, where their tangent spaces have
+  dimensions `2` and `3`.
+
+### Examples
+
+- The Tate curve `ℂ^×/q^ℤ`, `0 < |q| < 1`, the analytic quotient of the Kummer 1-motive of `q` with
+  the principal polarization of `φ = 1` (AbelianSchemesAndArithmeticModuli A7.9), is near `q = 0`
+  the fibre of Mumford's construction on the data `τ(1, 1) = q` (9.2); in this case the comparison
+  is 6.12 with the complex Tate curve of ModularForms §10D.
+
+### Dependencies
+
+6.3, 6.4, 6.5, 6.6 and 6.8; AbelianSchemesAndArithmeticModuli A2.2, A2.3, A2.5, A7.3, A7.8 and
+A7.9; ComplexComparisonPartII C-1.1, C1.9 and C4.4; SchemeAndStackFoundations §4.10;
+AlgebraicModuliForArithmeticGeometry Layer 6.
 
 ## Worked examples
 
@@ -4649,6 +4829,12 @@ Mathlib's units of number fields and trace duals; Tau Ceti's total positivity.
   of moduli (7.17–7.18). The principal Siegel compactifications and Hodge comparisons are supplied
   by ArakelovGeometryAndAbelianHeights §§5.0a–5.0b, with agreement in Layers 6–7 as specified above.
 - Generalized Jacobians and anabelian applications: Tate modules of semi-abelian varieties (6.14).
+- **PELModuliPartII** §10.2(i): the complex boundary charts of the toroidal compactifications of
+  the wedge and Krämer models of unitary Shimura varieties, through the analytic form of Mumford's
+  construction with its comparison with a semi-abelian family on another base that has the same
+  degeneration data (9.2). That section is not reached through [Lan12] Theorem 4.1.1 (9.2): the
+  identifications of its cusp labels and level-`K` stacks with Lan's adelic cusp labels and
+  neat-level spaces that this would need are stated in no roadmap.
 - **AnalyticToricGeometryPartII**: face projections and stratum quotients (0.1, 0.4–0.7), face
   charts and regular coordinates (0.9, 0.10), toric schemes over arbitrary rings, the support
   criterion and the integral boundary (0.16–0.18).
@@ -4673,8 +4859,9 @@ compactification and canonical model, for abelian-type and general data. Refinem
 and Hecke maps of toroidal models, the independence of coherent and cuspidal cohomology from the
 cone system, and its completed local form. Character sheaves, Hodge bundles, Tate modules and the
 boundary Hasse determinant on the supplied semi-abelian family carrier; the nonaffine extension of
-the supplied flat affine Frobenius–Verschiebung API; torus extensions, polarized degeneration data,
-Mumford's construction and the degeneration equivalence over complete normal bases; universal
+the supplied flat affine Frobenius–Verschiebung API; the reconstruction of torus extensions from the
+character decomposition of their torsors, polarized degeneration data, Mumford's construction and
+the degeneration equivalence over complete normal bases; universal
 degenerations on cusp charts, extension of homomorphisms, endomorphisms, level structures and
 isogenies across the boundary, the Tate curve comparison with logarithmic Kodaira–Spencer, and the
 compactified Klingen correspondence of the Siegel threefold. Integral toroidal and minimal
@@ -4694,6 +4881,10 @@ which each element has finitely many decompositions, with its semilinear twisted
 semi-invariant modules, comparisons with Novikov and Hahn series, and the completion of every affine
 toric chart along its closed stratum as such a ring; the series ring of the totally positive cone of
 a lattice in a totally real field, in which Hilbert `q`-expansions are semi-invariant elements.
+The generic 1-motive of polarized degeneration data as the 1-motive of its symmetric data; over
+`ℂ`, the identification near the boundary of the abelian varieties `G(ℂ)/u(Y)` of positive
+polarized complex 1-motives with the fibres of Mumford's construction and, up to a biholomorphism
+of the base, with any semi-abelian family that has the same degeneration data.
 
 **Built in Tau Ceti and cited.**
 
@@ -4740,8 +4931,9 @@ analytification are AdicSpacesPartII Layer R1; reduction theory and cusps of ari
 pure Shimura data are ShimuraVarieties §P.1, with the variations and additional axioms of
 ShimuraData Layers 3–4; the analytic and algebraic towers, rational boundary components,
 Baily–Borel compactifications, reciprocity and canonical models are ShimuraVarieties; abelian schemes,
-duals, polarizations, theta groups, Tate modules and complex uniformization are
-AbelianSchemesAndArithmeticModuli; Néron models, semistable reduction, the Raynaud extension and rigid
+duals, polarizations, theta groups, Tate modules and complex uniformization, semi-abelian schemes,
+extensions of abelian schemes by tori and 1-motives with their symmetric data, Hodge realization,
+polarizations and analytic quotients are AbelianSchemesAndArithmeticModuli; Néron models, semistable reduction, the Raynaud extension and rigid
 uniformization are NeronModelsAndSemistableAbelianVarieties; PEL moduli problems and their
 normalizations at higher level are PELModuli; the Hasse invariant of a truncated Barsotti–Tate group is
 FiniteFlatGroupsAndIntegralPadicHodgeTheory; inverse limits of compact coefficients are
@@ -4890,8 +5082,11 @@ in the regular case of 0.23, and its §4.1 (the degree completion of positive de
   local G-rings.
 - **ComplexComparisonPartII.** §C-1.1 supplies `ComplexAnalyticSpace`, including nilpotents, open
   and closed subspaces, arbitrary open gluing and fibre products, and
-  `complexSchemeAnalytification`. §C0.4 supplies coherent analytification; Layer C2 projective
-  and proper consequences of GAGA; §C3.3 derived GAGA for proper algebraic spaces; §C4.1
+  `complexSchemeAnalytification`, and the rings of convergent germs, noetherian with the formal
+  power series ring as completion, used in 9.2. §C0.4 supplies coherent analytification; §C1.9
+  proper coherent GAGA (`properSchemeGagaEquivalence`), used with §C4.4 in 9.2 over artinian bases;
+  Layer C2 projective and proper consequences of GAGA; §C3.3 derived GAGA for proper algebraic
+  spaces; §C4.1
   Remmert's theorems; §C4.2 Chow's theorem with nilpotents; §C4.3 compactification and
   algebraization with proper support; §C4.4 algebraicity of holomorphic maps out of proper schemes.
 - **AdicSpacesPartII.** §R1.3 (analytification-functor) supplies adic analytification of schemes
@@ -4921,10 +5116,14 @@ in the regular case of 0.23, and its §4.1 (the degree completion of positive de
   compactifications 8.22–8.23). §P.6 (`TauCeti.Shimura.finite_analytic_quotient`) supplies finite
   analytic quotients, invariant sheaves and gluing; §5.2 (`TauCeti.Shimura.weight_one_algebraization`)
   algebraizes polarized integral weight-one variations with their lattices and polarizations. §§5.0 and 5.13 (the rational polarized Siegel moduli and the Siegel canonical model) are used in 7.35, and 8.1–8.2 (the canonical algebraic level tower and its right translations) in 7.35–7.36. §7.0i (absolute Hodge tensors on abelian varieties) is used in 7.36.
-- **AbelianSchemesAndArithmeticModuli.** A0.1 (abelian schemes), A1.3 (invariant differentials), A2.2–A2.3
+- **AbelianSchemesAndArithmeticModuli.** A0.1 (abelian schemes), A1.3 (invariant differentials), A1.6a
+  (isotrivial abelian schemes), A2.2–A2.3
   (dual abelian scheme, Poincaré bundle and biextensions), A2.5 (polarizations), A2.8 (projective
   presentations over normal bases), A3.2 (multiplication and torsion), A3.6 (theta groups), A3.9 (Rosati
-  involution), A4.1 (Tate modules), A5.3 (algebraization of polarized complex tori). A1.2 (rigidity over arbitrary bases) is used in 7.35, and A4.CR.7.2 (the crystalline Dieudonné crystal) in 7.36.
+  involution), A4.1 (Tate modules), A5.3 (algebraization of polarized complex tori), A7.1
+  (semi-abelian schemes, in 6.1), A7.2 (extensions of abelian schemes by tori, in 6.3) and A7.3
+  (1-motives, in 6.4), and, in Layer 9, A7.3, A7.8 (symmetric data and polarized 1-motives) and
+  A7.9 (the analytic quotient of a positive polarized complex 1-motive). A1.2 (rigidity over arbitrary bases) is used in 7.35, and A4.CR.7.2 (the crystalline Dieudonné crystal) in 7.36.
 - **NeronModelsAndSemistableAbelianVarieties.** Layer 1 (Néron models and extension of morphisms), 3.10
   (semistable reduction after a finite separable extension), 3.13 (the Raynaud extension over a complete
   discrete valuation ring) and 3.14 (polarized rigid uniformization). These are local statements over
@@ -4995,6 +5194,10 @@ in the regular case of 0.23, and its §4.1 (the degree completion of positive de
   errata https://www.kwlan.org/articles/cpt-ram-flat-err.pdf.
 - [LanHK] K.-W. Lan, *Higher Koecher's principle*, Math. Res. Lett. 23 (2016), 163–199;
   author copy https://www.kwlan.org/articles/Koecher.pdf (author-copy pagination used here).
+- [Lan12] K.-W. Lan, *Comparison between analytic and algebraic constructions of toroidal
+  compactifications of PEL-type Shimura varieties*, J. Reine Angew. Math. 664 (2012), 163–228;
+  author copy https://www.kwlan.org/articles/cpt-ana-alg.pdf, with the errata incorporated
+  (author-copy pagination used here).
 - [FC] G. Faltings and C.-L. Chai, *Degeneration of Abelian Varieties*, Ergebnisse der Mathematik und ihrer
   Grenzgebiete (3) 22, Springer, 1990.
 - [Dimitrov] M. Dimitrov, *Compactifications arithmétiques des variétés de Hilbert et formes modulaires de

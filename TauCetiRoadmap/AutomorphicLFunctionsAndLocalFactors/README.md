@@ -2351,6 +2351,26 @@ Work under the following hypotheses. Use a uniform Satake eigenvalue bound `|eig
 
 *Needs:* The unramified L-group Euler factor (AL.4.1.1); Tau Ceti's **ArithmeticDirichletSeries**, layer 3 (local factors and Euler products); **SmoothRepresentationsOfLocalGroups**, SR.4.
 
+#### AL.4.1.3 Asai factors over a quadratic extension
+
+Let `E/F` be a quadratic extension of number fields with nontrivial automorphism c and quadratic character `ω_(E/F)` of `𝔸_F^×/F^×`, and let μ be a unitary cuspidal automorphic representation of `GL_m(𝔸_E)`, with `μ^c=μ∘c`. Let S be a finite set of places of F containing the archimedean places and every place at which `E/F` or μ ramifies. For `v∉S` the **Asai factors** are `L_v(s,μ,As^±)=L(s,t_v,As^±)` in the sense of AL.4.1.1, where `t_v` is the Satake class of `μ_v` in the unramified L-group of `Res_(E/F)GL_m` and `As^±` is the representation of `(GL_m(ℂ)×GL_m(ℂ))⋊W_F` on `ℂ^m⊗ℂ^m` in which `(g,h)` acts by `g⊗h`, `W_E` acts trivially and every element of `W_F∖W_E` acts by `±(x⊗y↦y⊗x)`. Explicitly, with `X=q_v^(−s)`: at a place `v=ww̄` split in E, with Satake matrices `A_w` and `A_w̄` of `μ_w` and `μ_w̄`, `L_v(s,μ,As^±)=det(1−(A_w⊗A_w̄)X)^(−1)` for both signs; at a place v inert in E, with Satake parameters `α_1,…,α_m` of `μ_w` at the place w over v (so `q_w=q_v²`), `L_v(s,μ,As^±)=∏_i(1∓α_iX)^(−1)∏_(i<j)(1−α_iα_jX²)^(−1)`. Write `L^S(s,μ,As^±)` for the partial Euler products (AL.4.1.2) and `L^S(s,μ×μ^c)` for the partial Rankin–Selberg function over the places of E above the places of F outside S.
+
+Prove the factorization `L^S(s,μ×μ^c)=L^S(s,μ,As^+)·L^S(s,μ,As^−)` of Euler products, place by place.
+
+At a split place, identifying `E_w=E_w̄=F_v`, `μ^c_w≅μ_w̄` and `μ^c_w̄≅μ_w`, so both places of E over v contribute `det(1−(A_w⊗A_w̄)X)^(−1)`; at an inert place `μ^c_w=μ_w∘c` has the Satake parameters of `μ_w`, the Frobenius coset element `(diag(α),1)⋊Frob_v` sends `e_i⊗e_j` to `±α_j e_j⊗e_i`, and the product of the two Asai factors is `∏_(i,j)(1−α_iα_jX²)^(−1)`, the Rankin–Selberg factor at w with `q_w=q_v²`.
+
+Work under the following hypotheses. E/F is a quadratic extension of number fields, μ is unitary cuspidal, and S contains the archimedean places and the places where E/F or μ ramifies.
+
+**Checks.**
+
+- For `m=1` and μ a Hecke character χ of `𝔸_E^×/E^×`, `L^S(s,χ,As^+)=L^S(s,χ|_(𝔸_F^×))` and `L^S(s,χ,As^−)=L^S(s,χ|_(𝔸_F^×)ω_(E/F))`; if `χχ^c=1`, `χ|_(𝔸_F^×)` is trivial on norms, hence equal to 1 or `ω_(E/F)`.
+- At an inert place with `m=1` and `α=1` the two factors are `(1−X)^(−1)` and `(1+X)^(−1)`, whose product `(1−X²)^(−1)` is the Rankin–Selberg factor `(1−α²q_w^(−s))^(−1)` at w; giving both signs the factor `(1−X)^(−1)` would make the product `(1−X)^(−2)`, and the factorization would fail.
+- For `m=2` at an inert place with `α=(2,3)`, `(1−2X)(1−3X)(1−6X²)·(1+2X)(1+3X)(1−6X²)=(1−4X²)(1−6X²)²(1−9X²)`, the four products `α_iα_j` being 4, 6, 6 and 9.
+
+(Source: C. P. Mok, *Endoscopic classification of representations of quasi-split unitary groups*, arXiv 1206.0882v5, §2.5, (2.5.9), p. 35, for the factorization.)
+
+*Needs:* The unramified L-group Euler factor (AL.4.1.1); Convergence of partial automorphic Euler products (AL.4.1.2); The Rankin–Selberg local L-factor (AL.3.2.3), for the unramified factors of `L^S(s,μ×μ^c)`; The Jacquet–Shalika Satake bound (AL.3.3.8), for the eigenvalue bound that AL.4.1.2 assumes; **ReductiveGroupsPartII**, RG2.5.2, for the L-group of `Res_(E/F)GL_m`.
+
 ### AL.4.2 Weil–Deligne normalization and factor operations
 
 #### AL.4.2.1 Transport of supplied local parameter comparisons
@@ -2962,3 +2982,5 @@ The mathematical hypotheses above define the scope of each target. `Suggested.le
 - R. Beuzart-Plessis, Y. Liu, W. Zhang and X. Zhu, *Isolation of cuspidal spectrum, with application to the Gan–Gross–Prasad conjecture*, [arXiv:1912.07169v3](https://arxiv.org/abs/1912.07169v3) (2019); Definition 1.5, p. 3.
 
 Locators refer to the editions listed. Physical thesis pages and preprint page numbers are distinguished from published pagination.
+
+- [Endoscopic classification of representations of quasi-split unitary groups](https://arxiv.org/abs/1206.0882v5), Chung Pang Mok. Mem. Amer. Math. Soc. 235 (2015), no. 1108; arXiv:1206.0882v5, whose pagination is cited.
