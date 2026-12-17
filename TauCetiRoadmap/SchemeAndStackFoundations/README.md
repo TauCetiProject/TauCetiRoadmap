@@ -1609,7 +1609,7 @@ local ring, `dim Supp M ≤ depth M` suffices, `Module.isCohenMacaulay_iff_suppo
 `m` is regular on a nonzero finite Cohen–Macaulay `M` iff it lowers `dim Supp M` by its length, so
 systems of parameters are regular; Proposition 10.103.4 (00N6)),
 `IsCohenMacaulay.height_add_ringKrullDim_quotient`
-(`Height.lean:57`; Lemma 10.103.10 (0AAF)), `TauCeti.Excellence.length_eq_height_of_forall_isCohenMacaulay`
+(`Height.lean:100`; Lemma 10.103.10 (0AAF)), `TauCeti.Excellence.length_eq_height_of_forall_isCohenMacaulay`
 (`Catenary.lean:124`; Lemma 10.103.9 (0AAE)), `Module.isCohenMacaulay_self_iff_of_flat`
 (`Flat.lean:74`: for a flat local homomorphism `R → S` of Noetherian local rings, `S` is
 Cohen–Macaulay iff `R` and `S ⧸ m_R S` are; Lemma 10.163.3 (045J)) and
@@ -1618,7 +1618,7 @@ Cohen–Macaulay iff `R` and `S ⧸ m_R S` are; Lemma 10.163.3 (045J)) and
 local, the local results apply in its localisations; they impose no common dimension on its
 components (Check *cohenMacaulay_product_dimensions*). Serre's conditions are Tau Ceti's
 `Module.SatisfiesSerreS n R M`
-(`TauCeti/RingTheory/SerreCondition/Basic.lean:85`; `depth M_p ≥ min(n, dim Supp M_p)` at every prime,
+(`TauCeti/RingTheory/SerreCondition/Basic.lean:87`; `depth M_p ≥ min(n, dim Supp M_p)` at every prime,
 compared in `WithBot ℕ∞`, so that `depth 0 = ⊤` and `dim ∅ = ⊥` make primes outside the support
 impose nothing; Definition 10.157.1 (031P)) and `Ring.SatisfiesSerreR n R` (`:199`; every prime of
 height `≤ n` lies in `TauCeti.Excellence.regularLocus R`, that is `R_p` is regular,
@@ -1629,8 +1629,8 @@ height `≤ n` lies in `TauCeti.Excellence.regularLocus R`, that is `R_p` is reg
 `satisfiesSerreS_one_iff` (`:145`; for finite `M` over a Noetherian ring, `(S_1)` iff `Ass M` is the
 set of minimal primes of `Ann M`; Lemma 10.157.2 (031Q)), `satisfiesSerreS_self_iff` (`:166`),
 `SatisfiesSerreS.localization_self` (`:175`), `SatisfiesSerreR.mono` and
-`SatisfiesSerreR.localization` (`:211`, `:232`), `IsRegularRing.satisfiesSerreR`,
-`IsRegularRing.satisfiesSerreS` and `IsReduced.satisfiesSerreR_zero` (`:231`, `:237`, `:258`) and
+`SatisfiesSerreR.localization` (`:226`, `:232`), `IsRegularRing.satisfiesSerreR`,
+`IsRegularRing.satisfiesSerreS` and `IsReduced.satisfiesSerreR_zero` (`:246`, `:252`, `:258`) and
 `TauCeti.isReduced_iff_satisfiesSerreR_zero_and_satisfiesSerreS_one`
 (`:273`; Lemma 10.157.3 (031R)), all in `SerreCondition/Basic.lean`, and
 `TauCeti.Ring.isCohenMacaulay_iff_forall_satisfiesSerreS` (`TauCeti/RingTheory/CohenMacaulay/Ring.lean:59`).
@@ -2506,8 +2506,8 @@ distinct codomains. The declarations, all in `AlgebraicGeometry.Scheme` or
   `iterateFrobeniusTwistAddIso` (`:146`) with their unit,
   associativity and base-change coherence (`Frobenius/Coherence.lean:43`–`:123`),
   `iterateRelativeFrobenius_add` (`Twist.lean:193`), `isPullback_iterateRelativeFrobenius` (`:274`);
-  for a finite field `k` with `#k = p^a`, `qPowerFrobenius` (`Iterate.lean:159`), the `a`-fold
-  absolute iterate (`qPowerFrobenius_eq_iterated`, `:166`), which is a map over
+  for a finite field `k` with `#k = p^a`, `qPowerFrobenius` (`Iterate.lean:163`), the `a`-fold
+  absolute iterate (`qPowerFrobenius_eq_iterated`, `:170`), which is a map over
   `k` (`qPowerFrobenius_over`, `:208`), `qPowerFrobeniusTwistIso` with
   `iterateRelativeFrobenius_qPowerFrobeniusTwistIso_hom` (`Frobenius/FiniteField.lean:44`, `:87`:
   the `a`-fold relative map is the `q`-power map), and `qPowerFrobenius_baseChange` (`:136`: base
@@ -4762,7 +4762,7 @@ Mathlib `SpectralObject`, `HasSpectralSequence`, `Arrow.cechNerve`.
 
 For a sheaf of groups `G` on a site `(C, J)`, torsors and their classes are Tau Ceti's
 (`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor/Basic.lean`, namespace `CategoryTheory.Sheaf`):
-`Torsor G` (`:91`; a sheaf of sets with a left `G`-action compatible with restriction that is
+`Torsor G` (`:93`; a sheaf of sets with a left `G`-action compatible with restriction that is
 locally nonempty, the objects over which it has a section covering the site in the sense of Mathlib's
 `GrothendieckTopology.CoversTop`, and on which `G` acts simply transitively, `(g, p) ↦ (g • p, p)`
 being a bijection on sections; Stacks, Definition 21.4.1 (03AH)) with `Torsor.trivial` (`:342`),

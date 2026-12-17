@@ -447,8 +447,10 @@ kissing numbers of `ℝ²`, `ℝ⁸` and `ℝ²⁴`, and the inner-product count
 Already in the libraries and therefore not targets: the lattice kissing numbers
 `kissingNumber_typeE₈RootLattice` (`240`) and `kissingNumber_leechLattice` (`196560`), the
 positive definiteness of both lattices, and the real model of a positive definite lattice, all in
-Tau Ceti. Neither Mathlib nor Tau Ceti has spherical codes, kissing configurations or Gegenbauer
-polynomials at the pins.
+Tau Ceti. Mathlib has no spherical codes, kissing configurations or Gegenbauer polynomials; the
+pinned Tau Ceti has all three: `TauCeti.IsSphericalCode` and `TauCeti.IsKissingConfiguration`
+(`TauCeti/Geometry/Euclidean/SphericalCode/Basic.lean`) and `Polynomial.gegenbauer`
+(`TauCeti/RingTheory/Polynomial/Jacobi/Gegenbauer.lean`).
 
 Left to other roadmaps:
 

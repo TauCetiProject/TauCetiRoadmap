@@ -36,8 +36,10 @@ mathematical carrier, rather than a few simple definitions on existing carriers:
   its compatible local-model pair and tilde torsor.
 * Hyperspecial Breuil–Kisin tensor frames: missing the crystalline-lattice functor and reductive
   integral tensor-isomorphism torsors.
-* Explicit hyperspecial adapted lifts: missing height-one Breuil–Kisin modules, their integral
-  crystalline comparison and the p-divisible-group realization functor.
+* Explicit hyperspecial adapted lifts: missing the integral crystalline comparison of height-one
+  Breuil–Kisin modules and the p-divisible-group realization functor (the pinned Tau Ceti has
+  these modules, as the Kisin modules satisfying `TauCeti.KisinModule.heightLE σ E 1`, in
+  `TauCeti/Algebra/Category/KisinModule/Basic.lean`).
 * Frobenius-pullback integrality of the connection: missing smooth-base Dieudonné crystals,
   their integral connection lattices and p-divisible-group realization.
 * Toral weak admissibility in the centralizer normalization: missing filtered tensor

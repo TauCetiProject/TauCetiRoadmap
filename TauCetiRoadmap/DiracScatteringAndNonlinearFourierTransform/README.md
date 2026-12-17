@@ -2637,7 +2637,7 @@ All at the pinned Tau Ceti; paths under `TauCeti/`.
   `TauCeti.klDiv_eq_iSup_boundedContinuousFunction_integral_sub_integral_exp_sub_one` (line 457): on a
   normal Borel space, for finite `σ`, `ν` with `σ + ν` weakly regular, `klDiv σ ν` is the supremum of
   `∫ f dσ − ∫ (e^f − 1) dν` over bounded continuous real `f`. `TauCeti.lowerSemicontinuous_klDiv_finiteMeasure`
-  (line 499): on a pseudometrizable Borel space, `(σ, ν) ↦ klDiv σ ν` is jointly lower semicontinuous on
+  (line 545): on a pseudometrizable Borel space, `(σ, ν) ↦ klDiv σ ν` is jointly lower semicontinuous on
   pairs of finite measures with the topology of weak convergence (Mathlib's `MeasureTheory.FiniteMeasure`).
   §6.7 and §6.8 apply them on the circle.
 - `TauCeti.rouche_exists_eq_zero_iff` (`Analysis/Complex/Conformal/Rouche.lean` line 359): Rouché's theorem
