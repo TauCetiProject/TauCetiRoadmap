@@ -14,12 +14,14 @@ namespace TauCetiRoadmap.CoalgebraProjectionCocycleDeformations
 universe u v w
 
 variable (k : Type u) [Field k]
-variable (H : Type v) [Ring H] [Algebra k H] [HopfAlgebra k H]
-variable (A : Type w) [Ring A] [Algebra k A] [Bialgebra k A]
+variable (H : Type v) [Ring H] [HopfAlgebra k H]
+variable (A : Type w) [Ring A] [Bialgebra k A]
 
 /-- README §1.1; source §2's unlabelled splitting-datum definition.
 The projection is a coalgebra map, with no multiplicativity field. -/
-structure SplittingDatum where
+structure SplittingDatum (k : Type u) [Field k]
+    (H : Type v) [Ring H] [HopfAlgebra k H]
+    (A : Type w) [Ring A] [Bialgebra k A] where
   inclusion : H →ₐc[k] A
   projection : A →ₗc[k] H
   retract : ∀ h, projection (inclusion h) = h
