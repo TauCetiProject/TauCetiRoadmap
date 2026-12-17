@@ -42,10 +42,12 @@ def subst (φ : FreeGroup α →* FreeGroup α) (l : List (α × Bool)) : List (
 def transitionMatrix (φ : FreeGroup α →* FreeGroup α) : Matrix α α ℕ :=
   Matrix.of fun i j ↦ (φ (FreeGroup.of j)).toWord.countP fun x ↦ x.1 = i
 
+/-- The substitution of a word represents the image of its element (§1.1). -/
 theorem mk_subst (φ : FreeGroup α →* FreeGroup α) (l : List (α × Bool)) :
     FreeGroup.mk (subst φ l) = φ (FreeGroup.mk l) := by
   sorry
 
+/-- The length of an image is at most the length of the substitution (§1.1). -/
 theorem norm_apply_le (φ : FreeGroup α →* FreeGroup α) (g : FreeGroup α) :
     FreeGroup.norm (φ g) ≤ (subst φ g.toWord).length := by
   sorry
@@ -107,6 +109,7 @@ theorem exists_growth_bounds [Fintype α] [Nonempty α] (φ : FreeGroup α →* 
 def bookExample : FreeGroup (Fin 3) →* FreeGroup (Fin 3) :=
   FreeGroup.lift ![FreeGroup.of 2 * FreeGroup.of 1, FreeGroup.of 2, FreeGroup.of 0]
 
+/-- The example of the book is a train track map (§3.1). -/
 theorem isTrainTrack_bookExample : IsTrainTrack bookExample := by
   sorry
 
@@ -148,19 +151,35 @@ def mapDart (f : PathMap Γ Δ) (e : Γ.E) : Δ.Path (f.mapV (Γ.src e)) (f.mapV
 def id (Γ : SerreGraph) : PathMap Γ Γ where
   mapV := _root_.id
   map e := e.toPath
-  map_reverse := by sorry
+  map_reverse e := (Quiver.Path.reverse_toPath e).symm
+
+/-- The action on paths commutes with composition of paths. -/
+private theorem mapPath_comp (f : PathMap Γ Δ) {a b c : Γ.V} (p : Γ.Path a b) (q : Γ.Path b c) :
+    f.mapPath (p.comp q) = (f.mapPath p).comp (f.mapPath q) := by
+  induction q with
+  | nil => rfl
+  | cons q e ih => simp only [Quiver.Path.comp_cons, mapPath, ih, Quiver.Path.comp_assoc]
+
+/-- The action on paths commutes with reversal of paths. -/
+private theorem mapPath_reverse (f : PathMap Γ Δ) {a b : Γ.V} (p : Γ.Path a b) :
+    f.mapPath p.reverse = (f.mapPath p).reverse := by
+  induction p with
+  | nil => rfl
+  | cons p e ih =>
+    rw [Quiver.Path.reverse, mapPath_comp, ih, mapPath, Quiver.Path.reverse_comp, ← f.map_reverse]
+    simp only [Quiver.Hom.toPath, mapPath, Quiver.Path.nil_comp]
 
 /-- Composition, without reducing (§4.1). -/
 def comp (g : PathMap Δ Θ) (f : PathMap Γ Δ) : PathMap Γ Θ where
   mapV := g.mapV ∘ f.mapV
   map e := g.mapPath (f.map e)
-  map_reverse := by sorry
+  map_reverse e := by rw [f.map_reverse, mapPath_reverse]
 
 /-- The path map of a morphism of Serre graphs (§4.1). -/
 def ofHom (f : Γ.Hom Δ) : PathMap Γ Δ where
   mapV := f.mapV
   map e := (f.toPrefunctor.map e).toPath
-  map_reverse := by sorry
+  map_reverse e := congrArg Quiver.Hom.toPath (f.toPrefunctor.map_reverse e)
 
 /-- Every dart is sent to a reduced path (§4.1). -/
 def IsTight (f : PathMap Γ Δ) : Prop :=
@@ -175,12 +194,28 @@ def Homotopic (f g : PathMap Γ Δ) : Prop :=
 def IsHomotopyEquiv (f : PathMap Γ Δ) : Prop :=
   ∃ g : PathMap Δ Γ, (g.comp f).Homotopic (.id Γ) ∧ (f.comp g).Homotopic (.id Δ)
 
+/-- The action on paths sends homotopic paths to homotopic paths. -/
+private theorem homotopic_mapPath (f : PathMap Γ Δ) {a b : Γ.V} {p q : Γ.Path a b}
+    (h : SerreGraph.Path.Homotopic Γ p q) :
+    SerreGraph.Path.Homotopic Δ (f.mapPath p) (f.mapPath q) := by
+  induction h with
+  | refl => exact .refl _
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+  | cons _ e ih => exact ih.comp_right Δ (f.map e)
+  | backtrack p e =>
+    simpa only [mapPath, f.map_reverse, Quiver.Path.comp_assoc, Quiver.Path.comp_nil] using
+      (SerreGraph.Path.Homotopic.comp_reverse Δ (f.map e)).comp_left Δ (f.mapPath p)
+
 /-- The induced map of path groups (§4.1). -/
 noncomputable def mapPathGroup (f : PathMap Γ Δ) (v : Γ.V) :
     PathGroup Γ v →* PathGroup Δ (f.mapV v) where
   toFun g := .ofPath (f.mapPath g.toPath)
-  map_one' := by sorry
-  map_mul' := by sorry
+  map_one' := by simp [mapPath]
+  map_mul' x y := by
+    rw [PathGroup.toPath_mul, ← PathGroup.ofPath_comp, ← mapPath_comp,
+      PathGroup.ofPath_eq_iff_homotopic]
+    exact f.homotopic_mapPath (Path.homotopic_reduce Γ _).symm
 
 /-- Between connected graphs, homotopy equivalences are the path maps that induce an isomorphism
 of path groups (§4.2). -/
@@ -241,6 +276,7 @@ noncomputable def transitionMatrix {Δ : SerreGraph} (f : PathMap Γ Δ) :
     Matrix Δ.GeomEdge Γ.GeomEdge ℕ :=
   Matrix.of fun i j ↦ (Path.darts Δ (f.mapDart j.out)).countP fun x ↦ Δ.toGeomEdge x = i
 
+/-- Transition matrices multiply under composition without reducing (§5.1). -/
 theorem transitionMatrix_comp {Δ Θ : SerreGraph} [Fintype Δ.GeomEdge] (g : PathMap Δ Θ)
     (f : PathMap Γ Δ) :
     (g.comp f).transitionMatrix = g.transitionMatrix * f.transitionMatrix := by

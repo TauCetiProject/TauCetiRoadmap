@@ -7,9 +7,9 @@ words need not be reduced. In a train track basis no cancellation ever occurs in
 images of the basis, and then the growth of `φ` is read off from the matrix: when it is
 irreducible, every basis element grows like `λᵏ` for its Perron–Frobenius eigenvalue `λ`. This
 roadmap builds substitutions and transition matrices, turns and the train track property, the
-exact stretching of legal words, the growth rate, and the examples of the book. It follows
-Office Hour 6 of *Office Hours with a Geometric Group Theorist*, where `φ` is drawn as a map of
-a rose.
+exact stretching of legal words, the growth rate, and the examples of the book. Its main
+source is Office Hour 6 of *Office Hours with a Geometric Group Theorist*, where `φ` is drawn as
+a map of a rose.
 
 Not every automorphism has a train track basis. Bestvina and Handel replace the rose by a finite
 graph whose fundamental group is identified with the free group, and represent an outer
