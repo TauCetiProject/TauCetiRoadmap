@@ -257,9 +257,9 @@ For tensors S, T on J over K and h ≥ 0, T is a degeneration of S of degree h i
 
 Locators: CVZ23 Remark 1.2 (pp. 6–7): degeneration over an arbitrary field through K(ε), its asymptotic equivalence with restriction, and border rank through degeneration; CVZ19 Theorem 1.1.8.
 
-*Needs:* 3.1(d), 3.3; Tau Ceti `TauCeti.CoordTensor.HasBorderDecomposition`, `TauCeti.CoordTensor.borderRank`; BilinearComplexityAndBorderRank 2.1 (`IsBorderDecomp`, `isBorderDecomp_spec`) and 2.3 (`tensorRank_wTensor`); Mathlib `RatFunc`.
+*Needs:* 3.1(d), 3.3; Tau Ceti `TauCeti.CoordTensor.HasBorderDecomposition`, `TauCeti.CoordTensor.borderRank`, `TauCeti.CoordTensor.borderRank_le_iff`; BilinearComplexityAndBorderRank 2.1 (`IsBorderDecomp`, `isBorderDecomp_spec`) and 2.3 (`tensorRank_wTensor`); Mathlib `RatFunc`.
 
-Route: let E = K(X), the field `RatFunc K`, which is infinite. Fix a party p₀. For z ∈ E with z ≠ 0, the matrices A_p(z) at p ≠ p₀ and z^(−h)·A_p₀(z) at p₀ send S to T + z·R(z), with R polynomial. The curve z ↦ T + z·R(z) is polynomial in z over E and its values at z ≠ 0 are restrictions of S over E, so by 3.1(d) over E its value T at z = 0 lies in the Zariski closure over E of the restrictions of S over E, and 3.3 applies. An approximate decomposition of T of degree h with r terms is a degeneration of ⟨r⟩ of degree h: the r columns of the matrices are the polynomial vectors of the decomposition. With at least one party, F(T) ≤ r whenever such a decomposition exists, so F(T) ≤ borderRank T. W has border rank 2 (BilinearComplexityAndBorderRank 2.3).
+Route: let E = K(X), the field `RatFunc K`, which is infinite. Fix a party p₀. For z ∈ E with z ≠ 0, the matrices A_p(z) at p ≠ p₀ and z^(−h)·A_p₀(z) at p₀ send S to T + z·R(z), with R polynomial. The curve z ↦ T + z·R(z) is polynomial in z over E and its values at z ≠ 0 are restrictions of S over E, so by 3.1(d) over E its value T at z = 0 lies in the Zariski closure over E of the restrictions of S over E, and 3.3 applies. An approximate decomposition of T of degree h with r terms is a degeneration of ⟨r⟩ of degree h: the r columns of the matrices are the polynomial vectors of the decomposition. With at least one party, F(T) ≤ r whenever such a decomposition exists, and one exists with r = borderRank T (Tau Ceti `TauCeti.CoordTensor.borderRank_le_iff`, the first clause of `isBorderDecomp_spec`), so F(T) ≤ borderRank T. W has border rank 2 (BilinearComplexityAndBorderRank 2.3), also for the Tau Ceti border rank: the `IsBorderDecomp` and `borderRank` of BilinearComplexityAndBorderRank 2.1 have the bodies of `TauCeti.CoordTensor.HasBorderDecomposition` and `TauCeti.CoordTensor.borderRank`, on the coordinate tensors of AsymptoticSpectra 3.1.
 
 **Checks.**
 
@@ -610,12 +610,12 @@ By 5.2 the same laws hold for one spectral point on a finite party set with its 
 
 Locators: OAI26 Proposition 5.2 (pp. 23–24), where (a) is used without a number and the passage to an algebraically closed field goes through OAI26 Lemma 2.3, which 3.3 replaces here.
 
-*Needs:* 1.2, 1.4, 3.1(d), 3.3, 5.1, 5.2; Mathlib `Lagrange.interpolate`, `RatFunc`.
+*Needs:* 1.2, 1.4, 3.1(d), 3.3, 4.2, 5.1, 5.2; Mathlib `Lagrange.interpolate`, `RatFunc`.
 
 Route of (a): the legs of Δ_S′(2) at S′ ∖ S are summed against the all-ones covector (1.2). Route of (b):
 
 1. If I = {i}, then T′ ≤ T ⊗ E_iz(q), by the map at i that keeps the index when it equals the letter of the wire; so H(T′) ≤ H(T) + d(i, z)·log₂ q, and δ({i, z}) − δ({i}) = d(i, z).
-2. Otherwise let I = {1, …, r} with r ≥ 2, let h be the common index of the marked legs, L = 2r(q − 1) + 1, and E = `RatFunc K`, an infinite extension. Work on a finite S containing the sites of T, I and z, where by 5.2 H is δ(S)·log₂ of a spectral point (or zero). Start from T ⊗ Δ_(I∪{z})(L), and add output indices v_j ∈ {0, …, q − 1} at the sites j ∈ I and g at z.
+2. Otherwise let I = {1, …, r} with r ≥ 2, let h be the common index of the marked legs, L = 2r(q − 1) + 1, and E = `RatFunc K`, an infinite extension. Work on a finite S containing the sites of T, I and z, where by 4.2 applied to the price H_S (5.1) H is δ(S)·log₂ of a spectral point (or zero). Start from T ⊗ Δ_(I∪{z})(L), and add output indices v_j ∈ {0, …, q − 1} at the sites j ∈ I and g at z.
 3. *Coefficient extraction.* The aim is the equation g = h + Σ_(j≥2) v_j − (r − 1)v₁. Attach to the local indices the monomials t^(q − 1 − h + (r − 1)v₁) at site 1, t^(q − 1 − v_j) at each site j ≥ 2 and t^g at z. By the first Check their exponents are nonnegative with sum r(q − 1) + (g − h + (r − 1)v₁ − Σ_(j≥2) v_j) ≤ L − 1, so the product of the monomials is t^(r(q − 1)) exactly on the solutions of the equation. Reading off the coefficient of t^(r(q − 1)) from the values at L distinct points of E is a linear functional (Lagrange interpolation); the shared L-label makes every site evaluate at the same point, one site also multiplying by the weight of that point. This is a restriction over E, giving R_A = T times the indicator of the equation.
 4. *First specialisation.* On the support of R_A, (g − h)² = g² − h² − 2·Σ_(j≥2) h·v_j + 2(r − 1)·h·v₁, a sum of terms each depending on one site, since every site of I holds h. Scaling basis vectors by powers of a parameter and letting it tend to 0 (3.1(d) over E) puts R_B = T·[g = h]·[Σ_(j≥2) v_j = (r − 1)v₁] in the Zariski closure over E of the restrictions of R_A.
 5. *Second specialisation.* On the support of R_B, Σ_(j≥2) (v_j − v₁)² = Σ_(j≥2) v_j² − (r − 1)v₁², again site-local, and the same argument puts R_C = T·[g = h]·[v₁ = ⋯ = v_r] in the closure of the restrictions of R_B. R_C is T′ ⊗ Δ_I(q) after grouping.
@@ -663,7 +663,7 @@ Spanned subtrees of finite metric trees; finite models of flattening ranks; labe
 
 ### Dependencies
 
-7.1 uses the Tau Ceti predicate `TauCeti.IsSubmodular`. 7.2 uses 1.2, 1.4, 3.1(d), 3.3, 5.1, 5.2 and Mathlib's Lagrange interpolation and rational functions. 7.3 uses 7.1 and 7.2. 7.4 uses 1.2, 3.4, 3.5, 4.3, 5.2 and 7.2.
+7.1 uses the Tau Ceti predicate `TauCeti.IsSubmodular`. 7.2 uses 1.2, 1.4, 3.1(d), 3.3, 4.2, 5.1, 5.2 and Mathlib's Lagrange interpolation and rational functions. 7.3 uses 7.1 and 7.2. 7.4 uses 1.2, 3.4, 3.5, 4.3, 5.2 and 7.2.
 
 ## Layer 8: The first intrinsic volume of finite point sets
 
@@ -676,7 +676,7 @@ Let E be a real inner product space and S ⊆ E a nonempty finite set. For a fin
 - W({a, b}) = ‖a − b‖, and W({a, b, c}) = (‖a − b‖ + ‖b − c‖ + ‖c − a‖)/2 in every dimension, degenerate triangles included.
 - In a subspace of dimension d ≥ 1 containing S, W(S) = c_d·∫ h_S dσ, where h_S(u) = max_(s∈S) ⟨s, u⟩ is the support function, σ the uniform probability measure on the unit sphere and c_d = d·κ_d/κ_(d−1).
 
-*Needs:* IntegralGeometryOfConvexBodies 1.2 (`intrinsicVolume`), 1.3 (`intrinsicVolume_linearIsometry`, `intrinsicVolume_image_affineIsometryEquiv`, `intrinsicVolume_smul`), 1.4 (`intrinsicVolume_of_subset_affineSubspace`, `surfaceArea_eq`), 2.1 (`isHausdorffContinuous_intrinsicVolume`), 5.2 (`intrinsicVolume_nonneg_and_mono`), 5.3 (`intrinsicVolume_one_eq_meanWidth`); MeanWidthAndCauchyFormulas §1.1 (`realSupportFunction_spec`) and §3.1 (`meanWidth_spec`); Tau Ceti `TauCeti.intrinsicVolume` (the Lean definition); Mathlib `convexHull`, `EuclideanSpace`, `stdOrthonormalBasis`.
+*Needs:* IntegralGeometryOfConvexBodies 1.2 (`intrinsicVolume`), 1.3 (`intrinsicVolume_linearIsometry`, `intrinsicVolume_image_affineIsometryEquiv`, `intrinsicVolume_smul`), 1.4 (`intrinsicVolume_of_subset_affineSubspace`, `surfaceArea_eq`), 2.1 (`isHausdorffContinuous_intrinsicVolume`), 5.2 (`intrinsicVolume_nonneg_and_mono`), 5.3 (`intrinsicVolume_one_eq_meanWidth`); MeanWidthAndCauchyFormulas §1.1 (`realSupportFunction_spec`) and §3.1 (`meanWidth_spec`); Tau Ceti `TauCeti.intrinsicVolume` (the Lean definition) with its motion invariance `TauCeti.intrinsicVolume_image_affineIsometryEquiv`, and `Set.meanWidth_eq_two_mul_integral_realSupportFunction`, `Set.meanWidth_add` and `Set.realSupportFunction_add_of_bddAbove` (the mean width is twice the average support function and additive, and support functions add), proved for a mean width and a support function with the bodies of those of MeanWidthAndCauchyFormulas; Mathlib `convexHull`, `EuclideanSpace`, `stdOrthonormalBasis`.
 
 Routes: two choices of (V, e) are compared inside V + V′, where they differ by a linear isometry and an inclusion of Euclidean spaces (IntegralGeometryOfConvexBodies 1.3). Monotonicity is 5.2 there for the hulls. Minkowski additivity and the integral formula come from 5.3 there with MeanWidthAndCauchyFormulas §3.1 (the mean width is twice the average support function and additive) and §1.1 (support functions add). A segment lies in a line, where V₁ is its length (1.4 there); a nondegenerate triangle spans a plane, where 2V₁ is the length of its boundary (`surfaceArea_eq` with d = 2), and a degenerate one is a segment whose length is half the perimeter.
 
@@ -746,7 +746,7 @@ Segments, triangles, the unit square, the regular tetrahedron and the cube; supp
 
 ### Dependencies
 
-8.1 uses IntegralGeometryOfConvexBodies 1.2–1.4, 2.1, 5.2 and 5.3, MeanWidthAndCauchyFormulas §§1.1 and 3.1, the Tau Ceti intrinsic volumes, and Mathlib's convex hulls and Euclidean spaces. 8.2 uses Mathlib's Hahn–Banach and Stone–Weierstrass theorems and Gaussian measures, and the Tau Ceti Riesz representation of the dual of C(X). 8.3 uses 7.1, 8.1 and 8.2, and 7.2–7.4 for its consequence.
+8.1 uses IntegralGeometryOfConvexBodies 1.2–1.4, 2.1, 5.2 and 5.3, MeanWidthAndCauchyFormulas §§1.1 and 3.1, the Tau Ceti intrinsic volumes, mean width and support functions, and Mathlib's convex hulls and Euclidean spaces. 8.2 uses Mathlib's Hahn–Banach and Stone–Weierstrass theorems and Gaussian measures, and the Tau Ceti Riesz representation of the dual of C(X). 8.3 uses 7.1, 8.1 and 8.2, and 7.2–7.4 for its consequence.
 
 ## Layer 9: Four sites and three sites
 
@@ -867,10 +867,11 @@ Stated elsewhere and used here, not restated:
 
 - `TauCeti/LinearAlgebra/CoordTensor/Basic.lean`: `TauCeti.CoordTensor` (dimensions `dim`, coordinates `coeff`; `+` is the direct sum and `*` the Kronecker product), `TauCeti.CoordTensor.restrictLE`, `TauCeti.CoordTensor.restrictLE_refl`, `TauCeti.CoordTensor.restrictLE.trans`, `TauCeti.CoordTensor.restrictLE.add`, `TauCeti.CoordTensor.restrictLE.mul`, `TauCeti.CoordTensor.antisymmRel_restrictLE_of_coeff_eq`, `TauCeti.CoordTensor.restrictLE_unaryCast_iff`, `TauCeti.CoordTensor.tensorRank`, `TauCeti.CoordTensor.tensorRank_eq_sInf_restrictLE_unaryCast`.
 - `TauCeti/LinearAlgebra/Matrix/Kronecker/Pi.lean`: `Matrix.kroneckerPi`, the Kronecker product of a family of matrices, through which restriction acts on coordinate vectors (3.3).
-- `TauCeti/LinearAlgebra/CoordTensor/BorderRank.lean`: `TauCeti.CoordTensor.HasBorderDecomposition`, `TauCeti.CoordTensor.borderRank`, `TauCeti.CoordTensor.borderRank_le_tensorRank`.
+- `TauCeti/LinearAlgebra/CoordTensor/BorderRank.lean`: `TauCeti.CoordTensor.HasBorderDecomposition`, `TauCeti.CoordTensor.borderRank`, `TauCeti.CoordTensor.borderRank_le_tensorRank`, `TauCeti.CoordTensor.borderRank_le_iff` (with at least one party, the border rank is at most r exactly when an approximate decomposition with r terms exists), used in 3.4.
 - `TauCeti/Algebra/Order/AsymptoticSpectrum/StrassenPreorder.lean`: `TauCeti.IsStrassenPreorder`, `TauCeti.isStrassenPreorder_le`; `Spectrum.lean`: `TauCeti.asymptoticSpectrum`, `TauCeti.AsymptoticSpectrum.map_zero`, `TauCeti.AsymptoticSpectrum.map_eq_of_antisymmRel`, `TauCeti.AsymptoticSpectrum.map_unaryCast`, `TauCeti.AsymptoticSpectrum.map_npowRec`; `AsymptoticPreorder.lean`: `TauCeti.asympLE`.
 - `TauCeti/Order/Lattice/Submodular.lean`: `TauCeti.IsSubmodular`.
-- `TauCeti/Geometry/Euclidean/IntegralGeometry/IntrinsicVolume.lean`: `TauCeti.steinerPolynomial`, `TauCeti.intrinsicVolume` (in a real inner product space of finite dimension d, for j ≤ d the coefficient of r^(d−j) of the interpolant of r ↦ vol(M + r·B) at r = 0, 1, …, d, divided by the volume of the unit ball of dimension d − j, and 0 for j > d), the body of the Lean definition of W (8.1).
+- `TauCeti/Geometry/Euclidean/IntegralGeometry/IntrinsicVolume.lean`: `TauCeti.steinerPolynomial`, `TauCeti.intrinsicVolume` (in a real inner product space of finite dimension d, for j ≤ d the coefficient of r^(d−j) of the interpolant of r ↦ vol(M + r·B) at r = 0, 1, …, d, divided by the volume of the unit ball of dimension d − j, and 0 for j > d), the body of the Lean definition of W (8.1); `TauCeti.intrinsicVolume_image_affineIsometryEquiv` (invariance under affine isometries of the space, for every set), used in 8.1.
+- `TauCeti/Analysis/Convex/MeanWidth.lean`: `Set.meanWidth_eq_two_mul_integral_realSupportFunction` (for a bounded set, the mean width is twice the average of the support function over the unit sphere), `Set.meanWidth_add` (additivity under Minkowski sums of nonempty bounded sets); `TauCeti/Analysis/Convex/SupportFunction.lean`: `Set.realSupportFunction_add_of_bddAbove` (additivity of the support function under Minkowski sums of nonempty sets bounded in the given direction); used in 8.1.
 - `TauCeti/MeasureTheory/Integral/RieszMarkovKakutani/Dual.lean`: `StrongDual.exists_unique_vectorMeasure_regular` (every continuous linear functional on C(X, 𝕜), X compact Hausdorff, is integration against a unique regular scalar measure).
 
 ### From TauCetiRoadmap.AsymptoticSpectra
