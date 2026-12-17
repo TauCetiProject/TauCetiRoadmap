@@ -55,8 +55,11 @@ with its instance `Hⁿ(𝔰𝔩₂[t], k) ≅ Hⁿ(𝔰𝔩₂, k)` derived fro
   connected groups (3.4) and the jet-group comparison (5.2): they are statements about relative
   Chevalley–Eilenberg cohomology, which neither pinned library has.
 * The Garland–Lepowsky theorem for the parabolics of symmetrizable Kac–Moody algebras whose Levi
-  factor is of finite type (4.4): neither pinned library has Kac–Moody algebras, their integrable
-  highest-weight modules or Lie algebra homology, which KacMoody and 4.4 supply.
+  factor is of finite type, and its finite-type case, Kostant's theorem with coefficients (4.4):
+  Tau Ceti has the presented algebra `TauCeti.KacMoody.PresentedLieAlgebra` of a realization and
+  its simple highest-weight modules `TauCeti.KacMoody.IrreducibleModule`, but neither pinned
+  library has the Levi subalgebras and nilradicals of a parabolic, the Weyl group of a realization
+  with its minimal coset representatives, or Lie algebra homology, which KacMoody and 4.4 supply.
 * Garland's decomposition of `Hⁿ(t𝔤[t], k)` as a graded `𝔤`-module and the Laplacian identity
   for `𝔰𝔩₂` (4.5): `Ext` over `U(t𝔤[t])` carries neither the action of `𝔤` nor the weight
   grading, and the pinned Chevalley–Eilenberg complex exists only in degrees at most two.

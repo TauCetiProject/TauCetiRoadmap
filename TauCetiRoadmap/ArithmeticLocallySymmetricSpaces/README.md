@@ -607,6 +607,11 @@ left-invariant forms and `C^•(𝔥, W)`. The statement assumes `E` of characte
 with Lie algebra `𝔨`, and `W` smooth for the invariant-forms comparison. ([HR15, §3.1.1, pp.
 15–16]; [Fra98, §2.3, (16)–(17), p. 197])
 
+*In Tau Ceti:* the absolute complex and its cohomology are
+`TauCeti.LieModule.Cohomology.cochainComplex` and `TauCeti.LieModule.Cohomology.cohomology`, with
+base change `TauCeti.LieModule.Cohomology.cochainComplexBaseChangeIso`;
+LocallySymmetric.lieCochains is that complex.
+
 The API: LocallySymmetric.lieCochains — `C^•(𝔤, V)` and `H^•(𝔤, V)`;
 LocallySymmetric.lieCochains.relative — `C^•(𝔤, K; W)` and `H^•(𝔤, K; W)`;
 LocallySymmetric.lieCochains.baseChange — compatibility with extension of scalars;
@@ -3249,29 +3254,55 @@ H^q(𝔫_E, V_λ) ≅ ⊕_{w ∈ W^P, ℓ(w) = q} V^M_{w·λ},
 
 multiplicity free, where the left side is the cohomology of the absolute Chevalley–Eilenberg complex
 over `E` with the coefficient action of `M` tensored with the contragredient action on `∧^• 𝔫_E`.
-Over `ℂ` this is Kostant's theorem, owned here and proved by Kostant's Laplacian argument on
-`∧^• 𝔫 ⊗ V_λ` ([Kos61]). For general `E` the proof descends: choose a subfield `E₀ ⊂ E` finitely
-generated over `ℚ` over which `T`, `B` and `P` are defined and `T` is split; then `V_λ`, the
-`M`-action and the cochains `Hom(∧^q 𝔫, V_λ)` are defined over `E₀`, and `E₀` embeds in `ℂ`, being
-of
-finite transcendence degree over `ℚ` (an arbitrary characteristic-zero `E` need not embed in `ℂ`).
-The finite-dimensional cochain complexes commute with the base changes `E₀ → ℂ` and `E₀ → E`
-(ALS.F.5) compatibly with `M`; algebraic representations of the split reductive `M`
-in characteristic zero are semisimple with absolutely irreducible simple objects `V^M_μ` defined
-over
-`E₀` (ALS.F.7), and the multiplicity of `V^M_μ` is unchanged by
-base change. The statement
-includes the centre of `M`: the full Levi weight `w·λ` is kept. No statement over `𝒪_E` or in
-positive characteristic is made. The statement assumes `E` of characteristic zero splitting `𝐆`,
-with the torus, Borel and `P` defined over `E` and compatible. ([HR15, §4.2.3, (4.5), p. 27],
-after [Kos61])
+The statement includes the centre of `M`: the full Levi weight `w·λ` is kept. No statement over
+`𝒪_E` or in positive characteristic is made. The statement assumes `E` of characteristic zero
+splitting `𝐆`, with the torus, Borel and `P` defined over `E` and compatible. ([HR15, §4.2.3, (4.5),
+p. 27], after [Kos61])
 
-*Needs:* ALS.F.5 (absolute cochains and base change);
-ALS.F.7 (algebraic weights);
-RepresentationTheory/LieHighestWeight,
-Layers 7 and 9 (Weyl group combinatorics), and Tau Ceti's highest weights, complete reducibility
-and Casimir element (`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`,
-`TauCeti.exists_isCompl_of_isKilling`, `TauCeti.casimirElement`).
+This is the finite-type case of the Garland–Lepowsky theorem, owned by the
+CohomologyOfGroupSchemesAndCurrentAlgebras roadmap (§4.4, its cohomological form with coefficients
+in finite type, over every field of characteristic zero); nothing here reproves Kostant's Laplacian
+computation. Derive it as follows; only the split connected reductive group `𝐆_E` is used.
+
+1. *The Lie algebra as a Kac–Moody algebra.* Let `Δ` be the roots of `T` on `𝔤_E = Lie(𝐆_E)`,
+   `{α_i}_{i ∈ I}` the simple roots of `B` and `α_i^∨` the simple coroots (ReductiveGroups 7.2);
+   `A = (⟨α_j, α_i^∨⟩)` is a Cartan matrix of finite type. `H_ℚ = X_*(T) ⊗ ℚ` with `h_i = α_i^∨` and
+   the `α_i` is a rational realization of `A` (KacMoody 0.2), minimal exactly when `𝐆_E` is
+   semisimple, with lattices `P = X^*(T)` and `Y = X_*(T)` (KacMoody 0.3); its base change to `E` is
+   `𝔱 = Lie(T)`. Choosing root vectors `e_i ∈ 𝔤_{α_i}`, `f_i ∈ 𝔤_{−α_i}` with `[e_i, f_i] = h_i`
+   identifies `𝔤_E` with the Kac–Moody algebra `𝔤(A)` on `𝔱`, compatibly with `𝔱`: on derived
+   algebras by Serre's theorem (`TauCeti.serreLiftEquiv`, after transposing Tau Ceti's Cartan matrix
+   convention) and KacMoody 1.1's comparison with `Matrix.ToLieAlgebra`, and on the centre by
+   KacMoody 1.1's central splitting, since `𝔤_E = [𝔤_E, 𝔤_E] ⊕ 𝔠` with `𝔠 = ⋂_i ker α_i ⊆ 𝔱` in
+   characteristic zero (`A` is invertible, so `𝔱 = span(h_i) ⊕ 𝔠`).
+2. *The parabolic.* Let `J ⊆ I` be the simple roots of `M`. Then `Lie(M_E) = 𝔤_J` and
+   `𝔫_E = 𝔲_J` (ReductiveGroups 7.3: the roots of `T` on `Lie(P)` are `Δ⁺ ∪ Δ_J`, on `Lie(N)`
+   `Δ⁺ ∖ Δ_J`). The Weyl group of `(𝐆_E, T)` is that of the realization with the same length
+   function (ReductiveGroups 7.2, KacMoody 2.1), and `W^P` is literally `ᴶW`. The `ρ` here satisfies
+   `ρ(h_i) = 1`, and `w·λ` does not depend on the values of `ρ` on `𝔠`, because
+   `ρ − wρ = Σ_{β ∈ Φ_w} β` depends only on the `ρ(h_i)` (KacMoody 2.2). In particular
+   `w·λ = wλ − Σ_{β ∈ Φ_w} β ∈ X^*(T)`.
+3. *Coefficients.* `λ` is dominant in `P`, and the differential of `V_λ` is a simple
+   finite-dimensional `𝔤_E`-module generated by a highest weight vector of weight `λ` (ALS.F.7(i)),
+   hence `L(λ)` of KacMoody 3.1. CohomologyOfGroupSchemesAndCurrentAlgebras §4.4 gives
+   `H^q(𝔫_E, V_λ) ≅ ⊕_{w ∈ ᴶW, ℓ(w) = q} L_J(w·λ)` as `𝔤_J`-modules, on Tau Ceti's
+   Chevalley–Eilenberg complex, which is the absolute complex of ALS.F.5.
+4. *From `𝔤_J`-modules to `M_E`-representations.* The `M_E`-action on the cochains is algebraic, its
+   differential is the `𝔤_J`-action of step 3, and the differential of the induced action on
+   cohomology is the induced `𝔤_J`-action. Algebraic representations of the split connected
+   reductive `M_E` are semisimple in characteristic zero (ReductiveGroups 6.2), with simple objects
+   the `V^M_μ`, `μ ∈ X^*(T)` `M`-dominant (ReductiveGroups 10B; ALS.F.7(i)), and the differential of
+   `V^M_μ` is `L_J(μ)` (as in step 3, for the Levi datum). Since `X^*(T) → 𝔱^*` is injective in
+   characteristic zero, the `L_J(μ)` are pairwise non-isomorphic, so the multiplicity of `V^M_μ` in
+   `H^q(𝔫_E, V_λ)` equals that of `L_J(μ)` in its differential: `1` for `μ = w·λ` with `w ∈ W^P`,
+   `ℓ(w) = q`, and `0` otherwise.
+
+*Needs:* CohomologyOfGroupSchemesAndCurrentAlgebras §4.4 (the Garland–Lepowsky theorem and its
+cohomological form with coefficients in finite type); KacMoody §§0.2–0.3 (realizations,
+enlargements, lattices), §1.1 (presented algebra, central splitting, comparison with
+`Matrix.ToLieAlgebra`), §§2.1–2.2 (Weyl group, inversion sets), §3.1 (simple highest-weight
+modules); ReductiveGroups §§6.2, 7.2, 7.3 and 10B; Tau Ceti `TauCeti.serreLiftEquiv`; ALS.F.5
+(absolute cochains); ALS.F.7 (algebraic weights).
 
 **Checks.**
 
@@ -3283,8 +3314,11 @@ and Casimir element (`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_f
   same restriction to `SL_1 × SL_1 = 1` but different central characters, which is what the Hecke
   computations of ALS.4.6 detect.
 - A splitting field with no complex embedding: `E = ℚ(t_i : i ∈ I)` with `|I|` larger than the
-  cardinality of `ℂ` splits `GL_2`; the theorem holds over it by descent to `E₀ = ℚ`, although the
-  route through an embedding `E ↪ ℂ` is unavailable.
+  cardinality of `ℂ` splits `GL_2`; the theorem holds over it, since §4.4 of
+  CohomologyOfGroupSchemesAndCurrentAlgebras is proved over `ℚ` and base changed, although a route
+  through an embedding `E ↪ ℂ` is unavailable.
+- Central weights through step 1: for `GL_2`, `𝔠 = E·1` and `ρ = (1/2, −1/2)`; replacing `ρ` by
+  `(1, 0)`, which also has `ρ(h) = 1`, leaves `s·λ = (λ_2 − 1, λ_1 + 1)` unchanged.
 
 ### ALS.4.6 Cohomology of a boundary stratum via van Est and Kostant
 
@@ -3666,7 +3700,8 @@ Layers ALS.0–ALS.3; the first four targets of Layer ALS.5a; IntegralHeckeAndGa
 Layers 2, 3a and 3b; SmoothRepresentationsOfLocalGroups SR.2.2 and SR.4.1; ReductiveGroupsPartII
 RG2.3.3, RG2.4.2 and RG2.4.4; Layer ALS.F (ALS.F.2 and ALS.F.5);
 RepresentationTheory/LieHighestWeight,
-Layers 4, 5 and 9; Mathlib (`groupCohomology`,
+Layers 4, 5 and 9; CohomologyOfGroupSchemesAndCurrentAlgebras §4.4, KacMoody Layers 0–3 and
+ReductiveGroups §§6.2, 7.2, 7.3 and 10B (ALS.4.5); Mathlib (`groupCohomology`,
 `CategoryTheory.IsIdempotentComplete`).
 
 ## Layer ALS.5a: Finite-level duality with orientation coefficients
@@ -4573,8 +4608,9 @@ action on Betti complexes as endomorphisms and as a strict object, its correspon
 composition, compatibility with supports, boundary, coefficients and cup products, the
 topological–discrete comparison, the derived Hecke algebra of an arithmetic complex, twisting by
 characters, degeneracy maps. The boundary triangle, restriction to parabolics and the unnormalized
-Satake map, the Hecke action on strata, the Nomizu–van Est comparison, Kostant's theorem over a
-splitting field, the Kostant–van Est computation of strata, the Leray–Hochschild–Serre
+Satake map, the Hecke action on strata, the Nomizu–van Est comparison, the algebraic-group form of
+Kostant's theorem over a splitting field (derived from CohomologyOfGroupSchemesAndCurrentAlgebras
+§4.4), the Kostant–van Est computation of strata, the Leray–Hochschild–Serre
 sequence of a stratum, boundary gluing, Eisenstein and non-Eisenstein maximal ideals of arithmetic
 complexes, the eigenvalue criterion for boundary vanishing, the `GL_n` and `U(n,n)` boundary
 theorems. The manifold-with-boundary structure of `X̄_K`, Poincaré–Verdier duality with orientation
@@ -4604,7 +4640,10 @@ reductive group, with its notions of a Cartan involution and of a real reductive
 RepresentationTheory/LieHighestWeight supplies the classification of finite-dimensional irreducible
 modules of split semisimple and reductive Lie algebras in characteristic zero by dominant integral
 highest weights, complete reducibility, and the centre of the enveloping algebra with the
-Harish-Chandra isomorphism (Layers 4, 5, 7 and 9). ClassFieldTheory supplies the local and global
+Harish-Chandra isomorphism (Layers 4, 5, 7 and 9). CohomologyOfGroupSchemesAndCurrentAlgebras
+owns Kostant's theorem for nilradicals of parabolics, as the finite-type case of the Garland–Lepowsky
+theorem (§4.4), on the Kac–Moody algebras of KacMoody; ALS.4.5 identifies `Lie(𝐆_E)` with such an
+algebra and passes to algebraic Levi representations. ClassFieldTheory supplies the local and global
 Artin maps, arithmetically normalized, with local–global compatibility and reciprocity (Layers 7,
 10 and 11). AlgebraicTopology supplies local coefficient systems and
 twisted and relative singular chains (Stage 2, item 6), cellular chains of CW pairs (Stage 4),
@@ -4814,6 +4853,19 @@ canonical models and their compactifications are not treated.
   `U(L)` and the Harish-Chandra isomorphism, giving infinitesimal characters), Layer 9 (reductive
   Lie
   algebras and `gl_n`).
+- **CohomologyOfGroupSchemesAndCurrentAlgebras**: §4.4 (parabolic subalgebras of Kac–Moody
+  algebras, the Garland–Lepowsky theorem, and in finite type its cohomological form
+  `H^p(𝔲_J, L(λ)) ≅ ⊕_{w ∈ ᴶW, ℓ(w) = p} L_J(w·λ)` with coefficients, over every field of
+  characteristic zero, on Tau Ceti's Chevalley–Eilenberg complex): ALS.4.5.
+- **KacMoody**: §0.2 (rational realizations and central enlargements), §0.3 (weight and coweight
+  lattices), §1.1 (the presented algebra on the full realization, its central splitting and the
+  comparison with `Matrix.ToLieAlgebra`), §2.1 (Weyl group), §2.2 (inversion sets,
+  `Σ_{β ∈ Φ_w} β = ρ − wρ`), §3.1 (simple highest-weight modules `L(λ)`, for `A` and for the Levi
+  datum): ALS.4.5.
+- **ReductiveGroups**: §6.2 (linear reductivity of reductive groups in characteristic zero), §7.2
+  (roots as weights of `T` on `Lie(G)`, the root datum, positive systems of Borel subgroups, the Weyl
+  group), §7.3 (parabolic subgroups and Levi decompositions), §10B (simple rational modules by
+  highest weight): ALS.4.5.
 - **ClassFieldTheory**: Layer 7 (`artinMap`, its unramified normalization and
   `geometricArtinMap`), Layer 10 (global carriers and `infiniteArtinAt`), Layer 11
   (`globalArtinMap`, `globalArtinMap_local`, `globalArtinMap_principal`,
