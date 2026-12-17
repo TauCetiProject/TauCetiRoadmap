@@ -17,7 +17,8 @@ are specified here. PivotalSpherical supplies fusion specializations, not the
 general nonsemisimple proof. Layers 0–1 establish bimodules, duality and
 braided induction; Layer 2 establishes Morita composition and tensor-functor
 duality; Layer 3 connects these to braided centres and proves categorical
-Lagrange.
+Lagrange. Layer 4 specifies regular, opposite-dual and unit-block
+bimodule examples with their explicit component comparisons.
 
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
@@ -458,6 +459,116 @@ acts as identity on nonprojective objects of Rep_k(G).
   `Bimod_C(End(V)) ≃ Rep(G)`. For `C=Rep(G)`, `D=Vec_G`, the forgotten function
   algebra is already a simple algebra object under the regular action.
 
+## Layer 4: regular, opposite-dual and block bimodule examples
+
+### 4.1 The regular left-right action through the Deligne product
+
+For a finite multitensor category C, construct the action of
+`C⊠C^rev` on C with decomposable object formula
+`(X⊠Y)⊲Z=(X⊗Z)⊗Y` and morphism formula `(f⊗h)⊗g`.
+Here `C^rev` keeps arrows and reverses tensor order, so
+`(X⊠Y)⊗(X'⊠Y')=(X⊗X')⊠(Y'⊗Y)`.
+Extend the trilinear exact functor through the finite Deligne universal
+property, and construct the action constraints on the full product, not
+only its decomposable objects. Compare this with the source's injective
+⊠-decomposable resolution construction: give the presentation comparison,
+independence of resolution and naturality. Prove the needed exactness in
+the finite rigid setting; do not assume semisimplicity or that every
+object of the product is itself decomposable.
+
+On decomposables the module associator has source
+`((X⊗X')⊗Z)⊗(Y'⊗Y)` and target
+`(X⊗((X'⊗Z)⊗Y'))⊗Y`. Give it by rebracketing the five factors
+in this order, using C's associators; neither a braiding nor an exchange
+of Y and Y' is allowed. The unit map on `(𝟙⊗Z)⊗𝟙` is the
+left unitor tensored with `id_𝟙`, followed by the right unitor.
+Prove the pentagon and unit equations first on decomposables and then
+on the full Deligne product using the same presentation comparison.
+Identify the separate left and right regular actions and their commuting
+constraint. This is the category-level counterpart of an algebra acting
+on itself on both sides, not an identification of C with an algebra.
+*Needs:* §0.3 for the native action/endofunctor construction;
+FiniteTensorAndExactModuleCategories §§0.2, 0.4, 1.1 for rigid exact
+tensoring, the finite Deligne product and module coherence; [EGNO]
+Example 7.4.2, p. 136.
+
+**Checks.** For pointed labels in a noncommutative finite group the action
+is `(x,y)·z=xzy`; the product label must be `(xx',y'y)`.
+Choose noncommuting y,y' to refute the unreversed second product.
+For C=Vec the construction is the usual left-right vector tensoring.
+The general product need not be semisimple, even when a decomposable
+formula makes its coherence easy to display.
+
+### 4.2 The opposite-dual of a bimodule category
+
+Let M be a `(C,D)`-bimodule category with rigid C,D. Construct the
+`(D,C)`-bimodule structure on its opposite category `M∨=M^op`.
+Fix the dual choices by their evaluation maps: write `D_post(X)` for
+an object with evaluation `X⊗D_post(X)→𝟙`, and `D_pre(X)` for an
+object with evaluation `D_pre(X)⊗X→𝟙`, with their coevaluations and
+triangle identities. In Mathlib these are `leftDual X` and
+`rightDual X`, respectively. These names must be compared with the
+postfix/prefix stars in [EGNO] Remark 7.1.5, rather than equating
+left/right terminology without checking the evaluation direction.
+
+For d in D and c in C, give the object formulas
+`d⊲m^op=(m⊳D_pre(d))^op` and
+`m^op⊳c=(D_post(c)⊲m)^op`.
+For morphisms use the native dual mates and opposite arrows; the maps
+in c,d are covariant after both reversals. Obtain each associator from
+the corresponding original action associator and the reversed tensor
+comparison `D_pre(d⊗d')≅D_pre(d')⊗D_pre(d)` or
+`D_post(c⊗c')≅D_post(c')⊗D_post(c)`.
+Explicitly compare sources and targets before taking opposites, which
+reverses the direction of each constraint. Obtain the commuting
+constraint from the original one between
+`(D_post(c)⊲m)⊳D_pre(d)` and
+`D_post(c)⊲(m⊳D_pre(d))`, and the units from the chosen dual-unit
+comparisons and original action units. Prove both action pentagons,
+unit equations and the mixed coherence square on these actual maps.
+Do not insert a pivotal identification or identify a repeated dual
+with the original action without an additional comparison.
+*Needs:* FiniteTensorAndExactModuleCategories §§0.2, 1.1 for duals and
+module coherence; Mathlib `CategoryTheory.Opposite`, rigid dual mates,
+`leftDualTensorIso` and `rightDualTensorIso`; [EGNO] Remark 7.1.5,
+Exercise 7.4.4, pp. 132, 136.
+
+**Checks.** In a pointed rigid category both dual labels are inverse
+labels, so the combined action on the regular opposite carrier is
+`(d,c)·m=c⁻¹md⁻¹`. Check both successive actions and their commuting
+square with noncommutative labels. This checks the tensor and side order,
+not the general dual-mate naturality proof. Left and right duals need
+not agree in a general nonpivotal rigid category.
+
+### 4.3 Restricted actions on the multitensor blocks
+
+For the unit decomposition `𝟙=⊕_i 𝟙_i` of a finite multitensor
+category, use the native/full-subcategory block models
+`C_ij=𝟙_i⊗C⊗𝟙_j` with their support comparisons. Restrict tensoring
+to `C_ii×C_ij→C_ij` and `C_ij×C_jj→C_ij`.
+The two diagonal units are `𝟙_i` and `𝟙_j`, not the full unit of C.
+Construct their unit isomorphisms from the support comparisons and the
+ambient unit decomposition; restrict the ambient associator for both
+actions and for the commuting constraint. Prove that these restrictions
+are natural and satisfy the two pentagons, units and mixed square.
+
+Compare the block inclusion with the regular left-right action on C,
+and give its action compatibility maps, retaining the different units.
+Keep zero off-diagonal blocks when C is decomposable; do not assume
+nonzeroness or an invertible bimodule merely to construct these actions.
+The nonzero/exact/inverse-bimodule conclusions in §2.3 remain stronger
+results with their own hypotheses and proofs.
+*Needs:* §4.1; FiniteTensorAndExactModuleCategories §§0.2, 0.6, 1.1
+for exact tensoring, unit/block decomposition and actions; [EGNO]
+Example 7.4.5, p. 136, and Remark 4.3.4.
+
+**Checks.** In `Mat_n(Vec)`, a simple matrix-unit label `(i,j)` tensors
+with `(k,l)` to `(i,l)` if `j=k` and to zero otherwise. The left/right
+units on block `(i,j)` are `(i,i)` and `(j,j)`; check that using the
+wrong diagonal unit annihilates the block. In `Vec⊕Vec` the two
+cross blocks are zero, so construction of a bimodule action alone must
+not assert indecomposability, nonzeroness or Morita invertibility.
+
 ## Scope and ownership
 
 This roadmap owns module-functor/bimodule comparisons, dual tensor categories,
@@ -472,7 +583,8 @@ classification of extensions, G-crossed categories or Witt groups.
 
 Sections 0.1–0.5 supply finite algebra models, Deligne products and general
 FP dimensions; §§1.1–1.2, 2.1–2.2, 3.1–3.2 supply projective exactness,
-internal Homs, algebra reconstruction and module adjoints for Layers 0–3 here. Match the
+internal Homs, algebra reconstruction and module adjoints for Layers 0–3 here.
+Section 0.6 also supplies the unit blocks used in Layer 4. Match the
 right-module and reversed-composition conventions explicitly.
 
 ### From Mathlib and Tau Ceti
@@ -503,7 +615,8 @@ module products and Morita/centre comparisons.
 ## References
 
 [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
-Mathematical Surveys and Monographs 205, AMS, 2015, §§7.11–7.12, 7.16–7.17,
+Mathematical Surveys and Monographs 205, AMS, 2015, Remark 7.1.5,
+Examples 7.4.2 and 7.4.5, Exercise 7.4.4, §§7.11–7.12, 7.16–7.17,
 8.5, 8.7 and 8.12, especially Theorems 7.12.11, 7.12.16, 7.17.4, 7.17.6, Proposition 8.7.1
 and Theorem 8.12.3.
 
