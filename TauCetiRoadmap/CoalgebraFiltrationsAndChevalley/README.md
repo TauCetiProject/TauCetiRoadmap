@@ -44,6 +44,39 @@ Source: EGNO §1.13. The additional comparisons and APIs stated here are roadmap
 
 ## Layer 1: pointed coalgebras and skew primitives
 
+### 1.0 Native skew-primitive calculus and antipodes
+
+Use `Coalgebra.IsSkewPrimitiveElem` and `Coalgebra.skewPrimitive`.
+For grouplike g,h, identify the native predicate with the displayed
+equation Δx = g⊗x + x⊗h by the existing counit-one equivalence; its
+counit-zero clause is a consequence, not an additional book hypothesis.
+Reuse the native additive, scalar, negation and coalgebra-map lemmas.
+For a bialgebra prove g−h is (g,h)-skew primitive and identify the
+trivial subspace k(g−h), including g = h. For grouplike a,b prove
+axb is (agb,ahb)-skew primitive and construct the induced linear
+equivalence and trivial-subspace/quotient comparison, with inverse
+multiplication by a⁻¹,b⁻¹. Do not assume the grouplikes commute.
+
+For a Hopf algebra construct the unit associated with each grouplike,
+using Sg = g⁻¹. Prove Sx = −g⁻¹xh⁻¹ and that Sx is
+(h⁻¹,g⁻¹)-skew primitive; when S is bijective give the inverse-antipode
+comparison as well. Prove functoriality under Hopf maps and scalar
+extension where the native tensor/base-change comparison applies.
+For g = h = 1 recover primitives, Sx = −x, and the existing native
+commutator Lie algebra. These are the calculus and quotient adapters
+used by the first-layer decomposition, not a replacement for it.
+
+Source: EGNO Definition 1.9.10 and Exercise 5.5.7.
+
+*Needs:* §0.2; Mathlib `Coalgebra.IsSkewPrimitiveElem`,
+`Coalgebra.isSkewPrimitiveElem_iff_comul_eq_tmul_add_tmul`,
+`Coalgebra.skewPrimitive`, Hopf antipode, units and tensor maps.
+
+**Checks.** A multiple of g−h is trivial even when nonzero. In the
+Taft convention Δx = x⊗g + 1⊗x the indices are (1,g), so
+Sx = −xg⁻¹. In k[S₃], left and right translations cannot swap
+a and b or commute them past g,h.
+
 ### 1.1 Pointedness and the first layer
 
 Prove the equivalence between pointedness and all simple comodules being one-dimensional. Construct the basis of C₀ indexed by group-like elements. Prove the Taft–Wilson decomposition
@@ -52,7 +85,7 @@ including the coactions, independence and exhaustive image statement. Give the c
 
 Source: EGNO Corollary 1.13.6; Montgomery, Hopf algebras and their actions on rings, Theorem 5.4.1.
 
-*Needs:* §§0.1–0.2; Mathlib Coalgebra.IsSkewPrimitiveElem and skewPrimitive; NonsymmetricTannakaReconstruction §5.3 for group-like/weight-line comparison.
+*Needs:* §§0.1–0.2, 1.0; Mathlib Coalgebra.IsSkewPrimitiveElem and skewPrimitive; NonsymmetricTannakaReconstruction §5.3 for group-like/weight-line comparison.
 
 **Check.** The group coalgebra has C₁=C₀. A nonzero multiple of g−h does not by itself exhibit a nontrivial extension.
 
@@ -151,7 +184,7 @@ This roadmap owns Loewy/coradical comparisons, pointed first layers, the Chevall
 
 ### From Mathlib and Tau Ceti
 
-Use Mathlib subobjects, `Abelian`, `TensorProduct`, quotient modules, `DirectSum`, `Representation`, `LieModule` and `UniversalEnvelopingAlgebra`. `Coalgebra.IsSkewPrimitiveElem` and `Coalgebra.skewPrimitive` fix skew-primitive handedness. `TauCeti.Subcoalgebra`, `TauCeti.Subcoalgebra.exists_finiteDimensional_subcoalgebra_mem` and `TauCeti.Comodule.matrixCoefficientSubcoalgebra` supply finite coalgebra/matrix-coefficient carriers. `TauCeti.UniversalEnvelopingAlgebra.isPrimitiveElem_iff_mem_range_ι` and `TauCeti.UniversalEnvelopingAlgebra.primitiveEquiv` supply the enveloping primitive comparison. Coradical/wedge and Loewy adapters are constructed here.
+Use Mathlib subobjects, `Abelian`, `TensorProduct`, quotient modules, `DirectSum`, `Representation`, `LieModule` and `UniversalEnvelopingAlgebra`. `Coalgebra.IsSkewPrimitiveElem` and `Coalgebra.skewPrimitive` fix skew-primitive handedness. `TauCeti.Subcoalgebra`, `TauCeti.Subcoalgebra.exists_finiteDimensional_subcoalgebra_mem` and `TauCeti.Comodule.matrixCoefficientSubcoalgebra` supply finite coalgebra/matrix-coefficient carriers. `UniversalEnvelopingAlgebra.isPrimitiveElem_iff_mem_range_ι` and `TauCeti.UniversalEnvelopingAlgebra.primitiveEquiv` supply the enveloping primitive comparison. Coradical/wedge and Loewy adapters are constructed here.
 
 ### From FiniteTensorAndExactModuleCategories and ArtinAlgebras
 
