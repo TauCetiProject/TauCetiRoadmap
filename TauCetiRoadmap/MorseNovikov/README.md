@@ -1150,8 +1150,10 @@ Construct a generic fixed-cohomology one-parameter family with prescribed
 admissible endpoints, at every period cutoff: transverse critical-point slides,
 ordinary trajectory tangency/cancellation, isolated critical birth/death and
 closed-orbit degenerations, with the semi-isolation and good-parameter conditions
-of Hutchings rt3 §2 (good times are rt3 Definition 2.6, p. 220). Consume [HeegaardFloer §1.5 (M.5)](../HeegaardFloer/README.md)'s ordinary local A₂
-fold, relative partial-jet transversality and signed elementary chain change.
+of Hutchings rt3 §2 (good times are rt3 Definition 2.6, p. 220). Consume [CerfTheory](../CerfTheory/README.md)'s ordinary local A₂ fold (§2.2,
+the family normal form) and relative partial-jet transversality (§2.5, birth–death
+genericity), and [HeegaardFloer §1.5 (M.5)](../HeegaardFloer/README.md)'s signed
+elementary chain change.
 Construct the closed-one-form specialization using local exact potentials
 and exact cutoff perturbations, retaining the global cohomology class,
 period cutoffs and cover/lift comparisons. Choose the metric Euclidean in
@@ -1186,7 +1188,7 @@ The API includes:
 - In the normal form with sign + and t<t₀, −V_t has x₁-component (t₀−t)−x₁², so the single connecting trajectory runs along the x₁-axis from the index-i point x₁=−√(t₀−t) to the index-(i−1) point x₁=√(t₀−t), with elementary coefficient ±1.
 - At a closed-orbit-only degeneration CN and ζ are unchanged: by §5.2's cubic Check the total local index is −1 before and after.
 
-*Needs:* Layers 1–5; HeegaardFloer §1.5 (M.5) and F0; DifferentialGeometry relative exact perturbations.
+*Needs:* Layers 1–5; CerfTheory §§2.2 and 2.5; HeegaardFloer §1.5 (M.5) and F0; DifferentialGeometry relative exact perturbations.
 
 ### 6.2 Self-slides and all-order cancellation
 
@@ -2117,14 +2119,20 @@ equality that Layer 7 uses are the pinned Tau Ceti theorems above.
 
 Consume Lane M §§1.1–1.5: stable/unstable manifolds, the λ-lemma, broken ordinary
 trajectories, coherent orientations, ordinary Morse/singular comparison and
-continuation. Consume §1.5 (M.5) for the relative A₂ fold and signed elementary
-chain change. Consume Lane F0 for Banach-manifold Fredholm/transversality and
+continuation. Consume §1.5 (M.5) for the signed elementary chain change. Consume Lane F0 for Banach-manifold Fredholm/transversality and
 §2.8 (F0.6) for C^k local return germs, k≥1, including reverse branches,
 section conjugacy, all positive iterates and the normal-derivative comparison.
 The latter uses a compact periodic orbit, not a complete flow or compact ambient
 manifold. Layer 5's fixed-cohomology perturbations must preserve closedness.
 Consume §1.9 (M.9)'s Morse Euler/index proof for §7.1's comparison with the
 vector-field Poincaré–Hopf theorem.
+
+### From TauCetiRoadmap.CerfTheory
+
+§2.2 (the family normal form at a birth–death point, the local A₂ fold) and §2.5
+(birth–death genericity: relative partial-jet transversality for paths with fixed
+endpoint germs), applied to the local exact potentials of the generic
+fixed-cohomology one-parameter families of §6.1.
 
 ### From TauCetiRoadmap.DifferentialGeometry
 

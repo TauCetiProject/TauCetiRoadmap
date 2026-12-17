@@ -41,14 +41,15 @@ This roadmap builds on [MorseTheory](../MorseTheory/README.md), which supplies H
 normal forms and handle attachment for a single Morse function, and on
 [GeometricTopology](../GeometricTopology/README.md), which supplies collars, gluing, handles, Morse
 functions on triads (§1.3.1), isotopy extension (§3.3) and the statement `TauCeti.CerfTheorem`
-(§3.4) whose proof is owned here; [HeegaardFloer](../HeegaardFloer/README.md) §1.5 (M.5)
-supplies the jet transversality and the parametrized birth–death normal form on closed manifolds.
-The ordered handle decomposition of a Morse datum and the single handle moves are owned here
-(§3.2a).
-[GaugeQuiltFieldTheory](../GaugeQuiltFieldTheory/README.md) §3.1 owns the one-parameter theorem for
-absolute triads (excellent functions open and dense, the codimension-one strata, density of generic
-paths); this roadmap extends it to relative and cornered triads, in the form with fixed ends that
-Layers 3 and 5 use. The handle-move theorem is the general context of
+(§3.4) whose proof is owned here; Tau Ceti's local stable and unstable graphs at hyperbolic zeros
+of vector fields supply the descending and ascending discs. The one-parameter theorem is owned here
+in one statement for closed manifolds, absolute triads, relative triads with a frozen region and
+cornered triads, together with the jet transversality and the parametrized birth–death normal form
+behind it (§§2.2, 2.5), and the connected-level-set form on absolute triads (§3.5).
+[GaugeQuiltFieldTheory](../GaugeQuiltFieldTheory/README.md) §3.1 (connected Cerf decompositions)
+and [HeegaardFloer](../HeegaardFloer/README.md) §1.5 (M.5: continuation and the Morse chain changes
+at Cerf events) consume these statements. The ordered handle decomposition of a Morse datum and the
+single handle moves are owned here (§3.2a). The handle-move theorem is the general context of
 [FourManifolds](../FourManifolds/README.md) §1.4's Kirby moves, which do not consume it, and of
 every invariant defined from handle decompositions; Cerf's theorem feeds the
 GeometricTopologyPartII roadmap, §8.3.
@@ -106,9 +107,10 @@ products and twists of the three-ball. Layer 5 proves the function lemma and Cer
    `f_t = c(t) + x₁³ + σ(t) x₁ + Q_k(x₂, …, x_m)` with `σ(t₀) = 0`, `σ′(t₀) ≠ 0`. When
    `σ(t) < 0` there are two critical points `x₁ = ±√(−σ/3)`: the one at `+√(−σ/3)` has index `k`
    and the lower value, the one at `−√(−σ/3)` index `k + 1` and the higher value. A birth is
-   `σ′(t₀) < 0` (the pair exists after `t₀`), a death `σ′(t₀) > 0`. HeegaardFloer M.5 writes the
-   same fold as `x₁³/3 ± (t − t₀) x₁ − Σ x_j²/2 + Σ x_j²/2`; the two agree after positive
-   rescalings of `x₁`, of the parameter and of the quadratic coordinates (by `√2`).
+   `σ′(t₀) < 0` (the pair exists after `t₀`), a death `σ′(t₀) > 0`. HeegaardFloer M.5, which
+   consumes §2.2, writes the same fold as `x₁³/3 ± (t − t₀) x₁ − Σ x_j²/2 + Σ x_j²/2`; the two
+   agree after positive rescalings of `x₁`, of the parameter and of the quadratic coordinates (by
+   `√2`).
 8. **Gradient-like vector fields.** Vector fields point upward. A gradient-like vector field for a
    function f is a smooth vector field ξ with `df(ξ) > 0` off the critical set and equal, on a
    neighbourhood of the critical set, to the gradient of f for some smooth Riemannian metric
@@ -195,11 +197,12 @@ absolute triad is the case `U = ∅`; the region U is frozen.
   space (`isOpen_and_dense_excellent_rel`, stated over the half-space model `𝓡∂ m` with
   `I.boundary W = V₀ ∪ V₁`); it cannot be
   taken in all of `C^∞(W)`, since on `([0, 1]; {0}, {1})` the functions `x + ε` converge to the
-  excellent `x` and none of them is a triad function. With `U = ∅` this is GaugeQuiltFieldTheory
-  §3.1's absolute statement. Route: openness from Tau Ceti's `TauCeti.isOpen_setOf_isMorseOn` on a
-  compact neighbourhood K of the critical set in the interior minus the closure of U, the absence
-  of critical points off K for nearby functions in the space (§1.1, openness), and Tau Ceti's
-  continuation
+  excellent `x` and none of them is a triad function. With `U = ∅` this is the absolute statement
+  (Cerf, *La stratification naturelle*, Chapter I, §3.1, p. 24, description of the excellent
+  stratum), consumed by GaugeQuiltFieldTheory §3.1. Route: openness from Tau Ceti's
+  `TauCeti.isOpen_setOf_isMorseOn` on a compact neighbourhood K of the critical set in the
+  interior minus the closure of U, the absence of critical points off K for nearby functions in the
+  space (§1.1, openness), and Tau Ceti's continuation
   `TauCeti.IsManifoldNondegenerateCriticalPoint.exists_contMDiffAt_criticalPoint_continuation`
   for the separation of critical values; density from
   `ContMDiffMap.exists_isMorseOn_hasCompactSupport_sub_compl` on K followed by bump perturbations
@@ -316,16 +319,30 @@ independent by §2.1's argument. Prove:
 
 - **Family normal form.** Near `(t₀, p)` there are a chart `(t, x) ↦ (t, φ_t(x))` preserving t
   and smooth `c, σ` with `σ(t₀) = 0`, `σ′(t₀) ≠ 0` and
-  `f_t ∘ φ_t⁻¹ = c(t) + x₁³ + σ(t) x₁ + Q_k(x′)`. Consume HeegaardFloer M.5's parametrized normal
-  form, which is local and applies at the interior point p, and convert its normalization as in
-  §Conventions 7. The transversality condition is `σ′(t₀) ≠ 0`, equivalently
-  `(d/dt) δ(f_t) ≠ 0` at `t₀` for the δ of §2.1.
+  `f_t ∘ φ_t⁻¹ = c(t) + x₁³ + σ(t) x₁ + Q_k(x′)`. The transversality condition is `σ′(t₀) ≠ 0`,
+  equivalently `(d/dt) δ(f_t) ≠ 0` at `t₀` for the δ of §2.1. Route: read F in the preferred
+  extended chart at the interior point p (MorseTheory §1.1, model transport). Tau Ceti's
+  `TauCeti.exists_birthDeathPotential_chart` gives, for every k, a chart of class `C^(k+1)`
+  preserving t and functions σ, c of class `C^(k+1)` with
+  `f_t = y³/3 − σ(t) y + c(t) − Σ_(i<k) z_i² + Σ_(i≥k) z_i²`, `σ(t₀) = 0`, `σ′(t₀) ≠ 0`; the form
+  above follows by the positive rescaling `y = 3^(1/3) x₁`, with `−3^(1/3) σ` in place of σ. Its
+  proof (the splitting lemma, the one-variable normal form through Whitney's theorem on even
+  functions, `Function.Even.exists_contDiff_apply_sq_eq`, and the inverse function theorem)
+  loses a fixed number of derivatives; the smooth chart is a target here, by the same construction
+  with the smooth form of Whitney's theorem: the function E with `e(x) = E(x²)` is determined on
+  `[0, ∞)`, where it is smooth up to `0` because it is `C^k` there for every k, and is extended
+  across `0` by the half-space Seeley extension (ComplexKahlerGeometry K5a). Laudenbach, *A proof of
+  Reidemeister–Singer's theorem by Cerf's methods*, §2 (the paragraph before Definition 2.3),
+  derives the normal form from Whitney's normal form of cusps. The statement is local and applies at
+  every interior point, so on closed manifolds as well.
 - **Local picture.** The set of `(t, x)` near `(t₀, p)` with x critical for `f_t` is a smooth
   curve, along which t has a nondegenerate critical point at `(t₀, p)`; its two branches carry the
   critical points of indices k and k+1, with values `c(t) ∓ (2/3)(−σ/3)^(1/2)(−σ)` and difference
   `(4/(3√3))(−σ)^(3/2)`.
 
-*Needs:* §2.1; HeegaardFloer §1.5 (M.5: parametrized birth–death normal form).
+*Needs:* §2.1; MorseTheory §1.1; Tau Ceti `TauCeti.exists_birthDeathPotential_chart`,
+`Function.Even.exists_contDiff_apply_sq_eq`; ComplexKahlerGeometry K5a (the half-space Seeley
+extension).
 
 **Checks.**
 - For `σ = −3` the critical points of `x³ − 3x` are `x = 1` (index 0, value −2) and `x = −1`
@@ -339,10 +356,10 @@ Within a relative triad space define the strata: `ℱ⁰` the excellent function
 birth–death functions, with exactly one degenerate critical point, which is a birth–death point,
 the other critical points nondegenerate and all critical values pairwise distinct; `ℱ¹_β` the
 crossing functions, Morse, with exactly one pair of distinct critical points sharing a value and
-all other values distinct; `ℱ¹ = ℱ¹_α ∪ ℱ¹_β` and `ℱ^(≤1) = ℱ⁰ ∪ ℱ¹`. For absolute triads, GaugeQuiltFieldTheory §3.1 owns
-the statement that `ℱ¹` is a submanifold of codimension one of `ℱ^(≤1)`; here the relative triad
-spaces carry the explicit local defining functions that §§2.4, 2.5 and 3.3 use. Prove the
-following. Cerf, *La stratification naturelle*, Chapter I, §3.1, properties 1° and 2°, p. 24,
+all other values distinct; `ℱ¹ = ℱ¹_α ∪ ℱ¹_β` and `ℱ^(≤1) = ℱ⁰ ∪ ℱ¹`. The local defining functions
+below say that `ℱ¹` is a submanifold of codimension one of `ℱ^(≤1)`, in the sense that §§2.4, 2.5
+and 3.3 use, for absolute and relative triads alike. Prove the following. Cerf, *La stratification
+naturelle*, Chapter I, §3.1, properties 1° and 2°, p. 24,
 covers the absolute case (a closed manifold or an absolute triad); the relative form is this
 roadmap's, by the stated routes.
 
@@ -358,7 +375,7 @@ roadmap's, by the stated routes.
   the spatial derivative vanishing there); at a birth–death point the condition of §2.2 holds.
 
 *Needs:* §§1.2, 2.1, 2.2; MorseTheory §1.3 (persistence and continuation of nondegenerate critical
-points); GaugeQuiltFieldTheory §3.1 (the absolute statement).
+points).
 
 **Checks.**
 - On two copies of `[−1, 1]`, let `f_t` be a fixed h with critical values `a < b` on the first
@@ -407,22 +424,41 @@ MorseTheory §1.3.
 
 ### 2.5 Cerf's one-parameter theorem
 
-For absolute triads the density of generic paths and the joining of excellent functions are
-GaugeQuiltFieldTheory §3.1's, and for closed manifolds HeegaardFloer M.5's. Prove the relative
-form, with fixed ends and a frozen region; with `U = ∅` it restates the absolute theorem in the
-weak Whitney topology with fixed ends:
+This section owns the one-parameter theorem in all the settings of Layer 1: closed manifolds,
+absolute triads, relative triads with a frozen region and cornered triads, with fixed ends. With
+`U = ∅` it is the absolute theorem in the weak Whitney topology with fixed ends. Prove:
 
+- **Birth–death genericity.** Let F be a path in a relative triad space whose ends are Morse on the
+  interior. Every neighbourhood of F contains a path G in that space, equal to F on
+  `((−∞, ε] ∪ [1 − ε, ∞)) × W` for some `ε > 0` and on `ℝ × U`, whose degenerate critical points
+  are isolated in `ℝ × W`, each a birth–death point of its `g_t` crossed transversally
+  (`IsTransverseBirthDeath`); no condition is put on critical values. Route: by §1.2 work in
+  `ℝ × K`; near `t = 0` and `t = 1` every `f_t` is Morse on K by Tau Ceti's
+  `TauCeti.isOpen_setOf_isMorseOn`, the path being constant for `t ≤ 0` and `t ≥ 1`. Cover
+  `[0, 1] × K` by finitely many jet charts `ℝ × B_j` with compact pieces `K_j` and treat them in
+  turn. In a chart, Tau Ceti's relative genericity
+  `TauCeti.exists_eqOn_zero_and_norm_lt_hasBirthDeathCriticalPointsOn_sub_mul_cubicPerturbation`
+  gives cubic polynomial perturbations of arbitrarily small norm, switched on by a cutoff of t
+  supported in `(0, 1)`, after which the family has only birth–death degeneracies on `K_j`
+  (`TauCeti.HasBirthDeathCriticalPointsOn`: transverse at every critical point, with
+  `D_x³ f_t(v, v, v) ≠ 0` along the kernel); multiply the perturbation by a bump function of x
+  equal to `1` near `K_j` and supported in `B_j`. The property persists on the charts already
+  treated under the later, smaller perturbations
+  (`TauCeti.HasBirthDeathCriticalPointsOn.exists_pos_forall_hasBirthDeathCriticalPointsOn`). On
+  each `K_j` the degenerate critical points are then finite
+  (`TauCeti.HasBirthDeathCriticalPointsOn.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint`),
+  and each is a transversally crossed birth–death point (§2.2 and
+  `TauCeti.surjective_fderiv_fderiv_iff`).
 - **Generic approximation** (`exists_isGenericPath_mem_nhds`, stated over the half-space model
   `𝓡∂ m` with `I.boundary W = V₀ ∪ V₁`). Let F be a path of triad functions
   with excellent ends. Every neighbourhood of F contains a generic path G of triad functions with
   `G = F` for `t ≤ 0` and for `t ≥ 1`, and `G = F` on `ℝ × U` in the relative case. Cerf, *La
   stratification naturelle*, Chapter I, §3.1, property 2°, p. 24, gives the absolute statement:
   density of good paths in the `C⁰` topology on paths, with free ends; the fixed ends, the frozen
-  region and the weak Whitney topology on `ℝ × W` are this roadmap's strengthening. Route: by §1.2 work in `ℝ × K`; apply
-  HeegaardFloer M.5's relative jet transversality for partial spatial jets through order three,
-  with perturbations supported in `(0, 1) × K`, so that every degenerate critical point is an
-  isolated, transversally crossed birth–death point and corank two and cubic degeneracy do not
-  occur; then make the value coincidences transverse by adding `Σ_i a_i(t) β_i(x)`, with `β_i`
+  region and the weak Whitney topology on `ℝ × W` are this roadmap's strengthening. Route: apply
+  birth–death genericity, with perturbations supported in `(0, 1) × K`, so that every degenerate
+  critical point is an isolated, transversally crossed birth–death point; then make the value
+  coincidences transverse by adding `Σ_i a_i(t) β_i(x)`, with `β_i`
   bump functions equal to `1` near the critical branches of the finitely many relevant pieces of
   `Σ_F` and the `a_i` small, chosen by Sard's theorem (DifferentialGeometry §10.2) applied to the
   map `(t, a) ↦ (values of f_t + Σ a_i β_i at the branches)`; this excludes the codimension-two
@@ -434,10 +470,25 @@ weak Whitney topology with fixed ends:
   excludes new ones nearby.
 - **Joining.** Any two excellent functions of a relative triad space are joined by a generic path
   fixed on U: approximate the straight segment of §1.2.
+- **Closed manifolds.** Let X be a closed manifold (compact, without boundary). Then X is the
+  absolute triad `(X; ∅, ∅)`, and its boundaryless interior (GeometricTopology §1.1) is X with its
+  structure over the Euclidean model. A path F of arbitrary smooth functions on X, constant in t
+  outside `(0, 1)`, takes values in `(−A, A)` for some `A > 0`; the paths with values in `(−A, A)`
+  form an open set, which `G ↦ (G + A)/(2A)` carries homeomorphically onto the paths of triad
+  functions of `(X; ∅, ∅)` (values in `(0, 1)`). This affine change of values preserves Morse, excellent and birth–death
+  points, transversality and genericity of paths. So birth–death genericity, generic
+  approximation, openness and joining hold for paths of smooth functions on X with fixed ends,
+  in the weak Whitney topology. This is the form on closed manifolds of Cerf, *La stratification
+  naturelle*, Chapter I, §3.1, properties 1° and 2°, p. 24, and of Laudenbach, *op. cit.*, §1.2
+  (Genericity I) and §2.
 
-*Needs:* §§1.2, 2.3, 2.4; HeegaardFloer §1.5 (M.5: jet transversality and isolated birth–death
-degeneracies); GaugeQuiltFieldTheory §3.1 (the absolute theorem); DifferentialGeometry §10.2
-(Sard).
+*Needs:* §§1.2, 2.2, 2.3, 2.4; Tau Ceti `TauCeti.isOpen_setOf_isMorseOn`,
+`TauCeti.HasBirthDeathCriticalPointsOn`,
+`TauCeti.exists_eqOn_zero_and_norm_lt_hasBirthDeathCriticalPointsOn_sub_mul_cubicPerturbation`,
+`TauCeti.HasBirthDeathCriticalPointsOn.exists_pos_forall_hasBirthDeathCriticalPointsOn`,
+`TauCeti.HasBirthDeathCriticalPointsOn.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint`,
+`TauCeti.surjective_fderiv_fderiv_iff`; GeometricTopology §1.1
+(the boundaryless interior); DifferentialGeometry §10.2 (Sard).
 
 **Checks.**
 - The path of the first Check of §2.4 is already generic, and the theorem returns paths near it
@@ -564,8 +615,24 @@ Define gradient-like and Milnor-normalized fields as in §Conventions 8. Prove:
 ### 3.2 Attaching spheres, belt spheres and Morse–Smale data
 
 For a Morse datum `(f, ξ)` the descending and ascending discs of a critical point are the
-stable and unstable manifolds of the hyperbolic zero p of ξ (HeegaardFloer M.0a), and the
-attaching and belt spheres are as in §Conventions 9. The datum is Morse–Smale when for all critical
+stable and unstable sets of the hyperbolic zero p of ξ, and the attaching and belt spheres are as in
+§Conventions 9. Prove that they are embedded discs and spheres. Route: near p, in a chart, the
+confined forward and backward solutions form local graphs of the dimensions of the stable and
+unstable spaces of the linearization (Tau Ceti
+`ContinuousLinearMap.exists_localStableGraph_of_contDiffAt` and
+`ContinuousLinearMap.exists_localUnstableGraph_of_contDiffAt`, after the exponential dichotomy of
+the hyperbolic linearization); f is strictly monotone along nonconstant trajectories, so the
+descending disc cut at a regular level `a` below `f(p)` is the backward flow image of the local
+stable graph's intersection with a level near `f(p)`, a sphere, and the flow between regular levels
+is a diffeomorphism (GeometricTopology §1.3.1, regular bands). For a Milnor-normalized field the
+local graphs are the coordinate planes of the Morse chart. For a smooth family of fields `ξ_t` the
+local graphs depend smoothly on t (`ContinuousLinearMap.exists_localStableGraph_contDiffAt_prod`,
+`ContinuousLinearMap.exists_localUnstableGraph_contDiffAt_prod`), and for `C¹`-close fields their
+compact pieces are `C¹`-close
+(`ContinuousLinearMap.exists_localStableGraph_tendstoUniformlyOn_fderiv`,
+`ContinuousLinearMap.exists_localUnstableGraph_tendstoUniformlyOn_fderiv`); so the attaching and
+belt spheres in a fixed regular level move by smooth isotopies in families and by `C¹`-small
+moves under perturbation. The datum is Morse–Smale when for all critical
 points p, q with `f(p) < f(q)` and every regular value a between them, the image of `S⁺(p)` in
 `f⁻¹(a)` under the ξ-flow is transverse to the image of `S⁻(q)` there. Prove:
 
@@ -577,8 +644,13 @@ points p, q with `f(p) < f(q)` and every regular value a between them, the image
 - **Dimension count.** If `(f, ξ)` is Morse–Smale, `f(p) < f(q)` and `ind q ≤ ind p`, no
   ξ-trajectory runs from p to q, since `dim S⁺(p) + dim S⁻(q) < m − 1`.
 
-*Needs:* §3.1; HeegaardFloer §1.0a (M.0a: stable and unstable manifolds at hyperbolic zeros,
-with continuous dependence on the field); GeometricTopology §1.3.1.
+*Needs:* §3.1; Tau Ceti `ContinuousLinearMap.exists_localStableGraph_of_contDiffAt`,
+`ContinuousLinearMap.exists_localUnstableGraph_of_contDiffAt`,
+`ContinuousLinearMap.exists_localStableGraph_contDiffAt_prod`,
+`ContinuousLinearMap.exists_localUnstableGraph_contDiffAt_prod`,
+`ContinuousLinearMap.exists_localStableGraph_tendstoUniformlyOn_fderiv`,
+`ContinuousLinearMap.exists_localUnstableGraph_tendstoUniformlyOn_fderiv`; DifferentialGeometry
+Layer 3 (flows); GeometricTopology §1.3.1.
 
 **Checks.**
 - For the height of the upright torus the two index-one points are joined by two trajectories.
@@ -680,8 +752,7 @@ Euclidean metric gives the single trajectory; at a crossing no trajectory exists
 strictly along trajectories, and for t near the crossing time the trajectories between the two
 points would need energy bounded below while their values differ by little.
 
-*Needs:* §§3.1–3.2, 2.4; HeegaardFloer M.0a (parameter dependence of stable and unstable
-manifolds).
+*Needs:* §§3.1–3.2 (with the parameter dependence of the spheres), 2.4.
 
 **Checks.**
 - In dimension two, with p, q saddles (index one) and the level a circle, the belt sphere of p and
@@ -742,10 +813,23 @@ Prove:
   given heights, which is not used here).
   Route: deform each Morse function, without local extrema, to an ordered one by Milnor's
   rearrangement (*h-cobordism*, §4), which keeps the indices, then join the two by Gay and Kirby's
-  ordered indefinite generic homotopy. The refinement keeping every level set connected is
-  GaugeQuiltFieldTheory §3.1's second theorem and is not repeated here.
+  ordered indefinite generic homotopy.
+- **Connected level sets.** If W is connected, `m ≥ 3`, and V₀, V₁ are nonempty (an absolute
+  triad), any two excellent triad functions whose level sets are all connected are joined by a
+  generic path along which every function has connected level sets (Gay and Kirby, *Indefinite
+  Morse 2-functions*, Theorem 1.4, the case of maps to `[0, 1]`). Connected level sets exclude
+  local extrema: for `m ≥ 2` a small sphere around a local minimum or maximum is a whole component
+  of the nearby levels, and the level also meets the frontier of the part containing V₀; so these
+  functions are indefinite in Gay and Kirby's sense (Definition 2.11). A generic path of §2.5
+  between two such functions need not keep the level sets connected. Route, Gay and Kirby's for
+  this case: deform each function, keeping its level sets connected, to an ordered one, whose
+  critical values increase with the index (Lemma 4.10, Definition 2.12), then join the two ordered
+  functions by an ordered indefinite generic homotopy (Theorem 4.5), whose level sets are connected
+  because V₀ and V₁, the levels `0` and `1`, are connected and `m ≥ 3` (Lemma 2.13 and the remark
+  before Theorem 4.5).
 
-*Needs:* §§2.5, 3.2a, 3.3, 3.4; GeometricTopology §1.3; Milnor, *h-cobordism*, §4.
+*Needs:* §§2.5, 3.2a, 3.3, 3.4; GeometricTopology §1.3; Milnor, *h-cobordism*, §4; Gay and Kirby,
+Definitions 2.11 and 2.12, Lemmas 2.13 and 4.10 and Theorems 1.4 and 4.5.
 
 **Checks.**
 - On `S²` relative to the empty set, the decomposition from the height (one 0-handle, one
@@ -1011,34 +1095,41 @@ pointed Heegaard diagrams that its Reidemeister–Singer theorem needs; the hand
 (§3.5) is the general statement of which those moves are the three-dimensional case, and the
 Heegaard-diagram moves stay there.
 GeometricTopology §3.4's `Γ₄ = 0` and its comparison with the classical form become theorems once
-§5.3 discharges `TauCeti.CerfTheorem`.
+§5.3 discharges `TauCeti.CerfTheorem`. GaugeQuiltFieldTheory §3.1 consumes the one-parameter
+theorem on absolute triads (§§1.2, 2.3, 2.5) and the connected-level-set form (§3.5) for its
+connected Cerf decompositions. HeegaardFloer §1.5 (M.5) consumes the one-parameter theorem on closed
+manifolds, birth–death genericity (§2.5) and the family normal form (§2.2) for its Morse chain
+changes at Cerf events, and MorseNovikov consumes the same two statements through the local exact
+potentials of a closed one-form.
 
 ## Scope and ownership
 
-This roadmap owns one-parameter Cerf theory on relative triads and cornered triads, building on
-the absolute case owned by GaugeQuiltFieldTheory §3.1: the triad function spaces and paths (Layer 1), the birth–death and crossing strata, their
-local defining functions, generic paths and the graphic, the lifting of paths of
+This roadmap owns one-parameter Cerf theory on closed manifolds, absolute triads, relative triads
+and cornered triads: the triad function spaces and paths, with openness and density of excellent
+functions (Layer 1), the birth–death and crossing strata, the family normal form at a birth–death
+point, relative jet transversality through order three and birth–death genericity, their
+local defining functions, generic paths and the graphic, generic approximation and joining, the lifting of paths of
 critical-point-free functions to isotopies and Cerf's isotopy lemma, with the flows on manifolds
 with boundary that it uses (Layer 2), gradient-like fields on triads,
 Morse–Smale data, generic paths of Morse data, the event-by-event comparison of handle
 decompositions, the ordered handle decomposition of a Morse datum with its single moves
 (reordering, creation and cancellation, handle slide), and the handle-move theorem with its
-realization and indefinite forms (Layer 3),
+realization and indefinite forms and the connected-level-set form (Layer 3),
 the level-preserving product and twist statements of Layer 4, the function lemma and the proof of `TauCeti.CerfTheorem` (Layer 5), and the uniqueness of
 4-handles and 3-handles in dimension four, with Laudenbach's theorem and the Laudenbach–Poénaru
 theorem (Layer 6).
 
-It does not own: for absolute triads, the openness and density of excellent functions, the
-codimension-one stratification, the density of generic paths and the theorem on paths with
-connected level sets (GaugeQuiltFieldTheory §3.1); the one-parameter theorem on closed manifolds
-(HeegaardFloer M.5); the moves of pointed Heegaard diagrams and the Reidemeister–Singer theorem
+It does not own: connected Cerf decompositions of decorated bordisms and their moves
+(GaugeQuiltFieldTheory §3.1); continuation maps and the Morse chain changes at births, deaths and
+handle slides (HeegaardFloer M.5); the local stable and unstable graphs at hyperbolic zeros (Tau
+Ceti); the moves of pointed Heegaard diagrams and the Reidemeister–Singer theorem
 (CombinatorialHeegaardFloer §5.5); the two-parameter nested-eye Cerf families of stable
 pseudo-isotopy (FourManifolds); single Morse functions, Hessians, normal forms and handle attachment
 (MorseTheory); collars, gluing, handle attachment, Morse functions on triads, isotopy extension,
 the diffeomorphism-group topology, Smale's theorems for `S²` and `D²`, and the statements of
-Cerf's theorem, `Γ₄ = 0` and the Smale conjecture (GeometricTopology); jet transversality, isolated birth–death degeneracies and the parametrized normal form on closed
-manifolds, stable and unstable manifolds, Morse homology and continuation maps (HeegaardFloer
-Lane M, §§1.0a and 1.5); the framed-link Kirby moves (FourManifolds §1.4). GeometricTopology §3.4
+Cerf's theorem, `Γ₄ = 0` and the Smale conjecture (GeometricTopology); global stable and unstable
+manifolds as in HeegaardFloer §1.0a (M.0a), Morse homology and continuation maps (HeegaardFloer
+Lane M), none of which is used here; the framed-link Kirby moves (FourManifolds §1.4). GeometricTopology §3.4
 assigns the proof of the Smale conjecture, by Hatcher's route, to "GeometricTopology, Part II";
 the GeometricTopologyPartII roadmap lists Hatcher's proof as outside its scope, and
 it is not a target here either. GeometricTopology §3.4 names Part II for Cerf's theorem as well,
@@ -1077,7 +1168,21 @@ manifold structure on `Set.Icc (0 : ℝ) 1`.
 `TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_det_chartAt_mul_pos`,
 `TauCeti.orthogonalToDiffSphere`, `TauCeti.joined_orthogonalToDiffSphere_iff`,
 `TauCeti.not_pathConnectedSpace_diff_sphere`, `TauCeti.CerfTheorem`,
-`TauCeti.cerfTheorem_iff_natCard_zerothHomotopy_eq_two`, `TauCeti.SmaleConjecture.cerfTheorem`.
+`TauCeti.cerfTheorem_iff_natCard_zerothHomotopy_eq_two`, `TauCeti.SmaleConjecture.cerfTheorem`,
+`ContinuousLinearMap.exists_localStableGraph_of_contDiffAt`,
+`ContinuousLinearMap.exists_localUnstableGraph_of_contDiffAt`,
+`ContinuousLinearMap.exists_localStableGraph_contDiffAt_prod`,
+`ContinuousLinearMap.exists_localUnstableGraph_contDiffAt_prod`,
+`ContinuousLinearMap.exists_localStableGraph_tendstoUniformlyOn_fderiv`,
+`ContinuousLinearMap.exists_localUnstableGraph_tendstoUniformlyOn_fderiv` (local stable and unstable
+graphs at a zero of a vector field whose linearization has an exponential dichotomy, with smooth
+and `C¹` dependence on the field, §3.2), `TauCeti.exists_birthDeathPotential_chart`,
+`Function.Even.exists_contDiff_apply_sq_eq` (the family normal form at a birth–death point, §2.2),
+`TauCeti.HasBirthDeathCriticalPointsOn`,
+`TauCeti.exists_eqOn_zero_and_norm_lt_hasBirthDeathCriticalPointsOn_sub_mul_cubicPerturbation`,
+`TauCeti.HasBirthDeathCriticalPointsOn.exists_pos_forall_hasBirthDeathCriticalPointsOn`,
+`TauCeti.HasBirthDeathCriticalPointsOn.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint`,
+`TauCeti.surjective_fderiv_fderiv_iff` (relative birth–death genericity in a chart, §2.5).
 
 ### From TauCetiRoadmap.MorseTheory
 
@@ -1096,21 +1201,6 @@ handle step), §1.4 (connected sum), §3.1 (the topology of `Diff`, `Diff⁺` an
 for `S²` and `D²`, the statements `TauCeti.CerfTheorem`, `Γ₄ = 0` and the Smale conjecture), §8.1
 (the sphere theorem and Alexander's theorem) and §8.2 (prime decomposition and sphere systems).
 
-### From TauCetiRoadmap.HeegaardFloer
-
-§1.0a (M.0a): stable and unstable manifolds at hyperbolic zeros of smooth vector fields, with
-continuous and smooth parameter dependence. §1.5 (M.5): relative jet transversality through order
-three for smooth families fixed in endpoint germs, the exclusion of degeneracies other than
-isolated birth–death points, and the parametrized birth–death normal form, all local and applied
-here in the interior of W.
-
-### From TauCetiRoadmap.GaugeQuiltFieldTheory
-
-§3.1, first theorem (one-parameter Cerf theory on absolute triads: excellent functions open and
-dense, the codimension-one strata, density of generic paths and the joining of excellent
-functions), extended here to relative and cornered triads; its second theorem (paths with
-connected level sets) is cited in §3.5 as the refinement keeping every level set connected.
-
 ### From TauCetiRoadmap.DifferentialGeometry
 
 Layer 3 (flows of time-dependent compactly supported vector fields on boundaryless manifolds),
@@ -1121,7 +1211,8 @@ Layer 3 (flows of time-dependent compactly supported vector fields on boundaryle
 K5a (§5.4), the half-space Seeley extension, a step of its extension of smooth functions across a
 smooth boundary: a function on the closed half-space that is smooth up to the boundary (Mathlib's
 `ContDiffOn ℝ ∞` there) is the restriction of a smooth function on the whole space. §2.7 applies
-it in collar coordinates to extend a vector field across the boundary.
+it in collar coordinates to extend a vector field across the boundary; §2.2 applies it to the
+function of `x²` in the smooth form of Whitney's theorem on even functions.
 
 ### From TauCetiRoadmap.AutomorphismsOfFreeGroups
 
@@ -1137,8 +1228,10 @@ it in collar coordinates to extend a vector field across the boundary.
   §3.3.
 - F. Laudenbach, [*A proof of Reidemeister–Singer's theorem by Cerf's
   methods*](https://arxiv.org/abs/1202.1130), Ann. Fac. Sci. Toulouse Math. (6) 23 (2014) 197–221:
-  §1.2 and §2 (genericity of one-parameter paths of functions, via Thom transversality) and §1.5
-  (Genericity II, paths of functions with pseudo-gradients: isolated handle slides), for §3.3.
+  §1.2 and §2 (genericity of one-parameter paths of functions, via Thom transversality, for §§2.5
+  and 3.3; the paragraph before Definition 2.3, the normal form of a path at a cubic critical
+  point, for §2.2) and §1.5 (Genericity II, paths of functions with pseudo-gradients: isolated
+  handle slides), for §3.3.
 - J. Cerf, *Sur les difféomorphismes de la sphère de dimension trois (Γ₄ = 0)*, Lecture Notes in
   Math. 53, Springer (1968): the main theorem and `Γ₄ = 0` (§5.3), as restated by Laudenbach;
   Appendice (fibration theorems, §5.1), as cited by Laudenbach.
@@ -1160,7 +1253,16 @@ it in collar coordinates to extend a vector field across the boundary.
   slides, §3.2a).
 - D. Gay and R. Kirby, [*Indefinite Morse 2-functions; broken fibrations and
   generalizations*](https://arxiv.org/abs/1102.0750), Geom. Topol. 19 (2015) 2465–2534:
-  Definitions 2.11 and 2.12 and Theorem 4.5, for §3.5's indefinite form.
+  Definitions 2.11 and 2.12 and Theorem 4.5, for §3.5's indefinite form; Theorem 1.4 (maps to
+  `[0, 1]`), Lemmas 2.13 and 4.10 and the remark before Theorem 4.5, for §3.5's connected-level-set
+  form.
+- M. Borodzik and W. Buczyńska, [*Families of Morse functions for manifolds with
+  boundary*](https://arxiv.org/abs/2507.15847), arXiv:2507.15847 (2025): Definition 3.12 (the
+  standard unfolding of an interior birth–death point) and Proposition 3.15 (versality of the
+  standard unfoldings), for §2.2.
+- V. Arnold, S. Gusein-Zade and A. Varchenko, *Singularities of Differentiable Maps*, Vol. I,
+  Birkhäuser (1985): §8 (versal deformations and the versality theorem), as cited by Borodzik and
+  Buczyńska, for §2.2.
 - R. Gompf and A. Stipsicz, *4-Manifolds and Kirby Calculus*, Graduate Studies in Math. 20, AMS
   (1999): §4.2 (Theorem 4.2.12) for §3.5, and the uniqueness of 3- and 4-handles for §6.2.
 - A. Hatcher and J. Wagoner, *Pseudo-isotopies of compact manifolds*, Astérisque 6 (1973): the
