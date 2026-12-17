@@ -526,7 +526,8 @@ extreme phases of slicings, the slicing of a bounded t-structure, and
 - *The slicing of a bounded t-structure* (`CategoryTheory/Triangulated/TStructure/Slicing.lean`):
   `CategoryTheory.Triangulated.TStructure.slicing`, the slicing of the weak pre-stability condition
   with `Z = 0` in the Checks of §1.2.
-- *Cohomology of a t-structure* (`CategoryTheory/Triangulated/TStructure/Homology.lean`):
+- *Cohomology of a t-structure* (`CategoryTheory/Triangulated/TStructure/Homology/Basic.lean`; at
+  the pin, `CategoryTheory/Triangulated/TStructure/Homology.lean`):
   `CategoryTheory.Triangulated.TStructure.homologyZero` and
   `CategoryTheory.Triangulated.TStructure.isHomological_homologyZero` (BBD, Théorème 1.3.6).
 
