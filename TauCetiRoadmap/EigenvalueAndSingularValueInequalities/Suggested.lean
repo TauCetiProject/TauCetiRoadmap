@@ -13,6 +13,7 @@ public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Gaug
 public import TauCeti.Analysis.InnerProductSpace.HoffmanWielandt.Basic
 public import TauCeti.Analysis.InnerProductSpace.Positive.SquareRoot
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
+public import TauCeti.Combinatorics.SimpleGraph.Chordal.Basic
 public import TauCeti.LinearAlgebra.Charpoly.EigenvalueModuli
 
 /-!
@@ -37,14 +38,14 @@ majorization and prefix sums are Tau Ceti's. The implementation namespace of the
 Results consumed from other roadmaps are not restated: Lidskii's inequality, Lidskii's theorem
 for singular values and Mirsky's theorem (SpectralSteepestDescent, Section 2.1), and Dirac's
 theorem and perfect elimination orderings for chordal graphs (PerfectAndChordalGraphs,
-Sections 1.3 and 1.4). The definition of chordality is a verbatim copy from
-PerfectAndChordalGraphs, Section 1.1. The submultiplicativity of exterior powers in the README's
+Sections 1.3 and 1.4). Chordality is Tau Ceti's `SimpleGraph.IsChordal`, which has the definition
+of PerfectAndChordalGraphs, Section 1.1. The submultiplicativity of exterior powers in the README's
 2.4 is one line from `exteriorPower.map_comp` and is not stated.
 
 The pinned Tau Ceti has the definitions `TauCeti.IsWeaklyLogMajorizedBy` and
 `LinearMap.eigenvalueModuli` used below, and proves twenty headlines of the README and its check
 on nilpotent operators; the README names each realising declaration at the end of the item it
-realises. Of these, only the nine headlines of Layers 3 and 4 are stated below.
+realises. None of them is stated below.
 -/
 
 @[expose] public section
@@ -66,29 +67,6 @@ variable {𝕜 E F G : Type*} [RCLike 𝕜]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [FiniteDimensional 𝕜 G]
 
 /-! ## Layer 3: Wielandt's minimax principle and Lidskii's theorem -/
-
-/-- **Flags of complementary dimensions.** If `V` is an increasing flag with
-`dim V j = i j + 1` and `W` a decreasing flag with `dim W j = n - i j`, there are orthonormal
-families `v j ∈ V j` and `w j ∈ W j` spanning the same subspace. -/
-theorem exists_orthonormal_span_eq {n k : ℕ} (hn : finrank 𝕜 E = n) {i : Fin k → Fin n}
-    (hi : StrictMono i) {V W : Fin k → Submodule 𝕜 E} (hV : Monotone V) (hW : Antitone W)
-    (hVd : ∀ j, finrank 𝕜 (V j) = i j + 1) (hWd : ∀ j, finrank 𝕜 (W j) = n - i j) :
-    ∃ v w : Fin k → E, Orthonormal 𝕜 v ∧ Orthonormal 𝕜 w ∧ (∀ j, v j ∈ V j) ∧
-      (∀ j, w j ∈ W j) ∧ Submodule.span 𝕜 (Set.range v) = Submodule.span 𝕜 (Set.range w) :=
-  sorry
-
-/-- **Wielandt's minimax principle.** For indices `i 0 < ⋯ < i (k-1)`, the sum
-`∑ⱼ λ_{i j}(T)` is the maximum over increasing flags `M` with `dim M j = i j + 1` of the minimum
-of `∑ⱼ re ⟪T xⱼ, xⱼ⟫` over orthonormal `xⱼ ∈ M j`: the eigenvector flag attains it, and every
-flag carries an orthonormal family at which the sum is at most it. -/
-theorem wielandt_minimax {T : E →ₗ[𝕜] E} (hT : T.IsSymmetric) {n k : ℕ} (hn : finrank 𝕜 E = n)
-    {i : Fin k → Fin n} (hi : StrictMono i) :
-    (∃ M : Fin k → Submodule 𝕜 E, Monotone M ∧ (∀ j, finrank 𝕜 (M j) = i j + 1) ∧
-      ∀ x : Fin k → E, Orthonormal 𝕜 x → (∀ j, x j ∈ M j) →
-        ∑ j, hT.eigenvalues hn (i j) ≤ ∑ j, RCLike.re ⟪T (x j), x j⟫_𝕜) ∧
-    ∀ M : Fin k → Submodule 𝕜 E, Monotone M → (∀ j, finrank 𝕜 (M j) = i j + 1) →
-      ∃ x : Fin k → E, Orthonormal 𝕜 x ∧ (∀ j, x j ∈ M j) ∧
-        ∑ j, RCLike.re ⟪T (x j), x j⟫_𝕜 ≤ ∑ j, hT.eigenvalues hn (i j) := sorry
 
 /-- **Lidskii's theorem.** `λ(T + S) - λ(T)` lies in the convex hull of the permutations of
 `λ(S)`, that is, it is majorized by `λ(S)`. -/
@@ -118,81 +96,6 @@ theorem exists_hyperplane_eigenvalues_compression_eq {T : E →ₗ[𝕜] E} (hT 
       hC.eigenvalues hV = β := sorry
 
 end RCLike
-
-section Normal
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
-
-/-- **Hoffman–Wielandt for normal operators.** For normal `T`, `S` with eigenvalues enumerated as
-`α`, `β`, some matching of the eigenvalues is at most and some matching is at least the squared
-Frobenius distance `∑ₖ ‖(T - S) bₖ‖²`. -/
-theorem exists_perm_sum_sq_le_and_le {T S : E →ₗ[ℂ] E} [IsStarNormal T] [IsStarNormal S]
-    {n : ℕ} {α β : Fin n → ℂ} (hα : Multiset.map α univ.val = T.charpoly.roots)
-    (hβ : Multiset.map β univ.val = S.charpoly.roots) {ι : Type*} [Fintype ι]
-    (b : OrthonormalBasis ι ℂ E) :
-    (∃ σ : Equiv.Perm (Fin n), ∑ i, ‖α i - β (σ i)‖ ^ 2 ≤ ∑ k, ‖(T - S) (b k)‖ ^ 2) ∧
-      ∃ σ : Equiv.Perm (Fin n), ∑ k, ‖(T - S) (b k)‖ ^ 2 ≤ ∑ i, ‖α i - β (σ i)‖ ^ 2 := sorry
-
-end Normal
-
-/-! ## Layer 4: singular values of sums and real parts -/
-
-section Sums
-
-variable {𝕜 E F : Type*} [RCLike 𝕜]
-  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
-  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
-
-/-- **Fan–Hoffman.** If `H = (T + T†)/2`, then `λⱼ(H) ≤ sⱼ(T)` for every `j`. -/
-theorem eigenvalues_le_singularValues_of_two_smul_eq {T H : E →ₗ[𝕜] E} (hH : H.IsSymmetric)
-    (hHT : (2 : 𝕜) • H = T + LinearMap.adjoint T) {n : ℕ} (hn : finrank 𝕜 E = n) (j : Fin n) :
-    hH.eigenvalues hn j ≤ T.singularValues j := sorry
-
-/-- **Comparison by a unitary.** If `λⱼ(X) ≤ λⱼ(Y)` for every `j`, then `X ≤ U Y U⁻¹` for some
-unitary `U`. -/
-theorem exists_unitary_le_conj_of_eigenvalues_le {X Y : E →ₗ[𝕜] E} (hX : X.IsSymmetric)
-    (hY : Y.IsSymmetric) {n : ℕ} (hn : finrank 𝕜 E = n)
-    (h : ∀ j, hX.eigenvalues hn j ≤ hY.eigenvalues hn j) :
-    ∃ U : E ≃ₗᵢ[𝕜] E,
-      ((U : E →ₗ[𝕜] E) ∘ₗ Y ∘ₗ (U.symm : E →ₗ[𝕜] E) - X).IsPositive := sorry
-
-/-- **Thompson's triangle inequality.** `|A + B| ≤ U |A| U⁻¹ + V |B| V⁻¹` for some unitaries
-`U`, `V`. -/
-theorem exists_unitary_operatorAbs_add_le (A B : E →ₗ[𝕜] E) :
-    ∃ U V : E ≃ₗᵢ[𝕜] E,
-      ((U : E →ₗ[𝕜] E) ∘ₗ LinearMap.operatorAbs A ∘ₗ (U.symm : E →ₗ[𝕜] E) +
-        (V : E →ₗ[𝕜] E) ∘ₗ LinearMap.operatorAbs B ∘ₗ (V.symm : E →ₗ[𝕜] E) -
-          LinearMap.operatorAbs (A + B)).IsPositive := sorry
-
-/-- **Rotfel'd's inequality.** For `f` nonnegative and concave on `[0, ∞)` with `f 0 = 0`,
-`∑ⱼ f(sⱼ(A + B)) ≤ ∑ⱼ f(sⱼ(A)) + ∑ⱼ f(sⱼ(B))`. -/
-theorem sum_concave_singularValues_add_le {f : ℝ → ℝ} (hf : ConcaveOn ℝ (Set.Ici 0) f)
-    (hf0 : f 0 = 0) (hfn : ∀ t, 0 ≤ t → 0 ≤ f t) (A B : E →ₗ[𝕜] E) :
-    ∑ j ∈ range (finrank 𝕜 E), f ((A + B).singularValues j) ≤
-      ∑ j ∈ range (finrank 𝕜 E), f (A.singularValues j) +
-        ∑ j ∈ range (finrank 𝕜 E), f (B.singularValues j) := sorry
-
-end Sums
-
-section ComplexRealPart
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
-
-/-- **Ky Fan's real-part majorization.** The real parts of the eigenvalues of `T`, in any
-enumeration, are majorized by the eigenvalues of `H = (T + T†)/2`. -/
-theorem re_eigenvalues_mem_convexHull {T H : E →ₗ[ℂ] E} (hH : H.IsSymmetric)
-    (hHT : (2 : ℂ) • H = T + LinearMap.adjoint T) {n : ℕ} (hn : finrank ℂ E = n)
-    {α : Fin n → ℂ} (hα : Multiset.map α univ.val = T.charpoly.roots) :
-    (fun j ↦ (α j).re) ∈
-      convexHull ℝ (Set.range fun σ : Equiv.Perm (Fin n) ↦ hH.eigenvalues hn ∘ σ) := sorry
-
-end ComplexRealPart
-
-/-- **Ostrowski–Taussky.** If the Hermitian part `H = (A + Aᴴ)/2` of a complex square matrix is
-positive semidefinite, then `det H ≤ |det A|`. -/
-theorem re_det_le_norm_det_of_posSemidef {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {A : Matrix ι ι ℂ} (hH : ((2 : ℂ)⁻¹ • (A + Aᴴ)).PosSemidef) :
-    ((2 : ℂ)⁻¹ • (A + Aᴴ)).det.re ≤ ‖A.det‖ := sorry
 
 /-! ## Layer 5: products and multiplicative majorization -/
 
@@ -261,13 +164,6 @@ section Completions
 
 variable {V : Type*}
 
-open SimpleGraph in
-/-- Verbatim copy of the definition owned by PerfectAndChordalGraphs, Section 1.1, used here to
-state the completion theorem of 7.2: a graph is chordal when no cycle on at least four vertices
-is an induced subgraph, that is, every cycle of length at least four has a chord. -/
-def IsChordal (G : SimpleGraph V) : Prop :=
-  ∀ n, 4 ≤ n → ¬(cycleGraph n).IsIndContained G
-
 variable [Fintype V] [DecidableEq V]
 
 /-- A partial matrix with pattern `G` is **partially positive definite** when every principal
@@ -286,7 +182,7 @@ def IsPatternCompletion {𝕜 : Type*} (G : SimpleGraph V) (A B : Matrix V V �
 has a positive definite completion exactly when `G` is chordal. -/
 theorem isChordal_iff_forall_exists_posDef_completion {𝕜 : Type*} [RCLike 𝕜]
     (G : SimpleGraph V) :
-    IsChordal G ↔ ∀ A : Matrix V V 𝕜, IsPartiallyPosDef G A →
+    G.IsChordal ↔ ∀ A : Matrix V V 𝕜, IsPartiallyPosDef G A →
       ∃ B, B.PosDef ∧ IsPatternCompletion G A B := sorry
 
 /-- **Maximum-determinant completion.** If a partial matrix with pattern `G` has a positive

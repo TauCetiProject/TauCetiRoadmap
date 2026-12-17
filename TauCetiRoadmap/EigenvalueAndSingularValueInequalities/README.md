@@ -43,7 +43,7 @@ a Lean name, each with every conclusion the README attaches to it, and the defin
 statements need. It is not an exhaustive acceptance test: the bold items without a Lean name are
 targets too (equivalent or more general forms of a headline, lemmas on its route and
 corollaries), stated in prose with their locators or proof routes.
-Tau Ceti realises the items of Layers 1, 2, 5 and 6 that end with an *In Tau Ceti* line, and
+Tau Ceti realises the items that end with an *In Tau Ceti* line, and
 `Suggested.lean` does not restate them.
 
 Suggested home: `TauCeti/Analysis/InnerProductSpace/EigenvalueInequalities/` for Layers 1–5,
@@ -372,7 +372,7 @@ differences `|sᵢ(A) - sᵢ(B)|` sum to at most `∑_{i<k} sᵢ(A - B)`, and co
 with singular values `|sᵢ(A) - sᵢ(B)|` is at most `N(A - B)` for every unitarily invariant
 seminorm `N` (Bhatia, Thm IV.3.4, p. 100, Ex IV.3.5, p. 101, and Problem III.6.13, p. 78).
 
-- **Rotfel'd's inequality** (`sum_concave_singularValues_add_le`): for endomorphisms
+- **Rotfel'd's inequality** (`sum_comp_singularValues_add_le`): for endomorphisms
   `A B : E →ₗ[𝕜] E` and `f` nonnegative and concave on `[0, ∞)` with `f(0) = 0`,
   `∑ⱼ f(sⱼ(A + B)) ≤ ∑ⱼ f(sⱼ(A)) + ∑ⱼ f(sⱼ(B))`, the sums over `j < dim E` (Bhatia,
   Thm IV.2.14, p. 98).
@@ -411,7 +411,7 @@ Here `H` is the Hermitian part of `T`, given by `H.IsSymmetric` and
 - **Thompson's triangle inequality** (`exists_unitary_operatorAbs_add_le`): for every `A`, `B`
   there are unitaries `U`, `V` with `|A + B| ≤ U|A|U⁻¹ + V|B|V⁻¹` (Bhatia, Thm III.5.6, p. 74).
   *In Tau Ceti:* `LinearMap.exists_unitary_operatorAbs_add_le`.
-- **Ostrowski–Taussky** (`re_det_le_norm_det_of_posSemidef`): if the Hermitian part `H` of a
+- **Ostrowski–Taussky** (`norm_det_le_norm_det_of_two_smul_eq`): if the Hermitian part `H` of a
   complex square matrix `A` is positive semidefinite, `det H ≤ |det A|` (Horn–Johnson 1985,
   Thm 7.8.7, p. 481, for positive definite `H`; the semidefinite case is the limit `A + εI`).
   *In Tau Ceti:* `Matrix.PosSemidef.norm_det_le_norm_det_of_two_smul_eq`.
@@ -620,8 +620,8 @@ from PerfectAndChordalGraphs, Sections 1.1, 1.3 and 1.4: a graph is chordal when
 at least four vertices is an induced subgraph; on a finite vertex type, a chordal graph that is
 not complete has two nonadjacent simplicial vertices; and a finite graph is chordal exactly when
 its vertices can be ordered so that the neighbours of each vertex that follow it form a clique
-(Bakonyi–Woerdeman, Section 1.2, p. 9, Lemma 1.2.3 and Thm 1.2.4, p. 10). `IsChordal` in
-`Suggested.lean` is a verbatim copy of that roadmap's definition, used to state 7.2.
+(Bakonyi–Woerdeman, Section 1.2, p. 9, Lemma 1.2.3 and Thm 1.2.4, p. 10). Tau Ceti's
+`SimpleGraph.IsChordal` has that roadmap's definition, and `Suggested.lean` states 7.2 with it.
 
 - **Chordal completion by one edge.** A noncomplete chordal graph has a non-edge whose addition
   keeps it chordal, and the enlarged graph has a unique maximal clique that is not a clique of
@@ -824,7 +824,8 @@ Paths are relative to `TauCeti/`.
 - `Analysis/InnerProductSpace/SingularValues.lean` and `Positive/SquareRoot.lean`:
   `LinearMap.singularValues_comp_le`, `LinearMap.operatorAbs`.
 - `Analysis/InnerProductSpace/NormalOperator.lean`: the spectral theorem for normal operators
-  (3.5); not imported by `Suggested.lean`, whose statement needs only `IsStarNormal`.
+  (3.5); not imported by `Suggested.lean`, which does not restate 3.5.
+- `Combinatorics/SimpleGraph/Chordal/Basic.lean`: `SimpleGraph.IsChordal` (7.2).
 
 ### From other roadmaps
 
@@ -838,8 +839,8 @@ Paths are relative to `TauCeti/`.
   eigenvalues of `S - T` (used in 3.2); for `A B : E →ₗ[𝕜] F`, every `k` and every set of at most
   `k` indices, the sum of `|sᵢ(A) - sᵢ(B)|` over it at most the Ky Fan `k`-sum of `A - B`, and
   its consequence for every unitarily invariant seminorm (4.1).
-- **PerfectAndChordalGraphs**, Sections 1.1, 1.3 and 1.4: the definition of chordality (copied
-  verbatim into `Suggested.lean`), and, on a finite vertex type, Dirac's simplicial vertex
+- **PerfectAndChordalGraphs**, Sections 1.1, 1.3 and 1.4: the definition of chordality (Tau
+  Ceti's `SimpleGraph.IsChordal`, above), and, on a finite vertex type, Dirac's simplicial vertex
   theorem for chordal graphs that are not complete and the characterization of chordal graphs
   by perfect elimination orderings (used in 7.1–7.3).
 
