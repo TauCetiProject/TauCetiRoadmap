@@ -754,10 +754,25 @@ functions, so the requirements are unchanged and the conventions on uses that Le
   case but one, which allows at most one injury per node above `α`; so `C =* Γ_α^D` (p. 16),
   which gives `C ≤_T D`;
 - **verification of (21)** (pp. 17–18), symmetric, using the permitting;
-- **`A ≤_T C ⊕ D`** (pp. 18–19): a `(C ⊕ D)`-computable set `M ⊆ T₂ × ℕ` whose projection is the
-  complement of the true path `Λ₂`, with `(β, t) ∈ M` implying that `β` is off the stage-`t'`
-  approximations for `t' ≥ t`; to decide `x ∈ A`, find `β` with `x = par β` and run `M` and the
-  enumeration of `A` in parallel, using that `Λ₀` is computable.
+- **`A ≤_T C ⊕ D`** (pp. 18–19): a `(C ⊕ D)`-computable set `M ⊆ T₂ × ℕ` (27.1–28.4) whose
+  projection is the complement of the true path `Λ₂` (26.1), with `(β, t) ∈ M` implying that `β`
+  is off the approximations `λ²(Λ₀ ↾ t')` for `t' ≥ t` (26.2). The reduction (p. 19) decides
+  `x ∈ A` as follows, using that `Λ₀` is computable:
+  - find whether `x = par β` for some `β ∈ T₂` (`par` is onto); if not, `x ∉ A`;
+  - if `β` does not work on an instance (23) of (21), or its argument `k_β` is not in `C`, then
+    `x ∉ A`, since only nodes `δ ∈ T₀` working on such an instance with `up²(δ) = β` enumerate
+    `par β`, and only after `k_β` has entered `C`;
+  - otherwise enumerate `M` and `A` simultaneously, computably in `C ⊕ D`. An off-path
+    certificate `(β, t) ∈ M` settles membership by the finite approximation: `x ∈ A` iff
+    `x ∈ A_t`, by (26.2);
+  - if no certificate appears, take `s` with `k_β ∈ C_s`; the first `δ ⊂ Λ₀` with `up²(δ) = β` and
+    `s < par δ` enumerates `par β` into `A` if `Δ^D_{up(β)}(k_β)↓ = 0` at that point, and otherwise
+    `par β` never enters `A`; this question is answered with the oracle `D`.
+
+  The two searches run in parallel. The route proves that one of them ends: a certificate
+  appears when `β ∉ Λ₂` (26.1), and when `β ∈ Λ₂` there are nodes `δ ⊂ Λ₀` with `up²(δ) = β` and
+  `par δ` arbitrarily large. This uniform decision at a true-path node is what the direct proof
+  of density lacked.
 
 Lempp–Lerman's variant (21′) (pp. 16–17) is a remark there and is not the route.
 
