@@ -3,11 +3,11 @@ module
 public import Mathlib
 
 /-!
-# FLRW cosmology, ΛCDM and the de Sitter horizon bridge: suggested statements
+# FLRW cosmology and ΛCDM: suggested statements
 
 This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
 checklist. It states suggested forms of the roadmap's definitions and headline theorems against
-Mathlib, with proofs left as `sorry`. Every headline theorem of `README.md` (§§1.3–3.1) that is
+Mathlib, with proofs left as `sorry`. Every headline theorem of `README.md` (§§1.3–2.4) that is
 statable directly over Mathlib is stated here; the remaining statements of §§1.1–2.4 are described
 in `README.md`.
 -/
@@ -145,13 +145,31 @@ theorem secondOrderFriedmann_of_continuityEquation {U : FLRW} {F : CosmicFluid}
     SecondOrderFriedmann U.a F.ρ F.p Λ G c t := by
   sorry
 
+/-- `README.md`, §1.2: the mass density `Λ c² / (8πG)` of the folded cosmological constant. -/
+noncomputable def cosmologicalConstantDensity (Λ G c : ℝ) : ℝ :=
+  Λ * c ^ 2 / (8 * Real.pi * G)
+
+/-- `README.md`, §1.2: the fluid `F` plus the Λ-fluid, with `ρ_Λ = Λ c² / (8πG)` and
+`p_Λ = -ρ_Λ c²`. -/
+noncomputable def addCosmologicalConstant (F : CosmicFluid) (Λ G c : ℝ) : CosmicFluid where
+  ρ := fun t => F.ρ t + cosmologicalConstantDensity Λ G c
+  p := fun t => F.p t - cosmologicalConstantDensity Λ G c * c ^ 2
+
+/-- `README.md`, §2.1: for `G ≠ 0`, a Friedmann solution with cosmological constant `Λ` is the
+same as one with `Λ = 0` and the Λ-fluid added to the cosmic fluid. -/
+theorem friedmannSolution_iff_addCosmologicalConstant {U : FLRW} {F : CosmicFluid}
+    {Λ G c : ℝ} (hG : G ≠ 0) :
+    FriedmannSolution U F Λ G c ↔
+      FriedmannSolution U (addCosmologicalConstant F Λ G c) 0 G c := by
+  sorry
+
 /-- `README.md`, §2.1: barotropic pressure `p = w ρ c²`. -/
 noncomputable def barotropicPressure (w : ℝ) (ρ : ℝ → ℝ)
     (c : ℝ) : ℝ → ℝ :=
   fun t => w * ρ t * c ^ 2
 
 /-- `README.md`, §2.1: barotropic density scaling `ρ(t) = C · a(t)^{-3(1+w)}` on `U.I`. -/
-theorem barotropic_density_scaling {U : FLRW} {F : CosmicFluid} {w c : ℝ}
+theorem barotropic_density_scaling {U : FLRW} {F : CosmicFluid} {w c : ℝ} (hc : c ≠ 0)
     (hbp : F.p = barotropicPressure w F.ρ c)
     (hcont : ∀ t ∈ U.I, ContinuityEquation U.a F.ρ F.p c t)
     (hρ : DifferentiableOn ℝ F.ρ U.I) :
@@ -220,45 +238,6 @@ theorem deSitterScaleFactor_secondOrderFriedmann {a₀ σ Λ G c : ℝ}
     (t : ℝ) :
     SecondOrderFriedmann (deSitterScaleFactor a₀ σ Λ c) (fun _ => 0) (fun _ => 0)
       Λ G c t := by
-  sorry
-
-/-! ## Layer 3: The de Sitter horizon bridge -/
-
-/-- `README.md`, §3.1: the de Sitter cosmological horizon radius `r_H = √(3/Λ)`. -/
-noncomputable def deSitterHorizonRadius (Λ : ℝ) : ℝ :=
-  Real.sqrt (3 / Λ)
-
-/-- `README.md`, §3.1: the de Sitter horizon area `A = 4π r_H²`. -/
-noncomputable def deSitterHorizonArea (Λ : ℝ) : ℝ :=
-  4 * Real.pi * deSitterHorizonRadius Λ ^ 2
-
-/-- `README.md`, §3.1 (definitional sanity check): for `Λ > 0`, the de Sitter horizon
-area equals `12π/Λ`. -/
-theorem deSitterHorizonArea_eq {Λ : ℝ} (hΛ : 0 < Λ) :
-    deSitterHorizonArea Λ = 12 * Real.pi / Λ := by
-  sorry
-
-/-- `README.md`, §3.1: the cosmological constant fixed by horizon entropy `S` and
-fundamental length `ℓ`, `Λ(S, ℓ) = 3π / (ℓ² S)`. -/
-noncomputable def entropyCosmologicalConstant (S ℓ : ℝ) : ℝ :=
-  3 * Real.pi / (ℓ ^ 2 * S)
-
-/-- `README.md`, §3.1 (definitional sanity check): `Λ(·, ℓ)` is strictly decreasing on
-`(0, ∞)` for `ℓ ≠ 0`. -/
-theorem entropyCosmologicalConstant_strictAntiOn {ℓ : ℝ} (hℓ : ℓ ≠ 0) :
-    StrictAntiOn (fun S => entropyCosmologicalConstant S ℓ) (Set.Ioi 0) := by
-  sorry
-
-/-- `README.md`, §3.1: for `S > 0` and `ℓ ≠ 0`, `deSitterScaleFactor` with
-`Λ = entropyCosmologicalConstant S ℓ` solves both Friedmann equations with `H² = πc²/(ℓ²S)`. -/
-theorem deSitterScaleFactor_entropyCosmologicalConstant {a₀ σ S ℓ G c : ℝ}
-    (hS : 0 < S) (hℓ : ℓ ≠ 0) (ha₀ : a₀ ≠ 0)
-    (hσ : σ = 1 ∨ σ = -1) (t : ℝ) :
-    let Λ := entropyCosmologicalConstant S ℓ
-    FirstOrderFriedmann (deSitterScaleFactor a₀ σ Λ c) (fun _ => 0) 0 Λ G c t ∧
-    SecondOrderFriedmann (deSitterScaleFactor a₀ σ Λ c) (fun _ => 0) (fun _ => 0) Λ G c t ∧
-    hubbleConstant (deSitterScaleFactor a₀ σ Λ c) t ^ 2 =
-      Real.pi * c ^ 2 / (ℓ ^ 2 * S) := by
   sorry
 
 end TauCetiRoadmap.CosmologyFLRW
