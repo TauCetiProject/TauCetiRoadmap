@@ -286,7 +286,8 @@ Prove:
   `B`, ComputabilityTheory §4.3). `B′ ≤_T J`: `J` knows `J ↾ (e + 1)` and computes `∅′`, so it
   finds a stage after which the enumeration no longer changes below `e + 1`, and from that stage on
   the construction decides `Φ_e^B(e)`. This step uses that the enumeration is monotone: an
-  arbitrary `∅′`-computable approximation to `J` has no stage after which `J` can see it settle.
+  arbitrary `∅′`-computable approximation to `J` need not have a `J`-computable settling-time
+  function.
 
 *Needs:* §§0.2, 1.1; ComputabilityTheory §§3.2, 4.3.
 
@@ -935,7 +936,7 @@ Outside this roadmap:
   <https://people.math.wisc.edu/~awmille1/old/m773-07/cmpthy.pdf>.
 - G. E. Sacks, "On the degrees less than 0′", *Ann. of Math.* 77 (1963), 211–231.
 - G. E. Sacks, "Recursive enumerability and the jump operator", *Trans. Amer. Math. Soc.* 108
-  (1963), 223–239.
+  (1963), 223–239, doi:10.1090/S0002-9947-1963-0155747-3.
 - G. E. Sacks, "The recursively enumerable degrees are dense", *Ann. of Math.* 80 (1964), 300–312.
 - J. R. Shoenfield, "On degrees of unsolvability", *Ann. of Math.* 69 (1959), 644–653.
 - R. A. Shore, *The Turing Degrees: Global and Local Structure*, draft of 2015-05-20;
