@@ -1,5 +1,6 @@
 import Mathlib.CategoryTheory.Linear.Basic
 import Mathlib.Data.Finsupp.Basic
+import Mathlib.Algebra.Module.Submodule.Defs
 
 /-!
 # Suggested forms for CrossedModuleHomotopyStateSums
