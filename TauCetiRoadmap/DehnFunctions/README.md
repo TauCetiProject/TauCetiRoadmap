@@ -8,7 +8,7 @@ represents the identity. It measures how hard the word problem is, and it is a g
 invariant: the group-theoretic counterpart of the area needed to fill a loop of given length.
 This roadmap builds the Dehn function, proves that it depends only on the group, up to a standard
 equivalence of functions, and only on its quasi-isometry class, and computes it in the first
-examples. It follows Office Hour 8 of *Office Hours with a Geometric Group Theorist*.
+examples. Its main source is Office Hour 8 of *Office Hours with a Geometric Group Theorist*.
 
 Write `f ≼ g` for functions `ℕ → ℕ` when `f(n) ≤ C · g(Cn + C) + Cn + C` for some `C` and all
 `n`, and `f ≃ g` when `f ≼ g` and `g ≼ f`. The headline theorems are these.

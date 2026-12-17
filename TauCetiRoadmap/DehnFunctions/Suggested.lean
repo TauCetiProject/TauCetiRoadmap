@@ -76,6 +76,7 @@ theorem dehn_le_iff [Finite α] (P : Group.Presentation G α) {n m : ℕ} :
     dehn P n ≤ m ↔ ∀ w ∈ kerBall P n, area P w ≤ m := by
   sorry
 
+/-- The Dehn function is monotone (§1.2). -/
 theorem dehn_mono [Finite α] (P : Group.Presentation G α) : Monotone (dehn P) := by
   sorry
 
