@@ -6,8 +6,8 @@ uniformly bounded and more than `r` apart. It is a large-scale analogue of the c
 dimension, introduced by Gromov, and an invariant of quasi-isometry, so it is defined for
 finitely generated groups. This roadmap builds the definition and its equivalent forms, its
 behaviour under coarse embeddings, unions and products, and its values for the integers, trees,
-Euclidean spaces and the groups attached to them. It follows Office Hour 11 of *Office Hours with
-a Geometric Group Theorist*.
+Euclidean spaces and the groups attached to them. Its main source is Office Hour 11 of *Office
+Hours with a Geometric Group Theorist*.
 
 The headline theorems are these.
 

@@ -42,6 +42,7 @@ def AsdimLE (X : Type*) [PseudoMetricSpace X] (n : ℕ) : Prop :=
 noncomputable def asdim (X : Type*) [PseudoMetricSpace X] : ℕ∞ :=
   ⨅ n : {n : ℕ // AsdimLE X n}, ((n : ℕ) : ℕ∞)
 
+/-- The asymptotic dimension is at most `n` iff `AsdimLE X n` holds (§1.1). -/
 theorem asdim_le_iff (n : ℕ) : asdim X ≤ n ↔ AsdimLE X n := by
   sorry
 
@@ -80,9 +81,11 @@ theorem asdim_prod_le : asdim (X × Y) ≤ asdim X + asdim Y := by
 
 /-! ## Layer 3: computations -/
 
+/-- The integers have asymptotic dimension `1` (§3.1). -/
 theorem asdim_int : asdim ℤ = 1 := by
   sorry
 
+/-- The real line has asymptotic dimension `1` (§3.1). -/
 theorem asdim_real : asdim ℝ = 1 := by
   sorry
 
@@ -103,6 +106,7 @@ theorem asdim_eq_finrank (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] : asdim E = Module.finrank ℝ E := by
   sorry
 
+/-- The lattice `ℤⁿ` has asymptotic dimension `n` (§3.3). -/
 theorem asdim_pi_int (n : ℕ) : asdim (Fin n → ℤ) = n := by
   sorry
 
