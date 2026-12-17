@@ -2498,7 +2498,7 @@ constants of 6.5 outside `T` and the real places depend on `α`, `β` only throu
 above use only that `c_T(G)` is nonzero; its value is that of 6.5.
 
 *Needs:* 6.2, 6.4, 6.5, 6.11; AutomorphicLFunctionsAndLocalFactors §§AL.1.1.2, AL.1.2.1 and AL.1.2.3;
-HermitianFormsAndLattices §4.7; ThetaKernelsForUnitaryDualPairs §3.47.
+HermitianFormsAndLattices §4.7; ThetaKernelsForUnitaryDualPairs §§3.47 and 3.47b.
 
 **Checks.**
 
