@@ -142,7 +142,6 @@ carriers and scalar calculus. Before native adoption check current-main
 and open-PR semantic overlap, final names/placement, actual Mathlib-pin
 compatibility and scoped-instance inference; validate the native closure,
 full original coefficient consumers and stock/axiom checks on OD.
-The new generic native laws and comparison consumers remain UNRUN.
 
 Keep state differentiation `Y(Tu)=∂Y(u)` separate from operator translation
 `[T,Y(u)]=∂Y(u)`. Vacuum, creation, regularity and all-state locality together
@@ -169,8 +168,65 @@ translation operator. For the full conformal/graded comparison restrict
 the maps to those preserving the specified conformal vector and grading;
 a formal-VA Hom alone does not supply those additional properties.
 
+For the two-variable formal-calculus comparison, reuse the canonical
+formal-distribution carrier with coefficient c(p,q) at z^(−p−1)w^(−q−1).
+For exponent-indexed families define, as comparison notation,
+T₁ a(q)=a(−q−1) and T₂ f(p,q)=f(−p−1,−q−1). Prove these full coefficient
+involutions conjugate multiplication by the difference of the two variables
+and all its natural powers, including zero, with no sign reversal.
+
+For every j∈ℕ and p,q∈ℤ, prove the ordinary/divided-power delta identity
+
+`T₂(deltaDeriv j a)(p,q) = (j!:ℤ) • deltaTerm j (T₁ a)(p,q)`,
+
+where the source ordinary derivative has coefficient
+`(∏ i<j, (−m−1−i:ℤ)) • a(m+n+1+j)` at exponents m,n, and the native
+term is `choose(p,j) • (T₁ a)(p+q−j)`. Preserve negative integer upper
+indices. Identify the raw source recovered coefficient, evaluation at
+first exponent −1 after j difference multiplications, by
+
+`T₁(cCoeff j f) = residue ((mulSub^j)(T₂ f))`.
+
+The raw cCoeff has no inverse factorial. Over a complex module, prove the
+complete normalized expansion for every N∈ℕ:
+
+`mulBySubPow N f = 0 →
+  f = Σ_(j<N) deltaDeriv j ((j!:ℂ)⁻¹ • cCoeff j f)`.
+
+For arbitrary coefficient families a,b and every N, prove equality of the
+two finite ordinary-delta expansions iff a(j)=b(j) for every j<N. Prove
+raw recovery of the j-th term as `(j!:ℤ) • a(j)` for j<N. Retain the
+nonzero factorial and integer/complex scalar-action hypotheses used to
+invert this factor; the native divided-power expansion and recovery
+use only additive-group coefficients. Transport the complete native
+expansion, residue-recovery and uniqueness APIs, including the empty N=0
+sum. A finite prefix of coefficient equalities does not replace these
+full-family statements.
+
+Compare the source uniform lower truncation `∃B, ∀m n, n<B → f(m,n)=0`
+with the native eventual-zero condition on each antidiagonal. A source
+bound B supplies the native tail bound −B on every antidiagonal after T₂.
+Prove this implication and transport the all-N cancellation conclusion
+under the original uniform source hypothesis and power annihilation.
+The bare antidiagonal-tail condition need not imply uniform truncation;
+this distinction concerns the support classes before imposing annihilation.
+
+On the same native carrier, define substitution z=x+w by the total
+coefficient formula `Σᶠ_(k∈ℕ) (−1)^k choose(p,k) • c(p−k,q+k)`.
+Prove the complete exponent/mode substitution dictionary for all integers
+p,q, identifying the source's integer-indexed binomial sum with the natural
+sum, including its zero branch at negative lower indices. Prove additivity
+under finite support of both weighted input families. Prove multiplication
+by (z−w)^N becomes the coefficient shift p↦p+N for every N∈ℕ, using only
+finite support of the final diagonal family c(p+N−k,q+k); derive this
+support from the relevant eventual-zero bound. A total finsum alone does
+not give unrestricted additivity. Reuse the existing canonical distribution,
+residue, binomial/Pascal and finite-support APIs.
+
 *Needs:* 0.1–0.2; AffineLieAlgebras' canonical all-state formal VA and
-translation contracts; exact linear/field/grade comparison.
+translation contracts; exact linear/field/grade comparison; Tau Ceti canonical
+formal distributions, delta expansion and residue recovery; Mathlib generalized
+integer binomial coefficients and finite-support sums.
 
 0.3 Supply actual grading for canonical Heisenberg/Fock and affine vacuum
 constructions, including zero spaces and degenerate forms. Conformal/Sugawara
@@ -3279,6 +3335,12 @@ For 0.2a, the maintained Foundations names GradedVertexOperatorAlgebra,
 VertexOperatorAlgebra, NearVOA, VertexAlgebra and PreVertexAlgebra indicate
 proof material for the respective finite-piece/lower-bound/CFT/covariance
 comparisons; the targets are the canonical structures described in 0.1–0.2a.
+The maintained Foundations/Foundations FormalCalculus, Locality,
+IteratedLaurent and Substitution files provide proof material for the ordinary
+and divided-power delta, raw residue, uniform truncation and substitution
+comparisons. In particular, Locality's cCoeff is raw recovery; its ordinary
+expansion multiplies that family by an inverse factorial. Their complex-module
+source declarations are not prescriptions for weaker native additive APIs.
 For 10.2b, ZhuRepRibbonPivotal and NgSchauenburgDualCoherence provide source
 proof material for pairing/coherence comparisons; the native generic producers
 retain pivotal tensor/unit and sphericality ownership.
