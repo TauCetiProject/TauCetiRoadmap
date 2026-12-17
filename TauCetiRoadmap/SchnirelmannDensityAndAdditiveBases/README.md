@@ -495,9 +495,9 @@ Goldbach problem.
   License 2.0, contains AI-written Lean 4 proofs of Schnirelmann's theorem on primes, in
   `entries/schnirelmann1933`, and of Mann's theorem, in `entries/mann1942`. It is a cited source,
   not the specification.
-- Mathlib pull request 38077, "feat(Combinatorics/Schnirelmann): prove Mann's theorem", proposes a
-  proof of Mann's theorem. It is not a supplier: the targets are 3.2 and 3.3 as stated here. If it
-  is merged, the names here will be aligned with Mathlib's.
+- A proof of Mann's theorem has been proposed to Mathlib under the title
+  "feat(Combinatorics/Schnirelmann): prove Mann's theorem". It is not a supplier: the targets are 3.2
+  and 3.3 as stated here.
 
 ## References
 
