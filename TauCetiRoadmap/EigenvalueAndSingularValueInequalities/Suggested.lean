@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import TauCeti.Algebra.BigOperators.Finset.PartialSum
 public import TauCeti.Analysis.Convex.Majorization
+public import TauCeti.Analysis.Convex.LogMajorization
 public import TauCeti.Analysis.Convex.PermutationOrbit
 public import TauCeti.Analysis.InnerProductSpace.CourantFischer
 public import TauCeti.Analysis.InnerProductSpace.KyFan
@@ -12,6 +13,7 @@ public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Gaug
 public import TauCeti.Analysis.InnerProductSpace.HoffmanWielandt.Basic
 public import TauCeti.Analysis.InnerProductSpace.Positive.SquareRoot
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
+public import TauCeti.LinearAlgebra.Charpoly.EigenvalueModuli
 
 /-!
 # Eigenvalue and singular value inequalities: target signatures
@@ -39,9 +41,10 @@ Sections 1.3 and 1.4). The definition of chordality is a verbatim copy from
 PerfectAndChordalGraphs, Section 1.1. The submultiplicativity of exterior powers in the README's
 2.4 is one line from `exteriorPower.map_comp` and is not stated.
 
-The pinned Tau Ceti already has the definitions `IsWeaklyLogMajorizedBy` and `eigenvalueModuli`
-and proves twenty-one of the theorems below; the README names each realising declaration at the
-end of the item it realises.
+The pinned Tau Ceti has the definitions `TauCeti.IsWeaklyLogMajorizedBy` and
+`LinearMap.eigenvalueModuli` used below, and proves twenty headlines of the README and its check
+on nilpotent operators; the README names each realising declaration at the end of the item it
+realises. Of these, only the nine headlines of Layers 3 and 4 are stated below.
 -/
 
 @[expose] public section
@@ -54,90 +57,6 @@ open scoped InnerProductSpace ComplexOrder
 namespace TauCetiRoadmap.EigenvalueAndSingularValueInequalities
 
 attribute [local instance] Classical.propDecidable
-
-/-! ## Layer 1: weak log-majorization -/
-
-/-- **Weak log-majorization** of antitone nonnegative tuples: every product of the first `k`
-entries of `x` is at most the corresponding product for `y`. The multiplicative counterpart of
-`TauCeti.IsWeaklyMajorizedBy`, with the same sortedness and sign fields. -/
-structure IsWeaklyLogMajorizedBy {n : ℕ} (x y : Fin n → ℝ) : Prop where
-  antitone_left : Antitone x
-  antitone_right : Antitone y
-  nonneg_left : 0 ≤ x
-  nonneg_right : 0 ≤ y
-  prod_le : ∀ k : ℕ, ∏ i : Fin n with i.val < k, x i ≤ ∏ i : Fin n with i.val < k, y i
-
-/-- Weak log-majorization implies weak majorization. -/
-theorem IsWeaklyLogMajorizedBy.isWeaklyMajorizedBy {n : ℕ} {x y : Fin n → ℝ}
-    (h : IsWeaklyLogMajorizedBy x y) : TauCeti.IsWeaklyMajorizedBy x y := sorry
-
-/-- Weak log-majorization is preserved by every `φ` that is monotone on `[0, ∞)` and for which
-`φ ∘ exp` is convex: the prefix sums of `φ ∘ x` are bounded by those of `φ ∘ y`. Zero entries
-are allowed. -/
-theorem IsWeaklyLogMajorizedBy.prefixSum_comp_le {n : ℕ} {x y : Fin n → ℝ}
-    (h : IsWeaklyLogMajorizedBy x y) {φ : ℝ → ℝ} (hφ : MonotoneOn φ (Set.Ici 0))
-    (hφe : ConvexOn ℝ Set.univ (φ ∘ Real.exp)) (k : ℕ) :
-    TauCeti.prefixSum k (φ ∘ x) ≤ TauCeti.prefixSum k (φ ∘ y) := sorry
-
-/-- Weak log-majorization is preserved by coordinatewise products. -/
-theorem IsWeaklyLogMajorizedBy.mul {n : ℕ} {x y u v : Fin n → ℝ}
-    (h₁ : IsWeaklyLogMajorizedBy x y) (h₂ : IsWeaklyLogMajorizedBy u v) :
-    IsWeaklyLogMajorizedBy (x * u) (y * v) := sorry
-
-/-! ## Layer 2: triangularization, compressions and determinants -/
-
-section Complex
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
-
-/-- The moduli of the eigenvalues of `T`, with multiplicity, in decreasing order and
-zero-padded: the analogue for complex eigenvalues of `LinearMap.singularValues`. -/
-def eigenvalueModuli (T : E →ₗ[ℂ] E) (i : ℕ) : ℝ :=
-  ((T.charpoly.roots.map (‖·‖)).sort (· ≥ ·)).getD i 0
-
-/-- **Schur triangularization, invariant form.** Every sub-multiset `s` of the eigenvalues of
-`T` is the eigenvalue multiset of the restriction of `T` to some invariant subspace of dimension
-`card s`. -/
-theorem exists_invariant_finrank_eq_roots_charpoly_restrict (T : E →ₗ[ℂ] E)
-    {s : Multiset ℂ} (hs : s ≤ T.charpoly.roots) :
-    ∃ (V : Submodule ℂ E) (hV : ∀ x ∈ V, T x ∈ V),
-      finrank ℂ V = Multiset.card s ∧ (T.restrict hV).charpoly.roots = s := sorry
-
-end Complex
-
-section RCLike
-
-variable {𝕜 E F G : Type*} [RCLike 𝕜]
-  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
-  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
-  [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [FiniteDimensional 𝕜 G]
-
-/-- **Compressions.** For orthonormal families `v` in `F` and `w` in `E` with `k` members, the
-determinant of the compressed matrix `⟪v i, A (w j)⟫` has norm at most the product of the `k`
-largest singular values of `A`. -/
-theorem norm_det_compression_le {k : ℕ} (A : E →ₗ[𝕜] F) {v : Fin k → F} {w : Fin k → E}
-    (hv : Orthonormal 𝕜 v) (hw : Orthonormal 𝕜 w) :
-    ‖(Matrix.of fun i j ↦ ⟪v i, A (w j)⟫_𝕜).det‖ ≤ ∏ i ∈ range k, A.singularValues i := sorry
-
-end RCLike
-
-/-! ### Exterior powers (real inner product spaces) -/
-
-section ExteriorPower
-
-variable {E F : Type*}
-  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-
-/-- **Norm of an exterior power.** For a linear map `A` between finite-dimensional real inner
-product spaces, the operator norm of `⋀ᵏA` on Mathlib's inner product space `⋀[ℝ]^k` is the
-product of the `k` largest singular values of `A`. For `k = 0` both sides are `1`; for `k` beyond
-the rank both sides are `0`. A real `d × d` matrix enters as `Matrix.toEuclideanLin B`. -/
-theorem norm_exteriorPower_map_eq_prod_singularValues (A : E →ₗ[ℝ] F) (k : ℕ) :
-    ‖LinearMap.toContinuousLinearMap (exteriorPower.map k A)‖ =
-      ∏ i ∈ range k, A.singularValues i := sorry
-
-end ExteriorPower
 
 section RCLike
 
@@ -281,23 +200,10 @@ section Products
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
 
-/-- **Weyl's majorant theorem.** The products of the `k` largest eigenvalue moduli of `T` are
-bounded by the products of its `k` largest singular values, with equality at `k = dim E`. -/
-theorem prod_eigenvalueModuli_le_prod_singularValues (T : E →ₗ[ℂ] E) :
-    (∀ k, ∏ i ∈ range k, eigenvalueModuli T i ≤ ∏ i ∈ range k, T.singularValues i) ∧
-      ∏ i ∈ range (finrank ℂ E), eigenvalueModuli T i =
-        ∏ i ∈ range (finrank ℂ E), T.singularValues i := sorry
-
-/-- **Weyl's inequalities for eigenvalue moduli.** For `φ` monotone on `[0, ∞)` with `φ ∘ exp`
-convex, `∑_{i < k} φ(|λ|ᵢ) ≤ ∑_{i < k} φ(sᵢ)` for every `k`. -/
-theorem sum_comp_eigenvalueModuli_le (T : E →ₗ[ℂ] E) {φ : ℝ → ℝ}
-    (hφ : MonotoneOn φ (Set.Ici 0)) (hφe : ConvexOn ℝ Set.univ (φ ∘ Real.exp)) (k : ℕ) :
-    ∑ i ∈ range k, φ (eigenvalueModuli T i) ≤ ∑ i ∈ range k, φ (T.singularValues i) := sorry
-
 /-- **Yamamoto's theorem.** `sᵢ(Tᵐ)^(1/m)` tends to the `i`-th eigenvalue modulus of `T`. -/
 theorem tendsto_singularValues_pow_rpow (T : E →ₗ[ℂ] E) (i : ℕ) :
     Tendsto (fun m : ℕ ↦ (T ^ m).singularValues i ^ (1 / (m : ℝ))) atTop
-      (𝓝 (eigenvalueModuli T i)) := sorry
+      (𝓝 (T.eigenvalueModuli i)) := sorry
 
 /-- **Lidskii's theorem for products of positive operators.** The eigenvalues of `A B` are
 nonnegative reals, and their decreasing list is log-majorized by `λ(A) λ(B)`: weakly for every
@@ -305,10 +211,10 @@ nonnegative reals, and their decreasing list is log-majorized by `λ(A) λ(B)`: 
 theorem eigenvalueModuli_comp_le_of_isPositive {A B : E →ₗ[ℂ] E} (hA : A.IsPositive)
     (hB : B.IsPositive) {n : ℕ} (hn : finrank ℂ E = n) :
     (∀ z ∈ (A ∘ₗ B).charpoly.roots, z.im = 0 ∧ 0 ≤ z.re) ∧
-      (∀ k, ∏ i ∈ range k, eigenvalueModuli (A ∘ₗ B) i ≤
+      (∀ k, ∏ i ∈ range k, (A ∘ₗ B).eigenvalueModuli i ≤
         ∏ i : Fin n with i.val < k,
           hA.isSymmetric.eigenvalues hn i * hB.isSymmetric.eigenvalues hn i) ∧
-      ∏ i ∈ range n, eigenvalueModuli (A ∘ₗ B) i =
+      ∏ i ∈ range n, (A ∘ₗ B).eigenvalueModuli i =
         ∏ i, hA.isSymmetric.eigenvalues hn i * hB.isSymmetric.eigenvalues hn i := sorry
 
 end Products
@@ -319,19 +225,6 @@ variable {𝕜 E F G : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [FiniteDimensional 𝕜 G]
-
-/-- **Horn's product inequality.** `∏_{i < k} sᵢ(A B) ≤ ∏_{i < k} sᵢ(A) sᵢ(B)` for every `k`. -/
-theorem prod_singularValues_comp_le (A : F →ₗ[𝕜] G) (B : E →ₗ[𝕜] F) (k : ℕ) :
-    ∏ i ∈ range k, (A ∘ₗ B).singularValues i ≤
-      ∏ i ∈ range k, A.singularValues i * B.singularValues i := sorry
-
-/-- **Thompson's product majorization.** If `H = (A B + (A B)†)/2`, the singular values of `H`
-(its absolute eigenvalues in decreasing order) are weakly majorized by `sⱼ(A) sⱼ(B)`:
-`∑_{j < k} sⱼ(H) ≤ ∑_{j < k} sⱼ(A) sⱼ(B)` for every `k`. -/
-theorem sum_singularValues_le_of_two_smul_eq_comp {A B H : E →ₗ[𝕜] E}
-    (hHAB : (2 : 𝕜) • H = A ∘ₗ B + LinearMap.adjoint (A ∘ₗ B)) (k : ℕ) :
-    ∑ j ∈ range k, H.singularValues j ≤
-      ∑ j ∈ range k, A.singularValues j * B.singularValues j := sorry
 
 /-- **Gelfand–Naimark.** For indices `i 0 < ⋯ < i (k-1)`,
 `∏ⱼ s_{i j}(A B) ≤ ∏ⱼ s_{i j}(B) · ∏_{j < k} sⱼ(A)`. -/
@@ -353,13 +246,6 @@ theorem exists_upperTriangular_singularValues_eq {n : ℕ} {σ : Fin n → ℝ} 
       ∀ i : Fin n, (Matrix.toEuclideanLin M).singularValues i = σ i := sorry
 
 /-! ## Layer 6: Hadamard products -/
-
-/-- **Oppenheim's inequality, with Schur's and Hadamard's bounds.** For positive semidefinite
-`A`, `B`: `det A det B ≤ det A ∏ bᵢᵢ ≤ det (A ∘ B) ≤ ∏ aᵢᵢ bᵢᵢ`. -/
-theorem det_mul_prod_diag_le_det_hadamard {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
-    {A B : Matrix ι ι 𝕜} (hA : A.PosSemidef) (hB : B.PosSemidef) :
-    A.det * B.det ≤ A.det * ∏ i, B i i ∧ A.det * ∏ i, B i i ≤ (A ⊙ B).det ∧
-      (A ⊙ B).det ≤ ∏ i, A i i * B i i := sorry
 
 /-- **Singular values of a Hadamard product.**
 `∑_{i < k} sᵢ(A ∘ B) ≤ ∑_{i < k} sᵢ(A) sᵢ(B)` for rectangular complex matrices. -/
@@ -421,19 +307,13 @@ end Completions
 /-- Sanity check of the definition: `(1, 1/2)` is not weakly log-majorized by `(5/4, 1/4)`, since
 `1/2 > 5/16` at `k = 2`, although `(1, 1/2)` is weakly majorized by `(5/4, 1/4)`. -/
 theorem not_isWeaklyLogMajorizedBy_example :
-    ¬ IsWeaklyLogMajorizedBy ![1, 1/2] ![5/4, 1/4] := sorry
-
-/-- Sanity check of the definition: the eigenvalue moduli of a nilpotent operator vanish, while
-its singular values need not. -/
-theorem eigenvalueModuli_eq_zero_of_isNilpotent {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] {T : E →ₗ[ℂ] E} (hT : IsNilpotent T)
-    (i : ℕ) : eigenvalueModuli T i = 0 := sorry
+    ¬ TauCeti.IsWeaklyLogMajorizedBy ![1, 1/2] ![5/4, 1/4] := sorry
 
 /-- Sanity check of the definition: the eigenvalue moduli are sorted by modulus, not by real
 part: for `diag(1, -2)` on `ℂ²` they are `2, 1`. -/
 theorem eigenvalueModuli_diag_one_neg_two :
-    eigenvalueModuli (Matrix.toEuclideanLin (Matrix.diagonal ![(1 : ℂ), -2])) 0 = 2 ∧
-      eigenvalueModuli (Matrix.toEuclideanLin (Matrix.diagonal ![(1 : ℂ), -2])) 1 = 1 := sorry
+    (Matrix.toEuclideanLin (Matrix.diagonal ![(1 : ℂ), -2])).eigenvalueModuli 0 = 2 ∧
+      (Matrix.toEuclideanLin (Matrix.diagonal ![(1 : ℂ), -2])).eigenvalueModuli 1 = 1 := sorry
 
 /-- Sanity check of the definition: a partially positive definite matrix on the four-cycle with
 no positive definite completion: diagonal `1`, the value `9/10` on three edges and `-9/10` on the
