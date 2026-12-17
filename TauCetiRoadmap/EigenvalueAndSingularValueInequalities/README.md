@@ -43,6 +43,8 @@ a Lean name, each with every conclusion the README attaches to it, and the defin
 statements need. It is not an exhaustive acceptance test: the bold items without a Lean name are
 targets too (equivalent or more general forms of a headline, lemmas on its route and
 corollaries), stated in prose with their locators or proof routes.
+Tau Ceti realises the items of Layers 1, 2, 5 and 6 that end with an *In Tau Ceti* line, and
+`Suggested.lean` does not restate them.
 
 Suggested home: `TauCeti/Analysis/InnerProductSpace/EigenvalueInequalities/` for Layers 1–5,
 `TauCeti/Analysis/Matrix/Hadamard/` for Layer 6 and `TauCeti/Analysis/Matrix/Completion/` with
