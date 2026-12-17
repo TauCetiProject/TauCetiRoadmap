@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Polynomial.Eval.Irreducible
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.FieldTheory.AbelRuffini
 import Mathlib.FieldTheory.Fixed
 import Mathlib.FieldTheory.Galois.Abelian
@@ -8,10 +9,15 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.FieldTheory.KummerExtension
 import Mathlib.GroupTheory.FiniteAbelian.Duality
 import Mathlib.GroupTheory.Solvable
+import Mathlib.GroupTheory.Sylow
+import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+import Mathlib.NumberTheory.Fermat
 import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 import Mathlib.RingTheory.AlgebraicIndependent.Basic
 import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import Mathlib.RingTheory.Polynomial.Eisenstein.Criterion
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
@@ -42,7 +48,12 @@ The statements with `sorry` are the targets. They are the degree bound
 `MvPolynomial.fixedField_range_permAlgEquivHom`, the irreducibility of the general polynomial
 `irreducible_genericPolynomial`, its Galois group `Sₙ`
 `hasFullSymmetricGaloisGroup_genericPolynomial` and the quintics
-`hasFullSymmetricGaloisGroup_X_pow_five_sub_C_mul_X_add_C`; and the passage
+`hasFullSymmetricGaloisGroup_X_pow_five_sub_C_mul_X_add_C`; the agreement of geometric and
+algebraic constructibility `isRulerCompassConstructible_iff`, the quadratic towers
+`mem_constructibleField_iff_exists_tower`, the degrees
+`exists_natDegree_minpoly_eq_two_pow`, the Galois extensions of degree `2ᵏ`
+`le_constructibleField_of_finrank_eq_two_pow` and the two halves of the theorem of Gauss and
+Wantzel `exp_mem_constructibleField_iff_totient`, `Nat.totient_eq_two_pow_iff`; and the passage
 to rational primes `tendsto_card_filter_div_of_hasNaturalDensity` with the density theorem for
 factorization patterns `tendsto_card_primes_factorDegrees`.
 
@@ -58,13 +69,17 @@ Ferrari's cubic `ferrari_prod_X_sub_C_sq` with `ferrari_prod` and `ferrari_sum`,
 factorization `ferrari_factorization`. In Layer 5: the faithfulness of the action
 `MvPolynomial.permAlgEquivHom_injective`. In Layer 7: the class-function sum
 `sum_natCard_carrier_filter`. The facts that hold by unfolding a definition (the action of `Sₙ`
-on a polynomial is the renaming of its variables) are in prose in the README.
+on a polynomial is the renaming of its variables; `constructibleField` contains the square roots
+of its elements and lies in every subfield closed under square roots) are in prose in the README.
 
-Two statements are derived here from targets, and are proved once those are:
+Three statements are derived here from targets, and are proved once those are:
 `MvPolynomial.isGalois_symmetricSubfield`, from the fixed field of the symmetric group by the
 theorem of Artin; the theorem of Abel and Ruffini
 `notMem_solvableByRad_of_mem_rootSet_genericPolynomial`, from `irreducible_genericPolynomial` and
-`hasFullSymmetricGaloisGroup_genericPolynomial`.
+`hasFullSymmetricGaloisGroup_genericPolynomial`; and the theorem of Gauss and Wantzel in its
+geometric form
+`isRulerCompassConstructible_exp_iff`, from `isRulerCompassConstructible_iff`,
+`exp_mem_constructibleField_iff_totient` and `Nat.totient_eq_two_pow_iff`.
 
 The README's other statements are in prose there, each because it is one step from a Lean-named
 statement or from a supplier: the uniqueness of splitting fields over `K` (the case `σ = id` of
@@ -85,8 +100,9 @@ Mathlib's `solvableByRad F (AlgebraicClosure F)`. `F(t₁, …, tₙ)` is
 `FractionRing (MvPolynomial (Fin n) F)`, and `sⱼ` is `MvPolynomial.esymm (Fin n) F j`; the
 general polynomial is Mathlib's `Polynomial.freeMonic` over that field. Kummer
 fields are Tau Ceti's `TauCeti.kummerField`; generated subfields are `IntermediateField.adjoin`;
-the roots of unity in a field are `Polynomial.nthRootsFinset`. Natural density of sets of primes
-is Tau Ceti's `NumberField.Set.HasNaturalDensity`; factorization patterns are Tau Ceti's
+the roots of unity in a field are `Polynomial.nthRootsFinset`. Fermat numbers are
+`Nat.fermatNumber`. Natural density of sets of primes is Tau Ceti's
+`NumberField.Set.HasNaturalDensity`; factorization patterns are Tau Ceti's
 `Polynomial.factorDegrees`, and cycle types with fixed points are Tau Ceti's
 `Equiv.Perm.fullCycleType`. The definitions carry no `sorry`.
 
@@ -796,6 +812,105 @@ theorem hasFullSymmetricGaloisGroup_X_pow_five_sub_C_mul_X_add_C {a b p : ℕ} (
 #check @Polynomial.Gal.card_of_separable
 #check @Polynomial.hasFullSymmetricGaloisGroup_iff_natCard_gal_eq_factorial_natDegree
 #check @Polynomial.Gal.galActionHom_bijective_of_prime_degree'
+
+/-! ## Layer 6: constructible numbers and the theorem of Gauss and Wantzel -/
+
+/-- **Points constructible with ruler and compass** from `0` and `1` (Stewart, Definitions 7.2
+and 7.4, pp. 91–92; Escofier, §5.1, p. 79): a new point is an intersection of two distinct lines
+through constructed points, of such a line with a circle centred at a constructed point whose
+radius is the distance of two distinct constructed points, or of two distinct such circles. -/
+inductive IsRulerCompassConstructible : ℂ → Prop
+  | zero : IsRulerCompassConstructible 0
+  | one : IsRulerCompassConstructible 1
+  | lineLine {a b c d z : ℂ} :
+      IsRulerCompassConstructible a → IsRulerCompassConstructible b →
+      IsRulerCompassConstructible c → IsRulerCompassConstructible d → a ≠ b → c ≠ d →
+      line[ℝ, a, b] ≠ line[ℝ, c, d] → z ∈ line[ℝ, a, b] → z ∈ line[ℝ, c, d] →
+      IsRulerCompassConstructible z
+  | lineCircle {a b c d e z : ℂ} :
+      IsRulerCompassConstructible a → IsRulerCompassConstructible b →
+      IsRulerCompassConstructible c → IsRulerCompassConstructible d →
+      IsRulerCompassConstructible e → a ≠ b → d ≠ e → z ∈ line[ℝ, a, b] →
+      z ∈ Metric.sphere c (dist d e) → IsRulerCompassConstructible z
+  | circleCircle {c d e c' d' e' z : ℂ} :
+      IsRulerCompassConstructible c → IsRulerCompassConstructible d →
+      IsRulerCompassConstructible e → IsRulerCompassConstructible c' →
+      IsRulerCompassConstructible d' → IsRulerCompassConstructible e' → d ≠ e → d' ≠ e' →
+      (c, dist d e) ≠ (c', dist d' e') → z ∈ Metric.sphere c (dist d e) →
+      z ∈ Metric.sphere c' (dist d' e') → IsRulerCompassConstructible z
+
+/-- The field of **constructible numbers**, the smallest subfield of `ℂ` that contains a square
+root of each of its elements (Stewart's Pythagorean closure of `ℚ`, Definition 7.6, p. 92). -/
+def constructibleField : Subfield ℂ :=
+  sInf {K : Subfield ℂ | ∀ z : ℂ, z ^ 2 ∈ K → z ∈ K}
+
+/-- **Ruler-and-compass constructibility is membership in `constructibleField`** (Stewart,
+Theorem 7.7, p. 93; Escofier, §5.5, p. 83, and §5.7, p. 85). -/
+theorem isRulerCompassConstructible_iff {z : ℂ} :
+    IsRulerCompassConstructible z ↔ z ∈ constructibleField := by
+  sorry
+
+/-- **Constructible numbers are the elements of towers of quadratic extensions** (Stewart,
+Theorem 7.11, p. 97): `z ∈ constructibleField` exactly when there are `β₀, …, β_{r-1}` with
+`βᵢ² ∈ ℚ(β₀, …, β_{i-1})` and `z ∈ ℚ(β₀, …, β_{r-1})`. The towers are iterated; Tau Ceti's
+`TauCeti.Multiquadratic.sqrtTower` (`TauCeti/NumberTheory/Multiquadratic/SquareClass/Basic.lean`)
+is the field generated by square roots of elements of the base field. -/
+theorem mem_constructibleField_iff_exists_tower {z : ℂ} :
+    z ∈ constructibleField ↔ ∃ (r : ℕ) (β : Fin r → ℂ),
+      (∀ i, β i ^ 2 ∈ adjoin ℚ (β '' {j | j < i})) ∧ z ∈ adjoin ℚ (Set.range β) := by
+  sorry
+
+/-- **Constructible numbers have degree a power of `2`** (Stewart, Theorem 7.12, p. 98;
+Escofier, §5.5, p. 83). -/
+theorem exists_natDegree_minpoly_eq_two_pow {z : ℂ} (hz : z ∈ constructibleField) :
+    IsIntegral ℚ z ∧ ∃ k : ℕ, (minpoly ℚ z).natDegree = 2 ^ k := by
+  sorry
+
+/-- **A Galois extension of degree `2ᵏ` consists of constructible numbers** (Stewart,
+Proposition 20.4, p. 231, stated for normal extensions, which are the Galois extensions in
+characteristic `0`). Each quadratic step of the tower is generated by a square root, by Tau Ceti's
+`TauCeti.IntermediateField.exists_sq_mem_range_adjoin_simple_eq_of_finrank_eq_two`
+(`TauCeti/FieldTheory/IntermediateField/Quadratic.lean`). -/
+theorem le_constructibleField_of_finrank_eq_two_pow (L : IntermediateField ℚ ℂ)
+    [FiniteDimensional ℚ L] [IsGalois ℚ L] {k : ℕ} (hk : Module.finrank ℚ L = 2 ^ k) :
+    L.toSubfield ≤ constructibleField := by
+  sorry
+
+/-- **Gauss–Wantzel, algebraic form**: for `n ≠ 0`, `e^{2πi/n}` is constructible exactly when
+`φ(n)` is a power of `2`. Stewart, Theorem 20.13, p. 234, states the Fermat-prime form; the route
+differs from Stewart's proof by passing through the totient. -/
+theorem exp_mem_constructibleField_iff_totient {n : ℕ} (hn : n ≠ 0) :
+    Complex.exp (2 * Real.pi * Complex.I / n) ∈ constructibleField ↔
+      ∃ k : ℕ, n.totient = 2 ^ k := by
+  sorry
+
+/-- **Integers with totient a power of `2`**: `φ(n)` is a power of `2` exactly when
+`n = 2ᵏ p₁ ⋯ p_r` for distinct Fermat primes `pᵢ = 2^{2^m} + 1`, `m ≥ 0`. This is the number
+theory behind Stewart, Theorem 20.13, p. 234, in totient form; Stewart's proof argues prime by
+prime without the totient. -/
+theorem Nat.totient_eq_two_pow_iff (n : ℕ) :
+    (∃ k : ℕ, n.totient = 2 ^ k) ↔
+      ∃ (k : ℕ) (s : Finset ℕ), (∀ p ∈ s, p.Prime ∧ ∃ m : ℕ, p = Nat.fermatNumber m) ∧
+        n = 2 ^ k * ∏ p ∈ s, p := by
+  sorry
+
+/-- **The theorem of Gauss and Wantzel** (Stewart, Theorem 20.13, p. 234, with the exponent
+`m = 0` allowed): for `n ≠ 0`, the vertex `e^{2πi/n}` of the regular `n`-gon is constructible with
+ruler and compass exactly when `n = 2ᵏ p₁ ⋯ p_r` for distinct Fermat primes `pᵢ`. Derived here
+from the three admitted statements it composes. -/
+theorem isRulerCompassConstructible_exp_iff {n : ℕ} (hn : n ≠ 0) :
+    IsRulerCompassConstructible (Complex.exp (2 * Real.pi * Complex.I / n)) ↔
+      ∃ (k : ℕ) (s : Finset ℕ), (∀ p ∈ s, p.Prime ∧ ∃ m : ℕ, p = Nat.fermatNumber m) ∧
+        n = 2 ^ k * ∏ p ∈ s, p := by
+  rw [isRulerCompassConstructible_iff, exp_mem_constructibleField_iff_totient hn,
+    Nat.totient_eq_two_pow_iff]
+
+-- Route tools of Layer 6: subgroups of every order in a `2`-group, the degree and the
+-- irreducibility of cyclotomic fields over `ℚ`, and primes of the form `2ʲ + 1`.
+#check @Sylow.exists_subgroup_card_pow_succ
+#check @IsCyclotomicExtension.finrank
+#check @Polynomial.cyclotomic.irreducible_rat
+#check @Nat.pow_of_pow_add_prime
 
 /-! ## Layer 7: densities of factorization patterns -/
 
