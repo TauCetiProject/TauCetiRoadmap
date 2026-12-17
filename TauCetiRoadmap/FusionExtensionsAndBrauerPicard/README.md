@@ -529,8 +529,8 @@ For the finite sections use §1.3's α⁺/α⁻ formulas and one-sided action,
 §2.1's coherent balanced products, and §3.3's exact simple quotient of
 the forgotten central algebra. Sections 1.3–1.4 here prove preservation of
 the specified centre equivalence and descent of the one-sided comparison.
-The general α-induction section §1.3 is specified in PR #6418 at commit
-`c41bff44e1bf349e3bc1d3301f51b4508506a4c6`; this supplier is a roadmap
+The general α-induction section §1.3 is specified in PR #6631 at commit
+`2727390f38b643a25edf4e0fc4d0bff9c7a2aa13`; this supplier is a roadmap
 target, not a claim that its proof is already in the library.
 
 ### From FiniteTensorAndExactModuleCategories
