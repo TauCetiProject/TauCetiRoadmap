@@ -676,8 +676,7 @@ theorem continuous_jumpFunctional [MetricSpace E] :
 
 /-- 3.5 **Continuous limits** (EK, Theorem 10.2(a), p. 148): if random paths converge in law, the
 limit has almost surely continuous paths iff their jump functionals tend to `0` in law. -/
-theorem ae_continuous_iff_tendstoInDistribution_jumpFunctional [MetricSpace E] [CompleteSpace E]
-    [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E]
+theorem ae_continuous_iff_tendstoInDistribution_jumpFunctional [MetricSpace E]
     {Ω : ℕ → Type*} {m : ∀ n, MeasurableSpace (Ω n)} {μ : ∀ n, Measure (Ω n)}
     [∀ n, IsProbabilityMeasure (μ n)] {Ω' : Type*} [MeasurableSpace Ω'] {μ' : Measure Ω'}
     [IsProbabilityMeasure μ'] {X : ∀ n, Ω n → Cadlag E} {Z : Ω' → Cadlag E}

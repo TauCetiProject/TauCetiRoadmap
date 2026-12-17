@@ -30,6 +30,18 @@ Stated here:
 * Layer 11: the extended generator of a PDMP with one component and no active boundary, and the
   martingale property (§§11.5, 11.7);
 * Layer 12: Harris's theorem (§12.1).
+
+Not stated here, with what each lacks:
+
+* the strong Markov property of Feller processes (§4.3) and localization (§6.6): stopping times
+  and stopped laws on `Cadlag E`;
+* the convergence theorems (§§4.2, 8.1–8.4, Layer 10): weak convergence of laws on `Cadlag E`
+  stated through the semigroups or martingale problems, which would fit beside
+  `exists_fellerProcess`;
+* Stroock's theorem (§7.6): the time-dependent martingale problem of §6.8;
+* PDMPs with several components or an active boundary (§§11.1–11.6): the ambient space `Ē`, the
+  boundary traces and the extended generator;
+* the ergodicity theorems of §§12.3–12.6: the PDMP semigroup as a constructed object.
 -/
 
 noncomputable section

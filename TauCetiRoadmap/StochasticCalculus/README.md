@@ -1344,7 +1344,9 @@ Construct the Brownian integral directly on an arbitrary
    and `ElementaryIntegrand.integral`.
 
 *Needs:* Layers 0–1, elementary conditional orthogonality and native Lp completion for
-the direct Brownian integral. §3.1 for the comparison and the general construction.
+the direct Brownian integral; §2.4 for the localized statements `exists_isItoIntegral` and
+`itoIntegral_localMartingale`, whose localizers are defined in the localization section;
+§3.1 for the comparison and the general construction.
 
 **Checks.**
 
@@ -3179,12 +3181,13 @@ Construct SDE solution-law kernels measurable in
 Following Karatzas–Shreve, §5.4, and Revuz–Yor, Chapter VII, §1, define
    `Lf=⟨b,Df⟩+½trace(σσ*D²f)` on its declared smooth test domain and prove
    `f(X_t)−f(X₀)−∫Lf(X_s)ds` local martingale, integrable Dynkin identities and stopped
-   occupation formulas. The martingale problem is MarkovProcesses §6.1's `IsMartingaleSolution` for
-   `{(f, Lf) : f ∈ C_c^∞}`, read on continuous paths through `Cadlag.ofContinuous`; MarkovProcesses
-   §6.9 shows that its solutions with paths in `D` have continuous paths, so the two readings
-   agree. This form is for coefficients that are deterministic Borel functions of `(t, x)`, locally
-   bounded in time and space; when they depend on `t`, it is read through the space–time process of
-   MarkovProcesses §6.8. For these coefficients prove the equivalence of weak SDE laws with this
+   occupation formulas. A solution of the martingale problem for `L` is a law on
+   `C([0,∞);ℝ^d)` under which `f(X_t)−f(X₀)−∫_0^t Lf(X_s)ds` is a martingale of the natural
+   filtration for every `f ∈ C_c^∞`; the problem is well posed when there is exactly one solution
+   from every initial law. This form is for coefficients that are deterministic Borel functions of
+   `(t, x)`, locally bounded in time and space; when they depend on `t`, the test functions are
+   `f ∈ C_c^∞` of `(t, x)`, `Lf` includes `∂_t f`, and solutions start at every time `s`. For these
+   coefficients prove the equivalence of weak SDE laws with this
    martingale problem, for existence and for uniqueness in law (Ethier–Kurtz, Corollary 5.3.4,
    p. 295). For S9's progressive coefficients, only the local-martingale property of
    `f(X_t)−f(X₀)−∫Lf(X_s)ds` is claimed: the state alone need not be Markov. For the reverse
@@ -3207,18 +3210,17 @@ Following Karatzas–Shreve, §5.4, and Revuz–Yor, Chapter VII, §1, define
    all matrix brackets of the reconstructed noise before using S5.5's vector Lévy
    characterization. A bare-locality input first uses S5.5's predictable-version interface;
    do not claim the arbitrary raw representative is adapted. Rank-changing/degenerate σ must
-   not be treated as invertible. Measurability of `x ↦ P_x`, the Markov and strong Markov
-   properties of a well-posed martingale problem and localization are MarkovProcesses §§6.3 and
-   6.6 (Ethier–Kurtz, Theorems 4.4.2, 4.4.6 and 4.6.1–4.6.3), with the countable reduction of §6.3
-   there for locally bounded coefficients; prove here well-posedness of this problem in the
-   deterministic coefficient regimes where S9 gives, from every starting time and initial law, a
-   global weak solution (S9.1, S9.3, or S9.2 with its nonexplosion criteria) and uniqueness in law,
-   through the equivalence with weak SDE laws. Local Lipschitz continuity alone does not suffice:
+   not be treated as invertible. Prove conditional-law measurability and strong-Markov
+   well-posedness: in the deterministic coefficient regimes where S9 gives, from every starting
+   time and initial law, a global weak solution (S9.1, S9.3, or S9.2 with its nonexplosion
+   criteria) and uniqueness in law, prove through the equivalence with weak SDE laws that this
+   problem is well posed, that `x ↦ P_x` is measurable and that the solutions are strong Markov.
+   Local Lipschitz continuity alone does not suffice:
    for `b(x)=x²`, `σ=0` and `X₀=1` the solution `1/(1−t)` explodes at time `1`.
    For autonomous bounded spatial C_b^4 coefficients prove that C_c^∞ is a
    core for the C₀ Feller generator. Use OneParameterSemigroups Part A's single
    StronglyContinuousSemigroup/LinearPMap generator and resolvent API, including
-   the native resolvent API. State and prove here the exact equivalence for this generator: for λ in the resolvent set and linear D≤A.domain, density of (λI−A)(D) is equivalent to graph-norm density of D, expressed by density inside native A.graph; for real λ>0 this is MarkovProcesses §1.2.
+   the native resolvent API. State and prove here the exact equivalence for this generator: for λ in the resolvent set and linear D≤A.domain, density of (λI−A)(D) is equivalent to graph-norm density of D, expressed by density inside native A.graph.
    The shared bounded resolvent is continuous into that graph via
    A(Ry)=λRy−y. This roadmap proves the diffusion-specific dense-range premise.
    Construct smooth-data resolvents using flow
@@ -3235,8 +3237,7 @@ Following Karatzas–Shreve, §5.4, and Revuz–Yor, Chapter VII, §1, define
    derivative using the Markov/difference-quotient argument, not a missing PDE theorem.
 
 *Needs:* Layers 4.3, 6 and 9; 10.1; OneParameterSemigroups Part A;
-OperatorTheory/PolarDecomposition PD-C19–PD-C27;
-MarkovProcesses §§1.2, 6.1, 6.3, 6.6, 6.8, 6.9.
+OperatorTheory/PolarDecomposition PD-C19–PD-C27.
 
 **Checks.**
 
@@ -3682,8 +3683,10 @@ corresponding API.
 ## Downstream consumers
 
 MarkovProcesses uses §§1.2 and 2.2–2.4 (Wiener measure, regularization,
-optional sampling and local martingales) and §10.2's well-posed diffusion martingale problems
-(its §§7.5 and 10.1). FinancialMathematics M0.1 uses the progressive-coefficient linear SDE in §9.4;
+optional sampling and local martingales); its §6.9 identifies §10.2's martingale problem with
+its general martingale problem on `D([0,∞);E)`, and its §§7.5 and 10.1 take well-posed diffusion
+problems as hypotheses.
+FinancialMathematics M0.1 uses the progressive-coefficient linear SDE in §9.4;
 M0.4 uses §6.2's full and truncated Gaussian exponential expectations. Its call/put
 results retain positive volatility, spot, strike and remaining maturity, while the
 zero-volatility asset remains an instance of the generic linear SDE. MarketImpact
@@ -3704,11 +3707,8 @@ and nothing is consumed from them; the filtration here is arbitrary. General poi
 random measures and Poisson processes on general spaces are outside this roadmap.
 OrthogonalL2Bases Part D supplies Gaussian tensor bases. StandardDistributions §§8.1, 12.1–12.2 supplies the Bessel/sphere distribution
 identities. PDE Lanes C12 and C15 supply deterministic mean-value and subharmonic theory,
-OneParameterSemigroups Part A supplies C₀ generators and resolvents, MarkovProcesses Layer 6
-supplies the general martingale problem on `D([0,∞);E)` with its uniqueness and Markov theory
-(this roadmap owns the diffusion operator, the equivalence with weak SDE laws and the
-coefficient-specific well-posedness), and DifferentialGeometry §0.3 supplies differentials and
-pullbacks. The precise declarations
+OneParameterSemigroups Part A supplies C₀ generators and resolvents, and
+DifferentialGeometry §0.3 supplies differentials and pullbacks. The precise declarations
 consumed at the pins are recorded in Exact supplier contracts.
 
 Mathlib owns the vocabulary of measures, filtrations, native locality and Brownian laws;
@@ -3801,11 +3801,7 @@ work to build; only the entries explicitly identified as native assert an implem
 - [PDE](../PDE/README.md) owns deterministic elliptic/parabolic regularity, Dirichlet,
   maximum principles and heat kernels. [OneParameterSemigroups](../../Completed/OneParameterSemigroups/README.md)
   owns generic C₀ generators/Hille–Yosida/resolvents; S10 supplies stochastic Markov/Feller
-  and generator-identification theorems. [MarkovProcesses](../MarkovProcesses/README.md) owns
-  the general martingale problem: §6.1 (`IsMartingaleSolution`, `WellPosed`), §6.3 (uniqueness
-  from one-dimensional laws, Markov and strong Markov properties, measurability of `x ↦ P_x`),
-  §6.6 (localization), §6.8 (time-dependent operators) and §6.9 (solutions for diffusion operators have continuous paths); S10.2
-  consumes them. [DifferentialGeometry](../DifferentialGeometry/README.md)
+  and generator-identification theorems. [DifferentialGeometry](../DifferentialGeometry/README.md)
   supplies the smooth-map differential and coordinate-change interfaces consumed by S5.1 and
   the geometric S10 applications; SC owns the stochastic chain-rule and localization adapters.
   [OptimalTransport §13C](../OptimalTransport/README.md) item 12 constructs its own
@@ -3873,6 +3869,9 @@ Mathlib supplies them.
   discussion, consult the [Brownian project channel](https://leanprover.zulipchat.com/#narrow/channel/509433-Brownian-motion).
 
 ## References
+
+- S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley, 1986:
+  Corollary 5.3.4, p. 295 (weak SDE laws and the martingale problem), for §10.2.
 
 - Steven P. Lalley, [*Introduction to Brownian Motion*](https://galton.uchicago.edu/~lalley/Courses/383/BrownianMotion.pdf),
   Theorem 1 (existence), Theorem 5, p.13 (strong Markov), equation (32), p.16

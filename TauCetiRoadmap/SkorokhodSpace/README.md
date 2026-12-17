@@ -695,9 +695,9 @@ of 2.5 from them, through EK, Lemma 8.4 (p. 135), Remark 8.5 (p. 136) and Propos
 
 ### 2.8 Kurtz's criterion
 
-Write `q = min(ρ, 1)`. Prove `Cadlag.isTightMeasureSet_of_kurtz`: let `X_n` be random paths of
-`D([0,∞);E)`, `E` complete separable, adapted to filtrations `F_n`, such that the laws of
-`X_n(t)` are tight for every `t` of a dense set. Suppose that for every `T > 0` there are
+Write `q = min(ρ, 1)` (`Cadlag.truncDist`). Prove `Cadlag.isTightMeasureSet_of_kurtz`: let `X_n` be
+random paths of `D([0,∞);E)`, `E` complete separable, adapted to filtrations `F_n`, such that the
+laws of `X_n(t)` are tight for every `t` of a dense set. Suppose that for every `T > 0` there are
 `β > 0` and nonnegative random variables `γ_n(δ)`, `0 < δ < 1`, with
 
 `E[q^β(X_n(t + u), X_n(t)) q^β(X_n(t), X_n(t − v)) | F_n(t)] ≤ E[γ_n(δ) | F_n(t)]`
@@ -712,11 +712,11 @@ Remark 8.7(a), p. 138): if `E[q^β(X_n(t + u), X_n(t)) | F_n(t)] ≤ E[γ_n(δ) 
 same ranges, the condition on `X_n(δ)` follows and need not be assumed. For sequences the
 suprema over `n` may be replaced by `limsup_n` (EK, Remark 8.7(b)).
 
-Route: EK's proof of (b) ⇒ (c) ⇒ (a) (pp. 138–139). For (b) ⇒ (c), the time `t` in the
-hypothesis may be replaced by a discrete stopping time bounded by `T` (EK, Problem 2.25, by
-decomposing over its values), and the right side by its conditional expectation given the
-`F_{τ}`; condition (c) is the quantity of EK's (8.31), whose limit (8.32) is the input of 2.7's
-route through EK, Lemma 8.4, Remark 8.5 and Proposition 8.3, which concludes.
+Route: EK's proof of (b) ⇒ (c) ⇒ (a) (pp. 138–139). For (b) ⇒ (c), the time `t` in the hypothesis
+may be replaced by a discrete stopping time bounded by `T` (EK, Problem 25 of Chapter 2, by
+decomposing over its values), and the right side by its conditional expectation given the `F_{τ}`;
+condition (c) is the quantity of EK's (8.31), whose limit (8.32) is the input of 2.7's route
+through EK, Lemma 8.4, Remark 8.5 and Proposition 8.3, which concludes.
 
 *Needs:* 2.5, 2.7; Mathlib `MeasureTheory.condExp`, `MeasureTheory.Filtration`,
 `MeasureTheory.Adapted`.
@@ -735,8 +735,9 @@ route through EK, Lemma 8.4, Remark 8.5 and Proposition 8.3, which concludes.
 
 ### 2.9 Test functions and the one-point compactification
 
-Prove `Cadlag.continuous_map`: for a continuous `f : E → F` between metric spaces,
-`x ↦ f ∘ x` is continuous from `D([0,∞);E)` to `D([0,∞);F)` (EK, Problem 3.13, used in the proof
+Prove that for a continuous `f : E → F` between metric spaces,
+`x ↦ f ∘ x` (`Cadlag.map`) is continuous from `D([0,∞);E)` to `D([0,∞);F)` (EK, Problem 13 of
+Chapter 3, p. 151, used in the proof
 of Theorem 9.1, p. 142). Prove `Cadlag.isTightMeasureSet_iff_map` (EK, Theorem 9.1, p. 142):
 for complete separable `E`, random paths `X_α` satisfying the compact containment condition
 (for every `η > 0` and `T > 0` a compact `Γ ⊆ E` with `P(X_α(t) ∈ Γ for 0 ≤ t ≤ T) ≥ 1 − η` for
@@ -745,25 +746,26 @@ sets, the laws of the `X_α` are tight iff the laws of `f ∘ X_α` on `D([0,∞
 every `f ∈ H`.
 
 Let `E` be locally compact and separable and `E^Δ` its one-point compactification (Mathlib's
-`OnePoint E`, metrizable since `E` is second countable). Prove `Cadlag.isEmbedding_mapOnePoint`:
+`OnePoint E`, metrizable since `E` is second countable). Prove that
 the inclusion of `D([0,∞);E)` in `D([0,∞);E^Δ)` is a topological embedding with Borel image.
-Prove `Cadlag.isTightMeasureSet_onePoint_of_comp` (EK, Corollary 9.3, p. 144): if the laws of
+Prove (EK, Corollary 9.3, p. 144): if the laws of
 `f ∘ X_n` are tight for every `f ∈ C₀(E)`, then the laws of `X_n`, as paths of
 `D([0,∞);E^Δ)`, are tight; if moreover the finite-dimensional laws of `X_n` at the times of a
 dense set converge to those of a process `X` with paths in `D([0,∞);E)`, then `X_n → X` in law in
 `D([0,∞);E)`.
 
-Route: EK's proofs. Theorem 9.1: necessity by `Cadlag.continuous_map` and 2.1; sufficiency by 2.8
-with EK's `γ_α(δ)` of (9.3), built from a finite `ε`-net `z_1, …, z_N` of `Γ`, the functions
-`q(·, z_i)` (which are in the closure of `H`, so that 2.5 applied to `q(·, z_i) ∘ X_α` controls
-`w'`) and the compact containment event, with (9.4) for the condition at `0`. Corollary 9.3: for
-`f ∈ C(E^Δ)`, `f − f(Δ)` restricted to `E` is in `C₀(E)`; compact containment is automatic in the
-compact `E^Δ`; Theorem 9.1 in `E^Δ`, then 2.6 in `E^Δ` and the embedding (EK, Corollary 3.2,
+Route: EK's proofs. Theorem 9.1: necessity by the continuity of `x ↦ f ∘ x` and 2.1; sufficiency by
+2.8 with EK's `γ_α(δ)` of (9.3), built from a finite `ε`-net `z_1, …, z_N` of `Γ`, the functions
+`q(·, z_i)` (which are uniform limits on `Γ` of elements of `H`, so that, off the compact
+containment event of probability at most `η`, 2.5 applied to `h ∘ X_α` for such approximations `h`
+controls `w'`) and the compact containment event, with (9.4) for the condition at `0`. Corollary
+9.3: for `f ∈ C(E^Δ)`, `f − f(Δ)` restricted to `E` is in `C₀(E)`; compact containment is automatic
+in the compact `E^Δ`; Theorem 9.1 in `E^Δ`, then 2.6 in `E^Δ` and the embedding (EK, Corollary 3.2,
 p. 108, which transfers weak convergence to a subspace carrying all the laws). The embedding: for
 `x ∈ D([0,∞);E)` the closure of `x([0,T])` is a compact subset of `E`, near which the metrics of
 `E` and of `E^Δ` are uniformly equivalent, so 1.2's convergence criterion transfers in both
 directions for sequences converging to such an `x`. The image is Borel: `E` has a compatible
-complete metric, for which `D([0,∞);E)` is the same space by `Cadlag.continuous_map` in both
+complete metric, for which `D([0,∞);E)` is the same space by the continuity of `x ↦ f ∘ x` in both
 directions, and is Polish; a continuous injective image of a Polish space is Borel (Lusin–Souslin,
 Mathlib's `MeasurableSet.image_of_continuousOn_injOn`).
 
@@ -783,18 +785,18 @@ Mathlib's `MeasurableSet.image_of_continuousOn_injOn`).
 For random paths `X_α` of `D([0,∞);E)`, `E` any metric space, on `(Ω_α, F^α, P_α)` and adapted to
 filtrations `F^α_t`, let `L_α` be the space of real `F^α`-progressive processes with
 `sup_t E|Y(t)| < ∞`, and `Â_α` the set of pairs `(Y, Z)` of `L_α` with `Y(t) − ∫_0^t Z(s) ds` an
-`F^α`-martingale (EK, (9.16), p. 145). Let `C_a` be a subalgebra of `E →ᵇ ℝ` and `D` the set of
-`f ∈ E →ᵇ ℝ` such that for every `ε > 0` and `T > 0` there are `(Y_α, Z_α) ∈ Â_α` with
-`sup_α E[sup_{t ∈ [0,T] ∩ ℚ} |Y_α(t) − f(X_α(t))|] < ε` and `sup_α E[‖Z_α‖_{p,T}] < ∞` for some
-`p ∈ (1, ∞]`, where `‖h‖_{p,T}` is the `L^p` norm of `h` on `[0, T]`. Prove
-`Cadlag.isTightMeasureSet_map_of_isMartingaleApproximable` (EK, Theorem 9.4, p. 145): if `C_a` is
-contained in the uniform closure of `D`, then the laws of `f ∘ X_α` are tight for every `f ∈ C_a`,
-and more generally the laws of `(f_1, …, f_k) ∘ X_α` on `D([0,∞);ℝ^k)` for `f_1, f_2, … ∈ C_a` and
-`1 ≤ k ≤ ∞`, with `ℝ^∞ = ℕ → ℝ` and its product metric. For sequences the suprema over `α` may be
-replaced by `limsup_n` (EK, Remark 9.5(b)). One may assume `1 ∈ C_a`, as Mathlib's `Subalgebra`
-does: constants are in `D`, with `Y` constant and `Z = 0`, so adjoining them to a nonunital algebra
-such as `C₀(E)` changes nothing. A family of laws on a Polish space is tight iff every sequence in
-it is, so criteria stated for sequences apply to families.
+`F^α`-martingale (EK, (9.16), p. 145). Let `C_a` be a subalgebra of `E →ᵇ ℝ` and `D`
+(`Cadlag.IsMartingaleApproximable`) the set of `f ∈ E →ᵇ ℝ` such that for every `ε > 0` and `T > 0`
+there are `(Y_α, Z_α) ∈ Â_α` with `sup_α E[sup_{t ∈ [0,T] ∩ ℚ} |Y_α(t) − f(X_α(t))|] < ε` and
+`sup_α E[‖Z_α‖_{p,T}] < ∞` for some `p ∈ (1, ∞]`, where `‖h‖_{p,T}` is the `L^p` norm of `h` on
+`[0, T]`. Prove `Cadlag.isTightMeasureSet_map_of_isMartingaleApproximable` (EK, Theorem 9.4, p.
+145): if `C_a` is contained in the uniform closure of `D`, then the laws of `f ∘ X_α` are tight for
+every `f ∈ C_a`, and more generally the laws of `(f_1, …, f_k) ∘ X_α` on `D([0,∞);ℝ^k)` for
+`f_1, f_2, … ∈ C_a` and `1 ≤ k ≤ ∞`, with `ℝ^∞ = ℕ → ℝ` and its product metric. For sequences the
+suprema over `α` may be replaced by `limsup_n` (EK, Remark 9.5(b)). One may assume `1 ∈ C_a`, as
+Mathlib's `Subalgebra` does: constants are in `D`, with `Y` constant and `Z = 0`, so adjoining them
+to a nonunital algebra such as `C₀(E)` changes nothing. A family of laws on a Polish space is tight
+iff every sequence in it is, so criteria stated for sequences apply to families.
 
 Route: EK's proof (pp. 146–147): `D` is closed, so `C_a ⊆ D`; for `f ∈ C_a`, `f²` is in `C_a` and
 the expansion (9.25) of `E[(f(X(t + u)) − f(X(t)))² | F_t]`, with Hölder's inequality
@@ -803,7 +805,7 @@ first at rational times; for real `t` and `t + u`, test against a bounded `H ≥
 `F_t`, approach both times from the right by rationals at distance at most `δ`, and use dominated
 convergence for `f(X)`, so that no continuity of `Y`, `Z` or the filtration is needed; for `k < ∞`
 sum the `γ^j_α(δ)`; for `k = ∞`, tightness in the countable product follows from tightness of each
-finite projection (EK, Problem 3.23).
+finite projection (EK, Problem 23 of Chapter 3, p. 153).
 
 *Needs:* 2.8; Mathlib `MeasureTheory.Martingale`, `MeasureTheory.IsProgressive`,
 `MeasureTheory.eLpNorm`.
@@ -1016,16 +1018,17 @@ rotated partial sums.
 
 ### 3.5 Continuous limits
 
-For `x ∈ D([0,∞);E)` let `J(x, u) = sup_{0 ≤ t ≤ u} ρ(x(t), x(t−))` and
-`J(x) = ∫_0^∞ e^{−u} (J(x, u) ∧ 1) du` (EK, (10.1)–(10.2), p. 147); `J(x) = 0` iff `x` is
-continuous. Let `d_U(x, y) = ∫_0^∞ e^{−u} sup_{0 ≤ t ≤ u} (ρ(x(t), y(t)) ∧ 1) du` be the metric of
-uniform convergence on compact sets (EK, (10.5), p. 148). Prove `Cadlag.continuous_jumpFunctional`:
-`J` is continuous on `D([0,∞);E)`. Prove `Cadlag.limsup_dist_le_jump` (EK, Lemma 10.1, p. 148):
-if `x_n → x` in `D`, then `limsup_n sup_{t ≤ u} ρ(x_n(t), x(t)) ≤ J(x, u)` for every `u`. Prove
-`Cadlag.tendstoInDistribution_of_continuous_limit` (EK, Theorem 10.2, p. 148): if `X_n → X` in law
-in `D([0,∞);E)`, then (a) `X` has almost surely continuous paths iff `J(X_n) → 0` in law, and
-(b) if `X` has almost surely continuous paths, then `f(X_n) → f(X)` in law for every Borel
-(for the J1 topology) `f : D([0,∞);E) → ℝ` that is continuous for `d_U`.
+Here `E` is any metric space. For `x ∈ D([0,∞);E)` let `J(x, u) = sup_{0 ≤ t ≤ u} ρ(x(t), x(t−))`
+and `J(x) = ∫_0^∞ e^{−u} (J(x, u) ∧ 1) du` (`Cadlag.jumpFunctional`) (EK, (10.1)–(10.2), p. 147);
+`J(x) = 0` iff `x` is continuous. Let `d_U(x, y) = ∫_0^∞ e^{−u} sup_{0 ≤ t ≤ u} (ρ(x(t), y(t)) ∧ 1)
+du` be the metric of uniform convergence on compact sets (EK, (10.5), p. 148). Prove
+`Cadlag.continuous_jumpFunctional`: `J` is continuous on `D([0,∞);E)`. Prove (EK, Lemma 10.1, p.
+148): if `x_n → x` in `D`, then `limsup_n sup_{t ≤ u} ρ(x_n(t), x(t)) ≤ J(x, u)` for every `u`.
+Prove (EK, Theorem 10.2, p. 148), part (a) as
+`Cadlag.ae_continuous_iff_tendstoInDistribution_jumpFunctional`: if `X_n → X` in law in
+`D([0,∞);E)`, then (a) `X` has almost surely continuous paths iff `J(X_n) → 0` in law, and (b) if
+`X` has almost surely continuous paths, then `f(X_n) → f(X)` in law for every Borel (for the J1
+topology) `f : D([0,∞);E) → ℝ` that is continuous for `d_U`.
 
 Route: EK's proofs. Continuity of `J`: `x ↦ J(x, u)` is continuous at every `x` continuous at `u`,
 by the argument of 3.1 with `ρ` in place of the absolute value; a path has countably many jump
@@ -1450,6 +1453,9 @@ theorem (S57, §5, p. 169).
   `MeasureTheory.isTightMeasureSet_of_isCompact_closure` (complete second-countable pseudo-metric space: the
   converse). `Mathlib/MeasureTheory/Measure/Tight.lean`: `MeasureTheory.IsTightMeasureSet`,
   `MeasureTheory.isTightMeasureSet_iff_exists_isCompact_measure_compl_le`.
+- For 2.8–2.10: `MeasureTheory.condExp`, `OnePoint`, `ZeroAtInftyContinuousMap`,
+  `BoundedContinuousFunction`, `Topology.IsEmbedding`, `MeasurableSet.image_of_continuousOn_injOn`,
+  `MeasureTheory.Martingale`, `MeasureTheory.IsProgressive`, `MeasureTheory.eLpNorm`.
 - `Mathlib/MeasureTheory/Measure/Portmanteau.lean`:
   `MeasureTheory.ProbabilityMeasure.limsup_measure_closed_le_of_tendsto`,
   `MeasureTheory.tendsto_of_forall_isClosed_limsup_le` and its measure-valued form
@@ -1686,7 +1692,10 @@ finite-dimensional laws only at times from a dense set.
   numbers are the monograph's, and the page cited (p. 46, Theorem 2.1.1 and its proof) is that of
   the revised version, whose pagination may differ from the printed volume.
 - S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley Series
-  in Probability and Mathematical Statistics, Wiley, 1986 edition. Chapter 3, "Convergence
-  of probability measures", §§5–8, pp. 116–139, and the notes, p. 154, read.
+  in Probability and Mathematical Statistics, Wiley, 1986 edition. Chapter 3, "Convergence of
+  probability measures", §§5–8, pp. 116–139, and the notes, p. 154, read; for 2.8–2.10 and 3.5 also
+  Chapter 3, Corollary 3.2, p. 108, §9 (Theorems 9.1 and 9.4, Corollary 9.3, Remark 9.5, pp.
+  142–147), §10 (Lemma 10.1, Theorem 10.2, pp. 147–148), Problems 13 and 23, pp. 151 and 153, and
+  Chapter 2, Problem 25.
 - O. Kallenberg, *Foundations of Modern Probability*, third edition, Probability Theory and Stochastic
   Modelling 99, Springer, 2021; Lemma 7.3, p. 149, and the definition of i.i.d. arrays, p. 148.

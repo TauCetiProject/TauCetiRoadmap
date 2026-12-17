@@ -5,10 +5,10 @@ semigroup `T(t)f(x) = E_x[f(X_t)]`, by the generator `A` of that semigroup, or b
 problem: `f(X_t) − ∫_0^t g(X_s) ds` is a martingale for every pair `(f, g)` of `A`. This roadmap
 builds the theory that connects the three descriptions, with conditions under which each determines
 the law of the process, for processes with càdlàg paths in the Skorokhod space `D([0,∞);E)` with
-its J1 topology, following Ethier and Kurtz. The paths take values in a Polish space and need not
-be continuous: they may have jumps. The scope therefore goes beyond diffusion processes, and
-includes jump diffusions, in particular Lévy processes, as well as **piecewise-deterministic Markov
-processes** (PDMPs).
+its J1 topology, with Ethier and Kurtz as the main source. The paths take values in a Polish space
+and need not be continuous: they may have jumps. The scope therefore goes beyond diffusion
+processes, and includes jump diffusions, in particular Lévy processes, as well as
+**piecewise-deterministic Markov processes** (PDMPs).
 
 **Kolmogorov equations and non-local operators.** For a Feller semigroup `T` with generator `A`, the
 **backward Kolmogorov equation** `∂ₜu = Au` governs observables `u(t, ·) = T(t)f` for `f ∈ D(A)`.
@@ -46,7 +46,7 @@ Headline theorems:
 - **Jump processes and jump diffusions.** Jump processes with bounded and unbounded rates,
   explosion and the minimal process; Lévy-type generators, Courrège's theorem, Feller semigroups
   of Lévy generators, and well-posedness of martingale problems for jump diffusions.
-- **Piecewise-deterministic Markov processes.** Following Davis: the process that follows a flow
+- **Piecewise-deterministic Markov processes** (Davis). The process that follows a flow
   between random jumps, with jumps at a state-dependent rate and forced jumps at the active
   boundary; its strong Markov property, its extended generator with the boundary condition, the
   differential formula, expectations as solutions of the Poisson equation, the Feller property in
@@ -61,8 +61,8 @@ Headline theorems:
 The roadmap builds mainly on four others. SkorokhodSpace supplies the path space `D([0,∞);E)`, its
 Polish J1 topology, relative compactness, tightness and the criterion of Aldous; Tau Ceti's
 one-parameter semigroups supply Hille–Yosida, Lumer–Phillips and Trotter–Kato on a Banach space;
-StochasticCalculus supplies continuous-time martingales and optional sampling, and in return
-states its diffusion martingale problem (§10.2) as an instance of the one defined here;
+StochasticCalculus supplies continuous-time martingales and optional sampling, and states the
+diffusion martingale problem (§10.2), which §6.9 identifies with the one defined here;
 LevyProcesses supplies the Lévy processes whose semigroups are the model Feller semigroups of
 Layer 7. ContinuousTimeMarkovChains and RandomTelegraphProcess are the finite-state models; the
 first is the case of a finite `E` of Layer 5 and the second the simplest PDMP of Layer 11.
@@ -173,6 +173,8 @@ operator. Prove:
 Route: EK's proofs; the single-valued generation step is Tau Ceti's Lumer–Phillips theorem
 `exists_contractionSemigroup_generator_eq_iff` applied on the closed subspace `cl D(A)`.
 
+In `Suggested.lean`: `IsDissipativeRel`.
+
 *Needs:* Tau Ceti `TauCeti.Semigroups.ContractionSemigroup`, `IsDissipative`, `IsMDissipative`,
 `exists_contractionSemigroup_generator_eq_iff`; Mathlib `LinearPMap`, `Submodule.prod`.
 
@@ -264,6 +266,9 @@ to the sign of `f` at a point where `|f|` is maximal); §1.1 gives generation; p
 `(λ − A)⁻¹` from the positive maximum principle (EK, (2.17), p. 166) and the exponential formula
 (Tau Ceti's Yosida approximation).
 
+In `Suggested.lean`: `PositiveMaximumPrinciple`, `IsPositiveSemigroup`, `IsFellerSemigroup`,
+`exists_positiveSemigroup_of_positiveMaximumPrinciple`.
+
 *Needs:* §§1.1, 1.3; Mathlib `ZeroAtInftyContinuousMap`, `OnePoint`, `BoundedContinuousFunction`.
 
 **Checks.**
@@ -340,6 +345,8 @@ property of the induced operators on `B(E)` and that they form a measurable cont
 
 Route: Mathlib's `Kernel.comp`, `Kernel.id`, `Kernel.measurable_coe`. Proved here.
 
+In `Suggested.lean`: `SubMarkovSemigroup`, `SubMarkovSemigroup.IsConservative`.
+
 *Needs:* §1.3; Mathlib `ProbabilityTheory.Kernel`, `Kernel.comp`, `IsMarkovKernel`.
 
 **Checks.**
@@ -392,9 +399,9 @@ Route: EK's proof, (1.31): Markov property and Fubini. Proved here.
 Let `E` be locally compact and separable. Prove that a positive contraction `T` of `C₀(E)` is
 `T f(x) = ∫ f dκ(x)` for a unique sub-Markov kernel `κ` (Riesz–Markov), and that a strongly
 continuous positive contraction semigroup on `C₀(E)` is given by a unique transition semigroup of
-sub-Markov kernels (`IsPositiveSemigroup.kernel`). The resolvent of such a semigroup is given by
-the kernels `∫_0^∞ e^{−λt} P_t dt`. Prove that the generator is conservative iff `(P_t)` is a
-Markov semigroup, that is `P_t(x, E) = 1` for all `t` and `x` (EK, p. 166 and Corollary 4.2.8,
+sub-Markov kernels, to be named `IsPositiveSemigroup.kernel`. The resolvent of such a semigroup is
+given by the kernels `∫_0^∞ e^{−λt} P_t dt`. Prove that the generator is conservative iff `(P_t)`
+is a Markov semigroup, that is `P_t(x, E) = 1` for all `t` and `x` (EK, p. 166 and Corollary 4.2.8,
 p. 170).
 
 Route: Mathlib's Riesz–Markov–Kakutani theorem (`RealRMK.rieszMeasure`) applied to the restriction
@@ -426,6 +433,8 @@ Let `μ : Kernel E E` be Markov and `λ ∈ B(E)` nonnegative. Define the bounde
 `T(t) = Σ_k e^{−λ̄t} (λ̄t)^k / k! P^k` (EK, (2.5)–(2.8), p. 163).
 
 Route: proved here; `exp` is Mathlib's `NormedSpace.exp` on bounded operators.
+
+In `Suggested.lean`: `jumpGenerator`.
 
 *Needs:* §§1.3, 2.1; Mathlib `NormedSpace.exp`.
 
@@ -517,6 +526,8 @@ approximating process. Existence: the Yosida approximations
 `(I − n⁻¹A)⁻¹ f(x) = ∫ f dμ_n(x)` for a Markov kernel `μ_n` (§2.4 and conservativeness, EK,
 (2.29)–(2.31)); their semigroups converge to `T` (Tau Ceti's Yosida approximation); apply the
 convergence theorem to the jump processes of §3.2.
+
+In `Suggested.lean`: `eval`, `coordFiltration`, `IsMarkovFamily`, `exists_fellerProcess`.
 
 *Needs:* §§1.4, 1.5, 2.3, 2.4, 3.2, 4.1; SkorokhodSpace §§2.6, 2.9, 2.10; Tau Ceti
 `TauCeti.Semigroups.ContractionSemigroup`.
@@ -731,6 +742,8 @@ exist from every point, `A` is dissipative.
 
 Route: EK's proofs.
 
+In `Suggested.lean`: `dynkinProcess`, `IsMartingaleSolution`, `WellPosed`.
+
 *Needs:* §2.3; SkorokhodSpace §1.4; Mathlib `MeasureTheory.Martingale`.
 
 **Checks.**
@@ -794,6 +807,8 @@ densities `1_F` and `E[1_F | X(τ)]`, normalized, so its one-dimensional laws ag
 item `Cadlag E` is Polish (SkorokhodSpace §1.2). Countable reduction: for each ball `B_k`, the
 functions of `C_c^∞` supported in `B_k` form a separable space for the `C²` norm, and `L` is
 continuous from it to `B(ℝ^d)`; take the union of countable dense subsets over `k`.
+
+In `Suggested.lean`: `wellPosed_of_oneDimensional`.
 
 *Needs:* §§1.1, 4.2, 6.1–6.2; SkorokhodSpace §§1.2, 1.4; StochasticCalculus §2.3; Mathlib
 `MeasureTheory.condExp`.
@@ -865,6 +880,8 @@ fibres, and `P(E)` is compact metrizable. The
 bounded jump generators `A_n f = n(∫ f dμ_n − f)` (§3.1) converge to `A` on `D(A)`; their jump
 processes (§3.2) solve the approximating problems; Lemma 4.5.1 and Remark 4.5.2 pass to the limit,
 with relative compactness from SkorokhodSpace §§2.9–2.10.
+
+In `Suggested.lean`: `exists_isMartingaleSolution`.
 
 *Needs:* §§6.1–6.2, 1.4, 3.1–3.2; SkorokhodSpace §§2.6, 2.9, 2.10; Tau Ceti
 `IsClosed.exists_measurable_forall_mem`.
@@ -948,6 +965,8 @@ the generator of `T`, since `B` is bounded from `C₀(E)` to `B(E)`. Applying it
 total variation norm of `m_t − m'_t`, and `u(t) ≤ 2‖λ‖ ∫_0^t u(s) ds`, so `u = 0` by Gronwall. §6.3
 concludes; `B(E)`-valued `B` is allowed, so `λ` and `μ` need not be continuous.
 
+In `Suggested.lean`: `wellPosed_add_jumpGenerator`.
+
 *Needs:* §§1.3, 3.2, 4.2, 6.1, 6.3; SkorokhodSpace §1.5.
 
 **Checks.**
@@ -1009,8 +1028,8 @@ Let `L f = ½ Σ a_ij ∂_i∂_j f + Σ b_i ∂_i f` on `C_c^∞(ℝ^d)`, with `
 - every solution of the martingale problem for `L` with paths in `D([0,∞);ℝ^d)` has continuous
   paths almost surely. Consequently the laws on `D([0,∞);ℝ^d)` of solutions are the images under
   `Cadlag.ofContinuous` of the solutions on `C([0,∞);ℝ^d)`, and the problem is well posed in `D`
-  iff it is well posed on continuous paths; this is the form in which StochasticCalculus §10.2
-  states its martingale problem;
+  iff it is well posed on continuous paths. This identifies the martingale problem of
+  StochasticCalculus §10.2, stated on continuous paths, with the one of §6.1;
 - separately (EK, Proposition 5.3.5, p. 295), under the growth condition
   `|a(t, x)| ≤ K(1 + |x|²)`, `x · b(t, x) ≤ K(1 + |x|²)` (EK, (3.20)), every measurable solution,
   with no assumption on its paths, has a modification with continuous paths.
@@ -1076,6 +1095,8 @@ bounded and tend to `0` pointwise, the large jumps by dominated convergence. Cou
 as in §6.3, since `‖Lf‖_∞ ≤ C_k ‖f‖_{C²}` for `f` supported in the ball `B_k`; where `f` and `∇f`
 vanish, the small jumps contribute at most `½ ‖∇²f‖_∞ n(x)`.
 
+In `Suggested.lean`: `levyTypeOperator`.
+
 *Needs:* §§1.4, 6.3; LevyProcesses §5.2 (`levyGenerator`).
 
 **Checks.**
@@ -1110,6 +1131,8 @@ bounds the mass. The remainder is supported at `x`, of order two, hence a differ
 with a nonnegative second-order part. Measurability in `x`: `ν(x, ·)` is determined by the Borel
 functions `x ↦ Lf(x)` for a countable family of tests `f`, used at the points `x` outside their
 supports, and `a`, `b`, `c` are then read on coordinate functions times cutoffs.
+
+In `Suggested.lean`: `courrege`.
 
 *Needs:* §7.1; Mathlib `RealRMK.rieszMeasure`.
 
@@ -1219,7 +1242,7 @@ change (for `d = 0` there is nothing to prove). Let `X` be a solution with paths
 3. The counter problem is well posed (§6.7; `C_c^∞` is separating; the pair `(1, 0)` is adjoined,
    and step 2 holds for it), so the law of `(X, N)`, hence of `X`, is determined by that of `X_0`.
 
-*Needs:* §§6.3, 6.7, 6.9, 7.1; StochasticCalculus §10.2.
+*Needs:* §§6.3, 6.7, 6.9, 7.1.
 
 **Checks.**
 
@@ -1359,7 +1382,7 @@ StochasticCalculus §§1.2, 2.2, 2.3; PDE §§1.4, 2.3; Tau Ceti `TauCeti.eLpNor
 ### Dependencies
 
 Layers 1, 3, 6; §§2.4, 4.2; SkorokhodSpace §§2.9, 2.10; LevyProcesses §§1.4, 5.2;
-StochasticCalculus §§1.2, 2.2, 2.3, 10.2; PDE §§1.4, 2.3.
+StochasticCalculus §§1.2, 2.2, 2.3; PDE §§1.4, 2.3.
 
 ## Layer 8: convergence
 
@@ -1584,7 +1607,7 @@ central limit theorem (EK, Theorem 7.1.4), an estimate to prove here for stopped
 local martingales, since SkorokhodSpace §4.6 is scalar and in discrete time; identification of the
 limits by the martingale problem, and §6.6 to remove the stopping.
 
-*Needs:* §§6.6, 6.9, 8.4; StochasticCalculus §10.2; SkorokhodSpace §§2.10, 3.5.
+*Needs:* §§6.6, 6.9, 8.4; SkorokhodSpace §§2.10, 3.5.
 
 **Checks.**
 
@@ -1672,7 +1695,7 @@ subsequences on which `X_n(0) → x_0` almost surely.
 
 ### Dependencies
 
-Layers 3, 5, 6, 8; StochasticCalculus §§2.2, 2.3, 10.2; SkorokhodSpace §§2.1, 2.10, 3.3, 3.5, 4.2.
+Layers 3, 5, 6, 8; StochasticCalculus §§2.2, 2.3; SkorokhodSpace §§2.1, 2.10, 3.3, 3.5, 4.2.
 
 ## Layer 11: piecewise-deterministic Markov processes
 
@@ -1700,6 +1723,8 @@ condition could fail). Define the survivor function
 taken in `[0, ∞]` (Mathlib's `lintegral`) and `exp(−∞) = 0`, and the **active boundary** `Γ ⊆ Γ*`
 (Davis, p. 61): the points `z ∈ Γ*` with `F(t−, φ(−t, z)) > 0` for some `t > 0`, that is, those
 reached with positive probability before a spontaneous jump. `Q` matters on `E ∪ Γ` only. The
+structure `PDMPData` of `Suggested.lean` is the special case of one component `E = ℝ^d` with no
+boundary, a globally Lipschitz field and a bounded rate, used in §11.7. The
 *standard conditions* (Davis, (24.8), p. 62) add `E_x N_t < ∞` for the number `N_t` of jumps up to
 `t` (Davis, (24.4), p. 60). Prove the sufficient condition (Davis, (24.6), p. 60): `λ` bounded and
 either `t* ≡ ∞`, or `Q(A_ε; x) = 1` on `Γ*` with `A_ε = {t* ≥ ε}` for some `ε > 0`.
@@ -1921,6 +1946,8 @@ invariant under `Φ_t` (preimages of compact sets under `φ_t` are compact, sinc
 `C₀(E)`), hence a core (§1.2). Mollification of such an `f` converges to it in the graph norm:
 `𝔛(f ∗ ρ_ε) − (𝔛f) ∗ ρ_ε → 0` uniformly, since the field and `f` are Lipschitz near the support of
 `f`.
+
+In `Suggested.lean`: `PDMPData.generator`, `PDMPData.exists_isMartingaleSolution`.
 
 *Needs:* §§1.2, 1.6, 4.2, 6.3, 6.7, 11.5.
 
@@ -2223,11 +2250,12 @@ Let `P` be a Markov kernel on a measurable space `E`. Prove:
 - **Doeblin**: if `P(x, ·) ≥ α ν` for every `x`, with `α ∈ (0, 1]` and `ν` a probability, then `P`
   has exactly one invariant probability `π`, and `sup_A |μPⁿ(A) − π(A)| ≤ (1 − α)ⁿ` for every
   probability `μ`;
-- **Harris** ([HM]): let `V : E → [0,∞)` be measurable with `PV ≤ ρV + C`, `ρ ∈ [0, 1)`, `C ≥ 0`,
-  and `P(x, ·) ≥ α ν` for every `x` with `V(x) ≤ R`, for some `α ∈ (0, 1]`, a probability `ν` and
-  some `R > 2C/(1 − ρ)`. Then `P` has exactly one invariant probability `π`, `∫ V dπ < ∞`, and
-  there are `c < ∞` and `r ∈ [0, 1)` depending only on `ρ, C, α, R` with
-  `|Pⁿf(x) − ∫ f dπ| ≤ c rⁿ (1 + V(x))` for all measurable `|f| ≤ 1 + V`.
+- **Harris** ([HM], Theorem 1.2 under Assumptions 1–2, with Theorem 1.3 for the constants): let
+  `V : E → [0,∞)` be measurable with `PV ≤ ρV + C`, `ρ ∈ [0, 1)`, `C ≥ 0`, and `P(x, ·) ≥ α ν` for
+  every `x` with `V(x) ≤ R`, for some `α ∈ (0, 1]`, a probability `ν` and some `R > 2C/(1 − ρ)`.
+  Then `P` has exactly one invariant probability `π`, `∫ V dπ < ∞`, and there are `c < ∞` and
+  `r ∈ [0, 1)` depending only on `ρ, C, α, R` with `|Pⁿf(x) − ∫ f dπ| ≤ c rⁿ (1 + V(x))` for all
+  measurable `|f| ≤ 1 + V`.
 
 For a Markov semigroup `(P_t)` on `E`, prove:
 
@@ -2240,11 +2268,19 @@ For a Markov semigroup `(P_t)` on `E`, prove:
   `P_h(x, ·) ≥ α ν` on `{V ≤ R}` for some `R > 2C/ε`; this bound does not depend on `h`, so `R` may
   be fixed before `h` is chosen.
 
+FiniteGibbsPointProcesses §§7.2–7.3 proves the convergence bounds of these two theorems for a
+Markov kernel with a given invariant law, on an absorbing set of full measure, under a multistep
+minorization on every level set of `V`. Here the existence and uniqueness of `π` are conclusions,
+the minorization is one-step on one sublevel set, the constants depend only on `ρ, C, α, R`, and
+the continuous-time and drift statements are added; the weighted contraction is the same.
+
 Route: Hairer–Mattingly: `P` contracts the weighted total variation distance with weight `1 + βV`
 for a suitable `β > 0`; completeness gives `π`. Continuous time: `πP_s` is invariant for `P_h`, so
 it is `π`. Drift: `e^{εt}V(X_t)` is a local supermartingale up to the drift `C e^{εt}`; localize
 and use Fatou. Cipollina's library `or4nge19/MCMC` proves Doeblin's and Harris's theorems for
 kernels in Lean (see Prior formalization).
+
+In `Suggested.lean`: `existsUnique_invariant_of_drift_of_minorization`.
 
 *Needs:* §§2.1, 11.5; StochasticCalculus §2.4; Mathlib `ProbabilityTheory.Kernel.Invariant`,
 `MeasureTheory.tvDist`.
@@ -2481,9 +2517,6 @@ in the duration `(T − s_x)/n`, gives `P_T(x, ·) ≥ c c'ⁿ ν` for all `x �
 
 ## Downstream consumers
 
-- StochasticCalculus §10.2 states its diffusion martingale problem as `IsMartingaleSolution` of
-  §6.1 read on continuous paths (§6.9), and draws the Markov and strong Markov properties,
-  measurability of `x ↦ P_x`, localization and the space–time reduction from §§6.3, 6.6 and 6.8.
 - ContinuousTimeMarkovChains gains the path law of its chains (§§3.2, 5.3).
 - LevyProcesses gains the Feller semigroups of Lévy processes (§7.3).
 - RandomTelegraphProcess is the model PDMP (§§11.1–11.8).
@@ -2501,8 +2534,10 @@ spaces, Feller semigroups and Feller processes on `D`, the general martingale pr
 processes with bounded and unbounded rates on general state spaces, Lévy-type generators and
 Courrège's theorem, convergence of Markov processes through generators, semigroups and martingale
 problems, stationary laws of martingale problems, diffusion approximations and density-dependent
-population processes, piecewise-deterministic Markov processes, and Doeblin's and Harris's theorems
-for Markov kernels on general state spaces with their use for these processes (§12.1 and Layer 12).
+population processes, piecewise-deterministic Markov processes, and, beyond the bounds for a
+given invariant law of FiniteGibbsPointProcesses §§7.2–7.3, Doeblin's and Harris's theorems with
+existence and uniqueness of the invariant law and constants depending only on the drift and the
+minorization, their continuous-time forms, and their use for these processes (§12.1 and Layer 12).
 
 Stated elsewhere: the space `D`, its topology, compactness, tightness and Aldous's criterion
 (SkorokhodSpace); single-valued C₀-semigroups, Hille–Yosida, Lumer–Phillips and Trotter–Kato (Tau
@@ -2591,8 +2626,9 @@ limits (§3.5; EK, Theorem 3.10.2, p. 148).
 ### From TauCetiRoadmap.StochasticCalculus
 
 Doob's maximal inequalities and regularization (§2.2), optional sampling (§2.3), local
-martingales (§2.4), Wiener measure (§1.2), and the diffusion martingale problem and its
-well-posedness (§10.2), restated through §6.1.
+martingales (§2.4), Wiener measure (§1.2). Its diffusion martingale problem (§10.2) is not
+consumed: §6.9 identifies it with the one of §6.1, and §§7.5 and 10.1 take well-posedness as a
+hypothesis.
 
 ### From TauCetiRoadmap.LevyProcesses
 
