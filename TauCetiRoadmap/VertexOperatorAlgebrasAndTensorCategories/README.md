@@ -203,6 +203,36 @@ expansion, residue-recovery and uniqueness APIs, including the empty N=0
 sum. A finite prefix of coefficient equalities does not replace these
 full-family statements.
 
+For native complex fields A,B, compare their exponent coefficient families
+by a(m)=A[[−m−1]] and b(n)=B[[−n−1]]. Retain pointwise lower truncation:
+for each input vector v there is J such that a(m)v=0 for every m<J;
+a cutoff uniform over all v is not required. Identify the reindexed source
+commutator with the native commutatorDistribution at every pair of integer
+modes. For every N∈ℕ, prove source difference-power annihilation iff native
+IsLocalOfOrder of the same N; taking the existential quantifier gives the
+complete mutual-locality comparison. Apply the normalized finite delta
+expansion above to these actual field commutators, with the same raw
+recovered coefficient and all integer mode identities, including N=0.
+
+For a fixed scalar ε∈ℂ, the same distribution comparison and expansion
+apply to A[[p]]B[[q]]−ε·B[[q]]A[[p]], with no ε≠0 or ε=±1 restriction.
+This algebraic parameter does not itself introduce parity or a super-VA
+structure. Compare the source two-variable normal-ordered family with
+`if p<0 then A[[p]]B[[q]] else B[[q]]A[[p]]` at every p,q∈ℤ; p=0 is in
+the reversed-product branch. The variables remain independent. Reuse the
+native normalOrder field producer, normalOrderCoeff_apply and ncoeff_normalOrder.
+For every n∈ℤ and every input vector v, prove its complete source dictionary:
+
+`(normalOrder A B)[[n]]v
+  = Σᶠ_(i∈ℕ) normalOrdered(a,b)(i,−n−i−1)v
+    + Σᶠ_(i∈ℕ) normalOrdered(a,b)(−i−1,i−n)v`.
+
+Prove finite support of both vector-valued summand families from the original
+pointwise field truncation; finite support as endomorphism families is not
+required. Use the existing native field construction and its lower-truncation
+and bilinearity APIs. An arbitrary two-variable family does not acquire a
+well-defined diagonal convolution without these finite-contribution proofs.
+
 Compare the source uniform lower truncation `∃B, ∀m n, n<B → f(m,n)=0`
 with the native eventual-zero condition on each antidiagonal. A source
 bound B supplies the native tail bound −B on every antidiagonal after T₂.
@@ -225,7 +255,8 @@ residue, binomial/Pascal and finite-support APIs.
 
 *Needs:* 0.1–0.2; AffineLieAlgebras' canonical all-state formal VA and
 translation contracts; exact linear/field/grade comparison; Tau Ceti canonical
-formal distributions, delta expansion and residue recovery; Mathlib generalized
+formal distributions, delta expansion, residue recovery, coefficientwise
+vertex-operator locality and normal-order field producers; Mathlib generalized
 integer binomial coefficients and finite-support sums.
 
 0.3 Supply actual grading for canonical Heisenberg/Fock and affine vacuum
