@@ -33,7 +33,7 @@ theorem jordansGenerator_quadratic (μ : ℂˣ) {n : ℕ} (i : Fin (n - 1)) :
   sorry
 
 /-- Section 1.1: the exterior idempotent, with scalar inverse explicit. -/
-def exteriorProjection (μ : ℂˣ) {n : ℕ} (i : Fin (n - 1)) :
+noncomputable def exteriorProjection (μ : ℂˣ) {n : ℕ} (i : Fin (n - 1)) :
     TypeAHeckeAlgebra ℂ μ n :=
   (1 + (μ : ℂ)^2)⁻¹ • ((μ : ℂ)^2 • 1 - jordansGenerator μ i)
 
