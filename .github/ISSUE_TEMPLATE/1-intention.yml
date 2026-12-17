@@ -93,6 +93,7 @@ body:
         - ArithmeticStatisticsPartVI
         - ArithmeticStatisticsPartVII
         - ArithmeticStatisticsPartVIII
+        - ArithmeticTensorPrices
         - ArtinRepresentations
         - AssociationSchemes
         - AsymptoticExpansions
@@ -141,6 +142,7 @@ body:
         - BraidedFusionAndModularData
         - BranchingNumberAndTreePercolation
         - BranchingProcessesAndRandomGraphs
+        - BranchingRandomWalkStoppingLines
         - BranchingRandomWalks
         - BrauerOvalsAndMinimalGersgorinSets
         - BreuilKisinModules
@@ -244,7 +246,9 @@ body:
         - CountingBundlesAndHallAlgebrasOfCurves
         - CouplingFromThePast
         - CoverTimeBoundsByEffectiveResistance
+        - CriticalBranchingRandomWalks
         - CriticalDispersiveScattering
+        - CriticalRandomGraphs
         - CrystallineCohomology
         - CrystallineCohomologyPartII
         - CrystallineLocalGlobalCompatibilityCM
@@ -333,6 +337,7 @@ body:
         - EnriquesSurfacesAndIntegralNonexistence
         - EntropyAndSourceCoding
         - EntropyMethodAndProductConcentration
+        - EntropySpeedAndLiouvillePropertyOfRandomWalks
         - EquiangularLinesAndTwoGraphs
         - Equidistribution
         - Equipments
@@ -580,6 +585,7 @@ body:
         - IrreducibilityCriteriaAndPrimeDivisors
         - IrregularSingularitiesOfLinearSystems
         - Isoperimetry
+        - IsotropicConvexBodies
         - IterativeMethodsForLinearSystems
         - JackIntegralTransforms
         - JacobiOperatorsAndIndeterminateMomentProblems
@@ -782,6 +788,7 @@ body:
         - NonordinaryCMSpecialValues
         - NonsymmetricTannakaReconstruction
         - NormalAndPoissonApproximationForDependentSums
+        - NormalFormOfSmoothMaps
         - NumberFieldEnumeration
         - OcneanuRigidity
         - OddOrderTheorem
@@ -834,6 +841,7 @@ body:
         - PartitionFunctionAsymptotics
         - PatternRacesAndPenneysGame
         - PeckOrdersAndGaussianUnimodality
+        - PercolationOnGaltonWatsonTrees
         - PerfectAndChordalGraphs
         - PerfectSamplingAndMixingTimes
         - PerfectoidQuotients
@@ -928,14 +936,17 @@ body:
         - QuaternionicModularForms
         - QueueingModels
         - QueueingNetworksAndReversibility
+        - QueueingTheory
         - QuiverRepresentationsPartII
         - RamanujanGraphs
         - RamificationOfCompleteDiscretelyValuedFields
         - RamseyNumbers
         - RandomClosedSetsAndBooleanModels
+        - RandomGraphConnectivity
         - RandomGraphs
         - RandomMatrices
         - RandomProjectionsAndSketching
+        - RandomRecursiveTreesAndPreferentialAttachment
         - RandomSums
         - RandomTelegraphProcess
         - RandomTessellations
@@ -1013,6 +1024,7 @@ body:
         - SecondOrderArithmetic
         - SecondOrderRandomFields
         - SeibergWittenTheory
+        - SelfSimilarFragmentations
         - SelmerIwasawaCohomology
         - SelmerIwasawaCohomologyPartII
         - SemiRiemannianFoundations
@@ -1122,9 +1134,11 @@ body:
         - StokesReciprocity
         - StringOrientation
         - StrongPerfectGraphTheorem
+        - StrongRenewalTheoremBelowOneHalf
         - StronglyRegularAndMooreGraphs
         - StronglyRegularGraphsAndDesigns
         - SubadditiveAndMultiplicativeErgodicTheorems
+        - SubcriticalBooleanPercolation
         - Subfactors
         - SubspaceTheorem
         - SuccessiveMinima
@@ -1153,6 +1167,7 @@ body:
         - TensorGroupActionsAndEquivariantization
         - TensorMoritaAndCentres
         - TensorProductCombinatorics
+        - TensorTriangularGeometryDictionary
         - ThetaSeries
         - ThresholdFunctionsAndMargins
         - TightBindingCoherenceConstant
@@ -1179,6 +1194,7 @@ body:
         - TwistedAutomorphicDescents
         - TwoKacMoodyAlgebras
         - TypeAHeckeAlgebras
+        - TypeCotype
         - TypeTwoComputability
         - UMDSpaces
         - UniformInfinitePlanarTriangulation
@@ -1199,6 +1215,7 @@ body:
         - VirtualFundamentalClassPartII
         - VonNeumannAlgebras
         - WaveEquationsOnLorentzianManifolds
+        - WeakStabilityConditions
         - WeightsInEtaleCohomology
         - WeilConjectures
         - WeilPositivityAndLiCriterion

@@ -1021,7 +1021,7 @@ Let C be a DG category, or an A∞ category with strict identities, and 𝒢 a c
 H⁰(tw C) is the triangulated homotopy category of twisted objects. For a DG category it is that of
 Tau Ceti's `TauCeti.DGTwistedObject` with its triangulated structure (DGAInfinity §§5.2, 5.4). For
 an A∞ category it is H⁰ of the A∞ category tw C of DGAInfinity §5.2, whose twisted objects are all
-one-sided, with the triangulated structure of DGAInfinity §5.6 (over a field, Keller2001
+one-sided, with the triangulated structure of DGAInfinity §5.7 (over a field, Keller2001
 Section 7.5, Theorem). An object X of C is read as the one-term twisted object X[0].
 
 - 𝒢 generates C when every object of C is isomorphic in H⁰(tw C) to a one-sided twisted complex
@@ -1040,12 +1040,12 @@ Prove:
   H⁰(tw C), closed under isomorphisms, that contains 𝒢. For a DG category this is Tau Ceti's
   `TauCeti.DGTwistedObject.isLeast_isoClosure_oneSided` for the full DG subcategory on 𝒢, whose
   twisted objects form a full DG subcategory of those of C. For an A∞ category it is DGAInfinity
-  §5.6 for the full A∞ subcategory on 𝒢.
+  §5.7 for the full A∞ subcategory on 𝒢.
 - (ii) For nonempty 𝒢, 𝒢 split-generates C exactly when every object of C lies in Mathlib's
   `ObjectProperty.triangEnvelope 𝒢` computed in H⁰(tw C), by (i) and 1.1(i).
 - (iii) Generation implies split generation.
 
-*Needs:* 1.1; DGAInfinity §§5.2, 5.4, 5.5, 5.6, and §3.5 (Remark); Tau Ceti
+*Needs:* 1.1; DGAInfinity §§5.2, 5.4, 5.5, 5.7, and §3.5 (Remark); Tau Ceti
 `TauCeti.DGTwistedObject`, `TauCeti.DGTwistedObject.isTriangulated`,
 `TauCeti.DGTwistedObject.oneSided`, `TauCeti.DGTwistedObject.isLeast_isoClosure_oneSided`; Mathlib
 `ObjectProperty.triangEnvelope`, `Idempotents.Karoubi`.
@@ -1069,7 +1069,7 @@ cocores and linking disks) is a theorem.
 
 ### Dependencies
 
-Layer 1; DGAInfinity §§5.2, 5.4, 5.5, 5.6, and §3.5 for the Remark; Tau Ceti
+Layer 1; DGAInfinity §§5.2, 5.4, 5.5, 5.7, and §3.5 for the Remark; Tau Ceti
 `TauCeti.DGTwistedObject`.
 
 ## Worked examples
@@ -1286,7 +1286,7 @@ of 2.1.
 - §5.4: the pretriangulated envelope and its triangulated homotopy category (Conventions, 4.1,
   5.1, 9.1).
 - §5.5: tria, Perf, compact objects and the idempotent completion (9.1).
-- §5.6: for an A∞ category with strict identities, the triangulated structure of H⁰(tw A) with
+- §5.7: for an A∞ category with strict identities, the triangulated structure of H⁰(tw A) with
   its cone triangles, and the least triangulated subcategory containing a full A∞ subcategory as
   the image of its twisted objects (9.1).
 - §8.1: Hochschild homology of DG and A∞ categories (4.1).
