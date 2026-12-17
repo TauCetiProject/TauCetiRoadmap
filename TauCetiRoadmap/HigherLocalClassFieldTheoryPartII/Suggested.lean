@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import TauCetiRoadmap.HigherLocalClassFieldTheory.Suggested
+public import TauCeti.RingTheory.WittVector.ArtinSchreier.Quotient
 
 /-!
 # Higher local class field theory, part II: target signatures
@@ -12,9 +13,11 @@ discharging them finishes neither a layer nor the roadmap.
 
 The file states, for a field `k` of characteristic `p`, the `p`-part `H^{r+1}_{p^i}(k)` of Kato's
 group by its presentation through Witt vectors (README §0.1), its identification in degree one
-with the characters of `G_k` (§0.3), its vanishing above the `p`-dimension (§0.4), and the
+with the Artin–Schreier–Witt cokernel of the pinned Tau Ceti (§0.1, Checks), its vanishing above the `p`-dimension (§0.4), and the
 existence of the invariant `H^{n+1}_{p^i}(F) ≅ ℤ/p^i` for an `n`-dimensional local field `F` of
-characteristic `p` (§1.4), with `IsHigherLocalField` from HigherLocalClassFieldTheory.
+characteristic `p` (§1.4). That last statement takes `IsHigherLocalField` from
+HigherLocalClassFieldTheory's `Suggested.lean`, added in the same pull request: the predicate is
+that roadmap's §0.1 and has no declaration at the pins.
 
 The remaining headlines are README targets and are not stated here. Kato's groups away from the
 characteristic are Galois cohomology of the finite Tate twists `ℤ/m(j)`, which have no carrier at
@@ -62,13 +65,19 @@ noncomputable def katoRel : AddSubgroup (KatoPre p i r k) :=
 abbrev KatoHp : Type :=
   KatoPre p i r k ⧸ katoRel p i r k
 
-/-- README §0.3: in degree one, Artin–Schreier–Witt theory identifies
-`H^1_{p^i}(k) = W_i(k)/(F − 1)` with the continuous characters `G_k → ℤ/p^i`. Only the existence
-of an isomorphism is stated; the README fixes it as the Artin–Schreier–Witt map. -/
-theorem nonempty_katoHp_zero_equiv :
-    Nonempty (KatoHp p i 0 k ≃+
-      Additive (ContinuousMonoidHom (Field.absoluteGaloisGroup k)
-        (Multiplicative (ZMod (p ^ i))))) :=
+/-- README §0.1 Check: with no unit factors, Kato's presentation is the cokernel
+`W_i(k)/℘W_i(k)` of the truncated Artin–Schreier–Witt operator, through `w ↦ w`. Its
+identification with the continuous characters `G_k → ℤ/p^i` (README §0.3) is FunctionFieldArithmetic
+§3.1's. -/
+noncomputable def katoHpZeroEquiv :
+    KatoHp p i 0 k ≃+
+      TruncatedWittVector p i k ⧸ (TauCeti.truncatedArtinSchreierWitt p i k).range :=
+  sorry
+
+/-- The equivalence `katoHpZeroEquiv` sends the class of `w ⊗ 1` to the class of `w`. -/
+theorem katoHpZeroEquiv_mk (w : TruncatedWittVector p i k) :
+    katoHpZeroEquiv p i k (QuotientAddGroup.mk (katoTmul w Fin.elim0)) =
+      QuotientAddGroup.mk w :=
   sorry
 
 /-- README §0.4: if `Ω¹_k` has dimension `d` over `k`, that is `[k : k^p] = p^d`, then

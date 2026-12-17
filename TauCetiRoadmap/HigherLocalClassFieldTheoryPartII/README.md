@@ -197,15 +197,27 @@ Tau Ceti `TauCeti.ClassFieldTheory.brauerGroupEquivBr`.
   `kˣ → k'ˣ`. It is functorial, compatible with the transition maps, and
   `res{w, a} = {res w, res a}`. For `k'/k` purely inseparable, `G_{k'} = G_k` and `res` is an
   isomorphism on the part prime to `p`.
-- **Corestriction for separable extensions.** For finite separable `k'/k`,
-  `cor : H^q_m(k') → H^q_m(k)` is the corestriction of ProfiniteCohomology §10.5 for the open
-  subgroup `G_{k'} ⊆ G_k`: on the part prime to `p` directly, and on the `p`-part through the
-  logarithmic description of §0.3, the `G_k`-module `W_iΩ^{q−1}_{k^sep,log}` being the same for
-  `k` and `k'`. Targets: `cor ∘ res = [k' : k]` and the projection formula
-  `cor{res w, a'} = {w, N_{k'/k}a'}` for `a' ∈ K_r(k')`; for `k'/k` Galois, `Gal(k'/k)` acts and
-  `res ∘ cor` is the norm of the action. Corestriction is not defined here for inseparable
-  extensions: §10.5 would give the separable degree `[k' : k]_s`, not the degree, and nothing below uses
-  one.
+- **Corestriction.** For finite `k'/k`, `cor : H^q_m(k') → H^q_m(k)` is
+  `cor_{k_s/k} ∘ cor_{k'/k_s}`, `k_s` the separable closure of `k` in `k'`:
+  - for `k'/k` separable, the corestriction of ProfiniteCohomology §10.5 for the open subgroup
+    `G_{k'} ⊆ G_k`: on the part prime to `p` directly, and on the `p`-part through the
+    logarithmic description of §0.3, the `G_k`-module `W_iΩ^{q−1}_{k^sep,log}` being the same for
+    `k` and `k'`;
+  - for `k'/k` purely inseparable, where `G_{k'} = G_k` and §10.5 would give the separable degree
+    `1` rather than `[k' : k]`: on the part prime to `p`, `[k' : k]` times the inverse of `res`;
+    on the `p`-part, the map induced, through the logarithmic description, by the
+    `G_k`-equivariant norm `W_iΩ^{q−1}_{k'^sep,log} → W_iΩ^{q−1}_{k^sep,log}`, that is Kato's norm
+    `K_{q−1}(k'^sep)/p^i → K_{q−1}(k^sep)/p^i` (K2SymbolsBrauer §10.24) transported by the
+    logarithmic extension of the differential symbol (KTheoryFiniteLocalFields §3.0), with
+    `k'^sep = k' ⊗_k k^sep`.
+
+  Targets, for every finite `k'/k`: `cor ∘ res = [k' : k]` and the projection formula
+  `cor{res w, a'} = {w, N_{k'/k}a'}` for `a' ∈ K_r(k')`; in particular `{w, N_{k'/k}a'} = 0`
+  when `res w = 0`. For `k'/k` Galois, `Gal(k'/k)` acts and `res ∘ cor` is the norm of the
+  action. On the `p`-part of a purely inseparable step, the projection formula is
+  `cor{res χ, b'} = {χ, N_{k'/k}b'}` for `χ ∈ H^1_{p^i}(k)` and `b' ∈ K_{q−1}(k')`, from the
+  construction and the presentation by characters (§0.3), together with the projection formula
+  for Kato's norm and `N_{k'/k} ∘ res = [k' : k]` on Milnor K-groups.
 - **Torsion.** For `q ≥ 1`, the transition maps are injective and `H^q_m(k)` is the `m`-torsion
   of `H^q(k)`. In characteristic `p` this is the exact sequence
   `0 → H^q_{p^i}(k) → H^q_{p^{i+j}}(k) → H^q_{p^j}(k)` [Kato 1982, cited as [11] in Kato 2000].
@@ -214,9 +226,7 @@ Tau Ceti `TauCeti.ClassFieldTheory.brauerGroupEquivBr`.
   `Ω^{q−1}_k = 0`, and for every `i` by the exact sequence of the previous item; and `K_r(k)`
   is `p`-divisible for `r > d` by the differential symbol (KTheoryFiniteLocalFields §3.0).
 - **Coprime descent.** For `k'/k` finite of degree prime to `ℓ`, `res` is injective on the
-  `ℓ`-primary part: with `k_s` the separable closure of `k` in `k'`, `res_{k_s/k}` is
-  injective there by `cor ∘ res = [k_s : k]`, and `res_{k'/k_s}` is the identity of
-  `G_{k_s}`-cohomology when `ℓ ≠ p`, while `k' = k_s` when `ℓ = p`.
+  `ℓ`-primary part, by `cor ∘ res = [k' : k]`.
 
 **Checks.**
 
@@ -261,8 +271,10 @@ class of `{1 + π^m x̃, ỹ_1, …, ỹ_{q−1}}`, and with `ρ^q_0` the class 
 5. `U^m = 0` for `m > e'`.
 
 In mixed characteristic with `k` the residue field of a higher local field, (1)–(3) and (5) are
-HigherLocalClassFieldTheory §2.8; this section owns (4) as an isomorphism and the case
-`char K = p`, where `k_q(K) ≅ ν_K(q) ⊆ Ω^q_K` by the differential symbol
+HigherLocalClassFieldTheory §2.8. This section owns (4) as an isomorphism, (1)–(3) and (5) in
+mixed characteristic for every other residue field (such as the separably closed residue field
+of `K̂_ur` in §1.2, and the fields with `[k : k^p]` finite of §§1.5 and 4.4)
+[Bloch–Kato 1986, §§4–5], and the case `char K = p`, where `k_q(K) ≅ ν_K(q) ⊆ Ω^q_K` by the differential symbol
 (KTheoryFiniteLocalFields §3.0) and the computation is one of differential forms on
 `K = k((π))`. Surjectivity of each `ρ` is symbol calculus [Kato 2000, Lemma 8 (1), (3)].
 
@@ -298,7 +310,8 @@ Targets:
 - **the top degree**: if `char k = p` and `[k : k^p] = p^{d−1}`, then `H^{d+1}(K_ur)` has no
   `p`-torsion, so `i` is onto in degree `d + 1` and `H^{d+1}(K) ≅ H^{d+1}(k) ⊕ H^d(k)`
   [Kurihara 2000, §5.1, Corollary]. In mixed characteristic this comes from §1.1 (4)–(5) over
-  `K_ur`, whose residue field is separably closed, and the norm residue isomorphism.
+  the completion `K̂_ur` of `K_ur`, whose residue field is separably closed, transported to
+  `K_ur` by §1.3, and the norm residue isomorphism.
 
 **Checks.**
 
@@ -308,7 +321,7 @@ Targets:
   `K = 𝔽_p((t))`, `q = 1`, the Artin–Schreier character of `y^p − y = t^{−1}` is ramified, not in
   the image.
 
-*Needs:* §§0.1–0.4, §1.1; LocalFieldsRamificationPartII §2.2; FunctionFieldArithmetic §3.1;
+*Needs:* §§0.1–0.4, §§1.1, 1.3; LocalFieldsRamificationPartII §2.2; FunctionFieldArithmetic §3.1;
 KTheoryFiniteLocalFields §3.0a.
 
 ### 1.3 Henselian fields and completion
@@ -786,11 +799,13 @@ Layers 0–3.
 ### 5.1 Continuity of the cohomological characters
 
 [Kato 2000, §5]. For `0 ≤ r ≤ n + 1`, `Φ^r_F : H^r(F) → Hom(K_{n+1−r}(F), ℚ/ℤ)`,
-`Φ^r_F(w)(a) = inv_F{w, a}`. `Φ^r_F(w)` kills `N_{n+1−r}(w)` (`r ≥ 1`), resp. `mK_{n+1}(F)` for
-`w` of order `m` (`r = 0`), which is open (§§4.3, 4.5), so `Φ^r_F(w)` is a continuous character
-of finite order.
+`Φ^r_F(w)(a) = inv_F{w, a}`. `Φ^r_F(w)` kills `N_{n+1−r}(w)` (`r ≥ 1`): its generators are
+`N_{k'/F}a'` with `a' ∈ K_{n+1−r}(k')` for finite `k'/F` in which `w` dies, separable or not,
+and `{w, N_{k'/F}a'} = cor{res w, a'} = 0` by the projection formula of §0.4. It kills
+`mK_{n+1}(F)` for `w` of order `m` (`r = 0`). Both subgroups are open (§§4.3, 4.5), so
+`Φ^r_F(w)` is a continuous character of finite order.
 
-*Needs:* §§1.4, 4.3, 4.5.
+*Needs:* §§0.4, 1.4, 4.3, 4.5.
 
 ### 5.2 Characters of prime order
 
@@ -859,10 +874,12 @@ Layers 0–4.
 This roadmap owns:
 
 - Kato's groups `H^q_m(k)` and `H^q(k)` for every field `k`, their products with Milnor K-groups,
-  their low-degree identifications, the logarithmic description and the presentation by
-  characters, and their restriction, corestriction and torsion;
-- for complete discrete valuation fields: the graded quotients of `K_q/p` in characteristic `p`
-  and the top graded piece in mixed characteristic, Kato's residue theorem, the comparison of
+  their low-degree identifications, the logarithmic and differential descriptions and the
+  presentation by characters, and their restriction, corestriction (inseparable extensions
+  included) and torsion;
+- for complete discrete valuation fields: the graded quotients of `K_q/p` in characteristic `p`,
+  the top graded piece in mixed characteristic, and the other graded pieces in mixed
+  characteristic when the field is not a higher local field, Kato's residue theorem, the comparison of
   henselian fields with their completions, and Kato's filtration with its graded pairing;
 - for every `n`-dimensional local field: `inv_F`, the vanishing of `H^q(F)` for `q > n + 1`,
   Kato's reciprocity map `Ψ_F`, the norm computations for cyclic extensions of prime degree, the
@@ -875,7 +892,8 @@ This roadmap owns:
 It does not own:
 
 - higher local fields, their finite and purely unramified extensions, and Bloch and Kato's graded
-  quotients of `K_q(F)/p` below the top in mixed characteristic: HigherLocalClassFieldTheory. Its
+  quotients of `K_q(F)/p` below the top in mixed characteristic for a higher local field `F`:
+  HigherLocalClassFieldTheory. For other complete discrete valuation fields they are §1.1 here. Its
   topological Milnor K-groups, Fesenko's reciprocity map and the topological existence theorem
   are also there.
 - The comparison of Kato's openness with the topologies of HigherLocalClassFieldTheory, and the
