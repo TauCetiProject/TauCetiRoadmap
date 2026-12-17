@@ -1059,7 +1059,7 @@ the reader could not settle.
 - [ ] `LieGroups.2.1` — §2.1 The Lie subalgebra of any subgroup (fp: 26ae1e79ab8f; needs: LieGroups.0.2, LieGroups.0.3, LieGroups.1.2)
 - [ ] `LieGroups.2.2` — §2.2 The closed-subgroup theorem (fp: d15e80aabec3; needs: LieGroups.2.1)
 - [ ] `LieGroups.2.3` — §2.3 The matrix groups (fp: 74dae8db3a89; needs: LieGroups.2.2)
-- [ ] `LieGroups.2.4` — §2.4 The simply connected rank-one source (fp: 59d22b10b86e; needs: LieGroups.2.2, LieGroups.2.3)
+- [ ] `LieGroups.2.4` — §2.4 The simply connected rank-one source (fp: b72ba6fad8e3; needs: LieGroups.2.2, LieGroups.2.3)
 - [ ] `LieGroups.3.1` — §3.1 The functor on morphisms (fp: e28e36b1d134; needs: LieGroups.0.1, LieGroups.0.2, LieGroups.0.3, LieGroups.0.4, LieGroups.1.1, LieGroups.1.2, LieGroups.1.3, LieGroups.1.4, LieGroups.2.1, LieGroups.2.2, LieGroups.2.3, LieGroups.2.4)
 - [ ] `LieGroups.3.2` — §3.2 Injectivity on connected groups (fp: 4c04fd6c0668; needs: LieGroups.0.2, LieGroups.3.1)
 - [ ] `LieGroups.3.3` — §3.3 The Baker–Campbell–Hausdorff series (fp: 074bf24fbb95; needs: LieGroups.0.2, LieGroups.3.1)
