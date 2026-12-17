@@ -2533,7 +2533,13 @@ lemma for the irreducibility and orthogonality statements.
 
 Carry this out for holomorphic discrete series on the upper half-plane: weighted Bergman
 spaces, closedness of holomorphic L² functions, reproducing kernels, automorphy factors,
-unitarity, irreducibility, square integrability and formal degree. For PSL₂(ℝ) use even
+unitarity, irreducibility, square integrability and formal degree.
+*In Tau Ceti:* (for SL₂(ℝ) and integer weight n≥2)
+`TauCeti.isUnitary_holomorphicDiscreteSeriesContRepresentation`,
+`TauCeti.isTopologicallyIrreducible_holomorphicDiscreteSeriesContRepresentation`,
+`TauCeti.hasFormalDegree_holomorphicDiscreteSeriesContRepresentation`,
+`TauCeti.formalDegree_holomorphicDiscreteSeriesContRepresentation`.
+For PSL₂(ℝ) use even
 integer weight n≥2, the inverse-matrix convention making it a representation, and a fixed
 Haar normalization; compute the modular-lattice fundamental domain and finite coupling
 constant. State the constant via d_π times covolume so its normalization is explicit.
