@@ -370,7 +370,7 @@ Route: apply 4.1 to G(a, b) = val(x_a ⊓ y_b), checking each hypothesis.
 
 - 0 ≤ G ≤ val(⊤), by 1.1.
 - *2-increasing.* For a ≤ a′ and b ≤ b′, the elements x_(a′) ⊓ y_b and x_a ⊓ y_(b′) have their join below x_a ⊓ y_b and their meet equal to x_(a′) ⊓ y_(b′). So (i) and monotonicity give the rectangle inequality.
-- *Left-continuity.* It comes from (2) and the codirected law of 1.3(d): x_a ⊓ y_b = ⨅_(c<a) (x_c ⊓ y_b), whose val is the limit.
+- *Left-continuity.* It comes from (2) and the codirected half of 1.3(b): x_a ⊓ y_b = ⨅_(c<a) (x_c ⊓ y_b), whose val is the limit.
 - *Marginal tails.* By (3) and the directed law, sup_b val(x_a ⊓ y_b) = val(x_a), which tends to 0 by (4).
 
 *Needs:* 1.1, 1.3, 3.1, 4.1.
@@ -480,7 +480,7 @@ Route: rd = rel + rel. Apply 5.1(a) at r = 0 to both orders, then the Cauchy–S
 - *Equality.* For x = const_0 and y = const_c both sides equal abs(c)·val(⊤).
 - For x = 1_(ℓ₁) and y = 1_(ℓ₂) in K², ∫ rd da = 1 = val(⊤)^(1/2)·d.
 
-(AAC26, SS/L2Filtrations/DistIdentity.lean.)
+(AAC26, SS/L2Filtrations/IntOfRealOfNonpos.lean.)
 
 ### 5.3 d is a metric
 
@@ -649,7 +649,7 @@ Route:
 - *Two lines.* m(1_(ℓ₁) ∗ 1_(ℓ₂)) = 1 = 1/2 + 1/2. Also M(x ∗ y, x ∗ y) = 1 = 1/2 + 1/2 + 2·0.
 - *Centring at total rank 2.* For val(⊤) = 2 and y = const_1, m(y) = 2. The shift by −m(y)/val(⊤) = −1 gives const_0 with m = 0. The shift by −m(y) gives const_(−1), with m = −2 = 2·(1 − 2).
 
-(AAC26, SS/L2Filtrations/CompStep.lean, SS/L2Filtrations/MulMemOfReal.lean, SS/L2Filtrations/AddIdentity.lean, SS/L2Filtrations/JointRankMeasure.lean.)
+(AAC26, SS/L2Filtrations/CompStep.lean, SS/L2Filtrations/MulMemOfReal.lean, SS/L2Filtrations/AddIdentity.lean, SS/L2Filtrations/MixedMoment.lean, SS/L2Filtrations/JointRankMeasure.lean.)
 
 ### Examples
 
