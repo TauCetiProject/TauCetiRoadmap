@@ -523,11 +523,15 @@ Left to other roadmaps:
   `k`-element subsets of `ℕ` and its forms for the product topology on infinite subsets, which its
   Banach space applications use. The finite theorems here are proved directly, without compactness,
   and nothing here depends on that roadmap.
+- GraphRamseyNumbers owns the Ramsey numbers of graphs other than complete graphs: trees, stars,
+  matchings, disjoint triangles, books, paths and cycles, together with Goodman's count of
+  monochromatic triangles. It defines them for families of target graphs and proves that complete
+  targets give `TauCeti.ramseyNumber` back, so it depends on this roadmap and nothing here depends
+  on it.
 
-Outside the scope: Ramsey numbers of graphs other than complete graphs (paths, cycles, trees,
-books), asymptotic bounds beyond Erdős's (Spencer's constant, the exponential improvement of the
-diagonal upper bound, the order of `R(3, k)`), values established by computer search, exact Schur
-numbers beyond three colours, the monotone subsequence theorem of Erdős and Szekeres, the
+Outside the scope: asymptotic bounds beyond Erdős's (Spencer's constant, the exponential improvement
+of the diagonal upper bound, the order of `R(3, k)`), values established by computer search, exact
+Schur numbers beyond three colours, the monotone subsequence theorem of Erdős and Szekeres, the
 Lovász local lemma, Paley graphs and their clique numbers as a subject, induced and size Ramsey
 numbers, the canonical Ramsey theorem, and every procedure for computing or bounding Ramsey numbers
 by search.
