@@ -1242,13 +1242,51 @@ SchemeAndStackFoundations §§5.1–5.6; §0.3; EtaleCohomologyFoundations §§0
 
 - A smooth quadric surface `Q ⊂ P³`: `Tr(h²) = 2`.
 
+### 1.4 The rationalized cycle class and the étale Weil realization
+
+Identify the rationalized cycle class of §1.3 with the cycle map of the étale Weil realization.
+
+**The rationalized cycle class is the Weil cycle class.** Let `X` be smooth projective of pure dimension over a perfect
+field `k` (componentwise in general), `ℓ` invertible in `k`, and `α ∈ CH^r(X)`. The image of `cl_X(α) ∈ H^{2r}(X, ℤ_ℓ(r))` in `H^{2r}(X_k̄, ℚ_ℓ(r))` is the
+cycle class of `α` in the étale realization of MotivesAndAlgebraicCycles §2.7, whose cycle map is the Chern-character
+map `cycleClassFromChern` of its §2.4 for the Kummer first Chern class. So the Weil cycle map factors through the
+integral class with supports of this layer: it is the image of the fundamental classes `s_α` of §1.1 with coefficients
+`ℤ/ℓ^a` under forgetting supports, the limit over `a`, rationalization and base change to `k̄`.
+
+Over an algebraically closed field this is [Milne-LEC] Theorem 23.4, p. 142, stated there without proof.
+
+Work with the following additional hypotheses. `X` smooth projective over a perfect field `k`, of pure dimension
+or componentwise; `ℓ` invertible in `k`; rational coefficients on the Weil side.
+
+Name the resulting statement weilCycleClassAgreement.
+
+A proof proceeds as follows.
+
+After rationalization and base change to `k̄`, `cl` is a ring homomorphism `CH^*(X)_ℚ → ⊕_r H^{2r}(X_k̄, ℚ_ℓ(r))`,
+compatible with flat pullback, in particular along projective and flag bundles, that sends a Cartier divisor `D` to
+the Kummer class `c₁(O(D))` (the interface of §1.3). Writing a line bundle as `O(D₁ − D₂)` with `D₁, D₂` effective
+gives `cl(c₁(L)) = c₁(L)`. The Whitney formula and the splitting principle of §1.2 then give `cl(c_i(E)) = c_i(E)`
+for every vector bundle `E`, so `cl` carries the Chow Chern character to the étale one and is `cycleClassFromChern`,
+by the uniqueness from first Chern classes of MotivesAndAlgebraicCycles §2.4.
+
+*Needs:* §§1.1–1.3; MotivesAndAlgebraicCycles §§2.4 and 2.7; SchemeAndStackFoundations §5.4.
+
+**Checks.**
+
+
+- For a hyperplane `H ⊂ P^n` over an algebraically closed field both classes are `h = c₁(O(1))`, and the class of a
+  closed point has trace `1` in both.
+
+- For the nodal cubic `C ⊂ P²` the class built on the smooth locus is `3h`, which is `c₁(O(3))`, the class that
+  MotivesAndAlgebraicCycles §2.4 gives the divisor `C`.
+
 ### Examples
 
 On `P²`, put `h=c₁(O(1))`. Whitney gives `c(O(1)⊕O(1))=1+2h+h²`. The square `h²` is a nonzero point class, although `c₂` of either line is zero. Its trace is 1. This checks both the rank convention and compatibility with intersection degree.
 
 ### Dependencies
 
-Layer 0; EtaleCohomologyFoundations §§0.9–0.10 and F.6–F.7; AlgebraicVectorBundles L0; SchemeAndStackFoundations §§5.1–5.6.
+Layer 0; EtaleCohomologyFoundations §§0.9–0.10 and F.6–F.7; AlgebraicVectorBundles L0; SchemeAndStackFoundations §§5.1–5.6. Section 1.4 also uses MotivesAndAlgebraicCycles §§2.4 and 2.7.
 
 ## Layer 2: abstract hearts and the perverse functor calculus
 
@@ -7526,7 +7564,7 @@ Frobenius-equivariant isomorphism `a^!ℚ_ℓ ≅ ℚ_ℓ(d)[2d]` (homology mani
 an integer because `b_d` is even. For even `d` use `(d/2)·b_d`; writing `d·(b_d/2)` would be incorrect when `b_d` is
 odd.
 
-Name the resulting statement `poincareReciprocityExport`. In `Suggested.lean`, `poincareReciprocityExport` states polynomial reciprocity in the rational-function field, complementary determinant products, both middle-degree sign formulas, `Δ² = q^{dχ}` and evenness of `dχ`. Its definitions `gradedEulerChar` and `gradedDelta` take the finite sum and alternating unit-group product over the integer interval `0 ≤ i ≤ 2d`. Give these numerical expressions invariance under degreewise linear equivalence, additivity of the Euler sum and multiplicativity of the determinant product under direct sums. The definition `frobPoly` is the reversed characteristic polynomial of an automorphism. The statement retains the specified perfect pairings, Koszul sign and multiplier without a semisimplicity assumption.
+Name the resulting statement `poincareReciprocityExport`. In `Suggested.lean`, `poincareReciprocityExport` states polynomial reciprocity in the rational-function field, complementary determinant products, both middle-degree sign formulas, `Δ² = q^{dχ}` and evenness of `dχ`. Its Euler characteristic and determinant are Tau Ceti's `TauCeti.gradedEulerChar` and `TauCeti.gradedDelta`, the finite sum and alternating unit-group product over the integer interval `0 ≤ i ≤ 2d`. Give these numerical expressions invariance under degreewise linear equivalence, additivity of the Euler sum and multiplicativity of the determinant product under direct sums. The definition `frobPoly` is the reversed characteristic polynomial of an automorphism. The statement retains the specified perfect pairings, Koszul sign and multiplier without a semisimplicity assumption.
 
 A proof proceeds as follows.
 
@@ -7618,7 +7656,7 @@ EtaleCohomologyFoundations is the first prerequisite. Its constructible coeffici
 
 DeligneWeightsAndPurity supplies scalar Weil numbers, Frobenius spectra, punctual and determinantal weights, the curve estimates, Weil II, mixed complexes and the directional six-operation weight bounds. It also supplies the weight filtration and geometric semisimplicity of **lisse** mixed sheaves and absolute hard Lefschetz. Here the new objects are mixed **perverse** sheaves, their weight filtration and geometric semisimplicity, categorical primitive summands, relative hard Lefschetz and decomposition. The vector-space primitive decomposition is used from that supplier; the extension to an abelian category with Tate twist is constructed here.
 
-SchemeAndStackFoundations supplies dimension functions, projective and blow-up geometry, Chow groups and their intersection operations. AlgebraicVectorBundles supplies finite locally free sheaves, duals and tensor operations. Their Chern theory in Chow groups is distinct from the étale Chern classes constructed here. JacobianChallenge supplies line bundles, degrees and the principally polarized Jacobian. LefschetzPencilsAndVanishingCycles supplies pencils, vanishing cycles and nearby cycles. AdicCoefficientsAndComparisons, ClassicalAdicEtaleCohomology and ComplexComparisonPartII supply the coefficient categories and comparison functors used above. Their exact ranges are part of the contracts, rather than implicit identifications of categories.
+SchemeAndStackFoundations supplies dimension functions, projective and blow-up geometry, Chow groups and their intersection operations. AlgebraicVectorBundles supplies finite locally free sheaves, duals and tensor operations. Their Chern theory in Chow groups is distinct from the étale Chern classes constructed here. JacobianChallenge supplies line bundles, degrees and the principally polarized Jacobian. LefschetzPencilsAndVanishingCycles supplies pencils, vanishing cycles and nearby cycles. AdicCoefficientsAndComparisons, ClassicalAdicEtaleCohomology and ComplexComparisonPartII supply the coefficient categories and comparison functors used above. Their exact ranges are part of the contracts, rather than implicit identifications of categories. MotivesAndAlgebraicCycles owns the abstract Weil cohomology and the étale realization with its Chern-character cycle map. Section 1.4 identifies the rationalized integral cycle class of §1.3 with that map.
 
 The scope is separated finite-type **schemes**. Absolute cohomological purity is LefschetzPencilsAndVanishingCycles §0.10, and perverse sheaves over a henselian trait with the rectified dimension function are its §6.2. The étale `f^!` is EtaleCohomologyFoundations §F.5, and cohomology with supports is its §0.7. Purity for the Brauer group of regular schemes is PurityForFlatCohomology Layer 8. Noetherian quasi-excellent bases, étale dimension functions on them and arbitrary monotone perversities are EtaleDualityAndPerverseSheavesPartII (its §§5.1 and 6.5). Constructible coefficients, the six operations, perverse sheaves and the Frobenius trace formula on algebraic stacks locally of finite type over a finite field or its algebraic closure are GlobalShtukasAndFunctionFieldLanglands §1.4. The curve Euler–Poincaré formula with Swan conductors on affine curves in characteristic `p` is FourierDeligneTransform §2.7; §5.2 imports it and adds proper curves and characteristic zero. The curve case of the classification of simple perverse sheaves of §2.10 is FourierDeligneTransform §5.2; §2.10 keeps the statement in every dimension. The growth of cohomology in étale towers (BBD 4.5) enters only the proof of the affine weight criterion, which AutomorphicLFunctionsAndLocalFactors AL.3.10.10 proves. Decomposition over `ℂ` or `ℚ̄_ℓ` does not assert semisimplicity over a smaller coefficient field. The supported topological interface is constructed in §3.6. Integral analytic realization and strong diamond transport retain the explicit additional hypotheses stated below.
 
@@ -7694,6 +7732,10 @@ ComplexComparisonPartII §§C−1.1, C5.4, C6.0–C6.6 supplies algebraically co
 ClassicalAdicEtaleCohomology §§9.3–9.6, 8.2 and 11.1 supplies the chart-independent analytic smooth trace, analytic `c₁` and Huber proper and nonproper algebraic-model cohomology comparisons. AdicSpacesPartII §R1 supplies scheme-fibre-product analytification. The full smooth-duality comparison in §3.8 uses Huber's prime-to-**residue**-characteristic range, a quasi-separated target and tautness for proper supports. Extending it to normalized integral analytic systems additionally requires an analytic constructible derived-complete realization with common strata and uniform bounds; that extension is not asserted by the finite theorem.
 
 AdicCoefficientsAndComparisons §§L0–L3 supplies the ambient completed coefficient categories, the characteristic-`p` scheme/diamond functor `c*`, its full faithfulness, monoidality and pullback, `Rf!` comparison and right-adjoint recovery of `f!` and internal `Hom`. Sections L4 and L6 supply the complete-DVR proper-support and constructible direct-image/full-faithfulness comparisons in their finite prime-to-residue-characteristic range. These give the mate and recovery equations in §3.9. Strong `c*f!` comparison additionally requires the specified essential-image/counit condition; ambient full faithfulness alone does not imply it.
+
+### From MotivesAndAlgebraicCycles
+
+MotivesAndAlgebraicCycles §2.4 supplies `cycleClassFromChern`, the rational cycle map of a cohomology theory with a first Chern class and a projective-bundle formula, with its leading-term formula and its uniqueness from first Chern classes; its §2.7 supplies the étale realization, whose cycle map is that construction for the Kummer first Chern class. Section 1.4 proves that the rationalized integral cycle class of §1.3 is that cycle map; this roadmap constructs neither the Weil realization nor its cycle map.
 
 ## References
 

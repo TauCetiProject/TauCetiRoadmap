@@ -53,7 +53,7 @@ submanifolds belong to CalibratedGeometry; smooth good covers with their
 input to a target here.
 DGFloer, MorseNovikov, AnalyticStableMaps, ComplexCurveModuli,
 ConvexityToric, CotangentLagrangian, HamiltonianReduction,
-HamiltonianSystems, HamiltonianFloerOperations, FukayaTheory and the
+HamiltonianFloerOperations, FukayaTheory and the
 gauge-theoretic roadmaps consume this roadmap and supply nothing to it; the
 finite-filtration adapter of M.8 and the local return germ of F0.6 are
 constructed here to precede the trajectory applications. DGFloer Layer 1
@@ -503,7 +503,7 @@ The geometric route is Hutchings,
 Theorem 3.1 and Proposition 3.2, pp. 13–14. Smooth compactified evaluation
 is a proof target here under M.0b's local-model hypotheses; the source's
 footnote 13 does not establish it for arbitrary original metrics. Consume
-[GeometricCurrents G1–G4a](../GeometricCurrents/README.md)'s integral carriers,
+[GeometricCurrents G1–G3a and G4a](../GeometricCurrents/README.md)'s integral carriers,
 boundary/pushforward, transverse pullback, dimension-drop and homology
 comparison, and G3's isomorphism between integral-current homology and
 singular homology with integral coefficients, which carries the integral
@@ -560,7 +560,7 @@ the f-vector alone is not the compactification theorem.
 - The vertex-truncated square has eight edges and eight vertices, so its boundary has Euler characteristic 8−8=0, whereas the untruncated square has only four of each and misses the break faces.
 - The three-dimensional quartic model has V−E+F=48−72+(6+12+8)=2; its boundary is a sphere, and counting only six original faces gives −18.
 
-*Needs:* M.3's complex; GeometricCurrents G1–G4a (G3's integral homology comparison); MorseTheory M2's homotopy CW tower; Mathlib's singular homology; M.0b's local models for the smooth compactified evaluation.
+*Needs:* M.3's complex; GeometricCurrents G1–G3a and G4a (G3's integral homology comparison); MorseTheory M2's homotopy CW tower; Mathlib's singular homology; M.0b's local models for the smooth compactified evaluation.
 
 ### 1.5 Continuation and ordinary Cerf families (M.5)
 
@@ -1442,7 +1442,7 @@ are new targets; K5a supplies the generic closed elliptic realization.
 
 ### Dependencies
 
-MorseTheory M1–M6; DifferentialGeometry Layers 2, 3, 8 and 10; AlgebraicTopology Stages 5–6 and its local-coefficient cellular comparison; GeometricCurrents G1–G4a; ComplexKahlerGeometry K5a and K7.1–K7.2; CharacteristicClasses C2.3; Mathlib's chain complexes, singular homology and spectral-sequence carriers. Within this roadmap: F0.S, F0.0, F0.3, F0.4 and F0.7 for genericity and transversality, F1.4 for determinant lines.
+MorseTheory M1–M6; DifferentialGeometry Layers 2, 3, 8 and 10; AlgebraicTopology Stages 5–6 and its local-coefficient cellular comparison; GeometricCurrents G1–G3a and G4a; ComplexKahlerGeometry K5a and K7.1–K7.2; CharacteristicClasses C2.3; Mathlib's chain complexes, singular homology and spectral-sequence carriers. Within this roadmap: F0.S, F0.0, F0.3, F0.4 and F0.7 for genericity and transversality, F1.4 for determinant lines.
 
 ## Layer 2: the nonlinear-analysis substrate
 
@@ -2556,9 +2556,7 @@ alternating maps, whose calculus that layer builds.
 Build the shared strongly nondegenerate contraction inverse and smooth base
 dependence required here: this prerequisite is an explicit F2.1 target in
 Tau Ceti's shared symplectic API, and the Hamiltonian df case and the
-generic-form migration consume that same construction. HamiltonianSystems
-Layer 1 specializes this inverse to differentials of Hamiltonians (see
-Downstream consumers). The inverse prototypes pin
+generic-form migration consume that same construction. The inverse prototypes pin
 the transport interface. Prove their comparison
 through the generic-form migration. Its linear-equivalence
 interface acts on arbitrary covectors. For
@@ -4961,8 +4959,6 @@ None is an input to this roadmap.
   invariant regular-current hypotheses there. **CotangentLagrangian C4**
   and **HamiltonianReduction** use relative Moser constructions;
   their specialization of F2.1 must retain the primitive and domain data.
-  **HamiltonianSystems Layer 1** specializes
-  contraction inversion to df.
 - **HamiltonianFloerOperations H7** constructs its Morse-incidence quantum
   comparison. The ordinary constant-class endpoint is to be compared with
   M.9a's cup product, including coefficients and signs.

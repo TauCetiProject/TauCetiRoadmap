@@ -1,52 +1,54 @@
-<!--tauceti-status:v1 {"roadmap":"GroebnerGeometry","to_sha":"844a816956a453f61f7275f80c1c70fd396a822f","ts":"2026-12-14T00:41:32Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"§1.11: the division-step relation, its well-foundedness, and every maximal chain ending at an IsRemainder","state":"partial"},{"id":"Layer 2","remaining":"products and functoriality of k[S]; orbit dimension, closures, stabilizers and normalization in §2.5; Proj; Ehrhart counts and degree (§2.7)","state":"partial"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"generator, base-change and functoriality maps for gr_I R (§4.2); projective families, Hilbert series and K0 classes (§§4.6-4.11)","state":"partial"},{"id":"Layer 5","remaining":"general flag-minor SAGBI basis (§5.3), determinant localization, SL2 invariants, alternating presentation by Δ² = disc, §5.7","state":"partial"},{"id":"Layer 6","remaining":"§§6.1-6.6; the size-2 flag-minor case and the multigraded Hilbert series of §6.7","state":"partial"}],"readme_sha":"d2b5e0cdb38e19a33c6a0c14af9b0f993dcf99dcf19a37095a1599f87d9ef305","roadmap":"GroebnerGeometry","to_sha":"844a816956a453f61f7275f80c1c70fd396a822f"}-->
+<!--tauceti-status:v1 {"roadmap":"GroebnerGeometry","to_sha":"414a5ac22febf8b4613e50bf57ea1d1e7caa7175","ts":"2026-12-15T13:40:35Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"§1.11 division-step relation, well-foundedness and terminal chains; §1.12 base change of monic Gröbner bases along non-injective coefficient maps","state":"partial"},{"id":"Layer 2","remaining":"products and functoriality of k[S]; orbit dimension, closures, stabilizers and normalization in §2.5; Proj; Ehrhart counts and degree (§2.7)","state":"partial"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"extended Rees ring compatibility with generator and base-change maps (§4.2); projective families, Hilbert series and K0 classes (§§4.6-4.11)","state":"partial"},{"id":"Layer 5","remaining":"general flag-minor SAGBI basis (§5.3), determinant localization (§5.4), SL2 invariants (§5.5), the μ2 and unipotent examples (§5.7)","state":"partial"},{"id":"Layer 6","remaining":"§§6.1-6.6; the size-2 flag-minor case and the multigraded Hilbert series of §6.7","state":"partial"}],"readme_sha":"1c8f417da9e4aa3128124ae5539721f6f2da28c6b4534bed2bd18fdbb81625de","roadmap":"GroebnerGeometry","to_sha":"414a5ac22febf8b4613e50bf57ea1d1e7caa7175"}-->
 # Status: GroebnerGeometry
 
-This file documents the status of the GroebnerGeometry roadmap up until `844a816` (2026-12-14T00:41:32Z). There may have been subsequent updates.
+This file documents the status of the GroebnerGeometry roadmap up until `414a5ac` (2026-12-15T13:40:35Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The SAGBI layer (G3) is done. The Gröbner layer (G1) is done apart from the division-chain section the README now adds. Semigroup geometry (G2), degenerations (G4), the minor and invariant algebras (G5) and the explicit calculations (G6) are partial. Nothing projective (Proj, projective families, degree) has begun.
+**At a glance.** The SAGBI layer (G3) is done. The Gröbner layer (G1) is done apart from division chains and base change along arbitrary ring maps. The other four layers are partial, and the permutation-invariant section of G5 is now complete. Nothing projective has begun: Proj, projective families and degree are all still to come.
 
 ### Named results
 
-- **Buchberger's criterion** ([`isGroebnerBasis_span_iff_isRemainder_sPolynomial_zero`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Groebner/Buchberger.html#MonomialOrder.isGroebnerBasis_span_iff_isRemainder_sPolynomial_zero)) — a set with unit leading coefficients is a Gröbner basis exactly when every S-polynomial reduces to zero. Over a field, S-polynomial completion [terminates](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Groebner/SPolynomialCompletion.html#MonomialOrder.wellFounded_sPolynomialStep).
+- **Buchberger's criterion** ([`isGroebnerBasis_span_iff_isRemainder_sPolynomial_zero`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Groebner/Buchberger.html#MonomialOrder.isGroebnerBasis_span_iff_isRemainder_sPolynomial_zero)) — a set with unit leading coefficients is a Gröbner basis exactly when every S-polynomial reduces to zero.
 - **Normality of semigroup algebras** ([`isIntegrallyClosed_iff_isIntegrallyClosed_and_nsmulSaturation_inf_closure_eq`](https://taucetiproject.org/docs/TauCeti/Algebra/MonoidAlgebra/IntegrallyClosed.html#TauCeti.AddMonoidAlgebra.isIntegrallyClosed_iff_isIntegrallyClosed_and_nsmulSaturation_inf_closure_eq)) — over a domain `R`, `R[S]` is integrally closed exactly when `R` is integrally closed and `S` is saturated in the group it generates.
-- **The orbit decomposition of a semigroup algebra** ([`orbit_eq_faceStratum`](https://taucetiproject.org/docs/TauCeti/Algebra/MonoidAlgebra/OrbitDecomposition.html#AddMonoidAlgebra.orbit_eq_faceStratum)) — when the units of the coefficients form a divisible group, as over an algebraically closed field, the torus orbits on the points of `Spec R[M]` are the sets of points with a common support face. So orbits correspond to faces, and the points [split as a disjoint union over the faces](https://taucetiproject.org/docs/TauCeti/Algebra/MonoidAlgebra/OrbitDecomposition.html#AddMonoidAlgebra.pointEquivSigma).
-- **Plücker straightening** ([`isGroebnerBasis_pluckerQuadrics`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Plucker/Groebner.html#TauCeti.isGroebnerBasis_pluckerQuadrics)) — over any commutative ring, the quadratic straightening relations form a `degRevLex` Gröbner basis of the ideal of relations among maximal minors. Its [initial ideal](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Plucker/Groebner.html#TauCeti.span_leadingTerm_pluckerIdeal) is generated by the incomparable pairs. The algebra of maximal minors has [a standard-monomial basis indexed by semistandard tableaux](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Plucker/Groebner.html#TauCeti.pluckerBasisSubalgebra).
+- **Plücker straightening** ([`isGroebnerBasis_pluckerQuadrics`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Plucker/Groebner.html#TauCeti.isGroebnerBasis_pluckerQuadrics)) — over any commutative ring, the quadratic straightening relations form a `degRevLex` Gröbner basis of the relations among maximal minors. The standard monomials, indexed by semistandard tableaux, give [a basis of the algebra of maximal minors](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Plucker/Groebner.html#TauCeti.pluckerBasisSubalgebra).
 - **The permutation SAGBI criterion (Göbel's conjecture)** ([`exists_finite_isSAGBIBasis_permInvariants_iff`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/PermInvariant/SAGBI.html#MonomialOrder.exists_finite_isSAGBIBasis_permInvariants_iff)) — for every monomial order and in every characteristic, the invariants of a permutation group have a finite SAGBI basis exactly when the group is generated by transpositions.
+- **The invariants of the alternating group** ([`alternatingInvariantsEquiv`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/PermInvariant/Alternating.html#MvPolynomial.alternatingInvariantsEquiv)) — when `2` is a unit and `n ≥ 2`, the alternating invariants are generated by the elementary symmetric polynomials and the Vandermonde product `δ`, subject only to `δ² = disc`.
 
 ### Notable definitions and infrastructure
 
-- **The flat weight-initial degeneration** ([`flat_quotient_weightReesIdeal`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Initial/Degeneration.html#Ideal.flat_quotient_weightReesIdeal)): every ideal is the general fibre of a flat family over `k[t]` whose special fibre is its weight-initial ideal.
-- **The SAGBI Rees family** ([`IsSAGBIBasis.exists_pos_weight_ker_weightReesAeval`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/SAGBI/Degeneration.html#MonomialOrder.IsSAGBIBasis.exists_pos_weight_ker_weightReesAeval)): a finite SAGBI basis, monic or not, gets positive weights whose Rees presentation degenerates the subalgebra flatly to its initial algebra.
+- **The flat weight-initial degeneration** ([`flat_quotient_weightReesIdeal`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Initial/Degeneration.html#Ideal.flat_quotient_weightReesIdeal)): every ideal is the general fibre of a flat family over `k[t]` whose special fibre is its weight-initial ideal. The [SAGBI Rees family](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/SAGBI/Degeneration.html#MonomialOrder.IsSAGBIBasis.exists_pos_weight_ker_weightReesAeval) does the same for a subalgebra and its initial algebra.
+- **The orbit decomposition of a semigroup algebra** ([`orbit_eq_faceStratum`](https://taucetiproject.org/docs/TauCeti/Algebra/MonoidAlgebra/OrbitDecomposition.html#AddMonoidAlgebra.orbit_eq_faceStratum)): when the units of the coefficients are divisible, torus orbits on the points of `Spec R[M]` correspond to faces.
 - **Flag-minor exponents as Gelfand–Tsetlin patterns** ([`GTPattern.flagExponentEquiv`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/FlagMinor.html#TauCeti.GTPattern.flagExponentEquiv)): the monoid generated by the flag minors' diagonal exponents is the monoid of nonnegative patterns.
 
 ### Roadmap coverage
 
-- **G3** is done. Extension of scalars, transport along renamings, completion and its [termination](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/SAGBI/Completion.html#MonomialOrder.exists_isSAGBIBasis_of_subductionStep), and the Robbiano–Sweedler counterexample are proved.
-- **G1** is done except §1.11, the division-step relation, its well-foundedness and the claim that every maximal chain ends at a remainder.
+- **G3** is done.
+- **G1** is done except for two sections.
+  - §1.11 has neither the division-step relation nor its well-foundedness, nor terminal chains ending at a remainder.
+  - In §1.12, base change of Gröbner and [reduced bases](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Groebner/Map.html#MonomialOrder.IsReducedGroebnerBasis.map) is proved only along injective maps, and for standard monomials from a field. Monic bases along arbitrary maps, such as `ℤ → 𝔽₂`, are not.
 - **G2** is partial.
-  - Done: §§2.1, 2.3 and 2.4, Krull dimension in §2.2, and the Hilbert series and polynomial of §2.6 for generation in degree one. In §2.5, the points split into orbits indexed by faces.
-  - Not established: products and functoriality of `k[S]`. Also orbit dimensions, closures, stabilizers, normalization on orbits and the native coaction in §2.5. Proj and all of §2.7 are open too.
+  - Done: §§2.1, 2.3 and 2.4, Krull dimension, and the Hilbert series and polynomial for generation in degree one.
+  - In §2.5 only the orbit–face correspondence is done.
+  - Open: products and functoriality of `k[S]`, the rest of §2.5, Proj, and all of §2.7.
 - **G4** is partial.
   - Done: §§4.1 and 4.3–4.5.
-  - In §4.2, the extended Rees algebra and its quotient `gr_I R` exist. The generator, base-change and functoriality maps do not.
+  - §4.2 is nearly done. `gr_I R` has its [generator map](https://taucetiproject.org/docs/TauCeti/RingTheory/Ideal/AssociatedGraded.html#Ideal.AssociatedGraded.mvPolynomialHom) and [functorial maps](https://taucetiproject.org/docs/TauCeti/RingTheory/Ideal/AssociatedGraded.html#Ideal.AssociatedGraded.map), compatible with each other. The extended Rees ring has no such maps, so its comparisons are not shown compatible with them.
   - Untouched: §§4.6–4.11.
 - **G5** is partial.
-  - Done: §§5.1 and 5.2.
-  - Also done: §5.6, except the presentation of the alternating invariants by `Δ² = disc`.
-  - §5.3 has its pattern side and no general SAGBI theorem.
+  - Done: §§5.1, 5.2 and 5.6.
+  - §5.3 has its pattern side but no general SAGBI theorem.
   - Untouched: §§5.4, 5.5 and 5.7.
-- **G6** is partial. In §6.7 the size-3 flag-minor presentation and SAGBI basis are proved, but the size-2 case and the multigraded Hilbert series are not. §§6.1–6.6 are untouched.
+- **G6** is partial. In §6.7 the size-3 flag-minor presentation and SAGBI basis are proved. The size-2 case and the multigraded Hilbert series are not, and §§6.1–6.6 are untouched.
 
 ## The frontier
 
-- **Flag minors form a SAGBI basis (§5.3)**: proved for `3 × 3`. For general `n`, it remains to show that every leading exponent of the flag-minor algebra lies in the pattern monoid, then to prove the tableau basis and apply the SAGBI Rees family.
-- **`SL₂` invariants and the 2-plane Plücker algebra (§§5.5, 6.5–6.6)**: straightening, the prerequisite, is now available. Still to do: the `SL₂` coaction on `n × 2` matrices with its invariant theorem, and the tree degenerations, dimension and degree of the Plücker algebra of 2-planes.
-- **The rest of §2.5**: what remains is orbit dimension `rank (gp F)`, orbit closures as the order of faces, and stabilizers with their finite diagonalizable part. Normalization on orbits and the native torus coaction also remain.
-- **Division chains (§1.11)**: the only open item of G1. It needs the step relation, its well-foundedness and terminal chains ending at an `IsRemainder`.
-- **Proj, degree and projective families (§§2.7, 4.6 onward)**: still open are `Proj k[S]`, the Ehrhart count and the normalized-volume degree, plus relative Proj over `𝔸¹` with constant Hilbert functions. The last needs SchemeAndStackFoundations §0.3.
+- **Flag minors form a SAGBI basis (§5.3)**: proved for `3 × 3`. For general `n` it remains to show that every leading exponent of the flag-minor algebra lies in the pattern monoid. Then come the tableau basis and the SAGBI Rees family.
+- **`SL₂` invariants of `n × 2` matrices (§5.5)**: straightening is available. What remains is the `SL₂` coaction on `n × 2` matrices and the theorem that the `2 × 2` minors generate its invariants.
+- **Division chains and monic base change (§§1.11–1.12)**: these are the last items of G1. They need the step relation with its well-foundedness, and base change of monic Gröbner bases along non-injective coefficient maps.
+- **The rest of §2.5**: orbit dimension `rank (gp F)`, orbit closures as the order of faces, stabilizers with their finite diagonalizable part, normalization on orbits, and the native torus coaction.
+- **Proj, degree and projective families (§§2.6–2.7, 4.6 onward)**: still to do are `Proj k[S]`, the Ehrhart count and the normalized-volume degree. Relative Proj over `𝔸¹` with constant Hilbert functions also remains, and it needs SchemeAndStackFoundations §0.3.

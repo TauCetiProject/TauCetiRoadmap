@@ -9099,7 +9099,7 @@ Using the full ordinary unit subgroup at R discards the square-residue distincti
 
 ### 10.14 Quadratic reciprocity factors through the root quotient
 
-Let η be the quadratic idele character associated with the given double cover, obtained from the finite Artin norm quotient. It is trivial on principal ideles and on H, the modified-unit image. At every x in U it takes the inverse uniformizer to the trace of geometric Frobenius on the quadratic rank-one local system: +1 at split x and −1 at inert x. At x in R the local character on integral units is the quadratic character of the residue field, so every square-residue unit is killed. Thus η defines a character of Q.
+Let η be the quadratic idele character associated with the given double cover, obtained from the finite Artin norm quotient; it is the quadratic character η_(F′/F) of FunctionFieldArithmetic §4.11 for the function field F′ of X′. It is trivial on principal ideles and on H, the modified-unit image. At every x in U it takes the inverse uniformizer to the trace of geometric Frobenius on the quadratic rank-one local system: +1 at split x and −1 at inert x. At x in R the local character on integral units is the quadratic character of the residue field, so every square-residue unit is killed. Thus η defines a character of Q.
 
 Throughout this subsection, k is finite of characteristic p≠2; X/k is smooth, projective and geometrically connected; R⊂X is a reduced finite divisor, possibly empty; ρ=deg R, and g is the curve genus. Coefficients are ℚ̄_ℓ with ℓ≠p; geometric Frobenius is used. ν:X′→X is finite flat of degree two, X′ smooth projective geometrically connected, R its reduced branch divisor, R′≃R. H is the image of O_(√R)^× in the idele group I_F and Q=I_F/(F^×·H), as in §10.13.
 
@@ -9117,7 +9117,7 @@ No isomorphism between the uncompleted idele class group and the absolute Galois
 
 ([YZ19](https://math.mit.edu/~zyun/GZW_ramified_published.pdf) line 7896 — A.3.4, p. 525, first paragraph and proof of Proposition A.12)
 
-*Needs:* ClassicalArithmeticCompletion §1.14; FunctionFieldArithmetic §0.1; FunctionFieldArithmetic §§2–4; §6.1 (modified local units at ramified places); §10.9 (ramified determinant and residue square).
+*Needs:* ClassicalArithmeticCompletion §1.14; FunctionFieldArithmetic §0.1; FunctionFieldArithmetic §§2–4; FunctionFieldArithmetic §4.11; §6.1 (modified local units at ramified places); §10.9 (ramified determinant and residue square).
 
 ### 10.15 Étale-local surjectivity of the root norm on units
 
@@ -9441,7 +9441,7 @@ For t²=a, multiplication by c+dt has matrix ((c,ad),(d,c)), determinant c²−a
 
 ### Dependencies
 
-Layers 4, 6, 7 and 9; SchemeAndStackFoundations §3.5 for line norms; FunctionFieldArithmetic §§0.1, 4.1–4.2 and 4.5 and 4.8–4.10 for finite Artin/norm quotients and ray characters; ClassicalArithmeticCompletion §1.14 for the quadratic norm-residue symbol; approximation.
+Layers 4, 6, 7 and 9; SchemeAndStackFoundations §3.5 for line norms; FunctionFieldArithmetic §§0.1, 4.1–4.2 and 4.5 and 4.8–4.11 for finite Artin/norm quotients, ray characters and the quadratic character η_(F′/F); ClassicalArithmeticCompletion §1.14 for the quadratic norm-residue symbol; approximation.
 
 ## Downstream consumers
 
@@ -9527,7 +9527,7 @@ Consume AlgebraicCurves §12F's comparison of completed local lattices with rati
 
 ### From TauCetiRoadmap.FunctionFieldArithmetic
 
-Consume §2.1's completed adelic lattices and §§0.1, 4.1–4.2 and 4.5’s local Artin and norm-quotient comparisons, and §§4.5–4.10's ray characters, rigidified Picard objects and finite ray covers. This extension uses their modified-unit image and arithmetic reciprocity: by FunctionFieldArithmetic §0.1, π_x maps to arithmetic Frobenius and π_x⁻¹ maps to geometric Frobenius, without assuming a unit inclusion or a rational point of degree one. FunctionFieldArithmetic §4.8 uses b↦O(E(b)), while this roadmap uses a↦O(−E(a)); the comparison sends a to b=a⁻¹ and inverts its local rigidification. For a local unit 2 over 𝔽₅, b=3 and its inverse rigidification is 2. A divisor idele π_x⁻¹ here corresponds to b=π_x there, and both give O(x).
+Consume §2.1's completed adelic lattices and §§0.1, 4.1–4.2 and 4.5’s local Artin and norm-quotient comparisons, §§4.5–4.10's ray characters, rigidified Picard objects and finite ray covers, and §4.11's quadratic character η_(E/F) of a quadratic étale F-algebra E, trivial on principal ideles, +1 at split and −1 at inert places, which §10.14 takes at the function field F′ of the double cover. This extension uses their modified-unit image and arithmetic reciprocity: by FunctionFieldArithmetic §0.1, π_x maps to arithmetic Frobenius and π_x⁻¹ maps to geometric Frobenius, without assuming a unit inclusion or a rational point of degree one. FunctionFieldArithmetic §4.8 uses b↦O(E(b)), while this roadmap uses a↦O(−E(a)); the comparison sends a to b=a⁻¹ and inverts its local rigidification. For a local unit 2 over 𝔽₅, b=3 and its inverse rigidification is 2. A divisor idele π_x⁻¹ here corresponds to b=π_x there, and both give O(x).
 
 ### From TauCetiRoadmap.ClassicalArithmeticCompletion
 

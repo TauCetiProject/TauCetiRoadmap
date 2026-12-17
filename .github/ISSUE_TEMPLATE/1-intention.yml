@@ -19,6 +19,7 @@ body:
       description: Which roadmap does this intention sit in?
       options:
         - AInfCohomology
+        - AbelianAndTauberianTheoremsForLaplaceIntegrals
         - AbelianSchemesAndArithmeticModuli
         - AbelianSchemesAndArithmeticModuliPartII
         - AbelianSurfacesModularity
@@ -92,6 +93,7 @@ body:
         - ArithmeticStatisticsPartVI
         - ArithmeticStatisticsPartVII
         - ArithmeticStatisticsPartVIII
+        - ArithmeticTensorPrices
         - ArtinRepresentations
         - AssociationSchemes
         - AsymptoticExpansions
@@ -111,6 +113,7 @@ body:
         - AutomorphismsOfFreeGroups
         - AutomorphyLiftingBeyondTaylorWiles
         - AxKochenErshov
+        - AxiomaticCharacterizationsOfEntropy
         - BackwardErrorAnalysisOfMatrixAlgorithms
         - BallQuotientsAndComplexHyperbolicLattices
         - BallsIntoBinsAndTwoChoices
@@ -119,6 +122,7 @@ body:
         - BanachValuedMartingales
         - BayesianInverseProblemsAndGaussianPriors
         - BeilinsonFlach
+        - BellPolynomialsAndRiordanArrays
         - BelyiMaps
         - BernoulliPercolation
         - BernsteinKushnirenkoRootCounts
@@ -136,7 +140,9 @@ body:
         - BoundaryIntegralEquationsAndBoundaryElements
         - BoundsOnCodes
         - BraidedFusionAndModularData
+        - BranchingNumberAndTreePercolation
         - BranchingProcessesAndRandomGraphs
+        - BranchingRandomWalkStoppingLines
         - BranchingRandomWalks
         - BrauerOvalsAndMinimalGersgorinSets
         - BreuilKisinModules
@@ -207,6 +213,7 @@ body:
         - ComplexMultiplicationAndExplicitReciprocity
         - ComplexMultiplicationAndExplicitReciprocityPartII
         - ComplexTori
+        - ComprehensiveGroebnerSystemsAndCovers
         - CompressedSensingRecovery
         - CompressibleEulerEquations
         - CompressibleEulerEquationsPartII
@@ -219,6 +226,7 @@ body:
         - ConesOfRankKAndMonotoneFlows
         - ConformalMappingPartII
         - CongruenceSpectralGap
+        - ConjugateFunctionAndFiniteHilbertTransform
         - ConjugatePriorsAndPosteriorUpdates
         - ConnectedLayerFamilies
         - ConstructiveFieldTheoryPhi4
@@ -238,7 +246,9 @@ body:
         - CountingBundlesAndHallAlgebrasOfCurves
         - CouplingFromThePast
         - CoverTimeBoundsByEffectiveResistance
+        - CriticalBranchingRandomWalks
         - CriticalDispersiveScattering
+        - CriticalRandomGraphs
         - CrystallineCohomology
         - CrystallineCohomologyPartII
         - CrystallineLocalGlobalCompatibilityCM
@@ -327,6 +337,7 @@ body:
         - EnriquesSurfacesAndIntegralNonexistence
         - EntropyAndSourceCoding
         - EntropyMethodAndProductConcentration
+        - EntropySpeedAndLiouvillePropertyOfRandomWalks
         - EquiangularLinesAndTwoGraphs
         - Equidistribution
         - Equipments
@@ -345,6 +356,7 @@ body:
         - EulerSystemsAndKolyvaginSystems
         - EulerSystemsCyclotomicMainConjecture
         - EulerianPosetsAndCdIndex
+        - EvidenceLowerBound
         - ExceptionalThetaCorrespondencesForG2
         - ExchangeablePartitions
         - ExcursionOperatorsAndSpectralActionPartII
@@ -378,6 +390,7 @@ body:
         - FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII
         - FiniteGelfandPairsAndZonalPolynomials
         - FiniteGibbsPointProcesses
+        - FiniteGraphConnectionEnergies
         - FiniteGroupExtensionSplitting
         - FiniteGroupInvariants
         - FiniteLinearConstraintCertificates
@@ -387,6 +400,7 @@ body:
         - FiniteVolumeSchemesAndHyperbolicSystems
         - FinitenessAndDualityOfGroups
         - FirstOrderOptimization
+        - FirstPassagePercolationShapeTheorem
         - FlagVarieties
         - FlatCohomologyOfHenselianAndCompleteRings
         - FloatingPointArithmetic
@@ -399,9 +413,13 @@ body:
         - FormalLaurentPuiseux
         - FourManifolds
         - FourierAnalyticAdditiveCombinatorics
+        - FourierCosineSineAndHankelTransforms
         - FourierDeligneTransform
         - FourierRestrictionSpacesAndKdV
+        - FourierTransformPositivityInversionAndClassicalPairs
         - FractalGeometry
+        - FractionalCalculusAndMittagLeffler
+        - FractionalIntegralsAndAbelIntegralEquations
         - FreeGroupsAndLimitGroups
         - FreeProbability
         - FuchsianOrbifolds
@@ -419,8 +437,10 @@ body:
         - GalerkinMethodsAndLagrangeFiniteElements
         - GaloisActionOnEtaleCohomology
         - GaloisSectionsPadicPeriodMaps
+        - GammaBetaAndLaplaceIntegralsOnMatrixCones
         - GanGrossPrasadUnitaryGroups
         - GaugeQuiltFieldTheory
+        - GaussManinAndKatzPCurvature
         - GaussQuadratureErrorsAndExtrapolation
         - GaussianComparisonInequalities
         - GaussianFieldsSupremaAndExcursions
@@ -461,6 +481,7 @@ body:
         - GowersUniformityNorms
         - GraphColouring
         - GraphConnectivityAndFlows
+        - GraphDirectedSystemsAndSchiefsTheorem
         - GraphManifolds
         - GraphReconstruction
         - GraphSearchStructure
@@ -512,14 +533,18 @@ body:
         - HilbertModularVarietiesAndShimuraCurvesPartII
         - HilbertModules
         - HilbertTransformAndLittlewoodPaleyTheory
+        - HilbertTransformOnTheLine
         - HittingAndCoverTimes
         - HochschildHomologyAndHKR
         - HodgeClassesForJacquetLanglands
         - HodgeTateAndCanonicalSubgroups
+        - HoffsteinLockhart
         - HolderMapsBetweenManifolds
         - HomologicalStabilityOfGeneralLinearGroups
         - HomotopySpheres
         - HopfBraidingAndDoubles
+        - HopfieldModelThermodynamics
+        - HopfieldNetworks
         - HopfologicalAlgebra
         - HorosphericalHomogeneousSpaces
         - HyperbolicDynamicsAndThermodynamicFormalism
@@ -560,8 +585,10 @@ body:
         - IrreducibilityCriteriaAndPrimeDivisors
         - IrregularSingularitiesOfLinearSystems
         - Isoperimetry
+        - IsotropicConvexBodies
         - IterativeMethodsForLinearSystems
         - JackIntegralTransforms
+        - JacobiOperatorsAndIndeterminateMomentProblems
         - JacobianChallenge
         - JacobianChallengePartII
         - JetSchemesAndArcSpaces
@@ -571,6 +598,7 @@ body:
         - K3Surfaces
         - K3SurfacesAndSymplecticBoundedness
         - KLRAlgebras
+        - KPZUniversalityClassDictionary
         - KTheoryFiniteLocalFields
         - KTheoryLowDegrees
         - KacMoody
@@ -593,15 +621,19 @@ body:
         - LaguerreJacobi
         - LangevinAndHamiltonianMonteCarlo
         - LanglandsParameterStacks
+        - LanglandsParametersAndPacketsDictionary
+        - LaplaceTransformConditionalConvergenceAndAbscissae
         - LaplacianEigenvaluesOfGraphs
         - LaplacianSpectraAndSpanningTrees
         - LargeDeviations
         - LatticePackingsAndPerfectForms
+        - LatticeTransferMatrixZ2Gauge
         - LawOfTheIteratedLogarithm
         - LaxEquivalenceAndFiniteDifferenceSchemes
         - LefschetzPencilsAndVanishingCycles
         - LefschetzPencilsAndVanishingCyclesPartII
         - LevelOneAutomorphicFormsForClassicalGroups
+        - LevyItoDecomposition
         - LevyProcesses
         - LiCoefficientsArithmeticFormula
         - LieGroupoidsPoisson
@@ -617,6 +649,7 @@ body:
         - LinearQuadraticControl
         - LinearSystemsAndControl
         - LocalAnabelianGeometry
+        - LocalAnabelianGeometryPartII
         - LocalExplicitReciprocity
         - LocalFieldsRamificationPartII
         - LocalGaloisDeformationRings
@@ -675,15 +708,21 @@ body:
         - MatrixFactorizationsAndSparseElimination
         - MatrixFunctionsAndMatrixEquations
         - MatroidHodgeTheory
+        - MatroidIntersectionCohomology
+        - MatroidKazhdanLusztigPolynomials
         - MatroidOptimization
         - MatroidZetaFunctions
         - MaxPlusSpectralTheory
         - McKaySkewGroup
+        - MeanFieldAndBeliefPropagation
         - MeanWidthAndCauchyFormulas
         - MeansMajorizationAndDiscreteInequalities
+        - MellinBarnesIntegralsMeijerGAndFoxH
+        - MellinTransformOnWeightedSpaces
         - MetaplecticAutomorphicForms
         - MetaplecticAutomorphicFormsPartII
         - MetastabilityAndCapacitiesOfMarkovChains
+        - MinimalRealizationsOfLinearSystems
         - MinimumCostFlowsAndWeightedBipartiteMatching
         - MixedAndNonconformingFiniteElements
         - MixedHodgeModulesAndIrregularHodgeTheory
@@ -691,6 +730,7 @@ body:
         - ModalLogicCompleteness
         - ModelCategoryTheory
         - ModpRepresentationsOfGL2OverLocalFields
+        - ModularCategoryCongruenceAndGalois
         - ModularCharactersAndBlocksPartII
         - ModularCovariantDifferentialEquations
         - ModularCurves
@@ -748,6 +788,7 @@ body:
         - NonordinaryCMSpecialValues
         - NonsymmetricTannakaReconstruction
         - NormalAndPoissonApproximationForDependentSums
+        - NormalFormOfSmoothMaps
         - NumberFieldEnumeration
         - OcneanuRigidity
         - OddOrderTheorem
@@ -755,6 +796,7 @@ body:
         - OneStepMethodsForODEs
         - OnlineConvexOptimization
         - OnlineLearningAndLittlestoneDimension
+        - OpenTightBindingChain
         - OperatorAlgebraDynamics
         - OperatorKTheory
         - OperatorMonotoneFunctionsAndMatrixMeans
@@ -776,6 +818,7 @@ body:
         - PDE
         - PELModuli
         - PELModuliPartII
+        - PSHAlgebras
         - PadicDifferentialEquationsAndRigidCohomology
         - PadicDifferentialEquationsAndRigidCohomologyPartII
         - PadicExtensionFamilies
@@ -798,6 +841,7 @@ body:
         - PartitionFunctionAsymptotics
         - PatternRacesAndPenneysGame
         - PeckOrdersAndGaussianUnimodality
+        - PercolationOnGaltonWatsonTrees
         - PerfectAndChordalGraphs
         - PerfectSamplingAndMixingTimes
         - PerfectoidQuotients
@@ -832,8 +876,10 @@ body:
         - PortfolioTheory
         - PositiveDefiniteSequencesAndToeplitzForms
         - PositiveMass
+        - PositiveOperatorsAndMuntzTheorems
         - PositiveScalarCurvature
         - PositiveSelfSimilarMarkovProcesses
+        - PositivstellensatzAndHilbertSeventeenth
         - PotentialAutomorphyDworkMotivesPartII
         - PotentialAutomorphyInfrastructure
         - PotentialAutomorphyInfrastructurePartII
@@ -882,6 +928,7 @@ body:
         - QuasiHopfAlgebrasAndTwists
         - QuasiMonteCarloSparseGridsAndTractability
         - QuasiRiemannHypothesis
+        - QuasilinearHyperbolicSystems
         - QuasirandomGraphs
         - QuasiregularMaps
         - QuaternionArithmetic
@@ -889,14 +936,18 @@ body:
         - QuaternionicModularForms
         - QueueingModels
         - QueueingNetworksAndReversibility
+        - QueueingTheory
         - QuiverRepresentationsPartII
         - RamanujanGraphs
         - RamificationOfCompleteDiscretelyValuedFields
         - RamseyNumbers
         - RandomClosedSetsAndBooleanModels
+        - RandomGraphConnectivity
         - RandomGraphs
         - RandomMatrices
         - RandomProjectionsAndSketching
+        - RandomRecursiveTreesAndPreferentialAttachment
+        - RandomSums
         - RandomTelegraphProcess
         - RandomTessellations
         - RandomWalkFluctuationTheory
@@ -917,6 +968,7 @@ body:
         - RealSurfacePeriodIndex
         - RealVariableHarmonicAnalysis
         - RealZerosOfRandomPolynomials
+        - RedeiReciprocityAndEightRanks
         - ReductiveGroups
         - ReductiveGroupsPartII
         - ReductiveGroupsPartIII
@@ -931,6 +983,7 @@ body:
         - RelativeFarguesFontainePartII
         - RelativeJacobiansAndIntegralCurveModels
         - RelativisticQuantumFieldTheory
+        - RenewalTheoryInInfiniteMean
         - RenyiDivergenceAndPrivacy
         - RepresentationTheory
         - ResolutionOfSingularitiesCharacteristicZero
@@ -968,8 +1021,10 @@ body:
         - SchurComplementsAndInertia
         - ScoreBasedDiffusion
         - SecondKindIntegralEquations
+        - SecondOrderArithmetic
         - SecondOrderRandomFields
         - SeibergWittenTheory
+        - SelfSimilarFragmentations
         - SelmerIwasawaCohomology
         - SelmerIwasawaCohomologyPartII
         - SemiRiemannianFoundations
@@ -1005,6 +1060,7 @@ body:
         - SoftmaxCrossEntropyAndAttention
         - SolidAnalyticRings
         - SolitaryWavesAndBlowUp
+        - SolvingPolynomialEquationsByRadicals
         - SpanningTreesAndShortestPaths
         - SpatialCoxAndClusterProcesses
         - SpatialLinearPredictionAndLikelihood
@@ -1051,6 +1107,7 @@ body:
         - SplinesAndMultiresolution
         - SporadicOrders
         - SpringerResolutionAndCharacteristicCycles
+        - SquaredRectanglesAndElectricalNetworks
         - StableHeightProcess
         - StableHomotopyKTheory
         - StableHomotopyKTheoryPartII
@@ -1063,6 +1120,7 @@ body:
         - StableRegularity
         - StableSupremumLadder
         - StackPointsAndResidualGerbes
+        - StaggeredMassBipartiteLattices
         - StandardDistributions
         - StatisticalLearningTheory
         - SteinFunctionAlgebras
@@ -1076,9 +1134,11 @@ body:
         - StokesReciprocity
         - StringOrientation
         - StrongPerfectGraphTheorem
+        - StrongRenewalTheoremBelowOneHalf
         - StronglyRegularAndMooreGraphs
         - StronglyRegularGraphsAndDesigns
         - SubadditiveAndMultiplicativeErgodicTheorems
+        - SubcriticalBooleanPercolation
         - Subfactors
         - SubspaceTheorem
         - SuccessiveMinima
@@ -1100,14 +1160,17 @@ body:
         - TauberianBoundaryConvergence
         - TaubesGromov
         - TeichmullerGeometry
+        - TemperedDistributionsHomogeneousAndPrincipalValue
         - TemperleyLieb
         - TemperleyLiebOperatorAlgebras
         - TensorFibreFunctorsAndReconstruction
         - TensorGroupActionsAndEquivariantization
         - TensorMoritaAndCentres
         - TensorProductCombinatorics
+        - TensorTriangularGeometryDictionary
         - ThetaSeries
         - ThresholdFunctionsAndMargins
+        - TightBindingCoherenceConstant
         - TimeFrequencyAnalysis
         - TimeHarmonicScattering
         - TimeReversalOfMarkovChains
@@ -1126,10 +1189,12 @@ body:
         - TracesOnCStarAlgebras
         - TriangulineVarietyAndItsLocalModel
         - TropicalAndBerkovichArithmetic
+        - TurningPointsAndUniformAiryExpansions
         - TuttePolynomialAndArrangements
         - TwistedAutomorphicDescents
         - TwoKacMoodyAlgebras
         - TypeAHeckeAlgebras
+        - TypeCotype
         - TypeTwoComputability
         - UMDSpaces
         - UniformInfinitePlanarTriangulation
@@ -1150,12 +1215,15 @@ body:
         - VirtualFundamentalClassPartII
         - VonNeumannAlgebras
         - WaveEquationsOnLorentzianManifolds
+        - WeakStabilityConditions
         - WeightsInEtaleCohomology
         - WeilConjectures
         - WeilPositivityAndLiCriterion
         - WellQuasiOrdersAndKruskal
+        - WidthsOfFunctionClasses
         - WienerChaosAndMalliavinCalculus
         - WilksLambdaAndMANOVA
+        - WrappedFukayaCategoriesDictionary
         - Yamabe
         - YangMillsConnectionsAndCaloricGauge
         - YoungIntegrationAndRoughPaths

@@ -4541,6 +4541,38 @@ The Langlands representations L(Δ) and L(m) are the quotient-convention represe
 
 Checks: the Langlands segment representation agrees with Z on cuspidal singletons, gives the generic derivative line, and separates longer segments from Z. Three tests fix the empty, single, and unordered conventions for Langlands multisegments. Three tests of the involution check fixed cuspidals, the square of the involution, and a changed longer segment.
 
+### SR.5.4 Inertial types and their K-types
+
+**Inertial types and their K-types** (*inertial-k-types*). Let F be a finite extension of ℚ_p,
+n ≥ 1, G = GL_n(F) and K = GL_n(O_F), and let rec be the classical correspondence of
+*classical-llc-normalization*, normalized by arithmetic reciprocity. An inertial type is a
+representation τ : I_F → GL_n(ℂ) with open kernel that extends to the Weil group W_F. For every
+inertial type τ there is a finite-dimensional smooth irreducible complex representation σ(τ) of K
+such that, for every irreducible smooth complex representation π of G, the restriction of π to K
+contains σ(τ) if and only if the parameter ρ_π with rec(ρ_π) ≅ π has restriction to I_F isomorphic to τ and monodromy operator N = 0; in
+that case π|_K contains σ(τ) with multiplicity one. The Hecke algebra End_G(c-Ind_K^G σ(τ)) of
+*compact-induction* is commutative. As σ(τ) factors through a finite quotient of K, it is defined
+over a number field: for every field C of characteristic zero with an isomorphism ι of an
+algebraic closure of C onto ℂ, after a finite extension of C there is a representation σ(τ)_C of K
+on a C-vector space with `σ(τ)_C ⊗_{C,ι} ℂ ≅ σ(τ)`. The statement is [CEGGPS] Theorem 3.7, the
+inertial local Langlands correspondence in the potentially crystalline case, with the model of
+[CEGGPS] §3.13; it is not derived in this section. Like the classical correspondence of
+*classical-llc-normalization*, it is an input theorem here: the construction of σ(τ) behind
+[CEGGPS] Theorem 3.7, as a summand of the representation of K induced from the semisimple
+Bushnell–Kutzko type of the Bernstein component corresponding to τ, is not part of this roadmap.
+[CEGGPS] normalize rec by geometric
+reciprocity, which under the transport by inversion of *classical-llc-normalization* replaces
+the restriction of ρ_π to I_F by its dual, so the K-type they attach to τ satisfies the condition above for τ∨.
+*Needs:* *classical-llc-normalization*, *bernstein-components*, *bernstein-decomposition*,
+*compact-induction*, *distinguished-cuspidal-types*.
+
+**Checks.** For n = 1, σ(τ) is the character u ↦ τ(Art_F(u)) of O_F^× with the arithmetic Art_F;
+a source normalized by geometric reciprocity attaches to τ the inverse character, which is the one
+attached here to τ⁻¹. For n = 2 and trivial τ, σ(τ) is the trivial representation of K: the
+trivial representation of G, whose parameter is unramified with N = 0, contains it once, while the
+Steinberg representation, whose parameter is unramified with N ≠ 0, has no K-fixed vector, so the
+condition N = 0 cannot be dropped.
+
 ### Examples
 
 The checks follow GL_1, where the top derivative is the coefficient module and J(V) = V, through
@@ -4918,6 +4950,7 @@ integral local families of SR.5.
 |---|---|---|
 | SR.4.3 / *gln-generators* | IntegralHeckeAndGaloisDeterminants IHG.3a.1 / Integral GLn Hecke polynomial | Characteristic-double-coset T_i and the `q^{i(i−1)/2}` factors; determinant characteristic polynomials and traces are supplied by IHG.0 / Characteristic polynomial and trace of a determinant. |
 | SR.4.5 / *gsp4-spin-polynomial*, *gsp4-galois-comparison* | IntegralHeckeAndGaloisDeterminants IHG.3a.2 / GSp4 dual-spin Hecke polynomial | The reciprocal-polynomial identity uses `Polynomial.reflect 4`; this roadmap's (T₀,T₂,T₁) are the consumer's (T₀,T₁,T₂). IHG.0 owns characteristic polynomials, traces and reciprocal determinant identities. |
+| SR.5.4 / *inertial-k-types* | CompletedCohomologyAndLocalGlobalCompatibilityPartII §§6.2–6.3 / prescribed inertial type tests | Arithmetic reciprocity here; the consumer's geometric normalization r_p uses the K-type attached here to τ∨. |
 
 ## Scope and ownership
 
@@ -5416,3 +5449,4 @@ Locators use the printed page numbers of the following editions.
 - [DHKM2] J.-F. Dat, D. Helm, R. Kurinczuk and G. Moss, *Moduli of Langlands parameters*, [arXiv:2009.06708v3](https://arxiv.org/pdf/2009.06708v3).
 
 - [Kramer] L. Kramer, *Locally Compact Groups and Lie Groups*, Chapter 1, version of 19 May 2020, Lemma 1.41, Proposition 1.43 and Theorem 1.44, pp. 17–19, [author copy](https://www.uni-muenster.de/AGKramer/content/ch1.pdf).
+- [CEGGPS] A. Caraiani, M. Emerton, T. Gee, D. Geraghty, V. Paškūnas and S. W. Shin, *Patching and the p-adic local Langlands correspondence*, Camb. J. Math. 4 (2016), [arXiv:1310.0831v5](https://arxiv.org/pdf/1310.0831v5); Theorem 3.7, p. 41, and §3.13, pp. 48–49, in the arXiv pagination.
