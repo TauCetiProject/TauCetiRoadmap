@@ -17,8 +17,9 @@ are specified here. PivotalSpherical supplies fusion specializations, not the
 general nonsemisimple proof. Layers 0–1 establish bimodules, duality and
 braided induction; Layer 2 establishes Morita composition and tensor-functor
 duality; Layer 3 connects these to braided centres and proves categorical
-Lagrange. Layer 4 specifies regular, opposite-dual and unit-block
-bimodule examples with their explicit component comparisons.
+Lagrange. Layer 4 specifies regular, opposite-dual, unit-block and
+projective-representation module examples, and their explicit
+simple-object/coinduced-cocycle comparisons.
 
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
@@ -569,6 +570,109 @@ wrong diagonal unit annihilates the block. In `Vec⊕Vec` the two
 cross blocks are zero, so construction of a bimodule action alone must
 not assert indecomposability, nonzeroness or Morita invertibility.
 
+### 4.4 The projective subgroup representation action
+
+For a finite group G, a subgroup L and a normalized multiplicative
+2-cocycle ψ on L, use the native twisted group algebra `k_ψ[L]` and
+its finite-dimensional module category to model `Rep_ψ(L)`. Consume the
+native dictionary with factor-set representations; ψ is specified data,
+including on the zero module. An ordinary representation W of G acts
+on N by `Res_L^G(W)⊗N`, with L-operator
+`ρ_W(l)⊗ρ_N(l)`. Reuse native `IsProjectiveRep.tensorProduct`
+with factor sets 1 and ψ, and `IsProjectiveRep.comp` for restriction:
+they already give product
+`ψ(l,l') (ρ_W(ll')⊗ρ_N(ll'))`. Supply the category-level tensor morphisms,
+vector associator and unit constraints. The ordinary restriction
+functor's native carrier is `Rep.resFunctor`; explicitly package its
+strong monoidal tensor/unit comparisons instead of assuming that an
+ordinary restriction signature already includes them.
+
+Prove this is an exact module category over `Rep_k(G)` for all ψ,
+without assuming `Rep_k(G)` or `Rep_ψ(L)` semisimple. Restriction
+preserves projectives since k[G] is free over k[L]. For a projective
+restricted module, reduce its tensor action to the regular module and
+construct the twisted-free comparison
+`e_l⊗v ↦ e_l⊗ρ_N(l)⁻¹(v)` from the ordinary regular module tensored
+with N to `k_ψ[L]⊗N_underlying`. Check its inverse and L-action,
+then pass to direct summands. There is no division by |G| or |L|.
+Semisimple indecomposable examples are a specialization, not the
+hypothesis needed for the action construction. The general exact
+classification uses the Morita comparison in §2.2 and the pointed
+simple-object construction in §4.5; do not infer it from tensor formulas
+alone. No Hopf structure on the twisted group algebra is required.
+*Needs:* §0.3 for restriction of actions and tensor comparisons;
+FiniteTensorAndExactModuleCategories §§1.1, 2.1 for module coherence
+and projectivity; InductionRestriction §§7.2–7.3 for the native
+factor-set/twisted-algebra dictionary and native tensor/inflation
+theorems; Mathlib `Rep.resFunctor`;
+[EGNO] Example 7.4.9 and Corollary 7.12.20, pp. 136–137, 158.
+
+**Checks.** ψ=1 gives the ordinary restriction action. For the Pauli
+factor set on C₂×C₂, tensor an ordinary representation with the
+2-dimensional projective one and check that the factor set is still ψ,
+not ψ² or ψ⁻¹. In characteristic p, `G=L=C_p` and ψ=1 gives the
+regular action on a nonsemisimple representation category; the unit
+module need not be projective, although the module category is exact.
+
+### 4.5 Simple-object associators and the Shapiro presentation
+
+For the untwisted finite pointed category `Vec_G`, compare its module
+actions with weak G-actions by actual functors `F_g` and compositors.
+If the action is specified by module associators
+`m_(g,h,z):(gh)⊲z→g⊲(h⊲z)`, the weak-action compositor
+`F_g F_h→F_(gh)` is the inverse of this map. Preserve that direction.
+For a finite semisimple indecomposable module category, prove the simple
+objects form a transitive G-set X; choose a simple with stabilizer L
+and identify X with G/L. Extend the chosen simple-action isomorphisms
+by finite sums to the full semisimple category, retaining their scalar
+associators and gauge changes.
+
+Let `A=Fun(X,kˣ)` with `(g·f)(b)=f(g⁻¹b)`.
+On simple-object coordinates define
+`Ψ(g,h,b)=m_(g,h,h⁻¹g⁻¹b)`. Show the module pentagon is precisely
+`Ψ(gh,t,b)Ψ(g,h,b)=Ψ(g,ht,b)Ψ(h,t,g⁻¹b)`.
+Compare A with the native coinduced trivial L-module, using coset
+inversion where required by its left/right function convention. Apply
+native Shapiro in degree 2 to the additive ℤ-module `Additive(kˣ)`;
+do not try to regard the units as a k-vector space. On normalized
+cocycles the restriction is `ψ(l,l')=Ψ(l,l',L)`.
+Give the cochain-level comparison and its gauge maps, not only the
+abstract cohomology isomorphism.
+
+For explicit reconstruction choose representatives r(b) with r(L)=e
+and define `a(g,b)=r(gb)⁻¹ g r(b)∈L`. From ψ reconstruct
+`Ψ(g,h,b)=ψ(a(g,g⁻¹b),a(h,h⁻¹g⁻¹b))` and
+`m_(g,h,z)=Ψ(g,h,ghz)`.
+Check the cocycle equation, change of representatives and change of
+ψ by a coboundary. Compare this direct simple-object presentation with
+ConcreteFusionCategories' algebra model at ω=1, including the
+left/right module and coset-inversion adapters. Module equivalence
+permits stabilizer conjugation; for `L'=qLq⁻¹`, the transported
+cocycle on L' is `ψ(q⁻¹xq,q⁻¹yq)` up to a coboundary, with those
+actual domains.
+
+Finally compare this parametrization with §4.4 through the regular
+`Rep_k(G)`/`Vec_G` Morita witness of §2.2, including its dual tensor
+reversal/inversion adapter. The statement for Rep(G) is the
+indecomposable exact-module classification of [EGNO] Corollary 7.12.20;
+its semisimple instances explain Example 7.4.9. Equality of parameter
+sets by itself is not a Morita equivalence proof.
+*Needs:* §§2.2, 4.4; ConcreteFusionCategories §§1.1–1.2 at ω=1 for
+the algebra-model construction and classification;
+CohomologyOfGroups §§1.4, 6.1 for Shapiro and normalized cochains;
+Mathlib `groupCohomology.coindIso` with integral coefficients;
+[EGNO] Example 7.4.10, Exercise 7.4.11, Remark 7.4.12,
+pp. 137, and Corollary 7.12.20, p. 158.
+
+**Checks.** L=G gives a one-simple category and the original factor
+set; L=1 gives the free transitive simple set and a trivial H² class.
+For a nonnormal C₂ subgroup of S₃, test the representative formula
+and pentagon at all three cosets. A wrong unshifted associator or the
+forward compositor gives a different cochain; test the displayed
+shift and inverse rather than silently normalizing them away.
+The rank is |G:L| for the pointed simple-object model, not the number
+of irreducible projective L-representations in §4.4.
+
 ## Scope and ownership
 
 This roadmap owns module-functor/bimodule comparisons, dual tensor categories,
@@ -616,7 +720,8 @@ module products and Morita/centre comparisons.
 
 [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
 Mathematical Surveys and Monographs 205, AMS, 2015, Remark 7.1.5,
-Examples 7.4.2 and 7.4.5, Exercise 7.4.4, §§7.11–7.12, 7.16–7.17,
+Examples 7.4.2, 7.4.5, 7.4.9–7.4.10, Exercises 7.4.4 and 7.4.11,
+Remark 7.4.12, §§7.11–7.12, 7.16–7.17,
 8.5, 8.7 and 8.12, especially Theorems 7.12.11, 7.12.16, 7.17.4, 7.17.6, Proposition 8.7.1
 and Theorem 8.12.3.
 
