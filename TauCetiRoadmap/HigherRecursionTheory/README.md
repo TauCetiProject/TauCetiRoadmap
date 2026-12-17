@@ -201,11 +201,12 @@ of `x` succeeds, and each such run is decidable.
 
 ### 1.2 `Σ¹₁`, `Π¹₁` and `Δ¹₁`
 
-A predicate `p : ℕ → Prop` is `Σ¹₁` when one oracle program `c` gives
+A predicate `p : ℕ → Prop` is `Σ¹₁` (`IsSigma11`) when one oracle program `c` gives
 `p n ↔ ∃ x : ℕ → ℕ, ¬ (Code.eval (x : ℕ →. ℕ) c n).Dom`: a quantifier over Baire space in
 front of a `Π⁰₁` condition, in Kleene normal form, with the same program for every witness. It is
-`Π¹₁` when its negation is `Σ¹₁`, and `Δ¹₁` when it is both. The same definitions apply to
-pointsets, and relativize to an oracle `z` (`Σ¹₁(z)`, `Δ¹₁(z)`) by joining `z` to the witness.
+`Π¹₁` (`IsPi11`) when its negation is `Σ¹₁`, and `Δ¹₁` (`IsDelta11`) when it is both. The same
+definitions apply to pointsets, and relativize to an oracle `z` (`Σ¹₁(z)`, `Δ¹₁(z)`) by joining
+`z` to the witness.
 
 Prove:
 
