@@ -814,6 +814,68 @@ class CheckFingerprintChangesTest(unittest.TestCase):
                     self.assertEqual((before[goal][:2], after[goal][:2]), ((7, end), (7, end)))
                     self.assertEqual((7, before[goal][2], after[goal][2]), asked)
 
+    def listed(self) -> dict[str, dict[str, tuple[int, int, str]]]:
+        """goal -> {key: (line, end, fp)} of Alpha's items in each goal's list, as `carried` reads them."""
+        tree = cf.gg.GoalTree(self.root)
+        goals, problems, _withdrawn, _own = cf.gg.assess(self.root, tree, frozenset())
+        self.assertEqual(problems, [])
+        return {g.stem: {g.closure.slug[u]: (u.line, u.end, tree.fingerprint(u)[:cf.gg.FP_SHOWN])
+                         for u in g.closure.units if g.closure.slug[u].startswith("Alpha.")} for g in goals}
+
+    def test_span_of_a_numbered_line_that_names_no_id(self) -> None:
+        # `1. ...` under `### Remarks` names no id of its own: `1` reaches it as a paragraph, `Remarks.1` as the item
+        # of the list, and a list that reaches it both ways names it by the id that cites it most. It is the item,
+        # up to the next number, whichever id a list reads first, as the check has it under each key: the
+        # paragraph's span would end at the blank line
+        text = ("# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n### Remarks\n\n"
+                "1. Prove the bound over a field.\n\n   It holds at every prime.\n\n2. Prove the converse.\n")
+        second = ("at every prime", "at every place")
+
+        def roots(*names: str) -> str:
+            return "\n\n[[root]]\n".join(f'roadmap = "{n}"' for n in names)
+
+        rows = (({"Beta": "1"}, ("Beta",), EDIT), ({"Gamma": "Remarks.1"}, ("Gamma",), EDIT),
+                ({"Beta": "1", "Gamma": "Remarks.1"}, ("Beta", "Gamma"), EDIT),
+                ({"Beta": "1", "Gamma": "Remarks.1"}, ("Gamma", "Beta"), EDIT),
+                ({"Beta": "Remarks.1", "Gamma": "1", "Delta": "1"}, ("Beta", "Gamma", "Delta"), second))
+        for cited, order, edit in rows:
+            with self.subTest(order=order, edit=edit[0]):
+                self.setUp()
+                self.write("Alpha", text)
+                for name, ident in cited.items():
+                    self.write(name, cites(ident, name.lower()))
+                self.goal("Named", roots(*order))
+                self.commit()
+                [(key, before)] = self.listed()["Named"].items()
+                self.write("Alpha", text.replace(*edit))
+                after = self.listed()["Named"][key]
+                self.assertEqual((before[:2], after[:2]), ((9, 12), (9, 12)))
+                code, output = self.run_check()
+                self.assertEqual(code, 1, output)
+                asked = self.asked(output)
+                self.assertIn((9, key, before[2], after[2]), asked)
+                self.assertEqual({k for _n, k, a, b in asked if k != "Alpha.1.1"}, {"Alpha.1", "Alpha.Remarks.1"})
+        # with Alpha unchanged, a goal read first or citations read in another order change no list
+        for case in ("goal added", "citations reordered"):
+            with self.subTest(case):
+                self.setUp()
+                self.write("Alpha", text)
+                self.write("Beta", cites("1"))
+                self.write("Gamma", cites("Remarks.1", "gamma"))
+                self.write("Top", "# Roadmap: top\n\n### 1.1 Base\n\n*Needs:* Beta §1.1, Gamma §1.1.\n")
+                self.goal("Named", roots("Top") if case == "citations reordered" else roots("Beta", "Gamma"))
+                self.commit()
+                before = self.listed()["Named"]
+                if case == "goal added":
+                    self.goal("First", roots("Gamma"))
+                    (self.root / "goals" / "First.toml").rename(self.root / "goals" / "0First.toml")
+                else:
+                    self.write("Top", "# Roadmap: top\n\n### 1.1 Base\n\n*Needs:* Gamma §1.1, Beta §1.1.\n")
+                self.assertEqual(self.listed()["Named"], before)
+                code, output = self.run_check()
+                self.assertEqual([k for _n, k, _a, _b in self.asked(output)],
+                                 ["Top.1.1"] if case == "citations reordered" else [], output)
+
     def rename_beside(self, before: list[str], after: list[str]) -> None:
         """Alpha's paragraphs `before` become `after`, labels whose keys are all `Alpha.A` (`one_key`), and a goal's
         root follows `Aα`, renamed `Aβ` and edited: the check asks for the transition the goal's list carries."""

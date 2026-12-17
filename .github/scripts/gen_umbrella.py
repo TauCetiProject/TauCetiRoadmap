@@ -1324,7 +1324,8 @@ class Roadmap:
         bold label (for a bold label), the next numbered item (for an item of a numbered list),
         or the end of its paragraph. A line that names an id of its own (`unit_name`) has the span of that
         id's definition, whichever id reached it first: `1. **aux.** ...` is item 1, whether `§1.1.1` or
-        `§aux` is read first."""
+        `§aux` is read first. An item of a numbered list that names none is the whole item, even where an id
+        reaches it as a paragraph: `1. ...` under `### Remarks` is one unit as `§1` and as `§Remarks.1`."""
         units = self.units()
         if line in units:
             return units[line]
@@ -1334,6 +1335,8 @@ class Roadmap:
         d = self.readme.find_definition(name[1], name[0] == "layer") if name else None
         if d is not None and d[0] == line:
             how = d[3]
+        elif name is None and how.startswith("paragraph") and NUMBERED.match(self.readme.lines[line - 1]):
+            how = "enumerated"
         rd = self.readme
         lines = rd.lines
         self.row(line)
