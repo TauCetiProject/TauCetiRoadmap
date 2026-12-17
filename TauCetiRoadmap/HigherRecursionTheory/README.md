@@ -985,8 +985,8 @@ sequence computes a path from its jump, and `HYP` is closed under the jump.
 Prove (Montalbán VI.7): every computable linear order with no hyperarithmetic descending sequence
 is isomorphic to an initial segment of `ω₁ᶜᵏ·(1 + η)` (with `η` the order type of `ℚ`). Route:
 `a ∼ b` iff `[a, b]` is well-ordered; each class is well-ordered, since a hyperarithmetic set with
-no least element yields a hyperarithmetic descending sequence; the quotient is `1`, `1 + η` or
-`1 + η + 1`; and non-final classes have type `ω₁ᶜᵏ` by §4.2.
+no least element yields a hyperarithmetic descending sequence; for a nonempty order the quotient
+is `1`, `1 + η` or `1 + η + 1`; and non-final classes have type `ω₁ᶜᵏ` by §4.2.
 
 *Needs:* §§2.4, 4.2, 5.3, 7.2.
 
