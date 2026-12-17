@@ -3,6 +3,8 @@ Copyright (c) 2026 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib
+import TauCeti.GroupTheory.HaagerupProperty.DirectedUnion
+import TauCeti.GroupTheory.HaagerupProperty.FreeGroup
 
 /-!
 # Approximation, deformation and rigidity of finite factors: target signatures
@@ -20,7 +22,8 @@ Stated here:
 
 * relative property (T) of the pair `(ℤ² ⋊ SL₂(ℤ), ℤ²)`, and of `(ℤ² ⋊ G, ℤ²)` for every
   nonamenable subgroup `G ≤ SL₂(ℤ)` (Layer 3);
-* the Haagerup property of the free group of every rank (Layer 4).
+* the Haagerup property of the free group of every rank (Layer 4), for Tau Ceti's
+  `TauCeti.HasHaagerupProperty`.
 
 Not statable at the pins, and therefore not stated:
 
@@ -35,8 +38,7 @@ Not statable at the pins, and therefore not stated:
 
 noncomputable section
 
-open Filter Topology
-open scoped ComplexOrder ENNReal
+open scoped ENNReal
 
 namespace TauCetiRoadmap.FactorRigidity
 
@@ -96,24 +98,13 @@ theorem relativePropertyT_inl_of_not_isAmenableDiscrete.{u}
 
 /-! ## Layer 4: Haagerup approximation -/
 
-/-- A function `φ : G → ℂ` on a group is positive definite when
-`Σᵢ Σⱼ conj(cᵢ) cⱼ φ(gᵢ⁻¹ gⱼ) ≥ 0` for all finite families `gᵢ ∈ G`, `cᵢ ∈ ℂ`. -/
-def IsPositiveDefinite {G : Type*} [Group G] (φ : G → ℂ) : Prop :=
-  ∀ (n : ℕ) (g : Fin n → G) (c : Fin n → ℂ),
-    0 ≤ ∑ i, ∑ j, star (c i) * c j * φ ((g i)⁻¹ * g j)
-
-/-- A discrete group has the Haagerup property when normalized positive-definite functions
-vanishing at infinity approximate the constant function `1` uniformly on every finite set
-(the net formulation of Anantharaman–Popa, Definition 16.1.1). -/
-def HasHaagerupProperty (G : Type*) [Group G] : Prop :=
-  ∀ (F : Finset G) (ε : ℝ), 0 < ε → ∃ φ : G → ℂ, IsPositiveDefinite φ ∧ φ 1 = 1 ∧
-    Tendsto φ cofinite (𝓝 0) ∧ ∀ g ∈ F, ‖φ g - 1‖ < ε
-
 /-- Haagerup: the free group on any set of generators, in particular `F_n` for `2 ≤ n ≤ ∞`, has
 the Haagerup property (Anantharaman–Popa, Examples 16.1.2, for finite rank; for any rank, extend
-`exp(−t|·|)` by zero from the free subgroup on the generators that occur in a given finite set). -/
+`exp(−t|·|)` by zero from the free subgroup on the generators that occur in a given finite set).
+Tau Ceti proves the countable rank as `TauCeti.hasHaagerupProperty_freeGroup`, and
+`TauCeti.HasHaagerupProperty.of_forall_finset_subset` is the zero-extension step. -/
 theorem hasHaagerupProperty_freeGroup (ι : Type*) :
-    HasHaagerupProperty (FreeGroup ι) := by
+    TauCeti.HasHaagerupProperty (FreeGroup ι) := by
   sorry
 
 end TauCetiRoadmap.FactorRigidity

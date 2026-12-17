@@ -355,7 +355,7 @@ form).
 For a unitary representation on the orthogonal complement of its invariant vectors define spectral
 gap by a finite `F` and `C > 0` with `‖ξ‖² ≤ C Σ_(g∈F) ‖ρ(g)ξ−ξ‖²` (Anantharaman–Popa, Remark
 15.1.2, p. 258: Definition 15.1.1 on that complement); prove equivalence with failure of weak
-containment of the trivial representation there (Corollary 15.1.4). For trace-preserving actions
+containment of the trivial representation there (Definition 15.1.1). For trace-preserving actions
 use the Koopman representation on `L²(M)⊖ℂ1`.
 Build the finite-cylinder Hilbert decomposition for Bernoulli actions of infinite groups
 from VonNeumannAlgebras `V8.BernoulliArbitraryDiscrete` and extend it to a general standard base;
@@ -402,7 +402,7 @@ CStarAlgebras §C4; ClassicalErgodicTheory §0.9.
 
 ### 4.1 Positive-definite functions and the Haagerup property of groups
 
-Define `IsPositiveDefinite φ` for `φ : G → ℂ`: `Σᵢⱼ conj(cᵢ)cⱼ φ(gᵢ⁻¹gⱼ) ≥ 0` for all finite
+Define positive definiteness of `φ : G → ℂ`: `Σᵢⱼ conj(cᵢ)cⱼ φ(gᵢ⁻¹gⱼ) ≥ 0` for all finite
 families. Define conditionally negative-definite functions and prove Schoenberg's theorem that
 `exp(−tψ)` is positive definite for `t > 0` (Anantharaman–Popa, Examples 16.1.2). Define
 `HasHaagerupProperty G`: for every finite `F ⊆ G` and `ε > 0` there is a positive-definite
@@ -419,6 +419,8 @@ Anantharaman–Popa, Definition 16.1.1, p. 273).
   for countable rank use increasing generator weights, since unweighted length is not proper; for
   any rank, given a finite `F`, extend `exp(−t|·|_S)` by zero from the free subgroup on the finite
   set `S` of generators that occur in the elements of `F`.
+
+*In Tau Ceti:* `TauCeti.HasHaagerupProperty` (positive definiteness as positive semidefiniteness of the kernel `(g, h) ↦ φ(g⁻¹h)`), `TauCeti.hasHaagerupProperty_freeGroup` (countable rank), `TauCeti.HasHaagerupProperty.of_forall_finset_subset` (a group has the property when each of its finite subsets lies in a subgroup that has it).
 
 **Checks.**
 
@@ -716,8 +718,8 @@ continuous pointwise in `L²`, with `α_0` the given inclusion and a trace-prese
 `M̃ → M`. An s-malleable deformation uses a one-parameter automorphism group of `M̃` and a
 trace-preserving involution `β` fixing `M` pointwise with `βα_tβ = α_(−t)` (Popa, Strong rigidity
 I, §1; Popa, ICM 2006, §§6.2–6.3). Unlike Popa, Strong rigidity I, §1.4, it does not ask for the
-conditions (a)–(c) of (1.4.3), among them that `M` and `α_1(M)` generate `M̃` and that
-`τ̃(y₁α_1(x)y₂) = τ̃(x)τ̃(y₁y₂)` for `x, y₁, y₂ ∈ M`.
+conditions (a)–(c) of (1.4.3), among them that the linear span of `Mα_1(M)` is weakly dense in
+`M̃` and that `τ̃(y₁α_1(x)y₂) = τ̃(x)τ̃(y₁y₂)` for `x, y₁, y₂ ∈ M`.
 
 - Transversality `‖α_(2t)(x) − x‖₂ ≤ 2‖α_t(x) − E_M(α_t(x))‖₂` for `x ∈ M`.
 - Uniform convergence of `α_t → id` on the unit ball of a relatively rigid subalgebra, and
