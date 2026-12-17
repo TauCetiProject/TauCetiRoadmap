@@ -11507,7 +11507,8 @@ the images in B and B′ of each element of C, is their pushout among weakly com
 generated A₀-algebras (AdicSpacesPartIV F1.5, *weak-completion-universal-property*), with
 reductions `B/π^m ⊗_(C/π^m) B′/π^m`; the `Spwf((B ⊗_C B′)†)` glue to the fibre product `𝔛 ×_𝔜 𝔛′`
 of weak formal schemes, which forms the product frames. The differentials of `Spwf(B)` are
-`Ω¹_(B/A₀) = ⊕_i B dY_i/(dJ)` (AdicSpacesPartIV F1.9, *dagger-differentials*); tensored with ℚ they
+`Ω¹_(B/A₀) = ⊕_i B dY_i/(dJ)`, defined by the presentation formula of AdicSpacesPartIV F1.9
+(*dagger-differentials*) applied over A₀; tensored with ℚ they
 give the overconvergent de Rham complex of the frame on its dagger generic fibre. Prove
 independence of frames,
 finite-dimensionality of each H^i, and, for k perfect and A₀=W(k), bijectivity of semilinear
