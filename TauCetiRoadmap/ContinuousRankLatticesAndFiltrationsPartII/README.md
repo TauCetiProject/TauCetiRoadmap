@@ -1198,15 +1198,16 @@ This roadmap owns:
   - equivariance of projections, and their limits along monotone families of convex sets;
   - finite barycentres in convex sets and along isometric embeddings;
   - fixed sets, fixed points near an orbit, and orbit barycentres as projections;
-  - squared Busemann limits of rays of any constant speed;
 - metric cone structures on CAT(0) spaces: their pairing, box sum, projections onto scaling-stable sets, flat sets, opposite pairs, cancellation sets, and flat sets through compatible opposite pairs;
 - three inequalities: the cube inequality in spaces with the quadrilateral inequality, inductive means, and projections onto three sets;
 - finite L² products, which extend the binary product of CATZeroSpaces 6.1 to finite families and identify their geodesic points, and the CAT(0) property of rescaled spaces; rescaled ultralimits of pointed pseudometric spaces along any ultrafilter, with their completeness for countably incomplete ultrafilters or complete factors; ultralimits of Hadamard spaces and of cones;
 - in the space of L² filtrations of a continuous rank lattice:
-  - the cone theorem and superadditivity of the mixed moment;
+  - the cone structure of the cone theorem, with its box sum and pairing (7.2(b)), and superadditivity of the mixed moment;
   - functional calculus and maps of lattices;
   - opposite filtrations and their cancellation sets;
   - slope maximisers and the canonical filtration of a closed supermodular degree.
+
+Two statements here are made as well by LatticeSystemsWithRealScalingAndPlaces, which owns them and is the roadmap a consumer cites for them: squared Busemann limits of rays of any constant speed (3.1, all of which its 12.1 states) and the Hadamard property of 𝔉(L) (7.2(a), its 2.2 for the shift lattice of its 2.4). They are kept here because 4.1 uses 3.1 and the rest of the filtration strand rests on 7.2(a), and their routes are this roadmap's: 3.1 obtains inequality (c) from the geodesic points of 1.1, and 7.2(a) follows from the dense criterion 1.2 and the convolution midpoints of 7.1.
 
 Stated elsewhere and used here, not restated:
 
@@ -1242,7 +1243,7 @@ Neighbours that use nearby words own other objects.
   - The Euclidean cone over a metric space. The Euclidean plane with its dilations, which 4.1 checks, is such a cone.
   - Rescaled spaces as a separate type, with their completeness. 6.1(b) uses that carrier and adds only that rescaling preserves CAT(0) and geodesic points.
   - Asymptotic cones as Gromov–Hausdorff limits of proper pointed spaces.
-- ArithmeticTensorPricesPartII treats Busemann-convex price pseudometrics on finite sets. It shares only CATZeroSpaces as a supplier.
+- ArithmeticTensorPricesPartII treats Busemann-convex price pseudometrics on finite sets. The only roadmap both rest on is CATZeroSpaces.
 - Tau Ceti `TauCeti.RankDegree` treats lattices with an ℕ-valued strictly monotone modular rank and their Harder–Narasimhan series. 10.3 compares with them in one example of its Checks, without importing them.
 - Base 11.4 forms ultraproducts of continuous rank lattices, a lattice-specific construction. Its metric is an instance of 6.2 (6.2, Checks). No second general carrier is built. The ultralimits of filtrations that the base leaves to this roadmap are 6.3 for X_i = 𝔉(L_i), which are Hadamard spaces with cone structures by 7.2, and o_i = const_0: by 6.3(a) and (b), their rescaled ultralimit is a Hadamard space with a cone structure.
 - The name "radial action" of the source is not used: the action variable of IntegrableSystems has that name.
