@@ -106,5 +106,3 @@ Construct and verify:
 - R. M. Wald, *General Relativity*, University of Chicago Press, 1984 (§5.2).
 - S. Weinberg, *Cosmology*, Oxford University Press, 2008 (§1.5).
 - `leanprover-community/physlib` (Apache 2.0), `Physlib/Cosmology/FLRW/` (prior formalization cited as bibliography).
-
-The book locators above are section or chapter level: equation numbers were not checked against the books.
