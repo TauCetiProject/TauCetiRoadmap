@@ -977,10 +977,12 @@ finite abelian groups.
 
 ### Dependencies
 
-Mathlib Galois theory and roots of unity; 5.2 uses 5.1. The targets are the inversion formula
-of 5.1 and the generation statement of 5.2.
+Mathlib Galois theory and roots of unity; 5.2 uses 5.1. For 5.1–5.2, the targets are the
+inversion formula of 5.1 and the generation statement of 5.2.
 
-5.1–5.2 (for 5.3); Tau Ceti Kummer fields; 5.4 uses 5.3, 5.5 uses 5.4.
+5.1–5.2 (for 5.3); Tau Ceti Kummer fields; 5.4 uses 5.3, 5.5 uses 5.4. For 5.3–5.5, the targets
+are the generation by `n`-th roots of 5.3, the inclusions and the image of 5.4 and the Galois
+group of 5.5.
 
 ## Layer 6: the general polynomial and the theorem of Abel and Ruffini
 
