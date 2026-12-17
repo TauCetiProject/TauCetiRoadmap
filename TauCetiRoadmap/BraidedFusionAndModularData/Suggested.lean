@@ -131,7 +131,8 @@ theorem sMatrix_det_ne_zero_iff [DecidableEq (SimpleClasses C)] :
   sorry
 
 
-/-- README 0.3: scalar double braiding, rather than identity double braiding. -/
+/-- README 0.3: scalar double braiding of simple `X` and `Y`, rather than
+identity double braiding. Its use below is restricted to simple representatives. -/
 def ProjectivelyCentralize (X Y : C) : Prop :=
   ∃ c : ℂ, c ≠ 0 ∧
     (β_ X Y).hom ≫ (β_ Y X).hom = c • 𝟙 (X ⊗ Y)
@@ -302,3 +303,5 @@ theorem projective_action [DecidableEq (SimpleClasses C)]
   sorry
 
 end TauCetiRoadmap.BraidedFusionAndModularData.GeneralField
+
+

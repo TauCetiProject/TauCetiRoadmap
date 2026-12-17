@@ -4,8 +4,9 @@
 the Müger centre, and the equivalence between trivial transparent centre,
 factorizability and invertibility of the modular S-matrix. For modular
 categories it proves the S-matrix square identity, Verlinde formula, Gauss-sum
-relations, the resulting projective action of the modular group, and the
-cyclotomic character-value theorem for fusion Grothendieck rings.
+relations and the resulting projective action of the modular group. For an
+arbitrary fusion category, §4.7 proves the cyclotomic character-value theorem
+for its Grothendieck ring by passing through its centre.
 
 Layers 0 and the pivot-free part of 1.2 work over any algebraically
 closed field `k` of characteristic zero. Trace/matrix Layers 1.1, 2 and §§3.1–3.2 work over `ℂ`;
@@ -276,10 +277,11 @@ Source: [EGNO] Theorem 8.18.1 and Corollary 8.18.2(i); Vafa, Toward classificati
 
 *Needs:* Tau Ceti ribbon, associator, simple-family and fusion-multiplicity APIs; Mathlib integer matrices and roots of unity; PivotalSpherical §10.1 for the spherical/ribbon comparison.
 
-**Complex finite-level refinement.**
+**Finite-level refinement.**
 
-Let C be a complex ribbon fusion category, with finite simple family
-(V_i), unit label 0, dual-label involution, twist scalars θ_i∈ℂˣ and
+Let C be a ribbon fusion category over an algebraically closed
+characteristic-zero field k, with finite simple family (V_i), unit label 0,
+dual-label involution, twist scalars θ_i∈kˣ and
 actual fusion multiplicities N_ij^r=dim Hom(V_r,V_i⊗V_j).
 No invertibility of S, positivity of ribbon dimensions or unitary
 structure is assumed. Prove that all θ_i are roots of unity.
@@ -298,10 +300,12 @@ matrix is not a substitute for its fusion rules.
 
 Form the integer exponent matrix with rows e_0, e_i−e_(i*) and
 the displayed Vafa equations. Prove that these rows span the full
-rational label space, by the finite fusion-matrix argument of [EGNO]
-§8.18, including the positive eigenvector and duality steps of that
-argument. Construct those finite-matrix steps here against the actual
-fusion ring rather than assuming the exponent matrix nonsingular.
+rational label space. Follow the categorical-dimension weighting and
+three finite sums in the proof of [EGNO] Corollary 8.18.2(i), including
+the required nonvanishing of dim(C) and duality identities; that proof does
+not use a positive eigenvector. An alternative direct integer-rank proof
+must be identified as a variant and proved against the actual fusion ring,
+rather than attributed to the [EGNO] argument or assumed as nonsingularity.
 Choose a full-rank square minor with nonzero integer determinant Δ.
 Its adjugate gives θ_i^|Δ|=1 for every i. This produces a common
 positive integer exponent from the finite coefficients; no assertion
@@ -312,7 +316,7 @@ For arbitrary objects X,Y, decompose X⊗Y into simple channels. Balancing
 makes the double braiding c_(Y,X)∘c_(X,Y) act on each channel by
 θ_r/(θ_iθ_j) for simple X=V_i,Y=V_j. Thus the same exponent kills all
 double braidings, including mixed colors; extend by direct sums.
-For an arbitrary complex braided fusion category use PivotalSpherical
+For an arbitrary braided fusion category over k use PivotalSpherical
 §6.8's finite braided spherical pivotalization and faithful braided
 forgetful functor. Lift simple colors, use the conclusion upstairs,
 and descend equality of the actual maps. This does not put a pivotal
@@ -322,8 +326,7 @@ Construct the boundary-full-twist identities on colored multiplicity
 spaces: in a simple-output channel the full twist of an input block
 is its twist divided by the product of its input twists. The common
 exponent therefore works in every tensor arity and for every boundary
-Dehn twist, not merely for a chosen arity. It supplies the level for
-the geometric braided-functor root-stack construction. It does not
+Dehn twist, not merely for a chosen arity. It does not
 make the full braid image finite.
 
 **Checks.** The trivial ribbon category has exponent 1. In Fibonacci
@@ -333,7 +336,10 @@ q(i)q(j)q(k)q(i+j+k)=q(i+j)q(i+k)q(j+k). Symmetric categories remain
 in scope although S is singular; Vafa's theorem must not require modularity.
 
 
-Additional prerequisites for this complex refinement: PivotalSpherical §§2.1, 6.8; actual finite simple families, fusion Hom decompositions and braided spherical forgetting. The exponent matrix and its finite fusion-ring full-rank proof are targets here.
+*Needs for this refinement:* PivotalSpherical §§2.1, 6.8; actual finite
+simple families, fusion Hom decompositions, nonvanishing global dimension
+and braided spherical forgetting. The exponent matrix and its
+categorical-dimension full-rank proof are targets here.
 
 ### 4.2 Centralizer dimensions and projective character criteria
 
@@ -374,7 +380,7 @@ Work over ℂ with a pseudounitary modular fusion category, using its canonical 
 
 For a fusion full K⊆C identify the full semisimple category of X satisfying |S_XY|=d_Xd_Y for every simple Y∈K with (K')^co and (K_ad)'. Construct equality of embedded subcategories, not merely an equality of numeric ranks. Use BasedRingsAndFusionGradings 3.4 for the commutator's closure and the simple-basis comparison; verify the actual double-braiding predicate and both directions of centralization. This refines 4.2's generic adjoint/commutator target under the source's explicit positive modular hypotheses.
 
-Source: [GN] Lemmas `inequality`, `lemma1` and Proposition `key step`, arXiv:math/0610726v1. The original source's dual-first-index S convention is transported to the native convention; the fusion-character identity is derived from §3.3, not an uncorrected printed Verlinde formula.
+Source: [GN] Lemmas 6.5–6.6 and Proposition 6.7. The original source's dual-first-index S convention is transported to the native convention; the fusion-character identity is derived from §3.3, not an uncorrected printed Verlinde formula.
 *Needs:* §§0.1, 1.1–1.2, 3.3, 4.1–4.2; BasedRingsAndFusionGradings §3.4; PivotalSpherical §§6.3, 10.1; Mathlib complex norms, real parts and finite positive sums.
 
 ### 4.5 Modular central series and nilpotent symmetric terms
@@ -383,7 +389,7 @@ For the positive modular category of 4.4 define C^(0)=C, C^(n+1)=(C^(n))_ad, C_(
 
 For a nilpotent braided fusion category over ℂ, derive integer FPdim from the successive finite universal gradings and their neutral adjoint components, terminating at Vec. Apply 4.2's weak-integrality/pseudounitarity theorem to supply the canonical positive structure when the category is modular; do not impose an unrelated prechosen spherical structure. Use the least endpoint for class, with Vec of class zero; no class is assigned to a nonnilpotent category by an unguarded least-number definition.
 
-Source: [GN] Theorem `low = centralizer up`, Corollaries `cor1`, `cor2`; Theorem `upp=low` and the nilpotent-pseudounitary argument cited in `long remark`, arXiv:math/0610726v1. EGNO §4.14 supplies the categorical nilpotence/universal-grading convention.
+Source: [GN] Theorem 6.8, Corollaries 6.9–6.10, Theorem 4.16 and Remark 4.7(6). EGNO §4.14 supplies the categorical nilpotence/universal-grading convention.
 *Needs:* §§0.1, 4.2, 4.4; BasedRingsAndFusionGradings §§3.1–3.2, 3.4; PivotalSpherical §6.3; Mathlib finite orders, natural induction and endpoint minima.
 
 **Checks.** Vec has class zero. A nontrivial pointed modular category has class one: C_ad=Vec and C_pt=C. For Rep(D(G)), the ordinary group-specific formulas and class comparison belong to FiniteGroupDoubleSubcategories, rather than being assumptions of the modular induction here.
@@ -396,18 +402,40 @@ Conversely a tensor automorphism has root-of-unity simple scalars Φ_X from the 
 
 Through the universal-grading character description identify Aut_⊗(Id_C)≃U(C)∨, where the dual is the finite group of complex-valued unit characters. Use finite abelian biduality to construct U(C)≃G(C)∨, with degree of X sent to the character Y↦S_XY/(d_Xd_Y). Prove the evaluation pairing is perfect and this formula is independent of representatives and compatible with tensor degrees. Keep U(C), G(C), their dual groups and their specified isomorphisms distinct; no noncanonical identification with the dual is silently chosen.
 
-Source: [GN] Lemma `invertible`, Lemma `action of Aut`, Theorem `Schneider's iso`, equations `Phi to h`, `ss=s` and their proofs, arXiv:math/0610726v1 §6.1. The source's dual-first-index S convention is transported to the actual native monodromy character here. This scope retains positive modular hypotheses for the column-norm proof.
-*Needs:* §§0.1, 1.1–1.2, 3.3, 4.1, 4.4; BasedRingsAndFusionGradings §§1.2, 3.2; PivotalSpherical §6.3; Mathlib finite abelian characters and biduality; Tau Ceti universal gradings and monoidal natural automorphisms.
+Source: [GN] Lemmas 6.1–6.2, Theorem 6.3 and equations (16)–(17). The source's dual-first-index S convention is transported to the actual native monodromy character here. This scope retains positive modular hypotheses for the column-norm proof.
+*Needs:* §§0.1, 1.1–1.2, 3.3, 4.1, 4.4; BasedRingsAndFusionGradings §§1.2, 3.2; PivotalSpherical §6.3; Mathlib finite abelian characters and biduality; Tau Ceti universal gradings, monoidal natural automorphisms and `TauCeti.monoidalAutCharacterEquiv`.
 
 **Checks.** The semion category has G=U=C₂, with nontrivial monodromy character -1. For Rep(D(S₃)) both groups have order two, consistent with its adjoint dimension 18 and total dimension 36. Symmetric Rep(C₂) has invertible objects but trivial monodromy characters, so modular nondegeneracy is essential. S-unitarity here does not assert unitarizability of the category.
 
 ### 4.7 Cyclotomic character values
 
-For a fusion category C over an algebraically closed characteristic-zero field k and a finite-dimensional irreducible representation ρ of `TauCeti.SplitK0 C`, prove that one root of unity ξ∈k suffices for every character value Tr(ρ([X])) to lie in ℤ[ξ] (`cyclotomic_character_values`). Use BasedRingsAndFusionGradings §§4.1–4.2 for complex semisimplicity, irreducible characters and formal codegrees. Construct the irreducible-character/centre-induction comparison and the root-of-unity argument. Use the canonical spherical pivotalization and prove descent to the original Grothendieck ring, including the two-to-one simple-lift map and its tensor/trace comparison. The statement does not require C itself to be braided or pivotal; the centre supplies the modular data, and descent removes the auxiliary pivotalization.
+For a fusion category C over an algebraically closed characteristic-zero field k and a finite-dimensional irreducible representation ρ of `TauCeti.SplitK0 C`, prove that one root of unity ξ∈k suffices for every character value Tr(ρ([X])) to lie in ℤ[ξ] (`cyclotomic_character_values`). Use BasedRingsAndFusionGradings §§4.1–4.2 for semisimplicity after scalar extension, irreducible characters and formal codegrees.
 
-Source: [EGNO] Theorem 9.3.11.
+First prove the cyclotomic S-matrix input over k: for every modular category
+there is a root of unity ξ∈k such that every S_XY lies in ℚ(ξ) inside k
+([EGNO] Theorem 8.14.7). Derive this from §3.3's exhaustive description of
+fusion-algebra characters over k and the abelian-extension argument using
+`TauCeti.ClassFieldTheory.kroneckerWeber`; finite-order twists alone do not
+supply cyclotomic dimensions or S-entries. For the centre of the spherical
+pivotalization, obtain factorizability from §2.3, trivial transparency from
+§1.2 and invertibility of its k-valued S-matrix from §3.3, rather than using
+the complex-only statement in the second paragraph of §2.3.
 
-*Needs:* §§1.1–1.2, 2.1–2.3, 3.1–3.2, 4.1–4.2; BasedRingsAndFusionGradings §§4.1–4.2; PivotalSpherical §§6.8, 11.1–11.5.
+Construct the irreducible-character/centre-induction comparison and apply
+this cyclotomic S-matrix result. Prove descent to the original Grothendieck
+ring, including the two-to-one simple-lift map and its tensor/trace
+comparison. The statement does not require C itself to be braided or
+pivotal; the centre supplies the modular data, and descent removes the
+auxiliary pivotalization. This section owns existence of some ξ with no
+specified level. ModularCategoryCongruenceAndGalois Layer 3 owns the stronger
+level-dependent statement for entries of its modular lifts and consumes
+§3.3, so it is not a supplier here.
+
+Source: [EGNO] Theorems 8.14.7 and 9.3.11.
+
+*Needs:* §§1.1–1.2, 2.1–2.3, 3.1–3.3, 4.1–4.2;
+BasedRingsAndFusionGradings §§4.1–4.2; PivotalSpherical §§6.8, 11.1–11.5;
+`TauCeti.ClassFieldTheory.kroneckerWeber`.
 
 ## Checks
 
@@ -475,6 +503,10 @@ pinned library the simple-dimension nonvanishing stated by
 PivotalSpherical §6.1 and used in §1.1.
 `TauCeti.ModularGroup.slPresentation` and `TauCeti.ModularGroup.slLift`
 supply the presentation and universal property used in §3.2.
+`TauCeti.monoidalAutCharacterEquiv` supplies the native comparison
+`Aut_⊗(Id_C) ≃ U(C)∨` used in §4.6. The cyclotomic S-matrix argument of
+§4.7 consumes `TauCeti.ClassFieldTheory.kroneckerWeber` from
+`TauCeti/NumberTheory/ClassFieldTheory/ClassFields/KroneckerWeber.lean`.
 
 ### From FuchsianOrbifolds
 
@@ -501,9 +533,9 @@ Verlinde argument.
 ## References
 
 [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
-Mathematical Surveys and Monographs 205, AMS, 2015, §§8.6, 8.13–8.16,
-8.18–8.22 and 9.15, especially Proposition 8.14.2, Corollary 8.14.4,
-Theorem 8.16.1 and Proposition 8.20.12.
+Mathematical Surveys and Monographs 205, AMS, 2015, §§8.6, 8.13–8.22,
+9.3 and 9.15, especially Theorems 8.14.7, 8.16.1 and 9.3.11,
+Proposition 8.14.2, Corollary 8.14.4 and Proposition 8.20.12.
 
 - [DGNO] V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik,
   *On braided fusion categories I*, arXiv:0906.0620, Proposition 3.7 and §3
@@ -511,4 +543,7 @@ Theorem 8.16.1 and Proposition 8.20.12.
 
 - Vafa, *Toward classification of conformal theories*, Physics Letters B 206 (1988).
 
-- [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, arXiv:math/0610726v1, §§4 and 6.2. Original TeX labels above identify the commutator, endpoint and positive modular comparison proofs.
+- [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*,
+  arXiv:math/0610726v2, §§4, 6.1–6.2.
+
+
