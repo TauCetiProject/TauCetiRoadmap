@@ -35,6 +35,10 @@ The coalgebra on C=R⊗R is the **braided** tensor coalgebra:
 Δ_C(r⊗s)=(r¹⊗(r²)₋₁⋅s¹)⊗((r²)₀⊗s²).
 Convolution on maps out of C always uses this coproduct. Identify all
 parenthesizations by the native tensor associators, explicitly in Lean.
+Keep this coalgebra structure explicit, or use a named wrapper when
+forgetting the YD coalgebra object to vector spaces. The automatically
+inferred ordinary Mathlib tensor-product coalgebra uses the flip and is
+not this coalgebra. Reuse its underlying tensor module, not its coproduct.
 For f:C→H and a left H-module M, set
 Φ_M(f)(z⊗t)=z¹⊗f(z²)⋅t. For v:C→k, set
 Ψ(v)(z)=z₋₁ v(z₀). Scalar maps enter H-valued convolutions through u_H.
