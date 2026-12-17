@@ -35,6 +35,14 @@ case is `C*_C ≃ C^rev`. Thus the Morita witness for `C,D` is
 Algebra reconstruction uses right modules. Functors from right `A`-modules
 to right `B`-modules are represented by `(A,B)`-bimodules via `- ⊗_A V`.
 
+Mathlib's `CategoryTheory.endofunctorMonoidalCategory` instead tensors
+F,G as F⋙G, which acts by G(F(X)). The source composition convention
+above is its `MonoidalOpposite`, reversing tensor order while keeping
+natural-transformation arrows. Use this native comparison explicitly;
+an ordinary category equivalence alone does not compare the two tensor
+orders. For left algebra modules the source functor is V⊗_A−; for the
+right-module convention it is −⊗_A V. Retain these sides throughout.
+
 ## Layer 0: tensoring over algebras and module functors
 
 ### 0.1 Relative algebra tensor products
@@ -66,6 +74,55 @@ functors are exact. *Needs:* 0.1 and
 FiniteTensorAndExactModuleCategories §§3.2, 2.2 for reconstruction
 and exactness of module functors;
 [EGNO] Proposition 7.11.1, Lemma 7.11.3 through Proposition 7.11.6.
+
+### 0.3 Ordinary Eilenberg–Watts and the source endofunctor tensor
+
+For a finite-dimensional k-algebra A, construct the equivalence between
+finite-dimensional A-bimodules and k-linear right-exact endofunctors of
+finite-dimensional left A-modules, with V sent to V⊗_A−. The inverse
+evaluates at A and obtains its right A-action from right multiplication
+maps. Construct the presentation comparison on every module, natural
+transformations and mutually inverse comparisons. Prove it is monoidal
+for source composition F∘G by the relative tensor associator and unit.
+Do not assume A is semisimple or that these endofunctors are exact.
+Construct the full right-exact linear endofunctor subcategory and its
+monoidal closure; its objects retain the actual functor and its properties.
+
+Use Mathlib's monoidal opposite of the endofunctor category to express
+source composition, with object formula F(G(X)) and tensor transformation
+formula α_(G(X)) followed by F'(β_X). Give unitors, associator and the
+left-tensoring strong monoidal functor. Compare the right-module version
+of §0.2 with this left-module version, including both opposite algebra
+and tensor-order transports. The equivalence of module categories and
+the equivalence of endofunctor tensor categories are distinct comparisons.
+
+For all modules over a unital k-algebra, use k-linear right-exact functors
+commuting with filtered colimits. Prove these preserve all colimits by
+the finite-sum/cokernel and filtered-union reductions, and establish the
+same tensor equivalence. Integrate the native preadditive-module
+Eilenberg–Watts comparison and its inverse tensor comparison; specialize
+to the one-object preadditive category of A and supply the k-linear,
+left/right-module and finite-dimensional adapters here. Reuse the native
+`TauCeti.ModCat.Bimod.eilenbergWatts`,
+`tensorLeftEilenbergWattsIso` and `eilenbergWattsTensorLeftIso` shapes,
+rather than a second abstract coend or bimodule carrier. Prove that finite
+presentations recover the finite-dimensional statement without requiring
+arbitrary colimits in that finite category.
+
+*Needs:* §0.1; Mathlib `ModuleCat`, linear/additive functors, finite
+presentations, right-exactness, filtered colimits, `MonoidalOpposite`
+and `CategoryTheory.endofunctorMonoidalCategory`; Tau Ceti native
+preadditive module/bimodule tensor, Yoneda and Eilenberg–Watts comparisons
+integrated and specialized in this target.
+
+Source: EGNO Examples 2.3.12 and 2.5.3, Proposition 2.5.4, Remark 2.5.5.
+
+**Checks.** Tensoring by A/(ε) over A = k[ε]/(ε²) is right exact but
+not exact. On left modules, F_V∘F_W sends X to V⊗_A(W⊗_A X);
+the native F_V⋙F_W sends X to W⊗_A(V⊗_A X). Noncommuting matrix-
+idempotent bimodules distinguish these orders. The all-module statement
+retains filtered-colimit preservation; it is not inferred from right
+exactness alone on an infinite module category.
 
 ## Layer 1: dual categories and double centralizers
 

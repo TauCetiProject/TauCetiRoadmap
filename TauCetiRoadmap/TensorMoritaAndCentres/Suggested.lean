@@ -28,4 +28,41 @@ be stated before those constructions.
 
 namespace TauCetiRoadmap.TensorMoritaAndCentres
 
+open CategoryTheory
+
+universe u v
+
+attribute [local instance] CategoryTheory.endofunctorMonoidalCategory
+
+/-- Source composition F∘G uses the native monoidal opposite, README 0.3.
+This is a native wrapper, not a replacement endofunctor category. -/
+abbrev SourceEndofunctors (C : Type u) [Category.{v} C] :=
+  MonoidalOpposite (C ⥤ C)
+
+/-- The actual left-tensoring functor into source-ordered endofunctors. -/
+def tensoringLeftSource (C : Type u) [Category.{v} C] [MonoidalCategory C] :
+    C ⥤ SourceEndofunctors C :=
+  (MonoidalCategory.tensoringLeft C) ⋙ MonoidalOpposite.mopFunctor (C ⥤ C)
+
+/-- Native component formula for the source tensor, not F⋙G. -/
+theorem sourceEndTensor_obj (C : Type u) [Category.{v} C]
+    (F G : C ⥤ C) (X : C) :
+    (MonoidalOpposite.unmop (MonoidalOpposite.mop F ⊗ MonoidalOpposite.mop G)).obj X =
+      F.obj (G.obj X) := by
+  sorry
+
+/-- Horizontal composition retains the natural-transformation arrows. -/
+theorem sourceEndTensorHom_app (C : Type u) [Category.{v} C]
+    {F F' G G' : C ⥤ C} (α : F ⟶ F') (β : G ⟶ G') (X : C) :
+    (Quiver.Hom.unmop (α.mop ⊗ₘ β.mop)).app X =
+      α.app (G.obj X) ≫ F'.map (β.app X) := by
+  sorry
+
+/-- README 0.3: actual tensorator/unit data and their coherence are targets.
+These are suggested forms, never an exhaustive checklist; README is definitive.
+The two component lemmas and this monoidal instance remain admitted. -/
+noncomputable instance tensoringLeftSourceMonoidal (C : Type u)
+    [Category.{v} C] [MonoidalCategory C] : (tensoringLeftSource C).Monoidal := by
+  sorry
+
 end TauCetiRoadmap.TensorMoritaAndCentres
