@@ -1078,7 +1078,10 @@ two as a homomorphism to `ℤˣ` with that subgroup as kernel (`Subgroup.ker_sig
 index is `2`, by `index_normGroup_of_isMulCommutative` for `K` nonarchimedean and by the first item
 below for `ℂ/ℝ`. For `char K ≠ 2` it is also `TauCeti.hilbertSymbolHom d`, whose kernel is the
 group of norms from `K[X]/(X² − d)` (`TauCeti.ker_hilbertSymbolHom`), in the presentation of the
-last item below. Prove that it is a continuous homomorphism with
+last item below; after `d` it takes a proof that this group has index dividing two: the index is
+`1` when `d` is a square (`TauCeti.quadraticNormSubgroup_eq_top_of_isSquare`), and `2` otherwise,
+by `TauCeti.quadraticNormSubgroup_index_eq_two_of_not_isSquare` for `K` nonarchimedean and by the
+first item below for `ℂ/ℝ`. Prove that it is a continuous homomorphism with
 kernel `N_{L/K}(Lˣ)`, nontrivial exactly when `L` is a field, depending on `L` only up to
 `K`-isomorphism, with the following descriptions.
 
@@ -1144,7 +1147,8 @@ Tau Ceti `normGroup`, `index_normGroup_of_isMulCommutative`, `Subgroup.signIndic
 `conductorExponent_le_iff`, `mem_normGroup_iff_dvd_normalizedValuation`, `normalizedValuation`,
 `normalizedValuation_algebraMap`, `IsUnramified.ramificationIndex_eq_one`, `TauCeti.hilbertSymbol`,
 `TauCeti.hilbertSymbol_eq_one_iff_exists_unit_norm_eq`, `TauCeti.hilbertSymbolHom`,
-`TauCeti.ker_hilbertSymbolHom`; Mathlib `Algebra.norm`,
+`TauCeti.ker_hilbertSymbolHom`, `TauCeti.quadraticNormSubgroup_eq_top_of_isSquare`,
+`TauCeti.quadraticNormSubgroup_index_eq_two_of_not_isSquare`; Mathlib `Algebra.norm`,
 `QuadraticAlgebra`, `QuadraticAlgebra.det_toLinearMap_eq_norm`, `Matrix.GeneralLinearGroup.det`,
 `Matrix.GeneralLinearGroup.continuous_det`.
 
@@ -2795,7 +2799,7 @@ The declarations below supply the native arithmetic and cohomology contracts.
 | cohomological dimension, in characteristic zero (Layer 6) | `subsingleton_h3_unitsRep`, `cohomologicalDimensionAt_absoluteGaloisGroup_eq_two`, `strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two` |
 | normalizations of the local Artin map (Layers 6 and 7) | `localArtinMap_uniformizer`, `localArtinMap_eq_frobenius_pow_valuation`, `localArtinMap_quadratic_eq_nontrivial_iff_not_norm`, `localArtinMap_quadratic_eq_hilbertSymbol`, `unramifiedCoordinate_artinMap`, `localCyclotomicCharacter_artinMap_padic`, `localCyclotomicCharacter_artinMap_unit`, `abelianizedLocalCyclotomicCharacter_artinMap_norm`, `geometricArtinMap` |
 | local conductors (Layer 7) | `conductorExponent`, `conductorIdeal`, `characterConductorExp`, `unitFiltration_le_normGroup_iff_upperRamificationGroup_eq_bot`, `conductorExponent_fixedField_ker`, `unitFiltration_conductorExponent_le_normGroup`, `conductorExponent_le_iff` |
-| the norm character of a quadratic étale algebra (§7.2) | `index_normGroup_of_isMulCommutative`, `Subgroup.signIndicatorHom`, `Subgroup.ker_signIndicatorHom`, `TauCeti.hilbertSymbolHom`, `TauCeti.ker_hilbertSymbolHom`, `mem_normGroup_iff_dvd_normalizedValuation`, `normalizedValuation`, `normalizedValuation_algebraMap`, `IsUnramified.ramificationIndex_eq_one`, `TauCeti.hilbertSymbol`, `TauCeti.hilbertSymbol_eq_one_iff_exists_unit_norm_eq` |
+| the norm character of a quadratic étale algebra (§7.2) | `index_normGroup_of_isMulCommutative`, `Subgroup.signIndicatorHom`, `Subgroup.ker_signIndicatorHom`, `TauCeti.hilbertSymbolHom`, `TauCeti.ker_hilbertSymbolHom`, `TauCeti.quadraticNormSubgroup_eq_top_of_isSquare`, `TauCeti.quadraticNormSubgroup_index_eq_two_of_not_isSquare`, `mem_normGroup_iff_dvd_normalizedValuation`, `normalizedValuation`, `normalizedValuation_algebraMap`, `IsUnramified.ramificationIndex_eq_one`, `TauCeti.hilbertSymbol`, `TauCeti.hilbertSymbol_eq_one_iff_exists_unit_norm_eq` |
 | inputs of Layer 7's open targets and of its kernel identity, which the Layer 13 targets read: finite and absolute unit-filtration reciprocity, compactness of the unit groups, the finite Galois levels of the absolute upper filtration, and the two character-conductor consequences | `ClassFormation.artinMap_quotient`, `normResidue_mk`, `normResidue_mk_eq_one_iff`, `conductorExponent_le_iff_upperRamificationGroup_eq_bot`, `LocalFieldsRamification.map_restrictNormalHom_upperRamificationGroup`, `LocalFieldsRamification.artinConductorExponent_le_iff`, `LocalFieldsRamification.finsum_artinConductorExponent_eq_discriminantExponent`, `AlgHom.restrictNormalHom_restrictNormalHom`, `isCompact_unitFiltration`, `finiteIntermediateFieldValuativeRel`, `finiteIntermediateFieldTopology`, `finiteIntermediateField_isNonarchimedeanLocalField`, `finiteIntermediateField_valuativeExtension` |
 | local existence and the local correspondence (Layer 8) | `localAbelianExistence`, `localAbelianExistence_primeToResidueCharacteristic`, `localClassField_unique`, `localClassFieldCorrespondence`, `localClassFieldCorrespondencePrimeToResidueCharacteristic`, `injective_artinMap` |
 | conductors of local class fields (Layer 8; every theorem but the prime-to-`p` form assumes `[CharZero K]`) | `conductorExponent_localClassField_le_iff`, `conductorExponent_localClassFieldPrimeToResidueCharacteristic_le_iff`, `unitFiltrationSupZpowers`, `conductorExponent_localClassField_unitFiltrationSupZpowers`, `conductorExponent_localClassField_unitFiltrationSupZpowers_one_eq_zero` |
