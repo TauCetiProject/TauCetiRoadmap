@@ -46,6 +46,26 @@ Strictness means structural maps are the transports of object equalities,
 not a demand for Lean definitional equality. A strict monoidal groupoid
 need not have inverses as equalities of objects.
 
+**Comparison with source 2-categories.** For EGNO Definitions
+2.12.1–2.12.2 use native `Bicategory` and `Bicategory.Strict`.
+The Hom categories supply vertical composition and identities; two
+whiskerings and `whisker_exchange` supply horizontal composition and
+interchange. In native diagrammatic order `f ≫ h` is source `h∘f`.
+For source 2-cells α:f→g and β:h→i, their horizontal composite
+β∘α is `whiskerLeft f β ≫ whiskerRight α i`, equally
+`whiskerRight α h ≫ whiskerLeft g β`.
+The native associator `(f ≫ g) ≫ h → f ≫ (g ≫ h)` therefore has
+the source direction `h∘(g∘f)→(h∘g)∘f`; its direction must be
+checked after translating composition. Native left/right unitors give
+`f∘id_A→f` and `id_B∘f→f`, respectively. The weak structure
+starts with `CategoryStruct` on objects and 1-cells. Its additional
+`Bicategory.Strict` equalities and `eqToIso` coherence maps induce
+the native `StrictBicategory.category` on those 1-cells. Thus the
+source five strict axioms are compared with both the Hom-category
+laws and the strict coherence data, not just the category of 1-cells.
+These are native convention comparisons; the monoidal strictification
+and crossed-module equivalences keep their separate targets.
+
 ## Layer 0: categorical groups and intrinsic invariants
 
 ### 0.1 Invertibility and equivalences
@@ -340,7 +360,8 @@ prerequisites here.
 ## References
 
 - P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
-  AMS, 2015, §2.11, especially Definition 2.11.4 and Theorem 2.11.5;
+  AMS, 2015, §§2.11–2.12, especially Definition 2.11.4, Theorem 2.11.5
+  and Definitions 2.12.1–2.12.2;
   Theorem 2.8.5 for general strictification.
 - J. C. Baez and A. D. Lauda, *Higher-dimensional algebra V: 2-groups*,
   Theory and Applications of Categories 12 (2004), 423–491,
