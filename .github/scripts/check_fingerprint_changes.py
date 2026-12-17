@@ -165,12 +165,13 @@ def fingerprint_changes(old: gg.GoalTree, new: gg.GoalTree) -> list[Change]:
 
 
 def moved_items(old: gg.GoalTree, new: gg.GoalTree, base: str) -> list[str]:
-    """For each goal file at both commits that the change edits, each item it publishes under one key from
-    one line at `base` and from another here, not that line carried across (`paired_lines`; the same line
-    when the README is unchanged): two lines have the key (`**A.**` and `**Aα.**`), and a root moved from
-    one to the other (`Aα` to `A`) carries what the list records for the key, its mark, to another
-    section, though no fingerprint the check compares changes. Nothing is read for a change that edits no
-    goal file; a goal that does not resolve is `gen_goals.py --validate`'s to report."""
+    """For each goal file at both commits whose roots or excluded layers the change edits, each item it
+    publishes under one key from one line at `base` and from another here, not that line carried across
+    (`paired_lines`; the same line when the README is unchanged): two lines have the key (`**A.**` and
+    `**Aα.**`), and a root moved from one to the other (`Aα` to `A`) carries what the list records for the
+    key, its mark, to another section, though no fingerprint the check compares changes. Nothing is built
+    for a change that edits no goal file's roots or exclusions; a goal that does not resolve is
+    `gen_goals.py --validate`'s to report."""
     then = {p.name: p for p in gg.goal_paths(old.root)}
     paired, _removed = gg.paired_roadmaps(old, new)
     out, inventory = [], {}
@@ -179,6 +180,8 @@ def moved_items(old: gg.GoalTree, new: gg.GoalTree, base: str) -> list[str]:
         if was is None or was.read_bytes() == path.read_bytes():
             continue
         try:
+            if all(gg.load_goal(was).get(k) == gg.load_goal(path).get(k) for k in ("root", "exclude")):
+                continue        # a description or `assignable` edited: the goal names what it named
             before, after = gg.GoalFile(old, was).closure, gg.GoalFile(new, path).closure
         except (gg.GoalError, SystemExit):
             continue
