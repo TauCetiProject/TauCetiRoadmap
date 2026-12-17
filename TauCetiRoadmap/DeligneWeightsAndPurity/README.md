@@ -1332,7 +1332,7 @@ Its API includes:
   height zero and length `r`. Its height at `k≤r` is the kth ordinate of
   the stalk Newton polygon; it is `∞` for `k>r`. Embed the slope data into `ℝ` and
   use the supplied associated polygon as the common public polygon carrier. Prove
-  equality of these heights and compatibility with §0.7's polygon order and
+  equality of these heights and compatibility with NewtonPolygons §0.1's polygon order and
   canonical interpolation. The finite list presents the heights of this common
   polygon carrier.
 
@@ -1357,7 +1357,7 @@ Its API includes:
 
 - Replacing `diag(1,q)` by `diag(1,q²)` over `𝔽_(q²)` retains slopes `0`,`1`, not `0`,`2`.
 
-*Needs:* [0.13](#013-eigenvalues-of-tensor-products-contragredients-and-hom-spaces), [AddValuation](#from-mathlib-and-tau-ceti), [Multiset.sort](#from-mathlib-and-tau-ceti), [0.14](#014-eigenvalues-of-exterior-powers), [NewtonPolygons §§0.6–0.7 (slope data and the common polygon carrier)](#newtonpolygons-0607-slope-data-and-the-common-polygon-carrier).
+*Needs:* [0.13](#013-eigenvalues-of-tensor-products-contragredients-and-hom-spaces), [AddValuation](#from-mathlib-and-tau-ceti), [Multiset.sort](#from-mathlib-and-tau-ceti), [0.14](#014-eigenvalues-of-exterior-powers), NewtonPolygons §0.1 (common polygon carrier) and §0.6 (slope presentations and reconstruction).
 
 (Sources: [WII](#references), §1.10 (1.10.6), p. 183.)
 
@@ -3509,7 +3509,7 @@ Uniform density of matrix coefficients and square-character approximation for th
 
 Normalized Haar, character orthogonality, class-function density and conjugacy separation, including `SU(2)` density `(2/π)sin²θ`. The compact-quotient disintegration, continuous clopen conditional masses and Dini uniform decay are targets of §3.7 here; the nullity of proper algebraic subsets of `ℓ`-adic symplectic cosets is a target of §3.6 here. Uses: [5.16](#516-the-abstract-hadamardde-la-vallée-poussin-theorem), [5.17](#517-the-compact-form-of-weil-monodromy), [5.19](#519-character-decay-and-degree-fibre-equidistribution), [10.6](#106-finite-field-satotate-for-elliptic-families), [3.7](#35-open-arithmetic-monodromy-of-the-radical-quotient-and-a-density-zero-set-of-points), [3.6](#35-open-arithmetic-monodromy-of-the-radical-quotient-and-a-density-zero-set-of-points).
 
-#### NewtonPolygons §§0.6–0.7 (slope data and the common polygon carrier)
+#### NewtonPolygons §§0.1 and 0.6 (slope data and the common polygon carrier)
 
 Use the finite slope data of NewtonPolygons §0.6, its cumulative heights and the associated polygon,
 with the order-preserving embedding of rational slopes into real slopes.
