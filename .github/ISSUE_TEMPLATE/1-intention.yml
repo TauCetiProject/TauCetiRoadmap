@@ -93,6 +93,7 @@ body:
         - ArithmeticStatisticsPartVI
         - ArithmeticStatisticsPartVII
         - ArithmeticStatisticsPartVIII
+        - ArithmeticTensorPrices
         - ArtinRepresentations
         - AssociationSchemes
         - AsymptoticExpansions
@@ -336,6 +337,7 @@ body:
         - EnriquesSurfacesAndIntegralNonexistence
         - EntropyAndSourceCoding
         - EntropyMethodAndProductConcentration
+        - EntropySpeedAndLiouvillePropertyOfRandomWalks
         - EquiangularLinesAndTwoGraphs
         - Equidistribution
         - Equipments
@@ -583,6 +585,7 @@ body:
         - IrreducibilityCriteriaAndPrimeDivisors
         - IrregularSingularitiesOfLinearSystems
         - Isoperimetry
+        - IsotropicConvexBodies
         - IterativeMethodsForLinearSystems
         - JackIntegralTransforms
         - JacobiOperatorsAndIndeterminateMomentProblems
@@ -838,6 +841,7 @@ body:
         - PartitionFunctionAsymptotics
         - PatternRacesAndPenneysGame
         - PeckOrdersAndGaussianUnimodality
+        - PercolationOnGaltonWatsonTrees
         - PerfectAndChordalGraphs
         - PerfectSamplingAndMixingTimes
         - PerfectoidQuotients
@@ -1130,9 +1134,11 @@ body:
         - StokesReciprocity
         - StringOrientation
         - StrongPerfectGraphTheorem
+        - StrongRenewalTheoremBelowOneHalf
         - StronglyRegularAndMooreGraphs
         - StronglyRegularGraphsAndDesigns
         - SubadditiveAndMultiplicativeErgodicTheorems
+        - SubcriticalBooleanPercolation
         - Subfactors
         - SubspaceTheorem
         - SuccessiveMinima
@@ -1161,6 +1167,7 @@ body:
         - TensorGroupActionsAndEquivariantization
         - TensorMoritaAndCentres
         - TensorProductCombinatorics
+        - TensorTriangularGeometryDictionary
         - ThetaSeries
         - ThresholdFunctionsAndMargins
         - TightBindingCoherenceConstant
@@ -1187,6 +1194,7 @@ body:
         - TwistedAutomorphicDescents
         - TwoKacMoodyAlgebras
         - TypeAHeckeAlgebras
+        - TypeCotype
         - TypeTwoComputability
         - UMDSpaces
         - UniformInfinitePlanarTriangulation
@@ -1207,6 +1215,7 @@ body:
         - VirtualFundamentalClassPartII
         - VonNeumannAlgebras
         - WaveEquationsOnLorentzianManifolds
+        - WeakStabilityConditions
         - WeightsInEtaleCohomology
         - WeilConjectures
         - WeilPositivityAndLiCriterion
