@@ -9,16 +9,16 @@ import TauCeti.LinearAlgebra.Graded.FrobeniusDuality
 all of them finishes neither a layer nor the roadmap.
 
 The stated results are the finite-length splitting lemma
-underlying the perverse weight filtration (§5.4) and the similitude signs and graded
-Frobenius reciprocity of §§8.1–8.2. The latter include generalized-eigenspace
+underlying the perverse weight filtration (§5.4) and the graded
+Frobenius reciprocity of §8.2. The latter includes generalized-eigenspace
 multiplicities, reciprocal polynomials, the middle-degree signs and the global determinant
 relation, without semisimplicity. The Euler characteristic and the alternating Frobenius
 determinant of §8.2 are Tau Ceti's `TauCeti.gradedEulerChar` and `TauCeti.gradedDelta`.
-The self-injectivity and finite-module biduality of §0.1
-and the abelian heart theorem of §2.1 are proved in the pinned Tau Ceti
+The self-injectivity and finite-module biduality of §0.1,
+the abelian heart theorem of §2.1 and the similitude signs of §8.1 are proved in the pinned Tau Ceti
 (`Module.Injective.quotient_self`, `Module.IsReflexive.of_injective_of_finite`,
-`CategoryTheory.Triangulated.TStructure.instAbelianHeartFullSubcategory`) and are not
-restated here.
+`CategoryTheory.Triangulated.TStructure.instAbelianHeartFullSubcategory` and the similitude
+theorems that §8.1 names) and are not restated here.
 
 The geometric headlines require objects absent at the pins: bounded constructible étale
 coefficient categories and their six operations for Verdier/Poincaré duality and flat
@@ -68,41 +68,6 @@ theorem exists_unique_torsion_subobject (P : C → Prop)
       SimpleSubquotientsIn P (cokernel W.arrow) := sorry
 
 end SplittingLemma
-
-section FormSimilitude
-
-variable {F : Type u} [Field F] {V : Type v} [AddCommGroup V] [Module F V]
-  [FiniteDimensional F V]
-
-/-- §8.1: an alternating similitude has determinant `c^(b/2)` and even multiplicities at
-both square roots of its multiplier, computed after extension to an algebraic closure. -/
-theorem form_similitude_det_alt (h2 : (2 : F) ≠ 0) (B : LinearMap.BilinForm F V)
-    (hB : B.Nondegenerate) (halt : B.IsAlt) (φ : V ≃ₗ[F] V) (c : Fˣ)
-    (h : ∀ x y, B (φ x) (φ y) = (c : F) * B x y)
-    (K : Type*) [Field K] [Algebra F K] [IsAlgClosed K]
-    (s : K) (hs : s * s = algebraMap F K (c : F)) :
-    Even (Module.finrank F V) ∧
-      Even (Module.finrank K (Module.End.maxGenEigenspace (φ.toLinearMap.baseChange K) s)) ∧
-      Even (Module.finrank K (Module.End.maxGenEigenspace (φ.toLinearMap.baseChange K) (-s))) ∧
-      LinearMap.det φ.toLinearMap = (c : F) ^ (Module.finrank F V / 2) := by
-  sorry
-
-/-- §8.1: the sign of a symmetric similitude is the parity of its generalized `-s`
-eigenspace. The formula retains `s^b` in odd rank and permits nonsplit coefficient fields. -/
-theorem form_similitude_det_symm (h2 : (2 : F) ≠ 0) (B : LinearMap.BilinForm F V)
-    (hB : B.Nondegenerate) (hsymm : B.IsSymm) (φ : V ≃ₗ[F] V) (c : Fˣ)
-    (h : ∀ x y, B (φ x) (φ y) = (c : F) * B x y)
-    (K : Type*) [Field K] [Algebra F K] [IsAlgClosed K]
-    (s : K) (hs : s * s = algebraMap F K (c : F)) :
-    let mPlus := Module.finrank K (Module.End.maxGenEigenspace (φ.toLinearMap.baseChange K) s)
-    let mMinus := Module.finrank K (Module.End.maxGenEigenspace (φ.toLinearMap.baseChange K) (-s))
-    Even ((Module.finrank F V : ℤ) - mPlus - mMinus) ∧
-      algebraMap F K (LinearMap.det φ.toLinearMap) = (-1) ^ mMinus * s ^ Module.finrank F V ∧
-      algebraMap F K (LinearMap.det φ.toLinearMap) =
-        (-1) ^ (Module.finrank F V - mPlus) * s ^ Module.finrank F V := by
-  sorry
-
-end FormSimilitude
 
 section GradedReciprocity
 

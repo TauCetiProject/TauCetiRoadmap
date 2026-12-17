@@ -18,7 +18,7 @@ Layer 0 holds the duality theorem, Layers 5 to 8 the other results above. Layer 
 
 Layer 0 extends finite-level duality and traces, and Layer 1 builds the higher cycle theory. Layer 2 supplies abstract hearts and the detailed perverse calculus. Layer 3 treats normalized ramified coefficients and comparison maps before Layer 4 applies them to stronger Lefschetz and blow-up statements. Layer 5 adds perverse weights and decomposition, using the imported Weil II theory. Layers 6 and 7 construct trace classes and identify local terms by contraction or normal cones; §7.6 computes Lefschetz numbers of finite-order automorphisms on compactly supported cohomology. Layer 8 isolates the linear algebra exported to functional equations. In each subsection, the named API records the intended interface, and the Checks distinguish the definition from plausible incorrect alternatives. `Suggested.lean` records only signatures expressible using the pinned carriers; the geometric and enhanced constructions remain targets of this README.
 
-`Suggested.lean` states the theorems on finite-length splitting, signs of similitudes and graded Frobenius reciprocity expressible using the pinned carriers.
+`Suggested.lean` states the theorems on finite-length splitting and graded Frobenius reciprocity expressible using the pinned carriers.
 
 ## Conventions
 
@@ -7467,8 +7467,8 @@ with diagonal entries `ζ_j` and `α_j` in degrees `i_j`, so that `(g∘Fr^m)^*`
 nonzero. Hence `R_g(t) = Σ_j (−1)^{i_j} ζ_j α_j t/(1 − α_j t)` and `R_g(∞) = −Σ_j (−1)^{i_j} ζ_j`, minus the
 alternating trace of `g^*`. The series `R_g` has integer Taylor coefficients and does not involve `ℓ`, so its value at
 infinity is rational and independent of `ℓ`; it is also an algebraic integer, as a trace of a finite-order operator,
-hence an integer. The trace of `(g⁻¹)^*` is the complex conjugate of the trace of `g^*` under any embedding
-`ℚ̄_ℓ → ℂ`, and the latter is rational; this gives `Lef(g, X) = Lef(g⁻¹, X) = −R_g(∞)`.
+hence an integer. The alternating trace of `(g⁻¹)^*` is the complex conjugate of the alternating trace of `g^*` under any
+embedding `ℚ̄_ℓ → ℂ`, and the latter is rational; this gives `Lef(g, X) = Lef(g⁻¹, X) = −R_g(∞)`.
 
 Use [Deligne-Lusztig-1976] Proposition 3.3; [Dudas-Michel-2015] Proposition 13.1 (iii) and Corollary 13.2.
 
@@ -7680,7 +7680,7 @@ only then this simplifies to `det(φ)=(−1)^{m_−}c^{b/2}`. In odd rank retain
 Work with the following additional hypotheses. `char F ≠ 2`; form perfect and `ε`-symmetric; `φ` a similitude with
 factor `c`; no semisimplicity of `φ`.
 
-Name the resulting statement formSimilitudeDeterminant. In `Suggested.lean`, `form_similitude_det_alt` states the alternating determinant and even self-paired multiplicities, and `form_similitude_det_symm` states the symmetric multiplicity parity and both determinant signs. Both use scalar extension to an algebraically closed field and a chosen square root `s` of the multiplier.
+Name the resulting statement formSimilitudeDeterminant.
 
 *In Tau Ceti:* (a) `LinearMap.det_mul_det_eq_of_compl₁₂_eq_smul`; (b) `LinearMap.BilinForm.IsAlt.even_finrank`, `LinearMap.BilinForm.even_finrank_maxGenEigenspace_of_isAlt_of_compl₁₂_self_eq_smul`, `LinearMap.BilinForm.det_eq_pow_of_isAlt_of_compl₁₂_self_eq_smul`; (c) `LinearMap.BilinForm.even_finrank_sub_finrank_maxGenEigenspace_of_compl₁₂_self_eq_smul`, `LinearMap.BilinForm.det_eq_neg_one_pow_mul_pow_of_compl₁₂_self_eq_smul`, `LinearMap.BilinForm.algebraMap_det_eq_neg_one_pow_mul_pow_of_compl₁₂_self_eq_smul`, `LinearMap.BilinForm.det_eq_neg_one_pow_finrank_sub_mul_pow_of_compl₁₂_self_eq_smul`.
 
