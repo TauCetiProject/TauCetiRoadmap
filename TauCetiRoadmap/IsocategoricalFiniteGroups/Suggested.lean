@@ -31,7 +31,7 @@ def Isocategorical (k : Type u) [Field k]
 
 theorem isocategorical_refl (k : Type u) [Field k]
     (G : Type v) [Group G] [Fintype G] : Isocategorical k G G := by
-  exact ⟨Equivalence.refl, ⟨inferInstance⟩⟩
+  exact ⟨CategoryTheory.Equivalence.refl, ⟨inferInstance⟩⟩
 
 theorem Isocategorical.symm {k : Type u} [Field k]
     {G H : Type v} [Group G] [Fintype G] [Group H] [Fintype H]
