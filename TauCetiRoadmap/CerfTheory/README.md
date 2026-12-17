@@ -1256,13 +1256,9 @@ function of `x²` in the smooth form of Whitney's theorem on even functions.
   Definitions 2.11 and 2.12 and Theorem 4.5, for §3.5's indefinite form; Theorem 1.4 (maps to
   `[0, 1]`), Lemmas 2.13 and 4.10 and the remark before Theorem 4.5, for §3.5's connected-level-set
   form.
-- M. Borodzik and W. Buczyńska, [*Families of Morse functions for manifolds with
-  boundary*](https://arxiv.org/abs/2507.15847), arXiv:2507.15847 (2025): Definition 3.12 (the
-  standard unfolding of an interior birth–death point) and Proposition 3.15 (versality of the
-  standard unfoldings), for §2.2.
-- V. Arnold, S. Gusein-Zade and A. Varchenko, *Singularities of Differentiable Maps*, Vol. I,
-  Birkhäuser (1985): §8 (versal deformations and the versality theorem), as cited by Borodzik and
-  Buczyńska, for §2.2.
+- H. Whitney, *Differentiable even functions*, Duke Math. J. 10 (1943) 159–160: the theorem that
+  an even smooth function of x is a smooth function of `x²`, as cited by Tau Ceti's
+  `Function.Even.exists_contDiff_apply_sq_eq`, for §2.2.
 - R. Gompf and A. Stipsicz, *4-Manifolds and Kirby Calculus*, Graduate Studies in Math. 20, AMS
   (1999): §4.2 (Theorem 4.2.12) for §3.5, and the uniqueness of 3- and 4-handles for §6.2.
 - A. Hatcher and J. Wagoner, *Pseudo-isotopies of compact manifolds*, Astérisque 6 (1973): the
