@@ -22,17 +22,13 @@ acting on `F(t₁, …, tₙ)` is `F(s₁, …, sₙ)`, over which `F(t₁, …,
 general polynomial `Xⁿ + a₁Xⁿ⁻¹ + ⋯ + aₙ` over `F(a₁, …, aₙ)` is irreducible for `n ≥ 1` and has
 Galois group `Sₙ` for every `n`, and for `n ≥ 5` none of its roots is expressible by radicals
 (Abel–Ruffini). For natural numbers `a`, `b` the quintic `X⁵ − aX + b` has Galois group `S₅` over
-`ℚ` whenever it is Eisenstein at a prime and `b < a`. A complex number is constructible with ruler
-and compass exactly when it lies in the smallest subfield of `ℂ` closed under square roots, exactly
-when it lies in a tower of quadratic extensions of `ℚ`; its degree is then a power of `2`, and the
-regular `n`-gon is constructible exactly when `φ(n)` is a power of `2`, that is, when `n` is a power
-of `2` times a product of distinct Fermat primes (Gauss–Wantzel). Finally, for a monic integer
+`ℚ` whenever it is Eisenstein at a prime and `b < a`. Finally, for a monic integer
 polynomial `f` that is separable over `ℚ`, the proportion of primes `p ≤ N` for which `f mod p` is
 separable with a given factorization pattern tends to the proportion of elements of `Gal(f/ℚ)` with
 that cycle type.
 
 The roadmap rests on Mathlib's splitting fields, Galois correspondence, Dedekind's independence of
-characters, cyclotomic fields and the field `solvableByRad` of elements expressible by radicals.
+characters and the field `solvableByRad` of elements expressible by radicals.
 From Tau Ceti it takes the Galois groups of polynomials of the [Galois groups of polynomials]
 roadmap (the faithful action on roots, the cubic and quartic classification, the resolvent cubic,
 factorization patterns modulo primes), Dedekind's reduction theorem of [Number field arithmetic]
@@ -57,9 +53,8 @@ finite Galois group, with their equivariance and their value at the trivial char
 Layer 1 extends isomorphisms to splitting fields and bounds their degree. Layer 2 builds the
 Lagrange resolvents of a cyclic extension, Layer 3 the Kummer correspondence. Layer 4 states the
 formulas of Cardano and Ferrari, with proofs in `Suggested.lean`. Layer 5 treats the action of `Sₙ`
-on rational functions, the general polynomial and the theorem of Abel and Ruffini. Layer 6 builds
-ruler-and-compass constructions and proves the Gauss–Wantzel theorem. Layer 7 proves the density
-theorem for factorization patterns modulo primes.
+on rational functions, the general polynomial and the theorem of Abel and Ruffini. Layer 7 proves
+the density theorem for factorization patterns modulo primes.
 
 ## Conventions
 
@@ -84,11 +79,6 @@ theorem for factorization patterns modulo primes.
 - **Resolvents.** `(η, y)` is `lagrangeResolvent σ n η y`, an `F`-linear map in `y`. The sum runs
   over `k < n` for the given `n`, which the statements tie to the order of `σ`; at `n = 0` the
   resolvent is `0`.
-- **Constructibility.** Points of the plane are complex numbers. A point is constructible when
-  `IsRulerCompassConstructible` holds; the regular `n`-gon with centre `0` and vertex `1` is
-  constructible when `e^{2πi/n}` is (Stewart, Definition 20.5, p. 231, with the proof of
-  Lemma 20.9, p. 232). `constructibleField` is the smallest subfield of `ℂ` that contains a square
-  root of each of its elements.
 - **Factorization patterns.** For `f ∈ ℤ[X]` and a prime `p`, `Polynomial.factorDegrees f p` is
   the multiset of degrees of the monic irreducible factors of `f mod p`, with multiplicity, and
   `Equiv.Perm.fullCycleType` is the cycle type of a permutation with fixed points counted as
@@ -701,138 +691,6 @@ Tau Ceti's Galois theory of symmetric algebras for 5.2, whose route is the one o
 Layer 1 enters 5.2 only through the alternative route by 1.2, and 5.3 through 1.1; 5.3 uses 5.1
 and 5.2 for the Galois group of the general polynomial; 5.4 uses only Mathlib and Tau Ceti.
 
-## Layer 6: constructible numbers and the theorem of Gauss and Wantzel
-
-### 6.1 Ruler and compass
-
-*Needs:* Mathlib `Subfield`, affine lines `line[ℝ, a, b]`, `Metric.sphere`.
-
-**Definitions.** `IsRulerCompassConstructible z` (Stewart, Definitions 7.2 and 7.4, pp. 91–92;
-Escofier, §5.1, p. 79): `0` and `1` are constructible, and so is every intersection point of two
-distinct lines through constructible points, of such a line with a circle whose centre is
-constructible and whose radius is the distance between two distinct constructible points, and of
-two distinct such circles. `constructibleField`: the smallest subfield of `ℂ` that contains a square
-root of each of its elements (Stewart's Pythagorean closure of `ℚ`, Definition 7.6, p. 92). By
-the definition as an infimum it contains every `z` with `z² ∈ constructibleField`, and it lies in
-every subfield of `ℂ` closed under square roots.
-
-- **Geometry and algebra agree** (`isRulerCompassConstructible_iff`): `z` is constructible exactly
-  when `z ∈ constructibleField` (Stewart, Theorem 7.7, p. 93; Escofier, §5.5, p. 83, and §5.7,
-  p. 85; Milne, Lemma 1.36 and Theorem 1.37, p. 22, for constructible real lengths).
-
-*Proof route.* Stewart's two stages. Constructible points form a subfield closed under square roots
-and complex conjugation, by explicit constructions (sum, product and inverse through parallels and
-similar triangles, square roots through the mean proportional). Conversely each
-intersection point is the solution of a linear or quadratic equation over the field generated by
-the coordinates of the earlier points and their conjugates, so an induction on the construction
-keeps it in `constructibleField`; the field is stable under conjugation, because conjugation maps
-it to a subfield closed under square roots.
-
-**Checks.**
-- One step from `{0, 1}` gives `−1`, `2` and `(1 ± i√3)/2` (circle–circle and line–circle
-  intersections), and all of them lie in `constructibleField`.
-- `i` is constructible: it lies on the circle of radius `1` around `0` and on the perpendicular
-  bisector of `−1` and `1`, which is the line through the two intersection points of the circles
-  of radius `2` around `−1` and `1`.
-- `constructibleField` is stable under complex conjugation.
-- Negative control: allowing circles of radius `0` adds nothing, but allowing intersections of a
-  line with itself would make every point of the line through `0` and `1` constructible,
-  including `∛2`; the distinctness conditions are essential.
-
-### 6.2 Quadratic towers and degrees
-
-*Needs:* 6.1; Mathlib `IntermediateField.adjoin`, `minpoly`.
-
-- **Towers** (`mem_constructibleField_iff_exists_tower`): `z ∈ constructibleField` exactly when
-  there are `β₀, …, β_{r−1} ∈ ℂ` with `βᵢ² ∈ ℚ(β₀, …, β_{i−1})` and `z ∈ ℚ(β₀, …, β_{r−1})`
-  (Stewart, Theorem 7.11, p. 97; Milne, Theorem 1.37 (b), pp. 22–23, for real numbers and
-  positive radicands).
-- **Degrees** (`exists_natDegree_minpoly_eq_two_pow`): a constructible number is algebraic over
-  `ℚ` and its minimal polynomial has degree a power of `2` (Stewart, Theorem 7.12, p. 98;
-  Escofier, §5.5, p. 83; Milne, Corollary 1.38, p. 23).
-
-*Proof route.* The union of all such towers is a subfield closed under square roots, which gives
-`⊆`; each tower lies in every subfield closed under square roots, which gives `⊇`. In a tower each
-step has degree `1` or `2`, so `[ℚ(β) : ℚ]` is a power of `2` and so is the degree of `z`, which
-divides it.
-
-**Checks.**
-- `∛2` has degree `3`, so the cube cannot be duplicated (Stewart, Theorem 7.13, p. 99).
-- `cos(2π/9)` has degree `3`, so the angle `2π/3` cannot be trisected (Stewart, Theorem 7.14,
-  p. 99).
-- Negative control: degree a power of `2` is not sufficient: a root of an irreducible quartic over
-  `ℚ` with group `S₄` (`X⁴ + X + 1`) has degree `4` but is not constructible, since its Galois
-  closure has degree `24`.
-
-### 6.3 Galois extensions of degree `2ᵏ`
-
-*Needs:* 6.2; Mathlib `Sylow.exists_subgroup_card_pow_succ`, the Galois correspondence; Tau Ceti
-`TauCeti.IntermediateField.exists_sq_mem_range_adjoin_simple_eq_of_finrank_eq_two`.
-
-- **Galois `2`-extensions are constructible** (`le_constructibleField_of_finrank_eq_two_pow`): if
-  `L ⊆ ℂ` is finite Galois over `ℚ` of degree `2ᵏ`, then `L ⊆ constructibleField` (Stewart,
-  Proposition 20.4, p. 231, stated for normal extensions, which are the Galois extensions in
-  characteristic `0`, and Theorem 20.1, p. 230; Milne, Theorem 3.24 with Lemma 3.25, p. 44, for
-  subfields of `ℝ`).
-
-*Proof route.* A group of order `2ᵏ` has a chain of subgroups `1 = G₀ ⊂ G₁ ⊂ ⋯ ⊂ G_k = G` with
-`|Gᵢ| = 2ⁱ` (`Sylow.exists_subgroup_card_pow_succ`; each `Gᵢ` has index `2` in `Gᵢ₊₁`). The fixed
-fields form a tower of quadratic extensions from `ℚ` to `L`, and a quadratic extension in which
-`2 ≠ 0` is generated by a square root
-(`TauCeti.IntermediateField.exists_sq_mem_range_adjoin_simple_eq_of_finrank_eq_two`); 6.2
-concludes.
-
-**Checks.**
-- `ℚ(ζ₁₇)` has degree `16`, so `ζ₁₇` is constructible.
-- `ℚ(√2, √3)` has degree `4` and lies in `constructibleField`.
-- Negative control: Galois is needed: `ℚ(α)` for a root `α` of `X⁴ + X + 1` has degree `4` but is
-  not contained in `constructibleField` (6.2, third Check).
-
-### 6.4 The theorem of Gauss and Wantzel
-
-*Needs:* 6.1, 6.2, 6.3; Mathlib `IsCyclotomicExtension.finrank`,
-`Polynomial.cyclotomic.irreducible_rat`, `Nat.pow_of_pow_add_prime`, `Nat.fermatNumber`, the
-multiplicativity of the totient and its value at prime powers.
-
-- **Algebraic form** (`exp_mem_constructibleField_iff_totient`): for `n ≠ 0`,
-  `e^{2πi/n} ∈ constructibleField` exactly when `φ(n)` is a power of `2`.
-- **Number theory** (`Nat.totient_eq_two_pow_iff`): `φ(n)` is a power of `2` exactly when
-  `n = 2ᵏ p₁ ⋯ p_r` with distinct Fermat primes `pᵢ = 2^{2^m} + 1`, `m ≥ 0`.
-
-Composing them with 6.1 gives the theorem of Gauss and Wantzel
-(`isRulerCompassConstructible_exp_iff`): for `n ≠ 0`, and in particular for `n ≥ 3`, the regular
-`n`-gon is constructible with ruler and compass exactly when `n` is a power of `2` times a product
-of distinct Fermat primes (Stewart, Theorem 20.13, p. 234; Milne, Theorem 5.12, pp. 66–67). It
-is derived in `Suggested.lean`
-from the two statements above and 6.1, and is not a separate target. Stewart states only this
-Fermat-prime form, and the two statements above are the totient form of its two halves. The
-exponent `m = 0` is allowed, so that `3 = 2^{2^0} + 1` is a Fermat prime and the triangle is
-constructible; the printed statement, which asks for positive exponents, leaves out `3`.
-
-*Proof route.* The route differs from Stewart's proof (p. 234), which treats the prime powers
-dividing `n` one at a time and does not use the totient; it is the route of Milne's proof of
-Theorem 5.12, p. 67. `ℚ(e^{2πi/n})` is Galois over `ℚ` of
-degree `φ(n)`, by the irreducibility of the cyclotomic polynomial
-(`Polynomial.cyclotomic.irreducible_rat`, `IsCyclotomicExtension.finrank`).
-If `φ(n) = 2ᵏ`, 6.3 applies; conversely the degree of a constructible number is a power of `2` by
-6.2. For the number theory, write `n = 2ᵏ ∏ pᵢ^{eᵢ}`; `φ` is multiplicative and
-`φ(pᵉ) = p^{e−1}(p − 1)`, both in Mathlib, so `φ(n)` is a power of `2` exactly when every odd
-`eᵢ = 1` and every `pᵢ − 1` is a power of `2`, and a prime `2ʲ + 1` has `j` a power of `2`
-(`Nat.pow_of_pow_add_prime`), so it is the Fermat number `Nat.fermatNumber m`.
-
-**Checks.**
-- For `n ≤ 100000` the set of `n` with `φ(n)` a power of `2` is exactly the set of
-  `2ᵏ p₁ ⋯ p_r` with distinct `pᵢ ∈ {3, 5, 17, 257, 65537}`; it has `147` elements, and those in
-  `[3, 40]` are `3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20, 24, 30, 32, 34, 40`.
-- `n = 7` and `n = 9`: `φ(n) = 6`, so the regular heptagon and nonagon are not constructible.
-- `n = 1, 2`: `e^{2πi/n} = 1, −1` are constructible and `φ(n) = 1 = 2⁰`.
-- Negative control: `n = 0` is excluded: `φ(0) = 0` is not a power of `2`, but `e^{2πi/0} = 1`
-  (division by `0` is `0`) is constructible.
-
-### Dependencies
-
-6.2 uses 6.1, 6.3 uses 6.2, 6.4 uses 6.1, 6.2 and 6.3; Mathlib cyclotomic fields and Sylow theory.
-
 ## Layer 7: densities of factorization patterns
 
 ### 7.1 Counting primes over `ℚ`
@@ -942,9 +800,7 @@ and the Galois group of a Kummer extension as the character group with the expli
 `MvPolynomial.symmetricSubfield` and the fixed field of `Sₙ` in the form on rational functions,
 `genericPolynomial` with its irreducibility and its Galois group `Sₙ` for every `n` and every
 field, the Abel–Ruffini theorem for it over every field and
-the quintic family (Layer 5); ruler-and-compass constructibility, with
-`IsRulerCompassConstructible`, `constructibleField`, the tower and degree characterizations and the
-Gauss–Wantzel theorem (Layer 6); the density theorem for factorization patterns (Layer 7).
+the quintic family (Layer 5); the density theorem for factorization patterns (Layer 7).
 
 **Not owned here.**
 - Galois's theorem in both directions, the radical criterion for finite Galois extensions and its
@@ -1035,12 +891,6 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
   5.3 also owns the irreducibility, by a route that does not use the Galois group, and the theorem
   of Abel and Ruffini; 5.2 owns the fixed field of `Sₙ` on `F(t₁, …, tₙ)` and the degree `n!`, which
   5.59 does not state.
-- Multiquadratic extensions `K(√d₁, …, √dₙ)` with radicands in the base field, their degree `2ⁿ`
-  under square-class independence and their Galois group are the [Multiquadratic] roadmap
-  (Tau Ceti's `TauCeti.Multiquadratic.sqrtTower`). The towers of 6.2 are iterated, each radicand
-  lying in the field generated by the earlier square roots, so the extension need not be
-  abelian. That a quadratic extension with `2 ≠ 0` is generated by a square root is Tau Ceti's,
-  and 6.3 consumes it.
 - The Galois group over a finite field of a polynomial, of order the least common multiple of
   the degrees of its distinct irreducible factors, is [PolynomialsOverFiniteFields] 6.1, whose
   Scope leaves the density of factorization patterns modulo primes to 7.2 here.
@@ -1096,10 +946,6 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
   elements as the degree of its splitting field (5.3, the Galois group).
 - `isSolvable_gal_of_irreducible`, `Equiv.Perm.not_isSolvable`: Abel–Ruffini (5.3).
 - `Polynomial.Gal.galActionHom_bijective_of_prime_degree'`: the prime-degree criterion (5.4).
-- `Sylow.exists_subgroup_card_pow_succ`: subgroups of `2`-groups (6.3).
-- `IsCyclotomicExtension.finrank`, `Polynomial.cyclotomic.irreducible_rat`,
-  `Nat.pow_of_pow_add_prime`, `Nat.fermatNumber`, with the multiplicativity of the totient and
-  its value at prime powers: cyclotomic fields and Fermat primes (6.4).
 - `Rat.HeightOneSpectrum.primesEquiv`: the primes of `𝓞 ℚ` are the rational primes (7.1).
 
 ### From Tau Ceti
@@ -1128,11 +974,6 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
 - `TauCeti.resolventCubic`, `TauCeti.quarticD4Spec_specialize_depressed`
   (`TauCeti/FieldTheory/GaloisGroups/Resolvent/Quartic/Basic.lean`): the resolvent cubic of a
   depressed quartic (4.2).
-- `TauCeti.IntermediateField.exists_sq_mem_range_adjoin_simple_eq_of_finrank_eq_two`
-  (`TauCeti/FieldTheory/IntermediateField/Quadratic.lean`): an intermediate field of degree `2`
-  over a field with `2 ≠ 0` is generated by an element whose square lies in the base (6.3).
-  `TauCeti.Multiquadratic.sqrtTower` (`TauCeti/NumberTheory/Multiquadratic/SquareClass/Basic.lean`):
-  the field generated by square roots of elements of the base (named in *Scope*).
 - `Polynomial.HasFullSymmetricGaloisGroup`,
   `Polynomial.HasFullSymmetricGaloisGroup.nonempty_mulEquiv`,
   `Polynomial.hasFullSymmetricGaloisGroup_iff_natCard_gal_eq_factorial_natDegree`
@@ -1256,10 +1097,6 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
   own with the route through 5.1 and 5.2.
   Named in the Summary, in 5.3 and in *Scope*; not used.
 
-### From [Multiquadratic]
-
-- Layer 0: multiquadratic fields with radicands in the base field, named in *Scope*; not used.
-
 ### From [PolynomialsOverFiniteFields]
 
 - 6.1: the order of the Galois group of a polynomial over a finite field, named in *Scope*; not
@@ -1274,8 +1111,6 @@ Gauss–Wantzel theorem (Layer 6); the density theorem for factorization pattern
 
 - **Solvability by radicals in positive characteristic**, where Artin–Schreier steps join the
   radicals, and the explicit radical formulas for solvable quintics.
-- **Constructions with other instruments**: the marked ruler, origami and conics, which solve the
-  cubic and the trisection.
 - **Effective Chebotarev**: error terms for the density of factorization patterns, which need
   zero-free regions of Artin `L`-functions.
 
@@ -1302,9 +1137,6 @@ the specification:
   fixed field of 5.2), not_solvableByRadicals_genericPolynomial (in
   characteristic `0`, through its own radical-tower predicate) and
   hasFullSymmetricGaloisGroup_X_pow_five_sub_C_mul_X_add_C.
-- POLY/Galois/Constructible.lean, QuadraticTower.lean and Tower.lean: constructibleField,
-  isConstructible_iff_exists_tower, isConstructible_exp_iff_totient, totient_eq_two_pow_iff and
-  eq_top_of_finrank_eq_two_pow; the ruler-and-compass definition and 6.1 are not there.
 - POLY/Galois/Reduction.lean and FrobeniusDensity.lean: tendsto_card_primes_factorDegrees,
   tendsto_card_filter_div_of_hasNaturalDensity and sum_natCard_carrier_filter.
 
@@ -1323,8 +1155,8 @@ two of the hundred theorems of Wiedijk's list:
 
 ## References
 
-- J.-P. Escofier, *Galois Theory*, Graduate Texts in Mathematics 204, Springer, 2001. Used: §5.1,
-  p. 79; §5.5, p. 83; §5.7, p. 85; §10.5, p. 182; §10.6, pp. 183–184; §10.7, pp. 184–186; §10.8,
+- J.-P. Escofier, *Galois Theory*, Graduate Texts in Mathematics 204, Springer, 2001. Used:
+  §10.5, p. 182; §10.6, pp. 183–184; §10.7, pp. 184–186; §10.8,
   pp. 186–188; §12.5.4, p. 211.
 - S. Lang, *Algebra*, revised 3rd ed., Graduate Texts in Mathematics 211, Springer, 2002. Used:
   Chapter V, Theorem 3.1, p. 236; Chapter V, Exercise 8, p. 253; Chapter VI, §2, Example 4,
@@ -1335,20 +1167,16 @@ two of the hundred theorems of Wiedijk's list:
 - V. V. Prasolov, *Polynomials*, Algorithms and Computation in Mathematics 11, Springer, 2004.
   Used: p. 218 (the remark on Frobenius's theorem).
 - I. Stewart, *Galois Theory*, 4th ed., CRC Press, 2015. Used: §1.4, (1.3)–(1.8), pp. 25–27, and
-  (1.11)–(1.12), pp. 28–29; Definitions 7.2, p. 91, 7.4 and 7.6, p. 92; Theorem 7.7, p. 93;
-  Theorem 7.11, p. 97; Theorem 7.12, p. 98; Theorems 7.13 and 7.14, p. 99; Lemma 9.5 and
+  (1.11)–(1.12), pp. 28–29; Lemma 9.5 and
   Theorem 9.6, p. 131; Lemma 15.9, p. 176; Theorem 15.10, p. 177; Lemma 18.13 and Theorem 18.15,
-  p. 210; Theorem 18.16, p. 211; Theorem 20.1, p. 230; Proposition 20.4, Definition 20.5, p. 231;
-  Lemma 20.9, p. 232; Theorem 20.13, p. 234.
+  p. 210; Theorem 18.16, p. 211.
 
 Open-access accounts (secondary sources, for readers without the books above; each was read in
 the version named, and the headlines cite them beside the primary locators):
 - J. S. Milne, *Fields and Galois Theory*, version 5.10, September 2022, 144 pp.,
   [jmilne.org][Milne FT] (CC BY-NC-SA 4.0; the page numbers are those printed in the PDF).
-  Used: Lemma 1.36, Theorem 1.37 and Corollary 1.38, pp. 22–23 (constructible real numbers,
-  6.1–6.2); Proposition 2.7, p. 29 (the bound `[L : K] ≤ n!`, 1.2); Theorem 3.24 and Lemma 3.25,
-  p. 44 (Galois `2`-extensions inside `ℝ`, 6.3); Proposition 4.16, p. 52 (prime degree with two
-  nonreal roots, 5.4); Theorem 5.12, pp. 66–67 (Gauss–Wantzel, by the totient, 6.4); Proposition
+  Used: Proposition 2.7, p. 29 (the bound `[L : K] ≤ n!`, 1.2); Proposition 4.16, p. 52 (prime
+  degree with two nonreal roots, 5.4); Proposition
   5.27, p. 74 (cyclic extensions generated by a resolvent, 2.2); Theorem 5.30 and Remark 5.32,
   pp. 75–76 (the Kummer correspondence for finite index and the pairing, Layer 3); Theorem 5.34,
   p. 77 (Galois's theorem in characteristic `0`); Theorem 5.38 and Corollary 5.39, pp. 79–80 (the
@@ -1365,8 +1193,8 @@ the version named, and the headlines cite them beside the primary locators):
   p. 11 (the density of the primes with a given decomposition type of a monic separable
   `f ∈ ℤ[X]` is the proportion of the Galois group with that cycle pattern, 7.2).
 
-The Cardano and Ferrari formulas of Layer 4, the Lagrange resolvents of 2.1 and the
-ruler-and-compass definition of 6.1 for points of the plane have no open account cited here;
+The Cardano and Ferrari formulas of Layer 4 and the Lagrange resolvents of 2.1 have no open
+account cited here;
 Layer 4 and the identities of 2.1 other than the inversion are proved in `Suggested.lean`.
 
 [Milne FT]: https://www.jmilne.org/math/CourseNotes/FT.pdf
@@ -1382,7 +1210,6 @@ Layer 4 and the identities of 2.1 other than the inversion are proved in `Sugges
 [Inverse Galois]: ../InverseGaloisAndArithmeticFundamentalGroups/README.md
 [Local Galois groups]: ../../Completed/LocalGaloisGroups/README.md
 [Arithmetic dynamics]: ../ArithmeticDynamics/README.md
-[Multiquadratic]: ../../Completed/Multiquadratic/README.md
 [Reflection invariant theory]: ../ReflectionInvariantTheory/README.md
 [PolynomialsOverFiniteFields]: ../PolynomialsOverFiniteFields/README.md
 [SymmetricPolynomialsAndBinaryForms]: ../SymmetricPolynomialsAndBinaryForms/README.md
