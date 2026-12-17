@@ -78,7 +78,7 @@ Define for `U : FLRW`, `G c : ℝ`, `t : ℝ`:
 
 Prove the closure identity `FLRW.densityParameter_add_lambda_add_curvature`: for a `FriedmannSolution` with `hubbleConstant U.a t ≠ 0` at `t ∈ U.I`, `Ω + Ω_Λ + Ω_K = 1`.
 *Needs:* §1.4.
-*Locator:* Wald, *General Relativity* (1984), §5.2. *Prior formalization:* `Physlib/Cosmology/FLRW/DensityParameters.lean`.
+*Locator:* Weinberg, *Cosmology* (2008), §1.5. *Prior formalization:* `Physlib/Cosmology/FLRW/DensityParameters.lean`.
 
 ### 2.3 ΛCDM deceleration, acceleration criteria, and age bounds
 
