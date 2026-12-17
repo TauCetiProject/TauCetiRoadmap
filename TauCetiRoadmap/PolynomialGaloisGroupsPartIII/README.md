@@ -257,8 +257,9 @@ Its API:
   computed from the generators);
 - the column theorems `TauCeti.isPreprimitive_referenceSubgroup_iff`,
   `TauCeti.isSolvable_referenceSubgroup_iff` and `TauCeti.referenceSubgroup_le_alternatingGroup_iff`
-  are restricted to `n ≤ 5`, and `TauCeti.numTransitiveGroups_eq_zero_of_five_lt` is replaced by
-  the vanishing of the count above eleven; their consumers are refactored. Unrestricted, the
+  stay restricted to `n ≤ 5`, as they are at the pinned Tau Ceti, and
+  `TauCeti.numTransitiveGroups_eq_zero_of_six_lt` is replaced by the vanishing of the count above
+  eleven; their consumers are refactored. Unrestricted, the
   primitivity column would assert that `6T6` is primitive (it has `n ≠ 4`) and the solvability
   column that `6T16 = S₆` is solvable (it has `n ≠ 5`); both are false;
 - **the `6T6` comparison**: for `r = (0 2 4)(1 3 5)` and `t = (2 5)`, the closure of `{r, t}` is
@@ -268,8 +269,8 @@ Its API:
   of `t` generate an elementary abelian group of order 8 that `r` permutes cyclically, its
   diagonal `(0 3)(1 4)(2 5)` is central, and the even part with `r` is `V₄ ⋊ C₃ ≅ A₄`.
 
-These statements are not expressible at the pinned Tau Ceti, where
-`TauCeti.TransitiveGroupIndex n` is empty for `n > 5`; they are targets of the evolved family.
+For degrees seven to eleven these statements are not expressible at the pinned Tau Ceti, where
+`TauCeti.TransitiveGroupIndex n` is empty for `n > 6`; they are targets of the evolved family.
 
 *Needs:* the TransGrp generator input; Mathlib `Subgroup.closure`, `alternatingGroup`,
 `MulAction.IsBlock`, `MulAction.IsPreprimitive`; Tau Ceti's native family and its degree-at-most-five
@@ -364,7 +365,7 @@ transitive (`TauCeti.isPretransitive_map_range_galActionHom_iff`); its label exi
 by the labelled classification of 1.4; independence of the numbering is the native API. The label
 determines the order of `f.Gal`, the parity of its action on the roots, primitivity and
 solvability, by the comparison lemmas of `TauCeti.HasGaloisLabel` extended to the new rows. Like
-1.3, this is not expressible at the pinned Tau Ceti for `f.natDegree ≥ 6`.
+1.3, this is not expressible at the pinned Tau Ceti for `f.natDegree ≥ 7`.
 
 *Needs:* Tau Ceti `TauCeti.HasGaloisLabel`, `TauCeti.isPretransitive_map_range_galActionHom_iff`;
 1.3 and 1.4.
@@ -393,7 +394,7 @@ Layer 1; Tau Ceti's polynomial label API (the base roadmap Layer 6).
 ### 3.1 The radical criterion for finite Galois extensions
 
 Let `F` have characteristic zero, let `E/F` be finite Galois, and let
-`ι : E →ₐ[F] AlgebraicClosure F`. Prove (`isSolvable_iff_forall_mem_solvableByRad`)
+`ι : E →ₐ[F] AlgebraicClosure F`. Prove
 
 ```text
 Group.IsSolvable (E ≃ₐ[F] E) ↔ ∀ x : E, ι x ∈ solvableByRad F (AlgebraicClosure F)
@@ -423,6 +424,8 @@ root of unity, and the fixed field `M` is cyclic of degree `p` over `K`
 `IntermediateField.restrictRestrictAlgEquivMapHom_injective`, `IsGalois.normalAutEquivQuotient`,
 `Field.exists_primitive_element`; Tau Ceti `Group.IsSolvable.exists_normal_index_prime`.
 
+*In Tau Ceti:* `TauCeti.isSolvable_iff_forall_mem_solvableByRad` (`TauCeti/FieldTheory/AbelRuffini.lean`).
+
 **Checks.**
 
 - `E = F`: the group is trivial and every element of `F` is in the radical closure; both sides
@@ -439,7 +442,7 @@ root of unity, and the fixed field `M` is cyclic of degree `p` over `K`
 
 ### 3.2 Polynomial forms
 
-- **All roots** (`isSolvable_gal_iff_forall_rootSet_mem_solvableByRad`). For `F` of characteristic
+- **All roots.** For `F` of characteristic
   zero and any `q : F[X]`, `Group.IsSolvable q.Gal` holds exactly when every root of `q` in
   `AlgebraicClosure F` lies in `solvableByRad F (AlgebraicClosure F)`. Route: the splitting field
   of `q` is normal (`Normal.of_isSplittingField`) and separable because the characteristic is zero
@@ -455,6 +458,8 @@ root of unity, and the fixed field `M` is cyclic of degree `p` over `K`
 `isSolvable_gal_of_irreducible`, `Polynomial.Gal.galActionHom_bijective_of_prime_degree`,
 `Equiv.Perm.not_isSolvable`.
 
+*In Tau Ceti:* `TauCeti.isSolvable_gal_iff_forall_rootSet_mem_solvableByRad` (the all-roots form).
+
 **Checks.**
 
 - `q = 0` and constant `q`: `q.Gal` is trivial and there are no roots; both sides hold.
@@ -466,7 +471,7 @@ root of unity, and the fixed field `M` is cyclic of degree `p` over `K`
 
 ### 3.3 The quintic resolvent: separation and Dummit's criterion
 
-- **Separation** (`separable_specialize_quinticF20Spec`). Let `F` be a field in which `5 ≠ 0`
+- **Separation.** Let `F` be a field in which `5 ≠ 0`
   and `f : F[X]` monic, separable and irreducible of degree five. Prove that the specialized sextic
   `TauCeti.quinticF20Spec.specialize F f` is separable, so that the base roadmap's criterion
   `TauCeti.isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec` applies with no separation
@@ -487,8 +492,7 @@ root of unity, and the fixed field `M` is cyclic of degree `p` over `K`
   sextic has a root in `F`: the separation just proved is the separation hypothesis of the native
   criterion `TauCeti.isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec`, so this form
   is that criterion applied to the separation theorem.
-- **Dummit's criterion, radical form**
-  (`forall_rootSet_mem_solvableByRad_iff_exists_isRoot_quinticF20`). For `F` of characteristic zero
+- **Dummit's criterion, radical form.** For `F` of characteristic zero
   and `f` monic irreducible of degree five, the roots of `f` lie in
   `solvableByRad F (AlgebraicClosure F)` exactly when `TauCeti.quinticF20Spec.specialize F f` has
   a root in `F` (Dummit, Theorem 1, p. 389, `dummit-quintics` lines 102–105, stated over `ℚ`; the
@@ -499,6 +503,8 @@ root of unity, and the fixed field `M` is cyclic of degree `p` over `K`
 *Needs:* Tau Ceti `TauCeti.quinticF20Spec`, `TauCeti.ResolventSpec.specialize`,
 `TauCeti.isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec`; the base roadmap Layer 4;
 Mathlib Cauchy's theorem (`exists_prime_orderOf_dvd_card`); 3.2.
+
+*In Tau Ceti:* `TauCeti.separable_specialize_quinticF20Spec` (with no separability hypothesis on `f`, which irreducibility and `5 ≠ 0` give), `TauCeti.isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec_of_five_ne_zero`, `TauCeti.forall_rootSet_mem_solvableByRad_iff_exists_isRoot_specialize_quinticF20Spec`, `TauCeti.exists_irreducible_eq_X_sub_C_mul_of_isRoot_specialize_quinticF20Spec` (the linear factor times an irreducible quintic, for `5 ≠ 0`).
 
 **Checks.**
 
@@ -636,7 +642,7 @@ statements are proved in `Suggested.lean`.
 ### 4.1 Gassmann's theorem
 
 Let `E` be a number field, Galois over `ℚ`, and let `H, K ≤ Gal(E/ℚ)` be almost conjugate. Prove
-(`dedekindZetaCoeff_fixedField_eq_of_almostConjugate`) that for every `n`,
+that for every `n`,
 
 ```text
 TauCeti.dedekindZetaCoeff (fixedField H) n = TauCeti.dedekindZetaCoeff (fixedField K) n,
@@ -698,6 +704,8 @@ lemma); Mathlib
 `Ideal.Quotient.ker_stabilizerHom`; Number Field Arithmetic Layer 1.4; Induction–Restriction
 Layer 2.1 (`Gassmann.restrictEquiv`, `Gassmann.normalInvariantEquiv`).
 
+*In Tau Ceti:* `Subgroup.dedekindZetaCoeff_fixedField_eq_of_almostConjugate`, and for the zeta functions `Subgroup.dedekindZeta_fixedField_eq_of_almostConjugate`.
+
 **Checks.**
 
 - `n = 0`: both coefficients are `1`, the zero ideal.
@@ -718,7 +726,7 @@ Layer 2.1 (`Gassmann.restrictEquiv`, `Gassmann.normalInvariantEquiv`).
 ### 4.2 Isomorphic fixed fields and conjugate subgroups
 
 For a finite Galois extension `E/F` and subgroups `H, K ≤ E ≃ₐ[F] E`, prove
-(`nonempty_fixedField_algEquiv_iff_exists_map_conj_eq`) that `fixedField H` and `fixedField K`
+that `fixedField H` and `fixedField K`
 are isomorphic as `F`-algebras exactly when `H` and `K` are conjugate, `K = g H g⁻¹` for some
 `g : E ≃ₐ[F] E` in the convention of the Conventions section (stated
 for number fields with a common Galois closure in Sutherland, introduction, p. 1,
@@ -729,6 +737,8 @@ for number fields with a common Galois closure in Sutherland, introduction, p. 1
 
 *Needs:* Mathlib `AlgHom.liftNormal`, `IntermediateField.fixingSubgroup_fixedField`; Tau Ceti
 `Subgroup.fixedField_map_conj`.
+
+*In Tau Ceti:* `Subgroup.nonempty_fixedField_algEquiv_iff_exists_map_conj_eq` (for finite subgroups of the automorphism group of a normal extension).
 
 **Checks.**
 
@@ -742,7 +752,7 @@ for number fields with a common Galois closure in Sutherland, introduction, p. 1
 
 ### 4.3 Nonisomorphic number fields with the same zeta function
 
-Prove (`exists_dedekindZetaCoeff_eq_not_isomorphic`) that there are number fields `K` and `L` with
+Prove that there are number fields `K` and `L` with
 `TauCeti.dedekindZetaCoeff K n = TauCeti.dedekindZetaCoeff L n` for every `n` and no ring
 isomorphism `K ≃+* L` (Gassmann's phenomenon, recounted in Sutherland, introduction, p. 1,
 `sutherland-arith-equiv` lines 22–29). Route:
@@ -761,6 +771,8 @@ be the two fixed fields, and apply 4.1 and 4.2; a ring isomorphism of number fie
 `TauCeti.exists_S16_gassmann_pair`, `Subgroup.AlmostConjugate.comap`,
 `Subgroup.exists_map_conj_comap_eq_iff`; Mathlib `IsGalois.of_separable_splitting_field`,
 `IntermediateField.finrank_eq_fixingSubgroup_index`; PolynomialGaloisGroups Layer 9.
+
+*In Tau Ceti:* `TauCeti.exists_dedekindZetaCoeff_eq_not_isomorphic`.
 
 **Checks.**
 
@@ -1577,13 +1589,13 @@ same base; neither part uses the other.
 ### From Tau Ceti
 
 - `GroupTheory/Perm/TransitiveGroupLabel/Basic.lean`: `TauCeti.numTransitiveGroups` (values `0, 1,
-  1, 2, 5, 5` in degrees `0` to `5`, then `0`), `TauCeti.TransitiveGroupIndex`,
+  1, 2, 5, 5, 16` in degrees `0` to `6`, then `0`), `TauCeti.TransitiveGroupIndex`,
   `TauCeti.referenceSubgroup`, `TauCeti.TransitiveGroupLabel` (ambient conjugacy to the reference
-  row) and `TauCeti.numTransitiveGroups_eq_zero_of_five_lt`.
+  row) and `TauCeti.numTransitiveGroups_eq_zero_of_six_lt`.
 - The column theorems `TauCeti.isPreprimitive_referenceSubgroup_iff` (`Primitive.lean`, line 114:
   primitive iff `n ≠ 4 ∨ 3 ≤ j`), `TauCeti.isSolvable_referenceSubgroup_iff` (`Solvable.lean`,
   line 142: solvable iff `n ≠ 5 ∨ j < 3`) and `TauCeti.referenceSubgroup_le_alternatingGroup_iff`
-  (`Parity.lean`, line 37), each quantified over every degree `n`.
+  (`Parity.lean`, line 37), each restricted to `n ≤ 5`.
 - `Classification.lean`: `TauCeti.existsUnique_transitiveGroupLabel_three`,
   `TauCeti.existsUnique_transitiveGroupLabel_four`, `TauCeti.existsUnique_transitiveGroupLabel_five`.
 - `FieldTheory/GaloisGroups/Label.lean`: `TauCeti.HasGaloisLabel` (separable, of degree `n`, and
