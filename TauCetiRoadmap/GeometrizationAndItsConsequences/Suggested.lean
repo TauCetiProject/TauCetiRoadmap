@@ -27,10 +27,11 @@ disjoint closed product ends `T² × [0, ∞)` whose complement, after removing 
 compact. It is the setting of the torus-boundary theorems of Layer 4: the interior of a compact
 3-manifold whose boundary is a union of tori.
 
-The statements of Layers 5, 8 and 9 (totally geodesic boundary, Scott's core theorem, the
-centralizer and classification theorems, Laudenbach's theorem) and of §2.1 need carriers for
-manifolds with boundary, connected sums and isotopy of spheres that Tau Ceti does not provide at
-the pin in the needed form; they are stated in the README only. No supplier roadmap that is an
+The other statements (§2.1 on connected sums, §2.4 on spherical space forms, §3.2 on Ricci flow
+slices, Layer 5 on totally geodesic boundary, Layer 8 beyond torsion-freeness, and Laudenbach's
+theorem of Layer 9) need carriers for manifolds with boundary, connected sums, surgery flows and
+isotopy of spheres that Tau Ceti does not provide at the pin in the needed form; they are stated
+in the README only. No supplier roadmap that is an
 open pull request is imported, and no definition is copied from one.
 -/
 
@@ -71,12 +72,12 @@ theorem hasGeometricStructure_spherical_of_finite_fundamentalGroup (M : Type u) 
 
 /-! ## Layer 3: geometrization of closed manifolds -/
 
-/-- 3.3 **Geometrization** (Perelman): every closed connected orientable irreducible smooth
+/-- 3.4 **Geometrization** (Perelman): every closed connected orientable irreducible smooth
 3-manifold has a geometric torus decomposition. -/
 theorem geometrizationConjecture : GeometrizationConjecture.{u} :=
   sorry
 
-/-- 3.4 **Hyperbolization of closed manifolds**: a closed connected orientable irreducible smooth
+/-- 3.5 **Hyperbolization of closed manifolds**: a closed connected orientable irreducible smooth
 3-manifold that is atoroidal and not Seifert fibred carries a hyperbolic metric for its given
 smooth structure. -/
 theorem isHyperbolic_of_isAtoroidal (M : Type u) [MetricSpace M]
@@ -86,9 +87,9 @@ theorem isHyperbolic_of_isAtoroidal (M : Type u) [MetricSpace M]
     IsHyperbolic (I := 𝓡 3) (M := M) :=
   sorry
 
-/-- 3.4 A closed connected orientable smooth 3-manifold is hyperbolic exactly when it is
+/-- 3.5 A closed connected orientable smooth 3-manifold is hyperbolic exactly when it is
 irreducible, its fundamental group is infinite and that group contains no copy of `ℤ²`. -/
-theorem isHyperbolic_iff (M : Type u) [MetricSpace M]
+theorem isHyperbolic_iff_isSphereBoundsBall_infinite_noZSq (M : Type u) [MetricSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [CompactSpace M]
     [ConnectedSpace M] [Orientable (𝓡 3) M] (x : M) :
     IsHyperbolic (I := 𝓡 3) (M := M) ↔
