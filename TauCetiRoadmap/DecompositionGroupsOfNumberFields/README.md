@@ -595,8 +595,9 @@ cyclotomic characters for every prime `ℓ`, and the set of Frobenius lifts.
   conjugation's local analogue does not occur, as `G_κ` has no element of order `2` (`cd_2 = 2`).
 - An inner automorphism of `G_κ` preserves Frobenius lifts trivially; the content is for outer
   automorphisms, which exist for `p` odd and `κ/ℚ_p` quadratic [Hoshi–Nishio 2022, Lemma 2.4]. For
-  `κ = ℚ_p` this Check makes no claim: the construction of an outer automorphism of `G_{ℚ_p}` in
-  NSW VII §5 contains a mistake [Ishii 2026].
+  `κ = ℚ_p` this Check makes no claim: [Ishii 2026] points out that the construction of an outer
+  automorphism of `G_{ℚ_p}` in NSW VII §5, p. 422, does not work, since its automorphism `ψ` does
+  not preserve the kernel of `W/W³ → V/V³`.
 
 *Needs:* §§0.5, 4.1; LocalAnabelianGeometry §§2.1–2.3; ArithmeticGaloisRepresentations §2.1 (*The
 local embedding*); Completed/LocalGaloisGroups Layer 0 (`TauCeti.localCyclotomicCharacter`);
