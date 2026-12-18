@@ -42,7 +42,9 @@ completely.
 
 The roadmap builds on the Chebotarev density theorem implemented in Tau Ceti, which supplies the
 densities of Frobenius sets that every example rests on; on ArithmeticGaloisDuality, which
-supplies `G_{K,S}`, its Shafarevich–Tate groups and Poitou–Tate duality for possibly infinite `S`;
+supplies `G_{K,S}`, its Shafarevich–Tate groups, Poitou–Tate duality and the localization defect
+for possibly infinite `S`, spaces of primes and Neumann's theorem; on ProfiniteCohomology, which
+supplies free products of profinite groups over a profinite space and their cohomology;
 on ArithmeticGaloisRepresentations, which supplies decomposition and inertia groups of `G_K` at
 primes of `K̄`; and on ClassFieldTheory, for local Brauer groups, ray class fields and the
 principal ideal theorem. It feeds the anabelian geometry of `G_{K,S}` for stable `S` [Ivanov
@@ -65,13 +67,14 @@ with constant coefficients outside `S_p`.
   with `L ≤ 𝓛` and `[FiniteDimensional K L]`; such an `L` is a number field through
   `NumberField.of_module_finite`, a theorem and not an instance, installed with `letI` where a
   statement needs it. "For all finite `L` between `L₀` and `𝓛`" quantifies over these.
+- **`S` always contains the archimedean places.** Every set of places in this roadmap contains
+  `S_∞`. Ivanov's statements for sets that omit archimedean places, and the `K(π,1)` results of
+  [Ivanov 2016, §6], are outside this roadmap.
 - **Sets of primes are sets of finite primes.** A set of primes of `K` is a
   `Set (IsDedekindDomain.HeightOneSpectrum (𝓞 K))`. Archimedean places are always allowed to
   ramify: `K_S` is ArithmeticGaloisDuality's `RestrictedRamification.maxUnramifiedOutside` for the
   set of places consisting of `S` and all archimedean places, and `G_{K,S} = Gal(K_S/K)`. In
-  Ivanov's notation `K_S` here is `K_{S∪S_∞}`. Ivanov's statements for sets `S` that omit
-  archimedean places, and the `K(π,1)` results of [Ivanov 2016, §6], are not in this roadmap. With
-  this convention Ivanov's strong `∞`-stability is stability for `K_S/K`. `S_p` is the set of primes
+  Ivanov's notation `K_S` here is `K_{S∪S_∞}`. With this convention Ivanov's strong `∞`-stability is stability for `K_S/K`. `S_p` is the set of primes
   above the rational prime `p`.
 - **Pull-backs.** For a finite extension `L/K`, `S_L` is the set of primes of `L` above `S`, Tau
   Ceti's `IsDedekindDomain.HeightOneSpectrum.primesAbove (𝓞 K) (𝓞 L) S`. `δ_L(S)` means a density
@@ -406,7 +409,7 @@ smallest prime divisor `p` and `L` `p`-stabilizing, `Ш²(K_S/L; ℤ/n)` is `0` 
 `(L, n, S)` and `ℤ/2` in it. Poitou–Tate duality identifies `Ш²(K_S/L; A)` with the dual of
 `Ш¹(K_S/L; A')`, and §2.4 applies with `T = S`.
 
-For constant coefficients the hypothesis `#A ∈ N(S)` is removed in §4.6.
+For constant coefficients the hypothesis `#A ∈ N(S)` is removed in §4.3.
 
 *Needs:* §2.4; ArithmeticGaloisDuality §R02.4.3.
 
@@ -450,14 +453,13 @@ For a finite `G_{K,S}`-module `A`, a finite `L ⊆ K_S` and `T ⊆ S`,
 `cokerⁱ(K_S/L, T; A)` is the cokernel of `Hⁱ(G_{L,S}, A) → ∏'_{𝔓 ∈ T_L} Hⁱ(G_{L_𝔓}, A)`, the
 restricted product with respect to the unramified classes.
 
-[NSW, Lemma 9.2.2], for possibly infinite `S`: if `T ⊆ S` is finite and `#A ∈ N(S)`, there is a
-canonical exact sequence
-`0 → Ш¹(K_S/L; A') → Ш¹(K_S/L, S ∖ T; A') → coker¹(K_S/L, T; A)^∨ → 0`. It is the segment of the
-Poitou–Tate sequence for `S` compared with the one in which the places of `T` are omitted from the
-localization. InverseGaloisAndArithmeticFundamentalGroups §IG.4.3 proves the `p`-torsion case for
-finite `S`; this is the general form.
+For `T ⊆ S` finite and `#A ∈ N(S)`, ArithmeticGaloisDuality §R02.4.5c gives [NSW, Lemma 9.2.2]
+for possibly infinite `S`, over every finite `L ⊆ K_S`: the exact sequence
+`0 → Ш¹(K_S/L; A') → Ш¹(K_S/L, S ∖ T; A') → coker¹(K_S/L, T; A)^∨ → 0`, natural in `L` for
+restriction on `Ш¹` and corestriction on the cokernel. Over a finite `T` the restricted product is
+the product.
 
-*Needs:* §2.1; ArithmeticGaloisDuality §R02.4.3.
+*Needs:* §2.1; ArithmeticGaloisDuality §R02.4.5c.
 
 ### 3.3 Grunwald–Wang for stable sets
 
@@ -579,7 +581,9 @@ By §1.5, `S_L` is persistent, hence sharply `p`-stable, for `K_S^R/L` for every
 finite `L ⊆ K_S^R`, so by (A) the field `F = K^R_{S,𝔭}` has no cyclic extension of prime degree
 (unramified, when `𝔭 ∉ S`). Its absolute Galois group is prosolvable, being a closed subgroup of
 `G_{K_𝔭}`, so it is trivial (resp. equal to inertia). This is the full realization of [Ivanov
-2017, Rem. 3.11(iii)] for sets almost containing `cs(M/K)`.
+2017, Rem. 3.11(iii)] for sets almost containing `cs(M/K)`. Ivanov conjectures that `K_S` realizes
+the full local Galois group at every prime of `S` for every stable `S` [Ivanov 2017, Rem. 3.11];
+no target here asks for it.
 
 *Needs:* §3.7; §1.5; ArithmeticGaloisRepresentations §2.1; Tau Ceti
 `TauCeti.LocalFieldsRamification.isSolvable_algEquiv`.
@@ -591,53 +595,7 @@ finite `L ⊆ K_S^R`, so by (A) the field `F = K^R_{S,𝔭}` has no cyclic exten
 
 ## Layer 4: Riemann's existence theorem and cohomological dimension
 
-### 4.1 Free pro-`p` products over a profinite space
-
-For a profinite space `X`, a bundle of pro-`p` groups over `X` [NSW, Defs. 4.3.1, 4.3.4] and its
-free pro-`p` product `∗_{x∈X} G_x` with its universal property [NSW, Def. 4.3.5]; the restricted
-sum `⊕'_x` of cohomology groups [NSW, Def. 4.3.13]; and the cohomology of a free product
-[NSW, Thm. 4.3.14]: for a torsion module `A` an exact sequence ending in
-`H¹(∗G_x, A) → ⊕'_x H¹(G_x, A) → 0`, and `Hⁿ(∗G_x, A) ≅ ⊕'_x Hⁿ(G_x, A)` for `n ≥ 2`. Hence
-`cd_p(∗G_x) = sup_x cd_p G_x` and `scd_p(∗G_x) = sup_x scd_p G_x` [NSW, Cor. 4.3.15]. The isomorphism criterion
-[NSW, Prop. 1.6.15]: a homomorphism of pro-`p` groups is an isomorphism if it induces an
-isomorphism on `H¹(−, ℤ/p)` and an injection on `H²(−, ℤ/p)`.
-
-Free products over a discrete index set are the case `X` the one-point compactification of the
-index set with the trivial group at the added point.
-
-*Needs:* ProfiniteProPGroups Layers 3, 5 and 10; ProfiniteCohomology Layers 4, 5 and 11;
-ArithmeticGaloisDuality §R02.2.2.
-
-### 4.2 Spaces of primes and free products of inertia groups
-
-For a Galois `𝓛/K` and a set `T` of primes of `K`, `T(𝓛)` is the set of primes of `𝓛` above `T`,
-the inverse limit of the finite sets `T(L)` over finite `L ⊆ 𝓛` when `T` is finite, and of their
-one-point compactifications when `T` is infinite [NSW, §10.1, Def. 10.1.8]. For a Galois
-`𝓜/𝓛`, the decomposition (resp. inertia) groups of `Gal(𝓜/𝓛)` at the primes of `𝓜` above `T(𝓛)`,
-chosen through a continuous section `T(𝓛) → T(𝓜)`, form a bundle over `T(𝓛)`, and `Gal(𝓜/𝓛)` is
-the free product of these groups when the induced map from the free product of §4.1 is an
-isomorphism [NSW, Def. 10.1.9]. Whether it is does not depend on the section.
-
-*Needs:* §§3.1, 4.1; ArithmeticGaloisRepresentations §2.1.
-
-### 4.3 Neumann's theorem
-
-[NSW, Def. 10.4.1] A field `𝓛 ⊆ Ω` is `p`-`(S, T)`-closed if it has no nontrivial Galois
-`p`-extension unramified outside `S` and completely split at `T`. [NSW, Thm. 10.4.2], cases (i)
-and (ii): for `S ⊇ S_p` and a Galois extension `𝓜/𝓛` of algebraic extensions of `ℚ` with `𝓜`
-`p`-`S`-closed and `𝓛` `p`-`S_p`-closed, `H²(Gal(𝓜/𝓛), ℤ/p) = 0`, and `Hⁱ(Gal(𝓜/𝓛), ℤ/p) = 0`
-for all `i ≥ 2` if moreover `𝓜 ⊆ 𝓛_S`. Consequences: `cd_p Gal(K_S(p)/K_T(p)) ≤ 1` for
-`S ⊇ T ⊇ S_p` [NSW, Cor. 10.4.4], and for a full class `c` containing `ℤ/p` and `S ⊇ S_p`,
-inflation `Hⁱ(G_{K,S}(c), A)(p) → Hⁱ(G_{K,S}, A)(p)` is an isomorphism for all `i` and every
-`G_{K,S}(c)`-module `A` [NSW, Cor. 10.4.8].
-
-The proof is that of [NSW, §10.4], through local and global Brauer groups, `cd_p G_{K,S} ≤ 2` for
-`S ⊇ S_p`, and the principal ideal theorem.
-
-*Needs:* §3.1; ArithmeticGaloisDuality §§R02.2.1, R02.4.4; ClassFieldTheory Layers 5 and 11;
-ClassFieldTheory §13.1; ProfiniteCohomology Layer 11.
-
-### 4.4 Riemann's existence theorem
+### 4.1 Riemann's existence theorem
 
 Let `T ⊇ S ⊇ R` with `R` finite.
 
@@ -650,21 +608,24 @@ Let `T ⊇ S ⊇ R` with `R` finite.
   isomorphism, where `I'_𝔭(p)` is the Galois group of the maximal pro-`p` extension of
   `K^R_{S,𝔭}`.
 
-For (B_p), by §4.1 it is enough to show that the map is bijective on `H¹(−, ℤ/p)` and injective on
-`H²(−, ℤ/p)`. On `H¹` it is injective because the map is surjective, and surjective by Thm. 5.9 in
+For (B_p), the free products are those of ProfiniteCohomology §14.1 over the spaces of primes of
+ArithmeticGaloisDuality §R02.3.1a. By the isomorphism criterion of ProfiniteCohomology §14.3 it is
+enough to show that the map is bijective on `H¹(−, ℤ/p)` and injective on `H²(−, ℤ/p)`; the
+cohomology of the free product is computed by ProfiniteCohomology §14.2. On `H¹` it is injective because the map is surjective, and surjective by Thm. 5.9 in
 the limit over finite `L ⊆ K_S^R(p)` and finite `T₁ ⊆ T ∖ S` containing `S_p ∖ S`, together with
 (A_p), which identifies `H¹(I_{K_𝔭}, ℤ/p)^{Gal}` with `H¹(I_𝔭(p), ℤ/p)` for `𝔭 ∈ T ∖ S`. On `H²` it
 is injective by Prop. 5.11 in the limit. (B) follows from (B_p) over the fields `L₀` of Lemma 2.7,
 passing to the limit.
 
-*Needs:* §§3.5, 3.7, 4.1–4.2; §1.3; ClassFieldTheory Layer 5.
+*Needs:* §§3.5, 3.7; §1.3; ArithmeticGaloisDuality §R02.3.1a; ProfiniteCohomology §§14.1–14.3;
+ClassFieldTheory Layer 5.
 
 **Checks.**
 
 - `S` of density one: `S` is persistent for every extension with persisting field `K`, and
   (B_p) is [NSW, Thm. 10.5.8].
 
-### 4.5 Cohomological dimension
+### 4.2 Cohomological dimension
 
 [Ivanov 2016, Thm. 5.1(C_p), (C)] Let `R ⊆ S` with `R` finite, and suppose `p` odd or `K` totally
 imaginary. If `S` is sharply `p`-stable for `K_S^R(p)/K`, then
@@ -672,11 +633,14 @@ imaginary. If `S` is sharply `p`-stable for `K_S^R(p)/K`, then
 `cd_p G_{K,S}^R = scd_p G_{K,S}^R = 2`.
 
 The bound `cd ≤ 2` for `R = ∅`: with `V = S_p ∖ S`, `cd G_{K,S∪V}(p) ≤ cd_p G_{K,S∪V} ≤ 2` by
-Neumann (§4.3) and ArithmeticGaloisDuality; `Gal(K_{S∪V}(p)/K_S(p))` is free on the inertia groups
-at `V` by §4.4, so the Hochschild–Serre spectral sequence degenerates and, with Shapiro's lemma,
-the Poitou–Tate sequence for `S ∪ V` and the snake lemma, `H³(G_{K,S}(p), ℤ/p) = 0`. Unlike the
+Neumann's theorem (ArithmeticGaloisDuality §R02.4.4a) and ArithmeticGaloisDuality §R02.4.4;
+`Gal(K_{S∪V}(p)/K_S(p))` is the free product of the inertia groups at `V` by §4.1, so the
+Hochschild–Serre spectral sequence degenerates and, with Shapiro's lemma, the Poitou–Tate sequence for `S ∪ V` and the snake lemma, `H³(G_{K,S}(p), ℤ/p) = 0`. Unlike the
 proof of [NSW, Thm. 10.5.10], `Ш²(K_{S∪V}/K, S ∪ V; ℤ/p)` need not vanish; one divides it out of
 `H²(G_{K,S∪V}(p))`. The remaining statements follow [NSW, Thm. 10.5.10, Cor. 10.5.11].
+
+*Needs:* §4.1; ArithmeticGaloisDuality §§R02.2.1, R02.4.3–R02.4.4, R02.4.4a; ProfiniteCohomology
+Layers 7 and 11; ProfiniteProPGroups Layer 6.
 
 **Checks.**
 
@@ -684,10 +648,7 @@ proof of [NSW, Thm. 10.5.10], `Ш²(K_{S∪V}/K, S ∪ V; ℤ/p)` need not vanis
 - For an odd prime `p`, `σ ≠ 1` and `S = P_{ℚ(μ_p)/ℚ}(σ)`, `G_{ℚ,S}(p) = 1` (§3.7, Checks): the
   sharpness hypothesis is not removable.
 
-*Needs:* §§4.3–4.4; ArithmeticGaloisDuality §§R02.2.1, R02.4.3–R02.4.4; ProfiniteCohomology
-Layers 7 and 11; ProfiniteProPGroups Layer 6.
-
-### 4.6 `Ш²` with constant coefficients outside `S_p`
+### 4.3 `Ш²` with constant coefficients outside `S_p`
 
 [Ivanov 2016, Prop. 5.13] Let `p` be prime and `r > 0`.
 
@@ -698,9 +659,9 @@ Layers 7 and 11; ProfiniteProPGroups Layer 6.
   `p`-stable for `𝓛/K` and `p^∞ | [𝓛 : K]`, then `lim_{L} Ш²(K_S/L; ℤ/pʳ) = 0` over finite
   `L ⊆ 𝓛`.
 
-With `V = S_p ∖ S` and `K'_{S∪V}(p)` the maximal pro-`p` subextension of `K_{S∪V}/K_S`, Neumann
-(§4.3) identifies `Ш²` of `K_{S∪V}/L` with that of `K'_{S∪V}(p)/L`, and the comparison with
-`Ш²(K_S/L)` uses two facts, stated here with proofs because their source [Ivanov 2013, Lemma 4.23,
+With `V = S_p ∖ S` and `K'_{S∪V}(p)` the maximal pro-`p` subextension of `K_{S∪V}/K_S`, Neumann's
+theorem (ArithmeticGaloisDuality §R02.4.4a) identifies `Ш²` of `K_{S∪V}/L` with that of
+`K'_{S∪V}(p)/L`, and the comparison with `Ш²(K_S/L)` uses two facts, stated here with proofs because their source [Ivanov 2013, Lemma 4.23,
 Cor. 4.24] is a thesis:
 
 - for `𝔭 ∈ V`, the decomposition group of `Gal(K'_{S∪V}(p)/K_S)` at a prime above `𝔭` is the Galois
@@ -708,20 +669,20 @@ Cor. 4.24] is a thesis:
 - `cd_p I'_𝔭(p) ≤ 1`, because `K_{S,𝔭} ⊇ K_𝔭^{nr}(p)` by Thm. 5.1(A), so `p^∞` divides the local
   degree and the `p`-part of the Brauer group of every finite extension of `K_{S,𝔭}` vanishes.
 
-Then `Gal(K'_{S∪V}(p)/K_S)` has `cd_p ≤ 1` by §4.4 and §4.1, and the Hochschild–Serre sequence over
-`G_{L,S}`, whose `cd_p` is `2` by §4.5, reduces (i) to §2.5 and (ii) to Prop. 5.11. For `S` of
-density one, (ii) is not in [NSW].
+Then `Gal(K'_{S∪V}(p)/K_S)` has `cd_p ≤ 1` by §4.1 and ProfiniteCohomology §14.2, and the
+Hochschild–Serre sequence over `G_{L,S}`, whose `cd_p` is `2` by §4.2, reduces (i) to §2.5 and (ii)
+to Prop. 5.11. For `S` of density one, (ii) is not in [NSW].
 
-*Needs:* §§2.5, 3.5, 3.7, 4.3–4.5; ArithmeticGaloisDuality §R02.2.1; ClassFieldTheory Layer 5;
-ProfiniteCohomology Layer 7.
+*Needs:* §§2.5, 3.5, 3.7, 4.1–4.2; ArithmeticGaloisDuality §§R02.2.1, R02.4.4a; ClassFieldTheory
+Layer 5; ProfiniteCohomology Layer 7 and §14.2.
 
 ## Downstream consumers
 
 The anabelian geometry of `G_{K,S}` for stable `S` [Ivanov 2017; Shimizu 2022] consumes Layer 1
 (stable, persistent and sharply stable sets and their exceptional sets), §3.7 and §3.8 (the local
 fields of `K_S` at primes of `S`, which let the decomposition groups be recognized inside
-`G_{K,S}`), §4.4 (Riemann's existence theorem, which controls the inertia groups outside `S`) and
-§4.5 (the cohomological dimension used in the local recognition). Arithmetic consumers of
+`G_{K,S}`), §4.1 (Riemann's existence theorem, which controls the inertia groups outside `S`) and
+§4.2 (the cohomological dimension used in the local recognition). Arithmetic consumers of
 Grunwald–Wang or Riemann existence for sets of density less than one use Layers 3 and 4 in place of
 the density-one statements of [NSW, Ch. IX–X].
 
@@ -736,16 +697,14 @@ This roadmap owns:
   sets, the exceptional sets `E_sharp` and `E_strong`, and the examples of Layer 1;
 - Shafarevich–Tate groups `Шⁱ(𝓛/L, T; A)` along possibly infinite Galois extensions with possibly
   infinite `T`, `H¹_*`, and the Hasse principles, finiteness and uniform bounds of Layer 2;
-- the Grunwald–Wang cokernel, [NSW, Lemma 9.2.2] for possibly infinite `S`, the Grunwald–Wang
-  theorems, embedding problems with kernel `𝔽_p[G]ⁿ`, the fields `K_S^R`, the realization of local
-  extensions and full local Galois groups of Layer 3;
-- free pro-`p` products over profinite spaces, their cohomology and the isomorphism criterion
-  [NSW, Prop. 1.6.15], spaces of primes, Neumann's theorem, Riemann's existence theorem, the
-  cohomological dimension of `G_{K,S}^R` and the `Ш²` theorem of Layer 4.
+- the Grunwald–Wang cokernel along a tower, the Grunwald–Wang theorems for stable sets, embedding
+  problems with kernel `𝔽_p[G]ⁿ`, the fields `K_S^R`, the realization of local extensions and full
+  local Galois groups of Layer 3;
+- Riemann's existence theorem, the cohomological dimension of `G_{K,S}^R` and the `Ш²` theorem of
+  Layer 4, for stable sets.
 
 Nothing in Mathlib or Tau Ceti defines stable sets, Shafarevich–Tate groups for infinite sets of
-places along infinite extensions, free pro-`p` products of a bundle of groups, spaces of primes of
-an infinite extension, `K_S^R`, or Neumann's theorem, and no other roadmap specifies them.
+places along infinite extensions, or `K_S^R`, and no other roadmap specifies them.
 
 It does not own:
 
@@ -763,7 +722,7 @@ It does not own:
   §2.1.
 - **Embedding problems** and Shafarevich's theorem:
   [InverseGaloisAndArithmeticFundamentalGroups](../InverseGaloisAndArithmeticFundamentalGroups/README.md)
-  §§IG.4.1 and IG.4.3.
+  §IG.4.1.
 - **Local and global class field theory**, ray class fields and the principal ideal theorem:
   [ClassFieldTheory](../ClassFieldTheory/README.md).
 - **Profinite cohomology**, cohomological dimension and pro-`p` groups:
@@ -771,6 +730,11 @@ It does not own:
   [profinite pro-`p` groups roadmap](../../Completed/ProfiniteProPGroups/README.md).
 - **The recognition of decomposition groups** inside `G_{K,S}` and the anabelian theorems for
   stable sets: the anabelian roadmaps that consume this one.
+- **General tools the proofs use**: the localization defect [NSW, Lemma 9.2.2] for possibly
+  infinite `S`, spaces of primes of infinite extensions and free products of local groups over
+  them, and Neumann's theorem: ArithmeticGaloisDuality §§R02.4.5c, R02.3.1a and R02.4.4a; free
+  products of profinite groups over a profinite space, their cohomology and the `H¹`/`H²`
+  isomorphism criterion for pro-`p` groups: ProfiniteCohomology Layer 14.
 - **Ivanov's variants** with `S` not containing the archimedean places, the `K(π,1)` property
   [Ivanov 2016, §6], and the realization theorem of [Ivanov 2019, Thm. 1.1] for densities of
   Frobenius classes.
@@ -801,7 +765,15 @@ It does not own:
 - §R02.4.3: Poitou–Tate duality for possibly infinite `S` and finite `M` of order invertible in
   `R_{K,S}`: finiteness and perfect pairing of `Ш¹_S(K, M)` and `Ш²_S(K, M^D)`, and the nine-term
   sequence.
+- §R02.3.1a: the profinite spaces of primes `T(𝓛)` of a Galois extension `𝓛/K` and of its
+  one-point compactifications, continuous sections, the continuous families of decomposition and
+  inertia groups, and the notion of `Gal(𝓜/𝓛)` being their free product [NSW, Defs. 10.1.8–10.1.9].
 - §R02.4.4: `cd_p G_{K,S} ≤ 2` for `S ⊇ S_p` when `p` is odd or `K` is totally imaginary.
+- §R02.4.4a: Neumann's theorem [NSW, Thm. 10.4.2 (i)–(ii)] and its consequences [NSW,
+  Cors. 10.4.4, 10.4.8].
+- §R02.4.5c: the exact sequence
+  `0 → Ш¹_S(K, A^D) → Ш¹_S(K, S ∖ T; A^D) → coker(H¹(G_S, A) → ∏_{v∈T} H¹(K_v, A))^∨ → 0` for
+  possibly infinite `S`, finite `T ⊆ S` and `#A` a unit in `R_{K,S}` [NSW, Lemma 9.2.2].
 - §R02.4.6: Grunwald–Wang for finite `S` with its exact dyadic obstruction.
 - §§R02.2.1–R02.2.2: the Hochschild–Serre spectral sequence and the five-term sequence for profinite
   groups and discrete modules.
@@ -816,8 +788,6 @@ It does not own:
 ### From InverseGaloisAndArithmeticFundamentalGroups
 
 - §IG.4.1: embedding problems for a profinite group and proper solvability.
-- §IG.4.3: the auxiliary cokernel comparison for `p`-torsion modules and finite `S`, of which
-  §3.2 is the general form.
 
 ### From ClassFieldTheory
 
@@ -832,10 +802,12 @@ It does not own:
 - ProfiniteCohomology Layers 4–7, 9 and 11: colimits, long exact sequences, inflation, restriction
   and corestriction, Shapiro's lemma, Kummer theory, `cd_p` and `scd_p`
   (`TauCeti.cohomologicalDimensionAt`, `TauCeti.strictCohomologicalDimensionAt`).
-- ProfiniteProPGroups Layers 1, 3, 5, 6 and 10: supernatural orders, the maximal pro-`p` quotient,
-  extensions and `H²`, `cd_p` of pro-`p` groups tested on `𝔽_p`
-  (`cd_p_le_iff_elementaryAbelian_of_isProP`), and free pro-`p` groups on pointed profinite spaces
-  (`TauCeti.freeProCPointed`).
+- ProfiniteCohomology Layer 14: bundles of pro-`c` groups over a profinite space and their free
+  pro-`c` products (§14.1); `Hⁿ(∗G_x, A) ≅ ⊕'_x Hⁿ(G_x, A)` for `n ≥ 2`, the exact sequence in
+  degree one, and `cd_p`, `scd_p` of a free product (§14.2); a homomorphism of pro-`p` groups that
+  is bijective on `H¹(−, ℤ/p)` and injective on `H²(−, ℤ/p)` is an isomorphism (§14.3).
+- ProfiniteProPGroups Layers 1, 3 and 6: supernatural orders, the maximal pro-`p` quotient,
+  and `cd_p` of pro-`p` groups tested on `𝔽_p` (`cd_p_le_iff_elementaryAbelian_of_isProP`).
 
 ### From Mathlib and the rest of Tau Ceti
 
@@ -864,7 +836,7 @@ It does not own:
   10.5.8, 10.5.10, Cor. 10.5.11; Cor. 10.7.7.
 - A. Ivanov, *Arithmetic and anabelian theorems for stable sets in number fields*, Ph.D. thesis,
   Universität Heidelberg, 2013 — Lemma 4.23, Cor. 4.24, Prop. 4.34, cited by [Ivanov 2016]; not
-  consulted, and the statements used are proved in §4.6.
+  consulted, and the statements used are proved in §4.3.
 - K. Wingberg, *On Čebotarev sets*, Math. Res. Lett. **13** (2006), 179–197 — Prop. 2.1, cited by
   [Ivanov 2016, Prop. 3.3] and replaced in §0.4 by an elementary argument.
 - J.-P. Serre, *Sur les groupes de congruence des variétés abéliennes*, Izv. Akad. Nauk SSSR Ser.

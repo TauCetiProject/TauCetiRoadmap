@@ -25,7 +25,7 @@ pull-back of a set `S` of primes of `K` to `L` is Tau Ceti's
 `IsDedekindDomain.HeightOneSpectrum.primesAbove (𝓞 K) (𝓞 L) S`.
 
 Not stated here: the Galois cohomology of Layers 2–4, the fields `K_S^R` and the groups
-`G_{K,S}^R` of Layer 3, and the free pro-`p` products of Layer 4. They rest on
+`G_{K,S}^R` of Layer 3, and the free products used in Layer 4. They rest on
 ArithmeticGaloisDuality's `RestrictedRamification.maxUnramifiedOutside` and on the decomposition
 groups of ArithmeticGaloisRepresentations §2.1, neither declared at the Tau Ceti pin.
 
