@@ -45,9 +45,14 @@ that `ℓ²` is homeomorphic to `s`.
   every countably infinite product of nondegenerate compact intervals is homeomorphic to `Q` by the
   coordinatewise affine map.
 - **The standard metric.** `ρ x y = ∑' n, 2⁻ⁿ⁻¹ * |x n − y n|` on `Q`. It induces the product
-  topology (§1.1) and `Q` has `ρ`-diameter `1`. Mathlib provides no metric space instance on a
-  countably infinite product, and none is declared: statements with an `ε` name `ρ`, and all other
-  statements use open covers.
+  topology (§1.1) and `Q` has `ρ`-diameter `1`. After the affine change of coordinates `t ↦ 2t − 1`
+  onto `[−1, 1]` and the shift of indices to start at `1`, `2ρ` is the metric `∑ 2⁻ⁱ |x i − y i|`
+  of Bessaga and Pełczyński (*The estimated extension theorem, homogeneous collections and
+  skeletons*, §1, p. 157). Mathlib's `PiCountable.metricSpace`
+  (`Mathlib/Topology/MetricSpace/PiNat.lean`) also induces the product topology; it is a
+  definition, not an instance, and it truncates the distance in coordinate `n` at `2⁻ⁿ`, so it is
+  not convex along segments as `ρ` is (§1.1). No metric space instance is declared on `Q`:
+  statements with an `ε` name `ρ`, and all other statements use open covers.
 - **The product of lines.** `s` is `ℕ → ℝ` with the product topology. The *pseudo-interior* of `Q`
   is `{x | ∀ n, 0 < x n ∧ x n < 1}` and the *pseudo-boundary* `B(Q)` is its complement. The
   *endfaces* are `W n 0 = {x | x n = 0}` and `W n 1 = {x | x n = 1}`.
@@ -82,14 +87,11 @@ Prove the basic properties of `Q`.
   `Q`.
 - **Universality.** Every separable metrizable space embeds in `Q`, and every compact metrizable
   space is homeomorphic to a closed subset of `Q`.
-- `Q` is not homeomorphic to `Iⁿ` for any `n`: the covering dimension of `Q` is infinite, because
-  `Q` contains a closed copy of every `Iⁿ` and `Iⁿ` has covering dimension `n`.
 - Coordinate projections `Q → Iⁿ` onto the first `n` coordinates, and the sections `Iⁿ → Q` that
   fill the remaining coordinates with a fixed value, satisfy `ρ (section (proj x)) x ≤ 2⁻ⁿ`.
 
 *Needs:* Mathlib `unitInterval`, `Pi.topologicalSpace`, `isCompact_univ_pi`, `lp`,
-`TopologicalSpace.exists_embedding_l_infty`; Tau Ceti `TauCeti.coveringDimension`;
-AbsoluteRetractsAndExtensors §§1.2, 1.4.
+`TopologicalSpace.exists_embedding_l_infty`; AbsoluteRetractsAndExtensors §§1.2, 1.4.
 
 **Checks.**
 
@@ -139,7 +141,9 @@ metrizable space `X`.
 - A Z-set has empty interior, and its complement is dense.
 - **Compact metric form.** If `X` is a compact metric space, a closed `A ⊆ X` is a Z-set if and
   only if for every `ε > 0` there is a continuous `f : X → X ∖ A` with `dist (f x) x < ε` for all
-  `x`; every Z-set of `X` is then a strong Z-set.
+  `x`; every Z-set of `X` is then a strong Z-set. For `X = Q` this form is the definition of
+  Dijkstra and van Mill (*Topological classification of infinite-dimensional spaces with
+  absorbers*, §1, p. 148).
 - If the complement of a closed set `A` is homotopy dense in `X`, then `A` is a Z-set
   (AbsoluteRetractsAndExtensors §5.1, the control statement).
 
@@ -165,28 +169,28 @@ Let `X` be an ANR and `A ⊆ X` closed. Prove that the following are equivalent.
 4. For every open `U ⊆ X`, every `n` and every continuous `f : Iⁿ → U` with `f (∂Iⁿ) ∩ A = ∅`
    there is a homotopy in `U`, stationary on `∂Iⁿ`, from `f` to a map into `U ∖ A`.
 
-(Toruńczyk, *Concerning locally homotopy negligible sets and characterization of ℓ₂-manifolds*;
-van Mill, *Infinite-Dimensional Topology*, Chapter 7, section "Z-Sets in ANR's"; Sakai, *Topology
-of Infinite-Dimensional Manifolds*, §2.8.) The equivalence of 2 and 4 is
-AbsoluteRetractsAndExtensors §5.2; 2 ⇒ 1 is §2.1; 1 ⇒ 3 is immediate; for 3 ⇒ 4, approximate `f` by
-a map into `U ∖ A`, join the two by a small homotopy (AbsoluteRetractsAndExtensors §2.3), and
-correct the homotopy on `∂Iⁿ × unitInterval` by approximating it, as a map of an `n`-cube, into the
-complement of `A`.
+(Toruńczyk, *Concerning locally homotopy negligible sets and characterization of ℓ₂-manifolds*,
+Corollary 3.3, p. 103, for metric `LCⁿ` spaces and the `Zₙ`-sets defined on p. 102 through maps
+of `n`-cubes; van Mill, *Infinite-Dimensional Topology*, Chapter 7, section "Z-Sets in ANR's";
+Sakai, *Topology of Infinite-Dimensional Manifolds*, §2.8.) The equivalence of 2 and 4 is
+AbsoluteRetractsAndExtensors §5.2; 2 ⇒ 1 is §2.1; 1 ⇒ 3 is immediate, by composing `f` with a map
+`X → X ∖ A` that is `𝒰`-close to the identity, and the same composition pushes a map of any space
+into `X ∖ A`; for 3 ⇒ 4, approximate `f` by a map into `U ∖ A`, join the two by a small homotopy
+(AbsoluteRetractsAndExtensors §2.3), and correct the homotopy on `∂Iⁿ × unitInterval` by
+approximating it, as a map of an `n`-cube, into the complement of `A`.
 
 Consequences, each a target.
 
 - **Unions.** A finite union of Z-sets of an ANR is a Z-set. In a completely metrizable ANR, a
   closed set that is a countable union of Z-sets is a Z-set: for each `n`, the maps `Iⁿ → X` that
   miss a given Z-set form a dense open subset of the completely metrizable space `C(Iⁿ, X)`, and
-  the Baire category theorem applies.
+  the Baire category theorem applies (Toruńczyk, *Concerning locally homotopy negligible sets*,
+  Corollary 2.7, p. 100, in the language of locally homotopy negligible sets).
 - **Local nature.** If `A` is a Z-set of an ANR `X` and `U ⊆ X` is open, then `A ∩ U` is a Z-set
   of `U`. A closed subset `A` of an ANR `X` is a Z-set if and only if every point of `A` has an
   open neighbourhood `U` in `X` such that `A ∩ U` is a Z-set of `U`.
 - **Products.** If `A` is a Z-set in an ANR `X` and `Y` is an ANR, then `A × Y` is a Z-set in
   `X × Y`.
-- **Maps of compacta.** If `A` is a Z-set in an ANR `X`, then for every compact metrizable space
-  `K`, every continuous `f : K → X` and every open cover `𝒰` of `X` there is a continuous
-  `g : K → X ∖ A` that is `𝒰`-close to `f`.
 - **Strong Z-sets.** Every Z-set of a locally compact ANR is a strong Z-set. In ANRs that are not
   locally compact a Z-set need not be a strong Z-set: in
   `X = [0, 1] × {0} ∪ {2⁻ⁿ | n : ℕ} × [0, 1] ⊆ ℝ²` the point `(0, 0)` is a Z-set and not a strong
@@ -198,16 +202,22 @@ Consequences, each a target.
   the pseudo-interior, or contained in the pseudo-boundary, is a Z-set; in particular every point
   of `Q` and every compact subset of the pseudo-interior is a Z-set. A closed subset of `Q` whose
   projection to coordinate `n` is a single point for infinitely many `n` (a set of *infinite
-  deficiency*) is a Z-set.
+  deficiency*) is a Z-set. (Bessaga and Pełczyński, *The estimated extension theorem*,
+  Proposition 2.2, p. 160, and Corollary 2.7, p. 163.)
+- **`Q` is not a finite-dimensional cube.** `Q` is not homeomorphic to `Iⁿ` for any `n`: `I⁰` is a
+  point, and for `n ≥ 1` an interior point of `Iⁿ` is not a Z-set (Cubes, above) while every
+  point of `Q` is one, and a homeomorphism carries Z-sets to Z-sets (§2.1).
 
 *Needs:* §§1.1, 1.2, 2.1; AbsoluteRetractsAndExtensors §§2.2, 2.3, 5.1, 5.2; Mathlib
-`BaireSpace` for completely metrizable spaces, `ContinuousMap` with the compact-open topology.
+`BaireSpace` for completely metrizable spaces, `ContinuousMap` with the compact-open topology;
+Tau Ceti `TauCeti.noRetraction_diskBoundary` (the no-retraction theorem, carried from the disk to
+the cube) for Cubes and the Checks.
 
 **Checks.**
 
 - The centre of `I²` is not a Z-set of `I²`: statement 3 fails for the identity map of `I²`, by
-  the no-retraction theorem. Every point of `Q` is a Z-set. So a homeomorphism `Q ≃ₜ Iⁿ` cannot
-  exist for a second reason, independent of dimension.
+  the no-retraction theorem. Every point of `Q` is a Z-set, and this difference is what keeps `Q`
+  from being homeomorphic to a cube.
 - The closed set `{x | x 0 = 1/2}` has empty interior and is not a Z-set of `Q`: its complement
   is disconnected, while a homotopy dense subset of the path connected space `Q` is path
   connected.
@@ -243,19 +253,21 @@ Let `A` be a compact metrizable space, and give `C(A, Q)` the uniform metric ind
 
 Prove **Anderson's theorem with estimates** (van Mill, *Infinite-Dimensional Topology*, Chapter 6,
 section "The Estimated Homeomorphism Extension Theorem"; Sakai, *Topology of Infinite-Dimensional
-Manifolds*, §2.10): let `A`, `B` be Z-sets of `Q`, `h : A ≃ₜ B` a homeomorphism and `ε > 0` with
-`ρ (h a) a < ε` for all `a ∈ A`. Then there is a homeomorphism `H : Q ≃ₜ Q` with `H a = h a` for
-`a ∈ A` and `ρ (H x) x < ε` for all `x`.
+Manifolds*, §2.10; Bessaga and Pełczyński, *The estimated extension theorem*, Theorem 3.1,
+p. 163, prove the form in which a homeomorphism limited by a suitable open cover has an extension
+limited by a given one): let `A`, `B` be Z-sets of `Q`, `h : A ≃ₜ B` a homeomorphism and `ε > 0`
+with `ρ (h a) a < ε` for all `a ∈ A`. Then there is a homeomorphism `H : Q ≃ₜ Q` with `H a = h a`
+for `a ∈ A` and `ρ (H x) x < ε` for all `x`.
 
 Targets:
 
-- the theorem for `A`, `B` contained in a single endface, by a homeomorphism of `Q` that slides
-  along the corresponding coordinate;
+- the theorem for `A`, `B` contained in a single endface;
 - **moving Z-sets into the pseudo-boundary**: for every Z-set `A` of `Q` and `ε > 0` there is a
   homeomorphism `H` of `Q` with `ρ (H x) x < ε` for all `x` and `H '' A` contained in an endface;
 - the estimated theorem;
 - its corollary without estimates: every homeomorphism between Z-sets of `Q` extends to a
-  homeomorphism of `Q` (take `ε > 1`);
+  homeomorphism of `Q` (take `ε > 1`; Bessaga and Pełczyński, *The estimated extension theorem*,
+  2.3, p. 160);
 - **compacta in `s`**: every homeomorphism between two compact subsets of `ℕ → ℝ` extends to a
   homeomorphism of `ℕ → ℝ` (van Mill, the same chapter, section "The Estimated Homeomorphism
   Extension Theorem for Compacta in s").
@@ -279,7 +291,8 @@ criterion (CellLikeMapsAndNearHomeomorphisms §1.2).
 
 Prove:
 
-- **homogeneity** (Keller): for all `x y : Q` there is `H : Q ≃ₜ Q` with `H x = y`;
+- **homogeneity** (Keller): for all `x y : Q` there is `H : Q ≃ₜ Q` with `H x = y`; this is the
+  corollary without estimates of §3.1 for one-point sets, which are Z-sets by §2.2;
 - **estimated form**: `H` can be chosen with `ρ (H z) z < ε` for all `z` whenever `ρ x y < ε`;
 - **strong `n`-homogeneity**: for distinct points `x 1, …, x n` and distinct points `y 1, …, y n`
   of `Q` there is a homeomorphism of `Q` with `H (x i) = y i` for all `i`;
@@ -313,7 +326,8 @@ Mill, *Infinite-Dimensional Topology*, Chapter 6, section "Absorbers"):
 - a cap set is a dense σ-compact σ-Z-set, and the image of a cap set under a homeomorphism of `Q`
   is a cap set;
 - **the pseudo-boundary is a cap set**, with `M n` the union of the endfaces `W k 0`, `W k 1` for
-  `k ≤ n`;
+  `k ≤ n`; more generally, for every infinite set `S ⊆ ℕ` the union of the endfaces `W k 0`,
+  `W k 1` over `k ∈ S` is a cap set, with `M n` the union over the `k ∈ S` with `k ≤ n`;
 - **uniqueness**: for cap sets `M`, `N` of `Q` and `ε > 0` there is a homeomorphism `H : Q ≃ₜ Q`
   with `H '' M = N` and `ρ (H x) x < ε` for all `x`. The proof is a back-and-forth construction:
   alternately extend, by §3.1, a homeomorphism defined on `M n` into `N` and one defined on `N n`
@@ -337,12 +351,36 @@ Mill, *Infinite-Dimensional Topology*, Chapter 6, section "Absorbers"):
 
 Prove **Anderson's theorem**: `ℓ²` is homeomorphic to `ℕ → ℝ` (Anderson, *Hilbert space is
 homeomorphic to the countable infinite product of lines*; van Mill, *Infinite-Dimensional
-Topology*, Chapter 6, section "Hilbert Space is Homeomorphic to the Countable Infinite Product of
+Topology*, §6.6, the section "Hilbert Space is Homeomorphic to the Countable Infinite Product of
 Lines").
 
-The proof in the cited section of van Mill rests on the homeomorphism extension theorem (§3.1)
-and on the uniqueness of absorbing sets of the kind treated in §4.1; it uses nothing beyond
-Layers 1 to 3 and §4.1.
+The route is the proof of Bessaga and Pełczyński as Dijkstra and van Mill outline it
+(*Topological classification of infinite-dimensional spaces with absorbers*, §1, pp. 147–148).
+Let `K` be the set of `x : ℕ → ℝ` with `∑ x n ^ 2 ≤ 1`, with the product topology: the closed
+unit ball of `ℓ²` with the topology of coordinatewise convergence. Its *radial interior* `rint K`
+is the part where `∑ x n ^ 2 < 1`, and its *radial boundary* `rbd K` the part where
+`∑ x n ^ 2 = 1`. Three targets carry the proof.
+
+- **The elliptical Hilbert cube.** There is a homeomorphism of `K` onto `Q` carrying `rint K` onto
+  the pseudo-boundary, and hence `rbd K` onto the pseudo-interior; so `rbd K` is homeomorphic to
+  `s` (§1.2) (Bessaga and Pełczyński, *The estimated extension theorem*, Proposition 6.5, p. 182).
+  Route: `K` is homeomorphic to `Q` by an elementary argument (van Mill, §6.6, as Dijkstra and van
+  Mill cite it on p. 148); for `0 < c < 1` the set `c • K` is a Z-set of `K` (Bessaga and
+  Pełczyński, Proposition 2.6, p. 162), and the sets `(1 − 1 / (k + 2)) • K` increase with union
+  `rint K` and have the absorption property of §4.1 (Bessaga and Pełczyński, Proposition 6.2,
+  p. 181). So a homeomorphism of `K` onto `Q` carries `rint K` onto a cap set, which the
+  uniqueness theorem of §4.1 moves onto the pseudo-boundary.
+- **The unit sphere.** On the unit sphere `S` of `ℓ²` the norm topology is the topology of
+  coordinatewise convergence: sending `x` to its sequence of coordinates is a homeomorphism of `S`
+  onto `rbd K` (Dijkstra and van Mill, p. 148). If `x k → x` coordinatewise in `S`, then
+  `⟪x k, x⟫ → ‖x‖ ^ 2 = 1` because the `x k` are bounded, and `‖x k − x‖ ^ 2 = 2 − 2 * ⟪x k, x⟫`.
+- **Stereographic projection.** `S` with a point removed is homeomorphic to `ℓ²`: Mathlib's
+  `stereographic` from a unit vector `v` is a homeomorphism of `S ∖ {v}` onto the orthogonal
+  complement of `v`, and for `v` the first unit vector that complement is linearly isometric to
+  `ℓ²` by deleting the first coordinate.
+
+Then `ℓ²` is homeomorphic to `S` with a point removed, hence to `rbd K` with a point removed,
+hence to `s` with a point removed, and `s` with a point removed is homeomorphic to `s` (§4.1).
 
 Consequences, each a target.
 
@@ -353,7 +391,8 @@ Consequences, each a target.
 - Every homeomorphism between compact subsets of `ℓ²` extends to a homeomorphism of `ℓ²` (§3.1).
 - Every compact subset of `ℓ²` is a Z-set of `ℓ²`.
 
-*Needs:* §§1.1, 1.2, 3.1, 4.1; Mathlib `lp`.
+*Needs:* §§1.1, 1.2, 2.2, 3.1, 4.1; Mathlib `lp`, its inner product `lp.instInnerProductSpace`,
+`stereographic`.
 
 **Checks.**
 
@@ -373,15 +412,18 @@ This roadmap owns:
   Z-embeddings (Layer 2);
 - Anderson's homeomorphism extension theorem for Z-sets of `Q` with estimates, the extension
   theorem for compacta in `s`, and the homogeneity of `Q` (Layer 3);
-- cap sets of `Q`, their uniqueness, and the theorem that `ℓ²` is homeomorphic to `s` (Layer 4).
+- cap sets of `Q`, their uniqueness, the elliptical Hilbert cube with its radial interior, and the
+  theorem that `ℓ²` is homeomorphic to `s` (Layer 4).
 
 The following belong elsewhere.
 
 - Manifolds modelled on `Q`, their stability, Z-set unknotting in them, the disjoint cells
   property, Toruńczyk's and Edwards's theorems, and Keller's theorem that infinite-dimensional
-  compact convex sets are Hilbert cubes belong to HilbertCubeManifolds.
-- Manifolds modelled on `ℓ²`, the Anderson–Kadec theorem for Fréchet spaces, and strong Z-sets and
-  discrete approximation in spaces that are not locally compact belong to HilbertSpaceManifolds.
+  compact convex sets are Hilbert cubes belong to HilbertCubeManifolds. §4.2 states the one case
+  of it that Anderson's theorem needs, the elliptical Hilbert cube, in the form of a pair with its
+  radial interior, with a route that does not use Keller's theorem.
+- Manifolds modelled on `ℓ²`, the Anderson–Kadec theorem for Fréchet spaces, strong Z-sets in
+  `ℓ²`-manifolds and the discrete approximation property belong to HilbertSpaceManifolds.
 - ANRs, control by covers and homotopy dense subsets belong to AbsoluteRetractsAndExtensors; the
   convergence criterion for compositions of homeomorphisms belongs to
   CellLikeMapsAndNearHomeomorphisms §1.2.
@@ -406,12 +448,16 @@ The following belong elsewhere.
   the Baire category theorem for completely metrizable spaces.
 - `Mathlib/Topology/ContinuousMap/Compact.lean`: the uniform metric on `C(A, Y)` for compact `A`
   and metric `Y`.
+- `Mathlib/Analysis/InnerProductSpace/l2Space.lean`: the inner product `lp.instInnerProductSpace`
+  on `ℓ²`. `Mathlib/Geometry/Manifold/Instances/Sphere.lean`: `stereographic`, a homeomorphism of
+  the unit sphere of a real inner product space with a unit vector `v` removed onto the orthogonal
+  complement of `v` (§4.2).
 - Mathlib has no Z-sets and no homeomorphism between `ℓ²` and `ℕ → ℝ`.
 
 ### From Tau Ceti
 
-- `TauCeti/Topology/Dimension/Covering.lean`: `TauCeti.coveringDimension`, used only for the
-  statement that `Q` has infinite covering dimension (§1.1).
+- `TauCeti/AlgebraicTopology/Singular/BrouwerFixedPoint.lean`: `TauCeti.noRetraction_diskBoundary`,
+  the boundary sphere of a disk is not a retract of the disk, used for Z-sets of cubes (§2.2).
 
 ### From TauCetiRoadmap.AbsoluteRetractsAndExtensors
 
@@ -428,23 +474,32 @@ The following belong elsewhere.
 - R. D. Anderson, *Hilbert space is homeomorphic to the countable infinite product of lines*,
   Bull. Amer. Math. Soc. 72 (1966), 515–519.
 - R. D. Anderson, *On topological infinite deficiency*, Michigan Math. J. 14 (1967), 365–383.
+- C. Bessaga and A. Pełczyński, *The estimated extension theorem, homogeneous collections and
+  skeletons, and their applications to the topological classification of linear metric spaces and
+  convex sets*, Fund. Math. 69 (1970), 153–190. §1 (p. 157, the metric of `Q`), 2.2, 2.3 (p. 160),
+  2.6 (p. 162), 2.7, 3.1 (p. 163), 6.2 (p. 181), 6.5 (p. 182).
 - C. Bessaga and A. Pełczyński, *Selected Topics in Infinite-Dimensional Topology*, Monografie
   Matematyczne 58, PWN, Warsaw, 1975.
 - T. A. Chapman, *Dense sigma-compact subsets of infinite-dimensional manifolds*, Trans. Amer.
   Math. Soc. 154 (1971), 399–426.
 - T. A. Chapman, *Lectures on Hilbert Cube Manifolds*, CBMS Regional Conference Series in
   Mathematics 28, American Mathematical Society, 1976.
+- J. J. Dijkstra and J. van Mill, *Topological classification of infinite-dimensional spaces with
+  absorbers*, Chapter 3 of *Recent Progress in General Topology* (M. Hušek and J. van Mill, eds.),
+  Elsevier, 1992. §1, pp. 147–148 (outline of the proof of Bessaga and Pełczyński that `ℓ²` is
+  homeomorphic to `s`).
 - O.-H. Keller, *Die Homoiomorphie der kompakten konvexen Mengen im Hilbertschen Raum*, Math.
   Ann. 105 (1931), 748–758.
 - J. van Mill, *Infinite-Dimensional Topology: Prerequisites and Introduction*, North-Holland
   Mathematical Library 43, North-Holland, Amsterdam, 1989. Chapter 6, sections "Z-Sets", "The
   Estimated Homeomorphism Extension Theorem for Compacta in s", "The Estimated Homeomorphism
   Extension Theorem", "Absorbers" and "Hilbert Space is Homeomorphic to the Countable Infinite
-  Product of Lines"; Chapter 7, section "Z-Sets in ANR's".
+  Product of Lines" (§6.6); Chapter 7, section "Z-Sets in ANR's".
 - K. Sakai, *Topology of Infinite-Dimensional Manifolds*, Springer Monographs in Mathematics,
   Springer, 2020. §2.8 (Z-sets and strong Z-sets in ANRs), §2.10 (Z-sets in the Hilbert cube and
   Q-manifolds).
 - H. Toruńczyk, *Concerning locally homotopy negligible sets and characterization of
-  ℓ₂-manifolds*, Fund. Math. 101 (1978), 93–110.
+  ℓ₂-manifolds*, Fund. Math. 101 (1978), 93–110. Corollary 2.7 (p. 100), the definition of
+  `Zₙ`-sets (p. 102), Corollary 3.3 (p. 103).
 - H. Toruńczyk, *A correction of two papers concerning Hilbert manifolds*, Fund. Math. 125 (1985),
   89–93. §A (Z-sets and strong Z-sets).

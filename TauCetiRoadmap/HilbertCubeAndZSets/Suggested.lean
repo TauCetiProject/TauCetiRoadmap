@@ -1,7 +1,6 @@
 module
 
 public import Mathlib
-public import TauCetiRoadmap.AbsoluteRetractsAndExtensors.Suggested
 
 /-!
 # The Hilbert cube, the countable product of lines, and Z-sets: target signatures
@@ -9,11 +8,15 @@ public import TauCetiRoadmap.AbsoluteRetractsAndExtensors.Suggested
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
 principal definitions and headline theorems against the pinned Mathlib, every theorem with `sorry`;
 every definition has a real body. The README's remaining targets, API lists, routes and Checks are
-not restated, and the forms below are suggestions, not an exhaustive checklist.
+not restated, and the forms below are suggestions, not an exhaustive checklist. Every headline
+theorem of the README is statable at the pins.
 
 The Hilbert cube is `ℕ → unitInterval`, the product of lines is `ℕ → ℝ`, and Hilbert space is
-`lp (fun _ : ℕ => ℝ) 2`. ANRs, closeness for open covers and homotopy dense subsets are those of
-the AbsoluteRetractsAndExtensors roadmap, imported from its `Suggested.lean`.
+`lp (fun _ : ℕ => ℝ) 2`. ANRs, absolute retracts, open covers, closeness for open covers and
+homotopy dense subsets are the notions of the AbsoluteRetractsAndExtensors roadmap (its
+Conventions, §§1.1, 2.1 and 5.1). They are not declarations of the pinned libraries; the namespace
+`AbsoluteRetracts` below defines them as that roadmap does, so that the statements here can be
+written.
 -/
 
 @[expose] public section
@@ -23,7 +26,46 @@ universe u
 namespace TauCetiRoadmap.HilbertCubeAndZSets
 
 open Set Topology TopologicalSpace unitInterval
-open TauCetiRoadmap.AbsoluteRetractsAndExtensors
+
+/-! ## Conventions: the notions of AbsoluteRetractsAndExtensors -/
+
+namespace AbsoluteRetracts
+
+/-- A metric absolute neighbourhood retract (AbsoluteRetractsAndExtensors, Conventions): a
+metrizable space `X` such that for every closed embedding `e` of `X` into a metrizable space `Z`
+there are an open `U ⊇ range e` and a continuous `r : U → X` with `r (e x) = x`. The empty space
+is one. -/
+def IsAbsoluteNeighborhoodRetract (X : Type u) [TopologicalSpace X] : Prop :=
+  MetrizableSpace X ∧
+    ∀ (Z : Type u) [TopologicalSpace Z] [MetrizableSpace Z] (e : X → Z), IsClosedEmbedding e →
+      ∃ (U : Set Z) (_ : IsOpen U) (hU : range e ⊆ U) (r : C(U, X)),
+        ∀ x, r ⟨e x, hU (mem_range_self x)⟩ = x
+
+/-- An absolute retract (AbsoluteRetractsAndExtensors §1.1): a metrizable space that is a retract
+of every metrizable space in which it is embedded as a closed subset. -/
+def IsAbsoluteRetract (X : Type u) [TopologicalSpace X] : Prop :=
+  MetrizableSpace X ∧
+    ∀ (Z : Type u) [TopologicalSpace Z] [MetrizableSpace Z] (e : X → Z), IsClosedEmbedding e →
+      ∃ r : C(Z, X), ∀ x, r (e x) = x
+
+/-- An open cover, as a set of open sets with union the whole space
+(AbsoluteRetractsAndExtensors §2.1). -/
+def IsOpenCoverSet {Y : Type*} [TopologicalSpace Y] (𝒰 : Set (Set Y)) : Prop :=
+  (∀ U ∈ 𝒰, IsOpen U) ∧ ⋃₀ 𝒰 = univ
+
+/-- Two functions are `𝒰`-close when each pair of values lies in a common member of `𝒰`
+(AbsoluteRetractsAndExtensors §2.1). -/
+def CoverClose {T Y : Type*} (𝒰 : Set (Set Y)) (f g : T → Y) : Prop :=
+  ∀ t, ∃ U ∈ 𝒰, f t ∈ U ∧ g t ∈ U
+
+/-- A homotopy dense subset (AbsoluteRetractsAndExtensors §5.1): the identity of `X` is the start
+of a homotopy that maps `X` into `A` at every positive time. -/
+def IsHomotopyDense {X : Type*} [TopologicalSpace X] (A : Set X) : Prop :=
+  ∃ h : C(I × X, X), (∀ x, h (0, x) = x) ∧ ∀ (t : I) (x : X), 0 < t → h (t, x) ∈ A
+
+end AbsoluteRetracts
+
+open AbsoluteRetracts
 
 /-! ## Layer 1: the Hilbert cube and the product of lines -/
 
@@ -42,7 +84,7 @@ def HilbertCube.pseudoInterior : Set HilbertCube :=
 def HilbertCube.pseudoBoundary : Set HilbertCube :=
   HilbertCube.pseudoInteriorᶜ
 
-/-- The endface `{x | x n = c}`, for `c = 0` or `c = 1`. -/
+/-- The set `{x | x n = c}`; it is an endface when `c = 0` or `c = 1`. -/
 def HilbertCube.endface (n : ℕ) (c : unitInterval) : Set HilbertCube :=
   {x | x n = c}
 
@@ -60,11 +102,12 @@ theorem HilbertCube.nonempty_homeomorph_pseudoInterior :
     Nonempty (HilbertCube.pseudoInterior ≃ₜ (ℕ → ℝ)) := by
   sorry
 
-/-- README 1.2: the pseudo-interior and the pseudo-boundary are both homotopy dense. -/
+/-- README 1.2: the pseudo-interior is homotopy dense in the Hilbert cube. -/
 theorem HilbertCube.isHomotopyDense_pseudoInterior :
     IsHomotopyDense HilbertCube.pseudoInterior := by
   sorry
 
+/-- README 1.2: the pseudo-boundary is homotopy dense in the Hilbert cube. -/
 theorem HilbertCube.isHomotopyDense_pseudoBoundary :
     IsHomotopyDense HilbertCube.pseudoBoundary := by
   sorry
@@ -91,10 +134,9 @@ def IsStrongZSet (A : Set X) : Prop :=
 def IsZEmbedding {K : Type*} [TopologicalSpace K] (e : K → X) : Prop :=
   IsClosedEmbedding e ∧ IsZSet (range e)
 
-theorem IsStrongZSet.isZSet {A : Set X} (h : IsStrongZSet A) : IsZSet A := by
-  sorry
-
-theorem IsZSet.interior_eq_empty {A : Set X} (h : IsZSet A) : interior A = ∅ := by
+/-- README 2.1: in a metrizable space a Z-set has empty interior. -/
+theorem IsZSet.interior_eq_empty [MetrizableSpace X] {A : Set X} (h : IsZSet A) :
+    interior A = ∅ := by
   sorry
 
 /-- README 2.2: in an ANR, the Z-sets are the closed sets with homotopy dense complement. -/
@@ -117,8 +159,8 @@ theorem isZSet_iUnion [IsCompletelyMetrizableSpace X] (hX : IsAbsoluteNeighborho
 
 end ZSet
 
-/-- README 2.2: the endfaces of the Hilbert cube are Z-sets. -/
-theorem HilbertCube.isZSet_endface (n : ℕ) (c : unitInterval) :
+/-- README 2.2: the endfaces `{x | x n = 0}` and `{x | x n = 1}` of the Hilbert cube are Z-sets. -/
+theorem HilbertCube.isZSet_endface (n : ℕ) {c : unitInterval} (hc : c = 0 ∨ c = 1) :
     IsZSet (HilbertCube.endface n c) := by
   sorry
 
@@ -126,13 +168,23 @@ theorem HilbertCube.isZSet_endface (n : ℕ) (c : unitInterval) :
 theorem HilbertCube.isZSet_singleton (x : HilbertCube) : IsZSet ({x} : Set HilbertCube) := by
   sorry
 
+/-- README 2.3: for a compact metrizable space `A`, the Z-embeddings of `A` in the Hilbert cube
+form a dense `G_δ` subset of `C(A, Q)`, whose compact-open topology is the topology of uniform
+convergence. -/
+theorem HilbertCube.isGδ_and_dense_setOf_isZEmbedding (A : Type u) [TopologicalSpace A]
+    [CompactSpace A] [MetrizableSpace A] :
+    IsGδ {f : C(A, HilbertCube) | IsZEmbedding f} ∧
+      Dense {f : C(A, HilbertCube) | IsZEmbedding f} := by
+  sorry
+
 /-! ## Layer 3: homeomorphism extension and homogeneity -/
 
-/-- README 3.1, Anderson's homeomorphism extension theorem with estimates: a homeomorphism between
-Z-sets of the Hilbert cube that moves no point by `ε` or more extends to a homeomorphism of the
-Hilbert cube with the same property. -/
+/-- README 3.1, Anderson's homeomorphism extension theorem with estimates: for `ε > 0`, a
+homeomorphism between Z-sets of the Hilbert cube that moves no point by `ε` or more extends to a
+homeomorphism of the Hilbert cube with the same property. -/
 theorem HilbertCube.exists_homeomorph_extension {A B : Set HilbertCube} (hA : IsZSet A)
-    (hB : IsZSet B) (h : A ≃ₜ B) {ε : ℝ} (hε : ∀ a : A, HilbertCube.rho (h a) a < ε) :
+    (hB : IsZSet B) (h : A ≃ₜ B) {ε : ℝ} (hε₀ : 0 < ε)
+    (hε : ∀ a : A, HilbertCube.rho (h a) a < ε) :
     ∃ H : HilbertCube ≃ₜ HilbertCube, (∀ a : A, H a = h a) ∧ ∀ x, HilbertCube.rho (H x) x < ε := by
   sorry
 
@@ -165,6 +217,12 @@ theorem HilbertCube.isCapSet_pseudoBoundary :
 theorem HilbertCube.IsCapSet.exists_homeomorph_image_eq {M N : Set HilbertCube}
     (hM : HilbertCube.IsCapSet M) (hN : HilbertCube.IsCapSet N) {ε : ℝ} (hε : 0 < ε) :
     ∃ H : HilbertCube ≃ₜ HilbertCube, H '' M = N ∧ ∀ x, HilbertCube.rho (H x) x < ε := by
+  sorry
+
+/-- README 4.1: the complement of every cap set of the Hilbert cube is homeomorphic to the
+countable product of lines. -/
+theorem HilbertCube.IsCapSet.nonempty_homeomorph_compl {M : Set HilbertCube}
+    (hM : HilbertCube.IsCapSet M) : Nonempty (↥Mᶜ ≃ₜ (ℕ → ℝ)) := by
   sorry
 
 /-- README 4.2, Anderson's theorem: Hilbert space is homeomorphic to the countable product of
