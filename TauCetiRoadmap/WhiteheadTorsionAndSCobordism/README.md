@@ -277,9 +277,12 @@ Prove:
 
 - **Composition.** `τ(g ∘ f) = τ(g) + g_* τ(f)`; homotopic maps have equal torsion (Milnor,
   *Whitehead torsion*, Lemmas 7.7–7.8, p. 382).
-- **Sum formula.** For finite CW complexes `K = K₁ ∪ K₂` with `K₀ = K₁ ∩ K₂` a subcomplex and
-  homotopy equivalences `fᵢ : Kᵢ → Lᵢ` restricting compatibly,
-  `τ(f) = j₁* τ(f₁) + j₂* τ(f₂) − j₀* τ(f₀)`.
+- **Sum formula.** Let `K = K₁ ∪ K₂` and `L = L₁ ∪ L₂` be connected finite CW complexes, unions
+  of subcomplexes, with `K₀ = K₁ ∩ K₂` and `L₀ = L₁ ∩ L₂`, and let `f : K → L` be a cellular
+  homotopy equivalence that restricts to homotopy equivalences `fᵢ : Kᵢ → Lᵢ` for `i = 0, 1, 2`.
+  Then `τ(f) = j₁* τ(f₁) + j₂* τ(f₂) − j₀* τ(f₀)`, where `jᵢ : Lᵢ → L` are the inclusions and,
+  for a disconnected `Lᵢ`, `jᵢ* τ(fᵢ)` is the sum over the components C of `Lᵢ` of the images of
+  the torsions of the restrictions `Kᵢ ∩ f⁻¹(C) → C`.
 - **Product formula.** For a finite connected CW complex P, `τ(f × id_P) = χ(P) · i_* τ(f)`.
 - **Subdivision.** A subdivision of a finite CW complex (in particular of a finite simplicial
   complex) has identity of torsion zero (Milnor, *Whitehead torsion*, Theorem 7.1, p. 378).
@@ -317,9 +320,11 @@ Prove:
 - **Realization.** For every finite connected CW complex L and `x ∈ Wh(π₁ L)` there is a finite CW
   complex `K ⊇ L` such that L is a strong deformation retract of K and `τ(K, L) = x`, with
   `K − L` consisting of cells in two adjacent dimensions `n − 1, n` for any `n ≥ 3`.
-- **Classification of simple homotopy types.** The simple homotopy types in a given homotopy
-  type of finite CW complexes X are in bijection with `Wh(π₁ X)` modulo the action of homotopy
-  self-equivalences.
+- **Classification of simple homotopy types.** For a finite connected CW complex X, the simple
+  homotopy types of the finite CW complexes homotopy equivalent to X are in bijection with the
+  orbits of `Wh(π₁ X)` under the action `h · x = τ(h) + h_* x` of the group of homotopy classes
+  of homotopy self-equivalences h of X: a complex Y with a homotopy equivalence `g : Y → X` goes
+  to the orbit of `τ(g)`, which does not depend on g by the composition formula of §3.2.
 
 *Needs:* §§3.1–3.2; AlgebraicTopology §§4.5, 8.5, 8.18.
 
@@ -336,29 +341,33 @@ Prove:
 ### 4.1 Hilbert cube manifolds
 
 The Hilbert cube is `Q = ∏_{n ∈ ℕ} [0, 1]` with the product topology (Mathlib's
-`ℕ → unitInterval`). A Q-manifold is a separable metrizable space locally homeomorphic to Q.
-Prove: Q is homogeneous; `Q × Q ≅ Q` and `Q × [0, 1] ≅ Q` (Anderson); a closed subset A of an
-ANR X is a Z-set when the identity of X is a uniform limit of maps `X → X − A`, and every
-homeomorphism between Z-sets of Q extends to a homeomorphism of Q (Anderson's homeomorphism
-extension theorem); for a finite CW complex X, `X × Q` is a Q-manifold (West).
+`ℕ → unitInterval`), with the Z-sets of HilbertCubeAndZSets (Conventions and §2.2) and the
+Q-manifolds of HilbertCubeManifolds (§1.1). This layer uses from those roadmaps the
+homeomorphisms `Q × Q ≅ Q` and `Q × [0, 1] ≅ Q` (HilbertCubeAndZSets §1.1), Anderson's
+homeomorphism extension theorem for Z-sets of Q and the homogeneity of Q (HilbertCubeAndZSets
+§§3.1 and 3.2), and Edwards's theorem that `X × Q` is a Q-manifold for every compact ANR X
+(HilbertCubeManifolds §4.2). Prove that for every finite CW complex X, `X × Q` is a compact
+Q-manifold: X is a compact ANR, by induction on the number of cells, since a closed disc is an AR
+and its boundary sphere an ANR (AbsoluteRetractsAndExtensors §§1.2 and 3.1), and attaching a cell
+to a compact ANR along a map of its boundary sphere gives a compact ANR
+(AbsoluteRetractsAndExtensors §3.4, adjunction spaces).
 
-*Needs:* Mathlib `unitInterval`, `PiTopology`, `MetrizableSpace`, `Topology.CWComplex`;
-GeometricTopology §11.1.
-
-**Checks.**
-- An interior point of `[0, 1]ⁿ`, `n ≥ 1`, is not a Z-set (a map uniformly close to the identity
-  has nonzero degree near that point and so hits it), while a boundary point is; every point of Q
-  is a Z-set, consistent with the homogeneity of Q.
+*Needs:* Mathlib `unitInterval`, `Topology.CWComplex`; HilbertCubeAndZSets §§1.1, 2.2, 3.1 and
+3.2; HilbertCubeManifolds §§1.1 and 4.2; AbsoluteRetractsAndExtensors §§1.2, 3.1 and 3.4.
 
 ### 4.2 Cell-like maps and simple homotopy equivalences
 
 Prove that for an elementary collapse `K → L` of finite CW complexes, the induced
-`K × Q → L × Q` is homotopic to a homeomorphism (a cell-like map between Q-manifolds is a
-near-homeomorphism, Chapman's form of Miller's and West's theorems). Deduce that for a simple
-homotopy equivalence `f : X → Y` of finite CW complexes, `f × id_Q` is homotopic to a
-homeomorphism.
+`K × Q → L × Q` is homotopic to a homeomorphism: the retraction `K → L` of the collapse is
+cell-like, its fibres being compact and contractible (CellLikeMapsAndNearHomeomorphisms §§3.1
+and 3.2), so its product with `id_Q` is a cell-like map between compact Q-manifolds (§4.1), hence
+a near-homeomorphism (HilbertCubeManifolds §3.1, its corollary for maps between Q-manifolds), and
+a homeomorphism close enough to it is homotopic to it (AbsoluteRetractsAndExtensors §2.3). Deduce
+that for a simple homotopy equivalence `f : X → Y` of finite CW complexes, `f × id_Q` is
+homotopic to a homeomorphism.
 
-*Needs:* §§3.3, 4.1.
+*Needs:* §§3.3, 4.1; HilbertCubeManifolds §§1.1 and 3.1; CellLikeMapsAndNearHomeomorphisms §§1.1,
+3.1 and 3.2; AbsoluteRetractsAndExtensors §2.3.
 
 ### 4.3 Chapman's theorem
 
@@ -396,15 +405,17 @@ basis being a choice of a lift of each core to `W̃` and an orientation; the dif
 by the equivariant intersection numbers `Σ_{g ∈ π} (S̃⁻(q) · g S̃⁺(p)) g` of the attaching sphere
 of a (λ+1)-handle q with the translates of the belt sphere of a λ-handle p in the intermediate
 level of `W̃`. Prove that it is isomorphic, as a based complex, to the cellular complex
-`C_*(W̃, M̃₀)` of the CW structure obtained by collapsing each handle onto its core, so that
-`τ(W, M₀)` is the torsion of the handle chain complex. Prove the effect of the single moves of
-CerfTheory §3.2a: a handle slide of q over p adds `±g` times the row of p to the row of q, for the
-group element g of the band; a cancelling pair adds or removes a summand `ℤ[π] --±g--> ℤ[π]`;
-reordering on disjoint levels changes nothing; so all of them preserve the torsion, giving a
-second proof that it is a diffeomorphism invariant.
+`C_*(W̃, M̃₀)` of the CW structure obtained by collapsing each handle onto its core, and that its
+torsion is `τ(W, M₀)` as Conventions 7 defines it through a smooth triangulation (Milnor,
+*Whitehead torsion*, Theorem 9.3, p. 391, for the decomposition of a self-indexing Morse function:
+its torsion agrees with that of every smooth triangulation). Prove the effect of the single moves
+of CerfTheory §3.2a: a handle slide of q over p adds `±g` times the row of p to the row of q, for
+the group element g of the band; a cancelling pair adds or removes a summand
+`ℤ[π] --±g--> ℤ[π]`; reordering on disjoint levels changes nothing; so all of them preserve the
+torsion, giving a second proof that it is a diffeomorphism invariant.
 
-*Needs:* §§2.1–2.2, 3.1; CerfTheory §§3.1, 3.2, 3.2a, 3.5; GeometricTopology §§1.3, 1.3.1;
-AlgebraicTopology §§4.1–4.3; Milnor, *h-cobordism*, Theorems 3.14 and 4.8.
+*Needs:* §§2.1–2.2, 3.1–3.2; CerfTheory §§3.1, 3.2, 3.2a, 3.5; GeometricTopology §§1.3, 1.3.1 and
+11.3; AlgebraicTopology §§4.1–4.3; Milnor, *h-cobordism*, Theorems 3.14 and 4.8.
 
 **Checks.**
 - For a product `M₀ × [0, 1]` with the empty decomposition the complex is zero and `τ = 0`.
@@ -431,8 +442,8 @@ Q transversally in one point.
 **Checks.**
 - The hypothesis on group elements is needed: two intersection points of opposite sign whose
   Whitney loop represents a nontrivial element of `π₁ V` contribute `g − h` with `g ≠ h` to the
-  equivariant intersection number, which is nonzero, and no isotopy removes both, while the
-  integer count `1 − 1 = 0` would suggest one does.
+  equivariant intersection number, which is nonzero, and when these are the only intersection
+  points no isotopy removes both, while the integer count `1 − 1 = 0` would suggest one does.
 - For `π₁ V = 1` every Whitney loop is null-homotopic and the equivariant intersection number is
   the integer one, so the statement reduces to the simply connected Whitney trick (Milnor,
   *h-cobordism*, Theorem 6.6).
@@ -515,11 +526,11 @@ Prove, for a closed connected smooth manifold `M₀` of dimension `n ≥ 5`:
   can still be nontrivial rel `M₀`.
 - With `n` even and the trivial orientation character the duality formula reads
   `τ(W, M₁) = τ̄(W, M₀)`. The sign governs the double `W ∪_{M₁} W`, W glued along `M₁` to a
-  reversed copy of itself: its torsion rel `M₀` is `τ + (−1)ⁿ τ̄`. For `π₁ W` finite abelian and
-  n even, `τ̄ = τ` and `Wh(π₁ W)` is torsion-free, so the double has torsion `2τ` and is a product
-  only when W is (Milnor, *Whitehead torsion*, Lemma 11.4, p. 401, with Theorem 6.4, p. 374, and
-  Lemma 6.7, p. 375). Inverse h-cobordisms compose to one of torsion zero by the composition
-  formula alone, and so to the product by §5.4, without duality.
+  reversed copy of itself: its torsion rel `M₀` is `τ + (−1)ⁿ τ̄`. For W orientable with `π₁ W`
+  finite abelian and n even, `τ̄ = τ` and `Wh(π₁ W)` is torsion-free, so the double has torsion
+  `2τ` and is a product only when W is (Milnor, *Whitehead torsion*, Lemma 11.4, p. 401, with
+  Theorem 6.4, p. 374, and Lemma 6.7, p. 375). Inverse h-cobordisms compose to one of torsion
+  zero by the composition formula alone, and so to the product by §5.4, without duality.
 
 ## Downstream consumers
 
@@ -532,28 +543,33 @@ This roadmap owns: the Whitehead group, its functoriality, involution and the co
 Layer 1, including the Bass–Heller–Swan theorems for left regular rings; the torsion of based
 acyclic complexes over arbitrary rings and its comparison with Tau Ceti's field torsion (Layer 2);
 Whitehead torsion of CW pairs and homotopy equivalences, its formulas, simple homotopy equivalence,
-Whitehead's theorem and the realization theorem (Layer 3); Hilbert cube manifolds as far as
-Chapman's theorem needs them, and Chapman's topological invariance of torsion (Layer 4); the
-equivariant handle chain complex, the Whitney trick with fundamental group, handle trading, the
-smooth s-cobordism theorem in dimensions at least six, closed and relative, and the realization,
-classification and duality of h-cobordisms (Layer 5).
+Whitehead's theorem and the realization theorem (Layer 3); the products of finite CW complexes
+and of simple homotopy equivalences with the Hilbert cube, and Chapman's topological invariance
+of torsion (Layer 4); the equivariant handle chain complex, the Whitney trick with fundamental
+group, handle trading, the smooth s-cobordism theorem in dimensions at least six, closed and
+relative, and the realization, classification and duality of h-cobordisms (Layer 5).
 
 It does not own: K₁ of a ring, elementary matrices, Whitehead's lemma and `K₁(ℤ)`
 (AlgebraicKTheory); the fundamental theorem `K₁(A[t, t⁻¹]) ≅ K₁(A) ⊕ K₀(A) ⊕ NK₁(A)²`, the
 resolution theorem and the polynomial and Laurent invariance of noetherian `G₀`
 (GeneralAlgebraicKTheory); CW complexes, cellular chains, lifted CW structures on covers and CW
 type of manifolds (AlgebraicTopology); ordered handle decompositions,
-handle moves and Cerf's one-parameter theory (CerfTheory); field-valued Reidemeister torsion and
-its dynamical applications (Tau Ceti and MorseNovikov); the classification of lens spaces up to
-diffeomorphism, and up to homeomorphism in dimension three (GeometricTopologyPartII); pseudo-isotopy
-and higher simple homotopy theory (the PseudoIsotopy roadmap); topological and PL h- and
-s-cobordism theorems in dimensions at least six, which need topological handlebody theory
-(Kirby–Siebenmann) and are outside this roadmap, and the five-dimensional topological s-cobordism
-theorem for good groups (FourManifolds). The classification of lens spaces up to homeomorphism in
-dimensions at least five, which adds Chapman's theorem of §4.3 to the torsion computation of the
-smooth classification, is outside this roadmap and outside GeometricTopologyPartII. Surgery
-theory, the surgery exact sequence and Wall's L-groups with their simple decorations are outside
-this roadmap; their s-decorations consume Layers 1–3.
+handle moves and Cerf's one-parameter theory (CerfTheory); the Hilbert cube, its Z-sets, its
+homogeneity and Anderson's homeomorphism extension theorem (HilbertCubeAndZSets); Q-manifolds,
+the theorem that cell-like maps between them are near-homeomorphisms and Edwards's theorem for
+compact ANRs (HilbertCubeManifolds); cell-like maps and near-homeomorphisms
+(CellLikeMapsAndNearHomeomorphisms); absolute neighbourhood retracts
+(AbsoluteRetractsAndExtensors); field-valued Reidemeister torsion and its dynamical applications
+(Tau Ceti and MorseNovikov); the classification of lens spaces up to diffeomorphism, and up to
+homeomorphism in dimension three (GeometricTopologyPartII); pseudo-isotopy and higher simple
+homotopy theory (the PseudoIsotopy roadmap); the PL h- and s-cobordism theorems in dimensions at
+least six (SurgeryTheory §1.4); the topological h- and s-cobordism theorems in dimensions at least
+six, which need the topological handlebody theory of Kirby and Siebenmann (TopologicalManifolds
+§7.3); and the five-dimensional topological s-cobordism theorem for good groups (FourManifolds).
+The classification of lens spaces up to homeomorphism in dimensions at least five, which adds
+Chapman's theorem of §4.3 to the torsion computation of the smooth classification, belongs to
+TopologicalManifolds §7.5. Surgery theory, the surgery exact sequence and Wall's L-groups with
+their simple decorations are outside this roadmap; their s-decorations consume Layers 1–3.
 
 ## Exact supplier contracts
 
@@ -600,17 +616,41 @@ slides), §3.5 (realization of handle decompositions by Morse data).
 ### From TauCetiRoadmap.GeometricTopology
 
 §§1.3, 1.3.1 (handle attachment, Morse functions on triads), §1.5 (tubular neighbourhoods), §3.3
-(isotopy extension), §11.1 (realizations), §11.3 (smooth triangulations), §11.5 (collapse).
+(isotopy extension), §11.3 (smooth triangulations), §11.5 (collapse).
+
+### From TauCetiRoadmap.HilbertCubeAndZSets
+
+The Hilbert cube `ℕ → unitInterval` and its Z-sets (Conventions), §1.1 (the homeomorphisms
+`Q × Q ≅ Q` and `Q × [0, 1] ≅ Q`), §2.2 (Z-sets in ANRs), §3.1 (Anderson's homeomorphism
+extension theorem) and §3.2 (homogeneity), for §4.1.
+
+### From TauCetiRoadmap.HilbertCubeManifolds
+
+§1.1 (Q-manifolds, which are ANRs), §3.1 (a cell-like map between Q-manifolds is a
+near-homeomorphism) and §4.2 (Edwards's theorem: `X × Q` is a Q-manifold for every compact ANR X),
+for §§4.1–4.2.
+
+### From TauCetiRoadmap.CellLikeMapsAndNearHomeomorphisms
+
+§1.1 (near-homeomorphisms, uniform limits of homeomorphisms in the compact case), §3.1 (a compact
+contractible metrizable space is cell-like) and §3.2 (cell-like maps and their products), for
+§4.2.
+
+### From TauCetiRoadmap.AbsoluteRetractsAndExtensors
+
+§1.2 (closed balls are ARs), §2.3 (close maps into an ANR are homotopic), §3.1 (manifolds, in
+particular spheres, are ANRs) and §3.4 (a compact adjunction space of ANRs along a closed ANR is an
+ANR), for §§4.1–4.2.
 
 ## References
 
 - J. Milnor, *Whitehead torsion*, Bull. Amer. Math. Soc. 72 (1966) 358–426: §3, p. 365, for the
   sign convention of Conventions 4, with §4, pp. 369–370, for §2.1; Theorem 3.1, p. 365 (§2.2);
   §6, pp. 373–375, with Lemma 6.1, Theorem 6.4, Example 6.6 and Lemma 6.7 (§§1.1, 1.4); §7,
-  Theorem 7.1, p. 378, and Lemmas 7.7–7.8, p. 382 (§§3.1–3.2); §10, the s-cobordism theorem,
-  p. 393, and the Duality Theorem, p. 394, with the Remark on p. 398 (§§3.2, 5.4–5.5); Existence
-  Theorem 11.1 and Lemma 11.2, p. 398, Uniqueness Theorem 11.3, pp. 399–400, and Lemma 11.4,
-  p. 401 (§5.5); Lemmas 12.5–12.6, pp. 405–406 (§4.3).
+  Theorem 7.1, p. 378, and Lemmas 7.7–7.8, p. 382 (§§3.1–3.2); Theorem 9.3, p. 391 (§5.1); §10,
+  the s-cobordism theorem, p. 393, and the Duality Theorem, p. 394, with the Remark on p. 398
+  (§§3.2, 5.4–5.5); Existence Theorem 11.1 and Lemma 11.2, p. 398, Uniqueness Theorem 11.3,
+  pp. 399–400, and Lemma 11.4, p. 401 (§5.5); Lemmas 12.5–12.6, pp. 405–406 (§4.3).
 - J. Milnor, *Lectures on the h-cobordism theorem*, Princeton (1965): Theorems 3.14 and 4.8 (§5.1),
   Theorems 6.4, 6.6 and Lemmas 6.7–6.13, pp. 71–84 (§5.2), Theorems 7.6, 7.8 and 8.1, pp. 92–100
   (§5.3), Theorem 9.1, p. 107 (§5.4).
@@ -625,9 +665,6 @@ slides), §3.5 (realization of handle decompositions by Morse data).
 - T. A. Chapman, *Topological invariance of Whitehead torsion*, Amer. J. Math. 96 (1974)
   488–497, and *Lectures on Hilbert cube manifolds*, CBMS Regional Conf. Ser. Math. 28, AMS
   (1976): Layer 4.
-- R. D. Anderson, *On topological infinite deficiency*, Michigan Math. J. 14 (1967) 365–383,
-  and J. E. West, *Infinite products which are Hilbert cubes*, Trans. Amer. Math. Soc. 150
-  (1970) 1–25: §4.1.
 - C. Moraga Ferrándiz, [*The s-cobordism theorem seen as a particular case of Latour's
   theorem*](https://arxiv.org/abs/1312.2564v2), arXiv:1312.2564v2: §1, Theorem 1 (functional
   formulation of the s-cobordism theorem) and footnote 1, p. 1 (W is a product exactly when the
