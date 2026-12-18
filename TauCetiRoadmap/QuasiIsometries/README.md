@@ -71,6 +71,9 @@ groups, and Layer 3 uses Layer 1 only in §3.3.
 - **The metric space `(G, d_P)`.** Mathlib's `P.normedGroup : NormedGroup G` is a definition, not
   an instance, since the metric depends on `P`. Statements about `G` as a metric space are made on
   the type synonym `P.WithWordMetric` of §3.1, which carries that structure as an instance.
+  `Suggested.lean` does not declare the synonym. Where §§3.3, 4.3, 4.4, 5.2 and 5.3 say that a map
+  out of or into a word metric is Lipschitz or a quasi-isometry, it states the inequalities
+  between word lengths and distances that this unfolds to.
 - **Generating families.** The index type of a generating family is arbitrary. Finiteness of the
   index type is stated where it is used; a family may repeat elements and may contain `1`.
 - **Additive groups.** Mathlib's `AddGroup.Generators` and `AddGroup.Generators.wordLength` are
@@ -137,10 +140,10 @@ Define
 
 Prove that a map which is `CoarseLipschitzWith L₁ C₁` and `CoarseAntilipschitzWith L₂ C₂` is a
 quasi-isometric embedding, with constants `(max (max L₁ L₂) 1, max C₁ C₂)`. Prove that an isometry
-is a `(1, 0)`-quasi-isometric embedding, that a composition of quasi-isometric embeddings is one,
-that a map at finite distance from a quasi-isometric embedding is one, and that the restriction of
-one to a subtype is one. For a quasi-isometric embedding `f`, a set `s` is bounded iff `f '' s`
-is.
+is a `(1, 0)`-quasi-isometric embedding (`Isometry.isQuasiIsometricEmbeddingWith`), that a
+composition of quasi-isometric embeddings is one, that a map at finite distance from a
+quasi-isometric embedding is one, and that the restriction of one to a subtype is one. For a
+quasi-isometric embedding `f`, a set `s` is bounded iff `f '' s` is.
 
 *Needs:* §§1.1–1.2; Mathlib `Isometry`.
 
@@ -160,7 +163,7 @@ Define
 - `Metric.IsQuasiIsometry f`: `f` is a quasi-isometric embedding with quasi-dense range.
 
 Prove:
-- **Quasi-inverse** (`IsQuasiIsometry.exists_quasiInverse`). If `f` is a
+- **Quasi-inverse** (`IsQuasiIsometry.exists_quasiInverse`, for the existence). If `f` is a
   `(c, b)`-quasi-isometric embedding and every point of `Y` is within `C` of the range, every
   `g : Y → X` with `dist (f (g y)) y ≤ C` for all `y` is a quasi-isometric embedding with
   `dist (g (f x)) x ≤ c * C + c * b` for all `x`. Such a `g` exists.
@@ -168,8 +171,8 @@ Prove:
   is a quasi-isometric embedding and there is a quasi-isometric embedding `g : Y → X` with
   `HasFiniteDist (g ∘ f) id` and `HasFiniteDist (f ∘ g) id`. It is enough that `f` and `g` be coarse
   Lipschitz (`CoarseLipschitzWith.isQuasiIsometry`).
-- The identity is a quasi-isometry; so is a composition of two; so is a map at finite distance
-  from one; a quasi-inverse of a quasi-isometry is one.
+- The identity is a quasi-isometry; so is a composition of two (`IsQuasiIsometry.comp`); so is a
+  map at finite distance from one; a quasi-inverse of a quasi-isometry is one.
 - A surjective isometry is a quasi-isometry, and so is a surjective map that is Lipschitz and
   anti-Lipschitz (`isQuasiIsometry_of_bilipschitz`). An isometry with dense range is a
   quasi-isometry; in particular the map of a space into its completion is one.
@@ -196,7 +199,8 @@ Exercise 9; bridsonHaefliger99, Exercise I.8.16.)
 ### 1.5 Quasi-isometric spaces
 
 Define `Metric.QuasiIsometric X Y`: there is a quasi-isometry `X → Y`. Prove that it is
-reflexive, symmetric and transitive. Prove:
+reflexive, symmetric and transitive (`QuasiIsometric.refl`, `QuasiIsometric.symm`,
+`QuasiIsometric.trans`). Prove:
 - two nonempty bounded spaces are quasi-isometric, a nonempty space is quasi-isometric to a
   one-point space iff it is bounded, and a space quasi-isometric to a bounded space is bounded;
 - `X` is quasi-isometric to every subspace `s` such that every point of `X` is within a fixed
@@ -249,7 +253,7 @@ Define, for `r L C : ℝ≥0`:
 - `Metric.IsCoarselyGeodesicSpaceWith X r L C`: any `x, x'` are joined by a walk `p` in
   `ripsGraph X r` with `p.length ≤ L * dist x x' + C`;
 - the classes `Metric.IsCoarselyConnectedSpace X` and `Metric.IsCoarselyGeodesicSpace X`: the
-  condition holds for some constants.
+  condition holds for some constants. (cornulierHarpe16, Definitions 3.B.1 and 3.B.5.)
 
 Prove monotonicity in each constant; that a nonempty coarsely geodesic space is coarsely
 connected; that a sequence `x₀, …, xₙ` with `dist xᵢ xᵢ₊₁ ≤ r` gives a walk of length at most `n`
@@ -387,7 +391,7 @@ GraphSymmetryAndCayleyGraphs §3.1. The action of `G` on it by left multiplicati
 faithfulness (clayMargalit17, Theorem 2.2), is GraphSymmetryAndCayleyGraphs §3.2 for the same `S`.
 Neither is proved again here.
 
-*Needs:* §3.1; GraphSymmetryAndCayleyGraphs §3.1; Mathlib `SimpleGraph.mulCayley`,
+*Needs:* §§2.1, 3.1; GraphSymmetryAndCayleyGraphs §3.1; Mathlib `SimpleGraph.mulCayley`,
 `SimpleGraph.mulCayley_adj`, `SimpleGraph.dist`, `Group.Generators.wordProd`.
 
 **Checks.**
@@ -405,10 +409,10 @@ Neither is proved again here.
 Prove:
 - `wordLength_le_mul_wordLength`: if `Q.wordLength (P.val i) ≤ K` for all `i`, then
   `Q.wordLength g ≤ K * P.wordLength g` for all `g`;
-- for finite `ι` such a `K` exists, so that for finite `ι` and `κ` the map
-  `WithWordMetric.congr P Q : P.WithWordMetric ≃* Q.WithWordMetric`, the identity of `G`, is
-  Lipschitz with Lipschitz inverse, hence a quasi-isometry (clayMargalit17, Theorem 7.2 and
-  Corollary 7.4).
+- for finite `ι` such a `K` exists (`exists_wordLength_le_mul_wordLength`), so that for finite
+  `ι` and `κ` the map `WithWordMetric.congr P Q : P.WithWordMetric ≃* Q.WithWordMetric`, the
+  identity of `G`, is Lipschitz with Lipschitz inverse, hence a quasi-isometry (clayMargalit17,
+  Theorem 7.2 and Corollary 7.4).
 
 *Needs:* §§1.4, 3.1; Mathlib `Group.Generators.wordLength_mul_le`,
 `Group.Generators.wordLength_le_iff`.
@@ -464,8 +468,8 @@ For an action by isometries on a pseudometric space `X` and a point `x₀` prove
 - for a generating family `P` with finite index type, the action of `G` on `P.WithWordMetric` is
   metrically proper and cobounded.
 
-*Needs:* §3.1; Mathlib `IsIsometricSMul`, `ProperlyDiscontinuousSMul`, `ProperSpace`,
-`MulAction.orbitRel.Quotient`, `Subgroup.FiniteIndex`.
+*Needs:* §§1.4, 3.1; Mathlib `Bornology.IsBounded`, `IsIsometricSMul`,
+`ProperlyDiscontinuousSMul`, `ProperSpace`, `MulAction.orbitRel.Quotient`, `Subgroup.FiniteIndex`.
 
 **Checks.**
 
@@ -511,8 +515,8 @@ quasi-isometry.
 `t • B` meets `B`; §3.4 gives the first bound. For the second take a chain `g • x₀ = x₀', …, xₙ' =
 h • x₀` with `n ≤ L * dist (g • x₀) (h • x₀) + C` and elements `gᵢ` with `xᵢ' ∈ gᵢ • s`, `g₀ = g`,
 `gₙ = h`; by §4.2 each `gᵢ⁻¹ * gᵢ₊₁` lies in `S`. With metric properness `S` is finite, and §3.3
-passes from `P_S` to `P`. (clayMargalit17, Theorem 7.5; bridsonHaefliger99, Proposition I.8.19;
-loeh17, Proposition 5.4.1.)
+passes from `P_S` to `P`. (svarc55; milnor68; clayMargalit17, Theorem 7.5; bridsonHaefliger99,
+Proposition I.8.19; loeh17, Proposition 5.4.1.)
 
 *Needs:* §§1.4, 2.1, 3.1, 3.3, 3.4, 4.1, 4.2; Mathlib `Group.Generators.ofSet`, `Metric.diam`.
 
@@ -531,13 +535,14 @@ loeh17, Proposition 5.4.1.)
 
 ### 4.4 The topological form
 
-Prove (`Group.fg_of_properlyDiscontinuousSMul` and the corresponding quasi-isometry): if `G` acts
+Prove (`Group.fg_of_properlyDiscontinuousSMul` and, for the quasi-isometry,
+`Group.Generators.isQuasiIsometry_smul_const_of_properlyDiscontinuousSMul`): if `G` acts
 by isometries on a nonempty proper pseudometric space `X` which is a length space, the action is
 properly discontinuous and the orbit space is compact, then `G` is finitely generated and every
 orbit map is a quasi-isometry from every word metric of a finite generating family. This is the
 case of a *geometric action* on a proper geodesic space (clayMargalit17, Theorem 7.5).
 
-*Needs:* §§2.2, 4.1, 4.3; Mathlib `ProperlyDiscontinuousSMul`, `ProperSpace`; Tau Ceti
+*Needs:* §§2.2, 4.1, 4.2, 4.3; Mathlib `ProperlyDiscontinuousSMul`, `ProperSpace`; Tau Ceti
 `TauCeti.IsLengthSpace`, `TauCeti.IsGeodesicSpace`.
 
 **Checks.**
@@ -605,8 +610,8 @@ through `f`, transitively, and `{g | f g ∈ B * B⁻¹}` is finite for finite `
 
 Prove that for every generating family `P` of the additive group `Fin n → ℤ` with finite index
 type, the inclusion `P.WithWordMetric → EuclideanSpace ℝ (Fin n)` is a quasi-isometry
-(`Int.quasiIsometric_pi_euclideanSpace` for the relation). For `n = 1` this is the inclusion of
-`ℤ` in `ℝ`.
+(`Int.isQuasiIsometry_pi_euclideanSpace`; `Int.quasiIsometric_pi_euclideanSpace` for the
+relation). For `n = 1` this is the inclusion of `ℤ` in `ℝ`.
 
 *Needs:* §§1.5, 4.4; Mathlib `EuclideanSpace`, `AddGroup.Generators`.
 
@@ -649,8 +654,9 @@ Layers 1–4; Mathlib Schreier's lemma and the Nielsen–Schreier theorem; Tau C
   (§5.1).
 - **GrowthOfGroups**: finiteness of balls (§3.1) and change of generators (§3.3).
 - **AsymptoticDimension**: Layer 1 and the word metric (§3.1).
-- **LamplighterGroups** and **ThompsonGroupF**: word lengths and finite balls (§3.1).
-- **RightAngledArtinGroups**: geodesic words for the standard family (§3.1).
+
+RightAngledArtinGroups, LamplighterGroups and ThompsonGroupF take word lengths and geodesic words
+from Mathlib's `Group.Generators` and cite no section of this roadmap.
 
 ## Scope and ownership
 

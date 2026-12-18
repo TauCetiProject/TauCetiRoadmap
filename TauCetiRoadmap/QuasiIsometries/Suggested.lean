@@ -1,22 +1,31 @@
 module
 
 import Mathlib
+import TauCeti.Topology.MetricSpace.Length
 
 /-!
 # QuasiIsometries: target signatures
 
 **This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`.
-It states the roadmap's main definitions and headline theorems against the pinned Mathlib, each
-theorem with `sorry`; the forms are suggestions.
+It states the roadmap's main definitions and headline theorems against the pinned Mathlib and
+Tau Ceti, each theorem with `sorry`; the forms are suggestions.
 
 Stated here: quasi-isometric embeddings, quasi-isometries and quasi-inverses (§§1.1–1.5); chains
 and coarsely geodesic spaces (§2.1); the Cayley graph of a generating family and its distance
 (§3.2); change of generators (§3.3); Lipschitz maps out of a group (§3.4); metrically proper and
-cobounded actions and the Milnor–Schwarz lemma (§§4.1–4.3); finite-index subgroups (§5.2).
+cobounded actions, the Milnor–Schwarz lemma and its topological form (§§4.1–4.4); finite-index
+subgroups and finite kernels (§5.2); `ℤⁿ` in Euclidean space (§5.3).
 
-Not stated here: the type synonym `Group.Generators.WithWordMetric` (§3.1). The statements about
-word metrics are given as inequalities between word lengths and distances, which is what the
-quasi-isometry statements of the roadmap unfold to.
+The type synonym `Group.Generators.WithWordMetric` (§3.1) is not defined here, and neither Mathlib
+nor Tau Ceti has it at the pins. A statement that a given map out of or into a word metric is
+Lipschitz or a quasi-isometry is given as inequalities between word lengths and distances, which
+is what it unfolds to.
+
+Not stated here, because they are relations between the spaces `P.WithWordMetric` and not
+statements about a given map: quasi-isometry of groups, `Group.QuasiIsometric` (§5.1); virtual
+isomorphism (§5.2); the quasi-isometry of free groups of rank at least `2` (§5.4). The
+quasi-isometry group (§1.6), length spaces (§2.2) and quasi-geodesics (§2.3) are specified in
+`README.md` only.
 -/
 
 namespace TauCetiRoadmap.QuasiIsometries
@@ -76,6 +85,13 @@ theorem IsQuasiIsometry.comp {f : X → Y} {g : Y → Z} (hg : IsQuasiIsometry g
 /-- A quasi-isometry has a quasi-inverse, which is a quasi-isometry (§1.4). -/
 theorem IsQuasiIsometry.exists_quasiInverse {f : X → Y} (hf : IsQuasiIsometry f) :
     ∃ g : Y → X, IsQuasiIsometry g ∧ HasFiniteDist (g ∘ f) id ∧ HasFiniteDist (f ∘ g) id := by
+  sorry
+
+/-- A map is a quasi-isometry iff it is a quasi-isometric embedding with a quasi-inverse
+(§1.4). -/
+theorem isQuasiIsometry_iff_exists_quasiInverse {f : X → Y} :
+    IsQuasiIsometry f ↔ IsQuasiIsometricEmbedding f ∧ ∃ g : Y → X,
+      IsQuasiIsometricEmbedding g ∧ HasFiniteDist (g ∘ f) id ∧ HasFiniteDist (f ∘ g) id := by
   sorry
 
 /-- Coarse Lipschitz maps that are inverse to each other up to finite distance are
@@ -166,8 +182,9 @@ class IsCoboundedSMul (G X : Type*) [SMul G X] [Bornology X] : Prop where
 
 /-- A group acting by isometries, metrically properly and coboundedly on a coarsely connected
 space is finitely generated (§4.2). -/
-theorem fg_of_isCoboundedSMul [MulAction G X] [IsIsometricSMul G X] [IsMetricallyProperSMul G X]
-    [IsCoboundedSMul G X] {r : ℝ≥0} (hX : (ripsGraph X r).Connected) : Group.FG G := by
+theorem Group.fg_of_isCoboundedSMul [MulAction G X] [IsIsometricSMul G X]
+    [IsMetricallyProperSMul G X] [IsCoboundedSMul G X] {r : ℝ≥0}
+    (hX : (ripsGraph X r).Connected) : Group.FG G := by
   sorry
 
 /-- **The Milnor–Schwarz lemma** (§4.3): the orbit map is a quasi-isometry from the word metric
@@ -175,6 +192,26 @@ of a finite generating family. -/
 theorem Group.Generators.isQuasiIsometry_smul_const [Nonempty X] [MulAction G X]
     [IsIsometricSMul G X] [IsMetricallyProperSMul G X] [IsCoboundedSMul G X] {r L C : ℝ≥0}
     (hX : IsCoarselyGeodesicSpaceWith X r L C) [Finite ι] (P : Group.Generators G ι) (x₀ : X) :
+    (∃ c b : ℝ≥0, ∀ g h : G,
+        dist (g • x₀) (h • x₀) ≤ c * P.wordLength (g⁻¹ * h) + b ∧
+          (P.wordLength (g⁻¹ * h) : ℝ) ≤ c * dist (g • x₀) (h • x₀) + b) ∧
+      QuasiDenseRange fun g : G ↦ g • x₀ := by
+  sorry
+
+/-- The topological form (§4.4): a group acting by isometries, properly discontinuously and with
+compact orbit space on a nonempty proper length space is finitely generated. -/
+theorem Group.fg_of_properlyDiscontinuousSMul [Nonempty X] [ProperSpace X]
+    [TauCeti.IsLengthSpace X] [MulAction G X] [IsIsometricSMul G X]
+    [ProperlyDiscontinuousSMul G X] [CompactSpace (MulAction.orbitRel.Quotient G X)] :
+    Group.FG G := by
+  sorry
+
+/-- The topological form (§4.4): under the same hypotheses the orbit map is a quasi-isometry from
+the word metric of a finite generating family. -/
+theorem Group.Generators.isQuasiIsometry_smul_const_of_properlyDiscontinuousSMul [Nonempty X]
+    [ProperSpace X] [TauCeti.IsLengthSpace X] [MulAction G X] [IsIsometricSMul G X]
+    [ProperlyDiscontinuousSMul G X] [CompactSpace (MulAction.orbitRel.Quotient G X)] [Finite ι]
+    (P : Group.Generators G ι) (x₀ : X) :
     (∃ c b : ℝ≥0, ∀ g h : G,
         dist (g • x₀) (h • x₀) ≤ c * P.wordLength (g⁻¹ * h) + b ∧
           (P.wordLength (g⁻¹ * h) : ℝ) ≤ c * dist (g • x₀) (h • x₀) + b) ∧
@@ -190,6 +227,26 @@ theorem Subgroup.isQuasiIsometry_subtype [Finite ι] [Finite κ] (P : Group.Gene
     ∃ c : ℕ, (∀ h : H, P.wordLength (h : G) ≤ c * Q.wordLength h + c ∧
         Q.wordLength h ≤ c * P.wordLength (h : G) + c) ∧
       ∀ g : G, ∃ h : H, P.wordLength (g⁻¹ * (h : G)) ≤ c := by
+  sorry
+
+/-- A surjective homomorphism with finite kernel is a quasi-isometry of word metrics (§5.2): word
+lengths in `G` and in `H` bound each other; the range is all of `H`. -/
+theorem MonoidHom.isQuasiIsometry_of_finite_ker {H : Type*} [Group H] [Finite ι] [Finite κ]
+    (P : Group.Generators G ι) (Q : Group.Generators H κ) (f : G →* H)
+    (hf : Function.Surjective f) [Finite f.ker] :
+    ∃ c : ℕ, ∀ g : G, Q.wordLength (f g) ≤ c * P.wordLength g + c ∧
+      P.wordLength g ≤ c * Q.wordLength (f g) + c := by
+  sorry
+
+/-- The inclusion `e` of `ℤⁿ` in Euclidean `n`-space is a quasi-isometry from the word metric of
+a finite generating family (§5.3). -/
+theorem Int.isQuasiIsometry_pi_euclideanSpace {n : ℕ} [Finite ι]
+    (P : AddGroup.Generators (Fin n → ℤ) ι) {e : (Fin n → ℤ) → EuclideanSpace ℝ (Fin n)}
+    (he : ∀ v i, e v i = v i) :
+    (∃ c b : ℝ≥0, ∀ v w : Fin n → ℤ,
+        dist (e v) (e w) ≤ c * P.wordLength (-v + w) + b ∧
+          (P.wordLength (-v + w) : ℝ) ≤ c * dist (e v) (e w) + b) ∧
+      QuasiDenseRange e := by
   sorry
 
 end TauCetiRoadmap.QuasiIsometries
