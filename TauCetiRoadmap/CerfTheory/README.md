@@ -1109,7 +1109,8 @@ GeometricTopology §3.4's `Γ₄ = 0` and its comparison with the classical form
 theorem on absolute triads (§§1.2, 2.3, 2.5) and the connected-level-set form (§3.5) for its
 connected Cerf decompositions. HeegaardFloer §1.5 (M.5) consumes the one-parameter theorem on closed
 manifolds, birth–death genericity (§2.5) and the family normal form (§2.2) for its Morse chain
-changes at Cerf events. MorseNovikov §6.1 consumes the family normal form (§2.2) and the chart step
+changes at Cerf events. MorseNovikov §6.1 consumes the family normal form (§2.2), §2.5's
+birth–death genericity on closed manifolds, for exact families `α_t = df_t`, and the chart step
 of the route of §2.5's birth–death genericity (Tau Ceti's relative cubic-perturbation genericity
 with its persistence), applied to the local exact potentials of a closed one-form.
 
