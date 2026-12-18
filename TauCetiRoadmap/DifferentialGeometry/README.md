@@ -3226,7 +3226,7 @@ constructions they share with it and their single owners.
   **TaubesGromov** (forms, metrics and orientations) and **HamiltonianFloerOperations** (forms,
   flows, orientations and Poincaré duality).
 - Flows: **ComplexCurveModuli** (3, 3.5), **DiagrammaticCoherence** (3.2, 3.3, 3.5 and 10.2) and
-  **KhovanovHomology** (2 and 3.2, 3.3, 3.5).
+  **LinkDiagrams** (2 and 3.2, 3.3, 3.5).
 - Orientations and the degree (2, 10): **ComplexManifolds** and **DGFloer**. Sard (10.2):
   **AffineMorseLefschetz** and **TensorProductCombinatorics**.
 - Planar Green (5.6) and *Rectifiable curves and geometric measure theory*:

@@ -64,7 +64,7 @@ the oriented knot, and is 1 on the unknot.
 structures and traces; their free geometric models are built here.
 [TemperleyLieb](../TemperleyLieb/README.md) supplies monoidal categories
 presented by generators and relations, which this roadmap extends to the
-other five structures. [KhovanovHomology](../KhovanovHomology/README.md) and
+other five structures. [LinkDiagrams](../LinkDiagrams/README.md) and
 [GeometricTopology](../GeometricTopology/README.md) supply general position,
 isotopy extension and knot presentations, to which it adds coupons,
 boundaries and framings. Representation categories from
@@ -401,7 +401,7 @@ and supplies comparison isotopies between any two choices.
   the entire path from C2/C5's front-facing isotopies.
 
 *Needs:* §1.1 incidence and realization; GeometricTopology Layer 1's collars
-and tubular neighborhoods; KhovanovHomology G's relative ambient extension,
+and tubular neighborhoods; LinkDiagrams §2.5's relative ambient extension,
 with its fixed-germ, support and confinement hypotheses.
 
 ### 1.2 Smooth and PL comparison
@@ -418,7 +418,7 @@ fixed collars, prove the needed C¹-openness estimates so perturbations stay
 embeddings, keep disjoint coupons and preserve nonzero framings. A generic
 map of the trace need not remain level preserving: prove that the chosen
 perturbations give a family of embeddings, not merely an embedded cobordism.
-Use Khovanov G's relative ambient extension; add the boundary/coupon and
+Use LinkDiagrams §2.5's relative ambient extension; add the boundary/coupon and
 framing adapters, retaining its fixed-germ, compact-support and confinement
 hypotheses. Do not rebuild its general flow/extension construction.
 
@@ -433,7 +433,7 @@ Construct the same comparison between two smoothings. Ambient extension is
 applied to these families of embeddings with unchanged evolution parameter.
 This route supplies the coupon/boundary extension: Roseman Proposition 8.1,
 p.309, is about closed 1-manifolds and their generic projections, while
-KhovanovHomology G supplies the labelled closed-link polygonal–smooth bridge.
+LinkDiagrams §§2.1 and 2.6 supply the labelled closed-link polygonal–smooth comparison.
 Neither alone supplies this relative diagram statement.
 
 The comparison API preserves port order and framing homotopy class, commutes
@@ -453,13 +453,13 @@ and induces mutually inverse smooth/PL diagram-category equivalences.
   hypothesis. An interval with one coupon has 2 external endpoints and a
   marked two-cell: its required relative comparison is supplied here.
 
-*Needs:* §1.1; KhovanovHomology G's polygonal–smooth and ambient-extension
-targets; GeometricTopology Layers 1–2. Retain compact source/family, fixed
+*Needs:* §1.1; LinkDiagrams §§2.1, 2.5–2.6 (the polygonal–smooth and
+ambient-extension targets); GeometricTopology Layers 1–2. Retain compact source/family, fixed
 collars, smooth endpoints and locally flat PL realizations.
 
 ### 1.3 Jets and generic families
 
-Consume Khovanov G's common finite-order
+Consume LinkDiagrams §2.4's common finite-order
 jet/multijet evaluation, polynomial/bump interpolation, incidence/Sard/Baire
 and relative configuration-space machinery. Extend that same API with the
 chart-change and prescribed-collar interfaces for smooth maps of
@@ -506,7 +506,7 @@ The constraint-adapter API provides restriction and gluing of fixed collar
 germs, perturbations supported away from those germs, and uniform bounds
 for the derivative-positive, front-facing, embedded and normally framed
 subspaces. Generic replacements exist relative to endpoints already in the
-required generic presentation. The extension of KhovanovHomology G to these
+required generic presentation. The extension of LinkDiagrams §2.4 to these
 stratified diagram configurations is an owned target here; Golubitsky–Guillemin,
 Chapter II §4, Theorem 4.13, is the general multijet-transversality input,
 not the relative coupon statement. Roseman §§3–7 and Proposition 8.1,
@@ -534,8 +534,8 @@ p.309, supply the closed-knot event method and its curve specialization.
   The event theorem must supply local finiteness also at collisions and
   endpoints before compactness yields a finite subdivision.
 
-*Needs:* §§1.1–1.2; KhovanovHomology G's fixed-order jet interpolation,
-submersive evaluation, incidence/Baire and relative extension targets;
+*Needs:* §§1.1–1.2; LinkDiagrams §§2.4–2.5 (fixed-order jet interpolation,
+submersive evaluation, incidence/Baire and relative extension targets);
 DifferentialGeometry §10.2 and MorseTheory M1, M3. All diagrams and
 parameter families in this application are compact and smooth.
 
@@ -545,7 +545,7 @@ Fix the positive crossing of two
 upward strands by their paths `(−cos(πt),t,sin(πt))` and
 `(cos(πt),t,−sin(πt))`, 0≤t≤1, in the coordinates above;
 smooth/rescale to the fixed collars. The left input goes over. Compare its
-right-handed sign with Khovanov G and GT's crossing conventions. With input
+right-handed sign with LinkDiagrams §2.1 and GT's crossing conventions. With input
 `A⊗B`, depth reversal represents `c_(B,A)⁻¹`; the inverse of
 `c_(A,B)` instead has input `B⊗A`. Prove that the θ curl has framing +1
 in this convention and that the inverse curl has framing −1.
@@ -594,7 +594,7 @@ v_over=(π,1,0), v_under=(−π,1,0) and determinant 2π > 0. The positive
 categorical crossing therefore has writhe +1. Its blackboard curl has
 framing +1 and evaluates to θ; the mirrored curl has framing −1 and
 evaluates to θ⁻¹. Construct the dictionary to native positive Artin
-generators and KhovanovHomology G/GeometricTopology Layer 4 supported plane
+generators and LinkDiagrams §2.1/GeometricTopology Layer 4 supported plane
 pictures by requiring this crossing to have exponent +1 and writhe +1,
 and its depth reversal exponent −1 and writhe −1.
 
@@ -627,7 +627,7 @@ rescaling slabs or commuting independent features. Give explicit typed
 boundary words for every local move and a realization of each move by the
 specified geometric isotopy. Conversely, derive the finite move list from a
 generic isotopy. Merely listing moves that look valid proves no completeness.
-The closed coupon-free specialization agrees with Khovanov G's relative
+The closed coupon-free specialization agrees with LinkDiagrams §2.6's relative
 projection/Reidemeister theorem and GT Layer 4's geometric presentations,
 including the supported move-word and crossing-sign dictionaries and the
 framing-forgetful maps. General-dimension Roseman moves, embedded surfaces and
@@ -697,7 +697,7 @@ relationship to the existing ribbon-graph model both remain to be proved.
   this rule: their endpoint permutations (123) and (132) differ.
 
 *Needs:* §§1.1–1.4 for gluing, relative genericity, normal forms and each
-move's realizing isotopy; KhovanovHomology G's supported closed-link
+move's realizing isotopy; LinkDiagrams §2.6's supported closed-link
 projection theorem and GeometricTopology Layer 4's presentations.
 
 ### Examples
@@ -710,7 +710,7 @@ accumulating times 1/n test the required local-finiteness theorem.
 ### Dependencies
 
 Layer 0 for typed labels; GeometricTopology Layers 1–4;
-KhovanovHomology G; DifferentialGeometry §§3.2, 3.3, 3.5, 10.2;
+LinkDiagrams §§2.1, 2.4–2.6; DifferentialGeometry §§3.2, 3.3, 3.5, 10.2;
 MorseTheory M1 and M3. The arbitrary coupon, collar and framing extensions
 in §§1.1–1.5 are inputs built here, not consequences assigned to closed-link
 sources without proof.
@@ -1255,8 +1255,8 @@ The closure and mirror API includes:
 
 *Needs:* §8.1; Layer 7's framing dictionary and framed presentation;
 PivotalSpherical Layers 2 and 10 for traces and ribbon-induced sphericity;
-GeometricTopology Layer 4's ordinary knot presentation and KhovanovHomology
-G's geometric Reidemeister comparison. The local source inputs are
+GeometricTopology Layer 4's ordinary knot presentation and LinkDiagrams
+§2.6's geometric Reidemeister comparison. The local source inputs are
 Reshetikhin–Turaev Theorem 5.1 and Lemmas 5.2–5.3, pp.12–13; the general
 normalization follows from the scalar twist and dimension hypotheses.
 
@@ -1277,7 +1277,7 @@ that evaluation has not acquired unwanted pivotality or symmetry.
 
 Layer 0 and the selected geometric coherence endpoint from Layers 2–7;
 PivotalSpherical Layers 2 and 10 for closures; GeometricTopology Layer 4
-and KhovanovHomology G for the ordinary-knot normalization. Each evaluation
+and LinkDiagrams §2.6 for the ordinary-knot normalization. Each evaluation
 row needs only its own structural target, not the stronger rows.
 
 ## Downstream consumers
@@ -1290,7 +1290,7 @@ with their existing owners.
 
 The order is C0 and G0's underlying diagram/gluing floor, then C1, then C2
 and C3, then C4, then C5, then C6, with the corresponding parts of C7 developed
-with each row. Khovanov G's shared jet/extension floor, G0's adapters and
+with each row. LinkDiagrams §§2.4–2.5's shared jet/extension floor, G0's adapters and
 relative smoothing support the geometric completeness steps, and are not
 replaced by an assumption that
 all isotopies are already generic. Algebraic soundness can be built before
@@ -1332,9 +1332,9 @@ planar and three-dimensional diagram applications.
 | Mathlib `CategoryTheory/Monoidal/Free/{Basic,Coherence}` | Consume `FreeMonoidalCategory`, `project`, and the proved thin structural category. Add arbitrary morphism generators and geometric models; do not reprove structural Mac Lane coherence behind new names. |
 | Mathlib `CategoryTheory/Monoidal/{Functor,NaturalTransformation,Braided/*,Rigid/*}` | Consume strong monoidal functors, `NatTrans.IsMonoidal`, braidings, chosen duals, `ExactPairing` and mate maps. |
 | [PivotalSpherical, Layers 0–2, 7 and 10](../PivotalSpherical/README.md) | Owns double duals, pivotal structures/functors, traces, representation-category rigidity, balanced/ribbon structures and their algebraic relationships. This roadmap owns their free constructions and graphical coherence. The functor-level compatibility of the Drinfeld comparison is constructed in Layer 0.3 here. |
-| [GeometricTopology, Layers 1–4](../GeometricTopology/README.md) | Owns general manifold/embedding/isotopy foundations, knot presentations and braid groups. Its closed Reidemeister comparison is shared with Khovanov G. This roadmap constructs boundary- and coupon-labelled tangles and their Morse-word presentation against those same realization and isotopy definitions. |
-| [KhovanovHomology, G](../KhovanovHomology/README.md#g-plane-geometry-relative-extension-and-smooth-link-comparison) | Owns the common finite-dimensional relative jet/multijet general-position floor, relative ambient extension and finite-labelled smooth projection/Reidemeister comparison. Consume these in their shared manifold namespaces, independent of Khovanov complexes. G0 adds strip/boundary/coupon adapters, height/progressive constraints and framing sections; the closed coupon-free specialization compares with G's supported plane-event words and GT's presentations. |
-| [DifferentialGeometry, Layers 3 and 10.2](../DifferentialGeometry/README.md), [MorseTheory, M1 and M3](../MorseTheory/README.md) | Supply flows, Sard, Morse normal forms and approximation at their actual hypotheses, also used by Khovanov G's common floor. G0 constructs the diagram-specific normal forms and adapters. |
+| [GeometricTopology, Layers 1–4](../GeometricTopology/README.md) | Owns general manifold/embedding/isotopy foundations, knot presentations and braid groups. Its closed Reidemeister comparison is shared with LinkDiagrams §2.6. This roadmap constructs boundary- and coupon-labelled tangles and their Morse-word presentation against those same realization and isotopy definitions. |
+| [LinkDiagrams, §§2.1, 2.4–2.6](../LinkDiagrams/README.md#layer-2-plane-geometry-relative-extension-and-smooth-link-comparison) | Owns the common finite-dimensional relative jet/multijet general-position floor, relative ambient extension and finite-labelled smooth projection/Reidemeister comparison. Consume these in their shared manifold namespaces, independent of any link invariant. G0 adds strip/boundary/coupon adapters, height/progressive constraints and framing sections; the closed coupon-free specialization compares with LinkDiagrams' supported plane-event words and GT's presentations. |
+| [DifferentialGeometry, Layers 3 and 10.2](../DifferentialGeometry/README.md), [MorseTheory, M1 and M3](../MorseTheory/README.md) | Supply flows, Sard, Morse normal forms and approximation at their actual hypotheses, also used by LinkDiagrams' common floor. G0 constructs the diagram-specific normal forms and adapters. |
 | [TemperleyLieb, Layer 2](../TemperleyLieb/README.md) | Owns the generic monoidal presentation/congruence construction. C0 pins its consumer interface and extends it to the other five structures, using one shared API in the general category-theory namespace. TL owns its matching diagrams, extra relations, linearization and special self-duality; its TL presentation is not a premise of free rigid or pivotal coherence. |
 | [QuantumGroups, Q8](../QuantumGroups/README.md) | Its braided representation examples are consumers of the general evaluation theorem. No quantum-group construction is a premise of coherence. |
 
@@ -1397,12 +1397,12 @@ the smooth-family map to diffeomorphisms of a compact manifold; Layer 4
 supplies geometric knot presentations. Use only finite-dimensional smooth/PL
 cases with the boundary and local-flatness hypotheses specified there.
 
-**From TauCetiRoadmap.KhovanovHomology.** Section G's common relative
-finite-dimensional jet/multijet floor supplies submersive evaluation and
-generic parameters. Its ambient-extension target retains compact parameter
+**From TauCetiRoadmap.LinkDiagrams.** The common relative finite-dimensional
+jet/multijet floor of §2.4 supplies submersive evaluation and generic
+parameters. The ambient-extension target of §2.5 retains compact parameter
 families, fixed open germs, common compact spatial support and finite-time
-confinement; its finite-labelled smooth link comparison supplies the closed,
-coupon-free specialization. Our Layer 1 constructs the additional collared
+confinement; the finite-labelled smooth link comparison of §§2.1 and 2.6
+supplies the closed, coupon-free specialization. Our Layer 1 constructs the additional collared
 edge/coupon/framing adapters against that same API.
 
 **From TauCetiRoadmap.DifferentialGeometry and TauCetiRoadmap.MorseTheory.**
