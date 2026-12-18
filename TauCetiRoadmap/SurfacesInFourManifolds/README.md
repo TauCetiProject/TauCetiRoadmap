@@ -55,8 +55,9 @@ Within Tau Ceti this roadmap sits between the general manifold theory and the fo
 theories built on surfaces. GeometricTopology supplies collars, gluing along the boundary,
 tubular neighbourhoods of boundaryless submanifolds, isotopy extension, framings of knots and
 linking numbers, and the link cobordisms and slice genus of its knot-concordance layer.
-KhovanovHomology owns the collared link cobordisms of `S³ × [0, 1]` with their composition and
-the movie presentation theorem; this roadmap identifies KhovanovHomology's carrier with the neat
+KhovanovHomology owns the collared link cobordisms of `S³ × [0, 1]` with their composition, and
+states the movie presentation theorem, the case of a disc of KnottedSurfaceMovies' relative movie
+theorem in thickened surfaces; this roadmap identifies KhovanovHomology's carrier with the neat
 surfaces of `S³ × [0, 1]` and does not rebuild movies. The KnottedSurfaceMovies roadmap is a
 consumer: its Morse movie theorem in `M × [0, 1]` is built on the neat embeddings, isotopy
 extension and dimension-free Morse position of this roadmap. CharacteristicClasses supplies Euler
@@ -1307,9 +1308,9 @@ Not owned here, with owners:
 
 Not treated in any form here: surfaces meeting the corner of a cut (surfaces with tangle
 boundary in pieces with corners), surface diagrams and Roseman moves for knotted surfaces in
-`S⁴` beyond KhovanovHomology's movie moves, Morse movies of tangle cobordisms in `M × [0, 1]`
-(births, saddles and deaths as events, built downstream on 7.1), the classification of knotted
-surfaces, the
+`S⁴` beyond the movie moves of KnottedSurfaceMovies §4.1, Morse movies of tangle cobordisms in
+`M × [0, 1]` (births, saddles and deaths as events, built downstream on 7.1), the classification
+of knotted surfaces, the
 Whitney–Massey theorem on normal Euler numbers of non-orientable surfaces (used only as a cited
 value in a Check), and the adjunction and Thom-conjecture genus bounds.
 
