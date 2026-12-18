@@ -340,8 +340,9 @@ restriction; intersections and lower-dimensional parameter slices retain their
 actual affine lattice rather than counting all ambient points.
 
 Own the enumeration proof, not only an interpolation oracle: construct
-multivariate lattice generating functions for pointed rational cones, finite
-fundamental-parallelepiped enumeration and unimodular cone series; prove the
+multivariate lattice generating functions for pointed rational cones and
+unimodular cone series, from the fundamental-parallelepiped enumeration of
+simplicial lattice cones of QuasipolynomialsAndEhrhartTheory §5.1; prove the
 polytope tangent-cone valuation and its rational-function specialization
 (Beck–Haase–Sottile for the cone-valuation conventions). For a generic chamber
 the vertices are the feasible basic solutions, integral by A_B⁻¹, and their
@@ -363,7 +364,7 @@ nonzero columns are allowed. Without unimodularity, [2] has the parity count
 on the positive ray; do not replace the theorem by an unconditional ordinary
 polynomial statement for every integer matrix. *Needs:* §1.3; Mathlib
 `Matrix.IsTotallyUnimodular`; Tau Ceti `TauCeti.IsConvexPolyhedron`;
-GroebnerGeometry Layer 2.
+GroebnerGeometry Layer 2; QuasipolynomialsAndEhrhartTheory §5.1.
 
 - A pointed column cone has an integral covector positive on every column.
 - Under a positive height every fibre is finite and every real fibre compact.
@@ -2722,6 +2723,11 @@ derivative-seminorm decay on coordinate boxes.
 
 Layers 1–2: the generic split and exact Grothendieck groups and their
 comparison.
+
+### From TauCetiRoadmap.QuasipolynomialsAndEhrhartTheory
+
+Section 5.1 supplies simplicial monoids, their fundamental parallelepipeds and the cleared
+generating-function identities (4.24) and (4.25).
 
 ## References
 

@@ -5,9 +5,9 @@ acyclic orientations and nowhere-zero flows, obey one recursion: delete an edge,
 The Tutte polynomial is the universal invariant with this recursion, defined here for a finite
 matroid. The roadmap builds the
 Tutte and characteristic polynomials of a finite matroid, the chromatic and flow polynomials of
-a finite simple graph with its cycle matroid, and the characteristic polynomial of a finite real
-hyperplane arrangement, defined from the Möbius function of its poset of intersections. No
-procedure for computing a polynomial is a target.
+a finite simple graph with its cycle matroid, and the characteristic polynomial of a finite
+hyperplane arrangement over a field, defined from the Möbius function of its poset of
+intersections. No procedure for computing a polynomial is a target.
 
 The headline theorems are these.
 
@@ -24,6 +24,11 @@ The headline theorems are these.
   `(−1)ⁿ χ(−1)` regions, and exactly `(−1)^r χ(1)` of them are bounded relative to the span of
   the normals, where `r` is the dimension of that span; for an arrangement whose normals span
   `ℝⁿ` these are the bounded regions.
+- *The finite field method.* Over a finite field with `q` elements, `χ(q)` is the number of points
+  on no hyperplane. An arrangement with integer equations has, for every large prime `p`, the
+  same intersection poset over `ℤ/p` as over `ℚ`, so `χ(p)` counts the points of `(ℤ/p)ⁿ` off its
+  hyperplanes. For the Shi arrangement `x_i − x_j ∈ {0, 1}` (`i < j`) in `ℝⁿ`, `n ≥ 1`, this
+  gives `χ(q) = q (q − n)^(n−1)`, hence `(n + 1)^(n−1)` regions.
 - *Colourings, orientations and flows.* For a finite simple graph on `n` vertices the chromatic
   polynomial counts proper colourings, equals `(−1)^(n − c) q^c T(1 − q, 0)` with `c` the number
   of components and `T` the Tutte polynomial of the cycle matroid, and is the characteristic
@@ -38,9 +43,13 @@ GeometricTopology is not restated; here spanning forests appear only through the
 
 Layer 1 below defines the Tutte polynomial of a finite matroid and proves deletion–contraction,
 duality, universality and the counts of bases and independent sets. Layer 2 defines the
-characteristic polynomial of a matroid and proves the broken circuit theorem. Layer 3 treats real
-hyperplane arrangements: the intersection poset, the characteristic polynomial, Whitney's formula
-and Zaslavsky's theorem; it uses no other layer. Layer 4 applies Layers 1 to 3 to graphs.
+characteristic polynomial of a matroid and proves the broken circuit theorem. Layer 3 treats hyperplane
+arrangements over a field: the intersection poset, the characteristic polynomial, deletion and
+restriction, Whitney's formula, Zaslavsky's theorem for real arrangements, general position, the
+geometric lattice structure of the intersection poset, arrangements over `ℤ` with the finite field
+method, and the braid and Shi arrangements; it uses no other layer, and takes geometric lattices,
+linear matroids, the lattice of set partitions and characteristic polynomials of graded posets
+from GradedPosetsAndGeometricLattices. Layer 4 applies Layers 1 to 3 to graphs.
 
 ## Conventions
 
@@ -68,11 +77,17 @@ and Zaslavsky's theorem; it uses no other layer. Layer 4 applies Layers 1 to 3 t
   darts containing exactly one of the two darts over each edge; it is acyclic when its quiver
   `TauCeti.DoubledQuiver.OrientedQuiver G o` is `TauCeti.Quiver.IsAcyclic`, that is, every closed
   directed walk is trivial.
-- **Arrangements.** An arrangement is a family of affine hyperplanes `{x | a i ⬝ᵥ x = c i}` in
-  `d → ℝ`, indexed by a finite type `ι`, with every normal `a i` nonzero; `n = |d|`. Repeated
-  hyperplanes are allowed: they change neither the regions nor the intersection poset, and
-  Whitney's formula of 3.2 is insensitive to them. The topology and bornology on `d → ℝ` are the
-  product ones, those of the sup norm.
+- **Arrangements.** An arrangement over a field `K` is a family of affine hyperplanes
+  `{x | a i ⬝ᵥ x = c i}` in `d → K`, indexed by a finite type `ι`, with every normal `a i` nonzero;
+  `n = |d|`. The structure `Arrangement K ι d` asks only for a zero in `K`, so that an arrangement
+  with integer equations is an `Arrangement ℤ ι d`; the geometry (flats, intersection poset,
+  characteristic polynomial) is over a field, and regions and Zaslavsky's theorem are over `ℝ`.
+  Repeated hyperplanes are allowed: they change neither the regions nor the intersection poset, and
+  Whitney's formula of 3.2 is insensitive to them; the deletion–restriction statements of 3.2 and
+  3.3 say what happens when the deleted hyperplane is repeated. The topology and bornology on
+  `d → ℝ` are the product ones, those of the sup norm. Geometric lattices are those of
+  GradedPosetsAndGeometricLattices: finite lattices with `IsAtomistic` and
+  `IsUpperModularLattice`.
 
 ## Layer 1: the Tutte polynomial of a finite matroid
 
@@ -275,28 +290,41 @@ broken circuit complexes in the natural order of their elements.
 Layer 1 (1.1, 1.2); Mathlib `Matroid.IsCircuit`, `Matroid.IsLoop`, `Matroid.IsColoop`,
 `Finset.max'`, `Polynomial.X`, `Polynomial.eval`.
 
-## Layer 3: real hyperplane arrangements
+## Layer 3: hyperplane arrangements
 
 ### 3.1 Arrangements, regions and the characteristic polynomial
 
-Define the structure `Arrangement ι d`, with fields `normal`, `offset` and the proof that each
-normal is nonzero, and for an arrangement `A`:
+Define the structure `Arrangement K ι d`, for a type `K` with a zero, with fields `normal`, `offset`
+and the proof that each normal is nonzero, and, for a field `K` and an arrangement `A`:
 
 - `Arrangement.flat A B`, the intersection of the hyperplanes indexed by a finite set `B`, which is
-  the whole space when `B = ∅`;
-- `Arrangement.complement A`, the points on no hyperplane, and `Arrangement.regions A`, the
-  connected components `connectedComponentIn` of the complement at its points (Stanley, p. 3);
+  the whole space when `B = ∅`; `A` is *central* when `flat A univ` is nonempty;
+- `Arrangement.complement A`, the points on no hyperplane;
 - `Arrangement.IntersectionPoset A`, the set of nonempty flats ordered by reverse inclusion, so
   that the whole space, `Arrangement.IntersectionPoset.space A`, is its least element (Stanley,
   Definition 1.1, p. 8); it is finite, and is given its locally finite order from that;
 - `Arrangement.charPoly A`, the characteristic polynomial
   `χ_A(q) = ∑_{X ∈ L(A)} μ(V, X) q^(dim X)`, where `μ` is Mathlib's `IncidenceAlgebra.mu` on the
   intersection poset, `V` the whole space and `dim X` the dimension of the direction
-  `vectorSpan ℝ X` (Stanley, Definition 1.3, p. 10).
+  `vectorSpan K X` (Stanley, Definition 1.3, p. 10);
+- `Arrangement.rank A`, the dimension of the span of the normals; `A` is essential when its normals
+  span `d → K` (Stanley, p. 2);
+- `Arrangement.delete A i₀`, the arrangement indexed by `{i // i ≠ i₀}` with the same equations;
+- `Arrangement.restrict A i₀ j h`, for a coordinate `j` with `h : a i₀ j ≠ 0`: the arrangement in
+  `{k // k ≠ j} → K` with normals `a' i k = a i k − a i j · a i₀ k / a i₀ j` and offsets
+  `c' i = c i − a i j · c i₀ / a i₀ j`, indexed by the `i ≠ i₀` with `a' i ≠ 0`. Solving the
+  equation of `H = H_(i₀)` for `x_j` is an affine bijection `φ` from `{k // k ≠ j} → K` onto `H`,
+  and the hyperplanes of the restriction are the preimages of the traces on `H` of the hyperplanes
+  that meet `H` without containing it; the indices with `a' i = 0` are those whose hyperplane is
+  parallel to `H` or equal to it. Prove that `φ` induces an order isomorphism from the intersection
+  poset of the restriction onto the elements of `L(A)` contained in `H`, preserving dimension
+  (Stanley's `A^H`, p. 13);
+- `Arrangement.map f A h`, for a ring homomorphism `f : R →+* K` and a proof `h` that the images of
+  the normals are nonzero, the arrangement with the images of the equations.
 
-The rank of `A` is the dimension of the span of its normals; `A` is essential when its normals span
-`d → ℝ` (Stanley, p. 2). A region `R` is relatively bounded when `R ∩ W` is bounded, `W` the span of
-the normals (Stanley, p. 3).
+For `K = ℝ`, `Arrangement.regions A` are the connected components `connectedComponentIn` of the
+complement at its points (Stanley, p. 3), and a region `R` is relatively bounded when `R ∩ W` is
+bounded, `W` the span of the normals (Stanley, p. 3).
 
 **Checks.**
 - The empty arrangement in `ℝⁿ` has `χ = qⁿ` and one region. For `n = 0` the space is a point,
@@ -306,12 +334,16 @@ the normals (Stanley, p. 3).
 - The lines `x = 0`, `y = 0`, `x + y = 1` in `ℝ²` have `χ = q² − 3q + 3`; the concurrent lines
   `x = 0`, `y = 0`, `x + y = 0` have `χ = q² − 3q + 2`, because the three pairwise intersections
   coincide and `μ` of the origin is `2`.
+- Restricting `x = 0`, `y = 0`, `x + y = 1` to the third line, solving for `x`: the traces are
+  `−y = −1` and `y = 0`, two points of a line, with `χ = q − 2`.
+- In `ℝ²`, restricting `x = 0`, `x = 1` to `x = 1` drops `x = 0`: its trace normal is `0`, since the
+  lines are parallel.
 
 *Needs:* Mathlib `dotProduct`, `connectedComponentIn`, `OrderDual`, `Set.finite_range`,
 `Fintype.ofFinite`, `Fintype.toLocallyFiniteOrder`, `IncidenceAlgebra.mu`, `vectorSpan`,
-`Module.finrank`.
+`Module.finrank`, `Submodule.span`, `RingHom`.
 
-### 3.2 Whitney's formula
+### 3.2 Whitney's formula and deletion–restriction
 
 Prove `Arrangement.charPoly_eq_sum`: `χ_A(q) = ∑_B (−1)^|B| q^(dim ∩B)`, the sum over the finite
 sets `B ⊆ ι` whose hyperplanes have a common point (Stanley, Theorem 2.4, p. 17, where
@@ -324,11 +356,24 @@ whole space, and `0` otherwise (`Finset.sum_powerset_neg_one_pow_card`). This is
 defines `μ(V, ·)`, so `g = μ(V, ·)`. Indexed families with repeated hyperplanes need no separate
 argument.
 
+Prove deletion–restriction, `Arrangement.charPoly_eq_charPoly_delete_sub`: if no `i ≠ i₀` has the
+same hyperplane as `i₀`, then `χ_A = χ_(A ∖ i₀) − χ_(A^(i₀))` for the restriction of 3.1 at any
+admissible coordinate `j`; if some `i ≠ i₀` has the same hyperplane, then `χ_A = χ_(A ∖ i₀)`
+(Stanley, Lemma 2.2, p. 14, with the erratum stating it over every field; EC1, Prop. 3.11.5). In
+particular `χ_(A^(i₀))` does not depend on `j`. Route: split the sum of the first statement
+according to whether `B` contains `i₀`; the `B ∋ i₀` with a common point correspond, through the
+isomorphism of 3.1, to the subfamilies of the restriction with a common point, with the same
+dimension, because an index with zero trace normal is parallel to `H_(i₀)` (no common point) or
+equal to it (excluded).
+
 **Checks.**
 - The line `x + y = 0` taken twice in `ℝ²`: the subfamilies `∅`, `{1}`, `{2}`, `{1, 2}` give
-  `q² − q − q + q = q² − q`, the polynomial of the single line, and the same two regions.
+  `q² − q − q + q = q² − q`, the polynomial of the single line, and the same two regions. Deleting
+  one copy leaves `χ = q² − q`, while `χ` of the restriction is `q`: the repeated case of
+  deletion–restriction is needed.
 - For the three lines of 3.1 in general position the central subfamilies are the empty one, the
-  three lines and the three pairs, giving `q² − 3q + 3`.
+  three lines and the three pairs, giving `q² − 3q + 3`; deleting `x + y = 1` gives `(q − 1)²`, the
+  restriction `q − 2`, and `(q − 1)² − (q − 2) = q² − 3q + 3`.
 - On 420 random arrangements in `ℝ`, `ℝ²` and `ℝ³` with at most five hyperplanes, central and
   affine, with parallel and repeated hyperplanes, the Möbius definition and the formula agree.
 
@@ -337,34 +382,40 @@ argument.
 
 ### 3.3 Zaslavsky's theorem
 
+In this section `K = ℝ`.
+
 - `Arrangement.regions_finite_and_ncard`: `A` has finitely many regions, and `(−1)ⁿ χ_A(−1)` of
   them.
 - `Arrangement.ncard_relativelyBounded_regions`: if `W` is the span of the normals and `r` its
   dimension, exactly `(−1)^r χ_A(1)` regions `R` have `R ∩ W` bounded. If `A` is essential, `W` is
   the whole space, `r = n`, and these are the bounded regions.
+- `Arrangement.ncard_regions_eq_add`: if no `i ≠ i₀` has the same hyperplane as `i₀`, then
+  `r(A) = r(A ∖ i₀) + r(A^(i₀))`; if some does, `r(A) = r(A ∖ i₀)`.
+- `Arrangement.ncard_relativelyBounded_eq_add`: if no `i ≠ i₀` has the same hyperplane as `i₀`
+  and `rank(A ∖ i₀) = rank A`, then `b(A) = b(A ∖ i₀) + b(A^(i₀))`, `b` the number of relatively
+  bounded regions; if `rank(A ∖ i₀) < rank A`, then `b(A) = 0` (EC1, Lemma 3.11.6); if some
+  `i ≠ i₀` has the same hyperplane, `b(A) = b(A ∖ i₀)`.
 
 (Stanley, Theorem 2.5, p. 19, with relatively bounded regions; Ardila, Theorem 6.2.1 (1);
 Zaslavsky, 1975.)
 
-Route, by induction on `|ι|` with Stanley's deletion–restriction recurrences (Lemmas 2.1 and 2.2,
-p. 14; the erratum to Lemma 2.2 on Stanley's page states it over every field). Fix `i₀` and let `H`
-be its hyperplane. (a) The regions of `A` are those of `A ∖ i₀` that miss `H`, together with two for
-each region of `A ∖ i₀` that meets `H`; the latter correspond to the connected components of `H`
-minus the other hyperplanes. (b) By 3.2, splitting the subfamilies according to whether they contain
-`i₀`, `χ_A = χ_(A ∖ i₀) − P`, where `P(q)` is the sum of `(−1)^|B|` `q^(dim(H ∩ ∩B))` over the
-`B ⊆ ι ∖ {i₀}` with `H ∩ ∩B` nonempty. (c) Transported to `ℝ^(n − 1)` by an affine isomorphism of
-`H`, the traces on `H` of the hyperplanes that meet `H` without containing it form an arrangement
-whose characteristic polynomial is `P` (by 3.2) and whose regions are the components in (a); a
-hyperplane containing `H`, which repeats it, makes `P = 0` and leaves the regions unchanged. Both
-quantities are invariant under affine isomorphisms. The relatively bounded count follows the
-second recurrence of Stanley's Lemma 2.1, which distinguishes whether deleting `i₀` lowers the rank.
+Route, by induction on `|ι|` with the recurrences, which are Stanley's Lemma 2.1, p. 14. Fix `i₀`
+and let `H` be its hyperplane. (a) The regions of `A` are those of `A ∖ i₀` that miss `H`, together
+with two for each region of `A ∖ i₀` that meets `H`; the latter correspond to the connected
+components of `H` minus the other hyperplanes. (b) The bijection `φ` of 3.1 is a homeomorphism onto
+`H` that carries the regions of `A^(i₀)` onto those components, and relatively bounded regions to
+relatively bounded ones; a hyperplane equal to `H` leaves the regions unchanged. (c) With 3.2 the
+two recurrences match those of `(−1)ⁿ χ_A(−1)` and `(−1)^r χ_A(1)`, the second distinguishing
+whether deleting `i₀` lowers the rank.
 
 **Checks.**
 - The three lines in general position of 3.1: `7` regions, one bounded, and `χ(−1) = 7`,
-  `χ(1) = 1`.
+  `χ(1) = 1`; `7 = 4 + 3` and `1 = 0 + 1` for the deletion of `x + y = 1`.
 - The parallel lines `x = 0`, `x = 1` in `ℝ²`: `χ = q² − 2q`, three regions, none bounded. Here
   `(−1)² χ(1) = −1`, so the count of bounded regions needs the arrangement to be essential; with
   `r = 1`, the strip is the one relatively bounded region and `(−1)¹ χ(1) = 1`.
+- A single line in `ℝ²`: deleting it lowers the rank, and indeed neither half-plane is relatively
+  bounded.
 - The coordinate hyperplanes of `ℝ³`: `8` regions, none bounded, `(−1)³ χ(1) = 0`.
 - On the 420 arrangements of 3.2, regions and relatively bounded regions, counted as feasible sign
   vectors by linear programming, agree with both formulas, and no region of a nonessential
@@ -373,18 +424,161 @@ second recurrence of Stanley's Lemma 2.1, which distinguishes whether deleting `
 *Needs:* 3.1, 3.2; Mathlib `connectedComponentIn`, `Bornology.IsBounded`, `Submodule.span`,
 `Module.finrank`, `Set.ncard`.
 
+### 3.4 General position
+
+Define `Arrangement.InGeneralPosition A`: for every finite `B ⊆ ι`, if `|B| ≤ n` then `∩B` is
+nonempty of dimension `n − |B|`, and if `|B| > n` then `∩B` is empty (EC1, p. 327). Let `m = |ι|`.
+
+- `Arrangement.charPoly_of_inGeneralPosition`: over any field,
+  `χ_A(q) = ∑_{k ≤ n} (−1)^k (m choose k) q^(n−k)`; by 3.2, the subfamilies with a common point are
+  exactly those with at most `n` elements.
+- For `K = ℝ`: `r(A) = ∑_{k ≤ n} (m choose k)`, and, for `m ≥ 1`,
+  `b(A) = (−1)ⁿ ∑_{k ≤ n} (−1)^k (m choose k) = (m − 1 choose n)` (EC1, Prop. 3.11.8, with the
+  hypothesis `m ≥ 1`, which the book omits). Route: 3.3; the rank is `min(m, n)`, and for `m < n`
+  both sides of the second formula vanish.
+
+**Checks.**
+- `m = 3`, `n = 2`: `χ = q² − 3q + 3`, `r = 7`, `b = 1 = (2 choose 2)`.
+- `m = 2`, `n = 3` (two planes in general position in `ℝ³`): `r = 4`, `b = 0 = (1 choose 3)`.
+- `m = 0`, `n = 1`: the empty arrangement of `ℝ` has `b = 1`, since `W = 0`, while
+  `(−1)¹ · 1 = −1`; so `m ≥ 1` is needed.
+- Two equal lines are not in general position in `ℝ²` (their intersection has dimension `1`), nor
+  two equal points in `ℝ` (two hyperplanes with a common point).
+
+*Needs:* 3.2, 3.3; Mathlib `Nat.choose`.
+
+### 3.5 The intersection poset is a geometric lattice
+
+- *Central arrangements* (`Arrangement.IntersectionPoset.lattice`). If `A` is central, its
+  intersection poset is a lattice: `X ⊔ Y = X ∩ Y`, and `X ⊓ Y` is the intersection of the
+  hyperplanes containing `X ∪ Y`. It is a geometric lattice (atomistic, with the hyperplanes as
+  atoms, and upper semimodular), graded by codimension `n − dim X`, and `X ↦ {i | X ⊆ H_i}` is an
+  order isomorphism onto the lattice of flats of the linear matroid of the normals
+  (GradedPosetsAndGeometricLattices §2.4), under which codimension is matroid rank (EC1,
+  Prop. 3.11.2, first sentence).
+- *Intervals.* For every `A` and `X ≤ Y` in `L(A)`, the interval `[X, Y]` with the induced order is a
+  lattice and is geometric: it is an interval of the intersection poset of the central arrangement
+  of the hyperplanes containing `Y` (EC1, Prop. 3.11.2, second sentence).
+- *Dimension from the poset.* `Order.height X = n − dim X` in `L(A)`. Hence an order isomorphism
+  between the intersection posets of arrangements in spaces of the same dimension, over possibly
+  different fields, preserves dimensions and characteristic polynomials.
+- *Characteristic polynomials.* For central `A` of rank `r`, `χ_A = q^(n − r) χ_(L(A))`, with
+  `χ_(L(A))` the characteristic polynomial of the graded poset `L(A)` of
+  GradedPosetsAndGeometricLattices §5.3. For every `A`, the coefficient of `q^(n−k)` in `χ_A` is
+  nonzero of sign `(−1)^k` for `0 ≤ k ≤ rank A`, and zero for `k > rank A`: each term `μ(V, X)` with
+  `codim X = k` has that sign by Rota's theorem for geometric lattices
+  (GradedPosetsAndGeometricLattices §2.3), and `k` independent normals give a nonempty flat of
+  codimension `k`.
+
+**Checks.**
+- The coordinate hyperplanes of `K³`: `L(A)` is the boolean lattice of subsets of three elements,
+  `χ = (q − 1)³`.
+- The parallel lines `x = 0`, `x = 1` in `ℝ²`: `L(A)` has the plane and the two lines, which have no
+  join, so it is not a lattice; every interval is.
+- The concurrent lines of 3.1: `L(A)` is the lattice of flats of `U_(2,3)`, `μ(V, 0) = 2`, and
+  `χ = q² − 3q + 2 = χ_(L(A))`.
+- `χ` of the three lines of 3.1 in general position, `q² − 3q + 3`, has coefficients of signs
+  `+, −, +`, all nonzero, with rank `2`.
+
+*Needs:* 3.1; GradedPosetsAndGeometricLattices §§2.3, 2.4, 5.3; MobiusFunctionsOfLattices §1.1;
+Mathlib `Order.height`, `Module.finrank`; Tau Ceti `IncidenceAlgebra.mu_map`.
+
+### 3.6 Arrangements over ℤ and the finite field method
+
+An arrangement over `ℤ` is an `Arrangement ℤ ι d`. Its base change to a field `K` is
+`Arrangement.map (Int.castRingHom K)`, defined when the images of the normals are nonzero, which
+always holds in characteristic `0` (`Arrangement.map_intCast_ne_zero`); `A_ℚ` is the rational one.
+
+- *Finite fields* (`Arrangement.card_complement_eq_eval_charPoly`). For an arrangement over a finite
+  field with `q` elements, the number of points on no hyperplane is `χ_A(q)`, and equals
+  `qⁿ − #(⋃_i H_i)`. Route: a flat `X` has `q^(dim X)` points (`Module.card_eq_pow_finrank` for its
+  direction); counting the points of each flat that lie on no smaller flat and inverting from `V`
+  by Möbius inversion in `L(A)` gives the count at `X = V`.
+- *Good reduction* (`Arrangement.eventually_hasGoodReduction`). For an arrangement over `ℤ` there is
+  `N` such that, for every field `F` of characteristic `p > N`, the images of the normals in `F` are
+  nonzero and `L(A_F) ≃o L(A_ℚ)`; for every field `K` of characteristic `0`, `L(A_K) ≃o L(A_ℚ)`
+  (EC1, Prop. 3.11.9). Route: a set of equations has a common solution exactly when its coefficient
+  and augmented matrices have the same rank, and the solution set then has dimension `n` minus that
+  rank; ranks are read off from minors, of which there are finitely many, each a nonzero integer
+  divisible by finitely many primes.
+- *The finite field method* (`Arrangement.eventually_card_complement_zmod`). If `F` is a finite
+  field with `q` elements, the normals stay nonzero in `F` and `L(A_F) ≃o L(A_ℚ)`, then `χ_(A_ℚ)(q)`
+  is the number of points of `F^n` on no hyperplane of `A_F` (EC1, Thm. 3.11.10, with 3.5). So for
+  every prime `p > N` it counts the points of `(ℤ/p)ⁿ` off the hyperplanes; and if `g ∈ ℤ[q]` has
+  `g(p)` equal to that count for infinitely many primes `p`, then `χ_(A_K) = g` for every field `K`
+  of characteristic `0` (`Polynomial.eq_of_infinite_eval_eq`).
+
+**Checks.**
+- The lines `x = 0`, `y = 0`, `x + y = 1` over `ℤ/3`: the points on none of them are `(1, 1)`,
+  `(1, 2)`, `(2, 1)`, three, and `χ(3) = 9 − 9 + 3 = 3`.
+- The points `x = 0` and `x = 2` of `ℤ`: over `ℤ/2` they coincide and `L` has two elements instead
+  of three, so `p = 2` is a prime of bad reduction; likewise `x + y = 0` and `x − y = 0` coincide
+  over `ℤ/2`.
+
+*Needs:* 3.1, 3.2, 3.5; Mathlib `Module.card_eq_pow_finrank`, `Matrix.rank`, `ZMod`,
+`Int.castRingHom`, `IncidenceAlgebra.moebius_inversion_top`, `Polynomial.eq_of_infinite_eval_eq`.
+
+### 3.7 The braid arrangement
+
+Define `braidArrangement K n`, the arrangement in `Fin n → K` of the hyperplanes `x_i = x_j` for
+`i < j`, indexed by those pairs. Over every field `K`, prove that sending a flat to the partition of
+`Fin n` into classes of coordinates that are equal on it is an order isomorphism from its
+intersection poset onto `Finpartition (Finset.univ : Finset (Fin n))` of
+GradedPosetsAndGeometricLattices §1.2, under which the dimension of a flat is the number of parts;
+hence `χ = q (q − 1) ⋯ (q − n + 1)`, `descPochhammer ℤ n`, by the identity
+`∑_π μ(0̂, π) q^(#π) = q (q − 1) ⋯ (q − n + 1)` of GradedPosetsAndGeometricLattices §4.5 (EC1,
+Example 3.11.11). Over `ℝ` it has `n!` regions, by 3.3.
+
+**Checks.**
+- `n = 3`: `χ = q³ − 3q² + 2q`, six regions, one for each ordering of the three coordinates.
+- Over `ℤ/5`, `n = 3`: the points with distinct coordinates number `60 = χ(5)`.
+- `n = 1`: no hyperplane, `χ = q`; `n = 0`: `χ = 1`.
+
+*Needs:* 3.1, 3.3; GradedPosetsAndGeometricLattices §§1.2, 4.5; Tau Ceti
+`IncidenceAlgebra.mu_map`.
+
+### 3.8 The Shi arrangement
+
+Define `shiArrangement K n`, the arrangement in `Fin n → K` of the hyperplanes `x_i − x_j = 0` and
+`x_i − x_j = 1` for `i < j`, indexed by the pairs and `Fin 2`. Prove that its `n (n − 1)`
+hyperplanes are pairwise distinct over every field and that its rank is `n − 1` for `n ≥ 1` (EC1,
+Example 3.11.12).
+
+- `charPoly_shiArrangement`: over a field of characteristic `0` and for `n ≥ 1`,
+  `χ = q (q − n)^(n−1)` (EC1, Thm. 3.11.13). Route: by 3.6 it suffices that for every prime `p > n`
+  the points `α` of `(ℤ/p)ⁿ` with `α_i ≠ α_j` and `α_i ≠ α_j + 1` for `i < j` number
+  `p (p − n)^(n−1)`; Stanley's bijection sends such a point to a pair of a weak ordered partition of
+  `Fin n` into `p − n` blocks with `0` in the first block and an element of `ℤ/p`, and those
+  partitions number `(p − n)^(n−1)`.
+- Over `ℝ` and for `n ≥ 1`: `(n + 1)^(n−1)` regions and `(n − 1)^(n−1)` relatively bounded regions,
+  with `0⁰ = 1` (EC1, Cor. 3.11.14), by 3.3.
+
+**Checks.**
+- `n = 2`: `χ = q (q − 2)`, three regions, one relatively bounded.
+- `n = 3`: `χ = q (q − 3)²`, `16` regions and `4` relatively bounded; the braid arrangement of 3.7
+  for `n = 3` has `6` regions, not `16`.
+- `n = 1`: no hyperplane, `χ = q`, one region, relatively bounded since the span of the normals is
+  `0`, and `(1 − 1)⁰ = 1`.
+
+*Needs:* 3.3, 3.6; Mathlib `ZMod`.
+
 ### Examples
 
-The coordinate, braid and generic arrangements in `ℝ²` and `ℝ³`, two parallel lines with and
+The coordinate, braid, Shi and generic arrangements in `ℝ²` and `ℝ³`, two parallel lines with and
 without a transversal, and a line taken twice, with their intersection posets, Möbius values,
-characteristic polynomials and regions.
+characteristic polynomials and regions; the same arrangements over `ℤ/p` for small primes `p`, with
+their counts of points off the hyperplanes.
 
 ### Dependencies
 
 Mathlib `dotProduct`, `connectedComponentIn`, `OrderDual`, `Set.finite_range`, `Fintype.ofFinite`,
 `Fintype.toLocallyFiniteOrder`, `IncidenceAlgebra.mu`, `IncidenceAlgebra.mu_apply`,
-`IncidenceAlgebra.sum_Icc_mu_right`, `Finset.sum_powerset_neg_one_pow_card`, `vectorSpan`,
-`Module.finrank`, `Submodule.span`, `Bornology.IsBounded`, `Set.ncard`. No other layer.
+`IncidenceAlgebra.sum_Icc_mu_right`, `IncidenceAlgebra.moebius_inversion_top`,
+`Finset.sum_powerset_neg_one_pow_card`, `vectorSpan`, `Module.finrank`, `Submodule.span`,
+`Bornology.IsBounded`, `Set.ncard`, `Module.card_eq_pow_finrank`, `Matrix.rank`, `ZMod`,
+`Polynomial.eq_of_infinite_eval_eq`, `Order.height`; Tau Ceti `IncidenceAlgebra.mu_map`;
+GradedPosetsAndGeometricLattices §§1.2, 2.3, 2.4, 4.5, 5.3; MobiusFunctionsOfLattices §1.1. No
+other layer.
 
 ## Layer 4: graphs: colourings, acyclic orientations and flows
 
@@ -468,8 +662,9 @@ Route: every subfamily is central, since it contains the constant vectors, and t
 `c(A)`. So Whitney's formula 3.2 is the definition of `P_G`.
 
 **Checks.**
-- For `K₃` the graphic arrangement is the braid arrangement of `ℝ³`, with `χ = q(q − 1)(q − 2)`
-  and six regions, one for each ordering of the three coordinates.
+- For `K₃` the graphic arrangement is, up to reindexing, `braidArrangement ℝ 3` of 3.7, with
+  `χ = q(q − 1)(q − 2)` and six regions, one for each ordering of the three coordinates; for the
+  complete graph on `Fin n` it is `braidArrangement ℝ n`, and 4.3 agrees with 3.7.
 - The normals span a space of dimension `n − c(E)`, so the graphic arrangement of a graph with a
   vertex is never essential, and it has no relatively bounded region unless `G` has no edge.
 - For all graphs with at most four vertices up to isomorphism the two polynomials agree and the
@@ -550,9 +745,11 @@ Layers 1, 2 (for the consequence in 4.2) and 3; Mathlib `SimpleGraph.fromEdgeSet
 
 This roadmap owns the targets stated above: the Tutte polynomial of a finite matroid with
 deletion–contraction, duality, universality and its counts of bases and independent sets; the
-characteristic polynomial of a matroid and the broken circuit theorem; real hyperplane
-arrangements, their intersection poset and characteristic polynomial, Whitney's formula and
-Zaslavsky's theorem; the cycle matroid of a simple graph and its rank; the chromatic
+characteristic polynomial of a matroid and the broken circuit theorem; hyperplane
+arrangements over fields and over `ℤ`, their intersection poset and characteristic polynomial,
+deletion and restriction, Whitney's formula, Zaslavsky's theorem, general position, the geometric
+lattice structure of the intersection poset, the finite field method, and the braid and Shi
+arrangements; the cycle matroid of a simple graph and its rank; the chromatic
 polynomial with its count of colourings and its relation to the Tutte polynomial; the graphic
 arrangement; Stanley's theorem on acyclic orientations; and the flow polynomial.
 
@@ -566,6 +763,9 @@ orientations of simple graphs and acyclic quivers.
 
 Left to other roadmaps:
 
+- GradedPosetsAndGeometricLattices owns geometric lattices, linear matroids, the lattice of set
+  partitions, the identity `∑_π μ(0̂, π) q^(#π) = q (q − 1) ⋯ (q − n + 1)` and characteristic
+  polynomials of graded posets, which 3.5 and 3.7 use; it treats no arrangement.
 - GeometricTopology 4.4.5 owns the weighted matrix-tree identity. Here spanning trees appear only
   as bases of the cycle matroid, counted by `T(1, 1)`; no determinant is involved.
 - GraphConnectivityAndFlows owns circulations with values in ordered groups (its 8.1–8.5) and
@@ -592,9 +792,8 @@ Outside the scope: the Tutte polynomial of multigraphs as a separate object, act
 spanning tree expansion, the bad colouring and coboundary polynomials, the Potts model, the
 multivariate and arithmetic Tutte polynomials, complexity of evaluation, totally cyclic and score
 vector evaluations, the beta invariant, complex arrangements (the Orlik–Solomon algebra and the
-Poincaré polynomial of the complement), arrangements over finite fields, supersolvable and free
-arrangements, the face count of an arrangement, the matroid of the normals of a central
-arrangement, Read's conjectures on unimodality and log-concavity, and the four colour theorem.
+Poincaré polynomial of the complement), supersolvable and free arrangements, the face count of
+an arrangement, the Catalan and Linial arrangements, Read's conjectures on unimodality and log-concavity, and the four colour theorem.
 
 ## Exact supplier contracts
 
@@ -644,6 +843,10 @@ arrangement, Read's conjectures on unimodality and log-concavity, and the four c
   `Mathlib/Topology/Connected/Basic.lean`: `connectedComponentIn` (the connected component of a
   point within a set, empty for a point outside it). `Mathlib/Topology/Bornology/Basic.lean`:
   `Bornology.IsBounded`. `Pi.single`, `OrderDual`, `Set.ncard`, `Nat.card`, `ZMod`.
+  `Mathlib/FieldTheory/Finiteness.lean`: `Module.card_eq_pow_finrank` (a vector space over a finite
+  field with `q` elements has `q^dim` elements). `Matrix.rank`, `Int.castRingHom`,
+  `Order.height`, `Polynomial.eq_of_infinite_eval_eq` (`Mathlib/Algebra/Polynomial/Roots.lean`),
+  `IncidenceAlgebra.moebius_inversion_top`: 3.5, 3.6.
 - `Mathlib/Combinatorics/SimpleGraph/Basic.lean`: `SimpleGraph.fromEdgeSet` (the graph whose edges
   are the non-diagonal members of a set). `Mathlib/Combinatorics/SimpleGraph/Acyclic.lean`:
   `SimpleGraph.IsAcyclic` (no walk is a cycle) and
@@ -662,9 +865,33 @@ arrangement, Read's conjectures on unimodality and log-concavity, and the four c
   vertices with one arrow for each chosen dart).
 - `TauCeti/RepresentationTheory/Quiver/Acyclic/Basic.lean`: `TauCeti.Quiver.IsAcyclic` (every
   closed path is trivial).
+- `TauCeti/Combinatorics/Enumerative/IncidenceAlgebra.lean`: `IncidenceAlgebra.mu_map`
+  (`μ(e a, e b) = μ(a, b)` for an order isomorphism `e`); 3.5, 3.7.
+
+### From TauCetiRoadmap.GradedPosetsAndGeometricLattices
+
+- §1.2: the lattice `Finpartition s` of partitions of a finite set, with its grading by
+  `#s − #parts`; 3.7.
+- §2.3: geometric lattices (finite, `IsAtomistic`, `IsUpperModularLattice`), their intervals, and
+  `(−1)^(ρ(t) − ρ(s)) μ(s, t) > 0`; 3.5. §2.4: the linear matroid of a family of vectors and its flats,
+  the preimages of subspaces; 3.5.
+- §4.5: `∑_π μ(0̂, π) q^(#π) = q (q − 1) ⋯ (q − n + 1)` over the partitions of an `n`-element set; 3.7.
+- §5.3: the characteristic polynomial `∑_t μ(0̂, t) q^(n − ρ(t))` of a finite bounded graded poset;
+  3.5.
+
+### From TauCetiRoadmap.MobiusFunctionsOfLattices
+
+- §1.1: order-isomorphic intervals have equal Möbius values; 3.5 (the Möbius function of `L(A)` on
+  an interval `[V, X]` is that of the geometric lattice `[V, X]`).
 
 ## References
 
+- R. P. Stanley, *Enumerative Combinatorics, Volume 1*, second edition, Cambridge University Press,
+  2012, §3.11: Prop. 3.11.2, Prop. 3.11.5, Lemma 3.11.6, Prop. 3.11.8, Prop. 3.11.9, Thm. 3.11.10,
+  Examples 3.11.11 and 3.11.12, Thm. 3.11.13 and Cor. 3.11.14 (cited as EC1). The Lean formalization
+  by Axiom Math (https://github.com/AxiomMath/EnumerativeCombinatorics, commit 21382f1, Apache-2.0)
+  proves these in `EnumerativeCombinatorics/HyperplaneArrangement/`, with an arrangement carrier
+  that differs from the one here.
 - Federico Ardila, *Algebraic and geometric methods in enumerative combinatorics*,
   arXiv:1409.2562v2 (2015): §6.2, Theorem 6.2.1; §6.3, Theorems 6.3.1 and 6.3.5 and Corollary
   6.3.6; §7.3, example 2; §7.6, equation (25), Theorem 7.6.1 with footnote 15 and Proposition

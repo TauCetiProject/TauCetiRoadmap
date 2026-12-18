@@ -260,6 +260,42 @@ vanishing for nonempty `V`.
 *Needs:* 2.1, 2.2; Mathlib `Matrix.adjugate_transpose`, `Matrix.transpose`. (Proved here, except as
 cited.)
 
+### 2.4 The characteristic polynomial of the Laplacian
+
+- Prove `sum_arborescenceSum_eq_coeff_charpoly`: over any commutative ring, for `V` with
+  `n ≥ 1` elements, `∑_r τ_w(r) = (−1)^(n − 1) · (outLaplacian w).charpoly.coeff 1` (Stanley
+  EC2, Lemma 5.6.5, there for zero row and column sums). For balanced weights (2.3) this is
+  `n · τ_w(r) = (−1)^(n − 1) · (outLaplacian w).charpoly.coeff 1` for every `r`.
+- Prove `card_mul_arborescenceSum_eq_prod_roots`: over a field `F` in which the characteristic
+  polynomial of `outLaplacian w` splits (for instance an algebraically closed field), for balanced
+  weights and `V` nonempty, `n · τ_w(r) = ((outLaplacian w).charpoly.roots.erase 0).prod`
+  (Stanley EC2, Corollary 5.6.6). The characteristic polynomial has the root `0` because the
+  determinant is `0` (1.1); when `0` is a multiple root both sides are `0`.
+
+Corollary in prose: for symmetric weights, an undirected multigraph without loops in the weights
+`m(u, v)`, this is Stanley EC2, Theorem 5.6.8(b), the eigenvalue form of the count of spanning
+trees; LaplacianSpectraAndSpanningTrees 2.3 owns its form for simple graphs over `ℝ`.
+
+Route: Mathlib's `Matrix.charpoly_coeff_eq_sum_minors` with `k = n − 1` writes the coefficient as
+`(−1)^(n − 1)` times the sum of the principal minors of size `n − 1`, which are the reduced
+determinants of 2.1; for balanced weights they are equal by 2.3. Over a splitting field the
+characteristic polynomial is `∏ (X − λ)` over its roots (`Polynomial.Splits.eq_prod_roots_of_monic`),
+whose coefficient of `X` is `(−1)^(n − 1)` times the product of all roots but one copy of `0`.
+
+**Checks.**
+- The directed triangle over `ℂ`: the eigenvalues are `0`, `1 − ω`, `1 − ω̄` with `ω³ = 1`, their
+  nonzero product is `3`, and `3 · τ = 3`.
+- The complete digraph on `n` vertices with unit weights: `L = n·1 − J` has eigenvalues `0` and
+  `n` with multiplicity `n − 1`, so `n · τ = nⁿ⁻¹` and `τ = nⁿ⁻²`.
+- Balance is needed for the second form: for `w = [[0, b], [c, 0]]` the eigenvalues are `0` and
+  `b + c`, which is `τ(0) + τ(1) = c + b`, as the first identity says, but not `2 τ(0) = 2c` when
+  `b ≠ c`.
+- A disconnected balanced example, two disjoint directed triangles: `0` is a double eigenvalue,
+  the product over `roots.erase 0` is `0`, and `τ = 0`.
+
+*Needs:* 1.1, 2.1, 2.3; Mathlib `Matrix.charpoly`, `Matrix.charpoly_coeff_eq_sum_minors`,
+`Polynomial.roots`, `Polynomial.Splits`, `Polynomial.Splits.eq_prod_roots_of_monic`.
+
 ### Examples
 
 The two-vertex weights in full; the complete digraph on `n` vertices with unit weights, whose
@@ -271,7 +307,8 @@ reduced Laplacian `n·1 − J` on `n − 1` coordinates has determinant `n^(n �
 Layer 1. Mathlib `Matrix.submatrix`, `Matrix.det`, `Matrix.det_updateRow_add`,
 `Matrix.det_updateRow_smul`, `Matrix.adjugate`, `Matrix.adjugate_apply`, `Matrix.mul_adjugate`,
 `Matrix.adjugate_mul`, `Matrix.adjugate_transpose`, `Matrix.transpose`, `Matrix.rank`,
-`MvPolynomial`, `FractionRing`.
+`MvPolynomial`, `FractionRing`, `Matrix.charpoly`, `Matrix.charpoly_coeff_eq_sum_minors`,
+`Polynomial.roots`, `Polynomial.Splits.eq_prod_roots_of_monic`.
 
 ## Layer 3: the Markov chain tree theorem
 
@@ -446,6 +483,12 @@ occurs at exactly one position `i`, in the sense that `s ((i + j) mod kⁿ) = u 
 (Stanley, Corollary 10.11, p. 198, for `k = 2`; the general case is due to van Aardenne-Ehrenfest
 and de Bruijn, as Stanley's notes to Chapter 10, p. 199, record, and is proved here).
 
+Prove `card_isDeBruijn_initial`: for `k ≥ 1` and `n ≥ 1`, the de Bruijn sequences whose first `n`
+letters are `0` number `B₀`, with `kⁿ · B₀ = (k!)^(k^(n − 1))` (Stanley EC2, Corollary 5.6.15, for
+`k = 2`: `B₀(n) = 2^(2^(n − 1) − n)`). Route: the word `0ⁿ` occurs at exactly one position of a de
+Bruijn sequence, and rotating it to the front is a bijection from the de Bruijn sequences onto the
+pairs of a sequence beginning with `0ⁿ` and one of the `kⁿ` rotations.
+
 Route: the de Bruijn graph has the words of length `n − 1` as vertices and one arrow from
 `a₁ ⋯ aₙ₋₁` to `a₂ ⋯ aₙ₋₁ c` for each letter `c`; it is balanced, with all degrees `k`, and loops
 occur at the constant words. Recording the last letter of each arrow is a bijection from the
@@ -467,9 +510,30 @@ Lemma 9.9, p. 177; the argument is the same for `k` letters). By 5.1 each of the
   formula, with `n − 1` truncated to `0`, gives `k!`; for `k = 3` that is `3 ≠ 6`.
 - The reduced determinants of the de Bruijn graphs are `1, 2, 16` for `k = 2`, `n = 2, 3, 4`, and
   `3, 729` for `k = 3`, `n = 2, 3`, as `k^(k^(n − 1) − n)` predicts.
+- Sequences beginning with `0ⁿ`: for `k = 2`, `n = 3` they are `00010111` and `00011101`, and
+  `8 · 2 = 16`; for `k = 3`, `n = 1`, the `2` permutations of `012` beginning with `0`, and
+  `3 · 2 = 6`.
 
 *Needs:* 1.2, 2.1, 5.1; Mathlib `Matrix.det`, `Nat.factorial`, `Nat.card`. (Proved here, except as
 cited.)
+
+### 5.3 The eigenvalue form of the BEST theorem
+
+Prove `card_mul_card_isEulerianCircuit_head_eq_prod_roots`: under the hypotheses of 5.1, over a
+field `F` of characteristic `0` in which the characteristic polynomial of the out-degree Laplacian
+`L` of the arrow counts `m` splits, `#V` times the number of Eulerian circuits at `s` beginning
+with a given arrow equals `(L.charpoly.roots.erase 0).prod · ∏ v, (outDegree Q v − 1)!` in `F`
+(Stanley EC2, Corollary 5.6.7(b)). Route: 5.1 and 2.4, since the hypotheses of 5.1 make `m`
+balanced.
+
+**Checks.**
+- One vertex with three loops: `L = [0]`, the product over `roots.erase 0` is empty, and
+  `1 · 2 = 1 · 2!`.
+- The de Bruijn graph on two letters with the `4` words of length `2` as vertices: `L = 2·1 − A`
+  has eigenvalues `0, 2, 2, 2`, so `4 ·` (circuits from a given arrow) `= 8 · (1!)⁴`, which gives
+  `2` circuits from each of the `8` arrows and `16` de Bruijn sequences of order `3`, as in 5.2.
+
+*Needs:* 2.4, 5.1; Mathlib `Matrix.charpoly`, `Polynomial.roots`.
 
 ### Examples
 
@@ -479,15 +543,16 @@ their Eulerian circuits and de Bruijn sequences.
 ### Dependencies
 
 Layers 1, 2 and 4. Tau Ceti `TauCeti.ArrowWalk`, `TauCeti.ArrowWalk.arrows`; Mathlib
-`Matrix.det`, `Nat.factorial`, `Nat.card`, `Equiv.Perm`.
+`Matrix.det`, `Matrix.charpoly`, `Polynomial.roots`, `Nat.factorial`, `Nat.card`, `Equiv.Perm`.
 
 ## Scope and ownership
 
 This roadmap owns the targets stated above: the out-degree Laplacian, arborescences by parent
 functions and the arborescence sum; the directed matrix-tree theorem in its principal-minor and
-adjugate forms, over every commutative ring, with its forms for transposed and balanced weights;
-the Markov chain tree theorem for irreducible stochastic matrices (the generator form is a remark);
-Euler's criterion for multidigraphs; the BEST theorem and the count of de Bruijn sequences.
+adjugate forms, over every commutative ring, with its forms for transposed and balanced weights
+and its eigenvalue form; the Markov chain tree theorem for irreducible stochastic matrices (the
+generator form is a remark); Euler's criterion for multidigraphs; the BEST theorem with its
+eigenvalue form, and the count of de Bruijn sequences, also with a prescribed initial block.
 
 Already in the libraries and therefore not targets:
 
@@ -531,7 +596,8 @@ Left to other roadmaps:
 
 Outside the scope: the all-minors matrix-tree theorem and forests rooted at several vertices;
 spanning trees of undirected graphs beyond the deduction in 2.3; the deletion–contraction
-recursion; random spanning trees and their sampling; eigenvalues of Laplacians of regular graphs;
+recursion; random spanning trees and their sampling; the spectra of Laplacians beyond the
+identities of 2.4 and 5.3, among them the eigenvalues of Laplacians of regular graphs;
 Eulerian trails that are not closed; undirected Eulerian multigraphs; counts of Eulerian
 circuits of undirected graphs; existence of de Bruijn sequences by explicit constructions;
 procedures for finding Eulerian circuits or arborescences; infinite graphs.
@@ -552,6 +618,10 @@ procedures for finding Eulerian circuits or arborescences; infinite graphs.
   `Matrix.adjugate_transpose` (`(adjugate A)ᵀ = adjugate Aᵀ`).
 - `Mathlib/LinearAlgebra/Matrix/Rank.lean`: `Matrix.rank`. `MvPolynomial` and `FractionRing` for
   the reduction to indeterminate weights in 2.2.
+- `Mathlib/LinearAlgebra/Matrix/Charpoly/Coeff.lean`: `Matrix.charpoly`,
+  `Matrix.charpoly_coeff_eq_sum_minors` (`M.charpoly.coeff (card n − k) = (−1)^k` times the sum of
+  the principal minors of size `k`). `Polynomial.roots`, `Polynomial.Splits`,
+  `Polynomial.Splits.eq_prod_roots_of_monic`; 2.4, 5.3.
 - `Mathlib/LinearAlgebra/Matrix/Stochastic.lean`: `Matrix.rowStochastic R n` (nonnegative entries
   and `M *ᵥ 1 = 1`); `Matrix.mem_rowStochastic_iff_sum` (nonnegative entries and every row sum
   `1`).
@@ -604,3 +674,5 @@ procedures for finding Eulerian circuits or arborescences; infinite graphs.
   Bruijn sequences, 1951) are named as Stanley's notes to Chapter 10 attribute them. The Markov
   chain tree theorem is named as Lyons and Peres name it; they refer to Anantharam and Tsoucas
   (1989) for its history.
+- Richard P. Stanley, *Enumerative Combinatorics*, vol. 2, Cambridge University Press, 1999,
+  §5.6: Lemma 5.6.5, Corollaries 5.6.6, 5.6.7 and 5.6.15, Theorem 5.6.8.

@@ -14,7 +14,8 @@ The `q`-shuffle `riffleShuffle q n` is the law of the standardization of a unifo
 `n` on `Fin q`; cycle types are `Equiv.Perm.partition`, which counts fixed points.
 
 `IsLyndon` and `IsCFLFactorization` are verbatim copies of the definitions of CombinatoricsOfWords
-2.1 and 3.1, `fundamentalQuasisymmetric` of SymmetricFunctions 5.1, and `convPow` with the two
+2.1 and 3.1, `standardize` and `descentSet` of PermutationStatistics §1.1,
+`fundamentalQuasisymmetric` of SymmetricFunctions 5.1, and `convPow` with the two
 measurability instances on permutations of RandomWalksOnFiniteGroups 1.1 and its Conventions,
 carried here because a roadmap's file cannot import another roadmap's module.
 -/
@@ -83,16 +84,16 @@ instance instMeasurableSingletonClassPermFin (n : ℕ) :
 
 /-! ## Layer 1: standardization and the riffle shuffle -/
 
-/-- 1.1: the standardization of a word `i : Fin n → α` over a linearly ordered alphabet: the
-permutation sending a position `j` to the rank of `(i j, j)` in the lexicographic order, so that
-equal letters are ranked from left to right. It is the inverse of Mathlib's stable sort. -/
-def standardize {n : ℕ} {α : Type*} [LinearOrder α] (i : Fin n → α) : Equiv.Perm (Fin n) :=
-  (Tuple.sort i)⁻¹
+/-- 1.1 (copied verbatim from PermutationStatistics §1.1): the standardization of a word: position
+`j` goes to the rank of `(w j, j)` in the lexicographic order; equal letters are ranked from left
+to right. -/
+def standardize {n : ℕ} {α : Type*} [LinearOrder α] (w : Fin n → α) : Equiv.Perm (Fin n) :=
+  (Tuple.sort w)⁻¹
 
-/-- 1.1: the zero-indexed descent set of a permutation `u` of `Fin n`: the `j` with `j + 1 < n`
-and `u (j + 1) < u j`. -/
-def descentSet {n : ℕ} (u : Equiv.Perm (Fin n)) : Finset ℕ :=
-  (range n).filter fun j => ∃ h : j + 1 < n, u ⟨j + 1, h⟩ < u ⟨j, by omega⟩
+/-- 1.1 (copied verbatim from PermutationStatistics §1.1): the zero-indexed descent set of a word:
+the `j` with `j + 1 < n` and `w (j + 1) < w j`. A permutation `u` is read as the word `⇑u`. -/
+def descentSet {n : ℕ} {α : Type*} [LinearOrder α] (w : Fin n → α) : Finset ℕ :=
+  (range n).filter fun j ↦ ∃ h : j + 1 < n, w ⟨j + 1, h⟩ < w ⟨j, by omega⟩
 
 /-- 1.2: the `q`-shuffle of `n` cards: the law of the standardization of a uniformly random word of
 length `n` on the alphabet `Fin q`. -/
@@ -106,14 +107,14 @@ theorem sum_prod_X_filter_standardize_eq (d n : ℕ) (R : Type*) [CommSemiring R
     (w : Equiv.Perm (Fin n)) :
     ∑ i ∈ (univ : Finset (Fin n → Fin d)).filter (fun i => standardize i = w),
         ∏ j, MvPolynomial.X (R := R) (i j) =
-      fundamentalQuasisymmetric d n R (descentSet w⁻¹) := by
+      fundamentalQuasisymmetric d n R (descentSet ⇑w⁻¹) := by
   sorry
 
 /-- 1.2 **The Bayer–Diaconis formula.** For `q ≥ 1`, the `q`-shuffle gives `w` the mass
 `C(q + n − 1 − des(w⁻¹), n) / qⁿ`, where `des` is the number of descents. -/
 theorem riffleShuffle_real_singleton (q n : ℕ) (hq : 0 < q) (w : Equiv.Perm (Fin n)) :
     (riffleShuffle q n).real {w} =
-      ((q + n - 1 - (descentSet w⁻¹).card).choose n : ℝ) / (q : ℝ) ^ n := by
+      ((q + n - 1 - (descentSet ⇑w⁻¹).card).choose n : ℝ) / (q : ℝ) ^ n := by
   sorry
 
 /-- 1.3 **Shuffles compose by multiplying the number of piles.** For `a, b ≥ 1`, the convolution

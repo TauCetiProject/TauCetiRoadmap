@@ -224,6 +224,15 @@ theorem PowerSeries.exists_mul_mk_eq_iff {R : Type*} [CommRing R] [Nontrivial R]
       (LinearRecurrence.ofMonic Q.reverse).IsSolution f := by
   sorry
 
+/-- 2.1 The general form (Stanley EC1, recurrence (4.2)): over every commutative ring and for
+every `Q`, the coefficients of `xᵐ`, `m ≥ deg Q`, of `Q · ∑ f(n) xⁿ` all vanish if and only if
+`Q₀ f(n + d) + Q₁ f(n + d − 1) + ⋯ + Q_d f(n) = 0` for all `n`, `d = natDegree Q`. -/
+theorem PowerSeries.coeff_mul_mk_eq_zero_iff {R : Type*} [CommRing R] (Q : R[X]) (f : ℕ → R) :
+    (∀ m, Q.natDegree ≤ m →
+        PowerSeries.coeff m ((Q : PowerSeries R) * PowerSeries.mk f) = 0) ↔
+      ∀ n, ∑ i ∈ Finset.range (Q.natDegree + 1), Q.coeff i * f (n + Q.natDegree - i) = 0 := by
+  sorry
+
 /-- 2.3 The polynomial case (Stanley EC1, Corollary 4.3.1, p. 472): over a field of characteristic
 `0`, `f` agrees with a polynomial of degree at most `d` if and only if
 `(1 - x)^{d+1} ∑ f(n) xⁿ` is a polynomial of degree at most `d`, if and only if the `(d+1)`-st

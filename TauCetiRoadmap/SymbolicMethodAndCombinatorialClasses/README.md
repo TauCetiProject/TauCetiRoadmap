@@ -247,6 +247,12 @@ and, for the prose corollary 1.3, PoissonApproximation 4.2.
 - **Quotient form.** Over a field, the condition reads `∑ f(n)xⁿ = P · Q⁻¹` with
   `deg P < deg Q` (Kauers–Paule, Theorem 4.3, p. 74): multiply by the inverse of `Q`, which
   exists since `Q(0) = 1`. A prose corollary.
+- **Arbitrary `Q`** (`PowerSeries.coeff_mul_mk_eq_zero_iff`). Over every commutative ring, for
+  every `Q = Q₀ + Q₁x + ⋯ + Q_d x^d` with `d = natDegree Q` and every `f : ℕ → R`, the
+  coefficients of `xᵐ`, `m ≥ d`, of `Q · ∑ f(n)xⁿ` all vanish if and only if
+  `Q₀ f(n + d) + Q₁ f(n + d − 1) + ⋯ + Q_d f(n) = 0` for all `n` (Stanley EC1, recurrence (4.2)),
+  with no condition on `Q(0)` and no nontriviality hypothesis. The item above is the case
+  `Q(0) = 1`, where the recurrence is `LinearRecurrence.ofMonic Q.reverse`.
 
 Route: the coefficient of `x^{n+d}` in `Q · ∑ f(n)xⁿ` is the left side of the recurrence; the
 coefficients of `xᵐ` for `m < d` form `P`. `Q.reverse` has degree `d` and leading coefficient
