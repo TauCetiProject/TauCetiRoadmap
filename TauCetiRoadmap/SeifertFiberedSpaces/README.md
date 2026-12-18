@@ -970,8 +970,10 @@ sections.
   (GeometricTopology §8.5). If `z` translates along an axis, the tree is that line, there is one
   JSJ torus, and the previous item applies to it. Otherwise `z` fixes the tree and lies in every
   boundary torus subgroup of every piece. An atoroidal piece `P` is then Seifert fibred: an
-  essential surface `S ⊂ P` with nonempty boundary (GeometricTopology §8.3.1) doubles to a closed
-  incompressible surface in the double `DP`, where `⟨z⟩` is normal as in the first item, and the
+  essential surface `S ⊂ P` with nonempty boundary (dual to a class of `H₂(P, ∂P)` with nonzero
+  boundary, which half lives, half dies provides, GraphManifolds §1.2, and compressed to an
+  essential surface as in GeometricTopology §8.3.1) doubles to a closed incompressible surface in
+  the double `DP`, where `⟨z⟩` is normal as in the first item, and the
   previous item either makes the double of `S` a torus, so that `S` is an essential annulus and `P`
   is Seifert fibred by Hatcher's Lemma 1.18 [Hat] (a compact orientable irreducible atoroidal
   manifold containing an essential annulus that meets only torus boundary components is Seifert
@@ -989,7 +991,7 @@ sections.
 - `T² × I` has normal `ℤ²` and many fibrations; the theorem asserts existence only.
 
 *Needs:* §§2.2, 3.3; GeometricTopology §§8.1, 8.3, 8.3.1, §8.4 (the essential-surface bullet),
-§§8.5, 11.2; GraphManifolds §2.8; GraphsOfSpaces §6.2; FreeGroupsAndLimitGroups §§4.7, 4.9;
+§§8.5, 11.2; GraphManifolds §§1.2, 2.8; GraphsOfSpaces §6.2; FreeGroupsAndLimitGroups §§4.7, 4.9;
 TeichmullerGeometry §§5.4, 8.2.
 
 ### 6.2 The general case
@@ -1024,8 +1026,8 @@ roadmap takes geometrization as a hypothesis instead.
 ### Dependencies
 
 Layers 2–3; AlgebraicTopology §6.4; GeometricTopology §§7.3, 8.1, 8.3, 8.3.1, 8.4, 8.5, 8.6, 11.2;
-GraphManifolds §2.8; GraphsOfSpaces §6.2; FreeGroupsAndLimitGroups §§4.7, 4.9; TeichmullerGeometry
-§§5.4, 8.2.
+GraphManifolds §§1.2, 2.8; GraphsOfSpaces §6.2; FreeGroupsAndLimitGroups §§4.7, 4.9;
+TeichmullerGeometry §§5.4, 8.2.
 
 ## Layer 7: finite covers and separability
 
