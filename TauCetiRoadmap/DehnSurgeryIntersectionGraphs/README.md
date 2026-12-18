@@ -182,7 +182,8 @@ Define the combinatorial objects of the theory, independent of the topology.
 - A **fat-vertex graph in the sphere** is a finite combinatorial map: a finite set of vertices, a
   finite set of darts with a map to the vertices, a permutation `σ` of the darts preserving that map
   and cyclic on the darts at each vertex (their cyclic order), and a fixed-point-free involution `ι`
-  (the two ends of each edge); its boundary cycles are the orbits of `σ ∘ ι`. Each connected
+  (the two ends of each edge); its boundary cycles are the orbits of `σ ∘ ι`, together with one
+boundary cycle for each vertex with no darts (an isolated vertex). Each connected
   component is planar, `V − E + F = 2` with `F` its number of boundary cycles, and each component
   other than one is placed in a boundary cycle of another, the placements forming a tree. The faces
   are the regions of the sphere this describes: a graph with `c` components has
@@ -227,9 +228,12 @@ graph in a closed surface `S` with all faces discs, `V − E + F = χ(S)`, and i
   `1` at the single vertex, of equal character, against the parity rule. Topologically, `∂P` and
   `∂Q` would be single curves of slopes `α ≠ β` both bounding in `M`; when `∂M = T` this is
   impossible, the kernel of `H₁(T; ℚ) → H₁(M; ℚ)` having rank one.
-- A single vertex with no edges in the sphere has one face, and `V − E + F = 1 − 0 + 1 = 2`; two
-  isolated vertices have `c = 2` and one face, the region around both, so `2 − 0 + 1 = 3 = 1 + c`,
-  while the boundary cycles counted per component would give `4`.
+- A single vertex with no edges in the sphere has one boundary cycle, by the convention for
+  isolated vertices, and one face, and `V − E + F = 1 − 0 + 1 = 2`; without that convention
+  `σ ∘ ι` has no orbits and the count would be `1`. Two isolated vertices have `c = 2` and one
+  face, the region around both, so `2 − 0 + 1 = 3 = 1 + c`, while the boundary cycles counted per
+  component would give `4`. Isolated vertices occur in the subgraphs of §3.4 (all vertices of
+  `G_P` with only some of its edges).
 - If the vertices of `G_P` all have the same sign and the labels alternate in parity, the parity
   rule forces every edge of `G_P` to join labels of opposite parity; so with `q = 2` and `Δ = 1`
   each edge joins the label `1` at one end to the label `2` at the other.
@@ -335,8 +339,13 @@ their complements*, §§2.1–2.4):
 - For `q = 6` and `τ = (+, −, +, −, −, −)` on the intervals `(1,2), …, (6,1)`, `C(τ) = {2, 4}` and
   `A(τ) = {1, 3}` (Gordon, Figure 9).
 - For `q = 16` and Gordon's type `τ = + − + + − + − − + − + + + − − +`,
-  `C(τ) = {2, 5, 7, 10, 14}`, `A(τ) = {3, 6, 9, 11, 16}`, `C(dτ) = {5, 14}`, `A(dτ) = {2, 7}`, and
-  `d²τ` is the `{5, 14}`-type with `C = {5}`, `A = {14}` (Gordon, Figure 12).
+  `C(τ) = {2, 5, 7, 10, 14}` and `A(τ) = {3, 6, 9, 11, 16}`. The derivatives depend on the
+  parities of the labels: with the labels `2, 3, 9, 11` of parity `+` and `6, 7, 16` of parity `−`
+  (the orientations drawn in Gordon's Figure 12), `dτ = (+, −, +, +, −)` on the intervals
+  `(2, 5), (5, 7), (7, 10), (10, 14), (14, 2)`, so `C(dτ) = {5, 14}` and `A(dτ) = {2, 7}`, and
+  `d²τ` is the `{5, 14}`-type `(−, +)` on `(5, 14), (14, 5)`, with `C = {5}`, `A = {14}`. With
+  alternating parities (odd labels `+`) the first derivative is the same but `d²τ = (+, −)`, with
+  `C = {14}`, `A = {5}` (by evaluation).
 - The trivial type has no switch labels; a disc face represents it exactly when all its vertices
   are parallel.
 
@@ -476,17 +485,19 @@ Let `G` be one graph of a graph pair of spheres with `Δ ≥ 2`. An **`x`-web** 
 subgraph `Σ` with all vertices parallel and a vertex `y₀` such that every occurrence of the label
 `x` at every other vertex of `Σ`, and at least one at `y₀`, is an end of an edge of `Σ`; it is
 **great** if a disc bounded by it contains only vertices of the sign of `Σ` (Gordon–Luecke,
-*Reducible manifolds*, §2, p. 390). A great `k`-web of §3.4 in which some label has all its
-occurrences at all vertices on edges of the web is a great `x`-web. Prove, assuming that the
+*Reducible manifolds*, §2, p. 390). If a great `k`-web of §3.4 has a label `x` all of whose
+occurrences at all its vertices are on edges of the web, each component of the web is a great
+`x`-web. Prove, assuming that the
 vertices of the other graph alternate in sign along `T` (the separating case of §1.2):
 
 - Theorem 2.3. A great `x`-web in `G` gives two Scharlemann cycles on distinct label pairs
   (pp. 390–391): every face of the web inside its disc is an `x`-face and contains a Scharlemann
   cycle by §3.1; if all of them had the same label pair, an Euler count in the disc, using that the
   number of edges of the web is at least `2V − 1` because each vertex carries the label `x` at
-  least `Δ ≥ 2` times, produces an `x`-face with no Scharlemann cycle. The paper writes the count
-  for `Δ = 2`; Gordon (*Combinatorial methods*, sketch of proof of Theorem 6.5) uses it for every
-  `Δ ≥ 2`, and the count is monotone in `Δ`.
+  least `Δ ≥ 2` times and, by the parity rule, no edge between parallel vertices has the label `x`
+  at both ends, produces an `x`-face with no Scharlemann cycle. Gordon (*Combinatorial methods*,
+  sketch of proof of Theorem 6.5) applies the theorem under the sole hypothesis `Δ ≥ 2`; the
+  count uses `Δ` only through the bound `E ≥ (V − 1)Δ + 1 ≥ 2V − 1`.
 
 **Checks.**
 
@@ -629,8 +640,11 @@ surfaces, Haken manifolds), GeometricTopology §1.7.2 (Dehn twists); Tau Ceti
 
 Let `K` be a smooth knot in `S³` (`TauCeti.SmoothCircleEmbedding`) missing the poles `±∞`, with
 `h|K` a Morse function with distinct critical values: a **Morse presentation**. Every knot is
-smoothly isotopic to one (Morse functions are dense and the condition on values is open and dense,
-MorseTheory §§1.1–1.3). Choose level spheres `S₁, …, S_m` one between each pair of consecutive
+smoothly isotopic to one: Morse functions on the circle are dense (Tau Ceti's
+`ContMDiffMap.exists_isMorseOn_hasCompactSupport_sub_compl`), distinct critical values are reached
+by the bump perturbations of CerfTheory §1.2, nondegenerate critical points persist under small
+perturbations (MorseTheory §1.3), and a perturbation `g` of `h ∘ K` is realised by moving `K`
+vertically in `S² × ℝ` by `g − h ∘ K`. Choose level spheres `S₁, …, S_m` one between each pair of consecutive
 critical values; the **complexity** is `Σ |Sᵢ ∩ K|`, and a **thin presentation** is a Morse
 presentation of minimal complexity in the isotopy class of `K` (Gabai, *Foliations and the topology
 of 3-manifolds III*, §4; Gordon–Luecke, *Knots are determined by their complements*, §1, pp. 373–374).
@@ -652,8 +666,9 @@ with `a` a local minimum and `b` a local maximum of `h|K`. Prove:
 - A presentation of a two-bridge knot with both minima below both maxima has complexity
   `2 + 4 + 2 = 8` (by evaluation).
 
-*Needs:* MorseTheory §1.1, MorseTheory §1.2, MorseTheory §1.3; GeometricTopology §1.5 (tubular
-neighbourhoods), GeometricTopology §5.1 (exteriors); Tau Ceti `TauCeti.SmoothCircleEmbedding`.
+*Needs:* MorseTheory §1.1, MorseTheory §1.2, MorseTheory §1.3; CerfTheory §1.2;
+GeometricTopology §1.5 (tubular neighbourhoods), GeometricTopology §5.1 (exteriors); Tau Ceti
+`TauCeti.SmoothCircleEmbedding`, `ContMDiffMap.exists_isMorseOn_hasCompactSupport_sub_compl`.
 
 ### 5.2 High and low discs
 
@@ -684,7 +699,9 @@ Let `K ⊂ S³` be nontrivial and `P` a planar surface in `M_K` whose boundary c
 thin presentation of `K`, in a middle slab, such that `P` and `Q` satisfy (A1)–(A2) of §1.2 and no
 arc of `P ∩ Q` is boundary-parallel in `P` or in `Q` (Gabai, *Foliations and the topology of
 3-manifolds III*, §4(A), as stated by Gordon–Luecke, *Knots are determined by their complements*,
-pp. 373 and 412, and *Only integral Dehn surgeries*, Lemma 2.1, p. 98). Route: sweep the level
+pp. 373 and 412, and *Only integral Dehn surgeries*, Lemma 2.1, p. 98; Gordon, *Combinatorial
+methods*, §2, case (a) against (b), which notes that Gabai's argument is written for `S³` and a
+level sphere). Route: sweep the level
 surfaces of a middle slab across `P`; at the bottom of the slab the level surface is high with
 respect to `P` and at the top low (or the reverse), and the two cannot hold at once by §5.2, so at
 some generic level neither does, which is the absence of boundary-parallel arcs in `P`; the
@@ -798,7 +815,9 @@ every solid-torus neighbourhood `Φ` of `K`, every slope `s` other than the meri
 
 This route uses neither the cyclic surgery theorem nor the third section of Gordon–Luecke: Parry's
 theorem (§2.1) with §4.2 replaces their Proposition 3.2 and the induction on middle slabs, as
-their remark on p. 408 and Gordon's *Combinatorial methods*, §4, record. The complement form, that
+their remark on p. 408 records; Gordon's proof of the theorem (*Combinatorial methods*, Theorem
+6.2, through great webs) likewise excludes faces representing all types by (Ta), that is, by
+Parry's theorem. The complement form, that
 knots with homeomorphic exteriors are carried onto each other by a homeomorphism of `S³`, is
 GeometricTopology §8.1's deduction from this section.
 
@@ -839,22 +858,37 @@ same, representatives of all types in `G_P` being excluded in `S³`. A lens spac
 
 Prove Gordon–Luecke's Theorem 1 (*Only integral Dehn surgeries can yield reducible manifolds*,
 p. 97): if a filling of the exterior of a nontrivial knot `K ⊂ S³` along `α` is reducible, then
-`Δ(α, μ_K) = 1`, that is, the slope is integral. Follow Gordon's route (*Combinatorial methods*,
-sketch of proof of Theorem 6.5(2)), by induction on the bridge number of `K`:
+`Δ(α, μ_K) = 1`, that is, the slope is integral. Follow Gordon's route for `p ≥ 4`
+(*Combinatorial methods*, sketch of proof of Theorem 6.5(2)); the case `p = 2`, where Gordon
+reduces a cable knot to its companion, is excluded here directly by the annulus lemma below.
 
 - Suppose `Δ ≥ 2`. Then `H₁(M_K(α))` is finite (§1.1), so the essential sphere `P̂`, chosen with
   `p` minimal, separates and `p` is even (§1.2). Let `Q` be a thin level surface as in §5.3.
-- **Torus knots.** If `K` is the `(m, n)` torus knot, its fillings along slopes `a/b` other than
-  `mn` are Seifert fibred with base the sphere and are irreducible (Moser, *Elementary surgery along
-  a torus knot*), so a reducible filling is along `mn`, which is integral.
-- **Annuli.** If `p = 2`, `P` is an essential annulus in `M_K` of non-meridional slope, and `K` is
-  the `(m, n)`-cable of a knot `K'` with `n ≥ 2` (a torus knot being a cable of the unknot)
-  (Gordon, *Combinatorial methods*, sketch of proof of Theorem 6.5). By Gordon's theorem on fillings
-  of cables (*Dehn surgery and satellite knots*, Corollary 7.3, as used by Gordon–Luecke, *Only
-  integral Dehn surgeries*, §3), for `K'` nontrivial and `|b| ≥ 2` the filling of `K` along `a/b`
-  is irreducible unless `a = bmn ± 1`, in which case it is the filling of `K'` along `a/(bn²)`, at
-  distance `|b| n² ≥ 2` from `μ_{K'}`. Schubert's bound `br(K) ≥ n · br(K')` (GeometricTopology §4.11) makes
-  the bridge number drop, and the induction applies to `K'`.
+- **The annulus lemma.** Prove: if `K ⊂ S³` is nontrivial and `A ⊂ M_K` is an essential annulus
+  whose boundary slope `γ` is not `μ_K`, then `Δ(γ, μ_K) = 1`. Route: `∂A` cuts `∂M_K` into
+  annuli `A₁`, `A₂`, and `A` cuts `M_K` into `X₁`, `X₂` with `∂Xᵢ = A ∪ Aᵢ`; let `V` be the
+  filling solid torus, around whose core a curve of slope `γ` winds `Δ = Δ(γ, μ_K)` times. A
+  torus in `S³` compresses on one side, since `π₁(T²)` cannot inject into both sides by van
+  Kampen, and bounds a solid torus on that side (compress it by Dehn's lemma and apply
+  Alexander's theorem, GeometricTopology §8.1). If `Xᵢ` is a solid torus, the core of `A` winds
+  `wᵢ ≥ 2` times around it: `wᵢ = 0` compresses `A`, and `wᵢ = 1` makes `A` parallel to `Aᵢ`.
+  Apply this to `∂X₁` and `∂X₂`. If both `Xᵢ` are solid tori, `M_K` is Seifert fibred over the
+  disc with exceptional fibres of orders `w₁`, `w₂` and regular fibre the core of `A`, so `K` is a
+  torus knot `T(m, n)` (GeometricTopology §5.4), its exterior's Seifert fibration is unique
+  (GeometricTopology §8.4), and its regular fibre on `∂M_K` has slope `mn`, the linking number of
+  `T(m, n)` with a parallel copy on the standard torus: `Δ = 1`. If `X₁` is a solid torus and `X₂`
+  is not, the other side `X₁ ∪_{A₁} V` of `∂X₂` is a solid torus, while its fundamental group
+  `⟨x, y | x^{w₁} = y^Δ⟩` maps onto the nonabelian `ℤ/w₁ * ℤ/Δ` when `Δ ≥ 2`: so `Δ = 1`. If
+  neither is a solid torus, `X₂ ∪_{A₂} V` is a solid torus; its group is the amalgam of `π₁(X₂)`
+  and `ℤ` over the core of `A`, which injects into both since `A` is incompressible, and an
+  amalgam over a subgroup proper in both factors is nonabelian, so `π₁(X₂) ≅ ℤ` (generated by the
+  core when `Δ ≥ 2`, and cyclic and infinite when `Δ = 1`); then `∂X₂` compresses in `X₂` by
+  Dehn's lemma,
+  and `X₂`, irreducible as a submanifold of `M_K` bounded by a torus, is a solid torus, a
+  contradiction.
+- **Annuli.** If `p = 2`, `P` is an annulus, incompressible by §1.2, and not boundary-parallel:
+  a parallelism to an annulus of `∂M_K`, together with the part of `V_α` between the two meridian
+  discs, would be a ball bounded by `P̂`. The annulus lemma gives `Δ = 1`, against `Δ ≥ 2`.
 - **`p ≥ 4`.** Neither a Scharlemann cycle nor a set of faces representing all types exists in
   `G_P`, whose faces lie in `S³` (§§4.1, 4.2). By §3.4 (Theorem 5.6, with `P̂` and `Q̂` spheres, and
   (Ta) excluding the first alternative) `G_Q` contains a great `(p − 2)`-web `Λ`; some label has all
@@ -865,14 +899,17 @@ sketch of proof of Theorem 6.5(2)), by induction on the bridge number of `K`:
 **Checks.**
 
 - For the `(2, 3)` torus knot the reducible filling is along the integral slope `6`, at distance
-  `1` from the meridian.
+  `1` from the meridian, which is also the slope of its cabling annulus.
+- The annulus lemma needs `γ ≠ μ_K`: the decomposing annulus of a connected sum `K₁ # K₂` of
+  nontrivial knots is essential with meridional boundary slope, at distance `0` from `μ_K`.
 - The unknot's `0`-filling `S¹ × S²` is reducible along an integral slope, and its fillings along
   slopes at distance `2` from the meridian, such as `L(5, 2)` along `5/2`, are irreducible:
   the theorem holds for the unknot too, but the route above uses nontriviality.
 
-*Needs:* §§1.1, 1.2, 3.4, 3.5, 4.1, 4.2, 5.3, 6.1; GeometricTopology §4.11 (torus knots, cables,
-Schubert's bridge number bound), GeometricTopology §5.4 (fillings of torus knots),
-GeometricTopology §8.2.
+*Needs:* §§1.1, 1.2, 3.4, 3.5, 4.1, 4.2, 5.3, 6.1; GeometricTopology §4.11 (torus knots),
+GeometricTopology §5.4 (Seifert fibred knot exteriors are torus-knot exteriors),
+GeometricTopology §8.1 (Alexander's theorem, Dehn's lemma), GeometricTopology §8.2,
+GeometricTopology §8.4 (uniqueness of Seifert fibrations).
 
 ### 6.5 Property P
 
@@ -980,8 +1017,10 @@ The following belong elsewhere.
   `meridian`, `longitude`, `slopeEquiv`, `value_meridian`.
 - `TauCeti/LowDimTopology/DehnSurgery/Filling.lean`: `TauCeti.DehnFilling`,
   `TauCeti.IsSolidTorusNeighborhood.meridianDehnFilling`, `TauCeti.DehnFilling.transHomeomorph`.
-- `TauCeti/LowDimTopology/SolidTorusNeighborhood/Basic.lean`: `TauCeti.SolidTorus`,
-  `TauCeti.SolidTorus.boundaryInclusion`, `TauCeti.IsSolidTorusNeighborhood`,
+- `TauCeti/LowDimTopology/SeifertFibration.lean`: `TauCeti.SolidTorus`;
+  `TauCeti/LowDimTopology/SolidTorusNeighborhood/Basic.lean`:
+  `TauCeti.SolidTorus.boundaryInclusion`, `TauCeti.IsSolidTorusNeighborhood`;
+  `TauCeti/LowDimTopology/DehnSurgery/Framing.lean`:
   `TauCeti.IsSolidTorusNeighborhood.framedBoundaryTorus`;
   `TauCeti/LowDimTopology/SolidTorusNeighborhood/Exterior.lean`: `TauCeti.knotExterior`.
 - `TauCeti/LowDimTopology/DehnSurgery/NontrivialKnot.lean`: `TauCeti.HasPropertyP`,
@@ -991,6 +1030,7 @@ The following belong elsewhere.
 - `TauCeti/KnotTheory/SmoothCircle.lean`: `TauCeti.SmoothCircleEmbedding`, `TauCeti.unknot`;
   `TauCeti/KnotTheory/SmoothLink/AmbientIsotopy.lean`:
   `TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic.singleton_iff`;
+  `TauCeti/Geometry/Manifold/SmoothEmbedding/SmoothAmbientIsotopy/Basic.lean`:
   `TauCeti.SmoothEmbedding.SmoothAmbientIsotopic`.
 - `TauCeti/Geometry/Manifold/Irreducible.lean`: `TauCeti.IsSphereBoundsBall`;
   `TauCeti/Geometry/Manifold/LocallyFlat/Basic.lean`: `TauCeti.IsLocallyFlat`;
@@ -998,18 +1038,21 @@ The following belong elsewhere.
   `TauCeti/Geometry/Manifold/ConnectedSum/Prime.lean`: `TauCeti.IsConnectedSumOf`;
   `TauCeti/Geometry/Manifold/TubularNeighborhood/Basic.lean`: `TauCeti.IsTubularNeighborhood`;
   `TauCeti/AlgebraicTopology/UniversalCover/LensSpace/Basic.lean`: `TauCeti.LensSpace`.
+- `TauCeti/Geometry/Manifold/Morse/Generic/Relative.lean`:
+  `ContMDiffMap.exists_isMorseOn_hasCompactSupport_sub_compl`.
 
 ### From TauCetiRoadmap.GeometricTopology
 
 - §1.5: smooth tubular neighbourhoods of knots, with locally flat boundary torus.
 - §1.7.2: simple closed curves and Dehn twists on the torus.
 - §3.3: isotopy extension.
-- §4.11: cable and torus knots, Schubert's bound `br(P(J)) ≥ w_geom(P) · br(J)`.
+- §4.11: torus knots `T(m, n)`.
 - §5.1: the exterior of a knot. §5.2: Dehn filling along a slope, its uniqueness up to
   homeomorphism for every gluing, its smooth structure, `H₁(S³_{p/q}(K)) ≅ ℤ/p`, and the fillings
   of the unknot.
 - §8.1: Alexander's theorem, Dehn's lemma, the loop theorem, the knot-group theorem. §8.2: prime
-  decomposition. §8.3: incompressible surfaces and Haken manifolds.
+  decomposition. §8.3: incompressible surfaces and Haken manifolds. §8.4: Seifert fibred spaces,
+  uniqueness of Seifert fibrations.
 - §11.2: locally flat surfaces in `3`-manifolds are tame; PL structures in dimension three.
 
 ### From TauCetiRoadmap.Poincare3D
@@ -1019,13 +1062,15 @@ The following belong elsewhere.
 
 ### From TauCetiRoadmap.CerfTheory
 
+- §1.2: bump perturbations separating critical values.
 - §§2.1, 2.3, 2.4: the local models of birth–death points and crossings, and the graphic of a
   generic path of functions. §2.5: generic approximation of paths of functions, by jet
   transversality and separation of critical values.
 
 ### From TauCetiRoadmap.MorseTheory
 
-- §§1.1–1.3: Morse functions, their density, and nondegenerate critical points with distinct values.
+- §§1.1–1.3: model transport, critical points and Morse indices, and persistence of nondegenerate
+  critical points under small perturbations.
 
 ## References
 
@@ -1038,8 +1083,6 @@ The following belong elsewhere.
   (1973), 264–268.
 - D. Gabai, *Foliations and the topology of 3-manifolds III*, J. Differential Geom. 26 (1987),
   479–536: §4(A).
-- C. McA. Gordon, *Dehn surgery and satellite knots*, Trans. Amer. Math. Soc. 275 (1983), 687–708:
-  Corollary 7.3.
 - C. McA. Gordon, *Combinatorial methods in Dehn surgery*, in *Lectures at KNOTS '96*, Series on
   Knots and Everything 15, World Scientific (1997), [arXiv:math/9704223](https://arxiv.org/abs/math/9704223):
   §2, §3 (Theorem 3.1, Lemma 3.2), §4 (Theorem 4.1, Lemma 4.2, Theorem 4.3), §5 (Theorem 5.1,

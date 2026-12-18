@@ -10,7 +10,8 @@ import TauCeti.Geometry.Manifold.LocallyFlat.Basic
 /-!
 # Intersection graphs in Dehn surgery: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
+**This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`;
+the signatures here are suggested forms, not a checklist. It states the roadmap's headline
 results against the pinned Mathlib and Tau Ceti, with the few definitions they need, every
 theorem with `sorry` except those deduced here in a line or two from the others, and every
 definition with a real body.
