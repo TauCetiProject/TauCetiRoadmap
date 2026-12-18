@@ -1263,7 +1263,7 @@ transition maps (finite constant-field base change), and use scheme K-theory con
 (SchemeKTheoryOperations §2.7), naturally for the maps of curveEInvariant_naturality; by
 Harder every positive geometric K-group is torsion with no `p`-part (§5.6); the universal coefficient
 sequences (StableHomotopyKTheory §§7.4, 7.8) and the motivic spectral sequence with its étale
-comparison (KTheoryFiniteLocalFields §3.0a; SchemeKTheoryOperations §§4.5, 6.9, gap:motivic-k-comparisons; MotivesAndAlgebraicCycles §4.4, gap:field-motivic-comparisons) reduce the computation to `Hⁱ(X̄, ℚ_ℓ/ℤ_ℓ(j))`, `i = 0, 1, 2`,
+comparison (KTheoryFiniteLocalFields §§3.0a and 3.0b; SchemeKTheoryOperations §§4.5, 6.9, gap:motivic-k-comparisons; MotivesAndAlgebraicCycles §4.4, gap:field-motivic-comparisons) reduce the computation to `Hⁱ(X̄, ℚ_ℓ/ℤ_ℓ(j))`, `i = 0, 1, 2`,
 which are `ℚ_ℓ/ℤ_ℓ(j)`, `J(F̄_q)[ℓ^∞](j − 1)` by Kummer theory, and `ℚ_ℓ/ℤ_ℓ(j − 1)` by the trace
 (EtaleDualityAndPerverseSheaves §0.3); the spectral sequence degenerates and the two even coefficient
 terms split by curveCoefficientEdge_split and curveEInvariant_naturality (Weibel, *K-book*, Example VI.6.3, p. 503). A
@@ -1272,7 +1272,7 @@ table of VI.6.4, p. 503, correctly uses X̄. In its proof on p. 504, the e-invar
 must instead read `K_{2i}(X̄;ℚ_ℓ/ℤ_ℓ)`; the arithmetic and geometric groups differ (at `n = 2`,
 `X = ℙ¹/𝔽₂`, integral `K_1(X) = 0` while `K_2(X̄; ℚ_ℓ/ℤ_ℓ)` has two non-zero divisible summands). The
 source's `μ(i)` means `ℚ/ℤ[1/p](i)`, the roots of unity with the twist, not one further twist. *Needs:*
-§5.6; curveEInvariant, curveCoefficientEdge_split and curveEInvariant_naturality in this section; SchemeKTheoryOperations §2.7; KTheoryFiniteLocalFields §1.6; KTheoryFiniteLocalFields §3.0a; SchemeKTheoryOperations §§4.5, 6.9 (gap:motivic-k-comparisons); MotivesAndAlgebraicCycles §§4.4, 4.7–4.8 (gap:field-motivic-comparisons);
+§5.6; curveEInvariant, curveCoefficientEdge_split and curveEInvariant_naturality in this section; SchemeKTheoryOperations §2.7; KTheoryFiniteLocalFields §1.6; KTheoryFiniteLocalFields §§3.0a and 3.0b; SchemeKTheoryOperations §§4.5, 6.9 (gap:motivic-k-comparisons); MotivesAndAlgebraicCycles §§4.4, 4.7–4.8 (gap:field-motivic-comparisons);
 EtaleDualityAndPerverseSheaves §0.3; StableHomotopyKTheory §§7.4, 7.8.
 
 **Checks.**
@@ -1332,7 +1332,7 @@ surviving differentials; curveCoefficientEdge_split and curveEInvariant_naturali
 separately by the exact reciprocity sequence and the degree-one zero-cycle splitting of §5.5, which covers the
 weight-one boundary without applying §5.8 outside its range. Assemble the primary parts using finite
 support. The resulting map is the base-change map of K-theory, not an arbitrary additive equivalence.
-*Needs:* §§4.1–4.2, 5.5–5.8; KTheoryFiniteLocalFields §3.0a; SchemeKTheoryOperations §§4.5, 6.9 (gap:motivic-k-comparisons); MotivesAndAlgebraicCycles §§4.4, 4.7–4.8 (gap:field-motivic-comparisons); StableHomotopyKTheory §§7.4, 7.8.
+*Needs:* §§4.1–4.2, 5.5–5.8; KTheoryFiniteLocalFields §§3.0a and 3.0b; SchemeKTheoryOperations §§4.5, 6.9 (gap:motivic-k-comparisons); MotivesAndAlgebraicCycles §§4.4, 4.7–4.8 (gap:field-motivic-comparisons); StableHomotopyKTheory §§7.4, 7.8.
 
 **Checks.**
 
@@ -1430,7 +1430,7 @@ Over `𝔽₂` the curve `37a1`, `y² + y = x³ − x`, has `E(𝔽₂) ≅ ℤ/
 Layers 1–4; MotivicEtaleKTheory §§2.2–2.3; SchemeKTheoryOperations §§2.2–2.4, 2.6–2.7, 3.5, 5.5; GeneralAlgebraicKTheory §§3.2, 4.14;
 SchemeAndStackFoundations §5.11; AlgebraicCurves Layer 12; JacobianChallenge Layers A–B;
 KTheoryLowDegrees §§11.2, 12.3; K2SymbolsBrauer §§10.30, 10.32c, 10.33; GeneralAlgebraicKTheory §13.8c;
-KTheoryFiniteLocalFields §§1.6, 3.0, 3.4, 5.17; ArithmeticKTheory §3.2 (the finiteness criterion and curveSteinbergHomology_fg); KTheoryFiniteLocalFields §3.0a; SchemeKTheoryOperations §§4.5, 6.9 (gap:motivic-k-comparisons); MotivesAndAlgebraicCycles §§4.4, 4.7–4.8 (gap:field-motivic-comparisons); StableHomotopyKTheory §§7.4, 7.8; SelmerIwasawaCohomology §2.7;
+KTheoryFiniteLocalFields §§1.6, 3.0, 3.4, 5.17; ArithmeticKTheory §3.2 (the finiteness criterion and curveSteinbergHomology_fg); KTheoryFiniteLocalFields §§3.0a and 3.0b; SchemeKTheoryOperations §§4.5, 6.9 (gap:motivic-k-comparisons); MotivesAndAlgebraicCycles §§4.4, 4.7–4.8 (gap:field-motivic-comparisons); StableHomotopyKTheory §§7.4, 7.8; SelmerIwasawaCohomology §2.7;
 EtaleDualityAndPerverseSheaves §§0.3, 0.5; WeightsInEtaleCohomology R34.2; ArithmeticGaloisDuality
 R02.2 and Layer D7; DeligneWeightsAndPurity DWP.0 §0.2 and DWP.1 §§1.4, 1.6–1.7; ProfiniteCohomology
 Layers 10–11; ModularCurves Layer 2D; EllipticCurves Layers 1–3.
@@ -2693,7 +2693,8 @@ convergent integral and coefficient motivic-to-K towers on smooth schemes over p
 with diagonal symbol, localisation, coefficient and transfer compatibility. On a field, for `i≥0`,
 `H^a(F,ℤ(i)) = 0` for `a>i`: the cycle degree `2i−a<i` has no codimension-`i` generators. §3.0b: the
 norm-residue comparison `ℤ/m(i) ≃ τ_{≤i} Rε_* μ_m^{⊗i}` for positive coefficients invertible in the
-field, proved in NormResidueIsomorphism §§7.3–7.4 and stated there on these complexes.
+field, derived there from NormResidueIsomorphism §7.3 and identified over perfect fields with the
+form NormResidueIsomorphism §7.4 states on the Suslin–Tate complexes of MotivesAndAlgebraicCycles §4.4.
 §5.17 `geisserLevine_motivicConcentration` and `geisserLevine_fieldComparison`: for every field
 of characteristic `p`, `n≥0`, `ν≥1`, the coefficient diagonal `K^M_n(F)/p^ν ≅ K_n(F;ℤ/p^ν)`,
 no `p`-torsion, and uniquely `p`-divisible kernel and cokernel of the integral symbol map,
