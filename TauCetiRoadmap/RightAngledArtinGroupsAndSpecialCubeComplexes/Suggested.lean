@@ -393,7 +393,7 @@ with a decreasing sequence of finite-index normal subgroups starting at the whol
 trivial intersection, each containing the rational derived subgroup of the previous one. -/
 def IsRFRS (G : Type*) [Group G] : Prop :=
   ∃ Gs : ℕ → Subgroup G, Gs 0 = ⊤ ∧ Antitone Gs ∧ (∀ i, (Gs i).Normal ∧ (Gs i).FiniteIndex) ∧
-    ⨅ i, Gs i = ⊥ ∧ ∀ i, rationalDerivedSubgroup (Gs i) ≤ Gs (i + 1)
+    (⨅ i, Gs i) = ⊥ ∧ ∀ i, rationalDerivedSubgroup (Gs i) ≤ Gs (i + 1)
 
 /-- README 8.3: a virtually RFRS group, one with a finite-index RFRS subgroup. -/
 def IsVirtuallyRFRS (G : Type*) [Group G] : Prop :=
