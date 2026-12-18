@@ -1638,9 +1638,9 @@ and section, and does not plan again:
   irreducible complex characters (`TauCeti.irreducibleCharacters ℂ G`), their Galois orbits and
   `rationalCharacter`.
 - **RepresentationTheory/InductionRestriction** §2.1 (almost-conjugacy of subgroups of a finite
-  group, the fixed-coset criterion, `Gassmann.almostConjugate_iff_permutation_equiv`), §2.2 (the
+  group, the fixed-coset criterion, `TauCeti.almostConjugate_iff_nonempty_equiv_ofMulAction`), §2.2 (the
   almost-conjugate, non-conjugate pair in `S₁₆` built from `C₄ × C₄` and `Q₈ × C₂`,
-  `Gassmann.exists_S16_gassmann_pair`) and Layer 7 (projective representations, the group
+  `TauCeti.exists_S16_gassmann_pair`) and Layer 7 (projective representations, the group
   `H²(G, kˣ)` of factor-set classes, which is `TauCeti.schurMultiplier` and not the integral
   multiplier `M(G)` below, and representation groups, that is Schur covers, with their existence
   and lifting theorems); **InverseGaloisAndArithmeticFundamentalGroups** IG.3.4,
@@ -1758,8 +1758,8 @@ representations with trace field finite over `k`. Used in 6.4 and 6.5, at `Γ = 
 
 ### From RepresentationTheory/InductionRestriction and InductionRestrictionPartII
 
-InductionRestriction §2.1 (`Gassmann.almostConjugate_iff_permutation_equiv`), §2.2
-(`Gassmann.exists_S16_gassmann_pair`), Layer 7 (representation groups, that is Schur covers: their
+InductionRestriction §2.1 (`TauCeti.almostConjugate_iff_nonempty_equiv_ofMulAction`), §2.2
+(`TauCeti.exists_S16_gassmann_pair`), Layer 7 (representation groups, that is Schur covers: their
 existence and the lifting of every projective representation); InductionRestrictionPartII
 §RS.0.1 (stem surjectivity of the class map).
 
