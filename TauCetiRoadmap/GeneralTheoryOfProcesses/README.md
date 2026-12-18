@@ -1944,8 +1944,8 @@ property) closes `X`. On an index with a countable cofinal sequence, the case of
 BanachValuedMartingales §4.3, and the tower property gives the general case.
 
 Lévy's upward theorem for Banach-valued integrable functions, `E[g | 𝓕_n] → E[g | ⨆_n 𝓕_n]` in
-`L¹` (and in `Lᵖ`, `p < ∞`), is Tau Ceti's `MemLp.tendsto_eLpNorm_condExp` (BanachValuedMartingales
-§4.1); §2.3 uses it along cofinal sequences.
+`L¹`, and in `Lᵖ` for `g ∈ Lᵖ`, `1 ≤ p < ∞`, is Tau Ceti's `MemLp.tendsto_eLpNorm_condExp`
+(BanachValuedMartingales §4.1); §2.3 uses it in `L¹` along cofinal sequences.
 
 *Needs:* BochnerSpaces §7.2, §7.5; BanachValuedMartingales §4.1, §4.3; Mathlib
 `NormedSpace.inclusionInDoubleDual`, `InnerProductSpace.toDual`, `MeasureTheory.VectorMeasure`,
@@ -1988,11 +1988,12 @@ optional sampling at stopping times which may take the value `⊤`, where the st
    (`UnifIntegrable.toUniformIntegrable`).
 2. *Domination.* A family of a.e. strongly measurable functions each of which is dominated a.e. by a
    member of a uniformly integrable family is uniformly integrable
-   (`uniformIntegrable_of_dominated`); so is a family dominated by one function of `Lᵖ`
-   (`uniformIntegrable_of_dominated_singleton`), or by one `ℝ≥0∞`-valued function of finite integral
-   (`uniformIntegrable_of_dominated_enorm_singleton`); and a real family bounded below by a constant
-   and bounded above by conditional expectations `E[g | 𝓜_i]` of one integrable `g`
-   (`uniformIntegrable_of_le_condExp`).
+   (`uniformIntegrable_of_dominated`); so is a family dominated by one function of `Lᵖ`,
+   `1 ≤ p < ∞` (`uniformIntegrable_of_dominated_singleton`; for `p = ∞` the constant `1` on `[0, 1]`
+   is a counterexample), or by one `ℝ≥0∞`-valued function of finite integral
+   (`uniformIntegrable_of_dominated_enorm_singleton`); and, for `P` finite, a real family bounded
+   below by a constant and bounded above by conditional expectations `E[g | 𝓜_i]` of one integrable
+   `g` (`uniformIntegrable_of_le_condExp`).
 3. *Tails.* On a finite measure space, for a family of a.e. strongly measurable functions (and,
    for the integral forms, of integrable functions), uniform integrability in `L¹` is equivalent to
    `sup_k E[‖X_k‖ 1_{‖X_k‖ > c}] → 0` as `c → ∞`, with strict or non-strict inequalities, in
@@ -2278,20 +2279,24 @@ subsequence converging uniformly on every `[⊥, t_n]` almost surely; the limit 
 paths are càdlàg, §0.2), and have no jumps if the approximants have none; it is a martingale by the
 fixed-time `Lᵖ` convergence. For approximants without jumps, run the same selection on predictable
 versions of the approximants, built from their left-limit processes (§1.2) and indistinguishable
-from them: the selected limit is predictable. Target 12: pass to the usual augmentation of `𝓕` (Tau
-Ceti `Filtration.nullAugment`, target 9), under which `M` is still a martingale. Let `τ_n` be the
-début (§1.7) of `{(t, ω) : t ≤ T, M_t(ω) ≤ 1/n}`; it is nondecreasing in `n`. By right continuity
-`M_{τ_n} ≤ 1/n` on `{τ_n ≤ T}`, and optional sampling (§2.1) gives
-`E[M_T 1_{τ_n ≤ T}] = E[M_{τ_n} 1_{τ_n ≤ T}] ≤ P(Ω)/n`. Hence `M_T = 0` a.s. on
-`{τ_n ≤ T for all n}`, and off this event some `τ_n > T`, that is `M_t > 1/n` for all `t ≤ T`.
+from them: the selected limit is predictable. Target 12: the route uses neither the début nor the
+usual conditions, so it holds on every linear order of this section, where the début of a set of
+times need not exist. Let `D_k` be the increasing finite grids of §0.1 restricted to `[⊥, T]`, with
+`T` added. Fix `n ≥ 1` and `k`, and let `H_{n,k}` be the event that `M_s ≤ 1/n` for some `s ∈ D_k`.
+Split `H_{n,k}` according to the first such grid time `s`: each piece `B` belongs to `𝓕_s`, so
+`∫_B M_T = ∫_B M_s ≤ P(B)/n` by the martingale property, and summing over the pieces,
+`E[M_T 1_{H_{n,k}}] ≤ P(Ω)/n`. The events `H_{n,k}` increase in `k` to `H_n`, so
+`E[M_T 1_{H_n}] ≤ P(Ω)/n`, and the `H_n` decrease in `n`. Since `M_T ≥ 0`, `M_T = 0` almost surely
+on `⋂_n H_n`. Off `⋂_n H_n`, some `n` has `M_s > 1/n` at every point of `⋃_k D_k`, a set dense in
+`[⊥, T]` that contains the times isolated on the right (§0.1); on the almost sure event where the
+path is right-continuous on `[⊥, T]`, this gives `M_t ≥ 1/n` for every `t ≤ T`.
 
-*Needs:* §0.1, §0.2, §0.4, §1.2, §1.7, §1.12, §§2.1–2.3; Mathlib `Filtration.rightCont`,
+*Needs:* §0.1, §0.2, §0.4, §1.2, §1.12, §§2.1–2.3; Mathlib `Filtration.rightCont`,
 `Filtration.IsRightContinuous`, `Filtration.IsComplete`, `Filtration.rightCont_eq_of_nhdsGT_eq_bot`,
 `IsCadlag`, `TendstoInMeasure`, `upcrossingsBefore`; Tau Ceti
 `TauCeti.Probability.Martingale.Convergence`,
 `TauCeti.Probability.Martingale.MaximalInequality.Basic`, `TauCeti.Probability.Martingale.LpLimit`,
-`TauCeti.Probability.Martingale.NullAugmentation`,
-`TauCeti.Probability.Process.Filtration.NullAugmentation`, `TauCeti.Probability.Process.Debut`.
+`TauCeti.Probability.Martingale.NullAugmentation`.
 
 **Checks.**
 
