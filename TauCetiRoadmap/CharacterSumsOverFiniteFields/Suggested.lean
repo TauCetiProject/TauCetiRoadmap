@@ -507,6 +507,11 @@ theorem kloostermanSum_zmod_primePow_eq_zero (p : ℕ) [Fact p.Prime] (hp : p �
     (hk : 2 ≤ k) (m n : ℤ) (hmn : ¬ IsSquare ((m * n : ℤ) : ZMod p)) :
     kloostermanSum (1 : DirichletCharacter ℂ (p ^ k)) ZMod.stdAddChar m n = 0 := sorry
 
+/-- **7.5.** The dyadic bound: `|S(m, n; 2^k)| ≤ 2^{(k+3)/2}` for `k ≥ 1` and `mn` odd. -/
+theorem norm_kloostermanSum_zmod_twoPow_le {k : ℕ} (hk : 1 ≤ k) (m n : ℤ) (hmn : Odd (m * n)) :
+    ‖kloostermanSum (1 : DirichletCharacter ℂ (2 ^ k)) ZMod.stdAddChar m n‖ ≤
+      2 * Real.sqrt 2 * Real.sqrt ((2 : ℝ) ^ k) := sorry
+
 /-- **7.5.** The twisted bound at a prime square: `|S_χ(m, n; p²)| ≤ 2 (m, n, p²)^{1/2} p` for
 every Dirichlet character `χ` modulo `p²`. -/
 theorem norm_kloostermanSum_zmod_primeSq_le (p : ℕ) [Fact p.Prime]

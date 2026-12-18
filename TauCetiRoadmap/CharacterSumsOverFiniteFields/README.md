@@ -1558,7 +1558,20 @@ For `p` odd, `k ≥ 2`, `c = p^k` and `p ∤ m n`: if `m n ≡ ℓ² (mod p^k)` 
 Proof of record (stationary phase): write `d = u(1 + p^h v)` with `h = ⌈k/2⌉`; the inner sum over
 `v mod p^{k−h}` vanishes unless `u` is a critical point, `m u² ≡ n (mod p^{k−h})`, and the critical
 points contribute the two terms of the formula, with the quadratic Gauss sum 1.4 entering for odd
-`k` (Iwaniec–Kowalski Ch. 12 §12.3, their evaluation (12.39)). For a Dirichlet character `χ` of conductor
+`k` (Iwaniec–Kowalski Ch. 12 §12.3, their evaluation (12.39)). For `p = 2`, `k ≥ 1` and `m n` odd,
+prove the **dyadic bound** `|S(m, n; 2^k)| ≤ 2^{(k+3)/2} = 2√2 · 2^{k/2}`
+(`norm_kloostermanSum_zmod_twoPow_le`). Proof of record: `S(m, n; 2^k) = S(1, mn; 2^k)` depends
+only on `mn` modulo `2^k`, so `k ≤ 5` is a finite computation. For `k ≥ 6` write `d = u(1 + 2^h v)`
+with `u` over the units modulo `2^h` and `v` modulo `2^{k−h}`, where `h = k/2 − 1` for `k` even and
+`h = (k − 1)/2` for `k` odd; then `3h ≥ k`, and modulo `2^k` the phase `m d + n d̄` is
+`mu + nū + 2^h v (mu − nū) + 2^{2h} v² nū`. For `k` odd, `e(2^{2h} v² nū/2^k) = (−1)^v` and the
+`v`-sum is `2^{h+1}` if `mu − nū ≡ 2^h (mod 2^{h+1})` and `0` otherwise; the `u` with
+`mu² ≡ n (mod 2^h)` form the four classes `±u₀`, `±u₀ + 2^{h−1}`, and of `u` and `u + 2^{h−1}`
+exactly one satisfies the congruence modulo `2^{h+1}` (the difference of the two values of
+`mu − nū` is `2^{h−1}(m + nū²) ≡ 2^h (mod 2^{h+1})`), so `|S| ≤ 2 · 2^{h+1}`. For `k` even,
+`e(2^{2h} v² nū/2^k)` depends on the parity of `v` only, and the `v`-sum has absolute value
+`2^{h+3/2}` if `mu² ≡ n (mod 2^{h+1})` and `0` otherwise; these `u` form two classes modulo `2^h`,
+so `|S| ≤ 2 · 2^{h+3/2}`. In both cases the bound is `2^{(k+3)/2}`. For a Dirichlet character `χ` of conductor
 `p^j`, induced to modulus `p^k`, `j ≤ k`, prove the **twisted prime-power bounds**: for `k = 2` and every prime `p`,
 `|S_χ(m, n; p²)| ≤ 2 (m, n, p²)^{1/2} p` (`norm_kloostermanSum_zmod_primeSq_le`); and for `p` odd,
 `k ≥ 2`, `p ∣ m`, `p ∤ n`, `|S_χ(m, n; p^k)| ≤ p^{⌈k/2⌉}`. Proof of record, the same stationary
@@ -1600,6 +1613,11 @@ classes, the rest). *Needs:* 1.4, 5.5, 5.6, Mathlib's `ZMod` and `legendreSym`.
   with `ℓ = 35` (`35² ≡ 15`), where `k = 2` and the factor is `(35/11)² = 1`.
 - `|S_χ(7, 7; 125)| = 25 = p^{(k+1)/2}` for a primitive `χ` of order `50` modulo `125`: the
   untwisted bound `2 p^{k/2} = 22.36` fails for twisted sums at `k = 3`.
+- (dyadic) `S(1, 3; 8) = −4`, `S(1, 1; 16) = 4√2 = 5.6569`, `S(1, 13; 32) = −14.7821` and
+  `S(1, 769; 2048) = −127.9976`, against the bounds `2^{(k+3)/2} = 8, 11.3137, 16, 128`. The
+  odd-prime constant `2 · 2^{k/2} = 11.3137` fails at `k = 5`, and the ratio `|S|/2^{k/2}`
+  maximized over odd `mn` is `2.8250` at `k = 8` and `2.82843` at `k = 14`, against
+  `2√2 = 2.82843`.
 
 ### 7.6 Weil's bound for a general modulus
 
