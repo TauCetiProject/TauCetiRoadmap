@@ -64,9 +64,11 @@ Haesemeyer–Weibel use the numbering of the published book, by statement number
 Define a Severi–Brauer variety of dimension n-1 over k: a variety X over k for which there is a
 finite extension K of k with `X_K ≅ ℙ^{n-1}_K` (Gille–Szamuely, Definition 5.1.1). Such an X is
 smooth, projective and geometrically integral, since these properties descend along a field
-extension. Prove that K can be taken finite and Galois over k (Gille–Szamuely, Corollaries 5.1.4
-and 5.1.5): X has a point over `k_s` because it is smooth, and a twisted form of projective space
-with a rational point is trivial by §0.3.
+extension. Prove that K can be taken finite and Galois over k (Gille–Szamuely, Corollary 5.1.5):
+the functor of isomorphisms from X to `ℙ^{n-1}_k` is a torsor under `PGL_n` for the fppf
+topology, trivialized over K; it is represented by an affine scheme by descent, which is smooth
+over k because `PGL_n` is, and a nonempty smooth k-scheme has a point over a finite separable
+extension of k.
 
 Construct the nonabelian cohomology needed for the classification. For a profinite group G acting
 continuously on a discrete group B, `H¹(G, B)` is the pointed set of continuous 1-cocycles
@@ -93,19 +95,34 @@ classes of Severi–Brauer varieties of dimension n-1 over k split by K correspo
 `H¹(G, PGL_n(K))`, the class of X being that of the cocycle `a_σ = φ ∘ σ(φ)^{-1}` for an
 isomorphism `φ : X_K → ℙ^{n-1}_K`; passing to the colimit, all Severi–Brauer varieties of
 dimension n-1 over k correspond to `H¹(k, PGL_n) = H¹(G_k, PGL_n(k_s))`. The same set classifies
-central simple algebras of degree n, by the action of `PGL_n` on the matrix algebra by conjugation
-(Gille–Szamuely, Theorem 2.4.3; the Skolem–Noether theorem of SemisimpleAlgebras §5.1 identifies
-the automorphism group).
+central simple algebras of degree n, by the action of `PGL_n` on the matrix algebra by conjugation:
+the class of A is that of the cocycle `a_σ = φ ∘ σ(φ)^{-1}` for an isomorphism of K-algebras
+`φ : A ⊗_k K → M_n(K)`, where `σ(φ) = σ ∘ φ ∘ σ^{-1}` for the actions of σ on the second factor
+and on matrix entries (Gille–Szamuely, Theorem 2.4.3; the Skolem–Noether theorem of
+SemisimpleAlgebras §5.1 identifies the automorphism group).
 
 Construct the boundary map `δ_n : H¹(k, PGL_n) → H²(k, k_s^×)` of the central extension
 `1 → k_s^× → GL_n(k_s) → PGL_n(k_s) → 1`. Prove that it has trivial kernel, by Hilbert's Theorem
-90 for `GL_n`, that it is injective, by twisting, that its image is the set of classes of index
-dividing n, and that under the comparison of `H²(k, k_s^×)` with the Brauer group it sends the
-class of a central simple algebra A to the class of A up to a sign that is the same for every k, n
-and A (Gille–Szamuely, Theorem 4.4.5 and its proof). The class `[X] ∈ Br(k)` of a Severi–Brauer
+90 for `GL_n`, that it is injective, by twisting, and that its image is the set of classes of
+index dividing n (Gille–Szamuely, Theorem 4.4.5 and its proof). Let
+`ι : Br(k) → H²(k, k_s^×)` be the comparison of Tau Ceti, which sends the class of the crossed
+product of a 2-cocycle f of a finite Galois extension L of k, the algebra `⊕_σ L u_σ` with
+`u_σ λ = σ(λ) u_σ` and `u_σ u_τ = f(σ, τ) u_{στ}`, to the class of f. Prove that for every central
+simple algebra A of degree n
+
+```text
+δ_n(class of A in H¹(k, PGL_n)) = -ι([A]).
+```
+
+For the crossed product A of f, of degree `n = [L:k]`, the proof lets A act on itself by left
+multiplication, a right L-vector space with basis the `u_τ`; this gives φ, the cocycle `a_σ` is
+conjugation by the L-linear map `b_σ : u_τ ↦ u_τ u_σ^{-1}`, and
+`b_σ σ(b_τ) b_{στ}^{-1}` is right multiplication by `(u_σ u_τ u_{στ}^{-1})^{-1} = f(σ, τ)^{-1}`.
+For a general A there are integers r and s and a crossed product C with `M_r(A) ≅ M_s(C)`, and
+both sides of the identity are unchanged when an algebra is replaced by a matrix algebra over it.
+The class `[X] ∈ Br(k)` of a Severi–Brauer
 variety is defined as the class of the algebra A with the same class in `H¹(k, PGL_n)`, for the
-conjugation action and the standard action on lines; by §0.2 this A satisfies `X ≅ SB(A)`. The
-proof determines the sign relating `δ_n` to this class for the pinned crossed product comparison.
+conjugation action and the standard action on lines; by §0.2 this A satisfies `X ≅ SB(A)`.
 
 *Needs:* SemisimpleAlgebras §§5.1, 6.1, 6.2, 6.3; ProfiniteCohomology §§9.5, 10.1;
 SchemeAndStackFoundations §§0.3, 0.11, 1.1, 1.24, 2.3; Mathlib schemes over a field, projective
@@ -120,9 +137,12 @@ spectra, base change, general linear groups and Galois groups; Tau Ceti
 - Over ℝ and n = 2 there are exactly two classes: `ℙ¹` and the conic `x² + y² + z² = 0`, which has
   no real point. Over ℝ and n = 3 there is only `ℙ²`, since the nontrivial Brauer class has index
   2, which does not divide 3.
-- The set `H¹(k, PGL_n)` has no group structure compatible with `δ_n`: over ℝ the two classes for
-  n = 2 map to the two elements of `Br(ℝ)`, while for n = 4 the classes of `M_4(ℝ)` and `M_2(ℍ)`
-  again map to the two elements, although the varieties have dimension 3.
+- The image of `δ_n` is not a subgroup in general: over `k = ℝ((s))((t))` the quaternion algebras
+  `(-1, -1)` and `(s, t)` give classes in the image of `δ_2`, while their sum is the class of a
+  division algebra of degree 4, since the form `⟨1, 1, 1, -s, -t, st⟩` is anisotropic over k, and
+  it is not in the image of `δ_2`.
+- For the crossed product of a cocycle f of order 3 in `H²(G, L^×)`, the sign matters: `δ_3` of
+  its class is the class of `f^{-1}`, which differs from that of f.
 
 ### 0.2 The Severi–Brauer variety of a central simple algebra
 
@@ -178,7 +198,7 @@ dimension n-1 over k the following are equivalent.
 - X is isomorphic to `ℙ^{n-1}_k`.
 - X is birational to `ℙ^{n-1}_k`.
 - X has a k-rational point.
-- X contains a twisted linear subvariety of codimension 1, in the sense of §0.5.
+- X contains a closed subvariety D such that `D_{k_s}` is a hyperplane of `X_{k_s} ≅ ℙ^{n-1}`.
 - The class of X in `H¹(k, PGL_n)` is trivial; equivalently `[X] = 0` in `Br(k)`; equivalently the
   algebra A with `X ≅ SB(A)` is a matrix algebra.
 
@@ -206,8 +226,8 @@ function fields.
 - A Severi–Brauer variety of dimension 2 with a closed point of degree 2 is `ℙ²`: the index
   divides both 3 and 2.
 - For `A = M_2(D)` with D quaternion division, `SB(A)` is not rational although `SB(A) × SB(D)` is
-  birational to `ℙ³ × SB(D)`; the fourth condition fails because every twisted linear subvariety
-  has odd dimension.
+  birational to `ℙ³ × SB(D)`; the fourth condition fails because every closed subvariety of
+  `SB(A)` that becomes a linear subspace over `k_s` has odd dimension, by §0.2.
 - Over `ℚ_p` the Severi–Brauer variety of the division algebra of invariant `1/n` has closed
   points of degree n, on the unramified extension of degree n, and none of smaller degree.
 
@@ -224,7 +244,8 @@ prove the exact sequence (Gille–Szamuely, Theorem 5.4.5)
 in which the first map is the degree of a line bundle on `X_{k_s}`, the map δ from ℤ is the
 transgression of the Hochschild–Serre sequence for the units and divisors of `X_{k_s}`, and the
 last map is restriction to the function field. Prove Lichtenbaum's theorem (Gille–Szamuely,
-Theorem 5.4.10): `δ(1)` is the class of X, up to the universal sign of §0.1. Deduce:
+Theorem 5.4.10) in the form: the image of δ is the cyclic subgroup of `Br(k)` generated by the
+class of X. Deduce:
 
 - `Pic(X) = eℤ`: it is generated by a line bundle that becomes `O(e)` over `k_s`. The canonical
   bundle becomes `O(-n)`, so e divides n.
@@ -364,7 +385,10 @@ depend on K or φ, by the Skolem–Noether theorem and Galois descent, and that
 
 Let `K₁(A)` be the abelianization of `GL(A)`. Prove that `K₁(M_r(A)) ≅ K₁(A)`, that for a division
 algebra D the Dieudonné determinant gives `K₁(D) ≅ D^×/[D^×, D^×]`, and that Nrd induces a
-homomorphism `Nrd : K₁(A) → k^×` whose image is `Nrd(A^×)`. Define `SK₁(A)` as its kernel.
+homomorphism `Nrd : K₁(A) → k^×` whose image is `Nrd(A^×)`. Define `SK₁(A)` as its kernel, and
+prove that it is killed by `ind(A)`: for a maximal subfield L of the division algebra D Brauer
+equivalent to A, the composite of `K₁(D) → K₁(D_L) = L^×` with the norm to `K₁(D)` is
+multiplication by `ind(A)` and factors through Nrd.
 Construct, for a finite extension L of k, the norm `N_{L|k} : K₁(A_L) → K₁(A)` induced by
 restriction of scalars, and prove the norm principle `Nrd ∘ N_{L|k} = N_{L|k} ∘ Nrd`, so that
 `N_{L|k}(Nrd(A_L^×)) ⊂ Nrd(A^×)`; in particular `N_{L|k}(L^×) ⊂ Nrd(A^×)` for every finite
@@ -373,9 +397,12 @@ splitting field L of A. (Gille–Szamuely, §2.8.)
 Prove Wang's theorem (Gille–Szamuely, Theorem 2.8.12): if A has prime degree, then `SK₁(A) = 0`,
 so `Nrd : K₁(A) → Nrd(A^×)` is an isomorphism. The proof takes an element a of a division algebra
 of degree p with reduced norm 1. If the field `k(a)` is cyclic over k, Hilbert's Theorem 90 writes
-`a = σ(b)/b`, and the Skolem–Noether theorem realizes σ by conjugation, so a is a commutator. The
-general case reduces to this one by an extension of degree prime to p and the norm of the previous
-paragraph; if `k(a)` is purely inseparable, `a^p = 1` forces `a = 1`.
+`a = σ(b)/b`, and the Skolem–Noether theorem realizes σ by conjugation, so a is a commutator. If
+`k(a)` is separable over k, it becomes cyclic over a finite extension E of k of degree prime to p,
+the fixed field of a Sylow p-subgroup of the Galois group of its Galois closure, and `A_E` is
+still a division algebra; the class of a in `K₁(A_E)` is then trivial, so its norm, the class of
+`a^{[E:k]}` in `K₁(A)`, is trivial, and the class of `a^p` is trivial because `SK₁(A)` is killed
+by the index. If `k(a)` is purely inseparable, `a^p = Nrd(a) = 1` forces `a = 1`.
 
 *Needs:* §0.1; SemisimpleAlgebras §§4.1, 4.2, 5.1, 6.2; GeneralAlgebraicKTheory §3.2;
 ProfiniteCohomology §9.5; Mathlib determinants, characteristic polynomials, `Algebra.norm` and
@@ -532,20 +559,23 @@ a power of the characteristic, restriction is an isomorphism on cohomology,
 combine through the maximal separable subextension.
 
 Residues. Let K be a field with a discrete valuation v, valuation ring O, residue field κ, and
-assume m is invertible in κ. Let `K̂` be the completion. Prove that for all n ≥ 1 and all
-integers j the sequence
+assume m is invertible in κ. Let `K̂` be the completion. Its maximal unramified extension has
+Galois group `G_κ` and contains the m-th roots of unity, so `ℤ/m(j)` over `K̂` is inflated from
+`ℤ/m(j)` over κ; write Inf for inflation along `G_{K̂} → G_κ`. Prove that for all n ≥ 1, all
+integers j and every uniformizer π the map
 
 ```text
-0 → H^n(κ, ℤ/m(j)) → H^n(K̂, ℤ/m(j)) → H^{n-1}(κ, ℤ/m(j-1)) → 0
+H^n(κ, ℤ/m(j)) ⊕ H^{n-1}(κ, ℤ/m(j-1)) → H^n(K̂, ℤ/m(j)),   (y, x) ↦ Inf(y) + Inf(x) ∪ κ_m(π)
 ```
 
-is split exact, where the first map is inflation along the unramified quotient of `G_{K̂}`, and
-the choice of a uniformizer π splits it by `x ↦ Inf(x) ∪ κ_m(π)`. The proof uses the tame quotient
-of the inertia group, which is `ℤ/m(1)` after reduction modulo m, the vanishing of the cohomology
-of the wild inertia group with coefficients of order prime to the residue characteristic, and the
-Hochschild–Serre sequence. Define the Galois residue
-`∂_v : H^n(K, ℤ/m(j)) → H^{n-1}(κ, ℤ/m(j-1))` as restriction to `K̂` followed by the second map,
-normalized by `∂_v(Inf(x) ∪ κ_m(π)) = x`; it does not depend on π. Define the specialization
+is an isomorphism. The proof uses the tame quotient of the inertia group, which is `ℤ/m(1)` after
+reduction modulo m, the vanishing of the cohomology of the wild inertia group with coefficients
+of order prime to the residue characteristic, and the Hochschild–Serre sequence. Define the Galois
+residue `∂_v : H^n(K, ℤ/m(j)) → H^{n-1}(κ, ℤ/m(j-1))` as restriction to `K̂` followed by
+`Inf(y) + Inf(x) ∪ κ_m(π) ↦ x`. It does not depend on π: for a unit u the class `κ_m(u)` is
+`Inf(κ_m(ū))`, so replacing π by `uπ` changes only y. The sequence
+`0 → H^n(κ, ℤ/m(j)) → H^n(K̂, ℤ/m(j)) → H^{n-1}(κ, ℤ/m(j-1)) → 0` formed by Inf and `∂_v` is
+split exact. Define the specialization
 `s_π(α) = ∂_v(α ∪ κ_m(-π))`, which satisfies `s_π ∘ Inf = id` and depends on π. Then for all
 n ≥ 1
 
@@ -557,9 +587,12 @@ with the Milnor residue and specialization of the Conventions on the right. Both
 checked on symbols `{u₁, …, u_n}` and `{u₁, …, u_{n-1}, π}` with units `u_i`, using that the Kummer
 class of a unit is inflated from κ over `K̂`. (Gille–Szamuely, §6.8, Proposition 7.5.1 and
 Corollary 7.5.3, where K has the characteristic of κ and the residue is defined through the
-completion `κ((t))`; Garibaldi–Merkurjev–Serre, Chapter II, for the general residue sequence. The
-residue of Gille–Szamuely is normalized with the uniformizer first and differs from this one by
-the sign `(-1)^{n-1}`.) The hypothesis that m is invertible in κ cannot be weakened to
+completion `κ((t))`; the second edition treats these statements without that restriction.
+Garibaldi–Merkurjev–Serre, Chapter II, has the residue sequence of a complete discretely valued
+field of any characteristic.) The residue is fixed by the displayed
+decomposition, with the uniformizer in the last factor; a residue normalized by
+`Inf(x) ∪ κ_m(π) ↦ x` with the uniformizer in the first factor differs from it by the sign
+`(-1)^{n-1}`. The hypothesis that m is invertible in κ cannot be weakened to
 invertibility in K.
 
 Rational function fields. For the function field `k(t)` and the closed points P of the affine line,
@@ -609,17 +642,23 @@ n = 2 is §3.2.
 1. Degrees zero and one: `h⁰_{k,m}` and `h¹_{k,m}` are bijective for every k and m. Thus BK(0, ℓ)
    and BK(1, ℓ) hold for every ℓ.
 2. Reduction to primes. If `h^n_{k,p}` is surjective for every prime divisor p of m, then
-   `h^n_{k,m}` is surjective, by induction on m and the coefficient sequences of §1.1. If
-   `h^{n-1}_{k,m}` is surjective and `h^n_{k,p}` is bijective for every prime divisor p of m, then
-   `h^n_{k,m}` is bijective (Tate; Gille–Szamuely, Proposition 7.5.9). The proof is an induction
-   on m using the same sequences and, over a field with a primitive p-th root of unity ω, the
-   compatibility of the Bockstein with the product by the symbol of ω
-   (Gille–Szamuely, Lemma 7.5.10). Consequently, if BK(n-1, p) and BK(n, p) hold for every prime
-   divisor p of m, then `h^n_{k,m}` is bijective for every field k in which m is invertible.
-3. Transfer. Let K be a finite extension of k of degree prime to ℓ. If `h^n_{K,ℓ}` is injective
-   then `h^n_{k,ℓ}` is injective, and if `h^n_{K,ℓ}` is surjective then `h^n_{k,ℓ}` is surjective.
-   Both follow from `N_{K|k} ∘ i_{K|k} = [K:k]`, `Cor ∘ Res = [K:k]` on the separable part, and
-   the norm compatibility of §1.3.
+   `h^n_{k,m}` is surjective, by induction on m and the coefficient sequences of §1.1. Let n ≥ 1
+   and suppose that k contains a primitive p-th root of unity for every prime divisor p of m, that
+   `h^{n-1}_{k,p}` is surjective and that `h^n_{k,p}` is bijective for each such p. Then
+   `h^n_{k,m}` is bijective (Tate; Gille–Szamuely, Proposition 7.5.9 and Lemma 7.5.10). By the
+   Chinese remainder decomposition of §1.2 it suffices to take `m = p^r`, and the proof of
+   injectivity is an induction on r that compares `K^M_n(k)/p^{r-1} → K^M_n(k)/p^r → K^M_n(k)/p`
+   with the cohomology sequence of `0 → ℤ/p^{r-1}(n) → ℤ/p^r(n) → ℤ/p(n) → 0`. A class of
+   `H^{n-1}(k, ℤ/p(n))` is `h^{n-1}_{k,p}(w) ∪ ω` for a primitive p-th root of unity ω regarded in
+   `H^0(k, μ_p)`, and its image under the connecting map is, up to sign, the image under
+   `h^n_{k,p^{r-1}}` of `{w̃, ω}` for a lift `w̃` of w, an element killed by multiplication by p
+   into `K^M_n(k)/p^r`. Consequently, by statement 3 applied to `k(μ_p)`: if BK(n-1, p) and
+   BK(n, p) hold for every prime divisor p of m, then `h^n_{k,m}` is bijective for every field k
+   in which m is invertible.
+3. Transfer. Let K be a finite extension of k of degree prime to ℓ and let r ≥ 1. If
+   `h^n_{K,ℓ^r}` is injective then `h^n_{k,ℓ^r}` is injective, and if `h^n_{K,ℓ^r}` is surjective
+   then `h^n_{k,ℓ^r}` is surjective. Both follow from `N_{K|k} ∘ i_{K|k} = [K:k]`,
+   `Cor ∘ Res = [K:k]` on the separable part, and the norm compatibility of §1.3.
 4. Colimits. If K is the union of a directed family of subfields `K_i`, then `K^M_n(K)/ℓ` and
    `H^n(K, μ_ℓ^{⊗n})` are the colimits of the corresponding groups of the `K_i`, compatibly with
    the symbols. Hence with 3: if K is an algebraic extension of k all of whose finite subextensions
@@ -637,7 +676,8 @@ n = 2 is §3.2.
    since `[K:k]` divides ℓ-1.
 7. Rational function fields (Bloch; Gille–Szamuely, Proposition 7.5.6): `h^n_{k(t),m}` is injective
    (respectively surjective, bijective) if and only if `h^n_{k,m}` and `h^{n-1}_{L,m}` are so for
-   every finite simple extension L of k. This follows from the diagram of §1.3.
+   every finite simple extension L of k. This follows from the diagram of §1.3, whose rows are
+   split compatibly by the specialization maps at the point at infinity.
 8. Complete discretely valued fields. If K is complete for a discrete valuation with residue field
    κ in which m is invertible, and π is a uniformizer, then
    `(λ_π, ∂_v) : K^M_n(K)/m → K^M_n(κ)/m ⊕ K^M_{n-1}(κ)/m` is an isomorphism, because the
@@ -658,8 +698,10 @@ n = 2 is §3.2.
 - The field ℝ is 2-special: its only proper finite extension is ℂ. For ℝ the instance of
   BK(n, 2) is the statement that `K^M_n(ℝ)/2` is `ℤ/2`, generated by `{-1, …, -1}`.
 - The field ℚ is not ℓ-special for any ℓ. For ℓ = 3 an ℓ-special extension contains `ℚ(μ_3)`.
-- In statement 2 the surjectivity hypothesis in degree n-1 is used: without it the induction on m
-  does not start.
+- Statement 2 for n = 1 and `k ⊃ μ_p`: the hypothesis in degree zero holds trivially, and the
+  conclusion is the Kummer isomorphism `k^×/k^{×p^r} ≅ H¹(k, μ_{p^r})`. The element `{w̃, ω}` of
+  the proof is here ω itself, which is a `p^{r-1}`-th power in k exactly when the connecting map
+  kills the corresponding class of `H^0(k, μ_p)`.
 - For a finite field every `h^n` is bijective, both sides being zero for n ≥ 2, and statement 8
   then gives bijectivity of `h^n_{K,m}` for every local field K with residue field of order q
   prime to m: `K^M_2(K)/m ≅ κ^×/m` and `H²(K, μ_m^{⊗2}) ≅ H¹(κ, μ_m)` both have order
@@ -681,12 +723,16 @@ contains a primitive m-th root of unity ζ, the contraction `c_ζ` of §1.1 give
 is the Brauer-valued symbol attached to ζ. Prove (Gille–Szamuely, Proposition 4.7.1 and
 Corollary 4.7.7):
 
-- `β_ζ{a, b}` is the class of the symbol algebra `A_ζ(a,b)` or its negative, with a sign that is
-  the same for every k, m, ζ, a and b. The proof computes, for `K = k(α)`, `α^m = a`, the crossed
-  product cocycle of the symbol algebra and compares it with the cup product of the Kummer cocycles
-  by an explicit 1-cochain; when `[K:k] < m` it uses the matrix corner of K2SymbolsBrauerPartII
-  §2.3. The sign is determined by this computation in terms of the pinned crossed product and cup
-  product conventions.
+- `β_ζ{a, b} = [A_ζ(a,b)]` in `Br(k)[m]`, where `H²(k, μ_m)` is mapped to `Br(k)` by the inclusion
+  of `μ_m` in `k_s^×` followed by the inverse of the comparison ι of §0.1, and `c_ζ` sends
+  `ζ ⊗ ζ` to ζ. Proof for `K = k(α)` of degree m, `α^m = a`, `σ(α) = ζα`: with `u_{σ^i} = Y^i` for
+  `0 ≤ i < m`, the algebra `A_ζ(a,b)` is the crossed product of the cocycle
+  `d(g, h) = b^{⌊(i(g) + i(h))/m⌋}`, where `g(α) = ζ^{i(g)} α` and `0 ≤ i(g) < m`. Choose γ with
+  `γ^m = b` and write `g(γ) = ζ^{j(g)} γ`. The cochain `f(g) = γ^{i(g)}` has coboundary
+  `f(g) g(f(h)) f(gh)^{-1} = d(g, h) ζ^{j(g) i(h)}`, and `ζ^{j(g) i(h)}` is the value at `(g, h)`
+  of `c_ζ(κ_m(b) ∪ κ_m(a))` for the cup product `(x ∪ y)(g, h) = x(g) ⊗ g y(h)`. Hence
+  `[d] = -c_ζ(κ_m(b) ∪ κ_m(a)) = c_ζ(κ_m(a) ∪ κ_m(b))`. When `[K:k] < m` the same computation
+  applies to the matrix corner of K2SymbolsBrauerPartII §2.3.
 - The following are equivalent: `h²_{k,m}{a, b} = 0`; the algebra `A_ζ(a,b)` is split; b is a norm
   from the étale algebra `k[x]/(x^m - a)`, equivalently from the field `k(a^{1/m})`.
 - Consequently the map `(a, b) ↦ [A_ζ(a,b)]` is bimultiplicative into `Br(k)[m]` and satisfies the
@@ -710,7 +756,8 @@ comparison in `FieldTheory/GaloisCohomology/BrauerTorsion.lean`.
 - Over ℝ with m = 2 and ζ = -1: `β{-1, -1}` is the class of the Hamilton quaternions, the nonzero
   element of `Br(ℝ)`, and `β{-1, 2} = 0`.
 - Over `ℚ_7` with m = 3 the class of `A_ζ(3, 7)` has order 3, and its negative is the class of
-  `A_ζ(7, 3)`; the sign of the first statement is visible here and invisible for m = 2.
+  `A_ζ(7, 3)`; replacing `β_ζ{a, b}` by `β_ζ{b, a}` in the first statement fails here, although
+  the two agree for m = 2.
 - If `a = c^m` the algebra `A_ζ(a,b)` is split for every b, and `{a, b} = m{c, b}`.
 - Over `ℚ_p` with `p ≡ 2 mod 3` and ℓ = 3, `H²(ℚ_p, μ_3^{⊗2}) ≅ H¹(𝔽_p, μ_3) = 0`, while
   `Br(ℚ_p)[3] = ℤ/3`: without a cube root of unity the target of the symbol is not the torsion of
@@ -747,8 +794,8 @@ is not proved separately here. The proof follows Gille–Szamuely, §7.6.
    unity the chain lemma holds with length 4: solve locally at the finitely many places where the
    class is nonzero by step 3, and globalize by step 4. Every finite set of classes of `Br(k)[p]`
    is split by `k(b^{1/p})` for b chosen not to be a p-th power at the finitely many places where
-   some class is nonzero, with b negative at the real places among them when p = 2, by Dirichlet's
-   unit theorem. By step 2 the symbol is injective, and the transfer of §1.4 removes the hypothesis
+   some class is nonzero, with b negative at the real places among them when p = 2, by weak
+   approximation. By step 2 the symbol is injective, and the transfer of §1.4 removes the hypothesis
    on roots of unity.
 
 *Needs:* §§1.2, 1.3, 1.4, 1.5; ClassFieldTheory §10.1; ArithmeticGaloisDuality §§R02.4.3, R02.4.5b,
@@ -856,7 +903,11 @@ Construct the operations on the complexes `S_n` and prove their properties
   filters by the dimension of the image in X and uses the Milnor sequence for `κ(x)(t)`.
 - Projective space (Gille–Szamuely, Proposition 8.2.6). `A_i(ℙ^d_k, K^M_n) ≅ K^M_{n+i}(k)` for
   `0 ≤ i ≤ d`, by localization along a hyperplane and homotopy invariance; the isomorphism for
-  i = 0 is the push-forward to `Spec k`.
+  i = 0 is the push-forward to `Spec k`. The isomorphism sends α in `K^M_{n+i}(k)` to the class of
+  the image of α in `K^M_{n+i}(κ(x))` for x the generic point of a linear subspace of dimension i.
+  In particular, for a divisor E on `ℙ^d_k` and c in `k^×`, the class in
+  `A_{d-1}(ℙ^d_k, K^M_{2-d}) ≅ k^×` of the element with component `c^{n_x}` at each point x of
+  codimension one, `n_x` the multiplicity of x in E, is `c^{deg E}`.
 - Finite field extensions. For a finite extension K of k and `π : X_K → X`,
   `π_* π^* = [K:k]` on `A_i(X, K^M_n)`.
 
@@ -974,9 +1025,9 @@ terms `E_2^{i,-i-1} = H^i(X, 𝒦_{i+1}) = A_{d-i}(X, K^M_{i+1-d})` map to the g
 `K_1(X)` after the differentials, which are compatible with flat pull-back and with proper
 push-forward (Gille–Szamuely, Lemma 8.3.4 to Proposition 8.3.8).
 
-Prove the injectivity theorem (Gille–Szamuely, Theorem 8.3.1): let p be a prime invertible in k, X
-a Severi–Brauer variety of dimension `d = p-1` over k, and K a splitting field of X of degree p
-over k. Then for `0 ≤ i ≤ p-1` the pull-back
+Prove the injectivity theorem (Gille–Szamuely, Theorem 8.3.1): let p be a prime, with no
+hypothesis on the characteristic of k, X a Severi–Brauer variety of dimension `d = p-1` over k,
+and K a splitting field of X of degree p over k. Then for `0 ≤ i ≤ p-1` the pull-back
 
 ```text
 A_{d-i}(X, K^M_{i+1-d}) → A_{d-i}(X_K, K^M_{i+1-d})
@@ -987,16 +1038,29 @@ coniveau filtrations on `K_1(X)` and `K_1(X_K)`: by §2.4 and Wang's theorem the
 `K_1(X) → K_1(X_K)` is injective with image described by reduced norms, the topological
 filtration of `K_1(ℙ^d_K)` is the filtration by powers of the class of `O(-1)` minus one, and
 every norm from a maximal subfield L of A is a push-forward from `X_L`, which preserves the
-filtration. Prove the same statement for i = 1 when p is the characteristic of k and X is the
-Severi–Brauer variety of a cyclic algebra `(K, σ, b)` with K an Artin–Schreier extension; the
-inputs, Quillen's theorem and Wang's theorem, make no hypothesis on the characteristic, and this
-case is the one used by §3.1 for extensions of degree equal to the characteristic.
+filtration. The comparison of `E_2^{i,-i-1}` with the graded piece `gr^i K_1(X)` rests on the
+terms `E_2^{j,-j} = CH^j(X)`: for `0 ≤ j ≤ p-1` the map `CH^j(X) → gr^j K_0(X)` is an
+isomorphism, because its kernel is killed by `(j-1)!`, through the j-th Chern class, and by p,
+through the push-forward from `X_K`; hence the differentials with these targets vanish
+(Gille–Szamuely, Lemma 8.3.4 to Corollary 8.3.7). Gille–Szamuely state Theorem 8.3.1 for p
+invertible in k; the proof, like its inputs, Quillen's theorem and Wang's theorem, makes no use of
+the characteristic, and the case in which p is the characteristic of k and K is an Artin–Schreier
+extension is used by §3.1.
 
-Deduce, for a central simple algebra A of prime degree p invertible in k, `X = SB(A)` and K a
-splitting field of degree p, which is a maximal subfield when A is a division algebra:
+Deduce, for a central simple algebra A of prime degree p, `X = SB(A)` and K a splitting field of
+degree p, which is a maximal subfield when A is a division algebra:
 
-- The case i = 1: `H¹(X, 𝒦₂) → H¹(X_K, 𝒦₂) ≅ K^×` is injective. This is the input of Hilbert's
-  Theorem 90 for K₂.
+- For `1 ≤ i ≤ p-1` the image of `A_{d-i}(X, K^M_{i+1-d}) → A_{d-i}(X_K, K^M_{i+1-d}) ≅ K^×` is
+  `Nrd(A^×)` (Merkurjev–Suslin, Corollary 8.7.2, for p invertible in k). It is contained in
+  `Nrd(A^×)`: by §2.4 an element of `K_1(X)` has image `(x_0, …, x_{p-1})` in
+  `K_1(X_K) = ⊕_j K^× [O(-j)]` with `x_0` in `k^×` and `x_j` in `Nrd(A^×)` for j ≥ 1; writing
+  `[O(-j)] = (1 - h)^j` with `h = 1 - [O(-1)]`, the coefficient of `h^i` is the product of the
+  `x_j^{±(j choose i)}` over j ≥ i, in which `x_0` does not occur. It contains `Nrd(A^×)`: for a
+  maximal subfield L of a division algebra A and x in `L^×`, the push-forward from
+  `X_L ≅ ℙ^d_L` of the class x followed by the pull-back to `X_K` is `N_{L|k}(x)`, by the base
+  change formula of §2.2.
+- The case i = 1: `H¹(X, 𝒦₂) → H¹(X_K, 𝒦₂) ≅ K^×` is injective with image `Nrd(A^×)`. This is the
+  input of Hilbert's Theorem 90 for K₂ and of §3.4.
 - The case i = d: the pull-back `A₀(X, K₁) → A₀(X_K, K₁) ≅ K^×` is injective. Since
   `N_{X_K|K} ∘ π^* = i ∘ N_{X|k}` by §2.3 and `N_{X_K|K}` is an isomorphism, the norm map
 
@@ -1220,56 +1284,79 @@ K2SymbolsBrauerPartII §§2.1, 2.2; SemisimpleAlgebras §6.1.
 ### 3.4 Reduced norms and the degree-three symbol
 
 Let ℓ be a prime invertible in k and A a central simple algebra of degree ℓ over k, with class
-`[A]` in `Br(k)[ℓ] = H²(k, μ_ℓ)`. For c in `k^×` the cup product `[A] ∪ κ_ℓ(c)` lies in
-`H³(k, μ_ℓ^{⊗2})`. Prove the reduced norm criterion (Merkurjev–Suslin, K-cohomology of
-Severi–Brauer varieties and the norm residue homomorphism; Gille–Szamuely, second edition,
-Chapter 8):
+`[A]` in `Br(k)[ℓ] = H²(k, μ_ℓ)`, the identification being that of §1.5. For c in `k^×` the cup
+product `[A] ∪ κ_ℓ(c)` lies in `H³(k, μ_ℓ^{⊗2})`. Prove the reduced norm criterion
+(Merkurjev–Suslin, Theorems 12.1 and 12.2; Gille–Szamuely, second edition, Theorem 8.9.1):
 
 ```text
 c ∈ Nrd(A^×)   if and only if   [A] ∪ κ_ℓ(c) = 0 in H³(k, μ_ℓ^{⊗2}).
 ```
 
-When k contains a primitive ℓ-th root of unity ζ and `A = A_ζ(a,b)`, the class `[A] ∪ κ_ℓ(c)`
-corresponds to `± h³_{k,ℓ}{a, b, c}` under the trivialization by ζ, so the criterion reads:
-c is a reduced norm from `A_ζ(a,b)` if and only if `h³_{k,ℓ}{a, b, c} = 0`.
+When k contains a primitive ℓ-th root of unity ζ and `A = A_ζ(a,b)`, §1.5 gives
+`[A] ∪ κ_ℓ(c) = (c_ζ ⊗ id)(h³_{k,ℓ}{a, b, c})`, where `c_ζ ⊗ id : μ_ℓ^{⊗3} → μ_ℓ^{⊗2}` is an
+isomorphism, so the criterion reads: c is a reduced norm from `A_ζ(a,b)` if and only if
+`h³_{k,ℓ}{a, b, c} = 0`.
 
-The implication from left to right is formal: a reduced norm c is `N_{L|k}(x)` for a maximal
-subfield L, separable of degree ℓ, or an ℓ-th power, and
-`[A] ∪ κ(N_{L|k} x) = Cor_{L|k}(Res[A] ∪ κ(x)) = 0` since L splits A. The converse has the
-following steps.
+The implication from left to right is formal: when A is a division algebra, a reduced norm c is
+an ℓ-th power of an element of k or is `N_{L|k}(x)` for a maximal subfield L, separable of
+degree ℓ, and `[A] ∪ κ(N_{L|k} x) = Cor_{L|k}(Res[A] ∪ κ(x)) = 0` since L splits A. The converse
+has the following steps.
 
-1. Reduction to ℓ-special fields. If c is a reduced norm from `A_E` for a finite extension E of
-   degree prime to ℓ, then `c^{[E:k]}` is a reduced norm from A by the norm principle of §0.7, and
-   `c^ℓ = Nrd(c)` is one, so c is. Over an ℓ-special field every division algebra of degree ℓ is
-   cyclic, of the form `A_ζ(a,b)`.
-2. The exact sequence for a Kummer extension. For `K = k(a^{1/ℓ})` of degree ℓ, k containing ζ,
-   the sequence
-
-   ```text
-   K^M_2(K) --N_{K|k}--> K^M_2(k) --κ(a) ∪ h²(-)--> H³(k, μ_ℓ^{⊗3})
-   ```
-
-   is exact (Merkurjev–Suslin). By §3.2 over k and K, and because `ℓ K^M_2(k)` consists of norms,
-   this is the exactness of `H²(K, ℤ/ℓ) → H²(k, ℤ/ℓ) → H³(k, ℤ/ℓ)`, corestriction followed by the
-   cup product with the character of K. For ℓ = 2 it is part of the long exact sequence of a
-   quadratic extension; for odd ℓ it is not formal and is proved with Hilbert's Theorem 90 for K₂.
-3. For `A = A_ζ(a,b)`, the vanishing of `h³{a, b, c}` and step 2 show that `{b, c}` is a norm from
-   `K^M_2(K)`. Conclude, following Merkurjev–Suslin, that c is a reduced norm. The inputs are the
-   isomorphism `A₀(X, K₁) ≅ Nrd(A^×)` of §2.5 for `X = SB(A)`, the Gersten complexes of X and of
-   `X_K ≅ ℙ^{ℓ-1}_K` with their localization sequences, and Hilbert's Theorem 90 for K₂.
+1. Reduction to ℓ-special fields. Let k' be an ℓ-special algebraic extension of k that is a union
+   of finite extensions of degree prime to ℓ (§1.4). If c is a reduced norm from `A_{k'}`, it is
+   one from `A_E` for a finite subextension E; then `c^{[E:k]}` is a reduced norm from A by the
+   norm principle of §0.7, and `c^ℓ = Nrd(c)` is one, so c is. Over an ℓ-special field a division
+   algebra of degree ℓ has a maximal subfield that is separable of degree ℓ, hence cyclic, so the
+   algebra is `A_ζ(a,b)` for some a and b, by §0.6. For a split algebra there is nothing to prove.
+2. From cohomology to norms in K₂. Let k contain ζ, let `A = A_ζ(a,b)` be a division algebra,
+   `K = k(α)` with `α^ℓ = a`, and suppose `h³_{k,ℓ}{a, b, c} = κ_ℓ(a) ∪ h²_{k,ℓ}{b, c} = 0`. By the
+   exact sequence `H²(K, ℤ/ℓ) → H²(k, ℤ/ℓ) → H³(k, ℤ/ℓ)` of NormResidueIsomorphism §2.2 in degree
+   two, formed by corestriction and the cup product with the character of K, whose hypothesis is
+   §3.2 by NormResidueIsomorphism §1.6, the class `h²_{k,ℓ}{b, c}` is the corestriction of a class
+   of `H²(K, μ_ℓ^{⊗2})`. By §3.2 for K that class is `h²_{K,ℓ}(u)` for some u in `K^M_2(K)`, and by
+   §§1.3 and 3.2 for k the element `{b, c} - N_{K|k}(u)` is divisible by ℓ. Since
+   `ℓ K^M_2(k) = N_{K|k}(i_{K|k} K^M_2(k))`, the symbol `{b, c}` is a norm from `K^M_2(K)`
+   (Gille–Szamuely, second edition, Theorem 8.8.1, gives the exact sequence).
+3. From norms in K₂ to reduced norms (Gille–Szamuely, second edition, Theorem 8.7.1). Let
+   `{b, c} = N_{K|k}(u)` with u in `K^M_2(K)`, let `X = SB(A)`, of dimension `d = ℓ - 1`, and let
+   σ generate `G = Gal(K|k)`. The field `K(X) = K ⊗_k k(X)` is cyclic over `k(X)` with group G,
+   and by §0.6 there is y in `K(X)^×` with `N_{K(X)|k(X)}(y) = b`. Then `{y, c} - u` has norm zero
+   in `K^M_2(k(X))`, so by §3.1 it is `(σ - 1)v` for some v in `K^M_2(K(X))`. Apply the residues
+   at the points of codimension one of `X_K ≅ ℙ^d_K`: the residues of u vanish, and that of
+   `{y, c}` at x is `c^{-ord_x(y)}`. The divisor of y has trivial norm to X, and the group of
+   divisors of `X_K` is a permutation module under G, so `div(y) = (σ - 1)E` for a divisor E on
+   `X_K`. Writing `c^E` for the element with component `c^{n_x}` at x, where `n_x` is the
+   multiplicity of x in E, the element `z = ∂v + c^E` of `⊕_x κ(x)^×` is fixed by G and is a
+   cycle of the Gersten complex. The elements fixed by G are the pull-backs from X, and pull-back
+   is injective on the terms of the complex, so `z = π^* z_0` for a cycle `z_0` on X. Its class in
+   `H¹(X, 𝒦₂)` maps to the class of `c^E` in `H¹(X_K, 𝒦₂) ≅ K^×`, which is `c^{deg E}` by §2.2.
+   By §2.5, `c^{deg E}` lies in `Nrd(A^×)`. The degree of E is prime to ℓ: otherwise, since
+   `Pic(X)` consists of the classes of degree divisible by ℓ (§0.4), there is a divisor `E_0` on X
+   with `E - π^* E_0 = div(g)` for some g in `K(X)^×`; then `y g/σ(g)` has trivial divisor, so it
+   is a constant w in `K^×`, and `b = N_{K|k}(w)` contradicts the assumption that A is a division
+   algebra. Since `c^ℓ = Nrd(c)`, it follows that c lies in `Nrd(A^×)`.
 
 Deduce:
 
+- For A a cyclic algebra `(K, σ, b)` of prime degree ℓ invertible in k, an element c of `k^×` is a
+  reduced norm from A if and only if `{b, c}` lies in `N_{K|k}(K^M_2(K))`. The implication from
+  left to right: a reduced norm is a product of norms `N_{L|k}(x)` from finite extensions L that
+  split A, over L the element b is `N_{KL|L}(w)` for some w in the étale algebra `KL = K ⊗_k L`,
+  and `{b, N_{L|k}(x)} = N_{KL|k}{w, x}`. The other implication is step 3, which does not use a
+  root of unity in k.
 - The map `k^×/Nrd(A^×) → H³(k, μ_ℓ^{⊗2})`, `c ↦ [A] ∪ κ_ℓ(c)`, is injective for A of prime
   degree ℓ invertible in k.
 - If `H³(k, μ_ℓ^{⊗2}) = 0`, for instance if k has cohomological ℓ-dimension at most 2, the reduced
   norm of every central simple algebra of degree ℓ is surjective.
 - For k containing ζ, the symbol `h³_{k,ℓ}{a, b, c}` vanishes if and only if `{a, b, c}` is
-  divisible by ℓ in `K^M_3(k)`: if c is `Nrd(x) = N_{L|k}(x)` for a maximal subfield L of
-  `A_ζ(a,b)`, then `{a, b, c} = N_{L|k}{a, b, x}` and `{a, b}` is divisible by ℓ in `K^M_2(L)`
-  because L splits the algebra. Thus `h³_{k,ℓ}` is injective on symbols.
+  divisible by ℓ in `K^M_3(k)` (Merkurjev–Suslin, Theorem 12.1): if `A_ζ(a,b)` is split then
+  `{a, b}` is divisible by ℓ by step 1 of §1.6, and otherwise c is `N_{L|k}(x)` for a maximal
+  subfield L of `A_ζ(a,b)` or an ℓ-th power, `{a, b, c} = N_{L|k}{a, b, x}`, and `{a, b}` is
+  divisible by ℓ in `K^M_2(L)` because L splits the algebra. Thus `h³_{k,ℓ}` is injective on
+  symbols.
 
-*Needs:* §§0.3, 0.6, 0.7, 1.2, 1.3, 1.4, 1.5, 2.2, 2.3, 2.5, 3.1, 3.2; K2SymbolsBrauer §§5.4, 10.24;
+*Needs:* §§0.3, 0.4, 0.6, 0.7, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.5, 3.1, 3.2;
+NormResidueIsomorphism §§1.6, 2.2; K2SymbolsBrauer §§5.4, 9.11, 10.24, 10.25;
 ProfiniteCohomology §§10.3, 10.4, 10.5; ProfiniteCohomology Layer 12.
 
 **Checks.**
@@ -1292,7 +1379,8 @@ ProfiniteCohomology §§10.3, 10.4, 10.5; ProfiniteCohomology Layer 12.
 NormVarietiesAndRostVarieties uses §1.4 for the condition BK(n, ℓ) and its reductions, §2.3 for
 the group `A₀(X, K₁)` and its norm map, and §§0.6 and 2.5 for the Severi–Brauer variety of a symbol
 of degree two as the first norm variety. NormResidueIsomorphism uses §§1.1 to 1.4 for the Galois
-symbol in every degree and §3.2 as the case of degree two. KTheoryFiniteLocalFields cites §1.2 for
+symbol in every degree; its §2.2 in degree two, whose hypothesis is §3.2, is used by §3.4, and it
+uses no section of Layer 3 other than §3.2. KTheoryFiniteLocalFields cites §1.2 for
 the definition of the Galois symbol and §3.2 for its bijectivity in degree two.
 K2SymbolsBrauerPartII §§1.1 and 2.4 state, for its coefficient models, the ordered cup dictionary
 and the equality of the class of the symbol algebra with the contracted cup; these are the
@@ -1311,7 +1399,11 @@ after splitting.
 It owns the Tate twists `ℤ/m(j)` as discrete Galois modules of a field, the bigraded Galois
 cohomology ring, and the Galois symbol `h^n_{k,m}` in every degree for every field k and every m
 invertible in k, with its compatibilities. It owns the injectivity of the symbol of a number field
-in degree two, §1.6, as an input of §3.2; ClassFieldTheory owns the local invariants and the
+in degree two, §1.6, which is proved from class field theory by the chain lemma and is an input of
+§3.2. K2SymbolsBrauerPartII Layer 5 owns Tate's adic symbol, its coefficient diagram and the
+torsion theorems for global fields; it proves no injectivity statement for the symbol modulo a
+prime, taking that of a number field from §1.6 and the bijectivity for every field from §3.2.
+ClassFieldTheory owns the local invariants and the
 Brauer group of a number field, and ArithmeticGaloisDuality owns Poitou–Tate duality and the
 Grunwald–Wang theorem used there. EtaleCohomologyFoundations §F.0.3 owns the étale twists
 on schemes; §1.1 compares them on the spectrum of a field. ProfiniteCohomology owns continuous
@@ -1319,12 +1411,13 @@ cohomology, Kummer theory, corestriction and the graded cup product. K2SymbolsBr
 K-theory of fields, its residues, specializations and norms, the Milnor sequence and the
 reciprocity laws. K2SymbolsBrauerPartII owns the cyclic symbol algebra `A_ζ(a,b)` of every degree,
 its central simplicity and matrix corner, and the primitive-root trivializations of the twists.
-The comparison of the class of `A_ζ(a,b)` with the Galois symbol is proved in §1.5 up to a
-universal sign and in K2SymbolsBrauerPartII §2.4 with the sign in that roadmap's conventions; the
-two statements concern the same map, the cup product of Kummer classes followed by `c_ζ`, and
-agree. The Galois residue of §1.3 has the uniformizer last, so that `∂ ∘ h = h ∘ ∂`; the residue
-of K2SymbolsBrauerPartII §1.6 satisfies `∂ ∘ h = -κ ∘ ∂` in degree two and is the negative of the
-one here in that degree.
+The equality `β_ζ{a,b} = [A_ζ(a,b)]` is proved in §1.5 for the Galois symbol of §1.2 in continuous
+cohomology, and K2SymbolsBrauerPartII §2.4 proves it for the symbol of that roadmap in its étale
+coefficient models; the two statements concern the same map, the cup product of Kummer classes
+followed by `c_ζ`, with the same crossed product comparison, and the dictionary of
+K2SymbolsBrauerPartII §1.1 identifies them. The Galois residue of §1.3 has the uniformizer last,
+so that `∂ ∘ h = h ∘ ∂`; the residue of K2SymbolsBrauerPartII §1.6 satisfies `∂ ∘ h = -κ ∘ ∂` in
+degree two and is the negative of the one here in that degree.
 
 This roadmap states the condition BK(n, ℓ) and proves only its formal reductions and the cases
 n ≤ 2. Its proof for n ≥ 3 belongs to NormResidueIsomorphism. The Gersten complexes of Layer 2 are
@@ -1413,6 +1506,14 @@ Used only in §1.6. ClassFieldTheory §10.1 supplies the local invariant maps, t
 §R02.4.3 supplies Poitou–Tate duality, and §§R02.4.5b and R02.4.6 the Grunwald–Wang theorem and
 the realization of characters with prescribed local components.
 
+### From NormResidueIsomorphism
+
+Used only in §3.4. §1.6 supplies the equivalence of the bijectivity of the Galois symbol in degree
+two, which is §3.2, with the condition BL(2); §2.2 supplies, under that condition, the exactness
+of `H²(K, ℤ/ℓ) → H²(k, ℤ/ℓ) → H³(k, ℤ/ℓ)` for a cyclic extension K of degree ℓ of a field k
+containing the ℓ-th roots of unity, the maps being corestriction and the cup product with the
+character of K.
+
 ### From EtaleCohomologyFoundations
 
 §F.0.3 supplies the finite Tate twists on the roots of unity sheaf, used only for the comparison
@@ -1422,7 +1523,9 @@ of §1.1.
 
 - P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, Cambridge Studies in
   Advanced Mathematics 101, Cambridge University Press, first edition 2006 (cited by its
-  numbering); second edition 2017, whose Chapter 8 adds sections on reduced norms.
+  numbering); second edition 2017 (Cambridge Studies in Advanced Mathematics 165), cited
+  explicitly as the second edition for §§8.7 to 8.9 on reduced norms, which the first edition does
+  not contain.
 - A. S. Merkurjev and A. A. Suslin, K-cohomology of Severi–Brauer varieties and the norm residue
   homomorphism, *Izv. Akad. Nauk SSSR Ser. Mat.* 46 (1982), 1011–1046; English translation
   *Math. USSR Izv.* 21 (1983), 307–340.
