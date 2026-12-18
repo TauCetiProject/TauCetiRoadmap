@@ -56,7 +56,8 @@ Layer 6 is cyclic subgroups and centralizers.
   Mathlib, written `(x | y)_w`.
 - **Hyperbolic** always means the four-point condition: `Metric.IsHyperbolicWith X δ` says
   `min (x | y)_w (y | z)_w - δ ≤ (x | z)_w` for all `w, x, y, z`. The constant `δ` is a real
-  number. This is `(δ)`-hyperbolicity in the sense of Bridson–Haefliger, Definition III.H.1.20.
+  number. This is Gromov's definition (gromov87), and `(δ)`-hyperbolicity in the sense of
+  Bridson–Haefliger, Definition III.H.1.20.
 - **Slim triangles** are a separate predicate, `Metric.HasSlimTrianglesWith X δ`, stated for
   geodesic triangles. Several textbooks, the Office Hours among them, call a geodesic space with
   `δ`-slim triangles `δ`-hyperbolic; here the two constants are kept apart, and §2.2 relates
@@ -70,12 +71,14 @@ Layer 6 is cyclic subgroups and centralizers.
   imposed on the word metric itself, on `P.WithWordMetric` of QuasiIsometries §3.1, not on a
   Cayley graph.
 - **Names.** `Metric.IsHyperbolicWith`, `Metric.IsHyperbolic`, `Group.Generators.IsHyperbolicWith`
-  and `Group.IsHyperbolic`, and the lemmas named in §1.1 and §4.1, are the names of Mathlib pull
-  requests #43723 and #44339. A name in code font that is neither in Mathlib or Tau Ceti, nor in
-  those pull requests, nor declared in `Suggested.lean`, is a proposed name for a target of this
-  roadmap. The dot form of this text (`P.IsHyperbolicWith δ`) is the intended one; `Suggested.lean`
-  declares its names inside the roadmap namespace, where a name whose first explicit argument has a
-  Mathlib or Tau Ceti type is applied as a function (`Group.Generators.IsHyperbolicWith P δ`).
+  and `Group.IsHyperbolic` are the names of Mathlib pull requests #43723 and #44339, and so are
+  `IsHyperbolicWith.mono`, `IsHyperbolicWith.nonneg`, `IsHyperbolicWith.of_isometry`,
+  `IsHyperbolicWith.subtype` and `isHyperbolicWith_of_forall_dist_le` in §1.1. A name in code font
+  that is neither in Mathlib or Tau Ceti, nor in those pull requests, nor declared in
+  `Suggested.lean`, is a proposed name for a target of this roadmap. The dot form of this text
+  (`P.IsHyperbolicWith δ`) is the intended one; `Suggested.lean` declares its names inside the
+  roadmap namespace, where a name whose first explicit argument has a Mathlib or Tau Ceti type is
+  applied as a function (`Group.Generators.IsHyperbolicWith P δ`).
 
 ## Layer 1: the four-point condition
 
@@ -96,8 +99,9 @@ Prove:
 - from a quasi-dense subspace (`IsHyperbolicWith.of_isometry_of_quasiDenseRange`): if `f : X → Y`
   is an isometry, every point of `Y` is within `C` of its range and `X` is `δ`-hyperbolic, then
   `Y` is `(δ + 6 * C)`-hyperbolic;
-- one base point is enough: if `min (x | y)_w (y | z)_w - δ ≤ (x | z)_w` for one `w` and all
-  `x y z`, then `IsHyperbolicWith X (2 * δ)`;
+- one base point is enough (`isHyperbolicWith_two_mul_of_basepoint`): if
+  `min (x | y)_w (y | z)_w - δ ≤ (x | z)_w` for one `w` and all `x y z`, then
+  `IsHyperbolicWith X (2 * δ)`;
 - `isHyperbolicWith_of_forall_dist_le`: a space of diameter at most `k` is `k`-hyperbolic; hence a
   bounded space is hyperbolic.
 
@@ -216,7 +220,8 @@ to `y`, `γ₂` from `y` to `z` and `γ₃` from `x` to `z`, every point of the 
 ### 2.3 The hyperbolic plane
 
 Prove that Mathlib's upper half-plane `ℍ`, with its metric, is a geodesic space in Tau Ceti's
-sense and is hyperbolic: `Metric.IsHyperbolicWith ℍ (Real.log 24)`.
+sense (`isGeodesicSpace_upperHalfPlane`) and is hyperbolic (`isHyperbolicWith_upperHalfPlane`):
+`Metric.IsHyperbolicWith ℍ (Real.log 24)`.
 
 *Proof sketch.* For `p, q : ℍ` put `M p q = max (max p.im q.im) |p.re - q.re|` and
 `D p q = Real.log (M p q ^ 2 / (p.im * q.im))`. By Mathlib's `UpperHalfPlane.cosh_dist`,
@@ -252,6 +257,8 @@ such that in every geodesic space `X` with `δ`-slim triangles, for every `(c, b
 `γ` on `[t, t']` and every geodesic segment `σ` from `γ t` to `γ t'`,
 `Metric.hausdorffDist (γ '' Set.Icc t t') (σ '' Set.Icc 0 1) ≤ R`.
 
+`Suggested.lean` restates the predicate of QuasiIsometries §2.3 as `IsQuasiGeodesicWith`.
+
 *Proof sketch.* Replace `γ` by the chain of its values at the points `t + k`, a chain of at most
 `c * dist (γ t) (γ t') + c * b + 1` steps of length at most `c + b`. A point of the geodesic at
 distance `D` from a chain of `n` steps: halving the chain `log₂ n` times and using slimness each
@@ -283,6 +290,9 @@ Prove:
   the realization of `P.cayleySimpleGraph` is: the vertex map is an isometry with quasi-dense
   range (§§1.1, 2.1).
 
+`Suggested.lean` states the first of these with the two inequalities of a `(c, b)`-quasi-isometric
+embedding (QuasiIsometries §1.3) as its hypothesis.
+
 *Needs:* §§1.1, 2.1, 2.2, 3.1; QuasiIsometries §§1.3, 2.3, 3.2.
 
 **Checks.**
@@ -304,9 +314,13 @@ For `P : Group.Generators G ι` define `P.IsHyperbolicWith δ` as
 a generating family `P : Group.Generators G (Fin n)` and `δ` with `P.IsHyperbolicWith δ`. Prove:
 - `P.IsHyperbolicWith δ` unfolds to the four-point inequality for the distances
   `P.wordLength (g⁻¹ * h)`, and holds with `2 * δ` as soon as it holds at the base point `1`;
-- a hyperbolic group is finitely generated, and a finite group is hyperbolic;
+- a hyperbolic group is finitely generated, and a finite group is hyperbolic
+  (`Group.IsHyperbolic.of_finite`);
 - **independence of the generating family** (`Group.isHyperbolic_iff`): for a generating family
   `P` with finite index type, `Group.IsHyperbolic G` iff `P.IsHyperbolicWith δ` for some `δ`.
+
+`Suggested.lean` takes the unfolded inequality, in the distance form of §1.1, as its definition
+of `P.IsHyperbolicWith δ`.
 
 *Proof sketch of independence.* By §3.2 the question is whether the realization of the Cayley
 graph is hyperbolic; the realizations for two finite families are geodesic spaces, quasi-isometric
@@ -334,7 +348,11 @@ Prove:
   metrically properly and coboundedly on a nonempty geodesic space `X`, then `G` is hyperbolic iff
   `X` is.
 
-*Needs:* §§3.2, 4.1; QuasiIsometries §§4.3, 5.1, 5.2.
+`Suggested.lean` states the third of these with the two conditions on the action written out as
+hypotheses, in the words of `IsMetricallyProperSMul` and `IsCoboundedSMul` of QuasiIsometries
+§4.1.
+
+*Needs:* §§3.2, 4.1; QuasiIsometries §§4.1, 4.3, 5.1, 5.2.
 
 **Checks.**
 
@@ -344,9 +362,11 @@ Prove:
 ### 4.3 Examples and non-examples
 
 Prove:
-- `Multiplicative ℤ` is hyperbolic; `FreeGroup α` is hyperbolic for finite `α`; a finitely
-  generated group with a free subgroup of finite index is hyperbolic;
-- `Multiplicative (Fin n → ℤ)` is hyperbolic iff `n ≤ 1`; in particular `ℤ²` is not hyperbolic;
+- `Multiplicative ℤ` is hyperbolic (`Group.isHyperbolic_multiplicative_int`); `FreeGroup α` is
+  hyperbolic for finite `α` (`Group.isHyperbolic_freeGroup`); a finitely generated group with a
+  free subgroup of finite index is hyperbolic;
+- `Multiplicative (Fin n → ℤ)` is hyperbolic iff `n ≤ 1`
+  (`Group.isHyperbolic_multiplicative_pi_int_iff`); in particular `ℤ²` is not hyperbolic;
 - the product `G × H` of two infinite finitely generated groups is not hyperbolic.
 
 *Proof sketch of the last.* Otherwise, for word metrics with the product family,
@@ -354,7 +374,7 @@ Prove:
 `|g| = |h| = m` violate the distance form of §1.1 for large `m`; infinite finitely generated
 groups have elements of every word length.
 
-*Needs:* §§1.2, 4.1, 4.2; QuasiIsometries §§3.1, 5.3.
+*Needs:* §§1.1, 1.2, 4.1, 4.2; QuasiIsometries §§3.1, 5.3.
 
 **Checks.**
 
@@ -364,15 +384,16 @@ groups have elements of every word length.
 ### 4.4 Groups acting on the hyperbolic plane
 
 Prove that a subgroup `Γ` of `SL(2, ℝ)` whose action on `ℍ` is properly discontinuous, with
-compact orbit space, is a hyperbolic group. This is §4.2 for `X = ℍ`, with §2.3 and Mathlib's
-`ProperSpace ℍ`.
+compact orbit space `MulAction.orbitRel.Quotient Γ ℍ`, is a hyperbolic group
+(`Group.isHyperbolic_of_properlyDiscontinuousSMul_upperHalfPlane`). This is §4.2 for `X = ℍ`, with
+§2.3 and Mathlib's `ProperSpace ℍ`.
 
 The surface group of genus `g ≥ 2` is hyperbolic as soon as it is realized as such a subgroup
 (clayMargalit17, §9.3); that realization is an application of Poincaré's polygon theorem,
 FuchsianOrbifolds §2.3, and is not a target here.
 
 *Needs:* §§2.3, 4.2; QuasiIsometries §4.1; Mathlib the action of `SL(2, ℝ)` on `UpperHalfPlane`,
-`ProperlyDiscontinuousSMul`.
+`ProperlyDiscontinuousSMul`, `MulAction.orbitRel.Quotient`.
 
 **Checks.**
 
@@ -391,8 +412,9 @@ For `k : ℝ` and `c : ℝ → X` define `Metric.IsLocalGeodesic k c a b`: for a
 `Set.Icc a b` with `|s - t| ≤ k`, `dist (c s) (c t) = |s - t|`. Prove, in a geodesic space with
 `δ`-slim triangles and for `k > 8 * δ`:
 - the image of a `k`-local geodesic on `[a, b]` lies in the `2 * δ`-neighbourhood of the side of
-  every geodesic segment from `c a` to `c b`;
-- a `k`-local geodesic on `[a, b]` with `c a = c b` has `a = b`.
+  every geodesic segment from `c a` to `c b` (`IsLocalGeodesic.exists_dist_le`);
+- a `k`-local geodesic on `[a, b]` with `c a = c b` has `a = b`
+  (`IsLocalGeodesic.eq_of_apply_eq`).
 
 (bridsonHaefliger99, Theorem III.H.1.13.)
 
@@ -407,19 +429,21 @@ For `k : ℝ` and `c : ℝ → X` define `Metric.IsLocalGeodesic k c a b`: for a
 
 ### 5.2 Words that are locally geodesic
 
-Let `G` be a hyperbolic group and `P` a generating family with finite index type. Prove that there
-is `k : ℕ` such that every nonempty word `l : List (ι × Bool)`, all of whose subwords
-(`List.IsInfix`) of length at most `k` are geodesic (Mathlib's `P.IsGeodesic`), has
-`P.wordProd l ≠ 1`.
+Let `G` be a hyperbolic group and `P` a generating family with finite index type. Prove
+(`exists_forall_wordProd_ne_one`) that there is `k : ℕ` such that every nonempty word
+`l : List (ι × Bool)`, all of whose subwords (`List.IsInfix`) of length at most `k` are geodesic
+(Mathlib's `P.IsGeodesic`), has `P.wordProd l ≠ 1`.
 
 Equivalently: every nonempty word with product `1` has a subword of length at most `k` that is
 not geodesic.
 
 *Proof sketch.* A word all of whose subwords of length at most `k` are geodesic traces a
-`k`-local geodesic in the realization of the Cayley graph; apply §5.1 with `δ` from §3.2.
+`k`-local geodesic in the realization of the Cayley graph (§2.1). When `P.IsHyperbolicWith δ`, the
+realization is `(δ + 3)`-hyperbolic by §§1.1 and 3.2, so its triangles are `3 * (δ + 3)`-slim by
+§2.2; apply §5.1.
 
-*Needs:* §§2.1, 3.2, 4.1, 5.1; QuasiIsometries §3.2; Mathlib `Group.Generators.IsGeodesic`,
-`List.IsInfix`.
+*Needs:* §§1.1, 2.1, 2.2, 3.2, 4.1, 5.1; QuasiIsometries §3.2; Mathlib
+`Group.Generators.IsGeodesic`, `List.IsInfix`.
 
 **Checks.**
 
@@ -440,15 +464,18 @@ are `x u v y : FreeGroup α` with `w = x * u * y`,
   generating family `P` with finite index type and `k` as in §5.2, the kernel of `P.lift` is the
   normal closure of its elements of norm at most `2 * k`, and the presentation
   `P.presentationOfNormLE (2 * k)` of DehnFunctions §3.2 is a Dehn presentation;
-- hence a hyperbolic group is finitely presented, `Group.IsDehnFunction G 0`, and for every
-  finite presentation of `G` the word problem is decidable, by DehnFunctions §6.2.
+- hence a hyperbolic group is finitely presented (`Group.IsHyperbolic.isFinitelyPresented`),
+  `Group.IsDehnFunction G 0`, and for every finite presentation `P` of `G` the word problem is
+  decidable, by DehnFunctions §6.2 (`Group.IsHyperbolic.computablePred_wordProd_eq_one`, in the
+  form `ComputablePred fun l ↦ P.wordProd l = 1` of that section).
 
 *Proof sketch.* A reduced word `w ≠ 1` in the kernel has a subword `u` of length at most `k` that
 is not geodesic; with `v` a geodesic word for the same element, `u * v⁻¹` is in the kernel and has
 norm at most `2 * k`. Replacing `u` by `v` shortens `w` and changes it by one conjugate of a
 relator.
 
-*Needs:* §5.2; DehnFunctions §§1.1, 1.2, 3.1, 3.2, 6.2.
+*Needs:* §5.2; DehnFunctions §§1.1, 1.2, 3.1, 3.2, 6.2; Mathlib `Group.Presentation`,
+`Group.IsFinitelyPresented`, `Group.conjugatesOfSet`, `FreeGroup.norm`, `ComputablePred`.
 
 **Checks.**
 
@@ -460,19 +487,23 @@ relator.
 
 ### Dependencies
 
-Layers 1–4; DehnFunctions Layers 1, 3 and 6.
+Layers 1–4; QuasiIsometries §3.2; DehnFunctions Layers 1, 3 and 6.
 
 ## Layer 6: cyclic subgroups and centralizers
 
 ### 6.1 Elements of infinite order
 
 Let `G` be a hyperbolic group, `P` a generating family with finite index type and `g : G` of
-infinite order. Prove that `n ↦ g ^ n` is a quasi-isometric embedding of `ℤ` into
-`P.WithWordMetric`: there is `ε > 0` with `ε * |n| ≤ P.wordLength (g ^ n)` for all `n : ℤ`.
+infinite order. Prove (`exists_mul_abs_le_wordLength_zpow`) that `n ↦ g ^ n` is a quasi-isometric
+embedding of `ℤ` into `P.WithWordMetric`: there is `ε > 0` with
+`ε * |n| ≤ P.wordLength (g ^ n)` for all `n : ℤ`.
+
+§§3.1 and 5.1 are applied in the realization of the Cayley graph of `P` (§2.1), which is
+hyperbolic by §§1.1 and 3.2 and so has slim triangles by §2.2.
 
 (clayMargalit17, Office Hour 9, §9.2; bridsonHaefliger99, Chapter III.Γ, Section 3.)
 
-*Needs:* §§3.1, 4.1, 5.1; QuasiIsometries §1.3.
+*Needs:* §§1.1, 2.1, 2.2, 3.1, 3.2, 4.1, 5.1; QuasiIsometries §1.3.
 
 **Checks.**
 
@@ -484,19 +515,22 @@ infinite order. Prove that `n ↦ g ^ n` is a quasi-isometric embedding of `ℤ`
 ### 6.2 Centralizers and abelian subgroups
 
 Let `G` be a hyperbolic group and `g : G` of infinite order. Prove:
-- the subgroup `Subgroup.zpowers g` has finite index in `Subgroup.centralizer {g}`;
-- `G` has no subgroup isomorphic to `Multiplicative (ℤ × ℤ)`;
+- the subgroup `Subgroup.zpowers g` has finite index in `Subgroup.centralizer {g}`
+  (`finiteIndex_zpowers_subgroupOf_centralizer`);
+- `G` has no subgroup isomorphic to `Multiplicative (ℤ × ℤ)` (`not_injective_of_int_prod_int`,
+  stated as: no homomorphism `Multiplicative (ℤ × ℤ) →* G` is injective);
 - an abelian subgroup of `G` containing an element of infinite order has an infinite cyclic
   subgroup of finite index (Mathlib `Group.IsVirtuallyCyclic`).
 
 *Proof sketch.* The powers of `g` form a quasi-geodesic `γ` by §6.1. If `h` commutes with `g`,
 then `h • γ` is a quasi-geodesic at bounded distance from `γ`, so by §3.1, applied in the
-realization of the Cayley graph, `h` is within a distance `R` of `⟨g⟩` that does not depend on
-`h`. The ball of radius `R` is finite, so `⟨g⟩` has finite index in the centralizer. A subgroup
-`ℤ²` would lie in the centralizer of each of its nontrivial elements.
+realization of the Cayley graph (§2.1), which has slim triangles by §§1.1, 3.2 and 2.2, `h` is
+within a distance `R` of `⟨g⟩` that does not depend on `h`. The ball of radius `R` is finite, so
+`⟨g⟩` has finite index in the centralizer. A subgroup `ℤ²` would lie in the centralizer of each
+of its nontrivial elements.
 
-*Needs:* §§3.1, 6.1; QuasiIsometries §3.1; Mathlib `Subgroup.centralizer`, `Subgroup.zpowers`,
-`Group.IsVirtuallyCyclic`.
+*Needs:* §§1.1, 2.1, 2.2, 3.1, 3.2, 6.1; QuasiIsometries §3.1; Mathlib `Subgroup.centralizer`,
+`Subgroup.zpowers`, `Group.IsVirtuallyCyclic`.
 
 **Checks.**
 
@@ -507,14 +541,17 @@ realization of the Cayley graph, `h` is within a distance `R` of `⟨g⟩` that 
 
 ### Dependencies
 
-Layers 3–5; QuasiIsometries §§1.3, 3.1.
+Layers 1–5; QuasiIsometries §§1.3, 3.1.
 
 ## Downstream consumers
 
-- **GrowthOfGroups** and **AsymptoticDimension**: slim triangles (§2.2) and hyperbolic groups
-  (§4.1), for rational growth series and finite asymptotic dimension.
+- **GrowthOfGroups**: slim triangles (§2.2) and hyperbolic groups (§4.1), for rational growth
+  series.
+- **AsymptoticDimension**: the four-point condition (§1.1), the realization of a graph (§2.1),
+  slim triangles (§2.2) and hyperbolic groups (§4.1), for finite asymptotic dimension.
 - **RightAngledArtinGroups** and **ThompsonGroupF**: the criterion of §6.2 for a group not to be
-  hyperbolic. **LamplighterGroups**: finite presentability (§5.3).
+  hyperbolic; RightAngledArtinGroups also uses the free groups of §4.3. **LamplighterGroups**:
+  finite presentability (§5.3).
 - A roadmap on the Gromov boundary would build on Layers 1–3.
 
 ## Scope and ownership
@@ -560,9 +597,13 @@ Layers 3–5; QuasiIsometries §§1.3, 3.1.
   of `SL(2, ℝ)` (`Mathlib/Analysis/Complex/UpperHalfPlane/Metric.lean`).
 - `Group.Generators`, `Group.Generators.IsGeodesic`, `Group.Generators.wordLength`
   (`Mathlib/Geometry/Group/WordMetric.lean`); `FreeGroup.norm`, `FreeGroup.toWord`.
+- `Group.Presentation` (`Mathlib/GroupTheory/Presentation.lean`), `Group.IsFinitelyPresented`
+  (`Mathlib/GroupTheory/FinitelyPresentedGroup.lean`), `Group.conjugatesOfSet`; `ComputablePred`
+  (`Mathlib/Computability/RE.lean`).
 - `Subgroup.centralizer`, `Subgroup.zpowers`; `Group.IsVirtuallyCyclic`
   (`Mathlib/GroupTheory/SpecificGroups/VirtuallyCyclic.lean`); `DihedralGroup`.
-- `ProperlyDiscontinuousSMul` (`Mathlib/Topology/Algebra/ConstMulAction.lean`).
+- `ProperlyDiscontinuousSMul` (`Mathlib/Topology/Algebra/ConstMulAction.lean`);
+  `MulAction.orbitRel.Quotient` (`Mathlib/GroupTheory/GroupAction/Defs.lean`).
 
 ### From Tau Ceti
 
@@ -590,8 +631,6 @@ Layers 3–5; QuasiIsometries §§1.3, 3.1.
   1.22. Chapter III.Γ, Sections 2 (Dehn presentations) and 3 (cyclic subgroups and centralizers).
 - **druțuKapovich18.** C. Druțu and M. Kapovich, *Geometric Group Theory*, AMS Colloquium
   Publications 63 (2018), Chapter 11.
-- **ghysHarpe90.** É. Ghys and P. de la Harpe (eds.), *Sur les groupes hyperboliques d'après
-  Mikhael Gromov*, Birkhäuser (1990), Chapters 2, 5 and 8.
 - **gromov87.** M. Gromov, *Hyperbolic groups*, in *Essays in Group Theory*, MSRI Publ. 8,
   Springer (1987), 75–263.
 - **Existing formalizations.** Mathlib pull requests

@@ -14,15 +14,27 @@ Tau Ceti, each theorem with `sorry`; the forms are suggestions.
 they live in the namespace `Metric`. The definitions for groups follow pull request #44339; here
 the four-point condition for a word metric is written out in its distance form, because the type
 synonym `Group.Generators.WithWordMetric` of QuasiIsometries §3.1 is not in the pinned libraries.
-`IsQuasiGeodesicWith` restates QuasiIsometries §2.3.
+`IsQuasiGeodesicWith` restates QuasiIsometries §2.3, the quasi-isometric embedding of §3.2 is
+given by the two inequalities of QuasiIsometries §1.3, and the metrically proper and cobounded
+action of §4.2 by the two conditions of QuasiIsometries §4.1.
 
 Stated here: the four-point condition (§1.1); slim triangles and the comparison (§2.2); the upper
-half-plane (§2.3); the stability of quasi-geodesics (§3.1); hyperbolic groups and independence of
-the generating family (§4.1); locally geodesic words (§5.2); cyclic subgroups and centralizers
-(§§6.1–6.2).
+half-plane (§2.3); the stability of quasi-geodesics (§3.1) and invariance under quasi-isometric
+embeddings (§3.2); hyperbolic groups, independence of the generating family and finite groups
+(§4.1); geometric actions (§4.2); `ℤ`, free groups and `ℤⁿ` (§4.3); groups acting on the upper
+half-plane (§4.4); local geodesics (§5.1); locally geodesic words (§5.2); finite presentability
+and the word problem (§5.3); cyclic subgroups and centralizers (§§6.1–6.2).
 
-Not stated here: the geometric realization of a graph (§2.1), Dehn presentations (§5.3), whose
-statement needs DehnFunctions §1.1, and quasi-isometry invariance for groups (§4.2).
+Not stated here, each because it needs an object that is neither in the pinned libraries nor
+defined in this file, and that a hypothesis cannot stand for:
+* the geometric realization of a graph (§2.1) and the comparison of a word metric with its Cayley
+  graph (§3.2): the type `SimpleGraph.Realization` is the construction of §2.1 itself;
+* quasi-isometry invariance for groups (§4.2): `Group.QuasiIsometric` is QuasiIsometries §5.1;
+* Dehn presentations and the linear Dehn function (§5.3): `symmRel`, `area` and `dehn` are
+  DehnFunctions §§1.1–1.2, `Group.IsDehnFunction` and `presentationOfNormLE` are DehnFunctions
+  §§3.1–3.2.
+
+The other targets of the README need none of these objects and are left to it.
 -/
 
 namespace TauCetiRoadmap.HyperbolicGroups
@@ -83,6 +95,15 @@ theorem IsHyperbolicWith.hasSlimTrianglesWith {δ : ℝ} (h : IsHyperbolicWith X
     HasSlimTrianglesWith X (3 * δ) := by
   sorry
 
+/-- A geodesic space is hyperbolic exactly when its geodesic triangles are slim (§2.2). -/
+theorem isHyperbolic_iff_exists_hasSlimTrianglesWith [TauCeti.IsGeodesicSpace X] :
+    IsHyperbolic X ↔ ∃ δ, HasSlimTrianglesWith X δ := by
+  sorry
+
+/-- The upper half-plane is a geodesic space (§2.3). -/
+theorem isGeodesicSpace_upperHalfPlane : TauCeti.IsGeodesicSpace UpperHalfPlane := by
+  sorry
+
 /-- The upper half-plane is hyperbolic (§2.3). -/
 theorem isHyperbolicWith_upperHalfPlane : IsHyperbolicWith UpperHalfPlane (Real.log 24) := by
   sorry
@@ -101,6 +122,15 @@ theorem HasSlimTrianglesWith.exists_hausdorffDist_le (δ : ℝ) (c b : ℝ≥0) 
       HasSlimTrianglesWith X δ → ∀ (γ σ : ℝ → X) (t t' : ℝ), IsQuasiGeodesicWith c b γ t t' →
         TauCeti.IsGeodesicSegment σ (γ t) (γ t') →
         Metric.hausdorffDist (γ '' Set.Icc t t') (σ '' Set.Icc (0 : ℝ) 1) ≤ R := by
+  sorry
+
+/-- Slim triangles pass from `Y` to `X` along a `(c, b)`-quasi-isometric embedding `f : X → Y` of
+geodesic spaces (§3.2). -/
+theorem IsQuasiIsometricEmbedding.exists_hasSlimTrianglesWith [TauCeti.IsGeodesicSpace X]
+    [TauCeti.IsGeodesicSpace Y] {c b : ℝ≥0} {δ : ℝ} {f : X → Y}
+    (hf : ∀ x x' : X,
+      dist (f x) (f x') ≤ c * dist x x' + b ∧ dist x x' ≤ c * dist (f x) (f x') + c * b)
+    (hY : HasSlimTrianglesWith Y δ) : ∃ δ', HasSlimTrianglesWith X δ' := by
   sorry
 
 /-! ## Layer 4: hyperbolic groups -/
@@ -124,7 +154,61 @@ theorem Group.isHyperbolic_iff [Finite ι] (P : Group.Generators G ι) :
     Group.IsHyperbolic G ↔ ∃ δ, Group.Generators.IsHyperbolicWith P δ := by
   sorry
 
-/-! ## Layer 5: Dehn's algorithm -/
+/-- A finite group is hyperbolic (§4.1). -/
+theorem Group.IsHyperbolic.of_finite [Finite G] : Group.IsHyperbolic G := by
+  sorry
+
+open scoped Pointwise in
+/-- **Geometric actions** (§4.2): a group acting by isometries, metrically properly and
+coboundedly on a nonempty geodesic space is hyperbolic exactly when the space is. -/
+theorem Group.isHyperbolic_iff_of_isCoboundedSMul [Nonempty X] [TauCeti.IsGeodesicSpace X]
+    [MulAction G X] [IsIsometricSMul G X]
+    (hproper : ∀ s : Set X, Bornology.IsBounded s → {g : G | (g • s ∩ s).Nonempty}.Finite)
+    (hcobdd : ∃ s : Set X, Bornology.IsBounded s ∧ ⋃ g : G, g • s = Set.univ) :
+    Group.IsHyperbolic G ↔ HyperbolicGroups.IsHyperbolic X := by
+  sorry
+
+/-- The infinite cyclic group is hyperbolic (§4.3). -/
+theorem Group.isHyperbolic_multiplicative_int : Group.IsHyperbolic (Multiplicative ℤ) := by
+  sorry
+
+/-- A free group of finite rank is hyperbolic (§4.3). -/
+theorem Group.isHyperbolic_freeGroup (α : Type*) [Finite α] :
+    Group.IsHyperbolic (FreeGroup α) := by
+  sorry
+
+/-- The group `ℤⁿ` is hyperbolic exactly for `n ≤ 1` (§4.3). -/
+theorem Group.isHyperbolic_multiplicative_pi_int_iff {n : ℕ} :
+    Group.IsHyperbolic (Multiplicative (Fin n → ℤ)) ↔ n ≤ 1 := by
+  sorry
+
+/-- A subgroup of `SL(2, ℝ)` acting properly discontinuously on the upper half-plane with compact
+orbit space is hyperbolic (§4.4). -/
+theorem Group.isHyperbolic_of_properlyDiscontinuousSMul_upperHalfPlane
+    (Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ))
+    [ProperlyDiscontinuousSMul Γ UpperHalfPlane]
+    [CompactSpace (MulAction.orbitRel.Quotient Γ UpperHalfPlane)] : Group.IsHyperbolic Γ := by
+  sorry
+
+/-! ## Layer 5: local geodesics and Dehn's algorithm -/
+
+/-- `c` is a `k`-local geodesic on `[a, b]` (§5.1). -/
+def IsLocalGeodesic (k : ℝ) (c : ℝ → X) (a b : ℝ) : Prop :=
+  ∀ s ∈ Set.Icc a b, ∀ t ∈ Set.Icc a b, |s - t| ≤ k → dist (c s) (c t) = |s - t|
+
+/-- A `k`-local geodesic with `k > 8 * δ` stays within `2 * δ` of every geodesic segment with the
+same endpoints (§5.1). -/
+theorem IsLocalGeodesic.exists_dist_le [TauCeti.IsGeodesicSpace X] {δ k : ℝ}
+    (hX : HasSlimTrianglesWith X δ) (hk : 8 * δ < k) {c σ : ℝ → X} {a b : ℝ}
+    (hc : IsLocalGeodesic k c a b) (hσ : TauCeti.IsGeodesicSegment σ (c a) (c b)) :
+    ∀ t ∈ Set.Icc a b, ∃ q ∈ σ '' Set.Icc (0 : ℝ) 1, dist (c t) q ≤ 2 * δ := by
+  sorry
+
+/-- A `k`-local geodesic on `[a, b]` with `k > 8 * δ` and equal endpoints has `a = b` (§5.1). -/
+theorem IsLocalGeodesic.eq_of_apply_eq [TauCeti.IsGeodesicSpace X] {δ k : ℝ}
+    (hX : HasSlimTrianglesWith X δ) (hk : 8 * δ < k) {c : ℝ → X} {a b : ℝ} (hab : a ≤ b)
+    (hc : IsLocalGeodesic k c a b) (h : c a = c b) : a = b := by
+  sorry
 
 /-- In a hyperbolic group, a nonempty word all of whose short subwords are geodesic does not
 represent the identity (§5.2). -/
@@ -133,6 +217,18 @@ theorem exists_forall_wordProd_ne_one [Group.IsHyperbolic G] [Finite ι]
     ∃ k : ℕ, ∀ l : List (ι × Bool), l ≠ [] →
       (∀ l' : List (ι × Bool), l' <:+: l → l'.length ≤ k → P.IsGeodesic l') →
       P.wordProd l ≠ 1 := by
+  sorry
+
+/-- A hyperbolic group is finitely presented (§5.3). -/
+theorem Group.IsHyperbolic.isFinitelyPresented [Group.IsHyperbolic G] :
+    Group.IsFinitelyPresented G := by
+  sorry
+
+/-- The word problem of a hyperbolic group is decidable, for every finite presentation
+(§5.3). -/
+theorem Group.IsHyperbolic.computablePred_wordProd_eq_one [Group.IsHyperbolic G] {k : ℕ}
+    (P : Group.Presentation G (Fin k)) (hP : P.rel.Finite) :
+    ComputablePred fun l : List (Fin k × Bool) ↦ P.wordProd l = 1 := by
   sorry
 
 /-! ## Layer 6: cyclic subgroups and centralizers -/
