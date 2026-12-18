@@ -3,6 +3,9 @@ import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.Kleinian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.Kleinian.Covolume
 import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Mobius.Distance
 import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Mobius.ProperAction
+import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
+import TauCeti.Geometry.Manifold.Instances.OnePoint.ContinuousSMul
+import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
 import TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.Suggested
 
 /-!
@@ -15,9 +18,9 @@ on the Riemann sphere `Ĉ = OnePoint ℂ`, the limit set (CoarseGeometryOfGroups
 limit points, geometric finiteness in the Beardon–Maskit form, convex cocompactness,
 quasi-Fuchsian groups and the critical exponent, and state the headline theorems with `sorry`.
 
-Every definition has a real body. The action of `PSL(2, ℂ)` on `Ĉ` descends Mathlib's action of
-`GL (Fin 2) ℂ` on `OnePoint ℂ`; the one proof obligation of the descent, that the centre of
-`SL(2, ℂ)` acts trivially, is the theorem `center_le_ker_slToPerm`.
+Every definition has a real body. The action of `PSL(2, ℂ)` on `Ĉ` is Tau Ceti's
+`OnePoint.instMulActionPSL`, with its continuity `OnePoint.instContinuousSMulPSL`, and parabolic
+elements are Tau Ceti's `Matrix.ProjectiveSpecialLinearGroup.IsParabolic`.
 
 Hyperbolic space `ℍ³` is Tau Ceti's `TauCeti.UpperHalfSpace ℂ` with its Möbius action, metric and
 volume. Not represented here, because their carriers are not in Tau Ceti or Mathlib: convex
@@ -40,38 +43,7 @@ scoped notation "Ĉ" => OnePoint ℂ
 /-- Hyperbolic `3`-space, Tau Ceti's upper half-space model over `ℂ`. -/
 scoped notation "ℍ³" => TauCeti.UpperHalfSpace ℂ
 
-attribute [local instance] Classical.decEq
-
 /-! ## Layer 1: Möbius geometry -/
-
-/-- 1.1 The Möbius action of `SL(2, ℂ)` on `Ĉ`, as permutations, through Mathlib's action of
-`GL (Fin 2) ℂ` on `OnePoint ℂ`: `(a b; c d)` acts by `z ↦ (a z + b)/(c z + d)`. -/
-def slToPerm : SL(2, ℂ) →* Equiv.Perm Ĉ :=
-  (MulAction.toPermHom (GL (Fin 2) ℂ) Ĉ).comp Matrix.SpecialLinearGroup.toGL
-
-/-- 1.1 The centre `{±1}` of `SL(2, ℂ)` acts trivially on `Ĉ`. -/
-theorem center_le_ker_slToPerm : Subgroup.center SL(2, ℂ) ≤ slToPerm.ker := by
-  sorry
-
-/-- 1.1 The Möbius action of `PSL(2, ℂ)` on `Ĉ`, as permutations. -/
-def pslToPerm : PSL(2, ℂ) →* Equiv.Perm Ĉ :=
-  QuotientGroup.lift _ slToPerm center_le_ker_slToPerm
-
-/-- 1.1 The Möbius action of `PSL(2, ℂ)` on the Riemann sphere. -/
-instance : MulAction PSL(2, ℂ) Ĉ := MulAction.compHom Ĉ pslToPerm
-
-/-- 1.1 Möbius transformations are homeomorphisms of `Ĉ`. -/
-theorem continuousConstSMul : ContinuousConstSMul PSL(2, ℂ) Ĉ := by
-  sorry
-
-/-- 1.1 The action on `Ĉ` is jointly continuous for the quotient topology of `PSL(2, ℂ)`. -/
-theorem continuousSMul : ContinuousSMul PSL(2, ℂ) Ĉ := by
-  sorry
-
-/-- 1.1 `PSL(2, ℂ)` acts simply transitively on ordered triples of distinct points of `Ĉ`. -/
-theorem existsUnique_smul_eq_triple (x y : Fin 3 → Ĉ) (hx : Function.Injective x)
-    (hy : Function.Injective y) : ∃! g : PSL(2, ℂ), ∀ i, g • x i = y i := by
-  sorry
 
 /-- 1.3 The square of the trace is well defined on `PSL(2, ℂ)`. -/
 def traceSq (g : PSL(2, ℂ)) : ℂ :=
@@ -79,8 +51,11 @@ def traceSq (g : PSL(2, ℂ)) : ℂ :=
     rintro A B h
     sorry)
 
-/-- 1.3 A nontrivial element is *parabolic* if `tr² = 4`. -/
-def IsParabolicElt (g : PSL(2, ℂ)) : Prop := g ≠ 1 ∧ traceSq g = 4
+/-- 1.3 Tau Ceti's `Matrix.ProjectiveSpecialLinearGroup.IsParabolic` (the class of a non-scalar
+matrix with zero discriminant) is the condition `g ≠ 1 ∧ tr² g = 4`. -/
+theorem isParabolic_iff_traceSq (g : PSL(2, ℂ)) :
+    ProjectiveSpecialLinearGroup.IsParabolic g ↔ g ≠ 1 ∧ traceSq g = 4 := by
+  sorry
 
 /-- 1.3 A nontrivial element is *elliptic* if `tr²` is real and lies in `[0, 4)`. -/
 def IsEllipticElt (g : PSL(2, ℂ)) : Prop :=
@@ -93,7 +68,8 @@ def IsLoxodromicElt (g : PSL(2, ℂ)) : Prop :=
 /-- 1.3 Classification: a nontrivial element of `PSL(2, ℂ)` is exactly one of elliptic,
 parabolic and loxodromic, and parabolic elements have exactly one fixed point on `Ĉ`, elliptic
 and loxodromic elements exactly two. -/
-theorem ncard_fixedBy_of_isParabolicElt {g : PSL(2, ℂ)} (hg : IsParabolicElt g) :
+theorem ncard_fixedBy_of_isParabolic {g : PSL(2, ℂ)}
+    (hg : ProjectiveSpecialLinearGroup.IsParabolic g) :
     (MulAction.fixedBy Ĉ g).ncard = 1 := by
   sorry
 
@@ -192,7 +168,7 @@ def IsConicalLimitPoint (ξ : Ĉ) : Prop :=
 /-- 4.2 A *bounded parabolic point*: a limit point fixed by a parabolic element of `Γ` whose
 stabilizer acts cocompactly on `Λ(Γ) ∖ {ξ}`. -/
 def IsBoundedParabolicPoint (ξ : Ĉ) : Prop :=
-  ξ ∈ limitSet Γ ∧ (∃ g ∈ Γ, IsParabolicElt g ∧ g • ξ = ξ) ∧
+  ξ ∈ limitSet Γ ∧ (∃ g ∈ Γ, ProjectiveSpecialLinearGroup.IsParabolic g ∧ g • ξ = ξ) ∧
     ∃ K : Set Ĉ, IsCompact K ∧ K ⊆ limitSet Γ \ {ξ} ∧
       limitSet Γ \ {ξ} ⊆ ⋃ g ∈ MulAction.stabilizer Γ ξ, (g • ·) '' K
 
@@ -234,7 +210,8 @@ theorem isConvexCocompact_iff_orbit_qi [DiscreteTopology Γ] {ι : Type*} [Finit
 generated subgroup `H` is geometrically finite iff it is quasiconvex for some (every) finite
 generating family `P` of `Γ`. -/
 theorem isGeometricallyFinite_iff_isQuasiconvex (hΓ : Γ.IsCofiniteKleinian)
-    (hpar : ∀ g ∈ Γ, ¬ IsParabolicElt g) {ι : Type*} [Finite ι] (P : Group.Generators Γ ι)
+    (hpar : ∀ g ∈ Γ, ¬ ProjectiveSpecialLinearGroup.IsParabolic g) {ι : Type*} [Finite ι]
+    (P : Group.Generators Γ ι)
     (H : Subgroup Γ) (hH : H.FG) :
     IsGeometricallyFinite (H.map Γ.subtype) ↔
       ∃ K, CoarseGeometryOfGroupsDictionary.IsQuasiconvex P H K := by
@@ -263,7 +240,8 @@ def IsQuasiFuchsian : Prop :=
 /-- 10.3 A quasi-Fuchsian subgroup of a cocompact Kleinian group is quasiconvex in it (with
 §5.2: quasi-Fuchsian groups are geometrically finite). -/
 theorem IsQuasiFuchsian.isQuasiconvex (hΓ : Γ.IsCofiniteKleinian)
-    (hpar : ∀ g ∈ Γ, ¬ IsParabolicElt g) {ι : Type*} [Finite ι] (P : Group.Generators Γ ι)
+    (hpar : ∀ g ∈ Γ, ¬ ProjectiveSpecialLinearGroup.IsParabolic g) {ι : Type*} [Finite ι]
+    (P : Group.Generators Γ ι)
     (H : Subgroup Γ) (hH : IsQuasiFuchsian (H.map Γ.subtype)) :
     ∃ K, CoarseGeometryOfGroupsDictionary.IsQuasiconvex P H K := by
   sorry
@@ -291,7 +269,8 @@ theorem IsConvexCocompact.criticalExponent_eq_dimH (h : IsConvexCocompact Γ)
 
 /-- 11.5 **Bowen.** The limit set of a quasi-Fuchsian group without parabolic elements whose
 limit set is not a round circle has Hausdorff dimension strictly greater than `1`. -/
-theorem IsQuasiFuchsian.one_lt_dimH (h : IsQuasiFuchsian Γ) (hpar : ∀ g ∈ Γ, ¬ IsParabolicElt g)
+theorem IsQuasiFuchsian.one_lt_dimH (h : IsQuasiFuchsian Γ)
+    (hpar : ∀ g ∈ Γ, ¬ ProjectiveSpecialLinearGroup.IsParabolic g)
     (hcirc : ¬ ∃ g : PSL(2, ℂ),
       g • limitSet Γ = ((↑) : ℂ → Ĉ) '' range ((↑) : ℝ → ℂ) ∪ {OnePoint.infty}) :
     1 < dimH ((↑) ⁻¹' limitSet Γ : Set ℂ) := by
