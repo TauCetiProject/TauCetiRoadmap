@@ -29,7 +29,9 @@ separate notion of hyperplane. The headline theorems stated here are, by README 
 * 7.2 Roller's fixed point theorem; 7.3 the Haagerup property of groups acting properly, and its
   consequence for `ℤ² ⋊ SL(2, ℤ)`; 7.4 a codimension-one subgroup gives an action without fixed
   point;
-* 9.3 the Bergeron–Wise boundary criterion; 10.3 the Haagerup property of Coxeter groups.
+* 8.3 bounded packing in virtually nilpotent groups; 9.1 bounded packing of quasiconvex subgroups;
+* 9.3 the Bergeron–Wise boundary criterion (in a weaker form); 10.3 the Haagerup property of
+  Coxeter groups.
 -/
 
 noncomputable section
@@ -485,7 +487,20 @@ def HasBoundedPacking (H : Subgroup G) : Prop :=
     (∀ a ∈ s, ∀ b ∈ s, ∃ x y : G, (x : G ⧸ H) = a ∧ (y : G ⧸ H) = b ∧
       P.wordLength (x⁻¹ * y) < D) → s.card ≤ M
 
+/-- README 8.3 (HW09, Theorem 2.12): every subgroup of a finitely generated virtually nilpotent
+group has bounded packing. -/
+theorem hasBoundedPacking_of_nilpotent_finiteIndex [Group.FG G] (N : Subgroup G) [N.FiniteIndex]
+    [Group.IsNilpotent N] (H : Subgroup G) : HasBoundedPacking H :=
+  sorry
+
 /-! ## Layer 9: Cubulating hyperbolic groups -/
+
+/-- README 9.1 (HW09, Theorem 4.8): quasiconvex subgroups of hyperbolic groups have bounded
+packing. -/
+theorem IsQuasiconvex.hasBoundedPacking {n : ℕ} {P : Group.Generators G (Fin n)} {δ K : ℝ}
+    (hG : IsHyperbolicWithGenerators P δ) {H : Subgroup G} (hH : IsQuasiconvex P H K) :
+    HasBoundedPacking H :=
+  sorry
 
 /-- README Conventions: the limit set of a subset `S` of `G` in the boundary of `(G, d_P)`, the
 classes of sequences of elements of `S` converging at infinity. -/
@@ -496,7 +511,9 @@ def setLimitSet {ι : Type*} (P : Group.Generators G ι) (S : Set G) : Set (Word
 
 /-- README 9.3 (BW, Theorem 1.4, in the wall form its proof uses): if any two distinct boundary
 points of a hyperbolic group are separated by the limit sets of the halfspaces of an `H`-wall for
-some quasiconvex `H`, then the group acts properly and cocompactly on a CAT(0) cube complex. -/
+some quasiconvex `H`, then the group acts properly and cocompactly on a CAT(0) cube complex. This is
+a weaker form of the README statement, which identifies the complex as the dual of finitely many of
+the given walls. -/
 theorem bergeronWise {n : ℕ} (P : Group.Generators G (Fin n)) {δ : ℝ}
     (hG : IsHyperbolicWithGenerators P δ)
     (hsep : ∀ u v : WordBoundary P, u ≠ v → ∃ (H : Subgroup G) (K : ℝ) (U V : Set G),
