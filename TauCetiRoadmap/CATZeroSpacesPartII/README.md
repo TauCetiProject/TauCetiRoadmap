@@ -91,7 +91,8 @@ Haefliger's developability theorem.
   embedding (BH I.1.3). A geodesic ray is an isometry `[0, ∞) → X`, a geodesic line an isometry
   `ℝ → X`. X is *r-geodesic* if any two points at distance less than `r` are joined by a geodesic
   segment (BH I.1.3).
-- **Model trigonometry.** The model functions are explicit (§1.1). For `a, b ≥ 0` and `θ ∈ [0, π]`,
+- **Model trigonometry.** The model functions are explicit (§1.1). For `a, b ≥ 0`, at most `D_κ` when
+  κ > 0, and `θ ∈ [0, π]`,
   `modelDistOfAngle κ a b θ` is the third side of the triangle of M_κ² with two sides `a, b`
   enclosing the angle `θ`; for side lengths `a, b, c`, `comparisonAngle κ a b c ∈ [0, π]` is the
   angle between the sides `a` and `b` of the comparison triangle, opposite `c`. Both use
@@ -176,8 +177,9 @@ of the other two, and `a + b + c < 2 D_κ`.
   and for `a, b > 0` with `a + b < D_κ` and `θ ∈ [0, π]`,
   `comparisonAngle κ a b (modelDistOfAngle κ a b θ) = θ`.
 - *Monotonicity.* On `[0, π]` with `a, b > 0`, `a + b < D_κ`, the map `θ ↦ modelDistOfAngle κ a b θ` is
-  strictly increasing from `|a − b|` to `a + b`; for admissible triples, `c ↦ comparisonAngle κ a b c`
-  is nondecreasing.
+  strictly increasing from `|a − b|` to `a + b`; for κ > 0 and `0 < a, b < D_κ` with `a + b ≥ D_κ` it is
+  strictly increasing from `|a − b|` to `2 D_κ − (a + b)`. For admissible triples,
+  `c ↦ comparisonAngle κ a b c` is nondecreasing.
 - *Dependence on κ.* For a triple admissible for both κ and κ′ with κ ≤ κ′ and `a, b > 0`,
   `comparisonAngle κ a b c ≤ comparisonAngle κ′ a b c` (BH, the lemma used in the proof of
   II.1.12; the angle sum of a triangle increases with the curvature).
@@ -463,16 +465,19 @@ Prove for a CAT(κ) pseudometric space X and nonconstant geodesic segments `γ, 
   `comparisonAngle κ (d(p, γ s)) (d(p, σ t)) (d(γ s, σ t))` as `(s, t) → (0⁺, 0⁺)`, and also of the
   Euclidean comparison angles, and of `2 arcsin(d(γ t, σ t)/(2t))` with unit speed parametrizations;
 - *upper semicontinuity* (BH II.3.3): if geodesic segments `γₙ → γ` and `σₙ → σ` uniformly with
-  `pₙ → p`, then `alexandrovAngle p γ σ ≥ limsup alexandrovAngle pₙ γₙ σₙ`; for κ ≤ 0 and fixed `p` the angle
-  is continuous as a function of the endpoints of segments from `p`;
+  `pₙ → p`, then `alexandrovAngle p γ σ ≥ limsup alexandrovAngle pₙ γₙ σₙ`; for fixed `p` the angle is
+  continuous as a function of the endpoints `x, y` of segments from `p` with `0 < d(p, x), d(p, y) < D_κ`;
 - *first variation* (the first variation formula of BH II.3; proved here): for a geodesic segment
   `γ` from `p` to `x` with `x ≠ p` and a point `y ≠ p` with `d(p, x) < D_κ` and `d(p, y) < D_κ` (so that
   the segment from `p` to `y` exists and is unique, §3.3), `t ↦ d(γ t, y)` has right derivative
   `−d(p, x) cos(alexandrovAngle p γ σ)` at `0`, where `σ` is a geodesic segment from `p` to `y`.
 
 Route: by §3.2(4) the κ comparison angles are monotone in `s` and `t`, so the upper limit is a
-limit; §1.1 (small triangles) converts κ to 0. The first variation formula follows from the law of
-cosines in the comparison triangle and the limit.
+limit; §1.1 (small triangles) converts κ to 0. For continuity at fixed `p`, the triangle inequality of
+§2.1 bounds the change of the angle by the angle between the segments to `x` and to a nearby `x′`, which
+§3.2(3) bounds by `comparisonAngle κ (d(p, x)) (d(p, x′)) (d(x, x′))`, tending to `0` because
+`0 < d(p, x) < D_κ`. The first variation formula follows from the law of cosines in the comparison
+triangle and the limit.
 
 *Needs:* §§1.1, 2.1, 3.2.
 
@@ -715,10 +720,10 @@ between two geodesics equals their Alexandrov angle (§2.1), because `d(exp_x(a 
 §1.1 the Alexandrov angles of every geodesic triangle in `B(p, s/4)` are at most its comparison angles, so
 `B(p, s/4)` is CAT(κ) by §3.2 (BH II.1A.2), the ball being convex and uniquely geodesic.
 
-*Needs:* §§1.1, 2.1, 3.2, 5.1, 6.3; RiemannianGeometry §2.1 (Jacobi fields and `d exp`) and R4.1
-(`rauch_norm_ge_of_sectional_le`, `TauCeti.curvatureSine`); SmoothBundlesConnections B6.0 (normal and
-strong-convexity radii); Tau Ceti `TauCeti.Manifold.inner_mfderiv_riemannianExp_radial` (the Gauss lemma),
-`TauCeti.Manifold.IsJacobiFieldOn.eq_mfderiv_riemannianExp`, `CovariantDerivative.sectionalCurvature`;
+*Needs:* §§1.1, 2.1, 3.2, 5.1, 6.3; RiemannianGeometry §2.1 (Jacobi fields and `d exp`) and
+RiemannianGeometry R4.1 (`rauch_norm_ge_of_sectional_le`, `TauCeti.curvatureSine`); SmoothBundlesConnections
+B6.0 (normal and strong-convexity radii); Tau Ceti `TauCeti.Manifold.inner_mfderiv_riemannianExp_radial` (the
+Gauss lemma), `TauCeti.Manifold.IsJacobiFieldOn.eq_mfderiv_riemannianExp`, `CovariantDerivative.sectionalCurvature`;
 Mathlib `Manifold.riemannianEDist`, `EMetricSpace.ofRiemannianMetric`, `IsRiemannianManifold`,
 `CovariantDerivative.leviCivitaConnection`.
 
@@ -893,7 +898,8 @@ Layer 8 uses Layer 5 and PolyhedralAndCubicalComplexesDictionary Layers 1–5 an
 
 ### 9.1 The link condition
 
-Prove the link condition (BH II.5.2; AKP, Theorem 12.2(a), for finite simplicial complexes): an
+Prove the link condition (BH II.5.2; for finite simplicial complexes, AKP, Theorem 12.2, in the equivalent
+form on the links of all simplices): an
 M_κ-polyhedral complex K with Shapes finite has curvature at most κ (for `d_K`) if and only if `Lk(v, K)`,
 with the truncated metric of the Conventions, is CAT(1) for every vertex `v`. Prove also the half of BH
 II.5.3 that the infinite-dimensional theory uses (Leary, proofs of
@@ -1153,9 +1159,10 @@ is Gromov hyperbolic (CoarseGeometryOfGroupsDictionary §3.1) if and only if it 
 embedded copy of `EuclideanSpace ℝ (Fin 2)`.
 
 Route (BH, proof of III.H.1.5): an embedded flat is not hyperbolic and convex subsets inherit hyperbolicity,
-so ⇒; for ⇐, if triangles are not uniformly slim, rescaled fat triangles converge (cocompactness and
-Arzelà–Ascoli) to a flat triangle of large inradius, and the flat triangle lemma (§4.2) with a limiting argument
-produces a flat plane.
+so ⇒; for ⇐, if triangles are not uniformly slim, fat triangles are moved by isometries so that a point of one
+side far from the other two sides lies in a fixed compact set (cocompactness); limits taken with Arzelà–Ascoli,
+X being proper, and the flat triangle lemma (§4.2) produce flat triangles of arbitrarily large inradius, and a
+last such limit produces a flat plane.
 
 *Needs:* §§4.2, 10.3; CoarseGeometryOfGroupsDictionary §§3.1, 3.3; GromovHyperbolicGroups Layer 2.
 
@@ -1241,9 +1248,12 @@ of the relation generated by `i(a) ∼ i′(a)` for two maps `i, i′` from a sp
 and graphs of spaces below are instances. Prove (BH I.5.19–I.5.27):
 
 - the quotient map is `1`-Lipschitz, and the quotient of a length space is a length space;
-- for isometric embeddings `iⱼ : A → Xⱼ` with closed images, the glued space `X₁ ⊔_A X₂` is a metric space
-  when `X₁, X₂` are, the maps `Xⱼ → X₁ ⊔_A X₂` are isometric embeddings, and for `xⱼ ∈ Xⱼ`,
-  `d(x₁, x₂) = inf_{a ∈ A} (d(x₁, i₁ a) + d(i₂ a, x₂))` (BH I.5.24);
+- for isometric embeddings `iⱼ : A → Xⱼ` of a nonempty metric space A into metric spaces, the glued space
+  `X₁ ⊔_A X₂` is Mathlib's `Metric.GlueSpace`: a metric space into which the maps from the `Xⱼ` are isometric
+  embeddings (`Metric.toGlueL_isometry`, `Metric.toGlueR_isometry`) identifying `i₁ a` with `i₂ a`
+  (`Metric.toGlue_commute`), with `d(x₁, x₂) = inf_{a ∈ A} (d(x₁, i₁ a) + d(i₂ a, x₂))` for `xⱼ ∈ Xⱼ`
+  (`Metric.glueDist`; BH I.5.24). Prove that its distance is the quotient pseudometric above for the relation
+  generated by `i₁ a ∼ i₂ a`, and that when the images are closed it identifies no other points;
 - in that case the glued space is complete when `X₁, X₂` are (BH II.11.2(1) in the CAT(κ) case), and
   geodesic when `X₁, X₂` are geodesic and each infimum above is attained;
 - the same holds for a family of spaces `X_λ` glued along isometric embeddings of a common space `A`
@@ -1251,7 +1261,8 @@ and graphs of spaces below are instances. Prove (BH I.5.19–I.5.27):
   into the space already built; there a ball of small radius about a point is obtained by successive gluing
   of balls about its preimages (BH I.5.26–I.5.27).
 
-*Needs:* Mathlib `Quotient`, `PseudoEMetricSpace`, `Isometry`; Tau Ceti `TauCeti.IsLengthSpace`.
+*Needs:* Mathlib `Quotient`, `PseudoEMetricSpace`, `Isometry`, `Metric.GlueSpace`, `Metric.glueDist`,
+`Metric.toGlueL_isometry`, `Metric.toGlueR_isometry`, `Metric.toGlue_commute`; Tau Ceti `TauCeti.IsLengthSpace`.
 
 **Checks.**
 
@@ -1263,10 +1274,11 @@ and graphs of spaces below are instances. Prove (BH I.5.19–I.5.27):
 
 ### 13.2 The basic gluing theorem
 
-Prove the basic gluing theorem (BH II.11.1; AKP, Theorem 9.39, Reshetnyak's gluing theorem): if `X₁, X₂`
-are CAT(κ) metric spaces, `A` is a complete metric space
+Prove the basic gluing theorem `isCATSpace_glueSpace` (BH II.11.1; AKP, Theorem 9.39, Reshetnyak's gluing
+theorem): if `X₁, X₂` are CAT(κ) metric spaces, `A` is a nonempty complete metric space
 and each `iⱼ` is an isometry of `A` onto a `D_κ`-convex subset of `Xⱼ` (two points at distance less than
-`D_κ` are joined by a geodesic segment inside it), then `X₁ ⊔_A X₂` is CAT(κ). Prove the family version
+`D_κ` are joined by a geodesic segment inside it), then `X₁ ⊔_A X₂` (`Metric.GlueSpace`, §13.1) is CAT(κ).
+Prove the family version
 (BH II.11.3): CAT(κ) spaces `X_λ` glued along isometric embeddings of a complete CAT(κ) space `A`, then
 `D_κ`-convex, form a CAT(κ) space; and successive gluing (BH II.11.2(2)).
 
@@ -1677,7 +1689,9 @@ complexes, their string metrics, links, combinatorial NPC and CAT(0) cube comple
 the visual boundary as a set and Gromov hyperbolicity (CoarseGeometryOfGroupsDictionary); the Gromov
 boundary and its ray model (GromovHyperbolicGroups); topological graphs of spaces and their total spaces
 (GraphsOfSpaces); graphs of groups and Bass–Serre trees (FreeGroupsAndLimitGroups); Jacobi fields and the
-Rauch comparison theorem (RiemannianGeometry); normal and strong-convexity radii (SmoothBundlesConnections).
+Rauch comparison theorem (RiemannianGeometry); normal and strong-convexity radii (SmoothBundlesConnections);
+the space glued from two metric spaces along isometric embeddings of a nonempty metric space, its metric and
+the isometric embeddings of the two pieces (Mathlib `Metric.GlueSpace`).
 
 Not treated here: lower curvature bounds and Alexandrov spaces (OptimalTransport §8.1); Riemannian
 comparison geometry beyond §6.5 (RiemannianGeometry); orbifolds and Riemannian foliations (BH III.G.1, the
@@ -1705,6 +1719,9 @@ and visibility spaces (BH II.9); symmetric spaces (BH II.10, RealSemisimpleLieGr
 - `WithLp`, `EuclideanSpace`; §§5.2, 10.2, 11.1, 13.3–13.4.
 - `IsometryEquiv`, `IsIsometricSMul`, `IsIsometricVAdd`, `MulAction`, `AddAction`; Layers 10–13.
 - `TopologicalSpace.mkOfNhds`, `CompactSpace`; §§12.2, 13.3.
+- `Metric.GlueSpace` (the gluing of two metric spaces along isometric embeddings of a nonempty metric space),
+  `Metric.glueDist`, `Metric.toGlueL_isometry`, `Metric.toGlueR_isometry`, `Metric.toGlue_commute`;
+  §§13.1–13.2.
 - `PresentedGroup`, `MonoidHom`, `MulAut.conj`, `CategoryTheory.Groupoid`, `IsLocalHomeomorph`,
   `FundamentalGroupoid`; Layer 14.
 
