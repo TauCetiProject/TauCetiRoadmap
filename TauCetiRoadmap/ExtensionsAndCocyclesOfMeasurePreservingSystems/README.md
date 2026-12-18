@@ -576,8 +576,11 @@ cosets `k M` become the cosets `M k` below.
 6. **Automorphisms over the base.** If `Y ×_α K` is ergodic, the measure-preserving maps of
    `Y ×_α K` that commute with `Γ` and with the projection to `Y` are, modulo null sets, exactly
    the vertical rotations. *Route:* the graph of such a map `Φ` is a self-joining over `Y`, so
-   as in item 5 it is the image of `(ν.prod m_K).prod P`; a graph has point masses as
-   conditional measures, so `P` is a point mass `δ_u` and `Φ = V_(u⁻¹)` almost everywhere.
+   as in item 5 (whose first steps use only that the self-joining is invariant, lives on pairs
+   with the same `y` and has the ergodic marginal `ν.prod m_K`) it is the image of
+   `(ν.prod m_K).prod P`. Given the first coordinate, the last coordinate `k⁻¹ * k'` then has
+   conditional law `P`, while on a graph it is the function `x ↦ k(x)⁻¹ * k(Φ x)` of the first
+   coordinate; so `P` is a point mass `δ_u` and `Φ = V_(u⁻¹)` almost everywhere.
 
 *Needs:* §§0.1, 0.3–0.5; ClassicalErgodicTheory §0.8; GeometryOfNumbersAndQuadraticArithmetic
 §4.2; RepresentationTheory/CompactGroups §5.2; Mathlib `Subgroup.IsClosed`; Tau Ceti
