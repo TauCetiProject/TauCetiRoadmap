@@ -123,8 +123,8 @@ Prove `exists_polynomial_measure_posSet_eq_measure_negSet`: let `n, D, m` be nat
 `m < (n + D choose n)` and let `μ₁, …, μ_m` be finite measures on `ℝⁿ` with `μᵢ (zeroSet g) = 0`
 for every nonzero polynomial `g` of degree at most `D`. Then there is a nonzero polynomial `f` of
 degree at most `D` with `μᵢ (posSet f) = μᵢ (negSet f)` for every `i` (Stone and Tukey; Guth–Katz,
-Theorem 4.2 and its Corollary 4.3; Kaplan–Matoušek–Sharir, Theorem 2.5 and its proof, in the
-plane).
+Theorem 4.3, for open sets of finite volume; Kaplan–Matoušek–Sharir, Theorem 2.5 and its proof,
+for finite sets in the plane).
 
 By `volume_zeroSet` the hypothesis holds for every measure absolutely continuous with respect to
 Lebesgue measure; state this as `exists_polynomial_measure_posSet_eq_measure_negSet_of_ac`.
@@ -365,7 +365,7 @@ For a type `α`, a finite set `P` of points of `α` and a finite set `Γ` of sub
 - `incidences P Γ`, the number of pairs `(p, γ)` with `p ∈ P`, `γ ∈ Γ` and `p ∈ γ`;
 - `HasDegreesOfFreedom Γ k s`: any two distinct members of `Γ` have a finite intersection with
   at most `s` points, and for every set `T` of exactly `k` points at most `s` members of `Γ`
-  contain `T` (Pach–Sharir's condition as stated in Kaplan–Matoušek–Sharir, §5, with one
+  contain `T` (Pach–Sharir's condition as stated in Kaplan–Matoušek–Sharir, Theorem 1.2, with one
   constant `s` in the place of their two).
 
 Prove, for `m = #P`, `n = #Γ` and `Γ` with `HasDegreesOfFreedom Γ k s`:
@@ -377,7 +377,7 @@ Prove, for `m = #P`, `n = #Γ` and `Γ` with `HasDegreesOfFreedom Γ k s`:
   pairwise intersections.
 - `incidences_le_mul_card_add_mul_pow`: for `k ≥ 1`, `incidences P Γ ≤ (k − 1) n + s m^k`. This
   uses only the bound on members through `k` points
-  (both are Kaplan–Matoušek–Sharir, Lemma 5.2, with explicit constants).
+  (both are Kaplan–Matoušek–Sharir, Lemma 4.2, with explicit constants).
 
 Routes. For the first: a point on `d ≥ 2` members satisfies `d ≤ d(d − 1)`, the number of ordered
 pairs of distinct members through it, and the total number of such pairs with a common point of
@@ -408,7 +408,7 @@ of `E`, each a line or a circle, with `HasDegreesOfFreedom Γ k s`,
 
 `incidences P Γ ≤ C (m^(k/(2k−1)) n^((2k−2)/(2k−1)) + m + n)`
 
-(Pach–Sharir; Kaplan–Matoušek–Sharir, Theorem 5.1 and its proof in §5, for families of algebraic
+(Pach–Sharir; Kaplan–Matoušek–Sharir, Theorem 4.1 and its proof in §4, for families of algebraic
 curves of bounded degree. Restricting to lines and circles replaces their appeal to Harnack's
 theorem and to Bézout's theorem, Theorems 2.3 and 2.4 there, by §2.4).
 
@@ -452,8 +452,7 @@ Prove:
   `#P ≤ C (n² / r^((2k−1)/(k−1)) + n / r)`.
 - `card_unitDistancePairs_le`: there is `C` such that every finite set `P` of `m` points of `E`
   has at most `C m^(4/3)` ordered pairs `(p, q) ∈ P × P` with `dist p q = 1` (Spencer, Szemerédi
-  and Trotter; the derivation from the incidence theorem is the one in Kaplan–Matoušek–Sharir,
-  §1, after the statement of the Pach–Sharir theorem). The set of these pairs is
+  and Trotter; the derivation from the incidence theorem through unit circles is proved here). The set of these pairs is
   `unitDistancePairs P`.
 - `incidences_circles_le`: there is `C` such that `m` points and `n` distinct circles of `E`
   have at most `C (m^(3/5) n^(4/5) + m + n)` incidences.
@@ -577,17 +576,18 @@ than `ℝ`; lower bounds for unit distances.
 
 - Larry Guth and Nets Hawk Katz, *On the Erdős distinct distances problem in the plane*,
   arXiv:1011.4105, published in Ann. of Math. 181 (2015), 155–190; numbering of the arXiv
-  version: Theorem 4.1 (the cell decomposition), Theorem 4.2 and Corollary 4.3 (the theorem of
-  Stone and Tukey and its polynomial form), Corollary 4.4 (finite sets).
+  version: Theorem 4.1 (the cell decomposition), Theorem 4.3 (the theorem of Stone and Tukey for
+  open sets of finite volume), Corollary 4.4 (finite sets).
 - Haim Kaplan, Jiří Matoušek and Micha Sharir, *Simple proofs of classical theorems in discrete
   geometry via the Guth–Katz polynomial partitioning technique*, arXiv:1102.5391, published in
-  Discrete Comput. Geom. 48 (2012), 499–517; numbering of the arXiv version: §1 (the theorem of
-  Pach and Sharir and unit distances), Lemmas 2.1 and 2.2, Theorems 2.3 to 2.6, §5 with
-  Theorem 5.1 and Lemma 5.2.
+  Discrete Comput. Geom. 48 (2012), 499–517; numbering of the arXiv version: Theorem 1.2 (the
+  theorem of Pach and Sharir), Lemmas 2.1 and 2.2, Theorems 2.3 to 2.6, §4 with Theorem 4.1 and
+  Lemma 4.2.
 - Larry Guth, *The polynomial method*, lecture notes for the course 18.S997 at MIT, Fall 2012,
   on the author's page at MIT: the lecture "Polynomial cell decompositions", Theorems 1.1, 2.1,
   2.2 and 5.1.
-- A. H. Stone and J. W. Tukey (1942) are named for the polynomial ham sandwich theorem, J. Pach
-  and M. Sharir (1998) for the incidence bound with `k` degrees of freedom, and J. Spencer,
-  E. Szemerédi and W. T. Trotter (1984) for the unit distance bound, as the two papers above
-  attribute them; no locator into those papers is given.
+- A. H. Stone and J. W. Tukey (1942) are named for the polynomial ham sandwich theorem and
+  J. Pach and M. Sharir (1998) for the incidence bound with `k` degrees of freedom, as the papers
+  of Guth–Katz and Kaplan–Matoušek–Sharir attribute them; J. Spencer, E. Szemerédi and
+  W. T. Trotter (1984) are named for the unit distance bound `C m^(4/3)`. No locator into these
+  three papers is given.
