@@ -20,10 +20,11 @@ The headline theorems are these.
   The orbifold Euler characteristic is multiplicative under finite orbifold covers.
 - *The fibre subgroup.* For a Seifert fibration of `M` over `Q`, the regular fibre generates a
   normal cyclic subgroup `K` of `π₁(M)` with quotient the orbifold fundamental group of `Q`; `K` is
-  infinite unless `M` is covered by `S³`. If two Seifert fibrations of a compact `M` are not
-  isomorphic, then `M` is covered by `S³`, `S² × ℝ` or `T³`, or is `S¹ × D²` or an `I`-bundle over
-  the torus or the Klein bottle (Scott); outside these cases every homeomorphism is homotopic to
-  a fibre-preserving one.
+  infinite unless `M` is covered by `S³`. Unless `M` is covered by `S³`, `S² × ℝ` or `T³`, or is
+  `S¹ × D²` or an `I`-bundle over the torus or the Klein bottle, every homeomorphism between
+  Seifert fibred spaces is homotopic to a fibre-preserving one (Scott), and isotopic to one when
+  the boundary is nonempty; for nonorientable `M` outside these cases the fibration is unique up to
+  isomorphism (Scott).
 - *Big centre.* If `M` is a compact orientable sufficiently large Seifert fibred space other than
   `S¹ × D²`, `T² × I`, the twisted `I`-bundle `K̃` over the Klein bottle, `T³`, the torus bundle
   `M(−2, 0; )` with monodromy `−I` and the Hantzsche–Wendt manifold, then for every Seifert
@@ -31,9 +32,6 @@ The headline theorems are these.
   Hantzsche–Wendt manifold, whose base is the projective plane with two cone points of order `2`,
   this fails; Calegari–Freedman–Walker's Theorem 4.17 omits it, and this roadmap proves the
   corrected statement.
-- *Six geometries.* A closed orientable Seifert fibred space carries exactly one of the geometries
-  `S³`, `S² × ℝ`, `E³`, `Nil`, `ℍ² × ℝ`, `SL₂~`, determined by the sign of `χ°` of its base and by
-  whether its Euler number vanishes.
 - *Mapping classes of bounded pieces.* For a Seifert piece `X` with nonempty incompressible
   boundary other than `T² × I`, a homeomorphism that covers the identity of the base and preserves
   the fibre orientations acts on the boundary tori by fibre twists `s ↦ s + n_C h` with
@@ -46,38 +44,39 @@ The headline theorems are these.
   respecting the markings, changes sign with the orientation, and changes by a fixed nonzero
   multiple of the slip integer under a fibre slip.
 - *The Seifert fibre space theorem.* A compact connected orientable irreducible 3-manifold with
-  infinite fundamental group containing an infinite cyclic normal subgroup is Seifert fibred.
+  infinite fundamental group containing an infinite cyclic normal subgroup is Seifert fibred when
+  it is Haken, in particular when its boundary is nonempty (Waldhausen); a closed one that is not
+  Haken is Seifert fibred if geometrization holds, whose proof lies outside this roadmap.
 - *Finite covers.* Every compact Seifert fibred space is finitely covered by a circle bundle with
   orientable fibre over an orientable surface, or by `S³`. A closed orientable Seifert fibred space
   with infinite fundamental group has a finite cover with positive first Betti number, so if it is
   irreducible it is virtually Haken. Fundamental groups of compact Seifert fibred spaces are
   residually finite and subgroup separable.
 
-The roadmap stands on four neighbours. GeometricTopology §8.4 supplies Tau Ceti's Seifert
-fibrations with their classification by invariants, the vertical and horizontal essential
-surfaces and the list of manifolds with several fibrations, and §8.6 the eight geometries. The
-GraphManifolds roadmap supplies Seifert pieces with boundary: boundary sections, the relative
-Euler number with its change of section, additivity and filling formulas, the presentation of
-`π₁`, and the horizontal-surface criterion. FuchsianOrbifolds supplies Fuchsian groups,
-Poincaré's polygon theorem and the area formula, used to put hyperbolic structures on orbifolds.
-GeometricTopologyPartII supplies Waldhausen's theorem that homotopic homeomorphisms of closed
-Haken manifolds are isotopic; TeichmullerGeometry supplies the Douady–Earle extension used to
-realize isomorphisms of orbifold groups; DiffeomorphismGroupsOfThreeManifolds supplies de Rham's
-uniqueness of spherical structures. In return this roadmap supplies the orbifold and mapping class
-facts that the positivity of the universal pairing (Calegari–Freedman–Walker) uses for Seifert
-fibred JSJ pieces, the finite covers with positive Betti number that the virtual Haken theorem
-uses in its Seifert case, and the residual finiteness of Seifert groups that Hempel's theorem
-uses.
+The roadmap stands on four neighbours. GeometricTopology §8.4 supplies Tau Ceti's Seifert fibrations
+with their classification by invariants, the vertical and horizontal essential surfaces and the list
+of manifolds with several fibrations, and §8.6 the eight geometries with their comparison with
+closed Seifert fibred spaces. The GraphManifolds roadmap supplies Seifert pieces with boundary:
+boundary sections, the relative Euler number with its change of section, additivity and filling
+formulas, the presentation of `π₁` with its fibre subgroup, and the horizontal-surface criterion.
+FuchsianOrbifolds supplies Fuchsian groups, Poincaré's polygon theorem and the area formula, used to
+put hyperbolic structures on orbifolds. GeometricTopologyPartII supplies Waldhausen's theorem that
+homotopic homeomorphisms of closed Haken manifolds are isotopic; TeichmullerGeometry supplies the
+Douady–Earle extension used to realize isomorphisms of orbifold groups, and Nielsen realization. In
+return this roadmap supplies the orbifold and mapping class facts that the positivity of the
+universal pairing (Calegari–Freedman–Walker) uses for Seifert fibred JSJ pieces, the finite covers
+with positive Betti number that the virtual Haken theorem uses in its Seifert case, and the residual
+finiteness of Seifert groups that Hempel's theorem uses.
 
-Layer 1 builds compact 2-orbifolds with cone points: Euler characteristic, coverings, the
-orbifold fundamental group, good and bad orbifolds, geometric structures and finite surface
-covers. Layer 2 attaches the base orbifold to a Seifert fibration and proves the fibre exact
-sequence and Scott's theorems on uniqueness of fibrations. Layer 3 treats horizontal surfaces,
+Layer 1 builds compact 2-orbifolds with cone points: Euler characteristic, coverings, the orbifold
+fundamental group, good and bad orbifolds, geometric structures and finite surface covers. Layer 2
+attaches the base orbifold to a Seifert fibration and proves the fibre exact sequence and Scott's
+theorems on homeomorphisms and uniqueness of fibrations. Layer 3 treats horizontal surfaces,
 sufficiently large Seifert spaces, `I`-bundles and the twisted `I`-bundle over the Klein bottle.
-Layer 4 treats transverse geometric structures and the six geometries. Layer 5 treats mapping
-class groups: the big centre theorem, the boundary action of bounded pieces, fibre slips and the
-gluing number. Layer 6 proves the Seifert fibre space theorem. Layer 7 treats finite covers and
-separability.
+Layer 4 treats transverse geometric structures and Seifert fibred homology spheres. Layer 5 treats
+mapping class groups: the big centre theorem, the boundary action of bounded pieces, fibre slips and
+the gluing number. Layer 6 proves the Seifert fibre space theorem, for closed non-Haken manifolds
+under the hypothesis of geometrization. Layer 7 treats finite covers and separability.
 
 ## Conventions
 
@@ -217,14 +216,14 @@ for `ε = −` the same with `∏ aⱼ²` in place of `∏[aⱼ, bⱼ]` (Scott [
 ### 1.4 The orbifold fundamental group and coverings
 
 Prove that connected orbifold covers of `Q`, up to isomorphism over `Q`, correspond to conjugacy
-classes of subgroups of finite index of `π₁ᵒʳᵇ(Q)`, the degree being the index; that over the `i`-th cone point the
-preimage corresponding to a double coset `H g ⟨cᵢ⟩` has local degree the index of
-`g⁻¹Hg ∩ ⟨cᵢ⟩` in `⟨cᵢ⟩` and order `mᵢ` divided by that local degree; and that the cover has no cone points exactly when `H` meets no conjugate of a nontrivial
-power `cᵢʲ`, `0 < j < mᵢ`. Route: the classification of covers of `|Q| ∖ C`
-(Tau Ceti's universal cover classification, Mathlib `IsCoveringMap`), completed over the cone
-points by the branched-cover filling of a finite cyclic cover of a punctured disc. Subgroups of
-infinite index give covers with infinite fibres, which are not orbifold covers in the sense of the
-Conventions and are not used.
+classes of subgroups of finite index of `π₁ᵒʳᵇ(Q)`, the degree being the index; that over the `i`-th
+cone point the preimage corresponding to a double coset `H g ⟨cᵢ⟩` has local degree the index of
+`g⁻¹Hg ∩ ⟨cᵢ⟩` in `⟨cᵢ⟩` and order `mᵢ` divided by that local degree; and that the cover has no cone
+points exactly when `H` meets no conjugate of a nontrivial power `cᵢʲ`, `0 < j < mᵢ`. Route (proved
+here from the cited sections): the classification of covers of `|Q| ∖ C` (Tau Ceti's universal cover
+classification, Mathlib `IsCoveringMap`), completed over the cone points by the branched-cover
+filling of a finite cyclic cover of a punctured disc. Subgroups of infinite index give covers with
+infinite fibres, which are not orbifold covers in the sense of the Conventions and are not used.
 
 **Checks.**
 - `π₁ᵒʳᵇ(S²(2, 3, 7))` is the `(2, 3, 7)` triangle group; its derived subgroup has index `1`, so it
@@ -234,7 +233,7 @@ Conventions and are not used.
   loop `c` is trivial.
 
 *Needs:* §§1.2–1.3; Mathlib `IsCoveringMap`; Tau Ceti `TauCeti.IsBranchedCover`; AlgebraicTopology
-1.3–1.4 (van Kampen, covering space classification).
+§5.8 (pointed covers and subgroups).
 
 ### 1.5 Good and bad orbifolds
 
@@ -354,8 +353,13 @@ covers, Euler characteristics and orbifold deficits.
 
 For a compact `M` with a Seifert fibration `r`, construct the base `Q = M / r` as a cone orbifold:
 GeometricTopology §8.4 gives that the quotient is a compact surface and that the exceptional fibres
-are isolated; the order of the image of a fibre is its multiplicity, the `q` of any Seifert chart
-`V(p, q)` around it, which is independent of the chart. Define `χ°(M, r) = χ°(Q)`. Prove that the
+are isolated; the order of the image of a fibre is its multiplicity, the `q` of a Seifert chart
+onto `V(p, q)` that carries the fibre onto the core `{0} × S¹`. Every fibre has such a chart (a
+fibre carried onto another fibre of `V(p, q)` is regular there and has a product chart onto
+`V(0, 1)` around it), and `q` does not depend on it, the nearby fibres winding `q` times around
+the fibre; a chart whose source merely contains the fibre does not determine it, as a regular
+fibre near the core of `V(1, 2)` shows. These facts are proved here from the definition of
+`TauCeti.IsSeifertChart`. Define `χ°(M, r) = χ°(Q)`. Prove that the
 signature of `Q` is read off Hatcher's symbol `M(±g, b; αᵢ/βᵢ)` (the cone orders are the
 denominators `βᵢ ≥ 2`) and Neumann's invariants (the multiplicities `αᵢ ≥ 2`, GraphManifolds
 Convention 8); that isomorphic fibrations have isomorphic bases; and that the base of `F × S¹` is
@@ -372,12 +376,17 @@ Convention 8); that isomorphic fibrations have isomorphic bases; and that the ba
 
 ### 2.2 The fibre exact sequence
 
-Prove Scott's Lemmas 3.1 and 3.2 [Sco83]: the universal cover of `M` is `S³`, `ℝ³` or `S² × ℝ`,
-fibred by circles or lines over `X`, where `Q = X/Γ` as in §1.6 for a good `Q` (for a bad `Q`,
-`M̃ = S³` with a fibration over a bad orbifold `S²(p)` or `S²(p, q)`); and there is an exact sequence
+Prove Scott's Lemmas 3.1 and 3.2 [Sco83]: for closed `M` the universal cover is `S³`, `ℝ³` or
+`S² × ℝ`, fibred by circles or lines over `X`, where `Q = X/Γ` as in §1.6 for a good `Q` (for a bad
+`Q`, `M̃ = S³` with a fibration over a bad orbifold `S²(p)` or `S²(p, q)`); for `∂M ≠ ∅` the
+universal cover is `ℝ × C`, fibred by the lines `ℝ × {c}`, where `Q = C/Γ` as in §1.6 (pull the
+fibration back to `C`, where it is a circle bundle over a contractible surface, hence a product;
+derived here); and there is an exact sequence
 `1 → K → π₁(M) → π₁ᵒʳᵇ(Q) → 1` with `K` the cyclic subgroup generated by a regular fibre, infinite
-unless `M` is covered by `S³`. Prove: `K` is central when `Q` is orientable and `M` is orientable;
-an orientation-reversing loop of `Q` inverts the fibre when `M` is orientable; a compact orientable
+unless `M` is covered by `S³`. For orientable `M`, GraphManifolds §2.7 states that `K` is normal
+and cyclic, central when `Q` is orientable, inverted by the cross-cap generators, and infinite
+unless `M` is closed with finite `π₁`; this section adds the identification of the quotient with
+`π₁ᵒʳᵇ(Q)` and the case of nonorientable `M`. Prove: a compact orientable
 irreducible Seifert fibred space with infinite `π₁` is aspherical (GeometricTopology §8.1); and
 when `χ°(Q) < 0`, or `Q` is `S²(3, 3, 3)`, `S²(2, 4, 4)` or `S²(2, 3, 6)`, `K` contains every normal
 cyclic subgroup of `π₁(M)`, because then `π₁ᵒʳᵇ(Q)` has no nontrivial normal cyclic subgroup (a
@@ -396,7 +405,8 @@ which is impossible as `g` maps to an element of infinite order.
 - For `Σ₂ × S¹`, `K` is the centre `ℤ`; for the unit tangent bundle of `Σ₂` (`e = 2` up to sign)
   `K` is again the centre, and `π₁` is a nonsplit central extension.
 
-*Needs:* §§1.4–1.6, §2.1; GeometricTopology §8.1, §8.4; GraphManifolds §2.7 (presentation);
+*Needs:* §§1.4–1.6, §2.1; GeometricTopology §8.1, §8.4; GraphManifolds §2.7 (presentation and
+fibre subgroup);
 Mathlib `IsCoveringMap`, `FundamentalGroup`; Tau Ceti `TauCeti.IsAspherical`.
 
 ### 2.3 Covers of Seifert fibred spaces
@@ -419,12 +429,15 @@ base degree and `m` for the fibre degree, the opposite of GraphManifolds §2.7's
 
 ### 2.4 The fundamental group determines the fibration
 
-Prove Scott's Theorem 3.8 [Sco83]: if a compact 3-manifold `M` has two non-isomorphic Seifert
-fibrations, then `M` is covered by `S³` or `S² × ℝ`, or is covered by `T³`, or is `S¹ × D²` or an
-`I`-bundle over the torus or the Klein bottle. Prove Scott's Theorem 3.9: if `f : M → N` is a
-homeomorphism of compact Seifert fibred spaces and `M` is in none of these cases, then `f` is
-homotopic to a fibre-preserving homeomorphism, and isotopic to one when `∂M ≠ ∅`. The closed
-spaces covered by `S³` are treated in §4.4.
+Prove Scott's Theorem 3.8 [Sco83] for nonorientable `M`: if a compact nonorientable 3-manifold `M`
+has two non-isomorphic Seifert fibrations, then `M` is covered by `S² × ℝ` or by `T³`, or is an
+`I`-bundle over the torus or the Klein bottle. For orientable `M` the uniqueness of fibrations is
+GeometricTopology §8.4's uniqueness bullet, whose exceptions, those of Hatcher's Theorem 2.3, are
+`S¹ × D²`, `K̃`, and spaces covered by `S³`, `S² × ℝ` or `T³`. Prove Scott's Theorem 3.9: if
+`f : M → N` is a homeomorphism of compact Seifert fibred spaces and `M` is not covered by `S³`,
+`S² × ℝ` or `T³` and is not `S¹ × D²` or an `I`-bundle over the torus or the Klein bottle, then `f`
+is homotopic to a fibre-preserving homeomorphism. Prove moreover, by the bounded route below, that
+`f` is isotopic to a fibre-preserving homeomorphism when `∂M ≠ ∅`.
 
 Route, `∂M ≠ ∅` (topological, giving isotopies). Then `M` is irreducible with incompressible
 boundary (GeometricTopology §8.4, the irreducibility bullet; the boundary tori are incompressible
@@ -458,15 +471,23 @@ likewise for `N`; hence `φ = f_*` carries `K_M` onto `K_N` and induces an isomo
 `φ̄ : π₁ᵒʳᵇ(Q_M) → π₁ᵒʳᵇ(Q_N)`.
 
 - *Dehn–Nielsen–Baer for closed cone orbifolds with `χ° ≤ 0` (proved here).* Every isomorphism
-  `φ̄ : π₁ᵒʳᵇ(Q) → π₁ᵒʳᵇ(Q')` is induced by an orbifold homeomorphism `Q → Q'`. Hyperbolic case:
-  with `Q = ℍ²/Γ`, `Q' = ℍ²/Γ'` (§1.6), orbit maps give a `φ̄`-equivariant quasi-isometry of `ℍ²`
-  (the actions are proper and cocompact), whose boundary extension is a `φ̄`-equivariant
-  homeomorphism of `S¹`, and the Douady–Earle extension, natural under conformal and anticonformal
-  automorphisms of the disc, is a `φ̄`-equivariant homeomorphism of `ℍ²` that descends to `Q → Q'`
-  (TeichmullerGeometry §5.2, whose argument uses only that the two actions are proper and
-  cocompact, not that they are free); equivariance carries point stabilizers to point stabilizers,
-  so cone points go to cone points of the same order. Euclidean case: the translation subgroups are
-  the unique maximal abelian normal subgroups of finite index, so `φ̄` maps one lattice to the other
+  `φ̄ : π₁ᵒʳᵇ(Q) → π₁ᵒʳᵇ(Q')` is induced by an orbifold homeomorphism `Q → Q'`. Hyperbolic case,
+  with `Q = ℍ²/Γ`, `Q' = ℍ²/Γ'` (§1.6), where `Γ` and `Γ'` may have torsion and, for nonorientable
+  `Q`, orientation-reversing elements:
+  - *Equivariant boundary extension (proved here).* For an isomorphism `φ̄ : Γ → Γ'` of groups
+    acting properly and cocompactly by isometries on `ℍ²`, the orbit maps, through the Cayley
+    graphs of `Γ` and `Γ'`, give a `φ̄`-equivariant quasi-isometry of `ℍ²`, whose extension to the
+    circle at infinity is a `φ̄`-equivariant homeomorphism `S¹ → S¹`. Route: TeichmullerGeometry
+    §5.2's argument for cocompact surface groups, which uses of the two actions only that they are
+    proper and cocompact, carried out here for groups with torsion and orientation-reversing
+    elements.
+  - *Descent.* The Douady–Earle extension of that circle homeomorphism, natural under conformal
+    and anticonformal automorphisms of the disc (TeichmullerGeometry §5.2), is a `φ̄`-equivariant
+    homeomorphism of `ℍ²` that descends to `Q → Q'`; equivariance carries point stabilizers to
+    point stabilizers, so cone points go to cone points of the same order.
+
+  Euclidean case: the translation subgroups are the unique maximal abelian normal subgroups of
+  finite index, so `φ̄` maps one lattice to the other
   by some `A ∈ GL₂(ℝ)`; the two homomorphisms `γ ↦ φ̄(γ)` and `γ ↦ A γ A⁻¹` have the same linear
   parts, and they differ by a cocycle of the finite point group with values in `ℝ²`, a coboundary
   because `H¹` of a finite group with real coefficients vanishes; so `φ̄` is conjugation by an
@@ -493,10 +514,6 @@ likewise for `N`; hence `φ = f_*` carries `K_M` onto `K_N` and induces an isomo
   covered by `S² × ℝ`) and aspherical (§2.2), so `f` and `g'` are homotopic. For Theorem 3.8 apply
   this to the identity of `M` with two fibrations.
 
-This gives the uniqueness of Seifert fibrations for the closed spaces over `S²` with three cone
-points and infinite `π₁`, which Hatcher's Theorem 2.3 asserts and does not prove ("see [Orlik]",
-p. 40), and which GeometricTopology §8.4's uniqueness bullet asserts for them.
-
 **Checks.**
 - `T³` has fibrations in every primitive direction of `ℤ³`, all isomorphic but pairwise non-isotopic,
   and `GL₃(ℤ)` permutes them (GeometricTopologyPartII §8.3).
@@ -506,7 +523,8 @@ p. 40), and which GeometricTopology §8.4's uniqueness bullet asserts for them.
   §2.2 its fibre subgroup is its centre, and its fibration is unique.
 
 *Needs:* §§1.6–1.7, 2.2, 2.3, 3.1; GeometricTopology §1.7.2, §8.1, §8.4 (the irreducibility,
-essential-surface and classification bullets); GraphManifolds §2.7; TeichmullerGeometry §5.2;
+essential-surface, classification and uniqueness bullets); GraphManifolds §2.7; TeichmullerGeometry
+§5.2;
 Tau Ceti `TauCeti.IsAspherical`; Mathlib `MonoidHom`, `ContinuousMap.Homotopic`.
 
 ### Examples
@@ -529,24 +547,25 @@ degree `n` (§1.2; Hatcher [Hat], p. 39, the formula `χ(B) − χ(S)/n = Σ(1 �
 two-sided horizontal surface in an irreducible `M` is essential (Hatcher, Proposition 1.14); a
 two-sided vertical torus or annulus is essential except in Hatcher's cases (a) and (b) of
 Proposition 1.14. Prove Calegari–Freedman–Walker's Lemma 4.12 (Hatcher, Proposition 2.2): if
-`∂M ≠ ∅` horizontal surfaces exist, and if `∂M = ∅` they exist exactly when `e(M) = 0`. Route for
-the bounded case (Hatcher, proof of Proposition 2.2(a)): view `M` as a circle bundle `M₀` over the
-base minus discs around the cone points, with fibred solid tori `Mᵢ` attached along vertical
-annuli. For every `n ≥ 1`, `M₀` contains a horizontal surface `S₀` meeting each fibre in `n` points:
-`M₀` is a quotient of `S¹ × D²` by identifications of vertical annuli in `S¹ × ∂D²`, each the
-identity or a fixed reflection of the `S¹` factor, and `n` meridian discs `{xⱼ} × D²` over a set of
-`n` points of `S¹` invariant under the reflection descend to `S₀`. Take `n` a common multiple of the
-multiplicities `qᵢ`, let `Sᵢ ⊂ Mᵢ` be `n/qᵢ` meridian discs, meeting each regular fibre `n` times,
-isotope `Sᵢ` through horizontal surfaces so that its `n` arcs on `M₀ ∩ Mᵢ` match those of `S₀`, and
-take the union. For the closed case, GraphManifolds §2.8 (horizontal surfaces exist exactly when
-`e = 0`).
+`∂M ≠ ∅` horizontal surfaces exist, and if `∂M = ∅` and `M` is orientable they exist exactly when
+`e(M) = 0`. Route for `∂M ≠ ∅`: let `n` be divisible by every multiplicity. Removing fibred
+neighbourhoods of the exceptional fibres leaves a circle bundle over a surface with nonempty
+boundary, which has a section `s` (GraphManifolds §2.3; for nonorientable `M` the same argument
+over a spine of the base). In fibre coordinates that put `s` at angle `0` and change at most by
+reversing the circle, the points at angles `2πk/n`, `k = 0, …, n − 1`, form a horizontal surface
+meeting every fibre `n` times: reversing the circle preserves this set of angles. In the fibred
+solid torus around a fibre of multiplicity `qᵢ`, `n/qᵢ` disjoint meridian discs also meet every
+regular fibre `n` times; an isotopy through
+horizontal surfaces matches them with the first surface on the vertical annulus where the two
+pieces meet (Hatcher, Proposition 2.2(a), proves the statement in this way). For the closed case,
+GraphManifolds §2.8 (horizontal surfaces exist exactly when `e = 0`).
 
 **Checks.**
 - `S²(2, 3, 6)` with `e = 0` (Hatcher's `M₅`): a horizontal surface has `χ = n · 0 = 0`, a torus.
 - In `V(p, q)` a meridian disc is horizontal and meets each regular fibre `q` times:
   `1 = q · χ°(D²(q)) = q · (1/q)`.
 
-*Needs:* §§1.2, 2.1; GraphManifolds §2.8; GeometricTopology §8.4 (the base and
+*Needs:* §§1.2, 2.1; GraphManifolds §§2.3, 2.8; GeometricTopology §8.4 (the base and
 essential-surface bullets).
 
 ### 3.2 Sufficiently large Seifert fibred spaces
@@ -566,7 +585,7 @@ space with infinite `H₁` is sufficiently large.
 - The Poincaré homology sphere `S²(2, 3, 5)` with `e ≠ 0` is not sufficiently large (finite `π₁`).
 - Hatcher's `M₅ = M(0, 0; 1/2, −1/3, −1/6)` is over `S²(2, 3, 6)` with `e = 0`, sufficiently large through a horizontal
   torus although its base has only three cone points.
-- The Brieskorn sphere `Σ(2, 3, 7)` (§4.3) has infinite `π₁`, base `S²(2, 3, 7)` and `e ≠ 0`; it is
+- The Brieskorn sphere `Σ(2, 3, 7)` (§4.2) has infinite `π₁`, base `S²(2, 3, 7)` and `e ≠ 0`; it is
   not sufficiently large.
 
 *Needs:* §3.1; GeometricTopology §8.3, §8.4 (the essential-surface bullet); Tau Ceti
@@ -628,7 +647,7 @@ GeometricTopology §1.7.2 (`Mod(T²) ≅ GL₂(ℤ)`).
 
 ### Dependencies
 
-Layers 1–2; GeometricTopology §§1.7, 1.7.2, 8.1, 8.3, 8.4; GraphManifolds §§1.1, 1.3, 2.8.
+Layers 1–2; GeometricTopology §§1.7, 1.7.2, 8.1, 8.3, 8.4; GraphManifolds §§1.1, 1.3, 2.3, 2.8.
 
 ## Layer 4: geometric structures
 
@@ -646,89 +665,15 @@ structure on `S` of area `n` times that of `Q` (§3.1, Gauss–Bonnet §1.6).
 
 *Needs:* §§1.6, 2.1, 3.1.
 
-### 4.2 The six geometries of closed Seifert fibred spaces
-
-Prove Scott's Theorem 5.3(ii) with his Table 4.1 [Sco83], for closed orientable `M` with a Seifert
-fibration over `Q`: `M` has a geometric structure (`TauCeti.HasGeometricStructure`) modelled on
-
-| | `χ°(Q) > 0` | `χ°(Q) = 0` | `χ°(Q) < 0` |
-|---|---|---|---|
-| `e(M) = 0` | `S² × ℝ` | `E³` | `ℍ² × ℝ` |
-| `e(M) ≠ 0` | `S³` | `Nil` | `SL₂~` |
-
-and on no other of the eight geometries. Conversely (Scott, Theorem 5.3(i)), a closed manifold
-with a geometric structure modelled on one of these six geometries is Seifert fibred.
-
-Route for existence: the bad bases have `e ≠ 0` and lens-space total spaces (Check below), which are
-spherical (Tau Ceti `TauCeti.LensSpace.hasGeometricStructure_spherical`). For good `Q = X/Γ`
-(§1.6), `π₁(M)` is an extension of `Γ` by the fibre subgroup `K` (§2.2), infinite cyclic except in
-the spherical case, where `K` is finite cyclic. Scott constructs, geometry by geometry, a discrete
-cocompact free action on the model space, fibred over `X`, realizing this extension: in his §4 for
-`S³`, `S² × ℝ`, `E³` and `Nil`, and in the proof of Theorem 5.3(ii) in his §5 for `ℍ² × ℝ` and `SL₂~`;
-`e(M) = 0` exactly when a finite cover is a product (GraphManifolds §2.8 and §2.3 here). Route for the
-converse: each of the six model spaces carries a fibration by circles or lines preserved by the
-identity component of its isometry group, and Scott's §4 shows that a cocompact discrete group of
-isometries acting freely preserves one such fibration (for `E³` and `S³` after choosing it, using
-the finiteness of the point group, respectively the quaternionic description of finite subgroups of
-`SO(4)`), whose image is a Seifert fibration.
-
-Route for uniqueness, proved here directly after Scott's proof of his Theorem 5.2 and without
-GeometricTopology §8.6's "at most one geometry": a closed `M` modelled on each geometry has `π₁`
-with the following property, and the properties are pairwise exclusive.
-
-| geometry | property of `π₁(M)` |
-|---|---|
-| `S³` | finite |
-| `S² × ℝ` | infinite and virtually cyclic |
-| `E³` | virtually `ℤ³` |
-| `Nil` | virtually nilpotent, not virtually abelian |
-| `Sol` | virtually polycyclic, not virtually nilpotent |
-| `ℍ² × ℝ` | a finite-index subgroup is `ℤ × π₁(F)` with `χ(F) < 0` |
-| `SL₂~` | a finite-index subgroup is a central extension of `π₁(F)` by `ℤ`, `χ(F) < 0`, and no finite-index subgroup is such a product |
-| `ℍ³` | infinite, and no finite-index subgroup has an infinite cyclic normal subgroup |
-
-The first five are distinguished by finiteness, growth and nilpotence; `ℍ² × ℝ` and `SL₂~` by the
-Euler number, which is nonzero in every finite cover of an `SL₂~` manifold (§2.3) while a product
-cover has `e = 0`, and since in both the `ℤ` is the fibre subgroup, the unique maximal normal infinite
-cyclic subgroup (§2.2); `ℍ³` by the following lemma, proved here, applied to finite covers.
-
-- *Centralizers in closed hyperbolic manifold groups.* For a closed hyperbolic `M`, the centralizer
-  of every nontrivial `g ∈ π₁(M)` is infinite cyclic. Route: the deck group acts freely, properly
-  and cocompactly on `ℍ³`, so `g` is neither elliptic nor parabolic and has an axis with positive
-  translation length (GeometricTopology §7.1, the classification of isometries); an element
-  commuting with `g` fixes the two endpoints of the axis and does not exchange them (it would
-  conjugate `g` to `g⁻¹`), so it lies in the stabilizer `ℝ × O(2)` of the oriented axis; a discrete
-  subgroup of it acting freely on `ℍ³` maps injectively to the `ℝ` factor (an element with trivial
-  `ℝ` part fixes the axis pointwise) with discrete image (the `O(2)` factor is compact), hence is
-  infinite cyclic. Consequently `π₁(M)` contains no `ℤ²` and no infinite cyclic normal subgroup: a
-  normal `⟨h⟩` would be centralized by a subgroup of index at most `2`, which would then be cyclic,
-  and the fundamental group of a closed aspherical 3-manifold is not virtually cyclic (a finite
-  cover would be a closed aspherical 3-manifold with `H₃ = 0`).
-
-This proves the comparison GeometricTopology §8.6 states for Seifert fibred spaces.
-
-**Checks.**
-- Over a bad base `e ≠ 0`: over `S²(p, q)`, `e = −(b + β₁/p + β₂/q)` with `βᵢ` prime to the orders,
-  and `β₁/p + β₂/q ∈ ℤ` forces `p | q` and `q | p`, so `p = q`.
-- `T³`: `χ° = 0`, `e = 0`, Euclidean. The Heisenberg nilmanifold, the circle bundle over `T²` of
-  Euler number `1`: `Nil`. `Σ₂ × S¹`: `ℍ² × ℝ`. The unit tangent bundle of `Σ₂`: `SL₂~`.
-  `S² × S¹`: `S² × ℝ`. These agree with GeometricTopology §8.6's Checks.
-- The Brieskorn sphere `Σ(2, 3, 7)`: `χ° = −1/42`, `e ≠ 0` (it is a homology sphere, §4.3), so
-  `SL₂~`.
-
-*Needs:* §§1.5–1.6, 2.2–2.3, 4.1; GraphManifolds §§2.4, 2.7–2.8; GeometricTopology §7.1, §8.1,
-§8.6 (the list of the eight model geometries only); Tau Ceti `TauCeti.ModelGeometry`,
-`TauCeti.HasGeometricStructure`, `TauCeti.hasGeometricStructure_quotient`,
-`TauCeti.LensSpace.hasGeometricStructure_spherical`.
-
-### 4.3 Seifert fibred homology spheres
+### 4.2 Seifert fibred homology spheres
 
 For pairwise coprime integers `a₁, …, aₙ ≥ 2`, `n ≥ 3`, define `Σ(a₁, …, aₙ)` as the Seifert fibred
 space over `S²(a₁, …, aₙ)` with `e = −1/(a₁ ⋯ aₙ)`, oriented as in GraphManifolds Convention 6.
 Prove: it exists and is unique up to orientation-preserving fibre-preserving homeomorphism; it is
 an integral homology sphere, and every Seifert fibred integral homology sphere is `S³` or one of
 these up to orientation, by `|H₁(M; ℤ)| = |e(M)| ∏ αᵢ` (GraphManifolds §2.7); its geometry is `S³`
-for `(2, 3, 5)` only and `SL₂~` otherwise (§4.2). The identification with the link of
+for `(2, 3, 5)` only and `SL₂~` otherwise, by GeometricTopology §8.6's comparison, `χ°` being
+positive only for `(2, 3, 5)` and `e` never zero. The identification with the link of
 `x₁^{a₁} + ⋯ + xₙ^{aₙ}` (Brieskorn) is not part of this roadmap.
 
 **Checks.**
@@ -736,55 +681,17 @@ for `(2, 3, 5)` only and `SL₂~` otherwise (§4.2). The identification with the
   `120` (GraphManifolds §2.6's Check computes its invariants).
 - `|H₁| = (1/(2 · 3 · 7)) · 2 · 3 · 7 = 1` for `Σ(2, 3, 7)`.
 
-*Needs:* §§2.1, 4.2; GraphManifolds §§2.6–2.7.
-
-### 4.4 Seifert fibrations of spherical manifolds
-
-Prove: a closed orientable 3-manifold `M` with finite `π₁` and a Seifert fibration over `S²` with
-three cone points has, up to isomorphism, no other Seifert fibration, except the members of
-Hatcher's family `M(0, 0; 1/2, −1/2, α/β) = M(−1, 0; β/α)` (Hatcher [Hat], Theorem 2.3), which have
-exactly one other, over `P²` with at most one cone point. With §2.4 this completes the uniqueness of
-Seifert fibrations of closed spaces over `S²` with three cone points that Hatcher states without
-proof. Route.
-
-- *Orbit fibrations.* By §4.2 (Scott's §4 construction), for each Seifert fibration `r` of `M`
-  there is a spherical structure `M ≅ S³/G`, `G ⊂ SO(4)` finite and acting freely, in which the
-  fibres of `r` are the images of the orbits of a circle subgroup `S ⊂ SO(4)` normalized by `G`;
-  `S` is centralized by `G` exactly when the base is orientable.
-- *One spherical structure.* Any two spherical structures on `M` are isometric (de Rham's theorem,
-  DiffeomorphismGroupsOfThreeManifolds §2.2, the case `κ > 0`), so every Seifert fibration of `M`
-  is isomorphic to an orbit fibration of one fixed `S³/G`, and orbit fibrations for circles
-  conjugate under the normalizer of `G` in `O(4)` are isomorphic.
-- *The circles.* Write `SO(4) = (S³ × S³)/{±1}`, acting by `x ↦ l x r⁻¹` on unit quaternions. A base
-  with three cone points has nonabelian `π₁ᵒʳᵇ`, so `G` is not cyclic, and its projection to one
-  factor, say the left, is a binary dihedral, tetrahedral, octahedral or icosahedral group `P*`,
-  whose centralizer in `S³` is `{±1}`. A circle centralized by `G` therefore lies in the right
-  factor and is normalized by the projection of `G` to it, which is cyclic, so it is the unique
-  maximal torus containing that projection, or any circle when the projection is `{±1}`, all these
-  being conjugate by elements of the right factor centralizing `G`. A circle normalized but not
-  centralized by `G` exists only when `G` has an index-two subgroup centralizing it whose quotient
-  acts by inversion, which forces `P*` to be binary dihedral and `M` into Hatcher's family, the
-  quotient being the fibration over `P²`.
-
-**Checks.**
-- The Poincaré homology sphere `Σ(2, 3, 5) = S³/I*`, `I*` acting on the left: the right factor
-  centralizes `G`, every circle in it gives the fibration over `S²(2, 3, 5)`, and these are all
-  conjugate, so the fibration is unique.
-- Hatcher's family with `α = 1`, `β = 2`: `M(0, 0; 1/2, −1/2, 1/2) = M(−1, 0; 2/1)` has fibrations
-  over `S²(2, 2, 2)` and over `P²` without cone points (the fraction `2/1` records a regular fibre).
-
-*Needs:* §4.2; DiffeomorphismGroupsOfThreeManifolds §2.2 (de Rham's theorem); GeometricTopology §8.4
-(the classification bullet).
+*Needs:* §2.1; GraphManifolds §§2.6–2.7; GeometricTopology §8.6 (the comparison of closed
+Seifert fibred spaces with the six geometries).
 
 ### Examples
 
-The table of §4.2 on `T³`, the Heisenberg manifold, `Σ₂ × S¹`, `T¹Σ₂`, `S² × S¹`, lens spaces and
-the Brieskorn spheres.
+Transverse hyperbolic structures on `Σ₂ × S¹` and on the unit tangent bundle `T¹Σ₂`; the
+Brieskorn spheres `Σ(2, 3, 5)` and `Σ(2, 3, 7)`.
 
 ### Dependencies
 
-Layers 1–3; GraphManifolds §§2.4, 2.6–2.8; GeometricTopology §§7.1, 8.1, 8.4, 8.6;
-DiffeomorphismGroupsOfThreeManifolds §2.2.
+Layers 1–3; GraphManifolds §§2.6–2.7; GeometricTopology §8.6.
 
 ## Layer 5: mapping class groups
 
@@ -794,11 +701,22 @@ For a compact Seifert fibred `M` over `Q`, prove: a fibre-preserving homeomorphi
 orbifold homeomorphism of `Q` and a sign recording whether it preserves the fibre orientation
 (when the fibres are coherently orientable); for `M` oriented, an orientation-preserving
 fibre-preserving homeomorphism either preserves the orientations of base and fibre or reverses
-both (when both are orientable). The kernel of the map from fibre-preserving mapping classes to
-orbifold mapping classes of `Q` is generated by *vertical twists*: twists along vertical tori over
-two-sided curves of `Q` and along vertical annuli over properly embedded arcs of `Q`, the latter
-being the arcs of Dehn twists (ADTs) of Calegari–Freedman–Walker §6.3, which twist positively at
-one end of the annulus and negatively at the other.
+both (when both are orientable). A class in the kernel of the map from fibre-preserving mapping
+classes to orbifold mapping classes of `Q` is represented by a homeomorphism covering the identity
+of `Q`, which carries every fibre to itself with one and the same degree `±1`; this sign is defined
+whether or not the fibres are coherently orientable, and it is a homomorphism on the kernel.
+Prove that its kernel, the classes preserving the orientation of every fibre, is generated by
+*vertical twists*: twists along vertical tori over two-sided curves of `Q` and along vertical
+annuli over properly embedded arcs of `Q`, the latter being the arcs of Dehn twists (ADTs) of
+Calegari–Freedman–Walker §6.3, which twist positively at one end of the annulus and negatively at
+the other. The whole kernel is generated by the vertical twists and any one class of degree `−1`,
+when there is one.
+
+**Checks.**
+- For `M = S¹ × Σ₂` the reflection `(θ, x) ↦ (θ̄, x)` covers the identity of `Σ₂` and sends the
+  fibre class `h` to `−h` in `H₁(M; ℤ)`, while every vertical twist acts on `H₁(M; ℤ)` by
+  `x ↦ x + (x · c) h` and fixes `h`: it lies in the kernel but not in the subgroup generated by
+  vertical twists, so the sign cannot be dropped.
 
 *Needs:* §2.1; GraphManifolds §§2.1, 2.4; GeometricTopology §1.7.2.
 
@@ -821,7 +739,7 @@ three Euclidean bases §2.4 applies because the fibre subgroup is the centre of 
 torus bundle with monodromy of order `n = 3`, `4` or `6`, SurfaceBundlesAndMappingClassGroupsOfSpheres
 §4.4, and the centre of `ℤ² ⋊_A ℤ` is generated by the `n`-th power of the stable letter, the fibre
 class), hence characteristic. Waldhausen's theorem for closed Haken manifolds
-(GeometricTopologyPartII §8.3, open pull request #3784) upgrades homotopy to isotopy, `M` being
+(GeometricTopologyPartII §8.3) upgrades homotopy to isotopy, `M` being
 Haken (§3.2). The orientation clause is §5.1.
 
 **Checks.**
@@ -889,8 +807,9 @@ covering the identity of `Q` lifts to one of `X̂` covering the identity of its 
   and `P̃ = S₃ × {±1}`.
 - A single twist `τ_{T₁}` alone, `(1, 0, 0)`, is not in the image: it would change
   `e(X; σ)` by `1`.
-- For `K̃` over `D²(2, 2)`, `q = 1`: the twist group is trivial, and the image consists of the
-  classes preserving the fibre slope up to sign.
+- For `K̃` over `D²(2, 2)`, `q = 1`: the twist group is trivial and `P̃ = S₁ × {±1}`, so the image
+  is `{±1}`, of order `2`, not the infinite group of classes of the boundary torus that preserve the
+  fibre slope up to sign.
 
 *Needs:* §§2.3, 2.4, 5.1–5.2; GeometricTopology §8.4 (the essential-surface bullet); GraphManifolds
 §§1.1, 2.4, 2.6.
@@ -914,9 +833,9 @@ glued to each other the slips on the two sides are independent). Prove:
   homeomorphism, a homeomorphism `P_n → P_{n'}` between two fibre-slip regluings that preserves
   every piece and covers the identity of every base `Qᵢ`, exists exactly when `tᵢ(n) = tᵢ(n')` for
   every `i`, where `tᵢ(n) = Σ_{C ⊂ ∂Xᵢ} n_C`; so it is determined by one integer for each `Xᵢ`.
-- *JSJ decompositions.* The hypotheses hold for the JSJ decomposition of a closed orientable
-  irreducible `P` (GeometricTopology §8.5) whose Seifert pieces are not `T² × I`: the non-Seifert
-  pieces are hyperbolic by geometrization (`TauCeti.GeometrizationConjecture`), and if two Seifert
+- *JSJ decompositions.* Assuming `TauCeti.GeometrizationConjecture`, the hypotheses hold for the
+  JSJ decomposition of a closed orientable irreducible `P` (GeometricTopology §8.5) whose Seifert
+  pieces are not `T² × I`: geometrization makes the non-Seifert pieces hyperbolic, and if two Seifert
   pieces met with matching fibres, or a piece met itself so, the union would be Seifert fibred and
   the torus redundant, contradicting minimality; for a `K̃` piece this applies to both of its
   fibrations, so the neighbouring fibre differs from both boundary fibre slopes of `K̃`.
@@ -1014,38 +933,83 @@ GeometricTopologyPartII §8.3; SurfaceBundlesAndMappingClassGroupsOfSpheres §4.
 ### 6.1 The Haken case
 
 Prove Waldhausen's theorem [Wal67b]: a compact connected orientable irreducible 3-manifold `M`
-that is Haken (GeometricTopology §8.3), with `π₁(M)` containing an infinite cyclic normal subgroup,
-is Seifert fibred. Route (Waldhausen; Jaco [Jac], Chapter VI): pass to the subgroup of index at most
-two centralizing the normal `ℤ`; along a Haken hierarchy, an incompressible surface is isotoped to
-be invariant (vertical) with respect to the normal subgroup by the annulus and torus theorems for
-Haken manifolds, and the Seifert fibration is built piece by piece, the pieces being fibred solid
-tori and the gluings fibred annuli and tori; the case of `T²`-bundles and `I`-bundles is checked
-directly.
+that is Haken (GeometricTopology §8.3), with `π₁(M)` containing an infinite cyclic normal subgroup
+`⟨z⟩`, is Seifert fibred (Jaco [Jac], Chapter VI). The route below is proved here, from the cited
+sections.
+
+- *Reduction to closed `M`.* If `∂M` is compressible, `M` is a solid torus: otherwise a
+  compressing disc (GeometricTopology §8.1) splits `π₁(M)` as a free product of two nontrivial
+  torsion-free groups, and such a free product has no infinite cyclic normal subgroup (on its
+  Bass–Serre tree, FreeGroupsAndLimitGroups §§4.7, 4.9, `z` would fix the whole tree, whose edge
+  groups are trivial, or translate along an invariant line, which needs factors of order `2`). If
+  `∂M` is incompressible, `M` is aspherical (GeometricTopology §8.1) and collapses onto a
+  `2`-complex (GeometricTopology §11.2), so `π₁(M)` has cohomological dimension at most `2`. For a
+  boundary component `S`, a subgroup `L` of index at most two in `π₁(S)` centralizes `z`; as
+  `⟨z⟩ × L` would have cohomological dimension `3`, some `zᵏ ≠ 1` lies in `L` and is central
+  there, so `S` is a torus. Take `k` common to all boundary tori. The double `DM` along `∂M` is
+  closed, irreducible (innermost discs, GeometricTopology §8.1) and Haken, and `⟨zᵏ⟩`, which lies
+  in every boundary torus subgroup, is normal in `π₁(DM)` (GraphsOfSpaces §6.2). Once `DM` is
+  Seifert fibred, the incompressible tori `∂M` are vertical or horizontal in it (GeometricTopology
+  §8.4, the essential-surface bullet); cutting along vertical tori leaves Seifert fibred pieces,
+  and a horizontal torus cuts `DM` into `I`-bundles over the torus or the Klein bottle
+  (GraphManifolds §2.8), which are Seifert fibred (§3.3).
+- *A surface relative to `⟨z⟩`.* Let `M` be closed and `F ⊂ M` a closed two-sided incompressible
+  surface of positive genus. `π₁(M)` acts on the Bass–Serre tree dual to `F` (GraphsOfSpaces §6.2;
+  FreeGroupsAndLimitGroups §§4.7, 4.9), and the fixed subtree or the axis of `z` is invariant,
+  `⟨z⟩` being normal. If `z` fixes a vertex, it fixes the whole tree, so a power `zᵏ ≠ 1` lies in a
+  conjugate of `π₁(F)` and generates a normal subgroup there, and `F` is a torus (§2.2: the
+  orbifold group of a compact orbifold with `χ° < 0` has no nontrivial normal cyclic subgroup).
+  Otherwise the tree is the axis of `z`, `π₁(F)` is normal in `π₁(M)` with quotient `ℤ` or
+  `ℤ/2 ∗ ℤ/2`, and `z`, a translation of the axis, centralizes `π₁(F)`. So the monodromy of the
+  bundle, or the two involutions of the semi-bundle, generate a finite subgroup of
+  `Out(π₁(F)) ≅ Mod±(F)` (TeichmullerGeometry §5.4), Nielsen realization (TeichmullerGeometry
+  §8.2) realizes it by periodic diffeomorphisms of `F`, the corresponding mapping torus or
+  semi-bundle has the same fundamental group and is Seifert fibred by the orbits, and Waldhausen's
+  theorem (GeometricTopology §8.3) makes `M` homeomorphic to it.
+- *Assembly along the JSJ tori.* For closed `M`, let `π₁(M)` act on the tree dual to its JSJ tori
+  (GeometricTopology §8.5). If `z` translates along an axis, the tree is that line, there is one
+  JSJ torus, and the previous item applies to it. Otherwise `z` fixes the tree and lies in every
+  boundary torus subgroup of every piece. An atoroidal piece `P` is then Seifert fibred: an
+  essential surface `S ⊂ P` with nonempty boundary (GeometricTopology §8.3.1) doubles to a closed
+  incompressible surface in the double `DP`, where `⟨z⟩` is normal as in the first item, and the
+  previous item either makes the double of `S` a torus, so that `S` is an essential annulus and `P`
+  is Seifert fibred by Hatcher's Lemma 1.18 [Hat] (a compact orientable irreducible atoroidal
+  manifold containing an essential annulus that meets only torus boundary components is Seifert
+  fibred; proved here as there), or makes `DP` Seifert fibred, and then `P` as in the first item.
+  In every Seifert piece the fibre subgroup contains a power of `z` (§2.2; for `T² × I` and `K̃`
+  choose the fibration with that fibre), so the fibrations of adjacent pieces agree along the JSJ
+  tori and their union is Seifert fibred; by the minimality of the JSJ family there are no JSJ
+  tori. Then `M` is Seifert fibred or atoroidal, and a closed atoroidal Haken `M` contains a closed
+  incompressible surface of genus at least two (GeometricTopology §8.3), to which the previous item
+  applies, `z` fixing no vertex.
 
 **Checks.**
 - The figure-eight knot exterior is Haken with `π₁` having trivial centre and no normal `ℤ`
   (it is hyperbolic, GeometricTopology §7.3): no contradiction.
 - `T² × I` has normal `ℤ²` and many fibrations; the theorem asserts existence only.
 
-*Needs:* §§2.2, 3.2–3.3; GeometricTopology §§8.1, 8.3, §8.4 (the classification and
-essential-surface bullets); GraphManifolds §1.3.
+*Needs:* §§2.2, 3.3; GeometricTopology §§8.1, 8.3, 8.3.1, §8.4 (the essential-surface bullet),
+§§8.5, 11.2; GraphManifolds §2.8; GraphsOfSpaces §6.2; FreeGroupsAndLimitGroups §§4.7, 4.9;
+TeichmullerGeometry §§5.4, 8.2.
 
 ### 6.2 The general case
 
 Prove: a compact connected orientable irreducible 3-manifold `M` with infinite `π₁(M)` containing
-an infinite cyclic normal subgroup is Seifert fibred. Route: if `∂M ≠ ∅`, `M` is not a ball (its
+an infinite cyclic normal subgroup is Seifert fibred when `∂M ≠ ∅` or `M` is Haken, and, under the
+hypothesis `TauCeti.GeometrizationConjecture`, when `M` is closed. Route (proved here, from the
+cited sections): if `∂M ≠ ∅`, `M` is not a ball (its
 `π₁` is infinite), so `∂M` has no sphere component (irreducibility) and has a component of positive
 genus; by Poincaré–Lefschetz duality the image of `H₁(∂M; ℚ) → H₁(M; ℚ)` has half the dimension of
 `H₁(∂M; ℚ)` (AlgebraicTopology §6.4), so `H₁(M)` is infinite and `M` is Haken (GeometricTopology
 §8.3): §6.1. If `M` is closed and Haken, §6.1. If `M` is closed and not Haken, give it a smooth
 structure (GeometricTopology §11.2: topological 3-manifolds are smoothable, uniquely up to
-isotopy) and apply `TauCeti.GeometrizationConjecture` (GeometricTopology §8.6, proved by the
-GeometrizationViaRicciFlow roadmap): its geometric torus decomposition has no tori, since an
+isotopy) and apply the hypothesis `TauCeti.GeometrizationConjecture`, which GeometricTopology §8.6
+states and this roadmap does not prove: the geometric torus decomposition has no tori, since an
 incompressible torus would make `M` Haken, so `M` is Seifert fibred or hyperbolic of finite volume,
-hence closed hyperbolic. A closed hyperbolic `M` has no infinite cyclic normal subgroup (§4.2, the
-lemma on centralizers). Historically the non-Haken case is Scott, Mess, Tukia, Gabai and
-Casson–Jungreis, through the convergence group theorem; the route above uses geometrization
-instead.
+hence closed hyperbolic. A closed hyperbolic `M` has no infinite cyclic normal subgroup
+(GeometricTopology §8.6, the bullet on fundamental groups). Historically the non-Haken case is
+Scott, Mess, Tukia, Gabai and Casson–Jungreis, through the convergence group theorem; this
+roadmap takes geometrization as a hypothesis instead.
 
 **Checks.**
 - The Weeks manifold is closed, irreducible, not Haken and hyperbolic; its `π₁` has no infinite
@@ -1053,14 +1017,15 @@ instead.
 - Irreducibility is not necessary for the conclusion: `ℝP³ # ℝP³` has `π₁ = ℤ/2 ∗ ℤ/2` with an
   infinite cyclic normal subgroup of index two, and it is Seifert fibred (GeometricTopology §8.4).
 
-*Needs:* §§4.2, 6.1; AlgebraicTopology §6.4; GeometricTopology §§8.3, 8.6 (the statement of
-`TauCeti.GeometrizationConjecture`), 11.2; the GeometrizationViaRicciFlow roadmap (its proof of
-`TauCeti.GeometrizationConjecture`).
+*Needs:* §6.1; AlgebraicTopology §6.4; GeometricTopology §§8.3, 8.6 (the statement of
+`TauCeti.GeometrizationConjecture` and the bullet on fundamental groups), 11.2; Tau Ceti
+`TauCeti.GeometrizationConjecture`, as a hypothesis.
 
 ### Dependencies
 
-Layers 2–4; AlgebraicTopology §6.4; GeometricTopology §§7.3, 8.1, 8.3, 8.4, 8.6, 11.2;
-GraphManifolds §1.3; GeometrizationViaRicciFlow.
+Layers 2–3; AlgebraicTopology §6.4; GeometricTopology §§7.3, 8.1, 8.3, 8.3.1, 8.4, 8.5, 8.6, 11.2;
+GraphManifolds §2.8; GraphsOfSpaces §6.2; FreeGroupsAndLimitGroups §§4.7, 4.9; TeichmullerGeometry
+§§5.4, 8.2.
 
 ## Layer 7: finite covers and separability
 
@@ -1091,7 +1056,8 @@ onto, so `b₁(M̃) ≥ 2g`, and surfaces covering `F` have unbounded genus when
 `π₁(M̃)` is finite unless `e(M̃) = 0`, and then `M̃ = S² × S¹` with `b₁ = 1`. A finite cover of an
 irreducible orientable 3-manifold with infinite `π₁` is irreducible (GeometricTopology §8.1, the
 sphere theorem and asphericity), and with `b₁ > 0` it is Haken (GeometricTopology §8.3). This is the
-Seifert case of Agol's Theorem 9.1 that VirtualPropertiesOfThreeManifoldGroups assembles.
+Seifert case of the virtual Haken theorem for closed aspherical 3-manifolds (Agol [Ago13],
+Theorem 9.1).
 
 **Checks.**
 - `Σ(2, 3, 7)` has `b₁ = 0` and infinite `π₁`; its cover pulled back from the `PSL(2, 7)` cover of
@@ -1103,16 +1069,19 @@ Seifert case of Agol's Theorem 9.1 that VirtualPropertiesOfThreeManifoldGroups a
 
 ### 7.3 Residual finiteness and subgroup separability
 
-Prove Scott's theorem [Sco78]: the fundamental group of every compact Seifert fibred space is LERF,
-and in particular residually finite. If `π₁(M)` is finite there is nothing to prove. If the base is
-Euclidean or spherical and `π₁(M)` is infinite, `π₁(M)` is virtually polycyclic and so LERF
-(ResidualFinitenessAndSubgroupSeparability §4.5). Otherwise the base orbifold group has a torsion-free subgroup of finite index, the
-fundamental group of a compact orientable surface `F` with `χ(F) < 0` (§1.7), and §7.1 passes to the
-corresponding finite-index subgroup `G` of `π₁(M)`, a central extension `1 → K → G → π₁(F) → 1` with
-`K = ⟨t⟩ ≅ ℤ`. So `π₁(F)` is a closed orientable surface group or, when `∂F ≠ ∅`, a free group, and
-both are LERF and have property (LR), every finitely generated subgroup being a virtual retract
-(ResidualFinitenessAndSubgroupSeparability §12.5 for closed surface groups, §7.2 for free groups); torsion in the base orbifold group
-plays no further role. LERF passes back from `G` to `π₁(M)` by ResidualFinitenessAndSubgroupSeparability §2.2.
+Prove Scott's theorem [Sco78]: the fundamental group of every compact Seifert fibred space is LERF
+(`IsLERF` in `Suggested.lean`: every finitely generated subgroup is an intersection of subgroups of
+finite index), and in particular residually finite. If `π₁(M)` is finite there is nothing to prove.
+If the base is Euclidean or spherical and `π₁(M)` is infinite, `π₁(M)` is virtually polycyclic and
+so LERF (ResidualFinitenessAndSubgroupSeparability §4.5). Otherwise the base orbifold group has a
+torsion-free subgroup of finite index, the fundamental group of a compact orientable surface `F`
+with `χ(F) < 0` (§1.7), and §7.1 passes to the corresponding finite-index subgroup `G` of `π₁(M)`, a
+central extension `1 → K → G → π₁(F) → 1` with `K = ⟨t⟩ ≅ ℤ`. So `π₁(F)` is a closed orientable
+surface group or, when `∂F ≠ ∅`, a free group, and both are LERF and have property (LR), every
+finitely generated subgroup being a virtual retract (ResidualFinitenessAndSubgroupSeparability §12.5
+for closed surface groups, §7.2 for free groups); torsion in the base orbifold group plays no
+further role. LERF passes back from `G` to `π₁(M)` by ResidualFinitenessAndSubgroupSeparability
+§2.2.
 
 - *Finite central quotients.* For `k ≥ 1`, `G/⟨tᵏ⟩` is a central extension of `π₁(F)` by `ℤ/k`. Its
   class in `H²(π₁(F); ℤ/k)` dies on a finite cover `F'` of `F` of degree divisible by `k` (or is zero
@@ -1146,69 +1115,73 @@ ResidualFinitenessAndSubgroupSeparability §§1.2, 2.2, 4.5, 6.1, 7.2, 12.5.
 
 ## Downstream consumers
 
-- PositivityOfUniversalPairings (Calegari–Freedman–Walker, Theorem A) consumes: `χ°` and its
-  multiplicativity and additivity (§§1.1–1.3), good orbifolds as quotients `Σ/F` (§§1.6–1.7),
-  Lemma 4.12 (§3.1), `I`-bundles and the two fibrations of `K̃` with their gluings (§§3.3–3.4),
-  transverse geometric structures (§4.1), the big centre theorem with its corrected hypothesis
-  (§5.2), the boundary action through `P̃` and ADTs (§5.3), Lemma 6.16 in local and global form and
-  Remark 6.17 (§5.4), and the gluing number with Lemma 6.18 in abstract form (§5.5); it supplies the
-  markings from its JSJ decomposition.
-- VirtualPropertiesOfThreeManifoldGroups consumes §7.2 (finite covers with `b₁ > 0`, virtually
-  Haken) for the Seifert case of Agol's Theorem 9.1, and §7.3.
-- GeometrizationAndItsConsequences consumes §7.3 (residual finiteness of Seifert groups) for
-  Hempel's theorem.
-- GeometrizationViaRicciFlow consumes Layers 1–2 for the Seifert pieces of the thin part.
-- GeometricTopology §8.4's uniqueness of Seifert fibrations of closed spaces over `S²` with three
-  cone points is proved in §2.4 (infinite `π₁`) and §4.4 (finite `π₁`); GeometricTopology §8.6's
-  comparison of closed Seifert fibred spaces with the six geometries, including the uniqueness of
-  the geometry, is proved in §4.2.
+The consumers below are planned roadmaps outside this one.
+
+- The positivity of the universal pairing in dimension three (Calegari–Freedman–Walker, Theorem A)
+  consumes: `χ°` and its multiplicativity and additivity (§§1.1–1.3), good orbifolds as quotients
+  `Σ/F` (§§1.6–1.7), Lemma 4.12 (§3.1), `I`-bundles and the two fibrations of `K̃` with their
+  gluings (§§3.3–3.4), transverse geometric structures (§4.1), the big centre theorem with its
+  corrected hypothesis (§5.2), the boundary action through `P̃` and ADTs (§5.3), Lemma 6.16 in
+  local and global form and Remark 6.17 (§5.4), and the gluing number with Lemma 6.18 in abstract
+  form (§5.5); it supplies the markings from its JSJ decomposition.
+- The virtual Haken theorem for closed aspherical 3-manifolds (Agol [Ago13], Theorem 9.1) consumes
+  §7.2 (finite covers with `b₁ > 0`, virtually Haken) in its Seifert case, and §7.3.
+- Hempel's theorem that the fundamental groups of compact 3-manifolds are residually finite
+  consumes §7.3 (residual finiteness of Seifert groups).
 
 ## Scope and ownership
 
 This roadmap owns: compact 2-orbifolds with cone points (signature, `χ°`, orbifold covers and
-multiplicativity, additivity under cutting, orbifold fundamental group and covering
-correspondence, good and bad orbifolds, geometric structures, finite manifold covers, comparison
-with orbifold groupoids) (Layer 1); the base orbifold of a Seifert fibration, the fibre exact
-sequence, covers of Seifert fibred spaces, Scott's Theorems 3.8 and 3.9, the Dehn–Nielsen–Baer
-theorem for closed cone orbifolds with `χ° ≤ 0` and the recovery of Seifert invariants from `π₁`
-(Layer 2); the
-Euler characteristic formula for horizontal surfaces and Lemma 4.12, sufficiently large Seifert
-spaces, `I`-bundles over surfaces, and the twisted `I`-bundle over the Klein bottle (Layer 3);
-transverse geometric structures, the six-geometry table for closed Seifert fibred spaces with its
-converse and the uniqueness of the geometry, Seifert homology spheres and the Seifert fibrations of
-spherical manifolds (Layer 4); fibre-preserving mapping classes, the big centre theorem, the
-boundary action of bounded pieces, fibre slips with Calegari–Freedman–Walker's Lemma 6.16 in local
-and global form, and the gluing number (Layer 5); the Seifert fibre space theorem (Layer 6); virtual circle bundles, virtual Betti numbers,
-residual finiteness and LERF of Seifert groups (Layer 7).
+multiplicativity, additivity under cutting, orbifold fundamental group and covering correspondence,
+good and bad orbifolds, geometric structures, finite manifold covers, comparison with orbifold
+groupoids) (Layer 1); the base orbifold of a Seifert fibration, the fibre exact sequence, covers of
+Seifert fibred spaces, Scott's Theorem 3.8 for nonorientable spaces and his Theorem 3.9, the
+Dehn–Nielsen–Baer theorem for closed cone orbifolds with `χ° ≤ 0` with the equivariant boundary
+extension for proper cocompact actions on `ℍ²`, and the recovery of Seifert invariants from `π₁`
+(Layer 2); the Euler characteristic formula for horizontal surfaces and Lemma 4.12, sufficiently
+large Seifert spaces, `I`-bundles over surfaces, and the twisted `I`-bundle over the Klein bottle
+(Layer 3); transverse geometric structures and Seifert fibred homology spheres (Layer 4);
+fibre-preserving mapping classes, the big centre theorem, the boundary action of bounded pieces,
+fibre slips with Calegari–Freedman–Walker's Lemma 6.16 in local and global form, and the gluing
+number (Layer 5); the Seifert fibre space theorem, for Haken manifolds by the route of §6.1 with
+Hatcher's Lemma 1.18, and for closed non-Haken manifolds under the hypothesis of geometrization
+(Layer 6); virtual circle bundles, virtual Betti numbers, residual finiteness and LERF of Seifert
+groups (Layer 7).
 
 It does not own: Tau Ceti's Seifert fibrations, the classification by invariants, the
-vertical-horizontal theorem for essential surfaces, irreducibility, and Hatcher's list of manifolds
-with several fibrations for bounded spaces (GeometricTopology §8.4); the eight model geometries
-and the statement of geometrization (GeometricTopology §8.6); the `I`-bundle theorem (Hempel,
-Theorem 10.5), which relative JSJ theories use (CharacteristicSubmanifoldsOfThreeManifolds); Seifert pieces with boundary, boundary sections, the
+vertical-horizontal theorem for essential surfaces, irreducibility, and the uniqueness of Seifert
+fibrations of orientable spaces outside Hatcher's list, which includes the closed spaces over `S²`
+with three cone points (GeometricTopology §8.4); the eight model geometries, the comparison of
+closed orientable Seifert fibred spaces with the six Seifert geometries by `χ°` and the Euler
+number, its converse, the uniqueness of the geometry and its determination by `π₁`, and the
+statement of geometrization (GeometricTopology §8.6); the `I`-bundle theorem (Hempel, Theorem
+10.5) and characteristic submanifold theory, planned outside this roadmap; Seifert pieces with
+boundary, boundary sections, the
 relative Euler number, Neumann invariants and their classification, the `π₁` presentation, `H₁`,
-the horizontal-surface criterion, graph manifolds, plumbing and Waldhausen's classification of
+the fibre subgroup of an oriented Seifert piece, the horizontal-surface criterion, graph
+manifolds, plumbing and Waldhausen's classification of
 graph manifolds (GraphManifolds); Fuchsian groups, Poincaré's polygon theorem and the area formula
 (FuchsianOrbifolds); the Douady–Earle extension and the Dehn–Nielsen–Baer theorem for closed
-surfaces (TeichmullerGeometry §5.2); de Rham's theorem (DiffeomorphismGroupsOfThreeManifolds §2.2);
+surfaces (TeichmullerGeometry §§5.2, 5.4) and Nielsen realization (TeichmullerGeometry §8.2);
 Waldhausen's isotopy theorem for closed Haken manifolds (GeometricTopologyPartII §8.3); the JSJ
 theorem (GeometricTopology §8.5) and the relative JSJ theorems (GeometricTopologyPartII §§8.1–8.2); the convergence group theorem
 (CoarseGeometryOfGroupsDictionary and GromovHyperbolicGroups own convergence actions; Layer 6 does
 not use them); LERF of surface and Fuchsian groups, property (LR) of surface and free groups, Malcev and
-Selberg (ResidualFinitenessAndSubgroupSeparability); geometrization (GeometrizationViaRicciFlow);
-the markings of a JSJ decomposition and their use (PositivityOfUniversalPairings);
+Selberg (ResidualFinitenessAndSubgroupSeparability); the proof of geometrization, which this
+roadmap does not undertake: §§5.4 and 6.2 take `TauCeti.GeometrizationConjecture`
+(GeometricTopology §8.6) as a hypothesis; the markings of a JSJ decomposition and their use in the
+positivity of the universal pairing;
 the homotopy type of the fibre-preserving diffeomorphism group of a Haken Seifert fibred manifold
-and the space of Seifert fiberings (DiffeomorphismGroupsOfThreeManifolds §5.1, open pull request
-#4019), of which §5.2 here is the statement on path components, proved independently; torus-knot and cable-space groups (TanglesLongKnotsAndSatellites Layer 4,
-open pull request #3779, and GraphManifolds Layer 3); torus bundles over the circle and their
+and the space of Seifert fiberings (DiffeomorphismGroupsOfThreeManifolds §5.1), of which §5.2
+here is the statement on path components, proved independently; torus-knot and cable-space groups
+(TanglesLongKnotsAndSatellites Layer 4 and GraphManifolds Layer 3); torus bundles over the circle
+and their
 monodromy (SurfaceBundlesAndMappingClassGroupsOfSpheres Layer 4);
 Seifert 3-orbifolds and fibred solid Klein bottles; the identification of Brieskorn spheres with
 links of singularities.
 
-GeometricTopologyPartII (#3784), DiffeomorphismGroupsOfThreeManifolds (#4019) and
-ResidualFinitenessAndSubgroupSeparability (#7164) are open pull requests; this roadmap cites their
-sections as they stand there. No dictionary roadmap (CoarseGeometryOfGroupsDictionary and the open dictionary pull
-requests) defines cone orbifolds, Seifert fibrations or `I`-bundles.
+No dictionary roadmap, CoarseGeometryOfGroupsDictionary included, defines cone orbifolds, Seifert
+fibrations or `I`-bundles.
 
 ## Exact supplier contracts
 
@@ -1227,46 +1200,49 @@ requests) defines cone orbifolds, Seifert fibrations or `I`-bundles.
 `TauCeti.eulerChar`, `TauCeti.FiniteCWType`, `TauCeti.one_div_forty_two_le_orbifold_deficit`,
 `TauCeti.IsAspherical`, `TauCeti.IsIncompressible`, `TauCeti.IsHakenSurfaceEmbedding`,
 `TauCeti.IsPossiblyNonorientableHakenThreeManifold`, `TauCeti.IsSphereBoundsBall`,
-`TauCeti.Isotopic`, `TauCeti.ModelGeometry`, `TauCeti.HasGeometricStructure`,
-`TauCeti.hasGeometricStructure_quotient`, `TauCeti.LensSpace.hasGeometricStructure_spherical`,
-`TauCeti.GeometrizationConjecture`, `TauCeti.isPushout_fundamentalGroup`,
+`TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold`, `TauCeti.IsOrientedAtlas`,
+`TauCeti.Isotopic`, `TauCeti.GeometrizationConjecture`, `TauCeti.isPushout_fundamentalGroup`,
 `TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.isCofinite_of_isParabolic`,
 `TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.covolume_eq_two_pi_mul`.
 
 ### From TauCetiRoadmap.GeometricTopology
 
 §1.7 (classification of compact surfaces), §1.7.2 (`Mod(T²) ≅ GL₂(ℤ)`, isotopies of curves and
-annuli), §7.1 (classification of isometries of `ℍ³`), §7.3 (finite-volume Mostow–Prasad rigidity,
+annuli), §7.3 (finite-volume Mostow–Prasad rigidity,
 finiteness of the isometry group, hyperbolic manifolds are atoroidal, the figure-eight exterior),
-§8.1 (sphere theorem, asphericity, innermost discs), §8.3 (Haken manifolds, infinite `H₁` implies
-Haken), §8.4, bullet by bullet: the base bullet (exceptional fibres isolated, the quotient a
-2-orbifold), the classification bullet (invariants determine the fibration), the essential-surface
-bullet (vertical or horizontal), the irreducibility bullet, and the uniqueness bullet only for
-bounded spaces, where Hatcher's Theorem 2.3 proves it (§3.4); §8.5 (the JSJ theorem); §8.6, the
-list of the eight model geometries and the statement of `TauCeti.GeometrizationConjecture` only;
-§11.2 (topological 3-manifolds are smoothable; categories agree in dimension three).
+§8.1 (loop theorem, sphere theorem, asphericity, innermost discs), §8.3 (Haken manifolds, infinite
+`H₁` implies Haken, closed incompressible surfaces in closed Haken manifolds, Waldhausen's theorem
+that homotopy equivalences of closed Haken manifolds are homotopic to homeomorphisms), §8.3.1
+(essential surfaces with boundary in compact Haken manifolds with incompressible boundary), §8.4,
+bullet by bullet: the base bullet (exceptional fibres isolated, the quotient a 2-orbifold), the
+classification bullet (invariants determine the fibration), the essential-surface bullet (vertical
+or horizontal), the irreducibility bullet, and the uniqueness bullet (§§2.4, 3.4); §8.5 (the JSJ
+theorem); §8.6, the eight model geometries, the comparison of closed orientable Seifert fibred
+spaces with the six Seifert geometries (§4.2), the bullet on fundamental groups (§6.2) and the
+statement of `TauCeti.GeometrizationConjecture` (§§5.4, 6.2); §11.2 (topological 3-manifolds are
+smoothable and triangulable; categories agree in dimension three).
 
 ### From TauCetiRoadmap.AlgebraicTopology
 
-§6.4 (Poincaré–Lefschetz duality).
+§5.8 (pointed covers and subgroups), §6.4 (Poincaré–Lefschetz duality).
 
 ### From TauCetiRoadmap.TeichmullerGeometry
 
-§5.2 (equivariant boundary extension of quasi-isometries of `ℍ²` and the Douady–Earle extension,
-natural under conformal and anticonformal automorphisms).
-
-### From DiffeomorphismGroupsOfThreeManifolds (open pull request #4019)
-
-§2.2 (de Rham's theorem: spherical structures on a closed 3-manifold are isometric).
+§5.2 (the Douady–Earle extension, natural under conformal and anticonformal automorphisms of the
+disc; the equivariant boundary extension for cocompact surface groups, whose argument §2.4 carries
+out for proper cocompact actions with torsion), §5.4 (Dehn–Nielsen–Baer:
+`Mod±(F) ≅ Out(π₁(F))` for closed orientable `F` of positive genus), §8.2 (Nielsen realization of
+finite subgroups of `Mod±(F)` by finite groups of diffeomorphisms).
 
 ### From TauCetiRoadmap.GraphManifolds
 
 Conventions 1, 3–8; §1.1 (intersection numbers on tori), §1.2 (half lives, half dies, for torus
 boundary), §1.3 (gluing
 along tori), §§2.1–2.2 (boundary structure, Seifert pairs), §2.4 (relative Euler number, change of
-section, filling), §2.5 (additivity), §2.6 (classification relative to sections, the Hatcher
-dictionary), §2.7 (`π₁`, `H₁`, `|H₁| = |e| ∏ αᵢ`, Euler number under covers), §2.8 (horizontal
-surfaces exist exactly when `e = 0`).
+section, filling), §2.3 (sections over a base with boundary), §2.5 (additivity), §2.6
+(classification relative to sections, the Hatcher dictionary), §2.7 (`π₁`, the fibre subgroup,
+`H₁`, `|H₁| = |e| ∏ αᵢ`, Euler number under covers), §2.8 (horizontal surfaces exist exactly when
+`e = 0`; cut along one, a Seifert space is an `I`-bundle).
 
 ### From TauCetiRoadmap.FuchsianOrbifolds
 
@@ -1283,18 +1259,19 @@ orbifold area formula), §5.6 (multiplicativity of `χ_orb` for cofinite Fuchsia
 
 ### From TauCetiRoadmap.FreeGroupsAndLimitGroups
 
-§4.7 (the Bass–Serre tree), §4.9 (a finitely generated group of elliptic elements fixes a vertex).
+§4.7 (the Bass–Serre tree), §4.9 (elliptic and hyperbolic elements and their axes; a finitely
+generated group of elliptic elements fixes a vertex).
 
 ### From TauCetiRoadmap.GraphsOfSpaces
 
-§6.2 (gluing along collared pieces, van Kampen for the gluing).
+§6.2 (gluing along collared pieces, self-gluings and doubles, van Kampen for the gluing).
 
-### From GeometricTopologyPartII (open pull request #3784)
+### From TauCetiRoadmap.GeometricTopologyPartII
 
 §8.3 (Waldhausen's isotopy theorem in the closed case: homotopic homeomorphisms of closed Haken
 manifolds are isotopic; `π₀ Diff(T³) ≅ GL₃(ℤ)`).
 
-### From ResidualFinitenessAndSubgroupSeparability (open pull request #7164)
+### From TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability
 
 §1.2 (the preimage of a separable subgroup is separable), §2.2 (separability across finite index;
 RF and LERF of finite-index overgroups), §3.3 (Selberg's lemma), §4.5 (virtually polycyclic groups
@@ -1302,12 +1279,11 @@ are LERF), §6.1 (retracts of residually finite groups are separable), §7.2 (fr
 and have (LR)), §12.5 (closed surface groups are LERF and have (LR)). Property (LR) is used only for
 torsion-free surface and free groups, never for Fuchsian groups with torsion.
 
-### From GeometrizationViaRicciFlow
-
-The proof of `TauCeti.GeometrizationConjecture`, used in §§5.4 and 6.2.
-
 ## References
 
+- [Ago13] I. Agol, *The virtual Haken conjecture*, with an appendix by I. Agol, D. Groves and
+  J. Manning, Doc. Math. 18 (2013), 1045–1087; arXiv:1204.2810 (numbering of the arXiv version):
+  Theorem 9.1, the virtual Haken theorem for closed aspherical 3-manifolds (§7.2).
 - [CFW] D. Calegari, M. H. Freedman, K. Walker, *Positivity of the universal pairing in 3
   dimensions*, J. Amer. Math. Soc. 23 (2010), 107–188; arXiv:0802.3208 (numbering of the arXiv
   version): §4.2, Definitions 4.8 and 4.10, Theorem 4.11, Lemma 4.12, Theorem 4.13, Conventions
@@ -1315,8 +1291,9 @@ The proof of `TauCeti.GeometrizationConjecture`, used in §§5.4 and 6.2.
   §6.3 (`P̃` and arcs of Dehn twists) (§§5.1, 5.3); §6.4, Definitions 6.14–6.15, Lemma 6.16,
   Remark 6.17, the gluing number and Lemma 6.18 (§§5.4–5.5). Theorem 4.17 is cited in corrected
   form (§5.2), and the canonical base curves of §6.4 are modified (§5.5).
-- [Hat] A. Hatcher, *Notes on Basic 3-Manifold Topology*: Lemma 1.16, Propositions 1.12–1.14
-  (§§2.4, 3.1, 3.3); Propositions 2.1–2.2, Theorem 2.3 and pp. 38–40 (§§2.4, 3.1, 3.2, 3.4, 4.4, 5.3).
+- [Hat] A. Hatcher, *Notes on Basic 3-Manifold Topology*: Propositions 1.12–1.14, Lemmas 1.16 and
+  1.18 (§§2.4, 3.1, 3.3, 6.1); Propositions 2.1–2.2, Theorem 2.3 and pp. 38–40 (§§2.4, 3.1, 3.2,
+  3.4, 5.3).
 - [Jac] W. Jaco, *Lectures on Three-Manifold Topology*, CBMS Regional Conf. Ser. Math. 43, AMS,
   1980: Chapter VI (§6.1).
 - [Rat] J. G. Ratcliffe, *Foundations of Hyperbolic Manifolds*, 3rd ed., GTM 149, Springer, 2019:
@@ -1325,7 +1302,7 @@ The proof of `TauCeti.GeometrizationConjecture`, used in §§5.4 and 6.2.
   (1978), 555–565 (§7.3).
 - [Sco83] P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983), 401–487:
   Theorems 2.3–2.5 and p. 427 (§§1.2, 1.5–1.7); Lemmas 3.1, 3.2, Theorem 3.6, Lemma 3.7, Theorems
-  3.8, 3.9 and p. 437 (§§2.2–2.4, 7.1); §4, Table 4.1, Theorems 5.2 and 5.3 (§§4.2, 4.4).
+  3.8, 3.9 and p. 437 (§§2.2–2.4, 7.1); §4 (§4.1).
 - [Thu] W. P. Thurston, *The Geometry and Topology of Three-Manifolds*, Princeton lecture notes,
   1980: Chapter 13 (orbifolds), §4.8 as cited by [CFW] (§4.1).
 - [Wal67b] F. Waldhausen, *Gruppen mit Zentrum und 3-dimensionale Mannigfaltigkeiten*, Topology 6
