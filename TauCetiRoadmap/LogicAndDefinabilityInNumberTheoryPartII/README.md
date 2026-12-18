@@ -450,7 +450,7 @@ Prove: let `ℓ` be a prime and `R` a finite field of characteristic different f
 - `ℓ = 3` over `R = 𝔽₂` is admissible: `3` is invertible on every `𝔽₂`-scheme, and for `X = ℙ¹ × ℙ¹` over `𝔽₂`, `d = 2`, the statement is detection of `H³(𝔽₂(s, t), ℤ/3(2))` at the codimension-one points of `X`; this is the case 1.5 uses in characteristic two.
 - Over a finite base the sections must be allowed in unbounded degree: for every degree bound `e` there is a smooth projective geometrically integral surface in `ℙ³` over `𝔽_q` whose intersection with every hypersurface over `𝔽_q` of degree at most `e` fails to be a smooth curve (Poonen 2004, Theorem 3.1, p. 9). So sections of bounded degree over `𝔽_q`, hyperplane sections in particular, do not supply the input, and Kerz–Saito take a sufficiently large power `L^{⊗N}`.
 
-*Needs:* 1.1, 1.1a (the étale homology over `R` and the identification of its niveau row with Kato's complex); AdicCoefficientsAndComparisonsPartII §6.8; DeligneWeightsAndPurity §§7.12, 7.15; KTheoryFiniteLocalFields §3.0a; LefschetzPencilsAndVanishingCycles §3.5 and gap:snc-bertini-over-base; SchemeAndStackFoundations §2.15.
+*Needs:* 1.1, 1.1a (the étale homology over `R` and the identification of its niveau row with Kato's complex); AdicCoefficientsAndComparisonsPartII §6.8; DeligneWeightsAndPurity §§7.12, 7.15; NormResidueIsomorphism §7.3; LefschetzPencilsAndVanishingCycles §3.5 and gap:snc-bertini-over-base; SchemeAndStackFoundations §2.15.
 
 ### 1.3a The `p`-primary étale homology over a finite field
 
@@ -534,7 +534,7 @@ When `k` is a global function field, `n` is invertible on `𝒳`, and the whole 
 Let `n` be a prime, `L` a field with `n ≠ char L` and `μ_n ⊆ L`, so that `ℤ/n(q) ≅ ℤ/n` as Galois modules. For `a, b ∈ Lˣ` let `L_a = L(a^{1/n})` with norm `N_a`, and `A_{a,b}` the cyclic algebra of degree `n` with class `a ∪ b ∈ H²(L, ℤ/n(1))`. Prove (Pop 2017, §2C(1)–(3), pp. 2097–2098):
 
 - (a) `a ∪ b = 0` exactly when `b ∈ N_a(L_aˣ)`;
-- (b) if `A_{a,b}` is a division algebra, `c ∈ Lˣ` is a reduced norm of `A_{a,b}` exactly when `a ∪ b ∪ c = 0` in `H³(L, ℤ/n(3))` (Merkurjev–Suslin, Theorem 12.2, in prime degree);
+- (b) if `A_{a,b}` is a division algebra, `c ∈ Lˣ` is a reduced norm of `A_{a,b}` exactly when `a ∪ b ∪ c = 0` in `H³(L, ℤ/n(3))` (the reduced norm criterion of SeveriBrauerVarietiesAndMerkurjevSuslin §3.4, in prime degree);
 - (c) the sets `Σ₂ = {(a, b) : a ∪ b ≠ 0}` and `Σ₃ = {(a, b, c) : a ∪ b ∪ c ≠ 0}` are defined by ring formulas, uniformly in the fields with `μ_n ⊆ L` and `n` invertible: `a ∪ b ≠ 0` says that `b` is not a norm from the interpreted `L_a` (0.4), and `a ∪ b ∪ c ≠ 0` says that `a ∪ b ≠ 0` and `c` is not a value of the reduced norm form of `A_{a,b}`, an explicit form of degree `n` in `n²` variables;
 - (d) in the situation of 1.5 with `n = n_K` and `μ_{2n} ⊆ K`, `c ∈ Kˣ` is a reduced norm of a division algebra `A_{a,b}` over `K` exactly when it is one over the completion at every `x ∈ 𝒳₁` and, when `k` is a number field, over `K k_v` at every place `v` of `k` above `2`.
 
@@ -546,7 +546,7 @@ For (d) combine (b) with 1.5(a): over each of these fields an algebra of prime d
 - If `a ∪ b = 0` then `A_{a,b}` is split, every `c` is a reduced norm and `a ∪ b ∪ c = 0`; the formula of (c) therefore tests `a ∪ b ≠ 0` first.
 - Over a field without `μ_n`, the identification of `ℤ/n(1)` with `ℤ/n` fails and cyclic algebras of degree `n` are not given by Kummer symbols; for `n = 3` over `ℚ`, `ζ₃ ∉ ℚ` and the construction is made over `ℚ(ζ₃)`.
 
-*Needs:* 0.4, 1.5; KTheoryFiniteLocalFields §§3.0–3.0a; ClassFieldTheory Layer 10 (local and global Brauer groups of number fields); ArithmeticGaloisDuality §R02.3.2 (the Brauer sequence of a global function field).
+*Needs:* 0.4, 1.5; KTheoryFiniteLocalFields §§3.0–3.0a; SeveriBrauerVarietiesAndMerkurjevSuslin §§1.5, 3.4 (cyclic algebras as symbols, the reduced norm criterion); ClassFieldTheory Layer 10 (local and global Brauer groups of number fields); ArithmeticGaloisDuality §R02.3.2 (the Brauer sequence of a global function field).
 
 ### Examples
 
@@ -1555,7 +1555,7 @@ What LefschetzPencilsAndVanishingCycles must provide (gap:finite-field-divisor-a
 
 ### From TauCetiRoadmap.DeligneWeightsAndPurity and TauCetiRoadmap.KTheoryFiniteLocalFields
 
-DeligneWeightsAndPurity §§7.12 and 7.15 (weight bounds and purity over a finite field), KTheoryFiniteLocalFields §3.0 (Milnor symbols, residues, norms, the differential symbol and the Bloch–Gabber–Kato isomorphism) and §3.0a (the norm residue isomorphism): the inputs of Layer 1, used exactly as QuadraticFormInvariantsPartII §6.3 uses them.
+DeligneWeightsAndPurity §§7.12 and 7.15 (weight bounds and purity over a finite field), KTheoryFiniteLocalFields §3.0 (Milnor symbols, residues, norms, the differential symbol and the Bloch–Gabber–Kato isomorphism) and NormResidueIsomorphism §7.3 (the norm residue isomorphism): the inputs of Layer 1, used exactly as QuadraticFormInvariantsPartII §6.3 uses them.
 
 ### From TauCetiRoadmap.PadicDifferentialEquationsAndRigidCohomology
 

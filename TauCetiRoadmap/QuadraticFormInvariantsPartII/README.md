@@ -46,8 +46,8 @@ over the compositum of `K` with every real closure of the constant field, then i
 `K`.
 
 The characteristic-two Witt group comes from `HermitianKTheoryOfPoincareCategories`, and
-`KTheoryFiniteLocalFields` supplies the norm-residue isomorphism and the inverse Cartier operator
-behind Kato's group. `LogicAndDefinabilityInNumberTheoryPartII` uses the invariant-zero criterion
+`NormResidueIsomorphism` supplies the norm-residue isomorphism, and `KTheoryFiniteLocalFields` the
+inverse Cartier operator behind Kato's group. `LogicAndDefinabilityInNumberTheoryPartII` uses the invariant-zero criterion
 and the henselian results for the definability of prime divisors, and `RealSurfacePeriodIndex` uses
 the Tsen–Lang theorem.
 
@@ -973,7 +973,7 @@ isomorphism for all field extensions of `k` in weights `n < N`, that `sₙ(k)` i
 motivic complexes `ℤ/2(n)` by equidimensional cycles, use the `𝔸¹`-translation homotopy to show that
 `Hom(ℤ/2(n), j_N[∗])` vanishes in the needed range, and conclude with the universal-coefficient spectral
 sequence; the `τ`-surjectivity gives `Ext²`. *Needs:* 3.3; `MotivesAndAlgebraicCycles` §§4.1–4.6 and
-§4.14; `KTheoryFiniteLocalFields` §3.0a for the identification of motivic and étale cohomology in
+§4.14; `NormResidueIsomorphism` §7.4 for the identification of motivic and étale cohomology in
 cohomological degrees at most the weight.
 
 **Checks.**
@@ -991,7 +991,7 @@ Prove: for every field `F` of characteristic different from two and every `n ≥
 homomorphism `sₙ : Kₙᴹ(F)/2 → I(F)ⁿ/I(F)ⁿ⁺¹` is an isomorphism, naturally in `F` (Morel, Theorem 1.1,
 p. 65; Orlov–Vishik–Voevodsky, Theorem 4.1, p. 11, in characteristic zero; EKM, Fact 5.15, p. 31).
 Compose `sₙ⁻¹` with the norm-residue isomorphism `Kₙᴹ(F)/2 ≅ Hⁿ(G_F, 𝔽₂)` of
-`KTheoryFiniteLocalFields` §3.0a to obtain `exists_addEquiv_quotient_fundamentalIdeal_pow`: for
+`NormResidueIsomorphism` §7.5 to obtain `exists_addEquiv_quotient_fundamentalIdeal_pow`: for
 `n ≥ 0` there is an additive isomorphism `I(F)ⁿ⁺¹/I(F)ⁿ⁺² ≅ Hⁿ⁺¹(G_F, 𝔽₂)` sending the class of
 `⟨⟨a₁, …, aₙ₊₁⟩⟩` to `kummerSymbol n a` (EKM, Fact 16.2, p. 68); it is unique, Pfister classes
 generating `Iⁿ⁺¹` additively. The route chooses `k` the prime field, where `sₙ` is an isomorphism in
@@ -1002,7 +1002,7 @@ from the presentation of `W` by units on opens of tori (Morel, §3.4, Lemmas 3.1
 3.17, pp. 89–93), passing to arbitrary fields by filtered colimits. The supplied norm-residue
 comparison provides the `τ`-surjectivity used in Morel's induction; after the Witt-ring isomorphism is
 proved, the same comparison gives its Galois-cohomological form. The characteristic-zero route of
-Orlov–Vishik–Voevodsky is not extended to positive characteristic. *Needs:* 3.2, 3.2a, 3.3, 3.4; `KTheoryFiniteLocalFields` §3.0a;
+Orlov–Vishik–Voevodsky is not extended to positive characteristic. *Needs:* 3.2, 3.2a, 3.3, 3.4; `NormResidueIsomorphism` §§7.3–7.5; `KTheoryFiniteLocalFields` §3.0a;
 Tau Ceti `TauCeti.pfisterClass`, `TauCeti.pfisterClass_mem_fundamentalIdeal_pow`, `TauCeti.kummerClass`,
 `TauCeti.trivialF2TopPairing`.
 
@@ -1122,7 +1122,7 @@ and indeed `(−1)³` vanishes in `H³(G_{ℚ₂}, 𝔽₂) = 0`.
 Layers 0–2; Tau Ceti's Witt ring, its base change, continuous cohomology, Kummer classes, cup
 products and restriction; `ProfiniteCohomology` Layers 10 and 12; `QuadraticFormInvariants` Layer 4
 and Layers 7A–7B; `K2SymbolsBrauer` §§5.4–5.8, §5.12, Layers 9–10 and §10.32; `KTheoryFiniteLocalFields`
-§§3.0–3.0a; `MotivesAndAlgebraicCycles` §0.5b, §§4.1–4.6 and §4.14; `SchemeAndStackFoundations`
+§§3.0–3.0a; `NormResidueIsomorphism` §§7.3–7.5; `MotivesAndAlgebraicCycles` §0.5b, §§4.1–4.6 and §4.14; `SchemeAndStackFoundations`
 §§2.11, 2.15; Mathlib `KaehlerDifferential`.
 
 ## Layer 4: henselian unit and value criteria
@@ -1551,7 +1551,7 @@ R02.4.6 (local Tate duality, Poitou–Tate for number fields and function fields
 §§7.12 and 7.15 (weights of `H^i` over finite fields and purity for proper smooth varieties);
 `MotivesAndAlgebraicCycles` §0.5b (Gersten and coniveau complexes, through which the Kato complexes are
 defined); `ClassFieldTheory` Layer 10 (the Hasse principle for the Brauer group of a global field, the
-case `d = 0`); `KTheoryFiniteLocalFields` §3.0a; `SchemeAndStackFoundations` §2.15; 3.1.
+case `d = 0`); `NormResidueIsomorphism` §7.3; `SchemeAndStackFoundations` §2.15; 3.1.
 
 **Checks.**
 
@@ -1637,8 +1637,8 @@ finitely generated `E′/k′` inside `E`, `t = trdeg_{k′} E′ ≤ r − 2`, 
 
 Layers 1, 3, 4 and 5; `ClassFieldTheory` Layers 6 and 10; `ClassicalAdicEtaleCohomology` §11.2;
 `LocalFieldsRamificationPartII` §§GF.1, GF.4; `AdicCoefficientsAndComparisonsPartII` §PA.6.9;
-`DeligneWeightsAndPurity` §§7.12, 7.15; `MotivesAndAlgebraicCycles` §0.5b; `KTheoryFiniteLocalFields`
-§3.0a; `ArithmeticGaloisDuality` §§R02.4.2, R02.4.3, R02.4.5, R02.4.6; `SchemeAndStackFoundations` §2.15;
+`DeligneWeightsAndPurity` §§7.12, 7.15; `MotivesAndAlgebraicCycles` §0.5b; `NormResidueIsomorphism`
+§7.3; `ArithmeticGaloisDuality` §§R02.4.2, R02.4.3, R02.4.5, R02.4.6; `SchemeAndStackFoundations` §2.15;
 `RealAlgebraicGeometry` Layer 1 through Tau Ceti's `TauCeti.RealClosure.exists_realClosure`; Tau Ceti's
 Sturm theorem `TauCeti.Sturm.card_roots_toFinset_univ`; `ProfiniteCohomology` Layer 11; Mathlib
 `nonempty_sections_of_finite_inverse_system`, `IsRealClosed`.
@@ -1832,8 +1832,10 @@ It leaves to named owners, and imports:
   and, §10.32, Milnor K-theory of number fields in degrees at least three);
 - `KTheoryFiniteLocalFields` §3.0 (the inverse Cartier operator on the Kähler forms of a field of
   characteristic `p`, the logarithmic forms `ν_F(n)` and the Bloch–Gabber–Kato isomorphism
-  `blochGabberKato`) and §3.0a (the norm-residue isomorphism and the motivic–étale comparison
-  `ℤ/m(i) ≃ τ_{≤i} Rε_* μ_m^{⊗i}`);
+  `blochGabberKato`) and §3.0a (the motivic complexes and the identification of their field
+  diagonal with Milnor K-theory);
+- `NormResidueIsomorphism` §7.3 (the norm-residue isomorphism), §7.4 (the motivic–étale comparison
+  `ℤ/m(i) ≃ τ_{≤i} Rε_* μ_m^{⊗i}`) and §7.5 (the case `m = 2`);
 - `MotivesAndAlgebraicCycles` §0.5b (Gersten residues and the coniveau spectral sequence), §§4.1–4.6
   (presheaves with transfers, Nisnevich descent, the Suslin–Voevodsky motivic complexes, strict
   homotopy invariance and the effective derived category) and §4.14 (equidimensional cycles);
@@ -2052,10 +2054,16 @@ stated there; §§5.4–5.8 and Layers 9–10 for every field, inseparable exten
 `n ≥ 0`, the inverse Cartier operator `C⁻¹ : Ωⁿ_F → Ωⁿ_F / dΩⁿ⁻¹_F`, the subgroup `ν_F(n)` of
 logarithmic forms (the kernel of `1 − C⁻¹`, generated by `dlog` symbols), and
 `dlog : Kₙᴹ(F)/p ≃ ν_F(n)`, natural in field maps. §3.0a, *motivic comparison foundations*
-(`motivicToK` and the norm-residue comparison): for `m` invertible in `F`, the comparison
-`ℤ/m(i) ≃ τ_{≤i} Rε_* μ_m^{⊗i}`, whose field diagonal is the norm-residue isomorphism
-`Kₙᴹ(F)/m ≃ Hⁿ(F, μ_m^{⊗n})`, sending `{a₁, …, aₙ}` to the cup product of Kummer classes. Layer 3 uses
-`m = 2`, all `n`, and the surjectivity of cup product with `τ = −1` that the comparison gives.
+(`motivicToK`): the identification `Hⁿ(F, ℤ(n)) = Kₙᴹ(F)` of the field diagonal of motivic cohomology
+with Milnor K-theory.
+
+### From TauCetiRoadmap.NormResidueIsomorphism
+
+§7.3: for every field `F`, every `m` invertible in `F` and every `n ≥ 0`, the norm-residue isomorphism
+`Kₙᴹ(F)/m ≃ Hⁿ(F, μ_m^{⊗n})`, sending `{a₁, …, aₙ}` to the cup product of Kummer classes. §7.4: the
+comparison `ℤ/m(i) ≃ τ_{≤i} Rε_* μ_m^{⊗i}` on smooth schemes over a field containing `1/m`, whose field
+diagonal is that isomorphism. §7.5: the case `m = 2`, `Kₙᴹ(F)/2 ≃ Hⁿ(G_F, 𝔽₂)`. Layer 3 uses `m = 2`, all
+`n`, and the surjectivity of cup product with `τ = −1` that the comparison gives.
 
 ### From TauCetiRoadmap.MotivesAndAlgebraicCycles
 

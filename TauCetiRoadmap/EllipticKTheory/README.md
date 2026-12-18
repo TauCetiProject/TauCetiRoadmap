@@ -2470,7 +2470,7 @@ The libraries and other roadmaps supply the following foundations.
   `S`-integers of number fields with finiteness of their positive even groups (§§3.2–3.4). The
   K-groups of curves over finite fields, including the reduction from several points at infinity
   to one, are §5.5 here.
-- **KTheoryFiniteLocalFields** §§3.0, 3.0a and 5.17 owns the shared Bloch complexes, field diagonal, norm-residue comparison, integral and coefficient motivic-to-K towers, Bloch–Gabber–Kato and Geisser–Levine. **MotivesAndAlgebraicCycles** §§4.7–4.8 consumes the same complexes and maps; §4.4 owns the Suslin–Tate weight-one complex, and its identification with the Bloch weight-one model together with the field-limit compatibilities are required of it (gap:field-motivic-comparisons). MotivesAndAlgebraicCycles §4.17 owns its perfect-field higher-Chow comparison. **SchemeKTheoryOperations** owns the operations; the extension of pullback-compatible Adams operations to every noetherian scheme is required of its §6.8 (gap:general-scheme-adams-pullback), and the Adams action, rational weight comparison and finite-coefficient étale comparison on the supplied motivic tower are required of its §§4.5, 6.9 (gap:motivic-k-comparisons). **MotivicEtaleKTheory** §2.3 owns the supported rational cycle-to-K comparison for every regular quasi-projective scheme over any field, including the full-support curve specialisation. Its §2.2 identifies the smooth comparison with the universal character. The rational regular-curve comparison, supported cycle construction and weight decomposition belong to those suppliers. Section 4.5 retains the integral motivic-tower extension to regular curves over arbitrary fields and its comparison with the supplied rational map.
+- **KTheoryFiniteLocalFields** §§3.0, 3.0a, 3.0b and 5.17 owns the shared Bloch complexes, field diagonal, integral and coefficient motivic-to-K towers, Bloch–Gabber–Kato and Geisser–Levine, and in §3.0b the form on those complexes of the norm-residue comparison, which **NormResidueIsomorphism** §§7.3–7.4 proves. **MotivesAndAlgebraicCycles** §§4.7–4.8 consumes the same complexes and maps; §4.4 owns the Suslin–Tate weight-one complex, and its identification with the Bloch weight-one model together with the field-limit compatibilities are required of it (gap:field-motivic-comparisons). MotivesAndAlgebraicCycles §4.17 owns its perfect-field higher-Chow comparison. **SchemeKTheoryOperations** owns the operations; the extension of pullback-compatible Adams operations to every noetherian scheme is required of its §6.8 (gap:general-scheme-adams-pullback), and the Adams action, rational weight comparison and finite-coefficient étale comparison on the supplied motivic tower are required of its §§4.5, 6.9 (gap:motivic-k-comparisons). **MotivicEtaleKTheory** §2.3 owns the supported rational cycle-to-K comparison for every regular quasi-projective scheme over any field, including the full-support curve specialisation. Its §2.2 identifies the smooth comparison with the universal character. The rational regular-curve comparison, supported cycle construction and weight decomposition belong to those suppliers. Section 4.5 retains the integral motivic-tower extension to regular curves over arbitrary fields and its comparison with the supplied rational map.
 - **StableHomotopyKTheory** Layer 7 owns Moore-spectrum coefficients, the universal coefficient
   sequences and exact couples. **EtaleDualityAndPerverseSheaves** Layer 0 owns the trace and
   Kummer description of the étale cohomology of a smooth proper curve over an algebraically
@@ -2640,8 +2640,8 @@ over a perfect field, the Adams action for `n, j ≥ 0` and `k ≥ 1` with multi
 weight-`j` layer, deduce `K_n(X)_ℚ^{(j)} ≅ H^{2j−n}(X, ℚ(j))`, and compare the tower's maps with étale
 K-theory descent for positive finite coefficients invertible in the field and their `ℚ_ℓ/ℤ_ℓ` colimits
 (`ℓ ≠ char F`), naturally in geometric base change and in the coefficient edge and section maps; the
-Bloch complexes, convergent towers and norm-residue comparison are those of KTheoryFiniteLocalFields
-§3.0a.
+Bloch complexes and convergent towers are those of KTheoryFiniteLocalFields §3.0a, and the
+norm-residue comparison is its §3.0b.
 
 **From GeneralAlgebraicKTheory.** §2.4 the identification of `π₁(BQ(E), 0)` with the exact `K₀` of `E`;
 §2.5 the K-groups `K_n(E) = π_{n+1} BQ(E)` of an exact category and their functoriality; §3.2 the
@@ -2688,10 +2688,12 @@ restriction and transfer for finite fields; §1.6: `K_{2i−1}(F̄_p) ≅ ⊕_{�
 with field, coefficient and residue naturality. §3.0a `motivicCycles`: integral Bloch cycle complexes
 on separated finite-type schemes over any field, with derived coefficients, localisation, homotopy,
 products and transfers. Its `motivicToK` supplies `H^n(F,ℤ(n)) ≅ K^M_n(F)` for every field, including
-inseparable norms, the norm-residue comparison for positive invertible coefficients, and the
+inseparable norms, and the
 convergent integral and coefficient motivic-to-K towers on smooth schemes over perfect fields,
 with diagonal symbol, localisation, coefficient and transfer compatibility. On a field, for `i≥0`,
-`H^a(F,ℤ(i)) = 0` for `a>i`: the cycle degree `2i−a<i` has no codimension-`i` generators.
+`H^a(F,ℤ(i)) = 0` for `a>i`: the cycle degree `2i−a<i` has no codimension-`i` generators. §3.0b: the
+norm-residue comparison `ℤ/m(i) ≃ τ_{≤i} Rε_* μ_m^{⊗i}` for positive coefficients invertible in the
+field, proved in NormResidueIsomorphism §§7.3–7.4 and stated there on these complexes.
 §5.17 `geisserLevine_motivicConcentration` and `geisserLevine_fieldComparison`: for every field
 of characteristic `p`, `n≥0`, `ν≥1`, the coefficient diagonal `K^M_n(F)/p^ν ≅ K_n(F;ℤ/p^ν)`,
 no `p`-torsion, and uniquely `p`-divisible kernel and cokernel of the integral symbol map,
