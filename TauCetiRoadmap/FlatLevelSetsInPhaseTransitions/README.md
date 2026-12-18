@@ -433,19 +433,32 @@ Farina 1999; stated in this form, with these attributions, in Alberti–Ambrosio
 for every `n ≥ 1`, let `u` be an entire solution of `Δu = W'(u)` with `|u| ≤ 1` and
 `a` a unit vector such that `u(x) → 1` as `⟪x, a⟫ → +∞` and `u(x) → −1` as `⟪x, a⟫ → −∞`,
 uniformly in `π_a x`. Then there is `c` with `u x = w₀(⟪a, x⟫ − c)` for all `x`. Route, by the
-sliding method: write `u^{t,b}(x) = u(x + t b)`.
+sliding method of Berestycki–Hamel–Monneau, as reproduced for fully nonlinear operators in
+Birindelli–Demengel 2010, proof of Theorem 4.1 (Claims 1 and 2): write `u^{t,b}(x) = u(x + t b)`.
 
-1. For every unit `b` with `⟪a, b⟫ > 0` and all large `t`, `u^{t,b} ≥ u`. Outside a slab
-   `{|⟪x, a⟫| ≤ A}` both functions are in a region where `W'` is nondecreasing
-   (AllenCahnPhaseTransitions §1.1), so the positive part of `u − u^{t,b}` is subharmonic there;
-   a positive supremum would be attained by a limit of translates
-   (AllenCahnPhaseTransitions §2.1) at an interior point, against the strong maximum principle
-   and the uniform limits.
-2. The infimum `t_*` of the `t > 0` such that `u^{s,b} ≥ u` for all `s ≥ t` is `0`: otherwise
-   either `inf (u^{t_*,b} − u) > 0` on the slab, and `t_*` can be decreased by step 1 and the
-   gradient bound, or a limit of translates satisfies `u_∞^{t_*,b} ≥ u_∞` with equality at a
-   point, hence everywhere, so `u_∞` is periodic in the direction `b`, against its uniform
-   limits.
+1. Fix `δ` with `W'` increasing on `[−1, −1 + δ]` and on `[1 − δ, 1]` (AllenCahnPhaseTransitions
+   §1.1), and `A` with `u ≥ 1 − δ` on `{⟪x, a⟫ ≥ A}` and `u ≤ −1 + δ` on `{⟪x, a⟫ ≤ −A}`. Let `b`
+   be a unit vector with `⟪a, b⟫ > 0` and `t > 0`. At a point `x` with `u(x) > u^{t,b}(x)` and
+   `⟪x, a⟫ ≥ A`, both values lie in `[1 − δ, 1]`; at one with `⟪x, a⟫ ≤ −A`, both lie in
+   `[−1, −1 + δ]`. So on either side of the slab `{|⟪x, a⟫| < A}`, `u − u^{t,b}` satisfies
+   `Δ(u − u^{t,b}) ≥ 0` where it is positive, and a positive supremum of `u − u^{t,b}` over the
+   side, with `u ≤ u^{t,b}` on its boundary hyperplane, is impossible: it is not approached as
+   `|⟪x, a⟫| → ∞`, by the uniform limits, so it is attained at an interior point by a limit of
+   translates in directions orthogonal to `a` (AllenCahnPhaseTransitions §2.1), which keeps the
+   uniform limits, and the strong maximum principle makes the difference constant on the
+   component of the set where it is positive within the side, against its boundary values and
+   the uniform limits. If `t ⟪a, b⟫ ≥ 2A`, the same holds with the slab replaced by the
+   hyperplane `{⟪x, a⟫ = −A}`, since `u^{t,b} ≥ 1 − δ` on `{⟪x, a⟫ ≥ −A}`; so `u^{t,b} ≥ u` on
+   `E` for all large `t`.
+2. The infimum `t_*` of the `t > 0` such that `u^{s,b} ≥ u` for all `s ≥ t` is `0`. Otherwise
+   `u^{t_*,b} ≥ u` by continuity, and either `inf (u^{t_*,b} − u) > 0` on the slab
+   `{|⟪x, a⟫| ≤ A}`, so `u^{t,b} > u` on the slab for `t` slightly below `t_*` by the gradient
+   bound (AllenCahnPhaseTransitions §2.1), and on its two sides by the comparison of step 1,
+   against the choice of `t_*`; or the infimum is `0`, approached at points `x_k` of the slab, and
+   the limit `u_∞` of the translates `u(· + x_k)` satisfies `u_∞^{t_*,b} ≥ u_∞` with equality at
+   `0`, hence everywhere (comparison of solutions, AllenCahnPhaseTransitions §2.1), so `u_∞` is
+   periodic in the direction `b`, against `u_∞ ≥ 1 − δ` on `{⟪x, a⟫ ≥ 2A}` and `u_∞ ≤ −1 + δ` on
+   `{⟪x, a⟫ ≤ −2A}`.
 3. So `∂_b u ≥ 0` for every `b` with `⟪a, b⟫ > 0`, by continuity for every `b` with
    `⟪a, b⟫ ≥ 0`, and `∂_b u = 0` for `b` orthogonal to `a`. Then `u = g(⟪a, x⟫)` with
    `g'' = W'(g)` and limits `±1`, and AllenCahnPhaseTransitions §1.2 identifies `g`.
@@ -691,6 +704,8 @@ counterexamples in dimension nine.
   some elliptic equations*, Duke Math. J. 103 (2000), 375–396.
 - M. T. Barlow, R. F. Bass, C. Gui, *The Liouville property and a conjecture of De Giorgi*, Comm.
   Pure Appl. Math. 53 (2000), 1007–1038.
+- I. Birindelli, F. Demengel, *One-dimensional symmetry for solutions of Allen Cahn fully
+  nonlinear equations*, arXiv:1002.2137, 2010. Proof of Theorem 4.1, Claims 1 and 2.
 - A. Farina, *Symmetry for solutions of semilinear elliptic equations in ℝᴺ and related
   conjectures*, Ricerche Mat. 48 (1999), suppl., 129–154.
 - M. del Pino, M. Kowalczyk, J. Wei, *On De Giorgi's conjecture in dimension N ≥ 9*, Ann. of
