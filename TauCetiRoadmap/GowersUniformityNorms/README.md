@@ -46,9 +46,10 @@ orthogonality, and its Freiman isomorphisms. It consumes the compact Fourier tra
 Parseval identity of **AlmostPeriodicityAndBohrSets** §5.1 for the Fourier identity on compact
 groups. It feeds the quasi-polynomial inverse theorem for the Gowers norms
 (**GowersInverseTheorem**), which takes from it the Gowers norms on `ℤ/N`, the Gowers norms of
-functions on integer intervals and their Freiman transport. **ClassicalErgodicTheory** is the
-ergodic neighbour: the Host–Kra seminorms of measure-preserving systems are the dynamical analogue
-of these norms, and neither roadmap builds them.
+functions on integer intervals and their Freiman transport. **HostKraSeminormsAndCubeMeasures** is the
+ergodic neighbour: it builds the Host–Kra seminorms of measure-preserving systems, the dynamical
+analogue of these norms, and identifies them with the Gowers norms of Layer 3 for ergodic
+rotations of compact metrizable abelian groups (its §4.1).
 
 **How to read the build.**
 
@@ -776,11 +777,12 @@ It does not own:
   their Parseval identity (its 1.1), and the count of three-term progressions through characters
   (its 1.2–1.3). Layer 5 bounds weighted counts of progressions of any length by Gowers norms,
   a different statement, and neither roadmap depends on the other.
-- **ClassicalErgodicTheory:** measure-preserving systems and their factors. The Host–Kra
-  seminorms of a measure-preserving system and its Host–Kra cube measures are not built there
-  and are outside this roadmap. The Gowers norm of Layer 3 on a compact abelian group is the
-  Host–Kra seminorm of the action of `G` on itself by translations; nothing here is stated for
-  general systems.
+- **ClassicalErgodicTheory:** measure-preserving systems and their factors.
+- **HostKraSeminormsAndCubeMeasures:** the Host–Kra cube measures and seminorms of a
+  measure-preserving system and the factors they define. The Gowers norm of Layer 3 on a compact
+  metrizable abelian group `G` is the Host–Kra seminorm of the action on `G` by translations of
+  a countable group mapped densely into `G`, which is proved there (its §4.1) from Layer 3 of
+  this roadmap; nothing here is stated for general systems.
 - **PolynomialOrbitsAndCubeGroups:** Host–Kra cube groups of filtered nilpotent groups and their
   Haar measures. Layer 0's cubes are configurations in abelian groups only.
 - **GowersInverseTheorem, NilsequenceEquidistribution:** every inverse theorem (for `U^3` and
