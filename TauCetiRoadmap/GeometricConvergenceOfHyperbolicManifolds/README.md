@@ -50,9 +50,7 @@ the GeometricallyFiniteKleinianGroups roadmap for the classification of elements
 elementary groups and Jørgensen's inequality; and on the LengthSpacesAndPointedLimitsDictionary
 roadmap for pointed Gromov–Hausdorff convergence. Its main consumers are the
 PositivityOfUniversalPairings roadmap (the real length spectrum and the geometric limits of
-orbifold fillings in Calegari–Freedman–Walker's §5), the ScalarCurvatureAndHyperbolicVolume roadmap
-(the convergence of orbifold fillings behind Calegari–Freedman–Walker's Theorem 5.5), and the
-GeometricallyFiniteKleinianGroups and TamenessAndTheCoveringTheorem roadmaps (algebraic and
+orbifold fillings in Calegari–Freedman–Walker's §5) and the GeometricallyFiniteKleinianGroups and TamenessAndTheCoveringTheorem roadmaps (algebraic and
 geometric limits). It belongs to the family of roadmaps on the path to Agol's virtual Haken
 theorem and the Calegari–Freedman–Walker positivity theorem.
 
@@ -972,10 +970,6 @@ GeometricTopologyPartII §§4.3–4.5; Mathlib
 - **PositivityOfUniversalPairings** uses the real length spectrum `σ` (§5.2) and the double,
   orthogeodesic and decomposition statements of §5.3 for Calegari–Freedman–Walker's Lemma 5.4, and the
   geometric convergence of orbifold fillings (§§4.2–4.4) inside the hyperbolic complexity.
-- **ScalarCurvatureAndHyperbolicVolume** uses §§4.2–4.4 for Calegari–Freedman–Walker's Theorem 5.5
-  and Lemma 5.7: simultaneous orbifold and manifold fillings as Kleinian quotients, their pointed
-  Gromov–Hausdorff and bi-Lipschitz convergence to the cusped manifold respecting the cusp tori, the
-  cores leaving every compact set, and the volumes with the tail estimate.
 - **GeometricallyFiniteKleinianGroups** cites §2.1 for the topology on `Hom(G, PSL(2, ℂ))`, §2.2 for
   the closedness of `D(G)`, and §6.1 for the thin part of a complete manifold of any volume.
 - **TamenessAndTheCoveringTheorem** uses algebraic and geometric limits (§2.4) and geometric
