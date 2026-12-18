@@ -83,7 +83,7 @@ Route: by independence and centring, the cross terms ∫ ⟨u, ξ_c⟩⟨u′, �
 
 Lean: `weightedLaw`, for a finite index type of weights.
 
-*Needs:* base 4.7; Mathlib `MeasureTheory.Measure.pi`, `ProbabilityTheory.iIndepFun`.
+*Needs:* EntropyProfilesAndGaussianModels §4.7; Mathlib `MeasureTheory.Measure.pi`, `ProbabilityTheory.iIndepFun`.
 
 **Checks.**
 
@@ -107,7 +107,7 @@ Route:
 
 Lean: `tendsto_integral_weightedLaw` states (b) for a sequence of weight families. N(0, Σ) is there any centred Gaussian measure (Mathlib `ProbabilityTheory.IsGaussian`) whose covariance form (`ProbabilityTheory.covarianceBilin`) is that of μ, which determines it. (a) is the case of bounded f.
 
-*Needs:* 1.1; MathematicalStatisticsAsymptotic 1.2, whose Lean form is `TauCeti.tendstoInDistribution_sum_of_lindeberg`; Tau Ceti `TauCeti.exists_setLIntegral_le_of_tendsto_lintegral`, `TauCeti.tendsto_lintegral_of_forall_exists_setLIntegral_le`; Mathlib `ProbabilityTheory.multivariateGaussian`, `MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_tendsto`, `MeasureTheory.tendsto_integral_of_dominated_convergence`.
+*Needs:* §1.1; MathematicalStatisticsAsymptotic §1.2, whose Lean form is `TauCeti.tendstoInDistribution_sum_of_lindeberg`; Tau Ceti `TauCeti.exists_setLIntegral_le_of_tendsto_lintegral`, `TauCeti.tendsto_lintegral_of_forall_exists_setLIntegral_le`; Mathlib `ProbabilityTheory.multivariateGaussian`, `MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_tendsto`, `MeasureTheory.tendsto_integral_of_dominated_convergence`.
 
 **Checks.**
 
@@ -122,7 +122,7 @@ Prove: for E = ℝ² with the Euclidean inner product, there are p, q, r with p�
 
 Route: if Σ₁₁ > 0, take p = Σ₁₁^(1/2), q = Σ₁₂/p and r = (Σ₂₂ − q²)^(1/2), real by the Cauchy–Schwarz inequality Σ₁₂² ≤ Σ₁₁Σ₂₂. If Σ₁₁ = 0, then Σ₁₂ = 0, and p = 0, q = Σ₂₂^(1/2), r = 0 work. γ_(p,q,r) is the centred Gaussian law with covariance entries p², pq, q² + r² (base 10.1), which are those of Σ. Then apply 1.2.
 
-*Needs:* 1.2; base 10.1.
+*Needs:* §1.2; EntropyProfilesAndGaussianModels §10.1.
 
 **Checks.**
 
@@ -159,7 +159,7 @@ The API:
 
 Route: the strictness clause of base 3.2 applied to Y ⊓ Y′ ≤ Y gives the zero case. Base 3.3(a), (c) give the invariance. The chain rule `TauCeti.labelEntropy_pair_eq_add` gives the conditional form, since the label of Y ⊓ Y′ is the pair (L_Y, L_(Y′)) up to an injective relabelling.
 
-*Needs:* base 3.1–3.3; ProbabilisticAndMetricNumberTheory 5.1a; Tau Ceti `TauCeti.labelEntropy_pair_eq_add`, `TauCeti.condLabelEntropy`.
+*Needs:* EntropyProfilesAndGaussianModels §§3.1–3.3; ProbabilisticAndMetricNumberTheory §5.1a; Tau Ceti `TauCeti.labelEntropy_pair_eq_add`, `TauCeti.condLabelEntropy`.
 
 **Checks.**
 
@@ -179,7 +179,7 @@ Route:
 - P(L ≠ L′) ≤ δ. Fano's inequality (EntropyAndSourceCoding 1.3), with the identity as estimator, gives H(L | L′) ≤ h(δ) + δ·log #Ω_I for δ ≤ 1/2, where h = `Real.binEntropy` is increasing on [0, 1/2]. The same holds for H(L′ | L).
 - h is continuous with h(0) = 0, so a small δ makes both terms at most ε/2.
 
-*Needs:* 2.1; EntropyAndSourceCoding 1.3; Mathlib `Real.binEntropy`, `Real.binEntropy_continuous`, `Setoid.comap`.
+*Needs:* §2.1; EntropyAndSourceCoding §1.3; Mathlib `Real.binEntropy`, `Real.binEntropy_continuous`, `Setoid.comap`.
 
 **Checks.**
 
@@ -224,7 +224,7 @@ The API:
 
 Lean: `Alphabet.IsSeedModel` and, for representing pairs, `Alphabet.IsRepresentation`.
 
-*Needs:* base 4.1, 7.1, 8.1, 8.4, 9.1, 10.1, and 9.3, used by a Check only; ContinuousRankLatticesAndFiltrations 10.1, 13.3; RealisationOfMatrixRankFunctionals 1.3.
+*Needs:* EntropyProfilesAndGaussianModels §4.1, §7.1, §8.1, §8.4, §9.1, §10.1, and §9.3, used by a Check only; ContinuousRankLatticesAndFiltrations §10.1, §13.3; RealisationOfMatrixRankFunctionals §1.3.
 
 **Checks.**
 
@@ -246,7 +246,7 @@ Route:
 - Base 5.3(c) gives ‖L^I_ϱ x‖² = ϱ²H(I) + 2ϱ⟨F(π_I), x⟩_I + ‖x‖², which is ‖y ∗ z‖² by 4.2(a) there, and ⟨w, y⟩ + ⟨w, z⟩ has the same value.
 - The criterion 4.2(f) there gives w = y ∗ z.
 
-*Needs:* 3.1; base 4.2, 5.3, 10.3; ContinuousRankLatticesAndFiltrationsPartII 4.1, 4.2.
+*Needs:* §3.1; EntropyProfilesAndGaussianModels §4.2, §5.3, §10.3; ContinuousRankLatticesAndFiltrationsPartII §4.1, §4.2.
 
 **Checks.**
 
@@ -266,7 +266,7 @@ Route:
 - *context.* By add, the labels F(x + x′) are F x ∗ F x′. By prod, the steps of F x′ and those of the labels of s lie in independent closed classes. The equality case of base 9.5, with m(F x′) = 0, leaves icr_F unchanged.
 - *unit* by base 9.6 over ℚ; *scale* by F(D_ξ x) = ξ·F x (base 10.3) and base 9.6; *pair* by base 10.3; PD is an axiom.
 
-*Needs:* 3.1; base 8.3–8.5, 9.5, 9.6, 10.3.
+*Needs:* §3.1; EntropyProfilesAndGaussianModels §§8.3–8.5, §9.5, §9.6, §10.3.
 
 **Checks.**
 
@@ -284,7 +284,7 @@ Then some sh and some row allocation w of (v, sh) satisfy J′(β₀) + Σ_k sh_
 
 Route: a row allocation determines its column sums sh. The row allocations of v form a compact set, a product of simplices, on which E(v, ·) is continuous, because negMulLog is continuous on [0, 1]. Take a cluster point (sh, w) along the product of the filter with ε → 0 (Mathlib `IsCompact.ultrafilter_le_nhds`). The subgradient inequality and the bound pass to the limit pointwise.
 
-*Needs:* base 8.2; Mathlib `IsCompact.ultrafilter_le_nhds`, `Real.continuous_negMulLog`.
+*Needs:* EntropyProfilesAndGaussianModels §8.2; Mathlib `IsCompact.ultrafilter_le_nhds`, `Real.continuous_negMulLog`.
 
 **Checks.**
 
@@ -325,7 +325,7 @@ Route:
 - (c) d_(k′)/2^(k′) lies in [d_k/2^k, (d_k + 1)/2^k). The two letters can differ only when some c/s(n), 0 < c < s(n), lies strictly inside this interval, which happens for at most s(n) − 1 of the 2^k values of d_k. Take the union over n ∈ I.
 - (d) The letter c is taken exactly by the integers d in the half-open interval [c·2^k/s(n), (c + 1)·2^k/s(n)), of length 2^k/s(n), which holds ⌊2^k/s(n)⌋ or ⌈2^k/s(n)⌉ integers. `Nat.pair_eq_pair` gives the injectivity on the mixed alphabet.
 
-*Needs:* base 1.1, 1.2, 4.1; Mathlib `Nat.pair`, `Nat.pair_eq_pair`, `Setoid.comap`.
+*Needs:* EntropyProfilesAndGaussianModels §1.1, §1.2, §4.1; Mathlib `Nat.pair`, `Nat.pair_eq_pair`, `Setoid.comap`.
 
 **Checks.**
 
@@ -341,14 +341,15 @@ Prove: let m be a seed model on N′, x a filtration on a finite I ⊆ N and ε 
 Route (outline):
 
 - The input lemma: for nonnegative filtrations x, x′ on a finite I that agree at all times t > T, with T ≥ 0, and have e_I(x_t, x′_t) ≤ ε at every t > 0, d(m.F x, m.F x′) ≤ T·ε.
-- x∘A and x∘A′ are nonnegative filtrations on J: they are ⊥ for t ≤ 0, and for t > 0 their levels are comaps of partitions supported on I, hence supported on J. They agree for t > T, where T ≥ 0 is the last time at which x has a value other than ⊤. By 2.2 their levels satisfy e_J((x∘A)_t, (x∘A′)_t) ≤ ε/max(T, 1) for a suitable δ. Then the input lemma gives d ≤ T·ε/max(T, 1) ≤ ε.
+- x∘A and x∘A′ are nonnegative filtrations on J: they are ⊥ for t ≤ 0, and for t > 0 their levels are comaps of partitions supported on I, hence supported on J. Choose any T ≥ 0 with x_t = ⊤ for every t > T, which exists by monotonicity and (v) of base 4.1. Then x∘A and x∘A′ agree for t > T. By 2.2 their levels satisfy e_J((x∘A)_t, (x∘A′)_t) ≤ ε/max(T, 1) for a suitable δ. Then the input lemma gives d ≤ T·ε/max(T, 1) ≤ ε.
 - The step that carries the difficulty is the input lemma. It bounds the distance of two images under F, whose paths need not be on a common chain, by an integral over levels of the entropy distances. The chain law alone gives distances only on common chains.
 
-*Needs:* 2.2, 3.1, 4.1; base 5.3, 10.3; ContinuousRankLatticesAndFiltrations 5.1, 5.2.
+*Needs:* §2.2, §3.1, §4.1; EntropyProfilesAndGaussianModels §4.1, §5.3, §10.3; ContinuousRankLatticesAndFiltrations §5.1, §5.2.
 
 **Checks.**
 
 - If A = A′, then δ is not used and the distance is 0, as the input lemma gives for e_I ≡ 0.
+- *T need not be a time at which x differs from ⊤.* Let N have a single coordinate, of size 2, let I = N and x = N_I(⊤). Then π^I = π_∅ = ⊤ (base 1.2), so x is ⊥ for t ≤ −1 and ⊤ for t > −1. The last time at which x differs from ⊤ is −1, and T = 0 serves. On the empty alphabet Ω has one point, every partition is ⊤, and every T ≥ 0 serves.
 
 (AAC26, SRI/SetoidComap.lean for the statement, SRI/IoiIicInterIoi.lean for the input lemma.) The source states it for every alphabet N′ and every filtration x on I.
 
@@ -373,7 +374,7 @@ Route:
 
 Lean: `Alphabet.IsSeedModel.exists_of_countable` states (c) for every alphabet with countably many coordinates, with the same system M.
 
-*Needs:* 4.1, 4.2, 3.1, 3.4; base 5.3, 8.7, 9.3, 10.1; ContinuousRankLatticesAndFiltrations 4.1, 5.2, 6.2, 13.3; ContinuousRankLatticesAndFiltrationsPartII 4.2; RealisationOfMatrixRankFunctionals 3.3.
+*Needs:* §4.1, §4.2, §3.1, §3.4; EntropyProfilesAndGaussianModels §5.3, §8.7, §9.3, §10.1; ContinuousRankLatticesAndFiltrations §4.1, §5.2, §6.2, §13.3; ContinuousRankLatticesAndFiltrationsPartII §4.2; RealisationOfMatrixRankFunctionals §3.3.
 
 **Checks.**
 
@@ -417,7 +418,7 @@ The API: (chain) and (normal) agree on pairs on a common chain, and by base 10.2
 
 Lean: `Alphabet.IsGaussianGeometry`.
 
-*Needs:* base 2.2, 4.2, 4.6, 10.1, 10.2; ContinuousRankLatticesAndFiltrations 10.1, 12.1, and 13.3, used by a Check only; ContinuousRankLatticesAndFiltrationsPartII 4.1, 4.2; RealisationOfMatrixRankFunctionals 1.3.
+*Needs:* EntropyProfilesAndGaussianModels §2.2, §4.2, §4.6, §10.1, §10.2; ContinuousRankLatticesAndFiltrations §10.1, §12.1, and §13.3, used by a Check only; ContinuousRankLatticesAndFiltrationsPartII §4.1, §4.2; RealisationOfMatrixRankFunctionals §1.3.
 
 **Checks.**
 
@@ -432,7 +433,7 @@ Prove: for a Gaussian geometry, g·y = (a ↦ φ_g(y_a)) is an action of 𝒢 on
 
 Route: ContinuousRankLatticesAndFiltrationsPartII 8.2(d) for the isometries, ∗, dilations and joint rank measures. Shifts act on levels only, and first moments and pairings are functions of joint rank measures. Equivariance is the axiom. A rank-preserving morphism commutes with images, preimages, sums and intersections, so it carries the family generated by a set onto the family generated by its image (ContinuousRankLatticesAndFiltrations 9.4). The image of a step (F x)_a is the step (F(g·x))_a, and g·x is finitely supported (base 4.4).
 
-*Needs:* 5.1; base 4.4; ContinuousRankLatticesAndFiltrations 9.3, 9.4, 12.1; ContinuousRankLatticesAndFiltrationsPartII 8.2.
+*Needs:* §5.1; EntropyProfilesAndGaussianModels §4.4; ContinuousRankLatticesAndFiltrations §9.3, §9.4, §12.1; ContinuousRankLatticesAndFiltrationsPartII §8.2.
 
 **Checks.**
 
@@ -459,7 +460,7 @@ Route:
   - F x′ ∈ E: both pairings vanish by the disjoint clause of (b).
   - E is stable under ∗, and F(x + x′) = F x ∗ F x′.
 
-*Needs:* 5.1; base 4.5, 5.3, 5.5, 8.5, 10.3; ContinuousRankLatticesAndFiltrationsPartII 4.2, 9.1, 9.2.
+*Needs:* §5.1; EntropyProfilesAndGaussianModels §4.5, §5.3, §5.5, §8.5, §10.3; ContinuousRankLatticesAndFiltrationsPartII §4.2, §9.1, §9.2.
 
 **Checks.**
 
@@ -483,7 +484,7 @@ Route:
   - Equal joint laws under the uniform law give equal fibre counts. So base 2.3 gives a renaming g with g·Y = Y and g·Y′ = Y″.
   - By 5.2 the pairing is invariant: ⟨F(F(Y)), F(F(Y′))⟩ = ⟨F(F(Y)), F(F(Y″))⟩ = 0, by the disjoint clause of 5.3(b). Hence d² = H_I(Y) + H_I(Y′).
 
-*Needs:* 2.1, 5.2, 5.3; base 2.3, 3.3, 4.5, 4.7, 5.3; Tau Ceti `TauCeti.labelEntropy_pair_eq_add_iff_indepFun`; Mathlib `Nat.left_le_pair`.
+*Needs:* §2.1, §5.2, §5.3; EntropyProfilesAndGaussianModels §2.3, §3.3, §4.5, §4.7, §5.3; Tau Ceti `TauCeti.labelEntropy_pair_eq_add_iff_indepFun`; Mathlib `Nat.left_le_pair`.
 
 **Checks.**
 
@@ -497,18 +498,17 @@ Prove: let a Gaussian geometry satisfy (prod) for the finitely supported filtrat
 
 Route:
 
-- Let ε > 0. By ContinuousRankLatticesAndFiltrations 6.4(a), y is a d-limit of finite-step filtrations whose values are values of y. Replace each value by a nearby member of the step family, and make the replacements decreasing by taking sums of the later ones. For finite-step filtrations with levels in a bounded range, d is controlled by the levelwise rank distances (5.1 there). This gives a finite-step z° with d(y, z°) < ε, all of whose values lie in the family generated by finitely many steps of filtrations on one finite set K.
+- Let ε > 0. The step family is a submodule system (ContinuousRankLatticesAndFiltrations 9.4), so its members in Sub(1) contain ⊥ = 0 and ⊤ = W and are closed under sums, the joins of Sub(1). They are dense for rank distance by hypothesis. So 6.4(b) there gives a finite-step z° with d(y, z°) < ε and all values in the step family. By the normal form 9.4(a) there, each value is generated by finitely many steps, and finitely many finitely supported filtrations are filtrations on one finite set K (base 4.3). So all values of z° lie in the family generated by finitely many steps of filtrations on K.
 - On the mixed alphabet, a size-preserving permutation exchanging K with a disjoint copy gives g ∈ 𝒢 (base 2.4). Then g·z° has its values in the step family of filtrations on g(K), which is independent of that on K (prod, base 7.1).
 - Base 7.3(b), with const_0 in the other slots, gives d(z°, g·z°)² = 2(‖z°‖² − m(z°)²) = 2d(z°, const_(m(z°)))².
 - Since g·y = y, d(z°, g·z°) ≤ 2d(y, z°) < 2ε. So d(z°, const_(m(z°))) < 2^(1/2)ε, and d(y, const_(m(y))) < (2 + 2^(1/2))ε, because abs(m(y) − m(z°)) ≤ d(y, z°) by Cauchy–Schwarz (ContinuousRankLatticesAndFiltrations 5.1). As ε is arbitrary, y = const_(m(y)).
 
-*Needs:* 5.1, 5.2; base 2.4, 7.1, 7.3; ContinuousRankLatticesAndFiltrations 5.1, 5.2, 6.4, 9.4, 13.3.
+*Needs:* §5.1, §5.2; EntropyProfilesAndGaussianModels §2.4, §4.3, §7.1, §7.3; ContinuousRankLatticesAndFiltrations §5.1, §6.4, §9.4, §13.3.
 
 **Checks.**
 
 - const_c is fixed (5.2) and has m(const_c) = c, as the statement requires.
 - d(z, const_(m(z)))² = ‖z‖² − m(z)² is the variance of μ_z (ContinuousRankLatticesAndFiltrations 5.1). It vanishes exactly for constant filtrations.
-
 (AAC26, GM/GaussianGeometry.lean.) The source states this over a field K; the route divides nowhere.
 
 ### Examples
@@ -550,7 +550,7 @@ Route:
 - *(L6) and chain.* o^ι ⊆ shift_s(o^ι) by (f4), and rel(shift_s(o^ι), o^ι) = card(ι)·s by (f5) and additivity of rel on direct sums. Values of lattice words are monotone in the generators, so e(G) ⊆ e(G∘σ_s) for s ≥ 0. Pass to limits.
 - *Tails.* The Lipschitz bound of 3.3 there against the constant families G(σ_(±φ)(a₀)), with (f6).
 
-*Needs:* ContinuousRankLatticesAndFiltrations 10.1; LatticeSystemsWithRealScalingAndPlaces 3.1, 3.3; RealisationOfMatrixRankFunctionals 2.1, 3.3, 3.4.
+*Needs:* ContinuousRankLatticesAndFiltrations §10.1; LatticeSystemsWithRealScalingAndPlaces §3.1, §3.3; RealisationOfMatrixRankFunctionals §2.1, §3.3, §3.4.
 
 **Checks.**
 
@@ -574,7 +574,7 @@ Route:
 - *(f2).* Every value of a lattice word at G∘σ_ϑ containing P = O_(φ−ϑ) has its relative size over P^ι computed from its normal-form data (2.3 there). By the rank–nullity of LatticeSystemsWithRealScalingAndPlaces 3.3(a), it is a difference of two values of r at level φ, by 9.4 and (r3), and so does not depend on ϑ. Relative sizes of two values reduce to these, through e ∩ 1⁻¹e′.
 - *Log index.* v[U∘l] + O_φ^ρ is a lattice by (L3), and contains O_φ^ρ of log index −card(ρ)·φ. Its relative size over O_φ^ρ is r_φ(v, l) by 9.5 there.
 
-*Needs:* 6.1; RealisationOfMatrixRankFunctionals 2.3, 9.1, 9.4, 9.5; LatticeSystemsWithRealScalingAndPlaces 3.1–3.3.
+*Needs:* §6.1; RealisationOfMatrixRankFunctionals §2.3, §9.1, §9.4, §9.5; LatticeSystemsWithRealScalingAndPlaces §§3.1–3.3.
 
 **Checks.**
 
@@ -601,7 +601,7 @@ Route:
 - Closed subspaces are determined by their truncations (4.3(b) there). This gives (1)–(3) from the corresponding properties of G, with (C3) for (3). (4) follows because e commutes with the operations of lattice words and preserves δ. For (5), trunc_φ(v[U∘l]) = e(v[U_N∘l] + O_φ^ρ), and 6.2 applies.
 - *Consequences.* Monotonicity, (2) with (3), and axiom (iv) of ContinuousRankLatticesAndFiltrations 10.1 with the identity matrix.
 
-*Needs:* 6.2; LatticeSystemsWithRealScalingAndPlaces 3.2, 4.1, 4.3, 10.1, and 4.5, 6.1, used by the Check only; ContinuousRankLatticesAndFiltrations 10.1; RealisationOfMatrixRankFunctionals 9.5.
+*Needs:* §6.2; LatticeSystemsWithRealScalingAndPlaces §3.2, §4.1, §4.3, §10.1, and §4.5, §6.1, used by the Check only; ContinuousRankLatticesAndFiltrations §10.1; RealisationOfMatrixRankFunctionals §9.5.
 
 **Checks.**
 
@@ -629,7 +629,7 @@ Route:
 - *Log index.* For a Q-admissible s, X = Σ_i s.v_i·scale_(−s.β_i)(U(s.x_i)) is closed, and ind(trunc_φ X) = f(s_φ) by 6.3(5). mono gives f(s) ≤ f(s_φ). Replacing the appended columns one at a time, with triangular, mono and add, gives f(s_φ) ≤ f(s) + Σ_j G(‖s.x_(c(j))‖, s.β_(c(j)) + φ) → f(s). Then X is a lattice with ind X = lim ind(trunc_φ X) = f(s) (LatticeSystemsWithRealScalingAndPlaces 4.3(c)).
 - *Dense generation.* The truncations of 6.3(4) are values of lattice words at the family scale_β(U(x)).
 
-*Needs:* 6.3; base 4.2, 5.3, 5.5, 8.1–8.6; LatticeSystemsWithRealScalingAndPlaces 4.1, 4.3, and 3.2, used by a Check only; RealisationOfMatrixRankFunctionals 9.1; Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`.
+*Needs:* §6.3; EntropyProfilesAndGaussianModels §4.2, §5.3, §5.5, §§8.1–8.6; LatticeSystemsWithRealScalingAndPlaces §4.1, §4.3, and §3.2, used by a Check only; RealisationOfMatrixRankFunctionals §9.1; Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`.
 
 **Checks.**
 
@@ -651,7 +651,7 @@ Route: call a closed S scaled if q·S = scale_t(S).
 - (b) For x′ = x and β = β′ = 0, equality of the log indices gives q·scale_(−t)(U(x)) ⊆ U(x), since ind is strictly increasing on lattices. With the labels zero and x, it gives equal truncations, hence q·U(x) = scale_t(U(x)) after applying scale_t, which inverts scale_(−t) and commutes with q·1 (4.4(a), (b) there). For x = zero this reads q·o = scale_t(o). Then (a) applies to the generators scale_β(U(x)).
 - (c) unit is the hypothesis of (b) with t = 0, for every q ≠ 0.
 
-*Needs:* 6.4; base 8.1, 8.4; LatticeSystemsWithRealScalingAndPlaces 3.2, 3.3, 4.1–4.4; RealisationOfMatrixRankFunctionals 3.4; ContinuousRankLatticesAndFiltrations 10.1.
+*Needs:* §6.4; EntropyProfilesAndGaussianModels §8.1, §8.4; LatticeSystemsWithRealScalingAndPlaces §3.2, §3.3, §§4.1–4.4; RealisationOfMatrixRankFunctionals §3.4; ContinuousRankLatticesAndFiltrations §10.1.
 
 **Checks.**
 
@@ -683,7 +683,7 @@ Route:
 - For Q-admissible s every label satisfies Q, and the column filtrations of s for F and F′ have the same ranks. So icr_(F′)(s) = J(s).
 - The step family of (M′, F′, Q) is that of (M, F, Q), whose closure is M′.
 
-*Needs:* 3.1; base 8.5, 9.1; ContinuousRankLatticesAndFiltrations 9.4, 12.5.
+*Needs:* §3.1; EntropyProfilesAndGaussianModels §8.5, §9.1; ContinuousRankLatticesAndFiltrations §9.4, §12.5.
 
 **Checks.**
 
@@ -709,7 +709,7 @@ The route uses CA(Q, J) and pair in step 1, unit in step 2, and scale and pair i
 
 Lean: `Alphabet.exists_isRepresentation`.
 
-*Needs:* 6.4, 6.5, 7.1, 3.1; base 4.2, 8.3–8.5, 9.1, 10.1; LatticeSystemsWithRealScalingAndPlaces 4.2, 4.4, 5.1, 5.3, 9.1–9.3; ContinuousRankLatticesAndFiltrations 10.1, 12.5.
+*Needs:* §6.4, §6.5, §7.1, §3.1; EntropyProfilesAndGaussianModels §4.2, §§8.3–8.5, §9.1, §10.1; LatticeSystemsWithRealScalingAndPlaces §4.2, §4.4, §5.1, §5.3, §§9.1–9.3; ContinuousRankLatticesAndFiltrations §10.1, §12.5.
 
 **Checks.**
 
@@ -748,7 +748,7 @@ Route:
 - (d) On a common chain, pair turns both brackets of (c) into G(d_I, ϑ), and 4∫_0^∞ G(d, ϑ) dϑ = 2E max(dZ, 0)² = d². The bound: J(T(x, x′, 0)) = ∫ max(s − t, 0) dν ≤ ∫ abs(s − t) dν ≤ d by Cauchy–Schwarz at total mass 1.
 - (e) x and D_ξ x are on a common chain (base 5.3(d)). By (b), (d) and ContinuousRankLatticesAndFiltrationsPartII 4.1(b), d(F(D_ξ x), ξ·F x)² = ξ²‖x‖² + ξ²‖x‖² − 2ξ²‖x‖² = 0. Convexity is base 9.4.
 
-*Needs:* 3.1; base 5.3, 5.5, 8.4, 9.3, 9.4; ContinuousRankLatticesAndFiltrations 5.1; ContinuousRankLatticesAndFiltrationsPartII 4.1.
+*Needs:* §3.1; EntropyProfilesAndGaussianModels §5.3, §5.5, §8.4, §9.3, §9.4; ContinuousRankLatticesAndFiltrations §5.1; ContinuousRankLatticesAndFiltrationsPartII §4.1.
 
 **Checks.**
 
@@ -765,7 +765,7 @@ abs(f(s) − f(s′)) ≤ Σ_i d(F x_i, F x′_i).
 
 Route: base 8.7 gives f(s) − f(s′) ≤ Σ_i J(T(x_i, x′_i, 0)), and 8.1(d) bounds each term by d(F x_i, F x′_i). Exchange s and s′.
 
-*Needs:* 8.1; base 8.7.
+*Needs:* §8.1; EntropyProfilesAndGaussianModels §8.7.
 
 **Checks.**
 
@@ -786,7 +786,7 @@ Route:
 
 Lean: `Alphabet.IsRepresentation.tendsto_rel_wordValue`.
 
-*Needs:* 8.1; base 9.7, and 9.3, 9.4, used by the Checks only; RealisationOfMatrixRankFunctionals 1.3, 3.2.
+*Needs:* §8.1; EntropyProfilesAndGaussianModels §9.7, and §9.3, §9.4, used by the Checks only; RealisationOfMatrixRankFunctionals §1.3, §3.2.
 
 **Checks.**
 
@@ -809,7 +809,7 @@ Route: apply base 9.7 to the constant filter, with M_i = N = M, the filtrations 
 
 Lean: `Alphabet.IsRepresentation.rel_colSpan_eq`.
 
-*Needs:* 8.1, 8.3; base 9.7, and 5.5, 9.4, used by the Checks only.
+*Needs:* §8.1, §8.3; EntropyProfilesAndGaussianModels §9.7, and §5.5, §9.4, used by the Checks only.
 
 **Checks.**
 
@@ -832,7 +832,7 @@ Route:
 
 Lean: `Alphabet.IsRepresentation.exists_action`.
 
-*Needs:* 8.4; RealisationOfMatrixRankFunctionals 2.1, 3.1, 3.3; ContinuousRankLatticesAndFiltrations 9.3, 10.1, 12.1, 12.5; base 8.3, and 4.4, used by a Check only.
+*Needs:* §8.4; RealisationOfMatrixRankFunctionals §2.1, §3.1, §3.3; ContinuousRankLatticesAndFiltrations §9.3, §10.1, §12.1, §12.5; EntropyProfilesAndGaussianModels §8.3, and §4.4, used by a Check only.
 
 **Checks.**
 
@@ -866,7 +866,7 @@ The API: by 8.5, 𝒢 acts on M by rank-preserving morphisms with φ_g((F x)_b) 
 
 Lean: `Alphabet.IsRepresentedModel`.
 
-*Needs:* 3.1, 5.1, 8.5; base 8.4, 8.5.
+*Needs:* §3.1, §5.1, §8.5; EntropyProfilesAndGaussianModels §8.4, §8.5.
 
 **Checks.**
 
@@ -891,7 +891,7 @@ Route:
   - Each axiom of CA, PD, unit, scale and convex is an equality or inequality between values at systems built from s. Lifts commute with the constructions of these systems: with sums and dilations by base 4.5, D_ξ L^I_ϱ = L^I_(ξϱ) D_ξ, and with renamings on I. So the axioms pass to the limit.
   - (star) passes by 3.4. pair holds by (b).
 
-*Needs:* 3.2–3.4; base 4.4, 4.5, 5.3, 8.4–8.6, 9.5; Mathlib `IsCompact.ultrafilter_le_nhds`, `Ultrafilter.of`.
+*Needs:* §§3.2–3.4; EntropyProfilesAndGaussianModels §4.4, §4.5, §5.3, §§8.4–8.6, §9.5; Mathlib `IsCompact.ultrafilter_le_nhds`, `Ultrafilter.of`.
 
 **Checks.**
 
@@ -918,7 +918,7 @@ Route:
   - By prod and base 7.3(b), with first moments 0 (base 10.3), d(A ∗ B₀, A₀ ∗ B)² = ‖x‖² + ‖x′‖².
   - By (a), d(F(x + x′), F x) ≤ ‖x′‖, d(F(x + x′), F x′) ≤ ‖x‖ and d(F x, F x′)² = ‖x‖² + ‖x′‖², while ‖F(x + x′)‖² = ‖x‖² + ‖x′‖² (8.1(b), base 5.5). So ⟨F x, F x′⟩ = 0, ⟨F(x + x′), F x⟩ ≥ ‖x‖² and ⟨F(x + x′), F x′⟩ ≥ ‖x′‖². The criterion 4.2(f) there gives F(x + x′) = F x ∗ F x′.
 
-*Needs:* 9.2, 8.1, 3.2; base 4.5, 5.3, 5.5, 7.3, 10.3; ContinuousRankLatticesAndFiltrationsPartII 4.1, 4.2.
+*Needs:* §9.2, §8.1, §3.2; EntropyProfilesAndGaussianModels §4.5, §5.3, §5.5, §7.3, §10.3; ContinuousRankLatticesAndFiltrationsPartII §4.1, §4.2.
 
 **Checks.**
 
@@ -935,20 +935,33 @@ Route (outline):
 
 - *Nonempty sets.* A filtration on I is one on I ∪ {n} for every coordinate n (base 4.3), so I and I′ may be enlarged by fresh coordinates and taken nonempty and still disjoint. Then T = F_m(F(π_I)) and T′ = F_m(F(π_(I′))) have mean 0 and the atomless rank measures of H(I)^(1/2)Z and H(I′)^(1/2)Z (base 10.3). Their steps lie in the step families of the seed on I and on I′, which are independent closed classes after generation (seed prod, base 7.1(a)).
 - *Words.* The ranks of rectangle products S ⊠ T, of S and of T are ranks of subspace words in the steps (F x)_a with x a filtration on I or on I′, since S ⊠ T is an intersection of preimages under coordinate projections.
-- *Maps with separated steps.* For n ∈ ℕ, graded images along a fine chain of steps of T, and then along one of steps of the graded image of T′ (ContinuousRankLatticesAndFiltrations 12.4(b), base 7.4), give a mass-one system N_n over ℚ with independent closed classes 𝒱_n and 𝒱′_n, and maps G_n, G′_n from L² filtrations of M_m to those of N_n. G_n carries filtrations with steps in the seed's class on I to filtrations with steps in 𝒱_n, and G′_n does the same from I′ to 𝒱′_n, with ‖G_n(n·T)‖, ‖G′_n(n·T′)‖ ≤ 1/(n + 1). Put F_n(zero) = const_0, F_n(x) = G_n(F_m(L^I_n x)) for a nonzero filtration x on I, and F_n(x) = G′_n(F_m(L^(I′)_n x)) for a nonzero filtration x on I′.
-- *Integrated ranks.* Let s be admissible with labels x_i on I or on I′, and write x_i = y_i + y′_i with y_i on I, y′_i on I′ and one of them zero. The labels F_n(x_i) lie within 2/(n + 1) of G_n(F_m(L^I_n y_i)) ∗ G′_n(F_m(L^(I′)_n y′_i)), which changes icr by at most 2·card(κ)/(n + 1) (base 9.4). The graded images change icr by at most 2·card(ρ)/(n + 1) in each direction. From above, the comparison value is icr_m at the lifts L^(I∪I′)_n x_i (seed add, base 4.5), which tends to J(s) (9.2(a)). From below, it is the value at the labels (τ·T ∗ F_m(L^I_n y_i)) ∗ (σ·T′ ∗ F_m(L^(I′)_n y′_i)), for every τ, σ ≥ 0, which is at least J(s) by the decrease clause of base 9.5 (seed prod, 3.2, 9.2(a)). So icr_(F_n)(s) → J(s).
-- *The analytic lemma* gives that lower bound. Let z be a filtration with mean 0 and no atom, and let filtrations y_i have steps W below −ξ and 0 above ξ. Passing the labels ϱ·z ∗ y_i to their graded images along a chain of steps of z, with levels g_j, lowers the integrated column rank by at most Σ_j 2ξ·card(κ)·μ_z([g_j − 2ξ/ϱ, g_j + 2ξ/ϱ)). This tends to 0 as ϱ → ∞, since μ_z has no atom. It is applied to z = T and to the graded image of T′.
-- *Passage to the limit.* For all large n, when every lift involved is nonnegative (base 4.4), the steps of F_n at filtrations on I lie in 𝒱_n, and those on I′ in 𝒱′_n. The steps W and 0 of F_n(zero) lie in both. So the words for S ⊠ T, S and T satisfy the product formula at the steps of F_n. Let Q′ be the paths that are filtrations on I or on I′. It contains zero, F_n(zero) = const_0, and icr_(F_n) → J on Q′-admissible systems. So 8.3 passes the formula to F.
-- The step that carries the difficulty is the lower bound for icr_(F_n): the graded images that separate the steps on I from those on I′ must lose almost no integrated rank.
+- *Shifted frames.* Let C : W = c_0 ⊇ ⋯ ⊇ c_k = 0 be a chain in a closed class 𝒲 of a mass-one system, with the graded system gr_C, the lax map gr and the frames fr of base 7.4, and put e(θ) = Σ_j θ_j·(rank c_j − rank c_(j+1)) for θ ∈ ℝ^k. For an L² filtration y and offsets θ, the shifted frame Φ_θ(y) has the value fr((y_(a+θ_j))_j) at level a. Its steps lie in the frame class of base 7.4 when those of y lie in 𝒲. For θ = 0 it is gr∘y, which keeps the rank of every step (ContinuousRankLatticesAndFiltrations 12.4(b)), hence the rank law and the norm, and does not increase d (ContinuousRankLatticesAndFiltrationsPartII 8.2(a)). Piece by piece, Φ_θ moves the j-th piece down by θ_j: Φ_θ(y) = Φ_θ(const_0) ∗ gr∘y, where Φ_θ(const_0) has mean −e(θ) and Φ_(−θ)(const_0) undoes it. Hence:
+  - Φ_θ does not increase d (4.2(e) there);
+  - icr at the labels Φ_θ(y_i) is icr at the labels gr∘y_i minus card(ρ)·e(θ), by the box inequality (base 9.5) for Φ_θ(const_0) and for Φ_(−θ)(const_0). By base 9.2 it is at most icr at the labels y_i plus card(ρ)·abs(e(θ));
+  - if m(y) = 0, then abs(e(θ)) = abs(m(Φ_θ(y))) ≤ ‖Φ_θ(y)‖, by the Cauchy–Schwarz inequality at mass 1 (ContinuousRankLatticesAndFiltrations 5.1).
+- *Offsets for n·T.* For η > 0, truncate n·T at a large level and discretise it with a fine mesh (ContinuousRankLatticesAndFiltrations 3.3, 6.4(a)). This gives a finite-step V° with d(n·T, V°) ≤ η, whose values are W, 0 and steps of T. Let C be the chain of these values, and θ_j the largest level at which V° equals c_j. Then Φ_θ(V°) = const_0, so ‖Φ_θ(n·T)‖ ≤ η and abs(e(θ)) ≤ η.
+- *The analytic lemma.* Let z have mean 0 and no atom, and let C consist of W, 0 and steps of z. For all labels y_i, shifts β and ε > 0, icr at the labels ϱ·z ∗ y_i is at most icr at the labels gr∘y_i plus ε, for all large ϱ.
+  - *Bounded steps.* Let β = 0, let every y_i have steps W below −ξ and 0 above ξ, and let g_j be the level of c_j for each c_j that is a step of z. Passing the labels ϱ·z ∗ y_i to their graded images lowers icr by at most the sum over these j of 2ξ·card(κ)·μ_z([g_j − 2ξ/ϱ, g_j + 2ξ/ϱ)), which tends to 0 as ϱ → ∞, since μ_z has no atom. Every step of z is comparable with every member of C, so gr∘(ϱ·z) and gr∘y_i have the joint rank measure of ϱ·z and y_i. The criterion ContinuousRankLatticesAndFiltrationsPartII 4.2(f), with 8.2(a) there, then gives gr∘(ϱ·z ∗ y_i) = gr∘(ϱ·z) ∗ gr∘y_i. Its first summand has mean 0, so the box inequality bounds icr at these labels by icr at the labels gr∘y_i.
+  - *Passage to L².* The labels to which the lemma is applied do not have bounded steps: already the lifted label of zero is n·T, with an unbounded Gaussian rank law. Move each shift into its label, y_i ↦ shift_(β_i)(y_i), which leaves the column filtration unchanged (base 9.1). Truncate the labels at ±A (ContinuousRankLatticesAndFiltrations 3.3), which moves them by d-distances tending to 0 as A → ∞. Both sides change by at most the sum of these distances (base 9.4; ContinuousRankLatticesAndFiltrationsPartII 4.2(e), 8.2(a)). Fix A so that the sum is below ε/3, let ϱ → ∞ at this A, and only then remove the truncation.
+  - *Transfer of a common lower bound.* With the formula for icr at shifted frames: if L ≤ icr at the labels τ·z ∗ y_i for every τ ≥ 0, then L − card(ρ)·abs(e(θ)) ≤ icr at the labels Φ_θ(y_i). Only a bound valid for every τ passes; nothing is compared at a single τ.
+- *Maps with separated steps.* Grade M_m along the chain C of steps of T chosen for n·T and η = 1/(n + 1). Then grade gr_C(M_m) along a chain C′ of steps of gr_C∘T′, chosen in the same way for n·(gr_C∘T′), with offsets θ′ and shifted frames Φ′. For y with steps in the seed's class on I put G_n(y) = gr_(C′)∘Φ_θ(y), and for y′ with steps in the seed's class on I′ put G′_n(y′) = Φ′_(θ′)(gr_C∘y′). So one class receives the shifted frame and the other ordinary grading, and the roles are exchanged in the second grading. Base 7.4, applied twice, gives a mass-one system N_n over ℚ with independent closed classes 𝒱_n and 𝒱′_n containing the steps of every G_n(y) and of every G′_n(y′), and ‖G_n(n·T)‖, ‖G′_n(n·T′)‖ ≤ 1/(n + 1). gr_C commutes with the operations on the class on I′ (base 7.2, 7.4), so Φ_θ(y ∗ y′) = Φ_θ(y) ∗ gr_C∘y′, and G_n(y) ∗ G′_n(y′) is Φ′_(θ′)(Φ_θ(y ∗ y′)). Apply the bounds above to each grading in turn, with z = T and then z = gr_C∘T′, which has mean 0 and no atom because gr_C keeps the rank law, and with the associativity of base 7.3(c):
+  - icr at the labels G_n(y_i) ∗ G′_n(y′_i) is at most icr at the labels y_i ∗ y′_i plus 2·card(ρ)/(n + 1);
+  - if L ≤ icr at the labels (τ·T ∗ y_i) ∗ (σ·T′ ∗ y′_i) for all τ, σ ≥ 0, then L − 2·card(ρ)/(n + 1) ≤ icr at the labels G_n(y_i) ∗ G′_n(y′_i).
 
-*Needs:* 9.2, 9.3, 8.3, 3.2; base 4.3–4.5, 7.1, 7.4, 9.4, 9.5, 10.3; ContinuousRankLatticesAndFiltrations 12.4, 13.3.
+  Put F_n(zero) = const_0, F_n(x) = G_n(F_m(L^I_n x)) for a nonzero filtration x on I, and F_n(x) = G′_n(F_m(L^(I′)_n x)) for a nonzero filtration x on I′.
+- *Integrated ranks.* Let s be admissible with labels x_i on I or on I′, and write x_i = y_i + y′_i with y_i on I, y′_i on I′ and one of them zero. The labels F_n(x_i) lie within 2/(n + 1) of G_n(F_m(L^I_n y_i)) ∗ G′_n(F_m(L^(I′)_n y′_i)), which changes icr by at most 2·card(κ)/(n + 1) (base 9.4). From above, the comparison value is icr_m at the lifts L^(I∪I′)_n x_i (seed add, base 4.5), which tends to J(s) (9.2(a)). From below, J(s) is a lower bound, common to all τ, σ ≥ 0, for icr_m at the labels (τ·T ∗ F_m(L^I_n y_i)) ∗ (σ·T′ ∗ F_m(L^(I′)_n y′_i)), by the decrease clause of base 9.5 (seed prod, 3.2, 9.2(a)), and the second bound transfers it. So icr_(F_n)(s) → J(s).
+- *Passage to the limit.* For all large n, when every lift involved is nonnegative (base 4.4), the steps of F_n at filtrations on I lie in 𝒱_n, and those on I′ in 𝒱′_n. The steps W and 0 of F_n(zero) lie in both. So the words for S ⊠ T, S and T satisfy the product formula at the steps of F_n. Let Q′ be the paths that are filtrations on I or on I′. It contains zero, F_n(zero) = const_0, and icr_(F_n) → J on Q′-admissible systems. So 8.3 passes the formula to F.
+- The step that carries the difficulty is the analytic lemma: the graded images that separate the steps on I from those on I′ must lose almost no integrated rank once the lift is large.
+
+*Needs:* §9.2, §9.3, §8.3, §3.2; EntropyProfilesAndGaussianModels §§4.3–4.5, §§7.1–7.4, §9.1, §9.2, §9.4, §9.5, §10.3; ContinuousRankLatticesAndFiltrations §3.3, §5.1, §6.4, §12.4, §13.3; ContinuousRankLatticesAndFiltrationsPartII §4.2, §8.2.
 
 **Checks.**
 
 - *An empty set.* For I′ = ∅ the statement needs no route. The only filtration on ∅ is zero (base 4.3), and the steps W and 0 of F(zero) = const_0 generate the least closed class (base 7.1, Checks). Over ℚ its members in κ coordinates are the V ⊗ W for subspaces V ⊆ ℚ^κ, and rank(S ⊠ (V ⊗ W)) = rank(S)·dim V = rank(S)·rank(V ⊗ W) at mass 1.
+- *Ordinary grading does not shrink n·T.* gr∘y has the rank law of y, so ‖gr_C∘(n·T)‖ = n·H(I)^(1/2) for every chain C. For I = {(0, 0)}, a coordinate of size 2, this is n·(log 2)^(1/2) > 1/(n + 1) for n ≥ 1. The offsets of the shifted frames are what make ‖Φ_θ(n·T)‖ small.
 - *The lifted maps do not satisfy the hypothesis of 8.3.* For K = I ∪ I′ nonempty, x ↦ F_m(L^K_n x) sends zero to n·F_m(F(π_K)) (3.2, Checks), whose step at level 0 has rank P(n·H(K)^(1/2)Z ≥ 0) = 1/2 for n ≥ 1, while (F zero)_0 = W has rank 1. This is the negative control of 8.3 for F_i(zero) = const_0; the maps F_n send zero to const_0.
 
-(AAC26, SRI/InfiniteExistsNotMemFinset.lean for the statement, SRI/GaussianSeedModelTop.lean for the maps F_n and their integrated ranks, SRI/CardBound2.lean and SRI/AtTopGe.lean for the analytic lemma, SRI/SubLeCard.lean, SRI/StepsClosed.lean, SRI/ExistsLogCard.lean, SRI/EvalSub.lean for the graded systems and the limit of rectangle ranks.)
+(AAC26, SRI/InfiniteExistsNotMemFinset.lean for the statement, SRI/GaussianSeedModelTop.lean for the maps F_n and their integrated ranks, SRI/ExistsLogCard.lean for shifted frames and their offsets, SRI/StepsClosed.lean for the two gradings and their bounds, SRI/CardBound2.lean and SRI/AtTopGe.lean for the analytic lemma, SRI/SubLeCard.lean, SRI/EvalSub.lean for the graded systems and the limit of rectangle ranks.)
 
 ### 9.5 Every seed model yields a represented Gaussian model
 
@@ -958,7 +971,7 @@ Route: 9.2 gives J and Δ with GF(finitely supported, J, Δ). 7.2, for Q the fin
 
 Lean: `Alphabet.IsSeedModel.exists_isRepresentedModel` states the existence of a represented Gaussian model; that its J and Δ are those of 9.2 is not part of the formal statement.
 
-*Needs:* 9.1–9.4, 7.2; base 8.5.
+*Needs:* §§9.1–9.4, §7.2; EntropyProfilesAndGaussianModels §8.5.
 
 **Checks.**
 
@@ -972,7 +985,7 @@ The lift limit of a seed model obtained from a binary model by 4.3; the decreasi
 
 ### Dependencies
 
-9.1 uses 3.1, 5.1 and 8.5. 9.2 uses 3.2–3.4. 9.3 uses 9.2, 8.1 and base 7.3. 9.4 uses 9.2, 9.3, 8.3 and base 7.4, 9.5 and 10.3. 9.5 uses 9.1–9.4 and 7.2.
+9.1 uses 3.1, 5.1 and 8.5. 9.2 uses 3.2–3.4. 9.3 uses 9.2, 8.1 and base 7.3. 9.4 uses 9.2, 9.3, 8.3, base 7.1–7.4, 9.2, 9.4, 9.5 and 10.3, and the graded systems of ContinuousRankLatticesAndFiltrations 12.4. 9.5 uses 9.1–9.4 and 7.2.
 
 ## Layer 10: Weighted copy sums and ultralimit models
 
@@ -988,7 +1001,7 @@ Route:
 - C_(ι_c) x = r_c·x for r_c ∈ 𝒢 with r_c·π_I = π_(ι_c(I)) (base 4.7(a)), the same r_c for x and x′. The action of 8.5 preserves joint rank measures (ContinuousRankLatticesAndFiltrationsPartII 8.2(d)), so ν_(F_P(C_(ι_c) x), F_P(C_(ι_c) x′)) = ν_(F_P x, F_P x′).
 - Dilation by w_c maps ν to its image under (s, t) ↦ (w_c s, w_c t). By prod, the steps for one copy and for the union of the others lie in independent closed classes, and base 7.3(a) adds the joint laws, by induction on the copies.
 
-*Needs:* 1.1, 8.1, 8.5, 9.1; base 4.7, 7.1, 7.3; ContinuousRankLatticesAndFiltrationsPartII 8.2.
+*Needs:* §1.1, §8.1, §8.5, §9.1; EntropyProfilesAndGaussianModels §4.7, §7.1, §7.3; ContinuousRankLatticesAndFiltrationsPartII §8.2.
 
 **Checks.**
 
@@ -1010,7 +1023,7 @@ Route:
 - (b) *pair.* By 8.1(a) and 10.1, J_P(T(T_W x, T_W x′, ϑ)) = ϑ + ∫ max(s − t − ϑ, 0) d(ν_(F_P x, F_P x′))_W. The difference s − t is the weighted sum of independent copies of a centred variable of variance d(F_P x, F_P x′)² (8.1(b), ContinuousRankLatticesAndFiltrations 5.1). By 1.2 on ℝ, with the test function z ↦ max(z − ϑ, 0) of linear growth, the integral tends to G(d(F_P x, F_P x′), ϑ).
 - *GF.* T_W commutes with the constructions of column systems, with dilations, with sums on disjoint sets and, up to a renaming, with renamings (base 4.7(c), (d)). So CA, PD, unit, scale and convex pass to the ultralimit. (star) passes by 3.4. pair on common chains follows from the formula above and 8.1(d).
 
-*Needs:* 1.2, 3.4, 8.1, 8.2, 10.1; base 4.7, 5.5, 8.4–8.6; ContinuousRankLatticesAndFiltrations 5.1; Mathlib `Filter.hyperfilter`, `IsCompact.ultrafilter_le_nhds`.
+*Needs:* §1.2, §3.4, §8.1, §8.2, §10.1; EntropyProfilesAndGaussianModels §4.7, §5.5, §§8.4–8.6; ContinuousRankLatticesAndFiltrations §5.1; Mathlib `Filter.hyperfilter`, `IsCompact.ultrafilter_le_nhds`.
 
 **Checks.**
 
@@ -1034,7 +1047,7 @@ Route:
 - (a) The quadrant masses of ν_(F_i x, F_i x′) = (ν_(F_P x, F_P x′))_(W_i) (10.1) converge to those of ν_(F x, F x′). By 1.3 the weighted laws converge weakly to γ_(p,q,r), with the covariance of ν_(F_P x, F_P x′) (8.1(b), base 10.2). Base 10.4 identifies ν_(F x, F x′) = γ_(p,q,r), and base 10.2 gives the distances.
 - (b) (normal) is (a). By (a), all norms, pairings and distances of F agree with those of F_P. So the criterion ContinuousRankLatticesAndFiltrationsPartII 4.2(f) transfers add and lift from F_P to F, and dist lift transfers directly. For prod, ranks of rectangle products are ranks of words. For filtrations on disjoint I, I′, the sets ⋃_c ι_c(I) and ⋃_c ι_c(I′) are disjoint (base 4.7(e)), so prod of P gives the product formula at every i, and 8.3 passes it to the limit.
 
-*Needs:* 1.3, 8.1, 8.3, 10.1, 10.2, 7.2; base 4.7, 10.2, 10.4; ContinuousRankLatticesAndFiltrationsPartII 4.2.
+*Needs:* §1.3, §8.1, §8.3, §10.1, §10.2, §7.2; EntropyProfilesAndGaussianModels §4.7, §10.2, §10.4; ContinuousRankLatticesAndFiltrationsPartII §4.2.
 
 **Checks.**
 
@@ -1045,7 +1058,7 @@ Route:
 
 ### Examples
 
-The weighted copy data W(D_i) of Layer 11; Rademacher-type laws ν_(F_P x, F_P x′) for x on one coordinate of size 2, whose weighted laws converge to Gaussian quadrant masses.
+The weighted copy data W(D_i) of Layer 11; for x = x′ = F(π_I) with I = {(0, 0)}, a coordinate of size 2, the law ν_(F_P x, F_P x′), which is the image on the diagonal of the law of (log 2)^(1/2)Z (8.1(b), base 5.3(e)), atomless and left unchanged by every weighted law (10.1, Checks).
 
 ### Dependencies
 
@@ -1065,7 +1078,7 @@ Route:
 - Let U be the union of all A_p and B_p. Then Ω_U = ∏_p Ω_(A_p) × Ω_(U∖⋃A) = ∏_p Ω_(B_p) × Ω_(U∖⋃B). The two remainders have equal cardinality, since #Ω_(A_p) = #Ω_(B_p). Fix a bijection τ between them, and let σ be the permutation of Ω_U sending (a_p)_p together with a remainder u to (σ_p(a_p))_p together with τ(u).
 - The induced renaming h on U (base 2.2(b)) satisfies h·π_(A_p) = π_(B_p) and h·π^(A_p) = π^(B_p). Its B_p-part depends only on the A_p-part, through σ_p, and every other part of U is a function of the corresponding parts. So h and g_p transport partitions supported on A_p alike, and also their meets with π^(A_p). These are the levels of a filtration on A_p (base 4.1(vi), (vii)).
 
-*Needs:* base 1.2, 2.1, 2.2, 4.1.
+*Needs:* EntropyProfilesAndGaussianModels §1.2, §2.1, §2.2, §4.1.
 
 **Checks.**
 
@@ -1092,7 +1105,7 @@ Route:
 - (c) If #D_i ≤ K infinitely often, then the largest element d of D_i has 2d ∉ D_i, so a proportion ≥ 1/K fails for q = 2. This contradicts the Følner condition with δ < 1/K.
 - (d) dp ∉ D_i iff v_p(d) = v_p((i!)^i) = e. The divisors with a given p-adic valuation are equally many, 1/(e + 1) of all, and e = i·v_p(i!) ≥ i. For general q, dq ∉ D_i forces v_p(d) > e_p − v_p(q) for some prime p dividing q, a proportion at most Σ_(p | q) v_p(q)/(e_p + 1), which tends to 0 once i exceeds every prime factor of q.
 
-*Needs:* base 4.7; Mathlib `IsFoelner`, `Units.posSubgroup`, `MeasureTheory.Measure.count`, `Nat.divisors`, `Nat.pair`, `padicValNat`.
+*Needs:* EntropyProfilesAndGaussianModels §4.7; Mathlib `IsFoelner`, `Units.posSubgroup`, `MeasureTheory.Measure.count`, `Nat.divisors`, `Nat.pair`, `padicValNat`.
 
 **Checks.**
 
@@ -1116,7 +1129,7 @@ Route:
 
 Lean: `Alphabet.IsPowerInvariant` for the definition.
 
-*Needs:* 11.1, 11.2, 10.2, 8.2; base 4.5–4.7, 5.5, 8.3; ContinuousRankLatticesAndFiltrationsPartII 4.2.
+*Needs:* §11.1, §11.2, §10.2, §8.2; EntropyProfilesAndGaussianModels §§4.5–4.7, §5.5, §8.3; ContinuousRankLatticesAndFiltrationsPartII §4.2.
 
 **Checks.**
 
@@ -1135,7 +1148,7 @@ Route: take the divisor sets of 11.2(d) and 𝒰 = Mathlib `Filter.hyperfilter` 
 
 Lean: `Alphabet.IsPowerInvariantModel` and `Alphabet.IsRepresentedModel.exists_isPowerInvariantModel`.
 
-*Needs:* 7.2, 10.2, 10.3, 11.2, 11.3; Mathlib `Filter.hyperfilter`, `Nat.cofinite_eq_atTop`.
+*Needs:* §7.2, §10.2, §10.3, §11.2, §11.3; Mathlib `Filter.hyperfilter`, `Nat.cofinite_eq_atTop`.
 
 **Checks.**
 
@@ -1159,7 +1172,7 @@ Route:
 
 Lean: `Alphabet.IsPowerInvariantModel.exists_isGaussianGeometry` states the third bullet, which contains the first two.
 
-*Needs:* 11.4, 8.1, 8.4, 8.5, 5.1; base 4.6, 5.5, 10.1, 10.2.
+*Needs:* §11.4, §8.1, §8.4, §8.5, §5.1; EntropyProfilesAndGaussianModels §4.6, §5.5, §10.1, §10.2.
 
 **Checks.**
 
@@ -1247,26 +1260,27 @@ Boundaries with neighbours:
 - 3.1–3.3: the entropy H_I and its properties; used in Layer 2 and 5.4.
 - 4.1–4.7: paths, filtrations, the operations, lifts, block copies, copies and weighted copy sums; used throughout.
 - 5.1–5.5: profiles, pairing, distance and norm; used in Layers 3, 5, 8 and 9.
-- 7.1, 7.3, 7.4: closed classes, box sums with independent steps and graded systems; used in 3.3, 5.5, 9.3, 9.4 and 10.1.
+- 7.1–7.4: closed classes, meets with powers of an independent subspace, box sums with independent steps and graded systems; used in 3.3, 5.5, 9.3, 9.4 and 10.1.
 - 8.1–8.7: column systems, row allocations, CA, PD, GF, the closure conditions, the diagonal bound and the relabelling bound; used throughout.
 - 9.1–9.7: the integrated column rank, its properties, the box inequality and the convergence of ranks; used in Layers 3, 8 and 9.
 - 10.1–10.4: the Gaussian chain law, Gaussian quadrant ranks, its consequences and the identification of limits; used in Layers 1, 3, 5, 10 and 11.
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrations
 
+- 3.3: reparametrisation, with truncation and discretisation; used in 9.4.
 - 4.1: finite measures on ℝ² are determined by their quadrant masses; used in 4.3.
-- 5.1, 5.2: the distance and the levelwise L¹ bound; used in 4.2, 4.3, 5.5 and 8.1.
-- 6.2, 6.4: completeness and density of finite-step filtrations; used in 4.3 and 5.5.
-- 9.3, 9.4: morphisms, actions and generated families; used in 5.2 and 8.5.
+- 5.1, 5.2: the distance and the levelwise L¹ bound; used in 4.2, 4.3, 5.5, 8.1 and 9.4.
+- 6.2, 6.4: completeness and density of finite-step filtrations; used in 4.3, 5.5 and 9.4.
+- 9.3, 9.4: morphisms, actions and generated families with their normal form; used in 5.2, 5.5, 7.1 and 8.5.
 - 10.1, 10.2: measured and finite-mass systems, completeness of Sub(ι), rank–nullity; used throughout.
 - 12.1, 12.4, 12.5: rank-preserving morphisms and actions, graded systems and generated closures; used in 5.1, 7.1, 8.5 and 9.4.
 - 13.3: independent families; used in 3.1, 5.5 and 9.4.
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrationsPartII
 
-- 4.1, 4.2: cone structures, the box sum, its laws, its continuity and its criterion; used in 3.2, 5.1, 5.3, 9.3, 10.3 and 11.3.
+- 4.1, 4.2: cone structures, the box sum, its laws, its continuity and its criterion; used in 3.2, 5.1, 5.3, 9.3, 9.4, 10.3 and 11.3.
 - 7.2: the cone theorem (⊞ = ∗); used in the Conventions.
-- 8.2: maps of lattices and rank-preserving actions; used in 5.2 and 10.1.
+- 8.2: maps of lattices and rank-preserving actions; used in 5.2, 9.4 and 10.1.
 - 9.1, 9.2: opposite filtrations and the cancellation set; used in 5.3.
 
 ### From TauCetiRoadmap.RealisationOfMatrixRankFunctionals
