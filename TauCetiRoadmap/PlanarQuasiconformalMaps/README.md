@@ -73,16 +73,18 @@ and gluing. Layer 7 is the boundary behaviour.
   written `W^{1,2}_loc(Ω)`.
 - **Beltrami coefficients.** A *Beltrami coefficient* on a measurable set `E ⊆ ℂ` is a
   measurable `μ : E → ℂ` with `‖μ‖_∞ < 1`, the essential supremum of `|μ|`. Two coefficients
-  that agree almost everywhere are identified. Put `K(μ) = (1 + ‖μ‖_∞)/(1 − ‖μ‖_∞)`. A Beltrami
-  coefficient on a measurable subset `E` of the sphere is one on `E ∩ ℂ`: it is expressed in
-  the coordinate `z`.
+  that agree almost everywhere are identified (`IsBeltramiCoefficientOn` for a function on
+  `ℂ` restricted to `E`). Put `K(μ) = (1 + ‖μ‖_∞)/(1 − ‖μ‖_∞)`. A Beltrami coefficient on a
+  measurable subset `E` of the sphere is one on `E ∩ ℂ`: it is expressed in the coordinate `z`.
 - **Quasiconformal maps.** For an open `Ω ⊆ ℂ`, a *quasiconformal map* on `Ω` is a
   quasiconformal map in the sense of TeichmullerGeometry §7.4: an injective continuous
   `f : Ω → ℂ` of class `W^{1,2}_loc(Ω)` with `f_z̄ = μ f_z` almost everywhere for a Beltrami
   coefficient `μ` on `Ω`. By invariance of domain `f(Ω)` is open and `f : Ω → f(Ω)` is a
   homeomorphism. The coefficient `μ` is determined almost everywhere (§2.1) and is written
   `μ_f`, the *complex dilatation* of `f`; `f` is *`K`-quasiconformal* when `K(μ_f) ≤ K`. Such
-  maps preserve orientation. A *conformal map* is an injective holomorphic map.
+  maps preserve orientation. A *conformal map* is an injective holomorphic map. The Beltrami
+  equation for a continuous map of class `W^{1,2}_loc(Ω)` is `SolvesBeltramiOn`, and a
+  quasiconformal map with coefficient `μ` is `IsQuasiconformalOn`.
 - **Quasiregular maps.** A `K`-quasiregular map on an open `Ω ⊆ ℂ` is one in the sense of
   QuasiregularMaps §§2.9 and 2.10: a continuous map of class `W^{1,2}_loc(Ω)` with
   `|f_z̄| ≤ k |f_z|` almost everywhere, `k = (K − 1)/(K + 1)`. In the library this is
@@ -110,7 +112,9 @@ Let `Γ` be a set of paths. A Borel `ρ : ℂ → [0, ∞]` is *admissible* for 
 
     M(Γ) = inf { ∫ ρ² dA : ρ admissible for Γ } ∈ [0, ∞],
 
-and its **extremal length** is `λ(Γ) = 1/M(Γ)`, with `1/0 = ∞` and `1/∞ = 0`. Prove (Ahlfors,
+and its **extremal length** is `λ(Γ) = 1/M(Γ)`, with `1/0 = ∞` and `1/∞ = 0`. For paths on
+`[0, 1]` the line integral, set to `∞` on a path of unbounded variation so that such a path
+imposes no condition, is `lineIntegral`, and the modulus is `pathModulus`. Prove (Ahlfors,
 *Lectures on Quasiconformal Mappings*, Chapter I, Sections A and D; Lehto and Virtanen,
 *Quasiconformal Mappings in the Plane*, Chapter I):
 
@@ -148,20 +152,23 @@ and its **extremal length** is `λ(Γ) = 1/M(Γ)`, with `1/0 = ∞` and `1/∞ =
 
 ### 1.2 Rectangles, annuli and quadrilaterals
 
+For sets `D`, `α`, `β ⊆ ℂ`, `joiningPaths D α β` is the family of paths `γ : [0, 1] → ℂ` that
+join `α` to `β` through `D`: `γ` is continuous, `γ(0) ∈ α`, `γ(1) ∈ β` and `γ((0, 1)) ⊆ D`.
 Prove the two model computations (Ahlfors, Chapter I, Section D, Examples 1 and 2).
 
 - **Rectangle.** For `a, b > 0` and `R = (0, a) × (0, b)`, the family of paths in `R` that
   join the vertical sides (paths `γ : [0, 1] → closure R` with `γ((0, 1)) ⊆ R`,
   `Re γ(0) = 0`, `Re γ(1) = a`) has modulus `b/a`, and the family joining the horizontal sides
   has modulus `a/b`.
-- **Annulus.** For `0 < r < R < ∞` and `A = {r < |z| < R}`, the family of paths in `A` joining
-  the two boundary circles has modulus `2π / log(R/r)`, and the family of closed paths in `A`
-  with winding number `±1` about `0` has modulus `log(R/r) / (2π)`.
+- **Annulus.** For `0 < r < R < ∞` and `A = {r < |z| < R}`, the family
+  `joiningPaths A {|z| = r} {|z| = R}` of paths joining the two boundary circles through `A` has
+  modulus `2π / log(R/r)` (`pathModulus_joiningPaths_annulus`), and the family of closed paths
+  in `A` with winding number `±1` about `0` has modulus `log(R/r) / (2π)`.
 
-A **quadrilateral** `Q = (D; α, β)` is a Jordan domain `D ⊆ ℂ` (a bounded domain whose
-boundary is a Jordan curve, Tau Ceti's `TauCeti.IsJordanCurve`) with two disjoint closed
-subarcs `α`, `β` of its boundary, neither a single point. `Γ(Q)` is the family of paths
-`γ : [0, 1] → closure D` with `γ((0, 1)) ⊆ D`, `γ(0) ∈ α`, `γ(1) ∈ β`, and `M(Q) = M(Γ(Q))`.
+A **quadrilateral** `Q = (D; α, β)` (`IsQuadrilateral D α β`) is a Jordan domain `D ⊆ ℂ` (a
+bounded domain whose boundary is a Jordan curve, Tau Ceti's `TauCeti.IsJordanCurve`) with two
+disjoint closed subarcs `α`, `β` of its boundary, neither a single point. `Γ(Q)` is the family
+`joiningPaths D α β`, and `M(Q) = M(Γ(Q))`.
 The *conjugate* quadrilateral `Q* = (D; α*, β*)` has for `α*`, `β*` the closures of the two
 components of `∂D ∖ (α ∪ β)`. Prove (Lehto and Virtanen, Chapter I, §§2 to 4):
 
@@ -175,11 +182,13 @@ Route for the canonical map: a Riemann map of `D` extends to a homeomorphism of 
 (Carathéodory); compose with a Möbius map onto the upper half-plane carrying the four end
 points of `α`, `β` to `−1/κ, −1, 1, 1/κ` for some `0 < κ < 1`; the elliptic integral
 `w ↦ ∫₀^w dt / √((1 − t²)(1 − κ² t²))` maps the half-plane conformally onto a rectangle with
-those four points going to the vertices.
+those four points going to the vertices. Up to an affine map this is Tau Ceti's Schwarz–Christoffel
+map onto `(−K, K) × (0, K′)`, `TauCeti.bijOn_sub_schwarzChristoffelPrimitive_div_rectangle`.
 
 *Needs:* §1.1; Tau Ceti `TauCeti.riemannMapping`,
 `TauCeti.exists_continuousOn_closedBall_bijOn_ball_of_isJordanCurve_frontier`,
-`TauCeti.IsJordanCurve`; Mathlib `Complex.cpow`, `intervalIntegral`.
+`TauCeti.IsJordanCurve`, `TauCeti.bijOn_sub_schwarzChristoffelPrimitive_div_rectangle`; Mathlib
+`Complex.cpow`, `intervalIntegral`.
 
 **Checks.**
 
@@ -216,6 +225,21 @@ for Grötzsch's inequality with two rings):
 - **Nested rings.** If `D ⊆ ℂ` is a bounded simply connected domain, `E ⊆ D` is compact and
   connected, and `D ∖ E` contains pairwise disjoint ring domains `A_n`, each separating `E`
   from `∂D`, with `∑_n mod(A_n) = ∞`, then `E` is a single point.
+- **Extremal rings.** For `0 < r < 1` the *Grötzsch ring* `𝔻 ∖ [0, r]`, and for `P > 0` the
+  *Teichmüller ring* `T(P) = ℂ ∖ ([−1, 0] ∪ [P, ∞))`, are ring domains of finite modulus. The
+  map `r ↦ mod(𝔻 ∖ [0, r])` is a decreasing homeomorphism of `(0, 1)` onto `(0, ∞)`, the map
+  `P ↦ mod T(P)` is an increasing homeomorphism of `(0, ∞)` onto itself, and
+  `mod T(P) = 2 mod(𝔻 ∖ [0, 1/√(1 + P)])` (Bhayo and Vuorinen, §2, the identity (2.1) for
+  `n = 2`; the inversion `z ↦ 1/z` carries their Grötzsch ring with parameter `s` onto
+  `𝔻 ∖ [0, 1/s]`).
+- **Grötzsch's extremal problem.** A ring domain contained in `𝔻` that separates `0` and `r`
+  from the unit circle has modulus at most `mod(𝔻 ∖ [0, r])` (Tao, *246C notes 2*, Theorem 38).
+- **Teichmüller's extremal problem.** If the bounded complementary component of a ring domain
+  `A ⊆ ℂ` contains two distinct points `a`, `b` and the unbounded one contains a point `c`, then
+  `mod(A) ≤ mod T(|c − a|/|b − a|)` (Bhayo and Vuorinen, Lemma 2.8, with `d = ∞`).
+- **Bounds.** For `0 < r < 1`, `log(1/r) < 2π mod(𝔻 ∖ [0, r]) < log(4/r)`; hence, for `P > 0`,
+  `log(1 + P) < 2π mod T(P) < log(16(1 + P))` (Kargar, Rainio and Vuorinen, (2.18), for the
+  function `μ(r)`, which is `2π mod(𝔻 ∖ [0, r])` by Bhayo and Vuorinen, §4).
 
 Route: Grötzsch's inequality is the serial rule of §1.1 applied to `Γ_A` and the families
 `Γ_{A_n}`. For the canonical map, fill in the bounded complementary component and take a
@@ -235,6 +259,13 @@ a vertical strip; the exponential returns to a round annulus.
 - `𝔻 ∖ {0}` has modulus `∞` and is not conformally equivalent to any `{1 < |w| < R}`.
 - The convention matters by a factor `2π`: with `mod = log(R/r)` Grötzsch's inequality is
   unchanged but `mod(A) = λ(Γ_A)` fails.
+- `mod T(1) = 1/2`. The Möbius map `z ↦ (z − 1)/(z + 1)` preserves the upper half-plane and
+  carries its boundary arcs `[−1, 0]`, `[1, ∞]` onto `[∞, −1]`, `[0, 1]`, so by reciprocity
+  (after a Möbius map onto `𝔻`) the paths joining `[−1, 0]` to `[1, ∞)` in the upper half-plane
+  have modulus `1`. The reflection `z ↦ z̄` preserves `T(1)`, and the parallel rule with the
+  symmetric extension of the extremal metric gives `M(Γ_{T(1)}) = 2`. The identity above then gives `mod(𝔻 ∖ [0, 1/√2]) = 1/4`, and
+  both values satisfy the bounds: `log 2 < π < log 32` and `log √2 < π/2 < log(4√2)`. Without
+  the factor `2` in the identity, `2π mod(𝔻 ∖ [0, 1/√2])` would be `π > log(4√2)`.
 
 ### Dependencies
 
@@ -264,11 +295,14 @@ also Tao, *246C notes 2*, Proposition 31, for the definition by quadrilaterals):
   `W^{1,2}_loc(f(Ω))` the composite `u ∘ f` is of class `W^{1,2}_loc(Ω)` with the chain rule
   holding almost everywhere and `∫_E ‖D(u ∘ f)‖² dA ≤ K ∫_{f(E)} ‖Du‖² dA`.
 
+Differentiability almost everywhere with `J_f > 0` almost everywhere, and the preservation of
+null sets by `f`, are `ae_differentiableAt_det_pos_and_measure_image_null`.
+
 Route: absolute continuity on lines is QuasiregularMaps §5.2. Differentiability almost
 everywhere holds for every open map with partial derivatives almost everywhere (Gehring and
-Lehto). The area formula with inequality `∫_E J_f ≤ area(f(E))` holds for every almost
-everywhere differentiable homeomorphism; equality and the preservation of null sets use the
-`W^{1,2}` bound.
+Lehto, *On the total differentiability of functions of a complex variable*). The area formula
+with inequality `∫_E J_f ≤ area(f(E))` holds for every almost everywhere differentiable
+homeomorphism; equality and the preservation of null sets use the `W^{1,2}` bound.
 
 *Needs:* TeichmullerGeometry §7.4; QuasiregularMaps §§2.4, 2.10, 5.1, 5.2; Tau Ceti
 `TauCeti.HasWeakFDerivOn`, `TauCeti.IsACLOn`; Mathlib
@@ -280,7 +314,7 @@ everywhere differentiable homeomorphism; equality and the preservation of null s
   `1 − |a|²`.
 - `f(z) = z |z|^(α−1)`, `0 < α < 1`: `μ_f = ((α − 1)/(α + 1)) · z/z̄`, `K = 1/α`, and
   `f_z` is unbounded near `0`; it is square integrable there, since
-  `|f_z|² ≍ |z|^(2α − 2)` is integrable in the plane.
+  `|f_z|² ≍ |z|^(2α − 2)` is locally integrable in the plane.
 - A homeomorphism of the form `(x, y) ↦ (x + c(y), y)` with `c` the Cantor function is
   differentiable almost everywhere with `μ = 0` almost everywhere and is not conformal: it is
   not absolutely continuous on lines. The Sobolev hypothesis is part of the definition.
@@ -328,9 +362,15 @@ Prove:
 - A quasiconformal map with `μ_f = 0` almost everywhere is conformal, and a conformal map is
   `1`-quasiconformal.
 - **Uniqueness.** If `f`, `g` are quasiconformal on `Ω` and `μ_f = μ_g` almost everywhere,
-  then `g ∘ f⁻¹ : f(Ω) → g(Ω)` is conformal.
+  then `g ∘ f⁻¹ : f(Ω) → g(Ω)` is conformal (`exists_conformal_comp_of_same_dilatation`).
 - If `f` is quasiconformal on `Ω` and `u` is continuous of class `W^{1,2}_loc(Ω)` with
-  `u_z̄ = μ_f u_z` almost everywhere, then `u ∘ f⁻¹` is holomorphic on `f(Ω)`.
+  `u_z̄ = μ_f u_z` almost everywhere, then `u ∘ f⁻¹` is holomorphic on `f(Ω)`
+  (`exists_holomorphic_comp_of_solvesBeltramiOn`).
+
+Route: a conformal map is smooth with `f_z̄ = 0`, and a quasiconformal map with `μ_f = 0` is
+holomorphic by Weyl's lemma. For uniqueness, `g ∘ f⁻¹` is of class `W^{1,2}_loc` by §2.1 and has
+coefficient `0` by the quotient formula of §2.2, so it is holomorphic by Weyl's lemma, and it is
+injective. The last item is the same argument with the chain rule of §2.2 applied to `u ∘ f⁻¹`.
 
 *Needs:* §§2.1, 2.2; Tau Ceti `TauCeti.HasWeakConjWirtingerDerivOn.differentiableOn`,
 `TauCeti.HasWeakFDerivOn.hasWeakConjWirtingerDerivOn`.
@@ -353,7 +393,8 @@ Exercise 36 (ii) for ring domains and Proposition 27 for the last item):
   `Q = (D; α, β)` with `closure D ⊆ Ω`, where `f(Q) = (f(D); f(α), f(β))`, and
   `mod(A)/K ≤ mod(f(A)) ≤ K mod(A)` for every ring domain `A` with closure in `Ω`.
 - Conversely, if `M(f(Q)) ≤ K M(Q)` for every quadrilateral `Q` with `closure D ⊆ Ω`, then
-  either `f` is `K`-quasiconformal or `z ↦ \overline{f(z)}` is.
+  either `f` is `K`-quasiconformal or `z ↦ \overline{f(z)}` is. With the first item this is the
+  equivalence `isQuasiconformalOn_or_conj_iff_pathModulus_le`.
 - A homeomorphism that is `K`-quasiconformal on a neighbourhood of every point of `Ω` is
   `K`-quasiconformal on `Ω`.
 
@@ -393,8 +434,8 @@ recorded in Bhayo and Vuorinen, *On Mori's theorem for quasiconformal maps in th
   `z₂ ≠ z₀`.
 
 Route: the modulus of the ring domain separating `{z₀, z₁}` from `{z₂, ∞}` is bounded above
-and below by functions of `|z₁ − z₀|/|z₂ − z₀|` (Grötzsch and Teichmüller extremal rings), and
-is changed by at most the factor `K` (§2.4).
+and below by functions of `|z₁ − z₀|/|z₂ − z₀|` (the Grötzsch and Teichmüller extremal rings of
+§1.3), and is changed by at most the factor `K` (§2.4).
 
 *Needs:* §§1.3, 2.4.
 
@@ -464,10 +505,17 @@ complex dilatation `μ_f` is the Beltrami coefficient on `U` that is the dilatat
 
 Route for isolated points: `∫ ‖Df‖² ≤ K · area(f(D ∖ {p}))` is finite on a small disc `D`, and
 a continuous function of class `W^{1,2}` off a point with square integrable derivative is of
-class `W^{1,2}` across the point.
+class `W^{1,2}` across the point. Route for the change of chart: the conformal factors of §2.2,
+with `w ↦ 1/w` in the target, which leaves `μ_f` unchanged, and `h(ζ) = 1/ζ` in the source, for
+which `\overline{h′}/h′ = ζ²/\overline{ζ}²`. Route for Möbius maps: they are conformal off one
+point, so `1`-quasiconformal by §2.3 and the item on isolated points; conversely a quasiconformal
+homeomorphism of the sphere with `μ_f = 0` is holomorphic off two points by §2.3, hence on the
+sphere, so it is a rational function of degree one (Tau Ceti's
+`TauCeti.RiemannSurface.MeromorphicFunction.ratFuncEquiv`).
 
 *Needs:* §§2.1, 2.2, 2.3, 2.6; TeichmullerGeometry §7.4; Tau Ceti `OnePoint.instIsManifold`,
-`OnePoint.instContMDiffConstSMul`; Mathlib `uniformSpaceOfCompactR1`.
+`OnePoint.instContMDiffConstSMul`, `TauCeti.RiemannSurface.MeromorphicFunction.ratFuncEquiv`;
+Mathlib `uniformSpaceOfCompactR1`.
 
 **Checks.**
 
@@ -528,9 +576,15 @@ Prove:
 - **Simply connected domains.** For a simply connected domain `U` of the sphere whose
   complement has at least two points, and a Beltrami coefficient `μ` on `U`, there is a
   quasiconformal map of `U` onto `𝔻` with coefficient `μ`, unique up to composition with an
-  automorphism of `𝔻`.
+  automorphism of `𝔻`. For `U ⊆ ℂ` this is `exists_isQuasiconformalOn_image_eq_ball`.
 - **Self-maps of the plane.** A quasiconformal map of `ℂ` into `ℂ` is onto `ℂ` (Tao, *246C
   notes 2*, Proposition 37).
+
+Route: on open sets, `φ_ν` restricted to `U` has coefficient `μ` (§3.2) and the comparison with
+`g` is the uniqueness of §2.3. On the disc, `ν` satisfies the second symmetry condition of §3.2,
+so `φ_ν` preserves `𝔻` and the unit circle; uniqueness is §2.3 with the classification of the
+automorphisms of `𝔻`. On a simply connected domain, compose the solution on `U` with a Riemann
+map of its image, which is simply connected with at least two points in its complement.
 
 *Needs:* §§2.3, 3.1, 3.2; Tau Ceti `TauCeti.riemannMapping`,
 `TauCeti.exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv`.
@@ -550,15 +604,19 @@ Let `k < 1`. Prove (Ahlfors, Chapter V, Section C; Ahlfors and Bers, *Riemann's 
 for variable metrics*, Theorems 10 and 11):
 
 - **Continuity.** If `μ_n`, `μ` are Beltrami coefficients on `ℂ` with `‖μ_n‖_∞ ≤ k` and
-  `μ_n → μ` almost everywhere, then `φ_{μ_n} → φ_μ` uniformly on the sphere.
+  `μ_n → μ` almost everywhere, then `φ_{μ_n} → φ_μ` uniformly on the sphere, that is uniformly
+  in the chordal distance `Complex.chordalDist` on `ℂ`
+  (`tendsto_chordalDist_normalized_solution`).
 - **Lipschitz dependence.** For each `R` there is `C = C(k, R)` with
   `|φ_μ(z) − φ_ν(z)| ≤ C ‖μ − ν‖_∞` for `|z| ≤ R` and `‖μ‖_∞, ‖ν‖_∞ ≤ k`.
 - **Holomorphic dependence.** Let `T` be an open subset of `ℂⁿ` and `t ↦ μ_t` a map from `T`
   to `L^∞(ℂ)` with `‖μ_t‖_∞ ≤ k` that is holomorphic as a map into the Banach space `L^∞(ℂ)`.
   Then for each `z ∈ ℂ` the function `t ↦ φ_{μ_t}(z)` is holomorphic on `T`, and
-  `(t, z) ↦ φ_{μ_t}(z)` is continuous on `T × ℂ`.
-- For a fixed Beltrami coefficient `μ` the family `t ↦ φ_{tμ}`, `|t| < 1/‖μ‖_∞`, is of this
-  kind.
+  `(t, z) ↦ φ_{μ_t}(z)` is continuous on `T × ℂ`
+  (`differentiableOn_and_continuousOn_normalized_solution`).
+- For a fixed Beltrami coefficient `μ` and `r < 1`, the family `t ↦ tμ` on the open set
+  `{t ∈ ℂ : |t| ‖μ‖_∞ < r}` is of this kind with `k = r`. Hence `t ↦ φ_{tμ}(z)` is holomorphic
+  on `{t : |t| ‖μ‖_∞ < 1}`.
 
 Route: the case `n = 1` of holomorphic dependence is TeichmullerGeometry §7.4; several
 parameters follow from one by Hartogs' theorem on separate analyticity, or by Osgood's lemma
@@ -566,8 +624,8 @@ from the joint continuity. Continuity follows from the compactness of normalized
 `K`-quasiconformal maps (TeichmullerGeometry §7.4), the convergence of coefficients (§2.6) and
 uniqueness (§3.2).
 
-*Needs:* §§2.6, 3.1, 3.2; TeichmullerGeometry §7.4; Mathlib `DifferentiableOn`,
-`MeasureTheory.Lp`.
+*Needs:* §§2.6, 3.1, 3.2; TeichmullerGeometry §7.4; Tau Ceti `Complex.chordalDist`; Mathlib
+`DifferentiableOn`, `MeasureTheory.Lp`.
 
 **Checks.**
 
@@ -601,16 +659,22 @@ at the points where `g` is differentiable with positive Jacobian, and `0` elsewh
   `|g^*μ(z)| ≤ (|μ_g(z)| + |μ(g(z))|) / (1 + |μ_g(z)| |μ(g(z))|)`.
 - For holomorphic `g`, `(g^*μ)(z) = μ(g(z)) · \overline{g′(z)}/g′(z)` where `g′(z) ≠ 0`, and
   `|g^*μ| = |μ| ∘ g` almost everywhere.
-- `g^*0 = μ_g`, and `μ_{f ∘ g} = g^*μ_f` for `f` quasiconformal on `V`.
+- `g^*0 = μ_g`, and `μ_{f ∘ g} = g^*μ_f` almost everywhere for `f` quasiconformal on `V`, or
+  quasiregular on `V` and not constant on any component of `V` (the complex dilatation of §4.2).
 - **Functoriality.** `(g ∘ h)^*μ = h^*(g^*μ)` and `id^*μ = μ`.
 - For a quasiconformal map `f` of `U` onto `V` the **pushforward** `f_*μ = (f⁻¹)^*μ` satisfies
   `f_*(f^*ν) = ν`, `f^*(f_*μ) = μ` and `f_*μ_f = 0`.
-- **The sphere.** For open subsets `U`, `V` of the sphere and `g : U → V` quasiconformal or
-  holomorphic and nowhere locally constant, `g^*μ` is defined by the same formula in the
-  coordinate `z` on `(U ∩ ℂ) ∖ g⁻¹(∞)`. For a Möbius map `A`, `A^*` is the change of
-  coordinates of §3.1, and the properties above hold.
+- **The sphere.** For open subsets `U`, `V` of the sphere and `g : U → V` quasiconformal, or
+  holomorphic or quasiregular (§4.2) and nowhere locally constant, `g^*μ` is defined by the same
+  formula in the coordinate `z` on `(U ∩ ℂ) ∖ g⁻¹(∞)`. For a Möbius map `A`, `A^*` is the change
+  of coordinates of §3.1, and the properties above hold.
 
-*Needs:* §§2.1, 2.2, 3.1; Mathlib `AnalyticAt.eventually_constant_or_nhds_le_map_nhds`.
+Route for quasiregular `f`: by the chain rule `(f ∘ g)_z̄ / (f ∘ g)_z = g^*μ_f` at almost every
+`z` at which `g` is differentiable with `J_g > 0` and `f` is differentiable at `g(z)` with
+`f_w ≠ 0`; the remaining points form a null set, because `g⁻¹` of a null set is null and
+`J_f > 0` almost everywhere (§4.2).
+
+*Needs:* §§2.1, 2.2, 3.1, 4.2; Mathlib `AnalyticAt.eventually_constant_or_nhds_le_map_nhds`.
 
 **Checks.**
 
@@ -632,7 +696,9 @@ Let `Ω ⊆ ℂ` be open and `g` a `K`-quasiregular map on `Ω`. Its **complex d
 - **Stoilow factorization.** There are a `K`-quasiconformal map `φ` on `Ω` with
   `μ_φ = μ_g` and a holomorphic `h : φ(Ω) → ℂ` with `g = h ∘ φ`. If `g = h₁ ∘ φ₁` is another
   such factorization with `φ₁` quasiconformal and `h₁` holomorphic and nowhere locally
-  constant, then `φ₁ ∘ φ⁻¹` is conformal.
+  constant, then `φ₁ ∘ φ⁻¹` is conformal. The existence is
+  `exists_quasiconformal_holomorphic_factorization`, which states `μ_φ = μ_g` as the Beltrami
+  equation `g_z̄ = μ_φ g_z` almost everywhere.
 - A quasiregular map that is constant on no component of `Ω` is open and has discrete fibres;
   it is differentiable almost everywhere with `J_g > 0` almost everywhere; images and
   preimages of null sets are null.
@@ -664,7 +730,8 @@ follow from the corresponding properties of holomorphic maps and of `φ`.
 ### 4.3 Invariant coefficients and conjugation to holomorphic maps
 
 Prove (Branner and Fagella, Chapters 1 and 5; Shishikura, *On the quasiconformal surgery of
-rational functions*; Sullivan, *Quasiconformal homeomorphisms and dynamics I*):
+rational functions*, §3, Lemma 1, p. 7, the fundamental lemma of quasiconformal surgery, which
+combines the conjugation with an invariant coefficient built from bounded visits):
 
 - **Integration of a pulled-back coefficient.** Let `g : U → V` be quasiregular and nowhere
   locally constant between open subsets of the sphere, `μ` a Beltrami coefficient on `V`, and
@@ -713,8 +780,8 @@ For `μ ∈ L^∞(ℂ)` and `ζ ∈ ℂ` define
 
     v_μ(ζ) = −(1/π) ∫_ℂ μ(z) · ζ(ζ − 1) / (z (z − 1)(z − ζ)) dA(z).
 
-The kernel is `1/(z − ζ) + (ζ − 1)/z − ζ/(z − 1)`. Prove (Ahlfors, Chapter V, Section C;
-McMullen, Theorem 5.28):
+This is `qcVectorField μ ζ`. The kernel is `1/(z − ζ) + (ζ − 1)/z − ζ/(z − 1)`. Prove
+(Ahlfors, Chapter V, Section C; McMullen, Theorem 5.28):
 
 - The integral converges absolutely for every `ζ`: the kernel is `O(|z|⁻³)` at infinity and
   has integrable singularities at `0`, `1` and `ζ`. The map `μ ↦ v_μ(ζ)` is complex linear,
@@ -726,10 +793,11 @@ McMullen, Theorem 5.28):
 - **The equation.** `v_μ` has a weak derivative that is locally in `L^p` for every `p < ∞`,
   and `∂̄v_μ = μ` weakly on `ℂ` (Tau Ceti's `TauCeti.HasWeakConjWirtingerDerivOn`). For `μ`
   with compact support, `v_μ(ζ) = Tμ(ζ) + (ζ − 1) Tμ(0) − ζ Tμ(1)` with `T` the Cauchy
-  transform `TauCeti.cauchyTransform`.
+  transform `TauCeti.cauchyTransform`. The continuity of `v_μ` and the equation are
+  `qcVectorField_continuous_and_hasWeakConjWirtingerDerivOn`.
 - **Uniqueness.** If `v : ℂ → ℂ` is continuous, `∂̄v = μ` weakly, and
   `v(ζ) = O(|ζ|²)` as `ζ → ∞`, then `v − v_μ` is a polynomial of degree at most 2. If moreover
-  `v(ζ) = o(|ζ|²)` and `v(0) = v(1) = 0`, then `v = v_μ`.
+  `v(ζ) = o(|ζ|²)` and `v(0) = v(1) = 0`, then `v = v_μ` (`eq_qcVectorField`).
 - **Holomorphy.** `v_μ` is holomorphic on every open set on which `μ = 0` almost everywhere.
 - **Conformal change of variable.** Let `h : Ω′ → Ω` be a conformal map between open subsets
   of `ℂ`, and `v : Ω → ℂ` continuous with a weak derivative locally in `L²` and `∂̄v = ν`
@@ -750,7 +818,7 @@ against test functions.
 *Needs:* Tau Ceti `TauCeti.cauchyTransform`, `TauCeti.HasWeakConjWirtingerDerivOn`,
 `TauCeti.HasWeakConjWirtingerDerivOn.differentiableOn`, `TauCeti.beurlingLp`; Mathlib
 `MeasureTheory.integral`, `MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`,
-`Differentiable.apply_eq_apply_of_bounded`.
+`Differentiable.exists_eq_polynomial_eval_of_isBigO_pow`.
 
 **Checks.**
 
@@ -770,9 +838,9 @@ Prove (Ahlfors, Chapter V, Section C; McMullen, §5.9): for `μ ∈ L^∞(ℂ)` 
 
     sup_{|ζ| ≤ R} |φ_{tμ}(ζ) − ζ − t v_μ(ζ)| = O(|t|²)   as t → 0 in ℂ.
 
-In particular `∂/∂t φ_{tμ}(ζ)` at `t = 0` is `v_μ(ζ)`. More generally, if `t ↦ μ_t` is a
-holomorphic map from a neighbourhood of `0` in `ℂ` to `L^∞(ℂ)` with `μ_0 = 0` and derivative
-`ν` at `0`, then `∂/∂t φ_{μ_t}(ζ)` at `t = 0` is `v_ν(ζ)`.
+In particular `∂/∂t φ_{tμ}(ζ)` at `t = 0` is `v_μ(ζ)` (`hasDerivAt_normalized_solution`). More
+generally, if `t ↦ μ_t` is a holomorphic map from a neighbourhood of `0` in `ℂ` to `L^∞(ℂ)` with
+`μ_0 = 0` and derivative `ν` at `0`, then `∂/∂t φ_{μ_t}(ζ)` at `t = 0` is `v_ν(ζ)`.
 
 Route: for `μ` with compact support, `φ_{tμ}` normalized by `z + O(1/z)` is
 `z + T(tμ + tμ S(tμ) + ⋯)` with `S` the Beurling transform, so its derivative at `t = 0` is
@@ -787,9 +855,9 @@ holomorphy of `t ↦ φ_{tμ}(ζ)` (§3.4), a bound on `|φ_{tμ}(ζ)|` uniform 
 
 **Checks.**
 
-- `μ = 1` on `𝔻`: by the Check of §3.2 with `a = t`, `φ_{tμ}(ζ) = (ζ + t ζ̄)/(1 + t)
-  = ζ + t(ζ̄ − ζ) + O(t²)` on the disc and `(ζ + t/ζ)/(1 + t) = ζ + t(1/ζ − ζ) + O(t²)`
-  outside it, in agreement with the Check of §5.1.
+- `μ = 1` on `𝔻`: by the Check of §3.2 with `a = t`,
+  `φ_{tμ}(ζ) = (ζ + t ζ̄)/(1 + t) = ζ + t(ζ̄ − ζ) + O(t²)` on the disc and
+  `(ζ + t/ζ)/(1 + t) = ζ + t(1/ζ − ζ) + O(t²)` outside it, in agreement with the Check of §5.1.
 - `μ = 1` on `ℂ`: `φ_{tμ}(ζ) = (ζ + t ζ̄)/(1 + t)`, so the derivative is `ζ̄ − ζ`, which is
   `v_μ` for the constant coefficient `1`: it vanishes at `0` and `1`, has `∂̄v = 1` and is
   `O(|ζ|)`.
@@ -810,7 +878,8 @@ finite union of real-analytic arcs):
 - **Sets of σ-finite length.** Let `Ω ⊆ ℂ` be open and `E ⊆ Ω` closed in `Ω` and a countable
   union of sets of finite one-dimensional Hausdorff measure (Mathlib's
   `MeasureTheory.Measure.hausdorffMeasure 1`). If `f : Ω → ℂ` is continuous and injective and
-  `K`-quasiconformal on `Ω ∖ E`, then `f` is `K`-quasiconformal on `Ω`.
+  `K`-quasiconformal on `Ω ∖ E`, then `f` is `K`-quasiconformal on `Ω`, with the same complex
+  dilatation (`isQuasiconformalOn_of_isQuasiconformalOn_diff`).
 - In particular points, line segments, circles and rectifiable arcs are removable, and a
   homeomorphism of a domain that is conformal off such a set is conformal.
 - **Quasiregular maps.** With `Ω` and `E` as in the first item, let `g : Ω → ℂ` be continuous
@@ -819,7 +888,8 @@ finite union of real-analytic arcs):
 - **Reflection.** Let `f` be a `K`-quasiconformal map of the upper half-plane `ℍ` into itself
   that extends continuously to `ℍ ∪ I` for an open interval `I ⊆ ℝ`, with `f(I) ⊆ ℝ` and the
   extension injective. Then `F(z) = f(z)` on `ℍ ∪ I` and `F(z) = \overline{f(z̄)}` below is
-  `K`-quasiconformal on `ℍ ∪ I ∪ \overline{ℍ}`, with `μ_F(z̄) = \overline{μ_f(z)}`.
+  `K`-quasiconformal on the union of `ℍ`, `I` and the lower half-plane, with
+  `μ_F(z̄) = \overline{μ_f(z)}`.
 
 Route for the first item: `E` has measure zero, almost every horizontal and vertical line
 meets `E` in a countable set, and a continuous function on an interval that is absolutely
@@ -832,9 +902,9 @@ derivative, is absolutely continuous; so `f` is absolutely continuous on lines, 
 
 **Checks.**
 
-- The Cantor shear of §2.1 is conformal off the product of the Cantor set with `ℝ`, a closed
-  set of measure zero that is not of σ-finite length, and is not conformal: measure zero is
-  not enough.
+- The Cantor shear of §2.1 is conformal off `ℝ × C`, the points whose ordinate lies in the
+  Cantor set `C`, a closed set of measure zero that is not of σ-finite length, and is not
+  conformal: measure zero is not enough.
 - `f(x + iy) = x + iy` for `y ≥ 0` and `x + 2iy` for `y < 0` is a homeomorphism of `ℂ` that is
   conformal above the real line and `2`-quasiconformal below it, with `μ_f = −1/3` there; by
   the first item it is `2`-quasiconformal on `ℂ`.
@@ -846,7 +916,7 @@ p. 303): let `U ⊆ ℂ` be open, `C ⊆ U` compact, and `φ`, `Φ : U → ℂ` 
 Suppose `φ` is quasiconformal on `U`, `Φ` is quasiconformal on `U ∖ C`, and `Φ = φ` on `C`.
 Then `Φ` is quasiconformal on `U`, and `Φ_z = φ_z`, `Φ_z̄ = φ_z̄` almost everywhere on `C`. In
 particular `μ_Φ = μ_φ` almost everywhere on `C`, and
-`K(Φ) ≤ max(K(φ), K(Φ|_{U ∖ C}))`.
+`K(Φ) ≤ max(K(φ), K(Φ|_{U ∖ C}))` (`isQuasiconformalOn_piecewise_of_eqOn_compact`).
 
 Route: reduce to bounded images. The real and imaginary parts `u` of `Φ − φ` are continuous,
 vanish on `C` and are of class `W^{1,2}_loc` off `C`; the truncations `η_n ∘ u`, with `η_n` a
@@ -860,9 +930,9 @@ everywhere on `C`.
 
 - `C` of measure zero: the conclusion on derivatives is empty and the statement is a
   removability theorem for compact sets on which the map is known to agree with a
-  quasiconformal map. For `C` a compact piece of the product of the Cantor set with an
-  interval, the Cantor shear `Φ` and `φ = id` do not agree on `C`, and the lemma does not
-  apply.
+  quasiconformal map. For `C = [0, 1] × C₀` with `C₀` the Cantor set, the points of abscissa
+  in `[0, 1]` and ordinate in `C₀`, the Cantor shear `Φ` and `φ = id` do not agree on `C`, and
+  the lemma does not apply.
 - `C = closure 𝔻`, `φ = id`, `Φ = id` on `C` and `Φ(z) = z |z|^(α − 1)` outside: `Φ` is
   quasiconformal on `ℂ`, with `μ_Φ = 0` on the disc.
 
@@ -894,13 +964,19 @@ Prove (Branner and Fagella, Chapter 2):
   boundary orientation. Then `ψ₀` extends to a homeomorphism `closure A → closure A′` that is
   quasiconformal on `A`.
 
-Route for analytic boundaries: the conformal map of `A` onto a round annulus (§1.3) extends to
-a real-analytic diffeomorphism of the closures by the Schwarz reflection principle across the
-analytic curves; in the round model the boundary maps are of the form required by the first
-item.
+Route for `C¹` diffeomorphisms: the bound `|f_z̄| ≤ k |f_z|` makes `f` quasiregular (Tau Ceti's
+`TauCeti.isQuasiregularOn_of_forall_norm_conjWirtingerDeriv_le`), and an injective quasiregular
+map is quasiconformal (§4.2); on a relatively compact open subset the continuity of the
+derivative gives such a bound. Route for analytic boundaries: the conformal map of `A` onto a
+round annulus (§1.3) extends to a real-analytic diffeomorphism of the closures by the Schwarz
+reflection principle across the analytic curves (Tau Ceti's charted reflection
+`TauCeti.exists_differentiableOn_eqOn_chartedReflection_of_symmetric`); in the round model the
+boundary maps are of the form required by the first item.
 
-*Needs:* §§1.3, 2.1; QuasiregularMaps §2.7; Tau Ceti's Schwarz reflection principle
-(`TauCeti/Analysis/Complex/Conformal/Reflection/Principle.lean`).
+*Needs:* §§1.3, 2.1, 4.2; QuasiregularMaps §2.7; Tau Ceti's Schwarz reflection principle
+(`TauCeti/Analysis/Complex/Conformal/Reflection/Principle.lean`),
+`TauCeti.exists_differentiableOn_eqOn_chartedReflection_of_symmetric`,
+`TauCeti.isQuasiregularOn_of_forall_norm_conjWirtingerDeriv_le`.
 
 **Checks.**
 
@@ -913,7 +989,8 @@ item.
 
 ### Dependencies
 
-Layer 6 uses Layers 1 and 2 and QuasiregularMaps §§2.7, 5.1, 5.2.
+Layer 6 uses Layers 1, 2 and 4, QuasiregularMaps §§2.7, 5.1, 5.2 and Tau Ceti's reflection
+principles.
 
 ## Layer 7: boundary behaviour
 
@@ -947,24 +1024,33 @@ An increasing homeomorphism `h : ℝ → ℝ` is **`M`-quasisymmetric**, `M ≥ 
 
     1/M ≤ (h(x + t) − h(x)) / (h(x) − h(x − t)) ≤ M     for all x ∈ ℝ and t > 0.
 
-Prove (Ahlfors, Chapter IV, Sections A and B; Beurling and Ahlfors, *The boundary
-correspondence under quasiconformal mappings*):
+This is `IsQuasisymmetric M h`. Prove (Ahlfors, Chapter IV, Sections A and B; Beurling and
+Ahlfors, *The boundary correspondence under quasiconformal mappings*):
 
-- **Boundary values.** There is a function `M(K)` such that the boundary values on `ℝ` of
-  every `K`-quasiconformal map of `ℍ` onto `ℍ` fixing `∞` are `M(K)`-quasisymmetric.
-- **Extension.** For an `M`-quasisymmetric `h` the map
+- **Boundary values.** There is a function `M(K)`, with `M(K) → 1` as `K → 1`, such that the
+  boundary values on `ℝ` of every `K`-quasiconformal map of `ℍ` onto `ℍ` fixing `∞` are
+  `M(K)`-quasisymmetric (`exists_isQuasisymmetric_boundary_values`).
+- **Extension.** For an `M`-quasisymmetric `h` the map `F = beurlingAhlfors h`,
 
-      F(x + iy) = ½ ∫₀¹ (h(x + ty) + h(x − ty)) dt + i ∫₀¹ (h(x + ty) − h(x − ty)) dt
+      F(x + iy) = ½ ∫₀¹ (h(x + ty) + h(x − ty)) dt + i ∫₀¹ (h(x + ty) − h(x − ty)) dt,
 
   is a `C¹` diffeomorphism of `ℍ` onto `ℍ`, is `K`-quasiconformal with `K` depending only on
-  `M`, and extends continuously to `ℝ` by `h`.
+  `M`, and extends continuously to `ℝ` by `h` (`beurlingAhlfors_isQuasiconformalOn`).
 - **Basic properties.** Quasisymmetric maps form a group under composition; the family of
   `M`-quasisymmetric maps fixing `0` and `1` is compact for locally uniform convergence; an
   `M`-quasisymmetric map is Hölder continuous on compact sets.
 - **Affine naturality.** For real affine maps `A`, `B` with positive slope, the extension of
   `A ∘ h ∘ B` is `A ∘ F ∘ B`, with `A`, `B` acting on `ℍ`.
 
-*Needs:* §§2.4, 2.5, 7.1; QuasiregularMaps §2.7.
+Route for the boundary values: for `a < b < c`, the modulus of the family of paths joining
+`[a, b]` to `[c, ∞)` in `ℍ` (a quadrilateral of §1.2 after a Möbius map onto `𝔻`) is a
+continuous strictly decreasing function of `(c − b)/(b − a)`, equal to `1` when the ratio is `1`,
+since the reflection `z ↦ 2b − z̄` then exchanges the quadrilateral with its conjugate. A
+`K`-quasiconformal self-map of `ℍ` fixing `∞` extends to `ℝ` (§7.1) and changes this modulus by
+a factor in `[1/K, K]` (§2.4), so the ratio of the boundary values lies in an interval
+`[1/M(K), M(K)]` that shrinks to `{1}` as `K → 1`.
+
+*Needs:* §§1.2, 2.4, 2.5, 7.1; QuasiregularMaps §2.7.
 
 **Checks.**
 
@@ -980,7 +1066,7 @@ correspondence under quasiconformal mappings*):
 
 ### Dependencies
 
-Layer 7 uses Layers 2, 3 and 6.
+Layer 7 uses Layers 1, 2 and 3, QuasiregularMaps §2.7 and Tau Ceti's Carathéodory extension.
 
 ## Scope and ownership
 
@@ -1002,6 +1088,11 @@ This roadmap owns:
 - removable sets, Rickman's lemma and interpolation on annuli (Layer 6);
 - boundary extension, quasisymmetric maps of the line and the Beurling–Ahlfors extension
   (Layer 7).
+
+The quasisymmetric boundary values of §7.2, with `M(K) → 1` as `K → 1`, and the removability of
+circles and of the other sets of σ-finite length in §6.1 are owned here in their general planar
+form. GeometricallyFiniteKleinianGroups §10.4 (boundary values) and
+SurfaceSubgroupsOfHyperbolicThreeManifolds §3.6 (removability of a circle) use them.
 
 The following belong elsewhere.
 
@@ -1034,13 +1125,17 @@ The following belong elsewhere.
 - `Mathlib/Topology/EMetricSpace/BoundedVariation.lean`: `eVariationOn`,
   `LocallyBoundedVariationOn`. `Mathlib/Topology/EMetricSpace/VariationOnFromTo.lean`:
   `variationOnFromTo`.
-  `Mathlib/MeasureTheory/Measure/Stieltjes.lean`: `StieltjesFunction`.
+  `Mathlib/MeasureTheory/Measure/Stieltjes.lean`: `StieltjesFunction`, with the measure of
+  `Monotone.stieltjesFunction` for the line integral.
 - `Mathlib/MeasureTheory/Function/Jacobian.lean`:
   `MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul`.
 - `Mathlib/MeasureTheory/Measure/Hausdorff.lean`: `MeasureTheory.Measure.hausdorffMeasure`.
 - `Mathlib/MeasureTheory/Function/LpSpace/Basic.lean`: `MeasureTheory.Lp`.
 - `Mathlib/Topology/UniformSpace/OfCompactT2.lean`: `uniformSpaceOfCompactR1`.
-- `Mathlib/Analysis/Complex/Liouville.lean`: `Differentiable.apply_eq_apply_of_bounded`.
+- `Mathlib/Analysis/Complex/Liouville.lean`:
+  `Differentiable.exists_eq_polynomial_eval_of_isBigO_pow`.
+- `Mathlib/AlgebraicTopology/FundamentalGroupoid/SimplyConnected.lean`: `IsSimplyConnected`.
+- `Mathlib/Analysis/Complex/UpperHalfPlane/Basic.lean`: `UpperHalfPlane.upperHalfPlaneSet`.
 - `Mathlib/Analysis/Complex/OpenMapping.lean`:
   `AnalyticAt.eventually_constant_or_nhds_le_map_nhds`.
 
@@ -1059,6 +1154,9 @@ All paths are relative to the Tau Ceti repository.
   `TauCeti/Analysis/Complex/Wirtinger/Beurling/Basic.lean`: `TauCeti.beurlingL2`,
   `TauCeti.beurlingLp`.
 - `TauCeti/Analysis/Quasiregular/Euclidean.lean`: `TauCeti.IsQuasiregularOn`.
+  `TauCeti/Analysis/Quasiregular/Beltrami.lean`:
+  `TauCeti.isQuasiregularOn_of_forall_norm_conjWirtingerDeriv_le`, a `C¹` map with
+  `|f_z̄| ≤ k |f_z|`, `0 ≤ k < 1`, is `(1 + k)/(1 − k)`-quasiregular.
   `TauCeti/Analysis/Calculus/ACL/Basic.lean`: `TauCeti.IsACLOn`.
 - `TauCeti/Analysis/Complex/Conformal/RiemannMapping/Existence.lean`: `TauCeti.riemannMapping`.
   `TauCeti/Analysis/Complex/Conformal/Caratheodory.lean`:
@@ -1067,6 +1165,13 @@ All paths are relative to the Tau Ceti repository.
   `TauCeti/Analysis/Complex/Conformal/Reflection/Principle.lean` and
   `TauCeti/Analysis/Complex/Conformal/Reflection/Circle/Principle.lean`: the Schwarz reflection
   principle across a line and across a circle.
+  `TauCeti/Analysis/Complex/Conformal/Reflection/Arc.lean`:
+  `TauCeti.exists_differentiableOn_eqOn_chartedReflection_of_symmetric`, the reflection
+  principle across an analytic arc.
+  `TauCeti/Analysis/Complex/Conformal/SchwarzChristoffel/Polygon/Rectangle.lean`:
+  `TauCeti.bijOn_sub_schwarzChristoffelPrimitive_div_rectangle`, the Schwarz–Christoffel map
+  with prevertices `−1/κ, −1, 1, 1/κ` of the upper half-plane onto `(−K, K) × (0, K′)`.
+  `TauCeti/Analysis/Complex/ChordalDist.lean`: `Complex.chordalDist`.
   `TauCeti/Analysis/Complex/Conformal/UnitDisc/Automorphism/Classification.lean`:
   `TauCeti.exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv`.
 - `TauCeti/Geometry/Manifold/Instances/OnePoint/Basic.lean`: `OnePoint.instIsManifold`.
@@ -1088,8 +1193,10 @@ All paths are relative to the Tau Ceti repository.
 
 - §2.4: the Jacobian of a quasiregular map is nonnegative and locally integrable. §2.7: `C¹`
   maps of bounded distortion are quasiregular. §2.9: quasiregular maps on Euclidean domains.
-  §2.10: in the plane, `K`-quasiregular is `|f_z̄| ≤ k |f_z|`, and the quasiconformal maps of
-  TeichmullerGeometry §7.4 are the injective quasiregular maps with the same `K`.
+  §2.10: in the plane, `K`-quasiregular is `|f_z̄| ≤ k |f_z|`, and a quasiconformal map of
+  TeichmullerGeometry §7.4 with coefficient `μ` is an injective `K`-quasiregular map with
+  `K = (1 + ‖μ‖_∞)/(1 − ‖μ‖_∞)`. The converse, that an injective `K`-quasiregular map is
+  `K`-quasiconformal, is §4.2 above.
 - §5.1: `ACL` and `ACL^p` maps. §5.2: a continuous map is `ACL^p` if and only if it is of
   class `W^{1,p}_loc`.
 
@@ -1108,39 +1215,44 @@ All paths are relative to the Tau Ceti repository.
   (the measurable Riemann mapping theorem; §5.5, Stoilow factorization).
 - A. Beurling and L. V. Ahlfors, *The boundary correspondence under quasiconformal mappings*,
   Acta Math. 96 (1956), 125–142.
+- B. A. Bhayo and M. Vuorinen, *On Mori's theorem for quasiconformal maps in the n-space*,
+  [arXiv:0906.2853](https://arxiv.org/abs/0906.2853) (version 5): §1 (Mori's constant), §2 (the
+  Grötzsch and Teichmüller rings, the identity (2.1), Lemma 2.8), §4 (the function `μ(r)` and
+  its relation to the Grötzsch ring).
 - B. Branner and N. Fagella, *Quasiconformal Surgery in Holomorphic Dynamics*, Cambridge
   Studies in Advanced Mathematics 141, Cambridge University Press, 2014: Chapter 1
   (quasiconformal geometry), Chapter 2 (extensions and interpolations), Chapter 5 (general
   principles of surgery).
 - A. Douady and J. H. Hubbard, *On the dynamics of polynomial-like mappings*, Ann. Sci. École
   Norm. Sup. (4) 18 (1985), 287–343: §I.5, Lemma 2 (Rickman), p. 303.
+- F. W. Gehring and O. Lehto, *On the total differentiability of functions of a complex
+  variable*, Ann. Acad. Sci. Fenn. Ser. A I 272 (1959): the almost everywhere differentiability
+  used in the route of §2.1.
+- R. Kargar, O. Rainio and M. Vuorinen, *Landen transformations applied to approximation*,
+  [arXiv:2212.09336](https://arxiv.org/abs/2212.09336) (version 3): the bounds (2.18) for `μ(r)`.
 - O. Lehto and K. I. Virtanen, *Quasiconformal Mappings in the Plane*, second edition,
   Grundlehren 126, Springer, 1973: Chapter I (geometric definition, quadrilaterals and
   rings), Chapter II (distortion and convergence), Chapters III and IV (analytic properties
   and the analytic definition), Chapter V (§3, removable sets), Chapter VI (§2, quasiregular
   functions).
 - C. T. McMullen, *Riemann Surfaces, Dynamics and Geometry*, course notes, Harvard University,
-  [people.math.harvard.edu/~ctm/papers/home/text/class/notes/rs/course.pdf](https://people.math.harvard.edu/~ctm/papers/home/text/class/notes/rs/course.pdf):
-  §5.9, Theorems 5.27 and 5.28 with the examples that follow them.
+  on the author's web page: §5.9, Theorems 5.27 and 5.28 with the examples that follow them.
 - J. Milnor, *Dynamics in One Complex Variable: Introductory Lectures*,
   [arXiv:math/9201272](https://arxiv.org/abs/math/9201272): Appendix B (length–area and the
   modulus of an annulus; Corollary B.4 and the remark after it, monotonicity; Corollary B.5,
   Grötzsch's inequality).
 - A. Mori, *On an absolute constant in the theory of quasi-conformal mappings*, J. Math. Soc.
   Japan 8 (1956), 156–166: the constant `16` in the Hölder bound for `K`-quasiconformal self-maps
-  of the disc fixing `0`. Read in B. A. Bhayo and M. Vuorinen, *On Mori's theorem for
-  quasiconformal maps in the n-space*, [arXiv:0906.2853](https://arxiv.org/abs/0906.2853), §1,
-  which states that `16` cannot be replaced by a smaller constant independent of `K`.
+  of the disc fixing `0`. Read in Bhayo and Vuorinen, §1, which states that `16` cannot be
+  replaced by a smaller constant independent of `K`.
 - S. Rickman, *Removability theorems for quasiconformal mappings*, Ann. Acad. Sci. Fenn.
   Ser. A I 449 (1969).
 - M. Shishikura, *On the quasiconformal surgery of rational functions*, Ann. Sci. École Norm.
-  Sup. (4) 20 (1987), 1–29.
+  Sup. (4) 20 (1987), 1–29: §3, Lemma 1 (the fundamental lemma for qc-surgery), p. 7.
 - T. Tao, *246C notes 2: Circle packings, conformal maps, and quasiconformal maps*, 2018,
   [terrytao.wordpress.com/2018/04/12/246c-notes-2-circle-packings-conformal-maps-and-quasiconformal-maps](https://terrytao.wordpress.com/2018/04/12/246c-notes-2-circle-packings-conformal-maps-and-quasiconformal-maps/):
-  Definition 22 (quasiconformality by quadrilaterals), Propositions 27, 31 and 37, Theorems 33
-  and 34, Exercise 36.
-- D. Sullivan, *Quasiconformal homeomorphisms and dynamics I: Solution of the Fatou–Julia
-  problem on wandering domains*, Ann. of Math. (2) 122 (1985), 401–418.
+  Definition 22 (quasiconformality by quadrilaterals), Propositions 27, 31 and 37, Theorems 33,
+  34 and 38 (Grötzsch's modulus theorem), Exercise 36.
 
 ### Existing formalizations
 
@@ -1149,7 +1261,8 @@ All paths are relative to the Tau Ceti repository.
   [arXiv:2609.16027](https://arxiv.org/abs/2609.16027)), on Lean and Mathlib `v4.33.0` with the
   RMT4 and Carleson projects as dependencies and without `sorry` or added axioms, contains Lean
   proofs of the measurable Riemann mapping theorem (`mrmt_exists`, `mrmt_unique_normalized`,
-  and `mrmt_holomorphic_dependence_principal` for the dependence on parameters), of the
+  and, in `QC/MRMT/AnalyticDependence.lean`, `mrmt_holomorphic_dependence_principal` for the
+  holomorphic dependence on `t` along `t ↦ tμ` with `μ` compactly supported), of the
   equivalence of the analytic and the geometric definition of a quasiconformal map of `ℂ`
   (`qc_analytic_iff_geometric`: a solution of the Beltrami equation with `‖μ‖_∞ ≤ (K − 1)/(K + 1)`
   is the same as a sense-preserving homeomorphism multiplying the moduli of quadrilaterals by
