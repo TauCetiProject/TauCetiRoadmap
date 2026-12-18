@@ -3,27 +3,57 @@ module
 public import Mathlib
 public import TauCeti.Dynamics.Ergodic.Action.Factor
 public import TauCeti.Dynamics.Ergodic.Action.AEInvariants
+public import TauCeti.Dynamics.Ergodic.Action.Factor.RelativeProduct
+public import TauCeti.Dynamics.Ergodic.Action.IsomorphicModNull
 
 /-!
 # Extensions and cocycles of measure-preserving systems: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It states some of the roadmap's
-definitions and headline theorems against the pinned Mathlib and Tau Ceti, each theorem with
-`sorry`. The definitions have real bodies. Every other target, with its API and its Checks, is
-specified in `README.md` only.
+The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
+theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
+definitions they need, which have real bodies, and the theorems that identify those definitions
+with the notions of the README. Every other target, with its API and its Checks, is specified in
+`README.md` only.
+
+The headline theorems of the README's overview are all statable at the pins, and are stated as
+follows.
+
+* The Kronecker factor is a rotation (README 1.3): Mackey's realization
+  `exists_rotation_of_compact`; for commutative `Γ`, `exists_abelian_rotation_of_compact`, the
+  Halmos–von Neumann classification `isIsomorphicModNullSMul_iff_eigenvalueGroup_eq`, the
+  realization of every countable group of characters `exists_rotation_eigenvalueGroup_eq`, and the
+  Kronecker factor of an ergodic system as a rotation `exists_rotation_kroneckerFactor`.
+* Compact extensions are homogeneous skew products (README 2.3):
+  `isCompactOver_iff_exists_homogeneous`.
+* The relative dichotomy (README 2.4): `aeSMulInvariants_relativeIndependentJoining_le` and
+  `ergodicSMul_relativeSelfJoining_iff`.
+* Mackey's theorem (README 2.2 and 3.1): existence of a Mackey group with the invariant sets of the
+  skew product, `exists_mackeyGroup`, and for commutative values the ergodicity criterion
+  `ergodicSMul_skewProduct_iff_forall_character`.
+* The Moore–Schmidt theorem (README 3.2): `isCoboundary_iff_forall_character`.
+* The Furstenberg–Zimmer structure theorem (README 4.1 and 4.2): `exists_distalTower_succ_eq`
+  and `eqModNull_distalTower_iff`.
+
+Relative weak mixing (ClassicalErgodicTheory §1.5) is written as ergodicity of the diagonal
+action on the relative self-product `TauCeti.relativeSelfJoining π μ`, to which it is equivalent
+over an ergodic base (the same section); the extension of a factor σ-algebra is taken through a
+factor map that realizes it (README 0.1).
 
 A sub-σ-algebra argument is written before the ambient `MeasurableSpace` instance, as in
 Mathlib's conditional expectation, so that the measure is read for the ambient σ-algebra.
 
-Three forms differ from the README for the sake of a self-contained file.
+Four forms differ from the README for the sake of a self-contained file.
 
 * The Kronecker factor and the maximal compact extension are defined as the σ-algebras generated
   by the sets whose indicators are compact vectors, respectively lie in the closed span of the
-  generalized eigenfunctions. README 1.1 and 2.3 prove that these collections of sets are already
+  generalized eigenfunctions. README 1.1 and 2.4 prove that these collections of sets are already
   σ-algebras.
 * Skew products are formed for strict cocycles, bundled as `StrictCocycle`, with the Haar
   probability measure of the compact group passed as a measure `m` with `IsHaarMeasure` and
   `IsProbabilityMeasure`.
+* A rotation of a compact group or of one of its homogeneous spaces, and a homogeneous skew
+  product `Y ×_α K ⧸ L`, are stated through an action of `Γ` on `K`, `K ⧸ L` or `Y × K ⧸ L`
+  given by its formula.
 * The Mackey group is stated through the invariant sets of the skew product of the reduced
   cocycle (README 2.2, items 1 and 3 together), which avoids restricting the codomain of a
   cocycle to a subgroup.
@@ -58,11 +88,6 @@ structure IsFactorAlgebra {X : Type*} (Γ : Type*) [SMul Γ X] (𝓐 : Measurabl
   /-- A factor σ-algebra is invariant modulo null sets. -/
   preimage_smul : ∀ (g : Γ) (s : Set X), MeasurableSet[𝓐] s →
     ∃ t, MeasurableSet[𝓐] t ∧ (g • ·) ⁻¹' s =ᵐ[μ] t
-
-/-- The invariant σ-algebra is a factor σ-algebra (README 0.1). -/
-theorem isFactorAlgebra_aeSMulInvariants {X : Type*} [MeasurableSpace X] (Γ : Type*) [SMul Γ X]
-    (μ : Measure X) : IsFactorAlgebra Γ (aeSMulInvariants Γ μ) μ :=
-  sorry
 
 /-- **Realization of a factor σ-algebra** (README 0.1). -/
 theorem exists_factorMap_comap_eq {X : Type*} {𝓐 : MeasurableSpace X} [MeasurableSpace X]
@@ -115,16 +140,6 @@ structure StrictCocycle where
 
 instance : CoeFun (StrictCocycle Γ X K) fun _ => Γ → X → K := ⟨StrictCocycle.toFun⟩
 
-omit [MeasurableSpace X] [MeasurableSpace K] in
-theorem StrictCocycle.map_mul (α : StrictCocycle Γ X K) (g h : Γ) (x : X) :
-    α (g * h) x = α g (h • x) * α h x :=
-  α.map_mul' g h x
-
-omit [MeasurableSpace X] [MeasurableSpace K] in
-theorem StrictCocycle.map_one (α : StrictCocycle Γ X K) (x : X) : α 1 x = 1 := by
-  have h := α.map_mul 1 1 x
-  simpa using h
-
 /-- **Strictification** (README 0.3). -/
 theorem IsCocycle.exists_strict [Countable Γ] [MeasurableConstSMul Γ X] {μ : Measure X}
     [SMulInvariantMeasure Γ X μ] {α : Γ → X → K} (h : IsCocycle Γ μ α) :
@@ -144,12 +159,13 @@ def SkewProduct.toProd {α : StrictCocycle Γ X K} (p : SkewProduct α) : X × K
 instance (α : StrictCocycle Γ X K) : MulAction Γ (SkewProduct α) where
   smul g p := ((g • p.toProd.1, α g p.toProd.1 * p.toProd.2) : X × K)
   one_smul p := by
+    have h : α 1 p.toProd.1 = 1 := by simpa using α.map_mul' 1 1 p.toProd.1
     change ((1 : Γ) • p.toProd.1, α 1 p.toProd.1 * p.toProd.2) = p.toProd
-    rw [α.map_one, one_mul, one_smul]
+    rw [h, one_mul, one_smul]
   mul_smul g h p := by
     change ((g * h) • p.toProd.1, α (g * h) p.toProd.1 * p.toProd.2) =
       (g • h • p.toProd.1, α g (h • p.toProd.1) * (α h p.toProd.1 * p.toProd.2))
-    rw [α.map_mul, mul_assoc, mul_smul]
+    rw [α.map_mul', mul_assoc, mul_smul]
 
 /-- The measure `μ.prod m` on the skew product (README 0.4); `m` is the Haar probability measure
 of `K`. -/
@@ -191,9 +207,76 @@ theorem isFactorAlgebra_kroneckerFactor {Γ : Type*} [Group Γ] [MulAction Γ X]
     IsFactorAlgebra Γ (kroneckerFactor Γ μ) μ :=
   sorry
 
-/-- **The Kronecker factor of an ergodic action of a commutative group is a rotation**
-(README 1.3). -/
+/-- The eigenvalues of an action of a commutative group (README 1.1): the homomorphisms
+`λ : Γ →* Circle` for which some nonzero `f ∈ L²(μ)` satisfies `f (g • x) = λ g * f x` for
+almost every `x`, for every `g`. For an ergodic system they form a countable subgroup. -/
+def eigenvalueGroup (Γ : Type*) [CommGroup Γ] [MulAction Γ X] (μ : Measure X) :
+    Set (Γ →* Circle) :=
+  {c | ∃ f : Lp ℂ 2 μ, f ≠ 0 ∧ ∀ g : Γ, (fun x => f (g • x)) =ᵐ[μ] fun x => (c g : ℂ) * f x}
+
+/-- **Mackey's realization of an ergodic compact system** (README 1.3): it is isomorphic modulo
+null sets to the rotation of a homogeneous space `K ⧸ L` of a compact metrizable group `K` by a
+homomorphism `c : Γ →* K` of dense range. -/
+theorem exists_rotation_of_compact {Γ : Type*} [Group Γ] [Countable Γ] [MulAction Γ X]
+    [StandardBorelSpace X] [MeasurableConstSMul Γ X] (μ : Measure X) [IsProbabilityMeasure μ]
+    [ErgodicSMul Γ X μ] (hX : EqModNull (kroneckerFactor Γ μ) inferInstance μ) :
+    ∃ (K : Type) (_ : Group K) (_ : TopologicalSpace K) (_ : IsTopologicalGroup K)
+      (_ : CompactSpace K) (_ : T2Space K) (_ : SecondCountableTopology K)
+      (_ : MeasurableSpace K) (_ : BorelSpace K) (m : Measure K) (L : Subgroup K) (c : Γ →* K)
+      (_ : MulAction Γ (K ⧸ L)),
+      m.IsHaarMeasure ∧ IsProbabilityMeasure m ∧ IsClosed (L : Set K) ∧ DenseRange c ∧
+        (∀ (g : Γ) (q : K ⧸ L), g • q = c g • q) ∧
+        IsIsomorphicModNullSMul Γ μ (m.map (QuotientGroup.mk : K → K ⧸ L)) :=
+  sorry
+
+/-- **An ergodic compact system of a commutative group is a rotation of a compact abelian
+group** (README 1.3): the rotation `(Z, c)` has dense range, and `χ ↦ χ ∘ c` maps the dual of
+`Z` onto the eigenvalues of the system, so that `Z` is the dual of the discrete group of
+eigenvalues. -/
 theorem exists_abelian_rotation_of_compact {Γ : Type*} [CommGroup Γ] [Countable Γ]
+    [MulAction Γ X] [StandardBorelSpace X] [MeasurableConstSMul Γ X] (μ : Measure X)
+    [IsProbabilityMeasure μ] [ErgodicSMul Γ X μ]
+    (hX : EqModNull (kroneckerFactor Γ μ) inferInstance μ) :
+    ∃ (Z : Type) (_ : CommGroup Z) (_ : TopologicalSpace Z) (_ : IsTopologicalGroup Z)
+      (_ : CompactSpace Z) (_ : T2Space Z) (_ : SecondCountableTopology Z)
+      (_ : MeasurableSpace Z) (_ : BorelSpace Z) (m : Measure Z) (c : Γ →* Z)
+      (_ : MulAction Γ Z),
+      m.IsHaarMeasure ∧ IsProbabilityMeasure m ∧ DenseRange c ∧
+        (∀ (g : Γ) (z : Z), g • z = c g * z) ∧ IsIsomorphicModNullSMul Γ μ m ∧
+        Set.range (fun χ : PontryaginDual Z => (χ : Z →* Circle).comp c) =
+          eigenvalueGroup Γ μ :=
+  sorry
+
+/-- **The Halmos–von Neumann theorem** (README 1.3): two ergodic compact systems of a countable
+commutative group are isomorphic modulo null sets if and only if they have the same
+eigenvalues. -/
+theorem isIsomorphicModNullSMul_iff_eigenvalueGroup_eq {Γ : Type*} [CommGroup Γ] [Countable Γ]
+    [MulAction Γ X] [StandardBorelSpace X] [MeasurableConstSMul Γ X] (μ : Measure X)
+    [IsProbabilityMeasure μ] [ErgodicSMul Γ X μ]
+    (hX : EqModNull (kroneckerFactor Γ μ) inferInstance μ) {Y : Type*} [MeasurableSpace Y]
+    [StandardBorelSpace Y] [MulAction Γ Y] [MeasurableConstSMul Γ Y] (ν : Measure Y)
+    [IsProbabilityMeasure ν] [ErgodicSMul Γ Y ν]
+    (hY : EqModNull (kroneckerFactor Γ ν) inferInstance ν) :
+    IsIsomorphicModNullSMul Γ μ ν ↔ eigenvalueGroup Γ μ = eigenvalueGroup Γ ν :=
+  sorry
+
+/-- **Every countable group of characters is a group of eigenvalues** (README 1.3): for a
+countable subgroup `Λ` of `Γ →* Circle` there is a rotation of a compact metrizable abelian group
+by a homomorphism of dense range whose eigenvalues are exactly `Λ`. -/
+theorem exists_rotation_eigenvalueGroup_eq {Γ : Type*} [CommGroup Γ] [Countable Γ]
+    (Λ : Subgroup (Γ →* Circle)) (hΛ : (Λ : Set (Γ →* Circle)).Countable) :
+    ∃ (Z : Type) (_ : CommGroup Z) (_ : TopologicalSpace Z) (_ : IsTopologicalGroup Z)
+      (_ : CompactSpace Z) (_ : T2Space Z) (_ : SecondCountableTopology Z)
+      (_ : MeasurableSpace Z) (_ : BorelSpace Z) (m : Measure Z) (c : Γ →* Z)
+      (_ : MulAction Γ Z),
+      m.IsHaarMeasure ∧ IsProbabilityMeasure m ∧ DenseRange c ∧
+        (∀ (g : Γ) (z : Z), g • z = c g * z) ∧ eigenvalueGroup Γ m = Λ :=
+  sorry
+
+/-- **The Kronecker factor of an ergodic action of a commutative group is a rotation**
+(README 1.3): there is a factor map `π_Z` onto a rotation `(Z, c)` of a compact metrizable
+abelian group by a homomorphism of dense range, whose σ-algebra is the Kronecker factor. -/
+theorem exists_rotation_kroneckerFactor {Γ : Type*} [CommGroup Γ] [Countable Γ]
     [MulAction Γ X] [StandardBorelSpace X] [MeasurableConstSMul Γ X] (μ : Measure X)
     [IsProbabilityMeasure μ] [ErgodicSMul Γ X μ] :
     ∃ (Z : Type) (_ : CommGroup Z) (_ : TopologicalSpace Z) (_ : IsTopologicalGroup Z)
@@ -216,7 +299,7 @@ theorem aeSMulInvariants_prod_le {Γ : Type*} [Group Γ] [Countable Γ] [MulActi
 
 end Kronecker
 
-/-! ## Layer 2: compact extensions -/
+/-! ## Layer 2: compact extensions and the dichotomy -/
 
 section Compact
 
@@ -246,6 +329,28 @@ def IsCompactOver {X : Type*} (Γ : Type*) [SMul Γ X] (𝓨 : MeasurableSpace X
     {mX : MeasurableSpace X} (μ : Measure X) : Prop :=
   generalizedEigenspace Γ 𝓨 μ = ⊤
 
+/-- **Compact extensions are homogeneous skew products** (README 2.3): an extension `π : X → Y`
+with `X` ergodic is compact if and only if it is isomorphic over `Y` to a skew product
+`Y ×_α K ⧸ L` for a measurable strict cocycle `α` with values in a compact metrizable group `K`
+and a closed subgroup `L`. -/
+theorem isCompactOver_iff_exists_homogeneous {Γ : Type*} [Group Γ] [Countable Γ] {X : Type*}
+    [MeasurableSpace X] [StandardBorelSpace X] [MulAction Γ X] [MeasurableConstSMul Γ X]
+    (μ : Measure X) [IsProbabilityMeasure μ] [ErgodicSMul Γ X μ] {Y : Type*} [MeasurableSpace Y]
+    [StandardBorelSpace Y] [MulAction Γ Y] [MeasurableConstSMul Γ Y] (ν : Measure Y) (π : X → Y)
+    (hπ : IsFactorMapSMul Γ π μ ν) :
+    IsCompactOver Γ (MeasurableSpace.comap π inferInstance) μ ↔
+      ∃ (K : Type) (_ : Group K) (_ : TopologicalSpace K) (_ : IsTopologicalGroup K)
+        (_ : CompactSpace K) (_ : T2Space K) (_ : SecondCountableTopology K)
+        (_ : MeasurableSpace K) (_ : BorelSpace K) (m : Measure K) (L : Subgroup K)
+        (α : StrictCocycle Γ Y K) (_ : MulAction Γ (Y × (K ⧸ L))) (f : X → Y × (K ⧸ L))
+        (f' : Y × (K ⧸ L) → X),
+        m.IsHaarMeasure ∧ IsProbabilityMeasure m ∧ IsClosed (L : Set K) ∧
+          (∀ g, Measurable (α g)) ∧
+          (∀ (g : Γ) (p : Y × (K ⧸ L)), g • p = (g • p.1, α g p.1 • p.2)) ∧
+          IsIsomorphismModNullSMul Γ f f' μ (ν.prod (m.map (QuotientGroup.mk : K → K ⧸ L))) ∧
+          (fun x => (f x).1) =ᵐ[μ] π :=
+  sorry
+
 /-- The maximal compact extension of `𝓨` in `X` (README 2.4). -/
 @[instance_reducible]
 def relKroneckerFactor {X : Type*} (Γ : Type*) [SMul Γ X] (𝓨 : MeasurableSpace X)
@@ -268,6 +373,37 @@ theorem isFactorAlgebra_relKroneckerFactor {X : Type*} {𝓨 : MeasurableSpace X
     [StandardBorelSpace X] [MeasurableConstSMul Γ X] (μ : Measure X) [IsProbabilityMeasure μ]
     [ErgodicSMul Γ X μ] (h𝓨 : IsFactorAlgebra Γ 𝓨 μ) :
     IsFactorAlgebra Γ (relKroneckerFactor Γ 𝓨 μ) μ ∧ LEModNull 𝓨 (relKroneckerFactor Γ 𝓨 μ) μ :=
+  sorry
+
+/-- **Invariant sets of a relatively independent product** (README 2.4): for extensions
+`π₁ : X₁ → Y` and `π₂ : X₂ → Y` of ergodic systems, every invariant set of the relatively
+independent joining is, modulo null sets, measurable for the product of the maximal compact
+extensions of `Y` in `X₁` and in `X₂`. -/
+theorem aeSMulInvariants_relativeIndependentJoining_le {Γ : Type*} [Group Γ] [Countable Γ]
+    {X₁ : Type*} [MeasurableSpace X₁] [StandardBorelSpace X₁] [Nonempty X₁] [MulAction Γ X₁]
+    [MeasurableConstSMul Γ X₁] (μ₁ : Measure X₁) [IsProbabilityMeasure μ₁] [ErgodicSMul Γ X₁ μ₁]
+    {X₂ : Type*} [MeasurableSpace X₂] [StandardBorelSpace X₂] [Nonempty X₂] [MulAction Γ X₂]
+    [MeasurableConstSMul Γ X₂] (μ₂ : Measure X₂) [IsProbabilityMeasure μ₂] [ErgodicSMul Γ X₂ μ₂]
+    {Y : Type*} [MeasurableSpace Y] [StandardBorelSpace Y] [MulAction Γ Y]
+    [MeasurableConstSMul Γ Y] (ν : Measure Y) (π₁ : X₁ → Y) (π₂ : X₂ → Y)
+    (hπ₁ : IsFactorMapSMul Γ π₁ μ₁ ν) (hπ₂ : IsFactorMapSMul Γ π₂ μ₂ ν) :
+    LEModNull (aeSMulInvariants Γ (relativeIndependentJoining π₁ π₂ μ₁ μ₂))
+      ((relKroneckerFactor Γ (MeasurableSpace.comap π₁ inferInstance) μ₁).prod
+        (relKroneckerFactor Γ (MeasurableSpace.comap π₂ inferInstance) μ₂))
+      (relativeIndependentJoining π₁ π₂ μ₁ μ₂) :=
+  sorry
+
+/-- **The relative dichotomy** (README 2.4): an extension `π : X → Y` with `X` ergodic is
+relatively weakly mixing, that is, the diagonal action on its relative self-product is ergodic,
+if and only if the maximal compact extension of `Y` in `X` is `Y` itself modulo null sets. -/
+theorem ergodicSMul_relativeSelfJoining_iff {Γ : Type*} [Group Γ] [Countable Γ] {X : Type*}
+    [MeasurableSpace X] [StandardBorelSpace X] [Nonempty X] [MulAction Γ X]
+    [MeasurableConstSMul Γ X] (μ : Measure X) [IsProbabilityMeasure μ] [ErgodicSMul Γ X μ]
+    {Y : Type*} [MeasurableSpace Y] [StandardBorelSpace Y] [MulAction Γ Y]
+    [MeasurableConstSMul Γ Y] (ν : Measure Y) (π : X → Y) (hπ : IsFactorMapSMul Γ π μ ν) :
+    ErgodicSMul Γ (X × X) (relativeSelfJoining π μ) ↔
+      EqModNull (relKroneckerFactor Γ (MeasurableSpace.comap π inferInstance) μ)
+        (MeasurableSpace.comap π inferInstance) μ :=
   sorry
 
 end Compact
@@ -318,7 +454,7 @@ theorem isCoboundary_iff_forall_character (ν : Measure Y) [IsProbabilityMeasure
 
 end GroupExtension
 
-/-! ## Layer 4: the distal tower -/
+/-! ## Layer 4: the Furstenberg–Zimmer tower -/
 
 section Distal
 
@@ -336,6 +472,24 @@ theorem exists_distalTower_succ_eq {X : Type*} {𝓨 : MeasurableSpace X} [Measu
     [ErgodicSMul Γ X μ] (h𝓨 : IsFactorAlgebra Γ 𝓨 μ) :
     ∃ η : Ordinal, η.card ≤ Cardinal.aleph0 ∧
       EqModNull (distalTower Γ 𝓨 μ (η + 1)) (distalTower Γ 𝓨 μ η) μ :=
+  sorry
+
+/-- **The Furstenberg–Zimmer structure theorem** (README 4.2). Let `η` be a level at which the
+distal tower of `𝓨` in the ergodic system `X` is stable, and let `ρ : X → W` be a factor map
+whose σ-algebra contains `𝓨`, which is pulled back from the factor σ-algebra `𝓨W` of `W`. Then
+`ρ` realizes the top `distalTower Γ 𝓨 μ η` of the tower if and only if `W` is distal over `𝓨W`
+and `X` is relatively weakly mixing over `W`. -/
+theorem eqModNull_distalTower_iff {Γ : Type*} [Group Γ] [Countable Γ] {X : Type*}
+    {𝓨 : MeasurableSpace X} [MeasurableSpace X] [StandardBorelSpace X] [Nonempty X]
+    [MulAction Γ X] [MeasurableConstSMul Γ X] (μ : Measure X) [IsProbabilityMeasure μ]
+    [ErgodicSMul Γ X μ] (h𝓨 : IsFactorAlgebra Γ 𝓨 μ) (η : Ordinal)
+    (hη : EqModNull (distalTower Γ 𝓨 μ (η + 1)) (distalTower Γ 𝓨 μ η) μ) {W : Type*}
+    {𝓨W : MeasurableSpace W} [mW : MeasurableSpace W] [StandardBorelSpace W] [MulAction Γ W]
+    [MeasurableConstSMul Γ W] (ν : Measure W) (ρ : X → W) (hρ : IsFactorMapSMul Γ ρ μ ν)
+    (h𝓨W : IsFactorAlgebra Γ 𝓨W ν) (hρ𝓨 : EqModNull (MeasurableSpace.comap ρ 𝓨W) 𝓨 μ) :
+    EqModNull (MeasurableSpace.comap ρ mW) (distalTower Γ 𝓨 μ η) μ ↔
+      (∃ ξ : Ordinal, EqModNull (distalTower Γ 𝓨W ν ξ) mW ν) ∧
+        ErgodicSMul Γ (X × X) (relativeSelfJoining ρ μ) :=
   sorry
 
 end Distal

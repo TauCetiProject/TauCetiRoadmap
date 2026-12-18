@@ -45,8 +45,8 @@ the duality of compact and discrete abelian groups, and
 [RepresentationTheory/CompactGroups](../RepresentationTheory/CompactGroups/README.md) the
 Peter–Weyl theorem. The Tau Ceti library supplies the disintegration of a measure over a factor,
 the relatively independent joining and the Kuratowski–Ryll-Nardzewski selection theorem.
-HostKraSeminormsAndCubeMeasures takes from this roadmap the Kronecker factor, the invariant sets of
-a product, inverse limits and the lemmas on coboundaries.
+HostKraSeminormsAndCubeMeasures takes from this roadmap factor σ-algebras, inverse limits, the
+Kronecker factor and the invariant sets of a product.
 
 Layer 0 sets up factors as σ-algebras, inverse limits, cocycles and skew products. Layer 1 builds
 the Kronecker factor and identifies it. Layer 2 treats compact extensions, the Mackey group of a
@@ -68,14 +68,15 @@ structure theorem.
   `IsFactorMapSMul Γ π μ ν` (Tau Ceti `TauCeti.IsFactorMapSMul`) between two systems. An
   *extension* `X → Y` is a factor map `π : X → Y`; `Y` is the *base*. Two extensions of `Y` are
   *isomorphic over `Y`* when there is an isomorphism modulo null sets of the two systems
-  (ClassicalErgodicTheory §0.1) that commutes with the two factor maps almost everywhere.
+  (ClassicalErgodicTheory §0.1; Tau Ceti `TauCeti.IsIsomorphismModNullSMul`) that commutes with
+  the two factor maps almost everywhere.
 - **σ-algebras modulo null sets.** For sub-σ-algebras `𝓐`, `𝓑` of the σ-algebra of `X`, write
-  `𝓐 ≤ 𝓑 mod μ` when every `𝓐`-measurable set is `μ`-almost everywhere equal to a
-  `𝓑`-measurable set, and `𝓐 = 𝓑 mod μ` when both inequalities hold. Every statement that
-  identifies σ-algebras is modulo `μ`. For a factor map `π : X → Y` the σ-algebra of the factor
-  is `MeasurableSpace.comap π inferInstance`, written `π⁻¹(Y)`. In Lean signatures a
-  sub-σ-algebra argument precedes the measure, as in Mathlib's `μ[f | m]`, so that the measure is
-  read for the ambient σ-algebra.
+  `𝓐 ≤ 𝓑 mod μ` (`LEModNull 𝓐 𝓑 μ`) when every `𝓐`-measurable set is `μ`-almost everywhere equal
+  to a `𝓑`-measurable set, and `𝓐 = 𝓑 mod μ` (`EqModNull 𝓐 𝓑 μ`) when both inequalities hold.
+  Every statement that identifies σ-algebras is modulo `μ`. For a factor map `π : X → Y` the
+  σ-algebra of the factor is `MeasurableSpace.comap π inferInstance`, written `π⁻¹(Y)`. In Lean
+  signatures a sub-σ-algebra argument precedes the measure, as in Mathlib's `μ[f | m]`, so that
+  the measure is read for the ambient σ-algebra.
 - **Function spaces.** `L²(μ)` is Mathlib's `Lp ℂ 2 μ`, and `L²(𝓐)` is its closed subspace of
   classes with an `𝓐`-measurable representative. The conditional expectation on `𝓐` is Mathlib's
   `μ[f | 𝓐]`, written `E(f | 𝓐)`. `Γ` acts on functions by `g · f = f ∘ (g • ·)`; this is the
@@ -152,9 +153,9 @@ An *inverse sequence* of systems is a sequence of systems `(X_n, μ_n)` with fac
 such that `p_n ∘ π_{n+1} =ᵐ[μ] π_n` for all `n` and `⨆ n, π_n⁻¹(X_n)` is the full σ-algebra of `X`
 modulo `μ`. Prove (Host–Kra, *Nilpotent Structures in Ergodic Theory*, Ch. 3, §6):
 
-- **Existence.** Every inverse sequence has an inverse limit (`exists_inverseLimit`). *Route:*
-  replace each `p_n` by a map equivariant at every point of an invariant conull set
-  (ClassicalErgodicTheory §0.1), take the measurable set of compatible sequences in `∀ n, X_n`,
+- **Existence.** Every inverse sequence has an inverse limit. *Route:* replace each `p_n` by a
+  map equivariant at every point of an invariant conull set (ClassicalErgodicTheory §0.1), take
+  the measurable set of compatible sequences in `∀ n, X_n`,
   which is standard Borel, and the measure whose finite-dimensional marginals are the `μ_n`
   (Tau Ceti `TauCeti.Measure.exists_isProjectiveLimit_nat`).
 - **Universal property and uniqueness.** If `W` is a system with factor maps `q_n : W → X_n`
@@ -184,23 +185,25 @@ modulo `μ`. Prove (Host–Kra, *Nilpotent Structures in Ergodic Theory*, Ch. 3,
 Let `(X, μ)` be a system and `K` a Polish group. A *cocycle* (`IsCocycle Γ μ α`) is a map
 `α : Γ → X → K` with every `α g` measurable and, for all `g h : Γ`,
 `α (g * h) x = α g (h • x) * α h x` for `μ`-almost every `x`. It is *strict* when the identity
-holds for every `x`. Prove:
+holds for every `x`; a map with the identity at every point is bundled as `StrictCocycle Γ X K`.
+Prove:
 
 - `α 1 x = 1` and `α g⁻¹ x = (α g (g⁻¹ • x))⁻¹` almost everywhere.
 - **Strictification.** Every cocycle agrees, for each `g` almost everywhere, with a strict
-  cocycle. *Route:* the set of points all of whose translates satisfy all the identities is
-  invariant and conull, since `Γ` is countable; put `α g x = 1` off it.
+  cocycle (`IsCocycle.exists_strict`). *Route:* the set of points all of whose translates
+  satisfy all the identities is invariant and conull, since `Γ` is countable; put `α g x = 1`
+  off it.
 - **Cohomology.** `α` and `β` are *cohomologous* (`IsCohomologous Γ μ α β`) when there is a
   measurable `φ : X → K` with `β g x = φ (g • x) * α g x * (φ x)⁻¹` almost everywhere for every
   `g`; `φ` is a *transfer function*. This is an equivalence relation. A cocycle cohomologous to
-  the constant `1` is a *coboundary*: `α g x = φ (g • x) * (φ x)⁻¹`.
+  the constant `1` is a *coboundary* (`IsCoboundary Γ μ α`): `α g x = φ (g • x) * (φ x)⁻¹`.
 - **Functoriality.** For a factor map `π : X → Y` and a cocycle `α` on `Y`,
   `fun g x ↦ α g (π x)` is a cocycle on `X` (the *lift* of `α`), and lifts of cohomologous
   cocycles are cohomologous. For a continuous homomorphism `θ : K →ₜ* K'`, `θ ∘ α` is a cocycle,
   and `θ` carries coboundaries to coboundaries.
 - **Constant cocycles.** A map `α` with every `α g` constant is a cocycle if and only if
   `g ↦ α g` is a homomorphism `Γ →* K`. A cocycle cohomologous to such a homomorphism is a
-  *quasi-coboundary*.
+  *quasi-coboundary* (`IsQuasiCoboundary Γ μ α`).
 - **One transformation.** For `Γ = Multiplicative ℤ` acting by the powers of `T : X ≃ᵐ X`,
   `α ↦ α (ofAdd 1)` is a bijection from cocycles modulo almost everywhere equality onto
   measurable maps `ρ : X → K` modulo almost everywhere equality, with
@@ -210,11 +213,11 @@ holds for every `x`. Prove:
   a commutative group `Z¹(Γ, μ; K)` under pointwise multiplication, the coboundaries a subgroup
   `B¹(Γ, μ; K)`, and two cocycles are cohomologous exactly when their quotient is a coboundary.
 - **The group of measurable maps.** The group `X →ₘ[μ] K` of almost everywhere classes of
-  measurable maps, with the topology of convergence in measure, is a Polish group
-  (`polishSpace_aeEqFun`). *Route:* for a complete metric `d ≤ 1` inducing the topology of `K`,
-  `D(f, f') = ∫ d (f x) (f' x) dμ` is a complete separable metric; a sequence converges for `D`
-  exactly when it converges in measure, so the topology does not depend on `d`; multiplication
-  and inversion are continuous by passing to almost everywhere convergent subsequences. For each
+  measurable maps, with the topology of convergence in measure, is a Polish group. *Route:* for
+  a complete metric `d ≤ 1` inducing the topology of `K`, `D(f, f') = ∫ d (f x) (f' x) dμ` is a
+  complete separable metric; a sequence converges for `D` exactly when it converges in measure,
+  so the topology does not depend on `d`; multiplication and inversion are continuous by passing
+  to almost everywhere convergent subsequences. For each
   `g`, `f ↦ f ∘ (g • ·)` is a continuous automorphism. For commutative `K`, `Z¹(Γ, μ; K)` is a
   closed subgroup of the product `Γ → (X →ₘ[μ] K)`, the coboundary map
   `∂ : (X →ₘ[μ] K) → Z¹(Γ, μ; K)`, `∂φ g = (φ ∘ (g • ·)) / φ`, is a continuous homomorphism,
@@ -243,7 +246,8 @@ holds for every `x`. Prove:
 Let `(X, μ)` be a system, `K` a compact group, `L ≤ K` a closed subgroup and `α` a strict cocycle
 with values in `K`. The *skew product* `X ×_α K ⧸ L` is the space `X × K ⧸ L` with the measure
 `μ.prod m_{K/L}` and the action `g • (x, kL) = (g • x, (α g x * k) L)`; for `L = ⊥` it is the
-*group extension* `X ×_α K`. Prove:
+*group extension* `X ×_α K` (`SkewProduct α`, whose points are pairs through
+`SkewProduct.toProd`, with the measure `skewMeasure α μ m_K`). Prove:
 
 - `X ×_α K ⧸ L` is a system, the first projection is a factor map onto `X`, and the map
   `X ×_α K → X ×_α K ⧸ L` is a factor map.
@@ -282,8 +286,8 @@ Mathlib `MeasureTheory.Measure.prod`, `QuotientGroup.mk`, `PontryaginDual`.
 
 Let `K` be a compact group acting on a system `(X, μ)` *by automorphisms*: a jointly measurable
 action (`MeasurableSMul₂ K X`) that preserves `μ` and commutes with the action of `Γ`. The action
-is *free* (`IsFreeCompactAction`) when there are a standard Borel probability space `(Y, ν)` and a
-measurable `j : Y × K → X`, injective on a conull set, with `(ν.prod m_K).map j = μ` and
+is *free* when there are a standard Borel probability space `(Y, ν)` and a measurable
+`j : Y × K → X`, injective on a conull set, with `(ν.prod m_K).map j = μ` and
 `u • j (y, k) = j (y, k * u⁻¹)` for all `u`, `k` and almost every `y`. Prove:
 
 - The vertical rotations of §0.4 form a free action by automorphisms of `X ×_α K`, and the
@@ -298,15 +302,14 @@ measurable `j : Y × K → X`, injective on a conull set, with `(ν.prod m_K).ma
   projection with `m_K`.
 - **Group extensions.** An extension `π : X → Y` is isomorphic over `Y` to a group extension
   `Y ×_α K → Y` if and only if `K` has a free action by automorphisms of `X` whose σ-algebra of
-  invariant sets is `π⁻¹(Y)` modulo `μ` (`isGroupExtension_iff_exists_free_action`). Under the
-  isomorphism the action is that of the vertical rotations.
+  invariant sets is `π⁻¹(Y)` modulo `μ`. Under the isomorphism the action is that of the
+  vertical rotations.
 - **Vanishing of cohomology of a free action.** Let `K` be compact abelian with a free
   measure-preserving action on a standard Borel probability space `(X, μ)`, and let
   `Φ : K → X → Circle` be jointly measurable with `Φ (u * v) x = Φ u x * Φ v (u • x)` for all
   `u`, `v` and almost every `x`. Then there is a measurable `φ : X → Circle` with
-  `Φ u x = φ (u • x) / φ x` for every `u` and almost every `x`
-  (`exists_transfer_of_free_action`; Host–Kra, *Nonconventional ergodic averages and
-  nilmanifolds*, Lemma C.8).
+  `Φ u x = φ (u • x) / φ x` for every `u` and almost every `x` (Host–Kra, *Nonconventional
+  ergodic averages and nilmanifolds*, Lemma C.8).
 
 *Needs:* §§0.3–0.4; Mathlib `MeasurableSMul₂`, `MulAction.stabilizer`,
 `QuotientGroup.isOpenQuotientMap_mk`; Tau Ceti
@@ -323,17 +326,19 @@ measurable `j : Y × K → X`, injective on a conull set, with `(ν.prod m_K).ma
 
 ### 1.1 Compact vectors and the Kronecker factor
 
-A vector `f ∈ L²(μ)` is *compact* when its orbit `{g · f | g : Γ}` is totally bounded. Let
-`H_c ⊆ L²(μ)` be the closed span of the finite-dimensional `Γ`-invariant subspaces, the first
-summand of the decomposition of ClassicalErgodicTheory §2.4. The *Kronecker factor*
+A vector `f ∈ L²(μ)` is *compact* (`IsCompactVector Γ μ f`) when its orbit `{g · f | g : Γ}` is
+totally bounded. Let `H_c ⊆ L²(μ)` be the closed span of the finite-dimensional `Γ`-invariant
+subspaces, the first summand of the decomposition of ClassicalErgodicTheory §2.4. The *Kronecker
+factor*
 `kroneckerFactor Γ μ` is the collection of measurable sets whose indicator is a compact vector.
 Prove:
 
 - `f` is compact if and only if `f ∈ H_c`.
-- `kroneckerFactor Γ μ` is a factor σ-algebra, and `L²(kroneckerFactor Γ μ) = H_c`
-  (`Lp_kroneckerFactor_eq`). *Route:* the bounded compact vectors form a subalgebra closed under
-  conjugation, absolute value and bounded almost everywhere limits, so the level sets of a
-  compact vector have compact indicators.
+- The collection `kroneckerFactor Γ μ` is a σ-algebra (`measurableSet_kroneckerFactor_iff`) and a
+  factor σ-algebra (`isFactorAlgebra_kroneckerFactor`), and `L²(kroneckerFactor Γ μ) = H_c`.
+  *Route:* the bounded compact vectors form a subalgebra closed under conjugation, absolute value
+  and bounded almost everywhere limits, so the level sets of a compact vector have compact
+  indicators.
 - **Functoriality.** For a factor map `π : X → Y`, a function `f ∈ L²(ν)` is compact if and only
   if `f ∘ π` is, so `π⁻¹(kroneckerFactor Γ ν)` is the meet modulo `μ` of `kroneckerFactor Γ μ` and
   `π⁻¹(Y)`.
@@ -342,10 +347,10 @@ Prove:
 - **Weak mixing.** The system is weakly mixing (ClassicalErgodicTheory §2.4) if and only if
   `kroneckerFactor Γ μ = ⊥ mod μ`.
 - **Commutative `Γ`.** An *eigenfunction* with *eigenvalue* `λ : Γ →* Circle` is a nonzero
-  `f ∈ L²(μ)` with `g · f = λ g • f` for all `g`. Then `H_c` is the closed span of the
-  eigenfunctions. If the system is ergodic, every eigenfunction has constant modulus, each
-  eigenvalue has a one-dimensional eigenspace, and the eigenvalues form a countable subgroup
-  `eigenvalueGroup Γ μ` of `Γ →* Circle`.
+  `f ∈ L²(μ)` with `g · f = λ g • f` for all `g`; the set of eigenvalues is `eigenvalueGroup Γ μ`.
+  Then `H_c` is the closed span of the eigenfunctions. If the system is ergodic, every
+  eigenfunction has constant modulus, each eigenvalue has a one-dimensional eigenspace, and
+  `eigenvalueGroup Γ μ` is a countable subgroup of `Γ →* Circle`.
 - **One transformation.** For `Γ = Multiplicative ℤ` acting by the powers of `T`, the system is
   compact if and only if `T` has discrete spectrum (`HasDiscreteSpectrum`, ClassicalErgodicTheory
   §2.3), and `λ ↦ λ (ofAdd 1)` identifies `eigenvalueGroup` with the eigenvalue group of that
@@ -375,8 +380,7 @@ Let `K` be a compact group, `L ≤ K` a closed subgroup and `c : Γ →* K` a ho
 - It is a compact system: translation by `K` is continuous on `L²(m_{K/L})`, so every orbit lies
   in a compact set.
 - It is ergodic if and only if `closure (range c) * L = K`, that is, the closure of the image of
-  `Γ` acts transitively on `K ⧸ L` (`ergodicSMul_rotation_iff`). For `L = ⊥` this says that `c`
-  has dense range.
+  `Γ` acts transitively on `K ⧸ L`. For `L = ⊥` this says that `c` has dense range.
 - For commutative `K` and `L = ⊥`, the characters `χ ∈ K̂` are eigenfunctions with eigenvalue
   `χ ∘ c`; if `c` has dense range they form an orthonormal basis of eigenfunctions and
   `χ ↦ χ ∘ c` is an isomorphism of `K̂` onto the eigenvalue group.
@@ -405,35 +409,38 @@ Prove:
 - **Realization (Mackey).** Every ergodic compact system is isomorphic modulo null sets to a
   rotation `(K ⧸ L, c)` with `c` of dense range (`exists_rotation_of_compact`; Mackey, *Ergodic
   transformation groups with a pure point spectrum*, Theorem 1, which is the case of a one-point
-  base of Zimmer, *Extensions of ergodic group actions*, Theorem 4.3). *Route:* take for `K` the closure of the
-  image of `Γ` in the unitary group of `L²(μ)` with the strong operator topology, which is
-  compact because every orbit is totally bounded; `K` acts on the measure algebra of `μ`, and by
-  ergodicity transitively on a point realization.
+  base of Zimmer, *Extensions of ergodic group actions*, Theorem 4.3). *Route:* take for `K` the
+  closure of the image of `Γ` in the unitary group of `L²(μ)` with the strong operator topology,
+  which is compact because every orbit is totally bounded; `K` acts on the measure algebra of
+  `μ`, and by ergodicity transitively on a point realization.
 - **Commutative `Γ`.** Assume `Γ` commutative. Every ergodic compact system is isomorphic modulo
-  null sets to a rotation `(K, c)` of a compact abelian group with `c` of dense range, and `K` is
-  the dual of the discrete group `eigenvalueGroup Γ μ`
+  null sets to a rotation `(K, c)` of a compact abelian group with `c` of dense range, and
+  `χ ↦ χ ∘ c` maps `K̂` onto `eigenvalueGroup Γ μ`, injectively because `c` has dense range, so
+  that `K` is the dual of the discrete group `eigenvalueGroup Γ μ`
   (`exists_abelian_rotation_of_compact`). *Route:* the eigenfunctions `f_λ` of modulus `1` can be
   chosen with `f_λ * f_λ' = f_(λ * λ')`, because the constants `f_λ f_λ' / f_(λ λ')` form a
   symmetric 2-cocycle of the eigenvalue group with values in the divisible group `Circle`; then
   `x ↦ (λ ↦ f_λ x)` maps `X` to the dual.
 - **Classification (Halmos–von Neumann).** Two ergodic compact systems of a commutative group
   `Γ` are isomorphic modulo null sets if and only if their eigenvalue groups are equal as
-  subgroups of `Γ →* Circle` (`isIsomorphicModNull_iff_eigenvalueGroup_eq`), and every countable
-  subgroup `Λ` of `Γ →* Circle` is the eigenvalue group of the rotation of `PontryaginDual Λ` by
+  subgroups of `Γ →* Circle` (`isIsomorphicModNullSMul_iff_eigenvalueGroup_eq`). Every countable
+  subgroup `Λ` of `Γ →* Circle` is the eigenvalue group of a rotation of a compact metrizable
+  abelian group by a homomorphism of dense range (`exists_rotation_eigenvalueGroup_eq`), namely
+  of the rotation of `PontryaginDual Λ`, `Λ` carrying the discrete topology, by
   `c g = (λ ↦ λ g)`. For one transformation this refines the unitary equivalence of
   ClassicalErgodicTheory §2.3 to an isomorphism of systems.
 - **The Kronecker factor as a rotation.** For an ergodic system of a commutative `Γ`, the factor
   of `kroneckerFactor Γ μ` is a rotation `(Z, c)` of a compact abelian group with dense range,
-  with a factor map `π_Z : X → Z` satisfying `π_Z (g • x) = c g * π_Z x` almost everywhere; the
-  pair `(Z, c)` is determined up to a unique isomorphism, and `π_Z` up to translation by an
-  element of `Z`.
+  with a factor map `π_Z : X → Z` satisfying `π_Z (g • x) = c g * π_Z x` almost everywhere
+  (`exists_rotation_kroneckerFactor`); the pair `(Z, c)` is determined up to a unique
+  isomorphism, and `π_Z` up to translation by an element of `Z`.
 
 (Halmos and von Neumann, *Operator methods in classical mechanics II*; Host–Kra, *Nilpotent
 Structures in Ergodic Theory*, Ch. 4, §§1–2.)
 
 *Needs:* §§0.1, 1.1, 1.2; ClassicalErgodicTheory §§0.1, 2.3; LocallyCompactAbelianGroups
 §§1.1, 1.2, 1.5; VonNeumannAlgebras §11.12; Mathlib `PontryaginDual`,
-`PointwiseConvergenceCLM`.
+`PointwiseConvergenceCLM`; Tau Ceti `TauCeti.IsIsomorphicModNullSMul`.
 
 **Checks.**
 
@@ -482,9 +489,13 @@ Let `π : X → Y` be an extension. A *`Y`-module* is a closed subspace `M ⊆ L
 `(a ∘ π) * f ∈ M` for `f ∈ M` and `a ∈ L^∞(ν)`. It has *finite rank* when there are
 `f₁, …, f_r ∈ M` such that the functions `∑ i, (a_i ∘ π) * f_i`, `a_i ∈ L^∞(ν)`, are dense in
 `M`. A *generalized eigenfunction* of the extension is an element of a `Γ`-invariant `Y`-module of
-finite rank. The extension is *compact* (`IsCompactExtension Γ π μ`) when the generalized
-eigenfunctions span a dense subspace of `L²(μ)`. For a factor σ-algebra `𝓨` of `X` the same
-definitions apply with `L^∞(𝓨)` in place of `L^∞(ν) ∘ π`. Prove:
+finite rank. The extension is *compact* when the generalized eigenfunctions span a dense subspace
+of `L²(μ)`. For a factor σ-algebra `𝓨` of `X` the same definitions apply with `L^∞(𝓨)` in place
+of `L^∞(ν) ∘ π`: a closed `Γ`-invariant `𝓨`-module `M` of finite rank
+(`IsInvariantFiniteRankModule Γ 𝓨 μ M`), the closed span `generalizedEigenspace Γ 𝓨 μ` of the
+generalized eigenfunctions, and compactness of `X` over `𝓨` (`IsCompactOver Γ 𝓨 μ`), which says
+that this closed span is all of `L²(μ)`. The extension `π` is compact exactly when `X` is compact
+over `π⁻¹(Y)`. Prove:
 
 - Over the one-point system, a `Y`-module of finite rank is a finite-dimensional subspace, and the
   extension `X → pt` is compact if and only if `X` is a compact system (§1.1).
@@ -559,20 +570,19 @@ cosets `k M` become the cosets `M k` below.
    invariant function on `Y ×_α K ⧸ L` is a function on the double coset space `M \ K ⧸ L`,
    and the image of `m_K` there has full support, so it is a point mass exactly when the space
    is a single point.
-5. **Intermediate factors.** If `Y ×_α K` is ergodic, the factor σ-algebras between that of `Y`
-   and the full one are exactly, modulo null sets, the σ-algebras of sets invariant under the
-   vertical rotations `V_u`, `u ∈ L`, for closed subgroups `L ≤ K`; distinct subgroups give
-   distinct σ-algebras, and the factor of `L` is `Y ×_α K ⧸ L`
-   (`factorAlgebra_groupExtension_eq`). *Route:* let `𝓩` be an intermediate factor σ-algebra
-   and `L` the closed subgroup of the `u` with `V_u` fixing every `𝓩`-measurable set modulo
-   null sets. The relatively independent self-joining `λ` of `Y ×_α K` over `𝓩` lives on the
-   pairs `((y, k), (y, k'))`, and `((y, k), (y, k')) ↦ (y, k, k⁻¹ * k')` carries it to an
-   invariant measure on `(Y ×_α K) × K`, `Γ` acting trivially on the last factor. Its
-   conditional measures given the last coordinate are invariant with average `ν.prod m_K`,
-   which is ergodic, so `λ` is the image of `(ν.prod m_K).prod P` for a probability measure
-   `P` on `K`, and `E(F | 𝓩) = ∫ F ∘ V_(u⁻¹) dP(u)` for `F ∈ L²`. For `F` that is
-   `𝓩`-measurable this forces `F ∘ V_(u⁻¹) = F` for `P`-almost every `u`, so `P` is carried by
-   `L`; hence every `F` fixed by the `V_u`, `u ∈ L`, satisfies `E(F | 𝓩) = F`.
+5. **Intermediate factors.** If `Y ×_α K` is ergodic, the factor σ-algebras between that of `Y` and
+   the full one are exactly, modulo null sets, the σ-algebras of sets invariant under the vertical
+   rotations `V_u`, `u ∈ L`, for closed subgroups `L ≤ K`; distinct subgroups give distinct
+   σ-algebras, and the factor of `L` is `Y ×_α K ⧸ L`. *Route:* let `𝓩` be an intermediate factor
+   σ-algebra and `L` the closed subgroup of the `u` with `V_u` fixing every `𝓩`-measurable set
+   modulo null sets. The relatively independent self-joining `λ` of `Y ×_α K` over `𝓩` lives on the
+   pairs `((y, k), (y, k'))`, and `((y, k), (y, k')) ↦ (y, k, k⁻¹ * k')` carries it to an invariant
+   measure on `(Y ×_α K) × K`, `Γ` acting trivially on the last factor. Its conditional measures
+   given the last coordinate are invariant with average `ν.prod m_K`, which is ergodic, so `λ` is
+   the image of `(ν.prod m_K).prod P` for a probability measure `P` on `K`, and
+   `E(F | 𝓩) = ∫ F ∘ V_(u⁻¹) dP(u)` for `F ∈ L²`. For `F` that is `𝓩`-measurable this forces
+   `F ∘ V_(u⁻¹) = F` for `P`-almost every `u`, so `P` is carried by `L`; hence every `F` fixed by
+   the `V_u`, `u ∈ L`, satisfies `E(F | 𝓩) = F`.
 6. **Automorphisms over the base.** If `Y ×_α K` is ergodic, the measure-preserving maps of
    `Y ×_α K` that commute with `Γ` and with the projection to `Y` are, modulo null sets, exactly
    the vertical rotations. *Route:* the graph of such a map `Φ` is a self-joining over `Y`, so
@@ -583,7 +593,7 @@ cosets `k M` become the cosets `M k` below.
    coordinate; so `P` is a point mass `δ_u` and `Φ = V_(u⁻¹)` almost everywhere.
 
 *Needs:* §§0.1, 0.3–0.5; ClassicalErgodicTheory §0.8; GeometryOfNumbersAndQuadraticArithmetic
-§4.2; RepresentationTheory/CompactGroups §5.2; Mathlib `Subgroup.IsClosed`; Tau Ceti
+§4.2; RepresentationTheory/CompactGroups §5.2; Mathlib `Subgroup`, `IsClosed`; Tau Ceti
 `TauCeti.exists_measurable_forall_mem`, `IsOpenQuotientMap.exists_measurable_rightInverse`,
 `TauCeti.relativeSelfJoining`.
 
@@ -609,9 +619,9 @@ Prove, for an extension `π : X → Y` with `X` ergodic:
   `π⁻¹(Y) ⊔ MeasurableSpace.comap θ inferInstance` is the full σ-algebra modulo `μ` (`X` is a
   *homogeneous extension* of `Y` by `K ⧸ L`). Then there are a closed subgroup `H ≤ K` and a
   strict cocycle `β` on `Y` with values in `H`, cohomologous to `α` as a cocycle with values in
-  `K`, such that `Y ×_β H` is ergodic and `X` is isomorphic over `Y` to `Y ×_β H ⧸ (H ⊓ L)`
-  (`exists_homogeneous_of_homogeneousExtension`). For `L = ⊥` this says that an ergodic group
-  extension is a skew product by a Mackey group of its cocycle. (Jamneshan and Tao, *An
+  `K`, such that `Y ×_β H` is ergodic and `X` is isomorphic over `Y` to `Y ×_β H ⧸ (H ⊓ L)`.
+  For `L = ⊥` this says that an ergodic group extension is a skew product by a Mackey group of
+  its cocycle. (Jamneshan and Tao, *An
   uncountable Mackey–Zimmer theorem*, Theorem 1.6 (ii) for countable `Γ`, standard `Y` and
   metrizable `K`, deduced in §11 there from Theorem 1.7 (ii); the subgroup `H ⊓ L` is fixed in
   §10 there and the cohomology of `β` with `α` in §11.) *Route:* the pairs `(x, k)` with
@@ -625,13 +635,13 @@ Prove, for an extension `π : X → Y` with `X` ergodic:
   for some `k₀`. With `H = k₀⁻¹ * H₀ * k₀` and the transfer function multiplied on the left by
   `k₀⁻¹`, this gives `X' ≅ Y ×_β H`, carries `θ` into `H ⧸ (H ⊓ L) ⊆ K ⧸ L`, and so gives
   `X ≅ Y ×_β H ⧸ (H ⊓ L)`.
-- **Structure theorem.** `π` is compact if and only if there are a compact group `K`, a closed
-  subgroup `L ≤ K` and a strict cocycle `α` on `Y` with values in `K` such that `X` is isomorphic
-  over `Y` to `Y ×_α K ⧸ L` (`isCompactExtension_iff_exists_homogeneous`). The triple can be
-  chosen with `Y ×_α K` ergodic. (Zimmer, *Extensions of ergodic group actions*, Theorem 4.3,
-  whose hypothesis "relatively discrete spectrum" is compactness in the sense of §2.1 by
-  Jamneshan, *An uncountable Furstenberg–Zimmer structure theory*, Remark 4.2; the module form
-  is Theorem 5.3 there, and the converse Remark 5.5.)
+- **Structure theorem.** `π` is compact, that is, `IsCompactOver Γ π⁻¹(Y) μ`, if and only if there
+  are a compact group `K`, a closed subgroup `L ≤ K` and a strict cocycle `α` on `Y` with values in
+  `K` such that `X` is isomorphic over `Y` to `Y ×_α K ⧸ L`
+  (`isCompactOver_iff_exists_homogeneous`). The triple can be chosen with `Y ×_α K` ergodic.
+  (Zimmer, *Extensions of ergodic group actions*, Theorem 4.3, whose hypothesis "relatively discrete
+  spectrum" is compactness in the sense of §2.1 by Jamneshan, *An uncountable Furstenberg–Zimmer
+  structure theory*, Remark 4.2; the module form is Theorem 5.3 there, and the converse Remark 5.5.)
 - Hence every compact extension `X → Y` with `X` ergodic is a factor, over `Y`, of an ergodic
   group extension of `Y`.
 
@@ -646,7 +656,8 @@ proof of Theorem 5.3). The converse is the skew-product item of §2.1.
 
 *Needs:* §§0.3, 0.4, 2.1, 2.2; GeometryOfNumbersAndQuadraticArithmetic §4.2; Mathlib
 `Matrix.unitaryGroup`, `MeasureTheory.Measure.prod`; Tau Ceti
-`TauCeti.exists_measurable_forall_mem`, `IsOpenQuotientMap.exists_measurable_rightInverse`.
+`TauCeti.exists_measurable_forall_mem`, `IsOpenQuotientMap.exists_measurable_rightInverse`,
+`TauCeti.IsIsomorphismModNullSMul`.
 
 **Checks.**
 
@@ -664,23 +675,27 @@ Let `X` be an ergodic system and `𝓨` a factor σ-algebra. The *maximal compac
 `X`*, `relKroneckerFactor Γ 𝓨 μ`, written `𝒦(X | 𝓨)`, is the collection of measurable sets whose
 indicator lies in the closed span of the generalized eigenfunctions over `𝓨`. Prove:
 
-- `𝒦(X | 𝓨)` is a factor σ-algebra containing `𝓨`, `L²(𝒦(X | 𝓨))` is the closed span of the
-  generalized eigenfunctions, `𝒦(X | 𝓨)` is compact over `𝓨`, and it contains every factor
-  σ-algebra `𝓦 ≥ 𝓨` that is compact over `𝓨`. *Route:* by the bounded generators of §2.1 the
-  bounded generalized eigenfunctions form an algebra closed under conjugation.
-- `𝒦(X | ⊥) = kroneckerFactor Γ μ`, and `𝒦(X | 𝓨) ≤ 𝒦(X | 𝓨') mod μ` for `𝓨 ≤ 𝓨'`.
+- `𝒦(X | 𝓨)` is a factor σ-algebra containing `𝓨` (`isFactorAlgebra_relKroneckerFactor`),
+  `L²(𝒦(X | 𝓨))` is the closed span of the generalized eigenfunctions, `𝒦(X | 𝓨)` is compact
+  over `𝓨`, and it contains every factor σ-algebra `𝓦 ≥ 𝓨` that is compact over `𝓨`. *Route:*
+  by the bounded generators of §2.1 the bounded generalized eigenfunctions form an algebra closed
+  under conjugation.
+- `𝒦(X | ⊥) = kroneckerFactor Γ μ` modulo `μ`, for every system, ergodic or not
+  (`relKroneckerFactor_bot`), and `𝒦(X | 𝓨) ≤ 𝒦(X | 𝓨') mod μ` for `𝓨 ≤ 𝓨'`.
 - For a factor σ-algebra `𝓦 ≥ 𝓨`, the maximal compact extension of `𝓨` in the factor of `𝓦` is
   the meet modulo `μ` of `𝓦` and `𝒦(X | 𝓨)`.
-- **Invariant sets of a relative product.** Let `X₁ → Y` and `X₂ → Y` be extensions with `X₁`,
-  `X₂` ergodic. Every set of `X₁ × X₂` invariant under the diagonal action modulo the relatively
-  independent joining `relativeIndependentJoining π₁ π₂ μ₁ μ₂` is, modulo that measure,
-  measurable with respect to `𝒦(X₁ | Y).prod 𝒦(X₂ | Y)`
+- **Invariant sets of a relative product.** Let `π₁ : X₁ → Y` and `π₂ : X₂ → Y` be extensions
+  with `X₁`, `X₂` ergodic. Every set of `X₁ × X₂` invariant under the diagonal action modulo the
+  relatively independent joining `relativeIndependentJoining π₁ π₂ μ₁ μ₂` is, modulo that
+  measure, measurable with respect to `𝒦(X₁ | Y).prod 𝒦(X₂ | Y)`
   (`aeSMulInvariants_relativeIndependentJoining_le`).
 - **Dichotomy.** The extension of `𝓨` by `X` is relatively weakly mixing
-  (ClassicalErgodicTheory §1.5) if and only if `𝒦(X | 𝓨) = 𝓨 mod μ`
-  (`isRelativelyWeakMixing_iff_relKroneckerFactor_eq`). So an extension `X → Y` with `X` ergodic
-  that is not relatively weakly mixing has an intermediate extension `X → W → Y` with `W → Y`
-  compact and not an isomorphism.
+  (ClassicalErgodicTheory §1.5) if and only if `𝒦(X | 𝓨) = 𝓨 mod μ`. Over an ergodic base,
+  relative weak mixing of a factor map `π : X → Y` is ergodicity of the diagonal action for the
+  relative self-product `relativeSelfJoining π μ` (the same section); in this form, for `π` with
+  `π⁻¹(Y) = 𝓨 mod μ`, the statement is `ergodicSMul_relativeSelfJoining_iff`. So an extension
+  `X → Y` with `X` ergodic that is not relatively weakly mixing has an intermediate extension
+  `X → W → Y` with `W → Y` compact and not an isomorphism.
 - An extension with `X` ergodic that is both compact and relatively weakly mixing is an
   isomorphism modulo null sets.
 
@@ -712,8 +727,9 @@ values in `K`. Prove (Host–Kra, *Nilpotent Structures in Ergodic Theory*, Ch. 
 *Nonconventional ergodic averages and nilmanifolds*, Appendix C.1–C.2):
 
 - The set `Λ(α)` of characters `χ : K̂` such that `χ ∘ α` is a coboundary is a subgroup of `K̂`,
-  and its annihilator `mackeyGroup Γ ν α = Λ(α)^⊥ ≤ K` is the Mackey group of `α`: for
-  commutative `K` it is a single subgroup, not a conjugacy class.
+  and the subgroup `Λ(α)_⊥ ≤ K` of the elements on which every `χ ∈ Λ(α)` is `1`
+  (LocallyCompactAbelianGroups §1.2) is the Mackey group of `α`: for commutative `K` it is a
+  single subgroup, not a conjugacy class.
 - **Ergodicity.** `Y ×_α K` is ergodic if and only if `χ ∘ α` is not a coboundary for any
   `χ ≠ 1` (`ergodicSMul_skewProduct_iff_forall_character`). The invariant functions in
   `L²(Y ×_α K)` are the closed span of the functions `(y, k) ↦ f y * χ k` with `χ ∈ Λ(α)` and
@@ -723,9 +739,14 @@ values in `K`. Prove (Host–Kra, *Nilpotent Structures in Ergodic Theory*, Ch. 
   factor of `V` is the group extension `Y ×_{α mod V} (K ⧸ V)`, and `Y ×_α K` is the extension of
   it by `V` with a cocycle whose composite with `K → K ⧸ V` is trivial.
 - **Eigenfunctions.** Assume `Γ` commutative and `Y ×_α K` ergodic. The eigenfunctions of
-  `Y ×_α K` are the functions `(y, k) ↦ f y * χ k` with `χ ∘ α` a quasi-coboundary. The cocycle
-  is *weakly mixing* when `Y ×_α K` is ergodic and its Kronecker factor is that of `Y`; this
-  holds if and only if `χ ∘ α` is not a quasi-coboundary for any `χ ≠ 1`.
+  `Y ×_α K` are the functions `(y, k) ↦ f y * χ k` with `χ : K̂` and `f ∈ L²(ν)` nonzero such
+  that `f (g • y) * χ (α g y) = λ g * f y` for every `g` and almost every `y`, for a
+  homomorphism `λ : Γ →* Circle`, which is then the eigenvalue. Such an `f` exists for `χ` if
+  and only if `χ ∘ α` is a quasi-coboundary: `‖f‖` is invariant, hence constant, and the inverse
+  of `f / ‖f‖` is a transfer function from `λ` to `χ ∘ α`; conversely the inverse of such a
+  transfer function is such an `f`. The cocycle is *weakly mixing* when `Y ×_α K` is ergodic and
+  its Kronecker factor is that of `Y`; this holds if and only if `χ ∘ α` is not a
+  quasi-coboundary for any `χ ≠ 1`.
 - **Joins.** Let `W = Y ×_α K` be ergodic, and let `W` and a system `Y'` be factors of an ergodic
   system `X`, with factor σ-algebras `𝓦`, `𝓨`, `𝓨'` of `X`. Then `𝓦 ⊔ 𝓨'` is, modulo null sets,
   a group extension of `𝓨 ⊔ 𝓨'` by a closed subgroup `V ≤ K`, with the cocycle of `α` lifted to
@@ -793,11 +814,11 @@ transformation):
   a standard Borel space with `p (g • x) = p x` almost everywhere for every `g`, and
   `μ_w = factorDisintegration p μ w`. Let `K` be a compact abelian group and `α` a strict cocycle
   with values in `K`. Then `α` is a coboundary for `μ` if and only if it is a coboundary for
-  `μ_w` for `μ.map p`-almost every `w` (`isCoboundary_iff_ae_factorDisintegration`; Corollary
-  C.4 there). In particular a cocycle is a coboundary if and only if it is a coboundary on almost
-  every ergodic component. *Route:* by §3.2 take `K = Circle`; on `X ×_α Circle` let `P` be the
-  conditional expectation on the invariant σ-algebra; for `f` in a countable dense set of bounded
-  functions, `P (f ⊗ id) = ψ_f ⊗ id` with `ψ_f (g • x) * α g x = ψ_f x`, and `α` is a coboundary
+  `μ_w` for `μ.map p`-almost every `w` (Corollary C.4 there). In particular a cocycle is a
+  coboundary if and only if it is a coboundary on almost every ergodic component. *Route:* by
+  §3.2 take `K = Circle`; on `X ×_α Circle` let `P` be the conditional expectation on the
+  invariant σ-algebra; for `f` in a countable dense set of bounded functions,
+  `P (f ⊗ id) = ψ_f ⊗ id` with `ψ_f (g • x) * α g x = ψ_f x`, and `α` is a coboundary
   for `μ_w` exactly when `μ_w` gives full measure to the union of the invariant sets
   `{ψ_f ≠ 0}`, on which the `ψ_f / ‖ψ_f‖` patch to a transfer function.
 - **Cocycles depending on one coordinate of a square.** Assume `Γ` commutative and `X` ergodic.
@@ -838,8 +859,8 @@ Let `(X, μ)` be an ergodic system, `K` a compact abelian group with a free acti
 automorphisms of `X` (§0.5), and `ρ` a cocycle with values in `Circle` such that for every
 `u : K` the cocycle `(g, x) ↦ ρ g (u • x) / ρ g x` is a coboundary. Prove that there are an open
 subgroup `K₀ ≤ K` and a cocycle `ρ'` cohomologous to `ρ` with `ρ' g (u • x) = ρ' g x` almost
-everywhere for all `g` and all `u ∈ K₀` (`exists_cohomologous_invariant_of_forall_coboundary`;
-Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, Lemma C.9).
+everywhere for all `g` and all `u ∈ K₀` (Host–Kra, *Nonconventional ergodic averages and
+nilmanifolds*, Lemma C.9).
 
 *Route.* The pairs `(u, f)` with `u : K`, `f : X →ₘ[μ] Circle` and
 `ρ g (u • x) / ρ g x = f (g • x) / f x` form a closed subgroup `𝒢` of the skew product of `K`
@@ -852,7 +873,7 @@ the group is commutative, so it splits as `K₀ × Circle`, giving `u ↦ f_u` w
 `ρ' g = ρ g * φ / (φ ∘ (g • ·))`.
 
 *Needs:* §§0.3, 0.5; LocallyCompactAbelianGroups §§1.1, 1.5; Mathlib `PontryaginDual`,
-`Subgroup.IsOpen`.
+`OpenSubgroup`.
 
 **Checks.**
 
@@ -869,14 +890,15 @@ ordinals, `distalTower Γ 𝓨 μ 0 = 𝓨`, `distalTower Γ 𝓨 μ (ξ + 1) = 
 
 - Every term is a factor σ-algebra and the tower is increasing.
 - There is a countable ordinal `η` with
-  `distalTower Γ 𝓨 μ (η + 1) = distalTower Γ 𝓨 μ η mod μ`, because a strictly increasing chain of
-  closed subspaces of the separable space `L²(μ)` is countable. The value at such an `η` does not
-  depend on `η`; it is the *maximal distal extension* `distalFactor Γ 𝓨 μ`, and the least such
-  `η` is the *order* of the tower.
-- The extension of `𝓨` by `X` is *distal* when `distalFactor Γ 𝓨 μ` is the full σ-algebra modulo
-  `μ`. This holds if and only if there are a countable ordinal `η` and an increasing family of
-  factor σ-algebras `(𝓦_ξ)_{ξ ≤ η}` with `𝓦_0 = 𝓨`, `𝓦_η` full, `𝓦_(ξ+1)` compact over `𝓦_ξ`,
-  and `𝓦_λ = ⨆ ξ < λ, 𝓦_ξ` at limit ordinals.
+  `distalTower Γ 𝓨 μ (η + 1) = distalTower Γ 𝓨 μ η mod μ` (`exists_distalTower_succ_eq`),
+  because a strictly increasing chain of closed subspaces of the separable space `L²(μ)` is
+  countable (Jamneshan, *An uncountable Furstenberg–Zimmer structure theory*, Remark 5.6). The
+  value at such an `η` does not depend on `η`; it is the *maximal distal extension* `𝓓(X | 𝓨)`
+  of `𝓨` in `X`, and the least such `η` is the *order* of the tower.
+- The extension of `𝓨` by `X` is *distal* when `𝓓(X | 𝓨)` is the full σ-algebra modulo `μ`. This
+  holds if and only if there are a countable ordinal `η` and an increasing family of factor
+  σ-algebras `(𝓦_ξ)_{ξ ≤ η}` with `𝓦_0 = 𝓨`, `𝓦_η` full, `𝓦_(ξ+1)` compact over `𝓦_ξ`, and
+  `𝓦_λ = ⨆ ξ < λ, 𝓦_ξ` at limit ordinals.
 - `distalTower Γ ⊥ μ 1 = kroneckerFactor Γ μ`. A compact extension is distal, and a composite of
   distal extensions is distal.
 - **Monotonicity.** For factor σ-algebras `𝓨 ≤ 𝓨'`,
@@ -890,7 +912,7 @@ ordinals, `distalTower Γ 𝓨 μ 0 = 𝓨`, `distalTower Γ 𝓨 μ (ξ + 1) = 
 
 - Anzai's skew product over a point has tower `⊥`, first coordinate, everything: it is distal of
   order `2`.
-- A weakly mixing system has `distalFactor Γ ⊥ μ = ⊥`, of order `0`.
+- A weakly mixing system has `𝓓(X | ⊥) = ⊥`, of order `0`.
 - The supremum at limit ordinals is needed. On `ℕ → UnitAddCircle` with Haar measure let
   `(T x) 0 = x 0 + a` and `(T x) (n + 1) = x (n + 1) + x n`, with `a` irrational, and let `𝓕_n`
   be the σ-algebra of the coordinates `0, …, n - 1`. The system is ergodic, and
@@ -908,7 +930,7 @@ ordinals, `distalTower Γ 𝓨 μ 0 = 𝓨`, `distalTower Γ 𝓨 μ (ξ + 1) = 
 
 ### 4.2 The structure theorem
 
-Let `X` be an ergodic system and `𝓨` a factor σ-algebra, with `𝓓 = distalFactor Γ 𝓨 μ`. Prove
+Let `X` be an ergodic system and `𝓨` a factor σ-algebra, with `𝓓 = 𝓓(X | 𝓨)` (§4.1). Prove
 (Furstenberg, *Ergodic behavior of diagonal measures and a theorem of Szemerédi on arithmetic
 progressions*; Zimmer, *Ergodic actions with generalized discrete spectrum*, where "generalized
 discrete spectrum over `Y`", Definition 8.4, is distality over `Y`, and the intermediate factors
@@ -917,10 +939,13 @@ Furstenberg–Zimmer structure theory*, Theorem 1.1; Glasner, *Ergodic Theory vi
 Ch. 10, §3):
 
 - **Structure theorem.** `𝓓` is distal over `𝓨`, and the extension of `𝓓` by `X` is relatively
-  weakly mixing (`isRelativelyWeakMixing_distalFactor`).
+  weakly mixing.
 - **Maximality and uniqueness.** `𝓓` contains every factor σ-algebra `𝓦 ≥ 𝓨` that is distal over
   `𝓨`; and if `𝓦 ≥ 𝓨` is distal over `𝓨` with `X` relatively weakly mixing over `𝓦`, then
-  `𝓦 = 𝓓 mod μ`.
+  `𝓦 = 𝓓 mod μ`. For a factor map `ρ : X → W` and a factor σ-algebra `𝓨_W` of `W` with
+  `ρ⁻¹(𝓨_W) = 𝓨 mod μ`, the two items say together that `ρ⁻¹(W) = 𝓓 mod μ` if and only if `W`
+  is distal over `𝓨_W` and `X` is relatively weakly mixing over `W`
+  (`eqModNull_distalTower_iff`, with `𝓓` the value of the tower at a stable level).
 - **Intermediate factors.** If `X` is distal over `𝓨` and `𝓨 ≤ 𝓦`, then `X` is distal over `𝓦`
   and `𝓦` is distal over `𝓨` (the last reference, Ch. 10, §4, for the second assertion).
 - **Absolute case.** For `𝓨 = ⊥`: every ergodic system has a largest distal factor, over which
@@ -937,7 +962,8 @@ the dichotomy and contains the tower of `𝓨`.
 
 - For `X = Y × W` with `Y` Anzai's skew product and `W` a Bernoulli shift, the largest distal
   factor is `Y`.
-- For an ergodic rotation the largest distal factor is everything and the tower has order `1`.
+- For a nontrivial ergodic rotation the largest distal factor is everything and the tower has
+  order `1`; for the one-point system the order is `0`.
 
 ## Downstream consumers
 
@@ -1016,6 +1042,9 @@ All paths are relative to the Tau Ceti repository.
 - `TauCeti/Dynamics/Ergodic/Action/Factor.lean`: `TauCeti.IsFactorMapSMul`, with
   `IsFactorMapSMul.of_map_smul`, composition and descent of ergodicity.
 - `TauCeti/Dynamics/Ergodic/Action/AEInvariants.lean`: `TauCeti.aeSMulInvariants`.
+- `TauCeti/Dynamics/Ergodic/Action/IsomorphicModNull.lean`: `TauCeti.IsIsomorphismModNullSMul`
+  and `TauCeti.IsIsomorphicModNullSMul`, isomorphism modulo null sets of two actions through
+  almost everywhere inverse factor maps.
 - `TauCeti/Dynamics/Ergodic/Action/Factor/Disintegration.lean`: `TauCeti.factorDisintegration`,
   its concentration on fibres and its equivariance.
 - `TauCeti/Dynamics/Ergodic/Action/Factor/RelativeProduct.lean`:
@@ -1082,7 +1111,7 @@ All paths are relative to the Tau Ceti repository.
   Monographs 236, American Mathematical Society, 2018: Ch. 3, §§5–6; Ch. 4, §§1–3; Ch. 5, §§1–3.
 - A. Jamneshan, *An uncountable Furstenberg–Zimmer structure theory*, Ergodic Theory Dynam.
   Systems 43 (2023), 2404–2436; cited in the numbering of arXiv:2103.17167v4: Theorems 1.1, 1.2,
-  5.3 and Remarks 4.2, 5.5.
+  5.3 and Remarks 4.2, 5.5, 5.6.
 - A. Jamneshan and T. Tao, *An uncountable Moore–Schmidt theorem*, arXiv:1911.12033v4:
   Theorems 1.1, 1.6; §§4, 6.
 - A. Jamneshan and T. Tao, *An uncountable Mackey–Zimmer theorem*, Studia Math. 266 (2022),
