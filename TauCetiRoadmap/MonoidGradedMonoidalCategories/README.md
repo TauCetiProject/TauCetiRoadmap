@@ -192,6 +192,15 @@ Source: EGNO Example 2.3.8 and Exercise 2.3.9, p.28;
 equations(2.30)–(2.31), p.33, and Remark 2.6.3, p.34.
 The middle-unit normalization is `normalization_middle_unit`.
 
+The explicit normalization cochain has completed Lean proofs for all three
+unit slots. `cochainDifferential_cocycle` proves its differential is a
+three-cocycle; `cochain_change_preserves_cocycle` proves multiplying the
+original cocycle by that differential preserves its equation.
+`normalization_all_units` combines the first, middle and last unit slots.
+These scalar identities leave the categorical tensorator/unit coherence
+and the five classification/duality/pushforward signatures as targets.
+
+
 For a group `G` and a not necessarily normalized `ω : G³ → kˣ`
 satisfying
 `ω(h,l,m)ω(g,hl,m)ω(g,h,l) = ω(gh,l,m)ω(g,h,lm)`,

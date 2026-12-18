@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Abel
 import Mathlib.CategoryTheory.GradedObject.Monoidal
 import Mathlib.Algebra.Category.ModuleCat.Colimits
 import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
@@ -9,7 +10,7 @@ import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 # MonoidGradedMonoidalCategories: target signatures
 
 README.md is definitive. The scalar category, naturality, zero-valued
-character, composition and explicit middle-unit normalization have complete
+character, composition and explicit all-slot cocycle normalization have complete
 proofs. The remaining admitted forms specify all monoidal identity
 endomorphisms, invertibility, homogeneous-line dualizability and strong
 pushforward on native all-graded modules. The finite-total normalized carrier,
@@ -171,5 +172,119 @@ theorem gradingPushforward_monoidal {k S T : Type u} [Field k] [Monoid S] [Monoi
     [DecidableEq S] [DecidableEq T] (f : S →* T) :
     Nonempty (Functor.Monoidal (gradingPushforward k S T f)) := by
   sorry
+
+/-- The first unit slot is determined by the cocycle equation. -/
+theorem cocycle_first_unit {G k : Type u} [Group G] [Field k]
+    (ω : G → G → G → kˣ)
+    (hω : ∀ g h l m, ω h l m * ω g (h*l) m * ω g h l =
+      ω (g*h) l m * ω g h (l*m)) (g h : G) :
+    ω 1 g h * ω 1 1 g = ω 1 1 (g*h) := by
+  have he : ω 1 g h * (ω 1 g h * ω 1 1 g) = ω 1 g h * ω 1 1 (g*h) := by
+    simpa [mul_assoc] using hω 1 1 g h
+  exact mul_left_cancel he
+
+/-- The last unit slot is determined by the cocycle equation. -/
+theorem cocycle_last_unit {G k : Type u} [Group G] [Field k]
+    (ω : G → G → G → kˣ)
+    (hω : ∀ g h l m, ω h l m * ω g (h*l) m * ω g h l =
+      ω (g*h) l m * ω g h (l*m)) (g h : G) :
+    ω g h 1 * ω h 1 1 = ω (g*h) 1 1 := by
+  have he : ω g h 1 * (ω g h 1 * ω h 1 1) = ω g h 1 * ω (g*h) 1 1 := by
+    simpa [mul_comm, mul_left_comm, mul_assoc] using hω g h 1 1
+  exact mul_left_cancel he
+
+/-- The explicit cochain has the required last boundary value. -/
+theorem normalization_boundary {G k : Type u} [Group G] [Field k]
+    (ω : G → G → G → kˣ)
+    (hω : ∀ g h l m, ω h l m * ω g (h*l) m * ω g h l =
+      ω (g*h) l m * ω g h (l*m)) (g : G) :
+    normalizationCochain ω g 1 = ω g 1 1 := by
+  classical
+  have h111 : ω 1 1 1 = 1 := by
+    have he : (ω 1 1 1 * ω 1 1 1) * ω 1 1 1 =
+      (ω 1 1 1 * ω 1 1 1) * 1 := by simpa [mul_assoc] using hω 1 1 1 1
+    exact mul_left_cancel he
+  by_cases hg : g = 1
+  · subst g; simp [normalizationCochain, h111]
+  · simp [normalizationCochain, hg]
+
+/-- The explicit cochain normalizes the first unit slot. -/
+theorem normalization_first_unit {G k : Type u} [Group G] [Field k]
+    (ω : G → G → G → kˣ)
+    (hω : ∀ g h l m, ω h l m * ω g (h*l) m * ω g h l =
+      ω (g*h) l m * ω g h (l*m)) (g h : G) :
+    ω 1 g h * cochainDifferential (normalizationCochain ω) 1 g h = 1 := by
+  classical
+  simp only [cochainDifferential, one_mul]
+  have hb (x : G) : normalizationCochain ω 1 x = (ω 1 1 x)⁻¹ := by
+    simp [normalizationCochain]
+  rw [hb (g*h), hb g]
+  have he := cocycle_first_unit ω hω g h
+  calc
+    _ = (ω 1 g h * ω 1 1 g) / ω 1 1 (g*h) := by
+      simp [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
+    _ = 1 := by rw [he]; simp
+
+/-- The explicit cochain normalizes the last unit slot. -/
+theorem normalization_last_unit {G k : Type u} [Group G] [Field k]
+    (ω : G → G → G → kˣ)
+    (hω : ∀ g h l m, ω h l m * ω g (h*l) m * ω g h l =
+      ω (g*h) l m * ω g h (l*m)) (g h : G) :
+    ω g h 1 * cochainDifferential (normalizationCochain ω) g h 1 = 1 := by
+  simp only [cochainDifferential, mul_one]
+  rw [normalization_boundary ω hω h, normalization_boundary ω hω (g*h)]
+  have he := cocycle_last_unit ω hω g h
+  calc
+    _ = (ω g h 1 * ω h 1 1) / ω (g*h) 1 1 := by
+      simp [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
+    _ = 1 := by rw [he]; simp
+
+
+/-- A multiplicative two-cochain differential satisfies the three-cocycle equation. -/
+theorem cochainDifferential_cocycle {G k : Type u} [Group G] [Field k]
+    (b : G → G → kˣ) (g h l m : G) :
+    cochainDifferential b h l m * cochainDifferential b g (h*l) m *
+        cochainDifferential b g h l =
+      cochainDifferential b (g*h) l m * cochainDifferential b g h (l*m) := by
+  let B (x y : G) : Additive kˣ := Additive.ofMul (b x y)
+  change (B l m + B h (l*m) - (B (h*l) m + B h l)) +
+    (B (h*l) m + B g ((h*l)*m) - (B (g*(h*l)) m + B g (h*l))) +
+    (B h l + B g (h*l) - (B (g*h) l + B g h)) =
+    (B l m + B (g*h) (l*m) - (B ((g*h)*l) m + B (g*h) l)) +
+    (B h (l*m) + B g (h*(l*m)) - (B (g*h) (l*m) + B g h))
+  simp only [mul_assoc]
+  abel
+
+/-- Multiplication by a two-cochain differential preserves the cocycle equation. -/
+theorem cochain_change_preserves_cocycle {G k : Type u} [Group G] [Field k]
+    (ω : G → G → G → kˣ) (b : G → G → kˣ)
+    (hω : ∀ g h l m, ω h l m * ω g (h*l) m * ω g h l =
+      ω (g*h) l m * ω g h (l*m)) (g h l m : G) :
+    (ω h l m * cochainDifferential b h l m) *
+        (ω g (h*l) m * cochainDifferential b g (h*l) m) *
+        (ω g h l * cochainDifferential b g h l) =
+      (ω (g*h) l m * cochainDifferential b (g*h) l m) *
+        (ω g h (l*m) * cochainDifferential b g h (l*m)) := by
+  calc
+    _ = (ω h l m * ω g (h*l) m * ω g h l) *
+        (cochainDifferential b h l m * cochainDifferential b g (h*l) m *
+          cochainDifferential b g h l) := by
+        simp [mul_comm, mul_left_comm, mul_assoc]
+    _ = (ω (g*h) l m * ω g h (l*m)) *
+        (cochainDifferential b (g*h) l m * cochainDifferential b g h (l*m)) := by
+        rw [hω, cochainDifferential_cocycle]
+    _ = _ := by simp [mul_comm, mul_left_comm, mul_assoc]
+
+/-- The explicit cochain makes every unit slot equal to one. -/
+theorem normalization_all_units {G k : Type u} [Group G] [Field k]
+    (ω : G → G → G → kˣ)
+    (hω : ∀ g h l m, ω h l m * ω g (h*l) m * ω g h l =
+      ω (g*h) l m * ω g h (l*m)) (g h : G) :
+    (ω 1 g h * cochainDifferential (normalizationCochain ω) 1 g h = 1) ∧
+    (ω g 1 h * cochainDifferential (normalizationCochain ω) g 1 h = 1) ∧
+    (ω g h 1 * cochainDifferential (normalizationCochain ω) g h 1 = 1) :=
+  ⟨normalization_first_unit ω hω g h, normalization_middle_unit ω hω g h,
+    normalization_last_unit ω hω g h⟩
+
 
 end TauCetiRoadmap.MonoidGradedMonoidalCategories
