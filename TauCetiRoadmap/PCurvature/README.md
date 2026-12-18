@@ -101,6 +101,7 @@ vanishes anyway. So `jacobsonLie R p` is defined over every ring `R`. Prove
 polynomial), that `Λ_p(a, b) = 0` when `a` and `b` commute, and that in a Lie algebra in which
 `p = 0` the value `Λ_p(a, b)` does not depend on the representatives.
 *Needs:* Mathlib `FreeLieAlgebra`, `FreeLieAlgebra.lift`, `LieRing.ofAssociativeRing`.
+*In Tau Ceti:* `TauCeti.LieAlgebra.jacobsonLie`, `TauCeti.LieAlgebra.jacobson`, `TauCeti.LieAlgebra.lift_jacobsonLie`, `TauCeti.LieAlgebra.add_pow_eq_jacobson`, `LieHom.map_jacobson`, `TauCeti.LieAlgebra.jacobson_eq_zero_of_lie_eq_zero`, `TauCeti.LieAlgebra.sum_nsmul_jacobsonCoeff_eq_jacobson`.
 
 **Checks.**
 
@@ -127,6 +128,7 @@ characteristic `p` with `pMap a = a^p` (`ad(a^p) = (ad a)^p` is
 than an instance because the commutator Lie ring is a local instance; `Module.End R M` as a
 special case; a Lie subalgebra of a restricted Lie algebra closed under `pMap`.
 *Needs:* 0.1; Tau Ceti `TauCeti.LieAlgebra.ad_pow_expChar_pow`; Mathlib `LieAlgebra.ad`.
+*In Tau Ceti:* `TauCeti.RestrictedLieAlgebra`, `TauCeti.RestrictedLieHom` (with `TauCeti.RestrictedLieHom.id` and `TauCeti.RestrictedLieHom.comp`), `TauCeti.RestrictedLieSubalgebra`, `LieSubalgebra.restrictedLieAlgebra`, `TauCeti.RestrictedLieHom.ker`, `TauCeti.RestrictedLieAlgebra.ofAssociativeAlgebra`, `TauCeti.RestrictedLieAlgebra.ofModuleEnd`.
 
 **Checks.**
 
@@ -161,6 +163,7 @@ Prove `iterate_leibniz`: in characteristic `p`, `D^[p](ab) = a D^[p](b) + b D^[p
 
 *Needs:* 0.1, 0.2; Mathlib `Derivation.mk'`, `Derivation.leibniz_pow`,
 `KaehlerDifferential.linearMapEquivDerivation`; Tau Ceti `Derivation.extendOfIsLocalization`.
+*In Tau Ceti:* `Derivation.iterate_leibniz`, `Derivation.pPow`, `Derivation.pPow_const_smul`, `Derivation.pPow_smul`, `Derivation.ad_pPow`, `Derivation.pPow_add`, `Derivation.instRestrictedLieAlgebra`, `Derivation.toLinearMapRestrictedLieHom`, `Derivation.pPow_baseChange`, `Derivation.pPow_extendOfIsLocalization`, `Module.Basis.lie_dualDerivation_eq_zero`, `Derivation.pPow_dualDerivation_eq_zero`.
 
 **Checks.**
 
@@ -187,6 +190,7 @@ in every characteristic. They are the operator identities behind 1.1 (`[∇_D, a
 the gauge computation of 1.4 (the connection `D − D(u)/u` is `u ∘ D ∘ u⁻¹`).
 *Needs:* Mathlib `Derivation.leibniz`, `Derivation.leibniz_of_mul_eq_one`, `LinearMap.mulLeft`,
 `Module.End`.
+*In Tau Ceti:* `Derivation.lie_mulLeft`, `Derivation.mulLeft_mul_mul_mulLeft_inv`.
 
 **Checks.**
 
@@ -226,6 +230,7 @@ analogue of the commutator identity of 0.4) and the commutator expansion of `(�
 characteristic `p`. Hence `ψ(D) ∈ End_A(M)`, and `ψ(D)` kills the horizontal sections.
 *Needs:* CrystallineCohomology CR.1.3; FormalConnectionsOpers §2.1; 0.3 `pPow`; the
 commutator identity of 0.4.
+*In Tau Ceti:* `TauCeti.ModuleConnection.pCurvature`, `TauCeti.ModuleConnection.evalDerivation_pow_leibniz`, `TauCeti.ModuleConnection.pCurvature_apply_eq_zero_of_apply_eq_zero`.
 
 **Checks.**
 
@@ -257,6 +262,7 @@ Consequently, when `Ω¹_{A/R}` is free on `ds_1, …, ds_r`, `ψ` is determined
 `M → M ⊗_A F^*Ω¹_{A^{(p)}/R}` (Katz 1970, §5; the twist is that of Layer 2.0).
 *Needs:* 1.1; 0.1, 0.3; FormalConnectionsOpers §2.3; Tau Ceti
 `TauCeti.kaehlerBasisOfFormallyEtale`.
+*In Tau Ceti:* `TauCeti.ModuleConnection.pCurvature_smul`, `TauCeti.ModuleConnection.IsFlat.pCurvature_add`, `TauCeti.ModuleConnection.IsFlat.commute_evalDerivation_pPow`, `TauCeti.ModuleConnection.IsFlat.commute_pCurvature_evalDerivation`, `TauCeti.ModuleConnection.IsFlat.commute_pCurvature_evalDerivation_pPow`, `TauCeti.ModuleConnection.IsFlat.commute_pCurvature`, `TauCeti.ModuleConnection.IsFlat.commute_evalDerivation_pCurvature`, `TauCeti.ModuleConnection.IsFlat.pCurvature_eq_sum_smul` (not the `p`-curvature tensor).
 
 **Checks.**
 
@@ -312,6 +318,7 @@ connection `d − du/u`, with horizontal section `u`), then `ψ = 0`: by 0.4,
 `D + ω(D) = u ∘ D ∘ u⁻¹`, whose `p`-th power is `u ∘ D^p ∘ u⁻¹`, and likewise for `D^p`.
 *Needs:* 1.1; 0.1, 0.3; the commutator and conjugation identities of 0.4; Mathlib
 `LinearMap.mulLeft`.
+*In Tau Ceti:* `Derivation.add_mulLeft_pow_char`, `Derivation.rankOne_pCurvature_eq`, `Derivation.pow_add_iterate_eq_of_unit`, `Derivation.sub_mulLeft_inv_mul_pow_expChar` (rank one; not the matrix formula).
 
 **Checks.**
 
@@ -440,6 +447,7 @@ and only if `a^p + D^{p−1}(a) = 0`. This needs no smoothness: Katz's projector
 `P = Σ_{k<p} (−x)^k/k! (D + a)^k`, has horizontal values and `Σ_{j<p} x^j/j! P (D + a)^j = 1`.
 It applies to `κ(x)`, `κ[[x]]` and the local rings of `κ[x]`.
 *Needs:* 1.4; 0.3; Mathlib `IsLocalRing`.
+*In Tau Ceti:* `Derivation.exists_unit_horizontal_iff`.
 
 **Checks.**
 
@@ -739,7 +747,7 @@ GaussManinAndKatzPCurvature's.
 
 ## Exact supplier contracts
 
-**From Mathlib** (at the pinned revision `f6090c70`).
+**From Mathlib** (at the pinned revision `9a422c5b`).
 
 - Derivations: `Derivation`, `Derivation.mk'`, `Derivation.leibniz_pow`, the Lie ring and Lie
   algebra of `Derivation R A A`, `LinearMap.compDer`, `Polynomial.derivative'`,
@@ -753,7 +761,7 @@ GaussManinAndKatzPCurvature's.
   `NumberField.RingOfIntegers`, `IsDedekindDomain.HeightOneSpectrum`, `ringChar`, `CharP`,
   `IsLocalRing`, `Algebra.adjoin`.
 
-**From Tau Ceti** (at the pinned revision `358314d4`).
+**From Tau Ceti** (at the pinned revision `f98bd9c3`).
 
 - `TauCeti.LieAlgebra.ad_pow_expChar_pow` (`TauCeti/Algebra/Lie/AdjointAction/Frobenius.lean`):
   `ad(a^{p^n}) = (ad a)^{p^n}` in an associative algebra; the restricted structure of 0.2.
@@ -779,9 +787,6 @@ and its comparison with zero curvature when `Ω¹_{A/R}` is finite projective.
 **From SchemeAndStackFoundations.** §0.29, `SchemeFrobenius.schemeFrobeniusTwist`,
 `SchemeFrobenius.relativeFrobenius` and `relativeFrobenius_smooth_rank` (2.0); §0.8,
 `etale_coordinates` (2.1); §0.9, `finite_presentation_limits` and `spreading_out_models` (3.2).
-
-Neither pin has restricted Lie algebras, Jacobson's formula, the `p`-th power of a derivation as
-a derivation, algebraic connections, or the `p`-curvature.
 
 ## References
 
