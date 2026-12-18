@@ -16,11 +16,13 @@ import TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.Suggested
 and these declarations are suggested forms, not a checklist. They state, with `sorry`, the
 surface subgroup theorem of Kahn–Markovic (closed manifolds) and Kahn–Wright (cusped
 finite-volume manifolds), ubiquity in its circle form and in its separation form, and the
-Kahn–Markovic count of surface subgroups by genus.
+Kahn–Markovic count of surface subgroups by genus, and the quasi-Fuchsian surfaces with cusps of
+Layer 11.
 
 Every definition has a real body. Lattices are Tau Ceti's `Subgroup.IsCofiniteKleinian`, which
 includes discreteness; closed manifolds are the lattices without parabolic elements, Tau Ceti's
-`Matrix.ProjectiveSpecialLinearGroup.IsParabolic`. Surface groups are Tau Ceti's
+`Matrix.ProjectiveSpecialLinearGroup.IsParabolic`, and manifolds rather than orbifolds are the
+torsion-free ones, Tau Ceti's `Subgroup.IsTorsionFreeKleinian`. Surface groups are Tau Ceti's
 `TauCeti.SurfaceGroup.Orientable g 0`.
 
 Not represented here, because their carriers are not in Tau Ceti or Mathlib: quasiconformal maps
@@ -149,13 +151,25 @@ def CommensurabilityClasses (g : ℕ) : Type :=
 and up to commensurability and conjugacy, are finite and lie between `(c₁ g)^{2g}` and
 `(c₂ g)^{2g}` for large `g`. The finiteness is part of the statement: `Nat.card` of an infinite
 type is `0`. -/
-theorem surfaceSubgroup_count (hΓ : Γ.IsCofiniteKleinian)
+theorem surfaceSubgroup_count (hΓ : Γ.IsCofiniteKleinian) (htf : Γ.IsTorsionFreeKleinian)
     (hpar : ∀ g ∈ Γ, ¬ ProjectiveSpecialLinearGroup.IsParabolic g) :
     ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ ∃ g₀ : ℕ, ∀ g ≥ g₀,
       Finite (SurfaceSubgroupClasses Γ g) ∧ Finite (CommensurabilityClasses Γ g) ∧
       (c₁ * g) ^ (2 * g) ≤ (Nat.card (CommensurabilityClasses Γ g) : ℝ) ∧
       Nat.card (CommensurabilityClasses Γ g) ≤ Nat.card (SurfaceSubgroupClasses Γ g) ∧
       (Nat.card (SurfaceSubgroupClasses Γ g) : ℝ) ≤ (c₂ * g) ^ (2 * g) := by
+  sorry
+
+/-! ## Layer 11: quasi-Fuchsian surfaces with cusps -/
+
+/-- 11.6 **Quasi-Fuchsian surfaces with a prescribed cusp** (Cooper–Futer, Theorem 1.5, by the
+route of their Remarks 4.10–4.12). For every parabolic `g` of a lattice `Γ` some quasi-Fuchsian
+subgroup of `Γ` contains a nontrivial power of `g`, so has the slope of `g` at its cusp. Applied
+to two non-commensurable parabolics of each cusp group, it gives the surfaces with two distinct
+slopes at each cusp used by the peripheral walls of 11.7. -/
+theorem exists_quasiFuchsian_pow_mem (hΓ : Γ.IsCofiniteKleinian) {g : PSL(2, ℂ)} (hg : g ∈ Γ)
+    (hpar : ProjectiveSpecialLinearGroup.IsParabolic g) :
+    ∃ H : Subgroup PSL(2, ℂ), H ≤ Γ ∧ IsQuasiFuchsian H ∧ ∃ n : ℕ, 0 < n ∧ g ^ n ∈ H := by
   sorry
 
 end
