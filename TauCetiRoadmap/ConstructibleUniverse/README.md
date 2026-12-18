@@ -51,16 +51,17 @@ diamond under `V = L`. Layer 4 proves Scott's theorem.
   `Ordinal.{0}` and cardinals `Cardinal.{0}`. The TransitiveModelsAndAbsoluteness and
   MeasurableCardinalsAndUltrapowers material is used at `u = 0`. The AdmissibleSets roadmap, which
   supplies the hierarchy, works at `ZFSet.{0}`.
-- **The hierarchy.** `Def X` is AdmissibleSets' `definableSubsets X`, the subsets of `X`
-  definable over `(X, ∈)` by a first-order formula of `FirstOrder.Language.set` with parameters
-  from `X`. `L_α` is AdmissibleSets' `constructible α`, defined by `Ordinal.limitRecOn` with
-  `L_0 = ∅`, `L_{α+1} = Def (L_α)` and unions at limits. The prototype restates both definitions
-  word for word, under the AdmissibleSets names.
+- **The hierarchy.** `Def X` is the pure form `definableSubsets X` of AdmissibleSets' `Def(X, a)`
+  (its §2.1, in the form of its prototype): the subsets of `X` definable over `(X, ∈)` by a
+  first-order formula of `FirstOrder.Language.set` with parameters from `X`. `L_α` is
+  AdmissibleSets' `constructible α = L_α[∅]`, defined by `Ordinal.limitRecOn` with `L_0 = ∅`,
+  `L_{α+1} = Def (L_α)` and unions at limits. The prototype restates both definitions word for
+  word, under the AdmissibleSets names.
 - **The class.** `L` is the class `constructibleUniverse = {x | ∃ α, x ∈ L_α}`, a
   `Set ZFSet.{0}`, with the structure of TransitiveModelsAndAbsoluteness §0.1. A set is
-  *constructible* when it is a member of `L`. "In `L`", for cardinals, regular cardinals and
-  successor cardinals, means the relative predicates `IsCardinalIn constructibleUniverse` and
-  `IsRegularIn constructibleUniverse` of TransitiveModelsAndAbsoluteness §0.2, and
+  *constructible* when it is a member of `L`. "In `L`", for cardinals and successor cardinals,
+  means the relative predicate `IsCardinalIn constructibleUniverse` of
+  TransitiveModelsAndAbsoluteness §0.2, and
   `constructibleSucc κ` is the least ordinal above `κ` that is a cardinal in `L`.
 - **`V = L` as a hypothesis.** A theorem that assumes `V = L` takes the hypothesis
   `∀ x : ZFSet.{0}, x ∈ constructibleUniverse`. The *sentence* `V = L` of §1.4 is a different
@@ -71,8 +72,7 @@ diamond under `V = L`. Layer 4 proves Scott's theorem.
   cardinals.
 - **Functions as sets.** A function that is a set is coded by its graph, with Mathlib's
   `ZFSet.IsFunc` and Tau Ceti's `ZFSet.IsInjFunc` and `ZFSet.IsSurjFunc`.
-- **Locators.** Jech is cited by chapter, Schindler–Zeman by numbered item, Kanamori–Magidor by
-  section and printed page.
+- **Locators.** Jech is cited by chapter and Kanamori–Magidor by section.
 
 ## Layer 0: the constructible hierarchy
 
@@ -83,12 +83,15 @@ Prove, for every set `X`:
 - `Def X ⊆ P(X)`; if `X` is finite then `Def X = P(X)`;
 - `X ∈ Def X`, and every finite subset of `X` is in `Def X`;
 - if `X` is transitive then `X ⊆ Def X` and `Def X` is transitive;
-- if `X` is infinite then `|Def X| = |X|`, and if `X` is finite then `|Def X| = 2^|X|`.
+- if `X` is infinite then `|Def X| = |X|`, and if `X` is finite then `|Def X| = 2^|X|`;
+- `Def X` is AdmissibleSets' `Def(X, ∅)`: a `set⁺` formula whose predicate is read as empty is
+  equivalent over every structure to the formula of set theory obtained by replacing each atomic
+  predicate formula by falsity.
 
 Route for the cardinality: `Def X` is the image of the countable set of formulas times the finite
 tuples of `X`.
 
-*Needs:* Mathlib `ZFSet.powerset`, `ZFSet.card`; AdmissibleSets §2.1.
+*Needs:* Mathlib `ZFSet.powerset`, `ZFSet.card`; AdmissibleSets §§0.4, 2.1.
 
 **Checks.**
 
@@ -110,7 +113,7 @@ Prove, for all ordinals `α ≤ β`:
 **Checks.**
 
 - `L_{ω+1} ≠ V_{ω+1}`, since `L_{ω+1}` is countable.
-- `L_{ω+2}` is countable and contains `ω + 1` and `ω.toZFSet`, but not `L_{ω+2}`.
+- `L_{ω+1}` contains no uncountable subset of `ω`: it is countable.
 
 ### 0.3 The class `L`
 
@@ -154,15 +157,15 @@ of TransitiveModelsAndAbsoluteness §2.4. Prove that for every `β > ω` at whic
 elementary substructure of `L` (§1.1), `L_β` is admissible.
 
 Route. Admissibility of `L_β`: it is transitive, contains `∅`, and satisfies every sentence of
-`KP.theory` that `L` satisfies. Use the criteria of TransitiveModelsAndAbsoluteness §2.1. Pairing, Union, Power Set and
-Infinity follow from §0.3: a subset of `L` is included in some `L_α`, so `L_α` is a witness.
-Separation: given `x ∈ L_α` and parameters, choose `β > α` with `L_β ≺ L` (§1.1, whose proof does
-not use this section); the set defined in `L` is defined over `L_β` by the same formula, so it is
-in `Def (L_β)`. Replacement: the values of a function on `x ∈ L` lie in some `L_γ` by §0.3.
+`KP.theory` that `L` satisfies. Use the criteria of TransitiveModelsAndAbsoluteness §2.1. Pairing,
+Union, Power Set and Infinity follow from §0.3: a subset of `L` is included in some `L_α`, so `L_α`
+is a witness. Separation: given `x ∈ L_α` and parameters, choose `β > α` with `L_β ≺ L` (§1.1, whose
+proof does not use this section); the set defined in `L` is defined over `L_β` by the same formula,
+so it is in `Def (L_β)`. Replacement: the values of a function on `x ∈ L` lie in some `L_γ` by §0.3.
 Foundation holds in every transitive class. Collection in `KP.theory` is derived the same way as
 Replacement.
 
-*Needs:* TransitiveModelsAndAbsoluteness §§2.1, 2.4, 3.1; AdmissibleSets §0.1; §0.3.
+*Needs:* TransitiveModelsAndAbsoluteness §§2.1, 2.4; AdmissibleSets §§0.1–0.2; §§0.3, 1.1.
 
 **Checks.**
 
@@ -191,9 +194,11 @@ Route. "`y = L_α`" is `Δ₁` in `KP` (AdmissibleSets §2.3), and `KP` proves b
 `L_α` exists for every ordinal `α` (AdmissibleSets §1.4). So `M` contains a `y` it believes to be
 `L_α`. The `Σ` form of the formula is true at `(y, α.toZFSet)` in `M`, and a `Σ` formula true in
 a transitive class is true in every transitive class including it (AdmissibleSets §1.2,
-TransitiveModelsAndAbsoluteness §1.2), so `y = L_α`.
+TransitiveModelsAndAbsoluteness §1.2). In particular it is true in `H(κ)` for a regular
+uncountable `κ` with `y, α.toZFSet ∈ H(κ)`, which is admissible (AdmissibleSets §0.2) and in which
+the formula has its true meaning (AdmissibleSets §2.3), so `y = L_α`.
 
-*Needs:* AdmissibleSets §§1.2, 1.4, 2.3; TransitiveModelsAndAbsoluteness §§0.1, 1.2, 1.4, 2.4;
+*Needs:* AdmissibleSets §§0.2, 1.2, 1.4, 2.3; TransitiveModelsAndAbsoluteness §§0.1, 1.2, 1.4, 2.4;
 §§0.3, 1.2.
 
 **Checks.**
@@ -221,10 +226,32 @@ Fix such a sentence `constructibility` by the formula of AdmissibleSets §2.3:
 
 - If `κ` is inaccessible then `V_κ ⊨ constructibility` exactly when `V_κ = L_κ`.
 
+### 1.5 Uniform definability over limit levels
+
+The levels `L_δ` with `δ > ω` a limit ordinal need not be admissible, and §2.1 needs the
+hierarchy to be definable over each of them by one formula. Prove that there are:
+
+- a formula `levelFormula(y, γ)` such that for every limit ordinal `δ > ω`, every `γ < δ` and
+  every `y ∈ L_δ`, `L_δ ⊨ levelFormula[y, γ.toZFSet]` exactly when `y = L_γ`;
+- a formula `satFormula(X, n, s)` such that for every limit ordinal `δ > ω`, every `X ∈ L_δ`, every
+  formula of set theory with code `n` (the codes of AdmissibleSets §2.3) and every finite
+  assignment `s ∈ L_δ` into `X`, `L_δ ⊨ satFormula[X, n, s]` exactly when `(X, ∈)` satisfies the
+  formula at `s`;
+- both formulas are `Σ₁`, and `levelFormula` also defines `y = L_γ` in every transitive class
+  satisfying `KP.theory` (§1.3).
+
+Route (Jech, Chapter 13). `L_δ` is closed under the Gödel operations of AdmissibleSets §2.3, since
+`Def(L_γ)` contains each finite combination of elements of `L_γ`. Satisfaction for a set
+`X ∈ L_δ` is obtained from `X` by a recursion of length `ω`, and `⟨L_ξ | ξ ≤ γ⟩` by a recursion of
+length `γ + 1`; by induction on `γ < δ`, each stage of both recursions belongs to `L_δ`, and the
+formulas say that a function in `L_δ` follows the recursion.
+
+*Needs:* AdmissibleSets §2.3; §§0.1–0.3, 1.3.
+
 ### Dependencies
 
 Layer 1 uses Layer 0, AdmissibleSets §§0.1–0.2, 1.2, 1.4, 2.1, 2.3 and
-TransitiveModelsAndAbsoluteness §§0.1, 1.2, 2.1, 2.4, 3.1.
+TransitiveModelsAndAbsoluteness §§0.1, 1.2, 1.4, 2.1, 2.4, 3.1.
 
 ## Layer 2: the canonical well-order
 
@@ -233,12 +260,11 @@ TransitiveModelsAndAbsoluteness §§0.1, 1.2, 2.1, 2.4, 3.1.
 Define `constructibleLT`, the canonical well-order of `L` (Jech, Chapter 13), by recursion on
 the level: `x <_L y` when `constructibleRank x < constructibleRank y`, or both have rank `α` and
 the least defining pair of `x` over `L_α` precedes that of `y`. A *defining pair* of
-`x ∈ Def (L_α)` is a formula `φ` with a distinguished variable and a finite tuple `p` of
-parameters from `L_α` such that `x = {z ∈ L_α | L_α ⊨ φ[z, p]}`. Defining pairs are ordered
-first by the formula, through a computable injection of formulas into `ℕ`, and then by the
-parameter tuples, compared first by length and then lexicographically from the last entry by `<_L`
-restricted to `L_α`. The properties below hold for every computable injection; the implementation
-fixes one through Mathlib's `FirstOrder.Language.BoundedFormula.encoding`. Prove:
+`x ∈ Def (L_α)` is an element `(k, φ)` of `Σ k, Language.set.Formula (Fin 1 ⊕ Fin k)` with a
+tuple `p : Fin k → L_α` such that `x = {z ∈ L_α | L_α ⊨ φ[z, p]}`. Defining pairs are ordered
+first by the formula, through its code in `V_ω` of AdmissibleSets §2.3 followed by Ackermann's
+bijection `V_ω ≃ ℕ`, and then, for one formula, by the tuples `p` lexicographically from the last
+entry by `<_L` restricted to `L_α`. Prove:
 
 - `<_L` restricted to `L` is a well-order, and `constructibleRank x < constructibleRank y`
   implies `x <_L y`;
@@ -249,13 +275,11 @@ fixes one through Mathlib's `FirstOrder.Language.BoundedFormula.encoding`. Prove
   limit ordinal `δ > ω` and all `x, y ∈ L_δ`, `L_δ ⊨ ψ[x, y]` exactly when `x <_L y`;
 - for every infinite cardinal `κ`, the order type of `<_L` on `L_{κ.ord}` is `κ.ord`.
 
-Route for uniform definability: the map `α ↦ (L_α, <_L ∩ L_α²)` is defined by a `Σ` recursion
-whose steps use satisfaction for sets, which is `Δ₁` in `KP` (AdmissibleSets §§1.4, 2.3); each
-`L_δ` with `δ > ω` limit satisfies enough of `KP` to compute every earlier step, and the steps are
-absolute for transitive sets.
+Route for uniform definability: the map `α ↦ <_L ∩ L_α²` is defined, over each `L_δ` with
+`δ > ω` limit, by a recursion along `levelFormula` whose steps use `satFormula` (§1.5); the
+Ackermann order on `V_ω` is `Δ₀` over `L_δ` in the parameter `V_ω = L_ω`.
 
-*Needs:* Mathlib `IsWellOrder`, `FirstOrder.Language.BoundedFormula.encoding`; AdmissibleSets
-§§1.4, 2.3; §§0.2–0.3.
+*Needs:* Mathlib `IsWellOrder`; AdmissibleSets §2.3; §§0.2–0.3, 1.5.
 
 **Checks.**
 
@@ -267,19 +291,19 @@ Prove that `L` satisfies `Theory.zfc`. Prove that for every infinite ordinal `α
 function in `L` from `α.toZFSet` onto `L_α`, and that every set in `L` is the range of a function
 in `L` whose domain is an ordinal.
 
-Route. A family `F ∈ L` of nonempty disjoint sets has the selector that picks the `<_L`-least
-member of each, which is in `L` because `<_L` restricted to a level containing `⋃ F` is in `L`
-(§2.1) and `L` satisfies Separation (§1.2). The function onto `L_α`: `Def X` computed in `L` is the true
-`Def X`, since satisfaction for sets is `Δ₁` (AdmissibleSets §2.3), and inside `L` it is the image
-of `ω × X^{<ω}` under the map sending a defining pair to the set it defines. So `L` believes
-`|Def X| ≤ |X|` for infinite `X`, and induction on `α` inside `L` gives a function in `L` from `α`
-onto `L_α`. The last clause is TransitiveModelsAndAbsoluteness §2.4 for `L`.
+Route. A family `F ∈ L` of nonempty disjoint sets has the selector that picks the `<_L`-least member
+of each, which is in `L` because `<_L` restricted to a level containing `⋃ F` is in `L` (§2.1) and
+`L` satisfies Separation (§1.2). The function onto `L_α`: `Def X` computed in `L` is the true `Def
+X`, since satisfaction for sets is `Δ₁` (AdmissibleSets §2.3), and inside `L` it is the image of `ω
+× X^{<ω}` under the map sending a defining pair to the set it defines. So `L` believes `|Def X| ≤
+|X|` for infinite `X`, and induction on `α` inside `L` gives a function in `L` from `α` onto `L_α`.
+The last clause is TransitiveModelsAndAbsoluteness §2.4 for `L`.
 
 *Needs:* TransitiveModelsAndAbsoluteness §§1.4, 2.1, 2.4; AdmissibleSets §2.3; §§1.2, 2.1.
 
 ### Dependencies
 
-Layer 2 uses Layers 0–1, AdmissibleSets §§1.4, 2.3 and TransitiveModelsAndAbsoluteness §§1.4, 2.1.
+Layer 2 uses Layers 0–1, AdmissibleSets §2.3 and TransitiveModelsAndAbsoluteness §§1.4, 2.1, 2.4.
 
 ## Layer 3: condensation and the power sets of `L`
 
@@ -291,22 +315,26 @@ tuple `p` from `Y`. Prove:
 
 - `Y ⊆ hull δ Y`, and `(hull δ Y, ∈)` is an elementary substructure of `(L_δ, ∈)`;
 - `|hull δ Y| ≤ max |Y| ℵ₀`;
+- `hull δ` is monotone in `Y`, and the hull of the union of a chain of sets is the union of their
+  hulls;
 - **in `L`**: if `Y ∈ L` and some function in `L` maps the ordinal `κ ≥ ω` onto `Y`, then
   `hull δ Y ∈ L` and some function in `L` maps `κ` onto `hull δ Y`.
 
-Prove the **condensation lemma in the form used below**: if `δ > ω`, `L_δ` is admissible, and `X`
-is an elementary substructure of `L_δ`, then the transitive collapse of `X` is `L_γ` for some
-`γ ≤ δ`, and the collapsing map is the identity on every transitive subset of `X`. By §1.2 this
+Prove the **condensation lemma in the form used below**: if `δ > ω`, `L_δ` is admissible, and `X` is
+an elementary substructure of `L_δ`, then the transitive collapse `π_X` of `X`
+(TransitiveModelsAndAbsoluteness §4.2) maps `X` onto `L_γ` for some `γ ≤ δ`, and is the identity on
+every transitive subset of `X`. The collapse of AdmissibleSets §1.6 agrees with `π_X`, both being
+isomorphisms of `(X, ∈)` onto a transitive set (TransitiveModelsAndAbsoluteness §4.1). By §1.2 this
 applies when `L_δ` is an elementary substructure of `L`, and by AdmissibleSets §2.2 when `δ` is a
 regular uncountable cardinal.
 
 Route. The hull is elementary by the Tarski–Vaught test, using the uniform definability of `<_L`
 (§2.1). It is computed in `L` from `L_δ` and `<_L ∩ L_δ²`, which are in `L`, by a recursion that
 is absolute for `L` (TransitiveModelsAndAbsoluteness §1.4). Condensation is AdmissibleSets §2.4,
-with the identity on transitive subsets from the uniqueness of the collapse.
+with the identity on transitive subsets from TransitiveModelsAndAbsoluteness §4.2.
 
 *Needs:* Mathlib `FirstOrder.Language.Embedding.isElementary_of_exists`; AdmissibleSets §§1.6,
-2.2, 2.4; TransitiveModelsAndAbsoluteness §§1.4, 4.1; §§1.2, 2.1–2.2.
+2.2, 2.4; TransitiveModelsAndAbsoluteness §§1.4, 4.1–4.2; §§1.2, 2.1–2.2.
 
 **Checks.**
 
@@ -322,9 +350,10 @@ Prove:
 - **in `L`**: for every infinite ordinal `κ` that is a cardinal in `L`, every constructible subset
   of `κ.toZFSet` is a member of `L_{constructibleSucc κ}`.
 
-Route. Let `x ⊆ κ` be in `L`. Choose `δ` above `constructibleRank x` with `L_δ ≺ L` (§1.1), and
-let `X = hull δ (κ ∪ {x})`. By §3.1 the collapse of `X` is some `L_γ` and fixes `x` and every
-ordinal below `κ`, so `x ∈ L_γ`. For the first statement, `|γ| ≤ |X| ≤ |α|`. For the second, the
+Route. Let `x ⊆ α` be in `L`, with `α = κ` in the second statement. Choose `δ` above both `α`
+and `constructibleRank x` with `L_δ ≺ L` (§1.1), and let `X = hull δ (α ∪ {x})`. By §3.1 the
+collapse of `X` is some `L_γ` and fixes `x` and every ordinal below `α`, so `x ∈ L_γ`. For the
+first statement, `|γ| ≤ |X| ≤ |α|`. For the second, the
 hull and its collapse are in `L` together with a function from `κ` onto `X` (§3.1,
 TransitiveModelsAndAbsoluteness §1.4), so `γ` has a function in `L` from `κ` onto it, and
 `γ < constructibleSucc κ`.
@@ -357,8 +386,7 @@ gives the reverse inequality. Under `V = L` the relative notions are the absolut
 **Checks.**
 
 - Under `∀ x, x ∈ constructibleUniverse`, `2 ^ ℵ₀ = ℵ₁`.
-- In general `constructibleSucc κ ≤ (Order.succ κ.card).ord` for every infinite cardinal `κ` of
-  `L`, with no claim of equality.
+- `constructibleSucc κ ≤ (Order.succ κ.card).ord` for every infinite cardinal `κ` of `L`.
 
 ### 3.4 Diamond under `V = L`
 
@@ -367,12 +395,16 @@ Assume `∀ x, x ∈ constructibleUniverse`. Prove that for every regular uncoun
 `α ∈ S`, such that for every `X ⊆ Set.Iio κ.ord` the set of `α ∈ S` with
 `X ∩ Set.Iio α = A α` is stationary in `Set.Iio κ.ord` (Mathlib's `IsStationary`).
 
+Prove the lemma on hulls it uses, without the hypothesis `V = L`: for a regular uncountable `κ`, a
+limit ordinal `δ > κ` with `L_δ` admissible and `p ∈ L_δ`, the set of `α < κ` with
+`hull δ (α ∪ {p}) ∩ κ.toZFSet = α.toZFSet` includes a closed unbounded subset of `κ`.
+
 Route (Jensen; Jech, Chapter 13, for `κ = ω₁`). Define `(A α, C α)` for `α ∈ S` by recursion: the
 `<_L`-least pair of a subset `A ⊆ α` and a club `C ⊆ α` with `A ∩ ξ ≠ A ξ` for all `ξ ∈ C ∩ S`,
 when there is one. If some `X` and club `C` defeat the sequence, take the `<_L`-least such pair,
-which is definable over `L_{κ⁺}` (§2.1, and `P(κ) ⊆ L_{κ⁺}` by §3.2). The hulls in `L_{κ⁺}` of
-`α ∪ {κ}` for `α < κ` meet `κ` in an initial segment of `κ` on a club of `α` (§3.1), so some `α ∈ S`
-has a hull meeting `κ` in exactly `α`. Its collapse is some `L_γ`, in which the
+which is definable over `L_{κ⁺}` from `κ` and `S` (§2.1, and `P(κ) ⊆ L_{κ⁺}` by §3.2). By the
+lemma on hulls with `p = (κ, S)`, some `α ∈ S` has `hull κ⁺ (α ∪ {p})` meeting `κ` in exactly
+`α`. Its collapse is some `L_γ`, in which the
 same definitions pick `(X ∩ α, C ∩ α)` as the counterexample at `α`, so `A α = X ∩ α` and
 `α ∈ C`, a contradiction.
 
@@ -387,7 +419,7 @@ same definitions pick `(X ∩ α, C ∩ α)` as the counterexample at `α`, so `
 ### Dependencies
 
 Layer 3 uses Layers 0–2, AdmissibleSets §§1.6, 2.2, 2.4 and TransitiveModelsAndAbsoluteness
-§§0.2, 1.4, 2.1, 4.1.
+§§0.2, 1.4, 2.1, 4.1–4.2.
 
 ## Layer 4: measurable cardinals and `L`
 
@@ -418,11 +450,10 @@ constructibility and the minimality of `L`, the canonical well-order and `L ⊨ 
 in `L`, the bound on constructible subsets, GCH in `L`, diamond under `V = L`, and Scott's
 theorem.
 
-The AdmissibleSets roadmap of https://github.com/TauCetiProject/TauCetiRoadmap/pull/6756 owns
-`Def`, the levels `L_α` with their transitivity, continuity and ordinals, admissible ordinals,
-the `Δ₁` definition of `L_α` in `KP` and condensation for admissible levels (its §§2.1–2.4). Its
-§2.2 uses the cardinality of `L_γ`, which §0.2 here states; when both are in the repository the
-proof there cites §0.2. This roadmap consumes condensation and does not restate it.
+The AdmissibleSets roadmap owns `Def`, the levels `L_α` with their transitivity, continuity and
+ordinals, admissible ordinals, the `Δ₁` definition of `L_α` in `KP` and condensation for
+admissible levels (its §§2.1–2.4). This roadmap consumes condensation and does not restate it.
+The cardinality `|L_α| = |α|` of the pure levels is §0.2 here.
 
 Outside this roadmap:
 
@@ -456,20 +487,23 @@ Outside this roadmap:
 
 ### From AdmissibleSets
 
-- §0.1 (`KP.theory`), §0.2 (`IsAdmissible`), §0.3 (`ordinalOf`), §1.2 (upward persistence of `Σ`
-  formulas), §1.4 (`Σ` recursion in models of `KP`), §1.6 (the Mostowski collapse), §2.1
-  (`definableSubsets`, `constructible`, transitivity, continuity, `ordinalOf (L_α) = α`), §2.2
-  (every regular uncountable cardinal is admissible), §2.3 (the `Δ₁` formula for `y = L_α` in
-  `KP`, satisfaction for sets `Δ₁` in `KP`, and the constructible sets of an admissible set), §2.4
-  (condensation for admissible `α > ω` and full elementary substructures of `L_α`).
+- §0.1 (`KP.theory`), §0.2 (`IsAdmissible`, and the admissibility of `H(κ)`), §0.3 (`ordinalOf`),
+  §0.4 (the language `set⁺`), §1.2 (upward persistence of `Σ` formulas), §1.4 (`Σ` recursion in
+  models of `KP`), §1.6 (the Mostowski collapse), §2.1 (`definableSubsets`, `constructible`,
+  transitivity, continuity, `ordinalOf (L_α) = α`), §2.2 (every regular uncountable cardinal is
+  admissible), §2.3 (the `Δ₁` formula for `y = L_α` in `KP`, satisfaction for sets `Δ₁` in `KP`, and
+  the constructible sets of an admissible set), §2.4 (condensation for admissible `α > ω` and full
+  elementary substructures of `L_α`).
 
 ### From TransitiveModelsAndAbsoluteness
 
-- §0.1 (`IsTransitiveClass`, the structure on a class), §0.2 (`IsCardinalIn`, `IsRegularIn` and
-  their agreement with Mathlib's notions in the universe), §1.2 (upward preservation of `Σ₁`
-  formulas by inclusions of transitive classes), §1.4 (recursion and its absoluteness in
-  transitive models of ZF), §2.1 (the criteria for the axioms), §2.4 (`IsInnerModel`), §3.1
-  (reflection for a monotone continuous hierarchy), §4.1 (the transitive collapse).
+- §0.1 (`ZFClass.IsTransitive`, prototyped as `IsTransitiveClass`, and the structure on a class),
+  §0.2 (`IsCardinalIn` and its agreement with Mathlib's notions in the universe), §1.2 (upward
+  preservation of `Σ₁` formulas by inclusions of transitive classes), §1.4 (recursion and its
+  absoluteness in transitive models of ZF), §2.1 (the criteria for the axioms), §2.4
+  (`IsInnerModel`), §3.1 (reflection for a monotone continuous hierarchy), §4.1 (the transitive
+  collapse of a relation), §4.2 (the collapse `π_X` of a class and its identity on transitive
+  subclasses).
 
 ### From MeasurableCardinalsAndUltrapowers
 
