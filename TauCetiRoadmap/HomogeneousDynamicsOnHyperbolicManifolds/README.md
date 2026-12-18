@@ -283,8 +283,9 @@ For a discrete `Γ < G` prove:
   the same route for complex hyperbolic lattices.
 
 **Checks.**
-- `PSL(2, ℤ)` is a non-cocompact lattice in `G_2` (through `ι₂`; FuchsianOrbifolds §2.1 and
-  ProbabilisticAndMetricNumberTheory §4.9b give covolume `π/3`), so `vol(Γ\G) = π/3`.
+- `PSL(2, ℤ)` is a non-cocompact lattice in `G_2` (through `ι₂`; ProbabilisticAndMetricNumberTheory
+  §4.9b proves that it is a lattice, and FuchsianOrbifolds §2.1 gives its covolume `π/3`), so
+  `vol(Γ\G) = π/3`.
 - Negative control: `Γ = {1}` is discrete but not a lattice, since `m(ℍⁿ) = ∞`.
 
 *Needs:* §1.3, §1.4; ProbabilisticAndMetricNumberTheory §4.9a; GeometricTopology §§7.1, 7.3;
@@ -391,10 +392,10 @@ is cocompact.
 ### 2.4 Equidistribution of expanding horospheres
 
 For every lattice `Γ`, `x ∈ Γ\G`, `ψ ∈ C_c(N⁺)` and bounded continuous `f`, prove
-`∫_{N⁺} ψ(u) f(x u a_t) du → ∫ψ · ∫ f dμ_Γ` as `t → +∞`, uniformly for `x` in compact sets.
-Route: thickening (§2.3) reduces to mixing (§2.1) for Lipschitz `f`; approximate. Corollary: the
-pieces of horospheres of `M` through a fixed point, pushed by the geodesic flow normal to them,
-equidistribute in `T¹M`.
+`∫_{N⁺} ψ(u) f(x u a_t) du → ∫ψ · ∫ f dμ_Γ` as `t → +∞`, uniformly for `x` in compact sets
+(`horosphere_equidistribution`). Route: thickening (§2.3) reduces to mixing (§2.1) for Lipschitz
+`f`; approximate. Corollary: the pieces of horospheres of `M` through a fixed point, pushed by the
+geodesic flow normal to them, equidistribute in `T¹M`.
 
 **Checks.**
 - The statement fails for `N⁻` in place of `N⁺`: `x u a_t` with `u ∈ N⁻` stays close to `x a_t`,
@@ -433,8 +434,9 @@ subgroups `H = H_k` below and their normal boosts `c_t`. Route: the involution `
 the sum of the eigenspaces with eigenvalue `≥ 0`, near `1` every `v` is `h₁ b` with `h₁ ∈ H` and
 `b` small in the subgroup with Lie algebra `𝔭_c`, and `h v c_t = h h₁ c_t (c_{−t} b c_t)` with
 `c_{−t} b c_t` in a fixed small neighbourhood. Then prove, for every lattice `Γ`, `x = Γg`:
-- *spheres*: `∫_K f(x k a_t) dk → ∫ f dμ_Γ` as `t → ∞` for bounded continuous `f`; on `M` the
-  spheres of radius `t` about a point, with their normalized area, equidistribute;
+- *spheres*: `∫_K f(x k a_t) dk → ∫ f dμ_Γ` as `t → ∞` for bounded continuous `f`
+  (`sphere_equidistribution`); on `M` the spheres of radius `t` about a point, with their
+  normalized area, equidistribute;
 - *totally geodesic orbits*: for `1 ≤ k ≤ n − 1` let `H = H_k = SO₀(k, 1) × SO(n − k)`, block
   diagonal on the first `k + 1` and the last `n − k` coordinates: the identity component of the
   stabilizer of the totally geodesic `ℍᵏ = ℍⁿ ∩ span(e₀, …, e_k)`, and of the fixed group of `σ`,
@@ -445,6 +447,9 @@ the sum of the eigenspaces with eigenvalue `≥ 0`, near `1` every `v` is `h₁ 
   these are closed totally geodesic surfaces pushed off by the normal geodesic flow; for `k = 1`
   (`H_1 = AM`), `x H` is the set of frames whose first vector is tangent to a closed geodesic, and
   `x H c_t` the set of frames at distance `t` from it whose second vector is the outward normal.
+  This is `totallyGeodesic_equidistribution`, stated after conjugating by an element of `K` that
+  carries `e_{k+1}` to `e₁` and `span(e₁, …, e_k)` to `span(e_{n−k+1}, …, e_n)`, so that `c_t`
+  becomes `a_t` and `H_k` becomes `symmetricSubgroup n k`.
 
 Route: thicken in the directions transverse to `K` (resp. `H`) by the wavefront lemma and apply
 mixing (§2.1).
@@ -937,7 +942,7 @@ Connection Lemma (Ehrenpreis paper, Lemma 3.1): for every `ε > 0` there is `L�
 segments from `p` to `q` of length within `ε` of `L` whose initial and terminal directions are
 within angle `ε` of `u` and `v` has at least `e^{L−L₀}` elements. Route: the `γ`-terms of §7.1 with
 nonzero contribution are distinct connections, each contributing at most `K(ε) e^{−L}` (the volume
-of the set of `ε`-shadowing vectors), while the sum tends to `1`.
+of the set of `ε`-shadowing vectors), while the sum tends to `vol(Γ\G)⁻¹`.
 
 *Needs:* §6.2, §7.1.
 
@@ -946,23 +951,41 @@ of the set of `ε`-shadowing vectors), while the sum tends to `1`.
 For `n = 2`: for a closed hyperbolic surface `S`, a unit-speed geodesic arc `α` and its unit
 normal field `α̂`, prove (Ehrenpreis paper, Theorem 11.1) that for `C¹` functions `f` on `T¹S`,
 `|a⁻¹ ∫_0^a f(g_t α̂(s)) ds − ∫ f dΛ| ≤ C e^{−qt/5}(1 + a⁻¹) ‖f‖_{C¹}` for `a ≥ C₁e^{−qt}`, `Λ`
-normalized (that is, `μ_Γ`), and its consequence Theorem 11.2 for counting the crossings of `g_t α̂`
-with a small
-transversal surface. For `n = 3`: for a closed geodesic `γ` of a finite-volume `M`, the unit normal
-bundle `N¹(γ)` pushed by the frame flow (frames `(p, u, γ')` with `u ⊥ γ'`) equidistributes in
-`F(M)` at an exponential rate, uniformly over `γ` provided the test functions are supported below
-height `q t` (the input of Kahn–Wright Theorem 3.2). Route: thicken the arc in the `N⁻AM`
+normalized (that is, `μ_Γ`), the homogeneous form obtained by applying the printed bound to
+`f/‖f‖_{C¹}`; and its consequence Theorem 11.2 for counting the crossings of `g_t α̂` with a small
+transversal surface. For `n = 3`: let `M` be complete of finite volume, `γ` a closed geodesic of
+`M` and `N¹(γ)` its unit normal bundle, the frames `ν = (p, u, γ'(p))` with `p` on `γ` and
+`u ⊥ γ'(p)`, with the measure `ds dθ` of arc length and angle. Prove: there are `C, q > 0`
+depending only on `M` such that for every such `γ`, every `C¹` function `ψ` on `N¹(γ)` supported
+over an arc of `γ` of length at most `1` (all of `γ` when `ℓ(γ) ≤ 1`) whose points have height at
+most `q t`, every bounded `C¹` function `f` on `F(M)` and every `t ≥ 0`,
+`|∫_{N¹(γ)} ψ(ν) f(ν a_t) ds dθ − ∫ψ ds dθ · ∫ f dμ_Γ| ≤ C e^{−qt} ‖ψ‖_{C¹} ‖f‖_{C¹}`, with
+`‖ψ‖_{C¹}` the sum of the suprema of `|ψ|`, `|∂_s ψ|` and `|∂_θ ψ|`. A partition of unity along `γ`
+gives the bound `C e^{−qt}(1 + ℓ) ‖ψ‖_{C¹} ‖f‖_{C¹}` when the arc has length `ℓ`. The height
+condition is on the support of `ψ`, as in the hypothesis of Kahn–Wright Theorem 3.2 on the heights
+of the feet on `γ₀, γ₁` (§7.5), which this bound serves. Route: thicken the arc in the `N⁻AM`
 directions and the missing unstable direction (§2.3, the factorization Lemmas 11.1–11.2 of the
-Ehrenpreis paper), then §6.2.
+Ehrenpreis paper), then §6.2; for `n = 3`, `N¹(γ)` is a closed orbit of a conjugate of `AM`,
+transverse to `N⁻AM`, and the bumps have radius below the injectivity radius `c_Γ e^{−qt}` at
+height at most `qt` (§1.5), with §6.2 in its cusped form.
 
-*Needs:* §2.3, §6.2.
+**Checks.**
+- Negative control (the height condition sits on `ψ`): let `M` have a cusp, `p ∈ Γ` parabolic and
+  `g ∈ Γ` not fixing the fixed point of `p`. The closed geodesic `γ_k` of `p^k g` has length
+  `2 log k + O(1)`, and only arcs of total length `O(h + 1)` of it lie below height `h`. A frame
+  at height `h` pushed for time `t` stays above height `h − t`, so for fixed `t` and `f ≥ 0`
+  supported below height `1` with `∫ f dμ_Γ > 0`, the average of `f(ν a_t)` over all of `N¹(γ_k)`
+  tends to `0` as `k → ∞`: no rate uniform in `γ` holds when only `f` is restricted.
+
+*Needs:* §1.5, §2.3, §4.4 (heights), §6.2.
 
 ### 7.4 Orthogeodesics between short arcs on surfaces
 
 For a closed hyperbolic surface `S` and oriented geodesic arcs `A`, `B` of lengths `a`, `b`, let
 `Conn_{A,B}(L₀, L₁)` be the geodesic segments of length in `[L₀, L₁]` from the right side of `A`
 to the left side of `B`, orthogonal to both. Prove (Ehrenpreis paper, Theorem 3.2, proved there as
-Theorem 11.3, which states it with `δ = e^{−qL/40}`, the same statement after renaming `q`):
+Theorem 11.3, which states it with `δ = e^{−qL/40}`, the same statement after renaming `q`; both
+print `χ(S)` where the positive count needs `|χ(S)|`):
 there are `C, q > 0` depending only on `S` such that for `δ = e^{−qL}` and
 `a = b = δ²`, `#Conn_{A,B}(L, L + δ²) = (8π²|χ(S)|)⁻¹ δ⁶ e^L (1 + O(δ))`. Equivalently the count is
 `a b h cosh L / Λ(T¹S)(1 + O(δ))` with `h = δ²` and `Λ(T¹S) = 2π·area(S) = 4π²|χ(S)|`. Route: §7.3
@@ -1139,7 +1162,8 @@ quotients; the good pants, their measures and matching.
   `lattice_quotient_ergodic`, the Koopman representation on `L²₀` without invariant vectors,
   `howe_moore` (connected Lie group, finite centre, simple Lie algebra; coefficients vanish at
   infinity on representations without invariant vectors), `moore_ergodicity`; §§1.5, 1.6, 2.1.
-- §4.9b: `SL(2, ℤ)` has covolume `π/3`; Checks only.
+- §4.9b: `SL(2, ℤ)` is a lattice in `SL(2, ℝ)` (`modularQuotient_existsUnique_invariant`); Checks
+  only.
 
 ### From TauCetiRoadmap.SpecialFunctionsRankOneSymmetricSpaces
 

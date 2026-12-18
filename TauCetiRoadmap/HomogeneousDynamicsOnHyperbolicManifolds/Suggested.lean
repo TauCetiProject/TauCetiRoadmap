@@ -30,7 +30,10 @@ SpecialFunctionsRankOneSymmetricSpaces (its §§2.1–2.2), verbatim.
 
 Conventions (README, Conventions). `G = SO₀(n, 1)` is `lorentzGroup n`, `a_t` the boost in the
 `(e₀, e₁)`-plane, `Γ\G` the quotient by the right-coset relation `QuotientGroup.rightRel Γ` with
-the right action of `G`, and the frame flow is `x ↦ x a_t`.
+the right action of `G`, and the frame flow is `x ↦ x a_t`. Invariant measures enter as
+hypotheses: the invariant probability of `Γ\G` as any probability `μ` preserved by the right action
+(unique for a lattice), and the Haar measures of `K` and `N⁺` as a left-invariant probability on
+`K` and a left-`N⁺`-invariant measure on `G` carried by `N⁺` and finite on compact sets.
 -/
 
 noncomputable section
@@ -213,6 +216,25 @@ def relDist {n : ℕ} (h : lorentzGroup n) : ℝ :=
   ∑ i, ∑ j, |(h : Matrix.SpecialLinearGroup (Fin (n + 1)) ℝ).1 i j -
     (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) i j|
 
+/-- The Borel σ-algebra of `G`, on which the Haar measures of `K` and `N⁺` live. -/
+instance : MeasurableSpace (lorentzGroup n) := borel _
+
+instance : BorelSpace (lorentzGroup n) := ⟨rfl⟩
+
+/-- README 2.6. The symmetric subgroup `H_k = SO₀(k, 1) × SO(n − k)`, as a set, in the coordinates
+in which `a_t` is normal to it: with `V = span(e₀, e_{n−k+1}, …, e_n)`, so that `ℍⁿ ∩ V` is a
+totally geodesic `ℍᵏ` through `o` orthogonal to `e₁`, the `g ∈ G` that are block diagonal for
+`V ⊕ V^⊥`, `V^⊥ = span(e₁, …, e_{n−k})`, with determinant one on `V^⊥`. README §2.6 writes it on
+`span(e₀, …, e_k)` with the normal boost in the direction `e_{k+1}`; an element of `K` carrying
+`e_{k+1}` to `e₁` and `span(e₁, …, e_k)` to `span(e_{n−k+1}, …, e_n)` conjugates one form to the
+other. -/
+def symmetricSubgroup (n k : ℕ) : Set (lorentzGroup n) :=
+  {g | (∀ i j : Fin (n + 1), (1 ≤ i.val ∧ i.val ≤ n - k ↔ 1 ≤ j.val ∧ j.val ≤ n - k) ∨
+      (g : Matrix.SpecialLinearGroup (Fin (n + 1)) ℝ).1 i j = 0) ∧
+    ((g : Matrix.SpecialLinearGroup (Fin (n + 1)) ℝ).1.submatrix
+      (fun i : Fin (n - k) => (⟨i.val + 1, by have := i.isLt; omega⟩ : Fin (n + 1)))
+      (fun i : Fin (n - k) => (⟨i.val + 1, by have := i.isLt; omega⟩ : Fin (n + 1)))).det = 1}
+
 variable {n} (Γ : Subgroup (lorentzGroup n))
 
 /-- README Conventions and §1.5. `Γ` is a lattice: discrete, with a fundamental domain of finite
@@ -261,6 +283,26 @@ theorem frameFlow_mixing_allOrders (hn : 2 ≤ n) (hΓ : IsLattice Γ) (μ : Mea
       (𝓝 (∏ i, μ.real (A i))) :=
   sorry
 
+/-- README 2.4: equidistribution of expanding horospheres. For every lattice `Γ < SO₀(n, 1)`,
+`n ≥ 2`, every `ψ ∈ C_c(G)` (restricted to `N⁺`; every `ψ ∈ C_c(N⁺)` extends so) and bounded
+continuous `f`, `∫_{N⁺} ψ(u) f(x u a_t) du → ∫ψ du · ∫ f dμ` as `t → +∞`, uniformly for `x` in a
+compact set. The Haar measure `du` of `N⁺ = {u : a_t u a_{−t} → 1 as t → +∞}` enters as any
+measure `ν` on `G` carried by `N⁺`, invariant under left translation by `N⁺` and finite on compact
+sets, that is, a multiple of it. -/
+theorem horosphere_equidistribution (hn : 2 ≤ n) (hΓ : IsLattice Γ) (μ : Measure (FrameSpace Γ))
+    [IsProbabilityMeasure μ] (hμ : ∀ h, MeasurePreserving (rightAct Γ h) μ μ)
+    (ν : Measure (lorentzGroup n)) [IsFiniteMeasureOnCompacts ν]
+    (hνN : ν {u | ¬ Tendsto (fun t => boost (by omega) t * u * boost (by omega) (-t)) atTop
+      (𝓝 1)} = 0)
+    (hν : ∀ u : lorentzGroup n,
+      Tendsto (fun t => boost (by omega) t * u * boost (by omega) (-t)) atTop (𝓝 1) →
+        MeasurePreserving (u * ·) ν ν)
+    {ψ : lorentzGroup n → ℝ} (hψ : Continuous ψ) (hψc : HasCompactSupport ψ)
+    (f : BoundedContinuousFunction (FrameSpace Γ) ℝ) {Q : Set (FrameSpace Γ)} (hQ : IsCompact Q) :
+    TendstoUniformlyOn (fun t x => ∫ u, ψ u * f (rightAct Γ (u * boost (by omega) t) x) ∂ν)
+      (fun _ => (∫ u, ψ u ∂ν) * ∫ y, f y ∂μ) atTop Q :=
+  sorry
+
 /-- README 2.5 (Furstenberg; Bowen, Veech). For cocompact `Γ` and `n ≥ 2`, the right action of
 the expanding horospherical subgroup `N⁺ = {u : a_t u a_{−t} → 1 as t → +∞}` on `Γ\G` is uniquely
 ergodic: every Borel probability `ν` invariant under it is the `G`-invariant probability `μ`. -/
@@ -272,6 +314,33 @@ theorem horosphericalFlow_uniquelyErgodic (hn : 2 ≤ n) [DiscreteTopology Γ]
       Tendsto (fun t => boost (by omega) t * u * boost (by omega) (-t)) atTop (𝓝 1) →
         MeasurePreserving (rightAct Γ u) ν ν) :
     ν = μ :=
+  sorry
+
+/-- README 2.6 (Eskin–McMullen, Theorem 1.2 with `H = K`): equidistribution of large spheres. For
+every lattice `Γ < SO₀(n, 1)`, `n ≥ 2`, every `x ∈ Γ\G` and bounded continuous `f`,
+`∫_K f(x k a_t) dk → ∫ f dμ` as `t → +∞`, with `K` the stabilizer of `o` and `dk` its Haar
+probability, which enters as any left-invariant probability `κ` on `K`. -/
+theorem sphere_equidistribution (hn : 2 ≤ n) (hΓ : IsLattice Γ) (μ : Measure (FrameSpace Γ))
+    [IsProbabilityMeasure μ] (hμ : ∀ h, MeasurePreserving (rightAct Γ h) μ μ)
+    (κ : Measure (MulAction.stabilizer (lorentzGroup n) (basePoint n)))
+    [IsProbabilityMeasure κ] [κ.IsMulLeftInvariant] (x : FrameSpace Γ)
+    (f : BoundedContinuousFunction (FrameSpace Γ) ℝ) :
+    Tendsto (fun t => ∫ k, f (rightAct Γ ((k : lorentzGroup n) * boost (by omega) t) x) ∂κ)
+      atTop (𝓝 (∫ y, f y ∂μ)) :=
+  sorry
+
+/-- README 2.6 (Eskin–McMullen, Theorem 1.2; Duke–Rudnick–Sarnak): equidistribution of pushed
+totally geodesic orbits. For every lattice `Γ < SO₀(n, 1)`, `n ≥ 2`, and `1 ≤ k ≤ n − 1`, let
+`H = symmetricSubgroup n k`. If `ν` is an `H`-invariant probability on `Γ\G` carried by an orbit
+`x H`, then `∫ f(y a_t) dν(y) → ∫ f dμ` as `t → +∞` for every bounded continuous `f`. -/
+theorem totallyGeodesic_equidistribution (hn : 2 ≤ n) (hΓ : IsLattice Γ)
+    (μ : Measure (FrameSpace Γ)) [IsProbabilityMeasure μ]
+    (hμ : ∀ h, MeasurePreserving (rightAct Γ h) μ μ) {k : ℕ} (hk : 1 ≤ k) (hkn : k < n)
+    (x : FrameSpace Γ) (ν : Measure (FrameSpace Γ)) [IsProbabilityMeasure ν]
+    (hνx : ν {y | ∀ h ∈ symmetricSubgroup n k, rightAct Γ h x ≠ y} = 0)
+    (hν : ∀ h ∈ symmetricSubgroup n k, MeasurePreserving (rightAct Γ h) ν ν)
+    (f : BoundedContinuousFunction (FrameSpace Γ) ℝ) :
+    Tendsto (fun t => ∫ y, f (frameFlow Γ (by omega) t y) ∂ν) atTop (𝓝 (∫ y, f y ∂μ)) :=
   sorry
 
 /-- The volume `ω_{n−1} ∫_0^R sinh^{n−1} s ds` of a hyperbolic ball of radius `R`. -/
