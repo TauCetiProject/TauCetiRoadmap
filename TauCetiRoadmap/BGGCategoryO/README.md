@@ -51,8 +51,9 @@ Neighbouring roadmaps. KacMoody builds symmetrizable Kac–Moody algebras, their
 category `O`, duals and characters; this roadmap adds the composition series, blocks and
 homological structure. StratifiedAlgebras owns quasi-hereditary algebras and highest weight
 categories, including the recognition of a central-character summand of `O` from Verma flags
-(its S8.1), which this roadmap feeds. The SoergelBimodules roadmap owns Soergel bimodules and the
-Elias–Williamson theorem, which Layer 5 consumes. KazhdanLusztigCombinatorics owns Kazhdan–Lusztig
+(its S8.1), which this roadmap feeds. SoergelBimodules (open PR 7172) owns Soergel bimodules and the
+Elias–Williamson theorem, with its transfer to every field of characteristic zero, which Layer 5
+consumes. KazhdanLusztigCombinatorics owns Kazhdan–Lusztig
 polynomials of Coxeter systems. DGAInfinity Layer 11 owns Koszul rings and Koszul duality of graded
 algebras.
 
@@ -606,15 +607,22 @@ Regular case, `λ = 0`. Prove:
 - hence, for a reduced expression `x = s_1 ⋯ s_r`, `P(x · 0)` is a direct summand of
   `Θ_{s_r} ⋯ Θ_{s_1} M(0)` and `V P(x · 0)` is a direct summand of
   `C ⊗_{C^{s_r}} C ⊗_{C^{s_{r−1}}} ⋯ ⊗_{C^{s_1}} K`; and
-- **Soergel Theorem 4**: `V P(x · 0) ≅ D_x`, where `D_x = B_{x^{−1}} ⊗_C K` is the indecomposable
-  module of the Zerlegungssatz (Soergel §1.1, Zerlegungssatz 1(iii)), `B_y` the indecomposable
-  Soergel bimodule for the restriction of the Cartan realization `𝔥` to `C`.
+- **Soergel Theorem 4**: `V P(x · 0) ≅ D_x`, where `D_x = B^C_{x^{−1}} ⊗_C K` is the module of
+  Soergel's Zerlegungssatz 1(iii), `B^C_y` being Soergel's indecomposable graded `C`-bimodule.
+- **Comparison with Soergel bimodules over `R`.** Let `R = Sym(𝔥)` with the realization of
+  SoergelBimodules Conventions 2 on `X = 𝔥` whose roots are the coroots `α^∨ ∈ 𝔥` and whose
+  coroots are the roots `α ∈ 𝔥^*` (the Cartan realization of the dual root system, of finite type),
+  and `B_y` the indecomposable Soergel bimodule of SoergelBimodules §1.4. Since `R^W` acts on a
+  Soergel bimodule equally from both sides, `B ↦ C ⊗_R B ⊗_R C = B/R^W_+B` sends `B_s` to
+  `C ⊗_{C^s} C(1)` (`R^s → C^s` is onto in characteristic `0`) and is monoidal; prove that it sends
+  `B_y` to `B^C_y` and that `Hom_C(D_x, D_y) ≅ K ⊗_R Hom^•(B_{x^{−1}}, B_{y^{−1}}) ⊗_R K` as graded
+  spaces, so that the Hom formula of SoergelBimodules §1.4 computes `dim Hom_C(D_x, D_y)` from
+  characters. This comparison is in Soergel's later work on Soergel bimodules over polynomial
+  rings, which was not read; the statement here is the form §5.2 consumes.
 
-The modules `D_x` and their graded characters are defined through Soergel bimodules, supplied by
-the SoergelBimodules roadmap.
-
-*Needs:* §§3.2, 4.2; the SoergelBimodules roadmap (Soergel bimodules `B_x` for the Cartan
-realization of `W`).
+*Needs:* §§3.2, 4.2; SoergelBimodules §§1.2–1.4 (Bott–Samelson and Soergel bimodules, characters,
+Hom formula, classification of the `B_y`) and §4.5 (their hypotheses hold for this realization
+over `K`).
 
 ### 4.4 Equivalences of blocks
 
@@ -681,18 +689,20 @@ Prove the regular integral case for `λ = 0` (dot-dominant convention, equivalen
   Struktursatz) For `x, y ∈ W`, Theorem 4 and the Struktursatz give
   `dim Hom_O(P(x · 0), P(y · 0)) = dim Hom_C(D_x, D_y)`. By §2.3 and BGG reciprocity the left side
   is `[P(y · 0) : L(x · 0)] = Σ_z [M(z · 0) : L(x · 0)] [M(z · 0) : L(y · 0)]`. Soergel's Hom
-  formula computes the right side from the characters of `B_{x^{−1}}` and `B_{y^{−1}}`; if
+  formula (SoergelBimodules §1.4, through the comparison of §4.3) computes the right side from the
+  characters of `B_{x^{−1}}` and `B_{y^{−1}}`; if
   `ch B_w = C'_w` for all `w`, it equals `Σ_z P_{z,x}(1) P_{z,y}(1)` (using
   `P_{u^{−1}, v^{−1}} = P_{u,v}`). Both sides are `N = M Mᵀ` for a unitriangular matrix `M` (rows
   and columns ordered compatibly with the Bruhat order), and such a factorization is unique, so
   `[M(z · 0) : L(x · 0)] = P_{z,x}(1)`, which is §5.1 in the dominant notation.
-- **Soergel's conjecture** for the Cartan realization of `W` over `K`, `ch B_x = C'_x`, is supplied
-  by the SoergelBimodules roadmap (Elias–Williamson, Theorem "Soergel's conjecture", label
+- **Soergel's conjecture** `ch B_x = C'_x` for the realization of §4.3 over `K` is
+  SoergelBimodules §4.5 (finite Weyl groups over every field of characteristic `0`), which
+  transfers Elias–Williamson's theorem over `ℝ` (SoergelBimodules §4.2; Elias–Williamson,
   thm:SC; their abstract records that the Kazhdan–Lusztig conjecture follows by Soergel's
-  results).
+  results). §4.5 is stated for the realization from a finite-type Cartan matrix over `ℚ`; here it
+  is applied to the transposed Cartan matrix (that of `Φ^∨`), base changed to `K`.
 
-*Needs:* §§4.2, 4.3, 5.1; KazhdanLusztigCombinatorics §1.3; the SoergelBimodules roadmap
-(Soergel's conjecture, Soergel's Hom formula, characters of Soergel bimodules).
+*Needs:* §§4.2, 4.3, 5.1; KazhdanLusztigCombinatorics §1.3; SoergelBimodules §§1.4, 4.2, 4.5.
 
 ## Layer 6: graded category O and Koszul duality
 
@@ -727,10 +737,10 @@ and radical filtrations coinciding.
 Route: Koszulity from Soergel's description by graded `C`-modules together with
 the numerical Koszulity criterion `P(A, t) P(E(A), −t) = 1` (BGS first proof of Theorem 3.9.1),
 the Hilbert polynomials being computed from the Kazhdan–Lusztig polynomials of §5.1. The
-characters of `B_x` (the SoergelBimodules roadmap) make this route algebraic; BGS's original
+characters of `B_x` (SoergelBimodules §§1.3, 4.5) make this route algebraic; BGS's original
 route uses the geometry of the flag variety.
 
-*Needs:* §§4.2, 4.3, 5.2, 6.1; KazhdanLusztigCombinatorics §1.4; the SoergelBimodules roadmap.
+*Needs:* §§4.2, 4.3, 5.2, 6.1; KazhdanLusztigCombinatorics §1.4; SoergelBimodules §§1.3–1.4, 4.5.
 
 ### 6.3 Parabolic–singular duality
 
@@ -861,7 +871,7 @@ It does not own, and cites:
 - Kazhdan–Lusztig polynomials and the Bruhat order (KazhdanLusztigCombinatorics); the coinvariant
   algebra and the Coxeter presentation (ReflectionInvariantTheory).
 - Soergel bimodules, their characters, Soergel's Hom formula and the Elias–Williamson theorem
-  (the SoergelBimodules roadmap).
+  (SoergelBimodules §§1.2–1.4, 4.2, 4.5).
 - Koszul rings and their duality (DGAInfinity Layer 11).
 
 Outside this roadmap: the Kazhdan–Lusztig conjecture for symmetrizable Kac–Moody algebras
@@ -972,18 +982,26 @@ algebras), identified with §0.1 and §§7.1–7.2.
 §11.3 (the principal-block multiplicity theorem and the finite Weyl Hecke algebra), used only as
 the consistency check of §5.1.
 
-### From the SoergelBimodules roadmap
+### From SoergelBimodules (open PR 7172)
 
-For a finite Weyl group `W` with its Cartan realization `𝔥` over `K` (equivalently, for finite
-`W`, the geometric representation tensored up to `K`): the category of graded Soergel bimodules
-over `S = Sym(𝔥)`, the Bott–Samelson bimodules `S ⊗_{S^{s_1}} ⋯ ⊗_{S^{s_r}} S`, the
-indecomposable bimodules `B_x` (one per `x ∈ W`, up to shift), the character map to the Hecke
-algebra, Soergel's Hom formula, and **Soergel's conjecture** `ch B_x = C'_x` (Elias–Williamson).
-Elias–Williamson work over `ℝ`; this roadmap needs the statement over every field of
-characteristic zero, in particular over `ℚ`, which the supplier is asked to provide (by descent of
-idempotents along `ℚ ⊆ ℝ` and base change, the Weyl group realization being defined over `ℚ`).
-This roadmap also uses the quotient `B_x ⊗_S K` and the passage from `S` to `C` of Soergel §1.1.
-Section numbers are not yet fixed.
+For a finite Weyl group `W`, applied to the realization of §4.3 (`X = 𝔥`, roots the coroots
+`α^∨`, coroots the roots `α`; the Cartan realization of the dual root system, defined over `ℚ` and
+base changed to `K`):
+
+- §1.2: Bott–Samelson bimodules `B_s = R ⊗_{R^s} R(1)` and their tensor products, and the category
+  of Soergel bimodules;
+- §1.3: the support filtration and the character `ch : [SBim] → H`;
+- §1.4: Soergel's Hom formula, the classification of indecomposables `B_w` and the
+  categorification `H ≅ [SBim]`, under the hypotheses of reflection faithfulness over an infinite
+  field of characteristic `≠ 2`;
+- §4.2: Soergel's conjecture for Elias–Williamson's real realization;
+- §4.5: Soergel's conjecture over every field `K ⊇ ℚ` for the realization from a finite-type
+  Cartan matrix over `ℚ`, which §4.5 shows is reflection faithful over every field of
+  characteristic `0`, so that §1.4 applies over `K`.
+
+§4.5 is stated for "its Cartan matrix", i.e. the realization with roots `α_s` in `X`; this roadmap
+uses it for the transposed matrix, which is again of finite type with the same Coxeter system.
+SoergelBimodules does not consume this roadmap.
 
 ## References
 
