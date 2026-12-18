@@ -1945,7 +1945,7 @@ of §7.3: every link cobordism between realized plane diagrams is equivalent to 
 movie of §7.4, and two movies have equivalent realizations, by boundary-fixed ambient isotopies
 preserving the collar germs, if and only if they are related by a finite sequence of the movie
 relations: the fifteen Carter–Saito movie moves in Jacobsson's numbering with all their oriented,
-mirrored, time-reversed and strand-position variants, each a local schema in a changing disc over
+mirrored, crossing, time-reversed and strand-position variants, each a local schema in a changing disc over
 every admissible exterior with that disc empty of further components; interchanges of distant
 local events; and the planar-isotopy relations (Jacobsson, *An invariant of link cobordisms from
 Khovanov homology*, §4.2, the theorem of Carter–Saito as reformulated there). The theorem, the
@@ -1969,7 +1969,8 @@ concatenation and disjoint union. Using the presentation and completeness of §7
 `χ(Σ)` on the marked surface category, independently of the Khovanov maps. Construct the finite
 relative cell model given by the 0-, 1- and 2-handles of a movie, starting from one 0-cell and one
 1-cell for each incoming circle, and prove that each local movie handle attaches the cell of its
-index with the actual attaching map, using the movie normal forms and GeometricTopology's Layer 1
+index with the actual attaching map, using the movie normal forms of KnottedSurfaceMovies §4.2 and
+GeometricTopology's Layer 1
 gluing. Prove its comparison with the surface and the incoming boundary, and identify the count
 with the alternating sum of the rational singular homology ranks of the compact surface; each
 boundary link has Euler characteristic `0`. Use Tau Ceti's cellular comparison
@@ -1978,8 +1979,8 @@ boundary link has Euler characteristic `0`. Use Tau Ceti's cellular comparison
 and 7.1, constructing the movie-handle comparison here and obtaining `χ(Σ)` and its handle-count
 formula.
 
-*Needs:* §§7.4–7.5; AlgebraicTopology §§4.3, 7.1; GeometricTopology Layer 1; Tau Ceti
-`TauCeti.cellularSingularHomologyIso`, `TauCeti.eulerChar_eq_finsum_finrank_singularHomology`.
+*Needs:* §§7.4–7.5; KnottedSurfaceMovies §4.2; AlgebraicTopology §§4.3, 7.1; GeometricTopology Layer 1;
+Tau Ceti `TauCeti.cellularSingularHomologyIso`, `TauCeti.eulerChar_eq_finsum_finrank_singularHomology`.
 
 **Checks.**
 - Birth then death: `1 − 0 + 1 = 2`, the sphere. One saddle from an unknot to a two-component
@@ -2011,7 +2012,7 @@ restriction, keeping the stronger independence for a fixed correspondence as its
 cobordism `Σ` the induced map has bidegree `(0, χ(Σ))`.
 
 For each of the fifteen movie-relation schemata and every required oriented, mirrored,
-time-reversed and strand-placement variant, construct its two finite local formal chain maps
+crossing, time-reversed and strand-placement variant, construct its two finite local formal chain maps
 `F_L`, `F_R`, an integral finite formal-matrix homotopy `H` and one sign `ε ∈ {−1, 1}` with
 `F_L − εF_R = dH + Hd`. Both maps have the same quantum degree `δ`, and `H` has cochain degree `−1`
 and quantum degree `δ`; equivalently these are quantum-degree-zero maps and homotopies into the
@@ -2075,7 +2076,7 @@ deformation.
 
 ### Dependencies
 
-Layers 2–5 and 8. KnottedSurfaceMovies §4.5; GeometricTopology Layer 1; DifferentialGeometry Layer
+Layers 2–5 and 8. KnottedSurfaceMovies §§4.2 and 4.5; GeometricTopology Layer 1; DifferentialGeometry Layer
 2, §§3.2, 3.3, 3.5 and Layer 5; AlgebraicTopology §§4.3 and 7.1. Tau Ceti: smooth embeddings and
 links, diffeotopies, knot cobordisms, the cellular comparison and the Euler characteristic of finite
 CW complexes. Mathlib: the stereographic projection, homotopy categories, induced and quotient
@@ -2362,7 +2363,8 @@ Jacobsson's numbering and the dictionary with Bar-Natan's MM1–MM15), §4.2 (pr
 completeness of diagram movies in `(F × I) × [0, 1]` rel boundary) and §4.5 (links in `ℝ³`: the
 identification of its oriented cobordisms over a disc with the link cobordisms of §7.3, the
 comparison of its diagram movies with the movies of §7.4, and the reduction of the planar-isotopy
-relations on a disc, its Check). Consumed in §7.5, and through it in §§7.6–7.8.
+relations on a disc, its Check). Consumed in §7.5, and through it in §§7.6–7.8; §7.6 also takes
+the movie normal forms from §4.2.
 
 ### From TauCetiRoadmap.AlgebraicTopology
 
