@@ -36,7 +36,8 @@ tree pairs and generation. Layer 3 is presentations and the normal form. Layer 4
 
 ## Conventions
 
-- **Dyadic.** A real number is *dyadic* when it is `a / 2 ^ n` with `a : ℤ`, `n : ℕ`.
+- **Dyadic.** A real number is *dyadic* (`IsDyadic`) when it is `a / 2 ^ n` with `a : ℤ`,
+  `n : ℕ`.
 - **Ambient group.** `F` is the subgroup `ThompsonF` of Mathlib's group `ℝ ≃o ℝ` of order
   automorphisms of the real line: the `f` that are the identity outside `[0, 1]` and for which
   there are dyadic numbers `0 = p₀ < p₁ < ⋯ < pₙ = 1` such that `f` is affine with slope a power
@@ -46,7 +47,10 @@ tree pairs and generation. Layer 3 is presentations and the normal form. Layer 4
   the relations in the form of cannonFloydParry96.
 - **Generators.** `x₀` is `t ↦ t / 2` on `[0, 1/2]`, `t ↦ t − 1/4` on `[1/2, 3/4]` and
   `t ↦ 2 t − 1` on `[3/4, 1]`. For `n ≥ 1`, `xₙ` is the identity on `[0, 1 − 2⁻ⁿ]` and the copy
-  of `x₀` rescaled to `[1 − 2⁻ⁿ, 1]`. In code, `ThompsonF.x : ℕ → ThompsonF`.
+  of `x₀` rescaled to `[1 − 2⁻ⁿ, 1]`. The family is written `x n` below, under the proposed name
+  `ThompsonF.x : ℕ → ThompsonF`. `Suggested.lean` does not construct it: `x0Fun` and `x1Fun` are
+  the values of `x₀` and `x₁` on `[0, 1]`, and its statements quantify over elements of
+  `ThompsonF` with these values.
 - **Trees.** A binary tree is a term of Mathlib's `BinaryTree Unit`; its leaves are the
   occurrences of `nil`, ordered from left to right.
 - **Support.** The support of `f` is the set of `t` with `f t ≠ t`.
@@ -66,8 +70,8 @@ closed under products and inverses (clayMargalit17, Office Hour 16, Exercise 1).
   `unitInterval ≃ₜ unitInterval`, whose range consists of the piecewise linear homeomorphisms
   fixing `0`, with finitely many breakpoints, all dyadic, and slopes powers of `2`.
 
-*Needs:* Mathlib `OrderIso`, the group structure on `α ≃o α` (`Mathlib/Order/RelIso/Group.lean`),
-`unitInterval`, the group structure on `X ≃ₜ X`.
+*Needs:* Mathlib `OrderIso`, the group structure on `α ≃o α`
+(`Mathlib/Algebra/Order/Group/End.lean`), `unitInterval`, the group structure on `X ≃ₜ X`.
 
 **Checks.**
 
@@ -79,7 +83,7 @@ closed under products and inverses (clayMargalit17, Office Hour 16, Exercise 1).
 
 ### 1.2 The generators and their relations
 
-Define `ThompsonF.x n` as in the conventions. Prove:
+Define `x n` as in the conventions. Prove (`exists_inv_mul_mul_eq` states the first two):
 - `x (n + 1) = (x 0)⁻¹ ^ n * x 1 * x 0 ^ n`;
 - `(x k)⁻¹ * x n * x k = x (n + 1)` for `k < n` (clayMargalit17, Office Hour 16, Exercises 3
   and 17);
@@ -105,9 +109,9 @@ Mathlib `OrderIso`, `unitInterval`.
 
 ### 2.1 Dyadic subdivisions
 
-Define, for `T : BinaryTree Unit`, the list `T.dyadicIntervals` of the intervals of its leaves:
-the root has the interval `[0, 1]` and the children of a node have the two halves of its
-interval. Prove that it is a subdivision of `[0, 1]` into `T.numLeaves` intervals
+Define, for `T : BinaryTree Unit`, the list of the intervals of its leaves, under the proposed
+name `T.dyadicIntervals`: the root has the interval `[0, 1]` and the children of a node have the
+two halves of its interval. Prove that it is a subdivision of `[0, 1]` into `T.numLeaves` intervals
 `[a / 2 ^ n, (a + 1) / 2 ^ n]`, listed from left to right; that every subdivision of `[0, 1]`
 into intervals of this form comes from a unique tree; and that every finite set of dyadic
 numbers in `[0, 1]` is contained in the set of endpoints of such a subdivision.
@@ -123,8 +127,9 @@ numbers in `[0, 1]` is contained in the set of endpoints of such a subdivision.
 
 ### 2.2 Tree pairs
 
-For trees `S`, `T` with the same number of leaves define `ThompsonF.ofTreePair S T`, the element
-that maps the `i`-th interval of `S` affinely onto the `i`-th interval of `T`. An *expansion* of
+For trees `S`, `T` with the same number of leaves define the element `ofTreePair S T`, under
+the proposed name `ThompsonF.ofTreePair`: it maps the `i`-th interval of `S` affinely onto the
+`i`-th interval of `T`. An *expansion* of
 `(S, T)` replaces the `i`-th leaf of both trees by `nil △ nil`; a pair is *reduced* when it is
 not an expansion of another pair. Prove (clayMargalit17, §16.2, Exercises 7–11):
 - an expansion defines the same element, and `ofTreePair T S = (ofTreePair S T)⁻¹`;
@@ -150,8 +155,8 @@ Prove:
   `bᵢ : ℕ` is the *exponent* of the `i`-th leaf of `T`: the length of the longest path of left
   edges that goes up from that leaf without touching the right side of the tree, the path from
   the root through right children (`0` for the last leaf);
-- `Subgroup.closure {x 0, x 1} = ⊤`, so `F` is finitely generated (clayMargalit17,
-  Theorem 16.1; cannonFloydParry96, Theorem 2.5 and Corollary 2.6).
+- `Subgroup.closure {x 0, x 1} = ⊤` (`exists_closure_eq_top`), so `F` is finitely generated
+  (clayMargalit17, Theorem 16.1; cannonFloydParry96, Theorem 2.5 and Corollary 2.6).
 
 *Needs:* §§1.2, 2.2.
 
@@ -176,9 +181,10 @@ Theorem 3.4):
 - every element of `F` is `x 0 ^ b₀ * ⋯ * x n ^ bₙ * (x n)⁻¹ ^ aₙ * ⋯ * (x 0)⁻¹ ^ a₀` with
   `aᵢ bᵢ : ℕ`; every element other than `1` has exactly one such expression in which exactly
   one of `aₙ`, `bₙ` is nonzero and, whenever `aᵢ` and `bᵢ` are both nonzero, `aᵢ₊₁` or `bᵢ₊₁`
-  is nonzero;
+  is nonzero (`existsUnique_normalForm`);
 - the homomorphism from the group presented by generators `yₙ`, `n : ℕ`, and relators
-  `yₖ⁻¹ yₙ yₖ yₙ₊₁⁻¹`, `k < n`, to `F` with `yₙ ↦ x n` is an isomorphism.
+  `yₖ⁻¹ yₙ yₖ yₙ₊₁⁻¹`, `k < n`, to `F` with `yₙ ↦ x n` is an isomorphism
+  (`exists_presentedGroup_nat_mulEquiv`).
 
 *Proof sketch.* The relations bring every word in the `yₙ` to the form above; if both `yᵢ` and
 `yᵢ⁻¹` occur and neither `yᵢ₊₁` nor `yᵢ₊₁⁻¹` does, the relations lower the indices above `i`
@@ -197,8 +203,9 @@ reduced tree pair of its image, by §2.3.
 ### 3.2 The finite presentation
 
 Prove: `F` is isomorphic to the group presented by two generators `u`, `v` and the relators
-`⁅u v⁻¹, u⁻¹ v u⁆` and `⁅u v⁻¹, u⁻² v u²⁆`, with `u ↦ x 0`, `v ↦ x 1`; hence
-`Group.IsFinitelyPresented ThompsonF` (cannonFloydParry96, Theorem 3.4).
+`⁅u v⁻¹, u⁻¹ v u⁆` and `⁅u v⁻¹, u⁻² v u²⁆`, with `u ↦ x 0`, `v ↦ x 1`
+(`exists_presentedGroup_mulEquiv`); hence `Group.IsFinitelyPresented ThompsonF`
+(`isFinitelyPresented`; cannonFloydParry96, Theorem 3.4).
 
 *Proof sketch.* In the presented group put `y₀ = u`, `yₙ₊₁ = u⁻ⁿ v uⁿ`. The two relators say
 `y₁⁻¹ y₂ y₁ = y₃` and `y₁⁻¹ y₃ y₁ = y₄`, and the relations of §3.1 follow by induction.
@@ -219,12 +226,13 @@ Layers 1–2; Mathlib `PresentedGroup`, `Group.IsFinitelyPresented`.
 
 ### 4.1 Slopes at the endpoints and the abelianization
 
-Define `ψ₀ ψ₁ : ThompsonF →* Multiplicative ℤ`, the base-two logarithms of the slopes at `0`
-and at `1`. Prove:
+Define two homomorphisms `ThompsonF →* Multiplicative ℤ`, written `ψ₀` and `ψ₁` in this text:
+the base-two logarithms of the slopes at `0` and at `1`. Prove:
 - `ψ₀ (x 0) = −1`, `ψ₁ (x 0) = 1`, `ψ₀ (x n) = 0` and `ψ₁ (x n) = 1` for `n ≥ 1`;
 - the product `ψ₀ × ψ₁` is surjective and its kernel is the commutator subgroup, which consists
   of the elements that are the identity near `0` and near `1`; so the abelianization of `F` is
-  `ℤ × ℤ` (clayMargalit17, §16.4, Exercises 26, 31–35; cannonFloydParry96, Theorem 4.1).
+  `ℤ × ℤ` (`nonempty_abelianization_mulEquiv`; clayMargalit17, §16.4, Exercises 26, 31–35;
+  cannonFloydParry96, Theorem 4.1).
 
 *Needs:* §§1.2, 3.2; Mathlib `Group.Abelianization`, `commutator`.
 
@@ -235,8 +243,9 @@ and at `1`. Prove:
 
 ### 4.2 The shift
 
-Define `ThompsonF.shift : ThompsonF →* ThompsonF`: `shift f` is the identity on `[0, 1/2]` and
-the copy of `f` rescaled to `[1/2, 1]`. Prove that it is injective and not surjective, that
+Define the homomorphism `shift : ThompsonF →* ThompsonF`, under the proposed name
+`ThompsonF.shift`: `shift f` is the identity on `[0, 1/2]` and the copy of `f` rescaled to
+`[1/2, 1]`. Prove that it is injective and not surjective, that
 `shift (x n) = x (n + 1)`, and that `(x 0)⁻¹ * shift f * x 0 = shift (shift f)`
 (clayMargalit17, §16.4, Exercise 36). Prove that `F × F` embeds in `F`, by rescaling to
 `[0, 1/2]` and `[1/2, 1]`.
@@ -252,9 +261,9 @@ the copy of `f` rescaled to `[1/2, 1]`. Prove that it is injective and not surje
 ### 4.3 Torsion, abelian subgroups and wreath products
 
 Prove (clayMargalit17, §16.1, Exercises 5 and 6):
-- `F` is torsion-free: if `f t ≠ t` then the points `f ^ n t` are distinct;
-- for every `n` there is an injective homomorphism `Multiplicative (Fin n → ℤ) →* ThompsonF`,
-  and there is one from `Multiplicative (ℕ →₀ ℤ)`;
+- `F` is torsion-free (`isTorsionFree`): if `f t ≠ t` then the points `f ^ n t` are distinct;
+- for every `n` there is an injective homomorphism `Multiplicative (Fin n → ℤ) →* ThompsonF`
+  (`exists_injective_hom_pi_int`), and there is one from `Multiplicative (ℕ →₀ ℤ)`;
 - for `b ≠ 1` in `F` with support in `[1/4, 1/2]`, the elements `x 0 ^ n * b * x 0 ^ (-n)`,
   `n : ℤ`, have disjoint supports, and `x 0` and `b` generate a copy of the restricted wreath
   product of `ℤ` by `ℤ`;
@@ -271,11 +280,14 @@ Prove (clayMargalit17, §16.1, Exercises 5 and 6):
 ### 4.4 Normal subgroups and free subgroups
 
 Prove:
-- every nontrivial normal subgroup of `F` contains the commutator subgroup; so every proper
-  quotient of `F` is abelian (cannonFloydParry96, Theorem 4.3);
-- the commutator subgroup of `F` is simple (cannonFloydParry96, Theorem 4.5);
-- no homomorphism `FreeGroup (Fin 2) →* ThompsonF` is injective (brinSquier85, Theorem 3.1;
-  cannonFloydParry96, Corollary 4.9).
+- every nontrivial normal subgroup of `F` contains the commutator subgroup
+  (`commutator_le_of_normal`); so every proper quotient of `F` is abelian (cannonFloydParry96,
+  Theorem 4.3);
+- the commutator subgroup of `F` is simple (`isSimpleGroup_commutator`; cannonFloydParry96,
+  Theorem 4.5);
+- no homomorphism `FreeGroup (Fin 2) →* ThompsonF` is injective
+  (`not_injective_freeGroup_hom`; brinSquier85, Theorem 3.1; cannonFloydParry96,
+  Corollary 4.9).
 
 *Proof sketch of the last.* Let `G` be generated by `f`, `g`, and let `U` be the union of
 their supports, a finite union of open intervals. Near an endpoint of a component of `U`
@@ -341,7 +353,7 @@ HyperbolicGroups §6.2.
 
 ### From Mathlib
 
-- `OrderIso` and the group structure on `α ≃o α` (`Mathlib/Order/RelIso/Group.lean`);
+- `OrderIso` and the group structure on `α ≃o α` (`Mathlib/Algebra/Order/Group/End.lean`);
   `unitInterval`; the group structure on `X ≃ₜ X` (`Mathlib/Topology/Homeomorph/Defs.lean`).
 - `BinaryTree`, `BinaryTree.numLeaves`, the notation `△` (`Mathlib/Data/Tree/Basic.lean`).
 - `PresentedGroup`, `Group.IsFinitelyPresented`, `Group.Abelianization`, `commutator`,
@@ -364,5 +376,3 @@ HyperbolicGroups §6.2.
   Richard Thompson's groups*, Enseign. Math. 42 (1996), 215–256.
 - **brinSquier85.** M. G. Brin and C. C. Squier, *Groups of piecewise linear homeomorphisms of
   the real line*, Invent. Math. 79 (1985), 485–498.
-- **belk04.** J. Belk, *Thompson's group F*, PhD thesis, Cornell University (2004).
-- **burillo.** J. Burillo, *Introduction to Thompson's group F*, lecture notes.
