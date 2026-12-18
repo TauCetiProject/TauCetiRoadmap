@@ -1216,13 +1216,14 @@ a consequence of Myers' stronger notion of an *excellent* knot (exterior irreduc
 
 Route (the construction of the proof of Theorem B.1, with `M_i = DC_i`):
 
-1. Choose a good knot `K ⊂ S¹ × S²` homotopic to `S¹ × pt`, with exterior `C` and `S = N(K)`, and
-   a good knot `J ⊂ int C` representing a generator of `H₁(C; ℤ) ≅ ℤ`, obtained from an embedded
-   loop by general position and then a homotopy, with exterior `P = C ∖ N(J)`. Both come from
-   Myers' theorem that every compact 1-manifold in a compact orientable 3-manifold with no
+1. Choose a good knot `K ⊂ S¹ × S²` homotopic to `S¹ × pt`, with exterior `C` and `S = N(K)`, and a
+   good knot `J ⊂ int C` representing a generator of `H₁(C; ℤ) ≅ ℤ`, obtained from an embedded loop
+   by general position and then a homotopy, with exterior `P = C ∖ N(J)`. Both come from Myers'
+   theorem that every nonempty compact 1-manifold in a compact orientable 3-manifold with no
    2-sphere boundary components is homotopic to an excellent one (from
-   CharacteristicSubmanifoldsOfThreeManifolds). Then `C` is Haken (GeometricTopology §8.3), so
-   `π₁(C)` is residually finite by Hempel's theorem for Haken manifolds (from
+   CharacteristicSubmanifoldsOfThreeManifolds), applied to the knots `S¹ × pt ⊂ S¹ × S²` and the
+   embedded loop in `C`, each a single circle and so nonempty. Then `C` is Haken (GeometricTopology
+   §8.3), so `π₁(C)` is residually finite by Hempel's theorem for Haken manifolds (from
    GeometrizationAndItsConsequences), and the meridian `μ` of `S` is nontrivial in `π₁(C)` since
    `∂C` is incompressible.
 2. **Homology of `P`.** `P` is a homology `T² × [0, 1]`: `H_*(P; ℤ) ≅ H_*(T²; ℤ)`, and both
@@ -1449,10 +1450,10 @@ by bordism spectra.
 
 ### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds
 
-- Myers' theorem: every compact 1-manifold in a compact orientable 3-manifold with no 2-sphere
-  boundary components is homotopic to an excellent one, whose exterior is irreducible,
+- Myers' theorem: every nonempty compact 1-manifold in a compact orientable 3-manifold with no
+  2-sphere boundary components is homotopic to an excellent one, whose exterior is irreducible,
   ∂-irreducible, anannular and atoroidal; §11.4 uses only that the exterior is irreducible with
-  incompressible boundary.
+  incompressible boundary, for the two knots `K` and `J`, each a single circle.
 - The gluing lemma (Calegari–Freedman–Walker, Remark 3.21): gluing irreducible 3-manifolds along
   incompressible boundary tori gives an irreducible 3-manifold in which the tori remain
   incompressible (§11.4).
