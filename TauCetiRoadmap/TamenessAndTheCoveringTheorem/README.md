@@ -426,14 +426,16 @@ the area bound `area(S) ≤ 2π|χ(S)|` (as the `Δ`-minimal surfaces of Layer 5
 `C(χ(S), ε, δ)` and `n(χ(S), ε, δ)` such that every component of `S ∩ M_{[ε, ∞)}` has diameter at
 most `C`, and `S` meets at most `n` components of `M_{(0, ε]}`. Prove also the classical form for
 maps, without `π₁`-injectivity (Agol 2004, Lemma 8.1, stated there for simplicial ruled surfaces and
-attributed to Thurston, Bonahon, Canary and Canary–Minsky): given `A` and a Margulis constant `ε`
-there are `D` and `μ` such that if `f : S → M` is a pleated or simplicial hyperbolic surface with
-`−χ(S) ≤ A` and every compressible curve of `S` has image of length greater than `μ`, then
-`f(S) ∩ M_{[ε, ∞)}` has diameter at most `D` in the path metric of `M` in which the thin part has
-length zero. Route: as for Lemma 1.15: a point of the `ε'`-thick part of `S` (for `ε'` fixed by `μ`
-and `ε`) has an embedded disc of radius `ε'` in `S`, whose area bounds the number of such discs
-(§3.1); a point of the `μ`-thin part of `S` (with `μ ≤ ε`) lies on an essential loop of length at
-most `μ`, whose image is not compressible, hence nontrivial, so the point maps into `M_{(0, ε]}`.
+attributed to Thurston, Bonahon, Canary and Canary–Minsky; Bonahon 1986, Proposition 1.5 and Lemma
+1.10, for `π₁`-injective maps realizing a simple closed curve, with Lemma 1.11 for the cusps of `S`;
+Canary 1993, Proposition 2.1): given `A` and a Margulis constant `ε` there are `D` and `μ` such that
+if `f : S → M` is a pleated or simplicial hyperbolic surface with `−χ(S) ≤ A` and every compressible
+curve of `S` has image of length greater than `μ`, then `f(S) ∩ M_{[ε, ∞)}` has diameter at most `D`
+in the path metric of `M` in which the thin part has length zero. Route: as for Lemma 1.15: a point
+of the `ε'`-thick part of `S` (for `ε'` fixed by `μ` and `ε`) has an embedded disc of radius `ε'` in
+`S`, whose area bounds the number of such discs (§3.1); a point of the `μ`-thin part of `S` (with
+`μ ≤ ε`) lies on an essential loop of length at most `μ`, whose image is not compressible, hence
+nontrivial, so the point maps into `M_{(0, ε]}`.
 
 **Checks.**
 - For `M` closed every point is thick for small `ε`, and the lemma bounds `diam f(S)`.
@@ -468,20 +470,6 @@ laminations are not used. Prove:
   antipodal directions of `g(α)*`, so the total angle is at least `2π`. Every essential simple
   closed curve is an edge loop of some one-vertex triangulation (add disjoint non-homotopic edges at
   a vertex on it); when `g` is `π₁`-injective every such triangulation is useful;
-- *useful exiting surfaces* (Canary, *A covering theorem for hyperbolic 3-manifolds and its
-  applications*, 1996, Proposition 4.1, stated there as part of the main theorem of Canary 1993): a
-  simply degenerate end `E` of a topologically tame `N` has a sequence of simplicial hyperbolic
-  surfaces exiting `E`, homotopic in a product neighbourhood to its level surface, each realizing a
-  curve with one vertex for a useful triangulation. Canary calls these surfaces *useful* (one
-  vertex, and one edge, the *distinguished edge*, mapped to a closed geodesic); his construction
-  `F(h, T)` of 1996, §5, needs every edge loop at the vertex to have nontrivial image, which is
-  usefulness in the sense of the Conventions. The proof is that of Canary 1993, and is a target
-  here. For `π₁`-injective maps it is the realization above, every triangulation being useful.
-  Without injectivity a route: the kernel `Q` of `g_*` is normal, does not contain the realized
-  curve `α`, and `π₁(N)` is torsion-free, so for a Dehn twist about a simple closed curve `β`
-  disjoint from `α` with `g(β)` nontrivial, an edge loop crossing `β` once lies in `Q` after at most
-  one power of the twist; the choice of twisting curves making all edges nontrivial at once is the
-  remaining step;
 - *pleated surfaces*: every `π₁`-injective map of a closed surface into `N` whose image contains no
   parabolic element is homotopic to a pleated surface realizing any maximal finite-leaved geodesic
   lamination whose closed leaves are mapped to loxodromics (Thurston's notes, chapter 8; spin the
@@ -514,29 +502,30 @@ Prove:
   quadrilateral it bounds. Route: Hatcher's contractibility argument for the arc complex, or the
   connectivity of the flip graph through a common refinement;
 - *interpolation without `π₁`-injectivity* (Canary 1993 and Canary–Minsky, as used in
-  Calegari–Gabai §6; the statement of Canary's IHP notes, §4.7; the construction is Canary 1996, §5,
-  Lemmas 5.1–5.5, and the proof of the Filling Theorem in §6, with Canary's *workable* pairs): let
-  `U ⊆ N` be a closed submanifold, `g, g' : S → U` simplicial hyperbolic surfaces realizing curves
-  `α, α'` with one vertex for useful triangulations, homotopic within `U`, and suppose that every
-  compressible curve of `g` is nontrivial in `π₁(U)` (a property of the homotopy class of `g` in
-  `U`). Then either (1) there is a continuous family `h_t : S → U`, `t ∈ [0, 1]`, of simplicial
-  hyperbolic surfaces with at most two vertices with `h_0 = g` and `h_1 = g'`, or (2) there are
-  continuous families `h_t, j_t : S → U` of such surfaces with `h_0 = g`, `j_0 = g'`, and `h_1(S)`,
-  `j_1(S)` both meeting the frontier of `U`. Every surface in the families is homotopic within `U`
-  to `g`. If `U = N` and `g` is `π₁`-injective, (1) holds. Route: follow a sequence of elementary
-  moves from the triangulation of `g` to that of `g'` (Hatcher). Each move between useful
-  triangulations is realized by a family with at most two vertices, dragging a vertex along a
-  geodesic arc (Canary 1996, Lemmas 5.2 and 5.3; every vertex stays *NLSC*, not contained with its
-  edges in an open half-space, which gives total angle at least `2π`, Lemma 4.2). Run these families
-  forwards from `g` and stop at the first contact with the frontier of `U`. If a triangulation on
-  the way is not useful, its new edge `e` is compressible, and the two-vertex family approaching it
-  degenerates, the length of the image of `e` tending to `0` (Canary 1996, Lemma 5.5; Lemma 5.4 for
-  an accidental parabolic); up to the stopping time `e` is nontrivial in `π₁(U)`, so by the coning
-  bound the image of `e` comes within a quarter of its length of the frontier, and the family meets
-  the frontier before it degenerates. If the forward run reaches `g'`, (1) holds. Otherwise run the
-  families backwards from `g'` along the same sequence of moves, as `j_t`, again stopping at the
-  first contact with the frontier; if this run reaches `g`, (1) holds after reversing it, and
-  otherwise (2) holds;
+  Calegari–Gabai §6; the statement of Canary's IHP notes, §4.7; the construction is Canary, *A
+  covering theorem for hyperbolic 3-manifolds and its applications*, 1996, §5, Lemmas 5.1–5.5, and
+  the proof of the Filling Theorem in §6, with Canary's *workable* pairs): let `U ⊆ N` be a closed
+  submanifold, `g, g' : S → U` simplicial hyperbolic surfaces realizing curves `α, α'` with one
+  vertex for useful triangulations, homotopic within `U`, and suppose that every compressible curve
+  of `g` is nontrivial in `π₁(U)` (a property of the homotopy class of `g` in `U`). Then either (1)
+  there is a continuous family `h_t : S → U`, `t ∈ [0, 1]`, of simplicial hyperbolic surfaces with
+  at most two vertices with `h_0 = g` and `h_1 = g'`, or (2) there are continuous families
+  `h_t, j_t : S → U` of such surfaces with `h_0 = g`, `j_0 = g'`, and `h_1(S)`, `j_1(S)` both
+  meeting the frontier of `U`. Every surface in the families is homotopic within `U` to `g`. If
+  `U = N` and `g` is `π₁`-injective, (1) holds. Route: follow a sequence of elementary moves from
+  the triangulation of `g` to that of `g'` (Hatcher). Each move between useful triangulations is
+  realized by a family with at most two vertices, dragging a vertex along a geodesic arc (Canary
+  1996, Lemmas 5.2 and 5.3; every vertex stays *NLSC*, not contained with its edges in an open
+  half-space, which gives total angle at least `2π`, Lemma 4.2). Run these families forwards from
+  `g` and stop at the first contact with the frontier of `U`. If a triangulation on the way is not
+  useful, its new edge `e` is compressible, and the two-vertex family approaching it degenerates,
+  the length of the image of `e` tending to `0` (Canary 1996, Lemma 5.5; Lemma 5.4 for an accidental
+  parabolic); up to the stopping time `e` is nontrivial in `π₁(U)`, so by the coning bound the image
+  of `e` comes within a quarter of its length of the frontier, and the family meets the frontier
+  before it degenerates. If the forward run reaches `g'`, (1) holds. Otherwise run the families
+  backwards from `g'` along the same sequence of moves, as `j_t`, again stopping at the first
+  contact with the frontier; if this run reaches `g`, (1) holds after reversing it, and otherwise
+  (2) holds;
 - *bounded diameter modulo the collar*: let `D`, `μ` be the constants of §3.2 for `A = −χ(S)` and
   `ε`, and for `U ⊆ N` and `r > 0` let `U_r = {x ∈ U : d(x, N ∖ U) ≤ r}`. If `f : S → U` is a
   simplicial hyperbolic surface every compressible curve of which is nontrivial in `π₁(U)`, then
@@ -582,24 +571,26 @@ For `N = N_Γ` with `Γ` finitely generated, prove:
     contains an essential circle, so the curve is homotopic in `Z` into `∂_Z C`;
   - rank-two cusps: a rank-two cusp in `Z` gives a `π₁`-injective map of a torus into the surface
     `∂_Z C`, which is therefore a torus, and two rank-two cusps carried by one torus would be
-    conjugate; so there are at most as many as torus components of `∂C`;  - rank-one cusps: there
-    are at most `3|χ(N)|` of them, `χ(N) = χ(C)` being determined by `Γ`, when `Γ` is not cyclic.
-    Route: for any `k` of them, remove their open cusp neighbourhoods from `N`; the result `N_k` is
-    irreducible, homotopy equivalent to `N`, with `k` open annuli in its boundary, each
-    `π₁`-injective. McCullough's relative core (§1.4, which allows finitely many components) gives
-    an irreducible compact core `C_k` meeting each annulus in a compact core `A_1, …, A_k`. No
-    component of `∂C_k` is a sphere, `π₁(N)` being nontrivial. No `A_j` lies on a torus `T ⊆ ∂C_k`:
-    if `T` were compressible, the irreducible `C_k` would be a solid torus and `Γ` cyclic; if `T`
-    were incompressible, its `ℤ²` would be parabolic and contain the maximal rank-one parabolic
-    subgroup of `A_j`, which is impossible. So the cores of the `A_j` are disjoint essential simple
-    closed curves on the components of genus at least two of `∂C_k`, pairwise non-isotopic, since
-    isotopic cores would make the two maximal parabolic subgroups conjugate. Hence `k` is at most
-    the sum of `3g − 3` over these components, which is at most `(3/2)|χ(∂C_k)|`, and
-    `|χ(∂C_k)| = 2|χ(C_k)| = 2|χ(N)|`;
+    conjugate; so there are at most as many as torus components of `∂C`;
+  - rank-one cusps: there are at most `3|χ(N)|` of them, `χ(N) = χ(C)` being determined by `Γ`, when
+    `Γ` is not cyclic. Route: for any `k` of them, remove their open cusp neighbourhoods from `N`;
+    the result `N_k` is irreducible, homotopy equivalent to `N`, with `k` open annuli in its
+    boundary, each `π₁`-injective. McCullough's relative core (§1.4, which allows finitely many
+    components) gives an irreducible compact core `C_k` meeting each annulus in a compact core
+    `A_1, …, A_k`. No component of `∂C_k` is a sphere, `π₁(N)` being nontrivial. No `A_j` lies on a
+    torus `T ⊆ ∂C_k`: if `T` were compressible, the irreducible `C_k` would be a solid torus and `Γ`
+    cyclic; if `T` were incompressible, its `ℤ²` would be parabolic and contain the maximal rank-one
+    parabolic subgroup of `A_j`, which is impossible. So the cores of the `A_j` are disjoint
+    essential simple closed curves on the components of genus at least two of `∂C_k`, pairwise
+    non-isotopic, since isotopic cores would make the two maximal parabolic subgroups conjugate.
+    Hence `k` is at most the sum of `3g − 3` over these components, which is at most
+    `(3/2)|χ(∂C_k)|`, and `|χ(∂C_k)| = 2|χ(C_k)| = 2|χ(N)|`;
 - every subgroup of `Γ` isomorphic to `ℤ²` is parabolic, contained in a rank-two maximal parabolic
   subgroup (GeometricallyFiniteKleinianGroups §2.3);
-- *Bonahon's correspondence* (Calegari–Gabai, §7, citing Bonahon): for a relative core `C` of
-  `(N₀, P)` (§1.4), the ends of `N₀` correspond bijectively to the components of `∂C ∖ P`.
+- *Bonahon's correspondence* (Calegari–Gabai, §7, citing Bonahon; Bonahon 1986, Propositions
+  1.2–1.3, stated there when `π₁` is freely indecomposable relative to the cusps, the correspondence
+  by an exercise in mod-2 homology): for a relative core `C` of `(N₀, P)` (§1.4), the ends of `N₀`
+  correspond bijectively to the components of `∂C ∖ P`.
 
 **Checks.**
 - For `Γ` a Fuchsian group of the first kind uniformizing a punctured torus, `N₀` has two ends and
@@ -669,6 +660,47 @@ With the definitions of the Conventions, prove:
   disjoint from `core(Γ)` would contain the points of the `κ_i*` in `N₀` (a closed geodesic is not
   contained in a cusp), while closed geodesics lie in the convex core
   (GeometricallyFiniteKleinianGroups §3.2).
+- *useful exiting surfaces* (Canary 1996, Proposition 4.1, quoting the main theorem of Canary, *Ends
+  of hyperbolic 3-manifolds*, 1993): a simply degenerate end `E` of a topologically tame `N`, with
+  neighbourhood `U ≅ S × [0, ∞)`, has a sequence of simplicial hyperbolic surfaces exiting `E`,
+  properly homotopic in `U^P` to `S × {0}`, each realizing a curve with one vertex for a useful
+  triangulation (§3.3). Canary calls these surfaces *useful*: one vertex, and one edge, the
+  *distinguished edge*, mapped to a closed geodesic; his construction `F(h, T)` of 1996, §5, needs
+  every edge loop at the vertex to have nontrivial image, which is usefulness in the sense of the
+  Conventions. Route, Canary 1993, §6 (proof of the main theorem), by branching to
+  incompressibility:
+  - *the branched cover* (Canary 1993, Proposition 5.1): there are a complete Riemannian 3-manifold
+    `N̂` of pinched negative curvature with hyperbolic cusps, whose compact core has incompressible
+    boundary, and an isometry `j` from a neighbourhood of an end `Ê` of `N̂` onto a neighbourhood of
+    `E`, used on the parabolic extensions in Canary's §6. Route, Canary's: pass to the cover of `N`
+    associated to the compression body `C` of `E`, in which `E` lifts, topologically tame by Canary
+    1993, Proposition 3.2 (which uses Thurston's hyperbolization, cited there from Morgan). Take a
+    disk-busting curve `β` on the compressible boundary of `C` homotopic to a closed geodesic
+    (Canary 1993, Corollary 3.5, a countable family of disk-busting curves no two freely homotopic,
+    of which only finitely many are parabolic), and `β'` obtained by appending to `β` a
+    null-homologous but not null-homotopic loop; `γ = {β, β'}` is null-homologous and every simple
+    collection homotopic to it meets every compressing disc. A 2-fold cyclic branched cover branched
+    over such a collection has incompressible boundary (Canary 1993, Lemma 5.2, from the equivariant
+    Dehn lemma of Meeks–Yau, quoted there as Theorem 5.3: an invariant compressing disc projects to
+    a compressing disc meeting `γ` at most once, hence, `γ` being null-homologous, not at all), and
+    a null-homologous collection bounds an embedded surface (Canary 1993, Lemma 3.1), which defines
+    the cover. Branch over the geodesics `γ*`, made simple by a change of metric near them (Canary
+    1993, Lemma 5.5: a metric of pinched negative curvature, hyperbolic off a compact neighbourhood
+    of `γ*`, in which the geodesic representative is simple, with a hyperbolic tubular
+    neighbourhood), and smooth the cone metric along the branch locus (Gromov–Thurston, quoted as
+    Canary 1993, Lemma 5.4);
+  - *exiting surfaces in `N̂`* (Canary 1993, the last paragraph of the proof of Theorem 4.1): given
+    simple closed curves on the level surface whose geodesics exit `Ê`, extend each to a one-vertex
+    triangulation and realize it by a simplicial ruled surface, as in §3.3 with ruled triangles in
+    place of geodesic triangles; every triangulation is useful, the level surface being
+    incompressible in `N̂`. The bounded diameter lemma (§3.2, whose proof uses only curvature at
+    most `−1` and the Margulis lemma) makes these surfaces exit `Ê`. Canary takes the curves from
+    Bonahon's argument in pinched curvature (Canary 1993, Theorem 4.1, with Proposition 4.2, Lemma
+    4.3 and Proposition 4.4); here the simple curves `κ_i` of (a)–(c) take their place, with the
+    geodesics `j⁻¹(κ_i*)`, defined for large `i` since the `κ_i*` exit `E`;
+  - *transport* (Canary 1993, §6): compose with `j`. A simplicial ruled surface in a hyperbolic
+    region is a simplicial hyperbolic surface, and its edge loops are nonconstant geodesic loops, so
+    homotopically nontrivial in `N`: the triangulation is useful for the transported map.
 - *Canary's Filling Theorem* (Canary, *Covering theorems for hyperbolic 3-manifolds*, 1994, stated
   there for topologically tame `N` without cusps and attributed to Canary 1996; Canary's IHP
   notes, §4.7): if `E` is simply degenerate with neighbourhood `U ≅ S × [0, ∞)`, every point of some
@@ -679,13 +711,9 @@ With the definitions of the Conventions, prove:
   all homotopically nontrivial closed curves, not only simple ones. Route (Canary 1996, §6, proof of
   the Filling Theorem; Canary's IHP notes, §4.7). Every compressible curve of a map homotopic in `U`
   to `S × {0}` is nontrivial in `π₁(U) = π₁(S)`, so §3.4 applies in `U`; write `U_r` for the
-  `r`-collar of the frontier `S × {0}` as in §3.4.  - *Exiting realizations*: let `g_n` be useful
-  simplicial hyperbolic surfaces exiting `E`, homotopic in `U` to `S × {0}` (§3.3, Canary 1996,
-  Proposition 4.1); for the surfaces realizing the `κ_n`, which exist when every triangulation is
-  useful, the following argument shows that they exit. By §3.4 (bounded diameter modulo the collar),
-  `g_n(S)` lies within `D` of `κ_n*` in the path metric in which `N_{(0, ε]}` and `U_μ` have length
-  zero. The `κ_n*` exit by (c) and the points within `D` of the compact `U_μ` form a compact set, so
-  for large `n` the surfaces `g_n(S)` miss `U_μ`, and then they exit `E`.
+  `r`-collar of the frontier `S × {0}` as in §3.4.
+  - *Exiting realizations*: let `g_n` be the useful simplicial hyperbolic surfaces exiting `E` of
+    the previous bullet.
   - *Sweep-out*: fix `m` large and let `n > m`. Apply §3.4 to `g_m` and `g_n`, stopping each family
     at its first contact with `U_{μ/2}` instead of the frontier (a degenerating family meets
     `U_{μ/2}` first, by the same coning argument). A stopped surface meets `U_{μ/2}`, so by bounded
@@ -702,14 +730,26 @@ With the definitions of the Conventions, prove:
     degree `±1`. So `x` lies on a surface of the families. As `n → ∞` these `x` fill a neighbourhood
     `U'` of `E`. Canary phrases this step with points *enclosed* by the surfaces in place of the
     degree.
-  - *Long compressible curves*: if a compressible curve of `f_x` has image of length less than `A`,
-    that image lies within `3A/4` of `S × {0}` (§3.4), and by bounded diameter modulo the collar `x`
-    lies within `D` of the compact `3A/4`-neighbourhood of `S × {0}` together with `U_μ`. Let `U^A`
-    be `U'` minus the compact set of such points. An accidental parabolic of length less than `A`
-    far out is homotopic, by the horoball argument of (b), into the halves `∂S × [t, ∞)` of the
-    annuli of `P`, so it is peripheral in `U^P ≃ S^P`, which excludes it; Canary 1996, Lemma 3.3,
-    quotes this clause from Canary 1993, Lemma 7.1. With cusps, the same in `U^P` with `S^P`,
-    distances being measured from the curves as in (a).
+  - *Long compressible curves* (Canary 1993, Lemma 7.1, quoted as Canary 1996, Lemma 3.3): `U^A` can
+    be chosen so that, for every simplicial hyperbolic surface `f : S → (U^A)^P` homotopic in `U^P`
+    to `S × {0}`, every compressible curve and every accidental parabolic of `f` has image of length
+    at least `A`, not contained in a component of the thin part. Route, Canary's, with `N̂` and `j`
+    from the useful exiting surfaces: let `B` be the compact neighbourhood of the branch locus off
+    which the branched cover is a local isometry. A compressible curve `γ` is nontrivial in `N̂`,
+    and its geodesic there meets `B` (otherwise it would project to a closed geodesic homotopic to
+    `γ`, which is trivial in `N`); nor can it be homotoped into a cusp region. So there are a
+    compact `B̂ ⊆ N̂` met by the geodesic of every compressible curve, and the length `λ > 0` of the
+    shortest closed geodesic meeting `B̂`. If `f(γ)` lies at distance at least `2R` from `B̂`, its
+    length is at least `min{2R, e^R λ/2}`: if all of `f(γ)` is farther than `R` from the geodesic,
+    nearest-point projection onto the geodesic shrinks lengths by a factor at least `e^R/2`;
+    otherwise the geodesic, which meets `B̂`, has a point farther than `R` from `B̂`, so has length
+    more than `2R`, and `f(γ)` is longer. An accidental parabolic not homotopic into a cusp of `N̂`
+    is handled in the same way. For one homotopic into a cusp of `N̂`, pass to the cover `N_S` of
+    `N` associated to `f_*(π₁(S))`, to which `U` lifts homeomorphically with its parabolic
+    extension; the curve is homotopic there into a cusp not meeting the lifted extension (`f_*` is
+    an isomorphism onto `π₁(N_S)` and the curve is not peripheral in `S`), so at distance at least
+    `2R` from such cusps its length is at least `e^R ε`. Taking `U^A` far out makes these distances
+    large.
 
 **Checks.**
 - For a quasi-Fuchsian group both ends are geometrically finite.
@@ -726,73 +766,66 @@ Prove Bonahon's characterization in the form Calegari–Gabai state it (§7: "Fr
 that if `ε` is sufficiently small, then an end `E` of `N₀^ε` is geometrically infinite if and only
 if there exists a sequence of closed geodesics lying in `N₀^ε` and exiting `E`"; Bonahon 1986). The
 direction "exiting geodesics ⇒ geometrically infinite" is the argument of §4.2 (closed geodesics lie
-in the convex core). For the converse the route is Bonahon's argument as Brock–Bromberg give it (*On
-the density of geometrically finite Kleinian groups*, Acta Math. 192 (2004), proof of Theorem 3.10,
-the paragraph "Closed geodesics lie in every neighborhood of `E`", and Lemma 3.8), written there
-without cusps:
-- *closed geodesics are dense in the convex core up to a constant*: `CH(Λ)` lies in the
-  `σ`-neighbourhood of `join(Λ)`, the union of the geodesics with both endpoints in `Λ`, for a
-  universal `σ` (Brock–Bromberg cite Bowditch; in `ℍ³` directly: by Carathéodory in the Klein model
-  a point of `CH(Λ)` lies in an ideal tetrahedron with vertices in `Λ`, and an ideal tetrahedron
-  lies within a uniform distance of its edges); and the lifts of closed geodesics are dense in
-  `join(Λ)`, pairs of fixed points of loxodromics being dense in `Λ × Λ`
-  (GeometricallyFiniteKleinianGroups §2.4). So, `E` meeting `core(Γ)` in every neighbourhood, closed
-  geodesics pass within `σ + 1` of points arbitrarily far out in `E`;
-- *broken geodesics*: a piecewise geodesic in `ℍ³` whose pieces have length at least
-  `L₀ = 2 arcsinh(2)` and whose interior angles at the break points are at least `π/2` is a uniform
-  quasi-geodesic. Route: for consecutive pieces of half-lengths `a, b ≥ L₀/2` meeting at an angle
-  `θ ≥ π/2`, the quadrilateral formula gives `sinh a sinh b − cosh a cosh b cos θ ≥ 4`, as
-  `sinh(L₀/2) = 2`, so the hyperplanes orthogonal to the two pieces at their midpoints are
-  ultraparallel, at distance at least `arccosh 4`; these hyperplanes are nested, the path crosses
-  each once, and distance grows linearly along it. With the Morse lemma in `ℍⁿ`
-  (GeometricTopology §7.2), a closed curve in a hyperbolic 3-manifold that lifts to such a path is
-  homotopically nontrivial, and its geodesic lies within a uniform distance `d` of it.
-  Brock–Bromberg infer instead that the loop `b` below is a quasi-geodesic because one of its pieces
-  is long, which does not follow (in a free group `xⁿ y x⁻ⁿ` is geodesic, with cyclic reduction
-  `y`); the cancellation below is used instead;
-- *closing up arcs*: fix a compact submanifold `K` meeting `E` with connected frontier `S` in `E`.
-  If a closed geodesic of the first step lies in `E ∖ K`, it serves. Otherwise these closed
-  geodesics give geodesic arcs `a_n` in `E ∖ K` with endpoints on `S` that leave every compact set.
-  Pass to a subsequence along which the unit tangent vectors of the `a_n` at their initial and at
-  their final points converge, in the unit tangent bundle over the compact `S`. Take `a = a_m` and
-  `a' = a_n` with `n > m` large, `length(a') ≥ 4 length(a)`, lifted to `ℍ³` so that their initial
-  vectors, and the final vectors of `a'` and of a translate `g a` of `a`, are within `ρ` of each
-  other. Near each end, `a` and `a'` leave `S` (or arrive at it) in nearly the same direction, so
-  the loop `a' · a⁻¹`, closed by short arcs, nearly reverses direction at both corners:
-  Brock–Bromberg's loop `b` backtracks. Let `T₀, T₁` be the times for which `a` and `a'` stay within
-  distance `4` of each other from the initial and the final ends (the distance between two geodesics
-  is convex). The *reduced loop* is the middle part of `a'` between its two divergence points, the
-  segment of length `4` to `a` at one end, the middle part of `a` backwards, and the segment of
-  length `4` at the other end; it is freely homotopic to `b`. For `ρ` small its interior angles are
-  at least `π/2`, by comparison with two geodesics asymptotic at the corner, which at distance 4
-  meet the joining segment at angles close to `π − 0.27`. If `length(a) − T₀ − T₁ ≥ L₀`, all its
-  pieces have length at least `L₀`, so its geodesic lies within `d` of it, in `N_d(E ∖ K)`.
-  Otherwise, with the larger threshold `H = 4 + 2L₀ + 4M` in place of 4, the two fellow-travelling
-  intervals along `a` overlap by at least `2M` (the distance grows at least linearly once it exceeds
-  4); in the overlap, two geodesics within distance `H` of each other over intervals extending `M`
-  beyond the point are `H e^{−M}`-close there, with directions `H e^{−M}`-close, so a point of `a`
-  in the overlap is close, with close direction, to two points of `a'` a length
-  `length(a') − length(a) ≥ L₀` apart. The arc of `a'` between them, closed by a segment of length
-  at most `2H e^{−M}`, lifts to a periodic path whose break angles tend to `π` as `M` grows, and the
-  broken-geodesic lemma applies to the path through the translates of its initial point. In both
-  cases a closed geodesic lies in `N_d(E ∖ K)`. As `K` is arbitrary, applying this to `K` and to a
-  larger `K' ⊇ N_d(K)` gives closed geodesics exiting `E`.
-- *cusps* (an adaptation, not in Brock–Bromberg): fix `ε' < ε₃` and take `ε` small compared to `ε'`
-  and `d`, so that the `d`-neighbourhood of `N₀^{ε'}` lies in `N₀^ε` (horoball depth, as in §4.2
-  (b)). Take `K` to contain the compact parts of the components of `P` that meet `E`, choose the far
-  points of the first step in `core(Γ) ∩ N₀^{ε'}`, and build the reduced loop as before; it is a
-  broken geodesic of `N`, so the closed geodesic lies within `d` of it, and it remains to make the
-  broken geodesic avoid the `ε'`-cusps. An excursion of a piece into an `ε'`-horoball `B` of a
-  rank-two cusp, from `p` to `q` on `∂B`, is replaced by a segment of length at most `c_P` from `p`
-  to a translate of `q` under the stabilizer of `B`, where `c_P` bounds the diameters of the
-  finitely many cusp tori (§4.1); this changes the homotopy class of the loop, which is harmless,
-  and a deep excursion meets `∂B` nearly orthogonally, so the new break angles are close to `π/2`
-  and the short segment is absorbed into its neighbours by the local-to-global property of
-  quasi-geodesics. An excursion into a rank-one cusp whose horospherical displacement, after the
-  same twisting by the stabilizer, is bounded is replaced in the same way. A long excursion into a
-  rank-one cusp, whose displacement runs along the annulus of `P` (both of its ends lie on the
-  halves of annuli of `P` in `E ∖ K`), is the remaining case, a target of this roadmap; Bonahon 1986
-  states the criterion with cusps.
+in the convex core). For the converse the route is Bonahon's (Bonahon 1986, Proposition 2.3, with
+cusps, and its proof in §2.2 there), with `ε₀` a Margulis constant and `ε < ε₀` chosen so that every
+point of `∂N₀^ε` lies at distance more than `c₁(8, ε₀) + ε₀` from `N₀^{ε₀}`:
+- *closed geodesics are dense in the convex core up to a constant* (Bonahon 1986, §1.2, citing his
+  thesis; Brock–Bromberg, *On the density of geometrically finite Kleinian groups*, Acta Math. 192
+  (2004), proof of Theorem 3.10, citing Bowditch): `CH(Λ)` lies in the `σ`-neighbourhood of
+  `join(Λ)`, the union of the geodesics with both endpoints in `Λ`, for a universal `σ` (in `ℍ³`
+  directly: by Carathéodory in the Klein model a point of `CH(Λ)` lies in an ideal tetrahedron with
+  vertices in `Λ`, and an ideal tetrahedron lies within a uniform distance of its edges); and the
+  lifts of closed geodesics are dense in `join(Λ)`, pairs of fixed points of loxodromics being dense
+  in `Λ × Λ` (GeometricallyFiniteKleinianGroups §2.4). So, `E` meeting `core(Γ)` in every
+  neighbourhood, closed geodesics pass within `σ + 1` of points arbitrarily far out in `E`. A closed
+  geodesic is not contained in a horoball, and leaves it within a length bounded by the depth of any
+  of its points, so closed geodesics meet every neighbourhood of the end of `N₀^{ε₀}` corresponding
+  to `E` (the ends correspond by radial projection in the cusps): this is Bonahon's definition of a
+  geometrically infinite end;
+- *curves with few corners* (Bonahon 1986, Lemma 2.1): for every `n` and `μ > 0`, with
+  `c₁(n, μ) = 8πn/μ + 3μ/4`, the `c₁(n, μ)`-neighbourhood of any closed curve `γ` made of `n`
+  geodesic arcs in a hyperbolic 3-manifold contains a curve homotopic to `γ` that is either the
+  closed geodesic `γ*` or of length less than `μ`. Route, Bonahon's, modelled on the bounded
+  diameter lemma: for loxodromic `γ`, triangulate a homotopy annulus from `γ` to `γ*` as a drum (an
+  edge from each corner of `γ` to two consecutive points of `γ*`) and straighten it to `2n` geodesic
+  triangles, of total area less than `2πn`. Its angles along `γ*` are at least `π`, so by
+  Gauss–Bonnet (§3.1) geodesic arcs in the annulus with endpoints on `γ*` lie in `γ*`. For `x ∈ γ*`
+  take a shortest arc `k` in the annulus from `x` to `γ`, and its final subarc `k'` from the point
+  nearest to `γ` through which passes a curve of length less than `μ` homotopic to `γ` in the
+  annulus. Geodesic arcs of length `μ/4` orthogonal to `k'` on one side are embedded and disjoint,
+  so their union has area at least `(l(k') − μ/4) μ/4`, and `l(k') ≤ 8πn/μ + μ/4`. For parabolic `γ`
+  the same argument runs on a half-open annulus from `γ` into the cusp;
+- *two parabolics* (Bonahon 1986, Lemma 2.2): if `A`, `B` are parabolic isometries of `ℍ³` with
+  distinct fixed points, one of `AB`, `AB⁻¹` is not parabolic, by a trace computation in `PSL₂(ℂ)`;
+- *a loxodromic curve with at most eight arcs near `E`* (Bonahon 1986, proof of Proposition 2.3):
+  let `U₀` be a connected neighbourhood of `E` in `N₀^{ε₀}` with compact frontier `δU₀`, and suppose
+  that no closed geodesic lies in `U₀`. The closed geodesics meeting `U₀` far out give geodesic arcs
+  `a_i ⊆ U₀` with endpoints on `δU₀` or on `∂N₀^{ε₀}`, meeting every neighbourhood of `E`. Through
+  an endpoint on `∂N₀^{ε₀}` passes a geodesic loop of length `ε₀` in the cusp, and a lift of an arc
+  joining two cusp boundaries joins two distinct horoballs, horoballs being convex. Passing to a
+  subsequence, one of three cases holds. If some `a_i` has both endpoints on `∂N₀^{ε₀}`, with cusp
+  loops `a'` and `a''` there, then `a_i a'' a_i⁻¹ a'`, or the same with `a''` reversed, is
+  loxodromic by Lemma 2.2. If each `a_i` has one endpoint on `δU₀`, in a small ball `B` (by
+  compactness), and one on `∂N₀^{ε₀}`, the lifts of the `a_i` from a lift of `B` cannot all end on
+  one horoball `H` (the geodesic arcs from the lift of `B` to `∂H` avoiding the interior of `H` form
+  a compact set, and the `a_i` go arbitrarily far), and for two of them ending on distinct
+  horoballs, the loop through the two arcs, their cusp loops and a short arc in `B` has eight arcs
+  and is loxodromic after reversing one cusp loop. If all endpoints lie on `δU₀`, in small balls
+  `B'` and `B''`, choose the `a_i` so that each has a point at distance at least `100ε₀` from all
+  earlier ones; the loops `γ_ij` formed by `a_i`, `a_j⁻¹` and short arcs in `B'`, `B''` are then
+  nontrivial. If one is loxodromic it serves (always so without cusps). Otherwise the classes
+  `[γ_1i]`, based in `B'`, are pairwise distinct and not all in one parabolic subgroup (their lifts
+  would tend to its fixed point and enter its horoballs, which the `a_i` avoid), and for two of them
+  in distinct parabolic subgroups, `γ_1i γ_1j` or `γ_1i γ_1j⁻¹` is loxodromic by Lemma 2.2. In each
+  case the loop `γ` has at most eight geodesic arcs, lies in the `ε₀`-neighbourhood of `U₀`, and its
+  `c₁(8, ε₀)`-neighbourhood lies in `N₀^ε`;
+- *conclusion* (Bonahon 1986, end of the proof of Proposition 2.3): given a connected neighbourhood
+  `V` of `E` in `N₀^ε` with compact frontier `δV`, only finitely many Margulis tubes of
+  `N_{(0, ε₀]}` meet `δV` (proper discontinuity); choose `U₀` at distance more than `c₁(8, ε₀) + ε₀`
+  from `N₀^ε ∖ V` and from these tubes. By Lemma 2.1, `γ*` lies in the `c₁(8, ε₀)`-neighbourhood of
+  `γ`, hence in `V`, or is the core of a Margulis tube passing within `c₁(8, ε₀)` of `γ`, which
+  neither meets `δV` nor lies in `N₀^ε ∖ V`, so again `γ* ⊆ V`. So every neighbourhood of `E` in
+  `N₀^ε` contains a closed geodesic, and a sequence of them exits `E`.
 
 **Checks.**
 - In a quasi-Fuchsian manifold every closed geodesic lies in the compact convex core, so no sequence
@@ -800,7 +833,7 @@ without cusps:
 - For the fibre group of a closed fibred `M`, the lifts of a closed geodesic of `M` under the deck
   group exit both ends, as the criterion requires of geometrically infinite ends.
 
-*Needs:* §§4.1–4.2; GeometricallyFiniteKleinianGroups §§1.4, 2.4, 3.2; GeometricTopology §7.2.
+*Needs:* §§3.1, 4.1–4.2; GeometricallyFiniteKleinianGroups §§1.4, 2.4, 3.2; GeometricTopology §7.3.
 
 ### 4.4 Asymptotic tube radius and separated geodesics
 
@@ -812,20 +845,23 @@ Define the asymptotic length and asymptotic tube radius of a geometrically infin
   `t → 0` such that every closed geodesic of length at most `t` in a complete hyperbolic 3-manifold
   has an embedded tubular neighbourhood of radius `r(t)`. The function is `r(t)` with
   `sinh² r(t) = (√(1 − 2k)/k − 1)/2`, `k = cosh √(4πt/√3) − 1`, valid for `t < 0.107` (where
-  `k < √2 − 1`); `r(0.1) ≈ 0.34`. Route: the qualitative statement is
-  GeometricConvergenceOfHyperbolicManifolds §6.1. For the explicit function, let `γ` have complex
-  length `λ = ℓ + iθ`. Jørgensen's inequality bounds the axis distance through
-  `|tr²γ − 4| = 4|sinh²(λ/2)|`, which is not small when `θ` is near `π`, however small `ℓ` is, so
-  first pass to a power: the lattice `λℤ + 2πiℤ ⊆ ℂ` has covolume `2πℓ`, so it has a nonzero element
-  `nλ + 2πim` of modulus `s ≤ √(4πℓ/√3)` (Hermite's constant in dimension two is `2/√3`), with
-  `n ≠ 0` since `s < 2π`. The power `γⁿ` has the same axis and complex length `μ = nλ + 2πim`, and
-  `u = |2 sinh²(μ/2)| = |cosh μ − 1| ≤ cosh s − 1 = k`. Jørgensen's inequality
-  (GeometricallyFiniteKleinianGroups §1.5) for `γⁿ` and a deck transformation `δ` carrying the axis
-  to a nearest other lift, at complex distance `D` with real part `2r`, reads
-  `2u + u²|sinh² D| ≥ 1`, using `|tr[γⁿ, δ] − 2| = u²|sinh² D|`. Hence
-  `cosh 2r ≥ |sinh D| ≥ √(1 − 2k)/k`, which is the formula. Gabai's announcement (Bull. Amer. Math.
-  Soc. 31 (1994), arXiv:math/9410218) cites the same formula and the consequence that a geodesic of
-  length less than `0.0978` has tube radius greater than `log(3)/2`;
+  `k < √2 − 1`); `r(0.1) ≈ 0.34`. Route (Meyerhoff 1987, the theorem at the end of §4, for geodesics
+  of length less than `(√3/4π)(log(√2 + 1))² ≈ 0.107`, with `r` decreasing by its Corollary 1 and
+  tending to `∞` by its Corollary 2; the qualitative statement is also
+  GeometricConvergenceOfHyperbolicManifolds §6.1). Meyerhoff's proof has three steps. (i) The
+  theorem of his §3: if `γ` has complex length `λ = ℓ + iθ` with `k = |cosh λ − 1| = cosh ℓ − cos θ`
+  less than `√2 − 1`, Jørgensen's inequality (GeometricallyFiniteKleinianGroups §1.5) for `γ` and a
+  deck transformation `δ` carrying the axis to a nearest other lift, at complex distance `D` with
+  real part `2r`, reads `2k + k²|sinh² D| ≥ 1`, using `|tr[γ, δ] − 2| = k²|sinh² D|` and
+  `|tr²γ − 4| = 2k`; hence `cosh 2r ≥ |sinh D| ≥ √(1 − 2k)/k`, which is the formula. (ii) Its
+  corollary: the same holds with a power `γⁿ`, which has the same axis and its conjugates, in place
+  of `γ`; this is needed because `k` is not small when `θ` is near `π`, however small `ℓ` is. (iii)
+  Zagier's lemma (§4): for `0 < ℓ < π√3` there is `n ≥ 1` with
+  `cosh nℓ − cos nθ ≤ cosh √(4πℓ/√3) − 1`, from the fundamental domain of the modular group, on
+  which imaginary parts are at least `√3/2`; equivalently, the lattice `λℤ + 2πiℤ` of covolume `2πℓ`
+  has a nonzero element `nλ + 2πim` of modulus at most `√(4πℓ/√3)`, with `n ≠ 0`. Gabai's
+  announcement (Bull. Amer. Math. Soc. 31 (1994), arXiv:math/9410218) cites the same formula and the
+  consequence that a geodesic of length less than `0.0978` has tube radius greater than `log(3)/2`;
 - *Proposition 3.2*, for parabolic free `N`: the asymptotic tube radius exceeds a quarter of the
   asymptotic length; it is `∞` when the asymptotic length is `0` (from `r(t) → ∞`); and it is at
   least `η = 0.025` uniformly (from the first statement and `r`). Route for the first statement,
@@ -861,7 +897,7 @@ GeometricallyFiniteKleinianGroups §1.5.
 
 ### Dependencies
 
-Layer 4 uses Layers 1 and 3, GeometrizationAndItsConsequences §8.2, GeometricTopology §§7.2, 8.1,
+Layer 4 uses Layers 1 and 3, GeometrizationAndItsConsequences §8.2, GeometricTopology §§7.3, 8.1,
 GeometricallyFiniteKleinianGroups §§1.4–1.5, 2.3–2.4, 3.1–3.3, 4.3, 6.2,
 GeometricConvergenceOfHyperbolicManifolds §6.1 and the proper discontinuity of Tau Ceti's Möbius
 action on `TauCeti.UpperHalfSpace ℂ`.
@@ -1121,13 +1157,15 @@ end `E`: (1) genus `T_i` = genus `∂_E C`; (2) `T_i ⊆ Z_E`, exiting `E`; (3) 
   Souto's §4:
   - Souto's Proposition 6 (§2.1, from Bonahon's relative compression body and the work of Masur and
     Otal on curves on the boundary of compression bodies; Souto attributes it to Canary's thesis and
-    Canary 1993): a collection `η` of disjoint simple closed curves on `∂C` meeting every essential
-    compressible simple closed curve at least three times and the boundary of every essential
-    annulus, null-homologous, and freely homotopic to primitive geodesics `η*`;
-  - Lemma 14 (Canary 1993): a metric of pinched negative curvature equal to the hyperbolic one off a
-    small neighbourhood of `η*`, in which `η` is homotopic to disjoint simple geodesics; these bound
-    an embedded surface, which defines a 3-fold cyclic branched cover `N³ → N`, carrying a metric of
-    pinched negative curvature (Gromov–Thurston), so `N³` is irreducible;
+    Canary 1993; compare Canary 1993, Corollary 3.5, in §4.2): a collection `η` of disjoint simple
+    closed curves on `∂C` meeting every essential compressible simple closed curve at least three
+    times and the boundary of every essential annulus, null-homologous, and freely homotopic to
+    primitive geodesics `η*`;
+  - Lemma 14 (Canary 1993, Lemma 5.5, as in §4.2): a metric of pinched negative curvature equal to
+    the hyperbolic one off a small neighbourhood of `η*`, in which `η` is homotopic to disjoint
+    simple geodesics; these bound an embedded surface, which defines a 3-fold cyclic branched cover
+    `N³ → N`, carrying a metric of pinched negative curvature (Gromov–Thurston; Canary 1993, Lemma
+    5.4), so `N³` is irreducible;
   - Lemma 15: the lifts `A_i³` of the `A_i`, which miss a compact set containing `C`, the surface
     and the homotopy, are incompressible in `N³` (equivariant Dehn lemma of Meeks–Yau, and the
     Riemann–Hurwitz formula: a compressing disc would meet the branch locus at least three times),
@@ -1785,9 +1823,9 @@ and Hausdorff dimension of limit sets, ergodicity of the geodesic flow (Canary's
 ### From TauCetiRoadmap.GeometricTopology, KleinianGroups and other roadmaps on main
 
 - GeometricTopology §1.3 (manifolds with boundary), §7.1 (hyperbolic manifolds as quotients by the
-  developing map, volume of a fundamental domain), §7.2 (the Morse lemma in `ℍⁿ`), §7.3 (Margulis
-  lemma, thick–thin), §8.1 (Dehn's lemma, loop theorem), §8.2 (prime decomposition, Kneser
-  finiteness), §8.3.1 (Waldhausen), §8.4 (Seifert fibred spaces).
+  developing map, volume of a fundamental domain), §7.3 (Margulis lemma, thick–thin), §8.1 (Dehn's
+  lemma, loop theorem), §8.2 (prime decomposition, Kneser finiteness), §8.3.1 (Waldhausen), §8.4
+  (Seifert fibred spaces).
 - GeometricTopologyPartII §8.2 (the translation between atoroidality notions), used in §10.3.
 - KleinianGroups §5.2 (quotient manifolds), §3.3 (torsion-free congruence subgroups), §4.4 (the
   covolume of `Γ(2 + i)`).
@@ -1810,7 +1848,8 @@ and Hausdorff dimension of limit sets, ergodicity of the geodesic flow (Canary's
   (Knoxville, 1992), International Press, 1994, 21–30 (the Filling Theorem and the Covering Theorem,
   stated there for topologically tame manifolds without cusps).
 - R. D. Canary, *Ends of hyperbolic 3-manifolds*, J. Amer. Math. Soc. 6 (1993), 1–35 (cited as [Ca]
-  by Calegari–Gabai).
+  by Calegari–Gabai; the main theorem and its proof in §6, Propositions 2.1, 3.2, 5.1, 6.1, Theorem
+  4.1 with Propositions 4.2, 4.4 and Lemma 4.3, Lemmas 3.1, 5.2, 5.4, 5.5, 7.1, Corollary 3.5).
 - R. D. Canary, *A covering theorem for hyperbolic 3-manifolds and its applications*, Topology 35
   (1996), 751–778 (Lemmas 3.3, 4.2, 4.5, 5.1–5.5, 6.1, 7.1–7.3, Proposition 4.1, the Filling Theorem
   in §6 and the Covering Theorem in §7).
@@ -1826,14 +1865,16 @@ and Hausdorff dimension of limit sets, ergodicity of the geodesic flow (Canary's
 - W. H. Meeks and P. Scott, *Finite group actions on 3-manifolds*, Invent. Math. 86 (1986), 287–346.
 - R. D. Canary and Y. N. Minsky, *On limits of tame hyperbolic 3-manifolds and deformation theory of
   Kleinian groups*, J. Differential Geom. 43 (1996), 1–41 (cited as [CaM] by Calegari–Gabai).
-- F. Bonahon, *Bouts des variétés hyperboliques de dimension 3*, Ann. of Math. 124 (1986), 71–158.
+- F. Bonahon, *Bouts des variétés hyperboliques de dimension 3*, Ann. of Math. 124 (1986), 71–158
+  (Propositions 1.2, 1.3, 1.5, 2.3, Lemmas 1.10, 1.11, 2.1, 2.2).
 - J. F. Brock and K. W. Bromberg, *On the density of geometrically finite Kleinian groups*, Acta
-  Math. 192 (2004), 33–93 (Lemma 3.8 and the proof of Theorem 3.10).
+  Math. 192 (2004), 33–93 (the proof of Theorem 3.10).
 - W. P. Thurston, *The geometry and topology of three-manifolds*, Princeton lecture notes, chapters
   8–9.
 - A. Hatcher, *On triangulations of surfaces*, Topology Appl. 40 (1991), 189–194.
 - G. R. Meyerhoff, *A lower bound for the volume of hyperbolic 3-manifolds*, Canad. J. Math. 39
-  (1987), 1038–1056 (cited as [Me] by Calegari–Gabai).
+  (1987), 1038–1056 (cited as [Me] by Calegari–Gabai; the theorems of §§3–4, the corollary of §3,
+  Zagier's lemma and Corollaries 1–2 of §4).
 - D. Gabai, *On the geometric and topological rigidity of hyperbolic 3-manifolds*, J. Amer. Math.
   Soc. 10 (1997), 37–74 (cited as [G2] by Calegari–Gabai); and the announcement, Bull. Amer. Math.
   Soc. 31 (1994), arXiv:math/9410218.
