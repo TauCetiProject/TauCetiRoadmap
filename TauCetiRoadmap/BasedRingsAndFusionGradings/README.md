@@ -202,7 +202,7 @@ Use `Module.Basis`, `Matrix`, `TensorProduct`, `RingHom` and finite free ℤ-mod
 
 ## References
 
-- Etingof, Gelaki, Nikshych and Ostrik, Tensor Categories, AMS, 2015, §§3.1–3.7, 4.9–4.10, 4.14 and 7.7.
+- Etingof, Gelaki, Nikshych and Ostrik, Tensor Categories, AMS, 2015, §§3.1–3.8, 4.5, 4.9–4.10, 4.14, 7.1 and 7.7.
 - [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, Advances in Mathematics 217 (2008), 1053–1071; numbering follows arXiv:math/0610726v2, §§4–5.
 - Ostrik, On formal codegrees of fusion categories, Mathematical Research Letters 16 (2009).
 - [EO] P. Etingof and V. Ostrik, *Finite tensor categories*, arXiv:math/0301027, §§2.1–2.2. The new positive-ring interfaces are derived targets.

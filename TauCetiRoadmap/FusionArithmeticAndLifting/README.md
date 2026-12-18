@@ -89,9 +89,11 @@ Source: EGNO Proposition 9.14.1 and Corollaries 9.14.3–9.14.5; Proposition 9.1
 
 Prove the projective-centralization dimension/character estimates used by the prime-power simple-object argument. For integral nondegenerate braided categories with a noninvertible simple object of prime-power dimension, construct a nontrivial symmetric subcategory. For slightly degenerate categories prove the free action of the central fermion on simple classes, the pointed product decomposition and the odd-dimensional-simple reduction. With an odd-prime-power simple object prove existence of a nontrivial Tannakian subcategory. Construct the reduction for nondegenerate integral dimension pᵃqᵇ.
 
+The character estimates use the algebraic integrality of the modular fusion-character values S_XY/d_X and S_XY/d_Y and the orthogonality of S-matrix columns. BraidedFusionAndModularData §§1.1, 2.1–2.2 supply these identities, and its §4.2 supplies the projective-centralization-or-zero dichotomy; no formal-codegree or general cyclotomic-character theorem is used in this reduction.
+
 Source: EGNO Propositions and corollaries in §9.15 preceding Theorem 9.15.9. The additional comparisons and APIs stated here are roadmap targets.
 
-*Needs:* §§0.3, 1.2; BraidedFusionAndModularData §§0.3, 1.1–1.2, 4.2; PivotalSpherical §§6.3, 6.9 for the structure on a pseudo-unitary category and nonvanishing; TannakianCategories §4.4; BasedRingsAndFusionGradings §4.2; `TauCeti.isSolvable_of_card_eq_prime_pow_mul_prime_pow` for finite-group Burnside.
+*Needs:* §§0.3, 1.2; BraidedFusionAndModularData §§0.3, 1.1–1.2, 2.1–2.2, 4.2; PivotalSpherical §§6.3, 6.9 for the structure on a pseudo-unitary category and nonvanishing; TannakianCategories §4.4; `TauCeti.isSolvable_of_card_eq_prime_pow_mul_prime_pow` for finite-group Burnside.
 
 ### 2.3 The categorical Burnside theorem
 
@@ -115,9 +117,11 @@ Source: [EGNO] Corollaries 9.14.6–9.14.7 and 9.14.10; Zhu, Hopf algebras of pr
 
 For a rank-two fusion ring with basis 1,X and X²=1+nX, n≥0, classify its characteristic-zero fusion-category categorifications. Prove n is zero or one using the actual tensor-category constraints. For n=0 construct the two pointed cyclic categories; for n=1 construct the Fibonacci and Yang–Lee categories and prove exhaustion up to tensor equivalence. Give their F-symbol solutions, inverse matrices, gauge equivalences, duality and spherical/trace comparisons. Abstract quadratic Perron eigenvalues alone do not rule out n≥2.
 
+Construct the rank-two centre comparison and the induced braiding and ribbon structure, then prove modularity when n>0, as in Ostrik §§2.1–2.2. For the obstruction use BraidedFusionAndModularData §3.3's Gauss-product identity and §4.1's finite-order twist theorem: with d²=1+nd, the Gauss sums give θ+θ⁻¹=−nd. After the field comparison of §0.3, the positive quadratic conjugate has d>n while |θ+θ⁻¹|≤2, excluding n≥2. This is the modular/Vafa argument of Ostrik Theorem 2.1, not a formal-codegree or general cyclotomic-character argument.
+
 Source: Ostrik, Fusion categories of rank 2, Main Theorem; EGNO §4.10 after Exercise 4.10.7 surveys the obstruction for n>1.
 
-*Needs:* §§0.1, 1.1; BasedRingsAndFusionGradings §4.2; PresentationsOfMonoidalCategories §§0.1, 1.1–1.3, 3.1–3.3, 5.1–5.3; ConcreteFusionCategories §§0.1–0.2; PivotalSpherical §§6.7–6.9; BraidedFusionAndModularData §4.1.
+*Needs:* §§0.1, 0.3, 1.1; PresentationsOfMonoidalCategories §§0.1, 1.1–1.3, 3.1–3.3, 5.1–5.3; ConcreteFusionCategories §§0.1–0.2; PivotalSpherical §§6.7–6.9; BraidedFusionAndModularData §§1.2, 2.3, 3.3, 4.1; TannakianCategories §4.4 for integrality in the symmetric case.
 
 ## Layer 3: Witt lifting
 
@@ -199,7 +203,7 @@ Use `WittVector`, discrete valuation rings, finite free modules and matrices. `T
 - Etingof, Nikshych and Ostrik, Weakly group-theoretical and solvable fusion categories, Advances in Mathematics 226 (2011).
 - Etingof and Gelaki, On finite-dimensional semisimple and cosemisimple Hopf algebras in positive characteristic, International Mathematics Research Notices (1998).
 - Etingof, [On faithfulness of the lifting for Hopf algebras and fusion categories](https://arxiv.org/html/1704.07855), Algebra & Number Theory 12 (2018), §§3–5.
-- Ostrik, Fusion categories of rank 2, Mathematical Research Letters 10 (2003), Main Theorem.
+- Ostrik, Fusion categories of rank 2, Mathematical Research Letters 10 (2003), 177–183; Main Theorem, Theorem 2.1 and §§2.1–2.5, arXiv:math/0203255v1.
 - Zhu, Hopf algebras of prime dimension, International Mathematics Research Notices (1994).
 
 - [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, arXiv:math/0610726v1, §5, for the based-module and nilpotent square-divisibility results, with explicit normalization and transpose-law hypotheses.
