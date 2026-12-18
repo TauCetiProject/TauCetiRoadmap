@@ -2076,8 +2076,9 @@ deformation.
 
 ### Dependencies
 
-Layers 2–5 and 8. KnottedSurfaceMovies §§4.2 and 4.5; GeometricTopology Layer 1; DifferentialGeometry Layer
-2, §§3.2, 3.3, 3.5 and Layer 5; AlgebraicTopology §§4.3 and 7.1. Tau Ceti: smooth embeddings and
+Layers 2–5 and 8. KnottedSurfaceMovies §§4.2 and 4.5; GeometricTopology Layer 1;
+DifferentialGeometry Layers 2 and 5, DifferentialGeometry §§3.2, 3.3 and 3.5;
+AlgebraicTopology §§4.3 and 7.1. Tau Ceti: smooth embeddings and
 links, diffeotopies, knot cobordisms, the cellular comparison and the Euler characteristic of finite
 CW complexes. Mathlib: the stereographic projection, homotopy categories, induced and quotient
 categories.
