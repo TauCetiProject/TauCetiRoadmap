@@ -11,25 +11,26 @@ so turns surfaces of least complexity into leaves of foliations with good global
 The headline theorems are these.
 
 - *Gabai's foliation theorem.* Let `M` be a compact connected orientable irreducible
-  `3`-manifold whose boundary is empty or a union of tori, and `S` a properly embedded surface that
-  minimizes `χ₋` in its nonzero class of `H₂(M, ∂M; ℤ)` and has no null-homologous union of
-  components. Then `M` carries a taut transversely oriented foliation of finite depth, transverse
-  to `∂M`, having every component of `S` as a leaf, and also one with these properties other than
-  finite depth that is smooth away from the toral components of `S`.
+  `3`-manifold whose boundary is empty or a union of tori, and `S` a properly embedded
+  incompressible surface that minimizes `χ₋` in its nonzero class of `H₂(M, ∂M; ℤ)` and has no
+  null-homologous union of components. Then `M` carries a taut transversely oriented foliation of
+  finite depth, transverse to `∂M`, having every component of `S` as a leaf, and also one with
+  these properties other than finite depth that is smooth away from the toral components of `S`.
 - *Thurston's inequality on sutured manifolds and Gabai's realization.* The relative Euler class
   of a taut foliation of a sutured manifold with toral boundary has dual sutured norm at most one.
   A compact leaf of a taut foliation transverse to the boundary is a taut surface. Every vertex of
-  the dual unit ball of the Thurston norm of a compact irreducible manifold with empty or toral
-  boundary is the Euler class of a taut foliation.
+  the dual unit ball of the Thurston norm of a compact orientable irreducible manifold `M` with
+  empty or toral boundary and `H₂(M, ∂M; ℝ) ≠ 0` is the Euler class of a taut foliation.
 - *Norms of maps and covers.* For `M` compact orientable with empty or toral boundary, the
   Thurston norm of a class equals the least `χ₋/n` over all continuous maps of surfaces
-  representing `n` times the class, and equals half its Gromov norm; for `M` moreover irreducible,
-  under a covering of degree `d` the norm of a pulled-back class is `d` times the norm.
+  representing `n` times the class, and equals half its Gromov norm; under a covering of degree
+  `d` the norm of a pulled-back class is `d` times the norm.
 - *Property R and the zero-surgery.* For a knot `K ⊂ S³` the zero-surgery `S³₀(K)` is
   irreducible unless `K` is the unknot. A generator of its second homology has minimal genus the
   genus of `K`, so `S³₀(K) ≅ S¹ × S²` only for the unknot. `S³₀(K)` fibres over the circle exactly
-  when `K` is fibred. For a norm-minimizing surface in a manifold with a torus boundary component
-  disjoint from it, all fillings but at most one keep the surface norm-minimizing.
+  when `K` is fibred. For a norm-minimizing surface in a nonzero class of a compact orientable
+  irreducible manifold with toral boundary, disjoint from one boundary torus, all fillings of that
+  torus but at most one keep the surface norm-minimizing.
 - *Yazdi's theorem.* For `g = 3` and every `g ≥ 6` there is a closed hyperbolic `3`-manifold `M`
   with `b₁(M) = 2`, containing a closed surface of genus `g` that is, up to isotopy, the only
   norm-minimizing surface in its class, and an even class
@@ -38,10 +39,11 @@ The headline theorems are these.
   The proof runs through the fully marked surface theorem of Gabai and Yazdi: an algebraically
   fully marked surface is, after changing the foliation by a homotopy of plane fields, homologous
   to a union of leaves.
-- *Guts.* For a class `f` in the interior of a cone over a face of the norm ball whose canonical
-  least-weight taut normal surface lies in the interior of a maximal least-weight taut face, the
-  guts of the associated branched surface admit no cohomology from `M`. When the guts are a
-  product, `f` is fibred. These are the results Agol's criterion for virtual fibering consumes.
+- *Guts.* For a class `f` of a compact orientable irreducible `M`, in the interior of a cone over a
+  face of the norm ball, whose canonical least-weight taut normal surface lies in the interior of a
+  maximal least-weight taut face, the guts of the associated branched surface admit no cohomology
+  from `M`. When the guts are a product, `f` is fibred. These are the results Agol's criterion for
+  virtual fibering consumes.
 
 The roadmap builds on GeometricTopology, which supplies sutured manifolds, conditioned surfaces,
 the combinatorial sutured hierarchy and the integral surface minimum (its §5.4.1), and
@@ -203,7 +205,8 @@ The trefoil and figure-eight exteriors with their fibre surfaces; `Σ_g × S¹` 
 
 ### Dependencies
 
-GeometricTopology Layers 1, 5.4.1, 8.1–8.3 and 11.2; AlgebraicTopology §§6.3–6.4 for duality;
+GeometricTopology Layer 1 and GeometricTopology §§5.4.1, 8.1–8.3 and 11.2; AlgebraicTopology
+§§6.3–6.4 for duality;
 GeometricTopologyPartII §11.1 for the norm on `H₂(M, ∂M)`.
 
 ## Layer 2: sutured manifolds and decompositions
@@ -211,15 +214,14 @@ GeometricTopologyPartII §11.1 for the norm on `H₂(M, ∂M)`.
 ### 2.1 Products, complementary sutured manifolds and balls
 
 On GeometricTopology §5.4.1's sutured manifolds define: the product sutured manifold
-`(F × [0, 1], ∂F × [0, 1])` with `R₋ = F × {0}`, `R₊ = F × {1}`, for a compact oriented surface `F`
-with no closed components; the complementary sutured manifold `M\\S` of a surface `S ⊆ M`, with
+`(F × [0, 1], ∂F × [0, 1])` with `R₋ = F × {0}`, `R₊ = F × {1}`, for a compact oriented surface
+`F`, closed components allowed; the complementary sutured manifold `M\\S` of a surface `S ⊆ M`, with
 `R₊`, `R₋` the two sides of `S` and annular sutures along `∂S` when `∂M` is a union of tori and
 `∂S` meets them in essential circles (Gabai I, §2); and the taut sutured ball, a `3`-ball with one
 annular suture. Prove that a taut sutured manifold is irreducible and has `R₊`, `R₋`
-incompressible and norm-minimizing in `H₂(M, γ)`; that a taut sutured manifold with nonempty
-boundary and trivial fundamental group, embedded in an irreducible manifold with its boundary, is a
-taut sutured ball;
-and that the product sutured manifold of a connected `F` is taut.
+incompressible and norm-minimizing in `H₂(M, γ)`; that a taut sutured manifold with `γ ≠ ∅` and
+trivial fundamental group is a taut sutured ball; and that the product sutured manifold of a
+connected `F` other than the sphere is taut.
 
 *Needs:* GeometricTopology §5.4.1, GeometricTopology §8.1; §1.4.
 
@@ -227,7 +229,10 @@ and that the product sutured manifold of a connected `F` is taut.
 - *Two sutures on a ball.* A `3`-ball with two parallel sutures has `R₊` an annulus, which is
   compressible, so it is not taut; the ball with one suture is.
 - *A fibred complement.* For the fibre `F` of a fibration of `M` over the circle, `M\\F` is the
-  product sutured manifold `F × [0, 1]`.
+  product sutured manifold `F × [0, 1]`; for closed `M`, as `Σ_g × S¹`, the fibre is closed and
+  `γ = ∅`.
+- *The sphere.* The product over `S²` is `S² × [0, 1]`, in which `S² × {1/2}` bounds no ball; it is
+  reducible, hence not taut.
 
 ### 2.2 The sutured norm
 
@@ -315,14 +320,18 @@ GeometricTopology §5.4.1 throughout; Layer 1; GeometricTopologyPartII §11.1 fo
 Prove Gabai's hierarchy theorem in two forms. The existence form: a taut sutured manifold `(M, γ)`,
 with `M` not a rational homology sphere containing no essential torus, has a well-groomed sutured
 manifold hierarchy `(M, γ) ⇝_{S₁} (M₁, γ₁) ⇝ ⋯ ⇝_{S_n} (M_n, γ_n)` with every `(M_i, γ_i)` taut and
-`(M_n, γ_n)` a union of taut sutured balls, where well groomed means that each `S_i` is connected,
+`(M_n, γ_n)` a product sutured manifold, where well groomed means that each `S_i` is connected,
 meets `∂M_{i−1}` when `∂M_{i−1} ≠ ∅`, and meets each component of `R(γ_{i−1})` in parallel
 coherently oriented nonseparating arcs or circles (Gabai I, Theorem 4.2, as stated by Juhász, *Floer
-homology and surface decompositions*, Theorem 8.2; Scharlemann, §4). The prescribed form: when
-`H₂(M, ∂M) ≠ 0`, for any surface `S` that is conditioned and taut in a nonzero class, there is such
-a hierarchy with `S₁ = S` and the later terms well groomed (Gabai I, §5, in the proof of Theorem
-5.5). The existence of some hierarchy is GeometricTopology §5.4.1's; this section adds the
-prescribed first surface and the grooming, through GeometricTopology §5.4.1's complexity and §2.3.
+homology and surface decompositions*, Definition 8.1 and Theorem 8.2; Scharlemann, §4).
+Product-disc decompositions (§2.4), after one along a vertical annulus over each closed component of
+the base, then cut a taut product into taut sutured balls. The prescribed form: when
+`H₂(M, ∂M) ≠ 0`, for any surface `S` in a nonzero class of `H₂(M, ∂M)` that meets the hypotheses
+of the second direction of §2.3 (when `A(γ) = ∅`, so that `x_s = x`, these say that `S` is
+conditioned and taut), there is such a hierarchy with `S₁ = S` and the later terms well groomed
+(Gabai I, §5, in the proof of Theorem 5.5). The existence of some hierarchy is GeometricTopology
+§5.4.1's; this section adds the prescribed first surface and the grooming, through
+GeometricTopology §5.4.1's complexity and §2.3.
 
 *Needs:* GeometricTopology §5.4.1; §2.2, §2.3, §2.4.
 
@@ -335,9 +344,12 @@ prescribed first surface and the grooming, through GeometricTopology §5.4.1's c
 ### 3.2 Disc decompositions, Murasugi sums and alternating links
 
 Define the complementary sutured manifold of a Seifert surface of a link and disc decompositions.
-Prove: a Seifert surface is of minimal genus exactly when its complementary sutured manifold is
-taut, and is a fibre exactly when its complementary sutured manifold decomposes into a product by
-product discs; a Murasugi sum of surfaces is of minimal genus when both summands are (Gabai,
+Here a Seifert surface of an oriented link has no closed components and may be disconnected, and
+it is of minimal genus when its Euler characteristic is the largest among such surfaces; for a
+knot this is the genus of GeometricTopology §4.3. Prove: a Seifert surface of a non-split link is
+of minimal genus exactly when its complementary sutured manifold is taut; a Seifert surface is a
+fibre exactly when its complementary sutured manifold decomposes into a product by product discs;
+a Murasugi sum of surfaces is of minimal genus when both summands are (Gabai,
 *The Murasugi sum is a natural geometric operation*, Contemp. Math. 20 (1983)), and is a fibre
 exactly when both summands are (the same paper and its sequel *II*, Contemp. Math. 44 (1985));
 and the surface of Seifert's algorithm on a reduced alternating diagram is of minimal genus, so
@@ -351,10 +363,14 @@ that the genus of an alternating knot is half the degree span of its Alexander p
   matching half the span `2` of `t² − 3t + 1` and of `t² − t + 1` (by evaluation).
 - *Plumbing Hopf bands.* The Murasugi sum of two Hopf bands is the fibre of the trefoil or of the
   figure-eight knot, fibred as both summands are.
+- *The unlink.* Two disjoint discs bound the two-component unlink with `χ = 2`, the largest value,
+  and their complementary sutured manifold `S² × [0, 1]` is reducible: the first statement needs a
+  non-split link. An unknotted untwisted annulus bounding the unlink has `χ = 0`, so it is not of
+  minimal genus; its Murasugi sum with a Hopf band is a genus-one surface of the unknot.
 
 ### Dependencies
 
-Layer 2; GeometricTopology §5.4.1 and §4.3 for knot surfaces.
+Layer 2; GeometricTopology §§5.4.1 and 4.3 for knot surfaces.
 
 ## Layer 4: foliations of sutured manifolds
 
@@ -370,8 +386,11 @@ transverse orientation is such a foliation, with the same leaves and tangent pla
 foliation of a sutured manifold `(M, γ)`: tangent to `R(γ)` with transverse orientation outward
 along `R₊` and inward along `R₋`, transverse to `γ` inducing a suspension foliation on each
 component, with convex corners along `∂A(γ)` (Yazdi, Definition 2.9 and Remark 2.10). It is taut
-when every leaf meets a closed transversal or a transverse arc from `R₋` to `R₊`. Prove that on a
-closed manifold this is `TauCeti.Foliation.Taut` for smooth foliations (GeometricTopology §10.1).
+when every leaf meets a closed transversal or a transverse arc from `R₋` to `R₊`. Call `R(γ)`
+one-sided when it is nonempty and lies wholly in `R₊(γ)` or wholly in `R₋(γ)`. Then no leaf in
+`R(γ)` meets such a curve and no foliation of `(M, γ)` is taut; a foliation of `(M, γ)` is called
+taut in the interior when every leaf meeting `int M` meets one. Prove that on a closed manifold
+tautness is `TauCeti.Foliation.Taut` for smooth foliations (GeometricTopology §10.1).
 
 *Needs:* GeometricTopology §5.4.1, GeometricTopology §10.1, GeometricTopology §10.2; Tau Ceti
 `TauCeti.Foliation`, `TauCeti.Foliation.leaf`, `TauCeti.Foliation.Taut`,
@@ -382,6 +401,10 @@ closed manifold this is `TauCeti.Foliation.Taut` for smooth foliations (Geometri
   product sutured manifold, every leaf meeting the transverse arc `{p} × [0, 1]`.
 - *Concave corners fail.* A foliated `F × [0, 1]` with sutures pushed into the horizontal
   boundary has concave corners and is not a foliation of a sutured manifold in this sense.
+- *One-sided boundary.* `T² × [0, 1]` with `γ = ∅` and `R₊(γ) = ∂M` is a taut sutured manifold,
+  `M` being irreducible and `R(γ)` two incompressible tori with `χ₋ = 0`; but a closed transversal
+  meets no leaf in `∂M` and there is no transverse arc from `R₋(γ) = ∅`, so it carries no taut
+  foliation, only foliations taut in the interior.
 
 ### 4.2 Reeb stability, Novikov–Rosenberg and Haefliger with boundary
 
@@ -426,11 +449,13 @@ of finite depth (Kitayama, §2.3). Prove the spiralling construction: if `(N, γ
 manifold and `G ⊆ N` a properly embedded oriented surface with `N\\G` a product sutured manifold,
 transverse to `R(γ)` in a collar so that `G ∩ N(R(γ))` is a product, then adding to `G` infinitely
 many parallel copies of the components of `R(γ)` in a collar, by oriented cut-and-paste, gives
-leaves spiralling onto `R(γ)`, and the result is a depth-one taut foliation of `(N, γ)` whose
-depth-zero leaves are the components of `R(γ)` (Gabai I, §5; Agol, proof of Theorem 3.7 and Figure
-2). Prove conversely that a taut foliation of `(N, γ)` of depth at most one whose compact leaves
-are exactly the components of `R(γ)` restricts on `int N` to a fibration over the circle, whose
-fibres are the depth-one leaves.
+leaves spiralling onto `R(γ)`, and the result is a taut foliation of `(N, γ)` (taut in the
+interior when `R(γ)` is one-sided, §4.1); when `R(γ) ≠ ∅` it has depth one and its depth-zero
+leaves are the components of `R(γ)`, and when `R(γ) = ∅` nothing is added and it is a fibration of
+`N` over the circle with fibre `G`, of depth zero (Gabai I, §5; Agol, proof of Theorem 3.7 and
+Figure 2). Prove conversely that a taut foliation of `(N, γ)` of depth at most one whose compact
+leaves are exactly the components of `R(γ)` restricts on `int N` to a fibration over the circle,
+whose fibres are the depth-one leaves.
 
 *Needs:* §2.1, §2.4, §4.1, §4.3; Tau Ceti `TauCeti.FibersOverCircle`.
 
@@ -442,7 +467,7 @@ fibres are the depth-one leaves.
 
 ### Dependencies
 
-GeometricTopology Layer 10 and §5.4.1; Layer 2.
+GeometricTopology Layer 10 and GeometricTopology §5.4.1; Layer 2.
 
 ## Layer 5: Gabai's construction
 
@@ -452,7 +477,9 @@ Prove: if `(M, γ) ⇝_S (M', γ')` is a taut decomposition along a surface `S` 
 or is the prescribed first surface of §3.1, and `(M', γ')` carries a taut foliation `F'` (of
 finite depth), then `(M, γ)` carries a taut foliation `F` (of depth at most one more) having the
 components of `S` as leaves, obtained by gluing `F'` back along the copies of `S` and spiralling
-along `R(γ)` and across annular sutures by §4.3–4.4 (Gabai I, §5).
+along `R(γ)` and across annular sutures by §4.3–4.4 (Gabai I, §5). Here and in §5.2, on a sutured
+manifold or a component of one whose `R(γ)` is one-sided, for `F'` as for `F`, taut means taut in
+the interior (§4.1).
 
 *Needs:* §3.1, §4.3, §4.4.
 
@@ -465,8 +492,8 @@ component of `S` a leaf, inducing on each boundary torus a suspension of a circl
 (Gabai I, Theorem 5.5; Kitayama, Theorem 2.15), and a taut transversely oriented foliation with
 the same properties other than finite depth that is smooth except possibly along toral components
 of `S` (Gabai I, Theorem 5.5). Prove the sutured form: a taut sutured manifold `(M, γ)` with
-`∂M ≠ ∅` or `H₂(M) ≠ 0` has a hierarchy of §3.1 and carries a taut foliation of finite depth
-(Gabai I, §5).
+`∂M ≠ ∅` or `H₂(M) ≠ 0` has a hierarchy of §3.1 and carries a foliation of finite depth that is
+taut, or taut in the interior when `R(γ)` is one-sided as in §4.1 (Gabai I, §5).
 
 *Needs:* §1.4, §3.1, §5.1.
 
@@ -554,14 +581,15 @@ and that the leaves of a finite-depth taut foliation of §5.2 realize the norm.
 
 ### 6.4 Gabai's realization theorem
 
-Prove: for compact orientable irreducible `M` with empty or toral boundary, every vertex of the
-dual unit ball of `x` in `H²(M, ∂M; ℝ)` is the Euler class of a taut foliation (Gabai, *Problems
-in foliations and laminations*, AMS/IP Stud. Adv. Math. 2 (1997), Remark 7.3; Yazdi, Theorem 1.2;
-proof in Gabai–Yazdi, *The fully marked surface theorem*). The route is a taut
-surface `S` dual to the face of the norm ball on which the vertex is attained, Gabai's foliation
-with `S` as a leaf (§5.2), and the equality case of §6.3. Derive that when `b₁(M) = 1` every
-integral class of dual norm one agrees modulo torsion with the Euler class of a taut foliation:
-the dual ball is an interval whose two endpoints are vertices (Yazdi, §1). This is the real form
+Prove: for compact orientable irreducible `M` with empty or toral boundary and
+`H₂(M, ∂M; ℝ) ≠ 0`, every vertex of the dual unit ball of `x` in `H²(M, ∂M; ℝ)` is the Euler class
+of a taut foliation (Gabai, *Problems in foliations and laminations*, AMS/IP Stud. Adv. Math. 2
+(1997), Remark 7.3; Yazdi, Theorem 1.2; proof in Gabai–Yazdi, *The fully marked surface
+theorem*). The route is a taut surface `S` dual to the face of the norm ball on which the vertex
+is attained, Gabai's foliation with `S` as a leaf (§5.2), and the equality case of §6.3. Derive
+that when `b₁(M) = 1` every integral class of dual norm one agrees modulo torsion with the Euler
+class of a taut foliation: the dual ball is an interval whose two endpoints are vertices (Yazdi,
+§1). This is the real form
 of the Euler class one conjecture, not Tau Ceti's integral `TauCeti.EulerClassOneConjecture`.
 
 *Needs:* §5.2, §6.3; GeometricTopologyPartII §11.1.
@@ -570,6 +598,9 @@ of the Euler class one conjecture, not Tau Ceti's integral `TauCeti.EulerClassOn
 - *`Σ_g × S¹`.* The product foliation has Euler class pairing to `2 − 2g` with `[Σ_g]`, a vertex
   of the dual ball `[−(2g − 2), 2g − 2]` along the dual of that class; reversing the transverse
   orientation realizes the other vertex.
+- *`S³`.* `H²(S³; ℝ) = 0`, so the dual unit ball is the point `0`, its only vertex; but `S³`
+  carries no taut foliation, since the closed transversals of one are essential (§4.2) and
+  `π₁(S³)` is trivial. Hence the hypothesis `H₂(M, ∂M; ℝ) ≠ 0`.
 
 ### Dependencies
 
@@ -613,17 +644,19 @@ class) and its `χ₋` `SingularRepresentative.chiMinus`, and the closed integra
 
 ### 7.2 Finite covers
 
-For `M` compact orientable irreducible with empty or toral boundary, prove that for a finite
-cover `p : M̃ → M` of degree `d` and `z ∈ H₂(M, ∂M; ℝ)` or `H₂(M; ℝ)`, `x(p^!(z)) = d · x(z)`,
-`p^!` the transfer, the class of the preimage of a representative (Gabai I, Corollary 6.13;
-Kitayama, Corollary 2.17); that `p*` preserves the dual Thurston norm (Yazdi, Proposition 2.20);
-and that the preimage of a taut surface is taut. The inequality `≤` is the preimage. For `≥`, lift
+For `M` compact orientable with empty or toral boundary, prove that for a finite cover
+`p : M̃ → M` of degree `d` and `z ∈ H₂(M, ∂M; ℝ)` or `H₂(M; ℝ)`, `x(p^!(z)) = d · x(z)`, `p^!` the
+transfer, the class of the preimage of a representative (Gabai I, Corollary 6.13; Kitayama,
+Corollary 2.17; Yazdi, Theorem 2.19); that `p*` preserves the dual Thurston norm (Yazdi,
+Proposition 2.20); and, for `M` moreover irreducible, that the preimage of a taut surface is taut.
+The inequality `≤` is the preimage. For `≥`, `x = ‖·‖₁ / 2` (§7.1), `p_* p^! z = d z`, and
+pushforward does not increase `‖·‖₁`, so `d ‖z‖₁ ≤ ‖p^! z‖₁`. For the tautness of preimages, lift
 the taut foliation of §5.2 with `S` as a leaf to `M̃`, which is taut by §4.2; the preimage of `S`
 is a union of compact leaves transverse to `∂M̃`, hence taut by §6.3. `Suggested.lean` states the
 closed integral form as `thurstonNorm_transfer`, with Tau Ceti's chain-level transfer
 `IsCoveringMap.singularTransfer` of a covering with finite fibres.
 
-*Needs:* §1.4, §4.2, §5.2, §6.3; Tau Ceti `IsCoveringMap.singularTransfer`.
+*Needs:* §1.4, §4.2, §5.2, §6.3, §7.1; Tau Ceti `IsCoveringMap.singularTransfer`.
 
 ### 7.3 Dehn's lemma for higher genus and immersed genus
 
@@ -640,9 +673,9 @@ boundary (Gabai I, Corollary 6.22).
 Prove Gabai's filling theorem: let `M` be compact orientable irreducible with `∂M` a union of tori,
 `P` a component of `∂M`, and `S` a norm-minimizing surface representing a nonzero class of
 `H₂(M, ∂M)`, disjoint from `P`. Then
-for all slopes `α` on `P` but at most one, `S` remains norm-minimizing in the filling `M(α)`, and
-`M(α)` is irreducible (Gabai, *Foliations and the topology of 3-manifolds II*, J. Differential Geom.
-26 (1987), Corollary 2.4).
+for all slopes `α` on `P` but at most one, `S` remains norm-minimizing in the filling `M(α)`
+(Gabai, *Foliations and the topology of 3-manifolds II*, J. Differential Geom. 26 (1987),
+Corollary 2.4).
 
 *Needs:* §5.2, §7.1; GeometricTopology §5.2.
 
@@ -701,7 +734,8 @@ class with consecutive terms disjoint after isotopy (Gabai I; Yazdi, Theorem 5.3
 
 ### Dependencies
 
-Layers 5 and 6; GeometricTopologyPartII §11.3; GeometricTopology Layers 4, 5, 7.2, 8.1–8.2 and 10.
+Layers 5 and 6; GeometricTopologyPartII §11.3; GeometricTopology Layers 4, 5 and 10 and
+GeometricTopology §§7.2 and 8.1–8.2.
 
 ## Layer 8: normal surfaces, branched surfaces and guts
 
@@ -774,7 +808,8 @@ in `B^{f̃}` for every `f̃` whose face contains `C_{p*f}` as a facet (Agol, pro
 
 **Checks.**
 - *A fibred class.* When `f` is fibred the canonical surface is a union of parallel fibres,
-  `B_f` is the fibre and `Guts(B_f)` is empty, a product; its complexity is `0`.
+  `B_f` is the fibre `F` and `Guts(B_f) = M\\N(F)` is the product sutured manifold `F × [0, 1]`,
+  not empty, so the hypothesis of Agol's Lemma 4.3 holds; its complexity is `0`.
 
 ### Dependencies
 

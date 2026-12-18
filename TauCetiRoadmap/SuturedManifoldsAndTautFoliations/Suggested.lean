@@ -187,11 +187,11 @@ theorem homologyL1Seminorm_eq_two_mul_thurstonNorm (c : secondHomology M) :
   sorry
 
 /-- §7.2, **the cover formula** (Gabai, *Foliations and the topology of 3-manifolds*, Corollary
-6.13; Kitayama, *A survey of the Thurston norm*, Corollary 2.17): for a covering map `p : N → M`
-of degree `d` between closed orientable `3`-manifolds with `M` irreducible, the transfer of
-`c ∈ H₂(M; ℤ)`, the class of the preimage of a representative, has Thurston norm `d` times that
-of `c`. -/
-theorem thurstonNorm_transfer (hM : IsSphereBoundsBall M) {N : Type} [TopologicalSpace N]
+6.13; Kitayama, *A survey of the Thurston norm*, Corollary 2.17; Yazdi, *On Thurston's Euler class
+one conjecture*, Theorem 2.19): for a covering map `p : N → M` of degree `d` between closed
+orientable `3`-manifolds, the transfer of `c ∈ H₂(M; ℤ)`, the class of the preimage of a
+representative, has Thurston norm `d` times that of `c`. -/
+theorem thurstonNorm_transfer {N : Type} [TopologicalSpace N]
     [T2Space N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     [CompactSpace N] [ConnectedSpace N] [Orientable (𝓡 3) N]
     {p : TopCat.of N ⟶ TopCat.of M} (hp : IsCoveringMap p)
