@@ -6,6 +6,7 @@ import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Mobius.Pro
 import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
 import TauCeti.Geometry.Manifold.Instances.OnePoint.ContinuousSMul
 import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
+import TauCeti.GroupTheory.Coprod.FreelyIndecomposable.Basic
 import TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.Suggested
 
 /-!
@@ -13,10 +14,11 @@ import TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.Suggested
 
 **This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`,
 and these declarations are suggested forms, not a checklist. They pin topological tameness, the
-hyperbolic quotient `ℍ³/Γ`, virtual fibre subgroups and free indecomposability, and state with
+hyperbolic quotient `ℍ³/Γ` and virtual fibre subgroups, and state with
 `sorry` the tameness theorem (§7.5), the subgroup dichotomy (§8.2), the theorem on subgroups of
 geometrically finite groups of infinite covolume (§8.4), the Ahlfors measure conjecture with
-ergodicity (§9.3), and the Kleinian embedding with its free-product form (§§10.3–10.4).
+ergodicity (§9.3), and the Kleinian embedding with its Grushko form (§§10.3–10.4), using Tau
+Ceti's `TauCeti.IsFreelyIndecomposable` and `TauCeti.GrushkoDecomposition`.
 
 Every definition has a real body. Hyperbolic space `ℍ³` is Tau Ceti's `TauCeti.UpperHalfSpace ℂ`
 with its Möbius action, and the sphere at infinity `Ĉ = OnePoint ℂ` carries Tau Ceti's
@@ -145,33 +147,35 @@ theorem ergodic_of_limitSet_eq_univ {Γ : Subgroup PSL(2, ℂ)} [DiscreteTopolog
     volume ((↑) ⁻¹' A : Set ℂ) = 0 ∨ volume ((↑) ⁻¹' Aᶜ : Set ℂ) = 0 := by
   sorry
 
-/-! ## Layer 10: the Kleinian embedding -/
+/-! ## Layer 10: the Kleinian embedding
 
-/-- Conventions: a group is *freely indecomposable* when every decomposition as a free product
-`A ∗ B` (Mathlib's `Monoid.Coprod`) has a trivial factor. -/
-def IsFreelyIndecomposable (G : Type) [Group G] : Prop :=
-  ∀ (A B : Type) [Group A] [Group B], Nonempty (G ≃* Monoid.Coprod A B) →
-    Subsingleton A ∨ Subsingleton B
+Free indecomposability and Grushko decompositions are Tau Ceti's `TauCeti.IsFreelyIndecomposable`
+and `TauCeti.GrushkoDecomposition`. -/
 
 /-- 10.3 **Kleinian embedding**: a finitely generated, torsion-free, freely indecomposable Kleinian
 group is isomorphic to a subgroup of a torsion-free Kleinian group of finite covolume. The
 isomorphism is abstract, not induced by conjugation in `PSL(2, ℂ)`. -/
 theorem exists_injective_hom_cofinite {Γ : Subgroup PSL(2, ℂ)} (hΓ : Γ.IsTorsionFreeKleinian)
-    (hfg : Γ.FG) (hind : IsFreelyIndecomposable Γ) :
+    (hfg : Γ.FG) (hind : TauCeti.IsFreelyIndecomposable Γ) :
     ∃ Δ : Subgroup PSL(2, ℂ), Δ.IsTorsionFreeKleinian ∧ Δ.IsCofiniteKleinian ∧
       ∃ f : Γ →* Δ, Function.Injective f := by
   sorry
 
-/-- 10.4 Every finitely generated torsion-free Kleinian group is a finite free product
-(Mathlib's `Monoid.CoprodI` over `Fin n`) of freely indecomposable groups, each isomorphic to a
-subgroup of a torsion-free Kleinian group of finite covolume. -/
-theorem exists_coprodI_cofinite {Γ : Subgroup PSL(2, ℂ)} (hΓ : Γ.IsTorsionFreeKleinian)
-    (hfg : Γ.FG) :
-    ∃ (n : ℕ) (G : Fin n → Type) (_ : ∀ i, Group (G i)),
-      Nonempty (Γ ≃* Monoid.CoprodI G) ∧
-      ∀ i, IsFreelyIndecomposable (G i) ∧
-        ∃ Δ : Subgroup PSL(2, ℂ), Δ.IsTorsionFreeKleinian ∧ Δ.IsCofiniteKleinian ∧
-          ∃ f : G i →* Δ, Function.Injective f := by
+/-- 10.4 A finitely generated torsion-free Kleinian group has a Grushko decomposition
+(`TauCeti.GrushkoDecomposition`, by Grushko's theorem). -/
+theorem nonempty_grushkoDecomposition {Γ : Subgroup PSL(2, ℂ)} (hΓ : Γ.IsTorsionFreeKleinian)
+    (hfg : Γ.FG) : Nonempty (TauCeti.GrushkoDecomposition Γ) := by
+  sorry
+
+/-- 10.4 For every Grushko decomposition of a finitely generated torsion-free Kleinian group, each
+freely indecomposable factor and the free factor are isomorphic to subgroups of torsion-free
+Kleinian groups of finite covolume. -/
+theorem exists_grushkoDecomposition_cofinite {Γ : Subgroup PSL(2, ℂ)}
+    (hΓ : Γ.IsTorsionFreeKleinian) (hfg : Γ.FG) (D : TauCeti.GrushkoDecomposition Γ) :
+    (∀ i, ∃ Δ : Subgroup PSL(2, ℂ), Δ.IsTorsionFreeKleinian ∧ Δ.IsCofiniteKleinian ∧
+      ∃ f : D.factor i →* Δ, Function.Injective f) ∧
+    ∃ Δ : Subgroup PSL(2, ℂ), Δ.IsTorsionFreeKleinian ∧ Δ.IsCofiniteKleinian ∧
+      ∃ f : FreeGroup (Fin D.q) →* Δ, Function.Injective f := by
   sorry
 
 end
