@@ -269,6 +269,7 @@ body:
         - DeformationAndDerivedPatchingAlgebra
         - DeformationAndDerivedPatchingAlgebraPartII
         - DegreeOfRationalApproximation
+        - DeligneLusztigTheory
         - DeligneWeightsAndPurity
         - DeligneWeightsAndPurityPartII
         - DelsarteTheoryOfCodesAndDesigns
@@ -452,6 +453,7 @@ body:
         - GeneralAlgebraicKTheory
         - GeneralAlgebraicKTheoryPartII
         - GeneralEllipticBoundaryProblems
+        - GeneralTheoryOfProcesses
         - GeneralizedCohomology
         - GenericDoublePointInterpolation
         - GenericQuantumGroupTensorCategories
@@ -509,6 +511,7 @@ body:
         - HabiroRings
         - HadamardProductsAndDFiniteSeries
         - HalfIntegralWeightModularForms
+        - HallAlgebraOfFiniteAbelianPGroups
         - HamiltonJacobiAndConservationLaws
         - HamiltonianCycles
         - HamiltonianFloerOperations
@@ -925,6 +928,7 @@ body:
         - QuantumGroups
         - QuantumGroupsAtRootsOfUnity
         - QuantumOptimization
+        - QuantumTypeAWebs
         - QuasiHopfAlgebrasAndTwists
         - QuasiMonteCarloSparseGridsAndTractability
         - QuasiRiemannHypothesis
@@ -1001,6 +1005,7 @@ body:
         - RootSystemsPartII
         - RotationDiscrepancy
         - RuinTheory
+        - RulerAndCompassConstructions
         - RungeKuttaOrderTheoryAndBSeries
         - RungePhenomenonAndLebesgueConstants
         - RuntimeAnalysisOfEvolutionaryAlgorithms
@@ -1029,6 +1034,7 @@ body:
         - SelmerIwasawaCohomologyPartII
         - SemiRiemannianFoundations
         - SemilinearWaveEquations
+        - SemimartingaleIntegration
         - SemiringSchemes
         - SequentCalculusAndCutElimination
         - SeriesOfIndependentRandomVariables

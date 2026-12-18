@@ -1071,7 +1071,7 @@ bound and filtered crystalline comparison.)
 - A noncrystalline Tate-curve extension has monodromy of rank one and is
   outside the crystalline Wach category, even though it is de Rham.
 
-*Needs:* PhiGammaModulesAndIwasawaCohomology §§6.0–6.1;
+*Needs:* PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 and 6.4a;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.26(ii);
 PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
@@ -1185,7 +1185,7 @@ special WD model of Layer 4 retains nonzero monodromy under these comparisons.
 ### Dependencies
 
 The period, cohomology, PEL and analytic suppliers named above, including
-PhiGammaModulesAndIwasawaCohomology §§6.0–6.1, and, for §§0.2a–0.3,
+PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 and 6.4a, and, for §§0.2a–0.3,
 GL2AutomorphicRepresentationsAndTransfer §§R17.3.8a–R17.3.8d and
 HilbertModularVarietiesAndShimuraCurves §§R18.5.16a–R18.5.16b.
 The geometric
@@ -2486,9 +2486,9 @@ all-unit/uniformizer comparison is obtained by the intervening argument of
 
 ### 5.2 Good-prime crystalline and Wach factors
 
-For every classical `k≥2` at `p∤N`, identify `D_cris` of `M_f` with the projector factor, with degrees `0,k−1` and `φ`-polynomial `X²−a_pX+ψ(p)p^{k−1}`. No ordinarity or Fontaine–Laffaille range is required for characteristic-zero crystallinity: for `p<k` the crystalline comparison and its Frobenius polynomial come from the classical branch of §4.5, not from a comparison restricted to `p≥k`. For a fixed lattice use §0.5's Wach interface after declaring the precise dual/Tate twist needed by its weight convention. Use PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 for all primes and finite coefficient fields. On the odd-prime, `ℤ_p`-coefficient overlap, §0.5 identifies its embedded lattice with R07.4.26(ii)'s `N(T)` and transports the Kisin–Ren comparison. The quotient `N(T)/π` is an integral lattice; only after inverting `p` does it equal `D_cris(T[1/p])`. Transport `φ` and filtration. A chosen semilinear Frobenius matrix changes by `U⁻¹Pφ(U)`, not ordinary conjugation. Match the Euler roots used by regulator applications after a splitting coefficient extension, and require distinct roots before separating eigenlines or dividing by their difference.
+For every classical `k≥2` at `p∤N`, identify `D_cris` of `M_f` with the projector factor, with degrees `0,k−1` and `φ`-polynomial `X²−a_pX+ψ(p)p^{k−1}`. No ordinarity or Fontaine–Laffaille range is required for characteristic-zero crystallinity: for `p<k` the crystalline comparison and its Frobenius polynomial come from the classical branch of §4.5, not from a comparison restricted to `p≥k`. For a fixed lattice use §0.5's Wach interface after declaring the precise dual/Tate twist needed by its weight convention. Use PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 and 6.4a for all primes and finite coefficient fields. On the odd-prime, `ℤ_p`-coefficient overlap, §0.5 identifies its embedded lattice with R07.4.26(ii)'s `N(T)` and transports the Kisin–Ren comparison. The quotient `N(T)/π` is an integral lattice; only after inverting `p` does it equal `D_cris(T[1/p])`. Transport `φ` and filtration. A chosen semilinear Frobenius matrix changes by `U⁻¹Pφ(U)`, not ordinary conjugation. Match the Euler roots used by regulator applications after a splitting coefficient extension, and require distinct roots before separating eigenlines or dividing by their difference.
 
-*Needs:* [4.5 Geometric coefficient-prime comparison](#45-geometric-coefficient-prime-comparison); [1.6 Integral newform structures](#16-integral-newform-structures); [0.5 Wach modules of crystalline lattices](#05-wach-modules-of-crystalline-lattices); PhiGammaModulesAndIwasawaCohomology §§6.0–6.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.26(ii).
+*Needs:* [4.5 Geometric coefficient-prime comparison](#45-geometric-coefficient-prime-comparison); [1.6 Integral newform structures](#16-integral-newform-structures); [0.5 Wach modules of crystalline lattices](#05-wach-modules-of-crystalline-lattices); PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 and 6.4a; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.26(ii).
 
 See [A. J. Scholl](https://www.dpmms.cam.ac.uk/~ajs1005/preprints/mf.pdf) — Theorem 1.2.4(ii), p. 2, for `p≥k` only (Remark 1.2.5, p. 2); [Takeshi Saito](https://doi.org/10.1007/s002220050175) — Theorem 1, Invent. Math. 129 (1997), for every `p∤N`, the classical branch of §4.5 (its Hilbert sequel, [Takeshi Saito](https://arxiv.org/pdf/math/0612077v2), records this elliptic case in its introduction, p. 1 of the arXiv version); [F. Diamond, M. Flach and L. Guo](https://arxiv.org/pdf/2512.02348v2) — §1.2, pp. 8–10; §5.4, pp. 58–59.
 
@@ -2555,7 +2555,7 @@ comparison in the small range and no automatic weight-two lift.
 
 ### Dependencies
 
-Layers 1, 3 and 4; §0.5; PhiGammaModulesAndIwasawaCohomology §§6.0–6.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3–R07.4; algebraic-character induction and the labelled period functors.
+Layers 1, 3 and 4; §0.5; PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 and 6.4a; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3–R07.4; algebraic-character induction and the labelled period functors.
 
 ## Layer 6: Integral Hecke families and deformation maps
 
@@ -3479,7 +3479,7 @@ suppliers. The unitary and `GL₃` geometric instances used here are targets of
 
 The Wach construction, including dyadic primes, finite coefficients, lattice
 recovery and filtered reduction, belongs to PhiGammaModulesAndIwasawaCohomology
-§§6.0–6.1. Section 0.5 compares its embedded lattice with the R07 realization
+§§6.0–6.1 and 6.4a. Section 0.5 compares its embedded lattice with the R07 realization
 on their common domain; §5.2 compares it with the specified eigenform lattice.
 
 
@@ -3794,7 +3794,7 @@ coefficients are multiplicative, and at `p | N_f` satisfy
 
 ### From PhiGammaModulesAndIwasawaCohomology
 
-**Sections 6.0–6.1.** Use the embedded integral Wach lattice and its rational
+**Sections 6.0–6.1 and 6.4a.** Use the embedded integral Wach lattice and its rational
 module for crystalline representations over finite unramified `K/ℚ_p`, with
 finite coefficient field `E/ℚ_p` and stable `O_E`-lattice. These sections cover
 all primes, including 2, and ramified coefficient fields. They supply existence,
