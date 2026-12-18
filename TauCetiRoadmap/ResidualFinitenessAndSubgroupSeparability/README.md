@@ -35,11 +35,12 @@ The headline theorems are these.
   RF groups is RF.
 - *Graphs of groups (Hempel's criterion).* The fundamental group of a finite graph of finite
   groups is virtually free. Consider a finite graph of groups with vertex groups `A_v`. Suppose
-  each `A_v` carries a family of finite-index normal subgroups, with trivial intersection, in
-  whose topology the edge groups are closed. Suppose also that the families can be shrunk
-  compatibly along every edge. Then the fundamental group is RF and its vertex groups are
-  separable. In particular amalgams and HNN extensions of RF groups over finite groups are RF, and
-  so is an amalgam of two free groups along infinite cyclic subgroups (Baumslag).
+  each `A_v` carries a nonempty family of finite-index normal subgroups, closed under finite
+  intersections and with trivial intersection, in whose topology the edge groups are closed.
+  Suppose also that the families can be shrunk compatibly along every edge. Then the fundamental
+  group is RF and its vertex groups are separable. In particular amalgams and HNN extensions of
+  RF groups over finite groups are RF, and so is an amalgam of two free groups along infinite
+  cyclic subgroups (Baumslag).
 - *Scott's criterion.* Let `X` be a Hausdorff, connected, locally path-connected, semilocally
   simply connected space and let `H ≤ π₁(X)`. Then `H` is separable exactly when every compact
   subset of the cover `X_H` maps injectively into an intermediate finite cover.
@@ -60,17 +61,13 @@ groups. It uses Tau Ceti's residual finiteness of free groups and Malcev's Hopf 
 Stallings graphs, graphs of groups and covering-space classification, and its hyperbolic plane.
 FreeGroupsAndLimitGroups supplies Stallings graphs, Bass–Serre theory and the combinatorial
 surface groups. FuchsianOrbifolds and FuchsianOrbifoldsPartII supply Poincaré's polygon theorem
-and Nielsen cores. BallQuotientsAndComplexHyperbolicLattices supplies Selberg's lemma. This
-roadmap belongs to the family on the path to Agol's virtual Haken theorem. Its results feed:
-
-- RightAngledArtinGroupsAndSpecialCubeComplexes and CubulatedHyperbolicGroupsAreVirtuallySpecial
-  (virtual retracts, Scott's criterion, finite-index transfer);
-- GeometrizationAndItsConsequences, for Hempel's theorem that 3-manifold groups are RF
-  (Malcev, Hempel's criterion);
-- SeifertFiberedSpaces (LERF and virtual retracts of surface groups, finite-index transfer);
-- VirtualPropertiesOfThreeManifoldGroups (finite-index transfer, Selberg, the virtual-fibre
-  lemma, Scott's criterion);
-- TamenessAndTheCoveringTheorem (Burns–Romanovskii).
+and Nielsen cores. BallQuotientsAndComplexHyperbolicLattices supplies Selberg's lemma. The
+results of this roadmap feed SeifertFiberedSpaces (LERF and virtual retracts of surface groups,
+finite-index transfer). Outside this roadmap, they are the separability input on the path to
+Agol's virtual Haken theorem: special cube complexes and cubulated hyperbolic groups (virtual
+retracts, Scott's criterion, finite-index transfer), Hempel's theorem that 3-manifold groups
+are RF (Malcev, Hempel's criterion), and the virtual properties of 3-manifold groups
+(finite-index transfer, Selberg, the virtual-fibre lemma, Scott's criterion, Burns–Romanovskii).
 
 Layer 1 sets up the profinite topology, separability, RF, LERF and induced topologies. Layer 2
 treats finite index. Layer 3 is linear groups and Layer 4 polycyclic groups. Layer 5 is the
@@ -91,7 +88,7 @@ Coxeter groups, and Layer 12 is Scott's theorem and finitely generated Fuchsian 
   refer to this topology.
 - **RF.** Residual finiteness is Mathlib's class `Group.ResiduallyFinite`. No second RF
   predicate is introduced.
-- **LERF.** `Group.IsLERF G : Prop := ∀ H : Subgroup G, H.FG → H.IsSeparable`. "Subgroup
+- **LERF.** `IsLERF G : Prop := ∀ H : Subgroup G, H.FG → H.IsSeparable`. "Subgroup
   separable" is a synonym used in prose only.
 - **Virtual properties.** `G` is *virtually P* when some finite-index subgroup has P. Virtually
   polycyclic and virtually free are defined in Layers 4 and 7.
@@ -172,7 +169,7 @@ and only if `H ⧸ N` is separable in `G ⧸ N`. Route: the quotient map is cont
 Prove the following, with a proof. Let `H ≤ A ≤ G` with `[A : H]` finite and `H` separable in
 `G`. Then there is a finite-index `L ≤ G` with `A ∩ L = H` (Minasyan, Lemma 2.4).
 
-*Needs:* §1.1; Mathlib `Group.ResiduallyFinite`, `residuallyFinite_iff_exists_finiteIndex`,
+*Needs:* §1.1; Mathlib `Group.ResiduallyFinite`, `Group.residuallyFinite_iff_exists_finiteIndex`,
 `QuotientGroup.mk`.
 
 **Checks.**
@@ -231,7 +228,7 @@ and these are exactly the finite-index normal subgroups of `G`, by
 
 ### 1.5 LERF
 
-Define `Group.IsLERF`. Prove the following.
+Define `IsLERF`. Prove the following.
 
 - LERF implies RF.
 - LERF passes to subgroups. Let `A ≤ G` and `H ≤ A` be finitely generated, and `a ∈ A ∖ H`. Then
@@ -331,16 +328,16 @@ and only if `H ∩ G₀` is separable in `G₀`. The route: `H` is a finite unio
 ### 2.3 Subgroups with a normal finite-index piece
 
 Prove the following. Let `H ≤ G`, `G₀ ≤ G` of finite index, `H ∩ G₀` normal in `G₀`, and
-`G₀ ⧸ (H ∩ G₀)` RF. Then `H` is separable in `G`. This is the step "H₀ is obviously separable
-in G₀, so H is separable in G" of MMP §5.1 (proof of Corollary 1.5, Case 1). Route: §1.2 (a
-normal subgroup with RF quotient is separable) and §2.2.
+`G₀ ⧸ (H ∩ G₀)` RF. Then `H` is separable in `G`. MMP §5.1 (proof of Corollary 1.5, Case 1)
+uses this step for virtual fibre subgroups, with `G₀ ⧸ (H ∩ G₀) ≅ ℤ`. Route: §1.2 (a normal
+subgroup with RF quotient is separable) and §2.2.
 
 *Needs:* §§1.2, 2.2.
 
 ### Examples
 
 The finite-index subgroup `2ℤ × ℤ` of `ℤ²` meets the subgroup `H = ⟨(1, 0)⟩` in `2ℤ × 0`, which
-is normal with RF quotient `ℤ/2 × ℤ`. §2.3 applies, and so does the abelian Check of §1.5.
+is normal with RF quotient `ℤ`. §2.3 applies, and so does the abelian Check of §1.5.
 
 ### Dependencies
 
@@ -420,8 +417,7 @@ torsion-free. Deduce the following.
   `Λ ≤ Γ̃`. Then `-1 ∉ Λ`, so `Λ` maps isomorphically to its image. If `λ̄` has finite order `n`,
   then `λ^(2n) = 1`, so `λ = 1`. The image is torsion-free, normal and of finite index.
 
-This is the form in which MMP §5.1 and VirtualPropertiesOfThreeManifoldGroups use Selberg's
-lemma for Kleinian groups.
+This is the form in which MMP §5.1 uses Selberg's lemma for Kleinian groups.
 
 *Needs:* BallQuotientsAndComplexHyperbolicLattices §6.3; Mathlib
 `Matrix.ProjectiveSpecialLinearGroup`, `IsOfFinOrder`.
@@ -440,15 +436,16 @@ Layers 1–2; Mathlib commutative algebra; BallQuotientsAndComplexHyperbolicLatt
 
 ### 4.1 Polycyclic groups
 
-Define `Group.IsPolycyclic G`. It holds when there is a finite chain
+Define `IsPolycyclic G`. It holds when there is a finite chain
 `⊥ = G₀ ≤ G₁ ≤ ⋯ ≤ G_n = ⊤` of subgroups with each `G_i` normal in `G_{i+1}` and each quotient
 `G_{i+1} ⧸ G_i` cyclic. Write it with `Fin (n + 1) → Subgroup G` and Mathlib's `subgroupOf` and
-`IsCyclic`. Define `Group.IsVirtuallyPolycyclic G`: some finite-index subgroup is polycyclic.
+`IsCyclic`. Define `IsVirtuallyPolycyclic G`: some finite-index subgroup is polycyclic.
 Prove the following.
 
 - Subgroups and quotients of polycyclic groups are polycyclic.
 - Extensions of polycyclic groups by polycyclic groups are polycyclic.
-- Polycyclic groups are solvable (`IsSolvable`), and every subgroup is finitely generated.
+- Polycyclic groups are solvable (`Group.IsSolvable`), and every subgroup is finitely generated
+  (Hirsch; see MMP §1).
 - Conversely, a solvable group all of whose subgroups are finitely generated is polycyclic
   (Hirsch). Write the subgroup condition as Mathlib's `WellFoundedGT (Subgroup G)`, the maximal
   condition; prove its equivalence with "every subgroup is finitely generated". Route: the
@@ -459,7 +456,7 @@ Prove the following.
   virtually polycyclic group has a polycyclic normal subgroup of finite index (the normal core).
   Closure under extensions is §5.1.
 
-*Needs:* Mathlib `IsSolvable`, `derivedSeries`, `IsCyclic`, `Subgroup.subgroupOf`,
+*Needs:* Mathlib `Group.IsSolvable`, `Subgroup.derivedSeries`, `IsCyclic`, `Subgroup.subgroupOf`,
 `Subgroup.FG`, `Subgroup.normalCore`; Tau Ceti `MonoidHom.wellFoundedGT_subgroup`.
 
 **Checks.**
@@ -472,7 +469,7 @@ Prove the following.
 ### 4.2 Hirsch length
 
 Prove: the number of infinite factors in a series as in §4.1 does not depend on the series.
-Define `Group.hirschLength G` for polycyclic `G` as this number. Prove:
+Define the *Hirsch length* `h(G)` of a polycyclic `G` as this number. Prove:
 
 - it is additive on extensions;
 - it is unchanged on passing to a subgroup of finite index;
@@ -497,7 +494,7 @@ Prove that a finitely generated nilpotent group is polycyclic. Route: the factor
 left-normed commutators of length `i` in the generators, hence finitely generated. Deduce that
 finitely generated virtually nilpotent groups are virtually polycyclic.
 
-*Needs:* §4.1; Mathlib `lowerCentralSeries`, `Group.IsNilpotent`.
+*Needs:* §4.1; Mathlib `Subgroup.lowerCentralSeries`, `Group.IsNilpotent`.
 
 ### 4.4 Infinite abelian normal subgroups
 
@@ -521,11 +518,11 @@ normal subgroup. Route, proved here:
 
 ### 4.5 Virtually polycyclic groups are LERF
 
-Prove Malcev's theorem: every virtually polycyclic group is LERF. In particular it is RF
-(Hirsch), and so is every finitely generated virtually nilpotent group. By §2.2 it suffices to
-treat `G` virtually polycyclic and `H ≤ G` arbitrary; every subgroup is finitely generated.
-Show that `H` is the intersection of the subgroups `HN` with `N ⊴ G` of finite index. Proved
-here by induction on `h(G)`:
+Prove Malcev's theorem (Malcev 1958; see MMP §1, which states it for polycyclic groups): every
+virtually polycyclic group is LERF. In particular it is RF (Hirsch), and so is every finitely
+generated virtually nilpotent group. By §2.2 it suffices to treat `G` virtually polycyclic and
+`H ≤ G` arbitrary; every subgroup is finitely generated. Show that `H` is the intersection of
+the subgroups `HN` with `N ⊴ G` of finite index. Proved here by induction on `h(G)`:
 
 - If `h(G) = 0`, `G` is finite.
 - Otherwise §4.4 gives an infinite finitely generated abelian `A ⊴ G`. Let `A^m` be the subgroup
@@ -586,8 +583,7 @@ with `G₀ ⧸ N ≅ ℤ` as for virtual fibres of fibred 3-manifolds, is separa
   separable.
 
 This is the separability of virtual fibre subgroups in MMP §5.1 (proof of Corollary 1.5, Case 1)
-and Proposition 5.3. It is consumed by VirtualPropertiesOfThreeManifoldGroups through
-TamenessAndTheCoveringTheorem's dichotomy.
+and Proposition 5.3.
 
 *Needs:* §§1.2, 1.3, 2.2, 4.5, 5.1.
 
@@ -595,10 +591,13 @@ TamenessAndTheCoveringTheorem's dichotomy.
 
 - `G = F₂ ⋊_φ ℤ` (a free-by-cyclic group), `N = F₂`: every finite-index subgroup of `F₂` is
   separable in `G`. So is `N` itself.
-- Finite generation of `N` is used. In `F₂ = ⟨a, b⟩` the kernel `N` of `F₂ → ℤ`, `a ↦ 1`,
-  `b ↦ 0`, is infinitely generated. Its subgroups of index `2` are infinitely many, so the
-  characteristic-subgroup step fails. The conclusion still holds for this `N`, since `F₂` is
-  LERF, but the lemma's proof does not apply.
+- Finite generation of `N` is needed. In `F₂ = ⟨a, b⟩` the kernel `N` of `F₂ → ℤ`, `a ↦ 1`,
+  `b ↦ 0`, is free on the `b_k = aᵏ b a⁻ᵏ`, `k ∈ ℤ`. Let `K` be the kernel of the map
+  `N → ℤ/2` sending `b₀` to `1` and every other `b_k` to `0`, of index 2 in `N`. If a
+  finite-index `L ≤ F₂` contained `K` but not `b₀`, then `L ∩ N = K`, and some `aⁿ` with
+  `n ≥ 1` would lie in `L` and normalize `K`. But `aⁿ K a⁻ⁿ` is the kernel of the map sending
+  `b_n` to `1`, and `b_n ∈ K` lies outside it. So `K` is not separable in `F₂` (§1.2). LERF of
+  `F₂` does not apply, since `K` is not finitely generated.
 
 ### 5.3 P. Hall's theorem for metabelian groups
 
@@ -669,17 +668,17 @@ Layers 1–2.
 
 ### 7.1 M. Hall's theorem
 
-Prove M. Hall's theorem (Wilton, Corollary 3.4). Let `F` be a free group of finite rank and
-`H ≤ F` finitely generated. Then there is a finite-index `F' ≤ F` with `H ≤ F'` and `H` a free
-factor of `F'`. Moreover, for any finite `S ⊆ F ∖ H`, `F'` can be chosen with `S ∩ F' = ∅`.
-Route: the Stallings graph `Γ(H)` is finite and folded (FreeGroupsAndLimitGroups §2.7). For
-each `s ∈ S`, the path reading `s` from the base vertex is either not closed or not defined; add
-it to `Γ(H)` as a hanging path where it leaves the graph and fold. Every letter then labels a
-partial injection of the finite vertex set; extend each to a permutation. The result is a
-finite, complete, folded graph `Γ'` containing `Γ(H)` as a subgraph, in which no `s ∈ S` reads a
-closed path at the base vertex. Its subgroup `F'` has finite index
-(FreeGroupsAndLimitGroups §2.11). A maximal tree of `Γ(H)` extends to one of `Γ'`, so the basis
-of §2.8 for `H` is part of a basis for `F'`.
+Prove M. Hall's theorem. Let `F` be a free group of finite rank and `H ≤ F` finitely generated.
+Then there is a finite-index `F' ≤ F` with `H ≤ F'` and `H` a free factor of `F'` (Wilton,
+Corollary 3.4). Moreover, for any finite `S ⊆ F ∖ H`, `F'` can be chosen with `S ∩ F' = ∅`;
+this clause is proved here, by the route below. Route: the Stallings graph `Γ(H)` is finite and
+folded (FreeGroupsAndLimitGroups §2.7). For each `s ∈ S`, the path reading `s` from the base
+vertex is either not closed or not defined; add it to `Γ(H)` as a hanging path where it leaves
+the graph and fold. Every letter then labels a partial injection of the finite vertex set;
+extend each to a permutation. The result is a finite, complete, folded graph `Γ'` containing
+`Γ(H)` as a subgraph, in which no `s ∈ S` reads a closed path at the base vertex. Its subgroup
+`F'` has finite index (FreeGroupsAndLimitGroups §2.11). A maximal tree of `Γ(H)` extends to one
+of `Γ'`, so the basis of §2.8 for `H` is part of a basis for `F'`.
 
 *Needs:* FreeGroupsAndLimitGroups §2.7, §2.8, §2.11; Tau Ceti
 `Subgroup.finiteIndex_iff_finite_and_isComplete_subgroupGraph`, `Subgroup.subgroupGraph`.
@@ -698,7 +697,7 @@ Prove the following.
 - Free groups of any rank are LERF and have (LR). A finitely generated subgroup of `FreeGroup α`
   lies in `FreeGroup β` for a finite `β ⊆ α`, which is a retract, and §§6.1, 7.1 apply
   (Minasyan, Corollary 5.3).
-- Define `Group.IsVirtuallyFree G`: some finite-index subgroup satisfies Mathlib's
+- Call `G` *virtually free* when some finite-index subgroup satisfies Mathlib's
   `IsFreeGroup`. Virtually free groups are LERF (§2.2).
 - Surface groups with nonempty boundary `S±(g, m + 1)` are LERF, being free
   (FreeGroupsAndLimitGroups §6.2, Tau Ceti `TauCeti/GroupTheory/SurfaceGroup/Free.lean`).
@@ -709,8 +708,9 @@ Prove the following.
 **Checks.**
 
 - `ℤ × ℤ/2` contains `ℤ` with index 2, so it is virtually free and LERF.
-- `ℤ²` is not virtually free, since a free group containing `ℤ²` with finite index would be
-  abelian of rank 2. It is LERF by the §1.5 Check, not by this section.
+- `ℤ²` is not virtually free: a finite-index subgroup of `ℤ²` is free abelian of rank 2, and a
+  free group is abelian only when its rank is at most 1. It is LERF by the §1.5 Check, not by
+  this section.
 
 ### Dependencies
 
@@ -802,16 +802,18 @@ Theorem 3.7). Let `𝔸` be a graph of groups over a finite connected graph, wit
 `G = π₁(𝔸, T)`. Suppose that for each vertex `v` there is a family `𝒩_v` of finite-index normal
 subgroups of `A_v` such that:
 
-- (H1) `𝒩_v` is closed under finite intersections and `⋂ 𝒩_v = 1`;
+- (H1) `𝒩_v` is nonempty, closed under finite intersections, and `⋂ 𝒩_v = 1`;
 - (H2) for each dart `e` at `v` and each `a ∈ A_v ∖ α_e(A_e)` there is `N ∈ 𝒩_v` with
   `a ∉ α_e(A_e) N`;
 - (H3) for every family `(N_v ∈ 𝒩_v)` there is a family `(M_v ∈ 𝒩_v)` with `M_v ≤ N_v` and
   `α_e⁻¹(M_{src e}) = ω_e⁻¹(M_{tgt e})` for every dart `e`.
 
-Then `G` is RF, and every vertex group is separable in `G`. Moreover `G` induces on each `A_v`
-the topology with the `N ∈ 𝒩_v` as a basis at `1`. So if `𝒩_v` contains every finite-index
-normal subgroup of `A_v`, `G` induces the full profinite topology on `A_v` (§1.6), which is
-the efficiency of WZ Definition 1.7. Proved here.
+Then `G` is RF, and every vertex group is separable in `G`. Moreover every `N ∈ 𝒩_v` contains
+`K ∩ A_v` for some finite-index normal `K ⊴ G`, so the topology `G` induces on `A_v` is at least
+as fine as the one with the `N ∈ 𝒩_v` as a basis at `1`. So if `𝒩_v` contains every
+finite-index normal subgroup of `A_v`, `G` induces the full profinite topology on `A_v` (§1.6).
+This gives residual finiteness and the vertex-group clauses of the efficiency of WZ Definition
+1.7. Proved here.
 
 - Let `g ∈ G` be nontrivial or outside `A_v`. Its normal form (Tau Ceti
   `TauCeti.GraphOfGroups.normalForm`) involves finitely many vertex-group letters, each outside
@@ -822,10 +824,10 @@ the efficiency of WZ Definition 1.7. Proved here.
   `G`. The image of the normal form is still reduced, so `g` survives (FreeGroupsAndLimitGroups
   §4.3).
 - The quotient group is RF by §9.1.
-- For the induced topology: given `N ∈ 𝒩_v`, shrink the family `(N, A_w, …)` by (H3) to a
-  compatible `(M_w)` with `M_v ≤ N`. The composite of `G → π₁(A_w ⧸ M_w)` with the
-  homomorphism of §9.1 to a finite group, injective on vertex groups, has a kernel `K` with
-  `K ∩ A_v = M_v ≤ N`.
+- For the induced topology: given `N ∈ 𝒩_v`, shrink by (H3) the family with `N` at `v` and
+  any member of `𝒩_w` at each `w ≠ v` to a compatible `(M_w)` with `M_v ≤ N`. The composite
+  of `G → π₁(A_w ⧸ M_w)` with the homomorphism of §9.1 to a finite group, injective on vertex
+  groups, has a kernel `K` with `K ∩ A_v = M_v ≤ N`.
 
 *Needs:* §§1.6, 9.1; FreeGroupsAndLimitGroups §4.3; Tau Ceti `TauCeti.GraphOfGroups.normalForm`,
 `TauCeti.GraphOfGroups.π₁Tree.lift`.
@@ -839,6 +841,9 @@ the efficiency of WZ Definition 1.7. Proved here.
   `x x̄⁻¹` (with `x̄` the copy of `x` in the second factor) is nontrivial in `D`. Every
   homomorphism to a finite group agrees on the two copies of `C`, hence on `x` and `x̄`, and so
   kills it. So `D` is not RF.
+- The induced topology can be strictly finer than the one of `𝒩_v`. For one vertex, no edges,
+  `A_v = ℤ` and `𝒩_v = {2ᵏℤ : k ≥ 0}`, (H1)–(H3) hold and `G = ℤ` induces the full profinite
+  topology on `A_v`, in which `3ℤ` is open but contains no `2ᵏℤ`.
 
 ### 9.3 Amalgams and HNN extensions over finite groups
 
@@ -1367,25 +1372,26 @@ FreeGroupsAndLimitGroups Layer 6.
 
 ## Downstream consumers
 
-- **RightAngledArtinGroupsAndSpecialCubeComplexes**: virtual retracts are separable (§6.1), for
-  the Haglund–Wise canonical retraction; separability across finite index (§2.2); Scott's
-  criterion (§10.2); RF of linear groups (§3.2).
-- **CubulatedHyperbolicGroupsAreVirtuallySpecial**: Scott's criterion in the form of AGM 2016
-  §5.5 (§10.2); finite-index transfer (§2.2); §1.2 (Minasyan Lemma 2.4).
-- **RelativelyHyperbolicGroupsAndDehnFilling**: §§1.2, 2.2 for MMP §2.
-- **GeometrizationAndItsConsequences**: Malcev (§3.2) and Hempel's criterion (§9.2), for
-  Hempel's theorem that π₁ of every compact 3-manifold is RF.
-- **VirtualPropertiesOfThreeManifoldGroups**: separability across finite index and LERF of
-  subgroups and finite-index overgroups (§§1.5, 2.2); Selberg's lemma for Kleinian groups
-  (§3.3); the virtual-fibre lemma (§5.2); Scott's criterion (§10.2). It carries out the
-  3-manifold LERF assembly.
-- **TamenessAndTheCoveringTheorem**: Burns–Romanovskii (§8.2), for reducing Corollary 9.4 to
-  freely indecomposable groups.
 - **SeifertFiberedSpaces**: LERF of subgroups and finite-index overgroups (§§1.5, 2.2), so that
   products with finite groups preserve LERF; separability of preimages under quotient maps
   (§1.2), for subgroups containing a power of the fibre; Selberg's lemma (§3.3); LERF and
   property (LR) of surface groups (§12.5), and LERF of finitely generated Fuchsian groups
   (§12.6).
+
+Further applications, outside this roadmap, on the path to Agol's virtual Haken theorem:
+
+- special cube complexes: virtual retracts are separable (§6.1), for the Haglund–Wise canonical
+  retraction; separability across finite index (§2.2); Scott's criterion (§10.2); RF of linear
+  groups (§3.2);
+- cubulated hyperbolic groups: Scott's criterion in the form of AGM 2016 §5.5 (§10.2);
+  finite-index transfer (§2.2); §1.2 (Minasyan Lemma 2.4);
+- relatively hyperbolic groups: §§1.2, 2.2 for MMP §2;
+- Hempel's theorem that π₁ of every compact 3-manifold is RF: Malcev (§3.2) and Hempel's
+  criterion (§9.2);
+- virtual properties of 3-manifold groups: separability across finite index and LERF of
+  subgroups and finite-index overgroups (§§1.5, 2.2); Selberg's lemma for Kleinian groups
+  (§3.3); the virtual-fibre lemma (§5.2); Scott's criterion (§10.2); Burns–Romanovskii (§8.2),
+  for the reduction to freely indecomposable groups.
 
 ## Scope and ownership
 
@@ -1413,36 +1419,28 @@ Left to other roadmaps:
 - Residually free and fully residually free groups, and `G`-separation by a group `H`:
   FreeGroupsAndLimitGroups §§5.3, 8.1. Residual freeness implies RF through
   `FreeGroup.instResiduallyFinite`; this roadmap does not restate it.
-- Special and virtually special groups: PolyhedralAndCubicalComplexesDictionary §9.4
-  (TauCetiRoadmap PR #6414). Their separability properties are
-  RightAngledArtinGroupsAndSpecialCubeComplexes's.
+- Special and virtually special groups: PolyhedralAndCubicalComplexesDictionary §9.4.
 - Bass–Serre theory, Kurosh, surface-group presentations and their finite-index subgroups:
   FreeGroupsAndLimitGroups Layers 2, 4 and 6.
 - Poincaré's polygon theorem, Dirichlet polygons, Nielsen cores and their doubles:
   FuchsianOrbifolds, FuchsianOrbifoldsPartII.
-- Separability that needs hyperbolicity or cube complexes, including QCERF, Haglund–Wise
-  canonical completion and retraction, and separability of quasiconvex subgroups of virtually
-  special groups: RightAngledArtinGroupsAndSpecialCubeComplexes, CubicalHierarchiesAndCombination
-  and CubulatedHyperbolicGroupsAreVirtuallySpecial. MMP's relatively quasiconvex separation:
-  RelativelyHyperbolicGroupsAndDehnFilling.
-- Hempel's theorem that 3-manifold groups are RF: GeometrizationAndItsConsequences, which
-  consumes §§3.2 and 9.2. This roadmap states only the group-theoretic criterion.
-- LERF of Seifert fibred manifold groups: SeifertFiberedSpaces. All 3-manifold LERF assembly:
-  VirtualPropertiesOfThreeManifoldGroups.
-- RFRS: RightAngledArtinGroupsAndSpecialCubeComplexes.
+- LERF of Seifert fibred manifold groups: SeifertFiberedSpaces.
 - Profinite groups and their cohomology: Mathlib and ProfiniteCohomology.
 
 Not treated here: conjugacy separability; double-coset and product separability
 (Ribes–Zalesskii, Niblo); profinite rigidity and Grothendieck pairs; residual `p`-finiteness
 beyond Tau Ceti's free-group result; LERF of cyclic amalgams of free groups
 (Brunner–Burns–Solitar); property (LR) for Fuchsian groups with torsion, which do not embed
-in a right-angled Coxeter group.
+in a right-angled Coxeter group; separability that needs hyperbolicity or cube complexes,
+including QCERF, Haglund–Wise canonical completion and retraction, RFRS, the separability of
+virtually special groups and of their quasiconvex subgroups, and MMP's relatively quasiconvex
+separation; Hempel's theorem that 3-manifold groups are RF, of which this roadmap states only
+the group-theoretic criterion (§9.2); LERF of 3-manifold groups other than Seifert fibred ones.
 
-Prior art. The Office Hours roadmap RightAngledArtinGroups (TauCetiRoadmap PR #6806) treats
-right-angled Coxeter groups through Mathlib's `CoxeterMatrix.Group`, as Layer 11 does. It has no
-separability content. The Dictionary roadmaps (CoarseGeometryOfGroupsDictionary;
-PolyhedralAndCubicalComplexesDictionary, TauCetiRoadmap PR #6414) define no object of this
-roadmap.
+Prior art. The roadmap RightAngledArtinGroups treats right-angled Coxeter groups through
+Mathlib's `CoxeterMatrix.Group`, as Layer 11 does. It has no separability content. The
+Dictionary roadmaps (CoarseGeometryOfGroupsDictionary; PolyhedralAndCubicalComplexesDictionary)
+define no object of this roadmap.
 
 ## Exact supplier contracts
 
@@ -1464,8 +1462,8 @@ roadmap.
   `Ideal.iInf_pow_eq_bot_of_isLocalRing`; §3.1.
 - `Matrix.GeneralLinearGroup`, `Matrix.SpecialLinearGroup`,
   `Matrix.ProjectiveSpecialLinearGroup`, `RingHom.mapMatrix`; Layer 3.
-- `IsSolvable`, `derivedSeries`, `lowerCentralSeries`, `Group.IsNilpotent`, `IsCyclic`,
-  `Subgroup.centralizer`; Layer 4.
+- `Group.IsSolvable`, `Subgroup.derivedSeries`, `Subgroup.lowerCentralSeries`,
+  `Group.IsNilpotent`, `IsCyclic`, `Subgroup.centralizer`; Layer 4.
 - `IsFreeGroup`, `FreeGroup`, `Monoid.Coprod`, `Monoid.CoprodI`, `Monoid.PushoutI`,
   `HNNExtension`; Layers 7–9.
 - `IsCoveringMap`, `Topology.CWComplex`, `DeltaGeneratedSpace`; Layer 10.
@@ -1485,8 +1483,10 @@ roadmap.
   `Subgroup.finiteIndex_iff_finite_and_isComplete_subgroupGraph`,
   `Subgroup.index_eq_natCard_subgroupGraph`; §7.1.
 - `TauCeti/GroupTheory/GraphOfGroups/`: `TauCeti.GraphOfGroups`,
-  `TauCeti.GraphOfGroups.π₁Tree`, `TauCeti.GraphOfGroups.π₁Tree.lift`,
-  `TauCeti.GraphOfGroups.normalForm`; Layer 9.
+  `TauCeti.GraphOfGroups.π₁Tree`, `TauCeti.GraphOfGroups.π₁Tree.of`,
+  `TauCeti.GraphOfGroups.π₁Tree.lift`, `TauCeti.GraphOfGroups.normalForm`; Layer 9.
+- `TauCeti/Combinatorics/Graph/Serre/SpanningTree.lean`: `TauCeti.SerreGraph.SpanningTree`, the
+  maximal tree `T` of `π₁(𝔸, T)`; Layer 9.
 - `TauCeti/GroupTheory/SurfaceGroup/`: `TauCeti.SurfaceGroup.Orientable`,
   `TauCeti.SurfaceGroup.Nonorientable`, `Free.lean`; Layers 7, 12.
 - `TauCeti/GroupTheory/CompositionSeries/Refinement.lean`; §4.2.
@@ -1543,8 +1543,8 @@ roadmap.
 - [AFW] M. Aschenbrenner, S. Friedl, H. Wilton, *3-manifold groups*, EMS Series of Lectures in
   Mathematics, 2015; arXiv:1205.0202. Items (A.17), (A.18), (A.20), (C.25).
 - [MMP] J. F. Manning, E. Martínez-Pedroza, *Separation of relatively quasiconvex subgroups*,
-  Pacific J. Math. 244 (2010), 309–334; arXiv:0811.4001. Lemma 2.2, Corollary 2.4, §5.1, Proposition
-  5.3.
+  Pacific J. Math. 244 (2010), 309–334; arXiv:0811.4001. §1, Lemma 2.2, Corollary 2.4, §5.1,
+  Proposition 5.3.
 - [AGM 2016] I. Agol, D. Groves, J. F. Manning, *An alternate proof of Wise's malnormal special
   quotient theorem*, Forum Math. Pi 4 (2016); arXiv:1405.0726. §5.5 (Scott's criterion).
 - [Minasyan] A. Minasyan, *Virtual retraction properties in groups*, Int. Math. Res. Not. 2021;

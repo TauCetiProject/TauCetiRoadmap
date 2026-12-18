@@ -3,6 +3,8 @@ import TauCeti.GroupTheory.ResiduallyFinite
 import TauCeti.GroupTheory.SurfaceGroup.Basic
 import TauCeti.AlgebraicTopology.UniversalCover.Classification.SubgroupQuotient
 import TauCeti.Analysis.Complex.Fuchsian.Covolume
+import TauCeti.GroupTheory.GraphOfGroups.Presentation
+import TauCeti.Combinatorics.Graph.Serre.SpanningTree
 
 /-!
 # Residual finiteness and subgroup separability: target signatures
@@ -80,6 +82,13 @@ profinite topology on `H`. -/
 theorem inducesFullProfiniteTopology_of_forall_isSeparable (H : Subgroup G)
     (h : ∀ H' : Subgroup H, H'.FiniteIndex → (H'.map H.subtype).IsSeparable) :
     InducesFullProfiniteTopology H := sorry
+
+/-- 1.6 `G` induces the full profinite topology on `H` exactly when the map of profinite
+completions induced by the inclusion `H ≤ G` is injective. -/
+theorem inducesFullProfiniteTopology_iff_injective (H : Subgroup G) :
+    InducesFullProfiniteTopology H ↔
+      Function.Injective (ProfiniteGrp.profiniteCompletion.map (GrpCat.ofHom H.subtype)) :=
+  sorry
 
 /-! ## Layer 2: finite index -/
 
@@ -192,7 +201,33 @@ theorem isLERF_coprod {A B : Type*} [Group A] [Group B] (hA : IsLERF A) (hB : Is
 theorem residuallyFinite_coprod {A B : Type*} [Group A] [Group B] [Group.ResiduallyFinite A]
     [Group.ResiduallyFinite B] : Group.ResiduallyFinite (Monoid.Coprod A B) := sorry
 
-/-! ## Layer 9: amalgams over finite groups -/
+/-! ## Layer 9: graphs of groups -/
+
+open TauCeti.GraphOfGroups in
+/-- 9.1 (Serre, *Trees*, II.2.6, Proposition 11) The fundamental group of a finite graph of
+finite groups is virtually free. The graph is connected, since it has a spanning tree `T`. -/
+theorem exists_finiteIndex_isFreeGroup_π₁Tree {Γ : TauCeti.SerreGraph} [Finite Γ.V] [Finite Γ.E]
+    (𝔸 : TauCeti.GraphOfGroups Γ) [∀ v, Finite (𝔸.vertexGroup v)] (T : Γ.SpanningTree) :
+    ∃ K : Subgroup (π₁Tree 𝔸 T.darts), K.FiniteIndex ∧ IsFreeGroup K := sorry
+
+open TauCeti.GraphOfGroups in
+/-- 9.2 Hempel's criterion. Let `𝔸` be a graph of groups over a finite connected graph, and for
+each vertex `v` let `𝒩 v` be a nonempty family of finite-index normal subgroups of `A_v`, closed
+under finite intersections with trivial intersection (H1), in whose topology every edge group
+`α_e(A_e)` at `v` is closed (H2), and which can be shrunk to families compatible along every dart
+(H3). Then `π₁(𝔸, T)` is residually finite and every vertex group is separable in it. -/
+theorem hempel_criterion {Γ : TauCeti.SerreGraph} [Finite Γ.V] [Finite Γ.E]
+    (𝔸 : TauCeti.GraphOfGroups Γ) (T : Γ.SpanningTree)
+    (𝒩 : ∀ v, Set (Subgroup (𝔸.vertexGroup v))) (hne : ∀ v, (𝒩 v).Nonempty)
+    (hfi : ∀ v, ∀ N ∈ 𝒩 v, N.Normal ∧ N.FiniteIndex)
+    (hinf : ∀ v, ∀ N ∈ 𝒩 v, ∀ M ∈ 𝒩 v, N ⊓ M ∈ 𝒩 v) (hbot : ∀ v, ⨅ N ∈ 𝒩 v, N = ⊥)
+    (hH2 : ∀ (e : Γ.E) (a : 𝔸.vertexGroup (Γ.src e)), a ∉ (𝔸.α e).range →
+      ∃ N ∈ 𝒩 (Γ.src e), a ∉ (𝔸.α e).range ⊔ N)
+    (hH3 : ∀ N : ∀ v, Subgroup (𝔸.vertexGroup v), (∀ v, N v ∈ 𝒩 v) →
+      ∃ M : ∀ v, Subgroup (𝔸.vertexGroup v), (∀ v, M v ∈ 𝒩 v ∧ M v ≤ N v) ∧
+        ∀ e : Γ.E, (M (Γ.src e)).comap (𝔸.α e) = (M (Γ.tgt e)).comap (𝔸.ω e)) :
+    Group.ResiduallyFinite (π₁Tree 𝔸 T.darts) ∧
+      ∀ v, (π₁Tree.of (𝔸 := 𝔸) T.darts v).range.IsSeparable := sorry
 
 /-- 9.3 Baumslag: an amalgam of finitely many residually finite groups over a finite group is
 residually finite. Finitely many factors are needed: with `H = ℤ/2` and factors `A_{n_i}`,
