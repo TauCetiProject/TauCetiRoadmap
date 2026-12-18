@@ -49,7 +49,7 @@ cyclotomic quotients with `V_𝒜(Λ) ≅ K₀(R^Λ)`; this roadmap identifies t
 geometric basis. **EtaleDualityAndPerverseSheaves** supplies perverse sheaves, intersection
 complexes, weights, the decomposition theorem over `𝔽̄_q` and over `ℂ`, and the transfer between
 them. **FourierDeligneTransform** supplies the transform that changes the orientation of `Γ`.
-The open **CyclotomicHeckeAlgebras** and **TensorProductAlgebrasAndKnotHomology** roadmaps consume
+The **CyclotomicHeckeAlgebras** and **TensorProductAlgebrasAndKnotHomology** roadmaps consume
 Layers 5, 6 and 8.
 
 **Layers.**
@@ -157,8 +157,10 @@ depending on the degree, so that the groups are well defined; that they are inde
 choice of `(P, W)` presenting `X`; and that `H^*_G(X)` is a graded ring and `H^G_*(X)` a graded
 `H^*_G(pt)`-module. For a complex `K` on `X` that is a direct sum of shifts of `G`-equivariant
 perverse sheaves (§2.1), the same construction gives `H^j_G(X, K)` (Schiffmann §1.5, (1.33), with
-`Γ = U_N`). Gradings: Varagnolo–Vasserot (1.4) put `H^G_*(X)` in the grading of `H^(−*)_G(X, D)`; Layer 4 states
-which grading it uses at each step.
+`Γ = U_N`). Gradings: `H^G_*` is graded homologically as displayed, so `H^G_j(pt) = H^(−j)_G(pt)`
+and the fundamental class of an irreducible `X` of dimension `d` lies in `H^G_(2d)(X)`.
+Varagnolo–Vasserot (1.4) grade cohomologically, `H^G_j(X)^(VV) = H^j_G(X, D_X)`, which is
+`H^G_(−j)(X)` here.
 
 *Needs:* AlgebraicModuliForArithmeticGeometry §1.3; EtaleCohomologyFoundations §§F.2.2, F.2.5, F.5,
 F.6; EtaleDualityAndPerverseSheaves §4.4.
@@ -223,15 +225,17 @@ the trivial action of `GL₁` admits no paving, and `H^(BM)_1(𝔾_m) ≠ 0`.
 For a `T`-variety `X` with finite fixed-point set `X^T` and `i : X^T → X`, prove that
 `i_* : H^T_*(X^T) → H^T_*(X)` becomes an isomorphism after inverting the nonzero characters
 appearing in the tangent representations at the fixed points; for `X` smooth at `x ∈ X^T`, the
-restriction of `[X]` to `x` is the Euler class `eu(T*_xX)`, the product of the weights of the
-cotangent space (Varagnolo–Vasserot §2.10, §2.17). Combined with §0.4, `H^T_*(X)` is torsion-free
+self-intersection `i_x^*i_(x*)1` is the Euler class `eu(T_xX)`, the product of the `T`-weights
+of the tangent space, so `[X] = Σ_x i_(x*)1/eu(T_xX)` after localization (Varagnolo–Vasserot
+§§2.10, 2.17). Combined with §0.4, `H^T_*(X)` is torsion-free
 over `P_T` and embeds into `⊕_(x ∈ X^T) Frac(P_T)` (Varagnolo–Vasserot Lemma 2.18).
 
 *Needs:* §§0.1–0.4.
 
-**Checks.** `X = ℙ¹` with `T` acting by `(t₁, t₂)·[x : y] = [t₁x : t₂y]`: two fixed points, Euler
-classes `±(χ₁ − χ₂)`, and `[ℙ¹] = [0]/(χ₂ − χ₁) + [∞]/(χ₁ − χ₂)` in the localized module, up to the
-sign convention for cotangent weights fixed in the statement.
+**Checks.** `X = ℙ(𝕜²)` with the diagonal torus: the fixed points are the coordinate lines
+`L₁ = 𝕜e₁`, `L₂ = 𝕜e₂`, the tangent space at `L` is `Hom(L, 𝕜²/L)`, of weight `χ₂ − χ₁` at `L₁`
+and `χ₁ − χ₂` at `L₂`, so `[ℙ¹] = ([L₁] − [L₂])/(χ₂ − χ₁)`; applying the pushforward to a point,
+of degree `−2` in `P_T`-degrees, gives `(1 − 1)/(χ₂ − χ₁) = 0`, as it must, since `H^T_2(pt) = 0`.
 
 ### 0.6 Convolution algebras and Ext algebras
 
@@ -240,23 +244,51 @@ Let `M₁, M₂, M₃` be smooth `G`-varieties, `π_a : M_a → N` proper `G`-ma
 `H^G_*(Z₁₂) × H^G_*(Z₂₃) → H^G_*(Z₁₃)`, `c ⋆ c′ = p₁₃*(p₁₂^*c ∩ p₂₃^*c′)`, with the refined
 intersection relative to the smooth `M₁ × M₂ × M₃` (Chriss–Ginzburg §2.7, as cited by Webster,
 *Weighted KLR algebras*, §4.2). Prove associativity, that `[Δ_(M_a)]` is the unit of
-`H^G_*(Z_(aa))`, and that `H^G_*(M_a)` (with `Z_(a,pt) = M_a`) is a left module. Prove the
-comparison (Chriss–Ginzburg Prop. 8.6.35, as cited by Varagnolo–Vasserot Lemma 1.8(b), there in the
-non-equivariant form, and extended to the equivariant one by the same proof):
+`H^G_*(Z_(aa))`, and that `H^G_*(M_a)` (with `Z_(a,pt) = M_a`) is a left module. With `d_a = dim M_a`
+(each `M_a` of pure dimension), convolution maps `H^G_i(Z₁₂) × H^G_k(Z₂₃)` to `H^G_(i+k−2d₂)(Z₁₃)`.
 
-    H^G_*(M_a ×_N M_b) ≅ Ext^•_G(π_(b!)ℚ̄_ℓ[2 dim M_b], π_(a!)ℚ̄_ℓ) up to the shift recorded in the statement,
+*Equivariant Ext.* For `G`-equivariant complexes `A`, `B` on `N` that are direct sums of shifts of
+`π_(a!)ℚ̄_ℓ` and of `G`-equivariant perverse sheaves, let `A_N`, `B_N` be the complexes they descend
+to on the mixed space `N_N = N ×^G U_N` (pull back to `N × U_N` and descend along the principal
+`G`-bundle `N × U_N → N_N`, §2.1; for `A = π_(a!)ℚ̄_ℓ`, `A_N = π_(a,N!)ℚ̄_ℓ` with
+`π_(a,N) : M_(a,N) → N_N`), and define `Ext^j_G(A, B) = Hom(A_N, B_N[j])` for `N ≫ j`, with the
+transition maps of §0.1 and Yoneda composition. This is the only equivariant Ext group used, and
+no equivariant derived category is built.
 
-compatible with convolution and Yoneda product, where `Ext^•_G(A, B)` for direct sums of shifted
-`G`-equivariant semisimple complexes means `H^•_G(N, RHom(A, B))` in the Borel model of §0.1. The
-non-equivariant version is the same with `G` trivial. The comparison is the only place where an
-equivariant Ext group is used, and it is used as a definition of the left side; no equivariant
-derived category is built here.
+*The comparison.* Prove that for every `j`
 
-*Needs:* §§0.1–0.3; EtaleCohomologyFoundations §§F.2.1, F.5.
+    Ext^j_G(π_(a!)ℚ̄_ℓ, π_(b!)ℚ̄_ℓ) ≅ H^G_(2d_b − j)(Z_(ab)),
 
-**Checks.** `M₁ = M₂ = N` and `π` the identity: `Z = N`, convolution is cup product and the
-comparison is `H^G_*(N) ≅ H^(2 dim N − *)_G(N)`. `N = pt`, `M = ℙ¹`: `H_*(ℙ¹ × ℙ¹) ≅ End(H^*(ℙ¹))`,
-the `2 × 2` matrices.
+with Tate twist `(−d_b)` on the right over a finite field, such that `1 ∈ Ext⁰_G(π_(a!)ℚ̄_ℓ, π_(a!)ℚ̄_ℓ)`
+goes to `[Δ_(M_a)]` and Yoneda composition goes to convolution, in the order for which
+`Ext^•_G(π_(a!)ℚ̄_ℓ, π_(a!)ℚ̄_ℓ)` and `H^G_*(Z_(aa))` act compatibly on the left of
+`Ext^•_G(π_(a!)ℚ̄_ℓ, D_N) ≅ H^G_*(M_a)` (Varagnolo–Vasserot (1.7)–(1.9) and Lemma 1.8). For
+`L_a = π_(a!)ℚ̄_ℓ[d_a]` it reads `Ext^j_G(L_a, L_b) ≅ H^G_(d_a + d_b − j)(Z_(ab))`. In the
+non-equivariant case this is Chriss–Ginzburg Prop. 8.6.35 and Thm. 8.6.7, as cited by
+Varagnolo–Vasserot Lemma 1.8(b) and Webster, *Weighted KLR algebras*, §4.2 and proof of Thm. 4.5;
+both state that the proof extends to the equivariant case without writing it out, and it is
+written out here. Route: on the mixed spaces, `π_(a,N)` is proper and `M_(a,N)` is smooth of
+dimension `d_a + u_N`, `u_N = dim(U_N/G)`, and `Z_(ab,N) = M_(a,N) ×_(N_N) M_(b,N)`. Adjunction,
+proper base change `π_(a,N)^! π_(b,N!) ≅ p_(a!) p_b^!` for the projections `p_a, p_b` of
+`Z_(ab,N)` (EtaleCohomologyFoundations §§F.2.1, F.5), and `p_b^!ℚ̄_ℓ ≅ D_(Z_(ab,N))[−2(d_b + u_N)](−d_b − u_N)`
+(smoothness of `M_(b,N)`, EtaleCohomologyFoundations §F.6) give
+`Hom(π_(a,N!)ℚ̄_ℓ, π_(b,N!)ℚ̄_ℓ[j]) ≅ H^(BM)_(2d_b + 2u_N − j)(Z_(ab,N)) = H^G_(2d_b − j)(Z_(ab))`.
+These isomorphisms are built from base change and duality, which commute with the open
+restrictions and smooth pullbacks of the transition maps, so they pass to the limit. Compatibility
+with composition is checked on each `Z_(ab,N)` exactly as in the non-equivariant proof, which uses
+only these base-change isomorphisms, the Künneth formula and the projection formula
+(EtaleCohomologyFoundations §§F.2.1, F.2.7, F.5).
+
+*Needs:* §§0.1–0.3, 2.1; EtaleCohomologyFoundations §§F.2.1, F.2.7, F.5, F.6.
+
+**Checks.** `M₁ = M₂ = N` smooth of dimension `d` and `π` the identity: `Z = N`, convolution is cup
+product, and the comparison is Poincaré duality `H^j_G(N) ≅ H^G_(2d−j)(N)`. `G` trivial, `N = pt`,
+`M = ℙ¹`: `π_!ℚ̄_ℓ = ℚ̄_ℓ ⊕ ℚ̄_ℓ[−2]`, so `Ext^j` has dimensions `1, 2, 1` for `j = −2, 0, 2`, and
+`H_(2−j)(ℙ¹ × ℙ¹)` has dimensions `1, 2, 1` for the same `j` (`H₄`, `H₂`, `H₀`); with
+`L = π_!ℚ̄_ℓ[1]` the degrees `d_a + d_b − j = 2 − j` are the same, and the degree `−2` class
+`[ℙ¹ × ℙ¹]` is the nilHecke crossing of §4.3. A grading off by `2d_a` (for instance reading the
+right side cohomologically, as Varagnolo–Vasserot do, who note that their isomorphism is not
+homogeneous) fails this count.
 
 ### Dependencies
 
@@ -391,9 +423,18 @@ this normalization and `L_𝐲` for the unshifted one; Schiffmann (1.28) writes 
 `L_𝐲`, with its `𝔽_q`-structure, is pure of weight `0` (proper direct image, EtaleDualityAndPerverseSheaves §5.6
 decomposition theorem); over `𝔽̄_p` it is a finite direct sum of shifts of simple `G_V`-equivariant
 perverse sheaves; it is Verdier self-dual; and for `𝐲 = (𝐢, 𝐚)` with expansion `𝐢′ ∈ I^ν` (each
-`i_l` repeated `a_l` times), `L_(𝐢′) ≅ ⊕_(w ∈ S_𝐚) L_𝐲[ℓ(𝐚) − 2ℓ(w)]` in the normalization fixed in
-the statement, so `[L_(𝐢′)] = [𝐚]! [L_𝐲]` (Varagnolo–Vasserot Remark 1.5 and (4.7); Lusztig 1991
-§2.4 as cited there). Define `𝒫_V` as the set of isomorphism classes of simple perverse sheaves `L`
+`i_l` repeated `a_l` times), with `S_𝐚 = Π_l S_(a_l)` and `N_𝐚 = Σ_l a_l(a_l − 1)/2`,
+
+    L_(𝐢′) ≅ ⊕_(w ∈ S_𝐚) L_𝐲[N_𝐚 − 2ℓ(w)],   and over 𝔽_q   L_(𝐢′) ≅ ⊕_(w ∈ S_𝐚) L_𝐲[N_𝐚 − 2ℓ(w)]((N_𝐚 − 2ℓ(w))/2),
+
+where over `𝔽_q` the sheaves are `L_𝐲 = π_(𝐲!)ℚ̄_ℓ[d_𝐲](d_𝐲/2)`, pure of weight `0`. Route: the
+forgetful map `F̃_(𝐢′) → F̃_𝐲` is a bundle of products of complete flag varieties of the
+`a_l`-dimensional subquotients (the refined flags are automatically `x`-stable, as `Γ` has no
+loops), so `d_(𝐢′) = d_𝐲 + N_𝐚`, and its direct image is `⊕_w ℚ̄_ℓ[−2ℓ(w)](−ℓ(w))` by the Bruhat
+cells (Varagnolo–Vasserot Remark 1.5, for the unshifted complexes; Lusztig 1991 §2.4 as cited
+there). Hence `[L_(𝐢′)] = [𝐚]! [L_𝐲]` in `K(𝒬_V)` with `v[L] = [L[1]]`, `[m] = (v^m − v^(−m))/(v − v^(−1))`,
+`[n]! = [1]⋯[n]` and `[𝐚]! = Π_l [a_l]!` (Varagnolo–Vasserot (4.7)); since `[n]!` is
+bar-invariant this does not depend on the matching of `v` with the shift. Define `𝒫_V` as the set of isomorphism classes of simple perverse sheaves `L`
 such that some shift `L[r]` is a summand of some `L_𝐢`, `𝐢 ∈ I^ν` (equivalently of some `L_𝐲`), and
 `𝒬_V` as the full subcategory of finite direct sums of shifts of members of `𝒫_V`
 (Varagnolo–Vasserot §4.6; Schiffmann §1.4). Every member of `𝒫_V` is `G_V`-equivariant and
@@ -404,7 +445,11 @@ bijections `𝒫_V ≅ 𝒫_(V′)`.
 
 **Checks.** One vertex: `E_V = 0` and `𝒫_V = {ℚ̄_ℓ}` for every `ν = nα`, and
 `L_(α,…,α) = H^*(Fl_n)[ℓ_n]`, whose Poincaré polynomial `[n]!` (in `v`) recovers
-`θ^n = [n]!θ^(n)`. `A₂`, `ν = α₁ + α₂`: `𝒫_V` has two elements, the skyscraper at `0` and the
+`θ^n = [n]!θ^(n)`. For `n = 2`: `𝐲 = ((i), (2))` has `F̃_𝐲 = pt`, `d_𝐲 = 0`, `L_𝐲 = ℚ̄_ℓ`, while
+`F̃_(ii) = ℙ¹`, `d_(ii) = 1`, `N_𝐚 = 1`, and `L_(ii) = H^*(ℙ¹)[1] = ℚ̄_ℓ[1] ⊕ ℚ̄_ℓ[−1]`, the two terms
+`w = e`, `w = s` of the formula; over `𝔽_q` the twists `(1/2)` and `(−1/2)` make both summands
+pure of weight `0`. Without the shift by `d_𝐲` (Varagnolo–Vasserot's unshifted `π_!ℚ̄_ℓ`) the
+classes would be `1 + v⁻²` rather than `[2] = v + v⁻¹`, and not bar-invariant. `A₂`, `ν = α₁ + α₂`: `𝒫_V` has two elements, the skyscraper at `0` and the
 constant sheaf `ℚ̄_ℓ[1]` on `E_V = 𝔸¹`; `IC` of the open orbit with a nontrivial local system does not
 occur (the orbit is `𝔾_m`, whose equivariant fundamental group under `G_V = 𝔾_m²` is trivial).
 
@@ -413,9 +458,13 @@ occur (the orbit is `𝔾_m`, whose equivariant fundamental group under `G_V = �
 For `ν = ν′ + ν″` define the induction `L′ ⋆ L″ = q_! r_# p^*(L′ ⊠ L″)[dim p]` on objects of
 `D(E_(V′))^ss × D(E_(V″))^ss` with equivariant summands (§§1.5, 2.1; Schiffmann (1.11)). Prove:
 `⋆` is associative up to isomorphism (Schiffmann Prop. 1.9, via §1.5); it commutes with Verdier
-duality (Schiffmann Lemma 1.7); `L_𝐲 ⋆ L_(𝐲′) ≅ L_(𝐲𝐲′)` (Schiffmann proof of Prop. 1.11;
-Varagnolo–Vasserot (4.6), there with Lusztig's twist `m_(ν,ν′)`, which this roadmap records as the
-normalization of the product on `K(𝒬)`); and `𝒬` is stable under `⋆`. With Frobenius structures,
+duality (Schiffmann Lemma 1.7); `L_𝐲 ⋆ L_(𝐲′) ≅ L_(𝐲𝐲′)` (Schiffmann (1.28) and the proof of Prop. 1.11); and `𝒬` is stable under
+`⋆`. The shift is pinned by self-duality: `L_𝐲 ⋆ L_(𝐲′)` is `q_!` of a constant sheaf on the smooth
+variety `F̃_(𝐲𝐲′)` up to a shift, and is self-dual because `⋆` commutes with `D` and `L_𝐲`, `L_(𝐲′)`
+are self-dual, while a nonzero shift of a nonzero self-dual semisimple complex is not self-dual;
+so the shift is `d_(𝐲𝐲′)`. Varagnolo–Vasserot's product `⊛`, Lusztig's induction shifted by
+`m_(ν,ν′)` (Varagnolo–Vasserot §4.6), satisfies the same identity (their (4.6)) and so induces the
+same product on `K(𝒬)`, which is spanned over `𝒜` by the `[L_𝐲]` by Lusztig's theorem. With Frobenius structures,
 `⋆` preserves purity of weight `0` (Schiffmann proof of Prop. 3.23).
 
 *Needs:* §§1.5, 2.1, 2.2; EtaleCohomologyFoundations §§F.2.1–F.2.2.
@@ -680,10 +729,12 @@ Let `R⁰(ν) = (S_V/S_V^+) ⊗_(S_V) R(ν)` and `R¹(ν) = Ext^•(δL_V, δL_V
 algebra that is non-negatively graded after the regrading by `r`, with degree-zero part
 `⊕_L End(M_L)` semisimple (Varagnolo–Vasserot §4.7, after Lemma 4.8). Deduce *mixedness*: there is a
 complete family `(e_a, m_a)` of orthogonal primitive idempotents `e_a` of `R(ν)₀` with `Σ e_a = 1`
-and integers `m_a`, such that `e_a R(ν)_d e_c = 0` for `d < m_c − m_a` and
-`dim e_a R(ν)_(m_c−m_a) e_c ≤ 1` (equivalently, `R(ν)` is graded Morita equivalent to a
+and integers `m_a`, such that `e_a R(ν)_d e_c = 0` for `d < m_c − m_a`, and every nonzero element
+of `e_a R(ν)_(m_c−m_a) e_c` has a right inverse in `e_c R(ν)_(m_a−m_c) e_a` (so the `e_a` are
+primitive, and the degree-zero part of `End(⊕_a R(ν)e_a⟨m_a⟩)` is semisimple) (equivalently, `R(ν)` is graded Morita equivalent to a
 non-negatively graded algebra with semisimple degree-zero part; `IsMixedGrading` in `Suggested.lean`;
-Webster, *Weighted KLR algebras*, Cor. 4.7, for the weighted case, and *Canonical bases*, Def. 1.11 and the remark after it).
+Webster, *Weighted KLR algebras*, Cor. 4.7, for the weighted case, and *Canonical bases*,
+Def. 1.11 and the remark after it).
 
 *Needs:* §§1.4, 2.2, 4.3; EtaleDualityAndPerverseSheaves §§2.10, 5.10.
 
@@ -961,10 +1012,10 @@ Layer 8 uses Layers 0, 1, 4 and 7.
 
 ## Downstream consumers
 
-- **CyclotomicHeckeAlgebras** (open roadmap PR 7174): its §4.1 (Ariki's categorification theorem in
+- **CyclotomicHeckeAlgebras**: its §4.1 (Ariki's categorification theorem in
   graded form) consumes §5.4, and its steps 2–4 there are §§6.1–6.2 here specialized to the cyclic
   quiver `Γ_e` (`e ≥ 2`) and the linear quiver (`e = 0`).
-- **TensorProductAlgebrasAndKnotHomology** (open roadmap PR 4041): its Layer 10 consumes §§5.2–5.3
+- **TensorProductAlgebrasAndKnotHomology**: its Layer 10 consumes §§5.2–5.3
   for `ℓ = 1`, §§8.2–8.4 for the geometric realization of `T̃^λ` with Webster, *Weighted KLR
   algebras*, Thm. 3.5, and §5.5 for the orthodox–canonical comparison.
 
@@ -988,6 +1039,12 @@ This roadmap owns:
   canonical basis, positivity and mixedness, and the cyclotomic theorem.
 - Layers 7–8: weighted KLR algebras, their basis theorem, reduced quotients for Crawley-Boevey
   quivers, and their geometric realization and mixedness.
+  They are here because the geometric realization of the reduced quotients (§8.4) is the input
+  TensorProductAlgebrasAndKnotHomology needs for the canonical bases of tensor products, and it
+  is proved by the same quiver-flag geometry as Layer 4 (for `ϑ = 0`, §8.2 is §4.3). KLRAlgebras
+  excludes weighted KLR algebras, and TensorProductAlgebrasAndKnotHomology uses them only through
+  this geometric input, so no other roadmap owns them; the algebraic Layer 7 is limited to what
+  Layer 8 and that input use.
 
 What this roadmap leaves to named roadmaps:
 
@@ -1002,12 +1059,12 @@ What this roadmap leaves to named roadmaps:
 - EtaleCohomologyFoundations and EtaleDualityAndPerverseSheaves own constructible complexes, the six
   operations, perverse sheaves, intersection complexes, weights, the decomposition theorem and the
   transfer between `𝔽̄_q` and `ℂ`; FourierDeligneTransform owns the transform.
-- TwoKacMoodyAlgebras (open roadmap PR 4043) owns the 2-categories and Rouquier's and
+- TwoKacMoodyAlgebras owns the 2-categories and Rouquier's and
   Kang–Kashiwara's universality; Rouquier's Cor. 5.12 and Zheng's sheaves are therefore not used
   here, and Layer 6 proves the cyclotomic theorem algebraically.
-- TensorProductAlgebrasAndKnotHomology (open roadmap PR 4041) owns the tensor product algebras
+- TensorProductAlgebrasAndKnotHomology owns the tensor product algebras
   `T^λ`, `T̃^λ` and their identification with reduced steadied quotients of weighted KLR algebras;
-  CyclotomicHeckeAlgebras (open roadmap PR 7174) owns cyclotomic Hecke algebras and the
+  CyclotomicHeckeAlgebras owns cyclotomic Hecke algebras and the
   Brundan–Kleshchev isomorphism.
 
 This roadmap does not specify the following. They are natural subjects for their own roadmaps;
