@@ -3716,7 +3716,7 @@ pp. 20–23). The smooth-locus comparison 2.7 is stated over an arbitrary discre
 ring, so it is applied over `R` itself, with no passage to a larger residue field.
 *Needs:* 1.8, 2.7; Mathlib `WeierstrassCurve.HasGoodReduction`,
 `hasGoodReduction_iff_isElliptic_reduction`; EllipticCurves Layer 4; ModularCurves Layer 1;
-AbelianSchemesAndArithmeticModuli A0.1 (abelian schemes), A1.6 (relative elliptic equivalence).
+AbelianSchemesAndArithmeticModuli §§A0.1 (abelian schemes) and A1.6 (relative elliptic equivalence).
 
 *Lean:* `EquationGoodComparison` in `Suggested.lean` states these equivalences for every DVR
 and minimal elliptic equation. It expresses the abelian-scheme model as an object of
