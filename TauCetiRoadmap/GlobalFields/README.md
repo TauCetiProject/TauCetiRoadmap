@@ -1747,7 +1747,8 @@ product of Haar measures over a countable family, additive and multiplicative; c
 number field, its local self-dual measures and `adeleRing_selfDual`, compared in §§4.1 and 4.2;
 the duality of restricted products in §5.3h is consumed by §4.1. **§5.3j Multiplicative measures
 and local zeta integrals**: the multiplicative measure of a number field and its ratio to the one
-derived from the self-dual measure, in §4.3. **§5.3k Quotient measures and the two quotient conventions**: consumed by §§4.2 and 4.3.
+derived from the self-dual measure, compared in §4.3. **§5.3k Quotient measures and the two
+quotient conventions**: consumed by §§4.2 and 4.3.
 
 ### From AdelicAlgebraicGroups
 
@@ -1757,9 +1758,9 @@ character of a nonarchimedean local field, consumed by §0.3, and
 §0.4. **§0.3 Products, transport and changes of normalization**: consumed by §4.2. **§0.4 Adeles
 and ideles**, the units
 *Normalized Haar measure on the adeles*, *idele-haar-character* and *Normalized Haar measure on
-the ideles*: the measures of a number field with `vol(𝒪_v) = 1` and `vol(𝒪_v^×) = 1`, the volume
-`|d_K|^(1/2)` and the factor `|d_K|^(1/2)` between the two multiplicative measures; compared in
-§§3.1, 4.2 and 4.3, and the volume consumed by the comparison of §4.2.
+the ideles*: the measures of a number field with `vol(𝒪_v) = 1` and `vol(𝒪_v^×) = 1`, and the
+volume `|d_K|^(1/2)`; compared in §§3.1, 4.2 and 4.3, and the volume consumed by the comparison of
+§4.2.
 
 ### From LocallyCompactAbelianGroups
 
