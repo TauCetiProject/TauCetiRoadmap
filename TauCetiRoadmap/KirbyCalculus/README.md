@@ -3,8 +3,10 @@
 **Summary.** Surgery on a framed link L in the interior of a compact 3-manifold M removes a
 tubular neighbourhood of each component and glues back a solid torus so that its meridian follows
 the framing. The result `M_L` has the same boundary as M. Every compact connected 3-manifold N
-whose boundary is identified with that of M, and which is orientable exactly when M is, arises as
-`M_L` for some L. Kirby calculus answers the uniqueness question: when do two framed links give
+whose boundary is identified with that of M arises as `M_L` for some L, provided N is
+non-orientable when M is and, when M is orientable, the closed manifold glued from M and N along
+the identification is orientable; for orientable N this holds automatically when the boundary is
+empty or connected. Kirby calculus answers the uniqueness question: when do two framed links give
 the same manifold, by a diffeomorphism fixing the boundary?
 
 The answer is a finite list of local moves. O1, the blow-up, adds or removes a `±1`-framed unknot
@@ -38,9 +40,10 @@ are the case `M = S³` of Layer 1, and the converse Kirby theorem that a Resheti
 invariant needs is §3.4.
 
 Layer 1 defines framed links in 3-manifolds, surgery, traces and the four moves, proves that each
-move preserves the surgered manifold, and proves that every manifold with the same boundary is a
-surgery. Layer 2 builds the 5-dimensional cobordism between two traces. Layer 3 proves the
-theorems of Kirby, Fenn–Rourke and Roberts. Layer 4 characterizes δ-equivalence.
+move preserves the surgered manifold, and proves that every manifold with the same boundary,
+subject to that orientation condition, is a surgery. Layer 2 builds the 5-dimensional cobordism
+between two traces. Layer 3 proves the theorems of Kirby, Fenn–Rourke and Roberts. Layer 4
+characterizes δ-equivalence.
 
 ## Conventions
 
@@ -68,10 +71,10 @@ theorems of Kirby, Fenn–Rourke and Roberts. Layer 4 characterizes δ-equivalen
    component `Lᵢ` by a band sum of `Lᵢ` with a framing push-off of another component `Lⱼ`, with
    the framing of the sum computed in the solid genus-two handlebody containing the move; O3 adds
    or removes a pair `K ∪ K′` where K is any framed knot and `K′` a `0`-framed meridian of K in a
-   small solid torus around K; O4 replaces a solid Klein bottle `S¹ ×̃ D²` in M by the result of
-   surgery on the curve of its boundary Klein bottle running twice around the `S¹` direction,
-   framed `+1` relative to the Klein bottle and pushed into the interior. Two framed links are
-   δ-equivalent when they are related by isotopy and O1, O2.
+   small solid torus around K; O4 adds or removes, inside a solid Klein bottle `S¹ ×̃ D² ⊂ M`
+   disjoint from the rest of the link, the curve of its boundary Klein bottle running twice around
+   the `S¹` direction, framed `+1` relative to the Klein bottle and pushed into the interior. Two
+   framed links are δ-equivalent when they are related by isotopy and O1, O2.
 
 ## Layer 1: framed links, surgery and the moves
 
@@ -84,8 +87,18 @@ rel the vertical boundary, that turning `W_L` upside down presents it as `M_L ×
 by the meridians of `Lᵢ`), and that `π₁ W_L` is `π₁ M` modulo the normal closure of the classes of
 the components.
 
-*Needs:* GeometricTopology §§1.3, 1.5 (handle attachment, tubular neighbourhoods), Layer 4 (links),
-§5.2 (Dehn filling and framings); AlgebraicTopology Layer 1 (van Kampen).
+As a space, `M_L` is a Dehn filling of the exterior of L in the sense of GeometricTopology §5.2: a
+`TauCeti.LinkDehnFilling` whose disjoint solid-torus neighbourhoods
+(`TauCeti.IsSolidTorusLinkNeighborhood`) are the tubes `N(Lᵢ)` and whose filling slopes are the
+classes of the framing curves. Its smooth structure is built from the collars and the gluing of
+GeometricTopology §§1.1 and 1.3, as GeometricTopology §5.2 builds it for a knot in a closed
+3-manifold; the link lies in the interior, so the identification `∂M_L = ∂M` is a diffeomorphism
+for the boundary charts `TauCeti.boundaryChartedSpace`.
+
+*Needs:* GeometricTopology §§1.1, 1.3, 1.5 (collars, handle attachment, tubular neighbourhoods),
+Layer 4 (links), §5.2 (Dehn filling and framings); Tau Ceti `TauCeti.LinkDehnFilling`,
+`TauCeti.IsSolidTorusLinkNeighborhood`, `TauCeti.boundaryChartedSpace`; AlgebraicTopology Layer 1
+(van Kampen).
 
 **Checks.**
 - In `S³`, surgery on the `+1`- or `−1`-framed unknot gives `S³`, and on the `0`-framed unknot
@@ -97,10 +110,11 @@ the components.
 
 Define O1 to O4 (Conventions 4) and prove that each produces a framed link whose surgered
 manifold is diffeomorphic to the original rel boundary. Prove their effect on traces: O1 replaces
-`W_L` by its interior connected sum with `±CP²`; O2 leaves `W_L` unchanged up to diffeomorphism
-rel boundary, the slide being an isotopy of the attaching map of a 2-handle over another; O3
-replaces `W_L` by the result of surgery on a framed circle in the interior of `W_L` parallel to
-K, which for null-homotopic K in a simply connected M is connected sum with `S² × S²` or
+`W_L` by its interior connected sum with `±CP²`; O2 gives a trace `W_{L′}` diffeomorphic to `W_L`
+rel `M ∪ (∂M × [0, 1])` by a diffeomorphism that restricts on the top to the diffeomorphism
+`M_L ≅ M_{L′}` of the move, the slide being an isotopy of the attaching map of a 2-handle over
+another; O3 replaces `W_L` by the result of surgery on a framed circle in the interior of `W_L`
+parallel to K, which for null-homotopic K in a simply connected M is connected sum with `S² × S²` or
 `S² ×̃ S²` according to the framing (Roberts, proof of Theorem 1, Stage 1); O4 replaces a
 neighbourhood `S¹ ×̃ B³` of an orientation-reversing loop by the complement of the 1-skeleton of
 the standard handle decomposition of `RP⁴` (Roberts, discussion before Theorem 2), changing the
@@ -119,10 +133,14 @@ paragraph introducing Figure 2).
 
 ### 1.3 Existence of surgery presentations
 
-Prove that every compact connected 3-manifold N with a diffeomorphism `∂N ≅ ∂M`, orientable
-exactly when M is, is `M_L` for some framed link L, by a diffeomorphism extending the given one
-(Roberts, Introduction for the orientable case and the first paragraph of "The non-orientable
-case" for the non-orientable one). Route: the closed manifold `M ∪ (∂M × [0, 1]) ∪ N` bounds a compact
+Prove that every compact connected 3-manifold N with a diffeomorphism `∂N ≅ ∂M` is `M_L` for
+some framed link L, by a diffeomorphism extending the given one, provided N is non-orientable when
+M is and, when M is orientable, the closed manifold `M ∪ (∂M × [0, 1]) ∪ N` glued along it is
+orientable, that is, N has an orientation for which the identification preserves the boundary
+orientations on every component; for orientable N this holds automatically when ∂M is empty or
+connected (Roberts, Introduction for the orientable case, which omits the orientation condition,
+and the first paragraph of "The non-orientable case" for the non-orientable one). Route: the
+closed manifold `M ∪ (∂M × [0, 1]) ∪ N` bounds a compact
 4-manifold Z, since `Ω₃^SO = Ω₃^O = 0`; a handle decomposition of Z on a collar of M has no
 0-handles (by connectivity) and its 1- and 3-handles are traded for 2-handles by surgery on the
 circle formed by the core of a 1-handle and an arc in M, chosen, when M is non-orientable, so that
@@ -137,6 +155,11 @@ the circle has trivial normal bundle; the attaching circles of the 2-handles are
 - For non-orientable M every attaching circle is an orientation-preserving loop
   (Conventions 2), and adding 2-handles cannot change orientability, so the orientable and
   non-orientable cases are separate.
+- The orientation condition is needed: for `M = N = S² × [0, 1]`, with the identification the
+  identity on `S² × {0}` and a reflection of `S²` on `S² × {1}`, the glued closed manifold is
+  `S¹ ×̃ S²`, and no `M_L` is diffeomorphic to N by a diffeomorphism extending it: with `M_L`
+  oriented to agree with M near ∂M and N carrying either orientation, such a diffeomorphism would
+  preserve orientation near one end of N and reverse it near the other.
 
 ## Layer 2: a five-dimensional cobordism between the traces
 
@@ -181,7 +204,8 @@ diffeomorphic rel `M ∪ (∂M × [0, 1])`, compatibly with h.
 
 **Checks.**
 - O1 and O2 preserve the subgroup of `π₁ M` normally generated by the link, so O3 is needed for
-  general M: a 5-dimensional 2-handle along an essential circle of M cannot be absorbed by
+  general M: a 5-dimensional 2-handle along a circle whose class is not in the subgroup of `π₁ M`
+  normally generated by the link (for the empty link, any essential circle) cannot be absorbed by
   blow-ups and slides (Roberts, proof of Theorem 1, Stage 1).
 
 ## Layer 3: the theorems of Kirby, Fenn–Rourke and Roberts
@@ -212,7 +236,7 @@ families with independent trajectories and ordering, and the dovetail and beak l
 
 ### 3.3 Continuous surgery of 1-handles
 
-For the outermost 1–2 pair in the nest, choose a framed circle formed by a second core of the
+For the outermost 1–2 pair in the nest, choose a framed circle formed by a second core `A′` of the
 1-handle and an arc `B₀` in M avoiding the other attaching maps, drag it along the path to `B_t`
 by an ambient isotopy extending the motion of the feet, and replace each decomposition between
 the birth and the death by the result of surgering the 1-handle along `A′ ∪ B_t`: delete the
@@ -254,13 +278,15 @@ Theorem 2).
 
 ### 4.1 The obstruction class
 
-For framed links `L, L′` in a compact connected oriented M with a diffeomorphism
-`h : M_L ≅ M_{L′}` rel boundary, define the closed 4-manifold `W = W_L ∪ −W_{L′}` of §2.1, a set
-P of base points, one on each boundary component of M, the fundamental groupoids `Π(W_L, P)` and
-`Π(W_{L′}, P)`, and the compatibility condition on a groupoid isomorphism
+For framed links `L, L′` in a compact connected oriented M with nonempty boundary and a
+diffeomorphism `h : M_L ≅ M_{L′}` rel boundary, define the closed 4-manifold `W = W_L ∪ −W_{L′}`
+of §2.1, a set P of base points, one on each boundary component of M, the fundamental groupoids
+`Π(W_L, P)` and `Π(W_{L′}, P)`, and the compatibility condition on a groupoid isomorphism
 `f : Π(W_L, P) ≅ Π(W_{L′}, P)` with `h_*` and the maps from `Π(M, P)` (Habiro–Widmer,
 arXiv:1404.0282v4, §2.3, the first diagram there). Prove that when the condition holds the inclusions induce
-isomorphisms `π₁ W_L ≅ π₁ W ≅ π₁ W_{L′}` (Habiro–Widmer, arXiv:1302.0612v2, Lemma 2.1), and
+isomorphisms `π₁ W_L ≅ π₁ W ≅ π₁ W_{L′}` (Habiro–Widmer, arXiv:1302.0612v2, Lemma 2.1, for the
+commutativity of the square of fundamental groups, and arXiv:1404.0282v4, §2.3, for the
+isomorphisms, by van Kampen along the connected boundary `∂W_L`), and
 define `η(M, L, L′, h) = (ρ_W)_*[W] ∈ H₄(π₁ W)` for the classifying map `ρ_W : W → K(π₁ W, 1)`.
 Prove Fenn–Rourke's Lemma 9 in the form of Habiro–Widmer, arXiv:1302.0612v2, Lemma 2.5: `η = 0`
 exactly when `W # k(±CP²)` bounds an oriented 5-manifold Ω for some k, with
@@ -270,20 +296,33 @@ exactly when `W # k(±CP²)` bounds an oriented 5-manifold Ω for some k, with
 (classifying spaces and ordinary representability); TangentialBordism §§6.5, 8.4, and the bordism
 of maps to a classifying space (TangentialBordism Layer 5).
 
+**Checks.**
+- The nonempty boundary is needed: for `M = T³`, `L = L′ = ∅` and `h` the identity, W is
+  `T³ × S¹ = T⁴`, so `π₁ W = ℤ⁴` while `π₁ W_L = ℤ³`, and `(ρ_W)_*[W]` generates
+  `H₄(ℤ⁴) ≅ ℤ` although the two links are equal.
+
 ### 4.2 The Fenn–Rourke theorem and its extension to boundary
 
 Prove Habiro–Widmer's Theorem 2.2 (arXiv:1302.0612v2; restated with fundamental groupoids as
 Theorem 2.1 of arXiv:1404.0282v4): for M compact, connected, oriented with nonempty boundary, L and L′ are
 δ-equivalent exactly when there are a diffeomorphism `h : M_L ≅ M_{L′}` rel boundary and a
 groupoid isomorphism f satisfying the compatibility of §4.1 with `η(M, L, L′, h) = 0`. Deduce
-Fenn–Rourke's theorem for closed oriented M (their Theorem 6, as stated in Habiro–Widmer,
-arXiv:1302.0612v2, Theorem 1.1) from the case of M minus a ball (their Remark 2.3). Route
-(Habiro–Widmer, proof of Theorem 2.2, following Fenn and Rourke): by §4.1 make W bound Ω with
-split injections; surger Ω until `π₁ Ω ≅ π₁ W_L`; modify L and L′ by O1 and O2 until Ω is a
-product, so the two traces are relative handle decompositions of one manifold; join them by the
-handle-move theorem and realize each handle move by O1 and O2.
+from the case of M minus a ball (Habiro–Widmer, arXiv:1302.0612v2, Remark 2.3) the theorem of
+Fenn and Rourke for closed M (their Theorem 6, as stated in Habiro–Widmer, arXiv:1302.0612v2,
+Theorem 1.1): for M closed, connected and oriented, L and L′ are δ-equivalent exactly when there
+are an orientation-preserving diffeomorphism `h : M_L ≅ M_{L′}` and an isomorphism
+`f : π₁ W_L ≅ π₁ W_{L′}` that commutes with `h_*` through the maps from `π₁ M_L` and `π₁ M_{L′}`
+and with the maps from `π₁ M` (base points joined by paths as in Fenn and Rourke), such that
+`ρ_*[W] = 0` in `H₄(π₁ W_L)`. Here W is glued from `W_L` and `−W_{L′}` by the identity of M and by
+h, and `ρ : W → K(π₁ W_L, 1)` is glued from the classifying map of `W_L` and that of `W_{L′}`
+followed by `K(f⁻¹, 1)`; this class replaces the η of §4.1, which needs a nonempty boundary (the
+Check of §4.1). Route (Habiro–Widmer, proof of Theorem 2.2, following Fenn and Rourke): by §4.1
+make W bound Ω with split injections; surger Ω until `π₁ Ω ≅ π₁ W_L`; modify L and L′ by O1 and O2
+until Ω is a product, so the two traces are relative handle decompositions of one manifold; join
+them by the handle-move theorem and realize each handle move by O1 and O2.
 
-*Needs:* §§3.1–3.4, 4.1; CerfTheory §3.5.
+*Needs:* §§3.1–3.4, 4.1; CerfTheory §3.5; AlgebraicTopology §8.8 (classifying spaces, for the
+closed case).
 
 **Checks.**
 - For `M = S³` minus a ball, `π₁ W = 1` and `H₄(1) = 0`, so δ-equivalence is the relation of
@@ -307,9 +346,10 @@ It does not own: generic paths of functions, handle moves and the handle-move th
 (PseudoIsotopy); bordism groups and characteristic numbers (TangentialBordism); handle attachment,
 framed links, Dehn surgery and the Lickorish–Wallace theorem (GeometricTopology); the
 intersection forms of framed-link handlebodies in `S³` and the four-dimensional consequences of
-the moves there (FourManifolds §1.4); quantum invariants built on the theorem (the
-Reshetikhin–Turaev roadmap). Kirby calculus for 4-manifolds with 1- and 3-handles (dotted
-circles), presentations of mapping class groups, and the refined calculi for null-homotopic and
+the moves there (FourManifolds §1.4); quantum invariants built on the theorem
+(ReshetikhinTuraevSurgeryInvariants, whose §0.2 needs the converse Kirby theorem in `S³`, which
+is §3.4 here). Kirby calculus for 4-manifolds with 1- and 3-handles (dotted circles),
+presentations of mapping class groups, and the refined calculi for null-homotopic and
 admissible links of Habiro–Widmer are outside this roadmap.
 
 ## Exact supplier contracts
@@ -320,7 +360,9 @@ admissible links of Habiro–Widmer are outside this roadmap.
 
 ### From Tau Ceti
 
-`TauCeti.boundaryChartedSpace`, `TauCeti.LinkDehnFilling`, `TauCeti.IsSolidTorusLinkNeighborhood`.
+`TauCeti.boundaryChartedSpace`, `TauCeti.LinkDehnFilling`, `TauCeti.IsSolidTorusLinkNeighborhood`
+(§1.1: the boundary charts of ∂M, and `M_L` as a space, a filling of the link exterior along the
+framing curves).
 
 ### From TauCetiRoadmap.CerfTheory
 
@@ -341,9 +383,9 @@ Layer 5 (bordism of maps), §6.2 (Stiefel–Whitney number detection), §6.5 (th
 
 ### From TauCetiRoadmap.GeometricTopology
 
-§§1.3, 1.3.1 (handle attachment, Morse functions on triads), §1.4 (connected sum), §1.5 (tubular
-neighbourhoods), §3.3 (isotopy extension), Layer 4 (knots and links), §5.2 (Dehn filling,
-framings and the Lickorish–Wallace theorem).
+§1.1 (smooth collars), §§1.3, 1.3.1 (handle attachment, Morse functions on triads), §1.4
+(connected sum), §1.5 (tubular neighbourhoods), §3.3 (isotopy extension), Layer 4 (knots and
+links), §5.2 (Dehn filling, framings and the Lickorish–Wallace theorem).
 
 ### From TauCetiRoadmap.AlgebraicTopology
 
@@ -353,21 +395,21 @@ representability).
 ## References
 
 - R. Kirby, *A calculus for framed links in `S³`*, Invent. Math. 45 (1978) 35–56: the theorem of
-  §3.4 for `S³` and the original proof that Layers 2–3 follow. Not read here; cited through
-  Roberts.
+  §3.4 for `S³` and its original proof.
 - R. Fenn and C. Rourke, *On Kirby's calculus of links*, Topology 18 (1979) 1–15: the closed
-  orientable case of §3.4 with O3, Theorem 6 (§4.2) and Lemma 9 (§4.1). Not read here; cited
-  through Roberts and Habiro–Widmer.
+  orientable case of §3.4 with O3, Theorem 6 (§4.2) and Lemma 9 (§4.1).
 - J. Roberts, [*Kirby calculus in manifolds with boundary*](https://arxiv.org/abs/math/9812086v1),
   Turkish J. Math. 21 (1997) 111–117, arXiv:math/9812086v1: Introduction (existence of surgery
   presentations and the remark on O3 in `S³` introducing Figure 2), Figures 1–3 and 5, Theorem 1
   with its proof in three stages, the non-orientable case with the paragraph defining O4 and
   Theorem 2.
 - K. Habiro and T. Widmer, [*On Kirby calculus for null-homotopic framed links in
-  3-manifolds*](https://arxiv.org/abs/1302.0612v2), arXiv:1302.0612v2: §2 (framed links, surgery,
+  3-manifolds*](https://arxiv.org/abs/1302.0612v2), Algebr. Geom. Topol. 14 (2014) 115–134,
+  arXiv:1302.0612v2, cited by the numbering of the arXiv version: §2 (framed links, surgery,
   traces), Theorem 1.1 (Fenn–Rourke), Lemma 2.1, Theorem 2.2, Remark 2.3, Lemma 2.5 and the proof
   of Theorem 2.2.
 - K. Habiro and T. Widmer, [*Kirby calculus for null-homologous framed links in
-  3-manifolds*](https://arxiv.org/abs/1404.0282v4), arXiv:1404.0282v4: §2.3 (Theorem 2.1, the groupoid
-  form of the Fenn–Rourke theorem with boundary, and Remark 2.2), Proposition 5.2 (realizing every
-  class in `H₄(π₁ W)`).
+  3-manifolds*](https://arxiv.org/abs/1404.0282v4), J. Topol. 10 (2017) 585–631,
+  doi:10.1112/topo.12017, arXiv:1404.0282v4, cited by the numbering of the arXiv version: §2.3
+  (the isomorphisms of fundamental groups, Theorem 2.1, the groupoid form of the Fenn–Rourke
+  theorem with boundary, and Remark 2.2), Proposition 5.2 (realizing every class in `H₄(π₁ W)`).
