@@ -46,9 +46,9 @@ Khovanov–Lauda–Rouquier algebra of type `A`, finite or affine. Its headline 
   characteristic `0`, the categorification isomorphism sends the canonical basis of `V(Λ)`, rescaled
   by `q^(def(α))` on the weight space `Λ − α`, to the classes of the projective covers of the
   self-dual graded simple `H^Λ_α`-modules, and the dual canonical basis to the classes of those simple
-  modules. It is derived from the Varagnolo–Vasserot theorem
-  for the KLR algebras `R_α` (indecomposable projectives are the canonical basis of `𝐟`), the
-  cyclotomic categorification `K₀(R^Λ) ≅ V_𝒜(Λ)`, and the Brundan–Kleshchev isomorphism.
+  modules. It is derived from the cyclotomic Varagnolo–Vasserot theorem of GeometricKLRAlgebras
+  (indecomposable projective `R^Λ_α`-modules are the global basis of `V(Λ)`) and the
+  Brundan–Kleshchev isomorphism.
 - *Graded decomposition numbers* (Brundan–Kleshchev). In characteristic `0`,
   `[S(μ) : Ḋ(λ)]_q = d_(λμ)(q)`, the coefficients of the standard monomials in the dual canonical
   basis; in characteristic `p` the graded decomposition matrix is a graded adjustment matrix with
@@ -61,9 +61,8 @@ grading and cyclotomic quotients `R^Λ(ν)`, and the categorification `K₀(R^Λ
 affine Hecke algebra of `GL_n` over `ℤ[v^(±1)]` with its Bernstein basis. **TypeAHeckeAlgebras**
 and Tau Ceti's `TauCeti.TypeAHeckeAlgebra` supply the finite Hecke algebra, its Jucys–Murphy
 elements and Murphy's cellular basis, which are level one here. **KacMoodyPartII** supplies the
-integrable modules `V(λ)`, crystals and global bases. Layer 4 also consumes the Varagnolo–Vasserot
-theorem from a roadmap on geometric KLR algebras, which is not yet written (Exact supplier
-contracts). TemperleyLieb §5.1 and Tau Ceti's
+integrable modules `V(λ)`, crystals and global bases. Layer 4 also consumes the cyclotomic
+Varagnolo–Vasserot theorem from **GeometricKLRAlgebras** (§6.2). TemperleyLieb §5.1 and Tau Ceti's
 `TauCeti.CellularBasis` supply cellular algebras, and SymmetricGroupBlocks the abacus and the
 symmetric-group Specht modules, which are the case `ℓ = 1`, `q = 1`.
 
@@ -697,36 +696,20 @@ there for the simple modules `D(λ)` of GDN Theorem 4.11, which are `Ḋ(λ)` by
 the grading (GDN Lemmas 2.1–2.3) gives Ariki's theorem as GDN Theorem 5.1 and Corollary 5.2 state it.
 GDN deduce it from Ariki's ungraded theorem (Ariki, Theorem 4.4); Rouquier (*Quiver Hecke algebras and
 2-Lie algebras*, the paragraph after Corollary 5.12) obtains the unlabelled statement from Zheng's
-sheaves. This roadmap proves it from the Varagnolo–Vasserot theorem as follows; the reduction in
-steps 2–5 is written out here and is not in the sources.
+sheaves. This roadmap proves it from the cyclotomic Varagnolo–Vasserot theorem, in two steps; the
+labelling argument of step 2 is written out here and is not in the sources.
 
-1. **Input** (Exact supplier contracts, geometric KLR algebras). For a quiver without loops, a field of
-   characteristic `0` and the parameters `Qᵢⱼ(u, v) = (−1)^(hᵢⱼ)(u − v)^(hᵢⱼ + hⱼᵢ)` (`hᵢⱼ` the number
-   of arrows `i → j`), the isomorphism `γ : _𝒜𝐟 → K₀(R)` of KLRAlgebras Layer 5 maps the global basis
-   `{G(b)}` of KacMoodyPartII §5.3 onto the classes of the indecomposable graded projective
-   `R(ν)`-modules `P` with `P ≅ P^#` (Varagnolo–Vasserot, Theorem 4.5; Rouquier, *Quiver Hecke algebras
-   and 2-Lie algebras*, Corollary 5.8). `Γ_e` has no loops, and the parameters of §1.1 are these
-   (Varagnolo–Vasserot §3.3), matched to the sign conventions of KLRAlgebras §1.1 by the isomorphisms of
-   KLRAlgebras §1.3. For `e = 0`, apply it to the finite full subquiver on the support of `ν`
-   (KLRAlgebras §6.1).
-2. **Quotients of indecomposable projectives.** Let `K_ν` be the kernel of `R(ν) → R^Λ(ν)` and `P` an
-   indecomposable graded projective `R(ν)`-module with simple head `L`. Then
-   `R^Λ(ν) ⊗_(R(ν)) P = P/K_νP`. The submodule `K_νL` of `L` is `0` or `L`. If `K_νL = 0`, then `P ↠ L`
-   factors through `P/K_νP`, which is a nonzero projective `R^Λ(ν)`-module with simple head `L`, so it is
-   the projective cover of `L` over `R^Λ(ν)`. If `K_νL = L`, a simple quotient of `P/K_νP` would be a
-   quotient of `P` killed by `K_ν`, hence `≅ L` with `K_νL = 0`, which is impossible; `P/K_νP` is
-   finite-dimensional (KLRAlgebras §6.2), so it is `0`. Every graded simple `R^Λ(ν)`-module is a simple
-   `R(ν)`-module killed by `K_ν`. So `P ↦ P/K_νP` is a bijection from the indecomposable projectives
-   whose head is killed by `K_ν` onto the indecomposable projective `R^Λ(ν)`-modules, preserving heads
-   and shifts; `P ≅ P^#` if and only if its head is self-dual (GDN Corollary 2.6).
-3. **The quotient map on `𝐟`.** By KLRAlgebras §6.2, `_𝒜𝐟 → K₀(R) → K₀(R^Λ) ≅ V_𝒜(Λ)` is
-   `x ↦ σ(x)v_Λ`, with `σ` the anti-automorphism fixing every `θᵢ`, which is Kashiwara's `*`
-   (KacMoodyPartII §3.5). By KacMoodyPartII §5.5, `G(b)* = G(b*)` and `G(b′)v_Λ` is `G_Λ(b′)` or `0`, and
-   every `G_Λ(b′)` arises once. So `σ(G(b))v_Λ` runs over the `G_Λ(b′)` and `0`.
-4. **Conclusion in KLRAlgebras' conventions.** By steps 1–3, the isomorphism `V_𝒜(Λ) ≅ K₀(R^Λ)` of
-   KLRAlgebras §6.2 maps `{G_Λ(b)}` onto the classes of the projective covers of the self-dual graded
-   simple `R^Λ(ν)`-modules.
-5. **Transport and labels.** Through §1.3, these are the `[Y(L)]`, `L` a self-dual graded simple
+1. **Input** (GeometricKLRAlgebras §6.2, which rests on its §5.4 and §6.1). For a quiver without loops,
+   a field of characteristic `0`, the geometric parameters `Qᵢⱼ(u, v) = (−1)^(hᵢⱼ)(u − v)^(hᵢⱼ + hⱼᵢ)`
+   (`hᵢⱼ` the number of arrows `i → j`) and `Λ` dominant, the isomorphism `V_𝒜(Λ) ≅ K₀(R^Λ)` of
+   KLRAlgebras §6.2 maps the lower global basis `{G_Λ(b)}` of KacMoodyPartII §5.3 onto the classes of
+   the indecomposable graded projective `R^Λ(ν)`-modules `P/K_νP`, `P ≅ P^#` an indecomposable
+   projective `R(ν)`-module, which are the projective covers of the self-dual graded simple
+   `R^Λ(ν)`-modules (GDN Corollary 2.6). Both roadmaps use KLRAlgebras' conventions (`v = q⁻¹`,
+   `[M⟨1⟩] = q[M]`, unshifted induction `Fᵢ`). `Γ_e` has no loops, and the parameters of §1.1 are the
+   geometric ones (Varagnolo–Vasserot §3.3); for `e = 0`, GeometricKLRAlgebras (Conventions) applies
+   degree by degree to the linear quiver on `ℤ`.
+2. **Transport and labels.** Through §1.3, these are the `[Y(L)]`, `L` a self-dual graded simple
    `H^Λ_α`-module; through `φ` (§3.4), `δ` maps `{Y_λ}` onto `{[Y(L)]}`. Since `gdim Hom(Y(L), L′)` is
    `1` for `L′ ≅ L` and `0` for the other self-dual simples, and `δ` identifies the Shapovalov form with
    the Cartan pairing (§3.5) while `⟨Y_λ, D_μ⟩ = δ_(λμ)`, the dual of `δ` maps the classes of the
@@ -736,14 +719,12 @@ steps 2–5 is written out here and is not in the sources.
    and `m` (§3.6). The `[Ḋ(λ)]` are an `𝒜`-basis of `G₀(R^Λ_α)`, so comparing coefficients of `[Ḋ(μ)]`
    gives `ν = μ`, `m = 0` and `a_(λμ) = 0` for `λ ≠ μ`. So `[Ḋ(μ)] ↦ D_μ`, and dually `Y_μ ↦ [Y(μ)]`.
 
-*Needs:* §§1.3, 3.1, 3.4–3.6; KLRAlgebras §1.3, Layer 5, §§6.1–6.2; KacMoodyPartII §3.5, §5.3, §5.5;
-the geometric KLR contract.
+*Needs:* §§1.3, 3.1, 3.4–3.6; KLRAlgebras §6.2; KacMoodyPartII §5.3; GeometricKLRAlgebras §6.2.
 
 **Checks.** `ℓ = 1`, `e = 2`, `α = α₀ + α₁`: `R^Λ_α` is local with basis `e(0,1)`, `y₂e(0,1)` (§1.5), so
 `Y((1,1)) = R^Λ_α` with `[Y((1,1))] = (1 + q²)[Ḋ((1,1))]`, which is `Y_((1,1)) = (1 + q²)D_((1,1))` (§3.4,
-Checks). In `R(α)`, `R(α)e(0,1)` is indecomposable with `[R(α)e(0,1)] = γ(θ₀θ₁)`, and its quotient is
-`R^Λ_α`. The head of `R(α)e(1,0)` is not killed by `K_α`, since `e(1,0) ∈ K_α` acts on it as the
-identity, and its quotient is `R^Λ_α e(1,0) = 0`.
+Checks). In KLRAlgebras' module its class is `G_Λ(b) = F₁F₀v_Λ`, and GeometricKLRAlgebras §6.2 obtains
+it as `R(α)e(0,1)/K_α R(α)e(0,1)`, while `R(α)e(1,0)/K_α R(α)e(1,0) = 0` since `e(1,0) ∈ K_α`.
 
 ### 4.2 Graded decomposition numbers in characteristic zero
 
@@ -790,9 +771,8 @@ form, derived from the Varagnolo–Vasserot theorem (§4.1), and its consequence
 
 It does not specify:
 
-- The geometric realization of KLR algebras and the Varagnolo–Vasserot theorem (indecomposable
-  projective `R(ν)`-modules are Lusztig's canonical basis in symmetric type, in characteristic `0`),
-  which KLRAlgebras and TwoKacMoodyAlgebras also leave to a roadmap of their own; §4.1 consumes it.
+- The geometric realization of KLR algebras and the Varagnolo–Vasserot theorem, owned by
+  GeometricKLRAlgebras; §4.1 consumes its cyclotomic form.
   For `Γ_e` it is the Khovanov–Lauda conjecture in type `A`, which GDN (Theorem 5.19) derive from
   Ariki's theorem; here it is an input, so GDN Theorem 5.19 is not restated. Ariki's own geometric
   proof, through Kazhdan–Lusztig–Ginzburg theory, is also outside this roadmap.
@@ -880,19 +860,14 @@ modules with `S_λ`) for §§2.3, 3.3, 3.6.
 
 §1.1 (the presentation of `U`) and §1.2 (comultiplication), for §§3.1–3.4.
 
-### From a roadmap on geometric KLR algebras (not yet written)
+### From TauCetiRoadmap.GeometricKLRAlgebras
 
-The Varagnolo–Vasserot theorem, for §4.1: for a quiver without loops with vertex set `J` finite, a
-field `k` of characteristic `0`, and the parameters `Qᵢⱼ(u, v) = (−1)^(hᵢⱼ)(u − v)^(hᵢⱼ + hⱼᵢ)`, the map
-`γ : _𝒜𝐟 → K₀(R)` of KLRAlgebras Layer 5 sends each element `G(b)` of the global basis of
-KacMoodyPartII §5.3 to the class of an indecomposable graded projective module `P_b ≅ P_b^#`, and
-every indecomposable graded projective `R(ν)`-module is `P_b⟨m⟩` for a unique `b` and `m`
-(Varagnolo–Vasserot, Theorem 4.5; Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, Corollary
-5.8). Both sources state it for Lusztig's canonical basis, constructed from perverse sheaves; its
-identification with the global basis, and the transport from their sign and grading conventions to
-those of KLRAlgebras, are part of this contract. KLRAlgebras (Scope) and TwoKacMoodyAlgebras (Scope)
-name this subject for a roadmap of its own; the open TensorProductAlgebrasAndKnotHomology roadmap
-(PR 4041) consumes the same roadmap.
+§6.2 (the cyclotomic theorem: over a field of characteristic `0`, with the geometric parameters, the
+isomorphism `V_𝒜(Λ) ≅ K₀(R^Λ)` of KLRAlgebras §6.2 maps `{G_Λ(b)}` onto the classes of the self-dual
+indecomposable graded projective `R^Λ(ν)`-modules), resting on its §5.4 (the Varagnolo–Vasserot
+theorem in global-basis form over every field of characteristic `0`) and §6.1 (projective covers over
+the cyclotomic quotient), and its Conventions on infinite vertex sets, for §4.1. GeometricKLRAlgebras
+does not consume this roadmap.
 
 ## References
 
@@ -916,9 +891,9 @@ name this subject for a roadmap of its own; the open TensorProductAlgebrasAndKno
   Lemma 5.16, Theorem 5.17, Theorem 5.19; §2.2 (Lemmas 2.1–2.3), Corollary 2.6; §3.3 (the defect),
   §3.10 (quasi-canonical basis), Lemma 3.12.
 - M. Varagnolo and E. Vasserot, *Canonical bases and KLR-algebras*, J. reine angew. Math. 659
-  (2011), 67–100, arXiv:0901.3992. §3.3 (the parameters `Q`), Theorem 4.5.
+  (2011), 67–100, arXiv:0901.3992. §3.3 (the parameters `Q`).
 - R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, Algebra Colloq. 19 (2012), 359–410,
-  arXiv:1112.3619. Corollary 5.8; Corollary 5.12 and the paragraph after it.
+  arXiv:1112.3619. Corollary 5.12 and the paragraph after it.
 - J. Hu and A. Mathas, *Graded cellular bases for the cyclotomic Khovanov–Lauda–Rouquier algebras of
   type A*, Adv. Math. 225 (2010), 598–642, arXiv:0907.2985. Main Theorem; Definition 2.1,
   Theorem 2.10, Theorem 2.17; Theorem 3.5; Theorem 5.8, Corollaries 5.10–5.12, Theorem 5.14;
