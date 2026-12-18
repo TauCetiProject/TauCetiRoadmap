@@ -6,6 +6,7 @@ Authors: The Tau Ceti contributors
 import Mathlib
 import TauCeti.Algebra.Lie.HighestWeight.Verma
 import TauCeti.Algebra.Lie.CategoryO.HighestWeight
+import TauCeti.Algebra.Category.LieModuleCat.Basic
 import TauCeti.LinearAlgebra.RootSystem.Weyl.DotAction
 import TauCeti.Algebra.Lie.KacMoody.Irreducible
 import TauCeti.Algebra.Lie.KacMoody.RootSpace
@@ -23,34 +24,41 @@ Stated here:
 
 * finite type (README Layers 1 and 2), for a finite-dimensional Lie algebra `L` with
   nondegenerate Killing form over a field `K` of characteristic zero and a splitting Cartan
-  subalgebra `H` with a base `b` of its root system: Verma modules have finite length, Verma maps
-  are injective and unique up to scalar, `M(λ)` is simple exactly when `λ` is antidominant, the
-  Verma embedding `M(s_α · λ) ⊆ M(λ)`, and the Bernstein–Gelfand–Gelfand theorem
-  (`L(μ)` is a subquotient of `M(λ)` exactly when `μ` is strongly linked to `λ`), with its
-  Harish-Chandra corollary that composition factors of `M(λ)` have highest weights in `W · λ`;
+  subalgebra `H` with a base `b` of its root system: Verma maps are injective and unique up to
+  scalar, `M(λ)` is simple exactly when `λ` is antidominant, the Verma embedding
+  `M(s_α · λ) ⊆ M(λ)`, and the Bernstein–Gelfand–Gelfand theorem (`L(μ)` is a subquotient of
+  `M(λ)` exactly when `μ` is strongly linked to `λ`), with its Harish-Chandra corollary that
+  composition factors of `M(λ)` have highest weights in `W · λ`; and, for `O` as a full
+  subcategory of Tau Ceti's category `TauCeti.LieModuleCat` of Lie modules, that `O` has enough
+  projectives and that `M(λ)` is projective in `O` when `λ` is dominant;
 * symmetrizable Kac–Moody type (README Layer 1), for Tau Ceti's presented Kac–Moody algebra on a
   finite-dimensional realization over a field of characteristic zero: the Kac–Kazhdan simplicity
   criterion and the Kac–Kazhdan composition-factor theorem.
 
 Not statable at the pins:
 
-* everything that quantifies over the objects of category `O` as a category (README Layers 2–7):
-  the pins have the predicate `TauCeti.IsCategoryO` on a single module but no category of Lie
-  modules over `L`, so projective objects of `O`, projective covers `P(λ)`, standard filtrations,
-  BGG reciprocity, the block decomposition as an equivalence, the highest weight category
-  structure, translation and projective functors, twisting functors and the Bernstein–Gelfand
-  classification have no carrier;
+* the rest of the categorical theory of README Layers 2–7: the pins give `O` as a full
+  subcategory of `TauCeti.LieModuleCat`, which is preadditive with biproducts, but no abelian
+  structure on it, no multiplicities `(M : M(μ))` of standard filtrations and no decomposition by
+  generalized central characters, so BGG reciprocity, the block decomposition as an equivalence,
+  the highest weight category structure, translation and projective functors (built from the
+  projections onto blocks), twisting functors and the Bernstein–Gelfand classification have no
+  carrier;
 * the Gabber–Kac theorem (README §1.1): the pins have no contragredient Lie algebra `𝔤̃(A)/𝔯`;
 * Soergel's Endomorphismensatz, Struktursatz and the Kazhdan–Lusztig conjecture (README
   Layers 4 and 5): the pins have neither the coinvariant algebra of a Weyl group action nor
   Kazhdan–Lusztig polynomials;
 * Koszul duality (README Layer 6): the pins have no graded category `O` and no Koszul rings;
-* parabolic category `O` (README Layer 7): it needs the category of the first item.
+* parabolic category `O` (README Layer 7): its projectives, reciprocity and resolutions need the
+  carriers missing in the first item.
+
+The finite length of Verma modules (README §1.2) is not stated here: every object of `O` has
+finite length by LocallyAnalyticRepresentationsOfLocalGroups §4.2, which this roadmap cites.
 -/
 
 namespace TauCetiRoadmap.BGGCategoryO
 
-open LieAlgebra LieModule Module TauCeti
+open LieAlgebra LieModule Module TauCeti CategoryTheory
 
 universe u v w w'
 
@@ -81,6 +89,12 @@ integer for any positive root `α`. -/
 def IsAntidominant (lam : Dual K H) : Prop :=
   ∀ i, b.IsPos i → ∀ n : ℕ, 0 < n → (lam + weylVector (IsKilling.rootSystem H) b) ((IsKilling.rootSystem H).coroot i) ≠ n
 
+/-- `λ` is **dominant** (README Conventions, Humphreys §3.5): `⟨λ + ρ, α^∨⟩` is not a negative
+integer for any positive root `α`. -/
+def IsDominant (lam : Dual K H) : Prop :=
+  ∀ i, b.IsPos i → ∀ n : ℕ, 0 < n →
+    (lam + weylVector (IsKilling.rootSystem H) b) ((IsKilling.rootSystem H).coroot i) ≠ -(n : K)
+
 /-- One **reflection step** below `λ` (README §1.4): `μ = s_α · λ = λ - n α` for a positive root
 `α` with `n = ⟨λ + ρ, α^∨⟩` a positive integer. -/
 def IsReflectionStep (mu lam : Dual K H) : Prop :=
@@ -92,21 +106,15 @@ reflection steps. -/
 def StronglyLinked (mu lam : Dual K H) : Prop :=
   Relation.ReflTransGen (fun x y ↦ IsReflectionStep b y x) lam mu
 
-/-- **Verma modules have finite length** (README §1.2, Humphreys Theorem 1.11): `M(λ)` is
-Artinian, as a module over the enveloping algebra; it is Noetherian, being cyclic over a Noetherian
-ring. -/
-theorem isArtinian_vermaModule (lam : Dual K H) :
-    IsArtinian (UniversalEnvelopingAlgebra K L) (VermaModule b lam) :=
-  sorry
-
 /-- **Nonzero Verma maps are injective** (README §1.2, Humphreys Theorem 4.2(a)). -/
 theorem injective_of_lieModuleHom_vermaModule {lam mu : Dual K H}
     (f : VermaModule b mu →ₗ⁅K,L⁆ VermaModule b lam) (hf : f ≠ 0) : Function.Injective f :=
   sorry
 
-/-- **Verma maps are unique up to scalar** (README §1.2, Humphreys Theorem 4.2(b)). -/
-theorem finrank_lieModuleHom_vermaModule_le_one (lam mu : Dual K H) :
-    Module.finrank K (VermaModule b mu →ₗ⁅K,L⁆ VermaModule b lam) ≤ 1 :=
+/-- **Verma maps are unique up to scalar** (README §1.2, Humphreys Theorem 4.2(b)): the space of
+maps `M(μ) → M(λ)` has dimension at most one. -/
+theorem rank_lieModuleHom_vermaModule_le_one (lam mu : Dual K H) :
+    Module.rank K (VermaModule b mu →ₗ⁅K,L⁆ VermaModule b lam) ≤ 1 :=
   sorry
 
 /-- **The Verma embedding** (README §1.4, Humphreys Theorem 4.6): a reflection step `μ = s_α · λ`
@@ -134,6 +142,26 @@ composition factors of `M(λ)` lie in the dot orbit `W · λ`. -/
 theorem exists_dotAction_eq_of_isLieSubquotient {lam mu : Dual K H}
     (h : IsLieSubquotient K L (VermaModule b lam) (irreducibleQuotient b mu)) :
     ∃ w, dotAction (IsKilling.rootSystem H) b w lam = mu :=
+  sorry
+
+/-- The **category `O`** (README Conventions): the full subcategory of Tau Ceti's category of Lie
+modules over `L` on the modules `M` with `TauCeti.IsCategoryO H 𝔟 M`, `𝔟` the Borel subalgebra of
+`b`. Since `O` is closed under quotients, its epimorphisms are the surjective maps, so projectivity
+in it has its usual meaning. -/
+abbrev CategoryO : Type _ :=
+  ObjectProperty.FullSubcategory
+    (fun M : LieModuleCat.{max u v} K L ↦ IsCategoryO H (borelSubalgebra H b) M)
+
+/-- **`O` has enough projectives** (README §2.3, Humphreys Theorem 3.8): every object of `O` is a
+quotient of a projective object of `O`. -/
+theorem enoughProjectives_categoryO : EnoughProjectives (CategoryO b) :=
+  sorry
+
+/-- **Dominant Verma modules are projective** (README §1.5, Humphreys Proposition 3.8): if `λ` is
+dominant, `M(λ)` is a projective object of `O`. -/
+theorem projective_vermaModule_of_isDominant {lam : Dual K H} (h : IsDominant b lam) :
+    Projective (⟨LieModuleCat.of K L (VermaModule b lam), isCategoryO_vermaModule b lam⟩ :
+      CategoryO b) :=
   sorry
 
 end FiniteType
