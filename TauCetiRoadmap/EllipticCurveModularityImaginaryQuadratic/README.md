@@ -51,7 +51,7 @@ has ΔC/ΔA a sixth power, with C[2] ≅ A[2] and C[3] ≅ E[3] as Galois module
 Weil pairings.
 
 Within Tau Ceti, CrystallineLocalGlobalCompatibilityCM gives Caraiani–Newton's lifting
-theorem in a qualified form, which a cyclotomic argument here completes. EllipticCurves
+theorem, with all the hypotheses of its accepted version. EllipticCurves
 gives the twists and the Weil pairing, and GL2AutomorphicRepresentationsAndTransfer
 cyclic descent and quadratic induction. ModularityAndLanglandsExtensions uses Serre's
 theorem and the auxiliary curves of the criterion.
@@ -70,7 +70,7 @@ specialize. Layer 8 lifts, descends and treats CM curves.
 | 2 | Compact-type fiber E^m and the second nodal fiber with m smoothing-order-one nodes. |
 | 3 | Integral regular-module marking and two opposite monodromies in a common basis. |
 | 4 | Rank-two character systems, elliptic endpoints and integral congruence chain. |
-| 5 | Full CN lifting, the independent residual criterion and the auxiliary-prime choice. |
+| 5 | CN lifting, the independent residual criterion and the auxiliary-prime choice. |
 | 6 | Nonempty local parameter opens preserving the required three potential reduction types. |
 | 7 | One Hilbert specialization giving every residual and local condition simultaneously. |
 | 8 | Initial seed, three lifts, descent, all-place comparison and the CM alternatives. |
@@ -155,7 +155,7 @@ fixed-determinant refinement requires p∤n and a crystalline determinant
 with the specified labelled Hodge weights. For the weight-zero GL₂
 application this is εp⁻¹ of labelled weight 1 at odd p. These are supplied
 arithmetic theorems, rather than consequences of generic patching algebra.
-(CN, Theorem 4.2.15 and Corollary 4.2.16, pp.71–72.)
+(CN, Theorem 4.2.15 and Corollary 4.2.16, pp.73–75.)
 
 CrystallineLocalGlobalCompatibilityCM §§8.7, 9.4 and 9.6 supplies the
 non-neat PGL₂ perfect complexes and Hecke-equivariant derived
@@ -171,7 +171,7 @@ coefficient diagrams and paired residual complexes have a single uniform
 nilpotence exponent at every Taylor–Wiles level. Their augmentation is a
 derived isomorphism; their support bridge relates the two residual generics
 to a common auxiliary component, without asserting uniqueness of that
-component. (CN, Propositions 5.6.1–5.6.3 and Lemma 5.6.4, pp.82–85.)
+component. (CN, Propositions 5.6.1–5.6.3 and Lemma 5.6.4, pp.84–87.)
 
 **Checks on the supplied inputs.**
 
@@ -234,7 +234,7 @@ weight-zero local alternatives of `potentiallySemistableCM`, including
 their p=5 projective-field condition. Construct a finite Galois soluble
 CM extension F/K satisfying the prepared CN or AKT ordinary hypotheses,
 and descent, with the following alternatives. (CN, end of the proof of
-Theorem 5.2, pp.85–87; AKT, proof of Theorem A.14, pp.94–95;
+Theorem 5.2, pp.88–89, and Remark 5.2.2, p.76; AKT, proof of Theorem A.14, pp.94–95;
 DDT, Lemma 4.11, p.119.)
 
 If ζp∈K, use the prepared branch without the two auxiliary smooth places.
@@ -275,8 +275,11 @@ Use AKT's weight-control preparation for this condition after the
 cyclotomic step; its set V preserves the new cyclotomic residual image
 and every place over q. After prepared lifting, soluble descent with the
 cyclic-descent character correction recovers r itself and, in the ordinary
-case, its original weight and ordinarity. This supplies both full lifting
-exports without changing their hypotheses.
+case, its original weight and ordinarity. This supplies `cm_ordinary_lifting`
+without changing its hypotheses. In weight zero the trace-identity branch
+is the restriction to G_K(ζp) that CN Remark 5.2.2 indicates for the
+cubic/A₄ case, with decomposed genericity checked as above; §5.2 does not
+use it and keeps CN's hypothesis excluding that case.
 
 *Needs:* CrystallineLocalGlobalCompatibilityCM §§9.1–9.3 and 9.10–9.12;
 PotentialModularityAndCompatibleSystems §§2.12–2.16;
@@ -574,7 +577,7 @@ constructs the actual isobaric realization for the CM branch.
 
 Geometric genus zero does not give a rational point. §0.2 `fixed_pairing_twist` constructs the number-field twist, including its actual rigidification at level 3, and `fixed_pairing_twist_rational` identifies the completion with a projective line. Local preparation supplies the local prototypes and open conditions. Its globalization contract simultaneously controls the CM real subfield, the avoidance field and every place over the chosen generic q.
 
-**`solvable_preparation`** — Let F be imaginary CM, p∈{3,5}, ρ̄:GF→GL₂(𝔽p) continuous, cyclotomic determinant and decomposed generic, and Favoid/F finite Galois. There is a finite Galois solvable CM extension L/F disjoint from Favoid such that each w|2,3,p is split over L⁺ and ρ̄|GLw is trivial; for every w|p there are local elliptic curves with good ordinary and good supersingular reduction and rational p-torsion; Lw(√−1)/Lw is unramified at w|2; a rational prime q>5 witnessing decomposed genericity splits completely in L. Local degrees and the chosen witness are part of the output. Where ζ5 must be excluded, enlarge the avoidance field by F(ζ5) before constructing L. (CN, Proof of Proposition 6.1.5, p.89; proof of Proposition 6.1.6, p.90, compared with AKT 9.13–9.15; AKT §9, Propositions 9.13 and 9.15, pp.79–81.)
+**`solvable_preparation`** — Let F be imaginary CM, p∈{3,5}, ρ̄:GF→GL₂(𝔽p) continuous, cyclotomic determinant and decomposed generic, and Favoid/F finite Galois. There is a finite Galois solvable CM extension L/F disjoint from Favoid such that each w|2,3,p is split over L⁺ and ρ̄|GLw is trivial; for every w|p there are local elliptic curves with good ordinary and good supersingular reduction and rational p-torsion; Lw(√−1)/Lw is unramified at w|2; a rational prime q>5 witnessing decomposed genericity splits completely in L. Local degrees and the chosen witness are part of the output. Where ζ5 must be excluded, enlarge the avoidance field by F(ζ5) before constructing L. (CN, Proof of Proposition 6.1.5, pp.91–92; proof of Proposition 6.1.6, p.92, compared with AKT 9.13–9.15; AKT §9, Propositions 9.13 and 9.15, pp.79–81.)
 
 *Needs:* GlobalNumberFields Layer 1, InverseGaloisAndArithmeticFundamentalGroups IG.2.4 and IG.2.7, ArithmeticGaloisRepresentations §§4.2–4.7, EllipticCurves Layer 4, AutomorphicGaloisRepresentationsPartII AG2.7, “Infinitely many decomposed generic primes”.
 
@@ -604,7 +607,7 @@ No condition at places above 5 occurs; changing the 5-adic reduction does not af
 - No condition at 5 is required. Its ordinary or supersingular reduction
   is independent of this seed.
 
-**`hilbert_local_selection`** — For the twist over L constructed by §0.2 `fixed_pairing_twist`, use `fixed_pairing_twist_rational` to identify Yρ̄ with an open subcurve of ℙ¹L after `solvable_preparation`. Then, given nonempty open subsets Ωw⊂Yρ̄(Lw) at all the finitely many selected places and the finite covers encoding auxiliary large mod-3 or mod-5 image, there is an L-point in every Ωw outside the relevant thin exceptional sets. In the p=5 construction impose the AKT 9.7 discriminant-conjugacy, Tate valuation and large mod-3 conditions for seed_modular; independently choose at every w|5 ordinary, supersingular or split multiplicative local prototypes according to the prescribed partition. In the p=3 construction impose Tate reduction at every place above 5 for the ordinary mod-5 seed without constraining the prescribed 3-adic ordinary/supersingular/multiplicative choices. (CN, §6.1, proofs of Propositions 6.1.5–6.1.6, pp.89–90; AKT §9, Lemma 9.7, pp.75–76, Propositions 9.13 and 9.15 and Corollary 9.14, pp.79–81.)
+**`hilbert_local_selection`** — For the twist over L constructed by §0.2 `fixed_pairing_twist`, use `fixed_pairing_twist_rational` to identify Yρ̄ with an open subcurve of ℙ¹L after `solvable_preparation`. Then, given nonempty open subsets Ωw⊂Yρ̄(Lw) at all the finitely many selected places and the finite covers encoding auxiliary large mod-3 or mod-5 image, there is an L-point in every Ωw outside the relevant thin exceptional sets. In the p=5 construction impose the AKT 9.7 discriminant-conjugacy, Tate valuation and large mod-3 conditions for seed_modular; independently choose at every w|5 ordinary, supersingular or split multiplicative local prototypes according to the prescribed partition. In the p=3 construction impose Tate reduction at every place above 5 for the ordinary mod-5 seed without constraining the prescribed 3-adic ordinary/supersingular/multiplicative choices. (CN, §6.1, proofs of Propositions 6.1.5–6.1.6, pp.91–92; AKT §9, Lemma 9.7, pp.75–76, Propositions 9.13 and 9.15 and Corollary 9.14, pp.79–81.)
 
 *Needs:* §0.2 `fixed_pairing_twist`, §0.2 `fixed_pairing_twist_rational`, §0.3 `solvable_preparation`, GlobalNumberFields Layer 1, InverseGaloisAndArithmeticFundamentalGroups IG.2.4 and IG.2.7, EllipticCurves Layer 4.
 
@@ -636,7 +639,7 @@ coefficients), `automorphic_wd` (full away-prime WD comparison) and
 ordinary conclusion). All carry precisely the non-CM, CM-base and initial
 realization hypotheses of this paragraph. Uniqueness is up to isomorphism
 by strong multiplicity one. (OpenAI Theorem 6.4, pp.15–16;
-CN Lemma 6.1.3(1)–(4), p.88.)
+CN Lemma 6.1.3(1)–(4), p.90.)
 
 Equality of good-place polynomials and semisimplicity identify the same
 π at all coefficient primes by Chebotarev–Brauer–Nesbitt; strong multiplicity
@@ -650,7 +653,7 @@ full WD comparison identifies the local factor as a quadratic Steinberg twist.
 The normalized U_v eigenline at a level trivializing that finite character
 has unit eigenvalue, giving ι-ordinarity also for ramified quadratic twists.
 These arguments use only the initial elliptic realization. (AKT, Lemma 9.1
-and Corollary 9.2, p.73; CN, Lemma 6.1.3, p.88.)
+and Corollary 9.2, p.73; CN, Lemma 6.1.3, p.90.)
 
 *Needs:* AutomorphicGaloisRepresentationsPartII AG2.5–AG2.7;
 ArithmeticGaloisRepresentations §2.6 and Layers 5–6;
@@ -669,19 +672,19 @@ with the coefficient and residue primes equal.
 
 The retained Tate places give the auxiliary curve a non-CM witness independently of its prescribed ordinary/supersingular partition. Use ShimuraVarieties §5.6 after a finite extension defining all geometric CM endomorphisms to obtain potential good reduction everywhere; combine this with nonintegral j at a Tate place before choosing its cuspidal modular representation. The good-reduction comparison then gives an unramified local factor, while the multiplicative comparison gives ordinarity.
 
-**`switch_five`** — Let F be imaginary CM, ρ̄:GF→GL₂(𝔽5) continuous with det=ε̄5 and decomposed generic, and partition the places v|5 as S5st⊔S5ord⊔S5ss. For every finite Galois Favoid/F there exist a finite Galois solvable CM extension L/F and a non-CM modular elliptic curve A/L such that L∩Favoid=F, A/Lw has respectively split multiplicative, good ordinary or good supersingular reduction for every w|v in the corresponding part, r̄A,5≅ρ̄|GL, and ρ̄|GL remains decomposed generic. ζ5∉F is not a hypothesis of this proposition. The construction also retains Tate reduction at every place above 2 and 3, independently of the prescribed 5-adic partition. These Tate places force A to be non-CM because a CM elliptic curve has potentially good reduction everywhere. (CN, Proposition 6.1.5, pp.88–89.)
+**`switch_five`** — Let F be imaginary CM, ρ̄:GF→GL₂(𝔽5) continuous with det=ε̄5 and decomposed generic, and partition the places v|5 as S5st⊔S5ord⊔S5ss. For every finite Galois Favoid/F there exist a finite Galois solvable CM extension L/F and a non-CM modular elliptic curve A/L such that L∩Favoid=F, A/Lw has respectively split multiplicative, good ordinary or good supersingular reduction for every w|v in the corresponding part, r̄A,5≅ρ̄|GL, and ρ̄|GL remains decomposed generic. ζ5∉F is not a hypothesis of this proposition. The construction also retains Tate reduction at every place above 2 and 3, independently of the prescribed 5-adic partition. These Tate places force A to be non-CM because a CM elliptic curve has potentially good reduction everywhere. (CN, Proposition 6.1.5, pp.91–92.)
 
 *Needs:* §0.3 `solvable_preparation`, §0.3 `hilbert_local_selection`, §0.3 `seed_modular`, EllipticCurves Layer 1, EllipticCurves Layer 4, ShimuraVarieties §5.6 `TauCeti.Shimura.cm_potential_good_reduction`.
 
 Taking S5ss to be all 5-adic places yields an auxiliary curve with good supersingular reduction everywhere above 5. The modularity argument never invokes the target CN Theorem 6.1, avoiding a cycle. The auxiliary curve is non-CM even when every prescribed 5-adic place is supersingular: retain its Tate places above 2 and 3.
 
-**`switch_three`** — Let F be imaginary CM with ζ5∉F, ρ̄:GF→GL₂(𝔽3) continuous with det=ε̄3 and decomposed generic, and partition all places v|3 as S3st⊔S3ord⊔S3ss. For every finite Galois Favoid/F there exist a finite Galois solvable CM extension L/F and a non-CM modular elliptic curve A/L such that L∩Favoid=F, A/Lw has respectively split multiplicative, good ordinary or good supersingular reduction for every w|v in the corresponding part, r̄A,3≅ρ̄|GL, and ρ̄|GL remains decomposed generic. The construction also retains Tate reduction at every place above 5, independently of the prescribed 3-adic partition. These Tate places force A to be non-CM because a CM elliptic curve has potentially good reduction everywhere. (CN, Proposition 6.1.6, pp.89–90; AKT §9, Corollary 9.14 and Proposition 9.15, pp.80–81.)
+**`switch_three`** — Let F be imaginary CM with ζ5∉F, ρ̄:GF→GL₂(𝔽3) continuous with det=ε̄3 and decomposed generic, and partition all places v|3 as S3st⊔S3ord⊔S3ss. For every finite Galois Favoid/F there exist a finite Galois solvable CM extension L/F and a non-CM modular elliptic curve A/L such that L∩Favoid=F, A/Lw has respectively split multiplicative, good ordinary or good supersingular reduction for every w|v in the corresponding part, r̄A,3≅ρ̄|GL, and ρ̄|GL remains decomposed generic. The construction also retains Tate reduction at every place above 5, independently of the prescribed 3-adic partition. These Tate places force A to be non-CM because a CM elliptic curve has potentially good reduction everywhere. (CN, Proposition 6.1.6, p.92; AKT §9, Corollary 9.14 and Proposition 9.15, pp.80–81.)
 
 *Needs:* §0.3 `solvable_preparation`, §0.3 `hilbert_local_selection`, §0.3 `switch_five`, §0.3 `seed_modular`, §0.3 `modular_elliptic_all_coefficients`, ArithmeticGaloisRepresentations §§4.2–4.7, EllipticCurves Layer 1, EllipticCurves Layer 4, ShimuraVarieties §5.6 `TauCeti.Shimura.cm_potential_good_reduction`.
 
 The ζ5 condition belongs here and is kept when invoking the ordinary mod-5 seed. Supersingular at 3 is allowed; ordinary modularity lifting is used at 5, not incorrectly at 3. The auxiliary curve is non-CM even when every prescribed 3-adic place is supersingular: retain its Tate places above 5.
 
-**`auxiliary_local_types`** — For A/L supplied by switch_five (p=5) or switch_three (p=3), A is non-CM by its retained Tate places; let π be its weight-zero cuspidal modular representation with rπ,ι≅H¹(A). For every w|p above v of F, π is ι-ordinary if v∈Spst; πw is unramified if v∈Spord∪Spss. In the latter case the associated p-adic representation is crystalline with N=0 and is potentially ordinary precisely in the ordinary case. Use p=5 for switch_five and p=3 for switch_three when applying CN Lemma 6.1.7. (CN, Lemma 6.1.7, p.90, and Theorem 6.1 proof.)
+**`auxiliary_local_types`** — For A/L supplied by switch_five (p=5) or switch_three (p=3), A is non-CM by its retained Tate places; let π be its weight-zero cuspidal modular representation with rπ,ι≅H¹(A). For every w|p above v of F, π is ι-ordinary if v∈Spst; πw is unramified if v∈Spord∪Spss. In the latter case the associated p-adic representation is crystalline with N=0 and is potentially ordinary precisely in the ordinary case. Use p=5 for switch_five and p=3 for switch_three when applying CN Lemma 6.1.7. (CN, Lemma 6.1.7, p.92, and Theorem 6.1 proof, p.92.)
 
 *Needs:* §0.3 `switch_five`, §0.3 `switch_three`, §0.3 `modular_elliptic_all_coefficients`, EllipticCurves Layers 1 and 4, ShimuraVarieties §5.6 `TauCeti.Shimura.cm_potential_good_reduction`.
 
@@ -709,7 +712,7 @@ A Tate place excludes CM of A; no inference from CM of A to modularity of the ta
 
 #### Fixed-pairing point and base-change contract
 
-The §0.2 `fixed_pairing_twist` construction has the following contract, extending ModularCurvesPartII §5.14 beyond base changes of representations over ℚ. For p∈{3,5}, a number field F and continuous ρ̄:GF→GL₂(𝔽p) with det ρ̄=ε̄p, use the smooth affine twist Yρ̄/F of the fixed-pairing full-level curve. For every extension K/F its K-points classify pairs (A/K,α), up to isomorphism, where A is elliptic and α:𝔽p²≅A[p](K̄) is a GK-equivariant symplectic identification with the restriction of the given ρ̄, with the standard determinant pairing on ρ̄ matched to the Weil pairing. For p=3 the simultaneous sign automorphism and the actual rigidified moduli problem must be treated through ModularCurves §5C’s level-structure construction; no coarse universal curve is assumed. Its smooth proper completion has geometric genus zero. (CN, Proof of Proposition 6.1.5, p.89; AKT §9, twists in Lemmas 9.6–9.7, pp.74–76.)
+The §0.2 `fixed_pairing_twist` construction has the following contract, extending ModularCurvesPartII §5.14 beyond base changes of representations over ℚ. For p∈{3,5}, a number field F and continuous ρ̄:GF→GL₂(𝔽p) with det ρ̄=ε̄p, use the smooth affine twist Yρ̄/F of the fixed-pairing full-level curve. For every extension K/F its K-points classify pairs (A/K,α), up to isomorphism, where A is elliptic and α:𝔽p²≅A[p](K̄) is a GK-equivariant symplectic identification with the restriction of the given ρ̄, with the standard determinant pairing on ρ̄ matched to the Weil pairing. For p=3 the simultaneous sign automorphism and the actual rigidified moduli problem must be treated through ModularCurves §5C’s level-structure construction; no coarse universal curve is assumed. Its smooth proper completion has geometric genus zero. (CN, Proof of Proposition 6.1.5, pp.91–92; AKT §9, twists in Lemmas 9.6–9.7, pp.74–76.)
 
 *Needs:* §0.2 `fixed_pairing_twist`, EllipticCurves Layer 2, ArithmeticGaloisRepresentations §6.1.
 
@@ -1444,15 +1447,15 @@ with the quadratic K is at most two; Q(ζ₅) would require index four.
   the abelian extension F/K preserves this subgroup. A statement for p=3
   using perfectness would fail.
 
-### 5.2 Unrestricted lifting and the independent elliptic seed
+### 5.2 The lifting theorem and the independent elliptic seed
 
-This group supplies the unrestricted lifting theorem and the independent
+This group supplies the lifting theorem and the independent
 elliptic residual criterion; §8.3 applies the first in each lift, and §8.2
 applies the second to A_t.
 
-Prove **`potentiallySemistableCM`**, the unrestricted CN Theorem 5.2,
-using CrystallineLocalGlobalCompatibilityCM's qualified lifting export and
-the preparation dichotomy of §0.1. Its hypotheses are:
+Prove **`potentiallySemistableCM`**, CN Theorem 5.2 with the hypotheses of
+its accepted version, from CrystallineLocalGlobalCompatibilityCM's lifting
+export. Its hypotheses are:
 L is CM, ℓ is odd, and
 `r:G_L→GL₂(Q̄_ℓ)` is continuous, finitely ramified, determinant ε_ℓ⁻¹,
 and potentially semistable at every v|ℓ with all labelled weights {0,1}.
@@ -1461,6 +1464,9 @@ generic and irreducible on G_(L(ζ_ℓ)); over the algebraically closed
 coefficient field this is absolute irreducibility, as in CN's hypothesis
 (3). There is a cuspidal weight-zero regular algebraic
 π of PGL₂(𝔸_L) whose residual representation is isomorphic to that of r. If ℓ=5 and the projective residual image on G_(L(ζ₅)) is PSL₂(F₅), require that the extension cut out by the projective representation of G_L does not contain ζ₅.
+If the residual determinant ε̄_ℓ⁻¹|G_L has order 3, that is `[L(ζ_ℓ):L] = 3`,
+require that the projective residual image of G_L is not A₄ (CN's
+hypothesis (5)).
 At each v|ℓ require one of:
 
 1. The target r is potentially crystalline, potential ordinarity of weight zero is equivalent in r and the seed realization, and the
@@ -1470,28 +1476,20 @@ At each v|ℓ require one of:
 
 Then r is realized by a cuspidal weight-zero regular algebraic Π of
 PGL₂(𝔸_L). (OpenAI Theorem 6.2, p.15; CN Theorem 5.2 and Remarks
-5.2.1–5.2.3, pp.73–74.) When `[L(ζ_ℓ):L] ≠ 3` or the projective
-residual image is not A₄, apply the qualified potentially Barsotti–Tate
-lifting theorem of CrystallineLocalGlobalCompatibilityCM §9.12 directly.
-For the remaining cases use `cm_lifting_preparation_dichotomy`: a
-trace-violating element supplies the auxiliary smooth places, while the
-trace-identity branch first passes to L(ζ_ℓ), retaining the all-places
-generic witness and the absolutely irreducible cyclotomic image. Apply
-the special-case automorphy lifting of CrystallineLocalGlobalCompatibilityCM
-§9.10 over the prepared field
-and descend to the specified r. Thus no unrestricted finite-group
-reducibility criterion is needed. The supplier retains its qualification;
-the additional preparation argument supplies the full statement here.
+5.2.1–5.2.3, pp.76–77.) These are the hypotheses of the potentially
+Barsotti–Tate lifting theorem of CrystallineLocalGlobalCompatibilityCM
+§9.12, which applies directly. OpenAI Theorem 6.2 states CN Theorem 5.2
+for ℓ≠5 and without hypothesis (5); CN Remark 5.2.2 traces that hypothesis to the
+cubic/A₄ exception of CN Lemma 5.6.5 (DDT Lemma 4.11).
 
-The geometric switch applies the theorem at ℓ=p,3,p over F=K(μ₃p),
-which already contains the corresponding roots of unity. The elliptic
-seed uses only 3 and 5, whose cyclotomic degrees divide 2 and 4 and
-hence satisfy the supplier's qualification. No additional adequacy,
+Hypothesis (5) holds in every use here. The geometric switch applies the
+theorem at ℓ=p,3,p over F=K(μ₃p), which contains μ_ℓ, so the residual
+determinant is trivial on G_F. The elliptic seed uses only 3 and 5, whose
+cyclotomic degrees divide 2 and 4. No additional adequacy,
 enormousness, polarization or scalar-outside-cyclotomic hypothesis is
 inserted, including at residual SL₂(F₃).
 
-*Needs:* CrystallineLocalGlobalCompatibilityCM §§9.10–9.12;
-§0.1 `cm_lifting_preparation_dichotomy`;
+*Needs:* CrystallineLocalGlobalCompatibilityCM §9.12;
 GL2AutomorphicRepresentationsAndTransfer R17.4.
 
 The target **`switch_lifting_hypotheses`** is the application interface:
@@ -1521,7 +1519,7 @@ or `switch_three` at the chosen ℓ and §5.2 `potentiallySemistableCM`.
 The geometric prime switch uses the ℓ=5, non-CM specialization. Duality translates
 the covariant elliptic residual convention to H¹ and preserves these two
 residual properties. (OpenAI Theorem 6.3, p.15; CN Theorem 6.1 and
-Lemma 6.1.3, pp.87–88.)
+Lemma 6.1.3, pp.89–90.)
 
 The proof uses the independently modular auxiliary curves of §0.3, prescribed local types and soluble descent. Choose the avoidance field to include the residual kernel, its cyclotomic extension and L(ζ₅). Good ordinary and supersingular places use the matching crystalline alternative; potentially multiplicative places use the ordinary noncrystalline alternative. At five retain the full projective-field exclusion; ArithmeticGaloisRepresentations §4.7(f), the CN Lemma 6.1.4 elliptic projective-field exclusion, supplies it over the auxiliary CM field, whose ζ₅ exclusion is preserved by the avoidance condition. At three the exceptional five-adic clause is absent. Its underlying AKT ordinary/dihedral inputs are proved in §0.1. This proof is independent of the geometric prime switch.
 The target **`auxiliary_seed_automorphic`** applies it to A_t over F, using
@@ -1538,7 +1536,7 @@ imaginary quadratic ramification proof is essential here.
 The chain needs lifting at ℓ=3, where residual adequacy is particularly
 unhelpful as an extra hypothesis. Its two geometric unipotents supply the
 required absolute irreducibility directly. The initial mod-5 elliptic
-criterion supplies a cuspidal seed; its independent proof and the full lifting theorem use Layer 0.
+criterion supplies a cuspidal seed; its independent proof uses Layer 0.
 
 ### Dependencies
 
@@ -2038,7 +2036,7 @@ possibilities are the special parameter or the zero-N parameter of a
 one-dimensional, nongeneric GL₂ representation. Cuspidality makes every
 π_v generic and excludes the latter. Trivial central character makes
 the Steinberg twist quadratic. Prove the local ordinary calculation also for ramified quadratic twists at sufficiently deep level: pass to the level on which the finite character is trivial, retain the unit normalized U_v eigenline and transport it with the twist. This is automorphic ι-ordinarity in CN’s convention, rather than the stronger unramified-quotient Galois convention.
-(OpenAI Lemma 9.2, pp.25–26; CN Lemma 6.1.3(4), p.88.)
+(OpenAI Lemma 9.2, pp.25–26; CN Lemma 6.1.3(4), p.90.)
 
 **Checks.** A semisimplified Weil comparison alone permits both the
 Steinberg and nongeneric alternatives, so it cannot be called full WD
@@ -2173,7 +2171,7 @@ multiplicative reduction the quadratic Tate uniformization gives the
 same rank-one-invariant factor, or factor 1 when the quadratic character
 is ramified. These cases compare local factors at the residue coefficient
 prime without misapplying an away-prime theorem there.
-(OpenAI §9.4, pp.27–28; CN Lemma 6.1.3, p.88.)
+(OpenAI §9.4, pp.27–28; CN Lemma 6.1.3, p.90.)
 
 Define the light **`complexInfinityParameter z`** to be the diagonal matrix
 `diag(z/|z|,conjugate(z)/|z|)` on C, used as a group parameter on C×.
@@ -2343,8 +2341,9 @@ CrystallineLocalGlobalCompatibilityCM owns CN's integral local–global
 comparison, fixed-determinant refinement, non-neat PGL₂ complexes, prepared
 patching and qualified lifting theorem. Layer 0 retains the distinct AKT
 GL₂/dyadic and general-weight ordinary inputs and the independent elliptic
-seed. Its preparation dichotomy supplies the additional cyclotomic branch
-used to recover unrestricted lifting in §5.2. Section 0.3 owns the
+seed. Its preparation dichotomy serves the AKT ordinary lifting theorem;
+§5.2 is CN Theorem 5.2 with all its hypotheses and adds no case to the
+supplier's theorem. Section 0.3 owns the
 prescribed-type elliptic construction, including its cohomological and
 non-CM outputs; §5.1 owns Serre's theorem that a geometrically non-CM
 elliptic curve over a number field has mod-p image containing SL₂(𝔽_p)
@@ -2380,6 +2379,20 @@ Galois-equivariant, pairing-preserving torsion isomorphisms needed for coupling.
 The other named targets specify mathematical interfaces in this README.
 The module docstring identifies the geometric, cohomological and automorphic
 objects absent at the pins that prevent stating the remaining headline results.
+
+**Sources.** The endpoint `imaginary_quadratic_modularity` (§8.6) rests on
+[OpenAI](#references), an unrefereed preprint: its route, and the covers,
+degenerations, integral monodromy, character systems and congruence chain of
+Layers 1–4, the local prescription of Layer 6, the specialization of Layer 7
+and the propagation and descent of Layer 8, follow that preprint. Its lifting
+and seed inputs are [CN](#references) Theorems 5.2 and 6.1, through §§5.2–5.3,
+in the version accepted after refereeing. No statement here rests on Le Hung's
+discussion draft, which EllipticCurveModularityTotallyReal and
+EllipticCurveModularityImaginaryQuadraticPartII cite. The other headline
+statements rest only on published work and on CN: Serre's theorem
+`nonCM_elliptic_large_residual_primes` (§5.1), the discriminant descent and
+coupling of §0.2, the lifting inputs and independent seed of Layer 0 (AKT,
+ACC+, DDT) and the lifting theorem and residual criterion of §§5.2–5.3.
 
 ## Exact supplier contracts
 
@@ -2479,8 +2492,8 @@ All results above are stated in our own words. Page locators are the printed
 pagination of the indicated fixed versions; the OpenAI PDF has printed
 pages 1–30.
 
-- **OpenAI.** [Modularity of elliptic curves over imaginary quadratic fields](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Modularity-of-elliptic-curves-over-imaginary-quadratic-fields-October-4-2026/paper.pdf), dated 4 October 2026, fixed repository revision `adc7f1241b42e322a6451854ab7e4b4c146bf78a`. Theorem 1.1 p.1; conventions §2 p.4; covers and degenerations §3 pp.5–7; integral monodromy §4 pp.8–11; character systems §5 pp.11–14; imported automorphy inputs §6 pp.14–16; local prescription §7 pp.16–20; specialization §8 pp.20–25; propagation and descent §9 pp.25–28. PDF SHA-256 `c74cc37755f500be0c22ccb4d08ce81df309404a7175a7fb6cf7321330b5187c`.
-- **CN.** Ana Caraiani and James Newton, [On the modularity of elliptic curves over imaginary quadratic fields](https://arxiv.org/pdf/2301.10509v3), arXiv:2301.10509v3, 27 March 2025. Theorem 5.2 and Remarks 5.2.1–5.2.3 pp.73–74; Theorem 6.1 pp.87,90; Lemma 6.1.3 p.88; residual constructions Lemmas 6.1.4, 6.1.7 and Propositions 6.1.5–6.1.6 pp.88–90. The exceptional modular-curve analysis of §7 is outside the proof route here.
+- **OpenAI.** [Modularity of elliptic curves over imaginary quadratic fields](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Modularity-of-elliptic-curves-over-imaginary-quadratic-fields-October-4-2026/paper.pdf), dated 4 October 2026, fixed repository revision `adc7f1241b42e322a6451854ab7e4b4c146bf78a`. Theorem 1.1 p.1; conventions §2 p.4; covers and degenerations §3 pp.5–7; integral monodromy §4 pp.8–11; character systems §5 pp.11–14; imported automorphy inputs §6 pp.14–16; local prescription §7 pp.16–20; specialization §8 pp.20–25; propagation and descent §9 pp.25–28. PDF SHA-256 `c74cc37755f500be0c22ccb4d08ce81df309404a7175a7fb6cf7321330b5187c`. Unrefereed.
+- **CN.** Ana Caraiani and James Newton, [On the modularity of elliptic curves over imaginary quadratic fields](https://arxiv.org/pdf/2301.10509v4), arXiv:2301.10509v4, 20 October 2026, the version accepted after refereeing, to appear in Cambridge Journal of Mathematics. Theorem 4.2.15 and Corollary 4.2.16 pp.73–75; Theorem 5.2 and Remarks 5.2.1–5.2.3 pp.76–77; Propositions 5.6.1–5.6.3 and Lemma 5.6.4 pp.84–87; Lemma 5.6.5 and the end of the proof of Theorem 5.2 pp.88–89; Theorem 6.1 pp.89–90, 92; Lemma 6.1.3 p.90; residual constructions Lemmas 6.1.4, 6.1.7 and Propositions 6.1.5–6.1.6 pp.91–92. Theorem 5.2 of this version has hypothesis (5), excluding projective image A₄ when the residual determinant has order 3, which arXiv v3 lacks. The exceptional modular-curve analysis of §7 is outside the proof route here.
 - **AKT.** Patrick B. Allen, Chandrashekhar Khare and Jack A. Thorne, [Modularity of GL₂(F_p)-representations over CM fields](https://arxiv.org/pdf/1910.12986v2), arXiv:1910.12986v2, 2 September 2022. Theorems 7.1 and 8.1 pp.67,71–72; independent elliptic seed Proposition 9.12 p.79 and prescribed-type constructions in §9 pp.73–81. Their independent lifting and elliptic seed arguments are the targets of Layer 0.
 - **DDT.** Henri Darmon, Fred Diamond and Richard Taylor, [Fermat's Last Theorem](https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf), Lemma 4.11, p.119. Its determinant-character trace criterion retains the degree-three projective-A₄ alternative; §0.1 supplies a cyclotomic preparation branch for that case.
 - **Serre.** Jean-Pierre Serre, *Propriétés galoisiennes des points d’ordre fini des courbes elliptiques*, Inventiones mathematicae 15 (1972), 259–331, DOI 10.1007/BF01405086; §4.2, Théorème 2, p.294; the journal printing is openly available from the [Göttingen Digitization Centre](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0015/LOG_0024.pdf). This is the non-CM elliptic large-prime theorem proved in §5.1.

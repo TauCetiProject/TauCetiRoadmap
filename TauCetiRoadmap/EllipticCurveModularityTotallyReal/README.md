@@ -1391,6 +1391,25 @@ stated here on the supplier carriers named below; the statements of §§1.2–1.
 imported covers, their étale cohomology and the raw compatible-system carrier, which the pins
 lack.
 
+**Sources.** For curves without complex multiplication, the endpoint §4.4 rests on two
+unrefereed preprints. [LeHung26](#references), Theorem 1.1, is the source of the route through
+the reflection descent of Layer 1, the summand lifting statement §2.2 and the three lifts of
+Layer 3; that theorem assumes the geometric inputs of [OpenAI26](#references) (its Inputs 2.1 and
+2.2), which enter here as EllipticCurveModularityImaginaryQuadratic Layers 1–4 and §7.4 and
+follow OpenAI26. The lifting theorems the route applies are published ([FLHS15](#references),
+[BD14](#references), [Kisin09](#references)), and so are the 3–5 switch and the seeds at three
+and five (§§2.3–2.5, from FLHS15). Curves with complex multiplication (§4.3) need only
+classical complex multiplication and automorphic induction. The statement of §4.4 is also published,
+by proofs that do not use the preprints, for `K = ℚ` ([BCDT01](#references), Theorem A), for
+real quadratic fields ([FLHS15](#references), Theorem 1), for totally real cubic fields
+([DNS20](#references), Theorem 4), for totally real quartic fields not containing `√5`
+([Box22](#references), Theorem 1.1), and for totally real quintic fields away from a finite
+list of pairs of a field and a j-invariant, hence for all but finitely many quintic fields
+([IIY22](#references), Theorem 1.2). The route here does not use those proofs, but the
+statement depends on the two preprints only for non-CM curves over the remaining totally real
+fields. HilbertModularForms §11.3 needs only the real quadratic case, which it states as an
+input with FLHS15, Theorem 1, as its source, so it depends on neither preprint.
+
 ## Exact supplier contracts
 
 ### From Mathlib
@@ -1643,15 +1662,26 @@ All statements above are in our own words. Locators refer to the exact versions 
   conventions, p.4; §§2.1–2.4, p.5; §3.1 Proposition 3.1, §3.2 Lemma 3.2 with (9)–(11) and
   §3.3, p.6; §3.4, p.7; §5 Lemma 5.1 and the compatibility and CM paragraphs, p.9. Its Theorem 1.1
   assumes the geometric inputs of OpenAI26; here they are the imported proved layers.
+  Unrefereed.
 - **OpenAI26.** OpenAI, [*Modularity of elliptic curves over imaginary quadratic fields*](https://raw.githubusercontent.com/openai/math/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Modularity-of-elliptic-curves-over-imaginary-quadratic-fields-October-4-2026/paper.pdf), 4 October
   2026, revision `adc7f1241b42e322a6451854ab7e4b4c146bf78a`. Proposition 5.1, p.12;
   Proposition 5.2 and Lemma 5.3, p.13; Corollary 5.4, p.14; Proposition 8.4, p.23; §9.4,
   pp.27–28 (the field of definition of CM endomorphisms, and the induced and isobaric CM branches).
-  Used through EllipticCurveModularityImaginaryQuadratic and directly in §4.3.
+  Used through EllipticCurveModularityImaginaryQuadratic and directly in §4.3. Unrefereed.
 - **FLHS15.** Nuno Freitas, Bao V. Le Hung and Samir Siksek, [*Elliptic curves over real quadratic
   fields are modular*](https://arxiv.org/pdf/1310.7088v4), arXiv:1310.7088v4 (Invent. Math. 201 (2015), 159–206). Theorem 1, p.2;
   Theorems 2–3, p.3; §2, pp.5–6; Proposition 4.1 and Lemma 4.2, p.8; Theorem 6 and Corollary 5.1,
   p.9; Lemma 6.1 and the proof of Theorem 3 for p = 5, p.10. Page numbers are those of v4.
+- **DNS20.** Maarten Derickx, Filip Najman and Samir Siksek, [*Elliptic curves over totally real
+  cubic fields are modular*](https://arxiv.org/pdf/1901.03436v1), arXiv:1901.03436v1 (Algebra
+  Number Theory 14 (2020), 1791–1800). Theorem 4, p.2. Named in Scope as a published case of §4.4.
+- **Box22.** Josha Box, [*Elliptic curves over totally real quartic fields not containing √5 are
+  modular*](https://arxiv.org/pdf/2103.13975v1), arXiv:2103.13975v1 (Trans. Amer. Math. Soc. 375
+  (2022), 3129–3172). Theorem 1.1, p.1. Named in Scope as a published case of §4.4.
+- **IIY22.** Yasuhiro Ishitsuka, Tetsushi Ito and Sho Yoshikawa, [*The modularity of elliptic
+  curves over all but finitely many totally real fields of degree 5*](https://arxiv.org/pdf/2110.04078v6),
+  arXiv:2110.04078v6 (Res. Number Theory 8 (2022), Paper No. 82). Theorem 1.2, p.1. Named in
+  Scope as a published case of §4.4.
 - **BD14.** Christophe Breuil and Fred Diamond, [*Formes modulaires de Hilbert modulo p et valeurs
   d'extensions galoisiennes*](https://arxiv.org/pdf/1208.5367v3), arXiv:1208.5367v3 (Ann. Sci. ÉNS 47 (2014), 905–974). Théorème 3.2.2,
   pp.36–37, of v3.
