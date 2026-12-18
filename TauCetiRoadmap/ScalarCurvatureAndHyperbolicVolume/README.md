@@ -27,29 +27,35 @@ sectional curvature between `−1 − ε` and `0`. The headline results are thes
   `M` is `−6 vol(M)^(2/3)`.
 - **Agol–Storm–Thurston.** A compact orientable three-manifold `X` with a smooth metric of scalar
   curvature at least `−6` and minimal boundary satisfies `vol(X) ≥ ½ v₃ ‖DX‖`, `DX` its double,
-  with equality exactly when `X` is hyperbolic with totally geodesic boundary. If `Σ` is an
-  incompressible surface in a complete hyperbolic three-manifold `N` of finite volume, then
+  with equality exactly when `X` is hyperbolic with totally geodesic boundary. If `Σ` is a
+  properly embedded two-sided incompressible surface, with no sphere, disc, annulus or torus
+  components, in a complete orientable hyperbolic three-manifold `N` of finite volume, then
   `vol(N) ≥ ½ v₃ ‖D(N ∖∖ Σ), ∂‖ ≥ −V₈ χ(guts(N ∖∖ Σ))`, `V₈ = 3.6638…` the volume of the regular
-  ideal octahedron. The convex core of a geometrically finite hyperbolic three-manifold has
-  volume at least half `v₃` times the simplicial volume of its truncated double, with equality
-  only if its boundary is totally geodesic (Bonahon's conjecture).
+  ideal octahedron. The convex core of a geometrically finite hyperbolic three-manifold, if it
+  has nonempty interior, has volume at least half `v₃` times the simplicial volume of its
+  truncated double, with equality only if its boundary is totally geodesic (Bonahon's
+  conjecture).
 - **Gluing along acylindrical manifolds** (Agol–Storm–Thurston for closed `S`,
   Calegari–Freedman–Walker for `S` of finite type). Let `A` and `B` be pared acylindrical
   manifolds with the same horizontal boundary `S`, every component of `S` of negative Euler
-  characteristic. Then the manifolds `AB`, `AA`, `BB` obtained by gluing along `S` carry
-  complete hyperbolic metrics of finite volume, and `2 vol(AB) ≥ vol(AA) + vol(BB)`, with
+  characteristic and every component of `A` and of `B` meeting `S`. Then the manifolds `AB`,
+  `AA`, `BB` obtained by gluing along `S` carry complete hyperbolic metrics of finite volume,
+  and `2 vol(AB) ≥ vol(AA) + vol(BB)`, with
   equality exactly when `S` is totally geodesic in `AB`. Consequently `vol(AB) ≥
   min(vol(AA), vol(BB))`, with equality only if the three volumes agree and `S` is totally
   geodesic.
-- **Drilling** (Agol–Dunfield). Drilling a geodesic link of length `ℓ` with an embedded tube of
-  radius `R` out of a hyperbolic `M` gives a manifold of volume at most
+- **Drilling** (Agol–Dunfield). Let `γ` be a closed geodesic link of total length `ℓ` with an
+  embedded tube of radius `R` in a closed hyperbolic three-manifold `M`. If `M ∖ γ` carries a
+  complete hyperbolic metric of finite volume, that volume is at most
   `coth³(2R) (vol(M) + (π/2) ℓ tanh R tanh 2R)`.
-- **Positive mass with corners** (Miao). An asymptotically flat metric with a corner along a
-  compact hypersurface, with nonnegative scalar curvature on both sides and the corner condition,
-  has nonnegative mass, and positive mass if the corner condition is strict somewhere.
+- **Positive mass with corners** (Miao). In dimension `3 ≤ n ≤ 7`, an asymptotically flat metric
+  with a corner along the boundary of a compact domain whose exterior is `ℝⁿ` minus a ball, with
+  nonnegative scalar curvature on both sides and the corner condition, has nonnegative mass, and
+  positive mass if the corner condition is strict somewhere.
 - **Volume entropy rigidity** (Besson–Courtois–Gallot). If `f : M → N` is a map of nonzero degree
-  from a closed `n`-manifold to a closed hyperbolic `n`-manifold, `n ≥ 3`, then every metric `g`
-  on `M` has `h(g)ⁿ vol(M, g) ≥ |deg f| (n − 1)ⁿ vol(N)`, `h(g)` the volume entropy, with
+  from a closed connected oriented `n`-manifold to a closed connected oriented hyperbolic
+  `n`-manifold, `n ≥ 3`, then every metric `g` on `M` has
+  `h(g)ⁿ vol(M, g) ≥ |deg f| (n − 1)ⁿ vol(N)`, `h(g)` the volume entropy, with
   equality exactly when `f` is homotopic to a homothetic covering. In particular
   `Ric(g) ≥ −(n − 1) g` forces `vol(M, g) ≥ |deg f| vol(N)`.
 
@@ -98,10 +104,13 @@ Besson, Courtois and Gallot.
    a finite-volume hyperbolic `M` is its hyperbolic volume (GeometricTopology §§7.2–7.3; Tau Ceti
    `TauCeti.hypVolume` when `M` is closed). `v₃ = 3 Л(π/3) = 1.01494…` and
    `V₈ = 8 Л(π/4) = 3.66386…`, with Lobachevsky's function `Л(θ) = −∫₀^θ log |2 sin t| dt`.
+   Lean names: `totalVolume` (the total volume of a smooth metric on a compact manifold),
+   `lobachevsky`, `regularIdealTetrahedronVolume`.
 5. **Perelman's volume.** For a smooth metric `g` on a compact manifold, `R_min(g)` is the minimum
    of its scalar curvature and `V_R(g) = vol(M, g) · (max(0, −R_min(g)/6))^(3/2)`. In dimension
    three `V_R` is invariant under constant rescaling, vanishes when `R_min ≥ 0`, equals
-   `vol(M, g)` when `R_min = −6`, and is at most `vol(M, g)` when `R_min ≥ −6`.
+   `vol(M, g)` when `R_min = −6`, and is at most `vol(M, g)` when `R_min ≥ −6`. Lean names:
+   `minScalarCurvature`, `perelmanVolume`.
 6. **Simplicial volume.** `‖M‖` is Tau Ceti's `TauCeti.HomologicalOrientation.simplicialVolume`,
    the `ℓ¹` seminorm of the real fundamental class of a closed oriented manifold; `‖M, ∂M‖` is the
    relative version of §4.1. For a compact manifold `X` and a union `F` of components of a
@@ -124,11 +133,17 @@ Besson, Courtois and Gallot.
    translation (rank one), with metric `z⁻² (dx² + dy² + dz²)`; `T(z)` is the horospherical torus or
    annulus at height `z`. A *vertical* surface in a cusp is the image of a vertical plane
    `{ax + by = c}`; vertical surfaces are totally geodesic.
-10. **Gluing notation** (Calegari–Freedman–Walker, §4.1). Let `S` be an oriented surface of finite
-    type. A *pared pair* `(A, S)` is a pared acylindrical manifold `(Â, P)`
-    (CharacteristicSubmanifoldsOfThreeManifolds §1.5) with an identification of the interior of
-    `∂_h Â = ∂Â ∖ int P` with `S`; `A` denotes the interior of `Â` together with `S`. For two
-    pared pairs `(A, S)` and `(B, S)`, `AB = A ∪_S B̄` is the manifold obtained by gluing along `S`
+10. **Gluing notation** (Calegari–Freedman–Walker, §4.1). For a pared manifold `(Â, P)`
+    (CharacteristicSubmanifoldsOfThreeManifolds §1.5) put `∂_h Â = ∂Â ∖ int P`. Throughout, *pared
+    acylindrical* is meant in Thurston's sense, as GeometrizationAndItsConsequences §5.3 states it:
+    `∂_h Â` is incompressible, and every `π₁`-injective map
+    `(S¹ × [0, 1], S¹ × {0, 1}) → (Â, ∂_h Â)` is homotopic relative to the boundary into `∂Â`. The
+    condition quantifies over maps, not over embedded annuli: `P₀ × [0, 1]`, `P₀` a pair of pants,
+    contains no essential embedded annulus and is excluded (§8.5, Checks). Let `S` be an oriented
+    surface of finite type. A *pared pair* `(A, S)` is a pared acylindrical manifold `(Â, P)` with an
+    identification of the interior of `∂_h Â` with `S`; `A` denotes the interior of `Â` together
+    with `S`. For two pared pairs `(A, S)` and `(B, S)`, `AB = A ∪_S B̄` is the manifold obtained
+    by gluing along `S`
     reversing the orientation of `B`, and `AA = A ∪_S Ā`, `BB = B ∪_S B̄` are the doubles. Each is
     the interior of a compact manifold with torus boundary, a union of the tori of `P` (the *free
     cusps*) and of tori made of annuli of `P` meeting `S` (the *transverse cusps*).
@@ -150,8 +165,9 @@ Define `C⁰` metrics (Conventions 8), their length metric and volume, uniform c
   `C⁰` metric is smooth with bounded curvature and derivatives of curvature outside a compact set,
   the same holds (Simon, Remark 4, with his Lemma 6.1);
 - **Greene–Wu smoothing** (Greene–Wu, *`C^∞` approximations of convex, subharmonic, and
-  plurisubharmonic functions*, Ann. Sci. ÉNS 12 (1979), for strictly convex functions): on a
-  Riemannian manifold, a continuous function `u` on an open set `U` that is strictly convex with a
+  plurisubharmonic functions*, Ann. Sci. ÉNS 12 (1979), §2 and Proposition 2.2, for strictly
+  convex functions): on a Riemannian manifold, a continuous function `u` on an open set `U` that
+  is strictly convex with a
   modulus, `∇²u ≥ c g` in the barrier sense with `c > 0` on a compact `K ⊂ U`, is, for every
   `ε > 0`, uniformly `ε`-close on `K` to a smooth function with `∇² ≥ (c/2) g` on `K`. Route:
   Riemannian convolution `u_r(x) = ∫ u(exp_x v) κ_r(|v|) dv` at scales `r` below the injectivity
@@ -253,10 +269,11 @@ torus; the corner condition holds with equality.
 ### 1.4 Closing cusps with flat collars
 
 Prove (after Leeb, *3-manifolds with(out) metrics of nonpositive curvature*, Invent. Math. 122
-(1995), whose construction Agol–Storm–Thurston use in the proof of their Theorem 8.2; the
-explicit warping is the roadmap's own): for every `ε ∈ (0, 1)` and `z₀ ≥ 1` there is a smooth
-nondecreasing concave `Ψ = Ψ_(ε, z₀)` on `[1/2, ∞)` with `Ψ(z) = z` on `[1/2, z₀]`, `0 ≤ Ψ′ ≤ 1`,
-`Ψ |Ψ″| ≤ ε`, `Ψ^(m−1) |Ψ^(m)| ≤ C_m` for `m ≥ 2`, and `Ψ′ = 0` on `[z₁, ∞)`, `z₁ = z₀ e^(3/ε)`
+(1995), Proposition 2.3, whose construction Agol–Storm–Thurston use in the proof of their
+Theorem 8.2; the explicit warping is the roadmap's own): for every `ε ∈ (0, 1)` and `z₀ ≥ 1`
+there is a smooth nondecreasing concave `Ψ = Ψ_(ε, z₀)` on `[1/2, ∞)` with `Ψ(z) = z` on
+`[1/2, z₀]`, `0 ≤ Ψ′ ≤ 1`, `Ψ |Ψ″| ≤ ε`, `Ψ^(m−1) |Ψ^(m)| ≤ C_m` for `m ≥ 2`, and `Ψ′ = 0` on
+`[z₁, ∞)`, `z₁ = z₀ e^(3/ε)`
 (take `Ψ′ = 1 − (ε/2) log(z/z₀)` on `[z₀, z₀ e^(2/ε)]`, smoothed at the ends). Give each cusp of a
 complete hyperbolic three-manifold `N` the metric `g_Ψ = Ψ(z)⁻² (dx² + dy² + dz²)`
 (MinimalSurfacesInThreeManifolds §9.1). Prove:
@@ -394,9 +411,9 @@ manifold by solving Dirichlet problems on an exhaustion and passing to the limit
 interior estimates (Simon, Lemma 5.1). On a compact manifold the solution is unique (the
 `h`-flow is a strictly parabolic system with a fixed background, RicciFlow §2.4).
 
-*Needs:* §§1.1, 3.1; RicciFlow §§2.1–2.4 (parabolic Hölder spaces, quasilinear existence and
-uniqueness on compact bundles, DeTurck systems), §3.2 (Shi's estimates); Poincare3D §2.2
-(localized Shi estimates).
+*Needs:* §§1.1, 3.1; RicciFlow §§2.1–2.4 and 3.2 (parabolic Hölder spaces, quasilinear existence
+and uniqueness on compact bundles, DeTurck systems; Shi's estimates); Poincare3D §2.2 (localized
+Shi estimates).
 
 ### 3.3 `C⁰` initial data
 
@@ -460,8 +477,10 @@ components.
 
 *Needs:* Tau Ceti `TauCeti.HomologicalOrientation.simplicialVolume`,
 `TauCeti.HomologicalOrientation.abs_mul_simplicialVolume_le`,
-`TauCeti.HomologicalOrientation.simplicialVolume_eq_zero_of_one_lt_abs`; AlgebraicTopology
-(relative singular homology and fundamental classes).
+`TauCeti.HomologicalOrientation.simplicialVolume_eq_zero_of_one_lt_abs`,
+`TauCeti.HomologicalOrientation.fundamentalClassRel` (the integral fundamental class relative to a
+collared boundary); AlgebraicTopology Layer 2 (relative singular chains and homology) and
+AlgebraicTopology §6.3 (homological orientation and fundamental classes, with the relative class).
 
 **Checks.**
 - *Spheres and `S² × S¹`.* `S³` and `S² × S¹` admit self-maps of degree `2`, so `‖S³‖ =
@@ -480,8 +499,8 @@ boundary components have amenable fundamental groups. Deduce: a compact orientab
 space has `‖M, ∂M‖ = 0`. Route: the preimages of an open cover of the base orbifold by discs, of
 multiplicity three, have cyclic images generated by the fibre.
 
-*Needs:* §4.1; GeometricTopology §7.2 (bounded cohomology of spaces and the duality
-principle), §8.4 (Seifert fibred spaces); AmenableGroups §1.4 (invariant means).
+*Needs:* §4.1; GeometricTopology §§7.2 and 8.4 (bounded cohomology of spaces and the duality
+principle; Seifert fibred spaces); AmenableGroups §1.4 (invariant means).
 
 **Checks.**
 - *Nil and Sol.* Closed Nil and Sol manifolds have amenable (virtually solvable) fundamental
@@ -491,18 +510,19 @@ principle), §8.4 (Seifert fibred spaces); AmenableGroups §1.4 (invariant means
 
 ### 4.3 Gluing along tori, doubles, connected sums and graph manifolds
 
-Prove (Gromov, §3; Bucher, Burger, Frigerio, Iozzi, Pagliantini and Pozzetti, *Isometric
-embeddings in bounded cohomology*, J. Topol. Anal. 6 (2014), the additivity theorem for gluings
-along boundary components with amenable fundamental group; Kuessner):
+Prove (Gromov, §3.5; Bucher, Burger, Frigerio, Iozzi, Pagliantini and Pozzetti, *Isometric
+embeddings in bounded cohomology*, J. Topol. Anal. 6 (2014), Theorem 3, the additivity theorem
+for gluings of manifolds all of whose boundary components have amenable fundamental group):
 
-- if a compact orientable three-manifold `M` is obtained from compact `M₁, …, M_k` by gluing some
-  pairs of boundary tori, then `‖M, ∂M‖ ≤ Σ ‖M_i, ∂M_i‖`;
+- if a compact orientable three-manifold `M` is obtained from compact `M₁, …, M_k`, all of whose
+  boundary components are tori, by gluing some pairs of boundary tori, then
+  `‖M, ∂M‖ ≤ Σ ‖M_i, ∂M_i‖`;
 - equality holds when the gluing is **compatible**: for each glued pair `T ↔ T′` the kernels of
   `π₁(T) → π₁(M_i)` and `π₁(T′) → π₁(M_j)` correspond under the gluing map. Compatibility holds when
   the glued tori are incompressible on both sides, and for every double: so
   `‖DM‖ = 2 ‖M, ∂M‖` for every compact orientable `M` with torus boundary, and the same for the
   double along a union of boundary tori;
-- `‖M # N‖ = ‖M‖ + ‖N‖` for closed orientable three-manifolds (Gromov, §3, connected sums in
+- `‖M # N‖ = ‖M‖ + ‖N‖` for closed orientable three-manifolds (Gromov, §3.5, connected sums in
   dimension at least three), and the same for compact manifolds with torus boundary;
 - **graph manifolds**: a compact orientable graph manifold `G` with torus boundary has
   `‖G, ∂G‖ = 0`, by the first item and §4.2.
@@ -570,8 +590,8 @@ For a Ricci flow `g(t)` on a closed three-manifold prove:
   with the extra term `W · ∇R`, which vanishes where `R` is spatially constant, and on a
   noncompact manifold, the computation being pointwise.
 
-*Needs:* RicciFlow §§1.2, 4.1, 4.2 (variation formulas, curvature evolution, maximum
-principle); §3.1.
+*Needs:* §3.1; RicciFlow §§1.2, 4.1 and 4.2 (variation formulas, curvature evolution, maximum
+principle).
 
 **Checks.**
 - *Hyperbolic metrics.* For `g` hyperbolic, `F(t) = vol(g)` for all `t`, and `V_R` is constant.
@@ -590,8 +610,9 @@ components only lower it), so `V_R` of the post-surgery slice is at most that of
 ### 5.3 Perelman's inequality
 
 Prove (Perelman; stated as Agol–Storm–Thurston, Theorem 3.1, for `V_R`): for every smooth metric
-`g` on a closed orientable three-manifold, `V_R(g) ≥ v₃ ‖M‖`. Route (the assembly is the
-roadmap's own, from Perelman's argument):
+`g` on a closed orientable three-manifold, `V_R(g) ≥ v₃ ‖M‖`. Lean name, for connected `M`:
+`simplicialVolume_le_perelmanVolume`. Route (the assembly is the roadmap's own, from Perelman's
+argument):
 
 - by scale invariance assume `g` normalized (Poincare3D §1.3) and run the flow with surgery
   (Poincare3D §7.2); by Poincare3D §12.1's reconstruction from the finite surgery history before
@@ -613,9 +634,11 @@ roadmap's own, from Perelman's argument):
 GeometrizationAndItsConsequences §3.2.
 
 **Checks.**
-- *Positive scalar curvature.* If `R_min(g) ≥ 0` then `V_R(g) = 0`, so the inequality says
-  `‖M‖ = 0`: consistent with SingularRicciFlows §7.2 item 1 (such `M` is a connected sum of
-  spherical space forms and `S² × S¹`) and §4.1.
+- *Nonnegative scalar curvature.* If `R_min(g) ≥ 0` then `V_R(g) = 0`, so the inequality says
+  `‖M‖ = 0`. This is consistent with §6.1: such `M` is either a connected sum of spherical space
+  forms and copies of `S² × S¹` (SingularRicciFlows §7.2 item 1), of simplicial volume `0` by
+  §§4.1 and 4.3, or flat, like `T³` with its flat metric, with virtually abelian fundamental group
+  and so simplicial volume `0` by §4.2.
 - *Hyperbolic metrics.* For `g` hyperbolic, `V_R(g) = vol(M) = v₃ ‖M‖` (GeometricTopology §7.2):
   the inequality is sharp.
 
@@ -632,6 +655,10 @@ passing to the orientation double cover, which doubles both sides):
   `s ∈ (0, T)`, and smooth convergence as `s → 0` makes `g` hyperbolic;
 - a closed hyperbolic three-manifold carries no metric with `R ≥ 0` (rescale: `R ≥ 0 ≥ −6 c` for
   every `c > 0` would give arbitrarily small volume with `R ≥ −6`).
+
+Lean names, for connected `M`: `hypVolume_le_perelmanVolume`,
+`hypVolume_le_totalVolume_of_scalarCurvature_ge`,
+`not_forall_scalarCurvature_nonneg_of_isHyperbolic`.
 
 *Needs:* §§5.1, 5.3; GeometricTopology §7.2; Tau Ceti `TauCeti.hypVolume`,
 `TauCeti.HyperbolicMetric.scalarCurvature_metric`.
@@ -686,7 +713,8 @@ GeometricTopology §7.2.
 
 Prove:
 
-- **Bourguignon's deformation** (Bourguignon; Kazdan–Warner): on a closed manifold, a metric with
+- **Bourguignon's deformation** (Bourguignon, Proposition VIII.4 and Remark VIII.6, the first
+  variation of scalar curvature along `−Ric`; Kazdan–Warner): on a closed manifold, a metric with
   `R ≥ 0` that is not Ricci flat can be deformed to a metric of positive scalar curvature. Route:
   the Ricci flow for short time has `R ≥ 0`, and the strong maximum principle gives `R > 0`
   everywhere at positive times unless `Ric ≡ 0` (RicciFlow §4.2);
@@ -709,7 +737,7 @@ Prove:
   closed orientable `M` with `‖M‖ > 0` (§5.3).
 
 *Needs:* §5.3; SingularRicciFlows §7.2; PositiveScalarCurvature §3.3; RicciFlow §4.2;
-GeometricTopology §8.1 (asphericity and irreducibility), §8.2 (prime decomposition).
+GeometricTopology §§8.1 and 8.2 (asphericity and irreducibility; prime decomposition).
 
 **Checks.**
 - *`T³`.* Flat, so it admits `R ≥ 0` but not `R > 0` (also PositiveMass §3.1's torus
@@ -721,14 +749,18 @@ GeometricTopology §8.1 (asphericity and irreducibility), §8.2 (prime decomposi
 
 ### 6.2 The Yamabe invariant of a hyperbolic manifold
 
-Prove (Anderson; Perelman): for a closed orientable three-manifold `M` with `‖M‖ > 0`, every
-conformal class has Yamabe invariant `Y(M, [g]) ≤ −6 (v₃ ‖M‖)^(2/3)`, so
-`σ(M) ≤ −6 (v₃ ‖M‖)^(2/3)`; for `M` closed hyperbolic, `σ(M) = −6 vol(M)^(2/3)`, attained by the
-hyperbolic conformal class. Route: a class with `Y < 0` contains a Yamabe metric (Yamabe §9.1),
-unique (Yamabe §9.2), with constant `R` and volume `1`, so `Y = R` and
+Prove (Anderson, §2, equation (2.6); Perelman): for a closed orientable three-manifold `M` with
+`‖M‖ > 0`, every conformal class has Yamabe invariant `Y(M, [g]) ≤ −6 (v₃ ‖M‖)^(2/3)`, so
+`σ(M) ≤ −6 (v₃ ‖M‖)^(2/3)`; for `M` closed hyperbolic, orientable or not, `σ(M) = −6 vol(M)^(2/3)`,
+attained by the hyperbolic conformal class. Lean names, for connected `M`: `yamabeConstant` (the
+Yamabe invariant `Y(M, [g])` of the class of `g`), `yamabeConstant_le_of_simplicialVolume_pos`,
+`isGreatest_range_yamabeConstant_of_isHyperbolic`. Route: a class with `Y < 0` contains a Yamabe
+metric (Yamabe §9.1), unique (Yamabe §9.2), with constant `R` and volume `1`, so `Y = R` and
 `V_R = (−R/6)^(3/2) ≥ v₃ ‖M‖`; a class with `Y ≥ 0` contains a metric with `R ≥ 0` (Yamabe §9.1),
-excluded by §6.1. For the hyperbolic metric the unit-volume rescaling has constant
-`R = −6 vol(M)^(2/3)` and is the Yamabe metric of its class (Yamabe §9.2).
+excluded by §6.1. For hyperbolic `M`, orientable or not, §5.4 replaces §§5.3 and 6.1 in this
+argument: `V_R(g) ≥ vol(M)`, and no metric has `R ≥ 0`. For the hyperbolic metric the
+unit-volume rescaling has constant `R = −6 vol(M)^(2/3)` and is the Yamabe metric of its class
+(Yamabe §9.2).
 
 *Needs:* §§5.3, 5.4, 6.1; Yamabe §§3.1, 9.1, 9.2, 10.3.
 
@@ -770,7 +802,7 @@ minimal surface `S′` (components two-sided or one-sided), with `‖DX‖ = ‖
 
 - treat the components `S_1, …, S_m` of `S` one at a time. Put `Z_0 = Z`. Given `Z_(j−1)`, compact
   irreducible with weakly mean-convex boundary, containing the remaining components (moved by
-  the ambient isotopies so far) as incompressible surfaces in its interior, apply
+  the ambient isotopies of the earlier steps) as incompressible surfaces in its interior, apply
   MinimalSurfacesInThreeManifolds §7.4 to `S_j`: if `S_j` is isotopic to a least-area surface
   `S_j′`, put `Z_j = Z_(j−1) ∖∖ S_j′`; if it is isotopic to the boundary of a regular neighbourhood
   of a one-sided least-area `P_j`, put `Z_j = Z_(j−1) ∖∖ P_j`, discarding the twisted `I`-bundle
@@ -803,10 +835,14 @@ incompressible, its **guts** (Agol–Storm–Thurston, Definition 2.1): with the
 `Y = A_F ∪ A_I ∪ A_C` of CharacteristicSubmanifoldsOfThreeManifolds §6.4 for the pattern given by
 `P` and `F`, the union of the components of `A_C` that are not solid tori, with `∂₁` their frontier
 annuli and tori together with their intersections with `P`; so `(guts, ∂₁)` is pared acylindrical
-and carries a hyperbolic metric with totally geodesic boundary
-(GeometrizationAndItsConsequences §5.3). Prove **Miyamoto's inequality** (Miyamoto, *Volumes of
-hyperbolic manifolds with geodesic
-boundary*, Topology 33 (1994), the main theorem, in its pared form as used by
+in the sense of Conventions 10 (its components are complementary pieces of the characteristic
+submanifold, which contain no essential embedded annulus,
+CharacteristicSubmanifoldsOfThreeManifolds §6.3, and the annulus theorem in its boundary-pattern
+form, CharacteristicSubmanifoldsOfThreeManifolds §5.2, turns an essential singular cylinder into an
+embedded one) and carries a hyperbolic metric
+with totally geodesic boundary (GeometrizationAndItsConsequences §5.3). Prove **Miyamoto's
+inequality** (Miyamoto, *Volumes of hyperbolic manifolds with geodesic boundary*, Topology 33
+(1994), the main theorem, in its pared form as used by
 Agol–Storm–Thurston, §2): a pared acylindrical `(Â, P)` with `∂_h Â ≠ ∅` satisfies
 `vol(Â ∖ P) ≥ −V₈ χ(Â)` for its hyperbolic metric with totally geodesic boundary, with equality
 exactly when it is a union of regular ideal octahedra glued in the pattern of an ideal
@@ -825,7 +861,7 @@ incompressible surface `Σ ⊂ M` without sphere components,
 `vol(M) ≥ ½ v₃ ‖D(M ∖∖ Σ)‖ ≥ −V₈ χ(guts(M ∖∖ Σ))`. Route: §7.2 with `Z = M` (irreducible,
 GeometricTopology §7.2) and `S = Σ`, then the guts bound.
 
-*Needs:* §§1.3, 4.3, 4.4, 7.2; CharacteristicSubmanifoldsOfThreeManifolds §§1.5, 6.4;
+*Needs:* §§1.3, 4.3, 4.4, 7.2; CharacteristicSubmanifoldsOfThreeManifolds §§1.5, 5.2, 6.3, 6.4;
 GeometrizationAndItsConsequences §5.3; GeometricTopology §7.2.
 
 **Checks.**
@@ -980,7 +1016,7 @@ Prove (the finite-volume form of Agol–Storm–Thurston, Corollary 2.2): for `�
 
 **Checks.**
 - *Link complements.* For an alternating link the checkerboard surfaces give `Σ` whose guts have
-  `χ` computed from the twist number of the diagram (Lackenby), the route of
+  `χ` computed from the twist number of the diagram (Lackenby, §5), the route of
   Agol–Storm–Thurston's Theorem 2.3, which this roadmap does not restate.
 
 ### 8.4 Geometrically finite convex cores with cusps
@@ -1077,6 +1113,13 @@ GeometrizationAndItsConsequences §§4.2, 5.3; GeometricTopology §7.3.
 - *Products are excluded.* For `S` a once-punctured torus, the product `S × [0, 1]` with `P` the
   annulus over `∂S` is not pared acylindrical: its double along `∂_h = S × {0, 1}` is `S × S¹`,
   Seifert fibred (GeometrizationAndItsConsequences §5.3, Check on products).
+- *Pairs of pants: maps, not embedded annuli.* For `P₀` a pair of pants, `Â = P₀ × [0, 1]` with
+  `P = ∂P₀ × [0, 1]` contains no essential embedded annulus, every simple closed curve of `P₀`
+  being peripheral; but the cylinder over a figure-eight curve of `P₀` is `π₁`-injective with
+  boundary in `∂_h Â = P₀ × {0, 1}` and is not homotopic relative to the boundary into `∂Â`, so the
+  pair is not pared acylindrical (Conventions 10). It must be excluded: for `A = B = P₀ × [0, 1]`
+  and `S = P₀ ⊔ P₀`, every other hypothesis above holds, and `AB = AA = BB = P₀ × S¹` is Seifert
+  fibred (GeometrizationAndItsConsequences §5.3, Check on map-based acylindricity).
 - *Annuli to free cusps.* If `Â` had an essential annulus from a torus of `P` to `∂_h Â`, the
   double `AA` would contain an essential annulus joining two distinct cusps and could not be
   hyperbolic; such annuli are excluded by the annulus condition of a pared manifold
@@ -1260,9 +1303,15 @@ closed connected oriented `n`-manifold with a smooth metric `g`.
 Define the **volume entropy** `h(g) = lim_{r→∞} r⁻¹ log vol B̃(x, r)`, balls in the universal cover
 with the lifted metric. Prove: the limit exists and is independent of `x` (Manning); it scales as
 `h(c² g) = c⁻¹ h(g)`; it is the critical exponent of `∫_{M̃} e^(−s d(x, y)) dy`; `h(g₀) = n − 1`;
-and `Ric(g) ≥ −(n − 1) g` implies `h(g) ≤ n − 1` (Bishop–Gromov, RiemannianGeometry R4).
+and `Ric(g) ≥ −(n − 1) g` implies `h(g) ≤ n − 1` (Bishop–Gromov, RiemannianGeometry R4). Lean name:
+`volumeEntropy`, the upper limit, on Tau Ceti's universal cover `TauCeti.UniversalCover x₀` with the
+metric pulled back along its projection (`Bundle.ContMDiffRiemannianMetric.pullback`), the ball
+centred at the lift of `x₀` given by the constant path; once the limit exists the upper limit is
+the limit.
 
-*Needs:* RiemannianGeometry R4; GeometricTopology §7.1 (hyperbolic space and its volume growth).
+*Needs:* RiemannianGeometry R4; GeometricTopology §7.1 (hyperbolic space and its volume growth);
+Tau Ceti `TauCeti.UniversalCover`, `Bundle.ContMDiffRiemannianMetric.pullback`,
+`TauCeti.riemannianVolume`; Mathlib `Manifold.riemannianEDist`.
 
 **Checks.**
 - *Flat tori.* `h = 0`, from polynomial volume growth.
@@ -1296,14 +1345,18 @@ symmetric `H` of trace one and the Cauchy–Schwarz estimate of `dF_c`).
 Prove (Besson–Courtois–Gallot, *Entropies et rigidités des espaces localement symétriques de
 courbure strictement négative*, Geom. Funct. Anal. 5 (1995), for real hyperbolic targets):
 `h(g)ⁿ vol(M, g) ≥ |deg f| (n − 1)ⁿ vol(N, g₀)`, with equality exactly when `f` is homotopic to a
-Riemannian covering `(M, c² g) → (N, g₀)` for some constant `c > 0`. Route: integrate §9.3's
-Jacobian bound, `|deg f| vol(N) ≤ ∫ |Jac F_c| ≤ (c/(n − 1))ⁿ vol(M, g)`, let `c → h(g)`; for
+Riemannian covering `(M, c² g) → (N, g₀)` for some constant `c > 0`. Lean name, with `N`
+oriented and `f_*[M] = (deg f) [N]` on fundamental classes, the equality case for `deg f ≠ 0`:
+`volumeEntropy_pow_mul_totalVolume_ge`. Route: integrate §9.3's Jacobian bound,
+`|deg f| vol(N) ≤ ∫ |Jac F_c| ≤ (c/(n − 1))ⁿ vol(M, g)`, let `c → h(g)`; for
 equality, the natural maps converge to a homothetic local isometry. Deduce:
 
 - under `Ric(g) ≥ −(n − 1) g`, `vol(M, g) ≥ |deg f| vol(N, g₀)`; for `M = N` and `f = id`, the
   hyperbolic metric minimizes volume among metrics with `Ric ≥ −(n − 1) g`, uniquely. The same
   holds on a nonorientable closed hyperbolic `N`: pass to the orientation double covers of `N`,
-  which doubles both sides, the lifted metric keeping its Ricci bound;
+  which doubles both sides, the lifted metric keeping its Ricci bound. Lean names:
+  `abs_mul_hypVolume_le_totalVolume_of_ricci_ge` (the degree form, `N` oriented) and
+  `hypVolume_le_totalVolume_of_ricci_ge` (`M = N`, orientable or not, with the equality case);
 - Mostow rigidity for closed hyperbolic manifolds of dimension `n ≥ 3` (a second proof, beside
   GeometricTopology §7.2's);
 - the hyperbolic metric minimizes `h(g)ⁿ vol(g)` among all metrics on `N` (the minimal entropy
@@ -1375,7 +1428,7 @@ It does not own:
 `Bundle.RiemannianMetric`, `Bundle.ContMDiffRiemannianMetric`, `IsManifold`, `ModelWithCorners`,
 `𝓡`, smooth partitions of unity, convolution (`MeasureTheory.convolution`), `intervalIntegral`,
 `MeasureTheory.Measure`, Arzelà–Ascoli (`BoundedContinuousFunction.arzela_ascoli`),
-`IsCoveringMap`, `FundamentalGroup`.
+`IsCoveringMap`, `FundamentalGroup`, `Manifold.riemannianEDist`.
 
 ### From Tau Ceti
 
@@ -1386,8 +1439,13 @@ It does not own:
 `Bundle.ContMDiffRiemannianMetric.IsConstantCurvatureTensor`,
 `TauCeti.HomologicalOrientation.simplicialVolume` with `abs_mul_simplicialVolume_le`,
 `simplicialVolume_eq_zero_of_one_lt_abs`, `simplicialVolume_eq_of_homotopyEquiv`,
+`TauCeti.HomologicalOrientation.fundamentalClass`,
+`TauCeti.HomologicalOrientation.mapFundamentalClass`,
+`TauCeti.HomologicalOrientation.fundamentalClassRel`,
 `TauCeti.Yamabe.yamabeQuotient`, `TauCeti.IsFiniteVolumeHyperbolic`,
-`TauCeti.boundaryMeanCurvature`, `TauCeti.IsClosedConnectedThreeManifold`.
+`TauCeti.boundaryMeanCurvature`, `TauCeti.IsClosedConnectedThreeManifold`, `TauCeti.UniversalCover`
+with its manifold structure (`TauCeti.UniversalCover.instIsManifold`,
+`TauCeti.UniversalCover.isInvertible_mfderiv_proj`), `Bundle.ContMDiffRiemannianMetric.pullback`.
 
 ### From TauCetiRoadmap.RicciFlow
 
@@ -1418,11 +1476,11 @@ bounded cohomology and duality, Mostow rigidity), §7.3 (finite-volume hyperboli
 Mostow–Prasad, relative measure proportionality), §7.3.1 (cusps), §8.1 (Dehn's lemma, the sphere
 theorem, asphericity), §8.2 (prime decomposition), §8.4 (Seifert fibred spaces).
 
-### From TauCetiRoadmap.GeometricTopologyPartII (pull request 3784)
+### From TauCetiRoadmap.GeometricTopologyPartII
 
 Uses §4.5 (volumes of fillings, for a Check).
 
-### From TauCetiRoadmap.MinimalSurfacesInThreeManifolds (pull request 7158)
+### From TauCetiRoadmap.MinimalSurfacesInThreeManifolds
 
 Uses §1.1 (boundary mean curvature), §1.2 (the barrier principle), §6.1 (exchange and
 roundoff), §7.4 (least-area surfaces in isotopy classes in mean-convex ambients), §7.5
@@ -1431,19 +1489,20 @@ Hass–Scott theorems, rel boundary), §8.5 (curvature bound for stable surfaces
 manifolds), §9.1 (modified cusp metrics and their curvature), §9.3 (properly embedded least-area
 surfaces bounding no twisted `I`-bundle), §9.4 (ends in cusps).
 
-### From TauCetiRoadmap.GeometrizationAndItsConsequences (pull request 7213)
+### From TauCetiRoadmap.GeometrizationAndItsConsequences
 
 Uses §3.2 (thick–thin decomposition of late slices), §3.4 (geometrization), §3.5 (closed
 hyperbolization), §4.2 (hyperbolization with cusps), §5.1 (doubles of acylindrical
 manifolds), §5.2 (totally geodesic boundary), §5.3 (the pared form).
 
-### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds (pull request 7202)
+### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds
 
 Uses §1.2 (`∂`-compression), §1.5 (pared manifolds), §3.1 (gluing along incompressible
-surfaces), §6.4
+surfaces), §5.2 (the annulus theorem, in its boundary-pattern form), §6.3 (the complementary
+pieces of the characteristic submanifold), §6.4
 (the characteristic submanifold relative to an incompressible boundary).
 
-### From TauCetiRoadmap.GeometricallyFiniteKleinianGroups (pull request 7236)
+### From TauCetiRoadmap.GeometricallyFiniteKleinianGroups
 
 Uses §3.1 (convex hulls, support planes and the nearest-point retraction), §3.2 (the convex core and
 its deformation retraction), §3.3 (cusp neighbourhoods), §4.2 (bounded parabolic points), §4.3
@@ -1462,6 +1521,8 @@ its deformation retraction), §3.3 (cusp neighbourhoods), §4.2 (bounded parabol
 - AmenableGroups §1.4 (invariant means).
 - GraphManifolds Layer 4 (graph manifolds).
 - DifferentialGeometry Layer 3 (flows of vector fields), Layer 10 (Brouwer degree).
+- AlgebraicTopology Layer 2 (relative singular chains and homology) and AlgebraicTopology §6.3
+  (homological orientation and fundamental classes, with the relative class).
 
 ## References
 
@@ -1480,31 +1541,42 @@ its deformation retraction), §3.3 (cusp neighbourhoods), §4.2 (bounded parabol
   Comm. Anal. Geom. 10 (2002), 1033–1074 (Definition 1.1, Remarks 1, 2, 4, Theorems 1.1, 2.3, 3.1,
   4.2, 4.3, 5.2, Lemmas 2.4, 5.1).
 - B. Leeb, *3-manifolds with(out) metrics of nonpositive curvature*, Invent. Math. 122 (1995),
-  277–289.
+  277–289; arXiv:dg-ga/9410002 (Proposition 2.3, numbered as in the arXiv version).
 - R. E. Greene and H. Wu, *`C^∞` approximations of convex, subharmonic, and plurisubharmonic
-  functions*, Ann. Sci. École Norm. Sup. 12 (1979), 47–84.
+  functions*, Ann. Sci. École Norm. Sup. 12 (1979), 47–84 (§2, Proposition 2.2).
 - R. S. Hamilton, *Non-singular solutions of the Ricci flow on three-manifolds*, Comm. Anal. Geom.
   7 (1999), 695–729.
 - G. Perelman, *The entropy formula for the Ricci flow and its geometric applications*,
   arXiv:math/0211159; *Ricci flow with surgery on three-manifolds*, arXiv:math/0303109.
-- M. Gromov, *Volume and bounded cohomology*, Publ. Math. IHÉS 56 (1982), 5–99.
+- M. Gromov, *Volume and bounded cohomology*, Publ. Math. IHÉS 56 (1982), 5–99 (§§0.2, 3, 3.5).
 - T. Soma, *The Gromov invariant of links*, Invent. Math. 64 (1981), 445–454.
 - R. Frigerio, *Bounded cohomology of discrete groups*, Math. Surveys Monogr. 227, AMS (2017).
 - M. Bucher, M. Burger, R. Frigerio, A. Iozzi, C. Pagliantini and M. B. Pozzetti, *Isometric
-  embeddings in bounded cohomology*, J. Topol. Anal. 6 (2014), 1–25.
+  embeddings in bounded cohomology*, J. Topol. Anal. 6 (2014), 1–25; arXiv:1305.2612 (Theorem 3).
 - S. Francaviglia, R. Frigerio and B. Martelli, *Stable complexity and simplicial volume of
   manifolds*, J. Topol. 5 (2012), 977–1010.
 - W. P. Thurston, *The geometry and topology of three-manifolds*, Princeton lecture notes (§6.5).
 - Y. Miyamoto, *Volumes of hyperbolic manifolds with geodesic boundary*, Topology 33 (1994),
   613–629.
 - M. T. Anderson, *Canonical metrics on 3-manifolds and 4-manifolds*, Asian J. Math. 10 (2006),
-  127–163.
+  127–163; arXiv:math/0511034 (§2, equation (2.6), numbered as in the arXiv version).
 - G. Besson, G. Courtois and S. Gallot, *Entropies et rigidités des espaces localement
   symétriques de courbure strictement négative*, Geom. Funct. Anal. 5 (1995), 731–799; *Minimal
   entropy and Mostow's rigidity theorems*, Ergodic Theory Dynam. Systems 16 (1996), 623–649.
 - A. Manning, *Topological entropy for geodesic flows*, Ann. of Math. 110 (1979), 567–573.
 - J.-P. Bourguignon, *Une stratification de l'espace des structures riemanniennes*, Compositio
-  Math. 30 (1975), 1–41.
+  Math. 30 (1975), 1–41 (Proposition VIII.4, Remark VIII.6).
+- J. L. Kazdan and F. W. Warner, *Scalar curvature and conformal deformation of Riemannian
+  structure*, J. Differential Geom. 10 (1975), 113–134.
+- W.-X. Shi, *Deforming the metric on complete Riemannian manifolds*, J. Differential Geom. 30
+  (1989), 223–301.
+- D. Gilbarg and N. S. Trudinger, *Elliptic partial differential equations of second order*,
+  second edition, Grundlehren Math. Wiss. 224, Springer (1983) (Theorem 8.17).
+- M. Lackenby, *The volume of hyperbolic alternating link complements*, Proc. London Math. Soc.
+  (3) 88 (2004), 204–224; arXiv:math/0012185 (§5).
+- C. C. Adams, *Thrice-punctured spheres in hyperbolic 3-manifolds*, Trans. Amer. Math. Soc. 287
+  (1985), 645–656.
+- A. Katok, *Entropy and closed geodesics*, Ergodic Theory Dynam. Systems 2 (1982), 339–365.
 - R. Schoen and S.-T. Yau, *Existence of incompressible minimal surfaces and the topology of
   three-dimensional manifolds with nonnegative scalar curvature*, Ann. of Math. 110 (1979),
   127–142.
