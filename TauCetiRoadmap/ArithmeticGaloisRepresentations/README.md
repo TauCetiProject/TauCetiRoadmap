@@ -91,6 +91,10 @@ are in build order.
 For global constants, §2.7's finite Gauss sums → root-number product formula; with §2.7's
 finite-order globalisation and §2.5a's finite-image comparison these are the arithmetic inputs
 of the downstream Hecke functional-equation constants and higher-rank local constants.
+ReductiveGroupsPartII RG2.5.2 → §2.9's L-parameters. PadicPeriodRings §§7.2–7.3 → §2.10's
+conditions at the places above `ℓ`; with NoncommutativeAndEquivariantIwasawa §F.6.3 → §5.13a's
+geometric representations; §§2.10 and 5.13a → the downstream PadicHodgeTheory §3.8's stability of
+these conditions under tensor operations, and of §5.13a's under finite restriction.
 Section 7.12 consumes CFSGBasicProperties T2 after constructing the valid matrix comparison. Section 7.6's Tate
 vanishing uses ClassFieldTheory Layers 5, 10–12 and its own idelic torsion-character extension;
 ArithmeticGaloisDuality consumes that vanishing.
@@ -396,7 +400,9 @@ system of primitive roots of unity. Define *cyclotomicPow* `ℓ n = χ_ℓ^n` va
 (`ℤ_ℓ(1)_F` restricts to `ℤ_ℓ(1)_{F'}`), duality `M(n)^∨ ≅ M^∨(−n)` and
 `det M(n) = det M · χ_ℓ^{n · rank M}`. The value `χ_ℓ(Frob_v) = q_v` (`v ∤ ℓ`) is Tau Ceti's
 `IsArithFrobeniusLift.coe_localCyclotomicCharacter` (DDT, §2.1, p. 50; Khare–Wintenberger 2009 (I),
-§1.5, p. 4). *Needs:* Tau Ceti `PadicTateTwist`, `PadicTateTwist.galoisRepresentation`,
+§1.5, p. 4). The half-integral twists `M(k/2)_ψ` by a chosen square root `ψ` of `χ_ℓ` are §1.18;
+for even `k` they are the twists here. *Needs:* Tau Ceti `PadicTateTwist`,
+`PadicTateTwist.galoisRepresentation`,
 `localCyclotomicCharacter`, `continuousLocalCyclotomicCharacter`.
 
 **Checks.**
@@ -709,7 +715,8 @@ preserve semisimplicity, so their residual comparisons need no further semisimpl
 coefficient extension is followed by semisimplification in the residual construction.
 Its API includes these isomorphisms, the characteristic polynomial and determinant formulas,
 and finiteness of the image (DS, 6.12,
-p. 523; Ribet 1976, §2, p. 154; BHKT, Def. 4.9, p. 17). *Needs:* Mathlib `IsLocalRing`; Tau Ceti
+p. 523; Ribet 1976, §2, p. 154; BHKT, Def. 4.9, p. 17). Section 1.19 extends the semisimplified
+reduction to virtual classes. *Needs:* Mathlib `IsLocalRing`; Tau Ceti
 `Representation.baseChange`.
 
 **Checks.**
@@ -1082,6 +1089,102 @@ that source and is not derived here.
   the Borel subgroup stabilising that line is a parabolic containing it with no Levi subgroup
   containing it.
 
+### 1.18 Half-integral Tate twists
+
+The definitions and statements of this section are derived from what their *Needs:* lines cite.
+
+**Square roots of the cyclotomic character.** Let `F` be a field, `ℓ` a prime and `A` a topological
+`ℤ_ℓ`-algebra. A square root of `χ_ℓ` is a continuous character `ψ : G_F → A^×` with `ψ² = χ_ℓ`
+(§1.2's *cyclotomicPow* `ℓ 1`). It is data: the Lean carries `ψ` with the hypothesis
+`ψ ^ 2 = cyclotomicPow ℓ 1`, and no predicate is introduced. For such `ψ`, a continuous
+representation `M` and `k ∈ ℤ`, the half-integral Tate twist is `M(k/2)_ψ := M(ψ^k)`, §1.2's
+`twist` by `ψ^k`; nothing beyond that twist is constructed. Prove that `M(2m/2)_ψ = M(m)`, §1.2's
+`tateTwist ℓ ρ m`, for every `m ∈ ℤ`, since `ψ^{2m} = χ_ℓ^m`, so that for even `k` the twist does
+not depend on `ψ`; that `M(k/2)_ψ(k'/2)_ψ = M((k + k')/2)_ψ`; that `M(k/2)_ψ^∨ ≅ M^∨(−k/2)_ψ`; that
+`det M(k/2)_ψ = det M · ψ^{k · rank M}` when `M` has constant rank; and that the twist commutes with
+restriction to `G_{F'}` for `F'/F` finite, `ψ|_{G_{F'}}` being a square root of `χ_ℓ` for `F'`, and
+with continuous coefficient change `A → B`. Prove that two square roots `ψ, ψ'` differ by the
+continuous character `η = ψ'ψ⁻¹`, which has `η² = 1`, and that `M(k/2)_{ψ'} = M(k/2)_ψ(η^k)`: when
+one square root exists, the square roots of `χ_ℓ` form a torsor under the continuous characters
+`G_F → μ_2(A) = {a ∈ A : a² = 1}`, and for odd `k` the twist depends on `ψ` through `η` alone.
+*Needs:* §1.2; Tau Ceti `continuousLocalCyclotomicCharacter`.
+
+**The canonical square root over `F(μ_{ℓ^a})`.** Put `a = 1` and `U_ℓ = 1 + ℓℤ_ℓ` for odd `ℓ`, and
+`a = 3` and `U_2 = 1 + 4ℤ_2` for `ℓ = 2`. Prove that `χ_ℓ` takes values in `1 + ℓ^aℤ_ℓ` on
+`G_{F(μ_{ℓ^a})}`; that squaring is an isomorphism of topological groups from `U_ℓ` onto `1 + ℓ^aℤ_ℓ`,
+by Hensel's lemma for `X² − x` at `1`, where `|x − 1| ≤ |ℓ|^a < |2|²`, and by the absence of elements
+of order two in `U_ℓ`; and hence that `χ_ℓ|_{G_{F(μ_{ℓ^a})}}` has a unique square root with values in
+`U_ℓ`. In characteristic `ℓ`, `F(μ_{ℓ^a}) = F`, `χ_ℓ = 1` and this square root is `1`.
+*Needs:* §1.2; Tau Ceti `continuousLocalCyclotomicCharacter`; Mathlib `hensels_lemma`.
+
+**Checks.**
+- Over `ℚ`, a complex conjugation `c` has `χ_ℓ(c) = −1`, while `ψ(c)² = ψ(c²) = 1` for every
+  character `ψ`. So `χ_ℓ` has no square root on `G_ℚ`, nor on `G_F` for any `F` with a real place,
+  whenever `2 ≠ 0` in `A`: the square root is a hypothesis, not a construction.
+- For `ℓ = 3` the canonical square root on `G_{ℚ(μ_3)}` takes an arithmetic Frobenius lift at a
+  prime above `7` to the square root of `χ_3(Frob) = 7` in `1 + 3ℤ_3`, which is `≡ 4 mod 9`
+  (`4² = 16 ≡ 7`); the other square root is `≡ 5 mod 9`, hence `≡ 2 mod 3`, and is excluded.
+- Over `F = 𝔽_q` with `ℓ ∤ q`, `G_F ≅ Ẑ` and `χ_ℓ(Frob_q) = q`. For `E/ℚ_ℓ` finite containing a
+  square root `α` of `q`, so `α ∈ O_E^×` and `n ↦ α^n` extends continuously to `Ẑ`, the square roots
+  of `χ_ℓ` with values in `E^×` are `Frob_q ↦ ±α`. They differ by the quadratic character
+  `η(Frob_q) = −1`; `E(1/2)_ψ` and `E(1/2)_{ψη}` are not isomorphic, while both give `E(2/2) = E(1)`.
+  Geometric Frobenius acts on `E(1/2)_ψ` for `ψ(Frob_q) = α` by `α⁻¹`, which is
+  DeligneWeightsAndPurity §0.15's half twist for the choice `q^{1/2} = α`.
+
+### 1.19 Reduction of virtual classes
+
+**Virtual classes.** For a topological field `k`, let *ContinuousRep.VirtualClass* `Γ k`, written
+`R_k(Γ)`, be the free abelian group (Mathlib's `FreeAddCommGroup`) on the isomorphism classes of
+irreducible continuous finite-dimensional representations of `Γ` over `k`, and for a continuous
+finite-dimensional `V` put `[V] = Σ_T m_T(V)[T]`, where `m_T(V)` is the multiplicity of `T` among the
+composition factors of §1.7 (Tau Ceti's `jordanHolderMultiplicity`). The elements of `R_k(Γ)` are the
+virtual classes, and each is `[V] − [W]` for some `V, W`. Prove that `[V] = [V'] + [V'']` for every
+exact sequence `0 → V' → V → V'' → 0`; that `[V] = [W]` iff `V^ss ≅ W^ss`; that `R_k(Γ)` has a unique
+ring structure with `[V][W] = [V ⊗ W]`, commutative with unit the class of the trivial character,
+and that `[V] ↦ [V^∨]` is a ring involution. For `x = [V] − [W]` and `g ∈ Γ` put
+`P_x(g, X) = det(1 − Xρ_V(g)) / det(1 − Xρ_W(g)) ∈ k(X)`; prove that it depends only on `x`, that
+`P_{x+y} = P_x P_y`, and that `P_x(g, X) = 1` for every `g` only for `x = 0`: at `g = 1` it forces
+`dim V = dim W`, and then Brauer–Nesbitt (§1.8) gives `V^ss ≅ W^ss`. *Needs:* §§1.1–1.2 and
+1.7–1.8; Tau Ceti `jordanHolderMultiplicity`, `jordanHolderMultiplicity_eq_add_of_exact`; Mathlib
+`FreeAddCommGroup`.
+
+Deligne 1973, 1.1, p. 507, defines this ring, with the same basis and product, for an abstract
+group without continuity conditions. For `k = ℂ` and `Γ = G_F`, `F` a field, every continuous
+finite-dimensional representation has finite image, and `[V] ↦ [V]` identifies `R_ℂ(G_F)` as a ring
+with the Grothendieck ring *VirtualArtinRep* `F` of the downstream ArtinRepresentations §1.6.
+
+**The decomposition map.** For `E/ℚ_ℓ` finite, define *ContinuousRep.decompositionMap*
+`d : R_E(Γ) → R_{k_E}(Γ)` on the basis by `d[T] = [Λ_T/ϖΛ_T]` for any integral model `Λ_T` of `T`
+(§1.6), extended additively. Prove that `d[V] = [Λ/ϖΛ]` for every `V` and every model `Λ`: for a
+`Γ`-stable subspace `V' ⊆ V`, `Λ ∩ V'` is a model of `V'` and `Λ/(Λ ∩ V')` one of `V/V'`, torsion-free
+and hence free, so reduction modulo `ϖ` is exact on `0 → Λ ∩ V' → Λ → Λ/(Λ ∩ V') → 0`, and induction
+along a composition series of `V` reduces the claim to irreducible `V`, where §1.9's independence of
+the lattice applies. Hence `d[V]` is the class of *IntegralModel.residualSS* `Λ` for every model `Λ`,
+and `d` depends on no choice. Prove that `d` is a ring homomorphism commuting with the involution,
+with restriction to closed subgroups `H ≤ Γ` and with the coefficient extensions
+`R_E(Γ) → R_{E'}(Γ)` and `R_{k_E}(Γ) → R_{k_{E'}}(Γ)` for finite `E ⊆ E'` (§1.2's comparison of
+reduction with scalar extension); and that `P_{d x}(g, X)` is the reduction of `P_x(g, X)`, both being
+quotients of polynomials with constant term `1`, hence power series in `O_E[[X]]` and `k_E[[X]]`. For
+`ℚ̄_ℓ`-coefficients define `d : R_{ℚ̄_ℓ}(Γ) → R_{F̄_ℓ}(Γ)` by sending `[V]` to the class of
+*ContinuousRep.residual* `V` (§1.9), and prove that it is well defined, additive and multiplicative
+by descending finitely many representations and maps to one coefficient field (§1.5).
+*Needs:* §§1.2 and 1.5–1.9; the virtual-class target above.
+
+For a finite group `Γ`, discrete, `d` is the decomposition map of the downstream
+RepresentationTheory/ModularCharactersAndBlocks §2.4 for the `ℓ`-modular system `(E, O_E, k_E)`:
+both send `[V]` to the class of the reduction of any `Γ`-stable lattice in `V`.
+
+**Checks.**
+- For `Γ = ℤ/ℓ` and `E = ℚ_ℓ(ζ_ℓ)`, a faithful character `χ` has `ζ_ℓ ≡ 1` modulo the maximal ideal,
+  so `d[χ] = [1] = d[1]` and `P_{[χ]−[1]} = (1 − ζX)/(1 − X)` reduces to `1` at a generator: the
+  nonzero class `[χ] − [1]` lies in the kernel, and `d` is not injective.
+- For the unipotent `(1 a; 0 1)` of `ℤ_ℓ` on `ℚ_ℓ²`, the models `ℤ_ℓ²` and `ℤ_ℓ e₁ ⊕ ℓℤ_ℓ e₂` have
+  non-isomorphic reductions (§1.9), both of class `2[1] = d[V]`: a definition through isomorphism
+  classes of raw reductions would depend on the model.
+- Over `F_3`, `sgn^{⊕3}` and `1^{⊕3}` of `ℤ/2` have equal traces, but their classes `3[sgn]` and
+  `3[1]` differ, as do their characteristic functions `(1 + X)³` and `(1 − X)³` at the generator: a
+  virtual class is detected by characteristic polynomials, not by traces.
+
 ### Examples
 
 For a rank-one character, duality inverts the character and twisting multiplies it. On the zero
@@ -1106,7 +1209,8 @@ ReductiveGroups Layers 5–6 for the unipotent radical and reductivity in §1.17
 This layer restricts a global representation to the places of a number field and fixes the local
 objects every subsequent layer reads: inertia and Frobenius, the cyclotomic, tame and fundamental
 characters, Weil–Deligne representations, local factors and their comparison with adelic
-convergence factors, purity and the local constants of characters.
+convergence factors, purity, the local constants of characters, the ramification of group-valued
+representations and of L-parameters, and semistability at every place.
 
 Standing hypotheses: `F` is a number field, `v` a finite place with completion `F_v`, residue field
 `k_v`, `q_v = #k_v` and residue characteristic `p`. `K` is a nonarchimedean local field with residue
@@ -1437,7 +1541,8 @@ through `G_{F,S}`). Its API is *isUnramifiedAt_iff_exists*, finiteness of the ra
 the kernel is open (the ramified primes of the kernel field; finite image alone is not enough), the
 bounds `Ram(ρ ⊗ ρ') ⊆ Ram ρ ∪ Ram ρ'` and `Ram(ρ^∨) ⊆ Ram ρ`, restriction and induction, and
 unramifiedness of every equivariant quotient, in particular of every reduction (not conversely)
-(Deligne 1973, 2.3, p. 523; CG, §4, p. 813). *Needs:* Tau Ceti `Ideal.isUnramifiedAt_iff_inertia_eq_bot`;
+(Deligne 1973, 2.3, p. 523; CG, §4, p. 813). Section 2.8 states these predicates for homomorphisms
+into any group, and §2.9 for L-parameters. *Needs:* Tau Ceti `Ideal.isUnramifiedAt_iff_inertia_eq_bot`;
 `TauCetiRoadmap.ClassFieldTheory` layer 9.
 
 **Checks.**
@@ -2122,6 +2227,146 @@ GlobalNumberFields Layers 9–10 (idele-class characters); Mathlib's Galois theo
 - A finite-order character at a complex place is trivial, so the globalised character carries
   no continuous infinity parameters.
 
+### 2.8 Ramification of group-valued representations
+
+**Group-valued ramification predicates.** For a group `H` and a homomorphism `ρ` from `G_K` or from
+`W_K` to `H`, define *GaloisRep.IsUnramifiedHom* `ρ`, that `ρ(I_K) = 1`, and
+*GaloisRep.IsTamelyRamifiedHom* `ρ`, that `ρ(P_K) = 1`, with `P_K ⊆ I_K ⊆ W_K` through
+ClassFieldTheory Layer 9's open inertia embedding (Deligne 1973, 2.3, p. 523, for linear
+representations of `W_K`); on `G_K` the Lean reads them as
+`inertiaSubgroup K ≤ ρ.ker` and `wildInertiaSubgroup K ≤ ρ.ker`, and on `W_K` through that
+embedding. A `ρ` that is not unramified is ramified, and one that is not
+tamely ramified is wildly ramified. For a number field `F` and `ρ : G_F → H`, define
+*GaloisRep.IsUnramifiedHomAt* `ρ v`, that `ρ(I_Q) = 1` for every maximal ideal `Q` above `v` (§2.1),
+equivalently for one since `ρ(I_{σQ}) = ρ(σ) ρ(I_Q) ρ(σ)⁻¹`, the ramification set of `ρ`, and
+unramifiedness outside a finite set `S` of finite places. No topology is needed to state them. Prove:
+for a continuous representation `M` (§1.1), the predicates for its action homomorphism
+`Γ → Aut_A(M)` are §2.2's *IsUnramified*, *IsTamelyRamified*, *IsUnramifiedAt* and
+*IsUnramifiedOutside*; they are invariant under conjugation in `H`; for a homomorphism `f : H → H'`
+they pass from `ρ` to `f ∘ ρ`, and back when `f` is injective; restriction to `G_L` for `L/K` finite
+separable preserves them, and reflects unramifiedness when `L/K` is unramified (`I_L = I_K`, §2.2)
+and tameness when `P_K ⊆ G_L`, for instance when `L/K` is tamely ramified (then `P_L = P_K`); an
+unramified `ρ` on `G_K` factors through `G_K/I_K ≅ Ẑ`, and if `H` is a Hausdorff topological group
+and `ρ` is continuous, `ρ` is determined by `ρ(Φ)` for any arithmetic Frobenius lift `Φ`, the
+subgroup `I_K · Φ^ℤ` being dense in `G_K`; an unramified `ρ` on `W_K` factors through
+`weilDegree : W_K/I_K ≅ ℤ` and is determined by `ρ(Φ)`, which is an arbitrary element of `H`; and
+for a topological group `H` and continuous `ρ : G_F → H` with open kernel the ramification set is
+finite, consisting of the places ramified in the fixed field of the kernel. *Needs:* §§1.1, 2.1 and
+2.2; ClassFieldTheory Layer 9; Tau Ceti `inertiaSubgroup`, `wildInertiaSubgroup`,
+`exists_isArithFrobeniusLift`; `TauCetiRoadmap.LocalFieldsRamification` (unramified extensions and
+Frobenius, `Gal(K^ur/K) ≅ Ẑ`).
+
+**Checks.**
+- For odd `p`, the quadratic character of `ℚ_p(√p)/ℚ_p` is ramified and tamely ramified (§3.0), and
+  that of `ℚ₂(√2)/ℚ₂` is wildly ramified, its Galois group being its own `G_1` (§6.6).
+- A ramified character `χ` of `G_K` gives the ramified scalar homomorphism `χ · 1_n` into `GL_n(E)`,
+  `n ≥ 1`, whose composite with `GL_n(E) → PGL_n(E)` is trivial, hence unramified: unramifiedness
+  does not pass back along a noninjective homomorphism.
+- `Φ ↦ ℓ` gives an unramified homomorphism `W_K → ℚ_ℓ^×`, but no continuous character of `G_K`
+  takes this value at an arithmetic Frobenius lift (§2.2): on `W_K` every value of `ρ(Φ)` occurs.
+- Continuity is needed for `ρ(Φ)` to determine an unramified `ρ` on `G_K`: `Ẑ/ℤ` is divisible and
+  torsion-free, hence a nonzero `ℚ`-vector space, and for a nonzero `ℚ`-linear `f : Ẑ/ℤ → ℚ` the
+  composite of `G_K → G_K/I_K ≅ Ẑ → Ẑ/ℤ` with `f` is a nonzero unramified homomorphism to `(ℚ, +)`
+  that vanishes at `Φ`, as the trivial one does.
+
+### 2.9 Ramification of L-parameters
+
+The definitions and statements of this section are derived from what their *Needs:* lines cite.
+
+**Ramification of L-parameters.** Let `G` be a connected reductive group over `K`, `R` a commutative
+ring and `^LG(R) = Ĝ(R) ⋊ Γ` its L-group in the finite Galois, Galois or Weil form of
+ReductiveGroupsPartII RG2.5.2, and let `φ` be a homomorphism to `^LG(R)` from `W_K`, for any of the
+three forms, or from `G_K`, for the finite Galois or Galois form, whose projection to `Γ` is the
+canonical map `w ↦ w̄`. Write `φ(w) = (φ̂(w), w̄)`, so that `φ̂(ww') = φ̂(w) · w̄(φ̂(w'))` with `w̄`
+acting on `Ĝ(R)` through the L-group action. Conjugation by `(h, 1)`, `h ∈ Ĝ(R)`, replaces `φ̂(w)` by
+`h φ̂(w) w̄(h)⁻¹`. Define *GaloisRep.IsUnramifiedLParameter* `φ`: there is `h ∈ Ĝ(R)` with
+`φ̂(σ) = h σ̄(h)⁻¹` for every `σ ∈ I_K`, that is, some `Ĝ(R)`-conjugate of `φ` is `σ ↦ (1, σ̄)` on
+`I_K`; and *GaloisRep.IsTamelyRamifiedLParameter* `φ`, the same with `P_K` in place of `I_K`. A
+parameter that is not unramified is ramified, and one that is not tamely ramified is wildly ramified.
+Prove: both predicates are invariant under conjugation by `Ĝ(R)`; when `I_K` (resp. `P_K`) acts
+trivially on `Ĝ(R)`, the condition is `φ̂(σ) = 1` for every `σ ∈ I_K` (resp. `P_K`); when `Γ` acts
+trivially on `Ĝ`, so that `^LG(R) ≅ Ĝ(R) × Γ` (RG2.5.2), `φ̂` is a homomorphism and the conditions
+are those of §2.8 for `φ̂`; and in the finite Galois form, if `I_K` (resp. `P_K`) maps to `1` in `Γ`,
+the condition is `φ(I_K) = 1` (resp. `φ(P_K) = 1`), §2.8's condition for `φ` itself. Prove also that
+a parameter with `φ̂(σ) = 1` for every `σ ∈ I_K` has `φ̂` valued in the fixed points `Ĝ(R)^{I_K}` of
+`I_K` and constant on the cosets of `I_K`; that on `W_K` it is therefore determined by
+`s = φ̂(Φ) ∈ Ĝ(R)^{I_K}` for an arithmetic Frobenius lift `Φ`, every such `s` occurring; and that two
+such parameters on `W_K`, with values `s` and `s'` at `Φ`, are `Ĝ(R)`-conjugate iff
+`s' = h s Φ̄(h)⁻¹` for some `h ∈ Ĝ(R)^{I_K}`. *Needs:* §2.8; ReductiveGroupsPartII RG2.5.2; Mathlib
+`SemidirectProduct`.
+
+**Checks.**
+- For a ramified quadratic `K'/K` and its norm-one torus `G`, `Ĝ = G_m` with `Γ = Gal(K'/K)` acting
+  by inversion (RG2.5.2), and `I_K` maps onto `Γ`. Over `R = ℚ` the parameter `w ↦ (1, w̄)` has
+  `φ̂(σ) = 1` on `I_K`, while its conjugate by `(2, 1)` has `φ̂(σ) = 2 · (2⁻¹)⁻¹ = 4` for `σ ∈ I_K`
+  with `σ̄ ≠ 1`; both are unramified. A definition by `φ̂(σ) = 1` on `I_K` alone would call the
+  second parameter ramified although it is conjugate to the first.
+- In the same example `Ĝ(ℚ)^{I_K} = {±1}` and `Φ̄` fixes `±1`, so the condition `s' = h s Φ̄(h)⁻¹`
+  reads `s' = s`: on `W_K` the unramified parameters form exactly two `Ĝ(ℚ)`-conjugacy classes, those
+  of `s = 1` and of `s = −1`.
+
+### 2.10 Semistable representations of number fields
+
+At a place above `ℓ` the local condition is Fontaine's semistability of PadicPeriodRings §7.3, the
+prime of that roadmap being `ℓ`; its potential form, with the period module `D_pst`, is
+NoncommutativeAndEquivariantIwasawa §F.6.4's. This section states the global conditions, which also
+constrain inertia at the places not above `ℓ`.
+The definitions and statements of this section are derived from what their *Needs:* lines cite.
+
+**Semistability at every place.** Let `E` be a finite extension of `ℚ_ℓ` or `ℚ̄_ℓ` and `ρ` a
+continuous representation of `G_F` on a finite-dimensional `E`-space `V`. For a finite place `v`,
+define *GaloisRep.IsSemistableAt* `ρ v`: for `v ∤ ℓ`, `ρ(σ)` is unipotent, `(ρ(σ) − 1)^{dim V} = 0`,
+for every `σ` in the inertia group `I_Q` of a maximal ideal `Q` above `v` (§2.1); for `v | ℓ`, the
+local restriction `ρ_ι` at `v` (§2.1) is semistable in the sense of PadicPeriodRings §7.3, read on
+`V` as a `ℚ_ℓ`-vector space with its linear action of `G_{F_v}`. Define *GaloisRep.IsSemistable* `ρ`,
+semistability at every finite place, and *GaloisRep.IsPotentiallySemistable* `ρ`, that
+`ρ|_{G_{F'}}` is semistable for some finite extension `F'/F` inside `F̄`. Prove: the conditions do
+not depend on `Q` or `ι` (§2.1's conjugation and change of embedding); for `E = ℚ̄_ℓ` they agree with
+those of any descent to a finite coefficient field (§1.5, and the coefficient independence of
+PadicPeriodRings §7.3); for `v ∤ ℓ`, `ρ` is semistable at `v` iff the full Weil–Deligne parameter
+`(V, r, N')` of §2.4 at `v` has `r` trivial on inertia, since for `σ` in inertia `r(σ)` has finite
+order, commutes with `N'` and is the semisimple part of `ρ(σ) = r(σ) exp(t(σ)N')`; semistability is
+preserved by restriction to `G_{F'}` for finite `F'/F`, at `v ∤ ℓ` because inertia groups shrink
+(§2.2) and at `v | ℓ` because, for finite `L'/L`, the inclusion `L'_0 ⊗_{L_0} D_st,L(V) → D_st,L'(V)`
+is injective by the injectivity of the comparison maps of PadicPeriodRings §7.2, so its dimension
+criterion passes from `L` to `L'`; hence a semistable `ρ` is potentially semistable.
+*Needs:* §§1.5, 2.1, 2.2 and 2.4; PadicPeriodRings §§7.2–7.3.
+
+The stability of semistability and of potential semistability under direct sums, tensor products,
+duals and subquotients is the downstream PadicHodgeTheory §3.8's.
+
+**Potential semistability is local at `ℓ`.** Prove that `ρ` is potentially semistable iff for every
+`v | ℓ` the local restriction `ρ_ι` is semistable on `G_L` for some finite extension `L` of `F_v`
+inside `F̄_v`; this is the potential semistability that NoncommutativeAndEquivariantIwasawa §F.6.4
+assumes, a finite Galois semistabilizing extension being the Galois closure of `L` by the
+restriction clause above.
+Route. Descend `ρ` to a finite coefficient field and conjugate it into `GL_n(O_E)` (§§1.5–1.6), and
+let `F_0` be the fixed field of `ρ⁻¹(1 + ℓ²M_n(O_E))`, finite over `F`. At a place `w` of a finite
+`F' ⊇ F_0` above `v ∤ ℓ`, of residue characteristic `p` and with `q` residue elements, every `σ` in
+inertia has `ρ(σ)` in the pro-`ℓ` group `1 + ℓ²M_n(O_E)`, so `ρ` kills the pro-`p` wild inertia, and an
+arithmetic Frobenius lift `Φ` at `w` has `ρ(Φ)ρ(σ)ρ(Φ)⁻¹ = ρ(σ)^q` by the tame character law of §2.3.
+The eigenvalues of `ρ(σ)` are therefore permuted by `α ↦ α^q`, so each is a root of unity; with
+`v_ℓ(ℓ) = 1` they satisfy `v_ℓ(α − 1) ≥ 2`, while every root of unity `ζ ≠ 1` has
+`v_ℓ(ζ − 1) ≤ 1`, so all are `1` and `ρ(σ)` is unipotent. At `v | ℓ`, a semistabilizing `L_v` is
+`F_v(ι(β_v))` for some `β_v ∈ F̄` (§2.1, global closure in the local closure); for `F'` the Galois
+closure over `F` of `F_0(β_v : v | ℓ)`, the
+completion of `F'` at the place cut out by `ι` contains `L_v`, and the other places of `F'` above `v`
+are its `G_F`-conjugates, so `ρ|_{G_{F'}}` is semistable. The converse is restriction.
+*Needs:* §§1.5–1.6, 2.1, 2.2 and 2.3; the semistability target above; PadicPeriodRings §7.3.
+
+**Checks.**
+- For odd `ℓ`, the quadratic character `η` of `ℚ(i)/ℚ` has `η(I_2) = {±1}`, and `−1` is not
+  unipotent in characteristic `0`: `η` is not semistable, but it is potentially semistable, being
+  trivial on `G_{ℚ(i)}`, where the trivial representation is semistable at every place
+  (PadicPeriodRings §7.3). A finite-image `ρ` is semistable at `v ∤ ℓ` only if it is unramified there,
+  a unipotent element of finite order being `1` in characteristic `0`.
+- `E : y² + y = x³ − x² − 10x − 20` has split multiplicative reduction at `11` (§3.6), so for
+  `ℓ ≠ 11` inertia at `11` acts on `V_ℓE` through a nontrivial unipotent group (§6.3): `V_ℓE` is
+  ramified at `11` and semistable there. Unramifiedness away from `ℓ` would be the wrong condition.
+- The exponent `2` in `1 + ℓ²M_n(O_E)` is needed for `ℓ = 2`: the character `η` of `ℚ(√−3)/ℚ`,
+  ramified only at `3`, takes the values `±1 ∈ 1 + 2ℤ_2`, and `η(I_3) = {±1}` is not unipotent,
+  whereas `η⁻¹(1 + 4ℤ_2) = G_{ℚ(√−3)}`, on which `η` is trivial.
+
 ### Examples
 
 For `K/ℚ_p` finite: `WD(ℚ_ℓ(1)) = (ω, 0)`, `P = X − q`, `L = 1 − q⁻¹X`, weight `−2`. For `α ∈ O_E^×`,
@@ -2151,6 +2396,8 @@ For §2.6: Tau Ceti's Krull–Schmidt existence and uniqueness,
 For §2.7: AnalyticNumberTheoryPartII §§5.3g, 5.3h and 5.3j; GlobalNumberFields Layers 4–6 and
 9–10; ClassFieldTheory Layers 11–12 for reciprocity; finite-order character globalisation is owned
 in §2.7.
+For §2.9: ReductiveGroupsPartII RG2.5.2's L-group.
+For §2.10: PadicPeriodRings §§7.2–7.3's injective comparison maps and semistability predicate.
 
 ## Layer 3: Artin and Swan conductors
 
@@ -3080,7 +3327,8 @@ semisimplification by its Frobenius characteristic polynomials on a set of place
 This layer proves that, with its rank-two and finite-field variants, and supplies the descent to the
 field of traces with its Brauer-class obstruction, Haar-measure forms of the density theorem,
 Carayol's lemma, the Frobenius identities used for `GSp₄`, potentially abelian representations and
-recognition for representations of function fields over finite fields.
+recognition for representations of function fields over finite fields. Its last section defines
+geometric representations of number fields and of function fields.
 
 Standing hypotheses: `K` is a number field, `Frob_w` an arithmetic Frobenius lift at a place `w | v`
 (all `w | v` allowed), density is Dirichlet density unless natural density is named, and `ρ^ss` is the
@@ -3563,6 +3811,64 @@ Prop. 5.3.5, p. 54). *Needs:* the profinite Frobenius density target above; §5.
 - Arithmetic and geometric Frobenius give the same recognition criterion when both
   representations use the same choice; their individual polynomials need not agree.
 
+### 5.13a Geometric representations
+
+**Geometric representations of number fields.** Let `E` be a finite extension of `ℚ_ℓ` or `ℚ̄_ℓ` and
+`ρ` a continuous representation of `G_K` on a finite-dimensional `E`-space `V`. Define
+*GaloisRep.IsGeometric* `ρ`: the ramification set of `ρ` (§2.2) is finite, and at every place `v | ℓ`
+of `K` the local restriction of `ρ` (§2.1) is de Rham in the sense of PadicPeriodRings §7.3, read on
+`V` as a `ℚ_ℓ`-vector space with its linear action of `G_{K_v}`, the prime of that roadmap being `ℓ`.
+For an affine group scheme `G` of finite type over `E` and a homomorphism `ρ : G_K → G(E)`, continuous
+for the topology on `G(E)` induced by a closed immersion `G → GL_n` (any two give the same topology,
+a morphism of affine schemes being given by polynomials), `ρ` is geometric when `r ∘ ρ` is geometric
+for every finite-dimensional algebraic representation `r : G → GL(W)` over `E`. Prove: the predicate
+depends only on the isomorphism class of `ρ`, for `G`-valued `ρ` only on its `G(E)`-conjugacy class,
+and not on the embeddings at the places above `ℓ`; and it is invariant under coefficient extension
+along `E ⊆ E'`. Prove finally that `ρ` is geometric iff its ramification set is finite and it is
+potentially semistable in the sense of §2.10, by NoncommutativeAndEquivariantIwasawa §F.6.3's
+`deRham_iff_potentiallySemistable` at the places above `ℓ` and §2.10's local criterion.
+Khare–Wintenberger 2009 (I), §5.1, p. 7, define geometric representations by this last form, with
+potential semistability asked only at the places above `ℓ`, equivalent by §2.10's local criterion.
+*Needs:* §§1.5, 2.1, 2.2, 2.3 and 2.10; PadicPeriodRings §§7.2–7.3;
+NoncommutativeAndEquivariantIwasawa §F.6.3; ReductiveGroups Layer 1.
+
+The stability of the predicate under direct sums, tensor products, duals, subquotients and
+restriction to `G_{K'}` for finite `K'/K`, and the sufficiency of one faithful test representation
+for `G`-valued `ρ`, are the downstream PadicHodgeTheory §3.8's.
+
+**Geometric representations of function fields.** Let `C` be a smooth projective geometrically
+connected curve over `𝔽_q` with function field `K_C`, `ℓ ∤ q`, and `ρ` a continuous representation of
+`G_{K_C}` on a finite-dimensional space over `E` as above, or a continuous `ρ : G_{K_C} → G(E)`.
+Define *GaloisRep.IsGeometricOfCurve* `ρ`: `ρ` is unramified at all but finitely many closed points of
+`C`, that is, it factors through `G_{K_C,U}` for some nonempty open `U ⊆ C`. No condition is imposed
+at any place, `ℓ` being invertible on `C`. Prove the invariance statements of the number-field
+target in this setting, and that the predicate is preserved by direct sums, tensor products, duals
+and subquotients; that the predicate is preserved by restriction to `G_{K'}`, and detected by it,
+for a finite separable `K'/K_C`, the function field of a smooth projective curve
+geometrically connected over its constant field `𝔽_{q^a}`; and that for a faithful `r` the
+`G`-valued notion is the linear one for `r ∘ ρ`, a closed immersion being injective on `E`-points.
+*Needs:* §§1.2, 1.7, 2.8 and 5.13; the number-field target above; ReductiveGroups Layer 1.
+
+**Checks.**
+- `ℚ_ℓ(n)` of `G_K`, `n ∈ ℤ`, is geometric: it is ramified only above `ℓ` (§2.3) and crystalline,
+  hence de Rham, at the places above `ℓ`: `D_cris` is spanned by the period `t^{−n}`, `t` being a unit
+  of `B_cris`, so it has dimension one (PadicPeriodRings §§7.2–7.3). Every finite-image `ρ` is
+  geometric: its kernel is open, so its ramification set is finite (§2.2), and `ρ` is trivial on
+  `G_{K'}` for the finite extension `K'` cut out by its kernel, where the trivial
+  representation is semistable at every place (PadicPeriodRings §7.3); so `ρ` is potentially
+  semistable (§2.10) and geometric by the last statement of the number-field target.
+- For odd `ℓ` and `s ∈ ℤ_ℓ ∖ ℤ`, the character `⟨χ_ℓ⟩^s` of `G_ℚ` is unramified outside `ℓ`, factoring
+  through `Gal(ℚ(μ_{ℓ^∞})/ℚ)`, but is not de Rham at `ℓ`, so it is not geometric: finite ramification
+  alone is not the condition. A nonzero de Rham period would span a `G_{ℚ_ℓ}`-stable line of `B_dR`,
+  hence be `a·t^i` with `i ∈ ℤ` and `a` algebraic over the completed maximal unramified extension of
+  `ℚ_ℓ` (PadicPeriodRings §7.2), which inertia fixes, so that inertia moves `a` through finitely many
+  conjugates and `⟨χ_ℓ⟩^s χ_ℓ^i` would have finite image on inertia; but its `(ℓ − 1)`-st power is
+  `⟨χ_ℓ⟩^{(ℓ−1)(s+i)}`, of infinite image on inertia since `s + i ≠ 0`.
+- For `K_C = 𝔽_q(t)` and any `u ∈ ℤ_ℓ^×`, the character of `G_{K_C}` through
+  `Gal(𝔽̄_q K_C/K_C) ≅ Ẑ` sending the `q`-power Frobenius to `u` is unramified at every closed point of
+  `ℙ¹` (§5.13), hence geometric, also for `u` transcendental over `ℚ`, which is no Weil number: the
+  function-field convention imposes no condition on Frobenius eigenvalues.
+
 ### Examples
 
 For `g = diag(2, 3)` and `h = 1` over `ℚ`, the rank-two trace identity gives `0` with the correct inverse
@@ -3577,6 +3883,9 @@ Layers 1 and 2; `TauCetiRoadmap.Chebotarev` layers 10 and 14;
 `TauCetiRoadmap.RepresentationTheory/SemisimpleAlgebras` layer 2; IntegralHeckeAndGaloisDeterminants
 Layers 0 and 1; EtaleCohomologyFoundations §§F.0.2, F.0.A1; Tau Ceti's Brauer group,
 central simple algebras and Haar probability.
+For §5.13a: PadicPeriodRings §§7.2–7.3's stable period lines and de Rham predicate;
+NoncommutativeAndEquivariantIwasawa §F.6.3's `deRham_iff_potentiallySemistable`; ReductiveGroups
+Layer 1's algebraic representations and closed immersions into `GL_n`.
 
 ## Layer 6: Tate modules of elliptic curves and abelian varieties
 
@@ -4429,7 +4738,19 @@ have dimensions `a, b` with `|a − b| ≤ 1`; prove that this holds iff `tr ρ(
 in characteristic `0` or for `ℓ > n + 1` (`n` even), `ℓ > n` (`n` odd); that for `n ≥ 1` and `2 ≠ 0`,
 `dim H⁰(⟨c_v⟩, ad⁰ V) = a² + b² − 1`, minimal iff balanced; and that for `n = 2`, balanced iff
 `det ρ(c_v) = −1` (§4.1, *IsOddAt*) (BLGGT, §2.1, p. 31; ACC+, §1.2, p. 909; Calegari–Geraghty 2018,
-§8.4, pp. 80–81; CG, §4, p. 812).
+§8.4, pp. 80–81; CG, §4, p. 812). A `ρ` balanced at every real place of `F` is called odd in the
+general linear sense; this is not the total oddness of a polarised representation above, complex
+places impose no condition, and for `n = 2` it is §4.1's *IsOdd*. The trace form
+`tr ρ(c_v) ∈ {−1, 0, 1}` of this condition (Calegari–Geraghty 2018, §8.4) admits in characteristic
+`ℓ` every `ρ(c_v)` with `a − b ≡ −1`, `0` or `1` mod `ℓ`, so it is strictly weaker than balance for
+odd `ℓ ≤ n + 1` (`n` even) and odd `ℓ ≤ n` (`n` odd); under `ℓ > n` the two differ only for `n` even
+and `ℓ = n + 1`, where the trace form admits besides the balanced `ρ(c_v)` exactly the scalars `±1`,
+of trace `±n = ∓1`. For `G = GL_n`, the oddness of residual representations in
+GlobalGaloisDeformationsPartII §0.2 asks instead that the subspace of `ad⁰ V` fixed by the
+decomposition group of every infinite place have dimension `n(n − 1)/2`, that of the flag variety of
+`GL_n`; by the formula above this reads `(a − b)² = 2 − n` at a real place and
+`n² − 1 = n(n − 1)/2`, that is `n = 1`, at a complex place, so the two notions agree for `n = 1` and,
+over a totally real `F`, for `n = 2`, while for `n ≥ 3` no `ρ` is odd in that sense.
 *Needs:* §4.1 (*GaloisRep.IsOddAt*, *GaloisRep.IsTotallyOddChar*); §7.2 (`ad⁰`).
 
 **Checks.**
@@ -5447,16 +5768,20 @@ The roadmap owns:
 
 - the arithmetic API on EtaleCohomologyFoundations §F.4.0's shared `ContinuousRep Γ A M`
   and integral models: determinant characters, framings, characteristic polynomials and invariants
-  under coefficient extension, twisting, duals, tensor products, internal Hom, Tate twists and
+  under coefficient extension, twisting, duals, tensor products, internal Hom, Tate twists,
+  half-integral Tate twists by a chosen square root of `χ_ℓ` and
   continuous induction; coefficient-field and integral descent, reduced-building comparison,
   semisimplification, absolute irreducibility, Brauer–Nesbitt,
-  reduction and the residual semisimplification, Teichmüller lifts, coefficient twists, and descent
+  reduction and the residual semisimplification, the decomposition map on virtual classes,
+  Teichmüller lifts, coefficient twists, and descent
   to a finite coefficient field, and connected-reductive complete reducibility, Levi
   semisimplification and field/DVR closed-orbit quotients for residual representations, forms on
   semisimplifications, kernel fields of finite torsion representations, and the reductive identity
   components of completely reducible subgroups (Layer 1);
 - decomposition and inertia groups at the places of a number field and the restriction of a global
   representation to them, unramified and tamely ramified representations and the ramification set,
+  for linear and group-valued representations and for L-parameters, semistable and potentially
+  semistable representations of number fields with the locality of potential semistability,
   Frobenius characteristic polynomials, unramified characters, Dirichlet characters as Galois
   characters, abbreviations of PadicLocalLanglandsForGL2Qp §0.3's fundamental characters
   over finite residue fields, the arithmetic adapter
@@ -5489,8 +5814,9 @@ The roadmap owns:
 - density of Frobenius elements and Chebotarev recognition by Frobenius characteristic polynomials,
   the rank-two trace–determinant comparison, the image algebra, trace field, Brauer class and Schur
   index of an absolutely irreducible representation with the descent obstruction, Haar-measure forms
-  of the density theorem, Carayol's lemma, potentially abelian representations and recognition for
-  lisse sheaves on curves over finite fields (Layer 5);
+  of the density theorem, Carayol's lemma, potentially abelian representations, recognition for
+  lisse sheaves on curves over finite fields, and geometric representations of number fields and
+  function fields, linear and group-valued (Layer 5);
 - the arithmetic adapter of the supplied geometric `ℓ`-adic Tate module as a continuous representation, its residual
   representation, determinant through the Weil pairing, oddness, isogeny compatibility, the
   comparison with the elliptic Tate module, the Tate curve, general local Euler factors,
@@ -5554,6 +5880,14 @@ isogenies, intrinsic and polarised Weil pairings, the geometric Tate module and 
 Galois action, and endomorphism polynomials. Layer 6 packages these in `ContinuousRep` and proves
 arithmetic consequences. Lie-theoretic semisimplicity is a target of §7.6.
 Crystalline and finite-flat conditions on Tate modules and automorphic `ε`-factors belong to their owners.
+The local crystalline, semistable and de Rham predicates are PadicPeriodRings §7.3's, the
+injectivity of their comparison maps and the stable period lines its §7.2's, and the `p`-adic
+monodromy theorem and the period module `D_pst` of a potentially semistable representation
+NoncommutativeAndEquivariantIwasawa §§F.6.3–F.6.4's; §§2.10 and 5.13a impose them at the places
+above `ℓ`, and the downstream PadicHodgeTheory §3.8 proves the stability of these global conditions
+under tensor operations, and of §5.13a's under finite restriction, which §2.10 proves itself for
+semistability. The L-group is ReductiveGroupsPartII RG2.5.2's; §2.9
+owns the ramification conditions on L-parameters.
 Section 2.7 owns arithmetic character constants defined by finite Gauss sums, the
 standard-test-function evaluations, the finite-sum root-number product formula and the
 finite-order character globalisation. Its scalar adelic inputs, the standard additive character
@@ -5934,7 +6268,9 @@ ProfiniteCohomology layer 2: the explicit low-degree complex and its functoriali
 finite-kernel continuous lifting obstruction and the algebraic torus-kernel reduction are §7.6
 here. Layer 13: for an open `U` of index `l`, the permutation wreath
 product `U^l ⋊ S_l` and the transversal-dependent continuous monomial homomorphism `G → U^l ⋊ S_l`.
-ReductiveGroups layer 0 (the functor of points of affine group schemes over a field), layer 2 (Lie
+ReductiveGroups layer 0 (the functor of points of affine group schemes over a field), layer 1
+(representations as comodules and faithful representations as closed immersions, used by §5.13a),
+layer 2 (Lie
 algebras and the adjoint representation), layer 3 (closed subgroup schemes and Hopf ideals, the identity
 component and the component group, finiteness of `π₀`), layer 5 (solvable and unipotent groups, the
 unipotent radical), layer 6 (reductive groups, the derived group,
@@ -5970,7 +6306,10 @@ RG2.2: the action of `Ĝ(E)` on its building and the Bruhat–Tits fixed point t
 subgroups (`Building.exists_fixedPoint_of_bounded`); RG2.2.2 and RG2.2.4: the reduced building
 `ReducedBuilding` and *gl-building-lattice-chains*, the description of the building of `GL(V)` by
 lattice chains, whose reduced vertices are the homothety classes of lattices (§1.6);
-RG2.3: parahoric group schemes, among them the hyperspecial model.
+RG2.3: parahoric group schemes, among them the hyperspecial model. RG2.5.2: the L-group
+`^LG(R) = Ĝ(R) ⋊ Γ` in its finite Galois, Galois and Weil forms, with its projection, section,
+multiplication law and the direct-product comparison when the action is trivial; §2.9 reads the
+ramification of an L-parameter on its first coordinate.
 Section 1.11 owns the additional connected-reductive complete-reducibility predicates,
 Levi semisimplification, field/DVR quotient theorems and the arithmetic independence bridge;
 building containment supplies the integral model, while these invariant-theoretic results
@@ -6012,6 +6351,20 @@ coefficient conjugation, Frobenius conjugation through the `q`-power map, and th
 comparison `ω₁^(e_K) = ω|_(I_K)` for finite `K/ℚ_p`. Section 2.3 here consumes exactly these and
 exports `fundamentalCharacter`, *fundamentalCharacter_pow_p* and *cyclotomic_restrict_tameInertia*
 as abbreviations on Tau Ceti's tame quotient.
+
+### From `PadicPeriodRings` and `NoncommutativeAndEquivariantIwasawa`
+
+PadicPeriodRings §7.3 supplies the crystalline, semistable and de Rham predicates, defined by
+bijectivity of the comparison maps for every `ℚ_p`-vector space with a linear `G_K`-action and
+independent of any coefficient field, their scalar-extension theorem, the dimension criteria on
+finite-dimensional continuous representations, and the implications crystalline ⇒ semistable ⇒
+de Rham; §7.2 supplies the injectivity of the comparison maps, the dimension bounds and the
+classification of `G_K`-stable period lines, `a·t^i` with `a` algebraic over the completed maximal
+unramified constants. NoncommutativeAndEquivariantIwasawa §F.6.3 supplies
+`deRham_iff_potentiallySemistable` for finite-dimensional continuous representations over `p`-adic
+fields. The prime `p` of these roadmaps is the coefficient prime `ℓ` here. Section 2.10 imposes the
+semistable predicate and §5.13a the de Rham predicate at the places above `ℓ`; neither builds a
+period ring.
 
 ### From `AdelicAlgebraicGroups` and `CFSGBasicProperties`
 

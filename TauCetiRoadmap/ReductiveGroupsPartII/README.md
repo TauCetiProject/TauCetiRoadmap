@@ -1115,6 +1115,63 @@ Tau Ceti `TauCeti.MultiplicativeGroup.pointsMulEquiv`.
 - `characterGroup_norm` — on real points the character `(1, 1)` is the norm.
 - `characterGroup_weight` — the character `(p, q)` takes the value `r^{−(p+q)}` on `w(r)`.
 
+### RG2.0a.4 Hermitian forms over quadratic étale algebras and unitary group schemes
+
+**Hermitian modules over a quadratic étale algebra.** (*etale-hermitian-modules*) Let `k` be a
+field of characteristic `≠ 2`, `E` a quadratic étale `k`-algebra with its nontrivial
+`k`-involution `c` (a separable quadratic field extension, or `k × k` with `c(x, y) = (y, x)`),
+`ε ∈ {±1}`, and `M` a finitely generated projective `E`-module of constant rank `n ≥ 0` with a
+nondegenerate `ε`-Hermitian form `h`: `c`-semilinear in the first variable, `E`-linear in the
+second, `h(y, x) = ε·c(h(x, y))`, and `M → Hom_E(M, E)^c` bijective. Prove: (1) for every
+submodule `N` on which `h` is nondegenerate, `M = N ⊕ N^⊥` ([GGP] §2, p. 7); (2) every totally
+isotropic direct summand `X` of constant rank `r` has a totally isotropic direct summand `X'` of
+constant rank `r` with `h : X' × X → E` perfect, so that `X ⊕ X'` has a hyperbolic basis
+`e_i, f_i`, `1 ≤ i ≤ r` (`h(e_i, f_j) = δ_ij`, `h(e_i, e_j) = h(f_i, f_j) = 0`), and
+`M = (X ⊕ X') ⊕ (X ⊕ X')^⊥`; (3) Witt's theorem: an isometry between two direct summands of
+`M` extends to an isometry of `M`, and `h₁ ⊕ h ≅ h₂ ⊕ h` implies `h₁ ≅ h₂` ([Scharlau], Chapter 7,
+for a field `E`); (4) for `E = k × k`, `M = M₀ ⊕ M₀'` with `M₀ = (1,0)M`, `h` identifies `M₀'`
+with the `k`-dual of `M₀`, and the isometries of `M` are the pairs `(g, (g⁻¹)^∨)` with
+`g ∈ GL(M₀)` ([GGP] §2, p. 6); in this case (1)–(3) are statements of linear algebra over `k`
+about `M₀` and its dual.
+*Needs:* Mathlib `LinearMap.Nondegenerate`; ReductiveGroups layer 0.
+
+**The unitary group scheme of a Hermitian module.** (*unitary-group-scheme*) In the setting of
+*etale-hermitian-modules*, let `U(h)` be the functor on commutative `k`-algebras `R` whose
+`R`-points are the `E ⊗_k R`-linear automorphisms `g` of `M ⊗_k R` with `h_R(gx, gy) = h_R(x, y)`.
+Prove that `U(h)` is represented by a closed `k`-subgroup scheme of `Res_{E/k} GL(M)`, smooth,
+connected and reductive of dimension `n²` (the trivial group for `n = 0`); that for `E = k × k`
+the projection `g ↦ g|_{M₀}` of (4) is an isomorphism `U(h) ≅ GL(M₀)` ([GGP] §2, p. 6); that for
+a field extension `k'/k` the scalar extension `h ⊗_k k'` is a nondegenerate `ε`-Hermitian module
+over the quadratic étale `k'`-algebra `E ⊗_k k'` with `U(h)_{k'} = U(h ⊗_k k')`; and that when `E`
+is a field with `c` as its star operation and `h(x, y) = Σ c(x_i) y_i` on `M = E^n`, `U(h)(k)` is Mathlib's
+`Matrix.unitaryGroup (Fin n) E`, including `n = 0`. For a local field `k` of characteristic zero,
+the isometry classes of Hermitian modules of rank `n` (fixed `ε`) correspond bijectively to
+`H¹(k, U(h))`, so their unitary groups are exactly the pure inner forms of `U(h)`; for `E = k × k`
+there is one class in each rank ([GGP] §2, Lemma 2.1, p. 6).
+*Needs:* *etale-hermitian-modules*; *weil-restriction-group-scheme*;
+*weil-restriction-descent-of-properties*; *weil-restriction-separable-splitting*; ReductiveGroups
+layers 0, 3 and 7; Mathlib `Matrix.unitaryGroup`.
+
+**Checks.**
+
+- For `n = 1`, `E` a field and `h(x, y) = a·c(x)y` with `a ∈ k^×`, `U(h)(k)` is the norm-one group
+  `{z ∈ E^× : z c(z) = 1}` of *norm-torus*; for `E = k × k` it is `{(t, t⁻¹)} ≅ k^×`: the split
+  case is `GL_1`, not the anisotropic torus.
+- For `n = 0` the unitary group is the trivial group, of dimension `0 = n²`, and the
+  identity-Gram-matrix comparison holds for the empty matrix.
+- In the hyperbolic plane, `h(e + f, e + f) = 1 + ε`. For `ε = 1` the line `E(e + f)` is
+  nondegenerate with complement `E(e − f)` and `h(e − f, e − f) = −2`; for `ε = −1` the vector
+  `e + f` is isotropic and `h(e + af, e + af) = a − c(a)`, a unit for `a = (1, 0)` when
+  `E = k × k` and for every `a ∉ k` when `E` is a field: (1) needs the nondegeneracy hypothesis on
+  `N`, not merely `N ≠ 0`.
+- (non-example) Over `E = k × k` with `M = E` and `h(x, y) = c(x)y`, the summand `X = (1, 0)E` is
+  totally isotropic (`h((a, 0), (b, 0)) = (0, a)(b, 0) = 0`) but not of constant rank: its only
+  partner in (2) is `X' = (0, 1)E`, and `X ⊕ X' = M` is free of rank one, with no hyperbolic basis
+  `e, f`. (2) needs the constant rank.
+- Over `k = ℝ`, `E = ℂ`, the forms of signature `(2, 0)` and `(1, 1)` are not isometric (the first
+  has no isotropic vector), while their unitary groups `U(2)` and `U(1, 1)` are inner forms of each
+  other: the classification is by the form, not by the group up to inner twisting.
+
 ### Examples
 
 The worked examples are the affine line `Res_{k'/k}(k'[t]) ≃ MvPolynomial (Fin d) k`, the
@@ -1127,7 +1184,7 @@ and its non-surjectivity on real points, and the Deligne torus with `Nm ∘ d` t
 ### Dependencies
 
 RG2.0 for the point topology and `Ĕ`; ModularCurves layer 0F; ReductiveGroups layers 0, 4, 6 and 7;
-Mathlib and Tau Ceti as listed in the supplier contracts.
+Mathlib and Tau Ceti as listed in the supplier contracts. RG2.0a.4 also uses ReductiveGroups layer 3 and cites [GGP].
 
 ## Layer RG2.1: relative roots and valued root data
 
@@ -5057,6 +5114,40 @@ proof of Lemma 5, p. 3, citing [Rapoport]; [Pappas–Rapoport], §5.a, p. 20; [B
 - `KottwitzMap.torsionFree_models_agree` — the two integral-point subgroups agree for torsion-free
   coinvariants.
 
+### RG2.3.10 stable lattices for full fixers
+
+**Stable lattices for full fixers.** (*fixer-stable-lattices*) Let `K` be a `ModelField` with
+valuation ring `O`, `G` a connected reductive `K`-group, `x` a point of its enlarged building
+`B(G,K)` with full fixer scheme `𝒢_x` (*bruhat-tits-group-scheme*), and `ρ : G → GL(V)` a
+finite-dimensional algebraic representation. Then `V` contains an `O`-lattice `Λ` for which `ρ`
+extends to a morphism of `O`-group schemes `𝒢_x → GL(Λ)`. By *extension-principle* this holds
+exactly when `Λ ⊗_O O^sh` is stable under `𝒢_x(O^sh)`. For `K = E` a nonarchimedean local field it
+holds exactly when `Λ ⊗_O O_L` is stable under `𝒢_x(O_L)`, `L = Ĕ`: apply *extension-principle*
+over the strictly henselian `O_L` and descend along the faithfully flat `O → O_L`. No tameness,
+minuscule or closed-immersion hypothesis is made, and none is concluded: `ρ` may have a kernel, and
+the extension need not be a closed immersion. Route: `ρ` makes `V` a comodule over
+`O(G) = K ⊗_O O(𝒢_x)`, which contains `O(𝒢_x)` because `O(𝒢_x)` is flat over `O`. Choose a lattice
+`Λ₀ ⊂ V` and `N ≥ 0` with `ρ(Λ₀) ⊂ ϖ^{−N}Λ₀ ⊗_O O(𝒢_x)`, and let `Λ` be the set of `v ∈ V` with
+`ρ(v) ∈ ϖ^{−N}Λ₀ ⊗_O O(𝒢_x)`. Then `Λ₀ ⊂ Λ ⊂ ϖ^{−N}Λ₀`, the second inclusion by the counit, so `Λ`
+is a lattice. `Λ` is the kernel of the `O`-linear map `V → (V ⊗_K O(G))/(ϖ^{−N}Λ₀ ⊗_O O(𝒢_x))`
+induced by `ρ`; tensoring with the flat `O(𝒢_x)` keeps this kernel, and coassociativity then gives
+`ρ(Λ) ⊂ Λ ⊗_O O(𝒢_x)`. So `Λ` is an `O(𝒢_x)`-subcomodule of `V`, which the comodule/action
+dictionary over `O` (ReductiveGroups §1.1) turns into a morphism `𝒢_x → GL(Λ)` extending `ρ`.
+[Kisin–Zhou], §4.3.5, arXiv v2 p. 40, obtain such a lattice over `ℚ_p`, self-dual after replacing
+the Hodge embedding, from Landvogt's `G(ℚ_p^{ur})`- and Galois-equivariant embedding of buildings
+attached to a Hodge embedding, which is faithful; this roadmap does not state that Galois
+equivariance, and the route above does not use it. *Needs:*
+*bruhat-tits-group-scheme*; *extension-principle*; *smooth-affine-model*; ReductiveGroups §1.1.
+
+**Checks.**
+
+- For `G=G_m`, `V=K` with weight `1` and `x` any point of `B(G_m,K)=ℝ`, each of which has fixer
+  `O^×`, `𝒢_x=G_{m,O}` and `Λ=O` works; the lattice `ϖO` works as well, so `Λ` is not unique.
+- For `G=GL₂`, `ρ` the standard representation and `x` the midpoint of the edge joining the vertices
+  of `O²` and `O⊕ϖO`, `𝒢_x` is the Iwahori group scheme with `O`-points `[[a,b],[ϖc,d]]`; the
+  lattices `O²` and `O⊕ϖO` are stable, while `ϖO⊕O` is not: `[[1,1],[0,1]]` maps `(0,1)` to
+  `(1,1)`. So which lattices are stable depends on `x`.
+
 ### Examples
 
 The checks of this layer run on `GL_n` at its standard vertex and at the barycentre of its standard
@@ -5158,6 +5249,7 @@ Mathlib `AlgebraicGeometry.Scheme`,
 `TauCeti.unitFiltration`, `TauCeti.IsProP`, `TauCeti.HopfIdeal`,
 `TauCeti.GeneralLinear.pointsMulEquiv`, `TauCeti.GeneralLinear.genericMatrix`,
 `Derivation.adRepresentation` and `Derivation.coe_bracket`.
+ReductiveGroups §1.1 for the comodule/action dictionary over `O` used by *fixer-stable-lattices*.
 
 ## Layer RG2.4: decompositions and double cosets
 
@@ -6940,6 +7032,9 @@ hyperspecial vertices and tame realizations of RG2.3, and the admissible sets of
 roadmaps on types for tame groups (Adler–Roche forms, tameness of tori), z-embeddings and central
 pushouts `G ×_Z T`, affine Grassmannians and local models cite RG2.2–RG2.5 for the building, the
 Moy–Prasad filtrations, the Iwahori–Weyl combinatorics and the L-group.
+ShimuraVarietiesPartII §5.4 uses RG2.3.10 (*fixer-stable-lattices*) for a lattice to which a Hodge
+embedding over `ℚ_p` extends from the full fixer scheme of a very special point.
+GanGrossPrasadUnitaryGroups §§1.1, 1.3 and 3.4 use RG2.0a.4 (*etale-hermitian-modules*, *unitary-group-scheme*), and SmoothRepresentationsOfLocalGroups §SR.3.5 uses it for unitary groups.
 
 ## Scope and ownership
 
@@ -7205,6 +7300,9 @@ consumes these objects; RG2.1.2 states from the coordinate Hopf algebra the maxi
 relative roots, root subgroups, coroots, centralizer, normalizer and absolute root datum that it
 uses, without their structure theory; no parabolic is defined, and the dual group of RG2.5 is
 layer 9's Chevalley–Demazure construction applied to the flipped based root datum.
+ReductiveGroups §1.1 supplies the comodule/action dictionary over a commutative ring with flat
+coordinate Hopf algebra, which RG2.3.10 (*fixer-stable-lattices*) applies over `O` to turn an
+`O(𝒢_x)`-subcomodule lattice `Λ` into a morphism `𝒢_x → GL(Λ)`.
 
 ### From TauCetiRoadmap.LocalFieldsRamification
 
@@ -7294,6 +7392,9 @@ prove these inputs in the validity range of the ordinary and graph-twisted finit
   arXiv:1810.04198v2. https://arxiv.org/abs/1810.04198
 - [Fintzen MP] Jessica Fintzen, *On the Moy–Prasad filtration*, J. Eur. Math. Soc. 23 (2021),
   4009–4063; arXiv:1511.00726v4. https://arxiv.org/abs/1511.00726
+- [GGP] Wee Teck Gan, Benedict H. Gross, Dipendra Prasad, *Symplectic local root numbers, central
+  critical L-values, and restriction problems in the representation theory of classical groups*,
+  arXiv:0909.2999v1 (2009), §2, pp. 5–7. https://arxiv.org/abs/0909.2999v1
 - [Garrett] Paul Garrett, *Buildings and Classical Groups*, Chapman & Hall (1997).
 - [Geck–Iancu] Meinolf Geck, Lacrimioara Iancu, *Coxeter groups and automorphisms*,
   arXiv:1412.5428v1 (2014). https://arxiv.org/abs/1412.5428
@@ -7378,6 +7479,8 @@ prove these inputs in the validity range of the ordinary and graph-twisted finit
   author preprint (40-page version). https://www.mi.uni-koeln.de/mi/Forschung/Rapoport/redshi.pdf
 - [Richarz] Timo Richarz, *On the Iwahori–Weyl group*, Bull. Soc. Math. France 144 (2016), 117–124;
   arXiv:1310.4635v1. https://arxiv.org/abs/1310.4635
+- [Scharlau] Winfried Scharlau, *Quadratic and Hermitian Forms*, Grundlehren der mathematischen
+  Wissenschaften 270, Springer (1985), Chapter 7. https://doi.org/10.1007/978-3-642-69971-9
 - [Serre] Jean-Pierre Serre, *Arbres, amalgames, SL₂*, Astérisque 46, Société Mathématique de
   France (1977); English translation *Trees*, Springer (1980). Page numbers are those of the Numdam
   scan.

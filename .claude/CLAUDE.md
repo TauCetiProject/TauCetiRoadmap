@@ -7,6 +7,21 @@ push work to it).
 
 Read [`CONTRIBUTING.md`](../CONTRIBUTING.md) as well before opening or reviewing a pull request.
 
+## Core roadmaps
+
+A roadmap's `metadata.toml` names its arXiv topic and, if the roadmap is in a core area, has the
+line `core = true`. The core areas are algebra, number theory, geometry, topology, analysis,
+probability, combinatorics and logic, together with numerical analysis, approximation theory and
+combinatorial optimization; [Filing a roadmap](../README.md#filing-a-roadmap) lists the areas that
+leave the key out. Decide by what the roadmap builds rather than by its topic class: a `math.PR`
+roadmap on queues is not core, and a `math.OC` roadmap on optimal transport is. Never write
+`core = false`, which the `build` check refuses. A sub-roadmap has no `metadata.toml` and is core
+when its parent is.
+
+Workers that choose a roadmap for themselves skip one without the key, so a core roadmap that omits
+it gets no work unless someone points a worker at it. When you open or revise a pull request that
+adds a roadmap, set the key; when you review one, check it.
+
 ## Changing an existing section
 
 An edit that changes a section's fingerprint (or that of a numbered item or labelled paragraph inside
