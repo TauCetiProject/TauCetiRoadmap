@@ -73,7 +73,9 @@ Layer 6 is cyclic subgroups and centralizers.
   and `Group.IsHyperbolic`, and the lemmas named in §1.1 and §4.1, are the names of Mathlib pull
   requests #43723 and #44339. A name in code font that is neither in Mathlib or Tau Ceti, nor in
   those pull requests, nor declared in `Suggested.lean`, is a proposed name for a target of this
-  roadmap.
+  roadmap. The dot form of this text (`P.IsHyperbolicWith δ`) is the intended one; `Suggested.lean`
+  declares its names inside the roadmap namespace, where a name whose first explicit argument has a
+  Mathlib or Tau Ceti type is applied as a function (`Group.Generators.IsHyperbolicWith P δ`).
 
 ## Layer 1: the four-point condition
 
