@@ -1619,18 +1619,36 @@ The triples `(E, C, {L₁, L₂})`, with C a subgroup of order 5 and `{L₁, L�
 of distinct lines of `E[3]`, have a coarse moduli curve over ℚ, which is the quotient of
 `X₀(45)` by the Atkin–Lehner involution `w₉`: a pair `(E′, C′)` with `C′` cyclic of order 45
 goes to `(E′/C′[3], C′[15]/C′[3], {C′[9]/C′[3], E′[3]/C′[3]})`. This quotient has genus one and
-four cusps, all rational; its Jacobian is an elliptic curve of conductor 15 whose Mordell–Weil
-group is finite of order 8. It therefore has exactly four rational points that are not cusps.
-In the coordinates t above and v of R29.1, `j_E·v = (v²+10v+5)³`, they are
+four cusps, all rational: `w₉` fixes no cusp of `X₀(45)`, exchanges the cusps of denominators 1
+and 9 and those of denominators 5 and 45, and exchanges the two cusps of denominator 3, and the
+two of denominator 15, each pair being conjugate over `ℚ(√−3)`.
 
-`(t, v) = (9/2, −8), (−2/3, −8), (−32/3, −125/8), (9/32, −125/8),`
+The target is the following computation. Let v be the coordinate of R29.1, with
+`j_E·v = (v²+10v+5)³`. Since `27(t+1)³(t−3)³/t³` is the cube of `3(t+1)(t−3)/t`, the function
+`w = (v²+10v+5)t/(3(t+1)(t−3))` satisfies `w³ = v`, and the curve is given by
+
+`3(t+1)(t−3)·w = t·(w⁶+10w³+5),`
+
+a quadratic equation in t whose discriminant is
+`(w⁴−w³+2w²+w+1)²·(w⁴+2w³−w²+10w+25)`. So the curve is
+
+`y² = w⁴ + 2w³ − w² + 10w + 25,`
+
+a quartic with invariants `I = 241` and `J = −7378` and with rational points, hence isomorphic
+to its Jacobian `y² + xy + y = x³ + x² − 5x + 2`, which has `c₄ = 241`, discriminant `3²·5²`
+and conductor 15. Prove that the Mordell–Weil group of this elliptic curve is `ℤ/4 ⊕ ℤ/2`, of
+rank zero. The curve then has exactly eight rational points: the two points at infinity and
+`(w, y) = (0, ±5)`, which are the four cusps, and `(−2, ±1)` and `(−5/2, ±5/4)`. In the
+coordinates `(t, v)` the last four are
+
+`(9/2, −8), (−2/3, −8), (−32/3, −125/8), (9/32, −125/8),`
 
 two above each of the two j-invariants; the two values of v are exchanged by `v ↦ 125/v`, so the
-two j-invariants belong to curves related by an isogeny of degree 5. This target includes the
-identification of the moduli curve, the rational-point list and the evaluation of the j-map.
-The sources are Conrad, Diamond and Taylor, Lemma 7.2.3 and its proof, for the moduli curve,
-its conductor and the modularity statement it serves, and Zywina, Theorem 1.2 (the function
-`J₂`), for the relation at 3.
+two j-invariants belong to curves related by an isogeny of degree 5. The target includes the
+identification of the moduli curve and the relation at 3. The sources are Freitas, Le Hung and
+Siksek, Lemma 15.4, for the Weierstrass model, its eight rational points and its Mordell–Weil
+group; Conrad, Diamond and Taylor, proof of Lemma 7.2.3, for the moduli curve and its
+conductor; and Zywina, Theorem 1.2 (the function `J₂`), for the relation at 3.
 
 *Needs:* Layer R29.1; ModularCurvesPartII §§3.9, 5.6, 9.4 and 9.7; AdelicImagesAndModularCurves
 §§2.1 and 5.2; EllipticCurves Layers 2 and 6.
@@ -1642,6 +1660,14 @@ its conductor and the modularity statement it serves, and Zywina, Theorem 1.2 (t
 - `v = −125/8` gives `v² + 10v + 5 = 5945/64 = 5·29·41/64`; the j-invariant
   `−29³·41³/2¹⁵ = −1680914269/32768` has the cube root `−1189/32`, and
   `3(t+1)(t−3) = −(1189/32)t` has the roots `−32/3` and `9/32`.
+- `w = −2` gives `16 − 16 − 4 − 20 + 25 = 1`, and `w = −5/2` gives
+  `(625 − 500 − 100 − 400 + 400)/16 = 25/16`. At `w = −2` the equation in t is
+  `6t² − 23t − 18 = 0`, with roots `9/2` and `−2/3`.
+- The elliptic curve `y² + xy + y = x³ + x² − 5x + 2` has 8 points over `𝔽₇`, and the rational
+  points `(3/4, −7/8)`, `(0, −2)`, `(2, −4)`, `(1, −1)`, `(−3, 1)`, `(0, 1)`, `(2, 1)` besides
+  the origin; so its torsion subgroup has order exactly 8.
+- The count is of all rational points. Four of the eight are cusps, so the curves over ℚ
+  account for four points and not eight.
 - A pair of lines at 3 alone does not bound j: the curve of j-invariant 8000, with complex
   multiplication by `ℤ[√−2]`, satisfies the relation at 3 with `t = 9` and `t = −1/3`, and has
   no rational subgroup of order 5.
@@ -1657,15 +1683,34 @@ rational subgroup of order 3 and a rational pair of lines at 5, then `j_E = 0`.
 
 The triples `(E, C, {L₁, L₂})`, with C of order 3 and `{L₁, L₂}` an unordered pair of distinct
 lines of `E[5]`, have as coarse moduli curve the quotient of `X₀(75)` by `w₂₅`, by the
-construction of §R29.7.4 with the two primes exchanged. It has genus three. Its quotient by
-`w₃` is the elliptic curve `y² + xy + y = x³ + x² − 5x + 2`, of conductor 15, whose
-Mordell–Weil group is finite of order 8 and which has exactly one rational cusp. Of the seven
-other rational points, six have no rational point above them, and above the seventh the
-quotient map is ramified, with one point, which is rational and fixed by `w₃`. So the curve has
-exactly one rational point that is not a cusp; it is fixed by `w₃` and has `j = 0`. This target
-includes the identification of the moduli curve, the explicit equations and the fibres. The
-source is Conrad, Diamond and Taylor, proof of Lemma 7.2.3, which reports the computation of
-Elkies.
+construction of §R29.7.4 with the two primes exchanged. It has genus three and six cusps, of
+which two are rational.
+
+The target is the following computation, in either of two forms. In the first, the quotient of
+the curve by `w₃` is the elliptic curve `E₀ : y² + xy + y = x³ + x² − 5x + 2` of §R29.7.4, of
+conductor 15, with Mordell–Weil group `ℤ/4 ⊕ ℤ/2` of rank zero, and the function field of the
+curve is that of `E₀` with a function s adjoined, where
+
+`s²·(x − 1) = x² − 3y − x − 14`
+
+and `w₃` sends s to `−s`. The origin of `E₀` lies under the two rational cusps. At `(2, −4)`
+the function `s²` has a simple zero, so one point lies above it; it is rational, fixed by `w₃`,
+and has `j = 0`. At `(1, −1)` the function `s²` has a double pole and `((2y + x + 1)s)²` takes
+the value −44. At the five remaining rational points `(0, 1)`, `(0, −2)`, `(2, 1)`, `(−3, 1)`
+and `(3/4, −7/8)` the values of `s²` are `17, 8, −15, 5/4, 185/4`. None of these six numbers is
+a square, so the curve has exactly three rational points, two cusps and one point with
+`j = 0`. In the second form, the canonical model of the curve is the plane quartic
+
+`3x³z − 3x²y² + 5x²z² − 3xy³ − 19xy²z − xyz² + 3xz³ + 2y⁴ + 7y³z − 7y²z² − 3yz³ = 0,`
+
+its Jacobian is isogenous to the product of the elliptic curves 15A1, 75B1 and 75C1 of
+Cremona's tables, each of rank zero, its Mordell–Weil group is `ℤ/40 ⊕ ℤ/2`, and its rational
+points are `(0:0:1)` and `(1:0:0)`, which are cusps, and `(1:−1:2)`, which has `j = 0`. The
+target includes the identification of the moduli curve, the derivation of one of the two
+models with its j-map from q-expansions, and the Mordell–Weil computation. The sources are
+Elkies, the section on level 75, equations (150)–(153), for the first form, and Freitas,
+Le Hung and Siksek, Lemma 13.1 and its proof, for the second; Conrad, Diamond and Taylor,
+proof of Lemma 7.2.3, report the first.
 
 *Needs:* Layer R29.1; ModularCurvesPartII §§3.9, 5.6, 9.4 and 9.7; AdelicImagesAndModularCurves
 §§2.1 and 5.2; EllipticCurves Layers 2 and 6.
@@ -1676,6 +1721,12 @@ Elkies.
   subgroup of order 3 at `u = −3` and `u = −27`, and 5 is inert in `ℚ(√−3)`, so the image at 5
   of a curve with `j = 0` lies in the normalizer of a non-split Cartan subgroup, of order 48,
   whose Sylow 2-subgroups are the conjugates of `M₅`.
+- The seven affine rational points of `E₀` lie on it, for example
+  `(−4)² + 2·(−4) + (−4) = 4 = 8 + 4 − 10 + 2` at `(2, −4)`, and
+  `x² − 3y − x − 14` there is `4 + 12 − 2 − 14 = 0`.
+- The three points of the quartic satisfy its equation: every monomial contains x or y, and
+  every monomial except `3x³z` contains y; at `(1:−1:2)` the eleven terms are
+  `6 − 3 + 20 + 3 − 38 + 4 + 24 + 2 − 14 − 28 + 24 = 0`.
 - A point fixed by `w₃` is a triple isomorphic to its quotient by C, so its curve has an
   endomorphism of degree 3 with kernel C; `√−3` on a curve with `j = 0` is one.
 - The relation of R29.1 for a subgroup of order 5 has no rational solution at `j = 0`, so the
@@ -2164,7 +2215,16 @@ The modularity of every elliptic curve over ℚ, Layer R29.7, follows these work
   irreducible, the quotients `X₀(45)/w₉` and `X₀(75)/w₂₅` with their rational points, the latter
   by a computation of Elkies, and the local argument at 5 of §R29.7.3. The statement of the
   lemma lists one j-invariant from each isogeny class and prints `5(29)³/2⁵` without its sign;
-  §R29.7.6 lists all seven values.
+  §R29.7.6 lists all seven values. The proof says that `X₀(45)/w₉` has at most four rational
+  points; the curve has eight, of which four are cusps (§R29.7.4), so the bound is for the
+  points that are not cusps.
+* N. D. Elkies, *Elliptic and modular curves over finite fields and related computational
+  issues*, in *Computational Perspectives on Number Theory*, proceedings of a conference in
+  honor of A. O. L. Atkin ([author's copy](https://people.math.harvard.edu/~elkies/modular.pdf)).
+  The section "Level 75: Rational points on the modular curve `X₀(75)/⟨w₅⟩`", equations
+  (150)–(153): the Weierstrass equation of the quotient by `w₃`, the function whose square
+  root generates the function field, and its values at the eight rational points, used in
+  §R29.7.5. The curve written `X₀(75)/⟨w₅⟩` there is `X₀(75)/w₂₅`.
 * C. Breuil, B. Conrad, F. Diamond and R. Taylor, *On the modularity of elliptic curves over
   ℚ: wild 3-adic exercises*, J. Amer. Math. Soc. 14 (2001), 843–939
   ([author's copy](https://virtualmath1.stanford.edu/~conrad/papers/tswfinal.pdf)). Theorem A,
@@ -2173,20 +2233,27 @@ The modularity of every elliptic curve over ℚ, Layer R29.7, follows these work
   modular*, Invent. Math. 201 (2015), 159–206
   ([arXiv:1310.7088v4](https://arxiv.org/pdf/1310.7088v4)). Theorems 2 and 3, p. 3; Proposition
   4.1 and Lemma 4.2, p. 8, used in §R29.7.2; Theorem 6 and Corollary 5.1, p. 9; Lemma 6.1 and
-  the proof of Theorem 3 for `p = 5`, p. 10. Page numbers are those of v4.
+  the proof of Theorem 3 for `p = 5`, p. 10; Lemma 13.1 and its proof, §13, for the quartic
+  model of `X₀(75)/w₂₅`, its Jacobian and its three rational points, used in §R29.7.5; Lemma
+  15.4 for the Weierstrass model of `X₀(45)/w₉` and its Mordell–Weil group, used in §R29.7.4.
+  Page numbers are those of v4.
 * C. Breuil and F. Diamond, *Formes modulaires de Hilbert modulo p et valeurs d'extensions
   galoisiennes*, Ann. Sci. Éc. Norm. Supér. (4) 47 (2014), 905–974, Théorème 3.2.2, and
   M. Kisin, *Moduli of finite flat group schemes, and modularity*, Ann. of Math. (2) 170 (2009),
   1085–1180, Theorem (3.5.5), p. 1170. The weight-two lifting theorems behind
   EllipticCurveModularityTotallyReal §§2.2, 2.4 and 2.5.
 * C. M. Skinner and A. J. Wiles, *Residually reducible representations and modular forms*,
-  Publ. Math. Inst. Hautes Études Sci. 89 (1999), 5–126. Theorem A, for representations of
-  `G_ℚ`, used in §R29.7.7 through ClassicalSerreModularity §I.1.
+  Publ. Math. Inst. Hautes Études Sci. 89 (1999), 5–126. The Theorem of the introduction,
+  p. 6, for representations of `G_ℚ`, used in §R29.7.7 through ClassicalSerreModularity §I.1.
+  Theorems A and B of §4.5 are the versions over a totally real abelian extension of ℚ.
 * D. Zywina, *On the possible images of the mod ℓ representations associated to elliptic
   curves over ℚ*, [arXiv:1508.07660](https://arxiv.org/abs/1508.07660). Theorem 1.2, the
   function `J₂(t) = 27(t+1)³(t−3)³/t³`, for the relation at 3 of §R29.7.4.
 * J.-P. Serre and J. Tate, *Good reduction of abelian varieties*, Ann. of Math. (2) 88 (1968),
-  492–517, §2, for the action of inertia in potentially good reduction used in §R29.7.3.
+  492–517. §2, pp. 496–498: the proof of Theorem 2, p. 497, for the faithful action of
+  inertia on the reduction of the curve over an extension where the reduction is good, and
+  Corollary 2, p. 497, for the independence of the image of inertia from the torsion level
+  `m ≥ 3` prime to the residue characteristic, both used in §R29.7.3.
 
 The proof is organized around the comparisons it needs. The main references and their
 roles are:
