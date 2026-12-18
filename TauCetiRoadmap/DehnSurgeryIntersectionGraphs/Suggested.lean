@@ -6,6 +6,8 @@ import TauCeti.LowDimTopology.SolidTorusNeighborhood.Exterior
 import TauCeti.KnotTheory.SmoothLink.AmbientIsotopy
 import TauCeti.Geometry.Manifold.Irreducible
 import TauCeti.Geometry.Manifold.LocallyFlat.Basic
+import TauCeti.Geometry.Manifold.ConnectedSum.Prime
+import TauCeti.Geometry.Manifold.Instances.LensSpace
 
 /-!
 # Intersection graphs in Dehn surgery: target signatures
@@ -16,13 +18,27 @@ results against the pinned Mathlib and Tau Ceti, with the few definitions they n
 theorem with `sorry` except those deduced here in a line or two from the others, and every
 definition with a real body.
 
-Stated here: the distance of slopes (README 1.1), sign types and Parry's theorem (README 2.1), the
-Gordon–Luecke filling theorem for every solid-torus neighbourhood of a smooth knot in `S³`
-(README 6.2), the integrality of reducible fillings (README 6.4) and Property P (README 6.5), with
-the pinned proposition `TauCeti.KronheimerMrowkaPropertyPTheorem` and GeometricTopology §5.3's
-`property_P` and `gordon_luecke_theorem` deduced from it. The labelled graphs, webs and thin
-presentations of Layers 1, 3 and 5 are specified in `README.md` only: their statements need the
-combinatorial maps of README 1.3, which are not declarations of the pinned libraries.
+Stated here: sign types and Parry's theorem (README 2.1), the Gordon–Luecke filling theorem for
+every solid-torus neighbourhood of a smooth knot in `S³` (README 6.2), the lens space summands
+(README 6.3) and the integrality (README 6.4) of reducible fillings, and Property P (README 6.5),
+with the pinned proposition `TauCeti.KronheimerMrowkaPropertyPTheorem` and GeometricTopology
+§5.3's `property_P` and `gordon_luecke_theorem` deduced from it.
+
+Not statable at the pins, and specified in `README.md` only:
+
+* the combinatorial dichotomies of Layer 3 (Culler–Gordon–Luecke–Shalen's Proposition 2.5.6,
+  Gordon–Luecke's Proposition 2.0.1, Gordon's Theorems 5.1 and 5.6), the topology of their faces
+  (README 4.1, 4.2) and the realisation of graph pairs by surfaces in Layer 1: they are statements
+  about the labelled fat-vertex graphs and graph pairs of README 1.3, combinatorial maps that are
+  not declarations of the pinned libraries;
+* Culler–Gordon–Luecke–Shalen's theorems on compressing surfaces under filling (README 4.3): the
+  cable spaces in the conclusion of their Theorem 2.0.1, and the essential planar surfaces of a
+  compact `3`-manifold with their boundary slopes in their Theorem 2.4.6, are not declarations of
+  the pins;
+* Gordon–Luecke's Proposition 1 and the high and low discs of Layer 5: they need properly embedded
+  planar surfaces in a knot exterior, the arcs of their transverse intersection and the
+  boundary-parallel arcs among them, and thin presentations of a knot; none of these is a
+  declaration of the pins.
 
 Reducibility is the negation of Tau Ceti's `TauCeti.IsSphereBoundsBall`. Nontriviality of a knot is
 the negation of `TauCeti.SmoothEmbedding.SmoothAmbientIsotopic K TauCeti.unknot`, as in
@@ -32,50 +48,9 @@ the negation of `TauCeti.SmoothEmbedding.SmoothAmbientIsotopic K TauCeti.unknot`
 noncomputable section
 
 open Metric
-open scoped Manifold
+open scoped Manifold ContDiff
 
 namespace TauCetiRoadmap.DehnSurgeryIntersectionGraphs
-
-/-! ## Layer 1: the distance of slopes -/
-
-/-- The determinant of two vectors of `ℤ × ℤ`. -/
-def det₂ (v w : ℤ × ℤ) : ℤ := v.1 * w.2 - v.2 * w.1
-
-/-- The distance of two slopes of `ℤ × ℤ` (README 1.1): the absolute value of the determinant of
-primitive representatives, chosen by `Quotient.out`. It does not depend on the choice, since the
-representatives are determined up to sign (`slopeDistanceStd_mk`). -/
-def slopeDistanceStd (s t : TauCeti.Slope (ℤ × ℤ)) : ℕ :=
-  (det₂ (Quotient.out s).1 (Quotient.out t).1).natAbs
-
-/-- The distance of slopes is computed from any primitive representatives (README 1.1). -/
-theorem slopeDistanceStd_mk (v w : ℤ × ℤ) (hv : TauCeti.IsPrimitive v)
-    (hw : TauCeti.IsPrimitive w) :
-    slopeDistanceStd (TauCeti.Slope.mk v hv) (TauCeti.Slope.mk w hw) = (det₂ v w).natAbs := by
-  sorry
-
-/-- The distance of two slopes on a framed boundary torus (README 1.1), read in the coordinates of
-its framing; `slopeDistance_congr` shows that it does not depend on the framing. -/
-def slopeDistance (T : TauCeti.FramedBoundaryTorus) (s t : TauCeti.Slope T.H) : ℕ :=
-  slopeDistanceStd (TauCeti.Slope.congr T.coord s) (TauCeti.Slope.congr T.coord t)
-
-/-- The distance of slopes is invariant under every change of basis of `ℤ × ℤ` (README 1.1). -/
-theorem slopeDistanceStd_congr (φ : (ℤ × ℤ) ≃ₗ[ℤ] ℤ × ℤ) (s t : TauCeti.Slope (ℤ × ℤ)) :
-    slopeDistanceStd (TauCeti.Slope.congr φ s) (TauCeti.Slope.congr φ t) =
-      slopeDistanceStd s t := by
-  sorry
-
-/-- The distance of slopes on a boundary torus does not depend on the framing (README 1.1). -/
-theorem slopeDistance_congr (T : TauCeti.FramedBoundaryTorus)
-    (b : Module.Basis (Fin 2) ℤ T.H) (s t : TauCeti.Slope T.H) :
-    slopeDistance T s t = slopeDistance ⟨T.torus, b⟩ s t := by
-  sorry
-
-/-- A slope is at distance one from the meridian exactly when its value is an integer
-(README 1.1). -/
-theorem slopeDistance_meridian_eq_one_iff (T : TauCeti.FramedBoundaryTorus)
-    (s : TauCeti.Slope T.H) :
-    slopeDistance T T.meridian s = 1 ↔ ∃ n : ℤ, T.slopeEquiv s = ((n : ℚ) : OnePoint ℚ) := by
-  sorry
 
 /-! ## Layer 2: sign types and Parry's theorem -/
 
@@ -121,6 +96,25 @@ theorem isEmpty_homeomorph_sphere_of_dehnFilling.{u}
     (s : TauCeti.Slope h.framedBoundaryTorus.H) (hs : s ≠ h.framedBoundaryTorus.meridian)
     (Y : Type u) [TopologicalSpace Y] (F : TauCeti.DehnFilling h s Y) :
     IsEmpty (Y ≃ₜ S3) := by
+  sorry
+
+/-- **Reducible fillings have lens space summands** (Gordon–Luecke, *Knots are determined by their
+complements*, Theorem 3; README 6.3): if a Dehn filling `Y` of the exterior of a nontrivial smooth
+knot in `S³` is reducible, then `Y` carries a smooth structure in which it is a connected sum of a
+lens space `L(m; ℓ)`, `m ≥ 2`, and a closed smooth `3`-manifold `N`, for every solid-torus
+neighbourhood of the knot. -/
+theorem exists_isConnectedSumOf_lensSpace_of_not_isSphereBoundsBall.{u}
+    (K : TauCeti.SmoothCircleEmbedding (𝓡 3) S3)
+    (hK : ¬ TauCeti.SmoothEmbedding.SmoothAmbientIsotopic K TauCeti.unknot)
+    (Φ : TauCeti.SolidTorus → S3) (h : TauCeti.IsSolidTorusNeighborhood (⇑K) Φ)
+    (s : TauCeti.Slope h.framedBoundaryTorus.H)
+    (Y : Type u) [TopologicalSpace Y] (F : TauCeti.DehnFilling h s Y)
+    (hY : ¬ TauCeti.IsSphereBoundsBall Y) :
+    ∃ (_ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y) (m : ℕ) (_ : NeZero m)
+      (ℓ : Fin 2 → (ZMod m)ˣ) (N : Type) (_ : TopologicalSpace N) (_ : T2Space N)
+      (_ : CompactSpace N) (_ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) N),
+      2 ≤ m ∧ IsManifold (𝓡 3) ∞ Y ∧ IsManifold (𝓡 3) ∞ N ∧
+        TauCeti.IsConnectedSumOf (𝓡 3) ⊤ Y (TauCeti.LensSpace m ℓ) N := by
   sorry
 
 /-- **Reducible fillings are integral** (Gordon–Luecke; README 6.4): if a Dehn filling of the

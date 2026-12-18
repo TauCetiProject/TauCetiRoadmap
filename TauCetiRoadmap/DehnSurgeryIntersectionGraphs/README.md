@@ -45,8 +45,9 @@ combinatorial dichotomies (Layer 3); the topology of faces (Layer 4); thin posit
 
 GeometricTopology supplies the knot exterior, Dehn filling along a slope with its uniqueness and
 smooth structure (§5.2), Alexander's theorem, Dehn's lemma and the loop theorem (§8.1), the prime
-decomposition (§8.2), incompressible surfaces (§8.3), and tameness of locally flat surfaces in
-dimension three (§11.2). Poincare3D supplies the Poincaré conjecture in its topological form
+decomposition (§8.2), incompressible surfaces (§8.3), and Brown's collaring theorem and the smooth
+structures of `3`-manifolds (§§2.1 and 11.2), from which §6.1 derives the taming of locally flat
+surfaces. Poincare3D supplies the Poincaré conjecture in its topological form
 (§15.1). CerfTheory supplies the local models of births, deaths and crossings in one-parameter
 families of functions (§§2.1–2.5). Tau Ceti supplies slopes, framed boundary tori, Dehn fillings of
 knot exteriors, solid-torus neighbourhoods, lens spaces, and the propositions
@@ -64,6 +65,15 @@ knot exteriors, solid-torus neighbourhoods, lens spaces, and the propositions
   primitive representatives `a, b` is `Δ(a, b) = |det(a, b)|` in any basis (§1.1). A slope is
   **integral** for a knot in `S³` when it is at distance one from the meridian, that is, when its
   value in any framing with that meridian is an integer.
+- **The preferred framing.** For a knot `K ⊂ S³` the **preferred framing** of the boundary torus of
+  its exterior is Tau Ceti's `TauCeti.IsSolidTorusNeighborhood.preferredFramedBoundaryTorus`: the
+  meridian `μ_K` with the longitude that is null-homologous in the exterior, the convention of
+  GeometricTopology §5.2 for `S³_{p/q}(K)`. The framing of a solid-torus neighbourhood,
+  `TauCeti.IsSolidTorusNeighborhood.framedBoundaryTorus`, has the same meridian and in general
+  another longitude. Surgery coefficients, the statements that read homology off the value of a
+  slope (the order of `H₁`, homology spheres, the `0`-filling) and the examples labelled by a
+  coefficient take values in the preferred framing; distance, the meridian and integrality are the
+  same in every framing with meridian `μ_K`.
 - **Fillings.** `M(α)` is the filling of `M` along `α`: a solid torus `V_α` glued to `T` so that the
   boundary of a meridian disc of `V_α` has slope `α` (`TauCeti.DehnFilling`). `K_α` is the core of
   `V_α`, a knot in `M(α)` with exterior `M`. For a knot `K ⊂ S³` with exterior `M_K`, `μ_K` is its
@@ -91,15 +101,14 @@ knot exteriors, solid-torus neighbourhoods, lens spaces, and the propositions
 
 ### 1.1 Slopes, distance and fillings
 
-Define the distance of two slopes. For a free `ℤ`-module `H` of rank two, `slopeDistance s t` is
+Define the distance of two slopes. For a free `ℤ`-module `H` of rank two, the distance `Δ(s, t)` is
 `|det(a, b)|` for primitive representatives `a` of `s` and `b` of `t`, the determinant taken in any
 basis; for a framed torus, the distance of slopes of values `p/q` and `r/u` is `|pu − qr|`, and the
 distance from the meridian `∞` to `p/q` is `|q|`. Prove:
 
-- `slopeDistance` is well defined (independent of signs and of the basis, by `det` of a matrix in
-  `GL₂(ℤ)` being `±1`), symmetric, zero exactly on the diagonal, and invariant under every
-  automorphism of `H`; `slopeDistance s t = 1` if and only if representatives of `s` and `t` form a
-  basis of `H`.
+- `Δ` is well defined (independent of signs and of the basis, by `det` of a matrix in `GL₂(ℤ)`
+  being `±1`), symmetric, zero exactly on the diagonal, and invariant under every automorphism of
+  `H`; `Δ(s, t) = 1` if and only if representatives of `s` and `t` form a basis of `H`.
 - For slopes `α ≠ β` on a torus `T`, simple closed curves of slopes `α` and `β` can be isotoped to
   meet transversely in exactly `Δ(α, β)` points, all of the same sign for any orientations, and no
   fewer: `Δ` is the minimal geometric intersection number (Farb–Margalit, *A Primer on Mapping
@@ -108,15 +117,15 @@ distance from the meridian `∞` to `p/q` is `|q|`. Prove:
 - The value of a slope at distance `Δ` from the meridian of a knot in `S³` has denominator `±Δ` in
   every framing with that meridian; it is integral exactly when `Δ = 1`.
 
-Fillings of `M` along slopes of `T` are Tau Ceti's `TauCeti.DehnFilling` and GeometricTopology
-§5.2's theory: every compact `M` with a torus boundary component `T` is the exterior of the core of
-any of its fillings, which is how `M(α)` is formed here, and GeometricTopology §5.2 supplies the
+Fillings of a compact `M` along slopes of a boundary torus `T` are GraphManifolds §1.4's
+`M(s) = M ∪_φ (D² × S¹)`, well defined up to homeomorphism and agreeing with Tau Ceti's
+`TauCeti.DehnFilling` for knot exteriors; for knot exteriors GeometricTopology §5.2 supplies the
 uniqueness of `M(α)` up to homeomorphism fixing `M` for every gluing of slope `α`, the smooth
 structure, and `H₁(S³_{p/q}(K)) ≅ ℤ/p`. Prove the two facts about fillings used throughout: the
 filling `M(α)` contains `M` as the exterior of `K_α`, with `α` the meridian of `K_α`; and for a knot
 in `S³`, a filling along a slope at distance `Δ` from the meridian has `H₁` of order `|p|` where
-`p/q` is the value of the slope, so for `Δ ≥ 2` the filling has finite first homology unless
-`p = 0`, and `p = 0` forces `Δ = 1`.
+`p/q` is the value of the slope in the preferred framing, so for `Δ ≥ 2` the filling has finite
+first homology unless `p = 0`, and `p = 0` forces `Δ = 1`.
 
 **Checks.**
 
@@ -126,11 +135,17 @@ in `S³`, a filling along a slope at distance `Δ` from the meridian has `H₁` 
   are `S³` and `L(5, 2)` (GeometricTopology §5.4's check): distance alone does not see the knot.
 - The slope `0` is at distance `1` from `∞`, and the slope `1/n` is at distance `|n|` from `∞` and
   `1` from `0`.
+- Let the unknot have a solid-torus neighbourhood whose longitude is `λ₀ + μ`, `λ₀` the preferred
+  longitude. The slope of value `0` in that framing is the class `μ + λ₀`, of preferred value `1`,
+  and its filling is `S³`, with `H₁ = 0`; the order `|p|` read off the value `0/1` in that framing
+  would give `H₁ ≅ ℤ`.
 
-*Needs:* GeometricTopology §5.2 (fillings, uniqueness along a slope, homology of fillings),
+*Needs:* GraphManifolds §1.4 (Dehn filling of a compact `3`-manifold along a slope),
+GeometricTopology §5.2 (fillings, uniqueness along a slope, homology of fillings),
 GeometricTopology §1.7.2 (curves on the torus); Tau Ceti `TauCeti.Slope`, `TauCeti.IsPrimitive`,
-`TauCeti.FramedBoundaryTorus`, `TauCeti.DehnFilling`, `TauCeti.IsSolidTorusNeighborhood`; Mathlib
-`Matrix.det`, `Matrix.GeneralLinearGroup`.
+`TauCeti.FramedBoundaryTorus`, `TauCeti.DehnFilling`, `TauCeti.IsSolidTorusNeighborhood`,
+`TauCeti.IsSolidTorusNeighborhood.preferredFramedBoundaryTorus`; Mathlib `Matrix.det`,
+`Matrix.GeneralLinearGroup`.
 
 ### 1.2 Punctured surfaces in standard position
 
@@ -275,10 +290,11 @@ element of `A`. Prove:
   *Combinatorial methods*, §3).
 - **Parry's theorem.** If `A ⊆ ℤⁿ` represents all types, there is `A₀ ⊆ A` such that
   `ℤⁿ / ⟨A₀⟩` has a nonzero torsion element (Parry, *All types implies torsion*, Theorem,
-  pp. 871–872; Gordon, *Combinatorial methods*, Theorem 3.1). Parry's form replaces `A` by
-  `A ∪ −A` and asks that every closed orthant of `ℝⁿ` meet `A`; prove the equivalence and then
-  his argument: assuming every quotient `ℤⁿ / ⟨A₀⟩` torsion-free, a maximal linearly independent
-  subset of `A` spans a direct summand, and the orthant condition is contradicted.
+  pp. 871–872; Gordon, *Combinatorial methods*, Theorem 3.1). Parry's form discards from `A` the
+  vectors with `Σ |aᵢ| ≤ 1` (zero and the `±eᵢ`), replaces what remains, `A'`, by `A' ∪ −A'`, and
+  asks that every closed orthant of `ℝⁿ` meet it; prove the equivalence and then his argument:
+  assuming every quotient `ℤⁿ / ⟨A₀⟩` torsion-free, a maximal linearly independent subset of `A`
+  spans a direct summand, and the orthant condition is contradicted.
 - **The basis lemma.** If `A ⊆ ℤⁿ` represents all types, then either `A` contains `n` elements
   linearly independent over `ℝ`, or some `A₁ ⊆ A` represents all types and has a coordinate that
   vanishes on all of `A₁` (Gordon–Luecke, *Reducible manifolds*, Lemma 4.4, p. 397). Hence a
@@ -369,8 +385,8 @@ the **label pair**, and its **order** is its number of edges. Prove (Culler–Go
   edges inside the cycle.
 - If some vertex `x` of the other graph is joined, for each vertex `y` of this graph, by an edge
   with label `y` at `x` to an antiparallel vertex, this graph has a great `x`-cycle (Lemma 2.6.3).
-- A parallel family of more than `n/2` edges, `n` the number of vertices of the other graph,
-  contains a Scharlemann cycle (Corollary 2.6.7).
+- A parallel family of more than `n/2` edges joining parallel vertices, `n` the number of vertices
+  of the other graph, contains a Scharlemann cycle (Corollary 2.6.7).
 - In a graph without trivial loops, a Scharlemann cycle has order at least two, and the two labels
   of its label pair are antiparallel vertices of the other graph, adjacent along `T`.
 - If the vertices of the other graph alternate in sign along `T` (the separating case of §1.2), an
@@ -383,6 +399,11 @@ the **label pair**, and its **order** is its number of edges. Prove (Culler–Go
   the heads, bounding an empty disc, is a Scharlemann cycle of order two.
 - A loop would be a Scharlemann cycle of order one; the absence of trivial loops is what forces
   order at least two, which is what makes the lens spaces of §4.1 nontrivial.
+- With `p = q = 2` and `Δ = 1`, the graph pair in which `G_P` is two antiparallel vertices joined
+  by a bigon and `G_Q` two positive vertices joined by a bigon satisfies the parity rule. The bigon
+  of `G_P` is a parallel family of `2 > q/2` edges, but a cycle through antiparallel vertices is no
+  `x`-cycle, so `G_P` has no Scharlemann cycle: the family must join parallel vertices. The bigon
+  of `G_Q`, joining parallel vertices, is a Scharlemann cycle.
 
 *Needs:* §1.3.
 
@@ -614,7 +635,7 @@ punctured discs `P₁`, `P₂` are incompressible and give graphs in discs as in
   `Δ(r, s) ≤ 1` or `S` and `∂M` cobound a cable space; Theorem 2.0.2. If `dim H₁(M; ℚ) > 1` and
   `M(r)`, `M(s)` have cyclic first homology and are not Haken, then `Δ(r, s) ≤ 1`.
 
-A **cable space** is the exterior of a `(a, b)`-cable of the core of a solid torus, `b ≥ 2`; a
+**Cable spaces** are GraphManifolds §3.2's `C(p, q)`, `q ≥ 2`; a
 closed `3`-manifold is **Haken** if it is irreducible and contains an incompressible surface
 (GeometricTopology §8.3). The incompressibility of a surface in `T² × I` used for Lemma 2.5.3 and for
 §6.1 is Waldhausen's: a connected incompressible surface in `F × I` disjoint from `F × {1}` is a
@@ -624,15 +645,15 @@ it here for `F` a torus.
 
 **Checks.**
 
-- In the `(a, b)`-cable space with `b ≥ 2`, the inner torus compresses in infinitely many fillings
+- In the cable space `C(p, q)` with `q ≥ 2`, the inner torus compresses in infinitely many fillings
   of the outer one (Culler–Gordon–Luecke–Shalen, remark after Theorem 2.4.4), so the cable space
   alternative of Theorem 2.0.1 cannot be dropped.
 - For the exterior of the unknot, a solid torus, `dim H₁(M; ℚ) = 1`, so Theorem 2.0.2 does not
   apply, consistent with its infinitely many cyclic fillings `L(p, q)`.
 
-*Needs:* §§1.2, 1.3, 3.1, 3.2, 4.1; GeometricTopology §8.1, GeometricTopology §8.3 (incompressible
-surfaces, Haken manifolds), GeometricTopology §1.7.2 (Dehn twists); Tau Ceti
-`TauCeti.IsIncompressible`.
+*Needs:* §§1.2, 1.3, 3.1, 3.2, 4.1; GraphManifolds §1.4 (fillings of `M`), GraphManifolds §3.2
+(cable spaces); GeometricTopology §8.1, GeometricTopology §8.3 (incompressible surfaces, Haken
+manifolds), GeometricTopology §1.7.2 (Dehn twists); Tau Ceti `TauCeti.IsIncompressible`.
 
 ## Layer 5: thin position
 
@@ -651,7 +672,8 @@ of 3-manifolds III*, §4; Gordon–Luecke, *Knots are determined by their comple
 Given a smooth tubular neighbourhood `N(K)` meeting each level sphere `S` near `K` in meridian
 discs, the **level surface** of `S` is `S ∖ int N(K) ⊂ M_K`, a planar surface with meridional
 boundary. A **middle slab** is a family of level surfaces between adjacent critical values `a < b`
-with `a` a local minimum and `b` a local maximum of `h|K`. Prove:
+with `a` a local minimum and `b` a local maximum of `h|K` (Gordon–Luecke, *Knots are determined by
+their complements*, §1, p. 375). Prove:
 
 - Every Morse presentation has a middle slab: the lowest critical point is a minimum and the highest
   a maximum.
@@ -770,13 +792,27 @@ smooth tubular neighbourhood `N` of `K` (GeometricTopology §1.5), a slope `s'` 
   the boundary torus, and the homeomorphism is the identity on the exterior.
 - **Comparison with a smooth tube.** Choose `N` inside the interior of the image of `Φ_r`. The
   region `W` between `∂N` and `∂Φ_r` is a compact `3`-manifold in
-  `Φ_r((D² ∖ 0) × S¹) ≅ T² × (0, 1]`; both boundary tori are locally flat, hence tame
-  (GeometricTopology §11.2), and `∂N` is incompressible in `T² × (0, 1]` since its meridian and
-  longitude generate `π₁`. By Waldhausen's theorem (§4.3) `W ≅ T² × [0, 1]`, with the meridian of
-  `N` going to the meridian of `Φ_r` (each bounds a disc meeting `K` once).
+  `Φ_r((D² ∖ 0) × S¹) ≅ T² × (0, 1]`; both boundary tori are locally flat and separating, so the
+  taming lemma below, applied to their union in the open set `Φ((int D² ∖ 0) × S¹)`, carries them
+  onto smooth tori by a homeomorphism, and `∂N` is incompressible in `T² × (0, 1]` since its
+  meridian and longitude generate `π₁`. By Waldhausen's theorem (§4.3) `W ≅ T² × [0, 1]`, with the
+  meridian of `N` going to the meridian of `Φ_r` (each bounds a disc meeting `K` once).
+
+Prove the **taming lemma** that the comparison uses: if `X` is a smooth `3`-manifold without
+boundary and `S ⊂ X` a compact surface, locally flat and two-sided (as is a surface each of whose
+components separates `X`, and every sphere), then a homeomorphism of `X` isotopic to the identity
+carries `S` onto a smooth surface. Route: `S` is bicollared (Brown's theorem, GeometricTopology
+§2.1); a smooth structure on `S` (GeometricTopology §11.2.1) times that of `(−1, 1)` is a smooth
+structure on the open bicollar, which extends to a smooth structure `X'` on `X` agreeing with it
+near `S` (the relative form of GeometricTopology §11.2); and the identity `X' → X` is isotopic to a
+diffeomorphism (GeometricTopology §11.2), which carries `S` onto a smooth surface.
 
 Conclude that every statement about fillings of exteriors of smooth tubular neighbourhoods
-transfers to every solid-torus neighbourhood, with the meridian preserved.
+transfers to every solid-torus neighbourhood, with the meridian preserved; and that a filling `Y`
+with `¬ TauCeti.IsSphereBoundsBall Y`, which contains a locally flat sphere bounding no ball, is
+homeomorphic to a filling of the exterior of `N` that contains a smooth sphere bounding no ball and
+transverse to the core of the filling solid torus (by the taming lemma, then general position).
+This is the essential sphere from which §§6.3 and 6.4 start.
 
 **Checks.**
 
@@ -789,8 +825,10 @@ transfers to every solid-torus neighbourhood, with the meridian preserved.
   `S³ ∖ Φ(int D² × S¹)` is not homeomorphic to the exterior of `N`.
 
 *Needs:* §4.3 (Waldhausen's theorem for `T² × I`); GeometricTopology §1.5 (tubular neighbourhoods),
-GeometricTopology §5.2 (uniqueness of fillings along a slope), GeometricTopology §11.2 (locally flat
-surfaces are tame); Tau Ceti `TauCeti.IsSolidTorusNeighborhood`, `TauCeti.SolidTorus`,
+GeometricTopology §2.1 (Brown's collaring theorem), GeometricTopology §5.2 (uniqueness of fillings
+along a slope), GeometricTopology §11.2 (existence relative to a closed subset and uniqueness of
+smooth structures on `3`-manifolds), GeometricTopology §11.2.1 (smooth structures on surfaces);
+Tau Ceti `TauCeti.IsSphereBoundsBall`, `TauCeti.IsSolidTorusNeighborhood`, `TauCeti.SolidTorus`,
 `TauCeti.SolidTorus.boundaryInclusion`, `TauCeti.knotExterior`, `TauCeti.DehnFilling`,
 `TauCeti.IsLocallyFlat`, `TauCeti.IsTubularNeighborhood`.
 
@@ -838,12 +876,16 @@ knots with group `ℤ`), GeometricTopology §5.1 (exteriors); Tau Ceti `TauCeti.
 Prove Gordon–Luecke's Theorem 3 and Corollary 3.1 (*Knots are determined by their complements*,
 pp. 371–372, proved on p. 373): if a filling `M_K(α)` of a nontrivial knot in `S³` is reducible, it
 has a lens space as a connected summand; hence every homology sphere obtained by surgery on a knot
-in `S³` is irreducible, and in particular prime. Route: an essential sphere `P̂` in `M_K(α)` with `p` minimal
-gives an essential planar surface `P` of slope `α` (§1.2); §5.3 gives a thin level surface `Q`
-with (A1)–(A3); for `Δ(α, μ_K) ≥ 2`, §3.2 and (Sa), (Sc) of §4.1 give a lens space summand of
-`M_K(α)`, a Scharlemann cycle in `G_P` being excluded in `S³`; for `Δ = 1`, §3.3 and §4.2 do the
-same, representatives of all types in `G_P` being excluded in `S³`. A lens space summand has
-`H₁ = ℤ/k`, `k ≥ 2`, so a homology sphere has none.
+in `S³` is irreducible, and in particular prime. In the generality of §6.2: for every solid-torus
+neighbourhood `Φ` of `K` and every filling `Y` of its exterior with
+`¬ TauCeti.IsSphereBoundsBall Y`, `Y` carries a smooth structure in which it is a connected sum
+(`TauCeti.IsConnectedSumOf`) of a lens space `TauCeti.LensSpace m ℓ`, `m ≥ 2`, and a closed smooth
+`3`-manifold. Route: by §6.1 take `Φ` a smooth tubular neighbourhood and an essential sphere `P̂`
+in `M_K(α)` with `p` minimal; it gives an essential planar surface `P` of slope `α` (§1.2); §5.3
+gives a thin level surface `Q` with (A1)–(A3); for `Δ(α, μ_K) ≥ 2`, §3.2 and (Sa), (Sc) of §4.1
+give a lens space summand of `M_K(α)`, a Scharlemann cycle in `G_P` being excluded in `S³`; for
+`Δ = 1`, §3.3 and §4.2 do the same, representatives of all types in `G_P` being excluded in `S³`.
+A lens space summand has `H₁ = ℤ/k`, `k ≥ 2`, so a homology sphere has none.
 
 **Checks.**
 
@@ -862,12 +904,15 @@ p. 97): if a filling of the exterior of a nontrivial knot `K ⊂ S³` along `α`
 (*Combinatorial methods*, sketch of proof of Theorem 6.5(2)); the case `p = 2`, where Gordon
 reduces a cable knot to its companion, is excluded here directly by the annulus lemma below.
 
-- Suppose `Δ ≥ 2`. Then `H₁(M_K(α))` is finite (§1.1), so the essential sphere `P̂`, chosen with
-  `p` minimal, separates and `p` is even (§1.2). Let `Q` be a thin level surface as in §5.3.
+- Suppose `Δ ≥ 2`. Then `H₁(M_K(α))` is finite (§1.1), so the essential sphere `P̂` of §6.1,
+  chosen with `p` minimal, separates and `p` is even (§1.2). Let `Q` be a thin level surface as in
+  §5.3.
 - **The annulus lemma.** Prove: if `K ⊂ S³` is nontrivial and `A ⊂ M_K` is an essential annulus
-  whose boundary slope `γ` is not `μ_K`, then `Δ(γ, μ_K) = 1`. Route: `∂A` cuts `∂M_K` into
-  annuli `A₁`, `A₂`, and `A` cuts `M_K` into `X₁`, `X₂` with `∂Xᵢ = A ∪ Aᵢ`; let `V` be the
-  filling solid torus, around whose core a curve of slope `γ` winds `Δ = Δ(γ, μ_K)` times. A
+  whose boundary slope `γ` is not `μ_K`, then `Δ(γ, μ_K) = 1`. The lemma is proved here, from
+  GeometricTopology §§4.11, 5.4, 8.1 and 8.4 (torus knots, Seifert fibred knot exteriors,
+  Alexander's theorem and Dehn's lemma, uniqueness of Seifert fibrations). Route: `∂A` cuts
+  `∂M_K` into annuli `A₁`, `A₂`, and `A` cuts `M_K` into `X₁`, `X₂` with `∂Xᵢ = A ∪ Aᵢ`; let `V`
+  be the filling solid torus, around whose core a curve of slope `γ` winds `Δ = Δ(γ, μ_K)` times. A
   torus in `S³` compresses on one side, since `π₁(T²)` cannot inject into both sides by van
   Kampen, and bounds a solid torus on that side (compress it by Dehn's lemma and apply
   Alexander's theorem, GeometricTopology §8.1). If `Xᵢ` is a solid torus, the core of `A` winds
@@ -968,9 +1013,15 @@ This roadmap owns:
   summands of reducible surgeries, the integrality of reducible surgeries, and the proof of
   Property P (Layer 6). These are the proofs of record: GeometricTopology §§5.3 and 8.1 cite §6.2
   for the proof of the Gordon–Luecke theorem they state, and §5.3 cites §6.5 for Property P.
+- the taming lemma of §6.1, that a locally flat two-sided compact surface in a smooth `3`-manifold
+  is carried onto a smooth surface by a homeomorphism isotopic to the identity. Its subject is
+  GeometricTopology's Layer 11; it is stated here and derived from GeometricTopology §§2.1, 11.2
+  and 11.2.1.
 
 The following belong elsewhere.
 
+- Dehn filling of a general compact `3`-manifold along a slope of a boundary torus, and cable
+  spaces, are GraphManifolds' (§§1.4 and 3.2), consumed as stated.
 - GeometricTopology §5.3 states `property_P` and `gordon_luecke_theorem` for neighbourhoods with
   locally flat boundary torus, and §8.1 states the filling theorem and deduces from it that knots
   are determined by their complements. Their statements and the deduction of the complement form
@@ -1025,6 +1076,9 @@ The following belong elsewhere.
   `TauCeti.SolidTorus.boundaryInclusion`, `TauCeti.IsSolidTorusNeighborhood`;
   `TauCeti/LowDimTopology/DehnSurgery/Framing.lean`:
   `TauCeti.IsSolidTorusNeighborhood.framedBoundaryTorus`;
+  `TauCeti/LowDimTopology/DehnSurgery/SeifertFraming.lean`:
+  `TauCeti.IsSolidTorusNeighborhood.preferredFramedBoundaryTorus`, the framing whose longitude is
+  null-homologous in the knot complement;
   `TauCeti/LowDimTopology/SolidTorusNeighborhood/Exterior.lean`: `TauCeti.knotExterior`.
 - `TauCeti/LowDimTopology/DehnSurgery/NontrivialKnot.lean`: `TauCeti.HasPropertyP`,
   `TauCeti.KronheimerMrowkaPropertyPTheorem`, `TauCeti.not_hasPropertyP_unknot`,
@@ -1040,7 +1094,9 @@ The following belong elsewhere.
   `TauCeti/AlgebraicTopology/FundamentalGroup/Incompressible.lean`: `TauCeti.IsIncompressible`;
   `TauCeti/Geometry/Manifold/ConnectedSum/Prime.lean`: `TauCeti.IsConnectedSumOf`;
   `TauCeti/Geometry/Manifold/TubularNeighborhood/Basic.lean`: `TauCeti.IsTubularNeighborhood`;
-  `TauCeti/AlgebraicTopology/UniversalCover/LensSpace/Basic.lean`: `TauCeti.LensSpace`.
+  `TauCeti/AlgebraicTopology/UniversalCover/LensSpace/Basic.lean`: `TauCeti.LensSpace`;
+  `TauCeti/Geometry/Manifold/Instances/LensSpace.lean`: its smooth structure,
+  `TauCeti.LensSpace.instChartedSpace` and `TauCeti.LensSpace.instIsManifold`.
 - `TauCeti/Geometry/Manifold/Morse/Generic/Relative.lean`:
   `ContMDiffMap.exists_isMorseOn_hasCompactSupport_sub_compl`.
 
@@ -1048,6 +1104,7 @@ The following belong elsewhere.
 
 - §1.5: smooth tubular neighbourhoods of knots, with locally flat boundary torus.
 - §1.7.2: simple closed curves and Dehn twists on the torus.
+- §2.1: Brown's collaring theorem, a two-sided locally flat closed hypersurface is bicollared.
 - §3.3: isotopy extension.
 - §4.11: torus knots `T(m, n)`.
 - §5.1: the exterior of a knot. §5.2: Dehn filling along a slope, its uniqueness up to
@@ -1056,7 +1113,15 @@ The following belong elsewhere.
 - §8.1: Alexander's theorem, Dehn's lemma, the loop theorem, the knot-group theorem. §8.2: prime
   decomposition. §8.3: incompressible surfaces and Haken manifolds. §8.4: Seifert fibred spaces,
   uniqueness of Seifert fibrations.
-- §11.2: locally flat surfaces in `3`-manifolds are tame; PL structures in dimension three.
+- §11.2: a topological `3`-manifold has a smooth structure, which may be prescribed near a closed
+  subset, unique up to diffeomorphism, and a homeomorphism between smooth `3`-manifolds is
+  isotopic to a diffeomorphism. §11.2.1: every surface has a smooth structure.
+
+### From TauCetiRoadmap.GraphManifolds
+
+- §1.4: Dehn filling `M(s)` of a compact `3`-manifold along a slope of a boundary torus, well
+  defined up to homeomorphism and agreeing with `TauCeti.DehnFilling` for knot exteriors.
+- §3.2: the cable spaces `C(p, q)`, `q ≥ 2`.
 
 ### From TauCetiRoadmap.Poincare3D
 
