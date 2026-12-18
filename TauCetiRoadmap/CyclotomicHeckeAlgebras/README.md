@@ -44,8 +44,8 @@ Khovanov–Lauda–Rouquier algebra of type `A`, finite or affine. Its headline 
   The heads of the `S(λ)`, `λ` restricted, are a complete set of graded simple modules.
 - *Graded decomposition numbers* (Brundan–Kleshchev). In characteristic `0`, granting Ariki's
   categorification theorem, `[S(μ) : D(λ)]_q = d_(λμ)(q)`, the coefficients of the standard
-  monomials in the dual canonical basis; in characteristic `p` the graded decomposition matrix is
-  `d(q)` times a graded adjustment matrix with entries in `ℕ[q, q⁻¹]`; and the indecomposable
+  monomials in the dual canonical basis; granting it, in characteristic `p` the graded decomposition
+  matrix is a graded adjustment matrix with entries in `ℕ[q, q⁻¹]` times `d(q)`; and the indecomposable
   projective `R_α`-modules of type `A` correspond to Lusztig's canonical basis (the Khovanov–Lauda
   conjecture in type `A`).
 
@@ -86,8 +86,8 @@ The layers, in build order:
 - **Hecke algebras.** `H_n(q)` is in the normalization of Brundan–Kleshchev §4.1 and Rouquier
   §3.1.4: `(T_r − q)(T_r + 1) = 0` and `T_r X_r T_r = q X_(r+1)`, equivalently (Brundan–Kleshchev
   §4.1) `X_(r+1) T_r = T_r X_r + (q − 1) X_(r+1)`, and the Bernstein relation
-  `T_r g − (s_r g) T_r = (q − 1) X_(r+1) (g − s_r g)/(X_(r+1) − X_r)` for Laurent polynomials `g`
-  (Rouquier §3.1.4). This is the normalization `T_iX_iT_i = tX_(i+1)` of
+  `T_r g − g^(s_r) T_r = (q − 1) X_(r+1) (g − g^(s_r))/(X_(r+1) − X_r)` for Laurent polynomials `g`,
+  where `g^(s_r)` is `g` with `X_r` and `X_(r+1)` exchanged (Rouquier §3.1.4). This is the normalization `T_iX_iT_i = tX_(i+1)` of
   AffineHeckePolynomialRepresentations §1.2 with `t = q`. Tau Ceti's
   `TauCeti.TypeAHeckeAlgebra k v n` has `(T − v)(T + v⁻¹) = 0`; for `q = v²` the element `v T` of
   it satisfies the quadratic relation here. The degenerate algebra is that of
@@ -121,11 +121,11 @@ The layers, in build order:
   graded dimensions are `gdim M = Σ_d (dim M_d) q^d`, so that `[M⟨m⟩] = q^m [M]`, as in
   KLRAlgebras. Hu–Mathas state their results for right modules; they are transported along the
   anti-involution `*` fixing every `e(𝐢)`, `y_r` and `ψ_r` (KLRAlgebras §1.2).
-- **Quantum group parameters.** The grading variable is `q`. KLRAlgebras takes the quantum group at
-  `v = q⁻¹`; Brundan–Kleshchev's `U_q(𝔤)` (GDN §3.1) is at the grading
-  variable itself. §3.1 makes the translation explicit. The variable `q` of the Hecke algebra and
-  the grading variable are unrelated; where both occur the grading variable is written `t` only in
-  Checks that need it, and otherwise the context fixes which is meant.
+- **Two variables called `q`.** In Layers 0–1, `q` is the parameter of the Hecke algebra, and graded
+  dimensions there are written in a variable `t`. In Layers 2–4 the Hecke parameter does not occur,
+  and `q` is the grading variable, following GDN. KLRAlgebras takes the quantum group at `v = q⁻¹`
+  (`q` the grading variable); Brundan–Kleshchev's `U_q(𝔤)` (GDN §3.1) is at the grading variable
+  itself. §3.1 makes the translation explicit.
 - **Sources.** "Brundan–Kleshchev" without qualification is *Blocks of cyclotomic Hecke algebras and
   Khovanov–Lauda algebras*; "GDN" is Brundan–Kleshchev, *Graded decomposition numbers for cyclotomic
   Hecke algebras*; "BKW" is Brundan–Kleshchev–Wang, *Graded Specht modules*; "HM" is Hu–Mathas,
@@ -181,12 +181,13 @@ AffineHeckePolynomialRepresentations §1.2.
 Define `DegenerateAffineHeckeAlgebra k n` by generators `s i`, `x r` and the relations of the
 Summary (`DegenerateAffineHeckeAlgebra.Rel`). Build the algebra maps from `k[x₁, …, xₙ]` and from
 `MonoidAlgebra k (Equiv.Perm (Fin n))` (the Coxeter presentation of Tau Ceti's
-`TauCeti.permCoxeterSystem`), the relation `s_r g − (s_r g) s_r = (g − s_r g)/(x_(r+1) − x_r)` for
-polynomials `g` (Rouquier §3.1.2), and **the PBW basis** (`DegenerateAffineHeckeAlgebra.exists_basis`):
+`TauCeti.permCoxeterSystem`), the relation `s_r g − g^(s_r) s_r = (g − g^(s_r))/(x_(r+1) − x_r)` for
+polynomials `g` (Rouquier §3.1.2; here `s_r g` on the left is a product and `g^(s_r)` is the
+permuted polynomial), and **the PBW basis** (`DegenerateAffineHeckeAlgebra.exists_basis`):
 the `x^a w` form a `k`-basis over every commutative ring. Spanning is by the displayed relation. For
 independence, let the generators act on the free `k`-module `k[x₁, …, xₙ] ⊗ k[S_n]` by
-`x_r · (g ⊗ w) = x_r g ⊗ w` and `s_r · (g ⊗ w) = s_r(g) ⊗ s_r w + ∂_r(g) ⊗ w`, where
-`∂_r g = (g − s_r g)/(x_(r+1) − x_r)`; check the defining relations, and observe that `x^a w` sends
+`x_r · (g ⊗ w) = x_r g ⊗ w` and `s_r · (g ⊗ w) = g^(s_r) ⊗ s_r w + ∂_r(g) ⊗ w`, where
+`∂_r g = (g − g^(s_r))/(x_(r+1) − x_r)`; check the defining relations, and observe that `x^a w` sends
 `1 ⊗ 1` to `x^a ⊗ w`. Symmetric polynomials are central. (The centre is exactly the symmetric
 polynomials over every commutative ring: Lusztig, as quoted in the introduction of Brundan, *Centers
 of degenerate cyclotomic Hecke algebras*; it is used only through §0.3.)
@@ -233,8 +234,8 @@ TypeAHeckeAlgebras §1.1 (the basis); Mathlib `Polynomial.Monic`, `Polynomial.ae
 `TwoSidedIdeal.span`, `MonoidAlgebra`.
 
 **Checks.** `ℓ = 1`, `f = X − 1`, `n = 2`: `H^f_2` has basis `1, T₁`, and `X₂ = q⁻¹T₁²` acts by `q` on
-`T₁ + 1` and by `q⁻¹` on `T₁ − q`. `ℓ = 2`, `n = 1`: `H^f_1 = k[X₁]/(f)` has rank `2`. The bound on
-`a_r` is sharp: for `n = 2`, `ℓ = 1`, `X₂ ∉ k` although `X₁ ∈ k`.
+`T₁ + 1` and by `q⁻¹` on `T₁ − q`. `ℓ = 2`, `n = 1`: `H^f_1 = k[X₁]/(f)` has rank `2`; `ℓ = 2`, `n = 2`:
+rank `2² · 2! = 8`, with basis `X₁^(a₁) X₂^(a₂) T_w`, `a_r ∈ {0, 1}`.
 
 ### 0.4 Cellular bases, Specht modules and the eigenvalue lemma
 
@@ -375,11 +376,11 @@ let `J` be finite (in `Fˣ`, with `q ≠ 1`, in the non-degenerate case), `Λ : 
 equivalence between nilpotent `H_n(Γ)`-modules and `H_n`-modules supported on `Γⁿ`
 (Theorems 3.16 and 3.19); the cyclotomic relation on the KLR side is `y₁^(Λ_(i₁)) e(𝐢) = 0`. By the
 eigenvalue lemma of §0.4, the hypothesis holds whenever `J` contains `q^m j` (resp. `j + m`) for
-every `j` with `Λ_j ≠ 0` and every `|m| < n`. Derive §1.3 for `I = ℤ/eℤ` as the case `J = q^I`
-(resp. `J = I`), finite after restricting to the residues that occur, by composing with the sign
-automorphism `y_r ↦ −y_r` of the identification of the two normalizations of `y_r` (Brundan–Kleshchev
-use `1 − q^(−i_r) X_r`, Rouquier `q^(−i_r) X_r − 1`), together with the change of `ψ_r` that makes
-the relations of §1.1 hold; record both isomorphisms.
+every `j` with `Λ_j ≠ 0` and every `|m| < n`. For `J` a finite set of residues `q^I` (resp. `I`)
+containing those that occur, this section and §1.3 give two isomorphisms, normalizing `y_r` as
+`q^(−i_r) X_r − 1` (Rouquier) and as `1 − q^(−i_r) X_r` (Brundan–Kleshchev); record both. Layers 2–4
+use Brundan–Kleshchev's, as GDN, BKW and HM do. For `J` meeting several `q`-orbits (resp. `ℤ`-orbits)
+only this section applies, and its proof is Rouquier's.
 
 *Needs:* §§1.1–1.3; Tau Ceti `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra`,
 `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.mkAlgHom`, `TauCeti.KLR.QuiverHeckeAlgebra.e`,
@@ -396,8 +397,6 @@ have dimension `2`.
 - **Grading.** Transport the grading of `R^Λ_α` (KLRAlgebras §1.2 with the homogeneous parameters of
   §1.1) to `H^Λ_α` and to `H^f_n` under the hypothesis of §1.4 (Brundan–Kleshchev Corollary 1): the
   unique grading with `e(𝐢)` in degree `0`, `y_r` in degree `2`, `ψ_r e(𝐢)` in degree `−a_(i_r, i_(r+1))`.
-  It depends on the choice of the isomorphism only through the generators; record that the `X_r`
-  are not homogeneous unless `n ≤ 1`.
 - **Generic degeneration** (Brundan–Kleshchev Corollary 2). In characteristic `0`, `H^Λ_n` at `q` not a
   root of unity is isomorphic to the degenerate `H^Λ_n` (both are `⊕_α R^Λ_α` for `e = 0`).
 - **Descent and integral forms** (Brundan–Kleshchev §6). The subalgebra generated by the
@@ -412,17 +411,17 @@ have dimension `2`.
 *Needs:* §§1.3–1.4; KLRAlgebras §1.2, §6.2.
 
 **Checks.** `e = 2`, `Λ = Λ₀`, `α = α₀ + α₁`: `H^Λ_α` is the finite Hecke algebra of `S₂` at `q = −1`,
-`k[T]/(T + 1)²`, and in the grading `ψ₁e(0,1)` has degree `2`, so `gdim = 1 + q²`.
+`k[T]/(T + 1)²`, and in the grading `ψ₁e(0,1)` has degree `2`, so its graded dimension is `1 + t²`.
 
 ### 1.6 Blocks
 
-Over an algebraically closed field: for `I = ℤ/eℤ`, each `e_α` is zero or a primitive central
-idempotent of `H^Λ_n`, so the nonzero `H^Λ_α` are the blocks (Brundan–Kleshchev §1, citing LM and
+Over every field: for `I = ℤ/eℤ`, each `e_α` is zero or a primitive central idempotent of `H^Λ_n`, so the nonzero `H^Λ_α` are the blocks (Brundan–Kleshchev §1, citing LM and
 Brundan Theorem 1). Prove it through the cellular structure: by the content corollary of §0.4,
 `S(λ)` lies in `H^Λ_α` with `α = Σ_(nodes) α_res`; two Specht modules lie in the same block iff their
-residue contents agree (LM Theorem 2.11 for the non-degenerate case, any `q`, and its Theorem A for
+residue contents agree (LM Theorem 2.11 for the non-degenerate case, over a field, and its Theorem A for
 the comparison with `H_n(q)`; Brundan §4, Lemma 4.2 and the decomposition after it, for the
-degenerate case). `H^Λ_α ≠ 0` iff `Λ − α` is a weight of `V(Λ)` (by §3.5 or directly by
+degenerate case); over a field that is not algebraically closed, pass to the algebraic closure,
+the `e_α` being defined over the prime field. `H^Λ_α ≠ 0` iff `Λ − α` is a weight of `V(Λ)` (by §3.5 or directly by
 KLRAlgebras §6.2, which makes `K₀(R^Λ_α)` the weight space). At level one, the blocks of the Hecke
 algebra of `S_n` are indexed by `e`-cores, recovering SymmetricGroupBlocks §2.2 (Nakayama) for
 `q = 1`, `e = p` through the residue count of SymmetricGroupBlocks Layer 0.
@@ -459,7 +458,7 @@ such that `deg C_(𝔰𝔱) = deg 𝔰 + deg 𝔱`, and a homogeneous anti-invol
 analogues of TemperleyLieb §5.1 (HM §2): the cell modules are graded, the bilinear forms are
 homogeneous of degree `0`, the quotients `D^λ = S^λ/rad S^λ` with nonzero form are a complete set of
 graded simple modules up to shift, and they are absolutely irreducible and graded self-dual
-(HM Theorem 2.10); the graded decomposition matrix `([S^λ : D^μ⟨m⟩])` is unitriangular with respect
+(HM Theorem 2.10 and Proposition 2.18); the graded decomposition matrix `([S^λ : D^μ⟨m⟩])` is unitriangular with respect
 to the cell order, and the graded Cartan matrix is `C(q) = D(q)ᵀ D(q)` with `D(q)` the graded
 decomposition matrix (HM Theorem 2.17). Graded modules are objects of Tau Ceti's
 `TauCeti.GradedModuleCat`, with graded dimensions as in KLRAlgebras.
@@ -499,12 +498,13 @@ blocks `R^Λ_α` are graded cellular (HM Corollary 5.12).
   of degree `deg 𝔱`, making it a graded `R^Λ_α`-module, the **graded Specht module** `S(λ)`, with
   `e(𝐢)v^𝔱 = δ_(𝐢, 𝐢^𝔱) v^𝔱` (`𝐢^𝔱` the residue sequence). Its graded dimension is
   `Σ_𝔱 q^(deg 𝔱)`.
-- **Graded branching** (BKW Theorem 4.11). The restriction of `S(μ)` to `R^Λ_(α−αᵢ)` along
-  `e(α − αᵢ, i)` has a filtration with subquotients `S(μ_(A_m))⟨d_(A_m)(μ)⟩` over the removable
-  `i`-nodes `A_1, …, A_s` of `μ`, ordered from bottom to top.
-- At level one and `e = p`, `q = 1`, forgetting the grading, `S(λ)` is the cell module of
-  `TauCeti.TypeAHeckeAlgebra.murphyCellularBasis` at `q = 1`, which SymmetricGroupBlocks (Scope)
-  identifies with the dual Specht module `S_λ`.
+- **Graded branching** (BKW Theorem 4.11). The restriction of `S(μ)` to `H^Λ_(n−1)` along the
+  degree-preserving embedding `H^Λ_(n−1) → H^Λ_n` has a filtration `0 = V₀ ⊂ ⋯ ⊂ V_b = S(μ)` with
+  `V_m/V_(m−1) ≅ S(μ_(A_m))⟨d_(A_m)(μ)⟩`, where `A_1, …, A_b` are the removable nodes of `μ` from bottom
+  to top. Cutting down by `e(α − αᵢ, i)` keeps the removable nodes of residue `i`.
+- For the symmetric group (degenerate case, level one, `e = p`), forgetting the grading, `S(λ)` is
+  the cell module of Murphy's basis, which SymmetricGroupBlocks (Scope) identifies with the dual
+  Specht module `S_λ`; BKW (introduction) likewise describe `S(λ)` as the dual of James's `S^λ`.
 
 *Needs:* §0.4, §1.3; SymmetricGroupBlocks Conventions and Scope.
 
@@ -518,9 +518,9 @@ one-dimensional, and they differ by the shift `⟨1⟩`.
 ### 2.4 Graded simple modules and graded decomposition numbers
 
 Over a field `F`, by §2.1 and §2.2, the graded simple `R^Λ_α`-modules are the `D^μ⟨m⟩` for `μ`
-restricted, self-dual (HM Theorem 2.10), and the **graded decomposition numbers**
+restricted, self-dual (HM Theorem 2.10, Proposition 2.18), and the **graded decomposition numbers**
 `[S(λ) : D^μ]_q = Σ_m [S(λ) : D^μ⟨m⟩] q^m ∈ ℕ[q, q⁻¹]` satisfy `[S(μ) : D^μ]_q = 1` and
-`[S(λ) : D^μ]_q = 0` unless `μ ⊵ λ`. The graded Cartan matrix of `R^Λ_α` is `D(q)ᵀ D(q)` (HM
+`[S(λ) : D^μ]_q = 0` unless `λ ⊵ μ` (HM Lemma 2.13). The graded Cartan matrix of `R^Λ_α` is `D(q)ᵀ D(q)` (HM
 Theorem 2.17). Identify `D^μ` with `Ḋ(μ)` of §3.6 (both are the heads of `S(μ)`; HM's cell module
 for `μ` is `S(μ)` by HM Corollary 5.10).
 
@@ -556,8 +556,9 @@ unshifted restriction, and `Kᵢ` acting by `q^((Λ − α, αᵢ))`. Build the 
 the defining relations of both (the `K E K⁻¹` relation and `[Eᵢ, Fⱼ]`), and prove that on classes
 GDN's functors are `ι′` of KLRAlgebras' functors. Consequently the `U_v`-module `V(Λ)` of KLRAlgebras
 §6.1, pulled back along `ι′`, is the integrable highest-weight `U_q(GDN)`-module of highest weight
-`Λ` (by uniqueness, KacMoodyPartII §1.2), and the integral forms agree up to powers of `q` on weight
-spaces. Every statement of GDN about `V(Λ)` used below is read through `ι′`.
+`Λ` (by uniqueness, KacMoodyPartII §1.2), and the standard `𝒜`-forms `U⁻_𝒜 v_Λ` of the two coincide,
+since `ι′` multiplies each divided power `Fᵢ^(m)` by a power of `q` times a power of `Kᵢ`, which acts
+on weight spaces by powers of `q`. Every statement of GDN about `V(Λ)` used below is read through `ι′`.
 
 *Needs:* KLRAlgebras §§6.1–6.2; KacMoodyPartII §1.2; QuantumEnvelopingAlgebras §1.1 (the presentation).
 
@@ -574,7 +575,8 @@ restrict to a finite `J ⊂ I` as KLRAlgebras §6.1 does), equal to the tensor p
 `F(Λ_(k₁)) ⊗ ⋯ ⊗ F(Λ_(k_ℓ))` of level-one Fock spaces for GDN's comultiplication (GDN §3.6), and
 integrable. Define `π : F(Λ) → V(Λ)`, `M_∅ ↦ v_Λ` (the weight-`Λ` space is one-dimensional and
 complete reducibility, KacMoodyPartII §1.3, gives `π`), the **standard monomials** `S_λ = π(M_λ)`,
-and the `𝒜`-forms `F(Λ)_𝒜` and `V(Λ)*_𝒜`, the `𝒜`-span of the `S_λ` (GDN §3.8).
+the `𝒜`-span `F(Λ)_𝒜` of the `M_λ`, and the costandard lattice `V(Λ)*_𝒜`, dual to `V(Λ)_𝒜` under the
+contravariant form of GDN §3.3; it is the `𝒜`-span of the `S_λ` (GDN §3.8, and Theorem 3.9 (1)).
 
 *Needs:* §3.1; KacMoodyPartII §§1.2–1.3; KLRAlgebras §6.1.
 
@@ -590,10 +592,11 @@ addable and removable `i`-nodes from row-above to row-below, cancel adjacent pai
 **restricted multipartitions** `RPar(Λ)` as the connected component of `∅`. Prove that it is
 strictly isomorphic to `B(Λ)` of KacMoodyPartII §3.2, by Joseph's uniqueness of closed families
 (KacMoodyPartII §4.1): the multipartition crystal of `Λ + Λ′` (multicharges concatenated) is the
-tensor product of those of `Λ` and `Λ′` under the signature rule, which is Kashiwara's tensor rule
-(KacMoodyPartII Conventions) with the order of the factors reversed (Kashiwara's rule cancels `+−`
-pairs); so the family `RPar(Λ)` (with weights shifted along the null root for affine type) is
-closed, and seminormal by construction. Count: `|RPar_α(Λ)| = dim V(Λ)_(Λ−α)`. For level one this
+tensor product, under Kashiwara's tensor rule (KacMoodyPartII Conventions), of those of `Λ` and
+`Λ′` in one of the two orders, which the proof determines from the row-above order of GDN §3.4
+across components and from the fact that Kashiwara's rule cancels `+−` pairs where GDN's cancels
+`−+` pairs. Either order makes the family `RPar(Λ)` (with weights shifted along the null root in
+affine type) closed, and it is seminormal by construction. Count: `|RPar_α(Λ)| = dim V(Λ)_(Λ−α)`. For level one this
 is the crystal of `e`-restricted partitions (Misra–Miwa), whose elements of size `n` are the
 `e`-restricted partitions of SymmetricGroupBlocks Conventions when `e = p`.
 
@@ -608,10 +611,11 @@ is the crystal of `e`-restricted partitions (Misra–Miwa), whose elements of si
 
 - The **dual canonical basis** of `V(Λ)`: `D_λ` for `λ ∈ RPar`, the unique bar-invariant vector in
   `V(Λ)*_𝒜 ∩ V(Λ)₀ ∩ \overline{V(Λ)₀}` with `D_λ ≡ S_λ` modulo `q V(Λ)₀`, where `V(Λ)₀` is the
-  `𝒜₀`-span of the standard monomials (GDN §3.8); equivalently the basis dual to the global
-  basis of KacMoodyPartII §5.3 under the contravariant form of KacMoodyPartII §1.4, transported by
-  `ι′` and the crystal isomorphism of §3.3. Prove both descriptions agree and that the `D_λ` are an
-  `𝒜`-basis of `V(Λ)*_𝒜`.
+  `𝒜₀`-span of the standard monomials (GDN §3.8): Kashiwara's upper global basis, dual under the
+  contravariant form to the lower global basis, Lusztig's canonical basis (GDN §3.3). Identify that
+  lower global basis, transported through `ι′`, with the global basis of KacMoodyPartII §5.3 and the
+  form with that of KacMoodyPartII §1.4, matching labels by the crystal isomorphism of §3.3. The
+  `D_λ` are an `𝒜`-basis of `V(Λ)*_𝒜`, by the triangularity below (GDN §3.3, last paragraph).
 - A **compatible bar involution** on `F(Λ)` with `\overline{M_λ} = M_λ + Σ_(μ≺λ) 𝒜 M_μ` for a partial
   order refined by the lexicographic order (GDN Hypothesis 3.7). For `e = 0`, the tensor product
   bar involution built from Lusztig's quasi-R-matrix (GDN §3.7, citing Lusztig's book §27.3 and
@@ -672,11 +676,19 @@ modules to the dual canonical basis, is GDN Corollary 5.2.
 
 ### 4.2 Graded decomposition numbers in characteristic zero
 
-Assume Ariki's theorem (§4.1) and characteristic `0`. Then the graded simple `D(λ)` of GDN Theorem 4.11
-coincide with `Ḋ(λ)` (GDN Theorem 5.13), `δ` maps the classes of the graded projective indecomposables
-`Y(λ)` to the canonical basis and `[D(λ)]` to `D_λ` (GDN Theorem 5.14), and
+Assume Ariki's theorem (§4.1) and characteristic `0`. Then the dual of `δ` maps `[Ḋ(λ)]` to `D_λ`, and
+`δ` maps the class of the projective cover of `Ḋ(λ)` to the canonical basis vector dual to `D_λ`
+(GDN Theorem 5.14), and
 
-    [S(μ) : D(λ)]_q = d_(λμ)(q),    d_(λμ)(q) = 0 unless λ ⊴ μ    (GDN Corollary 5.15).
+    [S(μ) : Ḋ(λ)]_q = d_(λμ)(q),    d_(λμ)(q) = 0 unless λ ⊴ μ    (GDN Corollary 5.15).
+
+GDN state these for the simple modules `D(λ)` of their Theorem 4.11, built from Grojnowski's
+classification, and identify them with `Ḋ(λ)` in their Theorem 5.13. Here they are proved for
+`Ḋ(λ)` directly: at `q = 1`, Ariki's theorem in its dual form (GDN Corollary 5.2) sends the simple
+classes onto the dual canonical basis; the unitriangularity of `[S(λ)]` in the `[Ḋ(μ)]` (§3.6) and of
+`S_λ` in the `D_μ` (§3.4), both for the lexicographic order, match the labels by induction, as in
+GDN's proof of Theorem 5.13; then GDN's proof of Theorem 5.14 applies verbatim, using that `Ḋ(λ)`
+is self-dual (§3.6) and that `d_(λμ)(q) ∈ qℤ[q]` for `λ ≠ μ` (§3.4).
 
 In particular `d_(λμ)(q) ∈ ℕ[q]`, and the ungraded decomposition numbers are `d_(λμ)(1)`, the LLT
 conjecture in Ariki's form (GDN Theorem 5.9).
@@ -689,15 +701,14 @@ In `F(Λ₀)`, `F₁F₀M_∅ = M_((2)) + q⁻¹M_((1,1))` (§3.2) maps to `(q +
 
 ### 4.3 Graded adjustment matrices
 
-In any characteristic: the matrix `(a_(λμ)(q))` defined by `[J(μ)] = Σ_λ a_(λμ)(q)[Ḋ(λ)]` for the
-reduction modulo `p` of the characteristic-`0` simples (GDN Corollary 5.11, built from §1.5's
-`ℤ`-forms) satisfies `a_(λμ) = 0` unless `λ ⊴ μ`, `a_(μμ) = 1`, the `a_(λμ)` are bar-invariant with
+In characteristic `p`: let `J(μ)` be the reduction modulo `p` of the characteristic-`0` simple
+`Ḋ(μ)` through the `ℤ`-forms of §1.5 (GDN Theorem 5.17 and the paragraph before it). The matrix
+`(a_(λμ)(q))` with `[J(μ)] = Σ_λ a_(λμ)(q)[Ḋ(λ)]` (GDN Corollary 5.11) satisfies `a_(λμ) = 0` unless `λ ⊴ μ`, `a_(μμ) = 1`, the `a_(λμ)` are bar-invariant with
 nonnegative integer coefficients, and
 
     [S(μ) : Ḋ(λ)]_q = Σ_(ν∈RPar) a_(λν)(q) d_(νμ)(q)    (GDN Theorem 5.17),
 
-under Ariki's theorem (needed for the `d_(νμ)`). This is the graded form of James's conjecture
-framework; the adjustment matrix is the identity for `p` large relative to `α`, which is not asserted.
+under Ariki's theorem (through §4.2 in characteristic `0`).
 
 *Needs:* §1.5 (Theorem 6.5, decomposition maps), §§4.1–4.2.
 
