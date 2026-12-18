@@ -412,8 +412,9 @@ Source: [GN] Lemmas 6.1–6.2, Theorem 6.3 and equations (16)–(17). The source
 For a fusion category C over an algebraically closed characteristic-zero field k and a finite-dimensional irreducible representation ρ of `TauCeti.SplitK0 C`, prove that one root of unity ξ∈k suffices for every character value Tr(ρ([X])) to lie in ℤ[ξ] (`cyclotomic_character_values`). Use BasedRingsAndFusionGradings §§4.1–4.2 for semisimplicity after scalar extension, irreducible characters and formal codegrees.
 
 First prove the cyclotomic S-matrix input over k: for every modular category
-there is a root of unity ξ∈k such that every S_XY lies in ℚ(ξ) inside k
-([EGNO] Theorem 8.14.7). Derive this from §3.3's exhaustive description of
+there is a root of unity ξ∈k such that every S_XY lies in ℚ(ξ) inside k.
+[EGNO] Theorem 8.14.7 states this over ℂ; carrying out the same proof over k
+is a target here. Derive this from §3.3's exhaustive description of
 fusion-algebra characters over k and the abelian-extension argument using
 `TauCeti.ClassFieldTheory.kroneckerWeber`; finite-order twists alone do not
 supply cyclotomic dimensions or S-entries. For the centre of the spherical
@@ -433,7 +434,7 @@ level-dependent statement for entries of its modular lifts and consumes
 
 Source: [EGNO] Theorems 8.14.7 and 9.3.11.
 
-*Needs:* §§1.1–1.2, 2.1–2.3, 3.1–3.3, 4.1–4.2;
+*Needs:* §§1.2, 2.3 (first paragraph), 3.3;
 BasedRingsAndFusionGradings §§4.1–4.2; PivotalSpherical §§6.8, 11.1–11.5;
 `TauCeti.ClassFieldTheory.kroneckerWeber`.
 

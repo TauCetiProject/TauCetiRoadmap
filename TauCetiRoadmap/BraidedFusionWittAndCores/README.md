@@ -134,8 +134,9 @@ nontrivial Tannakian subcategory, and in the Γ-anisotropic case the latter
 may be chosen of prime dimension (Natale Theorem 3.1 and Corollary 3.2).
 For the multiplicity-free generalized Tambara–Yamagami step, prove that a
 nondegenerate braided category with those fusion rules is braided equivalent
-to I ⊠ D for an Ising category I and a pointed category D (the earlier paper
-cited as [21] in Natale 2017, Theorem 5.5). Establish closure of the selected
+to I ⊠ D for an Ising category I and a pointed category D (Natale,
+*Faithful simple objects, orders and gradings of fusion
+categories*, Theorem 5.5). Establish closure of the selected
 subcategories and de-equivariantizations under weak group-theoreticalness
 through the actual witnesses of FusionArithmeticAndLifting, rather than
 replacing that property by weak integrality. Use finite simple families to
@@ -150,10 +151,11 @@ Construct the transported centre/equivariantization equivalence,
 including its tensorators, braiding and forgetful comparison.
 
 For this centre specialization, transport the canonical positive
-spherical structure over ℂ. Prove τ⁺(Z(A)) = dim(A), hence that its
-multiplicative central charge is 1, and prove that multiplicative central
-charge is unchanged on passing to the neutral component in the core
-construction (DGNO §6.2). Pointed factors have
+spherical structure over ℂ. Prove τ⁺(Z(A)) = dim(A) (DGNO Example 6.9),
+hence that its multiplicative central charge is 1, and prove that
+multiplicative central charge is unchanged on passing to the neutral
+component in the core construction (DGNO Theorem 6.16 and Corollary 6.18
+in §6.3). Pointed factors have
 eighth-root central charge and an Ising factor has primitive
 sixteenth-root charge, so the Ising alternative is impossible. This
 argument does not declare Z(A) integral when A is merely weakly
@@ -161,8 +163,8 @@ group-theoretical. For a general algebraically closed characteristic-zero
 field use the finite field-of-definition and descent comparison.
 
 Source: Natale, arXiv:1704.03523v1, Theorem 1.1, Theorem 3.1,
-Corollary 3.2 and Theorems 4.1–4.2, including its citation [21],
-Theorem 5.5; DGNO §6.2 and Appendix B; Green–Nikshych,
+Corollary 3.2 and Theorems 4.1–4.2; Natale, arXiv:1110.1686v1,
+Theorem 5.5; DGNO Example 6.9, Theorem 6.16, Corollary 6.18 and Appendix B; Green–Nikshych,
 arXiv:1911.02633v1, Proposition 3.10. The arXiv locators are to the
 stated versions.
 
@@ -206,9 +208,10 @@ FusionArithmeticAndLifting §§0.1–0.3 supply actual extension/Morita witnesse
 
 - Etingof, Gelaki, Nikshych and Ostrik, Tensor Categories, AMS, 2015, §8.27.1 and §8.27.3, with §§8.8 and 8.23 as construction inputs.
 - Davydov, Müger, Nikshych and Ostrik, [The Witt group of non-degenerate braided fusion categories](https://arxiv.org/html/1009.2117), Journal für die reine und angewandte Mathematik 677 (2013), especially §§3–5 and Theorem 5.13.
-- Drinfeld, Gelaki, Nikshych and Ostrik, [On braided fusion categories I](https://arxiv.org/html/0906.0620), Selecta Mathematica 16 (2010), §5 for cores and their symmetry images, §6.2 for central charge under modularization, and Appendix B for Ising braidings and central charge.
+- Drinfeld, Gelaki, Nikshych and Ostrik, [On braided fusion categories I](https://arxiv.org/html/0906.0620), Selecta Mathematica 16 (2010), §5 for cores and their symmetry images, Example 6.9 for the centre identity, Theorem 6.16 and Corollary 6.18 in §6.3 for central-charge invariance under the core construction, and Appendix B for Ising braidings and central charge.
 
 - Davydov, Nikshych and Ostrik, [On the structure of the Witt group of braided fusion categories](https://arxiv.org/html/1109.5558), Selecta Mathematica 19 (2013), §3.2.
 
 - Natale, [The core of a weakly group-theoretical braided fusion category](https://arxiv.org/abs/1704.03523), arXiv v1, Theorem 1.1 and Theorems 4.1–4.2.
+- Natale, [Faithful simple objects, orders and gradings of fusion categories](https://arxiv.org/abs/1110.1686), Algebraic & Geometric Topology 13 (2013), Theorem 5.5.
 - Green and Nikshych, [On the braid group representations coming from weakly group-theoretical fusion categories](https://arxiv.org/abs/1911.02633), arXiv v1, Proposition 3.10.
