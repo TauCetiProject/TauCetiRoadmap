@@ -6,28 +6,49 @@ import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Mobius.Pro
 import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
 import TauCeti.Geometry.Manifold.Instances.OnePoint.ContinuousSMul
 import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
-import TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.Suggested
+import TauCeti.Topology.JordanCurve.Basic
 
 /-!
 # Geometrically finite Kleinian groups: target signatures
 
-**This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`,
-and these declarations are suggested forms, not a checklist. They pin the action of `PSL(2, ℂ)`
-on the Riemann sphere `Ĉ = OnePoint ℂ`, the limit set (CoarseGeometryOfGroupsDictionary's
-`limitSet`, for the restricted action on `Ĉ`), elementary groups, conical and bounded parabolic
-limit points, geometric finiteness in the Beardon–Maskit form, convex cocompactness,
-quasi-Fuchsian groups and the critical exponent, and state the headline theorems with `sorry`.
+**This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
+headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
+few definitions they need, each with a real body: the trace classification and Jørgensen's
+inequality, limit sets and elementary groups, conical and bounded parabolic limit points,
+geometric finiteness in the Beardon–Maskit form, convex cocompactness, finite presentation,
+geometric finiteness equals quasiconvexity in cocompact groups, Ahlfors' measure theorem, Klein's
+and Maskit's first combination theorem, the characterizations of Schottky groups, quasi-Fuchsian
+groups, the critical exponent, and the theorems of Sullivan, Bishop–Jones, Bowen and Beardon.
 
-Every definition has a real body. The action of `PSL(2, ℂ)` on `Ĉ` is Tau Ceti's
-`OnePoint.instMulActionPSL`, with its continuity `OnePoint.instContinuousSMulPSL`, and parabolic
-elements are Tau Ceti's `Matrix.ProjectiveSpecialLinearGroup.IsParabolic`.
+The action of `PSL(2, ℂ)` on `Ĉ = OnePoint ℂ` is Tau Ceti's `OnePoint.instMulActionPSL`, with its
+continuity `OnePoint.instContinuousSMulPSL`; parabolic elements are Tau Ceti's
+`Matrix.ProjectiveSpecialLinearGroup.IsParabolic`; hyperbolic space `ℍ³` is Tau Ceti's
+`TauCeti.UpperHalfSpace ℂ` with its Möbius action and metric. The limit set, the space of distinct
+triples and quasiconvexity are restated here, for the action of a subgroup of `PSL(2, ℂ)` on `Ĉ`,
+from the definitions of CoarseGeometryOfGroupsDictionary §§4.2 and 5.1, which owns them.
 
-Hyperbolic space `ℍ³` is Tau Ceti's `TauCeti.UpperHalfSpace ℂ` with its Möbius action, metric and
-volume. Not represented here, because their carriers are not in Tau Ceti or Mathlib: convex
-hulls and the convex core (§§3.1–3.2), the Kleinian manifold (§6.1), quasiconformal maps of the
-sphere (TeichmullerGeometry §7.4), Teichmüller spaces (Bers' theorem, §10.2), the Gromov boundary
-of a hyperbolic group (§5.2 states the boundary-free form) and Patterson–Sullivan measures
-(§11.2).
+Headline theorems of the README that are not stated here, and what each lacks at the pins:
+
+- the equivalent forms (2)–(5) of geometric finiteness (§4.3), the thick part of the convex core
+  (§3.2) and Marden's theorem (§6.2): convex hulls in `ℍ³` of subsets of `Ĉ`, the convex core, and
+  the Kleinian manifold `(ℍ³ ∪ Ω(Γ))/Γ` as a `3`-manifold with boundary;
+- the boundary forms of §§5.1–5.2 (`∂Γ ≃ₜ Λ(Γ)`, and `∂Γ ≃ₜ Ĉ` for cocompact `Γ`): the Gromov
+  boundary of a hyperbolic group (the orbit-map form of §5.1 is stated);
+- relative hyperbolicity of geometrically finite groups with Bowditch boundary `Λ(Γ)` (§5.3):
+  relatively hyperbolic pairs and Bowditch boundaries;
+- Bers' area inequality and Ahlfors' finiteness theorem (§§7.2–7.3): the Riemann-orbifold
+  structure of `Ω(Γ)/Γ`, finite type and hyperbolic area;
+- the second combination theorem (§8.1): the conjugation `f H₁ f⁻¹ = H₂` as an isomorphism of
+  subgroups of `Γ₁`, the datum of Mathlib's `HNNExtension`, which the statement would have to build;
+- quasiconformal deformations, holomorphic motions, the quasiconformal form of quasi-Fuchsian
+  groups and the quantitative local-to-global criterion (§§9.1–9.2, 10.1, 10.4): quasiconformal
+  maps of the sphere (TeichmullerGeometry §7.4);
+- Marden–Sullivan stability and the qualitative local-to-global criterion (§§9.3, 10.4): a
+  topology on `Hom(Γ, PSL(2, ℂ))`, which Mathlib does not put on monoid homomorphisms;
+- Bers' simultaneous uniformization (§10.2): Teichmüller spaces of closed surfaces;
+- Patterson–Sullivan measures, the shadow lemma, ergodicity, the global measure formula and the
+  Hausdorff measure statements of §§11.2–11.6: conformal densities, and the chordal metric on
+  `Ĉ` for Hausdorff measures (the Hausdorff dimensions stated below do not depend on it).
 -/
 
 namespace TauCetiRoadmap.GeometricallyFiniteKleinianGroups
@@ -45,11 +66,20 @@ scoped notation "ℍ³" => TauCeti.UpperHalfSpace ℂ
 
 /-! ## Layer 1: Möbius geometry -/
 
-/-- 1.3 The square of the trace is well defined on `PSL(2, ℂ)`. -/
+/-- 1.3 The square of the trace is well defined on `PSL(2, ℂ)`: the two lifts of an element differ
+by a central scalar `r` with `r² = 1`. -/
 def traceSq (g : PSL(2, ℂ)) : ℂ :=
   Quotient.liftOn' g (fun A : SL(2, ℂ) => (A : Matrix (Fin 2) (Fin 2) ℂ).trace ^ 2) (by
     rintro A B h
-    sorry)
+    obtain ⟨r, hr, hrA⟩ :=
+      Matrix.SpecialLinearGroup.mem_center_iff.mp (QuotientGroup.leftRel_apply.mp h)
+    have hB : (B : Matrix (Fin 2) (Fin 2) ℂ) =
+        (A : Matrix (Fin 2) (Fin 2) ℂ) * scalar (Fin 2) r := by
+      rw [show B = A * (A⁻¹ * B) by group, Matrix.SpecialLinearGroup.coe_mul, ← hrA]
+    simp only [Fintype.card_fin] at hr
+    simp only [hB, Matrix.trace_fin_two, scalar_apply, Matrix.mul_diagonal]
+    linear_combination
+      -((A : Matrix (Fin 2) (Fin 2) ℂ) 0 0 + (A : Matrix (Fin 2) (Fin 2) ℂ) 1 1) ^ 2 * hr)
 
 /-- 1.3 Tau Ceti's `Matrix.ProjectiveSpecialLinearGroup.IsParabolic` (the class of a non-scalar
 matrix with zero discriminant) is the condition `g ≠ 1 ∧ tr² g = 4`. -/
@@ -57,22 +87,17 @@ theorem isParabolic_iff_traceSq (g : PSL(2, ℂ)) :
     ProjectiveSpecialLinearGroup.IsParabolic g ↔ g ≠ 1 ∧ traceSq g = 4 := by
   sorry
 
-/-- 1.3 A nontrivial element is *elliptic* if `tr²` is real and lies in `[0, 4)`. -/
-def IsEllipticElt (g : PSL(2, ℂ)) : Prop :=
-  g ≠ 1 ∧ ∃ r : ℝ, 0 ≤ r ∧ r < 4 ∧ traceSq g = r
-
 /-- 1.3 An element is *loxodromic* if `tr²` is not in `[0, 4]`. -/
 def IsLoxodromicElt (g : PSL(2, ℂ)) : Prop :=
   ∀ r : ℝ, 0 ≤ r → r ≤ 4 → traceSq g ≠ r
 
-/-- 1.3 Classification: a nontrivial element of `PSL(2, ℂ)` is exactly one of elliptic,
-parabolic and loxodromic, and parabolic elements have exactly one fixed point on `Ĉ`, elliptic
-and loxodromic elements exactly two. -/
+/-- 1.3 A parabolic element has exactly one fixed point on `Ĉ`. -/
 theorem ncard_fixedBy_of_isParabolic {g : PSL(2, ℂ)}
     (hg : ProjectiveSpecialLinearGroup.IsParabolic g) :
     (MulAction.fixedBy Ĉ g).ncard = 1 := by
   sorry
 
+/-- 1.3 A loxodromic element has exactly two fixed points on `Ĉ`. -/
 theorem ncard_fixedBy_of_isLoxodromicElt {g : PSL(2, ℂ)} (hg : IsLoxodromicElt g) :
     (MulAction.fixedBy Ĉ g).ncard = 2 := by
   sorry
@@ -104,9 +129,10 @@ theorem jorgensen_inequality (A B : SL(2, ℂ))
 
 variable (Γ : Subgroup PSL(2, ℂ))
 
-/-- 2.1 The limit set `Λ(Γ) ⊆ Ĉ`: CoarseGeometryOfGroupsDictionary's `limitSet`, the
-accumulation points in `Ĉ` of orbits in `Ĉ`, for the restricted action of `Γ`. -/
-def limitSet : Set Ĉ := CoarseGeometryOfGroupsDictionary.limitSet Γ Ĉ
+/-- 2.1 The limit set `Λ(Γ) ⊆ Ĉ`: the points of `Ĉ` that are accumulation points of some orbit
+of `Γ` in `Ĉ`. This is CoarseGeometryOfGroupsDictionary §5.1's limit set, for the restricted
+action of `Γ` on `Ĉ`. -/
+def limitSet : Set Ĉ := {x | ∃ y : Ĉ, AccPt x (𝓟 (MulAction.orbit Γ y))}
 
 /-- 2.1 The domain of discontinuity `Ω(Γ) = Ĉ ∖ Λ(Γ)`. -/
 def domainOfDiscontinuity : Set Ĉ := (limitSet Γ)ᶜ
@@ -133,9 +159,18 @@ theorem properlyDiscontinuousSMul_domainOfDiscontinuity [DiscreteTopology Γ] :
       {γ : Γ | ((γ • ·) '' K ∩ K).Nonempty}.Finite := by
   sorry
 
-/-- 2.2 A discrete group acts on `Ĉ` as a convergence group. -/
-theorem isConvergenceAction [DiscreteTopology Γ] :
-    CoarseGeometryOfGroupsDictionary.IsConvergenceAction Γ Ĉ := by
+/-- 2.2 The space of distinct triples of `Ĉ`, the injective maps `Fin 3 → Ĉ`, a set preserved by
+`Γ`, with the subspace topology of `Ĉ × Ĉ × Ĉ` (CoarseGeometryOfGroupsDictionary §5.1's space of
+distinct triples, for the action of `Γ` on `Ĉ`). -/
+def distinctTriples : SubMulAction Γ (Fin 3 → Ĉ) where
+  carrier := {t | Function.Injective t}
+  smul_mem' g _ ht := (MulAction.injective g).comp ht
+
+/-- 2.2 A discrete group acts on `Ĉ` as a convergence group: its action on the space of distinct
+triples is properly discontinuous (CoarseGeometryOfGroupsDictionary §5.1's convergence
+actions). -/
+theorem properlyDiscontinuousSMul_distinctTriples [DiscreteTopology Γ] :
+    ProperlyDiscontinuousSMul Γ (distinctTriples Γ) := by
   sorry
 
 /-- 2.3 A subgroup is *elementary* if its limit set has at most two points. -/
@@ -191,9 +226,13 @@ theorem IsCofiniteKleinian.isGeometricallyFinite (h : Γ.IsCofiniteKleinian) :
     IsGeometricallyFinite Γ ∧ limitSet Γ = univ := by
   sorry
 
-/-- 4.4 Geometrically finite groups are finitely generated. -/
-theorem IsGeometricallyFinite.fg (h : IsGeometricallyFinite Γ) : Group.FG Γ := by
+/-- 4.4 Geometrically finite groups are finitely presented (through a convex fundamental
+polyhedron with finitely many faces and Poincaré's theorem, §3.4). -/
+theorem IsGeometricallyFinite.isFinitelyPresented (h : IsGeometricallyFinite Γ) :
+    Group.IsFinitelyPresented Γ := by
   sorry
+
+/-! ## Layer 5: coarse geometry -/
 
 /-- 5.1 Convex cocompact means: the orbit map of `Γ` with a finite word metric is a
 quasi-isometric embedding into `ℍ³`. -/
@@ -205,6 +244,14 @@ theorem isConvexCocompact_iff_orbit_qi [DiscreteTopology Γ] {ι : Type*} [Finit
           ((h : PSL(2, ℂ)) • UpperHalfSpace.basePoint) := by
   sorry
 
+/-- 5.2 A subgroup `H` of a group `G` is *`K`-quasiconvex* for a generating family `P` of `G` if,
+for every geodesic word whose product lies in `H`, every prefix product lies within word distance
+`K` of `H`. This restates CoarseGeometryOfGroupsDictionary §4.2's quasiconvexity, which owns it. -/
+def IsQuasiconvex {G ι : Type*} [Group G] (P : Group.Generators G ι) (H : Subgroup G) (K : ℝ) :
+    Prop :=
+  ∀ l : List (ι × Bool), P.IsGeodesic l → P.wordProd l ∈ H →
+    ∀ k : ℕ, ∃ h ∈ H, (P.wordLength ((P.wordProd (l.take k))⁻¹ * h) : ℝ) ≤ K
+
 /-- 5.2 **Geometrically finite equals quasiconvex.** In a discrete cocompact group `Γ`
 (`IsCofiniteKleinian` with no parabolic elements, equivalently compact quotient), a finitely
 generated subgroup `H` is geometrically finite iff it is quasiconvex for some (every) finite
@@ -213,8 +260,7 @@ theorem isGeometricallyFinite_iff_isQuasiconvex (hΓ : Γ.IsCofiniteKleinian)
     (hpar : ∀ g ∈ Γ, ¬ ProjectiveSpecialLinearGroup.IsParabolic g) {ι : Type*} [Finite ι]
     (P : Group.Generators Γ ι)
     (H : Subgroup Γ) (hH : H.FG) :
-    IsGeometricallyFinite (H.map Γ.subtype) ↔
-      ∃ K, CoarseGeometryOfGroupsDictionary.IsQuasiconvex P H K := by
+    IsGeometricallyFinite (H.map Γ.subtype) ↔ ∃ K, IsQuasiconvex P H K := by
   sorry
 
 /-! ## Layer 7: measure of limit sets -/
@@ -224,6 +270,59 @@ Lebesgue measure zero (measured on `ℂ`). -/
 theorem IsGeometricallyFinite.limitSet_eq_univ_or_volume_eq_zero
     (h : IsGeometricallyFinite Γ) :
     limitSet Γ = univ ∨ volume ((↑) ⁻¹' limitSet Γ : Set ℂ) = 0 := by
+  sorry
+
+/-! ## Layer 8: combination theorems and Schottky groups -/
+
+/-- 8.1 A set `B ⊆ Ĉ` is *precisely invariant under `H` in `G`*: every element of `H` preserves
+`B`, and every element of `G` outside `H` moves `B` off itself. -/
+def IsPreciselyInvariant (G H : Subgroup PSL(2, ℂ)) (B : Set Ĉ) : Prop :=
+  (∀ h ∈ H, h • B = B) ∧ ∀ g ∈ G, g ∉ H → Disjoint (g • B) B
+
+/-- 8.1 **The first combination theorem** (Klein; Maskit). Let `Γ 0, Γ 1` be Kleinian groups
+with common subgroup `H = Γ 0 ⊓ Γ 1`, and let a Jordan curve `C ⊆ Ĉ` bound the two discs
+`B 0, B 1` (two distinct components of `Ĉ ∖ C`), with `B 1` precisely invariant under `H` in
+`Γ 0` and `B 0` precisely invariant under `H` in `Γ 1`, and with `C` meeting
+`Ω(Γ 0) ∩ Ω(Γ 1)`. Then `Γ 0 ⊔ Γ 1` is discrete, the natural map from the amalgamated product
+`Γ 0 *_H Γ 1` onto it is an isomorphism, and it is geometrically finite when `Γ 0` and `Γ 1`
+are. -/
+theorem first_combination (Γ : Fin 2 → Subgroup PSL(2, ℂ)) [∀ i, DiscreteTopology (Γ i)]
+    (C : Set Ĉ) (hC : TauCeti.IsJordanCurve C) (B : Fin 2 → Set Ĉ)
+    (hB : ∀ i, ∃ z ∈ Cᶜ, B i = connectedComponentIn Cᶜ z) (hB01 : B 0 ≠ B 1)
+    (hpi₀ : IsPreciselyInvariant (Γ 0) (⨅ i, Γ i) (B 1))
+    (hpi₁ : IsPreciselyInvariant (Γ 1) (⨅ i, Γ i) (B 0))
+    (hΩ : (C ∩ domainOfDiscontinuity (Γ 0) ∩ domainOfDiscontinuity (Γ 1)).Nonempty) :
+    DiscreteTopology ↥(⨆ i, Γ i) ∧
+      Function.Bijective
+        (Monoid.PushoutI.lift (φ := fun i => Subgroup.inclusion (iInf_le Γ i))
+          (fun i => Subgroup.inclusion (le_iSup Γ i))
+          (Subgroup.inclusion ((iInf_le Γ 0).trans (le_iSup Γ 0))) (fun _ => rfl)) ∧
+      ((∀ i, IsGeometricallyFinite (Γ i)) → IsGeometricallyFinite (⨆ i, Γ i)) := by
+  sorry
+
+/-- 8.2 `Γ` is a *Schottky group of rank `n`*: it is generated by `g₁, …, g_n` for which there are
+`2n` pairwise disjoint Jordan curves `C₁, C₁', …, C_n, C_n'` bounding a common domain `D` (a
+connected open set whose frontier is their union) with `g_i(C_i) = C_i'` and `g_i(D) ∩ D = ∅`. -/
+def IsSchottky (n : ℕ) : Prop :=
+  ∃ (g : Fin n → PSL(2, ℂ)) (C : Fin n ⊕ Fin n → Set Ĉ) (D : Set Ĉ),
+    Γ = Subgroup.closure (range g) ∧ (∀ j, TauCeti.IsJordanCurve (C j)) ∧
+      Pairwise (Function.onFun Disjoint C) ∧ IsOpen D ∧ IsConnected D ∧ frontier D = ⋃ j, C j ∧
+      ∀ i, g i • C (.inl i) = C (.inr i) ∧ Disjoint (g i • D) D
+
+/-- 8.2 **Schottky groups are the free convex cocompact groups**: a Kleinian group is a Schottky
+group iff it is free of finite rank and convex cocompact. -/
+theorem exists_isSchottky_iff [DiscreteTopology Γ] :
+    (∃ n, IsSchottky Γ n) ↔
+      (∃ n, Nonempty (Γ ≃* FreeGroup (Fin n))) ∧ IsConvexCocompact Γ := by
+  sorry
+
+/-- 8.2 **Maskit's characterization.** A Kleinian group that is free of finite rank, purely
+loxodromic and has a nonempty domain of discontinuity is a Schottky group. -/
+theorem exists_isSchottky_of_free [DiscreteTopology Γ]
+    (hfree : ∃ n, Nonempty (Γ ≃* FreeGroup (Fin n)))
+    (hlox : ∀ g ∈ Γ, g ≠ 1 → IsLoxodromicElt g)
+    (hΩ : (domainOfDiscontinuity Γ).Nonempty) :
+    ∃ n, IsSchottky Γ n := by
   sorry
 
 /-! ## Layer 10: quasi-Fuchsian groups -/
@@ -243,7 +342,7 @@ theorem IsQuasiFuchsian.isQuasiconvex (hΓ : Γ.IsCofiniteKleinian)
     (hpar : ∀ g ∈ Γ, ¬ ProjectiveSpecialLinearGroup.IsParabolic g) {ι : Type*} [Finite ι]
     (P : Group.Generators Γ ι)
     (H : Subgroup Γ) (hH : IsQuasiFuchsian (H.map Γ.subtype)) :
-    ∃ K, CoarseGeometryOfGroupsDictionary.IsQuasiconvex P H K := by
+    ∃ K, IsQuasiconvex P H K := by
   sorry
 
 /-! ## Layer 11: Patterson–Sullivan theory -/
@@ -267,6 +366,12 @@ theorem IsConvexCocompact.criticalExponent_eq_dimH (h : IsConvexCocompact Γ)
     criticalExponent Γ = dimH ((↑) ⁻¹' limitSet Γ : Set ℂ) := by
   sorry
 
+/-- 11.4 **Bishop–Jones.** For every non-elementary discrete group, the critical exponent is the
+Hausdorff dimension of the set of conical limit points, measured on `ℂ` after removing `∞`. -/
+theorem criticalExponent_eq_dimH_conical [DiscreteTopology Γ] (hne : ¬ IsElementary Γ) :
+    criticalExponent Γ = dimH ((↑) ⁻¹' {ξ : Ĉ | IsConicalLimitPoint Γ ξ} : Set ℂ) := by
+  sorry
+
 /-- 11.5 **Bowen.** The limit set of a quasi-Fuchsian group without parabolic elements whose
 limit set is not a round circle has Hausdorff dimension strictly greater than `1`. -/
 theorem IsQuasiFuchsian.one_lt_dimH (h : IsQuasiFuchsian Γ)
@@ -274,6 +379,15 @@ theorem IsQuasiFuchsian.one_lt_dimH (h : IsQuasiFuchsian Γ)
     (hcirc : ¬ ∃ g : PSL(2, ℂ),
       g • limitSet Γ = ((↑) : ℂ → Ĉ) '' range ((↑) : ℝ → ℂ) ∪ {OnePoint.infty}) :
     1 < dimH ((↑) ⁻¹' limitSet Γ : Set ℂ) := by
+  sorry
+
+/-- 11.6 **Beardon's inequality.** In a non-elementary geometrically finite group, the stabilizer
+`Γ_ξ` of a parabolic fixed point `ξ` has critical exponent strictly smaller than that of `Γ`.
+Since `δ(Γ_ξ) = k/2` for `ξ` of rank `k` (§11.1), this is `δ(Γ) > k/2`. -/
+theorem IsGeometricallyFinite.criticalExponent_stabilizer_lt (h : IsGeometricallyFinite Γ)
+    (hne : ¬ IsElementary Γ) {ξ : Ĉ}
+    (hξ : ∃ g ∈ Γ, ProjectiveSpecialLinearGroup.IsParabolic g ∧ g • ξ = ξ) :
+    criticalExponent (Γ ⊓ MulAction.stabilizer PSL(2, ℂ) ξ) < criticalExponent Γ := by
   sorry
 
 end
