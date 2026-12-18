@@ -7,7 +7,7 @@ the generality of Raghunathan's *Discrete Subgroups of Lie Groups*: locally comp
 groups where the arguments are topological and measure-theoretic, real Lie groups where they use the
 Lie algebra. Its main objects are closed subgroups of finite covolume, the orbit maps
 `H/(H ∩ Γ) → G/Γ`, the Chabauty topology on the closed subgroups of `G`, Zassenhaus neighbourhoods,
-and the quotient of a connected Lie group by its largest closed normal subgroup with a semisimple,
+and the quotient of a connected Lie group by its smallest closed normal subgroup with a semisimple,
 centre-free quotient without compact factors.
 
 The headline theorems are these.
@@ -21,7 +21,7 @@ The headline theorems are these.
   identity. In particular `Γ` is uniform exactly when the identity is not a limit of nontrivial
   conjugates of elements of `Γ`.
 - **Chabauty's theorem.** The closed subgroups of `G` form a compact metrizable space. On the
-  closed set of discrete subgroups meeting a fixed neighbourhood of the identity trivially, the
+  closed set of discrete subgroups meeting a fixed open neighbourhood of the identity trivially, the
   covolume is lower semicontinuous, so the lattices of covolume at most `c` in that set form a
   compact set.
 - **Zassenhaus and Kazhdan–Margulis.** A Lie group has a neighbourhood `U` of the identity such
@@ -41,7 +41,7 @@ The headline theorems are these.
 - **Auslander's theorem and the semisimple quotient.** Let `G` be a connected Lie group with
   radical `R` and `H` a closed subgroup whose identity component is solvable. Then the identity
   component of the closure of the image of `H` in `G/R` is solvable. Consequently, for a lattice
-  `Γ` in `G` and the quotient `q : G → Ḡ` by the largest closed normal subgroup `M` with `Ḡ`
+  `Γ` in `G` and the quotient `q : G → Ḡ` by the smallest closed normal subgroup `M` with `Ḡ`
   semisimple, centre-free and without compact factors, `q(Γ)` is a lattice in `Ḡ`, `M ∩ Γ` is a
   uniform lattice in `M`, and `G/Γ → Ḡ/q(Γ)` is a proper map whose fibres are compact `M`-orbits.
 
@@ -49,9 +49,12 @@ The roadmap builds on Tau Ceti's lattices in unimodular groups, on
 ProbabilisticAndMetricNumberTheory, which supplies the topology of `G/Γ`, unimodularity and the
 unique invariant probability of a lattice quotient, and on RepresentationTheory/LieGroups and
 RealSemisimpleLieGroups for the exponential map, the adjoint representation, closed and immersed
-subgroups and Cartan decompositions. BallQuotientsAndComplexHyperbolicLattices supplies the
-finite-index calculus of covolumes and Selberg's lemma. GeometryOfNumbersAndQuadraticArithmetic
-consumes the closed-orbit theorem and the semisimple quotient for unipotent flows on `G/Γ`.
+subgroups and Cartan decompositions. RandomClosedSetsAndBooleanModels supplies the Fell topology
+on closed sets, from which the Chabauty topology on closed subgroups is built, and
+BallQuotientsAndComplexHyperbolicLattices supplies the statement that a discrete subgroup
+containing a lattice is a lattice. GeometryOfNumbersAndQuadraticArithmetic consumes the
+calculus of lattices, the closed-orbit theorem and the semisimple quotient for unipotent flows on
+`G/Γ`.
 
 Layer 1 treats finite covolume, closed orbits and the compactness criterion in locally compact
 groups. Layer 2 builds the Chabauty topology and Chabauty's theorem. Layer 3 proves the Zassenhaus
@@ -81,28 +84,33 @@ groups. Layer 5 treats solvable groups, Auslander's theorem and the semisimple q
 - **Commensurability.** Mathlib's `Subgroup.Commensurable`.
 - **Linear algebra.** Representations are continuous homomorphisms `ρ : G →* GL(V)` on a
   finite-dimensional real vector space `V`. An endomorphism is *unipotent* when `a − 1` is
-  nilpotent, and *positively diagonalizable* when it is diagonalizable over `ℝ` with positive
-  eigenvalues. The *Zariski closure* of a subset `S` of `End V` is the common zero set of the
-  polynomial functions on `End V` vanishing on `S`; `S` is *Zariski dense* in `T ⊇ S` when `T`
-  lies in the Zariski closure of `S`.
+  nilpotent, and *positively diagonalizable* (`IsPositivelyDiagonalizable`) when it is
+  diagonalizable over `ℝ` with positive eigenvalues. The *Zariski closure* of a subset `S` of
+  `End V` is the common zero set of the polynomial functions on `End V` vanishing on `S`; `S` is
+  *Zariski dense* in `T ⊇ S` when `T` lies in the Zariski closure of `S`.
 - **Lie algebras.** `rad 𝔤` is Mathlib's `LieAlgebra.radical ℝ 𝔤`. A semisimple real Lie algebra
   is the direct sum of its *compact part*, the sum of the simple ideals on which the Killing form
   is negative definite, and its *noncompact part*, the sum of the other simple ideals
   (RealSemisimpleLieGroups §0.3). A connected semisimple Lie group *has no compact factors* when
-  the compact part of its Lie algebra is zero.
+  the compact part of its Lie algebra is zero, equivalently when no nonzero ideal carries a
+  negative definite Killing form (`HasNoCompactFactors`). `Suggested.lean` reads semisimplicity
+  and the Killing form on Mathlib's `GroupLieAlgebra`, which RepresentationTheory/LieGroups §0.1
+  identifies with `𝔤`, and the nilradical on the left-invariant derivations, on which Tau Ceti's
+  integral subgroups are built.
 
 ## Layer 1: finite covolume, closed orbits and the compactness criterion
 
 ### 1.1 Closed subgroups of finite covolume
 
-Define `Subgroup.HasFiniteCovolume H`, for a subgroup `H` of `G`: `H` is closed and `G ⧸ H`
+Define `HasFiniteCovolume H`, for a subgroup `H` of `G`: `H` is closed and `G ⧸ H`
 carries a nonzero finite invariant measure. Prove its basic API.
 
 - **Uniqueness and support.** Two finite invariant measures on `G ⧸ H` are proportional, and a
   nonzero one has full support: its support is a closed, nonempty, `G`-invariant subset of a
   transitive `G`-space.
 - **Discrete subgroups.** A discrete subgroup `Γ` has finite covolume exactly when it is a lattice:
-  `Γ.HasFiniteCovolume ↔ Γ.IsLattice μ` for every Haar measure `μ`. This identifies Tau Ceti's
+  `HasFiniteCovolume Γ ↔ Γ.IsLattice μ` for every Haar measure `μ`
+  (`hasFiniteCovolume_iff_isLattice`). This identifies Tau Ceti's
   lattices with the lattices of ProbabilisticAndMetricNumberTheory §4.9a, defined by an invariant
   probability; unimodularity of `G` is its `lattice_unimodular`, and the invariant probability
   is the normalized quotient measure by its `lattice_invariant_probability_unique`.
@@ -120,11 +128,16 @@ carries a nonzero finite invariant measure. Prove its basic API.
   modular characters of `G`, `L` and `H` agree on `H` and `L ⧸ H` has an invariant measure;
   Weil's formula in stages, `∫_{G ⧸ H} = ∫_{G ⧸ L} ∫_{L ⧸ H}`, shows that its total mass is
   finite, and conversely that the product of two finite masses is the mass of `G ⧸ H`.
-- **Overgroups and finite index.** A subgroup of finite index in a lattice is a lattice, a discrete
-  subgroup containing a lattice contains it with finite index and is a lattice, and commensurable
-  discrete subgroups are lattices together; uniformity is likewise invariant. These are
-  BallQuotientsAndComplexHyperbolicLattices §5.1, stated there for every unimodular second
-  countable locally compact group, and are consumed.
+- **Finite index and commensurability.** Let `G` be unimodular. A subgroup `Γ'` of finite index
+  `n` in a lattice `Γ` is a lattice of covolume `n · covol_μ(Γ)`: if `Γ` is the disjoint union of
+  the cosets `r_iΓ'`, the right translates `Dr_i` of a fundamental domain `D` of `Γ` form one of
+  `Γ'` (Morris, Corollary 4.1.14(2) and Remark 4.1.15, for unimodular Lie groups). A discrete
+  subgroup containing a lattice is a lattice and contains it with finite index
+  (BallQuotientsAndComplexHyperbolicLattices §5.1, stated there for every unimodular second
+  countable locally compact group). So commensurable discrete subgroups are lattices together.
+  For `Γ'` of finite index in `Γ`, the map `G ⧸ Γ' → G ⧸ Γ` is a continuous surjection with finite
+  fibres, a finite covering, so `Γ'` is uniform exactly when `Γ` is, and commensurable lattices are
+  uniform together.
 - **Products.** If `Γ_i` is a lattice in `G_i` for `i = 1, 2`, then `Γ₁ × Γ₂` is a lattice in
   `G₁ × G₂`, uniform exactly when both are.
 - **Compact kernels.** If `φ : G → G'` is a continuous surjective homomorphism with compact
@@ -160,10 +173,13 @@ second countable Hausdorff space `X`, and let `F_x` be the stabilizer of `x`.
   transitively, so the orbit map is open onto it; the converse is closedness of proper maps.
 - Prove `isClosed_orbit_inf`: for a discrete subgroup `Γ` of `G`, closed subgroups `F` and `H` and
   a point `z` with `Fz` and `Hz` closed in `G ⧸ Γ`, every orbit of `F ⊓ H` in `Fz ∩ Hz` is open and
-  closed in `Fz ∩ Hz` (Shah 1994, Lemma 2.2): a neighbourhood `Ω` of the identity with `ΩΩ⁻¹`
-  meeting the stabilizer of `z` trivially and with `Fz ∩ Ωz = (F ∩ Ω)z`, `Hz ∩ Ωz = (H ∩ Ω)z`
-  gives `Fz ∩ Hz ∩ Ωz = (F ∩ H ∩ Ω)z`, so the orbits of `F ⊓ H` are open in `Fz ∩ Hz`, and each
-  is closed as the complement of the union of the others. In particular `(F ⊓ H)z` is closed.
+  closed in `Fz ∩ Hz` (Shah 1994, Lemma 2.2). Let `w ∈ Fz ∩ Hz`, so that `Fw = Fz` and `Hw = Hz`.
+  By the first item the orbit maps of `F` and of `H` at `w` are homeomorphisms onto these closed
+  orbits, and the stabilizer of `w` in `G`, a conjugate of `Γ`, is discrete. A point of
+  `Fz ∩ Hz` close to `w` is therefore `fw = hw` with `f ∈ F` and `h ∈ H` close to the identity;
+  then `h⁻¹f` stabilizes `w` and is close to the identity, hence trivial, and the point lies in
+  `(F ⊓ H)w`. So every orbit of `F ⊓ H` is open in `Fz ∩ Hz`, and, the orbits partitioning
+  `Fz ∩ Hz`, every orbit is also closed there. In particular `(F ⊓ H)z` is closed.
 - Prove `exists_smallest_closed_orbit_subgroup`: when `G` is a Lie group, for every subgroup `L`
   and point `x` of `G ⧸ Γ` there is a smallest closed subgroup `F ≥ L` with `Fx` closed. The
   closed subgroups `F ≥ L` with `Fx` closed are stable under finite intersection by the previous
@@ -185,7 +201,8 @@ Corollary 4.4.3).
 
 Prove the closed-orbit theorem `isClosed_mul_of_isLattice_inf`: for a discrete subgroup `Γ` of
 `G` and a closed subgroup `H` such that `H ⊓ Γ` is a lattice in `H`, the set `HΓ` is closed, and
-`H ⧸ (H ⊓ Γ) → G ⧸ Γ` is a proper injective map (Raghunathan, Chapter I; Morris, Exercise 4.4#9,
+`H ⧸ (H ⊓ Γ) → G ⧸ Γ` is a proper injective map, properness in the form
+`exists_isCompact_of_isLattice_inf` (Raghunathan, Chapter I; Morris, Exercise 4.4#9,
 for lattices `Γ`). If `h_nγ_n → g` and the cosets `h_n(H ⊓ Γ)` leave every compact subset of
 `H ⧸ (H ⊓ Γ)`, the compactness criterion gives `θ_n ∈ H ⊓ Γ`, `θ_n ≠ 1`, with `h_nθ_nh_n⁻¹ → 1`;
 then `γ_n⁻¹θ_nγ_n = (h_nγ_n)⁻¹(h_nθ_nh_n⁻¹)(h_nγ_n) → 1` in the discrete group `Γ`, a
@@ -194,7 +211,8 @@ not assumed to be a lattice.
 
 Prove `isLattice_inf_normal_iff`: for a lattice `Γ` in `G` and a closed normal subgroup `N` with
 quotient map `π`, the following are equivalent: `N ⊓ Γ` is a lattice in `N`; `NΓ` is closed;
-`π(Γ)` is discrete. When they hold, `π(Γ)` is a lattice in `G ⧸ N`, the map
+`π(Γ)` is discrete. When they hold, `π(Γ)` is a lattice in `G ⧸ N`
+(`isLattice_map_of_isClosed_mul`), the map
 `G ⧸ Γ → (G ⧸ N) ⧸ π(Γ)` is continuous, open and surjective with fibres the `N`-orbits, each
 homeomorphic to a conjugate quotient `N ⧸ (N ⊓ gΓg⁻¹)`, and this map is proper exactly when
 `N ⊓ Γ` is a uniform lattice in `N`. The first implication is the closed-orbit theorem; a closed
@@ -202,13 +220,17 @@ countable subgroup `NΓ ⧸ N` of `G ⧸ N` is discrete by Baire's theorem; and 
 §1.1 for `Γ ≤ NΓ ≤ G` gives both lattice conclusions (Raghunathan, Chapter I).
 
 Prove that for a uniform lattice `Γ` and a closed subgroup `H` with `HΓ` closed, `H ⊓ Γ` is a
-uniform lattice in `H`, and that a uniform lattice in a compactly generated `G` is finitely
-generated (Morris, Corollary 4.7.5): for a compact symmetric generating set `S ∋ 1` and a compact
-`K ∋ 1` with `KΓ = G`, the finite set `Γ ∩ K⁻¹SK` generates `Γ`.
+uniform lattice in `H`: by the first item of this section `H ⧸ (H ⊓ Γ)` is homeomorphic to the
+closed orbit `HΓ/Γ` of the compact space `G ⧸ Γ`, hence compact, and a discrete cocompact
+subgroup is a lattice (Morris, Exercise 4.1#15, for Lie groups). Prove that a uniform lattice in a
+compactly generated `G` is finitely generated: for a compact symmetric generating set `S ∋ 1` and
+a compact `K ∋ 1` with `KΓ = G`, the finite set `Γ ∩ K⁻¹SK` generates `Γ` (Morris, Corollary
+4.7.5, proves finite generation for the semisimple groups of that book, through coarse fundamental
+domains).
 
-*Needs:* §1.1; Mathlib `IsProperMap`, `QuotientGroup.isOpenMap_coe`,
-`MulAction.stabilizer`, the Baire category theorem for locally compact spaces
-(`BaireSpace`), `Group.FG`.
+*Needs:* §1.1; RepresentationTheory/LieGroups §2.2; Mathlib `IsProperMap`,
+`QuotientGroup.isOpenMap_coe`, `MulAction.stabilizer`, the Baire category theorem for locally
+compact spaces (`BaireSpace`), `Group.FG`.
 
 **Checks.**
 
@@ -223,34 +245,42 @@ generated (Morris, Corollary 4.7.5): for a compact symmetric generating set `S �
   conjugates of a finite set of elements of a compact group converges to the identity.
 - With `H = ℝ`, `Λ = {0}`, which is not a lattice, every conjugate of `Λ` is trivial while `ℝ` is
   not compact: finite covolume is used in the compactness criterion.
+- The smallest closed subgroup with a closed orbit needs a Lie group. In `G = ℝ × ℚ_p` with the
+  lattice `Γ = ℤ[1/p]` embedded diagonally and `L = ℝ × {0}`, each `ℝ × p^kℤ_p` satisfies
+  `(ℝ × p^kℤ_p)Γ = G`, since `ℤ[1/p]` is dense in `ℚ_p`, so its orbit through the identity coset is
+  closed; their intersection is `L`, and `LΓ = ℝ × ℤ[1/p]` is not closed, so no smallest such
+  subgroup exists.
 
 ## Layer 2: the Chabauty topology
 
 ### 2.1 The Fell topology on closed subsets
 
-For a topological space `X` define `TopologicalSpace.fell X`, the topology on `Set X` generated by
-the sets `{A | Disjoint A K}` for `K` compact and `{A | (A ∩ V).Nonempty}` for `V` open, in the
-manner of Mathlib's `TopologicalSpace.vietoris`, and give `TopologicalSpace.Closeds X` the induced
-topology through a type synonym, since Mathlib equips `Closeds` of a metric space with the
-Hausdorff distance. Prove:
+The Fell topology on the closed subsets `TopologicalSpace.Closeds X` of a topological space `X`,
+generated by the sets `{F | Disjoint F K}` for `K` compact and `{F | (F ∩ V).Nonempty}` for `V`
+open, is RandomClosedSetsAndBooleanModels §1.1 (its `fellTopology`). That section proves that for
+locally compact `X` a sequence converges in it exactly when it converges in the sense of
+Painlevé–Kuratowski, which for first countable `X` says that every point of the limit is a limit
+of points of the sets and that every limit of points of a subsequence of the sets lies in the
+limit; and that for locally compact, second countable Hausdorff `X` the topology is compact,
+Hausdorff and second countable, hence metrizable. `Suggested.lean` restates the definition as
+`fell X` to state the theorems of §§2.2 and 2.3, and passes it explicitly, since Mathlib equips
+`Closeds` of a metric space with the Hausdorff distance. Prove in addition:
 
-- `Closeds X` is compact for every `X`, by Alexander's subbase theorem.
-- If `X` is locally compact, `Closeds X` is Hausdorff; if `X` is moreover second countable and
-  Hausdorff, `Closeds X` is metrizable.
-- For `X` locally compact, second countable and Hausdorff, a sequence `F_n` converges to `F`
-  exactly when every point of `F` is a limit of points `x_n ∈ F_n`, and every limit of a
-  convergent sequence `x_{n_k} ∈ F_{n_k}` along a subsequence lies in `F`.
-- The topology agrees with the Vietoris topology when `X` is compact Hausdorff, and for locally
-  compact Hausdorff `X` the map `F ↦ F ∪ {∞}` is an embedding of `Closeds X` into the Vietoris
-  hyperspace of `OnePoint X`.
+- `Closeds X` is compact for every `X`, by Alexander's subbase theorem, and Hausdorff when `X` is
+  locally compact (Fell 1962, Theorem 1; de la Harpe 2008, Proposition 2(i) and the comment on it).
+- The topology agrees with the Vietoris topology when `X` is compact Hausdorff (de la Harpe 2008,
+  §II), and for locally compact Hausdorff `X` the map `F ↦ F ∪ {∞}` is an embedding of
+  `Closeds X` into the Vietoris hyperspace of `OnePoint X` (de la Harpe 2008, Proposition 2(v),
+  for locally compact metric `X`).
 - For `U` open, `{F | Disjoint F U}` is closed; for `K` compact, `{F | (F ∩ K).Nonempty}` is
   closed.
 
 (Fell, *A Hausdorff topology for the closed subsets of a locally compact non-Hausdorff space*,
 Proc. Amer. Math. Soc. 13 (1962); Benedetti–Petronio, Chapter E.1.)
 
-*Needs:* Mathlib `TopologicalSpace.vietoris`, `TopologicalSpace.Closeds`, `OnePoint`,
-`isCompact_of_finite_subfamily_closed` and Alexander's subbase theorem (`compactSpace_generateFrom`).
+*Needs:* RandomClosedSetsAndBooleanModels §1.1; Mathlib `TopologicalSpace.vietoris`,
+`TopologicalSpace.Closeds`, `OnePoint`, `isCompact_of_finite_subfamily_closed` and Alexander's
+subbase theorem (`compactSpace_generateFrom`).
 
 **Checks.**
 
@@ -263,12 +293,14 @@ Proc. Amer. Math. Soc. 13 (1962); Benedetti–Petronio, Chapter E.1.)
 ### 2.2 The space of closed subgroups
 
 For a locally compact Hausdorff group `G`, give Mathlib's `ClosedSubgroup G` the topology induced
-from `Closeds G`: the *Chabauty topology*. Prove:
+from `Closeds G`: the *Chabauty topology* `chabauty G`. Prove:
 
 - the closed subgroups form a closed subset of `Closeds G`, so `ClosedSubgroup G` is compact
-  Hausdorff, and metrizable when `G` is second countable;
+  Hausdorff (`compactSpace_closedSubgroup`, `t2Space_closedSubgroup`), and metrizable when `G` is
+  second countable (de la Harpe 2008, Proposition 2(vi));
 - conjugation `G × ClosedSubgroup G → ClosedSubgroup G` is continuous;
-- for an open `U ∋ 1`, the set `{H | H ∩ U = {1}}` is closed, and each of its members is discrete;
+- for an open `U ∋ 1`, the set `{H | H ∩ U = {1}}` is closed, and each of its members is discrete
+  (Chabauty 1950, Lemme 4, p. 148, in sequences);
 - the abelian closed subgroups, and for each `c` the closed subgroups nilpotent of class at most
   `c`, form closed sets;
 - for a closed subgroup `L`, the map `H ↦ H ⊓ L` is upper semicontinuous in the sense that a limit
@@ -278,11 +310,12 @@ from `Closeds G`: the *Chabauty topology*. Prove:
 
 **Checks.**
 
-- `ClosedSubgroup ℝ` is homeomorphic to `[0, ∞]`: `aℤ ↦ a` for `0 < a < ∞`, `ℝ ↦ 0`, `{0} ↦ ∞`.
+- `ClosedSubgroup ℝ` is homeomorphic to `[0, ∞]`: `aℤ ↦ a` for `0 < a < ∞`, `ℝ ↦ 0`, `{0} ↦ ∞`
+  (de la Harpe 2008, §III).
 - In `ℝ`, the discrete subgroups `(1/n)ℤ` converge to the non-discrete subgroup `ℝ`: the set of
   discrete subgroups is not closed, and no neighbourhood `U` serves all of them.
 - In a discrete group the Chabauty topology is the topology of pointwise convergence of
-  indicator functions.
+  indicator functions (de la Harpe 2008, Proposition 2(ii)).
 
 ### 2.3 Chabauty's theorem
 
@@ -294,7 +327,7 @@ would lie in `Γ ∩ F⁻¹F = {1}`, forcing `γ_n ∈ U` and so `γ_n = 1`; hen
 `G ⧸ Γ_n` for large `n` and `μ(F) ≤ covol_μ(Γ_n)`, and the covolume is the supremum of such
 `μ(F)` by inner regularity on a fundamental domain. Deduce `isCompact_lattices_covolume_le`: for
 every `c`, the lattices `Γ ∈ 𝒟_U` with `covol_μ(Γ) ≤ c` form a compact set (Raghunathan, Chapter
-I; Chabauty 1950).
+I; Chabauty 1950, Théorème 1, p. 148, for groups satisfying his axiom (M)).
 
 Prove that for `G = ℝⁿ` the map `g ↦ gℤⁿ` induces a homeomorphism from `GL_n(ℝ) ⧸ GL_n(ℤ)` onto
 the set of lattices of `ℝⁿ`, an open subset of `ClosedSubgroup ℝⁿ`; under it the
@@ -354,7 +387,8 @@ lattice `Γ`, namely `c = μ(V)` for an open `V ∋ 1` with `V⁻¹V ⊆ U`, sin
 classes of lattices of covolume at most `c` meet the compact set
 `{Γ ∈ 𝒟_U : covol_μ(Γ) ≤ c}`.
 
-*Needs:* §§1.1, 2.3, 3.1; RealSemisimpleLieGroups §§0.1, 0.3.
+*Needs:* §§1.1, 2.3, 3.1; RealSemisimpleLieGroups §§0.1, 0.3; Mathlib `GroupLieAlgebra`,
+`LieAlgebra.IsSemisimple`, `killingForm`.
 
 **Checks.**
 
@@ -422,12 +456,12 @@ Let `G` be a connected semisimple Lie group without compact factors.
   it preserves a Hermitian inner product; then `dρ(iX)` is skew-Hermitian and `dρ(X)` is
   Hermitian, hence diagonalizable with real eigenvalues, and a real endomorphism diagonalizable
   over `ℂ` with real eigenvalues is diagonalizable over `ℝ`.
-- Prove the Borel density theorem `borel_density`: for a subgroup `D` of finite covolume and a
+- Prove the Borel density theorem: for a subgroup `D` of finite covolume and a
   finite-dimensional real representation `ρ`, every `ρ(D)`-invariant subspace is
-  `ρ(G)`-invariant, every `ρ(D)`-fixed vector is `ρ(G)`-fixed, and `ρ(D)` is Zariski dense in
-  `ρ(G)` (Borel 1960; Morris, Theorem 4.5.1 and Corollary 4.5.6, for linear `G` and lattices).
-  It follows from §4.1 and the first item, the stabilizer of a subspace and the Zariski closure
-  of `ρ(D)` being groups.
+  `ρ(G)`-invariant (`borel_density`), every `ρ(D)`-fixed vector is `ρ(G)`-fixed, and `ρ(D)` is
+  Zariski dense in `ρ(G)` (Borel 1960; Morris, Theorem 4.5.1 and Corollary 4.5.6, for linear `G`
+  and lattices). It follows from §4.1 and the first item, the stabilizer of a subspace and the
+  Zariski closure of `ρ(D)` being groups.
 - Prove the consequences, for a subgroup `D` of finite covolume and a lattice `Γ` (Morris,
   Corollaries 4.5.2–4.5.5, by the same proofs applied to `Ad`):
   a connected closed subgroup normalized by `D` is normal in `G`; the identity component of `D`
@@ -455,28 +489,30 @@ Let `G` be a connected semisimple Lie group without compact factors.
 
 Let `G` be a connected semisimple Lie group with trivial centre and without compact factors, so
 that `G` is the direct product of its simple factors, the connected normal subgroups with simple
-Lie algebra. Define a lattice `Γ` to be *irreducible* when `ΓN` is dense in `G` for every
-connected closed normal subgroup `N ≠ 1`, and `G ≠ 1` (Morris, Definition 4.3.1). Prove:
+Lie algebra. Define a lattice `Γ` in a topological group to be *irreducible*
+(`IsIrreducibleLattice`) when the group is nontrivial and `ΓN` is dense in it for every connected
+closed normal subgroup `N ≠ 1` (Morris, Definition 4.3.1). Prove:
 
-- `Γ` is irreducible exactly when no subgroup of finite index in `Γ` is a product `Γ₁ × Γ₂` of
-  lattices in the factors of a direct product decomposition `G = G₁ × G₂` with both factors
-  nontrivial; a lattice in a simple `G` is irreducible; irreducibility is invariant under
+- For `G ≠ 1`, `Γ` is irreducible exactly when no subgroup of finite index in `Γ` is a product
+  `Γ₁ × Γ₂` of lattices in the factors of a direct product decomposition `G = G₁ × G₂` with both
+  factors nontrivial; a lattice in a simple `G` is irreducible; irreducibility is invariant under
   commensurability.
 - `exists_irreducible_decomposition`: there is a direct product decomposition
-  `G = G₁ × ⋯ × G_r` into connected normal subgroups such that each `Γ_i = Γ ⊓ G_i` is an
+  `G = G₁ × ⋯ × G_r` into connected closed normal subgroups such that each `Γ_i = Γ ⊓ G_i` is an
   irreducible lattice in `G_i` and `Γ₁ × ⋯ × Γ_r` has finite index in `Γ` (Morris, Proposition
-  4.3.3 and its proof in §4.5; Raghunathan, Chapter V). If `Γ` is reducible, a nontrivial
-  connected closed normal `N` has `ΓN` not dense; let `H` be its closure and `H₁ = H⁰`, which is
-  normalized by `Γ`, hence normal by §4.2, and proper. `H₁Γ` is open in `H`, hence closed, so
-  `Λ₁ = H₁ ⊓ Γ` is a lattice in `H₁` by §1.2. Write `G = H₁ × H₂`. The projection `Λ` of `Γ` to
-  `H₁` normalizes `Λ₁`, so it is discrete by the normalizer statement of §4.2 in `H₁`; hence
+  4.3.3 and its proof in §4.5; Raghunathan 5.22, as cited by Shah 1994 in the proof of Theorem
+  1.14). If `Γ` is reducible, a nontrivial connected closed normal `N` has `ΓN` not dense; let
+  `H` be the closure of `ΓN` and `H₁ = H⁰`, which is normalized by `Γ`, hence normal by §4.2,
+  and proper. `H₁Γ` is open in `H`, hence closed, so `Λ₁ = H₁ ⊓ Γ` is a lattice in `H₁` by
+  §1.2. Write `G = H₁ × H₂`. The projection `Λ` of `Γ` to `H₁` normalizes `Λ₁`, so it is discrete
+  by the normalizer statement of §4.2 in `H₁`; hence
   `H₂Γ = Λ × H₂` is closed and `H₂ ⊓ Γ` is a lattice in `H₂`. The product of the two lattices is
   a lattice contained in `Γ`, so of finite index, and induction on the number of simple factors
   completes the proof.
 - For irreducible `Γ` and a connected closed normal `N` with `1 ≠ N ≠ G`, `Γ ⊓ N` is trivial and
   the projection of `Γ` to `G ⧸ N` is injective with dense image.
 
-*Needs:* §§1.1, 1.2, 4.2.
+*Needs:* §§1.1, 1.2, 4.2; Mathlib `iSupIndep`.
 
 **Checks.**
 
@@ -484,7 +520,9 @@ connected closed normal subgroup `N ≠ 1`, and `G ≠ 1` (Morris, Definition 4.
   `SL₂(ℤ[√2])` under the two real embeddings is irreducible: each projection is injective with
   dense image.
 - The definition excludes the trivial group, whose only lattice would otherwise be irreducible
-  with `r = 0` in the decomposition.
+  with `r = 0` in the decomposition. The criterion by products is stated for `G ≠ 1`: for `G = 1`
+  there is no decomposition with both factors nontrivial, so its right-hand side holds although
+  the lattice is not irreducible.
 
 ## Layer 5: solvable groups, Auslander's theorem and the semisimple quotient
 
@@ -494,11 +532,15 @@ Let `G` be a connected Lie group.
 
 - Define `Lie.radical G`, the connected immersed subgroup with Lie algebra `rad 𝔤`
   (RepresentationTheory/LieGroups §4.1). Prove that it is closed, normal and solvable, that it
-  contains every connected solvable normal subgroup, and that `G ⧸ Lie.radical G` is a connected
-  Lie group with semisimple Lie algebra `𝔤 ⧸ rad 𝔤`. The closure of a connected solvable normal
-  subgroup is connected, solvable and normal, which gives closedness. Define `Lie.nilradical G`
-  likewise from the largest nilpotent ideal, closed, normal, nilpotent and containing every
-  connected nilpotent normal subgroup.
+  contains every connected solvable normal subgroup (Morris, Remark A7.2), and that
+  `G ⧸ Lie.radical G` is a connected Lie group (RepresentationTheory/LieGroups §6.2) with
+  semisimple Lie algebra `𝔤 ⧸ rad 𝔤`. The closure of a connected solvable normal subgroup is
+  connected, solvable and normal, which gives closedness. Define `Lie.nilradical G` likewise, as
+  the integral subgroup of the nilradical `LieAlgebra.nilradical 𝔤`, the supremum of the
+  nilpotent ideals of `𝔤`, and prove it closed, normal, nilpotent and containing every connected
+  nilpotent normal subgroup. Mathlib's `LieAlgebra.maxNilpotentIdeal`, the largest ideal on which
+  `𝔤` acts nilpotently, is smaller in general: for the Lie algebra of the group of maps
+  `x ↦ ax + b` with `a > 0` it is zero, while the nilradical is the line of translations.
 - For connected semisimple `S`, prove that the connected immersed subgroup `S_c` with Lie algebra
   the compact part is compact, hence closed, and normal
   (RepresentationTheory/LieGroups §7.4 and §5.1 for compactness of a connected group with compact
@@ -510,14 +552,16 @@ Let `G` be a connected Lie group.
   `Aut(𝔰)`, a closed subgroup of `GL(𝔰)`, connected, semisimple with Lie algebra `𝔰`, with
   trivial centre and without compact factors; that `G ⧸ ker q → Ḡ` is an isomorphism of
   topological groups; and that `M = ker q` is the smallest closed normal subgroup of `G` whose
-  quotient is semisimple with trivial centre and without compact factors. Prove the two-step
+  quotient is semisimple with trivial centre and without compact factors (Shah 1994, statement of
+  Theorem 1.14, for this description of `M`). Prove the two-step
   description: the preimage `M₁` in `G` of the compact part of `G ⧸ Lie.radical G` is closed,
   connected and normal with `M₁ ⧸ Lie.radical G` compact, `M₁ ≤ M`, and `M ⧸ M₁` is the centre of
   `G ⧸ M₁`, a discrete group.
 
-*Needs:* RepresentationTheory/LieGroups §§1.1, 2.2, 4.1, 4.4, 5.1, 5.2, 7.4;
+*Needs:* RepresentationTheory/LieGroups §§1.1, 2.2, 4.1, 4.4, 5.1, 5.2, 6.2, 7.4;
 RealSemisimpleLieGroups §0.3; Mathlib `LieAlgebra.radical`, `LieAlgebra.IsSemisimple`,
-`MonoidHom.isOpenMap_of_sigmaCompact`.
+`LeftInvariantDerivation`, `MonoidHom.isOpenMap_of_sigmaCompact`; Tau Ceti
+`LieSubalgebra.integralLeafSubgroup`.
 
 **Checks.**
 
@@ -535,13 +579,13 @@ RealSemisimpleLieGroups §0.3; Mathlib `LieAlgebra.radical`, `LieAlgebra.IsSemis
   each term of the lower central series in a lattice (Mal'cev 1949; Raghunathan, Chapter II).
   Prove on the way that `Z(Γ) = Γ ∩ Z(N)`: for `c` centralizing `Γ` the vector `log c` is fixed
   by `Ad Γ`, hence by the unipotent operators `Ad n`, `n ∈ N`, by §4.1, so `c` is central.
-- Prove Mostow's theorem `isCompact_quotient_of_solvable`: for a connected solvable Lie group `R`
-  and a subgroup `H` of finite covolume, `R ⧸ H` is compact (Mostow 1962; Raghunathan, Chapter
-  III).
-- Prove Mostow's structure theorem `isLattice_inf_nilradical`: for a lattice `Γ` in a connected
-  solvable Lie group `R`, `Γ ⊓ Lie.nilradical R` is a lattice in the nilradical, and the image of
-  `Γ` in the abelian group `R ⧸ Lie.nilradical R` is a lattice (Mostow 1954; Raghunathan, Chapter
-  III).
+- Prove Mostow's theorem `compactSpace_quotient_of_isSolvable`: for a connected solvable Lie
+  group `R` and a subgroup `H` of finite covolume, `R ⧸ H` is compact (Mostow 1962; Raghunathan,
+  Chapter III).
+- Prove Mostow's structure theorem: for a lattice `Γ` in a connected solvable Lie group `R`,
+  `Γ ⊓ Lie.nilradical R` is a lattice in the nilradical (`isLattice_inf_nilradical`), and the
+  image of `Γ` in the abelian group `R ⧸ Lie.nilradical R` is a lattice (Mostow 1954; Raghunathan,
+  Chapter III).
 
 *Needs:* §§1.1, 1.2, 3.1, 4.1, 5.1; RepresentationTheory/LieGroups §5.3.
 
@@ -589,7 +633,8 @@ Let `Γ` be a lattice in a connected Lie group `G`, with `R = Lie.radical G`, `M
   `M`-orbits, each compact;
 - `Γ` is uniform exactly when `q(Γ)` is.
 
-(Shah 1994, proof of Theorem 1.14; Kleinbock–Shah–Starkov, §1.3f; Raghunathan, Chapter VIII.)
+(Shah 1994, proof of Theorem 1.14, citing Raghunathan 8.24 and 5.24; Kleinbock–Shah–Starkov,
+§1.3f.)
 Let `L` be the closure of the image of `Γ` in `S = G ⧸ R`. By §5.3 `L⁰` is solvable. The
 projection `p₁ : S → S ⧸ S_c = G₁` has compact kernel, so `p₁(L)` is the closure of `Γ₁`, and its
 identity component `p₁(L⁰)` is solvable. `p₁(L)` has finite covolume in `G₁`, which is connected
@@ -623,16 +668,19 @@ solvable group or in an extension of a compact connected group by one, is unifor
 
 ## Downstream consumers
 
-GeometryOfNumbersAndQuadraticArithmetic §4.2 uses §1.2 (closed orbits, the smallest closed
-subgroup with a closed orbit) and §5.4 (the semisimple quotient) for the compact-return property
-of unipotent trajectories.
+GeometryOfNumbersAndQuadraticArithmetic §4.2 uses §1.1 (finite index, products and quotients
+with compact kernel), §1.2 (closed orbits, the smallest closed subgroup with a closed orbit), §5.1
+(the semisimple quotient) and §5.4 (lattices and the semisimple quotient) for the compact-return
+property of unipotent trajectories.
 
 ## Scope and ownership
 
-This roadmap owns closed subgroups of finite covolume and their calculus in towers, products and
-quotients; proper orbit maps, the closed-orbit theorem and the compactness criterion on `G/Γ`; the
-Fell and Chabauty topologies and Chabauty's theorem; Zassenhaus neighbourhoods in a general Lie
-group and the Kazhdan–Margulis theorem; the Borel density theorem for closed subgroups of finite
+This roadmap owns closed subgroups of finite covolume and their calculus under finite index, in
+towers, products and quotients; proper orbit maps, the closed-orbit theorem and the compactness
+criterion on `G/Γ`; the Chabauty topology on closed subgroups, with the properties of the Fell
+topology that it needs beyond RandomClosedSetsAndBooleanModels §1.1, and Chabauty's theorem;
+Zassenhaus neighbourhoods in a general Lie group and the Kazhdan–Margulis theorem; the Borel
+density theorem for closed subgroups of finite
 covolume, with its consequences for centralizers, normalizers and irreducible lattices; the
 radical, nilradical, compact part and semisimple quotient of a connected Lie group as groups;
 Mostow's theorems for solvable groups; Auslander's theorem; and the reduction of a lattice in a
@@ -643,8 +691,11 @@ The following belong elsewhere.
 - The definition of a lattice in a unimodular group and its first properties are Tau Ceti's
   `TauCeti/MeasureTheory/Group/Lattice.lean`; the topology of `G/Γ`, unimodularity and the
   invariant probability are ProbabilisticAndMetricNumberTheory §4.9a; quotient measures are
-  AnalyticNumberTheoryPartII §5.3k; the finite-index calculus of covolumes is
-  BallQuotientsAndComplexHyperbolicLattices §5.1.
+  AnalyticNumberTheoryPartII §5.3k; the statement that a discrete subgroup containing a lattice
+  is a lattice containing it with finite index is BallQuotientsAndComplexHyperbolicLattices §5.1.
+- The Fell topology on the closed subsets of a space, its Painlevé–Kuratowski convergence, and its
+  compactness, Hausdorffness and second countability for locally compact, second countable
+  Hausdorff spaces are RandomClosedSetsAndBooleanModels §1.1.
 - Mahler's criterion on `SL_n(ℝ)/SL_n(ℤ)` is ProbabilisticAndMetricNumberTheory §4.9b; §2.3 only
   compares it with the Chabauty topology.
 - Selberg's lemma for finitely generated linear groups over any field is
@@ -667,8 +718,8 @@ The following belong elsewhere.
 
 ### From Mathlib
 
-- `Mathlib/Topology/Sets/VietorisTopology.lean`: `TopologicalSpace.vietoris`, the model for
-  `TopologicalSpace.fell`. `Mathlib/Topology/Sets/Closeds.lean`: `TopologicalSpace.Closeds`.
+- `Mathlib/Topology/Sets/VietorisTopology.lean`: `TopologicalSpace.vietoris`, compared with
+  `fell` in §2.1. `Mathlib/Topology/Sets/Closeds.lean`: `TopologicalSpace.Closeds`.
   `Mathlib/Topology/Algebra/Group/ClosedSubgroup.lean`: `ClosedSubgroup`.
 - `Mathlib/MeasureTheory/Group/Action.lean`: `MeasureTheory.SMulInvariantMeasure`.
   `Mathlib/MeasureTheory/Group/ModularCharacter.lean`: `MeasureTheory.Measure.modularCharacter`.
@@ -677,7 +728,11 @@ The following belong elsewhere.
 - `Mathlib/GroupTheory/Commensurable.lean`: `Subgroup.Commensurable`.
   `Mathlib/Topology/Maps/Proper/Basic.lean`: `IsProperMap`.
 - `Mathlib/Algebra/Lie/Solvable.lean`: `LieAlgebra.radical`. `Mathlib/Algebra/Lie/Semisimple`:
-  `LieAlgebra.IsSemisimple`. `Mathlib/Geometry/Manifold/Algebra/LieGroup.lean`: `LieGroup`.
+  `LieAlgebra.IsSemisimple`. `Mathlib/Algebra/Lie/TraceForm.lean`: `killingForm`.
+  `Mathlib/Geometry/Manifold/Algebra/LieGroup.lean`: `LieGroup`.
+  `Mathlib/Geometry/Manifold/GroupLieAlgebra.lean`: `GroupLieAlgebra`.
+  `Mathlib/Geometry/Manifold/Algebra/LeftInvariantDerivation.lean`: `LeftInvariantDerivation`.
+  `Mathlib/Order/SupIndep.lean`: `iSupIndep`.
 
 ### From Tau Ceti
 
@@ -685,6 +740,9 @@ The following belong elsewhere.
   `Subgroup.IsLattice.of_isHaarMeasure`, `Subgroup.IsLattice.isFiniteMeasure_quotient`,
   `Subgroup.isLattice_iff_discreteTopology_and_covolume_lt_top`,
   `Subgroup.isUniformLattice_iff_isLattice_and_compactSpace`.
+- `TauCeti/Geometry/Lie/InvariantVectorField/Foliation.lean`: `LieSubalgebra.integralLeafSubgroup`,
+  the subgroup through the identity tangent to a Lie subalgebra of the left-invariant derivations;
+  §5.1.
 
 ### From TauCetiRoadmap.ProbabilisticAndMetricNumberTheory
 
@@ -700,8 +758,16 @@ The following belong elsewhere.
 
 ### From TauCetiRoadmap.BallQuotientsAndComplexHyperbolicLattices
 
-- §5.1: the finite-index, overgroup and conjugation statements for lattices in a unimodular
-  second countable locally compact group; §1.1.
+- §5.1: in a unimodular second countable locally compact group, a discrete subgroup containing a
+  lattice is a lattice and contains it with finite index (its second item); §1.1.
+
+### From TauCetiRoadmap.RandomClosedSetsAndBooleanModels
+
+- §1.1: `fellTopology`, the Fell topology on the closed subsets of a topological space;
+  `tendsto_fell_iff`, its convergence of sequences in a locally compact space as
+  Painlevé–Kuratowski convergence; `compactSpace_t2Space_secondCountable_fell`, its compactness,
+  Hausdorffness and second countability for a locally compact, second countable Hausdorff space;
+  §2.1.
 
 ### From RepresentationTheory/LieGroups
 
@@ -710,8 +776,9 @@ The following belong elsewhere.
   §§4.1 and 4.4 (connected immersed subgroups of subalgebras; the Lie subalgebra of an arbitrary
   subgroup; normal subgroups and ideals), §4.3 (integration of Lie algebra homomorphisms on
   simply connected groups), §5.1 (covers), §5.2 (`ker Ad` is the centre of a connected group),
-  §5.3 (global coordinates on simply connected nilpotent groups), §7.4 (the simply connected
-  group of a compact semisimple Lie algebra is compact).
+  §5.3 (global coordinates on simply connected nilpotent groups), §6.2 (the smooth quotient by a
+  closed subgroup), §7.4 (the simply connected group of a compact semisimple Lie algebra is
+  compact).
 
 ### From TauCetiRoadmap.RealSemisimpleLieGroups
 
@@ -727,7 +794,9 @@ The following belong elsewhere.
 - A. Borel, *Density properties for certain subgroups of semi-simple groups without compact
   components*, Ann. of Math. 72 (1960), 179–188.
 - C. Chabauty, *Limite d'ensembles et géométrie des nombres*, Bull. Soc. Math. France 78 (1950),
-  143–151.
+  143–151: Lemme 4 and Théorème 1, p. 148.
+- P. de la Harpe, *Spaces of closed subgroups of locally compact groups*, notes, 2008,
+  [arXiv:0807.2030](https://arxiv.org/abs/0807.2030): §II, Proposition 2, §III.
 - J. M. G. Fell, *A Hausdorff topology for the closed subsets of a locally compact non-Hausdorff
   space*, Proc. Amer. Math. Soc. 13 (1962), 472–476.
 - H. Furstenberg, *A note on Borel's density theorem*, Proc. Amer. Math. Soc. 55 (1976), 209–212.
@@ -738,19 +807,21 @@ The following belong elsewhere.
   2002, 813–930: §1.3 (lattices, Theorem 1.3.6, §1.3f).
 - D. W. Morris, *Introduction to Arithmetic Groups*, Deductive Press, 2015,
   [arXiv:math/0106063v6](https://arxiv.org/abs/math/0106063v6): Definitions 4.1.9 and 4.1.16,
-  Proposition 4.1.18, Definition 4.3.1, Proposition 4.3.3, Corollary 4.4.3, Proposition 4.4.6,
-  Exercise 4.4#9, Theorem 4.5.1, Corollaries 4.5.2–4.5.6, Proposition 4.6.3, Corollary 4.7.5.
+  Corollary 4.1.14, Remark 4.1.15, Exercise 4.1#15, Proposition 4.1.18, Definition 4.3.1,
+  Proposition 4.3.3, Corollary 4.4.3, Proposition 4.4.6, Exercise 4.4#9, Theorem 4.5.1,
+  Corollaries 4.5.2–4.5.6, Proposition 4.6.3, Corollary 4.7.5, Remark A7.2.
 - A. I. Mal'cev, *On a class of homogeneous spaces*, Izv. Akad. Nauk SSSR Ser. Mat. 13 (1949),
   9–32.
 - G. D. Mostow, *Factor spaces of solvable groups*, Ann. of Math. 60 (1954), 1–27; *Homogeneous
   spaces with finite invariant measure*, Ann. of Math. 75 (1962), 17–37.
 - M. S. Raghunathan, *Discrete Subgroups of Lie Groups*, Ergebnisse der Mathematik 68, Springer,
   1972: Chapters I (lattices, closed orbits, Chabauty's theorem), II (nilpotent groups), III
-  (solvable groups), V (Borel density, irreducible lattices), VIII (Zassenhaus neighbourhoods,
-  Auslander's theorem), XI (the Kazhdan–Margulis theorem).
+  (solvable groups), VIII (Zassenhaus neighbourhoods, Auslander's theorem), XI (the
+  Kazhdan–Margulis theorem); 5.22 (irreducible lattices), 5.24 (Borel density) and 8.24
+  (Auslander's theorem), as cited by Shah 1994 in the proof of Theorem 1.14.
 - C. L. Siegel, *Some remarks on discontinuous groups*, Ann. of Math. 46 (1945), 708–718.
 - H. Zassenhaus, *Beweis eines Satzes über diskrete Gruppen*, Abh. Math. Sem. Univ. Hamburg 12
   (1938), 289–312.
 - N. A. Shah, *Unipotent flows on homogeneous spaces*, Ph.D. thesis, Tata Institute of Fundamental
-  Research, 1994, <https://people.math.osu.edu/shah.595/shah-phd.pdf>: Lemmas 2.1 and 2.2; proof
-  of Theorem 1.14.
+  Research, 1994, <https://people.math.osu.edu/shah.595/shah-phd.pdf>: Lemmas 2.1 and 2.2;
+  statement and proof of Theorem 1.14.
