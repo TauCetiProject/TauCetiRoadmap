@@ -625,7 +625,7 @@ E5:presentability.
 ## Downstream consumers
 
 ArcTopologyAndDescent §7.8 uses the reconstruction equivalence for qcqs algebraic spaces
-`Hom(X, Y) ≃ Fun^{ex}_⊗(Perf(Y), Perf(X))`, which is §4.4 here. AnalyticStacks uses the
+`Hom(X, Y) ≃ Fun^{ex}_⊗(Perf(Y), Perf(X))`, which is §4.4 here. AnalyticStacks §1.2 uses the
 characterization of quasi-compact opens by idempotent compact algebras, which is §4.2 here.
 
 ## Scope and ownership
