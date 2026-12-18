@@ -4,6 +4,7 @@ public import Mathlib
 public import TauCeti.FieldTheory.GaloisGroups.Symmetric.Basic
 public import TauCeti.FieldTheory.Kummer.Degree
 public import TauCeti.GroupTheory.Perm.Partition
+public import TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Classes
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.NaturalDensity
 public import TauCeti.RingTheory.Polynomial.FactorDegrees
 
@@ -12,10 +13,10 @@ public import TauCeti.RingTheory.Polynomial.FactorDegrees
 
 The roadmap is `README.md`; this file is not the roadmap, and it is not an exhaustive checklist.
 It states the roadmap's headline theorems against the pinned Mathlib and Tau Ceti, each with
-`sorry`, together with the definitions their statements need (`TransitiveSubgroupClass`, and for
-Layers 5 and 6 `lagrangeResolvent`, `MvPolynomial.permAlgEquivHom`,
-`MvPolynomial.symmetricSubfield` and `genericPolynomial`), and it proves the statements of 3.4
-and of Layers 5 to 7 that the README names as API.
+`sorry`, together with the definitions their statements need (for Layers 5 and 6
+`lagrangeResolvent`, `MvPolynomial.permAlgEquivHom`, `MvPolynomial.symmetricSubfield` and
+`genericPolynomial`), and it proves the statements of 3.4 and of Layers 5 to 7 that the README
+names as API.
 
 Headline theorems that are not statable at the pins:
 
@@ -29,8 +30,10 @@ Headline theorems that are not statable at the pins:
   2.1), for the same reason.
 
 The class count `card_transitiveSubgroupClass` is the part of the classification that the native
-carriers express. The `6T6` comparison of README 1.3 is a computation in one row, whose generators
-the pinned `TauCeti.referenceSubgroup_six_five` gives; it stays in the README with its Examples.
+carriers express; it is stated on Tau Ceti's `TauCeti.TransitiveSubgroupClass`, whose count in
+degrees one to five is `TauCeti.natCard_transitiveSubgroupClass_fin`. The `6T6` comparison of
+README 1.3 is a computation in one row, whose generators the pinned
+`TauCeti.referenceSubgroup_six_five` gives; it stays in the README with its Examples.
 
 The radical criterion and the quintic resolvent of README 3.1–3.3 and the three theorems of README
 4.1–4.3 are theorems of the pinned Tau Ceti, named in those sections, and are not restated here:
@@ -117,20 +120,12 @@ open Polynomial
 
 /-! ## Layer 1: transitive subgroups of `Sₙ` in degrees six to eleven -/
 
-open scoped Pointwise in
-/-- The conjugacy classes of transitive subgroups of `Sₙ`: the orbits of `Equiv.Perm (Fin n)`,
-acting on its subgroups by conjugation, that contain a subgroup acting transitively on
-`Fin n`. -/
-def TransitiveSubgroupClass (n : ℕ) : Type :=
-  {c : MulAction.orbitRel.Quotient (ConjAct (Equiv.Perm (Fin n)))
-      (Subgroup (Equiv.Perm (Fin n))) //
-    ∃ H : Subgroup (Equiv.Perm (Fin n)), Quotient.mk _ H = c ∧ MulAction.IsPretransitive H (Fin n)}
-
 /-- **The transitive subgroups of `Sₙ` through degree eleven** (Butler–McKay; the counts are
 Table 2 of Conway–Hulpke–McKay). For `n = 1, …, 11` the transitive subgroups of
-`Equiv.Perm (Fin n)` fall into `1, 1, 2, 5, 5, 16, 7, 50, 34, 45, 8` conjugacy classes. -/
+`Equiv.Perm (Fin n)` fall into `1, 1, 2, 5, 5, 16, 7, 50, 34, 45, 8` conjugacy classes, the
+elements of `TauCeti.TransitiveSubgroupClass (Fin n)`. -/
 theorem card_transitiveSubgroupClass :
-    (List.range 11).map (fun k ↦ Nat.card (TransitiveSubgroupClass (k + 1))) =
+    (List.range 11).map (fun k ↦ Nat.card (TauCeti.TransitiveSubgroupClass (Fin (k + 1)))) =
       [1, 1, 2, 5, 5, 16, 7, 50, 34, 45, 8] := by
   sorry
 

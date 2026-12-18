@@ -178,23 +178,25 @@ and 7 use none of Layers 1–4, except that a Check of 6.4 cites 3.2.
 
 ### 1.1 Conjugacy classes of transitive subgroups
 
-Define `TransitiveSubgroupClass n` as the set of orbits of `ConjAct (Equiv.Perm (Fin n))`, acting
-pointwise on `Subgroup (Equiv.Perm (Fin n))`, that contain a subgroup acting transitively on
-`Fin n`.
+Define `TauCeti.TransitiveSubgroupClass (Fin n)` as the set of orbits of
+`ConjAct (Equiv.Perm (Fin n))`, acting pointwise on `Subgroup (Equiv.Perm (Fin n))`, that contain a
+subgroup acting transitively on `Fin n`.
 
 - Transitivity is a conjugation invariant, so an orbit that contains one transitive subgroup
   consists of transitive subgroups.
 - For a finite type `α` with `Nat.card α = n`, an equivalence `α ≃ Fin n` induces a bijection
   between the conjugacy classes of transitive subgroups of `Equiv.Perm α` and
-  `TransitiveSubgroupClass n`, and the bijection does not depend on the equivalence, since two
-  equivalences differ by an element of `Equiv.Perm (Fin n)`.
+  `TauCeti.TransitiveSubgroupClass (Fin n)`, and the bijection does not depend on the equivalence,
+  since two equivalences differ by an element of `Equiv.Perm (Fin n)`.
 - For `1 ≤ n ≤ 5`, sending a label `j` to the class of `TauCeti.referenceSubgroup n j` is a
-  bijection from `TauCeti.TransitiveGroupIndex n` onto `TransitiveSubgroupClass n`; this is the
-  native classification of the base roadmap (Layer 6) in counting form.
+  bijection from `TauCeti.TransitiveGroupIndex n` onto `TauCeti.TransitiveSubgroupClass (Fin n)`;
+  this is the native classification of the base roadmap (Layer 6) in counting form.
 
 *Needs:* Mathlib `ConjAct`, `MulAction.orbitRel`, `MulAction.IsPretransitive`; the native
 classification for `n ≤ 5` (Tau Ceti `TauCeti.existsUnique_transitiveGroupLabel_five` and its
 degree-three and degree-four forms).
+
+*In Tau Ceti:* `TauCeti.TransitiveSubgroupClass` (on any type), `TauCeti.TransitiveSubgroupClass.isPretransitive_of_mk_eq`, `TauCeti.TransitiveSubgroupClass.congr` with `TauCeti.TransitiveSubgroupClass.congr_eq_congr` (for any equivalence `α ≃ β`), `TauCeti.TransitiveSubgroupClass.reference_bijective`, and for the Checks `TauCeti.natCard_transitiveSubgroupClass_fin` (`1 ≤ n ≤ 5`) and `TauCeti.natCard_transitiveSubgroupClass_fin_zero`.
 
 **Checks.**
 
@@ -224,6 +226,8 @@ number of elements of each full cycle type.
 
 *Needs:* Mathlib `Finite.to_isCoatomic`, `Subgroup.closure`, `alternatingGroup`,
 `MulAction.IsPreprimitive`, `Equiv.Perm.cycleType`; 1.3 for the rows.
+
+*In Tau Ceti:* `TauCeti.exists_map_conj_mem_of_isPretransitive` (for any set `𝓡` containing `⊤`); for the invariants, `Equiv.conj_eq_permCongrHom` with `Equiv.map_permCongrHom_le_alternatingGroup_iff` and `Equiv.isPreprimitive_map_permCongrHom_iff`, and `Subgroup.almostConjugate_conj_smul` with `Subgroup.almostConjugate_iff_forall_natCard_cycleType_eq` (counts by cycle type, which on a fixed `α` determine the counts by full cycle type).
 
 **Checks.**
 
@@ -276,6 +280,8 @@ For degrees seven to eleven these statements are not expressible at the pinned T
 `MulAction.IsBlock`, `MulAction.IsPreprimitive`; Tau Ceti's native family and its degree-at-most-five
 theorems.
 
+*In Tau Ceti:* for degree six, `TauCeti.numTransitiveGroups_six`, the rows `TauCeti.referenceSubgroup_six_zero` to `TauCeti.referenceSubgroup_six_fifteen` (the `6T6` row is `TauCeti.referenceSubgroup_six_five`), `TauCeti.isPretransitive_referenceSubgroup`, and the parity, primitivity and solvability columns `TauCeti.referenceSubgroup_six_le_alternatingGroup_iff`, `TauCeti.isPreprimitive_referenceSubgroup_six_iff` and `TauCeti.isSolvable_referenceSubgroup_six_iff`, with their label forms `TauCeti.TransitiveGroupLabel.le_alternatingGroup_iff_label_six`, `TauCeti.TransitiveGroupLabel.isPreprimitive_iff_label_six` and `TauCeti.TransitiveGroupLabel.isSolvable_iff_label_six`.
+
 **Checks.** The degree-six rows, computed from the TransGrp generators (order, parity `+` for even,
 primitive, solvable):
 
@@ -327,7 +333,7 @@ How a finite statement is proved is not prescribed.
   `Equiv.Perm (Fin n)` has exactly one label `j` of 1.3, and distinct labels are not conjugate.
   With 1.1 this is the count read through the rows.
 - **The count** (`card_transitiveSubgroupClass`). For `n = 1, …, 11`,
-  `Nat.card (TransitiveSubgroupClass n)` is `1, 1, 2, 5, 5, 16, 7, 50, 34, 45, 8` (Butler–McKay,
+  `Nat.card (TauCeti.TransitiveSubgroupClass (Fin n))` is `1, 1, 2, 5, 5, 16, 7, 50, 34, 45, 8` (Butler–McKay,
   the classification through degree eleven, uncertified; the numbers for degrees 2 to 11 are Table
   2 of Conway–Hulpke–McKay, p. 7, `conway-hulpke-mckay` lines 282–285). The proof is 1.2 applied to the
   rows of 1.3, together with their pairwise nonconjugacy.
@@ -1599,6 +1605,8 @@ same base; neither part uses the other.
   (`Parity.lean`, line 37), each restricted to `n ≤ 5`.
 - `Classification.lean`: `TauCeti.existsUnique_transitiveGroupLabel_three`,
   `TauCeti.existsUnique_transitiveGroupLabel_four`, `TauCeti.existsUnique_transitiveGroupLabel_five`.
+- `Classes.lean`: `TauCeti.TransitiveSubgroupClass` (the conjugacy classes of transitive subgroups
+  of `Equiv.Perm α`), on which the count of 1.4 is stated for `α = Fin n`.
 - `FieldTheory/GaloisGroups/Label.lean`: `TauCeti.HasGaloisLabel` (separable, of degree `n`, and
   some numbering of the roots carries the Galois image to a group with label `j`) and
   `TauCeti.isPretransitive_map_range_galActionHom_iff` (the image is transitive iff the separable
