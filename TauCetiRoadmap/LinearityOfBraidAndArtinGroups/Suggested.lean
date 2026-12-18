@@ -9,11 +9,24 @@ public import TauCeti.KnotTheory.Burau.Basic
 # Linearity of the braid groups and of the Artin groups of spherical type: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline theorems
-against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the one definition that
+against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the two definitions that
 those statements need: the predicate that a pair of units of a commutative ring has a positive
-evaluation. Every other target, with its API and its Checks, is specified in `README.md` only; in
-particular the Lawrence-Krammer representation itself, with its matrices, appears here only
-through the existence statements below.
+evaluation, and Krammer's matrices of the standard generators of the braid group. Every other
+target, with its API and its Checks, is specified in `README.md` only.
+
+Two headline theorems of `README.md` are not stated here.
+
+* The Lawrence-Krammer representation of the Artin group of an arbitrary simply laced Coxeter
+  matrix of spherical type and its faithfulness (README 2.2 and 4.4). Its matrices are given
+  through the polynomials `T i β`, defined by a recursion on the height of a positive root whose
+  independence of the choices made is a theorem of README 2.2, and its index type is the set of
+  positive roots, which is finite by a theorem of README 2.1. Neither the polynomials nor a
+  finite index type of positive roots is at the pins. In type `A` both are explicit, and the
+  representation and its faithfulness are stated below through Krammer's matrices.
+* The determination of the infimum and the supremum of a braid by the exponents of `t` (README
+  5.1). The infimum and the supremum of the Garside structure of the braid group have no carrier
+  at the pins: Tau Ceti has no Garside structure on the braid groups, and
+  `TauCetiRoadmap.GarsideTheory` is a roadmap.
 -/
 
 @[expose] public section
@@ -23,13 +36,6 @@ namespace TauCetiRoadmap.LinearityOfBraidAndArtinGroups
 open Matrix
 
 /-! ## Layer 1: matrix groups and specialisation -/
-
-/-- An injective ring homomorphism induces an injective homomorphism of general linear groups
-(README 1.1). -/
-theorem generalLinearGroup_map_injective {n : Type*} [Fintype n] [DecidableEq n] {R S : Type*}
-    [CommRing R] [CommRing S] (f : R →+* S) (hf : Function.Injective f) :
-    Function.Injective (Matrix.GeneralLinearGroup.map (n := n) f) := by
-  sorry
 
 /-- A positive evaluation of two units `q`, `t` of a commutative ring (README, Conventions and
 1.2): a ring homomorphism from the subring they generate to `ℝ` sending `t` to `0` and `q` to a
@@ -41,14 +47,45 @@ def HasPositiveEvaluation {R : Type*} [CommRing R] (q t : Rˣ) : Prop :=
       ev ⟨q, Subring.subset_closure (Set.mem_insert _ _)⟩ < 1
 
 /-- Two real units, the first equal to `1 / 2` and the second transcendental, have a positive
-evaluation (README 1.2). -/
+evaluation: the instance of README 1.2 used in 5.2 and 5.3. -/
 theorem hasPositiveEvaluation_real (q t : ℝˣ) (hq : (q : ℝ) = 1 / 2)
     (ht : Transcendental ℤ (t : ℝ)) : HasPositiveEvaluation q t := by
   sorry
 
-/-- No positive evaluation exists over a finite ring (README 1.2). -/
-theorem not_hasPositiveEvaluation_of_finite {R : Type*} [CommRing R] [Finite R] (q t : Rˣ) :
-    ¬ HasPositiveEvaluation q t := by
+/-! ## Layer 2: the Lawrence-Krammer representation -/
+
+/-- Krammer's matrix of the standard generator `σ_(k+1)` of the braid group on `n` strands
+(README 2.3; Krammer, §3). The index `⟨(i, j), _⟩` with `i < j` stands for the basis vector
+`x_(i+1,j+1)`, and the column at an index is the image of that basis vector. -/
+def krammerMatrix {R : Type*} [CommRing R] (n : ℕ) (q t : R) (k : Fin (n - 1)) :
+    Matrix {p : Fin n × Fin n // p.1 < p.2} {p : Fin n × Fin n // p.1 < p.2} R := fun a b =>
+  let k : ℕ := k
+  let i : ℕ := b.1.1
+  let j : ℕ := b.1.2
+  let r : ℕ := a.1.1
+  let s : ℕ := a.1.2
+  if i = k ∧ j = k + 1 then
+    if r = k ∧ s = k + 1 then t * q ^ 2 else 0
+  else if j = k then
+    if r = i ∧ s = k then 1 - q else if r = i ∧ s = k + 1 then q else 0
+  else if j = k + 1 then
+    if r = i ∧ s = k then 1 else if r = k ∧ s = k + 1 then t * q ^ (k - i + 1) * (q - 1) else 0
+  else if i = k then
+    if r = k ∧ s = k + 1 then t * q * (q - 1) else if r = k + 1 ∧ s = j then q else 0
+  else if i = k + 1 then
+    if r = k ∧ s = j then 1 else if r = k + 1 ∧ s = j then 1 - q else 0
+  else if i < k ∧ k + 1 < j then
+    if r = i ∧ s = j then 1 else if r = k ∧ s = k + 1 then t * q ^ (k - i) * (q - 1) ^ 2 else 0
+  else
+    if r = i ∧ s = j then 1 else 0
+
+/-- **The Lawrence-Krammer representation of the braid group** (README 2.3): for units `q`, `t`
+of a commutative ring, Krammer's matrices define a homomorphism from the braid group on `n`
+strands to the invertible matrices indexed by the pairs `i < j`. -/
+theorem exists_hom_eq_krammerMatrix (n : ℕ) {R : Type*} [CommRing R] (q t : Rˣ) :
+    ∃ ρ : TauCeti.BraidGroup n →* GL {p : Fin n × Fin n // p.1 < p.2} R,
+      ∀ k : Fin (n - 1),
+        (ρ (TauCeti.BraidGroup.sigma k) : Matrix _ _ R) = krammerMatrix n (q : R) (t : R) k := by
   sorry
 
 /-! ## Layer 3: the Burau representation -/
@@ -66,10 +103,22 @@ theorem not_injective_burau {n : ℕ} (hn : 5 ≤ n) {R : Type*} [CommRing R] (t
     ¬ Function.Injective (TauCeti.KnotTheory.burau n t) := by
   sorry
 
-/-! ## Layers 2 and 4: the Lawrence-Krammer representation is faithful -/
+/-! ## Layer 4: faithfulness of the Lawrence-Krammer representation -/
+
+/-- **Faithfulness of the Lawrence-Krammer representation** (README 4.4; Krammer, Theorem 4.6):
+if two units `q`, `t` of a commutative ring have a positive evaluation, every homomorphism from
+the braid group on `n` strands that sends each standard generator to Krammer's matrix is
+injective. -/
+theorem injective_of_eq_krammerMatrix (n : ℕ) {R : Type*} [CommRing R] {q t : Rˣ}
+    (h : HasPositiveEvaluation q t)
+    (ρ : TauCeti.BraidGroup n →* GL {p : Fin n × Fin n // p.1 < p.2} R)
+    (hρ : ∀ k : Fin (n - 1),
+      (ρ (TauCeti.BraidGroup.sigma k) : Matrix _ _ R) = krammerMatrix n (q : R) (t : R) k) :
+    Function.Injective ρ := by
+  sorry
 
 /-- Over a commutative ring with two units that have a positive evaluation, the braid group on
-`n` strands has an injective representation of rank `n * (n - 1) / 2` (README 2.3 and 4.4). -/
+`n` strands has an injective representation of rank `n * (n - 1) / 2` (README 4.4). -/
 theorem exists_injective_braidGroup_of_hasPositiveEvaluation (n : ℕ) {R : Type*} [CommRing R]
     (q t : Rˣ) (h : HasPositiveEvaluation q t) :
     ∃ f : TauCeti.BraidGroup n →* GL (Fin (n * (n - 1) / 2)) R, Function.Injective f := by
