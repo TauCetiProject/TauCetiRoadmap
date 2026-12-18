@@ -98,24 +98,35 @@ theorem IsWeakGleasonMetric.hasNoSmallSubgroups {d : G → G → ℝ} {C : ℝ}
     (h : IsWeakGleasonMetric d C) : HasNoSmallSubgroups G :=
   sorry
 
+/-- **Central extensions of Lie groups are Lie** (README 1.3; Tao, preliminary version,
+Theorem 2.6.1). -/
+theorem IsLieTopologicalGroup.of_central_extension [LocallyCompactSpace G] [T2Space G]
+    (N : Subgroup G) [N.Normal] (hcent : N ≤ Subgroup.center G) (hN : IsClosed (N : Set G))
+    (h₁ : IsLieTopologicalGroup N) (h₂ : IsLieTopologicalGroup (G ⧸ N)) :
+    IsLieTopologicalGroup G :=
+  sorry
+
 /-- **A locally compact group with a Gleason metric is a Lie group** (README 1.3). -/
 theorem IsLieTopologicalGroup.of_isGleasonMetric [LocallyCompactSpace G] {d : G → G → ℝ}
     {C : ℝ} (h : IsGleasonMetric d C) : IsLieTopologicalGroup G :=
   sorry
 
-/-- **From weak Gleason metrics to Gleason metrics** (README 2.1). -/
-theorem exists_isGleasonMetric_of_isWeakGleasonMetric [LocallyCompactSpace G]
+/-- **Every weak Gleason metric is a Gleason metric** after enlarging the constant (README 2.1;
+Tao, preliminary version, Theorem 1.5.5). -/
+theorem IsWeakGleasonMetric.exists_isGleasonMetric [LocallyCompactSpace G]
     {d : G → G → ℝ} {C : ℝ} (h : IsWeakGleasonMetric d C) :
-    ∃ (d' : G → G → ℝ) (C' : ℝ), IsGleasonMetric d' C' :=
+    ∃ C' : ℝ, IsGleasonMetric d C' :=
   sorry
 
-/-- The escape norm of `g` relative to `U` (README 2.2). -/
+/-- The escape norm of `g` relative to `U` (README 2.2; Tao (1.52)): the infimum of
+`1 / (n + 1)` over the `n` with `g ^ i ∈ U` for `1 ≤ i ≤ n`. -/
 noncomputable def escapeNorm (U : Set G) (g : G) : ℝ :=
-  ⨅ n : {n : ℕ // ∀ i ≤ n, g ^ i ∈ U}, (1 / ((n : ℕ) + 1) : ℝ)
+  ⨅ n : {n : ℕ // ∀ i, 1 ≤ i → i ≤ n → g ^ i ∈ U}, (1 / ((n : ℕ) + 1) : ℝ)
 
-/-- **Groups with no small subgroups have weak Gleason metrics** (README 2.2). -/
+/-- **Groups with no small subgroups have weak Gleason metrics** (README 2.2; Tao, preliminary
+version, Theorem 1.5.7). -/
 theorem exists_isWeakGleasonMetric_of_hasNoSmallSubgroups [LocallyCompactSpace G] [T2Space G]
-    [FirstCountableTopology G] (h : HasNoSmallSubgroups G) :
+    (h : HasNoSmallSubgroups G) :
     ∃ (d : G → G → ℝ) (C : ℝ), IsWeakGleasonMetric d C :=
   sorry
 
@@ -146,8 +157,16 @@ def HasSubgroupTrapping (G : Type*) [Group G] [TopologicalSpace G] : Prop :=
   ∀ U ∈ 𝓝 (1 : G), ∃ V ∈ 𝓝 (1 : G),
     ((⨆ H ∈ {H : Subgroup G | (H : Set G) ⊆ V}, H : Subgroup G) : Set G) ⊆ U
 
+/-- **Subgroup trapping gives quotients with no small subgroups** (README 3.2; Tao, preliminary
+version, Proposition 1.5.12). -/
+theorem exists_openSubgroup_quotient_hasNoSmallSubgroups [LocallyCompactSpace G] [T2Space G]
+    (htrap : HasSubgroupTrapping G) {U : Set G} (hU : U ∈ 𝓝 (1 : G)) :
+    ∃ (G' : Subgroup G) (N : Subgroup G') (_ : N.Normal), IsOpen (G' : Set G) ∧
+      IsCompact (N : Set G') ∧ (∀ n ∈ N, (n : G) ∈ U) ∧ HasNoSmallSubgroups (G' ⧸ N) :=
+  sorry
+
 /-- **Every locally compact first countable group has the subgroup trapping property**
-(README 3.3). -/
+(README 3.3; Tao, preliminary version, Proposition 1.5.13). -/
 theorem hasSubgroupTrapping_of_locallyCompact [LocallyCompactSpace G] [T2Space G]
     [FirstCountableTopology G] : HasSubgroupTrapping G :=
   sorry
