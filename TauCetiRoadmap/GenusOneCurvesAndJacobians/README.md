@@ -53,8 +53,9 @@ fibration on `ℙ¹`.
 In characteristic not 2, 3 or 5, the stabilizer of a non-singular model of degree n = 2, …, 5 in
 `𝒢_n`, modulo the central torus
 that acts trivially, is the group of automorphisms of `C_Φ` preserving its hyperplane class, an
-extension of `Aut(E_Φ, O)` by `E_Φ[n]`; its determinant-one part is the theta group, a central
-extension of `E_Φ[n]` by `G_m`. Restricting the correspondence with `ker Ob_n` to soluble and
+extension of `Aut(E_Φ, O)` by `E_Φ[n]`; its determinant-one part, a central extension of `E_Φ[n]`
+by `G_m`, is the theta group of the hyperplane class for n ≤ 4 and a double cover of it for n = 5.
+Restricting the correspondence with `ker Ob_n` to soluble and
 locally soluble models identifies them with `E(K)/nE(K)` and, over a number field, with
 `Sel_n(E/K)`.
 
@@ -538,7 +539,8 @@ For `g = (a, b, c, d, e)` over a commutative ring, define the Cremona–Fisher c
   `g₆(γ ⋆ g)(x, y) = (det γ)⁻³ g₆(g)((x, y)γ)`;
 - the Hessian relation `3g₄ = −(g_xx g_yy − g_xy²)`;
 - the syzygy `27g₆² = g₄³ − 48I g² g₄ − 64J g³` in `ℤ[a, b, c, d, e, x, y]`;
-- `Res(g, g₆) = Δ(g)³`, so over a field g and `g₆` have no common zero in `ℙ¹` when `Δ(g) ≠ 0`.
+- `Res(g, g₆) = Δ(g)³` ([CF], proof of Lemma 3, p. 3, which gives `(4I³ − J²)³/3⁹` with
+  `4I³ − J² = 27Δ(g)`), so over a field g and `g₆` have no common zero in `ℙ¹` when `Δ(g) ≠ 0`.
 
 The seminvariants are `g₄(1, 0) = 3b² − 8ac` and `g₆(1, 0) = b³ + 8a²d − 4abc`.
 
@@ -922,7 +924,7 @@ ramification points. Concretely:
   point `(X : 1 : z)` with `z ≠ 0` this reads `π_{q_O}(X : 1 : z) = 2·(9X, 27z)` in the group of
   nonsingular points of `E_{I,J}(K)`, and in this form it holds for all I, J
   (`covering_linearFactorForm_eq_two_smul`).
-- For a zero r of g over L, choose `γ ∈ GL₂(L)` with `γ ⋆ q_O = g` and `rγ ∝ (1, 0)` (two
+- For a zero r of g over L, choose `γ ∈ GL₂(L)` with `γ ⋆ q_O = g` and `rγ ∝ (1, 0)` (to
   send r to `(1 : 0)`, translate x to clear the `x²y²` coefficient and rescale: a quartic
   `x³y + cxy³ + dy⁴` has `I = −3c`, `J = −27d`); then `ψ_r := φ_O ∘ γ_γ` is an isomorphism
   `C_{g,L} → E_{I,J,L}` with `ψ_r^*ω_E = ω_g/6`, `ψ_r(r) = O` and `π_g = [2] ∘ ψ_r`; the four
@@ -956,7 +958,7 @@ Ceti `WeierstrassCurve.projModel`, `WeierstrassCurve.projModelPoint`.
 Let g be K-soluble with `Δ(g) ≠ 0`, `char K ≠ 2, 3`. Then `π_g(C_g(K))` is a single coset
 `P₀ + 2E(K)` of `2E(K)` in `E(K) = E_{I,J}(K)` (`covering_image_eq_coset`). This is the
 rational-points statement of §3.1 for the model `(0, g)`, transported by the group isomorphism
-`β₂` of convention 9.
+`β₂` of convention 6.
 
 *Needs:* §§3.1, 3.4.
 
@@ -976,10 +978,18 @@ group scheme of Φ and `S_Φ = Stab_Φ ∩ ker(det)`. Prove:
 - `g ↦ γ_g` induces an isomorphism of K-group schemes from `Stab_Φ/Z_n` onto the group scheme
   `Aut(C, H)` of automorphisms of C fixing the class H, and `det g` is the scalar by which `γ_g`
   acts on `ω_Φ` (§1.5).
-- `Aut(C, H)` is an extension of the K-form of `Aut(E, O)` given by the linear parts by the group
-  of translations by `E[n]`; `S_Φ/Z_n` is the translation subgroup, so
-  `S_Φ/Z_n ≅ E[n]` as K-group schemes, and `S_Φ` is a central extension of `E[n]` by `Z_n ≅ G_m`.
-  Over `K̄`, after choosing ψ as in §3.1, `S_Φ` is the theta group `G(L)` of `L = ψ_*O_C(H)`.
+- `Aut(C, H)` is an extension of `Aut(E, O)`, through the linear parts, by the group of
+  translations by `E[n]`; here `Aut(E, O)` is the finite étale K-group scheme of the `β_u` (§0.3)
+  with `u⁴c₄(Φ) = c₄(Φ)` and `u⁶c₆(Φ) = c₆(Φ)`, that is `μ₂`, `μ₄` or `μ₆`, whose `K^s`-points are
+  the group `Aut(E_{K^s}, O)` of EllipticCurves Layer 5 with its Galois action. `S_Φ/Z_n` is the
+  translation subgroup, so `S_Φ/Z_n ≅ E[n]` as K-group schemes, and `S_Φ` is a central extension
+  of `E[n]` by `Z_n ≅ G_m`.
+- Over `K̄`, after choosing ψ as in §3.1, the action on `H⁰(C, H)` maps `S_Φ` onto the theta group
+  `G(L)` of `L = ψ_*O_C(H)`. For n = 2, 3, 4 this is an isomorphism, since `Z_n` acts on
+  `H⁰(C, H)` by `t ↦ tI_n`. For n = 5, `Z_5` acts by `t ↦ t⁻²I₅`, so the kernel is
+  `{[±I₅, I₅]} ≅ μ₂` and `Z_5/μ₂ ≅ G_m`; the commutator pairing of `S_Φ`, with values in
+  `Z_5 ≅ G_m`, is the square of that of `G(L)` up to inversion, so `S_Φ` is a double cover of
+  `G(L)` and not isomorphic to it as a central extension of `E[5]` by `G_m`.
 - `Stab_Φ` is smooth, and on K-points `S_Φ(K)/Z_n(K) = (S_Φ/Z_n)(K) ≅ E(K)[n]` and
   `Stab_Φ(K)/Z_n(K) = Aut(C, H)(K)`.
 - For n = 2 and `Φ = (0, g)`: `[−1, 0, I₂] ∈ Stab_Φ` has determinant −1 and acts on `C_g` as
@@ -1002,12 +1012,19 @@ For the proof:
 - K-points: the sequences `1 → Z_n → S_Φ → E[n] → 1` and `1 → Z_n → Stab_Φ → Aut(C, H) → 1` stay
   exact on K-points because `H¹(K, G_m) = 0`.
 
-*Needs:* §§1.1, 1.2, 1.5, 2.1, 2.4, 3.1; EllipticCurves Layer 2 (`E[n]`) and Layer 5 (`Aut(E, O)`);
-AbelianSchemesAndArithmeticModuli §A3.6 (theta groups); SchemeAndStackFoundations §3.6 (Picard
-torsors of a curve).
+*Needs:* §§0.3, 1.1, 1.2, 1.5, 2.1, 2.4, 3.1; Tau Ceti
+`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsion` (the group scheme `E[n] = ker [n]` of
+`WeierstrassCurve.toEllipticCurveGeom E`, with its points and base change);
+AbelianSchemesAndArithmeticModuli §A3.2 (`E[n]` is finite étale since n is invertible in K, for E
+read as an abelian scheme over K through Tau Ceti's `WeierstrassCurve.toAbelianVariety` and the
+field adapter of §A0.1) and §A3.6 (theta groups); EllipticCurves Layer 2 (`E[N]` as a group of
+points) and Layer 5 (`Aut(E_{K^s}, O)` with its Galois action); SchemeAndStackFoundations §3.6
+(Picard torsors of a curve).
 
 ([BH], Theorem 4.1 and Remarks 4.2–4.3, p. 26 (n = 2), Theorem 4.5, p. 27 (n = 3), Theorem 4.11 and
-Remark 4.13, p. 30 (n = 4), Theorem 4.14 and Remark 4.15, p. 31 (n = 5); [CFONSS1], Lemma 1.8, p. 8, for the translations. [BH] §4, p. 24, assumes
+Remark 4.13, p. 30 (n = 4), Theorem 4.14 and Remark 4.15, p. 31 (n = 5); [CFONSS1], Lemma 1.8 and
+its proof, pp. 7–8, for the translations; [Fi5I], (6), p. 7, and Lemma 5.3 with the paragraph after
+it, pp. 12–13, for the double cover of the theta group when n = 5. [BH] §4, p. 24, assumes
 characteristic not 2, 3 or 5, and so does this section.)
 
 **Checks.**
@@ -1018,6 +1035,9 @@ characteristic not 2, 3 or 5, and so does this section.)
   is not commutative while its image `E[3]` is.
 - `[−1, 0, I₂]` fixes `(0, g)` but not `(P, Q)` with `P ≠ 0`; its image in `Aut(E, O)` is `[−1]`,
   which does not fix ω.
+- n = 5: `[−I₅, I₅]` is the element t = −1 of `Z_5`, of determinant `(−1)¹⁰ = 1`, and acts
+  trivially on `H⁰(C, H)`, so `S_Φ → G(L)` is not injective; for n = 2, 3, 4 the only element of
+  `Z_n` acting trivially on `H⁰(C, H)` is t = 1.
 
 ## Layer 4: models, n-coverings and `H¹(K, E[n])`
 
@@ -1551,8 +1571,8 @@ Not owned here, with owners:
   ArithmeticStatisticsPartI §0.3.
 - Integral orbit counting, the cubic invariant of a binary quartic, `PGL₂`-orbit classification by
   the cubic invariant, integral representatives in the ArithmeticStatistics scaling and the
-  ternary-pair embedding: ArithmeticStatisticsPartII, which consumes §§1.3, 1.6, 1.7, 3.4–3.6, 4.3,
-  4.5 and 7.1–7.3 of this roadmap.
+  ternary-pair embedding: ArithmeticStatisticsPartII, which consumes conventions 2 and 9 and
+  §§1.1, 1.3–1.4, 1.6–1.7, 2.6, 3.1, 3.4–3.6, 4.3, 4.5 and 7.1–7.3 of this roadmap.
 - The correspondence between marked genus-one torsors and `H¹(K, E)`, and vanishing exactly when
   there is a rational point: HeightsRationalPointsAndObstructions §3.17.
 - Pole-divisor degree and `[k(t) : k(f)]`: AlgebraicCurves §3.5; `Height.logHeight₁` on `RatFunc k`
@@ -1592,7 +1612,9 @@ From `TauCeti.AlgebraicGeometry.EllipticCurve.ShortWeierstrass`: `WeierstrassCur
 `WeierstrassCurve.smul_shortCurve`, `WeierstrassCurve.ofCInvariants`. From the
 `TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.*` modules: `WeierstrassCurve.projModel`,
 `WeierstrassCurve.projModelPoint`, `WeierstrassCurve.toEllipticCurveGeom`,
-`WeierstrassCurve.pointAddEquivPicZero`, `WeierstrassCurve.toAbelianVariety`. From the
+`WeierstrassCurve.pointAddEquivPicZero`, `WeierstrassCurve.toAbelianVariety`,
+`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsion` (the group scheme `E[n] = ker [n]`, with its
+points and base change; it asserts no finiteness). From the
 `TauCeti.AlgebraicGeometry.EllipticCurve.Affine.*` modules:
 `WeierstrassCurve.Affine.invariantDifferential`,
 `WeierstrassCurve.Affine.mapSemilinear_translation_invariantDifferential`. From the
@@ -1613,7 +1635,10 @@ x-degree, row-vector substitution, `27Δ = 4I³ − J²` integrally.
 
 ### From AbelianSchemesAndArithmeticModuli
 
-§A3.6: the theta group `G(L)` of a line bundle on an abelian scheme, the central extension
+§A0.1: the field adapter reading an abelian variety over K as an abelian scheme over `Spec K`.
+§A3.2: for an abelian scheme A and `n ≠ 0`, `A[n] = ker [n]` is finite locally free of rank
+`n^{2g}`, finite étale where n is invertible, and its formation commutes with base change; used for
+an elliptic curve over a field in which n is invertible. §A3.6: the theta group `G(L)` of a line bundle on an abelian scheme, the central extension
 `1 → G_m → G(L) → K(L) → 1` and its formation under base change; used over a field for an elliptic
 curve and `L` of degree n, where `K(L) = E[n]`.
 
@@ -1633,7 +1658,7 @@ its base change).
 
 ### From EllipticCurves
 
-Layer 0.5 (translations, Galois actions and descent), Layer 2 (the group scheme `E[n]`), Layer 4
+Layer 0.5 (translations, Galois actions and descent), Layer 2 (`E[N]` as a group of points), Layer 4
 (minimal models over a DVR), Layer 4.5b
 (global equations and global minimal models), Layer 5 (twists and `Aut(E, O)`), Layer 7 (the Kummer
 sequence, `Sel_n`, `Ш` and `WC(E/K)`).
@@ -1691,7 +1716,8 @@ Definition 6.4, p. 41; Proposition 6.7, p. 43; Lemma 6.8, p. 46.
 
 [Fi5I] Tom Fisher. [Invariant theory for the elliptic normal quintic, I. Twists of X(5)](https://arxiv.org/abs/1110.3520).
 arXiv:1110.3520v1 (16 October 2011); Mathematische Annalen 356 (2013), 589–616. Locators use the
-arXiv v1 pagination: Theorem 1.2, p. 2; Theorem 6.1, p. 16; Proposition 7.2, p. 23.
+arXiv v1 pagination: Theorem 1.2, p. 2; (6), p. 7; Lemma 5.3, pp. 12–13; Theorem 6.1, p. 16;
+Proposition 7.2, p. 23.
 
 [Fi5c] Tom Fisher. [Invariant theory for the elliptic normal quintic, II. The covering map](https://arxiv.org/abs/1303.2550).
 arXiv:1303.2550v1 (11 March 2013); Proceedings of the London Mathematical Society (3) 107 (2013),
@@ -1719,8 +1745,8 @@ p. 16; §8, pp. 18–21; Theorem 9.1, p. 21; Propositions 9.2–9.3, p. 22.
 [CFONSS1] J. E. Cremona, T. A. Fisher, C. O'Neil, D. Simon and M. Stoll. [Explicit n-descent on
 elliptic curves, I. Algebra](https://arxiv.org/abs/math/0606580). arXiv:math/0606580v1 (23 June 2006);
 Journal für die reine und angewandte Mathematik 615 (2008), 121–155. Locators use the arXiv v1
-pagination: Introduction, p. 4; §1, pp. 5–14 (Lemma 1.8, Propositions 1.9 and 1.14 and Remark 1.10,
-p. 8; Remark 1.15, pp. 8–9; Proposition 1.19, p. 9); §2 (Lemma 2.1, p. 14; Corollary 2.5 and Remark 2.6, p. 16).
+pagination: Introduction, p. 4; §1, pp. 5–14 (Lemma 1.8, pp. 7–8; Propositions 1.9 and 1.14 and
+Remark 1.10, p. 8; Remark 1.15, pp. 8–9; Proposition 1.19, p. 9); §2 (Lemma 2.1, p. 14; Corollary 2.5 and Remark 2.6, p. 16).
 
 [CFONSS2] J. E. Cremona, T. A. Fisher, C. O'Neil, D. Simon and M. Stoll. [Explicit n-descent on
 elliptic curves, II. Geometry](https://arxiv.org/abs/math/0611606). arXiv:math/0611606v1 (20 November
@@ -1735,7 +1761,7 @@ Mathematics 198 (2005), 366–382.
 
 [CF] J. E. Cremona and T. A. Fisher. [On the equivalence of binary quartics](https://johncremona.github.io/papers/quartequiv.pdf).
 Journal of Symbolic Computation 44 (2009), 673–682. Locators use the page numbers printed on the
-authors' preprint at the link: Section 1, p. 2; Lemma 5, p. 5; Theorem 11, p. 7; Theorem 13, p. 10;
+authors' preprint at the link: Section 1, p. 2; proof of Lemma 3, p. 3; Lemma 5, p. 5; Theorem 11, p. 7; Theorem 13, p. 10;
 §6, Remarks (1)–(2), p. 11.
 
 [We] André Weil. Remarques sur un mémoire d'Hermite. Archiv der Mathematik 5 (1954), 197–202.
@@ -1749,6 +1775,12 @@ Editrice, Pisa, 1989.
 [BS] Manjul Bhargava and Arul Shankar. [Binary quartic forms having bounded invariants, and the
 boundedness of the average rank of elliptic curves](https://arxiv.org/abs/1006.1002v3).
 arXiv:1006.1002v3; Annals of Mathematics 181 (2015), 191–242. Locators use the arXiv v3 pagination.
+
+[BH] Manjul Bhargava and Wei Ho. [Coregular spaces and genus one curves](https://arxiv.org/abs/1306.4424).
+arXiv:1306.4424v1 (19 June 2013); Cambridge Journal of Mathematics 4 (2016), no. 1,
+doi:10.4310/CJM.2016.v4.n1.a1. Locators use the arXiv v1 pagination: §4, p. 24; Theorem 4.1 and
+Remarks 4.2–4.3, p. 26; Theorem 4.5, p. 27; Theorem 4.11 and Remark 4.13, p. 30; Theorem 4.14 and
+Remark 4.15, p. 31.
 
 [Ca] J. W. S. Cassels. *Lectures on Elliptic Curves*. London Mathematical Society Student Texts 24,
 Cambridge University Press, 1991.

@@ -38,8 +38,10 @@ place here:
   (Mathlib has `BrauerGroup`, but not this map), and minimal models of genus-one curves are not in
   the pinned libraries.
 * The stabilizer theorem (README §3.6) and the soluble and locally soluble classes (README §4.5):
-  stabilizer group schemes in `𝒢_n`, the group scheme `E[n]`, theta groups and `Sel_n` as a
-  subgroup of `H¹(K, E[n])` are not in the pinned libraries.
+  stabilizer group schemes in `𝒢_n`, theta groups and the class `ξ_Φ ∈ H¹(K, E[n])` of a model
+  (which needs the curves `C_Φ` as schemes) are not in the pinned libraries. The group scheme
+  `E[n]` (`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsion`) and `Sel_n` as a subgroup of
+  `H¹(K, E[n])` (`WeierstrassCurve.selmerGroup`) are in the pinned Tau Ceti.
 * The Jacobian theorem in arbitrary degree (README §2.7): higher secant varieties, minimal free
   resolutions and the existence of Fisher's matrix Ω are not in the pinned libraries. The invariants
   `c₄(Ω)`, `c₆(Ω)` of an alternating matrix of quadratic forms are defined below, with their
