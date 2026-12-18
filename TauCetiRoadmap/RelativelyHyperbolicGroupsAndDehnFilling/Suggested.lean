@@ -21,8 +21,8 @@ Vocabulary owned elsewhere:
 * GromovHyperbolicGroups (open pull request #7168) and ResidualFinitenessAndSubgroupSeparability
   (open pull request #7164) are not imported; the few definitions used here are copied verbatim
   in marked sections whose docstrings name the owner.
-* CATZeroCubeComplexes owns bounded packing (its §8.3); the definition is copied verbatim in a
-  marked section.
+* CATZeroCubeComplexes, which is not on main, owns bounded packing; its definition
+  is copied verbatim in a marked section.
 
 New here: peripheral structures as finite families with possibly finite members
 (`IsRelativelyHyperbolic`, README 2.1), the cusped space (README 3.2), fillings and
@@ -51,15 +51,23 @@ def IsFineGraph {V : Type*} (K : SimpleGraph V) : Prop :=
   ∀ e ∈ K.edgeSet, ∀ n : ℕ,
     {c : Σ v : V, K.Walk v v | c.2.IsCycle ∧ c.2.length = n ∧ e ∈ c.2.edges}.Finite
 
-/-- The Gromov product `(x|y)_w` for the graph distance of `K`, as a real number. -/
-def graphGromovProduct {V : Type*} (K : SimpleGraph V) (w x y : V) : ℝ :=
-  ((K.dist w x : ℝ) + K.dist w y - K.dist x y) / 2
+/-- The graph distance of a connected simple graph, as a pseudometric on its vertex type. A
+definition, never an instance. -/
+@[instance_reducible]
+def graphPseudoMetricSpace {V : Type*} (K : SimpleGraph V) (hK : K.Connected) :
+    PseudoMetricSpace V where
+  dist x y := K.dist x y
+  dist_self x := by simp
+  dist_comm x y := by rw [SimpleGraph.dist_comm]
+  dist_triangle x y z := by exact_mod_cast hK.dist_triangle
 
-/-- CoarseGeometryOfGroupsDictionary §3.1 applied to the vertex set of a connected graph with its
-graph distance: Gromov's inequality with constant `δ`. -/
+/-- CoarseGeometryOfGroupsDictionary §§3.1 and 6.2: a simple graph is hyperbolic with constant
+`δ` if it is connected and its vertex set with the graph distance satisfies the Dictionary's
+`IsHyperbolicWith`. -/
 def IsHyperbolicGraph {V : Type*} (K : SimpleGraph V) (δ : ℝ) : Prop :=
-  ∀ x y z w : V,
-    min (graphGromovProduct K w x y) (graphGromovProduct K w y z) - δ ≤ graphGromovProduct K w x z
+  ∃ hK : K.Connected,
+    letI := graphPseudoMetricSpace K hK
+    IsHyperbolicWith V δ
 
 /-- CoarseGeometryOfGroupsDictionary §6.2, graph form (Bow12, Definition 2): `G` acts by graph
 automorphisms on a connected, fine, Gromov hyperbolic simple graph with finitely many orbits of
@@ -128,9 +136,14 @@ def profiniteTopology (G : Type*) [Group G] : TopologicalSpace G :=
 closed in the profinite topology. -/
 def IsSeparable {G : Type*} [Group G] (S : Set G) : Prop := IsClosed[profiniteTopology G] S
 
-/-- ResidualFinitenessAndSubgroupSeparability (PR #7164) §1.5: every finitely generated subgroup
-is separable. -/
-def IsLERF (G : Type*) [Group G] : Prop := ∀ H : Subgroup G, H.FG → IsSeparable (H : Set G)
+/-- ResidualFinitenessAndSubgroupSeparability (PR #7164) §1.2: a subgroup is separable when its
+carrier is. The body names this file's copy of `IsSeparable` in place of the original's. -/
+def _root_.Subgroup.IsSeparable {G : Type*} [Group G] (H : Subgroup G) : Prop :=
+  TauCetiRoadmap.RelativelyHyperbolicGroupsAndDehnFilling.IsSeparable (H : Set G)
+
+/-- ResidualFinitenessAndSubgroupSeparability (PR #7164) §1.5: a group is LERF when every finitely
+generated subgroup is separable. -/
+def IsLERF (G : Type*) [Group G] : Prop := ∀ H : Subgroup G, H.FG → H.IsSeparable
 
 end ResidualFiniteness
 
@@ -296,14 +309,18 @@ theorem IsRelQuasiconvex.inf {P : ι → Subgroup G} (hP : IsRelativelyHyperboli
     {H K : Subgroup G} (hH : IsRelQuasiconvex P H) (hK : IsRelQuasiconvex P K) :
     IsRelQuasiconvex P (H ⊓ K) := sorry
 
-/-- README 6.2 (Hruska, Theorem 9.1): a relatively quasiconvex subgroup is relatively hyperbolic
-relative to representatives of the `H`-conjugacy classes of its infinite intersections with
-conjugates of peripheral subgroups. -/
+/-- README 6.2 (Hruska, Theorem 9.1; AGM16, Theorem 7.6 and Remark 7.7): a finitely generated
+relatively quasiconvex subgroup is relatively hyperbolic relative to a family `D` of intersections
+with conjugates of peripheral subgroups, such that every infinite such intersection is
+`H`-conjugate to a member of `D`. -/
 theorem IsRelQuasiconvex.exists_isRelativelyHyperbolic {P : ι → Subgroup G}
     (hP : IsRelativelyHyperbolic G P) {H : Subgroup G} (hH : IsRelQuasiconvex P H)
     (hfg : Group.FG H) :
     ∃ (κ : Type u) (D : κ → Subgroup H), IsRelativelyHyperbolic H D ∧
-      ∀ k, ∃ i, ∃ g : G, (D k).map H.subtype = H ⊓ (P i).map (MulAut.conj g).toMonoidHom := sorry
+      (∀ k, ∃ i, ∃ g : G, (D k).map H.subtype = H ⊓ (P i).map (MulAut.conj g).toMonoidHom) ∧
+      ∀ i (g : G), ((H ⊓ (P i).map (MulAut.conj g).toMonoidHom : Subgroup G) : Set G).Infinite →
+        ∃ k, ∃ h : H, ((D k).map H.subtype).map (MulAut.conj (h : G)).toMonoidHom =
+          H ⊓ (P i).map (MulAut.conj g).toMonoidHom := sorry
 
 /-- README 6.3 (AGM16, Proposition 7.5; Hruska, Theorem 1.5): in a hyperbolic group, a
 quasiconvex subgroup is relatively quasiconvex for every relatively hyperbolic structure. -/
@@ -313,14 +330,14 @@ theorem isRelQuasiconvex_of_isQuasiconvex [IsHyperbolicGroup G] {n : ℕ}
 
 end Layer6
 
-/-! ## Copied from CATZeroCubeComplexes §8.3: bounded packing -/
+/-! ## Copied from CATZeroCubeComplexes: bounded packing -/
 
 section BoundedPacking
 
 variable {G : Type u} [Group G]
 
-/-- CATZeroCubeComplexes §8.3 owns this definition; copied verbatim from it (that roadmap is not
-on main).
+/-- CATZeroCubeComplexes owns this definition, with its general-group lemmas; copied verbatim from
+it (that roadmap is not on main).
 
 README 8.3 (HW, Definition 3.26): `H` has bounded packing if, for a finite generating family
 and every `D`, families of left cosets of `H` that are pairwise at word distance less than `D`
