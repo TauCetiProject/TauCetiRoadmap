@@ -45,11 +45,14 @@ Chern classes.
   its stabilisers `Γ_i`, the space `S(J, M)` of algebraic modular forms, and the quotient measure on
   `G(F)A_∞\G(𝔸)`.
 * Good invariant metrics and Hirzebruch–Mumford proportionality (10.1, 10.2): for a Shimura datum
-  with a neat level and a smooth projective toroidal compactification with simple normal crossings
-  boundary, the invariant metric on an automorphic vector bundle is good relative to the canonical
-  extension, and every top-degree Chern number of canonical extensions is `κ_K` times the
-  corresponding Chern number of the homogeneous bundles on the compact dual. It lacks Shimura
-  varieties, toroidal compactifications, automorphic vector bundles with their canonical
+  `(G, X)` with a neat level and a smooth projective toroidal compactification with simple normal
+  crossings boundary, the invariant metric on the automorphic vector bundle of a representation of
+  the parabolic subgroup stabilising a point of the compact dual, trivial on its unipotent radical
+  and unitary on the stabiliser `K_∞¹` of a point of `X` in the subgroup `G(ℝ)¹` of `G(ℝ)` on
+  which every character of `G` defined over `ℚ` has absolute value one, is good relative to the
+  canonical extension, and every top-degree Chern number of canonical extensions of such bundles is `κ_K`
+  times the corresponding Chern number of the homogeneous bundles on the compact dual. It lacks
+  Shimura varieties, toroidal compactifications, automorphic vector bundles with their canonical
   extensions and invariant metrics, good metrics, compact duals, Chern classes and Chern numbers,
   topological Euler characteristics of complex varieties, and flag bundles; pure Shimura data are
   at the pin (`TauCeti.Shimura.PureDatum`, in
