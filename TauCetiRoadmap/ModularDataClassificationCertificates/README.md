@@ -1627,3 +1627,61 @@ generic categorical theorems retain their existing owners.
 
 Authorship: Jin-Cheng Guu, with sol 6.1 assistance for the original roadmap
 campaign. Mathematical sources: the papers and textbook above.
+
+### 3.4.2 A finite-kernel supplier from actual shifted injectivity
+
+This is a conditional consumer of the principal-map owner's analytic work.
+It does not assume finite-dimensionality in order to prove it, and it does not
+identify a formal or fitted series with an actual modular form.
+
+**Statement and assumptions.** Fix an admissible multiplier (ρ,w), diagonal T,
+and a specified exponent λ with exp(2πiλ)=T. Let W be the same space of actual
+forms holomorphic throughout the upper half-plane and meromorphic at the cusp.
+Use q=exp(2πiτ), the complete λ-gauged Laurent coefficients aₙ(F)∈ℂᵈ,
+and the inclusive actual principal map P_λ extracting n≤0. The coefficient
+maps must be linear and refer to that same actual function. Supply an integer
+S≥0 such that P_(λ+S·I) is injective on W, together with the complete gauge
+shift aₘ^(λ+S)(F)=aₘ₊ₛ^λ(F). Then
+
+J:ker P_λ→(ℂᵈ)ˢ,  F↦(a₁(F),…,aₛ(F))
+
+is linear and injective. Consequently ker P_λ is finite-dimensional and
+dim ker P_λ≤dS. At S=0 the conclusion is ker P_λ=0. No principal-image
+surjectivity, reconstruction existence or cokernel conclusion follows here.
+
+**Proof.** If F∈ker P_λ and J(F)=0, then aₙ^λ(F)=0 for n≤0 and for
+1≤n≤S. For every m≤0, the shifted coefficient aₘ^(λ+S)(F)=aₘ₊ₛ^λ(F)
+therefore vanishes. Thus the actual P_(λ+S·I)(F)=0, and its supplied
+injectivity gives F=0. Apply this argument to F−G to prove injectivity of J.
+The injection into (ℂᵈ)ˢ gives finite-dimensionality and the dimension bound.
+The algebraic deduction uses only linearity and finite coefficient separation;
+it cannot establish the analytic shifted-injectivity premise.
+
+**Source and limitation.** Gannon, arXiv:1310.4458, Definitions2.1–2.2
+(pp.5–6), equation(23) (p.10), and Theorem3.2 (p.11) use this actual space,
+any diagonal exponent, and the inclusive principal map. Theorem3.2(a)
+asserts finite-dimensional kernel and cokernel for every exponent; (b) asserts
+that bijective exponents exist. Finite image, unitarity and irreducibility
+are not extra hypotheses of that assertion. Page12 explicitly gives a sketch
+and refers to [6] for the complete proof; [6] on p.37 is Bántay–Gannon,
+“in preparation”. The high-real-part injectivity step in this version supplies
+neither a numerical threshold nor a complete high-decay proof. Lemma3.2's
+finite-dimensionality is derived from Theorem3.2 and is not an independent
+way to discharge the shifted-injectivity premise. The source statement,
+its proof availability, and a native proof remain separate statuses.
+
+**Owner, dependencies and acceptance.** PrincipalPartsOfVectorValuedModularForms
+retains ownership of the actual W and principal maps, linear coefficient
+interpretation, full gauge shift and analytic injectivity at a supplied S.
+This roadmap owns the generic truncation connection; native finite-dimensional
+algebra owns its injection-to-dimension deduction. Verify those four suppliers
+independently on the same W, exponent and coordinate before applying J. In
+particular, deriving shifted injectivity from a finite kernel that is already
+assumed would make this route circular. Check every inclusive coefficient,
+including degree zero, and preserve S=0, d=0 in the abstract algebra, and any
+nonzero-kernel case. The actual admissible source has positive rank d.
+Record source statement, analytic proof, native proof, public delivery and
+upstream acceptance separately. A conditional dS is not an effective uniform
+bound in rank, a finite candidate catalogue, or a proof of row7. Once the
+actual suppliers are proved, this route can feed row3's bounded exact sequence
+and row4's coefficient separation without replacing either owner.
