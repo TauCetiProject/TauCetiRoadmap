@@ -497,7 +497,7 @@ Outside this roadmap:
 
 ### From TransitiveModelsAndAbsoluteness
 
-- §0.1 (`ZFClass.IsTransitive`, prototyped as `IsTransitiveClass`, and the structure on a class),
+- §0.1 (`ZFClass.IsTransitive` and the structure on a class),
   §0.2 (`IsCardinalIn` and its agreement with Mathlib's notions in the universe), §1.2 (upward
   preservation of `Σ₁` formulas by inclusions of transitive classes), §1.4 (recursion and its
   absoluteness in transitive models of ZF), §2.1 (the criteria for the axioms), §2.4

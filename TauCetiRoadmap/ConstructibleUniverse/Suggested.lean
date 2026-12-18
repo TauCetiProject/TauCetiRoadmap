@@ -76,7 +76,7 @@ noncomputable def constructibleSucc (κ : Ordinal.{0}) : Ordinal.{0} :=
   sInf {μ | κ < μ ∧ IsCardinalIn constructibleUniverse μ}
 
 /-- README 0.3. -/
-theorem isTransitiveClass_constructibleUniverse : IsTransitiveClass constructibleUniverse := sorry
+theorem isTransitiveClass_constructibleUniverse : ZFClass.IsTransitive constructibleUniverse := sorry
 
 /-- README 0.3. -/
 theorem mem_constructible_iff {x : ZFSet.{0}} {α : Ordinal.{0}} :
@@ -93,7 +93,7 @@ theorem isClub_setOf_constructible_elementary :
 theorem isInnerModel_constructibleUniverse : IsInnerModel constructibleUniverse := sorry
 
 /-- Absoluteness of the hierarchy (README 1.3), in the form for transitive models of ZF. -/
-theorem constructible_mem_of_model_zf {M : Set ZFSet.{0}} (hM : IsTransitiveClass M)
+theorem constructible_mem_of_model_zf {M : Set ZFSet.{0}} (hM : ZFClass.IsTransitive M)
     [M ⊨ Theory.zf] {α : Ordinal.{0}} (hα : α.toZFSet ∈ M) : constructible α ∈ M := sorry
 
 /-- Minimality of `L` (README 1.3). -/
