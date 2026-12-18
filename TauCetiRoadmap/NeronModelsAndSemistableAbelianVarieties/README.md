@@ -3715,7 +3715,8 @@ property is independent of the chosen minimal model (Bosch–Lütkebohmert–Ray
 pp. 20–23). The smooth-locus comparison 2.7 is stated over an arbitrary discrete valuation
 ring, so it is applied over `R` itself, with no passage to a larger residue field.
 *Needs:* 1.8, 2.7; Mathlib `WeierstrassCurve.HasGoodReduction`,
-`hasGoodReduction_iff_isElliptic_reduction`; EllipticCurves Layer 4; ModularCurves Layer 1.
+`hasGoodReduction_iff_isElliptic_reduction`; EllipticCurves Layer 4; ModularCurves Layer 1;
+AbelianSchemesAndArithmeticModuli A0.1 (abelian schemes), A1.6 (relative elliptic equivalence).
 
 *Lean:* `EquationGoodComparison` in `Suggested.lean` states these equivalences for every DVR
 and minimal elliptic equation. It expresses the abelian-scheme model as an object of
@@ -4556,6 +4557,10 @@ the Galois representation on `T_ℓ(E)`.
 The abelian-variety carrier and base change are in
 `TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean`; its rigidity supplier is
 `TauCeti.AlgebraicGeometry.isMonHom_of_one_hom` in `AbelianVariety/Hom/Rigidity.lean`.
+The abelian-scheme carrier of AbelianSchemesAndArithmeticModuli A0.1 is
+`TauCeti.AlgebraicGeometry.AbelianScheme`, in `TauCeti/AlgebraicGeometry/AbelianScheme/Basic.lean`:
+a group object of `Over S` whose structure morphism is proper and smooth with geometrically
+connected fibres.
 `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, in
 `TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny/Basic.lean`, is the predicate that the underlying
 scheme morphism of a homomorphism is finite and surjective; it includes inseparable isogenies,
