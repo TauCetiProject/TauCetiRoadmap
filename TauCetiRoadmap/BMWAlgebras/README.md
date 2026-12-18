@@ -335,8 +335,8 @@ anti-involution `∗` of 1.1 and cell poset `Ŵ_n = {(μ, l) : 0 ≤ l ≤ ⌊n/
 change `TauCeti.CellularBasis.baseChange`. Prove that restrictions of cell modules from `BW_{n+1}`
 to `BW_n` have order-preserving cell filtrations (Corollary 6.17). At `q = 1`, `ζ = 1` this is the
 cellular basis of the Brauer algebra (Enyang–Goodman §6.3), transported along 4.1. Xi (2000) and
-Enyang (2004) gave earlier cellular structures on `BW_n`; this roadmap uses Enyang–Goodman's because it is proved over the generic ring `R₀` and specializes to the Brauer
-algebra.
+Enyang (2004) gave earlier cellular structures on `BW_n`; this roadmap uses Enyang–Goodman's
+because it is proved over the generic ring `R₀` and specializes to the Brauer algebra.
 
 *Needs:* 1.1, 1.2, 3.3, 4.1; Tau Ceti `TauCeti.CellularBasis`, `TauCeti.CellularBasis.CellModule`,
 `TauCeti.CellularBasis.baseChange`, the Murphy basis of the Hecke algebra
