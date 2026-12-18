@@ -541,8 +541,8 @@ Prove, for a relatively hyperbolic `(G, P)` and relatively quasiconvex `H`:
 
 - `H` is relatively hyperbolic relative to representatives of the `H`-conjugacy classes of its
   infinite intersections with conjugates of members of `P` (Hruska, Theorem 9.1; AGM16, Theorem 7.6
-  and Remark 7.7); `H` is finitely generated if and only if those intersections are (Hruska,
-  Corollary 9.2), so `H` is finitely generated when the members of `P` are slender;
+  and Remark 7.7); every relatively quasiconvex subgroup is finitely generated if and only if
+  every member of `P` is slender (Hruska, Corollary 9.2);
 - a relatively quasiconvex subgroup of `H` for this structure is relatively quasiconvex in `G`
   (Hruska, Corollary 9.3); intersections of relatively quasiconvex subgroups are relatively
   quasiconvex (Hruska, Corollary 9.5);
