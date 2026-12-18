@@ -30,8 +30,9 @@ The headline theorems are these.
   exactly when these sets are equal.
 - **Recognition from a presentation.** A monoid presentation with one relation
   `a * f(a, b) = b * f(b, a)` for each pair of generators presents a Garside monoid as soon as
-  word reversing satisfies the cube condition on a finite set of words closed under reversing and
-  a word `Ω` plays the part of `Δ` there (Dehornoy).
+  the closure of the generators under the complement operation of word reversing is finite, word
+  reversing satisfies the cube condition on that closure, and a word `Ω` plays the part of `Δ`
+  there (Dehornoy).
 - **Artin monoids.** For every Coxeter matrix the Artin monoid is cancellative, any two elements
   have a left gcd, two elements with a common right multiple have a right lcm, and the standard
   generators indexed by a set `T` have a common multiple exactly when the parabolic subgroup `W_T`
@@ -85,8 +86,8 @@ type.
   operation is `b / a`, with `(b / a) * a = a ∨_R b`.
 - **Enveloping group.** The *enveloping group* of a monoid `M` is the group presented by the
   elements of `M` as generators and the multiplication table of `M` as relations, with its
-  homomorphism `η : M →* EnvelopingGroup M`. It is called the *group of fractions* of `M` when `M`
-  is cancellative and any two elements have a common right multiple.
+  homomorphism `η : M →* EnvelopingGroup M` (`EnvelopingGroup.of`). It is called the *group of
+  fractions* of `M` when `M` is cancellative and any two elements have a common right multiple.
 - **Garside element.** `Δ` denotes the chosen Garside element of a Garside monoid. A *simple
   element* is a left divisor of `Δ`. For a simple element `s`, `∂ s` is the element with
   `s * ∂ s = Δ`. The automorphism `τ` is defined by `x * Δ = Δ * τ x`, so that `τ x = Δ⁻¹ * x * Δ`
@@ -116,8 +117,9 @@ For a monoid `M`, prove the basic theory of `≤_L` and of the norm.
 
 - `≤_L` is reflexive and transitive, and `a ≤_L b` implies `c * a ≤_L c * b`. If `M` is left
   cancellative, `c * a ≤_L c * b` implies `a ≤_L b`.
-- `‖1‖ = 0`, `‖x‖ ≥ 1` for `x ≠ 1` when `M` has no unit other than `1`, and
-  `‖x‖ + ‖y‖ ≤ ‖x * y‖`.
+- `‖x‖ ≥ 1` for `x ≠ 1`, and `‖x‖ + ‖y‖ ≤ ‖x * y‖`. The norm `‖1‖` is `0` or `⊤`, and it is `0`
+  exactly when `x * y = 1` implies `x = 1` and `y = 1`, in particular when `M` is left
+  cancellative and `1` is its only unit.
 - If `M` is atomic, then `1` is its only unit, `≤_L` and `≤_R` are partial orders in which every
   nonempty set has a minimal element and the set of divisors of an element has bounded norm,
   every element is a product of `‖x‖` atoms, and a subset generates `M` as a monoid exactly when
@@ -138,6 +140,9 @@ For a monoid `M`, prove the basic theory of `≤_L` and of the norm.
   factors counted with multiplicity.
 - The monoid `ℚ≥0` under addition has no atoms and `‖x‖ = ⊤` for `x ≠ 0`, although `0` is its only
   unit: atomicity is strictly stronger than having no nontrivial unit.
+- In the bicyclic monoid presented by `p`, `q` with `p * q = 1`, the only unit is `1`, since
+  `q * p ≠ 1`, and yet `1 = p ^ k * q ^ k` is a product of `2 * k` elements other than `1` for
+  every `k`, so `‖1‖ = ⊤`. The monoid is not left cancellative: `p * (q * p) = p * 1`.
 - In the monoid presented by `a`, `b` with the relation `a * b * a = b ^ 2`, the homomorphism `ν`
   with `ν a = 1`, `ν b = 2`, is well defined since both sides of the relation have value `4`. It
   gives `‖x‖ ≤ ν x`, so the monoid is atomic, although the relation does not preserve word length.
@@ -193,14 +198,14 @@ orders. In a Gaussian monoid prove the formula linking the four operations (Deho
 ### 1.3 Ore's theorem and the enveloping group
 
 Define `EnvelopingGroup M` for a monoid `M` as a quotient of `FreeGroup M`, with
-`η : M →* EnvelopingGroup M`, and prove its universal property: composition with `η` is a
-bijection from group homomorphisms `EnvelopingGroup M →* H` to monoid homomorphisms `M →* H`, for
-every group `H`. Prove that it is functorial in `M`, that `η` is an isomorphism when `M` is a
-group, and that the enveloping group of `PresentedMonoid rels` is the group presented by the same
-generators and relations.
+`η : M →* EnvelopingGroup M` (`EnvelopingGroup.of`), and prove its universal property: composition
+with `η` is a bijection from group homomorphisms `EnvelopingGroup M →* H` to monoid homomorphisms
+`M →* H`, for every group `H`. Prove that it is functorial in `M`, that `η` is an isomorphism when
+`M` is a group, and that the enveloping group of `PresentedMonoid rels` is the group presented by
+the same generators and relations.
 
 Prove Ore's theorem. Let `M` be cancellative and suppose any two elements have a common right
-multiple.
+multiple. `EnvelopingGroup.ore` states the first item and the first half of the second.
 
 - `η` is injective.
 - Every element of `EnvelopingGroup M` is `η a * (η b)⁻¹` with `a, b : M`, and
@@ -215,7 +220,7 @@ prove that `OreLocalization (⊤ : Submonoid M) M` is a group, that
 `OreLocalization.numeratorHom` is injective, and that the universal property identifies it with
 `EnvelopingGroup M`; apply this to `Mᵐᵒᵖ` to obtain the statements above.
 
-Prove the converse direction used in §2.4: if `G` is a group and `P` a submonoid with
+Prove the converse direction used in §2.3: if `G` is a group and `P` a submonoid with
 `P ⊔ P⁻¹` generating and any two elements of `P` having a common right multiple in `P`, then the
 map `EnvelopingGroup P →* G` induced by the inclusion is an isomorphism.
 
@@ -242,16 +247,20 @@ For a monoid `M`, an element `Δ` is a *Garside element* when its left divisors 
 divisors are the same elements, they are finitely many, and they generate `M`. A *Garside monoid*
 is a Gaussian monoid with a chosen Garside element (Dehornoy, Définition 1.4; this is
 Definition I.2.1 of Dehornoy, Digne, Godelle, Krammer and Michel, whose condition on a function
-`λ` is atomicity by Dehornoy and Paris, Proposition 2.1). Define the
-predicate `IsGarsideElement Δ` and the class `GarsideMonoid M`, which extends `CancelMonoid M` and
-carries `Δ`. Write `S` for the set of simple elements, the divisors of `Δ`.
+`λ` is atomicity by Dehornoy and Paris, Proposition 2.1). Define the predicates
+`IsGarsideElement Δ` and `IsGarsideMonoid Δ`; the second says that `M` is cancellative, that a
+function `ν` as in the criterion of §1.1 exists, that any two elements have a right lcm, a left
+gcd, a left lcm and a right gcd, and that `Δ` is a Garside element. Define a class of Garside
+monoids, extending `CancelMonoid M` and carrying `Δ` with a proof of `IsGarsideMonoid Δ`. Write
+`S` for the set of simple elements, the divisors of `Δ`.
 
 Prove the first consequences.
 
 - A Garside monoid is finitely generated, has finitely many atoms, every atom is simple, and any
   two elements have a common right multiple and a common left multiple.
 - For every `k ≥ 1`, `Δ ^ k` is a Garside element, and its set of divisors is `S ^ k`, the set of
-  products of `k` simple elements (Dehornoy, Lemme 2.2).
+  products of `k` simple elements (Dehornoy, Lemme 2.2(i) for the inclusions and Lemme 2.4(i) for
+  the equalities).
 - The trivial monoid is a Garside monoid with `Δ = 1`, and it is the only one in which `Δ = 1`.
 - The product of two Garside monoids is a Garside monoid with Garside element `(Δ, Δ)`, and its
   simple elements are the pairs of simple elements.
@@ -283,7 +292,8 @@ Lemme 2.2).
   `S` onto `S` and atoms to atoms, fixes `Δ`, preserves `≤_L`, `≤_R`, the four lattice operations
   and the norm, and satisfies `τ s = ∂ (∂ s)` on `S`.
 - `τ` has finite order `e`, the order of the permutation it induces on the atoms, and `Δ ^ e` is
-  central in `M`.
+  central in `M` (`IsGarsideMonoid.exists_pow_mem_center` states that some positive power of `Δ`
+  is central).
 - `x \ y ∈ S` for every `x ∈ M` and `y ∈ S`, and every `x : M` is a left divisor and a right
   divisor of `Δ ^ ‖x‖`.
 
@@ -312,7 +322,8 @@ Prove the two characterisations.
 Let `M` be a Garside monoid and `G` its group of fractions, with `M` identified with its image.
 
 - `η : M →* G` is injective, and `G` is generated by the atoms of `M`.
-- Every `g : G` is `Δ ^ (-k) * a` with `k : ℕ` and `a ∈ M`, and also `a' * Δ ^ (-k)`.
+- Every `g : G` is `Δ ^ (-k) * a` with `k : ℕ` and `a ∈ M` (`IsGarsideMonoid.exists_eq_zpow_mul`),
+  and also `a' * Δ ^ (-k)`.
 - `τ` extends to the inner automorphism `g ↦ Δ⁻¹ * g * Δ` of `G`, and `Δ ^ e` is central in `G`.
 - Define `g ≤_L h` on `G` by `g⁻¹ * h ∈ M` and `g ≤_R h` by `h * g⁻¹ ∈ M`. Each is a lattice order
   on `G` that restricts to the divisibility order of `M`; `≤_L` is invariant under left
@@ -323,7 +334,8 @@ Let `M` be a Garside monoid and `G` its group of fractions, with `M` identified 
   `g = a'⁻¹ * b'` with `a', b' ∈ M` then `a' = c * a` and `b' = c * b` for some `c ∈ M`.
 - **Torsion.** `G` is torsion free: if `g ^ n = 1` with `n ≥ 1`, the element
   `h = 1 ∨_L g ∨_L ⋯ ∨_L g ^ (n - 1)` satisfies `g * h = h`, since left multiplication by `g`
-  permutes the elements whose join is taken (Paris, survey, Proposition 4.4).
+  permutes the elements whose join is taken (Paris, survey, Proposition 4.4;
+  `IsGarsideMonoid.eq_one_of_isOfFinOrder`).
 
 Define a *Garside structure* on a group `G` to be a submonoid `P` and an element `Δ ∈ P` such that
 the relation `g⁻¹ * h ∈ P` is a lattice order on `G`, the set of `s` with `1 ≤_L s ≤_L Δ` is finite
@@ -341,9 +353,13 @@ and the map `EnvelopingGroup P →* G` is an isomorphism.
   the group of fractions of two Garside monoids that are not isomorphic: the second has a
   homomorphism to `ℕ` taking both atoms to `1`, and the first has none.
 - A nontrivial finite group has no Garside structure, since it has torsion.
-- Torsion freeness here means that no element other than `1` satisfies `IsOfFinOrder`. Roots are
-  not unique: in the group `x * y * x = y * x * y`, `(x * y) ^ 3 = (y * x) ^ 3 = Δ ^ 2` and
-  `x * y ≠ y * x`, so Mathlib's `IsMulTorsionFree`, injectivity of every power map, fails.
+- Torsion freeness here means that no element other than `1` satisfies `IsOfFinOrder`. For a group
+  this is equivalent to Mathlib's `IsMulTorsionFree`, which asks `a ^ n = b ^ n → a = b` for
+  `n ≠ 0` only of commuting `a` and `b`: for those, `(a * b⁻¹) ^ n = 1`. Roots of elements that do
+  not commute are not unique: in the group `x * y * x = y * x * y`,
+  `(x * y) ^ 3 = (y * x) ^ 3 = Δ ^ 2` and `x * y ≠ y * x`. These two do not commute: under
+  `x ↦ [[1, 1], [0, 1]]` and `y ↦ [[1, 0], [-1, 1]]` into `SL(2, ℤ)`, `(x * y) * (y * x)` and
+  `(y * x) * (x * y)` go to `[[-1, 0], [-2, -1]]` and `[[-1, 2], [0, -1]]`.
 
 *Needs:* §§1.2, 1.3, 2.2; Mathlib `Subgroup.closure`, `MulAut.conj`, `Subgroup.center`,
 `IsOfFinOrder`.
@@ -390,11 +406,12 @@ Let `G` be the group of fractions of a Garside monoid `M` with more than one ele
 `Δ ≠ 1`. For the trivial monoid the exponent `p` below is not determined.
 
 - **Normal form.** Every `g : G` is uniquely `Δ ^ p * x₁ * ⋯ * x_r` with `p : ℤ`, `r ≥ 0`, each
-  `x_i` simple and different from `1` and `Δ`, and each pair `(x_i, x_(i+1))` left weighted. This
-  is the *left normal form*; define `inf g = p`, the *canonical length* `ℓ_c g = r` and
-  `sup g = p + r`.
+  `x_i` simple and different from `1` and `Δ`, and each pair `(x_i, x_(i+1))` left weighted
+  (`IsGarsideMonoid.existsUnique_leftNormalForm`). This is the *left normal form*; define
+  `inf g = p`, the *canonical length* `ℓ_c g = r` and `sup g = p + r`.
 - `inf g` is the greatest `p` with `Δ ^ p ≤_L g` and `sup g` is the least `q` with
-  `g ≤_L Δ ^ q`. If `g = Δ ^ p' * y₁ * ⋯ * y_k` with the `y_i` simple, then `p' ≤ inf g` and
+  `g ≤_L Δ ^ q`; these two descriptions are the definitions `garsideInf Δ g` and
+  `garsideSup Δ g`. If `g = Δ ^ p' * y₁ * ⋯ * y_k` with the `y_i` simple, then `p' ≤ inf g` and
   `p' + k ≥ sup g`.
 - `g ∈ M` exactly when `inf g ≥ 0`, and then the left normal form is the greedy normal form of
   §3.1 with its initial factors `Δ` collected.
@@ -408,13 +425,12 @@ Let `G` be the group of fractions of a Garside monoid `M` with more than one ele
   simple and not `1`, `x₁ ∧_L y₁ = 1`, and `(x_i, x_(i+1))` and `(y_i, y_(i+1))` left weighted
   (Dehornoy, Proposition 3.9). Here `x₁ * ⋯ * x_p` and `y₁ * ⋯ * y_q` are the greedy normal forms
   of the denominator and numerator of the irreducible fraction of §2.3.
-- **Word problem.** Define a function `normalForm` on lists of pairs of a simple element and a
-  sign, built only from the multiplication table of `S` where the product is simple, the meet
+- **Word problem.** Define a function, the *normal form map*, on lists of pairs of a simple element
+  and a sign, built only from the multiplication table of `S` where the product is simple, the meet
   `∧_L` on `S`, and the maps `∂` and `τ` on `S`, by local sliding and the inverse formula. Prove
   that it returns the left normal form of the product, so that two such words represent the same
-  element of `G` exactly when their values under `normalForm` are equal. With `S` given as a
-  `Fintype` with decidable equality and these operations computable, this decides equality in
-  `G`.
+  element of `G` exactly when their values under the normal form map are equal. With `S` given as a
+  `Fintype` with decidable equality and these operations computable, this decides equality in `G`.
 
 **Checks.**
 
@@ -442,10 +458,11 @@ factor* is `φ g = x_r`; for `r = 0` put `ι g = 1` and `φ g = Δ`. Define the 
 - `inf`, `sup` and `ℓ_c` are bounded on a conjugacy class in the sense that `inf` has a maximum
   `inf_s g` and `sup` has a minimum `sup_s g` over the conjugates of `g`.
 - **Super summit set.** `SSS g` is the set of conjugates `h` of `g` with `inf h = inf_s g` and
-  `sup h = sup_s g`. It is nonempty and finite, it equals the set of conjugates of least
-  canonical length, and it is stable under `c`, `d` and `τ` (Dehornoy, Digne, Godelle, Krammer and
-  Michel, Corollary VIII.2.12 and the proof of Proposition VIII.2.20; Franco and
-  González-Meneses, Proposition 3.5).
+  `sup h = sup_s g` (`superSummitSet Δ g`). It is nonempty and finite
+  (`IsGarsideMonoid.nonempty_superSummitSet`, `IsGarsideMonoid.finite_superSummitSet`), it equals
+  the set of conjugates of least canonical length, and it is stable under `c`, `d` and `τ`
+  (Dehornoy, Digne, Godelle, Krammer and Michel, Corollary VIII.2.12 and the proof of Proposition
+  VIII.2.20; Franco and González-Meneses, Proposition 3.5).
 - **Reaching it.** If `inf g < inf_s g` then `inf (c ^ k g) > inf g` for `k = ‖Δ‖`, and if
   `sup g > sup_s g` then `sup (d ^ k g) < sup g` for `k = ‖Δ‖` (Dehornoy, Digne, Godelle, Krammer
   and Michel, Proposition VIII.2.5 and Corollary VIII.2.10, where `‖Δ‖` is the right height of
@@ -455,7 +472,8 @@ factor* is `φ g = x_r`; for `r = 0` put `ι g = 1` and `φ g = Δ`. Define the 
   `h` and `h ^ a` lie in `SSS g` with `a` in the monoid, then `h ^ (H a)` lies in `SSS g`
   (Dehornoy, Digne, Godelle, Krammer and Michel, Lemma VIII.2.19). Consequently any two elements
   of `SSS g` are joined by a chain of conjugations by simple elements all of whose members lie in
-  `SSS g` (Franco and González-Meneses, Proposition 3.7).
+  `SSS g` (Franco and González-Meneses, Proposition 3.7;
+  `IsGarsideMonoid.reflTransGen_superSummitSet`).
 - **Conjugacy problem.** `g` and `h` are conjugate exactly when `SSS g = SSS h`, exactly when
   `SSS g` meets `SSS h`. With the lattice operations on `S` computable, `SSS g` is computable by
   closing one of its elements under conjugation by simple elements, so conjugacy in `G` is
@@ -589,12 +607,13 @@ condition *on a set* `X` of words when it does so at every triple from `X`.
 
 For `M : CoxeterMatrix B` define `ArtinMonoid M`, written `A⁺(M)`, as the `PresentedMonoid` on `B`
 with one relation between the words `CoxeterSystem.braidWord M i j` and
-`CoxeterSystem.braidWord M j i` for each pair `i`, `j`; for `M i j = 0` both words are empty and
-the relation is trivial. Write `σ i` for the image of the letter `i`.
+`CoxeterSystem.braidWord M j i` for each pair `i`, `j` (the relation `artinMonoidRel M`); for
+`M i j = 0` both words are empty and the relation is trivial. Write `σ i` for the image of the
+letter `i` (`ArtinMonoid.gen M i`).
 
 - **Universal property.** For a monoid `N`, monoid homomorphisms `A⁺(M) →* N` correspond to
   functions `f : B → N` satisfying `TauCeti.ArtinGroup.IsLiftable M f`, the same predicate as for
-  the Artin group.
+  the Artin group (`ArtinMonoid.existsUnique_lift`).
 - The homomorphism `A⁺(M) →* A(M)` fixing the generators identifies `A(M)` with the enveloping
   group of `A⁺(M)`. The homomorphism `θ : A⁺(M) →* W`, `σ i ↦ s i`, is surjective.
 - **Length.** There is a homomorphism `lg : A⁺(M) →* Multiplicative ℕ` with `lg (σ i) = 1`. So
@@ -608,7 +627,8 @@ the relation is trivial. Write `σ i` for the image of the letter `i`.
   `θ (κ w) = w`, `lg (κ w) = ℓ w`, `κ (w⁻¹) = rev (κ w)`, `κ (u * v) = κ u * κ v` whenever
   `ℓ (u * v) = ℓ u + ℓ v`, and that the image of `κ` is the set of `x` with `lg x = ℓ (θ x)`.
 - For `u, v : W`, `u ≤ v` in the weak order exactly when `κ u ≤_L κ v` (Paris, survey,
-  Lemma 3.10). The image of `κ` is closed under left and right divisors.
+  Lemma 3.10; `ArtinMonoid.prod_map_gen_dvd_iff`, for products along reduced words). The image of
+  `κ` is closed under left and right divisors.
 
 **Checks.**
 
@@ -641,16 +661,18 @@ relations from a word for `σ i * x` to a word for `σ j * y`.
 Deduce:
 
 - `A⁺(M)` is left cancellative, and right cancellative by reversal: an `IsCancelMul` instance
-  (Michel, Proposition 2.4; Dehornoy, Digne, Godelle, Krammer and Michel, Proposition IX.1.26,
-  which also gives the conditional lcms and the gcds below).
+  (`ArtinMonoid.isCancelMul`; Michel, Proposition 2.4; Dehornoy, Digne, Godelle, Krammer and Michel,
+  Proposition IX.1.26, which also gives the conditional lcms and the gcds below).
 - If `σ i ≤_L x` and `σ j ≤_L x` with `i ≠ j`, then `M i j ≠ 0` and
   `prod(σ i, σ j; M i j) ≤_L x`. So `σ i ∨_L σ j = prod(σ i, σ j; M i j)` when `M i j ≠ 0`, and
-  `σ i`, `σ j` have no common right multiple when `M i j = 0`.
+  `σ i`, `σ j` have no common right multiple when `M i j = 0`
+  (`ArtinMonoid.exists_gen_dvd_and_gen_dvd_iff`).
 - `A⁺(M)` has conditional right lcms: for `x = σ i * x'` and `y = σ j * y'` with a common right
   multiple `z`, the lemma gives `M i j ≠ 0` and shorter common multiples for the pairs
   `(x', prod(σ j, σ i; M i j - 1))` and `(y', prod(σ i, σ j; M i j - 1))`, and an induction on
-  `lg z` with the calculus of §1.2 builds `x ∨_L y`. By reversal it has conditional left lcms, and
-  any two elements have a left gcd and a right gcd (§1.2).
+  `lg z` with the calculus of §1.2 builds `x ∨_L y` (`ArtinMonoid.exists_lcm_of_dvd`). By reversal
+  it has conditional left lcms, and any two elements have a left gcd and a right gcd (§1.2;
+  `ArtinMonoid.exists_gcd` for left gcds).
 - The complement `f (σ i) (σ j) = prod(σ j, σ i; M i j - 1)`, undefined when `M i j = 0`, is an
   lcm selector on the atoms (Dehornoy, Digne, Godelle, Krammer and Michel, Lemma IX.1.23). So it
   satisfies the cube condition on all positive words (§4.2; their Lemma IX.1.24), and
@@ -717,10 +739,11 @@ For a set `T` of indices let `A⁺_T` be the submonoid of `A⁺(M)` generated by
   `A⁺_T`, and commutes with `κ` and `L` through `CoxeterSystem.parabolicHom`.
 - `A⁺(M)` is the directed union of the `A⁺_T` over finite `T`.
 - **The elements `Δ_T`.** The set `{σ t | t ∈ T}` has a common right multiple exactly when
-  `W_T = cs.parabolic T` is finite. In that case its right lcm is `Δ_T = κ w_T`, with `w_T` the
-  longest element of `W_T`; `Δ_T` is also the left lcm, and `rev Δ_T = Δ_T` (Paris 2002, §5;
-  Dehornoy, Digne, Godelle, Krammer and Michel, Proposition IX.1.29, for `T = B`). For
-  `T = {i, j}` with `M i j ≠ 0`, `Δ_T = prod(σ i, σ j; M i j)`.
+  `W_T = cs.parabolic T` is finite (`ArtinMonoid.exists_forall_gen_dvd_iff_finite`). In that case
+  its right lcm is `Δ_T = κ w_T`, with `w_T` the longest element of `W_T`; `Δ_T` is also the left
+  lcm, and `rev Δ_T = Δ_T` (Paris 2002, §5; Dehornoy, Digne, Godelle, Krammer and Michel,
+  Proposition IX.1.29, for `T = B`). For `T = {i, j}` with `M i j ≠ 0`,
+  `Δ_T = prod(σ i, σ j; M i j)`.
 - For `T ⊆ T'` with `W_T'` finite, `Δ_T ≤_L Δ_T'` and `Δ_T ≤_R Δ_T'`. For finite `W_T` and
   `W_T'`, `Δ_T ∨_L Δ_T'` exists exactly when `W_(T ∪ T')` is finite, and then equals
   `Δ_(T ∪ T')`.
@@ -750,7 +773,8 @@ Let `M` and `M'` be Coxeter matrices on `B` and `B'`. A monoid homomorphism
 `M i j ≠ 0` then `φ (σ i)` and `φ (σ j)` have a right lcm and it is `φ (σ i ∨_L σ j)`; if
 `M i j = 0` then `φ (σ i)` and `φ (σ j)` have no common right multiple.
 
-Prove Crisp's theorem. If `φ` respects lcms, then for all `x, y : A⁺(M)`:
+Prove Crisp's theorem (`ArtinMonoid.injective_of_respectsLcms` states the first item). If `φ`
+respects lcms, then for all `x, y : A⁺(M)`:
 
 - `φ x ≤_L φ y` exactly when `x ≤_L y`, and in particular `φ` is injective;
 - `φ x` and `φ y` have a common right multiple exactly when `x` and `y` do, and then
@@ -764,8 +788,10 @@ images with a common multiple, so `M i j ≠ 0` and `φ (σ i \ σ j) = φ (σ i
 cancellation, and the calculus of complements of §1.2 reduces the claim to strictly shorter
 common multiples.
 
-Prove the folding criterion (Godelle, Définition 0.1; Mortada, Definition 2.5, both after Crisp).
-Let `p` assign to each `i : B` a
+Prove the folding criterion (Godelle, Définition 0.1, which is his Définition 2.1, with its
+condition (L3) replaced by the weaker condition (L3′) of the remark after Définition 2.1, which he
+notes suffices for a homomorphism that respects lcms; Mortada, Definition 2.5, for matrices with
+no entry `0`; all after Crisp). Let `p` assign to each `i : B` a
 nonempty set `p i` of indices of `B'` such that:
 
 - the sets `p i` are pairwise disjoint and each `W'_(p i)` is finite;
@@ -802,7 +828,8 @@ and `Δ = Δ_B = κ w₀`.
 
 - **Garside monoid.** The left divisors of `Δ` and the right divisors of `Δ` are both the image
   of `κ`. So `A⁺(M)` is a Garside monoid with Garside element `Δ`, with `Nat.card W` simple
-  elements, and `Δ` is the right lcm and the left lcm of the atoms (Paris, survey, Theorem 4.2;
+  elements, and `Δ` is the right lcm and the left lcm of the atoms
+  (`ArtinMonoid.exists_isGarsideMonoid`; Paris, survey, Theorem 4.2;
   Dehornoy, Digne, Godelle, Krammer and Michel, Proposition IX.1.29 and Lemma IX.1.31; Michel,
   Proposition 3.1 and Corollary 3.2). Conversely, if `A⁺(M)` is a Garside monoid for some Garside
   element, then `W` is finite (their Proposition IX.1.40, with Paris 2002, §5).
@@ -815,8 +842,9 @@ and `Δ = Δ_B = κ w₀`.
 - The head `H x` of §3.1 is `κ (L x)` with `L` as in §5.3, and a pair `(κ u, κ v)` is left
   weighted exactly when every left descent of `v` is a right descent of `u`.
 - **Artin group.** The homomorphism `A⁺(M) →* A(M)` is injective and `A(M)` is the group of
-  fractions of `A⁺(M)`: `A(M)` is a Garside group. Every element of `A(M)` is `Δ ^ (-k) * x` with
-  `x` in the image of `A⁺(M)`, and `A(M)` is torsion free.
+  fractions of `A⁺(M)`: `A(M)` is a Garside group (`ArtinMonoid.exists_injective_toArtinGroup`
+  for the injectivity). Every element of `A(M)` is `Δ ^ (-k) * x` with `x` in the image of
+  `A⁺(M)`, and `A(M)` is torsion free (`artinGroup_eq_one_of_isOfFinOrder`).
 - Every element of `A(M)` has the left normal form `Δ ^ p * κ w₁ * ⋯ * κ w_r` of §3.2, and the
   word problem and the conjugacy problem of `A(M)` are decidable by §§3.2 and 3.3 with `S`
   indexed by `W`.
@@ -845,12 +873,12 @@ and `Δ = Δ_B = κ w₀`.
 Let `M` be of spherical type.
 
 - If the Coxeter graph `M.graph` is connected, the centre of `A⁺(M)` is the set of powers of
-  `Δ ^ e` and the centre of `A(M)` is the infinite cyclic group generated by `Δ ^ e`, where
-  `e = 1` if `π` is the identity and `e = 2` otherwise (Dehornoy, Digne, Godelle, Krammer and
-  Michel, Corollary IX.1.39; Michel, Corollary 3.2, Lemma 3.3 and the remark after it). The proof
-  determines the *quasi-central* elements, the `z : A⁺(M)` such that for every `i` there is `j`
-  with `σ i * z = z * σ j`: when the graph is connected they are the powers of `Δ` (their
-  Proposition IX.1.38).
+  `Δ ^ e` and the centre of `A(M)` is the infinite cyclic group generated by `Δ ^ e`, where `e = 1`
+  if `π` is the identity and `e = 2` otherwise (`center_artinGroup_eq_zpowers` for the Artin group;
+  Dehornoy, Digne, Godelle, Krammer and Michel, Corollary IX.1.39; Michel, Corollary 3.2, Lemma 3.3
+  and the remark after it). The proof determines the *quasi-central* elements, the `z : A⁺(M)` such
+  that for every `i` there is `j` with `σ i * z = z * σ j`: when the graph is connected they are the
+  powers of `Δ` (their Proposition IX.1.38).
 - In general `A(M)` is the direct product of the Artin groups of the connected components of the
   Coxeter graph (§5.4), and its centre is free abelian of rank the number of components,
   generated by the elements `Δ_K ^ e_K` of the components `K`.
@@ -868,19 +896,24 @@ Let `M` be of spherical type.
 ### 6.3 Type `A`: positive braids
 
 Specialise §§6.1 and 6.2 to `M = CoxeterMatrix.A (n - 1)`, for which `A(M)` is
-`TauCeti.BraidGroup n` and `W` is the symmetric group on `Fin n` through
-`TauCeti.BraidGroup.permHom`.
+`TauCeti.BraidGroup n` and `W` is the symmetric group on `Fin n` with the Coxeter system
+`TauCeti.permCoxeterSystem n`, whose canonical map from the Artin group is
+`TauCeti.BraidGroup.permHom` (`TauCeti.BraidGroup.permHom_eq_toCoxeterGroup`).
 
 - The *positive braid monoid* `B_n⁺` is `ArtinMonoid (CoxeterMatrix.A (n - 1))`, and its
-  homomorphism to `TauCeti.BraidGroup n`, `σ i ↦ TauCeti.BraidGroup.sigma i`, is injective.
+  homomorphism to `TauCeti.BraidGroup n`, `σ i ↦ TauCeti.BraidGroup.sigma i`, is injective, and
+  `TauCeti.BraidGroup n` is torsion free (`braidGroup_eq_one_of_isOfFinOrder`).
 - The simple elements are the *positive permutation braids*: `κ` is a bijection from
-  `Equiv.Perm (Fin n)` onto them, they are the positive braids `x` whose length `lg x` is the
-  number of inversions of the permutation of `x`, which says that each pair of strands crosses at
-  most once, and there are `n !` of them.
+  `Equiv.Perm (Fin n)` onto them, they are the positive braids `x` whose length `lg x` is the number
+  of inversions of the permutation of `x` (the Coxeter length, by
+  `TauCeti.permCoxeterSystem_length_eq_card_inversion`), which says that each pair of strands
+  crosses at most once, and there are `n !` of them.
 - The *starting set* of a positive permutation braid `κ w`, the set of `σ j` with which some
   positive word for it begins, is the set of left descents of `w`, and its *finishing set* is the
-  set of right descents. A pair `(κ u, κ v)` is left weighted in the sense of §3.1 exactly when
-  the starting set of `κ v` is contained in the finishing set of `κ u`.
+  set of right descents (`TauCeti.isLeftDescent_permCoxeterSystem_iff` and
+  `TauCeti.isRightDescent_permCoxeterSystem_iff` read these off the permutation). A pair
+  `(κ u, κ v)` is left weighted in the sense of §3.1 exactly when the starting set of `κ v` is
+  contained in the finishing set of `κ u`.
 - `Δ_n = κ w₀` for `w₀` the permutation `k ↦ n - 1 - k`; it has length `n * (n - 1) / 2`,
   `Δ_n = (σ 0 * ⋯ * σ (n - 2)) * Δ_(n-1)` under `TauCeti.BraidGroup.strandIncl`, and
   `τ (σ i) = σ (n - 2 - i)`.
@@ -899,7 +932,10 @@ These are the statements of GeometricTopology §4.12 in the notation used there.
 
 *Needs:* §§3.1, 3.2, 6.1, 6.2; Mathlib `CoxeterMatrix.A`, `Equiv.Perm`; Tau Ceti
 `TauCeti.BraidGroup`, `TauCeti.BraidGroup.sigma`, `TauCeti.BraidGroup.permHom`,
-`TauCeti.BraidGroup.strandIncl`.
+`TauCeti.BraidGroup.strandIncl`, `TauCeti.permCoxeterSystem`,
+`TauCeti.BraidGroup.permHom_eq_toCoxeterGroup`,
+`TauCeti.permCoxeterSystem_length_eq_card_inversion`, `TauCeti.isLeftDescent_permCoxeterSystem_iff`,
+`TauCeti.isRightDescent_permCoxeterSystem_iff`.
 
 ### 6.4 Foldings of the spherical types
 
@@ -937,9 +973,9 @@ to the right lcm of the `Δ_(p i)`, which is `Δ_(B')` by §5.4.
 
 Say that a Coxeter matrix is *simply laced* when all its off-diagonal entries are `2` or `3`.
 Deduce, by the classification of the finite Coxeter groups and the product decomposition of §5.4:
-for every `M` of spherical type there are a finite type `B'`, a simply laced `M'` of spherical
-type on `B'`, and an injective homomorphism `A(M) →* A(M')` that maps each `σ i` to a product of
-distinct pairwise commuting standard generators.
+for every `M` of spherical type there are `n : ℕ`, a simply laced `M'` of spherical type on
+`Fin n`, and an injective homomorphism `A(M) →* A(M')` that maps each `σ i` to a product of
+distinct pairwise commuting standard generators (`exists_injective_artinGroup_simplyLaced`).
 
 **Checks.**
 
@@ -1017,8 +1053,8 @@ spherical type.
   `PresentedMonoid.closure_range_of`. `Mathlib/GroupTheory/PresentedGroup.lean`: `PresentedGroup`.
   `Mathlib/GroupTheory/FreeGroup/Basic.lean`: `FreeGroup`.
 - `Mathlib/GroupTheory/OreLocalization/OreSet.lean` and `Basic.lean`: `OreLocalization.OreSet`,
-  whose field `ore_eq` is `oreDenom r s * r = oreNum r s * s`, a common left multiple;
-  `OreLocalization`, its `Monoid` instance, `OreLocalization.numeratorHom` and
+  whose field `OreLocalization.OreSet.ore_eq` is `oreDenom r s * r = oreNum r s * s`, a common left
+  multiple; `OreLocalization`, its `Monoid` instance, `OreLocalization.numeratorHom` and
   `OreLocalization.universalMulHom`. Mathlib has no `Group` instance on the Ore localization of a
   monoid at `⊤` and no enveloping group of a noncommutative monoid; §1.3 supplies both.
 - `Mathlib/GroupTheory/Coxeter/Matrix.lean`: `CoxeterMatrix`, with entry `0` for an infinite
@@ -1030,6 +1066,9 @@ spherical type.
   `CoxeterSystem.braidWord`. `Mathlib/GroupTheory/Coxeter/Length.lean`: `CoxeterSystem.length`,
   `CoxeterSystem.IsReduced`, `CoxeterSystem.IsLeftDescent`, `CoxeterSystem.IsRightDescent`.
 - `Mathlib/GroupTheory/OrderOfElement.lean`: `IsOfFinOrder`, `orderOf`.
+  `Mathlib/Algebra/Group/Monoid.lean`: `IsMulTorsionFree`, whose field asks `a ^ n = b ^ n → a = b`
+  only for commuting `a`, `b`. `Mathlib/GroupTheory/PresentedGroup.lean`: `PresentedGroup.of`,
+  `PresentedGroup.mk_eq_mk_of_mul_inv_mem`, used for `EnvelopingGroup.of`.
 
 ### From Tau Ceti
 
@@ -1055,6 +1094,10 @@ spherical type.
   `TauCeti/GroupTheory/Coxeter/Geometric/Basic.lean`: `CoxeterSystem.simple_injective`.
   `TauCeti/GroupTheory/Coxeter/DiagramAutomorphism.lean`: `CoxeterSystem.diagramAut`.
   `TauCeti/GroupTheory/Coxeter/Graph.lean`: `CoxeterMatrix.graph`.
+- `TauCeti/GroupTheory/Perm/Coxeter.lean`: `TauCeti.permCoxeterSystem`, the Coxeter system of type
+  `A` on `Equiv.Perm (Fin n)`, `TauCeti.BraidGroup.permHom_eq_toCoxeterGroup`,
+  `TauCeti.permCoxeterSystem_length_eq_card_inversion`, the length as the number of inversions, and
+  `TauCeti.isLeftDescent_permCoxeterSystem_iff`, `TauCeti.isRightDescent_permCoxeterSystem_iff`.
 
 ### From TauCetiRoadmap.RepresentationTheory.RootSystems
 
@@ -1078,7 +1121,7 @@ spherical type.
   statements are located here in Godelle, Paris 2002 and Mortada.
 - P. Dehornoy, *Groupes de Garside*, Ann. Sci. École Norm. Sup. (4) 35 (2002), 267–306,
   [arXiv:math/0111157](https://arxiv.org/abs/math/0111157): §1 (Lemmes 1.1, 1.7 to 1.9,
-  Définition 1.4, Exemple 1.5, Proposition 1.10), §2 (Proposition 2.1, Lemmes 2.2 and 2.6), §3
+  Définition 1.4, Exemple 1.5, Proposition 1.10), §2 (Proposition 2.1, Lemmes 2.2, 2.4 and 2.6), §3
   (Lemmes 3.2, 3.4, 3.7 and 3.10, Propositions 3.5 and 3.9), §4 (Définitions 4.2 and 4.5,
   Exemple 4.6, Lemme 4.7, Propositions 4.3, 4.8 and 4.10), §5 (Définition 5.3, Lemmes 5.5 and 5.7
   to 5.10, Proposition 5.6), §6 (Propositions 6.1 and 6.14, Exemple 6.15).
@@ -1108,16 +1151,16 @@ spherical type.
   to 2.5), §3 (Definitions 3.1 to 3.3, 3.11 and 3.12, Lemma 3.4, Corollaries 3.5, 3.9 and 3.10,
   Proposition 3.13).
 - E. Godelle, *Morphismes injectifs entre groupes d'Artin-Tits*, Algebr. Geom. Topol. 2 (2002),
-  519–536, [arXiv:math/0207120](https://arxiv.org/abs/math/0207120): Définitions 0.1 and 1.4,
-  Proposition 1.5.
+  519–536, [arXiv:math/0207120](https://arxiv.org/abs/math/0207120): Définitions 0.1, 1.4 and 2.1
+  with the condition (L3′) after it, Proposition 1.5.
 - A. Malcev, *On the immersion of an algebraic ring into a field*, Math. Ann. 113 (1937),
   686–691: a cancellative monoid that does not embed in a group.
 - J. Michel, *A note on words in braid monoids*, J. Algebra 215 (1999), 366–377: Lemma 1.4,
   Propositions 2.1 and 2.3 to 2.6, Proposition 3.1, Corollary 3.2, Lemma 3.3, Proposition 4.1.
-- J. Mortada, *Artin relations in the mapping class group*,
-  [arXiv:1008.0124](https://arxiv.org/abs/1008.0124): §2.2 (Definitions 2.2, 2.5 and 2.6,
-  Theorems 2.3, 2.4 and 2.7, Corollary 2.8, Lemma 2.9), statements of Crisp's and of Brieskorn
-  and Saito's results.
+- J. Mortada, *Artin relations in the mapping class group*, Geom. Dedicata 158 (2012), 283–300,
+  [arXiv:1008.0124](https://arxiv.org/abs/1008.0124), whose version 3 gives the numbering cited:
+  §2.2 (Definitions 2.2, 2.5 and 2.6, Theorems 2.3, 2.4 and 2.7, Corollary 2.8, Lemma 2.9),
+  statements of Crisp's and of Brieskorn and Saito's results.
 - L. Paris, *Artin monoids inject in their groups*, Comment. Math. Helv. 77 (2002), 609–637,
   [arXiv:math/0102002](https://arxiv.org/abs/math/0102002): §2 (Propositions 2.1 to 2.3), §5
   (the properties of `Δ_T`, Theorem 5.2 and equation (1) on bipartite products).
