@@ -2,6 +2,7 @@ import Mathlib
 import TauCeti.GroupTheory.ResiduallyFinite
 import TauCeti.GroupTheory.SurfaceGroup.Basic
 import TauCeti.AlgebraicTopology.UniversalCover.Classification.SubgroupQuotient
+import TauCeti.Analysis.Complex.Fuchsian.Covolume
 
 /-!
 # Residual finiteness and subgroup separability: target signatures
@@ -55,12 +56,30 @@ theorem isSeparable_iff_forall_exists_finiteIndex (H : Subgroup G) :
 theorem residuallyFinite_iff_isSeparable_bot :
     Group.ResiduallyFinite G ↔ (⊥ : Subgroup G).IsSeparable := sorry
 
-/-- 1.3 A finitely generated group has finitely many subgroups of each index. -/
-theorem finite_setOf_index_eq [Group.FG G] (n : ℕ) :
+/-- 1.2 Preimages under quotient maps: a subgroup containing `N` is separable exactly when its
+image in `G ⧸ N` is. -/
+theorem isSeparable_iff_map_mk (N H : Subgroup G) [N.Normal] (hNH : N ≤ H) :
+    H.IsSeparable ↔ (H.map (QuotientGroup.mk' N)).IsSeparable := sorry
+
+/-- 1.3 A finitely generated group has finitely many subgroups of each nonzero index.
+(`Subgroup.index` is `0` for infinite index.) -/
+theorem finite_setOf_index_eq [Group.FG G] {n : ℕ} (hn : n ≠ 0) :
     {K : Subgroup G | K.index = n}.Finite := sorry
 
 /-- 1.5 LERF passes to subgroups. -/
 theorem IsLERF.subgroup (hG : IsLERF G) (A : Subgroup G) : IsLERF A := sorry
+
+/-- 1.6 (AFW (A.20)) `G` induces the full profinite topology on `H`: every finite-index
+subgroup of `H` contains the trace of a finite-index subgroup of `G`. -/
+def InducesFullProfiniteTopology (H : Subgroup G) : Prop :=
+  ∀ H' : Subgroup H, H'.FiniteIndex →
+    ∃ G' : Subgroup G, G'.FiniteIndex ∧ ∀ h : H, (h : G) ∈ G' → h ∈ H'
+
+/-- 1.6 If every finite-index subgroup of `H` is separable in `G`, then `G` induces the full
+profinite topology on `H`. -/
+theorem inducesFullProfiniteTopology_of_forall_isSeparable (H : Subgroup G)
+    (h : ∀ H' : Subgroup H, H'.FiniteIndex → (H'.map H.subtype).IsSeparable) :
+    InducesFullProfiniteTopology H := sorry
 
 /-! ## Layer 2: finite index -/
 
@@ -127,12 +146,23 @@ theorem isSeparable_of_le_fiber (G₀ N K : Subgroup G) [G₀.FiniteIndex] (hNG�
     (hQ : IsVirtuallyPolycyclic (G₀ ⧸ N.subgroupOf G₀)) (hKN : K ≤ N)
     (hK : (K.subgroupOf N).FiniteIndex) : K.IsSeparable := sorry
 
+/-- 5.3 P. Hall: finitely generated metabelian groups are residually finite. -/
+theorem residuallyFinite_of_metabelian [Group.FG G] (A : Subgroup G) [A.Normal]
+    (hA : ∀ a b : A, a * b = b * a) (hQ : ∀ x y : G ⧸ A, x * y = y * x) :
+    Group.ResiduallyFinite G := sorry
+
 /-! ## Layer 6: retracts -/
 
 /-- 6.1 A virtual retract: a retract of a finite-index subgroup containing it. -/
 def IsVirtualRetract (H : Subgroup G) : Prop :=
   ∃ K : Subgroup G, K.FiniteIndex ∧ H ≤ K ∧
     ∃ ρ : K →* K, (∀ k, ρ k ∈ H.subgroupOf K) ∧ ∀ h : K, h ∈ H.subgroupOf K → ρ h = h
+
+/-- 6.2 Property (LR): every finitely generated subgroup is a virtual retract. -/
+def HasLR (G : Type*) [Group G] : Prop := ∀ H : Subgroup G, H.FG → IsVirtualRetract H
+
+/-- 6.2 Property (VRC): every cyclic subgroup is a virtual retract. -/
+def HasVRC (G : Type*) [Group G] : Prop := ∀ g : G, IsVirtualRetract (Subgroup.zpowers g)
 
 /-- 6.1 (Minasyan, Lemma 2.2) Virtual retracts of residually finite groups are separable. -/
 theorem IsVirtualRetract.isSeparable [Group.ResiduallyFinite G] {H : Subgroup G}
@@ -164,10 +194,18 @@ theorem residuallyFinite_coprod {A B : Type*} [Group A] [Group B] [Group.Residua
 
 /-! ## Layer 9: amalgams over finite groups -/
 
-/-- 9.3 Baumslag: an amalgam of residually finite groups over a finite group is residually
-finite. -/
-theorem residuallyFinite_pushoutI {ι : Type*} {Gi : ι → Type*} {H : Type*} [∀ i, Group (Gi i)]
-    [Group H] [Finite H] [∀ i, Group.ResiduallyFinite (Gi i)] (φ : ∀ i, H →* Gi i)
+/-- 9.3 Baumslag: an amalgam of finitely many residually finite groups over a finite group is
+residually finite. Finitely many factors are needed: with `H = ℤ/2` and factors `A_{n_i}`,
+`n_i → ∞`, the amalgam is not residually finite. -/
+theorem residuallyFinite_pushoutI {ι : Type*} [Finite ι] {Gi : ι → Type*} {H : Type*}
+    [∀ i, Group (Gi i)] [Group H] [Finite H] [∀ i, Group.ResiduallyFinite (Gi i)]
+    (φ : ∀ i, H →* Gi i) (hφ : ∀ i, Function.Injective (φ i)) :
+    Group.ResiduallyFinite (Monoid.PushoutI φ) := sorry
+
+/-- 9.4 Baumslag; Minasyan §8: an amalgam of two groups with (VRC) along infinite cyclic
+subgroups is residually finite. This covers amalgams of free groups along cyclic subgroups. -/
+theorem residuallyFinite_pushoutI_int {Gi : Bool → Type*} [∀ i, Group (Gi i)]
+    (hG : ∀ i, HasVRC (Gi i)) (φ : ∀ i, Multiplicative ℤ →* Gi i)
     (hφ : ∀ i, Function.Injective (φ i)) :
     Group.ResiduallyFinite (Monoid.PushoutI φ) := sorry
 
@@ -176,7 +214,7 @@ theorem residuallyFinite_pushoutI {ι : Type*} {Gi : ι → Type*} {H : Type*} [
 open TauCeti.UniversalCover in
 /-- 10.2 Scott's criterion: `H` is separable if and only if every compact subset of the cover
 `X_H` maps injectively to some intermediate finite cover. -/
-theorem isSeparable_iff_scott {X : Type*} [TopologicalSpace X] [PathConnectedSpace X]
+theorem isSeparable_iff_scott {X : Type*} [TopologicalSpace X] [T2Space X] [PathConnectedSpace X]
     [LocallyPathConnectedSpace X] [TauCeti.SemilocallySimplyConnectedSpace X] (x₀ : X)
     (H : Subgroup (FundamentalGroup X x₀)) :
     H.IsSeparable ↔
@@ -200,13 +238,21 @@ def IsWallConvex {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSyst
   ∀ w, (∀ t, cs.IsReflection t → ¬ ∀ e ∈ E, Separates cs t w e) → w ∈ E
 
 /-- 11.3 Haglund; Scott: in a right-angled Coxeter group, elements of an `H`-cocompact
-wall-convex set are separated from `H`. -/
+wall-convex set are separated from `H`. The same stabilizer retracts onto `H`
+(`isVirtualRetract_of_isWallConvex`). -/
 theorem exists_finiteIndex_of_isWallConvex {B W : Type*} [Group W] {M : CoxeterMatrix B}
     (cs : CoxeterSystem M W) (hM : ∀ i j, i ≠ j → M i j = 2 ∨ M i j = 0) (H : Subgroup W)
     (E : Set W) (hE : IsWallConvex cs E) (h1 : (1 : W) ∈ E)
     (hHE : ∀ h ∈ H, ∀ e ∈ E, h * e ∈ E) (F : Finset W) (hF : E ⊆ (H : Set W) * (F : Set W))
     (g : W) (hg : g ∈ E) (hgH : g ∉ H) :
     ∃ K : Subgroup W, K.FiniteIndex ∧ H ≤ K ∧ g ∉ K := sorry
+
+/-- 11.3 Haglund: under the same hypotheses, `H` is a virtual retract. -/
+theorem isVirtualRetract_of_isWallConvex {B W : Type*} [Group W] {M : CoxeterMatrix B}
+    (cs : CoxeterSystem M W) (hM : ∀ i j, i ≠ j → M i j = 2 ∨ M i j = 0) (H : Subgroup W)
+    (E : Set W) (hE : IsWallConvex cs E) (h1 : (1 : W) ∈ E)
+    (hHE : ∀ h ∈ H, ∀ e ∈ E, h * e ∈ E) (F : Finset W) (hF : E ⊆ (H : Set W) * (F : Set W)) :
+    IsVirtualRetract H := sorry
 
 /-! ## Layer 12: Scott's theorem -/
 
@@ -225,11 +271,25 @@ def pentagonMatrix : CoxeterMatrix (Fin 5) where
 /-- 12.4 Scott: the right-angled pentagon reflection group is LERF. -/
 theorem isLERF_pentagon : IsLERF pentagonMatrix.Group := sorry
 
+/-- 12.4 Haglund; Scott: the pentagon group has property (LR). -/
+theorem hasLR_pentagon : HasLR pentagonMatrix.Group := sorry
+
 /-- 12.5 Scott: orientable surface groups are LERF. -/
 theorem isLERF_orientable (g m : ℕ) : IsLERF (TauCeti.SurfaceGroup.Orientable g m) := sorry
 
 /-- 12.5 Scott: nonorientable surface groups are LERF. -/
 theorem isLERF_nonorientable (g m : ℕ) : IsLERF (TauCeti.SurfaceGroup.Nonorientable g m) :=
   sorry
+
+/-- 12.5 Scott: every finitely generated subgroup of an orientable surface group is a retract of
+a subgroup of finite index. -/
+theorem hasLR_orientable (g m : ℕ) : HasLR (TauCeti.SurfaceGroup.Orientable g m) := sorry
+
+/-- 12.5 The same for nonorientable surface groups, through `S⁻(3, 0) ≤ W₅`. -/
+theorem hasLR_nonorientable (g m : ℕ) : HasLR (TauCeti.SurfaceGroup.Nonorientable g m) := sorry
+
+/-- 12.6 Scott: finitely generated Fuchsian groups are LERF. -/
+theorem isLERF_of_fg_fuchsian (Γ : Subgroup (Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ))
+    [DiscreteTopology Γ] (hΓ : Γ.FG) : IsLERF Γ := sorry
 
 end TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability

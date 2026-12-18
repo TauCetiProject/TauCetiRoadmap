@@ -17,13 +17,15 @@ The headline theorems are these.
 - *Finite index.* Let `G₀ ≤ G` have finite index. A subset of `G₀` is closed in the profinite
   topology of `G₀` exactly when it is closed in that of `G`. So `H ≤ G` is separable in `G`
   exactly when `H ∩ G₀` is separable in `G₀`, and RF and LERF are invariants of commensurability.
-  Virtual retracts of RF groups are separable.
+  Virtual retracts of RF groups are separable. `G` induces the full profinite topology on `H`
+  exactly when the induced map of profinite completions is injective.
 - *Linear groups (Malcev).* Every finitely generated subgroup of `GL_n(R)`, `R` a commutative
   ring, is residually finite, and hence Hopfian. With Selberg's lemma, every finitely generated
   subgroup of `GL_n(F)`, `F` a field of characteristic `0`, is virtually torsion-free. So are
   finitely generated subgroups of `PSL(2, ℂ)` and `PSL(2, ℝ)`.
-- *Polycyclic groups (Hirsch, Malcev).* Virtually polycyclic groups, in particular finitely
-  generated virtually nilpotent groups, are LERF.
+- *Polycyclic and metabelian groups (Hirsch, Malcev, P. Hall).* Virtually polycyclic groups, in
+  particular finitely generated virtually nilpotent groups, are LERF. Finitely generated
+  metabelian groups are RF.
 - *Virtual fibres.* Let `G₀ ≤ G` have finite index and let `N ⊴ G₀` be finitely generated with
   `G₀/N` virtually polycyclic (for instance `G₀/N ≅ ℤ`). Then every finite-index subgroup of `N`
   is separable in `G`.
@@ -36,18 +38,22 @@ The headline theorems are these.
   each `A_v` carries a family of finite-index normal subgroups, with trivial intersection, in
   whose topology the edge groups are closed. Suppose also that the families can be shrunk
   compatibly along every edge. Then the fundamental group is RF and its vertex groups are
-  separable. In particular amalgams and HNN extensions of RF groups over finite groups are RF.
-- *Scott's criterion.* Let `X` be a connected, locally path-connected, semilocally simply
-  connected space and let `H ≤ π₁(X)`. Then `H` is separable exactly when every compact subset
-  of the cover `X_H` maps injectively into an intermediate finite cover.
+  separable. In particular amalgams and HNN extensions of RF groups over finite groups are RF, and
+  so is an amalgam of two free groups along infinite cyclic subgroups (Baumslag).
+- *Scott's criterion.* Let `X` be a Hausdorff, connected, locally path-connected, semilocally
+  simply connected space and let `H ≤ π₁(X)`. Then `H` is separable exactly when every compact
+  subset of the cover `X_H` maps injectively into an intermediate finite cover.
 - *Right-angled Coxeter groups (Haglund).* Let `W` be a right-angled Coxeter group and `H ≤ W`.
   Let `E ⊆ W` be wall-convex, containing `1` and left `H`-invariant, with `H\E` finite. Then
-  every element of `E` outside `H` is separated from `H` by a subgroup of finite index.
+  every element of `E` outside `H` is separated from `H` by a subgroup of finite index, and `H` is
+  a retract of a subgroup of finite index.
 - *Scott's theorem.* The fundamental group of every compact surface is LERF, and so is every
-  cocompact discrete subgroup of `PSL(2, ℝ)`. The route is Scott's: the reflection group of the
-  regular right-angled pentagon is LERF, and it contains the genus-two surface group with
-  finite index. Along the way: every torsion-free cocompact Fuchsian group is a closed
-  orientable surface group.
+  finitely generated discrete subgroup of `PSL(2, ℝ)`. In every closed surface group, every
+  finitely generated subgroup is a retract of a subgroup of finite index. The route is Scott's:
+  the reflection group of the regular right-angled pentagon is LERF with this retraction
+  property, and it contains the genus-two surface group and the genus-three nonorientable
+  surface group with finite index. Along the way: every torsion-free cocompact Fuchsian group is
+  a closed orientable surface group.
 
 The roadmap builds on Mathlib's `Group.ResiduallyFinite`, profinite completion and Coxeter
 groups. It uses Tau Ceti's residual finiteness of free groups and Malcev's Hopf theorem, its
@@ -59,15 +65,18 @@ roadmap belongs to the family on the path to Agol's virtual Haken theorem. Its r
 
 - RightAngledArtinGroupsAndSpecialCubeComplexes and CubulatedHyperbolicGroupsAreVirtuallySpecial
   (virtual retracts, Scott's criterion, finite-index transfer);
-- the roadmap that proves Hempel's theorem that 3-manifold groups are RF (Malcev, Hempel's
-  criterion);
+- GeometrizationAndItsConsequences, for Hempel's theorem that 3-manifold groups are RF
+  (Malcev, Hempel's criterion);
+- SeifertFiberedSpaces (LERF and virtual retracts of surface groups, finite-index transfer);
 - VirtualPropertiesOfThreeManifoldGroups (finite-index transfer, Selberg, the virtual-fibre
-  lemma, Burns–Romanovskii).
+  lemma, Scott's criterion);
+- TamenessAndTheCoveringTheorem (Burns–Romanovskii).
 
-Layer 1 sets up the profinite topology, separability, RF and LERF. Layer 2 treats finite index.
-Layer 3 is linear groups and Layer 4 polycyclic groups. Layer 5 is the virtual-fibre lemma and
-Layer 6 retracts. Layers 7–9 treat free groups, free products and graphs of groups. Layer 10 is
-Scott's criterion. Layer 11 is right-angled Coxeter groups, and Layer 12 is Scott's theorem.
+Layer 1 sets up the profinite topology, separability, RF, LERF and induced topologies. Layer 2
+treats finite index. Layer 3 is linear groups and Layer 4 polycyclic groups. Layer 5 is the
+virtual-fibre lemma and P. Hall's theorem, and Layer 6 retracts. Layers 7–9 treat free groups,
+free products and graphs of groups. Layer 10 is Scott's criterion. Layer 11 is right-angled
+Coxeter groups, and Layer 12 is Scott's theorem and finitely generated Fuchsian groups.
 
 ## Conventions
 
@@ -97,7 +106,13 @@ Scott's criterion. Layer 11 is right-angled Coxeter groups, and Layer 12 is Scot
 - **The hyperbolic plane.** It is Mathlib's `UpperHalfPlane`, with its isometry group
   `ℍ ≃ᵢ ℍ ≃* PGL(2, ℝ)` (Tau Ceti `TauCeti.UpperHalfPlane.pglEquivIsometryEquiv`). Geodesic lines
   are Tau Ceti's `geodesicLine g`, and reflections in them are Tau Ceti's `geodesicReflection g`.
-  A *Fuchsian group* is a discrete subgroup of `PSL(2, ℝ)`.
+  A *Fuchsian group* is a discrete subgroup of `PSL(2, ℝ)`. A subgroup `Γ` of the isometry
+  group is *cocompact* when there is a compact `K ⊆ ℍ` with `Γ • K = ℍ`. Areas of quotients are
+  Mathlib's `MeasureTheory.covolume` for the hyperbolic `volume` (FuchsianOrbifolds §2.1),
+  independent of the fundamental domain. For `Δ ≤ Γ` of finite index,
+  `covolume Δ = [Γ : Δ] · covolume Γ` (Tau Ceti `MeasureTheory.covolume_eq_index_mul_covolume`),
+  and a finite-index subgroup of a cocompact group is cocompact (translate `K` by coset
+  representatives).
 - **Coxeter groups.** A Coxeter group is Mathlib's `CoxeterMatrix.Group` with its
   `CoxeterSystem`. It is *right-angled* when every off-diagonal entry of the matrix is `2` or `0`
   (the latter meaning no relation). Walls and half-spaces follow Mathlib's reflections
@@ -133,12 +148,14 @@ Define `profiniteTopology G`. Prove the following.
 ### 1.2 Separable subsets and subgroups
 
 Define `IsSeparable` and `Subgroup.IsSeparable`. Prove the equivalences of Wilton, Lemma 1.2,
-for a subgroup `H`:
+for a subgroup `H`, together with the overgroup form that precedes it there:
 
 - `H` is separable;
-- for every `g ∉ H` there is a finite-index `K ≤ G` with `H ≤ K` and `g ∉ K`;
+- for every `g ∉ H` there is a finite-index `K ≤ G` with `g ∉ H K` (Wilton, Lemma 1.2(2));
+- for every `g ∉ H` there is a homomorphism `f` to a finite group with `f g ∉ f(H)`;
 - for every `g ∉ H` there is a finite-index normal `N` with `g ∉ H N`;
-- for every `g ∉ H` there is a homomorphism `f` to a finite group with `f g ∉ f(H)`.
+- for every `g ∉ H` there is a finite-index `K ≤ G` with `H ≤ K` and `g ∉ K` (Wilton's remark
+  after Definition 1.1).
 
 For subsets, prove: `S` is separable if and only if for every `g ∉ S` there is a finite-index
 normal `N` with `g ∉ S N`. Separable sets are closed under finite unions and arbitrary
@@ -146,6 +163,11 @@ intersections. They are closed under left and right translation and inversion, a
 preimages by homomorphisms. Finite unions of cosets of a separable subgroup are separable.
 Every finite-index subgroup is separable. A normal subgroup `N` is separable if and only if
 `G ⧸ N` is RF.
+
+*Preimages under quotient maps.* Let `N ⊴ G` and `N ≤ H ≤ G`. Then `H` is separable in `G` if
+and only if `H ⧸ N` is separable in `G ⧸ N`. Route: the quotient map is continuous, which gives
+"if"; for "only if", a finite-index `K ⊇ H` separating `g` contains `N`, so its image separates
+`gN`.
 
 Prove the following, with a proof. Let `H ≤ A ≤ G` with `[A : H]` finite and `H` separable in
 `G`. Then there is a finite-index `L ≤ G` with `A ∩ L = H` (Minasyan, Lemma 2.4).
@@ -155,8 +177,10 @@ Prove the following, with a proof. Let `H ≤ A ≤ G` with `[A : H]` finite and
 
 **Checks.**
 
-- The criterion "`G ⧸ N` is RF" characterizes separability only for normal `N`. In `F₂` the
-  subgroup `⟨a⟩` is separable (Layer 7), but this says nothing about its normal closure: a
+- The criterion "`G ⧸ N` is RF" characterizes separability only for normal `N`. In
+  `D_∞ = ⟨r, s | s², s r s = r⁻¹⟩` the subgroup `⟨s⟩ = {1, s}` is separable: an element `r^k` or
+  `r^k s` with `k ≠ 0` maps outside the image of `⟨s⟩` in the dihedral group of order `2n` for
+  any `n ∤ k`. Its normal closure `⟨s, r s r⁻¹⟩` has index 2 and is a different subgroup, so a
   definition of separability through the quotient by the normal closure tests the wrong
   subgroup.
 - In `ℚ` the subgroup `ℤ` is not separable, since the only finite-index subgroup is `ℚ`.
@@ -186,8 +210,6 @@ Mathlib's `Group.ResiduallyFinite` is the definition. Prove the following.
 **Checks.**
 
 - `ℚ` and the Prüfer group `ℤ[1/p]/ℤ` are not RF: they have no proper finite-index subgroups.
-  `BS(1, 2) = ℤ[1/2] ⋊ ℤ` is RF, by Layer 3, since it is
-  `⟨[[2, 0], [0, 1]], [[1, 1], [0, 1]]⟩ ≤ GL₂(ℤ[1/2])`.
 - `BS(2, 3)` is finitely generated and not Hopfian (the surjection `a ↦ a²`, `t ↦ t`), hence not
   RF, although it has nontrivial finite quotients: a definition of RF asking only for some
   nontrivial finite quotient would admit it.
@@ -229,6 +251,41 @@ Finite-index overgroups are §2.2.
   closed, because quotients of finitely generated abelian groups are RF.
 - `F₂ × F₂` is RF but not LERF (Allenby–Gregorac, through Mihailova's subgroups). LERF is not
   closed under direct products. This is a remark, not a target.
+
+### 1.6 Induced topologies and the completion
+
+Let `H ≤ G`. Say that `G` *induces the full profinite topology on `H`* (AFW (A.20)) when the
+subspace topology of `profiniteTopology G` on `H` is `profiniteTopology H`. Prove the following.
+
+- It holds if and only if for every finite-index `H' ≤ H` there is a finite-index `G' ≤ G` with
+  `G' ∩ H ≤ H'` (AFW (A.20)).
+- If every finite-index subgroup of `H` is separable in `G`, it holds. Route: let `H''` be the
+  normal core of `H'` in `H` and `h₁, …, h_k` the representatives of the nontrivial cosets of
+  `H''` in `H`. Choose finite-index `K_i ⊇ H''` with `h_i ∉ K_i`. Then `G' = ⋂ K_i` meets `H` in
+  `H''`. Conversely, if `H` is separable and the topology is induced, every finite-index
+  subgroup of `H`, being closed in `H`, is closed in `G`.
+- Finite-index subgroups and virtual retracts induce the full topology. For a retract `ρ : K → H`
+  with `K` of finite index, take `G' = ρ⁻¹(H')`.
+- *Functoriality.* Mathlib's `ProfiniteGrp.profiniteCompletion` is a functor and
+  `ProfiniteGrp.ProfiniteCompletion.lift` gives the induced continuous homomorphism. For the
+  inclusion `H ≤ G`, the induced map of completions is injective if and only if `G` induces the
+  full profinite topology on `H`. Then the closure of the image of `H` in the completion of `G`
+  is the image of the completion of `H`. Route: both completions are limits over finite
+  quotients; injectivity says that every finite quotient of `H` is dominated by the image of a
+  finite quotient of `G`, which is the condition of the first bullet. The image of the compact
+  completion of `H` is closed and contains the dense image of `H`.
+
+*Needs:* §§1.1–1.4; Mathlib `ProfiniteGrp.profiniteCompletion`,
+`ProfiniteGrp.ProfiniteCompletion.lift`, `ProfiniteGrp.ProfiniteCompletion.lift_eta`,
+`ProfiniteGrp.ProfiniteCompletion.denseRange`.
+
+**Checks.**
+
+- `ℤ ≤ ℤ²` as the first factor induces the full topology: it is a retract.
+- `BS(1, 2) = ⟨a, t | t a t⁻¹ = a²⟩` does not induce the full topology on `⟨a⟩ ≅ ℤ`. In every
+  finite quotient `a` is conjugate to `a²`, so its image has odd order `k`, and every
+  finite-index `G'` meets `⟨a⟩` in `⟨a^d⟩` for some odd `d`. So no `G'` has `G' ∩ ⟨a⟩ ≤ ⟨a²⟩`,
+  and the completion map `ℤ̂ → BS(1, 2)^` kills the `2`-adic factor.
 
 ### Examples
 
@@ -306,9 +363,16 @@ Route, proved here:
   localization `A_𝔪`. Krull's intersection theorem `Ideal.iInf_pow_eq_bot_of_isLocalRing` in
   `A_𝔪` gives `k` with `a ∉ 𝔪ᵏ A_𝔪`, hence `a ∉ 𝔪ᵏ`.
 
+Prove the module form by the same route: if `M` is a finitely generated `A`-module, the
+submodules `M'` with `M ⧸ M'` finite have intersection `0`. For `m ≠ 0`, take `𝔪` containing
+the annihilator of `m`. Then `M ⧸ 𝔪ᵏ M` is finite, and Krull's theorem for the finitely
+generated `A_𝔪`-module `M_𝔪` (`Ideal.iInf_pow_smul_eq_bot_of_isLocalRing`) gives `k` with
+`m ∉ 𝔪ᵏ M`.
+
 *Needs:* Mathlib `Algebra.FiniteType`, `isJacobsonRing_of_finiteType`,
 `finite_of_finite_type_of_isJacobsonRing`, `Ideal.iInf_pow_eq_bot_of_isLocalRing`,
-`IsLocalization.AtPrime`, `Algebra.FiniteType.isNoetherianRing`.
+`Ideal.iInf_pow_smul_eq_bot_of_isLocalRing`, `IsLocalization.AtPrime`,
+`Algebra.FiniteType.isNoetherianRing`.
 
 **Checks.**
 
@@ -339,14 +403,15 @@ Corollaries:
 **Checks.**
 
 - `SL(n, ℤ)` is RF through the congruence quotients `SL(n, ℤ/m)`.
-- `BS(1, 2) ≤ GL₂(ℤ[1/2])` is RF, as in §1.3.
+- `BS(1, 2) = ℤ[1/2] ⋊ ℤ` is RF, since it is
+  `⟨[[2, 0], [0, 1]], [[1, 1], [0, 1]]⟩ ≤ GL₂(ℤ[1/2])`.
 - `BS(2, 3)` is not linear over any commutative ring, since it is not Hopfian.
 
 ### 3.3 Consequences of Selberg's lemma
 
-Selberg's lemma in eigenvalue form is BallQuotientsAndComplexHyperbolicLattices §6.3
-(`selberg_lemma`): the normal finite-index subgroup it produces is neat in the sense of
-AdelicAlgebraicGroups §4.3, hence torsion-free in characteristic `0`. Deduce the following.
+Selberg's lemma is BallQuotientsAndComplexHyperbolicLattices §6.3 (`selberg_lemma`). In
+characteristic `0` it states directly that the normal finite-index subgroup it produces is
+torsion-free. Deduce the following.
 
 - Every finitely generated `Γ ≤ GL ι F`, `F` a field of characteristic `0`, has a torsion-free
   normal subgroup of finite index.
@@ -354,12 +419,11 @@ AdelicAlgebraicGroups §4.3, hence torsion-free in characteristic `0`. Deduce th
   for `PSL(2, F)`: take the preimage `Γ̃ ≤ SL(2, F)` and a torsion-free finite-index normal
   `Λ ≤ Γ̃`. Then `-1 ∉ Λ`, so `Λ` maps isomorphically to its image. If `λ̄` has finite order `n`,
   then `λ^(2n) = 1`, so `λ = 1`. The image is torsion-free, normal and of finite index.
-- A finitely generated linear group in characteristic `0` that is virtually LERF is LERF (§2.2).
 
 This is the form in which MMP §5.1 and VirtualPropertiesOfThreeManifoldGroups use Selberg's
 lemma for Kleinian groups.
 
-*Needs:* BallQuotientsAndComplexHyperbolicLattices §6.3; AdelicAlgebraicGroups §4.3; §§2.2, 3.2; Mathlib
+*Needs:* BallQuotientsAndComplexHyperbolicLattices §6.3; Mathlib
 `Matrix.ProjectiveSpecialLinearGroup`, `IsOfFinOrder`.
 
 **Checks.**
@@ -391,9 +455,9 @@ Prove the following.
   derived series has finitely generated abelian factors, and a finitely generated abelian group
   has a series with cyclic factors.
 - Finitely generated abelian groups are polycyclic. Finite solvable groups are polycyclic.
-- Virtually polycyclic groups: the class is closed under subgroups, quotients and extensions,
-  and every virtually polycyclic group has a polycyclic normal subgroup of finite index (the
-  normal core).
+- Virtually polycyclic groups: the class is closed under subgroups and quotients, and every
+  virtually polycyclic group has a polycyclic normal subgroup of finite index (the normal core).
+  Closure under extensions is §5.1.
 
 *Needs:* Mathlib `IsSolvable`, `derivedSeries`, `IsCyclic`, `Subgroup.subgroupOf`,
 `Subgroup.FG`, `Subgroup.normalCore`; Tau Ceti `MonoidHom.wellFoundedGT_subgroup`.
@@ -476,10 +540,10 @@ here by induction on `h(G)`:
 **Checks.**
 
 - The Heisenberg group is LERF; its center `ℤ` is separable.
-- `BS(1, 2)` is RF but not LERF: `⟨a⟩ = ℤ` is not separable. The element `t⁻¹ a t` (a "square
-  root" of `a` in `ℤ[1/2]`) lies in its closure, since in every finite quotient the image of `a`
-  has odd order and so is a power of the image of `a²`. A route that tried to drop polycyclicity
-  for solvability would fail here.
+- `BS(1, 2) = ⟨a, t | t a t⁻¹ = a²⟩` is RF but not LERF: `⟨a⟩ = ℤ` is not separable. Let
+  `x = t⁻¹ a t`, so `x² = a` and `x ∉ ⟨a⟩`. In a finite quotient `x̄` has odd order, being
+  conjugate to `ā = x̄²`, so `x̄` is a power of `x̄² = ā` and `x̄ ∈ ⟨ā⟩`. So `x` lies in the
+  closure of `⟨a⟩`. A route that tried to drop polycyclicity for solvability would fail here.
 
 ### Dependencies
 
@@ -490,11 +554,20 @@ Layers 1–2; Mathlib; Tau Ceti's composition series.
 ### 5.1 Finite-by-virtually-polycyclic groups
 
 Prove: if `F ⊴ E` is finite and `E ⧸ F` is virtually polycyclic, then `E` is virtually
-polycyclic. Route: the centralizer `C` of `F` has finite index. `C ∩ F` is finite abelian and
-central in `C`, and `C ⧸ (C ∩ F)` embeds in `E ⧸ F`. So `C` is (finite abelian)-by-(virtually
-polycyclic), and §4.1 concludes.
+polycyclic. Route, using only that polycyclic groups are closed under subgroups and extensions
+(§4.1): the centralizer `C` of `F` has finite index, since `E` acts on the finite set `F` by
+conjugation. Let `P̄ ≤ E ⧸ F` be polycyclic of finite index and `C₀` the intersection of `C`
+with the preimage of `P̄`; it has finite index. `C₀ ∩ F` is finite abelian, hence polycyclic,
+and `C₀ ⧸ (C₀ ∩ F)` embeds in `P̄`, hence is polycyclic. So `C₀` is polycyclic.
 
-*Needs:* §4.1.
+Deduce that virtually polycyclic groups are closed under extensions. Let `N ⊴ E` with `N` and
+`E ⧸ N` virtually polycyclic. Let `P ≤ N` be polycyclic of finite index `d`, and `N₀` the
+intersection of the subgroups of `N` of index `d`. `N` is finitely generated, so `N₀` is
+characteristic of finite index (§1.3), hence normal in `E` and polycyclic. `E ⧸ N₀` is
+(finite)-by-(virtually polycyclic), hence virtually polycyclic, and the preimage in `E` of a
+polycyclic finite-index subgroup of `E ⧸ N₀` is polycyclic-by-polycyclic.
+
+*Needs:* §§1.3, 4.1.
 
 ### 5.2 The virtual-fibre separability lemma
 
@@ -527,9 +600,32 @@ TamenessAndTheCoveringTheorem's dichotomy.
   characteristic-subgroup step fails. The conclusion still holds for this `N`, since `F₂` is
   LERF, but the lemma's proof does not apply.
 
+### 5.3 P. Hall's theorem for metabelian groups
+
+Prove (P. Hall 1959) that every finitely generated metabelian group `G` is RF: `G` has an
+abelian normal subgroup `A` with `Q = G ⧸ A` abelian. Proved here.
+
+- `Q` is a finitely generated abelian group, hence finitely presented. So `A` is the normal
+  closure in `G` of finitely many elements, and as `G` acts on the abelian `A` through `Q`, `A`
+  is a finitely generated module over the group ring `ℤ[Q]`. That ring is a finitely generated
+  commutative ring.
+- For `g ∉ A`, the image of `g` in the RF group `Q` survives in a finite quotient.
+- For `1 ≠ g ∈ A`, the module form of §3.1 gives a `ℤ[Q]`-submodule `B ≤ A` of finite index with
+  `g ∉ B`. A submodule is a normal subgroup of `G`. `G ⧸ B` is (finite)-by-(finitely generated
+  abelian), hence virtually polycyclic (§5.1), hence RF (§4.5). So `g` survives in a finite
+  quotient of `G ⧸ B`.
+
+*Needs:* §§3.1, 4.5, 5.1; Mathlib `MonoidAlgebra`, `Module.Finite`, `Group.FG`.
+
+**Checks.**
+
+- `BS(1, 2) = ℤ[1/2] ⋊ ℤ` and the lamplighter group `ℤ/2 ≀ ℤ` are finitely generated metabelian,
+  hence RF. The theorem gives RF, not LERF: `BS(1, 2)` is not LERF (§4.5 Check).
+- Finite generation is used: `ℚ` is abelian and not RF (§1.3 Check).
+
 ### Dependencies
 
-Layers 1, 2 and 4.
+Layers 1–4.
 
 ## Layer 6: retracts
 
@@ -612,8 +708,9 @@ Prove the following.
 
 **Checks.**
 
-- `SL(2, ℤ)` and `PSL(2, ℤ) ≅ ℤ/2 ∗ ℤ/3` are virtually free, hence LERF. The commutator subgroup
-  of `PSL(2, ℤ)` is free of rank 2 and of index 6.
+- `ℤ × ℤ/2` contains `ℤ` with index 2, so it is virtually free and LERF.
+- `ℤ²` is not virtually free, since a free group containing `ℤ²` with finite index would be
+  abelian of rank 2. It is LERF by the §1.5 Check, not by this section.
 
 ### Dependencies
 
@@ -654,10 +751,8 @@ finitely generated and `g ∉ H`. Let `Ω_∞ = H\G`, the right cosets with the 
   `H` is fixed by the generators of `H` and moved by `g`. The stabilizer is the required
   finite-index subgroup.
 
-Deduce:
-
-- a free product of RF groups is RF (Gruenberg), the case `H = 1`, where LERF of the factors is
-  only used for the trivial subgroups `A ∩ w⁻¹w = 1`;
+Deduce that a free product of RF groups is RF (Gruenberg). This is the case `H = 1`, where LERF
+of the factors is only used for the trivial subgroups `A ∩ w⁻¹w = 1`.
 
 *Needs:* §8.1; §§1.2, 1.5; FreeGroupsAndLimitGroups §4.5, §4.7, §4.11; Mathlib
 `Monoid.Coprod`, `Monoid.CoprodI`.
@@ -713,7 +808,10 @@ subgroups of `A_v` such that:
 - (H3) for every family `(N_v ∈ 𝒩_v)` there is a family `(M_v ∈ 𝒩_v)` with `M_v ≤ N_v` and
   `α_e⁻¹(M_{src e}) = ω_e⁻¹(M_{tgt e})` for every dart `e`.
 
-Then `G` is RF, and every vertex group is separable in `G`. Proved here.
+Then `G` is RF, and every vertex group is separable in `G`. Moreover `G` induces on each `A_v`
+the topology with the `N ∈ 𝒩_v` as a basis at `1`. So if `𝒩_v` contains every finite-index
+normal subgroup of `A_v`, `G` induces the full profinite topology on `A_v` (§1.6), which is
+the efficiency of WZ Definition 1.7. Proved here.
 
 - Let `g ∈ G` be nontrivial or outside `A_v`. Its normal form (Tau Ceti
   `TauCeti.GraphOfGroups.normalForm`) involves finitely many vertex-group letters, each outside
@@ -724,8 +822,12 @@ Then `G` is RF, and every vertex group is separable in `G`. Proved here.
   `G`. The image of the normal form is still reduced, so `g` survives (FreeGroupsAndLimitGroups
   §4.3).
 - The quotient group is RF by §9.1.
+- For the induced topology: given `N ∈ 𝒩_v`, shrink the family `(N, A_w, …)` by (H3) to a
+  compatible `(M_w)` with `M_v ≤ N`. The composite of `G → π₁(A_w ⧸ M_w)` with the
+  homomorphism of §9.1 to a finite group, injective on vertex groups, has a kernel `K` with
+  `K ∩ A_v = M_v ≤ N`.
 
-*Needs:* §9.1; FreeGroupsAndLimitGroups §4.3; Tau Ceti `TauCeti.GraphOfGroups.normalForm`,
+*Needs:* §§1.6, 9.1; FreeGroupsAndLimitGroups §4.3; Tau Ceti `TauCeti.GraphOfGroups.normalForm`,
 `TauCeti.GraphOfGroups.π₁Tree.lift`.
 
 **Checks.**
@@ -742,7 +844,8 @@ Then `G` is RF, and every vertex group is separable in `G`. Proved here.
 
 Deduce from §9.2:
 
-- `A ∗_C B` and `A ∗_C` are RF whenever `A`, `B` are RF and `C` is finite (Baumslag).
+- `A ∗_C B` is RF whenever `A`, `B` are RF and `C` is finite (Baumslag 1963), and the HNN
+  extension `A ∗_C` is RF whenever `A` is RF and `C` is finite (Baumslag–Tretkoff).
 - The fundamental group `G` of a finite graph of virtually free groups with finite edge groups is
   virtually free, hence LERF (§7.2).
   - Route: choose free normal finite-index `N_v ⊴ A_v` meeting the finite edge-group images
@@ -758,9 +861,45 @@ Deduce from §9.2:
 *Needs:* §§7.2, 9.1, 9.2; FreeGroupsAndLimitGroups §4.5, §4.8, §4.11; Mathlib `Monoid.PushoutI`,
 `HNNExtension`.
 
+### 9.4 Cyclic amalgams of free groups
+
+Prove the following (Baumslag 1963 for free groups; Minasyan §8 for the (VRC) form). Let `A` and
+`B` have property (VRC) of §6.2, and let `c ∈ A`, `c' ∈ B` have infinite order. Then the
+amalgam `A ∗_{c = c'} B` is RF, and `A` and `B` are separable in it. In particular this holds
+for free groups `A`, `B` (§7.2). Proved here, through §9.2 with `𝒩` the family of all
+finite-index normal subgroups.
+
+- *Quasi-potency* (Minasyan, Definition 8.1 and Lemma 8.2). There is `n ≥ 1` such that for every
+  `k ≥ 1` some homomorphism from `A` to a finite group sends `c` to an element of order exactly
+  `k n`. Route: let `ρ : A₀ → ⟨c⟩` retract a finite-index `A₀ ∋ c`. Let `M` be the normal core
+  of `A₀` in `A` and `K₀ = ker ρ ∩ M`, normal in `M`. The intersection `K` of the finitely many
+  `A`-conjugates of `K₀` is normal in `A`, and `M ⧸ K` embeds in a product of copies of
+  `M ⧸ K₀ ≤ ℤ`. So `P = A ⧸ K` is finitely generated and virtually free abelian, with
+  `B₀ = M ⧸ K ≅ ℤ^r` normal of finite index. The image `h` of `c` has infinite order, since a
+  power of `c` lies in `M` and is not killed by `ρ`. Let `n` be the order of `h` modulo `B₀` and
+  write `hⁿ = e b₀` with `b₀ ∈ B₀` primitive and `e ≥ 1`. The subgroups `m B₀` are
+  characteristic in `B₀`, so normal in `P`, and in `P ⧸ m B₀` the order of `h` is
+  `n · m ⧸ gcd(m, e)`. Take `m = k e`.
+- (H1): `A` and `B` are RF (Minasyan Lemma 2.3, §6.2). (H2): `⟨c⟩` is a virtual retract, hence
+  separable (§6.1), in the normal-subgroup form of §1.2.
+- (H3): given finite-index normal `N_A`, `N_B`, let `p`, `q` be the orders of `c` modulo `N_A`
+  and of `c'` modulo `N_B`, and `n_A`, `n_B` the quasi-potency constants. Let
+  `t = p q n_A n_B`. Choose finite-index normal `L_A` with `c` of order exactly `t` modulo `L_A`,
+  and `L_B` likewise. Then `M_A = N_A ∩ L_A` and `M_B = N_B ∩ L_B` meet the edge group in
+  `⟨c^t⟩` and `⟨c'^t⟩`, which correspond.
+
+*Needs:* §§1.2, 6.1, 6.2, 7.2, 9.2; Mathlib `Monoid.PushoutI`, `Subgroup.normalCore`.
+
+**Checks.**
+
+- The double `F₂ ∗_{a = a'} F₂` is of this form, and so is
+  `S⁺(2, 0) = F(a₁, b₁) ∗_{[a₁, b₁] = [b₂, a₂]} F(a₂, b₂)`. Both are RF.
+- The hypothesis on `A` and `B` is not just LERF: Rips constructed an amalgam of two LERF groups
+  over a cyclic subgroup that is not RF (Minasyan §8).
+
 ### Dependencies
 
-Layers 1, 7 and 8; FreeGroupsAndLimitGroups Layer 4; Tau Ceti graphs of groups.
+Layers 1, 6, 7 and 8; FreeGroupsAndLimitGroups Layer 4; Tau Ceti graphs of groups.
 
 ## Layer 10: Scott's criterion
 
@@ -773,16 +912,26 @@ simply connected `X` by subgroups of `π₁(X, x₀)`. The cover of `H` is
 sheets is the index (`IsCoveringMap.card_fiber_eq_index`). Prove the dictionary the criterion
 uses: for `H ≤ K` of finite index there is an intermediate cover `X_H → X_K → X` with `X_K → X`
 finite-sheeted. A based loop at `x₀` lifts to a closed loop in `X_K` exactly when its class lies
-in `K`.
+in `K`. If `X` is Hausdorff, so is every cover `X_K`: points in different fibres are separated by
+preimages of disjoint open sets of `X`, and points in one fibre by distinct sheets.
+
+Prove that the standing hypotheses hold for CW complexes. A Hausdorff CW complex is locally
+path-connected: it is delta-generated (Tau Ceti `TauCeti.instDeltaGeneratedSpaceCWComplex`), and
+Mathlib's delta-generated spaces are locally path-connected. Prove here that it is semilocally
+simply connected, by Hatcher's construction (Appendix, Proposition A.4): every point `x` has
+open neighbourhoods `N_ε(x)`, built cell by cell over the skeleta, that deformation retract onto
+`x`. So every loop in `N_ε(x)` is null-homotopic in `X`.
 
 *Needs:* Tau Ceti `TauCeti.UniversalCover.subgroupQuotientProj`,
 `TauCeti.UniversalCover.exists_isCoveringMap_subgroupQuotientProj_comp_eq_iff_le`,
-`IsCoveringMap.card_fiber_eq_index`; Mathlib `IsCoveringMap`.
+`IsCoveringMap.card_fiber_eq_index`, `TauCeti.instDeltaGeneratedSpaceCWComplex`,
+`TauCeti.SemilocallySimplyConnectedSpace`; Mathlib `IsCoveringMap`, `Topology.CWComplex`,
+`DeltaGeneratedSpace`.
 
 ### 10.2 Scott's criterion
 
 Prove Scott's criterion (Scott 1978, Lemma 1.4; Wilton, Lemma 1.3; AGM 2016, §5.5) for `X` as in
-§10.1 and `H ≤ π₁(X, x₀)`. The following are equivalent:
+§10.1 and Hausdorff, and `H ≤ π₁(X, x₀)`. The following are equivalent:
 
 1. `H` is separable;
 2. for every compact `C ⊆ X_H` there is a finite-index `K ⊇ H` such that the projection
@@ -790,16 +939,28 @@ Prove Scott's criterion (Scott 1978, Lemma 1.4; Wilton, Lemma 1.3; AGM 2016, §5
 3. for every `g ∉ H` there is a finite-sheeted cover `X̂ → X` in which the lift of a loop
    representing `g` ends at a point different from the ends of the lifts of all loops in `H`.
 
-Route: Wilton, Lemma 1.3, with compact sets in place of finite subcomplexes. For (1) ⇒ (2),
-cover `C` by finitely many evenly covered path-connected open sets. Two points of `C` with the
-same image in `X` differ by the class of a loop, one for each of finitely many pairs of these
-sets. Separate these finitely many classes from `H`.
+Route for (1) ⇒ (2), proved here; the converse directions are Wilton, Lemma 1.3. The cover
+`X_H` is the quotient of the universal cover `X̃` by `H`, acting through the deck action of
+`π₁(X, x₀)`. Let `c, c' ∈ X_H` lie over one point of `X`, and lift `c` to `x̃`. Then `c'` is the
+image of `g x̃` for some `g ∈ π₁(X, x₀)`. Since the deck action is free, the images of `x̃` and
+`g x̃` agree in `X_K` exactly when `g ∈ K`. So if `c` and `c'` agree in every `X_K` with `K ⊇ H`
+of finite index, then `g ∈ ⋂ K = H` by separability (§1.2), and `c = c'`.
 
-State also the form AGM 2016 §5.5 uses. For a connected CW complex `X` and a finite subcomplex
-`Δ ⊆ X_H`, there is an intermediate finite-sheeted cover into which `Δ` embeds. This is (2)
-with `C = Δ`, compact by Mathlib.
+- Let `R_K ⊆ C × C` be the set of pairs with equal image in `X_K`. It is closed, since `X_K` is
+  Hausdorff, and the `R_K` decrease as `K` shrinks; the finite-index `K ⊇ H` are closed under
+  finite intersection.
+- `X_H → X` is a local homeomorphism, so some open `U ⊇ Δ_C` in `C × C` meets `R_X` only in the
+  diagonal `Δ_C`: take `U = ⋃ V_c × V_c` over open `V_c ∋ c` on which the projection is
+  injective. Since `R_K ⊆ R_X`, every `R_K ∖ Δ_C = R_K ∖ U` is closed.
+- These closed subsets of the compact `C × C` have empty intersection by the first paragraph, so
+  one of them is empty: `X_H → X_K` is injective on `C`.
 
-*Needs:* §§10.1, 1.2.
+Hausdorffness is used to make `R_K` closed. State also the form AGM 2016 §5.5 uses. For a
+connected Hausdorff CW complex `X` and a finite subcomplex `Δ ⊆ X_H`, there is an intermediate
+finite-sheeted cover into which `Δ` embeds. This is (2) with `C = Δ`, compact by Mathlib, and
+`X` satisfies the hypotheses by §10.1.
+
+*Needs:* §§10.1, 1.2; Mathlib `IsCompact`, `T2Space`, `IsLocalHomeomorph`.
 
 **Checks.**
 
@@ -863,15 +1024,20 @@ to an action in which `s_i s_j` has order `k`. This divides `m` for every possib
 
 Prove (Haglund 2008; the combinatorial core of Scott 1978): let `(W, s)` be right-angled,
 `H ≤ W`, `E ⊆ W` wall-convex with `1 ∈ E`, left `H`-invariant and with `H\E` finite. Then for
-every `g ∈ E ∖ H` there is a finite-index `K ≤ W` with `H ≤ K` and `g ∉ K`. Proved here: `K` is
-the stabilizer of the class `H·1` in the action of §11.2.
+every `g ∈ E ∖ H` there is a finite-index `K ≤ W` with `H ≤ K` and `g ∉ K`, and `H` is a
+retract of `K`, so `H` is a virtual retract of `W`. Proved here: `K` is the stabilizer of the
+class `H·1` in the action of §11.2 on `H\E`.
 
 - `H ≤ K`: a reduced word for `h ∈ H` spells a minimal gallery from `1` to `h`. It stays in `E`
-  by §11.1, so the folding action follows the true right action at each step.
+  by §11.1, so the folding action follows the true right action at each step: `1 ⋆ h = h`.
 - `[W : K] ≤ |H\E|`.
 - For `g ∈ E ∖ H` the same argument gives `H·1 ⋆ g = Hg ≠ H·1`.
+- *The retraction.* For `k ∈ K`, the point `1 ⋆ k` of `E` (the action on `E` itself) lies in the
+  class `H·1`, so `r(k) := 1 ⋆ k ∈ H`. Since the action commutes with left multiplication by
+  `H`, `r(k k') = (1 ⋆ k) ⋆ k' = r(k) · (1 ⋆ k') = r(k) r(k')`. By the first bullet `r(h) = h`
+  for `h ∈ H`.
 
-*Needs:* §§11.1, 11.2.
+*Needs:* §§11.1, 11.2; §6.1 for the term virtual retract.
 
 **Checks.**
 
@@ -884,20 +1050,26 @@ the stabilizer of the class `H·1` in the action of §11.2.
 
 Mathlib Coxeter groups; Tau Ceti `TauCeti/GroupTheory/Coxeter/`.
 
-## Layer 12: Scott's theorem
+## Layer 12: Scott's theorem and Fuchsian groups
 
 ### 12.1 Torsion-free cocompact Fuchsian groups are surface groups
 
 Prove: let `Γ ≤ PSL(2, ℝ)` be discrete, torsion-free and cocompact. Then `Γ ≅ S⁺(g, 0)` with
-`4π(g − 1) = area(Γ\ℍ)`, and `g ≥ 2`. Route.
+`4π(g − 1) = covolume Γ`, and `g ≥ 2`. Route.
 
+- A cocompact `Γ` is cofinite (`Subgroup.IsCofinite`), and contains no parabolic element.
+  Proved here: the displacement `x ↦ d(x, γ x)` of a parabolic `γ` has infimum `0` and is never
+  `0`. For `Γ • K = ℍ` with `K` compact, the infimum over `ℍ` of the displacements of the
+  conjugates of `γ` is a minimum over `K` of finitely many of them (only finitely many elements
+  move `K` near itself, by discreteness), hence positive.
 - FuchsianOrbifolds §2.4 (Tau Ceti
   `Subgroup.IsCofinite.exists_sidePairing_relatorQuotientTo_bijective`) gives a finite-sided
   convex Dirichlet polygon `D` with a side pairing presenting `Γ`. The generators are the
   side-pairing maps; the relations are the pairing relations and one vertex-cycle relation per
   finite vertex cycle.
-- Since `Γ` is cocompact there are no ideal vertices. Since it is torsion-free, every cycle
-  transformation is trivial and every cycle angle sum is `2π`.
+- An ideal vertex cycle has a parabolic cycle transformation, so there are none. Since `Γ` is
+  torsion-free, every cycle transformation is trivial, every cycle angle sum is `2π`, and no
+  side is paired with itself.
 - The dual polygonal complex has one vertex, one edge per pair of sides and one face per vertex
   cycle, with boundary word the cycle word. It is a `SurfaceModel` (FreeGroupsAndLimitGroups
   §6.0a): its vertex link is the boundary circle of `D`. It is orientable, since the pairings
@@ -906,94 +1078,166 @@ Prove: let `Γ ≤ PSL(2, ℝ)` be discrete, torsion-free and cocompact. Then `�
   `1 − #(side pairs) + #(cycles) = 2 − 2g`.
 - Gauss–Bonnet for `D` (FuchsianOrbifolds §4.5, Tau Ceti
   `TauCeti/Analysis/Complex/UpperHalfPlane/Polygon/GaussBonnet.lean`) gives
-  `area(D) = −2πχ`, which is positive, so `g ≥ 2`.
+  `covolume Γ = area(D) = −2πχ`, which is positive, so `g ≥ 2`.
 
-*Needs:* FuchsianOrbifolds §2.3, §2.4, §4.5; FreeGroupsAndLimitGroups §6.0a, §6.0c, §6.1a; Tau Ceti
-`Subgroup.IsCofinite.exists_sidePairing_relatorQuotientTo_bijective`.
+*Needs:* FuchsianOrbifolds §2.1, §2.3, §2.4, §4.5; FreeGroupsAndLimitGroups §6.0a, §6.0c, §6.1a;
+Tau Ceti `Subgroup.IsCofinite.exists_sidePairing_relatorQuotientTo_bijective`; Mathlib
+`MeasureTheory.covolume`.
 
 **Checks.**
 
 - The regular octagon with angles `π/4` and the standard pairing `a b a⁻¹ b⁻¹ c d c⁻¹ d⁻¹` has one
   vertex cycle of 8 vertices. Its dual complex is the standard genus-2 polygon reversed, and the
   area is `4π`.
+- `PSL(2, ℤ)` is cofinite but not cocompact: it contains the parabolic `z ↦ z + 1`.
 
 ### 12.2 The right-angled pentagon group
 
 Let `M₅` be the right-angled Coxeter matrix on `Fin 5`: `M i i = 1`, `M i j = 2` when `j = i ± 1`
 mod 5, and `0` otherwise. Let `W₅ = M₅.Group`. Fix a regular right-angled pentagon `P ⊂ ℍ` with
-sides on the geodesic lines `geodesicLine g_i`, `i ∈ Fin 5`, in cyclic order. It exists: its
-circumradius is determined by the angle condition. Prove the following.
+sides `σ_i` on the geodesic lines `geodesicLine g_i`, `i ∈ Fin 5`, in cyclic order, and write
+`v_{i,i+1} = σ_i ∩ σ_{i+1}`. It exists: its circumradius is determined by the angle condition.
+Write `r_i = geodesicReflection g_i`. Prove the following.
 
-- Sending `s_i` to `geodesicReflection g_i` gives `ρ : W₅ →* (ℍ ≃ᵢ ℍ)`. Adjacent sides meet at
-  right angles, so the products of adjacent reflections are rotations by `π`.
-- `ρ` is injective with discrete image, and `P` is a fundamental domain: the tiles `ρ(w) P` cover
-  `ℍ` and have disjoint interiors.
-- Route: the orientation-preserving subgroup `W₅⁺ = ρ⁻¹(PSL(2, ℝ))`, of index 2. Its fundamental
-  polygon is `Q = P ∪ r₁P`, an octagon after marking the midpoints of the two straight sides
-  through the corners of the reflected side. Its side pairings are
-  `geodesicReflectionComp g₁ g_i`, taking the side on line `i` to its mirror image. Its vertex
-  cycles satisfy the angle condition. Each corner of `P` off side `1` forms, with its mirror
-  image, a cycle of two right angles whose transformation is a rotation by `π`. Each marked
-  midpoint is a cycle of angle `π` with transformation of order 2.
-- Tau Ceti's Poincaré polygon theorem
-  (`TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.isFundamentalDomain_carrier_of_isParabolic`,
-  `…relatorQuotientTo_bijective_of_isParabolic`) presents `W₅⁺`. Comparing presentations with the
-  Reidemeister–Schreier presentation of the kernel of `W₅ → ℤ/2`, `s_i ↦ 1`, gives injectivity.
-  This is the pattern Tau Ceti uses for triangle groups
+- Sending `s_i` to `r_i` gives `ρ : W₅ →* (ℍ ≃ᵢ ℍ)`. Adjacent sides meet at right angles, so the
+  products of adjacent reflections are rotations by `π`.
+- *The orientation-preserving subgroup.* `W₅⁺ = ρ⁻¹(PSL(2, ℝ))` has index 2: it is the kernel
+  of `s_i ↦ 1 ∈ ℤ/2`, and it is generated by the `s₁ s_i`. Its fundamental polygon is the
+  hexagon `Q = P ∪ r₁P`. The lines `g₀` and `g₂` are perpendicular to `g₁`, so `σ₀ ∪ r₁σ₀` and
+  `σ₂ ∪ r₁σ₂` are single sides of `Q`. The other four sides are `σ₃`, `σ₄`, `r₁σ₃`, `r₁σ₄`, and
+  all six angles are right angles, so `Q` is a strictly convex Tau Ceti `ConvexPolygon`.
+- *Its side pairing.* The sides `σ₀ ∪ r₁σ₀` and `σ₂ ∪ r₁σ₂` are each paired with themselves by
+  the rotations `r₁ r₀` and `r₁ r₂` by `π` about `v₀₁` and `v₁₂` (Tau Ceti's `SidePairing`
+  allows `pair i = i`). The side `σ_i`, `i = 3, 4`, is paired with `r₁σ_i` by
+  `geodesicReflectionComp g₁ g_i = r₁ r_i`, which fixes nothing on `σ_i` and maps it onto
+  `r₁σ_i` with the orientation reversed. The vertex cycles are `{c, r₁c}` for
+  `c = v₂₃, v₃₄, v₄₀`, each with angle sum `π` and cycle transformation of order 2.
+- *Poincaré's theorem.* Tau Ceti's Poincaré polygon theorem
+  (`TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.isFundamentalDomain_carrier_of_isParabolic`
+  and `…relatorQuotientTo_bijective_of_isParabolic`, in
+  `TauCeti/Analysis/Complex/Fuchsian/Polygon/Poincare.lean`) makes `Q` a fundamental domain for
+  the group `Γ⁺` generated by the four pairings, and the evaluation from the group `Π` presented
+  by the side relations and the three cycle relations to `Γ⁺` bijective. This is the pattern
+  of Tau Ceti's triangle groups
   (`TauCeti/Analysis/Complex/UpperHalfPlane/Polygon/SidePairing/DoubleTriangle.lean`).
-- The stabilizer in `W₅` of a point of `P` is generated by the reflections in the sides of `P`
-  containing it: it is trivial, some `⟨s_i⟩`, or some `⟨s_i, s_{i+1}⟩`.
-- The *walls* are the fixed lines of the reflections `ρ(t)`, `t` a reflection of `W₅`. Each wall
-  is a union of sides of tiles, since angles are right. `t` separates `w` from `w'` in the sense
-  of §11.1 exactly when the wall of `ρ(t)` separates the interiors of `ρ(w)P` and `ρ(w')P`.
+- *Injectivity, proved here.* Send the generators of `Π` to `s₁s₀`, `s₁s₂`, `s₁s₃`, `s₁s₄`. The
+  relations of `Π` are products of the Coxeter relations, so this is a homomorphism `Π → W₅⁺`,
+  onto since the `s₁ s_i` generate. Composed with `ρ` it is the Poincaré bijection. So `ρ` is
+  injective on `W₅⁺`, and `ρ(W₅⁺) = Γ⁺` is discrete and cocompact. An element outside `W₅⁺` maps
+  to an orientation-reversing isometry, which is not `1`, so `ρ` is injective.
+- *The tiling.* `W₅ = W₅⁺ ⊔ W₅⁺ s₁`, so the tiles `ρ(w) P` cover `ℍ`, have disjoint interiors
+  and are pairwise distinct. The family is locally finite, as the `Γ⁺`-translates of `Q` are.
+- *Point stabilizers, proved here.* Let `p ∈ P` and `ρ(w) p = p`. Then `p ∈ P ∩ ρ(w) P`. If `p`
+  is interior to `P`, only the tile `P` contains it, so `w = 1`. If `p` is interior to the side
+  `σ_i`, the tiles containing `p` are `P` and `r_i P`, which together contain a neighbourhood of
+  `p`, so `w ∈ ⟨s_i⟩`. If `p = v_{i,i+1}`, the four tiles `ρ(u) P`, `u ∈ ⟨s_i, s_{i+1}⟩`, have
+  right angles at `p` summing to `2π` and fill a neighbourhood of `p`, so `w ∈ ⟨s_i, s_{i+1}⟩`.
+- *Walls, proved here.* The walls are the fixed lines of the reflections `ρ(t)`, `t` a
+  reflection of `W₅`. Each is the image `ρ(w) g_i` of a side line, a union of sides of tiles,
+  and meets no tile interior: a point of a tile interior has trivial stabilizer. Distinct
+  reflections have distinct walls, since `ρ` is injective and a reflection is determined by its
+  fixed line.
+- *The wall–length dictionary, proved here.* For `w ∈ W₅`, the walls separating the interiors
+  of `P` and `ρ(w) P` are exactly the walls of the `t` with `ℓ(t w) < ℓ(w)`, and there are
+  `ℓ(w)` of them. Route: a reduced word `s_{i₁} ⋯ s_{iₖ}` for `w` gives the gallery
+  `P = T₀, T₁, …, Tₖ = ρ(w) P` with `T_j = ρ(s_{i₁} ⋯ s_{i_j}) P`. Consecutive tiles share a side,
+  which lies on the wall of `t_j = (s_{i₁} ⋯ s_{i_{j−1}}) s_{i_j} (s_{i₁} ⋯ s_{i_{j−1}})⁻¹`, the
+  `j`-th entry of Mathlib's `CoxeterSystem.leftInvSeq`. Passing from `T_{j−1}` to `T_j` changes
+  sides of that wall and of no other, since the union of the two interiors and the open common
+  side is connected and meets no other wall. The `t_j` are distinct, as the word is reduced,
+  and they are the left inversions of `w` (§11.1). So each crossed wall is crossed once and
+  separates, and every other wall is crossed zero times. Applying this to `w` and `w'` gives:
+  `t` separates `w` from `w'` in the sense of §11.1 exactly when the wall of `ρ(t)` separates
+  the interiors of `ρ(w)P` and `ρ(w')P`.
 
 *Needs:* §11.1; FuchsianOrbifolds §§2.2–2.3; Tau Ceti
 `TauCeti.UpperHalfPlane.geodesicReflection`, `TauCeti.UpperHalfPlane.geodesicReflectionComp`,
-`TauCeti.UpperHalfPlane.pglEquivIsometryEquiv`; Mathlib `CoxeterMatrix.Group`.
+`TauCeti.UpperHalfPlane.pglEquivIsometryEquiv`, `TauCeti.UpperHalfPlane.ConvexPolygon`,
+`TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing`; Mathlib `CoxeterMatrix.Group`,
+`CoxeterSystem.leftInvSeq`.
 
 **Checks.**
 
-- The area of `P` is `3π − 5 · π/2 = π/2`, so `W₅⁺` has covolume `π`. Its orbifold Euler
-  characteristic is `1 − 5/2 + 5/4 = −1/4` for `W₅`.
+- The area of `P` is `3π − 5 · π/2 = π/2`, so `W₅⁺` has covolume `π`, the area `4π − 6 · π/2` of
+  the hexagon `Q`. The orbifold Euler characteristic of `W₅` is `1 − 5/2 + 5/4 = −1/4`.
 - No regular Euclidean right-angled pentagon exists; the construction is hyperbolic.
+- Marking the midpoints `v₀₁`, `v₁₂` of the two long sides would give an octagon with two
+  angles `π`, which is not a strictly convex `ConvexPolygon`. The self-pairings avoid this.
 
 ### 12.3 Walls approximate convex sets, and convex cocompactness
 
 Prove the following.
 
-- *Wall separation.* There is `D > 0` such that for every closed convex `C ⊆ ℍ` and every `x`
-  with `d(x, C) > D`, some wall separates `x` from `C`. Route: let `p` be the nearest point of
-  `C`. Every vertex of the tiling is within the diameter `δ` of `P` of the midpoint `m` of
-  `[p, x]`. Of the two perpendicular walls through a vertex near `m`, one makes angle at least
-  `π/4` with `[p, x]`. When `d(p, x)` is large compared with `δ`, the angle of parallelism shows
-  that this wall meets neither the line perpendicular to `[p, x]` at `p` nor the one at `x`. Hence
-  it separates `x` from `C`, which lies beyond the first line.
-- *Convex cocompactness.* Let `H ≤ W₅` be finitely generated and `F ⊂ W₅` finite. There is a
-  closed convex `H`-invariant `C ⊆ ℍ` with `C/H` compact containing `ρ(H F) x₀` (`x₀` the centre
-  of `P`). Route: let `H⁺ = H ∩ W₅⁺`. If `H⁺` is nonelementary, take a closed neighbourhood of
-  its Nielsen core (FuchsianOrbifoldsPartII §0.2–§0.3). The core is `H`-invariant, since `H`
-  normalizes `H⁺`, and it has compact quotient because `W₅⁺` has no parabolic elements. If `H⁺`
-  is finite, take the convex hull of the finite set `ρ(H F) x₀`. If it is virtually cyclic and
-  infinite, take a neighbourhood of the axis.
-- Consequently, let `Ĉ` be the intersection of the closed half-planes bounded by walls that
-  contain `C`, and `E = {w | ρ(w) P ⊆ Ĉ}`.
-  - A tile's interior meets no wall, so a tile meeting the interior of `Ĉ` lies in `Ĉ`.
-  - `E` is wall-convex (§12.2), left `H`-invariant, and contains `H F`.
-  - `Ĉ` lies within `D` of `C`, by wall separation. Since `C/H` is compact and the tiling is
-    locally finite, `H\E` is finite.
+- *Supporting lines.* Let `C ⊆ ℍ` be closed, convex and nonempty, `x ∉ C`, and `p ∈ C` nearest
+  to `x`. Then `C` lies in the closed half-plane `h_p` bounded by the line `L_p` through `p`
+  perpendicular to `[p, x]` and not containing `x`. Route: if `c ∈ C` lay on the other side, the
+  angle at `p` between `[p, x]` and `[p, c]` would be less than `π/2`, and points of `[p, c] ⊆ C`
+  near `p` would be closer to `x` (the hyperbolic law of cosines).
+- *Transverse walls.* There are `λ > 0` and `θ₀ ∈ (0, π/2]` such that every geodesic segment of
+  length `λ` crosses some wall at a single point, at an angle at least `θ₀`. Proved here: take
+  `λ` larger than twice the diameter of `P`. A segment of length `λ` leaves the tile containing
+  its midpoint through a side; if it runs along a wall, it meets a vertex of the tiling, where
+  the perpendicular wall crosses it at angle `π/2`. So for each unit tangent vector the largest
+  crossing angle is positive, and it is lower semicontinuous, by local finiteness of the walls.
+  The unit tangent vectors at points of `P` form a compact set, and `ρ(W₅)` preserves walls and
+  angles.
+- *Wall separation.* For every `R ≥ 0` there is `D(R)` with the following property. For every
+  closed convex nonempty `C` and every `x` with `d(x, C) > D(R)`, some wall separates `x` from
+  `N_R(C)`, the closed `R`-neighbourhood. Proved here. Let `p ∈ C` be nearest to `x` and
+  `2s = d(p, x)`. Move `p`, `x` to `i e^{−s}`, `i e^{s}` by an isometry, so `L_p` is the
+  semicircle `|z| = e^{−s}` and `C ⊆ h_p = {|z| ≤ e^{−s}}`. The function `log |z|` is
+  `1`-Lipschitz for the hyperbolic metric, since `|dz|/|z| ≤ |dz|/Im z`, so
+  `N_R(C) ⊆ {|z| ≤ e^{R − s}}`. The segment of the imaginary axis of length `λ` centred at `i`
+  crosses a wall `ℓ` at a point `q = i e^u`, `|u| ≤ λ/2`, at angle at least `θ₀`. So `ℓ` is a
+  semicircle with endpoints `a < 0 < b`, and `|a|, b ∈ [κ e^{−λ/2}, e^{λ/2}/κ]` with
+  `κ = tan(θ₀/2)`. Every point of `ℓ` has `min(|a|, b) ≤ |z| ≤ max(|a|, b)`. The points with
+  `|z| < min(|a|, b)` lie inside the semicircle and those with `|z| > max(|a|, b)` outside. So
+  `D(R) = 2R + λ + 2 log(1/κ)` works: then `e^{R − s} < κ e^{−λ/2}` and `e^s > e^{λ/2}/κ`, and
+  `ℓ` separates `x` from `N_R(C)`.
+- *Convex cocompactness.* Let `H ≤ W₅` be finitely generated and infinite, and `H⁺ = H ∩ W₅⁺`.
+  There is a closed convex `H`-invariant nonempty `C ⊆ ℍ` with `C ⧸ H` compact. Proved here.
+  - Elements of `W₅⁺` are elliptic or hyperbolic, since `W₅⁺` is cocompact (§12.1, first
+    bullet). `H⁺` has index at most 2 in `H`, so it is finitely generated and infinite. By §3.3 it
+    has a torsion-free subgroup of finite index, which contains a hyperbolic element `γ`. So the
+    limit set `Λ = Λ(H⁺)` (FuchsianOrbifoldsPartII §0.1) has at least two points.
+  - Every `k ∈ H` normalizes `H⁺`, so `ρ(k)` maps `Λ` to itself. For orientation-preserving `k`
+    this is the conjugacy equivariance of §0.1. For orientation-reversing `k` the same proof
+    applies, since `ρ(k)` is an isometry extending continuously to the ideal boundary.
+  - If `|Λ| = 2`, `Λ` is the pair of endpoints of the axis of `γ`; take `C` to be that axis. `H`
+    preserves it, and `⟨γ⟩` acts on it cocompactly by translation.
+  - If `|Λ| > 2`, `H⁺` is nonelementary; take `C = C_{H⁺}`, the Nielsen core of
+    FuchsianOrbifoldsPartII §0.2. It is the intersection of the closed half-planes whose ideal
+    closures contain `Λ`, so isometries preserving `Λ` preserve it. By §0.3, `C ⧸ H⁺` becomes
+    compact after removing cusp horodiscs, and there are none, since `W₅⁺` has no parabolic
+    elements. So `C ⧸ H⁺`, and hence `C ⧸ H`, is compact.
+- *The convex set of tiles.* Let `H` be as above, `F ⊂ W₅` finite and `x₀` the centre of `P`.
+  Let `S = ρ(H F) x₀` and `R = max_{f ∈ F} d(ρ(f) x₀, C)`, so `S ⊆ N_R(C)` by `H`-invariance.
+  Let `Ĉ` be the intersection of the closed half-planes bounded by walls that contain `C ∪ S`,
+  and `E = {w | ρ(w) P ⊆ Ĉ}`.
+  - A wall half-plane containing `x₀`, or any point interior to a tile, contains that tile. So
+    `E ⊇ H F`.
+  - `E` is wall-convex, by the wall–length dictionary of §12.2. It is left `H`-invariant, since
+    `C ∪ S` is `H`-invariant and `ρ(W₅)` permutes the walls.
+  - `Ĉ ⊆ N_{D(R)}(C)` by wall separation. Since `C ⧸ H` is compact and the tiling is locally
+    finite, only finitely many `H`-orbits of tiles lie in `N_{D(R)}(C)`, so `H\E` is finite.
 
-*Needs:* §12.2; FuchsianOrbifoldsPartII §0.2, §0.3; Tau Ceti
+*Needs:* §§3.3, 12.1, 12.2; FuchsianOrbifoldsPartII §§0.1–0.3; Tau Ceti
 `TauCeti/Analysis/Complex/UpperHalfPlane/HalfPlane.lean`,
-`TauCeti/Analysis/Complex/UpperHalfPlane/ConvexHull.lean`; Mathlib `UpperHalfPlane.dist_eq`.
+`TauCeti/Analysis/Complex/UpperHalfPlane/ConvexHull.lean` (`idealConvexHull`); Mathlib
+`UpperHalfPlane.dist_eq`.
 
-### 12.4 The pentagon group is LERF
+### 12.4 The pentagon group is LERF and has (LR)
 
-Prove: `W₅` is LERF (Scott 1978). Route: given finitely generated `H` and `g ∉ H`, apply §12.3
-with `F = {1, g}` and §11.3.
+Prove: `W₅` is LERF (Scott 1978), and every finitely generated subgroup of `W₅` is a virtual
+retract, that is, `W₅` has property (LR) of §6.2. Route: let `H` be finitely generated. If `H`
+is finite, it is separable, since `W₅` is RF (§3.2 for the finitely generated `W₅⁺ ≤ PSL(2, ℝ)`,
+then §2.2), and it is a virtual retract: a finite-index normal `N` with `N ∩ H = 1` gives the
+retraction `h n ↦ h` of `H N` (Minasyan Remark 3.1, §6.1). If `H` is infinite, for `g ∉ H`
+apply §12.3 with `F = {1, g}` and §11.3, which also gives the retraction.
 
-*Needs:* §§11.3, 12.3.
+*Needs:* §§2.2, 3.2, 6.1, 11.3, 12.3.
 
-### 12.5 Surface groups and cocompact Fuchsian groups are LERF
+### 12.5 Surface groups are LERF and have (LR); cocompact Fuchsian groups are LERF
 
 Prove (Scott 1978; Wilton, Corollary 3.8) the following.
 
@@ -1006,9 +1250,9 @@ Prove (Scott 1978; Wilton, Corollary 3.8) the following.
   - `K₅` lies in `W₅⁺`, since the sum of the coordinates is the orientation character
     `s_i ↦ 1`.
   - `K₅` is torsion-free. A nontrivial element of finite order in `W₅⁺` is elliptic and fixes a
-    point of `ℍ`. That point lies in a tile, so by §12.2 the element is conjugate to some
-    `s_i s_{i+1}`, whose image `e_a + e_b` is nonzero.
-  - `K₅` is cocompact with quotient area `8 · π/2 = 4π`, so `K₅ ≅ S⁺(2, 0)` by §12.1. Hence
+    point of `ℍ`. That point lies in a tile, so by §12.2 the element is conjugate into some
+    `⟨s_i, s_{i+1}⟩`, on which the map is injective.
+  - `K₅` is cocompact with covolume `8 · π/2 = 4π`, so `K₅ ≅ S⁺(2, 0)` by §12.1. Hence
     `S⁺(2, 0)` is LERF (§§1.5, 12.4).
   - For `g ≥ 2`, the kernel of `S⁺(2, 0) → ℤ/(g − 1)`, `a₁ ↦ 1`, other generators `↦ 0`, is
     `S⁺(g, 0)` by FreeGroupsAndLimitGroups §6.4.
@@ -1016,99 +1260,189 @@ Prove (Scott 1978; Wilton, Corollary 3.8) the following.
     FreeGroupsAndLimitGroups §6.4 it is a closed surface group with `χ = 4 − 2g`. Its lifted
     polygon model consists of two copies of the `2g`-gon `c₁c₁⋯c_gc_g`, and every `c_i`-side
     joins the two copies. After reversing the orientation of the second copy, every edge is
-    traversed once in each direction by the two face words, so the model is orientable (FreeGroupsAndLimitGroups §6.0a,
-    `SurfaceModel.IsOrientable`), and its genus is `g − 1`.
+    traversed once in each direction by the two face words, so the model is orientable
+    (FreeGroupsAndLimitGroups §6.0a, `SurfaceModel.IsOrientable`), and its genus is `g − 1`.
   - §§1.5 and 2.2 conclude.
+- *Every closed surface group has (LR)*: every finitely generated subgroup is a retract of a
+  subgroup of finite index. Route: (LR) passes to subgroups (Minasyan Lemma 5.1(i), §6.2), and
+  `W₅` has it (§12.4).
+  - `S⁺(g, 0) ≤ S⁺(2, 0) ≅ K₅ ≤ W₅` for `g ≥ 2`, as above.
+  - *The nonorientable genus-three group in `W₅`.* Let `K'` be the kernel of
+    `W₅ → (ℤ/2)²`, `s₀, …, s₄ ↦ e₁, e₂, e₁, e₂, e₁ + e₂`. It has index 4 and is injective on every
+    `⟨s_i, s_{i+1}⟩`. Every element `w` of finite order fixes a point of `ℍ`. If `ρ(w)² ≠ 1`, it
+    is elliptic with a unique fixed point, which `ρ(w)` commutes with and so fixes. If
+    `ρ(w)² = 1`, `ρ(w)` is trivial, a rotation by `π`, or an orientation-reversing involution,
+    which is the reflection in a line. So `w` is conjugate into some `⟨s_i, s_{i+1}⟩` (§12.2),
+    and `K'` is torsion-free. It contains the orientation-reversing `s₀ s₁ s₄`.
+  - *Identification, proved here.* Let `Σ` be the square complex with vertex set `W₅`, an edge
+    `{w, w s_i}` for each `w` and `i`, and a square `w, w s_i, w s_i s_{i+1}, w s_{i+1}` for each
+    vertex of `P`: the dual of the tiling. Its face group (Tau Ceti
+    `TauCeti.PolygonalComplex.FacePresentation`) is trivial: a closed edge path at `1` reads a
+    word that is trivial in `W₅`, hence a product of conjugates of the relators `s_i²`, which
+    are backtracks, and `(s_i s_{i+1})²`, which are squares. `K'` acts on `Σ` by left
+    multiplication, freely on vertices, and without flipping edges or rotating squares, as it is
+    torsion-free. The quotient `Y = K'\Σ` has 4 vertices, 10 edges and 5 squares; every link is
+    a 5-cycle, so `Y` is a closed `SurfaceModel` with `χ = −1`. Unique lifting of edge paths
+    from the base vertex `1` gives a homomorphism from the face group of `Y` onto `K'`, sending
+    a loop to the `k` with lift ending at `k`. It is injective because a loop with closed lift is
+    a product of conjugates of face loops in `Σ`, whose images are face loops in `Y`. `Y` is
+    not orientable. Every edge of `Σ` lies on two squares, so an orientation of `Σ` is fixed by
+    one square. One orientation reads the square of `w⟨s_i, s_{i+1}⟩` as `s_i s_{i+1} s_i s_{i+1}`
+    from its two vertices of even length; the other is its reverse. An orientation of `Y` lifts
+    to a `K'`-invariant one, but `s₀ s₁ s₄ ∈ K'` has odd length and exchanges the two. So
+    `K' ≅ S⁻(3, 0)` by FreeGroupsAndLimitGroups §6.1a.
+  - For `g ≥ 3`, the kernel `H_g` of `S⁻(3, 0) → ℤ/(g − 2)`, `c₁ ↦ 1`, `c₂ ↦ −1`, `c₃ ↦ 0`,
+    has index `g − 2` and contains `c₃`. By FreeGroupsAndLimitGroups §6.4 it is a closed surface
+    group with `χ = 2 − g`. Its lifted model is nonorientable. Route: transporting a face
+    orientation of the model of `S⁻(3, 0)` along an edge loop multiplies it by the orientation
+    character `c_i ↦ 1 ∈ ℤ/2`. A face orientation of the lift, transported along the lift of
+    `c₃ ∈ H_g`, which is closed, would come back reversed. So `H_g ≅ S⁻(g, 0)` and
+    `S⁻(g, 0) ≤ W₅`.
+  - The groups with `χ ≥ 0` have (LR) directly. For `ℤ²`, see the §6.2 Check. A finite group has
+    (LR) trivially. For the Klein bottle group `B = ⟨a, t | t a t⁻¹ = a⁻¹⟩` and `g = aᵏ tᵐ`: if
+    `m ≠ 0`, the `t`-exponent `ε : B → ℤ` gives the retraction `x ↦ g^(ε(x)/m)` of `ε⁻¹(mℤ)` onto
+    `⟨g⟩`; if `m = 0`, `⟨a, t²⟩ ≅ ℤ²` retracts onto `⟨a⟩ ⊇ ⟨aᵏ⟩`. Finite-index subgroups are
+    virtual retracts, and every other subgroup of `B` is cyclic.
 - *Every cocompact Fuchsian group is LERF.* Route: it is finitely generated (FuchsianOrbifolds
-  §2.4). By §3.3 it has a torsion-free finite-index subgroup, which is `S⁺(g, 0)` by §12.1.
+  §2.4). By §3.3 it has a torsion-free finite-index subgroup, which is cocompact, hence
+  `S⁺(g, 0)` by §12.1. §2.2 concludes.
 
-*Needs:* §§1.5, 2.2, 3.3, 7.2, 12.1, 12.2, 12.4; FreeGroupsAndLimitGroups §6.0a, §6.4;
-FuchsianOrbifolds §2.4.
+*Needs:* §§1.5, 2.2, 3.3, 6.1, 6.2, 7.2, 12.1, 12.2, 12.4; FreeGroupsAndLimitGroups §6.0a, §6.1a,
+§6.4; FuchsianOrbifolds §2.4; Tau Ceti `TauCeti.PolygonalComplex.FacePresentation`.
 
 **Checks.**
 
 - `S⁺(2, 0)` is not virtually free (it is one-ended), so §7.2 alone does not give it.
-- The triangle groups `Δ(2, 3, 7)` and `Δ(2, 4, 5)` are cocompact Fuchsian, hence LERF.
+- The triangle groups `Δ(2, 3, 7)` and `Δ(2, 4, 5)` are cocompact Fuchsian, hence LERF. They
+  contain elements of order 7 and 5, so they do not embed in `W₅`, whose finite subgroups have
+  exponent 2, and the (LR) argument does not apply to them.
+- `K'` contains `s₀ s₂`, of even length: `K'` is not contained in the complement of `W₅⁺`, and
+  `K' ∩ W₅⁺` is its orientable double cover, of index 8 in `W₅`.
+
+### 12.6 Finitely generated Fuchsian groups are LERF
+
+Prove (Scott 1978): every finitely generated discrete `Γ ≤ PSL(2, ℝ)` is LERF. Route, proved
+here.
+
+- *Elementary groups*, with at most two limit points (FuchsianOrbifoldsPartII §0.1), are
+  virtually cyclic. With no limit point the orbit of a point is bounded, so `Γ` is finite. With
+  one limit point `ξ`, `Γ` fixes `ξ` and, having no hyperbolic element, is a discrete group of
+  parabolics fixing `ξ`, infinite cyclic. With two, a subgroup of index at most 2 fixes both and
+  is a discrete group of translations along their axis. Virtually cyclic groups are virtually
+  polycyclic, hence LERF (§4.5).
+- *Cocompact groups* are §12.5.
+- *Cofinite, not cocompact groups* are virtually free, hence LERF (§7.2). Let `Γ'` be torsion-free
+  of finite index (§3.3) and `D` its Dirichlet polygon (FuchsianOrbifolds §2.4). It has an ideal
+  vertex, since otherwise `D` would be compact and `Γ'` cocompact, and no self-paired side. The
+  Poincaré presentation has one generator `x_i` per pair of sides and one relator per finite
+  vertex cycle. Proved here: this group is free.
+  - Across all vertex cycles, finite and ideal, each `x_i` occurs exactly twice, once as `x_i`
+    and once as `x_i⁻¹`. The cycle graph, with a node per vertex cycle and an edge `x_i` joining
+    the cycles of vertices `i` and `i + 1`, is connected, since following the sides of `D`
+    passes through every vertex.
+  - Merge the ideal cycles into one node `B` and order the finite cycles by distance from `B`.
+    A finite cycle `R` adjacent to the processed part through `x_i` contains `x_i` once, and no
+    other unprocessed relator contains it. A Tietze move removes `x_i` and `R`.
+  - All relators are removed, so `Γ'` is free on the remaining generators.
+- *Second-kind groups.* If `Γ` is nonelementary with `Λ(Γ)` not the whole circle, double its
+  Nielsen core across its boundary geodesics (FuchsianOrbifoldsPartII §3.1). The reflected cut
+  polygon is the fundamental polygon of a cofinite Fuchsian group `Γ_D`, whose side pairings
+  include those of `Γ`, so `Γ ≤ Γ_D`. `Γ_D` is LERF by the two previous bullets, and so is `Γ`
+  (§1.5). If `Λ(Γ)` is the whole circle, `Γ` is cofinite (FuchsianOrbifoldsPartII §0.3).
+
+*Needs:* §§1.5, 3.3, 4.5, 7.2, 12.5; FuchsianOrbifolds §§2.3, 2.4; FuchsianOrbifoldsPartII §§0.1,
+0.3, 3.1; Mathlib `PresentedGroup`.
+
+**Checks.**
+
+- `PSL(2, ℤ)` is cofinite and not cocompact. Its torsion-free subgroup `Γ(2) ⧸ {±1}` has an
+  ideal quadrilateral as fundamental polygon, with two side pairs and no finite vertex cycle, so
+  it is free of rank 2.
+- A Schottky group is of the second kind and free, and it is LERF directly by §7.2.
 
 ### Dependencies
 
-Layers 1–3, 7 and 11; FuchsianOrbifolds Layer 2 and §4.5; FuchsianOrbifoldsPartII Layer 0;
+Layers 1–7, 11; FuchsianOrbifolds Layer 2 and §4.5; FuchsianOrbifoldsPartII Layers 0 and 3;
 FreeGroupsAndLimitGroups Layer 6.
 
 ## Downstream consumers
 
-- **RightAngledArtinGroupsAndSpecialCubeComplexes** (planned): virtual retracts are separable
-  (§6.1), for the Haglund–Wise canonical retraction; separability across finite index (§2.2);
-  Scott's criterion (§10.2); RF of linear groups (§3.2).
-- **CubulatedHyperbolicGroupsAreVirtuallySpecial** (planned): Scott's criterion in the form of
-  AGM 2016 §5.5 (§10.2); finite-index transfer (§2.2); §1.2 (Minasyan Lemma 2.4).
-- **RelativelyHyperbolicGroupsAndDehnFilling** (planned): §§1.2, 2.2 for MMP §2.
-- **Hempel's theorem** that π₁ of every compact 3-manifold is RF: Malcev (§3.2) and Hempel's
-  criterion (§9.2). The theorem is assigned to a later 3-manifold roadmap; it is not in
-  GeometricTopologyPartII (TauCetiRoadmap PR #3784).
-- **VirtualPropertiesOfThreeManifoldGroups** (planned): separability across finite index and
-  LERF of subgroups and finite-index overgroups (§§1.5, 2.2); Selberg's lemma for Kleinian groups
-  (§3.3); the virtual-fibre lemma (§5.2).
-- **VirtualHakenTheorem** (planned): the 3-manifold LERF assembly (closed case, MMP
-  Proposition 5.3, Corollary 9.4) uses LERF of subgroups and finite-index overgroups
-  (§§1.5, 2.2), Selberg's lemma for Kleinian groups (§3.3) and Scott's criterion (§10.2).
-- **TamenessAndTheCoveringTheorem** (planned): Burns–Romanovskii (§8.2), for reducing Cor 9.4 to
+- **RightAngledArtinGroupsAndSpecialCubeComplexes**: virtual retracts are separable (§6.1), for
+  the Haglund–Wise canonical retraction; separability across finite index (§2.2); Scott's
+  criterion (§10.2); RF of linear groups (§3.2).
+- **CubulatedHyperbolicGroupsAreVirtuallySpecial**: Scott's criterion in the form of AGM 2016
+  §5.5 (§10.2); finite-index transfer (§2.2); §1.2 (Minasyan Lemma 2.4).
+- **RelativelyHyperbolicGroupsAndDehnFilling**: §§1.2, 2.2 for MMP §2.
+- **GeometrizationAndItsConsequences**: Malcev (§3.2) and Hempel's criterion (§9.2), for
+  Hempel's theorem that π₁ of every compact 3-manifold is RF.
+- **VirtualPropertiesOfThreeManifoldGroups**: separability across finite index and LERF of
+  subgroups and finite-index overgroups (§§1.5, 2.2); Selberg's lemma for Kleinian groups
+  (§3.3); the virtual-fibre lemma (§5.2); Scott's criterion (§10.2). It carries out the
+  3-manifold LERF assembly.
+- **TamenessAndTheCoveringTheorem**: Burns–Romanovskii (§8.2), for reducing Corollary 9.4 to
   freely indecomposable groups.
-- **SeifertFiberedSpacesAndGraphManifolds** (being written): LERF of surface groups and cocompact
-  Fuchsian groups (§12.5), virtually free (§7.2) and virtually polycyclic groups (§4.5); Malcev
-  (§3.2); finite-index transfer (§2.2).
+- **SeifertFiberedSpaces**: LERF of subgroups and finite-index overgroups (§§1.5, 2.2), so that
+  products with finite groups preserve LERF; separability of preimages under quotient maps
+  (§1.2), for subgroups containing a power of the fibre; Selberg's lemma (§3.3); LERF and
+  property (LR) of surface groups (§12.5), and LERF of finitely generated Fuchsian groups
+  (§12.6).
 
 ## Scope and ownership
 
 This roadmap owns the profinite topology of discrete groups; separable sets; residual finiteness
-beyond Mathlib's definition; LERF; finite-index transfer; Malcev's theorems for linear and
-polycyclic groups; polycyclic groups and Hirsch length; the virtual-fibre lemma; retracts and
-properties (LR), (VRC); M. Hall's theorem; Burns–Romanovskii; virtual freeness of finite graphs of
-finite groups; Hempel's criterion; Scott's criterion; the folding argument for right-angled
-Coxeter groups; Scott's theorem for surface groups and cocompact Fuchsian groups; and
-"torsion-free cocompact Fuchsian groups are closed orientable surface groups".
+beyond Mathlib's definition; LERF; induced profinite topologies; finite-index transfer; Malcev's
+theorems for linear and polycyclic groups; polycyclic groups and Hirsch length; P. Hall's theorem
+for metabelian groups; the virtual-fibre lemma; retracts and properties (LR), (VRC); M. Hall's
+theorem; Burns–Romanovskii; virtual freeness of finite graphs of finite groups; Hempel's
+criterion; Baumslag's theorem on cyclic amalgams; Scott's criterion; the folding argument for
+right-angled Coxeter groups; Scott's theorem for surface groups and finitely generated Fuchsian
+groups, with (LR) for closed surface groups; "torsion-free cocompact Fuchsian groups are closed
+orientable surface groups"; and "torsion-free cofinite Fuchsian groups that are not cocompact are
+free".
 
 Already in the pinned libraries and not restated: `Group.ResiduallyFinite` and its instances
-(Mathlib); the profinite completion and `etaFn_injective_iff_residuallyFinite` (Mathlib); RF of
-free groups (Tau Ceti `FreeGroup.instResiduallyFinite`); Malcev's Hopf theorem (Tau Ceti
-`Group.ResiduallyFinite.injective_of_surjective`); Stallings graphs, the Schreier formula and
-Howson's theorem (Tau Ceti); covering-space classification (Tau Ceti).
+(Mathlib); the profinite completion, its functoriality and `etaFn_injective_iff_residuallyFinite`
+(Mathlib); RF of free groups (Tau Ceti `FreeGroup.instResiduallyFinite`); Malcev's Hopf theorem
+(Tau Ceti `Group.ResiduallyFinite.injective_of_surjective`); Stallings graphs, the Schreier
+formula and Howson's theorem (Tau Ceti); covering-space classification (Tau Ceti).
 
 Left to other roadmaps:
 
 - Selberg's lemma itself: BallQuotientsAndComplexHyperbolicLattices §6.3. Neat elements and
-  neat levels of adelic groups: AdelicAlgebraicGroups §4.3 (`Neat.IsNeatAut`,
-  `Neat.IsNeatLevel`). §3.3 uses only the torsion-free consequence.
+  neat levels: AdelicAlgebraicGroups §4.3; this roadmap uses only torsion-freeness.
 - Residually free and fully residually free groups, and `G`-separation by a group `H`:
   FreeGroupsAndLimitGroups §§5.3, 8.1. Residual freeness implies RF through
   `FreeGroup.instResiduallyFinite`; this roadmap does not restate it.
 - Special and virtually special groups: PolyhedralAndCubicalComplexesDictionary §9.4
-  (TauCetiRoadmap PR #6414, open). Their separability properties are
+  (TauCetiRoadmap PR #6414). Their separability properties are
   RightAngledArtinGroupsAndSpecialCubeComplexes's.
 - Bass–Serre theory, Kurosh, surface-group presentations and their finite-index subgroups:
   FreeGroupsAndLimitGroups Layers 2, 4 and 6.
-- Poincaré's polygon theorem, Dirichlet polygons and Nielsen cores: FuchsianOrbifolds,
-  FuchsianOrbifoldsPartII.
+- Poincaré's polygon theorem, Dirichlet polygons, Nielsen cores and their doubles:
+  FuchsianOrbifolds, FuchsianOrbifoldsPartII.
 - Separability that needs hyperbolicity or cube complexes, including QCERF, Haglund–Wise
   canonical completion and retraction, and separability of quasiconvex subgroups of virtually
   special groups: RightAngledArtinGroupsAndSpecialCubeComplexes, CubicalHierarchiesAndCombination
   and CubulatedHyperbolicGroupsAreVirtuallySpecial. MMP's relatively quasiconvex separation:
   RelativelyHyperbolicGroupsAndDehnFilling.
-- Hempel's theorem that 3-manifold groups are RF: a later 3-manifold roadmap, which consumes
-  §§3.2 and 9.2. This roadmap states only the group-theoretic criterion.
-- LERF of Seifert fibred manifold groups: SeifertFiberedSpacesAndGraphManifolds. All 3-manifold LERF
-  assembly: VirtualPropertiesOfThreeManifoldGroups.
+- Hempel's theorem that 3-manifold groups are RF: GeometrizationAndItsConsequences, which
+  consumes §§3.2 and 9.2. This roadmap states only the group-theoretic criterion.
+- LERF of Seifert fibred manifold groups: SeifertFiberedSpaces. All 3-manifold LERF assembly:
+  VirtualPropertiesOfThreeManifoldGroups.
 - RFRS: RightAngledArtinGroupsAndSpecialCubeComplexes.
 - Profinite groups and their cohomology: Mathlib and ProfiniteCohomology.
 
 Not treated here: conjugacy separability; double-coset and product separability
 (Ribes–Zalesskii, Niblo); profinite rigidity and Grothendieck pairs; residual `p`-finiteness
-beyond Tau Ceti's free-group result.
+beyond Tau Ceti's free-group result; LERF of cyclic amalgams of free groups
+(Brunner–Burns–Solitar); property (LR) for Fuchsian groups with torsion, which do not embed
+in a right-angled Coxeter group.
 
-Open prior art. The Office Hours roadmap RightAngledArtinGroups (TauCetiRoadmap PR #6806, open)
-treats right-angled Coxeter groups through Mathlib's `CoxeterMatrix.Group`, as Layer 11 does. It
-has no separability content. The Dictionary roadmaps (CoarseGeometryOfGroupsDictionary, merged;
-PolyhedralAndCubicalComplexesDictionary, PR #6414, open) define no object of this roadmap.
+Prior art. The Office Hours roadmap RightAngledArtinGroups (TauCetiRoadmap PR #6806) treats
+right-angled Coxeter groups through Mathlib's `CoxeterMatrix.Group`, as Layer 11 does. It has no
+separability content. The Dictionary roadmaps (CoarseGeometryOfGroupsDictionary;
+PolyhedralAndCubicalComplexesDictionary, TauCetiRoadmap PR #6414) define no object of this
+roadmap.
 
 ## Exact supplier contracts
 
@@ -1134,7 +1468,9 @@ PolyhedralAndCubicalComplexesDictionary, PR #6414, open) define no object of thi
   `Subgroup.centralizer`; Layer 4.
 - `IsFreeGroup`, `FreeGroup`, `Monoid.Coprod`, `Monoid.CoprodI`, `Monoid.PushoutI`,
   `HNNExtension`; Layers 7–9.
-- `IsCoveringMap`; Layer 10.
+- `IsCoveringMap`, `Topology.CWComplex`, `DeltaGeneratedSpace`; Layer 10.
+- `Mathlib/RingTheory/Filtration.lean`: `Ideal.iInf_pow_smul_eq_bot_of_isLocalRing`; §3.1.
+- `ProfiniteGrp.profiniteCompletion`, `ProfiniteGrp.ProfiniteCompletion.lift`; §1.6.
 - `Mathlib/GroupTheory/Coxeter/`: `CoxeterMatrix`, `CoxeterMatrix.Group`, `CoxeterSystem`,
   `CoxeterSystem.length`, `CoxeterSystem.IsReflection`, `CoxeterSystem.leftInvSeq`; Layer 11.
 - `UpperHalfPlane`, `UpperHalfPlane.dist_eq`, `IsometryEquiv`; Layer 12.
@@ -1162,9 +1498,21 @@ PolyhedralAndCubicalComplexesDictionary, PR #6414, open) define no object of thi
 - `TauCeti/Analysis/Complex/UpperHalfPlane/`: `TauCeti.UpperHalfPlane.pglEquivIsometryEquiv`
   (`Isometry.lean`), `TauCeti.UpperHalfPlane.geodesicReflection` and
   `TauCeti.UpperHalfPlane.geodesicReflectionComp` (`Geodesic/Reflection.lean`), half-planes
-  (`HalfPlane.lean`), convex hulls (`ConvexHull.lean`), Poincaré's polygon theorem
-  (`Polygon/SidePairing/`), Gauss–Bonnet (`Polygon/GaussBonnet.lean`),
+  (`HalfPlane.lean`), convex hulls (`ConvexHull.lean`), convex polygons and side pairings
+  (`Polygon/Convex.lean`, `Polygon/SidePairing/`), Gauss–Bonnet (`Polygon/GaussBonnet.lean`),
   `Subgroup.IsCofinite.exists_sidePairing_relatorQuotientTo_bijective`; Layer 12.
+- `TauCeti/Analysis/Complex/Fuchsian/Polygon/Poincare.lean`: Poincaré's polygon theorem,
+  `TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.isFundamentalDomain_carrier_of_isParabolic`,
+  `TauCeti.UpperHalfPlane.ConvexPolygon.SidePairing.relatorQuotientTo_bijective_of_isParabolic`;
+  §12.2.
+- `TauCeti/MeasureTheory/Group/FundamentalDomain.lean`:
+  `MeasureTheory.covolume_eq_index_mul_covolume`; Layer 12.
+- `TauCeti/Combinatorics/PolygonalComplex/FacePresentation/`:
+  `TauCeti.PolygonalComplex.FacePresentation`; §12.5.
+- `TauCeti/Topology/CWComplex/Classical/DeltaGenerated.lean`:
+  `TauCeti.instDeltaGeneratedSpaceCWComplex`; Layer 10.
+- `TauCeti/AlgebraicTopology/SemilocallySimplyConnected/`:
+  `TauCeti.SemilocallySimplyConnectedSpace`; Layer 10.
 
 ### From TauCetiRoadmap.FreeGroupsAndLimitGroups
 
@@ -1179,10 +1527,6 @@ PolyhedralAndCubicalComplexesDictionary, PR #6414, open) define no object of thi
 
 - §6.3 (Selberg's lemma in eigenvalue form, `selberg_lemma`); §3.3.
 
-### From TauCetiRoadmap.AdelicAlgebraicGroups
-
-- §4.3 (neat elements, `Neat.IsNeatAut`); §3.3.
-
 ### From TauCetiRoadmap.FuchsianOrbifolds
 
 - §§2.2–2.4 (convex polygons and side pairings, Poincaré's polygon theorem, Dirichlet polygons
@@ -1190,13 +1534,14 @@ PolyhedralAndCubicalComplexesDictionary, PR #6414, open) define no object of thi
 
 ### From TauCetiRoadmap.FuchsianOrbifoldsPartII
 
-- §§0.2–0.3 (Nielsen core of a nonelementary discrete subgroup of `PSL(2, ℝ)`; finite area and
-  compactness after removing cusps for finitely generated groups); §12.3.
+- §§0.1–0.3 (limit sets; Nielsen core of a nonelementary discrete subgroup of `PSL(2, ℝ)`;
+  finite area and compactness after removing cusps for finitely generated groups); §§12.3, 12.6.
+- §3.1 (the double of a bordered Nielsen core); §12.6.
 
 ## References
 
 - [AFW] M. Aschenbrenner, S. Friedl, H. Wilton, *3-manifold groups*, EMS Series of Lectures in
-  Mathematics, 2015; arXiv:1205.0202. Items (A.17)–(A.20), (C.25), (C.26), (H.2), (I.5).
+  Mathematics, 2015; arXiv:1205.0202. Items (A.17), (A.18), (A.20), (C.25).
 - [MMP] J. F. Manning, E. Martínez-Pedroza, *Separation of relatively quasiconvex subgroups*,
   Pacific J. Math. 244 (2010), 309–334; arXiv:0811.4001. Lemma 2.2, Corollary 2.4, §5.1, Proposition
   5.3.
@@ -1204,9 +1549,10 @@ PolyhedralAndCubicalComplexesDictionary, PR #6414, open) define no object of thi
   quotient theorem*, Forum Math. Pi 4 (2016); arXiv:1405.0726. §5.5 (Scott's criterion).
 - [Minasyan] A. Minasyan, *Virtual retraction properties in groups*, Int. Math. Res. Not. 2021;
   arXiv:1810.02654. Definitions 1.1–1.2, Lemmas 2.2–2.4, Remark 3.1, Lemma 3.2, Lemma 5.1,
-  Corollary 5.3.
+  Corollary 5.3, Definition 8.1, Lemma 8.2 and the discussion of Evans and Rips in §8.
 - [Wilton] H. Wilton, *Elementarily free groups are subgroup separable*, Proc. London Math. Soc.
-  95 (2007), 473–496; arXiv:math/0511414. Lemmas 1.2–1.4, Corollaries 3.3, 3.4, 3.8, Theorem 3.5.
+  95 (2007), 473–496; arXiv:math/0511414. Definition 1.1 and the remark after it, Lemmas 1.2–1.4,
+  Corollaries 3.3, 3.4, 3.8, Theorem 3.5.
 - [WZ] H. Wilton, P. Zalesskii, *Profinite properties of graph manifolds*, Geom. Dedicata 147
   (2010), 29–45; arXiv:0807.3727. Definition 1.7, proof of Theorem 3.7.
 - P. Scott, *Subgroups of surface groups are almost geometric*, J. London Math. Soc. (2) 17
@@ -1229,3 +1575,14 @@ PolyhedralAndCubicalComplexesDictionary, PR #6414, open) define no object of thi
 - F. Haglund, *Finite index subgroups of graph products*, Geom. Dedicata 135 (2008), 167–209
   (separability of convex subgroups of right-angled Coxeter groups; not consulted).
 - J.-P. Serre, *Trees*, Springer, 1980, Chapter II, §2.6, Proposition 11 (not consulted).
+- P. Hall, *On the finiteness of certain soluble groups*, Proc. London Math. Soc. (3) 9 (1959),
+  595–622 (not consulted; the route of §5.3 is this roadmap's).
+- G. Baumslag, *On the residual finiteness of generalised free products of nilpotent groups*,
+  Trans. Amer. Math. Soc. 106 (1963), 193–209 (not consulted; amalgams over finite and cyclic
+  subgroups).
+- G. Baumslag, M. Tretkoff, *Residually finite HNN extensions*, Comm. Algebra 6 (1978), 179–194
+  (not consulted).
+- A. M. Brunner, R. G. Burns, D. Solitar, *The subgroup separability of free products of two free
+  groups with cyclic amalgamation*, Contemp. Math. 33 (1984), 90–115 (cited through Wilton).
+- A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Appendix, Proposition A.4
+  (CW complexes are locally contractible).
