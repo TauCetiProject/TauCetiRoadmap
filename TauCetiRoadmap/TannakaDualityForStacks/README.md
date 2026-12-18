@@ -25,8 +25,8 @@ affine stabilizers cannot be dropped. The derived headlines replace `QCoh` by th
 ∞-category `D(X)` of quasi-coherent complexes. For a quasi-compact quasi-separated algebraic space
 `X` and any algebraic space `S`, `Hom(S, X)` is equivalent to the exact symmetric monoidal
 functors `Perf(X) → Perf(S)` and to the colimit-preserving symmetric monoidal functors
-`D(X) → D(S)` (Bhatt). For an algebraic stack with quasi-affine diagonal whose `D(X)` is
-compactly generated, maps from any affine scheme are the colimit-preserving symmetric monoidal
+`D(X) → D(S)` (Bhatt). For a quasi-compact algebraic stack with quasi-affine diagonal whose `D(X)`
+is compactly generated, maps from any affine scheme are the colimit-preserving symmetric monoidal
 functors preserving connective objects; for a Noetherian stack with quasi-affine diagonal, those
 that also preserve almost perfect objects (Bhatt and Halpern-Leistner). Consequences proved here
 include algebraization of adic points `X(A) ≃ lim X(A/Iⁿ)`, compatibility of `X(−)` with
@@ -34,8 +34,8 @@ arbitrary products of rings for qcqs spaces, and fpqc descent for quasi-separate
 affine stabilizers along locally Noetherian covers of locally excellent stacks.
 
 The roadmap stands on **SchemeAndStackFoundations** Layer 1, which supplies algebraic stacks,
-their quasi-coherent sheaves with pullback and pushforward, and quotient stacks, and on
-**StackPointsAndResidualGerbes**, which supplies the automorphism group of a point and
+their quasi-coherent sheaves with pullback, pushforward and tensor product, and quotient stacks,
+and on **StackPointsAndResidualGerbes**, which supplies the automorphism group of a point and
 infinitesimal neighbourhoods of closed substacks. The derived layer uses the ∞-categories of
 quasi-coherent complexes of **QuasicoherentSheavesOnPrestacks** (perfect, almost perfect and
 connective objects, compact generation) and the symmetric monoidal ∞-categories of
@@ -44,12 +44,12 @@ tensor category is the business of **TannakianCategories** and
 **NonsymmetricTannakaReconstruction**; this roadmap starts from a given stack and classifies maps
 into it, and its classifying-stack cases are compared with theirs.
 
-Layer 0 equips quasi-coherent sheaves on an algebraic stack with their tensor structure and
-records the finiteness, diagonal and resolution conditions used later. Layer 1 sets up abelian
-tensor categories, the comparison functor and its formal properties (descent, affine and
-quasi-affine morphisms, Zariski gluing), and proves the scheme theorem. Layer 2 is Lurie's
-theorem for geometric stacks and the full faithfulness results for quasi-affine diagonals and
-affine stabilizers. Layer 3 is Hall and Rydh's coherent Tannaka duality and its corollaries.
+Layer 0 records the closed structure, pushforward and projection formula of the tensor category
+of quasi-coherent sheaves on an algebraic stack, and the finiteness, diagonal and resolution
+conditions used later. Layer 1 sets up abelian tensor categories, the comparison functor and its
+formal properties (descent, affine and quasi-affine morphisms, Zariski gluing), and proves the
+scheme theorem. Layer 2 is Lurie's theorem for geometric stacks and the full faithfulness results
+for quasi-affine diagonals and affine stabilizers. Layer 3 is Hall and Rydh's coherent Tannaka duality and its corollaries.
 Layer 4 is derived Tannaka duality and its algebraization corollaries.
 
 ## Conventions
@@ -91,27 +91,26 @@ Layer 4 is derived Tannaka duality and its algebraization corollaries.
 
 ### 0.1 Quasi-coherent sheaves on a stack as a Grothendieck abelian tensor category
 
-Equip `QCoh(X)`, for an algebraic stack `X`, with the tensor product of `O_X`-modules: on the
-description by compatible families of SchemeAndStackFoundations §1.22, `(F ⊗ G)_x = F_x ⊗ G_x`
-for `x ∈ X(T)`, with the pullback isomorphisms of Tau Ceti's strong symmetric monoidal
-`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullback`. Prove:
+Take `QCoh(X)`, for an algebraic stack `X`, with the tensor product of `O_X`-modules of
+SchemeAndStackFoundations §1.33: a Grothendieck abelian category [Stacks, Proposition 96.15.2
+(0781)], symmetric monoidal with unit `O_X`, whose tensor product is cocontinuous in each variable
+and is computed on compatible families as `(F ⊗ G)_x = F_x ⊗ G_x` for `x ∈ X(T)`, and on which
+`f^*` is a cocontinuous tensor functor for every morphism `f` of algebraic stacks. Prove:
 
-- `QCoh(X)` is a Grothendieck abelian category [Stacks, Proposition 96.15.2 (0781)], symmetric
-  monoidal with unit `O_X`, and the tensor product is cocontinuous in each variable; it is closed,
-  with internal Hom the quasi-coherator of the sheaf Hom [HR, Example 3.3].
-- For a morphism `f : X → Y` of algebraic stacks, `f^*` is a cocontinuous tensor functor, exact
-  when `f` is flat; its right adjoint `f_*` (SchemeAndStackFoundations §1.22) is lax symmetric
-  monoidal and, for `f` quasi-compact and quasi-separated, preserves filtered colimits [HR,
-  Example 3.3].
-- The projection formula `f_*(F ⊗ f^*G) ≅ f_*F ⊗ G` holds for `f` a quasi-compact open immersion
-  and for `f` affine.
+- `QCoh(X)` is closed, with internal Hom the quasi-coherator of the sheaf Hom [HR, Example 3.3].
+- For a morphism `f : X → Y` of algebraic stacks, `f^*` is exact when `f` is flat; its right
+  adjoint `f_*` (SchemeAndStackFoundations §1.22) is lax symmetric monoidal and, for `f`
+  quasi-compact and quasi-separated, preserves filtered colimits [HR, Example 3.3].
+- The projection formula `f_*(F ⊗ f^*G) ≅ f_*F ⊗ G` holds for `f` affine and every `G`, and for
+  `f` a quasi-compact open immersion when `G` is flat, that is, its pullback along a smooth
+  surjection from a scheme is flat (for instance `G` finite locally free).
 - Restriction along the lisse-étale site is an equivalence of tensor categories between
   `QCoh(X)` and the quasi-coherent modules on the lisse-étale ringed site [Stacks, Lemma 103.16.3
   (07B1)].
 - Commutative monoids in `QCoh(X)` (Mathlib `CommMon`) are quasi-coherent `O_X`-algebras, and
   relative spectrum identifies affine morphisms `X' → X` with `CommMon (QCoh X)ᵒᵖ`.
 
-*Needs:* SchemeAndStackFoundations §§1.18–1.22; Mathlib `MonoidalCategory`, `SymmetricCategory`,
+*Needs:* SchemeAndStackFoundations §§1.18–1.22, 1.33; Mathlib `MonoidalCategory`, `SymmetricCategory`,
 `MonoidalClosed`, `IsGrothendieckAbelian`, `CommMon`; Tau Ceti
 `TauCeti.AlgebraicGeometry.QuasicoherentSheaf`,
 `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullback`.
@@ -124,6 +123,8 @@ for `x ∈ X(T)`, with the pullback isomorphisms of Tau Ceti's strong symmetric 
   `p : Spec R → BG`, and it is a commutative monoid.
 - For `j : 𝔸²_k ∖ {0} → 𝔸²_k`, `j_*O = O`, and the projection formula for `j` gives
   `j_*(j^*G) ≅ G` for every vector bundle `G` (Hartogs).
+- Flatness of `G` is needed for open immersions: for the same `j`, `F = O` on `𝔸²_k ∖ {0}` and
+  `G = k(0) = O/(x, y)`, `j^*G = 0`, so `j_*(F ⊗ j^*G) = 0`, while `j_*F ⊗ G = O ⊗ k(0) = k(0)`.
 
 ### 0.2 Finite type, coherent sheaves and vector bundles
 
@@ -131,7 +132,8 @@ A quasi-coherent sheaf on an algebraic stack is of finite type (finitely present
 free) when its pullback along a smooth surjection from a scheme is. Prove:
 
 - A quasi-coherent sheaf is dualizable in `QCoh(X)` iff it is finite locally free; every tensor
-  functor carries finite locally free sheaves to finite locally free sheaves.
+  functor carries finite locally free sheaves to finite locally free sheaves [HR, proof of
+  Theorem 4.10, citing Brandenburg's thesis, Proposition 4.7.5].
 - For `X` locally Noetherian, coherent sheaves [Stacks, Definition 103.17.2 (0GR6)] form an abelian
   Serre subcategory `Coh(X)` of `QCoh(X)` closed under tensor products and pullback along
   morphisms of locally Noetherian stacks [Stacks, Lemmas 103.17.4 (0GR8), 103.17.5 (0GR9), 103.17.7
@@ -163,7 +165,7 @@ diagonal `X → X × X` is affine (resp. quasi-affine) as a representable morphi
 [HR, Definition 4.5]; `X` is *locally excellent* when it has a smooth surjection from an excellent
 scheme [HR, Theorem 1.1 and Remark 7.2]. Prove:
 
-- quasi-affine diagonal implies affine-pointed [HR, Lemma 4.6(1)], and affine-pointed implies
+- quasi-affine diagonal implies affine-pointed [HR, Lemma 4.6(i)], and affine-pointed implies
   affine stabilizers [HR, remark after Definition 4.5];
 - for `X` with affine stabilizers and quasi-compact diagonal, every morphism from the spectrum of
   a field to `X` is quasi-affine [HR, proof of Corollary 4.9];
@@ -260,7 +262,7 @@ subcategories of natural isomorphisms [HR, §4]. Call `X` *tensorial* when `ω_X
 equivalence for every algebraic stack `T`, equivalently for every affine scheme `T` [HR,
 Definition 4.1]. Prove the descent lemma [HR, Lemma 4.2]: `Hom_{c⊗}(QCoh(X), QCoh(−))` is an fpqc
 stack in categories, `Hom(−, X)` is an fppf stack, and faithfulness, full faithfulness or
-essential surjectivity of each variant of `ω_X(T)` for all affine `T` with one of the properties
+being an equivalence of each variant of `ω_X(T)` for all affine `T` with one of the properties
 "all", "locally Noetherian", "locally excellent" implies it for all algebraic stacks `T` with that
 property.
 
@@ -287,8 +289,10 @@ quasi-affine schemes are tensorial [HR, Lemma 4.4].
 
 **Checks.**
 
-- For `X = 𝔸²_k ∖ {0}` and `T = Spec R`, a cocontinuous tensor functor `QCoh(X) → Mod_R` is a pair
-  of `x, y ∈ R` generating the unit ideal, by the quasi-affine embedding into `𝔸²`.
+- For `X = 𝔸²_k ∖ {0}` and `T = Spec R`, a cocontinuous tensor functor `QCoh(X) → Mod_R` is a ring
+  map `k → R` together with a pair `x, y ∈ R` generating the unit ideal, that is, a morphism
+  `Spec R → X` over `ℤ`, by the quasi-affine embedding into `𝔸²_k`. For `k = ℚ` and `R = ℤ` there
+  is none, although `(1, 0)` generates the unit ideal of `ℤ`.
 
 ### 1.4 Tensor localization, Zariski gluing and the scheme theorem
 
@@ -305,19 +309,22 @@ Deduce the scheme theorem [BC, Theorem 3.4.3; HR, Corollary 5.11]: for a quasi-c
 quasi-separated scheme `X` and any scheme `Y`, `f ↦ f^*` is an equivalence from the discrete
 category `Hom(Y, X)` to the category of cocontinuous tensor functors `QCoh(X) → QCoh(Y)` and
 monoidal natural transformations. Full faithfulness holds for `X` quasi-separated [BC, Proposition
-3.1.1]. Prove the two extensions of the source: `Y` may be any locally ringed space, with `QCoh(Y)`
-replaced by all `O_Y`-modules [BC, Remark 3.4.4]; and right exact tensor functors between the
-categories of finitely presented quasi-coherent sheaves correspond to morphisms [BC, Corollary
-3.4.5]. These are `exists_monoidalIso_pullback`, `eq_of_isMonoidal` and `eq_id_of_isMonoidal` in
-`Suggested.lean`.
+3.1.1]. These are `exists_monoidalIso_pullback`, `eq_of_isMonoidal` and `eq_id_of_isMonoidal` in
+`Suggested.lean`. Prove the two extensions of the source: `Y` may be any locally ringed space, with
+`QCoh(Y)` replaced by all `O_Y`-modules [BC, Remark 3.4.4]; and right exact tensor functors between
+the categories of finitely presented quasi-coherent sheaves correspond to morphisms [BC, Corollary
+3.4.5].
 
 *Needs:* §§1.2–1.3; SchemeAndStackFoundations §§0.2a, 1.22; StackPointsAndResidualGerbes §0.4;
 Tau Ceti `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullback`.
 
 **Checks.**
 
-- For `Y = Spec k` and `X = ℙ¹_k`, cocontinuous tensor functors `QCoh(ℙ¹) → Mod_k` correspond to
-  `ℙ¹(k)`: the functor sends `O(−1) → O²` to a line in `k²`.
+- For `Y = Spec k` and `X = ℙ¹_k`, the `k`-linear cocontinuous tensor functors `QCoh(ℙ¹) → Mod_k`
+  correspond to `ℙ¹(k)`: the functor sends `O(−1) → O²` to a line in `k²`. Without `k`-linearity a
+  functor also carries the ring endomorphism of `k` by which it acts on `Γ(ℙ¹, O) = k`, since the
+  theorem counts morphisms `Spec k → ℙ¹_k` over `ℤ`: for `k = 𝔽_4` there are `2 · 5 = 10` functors
+  up to isomorphism, not `5`.
 - For the affine line `X` with doubled origin (quasi-compact and quasi-separated, not separated)
   the two chart inclusions `i_1, i_2 : 𝔸¹ → X` have pullbacks that are not monoidally isomorphic.
   The ideal `I` of the first origin pulls back to `(t) ⊂ O` along `i_1` and to `O` along `i_2`. A
@@ -336,8 +343,9 @@ Let `(C, J, O)` be a small site with a sheaf of commutative rings. For an algebr
 `Hom₀(C, X)` be the prestack `U ↦ X(Spec O(U))` on `C`, and let `Hom(C, X)` be its global sections
 after stackification for `J` (SchemeAndStackFoundations §1.18, `Stack.stackification`) [Lurie, §4].
 The ringed site is *local for the étale topology* when for every `U ∈ C` and every finite family
-of étale maps `O(U) → R_i` with `O(U) → ∏ R_i` faithfully flat there is a `J`-covering of `U` by
-objects `U_i` with factorizations `O(U) → R_i → O(U_i)` [Lurie, Definition 4.2]. Prove: the
+of étale maps `O(U) → R_i` with `O(U) → ∏ R_i` faithfully flat there is a `J`-covering family
+`{V_α → U}` each member of which admits, for some `i`, a factorization `O(U) → R_i → O(V_α)`
+[Lurie, Definition 4.2]; an index `i` need not be reached by any member. Prove: the
 étale site of a Deligne–Mumford stack is local for the étale topology, and for it `Hom(C, X)` is
 the usual groupoid of maps [Lurie, Example 4.1, Remark 4.4]; for such a ringed site, `Hom(C, X)`
 is computed from any smooth atlas of `X` [Lurie, §4, paragraph after Remark 4.5]. Pullback defines
@@ -351,10 +359,12 @@ paragraph before Theorem 5.11].
 **Checks.**
 
 - On the one-object site with a strictly henselian local ring `R` and the trivial topology, the
-  site is local for the étale topology and `Hom(C, X) = X(Spec R)`.
+  site is local for the étale topology and `Hom(C, X) = X(Spec R)`: in such a family some `R_i`
+  has an `R`-algebra map to `R`. The family `R → R × 0` shows that a member over every `i` cannot
+  be asked for, as no member receives a map from the zero ring.
 - On the one-object site with `R = ℤ` and the trivial topology, whose only covering is the
   identity, the condition fails for the Zariski cover `ℤ → ℤ[1/2] × ℤ[1/3]`: it would need a ring
-  map `ℤ[1/2] → ℤ`.
+  map from `ℤ[1/2]` or from `ℤ[1/3]` to `ℤ`, and there is none.
 
 ### 2.2 Local and global flatness on geometric stacks
 
@@ -402,8 +412,9 @@ isomorphism `f_1^* ≅ f_2^*` forces `|f_1| = |f_2|` on underlying topological s
 
 Prove that affine stabilizers are necessary [HR, Theorem 10.1]: for `X` quasi-separated and a point
 `x : Spec k → X` over an algebraically closed field with non-affine stabilizer, `Aut(x) → Aut_⊗(x^*)`
-is not injective, so `X` is not tensorial; and that full faithfulness of the variant with all
-natural transformations fails at non-affine maps from fields [HR, Theorem 10.2].
+is not injective, so `X` is not tensorial; and that for `X` quasi-compact and quasi-separated with
+affine stabilizers and a non-affine morphism `x : Spec k → X` from the spectrum of a field, there
+is a field extension `K/k` such that `ω_X(Spec K)` is not full [HR, Theorem 10.2].
 
 *Needs:* §§0.3, 1.2–1.4; StackPointsAndResidualGerbes §1.3.
 
@@ -454,8 +465,8 @@ immersions it rests on [HR, Lemma 6.2].
 
 A *flat Mayer–Vietoris square* is a 2-cartesian square with `j : U → X` an open immersion and
 `f : X' → X` flat such that `f` is an isomorphism over every `W → X` with image disjoint from `U`
-[HR-MV, Introduction, Definitions of weak and flat Mayer–Vietoris squares]. Prove, for `j`
-quasi-compact [HR-MV, Theorem B]: pullback induces equivalences
+[HR-MV, Definitions 1.1 and 1.2]. Prove, for `j` quasi-compact [HR-MV, Theorem B]: pullback
+induces equivalences
 `QCoh(X) ≃ QCoh(X') ×_{QCoh(U')} QCoh(U)` and on affine and quasi-affine morphisms;
 `Hom(X, W) → Hom(X', W) ×_{Hom(U', W)} Hom(U, W)` is fully faithful for every algebraic stack `W`
 and an equivalence if `W` has quasi-affine diagonal. Prove that the square is a pushout of
@@ -511,7 +522,8 @@ closed substack `Z` such that `Coh(T) → lim Coh(Z^{[n]})` is an equivalence,
 **Checks.**
 
 - For `X = 𝔾_m`, `A = ℤ_p`, `I = (p)`: `ℤ_p^× = lim (ℤ/pⁿ)^×`.
-- For `T` proper over `Spec A` with `A` complete Noetherian, Grothendieck's existence theorem
+- For `T` proper over `Spec A` with `A` a complete local Noetherian ring, which is excellent, so
+  that `T` is locally excellent, Grothendieck's existence theorem
   (SchemeAndStackFoundations §4.10) supplies the coherent equivalence, and the corollary gives
   algebraization of compatible maps into `X`.
 
@@ -534,7 +546,7 @@ targets, so étale sheafification commutes with this restriction, and `QCoh` is 
 change of test rings (QuasicoherentSheavesOnPrestacks §2.4). Prove that the homotopy category of
 `D(X)` for a quasi-compact quasi-separated algebraic space is AlgebraicModuliForArithmeticGeometry
 §7.7's `spaceDQCoh X`, with perfect objects matching `spacePerfect X`, and deduce from [Stacks,
-Theorem 75.15.4 (09IU), Proposition 75.16.1 (09M8)] that `D(X)` is compactly generated with compact
+Theorem 75.15.4 (09IY), Proposition 75.16.1 (09M8)] that `D(X)` is compactly generated with compact
 objects the perfect complexes.
 
 *Needs:* QuasicoherentSheavesOnPrestacks §§2.4–2.5, 5.3, 6.2–6.4; AlgebraicModuliForArithmeticGeometry
@@ -548,8 +560,9 @@ objects the perfect complexes.
 
 ### 4.2 Quasi-affine morphisms and compact localizations
 
-Prove [BHL, Theorem 2.3, Theorem 1.10]: for an algebraic stack `X`, `U ↦ O_U` is a fully faithful
-symmetric monoidal functor from quasi-affine `X`-stacks to commutative algebras in `D(X)`, and it
+Prove [BHL, Theorem 2.3, Theorem 1.10]: for a quasi-compact and quasi-separated algebraic stack
+`X`, `U ↦ O_U` is a fully faithful symmetric monoidal functor from the opposite of the category of
+quasi-affine `X`-stacks, under fibre product over `X`, to commutative algebras in `D(X)`, and it
 identifies quasi-compact open substacks with the commutative algebras `A` such that `O_X → A` is a
 localization (`A ⊗ A ≃ A`) and `A` is compact as a commutative algebra and bounded above.
 
@@ -560,12 +573,24 @@ localization (`A ⊗ A ≃ A`) and `A` is compact as a commutative algebra and b
 - For `j : 𝔸² ∖ {0} → 𝔸²`, `j_*O` has infinite-dimensional `H¹` and is nevertheless a compact
   commutative algebra [BHL, §1, paragraph after Theorem 1.10].
 
-### 4.3 Stacks with compactly generated derived category
+### 4.3 Geometric stacks: Lurie's derived theorem
 
-Prove [BHL, Theorem 4.1]: for an algebraic stack `X` with quasi-affine diagonal and compactly
-generated `D(X)`, and any affine scheme `S`, `Hom(S, X) → Fun^L_⊗(D(X), D(S))` is fully faithful
-with essential image the functors preserving connective objects. Full faithfulness for
-quasi-geometric `X` is [BHL, proof of Theorem 4.1, citing Lurie, DAG VIII, Proposition 3.3.11].
+Call an object of `D(X)` *flat* when its pullback along every `Spec A → X` is a flat `A`-module
+placed in degree 0, that is, a locally flat quasi-coherent sheaf in the sense of §2.2. Prove
+Lurie's derived Tannaka duality [BHL, Theorem 1.2, citing Lurie, DAG VIII, Theorem 3.4.2]: for a
+geometric stack `X` (§0.3) and any affine scheme `S`, `Hom(S, X) → Fun^L_⊗(D(X), D(S))` is fully
+faithful with essential image the functors preserving connective objects and flat objects.
+
+*Needs:* §§0.3, 2.2, 4.1–4.2; QuasicoherentSheavesOnPrestacks §6.2; EnhancedDerivedSheaves
+§E5:abstract.2.
+
+### 4.4 Stacks with compactly generated derived category
+
+Prove [BHL, Theorem 4.1]: for a quasi-compact algebraic stack `X` with quasi-affine diagonal and
+compactly generated `D(X)`, and any affine scheme `S`, `Hom(S, X) → Fun^L_⊗(D(X), D(S))` is fully
+faithful with essential image the functors preserving connective objects. Full faithfulness holds
+for every quasi-compact `X` with quasi-affine diagonal, without compact generation [BHL, Remark 3.3
+and proof of Theorem 4.1, citing Lurie, DAG VIII, Proposition 3.3.11].
 Prove [BHL, Corollary 3.14]: for a quasi-compact tame separated Deligne–Mumford stack and any
 prestack `S`, `Hom(S, X) ≃ Fun^L_⊗(D(X), D(S)) ≃ Fun^L_⊗(D(X)^c, Perf(S))` with no condition on the
 functors.
@@ -575,20 +600,30 @@ EnhancedDerivedSheaves §§E3.3, E5:abstract.5, E5:presentability.1.
 
 **Checks.**
 
-- Quasi-compact quasi-separated algebraic spaces satisfy the hypotheses by §§0.3 and 4.1; so do
-  quotient stacks in characteristic zero (QuasicoherentSheavesOnPrestacks §8.4).
+- Quasi-compact quasi-separated algebraic spaces satisfy the hypotheses by §§0.3 and 4.1; so does
+  the quotient `[Z/G]` of a quasi-projective scheme `Z` over a field of characteristic zero by an
+  affine group `G` of finite type, when `Z` carries a `G`-linearized ample line bundle: `D([Z/G])`
+  is compactly generated (QuasicoherentSheavesOnPrestacks §8.4), and the diagonal is affine
+  because `Z` is separated and `G` affine.
 
-### 4.4 Algebraic spaces
+### 4.5 Algebraic spaces
 
 Prove [Bhatt, Theorem 1.5]: for algebraic spaces `X` and `S` with `X` quasi-compact and
 quasi-separated, pullback induces equivalences
 `Hom(S, X) ≃ Fun^{ex}_⊗(Perf(X), Perf(S)) ≃ Fun^L_⊗(D(X), D(S))`; and [Bhatt, Corollary 1.6]: a
 diagram `{X_i}` of qcqs spaces over a qcqs space `X` with `Perf(X) ≃ lim Perf(X_i)` has colimit `X`
 in qcqs algebraic spaces. Deduce [Bhatt, Theorems 1.1 and 1.3]: for `X` a qcqs algebraic space,
-`X(A) ≃ lim X(A/Iⁿ)` for every ring `A` complete for an arbitrary ideal `I`, and
-`X(∏ A_i) ≃ ∏ X(A_i)` for every set of rings.
+`X(A) ≃ lim X(A/Iⁿ)` for every ring `A` that is `I`-adically complete for an ideal `I`, not
+necessarily finitely generated, and `X(∏ A_i) ≃ ∏ X(A_i)` for every set of rings. These two are
+`algebraization_of_isAdicComplete` and `bijective_points_pi` in `Suggested.lean`, for an
+algebraic space in the sense of Tau Ceti's `TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace`,
+with quasi-compactness stated as `HasAffineEtaleAtlas`, an étale atlas from an affine scheme
+[Stacks, Lemma 66.6.3 (03H6)], and quasi-separatedness as `HasQuasiCompactDiagonal`, a diagonal
+representable by quasi-compact morphisms of schemes [Stacks, Definition 66.3.1 (03BS)].
 
-*Needs:* §§4.1–4.3; SchemeAndStackFoundations §§1.3–1.10.
+*Needs:* §§4.1–4.2, 4.4; SchemeAndStackFoundations §§1.3–1.10; Tau Ceti
+`TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace`, `TauCeti.AlgebraicGeometry.Spaces.EtaleAtlas`;
+Mathlib `IsAdicComplete`.
 
 **Checks.**
 
@@ -596,7 +631,7 @@ in qcqs algebraic spaces. Deduce [Bhatt, Theorems 1.1 and 1.3]: for `X` a qcqs a
   quasi-compact `Spec ∏_ℕ ℤ` has image in finitely many components, so the family of all component
   inclusions is not in the image of `X(∏ ℤ) → ∏ X(ℤ)`.
 
-### 4.5 Noetherian stacks
+### 4.6 Noetherian stacks
 
 Prove [BHL, Theorem 5.1]: for a Noetherian algebraic stack `X` with quasi-affine diagonal and any
 prestack `S`, `Hom(S, X) → Fun^L_⊗(D(X), D(S))` is fully faithful with essential image the functors
@@ -606,14 +641,14 @@ finite colimits. Deduce [BHL, Corollary 1.5]: for such `X`, or a classical quasi
 tame Deligne–Mumford stack, and a ring `A` complete for an ideal `I`, `X(A) ≃ lim X(A/Iⁿ)`.
 
 *Proof route* ([BHL, §5]): treat quotients `Z/GL_N` of linearized quasi-projective schemes by
-Lurie's theorem (§2.3 in its derived form [BHL, Theorem 1.2]), then pass along finite fppf covers
-and stratifications.
+Lurie's derived theorem (§4.3) [BHL, Lemma 5.2], then pass along finite fppf covers and
+stratifications.
 
-*Needs:* §§0.4, 2.3, 4.1–4.3.
+*Needs:* §§0.4, 4.1–4.4.
 
 **Checks.**
 
-- `BΓ` for a finite group `Γ` over `𝔽_p` with `p | |Γ|` is Noetherian with affine diagonal, so §4.5
+- `BΓ` for a finite group `Γ` over `𝔽_p` with `p | |Γ|` is Noetherian with affine diagonal, so §4.6
   applies although `O` is not compact in `D(BΓ)`.
 
 ### Dependencies
@@ -622,16 +657,11 @@ Layers 0 and 2; QuasicoherentSheavesOnPrestacks §§2.4–2.5, 4.2, 5.3, 6.2–6
 AlgebraicModuliForArithmeticGeometry §7.7; EnhancedDerivedSheaves Layers E3, E5:abstract and
 E5:presentability.
 
-## Downstream consumers
-
-ArcTopologyAndDescent §7.8 uses the reconstruction equivalence for qcqs algebraic spaces
-`Hom(X, Y) ≃ Fun^{ex}_⊗(Perf(Y), Perf(X))`, which is §4.4 here. AnalyticStacks §1.2 uses the
-characterization of quasi-compact opens by idempotent compact algebras, which is §4.2 here.
-
 ## Scope and ownership
 
-This roadmap owns: the tensor structure on quasi-coherent sheaves of algebraic stacks, finite
-type and coherent sheaves and vector bundles on stacks as dualizable objects, the diagonal and
+This roadmap owns: the closed structure, pushforward, projection formula and lisse-étale
+comparison of the tensor category of quasi-coherent sheaves of algebraic stacks, finite type and
+coherent sheaves and vector bundles on stacks as dualizable objects, the diagonal and
 stabilizer conditions of Tannaka duality, the resolution property of algebraic stacks with the
 Totaro–Gross theorem and the stratification by stacks with the resolution property (Layer 0);
 abelian tensor categories, flatness and tameness, the comparison functor, tensorial stacks and
@@ -639,10 +669,13 @@ their formal properties, and the scheme theorem of Brandenburg and Chirvasitu (L
 from ringed sites to stacks and Lurie's theorem for geometric stacks, full faithfulness for
 quasi-affine diagonals and the counterexamples at non-affine stabilizers (Layer 2); coherent
 Tannaka duality for stacks with affine stabilizers, flat Mayer–Vietoris squares, and the descent
-and completion corollaries (Layer 3); derived Tannaka duality for qcqs algebraic spaces, for stacks
-with compactly generated derived categories and for Noetherian stacks, the characterization of
-quasi-affine morphisms by compact localizations, and the algebraization of adic and product points
-(Layer 4).
+and completion corollaries (Layer 3); derived Tannaka duality for geometric stacks, for qcqs
+algebraic spaces, for stacks with compactly generated derived categories and for Noetherian stacks,
+the characterization of quasi-affine morphisms by compact localizations, and the algebraization of
+adic and product points (Layer 4). Bhatt's equivalence of §4.5 is also the input of
+ArcTopologyAndDescent §7.8, which requests it of SchemeAndStackFoundations; AnalyticStacks §1.2
+uses the derived form of §4.2's characterization of quasi-compact opens, for animated rings,
+citing [BHL, Theorem 1.10] directly.
 
 It does not own:
 
@@ -654,7 +687,7 @@ It does not own:
   over a field. Here the stack is given, and §3.1's Check compares the `BGL_n` case with
   TannakianCategories §1.3.
 - **Foundations of stacks.** SchemeAndStackFoundations Layer 1 owns algebraic stacks, `QCoh` with
-  pullback and pushforward, quotient stacks and tame stacks; StackPointsAndResidualGerbes owns
+  pullback, pushforward and its tensor product (§1.33), quotient stacks and tame stacks; StackPointsAndResidualGerbes owns
   automorphism groups of points and infinitesimal neighbourhoods.
 - **Quasi-coherent complexes.** QuasicoherentSheavesOnPrestacks owns `QCoh` of prestacks, its
   t-structure, perfect and almost perfect objects and compact generation; AlgebraicModuliForArithmeticGeometry
@@ -676,7 +709,9 @@ It does not own:
 `CategoryTheory.Abelian`, `CategoryTheory.IsGrothendieckAbelian`,
 `CategoryTheory.Limits.PreservesColimitsOfSize`, `CategoryTheory.Pseudofunctor`,
 `CategoryTheory.GrothendieckTopology`, `CategoryTheory.Sheaf`, `AlgebraicGeometry.Scheme`,
-`CompactSpace`, `QuasiSeparatedSpace`, `RingHom.Etale`, `Module.FaithfullyFlat`.
+`CompactSpace`, `QuasiSeparatedSpace`, `RingHom.Etale`, `Module.FaithfullyFlat`;
+`CategoryTheory.MorphismProperty.presheaf`, `AlgebraicGeometry.QuasiCompact`, `IsAdicComplete`,
+`Ideal.Quotient.factor` and `Pi.evalRingHom` (for the statements of §4.5).
 
 ### From Tau Ceti
 
@@ -686,7 +721,9 @@ It does not own:
 `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.isFiniteLocallyFree`;
 `TauCeti.AlgebraicGeometry.StackInGroupoids`, `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom`,
 `TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheaf`, `TauCeti.AlgebraicGeometry.StackInGroupoids.ofScheme`,
-`TauCeti.AlgebraicGeometry.StackInGroupoids.yonedaEquiv`.
+`TauCeti.AlgebraicGeometry.StackInGroupoids.yonedaEquiv`; `TauCeti.AlgebraicGeometry.SchemePresheaf`,
+`TauCeti.AlgebraicGeometry.Spaces.IsAlgebraicSpace` and `TauCeti.AlgebraicGeometry.Spaces.EtaleAtlas`
+(module `TauCeti.AlgebraicGeometry.AlgebraicSpace.Basic`), for the algebraic spaces of §4.5.
 
 ### From SchemeAndStackFoundations
 
@@ -694,8 +731,9 @@ It does not own:
 Néron–Popescu, G-rings and excellence), §1.1 and §1.1a (descent), §§1.3–1.10 (algebraic spaces),
 §1.18 (stacks in groupoids and stackification on a site), §1.19 (algebraic stacks,
 `RepresentableProperty`), §1.20 (quasi-separated morphisms and inertia), §1.21 (quotient stacks),
-§1.22 (`Stacks.QCoh`, pullback, pushforward), §1.23 (tame stacks), §4.8 and §4.10 (coherent formal
-modules and Grothendieck's existence theorem).
+§1.22 (`Stacks.QCoh`, pullback, pushforward), §1.23 (tame stacks), §1.33 (the tensor product of
+`Stacks.QCoh`, its Grothendieck abelian structure and the strong symmetric monoidal pullback), §4.8
+and §4.10 (coherent formal modules and Grothendieck's existence theorem).
 
 ### From StackPointsAndResidualGerbes
 
@@ -733,8 +771,8 @@ monadicity), §§E5:presentability.1–2 (Ind-completion, presentable categories
 - **HR.** J. Hall, D. Rydh, *Coherent Tannaka duality and algebraicity of Hom-stacks*, Algebra
   Number Theory 13 (2019), 1633–1675. [arXiv:1405.7680v3](https://arxiv.org/abs/1405.7680v3).
   Locators use the arXiv version.
-- **HR-MV.** J. Hall, D. Rydh, *Mayer–Vietoris squares in algebraic geometry*.
-  [arXiv:1606.08517v2](https://arxiv.org/abs/1606.08517v2).
+- **HR-MV.** J. Hall, D. Rydh, *Mayer–Vietoris squares in algebraic geometry*, J. London Math.
+  Soc., DOI 10.1112/jlms.12575. [arXiv:1606.08517v2](https://arxiv.org/abs/1606.08517v2).
 - **Lurie.** J. Lurie, *Tannaka duality for geometric stacks*.
   [arXiv:math/0412266v2](https://arxiv.org/abs/math/0412266v2).
 - **Schäppi.** D. Schäppi, *A characterization of categories of coherent sheaves of certain
