@@ -34,21 +34,23 @@ The headline theorems are these.
   dimension less than `dim X` that admit a morphism to `X`.
 - **Rost's degree formula.** Let `ℓ` be a prime, `d = ℓ^ν − 1` with `ν ≥ 1`, and let `s_d` be the
   characteristic number of the `d`-th power sum of the Chern roots of the tangent bundle. Then `ℓ`
-  divides `s_d(X)` for every smooth projective `X` of dimension `d`, and if every zero-cycle on
-  `X` has degree divisible by `ℓ`, then `s_d(W) ≡ deg(f) · s_d(X)` modulo `ℓ²` for every morphism
-  `f : W → X` from a smooth projective variety of dimension `d`.
-- **The higher degree formula.** For the numbers `t_{d,r}` with values in `𝔽_ℓ` defined by a
-  graded homomorphism `𝕃 → 𝔽_ℓ[v_n]` of height `n`, with `d = ℓ^n − 1`: if `X` of dimension `rd`
-  is the top of a tower of smooth projective varieties whose generic fibres carry only
-  zero-cycles of degree divisible by `ℓ`, then `t_{d,r}(W) = deg(f) · t_{d,r}(X)` for every
-  morphism `f : W → X` from a smooth projective variety of dimension `rd`.
+  divides `s_d(X)` for every smooth projective `X` of dimension `d` over any field. Over a field
+  of characteristic zero, if every zero-cycle on `X` has degree divisible by `ℓ`, then
+  `s_d(W) ≡ deg(f) · s_d(X)` modulo `ℓ²` for every morphism `f : W → X` from a smooth projective
+  variety of dimension `d`.
+- **The higher degree formula.** Over a field of characteristic zero, for the numbers `t_{d,r}`
+  with values in `𝔽_ℓ` defined by a graded homomorphism `𝕃 → 𝔽_ℓ[v_n]` of height `n`, with
+  `d = ℓ^n − 1`: if `X` of dimension `rd` is the top of a tower of smooth projective varieties
+  whose generic fibres carry only zero-cycles of degree divisible by `ℓ`, then
+  `t_{d,r}(W) = deg(f) · t_{d,r}(X)` for every morphism `f : W → X` from a smooth projective
+  variety of dimension `rd`.
 - **Fixed points.** If `(ℤ/ℓ)^n` acts without fixed points on a closed stably complex manifold
   `M`, preserving the stably complex structure, then the bordism class of `M` lies in the ideal
   `(ℓ, v₁, …, v_{n−1})` of `MU_*`, and so `t_{d,r}(M) = 0` for `d = ℓ^n − 1` and all `r`. Two
-  compact
-  complex manifolds with `(ℤ/ℓ)^n`-actions that have the same finite sets of fixed points with
-  isomorphic tangent representations have the same numbers `t_{d,r}`, and for manifolds of
-  dimension `d` the same answer to whether `ℓ²` divides `s_d`.
+  compact complex manifolds with `(ℤ/ℓ)^n`-actions that have the same finite sets of fixed points
+  with isomorphic tangent representations have the same numbers `t_{d,r}`, and for manifolds of
+  dimension `d` the same answer to whether `ℓ²` divides `s_d`. The same holds for smooth
+  projective varieties with such actions over any field of characteristic zero.
 
 [SchemeAndStackFoundations](../SchemeAndStackFoundations/README.md) supplies Chow groups, their
 push-forwards, pull-backs and Chern classes, the Chow ring of a smooth variety, and `K₀` of a
@@ -138,13 +140,15 @@ consists of
 such that pull-back is functorial, `g^* f_* = f'_* g'^*` in a cartesian square with `f` projective
 and `g` smooth of constant relative dimension, `f_* ∘ c̃₁(f^* L) = c̃₁(L) ∘ f_*` for `f` projective,
 `c̃₁(f^* L) ∘ f^* = f^* ∘ c̃₁(L)` for `f` smooth of constant relative dimension, the operators of
-two
-line bundles commute, and isomorphic line bundles have equal operators. It is *with product* when
-it has an associative, commutative, unital external product
-`H_*(X) ⊗ H_*(Y) → H_*(X × Y)` compatible with all three operations (Definition 2.1.10); then
+two line bundles commute, and isomorphic line bundles have equal operators. It is *with product*
+(Definition 2.1.11) when it has an element `1 ∈ H₀(k)` and a bilinear graded external product
+`× : H_*(X) × H_*(Y) → H_*(X × Y)` that is commutative, associative and unital, with
+`(f × g)_*(a × b) = f_*(a) × g_*(b)` for projective `f`, `g`, `(f × g)^*(a × b) = f^*(a) × g^*(b)`
+for smooth `f`, `g` of constant relative dimension, and `c̃₁(L)(a) × b = c̃₁(pr₁^* L)(a × b)`; then
 `H_*(k)` is a graded commutative ring, each `H_*(X)` is a module over it, and for `Y` smooth with
-structure map `p` one writes `1_Y = p^*(1)`. For a graded ring `R_*`, an oriented Borel–Moore
-`R_*`-functor is one with product together with a homomorphism of graded rings `R_* → H_*(k)`. A
+structure map `p` one writes `1_Y = p^*(1)`. For a commutative graded ring `R_*`, an oriented
+Borel–Moore `R_*`-functor is one with product together with a homomorphism of graded rings
+`R_* → H_*(k)` (Definition 2.1.12). A
 morphism of oriented Borel–Moore functors commutes with push-forwards, smooth pull-backs, first
 Chern class operators and, when present, products.
 
@@ -234,17 +238,33 @@ Let `k` be any field and `X ∈ Sch_k`.
   the fibre product and decomposes it into components, `c̃₁(L)` appends `f^* L`, and the product is
   the product of varieties with the pulled-back line bundles. Prove that it is the universal one:
   every oriented Borel–Moore functor with product receives a unique morphism from `Z_*`.
-- **The dimension relation** (Definition 2.4.1). `Z̲_* = Z_*/⟨R^Dim⟩`, where `R^Dim(Y)` for `Y`
-  smooth and irreducible consists of the classes `[Y' → Y, L₁, …, L_r]` with `r > dim Y'`, and
-  `⟨R⟩` denotes the subgroups generated by `R` under push-forward, smooth pull-back, first Chern
-  class operators and products with arbitrary classes.
+- **Imposing relations** (Levine and Morel, §2.1.3 and Remark 2.1.13). For an oriented
+  Borel–Moore functor `H_*` and sets `R(Z) ⊂ H_*(Z)` of homogeneous elements, `⟨R⟩(X) ⊂ H_*(X)` is
+  the subgroup generated by the elements `f_* ∘ c̃₁(L₁) ∘ ⋯ ∘ c̃₁(L_r) ∘ g^*(ρ)` with `f : Y → X`
+  projective, `L₁, …, L_r` line bundles on `Y`, `g : Y → Z` smooth of constant relative dimension
+  and `ρ ∈ R(Z)`. Prove that `⟨R⟩` is the smallest sub-functor containing the `R(Z)`, so that
+  `H_*/⟨R⟩` is an oriented Borel–Moore functor through which every morphism killing `R` factors
+  uniquely, and that if `H_*` has a product and `ρ × σ ∈ ⟨R⟩` whenever `ρ` or `σ` is in `R`,
+  then `H_*/⟨R⟩` inherits the product. Each of the three quotients below satisfies this product
+  condition.
+- **The dimension relation** (Definition 2.4.1, Lemmas 2.4.2 and 2.4.4, Remark 2.4.3).
+  `Z̲_* = Z_*/⟨R^Dim⟩`, where `R^Dim(Y)` for `Y` smooth and irreducible consists of the classes
+  `[Y' → Y, L₁, …, L_r]` with `r > dim Y'`. Prove that `⟨R^Dim⟩(X)` is generated by the cycles
+  `[Y → X, π^*M₁, …, π^*M_r, N₁, …, N_s]` with `π : Y → W` smooth of constant relative
+  dimension, `W` smooth and irreducible, `M_i` line bundles on `W` and `r > dim W`, that
+  `Z̲_n(X) = 0` for `n < 0`, and that each `c̃₁(L)` is locally nilpotent on `Z̲_*(X)`.
 - **Algebraic pre-cobordism** (Definition 2.4.5). `Ω̲_* = Z̲_*/⟨R^Sect⟩`, where `R^Sect(Y)` consists
   of the elements `[id_Y, L] − [i : Z → Y]` for a line bundle `L` on `Y` and the zero scheme `Z`
-  of a section of `L` transverse to the zero section.
-- **Algebraic cobordism** (Definition 2.4.10). `Ω_* = (𝕃_* ⊗ Ω̲_*)/⟨𝕃_* R^FGL⟩`, where `R^FGL(Y)`
-  consists of the elements `F_𝕃(c̃₁(L), c̃₁(M))(1_Y) − c̃₁(L ⊗ M)(1_Y)` for line bundles `L`, `M` on
-  `Y`; the power series is a finite sum because the operators are nilpotent on `1_Y` by the
-  dimension relation.
+  of a section of `L` transverse to the zero section. Prove (Lemma 2.4.7) that `⟨R^Sect⟩(X)` is
+  generated by the elementary cobordisms `[Y → X, L₁, …, L_r] − [Z → X, L₁|_Z, …, L_{r−1}|_Z]`
+  with `r > 0` and `Z ⊂ Y` the zero scheme of a section of `L_r` transverse to the zero section.
+- **Algebraic cobordism** (Definition 2.4.10 and Remark 2.4.11). `Ω_* = (𝕃_* ⊗ Ω̲_*)/⟨𝕃_* R^FGL⟩`,
+  where `R^FGL(Y)` consists of the elements `F_𝕃(c̃₁(L), c̃₁(M))(1_Y) − c̃₁(L ⊗ M)(1_Y)` for line
+  bundles `L`, `M` on `Y`; the power series is a finite sum because the operators are nilpotent
+  on `1_Y` by the dimension relation. Explicitly, `⟨𝕃_* R^FGL⟩(X)` is the `𝕃_*`-submodule
+  generated by the elements `f_* c̃₁(L₁) ∘ ⋯ ∘ c̃₁(L_n)(F_𝕃(c̃₁(L), c̃₁(M))(1_Y) − c̃₁(L ⊗ M)(1_Y))`
+  with `f : Y → X` projective, `Y` smooth, and line bundles `L₁, …, L_n`, `L`, `M` on `Y`. Write
+  `Φ : 𝕃_* → Ω_*(k)`, `a ↦ a · 1`.
 - **Geometric type** (Definition 2.2.1). An oriented Borel–Moore `𝕃_*`-functor `A_*` is of
   *geometric type* when, for all smooth `Y`: `c̃₁(L₁) ∘ ⋯ ∘ c̃₁(L_r)(1_Y) = 0` for `r > dim Y`;
   `c̃₁(L)(1_Y) = i_*(1_Z)` for the zero scheme `i : Z → Y` of a transverse section of `L`; and
@@ -483,7 +503,8 @@ ResolutionOfSingularitiesCharacteristicZero §§5.2, 7.5.
 
 ### 2.4 The cobordism ring of a field is the Lazard ring
 
-- **The Chern number theory** (Levine and Morel, §4.1.9 and Lemma 4.3.2). Over any field,
+- **The Chern number theory** (Levine and Morel, §4.1.9, Example 4.1.26, Lemma 4.3.2 and
+  Remark 4.3.4). Over any field,
   construct on `Sm_k` the oriented Borel–Moore functor of geometric type
   `X ↦ CH_*(X)[t₁, t₂, …]`, with `t_i` of degree `i`, whose first Chern class operator is
   `λ(c₁(L))` for `λ(u) = u + Σ_i t_i u^{i+1}` and whose push-forward is twisted by the
@@ -575,7 +596,9 @@ ResolutionOfSingularitiesCharacteristicZero §§5.2, 6.2, 7.5; WeakFactorization
 
 ## Layer 3: Degree formulas
 
-Throughout this layer `k` has characteristic zero, and `Ω_*(k)` is identified with `𝕃_*` by §2.4.
+Throughout this layer `k` has characteristic zero, and `Ω_*(k)` is identified with `𝕃_*` by §2.4,
+except in the first four items of §3.2 (the class `s_d`, the number `s_d(X)`, invariance under
+extension of the base field and divisibility over every field), which hold over every field `k`.
 For a smooth projective `X`, `[X] ∈ Ω_{dim X}(k)` is the class of `X → Spec k`.
 
 ### 3.1 The degree map and the generalized degree formula
@@ -630,13 +653,44 @@ For a smooth projective `X`, `[X] ∈ Ω_{dim X}(k)` is the class of `X → Spec
 
 ### 3.2 The characteristic number `s_d` and Rost's degree formula
 
-- **The class `s_d`.** For a vector bundle `E` on a smooth variety `X` and `d ≥ 1`,
-  `s_d(E) ∈ CH^d(X)` is `N_d(c₁(E), …, c_d(E))`, where `N_d` is the Newton polynomial expressing
-  the power sum `Σ_i x_i^d` in the elementary symmetric polynomials. It is the sum of the `d`-th
-  powers of the Chern roots, and `s_d(E) = s_d(E') + s_d(E'')` for a short exact sequence
-  `0 → E' → E → E'' → 0`.
-- **The number `s_d(X)`.** For a smooth projective `X` of pure dimension `d ≥ 1`,
-  `s_d(X) = deg(s_d(T_X))`, the degree of a zero-cycle class on `X`.
+- **The class `s_d`.** Over any field `k`, for a vector bundle `E` on a smooth variety `X` and
+  `d ≥ 1`, `s_d(E) ∈ CH^d(X)` is `N_d(c₁(E), …, c_d(E))`, where `N_d` is the Newton polynomial
+  expressing the power sum `Σ_i x_i^d` in the elementary symmetric polynomials. It is the sum of
+  the `d`-th powers of the Chern roots, it commutes with pull-back, and
+  `s_d(E) = s_d(E') + s_d(E'')` for a short exact sequence `0 → E' → E → E'' → 0`; so `s_d`
+  extends additively to `K₀(X)`.
+- **The number `s_d(X)`.** Over any field `k`, for a smooth projective `X` of pure dimension
+  `d ≥ 1`, `s_d(X) = deg(s_d(T_X))`, the degree of a zero-cycle class on `X`. More generally,
+  for a partition `α`, the Chern number `c_α(X) = deg c_α(−T_X)` is the degree of the
+  Conner–Floyd class `c_α` of the virtual bundle `−T_X`, defined by
+  `Σ_α c_α(E) b^α = Π_i (1 + Σ_{j ≥ 1} b_j x_i^j)` for the Chern roots `x_i` of `E` and extended
+  multiplicatively to `K₀(X)`; the *Chern polynomial* of `X` is
+  `F_X = Σ_α c_α(X) b^α ∈ ℤ[b₁, b₂, …]`, and `c_{(d)}(X) = −s_d(X)`.
+- **Extension of the base field.** For a field extension `F/k`, `F_{X_F} = F_X`, and in particular
+  `s_d(X_F) = s_d(X)`: Chern classes and the degree of zero-cycles commute with flat base change.
+- **Divisibility over every field** (Merkurjev, *Algebraic oriented cohomology theories*,
+  Proposition 7.11 and Theorem 8.2). Let `k` be any field and `X` a smooth projective `k`-variety
+  of dimension `d = ℓ^ν − 1` with `ν ≥ 1`. Then `ℓ` divides `s_d(X)`. More precisely, over any
+  field `F_X` lies in the image of `TauCeti.LazardRing.hurewicz` (Theorem 8.2), and the
+  divisibility also follows from the item *Divisibility* below applied to the element of `𝕃_d`
+  with Hurewicz image `F_X`; in characteristic zero that element is `[X] ∈ Ω_d(k) = 𝕃_d` (§2.4).
+  Route for the divisibility (Merkurjev, §§4 to 7): by the previous item one may assume `k`
+  infinite. Twist the Chow ring and `K₀[t, t⁻¹]` by the
+  universal inverse Todd class `Σ_α c_α b^α` to oriented theories with coefficients in `ℤ[b]` and
+  `ℤ[t, t⁻¹][b]`, in which the class of a smooth projective `X` is `F_X`, respectively its
+  `K`-theoretic analogue `F^K_X` (his §4). By Grothendieck–Riemann–Roch, `F^K_X` evaluated at
+  `t = 0` is `F_X`, and evaluation at `t = 0` is injective on the subgroup spanned by the `F^K_X`,
+  which therefore has rank at most the number of partitions of `d` in degree `d` (his
+  Proposition 6.2). Projective spaces and the hypersurfaces `V(n₁, …, n_r)` of multidegree
+  `(1, …, 1)` in `ℙ^{n₁} × ⋯ × ℙ^{n_r}`, smooth for a general section by Bertini over the infinite
+  field `k`, have the coefficients computed in his Propositions 7.2 and 7.5; for each prime `p`
+  and `d ≥ 1` this gives a variety `M_d` of dimension `d` whose products form a basis of that
+  subgroup modulo `p` (his Lemma 7.7, Corollary 7.8 and Proposition 7.9), with `M_d` the
+  hypersurface `V(p^{ν−1}, …, p^{ν−1})` (`p` factors) when `d = p^ν − 1`, whose coefficient of
+  `b_d` is divisible by `p` (his Proposition 7.5 and Lemma 7.7). Modulo `p` and modulo products
+  of two classes of positive dimension, `F^K_X` is a multiple of `F^K_{M_d}`, and the coefficient
+  of `b_d`, which is `c_{(d)}(X)` and vanishes on such products, is therefore divisible by `p` (his
+  (7.10) and Proposition 7.11).
 - **Cobordism invariance** (Levine and Morel, Lemma 4.4.19). Define `s_d : 𝕃_d → ℤ` as minus the
   coefficient of `b_d` under `TauCeti.LazardRing.hurewicz`. Then `s_d([X]) = s_d(X)` for every
   smooth projective `X` of dimension `d`, by the description of `ϑ` in §2.4; the sign is the
@@ -649,8 +703,9 @@ For a smooth projective `X`, `[X] ∈ Ω_{dim X}(k)` is the class of `X → Spec
   indecomposable quotient of `𝕃` to `ℤ` (Levine and Morel, (4.4.2) and Lemma 4.4.20). If `d + 1`
   is not a prime power, `s_d : 𝕃_d → ℤ` is surjective. Both are
   `TauCeti.LazardRing.lazardGcd_dvd_coeff_single_hurewicz` and
-  `TauCeti.LazardRing.coeff_single_hurewicz_generator`. So `ℓ` divides `s_d(X)` for every smooth
-  projective `X` of dimension `d = ℓ^ν − 1`.
+  `TauCeti.LazardRing.coeff_single_hurewicz_generator`. Applied to `[X]`, this proves again, in
+  characteristic zero, that `ℓ` divides `s_d(X)` for every smooth projective `X` of dimension
+  `d = ℓ^ν − 1`; over every field the same follows from Merkurjev's Theorem 8.2.
 - **Rost's degree formula** (Haesemeyer and Weibel, Theorem 8.9; Levine and Morel, Theorem
   4.4.23). Let `d = ℓ^ν − 1` with `ν ≥ 1`, and let `f : W → X` be a morphism of smooth projective
   irreducible varieties of dimension `d`. Then there is a zero-cycle `η` on `X` with
@@ -661,10 +716,11 @@ For a smooth projective `X`, `[X] ∈ Ω_{dim X}(k)` is the class of `X → Spec
   `0 < dim Z < d`. For `dim Z = 0`, `[Z]` is the degree of the zero-cycle on `X` that is the image
   of `Z`, and `s_d(ω)` is divisible by `ℓ`.
 
-*Needs:* §§2.4, 3.1; Tau Ceti `TauCeti.LazardRing.hurewicz`,
+*Needs:* §§0.2, 2.4, 3.1; Tau Ceti `TauCeti.LazardRing.hurewicz`,
 `TauCeti.LazardRing.lazardGcd_dvd_coeff_single_hurewicz`,
 `TauCeti.LazardRing.coeff_single_hurewicz_generator`,
-`TauCeti.AlgebraicGeometry.Chow.ChowGroup.degree`; SchemeAndStackFoundations §§5.4, 5.6.
+`TauCeti.AlgebraicGeometry.Chow.ChowGroup.degree`; SchemeAndStackFoundations §§4.13, 5.4, 5.6,
+5.7, 5.8.
 
 **Checks.**
 
@@ -736,7 +792,7 @@ degree `d`.
 `TauCeti.LazardRing.grading`, `TauCeti.hondaFormalGroup`,
 `TauCeti.nsmulSeries_hondaFormalGroup_of_charP`, `FormalGroup.nsmulSeries`,
 `FormalGroup.heightIdeal`, `TauCeti.LazardRing.cotangentBasis`; BordismFormalGroups §§3.1, 3.2,
-5.1.
+5.3.
 
 **Checks.**
 
@@ -759,7 +815,8 @@ fails; it holds for `X₁ × X₂ → X₁ → Spec k` when the conic `X₂` has
 ### Dependencies
 
 Layers 1 and 2; Tau Ceti's Hurewicz homomorphism, indecomposables and Honda law of the Lazard
-ring; BordismFormalGroups §§3.1, 3.2, 5.1.
+ring and its Chow degree map; BordismFormalGroups §§3.1, 3.2, 5.3; SchemeAndStackFoundations
+§§4.13, 5.4, 5.6, 5.7, 5.8 for the items of §3.2 that hold over every field.
 
 ## Layer 4: Complex realization and group actions
 
@@ -801,73 +858,128 @@ CharacteristicClasses §3.2.
 
 ### 4.2 Fixed-point-free actions of (ℤ/ℓ)^n on stably complex manifolds
 
-Let `G = (ℤ/ℓ)^n` with `n ≥ 1`.
+Let `G = (ℤ/ℓ)^n` with `n ≥ 1`, and fix a primitive `ℓ`-th root of unity `ζ ∈ ℂ`. For
+`a = (a₁, …, a_n) ∈ ℤ^n` let `ℂ_a` be `ℂ` with `g ∈ G` acting by `ζ^{a₁g₁ + ⋯ + a_n g_n}`. Every
+one-dimensional complex representation of `G` is some `ℂ_a`, and `ℂ_a` is trivial exactly when `ℓ`
+divides every `a_i`.
 
-**Theorem** (tom Dieck; Haesemeyer and Weibel, Lemma 8.14). Let `M` be a closed stably complex
-manifold with a smooth action of `G` that preserves the stably complex structure and has no fixed
-point. Then `[M] ∈ I_n = (ℓ, v₁, …, v_{n−1})` in `MU_* = 𝕃`. Consequently `ψ([M]) = 0` for every
-height `n` homomorphism `ψ`, that is, `t_{d,r}(M) = 0` for `d = ℓ^n − 1` and all `r ≥ 0`.
+**Theorem** (tom Dieck, *Actions of finite abelian p-groups without stationary points*). Let `M`
+be a closed stably complex manifold of dimension `m` with a smooth action of `G` that preserves
+the stably complex structure and has no fixed point. Then `[M] ∈ I_n = (ℓ, v₁, …, v_{n−1})` in
+`MU_m`, read in `𝕃` through Quillen's isomorphism (for odd `m`, `MU_m = 0`). Consequently
+`ψ([M]) = 0` for every height `n` homomorphism `ψ` of §3.3, that is, `t_{d,r}(M) = 0` for
+`d = ℓ^n − 1` and all `r ≥ 0`.
 
-The route has five steps.
+The consequence is Haesemeyer and Weibel, Lemma 8.14, whose proof cites tom Dieck and Floyd for
+the theorem; it is the input to their Theorem 8.16, which is §4.3 here. Haution, Theorem 7.1.3,
+proves the algebraic counterpart for smooth projective varieties over a field of characteristic
+different from `ℓ` with an action of a diagonalizable `ℓ`-group of rank `n`; this roadmap does not
+use it.
+
+The route has five steps. Steps 1 to 3 are the finite-dimensional form of tom Dieck, *Bordism of
+G-manifolds and integrality theorems*, Proposition 4.2: the image in `MU^*(BG)` of the class of a
+`G`-manifold without fixed points is annihilated by a product of Euler classes of representations
+without trivial summand. Step 4 computes the cobordism of the finite approximations to `BG`, and
+step 5 is an algebraic lemma about the result.
 
 1. **A nowhere zero equivariant map.** There are a complex representation `V` of `G` with
-   `V^G = 0` and a `G`-equivariant map `M → V ∖ {0}`. For `x ∈ M` the stabilizer `G_x` is a proper
-   subgroup, so there is a nontrivial character `χ` of `G` trivial on `G_x`; the map
-   `g x ↦ χ(g)` on the orbit extends to an equivariant map from an invariant tubular
-   neighbourhood of the orbit to `ℂ_χ`, which is multiplied by an invariant bump function.
-   Finitely many of these, by compactness, are the coordinates of the map.
-2. **The Borel construction.** For `N ≥ 1` let `B_N = (S^{2N+1}/μ_ℓ)^n`, a closed manifold with
-   free `G`-cover `E_N = (S^{2N+1})^n`. The bundle `π_N : E_N ×_G M → B_N` has fibre `M` and a
-   stably complex vertical tangent bundle, so it has a Gysin map
-   `π_{N!} : MU^*(E_N ×_G M) → MU^{*−m}(B_N)`, `m = dim M`, defined by the Pontryagin–Thom
-   collapse of a fibrewise embedding and the Thom isomorphism. Put `α_N = π_{N!}(1)`. The Gysin
-   map satisfies the projection formula `π_{N!}(π_N^*(c) · z) = c · π_{N!}(z)`, is compatible with
-   the inclusions `B_N → B_{N+1}`, and the restriction of `α_N` to a point of `B_N` is
-   `[M] ∈ MU^{−m}(pt) = MU_m`.
-3. **Euler classes.** For a character `χ` of `G`, let `e_N(χ) ∈ MU²(B_N)` be the Euler class of
-   the line bundle `E_N ×_G ℂ_χ`, and `e_N(V)` the product over the characters in `V`. By step 1
-   the pull-back of `E_N ×_G V` to `E_N ×_G M` has a nowhere zero section, so
+   `V^G = 0` and a `G`-equivariant map `f : M → V ∖ {0}`. For `x ∈ M` the stabilizer `G_x` is a
+   proper subgroup, so there is a nontrivial `ℂ_a` on which `G_x` acts trivially; the map
+   `g x ↦ ζ^{a·g}` on the orbit extends to an equivariant map from an invariant tubular
+   neighbourhood of the orbit to `ℂ_a`, which is multiplied by an invariant bump function.
+   Finitely many of these, by compactness, are the coordinates of `f`, and `V` is the sum of the
+   corresponding `ℂ_a`.
+2. **The Borel construction.** For `N ≥ 1` let `L_N = S^{2N+1}/μ_ℓ` and `B_N = (L_N)^n`, a closed
+   manifold with free `G`-cover `E_N = (S^{2N+1})^n`, with the inclusions `B_N ⊂ B_{N+1}`. Embed
+   `M` equivariantly in `W` or `W ⊕ ℝ`, for a complex representation `W` of `G`, with a
+   `G`-invariant complex structure on the normal bundle compatible with the stably complex
+   structure of `M` (as in tom Dieck, *Bordism of G-manifolds*, §1, in the construction of the map
+   `i`). This embeds `π_N : E_N ×_G M → B_N` fibrewise in a vector bundle over `B_N`, with complex
+   normal bundle, and the Pontryagin–Thom collapse followed by the Thom isomorphism defines a Gysin
+   map `π_{N!} : MU^*(E_N ×_G M) → MU^{*−m}(B_N)`. Put `α_N = π_{N!}(1)`. Prove that the Gysin map
+   satisfies the projection formula `π_{N!}(π_N^*(c) · z) = c · π_{N!}(z)`, that it is compatible
+   with the inclusions `B_N → B_{N+1}`, and that the restriction of `α_N` to a point of `B_N` is
+   `[M] ∈ MU^{−m}(pt) = MU_m`, by base change of the collapse to one fibre.
+3. **Euler classes.** For `a ∈ ℤ^n` let `e_N(a) ∈ MU²(B_N)` be the Euler class of the line bundle
+   `E_N ×_G ℂ_a`, and for `V = ⊕_j ℂ_{a^{(j)}}` put `e_N(V) = Π_j e_N(a^{(j)})`. By step 1 the
+   pull-back of `E_N ×_G V` to `E_N ×_G M` has the nowhere zero section `[e, x] ↦ [e, f(x)]`, so
    `π_N^*(e_N(V)) = 0`, and the projection formula gives `e_N(V) · α_N = 0`.
-4. **The cohomology of the classifying space.** `lim_N MU^*(B_N)` is
-   `H_n = MU^*[[x₁, …, x_n]]/([ℓ](x₁), …, [ℓ](x_n))`, where `x_i` is the Euler class of the `i`-th
-   coordinate character, `[ℓ]` is the `ℓ`-series of the formal group law of `MU`, and the
-   augmentation `x_i ↦ 0` is restriction to a point. The computation is by induction on `n` from
-   the Gysin sequences of the circle bundles `S^{2N+1}/μ_ℓ → ℂℙ^N`, whose Euler class is
-   `[ℓ](x)`, using that the sequence `[ℓ](x₁), …, [ℓ](x_n)` is regular in `MU^*[[x₁, …, x_n]]` and
-   that the inverse systems of kernels of multiplication by `[ℓ](x)` on the truncated rings
-   `R[x]/(x^{N+1})` have vanishing limit and derived limit (Landweber). The Euler class of the
-   character `(a₁, …, a_n) ∈ (ℤ/ℓ)^n` is the
-   formal sum `[a₁](x₁) +_F ⋯ +_F [a_n](x_n)`.
+4. **The cobordism of `B_N`.** Let `x_i ∈ MU²(B_N)` be `e_N` of the `i`-th coordinate vector, and
+   let `H_n = MU^*[[x₁, …, x_n]]/([ℓ](x₁), …, [ℓ](x_n))`, with `MU^*[[x₁, …, x_n]]` the graded power
+   series ring (in each degree, the power series of that total degree) and `[ℓ]` the `ℓ`-series of
+   the formal group law `F` of `MU`. Prove that the inverse system `(MU^*(B_N))_N` has vanishing
+   `lim¹` and limit `H_n`, that restriction to a point is the augmentation `ε : x_i ↦ 0`, and
+   that `e_N(a)` is the image of `[a₁](x₁) +_F ⋯ +_F [a_n](x_n)` (the Euler class of a tensor
+   product of line bundles, BordismFormalGroups §2.1). Route, by induction on `n`, writing
+   `B_N^{(n)} = B_N^{(n−1)} × L_N` and passing to the doubly indexed system
+   `MU^*(B_p^{(n−1)} × L_q)`, whose limit is the limit along the diagonal:
+   - `MU^*(X)` is a finitely presented `MU^*`-module for every finite CW complex `X`: `MU^* ≅ 𝕃`
+     is a polynomial ring over `ℤ` in countably many variables, hence coherent, being a filtered
+     union of noetherian polynomial rings over each of which it is flat; finitely presented
+     modules over a coherent ring are closed under kernels, cokernels and extensions; and the long
+     exact sequence of a cofibre sequence does the induction on cells.
+   - For a finite complex `X` with `P = MU^*(X)`, `MU^*(X × ℂℙ^q) = P[x]/(x^{q+1})`, and
+     `X × L_q → X × ℂℙ^q` is the unit circle bundle of a line bundle with Euler class `[ℓ](x)`. Its
+     Gysin sequence exhibits `MU^*(X × L_q)` as an extension of the kernel of multiplication by
+     `[ℓ](x)` on `P[x]/(x^{q+1})`, shifted in degree, by its cokernel. Multiplication by `[ℓ](x)`
+     factors through `P[x]/(x^q) → P[x]/(x^{q+1})`, so its kernels form an inverse system
+     pro-isomorphic to the kernels of the latter, and these are pro-zero: for some `s`, every
+     composite of `s` transition maps vanishes (Haution,
+     Lemma 5.1.3, which uses that `P` is finitely presented and Landweber's lemma that `[ℓ](t)` is
+     nonzero in `(𝕃/J)[[t]]` for every proper finitely generated homogeneous ideal `J`, Haution,
+     Lemma 5.1.1). So the kernels contribute neither to `lim_q` nor to `lim¹_q`, and
+     `lim_q MU^*(X × L_q) = P[[x]]/[ℓ](x)` with `[ℓ](x)` a nonzerodivisor on `P[[x]]` and
+     `lim¹_q = 0` (Haution, 5.1.4 and Proposition 5.1.5).
+   - With `P_p = MU^*(B_p^{(n−1)})`, the inductive hypothesis `lim¹_p P_p = 0` and
+     `lim_p P_p = H_{n−1}` turns the exact sequences `0 → P_p[[x]] → P_p[[x]] → P_p[[x]]/[ℓ](x) → 0`
+     into `lim_p (P_p[[x]]/[ℓ](x)) = H_{n−1}[[x_n]]/[ℓ](x_n) = H_n` and `lim¹_p = 0`.
 5. **The algebraic lemma** (Haution, Proposition 6.2.6). Let `S ⊂ H_n` be the multiplicative set
-   generated by the formal sums `[a₁](x₁) +_F ⋯ +_F [a_n](x_n)` with some `a_i` not divisible by
-   `ℓ`. Then the augmentation maps the kernel of `H_n → S⁻¹H_n` into `I_n`. The proof is by
-   induction on the number of variables. Let `R` be a graded `𝕃`-algebra that is Landweber exact,
-   `A = R[[t]]/([ℓ](t))` and `T` the multiplicative set generated by the series `[a](t)` with `a`
-   prime to `ℓ`. Modulo `I_m` one has `[ℓ](t) = t^{ℓ^m} π_m(t)` with `π_m ≡ v_m` modulo `t`; the
-   kernel of `A/I_m A → T⁻¹(A/I_m A)` is generated by `π_m`, which maps to `v_m` under `t ↦ 0` and
-   hence to zero in `R/I_{m+1}R`; and `T⁻¹A` is again Landweber exact. Applying this to the
-   variables one at a time, the index of the ideal rises by one with each variable.
+   generated by the elements `[a₁](x₁) +_F ⋯ +_F [a_n](x_n)` with some `a_i` not divisible by `ℓ`.
+   Then `ε` maps the kernel of `H_n → S⁻¹H_n` into `I_n`. Haution states this over `𝕃[c⁻¹]` for
+   an integer `c ≠ 0` and with `[q_i](t_i)` for powers `q_i` of `ℓ`; here `c = 1` and `q_i = ℓ`.
+   His ideal `I_ℓ(n)` is `(ℓ, v₁, …, v_{n−1})` with `v_i` the coefficient of `t^{ℓ^i}` in `[ℓ](t)`
+   (his 2.3.3 and Proposition 2.3.8 (ii)), which is the convention here. The proof is by induction
+   on the number of variables. Call a graded `𝕃`-module `R` Landweber exact when `v_j` is a
+   nonzerodivisor on `R/I_j R` for every `j ≥ 0` (Tau Ceti's `FormalGroup.IsLandweberRegular`);
+   `𝕃` is (`TauCeti.LazardRing.isLandweberRegular`). For a Landweber exact graded `𝕃`-algebra `R`,
+   put `A = R[[t]]/[ℓ](t)` and let `T` be the multiplicative set generated by the series `[a](t)`
+   with `a` prime to `ℓ`. Modulo `I_j` one has `[ℓ](t) = t^{ℓ^j} π_j(t)` with `π_j ≡ v_j` modulo
+   `t`; the kernel of `A/I_j A → T⁻¹(A/I_j A)` is generated by `π_j`, which maps to `v_j` under
+   `t ↦ 0` and hence to zero in `R/I_{j+1}R`; and `T⁻¹A` is again Landweber exact (Haution, 6.1.5
+   and Proposition 6.1.10). Localizing at `S` one variable at a time (Haution, Lemma 6.2.4), the
+   index of the ideal rises by one with each variable, from `I₀ = 0` to `I_n`.
 
-By steps 2 to 4 the classes `α_N` define `α ∈ H_n` with augmentation `[M]` and `e(V) · α = 0`,
-where `e(V) ∈ S` because `V` has no trivial summand. Step 5 gives `[M] ∈ I_n`.
+Conclusion. By steps 2 to 4 the classes `α_N` define `α ∈ H_n` of degree `−m` with `ε(α) = [M]`,
+and `e(V) · α = 0` for the image `e(V) ∈ H_n` of `Π_j ([a₁^{(j)}](x₁) +_F ⋯ +_F [a_n^{(j)}](x_n))`.
+Each `ℂ_{a^{(j)}}` is nontrivial because `V^G = 0`, so `e(V) ∈ S`, `α` lies in the kernel of
+`H_n → S⁻¹H_n`, and step 5 gives `[M] ∈ I_n`. Finally a height `n` homomorphism `ψ` kills `ℓ`
+and each `v_i` with `1 ≤ i < n`, because `0 < ℓ^i − 1 < ℓ^n − 1` and `ψ` vanishes in degrees not
+divisible by `ℓ^n − 1` (§3.3), so `ψ([M]) = 0`.
 
 *Needs:* §3.3; Tau Ceti `TauCeti.LazardRing.isLandweberRegular`,
-`TauCeti.LazardRing.isPrime_heightIdeal`, `FormalGroup.heightIdeal`, `FormalGroup.nsmulSeries`;
-BordismFormalGroups §§2.1, 2.3, 5.1; TangentialBordism §§2.2, 5.4; CharacteristicClasses §3.0.
+`TauCeti.LazardRing.isPrime_heightIdeal`, `FormalGroup.IsLandweberRegular`,
+`FormalGroup.heightIdeal`, `FormalGroup.heightIdeal_eq_span`, `FormalGroup.nsmulSeries`;
+BordismFormalGroups §§2.1, 2.3, 5.3; TangentialBordism §§2.2, 5.4; CharacteristicClasses §3.0.
 
 **Checks.**
 
 - `n = 1`: `G = ℤ/ℓ` acts freely on itself, a manifold of dimension `0` with class `ℓ ∈ I₁ = (ℓ)`.
-  For `n = 1` the kernel of `H₁ → S⁻¹H₁` is the ideal of elements killed by a power of `x`, which
-  is generated by `[ℓ](x)/x = ℓ + ⋯`, with augmentation `ℓ`.
+  For `n = 1`, `S⁻¹H₁ = H₁[x⁻¹]` (Haution, Lemma 6.1.4), so the kernel of `H₁ → S⁻¹H₁` is the ideal
+  of elements killed by a power of `x`, which is generated by `[ℓ](x)/x = ℓ + ⋯`, with augmentation
+  `ℓ`.
 - `ℂℙ^{ℓ−1}` has `s_{ℓ−1} = ℓ`, while `s_{ℓ−1}` of every element of `I₁ = ℓ𝕃` is divisible by
   `ℓ²`; so every action of `ℤ/ℓ` on `ℂℙ^{ℓ−1}` preserving the complex structure has a fixed
-  point. The group
-  `(ℤ/ℓ)²` acts on `ℂℙ^{ℓ−1}` without fixed points, through the projective representation in which
-  one generator permutes the coordinates cyclically and the other multiplies them by the powers
-  of a primitive `ℓ`-th root of unity; this is consistent with `[ℂℙ^{ℓ−1}] ∈ I₂ = (ℓ, v₁)`.
-- The hypothesis that `G` is an elementary abelian `ℓ`-group of rank exactly `n` matters: the
-  theorem for `G` gives membership in `I_n`, and `I_n ⊊ I_{n+1}`.
+  point. The group `(ℤ/ℓ)²` acts on `ℂℙ^{ℓ−1}` without fixed points, through the projective
+  representation in which one generator permutes the coordinates cyclically and the other
+  multiplies them by the powers of a primitive `ℓ`-th root of unity; this is consistent with
+  `[ℂℙ^{ℓ−1}] ∈ I₂ = (ℓ, v₁)`, which holds because every Chern number of `ℂℙ^{ℓ−1}` is a product of
+  binomial coefficients `C(ℓ, i)` with `0 < i < ℓ`, and `I₂` contains every class of dimension at
+  most `ℓ − 1` all of whose Chern numbers are divisible by `ℓ` (Haution, 2.3.1, 2.3.2 and
+  Proposition 2.3.8). For `ℓ = 2` this is the action of
+  `z ↦ −z` and `z ↦ 1/z` on `ℂℙ¹`.
+- Step 1 uses the absence of fixed points exactly once: at a fixed point `x`, equivariance gives
+  `f(x) ∈ V^G = 0`, so no nowhere zero equivariant map to a representation without trivial
+  summand exists.
 
 ### 4.3 Fixed point equivalence
 
@@ -880,14 +992,31 @@ BordismFormalGroups §§2.1, 2.3, 5.1; TangentialBordism §§2.2, 5.4; Character
 - **For varieties** (Definition 8.15). Let `G` be a finite group acting on `k`-varieties `X` and
   `Y` by `k`-automorphisms. They are *`G`-fixed point equivalent* when the fixed point schemes
   `Fix_G X` and `Fix_G Y` are finite over `k` and contained in the smooth loci, and there are a
-  separable algebraic extension `K/k` over which all points of `Fix_G X` and `Fix_G Y` are
-  rational and a bijection `Fix_G X(K) → Fix_G Y(K)`, `x ↦ y`, with `T_x X_K ≅ T_y Y_K` as
-  representations of `G` over `K`. When `k` contains a primitive `ℓ`-th root of unity, an action
-  of the group scheme `μ_ℓ^n` is an action of the finite group `μ_ℓ(k)^n ≅ (ℤ/ℓ)^n`.
+  finite separable extension `K/k` such that `(Fix_G X)_K` and `(Fix_G Y)_K` are finite disjoint
+  unions of copies of `Spec K`, and a bijection `Fix_G X(K) → Fix_G Y(K)`, `x ↦ y`, with
+  `T_x X_K ≅ T_y Y_K` as representations of `G` over `K`. When `k` contains a primitive `ℓ`-th
+  root of unity, an action of the group scheme `μ_ℓ^n` is an action of the finite group
+  `μ_ℓ(k)^n ≅ (ℤ/ℓ)^n`; `μ_ℓ^n` is diagonalizable, so its fixed locus in the smooth locus is
+  smooth over `k` (Haution, Proposition 3.1.3), hence étale when it is finite, and a `K` splitting
+  it exists. Haesemeyer and Weibel ask only for a separable extension `K` and a bijection of the
+  fixed points over `K`; for actions of `μ_ℓ^n`, the case of their Theorems 10.11 and 11.23, the
+  fixed loci are étale by the preceding sentence, and the two conditions agree after enlarging `K`
+  to split them, by the characters item below.
+- **Characters.** Over a field `K` of characteristic zero, two finite-dimensional representations
+  of a finite group are isomorphic if and only if they have the same character, so for `k` of
+  characteristic zero the isomorphism `T_x X_K ≅ T_y Y_K` holds over `K` if and only if it holds
+  over any extension of `K`. Route: equal characters give, by
+  `FDRep.scalar_product_char_eq_finrank_equivariant`, equal dimensions of the spaces of
+  equivariant maps from each simple representation `S`, hence equal multiplicities of `S`, and
+  the representations are semisimple by Maschke's theorem
+  (`MonoidAlgebra.Submodule.exists_isCompl`). The converse is `FDRep.char_iso`, and the character
+  is unchanged by extension of scalars.
 - **Realization.** If `k ⊆ ℂ` and `X`, `Y` are smooth projective `G`-varieties that are `G`-fixed
   point equivalent, then `X(ℂ)` and `Y(ℂ)` are `G`-fixed point equivalent as manifolds: an
-  embedding of `K` in `ℂ` over `k` identifies `Fix_G X(K)` with the fixed points of `G` on `X(ℂ)`
-  and base changes the tangent representations.
+  embedding of `K` in `ℂ` over `k` identifies `Fix_G X(K)` with `(Fix_G X)(ℂ)`, which is the set
+  of fixed points of `G` on `X(ℂ)`, and base changes the tangent representations; near the fixed
+  points, which are smooth points, the complex structure is that of the holomorphic tangent
+  bundle.
 - **Theorem** (Haesemeyer and Weibel, Theorem 8.16). Let `G = (ℤ/ℓ)^n`, `d = ℓ^n − 1`, and let `X`,
   `Y` be compact complex manifolds with holomorphic `G`-actions that are `G`-fixed point
   equivalent. Then `[X] − [Y] ∈ I_n`, so `ψ([X]) = ψ([Y])` for every height `n` homomorphism, that
@@ -906,12 +1035,26 @@ BordismFormalGroups §§2.1, 2.3, 5.1; TangentialBordism §§2.2, 5.4; Character
 - **Corollary** (Corollary 8.17). For `X`, `Y` as in the theorem, both of complex dimension
   `d = ℓ^n − 1`: `ℓ²` divides `s_d(X)` if and only if `ℓ²` divides `s_d(Y)`. Indeed
   `t_{d,1}(X) = t_{d,1}(Y)`, and `t_{d,1}` is a unit multiple of `s_d/ℓ` modulo `ℓ` (§3.3).
-- **For varieties.** Let `k ⊆ ℂ`, `G = (ℤ/ℓ)^n`, and let `X`, `Y` be smooth projective
-  `G`-varieties over `k` that are `G`-fixed point equivalent. If `dim X = dim Y = rd`, then
-  `t_{d,r}(X) = t_{d,r}(Y)`, and if `dim X = dim Y = d`, then `ℓ²` divides `s_d(X)` if and only if
-  it divides `s_d(Y)`. This combines the realization statement with §4.1.
+- **For varieties over a subfield of `ℂ`.** Let `k ⊆ ℂ`, `G = (ℤ/ℓ)^n`, and let `X`, `Y` be
+  smooth projective `G`-varieties over `k` that are `G`-fixed point equivalent. If
+  `dim X = dim Y = rd`, then `t_{d,r}(X) = t_{d,r}(Y)`, and if `dim X = dim Y = d`, then `ℓ²`
+  divides `s_d(X)` if and only if it divides `s_d(Y)`. This combines the realization statement
+  with §4.1.
+- **For varieties over a field of characteristic zero.** The previous statement holds for every
+  field `k` of characteristic zero. Choose a finitely generated subfield `k₀ ⊆ k` over which `X`,
+  `Y` and the actions are defined, with models `X₀`, `Y₀`, and embed `k₀` in `ℂ`. Formation of the
+  fixed point scheme and of the smooth locus commutes with base change, so `X₀` and `Y₀` satisfy
+  the finiteness and smoothness conditions, and their fixed loci, being étale after `(·)_K`, are
+  étale over `k₀`; let `K₀/k₀` be a finite Galois extension splitting them. The bijection over `K`
+  gives a bijection of the `k̄`-points of the fixed loci, which are their `K₀`-points, and by the
+  characters item the tangent representations at corresponding points are isomorphic over `K₀`.
+  So `X₀` and `Y₀` are `G`-fixed point equivalent over `k₀ ⊆ ℂ`. Finally `[X] = [X₀]` in `𝕃`
+  under §2.4, since the Chern numbers of a smooth projective variety are unchanged by extension of
+  the base field, so `t_{d,r}` and `s_d` agree for `X` and `X₀`, and likewise for `Y`.
 
-*Needs:* §§3.2, 3.3, 4.1, 4.2; TangentialBordism §§2.2, 3.1, 5.4.
+*Needs:* §§2.4, 3.2, 3.3, 4.1, 4.2; TangentialBordism §§2.2, 3.1, 5.4; Mathlib
+`FDRep.character`, `FDRep.char_iso`, `FDRep.scalar_product_char_eq_finrank_equivariant`,
+`MonoidAlgebra.Submodule.exists_isCompl`.
 
 **Checks.**
 
@@ -932,8 +1075,9 @@ with `m/2` copies of `ℂℙ¹`; this is the Riemann–Hurwitz count for the quo
 
 ### Dependencies
 
-Layers 2 and 3; BordismFormalGroups §§2.1, 2.3, 5.1; TangentialBordism §§2.2, 3.1, 5.4, 6.2;
-CharacteristicClasses §§3.0, 3.2.
+Layers 2 and 3; Tau Ceti's height ideals and Landweber regularity of the Lazard ring;
+BordismFormalGroups §§2.1, 2.3, 5.3; TangentialBordism §§2.2, 3.1, 5.4, 6.2; CharacteristicClasses
+§§3.0, 3.2; Mathlib's characters of finite group representations and Maschke's theorem.
 
 ## Downstream consumers
 
@@ -941,6 +1085,9 @@ The NormVarietiesAndRostVarieties roadmap uses the general degree formula and th
 §3.1, the number `s_d`, its divisibility and Rost's degree formula of §3.2, the numbers `t_{d,r}`
 and the higher degree formula of §3.3, the comparison with complex bordism of §4.1, and the fixed
 point theorems of §§4.2 and 4.3.
+
+The MotivicSteenrodOperations roadmap uses the number `s_d(X)` of §3.2, with its divisibility
+and the value `s_d(ℙ^d) = d + 1`.
 
 ## Scope and ownership
 
@@ -954,12 +1101,13 @@ This roadmap owns:
   along local complete intersection morphisms, universality, the isomorphism `𝕃 ≅ Ω_*(k)`, and
   the comparisons with Chow groups and `K₀`, all over a field of characteristic zero (Layer 2);
 - the degree map, the generalized and general degree formulas, the characteristic number `s_d`
-  as a function on `Ω_d(k)` with Rost's degree formula, and the numbers `t_{d,r}` with the higher
-  degree formula (Layer 3);
+  as a function on `Ω_d(k)` with Rost's degree formula, the divisibility of `s_d(X)` over every
+  field, and the numbers `t_{d,r}` with the higher degree formula (Layer 3);
 - the comparison of `Ω_*(k)` with `MU_{2*}` for `k ⊆ ℂ`, the theorem that the bordism class of a
   closed stably complex manifold with a fixed-point-free action of `(ℤ/ℓ)^n` lies in `I_n`, with
-  the Gysin map of the Borel construction and the computation of `lim_N MU^*(B_N)` that its proof
-  uses, and fixed point equivalence (Layer 4).
+  the Gysin map of the Borel construction, the finite presentation of `MU^*(X)` for finite
+  complexes `X` and the computation of `lim_N MU^*(B_N)` that its proof uses, and fixed point
+  equivalence (Layer 4).
 
 It does not own:
 
@@ -974,8 +1122,9 @@ It does not own:
 - norm varieties and the application of the degree formulas to them, which belong to
   NormVarietiesAndRostVarieties.
 
-Algebraic cobordism in positive characteristic, equivariant algebraic cobordism, and the
-motivic spectrum `MGL` are not treated: no theorem of this roadmap is stated for them.
+The fundamental theorems of algebraic cobordism in positive characteristic (Layer 2 holds in
+characteristic zero only), equivariant algebraic cobordism, and the motivic spectrum `MGL` are not
+treated: no theorem of this roadmap is stated for them.
 
 ## Exact supplier contracts
 
@@ -991,6 +1140,9 @@ motivic spectrum `MGL` are not treated: no theorem of this roadmap is stated for
 - `Mathlib/RingTheory/FormalGroup/Basic.lean`: `FormalGroup`, `FormalGroup.IsComm`,
   `FormalGroup.map`.
 - `Polynomial` and `ZMod` for the target `𝔽_ℓ[v]` of a height `n` homomorphism.
+- `Mathlib/RepresentationTheory/Character.lean`: `FDRep.character`, `FDRep.char_iso`,
+  `FDRep.scalar_product_char_eq_finrank_equivariant`. `Mathlib/RepresentationTheory/Maschke.lean`:
+  `MonoidAlgebra.Submodule.exists_isCompl`.
 
 ### From Tau Ceti
 
@@ -1020,6 +1172,8 @@ motivic spectrum `MGL` are not treated: no theorem of this roadmap is stated for
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
+- §4.13: Bertini's theorem over an infinite field, for the smooth hypersurfaces in products of
+  projective spaces of §3.2.
 - §4.17: strict normal crossings divisors.
 - §§5.1 to 5.3: Chow groups `CH_*` of schemes of finite type over a field, proper push-forward,
   flat pull-back, the localization sequence, and the first Chern class operator of a line bundle.
@@ -1057,7 +1211,8 @@ motivic spectrum `MGL` are not treated: no theorem of this roadmap is stated for
 - §2.3: Quillen's theorem that the homomorphism `𝕃 → MU_*` classifying the formal group law of
   `MU` is an isomorphism, doubling degrees.
 - §§3.1, 3.2: `ℓ`-typical formal group laws and the Honda law of height `n`.
-- §5.1: the ideals `I_n = (ℓ, v₁, …, v_{n−1})` of the Lazard ring.
+- §5.3: the height ideals `I_n = (ℓ, v₁, …, v_{n−1})` of the Lazard ring, equal to Tau Ceti's
+  `FormalGroup.heightIdeal` of the universal law, and their primality and invariance.
 
 ### From TauCetiRoadmap.TangentialBordism
 
@@ -1078,17 +1233,21 @@ motivic spectrum `MGL` are not treated: no theorem of this roadmap is stated for
 ## References
 
 - M. Levine and F. Morel, *Algebraic Cobordism*, Springer Monographs in Mathematics, Springer,
-  2007. Cited by the statement numbers of its Chapters I to VII: Definition 1.1.2, Lemma 1.1.3,
-  Definition 1.2.1, Theorem 1.2.2 and Example 1.2.10; Definitions 2.1.2, 2.1.6, 2.1.10, 2.2.1,
-  2.4.1, 2.4.5 and 2.4.10, Lemma 2.3.4, Remark 2.4.8, Theorem 2.4.13, Remark 2.5.6, Lemma 2.5.11
+  2007. Cited by the statement and section numbers of its Chapters I to VII: Definition 1.1.2,
+  Lemma 1.1.3, Definition 1.2.1, Theorem 1.2.2 and Example 1.2.10; Definitions 2.1.2 and 2.1.6,
+  §2.1.3, Definitions 2.1.11 and 2.1.12, Remark 2.1.13, Definition 2.2.1, Lemma 2.3.4, Definition
+  2.4.1, Lemma 2.4.2, Remark 2.4.3, Lemma 2.4.4, Definition 2.4.5, Lemma 2.4.7, Remark 2.4.8,
+  Definition 2.4.10, Remark 2.4.11, Theorem 2.4.13, Proposition 2.5.2, Remark 2.5.6, Lemma 2.5.11
   and Theorem 2.5.12; Remark 3.1.7, Proposition 3.1.9, Lemmas 3.2.5 and 3.2.6, Theorem 3.2.7,
-  Proposition 3.4.1, Theorems 3.4.2 and 3.5.4 and §3.6; §4.1.9, Proposition 4.2.1, Lemma 4.2.3,
-  Corollary 4.2.5, Theorem 4.2.10, Corollary 4.2.12, Lemmas 4.3.1 and 4.3.2, Corollary 4.3.3,
-  Proposition 4.3.6, Theorem 4.3.7, Lemma 4.4.2, Definition 4.4.4, Lemma 4.4.5, Theorems 4.4.7,
-  4.4.15 and 4.4.17, Lemmas 4.4.19 and 4.4.20, Example 4.4.21, Proposition 4.4.22, Theorems
-  4.4.23, 4.4.24 and 4.5.1; Chapter VI; Theorems 7.1.1 to 7.1.4. The numbers were read in the
-  authors' preprint of the book and agree with every number quoted from the published book by
-  Haesemeyer and Weibel.
+  Proposition 3.4.1, Theorems 3.4.2 and 3.5.4 and §3.6; §4.1.9, Example 4.1.26, Proposition
+  4.2.1, Lemma 4.2.3, Corollary 4.2.5, Theorem 4.2.10, Corollary 4.2.12, Lemmas 4.3.1 and 4.3.2,
+  Corollary 4.3.3, Remark 4.3.4, Proposition 4.3.6, Theorem 4.3.7, equation (4.4.2), Lemma 4.4.2,
+  Definition 4.4.4, Lemma 4.4.5, Theorems 4.4.7, 4.4.15 and 4.4.17, Lemmas 4.4.19 and 4.4.20,
+  Example 4.4.21, Proposition 4.4.22, Theorems 4.4.23, 4.4.24 and 4.5.1; Chapter VI; Theorems
+  7.1.1 to 7.1.4. These are the numbers of the authors' preprint of the book. Its statement
+  numbers agree with every statement number quoted from the published book by Haesemeyer and
+  Weibel; its equation numbers differ from the published ones, and equation (4.4.2) is the
+  statement `S_d(Ω_d(k)) = pℤ` for `d = p^n − 1`.
 - C. Haesemeyer and C. A. Weibel, *The Norm Residue Theorem in Motivic Cohomology*, Annals of
   Mathematics Studies 200, Princeton University Press, 2019. Chapter 8, §§8.1 to 8.4, cited by the
   statement numbers of the authors' version of 27 June 2018 and never by page: (8.1), Example
@@ -1102,12 +1261,19 @@ motivic spectrum `MGL` are not treated: no theorem of this roadmap is stated for
   (1970), 359–366, and E. E. Floyd, *Actions of `(Z_p)^k` without stationary points*, Topology 10
   (1971), 327–336: the original proofs of the theorem of §4.2, cited as papers.
 - T. tom Dieck, *Bordism of G-manifolds and integrality theorems*, Topology 9 (1970), 345–358.
-  Theorem 3.1 and Proposition 4.2: the localization of equivariant bordism at Euler classes and
-  the vanishing, after localization, of the class of a manifold without stationary points, of
-  which steps 1 to 3 of §4.2 are the nonequivariant shadow over finite skeleta.
+  §1, for the map from equivariant bordism to the bordism of the Borel construction, and
+  Proposition 4.2, that the image of the class of a manifold without stationary points is killed
+  by a product of Euler classes; steps 1 to 3 of §4.2 are its form over finite skeleta.
 - O. Haution, *Dimension of fixed loci of diagonalizable groups via algebraic cobordism*,
-  arXiv:2602.17451. §§2.3, 6.1 and 6.2, in particular Propositions 2.3.8, 6.1.10 and 6.2.6 for
-  step 5 of §4.2, and Theorem 7.1.3 for the algebraic counterpart of the theorem of §4.2.
+  arXiv:2602.17451. 2.3.1, 2.3.2 and Proposition 2.3.8 (the Heisenberg action and its height
+  ideals), Proposition 3.1.3 (smoothness of fixed loci), Lemmas 5.1.1 and 5.1.3, 5.1.4 and
+  Proposition 5.1.5 (step 4 of §4.2), Lemma 6.1.4, 6.1.5, Proposition 6.1.10, Lemma 6.2.4 and
+  Proposition 6.2.6 (step 5 of §4.2), and Theorem 7.1.3, the algebraic counterpart of the
+  theorem of §4.2.
+- A. S. Merkurjev, *Algebraic oriented cohomology theories*, in *Algebraic Number Theory and
+  Algebraic Geometry*, Contemp. Math. 300, Amer. Math. Soc., 2002, 171–193. §§4 to 7, Proposition
+  6.2, Propositions 7.2 and 7.5, Lemma 7.7, Corollary 7.8, Proposition 7.9, (7.10), Proposition
+  7.11 and Theorem 8.2, with the numbering of the author's posted version.
 - D. Quillen, *Elementary proofs of some results of cobordism theory using Steenrod operations*,
   Advances in Math. 7 (1971), 29–56, for Gysin maps of proper complex oriented maps (§4.1).
 - J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
