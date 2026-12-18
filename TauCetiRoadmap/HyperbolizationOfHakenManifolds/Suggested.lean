@@ -24,7 +24,7 @@ smooth atlas modelled on `ℝ³` and an orientation. The Haken hypothesis is Tau
 incompressible surface of infinite fundamental group), atoroidality is `TauCeti.IsAtoroidal`
 (embedded tori) and the conclusions are `TauCeti.IsHyperbolic` and
 `TauCeti.IsFiniteVolumeHyperbolic`. The statements have the same shape as the Ricci-flow
-statements of GeometrizationAndItsConsequences §§3.5 and 4.2; README §§11.3 and 11.4 prove them
+statements of GeometrizationAndItsConsequences §§3.5 and 4.2; README §§11.5 and 11.6 prove them
 for Haken manifolds by Kleinian deformation theory, without Ricci flow.
 
 Not represented here, because their carriers are not in Tau Ceti or Mathlib at the pin:
@@ -96,7 +96,7 @@ theorem volume_setOf_not_isConicalLimitPoint (Γ : Subgroup PSL(2, ℂ)) [Discre
 
 /-! ## Layer 11: hyperbolization of Haken manifolds -/
 
-/-- 11.3 **Thurston's hyperbolization theorem for closed Haken manifolds**: a closed connected
+/-- 11.5 **Thurston's hyperbolization theorem for closed Haken manifolds**: a closed connected
 orientable Haken smooth 3-manifold that is atoroidal and not Seifert fibred carries a hyperbolic
 metric for its given smooth structure. The proof (README Layers 5–11) is Thurston's, by Kleinian
 deformation theory along a Haken hierarchy, and does not use Ricci flow. -/
@@ -108,7 +108,7 @@ theorem isHyperbolic_of_isClosedHaken (M : Type u) [MetricSpace M]
     IsHyperbolic (I := 𝓡 3) (M := M) :=
   sorry
 
-/-- 11.3 A closed connected orientable Haken smooth 3-manifold is hyperbolic exactly when its
+/-- 11.5 A closed connected orientable Haken smooth 3-manifold is hyperbolic exactly when its
 fundamental group contains no copy of `ℤ²`. -/
 theorem isHyperbolic_iff_noZSq_of_isClosedHaken (M : Type u) [MetricSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [CompactSpace M]
@@ -118,10 +118,10 @@ theorem isHyperbolic_iff_noZSq_of_isClosedHaken (M : Type u) [MetricSpace M]
       ∀ A : Subgroup (FundamentalGroup M x), IsEmpty (A ≃* Multiplicative (ℤ × ℤ)) :=
   sorry
 
-/-- 11.4 **Thurston's hyperbolization theorem with torus boundary**: a noncompact torus-ended
+/-- 11.6 **Thurston's hyperbolization theorem with torus boundary**: a noncompact torus-ended
 connected orientable irreducible smooth 3-manifold that is atoroidal and not Seifert fibred
 carries a complete hyperbolic metric of finite volume. Its compact core has nonempty torus
-boundary and is Haken (README §11.4). -/
+boundary and is Haken (README §11.6). -/
 theorem isFiniteVolumeHyperbolic_of_hasTorusEnds (N : Type u) [MetricSpace N]
     [SecondCountableTopology N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     [IsManifold (𝓡 3) ∞ N] [ConnectedSpace N] [Orientable (𝓡 3) N] (hE : HasTorusEnds N)
