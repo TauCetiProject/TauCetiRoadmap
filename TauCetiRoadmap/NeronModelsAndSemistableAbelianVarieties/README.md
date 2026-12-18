@@ -3715,7 +3715,8 @@ property is independent of the chosen minimal model (Bosch–Lütkebohmert–Ray
 pp. 20–23). The smooth-locus comparison 2.7 is stated over an arbitrary discrete valuation
 ring, so it is applied over `R` itself, with no passage to a larger residue field.
 *Needs:* 1.8, 2.7; Mathlib `WeierstrassCurve.HasGoodReduction`,
-`hasGoodReduction_iff_isElliptic_reduction`; EllipticCurves Layer 4; ModularCurves Layer 1.
+`hasGoodReduction_iff_isElliptic_reduction`; EllipticCurves Layer 4; ModularCurves Layer 1;
+AbelianSchemesAndArithmeticModuli §§A0.1 (abelian schemes) and A1.6 (relative elliptic equivalence).
 
 *Lean:* `EquationGoodComparison` in `Suggested.lean` states these equivalences for every DVR
 and minimal elliptic equation. It expresses the abelian-scheme model as an object of
@@ -4502,7 +4503,7 @@ lattice theory.
 
 ## Exact supplier contracts
 
-The library pins are Mathlib `1b1ccf4b` and Tau Ceti `2fd255d9`.
+The library pins are Mathlib `9a422c5b` and Tau Ceti `f98bd9c3`.
 Roadmap section contracts describe the requested mathematics independently of implementation.
 
 ### From Mathlib
@@ -4555,7 +4556,11 @@ the formal group. `tateCurve` is the Tate curve over `ℤ⟦q⟧`; `tateModuleGa
 the Galois representation on `T_ℓ(E)`.
 The abelian-variety carrier and base change are in
 `TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean`; its rigidity supplier is
-`TauCeti.AlgebraicGeometry.isMonHom_of_one_hom` in `AbelianVariety/Hom/Rigidity.lean`.
+`TauCeti.AlgebraicGeometry.isMonHom_of_one_hom` in `Rigidity/GroupScheme.lean`.
+The abelian-scheme carrier of AbelianSchemesAndArithmeticModuli A0.1 is
+`TauCeti.AlgebraicGeometry.AbelianScheme`, in `TauCeti/AlgebraicGeometry/AbelianScheme/Basic.lean`:
+a group object of `Over S` whose structure morphism is proper and smooth with geometrically
+connected fibres.
 `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, in
 `TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny/Basic.lean`, is the predicate that the underlying
 scheme morphism of a homomorphism is finite and surjective; it includes inseparable isogenies,
@@ -4571,7 +4576,7 @@ For a symmetric nondegenerate integral lattice, use
 `TauCeti.IntegralLattice.discriminantPairing` and `discriminantPairing_mk` in
 `TauCeti/LinearAlgebra/IntegralLattice/Discriminant/Bilinear.lean`;
 `TauCeti.IntegralLattice.rankOneClass` and `TauCeti.IntegralLattice.discriminantPairing_zsmul_rankOneClass`
-in `TauCeti/LinearAlgebra/IntegralLattice/RankOne.lean` pin the positive rank-one
+in `TauCeti/LinearAlgebra/IntegralLattice/RankOne/Discriminant.lean` pin the positive rank-one
 value `kl/(2m)` modulo integers for `m : ℤ` with `m ≠ 0`: its lattice is `⟨2m⟩`,
 not `⟨m⟩`. Thus at `m = 2` its generator has self-pairing `1/4`, whereas the scalar
 pairing `rankOne 5` in 4.3 has coefficient `5` and inverse value `1/5`.
@@ -4718,7 +4723,8 @@ finitely presented and universal-global-functions hypotheses; §§C3.2f.1–C3.2
 `picardZeroSheaf` and `picardZeroCriterion` for fibrewise Picard identity components. Sections 3.8–3.9 here
 establish the stronger separated semi-abelian curve case and its Néron comparison.
 AbelianSchemesAndArithmeticModuli A0.1 supplies abelian schemes over bases, A1 supplies
-products and rigidity, A2 supplies dual abelian schemes and Poincaré biextensions,
+products and rigidity, and its A1.6 the equivalence between abelian schemes of relative dimension
+one and elliptic curves over a base, used in 6.5; A2 supplies dual abelian schemes and Poincaré biextensions,
 and A3 supplies isogenies, finite flat quotients, Cartier-dual kernels and Weil pairings.
 Its A4.1, A4.2, A4.3, A4.5 and A4.10 supply integral Tate modules, universal vector
 extensions, degree-one de Rham cohomology, Barsotti–Tate towers and ordinary coordinates,

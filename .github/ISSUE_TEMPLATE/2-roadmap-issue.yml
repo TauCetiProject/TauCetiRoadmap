@@ -180,6 +180,7 @@ body:
         - ClassicalSerreModularity
         - ClassifyingSpaces
         - ClusterAlgebras
+        - CoarseGeometryOfGroupsDictionary
         - CoboundaryExpansion
         - CocliquesColouringsAndTheta
         - CohomologyComparisons
@@ -264,6 +265,7 @@ body:
         - DeformationAndDerivedPatchingAlgebra
         - DeformationAndDerivedPatchingAlgebraPartII
         - DegreeOfRationalApproximation
+        - DeligneLusztigTheory
         - DeligneWeightsAndPurity
         - DeligneWeightsAndPurityPartII
         - DelsarteTheoryOfCodesAndDesigns
@@ -447,6 +449,7 @@ body:
         - GeneralAlgebraicKTheory
         - GeneralAlgebraicKTheoryPartII
         - GeneralEllipticBoundaryProblems
+        - GeneralTheoryOfProcesses
         - GeneralizedCohomology
         - GenericDoublePointInterpolation
         - GenericQuantumGroupTensorCategories
@@ -504,6 +507,7 @@ body:
         - HabiroRings
         - HadamardProductsAndDFiniteSeries
         - HalfIntegralWeightModularForms
+        - HallAlgebraOfFiniteAbelianPGroups
         - HamiltonJacobiAndConservationLaws
         - HamiltonianCycles
         - HamiltonianFloerOperations
@@ -611,6 +615,7 @@ body:
         - KleinianGroups
         - KloostermanMomentsAndPotentialAutomorphy
         - KloostermanSheavesAndBesselIsocrystals
+        - KnottedSurfaceMovies
         - KrylovMethodsAndOrthogonalPolynomials
         - KrylovSubspaceMethodsAndOptimalRelaxation
         - LFunctions
@@ -623,7 +628,6 @@ body:
         - LaplacianSpectraAndSpanningTrees
         - LargeDeviations
         - LatticePackingsAndPerfectForms
-        - LatticeTransferMatrixZ2Gauge
         - LawOfTheIteratedLogarithm
         - LaxEquivalenceAndFiniteDifferenceSchemes
         - LefschetzPencilsAndVanishingCycles
@@ -792,7 +796,6 @@ body:
         - OneStepMethodsForODEs
         - OnlineConvexOptimization
         - OnlineLearningAndLittlestoneDimension
-        - OpenTightBindingChain
         - OperatorAlgebraDynamics
         - OperatorKTheory
         - OperatorMonotoneFunctionsAndMatrixMeans
@@ -921,6 +924,7 @@ body:
         - QuantumGroups
         - QuantumGroupsAtRootsOfUnity
         - QuantumOptimization
+        - QuantumTypeAWebs
         - QuasiHopfAlgebrasAndTwists
         - QuasiMonteCarloSparseGridsAndTractability
         - QuasiRiemannHypothesis
@@ -997,6 +1001,7 @@ body:
         - RootSystemsPartII
         - RotationDiscrepancy
         - RuinTheory
+        - RulerAndCompassConstructions
         - RungeKuttaOrderTheoryAndBSeries
         - RungePhenomenonAndLebesgueConstants
         - RuntimeAnalysisOfEvolutionaryAlgorithms
@@ -1025,6 +1030,7 @@ body:
         - SelmerIwasawaCohomologyPartII
         - SemiRiemannianFoundations
         - SemilinearWaveEquations
+        - SemimartingaleIntegration
         - SemiringSchemes
         - SequentCalculusAndCutElimination
         - SeriesOfIndependentRandomVariables
@@ -1116,7 +1122,6 @@ body:
         - StableRegularity
         - StableSupremumLadder
         - StackPointsAndResidualGerbes
-        - StaggeredMassBipartiteLattices
         - StandardDistributions
         - StatisticalLearningTheory
         - SteinFunctionAlgebras
@@ -1133,6 +1138,7 @@ body:
         - StrongRenewalTheoremBelowOneHalf
         - StronglyRegularAndMooreGraphs
         - StronglyRegularGraphsAndDesigns
+        - StructuralRamseyAndTopologicalDynamics
         - SubadditiveAndMultiplicativeErgodicTheorems
         - SubcriticalBooleanPercolation
         - Subfactors
@@ -1166,7 +1172,6 @@ body:
         - TensorTriangularGeometryDictionary
         - ThetaSeries
         - ThresholdFunctionsAndMargins
-        - TightBindingCoherenceConstant
         - TimeFrequencyAnalysis
         - TimeHarmonicScattering
         - TimeReversalOfMarkovChains
@@ -1211,7 +1216,10 @@ body:
         - VirtualFundamentalClassPartII
         - VonNeumannAlgebras
         - WaveEquationsOnLorentzianManifolds
+        - WeakFactorizationOfBirationalMaps
         - WeakStabilityConditions
+        - WeightedBlowUps
+        - WeightedResolutionCharacteristicZero
         - WeightsInEtaleCohomology
         - WeilConjectures
         - WeilPositivityAndLiCriterion
