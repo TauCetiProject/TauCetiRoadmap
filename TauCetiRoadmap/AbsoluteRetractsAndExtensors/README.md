@@ -10,9 +10,9 @@ open covers, the local and homotopical characterisations, and homotopy dense sub
 The headline theorems are these.
 
 - **Extensors.** A metrizable space is an AR exactly when every continuous map into it from a
-  closed subset of a metrizable space extends to the whole space. Every convex subset of a locally
-  convex topological vector space has this extension property, with the extension taking values in
-  the convex hull of the image (Dugundji).
+  closed subset of a metrizable space extends to the whole space. Every nonempty convex subset of a
+  locally convex topological vector space has this extension property, and a map from a nonempty
+  closed subset extends with values in the convex hull of its image (Dugundji).
 - **Contractibility.** A metrizable space is an AR exactly when it is a contractible ANR. A
   countable product of nonempty metrizable spaces is an ANR exactly when every factor is an ANR and
   all but finitely many factors are ARs.
@@ -25,7 +25,7 @@ The headline theorems are these.
 - **Hanner's theorems.** A metrizable space that is a union of open ANRs is an ANR. A metrizable
   space is an ANR exactly when, for every open cover `𝒰`, it is dominated by a simplicial complex
   through maps whose composite is joined to the identity by a homotopy with tracks in members of
-  `𝒰`. A metrizable adjunction space of ANRs along an ANR is an ANR.
+  `𝒰`. A metrizable adjunction space of ANRs along a closed ANR is an ANR.
 - **Finite dimension.** A metrizable space of covering dimension at most `n` is an ANR exactly when
   it is locally `n`-connected, and an AR exactly when it is moreover `n`-connected (Kuratowski,
   Dugundji). An ANR all of whose homotopy groups vanish is an AR.
@@ -80,7 +80,9 @@ ANRs. Layer 5 treats homotopy dense subsets.
   *`𝒰`-homotopy* when for every `t : T` some member of `𝒰` contains the whole track
   `{H (s, t) | s}`. Two maps are *`𝒰`-homotopic* when some `𝒰`-homotopy joins them.
 - **Spheres, balls and cubes.** `Sⁿ` is `Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1`,
-  `Bⁿ⁺¹` is the closed unit ball of the same space, and `Iⁿ` is `Fin n → unitInterval`.
+  `Bⁿ⁺¹` is the closed unit ball of the same space, `Iⁿ` is `Fin n → unitInterval`, and `∂Iⁿ` is
+  Mathlib's `Cube.boundary (Fin n)`, the points of `Iⁿ` with some coordinate `0` or `1` (empty for
+  `n = 0`).
 - **Dimension.** `dim` is Tau Ceti's covering dimension `TauCeti.coveringDimension`.
 - **Simplicial complexes.** A simplicial complex and its metric realization are those of
   AlgebraicTopology §8.11: the barycentric points of finite support with the distance
@@ -131,13 +133,14 @@ AlgebraicTopology §8.11.
 ### 1.2 Convex sets and Dugundji's theorem for locally convex spaces
 
 Prove Dugundji's extension theorem at its natural generality. Let `Z` be a metrizable space,
-`A ⊆ Z` closed, `E` a real topological vector space with `LocallyConvexSpace ℝ E`, and
-`f : C(A, E)`. Then there is `F : C(Z, E)` extending `f` with `range F ⊆ convexHull ℝ (range f)`
-(Dugundji, *An extension of Tietze's theorem*, Theorem 4.1; Sakai, *Geometric Aspects of General
-Topology*, §6.1). No Hausdorff or metrizability hypothesis is placed on `E`. The case of a normed
-`E` is AlgebraicTopology §8.11's; the proof here uses the same locally finite partition of unity on
-`Z ∖ A` subordinate to a cover by balls of radius comparable to the distance to `A`, and local
-convexity to control the barycentric combinations near `A`.
+`A ⊆ Z` closed and nonempty, `E` a real topological vector space with `LocallyConvexSpace ℝ E`,
+and `f : C(A, E)`. Then there is `F : C(Z, E)` extending `f` with
+`range F ⊆ convexHull ℝ (range f)` (Dugundji, *An extension of Tietze's theorem*, Theorem 4.1,
+p. 357, where the nonemptiness of `A`, which the convex hull clause needs, is not stated; Sakai,
+*Geometric Aspects of General Topology*, §6.1). No Hausdorff or metrizability hypothesis is placed
+on `E`. The case of a normed `E` is AlgebraicTopology §8.11's; the proof here uses the same
+locally finite partition of unity on `Z ∖ A` subordinate to a cover by balls of radius comparable
+to the distance to `A`, and local convexity to control the barycentric combinations near `A`.
 
 Consequences, each a target.
 
@@ -149,7 +152,8 @@ Consequences, each a target.
   the product topology, `ℕ → unitInterval`, every simplex and every Fréchet space are ARs.
 - The **linear extension operator**: for `Z` metrizable and `A ⊆ Z` closed and nonempty there is a
   linear map `C(A, E) → C(Z, E)` extending functions and preserving convex hulls of ranges, which
-  for normed `E` and bounded continuous functions is an isometry for the sup norms.
+  for normed `E` and bounded continuous functions is an isometry for the sup norms (Dugundji,
+  *An extension of Tietze's theorem*, Theorem 5.1, p. 360, for bounded real-valued functions).
 
 *Needs:* Mathlib `LocallyConvexSpace`, `convexHull`, `PartitionOfUnity`, `ParacompactSpace` for
 metrizable spaces; AlgebraicTopology §8.11; §1.1.
@@ -161,10 +165,14 @@ metrizable spaces; AlgebraicTopology §8.11; §1.1.
   `t ↦ (1 − t)a + tb` is one.
 - The convex hull clause is not automatic for extensions: `f : {0, 1} → ℝ²` with values `(0,0)` and
   `(1,0)` extends through `(1/2, 1)`, outside the segment.
+- The nonemptiness of `A` is needed: for `Z` a point and `A` empty the range of `f` and its convex
+  hull are empty, and no `F : C(Z, E)` has its range in them.
 
 ### 1.3 Contractibility
 
-Prove: a metrizable space is an AR if and only if it is an ANR and a `ContractibleSpace`.
+Prove: a metrizable space is an AR if and only if it is an ANR and a `ContractibleSpace` (Dugundji,
+*Absolute neighborhood retracts and local connectedness in arbitrary metric spaces*, Theorem 12.4,
+p. 240).
 
 - An AR `X` is contractible: extend the map `X × {0, 1} → X` that is the identity at `0` and a
   constant at `1` over `X × unitInterval`.
@@ -224,7 +232,9 @@ and prove their API.
   if `p : C(Y, Y')` and `𝒰'` is an open cover of `Y'`, then maps that are close for the cover
   `{p ⁻¹' U | U ∈ 𝒰'}` have `𝒰'`-close composites with `p`. The same for homotopies.
 - **Star-refinements exist.** Every open cover of a metrizable space has an open star-refinement
-  (A. H. Stone). More generally this holds in every paracompact Hausdorff space.
+  (A. H. Stone; Dugundji, *Absolute neighborhood retracts and local connectedness in arbitrary
+  metric spaces*, 2.1 and 2.2, p. 230). More generally this holds in every paracompact Hausdorff
+  space.
 - **Comparison with metrics.** Let `Y` be a metric space. For every open cover `𝒰` there is a
   continuous `ε : Y → ℝ` with positive values such that every ball `Metric.ball y (ε y)` lies in a
   member of `𝒰`; so `dist (f t) (g t) < ε (f t)` for all `t` implies that `f, g` are `𝒰`-close.
@@ -235,7 +245,7 @@ and prove their API.
   `δ > 0` the cover by open balls of radius `δ / 2` has the converse property.
 
 *Needs:* Mathlib `ContinuousMap.Homotopy`, `ParacompactSpace`, `lebesgue_number_lemma_of_metric`,
-`EMetric.exists_continuous_real_forall_closedBall_subset`.
+`Metric.exists_continuous_real_forall_closedBall_subset`.
 
 **Checks.**
 
@@ -301,10 +311,10 @@ Let `X` be an ANR. Prove:
 
 **Checks.**
 
-- On the circle of circumference `1`, maps at distance less than `1/2` are homotopic through the
-  short arcs; the antipodal map and the identity are at distance `1/2` in arc length and are
-  homotopic but not through arcs shorter than `1/2`, and a reflection and the identity are not
-  homotopic. So `δ` cannot be taken to be the diameter.
+- On the circle of circumference `1` with the arc-length distance, two maps at distance less than
+  `1/2` at every point are joined along the short arcs by a homotopy whose tracks have diameter
+  less than `1/2`. The inequality must be strict: a reflection is at distance at most `1/2` from the
+  identity, with equality at two points, and is not homotopic to it.
 
 ### 2.4 Local equiconnectedness, local contractibility and Euclidean neighbourhood retracts
 
@@ -314,23 +324,22 @@ Let `X` be an ANR. Prove:
   Ceti theorems for locally equiconnected spaces.
 - In an ANR `X`, every neighbourhood `U` of a point `x` contains a neighbourhood `V` of `x` such
   that the inclusion `V → U` is null-homotopic by a homotopy fixing `x`.
-- A space with `TauCeti.IsEuclideanNeighborhoodRetract` is an ANR. Conversely a locally compact,
-  second countable ANR of finite covering dimension is a Euclidean neighbourhood retract: it embeds
-  as a closed subset of some `EuclideanSpace ℝ (Fin m)`.
-- A metrizable space is an AR if and only if it is an ANR and equiconnected by an equiconnecting
-  map defined on all of `X × X`.
+- A space with `TauCeti.IsEuclideanNeighborhoodRetract` is an ANR.
+- A nonempty metrizable space is an AR if and only if it is an ANR and equiconnected by an
+  equiconnecting map defined on all of `X × X`.
 
 *Needs:* Mathlib `LocallyContractibleSpace`; Tau Ceti `TauCeti.LocallyEquiconnectedSpace`,
 `TauCeti.LocallyEquiconnectedSpace.locallyContractibleSpace`,
-`TauCeti.IsEuclideanNeighborhoodRetract`, `TauCeti.coveringDimension`; AlgebraicTopology §8.11;
-§§1.1, 1.3.
+`TauCeti.IsEuclideanNeighborhoodRetract`; AlgebraicTopology §8.11; §§1.1, 1.3.
 
 **Checks.**
 
 - The Hawaiian earring is compact, metrizable, connected, locally path connected and of dimension
   one, and is not an ANR: it is not semilocally simply connected at the wedge point.
 - The Hilbert cube `ℕ → unitInterval` is an AR and is not a Euclidean neighbourhood retract, since
-  its covering dimension is infinite; the finite-dimension hypothesis in the converse is needed.
+  its covering dimension is infinite: an ANR need not be a Euclidean neighbourhood retract.
+- The nonemptiness in the AR criterion is needed: the empty space is an ANR, the empty map on the
+  empty `X × X` is an equiconnecting map, and the empty space is not an AR.
 
 ## Layer 3: Hanner's theorems
 
@@ -392,9 +401,12 @@ Targets:
 
 **Checks.**
 
-- The Cantor set is `𝒰`-dominated, for the cover `𝒰` by `2ⁿ` clopen pieces, by a discrete space with
-  `2ⁿ` points, with `v ∘ u` `𝒰`-close to the identity but not `𝒰`-homotopic to it. Replacing
-  "`𝒰`-homotopic" by "`𝒰`-close" in the theorem would make the Cantor set an ANR.
+- For the Cantor set and its cover `𝒰` by `2ⁿ` clopen pieces, let `u` collapse each piece to a
+  point of a discrete space with `2ⁿ` points and let `v` send that point back into its piece. Then
+  `v ∘ u` is `𝒰`-close to the identity but not `𝒰`-homotopic to it: every homotopy in the Cantor
+  set is stationary, and `v ∘ u` has finite image. Since every open cover of the Cantor set is
+  refined by such a cover, replacing "`𝒰`-homotopic" by "`𝒰`-close" in the theorem would make the
+  Cantor set an ANR.
 
 ### 3.3 Nerves and domination by simplicial complexes
 
@@ -422,8 +434,11 @@ Prove:
 **Checks.**
 
 - For `X = unitInterval` and the cover by the three intervals `[0, 1/2)`, `(1/4, 3/4)`,
-  `(1/2, 1]`, the nerve is a path with two edges, the canonical map is a homeomorphism onto it for
-  the piecewise linear partition of unity, and `v` can be taken to be its inverse.
+  `(1/2, 1]`, the nerve is a path with two edges. A point of `[0, 1/4]` lies only in the first
+  interval, so every canonical map sends `[0, 1/4]` to the first vertex, `1/2` to the middle vertex
+  and `[3/4, 1]` to the last: it maps onto the path and is not injective. Taking for `v` the
+  piecewise linear map sending the vertices to `0`, `1/2` and `1`, the straight-line homotopy from
+  `v ∘ u` to the identity has each track in one of the three intervals.
 - For the circle and a cover by three arcs with empty triple intersection the nerve is the
   boundary of a triangle; with two arcs whose intersection has two components the nerve is an
   edge, which is contractible, and no `v` exists with `v ∘ u` homotopic to the identity: the
@@ -472,7 +487,7 @@ that every continuous map `Sᵏ → V` with `k ≤ n` extends to a continuous ma
 Prove the API and the extension theorem.
 
 - `C⁰` is path connectedness and `LC⁰` is local path connectedness (Mathlib's
-  `PathConnectedSpace` and `LocPathConnectedSpace`); `Cⁿ` is nonemptiness together with the
+  `PathConnectedSpace` and `LocallyPathConnectedSpace`); `Cⁿ` is nonemptiness together with the
   vanishing of the homotopy groups `π_k` for `k ≤ n` at every base point; both are monotone in `n`,
   invariant under homeomorphism, and `LCⁿ` passes to open subsets. A locally contractible space is
   `LCⁿ` for every `n`, and a contractible space is `Cⁿ` for every `n`.
@@ -480,11 +495,14 @@ Prove the API and the extension theorem.
   map into `X` from a closed subset `A` of a metrizable space `Z` with `dim Z ≤ n + 1` extends to a
   neighbourhood of `A` in `Z`; it is `LCⁿ` and `Cⁿ` if and only if every such map extends to `Z`
   (Sakai, *Geometric Aspects*, §§6.11–6.12; Dugundji, *Absolute neighborhood retracts and local
-  connectedness in arbitrary metric spaces*).
+  connectedness in arbitrary metric spaces*, Theorems 3.2 and 9.1, pp. 232 and 238, stated there
+  for `dim (Z ∖ A) ≤ n + 1`).
 - For `LCⁿ` metrizable `X` and every open cover `𝒰` there is an open refinement `𝒱` such that
-  `𝒱`-close maps into `X` from a metrizable space of dimension at most `n` are `𝒰`-homotopic.
+  `𝒱`-close maps into `X` from a metrizable space of dimension at most `n` are `𝒰`-homotopic
+  (Dugundji, *Absolute neighborhood retracts and local connectedness in arbitrary metric spaces*,
+  Theorem 5.1, p. 234).
 
-*Needs:* Mathlib `PathConnectedSpace`, `LocPathConnectedSpace`, `HomotopyGroup`; Tau Ceti
+*Needs:* Mathlib `PathConnectedSpace`, `LocallyPathConnectedSpace`, `HomotopyGroup`; Tau Ceti
 `TauCeti.coveringDimension`; §§2.1, 3.3.
 
 **Checks.**
@@ -500,7 +518,9 @@ Let `X` be metrizable with `dim X ≤ n`. Prove that the following are equivalen
 `X` is `LCⁿ`; `X` is locally contractible. And the following are equivalent: `X` is an AR; `X` is
 `LCⁿ` and `Cⁿ`; `X` is contractible and locally contractible (Sakai, *Geometric Aspects*, §6.12;
 van Mill, *Infinite-Dimensional Topology*, Chapter 5, section "Characterization of
-Finite-Dimensional ANR's and AR's").
+Finite-Dimensional ANR's and AR's"; Dugundji, *Absolute neighborhood retracts and local
+connectedness in arbitrary metric spaces*, Theorems 15.1 and 15.2, p. 244, stated there with
+`LCⁿ` for some `n ≥ dim X`).
 
 Route: embed `X` as a closed subset of a convex set `C` in a normed space; a neighbourhood of `X`
 in `C` maps to the nerve of a cover of the complement by sets small compared with their distance
@@ -520,8 +540,9 @@ at most `n + 1`, over which the `LCⁿ` extension theorem of §4.1 applies.
 
 ### 4.3 Homotopically trivial ANRs
 
-Prove: an ANR that is `Cⁿ` for every `n` is an AR. Equivalently, a nonempty path connected ANR all
-of whose homotopy groups vanish is contractible.
+Prove: an ANR that is `Cⁿ` for every `n` is an AR (Dugundji, *Absolute neighborhood retracts and
+local connectedness in arbitrary metric spaces*, Theorem 12.4, p. 240). Equivalently, a nonempty
+path connected ANR all of whose homotopy groups vanish is contractible.
 
 Route: by §3.3 the ANR `X` is dominated by the metric realization `|K|` of a simplicial complex,
 through `u : X → |K|` and `v : |K| → X`. The map `v` on `|K| × {0}` and a constant map on
@@ -626,7 +647,8 @@ This roadmap owns:
 
 - absolute retracts and absolute extensors, their equivalence, and the universe independence of
   the retract and extension properties (§1.1);
-- Dugundji's extension theorem for locally convex spaces and its linear extension operator (§1.2);
+- Dugundji's extension theorem for arbitrary, not necessarily metrizable, locally convex spaces and
+  its linear extension operator (§1.2);
 - the characterisation of ARs as contractible ANRs and the theorems on countable products
   (§§1.3–1.4);
 - closeness and homotopies controlled by open covers, Borsuk's homotopy extension theorem with
@@ -644,8 +666,16 @@ The following belong elsewhere.
   diagonal with its connecting homotopy, open subsets and finite products of ANRs, the ANR property
   of metric realizations of simplicial complexes and of `C(X, Y)` for compact `X`, and domination
   without control belong to AlgebraicTopology §8.11. They are cited, not restated.
+- Dugundji's extension theorem for metrizable locally convex spaces, Hanner's open cover theorem
+  for separable metrizable spaces, and the ANR property of separable metrizable manifolds modelled
+  on metrizable locally convex spaces belong to DiffeomorphismGroupsOfThreeManifolds §1.1. §1.2
+  and §3.1 above state the forms for every locally convex space, every metrizable space and every
+  charted space modelled on an ANR, which contain them.
 - Locally equiconnected spaces, Euclidean neighbourhood retracts and covering dimension are Tau
-  Ceti's; §2.4 and Layer 4 only relate them to ANRs.
+  Ceti's; §2.4 and Layer 4 only relate them to ANRs. The converse of §2.4's comparison, that a
+  locally compact, second countable ANR of finite covering dimension is a Euclidean neighbourhood
+  retract, rests on the embedding of finite-dimensional separable metrizable spaces in Euclidean
+  space, a theorem of dimension theory, and is not part of this roadmap.
 - Z-sets, which are the closed sets with homotopy dense complement, belong to HilbertCubeAndZSets
   Layer 2. Cell-like maps and fine homotopy equivalences belong to
   CellLikeMapsAndNearHomeomorphisms.
@@ -672,12 +702,17 @@ The following belong elsewhere.
   `ContractibleSpace`.
 - `Mathlib/Topology/PartitionOfUnity.lean`: `PartitionOfUnity`,
   `PartitionOfUnity.exists_isSubordinate`. Paracompactness of metrizable spaces
-  (`Mathlib/Topology/MetricSpace/EMetricParacompact.lean`).
+  (`Mathlib/Topology/EMetricSpace/Paracompact.lean`: `Metric.instParacompactSpace`).
+  `Mathlib/Topology/MetricSpace/PartitionOfUnity.lean`:
+  `Metric.exists_continuous_real_forall_closedBall_subset`.
 - `Mathlib/Topology/UrysohnsLemma.lean`: `exists_continuous_zero_one_of_isClosed`.
 - `Mathlib/Analysis/LocallyConvex/Basic.lean` and
   `Mathlib/Topology/Algebra/Module/LocallyConvex.lean`: `LocallyConvexSpace`.
   `Mathlib/Analysis/Convex/Hull.lean`: `convexHull`.
 - `Mathlib/Geometry/Manifold/ChartedSpace.lean`: `ChartedSpace`.
+- `Mathlib/Topology/Homotopy/HomotopyGroup.lean`: `Cube.boundary`, for `∂Iⁿ`.
+- `Mathlib/Topology/Category/TopCat/Limits/Basic.lean`: colimits in `TopCat`, whose pushout of
+  `X ← A → Y` is the adjunction space of §3.4.
 - Mathlib has no absolute retracts, no extensors, no Dugundji theorem and no closeness with respect
   to a cover.
 
@@ -701,11 +736,12 @@ All paths are relative to the Tau Ceti repository.
 - §8.11, block 8.11a: metric ANR and ANE and their API without separability; the
   Kuratowski–Wojdysławski closed embedding into the convex hull of the image in the Banach space of
   bounded continuous functions; Dugundji's extension theorem for convex subsets of normed spaces
-  with values in the convex hull; ANR ⇔ ANE; the open neighbourhood of the diagonal of an ANR with
-  its connecting homotopy, and the consequence that maps close in it are homotopic, with the
-  relative version; homeomorphism invariance, open subsets and finite products; simplicial
-  complexes, their weak and metric realizations and Dowker's homotopy equivalence between them; the
-  ANR property of the metric realization; domination of an ANR by a simplicial complex.
+  with values in the convex hull, for maps from a nonempty closed subset; ANR ⇔ ANE; the open
+  neighbourhood of the diagonal of an ANR with its connecting homotopy, and the consequence that
+  maps close in it are homotopic, with the relative version; homeomorphism invariance, open subsets
+  and finite products; simplicial complexes, their weak and metric realizations and Dowker's
+  homotopy equivalence between them; the ANR property of the metric realization; domination of an
+  ANR by a simplicial complex.
 
 ## References
 

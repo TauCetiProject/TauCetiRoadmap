@@ -30,19 +30,23 @@ open Set Topology TopologicalSpace unitInterval
 
 /-! ## Conventions: the notions of AlgebraicTopology §8.11 -/
 
-/-- A metric absolute neighbourhood retract (AlgebraicTopology §8.11): a metrizable space that is
-a retract of a neighbourhood of its image under every closed embedding into a metrizable space. -/
+/-- A metric absolute neighbourhood retract (AlgebraicTopology §8.11): a metrizable space such that
+for every closed embedding `e` into a metrizable space there are an open set `U` containing the
+image and a continuous retraction `r : U → X` with `r (e x) = x`. The retraction is a map on `U`,
+so the empty space is an ANR. -/
 def IsAbsoluteNeighborhoodRetract (X : Type u) [TopologicalSpace X] : Prop :=
   MetrizableSpace X ∧
     ∀ (Z : Type u) [TopologicalSpace Z] [MetrizableSpace Z] (e : X → Z), IsClosedEmbedding e →
-      ∃ (U : Set Z) (r : Z → X), IsOpen U ∧ range e ⊆ U ∧ ContinuousOn r U ∧ ∀ x, r (e x) = x
+      ∃ (U : Set Z) (_ : IsOpen U) (hU : range e ⊆ U) (r : C(U, X)),
+        ∀ x, r ⟨e x, hU (mem_range_self x)⟩ = x
 
 /-- A metric absolute neighbourhood extensor (AlgebraicTopology §8.11), with test spaces in the
-universe `w`. -/
+universe `w`: every map into `Y` from a closed subset `A` of a metrizable space extends to a
+continuous map on an open set containing `A`. -/
 def IsAbsoluteNeighborhoodExtensor (Y : Type v) [TopologicalSpace Y] : Prop :=
   ∀ (Z : Type w) [TopologicalSpace Z] [MetrizableSpace Z] (A : Set Z), IsClosed A →
-    ∀ f : C(A, Y), ∃ (U : Set Z) (F : Z → Y), IsOpen U ∧ A ⊆ U ∧ ContinuousOn F U ∧
-      ∀ a : A, F a = f a
+    ∀ f : C(A, Y), ∃ (U : Set Z) (_ : IsOpen U) (hA : A ⊆ U) (F : C(U, Y)),
+      ∀ a : A, F ⟨a, hA a.2⟩ = f a
 
 /-! ## Layer 1: absolute retracts and absolute extensors -/
 
@@ -58,14 +62,6 @@ from a closed subset of a metrizable space extends to the whole space. -/
 def IsAbsoluteExtensor (Y : Type v) [TopologicalSpace Y] : Prop :=
   ∀ (Z : Type w) [TopologicalSpace Z] [MetrizableSpace Z] (A : Set Z), IsClosed A →
     ∀ f : C(A, Y), ∃ F : C(Z, Y), ∀ a : A, F a = f a
-
-theorem IsAbsoluteRetract.isAbsoluteNeighborhoodRetract {X : Type u} [TopologicalSpace X]
-    (h : IsAbsoluteRetract X) : IsAbsoluteNeighborhoodRetract X := by
-  sorry
-
-theorem IsAbsoluteRetract.nonempty {X : Type u} [TopologicalSpace X] (h : IsAbsoluteRetract X) :
-    Nonempty X := by
-  sorry
 
 /-- README 1.1: a metrizable space is an AR if and only if it is an AE for test spaces in any
 universe at least its own. -/
@@ -86,24 +82,18 @@ theorem IsAbsoluteNeighborhoodRetract.isAbsoluteNeighborhoodExtensor {X : Type u
     IsAbsoluteNeighborhoodExtensor.{u, w} X := by
   sorry
 
-/-- README 1.1: a retract of an absolute extensor is an absolute extensor. -/
-theorem IsAbsoluteExtensor.of_retract {Y : Type v} {Y' : Type u} [TopologicalSpace Y]
-    [TopologicalSpace Y'] (h : IsAbsoluteExtensor.{v, w} Y) (i : C(Y', Y)) (r : C(Y, Y'))
-    (hri : ∀ y, r (i y) = y) : IsAbsoluteExtensor.{u, w} Y' := by
-  sorry
-
-/-- README 1.2, Dugundji's extension theorem: a continuous map from a closed subset of a
+/-- README 1.2, Dugundji's extension theorem: a continuous map from a nonempty closed subset of a
 metrizable space into a locally convex space extends continuously, with values in the convex hull
 of its range. -/
 theorem exists_continuousMap_extension_range_subset_convexHull {Z : Type w} [TopologicalSpace Z]
-    [MetrizableSpace Z] {A : Set Z} (hA : IsClosed A) {E : Type v} [AddCommGroup E] [Module ℝ E]
-    [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E]
-    (f : C(A, E)) :
+    [MetrizableSpace Z] {A : Set Z} (hA : IsClosed A) (hAne : A.Nonempty) {E : Type v}
+    [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [IsTopologicalAddGroup E]
+    [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] (f : C(A, E)) :
     ∃ F : C(Z, E), (∀ a : A, F a = f a) ∧ range F ⊆ convexHull ℝ (range f) := by
   sorry
 
 /-- README 1.2: a nonempty convex subset of a locally convex space is an absolute extensor. -/
-theorem _root_.Convex.isAbsoluteExtensor {E : Type v} [AddCommGroup E] [Module ℝ E]
+theorem isAbsoluteExtensor_of_convex {E : Type v} [AddCommGroup E] [Module ℝ E]
     [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E]
     {C : Set E} (hC : Convex ℝ C) (hne : C.Nonempty) : IsAbsoluteExtensor.{v, w} C := by
   sorry
@@ -212,7 +202,7 @@ theorem isAbsoluteNeighborhoodRetract_of_iUnion_opens {X : Type u} [TopologicalS
 
 /-- README 3.1: a metrizable space with an atlas modelled on an ANR is an ANR. -/
 theorem isAbsoluteNeighborhoodRetract_of_chartedSpace (H : Type u) [TopologicalSpace H]
-    (hH : IsAbsoluteNeighborhoodRetract H) (M : Type u) [TopologicalSpace M] [MetrizableSpace M]
+    (hH : IsAbsoluteNeighborhoodRetract H) (M : Type v) [TopologicalSpace M] [MetrizableSpace M]
     [ChartedSpace H M] : IsAbsoluteNeighborhoodRetract M := by
   sorry
 
@@ -235,6 +225,25 @@ theorem isAbsoluteNeighborhoodRetract_of_union {X : Type u} [TopologicalSpace X]
     {X₁ X₂ : Set X} (h₁ : IsClosed X₁) (h₂ : IsClosed X₂) (hX : X₁ ∪ X₂ = univ)
     (a₁ : IsAbsoluteNeighborhoodRetract X₁) (a₂ : IsAbsoluteNeighborhoodRetract X₂)
     (a₀ : IsAbsoluteNeighborhoodRetract ↥(X₁ ∩ X₂)) : IsAbsoluteNeighborhoodRetract X := by
+  sorry
+
+/-- The adjunction space `X ∪_f Y` (README 3.4): the pushout in `TopCat` of the inclusion of a
+subset `A` of `X` and of a map `f : C(A, Y)`. -/
+noncomputable def adjunctionSpace {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+    (A : Set X) (f : C(A, Y)) : TopCat.{u} :=
+  CategoryTheory.Limits.pushout
+    (TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩ : TopCat.of A ⟶ TopCat.of X)
+    (TopCat.ofHom f)
+
+/-- README 3.4, the adjunction theorem: if `X` and `Y` are ANRs, `A` is a closed subset of `X`
+that is an ANR and `f : C(A, Y)`, and the adjunction space `X ∪_f Y` is metrizable, then it is an
+ANR. -/
+theorem isAbsoluteNeighborhoodRetract_adjunctionSpace {X Y : Type u} [TopologicalSpace X]
+    [TopologicalSpace Y] (hX : IsAbsoluteNeighborhoodRetract X)
+    (hY : IsAbsoluteNeighborhoodRetract Y) {A : Set X} (hA : IsClosed A)
+    (hA' : IsAbsoluteNeighborhoodRetract A) (f : C(A, Y))
+    [MetrizableSpace (adjunctionSpace A f)] :
+    IsAbsoluteNeighborhoodRetract (adjunctionSpace A f) := by
   sorry
 
 /-! ## Layer 4: local connectedness in dimension n -/
@@ -280,10 +289,6 @@ theorem IsAbsoluteNeighborhoodRetract.isAbsoluteRetract_of_forall_isNConnected {
 homotopy that maps `X` into `A` at every positive time. -/
 def IsHomotopyDense {X : Type u} [TopologicalSpace X] (A : Set X) : Prop :=
   ∃ h : C(I × X, X), (∀ x, h (0, x) = x) ∧ ∀ (t : I) (x : X), 0 < t → h (t, x) ∈ A
-
-theorem IsHomotopyDense.dense {X : Type u} [TopologicalSpace X] {A : Set X}
-    (hA : IsHomotopyDense A) : Dense A := by
-  sorry
 
 /-- README 5.1: for a homotopy dense subset `A` of a metrizable space `X`, `X` is an ANR exactly
 when `A` is. -/
