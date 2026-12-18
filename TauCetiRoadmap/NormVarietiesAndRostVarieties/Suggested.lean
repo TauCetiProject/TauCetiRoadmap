@@ -13,16 +13,29 @@ and Tau Ceti, the part of the roadmap that is statable there, each theorem with 
   `ℓ`-generic splitting condition for a scheme over a field (README §0.1), with the degree one
   computation that makes `Spec k(a^{1/ℓ})` a norm variety;
 * the vanishing of `{a, N(b)}` for a norm from the Kummer algebra `k[t]/(t^ℓ - a)` (README §0.1);
-* the polynomials `Φ_r` of the symbol chain, with real bodies, and the vanishing of
-  `{a_1, …, a_r, b}` for a nonzero value `b` of `Φ_r` (README §3.3);
+* the polynomials `Φ_r` and `Ψ_r` of the symbol chain, with real bodies, and the vanishing of
+  `{a_1, …, a_r, b}` for a nonzero value `b` of `Φ_r` or of `Ψ_r` (README §3.3);
 * the coefficient computation behind `s_d(ℙ(A)) ≢ 0 (mod ℓ²)` (README §4.1).
 
-Everything else in `README.md` is specified there only. Norm varieties need smooth projective
-schemes with their dimension; `ν_i`-varieties need the characteristic number `s_d` of the
-AlgebraicCobordismAndDegreeFormulas roadmap; Rost varieties, the norm principle and the exact
-sequence of a norm variety need the group `A₀(X, K₁)` of the
-SeveriBrauerVarietiesAndMerkurjevSuslin roadmap; the chain lemma needs projective bundles with
-Chow groups. None of these is a declaration of the pinned libraries.
+Everything else in `README.md` is specified there only. Norm varieties themselves could be stated:
+Mathlib has smooth morphisms of a given relative dimension
+(`AlgebraicGeometry.SmoothOfRelativeDimension`) and function fields
+(`AlgebraicGeometry.Scheme.functionField`), and Tau Ceti has projective morphisms
+(`TauCeti.AlgebraicGeometry.IsProjective`). The headline theorems are not statable, for these
+reasons, and nothing is stated in their place:
+
+* the existence of norm varieties (README §5.4) assumes `BK(<n, ℓ)`, the bijectivity of the
+  Galois symbol `K^M_m(F)/ℓ → H^m(F, μ_ℓ^{⊗m})` for `m < n`, and the pins have no Galois symbol
+  in general degree and level;
+* that norm varieties are `ν_{n-1}`-varieties and Rost varieties (README §§4.2, 5.3, 5.4) needs
+  the characteristic number `s_d`, the degree of a Chern class of the tangent bundle; Tau Ceti has
+  Chow groups and the degree of zero-cycles, but neither library has Chern classes of vector
+  bundles in Chow groups;
+* condition (R-c), the norm principle and the exact sequence of a norm variety (README §§1.4,
+  5.2, 5.3) need the group `A₀(X, K₁)` of zero-cycles with coefficients in `K₁` and its norm map,
+  which neither library has;
+* Rost's chain lemma (README §3.5) needs the first Chern class of an invertible sheaf and its
+  powers in the Chow ring of the chain variety.
 -/
 
 @[expose] public section
@@ -48,12 +61,6 @@ is a power of `ℓ`. -/
 def IsEllSpecial (ℓ : ℕ) (k : Type u) [Field k] : Prop :=
   (ℓ : k) ≠ 0 ∧ ∀ (K : Type u) [Field K] [Algebra k K] [FiniteDimensional k K],
     ∃ m : ℕ, Module.finrank k K = ℓ ^ m
-
-/-- A splitting field stays a splitting field under further extension. -/
-theorem Splits.of_algebraMap {ℓ : ℕ} {k : Type u} [Field k] {a : MilnorK k} {F E : Type u}
-    [Field F] [Field E] [Algebra k F] [Algebra k E] [Algebra F E] [IsScalarTower k F E]
-    (h : Splits ℓ a F) : Splits ℓ a E := by
-  sorry
 
 /-- Descent of splitting along an extension of degree prime to `ℓ`: if a finite extension `E/F`
 of degree prime to `ℓ` splits `a`, so does `F`. This is the transfer argument: restriction
@@ -109,13 +116,6 @@ theorem symbol_norm_adjoinRoot {ℓ : ℕ} (hℓ : ℓ.Prime) {k : Type u} [Fiel
     ∃ y : MilnorK k, MilnorK.symbol [a, c] = ℓ • y := by
   sorry
 
-/-- The same with further entries on the left: `{c_1, …, c_r, a, N(b)}` is divisible by `ℓ`. -/
-theorem symbol_append_norm_adjoinRoot {ℓ : ℕ} (hℓ : ℓ.Prime) {k : Type u} [Field k]
-    (l : List kˣ) (a : kˣ) (b : AdjoinRoot (X ^ ℓ - C (a : k))) (c : kˣ)
-    (hc : (c : k) = Algebra.norm k b) :
-    ∃ y : MilnorK k, MilnorK.symbol (l ++ [a, c]) = ℓ • y := by
-  sorry
-
 /-! ## The symbol chain (README §3.3; HW, (9.20), (9.21) and Lemma 9.23) -/
 
 section SymbolChain
@@ -139,10 +139,6 @@ noncomputable def Psi (a : ℕ → k) (r : ℕ) : MvPolynomial (Fin (r + 1) → 
   ∏ i ∈ Finset.univ.erase (0 : Fin ℓ),
     (1 - MvPolynomial.C (a r) * MvPolynomial.rename (Fin.cons i) (Phi ℓ a r))
 
-theorem Phi_succ (a : ℕ → k) (r : ℕ) :
-    Phi ℓ a (r + 1) = MvPolynomial.rename (Fin.cons 0) (Phi ℓ a r) * Psi ℓ a r :=
-  rfl
-
 end SymbolChain
 
 /-- A nonzero value `b` of `Φ_r` formed from units `a_1, …, a_r` of a field satisfies
@@ -154,7 +150,8 @@ theorem symbol_append_Phi_value {ℓ : ℕ} [NeZero ℓ] (hℓ : ℓ.Prime) {k :
     ∃ y : MilnorK k, MilnorK.symbol (l ++ [b]) = ℓ • y := by
   sorry
 
-/-- The same for a nonzero value of `Ψ_r`, `r = l.length ≥ 1`. -/
+/-- The same for a nonzero value `b` of `Ψ_{r+1}`, `r = l.length`, formed from the entries of
+`l ++ [a]`: `{a_1, …, a_r, a, b}` is divisible by `ℓ`. -/
 theorem symbol_append_Psi_value {ℓ : ℕ} [NeZero ℓ] (hℓ : ℓ.Prime) {k : Type u} [Field k]
     (l : List kˣ) (a : kˣ) (x : (Fin (l.length + 1) → Fin ℓ) → k) (b : kˣ)
     (hb : (b : k) =
