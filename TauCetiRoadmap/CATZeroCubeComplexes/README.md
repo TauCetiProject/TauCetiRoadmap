@@ -815,66 +815,108 @@ is at distance 1 from its complement. Prove:
 
 ### 7.5 Combinatorial semisimplicity
 
-An automorphism g of a CAT(0) cube complex X *inverts* a hyperplane H if `g H = H` and g exchanges
-the two halfspaces of H. Its *combinatorial translation length* is `ℓ(g) = min d(x, g x)` over the
-vertices x, and a *combinatorial axis* of g is a bi-infinite combinatorial geodesic preserved by g,
-on which g acts as a translation by `ℓ(g)`. Prove (Haglund, *Isometries of CAT(0) cube complexes are
-semi-simple*):
+An automorphism g of a CAT(0) cube complex X has an *inversion* along a hyperplane H if g exchanges
+the two halfspaces of H; it acts *without inversion* if it has no inversion, and *stably without
+inversion* if every power `gⁿ`, `n ≥ 1`, acts without inversion. Its *combinatorial translation
+length* is `δ(g) = min d(x, g x)` over the vertices x. It is *combinatorially elliptic* if it fixes
+a vertex, and *combinatorially hyperbolic* if it is not elliptic and preserves a bi-infinite
+combinatorial geodesic, an *axis*, on which it acts as a nontrivial translation (Haglund,
+*Isometries of CAT(0) cube complexes are semi-simple*, Definitions 3.1, 3.3 and 4.1). No dimension
+or finiteness hypothesis is made. Prove:
 
-- the automorphism of the cubical subdivision `Ẋ` (§5.5) induced by any automorphism of X inverts no
-  hyperplane of `Ẋ`;
-- an automorphism g of X inverting no hyperplane either fixes a vertex or has a combinatorial axis
-  through every vertex x with `d(x, g x) = ℓ(g)`; then `d(x, gⁿ x) = n ℓ(g)` for such x and `n ≥ 0`,
-  and the hyperplanes crossed by the axis are those separating x from `gⁿ x` for some n;
-- consequently every automorphism of X fixes a vertex of `Ẋ` or has a combinatorial axis in `Ẋ`, and
-  an automorphism with an unbounded orbit has infinite order.
+- (Haglund, Lemma 4.2) every automorphism of X acts without inversion on the cubical subdivision `Ẋ`
+  (§5.5), so every automorphism of X acts stably without inversion on `Ẋ`;
+- (Haglund, Lemma 6.1) if g acts stably without inversion and `d(p, g p) = δ(g)`, then `d(p, gⁿ p) =
+  n δ(g)` for every `n ≥ 0`;
+- (Haglund, Theorem 1.4) an automorphism acting stably without inversion is combinatorially elliptic
+  or combinatorially hyperbolic; in the hyperbolic case there is an axis through every vertex of
+  minimal displacement, g translates every axis by `δ(g)`, and `δ(gⁿ) = n δ(g)` (Haglund,
+  Proposition 5.1 and Corollary 5.2);
+- consequently every automorphism of X fixes a vertex of `Ẋ` or has an axis in `Ẋ`;
+- (Haglund, Theorem 1.5) if a finitely generated group Γ contains an element a such that `⟨a⟩` is
+  distorted in Γ, then `⟨a⟩` fixes a point in every cubical action of Γ on a CAT(0) cube complex; so
+  Γ has no proper cubical action on a CAT(0) cube complex, for instance `BS(m, n) = ⟨a, b | b aᵐ b⁻¹
+  = aⁿ⟩` with positive `m ≠ n` (Haglund, Theorem 1.3).
 
-Route: for a vertex x of minimal displacement with `ℓ(g) > 0`, the median `m = m(g⁻¹ x, x, g x)`
-satisfies `d(m, g m) ≤ d(x, g x)`, with equality only when `m = x` because no hyperplane is
-inverted; so `x ∈ I(g⁻¹ x, g x)`, and the union of the translates `gⁿ γ` of a combinatorial geodesic
-γ from x to `g x` is a combinatorial geodesic (§3.2). Bounded orbits give a fixed vertex by §7.2, a
-fixed cube whose hyperplanes are not inverted being fixed pointwise.
+Route, following Haglund. For Lemma 6.1, take a counterexample with n minimal and let `γ = γ₀ γ₁ ⋯
+γ_{n−1}` be the concatenation of the translates `γᵢ = gⁱ γ₀` of a combinatorial geodesic `γ₀` from p
+to `g p`. By minimality of n, a hyperplane H crossing γ twice crosses `γ₀` and `γ_{n−1}` once each
+and nothing in between (§3.2). Choosing H with the shortest middle subpath, that subpath lies in the
+carrier of H, which is convex with a reflection exchanging its two sides (§§3.1, 5.1). Reflecting it
+produces a vertex q adjacent to p, across a hyperplane K, with `d(q, g q) = δ(g)` and `d(q, g^{n−1}
+q) = (n − 1) δ(g)`. Following K through these geodesics shows that `g^{n−1}` has an inversion along
+K, which is excluded. Theorem 1.4 follows: the translates of `γ₀` form an axis. For Theorem 1.5,
+pass to `Ẋ`. If a fixes no vertex there, then `δ(aⁿ) = n δ(a)` with `δ(a) ≥ 1`, so `d(x, aⁿ x)`
+grows linearly in n, while distortion of `⟨a⟩` gives elements `aⁿ` of word length `o(n)`, whose
+displacement of x is `o(n)` because orbit maps are Lipschitz.
 
-*Needs:* §§1.1, 3.2, 5.5, 7.2.
+*Needs:* §§3.1, 3.2, 5.1, 5.5, 7.1.
 
 **Checks.**
 
-- The flip of an edge inverts its hyperplane and fixes no vertex; in the subdivision it fixes the
-  midpoint.
-- The glide reflection `(x, y) ↦ (x + 1, 1 − y)` of the square tiling inverts the hyperplane `y =
-  1/2` and has no combinatorial axis in the square tiling; in `Ẋ` the line `y = 1/2` is an axis,
-  with translation length 2.
+- The flip of an edge has an inversion and fixes no vertex: it is neither elliptic nor hyperbolic
+  (Haglund, Example 3.4). In the subdivision it fixes the midpoint.
+- The rotation of order 4 of a square acts without inversion, its square has an inversion along both
+  midlines, and it fixes no vertex: "stably" cannot be dropped (Haglund, after Lemma 6.1).
+- The glide reflection `(x, y) ↦ (x + 1, 1 − y)` of the square tiling has an inversion along `y =
+  1/2` and has no axis in the square tiling. In `Ẋ` the line `y = 1/2` is an axis, with translation
+  length 2.
+- Finite dimension is not needed: in Haglund's Example 3.2 (after Souche), an automorphism of an
+  infinite-dimensional CAT(0) cube complex has CAT(0) translation length 0 and no fixed point, yet
+  it is combinatorially hyperbolic with `δ = 1`.
 
 ### 7.6 Essential cores, flipping and rank rigidity
 
-Let X be a finite-dimensional CAT(0) cube complex and G a group acting on it cubically. A halfspace
-h is *deep* if some (equivalently every) vertex orbit has points in h arbitrarily far from its
-complement, and the action is *deeply essential* if every halfspace is deep (the essential actions
-of Caprace–Sageev, *Rank rigidity for CAT(0) cube complexes*, to be compared with the essential
-actions of §7.4). Fixed points at infinity are taken in the visual boundary `∂X` of the CAT(0) space
-`(X, d₂)` (CATZeroSpacesPartII §§9.4 and 12.1), and a *rank-one* isometry is a hyperbolic isometry
-of `(X, d₂)` (CATZeroSpacesPartII §10.1) having an axis that bounds no isometrically embedded flat
-half-plane. Prove (Caprace–Sageev, the essential core, the flipping and double skewering lemmas, and
-the rank rigidity theorem):
+Let X be a finite-dimensional CAT(0) cube complex and Γ a group acting on it cubically. A halfspace
+h is *Γ-deep* if it contains points of a vertex orbit arbitrarily far from its hyperplane, and
+*Γ-shallow* otherwise. A hyperplane is *Γ-essential* if both its halfspaces are Γ-deep, and the
+action is *essential in the sense of Caprace–Sageev* if every hyperplane is Γ-essential
+(Caprace–Sageev, *Rank rigidity for CAT(0) cube complexes*, §§3.3–3.4). This differs from the
+essential actions of §7.4. A *Γ-flip* of a halfspace h is an element γ with `h* ⊊ γ h`, where `h*`
+is the complementary halfspace.
 
-- *essential core*: if G fixes no point of `∂X`, there is a nonempty G-invariant convex subcomplex
-  `Y ⊆ X` on which the action is deeply essential;
-- *flipping*: if the action is deeply essential and G fixes no point of `∂X`, then for every
-  halfspace h there is `g ∈ G` with `g h*` properly contained in h, where `h*` is the complementary
-  halfspace; and for halfspaces `k ⊊ h` there is g with `g h ⊊ k` (*double skewering*);
-- *rank rigidity*: under the same hypotheses, either X is the product of two unbounded CAT(0) cube
-  complexes or G contains an element acting on `(X, d₂)` as a rank-one isometry.
+Fixed points at infinity are taken in the visual boundary `∂X` of the CAT(0) space `(X, d₂)`
+(CATZeroSpacesPartII §§9.4 and 12.1). A *contracting isometry* is a hyperbolic isometry of `(X, d₂)`
+(CATZeroSpacesPartII §10.1) with an axis λ such that the nearest-point projections to λ
+(CATZeroSpaces §3.3) of the balls disjoint from λ have bounded diameter. A contracting isometry is
+*rank one*: none of its axes bounds a flat half-plane (Caprace–Sageev, §1.1).
 
-*Needs:* §§3.2, 5.1, 5.2, 7.4, 7.5; CATZeroSpacesPartII §§9.4, 10.1, 10.2, 12.1.
+Prove (Caprace–Sageev):
+
+- (Proposition 3.2) a hyperplane is Γ-essential iff some element of Γ *skewers* it, mapping one of
+  its halfspaces properly into itself;
+- (*essential core*, Proposition 3.5) suppose that Γ has finitely many orbits of hyperplanes or
+  fixes no point of `∂X`. Then the Γ-essential core of X, the cube complex dual to its Γ-essential
+  hyperplanes (§6.2), is unbounded iff Γ fixes no point of X, and in that case it embeds as a
+  Γ-invariant convex subcomplex Y of X, on which the action of Γ is essential;
+- (*flipping lemma*, Theorem 4.1) if a halfspace h has no Γ-flip, then Γ fixes a point of the visual
+  boundary of h* or h is Γ-shallow; so if the action is essential and Γ fixes no point of `∂X`,
+  every halfspace has a Γ-flip;
+- (*double skewering lemma*, introduction) if the action is essential and Γ fixes no point of `∂X`,
+  then for halfspaces `d ⊆ h` there is `γ ∈ Γ` with `γ h ⊊ d`;
+- (*rank rigidity*, Theorem A and Theorem 6.3) if Γ fixes no point of `X ∪ ∂X`, there is a
+  Γ-invariant convex subcomplex Y of X that is either a product of two unbounded cube subcomplexes
+  or on which some element of Γ acts as a contracting isometry. If the action is essential and Γ
+  fixes no point of `∂X`, then either X is a product of two cube subcomplexes or every hyperplane of
+  X is skewered by a contracting isometry in Γ. When X is locally finite and Γ acts cocompactly, the
+  same conclusion holds even if Γ fixes a point of `∂X`.
+
+The double skewering lemma follows from two flips: flip d to get g with `g h* ⊆ g d* ⊆ d`, then flip
+`g h*`.
+
+*Needs:* §§3.2, 5.1, 5.2, 6.2, 7.4, 7.5; CATZeroSpacesPartII §§9.4, 10.1, 10.2, 12.1;
+and CATZeroSpaces §3.3.
 
 **Checks.**
 
-- `FreeGroup (Fin 2)` acting on its Cayley tree: every halfspace is deep, no boundary point is
-  fixed, and every element of infinite order is rank one.
+- `FreeGroup (Fin 2)` acting on its Cayley tree: every hyperplane is essential, no boundary point is
+  fixed, and every element of infinite order is a contracting isometry.
 - The right-angled Coxeter group of the 4-cycle, `D∞ × D∞`, acting on the square tiling (§10.5):
-  deeply essential without fixed point at infinity, and the tiling is the product of two lines.
-- Fixed points at infinity must be excluded: `ℤ` acting on the line by translations is deeply
-  essential, fixes both ends, and has no flip of the halfspace `[0, ∞)`.
+  essential without fixed point at infinity, and the tiling is the product of two lines.
+- Fixed points at infinity matter: `ℤ` acting on the line by translations is essential, fixes both
+  ends, and has no flip of the halfspace `[0, ∞)`. In the fixator of an end ξ of a regular tree,
+  which is essential, two nested halfspaces, the larger one containing ξ and the smaller not, are
+  not skewered by a common element (Caprace–Sageev, after the double skewering lemma).
 
 ### Dependencies
 
@@ -1427,10 +1469,9 @@ those owned by CoarseGeometryOfGroupsDictionary from it.
   consulted).
 - G. C. Hruska and D. T. Wise, *Packing subgroups in relatively hyperbolic groups*, Geom. Topol. 13
   (2009), 1945–1988; arXiv:math/0609369 (HW09).
-- F. Haglund, *Isometries of CAT(0) cube complexes are semi-simple*, Ann. Math. Qué. 47 (2023),
-  249–261; arXiv:0705.3386 (not consulted).
+- F. Haglund, *Isometries of CAT(0) cube complexes are semi-simple*, arXiv:0705.3386.
 - P.-E. Caprace and M. Sageev, *Rank rigidity for CAT(0) cube complexes*, Geom. Funct. Anal. 21
-  (2011), 851–891 (not consulted).
+  (2011), 851–891; arXiv:1005.5687v3.
 - M. W. Davis, *The Geometry and Topology of Coxeter Groups*, LMS Monographs 32, Princeton (2008)
   (not consulted).
 - M. Sageev and D. T. Wise, *Cores for quasiconvex actions*, Proc. Amer. Math. Soc. 143 (2015),
