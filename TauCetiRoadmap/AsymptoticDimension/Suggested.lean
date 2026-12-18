@@ -9,14 +9,23 @@ import Mathlib
 It states the roadmap's main definitions and headline theorems against the pinned Mathlib, each
 theorem with `sorry`; the forms are suggestions.
 
-The statements about groups are written with word lengths: `WordAsdimLE P n` unfolds
-`Metric.AsdimLE P.WithWordMetric n` of §4.1 into a colouring `c` and a choice `p` of patch, so
-that the type synonym of QuasiIsometries §3.1 is not needed here. The hypothesis of the last
-theorem is the four-point condition for the word metric, written out.
+The statements about groups are written with word lengths: `WordAsdimLE P n` unfolds `AsdimLE`
+for the word metric of `P` into a colouring `c` and a choice `p` of patch, and `wordAsdimLE_iff`
+compares the two for the metric of Mathlib's `Group.Generators.normedGroup`. The hypothesis of
+the last theorem is the four-point condition for the word metric, written out.
 
 Stated here: dimension zero at a scale, `AsdimLE` and `asdim` (§1.1); the equivalent forms
-(§1.2); coarse embeddings (§2.1); unions (§2.2); products (§2.3); the line (§3.1); trees (§3.2);
-the covering theorem and normed spaces (§3.3); groups (§§4.1–4.3).
+(§1.2); coarse embeddings (§2.1); unions (§2.2); products (§2.3); bounded spaces and the line
+(§3.1); trees (§3.2); the covering theorem and normed spaces (§3.3); groups (§§4.1–4.3).
+
+Not stated here, with what each lacks:
+* quasi-isometry invariance (§2.1): `Metric.QuasiIsometric` is QuasiIsometries §1.5 and is not at
+  the pins; the theorem for coarse embeddings, which gives it, is stated;
+* `1 ≤ asdim X` for an unbounded coarsely connected space (§3.1): `Metric.ripsGraph` is
+  QuasiIsometries §2.1;
+* `Group.asdim` as a value (§4.1): it is the common value over the finite generating families,
+  by QuasiIsometries §3.3, so the group statements are about `WordAsdimLE P n` for one family;
+* `Group.IsHyperbolic` (§4.3): it is HyperbolicGroups §4.1.
 -/
 
 namespace TauCetiRoadmap.AsymptoticDimension
@@ -81,6 +90,10 @@ theorem asdim_prod_le : asdim (X × Y) ≤ asdim X + asdim Y := by
 
 /-! ## Layer 3: computations -/
 
+/-- A bounded space has asymptotic dimension `0` (§3.1). -/
+theorem asdim_eq_zero_of_boundedSpace [BoundedSpace X] : asdim X = 0 := by
+  sorry
+
 /-- The integers have asymptotic dimension `1` (§3.1). -/
 theorem asdim_int : asdim ℤ = 1 := by
   sorry
@@ -121,6 +134,11 @@ def WordAsdimLE (P : Group.Generators G ι) (n : ℕ) : Prop :=
   ∀ r : ℕ, ∃ (D : ℕ) (c : G → Fin (n + 1)) (p : G → G), ∀ g h, c g = c h →
     (p g = p h → P.wordLength (g⁻¹ * h) ≤ D) ∧ (p g ≠ p h → r < P.wordLength (g⁻¹ * h))
 
+/-- `WordAsdimLE P n` is `AsdimLE` for the word metric of `P` (§4.1). -/
+theorem wordAsdimLE_iff (P : Group.Generators G ι) (n : ℕ) :
+    WordAsdimLE P n ↔ @AsdimLE G P.normedGroup.toPseudoMetricSpace n := by
+  sorry
+
 /-- The asymptotic dimension is monotone under injective homomorphisms (§4.1). -/
 theorem WordAsdimLE.of_injective [Finite ι] [Finite κ] {P : Group.Generators G ι} {n : ℕ}
     (h : WordAsdimLE P n) (Q : Group.Generators H κ) (u : H →* G)
@@ -143,6 +161,12 @@ theorem wordAsdimLE_freeAbelian_iff {d : ℕ}
 theorem wordAsdimLE_freeGroup_iff {k : ℕ} (hk : k ≠ 0)
     (P : Group.Generators (FreeGroup (Fin k)) (Fin k)) (hP : P.val = FreeGroup.of) (n : ℕ) :
     WordAsdimLE P n ↔ 1 ≤ n := by
+  sorry
+
+/-- A group containing `ℤ^d` for every `d` has infinite asymptotic dimension (§4.2). -/
+theorem not_wordAsdimLE_of_forall_injective [Finite ι] (P : Group.Generators G ι)
+    (h : ∀ d : ℕ, ∃ u : Multiplicative (Fin d → ℤ) →* G, Function.Injective u) (n : ℕ) :
+    ¬WordAsdimLE P n := by
   sorry
 
 /-- A group whose word metric satisfies the four-point condition has finite asymptotic
