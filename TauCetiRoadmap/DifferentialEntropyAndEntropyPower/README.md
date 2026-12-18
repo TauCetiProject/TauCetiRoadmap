@@ -220,7 +220,8 @@ by the second moments. The bound by `h(ν)` is the same with `μ` and `ν` excha
 
 **Checks.**
 - Uniform laws on `[0, 1]`: the sum has the triangular law on `[0, 2]`, with `h = 1/2 > 0`.
-- `μ = δ_a`: `μ ∗ ν` is the translate of `ν`, and `h(μ ∗ ν) = h(ν) ≥ −∞ = h(μ)`.
+- `μ = δ_a`: `μ ∗ ν` is the translate of `ν`, and `h(μ ∗ ν) = h(ν)`. For `d ≥ 1`,
+  `h(δ_a) = −∞`. For `d = 0`, all three entropies are zero.
 
 *Needs:* 1.1, 1.2; Mathlib `ProbabilityTheory.IndepFun.map_add_eq_map_conv_map`,
 `InformationTheory.klDiv_compProd_eq_add`.
@@ -228,7 +229,7 @@ by the second moments. The bound by `h(ν)` is the same with `μ` and `ν` excha
 ### Examples
 
 Gaussian laws, for which every quantity is explicit; the uniform and Laplace laws on the line;
-point masses and finite mixtures of them, the basic laws with entropy `−∞`.
+point masses and their finite mixtures, which in positive dimension have entropy `−∞`.
 
 ### Dependencies
 
@@ -507,15 +508,15 @@ the cited proofs.)
   equal, `√18 = 4.2426`.
 - `0 < d` is needed: for `d = 0` every law is the point mass, `h = 0`, and the inequality would
   read `2/(2πe) ≤ 1/(2πe)`.
-- `δ₀` and any `ν`: `0 + N(ν) ≤ N(ν)`, with equality.
+- For `d ≥ 1`, `δ₀` and any `ν`: `0 + N(ν) ≤ N(ν)`, with equality.
 
 *Needs:* 1.2, 1.4, 4.1.
 
 ### Examples
 
-Gaussian laws with proportional covariance matrices, for which `N` is additive; the uniform law on
-the cube `[0, 1]^d`, with `h = 0` and `N = 1/(2πe)`, against which the inequality bounds the entropy
-of sums of independent uniform vectors.
+Gaussian laws with proportional covariance matrices, for which `N` is additive when `d ≥ 1`; the
+uniform law on the cube `[0, 1]^d`, with `h = 0` and `N = 1/(2πe)`, against which the inequality
+bounds the entropy of sums of independent uniform vectors.
 
 ### Dependencies
 
