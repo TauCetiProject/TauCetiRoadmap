@@ -39,9 +39,10 @@ The headline theorems are these.
   uniformly hyperbolic quotient cusped spaces.
 - *Quasiconvex Dehn filling and height reduction.* For a fully relatively quasiconvex `H`, long
   `H`-fillings keep the image of `H` fully relatively quasiconvex, equal to the induced filling of
-  `H`, and separated from any given `g ∉ H`; they do not raise height, and in the hyperbolic case
-  with finite-index kernels they lower it (AGM09, Propositions 4.3–4.5; AGM16, Theorems 7.11 and
-  7.12; Agol, Theorems A.36 and A.40).
+  `H`, and separated from any given `g ∉ H`; they do not raise height; and for an infinite
+  quasiconvex subgroup `H` of a hyperbolic group, with the peripheral structure it induces, those
+  with finite-index kernels lower it (AGM09, Propositions 4.3–4.5; AGM16, Theorems 7.11 and 7.12;
+  Agol, Theorems A.36 and A.40).
 - *Separability.* If every hyperbolic group is residually finite, every quasiconvex subgroup of
   every hyperbolic group is separable (AGM09, Theorem 0.1), and every relatively quasiconvex
   subgroup of a relatively hyperbolic group with slender LERF peripheral subgroups is separable
@@ -56,8 +57,8 @@ The roadmap consumes the Dictionary's definitions of hyperbolicity, convergence 
 geometrically finite actions, fine graphs and relative hyperbolicity; Tau Ceti's coned-off Cayley
 graphs and relative presentations; and GromovHyperbolicGroups for the absolute theory: the Cayley
 graph as a geodesic space, quasiconvex subgroups, height and malnormal cores. It supplies
-MalnormalSpecialQuotientTheorem, CubulatedHyperbolicGroupsAreVirtuallySpecial,
-VirtualHakenTheorem, GeometricallyFiniteKleinianGroups and VirtualPropertiesOfThreeManifoldGroups.
+CubulatedHyperbolicGroupsAreVirtuallySpecial, GeometricallyFiniteKleinianGroups and
+VirtualPropertiesOfThreeManifoldGroups.
 
 Layer 1 fixes peripheral structures, relative presentations and fillings. Layer 2 states the
 definitions of relative hyperbolicity, Layer 3 builds the cusped space and proves that the
@@ -76,9 +77,9 @@ refinement and height reduction. Layer 11 proves the separation theorems and Lay
   generated and `G` is hyperbolic relative to the family `P∞` in the family form of
   CoarseGeometryOfGroupsDictionary §6.2 (graph form, pairwise non-conjugate members). Finite
   members are unconstrained: Agol's proof of Proposition A.22 shows that `(G, P)` and `(G, P∞)`
-  have quasi-isometric cusped spaces up to finitely many rays, and he keeps finite members because
-  Dehn filling produces them (Agol, Remark A.23). A finite group is hyperbolic relative to every
-  family of its subgroups; an infinite `G` is hyperbolic relative to `(G)`.
+  have quasi-isometric cusped spaces up to finitely many orbits of rays, and he keeps finite
+  members because Dehn filling produces them (Agol, Remark A.23). A finite group is hyperbolic
+  relative to every family of its subgroups; an infinite `G` is hyperbolic relative to `(G)`.
 - **Elementary pairs.** `(G, P)` is *elementary* if its Bowditch boundary has at most two
   points. The Dictionary's dynamical form needs at least three points and excludes elementary
   pairs; statements in this roadmap say which they cover.
@@ -451,8 +452,9 @@ Prove, for a relatively hyperbolic `(G, P)`:
 **Checks.**
 
 - `ℤ` relative to `∅` has two boundary points; relative to `(ℤ)` it has one.
-- `ℤ² ∗ ℤ` relative to `(ℤ², ℤ)` is not elementary; the point of the coset `ℤ²` is bounded
-  parabolic and the end of the ray `tⁿ` is conical.
+- `ℤ² ∗ ℤ` relative to `(ℤ²)` is not elementary; the point of the coset `ℤ²` is bounded
+  parabolic, and the limit of `tⁿ`, the attracting fixed point of the loxodromic `t` (5.1 Check),
+  is conical.
 
 *Needs:* 3.4, 4.1; CoarseGeometryOfGroupsDictionary §§5.2, 5.3, 5.4.
 
@@ -590,8 +592,9 @@ A.26): `H` is relatively quasiconvex and each `H ∩ gP_ig⁻¹` is finite or of
   hyperbolic structure (AGM16, Proposition 7.5, from Hruska, Theorem 1.5);
 - for `H` quasiconvex in hyperbolic `G`, with malnormal core `D` and induced peripheral structure
   `P` (GromovHyperbolicGroups §9.4), `(H, D)` and `(G, P)` are relatively
-  hyperbolic and `H` is fully relatively quasiconvex in `(G, P)` (Agol, Proposition A.10, citing
-  AGM09, Proposition 3.12 for torsion-free `G` and MP12, Corollary 1.9 for the general case). Route
+  hyperbolic and `H` is relatively quasiconvex in `(G, P)` (Agol, Proposition A.10, citing
+  AGM09, Proposition 3.12 for torsion-free `G` and MP12, Corollary 1.9 for the general case), and
+  `H` is fully relatively quasiconvex (AGM16, §10.1, item (2); GM18, Lemma 6.4(3)). Route
   for the general case: prove MP12, Theorem 1.1 (for relatively hyperbolic structures `(G, H_1)` and
   `(G, H_2)` with `H_1 ⊆ H_2` finite, a subgroup relatively quasiconvex for `H_1` is so for `H_2`,
   and conversely when its intersections with conjugates of members of `H_2 ∖ H_1` are relatively
@@ -625,9 +628,11 @@ Subgroups of free products; malnormal cores in free groups.
 
 ### 7.1 Relative height and width
 
-Define (HW09, §1.3): the *relative height* of `H` is `n − 1` for the least `n` such that for any `n`
-distinct cosets `g_1H, …, g_nH`, `⋂ g_iHg_i⁻¹` is elliptic or parabolic (1.1); the *relative width*
-likewise with pairwise intersections; `H` is *relatively malnormal* if `H ∩ gHg⁻¹` is elliptic or
+Define (HW09, §1.3 and Definition 8.1): the *relative height* `relHeight P H` of `H` is `n − 1` for
+the least `n` such that for any `n` distinct cosets `g_1H, …, g_nH`, `⋂ g_iHg_i⁻¹` is elliptic or
+parabolic (1.1), that is, the largest number of distinct cosets whose conjugates meet in a subgroup
+that is neither, and `0` if there is none; the *relative width* likewise with pairwise
+intersections; `H` is *relatively malnormal* if `H ∩ gHg⁻¹` is elliptic or
 parabolic for `g ∉ H` (HW09, Definition 9.1). Prove: relatively quasiconvex subgroups have finite
 relative height (HW09, Theorem 1.4); an infinite relatively quasiconvex subgroup that is not
 parabolic has finite index in its commensurator (HW09, Theorem 1.6); for `P = ∅` the relative height
@@ -706,12 +711,13 @@ long fillings `φ : G → G(N)` satisfy
 2. `(G(N), (φ(P_i))_i)` is relatively hyperbolic;
 3. `φ` is injective on `F`.
 
-Osin07 and the equivalences of 3.3 concern `P∞`. Reduction for finite members: take `B` to
-contain every nontrivial element of every finite member, so that long fillings have `N_i = 1` for
-finite `P_i`; then `K(N)` is the filling kernel of `(G, P∞)`, (1) holds trivially for finite
-members, and their images are finite, which 2.1 allows. Prove Osin07, Corollary 1.2: if moreover
-every `P_i/N_i` is hyperbolic, `G(N)` is hyperbolic; in particular when every `N_i` has finite
-index in `P_i`.
+Osin07 and the equivalences of 3.3 concern `P∞`. Reduction for finite members: apply Osin07 to
+`(G, P∞)` with `F` enlarged by the elements of the finite members, and take `B` to contain also
+every nontrivial element of every finite member, so that long fillings have `N_i = 1` for finite
+`P_i`; then `K(N)` is the filling kernel of `(G, P∞)`, (3) makes `φ` injective on each finite `P_i`,
+which is (1) for it, and the images of the finite members are finite, which 2.1 allows. Prove
+Osin07, Corollary 1.2: if moreover every `P_i/N_i` is hyperbolic, `G(N)` is hyperbolic; in
+particular when every `N_i` has finite index in `P_i`.
 
 **Checks.**
 
@@ -762,7 +768,8 @@ depend on the conjugating elements (by 5.1).
 
 **Checks.**
 
-- For `H = G`, `ι̌` is the identity and the induced filling is the filling.
+- For `H = G` and `P` without finite members, with `D = P`, `ι̌` is the identity and the induced
+  filling is the filling.
 
 *Needs:* 1.3, 3.2, 5.1, 6.1, 6.2.
 
@@ -782,7 +789,7 @@ infinite. For hyperbolic `G` with the induced structures of 6.3 this is Agol, Th
 - For `H` finite, every filling is an `H`-filling, and the statement says `φ` is injective on `H`,
   which is 8.1(3).
 
-*Needs:* 8.2, 9.1; GromovHyperbolicGroups §2.3.
+*Needs:* 6.3, 8.2, 9.1; GromovHyperbolicGroups §2.3.
 
 ### 9.3 Separation after filling
 
@@ -808,7 +815,7 @@ Fillings of free groups relative to the induced structure of a quasiconvex subgr
 
 ### Dependencies
 
-9.1 uses Layer 6; 9.2 uses 8.2 and 9.1; 9.3 uses 7.4 and 9.2.
+9.1 uses Layer 6; 9.2 uses 6.3, 8.2 and 9.1; 9.3 uses 7.4 and 9.2.
 
 ## Layer 10: Height reduction and separability
 
@@ -827,15 +834,18 @@ most that of `H` in `G`.
 
 ### 10.2 Height decreases
 
-Prove Agol, Theorem A.40: for `G` hyperbolic, `H` quasiconvex and `P` the induced peripheral
-structure (6.3), sufficiently long `H`-fillings with every `N_i` of finite index in `P_i` lower the
-height of `H` strictly; and Agol, Theorem A.16: for such fillings and `H` of height `k ≥ 1`, `φ(H)`
-is quasiconvex of height less than `k` in the hyperbolic group `G(N)` (8.1 for hyperbolicity, 9.2
-for quasiconvexity). AGM16, Theorem 10.3, which cites this as Agol's Theorem A.47, is the form
-MalnormalSpecialQuotientTheorem uses.
+Prove Agol, Theorem A.40: for `G` hyperbolic, `H` infinite and quasiconvex (so of height at least
+`1`) and `P` the induced peripheral structure (6.3), sufficiently long `H`-fillings with every `N_i`
+of finite index in `P_i` lower the height of `H` strictly; and Agol, Theorem A.16: for such
+fillings and `H` of height `k ≥ 1`, `φ(H)` is quasiconvex of height less than `k` in the hyperbolic
+group `G(N)` (8.1 for hyperbolicity, 9.2 for quasiconvexity). Agol states Theorem A.40, and AGM16
+its Theorem 10.3, which cites it as Agol's Theorem A.47, without the hypothesis that `H` is
+infinite, which Theorem A.16 has as `k ≥ 1`.
 
 **Checks.**
 
+- `H` infinite is needed: for finite `H` the malnormal core and the induced structure are empty,
+  the only filling is the identity, and the height stays `0`.
 - The finite-index hypothesis matters: the identity filling preserves height.
 - For `H` almost malnormal and infinite, height `1` drops to `0`: `φ(H)` is finite.
 
@@ -869,8 +879,8 @@ Quasiconvex subgroups of free groups and their height.
 
 ### 11.1 Combination of relatively quasiconvex subgroups
 
-Prove the combination theorem of Martínez-Pedroza (MMP10, Theorem 3.9, citing its Theorem 1.1,
-and Corollary 3.10): for `Q` relatively quasiconvex and `P` a maximal parabolic subgroup (a
+Prove the combination theorem of Martínez-Pedroza (MP09, Theorem 1.1, restated as MMP10, Theorem
+3.9; MMP10, Corollary 3.10): for `Q` relatively quasiconvex and `P` a maximal parabolic subgroup (a
 conjugate of an infinite member), there is `C` such that every `R ≤ P` with `P ∩ Q ≤ R` and
 `|g|_S > C` for all `g ∈ R ∖ Q` gives a relatively quasiconvex `H = ⟨Q ∪ R⟩`, the natural map
 `Q ∗_{Q ∩ R} R → H` is an isomorphism, and every parabolic subgroup of `H` is conjugate in `H`
@@ -983,8 +993,8 @@ cusped space (3.4), `U` sitting at depth `0`. Prove:
   `∂(G, P)` have `w` with `(u, v, w)` in the thick part;
 - Bowditch's relative accessibility (Bow12, cited by BW as Bow99b, Propositions 10.1 and 10.2):
   `G` splits as a finite graph of groups with finite edge groups whose vertex groups do not split
-  over finite subgroups relative to the peripheral subgroups, and the limit sets of the vertex
-  groups are the components of `∂(G, P)`;
+  over finite subgroups relative to the peripheral subgroups, and the limit set of each infinite
+  vertex group is a component of `∂(G, P)` (Bow12, §10, after Proposition 10.3; BW, §6.2);
 - *the criterion*, in the wall form of CATZeroCubeComplexes' Bergeron–Wise theorem: suppose that
   for every pair of distinct points `u, v ∈ ∂(G, P)` there are a quasi-isometrically embedded `H`
   and an `H`-wall `{U, V}` with `u ∈ ΛU ∖ ΛV` and `v ∈ ΛV ∖ ΛU`, and that each maximal parabolic
@@ -1075,20 +1085,19 @@ Layers 3–6 and 12.1; 12.4 uses 3.3, 5.1, 6.3 and 12.1; 12.5 uses Layers 8–9 
 
 ## Downstream consumers
 
-- **MalnormalSpecialQuotientTheorem** uses Layers 1 and 8–10: fillings and `H`-fillings, the Dehn
-  filling theorem, AGM16, Theorem 7.11 (9.2, 9.3), height reduction (10.1, 10.2) and the form of
-  AGM16, Theorem 10.3.
 - **CubulatedHyperbolicGroupsAreVirtuallySpecial** uses the inputs of Agol's Theorem A.1: Agol,
   Proposition A.10 (6.3), Theorem A.15 (8.1), Theorems A.31, A.36 and A.40 (7.4, 8.2, 9.2–9.3,
-  10.2).
-- **VirtualHakenTheorem** uses MMP10, Theorem 1.7 (11.2) for its Corollary 9.4, and states MMP10,
-  Proposition 5.3 itself.
+  10.2); and, for the malnormal special quotient theorem and the quasiconvex hierarchy theorem,
+  fillings and `H`-fillings (1.3), the Dehn filling theorem (8.1), AGM16, Theorem 7.11 (9.2, 9.3)
+  and height reduction (10.1, 10.2).
 - **GeometricallyFiniteKleinianGroups** uses the definitions of Layer 2, the boundary of 3.4, the
   geometrically finite actions of 4.2 and relative quasiconvexity (6.1).
 - **VirtualPropertiesOfThreeManifoldGroups** uses relative cubulation (12.1–12.3) and the
   relatively geometric actions of 12.4 for its finite-volume virtually special headline, with
   Groves–Manning's theorem on relatively hyperbolic groups with relatively geometric cubulations
-  (GM20, Theorem A), which uses Agol's theorem and is stated there.
+  (GM20, Theorem A), which uses Agol's theorem and is stated there; and it uses MMP10, Theorem 1.7
+  (11.2) with Dehn filling (8.1, 9.2, 9.3) to prove that lattices in `PSL(2, ℂ)` are LERF (MMP10,
+  Proposition 5.3, with its hypothesis discharged).
 
 ## Scope and ownership
 
@@ -1124,13 +1133,15 @@ Layers 3–6 and 12.1; 12.4 uses 3.3, 5.1, 6.3 and 12.1; 12.5 uses Layers 8–9 
 - **GeometricallyFiniteKleinianGroups** owns the relative hyperbolicity of fundamental groups of
   finite-volume hyperbolic 3-manifolds relative to their cusp groups; the identification of
   geometrically finite Kleinian subgroups with relatively quasiconvex ones is stated in
-  VirtualHakenTheorem.
-- **MalnormalSpecialQuotientTheorem** and **CubulatedHyperbolicGroupsAreVirtuallySpecial** own the
-  special-cube-complex parts of AGM16 and of Agol's appendix (Agol, Theorems A.1, A.41, A.42), and
-  the virtual specialness theorems of GM18 (its Theorem D).
+  VirtualPropertiesOfThreeManifoldGroups.
+- **CubulatedHyperbolicGroupsAreVirtuallySpecial** owns the special-cube-complex parts of AGM16
+  (the malnormal special quotient theorem) and of Agol's appendix (Agol, Theorems A.1, A.41,
+  A.42), and the virtual specialness theorems of GM18 (its Theorem D).
 - HW14, Corollary 9.6 (B(6) groups) is not treated: it rests on Wise's cubulation of small
   cancellation groups, which no roadmap owns.
-- **VirtualHakenTheorem** owns MMP10, Proposition 5.3 and Corollaries 1.4–1.5.
+- **VirtualPropertiesOfThreeManifoldGroups** owns MMP10, Proposition 5.3, and Agol's Corollary 9.4
+  (every finitely generated Kleinian group is LERF), which contains the conclusion of MMP10,
+  Corollary 1.5.
 
 ## Exact supplier contracts
 
@@ -1146,6 +1157,10 @@ Layers 3–6 and 12.1; 12.4 uses 3.3, 5.1, 6.3 and 12.1; 12.5 uses Layers 8–9 
   `graphPseudoMetricSpace` of `Suggested.lean`; used in 2.1 and 3.3.
 - `Group.ResiduallyFinite`; used in 10.3 and 11.3.
 - `orderOf`; used in 11.3.
+- `Metric.gromovProduct` and `Group.Generators` with `Group.Generators.wordLength`,
+  `Group.Generators.IsGeodesic`, `Group.Generators.wordProd` and `Group.Generators.normedGroup`;
+  used by the definitions `Suggested.lean` copies from CoarseGeometryOfGroupsDictionary and
+  GromovHyperbolicGroups.
 
 ### From Tau Ceti
 
@@ -1166,7 +1181,7 @@ Layers 3–6 and 12.1; 12.4 uses 3.3, 5.1, 6.3 and 12.1; 12.5 uses Layers 8–9 
   the Checks of 5.2 and 7.3. Imported by `Suggested.lean`.
 - `TauCeti/Combinatorics/Graph/Serre/Basic.lean` and `Serre/Quotient.lean`: `TauCeti.SerreGraph`,
   `TauCeti.SerreGraph.quotient`, `TauCeti.SerreGraph.quotientMap`; used in 3.2 and 7.4.
-- `TauCeti/GraphOfGroups/Basic.lean` and `Path.lean`: `TauCeti.GraphOfGroups.trivial`,
+- `TauCeti/GroupTheory/GraphOfGroups/Basic.lean` and `Path.lean`: `TauCeti.GraphOfGroups.trivial`,
   `TauCeti.GraphOfGroups.π₁` (fundamental groups of Serre graphs); used in 7.4.
 - `TauCeti/Topology/MetricSpace/Length.lean`: `TauCeti.IsGeodesicSpace`; used in 4.1.
 
@@ -1177,43 +1192,45 @@ Layers 3–6 and 12.1; 12.4 uses 3.3, 5.1, 6.3 and 12.1; 12.5 uses Layers 8–9 
   graph distance; §3.2 boundaries (3.4); §3.3 slim triangles (3.3); §4.1
   hyperbolic groups and §4.2 `IsQuasiconvex` (5.2, 6.1); §5.1 `IsConvergenceAction` (4.1); §§5.2–5.4
   loxodromic, conical, bounded parabolic points and geometrically finite actions (4.2, 5.1); §6.1
-  fine graphs and §6.2 the graph and family forms (2.1). `Suggested.lean` imports its
-  `Suggested.lean` and writes §§6.1–6.2 as its README states them.
+  fine graphs and §6.2 the graph and family forms (2.1). `Suggested.lean` copies `IsHyperbolicWith`
+  and `IsQuasiconvex` verbatim from its `Suggested.lean`, and writes §§6.1–6.2 as its README states
+  them, in a marked section.
 
 ### From TauCetiRoadmap.GromovHyperbolicGroups
 
-Pull request #7168. §1.3 the Cayley graph as a geodesic space (Conventions, 3.3); §2.3 quasiconvex
-subsets (9.2); §3.3 quasi-isometry invariance (3.3); §§4.1, 4.3 boundaries and their extension (3.4,
-4.1); §5.1 hyperbolic groups (8.1); §5.5 finite subgroups (10.3); §7.1 the cocompact convergence
-action (4.1); §8.1 quasiconvex subgroups (5.2, 6.3); §9.1 height and almost malnormal collections
-(Conventions, 5.2, 7.1, 7.4); §9.4 the malnormal core and induced peripheral structure (6.3); §5.2
-linear isoperimetric inequalities (8.2); §§4.4, 7.2 elementary hyperbolic groups (5.1); §§8.3, 9.2
-commensurators and finite height (6.3). `Suggested.lean` copies `IsHyperbolicWithGenerators`,
-`IsHyperbolicGroup`, `IsAlmostMalnormal` and `height` verbatim in a marked section.
+§1.3 the Cayley graph as a geodesic space (Conventions, 3.3); §2.3 quasiconvex subsets (9.2); §3.3
+quasi-isometry invariance (3.3); §§4.1, 4.3 boundaries and their extension (3.4, 4.1); §5.1
+hyperbolic groups (8.1); §5.5 finite subgroups (10.3); §7.1 the cocompact convergence action (4.1);
+§8.1 quasiconvex subgroups (5.2, 6.3); §9.1 height and almost malnormal collections (Conventions,
+5.2, 7.1, 7.4); §9.4 the malnormal core and induced peripheral structure (6.3); §5.2 linear
+isoperimetric inequalities (8.2); §§4.4, 7.2 elementary hyperbolic groups (5.1); §§8.3, 9.2
+commensurators and finite height (6.3). `Suggested.lean` copies `IsHyperbolicGroup`,
+`IsAlmostMalnormal` and `height` verbatim in a marked section, and adapts
+`IsHyperbolicWithGenerators`: its body puts the word metric on `G` itself inside the definition, in
+place of the type synonym of `G` that GromovHyperbolicGroups uses.
 
 ### From TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability
 
-Pull request #7164. §1.1 the profinite topology; §1.2 separable subsets and subgroups (7.3, 10.3);
-§1.3 residual finiteness (10.3); §1.5 LERF (11.2). `Suggested.lean` copies `profiniteTopology`,
-`IsSeparable`, `Subgroup.IsSeparable` and `IsLERF` verbatim in a marked section, the body of
-`Subgroup.IsSeparable` naming this roadmap's copy of `IsSeparable`.
+§1.1 the profinite topology; §1.2 separable subsets and subgroups (7.3, 10.3); §1.3 residual
+finiteness (10.3); §1.5 LERF (11.2). `Suggested.lean` copies `profiniteTopology` and `IsSeparable`
+verbatim in a marked section, and `IsLERF` with the separability of a subgroup written out as the
+separability of its carrier, which is how §1.2 defines it.
 
 ### From TauCetiRoadmap.CATZeroCubeComplexes
 
-Written alongside this one; its section numbers are those of its draft. §6.1 wallspaces, §6.2
-the dual cube complex and §8.1 `H`-walls (12.1, 12.3, 12.4); §7.4 codimension-1 subgroups (12.4);
-§8.2 properness (12.2, 12.3); §8.3 bounded packing; §9.1 Sageev's cocompactness (12.1); §9.3 the
-Bergeron–Wise criterion in wall form (12.3). the definition of bounded packing for subgroups of
-finitely generated groups, its general lemmas and HW09, Theorem 2.12 (7.2, 12.1), with the
-hyperbolic case (7.2); HW14, Theorems 3.30 and 7.1 (12.1); metric properness and linear separation
-of wallspaces (12.2); the properness criterion with axis separation (HW14, Theorem 5.5),
-codimension-1 subgroups and Bergeron–Wise, Theorem 1.4 in wall form (12.3, 12.4).
-`Suggested.lean` copies `HasBoundedPacking` verbatim in a marked section.
+§6.1 wallspaces, §6.2 the dual cube complex and §8.1 `H`-walls (12.1, 12.3, 12.4); §7.4
+codimension-1 subgroups (12.4); §8.2 properness (12.2, 12.3); §8.3 bounded packing; §9.1 Sageev's
+cocompactness (12.1); §9.3 the Bergeron–Wise criterion in wall form (12.3). The definition of
+bounded packing for subgroups of finitely generated groups, its general lemmas and HW09, Theorem
+2.12 (7.2, 12.1), with the hyperbolic case (7.2); HW14, Theorems 3.30 and 7.1 (12.1); metric
+properness and linear separation of wallspaces (12.2); the properness criterion with axis separation
+(HW14, Theorem 5.5), codimension-1 subgroups and Bergeron–Wise, Theorem 1.4 in wall form (12.3,
+12.4). `Suggested.lean` copies `HasBoundedPacking` verbatim in a marked section.
 
 ### From TauCetiRoadmap.CATZeroSpacesPartII
 
-Pull request #7160. §9.3 Gromov's flag condition and §9.4 cube complexes (12.2, 12.4, 12.5);
-§10.3 proper cocompact actions and §11.1 the flat torus theorem (12.2).
+§9.3 Gromov's flag condition and §9.4 cube complexes (12.2, 12.4, 12.5); §10.3 proper cocompact
+actions and §11.1 the flat torus theorem (12.2).
 
 ### From TauCetiRoadmap.FreeGroupsAndLimitGroups
 
@@ -1226,7 +1243,7 @@ Pull request #7160. §9.3 Gromov's flag condition and §9.4 cube complexes (12.2
 - [AGM09] I. Agol, D. Groves, J. F. Manning, *Residual finiteness, QCERF and fillings of hyperbolic
   groups*, Geom. Topol. 13 (2009), 1043–1073; arXiv:0802.0709.
 - [AGM16] I. Agol, D. Groves, J. F. Manning, *An alternate proof of Wise's malnormal special
-  quotient theorem*, Forum Math. Pi 4 (2016), e1; arXiv:1405.0331.
+  quotient theorem*, Forum Math. Pi 4 (2016), e1; arXiv:1405.0726.
 - [Bow99] B. H. Bowditch, *Relatively hyperbolic groups*, preprint (1999), cited through Hruska.
 - [Bow12] B. H. Bowditch, *Relatively hyperbolic groups*, Internat. J. Algebra Comput. 22 (2012),
   1250016.
@@ -1260,6 +1277,8 @@ Pull request #7160. §9.3 Gromov's flag condition and §9.4 cube complexes (12.2
   (2014), 453–506; arXiv:1209.1074.
 - [MMP10] J. F. Manning, E. Martínez-Pedroza, *Separation of relatively quasiconvex subgroups*,
   Pacific J. Math. 244 (2010), 309–334; arXiv:0811.4001.
+- [MP09] E. Martínez-Pedroza, *Combination of quasiconvex subgroups of relatively hyperbolic
+  groups*, Groups Geom. Dyn. 3 (2009), 317–342; arXiv:0709.2113.
 - [MP12] E. Martínez-Pedroza, *On quasiconvexity and relatively hyperbolic structures on groups*,
   Geom. Dedicata 157 (2012), 269–290; arXiv:0811.2384.
 - [Osin06] D. V. Osin, *Relatively hyperbolic groups: intrinsic geometry, algebraic properties, and

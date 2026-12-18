@@ -2,32 +2,58 @@ import Mathlib
 import TauCeti.GroupTheory.ConedOffCayleyGraph
 import TauCeti.GroupTheory.RelativelyFinitelyPresented
 import TauCeti.GroupTheory.TrivialIntersection
-import TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.Suggested
 
 /-!
 # Relatively hyperbolic groups and Dehn filling: target signatures
 
-**This file is not the roadmap.** The roadmap is `README.md`, which is definitive. This file gives
-suggested forms of some of its definitions and headline theorems against the pinned Mathlib and
-Tau Ceti, each theorem with `sorry`; it is not an exhaustive checklist of the README's targets.
-Every definition has a real body.
+The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
+theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
+definitions they need, each with a real body.
 
-Vocabulary owned elsewhere:
+The headline theorems stated here are, by README section:
 
-* CoarseGeometryOfGroupsDictionary (on main) is imported: `IsHyperbolicWith`, `IsQuasiconvex`,
-  `IsConvergenceAction`, `IsParabolicPoint`. Its §§6.1–6.2 (fine graphs, relative hyperbolicity
-  in graph and family form) have no Lean form there; they are written below from its README, in
-  the form it describes, in a marked section.
-* GromovHyperbolicGroups (open pull request #7168) and ResidualFinitenessAndSubgroupSeparability
-  (open pull request #7164) are not imported; the few definitions used here are copied verbatim
-  in marked sections whose docstrings name the owner.
-* CATZeroCubeComplexes, which is not on main, owns bounded packing; its definition
-  is copied verbatim in a marked section.
+* 3.3 the definitions agree, in the form: a finitely generated group with a finite family of
+  subgroups is relatively hyperbolic exactly when its cusped space is Gromov hyperbolic;
+* 5.1 the infinite peripheral subgroups form an almost malnormal family; 5.2 Bowditch–Osin (a
+  hyperbolic group is hyperbolic relative to a finite family exactly when the family is an almost
+  malnormal family of quasiconvex subgroups), and a group hyperbolic relative to hyperbolic
+  subgroups is hyperbolic;
+* 6.2 finitely generated relatively quasiconvex subgroups are relatively hyperbolic relative to
+  their infinite peripheral intersections, and intersections of relatively quasiconvex subgroups
+  are relatively quasiconvex; 6.3 quasiconvex subgroups of hyperbolic groups are relatively
+  quasiconvex;
+* 7.1 relatively quasiconvex subgroups have finite relative height; 7.2 bounded packing;
+* 8.1 the Dehn filling theorem, and the hyperbolicity of fillings with hyperbolic peripheral
+  quotients;
+* 9.2 long `H`-fillings keep the image of a fully relatively quasiconvex `H` fully relatively
+  quasiconvex and restrict on `H` to the induced filling; 9.3 they keep a given `g ∉ H` out of the
+  image of `H`; 10.1 they do not raise height;
+* 10.3 if hyperbolic groups are residually finite, quasiconvex subgroups of hyperbolic groups are
+  separable; 11.2 fully quasiconvex overgroups; 11.3 separation by hyperbolic quotients, and the
+  separability of relatively quasiconvex subgroups.
 
-New here: peripheral structures as finite families with possibly finite members
-(`IsRelativelyHyperbolic`, README 2.1), the cusped space (README 3.2), fillings and
-`H`-fillings (README 1.3), relative quasiconvexity in Osin's form (README 6.1) and full relative
-quasiconvexity (README 6.3).
+Headline theorems of the README that are not statable at the pins, and are not stated here:
+
+* the weakly geometrically finite form of the equivalence of definitions (3.3, 4.2), and Hruska's
+  equivalence of his five forms of relative quasiconvexity (6.1): they need the Bowditch boundary,
+  the Gromov boundary of the cusped space as a compact topological space, which has no definition
+  at the pins;
+* Agol's theorem that height equals the multiplicity of a hull (7.4; Agol, Theorem A.31): it needs
+  `R`-hulls in the cusped space and the multiplicity of a map of graphs (Agol, Definitions
+  A.27–A.29), which have no definition at the pins;
+* height reduction for the peripheral structure induced by a quasiconvex subgroup (10.2; Agol,
+  Theorems A.16 and A.40): it needs the malnormal core and the induced peripheral structure, which
+  GromovHyperbolicGroups also records as not statable at the pins;
+* the relative cubulation theorems (12.1–12.5): they need CAT(0) cube complexes, wallspaces and
+  their dual cube complexes, which have no definition at the pins, and the boundary criterion of
+  12.3 needs the Bowditch boundary as well.
+
+The definitions this file takes from other roadmaps are copied into marked sections whose
+docstrings name the owning roadmap and section: CoarseGeometryOfGroupsDictionary (`IsHyperbolicWith`
+and `IsQuasiconvex` from its `Suggested.lean`, and its §§6.1–6.2, which have no Lean form there,
+in the form its README describes), GromovHyperbolicGroups, ResidualFinitenessAndSubgroupSeparability
+and CATZeroCubeComplexes. Two are adapted rather than copied verbatim: `IsHyperbolicWithGenerators`
+and `IsLERF`, as their docstrings say.
 -/
 
 noncomputable section
@@ -38,11 +64,24 @@ universe u
 
 namespace TauCetiRoadmap.RelativelyHyperbolicGroupsAndDehnFilling
 
-open TauCetiRoadmap.CoarseGeometryOfGroupsDictionary
-
-/-! ## Copied from CoarseGeometryOfGroupsDictionary §§6.1–6.2 (README form) -/
+/-! ## Copied from CoarseGeometryOfGroupsDictionary -/
 
 section Dictionary
+
+open Metric in
+/-- CoarseGeometryOfGroupsDictionary §3.1 (copied from its `Suggested.lean`): a pseudometric space
+is *`δ`-hyperbolic* if Gromov's inequality `(x|z)_w ≥ min((x|y)_w, (y|z)_w) − δ` holds for all
+`x, y, z, w`, with Mathlib's Gromov product, base point first. -/
+def IsHyperbolicWith (X : Type*) [PseudoMetricSpace X] (δ : ℝ) : Prop :=
+  ∀ x y z w : X, min (gromovProduct w x y) (gromovProduct w y z) - δ ≤ gromovProduct w x z
+
+/-- CoarseGeometryOfGroupsDictionary §4.2 (copied from its `Suggested.lean`): a subgroup `H` is
+*`K`-quasiconvex* for the generating family `P` if, for every geodesic word `l` whose product lies
+in `H`, every prefix product of `l` lies within word distance `K` of `H`. -/
+def IsQuasiconvex {G ι : Type*} [Group G] (P : Group.Generators G ι) (H : Subgroup G) (K : ℝ) :
+    Prop :=
+  ∀ l : List (ι × Bool), P.IsGeodesic l → P.wordProd l ∈ H →
+    ∀ k : ℕ, ∃ h ∈ H, (P.wordLength ((P.wordProd (l.take k))⁻¹ * h) : ℝ) ≤ K
 
 /-- CoarseGeometryOfGroupsDictionary §6.1: a simple graph is *fine* if every edge lies in only
 finitely many cycles of each length (counted as closed walks with a base point, which changes
@@ -62,8 +101,7 @@ def graphPseudoMetricSpace {V : Type*} (K : SimpleGraph V) (hK : K.Connected) :
   dist_triangle x y z := by exact_mod_cast hK.dist_triangle
 
 /-- CoarseGeometryOfGroupsDictionary §§3.1 and 6.2: a simple graph is hyperbolic with constant
-`δ` if it is connected and its vertex set with the graph distance satisfies the Dictionary's
-`IsHyperbolicWith`. -/
+`δ` if it is connected and its vertex set with the graph distance satisfies `IsHyperbolicWith`. -/
 def IsHyperbolicGraph {V : Type*} (K : SimpleGraph V) (δ : ℝ) : Prop :=
   ∃ hK : K.Connected,
     letI := graphPseudoMetricSpace K hK
@@ -88,30 +126,31 @@ def IsRelHypFamily (G : Type u) [Group G] {κ : Type*} (Q : κ → Subgroup G) :
 
 end Dictionary
 
-/-! ## Copied from GromovHyperbolicGroups (open pull request #7168) -/
+/-! ## Copied from GromovHyperbolicGroups -/
 
 section GromovHyperbolicGroups
 
-/-- GromovHyperbolicGroups (PR #7168) Conventions: hyperbolicity of the word metric of a
-generating family, the body of `Group.Generators.IsHyperbolicWith` in mathlib4#44339. -/
+/-- GromovHyperbolicGroups Conventions (adapted): hyperbolicity of the word metric of a
+generating family. GromovHyperbolicGroups puts the word metric on a type synonym of `G`; here it
+is put on `G` itself, inside the definition only. -/
 def IsHyperbolicWithGenerators {G ι : Type*} [Group G] (P : Group.Generators G ι) (δ : ℝ) :
     Prop :=
   letI := P.normedGroup
   IsHyperbolicWith G δ
 
-/-- GromovHyperbolicGroups (PR #7168) Conventions: a hyperbolic group, the class
-`Group.IsHyperbolic` of mathlib4#44339. -/
+/-- GromovHyperbolicGroups Conventions: a hyperbolic group, one with a finite generating family
+whose word metric is Gromov hyperbolic. -/
 class IsHyperbolicGroup (G : Type*) [Group G] : Prop where
   exists_isHyperbolicWithGenerators :
     ∃ (n : ℕ) (P : Group.Generators G (Fin n)) (δ : ℝ), IsHyperbolicWithGenerators P δ
 
-/-- GromovHyperbolicGroups (PR #7168) §9.1: `H` is almost malnormal if `H ∩ gHg⁻¹` is finite
+/-- GromovHyperbolicGroups §9.1: `H` is almost malnormal if `H ∩ gHg⁻¹` is finite
 for `g ∉ H`. -/
 def IsAlmostMalnormal {G : Type*} [Group G] (H : Subgroup G) : Prop :=
   ∀ g : G, g ∉ H → Finite ↥(H ⊓ H.map (MulAut.conj g).toMonoidHom)
 
 open scoped Classical in
-/-- GromovHyperbolicGroups (PR #7168) §9.1: the height of `H` (GMRS, Definition 0.2). -/
+/-- GromovHyperbolicGroups §9.1: the height of `H` (GMRS, Definition 0.2). -/
 def height {G : Type*} [Group G] (H : Subgroup G) : ℕ∞ :=
   if Finite H then 0 else
     ⨆ (n : ℕ) (g : Fin n → G) (_ : Pairwise fun i j => (g i)⁻¹ * g j ∉ H)
@@ -119,31 +158,27 @@ def height {G : Type*} [Group G] (H : Subgroup G) : ℕ∞ :=
 
 end GromovHyperbolicGroups
 
-/-! ## Copied from ResidualFinitenessAndSubgroupSeparability (open pull request #7164) -/
+/-! ## Copied from ResidualFinitenessAndSubgroupSeparability -/
 
 section ResidualFiniteness
 
 open Topology Pointwise
 
-/-- ResidualFinitenessAndSubgroupSeparability (PR #7164) §1.1: the profinite topology, generated
+/-- ResidualFinitenessAndSubgroupSeparability §1.1: the profinite topology, generated
 by the left cosets of the finite-index subgroups. A definition, never an instance. -/
 @[instance_reducible]
 def profiniteTopology (G : Type*) [Group G] : TopologicalSpace G :=
   TopologicalSpace.generateFrom
     {S | ∃ (K : Subgroup G) (g : G), K.FiniteIndex ∧ S = g • (K : Set G)}
 
-/-- ResidualFinitenessAndSubgroupSeparability (PR #7164) §1.2: a subset is separable when it is
+/-- ResidualFinitenessAndSubgroupSeparability §1.2: a subset is separable when it is
 closed in the profinite topology. -/
 def IsSeparable {G : Type*} [Group G] (S : Set G) : Prop := IsClosed[profiniteTopology G] S
 
-/-- ResidualFinitenessAndSubgroupSeparability (PR #7164) §1.2: a subgroup is separable when its
-carrier is. The body names this file's copy of `IsSeparable` in place of the original's. -/
-def _root_.Subgroup.IsSeparable {G : Type*} [Group G] (H : Subgroup G) : Prop :=
-  TauCetiRoadmap.RelativelyHyperbolicGroupsAndDehnFilling.IsSeparable (H : Set G)
-
-/-- ResidualFinitenessAndSubgroupSeparability (PR #7164) §1.5: a group is LERF when every finitely
-generated subgroup is separable. -/
-def IsLERF (G : Type*) [Group G] : Prop := ∀ H : Subgroup G, H.FG → H.IsSeparable
+/-- ResidualFinitenessAndSubgroupSeparability §1.5 (adapted): a group is LERF when every finitely
+generated subgroup is separable, the separability of a subgroup being that of its carrier
+(ResidualFinitenessAndSubgroupSeparability §1.2), written out here. -/
+def IsLERF (G : Type*) [Group G] : Prop := ∀ H : Subgroup G, H.FG → IsSeparable (H : Set G)
 
 end ResidualFiniteness
 
@@ -336,12 +371,9 @@ section BoundedPacking
 
 variable {G : Type u} [Group G]
 
-/-- CATZeroCubeComplexes owns this definition, with its general-group lemmas; copied verbatim from
-it (that roadmap is not on main).
-
-README 8.3 (HW, Definition 3.26): `H` has bounded packing if, for a finite generating family
-and every `D`, families of left cosets of `H` that are pairwise at word distance less than `D`
-have boundedly many members. -/
+/-- CATZeroCubeComplexes §8.3 (copied verbatim; HW14, Definition 3.26): `H` has bounded packing
+if, for a finite generating family and every `D`, families of left cosets of `H` that are pairwise
+at word distance less than `D` have boundedly many members. -/
 def HasBoundedPacking (H : Subgroup G) : Prop :=
   ∃ (n : ℕ) (P : Group.Generators G (Fin n)), ∀ D : ℕ, ∃ M : ℕ, ∀ s : Finset (G ⧸ H),
     (∀ a ∈ s, ∀ b ∈ s, ∃ x y : G, (x : G ⧸ H) = a ∧ (y : G ⧸ H) = b ∧
@@ -354,6 +386,21 @@ end BoundedPacking
 section Layer7
 
 variable {G : Type u} [Group G] {ι : Type u}
+
+/-- README 7.1: the *relative height* of `H` for the peripheral structure `P` (HW09, §1.3 and
+Definition 8.1): the largest `n` such that `n` essentially distinct conjugates of `H` meet in a
+subgroup that is neither finite (elliptic) nor contained in a conjugate of a member of `P`
+(parabolic); `0` if there is none, and `⊤` if there is no largest. -/
+def relHeight (P : ι → Subgroup G) (H : Subgroup G) : ℕ∞ :=
+  ⨆ (n : ℕ) (g : Fin n → G) (_ : Pairwise fun i j => (g i)⁻¹ * g j ∉ H)
+    (_ : ¬ (Finite ↥(⨅ i, H.map (MulAut.conj (g i)).toMonoidHom) ∨
+      ∃ k x, (⨅ i, H.map (MulAut.conj (g i)).toMonoidHom) ≤
+        (P k).map (MulAut.conj x).toMonoidHom)), (n : ℕ∞)
+
+/-- README 7.1 (HW09, Theorem 1.4): a relatively quasiconvex subgroup has finite relative
+height. -/
+theorem IsRelQuasiconvex.relHeight_lt_top {P : ι → Subgroup G} (hP : IsRelativelyHyperbolic G P)
+    {H : Subgroup G} (hH : IsRelQuasiconvex P H) : relHeight P H < ⊤ := sorry
 
 /-- README 7.2 (HW09, Theorem 1.1): a relatively quasiconvex subgroup `H` such that each
 `H ∩ gP_ig⁻¹` has bounded packing in `gP_ig⁻¹` has bounded packing in `G`. -/
@@ -384,12 +431,15 @@ theorem dehn_filling {P : ι → Subgroup G} (hP : IsRelativelyHyperbolic G P) (
         (fun i => (P i).map (QuotientGroup.mk' (fillingKernel N))) ∧
       Set.InjOn (QuotientGroup.mk' (fillingKernel N)) (F : Set G) := sorry
 
-/-- README 8.1 (Osin07, Corollary 1.2): if moreover each `P i / N i` is hyperbolic, so is the
-filled group; in particular when every `N i` has finite index in `P i`. -/
+/-- README 8.1 (Osin07, Corollary 1.2): for all sufficiently long fillings, if moreover each
+`P i / N i` is hyperbolic, so is the filled group; in particular when every `N i` has finite index
+in `P i`, the quotients `P i / N i` being finite. The filling kernels are given as in
+`IsFillingKernels`, with the normality of `N i` in `P i` as an instance binder. -/
 theorem dehn_filling_isHyperbolicGroup {P : ι → Subgroup G} (hP : IsRelativelyHyperbolic G P) :
-    ∃ B : Finset G, (1 : G) ∉ B ∧ ∀ N : ι → Subgroup G, IsFillingKernels P N → AvoidsSet N B →
-      (∀ i, ((N i).subgroupOf (P i)).FiniteIndex) →
-      IsHyperbolicGroup (G ⧸ fillingKernel N) := sorry
+    ∃ B : Finset G, (1 : G) ∉ B ∧
+      ∀ (N : ι → Subgroup G) [∀ i, ((N i).subgroupOf (P i)).Normal], (∀ i, N i ≤ P i) →
+        AvoidsSet N B → (∀ i, IsHyperbolicGroup (P i ⧸ (N i).subgroupOf (P i))) →
+        IsHyperbolicGroup (G ⧸ fillingKernel N) := sorry
 
 end Layer8
 
@@ -398,6 +448,16 @@ end Layer8
 section Layer9
 
 variable {G : Type u} [Group G] {ι : Type u}
+
+/-- README 9.2 (AGM16, Theorem 7.11(1); AGM09, Proposition 4.3, with torsion by MMP10,
+Appendix B): for a fully relatively quasiconvex `H`, all sufficiently long `H`-fillings keep the
+image of `H` fully relatively quasiconvex for the images of the peripheral subgroups. -/
+theorem isFullyRelQuasiconvex_map_of_long_hFilling {P : ι → Subgroup G}
+    (hP : IsRelativelyHyperbolic G P) {H : Subgroup G} (hH : IsFullyRelQuasiconvex P H) :
+    ∃ B : Finset G, (1 : G) ∉ B ∧ ∀ N : ι → Subgroup G, IsFillingKernels P N → AvoidsSet N B →
+      IsHFilling P N H →
+      IsFullyRelQuasiconvex (fun i => (P i).map (QuotientGroup.mk' (fillingKernel N)))
+        (H.map (QuotientGroup.mk' (fillingKernel N))) := sorry
 
 /-- README 9.3 (AGM09, Proposition 4.5, with torsion by MMP10, Appendix B; AGM16,
 Theorem 7.11(3)): for a fully relatively quasiconvex `H` and `g ∉ H`, all sufficiently long
