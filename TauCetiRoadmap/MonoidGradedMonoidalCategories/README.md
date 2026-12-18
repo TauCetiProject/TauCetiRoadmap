@@ -161,6 +161,14 @@ give the degree-zero projection, a monoidal transformation whose
 component on the line in additive degree one is zero; the unit line is
 in additive degree zero. `degreeZeroCharacter_positive` is a sanity check.
 
+
+`diagonalNat_isIso_iff` is now proved on all-graded modules: a scalar
+character gives an invertible natural transformation exactly when every
+value is nonzero. The inverse multiplies each degree by the inverse scalar.
+The converse tests the constant graded object ULift(k), so the stated
+module universe is max u v when the coefficient field lives in u.
+Four admitted monoidal-character/duality/pushforward signatures remain.
+
 ### 2.3 Invertibility and the group boundary
 
 Source: EGNO Example 2.10.14; Remark 2.6.2, p.34.
@@ -198,7 +206,7 @@ three-cocycle; `cochain_change_preserves_cocycle` proves multiplying the
 original cocycle by that differential preserves its equation.
 `normalization_all_units` combines the first, middle and last unit slots.
 These scalar identities leave the categorical tensorator/unit coherence
-and the five classification/duality/pushforward signatures as targets.
+and the remaining classification/duality/pushforward signatures as targets.
 
 
 For a group `G` and a not necessarily normalized `ω : G³ → kˣ`

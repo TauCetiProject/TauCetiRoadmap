@@ -11,8 +11,9 @@ import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
 README.md is definitive. The scalar category, naturality, zero-valued
 character, composition and explicit all-slot cocycle normalization have complete
-proofs. The remaining admitted forms specify all monoidal identity
-endomorphisms, invertibility, homogeneous-line dualizability and strong
+proofs. Invertibility is also proved by an explicit natural inverse and
+a constant ULift(k) test object. The remaining admitted forms specify all monoidal identity
+endomorphisms, homogeneous-line dualizability and strong
 pushforward on native all-graded modules. The finite-total normalized carrier,
 its automorphisms, duals and gauge changes are consumed from TauCeti.
 The full unnormalized category/equivalence headlines require the extended
@@ -159,8 +160,29 @@ theorem monoidalNat_character {k S : Type u} [Field k] [Monoid S] [DecidableEq S
 
 /-- Invertibility detects nonzero character values, without a group hypothesis. -/
 theorem diagonalNat_isIso_iff {k S : Type u} [Field k] [Monoid S]
-    (χ : S →* k) : IsIso (diagonalNat χ) ↔ ∀ s, χ s ≠ 0 := by
-  sorry
+    (χ : S →* k) : IsIso (diagonalNat.{u,max u v} χ) ↔ ∀ s, χ s ≠ 0 := by
+  constructor
+  · intro hi
+    let := hi
+    intro s hz
+    let V : MonoidGraded.{u,max u v} k S := fun _ => ModuleCat.of k (ULift.{v} k)
+    have e := congrArg (fun η => (η.app V (Additive.ofMul s)).hom (1 : ULift.{v} k))
+      (IsIso.hom_inv_id (diagonalNat.{u,max u v} χ))
+    change ((inv (diagonalNat.{u,max u v} χ)).app V (Additive.ofMul s)).hom (χ s • (1 : ULift.{v} k)) = (1 : ULift.{v} k) at e
+    simp [hz] at e
+  · intro hχ
+    let β : 𝟭 (MonoidGraded.{u,max u v} k S) ⟶ 𝟭 (MonoidGraded.{u,max u v} k S) :=
+      { app := fun V s => ModuleCat.ofHom ((χ s.toMul)⁻¹ • LinearMap.id)
+        naturality := by intro V W f; funext s; ext v; simp }
+    have hab : diagonalNat.{u,max u v} χ ≫ β = 𝟙 _ := by
+      ext V s v
+      change (χ s.toMul)⁻¹ • (χ s.toMul • v) = v
+      simp [smul_smul, hχ]
+    have hba : β ≫ diagonalNat.{u,max u v} χ = 𝟙 _ := by
+      ext V s v
+      change χ s.toMul • ((χ s.toMul)⁻¹ • v) = v
+      simp [smul_smul, hχ]
+    exact ⟨⟨β, hab, hba⟩⟩
 
 /-- A homogeneous line has a right dual exactly at an invertible monoid degree. -/
 theorem homogeneousLine_hasRightDual_iff {k S : Type u} [Field k] [Monoid S]
