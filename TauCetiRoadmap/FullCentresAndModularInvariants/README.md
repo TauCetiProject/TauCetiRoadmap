@@ -446,15 +446,19 @@ in the cited proposed shape.
   combined with [FRS1] equation (5.65) and Theorem 5.1; the vacuum
   multiplicity is [FFRS] equation (A.2). Use those primary proofs for
   the trace-intertwiner target of §2.2.
-- [FFRS] Jens Fjelstad, Jürgen Fuchs, Ingo Runkel and Christoph Schweigert,
+- [FFRS] Ingo Runkel, Jens Fjelstad, Jürgen Fuchs and Christoph Schweigert,
   [Topological and conformal field theory as Frobenius algebras](https://arxiv.org/abs/math/0512076),
-  §3.5 (symmetric special Frobenius conventions and full-centre
-  coefficients), Appendix A, equations (A.2)–(A.3) (the left-centre and
-  bimodule-Hom coefficient comparison). Its special Frobenius structures
+  Contemporary Mathematics **431** (2007), 225–247.
+  Section 3.5 fixes symmetric special Frobenius conventions and defines
+  the object `Z(A)` of equation (3.9) by its bimodule-Hom multiplicities.
+  Appendix A, equations (A.1)–(A.3), identifies it, as an object, with
+  the left centre. The universal property and algebra structure of the
+  full centre are separate statements. The special Frobenius structures
   are normalized by multiplication after coproduct being the identity.
 - [FRS1] Jürgen Fuchs, Ingo Runkel and Christoph Schweigert,
   [TFT construction of RCFT correlators I: Partition functions](https://arxiv.org/abs/hep-th/0204148),
-  §5.3, Theorem 5.1 and its ribbon-graph proof (S/T commutation for the
+  Nuclear Physics B **646** (2002), 353–497.
+  Section 5.3, Theorem 5.1 and its ribbon-graph proof (S/T commutation for the
   partition matrix of a symmetric special Frobenius algebra), and
   §5.4, equation (5.65) (the alpha-induced bimodule-Hom coefficient
   comparison). Retain the dual-label permutation and Frobenius
@@ -469,11 +473,11 @@ in the cited proposed shape.
   §§7.12–7.16 (module Morita theory and centres), §§8.13–8.17
   (modular data), and §§8.20–8.21 (centralizers and nondegeneracy).
 - [M1] Monica Omar,
-  [Define Frobenius algebras](https://github.com/leanprover-community/mathlib4/pull/42067),
+  [Frobenius algebra interface](https://github.com/themathqueen/mathlib4/blob/950c34ab99503f8a2388ef96ccde1cd4966459bd/Mathlib/RingTheory/FrobeniusAlgebra/Basic.lean),
   the proposed `FrobeniusAlgebra` interface; the pairing is defined from a
   chosen linear functional composed with multiplication. The pinned Mathlib
   already contains `Coalgebra.IsFrobenius`.
 - [M2] JX-Mo,
-  [Add symmetric nondegenerate algebra and trace representative](https://github.com/leanprover-community/mathlib4/pull/45067),
+  [Symmetric nondegenerate algebra and trace representative interfaces](https://github.com/JX-Mo/mathlib4/blob/26019737e61465134b5416f55e5e6e1efea111cf/Mathlib/RepresentationTheory/AlgebraRepresentation/SymmNondegenAlg.lean),
   proposed interfaces in which symmetry and separation retain an explicit
   functional parameter.
