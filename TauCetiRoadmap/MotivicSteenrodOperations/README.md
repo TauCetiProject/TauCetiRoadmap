@@ -62,8 +62,14 @@ motives, the motives of Eilenberg–MacLane spaces, and the uniqueness theorem.
 
 - **Field and prime.** `k` is a perfect field and `ℓ` is a prime with `ℓ ≠ char k`, unless a
   section says otherwise. Sections that need characteristic `0`, or `μ_ℓ ⊂ k`, say so in the
-  statement. `Sm/k` is the category of smooth separated schemes of finite type over `k`, and
-  `Norm` is the category of normal quasi-projective schemes of finite type over `k`.
+  statement. Explicitly: Layers 0 to 4 hold over every perfect field `k` with `ℓ ≠ char k`, as
+  do §§5.1 to 5.5 and the theorem on `S^ℓ_tr(𝕃ⁿ)` of §6.3. Characteristic `0` is assumed in
+  §5.6 (whose topological target has no base field, whose theorem on effective correspondences
+  also has a form with the characteristic inverted, and whose realization functor is over
+  subfields of `ℂ`), in the corollary of §6.3 and in §§6.4 to 6.6; §6.1 states both the
+  characteristic `0` form and the form with the characteristic inverted. `Sm/k` is the category of smooth separated schemes of finite type
+  over `k`, and `Norm` is the category of normal quasi-projective schemes of finite type over
+  `k`.
 - **Spaces.** A *pointed motivic space* is an object of the pointed motivic homotopy category
   `H•(k)` of UnstableMotivicHomotopyTheory §2.3. `S¹_s` is the simplicial circle, `S¹_t = 𝔾_m`
   pointed by `1`, and `T = 𝔸¹/(𝔸¹ - 0) ≃ S¹_s ∧ S¹_t`; `Tⁿ = T^{∧n} ≃ 𝔸ⁿ/(𝔸ⁿ - 0)`. The
@@ -74,9 +80,14 @@ motives, the motives of Eilenberg–MacLane spaces, and the uniqueness theorem.
   `Hom(R̃_tr(X), R(q)[p])` in the category `DM = DM^eff_-(k, R)` of MotivesAndAlgebraicCycles
   §4.6, where `R̃_tr(X)` is the reduced motive of `X` (UnstableMotivicHomotopyTheory §5.1). The
   suspension isomorphisms are
-  `σ_s : H̃^{p,q}(X) ≅ H̃^{p+1,q}(Σ_s X)` and `σ_t : H̃^{p,q}(X) ≅ H̃^{p+1,q+1}(Σ_t X)`. The first
-  index is the *degree* and the second the *weight*. Products are graded commutative for the
-  degree: `xy = (-1)^{pp'} yx` for `x` of degree `p` and `y` of degree `p'`.
+  `σ_s : H̃^{p,q}(X) ≅ H̃^{p+1,q}(Σ_s X)` and `σ_t : H̃^{p,q}(X) ≅ H̃^{p+1,q+1}(Σ_t X)`. They are
+  the external products `x ↦ x ∧ σ` with the canonical class of the circle on the right
+  (Voevodsky (2.12)), read on `S¹ ∧ X` through the symmetry of the smash product; in terms of
+  the product on the left, `σ_s(x) = (-1)^p σ ∧ x` for `x` of degree `p`. With this convention an
+  operation of odd degree that is a derivation, such as the Bockstein, commutes with the
+  suspension isomorphisms. The first index is the *degree* and the second the *weight*. Products
+  are graded commutative for the degree: `xy = (-1)^{pp'} yx` for `x` of degree `p` and `y` of
+  degree `p'`.
 - **The coefficient ring.** `H^{*,*} = H^{*,*}(k, ℤ/ℓ)`. It vanishes in bidegrees `(p, q)` with
   `q < 0` or `p > q`, `H^{0,0} = ℤ/ℓ`, `H^{0,1} = μ_ℓ(k)` and `H^{1,1} = k^×/k^{×ℓ}`. For `ℓ = 2`,
   `τ ∈ H^{0,1}(k, ℤ/2) = μ_2(k)` is the element `-1` and `ρ ∈ H^{1,1}(k, ℤ/2) = k^×/k^{×2}` is the
@@ -148,13 +159,14 @@ A **bistable operation** of bidegree `(i, j)` from `A` to `B` is a family of ope
 suspension isomorphisms: `φ σ_s = σ_s φ` and `φ σ_t = σ_t φ`. A family commuting with `σ_s` only
 is *simplicially stable*. Prove:
 
-- a bistable operation is additive in each bidegree (Voevodsky Proposition 2.9 and Corollary
-  2.10), and bistable operations from `R` to `R` form a bigraded ring under composition;
+- every operation is additive on classes of a simplicial suspension `Σ_s X`, so a bistable
+  operation is additive in each bidegree (Voevodsky Corollaries 2.9 and 2.10), and bistable
+  operations from `R` to `R` form a bigraded ring under composition;
 - a bistable operation of bidegree `(i, j)` is the same thing as a family of classes
   `φ_n ∈ H̃^{2n+i,n+j}(K_n, B)`, `n ≥ 0`, with `φ_{n+1}` restricting to the `T`-suspension of `φ_n`
   along the structure map `Σ_T K_n → K_{n+1}` (Voevodsky Proposition 2.7). An operation defined on
-  the bidegrees `(2n, n)` and compatible with `T`-suspension therefore extends uniquely to all
-  bidegrees.
+  the bidegrees `(2n, n)` and compatible with `T`-suspension extends uniquely to all bidegrees
+  (Voevodsky Proposition 2.6).
 
 **Bocksteins.** Define `β̃ : H̃^{p,q}(-, ℤ/ℓ) → H̃^{p+1,q}(-, ℤ)` as the boundary map of
 `0 → ℤ(q) → ℤ(q) → ℤ/ℓ(q) → 0` and `β : H̃^{p,q}(-, ℤ/ℓ) → H̃^{p+1,q}(-, ℤ/ℓ)` as the boundary map
@@ -173,11 +185,20 @@ bijection with the cohomology operations `H̃^r(-, A) → H̃^p(-, B)` on pointe
 scheme whose terms are disjoint unions of copies of `Spec k`. In particular the simplicial
 classifying space `B_•(ℤ/ℓ)` represents `H^{1,0}(-, ℤ/ℓ)` (HW Remark 13.4.2).
 
-Prove the one consequence used in §6.6 (HW Example 13.4.1): the `ℤ/ℓ`-vector space of operations
-`H̃^{2a+1,0}(-, ℤ/ℓ) → H̃^{2aℓ+2,0}(-, ℤ/ℓ)` that vanish on simplicial suspensions has dimension
-one, spanned by the classical operation `βP^a`. This is the kernel of
-`H^{2aℓ+2}(K(ℤ/ℓ, 2a+1), ℤ/ℓ) → H^{2aℓ+1}(K(ℤ/ℓ, 2a), ℤ/ℓ)`, computed from the Cartan–Serre
-description of the cohomology of Eilenberg–MacLane spaces.
+Prove the weight zero analogue of the uniqueness theorem of §6.6. Let `a ≥ 1` and let `V` be the
+`ℤ/ℓ`-vector space of operations `φ : H̃^{2a+1,0}(-, ℤ/ℓ) → H̃^{2aℓ+2,0}(-, ℤ/ℓ)` that vanish on
+simplicial suspensions and satisfy `φ(cx) = c φ(x)` for all `c ∈ ℤ/ℓ`. Then `V` has dimension
+one, spanned by the classical operation `βP^a`. Proof: by the bijection above, the operations
+vanishing on suspensions are the kernel of the suspension map
+`H^{2aℓ+2}(K(ℤ/ℓ, 2a+1), ℤ/ℓ) → H^{2aℓ+1}(K(ℤ/ℓ, 2a), ℤ/ℓ)`. By the Cartan–Serre description of
+the cohomology of Eilenberg–MacLane spaces (BordismFormalGroups §2.2) this kernel is spanned by
+`βP^a ι` and by the products of at least two of the free generators `θ ι`. A product of `r`
+generators is multiplied by `c^r` under `x ↦ cx`, so it satisfies the scaling condition only if
+`r ≡ 1` modulo `ℓ - 1`; for `ℓ` odd this forces `r ≥ ℓ` and degree at least `ℓ(2a+1) > 2aℓ + 2`,
+and for `ℓ = 2` the only product in degree `4a + 2` is `ι² = Sq^{2a+1} ι = βP^a ι`. The scaling
+condition cannot be dropped for `ℓ` odd: for `ℓ = 3` and `a = 1` the operation `x ↦ (βx)²`
+vanishes on suspensions and is not a multiple of `βP¹`. (HW Example 13.4.1 states the result
+without the scaling condition.)
 
 *Needs:* §0.1; UnstableMotivicHomotopyTheory §§4.1, 5.2, 5.3; MotivesAndAlgebraicCycles §4.4;
 BordismFormalGroups §2.2.
@@ -213,9 +234,9 @@ Define two classes.
 
 Write `v` also for the reduction of `v` modulo `ℓ`, so that `β(u) = v` and `β(v) = 0`.
 
-**Theorem (Voevodsky Theorem 6.10).** For every pointed motivic space `F`, the classes `v^i` and
-`u v^i`, `i ≥ 0`, form a basis of `H̃^{*,*}(F ∧ (Bμ_ℓ)_+, ℤ/ℓ)` over `H̃^{*,*}(F, ℤ/ℓ)` in the
-completed sense, and
+**Theorem (Voevodsky Proposition 6.6 and Theorem 6.10).** For every pointed motivic space `F`,
+the classes `v^i` and `u v^i`, `i ≥ 0`, form a basis of `H̃^{*,*}(F ∧ (Bμ_ℓ)_+, ℤ/ℓ)` over
+`H̃^{*,*}(F, ℤ/ℓ)` in the completed sense, and
 
 `H̃^{*,*}(F ∧ (Bμ_ℓ)_+, ℤ/ℓ) = H̃^{*,*}(F, ℤ/ℓ)[[u, v]] / (u² = τ v + ρ u)`.
 
@@ -227,10 +248,14 @@ nonnegative.
 Prove that an automorphism `c ∈ (ℤ/ℓ)^× = Aut(μ_ℓ)` acts by `c^*(u) = c u` and `c^*(v) = c v`
 (Voevodsky Lemma 6.11).
 
-Prove the finite-level statement as well (HW Corollary 15.17): for `μ_ℓ ⊂ k`, an
-`n`-dimensional representation `V ≠ 0` of `μ_ℓ` with `V^{μ_ℓ} = 0`, and `X = (V - 0)/μ_ℓ`, the ring
-`H^{*,*}(X, ℤ/ℓ)` is free over `H^{*,*}` on `v^i`, `u v^i` with `0 ≤ i < n`, and is
-`H^{*,*}[u, v]/(vⁿ, u² - τ v - ρ u)`.
+Prove the finite-level statement as well: for `μ_ℓ ⊂ k`, an `n`-dimensional representation
+`V ≠ 0` of `μ_ℓ` with `V^{μ_ℓ} = 0`, and `X = (V - 0)/μ_ℓ`, with `u` and `v` restricted along the
+map `X → Bμ_ℓ` classifying the torsor `V - 0 → X`, the ring `H^{*,*}(X, ℤ/ℓ)` is free over
+`H^{*,*}` on `v^i`, `u v^i` with `0 ≤ i < n`, and is `H^{*,*}[u, v]/(vⁿ, u² - τ v - ρ u)`. The
+basis is HW Theorem 15.12, proved in §6.3. The relation for `u²` is restricted from `Bμ_ℓ`, and
+`vⁿ = 0` because `H^{2n,n}(X, ℤ/ℓ) = 0` by the basis: the coefficient of `v^i` or of `u v^i` with
+`i < n` would lie in `H^{p,q}` with `p > q`. (HW Corollary 15.17 states the ring structure for
+`V` a sum of copies of the reduced regular representation.)
 
 *Needs:* §0.2; UnstableMotivicHomotopyTheory §§3.1, 4.2, 4.3, 5.3, 5.4; MotivesAndAlgebraicCycles
 §§4.4, 4.12.
@@ -270,9 +295,11 @@ For `μ_ℓ ⊂ k`, a primitive root of unity `ζ` identifies `μ_ℓ` with the 
 generated by an `ℓ`-cycle and gives `p_ζ : Bμ_ℓ → BΣ_ℓ`. Prove
 `p_ζ^*(d) = -v^{ℓ-1}` and `p_ζ^*(c) = -u v^{ℓ-2}`.
 The first holds because `p_ζ^* ξ̄` is the sum of the powers `L^i`, `1 ≤ i ≤ ℓ-1`, of the
-tautological line bundle, with Euler class `(ℓ-1)! v^{ℓ-1}`. (HW Corollaries 15.17 and 15.18 give
-these formulas; the printed statements of Voevodsky Lemmas 6.13 and 6.15 have `u` and `v`
-interchanged.)
+tautological line bundle, with Euler class `(ℓ-1)! v^{ℓ-1} = -v^{ℓ-1}`; the second follows from
+the first, from `β̃(c) = d` and from `β̃(u v^{ℓ-2}) = v^{ℓ-1}`, the invariants of weight `ℓ - 1`
+and degree `2ℓ - 3` being spanned by `u v^{ℓ-2}`. (Voevodsky Lemmas 6.13 and 6.15, whose printed
+statements have `u` and `v` interchanged. HW 15.16 uses the classes `u v^{ℓ-2}` and `v^{ℓ-1}`
+themselves, the negatives of the restrictions of `c` and `d`.)
 
 The proof of the theorem: the normalizer `G = μ_ℓ ⋊ Aut(μ_ℓ)` of `μ_ℓ` in `Σ_ℓ` has index
 `(ℓ-2)!`, prime to `ℓ`, so a transfer argument identifies the cohomology of `BΣ_ℓ` with a direct
@@ -535,8 +562,8 @@ Define `A_{*,*}` as the bigraded `H^{*,*}`-module of left `H^{*,*}`-linear maps
 `A_{-p,-q}`. Since `A^{*,*}` is free with finitely many basis elements in each bidegree, `A^{*,*}`
 is recovered as the dual of `A_{*,*}`. The coproduct `ψ^*` of §3.1 makes `A_{*,*}` a ring.
 
-Define the generators through the action on `H^{*,*}(Bμ_ℓ, ℤ/ℓ)` (Voevodsky §12; the printed
-formulas (12.3) to (12.5) there have `u` and `v` interchanged): for `φ ∈ A^{*,*}`,
+Define the generators through the action on `H^{*,*}(Bμ_ℓ, ℤ/ℓ)` (Voevodsky §12, formulas (12.4) and (12.5); the printed
+coaction formula (12.3) and its companion have `u` and `v` interchanged): for `φ ∈ A^{*,*}`,
 
 `φ(v) = Σ_{i ≥ 0} ⟨ξ_i, φ⟩ v^{ℓ^i}`, `φ(u) = ⟨ξ_0, φ⟩ u + Σ_{i ≥ 0} ⟨τ_i, φ⟩ v^{ℓ^i}`.
 
@@ -585,15 +612,17 @@ structure, and a right unit `η_R : H^{*,*} → A_{*,*}`, `⟨η_R(a), φ⟩ = �
 
 For a sequence `E = (ε_0, ε_1, …)` of zeros and ones and a sequence `R = (r_1, r_2, …)` of
 nonnegative integers, both almost everywhere zero, let `ρ(E, R) ∈ A^{*,*}` be the element of the
-basis dual to the monomial basis of §3.2 that is dual to `τ^E ξ^R` (Voevodsky §13). Put
+basis dual to the monomial basis of §3.2 that is dual to `τ^E ξ^R` (Voevodsky §13, whose
+proofs are written for `ℓ = 2` and refer to Milnor's for odd `ℓ`; the statements below are for
+all `ℓ`). Put
 `Q(E) = ρ(E, 0)` and `P^R = ρ(0, R)`. The **Milnor operation** `Q_i` is `Q(E)` for `E` the `i`-th
 unit sequence, the dual of `τ_i`; and `q_i`, for `i ≥ 1`, is `P^R` for `R` the `i`-th unit
 sequence, the dual of `ξ_i`. Prove:
 
 - `Q_i` has bidegree `(2ℓ^i - 1, ℓ^i - 1)` and `q_i` has bidegree `(2ℓ^i - 2, ℓ^i - 1)`;
 - `P^{(n, 0, 0, …)} = P^n` (Voevodsky Lemma 13.1), and `ρ(E, R) = Q(E) P^R` (Proposition 13.2);
-- `Q_0 = β` (Lemma 13.5) and `Q_i = q_i β - β q_i` for `i ≥ 1` (Proposition 13.6; HW Lemma 13.11
-  and (13.10));
+- `Q_0 = β` (Lemma 13.5) and `Q_i = q_i β - β q_i` for `i ≥ 1` (Proposition 13.6, in the form
+  `q_i Q_0 = Q_0 q_i + Q_i` of its proof; HW Definition 13.10 and Lemma 13.11);
 - `Q_i² = 0` and `Q_i Q_j = -Q_j Q_i` for all `i`, `j`;
 - on the cohomology of `Bμ_ℓ`: `Q_i(u) = v^{ℓ^i}`, `Q_i(v) = 0`, `q_i(v) = v^{ℓ^i}`, `q_i(u) = 0`;
 - the `Q_i` are linear over the diagonal subring `⊕_n H^{n,n}` of `H^{*,*}`, up to the sign
@@ -603,8 +632,10 @@ sequence, the dual of `ξ_i`. Prove:
 
 - `Q_1 = P^1 β - β P^1` and `Q_{i+1} = P^{ℓ^i} Q_i - Q_i P^{ℓ^i}`.
 - `P^r Q_i = Q_i P^r + Q_{i+1} P^{r-ℓ^i}` for all `r` and `i`.
-- Each `Q_i` is a derivation: `Q_i(xy) = Q_i(x) y + (-1)^p x Q_i(y)` for `x` of degree `p`. The
-  `Q_i` generate an exterior algebra over `ℤ/ℓ` inside `A^{*,*}`.
+- Each `Q_i` is a derivation: `Q_i(xy) = Q_i(x) y + (-1)^p x Q_i(y)` for `x` of degree `p`, the
+  sign being that of a derivation of odd degree (HW Lemma 13.11 prints the formula without it).
+  The same formula holds for external products. The `Q_i` generate an exterior algebra over
+  `ℤ/ℓ` inside `A^{*,*}`.
 - `β P^b = P^b β - P^{b-1} Q_1 + P^{b-1-ℓ} Q_2 - P^{b-1-ℓ-ℓ²} Q_3 + ⋯`, a finite sum.
 
 **`ℓ = 2`** (Voevodsky Proposition 13.4 and Example 13.7; HW Lemma 13.13, Corollary 13.14, Remark
@@ -613,12 +644,15 @@ sequence, the dual of `ξ_i`. Prove:
 - `Q_1 = Sq³ + Sq² Sq¹`.
 - `P^r Q_k = Q_k P^r + Q_{k+1} P^{r-2^k}
    + Σ_{j ≥ 1, j ≤ k} ρ^j Q_{k-j} Q_{k-j+1} ⋯ Q_k P^{r - (2^j - 1) 2^{k-j}}`.
-  In particular `Sq⁴ Q_1 + Q_1 Sq⁴ = Q_2 + ρ Q_0 Q_1 Sq²`.
+  In particular `Sq⁴ Q_1 + Q_1 Sq⁴ = Q_2 + ρ Q_0 Q_1 Sq²`. (The general term printed in HW
+  Lemma 13.13 has `Q_j ⋯ Q_k`; the form above is the one that agrees with the two explicit terms
+  given there and with the bidegrees.)
 - If `Q_j(x) = 0` for all `j < k`, then `Q_{k+1} P^{r-2^k}(x) = P^r Q_k(x) + Q_k P^r(x)` for all
   `r`, and in particular `Q_{k+1}(x) = P^{2^k} Q_k(x) + Q_k P^{2^k}(x)`.
 - The `Q_i` are not derivations: `Q_1(xy) = Q_1(x) y + x Q_1(y) + ρ β(x) β(y)`, and in general
   `Q_i(xy) = Q_i(x) y + x Q_i(y) + ρ Σ c_{E,F} Q(E)(x) Q(F)(y)`, the sum over pairs of nonempty
-  subsets `E`, `F` of `{0, …, i-1}` with coefficients `c_{E,F} ∈ H^{*,*}`. Consequently
+  subsets `E`, `F` of `{0, …, i-1}` with coefficients `c_{E,F} ∈ H^{*,*}`; the subsets are
+  nonempty because the terms with `E` or `F` empty are the first two. Consequently
   `Q_i(xy) = Q_i(x) y + x Q_i(y)` whenever `Q_j(x) = 0` for all `j < i`, or `Q_j(y) = 0` for all
   `j < i`.
 
@@ -695,7 +729,7 @@ the reductions of `t̃_N` and `t_N` modulo `ℓ`.
 ### 4.2 Q_n on the Thom class and the characteristic number s_d
 
 **Operations on Thom classes (Voevodsky Theorem 14.2, Corollaries 14.3 and 14.4; HW Lemma
-13.17).** Let `E` be a vector bundle of rank `s` on a smooth scheme `X`, with Chern roots
+13.17).** Let `E` be a vector bundle of rank `s` on a smooth quasi-projective scheme `X`, with Chern roots
 `t_1, …, t_s`, and `t̄_E` its Thom class modulo `ℓ`. For `φ ∈ A^{*,*}` there is a characteristic
 class `c_φ(E) ∈ H^{*,*}(X, ℤ/ℓ)` with `φ(t̄_E) = c_φ(E) · t̄_E`. Prove:
 
@@ -718,18 +752,27 @@ perfect field it is part of the theorem below, whose proof produces the integer 
 **Theorem (HW Theorem 13.20).** Let `Y` be smooth projective of pure dimension `d = ℓ^n - 1` with
 `n ≥ 1`. Then `s_d(Y) = c ℓ` for an integer `c`, and with `N`, `t̃` and `v` as in §4.1,
 
-`Q_n(t̃) = ± c · v` in `H̃^{2(d+s)+1,d+s}(Th_Y(N)/T^{d+s}, ℤ/ℓ)`,
+`Q_n(t̃) = c · v` in `H̃^{2(d+s)+1,d+s}(Th_Y(N)/T^{d+s}, ℤ/ℓ)`.
 
-with a sign that depends only on the sign conventions for `β`, `Q_n` and `s_d(N) = -s_d(T_Y)`.
 In particular `Q_n(t̃)` is a unit multiple of `v` exactly when `s_d(Y)` is not divisible by `ℓ²`.
+The sign is for the following conventions: `Q_n = q_n β - β q_n` (§3.3); the reduced motive
+functor carries the cofibre sequence `(τ, p, δ)` of §4.1 to a distinguished triangle; and
+`𝕃^m → 𝕃^m → ℤ/ℓ(m)[2m] → 𝕃^m[1]`, with maps `ℓ`, reduction and `β̃`, is distinguished. If one of
+the two connecting maps `δ`, `β̃` is taken with the opposite sign the formula reads
+`Q_n(t̃) = -c · v`. The uses of the theorem in §§4.4 and 4.5 need `Q_n(t̃)` only up to a sign
+that does not depend on `Y`.
 
 Proof. `β(t̃) = 0` because `t̃` is the reduction of an integral class, so
-`Q_n(t̃) = ± β q_n(t̃)`. By the second formula above `p^* q_n(t̃) = q_n(t̄_N) = s_d(N) t̄_N`, the
-reduction of the integral class `s_d(N) · t_N`. The square formed by `p`, `s_d(N) · t_N`,
-`q_n(t̃)` and reduction modulo `ℓ` extends to a morphism from the triangle of the cofibre sequence
-of §4.1 to the Bockstein triangle `𝕃^{d+s} → 𝕃^{d+s} → ℤ/ℓ(d+s)[2d+2s] → 𝕃^{d+s}[1]`. The induced
-endomorphism `c'` of `𝕃^{d+s}` is an integer with `c' ℓ = τ^*(s_d(N) · t_N) = deg s_d(N)` by
-§4.1, so `c' = ± c`, and the right-hand square reads `β̃ q_n(t̃) = c' v`.
+`Q_n(t̃) = -β q_n(t̃)`. By the second formula above `p^* q_n(t̃) = q_n(t̄_N) = s_d(N) t̄_N`, the
+reduction of the integral class `s_d(N) · t_N`, a morphism `R̃_tr(Th_Y(N)) → 𝕃^{d+s}`. The
+square formed by `p`, `s_d(N) · t_N`, `q_n(t̃)` and reduction modulo `ℓ` therefore commutes, and
+it extends to a morphism from the triangle of the cofibre sequence of §4.1 to the Bockstein
+triangle with `m = d + s`. Its component on `𝕃^{d+s} = R̃_tr(T^{d+s})` is an integer `c'`. The
+square containing `τ` and multiplication by `ℓ` gives `c' ℓ = τ^*(s_d(N) · t_N) = deg s_d(N)` by
+§4.1, and `s_d(N) = -s_d(T_Y)` because `s_d` is additive and `[N] + [T_Y]` is trivial, so
+`s_d(Y) = -c' ℓ` is divisible by `ℓ` and `c' = -c`. The square containing `δ` and `β̃` gives
+`β̃ q_n(t̃) = c' v`, hence `β q_n(t̃) = -c v` and `Q_n(t̃) = c v`. (The proof printed in HW omits
+the two signs, which cancel.)
 
 *Needs:* §§0.2, 3.2, 3.3, 4.1; UnstableMotivicHomotopyTheory §§5.3, 5.4;
 AlgebraicCobordismAndDegreeFormulas §3.2.
@@ -740,7 +783,7 @@ AlgebraicCobordismAndDegreeFormulas §3.2.
   `P^1(x) = x^ℓ` after restriction along the zero section, where `t̄` restricts to `x`.
 - `s_j` is additive in `E` and `c_{n,ℓ-1}` is not; `q_n` is primitive for the coproduct while
   `P^n` satisfies the Cartan formula, which is the same distinction.
-- `Y = ℙ^{ℓ-1}`, `n = 1`: `s_{ℓ-1}(ℙ^{ℓ-1}) = ℓ`, so `c = 1` and `Q_1(t̃) = ± v ≠ 0`. For `ℓ = 2`
+- `Y = ℙ^{ℓ-1}`, `n = 1`: `s_{ℓ-1}(ℙ^{ℓ-1}) = ℓ`, so `c = 1` and `Q_1(t̃) = v ≠ 0`. For `ℓ = 2`
   this is `Y = ℙ¹` with `N = O(-1)²`.
 - `Y = ℙ^{ℓ^n - 1}` with `n ≥ 2`: `s_d = ℓ^n` is divisible by `ℓ²`, `c ≡ 0`, and `Q_n(t̃) = 0`.
 - `Q_n(t̃)` and `v` have the same bidegree: `(2s, s) + (2ℓ^n - 1, ℓ^n - 1) = (2(d+s) + 1, d + s)`
@@ -753,7 +796,8 @@ For a nonempty smooth scheme `X` over `k`, the **Čech simplicial scheme** `Č(X
 scheme with `Č(X)_n = X^{n+1}`, faces the projections and degeneracies the diagonals: the
 `0`-coskeleton of `X` (HW Definition 1.32). As a simplicial presheaf on `Sm/k`,
 `Č(X)(U)` is the simplicial set `Č(Hom(U, X))`, which is contractible when `Hom(U, X) ≠ ∅` and
-empty otherwise. Prove (HW Remark 1.32.1 and the paragraph before it):
+empty otherwise. Prove (HW Remark 1.32.1 and the paragraph before it; the last item is HW Lemma
+4.4):
 
 - for a smooth `Y`, the projection `Č(X) × Y → Y` is a global weak equivalence if and only if
   `Hom(Y, X) ≠ ∅`; in particular `Č(X) → Spec k` is one if and only if `X(k) ≠ ∅`;
@@ -790,10 +834,12 @@ smooth `Y` with `Hom(Y, X) ≠ ∅`, `Σ̃Č(X) ∧ Y_+` is contractible.
   proof: `Y ↦ H̃^{p,q}(Σ̃Č(X) ∧ Y_+, ℤ)` is a presheaf with transfers that vanishes on
   `Spec k(x)`, and restriction followed by transfer is multiplication by `e`.
 - For every bounded below complex `F` of étale sheaves on `Sm/k`, the map
-  `H^p_ét(k, F) → H^p_ét(Č(X), F)` is an isomorphism for all `p`; for instance for
-  `F = μ_ℓ^{⊗q}`. So the étale cohomology of `Σ̃Č(X)` vanishes. The proof compares the descent
-  spectral sequences of the covers `X ×_k k(x) → X` and `Spec k(x) → Spec k` for a point `x` with
-  `k(x)/k` finite separable.
+  `H^p_ét(k, F) → H^p_ét(Č(X), F)` is an isomorphism for all `p`; HW state this for the complexes
+  `ℤ(q)` and `ℤ/ℓ(q)`, and the case used downstream is `F = μ_ℓ^{⊗q}`. So the étale cohomology
+  of `Σ̃Č(X)` vanishes. The proof: a nonempty smooth `X` has a point `x` with `k(x)/k` finite
+  separable, so `X → Spec k` is an epimorphism of étale sheaves and `Č(X) → Spec k` is its Čech
+  nerve; compare the descent spectral sequences of the covers `X ×_k k(x) → X` and
+  `Spec k(x) → Spec k`.
 
 **Bockstein sequences (HW Corollary 1.38).** If `X` has a closed point of degree `ℓ`, then the
 groups `H̃^{*,*}(Σ̃Č(X), ℤ)` have exponent `ℓ`, the sequences
@@ -833,9 +879,11 @@ For a pointed motivic space `Z` and `i ≥ 0`, the **Margolis sequence** of `Q_i
 with all maps `Q_i`; it is a complex because `Q_i² = 0`. Its homology is the **Margolis
 homology** of `Z` for `Q_i`.
 
-A **`ν_i`-variety** is a smooth projective variety `Y` over `k` of pure dimension `d = ℓ^i - 1`
-with `s_d(Y)` not divisible by `ℓ²`. For `i = 0` the convention is `s_0(Y) = deg Y`, so a
-`ν_0`-variety is `Spec L` for a finite separable extension `L/k` of degree not divisible by `ℓ²`.
+The `ν_i`-varieties are those of NormVarietiesAndRostVarieties §0.2, including `i = 0`: a smooth
+projective variety `Y` of dimension `d = ℓ^i - 1` with `s_d(Y)` not divisible by `ℓ²`, where
+`s_0(Y) = deg Y`, so that a `ν_0`-variety is `Spec L` for a finite separable extension `L/k` of
+degree not divisible by `ℓ²` (HW Definition 1.17; HW treat `i = 0` separately, in Example
+13.21).
 
 **The contracting operation (HW Construction 13.22).** Let `i ≥ 1`, let `Y` be smooth projective
 of pure dimension `d = ℓ^i - 1`, let `X` be smooth and `Y → X` a morphism, and take `N`, `τ`,
@@ -844,44 +892,53 @@ of pure dimension `d = ℓ^i - 1`, let `X` be smooth and `Y → X` a morphism, a
 
 `Σ̃Č(X) ∧ (Th_Y(N)/T^{d+s}) ≃ Σ̃Č(X) ∧ Σ_s T^{d+s}`.
 
-Define `Φ : H̃^{p,q}(Σ̃Č(X), ℤ/ℓ) → H̃^{p-2d-1,q-d}(Σ̃Č(X), ℤ/ℓ)` as multiplication by `t̃`, into
-`H̃^{p+2s,q+s}(Σ̃Č(X) ∧ (Th_Y(N)/T^{d+s}))`, followed by this equivalence and the suspension
-isomorphism. The last two together send `v · x` to `x`.
+Define `Φ : H̃^{p,q}(Σ̃Č(X), ℤ/ℓ) → H̃^{p-2d-1,q-d}(Σ̃Č(X), ℤ/ℓ)` as the external product
+`x ↦ x ∧ t̃`, into `H̃^{p+2s,q+s}(Σ̃Č(X) ∧ (Th_Y(N)/T^{d+s}))`, followed by the inverse `Ψ` of the
+isomorphism `x ↦ x ∧ v`, which is the composite of the suspension isomorphisms with the
+equivalence above.
 
 **Proposition (HW Proposition 13.23, Lemma 13.23.1).** In this situation write `s_d(Y) = c ℓ`.
-Then for all `x ∈ H̃^{*,*}(Σ̃Č(X), ℤ/ℓ)`:
+Then for all `x ∈ H̃^{p,q}(Σ̃Č(X), ℤ/ℓ)`:
 
-- `Q_i(t̃ · x) = Q_i(t̃) · x + t̃ · Q_i(x)`;
-- `Q_i Φ(x) - Φ Q_i(x) = ± c x`, with the sign of §4.2.
+- `Q_i(x ∧ t̃) = Q_i(x) ∧ t̃ + (-1)^p x ∧ Q_i(t̃)`;
+- `Q_i Φ(x) - Φ Q_i(x) = (-1)^p c x`.
 
 For `ℓ` odd the first is the derivation property. For `ℓ = 2` it follows from §3.3 once
 `Q_e(t̃) = 0` for `e < i`: this class lies in a group that maps injectively under `p^*`, because
 `H̃^{a,b}(Σ_s T^{d+s}) = 0` in its bidegree for weight reasons, and `p^* Q_e(t̃) = Q_e(t̄_N) = 0`
-by §4.2. The second follows from the first and `Q_i(t̃) = ± c v`.
+by §4.2. For the second, `Q_i` commutes with `Ψ`: `Q_i(v) = 0`, because `v` is pulled back from
+the class `σ_s ι_{d+s}` and `Q_i(ι_{d+s})` lies in `H^{2ℓ^i-1,ℓ^i-1}(k, ℤ/ℓ) = 0`, so
+`Q_i(x ∧ v) = Q_i(x) ∧ v` by the first formula with `v` in place of `t̃`, whose correction terms
+for `ℓ = 2` vanish for the same reason. Then
+`Q_i Φ(x) = Ψ(Q_i(x ∧ t̃)) = Φ Q_i(x) + (-1)^p c Ψ(x ∧ v)` by §4.2. (HW state the second formula
+without the sign `(-1)^p`.)
 
 **Theorem (HW Theorem 13.24).** Let `X` be a smooth scheme over `k` and `i ≥ 0`. If there are a
 `ν_i`-variety `Y` and a morphism `Y → X`, then the Margolis sequence of `Q_i` on
 `H̃^{*,*}(Σ̃Č(X), ℤ/ℓ)` is exact.
 
-Proof. For `i ≥ 1`, `c` is a unit modulo `ℓ`, and if `Q_i(x) = 0` then
-`x = ± c^{-1} Q_i(Φ(x))`. For `i = 0`, `Q_0 = β`: by §4.3 the groups `H̃^{*,*}(Σ̃Č(X), ℤ_{(ℓ)})`
+Proof. For `i ≥ 1`, `c` is a unit modulo `ℓ`, and if `Q_i(x) = 0` for `x` of degree `p` then
+`x = (-1)^p c^{-1} Q_i(Φ(x))`. For `i = 0`, `Q_0 = β`: by §4.3 the groups `H̃^{*,*}(Σ̃Č(X), ℤ_{(ℓ)})`
 are killed by the degree of `L/k`, hence by `ℓ` since they are `ℤ_{(ℓ)}`-modules and `ℓ²` does not
 divide the degree, and the Bockstein sequences of §4.3 with `ℤ_{(ℓ)}` coefficients splice to give
 exactness (HW Example 13.21).
 
 *Needs:* §§0.2, 3.3, 4.1, 4.2, 4.3; UnstableMotivicHomotopyTheory §§3.1, 5.3, 5.4;
-AlgebraicCobordismAndDegreeFormulas §3.2.
+AlgebraicCobordismAndDegreeFormulas §3.2; NormVarietiesAndRostVarieties §0.2.
 
 **Checks.**
 
 - The algebra behind the theorem: on a graded module, if `Q² = 0` and `QΦ - ΦQ` is multiplication
-  by a unit `c`, then `ker Q = im Q`, by `x = c^{-1} Q Φ x` for `Q x = 0`. Nothing else about `Φ`
-  is used.
+  by a unit on each homogeneous component, then `ker Q = im Q`, since a homogeneous `x` with
+  `Q x = 0` is a unit multiple of `Q Φ x`. Nothing else about `Φ` is used.
 - `Φ` has bidegree `(-2d - 1, -d)` and `Q_i` has bidegree `(2d + 1, d)` for `d = ℓ^i - 1`, so
   `Q_i Φ - Φ Q_i` preserves bidegree.
 - If `X(k) ≠ ∅` the theorem is empty, the groups being zero. If the hypothesis is weakened to a
   variety `Y` with `s_d(Y)` divisible by `ℓ²`, the argument gives `Q_i Φ = Φ Q_i` and no
   conclusion.
+- Signs: `Φ` and `Q_i` have odd degree, and for `ℓ` odd the formula with `(-1)^p` is the only
+  one compatible with applying `Q_i` twice: from `Q_i Φ = Φ Q_i + (-1)^p c` on degree `p`,
+  `0 = Q_i² Φ(x) = Q_i Φ Q_i(x) + (-1)^p c Q_i(x) = (-1)^{p+1} c Q_i(x) + (-1)^p c Q_i(x)`.
 - The Margolis homology of `Bμ_ℓ` for `Q_i` is not zero (§3.3 Checks): the theorem is special to
   the spaces `Σ̃Č(X)`.
 - For `ℓ = 2`, `i = 1`, a conic `Y = X` without rational point is a `ν_1`-variety, since
@@ -900,21 +957,32 @@ Recall `H^{p,q}(Č(X), R) = Hom_DM(E, R(q)[p])`.
 `Q_n(α) = 0`. Let `M` be an object of `DM` with morphisms `λ : R_tr(X) → M` and `y : M → E` such
 that `y ∘ λ = π` and `α ∘ y = 0`. Then `λ ∘ τ' : 𝕃^d ⊗ E → M` is nonzero.
 
-HW state the theorem in the category of motives over `Č(X)`, whose unit object corresponds to `E`
-and in which `Hom(A, B)` for objects coming from `k` is `Hom_DM(E ⊗ A, B)`; the statement above is
-its form in `DM`, and the proof is the same.
+HW state the theorem in the category `DM(Č(X))` of motives over `Č(X)`, with `M` an object
+there. The statement above is its form in `DM`: the functor `Lc_#` of NormResidueIsomorphism
+§4.4 (HW Proposition 6.23) identifies `DM(Č(X))` with the full subcategory of objects `M` of
+`DM` with `E ⊗ M ≅ M`, sending the unit to `E`, the motive of `X` over `Č(X)` to `R_tr(X)` and
+the fundamental class to `τ'`, and `α` corresponds to a map `E → R(q)[p]` by adjunction. So the
+statement above, which allows every object `M` of `DM`, contains HW's, and it is in HW's form that
+the theorem is applied (HW Proposition 5.16, with `M` a symmetric power of a motive over
+`Č(X)`).
 
 Proof. Let `M'` be the fibre of `α : E → R(q)[p]`. Since `α y = 0`, `y` factors through `M'`, and
-it suffices to treat `M = M'`. By §4.3 and cancellation,
+it suffices to treat `M = M'`. Let `F` be the cone of the augmentation `E → R`. By §4.3,
+`F ⊗ R_tr(Y) = 0` for every smooth projective `Y` with a map to `X`, in particular for
+`Y = X^{m+1}`; since these `R_tr(Y)` are dualizable (MotivesAndAlgebraicCycles §4.18),
+`Hom(A ⊗ R_tr(Y), F[i]) = Hom(A, R_tr(Y)^∨ ⊗ F[i]) = 0`. The motive `E` is the sequential
+homotopy colimit of its skeleta, each an iterated extension of shifts of the `R_tr(X^{m+1})`, so
+the Milnor sequence gives `Hom(A ⊗ E, F[i]) = 0` for every `A` and `i`. Hence, with cancellation,
 `Hom(𝕃^d ⊗ E, E) = Hom(𝕃^d ⊗ E, R) = H^{-2d,-d}(Č(X), R) = 0`, and likewise
 `Hom(𝕃^d ⊗ E[1], E) = 0`. So `π τ' = 0` and `π` extends uniquely to
 `π̃ : cone(τ') → E`. If `λ τ'` were zero, `λ` would extend to `cone(τ') → M'`, whose composite to
 `E` is `π̃` by uniqueness, giving `α π̃ = 0`. It therefore suffices to show `α π̃ ≠ 0`. Under the
 Thom isomorphism and cancellation,
 `Hom(cone(τ'), R(q)[p]) = H̃^{p+2s,q+s}((Th_X(N)/T^{d+s}) ∧ Č(X)_+, R)`, and `α π̃` corresponds
-to `t̃ · α`. By §4.4 (the first formula of the Proposition, whose proof applies to `Č(X)_+` in
-place of `Σ̃Č(X)`) and §4.2, `Q_n(t̃ · α) = Q_n(t̃) · α = ± c v · α` with `c` a unit. Finally
-`v · α = δ^*(σ_s ι_{d+s} · α)`, and `δ^*` is injective on this class: the preceding term of the
+to `α ∧ t̃`. By §4.4 (the first formula of the Proposition, whose proof applies to `Č(X)_+` in
+place of `Σ̃Č(X)`) and §4.2, `Q_n(α ∧ t̃) = (-1)^p α ∧ Q_n(t̃) = (-1)^p c α ∧ v` with `c` a unit.
+Finally `α ∧ v` is the image under `δ^*` of the suspension of `α ∧ ι_{d+s}`, a nonzero class, and
+`δ^*` is injective on this class: the preceding term of the
 exact sequence is `H̃^{p+2(d+s),q+d+s}(Th_X(N) ∧ Č(X)_+) = H^{p+2d,q+d}(X, R)`, using
 `Th_X(N) ∧ Č(X)_+ ≃ Th_X(N)`, and this group is zero because `p + 2d > (q + d) + dim X`.
 
@@ -1047,17 +1115,41 @@ functor `LS^G = S^G ∘ L^res` on simplicial radditive presheaves on `Norm`, and
 - `LS^G` preserves global weak equivalences (HW Proposition 14.17);
 - `S^G` sends Nisnevich-local equivalences between simplicial ind-normal schemes to
   Nisnevich-local equivalences, so `LS^G` preserves them (HW Proposition 14.18, Corollary 14.19);
-- for a vector bundle `V → X`, `S^G V → S^G X` is an `𝔸¹`-local equivalence (HW Lemma 14.20);
+- for a vector bundle `V → X` on a normal `X`, of rank that may vary between the connected
+  components of `X`, `S^G V → S^G X` is an `𝔸¹`-local equivalence (HW Lemma 14.20, whose proof
+  does not use the rank): the scaling action `V × 𝔸¹ → V` induces a `G`-equivariant map
+  `V^m × 𝔸¹ → V^m` and hence an `𝔸¹`-homotopy on `S^G V` from the identity to the composite of
+  the projection with the zero section;
 - `S^G` sends `𝔸¹`-local equivalences between simplicial ind-normal schemes to `𝔸¹`-local
   equivalences, so `LS^G` preserves them (HW Proposition 14.21, Corollary 14.22).
 
-The proofs use that each class of equivalences is the smallest `Δ̄`-closed class containing its
-generators (UnstableMotivicHomotopyTheory §§0.4, 1.1, 2.1) and that `S^G` commutes with filtered
-colimits and preserves the generating equivalences. Deduce that `S^G_tr` induces a functor on the
-`𝔸¹`-local homotopy category of simplicial ind-objects of `Cor(Norm, R)`, compatible with
-`R_tr`: `S^G_tr R_tr(V) = R_tr(S^G V)`.
+The functor `S^G` commutes with filtered colimits and does not preserve finite coproducts
+(§5.1), so the class of maps `f` of simplicial ind-normal schemes for which `S^G(f)` is an
+equivalence of a given kind is weakly `Δ̄`-closed, and need not be closed under finite
+coproducts (UnstableMotivicHomotopyTheory §0.4, target 2). The proofs therefore run as follows.
 
-*Needs:* §§5.1, 5.2; UnstableMotivicHomotopyTheory §§0.2, 0.3, 0.4, 1.1, 2.1, 5.1.
+- *Global.* A functor on ind-normal schemes commuting with filtered colimits preserves global
+  weak equivalences between simplicial objects (UnstableMotivicHomotopyTheory §0.4, target 4).
+  This gives the first two items.
+- *Nisnevich.* Let `𝓔` be the class of `f` with `S^G(f)` a Nisnevich-local equivalence. It is
+  weakly `Δ̄`-closed. It contains `s_Q` for every elementary distinguished square `Q`: evaluated
+  on a hensel local scheme, `S^G(s_Q)` is a weak equivalence, because `S^G` of the square is
+  again a pushout of sets along an injection there (HW, proof of Proposition 14.18). Hence `𝓔`
+  contains all Nisnevich-local equivalences between simplicial ind-normal schemes, by
+  UnstableMotivicHomotopyTheory §1.2, target 7.
+- *`𝔸¹`.* Let `𝓔` be the class of `f` with `S^G(f)` an `𝔸¹`-local equivalence. It is weakly
+  `Δ̄`-closed and contains the maps `s_Q` by the previous step. It contains the maps
+  `(X × 𝔸¹) ⨿ c → X ⨿ c`, which are vector bundles of rank `1` over `X` and `0` over `c`, by the
+  fourth item. Hence it contains all `𝔸¹`-local equivalences between simplicial ind-normal
+  schemes, by UnstableMotivicHomotopyTheory §2.1, target 7.
+
+(HW argue through closure under finite coproducts, which the preimage class of a functor that
+does not preserve coproducts need not have; the argument above uses only the closure properties
+that preimages do have.) Deduce that `S^G_tr` induces a functor on the `𝔸¹`-local homotopy
+category of simplicial ind-objects of `Cor(Norm, R)`, compatible with `R_tr`:
+`S^G_tr R_tr(V) = R_tr(S^G V)`.
+
+*Needs:* §§5.1, 5.2; UnstableMotivicHomotopyTheory §§0.2, 0.3, 0.4, 1.2, 2.1, 5.1.
 
 **Checks.**
 
@@ -1077,9 +1169,14 @@ Nisnevich sheaf associated with the radditive presheaf `X ∪_U pt`, the reflexi
 
 - **Theorem (HW Theorem 14.23).** There are Nisnevich-local equivalences
   `(S̃^G)^*(X/U) ≃ (S̃^G)^*(X ∪_U pt) → S^G X/(S^G X - S^G Z)`.
-- For a finite group `G`, a subgroup `H`, and `G`-schemes as in HW Lemma 14.23.1 and Proposition
-  14.24, the corresponding statements for quotients by `G` of induced `G`-schemes, which are the
-  inductive step of the theorem.
+- **Lemma (HW Lemma 14.23.1).** For a subgroup `H ⊆ G` and `Y` in `G-Norm`, the map
+  `Y/H → Y/G` is étale on `W/H`, where `W ⊆ Y` is the open locus of points whose stabilizer in
+  `G` is contained in `H`. This is the step of the theorem that produces Nisnevich covers of
+  `S^G X - S^G Z`.
+- **Proposition (HW Proposition 14.24).** For `T` in `G-Norm` and a `G`-invariant open
+  `V ⊆ T`, the map `(/G)^* L^res(T ∪_V pt) → (/G)^*(T ∪_V pt)` is a global weak equivalence; and
+  if `T → pt` is an `𝔸¹`-local equivalence after applying `(/G)^*`, then `(/G)^*(T ∪_V pt)` is
+  `𝔸¹`-locally equivalent to the simplicial suspension of `V/G`.
 - **Theorem (HW Theorem 14.25).** `LS̃^G(X ∪_U pt) → S̃^G(X ∪_U pt)` is a Nisnevich-local
   equivalence.
 
@@ -1087,9 +1184,9 @@ For the second theorem define a **`G`-local hensel scheme** as a `G`-scheme whos
 scheme is a finite disjoint union of hensel local schemes and whose quotient by `G` is hensel
 local, and a **Nisnevich `G`-local equivalence** as a map of simplicial presheaves on `G-Norm`
 that is a weak equivalence on every `G`-local hensel scheme (HW Definition 14.26). Prove that
-`(/G)^*` sends Nisnevich `G`-local equivalences of radditive presheaves to Nisnevich-local
-equivalences, and that `P` sends the relevant maps to Nisnevich `G`-local equivalences
-(HW Lemmas 14.28 and 14.29).
+`(/G)^*` sends Nisnevich `G`-local equivalences between simplicial ind-objects of `G-Norm_+` to
+Nisnevich-local equivalences, and that `P` sends the relevant maps to Nisnevich `G`-local
+equivalences (HW Lemmas 14.28 and 14.29).
 
 Consequence used in Layer 6: for `X = 𝔸ⁿ`, `U = 𝔸ⁿ - 0`, the reduced motive of
 `S^G(𝔸ⁿ)/(S^G 𝔸ⁿ - S^G 0) = ((𝔸ⁿ)^m/G)/(((𝔸ⁿ)^m - 0)/G)` is `S^G_tr(𝕃ⁿ)`.
@@ -1131,55 +1228,168 @@ the identity and **odd** if it is `-1` (HW Definition 14.30). Prove:
 - **Corollary (HW Corollary 14.35).** For `T = 𝕃^a[b]` the cone of
   `η : (S^ℓ_tr T)[1] → S^ℓ_tr(T[1])` is `T^{⊗ℓ}[2]` for `b` even and `T^{⊗ℓ}[ℓ]` for `b` odd.
 
-With `R = ℤ/ℓ` and `k` of characteristic `0`, prove (HW Corollary 14.38) for `b ≥ 1`:
-
-- `S^ℓ_tr(R[b]) ≅ ⊕_{i=1}^{(b-1)/2} (R[b + 2i(ℓ-1)] ⊕ R[b + 2i(ℓ-1) + 1])` for `b` odd;
-- `S^ℓ_tr(R[b]) ≅ R[bℓ] ⊕ ⊕_{i=1}^{b/2 - 1} (R[b + 2i(ℓ-1)] ⊕ R[b + 2i(ℓ-1) + 1])` for `b` even;
-- the map `η : S^ℓ_tr(R[b])[1] → S^ℓ_tr(R[b+1])` is a split injection; for `b = 0` it is zero.
-
-Here `R[b]` is the reduced motive of the simplicial sphere `S^b_s`. The boundary map of the
-triangle vanishes for degree reasons when `b` is odd. When `b` is even it lies in a group
-isomorphic to `ℤ/ℓ` on which topological realization is injective, and its realization is zero by
-the computation of the homology of the `ℓ`-th symmetric power of a sphere (HW Example 14.37, from
-Nakaoka and Cartan).
-
-**Topological realization (HW 12.72).** For this, construct for `k` with an embedding in `ℂ` the
-realization functor from the full subcategory of `DM` generated under colimits and extensions by
-motives of smooth schemes to the derived category of `R`-modules, induced by
-`X ↦ C_*(X(ℂ), R)`: it is triangulated and monoidal, sends `R̃_tr(𝔸^m/(𝔸^m - 0))` to the reduced
-chains of `S^{2m}`, and sends `S^m_tr(𝕃^a[b])` to the reduced chains of the `m`-th reduced
-symmetric power of `S^{2a+b}`. A field of characteristic `0` is a filtered union of subfields
-that embed in `ℂ`, and the splitting statements above descend to such subfields.
+The objects `S^n_{a,b}(f)` and the triangles are built from termwise split short exact
+sequences of simplicial ind-objects of `Cor(Norm, R)`, naturally in `f`. Whether `η` is a split
+injection is decided in §5.6 for `T = R[b]` and in §6.3 for `T = 𝕃^a[b]` with `a ≥ 1`.
 
 *Needs:* §§5.2, 5.3; MotivesAndAlgebraicCycles §§4.2, 4.6, 4.9; Mathlib
 `CategoryTheory.Pretriangulated`, `CategoryTheory.SymmetricCategory`.
 
 **Checks.**
 
-- `R = ℤ/ℓ`: `S^ℓ_tr(R) = R`, `S^ℓ_tr(R[1]) = 0` and `S^ℓ_tr(R[2]) ≅ R[2ℓ]` (HW Example 14.36). The
-  even triangle for `X = R` reads `R[1] → R[1] → 0 → R[2]`, with first map an isomorphism; the odd
-  triangle for `X = R[1]` reads `R[2ℓ-1] → 0 → S^ℓ_tr(R[2]) → R[2ℓ]`.
-- The formulas for `b = 1, 2, 3` give `0`, `R[2ℓ]`, `R[2ℓ+1] ⊕ R[2ℓ+2]`, and the corollary gives
-  the same by induction: the cone for `T = R[2]` is `T^{⊗ℓ}[2] = R[2ℓ+2]`.
-- For `ℓ = 2` and `b = 2`: `S²` of the 2-sphere is `ℂP²`, with reduced homology in degrees `2` and
-  `4`; `S̃²_tr(R[2]) = R[4]` is the part not already in `S̃¹`.
+- For `X = R` the even triangle reads `R[1] → R[1] → S^ℓ_tr(R[1]) → R[2]`, since `S^ℓ_tr(R) = R`;
+  §5.6 shows that the first map is an isomorphism, so `S^ℓ_tr(R[1]) = 0` and `η = 0`.
 - `(ℓ-1)!` invertible does not allow `S^ℓ_tr(X) ≃ X^{⊗ℓ}` for even `X`: for `X = 𝕃ⁿ` and
   `R = ℤ/ℓ`, §6.3 shows `S^ℓ_tr(𝕃ⁿ)` has `2n - 1` Tate summands.
+
+### 5.6 Topological realization and the symmetric powers of spheres
+
+This section decides when the triangles of §5.5 split. The method is HW's (12.72 and the proofs
+of Corollaries 14.38 and 15.27): a realization functor to chain complexes over `𝔽_ℓ` carries the
+triangles to triangles of chains on symmetric powers of spheres, whose homology was computed by
+Nakaoka, and it is faithful on the morphism groups that decide the splitting.
+
+**Symmetric powers of simplicial spheres (Nakaoka; HW Example 14.37).** For a pointed simplicial
+set `K` let `SP^m K = K^m/Σ_m`, formed degreewise, let `SP^{m-1} K → SP^m K` insert the base
+point, and let `S̃P^m K = SP^m K/SP^{m-1} K = K^{∧m}/Σ_m`. Let `S^n = Δ[n]/∂Δ[n]`. Prove:
+
+- `SP^m` and `S̃P^m` preserve weak equivalences of simplicial sets, and
+  `|SP^m K| ≅ SP^m |K|` (Dold);
+- for `n ≥ 1`, `H̃_e(S̃P^ℓ S^n, 𝔽_ℓ)` is one-dimensional for `e = n + 2i(ℓ-1)` with
+  `1 ≤ i ≤ n/2` and for `e = n + 2i(ℓ-1) + 1` with `1 ≤ i ≤ (n-1)/2`, and zero in every other
+  degree. Its total dimension is `n - 1`; for `n` even its top class has degree `nℓ`.
+
+Proof route for the second item. Write `ℝ^ℓ = ℝ ⊕ W` with `W` the reduced permutation
+representation of `Σ_ℓ` and `U = ℝ^n ⊗ W`. Then `|S̃P^ℓ S^n|` is the one-point compactification
+of `(ℝ^n ⊗ ℝ^ℓ)/Σ_ℓ`, which is `S^n ∧ (U^+/Σ_ℓ)`, and `U^+/Σ_ℓ` is the unreduced suspension of
+`S(U)/Σ_ℓ`; so `H̃_e(S̃P^ℓ S^n) = H̃_{e-n-1}(S(U)/Σ_ℓ)`. A point of `S(U)` fixed by an `ℓ`-cycle
+lies on the diagonal, which meets `U` in `0`, so all stabilizers have order prime to `ℓ`, and
+`H_*(S(U)/G, 𝔽_ℓ)` is the Borel equivariant homology of `S(U)` for every `G ⊆ Σ_ℓ` (Vietoris–Begle
+for the map from the Borel construction). A cyclic subgroup `C` of order `ℓ` acts freely, and its
+normalizer `N = C ⋊ Aut(C)` controls fusion in `Σ_ℓ` (Burnside, `C` being an abelian Sylow
+subgroup), so restriction from `Σ_ℓ` to `N` is an isomorphism on Borel cohomology, by the stable
+element formula applied to the Cartan–Leray spectral sequences. The lens space `L = S(U)/C` of
+dimension `d = n(ℓ-1) - 1` has `H_j(L, 𝔽_ℓ) = 𝔽_ℓ` for `0 ≤ j ≤ d`, identified with `H_j(BC, 𝔽_ℓ)`
+by the classifying map, and `c ∈ Aut(C) = 𝔽_ℓ^×` acts on `H_j` through `c^{⌈j/2⌉}` (on
+cohomology `u ↦ c u`, `v ↦ c v` as in §1.1). The `Aut(C)`-invariants are `j = 0` and
+`j ∈ {2i(ℓ-1) - 1, 2i(ℓ-1)}` for `i ≥ 1`, `j ≤ d`, which gives the list.
+
+**Effective correspondences (Suslin–Voevodsky, Theorem 6.8; HW Theorem 15.1).** Let `Y` be
+normal. If `char k = 0`, there is a morphism of presheaves of abelian monoids on `Norm`,
+`η_Y : S^∞(Y_+) → u ℤ_tr(Y)`, natural in `Y`, such that for every normal `X` the map
+`Hom(X_+, S^∞ Y_+) → ℤ_tr(Y)(X)` is a group completion: for connected `X`, morphisms
+`X → S^m Y` correspond to effective finite correspondences of degree `m` from `X` to `Y`. If
+`char k = p > 0`, the same holds for `ℤ[1/p]_tr(Y)` and the monoid `Hom(X_+, S^∞ Y_+)[1/p]`
+(HW Remark 15.1.1). Prove also the group completion lemma used with it: if `M` is a simplicial
+abelian monoid with `π_0 M` a group, the degreewise group completion `M → M^+` is a weak
+equivalence (HW, proof of Corollary 15.2, citing Whitehead, *Elements of Homotopy Theory*,
+X.2.2).
+
+**Base change.** For a field extension `k′/k`, `X ↦ X_{k′}` is a functor `Norm_k → Norm_{k′}`
+(normality is preserved because `k` is perfect) and, by pulling back relative cycles, an additive
+functor `Cor(Norm_k, R) → Cor(Norm_{k′}, R)`. Prove that it commutes with `S^G` and `S^G_tr`,
+because forming invariants of a finite group commutes with flat base change; that on simplicial
+ind-objects it preserves termwise split exact sequences and the global, Nisnevich-local and
+`𝔸¹`-local equivalences of §5.3, by the closure argument of §5.3 (it commutes with filtered
+colimits and finite coproducts and preserves elementary distinguished squares and products with
+`𝔸¹`); and that it carries `𝕃^a[b]`, the objects `S^n_{a,b}(f)`, the triangles and the maps `η` of
+§5.5 over `k` to those over `k′`.
+
+**Realization (HW 12.72).** Let `k ⊆ ℂ` and `R = ℤ/ℓ`. For a normal `X` over `k` let
+`Sing_an(X)` be the singular simplicial set of `X(ℂ)` with its analytic topology
+(EtaleHomotopyTypes §5.2), and extend `X ↦ R[Sing_an(X)]` along `X ↦ R[h_X]` to an `R`-linear
+colimit-preserving functor `Re_R` from simplicial presheaves of `R`-modules on `Norm` to
+simplicial `R`-modules. Construct the functor
+`t = N ∘ LRe_R ∘ u` from the `𝔸¹`-local homotopy category of simplicial ind-objects of
+`Cor(Norm, R)` (§5.3) to the derived category `D(𝔽_ℓ)`, where `u` forgets transfers
+(UnstableMotivicHomotopyTheory §5.1), `LRe_R` is the left derived functor and `N` the normalized
+chain complex, and prove:
+
+1. `Re_R` is left Quillen for the projective structures, and its left derived functor carries
+   `R[s_Q]` for every elementary distinguished square `Q` and `R[X × 𝔸¹ → X]` to weak
+   equivalences, so it is left Quillen for the `𝔸¹`-local structures
+   (UnstableMotivicHomotopyTheory §0.5 target 2). The map `s_Q` realizes to a weak equivalence
+   because `Q(ℂ)` is a homotopy pushout of spaces, the étale map being a local homeomorphism that
+   is bijective over the closed complement; `X(ℂ) × ℂ → X(ℂ)` is a homotopy equivalence
+   (Morel–Voevodsky §3.3, Lemma 3.4 and the `ℂ`-realization constructed after it, for `Sm/ℂ`).
+2. `t` is a triangulated functor; in particular it carries the triangles of §5.5 to
+   distinguished triangles of `D(𝔽_ℓ)`.
+3. For a pointed simplicial ind-object `V` of `Norm_+` whose realization `|Sing_an V|` is
+   connected there is a natural isomorphism `t(R̃_tr(V)) ≅ C̃_*(Sing_an V, 𝔽_ℓ)`, induced by the
+   graph map `V → u R̃_tr(V)`; and `Sing_an(S̃^m V) ≃ S̃P^m(Sing_an V)`. Proof route: by the
+   theorem on effective correspondences, `u ℤ̃_tr(V)` is the degreewise group completion of
+   `S^∞ V`; the realization of `S^m V` is `Sing(V(ℂ)^m/Σ_m)`, because `(X^m/Σ_m)(ℂ) = X(ℂ)^m/Σ_m`
+   for quasi-projective `X`, and this is weakly equivalent to `SP^m Sing_an(V)` by the first item
+   of Nakaoka's target; the group completion lemma, applied to `SP^∞` of a connected simplicial
+   set and to the realization of `S^∞ V`, identifies both group completions with the reduced free
+   simplicial abelian group on `Sing_an V`; reduction modulo `ℓ` is the cofibre of `ℓ`.
+4. Consequently, for `a, b ≥ 0` with `2a + b ≥ 1`, `t(𝕃^a[b]) ≅ 𝔽_ℓ[2a + b]` and
+   `t(S^ℓ_tr(𝕃^a[b])) ≅ C̃_*(S̃P^ℓ S^{2a+b}, 𝔽_ℓ)`, using the model
+   `V = S^b_s ∧ cone((𝔸^a - 0)_+ → 𝔸^a_+)` of `𝕃^a[b]`, whose realization is a `(2a+b)`-sphere, and
+   `S^ℓ_tr(R̃_tr V) = R̃_tr(S̃^ℓ V)` (§§5.2, 5.3). Also `t(R) = 𝔽_ℓ`.
+
+**Lemma (splitting).** Let `char k = 0`, `R = ℤ/ℓ`, `a, b ≥ 0` with `2a + b ≥ 1` and
+`T = 𝕃^a[b]`. Suppose that over `ℚ` the object `S^ℓ_tr(T)` is a finite direct sum of objects
+`𝕃^w[e]` with `0 ≤ w ≤ aℓ`. Then `η : S^ℓ_tr(T)[1] → S^ℓ_tr(T[1])` is a split injection over `k`
+with cokernel `T^{⊗ℓ}[2]` for `b` even and `T^{⊗ℓ}[ℓ]` for `b` odd.
+
+Proof. By base change it suffices to treat `k = ℚ ⊆ ℂ`. The first map `φ` of the triangle of §5.5
+for `X = T` lies in `Hom(𝕃^{aℓ}[c], S^ℓ_tr(T))` for some `c`. Since
+`Hom(𝕃^{aℓ}[c], 𝕃^w[e]) = H^{e-c+2(w-aℓ), w-aℓ}(k, R)` vanishes for `w < aℓ` and, for `w = aℓ`, is
+`R · id` if `e = c` and `0` otherwise, `φ` is a matrix of scalars, and `t(φ)` is the same matrix.
+By items 2 and 4 the realized triangle has terms with total homology of dimensions `2a + b - 1`,
+`2a + b` and `1`, by Nakaoka's computation, so its connecting map is zero and `t(φ) = 0`. Hence
+`φ = 0` and the triangle splits.
+
+**Corollary (HW Example 14.36 and Corollary 14.38).** Let `char k = 0` and `R = ℤ/ℓ`. Then
+`S^ℓ_tr(R[1]) = 0`, the map `η : S^ℓ_tr(R)[1] → S^ℓ_tr(R[1])` is zero, and for `b ≥ 1` the map
+`η : S^ℓ_tr(R[b])[1] → S^ℓ_tr(R[b+1])` is a split injection with
+`S^ℓ_tr(R[b+1]) ≅ S^ℓ_tr(R[b])[1] ⊕ R[bℓ + 2]` for `b` even and
+`S^ℓ_tr(R[b+1]) ≅ S^ℓ_tr(R[b])[1] ⊕ R[bℓ + ℓ]` for `b` odd. In closed form, for `b ≥ 1`:
+
+- `S^ℓ_tr(R[b]) ≅ ⊕_{i=1}^{(b-1)/2} (R[b + 2i(ℓ-1)] ⊕ R[b + 2i(ℓ-1) + 1])` for `b` odd;
+- `S^ℓ_tr(R[b]) ≅ R[bℓ] ⊕ ⊕_{i=1}^{b/2 - 1} (R[b + 2i(ℓ-1)] ⊕ R[b + 2i(ℓ-1) + 1])` for `b` even.
+
+Here `R[b]` is the reduced motive of the simplicial sphere `S^b_s`. Proof: for `b = 0` the first
+map of the even triangle for `X = R` is a scalar in `End(R[1]) = R`, and its realization is an
+isomorphism because `t(S^ℓ_tr(R[1])) = C̃_*(S̃P^ℓ S^1) = 0`; so it is an isomorphism, which gives
+`S^ℓ_tr(R[1]) = 0` and `η = 0`. For `b ≥ 1` apply the lemma with `a = 0`, inductively.
+
+*Needs:* §§1.1, 5.2, 5.3, 5.5; UnstableMotivicHomotopyTheory §§0.4, 0.5, 1.2, 2.1, 5.1;
+MotivesAndAlgebraicCycles §§4.1, 4.4, 4.6, 4.8a, 4.9; EtaleHomotopyTypes §5.2; Mathlib
+`SSet`, `SSet.toTop`, `TopCat.toSSet`, `AlgebraicTopology.alternatingFaceMapComplex`,
+`CategoryTheory.Pretriangulated`.
+
+**Checks.**
+
+- Nakaoka for `ℓ = 2`, `n = 2`: `SP²(S²) = ℂP²` and `S̃P²(S²) = ℂP²/ℂP¹ = S⁴`, homology `𝔽_2` in
+  degree `4 = nℓ`, as listed. For `n = 3`: `U^+/Σ_2` is the unreduced suspension of `ℝP²`, so the
+  classes are in degrees `5` and `6 = 3 + 2 + 1`, again as listed.
+- Nakaoka for `n = 1`: total dimension `0`, matching `SP^ℓ(S¹) ≃ S¹ ≃ SP^{ℓ-1}(S¹)`.
+- Euler characteristics: rationally `S̃P^ℓ S^n` has the homology of `S^{nℓ}` for `n` even and is
+  acyclic for `n` odd, and the listed classes have reduced Euler characteristic `1` and `0`.
+- The closed forms for `b = 1, 2, 3, 4` give `0`, `R[2ℓ]`, `R[2ℓ+1] ⊕ R[2ℓ+2]` and
+  `R[4ℓ] ⊕ R[2ℓ+2] ⊕ R[2ℓ+3]`, which the recursion reproduces, and `S^ℓ_tr(R[b])` has `b - 1`
+  summands, as `t` and Nakaoka's count require.
+- For `b = 0` the triangle does not split: the lemma needs `2a + b ≥ 1`, and indeed
+  `S^ℓ_tr(R) = R` has one summand while the dimension count `2a + b - 1` would give none.
+- Realization does not see the summands of lower weight: `Hom(R, 𝕃¹[-1]) = H^{1,1}(k) = k^×/k^{×ℓ}`
+  is killed by `t` when `k ⊆ ℂ`; the lemma only uses morphisms between summands of equal weight.
 
 ## Layer 6: Motivic classifying spaces and the uniqueness of βP^n
 
 ### 6.1 Infinite symmetric powers and Eilenberg–MacLane spaces
 
-**Theorem (HW Theorem 15.1; Suslin–Voevodsky, 6.8).** Let `char k = 0` and `Y` be
-normal. There is a morphism of presheaves of abelian monoids `η_Y : S^∞(Y_+) → u ℤ_tr(Y)`, natural
-in `Y`, such that for each `X` the map `Hom(X_+, S^∞ Y_+) → ℤ_tr(Y)(X)` is a group completion:
-morphisms `X → S^m Y` correspond to effective finite correspondences of degree `m` from `X` to
-`Y`. If `char k = p > 0`, the same holds for `ℤ[1/p]_tr(Y)` and the monoid
-`Hom(X_+, S^∞ Y_+)[1/p]` (HW Remark 15.1.1).
+The group completion `η_Y : S^∞(Y_+) → u ℤ_tr(Y)` of effective finite correspondences
+(HW Theorem 15.1, Suslin–Voevodsky 6.8) and the group completion lemma for simplicial abelian
+monoids are targets of §5.6.
 
 **Corollary (HW Corollary 15.2).** Let `char k = 0` and `Y` be a simplicial object of `Norm_+`
 such that for every normal `X` the simplicial set `Hom(X_+, S^∞ Y)` is connected, or its `π_0` is
-a group. Then `S^∞ Y → u ℤ_tr(Y)` is a global weak equivalence.
+a group. Then `S^∞ Y → u ℤ_tr(Y)` is a global weak equivalence: by §5.6 it is degreewise in `X`
+the group completion of a simplicial abelian monoid whose `π_0` is a group. If `char k = p > 0`,
+the same holds for `S^∞ Y[1/p]`, the colimit along multiplication by `p`, and `ℤ[1/p]_tr(Y)`
+(HW Remark 15.2.2).
 
 **Theorem (HW Theorem 15.3).** Let `char k = 0` and `n ≥ 1`, and let `K_n = u 𝕃ⁿ_ℤ` and
 `B_• K_n = u(𝕃ⁿ_ℤ[1])` be the spaces representing `H̃^{2n,n}(-, ℤ)` and `H̃^{2n+1,n}(-, ℤ)`. For
@@ -1200,7 +1410,7 @@ Prove also that for `i < ℓ` and `(ℓ-1)!` invertible in `R`, the summand
 `S^i_tr(𝕃ⁿ) ≅ 𝕃^{ni}` corresponds to the `i`-th power operation `x ↦ x^i`: the generator of
 `Hom(S^i_tr(𝕃ⁿ), 𝕃^{ni}) = R` is the class of the power map `K_n → K_{ni}`.
 
-*Needs:* §§0.1, 5.1, 5.2, 5.3, 5.5; UnstableMotivicHomotopyTheory §§5.1, 5.2;
+*Needs:* §§0.1, 5.1, 5.2, 5.3, 5.5, 5.6; UnstableMotivicHomotopyTheory §§5.1, 5.2;
 MotivesAndAlgebraicCycles §§4.1, 4.2, 4.8a.
 
 **Checks.**
@@ -1277,7 +1487,8 @@ representation of `C`, `(𝔸ⁿ)^ℓ = 𝔸ⁿ ⊕ W_n` with trivial action on 
 resulting descriptions of `S^C_tr(𝕃ⁿ)` and of `S^G_tr(𝕃ⁿ)` for `G = C ⋊ Aut(C)`
 (HW Proposition 15.22, Corollaries 15.23 and 15.25).
 
-**Theorem (HW Theorem 15.26).** For `R = ℤ/ℓ` and `n ≥ 1`,
+**Theorem (HW Theorem 15.26; Voevodsky, *Motivic Eilenberg–MacLane spaces*, Theorem 2.58).** For
+`R = ℤ/ℓ` and `n ≥ 1`,
 
 `S^ℓ_tr(𝕃ⁿ) ≃ ⊕_{j=1}^{n-1} (𝕃^{n+j(ℓ-1)} ⊕ 𝕃^{n+j(ℓ-1)}[1]) ⊕ 𝕃^{nℓ}`.
 
@@ -1293,12 +1504,16 @@ the map `η : S^ℓ_tr(𝕃^a[b])[1] → S^ℓ_tr(𝕃^a[b+1])` of §5.5 is a sp
 `S^ℓ_tr(𝕃^a[b+1]) ≅ S^ℓ_tr(𝕃^a[b])[1] ⊕ 𝕃^{aℓ}[bℓ + 2]` for `b` even,
 `S^ℓ_tr(𝕃^a[b+1]) ≅ S^ℓ_tr(𝕃^a[b])[1] ⊕ 𝕃^{aℓ}[bℓ + ℓ]` for `b` odd.
 
-In particular `S^ℓ_tr(𝕃^a[1]) ≅ ⊕_{i=1}^{a} (𝕃^{a+i(ℓ-1)}[1] ⊕ 𝕃^{a+i(ℓ-1)}[2])`. The boundary map
-of the triangle of §5.5 vanishes for weight reasons when `b` is odd, and by comparison with
-topology under the realization functor when `b` is even.
+In particular `S^ℓ_tr(𝕃^a[1]) ≅ ⊕_{i=1}^{a} (𝕃^{a+i(ℓ-1)}[1] ⊕ 𝕃^{a+i(ℓ-1)}[2])`. Proof: by
+induction on `b`, applying the splitting lemma of §5.6 to `T = 𝕃^a[b]`; its hypothesis holds over
+`ℚ` for `b = 0` by the theorem, all of whose summands have weight between `a` and `aℓ`, and is
+preserved by the inductive step, which adds a summand of weight `aℓ`. In the form stated by HW
+(Corollary 15.27), with `A = S^ℓ_tr(𝕃^a[1])`: for `b = 2c + 1`,
+`S^ℓ_tr(𝕃^a[b]) ≅ A[b-1] ⊕ ⊕_{i=1}^{c} (𝕃^{aℓ}[b + 2i(ℓ-1)] ⊕ 𝕃^{aℓ}[b + 2i(ℓ-1) + 1])`, and for
+`b ≥ 2` even, `S^ℓ_tr(𝕃^a[b]) ≅ S^ℓ_tr(𝕃^a[b-1])[1] ⊕ 𝕃^{aℓ}[bℓ]`.
 
-*Needs:* §§1.1, 1.2, 5.2, 5.3, 5.4, 5.5; UnstableMotivicHomotopyTheory §§3.1, 4.3, 5.1, 5.4;
-MotivesAndAlgebraicCycles §§4.6, 4.12, 4.13.
+*Needs:* §§1.1, 1.2, 5.2, 5.3, 5.4, 5.5, 5.6; UnstableMotivicHomotopyTheory §§3.1, 4.3, 5.1,
+5.4; MotivesAndAlgebraicCycles §§4.6, 4.12, 4.13.
 
 **Checks.**
 
@@ -1314,6 +1529,9 @@ MotivesAndAlgebraicCycles §§4.6, 4.12, 4.13.
   `Aut(C)`-invariants number `2n`, matching the Proposition with `d = n(ℓ-1)`: `1 + 2(n-1) + 1`.
 - The first case of the corollary with `b = 0` and the theorem give the stated formula for
   `S^ℓ_tr(𝕃^a[1])`, the term `i = a` being `𝕃^{aℓ}[1] ⊕ 𝕃^{aℓ}[2]`.
+- The recursion gives `S^ℓ_tr(𝕃^a[3]) ≅ A[2] ⊕ 𝕃^{aℓ}[2ℓ+1] ⊕ 𝕃^{aℓ}[2ℓ+2]`, the closed form with
+  `c = 1`. The number of summands of `S^ℓ_tr(𝕃^a[b])` is `2a + b - 1`, the dimension of the
+  homology of `S̃P^ℓ S^{2a+b}` in §5.6, which is the realization.
 
 ### 6.4 The Künneth formula for proper Tate motives
 
@@ -1459,9 +1677,9 @@ For `ℓ = 2` the argument simplifies: `H̃^{4n,2n}(K_n ∧ K_n, ℤ/2) = ℤ/2`
   uniqueness theorem (§6.6) together with the symmetric powers of Layer 5 to identify the
   cohomology operation arising from the symmetric power construction of the Rost motive with
   `βP^n` up to a unit.
-- NormVarietiesAndRostVarieties supplies the `ν_i`-varieties to which §§4.4 and 4.5 are applied;
-  this roadmap states those sections for an arbitrary `ν_i`-variety and uses nothing about norm
-  varieties.
+- NormVarietiesAndRostVarieties owns the definition of `ν_i`-varieties (its §0.2, used in §§4.4
+  and 4.5) and applies §§4.4 and 4.5 to the norm varieties it constructs; this roadmap states
+  those sections for an arbitrary `ν_i`-variety and uses nothing about norm varieties.
 
 ## Scope and ownership
 
@@ -1479,7 +1697,10 @@ This roadmap owns:
   variety as used for degrees, the Čech simplicial scheme `Č(X)` and its reduced suspension,
   Margolis homology and its vanishing, and the motivic degree theorem (Layer 4);
 - symmetric powers of normal schemes, of finite correspondences and of motives, with their
-  invariance and triangles (Layer 5);
+  invariance and triangles; Nakaoka's computation of the mod `ℓ` homology of the `ℓ`-th reduced
+  symmetric powers of simplicial spheres; the identification of effective finite
+  correspondences with morphisms to symmetric powers; and the realization functor from motives
+  over subfields of `ℂ` to chain complexes over `𝔽_ℓ` (Layer 5);
 - the motives of motivic Eilenberg–MacLane spaces as sums of symmetric powers, scalar weight and
   rank of operations, the motives of `(V - 0)/C` and `S^ℓ_tr(𝕃ⁿ)`, and the uniqueness of `βP^n`
   (Layer 6).
@@ -1562,6 +1783,15 @@ The following belong elsewhere.
 - §2.2: the classical Steenrod operations with their Cartan formula and Adem relations, and the
   Steenrod algebra `A_ℓ` with its admissible basis.
 
+### From TauCetiRoadmap.EtaleHomotopyTypes
+
+- §5.2: the Betti realization `Sing_an` of simplicial complex varieties, the singular simplicial
+  set of the analytic space of complex points, used for the realization functor of §5.6.
+
+### From TauCetiRoadmap.NormVarietiesAndRostVarieties
+
+- §0.2: the definition of `ν_i`-varieties, `i ≥ 0`, used in §§4.4 and 4.5.
+
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
 - §2.15: étale cohomology of fields as Galois cohomology and the Hochschild–Serre spectral
@@ -1581,14 +1811,25 @@ The following belong elsewhere.
   Mathematics Studies 200, Princeton University Press, 2019. Cited by the numbering of the
   authors' version of 27 June 2018: §1.5 (Definitions 1.32, 1.36, Lemmas 1.33 to 1.37, Corollary
   1.38, Definition 1.41), Chapter 13 (operations, Margolis homology, Theorems 13.18, 13.20, 13.24,
-  13.25), Chapter 14 (symmetric powers, Theorems 14.23, 14.25, 14.32, 14.34), Chapter 15
-  (Theorems 15.1, 15.3, 15.12, 15.26, 15.28, 15.33, 15.38).
+  13.25), 12.72 (topological realization), Chapter 14 (symmetric powers, Theorems 14.23, 14.25,
+  14.32, 14.34, Examples 14.36, 14.37, Corollary 14.38), Chapter 15 (Theorems 15.1, 15.3, 15.12,
+  15.26, 15.28, 15.33, 15.38, Corollaries 15.2, 15.27).
+- M. Nakaoka, *Cohomology mod `p` of the `p`-fold symmetric products of spheres*, J. Math. Soc.
+  Japan 9 (1957), 417–427; R. J. Milgram, *The homology of symmetric products*, Trans. Amer.
+  Math. Soc. 138 (1969), 251–265: the homology of `S̃P^ℓ S^n` in §5.6.
+- A. Dold, *Homology of symmetric products and other functors of complexes*, Ann. of Math. 68
+  (1958), 54–80: symmetric powers of simplicial sets preserve weak equivalences.
+- F. Morel and V. Voevodsky, *`𝔸¹`-homotopy theory of schemes*, Publ. Math. IHÉS 90 (1999),
+  45–143: §3.3, Lemma 3.4 and the `ℂ`-realization constructed after it.
+- G. W. Whitehead, *Elements of Homotopy Theory*, Graduate Texts in Mathematics 61, Springer,
+  1978: X.2.2, cited by HW for the group completion lemma.
 - V. Voevodsky, *Motivic cohomology with `ℤ/2`-coefficients*, Publ. Math. IHÉS 98 (2003),
   59–104: Theorem 2.11 (the collapse map), §3 (Margolis homology), Theorem 10.2 (Adem relations
   for `ℓ = 2`).
 - V. Voevodsky, *Motivic Eilenberg–MacLane spaces*, Publ. Math. IHÉS 112 (2010), 1–99;
-  [arXiv:0805.4432](https://arxiv.org/abs/0805.4432): symmetric powers of motives and the motives
-  of Eilenberg–MacLane spaces.
+  [arXiv:0805.4432](https://arxiv.org/abs/0805.4432), numbering of the arXiv version: Theorem 2.58
+  (the `ℓ`-th symmetric power of `𝕃ⁿ` over a perfect field of characteristic `≠ ℓ`), Lemma 2.75
+  and Theorem 2.76 (symmetric powers of split proper Tate objects).
 - V. Voevodsky, *On motivic cohomology with `ℤ/ℓ`-coefficients*, Ann. of Math. 174 (2011),
   401–438: the degree theorem and the uniqueness of `βP^n`.
 - A. Suslin and V. Voevodsky, *Singular homology of abstract algebraic varieties*, Invent. Math.
