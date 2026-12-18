@@ -83,6 +83,22 @@ theorem exists_bound_tendsto_leftProducts {X : Type u} [MetricSpace X] [CompactS
           f Filter.atTop := by
   sorry
 
+/-- README 1.2, the inductive convergence criterion on a completely metrizable space: for every
+open cover `𝒲` there are open covers, depending only on the earlier terms, such that if each
+homeomorphism of a sequence is close to the identity for the cover attached to the earlier terms,
+then the left products converge pointwise to a homeomorphism `f` that is `𝒲`-close to the
+identity, and their inverses converge pointwise to the inverse of `f`. -/
+theorem exists_cover_tendsto_leftProducts {X : Type u} [TopologicalSpace X]
+    [IsCompletelyMetrizableSpace X] {𝒲 : Set (Set X)} (h𝒲 : IsOpenCoverSet 𝒲) :
+    ∃ 𝒞 : List (X ≃ₜ X) → Set (Set X), (∀ l, IsOpenCoverSet (𝒞 l)) ∧
+      ∀ h : ℕ → (X ≃ₜ X), (∀ n, CoverClose (𝒞 ((List.range n).map h)) (h n) id) →
+        ∃ f : X ≃ₜ X, CoverClose 𝒲 f id ∧ ∀ x,
+          Filter.Tendsto (fun n => (((List.range (n + 1)).map h).foldl (fun g k => g.trans k)
+            (Homeomorph.refl X)) x) Filter.atTop (𝓝 (f x)) ∧
+          Filter.Tendsto (fun n => (((List.range (n + 1)).map h).foldl (fun g k => g.trans k)
+            (Homeomorph.refl X)).symm x) Filter.atTop (𝓝 (f.symm x)) := by
+  sorry
+
 /-- The inverse limit of a sequence of spaces (README Conventions). -/
 def InverseLimit (X : ℕ → Type u) (p : ∀ n, X (n + 1) → X n) : Type u :=
   {x : ∀ n, X n // ∀ n, p n (x (n + 1)) = x n}
@@ -120,22 +136,22 @@ theorem isCompletelyMetrizableSpace_of_isProperMap_surjective {X : Type u} {Y : 
 
 /-- A cell-like space (README 3.1): a nonempty compact metrizable space every map from which to
 an ANR is null-homotopic. -/
-def IsCellLike (K : Type u) [TopologicalSpace K] : Prop :=
+def IsCellLikeSpace (K : Type u) [TopologicalSpace K] : Prop :=
   Nonempty K ∧ CompactSpace K ∧ MetrizableSpace K ∧
     ∀ (P : Type u) [TopologicalSpace P], IsAbsoluteNeighborhoodRetract P →
       ∀ f : C(K, P), f.Nullhomotopic
 
 /-- README 3.1: the characterisation by neighbourhoods in an ANR. -/
-theorem isCellLike_iff_forall_nullhomotopic_inclusion {M : Type u} [TopologicalSpace M]
+theorem isCellLikeSpace_iff_forall_nullhomotopic_inclusion {M : Type u} [TopologicalSpace M]
     (hM : IsAbsoluteNeighborhoodRetract M) {K : Set M} (hK : IsCompact K) (hne : K.Nonempty) :
-    IsCellLike K ↔
+    IsCellLikeSpace K ↔
       ∀ (U : Set M) (hU : IsOpen U) (hKU : K ⊆ U),
         (⟨Set.inclusion hKU, continuous_inclusion hKU⟩ : C(K, U)).Nullhomotopic := by
   sorry
 
 /-- README 3.1: a cell-like space that is an ANR is an AR. -/
-theorem IsCellLike.isAbsoluteRetract {K : Type u} [TopologicalSpace K] (hK : IsCellLike K)
-    (h : IsAbsoluteNeighborhoodRetract K) : IsAbsoluteRetract K := by
+theorem IsCellLikeSpace.isAbsoluteRetract {K : Type u} [TopologicalSpace K]
+    (hK : IsCellLikeSpace K) (h : IsAbsoluteNeighborhoodRetract K) : IsAbsoluteRetract K := by
   sorry
 
 /-- A cell-like map (README 3.2): a proper surjection with cell-like fibres. -/
@@ -143,7 +159,7 @@ structure IsCellLikeMap {X : Type u} {Y : Type v} [TopologicalSpace X] [Topologi
     (f : X → Y) : Prop where
   isProperMap : IsProperMap f
   surjective : Function.Surjective f
-  isCellLike_fiber : ∀ y, IsCellLike (f ⁻¹' {y})
+  isCellLikeSpace_fiber : ∀ y, IsCellLikeSpace (f ⁻¹' {y})
 
 /-! ## Layer 4: fine homotopy equivalences -/
 
@@ -175,6 +191,17 @@ theorem IsCellLikeMap.nonempty_homotopyEquiv_preimage {X Y : Type u} [Topologica
     (hY : IsAbsoluteNeighborhoodRetract Y) {f : C(X, Y)} (hf : IsCellLikeMap f) (V : Opens Y) :
     ∃ e : ContinuousMap.HomotopyEquiv (f ⁻¹' (V : Set Y)) V,
       ∀ x, (e x : Y) = f x := by
+  sorry
+
+/-- README 4.2, the converse: a proper surjection between ANRs whose restriction over every open
+subset of the target is a homotopy equivalence is cell-like. -/
+theorem isCellLikeMap_of_forall_homotopyEquiv_preimage {X Y : Type u} [TopologicalSpace X]
+    [TopologicalSpace Y] (hX : IsAbsoluteNeighborhoodRetract X)
+    (hY : IsAbsoluteNeighborhoodRetract Y) (f : C(X, Y)) (hf : IsProperMap f)
+    (hs : Function.Surjective f)
+    (h : ∀ V : Opens Y, ∃ e : ContinuousMap.HomotopyEquiv (f ⁻¹' (V : Set Y)) V,
+      ∀ x, (e x : Y) = f x) :
+    IsCellLikeMap f := by
   sorry
 
 /-- README 4.3: the collapse of the mapping cylinder of a map of compact metrizable spaces is

@@ -14,13 +14,13 @@ The headline theorems are these.
 - **Convergence of infinite compositions.** On a completely metrizable space, a sequence of
   homeomorphisms each of which is close enough to the identity, in a sense depending only on the
   earlier terms, has left products converging to a homeomorphism.
-- **Bing's shrinking criterion.** A continuous surjection `f` from a completely metrizable space
-  `X` onto a metrizable space `Y` is a near-homeomorphism if and only if, for all open covers `𝒰`
-  of `Y` and `𝒱` of `X`, there is a homeomorphism `h` of `X` such that `f ∘ h` is `𝒰`-close to `f`
-  and the preimages under `f ∘ h` of the members of some open cover of `Y` lie in members of `𝒱`.
-  For a closed map `f` the last condition says that each fibre of `f ∘ h` lies in a member of `𝒱`,
-  and for compact metric spaces it says that `f ∘ h` is within `ε` of `f` and has fibres of
-  diameter less than `ε`.
+- **Bing's shrinking criterion.** A continuous map `f` with dense range from a completely
+  metrizable space `X` to a completely metrizable space `Y` is a near-homeomorphism if and only if,
+  for all open covers `𝒰` of `Y` and `𝒱` of `X`, there is a homeomorphism `h` of `X` such that
+  `f ∘ h` is `𝒰`-close to `f` and the preimages under `f ∘ h` of the members of some open cover of
+  `Y` lie in members of `𝒱`. For a closed map `f` the last condition says that each fibre of
+  `f ∘ h` lies in a member of `𝒱`, and for compact metric spaces it says that `f ∘ h` is within `ε`
+  of `f` and has fibres of diameter less than `ε`.
 - **Brown's theorem.** The inverse limit of a sequence of compact metrizable spaces whose bonding
   maps are near-homeomorphisms is homeomorphic to each of them, through projections that are
   near-homeomorphisms.
@@ -28,7 +28,7 @@ The headline theorems are these.
   fibres is metrizable, and is completely metrizable when the source is (Hanai, Morita, Stone).
 - **Cell-like maps are fine homotopy equivalences.** A proper surjection between ANRs is cell-like
   if and only if it is a fine homotopy equivalence, and if and only if its restriction over every
-  open subset of the target is a homotopy equivalence (Haver, Kozlowski, Lacher). If a proper
+  open subset of the target is a homotopy equivalence (Haver, Lacher, Toruńczyk). If a proper
   surjection from an ANR onto a metrizable space is a fine homotopy equivalence, the target is an
   ANR.
 
@@ -128,9 +128,12 @@ Prove the **inductive convergence criterion** in two forms.
   to a homeomorphism `f` of `X`, the convergence is uniform on a neighbourhood of each point for a
   fixed compatible complete metric, the inverses of the left products converge pointwise to the
   inverse of `f`, and `f` is `𝒲`-close to the identity.
-- **Supports.** In both forms, if every `h n` is the identity on a closed set `A`, so is the limit;
-  if the sets `{x | h n x ≠ x}` form a locally finite family, the left products are eventually
-  constant near each point and no smallness is needed.
+- **Supports.** In both forms, if every `h n` is the identity on a closed set `A`, so is the limit.
+  If the sets `{x | h n x ≠ x}` form a locally finite family, and so do the sets
+  `f (n − 1) ⁻¹' {x | h n x ≠ x}` for `n ≥ 1`, then the left products and their inverses are
+  eventually constant near each point and their limit is a homeomorphism of `X`, with no smallness
+  condition on the `h n`. Both families are locally finite when the sets `{x | h n x ≠ x}` are
+  pairwise disjoint and form a locally finite family.
 
 *Needs:* Mathlib `Homeomorph`, `TopologicalSpace.IsCompletelyMetrizableSpace`, `LocallyFinite`;
 AbsoluteRetractsAndExtensors §2.1.
@@ -144,6 +147,11 @@ AbsoluteRetractsAndExtensors §2.1.
   `dist (h n x) x ≤ 2⁻ⁿ⁻²` for all `x`, the left product `h n ∘ ⋯ ∘ h 0` maps `[0, 1/2]` onto
   `[0, a (n + 1)]`, and the left products converge uniformly to a map that collapses `[0, 1/2]` to
   `0`. So the bound `ε` must depend on the earlier terms.
+- Locally finite supports alone are not sufficient. On `ℝ` let `h n` be the piecewise linear
+  homeomorphism that is the identity outside `(n, n + 2)` and maps `n + 1/2` to `n + 3/2`. The
+  sets `{x | h n x ≠ x} = (n, n + 2)` form a locally finite family, but the left products send
+  `1/2` to `n + 3/2`, so they do not converge at `1/2`: the point `1/2` lies in every set
+  `f (n − 1) ⁻¹' (n, n + 2)`, since `f (n − 1)` sends it to `n + 1/2`.
 
 ### 1.3 Bing's shrinking criterion
 
@@ -167,21 +175,20 @@ two papers concerning Hilbert manifolds*, Appendix, Proposition, case (1)):
   if and only if for every `ε > 0` there is a homeomorphism `h` of `X` with
   `dist (f (h x)) (f x) < ε` for all `x` and `Metric.diam ((f ∘ h) ⁻¹' {y}) < ε` for all `y`.
 
-Route for 2 ⇒ 1, as in the Appendix of the correction. Write statement 2 in the inverse form below:
-homeomorphisms `u` of `X` with `f ∘ u⁻¹` close to `f` and `u '' (f ⁻¹' W)` in a member of `𝒱` for
-`W ∈ 𝒲`. Given an open cover `𝒰` of `Y`, fix a complete metric `d` on `X` and a complete metric `ρ`
-on `Y` for which the closed `ρ`-balls of radius `1` refine `𝒰`. Put `u 0 = id` and `𝒲 0 = {Y}`, and
-choose inductively open covers `𝒲 n` of `Y` and homeomorphisms `u n = u (n − 1) ∘ v n` of `X` with
-`dist (u n x) (u (n − 1) x) ≤ 2⁻ⁿ`, `ρ (f (u n⁻¹ x)) (f (u (n − 1)⁻¹ x)) ≤ 2⁻ⁿ` and
-`diam (u n '' (f ⁻¹' W)) < 2⁻ⁿ` for `W ∈ 𝒲 n`; the step applies statement 2 to `f` with covers fine
-enough for `u (n − 1)` and `𝒲 (n − 1)`. Then `u n` converges uniformly to a continuous `u∞`, the
-maps `f ∘ u n⁻¹` converge uniformly to a continuous `g : X → Y`, the sets `u n '' (f ⁻¹' W)` define
-a continuous `k : Y → X` with `k ∘ f = u∞` by completeness of `d`, and `g ∘ k` and `k ∘ g` are
-identities because `f` has dense range. So `g` is a homeomorphism, and `ρ (g x) (f x) ≤ 1` makes it
-`𝒰`-close to `f`. For 1 ⇒ 2 take `h = g₂⁻¹ ∘ g₁` for homeomorphisms `g₁, g₂ : X ≃ₜ Y` approximating
-`f`, the second much more closely than the first. (Toruńczyk's Theorem 1.5 proves the same
-equivalence through the Baire property of `C(X, Y)` with the limitation topology; Sakai, *Topology
-of Infinite-Dimensional Manifolds*, §2.7, treats the criterion in book form.)
+Route for 2 ⇒ 1 (Toruńczyk, *A correction of two papers concerning Hilbert manifolds*, Appendix,
+Proposition, case (1)). The approximating homeomorphism is a limit, obtained as in §1.2. Using
+statement 2 once for each `n`, with covers chosen after the earlier steps, one builds homeomorphisms
+`u n` of `X` that converge for a complete metric on `X`, that carry the preimages under `f` of the
+members of finer and finer open covers of `Y` onto sets whose diameters tend to zero, and for which
+the maps `f ∘ (u n)⁻¹` converge for a complete metric on `Y`. The limit of these maps is a
+continuous `g : X → Y`. Completeness of `X` turns the shrinking sets into a continuous map
+`Y → X`, which is inverse to `g` because `f` has dense range. Keeping every step small for a
+positive continuous function attached to `𝒰` (AbsoluteRetractsAndExtensors §2.1, comparison with
+metrics) keeps `g` `𝒰`-close to `f`. For 1 ⇒ 2 take `h = g₂⁻¹ ∘ g₁` for homeomorphisms
+`g₁, g₂ : X ≃ₜ Y` approximating `f`, the second much more closely than the first. (Toruńczyk's
+Theorem 1.5 proves the same equivalence through the Baire property of `C(X, Y)` with the
+limitation topology; Sakai, *Topology of Infinite-Dimensional Manifolds*, §2.7, treats the
+criterion in book form.)
 
 *Needs:* §§1.1, 1.2; AbsoluteRetractsAndExtensors §2.1; Mathlib `IsClosedMap`, `Metric.diam`.
 
@@ -237,9 +244,8 @@ Let `f : X → Y` be a proper surjection, with `X` metrizable and `Y` a topologi
 
 - `f` is a quotient map, and `Y` is homeomorphic to the decomposition space of the decomposition
   of `X` into the fibres of `f`;
-- **Hanai–Morita–Stone.** `Y` is metrizable;
-- if `X` is completely metrizable, so is `Y`; if `X` is separable, locally compact, σ-compact or
-  compact, so is `Y`;
+- **Hanai–Morita–Stone.** `Y` is metrizable (Stone, *Metrizability of decomposition spaces*);
+- if `X` is completely metrizable, so is `Y`; if `X` is locally compact, so is `Y`;
 - conversely, if `Y` is metrizable and `f : X → Y` is a proper map from a metrizable space, then
   `X` is completely metrizable when `Y` is;
 - **upper semicontinuity.** For a `Setoid` on a metrizable space `X` with compact classes, the
@@ -278,13 +284,21 @@ decomposition of `X` into the fibres of `f` is *shrinkable* when for all open co
   cover `𝒰` of `Y` and every continuous `ε : X → ℝ` with positive values there is a homeomorphism
   `h` with `f ∘ h` `𝒰`-close to `f` and `Metric.diam (h '' (f ⁻¹' {y})) < ε x` for every `y` and
   every `x ∈ h '' (f ⁻¹' {y})`. For locally compact `X` this is the shrinkability of FourManifolds
-  §3.2, so the criterion there is the special case of §1.3 for locally compact spaces;
+  §3.2 when its tolerance for the pieces in the source metric is, as here, a positive continuous
+  function on `X`; read in that way, Bing's criterion there is the case of §1.3 in which `X` is
+  locally compact;
 - **a ball in Euclidean space.** For a closed ball or a compact convex set `B` in
   `EuclideanSpace ℝ (Fin n)`, the decomposition whose only nondegenerate element is `B` is
   shrinkable, by radial homeomorphisms supported in a neighbourhood of `B`; so the quotient
-  `ℝⁿ / B` is homeomorphic to `ℝⁿ`.
+  `ℝⁿ / B` is homeomorphic to `ℝⁿ`. The radial shrinking inside an open set homeomorphic to
+  `ℝⁿ` is Tau Ceti's `Topology.IsOpenEmbedding.exists_homeomorph_diam_image_lt`, and for a closed
+  ball Tau Ceti's `TauCeti.isCellularSet_closedBall` and `TauCeti.IsCellularSet.exists_collapse`
+  give a continuous surjection of `ℝⁿ` onto itself whose only fibre with more than one point is
+  `B`.
 
-*Needs:* §§1.3, 2.1; AbsoluteRetractsAndExtensors §2.1.
+*Needs:* §§1.3, 2.1; AbsoluteRetractsAndExtensors §2.1; FourManifolds §3.2; Tau Ceti
+`Topology.IsOpenEmbedding.exists_homeomorph_diam_image_lt`, `TauCeti.isCellularSet_closedBall`,
+`TauCeti.IsCellularSet.exists_collapse`.
 
 **Checks.**
 
@@ -321,7 +335,8 @@ A compact metrizable space `K` is *cell-like* when it is nonempty and every cont
 - Every map from a cell-like compactum to an ANR extends over the cone on the compactum.
 
 *Needs:* Mathlib `ContinuousMap.Nullhomotopic`, `CompactSpace`,
-`TopologicalSpace.exists_embedding_l_infty`; AbsoluteRetractsAndExtensors §§1.1, 1.2, 1.3, 2.2.
+`TopologicalSpace.exists_embedding_l_infty`; AbsoluteRetractsAndExtensors §§1.1, 1.2, 1.3, 2.2;
+AlgebraicTopology §8.11 (an open subset of an ANR is an ANR).
 
 **Checks.**
 
@@ -353,9 +368,12 @@ every fibre `f ⁻¹' {y}` is cell-like. Prove the API.
 - **Pull-backs.** The pull-back of a cell-like map along any continuous map of metrizable spaces is
   cell-like.
 - If `f : X → Y` is cell-like, then `Y` is connected, compact, locally compact, separable or
-  completely metrizable exactly when `X` is (§2.1 for the transfer to `Y`).
+  completely metrizable exactly when `X` is (§2.1 for the transfer of local compactness and
+  complete metrizability to `Y`; connectedness, compactness and separability pass to every
+  continuous image).
 
-*Needs:* §§2.1, 3.1; Mathlib `IsProperMap`, `IsProperMap.prodMap`.
+*Needs:* §§2.1, 3.1; Mathlib `IsProperMap`, `IsProperMap.prodMap`,
+`Function.Surjective.compactSpace`, `DenseRange.separableSpace`.
 
 **Checks.**
 
@@ -439,7 +457,8 @@ Consequences, each a target.
   `f ∘ ψ` `𝒰`-homotopic to `φ`; and if `A ⊆ Z` is closed and `ψ₀ : A → X` satisfies
   `f ∘ ψ₀ = φ` on `A`, then `ψ` can be chosen to extend `ψ₀`.
 
-*Needs:* §§3.1, 3.2, 4.1; AbsoluteRetractsAndExtensors §§2.2, 2.3, 2.4, 3.2, 3.3.
+*Needs:* §§3.1, 3.2, 4.1; AbsoluteRetractsAndExtensors §§2.2, 2.3, 2.4, 3.2, 3.3;
+AlgebraicTopology §8.11 (an open subset of an ANR is an ANR).
 
 **Checks.**
 
@@ -499,14 +518,19 @@ The following belong elsewhere.
 
 - The decomposition space API and Bing's criterion for locally compact metrizable spaces, with
   their countable, locally finite and relative forms and the compatible inverse limits of
-  controlled shrinking maps, belong to FourManifolds §3.2. §2.2 here proves that the criterion of
-  §1.3 specialises to that one. Gropes, Casson handles, Bing and Whitehead doubles, mixed
-  Bing–Whitehead decompositions, the ball-to-ball theorem and every other shrinking argument
-  specific to manifolds of a given dimension are not part of this roadmap.
+  controlled shrinking maps, belong to FourManifolds §3.2. §2.2 here proves that, with the
+  tolerance in the source metric a positive continuous function, the criterion of §1.3 specialises
+  to that one. Gropes, Casson handles, Bing and Whitehead doubles, mixed Bing–Whitehead
+  decompositions, the ball-to-ball theorem and every other shrinking argument specific to
+  manifolds of a given dimension are not part of this roadmap.
 - Cellular subsets of manifolds and the shrinking of cellular decompositions in the proof of the
   generalized Schoenflies theorem belong to GeometricTopology §2.2.
 - ANRs, control by covers, Hanner's theorems and homotopy dense subsets belong to
   AbsoluteRetractsAndExtensors.
+- The transfer of separability, σ-compactness and compactness to the image of a continuous
+  surjection is already in Mathlib, and that of second countability to the image of a proper
+  surjection is already in Tau Ceti (supplier contracts below); §2.1 states only the transfers of
+  metrizability, complete metrizability and local compactness.
 - The theorem that a cell-like map from a Hilbert cube manifold onto an ANR with the disjoint
   cells property is a near-homeomorphism belongs to HilbertCubeManifolds, and its analogue for
   Hilbert space manifolds to HilbertSpaceManifolds. The cell-like approximation theorems for
@@ -530,6 +554,10 @@ The following belong elsewhere.
 - `Mathlib/Topology/Metrizable/CompletelyMetrizable.lean`:
   `TopologicalSpace.IsCompletelyMetrizableSpace`.
 - `Mathlib/Topology/Metrizable/Urysohn.lean`: `TopologicalSpace.exists_embedding_l_infty`.
+- `Mathlib/Topology/Bases.lean`: `DenseRange.separableSpace`.
+  `Mathlib/Topology/Compactness/Compact.lean`: `Function.Surjective.compactSpace`.
+  `Mathlib/Topology/Compactness/SigmaCompact.lean`: `IsSigmaCompact.image`. These carry
+  separability, compactness and σ-compactness to continuous images.
 - Mathlib has no near-homeomorphisms, no shrinking criterion, no theorem on the metrizability of
   perfect images, and no cell-like sets.
 
@@ -539,6 +567,15 @@ All paths are relative to the Tau Ceti repository.
 
 - `TauCeti/Topology/Homotopy/MappingCylinder.lean`: `TauCeti.MappingCylinder`,
   `TauCeti.MappingCylinder.mkCyl`, `mkBase`, `incl`, `proj`, `lift`.
+- `TauCeti/Topology/Maps/Proper/SecondCountable.lean`: `IsProperMap.secondCountableTopology`, a
+  proper surjection carries second countability to its target.
+- `TauCeti/Topology/Homeomorph/Shrink.lean`:
+  `Topology.IsOpenEmbedding.exists_homeomorph_diam_image_lt`, the shrinking of a compact subset of
+  an open embedded copy of a finite-dimensional real normed space by a homeomorphism fixing every
+  point outside that copy; used in §2.2.
+- `TauCeti/Topology/CellularSet/Basic.lean`: `TauCeti.IsCellularSet`,
+  `TauCeti.isCellularSet_closedBall`, `TauCeti.IsCellularSet.exists_collapse`, the collapse of a
+  cellular subset of a metric manifold by a continuous surjection onto itself; used in §2.2.
 - `TauCeti/Topology/Stratification/CellLike.lean` and `TauCeti/Topology/ImplicitAtlas/CellLike/`
   use "cell-like" for stratifications in the sense of Pardon; that notion is unrelated and is not
   used here.
@@ -556,16 +593,18 @@ All paths are relative to the Tau Ceti repository.
 
 ### From TauCetiRoadmap.FourManifolds
 
-- §3.2 is not a supplier of any target here. It is named because §2.2 proves that the shrinkability
-  defined there for locally compact metrizable spaces agrees with the one defined here.
+- §3.2: the decomposition-space API, shrinkability and Bing's criterion for locally compact
+  metrizable spaces. §2.2 uses its shrinkability, with the tolerance in the source metric a
+  positive continuous function, in comparing it with the shrinkability defined here.
+
+### From TauCetiRoadmap.AlgebraicTopology
+
+- §8.11: metric ANRs; an open subset of an ANR is an ANR, used in §§3.1 and 4.2.
 
 ## References
 
-- R. H. Bing, *A homeomorphism between the 3-sphere and the sum of two solid horned spheres*,
-  Ann. of Math. 56 (1952), 354–362.
 - M. Brown, *Some applications of an approximation theorem for inverse limits*, Proc. Amer. Math.
   Soc. 11 (1960), 478–483.
-- R. J. Daverman, *Decompositions of Manifolds*, Academic Press, 1986.
 - R. D. Edwards, *The topology of manifolds and cell-like maps*, Proceedings of the International
   Congress of Mathematicians (Helsinki, 1978), 111–127.
 - W. E. Haver, *Mappings between ANRs that are fine homotopy equivalences*, Pacific J. Math. 58
@@ -577,8 +616,7 @@ All paths are relative to the Tau Ceti repository.
   Homeomorphisms from Old" and "Inverse Limits") and Chapter 7 (section "Cell-Like Maps and Fine
   Homotopy Equivalences").
 - K. Sakai, *Geometric Aspects of General Topology*, Springer Monographs in Mathematics, Springer,
-  2013. Chapter 7: §7.1 (trivial shape), §7.4 (fine homotopy equivalences between ANRs), §7.7 (the
-  Taylor example).
+  2013. Chapter 7: §7.4 (fine homotopy equivalences between ANRs), §7.7 (the Taylor example).
 - K. Sakai, *Topology of Infinite-Dimensional Manifolds*, Springer Monographs in Mathematics,
   Springer, 2020. §1.15 (cell-like maps and fine homotopy equivalences), §2.7 (the Bing shrinking
   criterion).
