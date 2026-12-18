@@ -109,10 +109,10 @@ solvably closed `Ω`.
   extension of prime degree; `F` has no nontrivial finite abelian Galois extension. A solvably
   closed field of characteristic `0` contains all roots of unity, and every element has an `n`-th
   root for every `n ≥ 1`.
-- **Solvable closure.** For a Galois extension `E/F`, `solvableClosure F E : IntermediateField F E`
-  is the compositum of the finite Galois subextensions of `E/F` with solvable Galois group. It is
-  Galois over `F`, and when `E` is separably closed it is solvably closed and is the smallest
-  solvably closed intermediate field.
+- **Solvable closure.** For a Galois extension `E/F`, the solvable closure, proposed name
+  `solvableClosure F E : IntermediateField F E`, is the compositum of the finite Galois
+  subextensions of `E/F` with solvable Galois group. It is Galois over `F`, and when `E` is
+  separably closed it is solvably closed and is the smallest solvably closed intermediate field.
 - **Subfields of a solvably closed field.** If `Ω` is solvably closed of characteristic `0` and
   `F ⊆ Ω` is a subfield, then every finite Galois extension of `F` with solvable group embeds in `Ω`
   over `F`. In particular every root of unity lies in `Ω`, `ℚ^ab ⊆ Ω` when `Ω` is algebraic over
@@ -147,8 +147,9 @@ ArithmeticGaloisRepresentations §2.1. This section adds:
 **Checks.**
 
 - `F = ℚ̄`: `n_P(ℚ̄)` is `ℓ^∞` at every prime `ℓ`.
-- `F = ℚ(μ_{p^∞})`: there is exactly one prime over `p`, and `n_P(F) = p^∞`; at a prime `P` over
-  `ℓ ≠ p`, `n_P(F)` is the supernatural order of `ℓ` in `ℤ_p^×`, which is infinite but not `ℓ^∞`.
+- `F = ℚ(μ_{p^∞})`: there is exactly one prime over `p`, and `n_P(F) = (p − 1)·p^∞`; at a prime
+  `P` over `ℓ ≠ p`, `n_P(F)` is the supernatural order of `ℓ` in `ℤ_p^×`, which is infinite but
+  not `ℓ^∞`.
 
 *Needs:* ArithmeticGaloisRepresentations §2.1 (*Absolute-value places*); Tau Ceti
 `AbsoluteValue.Place`, `AbsoluteValue.Place.finitePlaceEquiv`,
@@ -162,10 +163,11 @@ Let `Ω/k` be Galois, possibly infinite, and `P ∈ Primes Ω`. Closedness of `G
 transitivity of `G(Ω/K)` on the primes over a prime of `K` are ArithmeticGaloisRepresentations §2.1.
 This section adds:
 
-- **Decomposition fields.** The fixed field `Z_P` of `G_P(Ω/k)` is the largest intermediate field in
-  which `P.under Z_P` is indecomposable in `Ω`. A prime `𝔭` of `K` is indecomposable in `Ω` if and
-  only if `G_P(Ω/K) = G(Ω/K)` for one, equivalently every, `P` over `𝔭`; for `K = Ω^H`, with `H` a
-  closed subgroup, `G_P(Ω/K) = H ⊓ G_P(Ω/k)` (Mathlib `InfiniteGalois.fixingSubgroup_fixedField`).
+- **Decomposition fields.** The fixed field `Z_P` of `G_P(Ω/k)` is the smallest intermediate
+  field `K` such that `P.under K` is indecomposable in `Ω`. A prime `𝔭` of `K` is indecomposable in
+  `Ω` if and only if `G_P(Ω/K) = G(Ω/K)` for one, equivalently every, `P` over `𝔭`; for `K = Ω^H`,
+  with `H` a closed subgroup, `G_P(Ω/K) = H ⊓ G_P(Ω/k)` (Mathlib
+  `InfiniteGalois.fixingSubgroup_fixedField`).
 - **Finite levels.** For `k ⊆ N ⊆ Ω` with `N/k` finite Galois, restriction maps `G_P(Ω/k)` onto
   `MulAction.stabilizer (N ≃ₐ[k] N) (P.under N)`, and `G_P(Ω/k)` is the intersection of the
   preimages of these stabilizers. Surjectivity is the transitivity of `G(Ω/N)` on the primes of `Ω`
@@ -228,9 +230,10 @@ completion `K_v`.
 - **Completions are algebraically closed** [Neukirch 1969b, Lemma 5]. Let `Ω` be solvably closed and
   algebraic over `ℚ`, `P ∈ Primes Ω` over `p`, and `ι : Ω → ℚ̄_p` an embedding cutting out `P`. Then
   the compositum `Ω_P = ι(Ω) · ℚ_p` is algebraically closed. Proof: a finite Galois extension
-  `M/Ω_P` is `Ω_P · M₀` for a finite Galois `M₀/ℚ_p` (ArithmeticGaloisRepresentations §2.1, *Global
-  closure in the local closure*), so `Gal(M/Ω_P)` embeds in `Gal(M₀/ℚ_p)`, which is solvable (Tau
-  Ceti `TauCeti.LocalFieldsRamification.isSolvable_algEquiv`). If `Ω_P` were not algebraically
+  `M = Ω_P(α)` of `Ω_P` is contained in `Ω_P · M₀` for `M₀` the Galois closure of `ℚ_p(α)`
+  (ArithmeticGaloisRepresentations §2.1, *Global closure in the local closure*), so `Gal(M/Ω_P)` is
+  a quotient of `Gal(Ω_P · M₀/Ω_P)`, a subgroup of `Gal(M₀/ℚ_p)`, which is solvable (Tau Ceti
+  `TauCeti.LocalFieldsRamification.isSolvable_algEquiv`). If `Ω_P` were not algebraically
   closed it would therefore have a cyclic extension `L` of some prime degree `n`. `Ω_P` contains
   `μ_n` (§0.1), so `L = Ω_P(a^{1/n})` with `a ∈ E_w` for a number field `E ⊆ Ω` and `w = P.under E`,
   `E_w = ι(E) · ℚ_p`. The `n`-th powers are open in `E_w^×`, so some `b ∈ E` has `a/b ∈ E_w^{×n}`;
@@ -257,16 +260,20 @@ Mathlib `isSplittingField_X_pow_sub_C_of_root_adjoin_eq_top`,
 [Saïdi–Tamagawa 2022, Lemma 1.8.] Let `E, F` be algebraic over `ℚ`. A field isomorphism
 `τ : E ≃+* F` induces the bijection `Primes F ≃ Primes E`, `w ↦ w.comap τ` (Tau Ceti
 `AbsoluteValue.Place.comap`). Two isomorphisms `τ, τ'` that induce the same bijection are equal.
-Proof: reduce to an automorphism `ρ = τ'⁻¹τ` of a finite Galois `N/ℚ` fixing every prime of `N` and
-nontrivial on a finite subfield; Chebotarev's theorem gives infinitely many primes whose Frobenius
-is a given nontrivial element, and such a prime is moved by it, since an element fixing an
-unramified prime lies in its decomposition group, which is generated by the Frobenius.
+Proof, as in the source: `ρ = τ'⁻¹ ∘ τ ∈ Aut(E)` fixes every prime of `E`. Let `E₀` be its fixed
+field; `E/E₀` is Galois, as every orbit of `ρ` is finite, and `ρ` generates a dense subgroup of
+`G(E/E₀)`. A finite subextension `E₁/E₀` is cyclic, generated by `ρ|E₁`, and descends to a cyclic
+extension `N₁/N₀` of number fields with `N₀ ⊆ E₀`, `N₁ ⊆ E₁`, `E₁ = N₁ · E₀` and
+`G(N₁/N₀) ≅ G(E₁/E₀)`. By Chebotarev's theorem some prime of `N₀` splits completely in `N₁`, so
+`G(N₁/N₀)` acts simply transitively on the primes above it. These primes are restrictions of
+primes of `E`, which `ρ` fixes, so the action is trivial and `N₁ = N₀`. Hence `E₁ = E₀` for every
+`E₁`, so `E = E₀` and `ρ = 1`.
 
 **Check.** The hypothesis cannot be weakened to "the same bijection on rational primes": complex
 conjugation on `ℚ(i)` fixes every rational prime but exchanges `(2 + i)` and `(2 − i)`.
 
 *Needs:* §0.2; Completed/Chebotarev Layer 10 (`NumberField.Chebotarev.infinite_frobeniusPrimeSet`);
-Tau Ceti `AbsoluteValue.Place.comap`.
+Tau Ceti `AbsoluteValue.Place.comap`, `AbsoluteValue.Place.exists_under_eq`.
 
 ## Layer 1: F. K. Schmidt's theorem and the group theory of decomposition groups
 
@@ -313,8 +320,9 @@ all primes over `p` have the same nontrivial decomposition group.
   injective [NSW 12.1.5]. Proof: an element `g` of the kernel centralizes the open subgroup
   `G_P(Ω/K)` of every `G_P(Ω/k)`; it is infinite (§1.2), so `G_{gP} ∩ G_P ≠ 1` and `gP = P` for
   every `P`; then `g` lies in every decomposition group, and two of them meet trivially.
-- In particular `G(Ω/k)` has trivial centre [NSW 12.1.6]. This includes `Z(G_k) = 1` for the
-  absolute Galois group of a number field.
+- In particular `G(Ω/k)` has trivial centre [NSW 12.1.6]. The case `Ω = k̄`, `Z(G_k) = 1`, is also
+  AnabelianGeometryAndNonabelianChabauty §3.9, obtained there by another route; here it comes from
+  F. K. Schmidt's theorem.
 
 **Check.** For `Ω = ℚ^ab` the centre is everything: solvable closedness is needed.
 
@@ -391,8 +399,8 @@ NSW 7.1.8].
   (`TauCeti.IsProP.cohomologicalDimensionAt_le_iff_subsingleton_cohomFp`) and `cd_ℓ H = cd_ℓ S`
   (`TauCeti.IsProPSylow.cohomologicalDimensionAt_eq`).
 - **Otherwise.** If `ℓ^∞ ∤ (G_κ : H)`, then `H²(H, μ_ℓ) ≅ ℤ/ℓ`, and `H²(V, μ_ℓ) ≅ ℤ/ℓ` for every
-  open `V ≤ H`. The groups `Hⁱ(H, 𝔽_ℓ)` are finite, and if moreover `(G_κ : H)` is finite, §2.2
-  computes them.
+  open `V ≤ H`. The groups `Hⁱ(H, 𝔽_ℓ)` are finite for `ℓ ≠ p`; for `ℓ = p` they are finite
+  exactly when `(G_κ : H)` is finite, and then §2.2 computes them.
 - **Restriction from overgroups prime to `ℓ`.** If `H ≤ V ≤ G_κ` with `V` closed and `(V : H)` prime
   to `ℓ`, then restriction `Hⁱ(V, 𝔽_ℓ) → Hⁱ(H, 𝔽_ℓ)` is injective. Proof: for `H` open in `V` this
   is `cor ∘ res = (V : H)`; the general case is the colimit of §2.1.
@@ -446,9 +454,9 @@ Let `Ω` be solvably closed, `k ⊆ K ⊆ Ω` with `K` algebraic over `ℚ`, and
 - Hence inflation `H²(G(Ω/K), μ_ℓ) → H²(G_K, μ_ℓ)` is an isomorphism (ArithmeticGaloisDuality
   §R02.2.2 with `n = 3`), and for each `P` inflation `H²(G_P(Ω/K), μ_ℓ) → H²(G_{P̄}(K̄/K), μ_ℓ)` is
   an isomorphism by §0.5.
-- Therefore §2.4 holds for `G(Ω/K)` and its decomposition groups:
-  `H²(G(Ω/K), μ_ℓ) → ∏_P H²(G_P(Ω/K), μ_ℓ)` is injective, and surjective onto every finite set of
-  primes of `K`.
+- Therefore, for `ℓ` odd or `K` totally imaginary, §2.4 holds for `G(Ω/K)` and its decomposition
+  groups: `H²(G(Ω/K), μ_ℓ) → ∏_P H²(G_P(Ω/K), μ_ℓ)` is injective, and surjective onto every finite
+  set of primes of `K`.
 
 **Check.** For `Ω = ℚ^ab`, which is not solvably closed, `H¹(G_Ω, μ_ℓ) ≠ 0`.
 
@@ -466,7 +474,8 @@ meets it trivially and embeds in the tame quotient, which is Iwasawa's group `�
 (`TauCeti.tameQuotientEquiv`). A pro-`p` subgroup of it is an extension of a procyclic group by a
 procyclic group, and the five-term sequence bounds `dim H¹` by `1 + 1`.
 
-**Check.** For `p = ℓ'` it fails: `G_{ℚ_p(μ_p)}(p)` is a Demuškin group of rank `p + 1 ≥ 3`.
+**Check.** For `p = ℓ'` it fails: for a `p`-Sylow subgroup `S` of `G_κ`, `κ = ℚ_p(μ_p)`, restriction
+`H¹(G_κ, 𝔽_p) → H¹(S, 𝔽_p)` is injective (§2.3), so `dim H¹(S, 𝔽_p) ≥ p + 1 ≥ 3` (§2.2).
 
 *Needs:* Completed/LocalFieldsRamification (the tame frame); Completed/ProfiniteProPGroups Layer 3;
 ProfiniteCohomology Layer 5; Tau Ceti `TauCeti.isProP_wildInertiaSubgroup`,
@@ -474,7 +483,7 @@ ProfiniteCohomology Layer 5; Tau Ceti `TauCeti.isProP_wildInertiaSubgroup`,
 
 ### 3.2 Neukirch's theorem
 
-[NSW 12.1.9; Neukirch 1969, Satz 8 and Thm. 1; Neukirch 1977, Lemma 3.] Let `H ≤ G(Ω/k)` be a closed
+[NSW 12.1.9; Neukirch 1969, Thm. 1; Neukirch 1977, Lemma 3.] Let `H ≤ G(Ω/k)` be a closed
 subgroup with `H ≃ₜ* G_κ` for a `p`-adic field `κ`, and `K = Ω^H`. Then there is a unique
 `P ∈ Primes Ω` with `H ≤ G_P(Ω/k)`. Moreover `P` lies over `p`, `(G_P(Ω/k) : H)` is finite,
 `H = G_P(Ω/K)`, and `[κ : ℚ_p] = n_P(K) ≥ n_P(k)`.
@@ -494,8 +503,9 @@ Proof, as in NSW with the inputs of this roadmap:
 4. Finite index. `cd_p H = 2`
    (`TauCeti.ClassFieldTheory.cohomologicalDimensionAt_absoluteGaloisGroup_eq_two`), so
    `p^∞ ∤ (G_P : H)` by §2.3. Choose `V ⊇ H` open in `G_P` with `(V : H)` prime to `p`. For open
-   `H ≤ W ≤ V`, `W` is the absolute Galois group of an extension of `k_v` of degree
-   `(G_P : W) · n_P(k)` (§0.5), so `dim H¹(W, 𝔽_p) ≥ 1 + (G_P : W) · n_P(k)` (§2.2). Restriction
+   `H ≤ W ≤ V`, `W` is the absolute Galois group of an extension of `k_v` of degree `(G_P : W)`,
+   hence of degree `(G_P : W) · n_P(k)` over `ℚ_p` (§0.5), so
+   `dim H¹(W, 𝔽_p) ≥ 1 + (G_P : W) · n_P(k)` (§2.2). Restriction
    `H¹(W, 𝔽_p) → H¹(H, 𝔽_p)` is injective (§2.3), and `dim H¹(H, 𝔽_p)` is finite (§2.2,
    `H ≃ₜ* G_κ`), so `(G_P : W)` is bounded and `(V : H)` is finite.
 5. Degrees. The isomorphism `G_P(Ω/k) ≃ₜ* G_{k_v}` of §0.5 carries `H` to an open subgroup of index
@@ -540,7 +550,7 @@ prime of `Ω` over `p` in `Ω/ℚ`, when `Ω/ℚ` is Galois.
 
 **Check.** `K = ℚ̄ ∩ ℚ_p`: `G_K ≃ₜ* G_{ℚ_p}`.
 
-*Needs:* §§0.3, 3.2.
+*Needs:* §§0.3, 0.5, 1.1, 3.2; LocalAnabelianGeometry §2.1.
 
 ## Layer 4: the local correspondence
 
@@ -584,7 +594,9 @@ cyclotomic characters for every prime `ℓ`, and the set of Frobenius lifts.
 - `κ = ℚ_p`: the Frobenius lifts are the elements with `χ_ℓ = p` for every `ℓ ≠ p`; complex
   conjugation's local analogue does not occur, as `G_κ` has no element of order `2` (`cd_2 = 2`).
 - An inner automorphism of `G_κ` preserves Frobenius lifts trivially; the content is for outer
-  automorphisms, which exist (`Out(G_{ℚ_p}) ≠ 1`, NSW VII §5).
+  automorphisms, which exist for `p` odd and `κ/ℚ_p` quadratic [Hoshi–Nishio 2022, Lemma 2.4]. For
+  `κ = ℚ_p` this Check makes no claim: the construction of an outer automorphism of `G_{ℚ_p}` in
+  NSW VII §5 contains a mistake [Ishii 2026].
 
 *Needs:* §§0.5, 4.1; LocalAnabelianGeometry §§2.1–2.3; ArithmeticGaloisRepresentations §2.1 (*The
 local embedding*); Completed/LocalGaloisGroups Layer 0 (`TauCeti.localCyclotomicCharacter`);
@@ -622,7 +634,7 @@ This roadmap owns:
   0);
 - the determination of field isomorphisms by their action on primes (§0.6);
 - F. K. Schmidt's theorem and its consequences for decomposition groups, including the trivial
-  centre of `G(Ω/k)` and of `G_k` for a number field `k` (Layer 1);
+  centre of `G(Ω/k)` for solvably closed `Ω` (Layer 1);
 - the cohomology with `μ_ℓ` coefficients of closed subgroups of local Galois groups, and the Hasse
   principle for `H²(−, μ_ℓ)` over algebraic extensions of `ℚ` and over solvably closed fields (Layer
   2);
@@ -761,5 +773,9 @@ with attribution.
   Math. 106 (1977) 589–598.
 - [Saïdi–Tamagawa 2022] M. Saïdi, A. Tamagawa, *The m-step solvable anabelian geometry of number
   fields*, J. reine angew. Math. 789 (2022) 153–186.
+- [Hoshi–Nishio 2022] Y. Hoshi, Y. Nishio, *On the outer automorphism groups of the absolute Galois
+  groups of mixed-characteristic local fields*, Res. Number Theory 8 (2022), Paper 56.
+- [Ishii 2026] S. Ishii, *Note on the last portion of Chapter 7 of Neukirch–Schmidt–Wingberg*
+  (2026), https://sishii1214.github.io/notes/NSW7-5.pdf.
 - [Jarden–Ritter 1979] M. Jarden, J. Ritter, *On the characterization of local fields by their
   absolute Galois groups*, J. Number Theory 11 (1979) 1–13.

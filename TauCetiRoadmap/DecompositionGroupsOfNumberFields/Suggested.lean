@@ -19,7 +19,7 @@ layer nor the roadmap.
 
 Stated here, against the pinned Mathlib and Tau Ceti: solvably closed fields (0.1), F. K. Schmidt's
 theorem (1.1), the trivial intersection of decomposition groups (1.2), centre-freeness (1.3),
-Neukirch's recognition theorem in its existence-and-uniqueness form (3.2), the characterisation of
+Neukirch's recognition theorem with existence, uniqueness and finite index (3.2), the characterisation of
 decomposition groups as the maximal local subgroups (3.3) and the bijection of primes (4.1).
 
 Primes are the finite places of ArithmeticGaloisRepresentations §2.1, Tau Ceti's
@@ -42,6 +42,8 @@ Suggested home: `TauCeti/NumberTheory/NumberField/Anabelian/`.
 
 open AbsoluteValue TauCeti
 
+universe u
+
 namespace TauCetiRoadmap.DecompositionGroupsOfNumberFields
 
 /-! ## 0.1 Solvably closed fields -/
@@ -52,17 +54,19 @@ def IsSolvablyClosed (F : Type*) [Field F] : Prop :=
   ∀ p : Polynomial F, p.Separable → Group.IsSolvable p.Gal → p.Splits
 
 /-- In characteristic `0`, a field is solvably closed if and only if it has no Galois extension of
-prime degree. -/
-theorem isSolvablyClosed_iff_forall_finrank_ne_prime (F : Type*) [Field F] [CharZero F] :
+prime degree. The extensions `E` range over the universe of `F`, which contains a model of every
+finite extension of `F`. -/
+theorem isSolvablyClosed_iff_forall_finrank_ne_prime (F : Type u) [Field F] [CharZero F] :
     IsSolvablyClosed F ↔
-      ∀ (E : Type) [Field E] [Algebra F E] [FiniteDimensional F E] [IsGalois F E],
+      ∀ (E : Type u) [Field E] [Algebra F E] [FiniteDimensional F E] [IsGalois F E],
         ¬ (Module.finrank F E).Prime :=
   sorry
 
-/-- An algebraic closure is solvably closed. -/
+/-- An algebraic closure is solvably closed. A sanity check that the definition admits
+algebraically closed fields, not a milestone, so it is proved here. -/
 theorem isSolvablyClosed_of_isAlgClosed (F : Type*) [Field F] [IsAlgClosed F] :
     IsSolvablyClosed F :=
-  sorry
+  fun p _ _ => IsAlgClosed.splits p
 
 section Global
 
@@ -107,13 +111,14 @@ theorem center_eq_bot (hΩ : IsSolvablyClosed Ω) : Subgroup.center (Ω ≃ₐ[k
 
 /-- **Neukirch's theorem** [NSW 12.1.9]: a closed subgroup of `G(Ω/k)` isomorphic to the absolute
 Galois group of a finite extension of `ℚ_p` lies in the decomposition group of exactly one prime of
-`Ω`, and that prime lies over `p`. -/
+`Ω`; that prime lies over `p`, and `H` has finite index in its decomposition group. -/
 theorem existsUnique_le_stabilizer (hΩ : IsSolvablyClosed Ω) {p : ℕ} [Fact p.Prime]
     {κ : Type*} [Field κ] [ValuativeRel κ] [TopologicalSpace κ] [IsNonarchimedeanLocalField κ]
     [FinitePadicExtension κ p] (H : Subgroup (Ω ≃ₐ[k] Ω)) (hH : IsClosed (H : Set (Ω ≃ₐ[k] Ω)))
     (e : H ≃ₜ* Field.absoluteGaloisGroup κ) :
     ∃! P : {w : Place Ω // IsNonarchimedean w.val},
-      H ≤ MulAction.stabilizer (Ω ≃ₐ[k] Ω) P.1 ∧ P.1.val.under ℚ = Rat.AbsoluteValue.padic p :=
+      H ≤ MulAction.stabilizer (Ω ≃ₐ[k] Ω) P.1 ∧ P.1.val.under ℚ = Rat.AbsoluteValue.padic p ∧
+        (H.subgroupOf (MulAction.stabilizer (Ω ≃ₐ[k] Ω) P.1)).FiniteIndex :=
   sorry
 
 /-- **Decomposition groups are the maximal local subgroups** [NSW 12.1.11]: a closed subgroup is
