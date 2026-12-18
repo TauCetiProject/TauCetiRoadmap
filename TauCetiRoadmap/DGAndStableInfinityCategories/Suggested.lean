@@ -40,9 +40,10 @@ Not stated, for lack of carriers at the pins, and nothing is stated in their pla
 and Dwyer–Kan model structures (§§1.1–1.3, no model structure on `CochainComplex (ModuleCat k) ℤ`
 or on small DG categories at the pins); the Morita model structure (§1.5); the ∞-categories
 `Cat^perf_∞`, its symmetric monoidal structure and its modules (Layer 3, supplied by
-EnhancedDerivedSheaves and GeneralizedCohomology as roadmap targets); the comparison theorem
-(Layer 4); the comparison of the Drinfeld quotient with the ∞-categorical Verdier quotient
-(Layer 5, no DG quotient at the pins); the compatibility statements of Layer 6.
+EnhancedDerivedSheaves and GeneralizedCohomology as roadmap targets); `Hk`-module spectra and
+spectral categories (Layer 4, no model structure on symmetric spectra at the pins); the comparison
+theorem (Layer 5); the comparison of the Drinfeld quotient with the ∞-categorical Verdier quotient
+(Layer 6, no DG quotient at the pins); the compatibility statements of Layer 7.
 -/
 
 namespace TauCetiRoadmap.DGAndStableInfinityCategories
