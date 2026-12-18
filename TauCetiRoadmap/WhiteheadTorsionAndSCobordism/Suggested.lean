@@ -17,8 +17,10 @@ Stated here, against the pinned Mathlib and Tau Ceti:
   (README §1.3), and `Wh(ℤ/5)` infinite (README §1.4);
 * the corollary of the smooth s-cobordism theorem for groups with vanishing Whitehead group
   (README §5.4): a compact smooth h-cobordism of dimension at least six whose fundamental group
-  has `Wh = 0` is a product. Its simply connected case is HomotopySpheres'
-  `exists_diffeomorph_prod_Icc_of_hCobordism`.
+  has `Wh = 0` is a product;
+* the consequence of the realization theorem for groups with nonvanishing Whitehead group
+  (README §5.5): on a closed connected manifold of dimension at least five whose fundamental
+  group has `Wh ≠ 0` there is an h-cobordism that is not a product.
 
 Not statable at the pins:
 
@@ -30,8 +32,8 @@ Not statable at the pins:
   (Layer 4): these need the based cellular chain complex of the universal cover, which the pins
   do not supply as a complex of free `ℤ[π]`-modules;
 * the s-cobordism theorem with its torsion hypothesis, the realization and classification of
-  h-cobordisms and the duality formula (Layer 5), for the same reason. Only the corollary above,
-  whose hypothesis is on `Wh(π₁ W)` alone, is stated.
+  h-cobordisms and the duality formula (Layer 5), for the same reason. Only the two consequences
+  above, whose hypotheses are on the Whitehead group of the fundamental group alone, are stated.
 -/
 
 open scoped ContDiff Manifold
@@ -39,6 +41,8 @@ open scoped ContDiff Manifold
 namespace TauCetiRoadmap.WhiteheadTorsionAndSCobordism
 
 universe u
+
+/-! ## Layer 1: the Whitehead group -/
 
 /-- The trivial unit `s · g` of the integral group ring `ℤ[G]`, for a sign `s ∈ ℤˣ = {±1}` and
 `g ∈ G` (README §1.1). -/
@@ -60,7 +64,9 @@ abbrev WhiteheadGroup (G : Type u) [Group G] : Type u :=
   TauCeti.AlgebraicK1 (MonoidAlgebra ℤ G) ⧸ trivialUnitsSubgroup G
 
 /-- `Wh(1) = 0`: every unit-determinant class over `ℤ` is elementary up to sign, since
-`K₁(ℤ) = {±1}` (README §1.2; AlgebraicKTheory §2.3, `kOne_int`). -/
+`K₁(ℤ) = {±1}` (README §1.2; AlgebraicKTheory §2.3, `kOne_int`). It is the case `T = 1` of
+`subsingleton_whiteheadGroup_of_isMulTorsionFree`, stated on its own because its proof needs only
+`K₁(ℤ) = {±1}` and none of the Bass–Heller–Swan theory. -/
 theorem subsingleton_whiteheadGroup_unit : Subsingleton (WhiteheadGroup Unit) := by
   sorry
 
@@ -73,8 +79,11 @@ theorem subsingleton_whiteheadGroup_of_isMulTorsionFree (T : Type u) [CommGroup 
 
 /-- `Wh(ℤ/5)` is infinite: the class of the unit `t + t⁴ − 1` of `ℤ[ℤ/5]`, with inverse
 `t² + t³ − 1`, has infinite order (README §1.4). -/
-theorem infinite_whiteheadGroup_zmod_five : Infinite (WhiteheadGroup (Multiplicative (ZMod 5))) := by
+theorem infinite_whiteheadGroup_zmod_five :
+    Infinite (WhiteheadGroup (Multiplicative (ZMod 5))) := by
   sorry
+
+/-! ## Layer 5: handle theory of h-cobordisms and the s-cobordism theorem -/
 
 /-- The smooth s-cobordism theorem for fundamental groups with vanishing Whitehead group
 (README §5.4). Let `W` be a compact connected Hausdorff smooth manifold with boundary of dimension
@@ -96,6 +105,34 @@ theorem exists_diffeomorph_prod_Icc_of_hCobordism_of_subsingleton_whiteheadGroup
         ((x.1 : (𝓡∂ (n + 1)).boundary W) : W)) :
     ∃ f : (M₀ × Set.Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 n).prod (𝓡∂ 1), 𝓡∂ (n + 1)⟯ W,
       ∀ x : M₀, f (x, 0) = ((x : (𝓡∂ (n + 1)).boundary W) : W) := by
+  sorry
+
+/-- Non-product h-cobordisms (README §5.5, the consequence of the realization theorem). Let `M` be
+a compact connected Hausdorff smooth manifold without boundary of dimension `n ≥ 5` whose
+fundamental group has a nontrivial Whitehead group. Then there is an h-cobordism on a copy of `M`
+that is not a product: a compact connected Hausdorff smooth manifold `W` with boundary of
+dimension `n + 1`, a closed and open piece `M₀` of its boundary diffeomorphic to `M`, both
+inclusions of `M₀` and of its complement into `W` being homotopy equivalences, such that no
+diffeomorphism `M₀ × [0, 1] → W` is the inclusion of `M₀` at time `0`. By the realization theorem
+there is one with nonzero torsion, and a product has torsion zero (Milnor, *Whitehead torsion*,
+Bull. Amer. Math. Soc. 72 (1966), Existence Theorem 11.1, p. 398). -/
+theorem exists_hCobordism_not_product_of_nontrivial_whiteheadGroup (n : ℕ) (hn : 5 ≤ n)
+    (M : Type u) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓡 n) ∞ M] (x : M)
+    [Nontrivial (WhiteheadGroup (FundamentalGroup M x))] :
+    ∃ (W : Type u) (_ : TopologicalSpace W) (_ : T2Space W) (_ : CompactSpace W)
+      (_ : ConnectedSpace W) (_ : ChartedSpace (EuclideanHalfSpace (n + 1)) W)
+      (_ : IsManifold (𝓡∂ (n + 1)) ∞ W)
+      (M₀ : TopologicalSpace.Opens ((𝓡∂ (n + 1)).boundary W)),
+      IsClosed (M₀ : Set ((𝓡∂ (n + 1)).boundary W)) ∧
+      Nonempty (M ≃ₘ⟮𝓡 n, 𝓡 n⟯ M₀) ∧
+      (∃ e : ContinuousMap.HomotopyEquiv M₀ W,
+        ⇑e.toFun = fun y : M₀ => ((y : (𝓡∂ (n + 1)).boundary W) : W)) ∧
+      (∃ e : ContinuousMap.HomotopyEquiv ↥((M₀ : Set ((𝓡∂ (n + 1)).boundary W))ᶜ) W,
+        ⇑e.toFun = fun y : ↥((M₀ : Set ((𝓡∂ (n + 1)).boundary W))ᶜ) =>
+          ((y.1 : (𝓡∂ (n + 1)).boundary W) : W)) ∧
+      ¬ ∃ f : (M₀ × Set.Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 n).prod (𝓡∂ 1), 𝓡∂ (n + 1)⟯ W,
+          ∀ y : M₀, f (y, 0) = ((y : (𝓡∂ (n + 1)).boundary W) : W) := by
   sorry
 
 end TauCetiRoadmap.WhiteheadTorsionAndSCobordism
