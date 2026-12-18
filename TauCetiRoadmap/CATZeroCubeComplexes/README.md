@@ -885,10 +885,19 @@ Prove (Caprace–Sageev):
 
 - (Proposition 3.2) a hyperplane is Γ-essential iff some element of Γ *skewers* it, mapping one of
   its halfspaces properly into itself;
-- (*essential core*, Proposition 3.5) suppose that Γ has finitely many orbits of hyperplanes or
-  fixes no point of `∂X`. Then the Γ-essential core of X, the cube complex dual to its Γ-essential
-  hyperplanes (§6.2), is unbounded iff Γ fixes no point of X, and in that case it embeds as a
-  Γ-invariant convex subcomplex Y of X, on which the action of Γ is essential;
+- (*essential core*, Caprace–Sageev, §3.2 and Proposition 3.5, corrected) the *Γ-essential core* Z
+  of X is the restriction quotient `X(Ess(X, Γ))`: the CAT(0) cube complex dual (§6.2) to the
+  wallspace on the vertices of X whose walls are the Γ-essential hyperplanes, with the induced
+  action of Γ, which is essential, and the Γ-equivariant *restriction quotient map* `X → Z` sending
+  a vertex to its orientation of these walls (§6.3). Suppose that Γ has finitely many orbits of
+  hyperplanes or fixes no point of `∂X`. Then there is a nonempty Γ-invariant convex subcomplex Y of
+  X with no Γ-half-essential hyperplanes (one Γ-deep and one Γ-shallow halfspace), obtained by
+  pruning, and Y is Γ-equivariantly the product `Z × C` of the essential core with a bounded CAT(0)
+  cube complex C, the restriction quotient to the Γ-trivial hyperplanes. Z is unbounded iff Γ fixes
+  no point of X. Z need not embed in X as a Γ-invariant convex subcomplex, contrary to the last
+  sentence of Caprace–Sageev, Proposition 3.5 (and Proposition 3.12 (iii)); see the Checks. The
+  route is their pruning argument, read through to the product decomposition of Remark 3.4 that its
+  proof reaches;
 - (*flipping lemma*, Theorem 4.1) if a halfspace h has no Γ-flip, then Γ fixes a point of the visual
   boundary of h* or h is Γ-shallow; so if the action is essential and Γ fixes no point of `∂X`,
   every halfspace has a Γ-flip;
@@ -900,6 +909,13 @@ Prove (Caprace–Sageev):
   fixes no point of `∂X`, then either X is a product of two cube subcomplexes or every hyperplane of
   X is skewered by a contracting isometry in Γ. When X is locally finite and Γ acts cocompactly, the
   same conclusion holds even if Γ fixes a point of `∂X`.
+
+The first statement of rank rigidity follows from the corrected essential core and the second
+statement applied to Z (proved here; Caprace–Sageev deduce it from the embedding). Here `∂Z = ∂Y ⊆
+∂X` because C is bounded, so Γ fixes no point of `∂Z`. A product decomposition of Z gives one of `Y
+= Z × C` into two unbounded factors. An element acting on Z as a contracting isometry with axis λ
+fixes a point c of the bounded CAT(0) space C and acts on Y with axis `λ × {c}`. Projections to that
+axis differ from those in Z by at most the diameter of C, so the element is contracting on Y.
 
 The double skewering lemma follows from two flips: flip d to get g with `g h* ⊆ g d* ⊆ d`, then flip
 `g h*`.
@@ -913,6 +929,11 @@ and CATZeroSpaces §3.3.
   fixed, and every element of infinite order is a contracting isometry.
 - The right-angled Coxeter group of the 4-cycle, `D∞ × D∞`, acting on the square tiling (§10.5):
   essential without fixed point at infinity, and the tiling is the product of two lines.
+- The essential core does not embed equivariantly: `ℤ/2 × ℤ` acts on the strip `[0, 1] × ℝ`, the
+  factor `ℤ/2` by `(x, y) ↦ (1 − x, y)` and `ℤ` by vertical unit translations. The action is proper
+  and cocompact, the vertical hyperplane is Γ-trivial and the horizontal ones are Γ-essential, so
+  the essential core is a line. The strip is the product of that line with an edge, but no line of
+  the strip is invariant, since the flip exchanges its two boundary lines.
 - Fixed points at infinity matter: `ℤ` acting on the line by translations is essential, fixes both
   ends, and has no flip of the halfspace `[0, ∞)`. In the fixator of an end ξ of a regular tree,
   which is essential, two nested halfspaces, the larger one containing ξ and the smaller not, are
