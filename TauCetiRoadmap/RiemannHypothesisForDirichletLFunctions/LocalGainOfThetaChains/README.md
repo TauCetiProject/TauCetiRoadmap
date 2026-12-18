@@ -1622,7 +1622,7 @@ of a basis of `L_𝔡` at the prime of `E` above `π_u` at `v`, the determinant 
 `T(u)^{a⁻_{τ_v}}S ⊂ B_v`, and `length(B_v/T(u)^{a⁻_{τ_v}}S) = e_𝔭·d^{all}_u·(|Λ_0(τ_v)| + k·a⁻_{τ_v})/k` (`|λ| = Σ_iλ_i`, `k = N_0`).
 (b) `N_u ⊂ M_u` locally at `𝔭`, and
 `length_𝔭(M_u/N_u)_𝔭 ≤ e_𝔭·m·d^{all}_u·Σ_{v∈𝒫(𝔭)}((|Λ_0(τ_v)| + k·a⁻_{τ_v})/k + k − 1)`; at the places above `π̄_u`, `N_u = M_u`.
-(c) Under the sizes of ThetaChainsOnDefiniteUnitaryGroups §2.1 and ThetaChainsOnDefiniteUnitaryGroups §2.3 (at a top `a_τ ≤ 2a` and `a⁻_τ ≤ 2b′`, every other entry of `Λ_0(τ)` of absolute value
+(c) Under the sizes of ThetaChainsOnDefiniteUnitaryGroups §2.1 and ThetaChainsOnDefiniteUnitaryGroups §2.3b (at a top `a_τ ≤ 2a` and `a⁻_τ ≤ 2b′`, every other entry of `Λ_0(τ)` of absolute value
 `≤ (C_c + 1)·Sc + k`, and `(C_c + 1)·Sc + k ≤ b′`), so that each summand of (b) is `≤ C(a/k + b′)`:
 `Σ_{𝔭|T(u)} sz_𝔭(length_𝔭(M_u/N_u)_𝔭/e_𝔭)/d_u ≤ C·|Φ_top|·m·(a/k + b′)·log T(u)`, using `d^{all}_u/d_u ≤ 2` (ThetaChainsOnDefiniteUnitaryGroups §3.8(b)).
 
@@ -1649,7 +1649,7 @@ stabilisers).
 
 ### 4.17 Definitions: the data of the gain inequality
 
-Fix, before `ε`, constants `A_w` (the constant of the top window of ThetaChainsOnDefiniteUnitaryGroups §2.3), `c_io ≥ 1`
+Fix, before `ε`, constants `A_w` (the constant of the top window of ThetaChainsOnDefiniteUnitaryGroups §2.3b), `c_io ≥ 1`
 and the minimum `ω₀ ∈ (0, 1]` of the coset profile of FrobeniusRestrictedRieszSums §0.7. After `ε`, and before the scale,
 fix the band constant `C_ρ ≥ 2C_H·C_N`, where `C_H` is the constant of 4.14b and `C_N = C_N(ε, ω₀)` is a constant with
 `N₁ ≤ C_N·log x` for every `x ≥ 3` (`N₁` below); `C_ρ` depends on `ε`. Assume `InertFreeUpTo B_s` (FrobeniusRestrictedRieszSums §0.3: every prime inert
@@ -1755,7 +1755,7 @@ thin place, which is why these primes are in `Drop` up to `X″`. At a served pl
 `V_{j,τ_s} + Mn_j(s) = γ_LTα̂_s` (up to the replacement cost) with `Mn_j(s) := Σ_{e odd}min(α̂_s/p^e, ĉ_j(s+e))`, so
 `Σ_{s∈𝔗_v}V_{j,τ_s} ≤ r^H_j(v) + dl_v − Σ_{s even}Mn_j(s) + (shifts)`. The main term of the depth is paid by the even tops: the
 matching lemma with `W = w_j ≥ a⁻` at tops gives `dep°_v ≤ Σ_{s even}Mn_j(s)`. The price `P_j` of 4.9e (b) is small: for `r_H = 1` its summand at an odd top is
-`w_j(τ_s) − a⁻_{τ_s} ≤ b′/x + ϑ` (the top window of ThetaChainsOnDefiniteUnitaryGroups §2.3), at an odd position that is not a top (all positions lie in `A` at a
+`w_j(τ_s) − a⁻_{τ_s} ≤ b′/x + ϑ` (the window of the step weights at the top places, ThetaChainsOnDefiniteUnitaryGroups §2.3b), at an odd position that is not a top (all positions lie in `A` at a
 prime inert in `K` and in `ℚ(√−q)`, so it is thin) `w_j + c_G ≤ w″ + ϑ + 4Sc`, and `(n′/2)r_Hj(t+1) ≤ n′N_m`; a good orbit has at least `n′δ_top/(C log x)` tops (the definition of good orbits); with
 `r_H = r_G` below `p₀` the price per top is at most `C·r_G·b′·log x`. The depth remainders are `R°_v/|𝔗_v|` (4.15f) or the
 threshold of 4.15e over `|𝔗_v|`, and `D_p + 1` per place, all within `ℒ(p)` by the choice of the data; the sandwich exponent,
@@ -1842,7 +1842,7 @@ roadmap's own, and at the profile `ω = 1` its Route gives the conclusions of [F
 
 Data of 4.17. Assume `Y_I ≥ C·m|Φ_top|·s_max·x^{c_io+2ε}·log X′` and
 `Y_II ≥ C·m|Φ_top|·r_G²k·x^{c_io+2ε}·log X′`. Let the top weights range over the boxes `a_τ ∈ [a, a + a/(kY_I)]` (the top
-window of ThetaChainsOnDefiniteUnitaryGroups §2.3: `1/(kY_I) = θ_a`), `a⁻_τ ∈ [b′, b′ + Δ_b]` (`τ ∈ Φ_top`), all other entries of the weights being fixed as
+window of ThetaChainsOnDefiniteUnitaryGroups §2.3b: `1/(kY_I) = θ_a`), `a⁻_τ ∈ [b′, b′ + Δ_b]` (`τ ∈ Φ_top`), all other entries of the weights being fixed as
 in ThetaChainsOnDefiniteUnitaryGroups §2.3, and put `W(a, a⁻) := Σ_{p candidate}(log p/p)(2·[𝔖(p) > x^{−ε}] + 4·𝔖(p))`. There is a point of the boxes with
 `W ≤ x^{−c_io}`; the top weights of the construction are such a point. For them, `Σ_p log p·𝔦(p) ≤ m|Φ_top|a·x^{−c_io}`.
 *The excluded tops.* Let `𝒫_short` be the set of the primes `p < X″` inert in `K` and in `ℚ(√−q)` with `ord(h_p) < x^{ε/4}`
