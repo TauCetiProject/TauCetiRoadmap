@@ -47,11 +47,7 @@ The headline theorems are these.
   the published Theorem 3.20: two manifolds built from the same Seifert fibred piece with its
   frontier annuli paired differently glue to a manifold with fewer JSJ tori than either double, a
   failure of the proof and not of Theorem A. The roadmap replaces the torus counts by counts of JSJ
-  tori by the types of their adjacent pieces and proves its Lemma Schema, whose conclusion has to
-  leave out the product `I`-bundles over annuli. Two steps have no complete argument and are
-  targets with routes: the embedded, simultaneous form of the enclosing theorem used to position
-  the characteristic submanifolds against the JSJ tori, and the comparison of those product
-  `I`-bundles by the hyperbolic complexity.
+  tori by the types of their adjacent pieces and proves its Lemma Schema.
 - *Hyperbolic gluing rigidity.* If `(A, S)` and `(B, S)` are pared acylindrical, the complexity
   made of minus the volume, the number of cusps, theta functions of the cusp shapes and the real
   length spectrum is strictly larger on one of the doubles `AA`, `BB` than on `AB`, unless
@@ -791,54 +787,55 @@ In this section and the next, `(A, S)` and `(B, S)` are connected and irreducibl
 in `S` (those are §8.3); `A = A_F ∪ A_I ∪ A_C` is the decomposition of Calegari–Freedman–Walker's
 Remark 4.21 (CharacteristicSubmanifoldsOfThreeManifolds §6.4), and `A_S = A_F ∪ A_I`. A
 *rectangle* is a component `annulus × I` of `A_I` meeting `S` in its two ends. *Seifert pieces* and
-*hyperbolic pieces* are JSJ pieces of `AB`, `AA` or `BB`; a JSJ piece that is not Seifert fibred
-is finite-volume hyperbolic (GeometrizationAndItsConsequences §3.4). Prove the following, each
-*(proof not in the literature)* except where a source is named.
+*non-Seifert pieces* are the JSJ pieces of `AB`, `AA` or `BB` that are, or are not, Seifert
+fibred; the non-Seifert pieces are atoroidal, and nothing in this section uses their geometry.
+Prove the following, each *(proof not in the literature)* except where a source is named.
 
 - *Adapted position.* The JSJ tori of `AB` can be isotoped into the position of
   CharacteristicSubmanifoldsOfThreeManifolds §6.6 (each a component of `S`, inside `A` or `B`, or
-  crossing `S` in `2k` circles that cut it into `2k` annuli lying alternately in `A` and `B`,
-  essential in their sides; `2k` is the *chain length*), while `Σ_A` and `Σ_B` are isotoped so that
-  the part in `A` of every Seifert piece of `AB` lies in `Σ_A`, and likewise for `B`; each frontier
-  annulus of `Σ_A` then lies on a JSJ torus or inside a piece. This is the embedded, simultaneous
-  form of the enclosing theorem, of which CharacteristicSubmanifoldsOfThreeManifolds §6.3 states
-  only the homotopy form. Route: the parts are essential embedded Seifert pairs or `I`-pairs,
-  enclosing homotopes each into `Σ_A`, and Waldhausen's isotopy theorem
-  (CharacteristicSubmanifoldsOfThreeManifolds §2.1), applied to their frontier annuli from the
-  innermost outwards, turns the homotopies into isotopies fixing the JSJ tori.
+  meeting `S` in `2k` circles that cut it into `2k` annuli lying alternately in `A` and `B`,
+  essential in their sides), while `Σ_A` and `Σ_B` are isotoped so that the part in `A` of every
+  Seifert piece of `AB` lies in `Σ_A`, and likewise for `B`; each frontier annulus of `Σ_A` then
+  lies on a JSJ torus or inside a piece. Route: the embedded, simultaneous form of the enclosing
+  theorem (CharacteristicSubmanifoldsOfThreeManifolds §6.3), applied in `A` to the disjoint union
+  of the parts in `A` of the Seifert pieces, shrunk off the annuli of the JSJ tori, with the JSJ
+  annuli as the surfaces `Fᵢ`; parts that are product regions between parallel JSJ annuli are
+  inessential and are set aside, and Lemma 2 below treats them.
 - *Doubles of simple pieces.* For a component `C` of `A_C` meeting `S`, the double `D(C)` along
-  `C ∩ S` is atoroidal and not Seifert fibred, hence hyperbolic. Route: the argument of
+  `C ∩ S` is atoroidal and not Seifert fibred. Route: the argument of
   GeometrizationAndItsConsequences §5.1, the frontier annuli of `C` doubling to boundary tori. An
-  incompressible torus of `D(C)` in minimal position meets each copy of `C` in annuli with
-  boundary in `C ∩ S`, essential ones being excluded since `C` is simple
-  (CharacteristicSubmanifoldsOfThreeManifolds §6.2), so it lies in one copy and is parallel to a
-  boundary torus; if `D(C)` were Seifert fibred, `C ∩ S` would be isotopic to a vertical or
+  incompressible torus of `D(C)` in minimal position meets each copy of `C` in essential annuli with
+  boundary in `C ∩ S`, which are excluded because `C` with its frontier is pared acylindrical
+  (CharacteristicSubmanifoldsOfThreeManifolds §6.3: frontier–frontier and mixed annuli are parallel
+  into the frontier and `C ∩ S` has no annulus components), so it lies in one copy and is parallel
+  to a boundary torus; if `D(C)` were Seifert fibred, `C ∩ S` would be isotopic to a vertical or
   horizontal surface (GeometricTopology §8.4) and `C` a Seifert pair or an `I`-pair, against
   simplicity. Consequently the JSJ pieces of `AA` meeting `S` are the doubles of the components of
-  `A_F` meeting `S`, of the hyperbolic components of `A_I` and of the components of `A_C` meeting
-  `S`, merged where their fibres agree, and a rectangle doubles to a product region, giving one JSJ
-  torus with hyperbolic pieces on both sides.
+  `A_F` meeting `S`, of the components of `A_I` other than rectangles and of the components of `A_C`
+  meeting `S`, merged where their fibres agree, and a rectangle doubles to a product region, giving
+  one JSJ torus with non-Seifert pieces on both sides.
 - *Standing facts*, with sources. (F1) A Seifert piece meets `S` in a vertical family (annuli and
   tori fibred by their cores) or a horizontal one, never both (GeometricTopology §8.4;
   CharacteristicSubmanifoldsOfThreeManifolds §4.1), and two pieces whose fibrations agree on a
   common torus are not separated by a JSJ torus (GeometricTopologyPartII §§8.1–8.2;
-  CharacteristicSubmanifoldsOfThreeManifolds §6.5): they *merge*. (F2) No crossing JSJ torus has
-  vertical pieces on both sides, since the circles of `T ∩ S` would be fibres of both, and none has
-  horizontal pieces on both sides, since the `I`-fibration of an annulus with boundary in `S` is
-  unique up to isotopy; so a crossing torus of type `SS` separates a vertical piece from a
-  horizontal one. (F3) An atoroidal piece containing an essential annulus with boundary on its
-  tori is Seifert fibred (CharacteristicSubmanifoldsOfThreeManifolds §4.1), so hyperbolic pieces
-  are anannular.
+  CharacteristicSubmanifoldsOfThreeManifolds §6.5): they *merge*. (F2) No JSJ torus crossing `S`
+  has vertical pieces on both sides, since the circles of `T ∩ S` would be fibres of both. A
+  crossing torus can have horizontal pieces on both sides: the spanning arcs of its annuli in `A`
+  and in `B` are each unique up to isotopy, but only by isotopies rotating the common circles, so
+  the slope of their union on `T` is not determined (last Check). (F3) An atoroidal piece
+  containing an essential annulus with boundary on its tori is Seifert fibred
+  (CharacteristicSubmanifoldsOfThreeManifolds §4.1), so non-Seifert pieces are anannular.
 - *The base orbifold term.*
   - *Definition.* For a Seifert fibred `W ⊂ A` over `Q_W` meeting `S` in vertical annuli and tori,
     with `a_W` annuli, set `κ(W) = −χ°(Q_W) + a_W/2`.
   - *Additivity.* Cutting `Q_W` along `r` disjoint arcs with ends on the arcs of `∂Q_W` in `S`
     gives pieces `p` with `χ°(Q_W) = Σ χ°(p) − r` and `Σ a_p = a_W + 2r`, so `κ` is additive;
     cutting along closed curves changes neither side.
-  - *Sign.* A piece `p` cut off by essential arcs has `κ(p) ≥ 0`, with equality only for a
-    rectangle with two arcs in `S` and no cone point, a disc with one cone point of order `2` and
-    one arc in `S` (a `D(2)` cap), and an annulus or Möbius band without cone points or arcs in
-    `S`. `κ < 0` only for a disc with one arc in `S` and no cone point, whose cutting arc is
+  - *Sign.* A piece `p` cut off by essential arcs and curves has `κ(p) ≥ 0`, with equality only for
+    a rectangle with two arcs in `S` and no cone point, a disc with one cone point of order `2` and
+    one arc in `S` (a `D(2)` cap), a disc with two cone points of order `2` and no arc in `S` (a
+    `K̃` region bounded by a vertical torus), and an annulus or Möbius band without cone points or
+    arcs in `S`. `κ < 0` only for a disc with one arc in `S` and no cone point, whose cutting arc is
     inessential, and a disc with at most one cone point bounded by a closed curve, whose torus is
     compressible.
   - **Lemma.** `Σ −χ°(AB) ≤ (Σ −χ°(AA) + Σ −χ°(BB))/2`, with equality exactly when (H) every
@@ -846,8 +843,8 @@ is finite-volume hyperbolic (GeometrizationAndItsConsequences §3.4). Prove the 
     `−χ(S ∩ X_h) = −χ(S ∩ A_I) = −χ(S ∩ B_I)`, so that these surfaces agree up to annuli, and (V)
     for every component `Z` of `A_F` (or `B_F`) meeting `S`, the parts in `A` (or `B`) of the
     vertical Seifert fibred pieces of `AB` cover `Q_Z` up to pieces with `κ = 0`. Such parts lie
-    in components of `A_F`, in Euclidean components of `A_I`, or in hyperbolic components `F × I`
-    of `A_I` as `N(γ) × I` or its twisted form over a one-sided curve `γ`, where `κ = 0`.
+    in components of `A_F`, in Euclidean components of `A_I`, or in components `F × I` of `A_I`
+    with `χ(F) < 0` as `N(γ) × I` or its twisted form over a one-sided curve `γ`, where `κ = 0`.
   - *Proof, vertical pieces.* A vertical piece `Y` of `AB` is cut by `S ∩ Y` into parts `W` in `A`
     and in `B`, each annulus of `S ∩ Y` bounding one part on each side, so
     `−χ°(Q_Y) = Σ_{W ⊂ Y} κ(W)` (Calegari–Freedman–Walker, (4.3.1), with each annulus shared
@@ -865,8 +862,8 @@ is finite-volume hyperbolic (GeometrizationAndItsConsequences §3.4). Prove the 
   is one interval in `A` and one in `B`, `X ∩ A` and `X ∩ B` are connected `I`-bundles over the
   base `Q_X`, and the two fibre involutions agree on `X ∩ S`, so `X` is a circle bundle without
   cone points. The `A`-annulus of a crossing torus on `∂X` joins a circle `p` to `τ(p)`, and so does
-  its `B`-annulus, so every crossing torus bounding a horizontal piece has chain length `2`.
-- **Lemma 1.** No component of `P ∩ S` is an annulus, for a hyperbolic piece `P` of `AB`. Proof:
+  its `B`-annulus, so every crossing torus bounding a horizontal piece meets `S` in two circles.
+- **Lemma 1.** No component of `P ∩ S` is an annulus, for a non-Seifert piece `P` of `AB`. Proof:
   such an annulus `σ` is incompressible, its core being isotopic to a circle of `T ∩ S` for a JSJ
   torus `T`, essential in `S`; by (F3) it cobounds `σ × I` with an annulus `E ⊂ ∂P`. The
   components of `S ∩ (σ × I)` are incompressible annuli with boundary in `E`, parallel into `E`;
@@ -874,20 +871,19 @@ is finite-volume hyperbolic (GeometrizationAndItsConsequences §3.4). Prove the 
   annulus `E'` of `E` containing no circle of `T ∩ S` in its interior. So `E'` is a single annulus
   of `T ∩ A`, `∂`-parallel in `A`, against the essentiality of these annuli.
 - **Lemma 2.** Under (H) and (V): no part of a component `Z` of `A_F` lies outside the vertical
-  pieces of `AB`, except when the whole of `Z` is a `D(2)` cap absorbed into a hyperbolic piece,
-  with its frontier annulus in the interior of that piece; and no part of a hyperbolic component
-  `J` of `A_I` lies in a hyperbolic piece, except a collar of `∂J`, removed by isotopy. Proof: by
-  (V) and the sign of the leftovers, a leftover of `Q_Z` is a cap, a rectangle, or an annulus or
-  Möbius band without arcs in `S`.
-  - A cap cut off by an arc `c` cannot lie in a hyperbolic piece, its annulus `σ_c` in `S` being a
+  pieces of `AB`, except when the whole of `Z` is a `D(2)` cap absorbed into a non-Seifert piece,
+  with its frontier annulus in the interior of that piece; and no part of a component `J` of `A_I`
+  with hyperbolic base lies in a non-Seifert piece, except a collar of `∂J`, removed by isotopy.
+  Absorbed whole caps are excluded only later, by the term `t_SH`. Proof: by (V) and the sign of
+  the leftovers, a leftover of `Q_Z` is a cap, a rectangle, or a piece without arcs in `S`.
+  - A cap cut off by an arc `c` cannot lie in a non-Seifert piece, its annulus `σ_c` in `S` being a
     component of `P ∩ S` (Lemma 1); in a horizontal piece `X` it would be `X ∩ A`, so `Q_X` is a
     Möbius band and `X = K̃`, whose fibering over `D²(2, 2)` restricts on `c` to the fibre of `Z`
     (SeifertFiberedSpaces §3.4; CharacteristicSubmanifoldsOfThreeManifolds §4.3), so `X` merges
     with the vertical piece across `c` (F1); in a vertical piece it merges directly.
-  - A rectangle with two cutting sides cannot lie in a hyperbolic piece (Lemma 1); in a
-    horizontal piece `X` it is `X ∩ A`, so `X = T² × I` with both boundary tori adjacent to the
-    vertical piece `Y`, the fibre of `Z` is carried across the product, and `Y ∪ X` is Seifert
-    fibred, a contradiction. A rectangle with a frontier side is a collar, removed by isotopy.
+  - A rectangle with two cutting sides cannot lie in a non-Seifert piece (Lemma 1); in a
+    horizontal piece `X` it is `X ∩ A`, so `X = T² × I`, which is not a JSJ piece. A rectangle with
+    a frontier side is a collar, removed by isotopy.
   - A leftover bounded by closed curves is a `K̃` or a `T² × I` region, which merges by (F1) or is
     a collar.
   - For `J`, the absorbed regions of `J ∩ S` are annuli `N(γ) × ∂I` by (H), whose boundaries lie
@@ -895,34 +891,35 @@ is finite-volume hyperbolic (GeometrizationAndItsConsequences §3.4). Prove the 
   - If an absorbed whole cap `Z` had its frontier on a JSJ torus, `Z ∩ S` would be an annulus
     component of `P ∩ S`, against Lemma 1.
 
-*Needs:* §§8.1–8.3; CharacteristicSubmanifoldsOfThreeManifolds §§2.1, 4.1, 4.3, 6.2, 6.3, 6.4,
-6.5, 6.6; GeometrizationAndItsConsequences §§3.4, 5.1; GeometricTopology §8.4;
-GeometricTopologyPartII §§8.1, 8.2; SeifertFiberedSpaces §§1.2, 3.1–3.4.
+*Needs:* §§8.1–8.3; CharacteristicSubmanifoldsOfThreeManifolds §§4.1, 4.3, 6.2, 6.3, 6.4, 6.5, 6.6;
+GeometrizationAndItsConsequences §5.1; GeometricTopology §8.4; GeometricTopologyPartII §§8.1, 8.2;
+SeifertFiberedSpaces §§1.2, 3.1–3.4.
 
 **Checks.**
 - *Invariant tori.* In a double an invariant JSJ torus meets `S` in at most two circles, the fixed
   set of an orientation-reversing involution of the torus.
 - *A rectangle in a double.* For a rectangle `R` of `A` between components `C`, `C'` of `A_C`,
   `D(R) = T² × I` is a product region, and `AA` has one JSJ torus between `D(C)` and `D(C')`.
+- *Horizontal pieces on both sides of a torus.* Let `A = B = G × I` with `G` closed of genus `2`
+  and `S = G × {0, 1}`, the identifications of `G × {1}` differing by a Dehn twist along a
+  separating essential curve `γ`. Then `AA = BB = G × S¹` and `AB` is the mapping torus of the
+  twist, `G₁ × S¹ ∪_T G₂ × S¹` with `G = G₁ ∪_γ G₂`, whose one JSJ torus `T = γ × S¹` meets `S` in
+  two circles and has horizontal pieces on both sides, their fibres differing by `γ`. In `c_S♯`
+  the three agree at `Σ −χ°` (`2 = 1 + 1`), `t_HH = t_SH = 0` and `Σ eg` (`4 = 2 + 2`), and `AB`
+  is below at `−t_SS`, `−1` against `0`; the later term `n` would have put it above.
 
 ### 8.5 The Lemma Schema for `c_S♯`
 
 Prove the Lemma Schema for `c_S♯` (Calegari–Freedman–Walker, Lemma 4.22, for `c_S♯` in place of
 their `c_S`) in this form, for `(A, S)`, `(B, S)` as in §8.4: either
-`c_S♯(AB) < max(c_S♯(AA), c_S♯(BB))`, or the three values agree and
-
-- `S ∩ A_S` and `S ∩ B_S` agree after deleting the rectangle components of `A_I` and `B_I`;
-- the rectangles of `A` and of `B` are paired, each pair by a JSJ torus of `AB` meeting `S` in two
-  circles and made of a frontier annulus of each;
-- the other components of `A_S` and `B_S` meeting `S` correspond, corresponding components being
-  homeomorphic relative to `S` up to *fibre slips*, regluings along their frontier tori by
-  fibre-preserving homeomorphisms (Calegari–Freedman–Walker, Definition 6.14).
-
-Connected `A`, `B` are all that §7.2 needs. The rectangles cannot be included (last Check): they
-lie in hyperbolic pieces of all three manifolds, and `c_S♯` sees them only through `t_HH`; their
-positions are left to the hyperbolic complexity. Route: Calegari–Freedman–Walker's proof, with its
-multiplicity comparisons done by the lexicographic comparison lemma of §1.3, the closed Euclidean
-pieces by §8.3, and the following steps, each *(proof not in the literature)*.
+`c_S♯(AB) < max(c_S♯(AA), c_S♯(BB))`, or the three values agree and, after an isotopy of `S`,
+`S ∩ A_S = S ∩ B_S` and the components of `A_S` and `B_S` meeting `S` correspond, corresponding
+components being homeomorphic relative to `S` up to *fibre slips*, regluings along their frontier
+tori by fibre-preserving homeomorphisms (Calegari–Freedman–Walker, Definition 6.14). The isotopy is
+no loss, `Σ_A` and `Σ_B` being defined only up to isotopy; connected `A`, `B` are all that §7.2
+needs. Route: Calegari–Freedman–Walker's proof, with its multiplicity comparisons done by the
+lexicographic comparison lemma of §1.3, the closed Euclidean pieces by §8.3, and the following
+steps, each *(proof not in the literature)*.
 
 - *Free pieces.* The Seifert fibred pieces of `A` and `B` disjoint from `S`, and the JSJ tori
   between them, enter `AB` once and the doubles twice; a free piece keeps its neighbours in `AB`,
@@ -936,64 +933,79 @@ pieces by §8.3, and the following steps, each *(proof not in the literature)*.
   components of `A_F`. By the doubles of §8.4, `t_HH(AA) = r_A + k_A + 2h_A`. In `AB` the free
   tori number `h_A + h_B`; a torus component of `S` is of type `HH` only if it is of type C on both
   sides, so there are at most `min(k_A, k_B)`; and an `A`-annulus `α` of a crossing `HH` torus has
-  hyperbolic pieces on both sides, so by Lemma 2 it is isotopic to a frontier annulus of a
-  rectangle `R` absorbed into a hyperbolic piece, of which at most one frontier annulus lies on a
-  JSJ torus (otherwise an annulus of `R ∩ S` would be a component of `P ∩ S`, against Lemma 1).
-  So `t_HH(AB) ≤ h_A + h_B + min(k_A, k_B) + min(r_A, r_B)`, at most the average, with equality only
-  if `r_A = r_B`, every rectangle is absorbed, every crossing `HH` torus has chain length `2` and is
-  made of a frontier annulus of a rectangle of each side, and every torus of type C on one side is
-  of type C on the other.
+  non-Seifert pieces on both sides, so by Lemma 2 it is isotopic to a frontier annulus of a
+  rectangle `R` absorbed into a non-Seifert piece. At most one JSJ annulus is parallel to the core
+  annulus of `R`: two such annuli would bound a product region in a non-Seifert piece `P` whose
+  annuli in `S` are components of `P ∩ S`, against Lemma 1. So the map from crossing `HH` tori to
+  rectangles is injective, and `t_HH(AB) ≤ h_A + h_B + min(k_A, k_B) + min(r_A, r_B)`, at most the
+  average, with equality only if `r_A = r_B`, every rectangle is absorbed, every crossing `HH` torus
+  meets `S` in two circles and is made of a frontier annulus of a rectangle of each side, and every
+  torus of type C on one side is of type C on the other.
 - *`t_SH`.* With `N_A` the number of frontier annuli between `A_C` and a component of `A_S` other
   than a rectangle, `t_SH(AA) = N_A` plus the doubled free `SH` tori. In `AB`, when `Σ −χ°` and
   `t_HH` tie, the free `SH` tori average exactly and no torus component of `S` is of type `SH`; the
-  `A`-annulus of a crossing `SH` torus has a Seifert and a hyperbolic side, so by Lemma 2 it is
+  `A`-annulus of a crossing `SH` torus has a Seifert and a non-Seifert side, so by Lemma 2 it is
   isotopic to a frontier annulus counted by `N_A` whose side in `Σ_A` is not an absorbed whole cap,
-  rectangles being all absorbed. So `t_SH(AB) ≤ (N_A + N_B)/2` plus the free part, with equality
-  only if every crossing `SH` torus has chain length `2` and no whole cap is absorbed. With the
-  horizontal pieces of §8.4 and (F2), every crossing JSJ torus of `AB` then has chain length `2`.
+  rectangles being all absorbed. The map is injective by the same argument, one of two parallel
+  annuli having `Z`, vertical by Lemma 2, on both sides. So `t_SH(AB) ≤ (N_A + N_B)/2` plus the
+  free part, with equality only if every crossing `SH` torus meets `S` in two circles and no whole
+  cap is absorbed. With the horizontal pieces of §8.4 and (F2), every crossing JSJ torus of `AB`
+  then meets `S` in two circles.
 - *The Euler genus.* Each Seifert piece has `eg = 2 − χ − b` for its underlying surface with `b`
   boundary circles, `Σ b = t_SH + 2t_SS`, and `χ = χ° + C` summed over the pieces, with
   `C = Σ (1 − 1/q)` over the cone points, so `Σ eg = 2(n − t_SS) − t_SH − Σ χ° − C`. With `Δ` the
   value on `AB` minus the average of the doubles, and `Σ −χ°`, `t_HH`, `t_SH` tied, the Seifert
   pieces of `AB` meeting `S` are:
   - vertical pieces `Y`, each a union, glued along `S`, of *vertical things*: whole components of
-    `A_F` and `B_F` meeting `S` (a whole `Z` lies in one `Y`, two vertical parts of `Z` in
-    different pieces merging), and vertical parts `N(γ) × I` of hyperbolic components `J` of `A_I`
-    and `B_I`, for a system `Γ_J` of disjoint curves on the base of `J`, the part over a one-sided
-    `γ` being a `D(2)` cap; each `Y` contains a vertical thing from each side, so
-    `#Y ≤ min(VZ_A, VZ_B)`, `VZ_A` the number of vertical things of `A`;
-  - horizontal pieces `X = H_A ∪ H_B`, one horizontal part of each side over the same base, the
-    horizontal parts of `J` being the components of `J ∖ N(Γ_J) × I`, so `#X = |H_A| = |H_B|`.
+    `A_F` and `B_F` meeting `S` (a whole `Z` lies in one `Y`, two vertical pieces never meeting
+    across a crossing torus), and vertical parts `N(γ) × I` of components `J` of `A_I` and `B_I`
+    with hyperbolic base, for curves `γ` of a system `Γ_J` of disjoint curves on the base of `J`,
+    the part over a one-sided `γ` being a `D(2)` cap; each `Y` contains a vertical thing from each
+    side, so `#Y ≤ min(VZ_A, VZ_B)`, `VZ_A` the number of vertical things of `A`;
+  - horizontal pieces `X = H_A ∪ H_B`, one horizontal part of each side over the same base. The
+    system `Γ_J` also contains the *H–H curves*, those `γ` with no vertical part along which two
+    horizontal pieces of `AB` meet in a torus over `γ`, each a single edge of the dual graph; the
+    horizontal parts of `J` are the components of `J` cut along `Γ_J`, so `#X = |H_A| = |H_B|`.
 
   By (F2) and the horizontal pieces of §8.4 each crossing `SS` torus has exactly one `A`-annulus,
   an edge of the graph `Γ_A⁺` whose vertices are the vertical things and horizontal parts of `A`
-  and whose edges are the annuli between them, and every edge lies on such a torus; the other `SS`
-  tori meeting `S` are `m` fibre mismatches at torus components of `S` of type F. So
-  `t_SS(AB) = E(Γ_A⁺) + m = E(Γ_B⁺) + m` on the part meeting `S`. For the doubles, with `Γ_A` the
-  graph of the components of `A_F` and the hyperbolic components of `A_I` meeting `S` and their
-  adjacencies, `n − t_SS = χ(Γ_A)` there. Since
-  `χ(Γ_A⁺) = χ(Γ_A) − Σ_J b₁(dual graph of Γ_J) ≤ χ(Γ_A)`,
+  and whose edges are the annuli between them, those over H–H curves included, and every edge lies
+  on such a torus; the other `SS` tori meeting `S` are `m` fibre mismatches at torus components of
+  `S` of type F. So `t_SS(AB) = E(Γ_A⁺) + m = E(Γ_B⁺) + m` on the part meeting `S`. For the doubles,
+  with `Γ_A` the graph of the components of `A_F` and the components of `A_I` with hyperbolic base
+  meeting `S` and their adjacencies, `n − t_SS = χ(Γ_A)` there. The subgraph replacing a vertex `J`
+  is connected, so `χ(Γ_A⁺) = χ(Γ_A) − Σ_J b₁(dual graph of Γ_J) ≤ χ(Γ_A)`, and
   `(n − t_SS)(AB) ≤ min(χ(Γ_A⁺), χ(Γ_B⁺)) − m ≤ (χ(Γ_A) + χ(Γ_B))/2` on that part, so
   `Δ(n − t_SS) ≤ 0`. Every cone point of a component of `A_F` lies in exactly one `Y`, horizontal
   pieces have none, and each one-sided vertical part adds a cone point of order `2` absent from
   both doubles, `D(J)` being a circle bundle; so `ΔC = (V₁^A + V₁^B)/2 ≥ 0`, with `V₁` the number of
   one-sided vertical parts, and `ΔΣ eg = 2Δ(n − t_SS) − ΔC ≤ 0`. When `Σ eg` ties, `V₁ = 0`,
   `m = 0`, every `Γ_J` has a tree as dual graph and `#Y = VZ_A = VZ_B`; then
-  `Δt_SS = V₂^A + V₂^B ≥ 0`, `V₂` the number of two-sided vertical parts, and if `t_SS` ties too
-  there are no vertical parts and `n` ties.
-- *The equality case.* With all terms tied there are no vertical parts in `I`-bundles and `m = 0`;
-  each `Y` is `Z_A ∪ Z_B` with `Z_A ∩ S = Y ∩ S = Z_B ∩ S`, the frontier annuli of `Z_A` and `Z_B`
-  paired with common boundary circles; each `X` is `J_A ∪ J_B` with `J_A ∩ S = J_B ∩ S` and the same
-  fibre involution, so `J_A = J_B` relative to `S`; tori of type C face tori of type C; and whole
-  caps are paired like the other vertical things. This gives the first three conclusions. For each
-  pair compare `c_CS(Y)` with `c_CS(D Z_A)` and `c_CS(D Z_B)` as paired terms of §1.3: `b(Y)` and
-  `−χ°(Y) = κ(Z_A) + κ(Z_B)` are the averages; `o(Y)` is at most the minimum, and is `1` only if
-  both bases are orientable with boundary orientations compatible along the common circles; in
-  `#sing` the counts are averages and the differences `−|(n_A⁺ − n_A⁻) − (n_B⁺ − n_B⁻)|` are at
-  most `0`, `B` being glued reversed; and `−|e|` enters only if `A = Z_A`. Equality throughout
-  gives bases with the same `χ`, orientability and boundary pattern, so homeomorphic relative to
-  their arcs in `S`, and the same exceptional fibres, so `Z_A ≅ Z_B` relative to `S` up to fibre
-  slips, and exactly when `A = Z_A`, since then `e(Y) = 0`.
+  `Δt_SS = V₂^A + V₂^B + (HH_A + HH_B)/2 ≥ 0`, with `V₂` the number of two-sided vertical parts and
+  `HH` the number of H–H curves, and if `t_SS` ties too there are no vertical parts in `I`-bundles
+  and no H–H curves, and `n` ties.
+- *The equality case.* With all terms tied there are no vertical parts in `I`-bundles, no H–H
+  curves and `m = 0`, by the `−t_SS` tie. Each `Y` is `Z_A ∪ Z_B` with
+  `Z_A ∩ S = Y ∩ S = Z_B ∩ S`, the frontier annuli of `Z_A` and `Z_B` paired with common boundary
+  circles by the JSJ tori meeting `S` in two circles; each `X` is `J_A ∪ J_B` with
+  `J_A ∩ S = J_B ∩ S` and the same fibre involution, so `J_A ≅ J_B` relative to `S`; tori of type C
+  face tori of type C; and whole caps are paired like the other vertical things. Each rectangle
+  `R_A` is paired by the `t_HH` step with a rectangle `R_B` through a torus `α ∪ β` with
+  `∂α = ∂β`, so `R_A ∩ S` and `R_B ∩ S` are annuli with the same cores; an isotopy of `S`
+  supported in the larger of two corresponding annuli makes them agree, and it meets no other
+  component of `S ∩ A_S` or `S ∩ B_S`, the paired rectangles being disjoint; paired rectangles are
+  homeomorphic relative to `S`. For each pair `Z_A`, `Z_B` compare `c_CS(Y)` with `c_CS(D Z_A)` and
+  `c_CS(D Z_B)` as paired terms of §1.3: `b(Y)` and `−χ°(Y) = κ(Z_A) + κ(Z_B)` are the averages;
+  `o(Y)` is at most the minimum, and is `1` only if both bases are orientable with boundary
+  orientations compatible along the common circles; in `#sing` the counts are averages and the
+  differences `−|(n_A⁺ − n_A⁻) − (n_B⁺ − n_B⁻)|` are at most `0`, `B` being glued reversed; and
+  `−|e|` enters only if `A = Z_A`. Equality throughout gives bases with the same `χ` and
+  orientability, whose arcs in `S` and frontier arcs correspond, the frontier arcs being paired by
+  the tori meeting `S` in two circles, so that the bases are homeomorphic relative to their arcs in
+  `S`; and the same exceptional fibres. Vertical twists along annuli of `S` or along torus
+  components of type F can be moved to frontier annuli, so they are fibre slips, and `Z_A ≅ Z_B`
+  relative to `S` up to fibre slips. When `A = Z_A`, closed, the equality of `−|e|` forces
+  `e(Y) = 0`, and with it the identification on `S`.
 
 Calegari–Freedman–Walker's Lemma 4.22 concludes `(A_S, S_S) = (B_S, S_S)` in `Ṁ(S_S)`, which is
 not well formed: `A_S` has frontier off `S`, so it is not an element of `Ṁ(S_S)`. Their Lemma 4.22
@@ -1017,49 +1029,52 @@ steps above.)*
 GeometrizationAndItsConsequences §5.3; SeifertFiberedSpaces §§1.2, 3.1–3.4.
 
 **Checks.**
-- *Calegari–Freedman–Walker's `c_S` fails Lemma 4.22.* Let `Z` be Seifert fibred over the disc `D(2,
-  3)`, with the boundary of the base divided into arcs `s₁, f₁, s₂, f₂` in cyclic order and `σ_i`,
-  `f_i` the vertical annuli over them, `p₁, p₂` the boundary circles of `σ₁` and `p₃, p₄` those of
-  `σ₂`, `f₁` joining `p₂` to `p₃` and `f₂` joining `p₄` to `p₁`. Let `R` be connected of genus at
-  least `1` with boundary `p₁ ⊔ p₂ ⊔ p₃ ⊔ p₄` and `S = R ∪ σ₁ ∪ σ₂`. Let `A = Z ∪_{f₁ ∪ f₂} C_A` and
-  `B = Z' ∪_{g₁ ∪ g₂} C_B`, with `Z' ≅ Z` meeting `S` in `σ₁ ∪ σ₂` and with frontier annuli `g₁`
-  from `p₂` to `p₄` and `g₂` from `p₃` to `p₁`, the boundary of its base reading `s₁, g₁, s₂⁻¹, g₂`,
-  and `(C_A, f₁ ∪ f₂)`, `(C_B, g₁ ∪ g₂)` pared acylindrical with the rest of their boundary `R`
-  (CharacteristicSubmanifoldsOfThreeManifolds §1.5). These exist: with `g = g(R) + 2`, an arc in a
-  handlebody of genus `g − 1` meeting its boundary in two points is homotopic to an excellent arc
-  (Myers, 1993, Theorem 1.1; CharacteristicSubmanifoldsOfThreeManifolds §8.2), whose exterior `M` is
-  irreducible, `∂`-irreducible, anannular and atoroidal with connected boundary of genus `g`; for
-  disjoint curves `c₁`, `c₂` on `∂M` whose union does not separate, `(M, N(c₁) ∪ N(c₂))` is pared
-  acylindrical (in Thurston's sense for maps of annuli by the annulus theorem,
+
+- *Calegari–Freedman–Walker's `c_S` fails Lemma 4.22.* Let `Z` be Seifert fibred over the disc
+  `D(2, 3)`, with the boundary of the base divided into arcs `s₁, f₁, s₂, f₂` in cyclic order and
+  `σ_i`, `f_i` the vertical annuli over them, `p₁, p₂` the boundary circles of `σ₁` and `p₃, p₄`
+  those of `σ₂`, `f₁` joining `p₂` to `p₃` and `f₂` joining `p₄` to `p₁`. Let `R` be connected of
+  genus at least `1` with boundary `p₁ ⊔ p₂ ⊔ p₃ ⊔ p₄` and `S = R ∪ σ₁ ∪ σ₂`. Let
+  `A = Z ∪_{f₁ ∪ f₂} C_A` and `B = Z' ∪_{g₁ ∪ g₂} C_B`, with `Z' ≅ Z` meeting `S` in `σ₁ ∪ σ₂` and
+  with frontier annuli `g₁` from `p₂` to `p₄` and `g₂` from `p₃` to `p₁`, the boundary of its base
+  reading `s₁, g₁, s₂⁻¹, g₂`, and `(C_A, f₁ ∪ f₂)`, `(C_B, g₁ ∪ g₂)` pared acylindrical with the
+  rest of their boundary `R` (CharacteristicSubmanifoldsOfThreeManifolds §1.5). These exist: with
+  `g = g(R) + 2`, an arc in a handlebody of genus `g − 1` meeting its boundary in two points is
+  homotopic to an excellent arc (Myers, 1993, Theorem 1.1;
+  CharacteristicSubmanifoldsOfThreeManifolds §8.2), whose exterior `M` is irreducible,
+  `∂`-irreducible, anannular and atoroidal with connected boundary of genus `g`; for disjoint curves
+  `c₁`, `c₂` on `∂M` whose union does not separate, `(M, N(c₁) ∪ N(c₂))` is pared acylindrical (in
+  Thurston's sense for maps of annuli by the annulus theorem,
   CharacteristicSubmanifoldsOfThreeManifolds §5.2), and by hyperbolization
-  (GeometrizationAndItsConsequences §5.3) it is hyperbolic with totally geodesic boundary. Then `A_F
-  = Z`, `A_I = ∅`, `A_C = C_A`, likewise for `B`, and `A ≠ B` relative to `S`, the frontier annuli
-  pairing the circles `p_i` differently. In each double the Seifert fibred piece is the double of
-  `Z` over an annulus with four cone points, with two JSJ tori, the rest hyperbolic: `m' = 2`, `m =
-  5`, `n = 1`, `Σ eg = 0`. In `AB` the Seifert fibred piece `Z ∪ Z'` lies over a Möbius band with
-  four cone points, its boundary torus `f₁ ∪ g₂ ∪ f₂ ∪ g₁` meets `S` in four circles, and `C_A ∪_R
-  C_B` is hyperbolic: `m' = 1`, `m = 5`, `n = 1`, `Σ eg = 1`. All three have `Σ −χ° = 2(½ + ⅔) =
-  7/3`. So `c_S(AB)` is above both doubles at `−m'`. In `c_S♯` the three agree at `Σ −χ°` and `t_HH
-  = 0`, and `t_SH` is `1` for `AB` against `2` for each double.
+  (GeometrizationAndItsConsequences §5.3) it is hyperbolic with totally geodesic boundary. Then
+  `A_F = Z`, `A_I = ∅`, `A_C = C_A`, likewise for `B`, and `A ≠ B` relative to `S`, the frontier
+  annuli pairing the circles `p_i` differently. In each double the Seifert fibred piece is the
+  double of `Z` over an annulus with four cone points, with two JSJ tori, the rest hyperbolic:
+  `m' = 2`, `m = 5`, `n = 1`, `Σ eg = 0`. In `AB` the Seifert fibred piece `Z ∪ Z'` lies over a
+  Möbius band with four cone points, its boundary torus `f₁ ∪ g₂ ∪ f₂ ∪ g₁` meets `S` in four
+  circles, and `C_A ∪_R C_B` is hyperbolic: `m' = 1`, `m = 5`, `n = 1`, `Σ eg = 1`. All three have
+  `Σ −χ° = 2(½ + ⅔) = 7/3`. So `c_S(AB)` is above both doubles at `−m'`. In `c_S♯` the three agree
+  at `Σ −χ°` and `t_HH = 0`, and `t_SH` is `1` for `AB` against `2` for each double.
 - *A torus component of `S`.* If `S₀ ⊂ S` is a torus of type C in `A` and of type F in `B`, next
-  to a Seifert fibred `Z_B`, and `Σ −χ°` does not decide, `AA` has a JSJ torus with hyperbolic
+  to a Seifert fibred `Z_B`, and `Σ −χ°` does not decide, `AA` has a JSJ torus with non-Seifert
   pieces on both sides, `Z_B ∪ Z̄_B` merges in `BB`, and `AB` has one torus of type `SH`: `AB` is
   below at `t_HH`, `0` against the average `½`, where `t_SH` alone would put it above.
 - *Fibre mismatches.* If `B` is `A` with a torus component of `S` reglued so that the fibres of the
   adjacent Seifert fibred pieces do not match, `AB` has one more torus of type `SS` and one more
   piece, and is below at `−t_SS`; with two such components, or a piece glued to itself, `Σ eg`
   drops by `2` and decides.
-- *Hyperbolic `I`-bundles.* With `A_I = G × I`, and `B` containing `(G ∖ N(γ)) × I` and a component
-  `Z_B` of `B_F` on `N(γ) × ∂I` for a nonseparating `γ`, balanced by the mirror configuration so
-  that `Σ −χ°` ties, `AB` is below at `Σ eg`, with `Δ(n − t_SS) = −1`. For two disjoint separating
-  curves `γ` (for `B`) and `δ` (for `A`) on a closed `G`, `Σ −χ°`, `t_HH`, `t_SH` and `Σ eg` all
-  tie (`n − t_SS = 1` for all three) and `AB` is below at `−t_SS`, `4` against `2`.
-- *Rectangles.* Let `Σ_A` be a single rectangle `R_A` on annuli `σ₀ ∪ σ₁` of `S`, and `Σ_B` a
-  single rectangle `R_B` on `ρ₀ ⊋ σ₀` and `ρ₁ = σ₁`, the frontier annuli `α` of `R_A` and `β` of
-  `R_B` having common boundary circles, the rest of `A` and `B` simple. In `AB`, `α ∪ β` is a JSJ
-  torus meeting `S` in two circles and `R_A ∪ R_B` a product collar of it; when the pieces on its
-  two sides are hyperbolic, `c_S♯ = (0, 1, 0, 0, 0, 0, ())` on all three manifolds while
-  `S ∩ A_S ≠ S ∩ B_S`, which is why the conclusion deletes the rectangles.
+- *`I`-bundles with hyperbolic base.* With `A_I = G × I`, and `B` containing `(G ∖ N(γ)) × I` and a
+  component `Z_B` of `B_F` on `N(γ) × ∂I` for a nonseparating `γ`, `Σ −χ°` ties for every
+  `κ(Z_B)` (`−χ(G) + κ(Z_B)` on both sides) and `AB` is below at `Σ eg`, with
+  `Δ(n − t_SS) = −½`. For two disjoint separating curves `γ` (for `B`) and `δ` (for `A`) on a
+  closed `G`, `Σ −χ°`, `t_HH`, `t_SH` and `Σ eg` all tie (`n − t_SS = 1` for all three) and `AB`
+  is below at `−t_SS`, `4` against `2`.
+- *Rectangles up to isotopy.* Let `Σ_A` be a single rectangle `R_A` on annuli `σ₀ ∪ σ₁` of `S`, and
+  `Σ_B` a single rectangle `R_B` on `ρ₀ ⊋ σ₀` and `ρ₁ = σ₁`, the frontier annuli `α` of `R_A` and
+  `β` of `R_B` having common boundary circles and `ρ₀ = σ₀ ∪ μ₀` with `μ₀` an annulus of `S ∩ A_C`.
+  In `AB`, `α ∪ β` is a JSJ torus meeting `S` in two circles, `R_A ∪ R_B` a product collar of it,
+  and `c_S♯` agrees on all three manifolds; the isotopy of `S` shrinking `ρ₀` onto `σ₀`, supported
+  in `ρ₀`, makes `S ∩ A_S = S ∩ B_S`, as the conclusion states.
 
 ## Layer 9: hyperbolic complexity
 
@@ -1157,27 +1172,20 @@ Calegari–Freedman–Walker state Theorem 5.23 for `S` without sphere or torus 
 (ScalarCurvatureAndHyperbolicVolume §8.5, Checks), which these hypotheses state.
 
 Prove the Lemma Schema for `c_h` used in the prime complexity: for `(A, S)`, `(B, S)` as in §8.4,
-such that `c_S♯(AB) = c_S♯(AA) = c_S♯(BB)` and the conclusion of §8.5 holds (`S ∩ A_S` and
-`S ∩ B_S` agree after deleting rectangles, and the rectangles are paired), either
-`c_h(AB) < max(c_h(AA), c_h(BB))`, or the three values agree, paired rectangles meet `S` in the
-same annuli, so that `S ∩ A_S = S ∩ B_S`, and `A_C = B_C` relative to `S_C`, with
-`S_C = S ∩ A_C = S ∩ B_C` (Conventions 7). The hypothesis excludes Calegari–Freedman–Walker's case
-of an `I`-bundle of `A` glued to a component of `B_C`. Route:
+such that `c_S♯(AB) = c_S♯(AA) = c_S♯(BB)` and, after an isotopy of `S`, `S ∩ A_S = S ∩ B_S`
+(§8.5), either `c_h(AB) < max(c_h(AA), c_h(BB))`, or the three values agree and `A_C = B_C`
+relative to `S_C`, with `S_C = S ∩ A_C = S ∩ B_C` (Conventions 7). The hypothesis
+`S ∩ A_S = S ∩ B_S` excludes Calegari–Freedman–Walker's case of an `I`-bundle of `A` glued to a
+component of `B_C`. Route:
 
-- *rectangles* (open): if a paired rectangle `R_A` of `A` and `R_B` of `B` meet `S` in different
-  annuli, prove `c_h(AB) < max(c_h(AA), c_h(BB))`. A rectangle identifies two annular cusps of
-  `A_C`, the analogue of a JSJS cusp, and the rectangles lie inside hyperbolic pieces of all three
-  manifolds. The cusp count and the cusp term `Θ` of §9.1 do not cover this case as stated: they,
-  and Theorem 5.23, compare pared manifolds glued along one surface `S_C`, which mismatched
-  rectangles do not provide, `S ∩ A_C ≠ S ∩ B_C`. Route: attach each rectangle to an adjacent
-  component of `A_C` along one frontier annulus, which moves an annular cusp across the annuli of
-  the rectangle in `S` and makes the two surfaces agree, and compare the moved cusps by their
-  heights and offsets as in §9.1;
 - a component of `A_C` is pared acylindrical relative to `S_C`, its frontier annuli being annular
-  cusps (ScalarCurvatureAndHyperbolicVolume §8.5); the hyperbolic pieces of `AA` meeting `S` are
-  the doubles of the components of `A_C` (§8.4, doubles of simple pieces), and those of `AB` are
-  glued from components of `A_C` and of `B_C` along components of `S_C`, several components on one
-  side possibly merging into one piece;
+  cusps (CharacteristicSubmanifoldsOfThreeManifolds §6.3; ScalarCurvatureAndHyperbolicVolume §8.5);
+  the hyperbolic pieces of `AA` meeting `S` are the doubles of the components of `A_C` (§8.4,
+  doubles of simple pieces, with geometrization, GeometrizationAndItsConsequences §3.4), and those
+  of `AB` are glued from components of `A_C` and of `B_C` along components of `S_C`, several
+  components on one side possibly merging into one piece; a rectangle `R_A` of `A`, paired with
+  `R_B` (§8.5), gives in `AB` the collar `R_A ∪ R_B` of the transverse cusp formed by their frontier
+  annuli, which is the case the cusp count of §9.1 treats;
 - counting: with `f_A`, `f_B` the numbers of hyperbolic pieces of `A`, `B` disjoint from `S`, and
   `a`, `b` the numbers of components of `A_C`, `B_C` meeting `S`, `AA` and `BB` have `2f_A + a` and
   `2f_B + b` hyperbolic pieces, and `AB` has `f_A + f_B + j`, with `j` the number of components of
@@ -1191,10 +1199,10 @@ of an `I`-bundle of `A` glued to a component of `B_C`. Route:
   `S_C`.
 
 *(Proof not in the literature: the count `q` and this Lemma Schema, which Calegari–Freedman–Walker
-use without statement; the step on rectangles is open.)*
+use without statement.)*
 
 *Needs:* §§1.3, 8.4, 8.5, 9.1; ScalarCurvatureAndHyperbolicVolume §§7.5, 8.5, 8.8;
-GeometrizationAndItsConsequences §§5.2, 5.3.
+GeometrizationAndItsConsequences §§3.4, 5.2, 5.3; CharacteristicSubmanifoldsOfThreeManifolds §6.3.
 
 **Checks.**
 - *Equal volumes are not enough.* When `S` is totally geodesic in `AB` but `vol(A) ≠ vol(B)`,
@@ -1464,22 +1472,20 @@ Deduce:
 - with §2.2: for distinct `(A, S)`, `(B, S)` there is no lightlike vector `A − B`, and every
   nonzero `v ∈ M(S)` has `⟨v, v⟩_S ≠ 0`.
 
-The proof of Theorem A rests on two steps that have neither a published argument nor a complete one
-here, and which are targets with routes: the adapted position of §8.4, the embedded and simultaneous
-form of the enclosing theorem, of which the enclosing theorem of
-CharacteristicSubmanifoldsOfThreeManifolds §6.3 is the homotopy form; and the step on rectangles
-of §9.2, comparing paired rectangles that meet `S` in different annuli, which the cusp terms of §9.1
-do not cover as stated. Calegari–Freedman–Walker's Lemma 4.22 and Theorem 3.20 are false as stated
-(§8.5, Checks), and the published proof of Theorem A breaks there, though Theorem A is not refuted.
-The steps marked *(proof not in the literature)* in Layers 7–12 that are argued here, and on which
-Theorem A also rests, are these: the term `c_κ` and the order of the steps of §7.2; the Euler genus
-and orientability terms and the Euclidean cases (§§8.2–8.3); the doubles of simple pieces, the base
-orbifold Lemma and Lemmas 1–2 (§8.4); the complexity `c_S♯` and the steps of its Lemma Schema on the
-JSJ tori, the Euler genus and the equality case (§8.5); the cusp term `Θ`, the arc dichotomy and the
-modified Lemma 5.4 (§9.1), with the monotonicity of `g` from Faulhuber–Steinerberger; the count `q`
-and the Lemma Schema for `c_h` (§9.2); the pairwise weighting of §10.2; the uniform perturbation
-of §11.3; the correspondence of vertical JSJ tori in §12.1; and the equality branch and real part
-of §12.2.
+Every step on which the proof of Theorem A rests now has an argument, here or in a supplier.
+Calegari–Freedman–Walker's Lemma 4.22 and Theorem 3.20 are false as stated (§8.5, Checks), and the
+published proof of Theorem A breaks there, though Theorem A is not refuted. The steps marked
+*(proof not in the literature)* in Layers 7–12 that are argued here, and on which Theorem A rests,
+are these: the term `c_κ` and the order of the steps of §7.2; the Euler genus and orientability
+terms and the Euclidean cases (§§8.2–8.3); the adapted position, the doubles of simple pieces, the
+base orbifold Lemma and Lemmas 1–2 (§8.4); the complexity `c_S♯` and the steps of its Lemma Schema
+(§8.5); the cusp term `Θ`, the arc dichotomy and the modified Lemma 5.4 (§9.1), with the
+monotonicity of `g` from Faulhuber–Steinerberger; the count `q` and the Lemma Schema for `c_h`
+(§9.2); the pairwise weighting of §10.2; the uniform perturbation of §11.3; the correspondence of
+vertical JSJ tori in §12.1; and the equality branch and real part of §12.2. Two inputs come from
+CharacteristicSubmanifoldsOfThreeManifolds §6.3 in forms assembled there rather than quoted from
+the literature: the embedded, simultaneous enclosing theorem and the pared acylindricity of the
+complementary pieces.
 
 Theorem A does not say that some unitary TQFT separates `A` and `B`
 (Freedman–Kitaev–Nayak–Slingerland–Walker–Wang, Problem 1a); that question is not a target here.
@@ -1781,13 +1787,13 @@ of acylindrical manifolds), §§5.2–5.3 (totally geodesic boundary structures,
 
 ### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds (pull request 7202)
 
-§1.5 (pared manifolds), §2.1 (Waldhausen's isotopy theorem for surfaces), §3.1 (the gluing lemma,
-Calegari–Freedman–Walker's Remark 3.21), §4.1 (essential annuli and tori in Seifert fibred
-spaces), §4.3 (small pieces), §5.2 (the annulus theorem), §6.2 (uniqueness, simple pieces), §6.3
-(the enclosing theorem, in its homotopy form), §6.4 (`Σ_CFW`, insulators, the decomposition of
-Remark 4.21, uniqueness), §6.5 (comparison with the JSJ tori), §6.6 (characteristic submanifolds and
-gluing; a JSJ torus meets `S` in a nonempty even number of circles), §8.2 (Myers' theorem on
-excellent `1`-manifolds).
+§1.5 (pared manifolds), §3.1 (the gluing lemma, Calegari–Freedman–Walker's Remark 3.21), §4.1
+(essential annuli and tori in Seifert fibred spaces), §4.3 (small pieces), §5.2 (the annulus
+theorem), §6.2 (uniqueness, simple pieces), §6.3 (the enclosing theorem, in its homotopy and
+embedded simultaneous forms, and the pared acylindricity of the complementary pieces), §6.4
+(`Σ_CFW`, insulators, the decomposition of Remark 4.21, uniqueness), §6.5 (comparison with the JSJ
+tori), §6.6 (characteristic submanifolds and gluing; a JSJ torus meets `S` in a nonempty even number
+of circles), §8.2 (Myers' theorem on excellent `1`-manifolds).
 
 ### From TauCetiRoadmap.SeifertFiberedSpaces (pull request 7165)
 
