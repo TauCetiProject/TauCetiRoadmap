@@ -2,7 +2,7 @@
 
 **Summary.** This roadmap develops finite based rings and their positive modules before assuming a categorification. It constructs the Frobenius–Perron character, regular eigenvectors, positive-module dimensions, faithful gradings, the adjoint subring and universal grading group. It proves the square-class grading of weakly integral fusion rings, the upper/lower central-series comparison, the universal-grading action and nilpotent module-square divisibility, and the character theory of complexified based rings.
 
-Tau Ceti supplies semisimple Grothendieck rings and fusion-rule carriers; PivotalSpherical supplies dimension comparisons. FiniteTensorAndExactModuleCategories supplies nonsemisimple Grothendieck rings and module actions; its projective regular element differs from a fusion ring's sum of squared dimensions. FusionArithmeticAndLifting consumes grading and arithmetic. Layers 0–2 establish rings, Perron theory and positive modules; Layers 3–4 establish gradings and character theory.
+Tau Ceti supplies semisimple Grothendieck rings and fusion-rule carriers; BraidedFusionAndModularData §4.7 consumes §§4.1–4.2 for the categorical cyclotomic character theorem. FiniteTensorAndExactModuleCategories supplies nonsemisimple Grothendieck rings and module actions; its projective regular element differs from a fusion ring's sum of squared dimensions. FusionArithmeticAndLifting consumes grading and arithmetic. Layers 0–2 establish rings, Perron theory and positive modules; Layers 3–4 establish gradings and character theory.
 
 ## Conventions
 
@@ -202,8 +202,7 @@ Use `Module.Basis`, `Matrix`, `TensorProduct`, `RingHom` and finite free ℤ-mod
 
 ## References
 
-- Etingof, Gelaki, Nikshych and Ostrik, Tensor Categories, AMS, 2015, §§3.1–3.7, 4.9–4.10, 4.14, 7.7 and 9.3.
-- [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, arXiv:math/0610726v2, §§4–5.
+- Etingof, Gelaki, Nikshych and Ostrik, Tensor Categories, AMS, 2015, §§3.1–3.7, 4.9–4.10, 4.14 and 7.7.
+- [GN] S. Gelaki and D. Nikshych, *Nilpotent fusion categories*, Advances in Mathematics 217 (2008), 1053–1071; numbering follows arXiv:math/0610726v2, §§4–5.
 - Ostrik, On formal codegrees of fusion categories, Mathematical Research Letters 16 (2009).
-- Etingof, Nikshych and Ostrik, On fusion categories, Annals of Mathematics 162 (2005).
 - [EO] P. Etingof and V. Ostrik, *Finite tensor categories*, arXiv:math/0301027, §§2.1–2.2. The new positive-ring interfaces are derived targets.

@@ -58,7 +58,7 @@ and inclusions with `p₁i₁=id`, `p₂i₂=id` and
 The two cross composites vanish as consequences of these three
 equations and biadditivity; derive them before constructing the native
 `BinaryBicone`, which records them explicitly. Its total equation then
-uses `hasBinaryBiproduct_of_total`. Conversely, native `biprod` supplies
+uses `CategoryTheory.Limits.hasBinaryBiproduct_of_total`. Conversely, native `biprod` supplies
 the source projections, inclusions and total equation. Preserve all
 three source clauses in this comparison: `Preadditive` by itself does
 not supply A2 or A3. Chosen biproduct objects and their maps are compared
@@ -80,8 +80,8 @@ normal-morphism constructor and common-image definition are equivalent
 presentations, not identical field lists.
 
 For the direct-sum monoidal example [EGNO] 2.3.2 reuse
-`monoidalOfHasFiniteCoproducts`, its coproduct associator/unitors and the
-native product/coproduct `biprodIso`. Compare the chosen initial unit
+`CategoryTheory.monoidalOfHasFiniteCoproducts`, its coproduct associator/unitors and the
+native product/coproduct `CategoryTheory.Limits.biprodIso`. Compare the chosen initial unit
 with the zero object and the tensor with the chosen biproduct; this
 supplies the additive source example through existing structures.
 The cartesian tensor on structured-set categories instead comes from
@@ -197,8 +197,8 @@ and `dim_k Hom(P_i,S_l)=δ_il`. Construct the Cartan comparison
 `K₀(proj C)→Gr(C)`, `[P_i]↦Σ_l[P_i:S_l][S_l]`, and prove that it
 intertwines both actions. No involutivity of `d` or equality `d=e` is
 assumed in this nonsemisimple setting. These formulas are the projective
-action calculation of [EO] §2, original TeX labels `tensprod` and
-`tensprod1` (arXiv:math/0301027).
+action calculation of [EO] Proposition 2.2 (= [EGNO] Proposition 6.1.2),
+taken with `Z=S_j` (arXiv:math/0301027).
 In `K₀(proj C) ⊗_ℤ ℝ`, define
 `R_C = Σ_i FPdim(S_i)[P_i]`, where `P_i` is the projective cover of `S_i`
 from 0.1, and prove
@@ -411,5 +411,5 @@ product of module categories*, [arXiv:1406.4204v3](https://arxiv.org/abs/1406.42
 §§1–2, especially Proposition 1.4, Theorem 2.18 and Corollary 2.26.
 
 [EO] P. Etingof and V. Ostrik, *Finite tensor categories*,
-[arXiv:math/0301027](https://arxiv.org/abs/math/0301027), §2's projective
-tensor-product calculation, original TeX labels `tensprod`, `tensprod1`.
+[arXiv:math/0301027](https://arxiv.org/abs/math/0301027), Proposition 2.2 in
+§2.2 (= [EGNO] Proposition 6.1.2).
