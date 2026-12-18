@@ -1,38 +1,55 @@
 import Mathlib
 import TauCeti.Topology.MetricSpace.Length
 import TauCeti.Topology.MetricSpace.CATZero
+import TauCeti.AlgebraicTopology.UniversalCover.Basic
+import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Sectional.Basic
+import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 
 /-!
 # CAT(0) spaces, Part II: target signatures
 
-**This file is not the roadmap.** The roadmap is `README.md`. This file states some of the
-roadmap's headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together
-with the definitions they need; every definition has a real body. It is read as suggested forms,
-not as an exhaustive checklist.
+**This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
+headline theorems that can be stated against the pinned Mathlib and Tau Ceti, each with `sorry`,
+together with the definitions they need; every definition has a real body.
 
 The definitions are the model trigonometry of Layer 1 (`modelDiam`, `modelDistOfAngle`,
-`comparisonAngle`), the Alexandrov angle of Layer 2 (`alexandrovAngle`), the CAT(κ) class and
-the local notion of curvature at most κ of Layer 3 (`IsCATSpace`, `HasCurvatureLE`), local
-isometries (`IsLocalIsometry`), the κ-cone of Layer 5 (`KappaCone`, `kappaConeDist`) and the
-translation length of Layer 10. All of them use explicit formulas, so that no model space
-type is needed to state comparison.
+`comparisonAngle`), the Alexandrov angle of Layer 2 (`alexandrovAngle`), the CAT(κ) class, the
+local notion of curvature at most κ and local isometries of Layer 3 (`IsCATSpace`,
+`HasCurvatureLE`, `IsLocalIsometry`), the κ-cone and the spherical join of Layer 5 (`KappaCone`,
+`kappaConeDist`, `SphericalJoin`, `sphericalJoinDist`) and the translation length of Layer 10
+(`translationLength`). All of them use explicit formulas, so that no model space type is needed to
+state comparison.
 
-The theorems of Layers 8, 9, 13 and 14 (Bridson's theorem, the link condition, Gromov's flag
-condition, gluing and complexes of groups) are stated in the README against the model spaces,
-polyhedral complexes, cube complexes and links of PolyhedralAndCubicalComplexesDictionary, which
-have no implementation at the pins, and against glued spaces, scwols and étale groupoids built in
-Layers 13 and 14; they are not stated here. Nor are the Riemannian statements of §6.5, which are
-read against the sectional-curvature and Rauch statements of RiemannianGeometry.
+The following headline theorems of the README are not stated here.
+
+* Bridson's theorem, the link condition, the global criteria of §9.2, Gromov's flag condition and
+  the cube complex criterion (Layers 8 and 9): they are statements about M_κ-polyhedral complexes,
+  all-right simplicial complexes, cube complexes and their links, the carriers of
+  PolyhedralAndCubicalComplexesDictionary, which the pins do not have.
+* The universal-cover form of the Cartan–Hadamard theorem (§6.3) and the lift of a local isometry
+  to an isometric embedding of universal covers onto a convex subset (§7.1): they need the induced
+  length metric of §6.1 on `TauCeti.UniversalCover`, which the pins do not have. The simply
+  connected form (`cartan_hadamard`), asphericity and the injectivity on fundamental groups are
+  stated.
+* The cone topology on the bordification of a complete CAT(0) space, its compactness for proper
+  spaces (§12.2) and its comparison with the Gromov boundary (§12.3): they need the visual boundary
+  and the Gromov boundary of CoarseGeometryOfGroupsDictionary §3.2, which the pins do not have.
+* The gluing theorems and trees of CAT(0) spaces (Layer 13) and Haefliger's developability
+  theorem with the developability of groupoids of local isometries (Layer 14): they need glued
+  spaces, scwols, complexes of groups and étale groupoids of local isometries, constructions of
+  those layers that the pins do not have.
 -/
 
 noncomputable section
 
 open Set Metric Filter Topology TauCeti
-open scoped ENNReal
+open scoped ENNReal ContDiff
+
+universe u
 
 namespace TauCetiRoadmap.CATZeroSpacesPartII
 
-/-! ## Layer 1: model trigonometry -/
+/-! ## Layer 1: model trigonometry and comparison triangles -/
 
 /-- 1.1 The diameter `D_κ` of the model plane: `π/√κ` for `κ > 0`, and `∞` otherwise. -/
 def modelDiam (κ : ℝ) : ℝ≥0∞ :=
@@ -65,19 +82,7 @@ def comparisonAngle (κ a b c : ℝ) : ℝ :=
       Real.cosh (Real.sqrt (-κ) * c)) /
       (Real.sinh (Real.sqrt (-κ) * a) * Real.sinh (Real.sqrt (-κ) * b)))
 
-/-- 1.1 The law of cosines inverts the comparison angle on admissible triples. -/
-theorem modelDistOfAngle_comparisonAngle {κ a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 ≤ c)
-    (hab : c ≤ a + b) (hbc : a ≤ b + c) (hca : b ≤ c + a)
-    (hper : ENNReal.ofReal (a + b + c) < 2 * modelDiam κ) :
-    modelDistOfAngle κ a b (comparisonAngle κ a b c) = c := sorry
-
-/-- 1.1 Comparison angles do not decrease with the curvature. -/
-theorem comparisonAngle_mono {κ κ' a b c : ℝ} (hκ : κ ≤ κ') (ha : 0 < a) (hb : 0 < b)
-    (hc : 0 ≤ c) (hab : c ≤ a + b) (hbc : a ≤ b + c) (hca : b ≤ c + a)
-    (hper : ENNReal.ofReal (a + b + c) < 2 * modelDiam κ') :
-    comparisonAngle κ a b c ≤ comparisonAngle κ' a b c := sorry
-
-/-! ## Layer 2: Alexandrov angles -/
+/-! ## Layer 2: Alexandrov angles in metric spaces -/
 
 /-- 2.1 The Alexandrov angle at `p` between two curves issuing from `p` (in practice geodesic
 segments from `p`): the upper limit, as `(s, t) → (0⁺, 0⁺)`, of the Euclidean comparison angle of
@@ -93,14 +98,7 @@ theorem alexandrovAngle_le_add {X : Type*} [PseudoMetricSpace X] {p x y z : X}
     (hρ : IsGeodesicSegment ρ p z) (hx : dist p x ≠ 0) (hy : dist p y ≠ 0) (hz : dist p z ≠ 0) :
     alexandrovAngle p γ ρ ≤ alexandrovAngle p γ σ + alexandrovAngle p σ ρ := sorry
 
-/-- 2.1 In a real inner product space the Alexandrov angle of two rays from `p` is the angle of
-their directions. -/
-theorem alexandrovAngle_lineMap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    (p u v : E) (hu : u ≠ 0) (hv : v ≠ 0) :
-    alexandrovAngle p (fun s => p + s • u) (fun t => p + t • v) =
-      InnerProductGeometry.angle u v := sorry
-
-/-! ## Layer 3: CAT(κ) spaces -/
+/-! ## Layer 3: CAT(κ) spaces and spaces of curvature at most κ -/
 
 /-- 3.1 A pseudometric space is CAT(κ) (BH II.1.1) when points at distance less than `D_κ` are
 joined by geodesic segments and, for every triangle `x, y, z` of perimeter less than `2 D_κ`, points
@@ -151,7 +149,7 @@ theorem IsCATSpace.exists_gromovProduct {κ : ℝ} (hκ : κ < 0) :
     ∃ δ : ℝ, ∀ (X : Type*) [PseudoMetricSpace X] [IsCATSpace κ X], ∀ w x y z : X,
       min (gromovProduct w x y) (gromovProduct w y z) - δ ≤ gromovProduct w x z := sorry
 
-/-! ## Layer 5: κ-cones -/
+/-! ## Layer 5: cones and spherical joins -/
 
 /-- 5.1 The carrier of the κ-cone over `Y`: the vertex `none` and the points `[r, y]` with
 `r > 0`, and `r ≤ D_κ/2` when `κ > 0` (BH I.5.6). -/
@@ -171,25 +169,99 @@ def kappaConeDist (κ : ℝ) {Y : Type*} [PseudoMetricSpace Y] :
 theorem exists_metricSpace_kappaCone (κ : ℝ) (Y : Type*) [MetricSpace Y] :
     ∃ m : MetricSpace (KappaCone κ Y), ∀ a b, m.dist a b = kappaConeDist κ a b := sorry
 
+/-- 5.2 The carrier of the spherical join `Y₁ * Y₂` (BH I.5.13): the points `cos α y₁ + sin α y₂`,
+recorded as `(α, y₁, y₂)` with `α ∈ [0, π/2]`, where the coordinate `y₁` is absent exactly when
+`α = π/2` and the coordinate `y₂` exactly when `α = 0`. -/
+def SphericalJoin (Y₁ Y₂ : Type*) : Type _ :=
+  {z : ℝ × Option Y₁ × Option Y₂ // z.1 ∈ Icc 0 (Real.pi / 2) ∧
+    (z.2.1 = none ↔ z.1 = Real.pi / 2) ∧ (z.2.2 = none ↔ z.1 = 0)}
+
+/-- 5.2 The spherical join distance: `d(z, z') ∈ [0, π]` with
+`cos d(z, z') = cos α cos α' cos d(y₁, y₁') + sin α sin α' cos d(y₂, y₂')`, distances in `Y₁` and
+`Y₂` truncated at `π`; a term whose coordinate is absent has weight `cos α = 0` or `sin α = 0`. -/
+def sphericalJoinDist {Y₁ Y₂ : Type*} [PseudoMetricSpace Y₁] [PseudoMetricSpace Y₂]
+    (z z' : SphericalJoin Y₁ Y₂) : ℝ :=
+  Real.arccos
+    (Real.cos z.1.1 * Real.cos z'.1.1 *
+        (match z.1.2.1, z'.1.2.1 with
+          | some a, some b => Real.cos (min Real.pi (dist a b))
+          | _, _ => 0) +
+      Real.sin z.1.1 * Real.sin z'.1.1 *
+        (match z.1.2.2, z'.1.2.2 with
+          | some a, some b => Real.cos (min Real.pi (dist a b))
+          | _, _ => 0))
+
+/-- 5.2 The spherical join distance is a metric. -/
+theorem exists_metricSpace_sphericalJoin (Y₁ Y₂ : Type*) [MetricSpace Y₁] [MetricSpace Y₂] :
+    ∃ m : MetricSpace (SphericalJoin Y₁ Y₂), ∀ a b, m.dist a b = sphericalJoinDist a b := sorry
+
 /-- 5.3 Berestovskii's theorem (BH II.3.14): the κ-cone over `Y` is CAT(κ) if and only if `Y` is
 CAT(1), for every metric structure on the cone whose distance is the cone distance. -/
 theorem isCATSpace_kappaCone_iff (κ : ℝ) (Y : Type*) [MetricSpace Y]
     (m : MetricSpace (KappaCone κ Y)) (hm : ∀ a b, m.dist a b = kappaConeDist κ a b) :
     @IsCATSpace κ (KappaCone κ Y) m.toPseudoMetricSpace ↔ IsCATSpace 1 Y := sorry
 
-/-! ## Layers 6 and 7: the Cartan–Hadamard theorem and local isometries -/
+/-- 5.3 The spherical join of `Y₁` and `Y₂` is CAT(1) if and only if `Y₁` and `Y₂` are (BH II.3.15),
+for every metric structure on the join whose distance is the join distance. -/
+theorem isCATSpace_join_iff (Y₁ Y₂ : Type*) [MetricSpace Y₁] [MetricSpace Y₂]
+    (m : MetricSpace (SphericalJoin Y₁ Y₂)) (hm : ∀ a b, m.dist a b = sphericalJoinDist a b) :
+    @IsCATSpace 1 (SphericalJoin Y₁ Y₂) m.toPseudoMetricSpace ↔
+      IsCATSpace 1 Y₁ ∧ IsCATSpace 1 Y₂ := sorry
 
-/-- 6.3 The Cartan–Hadamard theorem, simply connected form (BH II.4.1): a complete simply
-connected length space of curvature at most `κ ≤ 0` is CAT(κ). -/
+/-! ## Layer 6: the Cartan–Hadamard theorem -/
+
+/-- 6.3 The Cartan–Hadamard theorem, simply connected form (BH II.4.1; AKP, Theorem 9.65): a
+complete simply connected length space of curvature at most `κ ≤ 0` is CAT(κ). -/
 theorem cartan_hadamard {κ : ℝ} (hκ : κ ≤ 0) {X : Type*} [MetricSpace X] [CompleteSpace X]
     [IsLengthSpace X] [SimplyConnectedSpace X] (h : HasCurvatureLE κ X) : IsCATSpace κ X :=
   sorry
 
-/-- 6.4 The fundamental group of a complete connected length space of curvature at most `0` is
+/-- 6.3 A complete length space of curvature at most `0` is aspherical: its universal cover is
+contractible (BH II.4.1). -/
+theorem HasCurvatureLE.contractibleSpace_universalCover {X : Type*} [MetricSpace X]
+    [CompleteSpace X] [IsLengthSpace X] (h : HasCurvatureLE 0 X) (x₀ : X) :
+    ContractibleSpace (UniversalCover x₀) := sorry
+
+/-- 6.4 The fundamental group of a complete length space of curvature at most `0` is
 torsion-free. -/
 theorem HasCurvatureLE.eq_one_of_isOfFinOrder {X : Type*} [MetricSpace X] [CompleteSpace X]
     [IsLengthSpace X] (h : HasCurvatureLE 0 X) (x : X) {g : FundamentalGroup X x}
     (hg : IsOfFinOrder g) : g = 1 := sorry
+
+section Riemannian
+
+open Bundle Manifold
+
+/-- 6.5 A connected Riemannian manifold, with its Riemannian distance, whose sectional curvature is
+at most `κ` has curvature at most `κ` (BH II.1A.6). The bound is Tau Ceti's sectional curvature of
+the Levi-Civita connection on linearly independent pairs, as in the Rauch comparison theorem. -/
+theorem hasCurvatureLE_of_sectionalCurvature_le {E H M : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [I.Boundaryless] [MetricSpace M] [SecondCountableTopology M] [ChartedSpace H M]
+    [IsManifold I ∞ M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+    [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
+    [IsRiemannianManifold I M] {κ : ℝ}
+    (hK : ∀ (x : M) (u v : TangentSpace I x), LinearIndependent ℝ ![u, v] →
+      (CovariantDerivative.leviCivitaConnection I M).sectionalCurvature
+        (CovariantDerivative.isMetricCompatible_leviCivitaConnection I) x u v ≤ κ) :
+    HasCurvatureLE κ M := sorry
+
+/-- 6.5 Hadamard manifolds: a complete simply connected Riemannian manifold, with its Riemannian
+distance, whose sectional curvature is at most `κ ≤ 0` is CAT(κ) (BH II.1A.6 with II.4.1). -/
+theorem isCATSpace_of_sectionalCurvature_le {E H M : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [I.Boundaryless] [MetricSpace M] [SecondCountableTopology M] [ChartedSpace H M]
+    [IsManifold I ∞ M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+    [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
+    [IsRiemannianManifold I M] [CompleteSpace M] [SimplyConnectedSpace M] {κ : ℝ} (hκ : κ ≤ 0)
+    (hK : ∀ (x : M) (u v : TangentSpace I x), LinearIndependent ℝ ![u, v] →
+      (CovariantDerivative.leviCivitaConnection I M).sectionalCurvature
+        (CovariantDerivative.isMetricCompatible_leviCivitaConnection I) x u v ≤ κ) :
+    IsCATSpace κ M := sorry
+
+end Riemannian
+
+/-! ## Layer 7: local isometries and locally convex subspaces -/
 
 /-- 7.1 A local isometry between complete connected length spaces of curvature at most `0` is
 injective on fundamental groups (BH II.4.14). -/
@@ -199,7 +271,7 @@ theorem IsLocalIsometry.injective_fundamentalGroup_map {Y X : Type*} [MetricSpac
     (hX : HasCurvatureLE 0 X) (f : C(Y, X)) (hf : IsLocalIsometry f) (y : Y) :
     Function.Injective (FundamentalGroup.map f y) := sorry
 
-/-! ## Layers 10 to 12: isometries, flats and rays -/
+/-! ## Layer 10: isometries of CAT(0) spaces -/
 
 /-- 10.1 The translation length `|g| = inf_x d(x, g x)` of an isometry. -/
 def translationLength {X : Type*} [MetricSpace X] (g : X ≃ᵢ X) : ℝ :=
@@ -209,8 +281,21 @@ def translationLength {X : Type*} [MetricSpace X] (g : X ≃ᵢ X) : ℝ :=
 minimum at `x₀`) has an axis through `x₀`, translated by `|g|` (BH II.6.8). -/
 theorem exists_axis {X : Type*} [MetricSpace X] [CompleteSpace X] [IsCATZeroSpace X]
     (g : X ≃ᵢ X) {x₀ : X} (hmin : ∀ x, dist x₀ (g x₀) ≤ dist x (g x))
-    (hpos : 0 < dist x₀ (g x₀)) :
-    ∃ c : ℝ → X, Isometry c ∧ c 0 = x₀ ∧ ∀ t, g (c t) = c (t + dist x₀ (g x₀)) := sorry
+    (hpos : 0 < translationLength g) :
+    ∃ c : ℝ → X, Isometry c ∧ c 0 = x₀ ∧ ∀ t, g (c t) = c (t + translationLength g) := sorry
+
+/-- 10.2 The minimal set `Min(g) = {x : d(x, g x) = |g|}` of a hyperbolic isometry of a complete
+CAT(0) space is the isometric image of an `ℓ²` product `Y × ℝ` on which `g` acts as
+`(y, t) ↦ (y, t + |g|)` (BH II.6.8). -/
+theorem exists_isometry_prod_minSet {X : Type u} [MetricSpace X] [CompleteSpace X]
+    [IsCATZeroSpace X] (g : X ≃ᵢ X) {x₀ : X} (hmin : ∀ x, dist x₀ (g x₀) ≤ dist x (g x))
+    (hpos : 0 < translationLength g) :
+    ∃ (Y : Type u) (_ : MetricSpace Y) (e : WithLp 2 (Y × ℝ) → X), Isometry e ∧
+      range e = {x | dist x (g x) = translationLength g} ∧
+      ∀ y t, g (e (WithLp.toLp 2 (y, t))) = e (WithLp.toLp 2 (y, t + translationLength g)) :=
+  sorry
+
+/-! ## Layer 11: the flat torus theorem and CAT(0) groups -/
 
 /-- 11.1 The flat torus theorem (BH II.7.1), flat form: if `ℤⁿ` acts properly by semisimple
 isometries on a complete CAT(0) space, some isometric copy of `ℝⁿ` is invariant and the action on
@@ -223,6 +308,27 @@ theorem flat_torus {X : Type*} [MetricSpace X] [CompleteSpace X] [IsCATZeroSpace
     ∃ (F : EuclideanSpace ℝ (Fin n) → X) (τ : (Fin n → ℤ) →+ EuclideanSpace ℝ (Fin n)),
       Isometry F ∧ (∀ a v, a +ᵥ F v = F (v + τ a)) ∧
         LinearIndependent ℝ (fun i : Fin n => τ (Pi.single i 1)) := sorry
+
+/-- 11.2 The solvable subgroup theorem (BH II.7.8, with II.7.5): if `Γ` acts properly and
+cocompactly by isometries on a complete CAT(0) space, every virtually solvable subgroup of `Γ` is
+finitely generated and virtually abelian. -/
+theorem solvable_subgroup {Γ X : Type*} [Group Γ] [MetricSpace X] [CompleteSpace X]
+    [IsCATZeroSpace X] [MulAction Γ X] [IsIsometricSMul Γ X]
+    (hproper : ∀ x : X, ∃ r > 0, {g : Γ | ∃ y ∈ ball x r, g • y ∈ ball x r}.Finite)
+    (hcocpt : ∃ K : Set X, IsCompact K ∧ ∀ x : X, ∃ g : Γ, g • x ∈ K)
+    (H : Subgroup Γ) (hH : ∃ S : Subgroup H, S.FiniteIndex ∧ Group.IsSolvable S) :
+    H.FG ∧ ∃ A : Subgroup H, A.FiniteIndex ∧ ∀ a ∈ A, ∀ b ∈ A, a * b = b * a := sorry
+
+/-- 11.3 The flat plane theorem (BH III.H.1.5): a proper CAT(0) space whose isometry group acts
+cocompactly is Gromov hyperbolic if and only if it contains no isometric copy of the Euclidean
+plane. -/
+theorem flat_plane {X : Type*} [MetricSpace X] [ProperSpace X] [IsCATZeroSpace X]
+    (hcocpt : ∃ K : Set X, IsCompact K ∧ ∀ x : X, ∃ g : X ≃ᵢ X, g x ∈ K) :
+    (∃ δ : ℝ, ∀ w x y z : X,
+        min (gromovProduct w x y) (gromovProduct w y z) - δ ≤ gromovProduct w x z) ↔
+      ¬ ∃ f : EuclideanSpace ℝ (Fin 2) → X, Isometry f := sorry
+
+/-! ## Layer 12: the boundary at infinity -/
 
 /-- 12.1 In a complete CAT(0) space every geodesic ray has exactly one asymptotic ray from each
 point (BH II.8.2). -/
