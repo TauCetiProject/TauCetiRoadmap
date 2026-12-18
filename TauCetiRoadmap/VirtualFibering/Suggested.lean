@@ -204,7 +204,7 @@ theorem fibersOverCircle_of_realCharacter_mem_sigmaOne (hM : IsSphereBoundsBall 
   sorry
 
 /-- README §5.4, **Agol's virtual fibering theorem**, closed case (Agol, *Criteria for virtual
-fibering*, Theorem 5.1, with §4.1 for the positive Betti number): a closed orientable irreducible
+fibering*, Theorem 5.1, with §4.3 for the positive Betti number): a closed orientable irreducible
 `3`-manifold with infinite, virtually RFRS fundamental group has a connected finite cover that
 fibres over the circle. Infinite `π₁` is needed: `S³` and `ℝP³` are irreducible with virtually
 RFRS fundamental group and are not virtually fibred. -/
