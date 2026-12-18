@@ -496,13 +496,17 @@ Prove Kahn–Wright, Theorems A.19–A.22 (their §§A.7–A.8), in the followin
   compact set `𝒦` of quadruples of distinct points of `ℝ̂` in place of the single quadruple `(−1, 1,
   0, ∞)`: for every compact `𝒦` and `τ > 0` there is `ε` such that `|[ê q] − [q]| < τ` for every `q
   ∈ A𝒦`, `A ∈ PSL(2, ℝ)`. With `ê(∞) = ∞` the ratio `|ê x − ê a|/|ê x − ê b|` is `|[ê x, ∞, ê a, ê
-  b]|`, the cross ratio of the image of the quadruple `(x, ∞, a, b)`, and these quadruples lie in
-  `PSL(2, ℝ)·𝒦_T` for a compact `𝒦_T` when `|x − a|/|x − b| ∈ [1/T, T]`; this gives `η_δ → id`
-  uniformly on compact sets. For the power bound, take `T = 2`: if `|x − a| = t|x − b|` with `t ≥
-  2`, the points `x_k = x + 2^k (b − x)`, `0 ≤ k ≤ ⌊log₂ t⌋`, followed by `a`, have consecutive
-  ratios in `[1/2, 2]` (or in a compact set of configurations on the other side of `x`), each
-  distorted by a factor at most `1 + τ`, so `|ê x − ê a|/|ê x − ê b| ≤ (1 + τ)^{log₂ t + 1} 2t ≤ C
-  t^{1 + τ′}`; symmetrically for `t ≤ 1/2`.
+  b]|`, the cross ratio of the image of the quadruple `(x, ∞, a, b)`. When `a` and `b` lie on
+  opposite sides of `x` and `|x − a|/|x − b| ∈ [1/T, T]`, these quadruples lie in `PSL(2, ℝ)·𝒦_T`
+  for a compact `𝒦_T` (normalize `x = 0`, `b = 1`; then `a ∈ [−T, −1/T]`). When they lie on the same
+  side, which includes the degenerate configurations with `a` close to `b`, insert the point `c = 2x
+  − b` on the other side, with `|x − c| = |x − b|`, and write the ratio as the quotient of the
+  ratios for `(x, a, c)` and `(x, b, c)`, two opposite-side configurations with ratios in `[1/T, T]`
+  and equal to `1`. This gives `η_δ → id` uniformly on compact sets. For the power bound, take `T =
+  2`: if `|x − a| = t|x − b|` with `t ≥ 2`, the points `x_k = x + 2^k (b − x)`, `0 ≤ k ≤ ⌊log₂ t⌋`,
+  followed by `a`, have consecutive ratios in `[1/2, 2]` (with the auxiliary point when `a` lies on
+  the other side of `x`), each distorted by a factor at most `1 + τ`, so `|ê x − ê a|/|ê x − ê b| ≤
+  (1 + τ)^{log₂ t + 1} 2t ≤ C t^{1 + τ′}`; symmetrically for `t ≤ 1/2`.
 - *Theorem A.22*: there is `R₀` such that for every `δ > 0` there is `ε > 0` such that for `R > R₀`
   every `(R, ε)`-good representation has a perfect model `Â` and a comparison `e : ∂_F Â → ∂_F A`,
   equivariant for the deck groups and `ρ`, whose boundary map `ê` is `δ`-quasi-Möbius and
@@ -1128,11 +1132,11 @@ loops in `M` have length at least `2s₀`.
 **Checks.**
 
 - A totally geodesic immersed surface is its own pleated surface, with empty bending.
-- Injectivity is needed: for `c` a nonseparating simple closed curve, let `ρ` be a surjection
-  `π₁S → ℤ` killing `c` followed by `ℤ ≅ ⟨γ⟩ ≤ Γ`, `γ` loxodromic. It is induced by maps `S → M`
-  factoring through the closed geodesic of `γ`, and these can be `1`-Lipschitz for hyperbolic
-  metrics in which `c` is arbitrarily short (pinch `c`; the curves crossing `c` once get long), so
-  without injectivity no lower bound on the injectivity radius of `S` follows.
+- Injectivity is needed: for `c` a nonseparating simple closed curve, let `ρ` be a surjection `π₁S →
+  ℤ` killing `c` followed by `ℤ ≅ ⟨γ⟩ ≤ Γ`, `γ` loxodromic. It is induced by maps `S → M` factoring
+  through the closed geodesic of `γ`, and these can be `1`-Lipschitz for hyperbolic metrics in which
+  `c` is arbitrarily short (pinch `c`; the curves crossing `c` once get long), so without
+  injectivity no lower bound on the injectivity radius of `S` follows.
 
 ### 8.2 The upper bound
 
@@ -1523,65 +1527,122 @@ M_j`, then `M` has a convex hull and `CH(M) ⊆ N_ε(M₀; Y) ∪ N_R(M₁ ∪ �
 Cooper–Futer's, with Lemma 2.6 (for a triangle `abc` of `ℍ³`, `[a, c] ⊆ N_{R̂}([a, b]) ∪ N_{ε/4}([b,
 c])` with `R̂ = π/sinh(ε/4) + 2`, by comparing areas of a rounded rectangle and the triangle, and
 the quadrilateral form) and Carathéodory's theorem (GeometricallyFiniteKleinianGroups §3.1), from
-the case `CH(M) ⊆ Th₈(M₀) ∪ ⋯ ∪ Th₈(M_m)`, which is Baker–Cooper's convex combination theorem (*A
-combination theorem for convex hyperbolic manifolds, with applications to surfaces in 3-manifolds*,
-J. Topology 2008, the theorem cited by Cooper–Futer as their [8, Theorem 1.3], with [6, Theorem 2.9]
-for `m > 1`), proved here by Baker–Cooper's route: thin triangles in `ℍ³` show that geodesics
-between points of `M` stay in the `8`-thickenings, so the union of the thickenings, glued
-abstractly, is a hyperbolic manifold containing the hull. The manifolds are abstract: `Y` is glued
-from the `Y_i` along the intersections and need not lie in a given complete manifold; by §11.1 its
-convex hull embeds in `ℍ³/π₁(M)`.
+the case `CH(M) ⊆ Th₈(M₀) ∪ ⋯ ∪ Th₈(M_m)`, which is Baker–Cooper's convex combination theorem
+(*Finite-volume hyperbolic 3-manifolds contain immersed quasi-Fuchsian surfaces*, Theorem 1.3, whose
+proof combines a thin-triangles lemma with Theorem 2.9 of their *A combination theorem for convex
+hyperbolic manifolds, with applications to surfaces in 3-manifolds*), proved here by Baker–Cooper's
+route: thin triangles in `ℍ³` show that geodesics between points of `M` stay in the `8`-thickenings,
+so the union of the thickenings, glued abstractly, is a hyperbolic manifold containing the hull. The
+manifolds are abstract: `Y` is glued from the `Y_i` along the intersections and need not lie in a
+given complete manifold; by §11.1 its convex hull embeds in `ℍ³/π₁(M)`.
 
 *Needs:* §11.1; GeometricallyFiniteKleinianGroups §3.1.
 
 **Checks.**
 
 - For `m = 0` the statement is `CH(M₀) ⊆ N_ε(M₀)`, true since `M₀` is convex.
-- For `M₀` a plane of `ℍ³` and `M₁` a geodesic crossing it orthogonally at `y`, with `Y_i =
-  Th₈(M_i)`, the hypotheses hold (`Y₀ ∩ Y₁` is connected and contains `y`), and the conclusion says
-  that the hull of `M₀ ∪ M₁` is `ε`-close to the plane outside the `R`-neighbourhood of the
-  geodesic: a geodesic segment from a point of `M₁` to a point of the plane far from `y`
-  fellow-travels `[·, y] ∪ [y, ·]` by thin triangles and approaches the plane exponentially once it
-  is far from `M₁`.
+- For `M₀` and `M₁` the closed `0.01`-neighbourhoods of a plane of `ℍ³` and of a geodesic crossing
+  it orthogonally at `y`, with `Y_i = Th₈(M_i)`, the hypotheses hold (`Y₀ ∩ Y₁` is connected and
+  contains `y`), and the conclusion says that the hull of `M₀ ∪ M₁` is `ε`-close to `M₀` outside the
+  `R`-neighbourhood of `M₁`: a geodesic segment from a point of `M₁` to a point of the plane far
+  from `y` fellow-travels `[·, y] ∪ [y, ·]` by thin triangles and approaches the plane exponentially
+  once it is far from `M₁`.
 
 ### 11.3 Thin quasi-Fuchsian manifolds and geodesics crossing them
 
 For a quasi-Fuchsian group `H` (GeometricallyFiniteKleinianGroups §10.1) let `Q(H)` be its convex
-core, or a small closed convex neighbourhood of it when `H` is Fuchsian, a compact convex manifold
-`S × [−1, 1]` when `H` has no parabolics; its *thickness* `t(Q)` is the larger of the distances from
-a point of one boundary component to the other (Cooper–Futer §3.1). Prove:
+core, or a small closed convex neighbourhood of it when `H` is Fuchsian; when `H` has no parabolics
+it is a compact convex manifold `S × [−1, 1]` with boundary `∂₋Q ⊔ ∂₊Q`, and its *thickness* is
+`t(Q) = max{d(x₋, ∂₊Q), d(x₊, ∂₋Q) : x_± ∈ ∂_±Q}` (Cooper–Futer §3.1). The same definitions apply to
+any compact convex `Q` with `π₁Q = H` containing the convex core. Frames are elements of `PSL(2,
+ℂ)`, the frame `u` having base point `u · j`, `j = (0, 1) ∈ ℍ³`. Prove (proved here):
 
-- *thinness from localization* (in place of Cooper–Futer, Lemma 3.2, proved here): for every `τ > 0`
-  there is `δ > 0` such that if for every frame `u` at a point of `CH(Λ(H))` the set `u⁻¹Λ(H)` lies
-  in the chordal `δ`-neighbourhood of `ℝ̂`, then `t(Q(H)) < τ`; route: by Carathéodory
-  (GeometricallyFiniteKleinianGroups §3.1) every point of `CH(Λ(H))` lies in an ideal tetrahedron
-  with vertices in `Λ(H)`, and a tetrahedron with vertices `δ`-close to `ℝ̂` in the coordinates of a
-  frame at a point of it lies within `τ` of the plane `ℍ²` near that point. By §3.9 this holds for
-  the groups of §3.7 with `ε` small and `R` large;
-- Cooper–Futer, Lemmas 3.3 and 3.4: there is `τ` such that every convex quasi-Fuchsian `Q` with
-  `t(Q) < τ` has a *nice product structure* `S × [−1, 1] → Q` (vertical arcs of length and curvature
-  at most `0.01`, meeting `∂Q` almost orthogonally), built by averaging local geodesic flows with a
-  partition of unity (the source leaves the details to the reader; they are written here); and a
-  geodesic with a *fat collar* (paths of length at most `0.01` from it to itself are homotopic into
-  it) meets such a `Q` in a compact unknotted arc or circle;
+- *thinness from localization* (in place of Cooper–Futer, Lemma 3.2): for all `τ, D > 0` there is `δ
+  > 0` such that if every point of `CH(Λ(H))` lies within `D` of the base point of a frame `u` with
+  `u⁻¹Λ(H)` in the chordal `δ`-neighbourhood of `ℝ̂`, then `t(Q(H)) < τ` (for Fuchsian `H` with
+  `Q(H)` the closed `τ/3`-neighbourhood of the plane). Route: for such a frame, normalized to `u =
+  1`, the complement of the chordal `δ`-neighbourhood of `ℝ̂` contains two closed round discs `N₊ ⊆
+  {Im > 0}` and `N₋ ⊆ {Im < 0}` that tend to the two half-planes as `δ → 0`; `CH(Λ(H))` lies between
+  the two planes over `∂N_±` (GeometricallyFiniteKleinianGroups §3.1), and inside the ball `B(j, D +
+  1)` these planes lie within `σ(δ, D)` of the vertical plane `ℍ²` over `ℝ̂`, with `σ(δ, D) → 0` as
+  `δ → 0`. For `x₋ ∈ ∂₋Q` within `D` of `j`, the geodesic through `x₋` orthogonal to `ℍ²` meets
+  `CH(Λ(H))` in a segment of length at most `2σ`; its two ends tend to points of `N₊` and `N₋`,
+  which lie in different components of `Ω(H)`, so the two complementary rays lie in the two
+  different components of `ℍ³ ∖ CH(Λ(H))`, and the endpoints of the segment lie on `∂₋` and on `∂₊`.
+  Hence `t(Q) ≤ 2σ(δ, D) < τ` for `δ` small;
+- *the hypothesis for good surface groups*: there is a universal `D` such that for every `δ > 0`
+  there are `ε, R₀` such that for `R > R₀` the group `H = ρ(π₁S)` of every `(R, ε)`-good
+  representation of §3.7 satisfies the hypothesis of the first item. Route: let `Â`, `e` and `ê` be
+  as in §3.5, with `e` a `K`-quasi-isometric embedding from the `a`-dense set `∂_F Â ⊆ F(ℍ²)` and
+  `K` universal (Theorem A.19 there with `A = a`). Every point of `CH(Λ(H))` lies within a universal
+  `c₀` of a geodesic `[ê ξ, ê ξ′]`, `ξ, ξ′ ∈ ℝ̂`, since `Λ(H) = ê(ℝ̂)` and points of an ideal
+  tetrahedron lie within `c₀` of one of its edges
+  (Carathéodory, GeometricallyFiniteKleinianGroups §3.1). The frames of `∂_F Â` within `a` of the
+  geodesic `[ξ, ξ′]` of `ℍ²`, in order along it, map under `e` to a `K′`-quasi-geodesic with
+  endpoints `ê ξ, ê ξ′` (Theorem A.21 there), which lies at Hausdorff distance at most `M(K′)` from
+  `[ê ξ, ê ξ′]` (Morse lemma, GromovHyperbolicGroups §3.2). So every point of the hull lies within
+  `D = c₀ + M(K′)` of the base point of some `e(u)`, `u ∈ ∂_F Â`, and §3.9 gives the localization at
+  `e(u)` for `ε` small and `R` large;
+- Cooper–Futer, Lemma 3.3 (*nice product structures*; the source leaves the details to the reader):
+  there is `τ > 0` such that every compact convex quasi-Fuchsian `Q` without parabolics and with
+  `t(Q) < τ` has a *nice product structure*, a homeomorphism `S × [−1, 1] → Q` whose *vertical arcs*
+  `{x} × [−1, 1]` have length and geodesic curvature at most `0.01` and meet `∂Q` almost
+  orthogonally (unit tangent vectors with inner product less than `0.01`). Route, with `s = 0.003`:
+  1. *Flatness.* Lift to `Q̃ ⊆ ℍ³`, whose complement has two components `O₋` and `O₊` bounded by the
+     lifts `∂₋Q̃` and `∂₊Q̃`. For `w ∈ ∂₋Q̃` let `P_w` be a supporting plane at `w`, `x ∈ ∂₊Q̃` a
+     point with `d(w, x) < τ` and `P_x` a supporting plane at `x`. The open half-space beyond `P_w`
+     is connected, misses `Q̃` and has `w` in its closure, so it lies in `O₋`; likewise the one
+     beyond `P_x` lies in `O₊`. These half-spaces are therefore disjoint, so `P_w ∩ P_x = ∅` and
+     `Q̃` lies in the region between the two planes. Two disjoint planes through points at distance
+     less than `τ` make an angle at most `θ(τ) = Cτ/s` on `B(w, 2s)`, since otherwise they would
+     meet within distance `s` of `w`, and the region between them meets `B(w, 2s)` within `Cτ` of
+     `P_w`. A supporting plane at a point `y ∈ ∂₋Q̃ ∩ B(w, s)` is disjoint from `P_x` by the same
+     argument and passes within `Cτ` of it, so it makes angle at most `2θ(τ)` with `P_w`; the same
+     holds on `∂₊Q̃`.
+  2. *Local fields.* Cover `Q` by finitely many balls `B_i` of radius `0.001` centred on `Q` with
+     overlap multiplicity at most a universal `m`, and choose a partition of unity `φ_i` subordinate
+     to the doubled balls with `|∇φ_i| ≤ C/0.001`. On `2B_i` let `X_i` be the unit normal field of
+     the plane `P_i` of the first step at a point of `∂₋Q` nearest the centre, oriented towards
+     `∂₊`; its integral curves are the geodesics orthogonal to `P_i`. Where `2B_i` and `2B_j` meet,
+     `P_i` and `P_j` are within angle `4θ` and Hausdorff distance `Cτ` on `B(·, 2s)`, so `|X_i −
+     X_j| ≤ C(θ + τ)` there.
+  3. *Averaging.* Let `X = Σ φ_i X_i / |Σ φ_i X_i|`. It is within angle `C(θ + τ)` of every `X_i` on
+     the support, hence makes an angle at most `C(θ + τ)` with the normals of all supporting planes
+     of `∂Q`, so it is transverse to `∂Q`, points into `Q` along `∂₋Q` and out along `∂₊Q`. Its
+     integral curves have geodesic curvature `|∇_X X| ≤ Σ |Xφ_i| |X_i − X| + Σ φ_i |∇_X X_i| ≤ C(θ +
+     τ)/0.001 + C(θ + τ)`, using `Σ Xφ_i = 0` and `∇_{X_i} X_i = 0`.
+  4. *Product.* The integral curve from `x ∈ ∂₋Q` stays in the slab of width `Cτ` about `P_i` while
+     it is in `B_i` and is nearly orthogonal to it, so it leaves `Q` through `∂₊Q` after length at
+     most `Cτ`; backwards, every point of `Q` flows to `∂₋Q`. Sending `(x, t)` to the point of the
+     integral curve from `x` at the fraction `(t + 1)/2` of its length in `Q` is a homeomorphism
+     `∂₋Q × [−1, 1] → Q` (continuity of the exit time by transversality). For `τ` small its vertical
+     arcs have length at most `Cτ ≤ 0.01`, curvature at most `0.01` after the reparametrization
+     (which only rescales speed), and meet `∂Q` at angles within `C(θ + τ) < 0.01` of orthogonal;
+- Cooper–Futer, Lemma 3.4: a geodesic with a *fat collar* (paths of length at most `0.01` from it to
+  itself are homotopic into it) meets a `Q` with a nice product structure in a compact *unknotted*
+  arc or circle (properly isotopic to a vertical arc or into `∂Q`); route: theirs, from the niceness
+  and the fat collar;
 - Cooper–Futer, Definition 3.5 and Lemma 3.6: for a geodesic `δ` with a fat collar in the complete
   `ℍ³/H`, `δ ∩ Q` is empty or connected, and `δ` is *skirting*, *meridional* or *longitudinal*
   according as the endpoints of a lift `δ̃` lie in one component of `Ω(H)`, in different components,
-  or in `Λ(H)`.
+  or in `Λ(H)`; the type does not depend on the choice of `Q`.
 
-*Needs:* §§3.7, 3.9; GeometricallyFiniteKleinianGroups §§3.1, 10.1.
+*Needs:* §§3.5, 3.7, 3.9; GeometricallyFiniteKleinianGroups §§3.1,
+10.1; GromovHyperbolicGroups §3.2.
 
 **Checks.**
 
-- For a Fuchsian `H` and the vertical axis over `0` normalized with `Λ(H) = ℝ̂`, the axis from `−i`
-  to `i` is meridional, the axis from `1` to `2` is longitudinal and the axis from `i` to `2i` is
-  skirting.
+- For a Fuchsian `H` with `Λ(H) = ℝ̂`, the geodesic from `−i` to `i` is meridional, the axis of an
+  element of `H` is longitudinal, and the geodesic from `i` to `2i` is skirting.
+- The hypothesis of the first item fails at every frame rotated by `π/2` about its first vector,
+  which sees `Λ(H)` near `iℝ̂`; this is why it asks for one good frame near each point rather than
+  for all frames there.
 - A thick quasi-Fuchsian core can knot geodesics: the fat-collar and thinness hypotheses are both
   used in Lemma 3.4.
 
 ### 11.4 Quasi-Fuchsian groups from type-preserving surface groups
 
-Prove, proved here:
+Prove (proved here):
 
 - *the cusped form of GeometricallyFiniteKleinianGroups §10.3*: let `G ≤ PSL(2, ℝ)` be a
   torsion-free Fuchsian group of finite covolume and `ρ : G → PSL(2, ℂ)` an injective homomorphism
@@ -1601,7 +1662,7 @@ Prove, proved here:
   `1`-neighbourhood of the convex core and has finite volume
   (GeometricallyFiniteKleinianGroups §4.3, (4)), and of infinite covolume
   (GeometricallyFiniteKleinianGroups §4.4); so `f_*(π₁S)` is geometrically finite
-  (TamenessAndTheCoveringTheorem §8.4), and the first item applies.
+  (TamenessAndTheCoveringTheorem §8.4, `Γ_Y ≤ Γ` being torsion-free), and the first item applies.
 
 *Needs:* §§3.6, 11.1; GeometricallyFiniteKleinianGroups §§4.3, 4.4, 5.3, 5.4,
 10.1; RelativelyHyperbolicGroupsAndDehnFilling §3.4; TamenessAndTheCoveringTheorem §8.4.
@@ -1621,22 +1682,64 @@ Prove, proved here:
 
 Prove Cooper–Futer, Proposition 4.2, without its pancake clause: let `N` be a complete hyperbolic
 3-manifold, `Q ⊆ N` a compact embedded quasi-Fuchsian submanifold with a nice product structure, `V`
-a disjoint union of *fat tubes* (compact convex solid tori containing the `0.01`-neighbourhood of
-their core geodesics), each meeting `Q` in one component and with `Q ∩ δ(V)` empty or with a fat
-collar, and `Δ ⊆ N` a geodesic `1`-manifold with `Δ ∩ (Q ∪ V)` the union of the cores of `V`. Let
-`M′` be a complete hyperbolic manifold with a diffeomorphism `φ : M′ → N ∖ Δ` such that `Y = φ⁻¹((Q
-∪ V) ∖ Δ)` is convex of finite volume. Then `M′` contains an embedded surface whose components are
-quasi-Fuchsian with convex cores in `Y`; each geodesic of `Δ` meridional in `Q` gives one cusp that
-is a meridian of it, each longitudinal one two cusps that are longitudes, and skirting ones none.
-Route (Cooper–Futer §4.1): isotope the midsurface of `Q` near each tube according to its
-type (§11.3) and remove `Δ`; the components are incompressible (their Claim 4.3, `N` being
-irreducible by the argument of GeometricTopology §7.3, which applies to every complete hyperbolic
-3-manifold), have no accidental parabolics (their Claim 4.4, through the annulus
-theorem, CharacteristicSubmanifoldsOfThreeManifolds §5.2, applied to the compact core of `M′` cut
-along the surface, and the planar surfaces `Σ(V)` at the tubes), and are quasi-Fuchsian (their Claim
-4.5, from §11.4, second item).
+a finite disjoint union of *fat tubes* (compact convex solid tori containing the
+`0.01`-neighbourhood of their core geodesics), each meeting `Q` in one component and with `Q ∩ δ(V)`
+empty or with a fat collar, and `Δ ⊆ N` a geodesic `1`-manifold with `Δ ∩ (Q ∪ V) = δ(V)`, the union
+of the cores. Let `M′` be a complete hyperbolic manifold with a diffeomorphism `φ : M′ → N ∖ Δ`,
+defined on all of `M′`, such that `Y = φ⁻¹((Q ∪ V) ∖ Δ)` is convex of finite volume with compact
+boundary. Then `M′` contains an embedded surface whose components are quasi-Fuchsian with convex
+cores in `Y`; each geodesic of `Δ` meridional in `Q` gives one cusp that is a meridian of it, each
+longitudinal one two cusps that are longitudes, and skirting ones none. Route (Cooper–Futer §4.1),
+in five steps, the irreducibility and the no-accidental-parabolics steps proved here:
 
-*Needs:* §§11.3, 11.4; GeometricTopology §7.3; CharacteristicSubmanifoldsOfThreeManifolds §5.2.
+1. *The surface.* Isotope the midsurface `S` of `Q` inside each `Q ∩ V` according to the type of the
+   core (§11.3): off a skirting core, to cross a meridional core once transversely, to contain a
+   longitudinal core (which lies in the vertical annulus `A(V)` through it). Let `F = S ∖ Δ`, and
+   record the planar surfaces `Σ(V) ⊆ ∂Q ∩ V`: a disc separating the skirting arc from `S`; the two
+   once-punctured discs `D_±(V) ∖ δ` cut from `∂_±Q` by a meridional tube; two parallel copies
+   `A₀(V), A₁(V)` of the vertical annulus for a longitudinal tube. After shrinking `Q` and `V` to
+   their sides of `Σ(V)`, `Y ∖ φ⁻¹(Σ(V))` is the disjoint union of the pieces `φ⁻¹(V ∖ δ)` and the
+   piece `Q′ = φ⁻¹(Q ∖ (V ∪ Δ))`, and the nice product structure, in which the meridional arcs are
+   vertical and the longitudinal annuli are vertical, makes `Q′` a product `S′ × [−1, 1]` with `S′ =
+   S ∖ (V ∪ Δ)` a compact surface whose interior components are those of `F` up to a collar.
+2. *Irreducibility.* Every complete hyperbolic 3-manifold `N` is irreducible: an embedded `2`-sphere
+   `E ⊆ N` lifts to `ℍ³ ≅ ℝ³` and bounds a ball `B` there (Alexander's
+   theorem, GeometricTopology §8.1); for a deck transformation `γ ≠ 1` the spheres `E` and `γE` are
+   disjoint, so `γB` and `B` are disjoint or nested, and nesting `γ^{±1} B ⊆ B` would give `γ` a
+   fixed point by Brouwer's theorem, against freeness; so `B` maps injectively to `N`. The same
+   argument shows that a sphere in the convex `Y` bounds a ball in `Y`, the ball lying in the convex
+   hull of its boundary sphere in the universal cover.
+3. *Incompressibility* (their Claim 4.3). A compressing disc `D ⊆ M′` for a component of `F` along
+   `α` gives, `S` being incompressible in `N`, a disc `D′ ⊆ S` with `∂D′ = α`, which contains no
+   closed component of `Δ` (closed geodesics are essential) and so meets `Δ` transversely; the
+   sphere `D ∪ D′` bounds a ball by the second step, so each component of `Δ`, which crosses it at
+   most once, misses it, `D′ ⊆ F` and `α` is inessential in `F`.
+4. *No accidental parabolics* (their Claim 4.4, without the annulus theorem). Let `α` be an
+   essential loop of a component `F` that is parabolic in `M′`. `Y` is convex, so `π₁Y → π₁M′` is
+   injective (§11.1) and `α` is parabolic in `π₁Y`. Every parabolic of `π₁Y` lies in the group of a
+   rank-two cusp of `Y`, and these cusps are the ends of `Y` at the cores `δ(V)`: for `ε` small the
+   compact `∂Y` lies in the `ε`-thick part of `ℍ³/π₁Y`, so `Y` contains every component of the
+   `ε`-thin part that it meets, and a rank-one cusp component, which `Y` meets since it contains the
+   convex core, has infinite volume. So `α` is freely homotopic in `Y` to a loop on the horotorus
+   `T` about a core `δ(V)`, by a singular annulus `B : S¹ × [0, 1] → Y` with `B(S¹ × 0) = α ⊆ F ∖ V`
+   and `B(S¹ × 1) ⊆ T` far in the cusp, transverse to `Σ(V)`. The preimage of `Σ(V)` consists of
+   circles (`B` misses `∂Y ⊇ ∂Σ(V)`). An innermost circle inessential in the annulus maps to a loop
+   that is null-homotopic in `Y`, hence in its component of `Σ(V)`, each such component being a disc
+   or having core a meridian or a longitude, which is nontrivial in the cusp group `ℤ²` of `Y`;
+   redefine `B` near the disc it bounds to remove it. The remaining circles are parallel to the core
+   of the annulus and there is at least one, since `Σ(V)` separates `Q′ ∋ α` from `φ⁻¹(V ∖ δ) ⊇ T`.
+   The circle `γ₁` nearest to `S¹ × 0` maps into a component of `Σ(V₁)`, for a tube `V₁` of `V`, by
+   a loop freely homotopic to `α`, so not into a disc; the part of the annulus between `S¹ × 0` and
+   `γ₁` maps into `Q′ = S′ × [−1, 1]`. If `V₁` is meridional, `B(γ₁)` is a power of the meridian
+   loop of `D_±(V₁) ∖ δ(V₁)`, which in `Q′` is freely homotopic to the loop of `F` about the
+   puncture at `δ(V₁)`; if `V₁` is longitudinal, `B(γ₁)` is a power of the core of `A_i(V₁)`, freely
+   homotopic in `Q′` to a boundary loop of `S′` along `δ(V₁)`. In both cases `α` is freely homotopic
+   in the product `S′ × [−1, 1]` to a power of a peripheral loop of `F`, hence peripheral in `F`.
+5. *Quasi-Fuchsian* (their Claim 4.5). `F ⊆ Y` with `Y` convex, so the convex core of `F` lies in
+   `Y`, and `π₁F → π₁M′` is injective (third step) and type-preserving (fourth step), so §11.4,
+   second item, applies.
+
+*Needs:* §§11.1, 11.3, 11.4; GeometricTopology §8.1.
 
 **Checks.**
 
@@ -1650,41 +1753,78 @@ Prove: for every cusp group `P ≤ Γ` and every slope `α` of `P` there is a qu
 ≤ Γ`, isomorphic to the fundamental group of a finite-area hyperbolic surface with at least one
 puncture, with slope `α` at `P` (Cooper–Futer, Theorem 1.5, for a single slope, without ubiquity;
 `exists_quasiFuchsian_pow_mem`). Lattices with torsion reduce to this through Selberg's lemma as
-in §5.4. Route (Cooper–Futer §4.2 with their Remarks 4.10–4.12):
+in §5.4. Fix `η > 0` with `5η/4` less than the `τ` of Lemma 3.3 (§11.3), let `κ = κ(η/4)` be as in
+Cooper–Futer, Lemma 2.4 (§11.1) and `R = R(η/4)` as in §11.2. Route (Cooper–Futer §4.2 with their
+Remarks 4.10–4.12):
 
-1. *Filling.* Choose a slope at every other cusp of `M`. For `k` large, the orbifold Dehn filling `N
-   = M(kα, …)` of all cusps along `k` times the chosen slopes is a closed hyperbolic orbifold
-   `ℍ³/Γ_k`, and for a fixed truncation `M̄_t` of `M` there is an embedding `φ : M̄_t → N` that is
-   `η`-close to an isometry in `C²`, whose complement is a union of tubes around the singular cores,
-   at distance tending to infinity from `φ(∂M̄_t)` (GeometricConvergenceOfHyperbolicManifolds §§4.2,
-   4.3). By §11.1, `φ` preserves `κ`-convexity up to a factor `2` in both directions on `M̄_t`, so
-   the images of horotori are `κ/2`-convex and bound convex tubes `W′ ⊆ W` (Cooper–Futer,
-   (F1)–(F5)).
+1. *Filling.* Choose horocusps `C_i ⊇ C′_i` at the cusps of `M` with `d(∂C′_i, ∂C_i) ≥ R + 1`, and
+   let `A′ = M ∖ ⋃ C′_i`. Choose a slope at every other cusp of `M`. For `k` large the orbifold Dehn
+   filling `N = M(kα, …)` along `k` times the chosen slopes is a closed hyperbolic orbifold `ℍ³/Γ_k`
+   with singular cores `Δ`, and there is an embedding `φ : A′ → N`, `η`-close to an isometry in
+   `C²`, whose complement is a union of tubes around the cores
+   (GeometricConvergenceOfHyperbolicManifolds §§4.2, 4.3). By §11.1 (perturbation of convexity) `φ`
+   carries `κ`-convex surfaces to `κ/2`-convex ones and back (Cooper–Futer, (F1)); the tori
+   `φ(∂C_i)` and `φ(∂C′_i)` are `κ/2`-convex and bound nested convex tubes `W′_i ⊆ W_i` with
+   `d(∂W′_i, ∂W_i) ≥ R + η` ((F4), (F5)), fat for `k` large. Each end `∂C′_i × [0, ∞)` of `M` is a
+   product, as is the solid torus `W′_i` minus its core, so `φ` extends to a diffeomorphism `φ : M →
+   N ∖ Δ`, with metric control only on `A′`.
 2. *A closed cover.* By Selberg's lemma (BallQuotientsAndComplexHyperbolicLattices §6.3, as in §5.4)
    `Γ_k` has a torsion-free normal subgroup of finite index; the corresponding closed manifold `N̂`
-   is a Dehn filling of a finite cover `M̂ = N̂ ∖ Δ̂` of `M`, and the meridian of each core of `Δ̂`
-   lying over the cusp of `P` is a nonzero multiple of `α` in `M`.
-3. *A thin surface crossing a core.* Choose a lift `δ̃` of a core over the cusp of `P`, a point `y ∈
-   δ̃` and the plane `Π` through `y` orthogonal to `δ̃`, with boundary circle `C`. By §7.1 applied
-   to `π₁N̂` (closed) with a small neighbourhood `U` of `C` missing the endpoints of `δ̃`,
-   and §11.3, there is a quasi-Fuchsian surface subgroup `H₀ ≤ π₁N̂` whose core `Q₀ = Q(H₀)` has
-   thickness less than a prescribed `τ` and for which `δ̃` is meridional: its endpoints lie on the
-   two sides of `C` outside `U`, hence in different components of `Ω(H₀)`.
-4. *Virtual amalgamation* (their Remark 4.11, in place of Agol's subgroup separability). `Th_η(Q₀)`
-   meets finitely many tubes of `Ŵ′`. Glue `Th₈(Q₀)` and those tubes `Ŵ_j` abstractly along their
-   intersections, a hyperbolic manifold with a local isometry to `N̂`; by §11.2 (with `M₀ = Q₀`,
-   `M_j = Th_{η/2}(Ŵ′_j)`, `Y_j = Ŵ_j`, `R = R(η/4)` and (F5)) the set `Z = Th_{η/4}(CH(Q₀ ∪ ⋃
-   Th_{η/2}(Ŵ′_j)))` lies in `Th_{η/2}(Q₀) ∪ ⋃ Ŵ_j`, and by §11.1 it embeds in the complete cover
-   `N′ = ℍ³/π₁(Z)` of `N̂`, where each of these tubes meets `Q = Z ∩ Th_{η/2}(Q₀)` in one component
-   and `Q` has a nice product structure (`t(Q) < 5η/4`, §11.3). Let `Δ′` be the preimage of the
-   cores, possibly with infinitely many and noncompact components, and `M′ = N′ ∖ Δ′`, a cover of
-   `M̂` with the lifted metric.
-5. *Drilling.* `∂Z` is `κ`-convex (§11.1) and lies in the region where `φ` is defined, so `Y = φ⁻¹(Z
-   ∖ Δ′)` has `κ/2`-convex boundary and is convex (§11.1), of finite volume since `Z` is compact and
-   the finitely many tubes inside it become cusps. By §11.5 the component `F` of the drilled surface
-   through the meridional crossing of `δ̃` is quasi-Fuchsian with a cusp that is a meridian of `δ̃`;
-   its fundamental group, mapped to `Γ` through `M′ → M̂ → M`, is the required `H`, a quasi-Fuchsian
-   group since `M′ → M` is a covering and `π₁F` injects (§11.5, incompressibility).
+   contains the preimages `Δ̂ ⊆ Ŵ′ ⊆ Ŵ`, `φ` lifts to `φ̂ : M̂ → N̂ ∖ Δ̂` for a finite cover `M̂` of
+   `M` with (F1)–(F5), and the meridian of each component of `Δ̂` lying over the cusp of `P` is a
+   nonzero multiple of `α` in `M`.
+3. *A thin surface crossing a core.* Choose a lift `δ̃ ⊆ ℍ³` of a component of `Δ̂` over the cusp of
+   `P`, a point `y ∈ δ̃` and the plane `Π` through `y` orthogonal to `δ̃`, with boundary circle
+   `C`. By §7.1 applied to `π₁N̂` (closed) with a small neighbourhood `U` of `C` missing the
+   endpoints of `δ̃`, and the first two items of §11.3, there is a quasi-Fuchsian surface subgroup
+   `H₀ ≤ π₁N̂` whose core `Q₀` (immersed in `N̂`) has `t(Q₀) < η/4` and for which `δ̃` is
+   meridional: its endpoints lie on the two sides of `C` outside `U`, hence in different components
+   of `Ω(H₀)`.
+4. *Virtual amalgamation* (their Remark 4.11, in place of Agol's subgroup separability). Let `Q̃₀ =
+   CH(Λ(H₀))`. The tubes of `Ŵ` lift to disjoint tubes `W̃ ⊆ ℍ³` about geodesics `δ̃_W`, with `Stab
+   W̃ = ⟨c_W⟩` loxodromic along `δ̃_W`, containing the lifts `W̃′` of `Ŵ′`. *Select* the lifts with
+   `Th_{η/2}(W̃′) ∩ Q̃₀ ≠ ∅`, as Cooper–Futer do; they form finitely many `H₀`-orbits (`Q₀` is
+   compact and the tubes are locally finite), with representatives `W̃_1, …, W̃_m`, among them the
+   tube about `δ̃`. Let `C_j = N₈(Q̃₀) ∩ W̃_j`, convex. If `H₀ ∩ Stab W̃_j` is nontrivial (the
+   longitudinal case) it is `⟨c_j^{m_j}⟩` for some `m_j ≥ 1`; otherwise both endpoints of `δ̃_j` lie
+   in `Ω(H₀)` (the image of `W̃_j` in `ℍ³/H₀` is an embedded fat tube, and an endpoint in `Λ(H₀)`
+   would put a geodesic ray, asymptotic to one in `Q̃₀`, with an embedded `0.01`-collar inside the
+   compact `Th₉(Q₀)`), `C_j` is compact, and `m_j` is chosen so large that `C_j` embeds in
+   `W̃_j/⟨c_j^{m_j}⟩`. Put `Y₀ = Th₈(Q₀) = N₈(Q̃₀)/H₀` and `Y_j = W̃_j/⟨c_j^{m_j}⟩`, a convex tube
+   containing `Y′_j = W̃′_j/⟨c_j^{m_j}⟩` with (F5), since the metric is lifted. `C_j/(H₀ ∩ Stab
+   W̃_j)` embeds in both `Y₀` (an `h ∈ H₀` with `hC_j ∩ C_j ≠ ∅` has `hW̃_j = W̃_j`, the lifted
+   tubes being disjoint or equal) and `Y_j`, and the images in `Y₀` for different `j` are disjoint.
+   Glue `Y = Y₀ ∪ Y₁ ∪ ⋯ ∪ Y_m` along these closed sets: near every point it is the union in `ℍ³` of
+   `N₈(Q̃₀)` and a `W̃_j`, so `Y` is a Hausdorff hyperbolic manifold with a local isometry to
+   `N̂`. §11.2 applies with `M₀ = Q₀`, `M_j = Th_{η/2}(Y′_j)` and these `Y_i`: `Y_i ∩ Y_j = ∅` for
+   distinct `i, j ≥ 1`, each `Y₀ ∩ Y_j` is connected and meets `M₀ ∩ M_j` by the selection, `M` is
+   connected, and `Y_j ⊇ Th_{R+η}(Y′_j) ⊇ Th₈(M_j)` as `R > 8`. Hence `Z = Th_{η/4}(CH(M₀ ∪ ⋯ ∪
+   M_m)) ⊆ Th_{η/2}(Q₀) ∪ ⋃ Y_j`, compact and convex, and by §11.1 it embeds in the complete cover
+   `N′ = ℍ³/π₁(Z)` of `N̂`, with `π₁(Z)` generated by `H₀` and the `c_j^{m_j}`. Let `Q = Z ∩
+   Th_{η/2}(Q₀)` and `V = Z ∩ ⋃ Y_j`: `V` is a disjoint union of fat convex tubes, each meeting `Q`
+   in one convex component, and `t(Q) ≤ t(Q₀) + η < 5η/4`, so `Q` has a nice product
+   structure (§11.3). Let `Δ′ ⊆ Ŵ′_{N′} ⊆ N′` be the preimages of `Δ̂ ⊆ Ŵ′`, possibly with
+   infinitely many and noncompact components, and `φ′ : M′ → N′ ∖ Δ′` the lift of `φ̂` to the
+   corresponding cover `M′` of `M̂`, with the lifted metric.
+5. *Where `∂Z` lies* (Cooper–Futer, the paragraph after their definition of `Q` and `V`). Lift to
+   `ℍ³`: the preimage of `Z` lies in the `π₁(Z)`-orbits of `N_{η/2}(Q̃₀)` and of the `W̃_j`. A lift
+   `W̃′` of a tube of `Ŵ′` meeting it meets some `gW̃_j`, and then equals `gW̃′_j`, or meets some
+   `gN_{η/2}(Q̃₀)`, and then `Th_{η/2}(g⁻¹W̃′) ∩ Q̃₀ ≠ ∅`, so `g⁻¹W̃′` is selected and `W̃′ =
+   ghW̃′_j` with `h ∈ H₀`. So the components of `Ŵ′_{N′}` meeting `Z` are the images of the `Y′_j`,
+   which lie in the interior of `Z` (`Z ⊇ Th_{3η/4}(Y′_j)`), every other component misses
+   `Th_{η/2}(Q₀)` and `Z`, and `∂Z ⊆ N′ ∖ Ŵ′_{N′} = φ′(A′_{M′})`, the preimage of the region where
+   `φ` has metric control. Likewise `Δ′ ∩ (Q ∪ V)` is the union of the cores of `V`, finitely many
+   closed geodesics.
+6. *Drilling.* `∂Z` is `κ`-convex (`Z` is an `η/4`-thickening), so `∂Y` is `κ/2`-convex for `Y =
+   φ′⁻¹(Z ∖ Δ′)` by (F1), and `Y`, whose lifts to `ℍ³` are closed and connected with locally convex
+   boundary, is convex (§11.1). `Y` has compact boundary and finite volume: outside the horocusps at
+   the finitely many cores in `Z`, which it contains entirely since the tubes `Y′_j` lie in the
+   interior of `Z`, it is compact. By §11.5, applied to `N′`, `Q`, `V`, `Δ′`, `M′`, `φ′` and `Y`,
+   the component `F` of the drilled surface through the crossing of the image of `δ̃` (meridional
+   for `Q₀`, hence for `Q` by Lemma 3.6) is quasi-Fuchsian with a cusp that is a meridian of it; its
+   fundamental group, mapped to `Γ` through the coverings `M′ → M̂ → M`, is the required `H`,
+   quasi-Fuchsian since `π₁F → π₁M′ ≤ Γ` is injective with quasi-Fuchsian image, and its cusp loop
+   maps to a nonzero multiple of `α` by the second step.
 
 *Needs:* §§5.4, 7.1, 11.1–11.5; GeometricConvergenceOfHyperbolicManifolds §§4.2,
 4.3; BallQuotientsAndComplexHyperbolicLattices §6.3.
@@ -1696,12 +1836,17 @@ in §5.4. Route (Cooper–Futer §4.2 with their Remarks 4.10–4.12):
   (GeometricConvergenceOfHyperbolicManifolds §4.2's Check on the figure-eight knot).
 - The surface is not closed: the meridional crossing contributes a puncture whose loop is a nonzero
   multiple of `α`, so `H` contains a parabolic element of `P` (after conjugation).
-- Cooper–Futer's step 5 passes to a finite cover in which `Th₈(Q₀)` embeds, using Agol's theorem;
-  the abstract gluing of step 4 replaces it and needs only §11.2.
+- Cooper–Futer's step 5 passes to a finite cover in which `Th₈(Q₀)` embeds, using Agol's theorem,
+  and their Remark 4.11 gets geometric finiteness of the infinite cover from Baker–Cooper's virtual
+  amalgamation theorem (*A combination theorem for convex hyperbolic manifolds*, Theorem 5.3); the
+  abstract gluing of the fourth step with §§11.1–11.2 replaces both, and §11.5 needs no finiteness
+  of `N′`.
+- Selecting by `Th_η(W̃′) ∩ Q̃₀ ≠ ∅` instead would break §11.2: a tube at distance in `(η/2, η]`
+  from `Q̃₀` gives `M₀ ∩ M_j = ∅` and a disconnected `M`.
 
 ### 11.7 Peripheral walls
 
-Prove, proved here:
+Prove (proved here):
 
 - *undistortion*: a geometrically finite subgroup of `Γ` is undistorted (Hruska, *Relative
   hyperbolicity and relative quasiconvexity for countable groups*, Corollary 1.6, (1) ⇒ (3)); route:
@@ -1716,17 +1861,30 @@ Prove, proved here:
   (GeometricallyFiniteKleinianGroups §5.3, comparison of horoballs), the two half-planes `D_± =
   {±Im((z − z₀)/v_a) > c}` lie in different components of `Ω(H)` (`Λ(H) ∖ {∞}` is a proper line in
   `S_c` invariant under `a`, which separates its two sides), and `CH(Λ(H))` lies over `S_c`;
-- *restricted walls*: for the wall `{U, V}` of §7.3 of such an `H`, the sets `P ∩ U` and `P ∩ V`
-  contain `{p ∈ P : ±Im((v_p + o_z − z₀)/v_a) > c + c′}` respectively, by §7.3's half-space item
-  applied to closed half-planes in `D_±`, and `P ∩ U ∩ V` lies in a strip of `L_P` parallel to
-  `v_a`; so `{P ∩ U, P ∩ V}` is an `⟨a⟩`-wall of `P` (CATZeroCubeComplexes §8.1), and its
+- *restricted walls*: write the base point of §7.3 as `o = (o_z, s)` in `ℂ × ℝ₊`, so that `p o =
+  (o_z + v_p, s)` for `p ∈ P`. Every point over `D_±` lies in the open half-space over a closed
+  round disc contained in `D_±` (for a point `(w, s)` with `w` at distance `d` from `∂D_±`, the disc
+  of radius `ρ` centred at distance `R′` from `w` along the normal into `D_±`, with `R′² + s² < ρ² <
+  (R′ + d)²`, which is possible for `R′ > s²/(2d)`), so §7.3's half-space item gives `ψ(x) ∈ D_±`
+  for every `x` over `D_±`. Hence for the wall `{U, V}` of §7.3 of such an `H`, `P ∩ U ⊇ {p :
+  Im((v_p + o_z − z₀)/v_a) > c}` and `P ∩ V ⊇ {p : Im((v_p + o_z − z₀)/v_a) < −c}`, while `P ∩ U ∩ V
+  = {p : p o ∈ CH(Λ(H))}` lies in the strip `{p : |Im((v_p + o_z − z₀)/v_a)| ≤ c}` of `L_P` parallel
+  to `v_a`; so `{P ∩ U, P ∩ V}` is an `⟨a⟩`-wall of `P` (CATZeroCubeComplexes §8.1), and its
   `P`-translates are, up to finite Hausdorff distance, the half-plane walls of `L_P` along lines
   parallel to `v_a`;
-- *properness*: if `H_α` and `H_β` are as above for two different slopes `α ≠ β` of `P` (conjugated
-  so that they meet `P`), the number of `P`-translates of their restricted walls separating `1` from
-  `p` is at least `c|v_p| − C`, since the lines parallel to `v_α` and to `v_β` crossed by a segment
-  of length `|v_p|` number at least a constant times `|v_p|` in total; so `P` acts properly on the
-  dual cube complex of these walls (CATZeroCubeComplexes §8.2, first item).
+- *properness*: let `H_α` and `H_β` be as above for two different slopes `α ≠ β` of `P` (conjugated
+  so that they meet `P`). The walls counted are the restrictions to `P` of all `Γ`-translates of
+  their two walls of §7.3, which include the `P`-translates of the restricted walls. Among the
+  latter, the number separating `1` from `p` is at least `c|v_p| − C`, since the lines parallel to
+  `v_α` and to `v_β` crossed by a segment of length `|v_p|` number at least a constant times `|v_p|`
+  in total; the other restrictions only add walls, so the count stays at least `c|v_p| − C`, and the
+  restricted wallspace satisfies the finiteness of CATZeroCubeComplexes §8.1, a restriction
+  separating `p` from `p′` only if the wall of `Γ` does. So `P` acts properly on the dual cube
+  complex (CATZeroCubeComplexes §8.2, first item). For a conjugate `gPg⁻¹`, `gpg⁻¹ ∈ γU` if and only
+  if `p ∈ g⁻¹γU g`, and `g⁻¹γ U g` is the corresponding side of the wall of §7.3 of `g⁻¹γ H γ⁻¹ g`
+  built with the base point `g⁻¹ o`, again at distance at least `1` from the horoballs; so
+  conjugation by `g` carries the restricted wallspace of `gPg⁻¹` to that of `P` for the base point
+  `g⁻¹ o`, and the argument above applies unchanged.
 
 Consequently the hypotheses of RelativelyHyperbolicGroupsAndDehnFilling §12.3 hold for `Γ` relative
 to its cusp groups: the separation hypothesis by §7.3 with closed surfaces, and the peripheral
@@ -1748,11 +1906,11 @@ subgroups.
 ### Dependencies
 
 Layer 11 uses Layers 3, 5 and 7, GeometricallyFiniteKleinianGroups Layers 3, 4, 5 and 10, the
-orbifold Dehn fillings of GeometricConvergenceOfHyperbolicManifolds §§4.2–4.3, the covering
-theorem in TamenessAndTheCoveringTheorem §8.4, the annulus theorem in the roadmap
-CharacteristicSubmanifoldsOfThreeManifolds, §5.2, the Bowditch boundary, relative quasiconvexity
-and the relative criterion in RelativelyHyperbolicGroupsAndDehnFilling §§3.4, 6.1 and 12.3, and the
-walls of CATZeroCubeComplexes §§8.1–8.2.
+orbifold Dehn fillings of GeometricConvergenceOfHyperbolicManifolds §§4.2–4.3, the covering theorem
+in TamenessAndTheCoveringTheorem §8.4, Alexander's theorem in GeometricTopology §8.1, the Bowditch
+boundary, relative quasiconvexity and the relative criterion
+in RelativelyHyperbolicGroupsAndDehnFilling §§3.4, 6.1 and 12.3, and the walls
+of CATZeroCubeComplexes §§8.1–8.2.
 
 ## Downstream consumers
 
@@ -1792,12 +1950,11 @@ walls of CATZeroCubeComplexes §§8.1–8.2.
   boundary extension (GromovHyperbolicGroups); Fenchel–Nielsen coordinates, quasiconformal maps and
   Douady–Earle (TeichmullerGeometry); pleated surfaces and the covering theorem
   (TamenessAndTheCoveringTheorem); orbifold Dehn fillings and their geometric convergence
-  (GeometricConvergenceOfHyperbolicManifolds); the annulus theorem
-  (CharacteristicSubmanifoldsOfThreeManifolds); Hall's theorem (Mathlib); walls, Sageev's
-  construction and the Bergeron–Wise criterion (CATZeroCubeComplexes); the relative criterion
-  (RelativelyHyperbolicGroupsAndDehnFilling); Bergeron–Wise, Theorem 5.3
-  (CubulatedHyperbolicGroupsAreVirtuallySpecial); the relative cubulation of cusped groups and their
-  virtual specialness (VirtualPropertiesOfThreeManifoldGroups).
+  (GeometricConvergenceOfHyperbolicManifolds); Alexander's theorem (GeometricTopology); Hall's
+  theorem (Mathlib); walls, Sageev's construction and the Bergeron–Wise criterion
+  (CATZeroCubeComplexes); the relative criterion (RelativelyHyperbolicGroupsAndDehnFilling);
+  Bergeron–Wise, Theorem 5.3 (CubulatedHyperbolicGroupsAreVirtuallySpecial); the relative cubulation
+  of cusped groups and their virtual specialness (VirtualPropertiesOfThreeManifoldGroups).
 - **Route choices.** The local-to-global theorem follows Kahn–Wright's appendix rather than
   Kahn–Markovic §2 (the Kerckhoff–Series–Wolpert type formula), with the welding argument through
   Tukia–Väisälä and Douady–Earle in place of Kahn–Wright's appeal to Ahlfors' equivariant extension;
@@ -1812,7 +1969,7 @@ walls of CATZeroCubeComplexes §§8.1–8.2.
   manifolds, as Kahn–Markovic state it, and for torsion-free lattices. Liu–Markovic's good pants
   homology in closed hyperbolic 3-manifolds (rational second homology classes virtually represented
   by quasi-Fuchsian surfaces) and Hamenstädt's surface subgroups of other rank-one lattices are not
-  covered; no roadmap of the virtual Haken family uses them.
+  covered by any roadmap; no roadmap of the virtual Haken family uses them.
 
 ## Exact supplier contracts
 
@@ -1875,19 +2032,16 @@ Fenchel–Nielsen homeomorphism); §7.4 (quasiconformal maps and the Beltrami eq
 
 ### From TauCetiRoadmap.TamenessAndTheCoveringTheorem
 
-Sections used: §3.3 (existence of pleated surfaces realizing a maximal finite-leaved lamination for
-`π₁`-injective closed surfaces without accidental parabolics), for §8.1; §8.4 (finitely generated
-subgroups of geometrically finite groups of infinite covolume are geometrically finite), for §11.4.
+TauCetiRoadmap pull request 7244. §3.3 (existence of pleated surfaces realizing a maximal
+finite-leaved lamination, for `π₁`-injective maps of closed surfaces whose image contains no
+parabolic element), for §8.1; §8.4 (finitely generated subgroups of torsion-free geometrically
+finite groups of infinite covolume are geometrically finite), for §11.4.
 
 ### From TauCetiRoadmap.GeometricConvergenceOfHyperbolicManifolds
 
 TauCetiRoadmap pull request 7235. §4.2 (orbifold Dehn fillings with large multiples are hyperbolic
 orbifolds `Q_{Γ_c}` with singular cores) and §4.3 (`C^m`-close embeddings of truncations into the
 fillings, and cores far from them), for §11.6.
-
-### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds
-
-TauCetiRoadmap pull request 7202. §5.2 (the annulus theorem), for §11.5.
 
 ### From TauCetiRoadmap.CATZeroCubeComplexes
 
@@ -1913,8 +2067,9 @@ Sections used: §1.3 (the coarse quotient of a Fuchsian group with its orbifold 
 
 ### From TauCetiRoadmap.GeometricTopology
 
-Sections used: §7.1 (hyperbolic manifolds as quotients of `ℍ³`), for §11.1; §7.3 (irreducibility of
-hyperbolic 3-manifolds, by an argument that applies to every complete one), for §11.5.
+Sections used: §7.1 (hyperbolic manifolds as quotients of `ℍ³`), for §11.1; §8.1 (Alexander's
+theorem: a locally flat `2`-sphere in `S³` bounds a ball on each side), for the irreducibility
+proved in §11.5.
 
 ### From TauCetiRoadmap.CoarseGeometryOfGroupsDictionary
 
@@ -1938,6 +2093,8 @@ of GeometricallyFiniteKleinianGroups §2.1.
   Topol. 23 (2019), arXiv 1705.02890v3. Cited as Cooper–Futer.
 - M. Baker, D. Cooper, *A combination theorem for convex hyperbolic manifolds, with applications to
   surfaces in 3-manifolds*, J. Topol. 1 (2008).
+- M. Baker, D. Cooper, *Finite-volume hyperbolic 3-manifolds contain immersed quasi-Fuchsian
+  surfaces*, Algebr. Geom. Topol. 15 (2015).
 - G. C. Hruska, *Relative hyperbolicity and relative quasiconvexity for countable groups*, Algebr.
   Geom. Topol. 10 (2010), arXiv 0801.4596.
 - U. Hamenstädt, *Incompressible surfaces in rank one locally symmetric spaces*, Geom. Funct. Anal.
