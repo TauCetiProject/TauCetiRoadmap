@@ -323,7 +323,7 @@ torsion-free subgroup of finite index, orientation preserving after intersecting
   `2` and index `6`, a manifold cover with `χ = 6 · (1 − 1/2 − 2/3) = −1`, a once-holed torus or
   thrice-holed sphere.
 
-*Needs:* §§1.3–1.6; ResidualFinitenessAndSubgroupSeparability (Selberg's lemma);
+*Needs:* §§1.3–1.6; ResidualFinitenessAndSubgroupSeparability §3.3 (Selberg's lemma);
 FreeGroupsAndLimitGroups §§4.7, 4.9 (the Bass–Serre tree and fixed points of finitely generated
 groups of elliptic elements); Mathlib `Monoid.CoprodI`.
 
@@ -345,7 +345,7 @@ seven closed Euclidean cone orbifolds; the bad `S²(p)` and `S²(p, q)`.
 ### Dependencies
 
 GeometricTopology §1.7 (surfaces); FuchsianOrbifolds §§2.1, 2.3, 2.6, 4.5 (Fuchsian groups);
-ResidualFinitenessAndSubgroupSeparability (Selberg's lemma); Orbifolds §§1.1–1.2; Tau Ceti's branched
+ResidualFinitenessAndSubgroupSeparability §3.3 (Selberg's lemma); Orbifolds §§1.1–1.2; Tau Ceti's branched
 covers, Euler characteristics and orbifold deficits.
 
 ## Layer 2: the base orbifold and the fibre subgroup
@@ -1106,32 +1106,29 @@ Seifert case of Agol's Theorem 9.1 that VirtualPropertiesOfThreeManifoldGroups a
 Prove Scott's theorem [Sco78]: the fundamental group of every compact Seifert fibred space is LERF,
 and in particular residually finite. If `π₁(M)` is finite there is nothing to prove. If the base is
 Euclidean or spherical and `π₁(M)` is infinite, `π₁(M)` is virtually polycyclic and so LERF
-(ResidualFinitenessAndSubgroupSeparability, LERF of virtually polycyclic groups). Otherwise pass, by §7.1, to a finite-index
-subgroup `G`, a central extension `1 → K → G → π₁(F) → 1` with `K = ⟨t⟩ ≅ ℤ` and `F` a compact
-orientable surface with `χ(F) < 0`; LERF passes back to `π₁(M)` by
-ResidualFinitenessAndSubgroupSeparability (LERF passes to finite-index overgroups).
+(ResidualFinitenessAndSubgroupSeparability §4.5). Otherwise the base orbifold group has a torsion-free subgroup of finite index, the
+fundamental group of a compact orientable surface `F` with `χ(F) < 0` (§1.7), and §7.1 passes to the
+corresponding finite-index subgroup `G` of `π₁(M)`, a central extension `1 → K → G → π₁(F) → 1` with
+`K = ⟨t⟩ ≅ ℤ`. So `π₁(F)` is a closed orientable surface group or, when `∂F ≠ ∅`, a free group, and
+both are LERF and have property (LR), every finitely generated subgroup being a virtual retract
+(ResidualFinitenessAndSubgroupSeparability §12.5 for closed surface groups, §7.2 for free groups); torsion in the base orbifold group
+plays no further role. LERF passes back from `G` to `π₁(M)` by ResidualFinitenessAndSubgroupSeparability §2.2.
 
 - *Finite central quotients.* For `k ≥ 1`, `G/⟨tᵏ⟩` is a central extension of `π₁(F)` by `ℤ/k`. Its
-  class in `H²(π₁(F); ℤ/k)` dies on a finite cover of `F` of degree divisible by `k` (or is zero
+  class in `H²(π₁(F); ℤ/k)` dies on a finite cover `F'` of `F` of degree divisible by `k` (or is zero
   already when `F` has boundary), so `G/⟨tᵏ⟩` has a finite-index subgroup isomorphic to
-  `ℤ/k × π₁(F')`, which is LERF because its finite-index subgroup `π₁(F')` is
-  (ResidualFinitenessAndSubgroupSeparability: surface groups are LERF, and LERF passes to finite-index overgroups); hence `G/⟨tᵏ⟩`
-  is LERF.
+  `ℤ/k × π₁(F')`. That group is LERF because its finite-index subgroup `π₁(F')` is (ResidualFinitenessAndSubgroupSeparability §§12.5, 7.2
+  and 2.2), and hence `G/⟨tᵏ⟩` is LERF (§2.2 there).
 - *Residual finiteness.* An element outside `K` survives in the residually finite `π₁(F)`; `tᵐ` with
   `m ≠ 0` survives in `G/⟨t^{2m}⟩`.
 - *A subgroup meeting the fibre.* If `H ∩ K = ⟨tᵏ⟩` with `k ≥ 1`, then `H` contains the normal
-  subgroup `⟨tᵏ⟩` and `H` is separable in `G` because `H/⟨tᵏ⟩` is separable in the LERF group
-  `G/⟨tᵏ⟩` and the preimage of a separable subgroup under a homomorphism is separable
-  (ResidualFinitenessAndSubgroupSeparability).
+  subgroup `⟨tᵏ⟩`, `H/⟨tᵏ⟩` is separable in the LERF group `G/⟨tᵏ⟩`, and `H`, its preimage, is
+  separable in `G` (ResidualFinitenessAndSubgroupSeparability §1.2).
 - *A subgroup missing the fibre.* If `H ∩ K = 1`, then `H` maps isomorphically onto `H̄ ≤ π₁(F)`.
-  If `H̄` has finite index, `HK ≅ H × ℤ` has finite index in `G` and `H` is the kernel of the
-  projection `HK → ℤ`, so it is separable. If `H̄` has infinite index, finitely generated
-  subgroups of surface groups being virtual retracts (Scott [Sco78], §3;
-  ResidualFinitenessAndSubgroupSeparability, the virtual retract theorem for surface groups) give a finite-index `π₁(F') ≥ H̄` that
-  retracts onto `H̄`. With `G'` the preimage of `π₁(F')`, the composite `G' → π₁(F') → H̄ ≅ H` is a
-  retraction of `G'` onto `H`, so `H` is a retract of the residually finite group `G'`, hence
-  separable in `G'` (ResidualFinitenessAndSubgroupSeparability: retracts of residually finite groups are separable) and in `G`
-  (separability passes to finite-index overgroups).
+  By (LR) for the torsion-free group `π₁(F)` there is a finite-index `Λ ≤ π₁(F)` containing `H̄` and a
+  retraction `Λ → H̄` (Scott [Sco78], §3; ResidualFinitenessAndSubgroupSeparability §12.5, or §7.2 when `∂F ≠ ∅`). With `G'` the preimage of
+  `Λ`, the composite `G' → Λ → H̄ ≅ H` is a retraction of `G'` onto `H`; `G'` is residually finite by
+  the previous bullet, so `H` is separable in `G'` (ResidualFinitenessAndSubgroupSeparability §6.1) and in `G` (§2.2 there).
 
 **Checks.**
 - `π₁(Σ₂ × S¹) = π₁(Σ₂) × ℤ` is LERF, while `F₂ × F₂` is not: the Seifert structure, not the
@@ -1139,13 +1136,13 @@ ResidualFinitenessAndSubgroupSeparability (LERF passes to finite-index overgroup
 - The graph manifold groups of Burns–Karrass–Solitar and Niblo–Wise are not LERF, so the statement
   does not extend from Seifert pieces to graph manifolds.
 
-*Needs:* §7.1; ResidualFinitenessAndSubgroupSeparability (the results listed under Exact supplier
-contracts); Mathlib `Group.ResiduallyFinite`.
+*Needs:* §§1.7, 7.1; ResidualFinitenessAndSubgroupSeparability §§1.2, 2.2, 4.5, 6.1, 7.2, 12.5; Mathlib
+`Group.ResiduallyFinite`.
 
 ### Dependencies
 
 Layers 1–2; GraphManifolds §2.7; GeometricTopology §§1.7, 8.1, 8.3;
-ResidualFinitenessAndSubgroupSeparability.
+ResidualFinitenessAndSubgroupSeparability §§1.2, 2.2, 4.5, 6.1, 7.2, 12.5.
 
 ## Downstream consumers
 
@@ -1197,7 +1194,7 @@ surfaces (TeichmullerGeometry §5.2); de Rham's theorem (DiffeomorphismGroupsOfT
 Waldhausen's isotopy theorem for closed Haken manifolds (GeometricTopologyPartII §8.3); the JSJ
 theorem (GeometricTopology §8.5) and the relative JSJ theorems (GeometricTopologyPartII §§8.1–8.2); the convergence group theorem
 (CoarseGeometryOfGroupsDictionary and GromovHyperbolicGroups own convergence actions; Layer 6 does
-not use them); LERF and virtual retractions of surface groups and Fuchsian groups, Malcev and
+not use them); LERF of surface and Fuchsian groups, property (LR) of surface and free groups, Malcev and
 Selberg (ResidualFinitenessAndSubgroupSeparability); geometrization (GeometrizationViaRicciFlow);
 the markings of a JSJ decomposition and their use (PositivityOfUniversalPairings);
 the homotopy type of the fibre-preserving diffeomorphism group of a Haken Seifert fibred manifold
@@ -1208,8 +1205,9 @@ monodromy (SurfaceBundlesAndMappingClassGroupsOfSpheres Layer 4);
 Seifert 3-orbifolds and fibred solid Klein bottles; the identification of Brieskorn spheres with
 links of singularities.
 
-GeometricTopologyPartII is an open pull request (#3784) and DiffeomorphismGroupsOfThreeManifolds an
-open pull request (#4019); this roadmap cites their sections as they stand there. No dictionary roadmap (CoarseGeometryOfGroupsDictionary and the open dictionary pull
+GeometricTopologyPartII (#3784), DiffeomorphismGroupsOfThreeManifolds (#4019) and
+ResidualFinitenessAndSubgroupSeparability (#7164) are open pull requests; this roadmap cites their
+sections as they stand there. No dictionary roadmap (CoarseGeometryOfGroupsDictionary and the open dictionary pull
 requests) defines cone orbifolds, Seifert fibrations or `I`-bundles.
 
 ## Exact supplier contracts
@@ -1296,14 +1294,13 @@ orbifold area formula), §5.6 (multiplicativity of `χ_orb` for cofinite Fuchsia
 §8.3 (Waldhausen's isotopy theorem in the closed case: homotopic homeomorphisms of closed Haken
 manifolds are isotopic; `π₀ Diff(T³) ≅ GL₃(ℤ)`).
 
-### From ResidualFinitenessAndSubgroupSeparability
+### From ResidualFinitenessAndSubgroupSeparability (open pull request #7164)
 
-Cited by statement: separability and LERF
-across finite index (finite-index subgroups and overgroups); the preimage of a separable subgroup
-under a homomorphism is separable; Selberg's lemma; virtually polycyclic groups are LERF; retracts
-of residually finite groups are separable; finitely generated subgroups of surface groups and of
-cocompact Fuchsian groups are virtual retracts (Scott; Haglund's retraction from the right-angled
-Coxeter group folding action); surface groups and cocompact Fuchsian groups are LERF.
+§1.2 (the preimage of a separable subgroup is separable), §2.2 (separability across finite index;
+RF and LERF of finite-index overgroups), §3.3 (Selberg's lemma), §4.5 (virtually polycyclic groups
+are LERF), §6.1 (retracts of residually finite groups are separable), §7.2 (free groups are LERF
+and have (LR)), §12.5 (closed surface groups are LERF and have (LR)). Property (LR) is used only for
+torsion-free surface and free groups, never for Fuchsian groups with torsion.
 
 ### From GeometrizationViaRicciFlow
 
