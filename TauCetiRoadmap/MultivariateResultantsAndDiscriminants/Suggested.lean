@@ -2,6 +2,7 @@ import Mathlib
 import TauCeti.Data.Finsupp.Weight
 import TauCeti.RingTheory.MvPolynomial.LinearSubst
 import TauCeti.RingTheory.MvPolynomial.Dehomogenization
+import TauCeti.RingTheory.MvPolynomial.ZeroDimensional.Multiplicity
 import TauCeti.RingTheory.Polynomial.Resultant.BinaryForm
 import TauCeti.RingTheory.Polynomial.Resultant.FormDiscriminant
 
@@ -21,11 +22,13 @@ solution, so that `universalResultant_spec` and `universalDiscriminant_spec` hol
 
 The README's other targets are stated there in prose: the Kronecker-substitution description of
 the inertia forms (§1.2), Koszul syzygies of regular sequences, regularity of the generic forms,
-Hurwitz's theorem and inertia forms free of one coefficient (§1.3), the decomposition of a
-finite-dimensional quotient by local multiplicities (§4.1), the resultant as a generator of the degree-zero inertia ideal over every
-coefficient ring (§2.1), the corollary of §5.2 for Mathlib's resultant of polynomials, the
-derivative form of the binary discriminant (§6.5), and the description of the inertia forms of
-`f, ∂₁f, …, ∂ₙf` (§6.3).
+Hurwitz's theorem and inertia forms free of one coefficient (§1.3), the resultant of linear forms
+(§3.1), the corollary of §5.2 for Mathlib's resultant of polynomials, the primitivity of
+`Res(∂₁f, …, ∂_{n−1}f, f)` (§6.1), the inertia forms of `f, ∂₁f, …, ∂ₙf` and the inclusions between
+their degree-zero part and the discriminant (§6.3), the inputs of the irreducibility theorem
+(§6.4: Zariski's reduced resultant and Zariski's formula, the Zariski weight of the
+discriminant, the Hessian), and the derivative form of the binary discriminant (§6.5). The
+multiplicities in the Poisson formula are Tau Ceti's `MvPolynomial.pointMultiplicity`.
 -/
 
 namespace TauCetiRoadmap.MultivariateResultantsAndDiscriminants
@@ -57,10 +60,6 @@ def genericForm (k : Type*) [CommRing k] (d : σ → ℕ) (i : σ) :
 def coeffEval (d : σ → ℕ) (F : σ → MvPolynomial σ R) : CoeffRing ℤ σ d →+* R :=
   (aeval fun c : CoeffIndex σ d ↦ (F c.1).coeff c.2.1).toRingHom
 
-theorem genericForm_isHomogeneous (k : Type*) [CommRing k] (d : σ → ℕ) (i : σ) :
-    (genericForm k d i).IsHomogeneous (d i) := by
-  sorry
-
 /-- The generic forms specialize to every family of forms of the given degrees. -/
 theorem map_coeffEval_genericForm (d : σ → ℕ) (F : σ → MvPolynomial σ R)
     (hF : ∀ i, (F i).IsHomogeneous (d i)) (i : σ) :
@@ -78,12 +77,15 @@ def inertiaIdeal {A ι : Type*} [CommRing A] (f : ι → MvPolynomial σ A) :
 def resultantIdeal {A ι : Type*} [CommRing A] (f : ι → MvPolynomial σ A) : Ideal A :=
   (inertiaIdeal f).comap (C : A →+* MvPolynomial σ A)
 
+/-- A polynomial is an inertia form when a power of every variable multiplies it into the ideal of
+the family. -/
 theorem mem_inertiaIdeal_iff {A ι : Type*} [CommRing A] (f : ι → MvPolynomial σ A)
     (p : MvPolynomial σ A) :
     p ∈ inertiaIdeal f ↔ ∃ N : ℕ, ∀ i : σ, X i ^ N * p ∈ Ideal.span (Set.range f) := by
   sorry
 
 attribute [local instance] MvPolynomial.gradedAlgebra in
+/-- The inertia forms of a family of homogeneous polynomials form a homogeneous ideal. -/
 theorem inertiaIdeal_isHomogeneous {A ι : Type*} [CommRing A] (f : ι → MvPolynomial σ A)
     (hf : ∀ j, ∃ e, (f j).IsHomogeneous e) :
     (inertiaIdeal f).IsHomogeneous (homogeneousSubmodule σ A) := by
@@ -96,8 +98,10 @@ theorem mem_inertiaIdeal_genericForm_iff (k : Type*) [CommRing k] {d : σ → �
       ∃ N : ℕ, X j ^ N * p ∈ Ideal.span (Set.range (genericForm k d)) := by
   sorry
 
-theorem isPrime_inertiaIdeal_genericForm (k : Type*) [CommRing k] [IsDomain k] {d : σ → ℕ}
-    (hd : ∀ i, 0 < d i) : (inertiaIdeal (genericForm k d)).IsPrime := by
+/-- For at least one variable and over a domain, the inertia forms of the generic forms of positive
+degrees form a prime ideal. -/
+theorem isPrime_inertiaIdeal_genericForm (k : Type*) [CommRing k] [IsDomain k] [Nonempty σ]
+    {d : σ → ℕ} (hd : ∀ i, 0 < d i) : (inertiaIdeal (genericForm k d)).IsPrime := by
   sorry
 
 /-! ## Layer 2: the universal resultant -/
@@ -114,6 +118,8 @@ def universalResultant (d : σ → ℕ) : CoeffRing ℤ σ d :=
   Classical.epsilon fun r : CoeffRing ℤ σ d ↦ resultantIdeal (genericForm ℤ d) = Ideal.span {r} ∧
     coeffEval d (fun i ↦ (X i ^ d i : MvPolynomial σ ℤ)) r = 1
 
+/-- The universal resultant generates the degree-zero inertia forms of the generic forms over `ℤ`
+and takes the value `1` at the forms `X_i ^ d_i`. -/
 theorem universalResultant_spec {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
     resultantIdeal (genericForm ℤ d) = Ideal.span {universalResultant d} ∧
       coeffEval d (fun i ↦ (X i ^ d i : MvPolynomial σ ℤ)) (universalResultant d) = 1 :=
@@ -123,6 +129,27 @@ theorem universalResultant_spec {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
 def resultant (d : σ → ℕ) (F : σ → MvPolynomial σ R) : R :=
   coeffEval d F (universalResultant d)
 
+section MacaulayMatrix
+
+variable [LinearOrder σ]
+
+/-- The polynomial of the Macaulay matrix in the row of the monomial `s`: with `i` the least
+index such that `X_i ^ d_i` divides `X ^ s`, it is `(X ^ s / X_i ^ d_i) F_i`, and `X ^ s` when
+there is no such index. -/
+def macaulayRow (d : σ → ℕ) (F : σ → MvPolynomial σ R) (s : σ →₀ ℕ) : MvPolynomial σ R :=
+  if h : (Finset.univ.filter fun i ↦ d i ≤ s i).Nonempty then
+    monomial (s - Finsupp.single ((Finset.univ.filter fun i ↦ d i ≤ s i).min' h)
+        (d ((Finset.univ.filter fun i ↦ d i ≤ s i).min' h))) 1 *
+      F ((Finset.univ.filter fun i ↦ d i ≤ s i).min' h)
+  else monomial s 1
+
+/-- The Macaulay matrix in degree `t`, rows and columns indexed by the monomials of degree `t`. -/
+def macaulayMatrix (d : σ → ℕ) (F : σ → MvPolynomial σ R) (t : ℕ) :
+    Matrix {s : σ →₀ ℕ // s.degree = t} {s : σ →₀ ℕ // s.degree = t} R :=
+  Matrix.of fun a b ↦ (macaulayRow d F a.1).coeff b.1
+
+end MacaulayMatrix
+
 /-- Over every coefficient ring the image of the universal resultant generates the degree-zero
 inertia ideal of the generic forms. -/
 theorem resultantIdeal_genericForm (k : Type*) [CommRing k] {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
@@ -130,16 +157,21 @@ theorem resultantIdeal_genericForm (k : Type*) [CommRing k] {d : σ → ℕ} (hd
       Ideal.span {(universalResultant d).map (Int.castRingHom k)} := by
   sorry
 
+/-- The image of the universal resultant in the coefficient ring over any nontrivial `k` is a
+nonzerodivisor. -/
 theorem map_universalResultant_mem_nonZeroDivisors (k : Type*) [CommRing k] [Nontrivial k]
     {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
     (universalResultant d).map (Int.castRingHom k) ∈ nonZeroDivisors (CoeffRing k σ d) := by
   sorry
 
-theorem prime_map_universalResultant (k : Type*) [CommRing k] [IsDomain k] {d : σ → ℕ}
-    (hd : ∀ i, 0 < d i) : Prime ((universalResultant d).map (Int.castRingHom k)) := by
+/-- For at least one variable, the universal resultant stays prime over every domain. -/
+theorem prime_map_universalResultant (k : Type*) [CommRing k] [IsDomain k] [Nonempty σ]
+    {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
+    Prime ((universalResultant d).map (Int.castRingHom k)) := by
   sorry
 
-theorem prime_universalResultant {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
+/-- For at least one variable, the universal resultant is a prime element of `ℤ[U]`. -/
+theorem prime_universalResultant [Nonempty σ] {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
     Prime (universalResultant d) := by
   sorry
 
@@ -157,15 +189,12 @@ theorem isWeightedHomogeneous_universalResultant_exponent {d : σ → ℕ} (hd :
       (fun c : CoeffIndex σ d ↦ (c.2.1 : σ →₀ ℕ) k) (∏ j, d j) := by
   sorry
 
+/-- The normalization `Res(X_i ^ d_i) = 1`. -/
 theorem resultant_X_pow {d : σ → ℕ} (hd : ∀ i, 0 < d i) :
     resultant d (fun i ↦ (X i ^ d i : MvPolynomial σ R)) = 1 := by
   sorry
 
-theorem resultant_map {S : Type*} [CommRing S] (φ : R →+* S) (d : σ → ℕ)
-    (F : σ → MvPolynomial σ R) :
-    resultant d (fun i ↦ (F i).map φ) = φ (resultant d F) := by
-  sorry
-
+/-- The resultant of forms of degrees `d` is an inertia form of these forms. -/
 theorem C_resultant_mem_inertiaIdeal {d : σ → ℕ} (hd : ∀ i, 0 < d i)
     (F : σ → MvPolynomial σ R) (hF : ∀ i, (F i).IsHomogeneous (d i)) :
     C (resultant d F) ∈ inertiaIdeal F := by
@@ -187,12 +216,15 @@ theorem resultant_eq_zero_iff {K : Type*} [Field K] {d : σ → ℕ} (hd : ∀ i
 
 /-! ## Layer 3: formal properties -/
 
+/-- Multiplying the form of index `i` by `t` multiplies the resultant by `t ^ ∏_{j ≠ i} d j`. -/
 theorem resultant_update_smul {d : σ → ℕ} (hd : ∀ i, 0 < d i) (F : σ → MvPolynomial σ R)
     (i : σ) (t : R) :
     resultant d (Function.update F i (t • F i)) =
       t ^ (∏ j ∈ Finset.univ.erase i, d j) * resultant d F := by
   sorry
 
+/-- Permuting the forms and the variables together multiplies the resultant by the sign of the
+permutation to the power `∏ d i`. -/
 theorem resultant_perm {d : σ → ℕ} (hd : ∀ i, 0 < d i) (F : σ → MvPolynomial σ R)
     (e : Equiv.Perm σ) :
     resultant (d ∘ e) (F ∘ e) = ((Equiv.Perm.sign e : ℤ) : R) ^ (∏ i, d i) * resultant d F := by
@@ -212,6 +244,8 @@ theorem resultant_update_add_sum_mul {d : σ → ℕ} (hd : ∀ i, 0 < d i)
       resultant d F := by
   sorry
 
+/-- Multiplicativity: a form of index `i` that is a product `G H` of forms of positive degrees
+gives the product of the two resultants. -/
 theorem resultant_update_mul {d : σ → ℕ} (hd : ∀ i, 0 < d i) (F : σ → MvPolynomial σ R)
     (i : σ) {a b : ℕ} (ha : 0 < a) (hb : 0 < b) (hab : d i = a + b)
     (G H : MvPolynomial σ R) (hG : G.IsHomogeneous a) (hH : H.IsHomogeneous b) :
@@ -268,14 +302,6 @@ theorem resultant_update_last_X {n : ℕ} {d : Fin (n + 1) → ℕ} (hd : ∀ i,
 
 /-! ## Layer 4: the Poisson formula and the Macaulay formula -/
 
-/-- The multiplicity of a point `ξ` in the zero set of a family of polynomials over a field: the
-length of the local ring of the quotient at the maximal ideal of `ξ`. -/
-def localMultiplicity {K τ ι : Type*} [Field K] (f : ι → MvPolynomial τ K) (ξ : τ → K) : ℕ :=
-  haveI := RingHom.ker_isPrime (MvPolynomial.eval ξ)
-  (Module.length (MvPolynomial τ K)
-    (LocalizedModule (RingHom.ker (MvPolynomial.eval ξ)).primeCompl
-      (MvPolynomial τ K ⧸ Ideal.span (Set.range f)))).toNat
-
 /-- The ideal of the dehomogenizations at `X_last = 1` of the forms of index `< last`. -/
 def chartIdeal {K : Type*} [Field K] {n : ℕ} (F : Fin (n + 1) → MvPolynomial (Fin (n + 1)) K) :
     Ideal (MvPolynomial (Fin n) K) :=
@@ -314,7 +340,8 @@ theorem resultant_eq_mul_norm {K : Type*} [Field K] {n : ℕ} {d : Fin (n + 1) �
           (TauCeti.dehomogenize (Fin.last n) (F (Fin.last n)))) := by
   sorry
 
-/-- The Poisson formula, with the last variable as the variable at infinity. -/
+/-- The Poisson formula, with the last variable as the variable at infinity: the product runs over
+the common zeros of the dehomogenized first forms, with Tau Ceti's multiplicities of points. -/
 theorem resultant_eq_mul_prod {K : Type*} [Field K] [IsAlgClosed K] {n : ℕ}
     {d : Fin (n + 1) → ℕ} (hd : ∀ i, 0 < d i) (F : Fin (n + 1) → MvPolynomial (Fin (n + 1)) K)
     (hF : ∀ i, (F i).IsHomogeneous (d i))
@@ -326,31 +353,18 @@ theorem resultant_eq_mul_prod {K : Type*} [Field K] [IsAlgClosed K] {n : ℕ}
         resultant (Function.update d (Fin.last n) 1)
             (Function.update F (Fin.last n) (X (Fin.last n))) ^ d (Fin.last n) *
           ∏ ξ ∈ Z, eval ξ (TauCeti.dehomogenize (Fin.last n) (F (Fin.last n))) ^
-            localMultiplicity (fun i : Fin n ↦ TauCeti.dehomogenize (Fin.last n) (F i.castSucc)) ξ := by
+            MvPolynomial.pointMultiplicity (chartIdeal F) ξ := by
   sorry
 
 section Macaulay
 
 variable [LinearOrder σ]
 
-/-- The polynomial of the Macaulay matrix in the row of the monomial `s`: with `i` the least
-index such that `X_i ^ d_i` divides `X ^ s`, it is `(X ^ s / X_i ^ d_i) F_i`. -/
-def macaulayRow (d : σ → ℕ) (F : σ → MvPolynomial σ R) (s : σ →₀ ℕ) : MvPolynomial σ R :=
-  if h : (Finset.univ.filter fun i ↦ d i ≤ s i).Nonempty then
-    monomial (s - Finsupp.single ((Finset.univ.filter fun i ↦ d i ≤ s i).min' h)
-        (d ((Finset.univ.filter fun i ↦ d i ≤ s i).min' h))) 1 *
-      F ((Finset.univ.filter fun i ↦ d i ≤ s i).min' h)
-  else monomial s 1
-
-/-- The Macaulay matrix in degree `t`, rows and columns indexed by the monomials of degree `t`. -/
-def macaulayMatrix (d : σ → ℕ) (F : σ → MvPolynomial σ R) (t : ℕ) :
-    Matrix {s : σ →₀ ℕ // s.degree = t} {s : σ →₀ ℕ // s.degree = t} R :=
-  Matrix.of fun a b ↦ (macaulayRow d F a.1).coeff b.1
-
 /-- A monomial is reduced when exactly one `X_i ^ d_i` divides it. -/
 def IsMacaulayReduced (d : σ → ℕ) (s : σ →₀ ℕ) : Prop :=
   (Finset.univ.filter fun i ↦ d i ≤ s i).card = 1
 
+/-- Being reduced is decidable. -/
 instance (d : σ → ℕ) : DecidablePred (IsMacaulayReduced d) :=
   fun s ↦ inferInstanceAs (Decidable ((Finset.univ.filter fun i ↦ d i ≤ s i).card = 1))
 
@@ -360,12 +374,14 @@ def macaulayMinor (d : σ → ℕ) (F : σ → MvPolynomial σ R) (t : ℕ) :
       {a : {s : σ →₀ ℕ // s.degree = t} // ¬ IsMacaulayReduced d a.1} R :=
   (macaulayMatrix d F t).submatrix Subtype.val Subtype.val
 
-/-- Macaulay's formula. -/
+/-- Macaulay's formula: in a degree `t > ∑ (d i - 1)` the determinant of the Macaulay matrix is the
+resultant times the extraneous minor. -/
 theorem det_macaulayMatrix {d : σ → ℕ} (hd : ∀ i, 0 < d i) (F : σ → MvPolynomial σ R)
     (hF : ∀ i, (F i).IsHomogeneous (d i)) {t : ℕ} (ht : ∑ i, (d i - 1) < t) :
     (macaulayMatrix d F t).det = resultant d F * (macaulayMinor d F t).det := by
   sorry
 
+/-- For the generic forms over `ℤ` the extraneous minor of the Macaulay matrix is nonzero. -/
 theorem det_macaulayMinor_genericForm_ne_zero {d : σ → ℕ} (hd : ∀ i, 0 < d i) {t : ℕ}
     (ht : ∑ i, (d i - 1) < t) : (macaulayMinor d (genericForm ℤ d) t).det ≠ 0 := by
   sorry
@@ -374,6 +390,7 @@ end Macaulay
 
 /-! ## Layer 5: one and two variables -/
 
+/-- In one variable the resultant of a form of degree `d` is its coefficient of `X ^ d`. -/
 theorem resultant_unique (d : Unit → ℕ) (F : Unit → MvPolynomial Unit R) :
     resultant d F = (F ()).coeff (Finsupp.single () (d ())) := by
   sorry
@@ -403,6 +420,8 @@ def formCoeffEval (d : ℕ) (f : MvPolynomial σ R) : FormCoeffRing σ d →+* R
 def discrExponent (n d : ℕ) : ℕ :=
   ((((d : ℤ) - 1) ^ n - (-1) ^ n) / d).toNat
 
+/-- For `d ≥ 2`, `Res(∂₁f, …, ∂ₙf)` of the generic form `f` of degree `d` over `ℤ` is `d ^ a(n, d)`
+times a unique element of the coefficient ring. -/
 theorem exists_universalDiscriminant (σ : Type*) [Fintype σ] [DecidableEq σ] {d : ℕ}
     (hd : 2 ≤ d) :
     ∃! D : FormCoeffRing σ d, (d : FormCoeffRing σ d) ^ discrExponent (Fintype.card σ) d * D =
@@ -415,6 +434,7 @@ def universalDiscriminant (σ : Type*) [Fintype σ] [DecidableEq σ] (d : ℕ) :
     (d : FormCoeffRing σ d) ^ discrExponent (Fintype.card σ) d * D =
       resultant (fun _ ↦ d - 1) (fun i ↦ pderiv i (universalForm σ d))
 
+/-- The defining identity `d ^ a(n, d) D = Res(∂₁f, …, ∂ₙf)` of the universal discriminant. -/
 theorem universalDiscriminant_spec (σ : Type*) [Fintype σ] [DecidableEq σ] {d : ℕ}
     (hd : 2 ≤ d) :
     (d : FormCoeffRing σ d) ^ discrExponent (Fintype.card σ) d * universalDiscriminant σ d =
@@ -425,20 +445,21 @@ theorem universalDiscriminant_spec (σ : Type*) [Fintype σ] [DecidableEq σ] {d
 def discriminant (d : ℕ) (f : MvPolynomial σ R) : R :=
   formCoeffEval d f (universalDiscriminant σ d)
 
-theorem discriminant_map {S : Type*} [CommRing S] (φ : R →+* S) (d : ℕ) (f : MvPolynomial σ R) :
-    discriminant d (f.map φ) = φ (discriminant d f) := by
-  sorry
-
+/-- Multiplying a form by `t` multiplies its discriminant by `t ^ (n (d - 1) ^ (n - 1))`. -/
 theorem discriminant_smul {d : ℕ} (hd : 2 ≤ d) (f : MvPolynomial σ R) (t : R) :
     discriminant d (t • f) = t ^ (Fintype.card σ * (d - 1) ^ (Fintype.card σ - 1)) *
       discriminant d f := by
   sorry
 
+/-- The universal discriminant is homogeneous of degree `n (d - 1) ^ (n - 1)` in the
+coefficients. -/
 theorem isHomogeneous_universalDiscriminant {d : ℕ} (hd : 2 ≤ d) :
     (universalDiscriminant σ d).IsHomogeneous
       (Fintype.card σ * (d - 1) ^ (Fintype.card σ - 1)) := by
   sorry
 
+/-- The image of the universal discriminant in the coefficient ring over any nontrivial `k` is a
+nonzerodivisor. -/
 theorem map_universalDiscriminant_mem_nonZeroDivisors (k : Type*) [CommRing k] [Nontrivial k]
     {d : ℕ} (hd : 2 ≤ d) :
     (universalDiscriminant σ d).map (Int.castRingHom k) ∈
@@ -453,6 +474,8 @@ theorem discriminant_mul_discriminant_restrict {n : ℕ} (hn : 1 ≤ n) {d : ℕ
       resultant (Fin.lastCases d fun _ ↦ d - 1) (Fin.lastCases f fun i ↦ pderiv i.castSucc f) := by
   sorry
 
+/-- Invariance: a linear change of coordinates by `M` multiplies the discriminant by
+`det M ^ (d (d - 1) ^ (n - 1))`. -/
 theorem discriminant_linearSubst {d : ℕ} (hd : 2 ≤ d) (f : MvPolynomial σ R)
     (hf : f.IsHomogeneous d) (M : Matrix σ σ R) :
     discriminant d (linearSubst M f) =
@@ -476,17 +499,22 @@ theorem discriminant_eq_zero_iff {K : Type*} [Field K] {d : ℕ} (hd : 2 ≤ d)
       ∀ i, aeval x (pderiv i f) = 0 := by
   sorry
 
-theorem prime_universalDiscriminant {d : ℕ} (hd : 2 ≤ d) :
+/-- For at least one variable, the universal discriminant is a prime element of `ℤ[U]`. -/
+theorem prime_universalDiscriminant [Nonempty σ] {d : ℕ} (hd : 2 ≤ d) :
     Prime (universalDiscriminant σ d) := by
   sorry
 
-theorem prime_map_universalDiscriminant (k : Type*) [CommRing k] [IsDomain k] {d : ℕ}
-    (hd : 2 ≤ d) (h : ringChar k ≠ 2 ∨ Odd (Fintype.card σ)) :
+/-- For at least one variable, over a domain of characteristic other than `2`, or with an odd
+number of variables, the universal discriminant stays prime. -/
+theorem prime_map_universalDiscriminant (k : Type*) [CommRing k] [IsDomain k] [Nonempty σ]
+    {d : ℕ} (hd : 2 ≤ d) (h : ringChar k ≠ 2 ∨ Odd (Fintype.card σ)) :
     Prime ((universalDiscriminant σ d).map (Int.castRingHom k)) := by
   sorry
 
+/-- For a nonzero even number of variables over a domain of characteristic `2`, the universal
+discriminant becomes the square of a prime. -/
 theorem exists_prime_sq_eq_map_universalDiscriminant (k : Type*) [CommRing k] [IsDomain k]
-    {d : ℕ} (hd : 2 ≤ d) (h2 : ringChar k = 2) (hσ : Even (Fintype.card σ)) :
+    [Nonempty σ] {d : ℕ} (hd : 2 ≤ d) (h2 : ringChar k = 2) (hσ : Even (Fintype.card σ)) :
     ∃ P : MvPolynomial {s : σ →₀ ℕ // s.degree = d} k, Prime P ∧
       P ^ 2 = (universalDiscriminant σ d).map (Int.castRingHom k) := by
   sorry
