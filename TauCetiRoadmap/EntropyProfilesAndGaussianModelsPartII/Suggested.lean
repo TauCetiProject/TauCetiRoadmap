@@ -35,10 +35,18 @@ Conventions of the formal statements:
   of ContinuousRankLatticesAndFiltrations, ContinuousRankLatticesAndFiltrationsPartII and
   RealisationOfMatrixRankFunctionals that the statements use, since this file cannot import
   another roadmap. `IsSystemHom` is restated from the companion file of
-  ContinuousRankLatticesAndFiltrations. Five notions that the suppliers state in prose only have
-  no companion definition and are formalised here from that prose: `generatedFamily`,
-  `IsRankDense` and `IsRankPreservingAction` (ContinuousRankLatticesAndFiltrations 9.4, 12.5,
-  12.1), and `SubspaceWord` with `SubspaceWord.wordValue` (RealisationOfMatrixRankFunctionals 2.1).
+  ContinuousRankLatticesAndFiltrations. The notions that EntropyProfilesAndGaussianModels states
+  in prose only have no companion definition and are formalised here from that prose: the binary
+  and mixed alphabets (1.1), the renaming group 𝒢 (2.1), finitely supported and nonnegative
+  filtrations (4.1), one-step paths, transport of paths, lifts and finite sums of paths (4.2),
+  block-copy data and block powers (4.6), column functionals, Q-admissibility, block
+  matrices and column scalings (8.1), row allocations and their entropy E(v, w) (8.2), the axiom
+  packages CA, pair, scale, unit, PD and GF (8.3, 8.4), the integrated column rank of a map from
+  paths to filtrations (9.1) and Gaussian quadrant ranks (10.2). Five notions that the other
+  suppliers state in prose only have no companion definition either and are formalised here from
+  that prose: `generatedFamily`, `IsRankDense` and `IsRankPreservingAction`
+  (ContinuousRankLatticesAndFiltrations 9.4, 12.5, 12.1), and `SubspaceWord` with
+  `SubspaceWord.wordValue` (RealisationOfMatrixRankFunctionals 2.1).
 * The lattice Sub(1) of a finite-mass system is stated, as in that companion file, through a
   complete lattice `L` with an order isomorphism `e : L ≃o DistOneCoord D`; the rank on `L` is
   `S ↦ oneCoordRank rel (e S)`.
