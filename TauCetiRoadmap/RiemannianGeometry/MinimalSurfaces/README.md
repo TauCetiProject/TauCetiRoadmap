@@ -118,6 +118,11 @@ Boundaries with the parent and with other roadmaps:
   (the version for two disjoint surfaces), existence theory (the Plateau problem) and
   singular hypersurfaces. Item 7.8 concerns smooth hypersurfaces, tested by ambient functions
   that cross the singular set of their closure; it asserts nothing about that singular set.
+- Item 7.6 is Bernstein's theorem for entire graphs over `ℝ²`. Entire solutions of the
+  minimal-surface equation over `ℝⁿ` for `n ≥ 3` are owned by MinimalConesAndBernsteinProblem:
+  the interior gradient estimate without an assumed gradient bound, Bernstein's theorem for
+  `n ≤ 7` through minimizing cones, and the Bombieri–De Giorgi–Giusti entire graph over `ℝ⁸`.
+  That roadmap cites 2.1, 2.2, 3.5 and 7.3.
 
 ## Conventions
 
