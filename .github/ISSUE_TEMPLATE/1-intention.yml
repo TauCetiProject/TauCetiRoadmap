@@ -453,6 +453,7 @@ body:
         - GeneralAlgebraicKTheory
         - GeneralAlgebraicKTheoryPartII
         - GeneralEllipticBoundaryProblems
+        - GeneralTheoryOfProcesses
         - GeneralizedCohomology
         - GenericDoublePointInterpolation
         - GenericQuantumGroupTensorCategories
@@ -1033,6 +1034,7 @@ body:
         - SelmerIwasawaCohomologyPartII
         - SemiRiemannianFoundations
         - SemilinearWaveEquations
+        - SemimartingaleIntegration
         - SemiringSchemes
         - SequentCalculusAndCutElimination
         - SeriesOfIndependentRandomVariables
