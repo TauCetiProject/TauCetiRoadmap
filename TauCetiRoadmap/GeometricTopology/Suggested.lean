@@ -45,7 +45,10 @@ roadmap's layers make statable. Every carrier used here exists at the pins; no d
 and nothing here is an API catalogue or a Check.
 
 Of these, the proofs of Markov's theorem in its combinatorial form (Layer 4.2), Mathieu's
-chirally cosmetic surgeries (Layer 5.3), Mostow rigidity (Layer 7.2), Alexander's theorem, the
+chirally cosmetic surgeries (Layer 5.3), the identification of the slice genus with the cobordism
+distance to the unknot (`cobordismDistance_unknot_eq_sliceGenus`) and the Milnor conjecture from a
+sharp slice bound (`sliceGenus_torusKnot_of_le_two_mul_sliceGenus`, Layer 6.6), Mostow rigidity
+(Layer 7.2), Alexander's theorem, the
 sphere theorem and the knot-group theorem (Layer 8.1), the Kneser–Milnor theorem (Layer 8.2),
 Waldhausen's theorem (Layer 8.3), Radó's triangulation theorem (Layer 11.2.1) and Moise's
 triangulation theorem (Layer 11.2) are targets of this roadmap. Levine's homology-concordance
@@ -98,6 +101,8 @@ Not statable at the pins:
 * Kondo's theorem (Layer 4.13): the pinned unknotting number is that of grid links
   (`TauCeti.GridLink.unknottingNumber`), and there is no Alexander polynomial of a grid link or
   of a geometric knot to compare it with;
+* the unknotting half of Layer 6.6, `g_s(K) ≤ u(K)` and `u(T(p, q)) = (p − 1)(q − 1)/2` for knots
+  in `S³`: as for Kondo's theorem, the pinned unknotting number is that of grid links only;
 * the Novikov–Rosenberg theorem (Layer 10.2): the pinned foliations are smooth of a fixed
   leaf dimension but carry no transverse orientation, and incompressibility of a leaf is not
   expressed;

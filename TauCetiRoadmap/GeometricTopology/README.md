@@ -7664,8 +7664,10 @@ invariants*, the Definition in §1); Livingston's axioms for the Ozsváth–Szab
 those of `ν/2` (Livingston, *Computations of the Ozsváth–Szabó knot concordance invariant*,
 Theorem 1). The slice-torus invariants form a convex subset of the real vector space of
 homomorphisms `C → ℝ`, closed under pointwise limits. Twice the Ozsváth–Szabó invariant,
-Rasmussen's `s` and Lobb's `s_N` are slice-torus invariants; constructing them and verifying the
-two conditions belongs to the roadmaps that define them, and this section proves what follows
+Rasmussen's `s` and Lobb's `s_N` for `N ≥ 2` in Lewark's normalization (the `q`-shift `s′_N` of
+filtered `sl_N`-homology divided by `1 − N`; Lewark, Proposition 2.6) are slice-torus invariants;
+constructing them and verifying the two conditions belongs to the roadmaps that define them, and
+this section proves what follows
 from the conditions alone. Two hypotheses on a function `ν` from knots in `S³` (Tau Ceti's
 `SmoothCircleEmbedding (𝓡 3) S³`) to `ℝ` recur below: the *cobordism bound*
 `|ν(K₀) − ν(K₁)| ≤ 2g` for knots `K₀`, `K₁` joined by a connected link cobordism of genus `g`
@@ -7696,15 +7698,18 @@ the upper bound by explicit crossing changes that 4.8.3 uses is Milnor's conject
 hypotheses, and so does every function with the cobordism bound and the torus values: the torus
 values give `ν(unknot) = 0` (`T(1, q)` is the unknot), and a slice surface of genus `g` with a
 small disc removed is a connected link cobordism of genus `g` from the unknot to `K`. This is the
-one proof of the Milnor conjecture in the library: a roadmap that constructs an invariant with
-these properties obtains the conjecture by applying this theorem.
+library's derivation of the Milnor conjecture for knots in `S³` from such an invariant: a roadmap
+that constructs an invariant with these properties obtains the conjecture by applying this
+theorem. The grid-link form of CombinatorialHeegaardFloer §3.7, about the crossing-change graph of
+grid links, is a separate statement.
 
 **Consequences of the cobordism bound.** For a function `ν` with the cobordism bound and the
 torus values prove the following (Livingston, Theorem 4 and Corollary 7; Lewark, Lemma 5.4).
 
 - *Subsurfaces of torus knot surfaces.* Let `F` be the canonical Seifert surface (4.3.5) of the
   closure of the positive braid `(σ₁ ⋯ σ_{n−1})^q`, which is `T(n, q)` for `q` coprime to `n`
-  (4.11), and let a knot `K` in the interior of `F` bound a subsurface `G ⊂ F`. Then
+  (4.11), and let a knot `K` in the interior of `F` be the oriented boundary of a subsurface
+  `G ⊂ F`. Then
   `ν(K) = 2g_s(K) = 2g(K) = 2g(G)`. Route: `F ∖ int(G)` is connected, since `F` is and `K` is
   connected, and a Morse function on it equal to `0` on `K` and `1` on `∂F`, paired with the
   inclusion of `F` in `S³`, gives a connected cobordism of genus `g(F) − g(G)` between `T(n, q)`
@@ -7729,8 +7734,8 @@ torus values prove the following (Livingston, Theorem 4 and Corollary 7; Lewark,
   crossing, positive in `K₊` and negative in `K₋` (Livingston, Corollary 3; Lewark, Proposition
   5.3). Route, following Livingston's proof: the genus-one cobordism above gives
   `|ν(K₊) − ν(K₋)| ≤ 2`; changing that crossing of `K₊` and one negative crossing of
-  `−T(2, 3)` to the unknot gives an immersed disc in `D⁴` with two double points of opposite
-  signs bounded by `K₊ # (−T(2, 3)) # (−K₋)`, and tubing them together along an arc of the disc
+  `−T̄(2, 3)` to the unknot gives an immersed disc in `D⁴` with two double points of opposite
+  signs bounded by `K₊ # (−T̄(2, 3)) # (−K̄₋)`, and tubing them together along an arc of the disc
   gives a slice surface of genus one, so `|ν(K₊) − 2 − ν(K₋)| ≤ 2`;
 - the slice-Bennequin inequality for braids: if a braid word with `n` strands and writhe `w`
   closes to a knot `K`, then `ν(K) ≥ 1 + w − n` (Livingston, Corollary 11, there for more
@@ -11906,8 +11911,8 @@ unit disc, where the gauge is the norm.
   L. Lewark,
   [Rasmussen's spectral sequences and the sl_N-concordance invariants](https://arxiv.org/abs/1310.3100),
   Adv. Math. 260 (2014), 59–83 (locators to arXiv v3): the Definition of slice-torus invariants
-  in §1, Proposition 5.1, Lemma 5.2, Proposition 5.3, Lemma 5.4 and the proof of Proposition 5.6
-  (Layer 6.6).
+  in §1, Proposition 2.6 (the normalization of `s_N`), Proposition 5.1, Lemma 5.2, Proposition
+  5.3, Lemma 5.4 and the proof of Proposition 5.6 (Layer 6.6).
 - C. Livingston, *A survey of classical knot concordance*, arXiv math/0307077, Theorem 2.2.
   A. Conway, *The Levine–Tristram signature: a survey*, arXiv 1903.04477, Propositions 2.3
   and 2.7, Theorems 2.9 and 2.12. L. Piccirillo, *The Conway knot is not slice*, Ann. of
