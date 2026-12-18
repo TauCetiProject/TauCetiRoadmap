@@ -60,7 +60,7 @@ normal subgroups starting at the whole group, with trivial intersection, each co
 rational derived subgroup of the previous one. -/
 def IsRFRS (G : Type*) [Group G] : Prop :=
   ∃ Gs : ℕ → Subgroup G, Gs 0 = ⊤ ∧ Antitone Gs ∧ (∀ i, (Gs i).Normal ∧ (Gs i).FiniteIndex) ∧
-    ⨅ i, Gs i = ⊥ ∧ ∀ i, rationalDerivedSubgroup (Gs i) ≤ Gs (i + 1)
+    (⨅ i, Gs i) = ⊥ ∧ ∀ i, rationalDerivedSubgroup (Gs i) ≤ Gs (i + 1)
 
 /-- RightAngledArtinGroupsAndSpecialCubeComplexes §8.3 (copied): a virtually RFRS group, one with
 a finite-index RFRS subgroup. -/
