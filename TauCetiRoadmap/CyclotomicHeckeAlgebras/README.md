@@ -17,9 +17,10 @@ Khovanov–Lauda–Rouquier algebra of type `A`, finite or affine. Its headline 
   constant term in the non-degenerate case), `H^f_n` free with basis the `X^a T_w`, resp. `x^a w`,
   with `0 ≤ a_r < ℓ`, of rank `ℓⁿ n!` (Ariki–Koike, Ariki–Mathas–Rui, Brundan–Kleshchev).
 - *Cellular bases* (Dipper–James–Mathas, Ariki–Mathas–Rui). When `f = ∏_(m=1)^ℓ (X − Q_m)` splits,
-  `H^f_n` is a cellular algebra over every commutative ring, with cells the `ℓ`-multipartitions of
-  `n` under dominance, cell modules the Specht modules `S(λ)`, and the `X_r` acting triangularly on
-  them with diagonal entries the residues `q^(b−a) Q_m` (resp. `Q_m + b − a`).
+  with the `Q_m` units in the non-degenerate case, `H^f_n` is a cellular algebra over every
+  commutative ring, with cells the `ℓ`-multipartitions of `n` under dominance, cell modules the
+  Specht modules `S(λ)`, and the `X_r` acting triangularly on them with diagonal entries the
+  residues `q^(b−a) Q_m` (resp. `Q_m + b − a`).
 - *The Brundan–Kleshchev isomorphism* (Brundan–Kleshchev, Rouquier). Over a field `F`, let `J` be a
   finite set of scalars, nonzero in the non-degenerate case, containing every eigenvalue of every
   `X_r` (resp. `x_r`) on `H^f_n`, where `f = ∏_(j∈J) (X − j)^(Λ_j)`, and let `Γ_J` be the quiver on
@@ -27,8 +28,9 @@ Khovanov–Lauda–Rouquier algebra of type `A`, finite or affine. Its headline 
   non-degenerate case. Then the cyclotomic quiver Hecke algebra `R^Λ_n(Γ_J)` with Rouquier's
   parameters `Qᵢⱼ(u, v) = (−1)^(dᵢⱼ)(u − v)^(dᵢⱼ + dⱼᵢ)` is isomorphic to `H^f_n`, by an explicit
   isomorphism sending `e(𝐢)` to the generalized eigenspace idempotent of the eigenvalue sequence
-  `𝐢`. For `J = q^(ℤ/eℤ)` this is the isomorphism between the blocks `H^Λ_α` and the algebras
-  `R^Λ_α` of type `A_∞` or `A_(e−1)^(1)`.
+  `𝐢`. For `J` a finite subset of `q^(ℤ/eℤ)` (resp. of the image of `ℤ/eℤ` in the prime field)
+  that satisfies this hypothesis, this is the isomorphism between the blocks `H^Λ_α` and the
+  algebras `R^Λ_α` of type `A_∞` or `A_(e−1)^(1)`.
 - *Grading and base change* (Brundan–Kleshchev). `H^Λ_α` carries a `ℤ`-grading with `y_r` in degree
   `2` and `ψ_r e(𝐢)` in degree `−a_(i_r, i_(r+1))`; it is defined over the prime field, has a free
   `ℤ`-form, and in characteristic `0` the cyclotomic Hecke algebra at `q` not a root of unity is
@@ -120,7 +122,7 @@ The layers, in build order:
 - **Multipartitions.** An `ℓ`-multipartition of `n` is `λ = (λ^(1), …, λ^(ℓ))` with each `λ^(m)` a
   partition (`Nat.Partition`, with Young diagram `YoungDiagram.ofPartition`) and `Σ |λ^(m)| = n`.
   Its nodes are triples `(a, b, m)` (row, column, component). Fix a *multicharge*
-  `(k₁, …, k_ℓ) ∈ I^ℓ` with `Λ = Λ_(k₁) + ⋯ + Λ_(k_ℓ)` (BKW §2.6); the residue of
+  `(k₁, …, k_ℓ) ∈ I^ℓ` with `Λ = Λ_(k₁) + ⋯ + Λ_(k_ℓ)` (BKW §2.4, (2.6)); the residue of
   `(a, b, m)` is `k_m + b − a ∈ I`. Dominance, standard tableaux, residue sequences and the degree
   of a tableau are those of Brundan–Kleshchev–Wang §3 and Hu–Mathas §3, as built in §0.4 and §2.3.
 - **Modules.** Modules are left modules, graded modules are `ℤ`-graded with `M⟨m⟩_d = M_(d−m)`, and
@@ -247,19 +249,25 @@ rank `2² · 2! = 8`, with basis `X₁^(a₁) X₂^(a₂) T_w`, `a_r ∈ {0, 1}`
 
 Build the combinatorics, over a fixed level `ℓ`:
 
-- `ℓ`-multipartitions of `n` as a `Fintype`, their Young diagrams as finite sets of nodes,
-  dominance `λ ⊵ μ` (DJM §3, as reviewed in DM §2: `Σ_(c<m)|λ^(c)| + Σ_(a≤j) λ^(m)_a ≥` the same for
-  `μ`, for all `m`, `j`), addable and removable nodes, standard `λ`-tableaux (bijections from the
-  nodes to `{1, …, n}` increasing along rows and down columns in each component), the action of
+- `ℓ`-multipartitions of `n` (`Multipartition ℓ n`, the `ℓ`-tuples of Young diagrams of total size
+  `n`) as a `Fintype`, their Young diagrams as finite sets of nodes, dominance `λ ⊵ μ` (DJM §3, as
+  reviewed in DM §2: `Σ_(c<m)|λ^(c)| + Σ_(a≤j) λ^(m)_a ≥` the same for `μ`, for all `m`, `j`; the
+  preorder on `Multipartition ℓ n` has `μ ≤ λ` iff `λ ⊵ μ`), addable and removable nodes, standard
+  `λ`-tableaux (`StdMultitableau λ`, bijections from the nodes to `{1, …, n}` increasing along rows
+  and down columns in each component), the action of
   `S_n` on tableaux, and residues: for parameters `𝐐 = (Q₁, …, Q_ℓ)`, the residue of the node
   `(a, b, m)` is `q^(b−a) Q_m` in the non-degenerate case and `Q_m + b − a` in the degenerate case
   (DJM, as reviewed in DM §2; AMR §6). For a tableau `𝔱`, `res_𝔱(r)` is the residue of the node
   containing `r`. For `ℓ = 1` the standard tableaux are Tau Ceti's `TauCeti.StandardYoungTableau`.
-- **The cellular basis** (DJM Thm 3.26, as reviewed in DM §2; AMR Thm 6.3 in the degenerate case).
+- **The cellular basis** (DJM Thm 3.26, as reviewed in DM §2; AMR Thm 6.3 in the degenerate case;
+  `CyclotomicHeckeAlgebra.exists_cellularBasis`,
+  `DegenerateCyclotomicHeckeAlgebra.exists_cellularBasis`).
   For `f = ∏_m (X − Q_m)` with the `Q_m ∈ k` (units in the non-degenerate case), `H^f_n` has a
-  cellular basis `m_(𝔰𝔱)` in the sense of `TauCeti.CellularBasis`, with cells the
-  `ℓ`-multipartitions of `n` ordered by dominance, `M λ` the standard `λ`-tableaux, and the
-  anti-involution `*` of §0.3. The cell module for `λ` is the **Specht module** `S(λ)`, free of rank
+  cellular basis `m_(𝔰𝔱)` in the sense of `TauCeti.CellularBasis`, over every commutative ring, with
+  cells the `ℓ`-multipartitions of `n` ordered by dominance, the more dominant cells lower (the order
+  dual of `Multipartition ℓ n`, as for `TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`), `M λ` the
+  standard `λ`-tableaux, and the anti-involution `*` of §0.3 (fixing every `s_r` and `x_r` in the
+  degenerate case). The cell module for `λ` is the **Specht module** `S(λ)`, free of rank
   the number of standard `λ`-tableaux. At `ℓ = 1` the cellular basis is Tau Ceti's
   `TauCeti.TypeAHeckeAlgebra.murphyCellularBasis` transported along the level-one isomorphism of
   §0.3.
@@ -274,7 +282,9 @@ Build the combinatorics, over a fixed level `ℓ`:
   `Q + m`) for every root `Q` of `f` and every `|m| < n`, then `∏_(j∈J) (X_r − j)` is nilpotent in
   `H^f_n`. Proof: every simple module is a quotient of a cell module (TemperleyLieb §5.1 and Tau
   Ceti's `TauCeti.CellularBasis` simple-module theory), on which `X_r` is triangular with the
-  displayed diagonal; apply this to the composition factors of the regular module. In BK's setting
+  displayed diagonal; apply this to the composition factors of the regular module. In the
+  non-degenerate case a root `0` of `f` is first discarded: `X₁` is a unit, so `f = Xᵃ g` gives
+  `H^f_n = H^g_n`. In BK's setting
   (`Q_m = q^(k_m)`, resp. `Q_m = k_m`) every eigenvalue lies in `q^I`, resp. in `I` (Brundan–Kleshchev
   §§3.1, 4.1, citing Grojnowski; this is the special case).
 - The content corollary (as reviewed in DM §2): symmetric polynomials in the `X_r` act on `S(λ)` by
@@ -308,13 +318,19 @@ Conventions. Then:
 - the identification of `Γ_e` restricted to a finite subset of `I` with `J_q` for `J = q^I`
   (non-degenerate case) or with `J_1` for `J` the image of `I` in the prime field (degenerate case);
 - Rouquier's list of the connected types (§3.2.5): `A_m` and, when `J` is a full `q`-orbit of size
-  `e` (resp. a full `𝔽_p`-orbit), `A_(e−1)^(1)`; and the decomposition of `R^Λ_n(Γ)` for a quiver
-  that is a disjoint union of full subquivers into tensor products (Rouquier §3.2.4, last
-  paragraph), extending Tau Ceti's two-colour case in
-  `TauCeti.RepresentationTheory.KLR.DisconnectedColours`.
+  `e` (resp. a full `𝔽_p`-orbit), `A_(e−1)^(1)`; and, for a quiver `Γ` that is a disjoint union of
+  full subquivers `Γ₁` and `Γ₂`, the isomorphism of `R^Λ(ν₁ + ν₂)`, `ν_c` supported on `Γ_c` of
+  height `n_c`, with the algebra of square matrices of size `C(n₁ + n₂, n₁)` (the number of
+  shuffles) over `R^(Λ₁)(ν₁) ⊗ R^(Λ₂)(ν₂)`, `Λ_c` the restriction of `Λ` to `Γ_c`, so that
+  `R^Λ_n(Γ)` is Morita equivalent to `⊕_(n₁+n₂=n) R^(Λ₁)_(n₁)(Γ₁) ⊗ R^(Λ₂)_(n₂)(Γ₂)`. Rouquier
+  (§3.2.4, last paragraph) writes this as a tensor product of the algebras on `n` strands; the
+  matrix factor and the sum over `n₁ + n₂ = n` are needed, as `n = 1` shows. This extends Tau
+  Ceti's two-colour case `TauCeti.KLR.QuiverHeckeAlgebra.cornerMatrixEquiv`,
+  `R(α_c + α_d) ≅ M₂(k[y₁, y₂])`.
 
 *Needs:* Tau Ceti `TauCeti.SymmetrizableDatum`, `TauCeti.KLR.Parameters`,
-`TauCeti.KLR.Parameters.Q`, `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra`; KLRAlgebras §1.2.
+`TauCeti.KLR.Parameters.Q`, `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra`,
+`TauCeti.KLR.QuiverHeckeAlgebra.cornerMatrixEquiv`; KLRAlgebras §1.2.
 
 **Checks.** `i → j` only: `Qᵢⱼ = v − u`, `Qⱼᵢ = u − v`, and the braid defect for `i_r = i_(r+2) = i`,
 `i_(r+1) = j` is `ψ_(r+1)ψ_rψ_(r+1) − ψ_rψ_(r+1)ψ_r = −1`, matching the last relation of the Main Theorem of Brundan–Kleshchev.
@@ -403,8 +419,11 @@ have dimension `2`.
 - **Grading.** Transport the grading of `R^Λ_α` (KLRAlgebras §1.2 with the homogeneous parameters of
   §1.1) to `H^Λ_α` and to `H^f_n` under the hypothesis of §1.4 (Brundan–Kleshchev Corollary 1): the
   unique grading with `e(𝐢)` in degree `0`, `y_r` in degree `2`, `ψ_r e(𝐢)` in degree `−a_(i_r, i_(r+1))`.
-- **Generic degeneration** (Brundan–Kleshchev Corollary 2). In characteristic `0`, `H^Λ_n` at `q` not a
-  root of unity is isomorphic to the degenerate `H^Λ_n` (both are `⊕_α R^Λ_α` for `e = 0`).
+- **Generic degeneration** (Brundan–Kleshchev Corollary 2;
+  `CyclotomicHeckeAlgebra.nonempty_algEquiv_degenerateCyclotomicHeckeAlgebra`). Over a field of
+  characteristic `0`, for `q` not a root of unity and `Λ : ℤ → ℕ` of finite support,
+  `H_n(q)/⟨∏_i (X₁ − q^i)^(Λ_i)⟩` is isomorphic to `H_n/⟨∏_i (x₁ − i)^(Λ_i)⟩` (both are `⊕_α R^Λ_α`
+  for `e = 0`).
 - **Descent and integral forms** (Brundan–Kleshchev §6). The subalgebra generated by the
   Khovanov–Lauda generators over the prime field `E` is an `E`-form (Theorem 6.1), so irreducible
   modules are defined over `E` and absolutely irreducible (Corollary 6.2, which proves Mathas's
@@ -441,15 +460,19 @@ So there are two blocks, `{(3), (1,1,1)}` and `{(2,1)}`, matching the `2`-cores 
 
 ### 1.7 The Morita reduction to `q`-connected parameters
 
-Over every commutative ring, if `𝐐 = 𝐐₁ ⊔ ⋯ ⊔ 𝐐_κ` and
+Over every commutative ring, let the parameters `𝐐 = (Q₁, …, Q_ℓ)` be units, so that `H^f_n`,
+`f = ∏_i (X − Q_i)`, is the Ariki–Koike algebra (§0.3). If `𝐐 = 𝐐₁ ⊔ ⋯ ⊔ 𝐐_κ` and
 `f_Π = ∏_(α<β) ∏_(Q_i∈𝐐_α, Q_j∈𝐐_β) ∏_(−n<a<n) (q^a Q_i − Q_j)` is a unit, then `H^f_n` is Morita
-equivalent to `⊕_(n₁+⋯+n_κ=n) H^(f₁)_(n₁) ⊗ ⋯ ⊗ H^(f_κ)_(n_κ)` (DM Theorem 1.1); with all `Q_i` units it
-reduces to `q`-connected parameters (DM Corollary 1.2), and to products of type-`A` Hecke algebras
-when no two parameters are linked (DM Corollary 1.4, Du–Rui). Over a field the same follows from
-§1.4 and the tensor decomposition of §1.1 for the disconnected quiver `J_q` of the eigenvalues, with
-`J` split into the `q`-orbits; prove the field case this way and the ring case as DM do.
+equivalent to `⊕_(n₁+⋯+n_κ=n) H^(f₁)_(n₁) ⊗ ⋯ ⊗ H^(f_κ)_(n_κ)` with `f_α = ∏_(Q_i∈𝐐_α) (X − Q_i)`
+(DM Theorem 1.1). For `Π` the partition into the classes `c q^ℤ`, rescaling each class by its unit
+`c` gives the reduction to `q`-connected parameters (DM Corollary 1.2; over a field this `f_Π` is a
+unit), and for `Π` the partition into singletons, products of type-`A` Hecke algebras (DM
+Corollary 1.4, Du–Rui). Over a field, with `q ≠ 1`, the reduction to `q`-connected parameters also
+follows from §1.4 and the Morita equivalence of §1.1: the quiver `J_q` on `J = {q^a Q_i : |a| < n}`
+is the disjoint union of its full subquivers on the `q`-orbits. A partition `Π` that splits a
+`q`-orbit need not split `J_q`, so DM Theorem 1.1 itself is proved as DM do.
 
-*Needs:* §0.4, §1.1, §1.4; Mathlib `ModuleCat` (Morita equivalence as an equivalence of module
+*Needs:* §0.3, §0.4, §1.1, §1.4; Mathlib `ModuleCat` (Morita equivalence as an equivalence of module
 categories).
 
 ## Layer 2: graded cellular structure and graded Specht modules (CH2)
@@ -495,16 +518,16 @@ blocks `R^Λ_α` are graded cellular (HM Corollary 5.12).
 - The BKW degree of a standard tableau: for a removable node `A` of residue `i` of `λ`,
   `d_A(λ)` is the number of addable `i`-nodes below `A` minus the number of removable `i`-nodes below
   `A`, and `deg 𝔱 = Σ_r d_(A_r)(Shape(𝔱_(≤r)))`, `A_r` the node containing `r` (BKW §3.5); the codegree
-  with "above" in place of "below", and `deg 𝔱 + codeg 𝔱 = def(α) = (Λ, α) − (α, α)/2` (BKW Lemmas
-  3.12–3.13).
-- **Graded Specht modules** (BKW Theorem 4.10, the Main Theorem, in the non-degenerate case; BKW
-  §5.8 states the degenerate analogue, with the standard basis of AMR §6 in place of DJM's, and its
-  proof is written out here in parallel). Over a field, the Specht module `S(λ)` of §0.4 for the
-  multicharge parameters, restricted to the block `H^Λ_α` and transported through §1.3, has a
-  grading such that its standard basis vectors `v^𝔱` (BKW Theorem 4.2, the DJM basis) are homogeneous
-  of degree `deg 𝔱`, making it a graded `R^Λ_α`-module, the **graded Specht module** `S(λ)`, with
-  `e(𝐢)v^𝔱 = δ_(𝐢, 𝐢^𝔱) v^𝔱` (`𝐢^𝔱` the residue sequence). Its graded dimension is
-  `Σ_𝔱 q^(deg 𝔱)`.
+  with "above" in place of "below", and `deg 𝔱 + codeg 𝔱 = def(α) = (Λ, α) − (α, α)/2` (BKW
+  Lemma 3.12, from Lemma 3.11).
+- **Graded Specht modules** (BKW Theorem 4.10, the Main Theorem, in the non-degenerate case; the
+  introduction of BKW states the degenerate analogue without proof, with the standard bases of AMR
+  §6 in place of DJM's, and its proof is written out here in parallel). Over a field, the Specht
+  module `S(λ)` of §0.4 for the multicharge parameters, restricted to the block `H^Λ_α` and
+  transported through §1.3, has a grading such that its standard basis vectors `v^𝔱` (BKW Theorem
+  4.2, the DJM basis) are homogeneous of degree `deg 𝔱`, making it a graded `R^Λ_α`-module, the
+  **graded Specht module** `S(λ)`, with `e(𝐢)v^𝔱 = δ_(𝐢, 𝐢^𝔱) v^𝔱` (`𝐢^𝔱` the residue sequence). Its
+  graded dimension is `Σ_𝔱 q^(deg 𝔱)`.
 - **Graded branching** (BKW Theorem 4.11). The restriction of `S(μ)` to `H^Λ_(n−1)` along the
   degree-preserving embedding `H^Λ_(n−1) → H^Λ_n` has a filtration `0 = V₀ ⊂ ⋯ ⊂ V_b = S(μ)` with
   `V_m/V_(m−1) ≅ S(μ_(A_m))⟨d_(A_m)(μ)⟩`, where `A_1, …, A_b` are the removable nodes of `μ` from bottom
@@ -617,13 +640,13 @@ is the crystal of `e`-restricted partitions (Misra–Miwa), whose elements of si
 ### 3.4 The bar involution and the dual canonical basis
 
 - The **dual canonical basis** of `V(Λ)`: `D_λ` for `λ ∈ RPar`, the unique bar-invariant vector in
-  `V(Λ)*_𝒜 ∩ V(Λ)₀ ∩ \overline{V(Λ)₀}` with `D_λ ≡ S_λ` modulo `q V(Λ)₀`, where `V(Λ)₀` is the
-  `𝒜₀`-span of the standard monomials (GDN §3.8): Kashiwara's upper global basis, dual under the
-  contravariant form to the lower global basis, Lusztig's canonical basis (GDN §3.3). The
-  **quasi-canonical basis** `Y_λ` is the basis of `V(Λ)_𝒜` dual to the `D_λ` under the Shapovalov
-  form, and `q^(−def(α)) Y_λ`, `λ ∈ RPar_α`, is the canonical basis (GDN §3.10 and Lemma 3.12), where
-  `def(α) = (Λ, α) − (α, α)/2`. The `D_λ` are an `𝒜`-basis of `V(Λ)*_𝒜`, by the triangularity below
-  (GDN §3.3, last paragraph).
+  `V(Λ)*_𝒜 ∩ V(Λ)₀ ∩ V(Λ)₀‾` with `D_λ ≡ S_λ` modulo `q V(Λ)₀`, where `V(Λ)₀` is the `𝒜₀`-span of
+  the standard monomials and `x ↦ x‾` is the bar involution (GDN §3.8): Kashiwara's upper global
+  basis, dual under the contravariant form to the lower global basis, Lusztig's canonical basis (GDN
+  §3.3). The **quasi-canonical basis** `Y_λ` is the basis of `V(Λ)_𝒜` dual to the `D_λ` under the
+  Shapovalov form, and `q^(−def(α)) Y_λ`, `λ ∈ RPar_α`, is the canonical basis (GDN §3.10 and Lemma
+  3.12), where `def(α) = (Λ, α) − (α, α)/2`. The `D_λ` are an `𝒜`-basis of `V(Λ)*_𝒜`, by the
+  triangularity below (GDN §3.3, last paragraph).
 - **Comparison with KacMoodyPartII.** Let `φ : V_𝒜(Λ) → V(Λ)_𝒜` be the isomorphism of §3.1 from
   KLRAlgebras' module to GDN's, the identity on `[Proj R^Λ]` through KLRAlgebras §6.2 and `δ` (§3.5).
   On the weight space `Λ − α`, `φ(F_𝐢 v_Λ) = q^(def(α)) F_𝐢 v_Λ` (KLRAlgebras' monomial on the left,
@@ -640,7 +663,7 @@ is the crystal of `e`-restricted partitions (Misra–Miwa), whose elements of si
   nonzero `b v_Λ` are GDN's canonical basis (GDN §3.3, citing Lusztig's book §14.4), and
   `q^(def(α))` times the canonical basis is `{Y_λ}` (GDN Lemma 3.12). So `φ` maps the basis
   `{G_Λ(b)}` of the weight space injectively into the basis `{Y_λ}`, hence onto it. The labels are not matched here; §4.1 matches them.
-- A **compatible bar involution** on `F(Λ)` with `\overline{M_λ} = M_λ + Σ_(μ≺λ) 𝒜 M_μ` for a partial
+- A **compatible bar involution** `x ↦ x‾` on `F(Λ)` with `M_λ‾ ∈ M_λ + Σ_(μ≺λ) 𝒜 M_μ` for a partial
   order refined by the lexicographic order (GDN Hypothesis 3.7). For `e = 0`, the tensor product
   bar involution built from Lusztig's quasi-R-matrix (GDN §3.7, citing Lusztig's book §27.3 and
   §24.1, and Brundan–Kleshchev, *Hecke–Clifford superalgebras* §2.3, for the triangularity); for
@@ -661,12 +684,11 @@ module `F₁F₀v_Λ = G_Λ(b)` (`G(θ₁θ₀) = θ₁θ₀`, KacMoodyPartII §
 `F₁F₀v_Λ`, that is to `Y_((1,1))`.
 
 ### 3.5 Graded categorification
-
-Prove GDN Theorem 4.18 from KLRAlgebras §6.2 and §3.1: over a field, with `⊕_α R^Λ_α` for `I = ℤ/eℤ`,
-the map `δ : K₀(R^Λ) → V(Λ)_𝒜` of KLRAlgebras §6.2, read through `ι′`, intertwines GDN's functors with
-`U_q(GDN)`; its dual `G₀(R^Λ) → V(Λ)*_𝒜` (finite-dimensional graded modules, via the Cartan pairing of
-KLRAlgebras §6.2) is an isomorphism, and the Cartan map `K₀ → G₀` corresponds to the inclusion
-`V(Λ)_𝒜 ↪ V(Λ)*_𝒜`. Then:
+Prove GDN Theorem 4.18 from KLRAlgebras §6.2 and §3.1: over a field, with `⊕_α R^Λ_α` for
+`I = ℤ/eℤ`, the isomorphism `δ : V(Λ)_𝒜 → K₀(R^Λ)` of KLRAlgebras §6.2, read through `ι′` (GDN's
+`δ`, Proposition 4.16), intertwines `U_q(GDN)` with GDN's functors; its dual `G₀(R^Λ) → V(Λ)*_𝒜`
+(finite-dimensional graded modules, via the Cartan pairing of KLRAlgebras §6.2) is an isomorphism,
+and the Cartan map `K₀ → G₀` corresponds to the inclusion `V(Λ)_𝒜 ↪ V(Λ)*_𝒜`. Then:
 
 - `[S(λ)] ↦ S_λ` for every multipartition `λ` (GDN Theorem 5.6), by the graded branching rule of §2.3
   and induction on `n`, compared with the formula for `Eᵢ S_λ` of §3.2;
@@ -825,8 +847,8 @@ Specht modules, cores and Nakayama's theorem; §1.6 and §§2.3, 3.6 recover the
 - `TauCeti.SymmetrizableDatum`, `TauCeti.KLR.Parameters`, `TauCeti.KLR.Parameters.Q`,
   `TauCeti.KLR.QuiverHeckeAlgebra`, `TauCeti.KLR.QuiverHeckeAlgebra.e`,
   `TauCeti.KLR.QuiverHeckeAlgebra.y`, `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra`,
-  `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.mkAlgHom`, `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.lift`:
-  §§1.1–1.4.
+  `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.mkAlgHom`, `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.lift`,
+  `TauCeti.KLR.QuiverHeckeAlgebra.cornerMatrixEquiv`: §§1.1–1.4.
 - `TauCeti.GradedModuleCat`, `TauCeti.gradedFiniteProjectiveModulesExactStructure`,
   `TauCeti.LaurentK0`: §2.1, §3.5, as in KLRAlgebras.
 
@@ -891,8 +913,8 @@ does not consume this roadmap.
   unions), §3.2.5 (type-`A` graphs), §3.2.6: Proposition 3.15, Theorem 3.16, Corollary 3.17,
   Proposition 3.18, Theorem 3.19, Corollary 3.20, Remark 3.21.
 - J. Brundan, A. Kleshchev and W. Wang, *Graded Specht modules*, J. reine angew. Math. 655 (2011),
-  61–87, arXiv:0901.0218. §3.5, Lemmas 3.12–3.13, Theorem 4.2, Theorem 4.10 (Main Theorem),
-  Theorem 4.11.
+  61–87, arXiv:0901.0218. Introduction (the degenerate case), §2.4 (equation (2.6)), §3.5,
+  Lemmas 3.11–3.12, Theorem 4.2, Theorem 4.10 (Main Theorem), Theorem 4.11.
 - J. Brundan and A. Kleshchev, *Graded decomposition numbers for cyclotomic Hecke algebras*, Adv.
   Math. 222 (2009), 1883–1942, arXiv:0901.4450. §3.6 (Fock space), §3.7 (crystals, dual canonical
   basis), Hypothesis 3.7, Proposition 3.8, Theorem 3.9, Remark 3.10, Proposition 3.24, Theorem 3.26,
@@ -911,8 +933,8 @@ does not consume this roadmap.
 - S. Lyle and A. Mathas, *Blocks of cyclotomic Hecke algebras*, Adv. Math. 216 (2007), 854–878,
   arXiv:math/0607451. Theorem A, Theorem 2.11.
 - J. Brundan, *Centers of degenerate cyclotomic Hecke algebras and parabolic category O*,
-  Represent. Theory 12 (2008), 236–259, arXiv:math/0607717. Introduction (Theorem 1, the level-one
-  case), §3, §4 (Lemma 4.2).
+  Represent. Theory 12 (2008), 236–259, arXiv:math/0607717. Introduction (the level-one case, and
+  Theorem 1, the centre of `H^f_d` at every level), §3, §4 (Lemma 4.2).
 - R. Dipper and A. Mathas, *Morita equivalences of Ariki–Koike algebras*, Math. Z. 240 (2002),
   579–610, arXiv:math/0004014. Theorem 1.1, Corollaries 1.2 and 1.4, §2 (review of the Ariki–Koike
   basis, the Dipper–James–Mathas cellular basis and the James–Mathas triangularity).
