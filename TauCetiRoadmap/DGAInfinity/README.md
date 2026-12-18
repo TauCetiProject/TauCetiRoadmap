@@ -1260,7 +1260,7 @@ subcategory `A′` of `A` the inclusion `tw A′ → tw A` is a strict fully fai
 `H⁰(tw A)` closed under isomorphisms that contains `A′`; and that for a DG category this is the
 triangulated structure of the one-sided twisted objects of §5.4, under the comparison of §5.2.
 
-The route goes through modules. The DG category of strictly unital right `A∞` modules (§2.4) is
+The route goes through modules. The DG category of strictly unital right `A∞` modules (§§2.4, 5.1) is
 closed under shifts and under cones of closed degree-zero morphisms, so its homotopy category is
 triangulated, being equivalent to the one-sided twisted objects over it (§5.4). The Yoneda functor
 of §2.4 extends to `tw A` (Keller, Introduction, Section 7.6) and carries cone triangles to cone
