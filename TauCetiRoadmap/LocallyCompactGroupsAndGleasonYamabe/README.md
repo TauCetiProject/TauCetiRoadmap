@@ -652,9 +652,9 @@ large `M`, depending on `m` and `U`, let
 `(V^(U⁴)) ^ M ⊆ U`, so `η` is supported in `U ^ 2` and `|∂_g η| ≤ 1 / M` for `g ∈ V^(U⁴)`
 (1.62). Then `φ = groupConv μ ψ η` (§2.1) vanishes off `U ^ 4`, and
 `φ 1 ≥ μ (U ∩ U⁻¹) > 0` because `ψ y = η y⁻¹ = 1` for `y ∈ U ∩ U⁻¹`; so `‖g‖_φ < φ 1` forces
-`φ g⁻¹ > 0` and `g⁻¹ ∈ U ^ 4`. For `q ∈ Q`, all powers of `q` lie in `V`; the identity behind (1.60) together with
-(1.51), (1.61) and (1.62) gives `‖q‖_φ ≤ A / (M * n)`, with `A` depending only on `U` and `μ`.
-Hence `‖g‖_φ ≤ A * m / M` for `g ∈ Q ^ (m * n)`, and `M` large makes this less than `φ 1`; as
+`φ g⁻¹ > 0` and `g⁻¹ ∈ U ^ 4`. For `q ∈ Q`, all powers of `q` lie in `V`; the identity behind (1.60)
+together with (1.51), (1.61) and (1.62) gives `‖q‖_φ ≤ A / (M * n)`, with `A` depending only on
+`U` and `μ`. Hence `‖g‖_φ ≤ A * m / M` for `g ∈ Q ^ (m * n)`, and `M` large makes this less than `φ 1`; as
 `Q ^ (m * n)` is symmetric, it then lies in `U ^ 4 ⊆ U ^ 8`. `U` need not be symmetric.
 
 *Route* for the theorem. Fix a metric inducing the topology (§0.3) and an open neighbourhood
@@ -770,8 +770,12 @@ subgroups*; Montgomery and Zippin, *Small subgroups of finite-dimensional groups
    `L_(m+1) → L_m` is a compact, hence closed, normal subgroup, so `L_m ≅ L_(m+1) ⧸ H_m` and the
    Lie map of the quotient homomorphism (RepresentationTheory/LieGroups §§3.1 and 6.2) is
    surjective; choose linear right inverses. Composing them and using that `G'` is the inverse
-   limit of the `L_m` (§3.4, item 4) gives continuous maps `η_m : L(L_m) → L(G')` with
-   `L(q_m) ∘ η_m = id` (§0.2), where `q_m : G' → L_m` is the quotient map.
+   limit of the `L_m` (§3.4, item 4, which applies because the `K_m` are cofinal among the
+   compact normal `K` with `G' ⧸ K` Lie: `G' ⧸ K` has no small subgroups (§0.1), so some
+   neighbourhood of `1` in `G'` has image in `G' ⧸ K` containing no nontrivial subgroup, and
+   once `K_m` lies in it the image of `K_m` is trivial, that is `K_m ≤ K`) gives continuous maps
+   `η_m : L(L_m) → L(G')` with `L(q_m) ∘ η_m = id` (§0.2), where `q_m : G' → L_m` is the
+   quotient map.
 3. *Bounded dimension.* Near `0`, `X ↦ expOne (η_m (oneParameterSubgroup X))` is a continuous
    injection from an open subset of the Lie algebra of `L_m` into `G'`, since composing with
    `q_m` gives the Lie exponential. By invariance of domain (Theorem 1.6.2, Corollary 1.6.3;
