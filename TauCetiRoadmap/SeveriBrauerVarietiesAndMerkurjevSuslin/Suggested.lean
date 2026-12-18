@@ -1,22 +1,28 @@
 import Mathlib
 import TauCeti.RingTheory.MilnorK.Grading
 import TauCeti.Algebra.BrauerGroup.Group
+import TauCeti.Algebra.SymbolAlgebra.CentralSimple
+import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Kummer.Symbol
 
 /-!
 # Severi–Brauer varieties and the Merkurjev–Suslin theorem: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It states the headline theorems of
-Layer 3 that are statable against the pinned APIs, each with `sorry`: the Merkurjev–Suslin
-theorem over a field containing the `m`-th roots of unity, in its Brauer group form with the
-cyclic symbol algebra as the value on a symbol, and the description of the `m`-torsion of `K₂`
-of such a field.
+The roadmap is `README.md`; this file is not the roadmap. It states, each with `sorry`, the
+headline theorems of Layer 3 that are statable against the pinned APIs: the Merkurjev–Suslin
+theorem over a field containing a primitive `n`-th root of unity, in its Brauer group form for
+Tau Ceti's Brauer symbol `TauCeti.ClassFieldTheory.brauerSymbolMod`; the generation of the
+`n`-torsion of the Brauer group by the classes of Tau Ceti's cyclic symbol algebras; and the
+description of the torsion of `K₂` of a field. The cyclic symbol algebra, the Brauer symbol and
+the identification of the class of the symbol algebra with the value of the Brauer symbol on a
+symbol are Tau Ceti's and are not restated here.
 
 The remaining targets of `README.md` are not statable at the pins. Severi–Brauer varieties need
-Grassmannians and twisted forms of schemes over a field; the Galois symbol in every degree needs
-the Tate twists `μ_m^{⊗n}` as discrete Galois modules and the graded cup product on their
-cohomology; Hilbert's Theorem 90 for `K₂` needs the norm map on Milnor K-groups; the Gersten
-complexes need Milnor K-groups of residue fields of a scheme with their residue maps; and the
-reduced norm criterion needs the reduced norm of a central simple algebra.
+Grassmannians and twisted forms of schemes over a field; the Galois symbol in every degree and
+the cohomology sequence of a cyclic extension need the Tate twists `μ_m^{⊗n}` as discrete Galois
+modules and the graded cup product on their cohomology; Hilbert's Theorem 90 for `K₂` needs the
+norm map on Milnor K-groups; the Gersten complexes need Milnor K-groups of residue fields of a
+scheme with their residue maps; and the reduced norm criterion needs the reduced norm of a
+central simple algebra.
 -/
 
 universe u
@@ -25,53 +31,28 @@ namespace TauCetiRoadmap.SeveriBrauerVarietiesAndMerkurjevSuslin
 
 open TauCeti
 
-/-! ## The cyclic symbol algebra -/
-
-/-- The three defining relations of the cyclic symbol algebra on the free algebra on two
-generators `X = ι 0` and `Y = ι 1`: `X ^ m = a`, `Y ^ m = b` and `Y * X = ζ * (X * Y)`. This is
-the presentation of K2SymbolsBrauerPartII §2.1, restated so that this file stands alone. -/
-inductive SymbolRel (F : Type u) [Field F] (m : ℕ) (ζ a b : F) :
-    FreeAlgebra F (Fin 2) → FreeAlgebra F (Fin 2) → Prop
-  | xpow : SymbolRel F m ζ a b (FreeAlgebra.ι F 0 ^ m) (algebraMap F _ a)
-  | ypow : SymbolRel F m ζ a b (FreeAlgebra.ι F 1 ^ m) (algebraMap F _ b)
-  | comm : SymbolRel F m ζ a b (FreeAlgebra.ι F 1 * FreeAlgebra.ι F 0)
-      (algebraMap F _ ζ * (FreeAlgebra.ι F 0 * FreeAlgebra.ι F 1))
-
-/-- The cyclic symbol algebra `A_ζ(a,b)`: the `F`-algebra presented by `SymbolRel`. For `m`
-invertible in `F`, `ζ` a primitive `m`-th root of unity and `a`, `b` nonzero it is central simple
-of degree `m` (K2SymbolsBrauerPartII §2.2). -/
-abbrev SymbolAlgebra (F : Type u) [Field F] (m : ℕ) (ζ a b : F) : Type u :=
-  RingQuot (SymbolRel F m ζ a b)
-
 /-! ## Layer 3: the Merkurjev–Suslin theorem -/
 
-/-- README §§1.5, 3.2: the Merkurjev–Suslin theorem over a field `F` containing a primitive
-`m`-th root of unity `ζ`, with `m` invertible in `F`. There is a homomorphism from `K₂(F)`, the
-degree-two part of the Milnor K-ring, to the Brauer group of `F` which sends the symbol `{a, b}`
-to the class of the cyclic symbol algebra `A_ζ(a,b)`; its kernel is `m K₂(F)` and its image is the
-`m`-torsion subgroup of the Brauer group. Thus `K₂(F)/m ≅ Br(F)[m]`
-(Gille–Szamuely, Theorem 8.6.5 with Proposition 4.7.1). -/
-theorem merkurjevSuslin_symbolAlgebra {F : Type u} [Field F] (m : ℕ) (hm : 2 ≤ m)
-    (hmF : IsUnit (m : F)) {ζ : F} (hζ : IsPrimitiveRoot ζ m) :
-    ∃ h : MilnorK.degree F 2 →+ Additive (BrauerGroup.{u, u} F),
-      (∀ (a b : Fˣ) (x : MilnorK.degree F 2),
-          (x : MilnorK F) = MilnorK.ofUnit a * MilnorK.ofUnit b →
-          ∃ A : CSA.{u, u} F, Nonempty (A ≃ₐ[F] SymbolAlgebra F m ζ a b) ∧
-            h x = Additive.ofMul (Quotient.mk (Brauer.CSA_Setoid F) A)) ∧
-      (∀ x : MilnorK.degree F 2, h x = 0 ↔ ∃ y : MilnorK.degree F 2, x = m • y) ∧
-      (∀ β : BrauerGroup.{u, u} F, β ^ m = 1 ↔
-          ∃ x : MilnorK.degree F 2, h x = Additive.ofMul β) := by
+/-- README §§1.5, 3.2: the Merkurjev–Suslin theorem over a field `K` containing a primitive
+`n`-th root of unity `ζ`. Tau Ceti's Brauer symbol `K₂(K)/n → Br K`, which sends the symbol
+`{a, b}` to the image in the Brauer group of the cup product of the Kummer classes of `a` and `b`
+along the pairing selected by `ζ`, that is to the class of the cyclic algebra `(a, b)_ζ`, is
+injective, and its image is the `n`-torsion subgroup of `Br K`. Thus `K₂(K)/n ≅ Br(K)[n]`
+(Merkurjev–Suslin, Theorem 11.5; Gille–Szamuely, Theorem 8.6.5 with Proposition 4.7.1). -/
+theorem merkurjevSuslin_brauerSymbolMod {K : Type u} [Field K] {n : ℕ} [NeZero n] (ζ : K)
+    (hζ : IsPrimitiveRoot ζ n) :
+    Function.Injective (ClassFieldTheory.brauerSymbolMod ζ hζ) ∧
+      ∀ β : ClassFieldTheory.Br K,
+        n • β = 0 ↔ β ∈ (ClassFieldTheory.brauerSymbolMod ζ hζ).range := by
   sorry
 
-/-- README §3.3: cyclic algebras generate the torsion of the Brauer group. Over a field `F`
-containing a primitive `m`-th root of unity `ζ`, with `m` invertible in `F`, every Brauer class
-killed by `m` is a product of classes of cyclic symbol algebras `A_ζ(a,b)`. -/
-theorem brauer_torsion_mem_closure_symbolAlgebra {F : Type u} [Field F] (m : ℕ) (hm : 2 ≤ m)
-    (hmF : IsUnit (m : F)) {ζ : F} (hζ : IsPrimitiveRoot ζ m)
-    (β : BrauerGroup.{u, u} F) (hβ : β ^ m = 1) :
-    β ∈ Subgroup.closure {γ : BrauerGroup.{u, u} F | ∃ (a b : Fˣ) (A : CSA.{u, u} F),
-      Nonempty (A ≃ₐ[F] SymbolAlgebra F m ζ a b) ∧
-        γ = Quotient.mk (Brauer.CSA_Setoid F) A} := by
+/-- README §3.3: cyclic algebras generate the torsion of the Brauer group. Over a field `K`
+containing a primitive `n`-th root of unity `ζ`, every Brauer class killed by `n` lies in the
+subgroup generated by the classes of the cyclic symbol algebras `(a, b)_ζ`, `a, b ∈ Kˣ`. -/
+theorem brauer_torsion_mem_closure_symbolAlgebra {K : Type u} [Field K] {n : ℕ} [NeZero n]
+    {ζ : K} (hζ : IsPrimitiveRoot ζ n) (β : BrauerGroup.{u, u} K) (hβ : β ^ n = 1) :
+    β ∈ Subgroup.closure {γ : BrauerGroup.{u, u} K |
+      ∃ a b : Kˣ, γ = SymbolAlgebra.brauerClass hζ a.ne_zero b.ne_zero} := by
   sorry
 
 /-- README §3.3: the `m`-torsion of `K₂`. Over a field `F` containing a primitive `m`-th root
