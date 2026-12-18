@@ -1,5 +1,6 @@
 import Mathlib
 import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
+import TauCetiRoadmap.SpecialFunctionsRankOneSymmetricSpaces.Suggested
 
 /-!
 # Homogeneous dynamics on hyperbolic manifolds: suggested target signatures
@@ -9,16 +10,15 @@ This file states some headlines of the README against the pinned Mathlib and Tau
 `sorry`, together with the definitions they need; every definition has a real body. Section
 numbers in docstrings are those of the README. The representation-theoretic headlines (Layers 3
 and 5) are stated in prose only: they need the Lie-group structure of `SO₀(n, 1)` (README §1.1)
-and its derived representations, which the pins do not yet provide for this group.
+and its derived representations, which the pins do not provide for this group.
 
 Conventions (README, Conventions). `G = SO₀(n, 1)` is `lorentzGroup n`, `a_t` the boost in the
 `(e₀, e₁)`-plane, `Γ\G` the quotient by the right-coset relation `QuotientGroup.rightRel Γ` with
 the right action of `G`, and the frame flow is `x ↦ x a_t`.
 
-Local copies. `lorentz`, `hyperboloid`, `basePoint`, `hyperbolicDist`, `lorentzGroup`,
-`rotationSubgroup`, `hyperboloidChart`, `hyperbolicMeasure` and `sphereArea` are verbatim copies
-of the definitions of the roadmap SpecialFunctionsRankOneSymmetricSpaces (its Conventions and
-§§2.1–2.2), which owns them.
+The group and the hyperboloid are SpecialFunctionsRankOneSymmetricSpaces' `lorentzGroup`,
+`hyperboloid`, `basePoint`, `hyperbolicDist`, `hyperbolicMeasure` and `sphereArea`, imported from
+its `Suggested.lean`.
 -/
 
 noncomputable section
@@ -26,85 +26,8 @@ noncomputable section
 namespace TauCetiRoadmap.HomogeneousDynamicsOnHyperbolicManifolds
 
 open Filter Topology Set MeasureTheory
+open TauCetiRoadmap.SpecialFunctionsRankOneSymmetricSpaces
 open scoped Real ComplexConjugate ENNReal Matrix
-
-/-! ## Local copies of SpecialFunctionsRankOneSymmetricSpaces -/
-
-/-- Copy of SpecialFunctionsRankOneSymmetricSpaces 2.1. The Lorentz form
-`[x, y] = x₀ y₀ − x₁ y₁ − ⋯ − xₙ yₙ`. -/
-def lorentz {n : ℕ} (x y : Fin (n + 1) → ℝ) : ℝ :=
-  x 0 * y 0 - ∑ i : Fin n, x i.succ * y i.succ
-
-/-- Copy of SpecialFunctionsRankOneSymmetricSpaces 2.1. The hyperboloid model of `ℍⁿ`. -/
-def hyperboloid (n : ℕ) : Set (Fin (n + 1) → ℝ) := {x | lorentz x x = 1 ∧ 0 < x 0}
-
-/-- Copy of SpecialFunctionsRankOneSymmetricSpaces 2.1. The base point `o = e₀`. -/
-def basePoint (n : ℕ) : Fin (n + 1) → ℝ := Pi.single 0 1
-
-/-- Copy of SpecialFunctionsRankOneSymmetricSpaces 2.1. The hyperbolic distance. -/
-def hyperbolicDist {n : ℕ} (x y : Fin (n + 1) → ℝ) : ℝ := Real.arcosh (lorentz x y)
-
-/-- Copy of SpecialFunctionsRankOneSymmetricSpaces 2.1. The group `SO₀(n, 1)`. -/
-def lorentzGroup (n : ℕ) : Subgroup (Matrix.SpecialLinearGroup (Fin (n + 1)) ℝ) where
-  carrier := {g | (∀ x y, lorentz (g.1 *ᵥ x) (g.1 *ᵥ y) = lorentz x y) ∧
-    (fun x => g.1 *ᵥ x) '' hyperboloid n = hyperboloid n}
-  mul_mem' := by
-    rintro a b ⟨ha, ha'⟩ ⟨hb, hb'⟩
-    have h : (fun x => (a * b).1 *ᵥ x) = (fun x => a.1 *ᵥ x) ∘ fun x => b.1 *ᵥ x := by
-      ext x : 1
-      simp [Matrix.mulVec_mulVec]
-    refine ⟨fun x y => ?_, ?_⟩
-    · simp only [Matrix.SpecialLinearGroup.coe_mul, ← Matrix.mulVec_mulVec, ha, hb]
-    · rw [h, Set.image_comp, hb', ha']
-  one_mem' := by simp
-  inv_mem' := by
-    rintro g ⟨hg, hg'⟩
-    have hc : ∀ x, g.1 *ᵥ ((g⁻¹).1 *ᵥ x) = x := fun x => by
-      rw [Matrix.mulVec_mulVec, ← Matrix.SpecialLinearGroup.coe_mul, mul_inv_cancel,
-        Matrix.SpecialLinearGroup.coe_one, Matrix.one_mulVec]
-    have hc' : ∀ x, (g⁻¹).1 *ᵥ (g.1 *ᵥ x) = x := fun x => by
-      rw [Matrix.mulVec_mulVec, ← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel,
-        Matrix.SpecialLinearGroup.coe_one, Matrix.one_mulVec]
-    refine ⟨fun x y => ?_, ?_⟩
-    · rw [← hg, hc, hc]
-    · apply Set.Subset.antisymm
-      · rintro _ ⟨x, hx, rfl⟩
-        rw [← hg'] at hx
-        obtain ⟨z, hz, rfl⟩ := hx
-        simpa only [hc'] using hz
-      · intro x hx
-        refine ⟨g.1 *ᵥ x, ?_, hc' x⟩
-        rw [← hg']
-        exact Set.mem_image_of_mem _ hx
-
-/-- Copy of SpecialFunctionsRankOneSymmetricSpaces 2.1. The maximal compact subgroup `K`. -/
-def rotationSubgroup (n : ℕ) : Subgroup (lorentzGroup n) where
-  carrier := {g | (g : Matrix.SpecialLinearGroup (Fin (n + 1)) ℝ).1 *ᵥ basePoint n = basePoint n}
-  mul_mem' := by
-    intro a b ha hb
-    simp only [Set.mem_ofPred_eq, Subgroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul,
-      ← Matrix.mulVec_mulVec] at *
-    rw [hb, ha]
-  one_mem' := by simp
-  inv_mem' := by
-    intro g hg
-    simp only [Set.mem_ofPred_eq] at *
-    conv_lhs => rw [← hg]
-    rw [Matrix.mulVec_mulVec, ← Matrix.SpecialLinearGroup.coe_mul, ← Subgroup.coe_mul,
-      inv_mul_cancel]
-    simp
-
-/-- Copy of SpecialFunctionsRankOneSymmetricSpaces 2.2. The chart `y ↦ (√(1 + |y|²), y)`. -/
-def hyperboloidChart (n : ℕ) (y : Fin n → ℝ) : Fin (n + 1) → ℝ :=
-  Fin.cons (Real.sqrt (1 + ∑ i, y i ^ 2)) y
-
-/-- Copy of SpecialFunctionsRankOneSymmetricSpaces 2.2. The Riemannian volume of `ℍⁿ`. -/
-def hyperbolicMeasure (n : ℕ) : Measure (Fin (n + 1) → ℝ) :=
-  ((volume : Measure (Fin n → ℝ)).withDensity fun y =>
-    ENNReal.ofReal (Real.sqrt (1 + ∑ i, y i ^ 2))⁻¹).map (hyperboloidChart n)
-
-/-- Copy of SpecialFunctionsRankOneSymmetricSpaces 2.2. The area of the unit sphere `S^{n−1}`. -/
-def sphereArea (n : ℕ) : ℝ := 2 * π ^ ((n : ℝ) / 2) / Real.Gamma ((n : ℝ) / 2)
 
 /-! ## Layer 1: the group, frames and lattice quotients -/
 
@@ -156,11 +79,6 @@ an invariant probability on `G ⧸ Γ`, the convention of ProbabilisticAndMetric
 def IsLattice : Prop :=
   DiscreteTopology Γ ∧ ∃ D : Set (Fin (n + 1) → ℝ),
     IsFundamentalDomain Γ D (hyperbolicMeasure n) ∧ hyperbolicMeasure n D < ∞
-
-/-- `Γ` is virtually torsion free: some finite-index subgroup has no nontrivial elements of
-finite order. -/
-def IsVirtuallyTorsionFree : Prop :=
-  ∃ Γ' ≤ Γ, Γ'.FiniteIndex ∧ ∀ γ ∈ Γ', IsOfFinOrder γ → γ = 1
 
 /-- The homogeneous space `Γ\G`, the oriented orthonormal frame bundle of `Γ\ℍⁿ` (README §1.5). -/
 abbrev FrameSpace := Quotient (QuotientGroup.rightRel Γ)
@@ -218,13 +136,13 @@ theorem hardy_cusp {ρ : ℝ} (hρ : 0 ≤ ρ) {u : ℝ → ℝ} (hu : ContDiff 
 /-! ## Layer 6: exponential mixing -/
 
 /-- README 6.2 (Moore; Kahn–Markovic, Theorem 4.2 and the Remark after it; the cusped form used by
-Kahn–Wright). For `n = 2, 3`, every virtually torsion-free lattice `Γ < SO₀(n, 1)` (compact
-quotient or not) and every Hölder exponent `θ ∈ (0, 1]`, there are `C, q > 0` such that for all
-continuous `f, g` on `Γ\G` with `|f| ≤ B_f`, `|f(xh) − f(x)| ≤ L_f δ(h)^θ` for `δ(h) ≤ 1` (and
-likewise for `g`), and every `t ∈ ℝ`, the correlation of `f ∘ g_t` and `g` is at most
+Kahn–Wright). For `n = 2, 3`, every lattice `Γ < SO₀(n, 1)` (compact quotient or not; virtually
+torsion free by README §4.5) and every Hölder exponent `θ ∈ (0, 1]`, there are `C, q > 0` such
+that for all continuous `f, g` on `Γ\G` with `|f| ≤ B_f`, `|f(xh) − f(x)| ≤ L_f δ(h)^θ` for
+`δ(h) ≤ 1` (and likewise for `g`), and every `t ∈ ℝ`, the correlation of `f ∘ g_t` and `g` is at most
 `C e^{−q|t|} (B_f + L_f)(B_g + L_g)`. -/
 theorem exponential_mixing_holder (hn : n = 2 ∨ n = 3) (hΓ : IsLattice Γ)
-    (hΓ' : IsVirtuallyTorsionFree Γ) (μ : Measure (FrameSpace Γ)) [IsProbabilityMeasure μ]
+    (μ : Measure (FrameSpace Γ)) [IsProbabilityMeasure μ]
     (hμ : ∀ h, MeasurePreserving (rightAct Γ h) μ μ) {θ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1) :
     ∃ C q : ℝ, 0 < C ∧ 0 < q ∧
       ∀ (f g : FrameSpace Γ → ℂ) (Bf Lf Bg Lg : ℝ), Continuous f → Continuous g →
@@ -237,7 +155,8 @@ theorem exponential_mixing_holder (hn : n = 2 ∨ n = 3) (hΓ : IsLattice Γ)
           C * Real.exp (-q * |t|) * (Bf + Lf) * (Bg + Lg) :=
   sorry
 
-/-- README 6.4. Effective counting: for `Γ` cocompact (any `n ≥ 2`), there is `δ > 0` with
+/-- README 6.4. Effective counting: for `Γ` cocompact (any `n ≥ 2`; virtually torsion free by
+Selberg's lemma, README §4.5), there is `δ > 0` with
 `#{γ : d(x, γy) ≤ R} = vol(B_R)/vol(D) + O(e^{(n−1)(1−δ)R})`. -/
 theorem card_dist_le_sub_ballVolume_isBigO (hn : 2 ≤ n) [DiscreteTopology Γ]
     {D : Set (Fin (n + 1) → ℝ)} (hD : IsFundamentalDomain Γ D (hyperbolicMeasure n))

@@ -14,23 +14,25 @@ quantitative through the representation theory of `G`, in full for `n = 2` and `
   cocompact the horospherical flows are uniquely ergodic.
 - *Eskin–McMullen counting.* For every lattice `Γ` and all `x, y ∈ ℍⁿ`,
   `#{γ ∈ Γ : d(x, γy) ≤ R} ~ vol(B_R)/vol(Γ\ℍⁿ)`; with a power-saving error term when `Γ` is
-  cocompact, and for every lattice when `n = 2, 3`.
+  cocompact, and for every lattice when `n = 2, 3` (lattices being finitely generated, hence
+  virtually torsion free by Selberg's lemma).
 - *Spectral gap.* A finite-area hyperbolic surface or finite-volume hyperbolic 3-manifold (and a
   closed hyperbolic manifold of any dimension) satisfies a Poincaré inequality
   `λ₁(M) ∫ |F − F̄|² ≤ ∫ |∇F|²` with `λ₁(M) > 0`; cusps are handled by a Hardy inequality.
 - *Effective decay of matrix coefficients.* For `n = 2, 3` and every unitary representation `π`
-  of `G` whose `K`-invariant vectors satisfy the Casimir bound `⟨Ωv, v⟩ ≥ (ρ² − σ₀²)‖v‖²`,
+  of `G` on a separable Hilbert space whose `K`-invariant vectors satisfy the Casimir bound
+  `⟨Ωv, v⟩ ≥ (ρ² − σ₀²)‖v‖²`,
   `ρ = (n − 1)/2`, `0 ≤ σ₀ < ρ`: `|⟨π(a_t)v, w⟩| ≤ C(1 + |t|) e^{−(ρ−σ₀)|t|} S(v) S(w)`, with
   `S` a Sobolev norm of order four in the directions of the maximal compact subgroup `K`.
-- *Exponential mixing of the frame flow (Moore; Kahn–Markovic, Theorem 4.2).* For every
-  virtually torsion-free lattice `Γ` in `PSL(2, ℂ)` or `PSL(2, ℝ)`, compact quotient or not, there
-  are `C, q > 0` with `|∫ ψ(x a_t) φ(x) dμ − ∫ψ dμ ∫φ dμ| ≤ C e^{−q|t|} ‖ψ‖_{C¹} ‖φ‖_{C¹}` for all
-  bounded `C¹` (indeed Hölder) functions on the frame bundle, `μ` the Liouville probability.
+- *Exponential mixing of the frame flow (Moore; Kahn–Markovic).* For every lattice `Γ` in
+  `PSL(2, ℂ)` or `PSL(2, ℝ)`, compact quotient or not, there are `C, q > 0` with
+  `|∫ ψ(x a_t) φ(x) dμ − ∫ψ dμ ∫φ dμ| ≤ C e^{−q|t|} ‖ψ‖_{C¹} ‖φ‖_{C¹}` for all bounded `C¹`
+  (indeed Hölder) functions on the frame bundle, `μ` the invariant probability.
 - *Connections and orthogeodesics.* Counts of geodesic segments joining two small sets of frames,
-  of orthogeodesics between short arcs on a closed surface (Kahn–Markovic, Ehrenpreis paper,
-  Theorem 3.2), and of connections between closed geodesics of a finite-volume hyperbolic
-  3-manifold with equidistributed feet and complex length (Kahn–Wright, Theorem 3.2), each with an
-  exponentially small relative error; and Margulis's count of closed geodesics with holonomy.
+  of orthogeodesics between short arcs on a closed surface (Kahn–Markovic's Ehrenpreis paper),
+  and of connections between closed geodesics of a finite-volume hyperbolic 3-manifold with
+  equidistributed feet and complex length (Kahn–Wright), each with an exponentially small
+  relative error; and Margulis's count of closed geodesics with holonomy.
 
 The roadmap builds on ProbabilisticAndMetricNumberTheory §4.9a, which proves the Howe–Moore
 theorem and Moore's ergodicity theorem; on SpecialFunctionsRankOneSymmetricSpaces, which owns
@@ -90,6 +92,14 @@ Layer 7 into the counting theorems used by the good-pants method.
   the Haar probability of `K`, `m` SpecialFunctionsRankOneSymmetricSpaces' `hyperbolicMeasure n`
   and `g_x` any element with `g_x o = x`. Then `vol(Γ\G) := m_G`-covolume of `Γ` equals the
   orbifold volume `vol(Γ\ℍⁿ)`.
+- **Liouville measure.** `vol(SO(n)) := vol(S^{n−1})·vol(SO(n−1))`, with `vol(SO(1)) = 1`, so
+  `vol(SO(2)) = 2π` and `vol(SO(3)) = 8π²` (unit sphere area `4π` times circle length `2π`). The
+  Liouville measure is `Λ = vol(SO(n))·m_G` on `G`, and on `Γ\G` it is
+  `Λ = vol(SO(n))·vol(Γ\G)·μ_Γ`, so `Λ(Γ\G) = vol(SO(n))·vol(Γ\ℍⁿ)`: for a surface `S`,
+  `Λ(T¹S) = 2π·area(S) = 4π²|χ(S)|`, and for a 3-manifold `M`, `Λ(F(M)) = 8π² vol(M)`. It is the
+  measure in which each fibre `SO(n)` carries the volume of its bi-invariant metric with
+  unit-speed rotations. Every constant below (`32π²`, `4π²|χ|`, `8π²|χ|`) is stated against this
+  `Λ`; "normalized" means `μ_Γ = Λ/Λ(Γ\G)`.
 - **Flows.** The frame flow is `g_t(x) = x a_t` on `Γ\G`. The geodesic flow is the induced flow on
   `Γ\G/M`, the unit tangent bundle (§1.3). The horocycle flows are the right actions of `N^±`.
   For `n = 2`, `M` is trivial and the frame flow is the geodesic flow.
@@ -138,8 +148,9 @@ ProbabilisticAndMetricNumberTheory §4.9a's `howe_moore` and `moore_ergodicity` 
   is disconnected.
 
 *Needs:* SpecialFunctionsRankOneSymmetricSpaces §2.1; RealSemisimpleLieGroups §0.4; Tau Ceti
-`TauCeti.lieGroup_chartedSpaceOfIsSliceChart`, `TauCeti.Lie` closed-subgroup Lie algebra
-(`Geometry/Lie/Subgroup/Comap.lean`); Mathlib `Matrix.SpecialLinearGroup`, `NormedSpace.exp`.
+`TauCeti.lieGroup_chartedSpaceOfIsSliceChart`, `lieSubalgebraOfSubgroup`
+(`TauCeti/Geometry/Lie/Subgroup/LieAlgebra.lean`), `lieSubalgebraOfSubgroupComapEquiv`; Mathlib
+`Matrix.SpecialLinearGroup`, `NormedSpace.exp`.
 
 ### 1.2 The subgroups `K, A, M, N^±`, the decompositions and Haar measure
 
@@ -151,7 +162,8 @@ Prove:
 - The Cartan decomposition `G = K A⁺ K`, `A⁺ = {a_t : t ≥ 0}`, with `t = d(o, g o)` unique
   (SpecialFunctionsRankOneSymmetricSpaces §2.1 proves it in coordinates); the Iwasawa
   decomposition `G = N⁻ A K` with unique factors; and the big cell: the product map
-  `N⁻ × A × M × N⁺ → G` is a diffeomorphism onto an open dense set containing `1`.
+  `N⁻ × A × M × N⁺ → G` is a diffeomorphism onto an open dense set containing `1`, and so, by
+  inversion and since `AM` normalizes `N⁻`, is `N⁺ × N⁻ × A × M → G`.
 - Haar measure in these coordinates: for `f ≥ 0` measurable,
   `∫_G f dm_G = ω_{n−1} ∫_K ∫_0^∞ ∫_K f(k a_t k') sinh^{n−1}t dk dt dk'` (from
   SpecialFunctionsRankOneSymmetricSpaces §2.2's polar coordinates), and
@@ -181,8 +193,8 @@ on `T_{go}ℍⁿ = (g o)^⊥`, and every positively oriented orthonormal frame a
 - `g N^± o` are the horospheres through `g o` with centres `g(e₀ ∓ e₁)` on the sphere at infinity,
   and the `N⁻`-orbit of `g` is the strong stable leaf of the frame flow: `d(g u a_t, g a_t) → 0`
   as `t → +∞` for `u ∈ N⁻`, for any left-invariant metric;
-- the measure `m_G` is the Liouville measure of `F⁺(ℍⁿ)` (Riemannian volume of `ℍⁿ` times the
-  Haar probability of the fibre `SO(n)`).
+- the measure `m_G` is the Riemannian volume of `ℍⁿ` times the Haar probability of the fibre
+  `SO(n)`, and `Λ = vol(SO(n))·m_G` (Conventions) is the Liouville measure of `F⁺(ℍⁿ)`.
 
 For a uniform frame picture with the hyperboloid replaced by Tau Ceti's upper half-space and
 half-plane in dimensions 3 and 2, see §1.4.
@@ -211,7 +223,13 @@ necessary), the upper unipotent matrices to `N⁻`, the lower to `N⁺`, and, fo
 the diagonal unitary matrices `diag(e^{iθ/2}, e^{−iθ/2})` to `M`. Construction: `ι₃` is the action
 of `SL(2, ℂ)` on Hermitian `2 × 2` matrices `X ↦ gXg*` in the basis `(1, σ₁, σ₂, σ₃)`, whose
 quadratic form `det` is `[·, ·]` (NoncompactQuantumSymmetry Layer 3, `M0.RealLorentzExport`,
-and Tau Ceti's `realSpinThreeOneEquivSpecialLinear`); `ι₂` is its restriction to real matrices
+and Tau Ceti's `realSpinThreeOneEquivSpecialLinear`). NoncompactQuantumSymmetry builds
+`SO₀(3, 1)` on `(Fin 1 ⊕ Fin 3) → ℝ` with `η = indefiniteDiagonal (Fin 1) (Fin 3) ℝ`; prove that
+conjugation by the coordinate equivalence `Fin 4 ≃ Fin 1 ⊕ Fin 3` (`finSumFinEquiv`, time
+coordinate first), which carries `η` to the matrix of `[·, ·]`, is an isomorphism of topological
+groups from its group onto `lorentzGroup 3`, compatible with the two maps from `SL(2, ℂ)`, so
+that its CCR and unitary-dual statements transport to `G_3`; `ι₂` is its restriction to real
+matrices
 acting on real symmetric matrices. Transport: a discrete subgroup `Γ < PSL(2, ℂ)` with
 `Γ.IsCofiniteKleinian` (Tau Ceti) maps to a lattice of `G_3`, and conversely; likewise
 `Subgroup.IsCofinite` for Fuchsian groups (Tau Ceti) and lattices of `G_2`. Under these maps the
@@ -234,7 +252,8 @@ FuchsianOrbifolds §2.1; Tau Ceti `TauCeti.UpperHalfSpace`, `pslToIsom`,
 
 For a discrete `Γ < G` prove:
 - `Γ\G` is Hausdorff, locally compact and second countable, the right action is continuous, and
-  the projection `G → Γ\G` is a covering map when `Γ` is torsion free (transported from
+  the projection `G → Γ\G` is a covering map, `Γ` acting freely on `G` by left multiplication;
+  `ℍⁿ → Γ\ℍⁿ` is a covering exactly when `Γ` is torsion free (transported from
   ProbabilisticAndMetricNumberTheory §4.9a's topology of `G ⧸ Γ` through
   `QuotientGroup.quotientRightRelEquivQuotientLeftRel`);
 - `Γ` is a lattice iff it has a measurable fundamental domain in `ℍⁿ` of finite `m`-measure, and
@@ -242,21 +261,33 @@ For a discrete `Γ < G` prove:
   `m_G` restricted to a fundamental domain and normalized, and is invariant under the right action
   (ProbabilisticAndMetricNumberTheory §4.9a `lattice_invariant_probability_unique`, transported);
 - for torsion-free `Γ`, `M = Γ\ℍⁿ` is a complete hyperbolic manifold, `Γ\G` is its oriented
-  orthonormal frame bundle with Liouville measure `vol(Γ\G)·μ_Γ`, and `Γ\G/M` its unit tangent
+  orthonormal frame bundle with Liouville measure `Λ = vol(SO(n))·vol(Γ\G)·μ_Γ`, and `Γ\G/M` its
+  unit tangent
   bundle; `M` has finite volume iff `Γ` is a lattice, and is compact iff `Γ\G` is compact
   (GeometricTopology §7.1);
 - injectivity radius: for every compact `Q ⊂ Γ\G` there is `r > 0` such that `h ↦ xh` is injective
   on the `δ`-ball `{δ(h) < r}` for every `x ∈ Q`; for cocompact `Γ` one `r` serves all `x`. For
-  `n = 2, 3` and torsion-free `Γ`, `r` is bounded below by `c_n e^{−ht(x)}`, where `ht` is the
-  height in the cusp neighbourhoods of §4.4 (zero on the thick part).
+  `n = 2, 3` and torsion-free `Γ`, `r` is bounded below by `c_Γ e^{−ht(x)}`, where `ht` is the
+  height in the cusp neighbourhoods of §4.4 (zero on the compact core), and `c_Γ` depends on `Γ`
+  through the shortest closed geodesic in the core;
+- finite generation: every cocompact lattice of `G_n`, and every lattice of `G_2` and `G_3`, is
+  finitely generated. Route: Macbeath's lemma (if `F ⊂ ℍⁿ` is open and connected, `ΓF = ℍⁿ` and
+  `{γ : γF ∩ F ≠ ∅}` is finite, that set generates `Γ`), applied for cocompact `Γ` to a
+  neighbourhood of a compact fundamental set, and for `n = 2, 3` to the union of a neighbourhood
+  of the compact core and, per cusp class, a horoball intersected with the preimage of a compact
+  fundamental set of the cusp stabilizer on its horosphere; the cusps of `Γ\ℍⁿ` come from the
+  Margulis lemma for `ℍⁿ` applied to the discrete group `Γ` (GeometricTopology §7.3) and, for
+  `n = 2`, from FuchsianOrbifolds §§3.3, 4.1. BallQuotientsAndComplexHyperbolicLattices §6.2 runs
+  the same route for complex hyperbolic lattices.
 
 **Checks.**
 - `PSL(2, ℤ)` is a non-cocompact lattice in `G_2` (through `ι₂`; FuchsianOrbifolds §2.1 and
   ProbabilisticAndMetricNumberTheory §4.9b give covolume `π/3`), so `vol(Γ\G) = π/3`.
 - Negative control: `Γ = {1}` is discrete but not a lattice, since `m(ℍⁿ) = ∞`.
 
-*Needs:* §1.3, §1.4; ProbabilisticAndMetricNumberTheory §4.9a; GeometricTopology §7.1; Mathlib
-`QuotientGroup.rightRel`, `QuotientGroup.quotientRightRelEquivQuotientLeftRel`,
+*Needs:* §1.3, §1.4; ProbabilisticAndMetricNumberTheory §4.9a; GeometricTopology §§7.1, 7.3;
+FuchsianOrbifolds §§3.3, 4.1; Mathlib `Group.FG`, `QuotientGroup.rightRel`,
+`QuotientGroup.quotientRightRelEquivQuotientLeftRel`,
 `MeasureTheory.IsFundamentalDomain`, `MeasureTheory.QuotientMeasureEqMeasurePreimage`.
 
 ### 1.6 The Koopman representation and smooth vectors
@@ -264,7 +295,10 @@ For a discrete `Γ < G` prove:
 Prove that `π_Γ` is a strongly continuous unitary representation of `G` on `L²(Γ\G, μ_Γ)` (Tau
 Ceti `lpKoopman` and `isUnitary_lpKoopman` for the right action, with strong continuity by
 `continuous_lpKoopman_apply`), preserving `L²₀`, with `L²₀` free of nonzero invariant vectors when
-`Γ` is a lattice (ProbabilisticAndMetricNumberTheory §4.9a, Koopman representations). Prove that
+`Γ` is a lattice: ProbabilisticAndMetricNumberTheory §4.9a proves this for its
+`scalarLpKoopman 2 μ` on `G ⧸ Γ` with the left action, and the measure-preserving homeomorphism
+`QuotientGroup.quotientRightRelEquivQuotientLeftRel` intertwines `π_Γ(h)` with that
+representation at `h⁻¹`, so the statement transports. Prove that
 every `f ∈ C_c^∞(Γ\G)` and every smooth `f` with all left-invariant derivatives bounded is a
 smooth vector (Tau Ceti `ContRepresentation.IsLieSmoothVector`), with
 `dπ_Γ(Z) f = Zf` for `Z ∈ 𝔤`; that `π_Γ` is the direct sum of the constants and `L²₀`; and that
@@ -313,7 +347,8 @@ For every lattice `Γ < G` prove:
 Prove that the right action of `G` on `(Γ\G, μ_Γ)` is mixing of every order in the sense of
 ClassicalErgodicTheory §1.2, and in particular that for every `k ≥ 1` and bounded measurable
 `f₀, …, f_k`, `∫ f₀(x) f₁(x a_{t₁}) ⋯ f_k(x a_{t_k}) dμ_Γ → ∏ ∫ fᵢ dμ_Γ` as `t₁` and every gap
-`t_{i+1} − t_i` tend to `+∞` (Mozes, Theorem 1). Route (Mozes): let `ν` be a weak-* limit of the
+`t_{i+1} − t_i` tend to `+∞` (Mozes). Route, through Ratner's theorem: let `ν` be a weak-* limit of
+the
 measures `(x ↦ (x g₀, …, x g_k))_* μ_Γ` on `(Γ\G)^{k+1}`, `g_i⁻¹g_j → ∞`; each two-dimensional
 marginal is `μ_Γ ⊗ μ_Γ` by mixing (§2.1), and the limit is invariant under a one-parameter
 unipotent subgroup of the diagonal obtained from the escaping displacements by the Mautner
@@ -331,15 +366,18 @@ force the product measure. A non-escaping subset of the displacements is handled
 ### 2.3 Local product structure and thickening
 
 Prove the uniform local product structure: there are `r₀ > 0` and `c ≥ 1`, depending on `n`, such
-that every `h` with `δ(h) < r₀` is uniquely `h = u⁻ a_s m u⁺` with `u^± ∈ N^±`, `m ∈ M`, all factors
-`c δ(h)`-close to `1`, and conversely. Then prove the thickening lemma, the basic tool of
-Layers 2, 6 and 7 (Margulis's argument): for `x ∈ Γ\G`, `ψ ∈ C_c(N⁺)` supported in the
-injectivity radius at `x`, and a bump `β ≥ 0` on `N⁻AM` of integral one supported in the
-`ε`-ball, the function `Ψ(x u⁻ a_s m u⁺) = β(u⁻ a_s m) ψ(u⁺)` on `Γ\G` satisfies, for Lipschitz
-`f` and `t ≥ 0`,
-`|∫_{N⁺} ψ(u) f(x u a_t) du − vol(Γ\G) ∫ Ψ(y) f(y a_t) dμ_Γ(y)| ≤ c ε ‖f‖_1 ∫ |ψ|`
-(the stable directions contract under `a_t`, and `a_{−t} (N⁻AM) a_t`-conjugation keeps the
-thickening `ε`-small). The constant is uniform for `x` in a compact set, and for all `x` when `Γ`
+that every `h` with `δ(h) < r₀` is uniquely `h = u⁻ a_s m u⁺`, and also uniquely
+`h = u⁺ u⁻ a_s m`, with `u^± ∈ N^±`, `m ∈ M`, all factors `c δ(h)`-close to `1`, and conversely
+(§1.2, both big cells). Then prove the thickening lemma, the basic tool of Layers 2, 6 and 7
+(Margulis's argument): for `x ∈ Γ\G`, `ψ ∈ C_c(N⁺)` supported in the injectivity radius at `x`,
+and a bump `β ≥ 0` on `P = N⁻AM` supported in the `ε`-ball, of integral one for the density of
+`m_G` in the coordinates `N⁺ × P`, the function `Ψ(x u⁺ b) = ψ(u⁺) β(b)` (`u⁺ ∈ N⁺`, `b ∈ P`) on
+`Γ\G` satisfies, for Lipschitz `f` and `t ≥ 0`,
+`|∫_{N⁺} ψ(u) f(x u a_t) du − vol(Γ\G) ∫ Ψ(y) f(y a_t) dμ_Γ(y)| ≤ c ε ‖f‖_1 ∫ |ψ|`.
+The stable factor stands to the right of `u⁺`: `x u⁺ b a_t = x u⁺ a_t · (a_{−t} b a_t)`, and
+conjugation by `a_t` contracts `N⁻` and fixes `AM`, so `a_{−t} b a_t` stays `cε`-close to `1`
+for all `t ≥ 0`, while the density of `m_G` is `1 + O(ε)` on the support. The constant is uniform
+for `x` in a compact set, and for all `x` when `Γ`
 is cocompact.
 
 **Checks.**
@@ -368,7 +406,8 @@ For cocompact `Γ`, prove that every Borel probability on `Γ\G` invariant under
 of `N⁺` is `μ_Γ`, and the same for `N⁻` (Furstenberg for `n = 2`; Bowen and Veech for every `n`),
 and that the ball averages `vol(B_R)⁻¹ ∫_{B_R} f(x u) du` over Euclidean balls of `N⁺ ≅ ℝ^{n−1}`
 converge to `∫ f dμ_Γ` uniformly in `x` for continuous `f`. Route: the conjugation
-`a_{−t} B_{e^t} a_t = B_1` turns a ball average at `x` into the horosphere average of §2.4 at
+`a_t B_{e^t} a_{−t} = B_1` (from `a_t u⁺(v) a_{−t} = u⁺(e^{−t}v)`) turns a ball average at `x` into
+the horosphere average of §2.4 at
 `x a_{−t}`, whose convergence is uniform in `x` on the compact space; an invariant probability
 `ν` is then the average of these, so `ν = μ_Γ` (ClassicalErgodicTheory §5.1, for an `ℝ^{n−1}`
 action in place of a map).
@@ -382,7 +421,8 @@ action in place of a map).
 
 ### 2.6 The wavefront lemma; equidistribution of spheres and of totally geodesic orbits
 
-Prove the wavefront lemma (Eskin–McMullen): for every neighbourhood `U` of `1` in `G` there is a
+Prove the wavefront lemma (Eskin–McMullen, Theorem 3.1): for every neighbourhood `U` of `1` in `G`
+there is a
 neighbourhood `V` of `1` with `V k a_t ⊂ K a_t U` for all `k ∈ K` and `t ≥ 0`. Route: near `1`,
 `G = K · (A M N⁻)` (§1.2), so `k⁻¹ v k = k₁ b` with `k₁ ∈ K` and `b ∈ AMN⁻` small, and
 `a_{−t} b a_t` stays in a fixed small neighbourhood because conjugation by `a_{−t}` contracts `N⁻`
@@ -394,8 +434,8 @@ prove, for every lattice `Γ`, `x = Γg`:
 - *totally geodesic orbits*: for `1 ≤ k ≤ n − 1` let `H = SO₀(k, 1)` embedded on the first `k + 1`
   coordinates, `c_t = exp(t X_{k+1})` the boost normal to `H`, and suppose `Γ ∩ gHg⁻¹` is a
   lattice in `gHg⁻¹`; then the orbit `x H` is closed, carries an `H`-invariant probability `ν`, and
-  `∫ f(y c_t) dν(y) → ∫ f dμ_Γ` as `t → ∞` (Eskin–McMullen, for affine symmetric subgroups;
-  Duke–Rudnick–Sarnak). For `n = 3`,
+  `∫ f(y c_t) dν(y) → ∫ f dμ_Γ` as `t → ∞` (Eskin–McMullen, Theorem 1.2, for affine symmetric
+  subgroups; Duke–Rudnick–Sarnak). For `n = 3`,
   `k = 2` these are closed totally geodesic surfaces pushed off by the normal geodesic flow.
 
 Route: thicken in the directions transverse to `K` (resp. `H`) by the wavefront lemma and apply
@@ -411,8 +451,8 @@ mixing (§2.1).
 
 For every lattice `Γ < G` and `x, y ∈ ℍⁿ`, prove
 `#{γ ∈ Γ : d(x, γ y) ≤ R} ~ vol(B_R) / vol(Γ\ℍⁿ)` as `R → ∞`, where
-`vol(B_R) = ω_{n−1} ∫_0^R sinh^{n−1} s ds` (Eskin–McMullen, the case `H = K` of their counting
-theorem; Lax–Phillips).
+`vol(B_R) = ω_{n−1} ∫_0^R sinh^{n−1} s ds` (Eskin–McMullen, Theorem 1.4 with `H = K`, the balls
+being well rounded in the sense of their Proposition 1.3; Lax–Phillips).
 Route: put `F_R(g₁, g₂) = Σ_γ 1_{B_R}(d(g₁ o, γ g₂ o))`; integrate against bumps in `x` and `y`
 and unfold: the result is `⟨π_Γ(·)P_x, P_y⟩` integrated over the ball, with `P` the periodized
 bumps; §2.6 (spheres) gives the main term, and the bumps are removed by the well-roundedness of the
@@ -553,17 +593,28 @@ Let `E = T × [0, ∞)` with `T` a compact flat `(n − 1)`-manifold and metric 
 `∫_0^∞ |u'|² e^{−2ρr} dr ≥ ρ² ∫_0^∞ |u|² e^{−2ρr} dr` for `u(0) = 0`, by writing
 `u = e^{ρr} w` and integrating by parts); (ii) for `F` with `∫_T F(·, r) = 0` for every `r`,
 `∫_E |∇F|² ≥ λ₁(T) ∫_E e^{2r} |F|²` with `λ₁(T) > 0` the first eigenvalue of the flat torus `T`
-(Poincaré on `T` in each slice by Parseval, `|∇_T F|²_{g} = e^{2r}|∇_T F|²_{g_T}`; `Γ` preserves
-orientation, so every cusp section is a torus: a circle for `n = 2`, a 2-torus for `n = 3`). For
-`F ∈ H¹(E)` and every `R ≥ 1`,
-`∫_{r ≥ R} |F|² ≤ C (∫_E |∇F|² + ∫_{0 ≤ r ≤ 1} |F|²)·(ρ⁻² + λ₁(T)⁻¹ e^{−2R})`, with `C` absolute.
+(the Poincaré inequality of `T` in each slice, with `|∇_T F|²_{g} = e^{2r}|∇_T F|²_{g_T}`; `Γ`
+preserves orientation, so every cusp section is a torus: a circle for `n = 2`, where this is
+Parseval, and a closed flat 2-torus for `n = 3`, where it is RiemannianGeometry R5c's Rayleigh
+characterization of the first positive eigenvalue); (iii) the tail estimate: for `F ∈ H¹(E)` and
+every `R ≥ 1`,
+`∫_{r ≥ R} |F|² ≤ C [(ρ⁻² + ρ⁻¹ + λ₁(T)⁻¹ e^{−2R}) ∫_E |∇F|² + e^{−2ρR} ‖F‖²_{H¹(0 ≤ r ≤ 1)}]`,
+with `C` depending only on `n` and `vol(T)`. Route for (iii): write `F = u + F'` with `u(r)` the
+mean of `F(·, r)` over `T` (the zero Fourier mode) and `F'` of mean zero in each slice; (ii)
+bounds the tail of `F'` by `λ₁(T)⁻¹ e^{−2R} ∫_E |∇F|²`. Split `u = u(R) + (u − u(R))` on
+`[R, ∞)`: (i), shifted to `[R, ∞)`, bounds `∫_R^∞ |u − u(R)|² e^{−2ρr}` by
+`ρ⁻² ∫_R^∞ |u'|² e^{−2ρr}`; Cauchy–Schwarz on `[1, R]` gives
+`|u(R)|² e^{−2ρR} ≤ 2|u(1)|² e^{−2ρR} + ρ⁻¹ ∫_1^R |u'|² e^{−2ρr}`, and
+`∫_R^∞ |u(R)|² e^{−2ρr} = (2ρ)⁻¹ |u(R)|² e^{−2ρR}`; the trace inequality on `[0, 1]` bounds
+`|u(1)|² ≤ C ‖F‖²_{H¹(0 ≤ r ≤ 1)}`. The tail tends to `0` as `R → ∞` uniformly on sets of `F`
+with `∫_E |∇F|²` small and `‖F‖_{H¹}` bounded, which is what §4.4 uses.
 
 **Checks.**
 - `ρ²` in (i) cannot be improved: `u(r) = r e^{ρr}` cut off at large `r` has Rayleigh quotient
   tending to `ρ²`; `ρ² = (n − 1)²/4` is the bottom of the essential spectrum of a cusp.
 
-*Needs:* Mathlib `integral_mul_deriv_eq_deriv_mul` (integration by parts),
-`tsum_sq_fourierCoeff` (Parseval on the circle, applied coordinatewise on the torus).
+*Needs:* RiemannianGeometry R5c; Mathlib `integral_mul_deriv_eq_deriv_mul` (integration by
+parts), `tsum_sq_fourierCoeff` (Parseval on the circle).
 
 ### 4.4 Finite-area surfaces and finite-volume 3-manifolds
 
@@ -572,40 +623,45 @@ thick–thin decomposition: `M` is a compact core `M_c` (a compact manifold with
 with finitely many disjoint cusps `E_j ≅ T_j × [0, ∞)` with the metric of §4.3 (GeometricTopology
 §7.3 for `n = 3`; FuchsianOrbifolds §§3.3, 4.1 for `n = 2`, `T_j` a circle). Define the height
 `ht(x)` as `r` on the cusps and `0` on `M_c`. Route by contradiction: if `F_k ∈ H¹`, `F̄_k = 0`,
-`‖F_k‖ = 1`, `‖∇F_k‖ → 0`, then by §4.3 applied to `χ F_k` (cutoff `χ` near the core boundary) the
-mass of `F_k` above height `R` is `≤ C(R)⁻¹`-small uniformly in `k`; on `{ht ≤ R + 1}`, a compact
-manifold with Lipschitz boundary, Rellich compactness (PDE §1.6, in finitely many charts) gives an
-`L²`-convergent subsequence, whose limit `F` has `∇F = 0`, so is constant, has mean `0` and norm
-`1`: a contradiction. Also prove the height profile used by Layers 6 and 7: `vol{ht ≥ h} ≤
-C_M e^{−(n−1)h}`.
+`‖F_k‖ = 1`, `‖∇F_k‖ → 0`, then by §4.3 (iii) applied to `F_k` on each cusp the mass of `F_k`
+above height `R` is at most `C(‖∇F_k‖² + e^{−2ρR})`, small for `R` and `k` large; on
+`{ht ≤ R + 1}`, a relatively compact domain with smooth boundary (horospherical tori), Rellich
+compactness of RiemannianGeometry R5c's carrier `W^{1,2}(D)` in `L²(D)` (PDE §1.6 in boundary
+charts) gives an `L²`-convergent subsequence, whose limit `F` has `∇F = 0`, so is constant, has
+mean `0` and norm `1`: a contradiction. Also prove the height profile used by Layers 6 and 7:
+`vol{ht ≥ h} ≤ C_M e^{−(n−1)h}`.
 
 **Checks.**
 - For `PSL(2, ℤ)\ℍ²` the bottom of the spectrum on `L²₀` is `λ₁ = 1/4 = ρ²`: the continuous
   spectrum starts at `1/4`, and every cusp form eigenvalue is at least `3π²/2 > 1/4` (MaassForms
   `levelOne_eigenvalue_ge`); so `σ₀ = 0` there, the tempered case.
 
-*Needs:* §4.1, §4.3; GeometricTopology §7.3; FuchsianOrbifolds §§3.3, 4.1; PDE §1.6.
+*Needs:* §4.1, §4.3; GeometricTopology §7.3; FuchsianOrbifolds §§3.3, 4.1; RiemannianGeometry
+R5c; PDE §1.6.
 
 ### 4.5 Finite-index subgroups; arithmetic examples
 
 Prove: if `Γ' ≤ Γ` has finite index then `L²₀(Γ\G)` embeds isometrically and `G`-equivariantly
 (after the scaling `[Γ : Γ']^{1/2}`) into `L²₀(Γ'\G)`, so `HasSphericalGap` passes from `Γ'` to
-`Γ`. Conclude: for every virtually torsion-free lattice `Γ` in `G_2` or `G_3`, and every cocompact
-virtually torsion-free lattice in `G_n`, `π_Γ` on `L²₀` has `HasSphericalGap` with some
-`c = ρ² − σ₀²`, `σ₀ < ρ`. Finitely generated lattices are virtually torsion free by Selberg's lemma
-(ResidualFinitenessAndSubgroupSeparability, Selberg's lemma; a remark, not a need).
+`Γ`. Prove that every lattice `Γ` of `G_2` or `G_3`, and every cocompact lattice of `G_n`, is
+virtually torsion free: it is finitely generated (§1.5) and lies in `GL(n + 1, ℝ)`, so Selberg's
+lemma (BallQuotientsAndComplexHyperbolicLattices §6.3, `selberg_lemma`, characteristic `0`) gives a
+torsion-free normal subgroup of finite index. Conclude: for every lattice `Γ` in `G_2` or `G_3`,
+and every cocompact lattice in `G_n`, `π_Γ` on `L²₀` has `HasSphericalGap` with some
+`c = ρ² − σ₀²`, `σ₀ < ρ` (§4.4, resp. §4.2, for a torsion-free subgroup of finite index, then the
+embedding above).
 
 **Checks.**
 - For a congruence subgroup `Γ ≤ SL(2, ℤ)`, CongruenceSpectralGap §5.3
   (`congruence_eigenvalue_bound`, `λ ≥ 21/100`) gives `σ₀ ≤ √(1/4 − 21/100) = 1/5 < ρ = 1/2`;
   §4.4 alone gives only some `σ₀ < 1/2`.
 
-*Needs:* §4.1, §4.2, §4.4.
+*Needs:* §1.5, §4.1, §4.2, §4.4; BallQuotientsAndComplexHyperbolicLattices §6.3.
 
 ### Dependencies
 
 Layer 4 uses Layers 1 and 3, RiemannianGeometry R5c, GeometricTopology §7.3, FuchsianOrbifolds
-§§3.3, 4.1 and PDE §§1.5–1.6.
+§§3.3, 4.1, PDE §1.6 and BallQuotientsAndComplexHyperbolicLattices §6.3.
 
 ## Layer 5: uniform decay for `n = 2, 3`
 
@@ -636,7 +692,13 @@ Prove: let `(X, ν)` be a measure space, `π` a unitary representation on a clos
 transitively on `X` (as `K/M`) and `f` lies in a `K`-invariant subspace of dimension `d` of a
 representation induced from a unitary representation of `M`, then
 `sup ‖f‖_V ≤ d^{1/2} ‖f‖_{L²(K/M)}` (`Σ_i ‖e_i(x)‖²` over an orthonormal basis is `K`-invariant,
-hence constant, equal to `d`).
+hence constant, equal to `d`). Finally prove the positive-kernel form: let `(X, ν)` be a
+probability space and `π` a representation on functions on `X` of the form
+`(π(g)F)(x) = c(g, x) F(g⁻¹·x)` with `c > 0` (a positive cocycle times composition), unitary for
+a Hermitian form `⟨F, F'⟩_A = ∫∫ k(x, y) F(y) conj(F'(x)) dν dν` whose kernel `k ≥ 0` is
+pointwise nonnegative. Then for bounded `F₁, F₂`,
+`|⟨π(g)F₁, F₂⟩_A| ≤ ⟨π(g)|F₁|, |F₂|⟩_A ≤ sup|F₁| sup|F₂| ⟨π(g)1, 1⟩_A`, both inequalities
+because every factor in the double integral is nonnegative.
 
 *Needs:* none beyond Mathlib (`MeasureTheory.Lp`, `inner`).
 
@@ -645,7 +707,10 @@ hence constant, equal to `d`).
 For the unitary principal series of `G_3` (NoncompactQuantumSymmetry Layer 7, `M4.Lorentz`,
 parameters `(m, iν)` with `m` even, transported by `ι₃`) and of `G_2` (spherical principal series
 of SpecialFunctionsRankOneSymmetricSpaces §3.4), realize them in the compact picture on
-`L²(K ×_M χ_m)` and prove, by §5.2 with `π₀ = π_0` the spherical principal series at `λ = 0` and
+`L²(K ×_M χ_m)`, where NoncompactQuantumSymmetry's label `m` is the character
+`diag(e^{iθ}, e^{−iθ}) ↦ e^{imθ}` of the diagonal of `SU(2)`; under `ι₃`, `M ≅ SO(2)` is the
+image of `diag(e^{iθ/2}, e^{−iθ/2})`, so `χ_m` is the character of `M` of index `m/2`. Prove, by
+§5.2 with `π₀ = π_0` the spherical principal series at `λ = 0` and
 `h₀ = 1` (`⟨π_0(g)1, 1⟩ = Ξ(g)`): for `K`-isotypic `v, w` of types `τ, τ'`,
 `|⟨π(g)v, w⟩| ≤ (dim τ dim τ')^{1/2} Ξ(g) ‖v‖ ‖w‖`. Identify this compact picture with
 NoncompactQuantumSymmetry's carrier by its stated intertwiner.
@@ -662,8 +727,11 @@ For `0 < σ < ρ` and `π_{−iσ}` realized as in SpecialFunctionsRankOneSymmet
 functions on `S^{n−1}` with the invariant form `⟨A F, F'⟩` of positive kernel
 `c_σ |b − b'|^{−2(ρ−σ)}`, normalized by `A1 = 1`: prove (Funk–Hecke) that `A` acts on spherical
 harmonics of degree `ℓ` by `a_ℓ(σ) = Γ(ℓ + ρ − σ) Γ(ρ + σ) / (Γ(ℓ + ρ + σ) Γ(ρ − σ))`, and
-`a_ℓ(σ) ≥ c_n(σ₀) (1 + ℓ)^{−2σ₀}` for `σ ≤ σ₀ < ρ`. Then §5.2 with `π₀ = π_{−iσ}` itself (positive
-kernel, positive multiplier) gives, for `K`-isotypic `v, w` of degrees `ℓ, ℓ'`,
+`a_ℓ(σ) ≥ c_n(σ₀) (1 + ℓ)^{−2σ₀}` for `σ ≤ σ₀ < ρ`. The action is a positive cocycle (a power
+of the Poisson kernel) times composition, so the positive-kernel form of §5.2 gives
+`|⟨π_{−iσ}(g)Y, Y'⟩_A| ≤ sup|Y| sup|Y'| φ_{−iσ}(g)`; for `Y` of degree `ℓ`, the `K`-finite sup
+bound of §5.2 and Funk–Hecke give `sup|Y| ≤ (dim τ_ℓ)^{1/2} ‖Y‖_{L²} =
+(dim τ_ℓ)^{1/2} a_ℓ(σ)^{−1/2} ‖Y‖_A`. Hence, for `K`-isotypic `v, w` of degrees `ℓ, ℓ'`,
 `|⟨π_{−iσ}(g)v, w⟩| ≤ C_n(σ₀) (dim τ_ℓ dim τ_{ℓ'})^{1/2} (1 + ℓ)^{σ₀} (1 + ℓ')^{σ₀} φ_{−iσ}(g) ‖v‖ ‖w‖`.
 
 **Checks.**
@@ -725,8 +793,8 @@ the gap), hence to be neither trivial nor `π_{−iσ}` with `σ > σ₀` (these
 Cauchy–Schwarz, and sum with §5.1.
 
 **Checks.**
-- On `L²(G_n)` (the regular representation) the gap holds with `σ₀ = 0`, and the bound is the
-  Cowling–Haagerup–Howe bound of rate `ρ`, up to the factor `(1 + |t|)`.
+- On `L²(G_n)` (the regular representation) the gap holds with `σ₀ = 0`, and the bound is of
+  exactly the Cowling–Haagerup–Howe order, since `Ξ(a_t) ≍ (1 + |t|) e^{−ρ|t|}`.
 
 *Needs:* §3.2, §5.1, §5.6; NoncompactQuantumSymmetry Layers 3, 5.
 
@@ -739,38 +807,45 @@ SpecialFunctionsRankOneSymmetricSpaces §3.4.
 
 ### 6.1 Exponential mixing in Sobolev form
 
-For `n = 2, 3` and every virtually torsion-free lattice `Γ < G_n` (cocompact or not), with
+For `n = 2, 3` and every lattice `Γ < G_n` (cocompact or not), with
 `σ₀ = σ₀(Γ) < ρ` from §4.5, prove: for `f, g ∈ L²(Γ\G)` with finite `K`-Sobolev norms,
 `|corr_t(f, g)| ≤ C_n(σ₀) (1 + |t|) e^{−(ρ−σ₀)|t|} S(f₀) S(g₀)`, from §5.7 applied to `π_Γ` on
 `L²₀`. For every `n` and every `K`-invariant `f, g` (functions on `Γ\ℍⁿ`) with `Γ` cocompact or
-(`n = 2, 3`) a lattice, prove the same with `S` replaced by the `L²` norm and the constant of §3.3.
+(`n = 2, 3`) any lattice, the spherical gap coming from §4.5, prove the same with `S` replaced by
+the `L²` norm and the constant of §3.3.
 
 *Needs:* §4.5, §5.7, §3.3.
 
 ### 6.2 Exponential mixing for Hölder and `C¹` functions
 
-For `n = 2, 3`, every virtually torsion-free lattice `Γ < G_n` and `θ ∈ (0, 1]`, prove: there are
+For `n = 2, 3`, every lattice `Γ < G_n` and `θ ∈ (0, 1]`, prove: there are
 `C, q > 0` (`q` depending only on `n`, `θ` and `σ₀(Γ)`) such that for all `f, g : Γ\G → ℂ` with
 `‖f‖_θ, ‖g‖_θ < ∞` and all `t ∈ ℝ`,
 `|∫ f(x a_t) conj(g(x)) dμ_Γ − ∫f dμ_Γ · conj(∫g dμ_Γ)| ≤ C e^{−q|t|} ‖f‖_θ ‖g‖_θ`.
 Route: convolve on the right with a smooth bump `β_ε` on `G` of radius `ε`:
-`‖f − f ∗ β_ε‖_∞ ≤ c ε^θ ‖f‖_θ` and `S(f ∗ β_ε) ≤ c ε^{−8} ‖f‖₂` (four `K`-derivatives, two per
-factor of `(1 + Ω_K)`, fall on `β_ε`); apply §6.1 and take `ε = e^{−(ρ−σ₀)|t|/(8 + 2θ)}`.
+`‖f − f ∗ β_ε‖_∞ ≤ c ε^θ ‖f‖_θ` and `S(f ∗ β_ε) ≤ c ε^{−4} ‖f‖₂` (`(1 + Ω_K)²` has order four,
+and each derivative falling on `β_ε` costs `ε^{−1}` in `L¹(G)`); apply §6.1 to both smoothed
+functions, so the main error is `C(1 + |t|) e^{−(ρ−σ₀)|t|} ε^{−8}`, and take
+`ε = e^{−(ρ−σ₀)|t|/(8 + θ)}`: every `q < (ρ − σ₀)θ/(8 + θ)` works.
 Corollaries:
 - *(Kahn–Markovic, Theorem 4.2.)* For a closed hyperbolic 3-manifold `M = Γ\ℍ³` and `C¹`
   functions `ψ, φ` on the frame bundle `F(M) = Γ\PSL(2, ℂ)` with Liouville measure `Λ`,
   `|Λ(F(M)) ∫ (g_r^*ψ) φ dΛ − ∫ψ dΛ ∫φ dΛ| ≤ C e^{−q|r|}` with `C` depending only on the `C¹`
-  norms; the Hölder version is the Remark after it.
+  norms; the Hölder version is the Remark after it. Both sides scale by the square of any
+  rescaling of `Λ`, so the statement does not depend on the normalization.
 - *(Cusped form.)* The same for every complete finite-volume hyperbolic 3-manifold, with `C`
   depending only on `M` and the `C¹` (or Hölder) norms of `ψ, φ`, not on their supports. This is
-  the form in which Kahn–Wright (Section 3) apply mixing, through the counting of §7.5; Cooper–Futer
-  use no mixing on cusped manifolds (they apply the closed Kahn–Markovic theorem after Dehn
-  filling, Theorem 1.5 and its proof).
+  the input of the counting of §7.5, which Kahn–Wright's surface subgroup paper quotes in its §3
+  from their *Counting connections in a locally symmetric space* (Theorem 3.11 there); the
+  surface subgroup paper applies no mixing statement directly. Cooper–Futer use no mixing on
+  cusped manifolds: they apply the closed Kahn–Markovic theorem after Dehn filling (their
+  Theorem 1.5 and its proof).
 - *(Ehrenpreis paper, Appendix 2.)* For a closed hyperbolic surface `S`, the geodesic flow on
   `T¹S = Γ\PSL(2, ℝ)` satisfies
-  `|∫ ((g_t)_*α) f dΛ − ∫α dΛ ∫f dΛ| ≤ C e^{−qt} ‖α‖_{C¹} ‖f‖_{C¹}` (Λ normalized to total mass
-  `1`), the form used in the proof of Theorem 11.1 there; also the "uniform mixing for uniformly
-  `C^∞` functions" in the proof of their Lemma 3.1 (the Connection Lemma).
+  `|∫ ((g_t)_*α) f dμ_Γ − ∫α dμ_Γ ∫f dμ_Γ| ≤ C e^{−qt} ‖α‖_{C¹} ‖f‖_{C¹}` (the paper's `Λ`
+  normalized to total mass `1`, which is `μ_Γ`), the form used in the proof of Theorem 11.1 there;
+  also the "uniform mixing for uniformly `C^∞` functions" in the proof of their Lemma 3.1 (the
+  Connection Lemma).
 
 **Checks.**
 - `t ≤ 0` is covered: `a_{−t} = w a_t w⁻¹` with `w ∈ K` (rotation by `π` in the `(e₁, e₂)`-plane),
@@ -778,7 +853,7 @@ Corollaries:
 - Negative control: without the spectral gap no uniform rate exists; for the sequence of
   congruence covers this is uniform (§4.5 Check), for a sequence of covers with `λ₁ → 0` it is not.
 
-*Needs:* §6.1; §1.5.
+*Needs:* §6.1; §1.5; §4.5.
 
 ### 6.3 Effective equidistribution of horospheres and spheres
 
@@ -793,7 +868,7 @@ and `Γ` cocompact (from §6.1's spherical case), and for all Lipschitz `f` when
 
 ### 6.4 Effective lattice point counting
 
-For `Γ` cocompact (any `n`), or `n = 2, 3` and `Γ` virtually torsion-free, prove: there is
+For `Γ` cocompact (any `n`), or `n = 2, 3` and `Γ` any lattice, prove: there is
 `δ > 0` with `#{γ ∈ Γ : d(x, γy) ≤ R} = vol(B_R)/vol(Γ\ℍⁿ) + O(e^{(n−1)(1−δ)R})`, the implied
 constant uniform for `x, y` in compact sets. Route: §2.7's smoothing with bumps of radius
 `e^{−δ'R}` and the spherical decay §6.1 in place of §2.6.
@@ -845,7 +920,8 @@ vectors), while the sum tends to `1`.
 For `n = 2`: for a closed hyperbolic surface `S`, a unit-speed geodesic arc `α` and its unit
 normal field `α̂`, prove (Ehrenpreis paper, Theorem 11.1) that for `C¹` functions `f` on `T¹S`,
 `|a⁻¹ ∫_0^a f(g_t α̂(s)) ds − ∫ f dΛ| ≤ C e^{−qt/5}(1 + a⁻¹) ‖f‖_{C¹}` for `a ≥ C₁e^{−qt}`, `Λ`
-normalized, and its consequence Theorem 11.2 for counting the crossings of `g_t α̂` with a small
+normalized (that is, `μ_Γ`), and its consequence Theorem 11.2 for counting the crossings of `g_t α̂`
+with a small
 transversal surface. For `n = 3`: for a closed geodesic `γ` of a finite-volume `M`, the unit normal
 bundle `N¹(γ)` pushed by the frame flow (frames `(p, u, γ')` with `u ⊥ γ'`) equidistributes in
 `F(M)` at an exponential rate, uniformly over `γ` provided the test functions are supported below
@@ -860,7 +936,8 @@ Ehrenpreis paper), then §6.2.
 For a closed hyperbolic surface `S` and oriented geodesic arcs `A`, `B` of lengths `a`, `b`, let
 `Conn_{A,B}(L₀, L₁)` be the geodesic segments of length in `[L₀, L₁]` from the right side of `A`
 to the left side of `B`, orthogonal to both. Prove (Ehrenpreis paper, Theorem 3.2, proved there as
-Theorem 11.3): there are `C, q > 0` depending only on `S` such that for `δ = e^{−qL}` and
+Theorem 11.3, which states it with `δ = e^{−qL/40}`, the same statement after renaming `q`):
+there are `C, q > 0` depending only on `S` such that for `δ = e^{−qL}` and
 `a = b = δ²`, `#Conn_{A,B}(L, L + δ²) = (8π²|χ(S)|)⁻¹ δ⁶ e^L (1 + O(δ))`. Equivalently the count is
 `a b h cosh L / Λ(T¹S)(1 + O(δ))` with `h = δ²` and `Λ(T¹S) = 2π·area(S) = 4π²|χ(S)|`. Route: §7.3
 with bump functions `f^±` squeezing the indicator of the target strip.
@@ -877,9 +954,14 @@ geodesic segment `α` meeting `γ₀` and `γ₁` orthogonally at its ends; it d
 `I(α) = (n₀(α), n₁(α), w(α)) ∈ I(γ₀, γ₁) = N¹(γ₀) × N¹(γ₁) × ℂ/2πiℤ`, with `nᵢ` the inward unit
 normals at the feet and `w = ℓ(α) + iθ(α)`, `θ` the angle between the tangent of `γ₁` and the
 parallel transport of the tangent of `γ₀` along `α`. Give `I(γ₀, γ₁)` the measure
-`ds₀ dθ₀ ds₁ dθ₁ dθ · e^{2ℓ} dℓ` (arc length and angle on each `N¹(γᵢ)`) and the product metric.
-Prove (Kahn–Wright, Theorem 3.2, first part): there is `q > 0` depending on `Γ` such that, when
-`R⁻` is large, for `A ⊂ I(γ₀, γ₁)` with `ℓ ≥ R⁻` on `A` and the heights of the corresponding
+`ds₀ dθ₀ ds₁ dθ₁ dθ · e^{2ℓ} dℓ` (unnormalized arc length and angle on each `N¹(γᵢ)`, and angle
+`dθ` on `ℝ/2πℤ`) and the product metric. Kahn–Wright's text calls the measure on the first three
+coordinates "normalized to total measure 1"; read literally that conflicts with the constant
+`32π²`, since the count must scale with `ℓ(γ₀) ℓ(γ₁)`. The statement below uses the unnormalized
+measure, for which `32π²` is the right constant. Prove (Kahn–Wright, Theorem 3.2, first part,
+which they quote from their *Counting connections in a locally symmetric space*, Theorem 3.11,
+proving only the second part): there is `q > 0` depending on `Γ` such that, when `R⁻` is large, for
+`A ⊂ I(γ₀, γ₁)` with `ℓ ≥ R⁻` on `A` and the heights of the corresponding
 points of `γ₀, γ₁` at most `qR⁻`, and `η = e^{−qR⁻}`, the number `n(A)` of connections with
 `I(α) ∈ A` satisfies `(1 − η)|N_{−η}(A)| ≤ 32π² n(A) vol(M) ≤ (1 + η)|N_η(A)|`, with `N_{±η}` the
 outer and inner `η`-neighbourhoods. Route: §7.1 with bumps on `F(M)` around the frames of
@@ -887,8 +969,8 @@ outer and inner `η`-neighbourhoods. Route: §7.1 with bumps on `F(M)` around th
 `cosh ℓ sinh ℓ ~ e^{2ℓ}/4`.
 
 **Checks.**
-- The constant `32π² = 4·8π²`: the fibre `SO(3)` of `F(M)` has mass `8π²` for the measure induced
-  by the unit sphere (area `4π`) and the circle (`2π`).
+- The constant `32π² = 4·8π²`, with `Λ(F(M)) = 8π² vol(M)` as pinned in Conventions; a heuristic
+  count gives the same `4·4π·2π`.
 
 *Needs:* §7.1, §7.3; §4.4 (heights).
 
@@ -918,16 +1000,23 @@ at most `T` is `~ e^{(n−1)T}/((n−1)T)`; and for `n = 3` the number of closed
 length `ℓ + iθ` in `[T, T + ε] × J` (`J ⊂ ℝ/2πℤ` an interval) is
 `~ (|J|/2π) ∫_T^{T+ε} e^{2s}/s ds`. In particular the number of `(R, ε)`-good closed geodesics is
 `≍ e^{4R}/R`, and with §7.6 (ii) the fraction of them reaching height `h` is at most
-`C(Γ, ε) R e^{−2h}` (Kahn–Wright, Lemma 3.1, and (3.1.1) there). Route (Margulis): the closing
-lemma (a frame `x` with `x a_T` close to `x` lies close to a periodic orbit of the frame flow of
-period close to `T`, with the holonomy read from the `M`-component of the local product structure,
-§2.3); mixing (§2.1) in flow boxes counts the returns in the thick part; §7.6 (ii) bounds the
-closed geodesics reaching height `h`, uniformly, so the thick part gives the asymptotic.
+`C(Γ, ε) R e^{−2h}` (Kahn–Wright, Lemma 3.1, and (3.1.1) there). Route (Margulis's argument, with
+a growing height cutoff): the closing lemma (a frame `x` with `x a_T` close to `x` lies close to a
+periodic orbit of the frame flow of period close to `T`, with the holonomy read from the
+`M`-component of the local product structure, §2.3). By §7.6 (ii), the closed geodesics of length
+at most `T` reaching height `h` number at most `C e^{(n−1)(T−h)}`, a fraction `C T e^{−(n−1)h}`
+of the main term; this is small only when `h` grows with `T` (a typical closed geodesic of length
+`T` reaches height about `log T/(n − 1)`). So take `h(T) = 2 log T/(n − 1)`, making that fraction
+`O(T⁻¹)`, and count the returns below height `h(T)` in flow boxes of size `ε(T) = T^{−c}`,
+`c ≥ 2/(n − 1)`, which
+lie within the injectivity radius `c_Γ e^{−h(T)}` (§1.5), by the effective estimates of §§6.2–6.3,
+whose errors `e^{−δT} e^{k h(T)} ε(T)^{−k'}` are polynomial in `T` times `e^{−δT}`, hence
+negligible.
 
 **Checks.**
 - `n = 2`: the count is `~ e^T/T`, the prime geodesic theorem of a hyperbolic surface.
 
-*Needs:* §2.1, §2.3, §7.6.
+*Needs:* §1.5, §2.3, §6.2, §6.3, §7.6.
 
 ### Dependencies
 
@@ -935,16 +1024,16 @@ Layer 7 uses Layers 2, 4 and 6.
 
 ## Downstream consumers
 
-- SurfaceSubgroupsOfHyperbolicThreeManifolds (planned): the Kahn–Markovic theorem consumes §6.2
+- SurfaceSubgroupsOfHyperbolicThreeManifolds: the Kahn–Markovic theorem consumes §6.2
   (Theorem 4.2) and §7.2 (Lemma 4.4) for closed 3-manifolds; the Ehrenpreis conjecture consumes
   §6.2 (surfaces), §7.3 and §7.4; the cusped surface subgroup and ubiquity theorems consume §6.2
   (cusped form), §§7.5–7.7. Cooper–Futer's ubiquity in cusped manifolds consumes only the closed
   case.
 - GeometryOfNumbersAndQuadraticArithmetic and ProbabilisticAndMetricNumberTheory can take the
   effective equidistribution and counting of §§6.3–6.4 for `PSL(2, ℤ)`.
-- QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups requests the Cowling–Haagerup–Howe bound
-  for tempered representations (its `gap:tempered-xi-bounds`); §5.3 and §5.5 prove it for
-  `PSL(2, ℝ)` and `PSL(2, ℂ)`.
+- QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups cites AutomorphicSpectralTheory's
+  `gap:tempered-xi-bounds` (the Cowling–Haagerup–Howe bound for tempered representations); §5.3
+  and §5.5 prove it for `PSL(2, ℝ)` and `PSL(2, ℂ)`.
 
 ## Scope and ownership
 
@@ -1067,14 +1156,14 @@ and variable curvature; the Bernoulli property.
 ### From TauCetiRoadmap.GeometricTopology
 
 - §7.1: complete hyperbolic manifolds as `Γ\ℍⁿ`, isometries acting simply transitively on
-  orthonormal frames, volumes by fundamental domains; §§1.3, 1.5. §7.3: thick–thin decomposition
-  and cusps `F × [0, ∞)` with metric `dt² + e^{−2t} ds²` of finite-volume hyperbolic 3-manifolds;
-  §4.4.
+  orthonormal frames, volumes by fundamental domains; §§1.3, 1.5. §7.3: the Margulis lemma for
+  `ℍⁿ`, the thick–thin decomposition and cusps `F × [0, ∞)` with metric `dt² + e^{−2t} ds²` of
+  finite-volume hyperbolic 3-manifolds; §§1.5, 4.4.
 
 ### From TauCetiRoadmap.FuchsianOrbifolds
 
 - §2.1 (hyperbolic metric, area, covolume), §3.3 (horodiscs), §4.1 (cusp neighbourhoods); §§1.4,
-  4.4.
+  1.5, 4.4.
 
 ### From TauCetiRoadmap.KleinianGroups
 
@@ -1083,7 +1172,9 @@ and variable curvature; the Bernoulli property.
 ### From TauCetiRoadmap.RiemannianGeometry
 
 - R4 (R4.7: hyperboloid model, geodesics, `O⁺(n, 1)`); §1.3. R5c:
-  `exists_pos_laplaceBeltrami_eigenvalue_isLeast`; §4.2. Layer 8: spherical harmonics; §5.4.
+  `exists_pos_laplaceBeltrami_eigenvalue_isLeast` and its Rayleigh characterization, for closed
+  hyperbolic manifolds and flat tori; the carrier `W^{1,2}(D)` on relatively compact smooth
+  domains; §§4.2–4.4. Layer 8: spherical harmonics; §5.4.
 
 ### From TauCetiRoadmap.RealSemisimpleLieGroups
 
@@ -1091,7 +1182,12 @@ and variable curvature; the Bernoulli property.
 
 ### From TauCetiRoadmap.PDE
 
-- §1.5 (Poincaré inequalities), §1.6 (Lipschitz domains, Rellich compactness); §§4.3–4.4.
+- §1.6 (A6): the bounded trace and Rellich compactness, in boundary charts; §§4.3–4.4.
+
+### From TauCetiRoadmap.BallQuotientsAndComplexHyperbolicLattices
+
+- §6.3: `selberg_lemma`, in its torsion-free form over a field of characteristic `0`; §4.5. §6.2:
+  the Macbeath route to finite generation, followed in §1.5 for real hyperbolic lattices.
 
 ### From TauCetiRoadmap.SpecialFunctionsGamma
 
@@ -1103,28 +1199,28 @@ and variable curvature; the Bernoulli property.
   manifold*, Ann. of Math. 175 (2012), 1127–1190, arXiv:0910.5501; §4.4, Theorem 4.2 and the
   Remark after it, Definitions 4.1–4.2, Lemma 4.4.
 - J. Kahn and V. Markovic, *The good pants homology and the Ehrenpreis conjecture*, Ann. of Math.
-  182 (2015), 1–72, arXiv:1101.1330v4; Lemma 2.1 (proof), Theorem 3.2, Appendix 2 (Theorems
-  11.1–11.3, Lemmas 11.1–11.2).
+  182 (2015), 1–72, arXiv:1101.1330; Lemma 3.1 (the Connection Lemma), Theorem 3.2, Appendix 2
+  (Theorems 11.1–11.3, Lemmas 11.1–11.2).
 - J. Kahn and A. Wright, *Nearly Fuchsian surface subgroups of finite covolume Kleinian groups*,
-  Duke Math. J. 170 (2021), arXiv:1809.07211v2; §3, Lemma 3.1, Theorem 3.2.
+  Duke Math. J. 170 (2021), arXiv:1809.07211; §3, Lemma 3.1, (3.1.1), Theorem 3.2.
+- J. Kahn and A. Wright, *Counting connections in a locally symmetric space*, preprint;
+  Theorem 3.11.
 - D. Cooper and D. Futer, *Ubiquitous quasi-Fuchsian surfaces in cusped hyperbolic 3-manifolds*,
-  Geom. Topol. 23 (2019), arXiv:1705.02890v3; Theorems 1.1, 1.5 (consulted for the absence of
-  mixing on cusped manifolds).
+  Geom. Topol. 23 (2019), arXiv:1705.02890; Theorems 1.1, 1.5.
 - C. C. Moore, *Exponential decay of correlation coefficients for geodesic flows*, in *Group
   representations, ergodic theory, operator algebras, and mathematical physics*, MSRI Publ. 6
-  (1987), 163–181 (cited through Kahn–Markovic; not consulted).
+  (1987), 163–181.
 - A. Eskin and C. McMullen, *Mixing, counting, and equidistribution in Lie groups*, Duke Math. J.
-  71 (1993), 181–209 (wavefront lemma, Theorems 1.2 and 1.4 as cited above; theorem numbers not
-  rechecked against the paper).
-- S. Mozes, *Mixing of all orders of Lie groups actions*, Invent. Math. 107 (1992), 235–241
-  (not consulted).
+  71 (1993), 181–209; Theorem 1.1 (mixing), Theorem 1.2 (equidistribution of translates),
+  Proposition 1.3 (well-roundedness), Theorem 1.4 (counting), Theorem 3.1 (wavefront lemma).
+- S. Mozes, *Mixing of all orders of Lie groups actions*, Invent. Math. 107 (1992), 235–241.
 - M. Cowling, U. Haagerup and R. Howe, *Almost L² matrix coefficients*, J. reine angew. Math. 387
-  (1988), 97–110 (the bound of §5.3; not consulted).
+  (1988), 97–110.
 - G. A. Margulis, *On some aspects of the theory of Anosov systems*, Springer, 2004 (thesis, 1970;
-  closed geodesics; not consulted).
+  closed geodesics).
 - M. Ratner, *The rate of mixing for geodesic and horocycle flows*, Ergodic Theory Dynam. Systems 7
-  (1987), 267–288 (the `PSL(2, ℝ)` rates; not consulted).
+  (1987), 267–288.
 - M. Einsiedler and T. Ward, *Ergodic Theory with a view towards Number Theory*, Springer GTM 259
-  (2011), Chapter 11 (Howe–Moore and the horocycle flow; not consulted).
+  (2011), Chapter 11.
 - P. Lax and R. Phillips, *The asymptotic distribution of lattice points in Euclidean and
-  non-Euclidean spaces*, J. Funct. Anal. 46 (1982), 280–350 (effective counting; not consulted).
+  non-Euclidean spaces*, J. Funct. Anal. 46 (1982), 280–350.
