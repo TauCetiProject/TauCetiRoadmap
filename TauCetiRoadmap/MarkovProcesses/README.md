@@ -527,7 +527,8 @@ approximating process. Existence: the Yosida approximations
 (2.29)–(2.31)); their semigroups converge to `T` (Tau Ceti's Yosida approximation); apply the
 convergence theorem to the jump processes of §3.2.
 
-In `Suggested.lean`: `eval`, `coordFiltration`, `IsMarkovFamily`, `exists_fellerProcess`.
+In `Suggested.lean`: `eval`, `coordFiltration`, `IsMarkovFamily`, `exists_fellerProcess`,
+`tendsto_fellerProcess`.
 
 *Needs:* §§1.4, 1.5, 2.3, 2.4, 3.2, 4.1; SkorokhodSpace §§2.6, 2.9, 2.10; Tau Ceti
 `TauCeti.Semigroups.ContractionSemigroup`.
@@ -561,6 +562,8 @@ replaces the continuity of `(t, ω) ↦ ω(t)` used for continuous paths. Quasi-
 bounded `τ` let `L = lim X(τ_n) ∈ E`; for `f, g ∈ C₀(E)`, the strong Markov property at `τ_n` gives
 `E[f(L) g(X(τ))] = lim_{t↓0} lim_n E[f(X(τ_n)) g(X(τ_n + t))] = lim_{t↓0} E[f(L) T(t)g(L)]
 = E[f(L) g(L)]`, so `X(τ) = L` almost surely.
+
+In `Suggested.lean`: `strongMarkov_fellerProcess` (the path form).
 
 *Needs:* §4.2; SkorokhodSpace §§1.4, 1.5; Mathlib `MeasureTheory.IsStoppingTime`,
 `MeasureTheory.Filtration`.

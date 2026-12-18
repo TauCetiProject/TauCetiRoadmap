@@ -22,7 +22,8 @@ Stated here:
   semigroups on `C₀(E)`, and Hille–Yosida for positive semigroups (§1.4);
 * Layer 2: transition semigroups of sub-Markov kernels (§2.1);
 * Layer 3: the bounded jump generator (§3.1);
-* Layer 4: Markov families and existence of the Feller process on `D` (§4.2);
+* Layer 4: Markov families, existence of the Feller process on `D` and convergence of Feller
+  processes (§4.2), and the strong Markov property (§4.3);
 * Layer 6: martingale problems, well-posedness, uniqueness from one-dimensional laws (§6.3) and
   existence on a compact state space (§6.5), and well-posedness of bounded jump perturbations of
   a Feller generator (§6.7);
@@ -33,11 +34,10 @@ Stated here:
 
 Not stated here, each with the reason:
 
-* the strong Markov property of Feller processes (§4.3) and localization (§6.6): nothing is
-  lacking, they are left out to keep this file short. They would be stated with Mathlib's
-  `MeasureTheory.IsStoppingTime` for `coordFiltration` and with SkorokhodSpace's `Cadlag.shift`
-  and `Cadlag.stop`;
-* the convergence theorems (§§4.2, 8.1–8.4, Layer 10): the limit is a law on `Cadlag E`, and weak
+* localization (§6.6): nothing is lacking, it is left out to keep this file short. It would be
+  stated with Mathlib's `MeasureTheory.IsStoppingTime` for `coordFiltration` and with
+  SkorokhodSpace's `Cadlag.stop`;
+* the convergence theorems of §§8.1–8.4 and Layer 10: the limit is a law on `Cadlag E`, and weak
   convergence to it is Mathlib's, for the topology of SkorokhodSpace. But the approximating
   processes live on other probability spaces, with their own filtrations (§§8.2–8.4, 10.1) or
   state spaces (§8.1), and this file does not set them up, nor the families `Â_n` of §8.2;
@@ -50,7 +50,7 @@ Not stated here, each with the reason:
 noncomputable section
 
 open MeasureTheory ProbabilityTheory Filter Set Topology
-open scoped NNReal ENNReal ZeroAtInfty
+open scoped NNReal ENNReal ZeroAtInfty BoundedContinuousFunction
 
 namespace TauCetiRoadmap.MarkovProcesses
 
@@ -220,6 +220,40 @@ theorem exists_fellerProcess [LocallyCompactSpace E] [SecondCountableTopology E]
     (S : TauCeti.Semigroups.ContractionSemigroup C₀(E, ℝ)) (hS : IsFellerSemigroup S) :
     ∃ P : Kernel E (Cadlag E), IsMarkovFamily P ∧
       ∀ (x : E) (t : ℝ≥0) (f : C₀(E, ℝ)), ∫ ω, f (ω t) ∂(P x) = S t f x := by
+  sorry
+
+/-- §4.2 (EK, Theorem 4.2.5, p. 167): if Feller semigroups `S n` converge to a Feller semigroup
+`T`, on every `f ∈ C₀(E)` uniformly on bounded time intervals, and the initial laws converge
+weakly, then the laws on `D([0,∞);E)` of their Markov families converge weakly. -/
+theorem tendsto_fellerProcess [LocallyCompactSpace E] [SecondCountableTopology E]
+    (S : ℕ → TauCeti.Semigroups.ContractionSemigroup C₀(E, ℝ))
+    (T : TauCeti.Semigroups.ContractionSemigroup C₀(E, ℝ))
+    (hS : ∀ n, IsFellerSemigroup (S n)) (hT : IsFellerSemigroup T)
+    (hconv : ∀ (f : C₀(E, ℝ)) (t₀ : ℝ≥0),
+      Tendsto (fun n => ⨆ t : Set.Iic t₀, ‖S n t f - T t f‖) atTop (𝓝 0))
+    (P : ℕ → Kernel E (Cadlag E)) (Q : Kernel E (Cadlag E))
+    (hP : ∀ n, IsMarkovFamily (P n)) (hQ : IsMarkovFamily Q)
+    (hPS : ∀ (n : ℕ) (x : E) (t : ℝ≥0) (f : C₀(E, ℝ)), ∫ ω, f (ω t) ∂(P n x) = S n t f x)
+    (hQT : ∀ (x : E) (t : ℝ≥0) (f : C₀(E, ℝ)), ∫ ω, f (ω t) ∂(Q x) = T t f x)
+    (ν : ℕ → ProbabilityMeasure E) (ν₀ : ProbabilityMeasure E) (hν : Tendsto ν atTop (𝓝 ν₀))
+    (G : Cadlag E →ᵇ ℝ) :
+    Tendsto (fun n => ∫ ω, G ω ∂((ν n : Measure E).bind (P n))) atTop
+      (𝓝 (∫ ω, G ω ∂((ν₀ : Measure E).bind Q))) := by
+  sorry
+
+/-- §4.3, path form of the strong Markov property (EK, Theorem 4.2.7, p. 169): for the Markov
+family of a Feller semigroup and a stopping time `τ` of the right-continuous filtration `F_{t+}`,
+the law of the path after `τ` given `F_{τ+}` is, on `{τ < ∞}`, the law of the family started at
+`X(τ)`. -/
+theorem strongMarkov_fellerProcess [LocallyCompactSpace E] [SecondCountableTopology E]
+    (S : TauCeti.Semigroups.ContractionSemigroup C₀(E, ℝ)) (hS : IsFellerSemigroup S)
+    (P : Kernel E (Cadlag E)) (hP : IsMarkovFamily P)
+    (hPS : ∀ (x : E) (t : ℝ≥0) (f : C₀(E, ℝ)), ∫ ω, f (ω t) ∂(P x) = S t f x)
+    (τ : Cadlag E → WithTop ℝ≥0) (hτ : IsStoppingTime (coordFiltration (E := E)).rightCont τ)
+    (G : Cadlag E → ℝ) (hG : Measurable G) (hGb : Bornology.IsBounded (Set.range G)) (x : E) :
+    (P x)[fun ω => {ω | τ ω < ⊤}.indicator
+        (fun ω => G (Cadlag.shift ((τ ω).untopD 0) ω)) ω | hτ.measurableSpace] =ᵐ[P x]
+      fun ω => {ω | τ ω < ⊤}.indicator (fun ω => ∫ ω', G ω' ∂(P (ω ((τ ω).untopD 0)))) ω := by
   sorry
 
 /-- §6.7, bounded jump perturbations of a Feller generator: if the closure of `A` is the graph of
