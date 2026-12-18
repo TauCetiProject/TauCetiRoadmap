@@ -1,0 +1,1013 @@
+# Roadmap: the BGG category O
+
+**Summary.** Let `𝔤` be a finite-dimensional Lie algebra over a field `K` of characteristic zero
+with nondegenerate Killing form, `𝔥` a splitting Cartan subalgebra, `Φ⁺` the positive roots of a
+base, `𝔟 = 𝔥 ⊕ 𝔫⁺` the Borel subalgebra, `W` the Weyl group, `ρ` the half-sum of `Φ⁺` and
+`w · λ = w(λ + ρ) − ρ` the dot action. The category `O` of Bernstein, Gelfand and Gelfand consists of
+the finitely generated `𝔤`-modules that are sums of `𝔥`-weight spaces and locally finite over
+`𝔟`. Its standard objects are the Verma modules `M(λ) = U(𝔤) ⊗_{U(𝔟)} K_λ`, `λ ∈ 𝔥^*`, with simple
+heads `L(λ)`. This roadmap develops the structure theory of `O` and proves its main theorems.
+
+- *The theorem of Bernstein–Gelfand–Gelfand.* `L(μ)` is a composition factor of `M(λ)` exactly when
+  `μ` is strongly linked to `λ`: there are positive roots `β₁, …, β_r` with
+  `μ = s_{β_r} ⋯ s_{β_1} · λ` and each step `λ_{i} = s_{β_i} · λ_{i−1}` lowering the weight by a
+  positive integer multiple of `β_i`. `M(λ)` is simple exactly when `λ` is antidominant, that is,
+  `⟨λ + ρ, α^∨⟩ ∉ ℤ_{>0}` for every `α ∈ Φ⁺`. This holds for every `λ ∈ 𝔥^*`, integral or not.
+- *Kac–Kazhdan.* More generally, for a symmetrizable generalized Cartan matrix `A`, any realization
+  over a field of characteristic zero, and the Kac–Moody algebra `𝔤(A)` presented by the Chevalley
+  and Serre relations, `L(μ)` is a subquotient of `M(λ)` exactly when `μ` is reached from `λ` by
+  steps `ν ↦ ν − nβ` with `β` a positive root (real or imaginary), `n ∈ ℤ_{>0}` and
+  `2(ν + ρ, β) = n(β, β)`. The Shapovalov determinant, the Jantzen sum formula and the
+  Gabber–Kac theorem are proved on the way.
+- *Highest weight structure.* `O = ⊕_χ O_χ` over central characters; the blocks are indexed by the
+  antidominant weights and the cosets of the integral Weyl groups. `O` has enough projectives,
+  each `P(λ)` has a Verma flag, and BGG reciprocity `(P(λ) : M(μ)) = [M(μ) : L(λ)]` holds. Each block
+  is a finite highest weight category in the sense of Cline–Parshall–Scott, equivalent to modules
+  over a finite-dimensional quasi-hereditary `K`-algebra, of finite global dimension.
+- *Functors.* Translation functors `T_λ^μ` are exact and biadjoint, and are equivalences between
+  blocks whose weights lie in the same facet; wall-crossing functors `Θ_s` send projectives to
+  projectives. The projective functors of Bernstein–Gelfand are classified: the indecomposable
+  ones on a regular integral block are indexed by `W`, and each is determined by its value on the
+  dominant Verma module. Twisting functors `T_w` satisfy the braid relations.
+- *Soergel.* For `λ` integral dominant, `End_O P(w₀ · λ) ≅ C^{W_λ}`, the `W_λ`-invariants of the
+  coinvariant algebra of `W` (Endomorphismensatz); the functor `V = Hom_O(P(w₀ · λ), −)` is fully
+  faithful on projectives (Struktursatz); every block is equivalent to an integral block of a
+  possibly different semisimple Lie algebra with the same Coxeter data.
+- *The Kazhdan–Lusztig conjecture.* For `λ` antidominant, regular and integral, and `x, w ∈ W`,
+  `[M(w · λ) : L(x · λ)] = P_{w₀w, w₀x}(1)`, where `P` are the Kazhdan–Lusztig polynomials of
+  `(W, S)`; the same formula holds on singular blocks for `x` minimal in `xW_λ`, and on
+  nonintegral blocks with `(W, S)` replaced by the integral Weyl group and its Coxeter generators.
+  The proof is Soergel's reduction to his conjecture on Soergel bimodules, which
+  Elias–Williamson proved.
+- *Koszul duality.* Each block of `O` with integral central character carries a Koszul grading;
+  the principal block is Koszul self-dual, and the singular block of `λ` is Koszul dual to the
+  regular block of the parabolic category `O^𝔭` with `W_λ = W_𝔭` (Beilinson–Ginzburg–Soergel).
+- *Parabolic category O.* `O^𝔭` has enough projectives, standard filtrations by parabolic Verma
+  modules, BGG reciprocity and a BGG resolution of finite-dimensional modules by parabolic Verma
+  modules (Lepowsky); its composition multiplicities are alternating sums of Kazhdan–Lusztig
+  values.
+
+Neighbouring roadmaps. KacMoody builds symmetrizable Kac–Moody algebras, their Verma modules, Kac's
+category `O`, duals and characters; this roadmap adds the composition series, blocks and
+homological structure. StratifiedAlgebras owns quasi-hereditary algebras and highest weight
+categories, including the recognition of a central-character summand of `O` from Verma flags
+(its S8.1), which this roadmap feeds. The SoergelBimodules roadmap owns Soergel bimodules and the
+Elias–Williamson theorem, which Layer 5 consumes. KazhdanLusztigCombinatorics owns Kazhdan–Lusztig
+polynomials of Coxeter systems. DGAInfinity Layer 11 owns Koszul rings and Koszul duality of graded
+algebras.
+
+Guide. Layer 0 fixes the two categories `O` (finite type and Kac–Moody), the transfer from `ℂ`
+to an arbitrary field of characteristic zero, and multiplicities. Layer 1 studies Verma modules
+for symmetrizable Kac–Moody algebras, with finite type as the main case. Layer 2 builds blocks,
+projectives, BGG reciprocity and the highest weight structure in finite type. Layer 3 constructs
+translation, wall-crossing, projective and twisting functors. Layer 4 is Soergel's theory, Layer 5
+the Kazhdan–Lusztig conjecture, Layer 6 Koszul duality, Layer 7 the parabolic category.
+Layers 2–7 are finite type; the Kac–Moody theory stops at §2.1. `Suggested.lean` states the
+finite-type Verma theorems of Layers 1–2 and the two Kac–Kazhdan theorems; the categorical
+results need a category of Lie modules that the pins do not provide.
+
+## Conventions
+
+- `K` is a field of characteristic zero. In finite type, `𝔤` is a finite-dimensional Lie algebra
+  over `K` with nondegenerate Killing form (`LieAlgebra.IsKilling`), `𝔥 ⊆ 𝔤` a Cartan subalgebra
+  that is split (`LieModule.IsTriangularizable K 𝔥 𝔤`), `Φ = IsKilling.rootSystem 𝔥` its root
+  system, `b : Φ.Base` a base, `Φ⁺` the roots positive for `b` (`b.IsPos`), `𝔫^±` the sums of the
+  positive and negative root spaces, `𝔟 = TauCeti.borelSubalgebra 𝔥 b = 𝔥 ⊕ 𝔫⁺`.
+  Split reductive Lie algebras enter through §0.1.
+- `ρ = TauCeti.weylVector Φ b` and `w · λ = TauCeti.dotAction Φ b w λ = w(λ + ρ) − ρ`. For
+  `α ∈ Φ`, `α^∨ = Φ.coroot α ∈ 𝔥`, and `⟨λ, α^∨⟩ = λ(α^∨)`. `s_α` is the reflection in `α`.
+- `M(λ) = TauCeti.VermaModule b λ` and `L(λ) = TauCeti.irreducibleQuotient b λ`; `v_λ` is the
+  generator of `M(λ)`. Tau Ceti defines both for every `λ ∈ 𝔥^* = Module.Dual K 𝔥`.
+- `λ` is *integral* if `⟨λ, α^∨⟩ ∈ ℤ` for all `α ∈ Φ`; *antidominant* if `⟨λ + ρ, α^∨⟩ ∉ ℤ_{>0}`
+  for all `α ∈ Φ⁺`; *dominant* if `⟨λ + ρ, α^∨⟩ ∉ ℤ_{<0}` for all `α ∈ Φ⁺` (Humphreys §3.5).
+  `Φ_[λ] = {α ∈ Φ : ⟨λ, α^∨⟩ ∈ ℤ}` is a root system and `W_[λ]` is its Weyl group, generated by
+  the `s_α`, `α ∈ Φ_[λ]` (Humphreys §3.4); its Coxeter generators `S_[λ]` are the reflections in
+  the simple roots of `Φ_[λ] ∩ Φ⁺`. `W_λ° = {w ∈ W_[λ] : w · λ = λ}`; for antidominant `λ` it is
+  the standard parabolic subgroup of `(W_[λ], S_[λ])` generated by `S_[λ] ∩ W_λ°`.
+- The partial order on `𝔥^*` is `μ ≤ λ` iff `λ − μ ∈ ℕΦ⁺_simple`. `μ ↑ λ` (*strongly linked*)
+  means `μ = λ` or there are `α₁, …, α_r ∈ Φ⁺` with
+  `μ = s_{α_r} · (⋯ (s_{α_1} · λ)) ≤ ⋯ ≤ s_{α_1} · λ ≤ λ` (Humphreys §5.1).
+- `w₀` is the longest element of `W`; `ℓ` the length; `≤` on `W` the Bruhat order
+  (KazhdanLusztigCombinatorics §1.1). `P_{x,w}` are the Kazhdan–Lusztig polynomials of
+  KazhdanLusztigCombinatorics §1.3, with `P_{x,w} = 0` unless `x ≤ w`.
+- `O` is the full subcategory of `𝔤`-modules `M` with `TauCeti.IsCategoryO 𝔥 𝔟 M`. Multiplicities
+  `[M : L(μ)]` are Jordan–Hölder multiplicities (§0.3), `(M : M(μ))` the number of subquotients
+  isomorphic to `M(μ)` in a standard filtration (§2.3).
+- Kac–Moody setting: `I` a finite index set, `A` a symmetrizable generalized Cartan matrix with
+  symmetrizer `d` (`TauCeti.SymmetrizableDatum I`), `R` a realization on a finite-dimensional
+  `K`-space `H` (`TauCeti.CartanRealization`), and `𝔤(A) = TauCeti.KacMoody.PresentedLieAlgebra R`,
+  the Lie algebra generated by `H`, `e_i`, `f_i` modulo the Chevalley and Serre relations; it is the
+  algebra of KacMoody §1.1. `(·,·)` is the dual of a nondegenerate standard invariant form on `H`
+  (`TauCeti.CartanRealization.InvariantForm`, `LinearMap.BilinForm.dualForm`); its values on the
+  root lattice do not depend on the choice. `ρ ∈ H^*` is any weight with `ρ(h_i) = 1`; `(λ + ρ, β)`
+  for `β` in the root lattice does not depend on the choice. Positive roots are the nonzero
+  `β ∈ Q₊` with `TauCeti.KacMoody.rootSpace R β ≠ ⊥`, counted with multiplicity
+  `dim 𝔤(A)_β` where the text says so. `M(λ) = TauCeti.KacMoody.VermaModule R λ` and
+  `L(λ) = TauCeti.KacMoody.IrreducibleModule R λ`.
+- Kac's category `O` for `𝔤(A)` is that of KacMoody §3.3: weight modules with finite-dimensional
+  weight spaces whose weights lie in finitely many cones `λ_j − Q₊`. Its objects need not have
+  finite length, and multiplicities are local (§0.3).
+- Sources stated over `ℂ` are transferred to `K` by §0.2. Humphreys is cited by section and
+  theorem number.
+
+## Layer 0: the categories, coefficients and multiplicities
+
+### 0.1 The finite-type category and its reductive form
+
+For a finite-dimensional Lie algebra `𝔤` with Lie subalgebras `𝔥 ⊆ 𝔟`, Tau Ceti's
+`TauCeti.IsCategoryO 𝔥 𝔟 M` is the predicate "finitely generated, sum of `𝔥`-weight spaces,
+`𝔟`-locally finite", with closure under quotients, submodules, finite direct sums and images
+(`IsCategoryO.quotient`, `.lieSubmodule`, `.prod`, `.directSum`, `.of_surjective`), and
+`isCategoryO_vermaModule`, `isCategoryO_irreducibleQuotient`, `isCategoryO_of_finiteDimensional`.
+
+Prove the remaining closure properties (Humphreys §1.1, Theorem 1.1):
+
+- `O` is closed under extensions in the category of `𝔤`-modules; a module in `O` is Noetherian over
+  `U(𝔤)`; every weight space of a module in `O` is finite-dimensional; and for `M` in `O` the set
+  of weights lies in finitely many cones `λ_j − ℕΦ⁺_simple`.
+- `M ⊗ F` lies in `O` for `M` in `O` and `F` finite-dimensional.
+- Every module in `O` has a finite filtration with highest weight subquotients
+  (Humphreys Corollary 1.2).
+- Hence, in finite type, `O` is the full subcategory of finitely generated objects of Kac's
+  category `O` of KacMoody §3.3 for the Chevalley presentation of `𝔤`, compared with `𝔤` through
+  KacMoody's finite-type comparison (KacMoody §3.1).
+
+For a split reductive Lie algebra `𝔤 = 𝔷 ⊕ [𝔤, 𝔤]` with `𝔥 = 𝔷 ⊕ 𝔥'`, `𝔥' ⊆ [𝔤, 𝔤]` split
+Cartan, and `𝔟 = 𝔷 ⊕ 𝔟'`, prove that a module in `O` is the direct sum over `ζ ∈ 𝔷^*` of the
+submodules on which `𝔷` acts by `ζ`, finitely many nonzero, and that this gives an equivalence
+`O(𝔤) ≃ ⊕_{ζ ∈ 𝔷^*} O([𝔤, 𝔤])` sending `M_𝔤(λ)` to `M_{[𝔤,𝔤]}(λ|_{𝔥'})` in the summand `λ|_𝔷`.
+Every theorem of Layers 1–7 transfers to split reductive `𝔤` through this equivalence, which is
+how gl_N is covered. The category `O` for split reductive Lie algebras of
+LocallyAnalyticRepresentationsOfLocalGroups §4.2 is this category; that section's highest weight
+theory and parabolic subcategories (its §§4.1–4.3) are the specializations of §0.1 and Layer 7.
+
+*Needs:* Tau Ceti `TauCeti.IsCategoryO`, `TauCeti.isCategoryO_vermaModule`,
+`TauCeti.isCategoryO_irreducibleQuotient`, `TauCeti.isCategoryO_of_finiteDimensional`,
+`TauCeti.isCategoryO_iff_of_finiteDimensional`; KacMoody §§3.1, 3.3.
+
+**Checks.**
+
+- `𝔤 = sl₂`, `𝔥 = K h`: the induced module `U(𝔤) ⊗_{U(𝔥)} K_0` is finitely generated and a sum
+  of weight spaces, but it is not in `O`: the vectors `f^b e^a ⊗ 1` with `a − b` fixed span an
+  infinite-dimensional weight space, and the vectors `e^a ⊗ 1` are linearly independent, so
+  `1 ⊗ 1` is not `𝔟`-locally finite.
+- `𝔤 = gl₂`: the trivial module twisted by the trace character `ζ = tr` lies in the summand
+  `ζ` and corresponds to the trivial `sl₂`-module.
+
+### 0.2 Coefficient fields
+
+Sources prove the theorems of this roadmap over `ℂ`. Prove the transfer principle used throughout:
+every theorem of Layers 1–7 stated over a field `K` of characteristic zero follows from its
+statement over `ℂ`.
+
+- *Split forms.* A split Killing Lie algebra `(𝔤, 𝔥, b)` over `K` is `K ⊗_ℚ 𝔤_ℚ` for the split
+  form `𝔤_ℚ` of the same root system, compatibly with `𝔥` and `b` (Chevalley basis; Mathlib
+  `Matrix.ToLieAlgebra` and the Serre presentation of LieHighestWeight). A Kac–Moody realization
+  over `K` is the base change of a realization over `ℚ` of the same matrix
+  (`TauCeti.CartanRealization.map`), and `𝔤(A)` commutes with base change.
+- *Finitely generated subfields.* A statement about finitely many weights `λ_1, …, λ_n ∈ H_K^*`
+  involves only the subfield `k₀ ⊆ K` generated by their values on a `ℚ`-basis of `H_ℚ`, which is
+  finitely generated over `ℚ` and embeds in `ℂ`.
+- *Base change of the objects.* For a field extension `k ⊆ k'`, `k' ⊗_k M_k(λ) ≅ M_{k'}(λ)` and
+  `k' ⊗_k L_k(λ) ≅ L_{k'}(λ)` (`L(λ)` is absolutely irreducible: Tau Ceti
+  `Algebra/Lie/HighestWeight/AbsoluteIrreducibility.lean` in finite type; in Kac–Moody type the
+  radical of the contravariant form of KacMoody §3.4 commutes with base change). `k' ⊗_k −` is exact
+  and faithful, preserves `O`, standard filtrations and projectivity, and sends a projective cover
+  `P_k(λ) → L_k(λ)` to a projective cover, since every simple object of `O` has endomorphism
+  ring `k` (Humphreys Theorem 3.3 and §0.3). Hence multiplicities `[M : L(μ)]`, `(P : M(μ))`,
+  dimensions of `Hom` and `Ext` groups, and the blocks are unchanged by field extension.
+- *Algebras.* For a block `O_χ` defined over `k`, the basic algebra `End(P)^op` of §2.4 over `k'`
+  is `k' ⊗_k` of that over `k`. The isomorphisms of algebras in Layers 4–6 are constructed
+  explicitly over `K` (from the functor `V` and Soergel modules), so no descent of an isomorphism
+  chosen over `ℂ` is needed.
+
+*Needs:* Tau Ceti `TauCeti.CartanRealization.map`, the absolute irreducibility results of
+`Algebra/Lie/HighestWeight/AbsoluteIrreducibility.lean`; Mathlib `Matrix.ToLieAlgebra`,
+`IntermediateField.adjoin`, `IsAlgClosed.lift`; KacMoody §3.4.
+
+### 0.3 Finite length and multiplicities
+
+Finite type. Prove that every module in `O` is Artinian over `U(𝔤)`, so has finite length
+(Humphreys Theorem 1.11), that `Hom_O(M, N)` is finite-dimensional, and that every simple module
+in `O` is `L(λ)` for a unique `λ` (Humphreys Theorem 1.3). Define `[M : L(μ)]` as
+`TauCeti.jordanHolderMultiplicity (U 𝔤) M (L(μ))`, regarding Lie modules as `U(𝔤)`-modules, and
+prove additivity on short exact sequences and the character identity
+`ch M = Σ_μ [M : L(μ)] ch L(μ)`.
+
+Kac–Moody type. A module in Kac's `O` can have infinite length (Kumar Lemma 2.1.9 constructs
+only local filtrations). For `V` in `O` and `λ ∈ H^*` construct a finite filtration whose
+subquotients are either `L(λ_i)` with `λ_i ≥ λ` or have no weights `≥ λ` (Kumar Lemma 2.1.9);
+define `[V : L(μ)]` as the number of subquotients `≅ L(μ)` in such a filtration for any `λ ≤ μ`,
+prove independence of the filtration (Kumar Definition 2.1.11) and
+`ch V = Σ_μ [V : L(μ)] ch L(μ)` in the completed character ring of KacMoody §4.1 (Kumar
+Lemma 2.1.12). For `V` of finite length the two definitions of `[V : L(μ)]` agree, and
+`[V : L(μ)] ≠ 0` iff `L(μ)` is a subquotient of `V` (the predicate `IsLieSubquotient` of
+`Suggested.lean`).
+
+*Needs:* §0.1; Tau Ceti `TauCeti.jordanHolderMultiplicity`,
+`TauCeti.jordanHolderMultiplicity_ne_zero_iff`; Mathlib `IsArtinian`, `IsNoetherian`,
+`CompositionSeries`; KacMoody §§3.3, 4.1–4.2.
+
+**Checks.**
+
+- `sl₂`, `λ = n ∈ ℕ` (identifying `𝔥^*` with `K` by `λ ↦ λ(h)`): `M(n)` has length two,
+  `[M(n) : L(n)] = [M(n) : L(−n − 2)] = 1`.
+- Affine `A_1^(1)` at the critical level `λ = −ρ` with `ρ(c) = 2`, i.e. `(λ + ρ)(c) = 0`:
+  `2(λ + ρ, kδ) = 0 = n(kδ, kδ)` for every `k, n ≥ 1`, so by §1.4 `M(λ)` has the subquotients
+  `L(λ − nkδ)` for all `n, k ≥ 1` and infinite length, while each local multiplicity is finite.
+
+## Layer 1: Verma modules
+
+### 1.1 The Gabber–Kac theorem
+
+Let `𝔯 ⊆ 𝔤(A)` be the sum of all ideals meeting `H` trivially and `𝔤̄(A) = 𝔤(A)/𝔯` (Kumar
+Definition 1.5.6). Prove:
+
+- the invariant form of KacMoody §1.3 descends to a nondegenerate invariant form on `𝔤̄(A)`, and
+  `𝔯` is the radical of the invariant form on `𝔤(A)` (Kumar Theorem 1.5.4, Corollary 1.5.7);
+- the Garland–Lepowsky theorem for `𝔤̄(A)` with `J = ∅` and trivial coefficients:
+  `H_2(𝔫̄⁻, K) ≅ ⊕_{ℓ(w)=2} K_{w·0}` as `H`-modules (Kumar Theorem 3.2.7);
+- for a free Lie algebra `𝔰` and an ideal `𝔞 ⊆ [𝔰, 𝔰]`, `H_2(𝔰/𝔞, K) ≅ 𝔞/[𝔰, 𝔞]` (Kumar
+  Lemma 3.2.9);
+- **the Gabber–Kac theorem**: for symmetrizable `A`, `𝔯 = 0`, so the Serre relations generate the
+  kernel of `𝔤̃(A) → 𝔤̄(A)` (Kumar Corollary 3.2.10).
+
+Route for the second item: run the argument of CohomologyOfGroupSchemesAndCurrentAlgebras §4.4
+(finiteness, positive forms, Kumar's formula for the Laplacian, Kostant's lemma) on `𝔤̄(A)`, where
+the positive definite form `−(ω₀x, y)` on `𝔫̄⁻` exists because the invariant form on `𝔤̄(A)` is
+nondegenerate. The weights of `H_2(𝔫̄⁻, K)` are `−(α_i + (1 − a_ij)α_j)`, the weights of the Serre
+relators. The fourth item compares the two copies of `H_2(𝔫⁻)` for the free Lie algebra on the
+`f_i` modulo the Serre ideal and modulo `𝔯 ∩ 𝔫⁻`, as in Kumar's proof.
+
+Consequences used below: the root space decomposition, the root multiplicities and the invariant
+form of KacMoody §1.2–1.3 are those of the contragredient algebra of Kac–Kazhdan, so the
+statements of Kac–Kazhdan, proved for that algebra, apply to `𝔤(A)` on any realization (with the
+central splitting `TauCeti.KacMoody.exists_isMinimal_restrict_lieEquiv_prod` reducing to a minimal
+realization). It also makes CohomologyOfGroupSchemesAndCurrentAlgebras §4.4 applicable to the
+Serre-presented algebra (see Exact supplier contracts).
+
+*Needs:* §0.2; KacMoody §§1.1–1.4; CohomologyOfGroupSchemesAndCurrentAlgebras §4.4; Tau Ceti
+`TauCeti.KacMoody.PresentedLieAlgebra`, `TauCeti.KacMoody.exists_isMinimal_restrict_lieEquiv_prod`.
+
+**Checks.**
+
+- `A = (2)`: `𝔤(A)` is `sl₂` plus the central part of `H`, `𝔯 = 0`, `H_2(𝔫⁻) = Λ²(K f) = 0`, and
+  there is no `w` of length two in `W = {1, s}`: consistent.
+- `A` of type `A_2`: `H_2(𝔫̄⁻, K)` has the two weights `−(2α_1 + α_2)` and `−(α_1 + 2α_2)`, the
+  weights of the two Serre relators `[f_1, [f_1, f_2]]` and `[f_2, [f_2, f_1]]`.
+
+### 1.2 Verma modules in finite type
+
+Prove (Humphreys §§1.3, 3.6, 4.2):
+
+- `M(λ)` is free of rank one over `U(𝔫⁻)`, has character `e^λ ∏_{α ∈ Φ⁺} (1 − e^{−α})^{−1}`, and
+  finite length (Humphreys Theorem 1.11);
+- every nonzero homomorphism `M(μ) → M(λ)` is injective, and `dim Hom(M(μ), M(λ)) ≤ 1`
+  (Humphreys Theorem 4.2);
+- `M(λ) ⊗ F`, for `F` finite-dimensional, has a filtration with subquotients `M(λ + ν)`, `ν`
+  running over the weights of `F` with multiplicity (Humphreys Theorem 3.6).
+
+*Needs:* §0.3; Tau Ceti `TauCeti.VermaModule`, `TauCeti.universalEnvelopingEquivVermaModule`,
+`TauCeti.existsUnique_lieModuleHom_apply_vermaGenerator`; Mathlib `UniversalEnvelopingAlgebra`.
+
+**Checks.**
+
+- In `sl₂`, `Hom(M(−2), M(0))` is spanned by `v_{−2} ↦ f v_0`, injective; `Hom(M(0), M(−2)) = 0`
+  because `0 ≰ −2`.
+- For an affine Kac–Moody algebra the bound `dim Hom ≤ 1` fails (Kac–Kazhdan Proposition 4.1);
+  the second bullet is a finite-type statement.
+
+### 1.3 The Shapovalov form, the determinant and the Jantzen filtration
+
+Kac–Moody type, `A` symmetrizable. Let `F_η` be the matrix of the contravariant form of
+KacMoody §3.4 on `M(λ)_{λ−η}` in a PBW basis, as a polynomial function of `λ`. Prove:
+
+- **the Kac–Kazhdan determinant formula** (Kac–Kazhdan Theorem 1; Kumar Theorem 2.3.4):
+  up to a nonzero constant,
+  `det F_η(λ) = ∏_{β ∈ Δ⁺} ∏_{n ≥ 1} ((λ + ρ, β) − n(β, β)/2)^{mult(β) · 𝒫(η − nβ)}`, with `𝒫` the
+  Kostant partition function counting root multiplicities (KacMoody §4.3);
+- the Jantzen filtration `M(λ) = M^0 ⊇ M^1 ⊇ ⋯` defined by the order of vanishing of the
+  contravariant form on `M(λ + tρ')` along a generic line, with `M^1` the maximal submodule;
+- **the Jantzen sum formula** (Kac–Kazhdan (4.2); Kumar Corollary 2.3.5):
+  `Σ_{i ≥ 1} ch M^i = Σ_{(β, n)} ch M(λ − nβ)`, the sum over positive roots `β` counted with
+  multiplicity and `n ∈ ℤ_{>0}` with `2(λ + ρ, β) = n(β, β)`.
+
+Finite type: the determinant is Shapovalov's, `det F_η = ∏_{α ∈ Φ⁺} ∏_{n ≥ 1}
+(⟨λ + ρ, α^∨⟩ − n)^{𝒫(η − nα)}` (Humphreys §5.8), and the sum formula is
+`Σ_{i>0} ch M^i = Σ_{α ∈ Φ⁺, ⟨λ+ρ,α^∨⟩ ∈ ℤ_{>0}} ch M(s_α · λ)` (Humphreys Theorem 5.3).
+
+*Needs:* §§0.2, 0.3, 1.1; KacMoody §§1.2–1.4, 3.4, 4.2–4.3; Mathlib `MvPolynomial`, `Matrix.det`.
+
+**Checks.**
+
+- `sl₂`, `η = nα`: `F_η` is the scalar `(f^n v, f^n v) = n! ∏_{j=0}^{n−1} (λ(h) − j)`, which up to the
+  constant `n!` is `∏_{k=1}^{n} (⟨λ + ρ, α^∨⟩ − k)`; the exponent `𝒫(nα − kα) = 1` for `k ≤ n`.
+- Affine `A_1^(1)`, `η = δ`: `𝒫(0) = 1` and the imaginary root `δ` (multiplicity one) contributes
+  the factor `(λ + ρ, δ)`, which vanishes exactly at the critical level.
+
+### 1.4 Composition factors of Verma modules
+
+Prove:
+
+- **Kac–Kazhdan** (Kac–Kazhdan Theorem 2; Kumar Corollary 2.3.6): for symmetrizable `A`, `L(μ)` is
+  a subquotient of `M(λ)` exactly when there are positive roots `β_1, …, β_k` and positive integers
+  `n_1, …, n_k` with `λ − μ = Σ n_i β_i` and
+  `2(λ + ρ − n_1β_1 − ⋯ − n_{i−1}β_{i−1}, β_i) = n_i(β_i, β_i)` for each `i`. Route: induction on
+  `λ − μ` using the sum formula of §1.3.
+- **The Verma embedding** in finite type (Humphreys Theorem 4.6, with Shapovalov elements §4.12):
+  if `α ∈ Φ⁺` and `⟨λ + ρ, α^∨⟩ ∈ ℤ_{>0}`, then `M(s_α · λ)` embeds in `M(λ)`.
+- **The BGG theorem** (Humphreys Theorem 5.1): in finite type, `[M(λ) : L(μ)] ≠ 0` iff `μ ↑ λ`,
+  and `Hom(M(μ), M(λ)) ≠ 0` iff `μ ↑ λ`. Derive it from the Kac–Kazhdan statement (for finite type,
+  every root is real and `2(ν + ρ, β)/(β, β) = ⟨ν + ρ, β^∨⟩`) together with the Verma embedding for
+  the second equivalence.
+- **Bruhat order** (Humphreys §5.2): for `λ` antidominant regular integral, `[M(w · λ) : L(x · λ)] ≠ 0`
+  iff `x ≤ w`.
+
+*Needs:* §§1.2, 1.3; KazhdanLusztigCombinatorics §1.1.
+
+**Checks.**
+
+- `sl₃`, `λ = 0`: `μ ↑ 0` for all six `μ = w · 0`, and `M(0)` has composition factors `L(w · 0)`,
+  `w ∈ W`, each with multiplicity one (KL polynomials of `S_3` are all `1`).
+- `sl₂`, `λ = −1 = −ρ`: `⟨λ + ρ, α^∨⟩ = 0`, no step, `M(−1)` simple; `λ = 1/2`: not integral,
+  `M(1/2)` simple.
+
+### 1.5 Simplicity and the integral Weyl group
+
+Prove:
+
+- **Simplicity** (Humphreys Theorems 4.4 and 4.8): in finite type, `M(λ)` is simple iff `λ` is
+  antidominant. Kac–Moody type (Kac–Kazhdan Proposition 3.1): `M(λ)` is simple iff
+  `2(λ + ρ, β) ≠ n(β, β)` for every positive root `β` and every `n ∈ ℤ_{>0}`.
+- In finite type, `Φ_[λ]` is a root system, `W_[λ]` its Weyl group, and
+  `W_[λ] = {w ∈ W : w · λ − λ ∈ ℤΦ}` (Humphreys Theorem 3.4); each `W_[λ] · λ` contains a unique
+  antidominant weight (Humphreys Proposition 3.5); `W_λ°` is generated by the reflections `s_α`,
+  `α ∈ Φ_[λ]`, with `⟨λ + ρ, α^∨⟩ = 0`, and for antidominant `λ` it is the standard parabolic
+  subgroup of `(W_[λ], S_[λ])` generated by `S_[λ] ∩ W_λ°` (route: `λ + ρ` lies in the closed
+  antidominant chamber of `Φ_[λ]`, and the stabilizer of a point of a closed chamber is generated
+  by the simple reflections fixing it).
+- If `λ` is dominant, `M(λ)` is projective in `O` (Humphreys Proposition 3.8).
+
+*Needs:* §1.4; ReflectionInvariantTheory §§3.1–3.2 (Coxeter presentation of `W_[λ]`); Mathlib
+`RootPairing.weylGroup`.
+
+**Checks.**
+
+- `sl₃`, `λ = (1/2)ϖ_1` in fundamental weight coordinates: `⟨λ, α_1^∨⟩ = 1/2`,
+  `⟨λ, α_2^∨⟩ = 0`, `⟨λ, (α_1 + α_2)^∨⟩ = 1/2`, so `Φ_[λ] = {±α_2}` and `W_[λ] = {1, s_2}`.
+- `sl₂`, `λ = −2`: antidominant, `M(−2) = L(−2)`; `λ = 0`: dominant, `M(0)` projective, not simple.
+
+## Layer 2: blocks, projectives and the highest weight structure
+
+### 2.1 Central characters and blocks
+
+Finite type. Let `χ_λ : Z(𝔤) → K` be the central character of `M(λ)` (Tau Ceti
+`TauCeti.vermaCentralCharacter`). Prove:
+
+- **Harish-Chandra linkage**: `χ_λ = χ_μ` iff `μ ∈ W · λ` (Tau Ceti
+  `TauCeti.vermaCentralCharacter_eq_iff`, over an algebraically closed field; extend to every `K`
+  by §0.2);
+- `O = ⊕_χ O_χ`, with `O_χ` the modules on which `z − χ(z)` acts nilpotently for all `z ∈ Z(𝔤)`
+  (Humphreys §1.12); each `O_χ` has finitely many simple objects;
+- **blocks** (Humphreys §1.13 and Theorem 4.9): for `λ` antidominant, the simple objects
+  `L(w · λ)`, `w ∈ W_[λ]`, form one block, and every block arises this way; for integral `λ` the
+  block is `O_{χ_λ}`. Write `O_λ` for the block of antidominant `λ`.
+
+Kac–Moody type. Let `~` be the equivalence relation on `H^*` generated by the Kac–Kazhdan steps.
+Prove that modules in `O` of types in distinct classes have no extensions,
+`Ext^n_𝔤(M, N) = 0` (Kumar Theorem 3.3.8(a)), and **the Deodhar–Gabber–Kac decomposition**: every
+`V` in `O` is uniquely `⊕_Λ V_Λ` with `V_Λ` of type `Λ` (Kumar Corollary 3.3.10(a₁)).
+
+*Needs:* §§1.4, 1.5; Tau Ceti `TauCeti.vermaCentralCharacter`,
+`TauCeti.vermaCentralCharacter_eq_iff`, `TauCeti.harishChandraIso`; Mathlib `Subalgebra.center`.
+
+**Checks.**
+
+- `sl₂`: `O_{χ_0}` has simples `L(0)` and `L(−2)`; for `λ = −1`, `O_{χ_{−1}}` is semisimple with one
+  simple `M(−1)`; for `λ = −3/2` and `s · λ = −1/2`, `χ_λ = χ_{s·λ}` while `W_[λ] = 1`, so
+  `O_{χ_λ}` is the sum of two blocks, each semisimple with one simple Verma module.
+
+### 2.2 Duality
+
+Construct the duality `M ↦ M^∨` on `O` (Humphreys §3.2): the restricted dual `⊕_μ (M_μ)^*` with
+`𝔤` acting through the transpose anti-involution fixing `𝔥`. Prove it is an exact contravariant
+autoequivalence of `O` with `M^{∨∨} ≅ M`, `ch M^∨ = ch M`, `L(λ)^∨ ≅ L(λ)`, preserving each block;
+`M(λ)^∨` has simple socle `L(λ)` and `dim Hom(M(μ), M(λ)^∨) = δ_{λμ}`,
+`Ext^1_O(M(μ), M(λ)^∨) = 0` (Humphreys Theorem 3.3). The Kac–Moody construction is KacMoody §3.4's
+contravariant dual; in finite type it is this one.
+
+*Needs:* §0.1; KacMoody §3.4.
+
+### 2.3 Projectives and standard filtrations
+
+Prove (Humphreys §§3.7–3.10, 6.12–6.13):
+
+- a module has a *standard filtration* if it has a filtration with Verma subquotients; the
+  multiplicity `(M : M(λ)) = dim Hom(M, M(λ)^∨)` is independent of the filtration
+  (Humphreys Theorem 3.7);
+- `O` has enough projectives; each `L(λ)` has a projective cover `P(λ) → L(λ)` (Tau Ceti
+  `TauCeti.IsProjectiveCover`), `P(λ)` indecomposable and unique up to isomorphism, and
+  `dim Hom(P(λ), M) = [M : L(λ)]` (Humphreys Theorems 3.8 and 3.9);
+- every projective has a standard filtration; `P(λ)` has one with top `M(λ)`, `(P(λ) : M(λ)) = 1`
+  and all other factors `M(μ)` with `μ > λ` (Humphreys Theorem 3.10);
+- **the Ext criterion**: `M` has a standard filtration iff `Ext^1_O(M, N^∨) = 0` for every `N` with
+  a standard filtration, iff `Ext^1_O(M, M(λ)^∨) = 0` for all `λ` (Humphreys §§6.12–6.13);
+- `Ext^n_O(M(μ), M(λ)^∨) = 0` for `n > 0`.
+
+*Needs:* §§1.2, 2.2; Tau Ceti `TauCeti.IsProjectiveCover`; Mathlib `CategoryTheory.Projective`,
+`CategoryTheory.EnoughProjectives`, `CategoryTheory.Abelian.Ext`.
+
+### 2.4 BGG reciprocity and the highest weight structure
+
+Prove:
+
+- **BGG reciprocity** (Humphreys Theorem 3.11): `(P(λ) : M(μ)) = [M(μ) : L(λ)]` for all `λ, μ`.
+- **Each block is a finite highest weight category** (Cline–Parshall–Scott Example 3.3(c) and
+  Theorem 3.6; Humphreys §§3.13, 13.7). For a block `O_λ` let
+  `P = ⊕_{x} P(x · λ)`, over coset representatives of `W_[λ]/W_λ°`, and `A_λ = End_O(P)^op`. Then
+  `Hom_O(P, −) : O_λ ≃ mod-A_λ` (finitely generated modules), and `A_λ` is a split
+  quasi-hereditary `K`-algebra whose standard modules are the images of the Verma modules, with the
+  order `≤`. Route: feed the data of §§2.2–2.3 (Verma modules with simple heads and lower support,
+  the kernel flags of `P(λ) → M(λ)` by higher Vermas, the duality fixing simples) into
+  StratifiedAlgebras S8.1, and apply its S2.2 and S2.3.
+- **Finite global dimension** (Humphreys Theorem 6.9): the principal block `O_0` has global
+  dimension `2ℓ(w₀)`; every block has finite global dimension, by StratifiedAlgebras S2.3.
+- `O_λ` depends up to equivalence only on the block data (§3.1 gives the equivalences for equal
+  facets).
+
+*Needs:* §§2.1–2.3; StratifiedAlgebras S2.2, S2.3, S8.1.
+
+**Checks.**
+
+- `sl₂`, principal block: `P(0) = M(0)`, `P(−2)` has a standard filtration `0 → M(0) → P(−2) →
+  M(−2) → 0`, so `(P(−2) : M(0)) = 1 = [M(0) : L(−2)]` and `(P(0) : M(−2)) = 0 = [M(−2) : L(0)]`.
+  `A_0` is the algebra of StratifiedAlgebras' rank-one check for S8.1, of dimension `5`
+  (`dim End P(0) = 1`, `dim End P(−2) = 2`, `dim Hom(P(0), P(−2)) = dim Hom(P(−2), P(0)) = 1`),
+  and its global dimension is `2 = 2ℓ(w₀)`.
+
+### 2.5 Tilting modules
+
+Prove that for each `λ` there is a unique indecomposable `T(λ)` in `O` with both a standard
+filtration and a filtration by duals of Verma modules, with `(T(λ) : M(λ)) = 1` and all other
+factors `M(μ)`, `μ < λ` (Humphreys Theorem 11.2), and that `T(λ)` for `λ` antidominant in its block
+is `M(λ)`, while for `λ` dominant regular integral `T(λ) = P(w₀ · λ)` (Humphreys §§11.1–11.2 and
+Theorem 7.16). Route: specialize StratifiedAlgebras S3.1 to `A_λ`.
+
+*Needs:* §2.4; StratifiedAlgebras S3.1.
+
+### 2.6 The BGG resolution
+
+Prove (Humphreys Theorems 6.2 and 6.5): for `λ` dominant integral with `L(λ)` finite-dimensional,
+there is an exact sequence
+`0 → C_m → ⋯ → C_1 → C_0 → L(λ) → 0`, `C_k = ⊕_{ℓ(w) = k} M(w · λ)`, `m = ℓ(w₀)`; and
+`Ext^1_O(M(μ), M(λ)) ≠ 0` for `μ = s_α · λ < λ` with `α` simple. Route: the weak BGG resolution
+from the Koszul complex `U(𝔤) ⊗_{U(𝔟)} Λ^k(𝔤/𝔟) ⊗ L(λ)` (Humphreys §6.2), its exactness, and the
+analysis of weights of exterior powers (Humphreys §§6.3–6.4).
+
+*Needs:* §§1.4, 2.3; Mathlib `ExteriorAlgebra`.
+
+**Checks.**
+
+- `sl₂`, `λ = n ∈ ℕ`: `0 → M(−n − 2) → M(n) → L(n) → 0`.
+- The Euler characteristic of the resolution is the Weyl character formula
+  `ch L(λ) = Σ_w (−1)^{ℓ(w)} ch M(w · λ)`, the finite case of KacMoody §4.4.
+
+## Layer 3: functors on O
+
+### 3.1 Translation functors
+
+For `λ, μ` with `μ − λ` integral, let `ν` be the dominant `W`-conjugate of `μ − λ`, and define
+`T_λ^μ M = pr_μ(L(ν) ⊗ pr_λ M)`, with `pr_λ` the projection onto `O_{χ_λ}` (Humphreys §7.1).
+Prove (Humphreys §§7.1–7.14):
+
+- `T_λ^μ` is exact, commutes with duality, and is left and right adjoint to `T_μ^λ`
+  (Humphreys Propositions 7.1 and 7.2);
+- for `λ, μ` antidominant and compatible with `μ` in the closure of the facet of `λ`:
+  `T_λ^μ M(w · λ) ≅ M(w · μ)` (Humphreys Theorem 7.6), `T_λ^μ L(w · λ)` is `L(w · μ)` or `0`
+  (Humphreys Proposition 7.7), and it is `L(w · μ)` iff `w · μ` lies in the upper closure of the
+  facet of `w · λ` (Humphreys Theorem 7.9);
+- if `λ, μ` lie in the same facet, `T_λ^μ : O_λ → O_μ` is an equivalence (Humphreys Theorem 7.8);
+- translation sends projectives to projectives, `T_λ^μ P(w · λ) ≅ P(w · μ)` when `μ` is in the
+  facet closure (Humphreys Theorems 7.11 and 7.12); translation out of a wall `T_μ^λ M(w · μ)` has a standard
+  filtration with factors `M(wx · λ)`, `x ∈ W_μ°` (Humphreys Theorem 7.14).
+- In the setting of the second bullet, if `T_λ^μ L(x · λ) ≅ L(x · μ)` then
+  `[T_λ^μ M : L(x · μ)] = [M : L(x · λ)]` for all `M` in `O` (Humphreys §7.7, Exercise; prove it).
+
+*Needs:* §§2.1–2.4; the Lie module structure on tensor products (`Mathlib.Algebra.Lie.TensorProduct`).
+
+**Checks.**
+
+- `sl₂`, `λ = 0`, `μ = −1`: `T_0^{−1} M(0) = M(−1)`, `T_0^{−1} M(−2) = M(−1)`, `T_0^{−1} L(0) = 0`,
+  `T_0^{−1} L(−2) = M(−1)` (Humphreys §7.7, Example).
+
+### 3.2 Wall-crossing
+
+For `λ` regular antidominant integral and `μ` antidominant with `W_μ° = {1, s}`, `s ∈ S_[λ]`,
+define `Θ_s = T_μ^λ T_λ^μ` on `O_λ` (Humphreys §7.15). Prove: `Θ_s` is exact and self-adjoint;
+for `w < ws`, `Θ_s M(w · λ) ≅ Θ_s M(ws · λ)` has a standard filtration with submodule
+`M(ws · λ)` and quotient `M(w · λ)` (Humphreys Theorem 7.14); `Θ_s` sends projectives to
+projectives; and the antidominant projective `P(λ)` is self-dual, the injective hull of `L(λ)`,
+with `(P(λ) : M(w · λ)) = 1` for all `w ∈ W_[λ]` (Humphreys Theorem 7.16).
+
+*Needs:* §3.1.
+
+### 3.3 Projective functors
+
+A *projective functor* is a direct summand of `M ↦ F ⊗ M` for a finite-dimensional `F`, restricted
+to `O` (Bernstein–Gelfand Definition 3.1; Humphreys §10.5). Prove:
+
+- projective functors are exact, preserve projectives, have projective adjoints, and commute with
+  `pr_χ` up to splitting (Bernstein–Gelfand Lemma 3.2; Humphreys §10.5);
+- **morphisms** (Bernstein–Gelfand Theorem 3.5; Humphreys Theorem 10.7): for projective functors
+  `F, G` restricted to the modules annihilated by a power of the kernel of a central character
+  `χ`, and `M(λ)` a Verma module in that subcategory, evaluation
+  `Hom(F, G) → Hom(F M(λ), G M(λ))` is injective, and bijective when `λ` is dominant;
+- **classification** (Bernstein–Gelfand Theorem 3.3; Humphreys Theorem 10.8): every projective
+  functor is a finite direct sum of indecomposable ones. Let `Ξ` be the set of pairs `(μ, λ)` with
+  `μ − λ` integral, modulo the diagonal dot action of `W`; each class has a representative with
+  `λ` dominant and `μ` maximal in `W_λ° · μ` (Bernstein–Gelfand state this in `ρ`-shifted
+  weights). For each such representative there is an indecomposable projective functor `F_{μ,λ}`,
+  unique up to isomorphism, with `F_{μ,λ} M(λ) ≅ P(μ)` and `F_{μ,λ} M(ν) = 0` for `χ_ν ≠ χ_λ`, and
+  `(μ, λ) ↦ F_{μ,λ}` is a bijection from `Ξ` onto the isomorphism classes of indecomposable
+  projective functors;
+- in particular, on the principal block the indecomposable projective functors are
+  `θ_w = F_{w · 0, 0}`, `w ∈ W`, with `θ_w M(0) ≅ P(w · 0)`;
+- (Bernstein–Gelfand Theorem 3.4) a projective functor is determined up to isomorphism by the
+  endomorphism `[M] ↦ [FM]` it induces on `K₀(O)`; this assignment is additive and multiplicative,
+  adjoint functors induce adjoint operators for the inner product on `K₀(O)` of
+  Bernstein–Gelfand §1.12, and the operators commute with the `W`-action on `K₀(O)`.
+
+The functors `Θ_s` of §3.2 are the `θ_s`.
+
+*Needs:* §§3.1, 3.2.
+
+**Checks.**
+
+- `sl₂`, principal block: the indecomposable projective functors are the identity and
+  `θ_s = Θ_s`, with `θ_s M(0) = P(−2)` and `θ_s θ_s ≅ θ_s ⊕ θ_s`: on `K₀(O_0)` with basis
+  `[M(0)], [M(−2)]`, `θ_s` acts by the matrix with all entries `1`, whose square is twice itself.
+
+### 3.4 Twisting functors
+
+For `s ∈ S` simple with root vector `f_s ∈ 𝔤_{−α_s}`, let `U_s` be the localization of `U(𝔤)` at
+the Ore set `{f_s^n}` and define Arkhipov's twisting functor
+`T_s M = φ_s((U_s/U(𝔤)) ⊗_{U(𝔤)} M)`, `φ_s` the twist by an automorphism of `𝔤` lifting `s`
+(Humphreys §12.7). Prove (Humphreys Theorem 12.6, (a)–(f), with the construction of §12.7):
+
+- `T_s` preserves `O` and each `O_χ`, is right exact, and commutes with projective functors;
+- `T_s M(λ) ≅ M(s · λ)` when `s · λ < λ`;
+- `T_s T_t T_s ⋯ ≅ T_t T_s T_t ⋯` (braid relations), so `T_w` is defined for `w ∈ W`;
+- the left derived functor `L T_s` is an autoequivalence of `D^b(O_λ)`.
+
+*Needs:* §§2.3, 3.3; Mathlib `OreLocalization`, `CategoryTheory.Functor.leftDerived`.
+
+## Layer 4: Soergel's functor V
+
+### 4.1 The coinvariant algebra and the Endomorphismensatz
+
+Let `S = Sym(𝔥)`, graded with `deg 𝔥 = 2`, and `C = S/(S^W_+)` the coinvariant algebra of `W` on
+`𝔥` (ReflectionInvariantTheory §3.5, over `K`). For `λ` integral dominant let
+`W_λ = {w ∈ W : w · λ = λ}`. Let `ξ : Z(𝔤) → S` be the Harish-Chandra homomorphism normalized
+by `ξ(z) − z ∈ U(𝔤)𝔫⁺` (Soergel §1.2). Prove:
+
+- (Soergel Proposition 1) for `P` an antidominant projective (projective cover of a simple Verma
+  module), multiplication `Z(𝔤) → End_O P` is surjective;
+- **Endomorphismensatz** (Soergel Endomorphismensatz 3; Humphreys §13.12): the image of
+  `Z(𝔤) → S → C`, the composite of `ξ`, translation by `λ` and the projection, is `C^{W_λ}`, and
+  its kernel is the annihilator of `P(w₀ · λ)`. Hence `End_O P(w₀ · λ) ≅ C^{W_λ}` canonically,
+  a commutative graded local algebra of dimension `|W/W_λ|`.
+
+Route: (i) is classical invariant theory (Soergel, Bemerkung 2 after Endomorphismensatz 3); (ii)
+by deformation of `λ` over the power series ring, following Soergel §2.
+
+*Needs:* §§2.3, 3.2; ReflectionInvariantTheory §3.5; Tau Ceti `TauCeti.harishChandraIso`.
+
+**Checks.**
+
+- `sl₂`, `λ = 0`: `C = K[x]/(x²)`, `W_0 = 1`, `End P(−2) ≅ K[x]/(x²)`, of dimension `2 = |W|`.
+- `λ = −ρ` (most singular): `W_λ = W`, `C^W = K`, and `P(−ρ) = M(−ρ)` has `End = K`.
+
+### 4.2 The Struktursatz
+
+Let `P = P(w₀ · λ)` for `λ` integral dominant and `V = Hom_O(P, −) : O_λ → mod-C^{W_λ}`. Prove
+**the Struktursatz** (Soergel Struktursatz 2 and Struktursatz 9; Humphreys §13.11): for every `M` in
+`O` and every projective `Q` in the block, `V : Hom_O(M, Q) → Hom_{C^{W_λ}}(VM, VQ)` is an
+isomorphism. In particular `V` is fully faithful on projectives, and
+`O_λ ≃ mod-End_{C^{W_λ}}(⊕_x V P(x · λ))`.
+
+*Needs:* §4.1; StratifiedAlgebras S2.2 (projective generator).
+
+### 4.3 V on projective objects
+
+Regular case, `λ = 0`. Prove:
+
+- (Soergel Theorem 12 and the Bemerkung after it) `V ∘ Θ_s ≅ C ⊗_{C^s} V` as functors
+  `O_0 → mod-C`, `Θ_s` the wall-crossing functor of §3.2;
+- hence, for a reduced expression `x = s_1 ⋯ s_r`, `P(x · 0)` is a direct summand of
+  `Θ_{s_r} ⋯ Θ_{s_1} M(0)` and `V P(x · 0)` is a direct summand of
+  `C ⊗_{C^{s_r}} C ⊗_{C^{s_{r−1}}} ⋯ ⊗_{C^{s_1}} K`; and
+- **Soergel Theorem 4**: `V P(x · 0) ≅ D_x`, where `D_x = B_{x^{−1}} ⊗_C K` is the indecomposable
+  module of the Zerlegungssatz (Soergel §1.1, Zerlegungssatz 1(iii)), `B_y` the indecomposable
+  Soergel bimodule for the restriction of the Cartan realization `𝔥` to `C`.
+
+The modules `D_x` and their graded characters are defined through Soergel bimodules, supplied by
+the SoergelBimodules roadmap.
+
+*Needs:* §§3.2, 4.2; the SoergelBimodules roadmap (Soergel bimodules `B_x` for the Cartan
+realization of `W`).
+
+### 4.4 Equivalences of blocks
+
+Prove (Soergel Theorems 10 and 11; Humphreys §13.13): for antidominant `λ, λ'` (for Lie algebras
+`𝔤, 𝔤'` with Cartan and Borel subalgebras) and an isomorphism of Coxeter systems
+`(W_[λ], S_[λ]) ≅ (W_[λ'], S_[λ'])` carrying `S_[λ] ∩ W_λ°` onto `S_[λ'] ∩ W_{λ'}°`, there is an
+equivalence `O_λ ≃ O_{λ'}` sending `L(x · λ)` to `L(x' · λ')` and `M(x · λ)` to `M(x' · λ')`. In
+particular every block is equivalent to an integral block of a semisimple Lie algebra whose Weyl
+group is `(W_[λ], S_[λ])`. Route: `V` and the Struktursatz for nonintegral `λ` (Soergel
+Struktursatz 9), with `End P` described by the coinvariants of `W_[λ]` (Soergel Theorem 10).
+
+*Needs:* §§4.1–4.3; ReflectionInvariantTheory §3.1.
+
+**Checks.**
+
+- `sl₃`, `λ = (1/2)ϖ_1 − ϖ_2 − ρ`: `λ + ρ` pairs to `1/2`, `−1`, `−1/2` with `α_1^∨`, `α_2^∨`,
+  `(α_1 + α_2)^∨`, so `λ` is antidominant and regular, `W_[λ] = {1, s_2}`, and `O_λ` is equivalent
+  to the principal block of `sl₂`. For `λ = (1/2)ϖ_1 − ρ` instead, `W_λ° = W_[λ]` and `O_λ` is
+  equivalent to the semisimple singular block of `sl₂`.
+
+## Layer 5: the Kazhdan–Lusztig conjecture
+
+### 5.1 Statement
+
+Prove the following, for every `𝔤` as in Conventions.
+
+- **Regular integral blocks** (Humphreys §8.4, (1) and (2)): for `λ` antidominant, regular and
+  integral and `x, w ∈ W`,
+  `[M(w · λ) : L(x · λ)] = P_{w₀w, w₀x}(1)`, equivalently in `K₀(O_λ)`,
+  `[L(w · λ)] = Σ_{x ≤ w} (−1)^{ℓ(w) − ℓ(x)} P_{x,w}(1) [M(x · λ)]`. For `λ = −2ρ` this is
+  Humphreys' formulation with `M_w = M(w · (−2ρ))`.
+- **Singular integral blocks**: for `λ` antidominant integral, `x ∈ W` minimal in `xW_λ°` and
+  `w ∈ W`, `[M(w · λ) : L(x · λ)] = P_{w₀w, w₀x}(1)`. Route: translate from the regular block by
+  §3.1 (Theorem 7.6, Theorem 7.9 and the multiplicity statement of its last bullet).
+- **Nonintegral blocks**: for `λ` antidominant, with `w_[λ]` the longest element of `W_[λ]` and
+  `P^{[λ]}` the Kazhdan–Lusztig polynomials of `(W_[λ], S_[λ])`, and `x, w ∈ W_[λ]` with `x`
+  minimal in `xW_λ°`: `[M(w · λ) : L(x · λ)] = P^{[λ]}_{w_[λ]w, w_[λ]x}(1)`. Route: §4.4 reduces to
+  an integral block.
+- **Characters**: consequently `ch L(x · λ)` is the alternating sum of Verma characters with
+  coefficients `P_{·,·}(1)`, and by BGG reciprocity `(P(x · λ) : M(w · λ)) = P_{w₀w, w₀x}(1)` in the
+  regular integral case.
+
+*Needs:* §§1.4, 2.4, 3.1, 4.4; KazhdanLusztigCombinatorics §§1.3–1.4.
+
+**Checks.**
+
+- Extreme cases (Humphreys §8.4): `M(λ)` antidominant is simple, `P_{w₀,w₀} = 1`; for `w = w₀`
+  all `P_{x, w₀} = 1` and the formula is the Weyl character formula of §2.6.
+- In the dominant notation the regular case reads `[M(y · 0) : L(z · 0)] = P_{y,z}(1)`, since
+  `w · (−2ρ) = ww₀ · 0` and `P` is invariant under conjugation by `w₀`. For `sl₄`,
+  `[M(0) : L(z · 0)] = P_{1,z}(1)` is `2` for `z = s_2s_1s_3s_2` and `z = s_1s_2s_3s_2s_1`
+  (where `P_{1,z} = 1 + q`) and `1` for the other `22` elements of `S_4`, as Humphreys §8.4
+  (Exercise) predicts.
+- Principal block consistency: with `λ = −2ρ` the regular case is the multiplicity theorem
+  `m_{w,v} = [M(ww₀ · 0) : L(vw₀ · 0)] = P_{w₀w, w₀v}(1)` of SpringerResolutionAndCharacteristicCycles
+  §11.3, since `w · (−2ρ) = ww₀ · 0`; that section's geometric proof and this algebraic proof agree.
+
+### 5.2 Proof
+
+Prove the regular integral case for `λ = 0` (dot-dominant convention, equivalently `−2ρ` by
+`w ↦ ww₀`); the other cases follow by §5.1's routes.
+
+- (Soergel §1.1, Bemerkung 5 after Zerlegungssatz 1, made precise by Theorem 4 and the
+  Struktursatz) For `x, y ∈ W`, Theorem 4 and the Struktursatz give
+  `dim Hom_O(P(x · 0), P(y · 0)) = dim Hom_C(D_x, D_y)`. By §2.3 and BGG reciprocity the left side
+  is `[P(y · 0) : L(x · 0)] = Σ_z [M(z · 0) : L(x · 0)] [M(z · 0) : L(y · 0)]`. Soergel's Hom
+  formula computes the right side from the characters of `B_{x^{−1}}` and `B_{y^{−1}}`; if
+  `ch B_w = C'_w` for all `w`, it equals `Σ_z P_{z,x}(1) P_{z,y}(1)` (using
+  `P_{u^{−1}, v^{−1}} = P_{u,v}`). Both sides are `N = M Mᵀ` for a unitriangular matrix `M` (rows
+  and columns ordered compatibly with the Bruhat order), and such a factorization is unique, so
+  `[M(z · 0) : L(x · 0)] = P_{z,x}(1)`, which is §5.1 in the dominant notation.
+- **Soergel's conjecture** for the Cartan realization of `W` over `K`, `ch B_x = C'_x`, is supplied
+  by the SoergelBimodules roadmap (Elias–Williamson, Theorem "Soergel's conjecture", label
+  thm:SC; their abstract records that the Kazhdan–Lusztig conjecture follows by Soergel's
+  results).
+
+*Needs:* §§4.2, 4.3, 5.1; KazhdanLusztigCombinatorics §1.3; the SoergelBimodules roadmap
+(Soergel's conjecture, Soergel's Hom formula, characters of Soergel bimodules).
+
+## Layer 6: graded category O and Koszul duality
+
+### 6.1 Koszul rings
+
+Use the Koszul rings of DGAInfinity Layer 11: a positively graded ring `A = ⊕_{j≥0} A_j` with
+`A_0` semisimple and a graded projective resolution of `A_0` whose `i`-th term is generated in
+degree `i` (BGS Definition 1.1.2; DGAInfinity §11.2); the Koszul dual `E(A) = Ext^•_A(A_0, A_0)`;
+for left finite Koszul `A`, `E(A)` is Koszul and `E(E(A)) ≅ A` (BGS Theorem 1.2.5; DGAInfinity
+§11.4), with the derived equivalence of BGS Theorem 1.2.6 (DGAInfinity §11.3).
+
+*Needs:* DGAInfinity §§11.2–11.4.
+
+### 6.2 Koszulity of the blocks
+
+For `λ` integral dominant let `S_λ = {s ∈ S : s · λ = λ}`, `L_λ` the sum of the simple objects
+`L(x · λ)` of `O_λ` and `P_λ` the sum of their projective covers, `A_λ = End_O(P_λ)`. Prove:
+
+- (BGS Theorem 1.1.1) `End_O P_0 ≅ Ext^•_O(L_0, L_0)` and this ring is Koszul;
+- (BGS Theorems 3.9.1 and 3.10.2) the algebras `A_λ` carry Koszul gradings, compatible with the idempotents of the simple objects, and the
+  grading is the one induced on `End_C(⊕_x D_x)` from the grading of the `D_x` (Soergel §1.2,
+  Bemerkung 2 after Theorem 4);
+- (BGS Remark 2 after Theorem 1.1.3) `A_0` is Koszul self-dual.
+
+Define the graded category `O^ℤ_λ` as finitely generated graded `A_λ`-modules, with grading shift
+`⟨1⟩`, graded lifts of `M(x · λ)`, `L(x · λ)`, `P(x · λ)`, and the forgetful functor to `O_λ`.
+Prove (BGS Theorem 3.11.4(i) and Proposition 3.11.6): `dim Ext^i_O(M(x · λ), L(y · λ))` is the
+multiplicity of a shifted graded simple module in a graded parabolic Verma module of the Koszul
+dual block, as in the diagram of BGS Theorem 3.11.4(i); and Verma modules are rigid, their socle
+and radical filtrations coinciding.
+
+Route: Koszulity from Soergel's description by graded `C`-modules together with
+the numerical Koszulity criterion `P(A, t) P(E(A), −t) = 1` (BGS first proof of Theorem 3.9.1),
+the Hilbert polynomials being computed from the Kazhdan–Lusztig polynomials of §5.1. The
+characters of `B_x` (the SoergelBimodules roadmap) make this route algebraic; BGS's original
+route uses the geometry of the flag variety.
+
+*Needs:* §§4.2, 4.3, 5.2, 6.1; KazhdanLusztigCombinatorics §1.4; the SoergelBimodules roadmap.
+
+### 6.3 Parabolic–singular duality
+
+For a standard parabolic `𝔮 ⊇ 𝔟` with simple reflections `S_𝔮` let `O^𝔮` be the parabolic category
+of Layer 7 and `O^𝔮_0` its principal block, with simple objects `L^𝔮_x = L(x^{−1}w₀ · 0)` for `x` in
+the set `W^𝔮` of longest representatives of `W/W_𝔮`, and projective covers `P^𝔮_x`. Prove
+**Beilinson–Ginzburg–Soergel Koszul duality** (BGS Theorems 1.1.3, 3.7.1, 3.10.2 and 3.11.1): if
+`S_λ = S_𝔮`, then
+
+- `End_O(⊕ P(x · λ)) ≅ Ext^•_{O^𝔮}(⊕ L^𝔮_x, ⊕ L^𝔮_x)` and
+  `End_{O^𝔮}(⊕ P^𝔮_x) ≅ Ext^•_O(⊕ L(x · λ), ⊕ L(x · λ))`, sums over `x ∈ W^λ = W^𝔮`, with the
+  idempotents corresponding;
+- both right-hand sides are Koszul and Koszul dual to each other;
+- there is a contravariant equivalence of triangulated categories
+  `K : D^b(O^ℤ_λ) → D^b(O^{𝔮,ℤ}_0)` exchanging graded lifts of projectives and simples and Verma
+  modules with parabolic Verma modules, with `K(M[n]) = K(M)[−n]` and
+  `K(M⟨n⟩) = K(M)[−n]⟨−n⟩`.
+
+*Needs:* §6.2; §§7.1–7.3.
+
+**Checks.**
+
+- `sl₂`: `λ = −ρ` (singular, `S_λ = S`) is dual to `O^𝔤_0`, the finite-dimensional modules in the
+  principal block, which is semisimple with one simple: both algebras are `K`.
+- `𝔮 = 𝔟`, `λ = 0`: the statement is the self-duality of §6.2.
+
+## Layer 7: parabolic category O
+
+### 7.1 The category O^𝔭
+
+For a subset `I` of the simple roots let `𝔭 = 𝔭_I ⊇ 𝔟` be the standard parabolic with Levi
+`𝔩_I` (Humphreys §9.1). `O^𝔭` is the full subcategory of `O` of modules that are locally finite
+over `𝔭` and direct sums of finite-dimensional simple `𝔩_I`-modules (Humphreys §9.3). Prove that
+`O^𝔭` is closed under submodules, quotients, finite direct sums, tensoring with finite-dimensional
+modules and duality, but not under extensions in `O`, and that its simple objects are the `L(λ)`
+with `λ ∈ Λ_I^+ = {λ : ⟨λ, α^∨⟩ ∈ ℕ for α ∈ I}` (Humphreys Proposition 9.3). The category `O^𝔭` of
+LocallyAnalyticRepresentationsOfLocalGroups §4.2 is this one.
+
+*Needs:* §§0.1, 2.2; LocallyAnalyticRepresentationsOfLocalGroups §§4.2–4.3.
+
+### 7.2 Parabolic Verma modules and their characters
+
+For `λ ∈ Λ_I^+` the parabolic Verma module is `M_I(λ) = U(𝔤) ⊗_{U(𝔭)} F_I(λ)`, `F_I(λ)` the simple
+finite-dimensional `𝔩_I`-module of highest weight `λ` (Humphreys §9.4). Prove:
+`M_I(λ)` lies in `O^𝔭`, is the largest quotient of `M(λ)` in `O^𝔭`, has simple head `L(λ)`, and
+`ch M_I(λ) = Σ_{w ∈ W_I} (−1)^{ℓ(w)} ch M(w · λ)` (Humphreys Proposition 9.6). Consequently the
+composition multiplicities `[M_I(λ) : L(μ)]` are alternating sums of the multiplicities of §5.1,
+`[M_I(w · λ) : L(x · λ)] = Σ_{z ∈ W_I} (−1)^{ℓ(z)} P_{w₀zw, w₀x}(1)` for `λ` antidominant regular
+integral (with `w` such that `w · λ ∈ Λ_I^+`), Humphreys §9.7.
+
+*Needs:* §§5.1, 7.1.
+
+**Checks.**
+
+- `𝔭 = 𝔤` and `λ` dominant integral: `M_I(λ) = L(λ)` is finite-dimensional and the character
+  formula is Weyl's.
+- `𝔭 = 𝔟`: `M_∅(λ) = M(λ)`.
+
+### 7.3 Projectives and reciprocity in O^𝔭
+
+Prove (Humphreys Theorem 9.8): `O^𝔭` has enough projectives; `M_I(λ)` is projective for `λ`
+dominant; projectives tensored with finite-dimensional modules stay projective; every projective is
+a direct sum of indecomposable `P_I(λ)`, `λ ∈ Λ_I^+`, projective covers of `L(λ)`; projectives
+have standard filtrations by parabolic Verma modules with `(P_I(λ) : M_I(λ)) = 1` and other factors
+`M_I(μ)`, `μ > λ`; and `(P_I(λ) : M_I(μ)) = [M_I(μ) : L(λ)]`. Each `O^𝔭_χ` is a finite highest
+weight category (StratifiedAlgebras S2.2 applied to the data above).
+
+The **Zuckerman functor** `Γ^𝔭 : O → O^𝔭`, the largest quotient lying in `O^𝔭`, is left adjoint
+to the inclusion. Prove: `Γ^𝔭` is right exact, sends projectives of `O` to projectives of `O^𝔭`,
+`Γ^𝔭 P(λ) ≅ P_I(λ)` for `λ ∈ Λ_I^+`, `Γ^𝔭 P(λ) = 0` otherwise, `Γ^𝔭 M(λ) = M_I(λ)` for
+`λ ∈ Λ_I^+`; its left derived functors `L_iΓ^𝔭` exist on `D^b(O)`. Route: `Γ^𝔭 M = M/N` with `N`
+the smallest submodule such that `M/N` lies in `O^𝔭`; it exists because `O^𝔭` is closed under
+submodules and finite direct sums (`M/(N₁ ∩ N₂)` embeds in `M/N₁ ⊕ M/N₂`) and `M` is Artinian.
+The adjunction is the universal property of this quotient; projectivity of `Γ^𝔭 P` follows from
+the adjunction and exactness of the inclusion; the remaining statements follow from the head of
+`P(λ)` and §7.2.
+
+*Needs:* §§2.3, 7.2; StratifiedAlgebras S2.2.
+
+### 7.4 Blocks and the BGG resolution of O^𝔭
+
+Prove:
+
+- `O^𝔭 = ⊕_χ O^𝔭_χ`, and each block in `O^𝔭_χ` contains a simple parabolic Verma module
+  (Humphreys §9.15, Proposition);
+- **the BGG–Lepowsky resolution** (Humphreys Theorem 9.16): for `λ` dominant integral there is an
+  exact sequence `0 → C_m → ⋯ → C_0 → L(λ) → 0`, `C_k = ⊕ M_I(w · λ)` over `w ∈ ^I W`, the minimal
+  length representatives of `W_I \ W`, with `ℓ(w) = k`, `m = ℓ(w₀) − ℓ(w_I)`.
+
+*Needs:* §§2.1, 2.6, 7.2.
+
+**Checks.**
+
+- `𝔭 = 𝔟`: the resolution is that of §2.6. `𝔭 = 𝔤`: `m = 0`, `C_0 = L(λ)`.
+- `sl₃`, `I = {α_1}`, `λ = 0`: `^I W = {1, s_2, s_2s_1}`, giving
+  `0 → M_I(s_2s_1 · 0) → M_I(s_2 · 0) → M_I(0) → K → 0`.
+
+### 7.5 Parabolic Koszul duality
+
+Prove that the blocks `O^𝔮_χ` with integral `χ` are Koszul (BGS Theorem 3.10.2 for the regular
+block, `A^𝔮` there; the general integral case is Backelin's theorem as reported in Humphreys
+§13.15), and that the duality of §6.3 matches translation functors on `O` with Zuckerman functors
+on `O^𝔮` (Ryom-Hansen, as reported in Humphreys §13.15).
+
+*Needs:* §§6.2, 6.3, 7.3.
+
+## Scope and ownership
+
+This roadmap owns: the finite-type category `O` over a field of characteristic zero and its
+reductive form (§0.1), the transfer from `ℂ` (§0.2), multiplicities (§0.3), the Gabber–Kac
+theorem (§1.1), the Shapovalov and Kac–Kazhdan determinants, Jantzen filtrations and sum formulas
+(§1.3), composition factors and simplicity of Verma modules for symmetrizable Kac–Moody algebras
+(§§1.4–1.5), the Deodhar–Gabber–Kac decomposition and finite-type blocks (§2.1), the duality,
+projectives, standard filtrations, BGG reciprocity, the highest weight structure, tilting modules
+and the BGG resolution in finite type (§§2.2–2.6), translation, wall-crossing, projective and
+twisting functors (Layer 3), Soergel's Endomorphismensatz, Struktursatz and block equivalences
+(Layer 4), the Kazhdan–Lusztig conjecture for all blocks of finite type (Layer 5), the Koszul
+grading and Koszul duality of `O` (Layer 6), and the parabolic category with parabolic Verma
+modules, Zuckerman functors and the BGG–Lepowsky resolution (Layer 7).
+
+It does not own, and cites:
+
+- Kac–Moody algebras, Verma and simple modules, Kac's category `O`, contravariant forms and
+  characters (KacMoody); the Garland–Lepowsky argument (CohomologyOfGroupSchemesAndCurrentAlgebras
+  §4.4), which §1.1 runs on `𝔤̄(A)`.
+- Quasi-hereditary algebras, highest weight categories, BGG reciprocity in that generality and
+  characteristic tilting modules (StratifiedAlgebras).
+- Kazhdan–Lusztig polynomials and the Bruhat order (KazhdanLusztigCombinatorics); the coinvariant
+  algebra and the Coxeter presentation (ReflectionInvariantTheory).
+- Soergel bimodules, their characters, Soergel's Hom formula and the Elias–Williamson theorem
+  (the SoergelBimodules roadmap).
+- Koszul rings and their duality (DGAInfinity Layer 11).
+
+Outside this roadmap: the Kazhdan–Lusztig conjecture for symmetrizable Kac–Moody algebras
+(proved by Kashiwara–Tanisaki and Casian, reported in Humphreys §13.6) and the representation
+theory of Kac's `O` beyond §2.1 (projectives exist only in truncated subcategories); category `O`
+for Lie superalgebras such as `gl(m|n)`; Enright–Shelton functors, Enright completions, shuffling
+functors and primitive ideals (Humphreys Chapters 12–13 beyond §§12.6–12.7); the geometric routes
+(Beilinson–Bernstein localization, owned by SpringerResolutionAndCharacteristicCycles Layer 10,
+and the perverse-sheaf proof of the Kazhdan–Lusztig conjecture, its §11.3); quantum and modular
+analogues; the classification of blocks of `O^𝔭` beyond §7.4, which the literature does not
+settle in general (Humphreys §9.15).
+
+Neighbouring statements that become corollaries of this roadmap: LocallyAnalyticRepresentationsOfLocalGroups
+§§4.1–4.5 (highest weight theory, `O`, `O^𝔭`, generalized Verma modules and restricted duality for
+split reductive Lie algebras, low-length Verma multiplicities for products of `gl_n`) are
+specializations of §§0.1, 1.4, 2.2 and Layer 7; SpringerResolutionAndCharacteristicCycles §11.3
+(the principal-block multiplicity theorem) is the case `λ = −2ρ` of §5.1; the algebraic BGG
+resolution used in HigherHidaAndColemanTheory §6.5 is §§2.6 and 7.4.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+`LieAlgebra.IsKilling`, `LieAlgebra.IsKilling.rootSystem`, `LieModule.IsTriangularizable`,
+`LieSubalgebra.IsCartanSubalgebra`, `LieModule.IsIrreducible`, `LieSubmodule`,
+`LieModuleHom`, `UniversalEnvelopingAlgebra`, `RootPairing.Base`, `RootPairing.Base.IsPos`,
+`RootPairing.weylGroup`, `Matrix.ToLieAlgebra`, `IsArtinian`, `IsNoetherian`, `CompositionSeries`,
+`CategoryTheory.Projective`, `CategoryTheory.EnoughProjectives`, `CategoryTheory.Abelian.Ext`,
+`CategoryTheory.Functor.leftDerived`, `OreLocalization`, `ExteriorAlgebra`, `CoxeterSystem`,
+`LinearMap.BilinForm.Nondegenerate`, `Relation.ReflTransGen`.
+
+### From Tau Ceti
+
+Finite type: `TauCeti.IsCategoryO` and its closure lemmas
+(`Algebra/Lie/CategoryO/Basic.lean`), `TauCeti.isCategoryO_vermaModule`,
+`TauCeti.isCategoryO_irreducibleQuotient`, `TauCeti.isCategoryO_of_finiteDimensional`
+(`Algebra/Lie/CategoryO/HighestWeight.lean`); `TauCeti.VermaModule`, `TauCeti.vermaGenerator`,
+`TauCeti.existsUnique_lieModuleHom_apply_vermaGenerator`,
+`TauCeti.universalEnvelopingEquivVermaModule`, `TauCeti.irreducibleQuotient`
+(`Algebra/Lie/HighestWeight/Verma.lean`); `TauCeti.borelSubalgebra`
+(`Algebra/Lie/Weights/Borel.lean`); `TauCeti.weylVector`, `TauCeti.dotAction`
+(`LinearAlgebra/RootSystem/Weyl/`); `TauCeti.vermaCentralCharacter`,
+`TauCeti.vermaCentralCharacter_eq_iff`, `TauCeti.harishChandraIso`
+(`Algebra/Lie/HighestWeight/CentralCharacter/`); the absolute irreducibility results of
+`Algebra/Lie/HighestWeight/AbsoluteIrreducibility.lean`; `TauCeti.jordanHolderMultiplicity`
+(`RingTheory/CompositionSeries/Multiplicity.lean`); `TauCeti.IsProjectiveCover`
+(`Algebra/Module/ProjectiveCover/Basic.lean`).
+
+Kac–Moody type: `TauCeti.SymmetrizableDatum`, `TauCeti.CartanRealization`,
+`TauCeti.CartanRealization.posRootCone`, `TauCeti.CartanRealization.map`,
+`TauCeti.CartanRealization.InvariantForm`, `LinearMap.BilinForm.dualForm`
+(`LinearAlgebra/Matrix/Cartan/`, `LinearAlgebra/BilinearForm/Dual/Form.lean`);
+`TauCeti.KacMoody.PresentedLieAlgebra`, `TauCeti.KacMoody.rootSpace`,
+`TauCeti.KacMoody.VermaModule`, `TauCeti.KacMoody.IrreducibleModule`,
+`TauCeti.KacMoody.borelSubalgebra`, `TauCeti.KacMoody.exists_isMinimal_restrict_lieEquiv_prod`
+(`Algebra/Lie/KacMoody/`).
+
+### From KacMoody
+
+§§1.1–1.4 (the algebra on any realization, root spaces, the invariant form, PBW and the
+Chevalley involution), §§2.1–2.3 (Weyl group, Tits cone, parabolic quotients), §3.1 (Verma and
+simple modules, used with weights in `H_K^*` over the coefficient field `K`, as in Tau Ceti's
+`TauCeti.KacMoody.VermaModule`), §3.3 (Kac's category `O`), §3.4 (restricted and contravariant
+duals, the contravariant form on `M(λ)`), §§4.1–4.4 (completed characters, the Verma character, the
+Weyl–Kac formula). KacMoody §3.1 states its constructions over `ℚ`; this roadmap uses them over
+`K` with arbitrary weights, which Tau Ceti already provides.
+
+### From CohomologyOfGroupSchemesAndCurrentAlgebras
+
+§4.4, the route of the Garland–Lepowsky theorem (finiteness, positive forms, Kumar's Laplacian
+formula, Kostant's lemma), used in §1.1 for `𝔤̄(A) = 𝔤(A)/𝔯` with `J = ∅` and `λ = 0`. §4.4 is
+stated for the Serre-presented algebra of KacMoody §1.1; its positivity step for that algebra
+presupposes that the invariant form is nondegenerate on `𝔤(A)`, which is the Gabber–Kac theorem
+of §1.1. Run on `𝔤̄(A)`, where the form is nondegenerate by construction, the route has no such
+input, and §1.1 then supplies §4.4 for `𝔤(A)` itself.
+
+### From StratifiedAlgebras
+
+S2.2 (Artin equivalences; the intrinsic formulation in a length category with a projective
+generator), S2.3 (BGG reciprocity with division-ring multiplicities, finite global dimension),
+S3.1 (characteristic tilting modules), S8.1 (recognition of a central-character summand of `O`
+as a finite split highest weight category from Verma flags). §2.4 supplies S8.1's inputs over any
+field of characteristic zero; S8.1 is stated over `ℂ` and transfers by §0.2.
+
+### From KazhdanLusztigCombinatorics
+
+§1.1 (Bruhat order), §1.3 (Kazhdan–Lusztig polynomials `P_{u,v}` of a Coxeter system), §1.4
+(inverse Kazhdan–Lusztig polynomials). Invariance `P_{σ(u), σ(v)} = P_{u,v}` under an automorphism
+`σ` of the Coxeter system follows from §1.3's uniqueness and is used in §5.1's comparisons.
+
+### From ReflectionInvariantTheory
+
+§3.1 (chambers and the Coxeter presentation of `W` and `W_[λ]`), §3.5 (the coinvariant algebra
+`C`, its dimension `|W|` and the basis from divided differences).
+
+### From DGAInfinity
+
+§11.2 (Koszulity), §11.3 (the derived Koszul dual), §11.4 (double duality), in the setting of
+BGS Section 2.
+
+### From LocallyAnalyticRepresentationsOfLocalGroups
+
+§§4.2–4.3 (the categories `O`, `O^𝔭` and generalized Verma modules for split reductive Lie
+algebras), identified with §0.1 and §§7.1–7.2.
+
+### From SpringerResolutionAndCharacteristicCycles
+
+§11.3 (the principal-block multiplicity theorem and the finite Weyl Hecke algebra), used only as
+the consistency check of §5.1.
+
+### From the SoergelBimodules roadmap
+
+For a finite Weyl group `W` with its Cartan realization `𝔥` over `K` (equivalently, for finite
+`W`, the geometric representation tensored up to `K`): the category of graded Soergel bimodules
+over `S = Sym(𝔥)`, the Bott–Samelson bimodules `S ⊗_{S^{s_1}} ⋯ ⊗_{S^{s_r}} S`, the
+indecomposable bimodules `B_x` (one per `x ∈ W`, up to shift), the character map to the Hecke
+algebra, Soergel's Hom formula, and **Soergel's conjecture** `ch B_x = C'_x` (Elias–Williamson).
+Elias–Williamson work over `ℝ`; this roadmap needs the statement over every field of
+characteristic zero, in particular over `ℚ`, which the supplier is asked to provide (by descent of
+idempotents along `ℚ ⊆ ℝ` and base change, the Weyl group realization being defined over `ℚ`).
+This roadmap also uses the quotient `B_x ⊗_S K` and the passage from `S` to `C` of Soergel §1.1.
+Section numbers are not yet fixed.
+
+## References
+
+- J. E. Humphreys, *Representations of semisimple Lie algebras in the BGG category O*, Graduate
+  Studies in Mathematics 94, AMS, 2008. (§§1.1–1.3, 1.11–1.13; §§3.2–3.11, 3.13; §§4.2, 4.4, 4.6,
+  4.8, 4.9, 4.12; §§5.1–5.3, 5.8; §§6.2–6.5, 6.9, 6.12–6.13; §§7.1–7.16; §8.4; §§9.1–9.8,
+  9.15–9.16; §§10.5, 10.7, 10.8; §§11.1–11.2; §§12.6–12.7; §§13.6, 13.7, 13.11–13.13, 13.15.)
+- V. G. Kac and D. A. Kazhdan, *Structure of representations with highest weight of
+  infinite-dimensional Lie algebras*, Adv. Math. 34 (1979) 97–108. (Theorem 1, Proposition 3.1,
+  formula (4.2), Theorem 2, Proposition 4.1.)
+- S. Kumar, *Kac–Moody groups, their flag varieties and representation theory*, Progress in
+  Mathematics 204, Birkhäuser, 2002. (Theorem 1.5.4, Definition 1.5.6, Corollary 1.5.7;
+  Lemmas 2.1.9, 2.1.12, Definition 2.1.11; Theorem 2.3.4, Corollaries 2.3.5, 2.3.6; Theorem 3.2.7,
+  Lemma 3.2.9, Corollary 3.2.10; Theorem 3.3.8, Corollaries 3.3.10.)
+- I. N. Bernstein and S. I. Gelfand, *Tensor products of finite and infinite dimensional
+  representations of semisimple Lie algebras*, Compositio Math. 41 (1980) 245–285. (Definition 3.1,
+  Lemma 3.2, Theorems 3.3–3.5.)
+- E. Cline, B. Parshall and L. Scott, *Finite dimensional algebras and highest weight categories*,
+  J. reine angew. Math. 391 (1988) 85–99. (Definition 3.1, Example 3.3(c), Theorem 3.6.)
+- W. Soergel, *Kategorie O, perverse Garben und Moduln über den Koinvarianten zur Weylgruppe*,
+  J. Amer. Math. Soc. 3 (1990) 421–445. (§1.1 Zerlegungssatz 1 and Bemerkung 5; §1.2
+  Struktursatz 2, Proposition 1, Endomorphismensatz 3, Theorem 4; Struktursatz 9, Theorems 10–12.)
+- A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+  J. Amer. Math. Soc. 9 (1996) 473–527. (Theorems 1.1.1, 1.1.3, Definition 1.1.2, Theorems 1.2.5,
+  1.2.6, 3.7.1, 3.9.1, 3.10.2, 3.11.1, 3.11.4, Proposition 3.11.6.)
+- B. Elias and G. Williamson, *The Hodge theory of Soergel bimodules*, Ann. of Math. 180 (2014)
+  1089–1136, arXiv:1212.0791. (Soergel's conjecture, thm:SC; abstract.)
