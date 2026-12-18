@@ -518,9 +518,14 @@ surface. A JS pair `(X, Φ)` in `(M, ∂M)` is a submanifold `X ⊂ M` with `X �
 frontier is a union of essential annuli and tori of `M`, except that, by the collar convention
 (Conventions), a component of `X` may be a collar `T × [0, 1]` of a torus component `T` of `∂M`
 (a Seifert JS pair with `Φ = T × {0}`), whose frontier torus `T × {1}` is `∂`-parallel; it is
-*essential* when, in addition, no
-component of `X` is a regular neighbourhood of a frontier component (a product `A × [0, 1]` or
-`T² × [0, 1]` whose two ends are frontier components) and no two components of `X` meet. Prove:
+*essential* when, in addition, every frontier component other than such a `T × {1}` is essential
+and no two components of `X` meet. **Product components are allowed**: a component of `X` may be
+a product region `A × [0, 1]` or `T² × [0, 1]` between two parallel frontier components, for
+example a *rectangle* `A × [0, 1]` with `A` an annulus, `(∂A) × [0, 1]` its frontier and
+`A × {0, 1} ⊂ ∂M`, which is an `I`-pair over the annulus `A`, or the collar of a JSJ torus lying
+between two simple pieces (AFW's item (3)). This is the convention of Jaco–Shalen, Johannson and
+AFW, it is the one used in §§6.1–6.6, and §6.4 lists rectangles among the components of `Σ`.
+Prove:
 an `I`-pair over an annulus or a Möbius band is also a Seifert JS pair (`A × [0, 1]` and
 the twisted `I`-bundle over the Möbius band, a solid torus fibred with one exceptional fibre of
 multiplicity `2`, SeifertFiberedSpaces §3.3); the regular neighbourhood of a
@@ -528,6 +533,10 @@ vertical essential annulus or torus in a Seifert JS pair is a Seifert JS pair; t
 essential JS pairs meeting along frontier annuli whose fibrations agree is an essential JS pair.
 
 **Checks.**
+- *A rectangle between simple pieces.* If an essential annulus `E` of `M` separates two simple
+  pieces, a product neighbourhood `E × [0, 1]` is a rectangle in the sense above (it meets `∂M` in
+  `(∂E) × [0, 1]`, and its frontier is the two parallel annuli `E × {0}` and `E × {1}`); it is an
+  essential JS pair, the smallest one enclosing `E`, and a component of `Σ`.
 - *Solid torus of degree `d`.* A solid torus `V ⊂ M` meeting `∂M` in `k` annuli whose cores have
   total degree `d` around the core of `V` (Calegari–Freedman–Walker §4.2, "degree") is a Seifert JS
   pair fibred with core of multiplicity the common winding number; if `d = 1` its frontier is
@@ -714,8 +723,14 @@ JS pairs and pieces that are *simple* (atoroidal and acylindrical relative to th
 with `∂M`, and neither a Seifert JS pair nor an `I`-pair) (Johannson, LNM 761; Neumann–Swarup,
 *Canonical decompositions of 3-manifolds*, Geom. Topol. 1 (1997)). The collars are not seen by this
 characterization: they are added to `Σ` by the enclosing property, which the identity map of a
-boundary torus adjacent to a simple piece forces. Route: Waldhausen's isotopy of homotopic surfaces
-(§2.1) applied to the frontiers, with §4.1 for annuli in the pieces.
+boundary torus adjacent to a simple piece forces. *Parallel components identified* means: a
+product component `E × [0, 1]` of `Σ` (§4.2: a rectangle, or the collar of a torus between two
+simple pieces) has two frontier components `E × {0}` and `E × {1}`, parallel through it, and the
+minimal family contains one copy of `E` for it; any two frontier components of `Σ` that are
+parallel in `M` arise this way. Conversely `Σ` is, up to isotopy, the union of the JS pairs into
+which the minimal family cuts `M`, a product component `E × [0, 1]` for each member `E` with simple
+pieces on both sides, and the collars. Route: Waldhausen's isotopy of homotopic surfaces (§2.1)
+applied to the frontiers, with §4.1 for annuli in the pieces.
 
 **Checks.**
 - *Products.* For `M = F × [0, 1]`, `F` closed of genus `≥ 2`, `Σ = M`, an `I`-pair, with empty
@@ -736,7 +751,36 @@ homotopic, through admissible maps, into `Σ`, and two such maps into the same c
 that are homotopic in `M` are homotopic in `Σ`. Route: by the defining property of §6.1, with
 the uniqueness of §6.2 making the conclusion independent of the choice of `Σ`.
 
-*Needs:* §6.2.
+Prove the **embedded, simultaneous form**: let `F₁, …, Fₙ` be pairwise disjoint embedded essential
+annuli and tori in `M`, admissible for `m`, and `X₁, …, X_k` pairwise disjoint embedded essential
+JS pairs in `(M, ∂M)`, admissible for `m` and disjoint from the `Fᵢ`. Then one admissible ambient
+isotopy of `M` carries every `Fᵢ` into `Σ` (into the interior of a component, or onto a frontier
+component) and every `Xⱼ` into `Σ`. Moreover, if some of the `Fᵢ` already lie in `Σ` or in its
+frontier, the isotopy can be taken to fix them. The surface case is Jaco–Shalen's statement that
+every essential annulus or torus is isotopic into the characteristic pair, and Johannson's
+statement of the enclosing property for essential submanifolds, both in the sources cited in
+§6.1; the theorem numbers were not checked, and the simultaneous form and the relative clause are
+assembled here. Route:
+- a regular neighbourhood of `Fᵢ` is a Seifert JS pair (`E × [0, 1]` or `T² × [0, 1]`), so the
+  homotopy form above homotopes the inclusion of each `Fᵢ` and each `Xⱼ` admissibly into `Σ`;
+- inside a component of `Σ` an essential annulus or torus is homotopic to a vertical one, or to a
+  horizontal one in the cases of §4.1, and the essential frontier annuli and tori of each `Xⱼ`
+  likewise;
+- the family and relative forms of Waldhausen's isotopy theorem (§2.1) turn these homotopies of
+  disjoint embedded surfaces into one ambient isotopy, applied to the frontier of `Σ` together with
+  the `Fᵢ` and the frontiers of the `Xⱼ`, so that no surface crosses the frontier of `Σ`, the
+  surfaces already in position staying fixed;
+- once its frontier lies in `Σ`, a component of an `Xⱼ` lies in `Σ`: otherwise it would contain a
+  complementary piece of `Σ`, a simple piece bounded by essential annuli and tori of `Xⱼ`, and by
+  §4.1 such a submanifold of a Seifert JS pair or an `I`-pair is itself a Seifert JS pair or an
+  `I`-pair, which a simple piece is not.
+
+**Checks.**
+- *A JSJ torus.* For a closed `M` with one JSJ torus `T` separating two hyperbolic pieces, `T` is
+  carried onto the frontier of the product component `T × [0, 1]` of `Σ`; the isotopy cannot carry
+  `T` into a simple piece.
+
+*Needs:* §§2.1, 4.1, 4.2, 6.2.
 
 ### 6.4 The characteristic submanifold relative to an incompressible boundary
 
