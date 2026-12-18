@@ -878,7 +878,7 @@ Define the Gaussian functional axioms GF(Q, J, Δ): CA(Q, J), PD(Q, J, Δ), and:
 - (unit) J does not change when one column is multiplied by a nonzero integer;
 - (scale) J(D_ξ s) = ξ·J(s) for ξ > 0;
 - (convex) β ↦ J(s with shifts β) is convex on ℝ^κ (Mathlib `ConvexOn`);
-- (pair) if Q(x), Q(x′) and x, x′ are on a common chain over I, then J(T(x, x′, ϑ)) = ϑ + G(d_I(x, x′), ϑ).
+- (pair) if Q(x), Q(x′) and x, x′ are filtrations on I on a common chain over I, then J(T(x, x′, ϑ)) = ϑ + G(d_I(x, x′), ϑ).
 
 The API, for G(d, ϑ) = E max(dZ − ϑ, 0) (Lean: `gaussianExcess`):
 
@@ -957,7 +957,7 @@ Both are Q-admissible: the first block of C and the second block of C′ consist
 - *Upper bound.* Let X = s′ ⊕ ⊕_i T_i, where T_i is T(x_i, x′_i, 0) with both shifts raised by β_i, with its rows permuted to κ ⊔ ρ. Its columns are (0; v_i) labelled x′_i (from s′) and, for each i, (e_i; 0) labelled x_i and (e_i; 0) labelled x′_i (from T_i). Then C′ = X·q for an integer q: the column (e_i; v_i) of C′, labelled x′_i, is the sum of the column of s′ and the column of T_i labelled x′_i; the column (e_i; 0) labelled x_i is the column of T_i labelled x_i; the column (0; e_j) of the third block is the column c(j) of s′, labelled x′_(c(j)). Labels agree and shifts are equal, so mono gives f(C′) ≤ f(X). Here X is an iterated binary sum s′ ⊕ T_(i_1) ⊕ ⋯ ⊕ T_(i_k) over an enumeration of κ, with its rows and columns brought to the order above by mono with permutation matrices in both directions. So add, applied k times, and raise give f(X) = f(s′) + Σ_i (f(T(x_i, x′_i, 0)) + β_i). For κ empty there is nothing to sum, and the bound is the statement of 8.6 that both sides vanish.
 - Combining, Σ_i β_i + f(s) ≤ f(s′) + Σ_i f(T(x_i, x′_i, 0)) + Σ_i β_i. Finally f ≤ J on the admissible systems T(x_i, x′_i, 0).
 
-*Needs:* 8.3, 8.6.
+*Needs:* 8.3, 8.6; 8.4, used by a Check only.
 
 **Checks.**
 
@@ -1072,7 +1072,7 @@ Route:
 - Under the independence hypothesis, 7.2 gives z_b^ρ ∩ D_c = Σ_i v_i·((y_i)_(c−β_i) ∩ z_b) ⊆ E_(b+c). So z^ρ ∗ D ≤ E levelwise, and equality holds.
 - *Decrease.* For ϱ, η ≥ 0, (ϱ + η)·z ∗ y_i = η·z ∗ (ϱ·z ∗ y_i) by 6.2(b). Apply the inequality to η·z, whose first moment is η·m(z) = 0.
 
-*Needs:* 9.2, 7.1, 7.2, 6.2; ContinuousRankLatticesAndFiltrations §3.3, §3.4, §7.1, §7.2, §8.1, §10.2, §10.3.
+*Needs:* 9.2, 7.1, 7.2, 6.2; 9.4, used by a Check only; ContinuousRankLatticesAndFiltrations §3.3, §3.4, §7.1, §7.2, §8.1, §10.2, §10.3.
 
 **Checks.**
 
@@ -1123,7 +1123,7 @@ Route:
 - *Constant columns have atoms.* The route uses secants only, because integrated column ranks need not be differentiable in the shifts even when no μ_(z(a)) has an atom. For v = (1 1) with both columns labelled const_0 and shifts 0, h, 9.3 gives icr = max(0, h), with slopes 0 and 1 at h = 0.
 - RealisationOfMatrixRankFunctionals 3.2 passes from ranks of column spans to ranks of words, and asks for every matrix over R. Over ℚ, where 3.2 there needs only integer matrices (its Check), the two compose.
 
-(AAC26, SRI/IntegralCongrAeOfForallEq.lean, SRI/AtTopGe.lean.)
+(AAC26, SRI/IntegralCongrAeOfForallEq.lean for the statement and the encoding of steps and of W by shifts, SRI/FromColsIntervalIntegrableConst.lean for the integral identity of the appended identity columns and the secant bounds, SRI/StepGt.lean for the continuity of steps at levels without atoms.)
 
 ### Examples
 
@@ -1139,7 +1139,7 @@ Throughout, M is a mass-one system over a commutative ring R, Q a predicate on p
 
 ### 10.1 The Gaussian chain law
 
-Define γ_(p,q,r), the law of (pZ₁, qZ₁ + rZ₂) on ℝ². It is the centred Gaussian law with covariance entries p², pq and q² + r² (Mathlib `ProbabilityTheory.multivariateGaussian`). F has the Gaussian chain law for Q if, for all x, x′ with Q(x), Q(x′) on a common chain over I and all reals p, q, r with p² = ⟨x, x⟩_I, pq = ⟨x, x′⟩_I and q² + r² = ⟨x′, x′⟩_I,
+Define γ_(p,q,r), the law of (pZ₁, qZ₁ + rZ₂) on ℝ². It is the centred Gaussian law with covariance entries p², pq and q² + r² (Mathlib `ProbabilityTheory.multivariateGaussian`). F has the Gaussian chain law for Q if, for all x, x′ with Q(x), Q(x′) that are filtrations on I on a common chain over I and all reals p, q, r with p² = ⟨x, x⟩_I, pq = ⟨x, x′⟩_I and q² + r² = ⟨x′, x′⟩_I,
 
 rank((F x)_a ∩ (F x′)_b) = γ_(p,q,r)(Q(a, b)) = P(pZ₁ ≥ a, qZ₁ + rZ₂ ≥ b) for all a, b.
 
