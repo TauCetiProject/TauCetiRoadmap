@@ -20,9 +20,9 @@ TemperleyLieb supplies cellular theory and additive/Karoubi envelope recognition
 
 Objects are natural numbers; the basis of Hom(m,n) is the set of partitions of m lower and n upper vertices. Define outside composition Q⋆P and the number c(Q,P) of erased middle components, and set Q∘P=t^c(Q,P)(Q⋆P). Prove associativity by a three-level component comparison, identities, tensor interchange and permutation symmetry. Identify End(m) with the partition algebra. Construct basis-preserving base change.
 
-Each block acts by iterated multiplication followed by transposed iterated multiplication. Prove that composition glues the partitions and contributes one factor of t for each connected component contained entirely in the middle row. Identify the resulting partition basis of Hom(𝟙,X^n); its cardinality is the Bell number used in §4.2.
+The one-block partition from 2 to 1 is multiplication. Each block acts by its iterates followed by transposed iterated multiplication. Identify the resulting partition basis of Hom(𝟙,X^n); its cardinality is the Bell number used in §4.2. Section 2.1 proves the compatibility of this action with composition.
 
-Source: EGNO Lemma 9.12.1 and Remark 9.12.3; Comes–Ostrik §2 for the partition presentation; Deligne equations (8.3.1)–(8.3.3), Lemma 8.4 and §8.9 for the block action, composition and partition basis.
+Source: EGNO Lemma 9.12.1 and Remark 9.12.3; Comes–Ostrik §2 for the partition presentation; Deligne equations (8.3.1)–(8.3.3), Lemma 8.4 and §8.9 for the block action and composition, and the proof of Proposition 8.3, before (8.3.1), for the partition basis.
 
 *Needs:* Mathlib `Setoid`, `Finsupp`, `Module.Basis`, `CategoryTheory.SymmetricCategory` and finite equivalence relations.
 
@@ -56,7 +56,7 @@ Use the native pivotal trace of arbitrary endomorphisms and compute it by closin
 
 Source: EGNO p. 307 immediately after Definition 9.12.4, with its analogues after Definitions 9.12.9 and 9.12.12.
 
-*Needs:* §1.1; Tau Ceti `leftTrace` and `trace`; PivotalSpherical §2.1 only for scalar-endomorphism comparisons.
+*Needs:* §1.1; Tau Ceti `leftTrace` and `trace`; PivotalSpherical §2.1 for scalar-endomorphism comparisons.
 
 ## Layer 2: universal properties
 
@@ -67,9 +67,9 @@ Prove the equivalence of groupoids between additive R-linear strong symmetric mo
 Use native `MonObj A`, `IsCommMonObj A` and `ComonObj A`. With Lean
 composition order, impose Δ ≫ μ = 𝟙 A and both Frobenius equations:
 
-μ ≫ Δ = (Δ ▷ A) ≫ (α_ A A A).hom ≫ (A ◁ μ),
+`μ ≫ Δ = (Δ ▷ A) ≫ (α_ A A A).hom ≫ (A ◁ μ)`,
 
-μ ≫ Δ = (A ◁ Δ) ≫ (α_ A A A).inv ≫ (μ ▷ A).
+`μ ≫ Δ = (A ◁ Δ) ≫ (α_ A A A).inv ≫ (μ ▷ A)`.
 
 Derive cocommutativity, and prove the two triangle equations for
 b = μ ≫ ε and c = η ≫ Δ. The resulting self-duality gives
@@ -79,6 +79,8 @@ the four structure maps, construct its inverse by the b/c adjoint
 and prove both inverse identities; reuse `IsMonHom f` and
 `IsComonHom f`. This supplies the actual target groupoid, not an
 assumption that its arrows are isomorphisms.
+
+The native target-side sanity checks in `Suggested.lean` are `SpecialFrobeniusObj`, `pairing`, `copairing`, `cocommutative`, `triangle_left`, `triangle_right`, `isIso_of_structure_maps` and `dimension_loop`. Cocommutativity uses the native predicate `CategoryTheory.IsCommComonObj`; these checks do not state the interpolation universal property.
 
 Prove the comparison with Deligne's canonical algebra-trace formulation. For
 a dualizable commutative algebra object A, define Tr_A(a) as the
@@ -107,7 +109,7 @@ partition presentation; and §§8.6–8.9, especially Lemma 8.8, for the
 trace/special-Frobenius comparison. EGNO Theorem 9.12.5 supplies labels and
 specialization, not this universal property.
 
-*Needs:* §§0.1, 1.1; Mathlib `CategoryTheory.MonObj` and `CategoryTheory.ComonObj`; the special commutative Frobenius-object equations and presentation comparison constructed here.
+*Needs:* §§0.1, 1.1–1.2; Mathlib `CategoryTheory.MonObj`, `CategoryTheory.ComonObj`, `CategoryTheory.IsCommMonObj`, `CategoryTheory.ExactPairing`, `CategoryTheory.IsMonHom` and `CategoryTheory.IsComonHom`; the special commutative Frobenius-object equations and presentation comparison constructed here.
 
 **Check.** The Frobenius algebra k[x]/(x²), ε(1)=0 and ε(x)=1, has Δ(1)=1⊗x+x⊗1 and μΔ(1)=2x≠1. It therefore supplies no such functor, even though its Frobenius equations hold.
 
@@ -149,19 +151,19 @@ Source: EGNO Theorems 9.12.10(i),(iii) and 9.12.13(i),(iii), Exercises 9.12.11 a
 
 ### 4.1 Integer and super specializations
 
-Construct Rep(S_n)→Rep_k(S_n) using the permutation algebra, with the diagram invariant-theory comparison, stable label map and vanishing range. Identify its kernel with the negligible ideal and prove that the induced quotient is equivalent to Rep_k(S_n). Construct Rep(GL_(p−q))→Rep(GL_(p|q)) and Rep(O_(p−2q))→Rep(OSp_(p|2q)) from defining super representations and forms. Construct Rep(Sp_(2n))→Rep_k(Sp_(2n)) sending the generator to k^(2n) with its skew form.
+Over a field k of characteristic zero, construct Rep(S_n)→Rep_k(S_n) using the permutation algebra, with the diagram invariant-theory comparison, stable label map and vanishing range. For f:A→B define negligibility by tr(f ≫ u)=0 for every u:B→A, using the trace of §1.2. Prove that these morphisms form a `TauCeti.MonoidalIdeal` N: give its linear closure, closure under composition on both sides and under tensoring on both sides. Form `TauCeti.MonoidalQuotient N` with the quotient functor of TemperleyLieb §7.2. Prove that the quotient is idempotent-complete using finite-dimensional Hom spaces and Deligne §6.1; idempotent completeness is not assumed for an arbitrary monoidal quotient. Identify the specialization kernel with N, descend the specialization and prove that it is an equivalence with Rep_k(S_n). Construct Rep(GL_(p−q))→Rep(GL_(p|q)) and Rep(O_(p−2q))→Rep(OSp_(p|2q)) from defining super representations and forms. Construct Rep(Sp_(2n))→Rep_k(Sp_(2n)) sending the generator to k^(2n) with its skew form.
 
 Use the existing bicharacter/Koszul graded category and super-representation conventions. Construct the supergroup carriers GL(p|q), OSp(p|2q), their defining representations and invariant-theory comparisons here. Specify each image and kernel tensor ideal; do not infer abelianness of the source from the target.
 
-Source: Deligne Theorem 6.2 for the symmetric-group kernel and quotient; EGNO Theorems 9.12.5(iii), 9.12.10(iii) and 9.12.13(iii); Comes–Wilson §§5–8.
+Source: Deligne §6.1 for negligible morphisms and idempotent completeness of the finite-Hom quotient, and Theorem 6.2 for the symmetric-group kernel and quotient; EGNO Theorems 9.12.5(iii), 9.12.10(iii) and 9.12.13(iii); Comes–Wilson §§5–8.
 
-*Needs:* §§2.1–2.2, 3.1–3.2; HopfologicalAlgebra §7.3 for the bicharacter/Koszul ambient; TannakianCategories §4.4 for super modules; SchurWeyl §§9.2–9.3 for classical invariant theory; the supergroup interfaces constructed here.
+*Needs:* §§1.2, 2.1–2.2, 3.1–3.2; Tau Ceti `TauCeti.MonoidalIdeal` and `TauCeti.MonoidalQuotient`; TemperleyLieb §7.2 for the monoidal quotient and factorization functor; HopfologicalAlgebra §7.3 for the bicharacter/Koszul ambient; TannakianCategories §4.4 for super modules; SchurWeyl §§9.2–9.3 for classical invariant theory; the supergroup interfaces constructed here.
 
 ### 4.2 Restriction and growth
 
 Construct Rep(GL_t)→Rep(GL_(t−1)) and Rep(O_t)→Rep(O_(t−1)) by adjoining a trivial line to the target generator, and Rep(Sp_(2t))→Rep(Sp_(2t−2)) by adjoining a skew plane. Give their diagram actions and generic branching rules using the classical branching comparison. Construct symmetric-group restriction by adjoining a one-dimensional special Frobenius summand.
 
-For t not a nonnegative integer, use Deligne §8.9's partition basis of Hom(𝟙,X^n) to prove length(X^n)≥B_n because the unit multiplicity equals the number B_n of partitions of n points. Prove that B_n admits no exponential bound N^n. Consequently X has no moderate growth.
+For t not a nonnegative integer, use the partition basis of Hom(𝟙,X^n) from §0.1 and the proof of Deligne Proposition 8.3, before (8.3.1) to prove length(X^n)≥B_n because the unit multiplicity equals the number B_n of partitions of n points. Prove that B_n admits no exponential bound N^n. Consequently X has no moderate growth.
 
 As a target here, prove that every object of a super-Tannakian category in characteristic zero has moderate growth. For an exact strong symmetric monoidal super fiber functor ω over a nonzero commutative super k-algebra R, reduce modulo the ideal generated by the odd part and then pass to a residue field K. The odd ideal is proper because its elements are nilpotent. Images of short exact sequences are sequences of finite projective super R-modules and split, so the residue-field functor remains exact. For every nonzero object Y, the evaluation Y^∨⊗Y→𝟙 is nonzero by the triangle identities and is an epimorphism because the unit is simple. Its image after base change is still an epimorphism onto K; hence ω(Y)⊗K≠0. Set N=dim_K(ω(X)⊗K), the total even-plus-odd dimension. For any strictly increasing chain of subobjects of X^n, each successive nonzero subquotient has nonzero residue-field image and uses at least one of the N^n dimensions. Every such chain therefore has at most N^n strict steps. Deduce that X^n has finite length, then that every simple constituent contributes at least one dimension and length(X^n)≤N^n. Apply this bound to exclude a super fiber functor for Rep(S_t). TannakianCategories §4.4 supplies the definitions, not this converse implication.
 
@@ -171,18 +173,18 @@ Source: EGNO Theorems 9.12.10(iv), 9.12.13(iv) and Remark 9.12.6; Comes–Ostrik
 
 ## Scope and ownership
 
-This roadmap owns the four interpolation categories, their diagram algebras, universal properties, generic labels and specialization/restriction comparisons. TemperleyLieb owns planar diagrams and Jones–Wenzl theory. TannakianCategories owns reconstruction. No identification of a generic interpolation category with representations of a group is asserted.
+This roadmap owns the four interpolation categories, their diagram algebras, universal properties, generic labels and specialization/restriction comparisons. TemperleyLieb owns planar diagrams and Jones–Wenzl theory. TannakianCategories owns reconstruction. Section 4.1 owns the negligible ideal of Rep(S_n) and the quotient equivalence with Rep_k(S_n). DeligneAbelianEnvelopesAndTensorIdeals consumes this equivalence for its surviving-label and idempotent-splitting descent comparisons. No identification of a generic interpolation category with representations of a group is asserted.
 
 
 ## Exact supplier contracts
 
 ### From Mathlib and Tau Ceti
 
-Use `CategoryTheory.Mat_`, `CategoryTheory.Idempotents.Karoubi`, `RigidCategory`, `SymmetricCategory`, `MonObj`, `ComonObj`, finite free modules and native matrix/idempotent corners. Tau Ceti's `BrauerDiagram`, `composeDiagram`, `middleLoopCount`, `permToBrauer` and `BrauerAlgebra` supply only fixed-size diagrams/algebras. Use `leftTrace` and `trace` for arbitrary endomorphisms; no scalar-endomorphism hypothesis is inserted there.
+Use `CategoryTheory.Mat_`, `CategoryTheory.Idempotents.Karoubi`, `RigidCategory`, `SymmetricCategory`, `MonObj`, `ComonObj`, `IsCommMonObj`, `ExactPairing`, `IsMonHom`, `IsComonHom`, finite free modules and native matrix/idempotent corners. Tau Ceti's `BrauerDiagram`, `composeDiagram`, `middleLoopCount`, `permToBrauer` and `BrauerAlgebra` supply only fixed-size diagrams/algebras. Use `leftTrace` and `trace` for arbitrary endomorphisms; no scalar-endomorphism hypothesis is inserted there.
 
 ### From TemperleyLieb
 
-§5.1 supplies `TauCeti.CellularBasis`, cell modules, Gram forms, radicals and semisimplicity criteria. §§7.1 and 8.1 supply native linear/rigid envelopes and monoidal extension; §7.3 supplies abelian recognition for an arbitrary simple family. Partition/walled cell data and symmetric extensions are the new targets here.
+§5.1 supplies `TauCeti.CellularBasis`, cell modules, Gram forms, radicals and semisimplicity criteria. §§7.1 and 8.1 supply native linear/rigid envelopes and monoidal extension; §7.2 supplies `TauCeti.MonoidalQuotient`, its monoidal quotient functor and factorization through a `TauCeti.MonoidalIdeal`; §7.3 supplies abelian recognition for an arbitrary simple family. Partition/walled cell data and symmetric extensions are the new targets here.
 
 ### From SchurWeyl and ClassicalGroups
 
@@ -190,12 +192,12 @@ SchurWeyl Layers 2–5 supply Specht modules, Young symmetrizers and hook formul
 
 ### From PivotalSpherical, HopfologicalAlgebra and TannakianCategories
 
-PivotalSpherical §2.1 supplies scalar trace comparisons only. HopfologicalAlgebra §7.3 supplies graded vector spaces with bicharacter symmetry, including Koszul signs. TannakianCategories §4.4 supplies super-representation and moderate-growth conventions. Supergroup carriers and their diagram comparisons remain in §4.1; the super-fiber-functor exponential growth bound is a target of §4.2 here.
+The native Tau Ceti traces supply the general trace identities used in §1.2. PivotalSpherical §2.1 supplies scalar trace comparisons. HopfologicalAlgebra §7.3 supplies graded vector spaces with bicharacter symmetry, including Koszul signs. TannakianCategories §4.4 supplies super-representation and moderate-growth conventions. Supergroup carriers and their diagram comparisons remain in §4.1; the super-fiber-functor exponential growth bound is a target of §4.2 here.
 
 ## References
 
 - Etingof, Gelaki, Nikshych and Ostrik, Tensor Categories, AMS, 2015, §9.12, especially Definitions 9.12.4, 9.12.9 and 9.12.12 and Theorems 9.12.5, 9.12.10 and 9.12.13.
-- Deligne, [La catégorie des représentations du groupe symétrique S_t, lorsque t n'est pas un entier naturel](https://www.math.ias.edu/files/deligne/Symetrique.pdf), 2007, Theorem 6.2 and §§8.1–8.9, especially Proposition 8.3 and Lemmas 8.4 and 8.8.
+- Deligne, [La catégorie des représentations du groupe symétrique S_t, lorsque t n'est pas un entier naturel](https://www.math.ias.edu/files/deligne/Symetrique.pdf), 2007, Proceedings of the International Colloquium on Algebraic Groups and Homogeneous Spaces (TIFR, Mumbai, January 2004), §6.1, Theorem 6.2 and §§8.1–8.9, especially Proposition 8.3 and Lemmas 8.4 and 8.8.
 - Comes and Ostrik, [On blocks of Deligne's category Rep(S_t)](https://arxiv.org/html/0910.5695), Advances in Mathematics 226 (2011), §§2–3 and Corollary 5.23.
 - Comes and Wilson, [Deligne's category Rep(GL_δ) and representations of general linear supergroups](https://arxiv.org/html/1108.0652), Representation Theory 16 (2012), Proposition 3.5.1 and Theorem 4.6.2, with §§5–8 for specializations.
 - Deligne, Catégories tensorielles, Moscow Math. J. 2 (2002), 227–248, Proposition 0.5 for the Schur-functor/moderate-growth comparison and the proof of §4.5 for reduction modulo the odd ideal.

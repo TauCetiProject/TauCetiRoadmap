@@ -26,7 +26,8 @@ for each headline are:
 
 No headline can yet be stated on an existing interpolation carrier. The
 native monoid/comonoid equations below specify the target side of 2.1;
-they do not replace the missing source category or its universal functor.
+they are target-side sanity checks, not headline theorems, and do not replace
+the missing source category or its universal functor.
 These are suggested forms, never an exhaustive checklist; README.md is
 definitive, and admitted signatures are not completed proofs.
 -/
@@ -49,13 +50,15 @@ class SpecialFrobeniusObj (A : C) [MonObj A] [IsCommMonObj A] [ComonObj A] : Pro
 
 variable (A : C) [MonObj A] [IsCommMonObj A] [ComonObj A] [sf : SpecialFrobeniusObj A]
 
+/-- The Frobenius evaluation, multiplication followed by the counit. -/
 def pairing : A ⊗ A ⟶ 𝟙_ C := μ[A] ≫ ε[A]
+/-- The Frobenius coevaluation, the unit followed by comultiplication. -/
 def copairing : 𝟙_ C ⟶ A ⊗ A := η[A] ≫ Δ[A]
 
 include sf
 
 /-- Cocommutativity is derived, rather than added as unspecified data. -/
-theorem cocommutative : Δ[A] ≫ (β_ A A).hom = Δ[A] := by
+theorem cocommutative : IsCommComonObj A := by
   sorry
 
 /-- The first self-duality triangle has its unitors and associator explicit. -/
