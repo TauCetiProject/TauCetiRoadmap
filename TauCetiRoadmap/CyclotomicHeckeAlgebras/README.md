@@ -628,10 +628,18 @@ is the crystal of `e`-restricted partitions (Misra–Miwa), whose elements of si
   KLRAlgebras' module to GDN's, the identity on `[Proj R^Λ]` through KLRAlgebras §6.2 and `δ` (§3.5).
   On the weight space `Λ − α`, `φ(F_𝐢 v_Λ) = q^(def(α)) F_𝐢 v_Λ` (KLRAlgebras' monomial on the left,
   GDN's on the right), since `ι′(Fᵢ) = qFᵢKᵢ` and the exponents add up to
-  `Σ_k (1 − (Λ − β_(k−1), α_(i_k))) = −(Λ, α) + (α, α)/2`. Prove that `φ` maps the global basis
-  `G_Λ(b)` of KacMoodyPartII §5.3 to `Y_λ`, with `b ↔ λ` the crystal isomorphism of §3.3: `φ`
-  carries KacMoodyPartII's bar involution to `q^(2def(α))` times GDN's, and the crystal lattice to
-  `q^(def(α))` times GDN's (through `v = q⁻¹`).
+  `Σ_k (1 − (Λ − β_(k−1), α_(i_k))) = −(Λ, α) + (α, α)/2`. Prove that `φ` maps the set
+  `{G_Λ(b)}` of KacMoodyPartII §5.3, on the weight space `Λ − α`, onto `{Y_λ : λ ∈ RPar_α}`. Proof:
+  `G_Λ(b) = G(b)v_Λ`, and `G(b)` is an element of Lusztig's canonical basis `𝐁` of `𝐟`
+  (GeometricKLRAlgebras §3.6, which matches KacMoodyPartII's `v` with `q⁻¹`). Write
+  `G(b) = Σ_𝐢 f_𝐢(v)θ_𝐢` with `f_𝐢 ∈ ℚ(v)`. As `φ` is `ℚ(q)`-linear,
+  `φ(G_Λ(b)) = q^(def(α)) Σ_𝐢 f_𝐢(q⁻¹) F_𝐢 v_Λ` with GDN's `F_𝐢`. The defining relations of `𝐟` are
+  bar-invariant and `G(b)` is bar-invariant (KacMoodyPartII §5.5), so `Σ_𝐢 f_𝐢(v⁻¹)θ_𝐢 = Σ_𝐢 f_𝐢(v)θ_𝐢`
+  in `𝐟`. Mapping `𝐟` (with `v` named `q`) to GDN's `U_q` by `θᵢ ↦ Fᵢ` gives
+  `φ(G_Λ(b)) = q^(def(α)) b v_Λ`, where `b` is the same element of `𝐁` acting through GDN's `Fᵢ`. The
+  nonzero `b v_Λ` are GDN's canonical basis (GDN §3.3, citing Lusztig's book §14.4), and
+  `q^(def(α))` times the canonical basis is `{Y_λ}` (GDN Lemma 3.12). So `φ` maps the basis
+  `{G_Λ(b)}` of the weight space injectively into the basis `{Y_λ}`, hence onto it. The labels are not matched here; §4.1 matches them.
 - A **compatible bar involution** on `F(Λ)` with `\overline{M_λ} = M_λ + Σ_(μ≺λ) 𝒜 M_μ` for a partial
   order refined by the lexicographic order (GDN Hypothesis 3.7). For `e = 0`, the tensor product
   bar involution built from Lusztig's quasi-R-matrix (GDN §3.7, citing Lusztig's book §27.3 and
@@ -643,7 +651,8 @@ is the crystal of `e`-restricted partitions (Misra–Miwa), whose elements of si
   `d_(λμ) = 0` unless `λ ⪯ μ`, and `d_(λμ) ∈ qℤ[q]` for `λ ≺ μ` (GDN Theorem 3.9); for `λ ∉ RPar`, `S_λ`
   is a `qℤ[q]`-combination of `S_μ`, `μ ∈ RPar`, `μ ≺ λ`.
 
-*Needs:* §§3.1–3.3; KacMoodyPartII §1.4, §5.3; QuantumEnvelopingAlgebras §1.2 (comultiplication).
+*Needs:* §§3.1–3.3; KacMoodyPartII §1.4, §§5.3, 5.5; GeometricKLRAlgebras §3.6; QuantumEnvelopingAlgebras
+§1.2 (comultiplication).
 
 **Checks.** `ℓ = 1`, `e = 2`, `α = α₀ + α₁`, `def(α) = 1`. From §3.2 and §4.2,
 `F₁F₀v_Λ = S_((2)) + q⁻¹S_((1,1)) = (q + q⁻¹)D_((1,1))` in GDN's module, which is bar-invariant and so
@@ -866,7 +875,8 @@ modules with `S_λ`) for §§2.3, 3.3, 3.6.
 isomorphism `V_𝒜(Λ) ≅ K₀(R^Λ)` of KLRAlgebras §6.2 maps `{G_Λ(b)}` onto the classes of the self-dual
 indecomposable graded projective `R^Λ(ν)`-modules), resting on its §5.4 (the Varagnolo–Vasserot
 theorem in global-basis form over every field of characteristic `0`) and §6.1 (projective covers over
-the cyclotomic quotient), and its Conventions on infinite vertex sets, for §4.1. GeometricKLRAlgebras
+the cyclotomic quotient), and its Conventions on infinite vertex sets, for §4.1; §3.6 (Lusztig's
+canonical basis of `𝐟` is KacMoodyPartII's global basis, in every symmetric type), for §3.4. GeometricKLRAlgebras
 does not consume this roadmap.
 
 ## References
