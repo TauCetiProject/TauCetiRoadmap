@@ -964,8 +964,10 @@ This roadmap owns:
   filling (Layer 4);
 - Morse and thin presentations of knots in `S³`, high and low discs, and the construction of the
   planar surfaces of Gordon–Luecke's Proposition 1 (Layer 5);
-- the Gordon–Luecke filling theorem for every solid-torus neighbourhood, lens space summands of
-  reducible surgeries, the integrality of reducible surgeries, and Property P (Layer 6).
+- the proof of the Gordon–Luecke filling theorem for every solid-torus neighbourhood, lens space
+  summands of reducible surgeries, the integrality of reducible surgeries, and the proof of
+  Property P (Layer 6). These are the proofs of record: GeometricTopology §§5.3 and 8.1 cite §6.2
+  for the proof of the Gordon–Luecke theorem they state, and §5.3 cites §6.5 for Property P.
 
 The following belong elsewhere.
 
@@ -973,7 +975,8 @@ The following belong elsewhere.
   locally flat boundary torus, and §8.1 states the filling theorem and deduces from it that knots
   are determined by their complements. Their statements and the deduction of the complement form
   (`gordon_luecke`) stay there; §§6.2 and 6.5 here prove the filling theorem and Property P for
-  every solid-torus neighbourhood, which contain those statements.
+  every solid-torus neighbourhood, which contain those statements, and GeometricTopology consumes
+  them as stated, citing these sections for their proofs.
 - The cyclic surgery theorem (GeometricTopology §5.4), Culler–Gordon–Luecke–Shalen's Theorem 2.0.3
   with Addendum 2.0.4 and their Proposition 2.5.9, the handle addition lemma of their §2.1, and
   Culler–Shalen theory are not proved here: they concern cyclic fillings and boundary slopes, and
