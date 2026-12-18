@@ -1034,10 +1034,9 @@ All paths are relative to the Tau Ceti repository.
   Theorem 1, p. 296); §I.4 (Proposition 5); §I.5 (Proposition 6, Lemmas 1 and 2, Corollaries
   1 and 2, pp. 301 to 303).
 - C. T. McMullen, *Riemann Surfaces, Dynamics and Geometry*, course notes, Harvard University,
-  [people.math.harvard.edu/~ctm/papers/home/text/class/notes/rs/course.pdf](https://people.math.harvard.edu/~ctm/papers/home/text/class/notes/rs/course.pdf):
-  Theorem 5.20; §5.9 (Theorems 5.27, 5.28, the Examples after Theorem 5.28, Proposition 5.29,
-  Theorem 5.30); §5.10
-  (Proposition 5.31, Corollary 5.32); §5.11 (Theorem 5.33, Lemma 5.34); §5.12 (Theorem 5.35).
+  on the author's web page: Theorem 5.20; §5.9 (Theorems 5.27, 5.28, the Examples after
+  Theorem 5.28, Proposition 5.29, Theorem 5.30); §5.10 (Proposition 5.31, Corollary 5.32);
+  §5.11 (Theorem 5.33, Lemma 5.34); §5.12 (Theorem 5.35).
 - C. T. McMullen and D. P. Sullivan, *Quasiconformal homeomorphisms and dynamics III: The
   Teichmüller space of a holomorphic dynamical system*, Adv. Math. 135 (1998), 351–395: §§2
   and 6.
