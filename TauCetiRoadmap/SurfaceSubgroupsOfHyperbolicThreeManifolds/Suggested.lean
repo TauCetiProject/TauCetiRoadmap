@@ -172,6 +172,18 @@ theorem exists_quasiFuchsian_pow_mem (hΓ : Γ.IsCofiniteKleinian) {g : PSL(2, �
     ∃ H : Subgroup PSL(2, ℂ), H ≤ Γ ∧ IsQuasiFuchsian H ∧ ∃ n : ℕ, 0 < n ∧ g ^ n ∈ H := by
   sorry
 
+/-- 11.8 **Quasi-Fuchsian surfaces with one immersed slope** (Cooper–Futer, Theorem 7.3, through
+Baker–Cooper's prefabricated manifolds). For every parabolic `g` of a lattice `Γ` there is a
+quasi-Fuchsian subgroup of `Γ` containing a nontrivial power of `g` all of whose parabolic elements
+are, up to conjugacy in `Γ`, commensurable with `g`: every cusp of the surface goes to a multiple
+of the slope of `g` on its one cusp. -/
+theorem exists_quasiFuchsian_immersedSlope (hΓ : Γ.IsCofiniteKleinian) {g : PSL(2, ℂ)}
+    (hg : g ∈ Γ) (hpar : ProjectiveSpecialLinearGroup.IsParabolic g) :
+    ∃ H : Subgroup PSL(2, ℂ), H ≤ Γ ∧ IsQuasiFuchsian H ∧ (∃ n : ℕ, 0 < n ∧ g ^ n ∈ H) ∧
+      ∀ h ∈ H, ProjectiveSpecialLinearGroup.IsParabolic h →
+        ∃ γ ∈ Γ, ∃ m n : ℤ, n ≠ 0 ∧ (γ * h * γ⁻¹) ^ n = g ^ m := by
+  sorry
+
 end
 
 end TauCetiRoadmap.SurfaceSubgroupsOfHyperbolicThreeManifolds

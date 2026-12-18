@@ -23,7 +23,9 @@ its headline theorems:
 - *Cusped surfaces and peripheral walls* (Cooper–Futer's drilling construction, in the form that
   avoids subgroup separability). For a cusped `M`, every slope on every cusp is the slope of a cusp
   of an immersed quasi-Fuchsian surface with punctures, and two slopes on each cusp give walls on
-  which each cusp group acts properly.
+  which each cusp group acts properly. Through Baker–Cooper's prefabricated manifolds, every slope
+  is also the immersed slope of such a surface all of whose cusps go to multiples of that one slope
+  (Cooper–Futer).
 - *Counting.* For closed `M` the number of conjugacy classes of surface subgroups of genus at most
   `g` lies between `(c₁g)^{2g}` and `(c₂g)^{2g}` for large `g`, and the lower bound holds for
   classes up to commensurability and conjugacy (Kahn–Markovic).
@@ -51,7 +53,8 @@ counts good curves and good pants with the inputs of HomogeneousDynamicsOnHyperb
 manifolds. Layer 7 proves ubiquity and builds walls. Layer 8 counts surface subgroups. Layers 9 and
 10 run the method on a closed surface, where pants on the two sides of a curve must be balanced (the
 good pants homology), and prove the Ehrenpreis conjecture. Layer 11 drills closed surfaces in Dehn
-fillings to obtain cusped quasi-Fuchsian surfaces with prescribed slopes, and their walls.
+fillings to obtain cusped quasi-Fuchsian surfaces with prescribed slopes, and their walls, and then
+glues such surfaces into prefabricated manifolds to obtain surfaces with a single immersed slope.
 
 ## Conventions
 
@@ -1903,6 +1906,158 @@ subgroups.
   `x = k + ½` and `y = k + ½`, and the dual cube complex is the square tiling, as
   in RelativelyHyperbolicGroupsAndDehnFilling §12.2's Check.
 
+### 11.8 Cusped quasi-Fuchsian surfaces with one immersed slope
+
+Let `Γ` be a lattice with parabolic elements, `P ≤ Γ` a cusp group with fixed point `∞` and `α` a
+slope of `P`, and write `P_α = {p ∈ P : v_p ∈ ℝ v_α}` for the infinite cyclic subgroup of `P` in the
+direction of `α` (Conventions, cusps and slopes). Prove Cooper–Futer, Theorem 7.3: there is a
+quasi-Fuchsian subgroup `H ≤ Γ`, isomorphic to the fundamental group of a finite-area hyperbolic
+surface with at least one puncture, such that
+
+- (a) `H ∩ P` is a nontrivial subgroup of `P_α`;
+- (b) every parabolic element of `H` is conjugate in `Γ` into `P_α`. Equivalently, every cusp of the
+  surface is carried to a nonzero multiple of `α` on the one cusp of `P` (*immersed slope `α`*,
+  Cooper–Futer §1). In particular, for every `γ ∈ Γ` and cusp group `P′`, `H ∩ γP′γ⁻¹` is trivial
+  unless `γP′γ⁻¹` is conjugate in `Γ` to `P`, and it is then a cyclic subgroup of the conjugate of
+  `P_α`.
+
+This is `exists_quasiFuchsian_immersedSlope`. Lattices with torsion reduce to torsion-free ones
+through Selberg's lemma as in §5.4, since a torsion-free `Γ′` of finite index meets `P_α` in a
+subgroup of finite index; from now on `Γ` is torsion-free and `M = ℍ³/Γ`. The surfaces of §11.6 do
+not have property (b): their longitudinal tubes give cusps at other slopes. Route
+(Cooper–Futer §7.1, through the prefabricated manifolds of Baker–Cooper, *Finite-volume hyperbolic
+3-manifolds contain immersed quasi-Fuchsian surfaces*, cited below as BC):
+
+1. *Excellent manifolds, spiders and the gluing theorem* (BC §3, Cooper–Futer §5). Define vertical
+   sets, thorns and slabs in a horoball; excellent ends, excellent rank-one cusps, excellent
+   manifolds and decompositions `M = M^c ∪ V_M`, excellent maps and immersed quasi-Fuchsian
+   manifolds `(M, Q, f)`; excellently essential surfaces; *ideal spiders* (excellent convex
+   manifolds whose ends are thorns: a compact *body* and *legs*). Prove BC, Proposition 3.3 (two
+   excellent quasi-Fuchsian submanifolds with different slopes in every cusp meet in ideal spiders),
+   and BC, Theorem 3.4 (Cooper–Futer, Theorem 5.4): if `(M, Q₁, f₁)` and `(M, Q₂, f₂)` are immersed
+   quasi-Fuchsian manifolds whose cusps carried to a common cusp of `M` have linearly independent
+   slopes, and base points `q_i` have common image in a horocusp of `M`, then finite covers `Q̂_i →
+   Q_i` glue to a connected `Q̂₁ ∪ Q̂₂` with `Q̂₁ ∩ Q̂₂` an ideal spider with at least two legs and
+   holonomy `Γ₁ ∩ Γ₂`. Route: BC's self-contained proof. The truncation `R^c` of `R = (Q̃₁ ∩
+   Q̃₂)/(Γ₁ ∩ Γ₂)` has finite volume, by counting disjoint `δ`-balls over a point of `N₁(Q₁^c)`, so
+   `Γ₁ ∩ Γ₂` is finitely generated. The `Γ_i` are free (cusped surface groups), hence LERF
+   (ResidualFinitenessAndSubgroupSeparability §7.2), so `R^c` embeds in finite covers (Scott's
+   criterion, ResidualFinitenessAndSubgroupSeparability §10.2), and excellence of the ends carries
+   the embedding to `R`.
+2. *Covers of spider surfaces* (BC §2, with Baker–Cooper, *Conservative subgroup separability for
+   surfaces with boundary*, Theorem 0.1, which is Cooper–Futer, Theorem 5.7). State and prove, by
+   BC's routes: immersed and embedded spider surfaces and spider patterns (BC, Definitions 2.1–2.7);
+   the spider theorem (BC, Theorem 2.5); the spider pattern theorem (BC, Theorem 2.8: an immersed
+   spider pattern has, for some `d > 0` and every `δ`, a simple embedded spider pattern covering its
+   `δ`-thickening with spider degree `d`); embedded and simple spiders (BC, Theorems 2.12 and 2.16,
+   including the even number, at least four, of boundary components and the non-separating spiders
+   used in the fourth step); and conservative separability: for a compact connected surface `F` with
+   `∂F ≠ ∅`, a finitely generated `K ≤ π₁F` none of whose elements is freely homotopic into `∂F`,
+   and a finite `B ⊆ π₁F ∖ K`, there are a finite conservative cover `F̂ → F` (same number of
+   boundary components) and a compact connected `π₁`-injective `S ⊆ F̂` with `π₁S` mapping onto `K`,
+   `π₁F̂ ∩ B = ∅` and `F ∖ S` connected. Walls, wall patterns, their covers and approximation by
+   spider surfaces (BC, Definitions 3.6–3.8, Proposition 3.5, Corollary 3.10) are stated and proved
+   with them.
+3. *Prefabricated manifolds* (BC, Definition 1.1, Corollary 1.4 and Proposition 1.6; Cooper–Futer,
+   Definition 5.5 and Corollary 5.6). A prefabricated manifold is a connected complete finite-volume
+   hyperbolic `Z = C ∪ Q₁ ∪ Q₂` of convex *pieces*, each component of `Q_i` quasi-Fuchsian with at
+   least one cusp and each component of `C` a horocusp, with (P1) `Q_i ∩ C` the union of the cusps
+   of `Q_i`, (P2) `Q_i ∩ ∂C` an annulus with core `α_i(C)`, (P3) `α₁(C)` and `α₂(C)` meeting once
+   transversely, (P4) every component of `Q₁ ∩ Q₂` meeting `C`. Prove Corollary 1.4 there: if `κ ≥
+   8k` with `k = |C| + |Q₁| + |Q₂| − 1` and `Z` sits in a prefabricated `Z^κ` of thickenings with
+   `C^κ = Th_κ(C)`, `Q_i^κ ⊇ N_κ(Q_i ∖ C)` and no bumping, then `Z` has a convex thickening inside
+   `Z^κ`. Route: `k` applications of the convex combination theorem, §11.2 with `m = 1`, attaching
+   the cusps one at a time and then the quasi-Fuchsian pieces in an order whose initial segments are
+   connected.
+4. *Input surfaces* (Cooper–Futer's claim at the start of the proof of their Theorem 7.3, in the
+   form of the general case of their Theorem 6.1). For each cusp `V_j` of `M` choose slopes `α_j ≠
+   β_j`, with `α_j = α` at the cusp of `P`. By §11.6 there are quasi-Fuchsian surfaces `J_{α,j}` and
+   `J_{β,j}` with a cusp at a nonzero multiple of `α_j`, respectively `β_j`, on `V_j`. Let `𝒥₁` and
+   `𝒥₂` be two copies of the finite set of all of them, with their convex thickenings `Q(J) → M`
+   made excellent. Every cusp of a surface of `𝒥₁` carried to `V_j` has an essential intersection
+   (linearly independent slopes) with a cusp of `J_{α,j}` or of `J_{β,j}` in `𝒥₂`, and conversely,
+   and `J_{α,j₀} ∈ 𝒥₁` has a cusp at `mα`, `m ≠ 0`. After a small isotopy the horocyclic curves
+   cutting off the cusps meet in a finite set meeting every one of them (BC's ample spiders
+   condition, their Definition 3.6 (W4)).
+5. *A prefabricated manifold over `M`* (BC, Theorem 4.2, from its second paragraph, with the
+   surfaces of the fourth step in place of their Proposition 4.1). Gluing finite covers of the
+   pieces along lifted spiders (first step), with the covers of the second step making the walls
+   simple and the gluing regions far apart, gives a prefabricated `Z = C ∪ Q₁ ∪ Q₂` with a convex
+   thickening (third step) and a local isometry `Z → M` carrying each quasi-Fuchsian piece of `Q_i`
+   onto a convex thickening of a cover of a surface of `𝒥_i`. By BC, Theorem 2.16, every piece of
+   `Q_i` has an even number, at least four, of cusps, and the spiders meeting it do not disconnect
+   it. Some piece `Q ⊆ Q₁` has a cusp `W` carried to `mα`.
+6. *The modified prefabricated manifold* (Cooper–Futer, Definition 7.1 and the proof of their
+   Theorem 7.3). Take the connected cyclic `3`-fold cover `Q̂ → Q` in which `W` has three isometric
+   lifts `Ŵ, Ŵ′, Ŵ″`, every other cusp has a connected `3`-fold cyclic preimage, and every spider of
+   `Q ∩ Q₂` lifts. It is built by cutting the midsurface of `Q` along arcs avoiding the spiders and
+   regluing three copies, which the fifth step makes possible (BC, the proof of Case 2 of Theorem
+   2.16). Choose one lift of each spider, labelled so that `Ŵ` contains a leg. Glue `Q₁′ = (Q₁ ∖ Q)
+   ∪ Q̂` to `Q₂` along the corresponding spiders, then glue on: an isometric copy of each cusp of
+   `C` met by spiders away from `Q`; a lift of the cusp `C_W ⊇ W` containing `Ŵ`; and, for every
+   other cusp `C` meeting `Q`, the `3`-fold cyclic cover for `⟨3α₁(C), α₂(C)⟩`. The result `Z′ = C′
+   ∪ Q₁′ ∪ Q₂` satisfies (M1)–(M4): the conditions (P1)–(P4) except that the *special cusps* `Ŵ′,
+   Ŵ″` of the *special component* `Q̂` lie in no rank-two cusp. It has a convex thickening, obtained
+   by the same modifications of the thickened pieces, and a local isometry to `M` under which `Ŵ′`
+   and `Ŵ″` are carried to `mα`.
+7. *Cooper–Futer, Proposition 7.2*. A modified prefabricated `Z′` with a convex thickening has `∂Z′
+   ≠ ∅`, every component of `∂Z′` incompressible, and every loop of `∂Z′` with parabolic holonomy
+   homotopic into a special cusp. Route (BC, Proposition 1.6, modified).
+   - *Incompressibility.* Glue a horocusp onto each special cusp to get `Z⁺ = Q₁⁺ ∪ Q₂⁺`, each
+     component of `Q_i⁺` retracting to a tubed surface (a surface with each boundary component glued
+     to an essential curve of its own torus), whose group is freely indecomposable and not cyclic.
+     The pieces meet along convex, so `π₁`-injective, spiders with rank-two cusps attached, whose
+     groups contain `ℤ²`. So `π₁Z⁺` is built by amalgamations and HNN extensions over nontrivial
+     subgroups and is freely indecomposable (Kurosh). A compression of `∂Z⁺` would split it (Dehn's
+     lemma, GeometricTopology §8.1), so `∂Z⁺` is incompressible, and with it its incompressible
+     subsurface, the truncation of `∂Z′`.
+   - *No parabolics at rank-two cusps.* A loop `γ ⊆ ∂Z′` homotopic to `β ⊆ ∂C`, `C ∈ C′`, has `[β] =
+     [γ] ∈ H₁(Z′)`. By (M2)–(M3), `β` has nonzero intersection number with `α₁(C)` or `α₂(C)`, and
+     this number is the intersection of `[γ]` with the midsurface of a piece, which `γ` misses.
+8. *Removing accidental parabolics*. Let `F` be a component of `∂Z′` with a cusp. While `F` has an
+   accidental parabolic, the seventh step puts it in a special cusp. The enclosing theorem then
+   gives an embedded essential annulus in the truncation of `Z′` from an essential non-peripheral
+   simple loop of `F` to a special cusp annulus:
+   apply CharacteristicSubmanifoldsOfThreeManifolds §6.3 to the singular annulus, with the boundary
+   pattern whose faces are the truncated components of `∂Z′`, the special cusp annuli and the
+   rank-two cusp tori. This pattern is useful, since the faces are incompressible and the cusp
+   annuli have parabolic cores (CharacteristicSubmanifoldsOfThreeManifolds §1.4), and the truncation
+   is irreducible by the argument of §11.5. The annulus lies in a vertical annulus of the enclosing
+   Seifert or `I`-bundle piece meeting both faces. Surgery of `F` along it gives a surface isotopic
+   to a subsurface of `F`, with negative Euler characteristic and fewer accidental parabolics. After
+   finitely many steps this gives `E` with at least one cusp and no accidental parabolic, all of
+   whose cusps lie in special cusps and so are carried to `mα` (Cooper–Futer, the end of the proof
+   of Theorem 7.3, where Jaco's annulus theorem is cited).
+9. *Quasi-Fuchsian.* `Z′` is convex of finite volume with `∂Z′ ≠ ∅`, and `π₁E → π₁Z′ ≤ Γ` is
+   injective (seventh step) and type-preserving (eighth step), so `H = π₁E` is quasi-Fuchsian
+   by §11.4, second item. Its parabolic elements are peripheral in `E`, so conjugate into the
+   holonomy of a special cusp, a subgroup of a conjugate of `P_α`, which gives (a) after conjugating
+   `H`, and (b).
+
+*Restrictions of the walls* (proved here). For this `H` the wall `{U, V}` of §7.3 and its
+`Γ`-translates restrict to cusp groups as follows. If `γP′γ⁻¹ ∩ H` is trivial, the restriction of
+the translate to the conjugate cusp group has one side finite (as for closed surfaces, §7.3).
+Otherwise the restriction is, up to finite Hausdorff distance, a half-plane wall of the lattice
+along a line parallel to the conjugate of `α` (§11.7, restricted walls, applied to `H` with `H ∩ P =
+⟨a⟩`, `a ∈ P_α`, and to conjugates by §11.7's symmetry). So walls of these `H` restrict to the
+`α`-direction lines, and to no other direction. This is what Cooper–Futer's Theorem 8.3 and
+Corollary 1.3 use. No ubiquity is claimed: Corollary 1.3 takes one such surface for each of two
+slopes at each cusp, and its ubiquity comes from the closed surfaces of §§7.1–7.3.
+
+*Needs:* §§5.4, 7.3, 11.1, 11.2, 11.4, 11.5, 11.6, 11.7; GeometricallyFiniteKleinianGroups §§3.3,
+4.3, 10.1; ResidualFinitenessAndSubgroupSeparability §§7.2,
+10.2; CharacteristicSubmanifoldsOfThreeManifolds §§1.4,
+6.3; GeometricTopology §8.1; BallQuotientsAndComplexHyperbolicLattices §6.3.
+
+**Checks.**
+
+- *Why the `3`-fold cover.* In the prefabricated `Z` every cusp of every piece lies in a rank-two
+  cusp, so by the seventh step `∂Z` has no parabolics at all and gives closed surfaces (BC,
+  Proposition 1.6). The `3`-fold cover frees two lifts `Ŵ′, Ŵ″` of `W`, which become the only cusps.
+- *§11.6 is not enough.* The surfaces of §11.6 satisfy (a) but in general not (b). With walls in
+  three directions at one cusp, the dual cube complex of that cusp group is `ℝ³` and the action is
+  not cocompact (Cooper–Futer, Corollary 8.2, co-sparse only).
+
 ### Dependencies
 
 Layer 11 uses Layers 3, 5 and 7, GeometricallyFiniteKleinianGroups Layers 3, 4, 5 and 10, the
@@ -1910,7 +2065,9 @@ orbifold Dehn fillings of GeometricConvergenceOfHyperbolicManifolds §§4.2–4.
 in TamenessAndTheCoveringTheorem §8.4, Alexander's theorem in GeometricTopology §8.1, the Bowditch
 boundary, relative quasiconvexity and the relative criterion
 in RelativelyHyperbolicGroupsAndDehnFilling §§3.4, 6.1 and 12.3, and the walls
-of CATZeroCubeComplexes §§8.1–8.2.
+of CATZeroCubeComplexes §§8.1–8.2; §11.8 also uses subgroup separability of free groups and Scott's
+criterion (ResidualFinitenessAndSubgroupSeparability §§7.2, 10.2), the enclosing theorem
+(CharacteristicSubmanifoldsOfThreeManifolds §§1.4, 6.3) and Dehn's lemma (GeometricTopology §8.1).
 
 ## Downstream consumers
 
@@ -1920,7 +2077,9 @@ of CATZeroCubeComplexes §§8.1–8.2.
 - VirtualPropertiesOfThreeManifoldGroups assembles Agol's virtual Haken and virtual fibering
   theorems and the finite-volume virtually special statement: it consumes §§5.4, 6.5 and 7.3 and,
   for cusped manifolds, the verification in §11.7 of both hypotheses of the relative boundary
-  criterion of RelativelyHyperbolicGroupsAndDehnFilling §12.3.
+  criterion of RelativelyHyperbolicGroupsAndDehnFilling §12.3 and, for the cocompact cubulation of
+  Cooper–Futer, Corollary 1.3, the surfaces of one immersed slope of §11.8 with the restrictions of
+  their walls to the cusp groups.
 - PositivityOfUniversalPairings reaches the Calegari–Freedman–Walker positivity theorem through
   Agol's theorem, and so through §7.2.
 - TamenessAndTheCoveringTheorem's dichotomy (a finitely generated surface subgroup is geometrically
@@ -1937,8 +2096,9 @@ of CATZeroCubeComplexes §§8.1–8.2.
   (Layer 5); the cusped construction (Layer 6); ubiquity, separation and the convex-hull walls
   (Layer 7); the count of surface subgroups (Layer 8); good pants homology and the Ehrenpreis
   conjecture (Layers 9–10); cusped quasi-Fuchsian surfaces with prescribed slopes, the drilling
-  construction and the peripheral walls (Layer 11). This is the Kahn–Markovic theorem in the
-  Bergeron–Wise Proposition 5.1 and Corollary 5.2 form, as agreed with
+  construction and the peripheral walls, Baker–Cooper's spiders, spider patterns and prefabricated
+  manifolds, and the surfaces of one immersed slope (Layer 11). This is the Kahn–Markovic theorem in
+  the Bergeron–Wise Proposition 5.1 and Corollary 5.2 form, as agreed with
   GeometricallyFiniteKleinianGroups, CATZeroCubeComplexes and
   CubulatedHyperbolicGroupsAreVirtuallySpecial, together with the surface input to cusped virtual
   specialness.
@@ -1950,11 +2110,14 @@ of CATZeroCubeComplexes §§8.1–8.2.
   boundary extension (GromovHyperbolicGroups); Fenchel–Nielsen coordinates, quasiconformal maps and
   Douady–Earle (TeichmullerGeometry); pleated surfaces and the covering theorem
   (TamenessAndTheCoveringTheorem); orbifold Dehn fillings and their geometric convergence
-  (GeometricConvergenceOfHyperbolicManifolds); Alexander's theorem (GeometricTopology); Hall's
-  theorem (Mathlib); walls, Sageev's construction and the Bergeron–Wise criterion
-  (CATZeroCubeComplexes); the relative criterion (RelativelyHyperbolicGroupsAndDehnFilling);
-  Bergeron–Wise, Theorem 5.3 (CubulatedHyperbolicGroupsAreVirtuallySpecial); the relative cubulation
-  of cusped groups and their virtual specialness (VirtualPropertiesOfThreeManifoldGroups).
+  (GeometricConvergenceOfHyperbolicManifolds); Alexander's theorem and Dehn's lemma
+  (GeometricTopology); subgroup separability of free groups and Scott's criterion
+  (ResidualFinitenessAndSubgroupSeparability); the enclosing theorem
+  (CharacteristicSubmanifoldsOfThreeManifolds); Hall's theorem (Mathlib); walls, Sageev's
+  construction and the Bergeron–Wise criterion (CATZeroCubeComplexes); the relative criterion
+  (RelativelyHyperbolicGroupsAndDehnFilling); Bergeron–Wise, Theorem 5.3
+  (CubulatedHyperbolicGroupsAreVirtuallySpecial); the relative cubulation of cusped groups and their
+  virtual specialness (VirtualPropertiesOfThreeManifoldGroups).
 - **Route choices.** The local-to-global theorem follows Kahn–Wright's appendix rather than
   Kahn–Markovic §2 (the Kerckhoff–Series–Wolpert type formula), with the welding argument through
   Tukia–Väisälä and Douady–Earle in place of Kahn–Wright's appeal to Ahlfors' equivariant extension;
@@ -1962,13 +2125,17 @@ of CATZeroCubeComplexes §§8.1–8.2.
   cusped manifolds follow Kahn–Wright. The cusped surfaces of Layer 11 follow Cooper–Futer's
   drilling, in the form of their Remarks 4.10–4.12 that avoids Agol's subgroup separability, Shah's
   and Ratner's theorems and Brock–Bromberg's drilling estimates; only one slope per surface and no
-  ubiquity of cusped surfaces are proved, which is what the peripheral hypothesis needs.
+  ubiquity of cusped surfaces are proved, which is what the peripheral hypothesis needs. The
+  surfaces of one immersed slope follow Cooper–Futer §7.1 with the input surfaces of §11.6 in place
+  of their Theorem 4.1, and their accidental parabolics are removed with the enclosing theorem in
+  place of Jaco's annulus theorem.
 - **Boundaries.** Cooper–Futer's Theorems 1.1 and 1.2 (ubiquity of closed and of cusped
-  quasi-Fuchsian surfaces in cusped manifolds, with prescribed slopes) are not stated; closed
-  ubiquity in cusped manifolds is §7.1 by Kahn–Wright's route. The counting theorem is for closed
-  manifolds, as Kahn–Markovic state it, and for torsion-free lattices. Liu–Markovic's good pants
-  homology in closed hyperbolic 3-manifolds (rational second homology classes virtually represented
-  by quasi-Fuchsian surfaces) and Hamenstädt's surface subgroups of other rank-one lattices are not
+  quasi-Fuchsian surfaces in cusped manifolds, with prescribed slopes) are not stated, nor their
+  Theorem 4.1 with all slopes on one surface; their Theorem 7.3 is §11.8; closed ubiquity in cusped
+  manifolds is §7.1 by Kahn–Wright's route. The counting theorem is for closed manifolds, as
+  Kahn–Markovic state it, and for torsion-free lattices. Liu–Markovic's good pants homology in
+  closed hyperbolic 3-manifolds (rational second homology classes virtually represented by
+  quasi-Fuchsian surfaces) and Hamenstädt's surface subgroups of other rank-one lattices are not
   covered by any roadmap; no roadmap of the virtual Haken family uses them.
 
 ## Exact supplier contracts
@@ -2043,6 +2210,18 @@ TauCetiRoadmap pull request 7235. §4.2 (orbifold Dehn fillings with large multi
 orbifolds `Q_{Γ_c}` with singular cores) and §4.3 (`C^m`-close embeddings of truncations into the
 fillings, and cores far from them), for §11.6.
 
+### From TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability
+
+TauCetiRoadmap pull request 7164. §7.2 (free groups are LERF) and §10.2 (Scott's criterion: a
+compact subset of the cover of a separable subgroup embeds in an intermediate finite cover), for the
+gluing theorem of §11.8.
+
+### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds
+
+TauCetiRoadmap pull request 7202. §1.4 (boundary patterns, usefulness) and §6.3 (the enclosing
+theorem: essential admissible maps of Seifert and `I`-pairs are homotopic into the characteristic
+submanifold), for the removal of accidental parabolics in §11.8.
+
 ### From TauCetiRoadmap.CATZeroCubeComplexes
 
 TauCetiRoadmap pull request 7208. §8.1 (`H`-walls), §8.2 (properness from the number of separating
@@ -2068,8 +2247,8 @@ Sections used: §1.3 (the coarse quotient of a Fuchsian group with its orbifold 
 ### From TauCetiRoadmap.GeometricTopology
 
 Sections used: §7.1 (hyperbolic manifolds as quotients of `ℍ³`), for §11.1; §8.1 (Alexander's
-theorem: a locally flat `2`-sphere in `S³` bounds a ball on each side), for the irreducibility
-proved in §11.5.
+theorem: a locally flat `2`-sphere in `S³` bounds a ball on each side, and Dehn's lemma), for the
+irreducibility proved in §11.5 and the incompressibility in §11.8.
 
 ### From TauCetiRoadmap.CoarseGeometryOfGroupsDictionary
 
@@ -2094,7 +2273,11 @@ of GeometricallyFiniteKleinianGroups §2.1.
 - M. Baker, D. Cooper, *A combination theorem for convex hyperbolic manifolds, with applications to
   surfaces in 3-manifolds*, J. Topol. 1 (2008).
 - M. Baker, D. Cooper, *Finite-volume hyperbolic 3-manifolds contain immersed quasi-Fuchsian
-  surfaces*, Algebr. Geom. Topol. 15 (2015).
+  surfaces*, Algebr. Geom. Topol. 15 (2015), arXiv 1408.4691v2. Cited as BC in §11.8.
+- M. Baker, D. Cooper, *Conservative subgroup separability for surfaces with boundary*, Algebr.
+  Geom. Topol. 13 (2013).
+- W. Jaco, *Lectures on Three-Manifold Topology*, CBMS Regional Conference Series in Mathematics 43,
+  AMS (1980).
 - G. C. Hruska, *Relative hyperbolicity and relative quasiconvexity for countable groups*, Algebr.
   Geom. Topol. 10 (2010), arXiv 0801.4596.
 - U. Hamenstädt, *Incompressible surfaces in rank one locally symmetric spaces*, Geom. Funct. Anal.
