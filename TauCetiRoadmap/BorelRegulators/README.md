@@ -760,7 +760,7 @@ The baseline is mathlib commit 1b1ccf4b088b32fa3f23f2de1127433254a81e1e. The fol
 
 ### From Tau Ceti
 
-The baseline is Tau Ceti commit 2fd255d997f47c0b5d834ee416c7015d55444ce5. `TauCeti.exists_differentiableOn_eq_dedekindZeta_sub`, in TauCeti/NumberTheory/NumberField/DedekindZeta.lean:154, supplies a holomorphic remainder on Re(s)>1−1/N agreeing with ζ_F(s)−ρ/(s−1) on Re(s)>1. It does not provide the global continuation or functional equation. The LFunctions supplier identifies its continuation with this local germ and with Mathlib’s convergent function.
+The baseline of the file lines below is Tau Ceti commit 2fd255d997f47c0b5d834ee416c7015d55444ce5; `TauCeti.Algebra.IsSplittingField.index_dvd_finrank` below and the declarations named in §1.3 are not at that commit, and are cited at the pinned commit f98bd9c3c208db35fc8f57a4d28b8c152fb83008. `TauCeti.exists_differentiableOn_eq_dedekindZeta_sub`, in TauCeti/NumberTheory/NumberField/DedekindZeta.lean:154, supplies a holomorphic remainder on Re(s)>1−1/N agreeing with ζ_F(s)−ρ/(s−1) on Re(s)>1. It does not provide the global continuation or functional equation. The LFunctions supplier identifies its continuation with this local germ and with Mathlib’s convergent function.
 
 `TauCeti.BrauerGroup.exists_eq_mk_centralDivisionRing`, in TauCeti/Algebra/BrauerGroup/Division.lean:69, gives a finite-dimensional central division representative of every native Brauer class. `TauCeti.BrauerGroup.mk_matrix`, in TauCeti/Algebra/BrauerGroup/Group.lean:159, preserves that class under matrices of size a≥1; its signature requires `NeZero a`. Neither theorem supplies the number-field period–index equality of §3.1.
 
