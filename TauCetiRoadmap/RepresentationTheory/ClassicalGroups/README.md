@@ -172,12 +172,14 @@ constructions to the polynomial entries of the standard action.
 ### 0.4 Complete reducibility over `ℂ`
 
 Every finite-dimensional rational representation is a direct sum of
-irreducibles; `rationalRep_isSemisimple` states its native matrix-action comparison
+irreducibles: every subrepresentation of the native matrix action has an invariant complement
 (Milne, Theorem 22.42, printed pp. 478–479). Its comodule input is ReductiveGroups Layer 6:
 [`../ReductiveGroups`](../../ReductiveGroups/README.md) proves the linear reductivity of `GLₙ` in
-characteristic `0` at the comodule level, and this roadmap cites it. (An in-house proof via the compact form
-`U(n)` and Weyl's unitarian trick is possible but pulls in compact-group topology, Haar/unitary averaging,
-and analytic facts that are out of scope here, so it is not the chosen route.)
+characteristic `0` at the comodule level, and this roadmap cites it. (Tau Ceti proves it instead by Weyl's
+unitarian trick: a rational representation has the same subrepresentations as its restriction to the compact
+unitary group `U(n)`, and that restriction is completely reducible by Haar averaging.)
+
+*In Tau Ceti:* `TauCeti.IsRationalRep.isSemisimpleRepresentation`.
 
 *Needs:* ReductiveGroups Layer 6 linear reductivity; the coordinate/comodule comparison above; finite-dimensionality.
 
@@ -1082,6 +1084,8 @@ The level is the actual matrix size k and the degree satisfies 1≤r≤k
 (Molev v2, (2.21)–(2.22), printed p. 16, for the ordered determinant,
 central coefficients and scalar action; block restriction and the GT basis
 of Theorem 2.3, p. 9, give its action at every row).
+
+*In Tau Ceti:* (the centrality: on the generators of `U(gl_k)`, `A_k(u)` commutes with every `E_ab` at each `u∈ℂ`, hence so does each coefficient) `Matrix.commute_quantumMinor_self`; (the determinant shift: adding `m` to every `E_aa` turns `A_k(u)` into `A_k(u+m)`) `Matrix.quantumMinor_add_diagonal_algebraMap`.
 
 **Checks.**
 
