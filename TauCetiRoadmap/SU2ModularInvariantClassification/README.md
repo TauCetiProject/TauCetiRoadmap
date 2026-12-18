@@ -1,6 +1,6 @@
-# SU(2) modular invariants: the CIZ A–D–E classification
+# Roadmap: SU(2) modular invariants and the CIZ A–D–E classification
 
-Classify every nonnegative integer matrix commuting with the SU(2)
+**Summary.** Classify every nonnegative integer matrix commuting with the SU(2)
 sine modular data and normalized at the vacuum, at every height n ≥ 3.
 Develop the finite-matrix and arithmetic tools behind Gannon's proof of
 the Cappelli–Itzykson–Zuber theorem, and compare the result with actual
@@ -14,6 +14,15 @@ realization witness are additional data: a numerical matrix is not
 itself a full centre or a Morita class. The numerical D-odd and E7
 families are included here; they are not removed by replacing this
 problem with a block-diagonal or positive-semidefinite classification.
+
+QuantumGroupModularData supplies the normalized sine matrix and categorical
+SU(2) modular data. QuantumGroupsAtRootsOfUnity supplies its tilting
+category, BraidedFusionAndModularData supplies the modular identities,
+and FullCentresAndModularInvariants supplies actual full-centre
+coefficient matrices. Layer 0 defines the numerical problem and candidates;
+Layer 1 proves restrictions; Layer 2 supplies the structural and arithmetic
+lemmas; Layer 3 proves the classification; Layer 4 transports categorical
+coefficient matrices into that classification.
 
 ## Conventions
 
@@ -43,7 +52,9 @@ problem with a block-diagonal or positive-semidefinite classification.
 
 ### 0.1 Labels, simple current and modular matrices
 
-Define the one-based label equivalence, vacuum, involution J, normalized
+Use `Labels`, `label`, `vacuum`, `current`, `S`, `T` and
+`complexCoefficients` as the suggested native forms. Define the one-based
+label equivalence, vacuum, involution J, normalized
 real sine matrix S and diagonal complex matrix T. Prove entry formulas,
 compatibility of reindexing with matrix multiplication, J² = id,
 label(Ja) = n−label(a), and the fixed-point criterion
@@ -56,7 +67,7 @@ Prove T is invertible and identify its diagonal inverse by conjugation.
 
 ### 0.2 Physical invariants and commutant API
 
-Define physical invariants with the actual three conditions above.
+Define `PhysicalInvariant` with the actual three conditions above.
 Prove identity is physical, transpose preserves the predicate, and
 reindexing preserves it together with S,T and the marked vacuum.
 Separate the additive/multiplicative nonnegative integral commutant
@@ -70,7 +81,8 @@ matrix. Supply the entrywise diagonal-commutation criterion for T.
 
 ### 0.3 The explicit A, D and exceptional matrices
 
-Define A_(n−1) = I. For even n define D_(n/2+1) by:
+Use `blocks`, `D`, `E6`, `E7`, `E8` and `candidates` as the suggested
+finite-matrix forms. Define A_(n−1) = I. For even n define D_(n/2+1) by:
 
 - n ≡ 0 mod 4: M_ab = 1 iff b = a for odd a, or b = n−a for even a;
 - n ≡ 2 mod 4: M_ab = δ_ab + δ_(b,n−a) for odd a, and 0 for even a.
@@ -90,12 +102,22 @@ and all pairwise coincidences between candidates. Physicality is §1.4.
 
 *Needs:* §§0.1–0.2; Mathlib finite lists, finite matrices and indicators.
 
+### Examples
+
+At n = 4, D3 = A3. At n = 8, D fixes the vacuum and swaps labels 2,6.
+
+### Dependencies
+
+§0.1 uses native Mathlib; §0.2 uses §0.1; §0.3 uses §§0.1–0.2.
+
 ## Layer 1: reusable restrictions
 
 ### 1.1 Sine orthogonality, positivity and the finite-entry bound
 
-Prove S is symmetric and S² = I by finite geometric sums of roots of
-unity, and S_1b ≥ S_11 > 0. For physical M obtain M = SMS and
+Reindex QuantumGroupModularData §4.3 at k = n−2 by the one-based
+label shift of §0.1 to obtain symmetry and S² = I. Prove
+S_1b ≥ S_11 > 0. These are [G] (2.2) and the display after (2.4).
+For physical M obtain M = SMS and
 
 1 = Σ_ab S_1a M_ab S_1b ≥ S_11² Σ_ab M_ab.
 
@@ -106,12 +128,13 @@ all rows and columns have strictly positive S-vacuum weights exactly
 when they are nonzero, using nonnegative entries and S_1b > 0.
 This is a bound for every height, not a bounded-height enumeration.
 
-*Needs:* §§0.1–0.2; Mathlib finite geometric sums, roots of unity,
+*Needs:* §§0.1–0.2; QuantumGroupModularData §4.3; Mathlib
 trigonometric addition, positivity, floors and bounded finite sets.
 
 ### 1.2 T support, vacuum positivity and simple-current corners
 
-Prove the T-selection rule M_ab ≠ 0 ⇒ a² ≡ b² mod 4n, including the
+Prove `support_congruence`, the T-selection rule
+M_ab ≠ 0 ⇒ a² ≡ b² mod 4n, including the
 exact complex-exponential equality criterion. Prove
 S_Ja,b = (−1)^(b+1) S_ab. From SM = MS derive the vacuum-row sum
 Σ_b M_1b S_ba = Σ_b S_1b M_ba ≥ 0, with equality iff column a is zero;
@@ -129,7 +152,7 @@ periodicity, finite sums and nonnegative weighted equality.
 
 ### 1.3 Cyclotomic signed permutations and Galois selection
 
-For every ℓ coprime to 2n, put r = ℓa mod 2n. Prove r is neither 0
+Following [G] (2.5)–(2.6), for every ℓ coprime to 2n, put r = ℓa mod 2n. Prove r is neither 0
 nor n. Define [ℓa] = r and ε_ℓ(a) = +1 when r < n, and
 [ℓa] = 2n−r, ε_ℓ(a) = −1 when r > n. Prove this is a signed
 permutation, with inverse induced by a multiplicative inverse of ℓ.
@@ -156,14 +179,24 @@ Prove every matrix in §0.3 is physical. For D use the simple-current
 sine identity and T congruences, treating the coefficient-2 fixed point
 explicitly. For each E give exact finite root-of-unity identities for
 SM = MS and MT = TM, with all entries covered by symmetry and its
-displayed blocks. Finite cyclotomic reductions at 12,18,30 may be
-certificates checked by Lean; floating-point comparisons are not proofs.
+displayed blocks. State and prove the exact cyclotomic identities at
+heights 12,18,30.
 Prove E7 is not positive semidefinite: x_3 = 1, x_9 = −1, all other
 coordinates zero, gives xᵀE7x = −1. At n = 8 verify the D permutation
 fixes 1 and interchanges 2,6; the uncorrected J^a(a) gives M_11 = 0.
 
 *Needs:* §§0.3, 1.1–1.3; Mathlib exact root-of-unity arithmetic,
 finite matrix products and real quadratic forms.
+
+### Examples
+
+At n = 3, the finite-entry bound and vacuum normalization leave only A2.
+E7 has xᵀE7x = −1 for x_3 = 1, x_9 = −1 and all other entries zero.
+
+### Dependencies
+
+§1.1 uses §§0.1–0.2 and QuantumGroupModularData §4.3;
+§§1.2–1.3 use §§0.1–0.2 and §1.1; §1.4 uses §§0.3, 1.1–1.3.
 
 ## Layer 2: structural and arithmetic classification tools
 
@@ -209,13 +242,14 @@ spaces, Cauchy–Schwarz and nonnegative equality conditions.
 
 ### 2.3 Arithmetic classification of possible vacuum labels
 
-Define vacuum admissibility by 1 ≤ a < n, a² ≡ 1 mod 4n, and
+Define `VacuumAdmissible` by 1 ≤ a < n, a² ≡ 1 mod 4n, and
 ε_ℓ(a) = ε_ℓ(1) for every ℓ coprime to 2n. Prove precisely:
 
 a is admissible ⇔ a = 1, or (n ≡ 2 mod 4 and a = n−1),
 or (n = 12 and a = 7), or (n = 30 and a ∈ {11,19}).
 
-This is a uniform theorem for all n ≥ 3. Follow [G] §3, (3.1)–(3.4):
+The suggested statement is `vacuum_admissible_iff`, a uniform theorem
+for all n ≥ 3. Follow [G] §3, (3.1)–(3.4):
 replace the sine-sign condition by the strict cosine inequality;
 for a ≠ 1,n−1 set d = gcd(a−1,2n), d′ = gcd(a+1,2n), prove
 gcd(d,d′) = 2, dd′ = 4n and d,d′ ≥ 6. Construct the unit residues
@@ -232,11 +266,23 @@ this unbounded arithmetic proof.
 *Needs:* §§1.2–1.3; Mathlib gcd, congruences, Chinese remainder
 theorem, Euler totient and cosine monotonicity on [0,π].
 
+### Examples
+
+Identity has no nontrivial vacuum coupling and is excluded by the
+explicit coupling hypotheses of §2.2. At n = 12, the admissible vacuum
+labels are 1 and 7.
+
+### Dependencies
+
+§2.1 uses §§0.2, 1.1–1.2; §2.2 uses §§1.1–1.2;
+§2.3 uses §§1.2–1.3.
+
 ## Layer 3: the complete theorem
 
 ### 3.1 Generic heights and the height-18 fixed-point exception
 
-Use §2.3 to treat physical M with vacuum support contained in {1,J1}.
+Follow [G] §3, cases 1 and 2, and §3.2. Use §2.3 to treat physical M
+with vacuum support contained in {1,J1}.
 If a nontrivial vacuum coupling is absent, apply §2.1 to M or Mᵀ.
 T and the vacuum S row imply π(2) ∈ {2,J2}, with the latter allowed
 only for 4 ∣ n. Compose with the D permutation to fix 2 and use
@@ -261,7 +307,7 @@ identities, strict cosine monotonicity and finite matrices.
 
 ### 3.2 The height-12 exception
 
-If n = 12 and the vacuum couples to 7, prove that coefficient is 1
+Following [G] §3.1, if n = 12 and the vacuum couples to 7, prove that coefficient is 1
 by the vacuum positivity identity at label 2. Transpose gives the
 same column coupling. Signed Galois covariance for ℓ = 5,7,11
 determines the {1,7} and {5,11} blocks and the vanishing rows. Solve
@@ -273,7 +319,7 @@ use the transposed argument and symmetry of the resulting candidate.
 
 ### 3.3 The height-30 exception
 
-If n = 30 and the vacuum couples to 11 or 19, first distinguish
+Following [G] §3.3, if n = 30 and the vacuum couples to 11 or 19, first distinguish
 the value of M_1,29. If M_1,29 = 1, the simple-current corner
 identity makes the two exceptional coefficients equal, and
 vacuum positivity at label 3 forces them to be 1; Galois units
@@ -281,15 +327,15 @@ vacuum positivity at label 3 forces them to be 1; Galois units
 forces all other rows to vanish. If M_1,29 = 0, the inequalities at
 labels 2,3,4 contradict the nonzero exceptional coupling. Handle
 the initially column-only hypothesis by transposition. Supply exact
-root-of-unity certificates for these inequalities and equalities.
+root-of-unity identities proving these inequalities and equalities.
 
 *Needs:* §§1.1–1.4, 2.3; Mathlib finite sums, positivity and exact
 root-of-unity/trigonometric comparisons.
 
 ### 3.4 Exhaustive classification, cardinality and diagonal multiplicities
 
-Prove M is physical iff it belongs to the explicit finite list of
-§0.3. Deduce all physical invariants are symmetric. Count distinct
+Prove `physical_iff_candidate`: M is physical iff it belongs to the
+explicit finite list of §0.3, as in [G] §1, Theorem. Deduce all physical invariants are symmetric. Count distinct
 matrices: one when n is odd or n = 4; two for all other even n,
 except three at n = 12,18,30. The A3/D3 coincidence is not counted
 twice. Export decidable candidate membership and exact coefficient
@@ -299,19 +345,33 @@ explicit coincidence.
 Compute the diagonal multiset, with a repeated label for each unit
 of M_aa: A has all labels, permutation D has its odd labels and the
 even fixed label, extension D has odd labels with n/2 repeated,
-and E6,E7,E8 have their displayed diagonal blocks. Construct the
-finite A/D/E Cartan matrices (diagonal 2, off-diagonal −1 precisely
-on the standard Dynkin edges) and compute their characteristic
+and E6,E7,E8 have their displayed diagonal blocks. For Mathlib’s
+`CartanMatrix.A (n−1)`, `CartanMatrix.D (n/2+1)`, `CartanMatrix.E₆`,
+`CartanMatrix.E₇` and `CartanMatrix.E₈`, compute the characteristic
 polynomials by leaf elimination/Chebyshev recurrences. Prove their
 eigenvalue multisets are 4 sin²(πm/(2n)), with m the corresponding
 diagonal multiset: A has 1,…,n−1; D_l has 1,3,…,2l−3 together with
 l−1; E6 has 1,4,5,7,8,11; E7 has 1,5,7,9,11,13,17; E8 has
 1,7,11,13,17,19,23,29. These are the exponent multisets of the
 named root systems, with Coxeter number n. Keep multiplicities,
-in particular the repeated D-even exponent.
+in particular the repeated D-even exponent. The multiplicity statement
+is this roadmap’s sharpening of [G] §1, which identifies only the labels
+with nonzero diagonal coefficient.
 
 *Needs:* §§0.3, 1.4, 3.1–3.3; Mathlib finite sets, lists,
-characteristic polynomials, Chebyshev polynomials and real sine.
+`CartanMatrix.A`, `CartanMatrix.D`, `CartanMatrix.E₆`, `CartanMatrix.E₇`,
+`CartanMatrix.E₈`, characteristic polynomials, Chebyshev polynomials
+and real sine.
+
+### Examples
+
+There are three distinct physical matrices at each of n = 12,18,30,
+and one at n = 4. At n = 6, D4 has diagonal label 3 with multiplicity 2.
+
+### Dependencies
+
+§3.1 uses §§1.2–1.4, 2.1–2.3; §§3.2–3.3 use §§1.1–1.4, 2.3;
+§3.4 uses §§0.3, 1.4, 3.1–3.3.
 
 ## Layer 4: categorical comparison
 
@@ -319,23 +379,21 @@ characteristic polynomials, Chebyshev polynomials and real sine.
 
 Take the semisimplified SL₂ tilting category over ℂ with
 q = exp(πi/n), s = exp(πi/(2n)), the untwisted pivotal structure,
-and simples T(a−1), a = 1,…,n−1. Instantiate the fusion, spherical
-and ribbon hypotheses for every n ≥ 3, including even n. From the
-rank-one rules and twist compute
+and simples T(a−1), a = 1,…,n−1. Consume QuantumGroupModularData §4.3 for the fusion, spherical, ribbon
+and modular comparison, using its Layers 1–2 for trace and modularity
+and §4.1 for the positive square-root normalization. Under the label
+shift a ↦ a−1, its quantum dimensions, twists and unnormalized S become
 
 d_a = sin(πa/n)/sin(π/n),
 θ_a = exp(πi(a²−1)/(2n)),
 S_cat(a,b) = sin(πab/n)/sin(π/n),
 Dim(C) = n/(2 sin²(π/n)).
 
-Build the Hopf-link trace calculation: use the balancing identity
-S_cat(a,b) = Σ_c N_ab^c θ_c d_c/(θ_a θ_b), substitute the truncated
-rank-one fusion range and telescope the geometric sum. The positive
-square-root normalization gives S_cat/√Dim(C) = S. S is invertible
-by §1.1, so the category is modular by the trace-S criterion. With
-TauCeti's inverse-twist convention T_cat = diag(θ_a⁻¹), prove
-T = exp(πi/(2n)) T_cat⁻¹. Use §0.2, not an equality of the two
-unscaled T matrices, to transport their commutants.
+Transport these supplied formulas, including the balancing identity of
+[EGNO] Proposition 8.13.8, to the labels of §0.1 and prove
+S_cat/√Dim(C) = S. With TauCeti's inverse-twist convention
+T_cat = diag(θ_a⁻¹), prove T = exp(πi/(2n)) T_cat⁻¹. Use §0.2
+to transport their commutants.
 
 For each algebra in the scope of FullCentresAndModularInvariants
 §2.2 reindex its actual dual-index coefficient matrix by these
@@ -345,11 +403,32 @@ in this comparison. This necessary-condition theorem does not
 assert that every numerical candidate has a categorical realization,
 or that two algebras with the same matrix are Morita equivalent.
 
-*Needs:* §§0.2, 1.1, 3.4; QuantumGroupsAtRootsOfUnity §§2.2–2.3,
-9.1–9.2, 10.1; BraidedFusionAndModularData §§1.1–1.2, 2.1, 3.1–3.2;
-FullCentresAndModularInvariants §2.2; Mathlib finite geometric sums.
+*Needs:* §§0.1–0.2, 1.1, 3.4; QuantumGroupModularData Layers 1–2,
+§§4.1, 4.3; QuantumGroupsAtRootsOfUnity §§2.2–2.3, 9.1–9.2, 10.1;
+BraidedFusionAndModularData §§1.1–1.2, 2.1, 3.1–3.2;
+FullCentresAndModularInvariants §2.2; Mathlib matrix reindexing.
 
-## Existing ground and boundaries
+### Examples
+
+The vacuum has θ_1 = 1, while the numerical T_11 is exp(πi/(2n));
+the scalar relation is essential even at the vacuum.
+
+### Dependencies
+
+§4.1 uses §§0.1–0.2, 1.1, 3.4 and the four supplier contracts above.
+
+## Checks
+
+- At n = 8, the uncorrected J^a(a) permutation has M_11 = 0;
+  `D 8` instead fixes the vacuum.
+- The coefficient 2 at the D4 fixed label distinguishes the extension
+  matrix from an all-ones orbit block.
+- The negative E7 quadratic form distinguishes numerical physicality
+  from positive semidefiniteness.
+- At the vacuum, the numerical and inverse-twist T entries differ by
+  exp(πi/(2n)), as required by §4.1.
+
+## Scope and ownership
 
 Mathlib supplies native finite matrices, finite-dimensional inner
 products, trigonometry, complex exponentials, roots of unity and
@@ -361,18 +440,50 @@ specialized cyclotomic, arithmetic or exponent-table lemma is an
 explicit target above. Layer 4 consumes the quantum-group and
 braided/fusion suppliers and supplies its own exact comparison.
 
-FullCentresAndModularInvariants §2.2 is the target proposed in
-[roadmap PR #6689](https://github.com/TauCetiProject/TauCetiRoadmap/pull/6689),
-head `35749890cbbe387c7fe7467b470917b491bda5f5`; it is a declared
-unmerged supplier, not an implementation assumed present in main.
-No existing roadmap section id is changed by this roadmap.
+QuantumGroupModularData §4.3 owns sine orthogonality and the categorical
+A1 modular-data formulas. Layer 1 transports that orthogonality before
+proving its own positivity and finite-entry bound. Layer 4 owns the
+label shift, T scalar/inverse comparison and necessary full-centre
+consequence. FullCentresAndModularInvariants §2.2 owns the general
+full-centre modular-invariance theorem.
 
-## Sources
+## Exact supplier contracts
+
+### From QuantumGroupModularData
+
+§4.3 supplies the normalized sine matrix, its symmetry and orthogonality,
+and the categorical A1 dimensions, twists, S and fusion formulas.
+Layers 1–2 supply quantum trace transport and modularity, including even
+heights; §4.1 supplies positive scalar normalization. §§1.1 and 4.1
+consume these under k = n−2 and the one-based label shift.
+
+### From QuantumGroupsAtRootsOfUnity
+
+§§2.2–2.3 supply ribbon and pivotal tilting-category inputs; §§9.1–9.2
+supply the negligible quotient and alcove simples; §10.1 supplies the
+rank-one tensor rule. §4.1 uses these category identifications through
+the QuantumGroupModularData comparison.
+
+### From BraidedFusionAndModularData
+
+§§1.1–1.2 supply categorical S and its nondegeneracy criterion; §2.1
+supplies normalized modular data with inverse-twist T; §§3.1–3.2 supply
+modular-invariant coefficient identities used by the full-centre supplier.
+
+### From FullCentresAndModularInvariants
+
+§2.2 supplies modular invariance of the actual dual-index coefficient
+matrix of a full centre, with its algebra and Morita witnesses and all
+its field and categorical hypotheses retained. §4.1 specializes it to
+the fixed standard complex SU(2) category.
+
+## References
 
 - **[G]** Terry Gannon, *The Cappelli–Itzykson–Zuber A–D–E
   Classification*, [arXiv:math/9902064v2](https://arxiv.org/abs/math/9902064v2).
   Original TeX §1 gives the precise matrix problem and candidates;
-  §2 gives (2.1)–(2.6), Lemmas 1–2 and their finite-matrix proofs;
+  §2 states (2.1)–(2.6) and Lemmas 1–2, with a sketch for Lemma 1;
+  the proofs of Lemma 2 and (2.5) are supplied in §§2.2 and 1.3 above;
   §3 gives the complete arithmetic reduction (3.1)–(3.4), the generic
   case and exceptional heights 12,18,30. §4 explicitly distinguishes
   this numerical A–D–E problem from other A–D–E classifications.
@@ -381,7 +492,7 @@ No existing roadmap section id is changed by this roadmap.
   in Mathematical Physics **113** (1987), 1–26,
   [doi:10.1007/BF01221394](https://doi.org/10.1007/BF01221394).
   The theorem is the CIZ classification; [G] is the proof route here.
-- P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
+- **[EGNO]** P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
   AMS 2015: §§8.13–8.16 for S-data, balancing and modular identities,
   and Chapter 7 for module categories. These are consumed through
   the stated TauCeti roadmap suppliers, with the explicit SU(2)
