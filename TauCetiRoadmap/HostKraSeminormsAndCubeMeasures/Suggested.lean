@@ -201,6 +201,16 @@ end Factor
 
 section Characteristic
 
+/-- **The finite van der Corput inequality in an inner product space** (README 3.1). For
+`H = 𝕜` it is `TauCeti.sq_mul_norm_sum_Ioc_sq_le`. -/
+theorem sq_mul_norm_sum_Ioc_sq_le_inner {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H]
+    [InnerProductSpace 𝕜 H] (x : ℤ → H) (M : ℤ) (N L : ℕ) :
+    (L : ℝ) ^ 2 * ‖∑ n ∈ Finset.Ioc M (M + N), x n‖ ^ 2 ≤
+      (N + L - 1 : ℝ) * (L * ∑ n ∈ Finset.Ioc M (M + N), ‖x n‖ ^ 2 +
+        2 * RCLike.re (∑ h ∈ Finset.Ico 1 L, ((L : 𝕜) - h) *
+          ∑ n ∈ Finset.Ioc M (M + N - h), inner 𝕜 (x n) (x (n + h)))) :=
+  sorry
+
 /-- **The van der Corput lemma in a Hilbert space** (README 3.1). -/
 theorem limsup_norm_average_sq_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     (ξ : ℕ → H) (hξ : ∃ C : ℝ, ∀ n, ‖ξ n‖ ≤ C) :
@@ -220,7 +230,7 @@ theorem limsup_norm_average_le_hostKraSeminorm (μ : Measure X) [IsProbabilityMe
     (hf : ∀ j, Measurable (f j)) (hb : ∀ j x, ‖f j x‖ ≤ 1) (ℓ : Fin k) :
     limsup (fun N : ℕ => eLpNorm (fun x => (N : ℂ)⁻¹ * ∑ n ∈ Finset.range N,
         ∏ j : Fin k, f j (Multiplicative.ofAdd ((((j : ℕ) : ℤ) + 1) * n) • x)) 2 μ) atTop ≤
-      ENNReal.ofReal ((((ℓ : ℕ) : ℝ) + 1) * hostKraSeminorm (Multiplicative ℤ) μ k (f ℓ)) :=
+      ENNReal.ofReal ((k : ℝ) * hostKraSeminorm (Multiplicative ℤ) μ k (f ℓ)) :=
   sorry
 
 end Characteristic

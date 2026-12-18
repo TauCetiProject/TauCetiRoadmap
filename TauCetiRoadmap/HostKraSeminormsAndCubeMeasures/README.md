@@ -24,7 +24,7 @@ The headline theorems are these.
   order `k`, and `Z_k(X)` is the largest factor of `X` of order `k`.
 - **Characteristic factors.** For an ergodic invertible measure-preserving map `T` and functions
   `f_1, …, f_k` bounded by `1`, the `L²` norm of the averages
-  `N⁻¹ ∑_{n < N} ∏_j f_j ∘ T^{jn}` has upper limit at most `min_ℓ ℓ * |||f_ℓ|||_k`. So these
+  `N⁻¹ ∑_{n < N} ∏_j f_j ∘ T^{jn}` has upper limit at most `k * min_ℓ |||f_ℓ|||_k`. So these
   averages are unchanged in the limit when each `f_j` is replaced by its conditional expectation
   on `Z_{k-1}`.
 - **Comparison with Gowers norms.** For an ergodic rotation of a compact metrizable abelian group
@@ -107,8 +107,7 @@ For `k : ℕ` and a type `X` define the cube space `X^[k]` and its halves as in 
   its image index, and a reflection in a coordinate other than `i` commutes with
   `sideSMul i g`.
 
-(Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, §2; Host–Kra, *Nilpotent
-Structures in Ergodic Theory*, Ch. 6, §1.)
+(Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, §2.1 and Definition 2.1.)
 
 *Needs:* Mathlib `Fin.cons`, `Fin.consEquiv`, `MeasurableEquiv.piFinSuccAbove`,
 `StandardBorelSpace`; Tau Ceti `TauCeti.DiscreteCube.conjPow`, `TauCeti.DiscreteCube.prod_cons`.
@@ -132,8 +131,9 @@ the inverse of the half map of the measure `∫ κ_x × κ_x dμ^[k](x)` on `X^[
 `κ = TauCeti.actionComponentKernel Γ μ^[k]` is the conditional law given the σ-algebra
 `𝓘^[k] = TauCeti.aeSMulInvariants Γ μ^[k]` of invariant sets of the diagonal action. The recursion
 uses that `μ^[k]` is a probability measure invariant under the diagonal action, which is proved
-with it. Prove (Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, §3.1; Host–Kra,
-*Nilpotent Structures in Ergodic Theory*, Ch. 8, §2; Bergelson–Tao–Ziegler, Appendix A):
+with it. Prove (Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, §§3.1–3.2,
+formulas (3), (5) and (7), and Corollary 3.8, for an ergodic transformation; Bergelson–Tao–Ziegler,
+Appendix A):
 
 - `μ^[k]` is a probability measure, invariant under the diagonal action of `Γ`
   (`smulInvariantMeasure_cubeMeasure`);
@@ -175,8 +175,9 @@ with it. Prove (Host–Kra, *Nonconventional ergodic averages and nilmanifolds*,
 
 ### 0.3 Side transformations and symmetries
 
-Prove (Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, Lemma 3.3 and
-Proposition 3.7, for an ergodic transformation; Bergelson–Tao–Ziegler, Appendix A):
+Prove (Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, Lemma 3.3,
+Propositions 3.4 and 3.7 and Corollary 3.5, for an ergodic transformation; Bergelson–Tao–Ziegler,
+Appendix A):
 
 - `μ^[k]` is invariant under every side transformation `sideSMul i g`
   (`map_sideSMul_cubeMeasure`). *Route:* for `i = 0` the measure `κ_x × κ_x` is invariant under
@@ -193,12 +194,24 @@ Proposition 3.7, for an ergodic transformation; Bergelson–Tao–Ziegler, Appen
   (`ergodic_cubeMeasure_side`). *Route:* a function invariant under the diagonal action and under
   `sideSMul 0` is invariant under `g × id` and `id × g` on the halves, and the conditional
   measures `κ_x × κ_x` are ergodic for these;
-- a bounded function on `X^[k+1]` invariant under `sideSMul 0 g` for all `g` is
-  `μ^[k+1]`-almost everywhere equal to a function of the half `x'`; if it is also invariant
+- a bounded measurable `F : X^[k+1] → ℂ` with `F ∘ sideSMul 0 g =ᵐ[μ^[k+1]] F` for all
+  `g` is `μ^[k+1]`-almost everywhere equal to a function of the half `x'`; if it is also invariant
   under the diagonal action, that function of `x'` is measurable with respect to `𝓘^[k]`.
+  *Route:* approximate `F` in `L²(μ^[k+1])` by finite sums `∑ F_i(x') * G_i(x'')` of bounded
+  functions; averaging over `sideSMul 0 g`, `g` in a Følner set, which fixes `F` and acts on `x''`
+  alone, the mean ergodic theorem replaces each `G_i` by `E(G_i | 𝓘^[k])`, and by the defining
+  formula of §0.2, `E(G_i | 𝓘^[k])(x'') = E(G_i | 𝓘^[k])(x')` for `μ^[k+1]`-almost every `x`;
+- **functions of the vertex `0`.** A bounded measurable `F : X^[k] → ℂ` with
+  `F ∘ sideSMul i g =ᵐ[μ^[k]] F` for all `i : Fin k` and `g : Γ` is `μ^[k]`-almost everywhere
+  equal to `fun x ↦ φ (x 0)` for a bounded measurable `φ : X → ℂ`
+  (`ae_eq_comp_eval_zero_of_sideSMul_invariant`). *Route:* induction on `k`, the case `k = 0`
+  being the identification of `X^[0]` with `X`. For `k + 1`, the previous item makes `F` a
+  function `H` of `x'`; since `sideSMul i.succ g` acts on the half `x'` as `sideSMul i g`
+  (§0.1) and the image of `μ^[k+1]` under `x ↦ x'` is `μ^[k]`, `H` is invariant under the side
+  transformations of `X^[k]`, and the vertex `0` of `X^[k+1]` is the vertex `0` of `x'`.
 
-*Needs:* §§0.1–0.2; Mathlib `MeasureTheory.MeasurePreserving`; Tau Ceti
-`TauCeti.aeSMulInvariants`.
+*Needs:* §§0.1–0.2; ClassicalErgodicTheory §2.5; Mathlib `MeasureTheory.MeasurePreserving`;
+Tau Ceti `TauCeti.aeSMulInvariants`.
 
 **Checks.**
 
@@ -244,7 +257,7 @@ For `k ≥ 1` and measurable `f_ω : X → ℂ` in `L^{2^k}(μ)`, `ω : Fin k �
 
 and `hostKraSeminorm Γ μ k f = (hostKraInner Γ μ k fun _ ↦ f).re ^ ((2 ^ k)⁻¹ : ℝ)`, written
 `|||f|||_k`. Prove (Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, §3.5,
-Lemma 3.9; Host–Kra, *Nilpotent Structures in Ergodic Theory*, Ch. 8, §3):
+formulas (10) and (11), Lemma 3.9 and Lemma 4.5 (2), for bounded functions):
 
 - `hostKraInner Γ μ k (fun _ ↦ f)` is real and nonnegative: for `k = j + 1` it equals
   `∫ ‖E(⨂_{ω : Fin j → Bool} conjPow ω ∘ f | 𝓘^[j])‖ ^ 2 dμ^[j]`;
@@ -286,8 +299,8 @@ Prove:
   `eigenvalueGroup Γ μ` an eigenfunction `e_λ` of modulus `1`
   (ExtensionsAndCocyclesOfMeasurePreservingSystems §1.1). For `f ∈ L⁴(μ)`,
   `|||f|||_2 ^ 4 = ∑' λ, ‖∫ f * conj e_λ dμ‖ ^ 4` (`hostKraSeminorm_two_pow_four`; Host–Kra,
-  *Nonconventional ergodic averages and nilmanifolds*, §3.2; Host–Kra, *Nilpotent Structures in
-  Ergodic Theory*, Ch. 8, §1). So `|||f|||_2 = 0` exactly when `f` is orthogonal to every
+  *Nonconventional ergodic averages and nilmanifolds*, §3.2, formula (9), expanded in characters
+  of the Kronecker factor). So `|||f|||_2 = 0` exactly when `f` is orthogonal to every
   eigenfunction, that is, when `E(f | kroneckerFactor Γ μ) = 0`.
 
 *Needs:* §1.1; ExtensionsAndCocyclesOfMeasurePreservingSystems §§1.1, 1.3, 1.4;
@@ -307,7 +320,8 @@ Prove, for `k ≥ 1`, `f ∈ L^{2^{k+1}}(μ)` and every Følner sequence of `Γ`
 `|||f|||_{k+1} ^ 2^(k+1) = Av_g |||f * conj (g · f)|||_k ^ 2^k`
 
 (`hostKraSeminorm_succ_pow`; Host–Kra, *Nonconventional ergodic averages and nilmanifolds*,
-§3.5; Bergelson–Tao–Ziegler, Appendix A), and for `k = 0`, with `f ∈ L²(μ)`,
+formula (10) and the last step of the proof of Theorem 12.1; Bergelson–Tao–Ziegler, Appendix A),
+and for `k = 0`, with `f ∈ L²(μ)`,
 `|||f|||_1 ^ 2 = Av_g ∫ f * conj (g · f) dμ`.
 
 *Route.* With `F = ⨂_ω conjPow ω ∘ f` on `X^[k]`, which lies in `L²(μ^[k])`, the defining
@@ -326,29 +340,69 @@ diagonal action on `L²(μ^[k])` gives `‖E(F | 𝓘^[k])‖² = Av_g ∫ F * c
 
 ### 1.4 Dual functions
 
-For `k ≥ 1` and `f ∈ L^{2^k}(μ)` define the *dual function* `hostKraDual Γ μ k f`, written
-`𝒟_k f`, as the function on `X` with
+For `k ≥ 1` and `f ∈ L^{2^k}(μ)`, the function
+`G_f x = ∏_{ω ≠ 0} conjPow ω (conj (f (x ω)))` on `X^[k]` lies in `L^q(μ^[k])` for
+`q = 2^k / (2^k - 1)`, with `‖G_f‖_q ≤ ‖f‖_{L^{2^k}} ^ (2^k - 1)`, by Hölder's inequality for its
+`2^k - 1` factors with exponent `2^k` and the coordinate marginals of §0.2. Define the *dual
+function* `hostKraDual Γ μ k f`, written `𝒟_k f`, as the function on `X`, unique up to `μ`-null
+sets, with `𝒟_k f (x 0) = E(G_f | x 0)(x)` for `μ^[k]`-almost every `x`, the right-hand side being
+the conditional expectation on the σ-algebra generated by the coordinate `x ↦ x 0`, whose law is
+`μ`. Equivalently, since `conj ∘ conjPow ω ∘ conj = conjPow ω`,
 
-`∫ h * conj (𝒟_k f) dμ = ∫ h(x 0) * ∏_{ω ≠ 0} conjPow ω (f (x ω)) dμ^[k](x)` for all bounded `h`;
+`∫ h * conj (𝒟_k f) dμ = ∫ h (x 0) * ∏_{ω ≠ 0} conjPow ω (f (x ω)) dμ^[k](x)` for all
+`h ∈ L^{2^k}(μ)`.
 
-that is, `𝒟_k f = E(∏_{ω ≠ 0} conjPow ω (conj (f (x ω))) | x 0)`, the conditional expectation of
-the function on `X^[k]` on the coordinate at the vertex `0`, regarded as a function on `X`. This
-is the convention of GowersUniformityNorms §3.3. Prove (Host–Kra, *Nilpotent Structures in Ergodic
-Theory*, Ch. 8, §4):
+This is the convention of GowersUniformityNorms §3.3. Prove:
 
-- `𝒟_k f ∈ L^q(μ)` for `q = 2^k / (2^k - 1)`, with `‖𝒟_k f‖_q ≤ ‖f‖_{L^{2^k}} ^ (2^k - 1)`, and
-  `‖𝒟_k f‖_∞ ≤ ‖f‖_∞ ^ (2^k - 1)` for bounded `f`;
-- `∫ f * conj (𝒟_k f) dμ = |||f|||_k ^ 2^k` (`integral_mul_conj_hostKraDual`);
-- `‖∫ h * conj (𝒟_k f) dμ‖ ≤ |||h|||_k * |||f|||_k ^ (2^k - 1)` for `h ∈ L^{2^k}(μ)`, by
-  Gowers–Cauchy–Schwarz; hence
-  `|||f|||_k = sup {‖∫ f * conj (𝒟_k h) dμ‖ | |||h|||_k ≤ 1}`;
-- `𝒟_1 f = E(f | 𝓘)`;
-- `𝒟_k (g · f) = g · 𝒟_k f` for `g : Γ`, and `𝒟_k (f ∘ π) = (𝒟_k f) ∘ π` for a factor map `π`;
+- `𝒟_k f ∈ L^q(μ)` with `‖𝒟_k f‖_q ≤ ‖f‖_{L^{2^k}} ^ (2^k - 1)`, and
+  `‖𝒟_k f‖_∞ ≤ ‖f‖_∞ ^ (2^k - 1)` for bounded `f`, conditional expectation being a contraction
+  of `L^q` and of `L^∞`;
+- `∫ f * conj (𝒟_k f) dμ = |||f|||_k ^ 2^k` (`integral_mul_conj_hostKraDual`): by the
+  displayed identity with `h = f` the left-hand side is `hostKraInner Γ μ k fun _ ↦ f`, since
+  `conjPow 0` is the identity, and this is real and nonnegative by §1.1;
+- `‖∫ h * conj (𝒟_k f) dμ‖ ≤ |||h|||_k * |||f|||_k ^ (2^k - 1)` for `h ∈ L^{2^k}(μ)`: the
+  left-hand side is `‖hostKraInner Γ μ k F‖` for the family `F` with `F 0 = h` and `F ω = f` for
+  `ω ≠ 0`, and Gowers–Cauchy–Schwarz (§1.1) applies. Hence
+  `|||f|||_k = sup {‖∫ f * conj (𝒟_k h) dμ‖ | h ∈ L^{2^k}(μ), |||h|||_k ≤ 1}`, the supremum being
+  attained at `h = |||f|||_k⁻¹ • f` when `|||f|||_k ≠ 0`, because
+  `𝒟_k (c • f) = c ^ (2^k - 1) • 𝒟_k f` for real `c ≥ 0`;
+- `𝒟_1 f = E(f | 𝓘)`: for `k = 1` the displayed identity reads
+  `∫ h * conj (𝒟_1 f) dμ = ∫ h (x') * conj (f (x'')) dμ^[1](x)`, the halves of `x : X^[1]` being
+  points of `X^[0] = X`, which by the defining formula of §0.2 with `k = 0` is
+  `∫ E(h | 𝓘) * conj (E(f | 𝓘)) dμ = ∫ h * conj (E(f | 𝓘)) dμ`;
+- `𝒟_k (g · f) = g · 𝒟_k f` for `g : Γ`, by the substitution `x ↦ g⁻¹ • x` in `μ^[k]` and in `μ`,
+  both invariant under the diagonal action;
+- **factor maps.** For a factor map `π : X → Y` and `f ∈ L^{2^k}(ν)`,
+  `𝒟_k (f ∘ π) = (𝒟_k f) ∘ π` `μ`-almost everywhere. *Route:* first, for `j : ℕ`, bounded `h` on
+  `X` and bounded `Φ` on `Y^[j]`,
+  `∫ h (x 0) * Φ (π^[j] x) dμ^[j] = ∫ E(h | π⁻¹(Y)) (x 0) * Φ (π^[j] x) dμ^[j]`. For `j = 0` this
+  is the defining property of the conditional expectation. For `j + 1` it suffices, by density in
+  `L²(ν^[j+1])` (§0.4), to take `Φ (y) = Φ' (y') * Φ'' (y'')`; the defining formula of §0.2 and
+  `E(Φ'' ∘ π^[j] | 𝓘^[j](X)) = E(Φ'' | 𝓘^[j](Y)) ∘ π^[j]` (§0.4) turn both sides into integrals
+  over `μ^[j]` of the form of the case `j`, with `Φ' * E(Φ'' | 𝓘^[j](Y))` in place of `Φ`. Then,
+  for bounded `f` and bounded `h` on `X`, write `E(h | π⁻¹(Y)) = h' ∘ π`; the identity for `j = k`
+  and §0.4 give `∫ h * conj (𝒟_k (f ∘ π)) dμ = ∫ h' * conj (𝒟_k f) dν
+  = ∫ h * conj ((𝒟_k f) ∘ π) dμ`. General `f` follow by density: writing the difference of the two
+  products as a telescoping sum, Hölder's inequality as in the first item shows that `𝒟_k` is
+  continuous from `L^{2^k}` to `L^q`;
 - **recursion.** For bounded `f` and every Følner sequence,
   `𝒟_{k+1} f = Av_g (g · f) * 𝒟_k (f * conj (g · f))`, the averages converging weakly in
-  `L²(μ)`.
+  `L²(μ)`. *Route:* let `h` be bounded and split a vertex of the `(k+1)`-cube as `Fin.cons b ω`.
+  Since `|Fin.cons true ω| = |ω| + 1` and the vertex `0` of `X^[k+1]` is the vertex `0` of `x'`,
+  `∫ h * conj (𝒟_{k+1} f) dμ = ∫ A (x') * conj (B (x'')) dμ^[k+1](x)`, where
+  `A y = h (y 0) * ∏_{ω ≠ 0} conjPow ω (f (y ω))` and `B = ⨂_ω conjPow ω ∘ f` on `X^[k]`. The
+  defining formula of §0.2 makes this `∫ A * conj (E(B | 𝓘^[k])) dμ^[k]`. By the mean ergodic
+  theorem for the diagonal action on `L²(μ^[k])`, `E(B | 𝓘^[k])` is the limit in `L²(μ^[k])` of
+  the averages over `g` in `F_n` of `B ∘ (g • ·) = ⨂_ω conjPow ω ∘ (g · f)`, and
+  `A * conj (⨂_ω conjPow ω ∘ (g · f))` is the function
+  `y ↦ (h * conj (g · f)) (y 0) * ∏_{ω ≠ 0} conjPow ω ((f * conj (g · f)) (y ω))`, whose integral
+  is `∫ h * conj ((g · f) * 𝒟_k (f * conj (g · f))) dμ` by the displayed identity for `𝒟_k`. So
+  `∫ h * conj (φ_n) dμ → ∫ h * conj (𝒟_{k+1} f) dμ` for the averages `φ_n` of the right-hand
+  side, which are bounded by `‖f‖_∞ ^ (2^(k+1) - 1)`; as bounded functions are dense in `L²(μ)`,
+  `φ_n → 𝒟_{k+1} f` weakly.
 
-*Needs:* §§1.1, 1.3; ClassicalErgodicTheory §2.5; Mathlib `MeasureTheory.condExp`.
+*Needs:* §§0.2, 0.4, 1.1; ClassicalErgodicTheory §2.5; Mathlib `MeasureTheory.condExp`,
+`MeasureTheory.MemLp`.
 
 **Checks.**
 
@@ -363,30 +417,70 @@ Theory*, Ch. 8, §4):
 
 For `k : ℕ` define `hostKraFactor Γ μ k`, written `Z_k` or `Z_k(X)`, as the collection of
 measurable sets `A ⊆ X` such that `∫ x in A, h x dμ = 0` for every bounded measurable `h` with
-`|||h|||_{k+1} = 0`. Prove (Host–Kra, *Nonconventional ergodic averages and nilmanifolds*,
-Definition 4.1 and Lemmas 4.2–4.3, where the factors are defined for an ergodic transformation
-by the description in the cube below; Bergelson–Tao–Ziegler, Appendix A):
+`|||h|||_{k+1} = 0`. Write a point of `X^[k+1]` as `x = (x 0, x̃)`, with `x̃` the family of the
+coordinates `x ω`, `ω ≠ 0`, and let `𝓒` be the σ-algebra on `X^[k+1]` generated by the maps
+`x ↦ x ω`, `ω ≠ 0`. Prove (Host–Kra, *Nonconventional ergodic averages and nilmanifolds*,
+Definition 4.1, Lemmas 4.2–4.3 and Corollary 4.4, for an ergodic transformation;
+Bergelson–Tao–Ziegler, Appendix A):
 
-- `Z_k` is a factor σ-algebra of `X` (`isFactorAlgebra_hostKraFactor`), and for bounded `f`,
-  `|||f|||_{k+1} = 0` if and only if `E(f | Z_k) = 0` (`hostKraSeminorm_succ_eq_zero_iff`).
-  Moreover `|||f|||_{k+1} = |||E(f | Z_k)|||_{k+1}` for bounded `f`, and `|||·|||_{k+1}` is a
-  norm on `L^∞(Z_k)`. *Route:* for ergodic `μ`, by the description in the cube of
-  the next item, whose sets visibly form a σ-algebra, and which contains the dual functions
-  because the functions on `X^[k+1]` invariant under all side transformations are the functions
-  of the coordinate `0` (§0.3); in general, by the ergodic decomposition of §1.1;
-- **description in the cube.** If `μ` is ergodic, a measurable set `A ⊆ X` belongs to `Z_k` if
-  and only if `{x : X^[k+1] | x 0 ∈ A}` is `μ^[k+1]`-almost everywhere equal to a set measurable
-  with respect to the coordinates `x ω`, `ω ≠ 0`;
+- **description in the cube.** A measurable set `A ⊆ X` belongs to `Z_k` if and only if
+  `{x : X^[k+1] | x 0 ∈ A}` is `μ^[k+1]`-almost everywhere equal to a `𝓒`-measurable set
+  (`mem_hostKraFactor_iff`);
+- `Z_k` is a σ-algebra and a factor σ-algebra of `X` (`isFactorAlgebra_hostKraFactor`), and for
+  bounded measurable `f`, `|||f|||_{k+1} = 0` if and only if `E(f | Z_k) = 0`
+  (`hostKraSeminorm_succ_eq_zero_iff`). Moreover `|||f|||_{k+1} = |||E(f | Z_k)|||_{k+1}` for
+  bounded `f`, by the triangle inequality, and `|||·|||_{k+1}` is a norm on `L^∞(Z_k)`;
 - **dual functions.** For bounded `f`, `𝒟_{k+1} f` is `Z_k`-measurable, and the linear span of
   the functions `𝒟_{k+1} f`, `f` bounded, is dense in `L¹(Z_k)`;
-- **monotonicity.** `Z_k ≤ Z_{k+1} mod μ`, by §1.1;
+- **monotonicity.** `Z_k ≤ Z_{k+1}`, because `|||h|||_{k+2} = 0` implies `|||h|||_{k+1} = 0`
+  (§1.1);
 - `Z_0 = TauCeti.aeSMulInvariants Γ μ mod μ`. If `μ` is ergodic, `Z_0` is trivial and
   `Z_1 = kroneckerFactor Γ μ mod μ` (`hostKraFactor_one_eq_kroneckerFactor`), by §1.2;
 - **ergodic decomposition.** A bounded `f` has `E(f | Z_k) = 0` for `μ` if and only if it has
-  `E(f | Z_k(μ_x)) = 0` for almost every ergodic component `μ_x`.
+  `E(f | Z_k(μ_x)) = 0` for almost every ergodic component `μ_x`, by the second item for `μ` and
+  for each `μ_x` and the ergodic decomposition of `|||f|||_{k+1} ^ 2^(k+1)` in §1.1.
 
-*Needs:* §§1.1, 1.2, 1.4; ExtensionsAndCocyclesOfMeasurePreservingSystems §§0.1, 1.1; Mathlib
-`MeasureTheory.condExp`.
+*Route* for the first three items, valid for every system. Let `Z'` be the collection of
+measurable `B ⊆ X` for which `{x | x 0 ∈ B}` is `μ^[k+1]`-almost everywhere equal to a
+`𝓒`-measurable set.
+
+1. `Z'` is a σ-algebra, it contains every measurable set that is `μ`-almost everywhere equal to
+   one of its members, since the law of `x 0` under `μ^[k+1]` is `μ`, and it is a factor
+   σ-algebra, since the diagonal action preserves `μ^[k+1]` and maps `𝓒`-measurable sets to
+   `𝓒`-measurable sets.
+2. (Host–Kra Lemma 4.2, formula (13).) For bounded `f` on `X` and bounded `𝓒`-measurable `G` on
+   `X^[k+1]`, `∫ f (x 0) * G x dμ^[k+1] = ∫ E(f | Z') (x 0) * G x dμ^[k+1]`. The countable
+   commutative group `Fin (k+1) → Γ` acts on `X^[k+1]` by the side transformations; they fix
+   `x 0`, preserve `μ^[k+1]` (§0.3) and map `𝓒`-measurable functions to `𝓒`-measurable ones. By
+   the mean ergodic theorem along a Følner sequence of this group (ClassicalErgodicTheory §2.5),
+   `G` may be replaced by its conditional expectation `G₀` on the invariant σ-algebra of this
+   action without changing either side. Being a limit of `𝓒`-measurable functions, `G₀` is
+   almost everywhere equal to a `𝓒`-measurable function, and by the item **functions of the
+   vertex `0`** of §0.3 it is almost everywhere equal to `φ (x 0)` for a bounded measurable `φ`;
+   so `φ ⁻¹' U ∈ Z'` for every Borel `U ⊆ ℂ`, `φ` is `Z'`-measurable, and both sides equal
+   `∫ f * φ dμ`.
+3. (Host–Kra Lemma 4.3.) For bounded `f`, `E(f | Z') = 0` if and only if `|||f|||_{k+1} = 0`. If
+   `E(f | Z') = 0`, step 2 with `G x = ∏_{ω ≠ 0} conjPow ω (f (x ω))` gives
+   `hostKraInner Γ μ (k+1) (fun _ ↦ f) = 0`. Conversely, if `|||f|||_{k+1} = 0`,
+   Gowers–Cauchy–Schwarz (§1.1) for the family with `f` at the vertex `0` and
+   `conjPow ω ∘ f_ω` at `ω ≠ 0` gives `∫ f (x 0) * ∏_{ω ≠ 0} f_ω (x ω) dμ^[k+1] = 0` for all
+   bounded measurable `f_ω`; the linear span of these products is dense in `L²` of the
+   restriction of `μ^[k+1]` to `𝓒`, so `f (x 0)` is orthogonal to every `𝓒`-measurable function
+   in `L²(μ^[k+1])`, and in particular `∫_B f dμ = 0` for `B ∈ Z'`.
+4. `Z_k = Z'`. If `B ∈ Z'` and `|||h|||_{k+1} = 0`, then `E(h | Z') = 0` by step 3, so
+   `∫_B h dμ = 0`. If `B ∈ Z_k`, the bounded function `h = 1_B - E(1_B | Z')` has
+   `E(h | Z') = 0`, hence `|||h|||_{k+1} = 0` by step 3, and `0 = ∫_B h dμ = ‖h‖²_{L²(μ)}`; so `B`
+   is almost everywhere equal to a set of `Z'`, and `B ∈ Z'` by step 1.
+5. Dual functions. By the displayed identity of §1.4 and step 2,
+   `∫ h * conj (𝒟_{k+1} f) dμ = ∫ E(h | Z_k) * conj (𝒟_{k+1} f) dμ` for bounded `h`, so
+   `𝒟_{k+1} f = E(𝒟_{k+1} f | Z_k)`. If the span were not dense in `L¹(Z_k)`, the Hahn–Banach
+   theorem would give a bounded `Z_k`-measurable `ψ ≠ 0` with `∫ ψ * conj (𝒟_{k+1} f) dμ = 0` for
+   every bounded `f`; taking `f = ψ`, §1.4 gives `|||ψ|||_{k+1} = 0`, so `ψ = E(ψ | Z_k) = 0` by
+   step 3.
+
+*Needs:* §§0.3, 1.1, 1.2, 1.4; ClassicalErgodicTheory §2.5;
+ExtensionsAndCocyclesOfMeasurePreservingSystems §§0.1, 1.1; Mathlib `MeasureTheory.condExp`;
+Tau Ceti `Amenable.of_commGroup`, `amenable_iff_exists_seq`.
 
 **Checks.**
 
@@ -400,7 +494,8 @@ by the description in the cube below; Bergelson–Tao–Ziegler, Appendix A):
 
 ### 2.2 Relative independence and functoriality
 
-Prove (Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, Propositions 4.6 and 4.7):
+Prove (Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, Propositions 4.6 and 4.7
+and formula (14), for an ergodic transformation):
 
 - **Relative independence.** For bounded `f_ω`, `ω : Fin (k+1) → Bool`,
   `∫ ⨂_ω f_ω dμ^[k+1] = ∫ ⨂_ω E(f_ω | Z_k) dμ^[k+1]` (`integral_cubeMeasure_condExp`), and `Z_k`
@@ -428,7 +523,7 @@ Prove (Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, Proposit
 
 A system is *of order `k`* (`IsOfOrder Γ μ k`) when `hostKraFactor Γ μ k` is the full σ-algebra
 modulo `μ`. Prove (Host–Kra, *Nonconventional ergodic averages and nilmanifolds*,
-Definition 4.10 and Proposition 4.11):
+Definition 4.10, Proposition 4.11 and Corollary 4.12, for an ergodic transformation):
 
 - the system is of order `k` if and only if `|||f|||_{k+1} = 0` implies `f = 0` almost everywhere
   for bounded `f`;
@@ -456,18 +551,32 @@ Definition 4.10 and Proposition 4.11):
 
 ### 3.1 The van der Corput lemma in a Hilbert space
 
-Let `H` be a real or complex Hilbert space and `ξ : ℕ → H` a bounded sequence. Prove (Host–Kra,
-*Nonconventional ergodic averages and nilmanifolds*, Appendix D; Host–Kra, *Nilpotent Structures
-in Ergodic Theory*, Ch. 21, §1):
+Let `𝕜` be `ℝ` or `ℂ` (`RCLike 𝕜`) and `H` an inner product space over `𝕜`, with inner product
+`⟪·, ·⟫` conjugate-linear in the first argument as in Mathlib. Prove (Host–Kra, *Nonconventional
+ergodic averages and nilmanifolds*, Lemmas D.1 and D.2):
 
-`limsup_N ‖N⁻¹ ∑_{n < N} ξ n‖ ^ 2 ≤ limsup_M M⁻¹ ∑_{m < M} γ m`, where
-`γ m = limsup_N ‖N⁻¹ ∑_{n < N} ⟪ξ (n + m), ξ n⟫‖`
+- **finite form.** For `x : ℤ → H`, `M : ℤ` and `N L : ℕ`,
+  `L² ‖∑_{M < n ≤ M + N} x n‖² ≤ (N + L - 1) * (L ∑_{M < n ≤ M + N} ‖x n‖²
+  + 2 Re ∑_{h = 1}^{L - 1} (L - h) ∑_{M < n ≤ M + N - h} ⟪x n, x (n + h)⟫)`
+  (`sq_mul_norm_sum_Ioc_sq_le_inner`). For `H = 𝕜` this is Tau Ceti
+  `TauCeti.sq_mul_norm_sum_Ioc_sq_le`, since `⟪b n, b (n + h)⟫ = b (n + h) * conj (b n)`, and its
+  proof applies verbatim: `L ∑ x n` is the sum of the `N + L - 1` window sums
+  `∑_{M < n ≤ M + N, m - L < n ≤ m} x n`, the Cauchy–Schwarz inequality bounds its square by
+  `N + L - 1` times the sum of their squared norms, and expanding these squared norms gives the
+  second factor;
+- **limit form.** For a bounded sequence `ξ : ℕ → H`,
+  `limsup_N ‖N⁻¹ ∑_{n < N} ξ n‖ ^ 2 ≤ limsup_M M⁻¹ ∑_{m < M} γ m`, where
+  `γ m = limsup_N ‖N⁻¹ ∑_{n < N} ⟪ξ (n + m), ξ n⟫‖` (`limsup_norm_average_sq_le`). *Route:* divide
+  the finite form for fixed `L` by `L² N²` and let `N → ∞`: the diagonal term contributes at most
+  `L⁻¹ sup_n ‖ξ n‖²`, the truncated correlation sums differ from the full ones by at most `h`
+  terms, and `2 L⁻² ∑_{h < L} (L - h) γ h = 2 L⁻² ∑_{m = 1}^{L} m * (m⁻¹ ∑_{h < m} γ h)` has
+  upper limit at most `limsup_M M⁻¹ ∑_{m < M} γ m` as `L → ∞`, the `γ h` being nonnegative and
+  bounded. In particular, if `M⁻¹ ∑_{m < M} γ m → 0`, then `N⁻¹ ∑_{n < N} ξ n → 0` in norm;
+- the same two statements for averages over `n ∈ [a_N, b_N)` for natural numbers `a_N ≤ b_N` with
+  `b_N - a_N → ∞`, with `γ m = limsup_N ‖(b_N - a_N)⁻¹ ∑_{a_N ≤ n < b_N} ⟪ξ (n + m), ξ n⟫‖`.
 
-(`limsup_norm_average_sq_le`). In particular, if `M⁻¹ ∑_{m < M} γ m → 0`, then
-`N⁻¹ ∑_{n < N} ξ n → 0` in norm. Prove the same statements with averages over `n ∈ [a_N, b_N)`
-for sequences with `b_N - a_N → ∞`.
-
-*Needs:* Mathlib `InnerProductSpace`, `Filter.limsup`.
+*Needs:* Mathlib `InnerProductSpace`, `Filter.limsup`; Tau Ceti
+`TauCeti.sq_mul_norm_sum_Ioc_sq_le`.
 
 **Checks.**
 
@@ -480,15 +589,29 @@ for sequences with `b_N - a_N → ∞`.
 
 Let `T : X ≃ᵐ X` be an ergodic measure-preserving map of a standard Borel probability space, with
 `Γ = Multiplicative ℤ` acting by its powers. Prove (Host–Kra, *Nonconventional ergodic averages
-and nilmanifolds*, Theorem 12.1; Host–Kra, *Nilpotent Structures in Ergodic Theory*, Ch. 21,
-§2):
+and nilmanifolds*, Theorem 12.1 and its proof, and the first paragraph of §12.2):
 
 - for `k ≥ 1` and measurable `f_1, …, f_k` with `‖f_j‖_∞ ≤ 1`,
-  `limsup_N ‖N⁻¹ ∑_{n < N} ∏_{j=1}^k f_j ∘ T^(j n)‖_{L²(μ)} ≤ min_ℓ ℓ * |||f_ℓ|||_k`
-  (`limsup_norm_average_le_hostKraSeminorm`). *Route:* induction on `k` by §3.1 with
-  `ξ n = ∏_j f_j ∘ T^(j n)`, the invariance of `μ` under `T^n`, the inductive hypothesis applied to
-  the `k - 1` functions `f_j * conj (f_j ∘ T^(j m))`, `j ≥ 2`, after composing with `T^(-n)`, and
-  §1.3;
+  `limsup_N ‖N⁻¹ ∑_{n < N} ∏_{j=1}^k f_j ∘ T^(j n)‖_{L²(μ)} ≤ k * min_ℓ |||f_ℓ|||_k`
+  (`limsup_norm_average_le_hostKraSeminorm`). *Route:* induction on `k`. For `k = 1` the averages
+  converge to `E(f_1 | 𝓘)` (ClassicalErgodicTheory §2.5), whose norm is `|||f_1|||_1` (§1.2). For
+  the step from `k` to `k + 1` fix `ℓ ≤ k + 1`, put `ξ n = ∏_{j=1}^{k+1} f_j ∘ T^(j n)` in `L²(μ)`
+  and, for `h : ℕ`, `g_j = f_j * conj (f_j ∘ T^(j h))`, so that `‖g_j‖_∞ ≤ 1` and
+  `⟪ξ (n + h), ξ n⟫ = ∫ ∏_j g_j ∘ T^(j n) dμ`. If `ℓ ≥ 2`, composing with `T^(-n)` writes this as
+  `∫ g_1 * ∏_{i=1}^{k} g_{i+1} ∘ T^(i n) dμ`, and the Cauchy–Schwarz inequality and the inductive
+  hypothesis for `g_2, …, g_{k+1}` with the index `ℓ - 1` give `γ h ≤ k * |||g_ℓ|||_k`, `γ` as in
+  §3.1. If `ℓ = 1`, composing with `T^(-(k+1) n)` writes it as
+  `∫ g_{k+1} * ∏_{i=1}^{k} g_{k+1-i} ∘ T^(-i n) dμ`; the map `T⁻¹` has the same invariant
+  σ-algebras on every `X^[j]` as `T`, hence the same cube measures and seminorms, and the
+  inductive hypothesis for `T⁻¹` and `g_k, …, g_1` with the index `k` gives
+  `γ h ≤ k * |||g_1|||_k`. In both cases `|||g_ℓ|||_k = |||f_ℓ * conj (f_ℓ ∘ T^(ℓ h))|||_k`, and as
+  these numbers are nonnegative, for every `M ≥ 1`
+  `M⁻¹ ∑_{h < M} |||f_ℓ * conj (f_ℓ ∘ T^(ℓ h))|||_k
+  ≤ ℓ * (ℓ M)⁻¹ ∑_{h < ℓ M} |||f_ℓ * conj (f_ℓ ∘ T^h)|||_k`.
+  By the power mean inequality and §1.3 for the intervals `[0, M)`, the upper limit of the right
+  side as `M → ∞` is at most `ℓ * |||f_ℓ|||_{k+1} ^ 2`. So §3.1 gives
+  `limsup_N ‖N⁻¹ ∑_{n < N} ξ n‖ ^ 2 ≤ k * ℓ * |||f_ℓ|||_{k+1} ^ 2`, which is at most
+  `(k + 1) ^ 2 * |||f_ℓ|||_{k+1} ^ 2`;
 - **characteristic factor.** If `E(f_ℓ | Z_{k-1}) = 0` for some `ℓ`, the averages tend to `0` in
   `L²(μ)`. Hence for bounded `f_j`,
   `N⁻¹ ∑_{n < N} (∏_j f_j ∘ T^(j n) - ∏_j E(f_j | Z_{k-1}) ∘ T^(j n)) → 0` in `L²(μ)`
@@ -497,7 +620,7 @@ and nilmanifolds*, Theorem 12.1; Host–Kra, *Nilpotent Structures in Ergodic Th
 - for `k = 1` this is the mean ergodic theorem, and for `k = 2` it is the statement that the
   Kronecker factor is characteristic for `N⁻¹ ∑ (f_1 ∘ T^n) * (f_2 ∘ T^(2n))`.
 
-*Needs:* §§1.1, 1.3, 2.1, 3.1; ClassicalErgodicTheory §§0.1, 2.5.
+*Needs:* §§1.1, 1.2, 1.3, 2.1, 3.1; ClassicalErgodicTheory §§0.1, 2.5.
 
 **Checks.**
 
@@ -507,7 +630,7 @@ and nilmanifolds*, Theorem 12.1; Host–Kra, *Nilpotent Structures in Ergodic Th
   `k = 3` and `f_1 = f ^ 3`, `f_2 = conj f ^ 3`, `f_3 = f` the averages are constantly `f`, of
   norm `1`, although `|||f_3|||_2 = 0`; and `|||f_ℓ|||_3 = 1` for each `ℓ`, in agreement with
   the bound.
-- For a weakly mixing `T` the right-hand side is `min_ℓ ℓ * ‖∫ f_ℓ‖`, and the averages converge
+- For a weakly mixing `T` the right-hand side is `k * min_ℓ ‖∫ f_ℓ‖`, and the averages converge
   to `∏_j ∫ f_j`.
 
 ## Layer 4: comparison with Gowers norms
@@ -615,6 +738,8 @@ All paths are relative to the Tau Ceti repository.
 - `TauCeti/Dynamics/Ergodic/Action/Factor.lean`: `TauCeti.IsFactorMapSMul`.
 - `TauCeti/GroupTheory/Amenable/Abelian.lean`: `Amenable.of_commGroup`.
   `TauCeti/GroupTheory/Amenable/DiscreteFoelner.lean`: `amenable_iff_exists_seq`.
+- `TauCeti/NumberTheory/ExponentialSum/VanDerCorput.lean`: `TauCeti.sq_mul_norm_sum_Ioc_sq_le`, the
+  finite van der Corput inequality for scalar sequences.
 
 ### From TauCetiRoadmap.ExtensionsAndCocyclesOfMeasurePreservingSystems
 
@@ -648,7 +773,11 @@ All paths are relative to the Tau Ceti repository.
 - V. Bergelson, T. Tao and T. Ziegler, *An inverse theorem for the uniformity seminorms
   associated with the action of `F_p^∞`*, Geom. Funct. Anal. 19 (2010), 1539–1596: Appendix A.
 - B. Host and B. Kra, *Nonconventional ergodic averages and nilmanifolds*, Ann. of Math. 161
-  (2005), 397–488: §§2–4, Theorem 12.1, Appendix D.
+  (2005), 397–488: §§2–4 (Definitions 2.1, 4.1, 4.10; Lemmas 3.3, 3.9, 4.2, 4.3, 4.5;
+  Propositions 3.4, 3.7, 4.6, 4.7, 4.11; Corollaries 3.5, 3.8, 4.4, 4.12; formulas (3), (5), (7),
+  (9)–(11), (13), (14)), §12 (Theorem 12.1) and Appendix D (Lemmas D.1, D.2). The section,
+  result and formula numbers cited in this roadmap are those of this paper, as in the authors'
+  version at `https://sites.math.northwestern.edu/~kra/papers/convnil.pdf`.
 - B. Host and B. Kra, *Nilpotent Structures in Ergodic Theory*, Mathematical Surveys and
-  Monographs 236, American Mathematical Society, 2018: Ch. 6, §1; Ch. 8, §§1–4; Ch. 9, §§1–2;
-  Ch. 21, §§1–2.
+  Monographs 236, American Mathematical Society, 2018: Ch. 8 *Cubes in ergodic theory*, Ch. 9
+  *The structure factors* and Ch. 21 *The method of characteristic factors*.
