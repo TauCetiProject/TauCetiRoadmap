@@ -37,10 +37,12 @@ lifting theorem over totally real fields, GL2AutomorphicRepresentationsAndTransf
 residual modularity of solvable representations in parallel weight one and quadratic automorphic
 induction, and
 PotentialAutomorphyInfrastructure provides soluble descent. Over `K = ℚ` the theorem is
-also proved in EllipticCurveModularity, from the two elliptic seeds, the curves with complex
-multiplication and the finitely many curves that the seeds leave, without the covers; that
-roadmap derives from it the newform of an elliptic curve over ℚ, its modular parametrisation and
-its L-function.
+also proved in EllipticCurveModularity, without the covers: the two elliptic seeds apply to every
+curve whose j-invariant is not one of seven explicit values, and the curves with these values are
+shown modular separately, by complex multiplication for j-invariant 0 and by the theorem of
+Skinner and Wiles on residually reducible representations for the other six. That roadmap
+derives from it the newform of an elliptic curve over ℚ, its modular parametrisation and its
+L-function.
 
 The first layer constructs the real cyclotomic subfield, the reflection twist and the
 descended systems with their lattices and congruences. The second proves the tools over
@@ -915,7 +917,8 @@ Corollary 5.1 and Theorem 3. Over ℚ, §2.5 with §2.3 is Wiles' 3–5 switch. 
 
 ### Dependencies
 
-No section of this layer uses Layer 1. GL2ModularityLifting §5.19 supplies the lifting
+No statement or proof of this layer uses Layer 1; the Check of §2.1 on labels uses the
+isomorphism `W_ψ ≅ W_{ψ⁻¹}` of §1.3. GL2ModularityLifting §5.19 supplies the lifting
 theorem, and its §§5.1, 5.3, 5.6, 5.7, 5.20 and 5.22 the patching for alternative (b) of §2.2,
 which is stated here, with the Barsotti–Tate components of LocalGaloisDeformationRings §4.16 above
 5 and the local parameters of GL2AutomorphicRepresentationsAndTransfer R16.2.1 and R16.3.1 for the
@@ -1172,9 +1175,9 @@ composite with the transfer, which corresponds to restriction to `𝔸_K^×`; so
 `‖·‖_{KT}^{1/2}` restricts to `‖·‖_K` on `𝔸_K^×`. The central character is therefore
 `η_{KT/K}² = 1`.
 
-([Deuring](#references) and [Silverman94](#references), Chapter II, §10, for the Hecke
-character of a curve with complex multiplication and its L-function over a field that does not
-contain the CM field; [LeHung26](#references), §5, p.9; [OpenAI26](#references), §9.4,
+([Silverman94](#references), Chapter II, §10, for Deuring's theorem on the Hecke character of
+a curve with complex multiplication and its L-function over a field that does not contain the CM
+field; [LeHung26](#references), §5, p.9; [OpenAI26](#references), §9.4,
 pp.27–28.)
 
 *Needs:* ComplexMultiplicationAndExplicitReciprocity §1.4 (the field of definition of CM
@@ -1244,10 +1247,12 @@ EllipticCurveModularityImaginaryQuadratic Layers 1–4 and §7.4.)
 - For K = ℚ there is no hypothesis on E: §4.1 applies to every geometrically non-CM curve,
   with `p > 100` in §3.1 since `d = 1`, and §4.3 to every CM curve. This case is
   [BCDT01](#references), Theorem A, which the route here does not use.
-  EllipticCurveModularity Layer R29.7 proves the same case by that route, from §§2.4, 2.5 and
-  4.3 and seven j-invariants, and it is from that proof that EllipticCurveModularity takes the
-  newform of an elliptic curve over ℚ, its modular parametrisation and its L-function. The two
-  proofs produce the same `π_E`, which is unique by §4.2, item 1.
+  EllipticCurveModularity Layer R29.7 proves the same case along the three cases of
+  [BCDT01](#references) (Introduction, p.3), with §§2.4 and 2.5 for the two irreducible cases and
+  §4.3 among the inputs for the third, whose curves have one of seven j-invariants. It is from
+  that proof that EllipticCurveModularity takes the newform of an elliptic curve over ℚ, its
+  modular parametrisation and its L-function. The two proofs produce the same `π_E`, which is
+  unique by §4.2, item 1.
 - Every real quadratic field ([FLHS15](#references), Theorem 1, p.2), every totally real
   cubic and quartic field, including quartic fields containing `√5`, and fields of every degree are
   covered without exclusions.
@@ -1677,16 +1682,13 @@ All statements above are in our own words. Locators refer to the exact versions 
 - **BLGG13II.** The same authors, [*Congruences between Hilbert modular forms: constructing ordinary
   lifts, II*](https://arxiv.org/pdf/1205.4491v1), arXiv:1205.4491v1 (Math. Res. Lett. 20 (2013)). Theorem A, p.1; Theorem 2.1.2, p.2; Theorems 3.1.1–3.1.2,
   pp.3–4, of v1.
-- **Deuring.** Max Deuring, *Die Zetafunktion einer algebraischen Kurve vom Geschlechte Eins*,
-  I–IV, Nachr. Akad. Wiss. Göttingen, Math.-Phys. Kl. (1953, 1955, 1956, 1957). The L-function of
-  an elliptic curve with complex multiplication as a Hecke L-function. Used in §4.3.
 - **Silverman94.** Joseph H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*,
   Graduate Texts in Mathematics 151, Springer (1994), Chapter II, §§9–10: the Grössencharacter of
   a curve with complex multiplication and Deuring's theorem on its L-function, in both cases, the
   CM field inside the base field or not. Used in §4.3.
 - **BCDT01.** Christophe Breuil, Brian Conrad, Fred Diamond and Richard Taylor, [*On the modularity of
-  elliptic curves over Q: wild 3-adic exercises*](https://virtualmath1.stanford.edu/~conrad/papers/tswfinal.pdf), author version. Theorem A, p.1. A Check of the
-  endpoint over ℚ.
+  elliptic curves over Q: wild 3-adic exercises*](https://virtualmath1.stanford.edu/~conrad/papers/tswfinal.pdf), author version. Theorem A, p.1; the division of its
+  proof into three cases, Introduction, p.3. A Check of the endpoint over ℚ.
 - **SW99.** Christopher Skinner and Andrew Wiles, [*Residually reducible representations and modular
   forms*](https://www.numdam.org/item/PMIHES_1999__89__5_0.pdf), Publ. Math. IHÉS 89 (1999). Theorem A, §4.5, p.74; Theorem B, p.75, under Hypothesis H.
   Named in the supplier contracts as not supplying the totally real weight-two lifting theorem.
