@@ -505,6 +505,7 @@ body:
         - HabiroRings
         - HadamardProductsAndDFiniteSeries
         - HalfIntegralWeightModularForms
+        - HallAlgebraOfFiniteAbelianPGroups
         - HamiltonJacobiAndConservationLaws
         - HamiltonianCycles
         - HamiltonianFloerOperations
