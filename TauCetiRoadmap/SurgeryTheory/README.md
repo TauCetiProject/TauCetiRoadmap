@@ -52,12 +52,14 @@ closed PL manifold homotopy equivalent to `Tⁿ` has a `2ⁿ`-fold covering PL h
 For `k = 3` the set is `ℤ/2` and no finite covering changes it. This is the input that Kirby and
 Siebenmann's torus trick needs.
 
-In Tau Ceti, HomotopySpheres supplies simply connected smooth surgery and `L_n(ℤ)`,
-WhiteheadTorsionAndSCobordism the Whitehead group and the smooth s-cobordism theorem, and
-HermitianKTheoryOfPoincareCategories the quadratic L-theory with which the algebraic L-groups here
-are compared. TopologicalManifolds consumes the classification of homotopy tori, `G/PL` and the PL
-classifying spaces; FourManifolds consumes the decorated L-groups, `G/PL` through dimension five and
-Shaneson's splitting.
+In Tau Ceti, GeometryOfNumbersAndQuadraticArithmetic supplies `L_n(ℤ)` through the signature over
+eight and the Arf invariant, TopologicalKTheory and StringOrientation the stable orthogonal group,
+the low stable stems and J, WhiteheadTorsionAndSCobordism the Whitehead group and the smooth
+s-cobordism theorem, and HermitianKTheoryOfPoincareCategories the quadratic L-theory with which the
+algebraic L-groups here are compared. TopologicalManifolds consumes the classification of homotopy
+tori, `G/PL` and the PL classifying spaces. FourManifolds needs the decorated L-groups, `BG`, `G/PL`
+through dimension five and Shaneson's splitting, which it lists among its own supplier
+requirements without citing this roadmap; the sections below state them.
 
 Layer 1 builds the PL topology that surgery needs, ending with the PL s-cobordism theorem.
 Layer 2 builds microbundles, PL bundles, stable normal bundles, transversality, Pontryagin–Thom and
@@ -101,10 +103,12 @@ and Layer 13 classifies PL homotopy tori.
   loops act on the orientation local system. For a manifold this is the orientation character of
   AlgebraicTopology §6.3. L-groups of a disconnected target are the sums over its components.
 - **Stable objects.** Stable bundles and fibrations are taken over finite CW complexes or compact
-  polyhedra and are colimits along stabilization by trivial summands. `BO` is HomotopySpheres §4A's
-  stable classifier. `BPL` and `BG` are constructed in §§2.1 and 3.1; the maps `BO → BPL → BG` and
-  the fibres of §3.2 are actual maps and homotopy fibres, not spaces with prescribed homotopy
-  groups.
+  polyhedra and are colimits along stabilization by trivial summands. `BO` is TopologicalKTheory
+  T1.6a's stable real Grassmannian, and `O` its stable orthogonal group with `ΩBO ≃ O`
+  (TopologicalKTheory T7.1). `BPL` and `BG` are constructed in §§2.1 and 3.1; the maps
+  `BO → BPL → BG` and the fibres of §3.2 are actual maps and homotopy fibres, not spaces with
+  prescribed homotopy groups. The stable stems are `π^s_n = colim_k π_(n+k)(S^k)`
+  (GeneralizedCohomology §2.5).
 - **Structure sets.** `S^s_CAT(X)` and `S^h_CAT(X)` are defined in §10.1 following Wall (§10 of the
   second edition, whose page numbers are used throughout): two homotopy equivalences `f : M → X`
   and `f′ : M′ → X` represent the same element when there is a CAT isomorphism `g : M → M′` with
@@ -117,32 +121,31 @@ and Layer 13 classifies PL homotopy tori.
 
 GeometricTopology §1.6 gives PL manifolds through charts, PL maps and PL inverses, and
 GeometricTopology §11.3 combinatorial triangulations and Whitehead triangulations of smooth
-manifolds. This layer adds the PL techniques that surgery uses. The route throughout is
-Rourke–Sanderson, *Introduction to piecewise-linear topology* (Springer, 1972), cited by chapter.
+manifolds. This layer adds the PL techniques that surgery uses. Results taken from
+Rourke–Sanderson, *Introduction to piecewise-linear topology* (Springer, 1972), are cited by
+chapter.
 
 ### 1.1 Polyhedra, PL embeddings and general position
 
 Define compact polyhedra in a PL manifold as images of finite simplicial complexes under PL
 embeddings. A PL embedding is an injective PL map that is a PL homeomorphism onto its image, with
-the PL inverse of GeometricTopology §1.6. Prove Zeeman's unknotting of balls and spheres in
-codimension at least three, and deduce that a PL embedding of a PL manifold in codimension at least
-three is locally flat (Rourke–Sanderson, Chapter 7). Prove general position (Rourke–Sanderson,
-Chapter 5). A PL map `f : P → M` from a compact polyhedron of dimension p to a PL manifold of
-dimension m is homotopic, by an arbitrarily small homotopy, to a PL map whose singular set has
-dimension at most `2p − m`. Two compact polyhedra of dimensions p and q can be moved by an ambient
-PL isotopy to meet in dimension at most `p + q − m`. Consequently if `2p < m` every map `P → M` is
-homotopic to a PL embedding, and if `2p = m` to a PL map whose singularities are finitely many
-double points in the interior at which the two sheets meet transversely.
+the PL inverse of GeometricTopology §1.6. A PL embedding of a PL manifold in codimension at least
+three is locally flat, and in codimension two it need not be, by GeometricTopology §2.1 (the PL
+criterion by codimension, through Zeeman's unknotting theorem). Prove general position
+(Rourke–Sanderson, Chapter 5). A PL map `f : P → M` from a compact polyhedron of dimension p to a
+PL manifold of dimension m is homotopic, by an arbitrarily small homotopy, to a PL map whose
+singular set has dimension at most `2p − m`. Two compact polyhedra of dimensions p and q can be
+moved by an ambient PL isotopy to meet in dimension at most `p + q − m`. Consequently if `2p < m`
+every map `P → M` is homotopic to a PL embedding, and if `2p = m` to a PL map whose singularities
+are finitely many double points in the interior at which the two sheets meet transversely.
 
-*Needs:* GeometricTopology §§1.6 and 11.3.
+*Needs:* GeometricTopology §§1.6, 2.1 and 11.3.
 
 **Checks.**
 
 - The curves `S¹ × {1}` and `{1} × S¹` in `T²` (`p = q = 1`, `m = 2`) cannot be isotoped apart,
   since their homological intersection number is one; general position makes them meet in finitely
   many points, matching the bound `p + q − m = 0`.
-- Local flatness fails in codimension two: the cone on a trefoil knot in `S³` is a PL embedding of
-  `D²` in `D⁴` that is not locally flat at the cone point.
 
 ### 1.2 Regular neighbourhoods and collars
 
@@ -223,8 +226,12 @@ free abelian groups (WhiteheadTorsionAndSCobordism §1.3).
 ### 1.5 The Alexander trick and the PL Poincaré conjecture in dimensions at least six
 
 Prove the Alexander trick: every PL homeomorphism of `S^(m−1)` extends conewise to a PL
-homeomorphism of `D^m`, and every PL homeomorphism of `D^m` that is the identity on the boundary
-is PL isotopic to the identity relative to the boundary. Prove the PL Poincaré conjecture for
+homeomorphism of `D^m`, and every PL homeomorphism h of `D^m` that is the identity on the boundary
+is PL isotopic to the identity relative to the boundary. Route: with `D^m = [−1, 1]^m` and the
+maximum norm, put `h_t(x) = t·h(x/t)` for `|x| ≤ t` and `h_t(x) = x` otherwise; on
+`{(x, t) : |x| ≤ t}` the map `(x, t) ↦ (h_t(x), t)` is the cone from `(0, 0)` on h over
+`D^m × 1`, it agrees with the identity where `|x| = t` because h fixes `∂D^m`, and so it is a
+level-preserving PL homeomorphism from the identity to h. Prove the PL Poincaré conjecture for
 `m ≥ 6`: a closed PL m-manifold homotopy equivalent to `S^m` is PL homeomorphic to `S^m`. Route:
 remove the interiors of two disjoint PL balls (§1.2) to obtain a simply connected h-cobordism of
 dimension m (Seifert–van Kampen, Hurewicz and Whitehead from AlgebraicTopology §§1.4, 8.3 and
@@ -244,8 +251,8 @@ relative form: a compact contractible PL m-manifold W, `m ≥ 6`, with a PL home
 
 ### Dependencies
 
-Layer 1 uses GeometricTopology §§1.6 and 11.3, AlgebraicTopology §§1.4, 4.3, 8.3 and 8.5, CerfTheory
-§3.2a and WhiteheadTorsionAndSCobordism Layers 1, 2, 3 and 5.
+Layer 1 uses GeometricTopology §§1.6, 2.1 and 11.3, AlgebraicTopology §§1.4, 4.3, 8.3 and 8.5,
+CerfTheory §3.2a and WhiteheadTorsionAndSCobordism Layers 1, 2, 3 and 5.
 
 ## Layer 2: microbundles, PL bundles, transversality and immersions
 
@@ -270,7 +277,8 @@ PL microbundles over a compact polyhedron P correspond to `[P, BPL(n)]`. Define 
 bundle to its Whitehead-triangulated total space (GeometricTopology §11.3, with Lashof–Rothenberg's
 triangulation of vector bundles).
 
-*Needs:* GeometricTopology §§1.6 and 11.3; HomotopySpheres §4A; AlgebraicTopology §§4.7 and 8.8.
+*Needs:* GeometricTopology §§1.6 and 11.3; TopologicalKTheory T1.6a; AlgebraicTopology §§4.7 and
+8.8.
 
 **Checks.**
 
@@ -334,7 +342,7 @@ applied to ν.
 **Checks.**
 
 - For X a point and ν trivial, `Ω_m(X, ν)` is stably framed bordism, and the correspondence is
-  HomotopySpheres §5.1's identification with the stable stem.
+  StringOrientation §2.3's identification `Ω^fr_m ≅ π^s_m`.
 - For `X = S^m` with ν trivial, the identity of `S^m` with the framing of `S^m ⊂ ℝ^(m+1)`
   corresponds to a class whose Hurewicz image generates `H_m(S^m)`: it has degree one.
 
@@ -350,7 +358,9 @@ case this is the Smale–Hirsch theorem (Hirsch, *Immersions of manifolds*, Tran
 (Haefliger–Poenaru, *La classification des immersions combinatoires*, Publ. Math. IHÉS 23 (1964)).
 Prove Whitney's normal form for immersions `S^q → M^(2q)` in general position (finitely many
 transverse double points), and that introducing a local kink changes the number of double points by
-one and changes the Euler number of the normal bundle by `±2`.
+one. For q even it changes the Euler number of the normal bundle by `±2`. For odd `q ≥ 3` that
+Euler number is zero: the normal bundle is an orientable bundle of odd rank over the simply
+connected `S^q`, so its Euler class is 2-torsion in `H^q(S^q; ℤ) = ℤ`.
 
 *Needs:* §§1.1 and 2.1–2.2; GeometricTopology §1.5; TangentialBordism §2.1.
 
@@ -365,7 +375,7 @@ one and changes the Euler number of the normal bundle by `±2`.
 ### Dependencies
 
 Layer 2 uses Layer 1, GeometricTopology §§1.5, 1.6 and 11.3, TangentialBordism §§2.1 and 5.1–5.5,
-HomotopySpheres §4A and AlgebraicTopology §§4.7, 6.3 and 8.8.
+TopologicalKTheory T1.6a, StringOrientation §2.3 and AlgebraicTopology §§4.7, 6.3 and 8.8.
 
 ## Layer 3: spherical fibrations, classifying spaces and smoothing
 
@@ -379,17 +389,22 @@ isomorphism Φ (TangentialBordism §4.3). Prove that `BG_n` classifies `S^(n−1
 complexes up to fibre homotopy equivalence (Stasheff, *A classification theorem for fibre spaces*,
 Topology 2 (1963)). Define `BG` as the colimit along fibrewise suspension, the map `BPL(n) → BG_n`
 that deletes the zero section of a PL `ℝⁿ`-bundle, and `BO(n) → BPL(n) → BG_n` compatibly with
-stabilization. Prove `π_i(BG) ≅ π^s_(i−1)` for `i ≥ 2` and `π₁(BG) = ℤ/2`, and identify
-`π_i(BO) → π_i(BG)` with the stable J-homomorphism `π_(i−1)(O) → π^s_(i−1)` of HomotopySpheres
-§4C.2, up to the sign convention fixed there.
+stabilization. Prove `π_i(BG) ≅ π^s_(i−1)` for `i ≥ 2` and `π₁(BG) = ℤ/2`. Define the stable
+J-homomorphism `J : π_(i−1)(O) → π^s_(i−1)` as the map `π_i(BO) → π_i(BG)` under these
+identifications and `π_i(BO) ≅ π_(i−1)(O)` (TopologicalKTheory T7.1). Prove that J is an
+isomorphism `π₁(O) = ℤ/2 → π₁^s = ℤ/2`: the rotation loop of `SO(2)`, whose image generates
+`π₁(O)`, goes to the class of the Hopf construction on the multiplication of the unit circle, the
+Hopf map, whose stable class η generates `π₁^s` (StableHomotopyKTheory §7.1). Prove that in degree
+three J agrees up to sign with the J of StringOrientation §2.3, which maps `π₃(O) = ℤ` onto
+`π₃^s = ℤ/24` with kernel `24ℤ`.
 
-*Needs:* §2.1; HomotopySpheres §§3A.3, 4A and 4C.2; TangentialBordism §4.3; AlgebraicTopology
-§§4.8 and 8.8.
+*Needs:* §2.1; TopologicalKTheory T1.6a and T7.1; GeneralizedCohomology §2.5; StableHomotopyKTheory
+§7.1; StringOrientation §2.3; TangentialBordism §4.3; AlgebraicTopology §§4.8 and 8.8.
 
 **Checks.**
 
 - `π₂(BG) = π₁^s = ℤ/2` and `π₂(BO) = π₁(O) = ℤ/2`, and J is an isomorphism there; `π₄(BG) =
-  π₃^s = ℤ/24` and `π₄(BO) = ℤ`, and J is onto with kernel `24ℤ` (HomotopySpheres §4C.2).
+  π₃^s = ℤ/24` and `π₄(BO) = ℤ`, and J is onto with kernel `24ℤ` (StringOrientation §2.3).
 - `π₁(BG_n) = ℤ/2` for `n ≥ 2`, detected by the degree ±1 of a self map of `S^(n−1)`; a definition
   using only degree-one maps would give `BSG`, which is simply connected.
 
@@ -428,7 +443,8 @@ with the suspension structure by the Eckmann–Hilton argument.
 Prove the extension lemma for tori. Let ΩY be a loop space, `k ≥ 0`, and `K ⊆ Tⁿ` a subcomplex
 that is a union of coordinate subtori `T^A`, `A ⊆ {1, …, n}`, where `T^A` has coordinates outside A
 equal to the base point; K contains the base point `T^∅`. Then restriction
-`[Σᵏ(Tⁿ₊), ΩY] → [Σᵏ(K₊), ΩY]` is onto. Route, which is mine; Wall uses only its last sentence.
+`[Σᵏ(Tⁿ₊), ΩY] → [Σᵏ(K₊), ΩY]` is onto. Route, not taken from a source; Wall uses only its last
+sentence.
 Since `[Σᵏ(K₊), ΩY] = [Σ^(k+1)(K₊), Y]` and `Σ(X₊) ≃ ΣX ∨ S¹` naturally for based X, it suffices
 that `ΣK → ΣTⁿ` has a left homotopy inverse. For each nonempty A compose the projection
 `Tⁿ → T^A` with the collapse of the fat wedge of `T^A`, a map `Tⁿ → S^|A|`; suspend these maps and
@@ -482,11 +498,10 @@ injective; that it is natural for cellular maps; that it is additive modulo 2-to
 a PL manifold of dimension at most four it is `p₁` of the tangent bundle of any smoothing.
 
 For `i ≥ 5` the identification of `Γ_i` with the Kervaire–Milnor group `Θ_i` and the vanishing of
-`Γ₅` and `Γ₆` belong to TopologicalManifolds, which takes the identification from HomotopySpheres
-and PseudoIsotopy; this section uses only `i ≤ 4`.
+`Γ₅` and `Γ₆` belong to TopologicalManifolds; this section uses only `i ≤ 4`.
 
-*Needs:* §§2.1 and 3.2; GeometricTopology §§3.4 and 11.3; CerfTheory §5.3; HomotopySpheres §4A;
-CharacteristicClasses §3.3; AlgebraicTopology §8.9.
+*Needs:* §§2.1 and 3.2; GeometricTopology §§3.4 and 11.3; CerfTheory §5.3; TopologicalKTheory
+T1.6a; CharacteristicClasses §3.3; AlgebraicTopology §8.9.
 
 **Checks.**
 
@@ -502,12 +517,15 @@ CharacteristicClasses §3.3; AlgebraicTopology §8.9.
 
 Compute `π_i(G/O)` for `i ≤ 6` from the exact sequence
 `π_i(O) → π_i(G) → π_i(G/O) → π_(i−1)(O) → π_(i−1)(G)`, where `π_i(G) = π_i^s` for `i ≥ 1` and
-`π₀(O) → π₀(G)` is the bijection of `{±1}`, with HomotopySpheres' stems and J (§§4A, 4C.2 and
-9.1–9.4): `π_i(G/O) = 0, ℤ/2, 0, ℤ, 0, ℤ/2` for `i = 1, …, 6`. Here `π₄(G/O) ≅ ℤ` maps
+`π₀(O) → π₀(G)` is the bijection of `{±1}`, with `π_i(O) = ℤ/2, ℤ/2, 0, ℤ, 0, 0, 0` for
+`i = 0, …, 6` (TopologicalKTheory T7.1), the stems `π₁^s = π₂^s = ℤ/2` (StableHomotopyKTheory
+§7.1), `π₃^s = ℤ/24`, `π₄^s = π₅^s = 0` and `π₆^s = ℤ/2` (StringOrientation §2.3, the last three in
+its Checks) and the J of §3.1: `π_i(G/O) = 0, ℤ/2, 0, ℤ, 0, ℤ/2` for `i = 1, …, 6`. Here
+`π₄(G/O) ≅ ℤ` maps
 isomorphically onto the kernel `24ℤ` of `J : π₃(O) = ℤ → π₃^s = ℤ/24`. By §3.3,
 `π_i(G/PL) ≅ π_i(G/O)` for `i ≤ 4` and `π₅(G/PL) = 0`.
 
-*Needs:* §§3.1–3.3; HomotopySpheres §§4A, 4C.2 and 9.1–9.4.
+*Needs:* §§3.1–3.3; TopologicalKTheory T7.1; StableHomotopyKTheory §7.1; StringOrientation §2.3.
 
 **Checks.**
 
@@ -516,9 +534,10 @@ isomorphically onto the kernel `24ℤ` of `J : π₃(O) = ℤ → π₃^s = ℤ/
 
 ### Dependencies
 
-Layer 3 uses Layers 1–2, HomotopySpheres §§3A.3, 4A, 4C.2 and 9.1–9.4, GeometricTopology §§3.4 and
-11.3, CerfTheory §5.3, TangentialBordism §4.3, CharacteristicClasses §3.3, GeneralizedCohomology
-§2.8 and AlgebraicTopology §§4.4, 4.5, 4.8, 8.8 and 8.9.
+Layer 3 uses Layers 1–2, TopologicalKTheory T1.6a and T7.1, StableHomotopyKTheory §7.1,
+StringOrientation §2.3, GeometricTopology §§3.4 and 11.3, CerfTheory §5.3, TangentialBordism §4.3,
+CharacteristicClasses §3.3, GeneralizedCohomology §§2.5 and 2.8 and AlgebraicTopology §§4.4, 4.5,
+4.8, 8.8 and 8.9.
 
 ## Layer 4: Poincaré complexes and the Spivak normal fibration
 
@@ -542,8 +561,9 @@ and 3.1–3.2.
 
 - `ℝP²` with w the nontrivial character is a Poincaré complex of dimension 2; with w trivial it is
   not, since `H₂(ℝP²; ℤ) = 0`.
-- `S¹ ∨ S¹` is a Poincaré complex of no dimension: dimension 1 would force `H₁ = ℤ`, and
-  `H₁(S¹ ∨ S¹) = ℤ²`.
+- `S¹ ∨ S¹` is a Poincaré complex of no dimension: dimension 1 would force
+  `H₁(X; ℤ) ≅ H⁰(X; ℤ^w)`, which is ℤ or 0 according as w is trivial or not, and
+  `H₁(S¹ ∨ S¹; ℤ) = ℤ²`.
 - For the Klein bottle `H₂(K; ℤ) = 0`, and the fundamental class lives in `H₂(K; ℤ^w)` for the
   nontrivial orientation character.
 
@@ -624,13 +644,11 @@ compact CAT manifold (n-ad) M, a map f of degree one with `w_M = w_X ∘ f_*`, a
 over X, and a stable trivialization of `τ_M ⊕ f*ν`, equivalently a stable bundle map `ν_M → ν`
 covering f (Wall, §1, pp. 9–10, and §10, p. 110). Define normal bordism, also relative to a part of
 the boundary on which f is already a homotopy equivalence, and the sets `T_CAT(X)` and
-`T_CAT(X, ∂X)` of normal bordism classes. In the smooth simply connected case this is
-HomotopySpheres §7A.1's degree-one normal map, and the two definitions agree. Prove compatibility
-with gluing, with products with closed manifolds and with restriction to boundaries, and that a
-homotopy equivalence `f : M → X` of CAT manifolds is a normal map with `ν = (f⁻¹)*ν_M` for a
-homotopy inverse `f⁻¹`.
+`T_CAT(X, ∂X)` of normal bordism classes. Prove compatibility with gluing, with products with
+closed manifolds and with restriction to boundaries, and that a homotopy equivalence `f : M → X`
+of CAT manifolds is a normal map with `ν = (f⁻¹)*ν_M` for a homotopy inverse `f⁻¹`.
 
-*Needs:* §§2.2, 2.4 and 4.1; HomotopySpheres §7A.1.
+*Needs:* §§2.2, 2.4 and 4.1.
 
 **Checks.**
 
@@ -683,7 +701,7 @@ manifold X of dimension m.
 - Coverings. For a finite covering `p : X̃ → X`, pulling a normal map back along p corresponds to
   composing the classifying map with p, since `p*ν_X = ν_X̃`.
 
-None of these is stated in Wall; the routes are mine.
+None of these is stated in Wall; the routes are not taken from a source.
 
 *Needs:* §§1.4, 2.3, 3.2, 5.1 and 5.2; WhiteheadTorsionAndSCobordism §5.4.
 
@@ -698,7 +716,7 @@ None of these is stated in Wall; the routes are mine.
 
 ### Dependencies
 
-Layer 5 uses Layers 1–4, HomotopySpheres §7A.1 and WhiteheadTorsionAndSCobordism §5.4.
+Layer 5 uses Layers 1–4 and WhiteheadTorsionAndSCobordism §5.4.
 
 ## Layer 6: surgery below the middle dimension
 
@@ -709,13 +727,15 @@ bundle over X and F a stable trivialization of `τ_M ⊕ φ*ν`. Every `α ∈ �
 `r ≤ m − 2` determines a regular homotopy class of immersions `Sʳ × D^(m−r) → M` (§2.5), and an
 embedding can be used to do surgery on α, extending the normal data over the trace, exactly when it
 lies in this class. Prove the Corollary: if `m > 2r`, surgery on α is possible (§1.1). The smooth
-trace and surgered manifold are those of HomotopySpheres §7A.3 and Tau Ceti's
-`TauCeti.SphereSurgery`; the PL trace uses §1.3's PL handle attachment. Prove the relative form for
+trace is `M × [0, 1]` with a handle of index `r + 1` attached along the framed sphere
+(GeometricTopology §1.3), the surgered manifold is its upper boundary, whose underlying space is
+Tau Ceti's `TauCeti.SphereSurgery`, and the PL trace uses §1.3's PL handle attachment. Prove the
+relative form for
 manifolds with boundary, Theorem 1.3, with handle subtraction along discs
 `(Dʳ × D^(m−r), S^(r−1) × D^(m−r)) → (M, ∂M)` (Wall, §1, pp. 13–14). Compute the effect of a
 surgery on `π₁`, on the homology of the universal cover and on the kernel modules of §4.4.
 
-*Needs:* §§1.3, 2.5, 4.4 and 5.1; HomotopySpheres §7A.3; Tau Ceti `TauCeti.SphereSurgery`.
+*Needs:* §§1.3, 2.5, 4.4 and 5.1; GeometricTopology §1.3; Tau Ceti `TauCeti.SphereSurgery`.
 
 **Checks.**
 
@@ -730,10 +750,9 @@ complex X, with `m ≥ 2k`, finitely many surgeries on spheres of dimension less
 boundary fixed, make φ k-connected (Wall, §1, pp. 11–12). Prove Wall's Theorem 1.4 for pairs: a
 class in the relative bordism group has a representative for which, when `n = 2k`, `N → Y` is
 k-connected and `∂N → X` is `(k − 1)`-connected, and when `n = 2k + 1`, both are k-connected and the
-pair map is homologically `(k + 1)`-connected (Wall, §1, p. 15). This generalizes HomotopySpheres
-§7A.4 from simply connected to arbitrary finite targets.
+pair map is homologically `(k + 1)`-connected (Wall, §1, p. 15).
 
-*Needs:* §6.1; HomotopySpheres §7A.4; AlgebraicTopology §§8.4 and 8.18.
+*Needs:* §6.1; AlgebraicTopology §§8.4 and 8.18.
 
 **Checks.**
 
@@ -744,7 +763,7 @@ pair map is homologically `(k + 1)`-connected (Wall, §1, p. 15). This generaliz
 
 ### Dependencies
 
-Layer 6 uses Layers 1, 2, 4 and 5, HomotopySpheres §§7A.3–7A.4 and AlgebraicTopology §§8.4 and 8.18.
+Layer 6 uses Layers 1, 2, 4 and 5, GeometricTopology §1.3 and AlgebraicTopology §§8.4 and 8.18.
 
 ## Layer 7: algebraic L-groups
 
@@ -760,6 +779,8 @@ in the Conventions, the decoration `h = K₁(R)`, and for `R = ℤ[π]^w` the de
 the classes of `±g`; prove `s` is closed under the involution, since `[g]* = [w(g) g⁻¹]`. Prove that
 `K₁(ℤ[π])/s` is `Wh(π)` (WhiteheadTorsionAndSCobordism §1.1) and that the involution induces the
 involution of `Wh(π)` used there in the duality formula (WhiteheadTorsionAndSCobordism §5.5).
+The formal carriers are `TwistedGroupRing π w`, a ring with this involution, and `Decoration`,
+with `Decoration.h` and `Decoration.s`.
 
 *Needs:* Mathlib `MonoidAlgebra`, `StarRing`, `Matrix.conjTranspose`; Tau Ceti
 `TauCeti.AlgebraicK1`; WhiteheadTorsionAndSCobordism §§1.1 and 5.5.
@@ -785,7 +806,8 @@ X-isometry classes of nonsingular X-simple `(−1)^k`-quadratic forms, modulo th
 and `[H] = 0` for hyperbolic H. Prove Wall's Lemma 5.3, that a simple form is hyperbolic exactly
 when it has a based lagrangian, and Lemma 5.4, that `ψ ⊕ (−ψ)` is hyperbolic (Wall, §5, p. 47;
 Ranicki, *Algebraic and geometric surgery*, Proposition 11.56). Deduce that every element is the
-class of a single form and that `[ψ] = 0` exactly when ψ is stably hyperbolic.
+class of a single form and that `[ψ] = 0` exactly when ψ is stably hyperbolic. The formal group is
+`EvenLGroup R ε X`, generated by the forms `SplitQuadraticForm R ε X r` modulo these relations.
 
 *Needs:* §7.1; Mathlib `Matrix`, `FreeAddCommGroup`.
 
@@ -808,11 +830,15 @@ class in X, is an adaptation made here, matching Wall's simple unitary groups fo
 inverse
 `−(K, λ, μ; F, G) = (K, −λ, −μ; F, G)` (Ranicki, Definition 12.23 and Proposition 12.21). Prove that
 it agrees with Wall's odd group, the stable special unitary group `SU(Λ)` modulo the subgroup
-`RU(Λ)` generated by `TU(Λ)` and the element σ (Wall, §6, Lemma 6.2 and Theorem 6.3).
+`RU(Λ)` generated by `TU(Λ)` and the element σ (Wall, §6, Lemma 6.2 and Theorem 6.3). The formal
+group is `OddLGroup R ε X`, generated by the based formations `SplitFormation R ε X r` modulo the
+relations of isomorphism, sum and boundary.
 
 Formations already exist in two other roadmaps, and neither is the object needed here.
 GeometryOfNumbersAndQuadraticArithmetic §6.8 defines formations of symmetric spaces in an exact
-category, without quadratic refinement, bases or decorations. HermitianKTheoryOfPoincareCategories
+category, without quadratic refinement, bases or decorations, and Wall formations of quadratic
+forms over a commutative ring, without bases or decorations, which §7.6 compares with the
+formations here over ℤ. HermitianKTheoryOfPoincareCategories
 §4.5a describes odd genuine L-groups by symmetric, even and quadratic formations on projective
 modules, again without bases. The formations of this section are quadratic, over a ring with
 involution that need not be commutative, and based, with both lagrangians carrying bases whose
@@ -826,7 +852,7 @@ well defined.
 **Checks.**
 
 - The formation `(H_ε(F); F, F)` is a boundary and represents zero.
-- For `R = ℤ`, `L_(2k+1)(ℤ) = 0` (HomotopySpheres §7C.1).
+- For `R = ℤ`, `L_(2k+1)(ℤ) = 0` (§7.6).
 
 ### 7.4 Functoriality, the Rothenberg sequences and the projective groups
 
@@ -836,7 +862,7 @@ containing the classes of `±g`, prove that conjugation by `g ∈ π` acts on `L
 multiplication by `w(g)`: left multiplication by g on `ℤ[π]^r` has class `[g]^r ∈ s` and is an
 isometry from ψ to `g ψ ḡ = w(g) g ψ g⁻¹`. For a general decoration in the sense of the
 Conventions the conjugate decoration may differ from X, and the statement is not claimed. This
-argument is mine.
+argument is not taken from a source.
 
 Define the transfer for a subgroup `π′ ⊆ π` of finite index d, with `w′` the restriction of w:
 `L^X_n(ℤ[π]^w) → L^(X′)_n(ℤ[π′]^(w′))` for `(X, X′) = (s, s′)` and `(h, h′)`. Restrict scalars along
@@ -902,12 +928,15 @@ identification of Ranicki's quadratic groups with quadratic L-theory
 ### 7.6 The L-groups of the integers
 
 Prove that the algebraic groups `L^h_(2k)(ℤ)` and `L^h_(2k+1)(ℤ)` of §§7.2–7.3 are isomorphic to
-HomotopySpheres' `EvenWallGroup k` and `OddWallGroup k` (HomotopySpheres §7B.4), by the dictionary
-between split quadratic matrices and integral forms with quadratic refinement. Deduce from
-HomotopySpheres §§7C.1–7C.3 that `L_n(ℤ) = ℤ, 0, ℤ/2, 0` for `n ≡ 0, 1, 2, 3 (mod 4)`, detected by
-the signature divided by eight and by the Arf invariant.
+the Wall groups of ℤ of GeometryOfNumbersAndQuadraticArithmetic §6.8 for the sign `(−1)^k`, its
+group of forms and its group of formations, by the dictionary between split quadratic matrices on
+`ℤ^r` and integral forms with quadratic refinement (`λ = ψ + εψ*` and `μ(x) = xψx*`) and between
+based formations over ℤ and formations. Deduce from that section that `L_n(ℤ) = ℤ, 0, ℤ/2, 0` for
+`n ≡ 0, 1, 2, 3 (mod 4)`, detected by the signature divided by eight and by the Arf invariant.
+These values are the formal statements `nonempty_evenLGroup_int_one_addEquiv_int`,
+`nonempty_evenLGroup_int_neg_one_addEquiv_zmod_two` and `subsingleton_oddLGroup_int`.
 
-*Needs:* §§7.2–7.3; HomotopySpheres §§7B.4 and 7C.1–7C.3.
+*Needs:* §§7.2–7.3; GeometryOfNumbersAndQuadraticArithmetic §6.8.
 
 **Checks.**
 
@@ -920,8 +949,8 @@ the signature divided by eight and by the Arf invariant.
 ### Dependencies
 
 Layer 7 uses WhiteheadTorsionAndSCobordism §§1.1, 1.3 and 5.5, HermitianKTheoryOfPoincareCategories
-§§1.6, 3.1, 4.4, 4.5, 4.5a, 4.6 and 4.12, GeneralAlgebraicKTheory §10.12a and HomotopySpheres §§7B.4
-and 7C.1–7C.3.
+§§1.6, 3.1, 4.4, 4.5, 4.5a, 4.6 and 4.12, GeneralAlgebraicKTheory §10.12a and
+GeometryOfNumbersAndQuadraticArithmetic §6.8.
 
 ## Layer 8: the surgery obstruction
 
@@ -933,19 +962,32 @@ equivariant intersection pairing `λ` and the self-intersection `μ` with values
 k-spheres with paths to the base point, counted with signs and group elements at the double points
 (Wall, §5, Theorem 5.2). Prove Wall's Theorem 5.2: λ is sesquilinear and `(−1)^k`-hermitian,
 `λ(x, x) = μ(x) + (−1)^k μ(x)‾ + χ_N(x)` with `χ_N(x)` the Euler number of the normal bundle,
-`μ(x + y) − μ(x) − μ(y) = λ(x, y)`, and `μ(xa) = ā μ(x) a` for `a = ng`, `n ∈ ℤ`, `g ∈ π`, that is
-`μ(x n g) = n² w(g) g⁻¹ μ(x) g`. For a general `a = Σ_i n_i g_i` prove Teichner's corrected formula,
-recorded in Wall's footnote to (v): `μ(xa) = ā μ(x) a + Σ_(i<j) n_i n_j w(g_i) g_j g_i⁻¹ χ_N(x)` in
-`Q_k`, as printed there. For `k ≥ 3` the class x is represented by an embedding exactly when
-`μ(x) = 0`, by the Whitney trick of §1.3.
+`μ(x + y) − μ(x) − μ(y) = λ(x, y)`, and `μ(xg) = ḡ μ(x) g = w(g) g⁻¹ μ(x) g` for `g ∈ π`.
+Deduce from these relations, for a general `a = Σ_g n_g g`,
 
-*Needs:* §§1.3, 2.5 and 7.1.
+```text
+μ(xa) = ā μ(x) a + χ_N(x) (Σ_g C(n_g, 2) w(g) + Σ_(g<h) n_g n_h w(g) g⁻¹ h)   in Q_k,
+```
+
+with `C(n, 2) = n(n − 1)/2` for every integer n and `<` a total order of π, on which the class
+does not depend. Route: `q(a) = μ(xa) − ā μ(x) a` vanishes on π and satisfies
+`q(a + b) = q(a) + q(b) + χ_N(x) ā b`, because `(−1)^k ā μ(x)‾ b` and `b̄ μ(x) a` have the same
+class in `Q_k`; in particular `q(−g) = w(g) χ_N(x)`. So `μ(xa) = ā μ(x) a` for every a when
+`χ_N(x) = 0`, as for the immersions with trivial normal bundle of §6.1 that §8.2 uses; otherwise
+Wall's (v) needs the correction term, which is Teichner's (recorded in a footnote to Wall's
+Theorem 5.2). For `k ≥ 3` the class x is represented by an embedding exactly when `μ(x) = 0`, by the
+Whitney trick of §1.3.
+
+*Needs:* §§1.3, 2.5, 6.1 and 7.1.
 
 **Checks.**
 
 - For the diagonal sphere x in `S² × S²` (π trivial, `k = 2`), `λ(x, x) = 2`, `μ(x) = 0` and
   `χ_N(x) = 2`.
-- A local kink changes μ by `±1` and `χ_N` by `∓2`, keeping the formula balanced (§2.5).
+- For that x and `a = 2`, `μ(2x) = 2μ(x) + λ(x, x) = 2` while `ā μ(x) a = 0`; the correction
+  term `C(2, 2) χ_N(x) = 2` accounts for the difference, so the uncorrected formula fails.
+- For k even a local kink changes μ by `±1` and `χ_N` by `∓2`, keeping `λ(x, x)` unchanged (§2.5).
+  For k odd, `χ_N = 0`, and the change of μ by `±1` is invisible in `μ(x) − μ(x)‾`.
 
 ### 8.2 The even-dimensional obstruction
 
@@ -984,8 +1026,8 @@ h-version with `L^h`.
 **Checks.**
 
 - For a simple homotopy equivalence the kernel vanishes and so does θ.
-- For `π = 1`, `L_(2k+1)(ℤ) = 0`, and every odd-dimensional simply connected normal map with
-  `n ≥ 5` is normally bordant to a homotopy equivalence (HomotopySpheres §7B.6).
+- For `π = 1`, `L_(2k+1)(ℤ) = 0` (§7.6), so every odd-dimensional simply connected normal map
+  with `n ≥ 5` is normally bordant to a homotopy equivalence.
 
 ### 8.4 The main theorem and the obstruction in every dimension
 
@@ -1015,14 +1057,13 @@ are those of f with scalars restricted to `ℤ[π′]`, and the intersection and
 of `f̃` are those of f followed by the projection `ℤ[π] → ℤ[π′]` of §7.4, since a double point of an
 immersed sphere in M̃ is a double point in M whose group element lies in `π′`. The same holds for
 the quadratic kernel of the algebraic obstruction. This is the algebraic form of Wall's geometric
-transfer (Wall, §17A, p. 252); the route is mine.
+transfer (Wall, §17A, p. 252); the route is not taken from a source.
 
 *Needs:* §§7.4–7.5 and 8.2–8.3.
 
 **Checks.**
 
 - For the identity normal map σ is zero in every dimension.
-- For X simply connected, σ is the simply connected obstruction of HomotopySpheres §§7B.2–7B.3.
 - The transfer to the trivial subgroup of a finite group π, applied to the obstruction of a normal
   map to X, is the simply connected obstruction of the pulled-back normal map to the universal
   cover; for the `E₈` normal map over `S⁸` and the trivial covering this is the identity of
@@ -1034,7 +1075,9 @@ Prove additivity: if a normal map is the union of two normal maps along a common
 boundary on which both are homotopy equivalences, its obstruction is the sum of their images
 (Wall, §10, in the proof of Theorem 10.5). Prove the simply connected formulas for closed oriented
 X: if `n = 4j`, `σ₁(f, b) = (sign M − sign X)/8`, and if `n = 4j + 2`, `σ₁(f, b)` is the
-Kervaire–Arf invariant of the kernel (HomotopySpheres §§7C.2, 7C.3 and 8.4). Prove the same
+Kervaire–Arf invariant of the kernel. Route: the kernel form of §8.2 is the orthogonal complement,
+in the intersection form of M, of the image of the Umkehr map of §4.4, which carries the
+intersection form of X, and §7.6 identifies its class. Prove the same
 formulas for a normal map of compact pairs that is a homotopy equivalence on the boundary, through
 Novikov additivity of the signature. Prove that the simply connected obstruction is unchanged by
 the product with `ℂP²`: `σ₁((f, b) × id_(ℂP²)) = σ₁(f, b)`.
@@ -1054,10 +1097,10 @@ of `P̃` maps to `d[P]`. For smooth normal maps of closed smooth 4j-manifolds pr
 under finite coverings in every j by the same argument with the full L-class. The formula is Wall's
 Proposition 13B.8, `θ = ⅛⟨ℓ(M) f*(x) g*ℓ(G/PL), [M]⟩`, in dimension four, with `g*ℓ₁(G/PL)`
 replaced by `(p₁(ν_P) − p₁(ξ))/3`, which turns Wall's `1/8` into `1/24`; the specialization and the
-route are mine.
+route are not taken from a source.
 
-*Needs:* §§3.3 and 8.4; HomotopySpheres §§7C.2, 7C.3 and 8.4; IndexTheory §7.2;
-CharacteristicClasses §3.3; AlgebraicTopology §6.4.
+*Needs:* §§3.3, 4.4, 7.6 and 8.4; IndexTheory §7.2; CharacteristicClasses §3.3; AlgebraicTopology
+§6.4.
 
 **Checks.**
 
@@ -1073,8 +1116,8 @@ CharacteristicClasses §3.3; AlgebraicTopology §6.4.
 
 ### Dependencies
 
-Layer 8 uses Layers 1–7, HomotopySpheres §§7B.2, 7B.3, 7B.6, 7C.2, 7C.3 and 8.4, IndexTheory §§7.2
-and 7.5, CharacteristicClasses §3.3 and AlgebraicTopology §6.4.
+Layer 8 uses Layers 1–7, IndexTheory §§7.2 and 7.5, CharacteristicClasses §3.3 and
+AlgebraicTopology §6.4.
 
 ## Layer 9: realization and the π-π theorem
 
@@ -1194,7 +1237,7 @@ finite complexes over X, the torsion of the pulled-back equivalence over X̃ is 
 torsion of f under the transfer `Wh(π) → Wh(π′)` of §7.4, because the cellular chain complexes of
 the universal covers agree, with scalars restricted to `ℤ[π′]`. For `π = ℤⁿ` this is vacuous, since
 `Wh(ℤⁿ) = 0`. Wall uses this diagram in the proof of Theorem 15A.2 (Wall, §15A, p. 234); its proof
-here, including the torsion formula, is mine.
+here, including the torsion formula, is not taken from a source.
 
 *Needs:* §§5.3, 7.4, 8.4, 9.1 and 10.1–10.2; WhiteheadTorsionAndSCobordism §§2.1–2.2 and 3.1.
 
@@ -1202,9 +1245,6 @@ here, including the torsion formula, is mine.
 
 - For `X = S^n`, `n ≥ 6`, `S^s_PL(S^n)` is a point, so the PL sequence shows that
   `π_(n+1)(G/PL) → L_(n+1)(ℤ)` is onto and `π_n(G/PL) → L_n(ℤ)` is injective.
-- For `X = S^n` in the smooth category, `n ≥ 5`, the structure set is the set of oriented homotopy
-  spheres up to orientation-preserving diffeomorphism, and the sequence recovers the Kervaire–Milnor
-  sequence of HomotopySpheres §6C.2.
 - For the identity covering, `τ` and `p*` are identities, and the naturality square is the
   sequence itself.
 
@@ -1239,20 +1279,26 @@ Prove that `θ : π_i(G/PL) → L_i(ℤ)` is an isomorphism for every `i ≥ 1` 
 Route. For `i ≤ 5`, §3.4 gives the groups. On `π₂`, θ is the Arf invariant of the framed torus of
 §5.1, an isomorphism. On `π₄`, θ is `σ₁ = sign M/8` of a closed smooth 4-manifold M with a normal
 map to `S⁴`, which is spin, so its image lies in `2ℤ` by Rokhlin's theorem (IndexTheory §7.5). For
-the value on the generator, let `c = ⟨p₁, [S⁴]⟩` for a generator of `π₄(BO) = ℤ`. The SO(4)
-clutching bundle of HomotopySpheres §9A.3 with `(h, j) = (1, 0)` has `p₁ = 2`, so c divides 2. The
-generator of `π₄(G/PL) ≅ π₄(G/O)` maps to 24 times a generator of `π₃(O)` (§3.4), so its normal map
-`M → S⁴` has bundle ξ with `⟨p₁(ξ), [S⁴]⟩ = ±24c`, and §8.5 gives `σ₁ = ∓c`. Rokhlin's theorem
-forces c even, so `c = ±2`, θ of the generator is `±2`, and θ is injective on `π₄` with image `2ℤ`
-(Wall, §15A, p. 232, records the factor two; Kirby–Taylor, §2, use the K3 surface). For `i = 6`, θ
-is injective by §10.3 with `S^s_PL(S⁶) = *` (§1.5), and onto because the class of `π₆(G/O)` coming
-from the Kervaire invariant one framing in dimension six (HomotopySpheres §9.5) maps to the
-generator. For `i ≥ 7`, θ is injective since `S^s_PL(S^i) = *`, and onto since every element of
-`L_i(ℤ)` is realized on `S^(i−1)` (§9.1) by a normal bordism whose other end is a PL homotopy sphere
-of dimension at least six, hence PL standard (§1.5), so the bordism closes up to a normal map over
-`S^i`. The maps are homomorphisms by §10.4.
+the value on the generator, let `c = ⟨p₁, [S⁴]⟩` for a generator of `π₄(BO) = ℤ`. The
+quaternionic Hopf line over `S⁴` has `p₁ = −2` (GeneralizedCohomology §§4.5 and 5.0), so c
+divides 2. The generator of `π₄(G/PL) ≅ π₄(G/O)` maps to 24 times a generator of `π₃(O)` (§3.4),
+so its normal map `M → S⁴` has bundle ξ with `⟨p₁(ξ), [S⁴]⟩ = ±24c`, and §8.5 gives `σ₁ = ∓c`.
+Rokhlin's theorem forces c even, so `c = ±2`, θ of the generator is `±2`, and θ is injective on
+`π₄` with image `2ℤ` (Wall, §15A, p. 232, records the factor two; Kirby–Taylor, §2, derive it from
+Rokhlin's theorem). For `i = 6`, θ is injective by §10.3 with `S^s_PL(S⁶) = *` (§1.5), and onto
+because the collapse `S³ × S³ → S⁶`, a normal map through the framing of the Lie group `S³ × S³`,
+has `θ = 1`. Prove this, by a route not taken from a source: the kernel is the hyperbolic form on
+`H₃(S³ × S³) = ℤ²`, and μ is 1 on `S³ × pt` and on `pt × S³`, since on each factor the Lie
+framing differs from the framing that extends over `D⁴` by left multiplication of unit
+quaternions, the clutching map of the quaternionic Hopf line, a generator of `π₃(O) = ℤ`, while
+every element of `π₃(SO(3))` maps into `2π₃(O)` because rank-three bundles over `S⁴` have `p₁`
+divisible by four (CharacteristicClasses §7.5). For `i ≥ 7`, θ is injective since
+`S^s_PL(S^i) = *`, and onto since every element of `L_i(ℤ)` is realized on `S^(i−1)` (§9.1) by a
+normal bordism whose other end is a PL homotopy sphere of dimension at least six, hence PL standard
+(§1.5), so the bordism closes up to a normal map over `S^i`. The maps are homomorphisms by §10.4.
 
-*Needs:* §§1.5, 3.4, 8.5, 9.1, 10.3 and 10.4; IndexTheory §7.5; HomotopySpheres §§9.5 and 9A.3.
+*Needs:* §§1.5, 3.4, 6.1, 7.6, 8.2, 8.5, 9.1, 10.3 and 10.4; IndexTheory §7.5; GeneralizedCohomology
+§§4.5 and 5.0; TopologicalKTheory T7.1; CharacteristicClasses §7.5.
 
 **Checks.**
 
@@ -1290,8 +1336,8 @@ cell, that is, by `σ₁` over a disc of X.
 
 ### Dependencies
 
-Layer 11 uses Layers 1, 3 and 8–10, IndexTheory §7.5, HomotopySpheres §§9.5 and 9A.3 and
-AlgebraicTopology §§8.8c, 8.9 and 8.20.
+Layer 11 uses Layers 1, 3 and 6–10, IndexTheory §7.5, GeneralizedCohomology §§4.5 and 5.0,
+TopologicalKTheory T7.1, CharacteristicClasses §7.5 and AlgebraicTopology §§8.8c, 8.9 and 8.20.
 
 ## Layer 12: Shaneson's splitting
 
@@ -1313,18 +1359,20 @@ Comment. Math. Helv. 49 (1974), and *Lower K- and L-theory*, LMS Lecture Note Se
 for the decorated algebraic form). The decoration shift comes from the Bass–Heller–Swan splitting
 of `Wh(π × ℤ)` into `Wh(π)`, `K̃₀(ℤ[π])` and Nil terms (WhiteheadTorsionAndSCobordism §1.3;
 GeneralAlgebraicKTheory §10.5). HermitianKTheoryOfPoincareCategories §7.3 proves the
-Ranicki–Shaneson splitting for symmetric and genuine symmetric structures under a `K₀` hypothesis;
-the decorated quadratic statement is proved here, and the comparison is a Check.
+Ranicki–Shaneson splitting for symmetric and genuine symmetric structures under a `K₀` hypothesis,
+and not for the quadratic structure; the decorated quadratic statement is proved here. The formal
+statements of the first splitting are `nonempty_evenLGroup_prod_int_addEquiv` and
+`nonempty_oddLGroup_prod_int_addEquiv`.
 
-*Needs:* §§7.4–7.5; WhiteheadTorsionAndSCobordism §1.3; GeneralAlgebraicKTheory §§10.5 and 10.12a;
-HermitianKTheoryOfPoincareCategories §7.3.
+*Needs:* §§7.4–7.5; WhiteheadTorsionAndSCobordism §1.3; GeneralAlgebraicKTheory §§10.5 and 10.12a.
 
 **Checks.**
 
 - For `π = 1`: `L_n(ℤ[ℤ]) ≅ L_n(ℤ) ⊕ L_(n−1)(ℤ) = ℤ, ℤ, ℤ/2, ℤ/2` for `n ≡ 0, 1, 2, 3 (mod 4)`,
   Wall's table (Wall, Theorem 13A.8 and the table after it).
-- For R with `K₀(R) ≅ ℤ` generated by the free module, the h-splitting has `L^p = L^h` and agrees
-  under §7.5 with the corresponding splitting of HermitianKTheoryOfPoincareCategories §7.3.
+- For π with `K̃₀(ℤ[π]) = 0`, for instance π free abelian (GeneralAlgebraicKTheory §10.12a),
+  `L^p = L^h` by §7.4, and the second splitting reads
+  `L^h_n(ℤ[π × ℤ]) ≅ L^h_n(ℤ[π]) ⊕ L^h_(n−1)(ℤ[π])`.
 
 ### 12.2 The geometric splitting: crossing with a circle and cutting along a fibre
 
@@ -1363,7 +1411,8 @@ simply connected compact CAT manifold and `dim Y = n`, that is closed or a CAT i
 boundary, the A-component of the obstruction is obtained by making the map transverse to
 `T^A × N` and taking the simply connected obstruction `σ₁ ∈ L_(n−r+|A|)(ℤ)` of the restricted
 normal map, which has dimension `n − r + |A|` (iterating §12.2 and the augmentation of §8.4). Layer
-13 uses `N = Dᵏ`.
+13 uses `N = Dᵏ`. The formal statements of the computation, with the summands indexed in the same
+way, are `nonempty_evenLGroup_freeAbelian_addEquiv` and `nonempty_oddLGroup_freeAbelian_addEquiv`.
 
 *Needs:* §§7.4, 8.4 and 12.1–12.2; WhiteheadTorsionAndSCobordism §1.3; GeneralAlgebraicKTheory
 §10.12a.
@@ -1376,8 +1425,8 @@ normal map, which has dimension `n − r + |A|` (iterating §12.2 and the augmen
 
 ### Dependencies
 
-Layer 12 uses Layers 2, 5, 7 and 8, WhiteheadTorsionAndSCobordism §§1.3 and 3.2,
-GeneralAlgebraicKTheory §§10.5 and 10.12a and HermitianKTheoryOfPoincareCategories §7.3.
+Layer 12 uses Layers 2, 5, 7 and 8, WhiteheadTorsionAndSCobordism §§1.3 and 3.2 and
+GeneralAlgebraicKTheory §§10.5 and 10.12a.
 
 ## Layer 13: PL homotopy tori
 
@@ -1423,7 +1472,7 @@ smoothable (§3.3) and spin, since its `w₂` is pulled back from a fibre homoto
 Rokhlin's theorem (IndexTheory §7.5) gives `16 | 8σ₁`. Prove that under §12.3's identification of
 `L_(n+k)(ℤ[ℤⁿ])` with `∏_A L_(|A|+k)(ℤ)`, the obstruction θ on `[Σᵏ(Tⁿ₊), G/PL]` is Φ. This route
 replaces Wall's use of Proposition 13B.8 and the characteristic classes of `G/PL` in the proof of
-Lemma 15A.1; it is mine.
+Lemma 15A.1; it is not taken from a source.
 
 *Needs:* §§2.3, 3.2, 3.3, 5.3, 8.5, 11.1 and 12.3; GeometricTopology §1.6; IndexTheory §7.5;
 AlgebraicTopology §§4.5 and 5.4.
@@ -1508,7 +1557,7 @@ structure on the corresponding covering space of W. Prove, for `n + k ≥ 5`:
 - Every closed PL manifold M homotopy equivalent to `Tⁿ`, `n ≥ 5`, has a covering of degree `2ⁿ`
   PL homeomorphic to `Tⁿ`: for a homotopy equivalence `h : M → Tⁿ`, the covering of M pulled back
   along `p₂` carries the structure `p₂* h = 0`, so its lift of h is homotopic to a PL
-  homeomorphism.
+  homeomorphism. The formal statement is `exists_finitePLCover_two_pow_plHomeomorph_torus`.
 - For `k = 3`, `p_P*` is the identity of `H⁰(Tⁿ; ℤ/2) = ℤ/2` for every P, so a nontrivial
   structure on `Tⁿ × D³` relative to the boundary stays nontrivial on every finite covering
   `p_P × id`.
@@ -1518,7 +1567,7 @@ structure on the corresponding covering space of W. Prove, for `n + k ≥ 5`:
 
 These are the statements about homotopy tori that Kirby and Siebenmann's handle straightening uses
 (Kirby–Siebenmann, *Foundational essays on topological manifolds, smoothings, and triangulations*,
-Essay V, whose text has not been checked for this roadmap). Wall's Lemma 15A.3, on restricting the
+Essay V). Wall's Lemma 15A.3, on restricting the
 invariant of a homotopy equivalence split along `T^(n−1) ⊂ S¹ × T^(n−1)`, presupposes a
 codimension-one splitting and is not a target.
 
@@ -1546,9 +1595,10 @@ AlgebraicTopology §§4.5, 5.3 and 5.4.
   (§§1.4–1.5), the microbundle carrier and `BPL` (§2.1), smoothing theory (§3.3), `G/PL` and its
   homotopy (§§3.2 and 11.1), and Shaneson's splitting (Layer 12), and states topological surgery on
   top of them.
-- **FourManifolds** consumes the decorated L-groups with their chain-level model (§§7.1–7.5), `BG`,
+- **FourManifolds** needs the decorated L-groups with their chain-level model (§§7.1–7.5), `BG`,
   `G/PL`, `π_i(G/PL)` and the Postnikov stage through dimension five (§§3.1, 3.2, 11.1 and 11.2),
-  and Shaneson's splitting for `π = ℤ` (§12.3).
+  and Shaneson's splitting for `π = ℤ` (§12.3). It lists them among its own supplier requirements
+  without citing this roadmap; these sections state them.
 
 ## Scope and ownership
 
@@ -1559,31 +1609,37 @@ dimension at least six (Layer 1); the microbundle carrier, PL microbundles, `PL(
 normal maps and immersion theory in the surgery range (Layer 2); `BG`, the fibres `G/O`, `G/PL` and
 `PL/O`, the group structure on normal invariants, the loop space structure of `G/PL` and the
 extension lemma for tori, the Hirsch–Mazur smoothing classification with `π_i(PL/O) = Γ_i` and
-`Γ_i = 0` for `i ≤ 4`, the first Pontryagin class of PL bundles, and `π_i(G/O)` for `i ≤ 6`
-(Layer 3); Poincaré
+`Γ_i = 0` for `i ≤ 4`, the first Pontryagin class of PL bundles, the stable J-homomorphism as the
+map `π_i(BO) → π_i(BG)` with its value in degree one, and `π_i(G/O)` for `i ≤ 6` (Layer 3); Poincaré
 complexes, Spivak fibrations and surgery kernels (Layer 4); normal maps and normal invariants
 (Layer 5); surgery below the middle dimension for arbitrary fundamental group (Layer 6); decorated
 L-groups `L^s`, `L^h` and `L^p` of rings with involution and of twisted group rings, based
 quadratic formations, Rothenberg sequences, the transfer for subgroups of finite index and the
-chain-level model (Layer 7); the surgery obstruction (Layer 8); realization and
-the π-π theorem (Layer 9); structure sets and the smooth and PL surgery exact sequences (Layer 10);
-the homotopy of `G/PL` through its Postnikov stage in dimension five (Layer 11); Shaneson's
+chain-level model, and the comparison of its groups over ℤ with the Wall groups of ℤ (Layer 7); the
+surgery obstruction, including the simply connected case (Layer 8); realization and the π-π
+theorem (Layer 9); structure sets and the smooth and PL surgery exact sequences (Layer 10); the
+homotopy of `G/PL` through its Postnikov stage in dimension five, with the Kervaire–Arf invariant
+of the Lie-framed `S³ × S³` (Layer 11); Shaneson's
 splitting with its geometric realization for closed problems and problems that are isomorphisms
 on the boundary, and the L-groups of free abelian groups (Layer 12); and the standard PL torus and
 the classification of PL homotopy tori and of PL structures on `Tⁿ × Dᵏ` relative to the boundary,
 with its naturality for linear coverings and automorphisms (Layer 13).
 
-It consumes, without redefining: smooth simply connected surgery, `L_n(ℤ)`, stable stems, J and the
-Kervaire invariant (HomotopySpheres); the Whitehead group, torsion, the handle chain complex and the
-smooth s-cobordism theorem (WhiteheadTorsionAndSCobordism); quadratic L-theory of Poincaré
-categories, odd groups by formations and the symmetric Ranicki–Shaneson splitting
-(HermitianKTheoryOfPoincareCategories); smooth transversality and Pontryagin–Thom
-(TangentialBordism); PL manifolds through charts, Whitehead triangulations, tubular neighbourhoods
-and Cerf's theorem (GeometricTopology, CerfTheory); the signature theorem and Rokhlin's theorem
-(IndexTheory); Pontryagin classes of vector bundles (CharacteristicClasses); the Γ-space machine
-(GeneralizedCohomology); `K₀` and Laurent invariance (GeneralAlgebraicKTheory); and homotopy theory
-(AlgebraicTopology). The symmetric formations of GeometryOfNumbersAndQuadraticArithmetic §6.8 are
-not reused, for the reasons given in §7.3.
+It consumes, without redefining: the stable orthogonal group, `BO` and the groups `π_i(O)`
+(TopologicalKTheory); the stable stems as a colimit, the Γ-space machine and the quaternionic Hopf
+line over `S⁴` (GeneralizedCohomology); `π₁^s` and `π₂^s` (StableHomotopyKTheory); `π₃^s` through
+`π₆^s`, J in degree three and framed Pontryagin–Thom (StringOrientation); the Wall groups of ℤ
+through the signature over eight and the Arf invariant (GeometryOfNumbersAndQuadraticArithmetic);
+the Whitehead group, torsion, the handle chain complex and the smooth s-cobordism theorem
+(WhiteheadTorsionAndSCobordism); quadratic L-theory of Poincaré categories and odd groups by
+formations (HermitianKTheoryOfPoincareCategories); smooth transversality and Pontryagin–Thom
+(TangentialBordism); PL manifolds through charts, local flatness of PL embeddings in codimension at
+least three, smooth handle attachment, Whitehead triangulations, tubular neighbourhoods and Cerf's
+theorem (GeometricTopology, CerfTheory); the signature theorem and Rokhlin's theorem (IndexTheory);
+Pontryagin classes of vector bundles and of adjoint bundles (CharacteristicClasses); `K₀` and
+Laurent invariance (GeneralAlgebraicKTheory); and homotopy theory (AlgebraicTopology). The symmetric
+formations and the unbased Wall formations of GeometryOfNumbersAndQuadraticArithmetic §6.8 are not
+reused as carriers, for the reasons given in §7.3.
 
 Outside this roadmap: surgery in the topological category, `TOP(n)`, `BTOP`, `TOP/PL`, `G/TOP`,
 the bordism theories `MSPL` and `MSTOP`, the identification `Γ_i ≅ Θ_i` for `i ≥ 5` and the values
@@ -1612,16 +1668,26 @@ first Pontryagin class of §3.3.
 - `TauCeti.SphereSurgery` (`TauCeti/Topology/Surgery/Basic.lean`) for the surgered manifold of
   §6.1.
 
-### From TauCetiRoadmap.HomotopySpheres
+### From TauCetiRoadmap.TopologicalKTheory
 
-- §§3A.3, 4A, 4C.2, 5.1 and 9.1–9.5: stable stems through the sixth, stable `O`, `BO`, J, the
-  framed Pontryagin–Thom identification, and the Kervaire invariant one class in dimension six.
-  §9A.3: the SO(4) clutching bundles over `S⁴` with `p₁ = 2(h − j)`.
-- §§6C.2, 7A.1–7A.4, 7B.2–7B.6, 7C.1–7C.3 and 8.4: smooth simply connected normal maps, surgery
-  below the middle dimension, the quadratic kernel, `EvenWallGroup`, `OddWallGroup`,
-  `nonempty_evenWallGroup_two_mul_addEquiv_int`,
-  `nonempty_evenWallGroup_two_mul_add_one_addEquiv_zmod_two`, `oddWallGroup_subsingleton`, and the
-  Kervaire–Milnor sequence.
+- T1.6a: the stable real Grassmannian `BO` classifying stable vector bundles. T7.1: the stable
+  orthogonal group O, `ΩBO ≃ O`, and `π_i(O) = ℤ/2, ℤ/2, 0, ℤ, 0, 0, 0` for `i = 0, …, 6`.
+
+### From TauCetiRoadmap.StableHomotopyKTheory
+
+- §7.1: the stable Hopf class η, with `π₁^s = ℤ/2` generated by η and `π₂^s = ℤ/2` generated by
+  `η²`.
+
+### From TauCetiRoadmap.StringOrientation
+
+- §2.3: `Ω^fr_n ≅ π^s_n`, `π₃^s = ℤ/24`, and the stable J on `π₃(O)`, onto with kernel `24ℤ`; its
+  Checks record `π₄^s = π₅^s = 0` and `π₆^s = ℤ/2`.
+
+### From TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic
+
+- §6.8: the Wall groups of ℤ, by forms with quadratic refinement for the even degrees and by
+  formations for the odd degrees, with the signature over eight and the Arf invariant identifying
+  the groups of forms with ℤ and ℤ/2 and the groups of formations zero.
 
 ### From TauCetiRoadmap.WhiteheadTorsionAndSCobordism
 
@@ -1629,15 +1695,14 @@ first Pontryagin class of §3.3.
   Bass–Heller–Swan splitting. §§2.1–2.2 and 3.1–3.3: torsion of based complexes, of CW pairs and of
   homotopy equivalences, and the subdivision and product formulas. §§5.1–5.5: the handle chain
   complex, the Whitney trick with fundamental group, handle trading, the smooth s-cobordism theorem,
-  and realization and duality. Its Conventions fix the twisted involution used here. This supplier
-  is pull request #7153; `Suggested.lean` uses none of its declarations.
+  and realization and duality. Its Conventions fix the twisted involution used here.
+  `Suggested.lean` uses none of its declarations.
 
 ### From TauCetiRoadmap.HermitianKTheoryOfPoincareCategories
 
 - §§1.6, 3.1, 4.4, 4.5, 4.5a, 4.6 and 4.12: L-groups of Poincaré categories, periodicity, low-degree
 descriptions by forms and by unbased formations, the free variant `D^f(R)`, and the identification
-of Ranicki's quadratic L-groups with quadratic L-theory. §7.3: the Ranicki–Shaneson splitting for
-symmetric and genuine symmetric structures.
+of Ranicki's quadratic L-groups with quadratic L-theory.
 
 ### From TauCetiRoadmap.TangentialBordism
 
@@ -1646,8 +1711,10 @@ symmetric and genuine symmetric structures.
 
 ### From TauCetiRoadmap.GeometricTopology
 
-- §1.5 tubular neighbourhoods; §1.6 PL manifolds through charts; §3.4 `Diff(S²) ≃ O(3)` and Cerf's
-  theorem; §11.3 smooth triangulations and combinatorial manifolds.
+- §1.3 gluing along the boundary and handle attachment; §1.5 tubular neighbourhoods; §1.6 PL
+  manifolds through charts; §2.1 local flatness of PL embeddings in codimension at least three, by
+  Zeeman's unknotting theorem, and its failure in codimension two; §3.4 `Diff(S²) ≃ O(3)` and
+  Cerf's theorem; §11.3 smooth triangulations and combinatorial manifolds.
 
 ### From TauCetiRoadmap.CerfTheory
 
@@ -1661,12 +1728,15 @@ symmetric and genuine symmetric structures.
 ### From TauCetiRoadmap.CharacteristicClasses
 
 - §3.3 integral Pontryagin classes, naturality, the Whitney formula modulo 2-torsion and
-  `p_i ≡ w_(2i)² (mod 2)`.
+  `p_i ≡ w_(2i)² (mod 2)`; §7.5 `p₁(su(F)) = c₁(F)² − 4c₂(F)` for the adjoint bundle of a
+  Hermitian rank-two bundle F.
 
 ### From TauCetiRoadmap.GeneralizedCohomology
 
-- §2.8 Γ-spaces, their connective spectra and the group-completion theorem, for the delooping of
-  `G/PL`.
+- §2.5 the stable stems `colim_k π_(n+k)(S^k)` with their Freudenthal stabilization; §2.8
+  Γ-spaces, their connective spectra and the group-completion theorem, for the delooping of `G/PL`;
+  §4.5 `p₁(Rξ) = −2c₂(Cξ)` for quaternionic bundles; §5.0 the quaternionic Hopf line over `S⁴`,
+  with `⟨c₂, [S⁴]⟩ = 1`, generating `π₄` of the stable Spin classifier.
 
 ### From TauCetiRoadmap.GeneralAlgebraicKTheory
 
