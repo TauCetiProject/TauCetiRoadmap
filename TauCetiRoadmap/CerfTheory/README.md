@@ -42,7 +42,8 @@ normal forms and handle attachment for a single Morse function, and on
 [GeometricTopology](../GeometricTopology/README.md), which supplies collars, gluing, handles, Morse
 functions on triads (§1.3.1), isotopy extension (§3.3) and the statement `TauCeti.CerfTheorem`
 (§3.4) whose proof is owned here; Tau Ceti's local stable and unstable graphs at hyperbolic zeros
-of vector fields supply the descending and ascending discs. The one-parameter theorem is owned here
+of vector fields are the local pieces from which §3.2 builds the embedded descending and ascending
+discs. The one-parameter theorem is owned here
 in one statement for closed manifolds, absolute triads, relative triads with a frozen region and
 cornered triads, together with the jet transversality and the parametrized birth–death normal form
 behind it (§§2.2, 2.5), and the connected-level-set form on absolute triads (§3.5).
@@ -109,8 +110,8 @@ products and twists of the three-ball. Layer 5 proves the function lemma and Cer
    and the lower value, the one at `−√(−σ/3)` index `k + 1` and the higher value. A birth is
    `σ′(t₀) < 0` (the pair exists after `t₀`), a death `σ′(t₀) > 0`. HeegaardFloer M.5, which
    consumes §2.2, writes the same fold as `x₁³/3 ± (t − t₀) x₁ − Σ x_j²/2 + Σ x_j²/2`; the two
-   agree after positive rescalings of `x₁`, of the parameter and of the quadratic coordinates (by
-   `√2`).
+   agree after a change of the parameter making σ linear (possible since `σ′(t₀) ≠ 0`), positive
+   rescalings of `x₁` and of the quadratic coordinates (by `√2`), and the subtraction of `c(t)`.
 8. **Gradient-like vector fields.** Vector fields point upward. A gradient-like vector field for a
    function f is a smooth vector field ξ with `df(ξ) > 0` off the critical set and equal, on a
    neighbourhood of the critical set, to the gradient of f for some smooth Riemannian metric
@@ -322,15 +323,18 @@ independent by §2.1's argument. Prove:
   `f_t ∘ φ_t⁻¹ = c(t) + x₁³ + σ(t) x₁ + Q_k(x′)`. The transversality condition is `σ′(t₀) ≠ 0`,
   equivalently `(d/dt) δ(f_t) ≠ 0` at `t₀` for the δ of §2.1. Route: read F in the preferred
   extended chart at the interior point p (MorseTheory §1.1, model transport). Tau Ceti's
-  `TauCeti.exists_birthDeathPotential_chart` gives, for every k, a chart of class `C^(k+1)`
-  preserving t and functions σ, c of class `C^(k+1)` with
-  `f_t = y³/3 − σ(t) y + c(t) − Σ_(i<k) z_i² + Σ_(i≥k) z_i²`, `σ(t₀) = 0`, `σ′(t₀) ≠ 0`; the form
-  above follows by the positive rescaling `y = 3^(1/3) x₁`, with `−3^(1/3) σ` in place of σ. Its
-  proof (the splitting lemma, the one-variable normal form through Whitney's theorem on even
-  functions, `Function.Even.exists_contDiff_apply_sq_eq`, and the inverse function theorem)
-  loses a fixed number of derivatives; the smooth chart is a target here, by the same construction
+  `TauCeti.exists_birthDeathPotential_chart` gives, for every r, a chart of class `C^(r+1)`
+  preserving t and functions σ, c of class `C^(r+1)` with
+  `f_t = y³/3 − σ(t) y + c(t) − Σ_(i<k) z_i² + Σ_(i≥k) z_i²`, `σ(t₀) = 0`, `σ′(t₀) ≠ 0`, where k
+  is the index of §Conventions 7; the form above follows by the positive rescaling
+  `y = 3^(1/3) x₁`, with `−3^(1/3) σ` in place of σ. Its proof (the splitting lemma, the
+  one-variable normal form through Whitney's theorem on even functions,
+  `Function.Even.exists_contDiff_apply_sq_eq`, and the inverse function theorem) loses about half
+  of the derivatives (a family of class `C^(2r+15)` gives a chart of class `C^(r+1)`), through the
+  finite-order form of Whitney's theorem, which takes an even function of class `C^(2r)` to a
+  function of `x²` of class `C^r`. The smooth chart is a target here, by the same construction
   with the smooth form of Whitney's theorem: the function E with `e(x) = E(x²)` is determined on
-  `[0, ∞)`, where it is smooth up to `0` because it is `C^k` there for every k, and is extended
+  `[0, ∞)`, where it is smooth up to `0` because it is `C^r` there for every r, and is extended
   across `0` by the half-space Seeley extension (ComplexKahlerGeometry K5a). Laudenbach, *A proof of
   Reidemeister–Singer's theorem by Cerf's methods*, §2 (the paragraph before Definition 2.3),
   derives the normal form from Whitney's normal form of cusps. The statement is local and applies at
@@ -479,8 +483,8 @@ absolute triads, relative triads with a frozen region and cornered triads, with 
   points, transversality and genericity of paths. So birth–death genericity, generic
   approximation, openness and joining hold for paths of smooth functions on X with fixed ends,
   in the weak Whitney topology. This is the form on closed manifolds of Cerf, *La stratification
-  naturelle*, Chapter I, §3.1, properties 1° and 2°, p. 24, and of Laudenbach, *op. cit.*, §1.2
-  (Genericity I) and §2.
+  naturelle*, Chapter I, §3.1, properties 1° and 2°, p. 24, and of Laudenbach, *A proof of
+  Reidemeister–Singer's theorem by Cerf's methods*, §1.2 (Genericity I) and §2.
 
 *Needs:* §§1.2, 2.2, 2.3, 2.4; Tau Ceti `TauCeti.isOpen_setOf_isMorseOn`,
 `TauCeti.HasBirthDeathCriticalPointsOn`,
@@ -618,12 +622,17 @@ For a Morse datum `(f, ξ)` the descending and ascending discs of a critical poi
 stable and unstable sets of the hyperbolic zero p of ξ, and the attaching and belt spheres are as in
 §Conventions 9. Prove that they are embedded discs and spheres. Route: near p, in a chart, the
 confined forward and backward solutions form local graphs of the dimensions of the stable and
-unstable spaces of the linearization (Tau Ceti
+unstable spaces of the linearization A of ξ at p (Tau Ceti
 `ContinuousLinearMap.exists_localStableGraph_of_contDiffAt` and
-`ContinuousLinearMap.exists_localUnstableGraph_of_contDiffAt`, after the exponential dichotomy of
-the hyperbolic linearization); f is strictly monotone along nonconstant trajectories, so the
-descending disc cut at a regular level `a` below `f(p)` is the backward flow image of the local
-stable graph's intersection with a level near `f(p)`, a sphere, and the flow between regular levels
+`ContinuousLinearMap.exists_localUnstableGraph_of_contDiffAt`). These take an exponential
+dichotomy of A: near p, ξ is the gradient of f for a metric g (§Conventions 8), so A is the
+Hessian `d²f(p)` made an endomorphism by `g_p`, self-adjoint for `g_p` and invertible, with no
+eigenvalue on the imaginary axis, and Tau Ceti's
+`ContinuousLinearMap.exists_projection_exponential_bounds_of_charpoly` gives an idempotent P
+commuting with A, with exponential bounds for `exp(tA)` on the range of P for `t ≥ 0` and on its
+kernel for `t ≤ 0`. Along nonconstant trajectories f is strictly monotone, so the descending disc
+cut at a regular level `a` below `f(p)` is the backward flow image of the local stable graph's
+intersection with a level near `f(p)`, a sphere, and the flow between regular levels
 is a diffeomorphism (GeometricTopology §1.3.1, regular bands). For a Milnor-normalized field the
 local graphs are the coordinate planes of the Morse chart. For a smooth family of fields `ξ_t` the
 local graphs depend smoothly on t (`ContinuousLinearMap.exists_localStableGraph_contDiffAt_prod`,
@@ -646,6 +655,7 @@ points p, q with `f(p) < f(q)` and every regular value a between them, the image
 
 *Needs:* §3.1; Tau Ceti `ContinuousLinearMap.exists_localStableGraph_of_contDiffAt`,
 `ContinuousLinearMap.exists_localUnstableGraph_of_contDiffAt`,
+`ContinuousLinearMap.exists_projection_exponential_bounds_of_charpoly`,
 `ContinuousLinearMap.exists_localStableGraph_contDiffAt_prod`,
 `ContinuousLinearMap.exists_localUnstableGraph_contDiffAt_prod`,
 `ContinuousLinearMap.exists_localStableGraph_tendstoUniformlyOn_fderiv`,
@@ -1099,8 +1109,9 @@ GeometricTopology §3.4's `Γ₄ = 0` and its comparison with the classical form
 theorem on absolute triads (§§1.2, 2.3, 2.5) and the connected-level-set form (§3.5) for its
 connected Cerf decompositions. HeegaardFloer §1.5 (M.5) consumes the one-parameter theorem on closed
 manifolds, birth–death genericity (§2.5) and the family normal form (§2.2) for its Morse chain
-changes at Cerf events, and MorseNovikov consumes the same two statements through the local exact
-potentials of a closed one-form.
+changes at Cerf events. MorseNovikov §6.1 consumes the family normal form (§2.2) and the chart step
+of the route of §2.5's birth–death genericity (Tau Ceti's relative cubic-perturbation genericity
+with its persistence), applied to the local exact potentials of a closed one-form.
 
 ## Scope and ownership
 
@@ -1110,9 +1121,10 @@ functions (Layer 1), the birth–death and crossing strata, the family normal fo
 point, relative jet transversality through order three and birth–death genericity, their
 local defining functions, generic paths and the graphic, generic approximation and joining, the lifting of paths of
 critical-point-free functions to isotopies and Cerf's isotopy lemma, with the flows on manifolds
-with boundary that it uses (Layer 2), gradient-like fields on triads,
-Morse–Smale data, generic paths of Morse data, the event-by-event comparison of handle
-decompositions, the ordered handle decomposition of a Morse datum with its single moves
+with boundary that it uses (Layer 2), gradient-like fields on triads, the descending and
+ascending discs of a gradient-like field and its attaching and belt spheres, with their embedding
+and their dependence on the field, Morse–Smale data, generic paths of Morse data, the
+event-by-event comparison of handle decompositions, the ordered handle decomposition of a Morse datum with its single moves
 (reordering, creation and cancellation, handle slide), and the handle-move theorem with its
 realization and indefinite forms and the connected-level-set form (Layer 3),
 the level-preserving product and twist statements of Layer 4, the function lemma and the proof of `TauCeti.CerfTheorem` (Layer 5), and the uniqueness of
@@ -1127,9 +1139,10 @@ Ceti); the moves of pointed Heegaard diagrams and the Reidemeister–Singer theo
 pseudo-isotopy (FourManifolds); single Morse functions, Hessians, normal forms and handle attachment
 (MorseTheory); collars, gluing, handle attachment, Morse functions on triads, isotopy extension,
 the diffeomorphism-group topology, Smale's theorems for `S²` and `D²`, and the statements of
-Cerf's theorem, `Γ₄ = 0` and the Smale conjecture (GeometricTopology); global stable and unstable
-manifolds as in HeegaardFloer §1.0a (M.0a), Morse homology and continuation maps (HeegaardFloer
-Lane M), none of which is used here; the framed-link Kirby moves (FourManifolds §1.4). GeometricTopology §3.4
+Cerf's theorem, `Γ₄ = 0` and the Smale conjecture (GeometricTopology); the stable and unstable
+manifolds of hyperbolic zeros of general `C^k` vector fields, with their injectively immersed
+parametrizations, and the λ-lemma (HeegaardFloer §1.0a, M.0a), Morse homology and continuation
+maps (HeegaardFloer Lane M), none of which is used here; the framed-link Kirby moves (FourManifolds §1.4). GeometricTopology §3.4
 assigns the proof of the Smale conjecture, by Hatcher's route, to "GeometricTopology, Part II";
 the GeometricTopologyPartII roadmap lists Hatcher's proof as outside its scope, and
 it is not a target here either. GeometricTopology §3.4 names Part II for Cerf's theorem as well,
@@ -1176,7 +1189,11 @@ manifold structure on `Set.Icc (0 : ℝ) 1`.
 `ContinuousLinearMap.exists_localStableGraph_tendstoUniformlyOn_fderiv`,
 `ContinuousLinearMap.exists_localUnstableGraph_tendstoUniformlyOn_fderiv` (local stable and unstable
 graphs at a zero of a vector field whose linearization has an exponential dichotomy, with smooth
-and `C¹` dependence on the field, §3.2), `TauCeti.exists_birthDeathPotential_chart`,
+and `C¹` dependence on the field, §3.2),
+`ContinuousLinearMap.exists_projection_exponential_bounds_of_charpoly` (an operator on a
+finite-dimensional real normed space whose characteristic polynomial has no root on the imaginary
+axis has an exponential dichotomy, given by an idempotent commuting with it, §3.2),
+`TauCeti.exists_birthDeathPotential_chart`,
 `Function.Even.exists_contDiff_apply_sq_eq` (the family normal form at a birth–death point, §2.2),
 `TauCeti.HasBirthDeathCriticalPointsOn`,
 `TauCeti.exists_eqOn_zero_and_norm_lt_hasBirthDeathCriticalPointsOn_sub_mul_cubicPerturbation`,
@@ -1255,7 +1272,7 @@ function of `x²` in the smooth form of Whitney's theorem on even functions.
   generalizations*](https://arxiv.org/abs/1102.0750), Geom. Topol. 19 (2015) 2465–2534:
   Definitions 2.11 and 2.12 and Theorem 4.5, for §3.5's indefinite form; Theorem 1.4 (maps to
   `[0, 1]`), Lemmas 2.13 and 4.10 and the remark before Theorem 4.5, for §3.5's connected-level-set
-  form.
+  form; numbering refers to arXiv:1102.0750v5.
 - H. Whitney, *Differentiable even functions*, Duke Math. J. 10 (1943) 159–160: the theorem that
   an even smooth function of x is a smooth function of `x²`, as cited by Tau Ceti's
   `Function.Even.exists_contDiff_apply_sq_eq`, for §2.2.
