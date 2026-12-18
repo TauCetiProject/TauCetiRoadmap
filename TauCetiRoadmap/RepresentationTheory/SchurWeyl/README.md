@@ -100,7 +100,8 @@ characteristic and its induction product (§7.6), the Hopf structure (§7.7), th
 identities (§7.8) and the power-sum basis comparisons (§7.9). Layer 8 builds the simultaneous
 decomposition of the tensor power from the native centralizer theorems and the Schur functor
 (§8.1), its balanced-tensor presentation (§8.2) and the Schur-functor transpose comparison (§8.3).
-Layer 9 builds the Brauer algebra (§9.1), its two geometric actions (§9.2), group-image complete
+Layer 9 completes the Brauer algebra with the relations between cup-caps and coefficient change
+(§9.1), records its two geometric actions (§9.2), group-image complete
 reducibility over `ℂ`, the invariant-tensor bridge, FFT and reverse commutant (§9.3),
 the harmonic tensors and shape spaces (§9.4), the trace filtration (§9.5), cup expansions and their
 relations (§9.6), the multiplicity spaces and cell comparisons (§9.7), the semisimplicity
@@ -145,7 +146,8 @@ reverse-complement law for evacuation (§7.11, after §7.2).
   `Sₙ`-action is `TauCeti.permTensorAction ℂ d n` (dimension first, degree second) and the
   `GLₔ`-action is `TauCeti.tensorPowerRep ℂ d n`. No bespoke tensor-power type is introduced.
 - **Coefficients in Layer 9.** The diagram algebra and tensor actions of §§9.1–9.2 are over
-  any commutative ring `R`. The FFT of §9.3 is over an infinite field `K`, with `2 ≠ 0` for
+  any commutative ring `R` (Tau Ceti's Brauer algebra and orthogonal action also allow a
+  commutative semiring). The FFT of §9.3 is over an infinite field `K`, with `2 ≠ 0` for
   the orthogonal group. Reverse commutants by complete reducibility and §§9.4–9.9 use `ℂ`.
 - **Orthogonal and symplectic groups.** In the complex statements, `O_n` is `Matrix.orthogonalGroup (Fin n) ℂ`, the symmetric
   bilinear orthogonal group (Mathlib's star on `ℂ` here is `starRingOfComm`, so no conjugation
@@ -1051,33 +1053,53 @@ invariant form on `V` cuts `GLₔ` to `O_n` or `Sp_(2l)`, and the centralizer of
 the image of the Brauer algebra `B_k(δ)`, whose diagrams may join two bottom or two top points by
 an arc that contracts the paired slots against the form. The permutation diagrams form `ℂ[S_k]`
 inside it over `ℂ` (and `R[S_k]` over a general coefficient ring); the planar diagrams form the Temperley–Lieb subalgebra of TemperleyLieb Layer 2.
-The diagram combinatorics, the standard representations, the equivariant self-dualities and the
-cup, cap, crossing and cup-cap operators with their relations are consumed (*From Tau Ceti*,
-Layer 9).
+The diagram combinatorics, the Brauer algebra `TauCeti.BrauerAlgebra R δ k` with its generators,
+diagram ideals and discriminant, its orthogonal and symplectic actions on tensor powers, the
+standard representations, the equivariant self-dualities and the cup, cap, crossing and cup-cap
+operators with their relations are consumed (*From Tau Ceti*, Layer 9).
 
 ### 9.1 The Brauer algebra
 
-For a commutative ring `R` and `δ ∈ R`, define `B_k(δ)` as the free module on `TauCeti.BrauerDiagram k` with the product
-`D₁ * D₂ = δ^(loop(D₁, D₂)) • (D₁ ∘ D₂)`, `loop = TauCeti.middleLoopCount` and `∘ = TauCeti.composeDiagram`;
-prove the three-layer loop identity `loop(D₁, D₂) + loop(D₁ ∘ D₂, D₃) = loop(D₂, D₃) + loop(D₁, D₂ ∘ D₃)`,
-hence associativity from `TauCeti.composeDiagram_assoc`; the unit is the identity diagram
-`TauCeti.permToBrauer 1`. The diagram basis has cardinality `(2k − 1)!!` for `k > 0`
-and `1` for `k = 0`, by `TauCeti.card_brauerDiagram`; over a field this is the dimension.
-For a ring homomorphism `f : R → S`, construct the coefficient-change map
-`B_k(δ) → B_k(f(δ))` and the scalar-extension isomorphism `S ⊗_R B_k(δ) ≅ B_k(f(δ))`,
-with identity and composition laws. Build the algebra map `R[S_k] → B_k(δ)` sending `σ` to `TauCeti.permToBrauer σ`, injective by `TauCeti.permToBrauer_injective`,
-multiplicative by `TauCeti.composeDiagram_permToBrauer`. Prove the generator presentation: `s_i`
-(adjacent crossings) and `e_i = TauCeti.capCup i (i+1)` satisfy `s_i² = 1`, `e_i² = δ e_i`,
-`s_i e_i = e_i s_i = e_i`, the braid relations, `e_i e_(i±1) e_i = e_i`, `s_i e_(i+1) e_i = s_(i+1) e_i`,
-and commutation at distance, from `TauCeti.composeDiagram_capCup_capCup`,
-`TauCeti.middleLoopCount_capCup_capCup` and the relations file; prove they generate `B_k(δ)`
-(Brauer 1937, §5; Doty–Hu, §1, p. 2, for the integral algebra and base change). *Needs:* Tau Ceti `TauCeti.BrauerDiagram`,
-`TauCeti.composeDiagram`, `TauCeti.middleLoopCount`, `TauCeti.composeDiagram_assoc`,
-`TauCeti.permToBrauer`, `TauCeti.capCup`, `TauCeti.card_brauerDiagram`; Mathlib `MonoidAlgebra`,
-`Module.Basis`.
+For a commutative semiring `R` and `δ ∈ R`, `B_k(δ)` is Tau Ceti's `TauCeti.BrauerAlgebra R δ k`,
+the free module on `TauCeti.BrauerDiagram k` with the loop rule
+`D₁ * D₂ = δ^(loop(D₁, D₂)) • (D₁ ∘ D₂)` (`TauCeti.BrauerAlgebra.of_mul_of`, with
+`loop = TauCeti.middleLoopCount` and `∘ = TauCeti.composeDiagram`), the identity diagram as unit
+(`TauCeti.BrauerAlgebra.one_def`), the diagram basis `TauCeti.BrauerAlgebra.basis` and rank
+`(2k − 1)!!` over a ring with the strong rank condition
+(`TauCeti.BrauerAlgebra.finrank_eq_doubleFactorial`). The library also supplies the lift
+`TauCeti.BrauerAlgebra.lift` of a loop-rule assignment on diagrams, the injective algebra map
+`TauCeti.BrauerAlgebra.ofPerm : R[S_k] → B_k(δ)` (`TauCeti.BrauerAlgebra.ofPerm_injective`), the
+relations `e² = δ e`, `s e = e s = e` and `σ e_(a,b) σ⁻¹ = e_(σa,σb)` for a cup-cap `e_(a,b) =
+TauCeti.capCup a b` (`TauCeti.BrauerAlgebra.of_capCup_mul_of_capCup`,
+`TauCeti.BrauerAlgebra.of_permToBrauer_swap_mul_of_capCup`,
+`TauCeti.BrauerAlgebra.of_capCup_mul_of_permToBrauer_swap`,
+`TauCeti.BrauerAlgebra.of_permToBrauer_mul_of_capCup_mul_of_permToBrauer_inv`), generation by the
+permutation diagrams and one cup-cap on two distinct strands
+(`TauCeti.BrauerAlgebra.adjoin_insert_of_capCup_range_of_permToBrauer`, with its consequence
+`TauCeti.BrauerAlgebra.algHom_ext_of_capCup`), and the presentation of `B_2(δ)` by `s² = 1`,
+`e² = δe`, `se = es = e` (`TauCeti.BrauerAlgebra.liftTwo`, `TauCeti.BrauerAlgebra.algHom_ext_two`).
+None of this is restated here.
 
-- `B_k(δ)` is a unital associative `R`-algebra with the diagram basis and coefficient-change maps.
-- `B_0(δ) = B_1(δ) = R`; `B_2(δ)` has basis `1, s, e` with `s² = 1`, `e² = δe`, `se = es = e`.
+Two targets remain. First, the relations between two cup-caps in the algebra: from the diagram
+identities `TauCeti.composeDiagram_capCup_capCup_comm`,
+`TauCeti.middleLoopCount_capCup_capCup_of_disjoint`,
+`TauCeti.composeDiagram_capCup_capCup_capCup`,
+`TauCeti.middleLoopCount_composeDiagram_capCup_capCup_capCup`,
+`TauCeti.composeDiagram_permToBrauer_swap_capCup_capCup` and their companions, together with the
+loop rule, prove in `B_k(δ)` that for adjacent `s_i = permToBrauer (swap i (i+1))` and
+`e_i = of (capCup i (i+1))` one has `e_i e_j = e_j e_i` for `|i − j| ≥ 2`, `e_i e_(i±1) e_i = e_i`,
+`s_i e_(i+1) e_i = s_(i+1) e_i` and `e_i e_(i+1) s_i = e_i s_(i+1)`, the remaining Brauer relations
+(Brauer 1937, §5). Second, coefficient change: for a ring homomorphism `f : R → S`, construct the
+map `B_k(δ) → B_k(f(δ))` applying `f` to the diagram coefficients, prove it multiplicative and
+unital with identity and composition laws, and construct the scalar-extension isomorphism
+`S ⊗_R B_k(δ) ≅ B_k(algebraMap R S δ)` of `S`-algebras sending `1 ⊗ D` to `D` (Doty–Hu, §1, p. 2,
+for the integral algebra and base change). *Needs:* Tau Ceti `TauCeti.BrauerAlgebra`,
+`TauCeti.BrauerAlgebra.of_mul_of`, `TauCeti.BrauerAlgebra.basis`,
+`TauCeti.composeDiagram_capCup_capCup_comm`, `TauCeti.composeDiagram_capCup_capCup_capCup`;
+Mathlib `Finsupp.mapRange`, `Algebra.TensorProduct`.
+
+- `BrauerAlgebra.mapCoeff f`: the coefficient change, with `mapCoeff_mul` and `mapCoeff_one`.
+- `exists_brauerAlgebra_baseChange_algEquiv`: the scalar-extension isomorphism.
 
 **Checks.**
 
@@ -1085,42 +1107,42 @@ and commutation at distance, from `TauCeti.composeDiagram_capCup_capCup`,
   the crossing above a cup reconnects to the same cup. A loop rule with `δ^(loop)` replaced by
   `δ` fails at `k = 4` on `(e_1 e_3)(e_1 e_3) = δ² e_1 e_3`.
 - `(2k − 1)!!` for `k = 3` is `15`; the `6` permutation diagrams plus `9` diagrams with one arc.
-- The loop identity for `D₁ = D₂ = D₃ = e` in `B_2`: `1 + 1 = 1 + 1`.
+- `k = 3`: `e_1 e_2 e_1` stacks to `e_1` with no closed loop, so the coefficient is `1`, not `δ`.
 - Over `ℤ` and `𝔽₂`, `B_2(0)` has diagram basis `1,s,e` with `s² = 1`, `se = e`, `e² = 0`;
-  reduction modulo two preserves all three products. Over the zero ring the same basis index
-  type exists but the module is zero, so no unconditional natural-number dimension is asserted.
+  the coefficient change `ℤ → 𝔽₂` preserves all three products. Over the zero ring the same basis
+  index type exists but the module is zero, so no unconditional natural-number dimension is
+  asserted.
 
 ### 9.2 The orthogonal and symplectic actions
 
-Over every commutative ring `R`, use the standard nondegenerate dot product or standard
-alternating form on the finite free coordinate module. Construct `ρ_O : B_k(n) →ₐ[R] End(V^(⊗k))` for `V = Fin n → R`: through-strands permute slots by
-`TauCeti.permTensorAction R n k`, each bottom arc contracts a pair of slots by the dot product
-(cap) and each top arc expands a pair by `∑ e_i ⊗ e_i` (cup); prove `ρ_O(e_(ab)) =
-TauCeti.orthogonalCupCapAt R n k a b` for `a ≠ b`, that `ρ_O` is an algebra map (the generator
-relations at `δ = n`, from `TauCeti.orthogonalCupCapAt_mul_self`,
-`TauCeti.permTensorAction_mul_orthogonalCupCapAt` and the relations file), and that it commutes
-with `orthAction R n k`, the native `(TauCeti.stdOrthogonalRep R n).tensorPower k`, by
-`TauCeti.commute_orthogonalCupCapAt_tensorPower`. Construct `ρ_Sp : B_k(−2l) →ₐ[R] End(V^(⊗k))` for
-`V = (Fin l ⊕ Fin l) → R`: order every cap and cup by increasing slot index and use the inverse-form
-cup `TauCeti.symplecticCup`; the permutation diagram of `σ` acts as `sgn(σ) •
-PiTensorProduct.reindexRepresentation` so that an adjacent crossing is minus the flip and
-`s_i e_i = e_i` holds for the alternating cup-cap; the two-strand cup-cap acts as the native
-`TauCeti.symplecticCupCap R l`; build its placements at arbitrary ordered pairs of slots by
-tensoring with identities and reindexing; prove the generator relations with these signs at
-`δ = −2l` from `TauCeti.symplecticCap_comp_symplecticCup` and the symplectic relations file, and
-commutation with `(TauCeti.stdSymplecticRep R l).tensorPower k` (Goodman–Wallach, §10.1.1;
-Dipper–Doty–Hu, arXiv v2, §1, p. 4, display preceding Theorem 1.2;
-Doty–Hu, §1, pp. 2–3, for coefficient rings). *Needs:* §9.1; Tau Ceti `TauCeti.orthogonalCupCapAt`,
-`TauCeti.orthogonalCupCapAt_mul_self`, `TauCeti.permTensorAction_mul_orthogonalCupCapAt`,
-`TauCeti.commute_orthogonalCupCapAt_tensorPower`, `TauCeti.symplecticCup`, `TauCeti.symplecticCupCap`,
-`TauCeti.symplecticCrossing`, `TauCeti.symplecticCap_comp_symplecticCup`,
-`TauCeti.commute_symplecticCupCap_tensorPower`, `PiTensorProduct.reindexRepresentation`.
+Both actions are Tau Ceti's and are consumed. Over every commutative semiring `R`,
+`ρ_O = TauCeti.brauerActionOrth R n k : B_k(n) →ₐ[R] End((Rⁿ)^(⊗k))` acts through the dot
+product: on permutation diagrams it is `TauCeti.permTensorAction R n k`
+(`TauCeti.brauerActionOrth_of_permToBrauer`, `TauCeti.brauerActionOrth_comp_ofPerm`), on the
+cup-cap of distinct slots `a ≠ b` it is `TauCeti.orthogonalCupCapAt R n k a b`
+(`TauCeti.brauerActionOrth_of_capCup`), its image is generated by these
+(`TauCeti.range_brauerActionOrth_eq_adjoin`) and commutes with
+`orthAction R n k = (TauCeti.stdOrthogonalRep R n).tensorPower k`
+(`TauCeti.range_brauerActionOrth_le_centralizer`); it is injective for `k ≤ n`
+(`TauCeti.brauerActionOrth_injective`). Over every commutative ring,
+`ρ_Sp = TauCeti.brauerActionSymp R l k : B_k(−2l) →ₐ[R] End(((Fin l ⊕ Fin l) → R)^(⊗k))` acts
+through the alternating form with the inverse-form cup: on the permutation diagram of `σ` it is
+the sign-twisted permutation `TauCeti.symplecticPermTensorAction R l k σ`, `sgn(σ)` times the
+reindexing (`TauCeti.brauerActionSymp_of_permToBrauer`), on the cup-cap of distinct slots it is
+`TauCeti.symplecticCupCapAt R l k a b` (`TauCeti.brauerActionSymp_of_capCup`), its image is
+generated by these (`TauCeti.range_brauerActionSymp_eq_adjoin`) and commutes with
+`(TauCeti.stdSymplecticRep R l).tensorPower k` (`TauCeti.range_brauerActionSymp_le_centralizer`)
+(Goodman–Wallach, §10.1.1; Dipper–Doty–Hu, arXiv v2, §1, p. 4, display preceding Theorem 1.2;
+Doty–Hu, §1, pp. 2–3, for coefficient rings).
 
 - `orthAction`: the native diagonal action of `O_n` on `V^(⊗k)`.
 - `brauerGenerators R n k`: the set of the permutation operators and the cup-caps `e_(ab)`, `a ≠ b`;
-  `ρ_O` maps `B_k(n)` onto `Algebra.adjoin R (brauerGenerators R n k)`.
-- `ρ_O(permToBrauer σ) = TauCeti.permTensorAction R n k σ` and
-  `ρ_Sp(permToBrauer σ) = sgn(σ) • reindexRepresentation σ`.
+  `adjoin_brauerGenerators_eq_range_brauerActionOrth`: `Algebra.adjoin R (brauerGenerators R n k)`
+  is the range of `ρ_O`, from `TauCeti.range_brauerActionOrth_eq_adjoin` and conjugation of one
+  cup-cap by permutations.
+
+*Needs:* Tau Ceti `TauCeti.brauerActionOrth`, `TauCeti.range_brauerActionOrth_eq_adjoin`,
+`TauCeti.brauerActionSymp`.
 
 **Checks.**
 
@@ -1181,6 +1203,15 @@ with `Sum.inl` the input slots and `Sum.inr` the output slots, the boundary of a
    double-centralizer statement over `ℂ`, using the group-image semisimplicity proved first
    in this subsection. No semisimplicity assertion in positive characteristic is inferred.
 
+In the orthogonal case Tau Ceti already supplies steps 1 and 2 and the equivalence of steps 3 and
+4, over every commutative ring: `TauCeti.boundaryTensorEquiv` is the form of `Ξ_k` built from the
+monomial basis, whose identification with the dual is the one induced by the dot product,
+`TauCeti.BrauerDiagram.matchingTensor` is `t_D` with `TauCeti.BrauerDiagram.matchingTensor_mem_invariants`,
+and `TauCeti.range_brauerActionOrth_eq_centralizer_iff` says that the image of `ρ_O` is the
+commutant exactly when the matching tensors span the invariants; at `k = 2` over a field of
+characteristic zero the commutant theorem is `TauCeti.range_brauerActionOrth_two_eq_centralizer`.
+For `O_n` the remaining work is the spanning statement of step 3; for `Sp_(2l)` it is all four steps.
+
 A characteristic-zero route for step 3 over `ℂ`. Fix an invariant `u`. The polynomial map `μ(g) = g^(⊗2k) u` on
 square matrices of size `dim V` satisfies `μ(gh) = μ(g)` for `h ∈ G`. Put `c = g c₀ gᵀ`, `c₀` the
 coefficient matrix of the native cup (`1` for `O`, `−J` for `Sp`), so that `G` is the stabilizer of
@@ -1209,15 +1240,18 @@ spaces and the diagram span along the field extension. *Needs:* §9.2;
 ReductiveGroups Layers 3 and 6 for the complex reverse commutant only; Tau Ceti
 `TauCeti.stdOrthogonalRepToDual_equivariant`, `TauCeti.stdSymplecticRepToDual_equivariant`,
 `TauCeti.piTensorProductMap_comp_orthogonalCup`, `TauCeti.piTensorProductMap_comp_symplecticCup`,
-`TauCeti.mem_range_permTensorActionAlgHom_iff_forall_commute`, `TauCeti.BrauerDiagram.relabel`;
+`TauCeti.mem_range_permTensorActionAlgHom_iff_forall_commute`, `TauCeti.BrauerDiagram.relabel`,
+`TauCeti.boundaryTensorEquiv`, `TauCeti.BrauerDiagram.matchingTensor`,
+`TauCeti.range_brauerActionOrth_eq_centralizer_iff`;
 Mathlib `dualTensorHomEquiv`, `PiTensorProduct.dualDistribEquiv`, `PiTensorProduct.tmulEquiv`,
 `LinearMap.BilinForm.exists_orthogonal_basis`, `Subalgebra.centralizer`, `Algebra.adjoin`.
 
 - `orthogonal_centralizer_eq_adjoin_brauerGenerators`: for every infinite field `K` with
   `2 ≠ 0` and every `n`, `k`.
 - `centralizer_adjoin_brauerGenerators_eq_adjoin_orthAction`: over `ℂ`, for every `n` and `k`.
-- The symplectic FFT uses `Matrix.symplecticGroup (Fin l) K` over every infinite field;
-  the reverse commutant here is over `ℂ`.
+- `symplectic_centralizer_eq_range_brauerActionSymp`: the centralizer of
+  `(TauCeti.stdSymplecticRep K l).tensorPower k` is the range of `TauCeti.brauerActionSymp K l k`,
+  for every infinite field `K` and every `l`, `k`; the reverse commutant here is over `ℂ`.
 
 **Checks.**
 
@@ -1301,11 +1335,18 @@ reducibility behind the decomposition).
 
 ### 9.5 The diagram ideals and the trace filtration
 
-For `j ≥ 0` let `I_j ⊆ B_k(δ)` be the span of the diagrams with at least `j` bottom caps,
-`propagatingNumber(D) + 2j ≤ k`; prove these are two-sided ideals, `I_0 = B_k`, `I_(j+1) ⊆ I_j`,
-`I_j = 0` for `2j > k`, from `TauCeti.BrauerDiagram.propagatingNumber` and its composition bounds.
+The diagram ideals are Tau Ceti's: `I_j = TauCeti.BrauerAlgebra.diagramIdeal R δ k j` is the span of
+the diagrams with at least `j` bottom caps, `propagatingNumber(D) + 2j ≤ k`, a two-sided ideal with
+`I_0 = B_k` (`TauCeti.BrauerAlgebra.diagramIdeal_zero`), `I_(j+1) ⊆ I_j`
+(`TauCeti.BrauerAlgebra.diagramIdeal_antitone`), `I_j = 0` for `2j > k`
+(`TauCeti.BrauerAlgebra.diagramIdeal_eq_bot`) and `B_k(δ) / I_1 ≅ R[S_k]`
+(`TauCeti.BrauerAlgebra.quotientDiagramIdealOneAlgEquiv`).
 For the geometric action `ρ` put `F_j = span{ρ(b) v : b ∈ I_j}` and `gr_j = F_j / F_(j+1)`; these
-are group- and Brauer-stable, `F_0 = T^k`, and `I_(j+1)` annihilates `gr_j`. On the coordinate
+are group- and Brauer-stable, `F_0 = T^k`, and `I_(j+1)` annihilates `gr_j`. In the orthogonal case
+`F_j` is Tau Ceti's `TauCeti.orthogonalTraceFiltration`, with `F_1` the span of the cup images
+(`TauCeti.orthogonalTraceFiltration_one`) and `T^q / F_1 ≅ H^q` over a star-ordered field
+(`TauCeti.quotientOrthogonalTraceFiltrationOneEquivHarmonicTensors`); prove the symplectic analogue.
+On the coordinate
 tensor basis use the positive Hermitian product: the Hermitian adjoint of each cap is its inserted
 cup, with a uniform sign in the symplectic convention, so the common cap kernel is the orthogonal
 complement of the sum of the cup images; prove that sum is `F_1`, hence `T^q = H^q ⊕ F_1` as group
@@ -1313,8 +1354,8 @@ modules and `H^q ≅ T^q / F_1`. The positivity is Hermitian coordinate linear a
 positivity of the complex bilinear form, and uses no averaging over an infinite group. For complete reducibility of the whole geometric action use §9.3, including its
 finite-component averaging for `O_n`; the zero-dimensional case is direct (Goodman–Wallach,
 Appendix F, Theorem F.1.1, p. 2).
-*Needs:* §§9.2–9.4; Tau Ceti `TauCeti.BrauerDiagram.propagatingNumber`,
-`TauCeti.BrauerDiagram.propagatingNumber_composeDiagram_le_left`.
+*Needs:* §§9.2–9.4; Tau Ceti `TauCeti.BrauerAlgebra.diagramIdeal`,
+`TauCeti.orthogonalTraceFiltration`, `TauCeti.quotientOrthogonalTraceFiltrationOneEquivHarmonicTensors`.
 
 **Checks.**
 
@@ -1410,8 +1451,16 @@ Over `ℂ`, §9.3 gives the semisimple Brauer image in every dimension. Apply it
 `F_j` filtration equivariantly and to the evaluation decomposition of §9.7, even where the
 abstract algebra is not semisimple. Cup-placement independence is the separate sufficient
 stability theorem of §9.6.
-For the abstract algebra: for generic `δ`, `B_k(δ)` is split semisimple with simples indexed by the
-partitions of `k, k−2, …`; for integer `δ` the bound `|δ| ≥ 2k − 2` is sufficient, not sharp, with
+For the abstract algebra, Tau Ceti supplies the discriminant `TauCeti.BrauerAlgebra.discr k ∈ ℤ[X]`
+of the regular trace form, the criterion that `B_k(δ)` is semisimple where it does not vanish
+(`TauCeti.BrauerAlgebra.isSemisimpleRing_of_aeval_discr_ne_zero`, over every field) and exactly
+there in characteristic zero (`TauCeti.BrauerAlgebra.isSemisimpleRing_iff_aeval_discr_ne_zero`),
+semisimplicity of `B_k(n)` for `k ≤ n` over a star-ordered field
+(`TauCeti.BrauerAlgebra.isSemisimpleRing_of_le`), at every transcendental `δ`
+(`TauCeti.BrauerAlgebra.isSemisimpleRing_of_transcendental`), and away from finitely many `δ` in
+characteristic zero (`TauCeti.BrauerAlgebra.finite_setOfPred_not_isSemisimpleRing`). Prove that for
+generic `δ` the algebra is moreover split, with simples indexed by the partitions of
+`k, k−2, …`; for integer `δ` the bound `|δ| ≥ 2k − 2` is sufficient, not sharp, with
 `k = 0, 1` proved directly; prove it from Rui's criterion (`B_k(δ)` over `ℂ`, `δ ≠ 0`, is semisimple
 iff `δ ∉ Z(k)`; for `k ≥ 2`, the positive elements of `Z(k)` lie in `[1, k − 2]` and the least element is
 `4 − 2k`; `B_k(0)` for `k ≥ 1` is semisimple iff `k ∈ {1, 3, 5}`), at both `δ = n` and `δ = −2l`. The abstract
@@ -1420,7 +1469,12 @@ needed; it is not a hypothesis of the geometric decomposition. Outside it the ce
 tensor-action kernel are distinguished; the modular cellular theory of `B_k(δ)` is the Brauer
 analogue of TemperleyLieb Layer 5 and is a theorem of this layer only in the forms stated here
 (Rui 2005, Theorem 1.2; Brauer 1937, §5; Goodman–Wallach, §10.1.2). *Needs:* §§9.1, 9.3, 9.7;
-ReductiveGroups Layers 3 and 6; Mathlib `IsSemisimpleRing`.
+ReductiveGroups Layers 3 and 6; Tau Ceti `TauCeti.BrauerAlgebra.discr`,
+`TauCeti.BrauerAlgebra.isSemisimpleRing_iff_aeval_discr_ne_zero`; Mathlib `IsSemisimpleRing`.
+
+- `brauerAlgebra_isSemisimpleRing_of_two_mul_sub_two_le_natAbs`: over `ℂ`, `B_k(δ)` is semisimple
+  for every integer `δ` with `2k − 2 ≤ |δ|`.
+- `not_isSemisimpleRing_brauerAlgebra_three_neg_two`: `B_3(−2)` over `ℂ` is not semisimple.
 
 **Checks.**
 
@@ -2230,9 +2284,10 @@ symmetric polynomials and the isometry property of the native Frobenius characte
 `ω`, free generators, Hopf structure and rational power-sum presentation, the stable Frobenius
 characteristic with its induction product, and the matrix specialization of Newton's identities
 (Layer 7, §§7.1–7.11); the simultaneous equivariant decomposition of `(ℂᵈ)^(⊗n)` and its balanced
-tensor presentation and transpose comparisons (Layer 8, §§8.1–8.3); the Brauer algebra `B_k(δ)`
-with its loop rule, the
-orthogonal and symplectic Brauer actions, the first fundamental theorem on tensors and the reverse
+tensor presentation and transpose comparisons (Layer 8, §§8.1–8.3); the relations between two
+cup-caps and the coefficient change of the Brauer algebra `B_k(δ)` (the algebra itself, its
+generation, diagram ideals and discriminant, and the orthogonal and symplectic Brauer actions are
+Tau Ceti's), the first fundamental theorem on tensors and the reverse
 centralizer, the harmonic tensors and the shape spaces `E_λ`, the trace filtration and cup
 expansions, the multiplicity spaces and cell comparisons, and the three semisimplicity statements
 (Layer 9, §§9.1–9.9); the invariants of mixed tensors, the multilinear trace functions and the
@@ -2468,6 +2523,39 @@ with its parity and composition bounds, `TauCeti.BrauerDiagram.relabel`, `TauCet
 (`−∑ J_(xy) e_x ⊗ e_y`, the inverse-form cup), `TauCeti.symplecticCupCap`
 (`= cup ∘ cap`), `TauCeti.symplecticCrossing`, `TauCeti.symplecticCap_comp_symplecticCup`
 (`= −2l`) and `TauCeti.piTensorProductMap_comp_symplecticCup`.
+
+Layer 9, the Brauer algebra and its actions (`Algebra/BrauerAlgebra/{Basic,Generation,TwoStrands,DiagramIdeal,Discriminant}.lean`,
+`Combinatorics/Brauer/Relations.lean`,
+`RepresentationTheory/ClassicalGroups/BrauerGenerators/Orthogonal/{Action,Equivariance,Faithful,InvariantTensor,Filtration,Commutant}.lean`,
+`RepresentationTheory/ClassicalGroups/BrauerGenerators/Symplectic/{Action,Equivariance}.lean`):
+`TauCeti.BrauerAlgebra R δ k` over a commutative semiring with `TauCeti.BrauerAlgebra.of_mul_of`,
+`one_def`, `basis`, `finrank_eq_doubleFactorial`, `lift`, `ofPerm` with `ofPerm_injective`, the
+one-cup-cap relations `of_capCup_mul_of_capCup`, `of_permToBrauer_swap_mul_of_capCup`,
+`of_capCup_mul_of_permToBrauer_swap`, `of_permToBrauer_mul_of_capCup_mul_of_permToBrauer_inv`,
+generation `adjoin_insert_of_capCup_range_of_permToBrauer` with `algHom_ext_of_capCup`, the
+two-strand presentation `liftTwo` with `algHom_ext_two`, the ideals `diagramIdeal` with
+`diagramIdeal_zero`, `diagramIdeal_antitone`, `diagramIdeal_eq_bot`,
+`quotientDiagramIdealOneAlgEquiv`, the discriminant `discr` with `aeval_discr`, `discr_ne_zero`,
+`isSemisimpleRing_of_aeval_discr_ne_zero`, `isSemisimpleRing_iff_aeval_discr_ne_zero`,
+`isSemisimpleRing_of_le`, `isSemisimpleRing_of_transcendental` and
+`finite_setOfPred_not_isSemisimpleRing` (all in the namespace `TauCeti.BrauerAlgebra`); the
+diagram identities `TauCeti.composeDiagram_capCup_capCup_comm`,
+`TauCeti.middleLoopCount_capCup_capCup_of_disjoint`, `TauCeti.composeDiagram_capCup_capCup_capCup`,
+`TauCeti.middleLoopCount_composeDiagram_capCup_capCup_capCup` and
+`TauCeti.composeDiagram_permToBrauer_swap_capCup_capCup`; the orthogonal action
+`TauCeti.brauerActionOrth` with `TauCeti.brauerActionOrth_of_permToBrauer`,
+`TauCeti.brauerActionOrth_comp_ofPerm`, `TauCeti.brauerActionOrth_of_capCup`,
+`TauCeti.range_brauerActionOrth_eq_adjoin`, `TauCeti.range_brauerActionOrth_le_centralizer`,
+`TauCeti.brauerActionOrth_injective`, the bridge `TauCeti.boundaryTensorEquiv`,
+`TauCeti.BrauerDiagram.matchingTensor`, `TauCeti.BrauerDiagram.matchingTensor_mem_invariants`,
+`TauCeti.range_brauerActionOrth_eq_centralizer_iff`, the two-strand commutant
+`TauCeti.range_brauerActionOrth_two_eq_centralizer`, and the trace filtration
+`TauCeti.orthogonalTraceFiltration` with `TauCeti.orthogonalTraceFiltration_one` and
+`TauCeti.quotientOrthogonalTraceFiltrationOneEquivHarmonicTensors`; the symplectic action
+`TauCeti.brauerActionSymp` with `TauCeti.brauerActionSymp_of_permToBrauer`,
+`TauCeti.brauerActionSymp_of_capCup`, `TauCeti.range_brauerActionSymp_eq_adjoin`,
+`TauCeti.range_brauerActionSymp_le_centralizer`, `TauCeti.symplecticPermTensorAction` and
+`TauCeti.symplecticCupCapAt`.
 
 Layer 10, matrix inputs and invariant theory (`LinearAlgebra/Matrix/Trace/FinTwo.lean`,
 `LinearAlgebra/Matrix/Trace/LinearMap.lean`, `LinearAlgebra/Matrix/GeneralLinearGroup/InnerAut.lean`,

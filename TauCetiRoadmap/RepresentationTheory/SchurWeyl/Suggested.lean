@@ -14,6 +14,9 @@ import TauCeti.RepresentationTheory.Symmetric.Symmetrizer
 import TauCeti.RepresentationTheory.Symmetric.TensorAction.Basic
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Basic
 import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.TensorPower
+import TauCeti.Algebra.BrauerAlgebra.Basic
+import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Action
+import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Symplectic.Action
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Algebra
 import TauCeti.Combinatorics.Young.LittlewoodRichardson.Basic
 
@@ -32,8 +35,12 @@ symmetric polynomials with its power-sum normalisation and the isometry property
 Frobenius characteristic, the integral matrix Newton recurrence and the finite power-sum basis
 (Layer 7); the simultaneous `Sₙ × GLₔ` decomposition of the tensor power and the
 balanced-tensor presentation of each Schur functor
-(Layer 8); the orthogonal first fundamental theorem over infinite fields of characteristic different from
-two and the complex reverse centralizer, the harmonic
+(Layer 8); the coefficient change of the Brauer algebra and its scalar-extension isomorphism, the
+generation of the image of the orthogonal Brauer action by the permutations and all cup-caps,
+the orthogonal first fundamental theorem over infinite fields of characteristic different from
+two and the complex reverse centralizer, the symplectic first fundamental theorem over infinite
+fields, the semisimplicity of `B_k(δ)` for integers `|δ| ≥ 2k − 2` and the nonsemisimplicity of
+`B₃(−2)`, the harmonic
 tensors and the orthogonal shape spaces `E_λ` with their nonvanishing criterion, irreducibility and
 the harmonic decomposition (Layer 9); the multilinear trace functions as traces of permutations,
 the kernel of `K[S_N] → End((Kⁿ)^{⊗N})`, the vanishing of equivariant maps between different
@@ -67,13 +74,13 @@ degree `n + m` is injective.
 
 Not statable at the pins, and therefore not stated: the compatibility of RSK with evacuation of
 §§7.2 and 7.11 (the pins have the transpose `TauCeti.StandardYoungTableau.transpose` but no
-evacuation of tableaux); the Brauer algebra
-`B_k(δ)`, its loop rule, its semisimplicity for `|δ| ≥ 2k − 2`, the nonsemisimplicity of `B₃(−2)`,
-its cell modules and the trace filtration (no Brauer-algebra carrier exists; only the diagram
-combinatorics and the orthogonal and symplectic generator actions do); the symplectic first
-fundamental theorem, the symplectic harmonic classification `ℓ(λ) ≤ l` and the symplectic
-multiplicity spaces (only the two-strand `TauCeti.symplecticCupCap` exists, no cup-cap at an
-arbitrary pair of slots). Of Layer 10, the invariants of `GL_n^g` (§10.6) are not stated: the
+evacuation of tableaux). The Brauer algebra `TauCeti.BrauerAlgebra`, its loop rule, generation,
+diagram ideals, discriminant and generic semisimplicity, its orthogonal and symplectic actions
+`TauCeti.brauerActionOrth` and `TauCeti.brauerActionSymp`, the orthogonal invariant-tensor bridge
+and the orthogonal trace filtration are not restated: the pinned Tau Ceti defines and proves them.
+The cell modules, cup expansions and multiplicity spaces of §§9.6–9.7, Rui's criterion and the
+symplectic harmonic classification `ℓ(λ) ≤ l` are specified in the README and not prototyped here.
+Of Layer 10, the invariants of `GL_n^g` (§10.6) are not stated: the
 conjugation action on the determinant localization has no carrier at the pins. Nor are Zubkov's
 relations (no carrier for the symbolic ring `N_σ`), the relations for `O_n` of §10.13 item 2 (no
 carrier for its symbolic ring `N_σ` or for Lopatin's elements `σ_(t,r)`), the determinantal
@@ -339,6 +346,58 @@ theorem centralizer_adjoin_brauerGenerators_eq_adjoin_orthAction (n k : ℕ) :
     Subalgebra.centralizer ℂ (Algebra.adjoin ℂ (brauerGenerators ℂ n k) : Set _)
       = Algebra.adjoin ℂ (Set.range fun g : Matrix.orthogonalGroup (Fin n) ℂ => orthAction ℂ n k g) :=
   sorry
+
+/-- **Coefficient change of the Brauer algebra**: apply a ring homomorphism `f : R →+* S` to the
+coefficients in the diagram basis, landing in the Brauer algebra at the loop value `f δ`. -/
+noncomputable def BrauerAlgebra.mapCoeff {R S : Type*} [CommSemiring R] [CommSemiring S]
+    (f : R →+* S) {δ : R} {k : ℕ} (x : TauCeti.BrauerAlgebra R δ k) :
+    TauCeti.BrauerAlgebra S (f δ) k :=
+  TauCeti.BrauerAlgebra.ofCoeff (x.coeff.mapRange f f.map_zero)
+
+/-- The coefficient change is multiplicative: the loop rule commutes with `f` because
+`f (δ ^ c) = (f δ) ^ c`. -/
+theorem BrauerAlgebra.mapCoeff_mul {R S : Type*} [CommSemiring R] [CommSemiring S]
+    (f : R →+* S) {δ : R} {k : ℕ} (x y : TauCeti.BrauerAlgebra R δ k) :
+    BrauerAlgebra.mapCoeff f (x * y) = BrauerAlgebra.mapCoeff f x * BrauerAlgebra.mapCoeff f y :=
+  sorry
+
+/-- The coefficient change is unital. -/
+theorem BrauerAlgebra.mapCoeff_one {R S : Type*} [CommSemiring R] [CommSemiring S]
+    (f : R →+* S) {δ : R} {k : ℕ} :
+    BrauerAlgebra.mapCoeff f (1 : TauCeti.BrauerAlgebra R δ k) = 1 := sorry
+
+/-- **Scalar extension of the Brauer algebra**: `S ⊗_R B_k(δ) ≅ B_k(algebraMap R S δ)` as
+`S`-algebras, sending `1 ⊗ D` to `D` (Doty–Hu, §1, p. 2). -/
+theorem exists_brauerAlgebra_baseChange_algEquiv (R S : Type*) [CommRing R] [CommRing S]
+    [Algebra R S] (δ : R) (k : ℕ) :
+    ∃ e : TensorProduct R S (TauCeti.BrauerAlgebra R δ k) ≃ₐ[S]
+        TauCeti.BrauerAlgebra S (algebraMap R S δ) k,
+      ∀ D : TauCeti.BrauerDiagram k,
+        e ((1 : S) ⊗ₜ[R] TauCeti.BrauerAlgebra.of D) = TauCeti.BrauerAlgebra.of D := sorry
+
+/-- The algebra generated by the permutations and all cup-caps on distinct slots is the image of
+the orthogonal Brauer action (`TauCeti.range_brauerActionOrth_eq_adjoin` uses a single
+cup-cap). -/
+theorem adjoin_brauerGenerators_eq_range_brauerActionOrth (R : Type*) [CommRing R] (n k : ℕ) :
+    Algebra.adjoin R (brauerGenerators R n k) = (TauCeti.brauerActionOrth R n k).range := sorry
+
+/-- **The symplectic tensor FFT**: over every infinite field, the commutant of the symplectic group
+on `((Fin l ⊕ Fin l) → K)^{⊗k}` is the image of the Brauer algebra `B_k(−2l)` (Doty–Hu,
+Theorem 1.2(b), odd characteristic; Dipper–Doty–Hu, Theorem 1.4, every infinite field). -/
+theorem symplectic_centralizer_eq_range_brauerActionSymp
+    (K : Type*) [Field K] [Infinite K] (l k : ℕ) :
+    Subalgebra.centralizer K (Set.range ((TauCeti.stdSymplecticRep K l).tensorPower k))
+      = (TauCeti.brauerActionSymp K l k).range := sorry
+
+/-- **Semisimplicity of `B_k(δ)` at large integer loop values**: over `ℂ`, `B_k(δ)` is semisimple for
+every integer `δ` with `2k − 2 ≤ |δ|` (from Rui 2005, Theorem 1.2). -/
+theorem brauerAlgebra_isSemisimpleRing_of_two_mul_sub_two_le_natAbs (k : ℕ) (δ : ℤ)
+    (h : 2 * k - 2 ≤ δ.natAbs) : IsSemisimpleRing (TauCeti.BrauerAlgebra ℂ (δ : ℂ) k) := sorry
+
+/-- **`B₃(−2)` is not semisimple**: its `j = 1` cell Gram matrix
+`[[−2, 1, 1], [1, −2, 1], [1, 1, −2]]` is singular. Its image on `(ℂ²)^{⊗3}` is semisimple. -/
+theorem not_isSemisimpleRing_brauerAlgebra_three_neg_two :
+    ¬ IsSemisimpleRing (TauCeti.BrauerAlgebra ℂ (-2 : ℂ) 3) := sorry
 
 /-- **The harmonic (traceless) tensors** `H^k ⊆ V^{⊗k}`: the common kernel of the contractions of two
 distinct slots against the dot product. The cup is injective for `n ≥ 1`, so the kernel of the
