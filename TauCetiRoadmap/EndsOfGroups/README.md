@@ -58,7 +58,10 @@ Layer 4 is two-ended groups.
 - **Groups.** `Group.numEnds G` is defined for groups with `Group.FG G`. The Cayley graph is that
   of QuasiIsometries §3.2, `P.cayleySimpleGraph`, for a generating family `P`.
 - **Names.** A name in code font that is neither in Mathlib or Tau Ceti nor declared in
-  `Suggested.lean` is a proposed name for a target of this roadmap.
+  `Suggested.lean` is a proposed name for a target of this roadmap. The dot form of this text
+  (`G.numEnds`) is the intended one; `Suggested.lean` declares its names inside the roadmap
+  namespace, where a name whose first explicit argument has a Mathlib or Tau Ceti type is applied
+  as a function (`numEnds G`).
 
 ## Layer 1: ends of graphs
 
