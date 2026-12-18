@@ -90,14 +90,18 @@ homology, its invariance and its Euler characteristic.
    `k′ ⊗_k X` with the base-changed roots and coroots.
 3. **Two-colored quantum numbers.** For distinct `s, t` set `[1]_s = [1]_t = 1`, `[2]_s = a_st`,
    `[2]_t = a_ts` and `[n+1]_s = [2]_s [n]_t − [n−1]_s`, `[n+1]_t = [2]_t [n]_s − [n−1]_t`
-   (Hazi (2.1), the defining recursion of §2; Elias–Williamson, Soergel calculus, Definition 3.5
-   up to their sign conventions for `𝔥`), with `[0]_s = [0]_t = 0`. The two-colored binomials
-   `[n choose k]_s` are the specializations of the universal ones in `ℤ[x_s, x_t]`, where they are
-   polynomials (Hazi §2). The *Abe condition* for a realization is: for all distinct `s, t` with
-   `m_st` finite, `[m_st choose k]_s = [m_st choose k]_t = 0` in `k` for `1 ≤ k ≤ m_st − 1`
-   (Hazi Definition 5.1 (iii); Abe, *A bimodule description of the Hecke category*, Assumption 1.1
-   as cited there). It replaces Elias–Williamson's technical condition (Soergel calculus (3.3)),
-   which Hazi shows is not the right one. A realization satisfying it is an *Abe realization*.
+   (Hazi (5), the defining recursion of §2; Elias–Williamson, Soergel calculus, Definition 3.5,
+   with `x = a_st`), with `[0]_s = [0]_t = 0`. Elias, *The two-color Soergel calculus*,
+   Appendix A, uses the opposite sign `[2]_s = −a_st`; negating `[2]_s` and `[2]_t` multiplies
+   `[n]_s` and `[n]_t` by `(−1)^{n−1}`, so the vanishing and invertibility of quantum numbers and
+   binomials do not depend on the sign, but the value of `[n]` for even `n` does (§§0.3–0.4). The
+   two-colored binomials `[n choose k]_s` are the specializations of the universal ones in
+   `ℤ[x_s, x_t]`, where they are polynomials (Hazi §1). The *Abe condition* for a realization is:
+   for all distinct `s, t` with `m_st` finite, `[m_st choose k]_s = [m_st choose k]_t = 0` in `k`
+   for `1 ≤ k ≤ m_st − 1` (Hazi Definition 5.1 (iii); Abe, *A homomorphism between Bott–Samelson
+   bimodules*, Assumption 1.1). It replaces Elias–Williamson's technical condition (Soergel
+   calculus (3.3)), which Hazi shows is not the right one. A realization satisfying it is an *Abe
+   realization*.
 4. **Polynomials and gradings.** `R = SymmetricAlgebra k X`, `ℤ`-graded with `X` in degree `2` and
    odd degrees zero: the regrading of Tau Ceti's `TauCeti.SymmetricAlgebra.gradedAlgebra` (degree
    `n` placed in degree `2n`), as a `TauCeti.InternalGrading k R ℤ` built with
@@ -191,21 +195,23 @@ calculus, Example 3.2):
 - *Soergel's realization* over `ℝ`, reflection faithful for every Coxeter system with finite `S`
   (Soergel, Proposition 2.1, which constructs it from the geometric representation and its dual).
 - *Realizations from generalized Cartan matrices.* For a generalized Cartan matrix `A` (KacMoody
-  §0.1) whose Coxeter matrix is `M`, and a realization of `A` in the sense of KacMoody §0.2 over
-  `ℤ`, the roots in `𝔥*` and coroots in `𝔥` give a realization over `ℤ` with `a_st = A_st`, and by
-  base change over every `k`; the Weyl group of KacMoody §2.1 acts through it. Its base change to a
-  field of characteristic `p` is the input of the `p`-canonical basis (Layer 5).
+  §0.1) whose Coxeter matrix is `M`, a rational realization of `A` (KacMoody §0.2) and lattices
+  `P ⊂ H_Q*`, `Y ⊂ H_Q` in perfect pairing containing the roots and the coroots (KacMoody §0.3),
+  `X = P` with the roots `α_s ∈ P` and the coroots `h_s ∈ Y = X*` is a realization over `ℤ` with
+  `a_st = A_st`, and by base change over every `k`; the Weyl group of KacMoody §2.1 acts through
+  it. Its base change to a field of characteristic `p` is the input of the `p`-canonical basis
+  (Layer 5).
 - *The `gl_n` realization* over any `k`: `X = k^n` with basis `x₁, …, x_n`, roots
   `α_i = x_i − x_{i+1}` and coroots `α_i^∨ = e_i^* − e_{i+1}^*` for the Coxeter system of type
   `A_{n−1}` (`CoxeterMatrix.A (n − 1)`); `R = k[x₁, …, x_n]`, the ring of Layer 6. It is not
-  faithful on the span of the roots when `n ≥ 2` and `k = 𝔽₂`, but it is a realization over every
-  `k`.
+  faithful on the span of the roots when `n = 2` and `k = 𝔽₂` (there `s(α₁) = −α₁ = α₁`), but it
+  is a realization over every `k`.
 - *Dihedral realizations with parameters*: for `m` finite and any `k` containing elements
   `[2]_s, [2]_t` satisfying the Abe condition, the rank-two realization on `X = k α_s ⊕ k α_t` with
   `α_s^∨(α_t) = [2]_s`, `α_t^∨(α_s) = [2]_t`.
 
 *Needs:* §0.1; Tau Ceti `CoxeterSystem.geometricRepresentation`, `CoxeterMatrix.geometricForm`,
-`CoxeterMatrix.isLiftable_geometricReflection`; KacMoody §§0.1–0.2, 2.1; Mathlib
+`CoxeterMatrix.isLiftable_geometricReflection`; KacMoody §§0.1–0.3, 2.1; Mathlib
 `Real.cos`, `CoxeterMatrix.A`.
 
 **Checks.**
@@ -222,31 +228,49 @@ Define the following predicates and prove the stated relations.
 
 - *Demazure surjectivity* (Elias–Williamson, Soergel calculus, Assumption 3.7): for every `s`, the
   map `X* → k`, `f ↦ f(α_s)`, and the map `α_s^∨ : X → k` are surjective. Prove that it holds when
-  `2` is a unit in `k` (since `α_s^∨(α_s) = 2`), and that it holds for the `gl_n` realization over
-  every `k` and for realizations from generalized Cartan matrices over every `k` (where `α_s` is
-  part of a basis, or `α_s^∨(x) = 1` for some `x`). It is preserved by base change.
+  `2` is a unit in `k` (since `α_s^∨(α_s) = 2`), that it holds for the `gl_n` realization over
+  every `k` (`e_i^*(α_i) = 1` and `α_i^∨(x_i) = 1`), and that it holds over every `k` for the
+  realization of lattices `P`, `Y` of §0.2 for which each `s` has some `y ∈ Y` with `α_s(y) = 1`
+  and some `λ ∈ P` with `λ(h_s) = 1`. It is preserved by base change. It fails for both lattices
+  of `A₁` over `ℤ` and over `𝔽₂` (Checks), so it is a hypothesis on a realization from a
+  generalized Cartan matrix, not a consequence.
 - *Reflection faithful* (Soergel, Definition 1.5; Elias–Williamson, Soergel calculus,
   Definition 3.8), for a realization over a field: the representation is faithful and the elements
   of `W` acting on `X` as reflections (fixed space of codimension one) are exactly the conjugates
   of simple reflections, Mathlib's `CoxeterSystem.IsReflection`. *Reflection vector faithful*
-  (Soergel, Definition 1.7) is the weaker condition on the fixed vectors. The geometric
+  (Soergel, Definition 1.7) is the weaker condition that the reflections of `W` act as
+  reflections and are told apart by their `(−1)`-eigenspaces, the reflection vectors. The geometric
   representation of the infinite dihedral group is reflection vector faithful and not reflection
   faithful (Soergel, Example 1.8): prove it.
 - *Abe condition* (Conventions 3). Prove that for `m_st = 2` it says `a_st = a_ts = 0`, and that
   over an integral domain it is equivalent, for `m_st > 2`, to the vanishing of the `m_st`-th
-  cyclotomic-type minimal polynomial `Ψ_{m_st}` at `a_st a_ts` (Hazi (5.1), from Hazi
-  Proposition 4.12 on the ideal generated by the binomials; cite the statement there).
-- *Balanced* (Elias–Williamson, Soergel calculus, Definition 3.6): `[m_st − 1]_s = [m_st − 1]_t = 1`
-  for finite `m_st`, with the even and odd variants for even and odd `m_st`. The `A₂` Cartan matrix
-  viewed as a realization of `I₂(6)` is not balanced (Elias–Williamson, discussion after
-  Definition 3.6). Layer 2 does not assume balance.
+  cyclotomic-type minimal polynomial `Ψ_{m_st}` of `4cos²(π/m_st)` at `a_st a_ts` (Hazi (15) in
+  §5, which follows from Hazi Theorem 3.8 on the ideal generated by the binomials).
+- *Balanced* (Elias–Williamson, Soergel calculus, Definition 3.6; Elias, *The two-color Soergel
+  calculus*, Definition A.4): in the sign convention of Conventions 3, *even-balanced* means
+  `[m_st − 1]_s = [m_st − 1]_t = 1` for every even finite `m_st`, and *odd-balanced* means
+  `[m_st − 1]_s = [m_st − 1]_t = −1` for every odd finite `m_st`; *balanced* is both. Elias's
+  Definition A.4 writes both cases as `[m_st − 1] = 1` in quantum numbers with `[2]_s = −a_st`
+  (`−x = a_st` there), and the sign change of Conventions 3 turns the odd case into `−1`;
+  Elias–Williamson's Definition 3.6 has the same meaning, since they call the Cartan matrices of
+  Weyl groups balanced, although their §3.1 sets `x = a_st`. Cartan matrices of Weyl groups are
+  balanced; the `A₂` Cartan matrix viewed as a realization of `I₂(6)` is not, since `[5]_s = −1`
+  there (Elias–Williamson, discussion after Definition 3.6). Layer 2 does not assume balance.
 
 *Needs:* §§0.1–0.2; Mathlib `CoxeterSystem.IsReflection`, `Function.Surjective`.
 
 **Checks.**
 
 - `A₁` with `α_s = 2`, `α_s^∨ = id` over `ℤ`: `α_s^∨` is surjective but `f ↦ f(α_s) = 2f(1)` is
-  not, so Demazure surjectivity fails; over `ℤ[1/2]` it holds.
+  not, so Demazure surjectivity fails; over `ℤ[1/2]` it holds. This is the realization of the
+  lattices `P = ℤω`, `Y = ℤh` of `A₁` (KacMoody §0.3, `α = 2ω`, `ω(h) = 1`), and it fails over
+  `𝔽₂` as well, where `α_s = 0`. For the lattices `P = ℤα`, `Y = ℤ(h/2)` the map `f ↦ f(α_s)` is
+  surjective (`(h/2)(α) = 1`) and `α_s^∨ = h` is not (`λ(h) ∈ 2ℤ` for `λ ∈ P`); over `𝔽₂` this is
+  the realization of the second Check of §0.4.
+- The `gl_3` realization has `a_st = a_ts = −1` and `m_st = 3`, so `[2]_s = [2]_t = −1` and it is
+  odd-balanced; the rank-two realization of the same group with `a_st = a_ts = 1` has
+  `[2]_s = [2]_t = 1` and is not. A definition asking `[m_st − 1] = 1` in the convention of
+  Conventions 3 would exchange the two, against the braid relation of §0.4's Checks.
 - The geometric representation of `I₂(m)` over `ℝ` satisfies the Abe condition for every `m`;
   over `ℚ(√2)` the realization with `a_st = a_ts = −√2` is an Abe realization of `I₂(4)` but, by
   the computation of §0.2, an `I₂(8)` realization with the same Cartan matrix is not, since
@@ -268,7 +292,7 @@ For a realization satisfying Demazure surjectivity:
   (`SymmetricAlgebra.dividedDifference_sq_zero`),
   `R^s`-linearity (`SymmetricAlgebra.dividedDifference_mul_of_map_eq`) and homogeneity
   (`SymmetricAlgebra.dividedDifference_mem_homogeneousSubmodule`), which in the grading of
-  Conventions 4 is degree `−2`. Define `demazure` in Suggested.lean from it. Prove
+  Conventions 4 is degree `−2`. Define the Demazure operator from it. Prove
   `∂_s(s f) = −∂_s(f)`.
 - **Invariants.** `R^s = ker ∂_s` is the fixed subalgebra of `s`. For `δ_s ∈ X` with
   `α_s^∨(δ_s) = 1` (Demazure surjectivity), `∂_s(δ_s) = 1`, `s(δ_s) = δ_s − α_s`, and every
@@ -279,16 +303,18 @@ For a realization satisfying Demazure surjectivity:
 - **Frobenius extension.** The pairing `(f, g) ↦ ∂_s(fg)` is a nondegenerate `R^s`-bilinear form
   `R × R → R^s` of degree `−2`, with dual bases `{1, δ_s}` and `{α_s − δ_s, 1}`: `∂_s(α_s − δ_s) =
   1`,
-  `∂_s(δ_s(α_s − δ_s)) = 0` because `δ_s(α_s − δ_s) = δ_s · s(δ_s)` is `s`-invariant, `∂_s(1) = 0`
+  `∂_s(δ_s(α_s − δ_s)) = 0` because `δ_s(α_s − δ_s) = −δ_s · s(δ_s)` is `s`-invariant, `∂_s(1) = 0`
   and `∂_s(δ_s) = 1`. Hence `R ≅ Hom_{R^s}(R, R^s)` as graded `(R, R^s)`-bimodules up to the shift
   by
   `2`, and `R ⊗_{R^s} R` is free of rank two as a left and as a right `R`-module.
 - **Braid relations of Demazure operators.** For a realization satisfying the Abe condition and
   Demazure surjectivity, and `m = m_st` finite: if `m` is even, the alternating products of `∂_s`
-  and `∂_t` of length `m` agree; if `m` is odd, they agree up to multiplication by the unit
-  `[m − 1]_t` (whose inverse is `[m − 1]_s`), and they agree when the realization is odd-balanced
-  (Elias, *The two-color Soergel calculus*, Claim 3.25 and Remark 3.26 for the balanced case,
-  Claim A.7 in general, whose proof there is a sketch; Elias–Williamson, Soergel calculus,
+  and `∂_t` of length `m` agree; if `m` is odd, `∂_s∂_t⋯∂_s = −[m − 1]_s · ∂_t∂_s⋯∂_t` with `m`
+  factors on each side, where `−[m − 1]_s` is a unit with inverse `−[m − 1]_t` (since
+  `[m − 1]_s[m − 1]_t = 1 + [m]_s[m − 2]_t` and `[m]_s = 0`), so they agree when the realization
+  is odd-balanced (Elias, *The two-color Soergel calculus*, Claim 3.25 and Remark 3.26 for the
+  balanced case, Claim A.7 in general, where the scalar is `λ⁻¹ = [m − 1]_x` with `x = −a_st` and
+  the proof is a sketch; Elias–Williamson, Soergel calculus,
   Remark 3.12). Prove it in full, by writing both sides as sums of `w(f)/π` over
   products `π` of `m` roots, using the root formulas of §0.1. For a balanced realization `∂_w` is
   then defined for `w ∈ W`, with `∂_x ∂_y = ∂_{xy}` when lengths add and `0` otherwise.
@@ -308,6 +334,11 @@ KLRAlgebras §0.1 (the `gl_n` case, on `MvPolynomial (Fin n) k`; prove that the 
 - `A₁` over `𝔽₂` with `X = 𝔽₂ x`, `α_s = x` and `α_s^∨(x) = 2 = 0`: it is a realization with
   `s = id`, `α_s` is regular, `∂_s = 0` and `R^s = R`, so no `δ_s` with `∂_s(δ_s) = 1` exists and
   `R` is not free of rank two over `R^s`. Demazure surjectivity fails, as `α_s^∨ = 0`.
+- `gl_3` over `ℤ` (`a_st = a_ts = −1`, `m = 3`, so `−[2]_s = 1`): `∂₁(x₁²x₂) = x₁x₂`,
+  `∂₂(x₁x₂) = x₁`, `∂₁(x₁) = 1`, and `∂₂(x₁²x₂) = x₁²`, `∂₁(x₁²) = x₁ + x₂`, `∂₂(x₁ + x₂) = 1`;
+  so `∂₁∂₂∂₁` and `∂₂∂₁∂₂` both send `x₁²x₂` to `1`, in agreement with KLRAlgebras §0.1, whereas
+  the scalar `[2]_s = −1` would give `−1`. For the realization with `a_st = a_ts = 1` the scalar
+  `−[2]_s` is `−1`, and the two operators differ by a sign.
 
 ### 0.5 Two-colored Temperley–Lieb algebras and Jones–Wenzl projectors
 
@@ -315,7 +346,7 @@ For a commutative ring `k` with elements `[2]_s, [2]_t` and `n ≥ 0`, the *two-
 Temperley–Lieb algebra* `2TL_k(ₛn)` is the `k`-algebra with generators `e₁, …, e_{n−1}` and
 relations `e_i² = −[2]_s e_i` for `i` odd, `e_i² = −[2]_t e_i` for `i` even, `e_i e_j = e_j e_i`
 for `|i − j| > 1` and `e_i e_{i±1} e_i = e_i`; `2TL_k(ₜn)` swaps the parities (Hazi §1, relations
-(1.1)–(1.4); Elias, *The two-color Soergel calculus*, §4). Define it as `TwoColoredTemperleyLieb`
+(1)–(4); Elias, *The two-color Soergel calculus*, §4). Define it as `TwoColoredTemperleyLieb`
 (Suggested.lean), a quotient of Mathlib's `FreeAlgebra` by `RingQuot`, as Tau Ceti does for the
 one-colored algebra.
 
@@ -371,6 +402,13 @@ Work in Tau Ceti's `CoxeterMatrix.HeckeAlgebra M (v⁻¹ − v)` over `𝒜 = La
   `CoxeterMatrix.HeckeAlgebra.regularRep` onto the algebra generated by
   `CoxeterSystem.heckeLeftMul`)
   to `H`, with `T s ↦ H_s`; it intertwines the two bar involutions;
+- the **comparison with SpringerResolutionAndCharacteristicCycles** for a finite Weyl group: the
+  `ι`-semilinear ring isomorphism from the equal-parameter Hecke algebra of
+  SpringerResolutionAndCharacteristicCycles §11.3 (generators with `(T_s − v)(T_s + v⁻¹) = 0`)
+  to `H`, `T_s ↦ H_s`, carries its Kazhdan–Lusztig basis element
+  `C′_x = Σ_{y ≤ x} v^{ℓ(y)−ℓ(x)} P_{y,x}(v²) T_y` (`T_y` the product of its generators along a
+  reduced expression; KazhdanLusztigCombinatorics §1.3) to `b_x` below; for example
+  `C′_s = T_s + v⁻¹ ↦ H_s + v = b_s`;
 - the **Kazhdan–Lusztig basis** (Elias–Williamson, Soergel calculus, Theorem 2.3): for each `x`
   there is a unique `b_x ∈ H` with `b̄_x = b_x` and `b_x ∈ H_x + Σ_{y ≠ x} v ℤ[v] H_y`; it is
   `b_x = Σ_{y ≤ x} v^{ℓ(x)−ℓ(y)} P_{y,x}(v^{−2}) H_y` with `P` the polynomials of
@@ -392,8 +430,9 @@ Work in Tau Ceti's `CoxeterMatrix.HeckeAlgebra M (v⁻¹ − v)` over `𝒜 = La
 `CoxeterMatrix.HeckeAlgebra.Tw`, `CoxeterMatrix.HeckeAlgebra.basisTw`,
 `CoxeterMatrix.HeckeAlgebra.lift`, `CoxeterMatrix.HeckeAlgebra.regularRep`,
 `CoxeterMatrix.HeckeAlgebra.reverse`; KazhdanLusztigCombinatorics §§1.1–1.3 (Bruhat intervals, the
-bar involution at `c = v − v⁻¹`, the polynomials `P` and their characterization); Mathlib
-`LaurentPolynomial`.
+bar involution at `c = v − v⁻¹`, the polynomials `P` and their characterization);
+SpringerResolutionAndCharacteristicCycles §11.3 (finite Weyl groups, for the comparison only);
+Mathlib `LaurentPolynomial`.
 
 **Checks.**
 
@@ -494,7 +533,11 @@ characteristic `≠ 2`):
   Theorem 3.15; Hodge theory Theorem 3.5). There is a unique `𝒜`-algebra isomorphism
   `ε : H → [SBim]` with `ε(b_s) = [B_s]`, where `[SBim]` is the split Grothendieck ring
   (Tau Ceti's `TauCeti.SplitK0`, an `𝒜`-algebra through `[B(1)] = v[B]`), and `ch ∘ ε = id`.
-  Hence `ch(B_w) ∈ b_w + Σ_{y < w} ℤ_{≥0}[v^{±1}] b_y`.
+  Moreover `ch(B_w) = b_w + Σ_{y < w} h_y b_y` with self-dual `h_y ∈ 𝒜` (Soergel, Bemerkung 6.16,
+  by induction on the Bruhat order from the self-dual Bott–Samelson bimodules). Nothing is claimed
+  here about the signs of the coefficients of the `h_y`, on which Soergel's argument gives no
+  information; `h_y = 0` for the realizations of §§4.2 and 4.5, and the nonnegativity of these
+  coefficients for the realizations of Layer 5 is §5.1.
 - **Soergel's conjecture** is the statement `ch(B_w) = b_w` (Soergel, Vermutung 1.13;
   Elias–Williamson, Soergel calculus, Conjecture 3.16); it is proved in Layer 4 for
   Elias–Williamson's real realization. In characteristic `p` it fails in general (Elias–Williamson,
@@ -513,7 +556,7 @@ TwoKacMoodyAlgebras §0.4).
 - Hom formula for `B = B′ = B_s`: `grk Hom^•(B_s, B_s) = \overline{(b_s, \overline{b_s})}`; with
   `\overline{b_s} = b_s`, `(b_s, b_s) = (H_s, H_s) + v² (H_e, H_e) = 1 + v²`, so
   `grk = 1 + v⁻²`: `End^•(B_s)` is free over `R` on the identity (degree `0`) and an endomorphism of
-  degree `2`, as it is (Elias–Khovanov, Proposition 2.9 in type `A`).
+  degree `2`, as it is (Elias–Khovanov, Proposition 2.11 in type `A`).
 
 ## Layer 2: the diagrammatic Hecke category (SB2)
 
@@ -606,9 +649,10 @@ the same `w` (Elias–Williamson, Soergel calculus §6, after Libedinsky's light
   vertical flip `ι`.
 - **Faithfulness of `ℱ`.** For reflection faithful realizations over an infinite field of
   characteristic `≠ 2`, `ℱ` is faithful, and full onto `BSBim` (Elias–Williamson, Soergel calculus,
-  proof of Theorem 6.28, using the Hom formula of §1.4).
+  proof of Theorem 6.28 and Remark 6.29, using the Hom formula of §1.4).
 
-*Needs:* §§2.1–2.2, §1.1 (the defect formula); TemperleyLieb §5.1 (cellular algebras, extended to
+*Needs:* §§2.1–2.2, §1.1 (the defect formula), §§1.3–1.4 (for faithfulness); TemperleyLieb §5.1
+(cellular algebras, extended to
 object-adapted cellular categories here).
 
 **Check.** `Hom(s, s)`: subexpressions of `(s)` expressing `s` (one, `e = 1`) and expressing `e`
@@ -634,7 +678,7 @@ Let `Kar(𝒟)` be the Karoubi envelope of the additive envelope of the category
   expression) that is not a summand of any `B_{y̲}(i)` with `ℓ(y) < ℓ(w)`; `{B_w(i)}` is a complete
   irredundant set of indecomposables, and `B_w` is independent of the reduced expression up to
   isomorphism.
-- **Diagrammatic character** (Elias–Williamson, Soergel calculus, §6.4 and Definition 6.23). Let
+- **Diagrammatic character** (Elias–Williamson, Soergel calculus, §6.5 and Definition 6.23). Let
   `k` be a local ring, and let `𝒟^{≥w}` be the quotient of `𝒟` by the ideal of morphisms factoring
   through objects `B_{y̲}` with `y` not `≥ w` in the Bruhat order. For an object `B` of `Kar(𝒟)`,
   `Hom_{Kar(𝒟^{≥w})}(B, B_{w̲})` is a summand of a free graded `R`-module of finite rank, hence
@@ -673,12 +717,16 @@ Let `Kar(𝒟)` be the Karoubi envelope of the additive envelope of the category
   state it for a "Soergel realization", meaning one to which Soergel's theorems apply; with the
   hypotheses of §1.3 these are Soergel's. Route: `ℱ` is essentially surjective on `BSBim`, and the
   graded ranks of Hom spaces agree on both sides (§2.3 and §1.4), so the surjection induced on Hom
-  spaces is an isomorphism; idempotent completion gives the equivalence. Fullness uses the
-  double leaves of §2.3 mapping to Libedinsky's light leaves bases of bimodule Hom spaces.
+  spaces is an isomorphism; idempotent completion gives the equivalence. Fullness follows
+  Elias–Williamson's Remark 6.29: by adjunction it suffices that the images of the light leaves
+  `x̲ → ∅` of §2.3 span `Hom^•(B_{x̲}, R)`; they are linearly independent over `R` by the
+  localization argument of Elias–Williamson's Corollary 6.8, carried out for bimodules localized
+  at the graphs of §1.3, and their degrees are those of a basis of the graded free module
+  `Hom^•(B_{x̲}, R)` given by the Hom formula of §1.4, so they span it.
 - **Type `A`** (Elias–Khovanov, Theorem 1, the main theorem). For the `gl_n` realization over a
   field of characteristic `≠ 2`, Elias–Khovanov's diagrammatic category, with generators the boxes,
   dots, trivalent and `4`- and `6`-valent vertices, is equivalent to the Bott–Samelson category, and
-  its morphism spaces are free over `R` (Elias–Khovanov, Proposition 2.9). Prove that it is the
+  its morphism spaces are free over `R` (Elias–Khovanov, Proposition 2.11). Prove that it is the
   specialization of `𝒟` to the `gl_n` realization, and derive Theorem 1 there from the
   equivalence above.
 - **Abe's category** (Hazi Corollary D). Over a Noetherian domain with Demazure surjectivity, when
@@ -760,11 +808,11 @@ hypotheses of Layer 2):
   - Over a field of characteristic `≠ 2`, for the geometric representation of `S_n` (the `sl_n`
     realization), in the diagrammatic category of Elias–Khovanov and hence, by their functor, in
     Bott–Samelson bimodules: Elias–Krasner, Theorem 1 (functoriality over braid cobordisms, which
-    contains the Reidemeister II and III equivalences). Elias–Krasner §4.1 records that these
+    contains the Reidemeister II and III equivalences). Elias–Krasner §5.1 records that these
     equivalences have integer coefficients and exist in every additive monoidal category with
     objects `B_i` and morphisms satisfying the Elias–Khovanov relations.
   - Over `ℤ`: Krasner, §4 (Reidemeister II and III by Gaussian elimination in the diagrammatic
-    calculus over `ℤ`), resting on the `ℤ`-linear Elias–Khovanov calculus that Elias–Krasner §4.2
+    calculus over `ℤ`), resting on the `ℤ`-linear Elias–Khovanov calculus that Elias–Krasner §5.2
     describes without complete proofs; Hogancamp (§2.5, Definition 2.19, citing Elias–Khovanov)
     uses the resulting
     braid invariance for the `gl_n` realization `ℤ[x₁, …, x_n]`.
@@ -814,13 +862,19 @@ hypotheses of Layer 2):
 - For `w ∈ W` let `σ_w ∈ ArtinGroup M` be the canonical positive lift (the product of the
   generators along any reduced expression; well defined by Tau Ceti's `TauCeti.matsumoto`), and
   `F_w = F(σ_w)`, `F_w⁻¹ = F(σ_w⁻¹)`. Then `ch(F_w) = H_w` and `ch(F_w⁻¹) = (H_w)⁻¹`.
-- **Rouquier's formula** (Libedinsky–Williamson, Theorem 1.1). For the geometric realization over
-  `ℂ` and `x, y ∈ W`, `Hom_{K^b}(F_x, F_{y⁻¹}⁻¹[i]) ≅ R` if `x = y` and `i = 0`, and `0`
-  otherwise (graded morphisms of all degrees, in their conventions; translate to Conventions 6).
-  The proof uses Soergel's theory for the geometric realization (Libedinsky's extension, cited
-  there), so it rests on §1.4 and on the extension recorded under Scope.
+- **Rouquier's formula** (Libedinsky–Williamson, Theorem 1.1, proved in their paper for a
+  reflection faithful representation over a field of characteristic `≠ 2`, §2.2 there). For a
+  reflection faithful realization over an infinite field of characteristic `≠ 2` (the setting of
+  §1.4) whose Rouquier complexes satisfy the braid relations of §3.3, so that `F_x` is well
+  defined up to isomorphism (for instance the geometric realization of a finite `W` over `ℝ`, in
+  Rouquier's setting of §3.3, and the `gl_n` realization), and `x, y ∈ W`,
+  `Hom_{K^b}(F_x, F_{y⁻¹}⁻¹[i]) ≅ R` if `x = y` and `i = 0`, and `0` otherwise (graded morphisms
+  of all degrees, in their conventions; translate to Conventions 6). The proof rests on Soergel's
+  theorems (§1.4). The geometric realization of an infinite `W`, which is not reflection faithful
+  in general, is reached in Libedinsky–Williamson's Remark 3 through Libedinsky's extension of
+  Soergel's theory, which is outside the roadmap (Scope).
 
-*Needs:* §3.3; Tau Ceti `TauCeti.matsumoto`, `CoxeterMatrix.HeckeAlgebra.Tw_wordProd`.
+*Needs:* §§1.4, 3.3; Tau Ceti `TauCeti.matsumoto`, `CoxeterMatrix.HeckeAlgebra.Tw_wordProd`.
 
 **Check.** `x = s`, `y = e`, `i = 0`: a chain map `F_s → R` is a bimodule map `f : B_s → R(j)`
 (any `j`), and `Hom^•(B_s, R)` is free over `R` on the multiplication map `μ`
@@ -867,9 +921,10 @@ For `𝔥_EW` and every `x ∈ W`:
 - **Hard Lefschetz** (Hodge theory, Theorem 1.3). `HL(B_x)` holds for `ρ`.
 - **Hodge–Riemann** (Hodge theory, Theorem 1.4). `HR(B_x)` holds for `ρ` and the intersection form.
 
-The three are proved together by induction on `ℓ(x)` (Hodge theory §§3–6 and the induction of
-§3.6 there): Soergel's conjecture for `B_x` follows from the Hodge–Riemann relations for
-`B_y B_s` with `xs > x`, `y < x` through the local intersection forms (Hodge theory §3.5), and hard
+The three are proved together by induction on the Bruhat order (Hodge theory §§3–6, with the
+induction summarized in §1.2.5 there): for `xs > x`, Soergel's conjecture for `B_{xs}` follows from
+the Hodge–Riemann relations for `B_x B_s` together with Soergel's conjecture for every `y < xs`,
+through the local intersection forms (Hodge theory §1.2.2 and Corollary 4.3), and hard
 Lefschetz is proved through the Rouquier complexes of Layer 3 and the perverse filtration of
 `K^b(SBim)` (Hodge theory §6, Lemma 6.4 and Lemma 6.5), with the limit argument passing from
 `B_xB_s` to deformations `B_x ⊗ (B_s with ζρ)` (Hodge theory §6, Theorems 6.19–6.21 in the
@@ -997,7 +1052,8 @@ residue field `k`), let `^kB_w` be the indecomposable objects of `Kar(𝒟)` (§
 - **Multiplication by `b_s`** (Jensen–Williamson, Lemma 4.3). For `s` a left descent of `x`,
   `^p b_s ^p b_x = (v + v⁻¹)^p b_x`.
 
-*Needs:* §§2.4, 4.3, §0.2 (realizations from Cartan data); Mathlib `RootDatum`,
+*Needs:* §§2.4, 4.3, 4.5 (characteristic-zero characters, for the positivity of `^p m_{y,x}`),
+§0.2 (realizations from Cartan data); Mathlib `RootDatum`,
 `RootPairing.Base`.
 
 **Check.** `^p b_s = b_s` for every `p` and `s`, since `B_s` is indecomposable over every field
@@ -1005,8 +1061,8 @@ residue field `k`), let `^kB_w` be the indecomposable objects of `Kar(𝒟)` (§
 
 ### 5.2 Faithfulness of the braid group action in finite type
 
-- **Faithfulness** (Jensen, Theorem 5.18 and Corollary 5.19 in the arXiv numbering, labels
-  `thmActFaithful` and `corFaithfulness`). For `W` finite and the geometric realization over `ℝ`
+- **Faithfulness** (Jensen, Theorem 5.18 and Corollary 5.19 in the arXiv numbering). For `W`
+  finite and the geometric realization over `ℝ`
   (which is `𝔥_EW`), the action of `TauCeti.ArtinGroup M` on `K^b` of the category of Soergel
   bimodules attached to the left cell of a simple reflection (Jensen §3, the categorified left
   cell module) is faithful; hence distinct braids have
@@ -1164,7 +1220,7 @@ field. In this ring
   Route: `U^{−n} τ_HH` is a Markov trace with parameter `−q⁻¹/U = z` (TypeAHeckeAlgebras
   Conventions 3), hence the Ocneanu trace by
   `TauCeti.InfiniteTypeAHeckeAlgebra.existsUnique_isMarkovTrace`.
-- **Stabilization constants** (`unknot_mul_markovParam`, `unknot_mul_markovParam_sub`). With
+- **Stabilization constants.** With
   `b = z − (q − q⁻¹)` (TypeAHeckeAlgebras §2.3), `U z = −q⁻¹` and `U b = q⁻³a`. So positive
   stabilization multiplies `χ` by `(−q) U z = 1` and negative stabilization by
   `(−q)⁻¹ U b = −q⁻⁴a`, matching §6.3.
@@ -1236,8 +1292,9 @@ Tau Ceti `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace`,
 **Owned here.** Realizations at the generality of Elias–Williamson and Hazi, their conditions
 (Demazure surjectivity, reflection faithfulness, the Abe condition, balance) and Demazure operators
 on `Sym_k(X)` (Layer 0); two-colored Temperley–Lieb algebras and two-colored Jones–Wenzl projectors
-(§0.5); the Hecke algebra in Soergel's normalization with its bar involution, standard form and
-Kazhdan–Lusztig basis as elements of Tau Ceti's `CoxeterMatrix.HeckeAlgebra` (§1.1); Bott–Samelson
+(§0.5); the Hecke algebra of an arbitrary Coxeter system in Soergel's normalization with its bar
+involution, standard form and Kazhdan–Lusztig basis as elements of Tau Ceti's
+`CoxeterMatrix.HeckeAlgebra` (§1.1); Bott–Samelson
 and Soergel bimodules, standard filtrations, characters and Soergel's theorems (§§1.2–1.4); the
 diagrammatic Hecke category, double leaves, its Karoubi envelope, Krull–Schmidt over complete local
 rings, the diagrammatic character and the equivalence with Soergel bimodules (Layer 2); the
@@ -1253,20 +1310,25 @@ its invariance, normalization and Euler characteristic (Layer 6).
   of a Coxeter system and the Hecke bar involution in its normalization; §1.1 transports them.
   Positivity of their coefficients is proved here (§§4.3–4.4) and feeds back as a theorem about
   that roadmap's polynomials, without that roadmap importing this one.
+- SpringerResolutionAndCharacteristicCycles §11.3 owns, for a finite Weyl group, the
+  equal-parameter Hecke algebra with its bar involution and Kazhdan–Lusztig basis and the
+  nonnegativity of its Kazhdan–Lusztig polynomials; §1.1 identifies that basis with the one built
+  here for every Coxeter system, and §4.3 is the general-Coxeter positivity theorem, which agrees
+  with that section's for finite Weyl groups through this identification.
 - TwoKacMoodyAlgebras owns presented linear 2-categories, additive and Karoubi envelopes, graded
   Krull–Schmidt over a field and split Grothendieck groups; this roadmap uses their one-object
   case, and adds Krull–Schmidt over complete local rings (§2.4) beside it.
 - TemperleyLieb owns the one-colored algebras and projectors (via Tau Ceti), and cellular algebras.
 - HochschildHomologyAndHKR owns Hochschild homology and cohomology, their `Tor` and `Ext`
-  descriptions and the Koszul resolution of polynomial algebras; KhovanovArcAlgebras (PR 3776) owns
+  descriptions and the Koszul resolution of polynomial algebras; KhovanovArcAlgebras owns
   the bigraded Hochschild homology of internally graded algebras with graded bimodule coefficients.
 - TypeAHeckeAlgebras owns the Ocneanu trace and the normalized braid-closure invariant;
   GeometricTopology owns links, Markov's theorem and the skein-theoretic HOMFLYPT polynomial.
 - EquivariantGlNLinkHomology owns Gaussian elimination for complexes in additive categories (§1.5).
-- KacMoody owns generalized Cartan matrices and their realizations (§§0.1–0.2), which §0.2 turns
-  into realizations in the present sense.
+- KacMoody owns generalized Cartan matrices, their rational realizations and their weight and
+  coweight lattices (§§0.1–0.3), which §0.2 turns into realizations in the present sense.
 
-**Consumers.** BGGCategoryO (PR 7170) consumes Soergel bimodules for the Cartan realization of a
+**Consumers.** BGGCategoryO consumes Soergel bimodules for the Cartan realization of a
 finite Weyl group over a field of characteristic `0`, their characters and Hom formula (§§1.2–1.4)
 and Soergel's conjecture in that setting (§4.5); its Endomorphismensatz, Struktursatz and
 Kazhdan–Lusztig conjecture are owned there and are not consumed here. EquivariantGlNLinkHomology's
@@ -1281,11 +1343,12 @@ Kazhdan–Lusztig conjecture are owned there and are not consumed here. Equivari
   source and are not constructed here.
 - Soergel's theorems for realizations that are not reflection faithful, such as the geometric
   representation of an infinite Coxeter group (Libedinsky's extension, cited by Elias–Williamson,
-  Hodge theory Remark 3.1); Rouquier's formula (§3.4) is stated in that setting by its source.
+  Hodge theory Remark 3.1), and with them Rouquier's formula for that representation, which
+  Libedinsky–Williamson (Remark 3) deduce from §3.4's setting through that extension.
 - Braid relations for Rouquier complexes of a general realization beyond the settings listed in
   §3.3 (Rouquier's setting; type `A` over fields of characteristic `≠ 2`, over `ℤ`, and over any
   `k` by the base change written out there): not yet sourced, and not a target here. The integral
-  type `A` input rests on Krasner §4, whose `ℤ`-linear diagrammatic foundations Elias–Krasner §4.2
+  type `A` input rests on Krasner §4, whose `ℤ`-linear diagrammatic foundations Elias–Krasner §5.2
   sketch without complete proofs.
 - Matrix factorizations, the Khovanov–Rozansky definition of triply graded homology, its comparison
   with Layer 6 (Krasner, Claim 7), and Rasmussen's spectral sequences to `sl(N)` homology: they rest
@@ -1294,8 +1357,9 @@ Kazhdan–Lusztig conjecture are owned there and are not consumed here. Equivari
 - Functoriality of Rouquier complexes under braid cobordisms (Elias–Krasner, Theorem 1.1): it needs
   a category of braid cobordisms.
 - Singular Soergel bimodules, colored HOMFLYPT homology, annular HOMFLYPT homology (outside
-  AnnularKhovanovHomology, PR 3778, as well) and the `y`-ified and derived traces.
-- Category `O` and the Kazhdan–Lusztig conjecture (BGGCategoryO), and the geometric
+  AnnularKhovanovHomology as well) and the `y`-ified and derived traces.
+- Category `O` and the Kazhdan–Lusztig conjecture (BGGCategoryO; the multiplicity theorem for the
+  principal block is SpringerResolutionAndCharacteristicCycles §11.3), and the geometric
   (parity sheaf, intersection cohomology) interpretation of Soergel bimodules and of the
   `p`-canonical basis.
 
@@ -1377,7 +1441,7 @@ Layer 2 (Temperley–Lieb diagrams), §5.1 (cellular algebras), Layer 6 (Jones�
 algebra), §8.2 (the Koszul bimodule resolution of a polynomial algebra), §8.4 (Hochschild homology
 and cohomology of polynomial algebras).
 
-### From the KhovanovArcAlgebras roadmap (PR 3776)
+### From the KhovanovArcAlgebras roadmap
 
 §6.1 (bigraded Hochschild homology of internally graded algebras with coefficients in
 `TauCeti.GradedBimoduleCat`).
@@ -1398,31 +1462,42 @@ constants `a = z`, `b = z − (q − q⁻¹)` and the choice of `λ` and `C`).
 
 ### From the KacMoody roadmap
 
-§0.1 (generalized Cartan matrices), §0.2 (realizations of generalized Cartan matrices), §2.1 (the
-Weyl group as a Coxeter group).
+§0.1 (generalized Cartan matrices), §0.2 (rational realizations of generalized Cartan matrices),
+§0.3 (the lattices `P ⊂ H_Q*` and `Y ⊂ H_Q` in perfect pairing, containing the roots and the
+coroots), §2.1 (the Weyl group as a Coxeter group).
+
+### From the SpringerResolutionAndCharacteristicCycles roadmap
+
+§11.3 (for a finite Weyl group, the equal-parameter Hecke algebra over `ℤ[v, v⁻¹]` with generators
+satisfying `(T_s − v)(T_s + v⁻¹) = 0`, its bar involution and Kazhdan–Lusztig basis), used in §1.1
+for the comparison only.
 
 ## References
 
-- [Abe] N. Abe, *A bimodule description of the Hecke category*, Compos. Math. 157 (2021). Not
-  read; cited through Hazi (Assumption 1.1 there).
+- [Abe] N. Abe, *A bimodule description of the Hecke category*, Compos. Math. 157 (2021) (Abe's
+  category, through Hazi, Corollary D).
+- [Abe-BS] N. Abe, *A homomorphism between Bott–Samelson bimodules*, arXiv:2012.09414
+  (Assumption 1.1).
 - [Elias] B. Elias, *The two-color Soergel calculus*, Compos. Math. 152 (2016),
-  arXiv:1308.6611 (Claims 3.25, A.7; Remark 3.26; §§3–4).
+  arXiv:1308.6611 (Claims 3.25, A.7; Remark 3.26; Definition A.4; §§3–4; Appendix A).
 - [EK] B. Elias and M. Khovanov, *Diagrammatics for Soergel categories*, Int. J. Math. Math. Sci.
-  (2010), Art. ID 978635, arXiv:0902.4700 (Theorem 1; Proposition 2.9; §2.3, Rouquier complexes).
+  (2010), Art. ID 978635, arXiv:0902.4700 (Theorem 1; Proposition 2.11; §2.3, Rouquier complexes).
 - [EKr] B. Elias and D. Krasner, *Rouquier complexes are functorial over braid cobordisms*, Homology
-  Homotopy Appl. 12 (2010), arXiv:0906.4761 (Theorem 1; §4.1, §4.2).
+  Homotopy Appl. 12 (2010), arXiv:0906.4761 (Theorem 1; §5.1, §5.2).
 - [EW-Hodge] B. Elias and G. Williamson, *The Hodge theory of Soergel bimodules*, Ann. of Math. 180
-  (2014), arXiv:1212.0791 (Theorems 1.1, 1.3, 1.4; Corollary 1.2; §§3.1–3.3; Remark 3.1,
-  Remark 3.2; Theorem 3.6; Lemma 3.7; Lemmas 6.4, 6.5; Proposition 6.8; Theorem 6.9; Remark 6.10;
-  Theorems 6.19–6.21).
+  (2014), arXiv:1212.0791 (Theorems 1.1, 1.3, 1.4; Corollary 1.2; §§1.2.2, 1.2.5; §§3.1–3.3;
+  Remark 3.1, Remark 3.2; Theorem 3.6; Lemma 3.7; Corollary 4.3; Lemmas 6.4, 6.5;
+  Proposition 6.8; Theorem 6.9; Remark 6.10; Theorems 6.19–6.21).
 - [EW-SC] B. Elias and G. Williamson, *Soergel calculus*, Represent. Theory 20 (2016),
   arXiv:1309.0865 (Theorem 2.3; Lemma 2.10; Remark 2.13; Definitions 3.1, 3.5, 3.6, 3.8;
   Example 3.2; Assumption 3.7; Claim 3.9; Remarks 3.10, 3.12; Theorems 3.14, 3.15;
   Conjecture 3.16; Remark 3.17; Definitions 5.2, 5.12; Remark 5.3; Claim 5.13; Theorem 6.11;
-  Corollary 6.13; Proposition 6.22; Definition 6.23; Lemma 6.24; Theorem 6.25; Corollaries 6.26,
-  6.27; Theorem 6.28).
+  Corollary 6.13; Proposition 6.22; Definition 6.23; Lemma 6.24; Theorem 6.25; Corollaries 6.8,
+  6.26, 6.27; Theorem 6.28; Remark 6.29; §6.5).
 - [Hazi] A. Hazi, *Existence and rotatability of the two-colored Jones–Wenzl projector*,
-  arXiv:2302.14476 (Theorems A, B; Corollaries C, D; Definition 5.1; Remark 5.3; §§1–2).
+  Bull. Lond. Math. Soc. 56 (2024), arXiv:2302.14476v3, cited in the numbering of arXiv v3
+  (Theorems A, B; Corollaries C, D; relations (1)–(4); the recursion (5); Theorem 3.8; (15);
+  Definition 5.1; Remark 5.3; §§1–2, 5).
 - [Hog] M. Hogancamp, *Categorified Young symmetrizers and stable homology of torus links*, Geom.
   Topol. 22 (2018), arXiv:1505.08148 (§1.6; §2.5; Definition 2.19; §3.1;
   Definitions 3.1, 3.3, 3.5; Proposition 3.6; Corollary 3.7; Lemma 3.8; Proposition 3.10;
@@ -1438,7 +1513,7 @@ Categorification
 - [Kr] D. Krasner, *Integral HOMFLY-PT and sl(n)-link homology*, Int. J. Math. Math. Sci. (2010),
   Art. ID 896879, arXiv:0910.1790 (Claim 7; Lemma 8; Theorem 9, arXiv numbering; §2.3; §4).
 - [LW] N. Libedinsky and G. Williamson, *Standard objects in 2-braid groups*, Proc. Lond. Math. Soc.
-  108 (2014), arXiv:1205.4206 (Theorem 1.1).
+  109 (2014), arXiv:1205.4206 (Theorem 1.1; §2.2; Remark 3).
 - [Rou] R. Rouquier, *Categorification of the braid groups*, arXiv:math/0409593 (§3: Proposition
 3.2,
   Lemma 3.3, Proposition 3.4, Theorems 3.5, 3.7, Conjecture 3.8, Remark 3.9).

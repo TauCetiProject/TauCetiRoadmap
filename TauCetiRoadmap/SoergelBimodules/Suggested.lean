@@ -4,9 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
 import Mathlib
-import TauCeti.GroupTheory.Coxeter.Hecke.Basic
-import TauCeti.LinearAlgebra.SymmetricAlgebra.DividedDifference
-import TauCeti.Algebra.TemperleyLieb.Basic
+import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
 
 /-!
 # Soergel bimodules: target signatures
@@ -15,41 +13,39 @@ import TauCeti.Algebra.TemperleyLieb.Basic
 The statements here give Lean forms for the targets that are statable against the pinned Mathlib
 and Tau Ceti; discharging them finishes neither a layer nor the roadmap.
 
-The statements cover realizations of a Coxeter matrix over a commutative ring (README §0.1),
-two-colored quantum numbers and binomials with the Abe condition and Demazure surjectivity
-(Conventions 3, §0.3), regularity of the roots and the Demazure operators (§0.4), two-colored
-Temperley–Lieb algebras, two-colored Jones–Wenzl projectors and Hazi's existence theorem (§0.5), the
-Hecke algebra in Soergel's normalization with its quadratic relation (Conventions 5, §1.1), the
-Bott–Samelson bimodule `R ⊗_{R^s} R` as an ungraded bimodule with its freeness (§1.2), and the
-stabilization constants of the Euler characteristic of triply graded homology (§6.4).
+The statements cover realizations of a Coxeter matrix over a commutative ring and Demazure
+surjectivity (README §§0.1, 0.3), the regularity of the roots and the free rank-two decomposition
+of `Sym_k(X)` over the invariants of a simple reflection (§0.4), the polynomiality of the
+two-colored quantum binomials (Conventions 3), and two-colored Temperley–Lieb algebras with the
+uniqueness of two-colored Jones–Wenzl projectors and Hazi's existence theorem (§0.5).
 
 Carriers: Mathlib's `CoxeterMatrix`, `CoxeterMatrix.IsLiftable`, `SymmetricAlgebra`, `FreeAlgebra`,
-`RingQuot`, `MvPolynomial`, `FractionRing`, `LaurentPolynomial` and `LaurentSeries`; Tau Ceti's
-`CoxeterMatrix.HeckeAlgebra`, `SymmetricAlgebra.dividedDifference` and `SymmetricAlgebra.map`.
+`RingQuot`, `MvPolynomial` and `FractionRing`; Tau Ceti's `SymmetricAlgebra.map`.
 
 Not statable at the pins:
 
 * Gradings (Conventions 4): the `ℤ`-grading of `Sym_k(X)` with `X` in degree `2` is a regrading of
-  `TauCeti.SymmetricAlgebra.gradedAlgebra` that the pins do not provide, so the graded bimodules
-  `B_s` in `TauCeti.GradedBimoduleCat`, the categories `BSBim` and `SBim`, characters, the Hom
+  `TauCeti.SymmetricAlgebra.gradedAlgebra` that the pins do not provide, and the graded
+  Bott–Samelson bimodule `B_s = R ⊗_{R^s} R(1)` as an object of `TauCeti.GradedBimoduleCat` is a
+  construction of §1.2 (a graded tensor product over the graded invariant subring), not a
+  definition available at the pins; so the categories `BSBim` and `SBim`, characters, the Hom
   formula, Soergel's classification and categorification theorems (§§1.2–1.4) and Soergel's
   conjecture (§§4.2, 4.5) lack their carrier.
-* The Kazhdan–Lusztig basis `klBasis` and the bar involution of §1.1 need the Kazhdan–Lusztig
-  polynomials of the KazhdanLusztigCombinatorics roadmap, which are not in the library; hence also
-  Kazhdan–Lusztig positivity (`klPolynomial_coeff_nonneg`, §4.3) and inverse positivity (§4.4).
+* The Kazhdan–Lusztig basis and the bar involution of §1.1 need the Kazhdan–Lusztig polynomials of
+  the KazhdanLusztigCombinatorics roadmap, which are not in the library; hence also the
+  nonnegativity of the coefficients of Kazhdan–Lusztig polynomials (§4.3) and inverse
+  Kazhdan–Lusztig positivity (§4.4).
 * The diagrammatic Hecke category `𝒟` (Layer 2) needs presented graded linear monoidal categories
   (TwoKacMoodyAlgebras §§0.2–0.3).
-* Rouquier complexes (`rouquierComplex`, §3.2), the braid relations and
-  `khovanovSeidelRelations_rouquier` (§3.3), Rouquier's formula (§3.4), Hodge theory (Layer 4) and
-  faithfulness (§5.2) need the graded `B_s`; the monoidal homotopy category of §3.1 is not in
-  Mathlib.
-* Triply graded homology and `eulerChar_eq_ocneanuTrace` (Layer 6) need graded Hochschild cohomology
-  (HochschildHomologyAndHKR, KhovanovArcAlgebras) and the Rouquier complexes.
+* The Rouquier complexes (§3.2), their braid relations and the Khovanov–Seidel relations they
+  satisfy in type `A` (§3.3), Rouquier's formula (§3.4), Hodge theory (Layer 4) and faithfulness
+  (§5.2) need the graded `B_s`; the monoidal homotopy category of §3.1 is not in Mathlib.
+* Triply graded homology and the expression of its Euler characteristic through the Ocneanu trace
+  (Layer 6) need graded Hochschild cohomology (HochschildHomologyAndHKR, KhovanovArcAlgebras) and
+  the Rouquier complexes.
 -/
 
 noncomputable section
-
-open scoped TensorProduct
 
 namespace TauCetiRoadmap.SoergelBimodules
 
@@ -83,23 +79,6 @@ variable (P : Realization M k X)
 def reflection (s : B) : Module.End k X :=
   LinearMap.id - (P.coroot s).smulRight (P.root s)
 
-theorem reflection_apply (s : B) (x : X) :
-    P.reflection s x = x - P.coroot s x • P.root s := by
-  simp [reflection]
-
-/-- The reflection is an involution (README §0.1). -/
-theorem reflection_involutive (s : B) : Function.Involutive (P.reflection s) := by
-  sorry
-
-/-- `x − s(x)` is a multiple of the root, the hypothesis of the Demazure operator. -/
-theorem sub_reflection_mem_span (s : B) (x : X) :
-    x - P.reflection s x ∈ k ∙ P.root s := by
-  rw [reflection_apply, sub_sub_cancel]
-  exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
-
-/-- The Cartan matrix `a_st = α_s^∨(α_t)` (README Conventions 2). -/
-def cartan (s t : B) : k := P.coroot s (P.root t)
-
 /-- **Demazure surjectivity** (README §0.3; Elias–Williamson, Soergel calculus, Assumption 3.7):
 for every `s`, both `f ↦ f(α_s)` on `X*` and `α_s^∨` on `X` are surjective. -/
 def DemazureSurjective : Prop :=
@@ -117,22 +96,9 @@ theorem isLeftRegular_root_of_demazureSurjective [Module.Free k X] [Module.Finit
     IsLeftRegular (SymmetricAlgebra.ι k X (P.root s)) := by
   sorry
 
-/-- The **Demazure operator** `∂_s` on `Sym_k(X)` (README §0.4), given the regularity of the root:
-`α_s ∂_s(f) = f − s(f)`. -/
-def demazure (s : B) (hreg : IsLeftRegular (SymmetricAlgebra.ι k X (P.root s))) :
-    SymmetricAlgebra k X →ₗ[k] SymmetricAlgebra k X :=
-  SymmetricAlgebra.dividedDifference (P.reflection s) (P.root s)
-    (P.sub_reflection_mem_span s) hreg
-
 /-- The fixed subalgebra `R^s` of the algebra automorphism induced by `s` (README §0.4). -/
 def invariants (s : B) : Subalgebra k (SymmetricAlgebra k X) :=
   AlgHom.equalizer (SymmetricAlgebra.map k (P.reflection s)) (AlgHom.id k _)
-
-/-- `R^s` is the kernel of `∂_s` (README §0.4). -/
-theorem mem_invariants_iff_demazure_eq_zero (s : B)
-    (hreg : IsLeftRegular (SymmetricAlgebra.ι k X (P.root s))) (f : SymmetricAlgebra k X) :
-    f ∈ P.invariants s ↔ P.demazure s hreg f = 0 := by
-  sorry
 
 /-- Elias–Williamson's Claim 3.9 (README §0.4): under Demazure surjectivity, with `δ_s` a vector
 on which `α_s^∨` is `1`, every `f` is uniquely `g δ_s + h` with `g, h ∈ R^s`. -/
@@ -143,13 +109,8 @@ theorem existsUnique_decomposition [Module.Free k X] [Module.Finite k X]
       f = (gh.1 : SymmetricAlgebra k X) * SymmetricAlgebra.ι k X δ + gh.2 := by
   sorry
 
-/-- The **Bott–Samelson bimodule** `R ⊗_{R^s} R`, ungraded (README §1.2; the grading and the shift
-`(1)` are not available at the pins). -/
-abbrev bottSamelson (s : B) : Type _ :=
-  SymmetricAlgebra k X ⊗[P.invariants s] SymmetricAlgebra k X
-
-/-- `R` is free of rank two over `R^s` under Demazure surjectivity (README §0.4), so `R ⊗_{R^s} R`
-is free of rank two over each factor (README §1.2). -/
+/-- `R` is free of rank two over `R^s` under Demazure surjectivity (README §0.4), so
+`R ⊗_{R^s} R` is free of rank two over each factor (README §1.2). -/
 theorem free_finrank_invariants [Module.Free k X] [Module.Finite k X] [Nontrivial k]
     (h : P.DemazureSurjective) (s : B) :
     Module.Free (P.invariants s) (SymmetricAlgebra k X) ∧
@@ -160,14 +121,14 @@ end Realization
 
 end Realization
 
-/-! ## Two-colored quantum numbers and the Abe condition -/
+/-! ## Two-colored quantum numbers and binomials -/
 
 section QuantumNumbers
 
 variable {R : Type*} [CommRing R]
 
 /-- The pair `([n]_s, [n]_t)` of two-colored quantum numbers with `[2]_s = x`, `[2]_t = y`
-(README Conventions 3; Hazi (2.1)): `[0] = 0`, `[1] = 1`, `[n+1]_s = [2]_s [n]_t − [n−1]_s` and
+(README Conventions 3; Hazi (5)): `[0] = 0`, `[1] = 1`, `[n+1]_s = [2]_s [n]_t − [n−1]_s` and
 `[n+1]_t = [2]_t [n]_s − [n−1]_t`. -/
 def twoColoredQuantumNumber (x y : R) : ℕ → R × R
   | 0 => (0, 0)
@@ -175,11 +136,6 @@ def twoColoredQuantumNumber (x y : R) : ℕ → R × R
   | n + 2 =>
     (x * (twoColoredQuantumNumber x y (n + 1)).2 - (twoColoredQuantumNumber x y n).1,
       y * (twoColoredQuantumNumber x y (n + 1)).1 - (twoColoredQuantumNumber x y n).2)
-
-/-- `[3]_s = [2]_s [2]_t − 1` (README §0.1 Check). -/
-theorem twoColoredQuantumNumber_three (x y : R) :
-    (twoColoredQuantumNumber x y 3).1 = x * y - 1 := by
-  sorry
 
 /-- The universal ring `ℤ[x_s, x_t]` of the two-colored quantum numbers. -/
 abbrev UnivRing : Type := MvPolynomial (Fin 2) ℤ
@@ -192,7 +148,7 @@ def twoColoredBinomialFrac (n j : ℕ) : FractionRing UnivRing :=
     ∏ i ∈ Finset.range j, algebraMap UnivRing (FractionRing UnivRing)
       (twoColoredQuantumNumber (MvPolynomial.X 0) (MvPolynomial.X 1) (i + 1)).1
 
-/-- The two-colored binomials are polynomials (Hazi §2). -/
+/-- The two-colored binomials are polynomials (README Conventions 3; Hazi §1). -/
 theorem exists_twoColoredBinomial (n j : ℕ) (hj : j ≤ n) :
     ∃ p : UnivRing, algebraMap UnivRing (FractionRing UnivRing) p = twoColoredBinomialFrac n j := by
   sorry
@@ -203,17 +159,6 @@ def BinomialValue (n j : ℕ) (x y c : R) : Prop :=
   ∃ p : UnivRing, algebraMap UnivRing (FractionRing UnivRing) p = twoColoredBinomialFrac n j ∧
     MvPolynomial.eval₂ (Int.castRingHom R) ![x, y] p = c
 
-variable {B k X : Type*} {M : CoxeterMatrix B} [CommRing k] [AddCommGroup X] [Module k X]
-
-/-- The **Abe condition** (README Conventions 3; Hazi Definition 5.1 (iii)): for distinct `s, t`
-with `m_st` finite, `[m_st choose j]_s = [m_st choose j]_t = 0` for `1 ≤ j ≤ m_st − 1`, where
-`[2]_s = a_st` and `[2]_t = a_ts`; the `t`-colored binomial is the `s`-colored one with the colors
-exchanged. -/
-def Realization.AbeCondition (P : Realization M k X) : Prop :=
-  ∀ s t, s ≠ t → M s t ≠ 0 → ∀ j, 1 ≤ j → j + 1 ≤ M s t →
-    BinomialValue (M s t) j (P.cartan s t) (P.cartan t s) 0 ∧
-      BinomialValue (M s t) j (P.cartan t s) (P.cartan s t) 0
-
 end QuantumNumbers
 
 /-! ## Two-colored Temperley–Lieb algebras -/
@@ -223,7 +168,7 @@ section TwoColoredTL
 variable (R : Type*) [CommRing R] (x y : R) (n : ℕ)
 
 /-- The loop value `−[2]` at the generator with zero-based index `i`: `−[2]_s` for `i` even
-(prose index `i + 1` odd) and `−[2]_t` for `i` odd (README §0.5; Hazi (1.1)–(1.2)). -/
+(prose index `i + 1` odd) and `−[2]_t` for `i` odd (README §0.5; Hazi (1)–(2)). -/
 def loopValue (i : ℕ) : R := if i % 2 = 0 then -x else -y
 
 /-- The relations of the two-colored Temperley–Lieb algebra `2TL_R(ₛn)` (README §0.5). -/
@@ -279,71 +224,5 @@ theorem exists_isJonesWenzl_iff [Nontrivial R] :
 end TwoColoredTemperleyLieb
 
 end TwoColoredTL
-
-/-! ## Layer 1: the Hecke algebra in Soergel's normalization -/
-
-section Hecke
-
-open LaurentPolynomial
-
-variable {B : Type*} (M : CoxeterMatrix B)
-
-/-- The quadratic parameter `v⁻¹ − v` (README Conventions 5). -/
-abbrev heckeParam : LaurentPolynomial ℤ := T (-1) - T 1
-
-/-- The Hecke algebra in Soergel's normalization, `H_s² = (v⁻¹ − v) H_s + 1` (README Conventions 5),
-Tau Ceti's Iwahori–Hecke algebra at the parameter `v⁻¹ − v`. -/
-abbrev Hecke : Type _ := M.HeckeAlgebra heckeParam
-
-/-- `(H_s − v⁻¹)(H_s + v) = 0` (README §1.1). -/
-theorem hecke_quadratic (s : B) :
-    (CoxeterMatrix.HeckeAlgebra.T M heckeParam s - algebraMap (LaurentPolynomial ℤ) (Hecke M) (T (-1))) *
-      (CoxeterMatrix.HeckeAlgebra.T M heckeParam s + algebraMap (LaurentPolynomial ℤ) (Hecke M) (T 1)) = 0 := by
-  sorry
-
-/-- `b_s = H_s + v` satisfies `b_s² = (v + v⁻¹) b_s` (README §1.1). -/
-theorem klBasis_simple_sq (s : B) :
-    (CoxeterMatrix.HeckeAlgebra.T M heckeParam s + algebraMap (LaurentPolynomial ℤ) (Hecke M) (T 1)) ^ 2 =
-      (T 1 + T (-1) : LaurentPolynomial ℤ) •
-        (CoxeterMatrix.HeckeAlgebra.T M heckeParam s + algebraMap (LaurentPolynomial ℤ) (Hecke M) (T 1)) := by
-  sorry
-
-end Hecke
-
-/-! ## Layer 6: the stabilization constants of the Euler characteristic -/
-
-section EulerCharacteristic
-
-/-- The coefficient ring `ℤ[a, a⁻¹]((q))` of Euler characteristics (README Conventions 8, §6.4). -/
-abbrev EulerRing : Type := LaurentSeries (LaurentPolynomial ℤ)
-
-/-- The variable `a` (Hochschild degree). -/
-def varA : EulerRing := HahnSeries.C (LaurentPolynomial.T 1)
-
-/-- The variable `q` (internal degree). -/
-def varQ : EulerRing := HahnSeries.single 1 1
-
-/-- The inverse `q⁻¹`. -/
-def varQInv : EulerRing := HahnSeries.single (-1) 1
-
-/-- The unknot value `U = (1 + q⁻²a)/(1 − q²)` (README §6.1). -/
-def unknot : EulerRing := (1 + varQInv ^ 2 * varA) * Ring.inverse (1 - varQ ^ 2)
-
-/-- The Markov parameter `z = −q⁻¹(1 − q²)/(1 + q⁻²a)` (README §6.4). -/
-def markovParam : EulerRing :=
-  -varQInv * (1 - varQ ^ 2) * Ring.inverse (1 + varQInv ^ 2 * varA)
-
-/-- `U z = −q⁻¹`, so positive stabilization multiplies the Euler characteristic by
-`(−q) U z = 1` (README §6.4). -/
-theorem unknot_mul_markovParam : unknot * markovParam = -varQInv := by
-  sorry
-
-/-- `U (z − (q − q⁻¹)) = q⁻³a`, so negative stabilization multiplies the Euler characteristic by
-`(−q)⁻¹ U (z − (q − q⁻¹)) = −q⁻⁴a` (README §6.4). -/
-theorem unknot_mul_markovParam_sub :
-    unknot * (markovParam - (varQ - varQInv)) = varQInv ^ 3 * varA := by
-  sorry
-
-end EulerCharacteristic
 
 end TauCetiRoadmap.SoergelBimodules
