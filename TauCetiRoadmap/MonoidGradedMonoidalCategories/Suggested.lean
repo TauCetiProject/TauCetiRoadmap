@@ -13,7 +13,7 @@ README.md is definitive. The scalar category, naturality, zero-valued
 character, composition and explicit all-slot cocycle normalization have complete
 proofs. Invertibility is also proved by an explicit natural inverse and
 a constant ULift(k) test object. The remaining admitted forms specify all monoidal identity
-endomorphisms, homogeneous-line dualizability and strong
+endomorphism classification, homogeneous-line dualizability and strong
 pushforward on native all-graded modules. The finite-total normalized carrier,
 its automorphisms, duals and gauge changes are consumed from TauCeti.
 The full unnormalized category/equivalence headlines require the extended
@@ -22,7 +22,7 @@ unitor data of README3.1 and are not asserted by this file's scalar formulas.
 
 namespace TauCetiRoadmap.MonoidGradedMonoidalCategories
 
-open CategoryTheory
+open CategoryTheory MonoidalCategory
 
 universe u v
 
@@ -148,9 +148,27 @@ noncomputable instance monoidGradedMonoidal (k S : Type u) [Field k] [Monoid S]
     [DecidableEq S] : MonoidalCategory (MonoidGraded k S) := inferInstance
 
 /-- Every multiplicative scalar character gives a monoidal transformation. -/
-theorem diagonalNat_monoidal {k S : Type u} [Field k] [Monoid S] [DecidableEq S]
-    (χ : S →* k) : NatTrans.IsMonoidal (diagonalNat χ) := by
-  sorry
+theorem diagonalNat_monoidal {k S : Type u} [Field k] [Monoid S]
+    [DecidableEq S] (χ : S →* k) : NatTrans.IsMonoidal (diagonalNat χ) := by
+  constructor
+  · change (diagonalNat χ).app (𝟙_ (MonoidGraded k S)) = 𝟙 _
+    funext s
+    by_cases hs : s = 0
+    · subst s; ext v; simp [diagonalNat]
+    · apply (GradedObject.Monoidal.isInitialTensorUnitApply s hs).hom_ext
+  · intro V W
+    change (diagonalNat χ).app (V ⊗ W) = (diagonalNat χ).app V ⊗ₘ (diagonalNat χ).app W
+    funext s
+    apply GradedObject.Monoidal.tensorObj_ext
+    intro i j hij
+    change GradedObject.Monoidal.ιTensorObj V W i j s hij ≫
+        (diagonalNat χ).app (V ⊗ W) s =
+      GradedObject.Monoidal.ιTensorObj V W i j s hij ≫
+        GradedObject.Monoidal.tensorHom ((diagonalNat χ).app V) ((diagonalNat χ).app W) s
+    rw [GradedObject.Monoidal.ι_tensorHom]
+    apply ModuleCat.MonoidalCategory.tensor_ext
+    intro x y
+    simp [diagonalNat, ← TensorProduct.smul_tmul', smul_smul, ← hij, map_mul, mul_comm]
 
 /-- All monoidal endomorphisms, including noninvertible ones, are scalar characters. -/
 theorem monoidalNat_character {k S : Type u} [Field k] [Monoid S] [DecidableEq S]

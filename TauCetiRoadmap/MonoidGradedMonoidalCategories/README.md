@@ -140,7 +140,9 @@ of the direct-sum functor and prove its strong comparison for this field case.
 ### 2.2 All monoidal endomorphisms of the identity
 
 Source: EGNO Example 2.5.6, p.33. Native acceptance forms are
-`diagonalNat_monoidal` and `monoidalNat_character`.
+`diagonalNat_monoidal` and `monoidalNat_character`. The first now has a
+completed native proof, using the coproduct summand inclusions and pure
+tensors for its tensor equation. The full classification remains a target.
 
 Classify **endomorphisms**, not just automorphisms:
 `End_⊗(Id_{Vec_S}) ≅ (S →* k)` as multiplicative monoids.
@@ -169,7 +171,7 @@ The converse tests the constant graded object ULift(k), so the stated
 module universe is max u v when the coefficient field lives in u.
 `diagonalNat_isIso_group` proves every group-grading character is invertible;
 `degreeZeroCharacter_not_isIso` gives the positive-degree projection counterexample.
-Four admitted monoidal-character/duality/pushforward signatures remain.
+Three admitted character-classification/duality/pushforward signatures remain.
 
 ### 2.3 Invertibility and the group boundary
 
