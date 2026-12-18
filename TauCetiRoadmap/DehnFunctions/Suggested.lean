@@ -13,12 +13,19 @@ The definitions `symmRel`, `IsConjRelDecomp`, `area`, `kerBall` and `dehn` are t
 pull request #42005, where they live in the namespace `Group.Presentation`; here they take the
 presentation as an explicit argument.
 
-Stated here: area and the Dehn function (§§1.1–1.2); the comparison of functions (§2.1);
-independence of the presentation (§3.1); the cocycle lower bound (§4.2), with the group ring
-unfolded to finitely supported functions `G →₀ ℤ`; the Dehn functions of `ℤ²` and `BS(1, 2)`
-(§§5.3–5.4), for any presentation with the given relator; the word problem (§6.2).
+Stated here: area and the Dehn function (§§1.1–1.2); the comparison of functions (§2.1); the
+comparison lemma and independence of the presentation (§3.1); the cocycle lower bound (§4.2),
+with the group ring unfolded to finitely supported functions `G →₀ ℤ`; presentations without
+relators and finite groups (§§5.1–5.2); the Dehn functions of `ℤ²` and `BS(1, 2)` (§§5.3–5.4),
+for any presentation with the given relator; bounded conjugating elements and the word problem
+(§§6.1–6.2).
 
-Not stated here: quasi-isometry invariance (§3.3), whose statement needs QuasiIsometries §5.1.
+Not stated here: quasi-isometry invariance (§3.3), since `Group.QuasiIsometric` is
+QuasiIsometries §5.1 and neither Mathlib nor Tau Ceti has quasi-isometries at the pins. Transport
+of area (§1.3), polynomials and exponentials (§2.2), short relators (§3.2) and chains (§4.1) are
+lemmas for other sections; they lack no carrier and are left to the README, as are the
+constructions `ofPresentedGroup` (§1.3), `presentationOfNormLE` (§3.2), `foxCocycle` (§4.2) and
+`BaumslagSolitar` (§5.4).
 -/
 
 namespace TauCetiRoadmap.DehnFunctions
@@ -99,6 +106,16 @@ theorem DehnLE.trans {f g h : ℕ → ℕ} (hfg : DehnLE f g) (hgh : DehnLE g h)
 
 /-! ## Layer 3: invariance -/
 
+/-- **The comparison lemma** (§3.1). Homomorphisms `φ`, `ψ` between the free groups that map
+kernel to kernel, with `ψ ∘ φ` the identity modulo the kernel of `Q`, give `Q.dehn ≼ P.dehn`. -/
+theorem dehn_dehnLE_of_hom {H β : Type*} [Group H] [DecidableEq α] [DecidableEq β] [Finite α]
+    [Finite β] (P : Group.Presentation G α) (Q : Group.Presentation H β) (hP : P.rel.Finite)
+    (φ : FreeGroup β →* FreeGroup α) (ψ : FreeGroup α →* FreeGroup β)
+    (hφ : ∀ w ∈ Q.lift.ker, φ w ∈ P.lift.ker) (hψ : ∀ r ∈ P.rel, ψ r ∈ Q.lift.ker)
+    (hψφ : ∀ b : β, (FreeGroup.of b)⁻¹ * ψ (φ (FreeGroup.of b)) ∈ Q.lift.ker) :
+    DehnLE (dehn Q) (dehn P) := by
+  sorry
+
 /-- Two finite presentations of one group have equivalent Dehn functions (§3.1). -/
 theorem dehnEquiv_dehn {β : Type*} [DecidableEq α] [DecidableEq β] [Finite α] [Finite β]
     (P : Group.Presentation G α) (Q : Group.Presentation G β) (hP : P.rel.Finite)
@@ -126,6 +143,15 @@ theorem le_area_of_injective {V : Type*} [AddCommGroup V] [DistribMulAction G V]
 
 /-! ## Layer 5: examples -/
 
+/-- A presentation without relators has Dehn function `0` (§5.1). -/
+theorem dehn_eq_zero_of_rel_eq_empty [DecidableEq α] [Finite α] (P : Group.Presentation G α)
+    (hP : P.rel = ∅) : dehn P = 0 := by
+  sorry
+
+/-- A finite group has Dehn function `0`, up to `≃` (§5.2). -/
+theorem isDehnFunction_zero_of_finite [Finite G] : IsDehnFunction G 0 := by
+  sorry
+
 /-- In a presentation `⟨a, b | a b a⁻¹ b⁻¹⟩`, the commutator of `aⁿ` and `bⁿ` has area `n²`
 (§5.3). -/
 theorem area_commutator_pow (P : Group.Presentation G (Fin 2))
@@ -149,6 +175,16 @@ theorem dehnEquiv_dehn_two_pow (P : Group.Presentation G (Fin 2))
   sorry
 
 /-! ## Layer 6: the word problem -/
+
+/-- A word of area `N` is a product of at most `N` conjugates `u * r * u⁻¹` of relators and
+inverse relators with `u` of norm at most `M * N + FreeGroup.norm w`, where `M` bounds the norms
+of the relators (§6.1). -/
+theorem exists_isConjRelDecomp_norm_le [DecidableEq α] (P : Group.Presentation G α) {M N : ℕ}
+    (hM : ∀ r ∈ P.rel, FreeGroup.norm r ≤ M) {w : FreeGroup α} (hN : area P w = N) :
+    ∃ l : List (FreeGroup α), IsConjRelDecomp P w l ∧ l.length ≤ N ∧
+      ∀ x ∈ l, ∃ u, ∃ r ∈ symmRel P,
+        FreeGroup.norm u ≤ M * N + FreeGroup.norm w ∧ x = u * r * u⁻¹ := by
+  sorry
 
 /-- For a finite presentation, the word problem is decidable iff the Dehn function has a
 computable upper bound, iff the Dehn function is computable (§6.2). -/

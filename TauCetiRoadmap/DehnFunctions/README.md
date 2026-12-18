@@ -37,6 +37,9 @@ Neighbours:
 - **QuasiIsometries** supplies word lengths, quasi-isometries of groups and change of generators.
 - **Tau Ceti's group cohomology** supplies 1-cocycles on free groups with prescribed values on
   the generators, which are Fox's free derivatives; Layer 4 turns them into lower bounds for area.
+- **Tau Ceti's graphs of groups** have the Baumslag–Solitar relator over `Bool`
+  (`TauCeti.GraphOfGroups.baumslagSolitarRelator`); §5.4 says how its presentation over `Fin 2`
+  relates to it.
 - **FreeGroupsAndLimitGroups** specified the primitive recursive operations on words that Tau
   Ceti has; Layer 6 uses them for the word problem.
 - **HyperbolicGroups** proves that hyperbolic groups have `δ ≼ n`, on the definitions of Layers 1
@@ -152,7 +155,7 @@ with generators `PresentedGroup.of` and relators `rels`. Prove:
 - `FreeGroup.norm_map_le`: if `FreeGroup.norm (φ (FreeGroup.of a)) ≤ K` for all `a`, then
   `FreeGroup.norm (φ w) ≤ K * FreeGroup.norm w`.
 
-*Needs:* §1.1; Mathlib `PresentedGroup`, `PresentedGroup.of`, `FreeGroup.lift`.
+*Needs:* §1.1; Mathlib `PresentedGroup`, `PresentedGroup.of`, `FreeGroup.lift`, `FreeGroup.norm`.
 
 **Checks.**
 
@@ -177,7 +180,8 @@ For `f g : ℕ → ℕ` define
 Prove:
 - `DehnLE` is reflexive; `f ≤ g` pointwise implies `DehnLE f g`;
 - for monotone `g`, the set of constants `C` that work is upward closed;
-- transitivity: `DehnLE f g` and `DehnLE g h` imply `DehnLE f h` when `h` is monotone;
+- transitivity (`DehnLE.trans`): `DehnLE f g` and `DehnLE g h` imply `DehnLE f h` when `h` is
+  monotone;
 - hence `DehnEquiv` is an equivalence relation on monotone functions;
 - `DehnLE f 0` iff `f n ≤ C * n + C` for some `C` and all `n`; hence all functions of at most
   linear growth are equivalent to each other and to `0` (clayMargalit17, Office Hour 8,
@@ -258,8 +262,8 @@ presented iff there is `k` such that `P.lift.ker` is the normal closure of
 `{w ∈ P.lift.ker | FreeGroup.norm w ≤ k}`, and that the presentation with these relators,
 `Group.Generators.presentationOfNormLE P k`, is then finite.
 
-*Needs:* Mathlib `Group.IsFinitelyPresented`, `FreeGroup.norm`; Tau Ceti
-`Group.IsFinitelyPresented.isFinitelyNormallyGenerated_ker`.
+*Needs:* Mathlib `Group.Generators`, `Group.Presentation`, `Group.IsFinitelyPresented`,
+`FreeGroup.norm`; Tau Ceti `Group.IsFinitelyPresented.isFinitelyNormallyGenerated_ker`.
 
 **Checks.**
 
@@ -299,8 +303,8 @@ bounded norm, as in §3.1, because `v (u h)` is at bounded distance from `h`.
 
 ### Dependencies
 
-Layers 1–2; QuasiIsometries §§1.4, 3.3, 5.1; Mathlib `Group.IsFinitelyPresented`; Tau Ceti
-`Group.IsFinitelyPresented.isFinitelyNormallyGenerated_ker`.
+Layers 1–2; QuasiIsometries §§1.4, 3.3, 5.1; Mathlib `Group.Generators`,
+`Group.IsFinitelyPresented`; Tau Ceti `Group.IsFinitelyPresented.isFinitelyNormallyGenerated_ker`.
 
 ## Layer 4: lower bounds from cocycles
 
@@ -334,7 +338,9 @@ Prove:
 
 Prove (`le_area_of_injective`): suppose the map `(P.rel →₀ MonoidAlgebra ℤ G) → V`,
 `c ↦ ∑ r, c r • f r`, is injective. If `w ∈ P.lift.ker` and `f w = ∑ r, c r • f r`, then
-`∑ r, ‖c r‖₁ ≤ P.area w`.
+`∑ r, ‖c r‖₁ ≤ P.area w`. `Suggested.lean` states it with the representation given as a
+`DistribMulAction G V`, the cocycle identity written out, and `MonoidAlgebra ℤ G` unfolded to
+`G →₀ ℤ`, so that `c r • f r` is the sum of the `c r g • g • f r` over `g`.
 
 Define the **Fox cocycle** `Group.Presentation.foxCocycle P x`, for `x : α`: the 1-cocycle with
 values in `MonoidAlgebra ℤ G`, for left multiplication through `P.lift`, taking the value `1` at
@@ -364,8 +370,9 @@ Layer 1; Mathlib `groupCohomology.cocycles₁`, `Representation`; Tau Ceti
 
 ### 5.1 Presentations without relators
 
-Prove that a presentation `P` with `P.rel = ∅` has `P.area w = ⊤` for `w ≠ 1` and `P.dehn = 0`,
-and that `Group.IsDehnFunction (FreeGroup (Fin n)) 0` for every `n`.
+Prove that a presentation `P` with `P.rel = ∅` has `P.area w = ⊤` for `w ≠ 1` and `P.dehn = 0`
+(`dehn_eq_zero_of_rel_eq_empty`), and that `Group.IsDehnFunction (FreeGroup (Fin n)) 0` for every
+`n`.
 
 *Needs:* §§1.2, 3.1.
 
@@ -378,8 +385,8 @@ and that `Group.IsDehnFunction (FreeGroup (Fin n)) 0` for every `n`.
 
 Prove that for a finite group `G` the presentation with generators the elements of `G` and
 relators `of g * of h * (of (g * h))⁻¹` is a presentation of `G` through Mathlib's
-`FreeGroup.prod`, with `dehn n ≤ 3 * n`. Deduce `Group.IsDehnFunction G 0` (clayMargalit17,
-Office Hour 8, Exercise 3).
+`FreeGroup.prod`, with `dehn n ≤ 3 * n`. Deduce `Group.IsDehnFunction G 0`
+(`isDehnFunction_zero_of_finite`; clayMargalit17, Office Hour 8, Exercise 3).
 
 *Proof sketch.* Replacing a letter `(of g)⁻¹` by `of g⁻¹` costs two relators, one of them the
 relator `of 1 * of 1 * (of 1)⁻¹`; a word of `n` letters `of gᵢ` is then merged to `of 1` by
@@ -397,9 +404,14 @@ Let `P` be the presentation of `Multiplicative (ℤ × ℤ)` with generators `a 
 `b ↦ (0, 1)`, indexed by `Fin 2`, and the relator `a * b * a⁻¹ * b⁻¹`. Prove:
 - it is a presentation: the kernel of `FreeGroup (Fin 2) →* Multiplicative (ℤ × ℤ)` is the normal
   closure of the commutator of the generators;
-- `P.area (aⁿ * bⁿ * a⁻ⁿ * b⁻ⁿ) = n ^ 2`;
+- `P.area (aⁿ * bⁿ * a⁻ⁿ * b⁻ⁿ) = n ^ 2` (`area_commutator_pow`);
 - `P.dehn n ≤ n ^ 2 / 4`, and `k ^ 2 ≤ P.dehn (4 * k)`;
 - `Group.IsDehnFunction (Multiplicative (ℤ × ℤ)) (· ^ 2)`.
+
+`Suggested.lean` states the second item and `Group.DehnEquiv P.dehn (· ^ 2)`
+(`dehnEquiv_dehn_sq`) for every `P : Group.Presentation G (Fin 2)` with
+`P.rel = {a * b * a⁻¹ * b⁻¹}`, where `a` and `b` are the generators `0` and `1` of the free group;
+with the first item this gives the last.
 
 *Proof sketch.* For the lower bound apply §4.2 to `foxCocycle P a`: its value at the relator is
 `1 - b`, right multiplication by which is injective, and its value at `aⁿ bⁿ a⁻ⁿ b⁻ⁿ` is
@@ -421,13 +433,23 @@ it is freely trivial. (clayMargalit17, Office Hour 8, §8.2 and Exercise 5.)
 
 Define `BaumslagSolitar m n`, for integers `m, n`, as the group presented by generators `a`, `s`,
 indexed by `Fin 2`, and the relator `s⁻¹ * a ^ m * s * a ^ (-n)`, with its presentation
-`BaumslagSolitar.presentation m n` (§1.3). For `(m, n) = (1, 2)` prove:
+`BaumslagSolitar.presentation m n` (§1.3). Tau Ceti has the relator
+`TauCeti.GraphOfGroups.baumslagSolitarRelator m n : FreeGroup Bool`, the word
+`t * a ^ n * t⁻¹ * a ^ (-m)` with `a = false` and `t = true`, and results on the group it
+presents. With `s` for `t`, the relator here is a conjugate of the inverse of that one, so the
+two presentations have the same normal closure and the same areas; the copy over `Fin 2` is the
+index type that `Group.IsDehnFunction` asks for. For `(m, n) = (1, 2)` prove:
 - there is a homomorphism to `GL (Fin 2) ℚ` with `a ↦ !![1, 1; 0, 1]` and `s ↦ !![1/2, 0; 0, 1]`;
   hence `a` has infinite order and the elements `aⁱ * s⁻ʲ`, for `i : ℤ` and `j : ℕ`, are pairwise
   distinct;
 - for `wₖ = [s⁻ᵏ a sᵏ, a]`, of norm `4k + 4`: `2 ^ (k + 1) - 2 ≤ area wₖ`;
 - `dehn n ≤ n ^ 2 * 2 ^ n`;
 - `Group.IsDehnFunction (BaumslagSolitar 1 2) (2 ^ ·)` (clayMargalit17, Theorem 8.8).
+
+`Suggested.lean` states `Group.DehnEquiv P.dehn (2 ^ ·)` (`dehnEquiv_dehn_two_pow`) for every
+`P : Group.Presentation G (Fin 2)` with `P.rel = {s⁻¹ * a * s * a⁻²}`, where `a` and `s` are the
+generators `0` and `1` of the free group; for `BaumslagSolitar.presentation 1 2` this gives the
+last item.
 
 *Proof sketch.* Lower bound: apply §4.2 to `foxCocycle P s`. Its value at the relator is
 `s⁻¹ a - s⁻¹ = s⁻¹ (a - 1)`, and right multiplication by it is injective because `a` has infinite
@@ -465,7 +487,7 @@ the boundary word of a planar diagram with at most `N` faces and at most `M N + 
 each face is reached from the base point by a path in the diagram (lyndonSchupp77, Chapter V,
 §1; gersten93, where it is the inequality between isodiametric and isoperimetric functions).
 
-*Needs:* §1.1.
+*Needs:* §1.1; Mathlib `FreeGroup.norm`.
 
 **Checks.**
 
@@ -587,8 +609,6 @@ free-group words.
   Theorems 8.2, 8.6, 8.7 and 8.8, Exercises 3, 5 and 11.
 - **alonso90.** J. M. Alonso, *Inégalités isopérimétriques et quasi-isométries*, C. R. Acad. Sci.
   Paris Sér. I Math. 311 (1990), 761–764.
-- **bridson02.** M. R. Bridson, *The geometry of the word problem*, in *Invitations to Geometry
-  and Topology*, Oxford University Press (2002), 29–91.
 - **fox53.** R. H. Fox, *Free differential calculus. I. Derivation in the free group ring*, Ann.
   of Math. 57 (1953), 547–560.
 - **gersten92.** S. M. Gersten, *Dehn functions and `l₁`-norms of finite presentations*, in
