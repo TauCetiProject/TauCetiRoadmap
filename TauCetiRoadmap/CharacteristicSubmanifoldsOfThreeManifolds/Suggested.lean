@@ -13,7 +13,7 @@ import TauCeti.Topology.Homotopy.Isotopy.Basic
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states some of the
 roadmap's headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together
-with the one definition they need, and it is read as suggested forms, never as an exhaustive
+with the two definitions they need, and it is read as suggested forms, never as an exhaustive
 checklist.
 
 The carriers are Tau Ceti's: closed `3`-manifolds as in `TauCeti.JSJTheorem` (a compact connected
@@ -33,12 +33,15 @@ excellent knots in closed manifolds (§8.2) and Bonahon's uniqueness of genus-on
 lens spaces (§9.1).
 
 The following headline theorems are not stated here, each for the reason given.
-- Everything about compact manifolds with nonempty boundary whose statement needs boundary
-  components, properly embedded surfaces with boundary, boundary patterns or regluing (the
-  annulus theorem, the `I`-bundle theorem, the characteristic submanifold relative to the
-  boundary with Calegari–Freedman–Walker's Definition 4.4, Johannson's homotopy equivalence
-  theorem, the union lemma of §3.3): the pins have no boundary components as manifolds, no cut
-  manifolds and no regluing of `3`-manifolds along surfaces of higher genus.
+- The theorems about compact manifolds with nonempty boundary (the annulus theorem, the
+  `I`-bundle theorem, the characteristic submanifold relative to the boundary with
+  Calegari–Freedman–Walker's Definition 4.4, Johannson's homotopy equivalence theorem, the union
+  lemma of §3.3). The boundary `(𝓡∂ 3).boundary M` of a manifold modelled on
+  `EuclideanHalfSpace 3` is available, and a boundary component can be given as the image of a
+  closed surface, so the hypothesis of the `I`-bundle theorem is expressible; its twisted
+  conclusion needs an `I`-bundle carrier, which the pins lack, and the other theorems need
+  properly embedded surfaces with boundary, boundary patterns, cut manifolds or regluing of
+  `3`-manifolds along surfaces of higher genus, which the pins also lack.
 - The characteristic submanifold of a closed manifold and the enclosing theorem (§§6.1–6.3): the
   pins have no Seifert fibred submanifold with its frontier, only Seifert fibred open subsets.
 - Myers' anannularity clause: in the open complement of a knot there is no boundary for a
