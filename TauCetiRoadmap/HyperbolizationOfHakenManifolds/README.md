@@ -1170,29 +1170,32 @@ and the conclusion is §§7.4–7.5 instead.
 
 ### 9.2 Equivariant surfaces and finite group actions
 
-Let a finite group `H` act smoothly on a compact orientable irreducible 3-manifold `N`, preserving
-a compact subsurface `F ⊆ ∂N`. Prove the **equivariant Dehn's lemma, loop theorem, sphere, annulus
-and torus theorems**: if `F` is compressible in `N` there is a compressing disc `D` with every
-translate `hD` equal to `D` or disjoint from it; if `N` contains an essential sphere, an essential
-annulus with boundary in `F`, or an essential torus, there is one with the same property (Meeks and
-Yau, *The equivariant Dehn's lemma and loop theorem*, Comment. Math. Helv. 56 (1981), and *The
-classical Plateau problem and the topology of three-dimensional manifolds*, Topology 21 (1982);
-Dunwoody, *An equivariant sphere theorem*, Bull. London Math. Soc. 17 (1985), for spheres; Meeks and
-Scott, *Finite group actions on 3-manifolds*, Invent. Math. 86 (1988), and Jaco–Rubinstein, *PL
-minimal surfaces in 3-manifolds*, Adv. Math. 73 (1989), for tori). These are the forms used by Otal
-(*Thurston's hyperbolization of Haken manifolds*, Proposition 7.5 and the proof of the Gluing
-theorem in §8) and by Morgan (Propositions 14.3 and 16.2). Route, after Jaco–Rubinstein: fix an
+Let a finite group `H` act smoothly on a compact orientable irreducible 3-manifold `N`, preserving a
+compact subsurface `F ⊆ ∂N`. Prove the **equivariant Dehn's lemma, loop theorem, sphere, annulus and
+torus theorems**: if `F` is compressible in `N` there is a compressing disc `D` with every translate
+`hD` equal to `D` or disjoint from it; if `N` contains an essential sphere, an essential annulus
+with boundary in `F`, or an essential torus, there is one with the same property (Meeks and Yau,
+*The equivariant Dehn's lemma and loop theorem*, Comment. Math. Helv. 56 (1981), and *The classical
+Plateau problem and the topology of three-dimensional manifolds*, Topology 21 (1982); Dunwoody, *An
+equivariant sphere theorem*, Bull. London Math. Soc. 17 (1985), for spheres; Meeks and Scott,
+*Finite group actions on 3-manifolds*, Invent. Math. 86 (1986), and Jaco and Rubinstein, *PL minimal
+surfaces in 3-manifolds*, J. Differential Geom. 27 (1988), and *PL equivariant surgery and invariant
+decompositions of 3-manifolds*, Adv. Math. 73 (1989), 149–191, for tori). These are the forms used
+by Otal (*Thurston's hyperbolization of Haken manifolds*, Proposition 7.5 and the proof of the
+Gluing theorem in §8) and by Morgan (Propositions 14.3 and 16.2). Route, after the second
+Jaco–Rubinstein paper (not read for this roadmap; the steps below are the roadmap's summary): fix an
 `H`-invariant triangulation of `N`, lifted from a triangulation of the quotient orbifold; among
 essential surfaces of the given kind in normal form take one, `S`, of least PL area; if a translate
-`hS ≠ S` meets `S`, exchange and roundoff along `S ∩ hS` give a surface of the same kind and
-smaller area, one of the pieces staying essential by the innermost-curve and outermost-arc
-arguments.
+`hS ≠ S` meets `S`, exchange and roundoff along `S ∩ hS` give a surface of the same kind and smaller
+area, one of the pieces staying essential by the innermost-curve and outermost-arc arguments.
 
 Prove the **conjugacy of finite group actions** in the form used below: if a finite group `H` acts
 on a compact orientable irreducible Haken `N` by two actions with every point stabilizer generated
 by reflections in at most three planes, and each `h ∈ H` acts by homotopic maps in the two actions,
-then the actions are conjugate by a diffeomorphism homotopic to the identity (Zimmermann, *Das
-Nielsensche Realisierungsproblem für hinreichend große 3-Mannigfaltigkeiten*, Math. Z. 180 (1982)).
+then the actions are conjugate by a diffeomorphism homotopic to the identity. The main theorem of
+Zimmermann, *Das Nielsensche Realisierungsproblem für hinreichend große 3-Mannigfaltigkeiten*, Math.
+Z. 180 (1982), 349–359, is the realization (existence) statement; the uniqueness used here is not
+attributed to a specific statement of that paper, which was not read, and rests on the route alone.
 Route: an `H`-invariant hierarchy from the equivariant theorems above, along which the relative
 Waldhausen theorem (GeometricTopology §8.3.1, item 2) is applied equivariantly piece by piece,
 ending with balls on which the stabilizers act by reflections.
@@ -1201,9 +1204,11 @@ ending with balls on which the stabilizers act by reflections.
 - *Fundamental domains.* For the group `(ℤ/2)^k` of a right-angled pattern, an invariant essential
   torus has as fundamental domain a torus, an annulus with boundary in one mirror or a disc crossing
   four edges (Otal, proof of Proposition 7.5); these are the Euclidean suborbifolds.
-- *Equivariance is needed.* In `S × S¹` with `H = ℤ/2` acting by a reflection of the circle factor,
-  a vertical torus over a curve of `S` meets its translate in two circles unless it is itself
-  invariant; the theorem supplies an invariant one.
+- *Equivariance is needed.* Let `H = ℤ/2` act freely on `S × S¹` by `(x, t) ↦ (g x, t + 1/2)`, with
+  `g` an involution of the closed surface `S` and `c` an essential simple closed curve with `g c`
+  meeting `c` essentially. The vertical torus `c × S¹` is essential and meets its translate
+  `g c × S¹`, so not every essential torus is equivariant; the theorem supplies one that is, here
+  `c' × S¹` for a curve `c'` with `g c'` equal to `c'` or disjoint from it.
 
 *Needs:* GeometricTopology §8.3.1.
 
@@ -1227,11 +1232,16 @@ natural extension of the quasiconformal map from the given structure conjugates 
 `H`. The combination of §9.1 builds an `H`-invariant submanifold `N` of the glued pieces on whose
 boundary `τ` is realized by an isometry `ℑ` commuting with `H`, and the glued manifold is `N/ℑ`. To
 identify `N/ℑ` with `M/τ` equivariantly: if `∂N` is incompressible in `N/ℑ`, the region between `∂N`
-and the conformal boundary is an `H`-equivariant product, by Stallings' theorem applied to the
-quotient by `H` of the product region, a 2-orbifold times an interval, in which `∂N/H` separates the
-ends and has the Euler characteristic of a level, so the isotopy respects the reflector strata; and
-`τ`, `ℑ` are `H`-equivariantly isotopic (the equivariant Nielsen theorem, deduced as Otal does from
-the classical one, through §1.4). Otherwise the equivariant Dehn's lemma (§9.2) gives an
+and the conformal boundary is an `H`-equivariant product. To see this, first truncate `N` by an
+`H`-invariant family of disjoint horoball neighbourhoods of its rank-1 cusps, so that the product
+region becomes a compact pair `(S', ∂S') × J`, with `S'` a compact 2-orbifold and `J` an interval,
+in which `∂N/H` is a proper incompressible surface separating the ends with the Euler characteristic
+of a level; then Stallings' theorem, in its relative form for proper surfaces, makes it a level, so
+the isotopy respects the reflector strata. Further, `τ` and `ℑ` are `H`-equivariantly isotopic (the
+equivariant Nielsen theorem, deduced as Otal does from the classical one, through §1.4). The
+resulting `H`-equivariant homeomorphism `Φ` from `M/τ` to the glued manifold is upgraded to an
+equivariant diffeomorphism by the uniqueness of the differentiable structure on the quotient
+orbifold (Otal's step, written for `M_S/H`). Otherwise the equivariant Dehn's lemma (§9.2) gives an
 `H`-invariant family of compressing discs for `∂N`, and equivariant surgery reaches the first case
 after finitely many steps. When every component of `M` is an interval bundle, §§7.4–7.5 give the
 finite-volume structure, each element of `H` is homotopic to a unique isometry by Mostow–Prasad
@@ -1295,11 +1305,27 @@ groups; Selberg's lemma (ResidualFinitenessAndSubgroupSeparability §3.3) gives 
 subgroup of finite index of the image, and its preimage is torsion free. Morgan states the
 hypothesis as "reflections and powers of products of two adjacent reflections"; the group at a
 vertex with angles `(π/2, π/2, π/7)` also contains products of three reflections of order `14`,
-which is why the hypothesis is stated here through vertex and edge groups. When `π₁M` is torsion
-free, the hypothesis holds as soon as every set of mirrors of the lifted pattern that pairwise share
-edges and span a positive definite form consists of the mirrors through one vertex, edge or face: a
-finite subgroup of `R̃_𝒫` is conjugate into a finite special subgroup, and the finite special
-subgroups are those generated by such sets (Tits' theorem for Coxeter groups, the roadmap's route).
+which is why the hypothesis is stated here through vertex and edge groups. The form with `+cos` is
+used only on vertex and edge groups, where it is positive definite; it does not detect finiteness of
+other special subgroups, for which the Tits form is needed.
+
+Prove **Tits' theorem on finite subgroups**, in the form used here: in a Coxeter group `W` with
+generating set `S`, possibly infinite, every finite subgroup is conjugate into a finite special
+subgroup `W_J`, `J ⊆ S` finite, and `W_J` is finite exactly when the *Tits form* on the span of `J`,
+`B(s, s) = 1` and `B(s, s') = −cos(π/m_{ss'})` (`−1` when `m_{ss'} = ∞`), is positive definite.
+Route (the roadmap's): a finite subgroup is generated by finitely many words, so it lies in `W_J`
+for a finite `J`, and `W_J` is a Coxeter group with the induced presentation; for finite `S`, `W`
+acts on the Tits cone in the dual of the Tits representation, the average of an orbit of the finite
+subgroup of a point of the open fundamental chamber is a fixed point in the interior of the Tits
+cone, and the stabilizer of such a point is a conjugate of a finite special subgroup. (An
+alternative route takes a fixed point of the finite group on the CAT(0) Davis complex, by the
+Bruhat–Tits fixed point theorem of CATZeroSpaces §4.2, whose cell stabilizers are the conjugates of
+the finite special subgroups; it needs Moussong's theorem that the Davis complex is CAT(0).)
+Consequently, when `π₁M` is torsion free, the hypothesis of Lemma 14.1 holds as soon as every set of
+mirrors of the lifted pattern that pairwise share edges of nonzero angle and generate a finite
+Coxeter group consists of the mirrors through one vertex or one edge, or is a single mirror; for
+three mirrors with angles `π/l, π/m, π/n` the Tits form is positive definite exactly when
+`π/l + π/m + π/n > π`.
 
 For a torsion-free normal subgroup `Γ₀` of finite index, the *mirrored cover* `M̃` is the compact
 manifold with fundamental group `Γ₀`, with an action of `Q = Γ(M, 𝒫)/Γ₀` whose quotient is `M` with
@@ -1325,8 +1351,12 @@ group, and conversely the convex core with its cusps removed being `(M, P)`.
 - *The vertex group.* At a vertex with angles `(π/2, π/2, π/7)` the mirrors generate `ℤ/2 × D₇`, of
   order `28`, the stabilizer of a finite vertex of a hyperbolic polyhedron with those dihedral
   angles.
+- *The sign of the form.* The three mirrors surrounding a small triangle share, in pairs, the three
+  edges of angle `π/7` at its corners; with `+cos(π/7)` off the diagonal their Gram matrix has
+  eigenvalues `1 + 2 cos(π/7)` and `1 − cos(π/7)`, all positive, yet they generate the infinite
+  `(7, 7, 7)` triangle group. The Tits form `−cos(π/7)` has eigenvalue `1 − 2 cos(π/7) < 0`.
 
-*Needs:* §5.1; ResidualFinitenessAndSubgroupSeparability §3.3;
+*Needs:* §5.1; ResidualFinitenessAndSubgroupSeparability §3.3; CATZeroSpaces §4.2;
 GeometricallyFiniteKleinianGroups §4.3; CharacteristicSubmanifoldsOfThreeManifolds §1.5.
 
 ### 10.2 Andreev's theorem
@@ -1366,21 +1396,29 @@ vertices is injective by a maximum principle and proper by (a) and (b), and coun
 Prove Morgan's **Theorem 15.3**, the analogue of Andreev's theorem for surfaces of negative Euler
 characteristic. Let `S` be a closed surface `Ŝ` minus finitely many points, `χ(S) < 0`, `τ` a
 triangulation of `Ŝ` with every point of `Ŝ ∖ S` a vertex, and `θ : edges(τ) → [0, π/2]` such that
-three edges forming a null-homotopic loop with angle sum greater than `π` bound a 2-simplex, and
-four edges of angle `π/2` forming a null-homotopic loop bound two adjacent 2-simplices. Then there
-is a complete hyperbolic structure on `S` and a geodesic triangulation `τ'` of `S`, with vertices
-at infinity at the punctures, the image of `τ` under a homeomorphism properly homotopic to the
-identity, carrying on the universal cover an equivariant family of circles centred at the vertices,
-those at the ends of an edge `e` meeting at angle `θ(e)` (circles centred at infinity being
-horocycles); the solution is unique up to isometry homotopic to the identity. Deduce **Corollary
-15.4**: if moreover the angles of every 2-simplex have sum greater than `π` or are
-`(0, π/2, π/2)`, then `S × [0, 1]` has a convex hyperbolic structure of finite volume, totally
-geodesic on `S × {0}` and realizing the dual angled pattern on `S × {1}`, unique up to isometry.
-Route for the corollary (Morgan): take the Fuchsian group of the structure, realize the circles
-equivariantly on the upper hemisphere at infinity, and cut out the region bounded below by the
-equatorial plane and above by the planes of the circles. Route for the theorem: Thurston's notes,
-Chapter 13 (as for §10.2), on the universal cover with the hyperbolic structure as an unknown,
-`χ(S) < 0` making the total angle defect negative.
+three edges forming a loop null-homotopic in `Ŝ` with angle sum greater than `π` bound a 2-simplex,
+and four edges of angle `π/2` forming a loop null-homotopic in `Ŝ` bound two adjacent 2-simplices
+(loops through the vertices at the punctures are loops in `Ŝ`, not in `S`). Then there is a complete
+hyperbolic structure on `S` and a geodesic triangulation `τ'` of `S`, with vertices at infinity at
+the punctures, the image of `τ` under a homeomorphism properly homotopic to the identity, carrying
+on the universal cover an equivariant family of circles centred at the vertices, those at the ends
+of an edge `e` meeting at angle `θ(e)` (circles centred at infinity being horocycles); the solution
+is unique up to isometry homotopic to the identity. Deduce **Corollary 15.4**: if moreover the
+angles of every 2-simplex have sum greater than `π` or are `(0, π/2, π/2)`, then `S × [0, 1]` has a
+convex hyperbolic structure of finite volume, totally geodesic on `S × {0}` and realizing the dual
+angled pattern on `S × {1}`, unique up to isometry. Route for the corollary (Morgan): take the
+Fuchsian group of the structure, realize the circles equivariantly on the upper hemisphere at
+infinity, and cut out the region bounded below by the equatorial plane and above by the planes of
+the circles. Route for the theorem: Thurston's notes, Chapter 13 (as for §10.2), on the universal
+cover with the hyperbolic structure as an unknown, `χ(S) < 0` making the total angle defect
+negative. The case of vertices at the punctures, needed for surfaces with punctures at a parabolic
+locus, is not confirmed to be treated there (the copy of the notes available for this roadmap could
+not be read). The roadmap's step for it: give each puncture vertex the radius `∞`, its circle a
+horocycle, so that a triangle with one such vertex is a hyperbolic triangle with one ideal vertex,
+determined by the two finite radii and the angles; the unknowns are the radii at the other vertices,
+the cone angle at a puncture vertex is `0` for every choice, and the maximum principle and the
+properness argument run over the finite vertices only, the horocyclic triangles contributing to the
+angle sums at their finite vertices continuously in the radii.
 
 **Checks.**
 - *Pants.* For `S` a thrice-punctured sphere the theorem applies to any fine triangulation; the
@@ -1406,28 +1444,33 @@ geometric realization, then so does `(M', 𝒫')` provided (1) each `Γ(Zᵢ) �
 without accidental parabolics, (2) every noncyclic abelian subgroup of `Γ(M', 𝒫')` is peripheral,
 and (3) if `p₀` is a nontrivial peripheral subgroup and `a p₀ a⁻¹` is peripheral, then `⟨a, p₀⟩` is
 peripheral. Route (Morgan): by (1) and the Kurosh subgroup theorem the finite-order elements of the
-amalgam or HNN extension `Γ(M', 𝒫')` are those of `Γ(M, 𝒫)`, so Lemma 14.1 (§10.1) gives a
-torsion-free normal subgroup `Γ₀'` of finite index; the mirrored cover `M̃'` is the mirrored cover
+amalgam or HNN extension `Γ(M', 𝒫')` are those of `Γ(M, 𝒫)`; the form of the Kurosh theorem used is
+that a finite subgroup fixes a vertex of the Bass–Serre tree (FreeGroupsAndLimitGroups §4.7 for the
+tree, §4.9 for the fixed vertex: a finite-order element is elliptic, and a finitely generated group
+of elliptic elements fixes a vertex), so is conjugate into `Γ(M, 𝒫)`. Lemma 14.1 (§10.1) then gives
+a torsion-free normal subgroup `Γ₀'` of finite index; the mirrored cover `M̃'` is the mirrored cover
 `M̃` of `M` glued along the preimages of `Z₀, Z₁`, which are whole boundary components of `M̃` minus
 its parabolic locus; `M̃` is geometrically finite from the realization, the glued pair is pared by
 (2) and (3) (they pass to the finite-index subgroup `π₁M̃'`) and irreducible, and the preimage of
 `Z₀` is superincompressible by (1); so §9.1 glues `M̃` to a finite-volume structure on `M̃'`,
-and §9.3, with `H = Q` acting isometrically on the realization of `M̃` and commuting with the gluing,
-makes the action of `Q` isometric and conjugate to the given one, so the quotient realizes `𝒫'`.
-Morgan writes "it is easy to see" for this last identification; §9.3 supplies it. This is
+and §9.3, with `H = Q` acting isometrically on the realization of `M̃` and commuting with the
+gluing, makes the action of `Q` isometric and conjugate to the given one, so the quotient realizes
+`𝒫'`. Morgan writes "it is easy to see" for this last identification; §9.3 supplies it. This is
 **Thurston's orbifold trick** (McMullen, *Iteration on Teichmüller space*, the paragraph before
 Theorem 1.1; Kent, *Skinning maps*, introduction): the gluing along the subsurfaces `Z₀, Z₁` of `∂M`
 becomes a gluing along entire boundary components of `M̃`.
 
 Prove Morgan's **Proposition 14.3**: (1) holds for `Zᵢ` if (a) `π₁Zᵢ → π₁M` is injective without
-accidental parabolics, (b) every mirror outside `Zᵢ` meets each component of the preimage of `Zᵢ`
-in the universal cover in a connected set, and (c) two adjacent mirrors outside `Zᵢ` meeting the
-same component of that preimage share a vertex on it. Route (Morgan, using a geometric realization,
-the only case needed): in the cover `Ñ` of the realization given by a torsion-free `Γ₀`, a
-compressing disc or an annulus to the parabolic locus may be chosen invariant under `Q` (§9.2);
-its image in the realization is a disc with boundary in `Zᵢ`, or a disc meeting `Zᵢ` in an arc and
-the rest of the boundary in an arc crossing at most one edge, or an annulus, and (a)–(c) make each
-of these trivial.
+accidental parabolics, (b) every mirror outside `Zᵢ` meets each component of the preimage of `Zᵢ` in
+the universal cover in a connected set, and (c) two adjacent mirrors outside `Zᵢ` meeting the same
+component of that preimage share a vertex on it. Route (Morgan, using a geometric realization, the
+only case needed): in the cover `Ñ` of the realization given by a torsion-free `Γ₀`, a compressing
+disc or an annulus to the parabolic locus may be chosen invariant under `Q` (§9.2); its image in the
+realization is a disc with boundary in `Zᵢ`, or a disc meeting `Zᵢ` in an arc and the rest of the
+boundary in an arc crossing at most one edge, or, for an annulus to the parabolic locus, an annulus
+or a disc whose quotient boundary runs alternately along `Zᵢ`, mirrors and the parabolic locus
+(Morgan, Figure 14.10, whose picture was not available for this roadmap); (a)–(c) make each of these
+trivial.
 
 **Checks.**
 - *No pattern.* With `𝒫` having no mirrors and `∂M = P ∪ Z₀ ∪ Z₁`, `Q` is trivial and Theorem 14.2
@@ -1440,12 +1483,13 @@ of these trivial.
   the glued manifold would contain an essential cylinder, a failure of (2) or (3); hypothesis (1)
   excludes it.
 
-*Needs:* §§9.1, 9.2, 9.3, 10.1.
+*Needs:* §§9.1, 9.2, 9.3, 10.1; FreeGroupsAndLimitGroups §§4.7, 4.9.
 
 ### Dependencies
 
-Layers 1, 5, 9; ResidualFinitenessAndSubgroupSeparability §3.3;
-GeometricallyFiniteKleinianGroups §4.3; CharacteristicSubmanifoldsOfThreeManifolds §1.5.
+Layers 1, 5, 9; ResidualFinitenessAndSubgroupSeparability §3.3; CATZeroSpaces §4.2;
+FreeGroupsAndLimitGroups §§4.7, 4.9; GeometricallyFiniteKleinianGroups §4.3;
+CharacteristicSubmanifoldsOfThreeManifolds §1.5.
 
 ## Layer 11: induction over a hierarchy
 
@@ -1457,34 +1501,49 @@ manifolds*, §§4, 5 and 16.
 A surface `(X, ∂X) ⊆ (M, ∂M)` is *superincompressible* (Morgan, Definition 4.3) if it is a disc with
 `∂X` essential in `∂M`, or connected, not simply connected and without compressing discs, boundary
 compressing discs or compressing annuli (Definition 4.1: annuli joining an essential curve of `X`,
-not isotopic in `X` to `∂X`, to `∂M`). Prove Morgan's **Lemma 4.2** (for `∂M` incompressible and
-`M` not a ball, a homologically nontrivial connected surface of maximal Euler characteristic and
-then minimal genus is superincompressible, by cut and paste), **Theorem 4.4** (every compact
-irreducible `M` with `∂M ≠ ∅`, not a ball, has a superincompressible surface: Lemma 4.2, or a
-compressing disc of `∂M` by Dehn's lemma) and **Proposition 4.5** (a surface without compressing
-discs and annuli is `π₁`-injective, and a loop of it freely homotopic into `∂M` is freely homotopic
-into `∂X`). Prove **Waldhausen's Theorem 4.6**: every sequence of cuts of a compact irreducible
-Haken manifold along superincompressible surfaces terminates in a union of balls (Waldhausen, *On
+not isotopic in `X` to `∂X`, to `∂M`). Prove Morgan's **Lemma 4.2** (for `∂M` incompressible and `M`
+not a ball, a homologically nontrivial connected surface of maximal Euler characteristic and then
+minimal genus is superincompressible, by cut and paste), **Theorem 4.4** (every compact irreducible
+`M` with `∂M ≠ ∅`, not a ball, has a superincompressible surface: Lemma 4.2, or a compressing disc
+of `∂M` by Dehn's lemma) and **Proposition 4.5** (a surface without compressing discs and annuli is
+`π₁`-injective, and a loop of it freely homotopic into `∂M` is freely homotopic into `∂X`), and
+**Proposition 4.7**: the pieces of a sequence of cuts along superincompressible surfaces starting
+from an atoroidal manifold are irreducible and atoroidal. Morgan's Theorem 4.6 (Waldhausen, *On
 irreducible 3-manifolds which are sufficiently large*, Ann. of Math. 87 (1968), not reproduced by
-Morgan; GeometricTopology §8.3.1, item 1, supplies the incompressible-boundary case and its
-complexity), and **Proposition 4.7**: the pieces of such a sequence starting from an atoroidal
-manifold are irreducible and atoroidal.
+Morgan) says that every such sequence of cuts of a compact irreducible Haken manifold terminates in
+a union of balls; only the existence of one terminating sequence is used below, and that weaker
+statement is the target here, in the pared form stated at the end of this section.
 
 During the induction a *pared manifold* is one in Morgan's sense (Definition 4.8): Convention 3
 without the requirement that every torus component of `∂M` lie in `P`; a pared manifold of
 Convention 3 is one in Morgan's sense. A superincompressible `Z` in a pared `(M', P')` is put in the
-position of **Condition 4.9**: `∂Z` transverse to `∂P'`, `#(∂Z ∩ ∂P')` minimal in the isotopy class,
-and every component of `∂Z` isotopic into `P'` lying in `P'`. Prove that cutting `(M', P')` along
-such a `Z` gives a pared `(M, P)`, `P` the annuli and tori of the image of `P'` (Morgan, after
-Condition 4.9, "a straightforward argument"; route, the roadmap's: tori and cylinders of `M` are
-homotoped in `M'` into `P'`, and the homotopies, made transverse to `Z`, are cleared of intersection
-curves by the incompressibility of `Z` and the absence of compressing annuli). Prove Morgan's
-**Lemma 4.10**: a connected pared `(M, P)` is a ball with `P = ∅`, a solid torus with `P` empty or
-one annulus, `T² × [0, 1]` with `P = T² × {1}`, or every component of `∂₀M` has negative Euler
-characteristic. A *hierarchy* of a pared Haken `(M, P)` is a sequence
-`(M, P) = (M₀, P₀), (M₁, P₁), …, (M_n, P_n)`, each obtained from the previous one by cutting along a
-superincompressible surface in the position of Condition 4.9, ending with a union of balls with
-empty parabolic locus; one exists by Theorems 4.4 and 4.6.
+position of **Condition 4.9**: (a) `∂Z` transverse to `∂P'`, (b) `#(∂Z ∩ ∂P')` minimal in the
+isotopy class, and (c) every component of `∂Z` isotopic into `P'` lying in `P'`. Prove that cutting
+`(M', P')` along such a `Z` gives a pared `(M, P)`, `P` the annuli and tori of the image of `P'`
+(Morgan, after Condition 4.9, "a straightforward argument"; route, the roadmap's: tori and cylinders
+of `M` are homotoped in `M'` into `P'`, and the homotopies, made transverse to `Z`, are cleared of
+intersection curves by the incompressibility of `Z` and the absence of compressing annuli; the
+tracks of the boundary curves in `P'` cross `∂Z ∩ P'`, and clearing them uses (b), so that no arc of
+`∂Z ∩ P'` is inessential, and (c), without which a curve of `∂Z` parallel into `P'` leaves an
+annulus component of `∂₀M` between it and `P'`). Prove Morgan's **Lemma 4.10**: a connected pared
+`(M, P)` is a ball with `P = ∅`, a solid torus with `P` empty or one annulus, `T² × [0, 1]` with
+`P = T² × {1}`, or every component of `∂₀M` has negative Euler characteristic. A *hierarchy* of a
+pared Haken `(M, P)` is a sequence `(M, P) = (M₀, P₀), (M₁, P₁), …, (M_n, P_n)`, each obtained from
+the previous one by cutting along a superincompressible surface in the position of Condition 4.9,
+ending with a union of balls with empty parabolic locus. Prove that every pared Haken `(M, P)` with
+`∂M ≠ ∅` has a hierarchy, each cut chosen by Theorem 4.4. Route (the roadmap's, after the classical
+argument of Haken as given in Hempel, *3-Manifolds*, Chapter 13, which was not read for this
+roadmap): (A) while `∂M` is compressible, cut along a compressing disc in the position of Condition
+4.9; this lowers the sum over the components of `∂M` of the squared genus, a non-separating `∂D`
+lowering the genus of its component by one and a separating essential one splitting it as `g₁ + g₂`
+with `g₁, g₂ ≥ 1`; (B) when `∂M` is incompressible, cut along a surface of Lemma 4.2 taken normal of
+least weight with respect to a fixed triangulation of `M₀` and the cell structures it induces on the
+pieces. Termination of (B) uses the normal-surface complexity of GeometricTopology §8.3.1, item 1;
+that it decreases under every cut along a least-weight essential normal surface, not only along the
+cuts of that item's own hierarchies, and does not increase under the disc cuts of (A), so that the
+two combine lexicographically, is the part of the route to be checked against Hempel's argument. A
+superincompressible surface that is not a disc is essential when `∂M` is incompressible, so (B) cuts
+along essential surfaces.
 
 **Checks.**
 - *Knot exteriors.* For a hyperbolic knot exterior with its torus parabolic, a minimal-genus Seifert
@@ -1494,46 +1553,78 @@ empty parabolic locus; one exists by Theorems 4.4 and 4.6.
   along the compressing disc of the boundary sum leaves `T² × [0, 1]` with `P = T² × {0}` and a
   solid torus, the third and second cases of Lemma 4.10, which is why the induction uses Morgan's
   definition.
-- *Handlebodies.* For a genus-two handlebody the superincompressible surfaces are essential discs,
-  and two cuts reach a ball.
+- *Handlebodies.* For a genus-two handlebody the superincompressible surfaces are essential discs.
+  If the first disc is non-separating, two cuts reach a ball; if it is separating, it leaves two
+  solid tori and three cuts are needed. Both orders lower the sum of squared genera, `4` to `1` to
+  `0` and `4` to `2` to `1` to `0`.
 
 *Needs:* GeometricTopology §8.3.1; CharacteristicSubmanifoldsOfThreeManifolds §1.5.
 
 ### 11.2 Fine angled patterns
 
-Let `(M', P')` be a pared manifold. Build Morgan's pattern `𝒫'` (§16): triangulate the closed
-surface obtained from `∂₀M'` by collapsing its boundary circles, with the collapsed points as
-vertices; take the dual decomposition, replace each of its vertices by a small triangle, and label
-the original edges `π/7` and the edges of the small triangles `π/2`; `∂₀𝒫' = ∅`. Prove Morgan's
-**Lemma 16.1**: (a) a loop in `∂M' ∖ P'` crossing exactly three edges has angle sum less than `π` or
-bounds a disc containing one vertex; (b) the vertex condition of §10.1 holds; (c) a loop crossing
-exactly four edges of angle `π/2` bounds a disc containing exactly one edge of the decomposition,
-the four crossed edges being the other edges at its two endpoints (Morgan, Figure 16.2; "one checks
-these conditions in a straightforward fashion"). Prove **Proposition 16.2**: for a pared `(M', P')`
-with a pattern satisfying (a)–(c), every noncyclic abelian subgroup of `Γ(M', 𝒫')` is peripheral,
-and `⟨a, p₀⟩` is peripheral whenever `p₀` and `a p₀ a⁻¹` are. Route (Morgan): Lemma 14.1 (§10.1, its
-hypothesis by (a)) gives a torsion-free normal `Γ₀` of finite index; the conclusions say that the
-mirrored cover `(M̃', P̃')` is pared; an essential torus or annulus of it may be taken `Q`-invariant
-(§9.2), and its quotient pieces, a torus, an annulus with boundary in one mirror or in `P'`, or a
-disc crossing three or four edges, are excluded by (a)–(c) and the pared conditions on `(M', P')`.
+Let `(M', P')` be a pared manifold. Build Morgan's pattern `𝒫'` (§16): take a simplicial
+triangulation `τ₀` of the closed surface obtained from `∂₀M'` by collapsing its boundary circles,
+with the collapsed points as vertices and **no edge joining two collapsed points** (for instance a
+barycentric subdivision of any triangulation having them as vertices, in which two original vertices
+are never adjacent); take the dual decomposition, replace each of its vertices by a small triangle,
+and label the original edges `π/7` and the edges of the small triangles `π/2`; `∂₀𝒫' = ∅`. The faces
+dual to the collapsed points are annuli, each with one boundary circle on `∂P'`; write `c_a` for the
+core of the annular face dual to the collapsed point `a`. Prove **Lemma 16.1** in the following
+corrected form: (a) a loop in `∂M' ∖ P'`, null-homotopic in `M'`, crossing exactly three edges has
+angle sum less than `π` or bounds a disc containing one vertex; (b) the vertex condition of §10.1
+holds; (c) a loop null-homotopic in `M'` crossing exactly four edges of angle `π/2` bounds a disc
+containing exactly one edge of the decomposition, the four crossed edges being the other edges at
+its two endpoints. Route (the roadmap's): a loop crossing three edges with angle sum greater than
+`π` crosses two edges of a small triangle `T` and the edge of angle `π/7` at a corner of `T`, so it
+runs through `T` and the two faces `F_a, F_b` at that corner; since `a, b` are not both collapsed
+points, at most one of these faces is an annulus, and the loop is homotopic in `∂M' ∖ P'` to `c_a^k`
+times the corner loop; the corner loop bounds a disc and `c_a` has infinite order in `π₁M'` (`P'`
+being incompressible), so a loop null-homotopic in `M'` has `k = 0`; (c) is the same argument for
+the loop through two small triangles and the faces at the ends of one edge of angle `π/7`. Morgan
+states (a) and (c) for every loop, without the restriction on `τ₀` (Morgan, Figure 16.2; "one checks
+these conditions in a straightforward fashion"); as stated there they are false (Check below). Prove
+**Proposition 16.2**: for a pared `(M', P')` with a pattern satisfying (a)–(c), every noncyclic
+abelian subgroup of `Γ(M', 𝒫')` is peripheral, and `⟨a, p₀⟩` is peripheral whenever `p₀` and
+`a p₀ a⁻¹` are. Route (Morgan): Lemma 14.1 (§10.1, its hypothesis by (a) and Tits' theorem, the
+loops through pairwise adjacent mirrors of the lifted pattern being null-homotopic in `M'`) gives a
+torsion-free normal `Γ₀` of finite index; the conclusions say that the mirrored cover `(M̃', P̃')`
+is pared; an essential torus or annulus of it may be taken `Q`-invariant (§9.2). Its quotient pieces
+are a torus, an annulus with boundary in one mirror or in `P'`, a disc crossing three or four edges,
+a Möbius band with boundary in a mirror or in `P'`, or a disc whose boundary has arcs in `P'` (a
+rectangle with sides alternately in `P'` and in mirrors, or a triangle with one side in `P'`). The
+torus, the annuli and the discs crossing three or four edges are excluded by (a)–(c) and the pared
+conditions on `(M', P')`; the Möbius bands and the discs with arcs in `P'` are excluded not by
+(a)–(c) but by the annular faces along `∂P'` and the pared conditions (the roadmap's case analysis).
 
 Let `Z` be a superincompressible surface of `(M', P')` in the position of Condition 4.9, isotoped to
 cross the minimal number of edges of `𝒫'`, and `(M, P)` the cut pared manifold. Extend `𝒫'` to a
 pattern `𝒫` on `(M, P)` (Morgan, §16, Figures 16.3 and 16.4): over the discs into which the cut
 annuli of `P'` fall, and over the two copies `Z₀, Z₁` of `Z` by an `φ`-equivariant cell structure
-dual to a triangulation, interior vertices replaced by small triangles, edges on `∂Zᵢ` labelled
-`π/2`, the other original edges `π/7` and those of the small triangles `π/2`. Let `𝒫₀` be `𝒫` with
-`∂₀𝒫₀ = Z₀ ⊔ Z₁`. Prove **Lemma 16.3**: `𝒫` satisfies Lemma 16.1 (a)–(c), and `Z₀, Z₁` satisfy
-Proposition 14.3 (a)–(c) in `(M, 𝒫₀)`, (b) and (c) by the minimality of the crossings. Deduce
-**Corollary 16.4**: if `(M, 𝒫)` has a geometric realization, so does `(M', 𝒫')`. Route: freeing
-`Z₀, Z₁` gives one of `(M, 𝒫₀)` (§10.1), and Theorem 14.2 (§10.4) applies, its hypothesis (1) by
-Proposition 14.3 and Lemma 16.3, (2) and (3) by Proposition 16.2.
+dual to a triangulation, again with no edge joining two collapsed points, interior vertices replaced
+by small triangles, edges on `∂Zᵢ` labelled `π/2`, the other original edges `π/7` and those of the
+small triangles `π/2`. Let `𝒫₀` be `𝒫` with `∂₀𝒫₀ = Z₀ ⊔ Z₁`. Prove **Lemma 16.3**: `𝒫` satisfies
+Lemma 16.1 (a)–(c) in the corrected form above, and `Z₀, Z₁` satisfy Proposition 14.3 (a)–(c) in
+`(M, 𝒫₀)`, (b) and (c) by the minimality of the crossings. Deduce **Corollary 16.4**: if `(M, 𝒫)`
+has a geometric realization, so does `(M', 𝒫')`. Route: freeing `Z₀, Z₁` gives one of `(M, 𝒫₀)`
+(§10.1), and Theorem 14.2 (§10.4) applies, its hypothesis (1) by Proposition 14.3 and Lemma 16.3,
+(2) and (3) by Proposition 16.2.
 
 **Checks.**
 - *Angle sums.* With labels `π/7` and `π/2`, three edges have sum greater than `π` only if at least
   two are `π/2`. The loop around a corner of a small triangle crosses two edges of angle `π/2` and
-  one of angle `π/7`, of sum `15π/14 > π`, and bounds a disc with one vertex; the loop around a
+  one of angle `π/7`, of sum `8π/7 > π`, and bounds a disc with one vertex; the loop around a
   whole small triangle crosses three edges of angle `π/7`, of sum `3π/7 < π`.
+- *Morgan's Lemma 16.1 needs the correction.* Let `M'` be the genus-two handlebody `V₁ ♮ V₂`, `D`
+  the separating disc, and `P'` a longitudinal annulus `A` in `∂V₁`; `(M', P')` is pared and Haken.
+  The `V₁` side of `∂₀M'` is a pair of pants with boundary `a, b, ∂D`, `a, b` the circles of `∂A`.
+  If `τ₀` has an edge joining the collapsed points `a` and `b`, the loop that winds once around `a`
+  in its annular face, crosses the dual edge into the face of `b`, winds around `b` and returns
+  through the small triangle crosses exactly three edges with angle sum `8π/7` and is isotopic to
+  `∂D`. Then `D` is a reflector disc with corners `(2, 2, 7)`, a spherical 2-orbifold bounding no
+  ball quotient (both sides are solid tori), so `(M', 𝒫')` has no geometric realization. Morgan's
+  wording of (a) allows this `τ₀`; even without that edge, a loop winding around a puncture inside
+  one annular face crosses three edges with sum `8π/7` and bounds no disc in `∂M' ∖ P'`, which is
+  why (a) and (c) are stated for loops null-homotopic in `M'`.
 - *The pentagonal prism.* A face with five corners never needs to be mirrored as a whole: the cut
   faces `Z₀, Z₁` are subdivided by `𝒫` into many small faces, and the obstruction of a square
   through top, bottom and two sides does not arise.
@@ -1649,12 +1740,11 @@ nonempty torus boundary, so it is not a solid torus and is Haken (Convention 2);
 by the topological characterization of CharacteristicSubmanifoldsOfThreeManifolds §5.3, every
 incompressible torus being `∂`-parallel and every incompressible annulus with boundary in `∂M` being
 parallel into `∂M` (an essential one would make the characteristic submanifold all of `M`,
-CharacteristicSubmanifoldsOfThreeManifolds §6.4, so `M` Seifert fibred). Its `π₁` is not virtually
-abelian (`M` is not `T² × [0, 1]`, the twisted interval bundle over the Klein bottle or a solid
-torus, all Seifert fibred), so §11.4 gives a point of `GF(M, ∂M)`, with empty conformal boundary
-since `∂₀M = ∅`: a finite-volume hyperbolic structure on `int M ≅ N` whose cusps are the boundary
-tori (GeometricallyFiniteKleinianGroups §4.4); GeometricTopology §11.2 for smoothness, and
-uniqueness by Mostow–Prasad (GeometricTopology §7.3).
+CharacteristicSubmanifoldsOfThreeManifolds §6.4, so `M` Seifert fibred). The first statement
+of §11.4 (Morgan's Theorem B′, which has no hypothesis on `π₁M`) gives a convex hyperbolic structure
+of finite volume on `(M, ∂M)`; since `∂₀M = ∅` it has no convex boundary, so it is a complete
+finite-volume hyperbolic structure on `int M ≅ N` whose cusps are the boundary tori;
+GeometricTopology §11.2 for smoothness, and uniqueness by Mostow–Prasad (GeometricTopology §7.3).
 
 **Checks.**
 - *Figure-eight and Whitehead link exteriors.* Atoroidal and not Seifert fibred: hyperbolic, of
@@ -1664,8 +1754,7 @@ uniqueness by Mostow–Prasad (GeometricTopology §7.3).
   in this roadmap; `¬ CompactSpace N` is assumed.
 
 *Needs:* §11.4; GeometrizationAndItsConsequences §1.3;
-CharacteristicSubmanifoldsOfThreeManifolds §§5.3, 6.4; GeometricallyFiniteKleinianGroups §4.4;
-GeometricTopology §§7.3, 11.2.
+CharacteristicSubmanifoldsOfThreeManifolds §§5.3, 6.4; GeometricTopology §§7.3, 11.2.
 
 ### 11.7 Totally geodesic boundary
 
@@ -1704,8 +1793,8 @@ conjugate of its conformal boundary, a fixed point of `p ∘ σ_M`, so it corres
 ### Dependencies
 
 Layers 2, 5, 7, 8, 9, 10; GeometricTopology §§7.2, 7.3, 8.3.1, 11.2;
-CharacteristicSubmanifoldsOfThreeManifolds §§1.5, 5.3, 6.4; GeometricallyFiniteKleinianGroups §4.4;
-TamenessAndTheCoveringTheorem §8.4; GeometrizationAndItsConsequences §1.3.
+CharacteristicSubmanifoldsOfThreeManifolds §§1.5, 5.3, 6.4; TamenessAndTheCoveringTheorem §8.4;
+GeometrizationAndItsConsequences §1.3.
 
 ## Downstream consumers
 
@@ -1809,7 +1898,7 @@ Pull request #7236.
 - §2.1 (`limitSet` and `Ω`, copied in `Suggested.lean`) and §2.3 (elementary groups), for
   Layers 3, 6 and 7.
 - §4.1 (`IsConicalLimitPoint`, copied in `Suggested.lean`), for §7.2.
-- §4.3 (geometric finiteness) and §4.4 (finite covolume), for Layers 5, 9, 10 and 11.
+- §4.3 (geometric finiteness) and §4.4 (finite covolume), for Layers 5, 9 and 10.
 - §6.1 (Kleinian manifold), §6.2 (Marden's theorem), §7.3 (Ahlfors finiteness) and §7.4 (measure of
   limit sets), for Layers 5 and 7.
 - §7.1 (Poincaré series of norm at most one), for §8.1.
@@ -1866,6 +1955,12 @@ Pull request #7164.
 
 - §4.6 (actions on trees), §9.2 (`Λ`-trees) and §9.3 (length functions and actions on `Λ`-trees),
   for Layer 3.
+- §4.7 (the Bass–Serre tree of a graph of groups) and §4.9 (fixed points of finitely generated
+  groups of elliptic elements), for §10.4.
+
+### From TauCetiRoadmap.CATZeroSpaces
+
+- §4.2 (the Bruhat–Tits fixed point theorem), for the alternative route to Tits' theorem in §10.1.
 
 ### From TauCetiRoadmap.TeichmullerGeometry
 
@@ -1887,7 +1982,7 @@ Pull request #7164.
 
 ## References
 
-- I. M. Andreev, *On convex polyhedra in Lobachevskii spaces*, Math. USSR Sb. 10 (1970); *On convex
+- E. M. Andreev, *On convex polyhedra in Lobachevskii spaces*, Math. USSR Sb. 10 (1970); *On convex
   polyhedra of finite volume in Lobachevskii space*, Math. USSR Sb. 12 (1970).
 - J. W. Anderson and R. D. Canary, *Cores of hyperbolic 3-manifolds and limits of Kleinian groups*,
   Amer. J. Math. 118 (1996).
@@ -1908,7 +2003,11 @@ Pull request #7164.
   (1979).
 - F. P. Gardiner, *Teichmüller theory and quadratic differentials*, Wiley (1987).
 - V. Guirardel, *Actions of finitely generated groups on R-trees*, Ann. Inst. Fourier 58 (2008).
-- W. Jaco and J. H. Rubinstein, *PL minimal surfaces in 3-manifolds*, Adv. Math. 73 (1989).
+- J. Hempel, *3-Manifolds*, Ann. of Math. Stud. 86 (1976), Chapter 13.
+- W. Jaco and J. H. Rubinstein, *PL minimal surfaces in 3-manifolds*, J. Differential Geom. 27
+  (1988).
+- W. Jaco and J. H. Rubinstein, *PL equivariant surgery and invariant decompositions of
+  3-manifolds*, Adv. Math. 73 (1989), 149–191.
 - M. Kapovich, *Hyperbolic manifolds and discrete groups*, Progress in Math. 183, Birkhäuser (2001),
   the chapters on Thurston's hyperbolization theorem.
 - R. P. Kent IV, *Skinning maps*, Duke Math. J. 151 (2010); eprint math/0612566, whose numbering
@@ -1917,7 +2016,7 @@ Pull request #7164.
 - B. Maskit, *Kleinian groups*, Grundlehren 287, Springer (1988).
 - C. T. McMullen, *Amenability, Poincaré series and quasiconformal maps*, Invent. Math. 97 (1989).
 - C. T. McMullen, *Iteration on Teichmüller space*, Invent. Math. 99 (1990).
-- W. H. Meeks and P. Scott, *Finite group actions on 3-manifolds*, Invent. Math. 86 (1988).
+- W. H. Meeks and P. Scott, *Finite group actions on 3-manifolds*, Invent. Math. 86 (1986).
 - W. H. Meeks and S.-T. Yau, *The equivariant Dehn's lemma and loop theorem*, Comment. Math. Helv.
   56 (1981); *The classical Plateau problem and the topology of three-dimensional manifolds*,
   Topology 21 (1982).
@@ -1948,4 +2047,4 @@ Pull request #7164.
   fiber over the circle*, eprint math/9801045.
 - F. Waldhausen, *On irreducible 3-manifolds which are sufficiently large*, Ann. of Math. 87 (1968).
 - B. Zimmermann, *Das Nielsensche Realisierungsproblem für hinreichend große 3-Mannigfaltigkeiten*,
-  Math. Z. 180 (1982).
+  Math. Z. 180 (1982), 349–359.
