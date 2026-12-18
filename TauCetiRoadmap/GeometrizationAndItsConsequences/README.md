@@ -733,12 +733,17 @@ CharacteristicSubmanifoldsOfThreeManifolds §§2.1, 2.2.
 ### 5.3 The pared form
 
 Prove the finite-type form of Calegari–Freedman–Walker, Remark 5.2 (with §4.1 of that paper for the
-setting). Let `(Â, P)` be a pared acylindrical manifold (CharacteristicSubmanifoldsOfThreeManifolds
-§1.5): `Â` compact, connected, orientable and irreducible; `P = ∂_v Â ⊂ ∂Â` a disjoint union of
+setting). Let `(Â, P)` be a pared manifold (CharacteristicSubmanifoldsOfThreeManifolds §1.5): `Â`
+compact, connected, orientable and irreducible; `P = ∂_v Â ⊂ ∂Â` a disjoint union of
 incompressible annuli and tori containing every torus component of `∂Â`; every `ℤ² ≤ π₁(Â)`
 conjugate into `π₁` of a component of `P`; every `π₁`-injective map of an annulus with boundary
-in `P` homotopic rel boundary into `P`; `∂_h Â = ∂Â ∖ int P` incompressible; and `Â` acylindrical
-relative to `∂_h Â`. Suppose `∂_h Â ≠ ∅`. Then every component of `∂_h Â` has negative Euler
+in `P` homotopic rel boundary into `P`. Suppose it is *pared acylindrical* in Thurston's sense
+(Thurston, *Hyperbolic structures on 3-manifolds I*, §7; the definition of Convention 3 of
+HyperbolizationOfHakenManifolds): `∂_h Â = ∂Â ∖ int P` is incompressible, and every
+`π₁`-injective map of a cylinder `(S¹ × [0, 1], S¹ × {0, 1}) → (Â, ∂_h Â)` is homotopic rel
+boundary into `∂Â`. The definition quantifies over maps; the embedded-annulus wording of
+CharacteristicSubmanifoldsOfThreeManifolds §1.5 is weaker (Checks). Suppose `∂_h Â ≠ ∅` and
+`π₁(Â)` is not virtually abelian. Then every component of `∂_h Â` has negative Euler
 characteristic, and `Â ∖ P` carries a complete hyperbolic metric of finite volume with totally
 geodesic boundary `∂_h Â ∖ ∂P`, unique up to isometry.
 
@@ -746,13 +751,24 @@ Prove first the pared analogue of §5.1: the double `DÂ` of `Â` along `∂_h �
 (CharacteristicSubmanifoldsOfThreeManifolds §3.1); its boundary consists of two copies of each torus
 of `P` and the double of each annulus of `P`, all tori; and its interior `N` is torus-ended (§1.3),
 atoroidal and not Seifert fibred. Atoroidal: an incompressible torus in `DÂ` meeting `∂_h Â`
-minimally meets each copy of `Â` in annuli with boundary in `∂_h Â`, each parallel into `∂Â` by
-acylindricity; a parallelism into `∂_h Â` reduces the intersection, so the parallelism region
-contains a component of `P` and the torus is parallel to its double, a boundary torus; a torus
-missing `∂_h Â` lies in one copy of `Â`, where its `ℤ²` is conjugate into a component of `P`, and it
-is parallel to the corresponding boundary torus. Not Seifert fibred: as in §5.1, `∂_h Â` would be
-horizontal, and the vertical annulus over an essential closed curve in the `I`-bundle `Â` would
-contradict acylindricity.
+minimally meets each copy of `Â` in incompressible annuli with boundary in `∂_h Â`, each homotopic
+rel boundary into `∂Â` by acylindricity, hence parallel into `∂Â` (Waldhausen's theorem relative to
+a boundary pattern, CharacteristicSubmanifoldsOfThreeManifolds §2.1); a parallelism into `∂_h Â`
+reduces the intersection, so the parallelism region contains a component of `P` and the torus is
+parallel to its double, a boundary torus; a torus missing `∂_h Â` lies in one copy of `Â`, where its
+`ℤ²` is conjugate into a component of `P`, and it is parallel to the corresponding boundary torus.
+Not Seifert fibred: as in §5.1, `∂_h Â` would be horizontal and `Â` an `I`-bundle over a component
+`F` of `∂_h Â`; since `π₁(Â)` is not virtually abelian, `F` has negative Euler characteristic and so
+carries a closed curve that is not homotopic into `∂F`, simple or not (the figure-eight curve when
+`F` is a pair of pants), and the vertical cylinder over it is a `π₁`-injective cylinder with
+boundary in `∂_h Â` not homotopic rel boundary into `∂Â`, contradicting acylindricity. The
+components of `∂_h Â` have negative Euler characteristic, by the pared conditions alone. A sphere
+component makes `Â` a ball, and a torus component is excluded because `P` contains every torus of
+`∂Â`. A disc component has its boundary on an annulus of `P`, which would then be compressible. An
+annulus component `A` has its boundary circles on annuli `P₁, P₂` of `P`. If `P₁ ≠ P₂`, then `A`
+pushed into `Â` is a `π₁`-injective cylinder with boundary in `P`, and it is not homotopic rel
+boundary into `P`, against the pared condition. If `P₁ = P₂`, then `A ∪ P₁` is a torus component of
+`∂Â` not contained in `P`. So every component of `∂_h Â` has negative Euler characteristic.
 
 Route for the metric (the roadmap's own, after §5.2):
 
@@ -777,6 +793,15 @@ Route for the metric (the roadmap's own, after §5.2):
   tori and the empty surface `∂_h Â`, and the conclusion would make `T² × (0, 1)` finite-volume
   hyperbolic, which it is not; CharacteristicSubmanifoldsOfThreeManifolds §1.5's Check shows that
   this pair already fails the annulus condition of a pared manifold.
+- *Map-based acylindricity is needed.* For `P₀` a pair of pants, `(P₀ × [0, 1], ∂P₀ × [0, 1])` has
+  no essential embedded annulus with boundary in `∂_h Â = P₀ × {0, 1}`, every simple closed curve of
+  `P₀` being peripheral, so it is acylindrical in the embedded-annulus wording; but the cylinder
+  over a figure-eight curve of `P₀` is essential, so it is not pared acylindrical in Thurston's
+  sense, and its double along `∂_h Â` is `P₀ × S¹`, Seifert fibred. It has no hyperbolic structure
+  with totally geodesic boundary.
+- *Annuli in `∂_h Â`.* For `Â = S¹ × D²` and `P` one longitudinal annulus, `∂_h Â` is an annulus
+  and `Â ∖ P` has no hyperbolic metric with totally geodesic boundary; the pair is not pared, since
+  the boundary torus is not contained in `P`, as the annulus case of the argument above says.
 - *Products are excluded.* For `S` a once-punctured torus, `Â = S × [0, 1]` with
   `∂_v Â = ∂S × [0, 1]` has `∂_h Â = S × {0, 1}` of Euler characteristic `−1` each, but
   `γ × [0, 1]` for an essential simple closed curve `γ ⊂ S` is an incompressible annulus with
