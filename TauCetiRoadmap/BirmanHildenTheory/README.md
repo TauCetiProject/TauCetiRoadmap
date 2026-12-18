@@ -301,24 +301,32 @@ SurfaceBundlesAndMappingClassGroupsOfSpheres §1.4; Tau Ceti `Homeomorph.alexand
 
 ### 1.3 Realization of finite subgroups of marked mapping class groups
 
-For a closed oriented surface `X` with a finite marked set `M`, `2g − 2 + |M| > 0`, prove that every
-finite subgroup `F ≤ Mod^±(X ∖ M)` is realized: there are a Riemann surface structure on `X` and a
-group of conformal and anticonformal automorphisms of it preserving `M` that maps isomorphically
-onto `F` (the Fenchel–Nielsen theorem for cyclic `F`, cited by Winarski, §4.1, as Farb–Margalit,
-Theorem 7.1; Kerckhoff's theorem in general). For `M = ∅` this is TeichmullerGeometry §8.2 with its
-stabilizer identification §5.6. For `M ≠ ∅` own the finite-area form of the same argument: on the
-Teichmüller space `T(g, |M|)` of MappingClassGroupsAndCanonicalRepresentations §2.3, with the
-complete finite-area hyperbolic metrics of ComplexCurveModuli §0.4, take the sum `L_F` of the
-lengths of the geodesic representatives of the `F`-orbit of a finite filling collection of
-essential curves; prove that `L_F` is proper, and strictly convex along earthquake paths, as in
-TeichmullerGeometry §§7.1 and 8.1–8.2 (earthquakes along measured laminations supported away from
-the cusps; Kerckhoff 1983), so that its unique minimum is fixed by `F`; a fixed point's stabilizer
-is the automorphism group of the marked curve (MappingClassGroupsAndCanonicalRepresentations
-§2.3, extended to `Mod^±` by anticonformal automorphisms).
+For a closed oriented surface `X` with a nonempty finite marked set `M`, `2g − 2 + |M| > 0`, prove
+**Kerckhoff's theorem** for the surface of finite type `X ∖ M` (Kerckhoff, Theorem 5, as restated
+by Afton–Calegari–Chen–Lyman, Theorem 1 and the introduction): every finite subgroup `F` of the
+mapping class group of `X ∖ M`, the group of homotopy classes of all homeomorphisms of `X ∖ M`
+(orientation reversing ones and arbitrary permutations of the punctures included), is realized as
+a group of isometries of a complete finite-area hyperbolic metric on `X ∖ M`, mapping isomorphically
+onto `F`.
+Route: Kerckhoff's proof. For `M = ∅` the statement is TeichmullerGeometry §8.2, which owns it; the
+target here is the case `M ≠ ∅`.
 
-*Needs:* TeichmullerGeometry §8.2; TeichmullerGeometry §5.6; TeichmullerGeometry §7.1;
-TeichmullerGeometry §8.1; MappingClassGroupsAndCanonicalRepresentations §2.3; ComplexCurveModuli
-§0.4.
+Derive the form that §2.1 uses: every finite subgroup `F ≤ Mod^±(X ∖ M)` (isotopy classes) is
+realized by a group of conformal and anticonformal automorphisms, preserving `M`, of a Riemann
+surface structure on `X`, each isotopic relative to `M` to the element of `F` it realizes. Route:
+the orientation-preserving isometries of the metric are conformal for its conformal structure,
+which extends over the punctures to a Riemann surface structure on `X` (ComplexCurveModuli §0.4:
+the metric is the uniformizing metric of that structure, each cusp having a neighbourhood
+conformal to a punctured disc), and the orientation-reversing ones are anticonformal. Homotopy
+classes and isotopy classes agree: if two homeomorphisms of `X ∖ M` are homotopic, the quotient
+`φ` of one by the other preserves orientation (it acts trivially on `H₂` of the compactification
+`X` of `X ∖ M`, onto which homotopic homeomorphisms of `X ∖ M` extend), fixes every puncture
+(peripheral conjugacy classes are homotopy invariants), and acts on `π₁(X ∖ M)` by an inner
+automorphism, so it is isotopic to the identity by the Dehn–Nielsen–Baer theorem for punctured
+surfaces (MappingClassGroupsAndCanonicalRepresentations §0.2).
+
+*Needs:* TeichmullerGeometry §8.2; ComplexCurveModuli §0.4; MappingClassGroupsAndCanonicalRepresentations
+§0.2.
 
 **Checks.**
 - `X ∖ M = S_{0,3}`: `Mod^±` is `S_3 × ℤ/2`, realized on `ℂ ∪ {∞}` with `M = {0, 1, ∞}` by the six
@@ -743,8 +751,8 @@ Not in scope, with owners:
   here and is not derived from it, since that roadmap is a supplier of this one.
 - Nielsen realization, the Alexander method and the trivial automorphism kernel for closed surfaces:
   TeichmullerGeometry §§0.5, 5.5, 8.2; this roadmap owns the forms for surfaces with marked points
-  that §§0.4, 1.2 and 1.3 need. Teichmüller spaces of punctured surfaces:
-  MappingClassGroupsAndCanonicalRepresentations §2.3. Uniformization: ComplexCurveModuli §0.4.
+  that §§0.4, 1.2 and 1.3 need, §1.3 by citing Kerckhoff's theorem for surfaces of finite
+  type. Uniformization: ComplexCurveModuli §0.4.
 - Finite group actions on Riemann surfaces, signatures and generating vectors: the
   GroupActionsOnRiemannSurfaces roadmap.
 - Not targets: a characterization of the covers with the Birman–Hilden property (open, Margalit–
@@ -787,8 +795,7 @@ powers of Dehn twists).
 ### From MappingClassGroupsAndCanonicalRepresentations
 
 §0.1 (presented surface groups), §0.2 (the Dehn–Nielsen–Baer theorem for punctured surfaces),
-§0.4 (capping boundary circles, infinite order of boundary twists, `Mod(Σ_{1,0,1}) ≅ SL₂(ℤ)`), §2.3
-(the Teichmüller space `T(g, n)`, the proper action and stabilizers).
+§0.4 (capping boundary circles, infinite order of boundary twists, `Mod(Σ_{1,0,1}) ≅ SL₂(ℤ)`).
 
 ### From SurfaceBundlesAndMappingClassGroupsOfSpheres
 
@@ -808,8 +815,7 @@ bigon criterion, item 7), §11.2.1 (smoothing of surfaces).
 
 §0.0g (branched covers and the Riemann–Hurwitz formula), §0.5 (the trivial automorphism kernel and
 the centralizer argument), §1.1 (complex structures from almost complex structures), §5.5 (the
-Alexander method on closed surfaces), §5.6 (stabilizers), §7.1 (filling collections and length
-compactness), §8.1 (earthquakes), §8.2 (Nielsen realization for closed surfaces), §8.5 (the
+Alexander method on closed surfaces), §8.2 (Nielsen realization for closed surfaces), §8.5 (the
 genus-two kernel).
 
 ### From ComplexCurveModuli
@@ -848,7 +854,12 @@ free), §6.3 item 4 (closed surface groups with `χ ≤ 0` are torsion-free).
 - B. Perron and J.-P. Vannier, *Groupe de monodromie géométrique des singularités simples*, C. R.
   Acad. Sci. Paris Sér. I Math. 315 (1992), 1067–1070. Cited through Margalit–Winarski, §5.
 - S. P. Kerckhoff, *The Nielsen realization problem*, Ann. of Math. (2) 117 (1983), 235–265,
-  Theorem 1.
+  Theorem 5. Cited through Afton–Calegari–Chen–Lyman, Theorem 1.
+- S. Afton, D. Calegari, L. Chen and R. A. Lyman, *Nielsen realization for infinite-type
+  surfaces*, Proc. Amer. Math. Soc. 149 (2021), 1791–1799; cited version
+  [arXiv:2002.09760v3](https://arxiv.org/abs/2002.09760v3): Theorem 1 (Kerckhoff's theorem for
+  surfaces of finite type with negative Euler characteristic) and the introduction (the mapping
+  class group as homotopy classes of all homeomorphisms; hyperbolic structures of finite volume).
 - B. Farb and D. Margalit, *A Primer on Mapping Class Groups*, Princeton University Press, 2012:
-  Proposition 2.8 (the Alexander method), Theorem 7.1 (Fenchel–Nielsen), Proposition 7.7 (deck
+  Proposition 2.8 (the Alexander method), Proposition 7.7 (deck
   transformations), Theorem 9.2 (the hyperelliptic case), as cited by Winarski.
