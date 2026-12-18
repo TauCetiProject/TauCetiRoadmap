@@ -78,7 +78,7 @@ antipode, translation-index and trivial-skew-primitive checks of README 1.0.
 
 universe u v
 
-/-- README 1.0; EGNO Exercise 5.5.7(ii): the antipode reverses the skew-primitive
+/-- README 1.0; EGNO Exercise 5.5.7(i): the antipode reverses the skew-primitive
 indices and conjugates by the inverse grouplikes. -/
 theorem skewPrimitive_antipode {k : Type u} [Field k] {H : Type v}
     [Ring H] [HopfAlgebra k H] (g h : Hˣ) (x : H)
@@ -88,7 +88,7 @@ theorem skewPrimitive_antipode {k : Type u} [Field k] {H : Type v}
     HopfAlgebra.antipode k x = -(↑(g⁻¹) * x * ↑(h⁻¹)) := by
   sorry
 
-/-- README 1.0; EGNO Exercise 5.5.7(i): translation fixes the intended index order
+/-- README 1.0; EGNO Exercise 5.5.7(ii): translation fixes the intended index order
 `(agb, ahb)`. The roadmap separately asks for the induced linear equivalence. -/
 theorem skewPrimitive_translate {k : Type u} [Field k] {H : Type v}
     [Ring H] [Bialgebra k H] (a b : Hˣ) (g h x : H)
