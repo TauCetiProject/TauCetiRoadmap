@@ -734,7 +734,7 @@ Prove:
 
 - 1.1 uses 0.1 and 0.3, with Tau Ceti modifications.
 - 1.2 uses 1.1.
-- 1.3 and 1.4 use AlgebraicModuliForArithmeticGeometryPartII Layer 1 and §§3.1, 3.3.
+- 1.3 and 1.4 use AlgebraicModuliForArithmeticGeometryPartII Layer 1, §3.1 and §3.3.
 - 1.5 uses 0.1–0.2, Tau Ceti Weil-divisor sheaves and AlgebraicModuliForArithmeticGeometryPartII
   §3.3.
 
