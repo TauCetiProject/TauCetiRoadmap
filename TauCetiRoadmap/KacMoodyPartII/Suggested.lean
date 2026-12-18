@@ -590,13 +590,15 @@ def laurentZ : Subring (RatFunc ℚ) := Subring.closure {v, v⁻¹}
 
 /-- A **based module** over `R = 𝕜[v, v⁻¹]` (7.4; Lusztig 1993, 27.1.2, conditions (a)–(d), with
 integrability in place of finite dimension as in Bao–Wang 2016, §2.1), for given Lusztig operators
-`Ẽᵢ = eT i`, `F̃ᵢ = fT i`: a `ℚ(v)`-basis `B` of weight vectors whose `R`-span is stable under every
-`Eᵢ^(n)` and `Fᵢ^(n)` (equivalently under `U̇_R`, whose idempotents act by weight projections), a
-map `ψ_M` semilinear for `v ↦ v⁻¹`, fixing `B` and compatible with Lusztig's `ψ` on the generators,
-and a basis at `v = ∞` whose lattice is the `A_∞`-span of `B` and whose basis is `B`. -/
+`Ẽᵢ = eT i`, `F̃ᵢ = fT i`: on an integrable type-1 weight module `M`, a `ℚ(v)`-basis `B` of weight
+vectors whose `R`-span is stable under every `Eᵢ^(n)` and `Fᵢ^(n)` (equivalently under `U̇_R`,
+whose idempotents act by weight projections), a map `ψ_M` semilinear for `v ↦ v⁻¹`, fixing `B`
+and compatible with Lusztig's `ψ` on the generators, and a basis at `v = ∞` whose lattice is the
+`A_∞`-span of `B` and whose basis is `B`. -/
 structure BasedModule (R : Subring (RatFunc ℚ)) (M : Type*) [AddCommGroup M] [Module (U D v) M]
     [Module (RatFunc ℚ) M] [IsScalarTower (RatFunc ℚ) (U D v) M]
     (eT fT : ι → Module.End (RatFunc ℚ) M) where
+  integrable : IsIntegrable D v M
   B : Set M
   B_linearIndependent : LinearIndependent (RatFunc ℚ) ((↑) : B → M)
   B_spans : Submodule.span (RatFunc ℚ) B = ⊤

@@ -1031,11 +1031,11 @@ so `A_ℤ = A`. `U̇` and `U̇_A` are the modified algebra and its integral form
 QuantumEnvelopingAlgebras 5.3, `U̇_(A_ℚ) = A_ℚ ⊗_A U̇_A`, and a weight module is a unital
 `U̇`-module on which `1_λ` acts as the projection to `M_λ`. With `𝕜 = ℚ` everything holds for every
 symmetrizable datum, resting on the global bases of Layer 5. With `𝕜 = ℤ` it needs factors whose
-canonical bases are `A`-integral, which 6.3 provides in finite type (7.8). The layer follows
-Bao–Wang 2016, who extend the parts of Lusztig 1993, Chapter 27 on tensor products beyond finite
-type; Lusztig 1993 is cited (Chapters 3, 4, 24, 27) by the numbers under which Bao–Wang cite it.
-Bao–Wang state their results for `𝕜 = ℤ` with Lusztig's integral canonical basis of `f`; the routes
-below use only the based-module axioms, so they hold for `𝕜 = ℚ` verbatim.
+canonical bases are `A`-integral, which 6.3 provides in finite type (7.8). The integrality of `Θ`
+on based modules (7.6) and the canonical bases of tensor products (7.7) are Bao–Wang 2016's
+extension beyond finite type of Lusztig 1993, Chapters 24 and 27. Bao–Wang state their results for
+`𝕜 = ℤ` with Lusztig's integral canonical basis of `f`; the routes below use only the
+based-module axioms, so they hold for `𝕜 = ℚ` verbatim.
 
 ### 7.1 Lusztig's operators and bases at `v = ∞`
 
@@ -1053,20 +1053,21 @@ below use only the based-module axioms, so they hold for `𝕜 = ℚ` verbatim.
   the notion in condition (d) of Lusztig 1993, 27.1.2): a free `A_∞`-submodule `L` spanning `M`,
   graded by weights and stable under the `Ẽᵢ`, `F̃ᵢ`, with a `ℚ`-basis `B` of `L/v⁻¹L` of weight
   vectors such that `ẼᵢB, F̃ᵢB ⊂ B ⊔ {0}` and `F̃ᵢb = b'` iff `Ẽᵢb' = b`. As in 2.2: `B` is a
-  seminormal crystal (0.3) with `εᵢ`, `φᵢ` the string lengths of `Ẽᵢ`, `F̃ᵢ`; direct sums of bases at
-  `∞` are bases at `∞`; restriction to `U_J`, `J ⊆ I`, preserves them; and `(⊕ₖ A_∞Fᵢ^(k)u₀,
-  {Fᵢ^(k)u₀})` is a basis at `∞` of `Vᵢ(l)`, every basis at `∞` of a locally finite `Uᵢ`-module being
-  a direct sum of these.
-- **The crystal of `V(λ)` at `v = ∞`.** For `b ∈ B(λ)` of weight `λ − β`, `β = Σ nᵢαᵢ`, put
-  `G⁻_λ(b) = v^(−N(β))G_λ(b)` with `N(β) = Σᵢ nᵢdᵢ − (β, β)/2 + ⟨λ, κβ⟩`. By 0.1 and 5.5,
+  seminormal crystal (0.3) with `εᵢ`, `φᵢ` the string lengths of `Ẽᵢ`, `F̃ᵢ`; direct sums of
+  bases at `∞` are bases at `∞`; restriction to `U_J`, `J ⊆ I`, preserves them; and
+  `(⊕ₖ A_∞Fᵢ^(k)u₀, {Fᵢ^(k)u₀})` is a basis at `∞` of `Vᵢ(l)`, every basis at `∞` of a locally
+  finite `Uᵢ`-module being a direct sum of these.
+- **The crystal of `V(λ)` at `v = ∞`.** For `b ∈ B(λ)` of weight `λ − β`, put
+  `G⁻_λ(b) = v^(−c(β)−⟨λ,κβ⟩)G_λ(b)` with `c(β)` and `κβ` of 0.1. By 0.1 and 5.5,
   `G⁻_λ(b) = G(b')⁻u_λ` for every `b' ∈ B(∞)` with `π_λ(b') = b`, so the `G⁻_λ(b)` are the nonzero
   `G(b')⁻u_λ` of 5.6. Prove that the `A_∞`-span `L_∞(λ)` of the `G⁻_λ(b)`, with their classes, is a
   basis at `∞` of `V(λ)`, and that `b ↦ G⁻_λ(b) mod v⁻¹L_∞(λ)` is a strict crystal isomorphism
   from `B(λ)`. Route: Kashiwara's bar involution of `V(λ)` (5.2) commutes with `eᵢ`, `fᵢ` and the
   `fᵢ^(n)` and preserves weight spaces, so it commutes with `ẽᵢ`, `f̃ᵢ`; hence the bar image of
   `L(λ)`, which is `⊕ A_∞G_λ(b)` by 5.3, is stable under `ẽᵢ`, `f̃ᵢ`, and
-  `f̃ᵢG_λ(b) ≡ G_λ(f̃ᵢb)` modulo `v⁻¹` times it (apply the bar to `f̃ᵢG_λ(b) ≡ f̃ᵢb` modulo `vL(λ)`).
-  Since `N(β + αᵢ) − N(β) = dᵢ⟨λ − β, hᵢ⟩`, the comparison of the first item turns this into
+  `f̃ᵢG_λ(b) ≡ G_λ(f̃ᵢb)` modulo `v⁻¹` times it (apply the bar to `f̃ᵢG_λ(b) ≡ f̃ᵢb` modulo
+  `vL(λ)`). Since the exponent `c(β) + ⟨λ, κβ⟩` grows by `dᵢ⟨λ − β, hᵢ⟩` from `β` to `β + αᵢ`,
+  the comparison of the first item turns this into
   `F̃ᵢG⁻_λ(b) ≡ G⁻_λ(f̃ᵢb)` and `ẼᵢG⁻_λ(b) ≡ G⁻_λ(ẽᵢb)` modulo `v⁻¹L_∞(λ)`, with `G⁻_λ(0) = 0`.
 
 *Needs:* §§0.1–0.3, 1.1, 2.1, 2.2, 3.3, 5.2, 5.3, 5.5, 5.6.
@@ -1074,7 +1075,8 @@ below use only the based-module axioms, so they hold for `𝕜 = ℚ` verbatim.
 **Checks.**
 
 - `V(ω)` for `U_q(sl₂)`: `fu₊ = FKu₊ = vFu₊`, so `f̃u₊ = vF̃u₊`, the case `⟨μ, h⟩ = 1`.
-- `V(2ω)`: `N(α) = 1 − 1 + 2 = 2`, matching `κ(θ)u₀ = v²Fu₀` (5.6, Checks); so `G⁻_λ(f̃u₀) = Fu₀`.
+- `V(2ω)`: `c(α) + ⟨2ω, κα⟩ = 0 + 2 = 2`, matching `κ(θ)u₀ = v²Fu₀` (5.6, Checks); so
+  `G⁻_λ(f̃u₀) = Fu₀`.
 - Negative control: the `A₀`-span of Lusztig's basis is not stable under Kashiwara's operators. In
   `V(2ω)`, `Fu₀ = v⁻²fu₀` and `ẽ(fu₀) = u₀`, so `ẽ(Fu₀) = v⁻²u₀ = v^(−0−2)Ẽ(Fu₀)`.
 
@@ -1124,7 +1126,8 @@ Consequences:
   3.1.3, as recalled by Bao–Wang 2016, §2.2), over every `(k, q)`; over `ℚ(v)`, `ωψ = ψω`. For a
   module `M`, `^ωM` is `M` with `u` acting by `ω(u)`. `^ωV(λ)`, `λ ∈ X⁺`, is integrable with lowest
   weight `−λ` and lowest-weight vector `ξ_(−λ) = u_λ`, and its weights lie in `−λ + Q⁺`; outside
-  finite type it is not in `O_int`.
+  finite type it is in general not in `O_int` (it is exactly when `V(λ)` is finite-dimensional,
+  for instance when `⟨λ, hᵢ⟩ = 0` for every `i`).
 - `ψ` and `ω` induce involutions of `U̇` with `ψ(u1_λ) = ψ(u)1_λ` and `ω(u1_λ) = ω(u)1_(−λ)`
   (`ψ` maps `K_y − v^⟨λ,y⟩` to `−v^(−⟨λ,y⟩)K_(−y)(K_y − v^⟨λ,y⟩)`), and both preserve
   `U̇_(A_𝕜)`, which is generated by the `Eᵢ^(n)1_λ`, `Fᵢ^(n)1_λ` (QuantumEnvelopingAlgebras 5.3). If
@@ -1182,9 +1185,8 @@ with `f(B) ⊆ B' ∪ {0}` such that `B ∩ ker f` is a basis of `ker f`. Prove:
 ### 7.5 The quasi-R-matrix
 
 Over `ℚ(v)`, for every symmetrizable datum, write `Δ̄ = (ψ ⊗ ψ) ∘ Δ ∘ ψ`, so
-`Δ̄(Eᵢ) = Eᵢ ⊗ 1 + Kᵢ⁻¹ ⊗ Eᵢ` and `Δ̄(Fᵢ) = Fᵢ ⊗ Kᵢ + 1 ⊗ Fᵢ`. Prove (Lusztig 1993, Theorem 4.1.2
-and Corollary 4.1.3, as cited by Bao–Wang 2016, Remark 2.1; restated for finite type by Bao–Wang
-2018, §2.3):
+`Δ̄(Eᵢ) = Eᵢ ⊗ 1 + Kᵢ⁻¹ ⊗ Eᵢ` and `Δ̄(Fᵢ) = Fᵢ ⊗ Kᵢ + 1 ⊗ Fᵢ`. Prove (Lusztig 1993, Theorem 4.1.2,
+as cited by Bao–Wang 2016, Remark 2.1; restated for finite type by Bao–Wang 2018, §2.3):
 
 - there is a unique family `Θ_ν ∈ U⁻_(−ν) ⊗ U⁺_ν`, `ν ∈ Q⁺`, with `Θ₀ = 1 ⊗ 1`, such that for every
   generator `u` and every `ν` the components of degree `ν` in the second factor of
@@ -1193,7 +1195,9 @@ and Corollary 4.1.3, as cited by Bao–Wang 2016, Remark 2.1; restated for finit
   `u = Eᵢ, Fᵢ` determine `Θ_ν` from the `Θ_(ν−αᵢ)` through QuantumEnvelopingAlgebras 1.1's formula
   for `[Eᵢ, y]`, `y ∈ U⁻`, in terms of the skew derivatives, and a solution exists because the
   form on `f_ν` is nondegenerate (QuantumEnvelopingAlgebras 1.0);
-- `ΘΘ̄ = Θ̄Θ = 1`, with `Θ̄ = Σ_ν (ψ ⊗ ψ)(Θ_ν)`;
+- `ΘΘ̄ = Θ̄Θ = 1`, with `Θ̄ = Σ_ν (ψ ⊗ ψ)(Θ_ν)` (Lusztig 1993, Corollary 4.1.3; on
+  finite-dimensional modules in finite type, Bao–Wang 2018, §2.3, (2.6), citing Lusztig 1993,
+  §4.1);
 - **the action on modules.** Let `M`, `M'` be weight modules such that either every `m' ∈ M'` has
   `U⁺_ν m' = 0` for all but finitely many `ν` (for instance `M' ∈ O_int`, such as `V(λ)`), or every
   `m ∈ M` has `U⁻_(−ν)m = 0` for all but finitely many `ν` (for instance `M = ^ωV(λ)`). Then `Θ`
@@ -1206,9 +1210,10 @@ and Corollary 4.1.3, as cited by Bao–Wang 2016, Remark 2.1; restated for finit
 - **the bar involution of a tensor product** (Lusztig 1993, 27.3.1; Bao–Wang 2016, §2.3):
   `Ψ = Θ ∘ (ψ_M ⊗ ψ_(M'))` is a semilinear involution of `M ⊗ M'` with `Ψ(um) = ψ(u)Ψ(m)`.
 
-Only tensor products with lowest-weight factors to the left of highest-weight factors arise
-this way: no element of a completion of `U⁺ ⊗ U⁻` with constant term `1 ⊗ 1` intertwines `Δ`
-and `Δ̄` (Checks), so `V(λ) ⊗ ^ωV(μ)` carries no such `Ψ` outside finite type.
+In general only tensor products with lowest-weight factors to the left of highest-weight factors
+arise this way: no element of a completion of `U⁺ ⊗ U⁻` with constant term `1 ⊗ 1` intertwines
+`Δ` and `Δ̄` (Checks), so outside finite type `V(λ) ⊗ ^ωV(μ)` does not in general carry such a
+`Ψ` (it does when `V(λ)` or `V(μ)` is finite-dimensional, by the action item above).
 
 *Needs:* §0.1, §7.3; QuantumEnvelopingAlgebras §§1.0–1.3, §5.3.
 
@@ -1246,7 +1251,7 @@ The integrality of the `Θ_ν` themselves (`Θ_ν ∈ U⁻_A ⊗ U⁺_A`, Luszti
 type) is not used. Bao–Wang 2016, Remark 2.14, record (from Kashiwara) that the expansion of `Θ`
 in the canonical basis is not integral in type `A₁^(1)`.
 
-*Needs:* §§7.3–7.5; QuantumEnvelopingAlgebras §1.2, §5.3.
+*Needs:* §5.2, §§7.3–7.5; QuantumEnvelopingAlgebras §1.2, §5.3.
 
 ### 7.7 Canonical bases of tensor products
 
@@ -1377,8 +1382,8 @@ Its Layers 2, 5 and 6 contain finite-type instances of Layer 7 here:
   `Θ` over `ℚ(v)`; that `Θ` is `Θ̄ = (ψ ⊗ ψ)(Θ) = Θ⁻¹` for the `Θ` of 7.5 (its 5.1), so existence,
   uniqueness and `ΘΘ̄ = 1` are 7.5. Integrality of the `Θ_ν` over `A`, the braiding and its
   specialization to every field remain its own.
-- **(B) Based modules and their tensor products, 7.4 and 7.7.** Its 6.1 (based modules, `V(λ)`
-  based) and 6.2 (tensor products, `V(λ₁) ⊗ ⋯ ⊗ V(λ_r)` based with `A`-form
+- **(B) Based modules and their tensor products, 7.4 and 7.7.** Its 6.1 (finite-dimensional based
+  modules, `V(λ)` based) and the last item of its 6.2 (`V(λ₁) ⊗ ⋯ ⊗ V(λ_r)` based with `A`-form
   `V_A(λ₁) ⊗_A ⋯ ⊗_A V_A(λ_r)`) are 7.4, 7.7 and 7.8 in finite type with `𝕜 = ℤ` and `r = 0`.
 
 **KLRAlgebras.** Its categorification of `f_A` and of `V_A(λ)` (its Layers 5–6) reads this roadmap
@@ -1461,13 +1466,17 @@ What this roadmap leaves to named roadmaps:
   modules, quantum Casimir and character formula (2.3), the braid automorphisms and root vectors
   (2.1–2.2), `U_A` with its PBW basis and its specialization at `v = 1` (Layer 3), and `V_A(λ)`
   with `Φ_λ` (Layer 4). This roadmap consumes them and adds no second construction.
-- QuantumGroupsAtRootsOfUnity owns the bar involution on the integral and modified forms, the
-  relation of its quasi-R-matrix with `ψ`, the comparison of Lusztig's form with
-  QuantumEnvelopingAlgebras' pairing, the transport of the canonical basis to `U⁺`, the integrality
-  of the `Θ_ν` and the braiding in finite type, the filtration theorem for finite-dimensional based
-  modules and the Weyl filtrations of tensor products with their base change, and everything at
-  roots of unity; it consumes the items listed under Downstream consumers, including `ψ`, `ψ_λ`,
-  the form and the canonical basis, and its based modules in finite type are those of Layer 7.
+- QuantumGroupsAtRootsOfUnity owns, in finite type, `ψ` on `U_A` and `U_A^±`, the comparison of
+  Lusztig's form with QuantumEnvelopingAlgebras' pairing, the transport of the canonical basis to
+  `U⁺`, the integrality of the `Θ_ν` and the braiding, the based tensor product of two arbitrary
+  finite-dimensional based modules (the first three items of its 6.2), the filtration theorem for
+  finite-dimensional based modules and the Weyl filtrations of tensor products with their base
+  change, and everything at roots of unity. The first item of its 2.1 (existence and uniqueness of
+  `Θ` over `ℚ(v)`), its 5.1 apart from `ψ` on `U_A` and `U_A^±` (`ψ` on `U̇_A`, `ψ_λ` on `V_A(λ)`,
+  and `ΘΘ̄ = 1` with the intertwining identity), its 6.1 and the last item of its 6.2 are the
+  finite-type cases of 7.3–7.8 (with `𝕜 = ℤ` for based modules) and are owned here. It consumes
+  the items listed under Downstream consumers, including `ψ`, `ψ_λ`, the form and the canonical
+  basis.
 - Tau Ceti owns `TauCeti.NormalCrystal` with its tensor product, string reflections, components and
   characters; Layer 0 compares with it in finite type.
 - KLRAlgebras owns the freeness of `f_A` and `V_A(λ)` over `A` for every symmetrizable datum, which
@@ -1487,11 +1496,11 @@ What this roadmap leaves to named roadmaps:
   crystals of level zero, perfect crystals and Kirillov–Reshetikhin crystals (Banff §6); quantum
   groups at roots of unity; the canonical basis of `U̇` (Lusztig 1993, Chapters 25–26) and,
   through it, the filtration of based modules by isotypic type and the homomorphism
-  `V(λ₁ + ⋯ + λ_ℓ) → V(λ₁) ⊗ ⋯ ⊗ V(λ_ℓ)` of based modules beyond finite type (Bao–Wang 2016, Remark 2.10 and
-  Proposition 2.11); positivity of the canonical bases of tensor products in symmetric type
-  (Bao–Wang 2016, Theorem 2.12(2)–(3)), which rests on Webster's categorification of tensor
-  products and the geometry of KLR algebras and belongs with that categorification
-  (TensorProductAlgebrasAndKnotHomology).
+  `V(λ₁ + ⋯ + λ_ℓ) → V(λ₁) ⊗ ⋯ ⊗ V(λ_ℓ)` of based modules beyond finite type (Bao–Wang 2016,
+  Remark 2.10 and Proposition 2.11); positivity of the canonical bases of tensor products in
+  symmetric type (Bao–Wang 2016, Theorem 2.12(2)–(3)), which would rest on Webster's
+  categorification of tensor products and the geometry of KLR algebras together with the
+  canonical bases of 7.7, and which no Tau Ceti roadmap states.
 
 ## Exact supplier contracts
 
@@ -1605,9 +1614,9 @@ Read for this roadmap:
 - H. Watanabe, *Based modules over the ıquantum group of type AI*, arXiv 2103.12932: §2.5 (the
   displayed tensor product rule for crystal bases at `q⁻¹ = 0`), §2.6 (based modules).
 
-Lusztig 1993 could not be read for this roadmap: its locators 3.1.3, Theorem 4.1.2, Corollary
-4.1.3, Lemma 24.1.2, 24.1.6, Theorem 24.3.3, 27.1.2–27.1.3, 27.3.1–27.3.2 and 27.3.6 are as cited by
-Bao–Wang 2016 and Bao–Wang 2018.
+Lusztig 1993 could not be read for this roadmap: its locators 3.1.3, Theorem 4.1.2, §4.1, Lemma
+24.1.2, 24.1.6, Theorem 24.3.3, 27.1.2, 27.3.1–27.3.2 and 27.3.6 are as cited by Bao–Wang 2016 and
+Bao–Wang 2018, and Corollary 4.1.3 and 27.1.3 as cited by QuantumGroupsAtRootsOfUnity 5.1 and 6.1.
 
 Cited by locator:
 
@@ -1619,9 +1628,9 @@ Cited by locator:
   §1.2 (the form and `ᵢr`), Corollary 3.1.9 (commutation of divided powers), Chapter 14 (the
   canonical basis, constructed from Part II of the book), Chapters 16–19 (Kashiwara's operators),
   Lemma 24.2.1 (unitriangular involutions), Proposition 41.1.4; for Layer 7, 3.1.3 (`ω`), Theorem
-  4.1.2 and Corollary 4.1.3 (`Θ`), Lemma 24.1.2, 24.1.6, Theorem 24.3.3, Chapters 25–26 (the
+  4.1.2, §4.1 and Corollary 4.1.3 (`Θ`), Lemma 24.1.2, 24.1.6, Theorem 24.3.3, Chapters 25–26 (the
   canonical basis of `U̇`), 27.1.2–27.1.3, 27.3.1–27.3.2 and 27.3.6 (based modules), as cited by
-  Bao–Wang 2016 and 2018.
+  Bao–Wang 2016 and 2018, except Corollary 4.1.3 and 27.1.3 (see above).
 - G. Lusztig, *Canonical bases in tensor products*, Proc. Nat. Acad. Sci. U.S.A. 89 (1992),
   8177–8179: the canonical basis of `^ωV(λ) ⊗ V(μ)`, as cited by Bao–Wang 2016.
 - B. Webster, *Canonical bases and higher representation theory*, Compos. Math. 151 (2015),
