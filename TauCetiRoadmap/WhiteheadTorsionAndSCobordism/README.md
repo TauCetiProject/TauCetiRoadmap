@@ -526,10 +526,14 @@ Prove, for a closed connected smooth manifold `M₀` of dimension `n ≥ 5`:
 - With `n` even and the trivial orientation character the duality formula reads
   `τ(W, M₁) = τ̄(W, M₀)`. The sign governs the double `W ∪_{M₁} W`, W glued along `M₁` to a
   reversed copy of itself: its torsion rel `M₀` is `τ + (−1)ⁿ τ̄`. For W orientable with `π₁ W`
-  finite abelian and n even, `τ̄ = τ` and `Wh(π₁ W)` is torsion-free, so the double has torsion
-  `2τ` and is a product only when W is (Milnor, *Whitehead torsion*, Lemma 11.4, p. 401, with
-  Theorem 6.4, p. 374, and Lemma 6.7, p. 375). Inverse h-cobordisms compose to one of torsion
-  zero by the composition formula alone, and so to the product by §5.4, without duality.
+  finite abelian and n even, `τ̄ = τ`, so the double has torsion `2τ` (Milnor, *Whitehead
+  torsion*, Lemma 11.4, p. 401, with Lemma 6.7, p. 375). It is then a product only when W is,
+  provided `τ` does not have order two; this holds for every τ when `π₁ W` is cyclic, where
+  `Wh(π₁ W)` is torsion-free (`SK₁(ℤ[ℤ/m]) = 0`, Bass, Milnor and Serre 1967), but not for every
+  finite abelian group, since `SK₁(ℤ[G])`, the torsion of `Wh(G)`, is nonzero for some (Alperin,
+  Dennis and Stein, *SK₁ of finite abelian groups I*, 1985). Inverse h-cobordisms compose to one
+  of torsion zero by the composition formula alone, and so to the product by §5.4, without
+  duality.
 
 ## Downstream consumers
 
