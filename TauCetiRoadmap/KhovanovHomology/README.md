@@ -1064,8 +1064,8 @@ chosen lifts and paths as comparison data, with component permutations recorded 
 
 ### Dependencies
 
-Layer 1 (§§1.3, 1.6). GeometricTopology Layers 1 and 4; DifferentialGeometry Layer 2 and §§3.2,
-3.3, 3.5; ConformalMapping Layer 5. Tau Ceti: smooth links and their ambient isotopy,
+Layer 1 (§§1.3, 1.6). GeometricTopology Layers 1 and 4; DifferentialGeometry Layer 2 and
+DifferentialGeometry §§3.2, 3.3 and 3.5; ConformalMapping Layer 5. Tau Ceti: smooth links and their ambient isotopy,
 diffeotopies, smooth embeddings and their reparametrization, the Morse–Sard theorem, filled hulls,
 braid closures. Mathlib: Baire category, bump functions, the implicit- and inverse-function
 theorems, and affine geometry of `ℝ²` and `ℝ³`.
@@ -1347,7 +1347,7 @@ splits when the cycles of the first factor split off
 
 Prove the disjoint-union cochain tensor equivalence: when the crossing block of `D₁` precedes that
 of `D₂`, its enhanced-state sign is `(-1)^(n₋(D₁)·|S₂|)`. Prove the crossing-reordering comparison
-and bind the symmetry of factors to Tau Ceti's `TauCeti.koszulBraiding` and
+and bind the symmetry of factors to Tau Ceti's `HomologicalComplex.tensorBraiding` and
 `TauCeti.koszulSymmetricCategory`, with unsigned quantum symmetry. Precisely, let `σ₁₂ : C(D₁ ⊔ D₂)
 → C(D₁) ⊗ C(D₂)` have the displayed state sign, `ρ` reorder the two
 crossing blocks with subset sign `(-1)^(|S₁||S₂|)`, and `β` be the native cochain braiding; prove
@@ -1356,7 +1356,7 @@ Apply the integral Künneth sequence to `Kh(D₁ ⊔ D₂)` (Khovanov, *A catego
 polynomial*, §7.4, Proposition 33 and Corollary 12).
 
 *Needs:* §§3.2–3.3, 3.6, 5.2; Tau Ceti `TauCeti.OrientedPDCode.disjointUnion`,
-`TauCeti.koszulBraiding`, `TauCeti.koszulSymmetricCategory`,
+`HomologicalComplex.tensorBraiding`, `TauCeti.koszulSymmetricCategory`,
 `HomologicalComplex.homologyKunneth`, `HomologicalComplex.homologyKunnethShortComplex_shortExact`,
 `HomologicalComplex.homologyKunnethShortComplexMap`,
 `HomologicalComplex.homologyKunnethShortComplexSplitting`; Mathlib `CategoryTheory.Tor`.
@@ -2297,7 +2297,7 @@ supplier contracts.
   `TauCeti.OrientedPDCode.khovanovEulerChar_eq_mul_eval₂_jonesPolynomial` (for a nonempty planar
   code, over a Noetherian ring with the rank-nullity property),
   `TauCeti.OrientedPDCode.khovanovEulerChar_empty`.
-- *Homological algebra.* `TauCeti.koszulBraiding`, `TauCeti.koszulBraidedCategory`,
+- *Homological algebra.* `HomologicalComplex.tensorBraiding`, `TauCeti.koszulBraidedCategory`,
   `TauCeti.koszulSymmetricCategory`, `TauCeti.linearHomComplexPostcomp`,
   `TauCeti.ChainComplex.extToHomology`, `TauCeti.ChainComplex.extToHomology_injective`,
   `TauCeti.ChainComplex.exact_extToHomology_kronecker` (the Hom/Ext sequence for a chain complex with
