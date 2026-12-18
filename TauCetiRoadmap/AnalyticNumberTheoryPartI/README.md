@@ -1798,7 +1798,7 @@ For nontrivial `H_i`, `codim V^(H_i)≤χ(1)` and `|H_i|≤2(|H_i|−1)`; trivia
 
 Required interfaces are the normal-closure discriminant bound, the subfield discriminant bound, the Artin analytic-conductor bound and the quadratic analytic-conductor identity. They use §2.2a's conductors and LocalFieldsRamification's different; their inequalities are local adapters here.
 
-*Needs:* §2.2 (the Artin analytic conductor); §2.2a (Artin conductors, the lower filtration and the conductor–discriminant formula); ClassFieldTheory §13.1 (the quadratic conductor `f_η=D_(E/F)`); [NumberFieldArithmetic Layer 7][R26] (normal closures); LocalFieldsRamification's different `TauCeti.differentExponent` and its tower formula.
+*Needs:* §2.2 (the Artin analytic conductor); §2.2a (Artin conductors, the lower filtration and the conductor–discriminant formula); ClassFieldTheory §13.1 (the finite part `f_η` of the conductor of `η` is `D_(E/F)`); [NumberFieldArithmetic Layer 7][R26] (normal closures); LocalFieldsRamification's different `TauCeti.differentExponent` and its tower formula.
 
 **Checks.**
 
@@ -3490,7 +3490,7 @@ Restrict the supplier divisor to the critical strip and `|Imρ|<T`, excluding he
 
 ### From ClassFieldTheory
 
-[Layer 11][R27] identifies finite one-dimensional Galois characters with primitive finite-order Hecke/ray characters via `globalArtinMap`, `globalArtinMap_local` and the ideal Artin map, retaining arithmetic Frobenius and conductors. This also gives the abelian Dedekind product. [Layer 7][R29] supplies `characterConductorExp` and exponent zero iff inertia-triviality. [Layer 13][R28] supplies conductor–discriminant; for quadratic `E/F`, `f_η=D_(E/F)` and `D_F N(f_η)=D_E/D_F`.
+[Layer 11][R27] identifies finite one-dimensional Galois characters with primitive finite-order Hecke/ray characters via `globalArtinMap`, `globalArtinMap_local` and the ideal Artin map, retaining arithmetic Frobenius and conductors. This also gives the abelian Dedekind product. [Layer 7][R29] supplies `characterConductorExp` and exponent zero iff inertia-triviality. [Layer 13][R28] supplies conductor–discriminant; for quadratic `E/F`, the finite part `f_η` of the conductor of `η` is `D_(E/F)`, and `D_F N(f_η)=D_E/D_F`.
 
 ### From LocalFieldsRamification
 
