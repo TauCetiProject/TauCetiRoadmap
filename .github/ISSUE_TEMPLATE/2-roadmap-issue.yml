@@ -107,6 +107,7 @@ body:
         - AutomorphicSpectralTheory
         - AutomorphicSpectralTheoryPartII
         - AutomorphismsOfFreeGroups
+        - AutomorphismsOfTheAffinePlane
         - AutomorphyLiftingBeyondTaylorWiles
         - AxKochenErshov
         - AxiomaticCharacterizationsOfEntropy
@@ -265,6 +266,7 @@ body:
         - DeformationAndDerivedPatchingAlgebra
         - DeformationAndDerivedPatchingAlgebraPartII
         - DegreeOfRationalApproximation
+        - DegreeTheory
         - DeligneLusztigTheory
         - DeligneWeightsAndPurity
         - DeligneWeightsAndPurityPartII
@@ -449,6 +451,7 @@ body:
         - GeneralAlgebraicKTheory
         - GeneralAlgebraicKTheoryPartII
         - GeneralEllipticBoundaryProblems
+        - GeneralTheoryOfProcesses
         - GeneralizedCohomology
         - GenericDoublePointInterpolation
         - GenericQuantumGroupTensorCategories
@@ -663,6 +666,7 @@ body:
         - LocallyAnalyticRepresentationsOfLocalGroups
         - LocallyCompactAbelianGroups
         - LocallyConvexDuality
+        - LocallyNilpotentDerivationsAndExponentialMaps
         - LogCalabiYauPairs
         - LogConcaveFunctionalInequalities
         - LogPluricanonicalForms
@@ -923,6 +927,7 @@ body:
         - QuantumGroups
         - QuantumGroupsAtRootsOfUnity
         - QuantumOptimization
+        - QuantumTypeAWebs
         - QuasiHopfAlgebrasAndTwists
         - QuasiMonteCarloSparseGridsAndTractability
         - QuasiRiemannHypothesis
@@ -999,6 +1004,7 @@ body:
         - RootSystemsPartII
         - RotationDiscrepancy
         - RuinTheory
+        - RulerAndCompassConstructions
         - RungeKuttaOrderTheoryAndBSeries
         - RungePhenomenonAndLebesgueConstants
         - RuntimeAnalysisOfEvolutionaryAlgorithms
@@ -1027,6 +1033,7 @@ body:
         - SelmerIwasawaCohomologyPartII
         - SemiRiemannianFoundations
         - SemilinearWaveEquations
+        - SemimartingaleIntegration
         - SemiringSchemes
         - SequentCalculusAndCutElimination
         - SeriesOfIndependentRandomVariables
