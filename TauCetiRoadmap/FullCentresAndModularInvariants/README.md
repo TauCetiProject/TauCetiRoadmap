@@ -57,7 +57,8 @@ identities, with explicit tests for their hypotheses and indexing.
   unitors in every typed identity.
 - Use right internal modules C_A, with C acting on the left. Algebra
   Morita equivalence means an equivalence of C-module categories, or the
-  equivalent two-sided bimodule witnesses with balanced products. It is
+  equivalent two-sided bimodule witnesses with balanced products when
+  coequalizers exist and tensoring on each side preserves them. It is
   not mere equivalence of underlying categories or Morita equivalence of
   the ambient tensor categories.
 - C^rev has the same tensor product, braiding
@@ -127,6 +128,10 @@ centrality against the image of A.
 *Needs:* Mathlib monoidal algebra objects, structured arrows, terminal
 objects and centre half-braidings; TensorMoritaAndCentres §3.1.
 
+The native acceptance signatures `IsCentralMap`, `IsFullCentre` and
+`FullCentre` in `Suggested.lean` retain this central-map equation,
+terminality and the induced commutative algebra object.
+
 **Check.** In finite-dimensional Vec_k the universal property is the
 ordinary algebra centre, with its inclusion into A. The diagonal inclusion
 k × k → Mat₂(k) does not induce a compatible covariant map of centres:
@@ -156,6 +161,9 @@ Compare that model to the existing centre adjunction by the adjunction
 isomorphism. This proves existence for every algebra A in the fusion
 scope of the conventions. The conditional theorem retains both the
 left-centre-existence and epic-counit hypotheses outside that scope.
+The acceptance theorem `fullCentre_exists` explicitly retains the field,
+algebraic closure, characteristic zero, linear and monoidal-linear
+structures, and finite-dimensional Hom spaces from the fusion conventions.
 
 For trace-nondegenerate algebras in a ribbon fusion category construct
 the canonical symmetric Frobenius coproduct and counit from the inverse
@@ -207,11 +215,16 @@ Prove independence from the choices by the unique compatible
 isomorphism, and compatibility with composed module equivalences.
 Deduce Z(A) ≅ Z(B) for algebra Morita witnesses A,B. Compare the
 module-equivalence construction with the balanced-bimodule witness,
-including the natural identification of their maps.
+including the natural identification of their maps. For the bimodule form
+assume that coequalizers exist and tensoring on either side preserves them,
+so that its balanced products are defined. The acceptance signature
+`nonempty_fullCentre_iso_of_morita` asserts existence of an isomorphism
+of the chosen commutative algebra objects; it does not choose that isomorphism.
 
 *Needs:* §§0.1–0.2; TensorMoritaAndCentres §§0.1–0.2;
 FiniteTensorAndExactModuleCategories §§1.1–1.2, 3.1; Mathlib functor
-categories, natural transformations and equivalence coherence.
+categories, natural transformations and equivalence coherence;
+coequalizers preserved by tensoring on both sides for the bimodule form.
 
 **Check.** The standard Vec-module equivalence for Mat_n(ℂ) and ℂ
 induces the algebra isomorphism ℂ ≅ ℂ on their full centres, although
@@ -380,8 +393,9 @@ module decompositions and Frobenius splittings.
 
 §0.2 supplies the positive/negative central tensor functor, §1.2 its
 equivalence for nondegenerate braided fusion categories, and §1.1
-the trace/fusion identities. §§2.1–2.2 and 3.1–3.2 supply categorical
-S/T identities and charge conjugation. The full-centre trace
+the trace/fusion identities and charge conjugation. §§2.1–2.2 supply
+the categorical S-matrix identities used by §2.2; the T-matrix convention
+is fixed in that roadmap's conventions. The full-centre trace
 intertwiner proving matrix commutation is a target here.
 
 ### From PivotalSpherical

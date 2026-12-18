@@ -3,7 +3,7 @@ import TauCeti.CategoryTheory.Simple.Classes
 import TauCeti.CategoryTheory.Semisimple.Basic
 
 /-!
-# Full centres and categorical modular invariants
+# Full centres and categorical modular invariants: target signatures
 
 This file gives suggested acceptance interfaces for README §§0.1, 0.2 and
 1.1.  The README is definitive; these declarations are illustrative and
@@ -54,16 +54,15 @@ structure FullCentre (A : Mon C) where
 
 section FusionExistence
 
-variable (k : Type w) [Field k] [IsAlgClosed k] [CharZero k]
-variable [Abelian C] [MonoidalPreadditive C] [RigidCategory C]
-  [Linear k C] [MonoidalLinear k C]
-  [IsFiniteSemisimpleCategory C]
-  [∀ X Y : C, FiniteDimensional k (X ⟶ Y)]
-  [Simple (𝟙_ C)] [EssentiallySmall.{w} C] [Fintype (SimpleClasses C)]
-
 /-- README §0.2: every algebra object in the fusion setting has a full
 centre with its induced commutative algebra structure. -/
-theorem fullCentre_exists (A : Mon C) : Nonempty (FullCentre A) := by
+theorem fullCentre_exists {C : Type u} [Category.{v} C] [MonoidalCategory C]
+    (k : Type w) [Field k] [IsAlgClosed k] [CharZero k]
+    [Abelian C] [MonoidalPreadditive C] [RigidCategory C]
+    [Linear k C] [MonoidalLinear k C] [IsFiniteSemisimpleCategory C]
+    [∀ X Y : C, FiniteDimensional k (X ⟶ Y)]
+    [Simple (𝟙_ C)] [EssentiallySmall.{w} C] [Fintype (SimpleClasses C)]
+    (A : Mon C) : Nonempty (FullCentre A) := by
   sorry
 
 end FusionExistence
@@ -76,7 +75,7 @@ variable [HasCoequalizers C]
 
 /-- README §1.1: two-sided inverse bimodule witnesses identify the chosen
 full centres as commutative algebra objects in the Drinfeld centre. -/
-theorem fullCentre_morita (A B : Mon C) (X : Bimod A B) (Y : Bimod B A)
+theorem nonempty_fullCentre_iso_of_morita (A B : Mon C) (X : Bimod A B) (Y : Bimod B A)
     (hA : Nonempty (X.tensorBimod Y ≅ Bimod.regular A))
     (hB : Nonempty (Y.tensorBimod X ≅ Bimod.regular B))
     (ZA : FullCentre A) (ZB : FullCentre B) : Nonempty (ZA.Z ≅ ZB.Z) := by
