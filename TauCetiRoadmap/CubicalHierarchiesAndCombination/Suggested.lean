@@ -608,8 +608,7 @@ section Layer8to9
 
 variable {G : Type u} [Group G]
 
-/-- README 8.9 (Hsu–Wise 2015, Main Theorem 8.1 with Remark 8.3, hyperbolic case, through README
-8.8): a hyperbolic
+/-- README 8.9 (Hsu–Wise 2015, Main Theorem 8.1, hyperbolic case, through README 8.8): a hyperbolic
 group splitting as a finite graph of groups with undistorted almost malnormal edge groups, in which
 distinct darts with a common terminal vertex have stabilizers with finite intersection, and with
 virtually compact special vertex groups, acts properly and cocompactly on a CAT(0) cube

@@ -43,9 +43,13 @@ The headline theorems are these.
   splits, terminating in virtually compact special groups, is virtually compact special. Groups
   with such a hierarchy terminating in finite groups are hyperbolic, so they are virtually
   compact special.
-- *QVH.* Wise's class of groups with a quasiconvex virtual hierarchy is closed under extensions by
-  finite groups (Agol), and finite graphs of virtually torsion-free groups with finite edge groups
-  are virtually torsion-free.
+- *QVH.* The class QVH of Agol and Agol–Groves–Manning, of hyperbolic groups with a quasiconvex
+  virtual hierarchy, consists of the hyperbolic members of Wise's class and is closed under
+  extensions by finite groups (Agol); finite graphs of virtually torsion-free groups with finite
+  edge groups are virtually torsion-free.
+- *Quasiconvexity in almost malnormal splittings (Bigdely–Wise).* In a hyperbolic group splitting
+  over quasiconvex edge groups that form an almost malnormal collection at each vertex, a subgroup
+  acting on a cocompact subtree with quasiconvex vertex stabilizers is quasiconvex.
 - *Applications.* Amalgams of free groups along finitely generated malnormal subgroups, and
   hyperbolic amalgams and HNN extensions of cubulated groups along malnormal cyclic subgroups, act
   properly and cocompactly on CAT(0) cube complexes; a uniform lattice in `Isom(ℍⁿ)` with enough
@@ -69,7 +73,8 @@ finite-index subgroups. Layer 4 defines quasiconvex and malnormal hierarchies an
 separable quasiconvex subgroups are virtually malnormal. Layer 5 treats hierarchies relative to a
 peripheral structure. Layer 6 cuts and glues cube complexes along hyperplanes, proves that
 quasiconvex almost malnormal hierarchies of hyperbolic groups give hyperbolic groups, and treats
-the class QVH and virtual torsion-freeness. Layer 7 is the Haglund–Wise combination theorem.
+the class QVH, virtual torsion-freeness and the Bigdely–Wise quasiconvexity criterion. Layer 7
+is the Haglund–Wise combination theorem.
 Layer 8 is the Hsu–Wise cubulation. Layer 9 proves the malnormal special combination theorem and
 the malnormal quasiconvex hierarchy theorem. Layer 10 collects examples and applications.
 
@@ -88,6 +93,9 @@ the malnormal quasiconvex hierarchy theorem. Layer 10 collects examples and appl
   (`TauCeti.GTree.Lifting.π₁TreeEquiv`) this is the same thing as a finite graph of groups with an
   isomorphism of its fundamental group onto `H`. The *degenerate* splitting is the one-vertex tree
   (`TauCeti.GTree.point`).
+- **HNN extensions.** In an HNN extension `A ∗_C` with stable letter `t`, both `C` and `tCt⁻¹` are
+  subgroups of `A`, and `t c t⁻¹` is the image of `c ∈ C` under the identification; the edge groups
+  at `A`, one for each of the two darts of the loop, are `C` and `tCt⁻¹`.
 - **Hierarchies.** A *hierarchy* of `H ≤ G` is a leaf, or a splitting of `H` together with a
   hierarchy of each vertex group (`Hierarchy`, AGM Definition 3.4). Hierarchies of groups are
   faithful in AGM's sense by construction. Its *edge groups*, *groups at all levels* and *terminal
@@ -807,16 +815,91 @@ is torsion-free of finite index.
 - Finiteness of edge groups is used: with infinite edge groups the quotient graph of groups need
   not have injective boundary maps after dividing by `N_v`.
 
+### 6.6 Quasiconvex subgroups of almost malnormal splittings
+
+Let `G` split as a finite graph of groups with Bass–Serre tree `T`, vertex groups `G_v` and, for
+each vertex `v` of the quotient graph, the family `E_v` of edge groups at `v`, one for each dart of
+the quotient graph at `v` (Conventions). Define (Bigdely–Wise 2013, Definition 0.1, for hyperbolic
+vertex groups with no peripheral subgroups): `H ≤ G` is *tamely generated* if there is an
+`H`-invariant subtree `T' ⊆ T` with finitely many `H`-orbits of vertices and edges such that, for
+each vertex `w` of `T'`, the stabilizer `H_w` is quasiconvex in the stabilizer `G_w`. Bigdely and
+Wise phrase this as a finite subgraph of groups of the induced graph of groups with the same
+fundamental group, which is the quotient `H \ T'`. Define also (Bigdely–Wise 2013, Definition 2.1)
+*fine-graph relative quasiconvexity*: for `G` hyperbolic relative to `P` in the graph form of
+CoarseGeometryOfGroupsDictionary §6.2, witnessed by a fine hyperbolic graph `K`, a subgroup `H` is
+relatively quasiconvex if `K` has a nonempty connected `H`-cocompact quasi-isometrically embedded
+subgraph.
+
+Prove:
+
+- fine-graph relative quasiconvexity does not depend on `K` and agrees with Osin's relative
+  quasiconvexity (RelativelyHyperbolicGroupsAndDehnFilling §6.1). Bigdely and Wise cite this from
+  Martínez-Pedroza–Wise 2011 (after their Definition 2.1);
+- (Bigdely–Wise 2013, Corollary 1.6 and Theorem 2.6, the case where each `G_v` is hyperbolic
+  relative to `E_v`) if each `G_v` is hyperbolic relative to `E_v`, then `G` is hyperbolic relative
+  to the family `P` obtained from the union of the `E_v` by omitting repeated conjugacy classes,
+  and every tamely generated `H` whose vertex stabilizers `H_w` are relatively quasiconvex in
+  `(G_w, E_w)` is relatively quasiconvex in `(G, P)`. Route (Bigdely–Wise's, from the proof of
+  their Theorem 1.4): take `(G_v; E_v)`-graphs `K_v` (CoarseGeometryOfGroupsDictionary §6.2), the
+  tree of graphs `K` over `T` with vertex graphs the translates of the `K_v` and, for each edge `e`
+  of `T`, one edge joining the vertices of its two end graphs fixed by `G_e`, and let `K̄` be `K`
+  with these edges contracted; every embedded cycle of `K̄` lies in one vertex graph, so `K̄` is
+  fine (CoarseGeometryOfGroupsDictionary §6.1) and hyperbolic, with finitely many orbits of edges,
+  finite edge stabilizers, and the conjugates of members of `P` as infinite vertex stabilizers.
+  For `H`, choose `H_w`-cocompact quasi-isometrically embedded subgraphs `L_w ⊆ K_w` for
+  representatives `w` of the `H`-orbits of vertices of the minimal `H`-subtree, containing the
+  ends of its edges; the union of their `H`-translates and those edges is quasi-isometrically
+  embedded in `K̄`, as a tree of quasi-isometrically embedded subgraphs;
+- (Bigdely–Wise 2013, Theorem 4.12, with no peripheral subgroups, where their totality condition
+  is vacuous) let `G` be hyperbolic, with edge groups quasiconvex in `G` and each `E_v` an almost
+  malnormal collection in `G_v`. Then every tamely generated subgroup of `G` is quasiconvex.
+  Route (Bigdely–Wise's three steps, in which Yang's Theorem 4.7 is replaced by its hyperbolic
+  cases in RelativelyHyperbolicGroupsAndDehnFilling):
+  - the vertex groups are undistorted (4.2), hence quasiconvex and hyperbolic, and the members of
+    `E_v` are quasiconvex in `G_v` (GromovHyperbolicGroups §8.1); so `G_v` is hyperbolic relative
+    to `E_v`, finite members omitted (RelativelyHyperbolicGroupsAndDehnFilling §§2.1, 5.2), and
+    each `H_w` with `w ∈ T'` is relatively quasiconvex in `(G_w, E_w)`
+    (RelativelyHyperbolicGroupsAndDehnFilling §6.3, first item);
+  - by the previous item, `H` is relatively quasiconvex in `(G, P)`;
+  - for an edge group `K` at `v` and `g ∈ G`, the group `H ∩ gKg⁻¹` fixes the edge `ge`, so it
+    equals `gKg⁻¹ ∩ H_u` for the vertex `u` of `T'` nearest to `gv`, whose `H`-stabilizer contains
+    that of `gv`. Both are quasiconvex in `G` (GromovHyperbolicGroups §8.1, `H_u` being
+    quasiconvex in the quasiconvex `G_u`), so their intersection is quasiconvex
+    (GromovHyperbolicGroups §8.2). As `G` is hyperbolic relative to `∅`, Martínez-Pedroza's
+    theorem for the structures `∅ ⊆ P` (RelativelyHyperbolicGroupsAndDehnFilling §6.3, the MP12
+    Theorem 1.1 item) makes `H` relatively quasiconvex relative to `∅`, that is, quasiconvex
+    (RelativelyHyperbolicGroupsAndDehnFilling §6.1, Checks).
+
+  The nearest-vertex step in the third item is this roadmap's; Bigdely and Wise intersect with
+  `H_{gv}` directly.
+
+Bigdely and Wise note after Definition 0.1 that a finitely generated `H` with finitely many
+`H`-orbits of vertices of `T` with nontrivial `H`-stabilizer, each quasiconvex in its vertex
+group, is tamely generated, and that the converse fails; Hsu and Wise state the criterion (their
+Proposition 6.11) with that sufficient condition.
+
+*Needs:* 2.1, 4.2; RelativelyHyperbolicGroupsAndDehnFilling §§2.1, 5.2, 6.1, 6.3;
+CoarseGeometryOfGroupsDictionary §§6.1, 6.2; GromovHyperbolicGroups §§8.1, 8.2.
+
+**Checks.**
+
+- The converse of Bigdely and Wise's sufficient condition fails: `G = (ℤ/2 × ℤ) ∗_{ℤ/2} (ℤ/2 × ℤ)`
+  over the central `ℤ/2` is `ℤ/2 × F₂`, hyperbolic, with a finite edge group. Its subgroup
+  `H = ℤ/2` fixes every vertex of `T`, so infinitely many `H`-orbits of vertices have nontrivial
+  stabilizer, but `H` is tamely generated, with `T'` a single vertex.
+- A vertex group `G_v` is tamely generated, with `T' = {v}`, and quasiconvex, as the route shows
+  directly.
+
 ### Examples
 
-The square torus and the rose; finite groups in QVH; `PSL(2, ℤ)`.
+The square torus and the rose; finite groups in QVH; `PSL(2, ℤ)`; free products for 6.6.
 
 ### Dependencies
 
 Layers 1, 2 and 4; PolyhedralAndCubicalComplexesDictionary Layers 7 to 9;
 CATZeroSpacesPartII §§9.4, 13.3; CATZeroCubeComplexes §§5.3, 9.4; GromovHyperbolicGroups Layers 8
-and 11;
-ResidualFinitenessAndSubgroupSeparability §9.1.
+and 11; ResidualFinitenessAndSubgroupSeparability §9.1; RelativelyHyperbolicGroupsAndDehnFilling
+Layers 2, 5 and 6; CoarseGeometryOfGroupsDictionary Layer 6.
 
 ## Layer 7: the Haglund–Wise combination theorem
 
@@ -1238,25 +1321,46 @@ Fix a collared wallspace `A⁺` with a `G`-action that is proper and cocompact, 
 `Gᵢ` of the collars, and representatives `C_j`, `j ∈ J`, of the finitely many orbits of collared
 subspaces. Prove (Hsu–Wise 2015, Section 5, hyperbolic case):
 
+- `A⁺`, with the length metric in which `A` and the collars, with `ℓ²` product metrics, embed, is a
+  proper CAT(0) space whose geodesic triangles are `δ`-thin for some `δ`. Route (this roadmap's):
+  near each point `A⁺` is obtained from a ball of `A` by gluing finitely many collar pieces along
+  the convex complete subspaces `Cᵢ × {−1} ≅ Cᵢ`, finitely many by properness of the action, so it
+  has curvature at most `0` (CATZeroSpacesPartII §13.3, simple local gluing); it deformation
+  retracts to the contractible `A`, and it is complete and locally compact, being covered by
+  translates of a compact set; so it is CAT(0) by the Cartan–Hadamard theorem
+  (CATZeroSpacesPartII §6.3), proper as a complete locally compact length space, and
+  quasi-isometric to `G` by Švarc–Milnor (GromovHyperbolicGroups §1.2), hence hyperbolic
+  (GromovHyperbolicGroups §3.3);
 - (Lemma 5.1) for `G` acting properly and cocompactly on a CAT(0) space, a finite almost malnormal
   collection `{Kᵢ}` and `Kᵢ`-cocompact convex `Bᵢ`, for each `r` there is `Q(r)` with
   `diam(N_r(Bᵢ) ∩ N_r(gB_j)) < Q(r)` unless `i = j` and `g ∈ K_j`. Hsu–Wise leave the proof to the
   reader; route (this roadmap's): a long intersection contains many points within bounded distance
   of both, and properness and cocompactness give infinitely many elements of `Kᵢ ∩ gK_jg⁻¹`;
 - (Lemma 5.2) for a convex subcomplex `C` and a hyperplane `D'` meeting it, the shortest geodesic
-  from a point of `D'` to `C` lies in `D'`. Route (this roadmap's): the nearest-point projection to
-  `C` preserves the product structure of the carrier `D' × [−1, 1]`, whose intersection with `C` is
-  the carrier of `D' ∩ C` (CATZeroCubeComplexes §5.1);
-- (Lemma 5.3) the minimizing point `b ∈ D ∩ C` for `|ab| + |bc|` satisfies `d(p, b) ≤ 2 d(p, p')`
-  for `p ∈ ab`, `p' ∈ bc`;
+  from a point `p` of `D'` to `C` lies in `D'`. Route (this roadmap's): let `q'` be the projection
+  of `p` to `C ∩ N(D')`; the reflection of the convex carrier `N(D') ≅ D' × [−1, 1]` fixes `p` and
+  preserves `C ∩ N(D') = (C ∩ D') × [−1, 1]` (CATZeroCubeComplexes §5.1), so `q' ∈ D'`. The
+  distance to `p` is convex along the geodesic from `q'` to the projection `q` of `p` to `C`, and
+  does not decrease near `q'`, where that geodesic runs inside the open carrier; so `q' = q`, and
+  the geodesic from `p` to `q` lies in the convex `D'`;
+- (Lemma 5.3) for a closed convex `A ⊆ A'`, `D = D' ∩ A` with `D'` a hyperplane of `A'`, a convex
+  subcomplex `C ⊆ A`, `a ∈ D` and `c ∈ C`, the point `b ∈ D ∩ C` minimizing `|ab| + |bc|`
+  satisfies `d(p, b) ≤ 2 d(p, p')` for `p ∈ ab` and `p' ∈ bc`. Route: Hsu–Wise's, projecting `p`
+  to `C` with Lemma 5.2;
+- each new wall is cocompact under its stabilizer. Route (this roadmap's): its planar parts and
+  primary parts of turns lie in finitely many `G`-orbits, two of them in one orbit and in the same
+  new wall differ by an element of its stabilizer, and each is cocompact under its own stabilizer
+  (a hyperplane stabilizer acts cocompactly on its intersection with the cocompact `A`, by local
+  finiteness of `A'`, and a turn is the universal cover of a compact turn);
 - (Theorem 5.4) suppose the collection `{G_j : j ∈ J}` is almost malnormal in `G`, each `Gᵢ` acts
   properly on the cube complex dual to the horizontal walls of its collar, and every turn has
   radius larger than a constant `R` determined below. Then each new wall is quasi-isometrically
   embedded, with quasiconvex stabilizer, each new wall embeds, and the new walls have the linear
   separation property. Route: write a geodesic of a new wall as an alternating concatenation of
   planar segments `σᵢ` and turn segments `λᵢ` with as few pieces as possible; consecutive turn
-  segments lie in distinct collars, and 8.2 applies with `L` the larger of the fellow-travelling
-  bound of Lemma 5.1 between distinct collars and `6δ` from Lemma 5.3;
+  segments lie in distinct collars, and 8.2 applies in the CAT(0) hyperbolic `A⁺` (first item)
+  with `L` the larger of the fellow-travelling bound of Lemma 5.1 between distinct collars and
+  `6δ` from Lemma 5.3;
 - (Theorem 5.6) with `R₀ = 2(6L + 6δ)`, if every turn has radius at least `R₀`, every new wall `W`
   maps to `A⁺` by a `(½, 4R₀)`-quasi-isometric embedding of its length metric;
 - (Theorem 5.7) if every turn has radius greater than `8R₀`, the new walls embed;
@@ -1276,16 +1380,12 @@ subspaces. Prove (Hsu–Wise 2015, Section 5, hyperbolic case):
   (CATZeroCubeComplexes §§1.3, 5.2);
 - (Theorem 5.13) if the turns have sufficiently large radius, there are `K₁, K₂` with
   `#(p, q) ≥ K₁ d(p, q) − K₂` for the new walls. Route: Hsu–Wise's, with 5.11, 5.12 and 5.10;
-- each new wall is cocompact under its stabilizer. Route (this roadmap's): its planar parts and
-  primary parts of turns lie in finitely many `G`-orbits, two of them in one orbit and in the same
-  new wall differ by an element of its stabilizer, and each is cocompact under its own stabilizer
-  (a hyperplane stabilizer acts cocompactly on its intersection with the cocompact `A`, by local
-  finiteness of `A'`, and a turn is the universal cover of a compact turn);
 - (Theorem 5.14) `G` acts properly and cocompactly on the cube complex dual to the new walls, by
   8.1 with the previous items.
 
-*Needs:* 8.1, 8.2, 8.4; CATZeroCubeComplexes §§1.3, 5.1, 5.2, 7.1; CATZeroSpacesPartII §2.1;
-GromovHyperbolicGroups §§2.1, 3.2, 8.1.
+*Needs:* 8.1, 8.2, 8.4; CATZeroCubeComplexes §§1.3, 5.1, 5.2, 7.1;
+CATZeroSpacesPartII §§2.1, 6.3, 13.3;
+GromovHyperbolicGroups §§1.2, 2.1, 3.2, 3.3, 8.1.
 
 **Checks.**
 
@@ -1323,6 +1423,17 @@ Prove, for a tree of wallspaces:
 - (Lemma 6.4) an adjacency class contains at most one wall of each `X_v` and each `X_e`, since a
   minimal sequence of adjacencies returning to a vertex or edge space would backtrack in `T`;
 - (Definition 6.5) the walls of `X` form a locally finite wall system with closed halfspaces;
+- when the vertex and edge spaces are geodesic, the walls of `X` are walls in the sense of 8.1:
+  nonempty and connected, with closed connected halfspaces. Route (this roadmap's): for a wall
+  `V` of a geodesic space, a point within `s` of both closed halfspaces is within `s` of `V`,
+  since a path from one halfspace to the other meets `V`; so the insertion condition gives
+  `φ_{±e}(W_e) ⊆ N_t(ι_{±e}W_e)`, and for `r ≥ t` the connected pieces `N_r(W_v)` and
+  `W_e × [−1, 1]` of an adjacency class are glued in the pattern of a subtree of `T`, which is
+  connected by Lemma 6.4. A halfspace is the union of thickened halfspaces `N_r(←W_v)`, of
+  cylinders `←W_e × [−1, 1]` attached inside them, and of appendages, which are connected subtrees
+  of spaces attached to an `X_v` inside the thickened halfspace on their side; each piece is
+  connected and meets the rest. The walls `X_e × {0}` are connected, with halfspaces the closures
+  of the two components of their complement;
 - (Lemma 6.7) if torsion subgroups of `G` are finite and every element of infinite order is cut by
   a wall, `G` acts on the dual cube complex with finite stabilizers, when the dual is
   finite-dimensional. Route: a cut element `g` has `gⁿW ≠ W` for `n ≠ 0` and is cut in the sense of
@@ -1330,37 +1441,83 @@ Prove, for a tree of wallspaces:
   are then torsion, hence finite (GromovHyperbolicGroups §7.2);
 - (Remark 6.8) the `r`-thickening of a wall system, with halfspaces `N_r(←W)` and `N_r(→W)`, is a
   wall system with the same cut elements;
-- (Lemma 6.9) a fixed-point-free automorphism of a finite-dimensional CAT(0) cube complex is cut
-  by a hyperplane: by CATZeroCubeComplexes §7.5 it has a combinatorial axis in the cubical
-  subdivision, and a hyperplane dual to an edge of the axis crosses it once; and (Remark 6.10) the
-  wall of a wallspace corresponding to a hyperplane of its dual cutting `g` cuts `g`;
-- (Proposition 6.11, the quasiconvexity criterion of Bigdely–Wise 2013, Theorem 4.13, for
-  hyperbolic `G`) if `G` splits as a finite graph of groups with edge groups quasiconvex and almost
-  malnormal in `G`, and `H ≤ G` is finitely generated with finitely many `H`-orbits of vertices
-  of the Bass–Serre tree with nontrivial `H`-stabilizer, each quasiconvex in the vertex group,
-  then `H` is quasiconvex in `G`. Route: Bigdely–Wise's induction on the number of edges from
-  their Theorem 4.12, with no peripheral subgroups, so that "total" is automatic;
+- (Lemma 6.9) a fixed-point-free automorphism `g` of a finite-dimensional CAT(0) cube complex `Q`
+  is cut by a hyperplane of `Q`. Route (this roadmap's, completing Hsu–Wise's): by
+  CATZeroCubeComplexes §7.5, `g` has an axis `γ` in the cubical subdivision `Q̇` through a vertex
+  `x` with `d_{Q̇}(x, gᵐx) = m δ(g)` and `δ(g) ≥ 1`. Each hyperplane of `Q̇` is one of the two
+  parallel copies `H^±` of a hyperplane `H` of `Q`. If exactly one copy separates `x` from `gᵐx`,
+  then `x` or `gᵐx` lies in the open carrier of `H`, so `H` crosses the cube whose interior
+  contains it, which happens for at most `2 dim Q` hyperplanes. So for `m > 2 dim Q` both copies of
+  some `H` separate `x` from `gᵐx`; the geodesic `γ` crosses each copy once, so its two tails lie
+  in the two open halfspaces of `H`, and `H` cuts `g`. Hsu–Wise use a hyperplane of `Q̇` dual to an
+  edge of the axis, which need not come from a hyperplane of `Q`;
+- (Remark 6.10) the wall of a wallspace corresponding to a hyperplane of its dual cube complex that
+  cuts `g` cuts `g`: compare `gⁿc` and `gⁿx` for a canonical cube `c` of a point `x`
+  (CATZeroCubeComplexes §6.2);
+- (Proposition 6.11) Hsu–Wise state Bigdely–Wise's criterion with the hypothesis that `H` is
+  finitely generated with finitely many `H`-orbits of vertices of `T` with nontrivial stabilizer.
+  That hypothesis does not hold for wall stabilizers in general (6.6, Checks), so Theorem 6.12
+  below uses 6.6, with tame generation, instead;
 - (Lemma 6.13) if each `X_v` and `X_e` is a proper geodesic space on which `G_v`, `G_e` act
   properly and cocompactly, and the attaching maps are equivariant and `κ`-Lipschitz, the infimum
   of lengths of paths that are concatenations of geodesics in vertex spaces, in slices
   `X_e × {t}` and in fibres `{x} × [a, b]` is a length metric on `X`, on which `G` acts properly
   and cocompactly by isometries;
+- if moreover the attaching maps are quasi-isometric embeddings, `X` with this metric is a proper
+  metric space whose topology is the quotient topology, and the action is metrically proper.
+  Route (this roadmap's; Hsu–Wise leave the topology to the reader): a path of length at most `ρ`
+  crosses at most `ρ/2` edges of `T`. Each image `φ_{±e}(X_e)` is within bounded distance of a
+  `G_e`-orbit, so by properness of `G_v` only finitely many of the translates attached to `X_v`
+  meet a given ball of `X_v`. An excursion of length `ℓ` from `φ_{±e}(X_e)` into the far side
+  and back joins two points whose preimages in `X_e` are within a distance bounded in `ℓ`, the
+  attaching map at the far end being a quasi-isometric embedding, so its endpoints in `X_v` are
+  within a distance bounded in `ℓ`. By induction on the number of edges crossed, a ball of `X`
+  meets finitely many vertex and edge spaces in bounded sets. So for compact `K` with `GK = X`
+  only finitely many `g` have `d(gK, K) ≤ ρ`, and each closed ball, a closed subset of finitely
+  many translates of `K`, is compact;
 - (Lemma 6.14) for finite-dimensional CAT(0) cube complexes `Y`, `X` with isometric `G`-actions such
   that each point stabilizer of `Y` fixes a point of `X`, there is a continuous equivariant map
   `Y → X`, Lipschitz on each cube, hence on every convex subspace in finitely many orbits of cubes.
   Route: extend over skeleta by coning from barycentres to points with the same stabilizer;
-- (Theorem 6.12, hyperbolic case) if `X` is a tree of wallspaces with a cocompact `G`-action by
-  isometries of a length metric, each vertex stabilizer acts properly on the cube complex dual to
-  its vertex space, the edge groups are quasiconvex and almost malnormal in `G`, and the walls of
-  each vertex space have quasiconvex stabilizers in the vertex group, then every element of
-  infinite order is cut by a wall of `X`, every wall of `X` has quasiconvex stabilizer, and `G`
-  acts properly and cocompactly on the dual cube complex. Route: an element of infinite order
-  acting hyperbolically on `T` is cut by a wall `X_e × {0}`, and one fixing a vertex is cut by a
-  wall of its vertex space (Lemma 6.9, Remarks 6.10 and 6.8); wall stabilizers act on the subtree
-  of the adjacency class with quasiconvex vertex stabilizers, so Proposition 6.11 applies; then
-  Lemma 6.7 and 8.1.
+- (Theorem 6.12, hyperbolic case) let `X` be a tree of wallspaces such that:
+  1. each `X_v` and `X_e` is a proper geodesic space on which `G_v`, `G_e` act properly and
+     cocompactly, and the attaching maps are `κ`-Lipschitz quasi-isometric embeddings;
+  2. each `G_v` acts properly and cocompactly on the cube complex dual to `X_v`;
+  3. `G` is hyperbolic, the edge groups are quasiconvex in `G`, and the edge groups at each
+     vertex form an almost malnormal collection in the vertex group;
+  4. each wall of each `X_v` and each `X_e` is cocompact under its stabilizer in `G_v`,
+     respectively `G_e`, and the walls of each `X_v` have stabilizers quasiconvex in `G_v`.
 
-*Needs:* 8.1; CATZeroCubeComplexes §§6.2, 7.1, 7.5, 8.2; GromovHyperbolicGroups §§7.2, 8.1.
+  Then, with the metric of Lemma 6.13, every element of infinite order is cut by a wall of `X`,
+  every wall of `X` has quasiconvex stabilizer acting cocompactly on it, and `G` acts properly and
+  cocompactly on the dual cube complex. Route:
+  - *cut elements* (Hsu–Wise's): an element of infinite order acting hyperbolically on `T` is cut
+    by a wall `X_e × {0}` with `e` on its axis. One fixing a vertex `v` fixes no point of the
+    finite-dimensional cube complex dual to `X_v`, whose point stabilizers are finite
+    (CATZeroCubeComplexes §7.1), so it is cut by a hyperplane there (Lemma 6.9), hence by the
+    corresponding wall `W_v` (Remark 6.10), by `N_r(W_v)` (Remark 6.8), and by the wall of `X`
+    containing `N_r(W_v)`;
+  - *quasiconvex stabilizers*: the stabilizer of `X_e × {0}` is `G_e`. For the wall `W` of an
+    adjacency class `Λ`, `Stab(W)` acts on the subtree `T(W)` of vertices and edges with a wall in
+    `Λ` (Lemma 6.4), with stabilizer of a vertex `w` equal to the stabilizer of `W_w` in `G_w`,
+    quasiconvex in `G_w` by 4; two vertices or edges of `T(W)` in one `G`-orbit are in one
+    `Stab(W)`-orbit, since `gW_w = W_{w'}` forces `gΛ = Λ`, so `T(W)` has finitely many orbits
+    (Hsu–Wise 2015, Remark 6.15, last paragraph). So `Stab(W)` is tamely generated, and quasiconvex
+    by 6.6;
+  - *cocompact walls* (this roadmap's): `W` is the union of finitely many `Stab(W)`-orbits of
+    pieces `N_r(W_v)` and `W_e × [−1, 1]`, each cocompact under its stabilizer by 4 and properness
+    of `X_v` and `X_e`;
+  - *the action*: `X` is a proper length space with a proper cocompact action (Lemma 6.13 and the
+    item after it), and its walls are walls in the sense of 8.1, locally finite, with quasiconvex
+    stabilizers acting cocompactly; so 8.1 (1) gives a cocompact action on the finite-dimensional
+    dual cube complex, Lemma 6.7 finite stabilizers of 0-cubes, the torsion subgroups of `G`
+    being finite (GromovHyperbolicGroups §7.2), and CATZeroCubeComplexes §7.1 properness.
+
+  Hsu–Wise assume only a length metric and a proper action on the duals of the vertex spaces, and
+  edge groups almost malnormal in `G`; hypotheses 1, 4 and the collection form of 3 are the ones
+  their proof uses, through 8.1 and 6.6.
+
+*Needs:* 6.6, 8.1; CATZeroCubeComplexes §§6.2, 7.1, 7.5, 8.2; GromovHyperbolicGroups §§7.2, 8.1.
 
 **Checks.**
 
@@ -1380,28 +1537,77 @@ walls relative to `H`* if there is a finite-index `G' ≤ G`, which may be taken
 for every quasiconvex `A ≤ G' ∩ H`, every codimension-1 `A`-wall in `H` extends to a `B`-wall of
 `G` with `B` quasiconvex. Prove:
 
-- (Hsu–Wise 2015, Proposition 7.2 and the sketch after it, for hyperbolic `G` with a finite-index
-  subgroup that is the fundamental group of a compact special cube complex) `G` has the extension
-  property relative to each quasiconvex subgroup. Route (their sketch): represent `H` by a local
-  isometry `Y → X`, an `A`-wall by a locally convex `Z → Y` lifting to an embedding in a cover
-  `Ŷ`; take `B` the fundamental group of the preimage of `Z` under the canonical retraction
-  `C(Ŷ → X) → Ŷ` (RightAngledArtinGroupsAndSpecialCubeComplexes §5.2), with sides the preimages
-  of the sides of `Z`;
+- *partitions and walls* (this roadmap's). Wise (QCH, Definition 6.4) works with coarse
+  `K`-partitions `{G₁, …, G_m}` of `G`: `G = ⋃ Gᵢ`, each `k ∈ K` carries each `Gᵢ` to some `G_j`
+  up to a set `KC` with `C` finite, `N_s(Gᵢ) ∩ N_s(G_j) ⊆ KC` for each `s`, and each `Gᵢ` coarsely
+  connected; a partition of `H` *extends* to a `K'`-partition of `G` if `K' ∩ H = K` and the traces
+  on `H` agree up to such sets (QCH, Definition 6.5). An `A`-wall of `H` gives the `A`-partition
+  of `H` by the vertex sets of its two sides: a path from one side to the other passes through a
+  vertex of `W`, so `N_s` of one side meets `N_s` of the other inside `N_s(W)`, which is a finite
+  union of `A`-orbits; and each component of a side meets the connected `W`, so the sides are
+  connected. Conversely, let `{G₁, G₂}` be a `B`-partition of `G`, `B` finitely generated, each
+  element of `B` carrying each part to itself up to `BC`. For a finite generating set of `B`
+  one `C` serves for all of `B`, by induction on word length, so `BGᵢ ⊆ Gᵢ ∪ BC`. For `s` large
+  the full subgraphs of `Γ(G)` on `BG₁ ∪ N_s(B)` and `BG₂ ∪ N_s(B)` cover `Γ(G)`, since no edge
+  joins `BG₁ − N_s(B)` to `BG₂ − N_s(B)`, and meet in the full subgraph on `N_s(B)`, which is
+  `B`-cocompact and connected. This is a `B`-wall in the sense of Definition 7.1, extending an
+  `A`-wall of `H` whenever the partition extends the `A`-partition of `H`. If an element of `B`
+  exchanges the two parts up to `BC`, replace `B` by the subgroup of index two preserving them,
+  which contains `A` when the `A`-wall is codimension-1. Finally, the vertex sets `{U, V}` of the
+  two sides of a `B`-wall form a `B`-wall of `G` in the sense of CATZeroCubeComplexes §8.1:
+  `U ∩ V` is the `B`-finite vertex set of the wall, and the frontier of `U` lies in it, as an edge
+  leaving `U` lies in the other side;
+- (Hsu–Wise 2015, Proposition 7.2, hyperbolic case) let `G` be hyperbolic with a finite-index
+  subgroup `Ḡ` that is the fundamental group of a compact special cube complex `X`. Then `G` has
+  the extension property relative to each quasiconvex `H`, with `G'` the normal core of `Ḡ`.
+  Route: Wise's proof of QCH Theorem 6.6 and Corollary 6.8, with the translation of the previous
+  item:
+  - pass to a finite cover of `X` that is special, fully clean and has simplicial 1-skeleton
+    (RightAngledArtinGroupsAndSpecialCubeComplexes §§4.2, 5.2), with group `G'`; represent
+    `H̄ = H ∩ G'` by a compact based local isometry `Y → X` and `A` by a compact local isometry
+    `Z → Y`, from cocompact convex subcomplexes `Z̃ ⊆ Ỹ ⊆ X̃` (CATZeroCubeComplexes §9.4);
+  - for `r` such that distinct parts of the partition of `H̄` do not meet the same component of
+    `Ỹ − N_r(Z̃)`, take an `A`-cocompact convex `Z̃₁ ⊇ N_r(Z̃)` (QCH, Proposition 8.3, which in
+    the hyperbolic case is the hull of the quasiconvex `N_r(Z̃)`, CATZeroCubeComplexes §§5.4, 9.4)
+    and a finite cover `Ŷ → Y` to which `Z₁ = A \ Z̃₁` lifts as an embedding, for instance the
+    canonical completion `C(Z₁ → Y)`, with group `Ĥ`;
+  - with the canonical retraction `ρ : C(Ŷ → X) → Ŷ`
+    (RightAngledArtinGroupsAndSpecialCubeComplexes §5.2), the base component `Z₁⁺` of `ρ⁻¹(Z₁)` is
+    locally convex (QCH, Lemma 6.9: `ρ` maps a cube to a cube, possibly collapsing directions, and
+    `Z₁` is locally convex), so `K' = π₁Z₁⁺` is quasiconvex (CATZeroCubeComplexes §9.4), and
+    `K' ∩ Ĥ = A` (QCH, Remark 6.10: `π₁Z₁⁺ ∩ π₁Ŷ ⊆ ρ_*(π₁Z₁⁺) = π₁Z₁`);
+  - the parts of `G'` are the sets of elements `g` with `g z̃` in the parts of `X̃ − Z̃₁⁺` that
+    retract, under the lift of `ρ` fixing `Ỹ`, to the components of `Ỹ − Z̃₁` of the given parts,
+    together with a division of the elements near `Z̃₁⁺`; the parts of `G` are their finite
+    neighbourhoods (QCH, Corollary 6.8);
+  - the intersection `K' ∩ H` contains `A` with finite index, since `K' ∩ Ĥ = A` and `Ĥ` has
+    finite index in `H`. As `A` is separable in `G`
+    (RightAngledArtinGroupsAndSpecialCubeComplexes §6.2), a finite-index `G₂ ≤ G` contains `A` and
+    none of the finitely many cosets of `A` in
+    `K' ∩ H` other than `A`; `B = K' ∩ G₂` is quasiconvex with `B ∩ H = A`, and the
+    `K'`-partition is a `B`-partition. This last step is this roadmap's: Wise's Definition 6.5
+    asks for `K' ∩ H = K`, and his proof gives `K' ∩ Ĥ = K`.
+
+  Hsu and Wise sketch the proof after Proposition 7.2 with an `A`-wall represented by a locally
+  convex `Z → Y` whose two sides are the sides of `Y − Z`; the partition form above covers
+  general `A`-walls;
 - (Hsu–Wise 2015, Section 7, stated there) a hyperbolic group acting properly and cocompactly on a
   CAT(0) cube complex has the extension property relative to each infinite cyclic subgroup `H`.
   Route (this roadmap's): `G' = G`; a codimension-1 subgroup of `H ≅ ℤ` is trivial, and a
   `1`-wall of `H` has the two ends of `H` on its two sides; a generator `h` is cut by a hyperplane
   `D` (8.6, Lemma 6.9), so `B = Stab⁺(D)` meets `H` trivially, is quasiconvex
-  (CATZeroCubeComplexes §9.4), and its sides contain the two ends of the axis up to bounded
-  distance;
+  (CATZeroCubeComplexes §9.4), and the vertex sets of the two halfspaces of `D` pulled back by an
+  orbit map form a `B`-partition of `G` containing the two ends of `H` in different parts up to
+  bounded distance, which the first item turns into a `B`-wall;
 - for `G_v` hyperbolic and virtually compact special, `G_e ≤ G_v` quasiconvex and `H ≤ G_v`
   quasiconvex, `G_e ∩ H` is separable in `G_e`: `G_e` and `H` are separable in `G_v`
   (RightAngledArtinGroupsAndSpecialCubeComplexes §6.2), their intersection is separable, and the
   inclusion `G_e → G_v` pulls separable subgroups back to separable subgroups
   (ResidualFinitenessAndSubgroupSeparability §1.2).
 
-*Needs:* 8.6; CATZeroCubeComplexes §9.4; RightAngledArtinGroupsAndSpecialCubeComplexes §§5.2,
-6.2; ResidualFinitenessAndSubgroupSeparability §1.2.
+*Needs:* 8.6; CATZeroCubeComplexes §§5.4, 8.1, 9.4;
+RightAngledArtinGroupsAndSpecialCubeComplexes §§4.2, 5.2, 6.2;
+ResidualFinitenessAndSubgroupSeparability §1.2.
 
 **Checks.**
 
@@ -1433,22 +1639,39 @@ wall `X_e × {0}`, with stabilizer `G_e`, which preserves the halfspaces of `D_e
   vertex groups; a sufficient collection of codimension-1 quasiconvex walls of `G'_e` comes from
   the hyperplanes of a `G_e`-cocompact convex subcomplex of a vertex complex
   (CATZeroCubeComplexes §9.4), and these *horizontal* walls extend into the vertex groups as
-  *immigrant* walls; together with the *native* walls of the vertex actions they give proper
-  cocompact actions of the vertex groups on CAT(0) cube complexes `A'_v` (8.1);
+  *immigrant* `B`-walls with `B` quasiconvex (8.7). By the translation of 8.7 these are walls of
+  the group `G_v` in the sense of CATZeroCubeComplexes §8.1, as are the *native* walls given by
+  the halfspaces of the hyperplanes of the vertex complex pulled back by an orbit map. Together
+  they form a wallspace on `G_v` with finitely many orbits of walls and quasiconvex stabilizers,
+  so `G_v` acts cocompactly on its dual `A'_v` (CATZeroCubeComplexes §9.1), and properly, the
+  native walls alone giving `#(1, g) → ∞` (CATZeroCubeComplexes §8.2);
 - convex cores `C_e ⊆ A_v ⊆ A'_v` (CATZeroCubeComplexes §9.4), and the collared wallspace
   `X_v = A_v⁺` of 8.4 in which the hyperplanes of `A_v` meeting `C_e × [−1, 1]` other than the
-  horizontal ones are turned; 8.5 makes its new walls embedded, quasiconvex and linearly
-  separating;
-- edge spaces `X_e` the cube complexes dual to the horizontal walls, mapped into `C_e × {1}` by
-  Lipschitz equivariant quasi-isometric embeddings (8.6, Lemma 6.14), so that `X` is a length space
-  (Lemma 6.13); the maps are insertions of wallspaces (no backtracking, 8.5, Lemma 5.10, makes
-  `ι` injective, and only the extended horizontal walls sever `X_e`), and Theorem 6.12 (8.6)
-  concludes. Cocompactness is Remark 8.3: neither the doubling nor the turns of 8.5 add walls in
-  new directions, and in the hyperbolic case there are no parabolic subgroups to overcubulate.
-  The hyperplanes `D_e` are Remark 8.4.
+  horizontal ones are turned. Construction 4.9 (8.4) needs each `Stab⁺(B)` separable in `G_e`, for
+  `B` a hyperplane of `C_e`: it is `G_e ∩ Stab⁺(D')` for the hyperplane `D'` of `A'_v` containing
+  `B`, and `Stab⁺(D')` is quasiconvex in `G_v` (CATZeroCubeComplexes §9.4), so the separability
+  hypothesis applies. 8.5 makes the new walls of `X_v` embedded, with quasiconvex stabilizers acting
+  cocompactly on them, and linearly separating, and `G_v` acts properly and cocompactly on their
+  dual (Theorem 5.14);
+- edge spaces `X_e` the cube complexes dual to the horizontal walls, on which `G_e` acts properly
+  (the collection is sufficient) and cocompactly (CATZeroCubeComplexes §9.1), with hyperplanes
+  cocompact under their stabilizers (CATZeroCubeComplexes §7.1). Their finite point stabilizers fix
+  points of the convex subcomplex `C_e` (CATZeroCubeComplexes §7.2), so Lemma 6.14 (8.6) gives
+  Lipschitz equivariant maps `φ_{±e} : X_e → C_e × {1}`. They are quasi-isometric embeddings into
+  `X_v`: `X_e` is within bounded distance of an orbit `G_e x`, the orbit maps of `G_e` to `X_e` and
+  of `G_v` to `X_v` are quasi-isometries (GromovHyperbolicGroups §1.2), and `G_e` is undistorted in
+  `G_v` (GromovHyperbolicGroups §8.1). This verification is this roadmap's; Hsu–Wise state the
+  maps as quasi-isometric embeddings;
+- the maps are insertions of wallspaces (no backtracking, 8.5, Lemma 5.10, makes `ι` injective,
+  and only the extended horizontal walls sever `X_e`), so `X` is a tree of wallspaces satisfying
+  the hypotheses of Theorem 6.12 (8.6), which gives the proper cocompact action on the dual cube
+  complex `Q̃`. Remark 8.3 records that the dual is cocompact when `G` is hyperbolic and discusses
+  the parabolic subgroups of the relatively hyperbolic case; here cocompactness comes from 8.1 (1)
+  through Theorem 6.12, the walls being quasiconvex and cocompact under their stabilizers. The
+  hyperplanes `D_e` are Remark 8.4.
 
-*Needs:* 8.4, 8.5, 8.6, 8.7; CATZeroCubeComplexes §§6.2, 9.4; GromovHyperbolicGroups §§5.5, 8.1;
-ResidualFinitenessAndSubgroupSeparability §1.3.
+*Needs:* 8.4, 8.5, 8.6, 8.7; CATZeroCubeComplexes §§6.2, 7.1, 7.2, 8.1, 8.2, 9.1, 9.4;
+GromovHyperbolicGroups §§1.2, 5.5, 8.1; ResidualFinitenessAndSubgroupSeparability §1.3.
 
 **Checks.**
 
@@ -1470,9 +1693,12 @@ Prove:
   in `L`; pulling back the halfspaces along an orbit map `L₀ → Y` and extending over a finite set
   of right coset representatives `S` of `L₀` in `L` gives `Hⱼ`-walls `{U S, V S}` of `L`
   (CATZeroCubeComplexes §8.1); `L` acts cocompactly on the dual cube complex of their
-  `L`-translates (CATZeroCubeComplexes §9.1), and properly because `#(1, g)` is at least the
-  number of hyperplanes of `Y` separating `y` from `g₀ y`, minus the bounded `#(1, s)`, for
-  `g = g₀ s` with `g₀ ∈ L₀` and `s ∈ S`, which tends to infinity (CATZeroCubeComplexes §8.2).
+  `L`-translates (CATZeroCubeComplexes §9.1), and properly because `#(1, g)` is at least `1/m`
+  times the number of hyperplanes of `Y` separating `y` from `g₀ y`, minus the bounded `#(1, s)`,
+  for `g = g₀ s` with `g₀ ∈ L₀` and `s ∈ S`, which tends to infinity (CATZeroCubeComplexes §8.2).
+  Here `m` bounds the number of hyperplanes of `Y` inducing the same partition of the orbit
+  `L₀ y`, finite by cocompactness, since walls are indexed by the partitions they induce
+  (CATZeroCubeComplexes §8.1).
   Hsu–Wise take the vertex actions as hypotheses;
 - `Splitting.exists_cubeComplex`: if the vertex groups of 8.8's splitting are virtually compact
   special, the last three hypotheses of 8.8 hold, so its conclusion does. Route: vertex groups are
@@ -1530,9 +1756,9 @@ curve; `ℤ` and its index-two subgroup for the vertex actions of 8.9.
 
 ### Dependencies
 
-Layers 2 and 4; CATZeroCubeComplexes Layers 1 and 5 to 9; CATZeroSpacesPartII §§2.1, 13.3;
-RightAngledArtinGroupsAndSpecialCubeComplexes §§4.4, 5.2, 6.2; GromovHyperbolicGroups Layers 1 to
-3, 5, 7, 8 and 11; ResidualFinitenessAndSubgroupSeparability §§1.2, 1.3.
+Layers 2, 4 and 6; CATZeroCubeComplexes Layers 1 and 5 to 9; CATZeroSpacesPartII §§2.1, 6.3,
+13.3; RightAngledArtinGroupsAndSpecialCubeComplexes §§4.2, 4.4, 5.2, 6.2; GromovHyperbolicGroups
+Layers 1 to 3, 5, 7, 8 and 11; ResidualFinitenessAndSubgroupSeparability §§1.2, 1.3.
 
 ## Layer 9: malnormal special combination and the MQH theorem
 
@@ -1561,7 +1787,7 @@ Route for the second item (AGM, proof of Theorem 6.2, adapted to almost malnorma
   (4.2), hence hyperbolic, split over fewer edge orbits with edge groups almost malnormal in `G`,
   hence in them, and are virtually compact special by induction on the number of edge orbits;
 - *one edge*: a one-edge splitting satisfies the collection hypothesis of 8.8 (for `A ∗_C`, the
-  collection `{C, t⁻¹Ct}` at `A` is almost malnormal because `C` is almost malnormal in `G`), so
+  collection `{C, tCt⁻¹}` at `A` is almost malnormal because `C` is almost malnormal in `G`), so
   by 8.9 `G` acts properly and cocompactly on a CAT(0) cube complex `Q̃`, with the hyperplane
   `P̃ = D_e` of an edge `e`, whose stabilizer is `C`, with `gP̃ ∩ P̃ = ∅` for `g ∉ C`, and with
   `C \ P̃` an embedded two-sided hyperplane of `C \ N(P̃)` (8.10);
@@ -1649,7 +1875,7 @@ with `M` and its image conjugately separated, and Hsu–Wise 2015, Corollary C: 
 amalgam or HNN extension of groups acting properly and cocompactly on CAT(0) cube complexes along
 a malnormal infinite cyclic subgroup acts properly and cocompactly on a CAT(0) cube complex.
 Route for Corollary C: 8.8, whose hypotheses hold: infinite cyclic subgroups of hyperbolic groups
-are quasiconvex (GromovHyperbolicGroups §6.1); the collection at a vertex is `{C}` or `{C, t⁻¹Ct}`,
+are quasiconvex (GromovHyperbolicGroups §6.1); the collection at a vertex is `{C}` or `{C, tCt⁻¹}`,
 almost malnormal since `C` is malnormal in `G`; the extension property is the cyclic case of 8.7;
 and every subgroup of `ℤ` is separable (ResidualFinitenessAndSubgroupSeparability §7.2).
 
@@ -1741,12 +1967,13 @@ groups, Haglund–Wise's Lemma 9.1 and AGM Proposition 3.27, Corollary 3.29 and 
 (Layer 4); fully `P`-elliptic hierarchies and AGM Lemma 3.32 and Theorem 3.33 (Layer 5); cutting
 and gluing NPC cube complexes along hyperplanes, the hyperplane hierarchy of a special cube
 complex, hyperbolicity of quasiconvex almost malnormal hierarchies, the class QVH, Agol's Lemma
-2.8 and AGM Lemma 10.6 (Layer 6); the Haglund–Wise combination theorem of 2012, with wall
+2.8, AGM Lemma 10.6, and the hyperbolic case of the Bigdely–Wise quasiconvexity criterion with
+its fine-graph combination (Layer 6); the Haglund–Wise combination theorem of 2012, with wall
 projections, elevations, virtually connected intersections and Theorem 9.2 (Layer 7); the Hsu–Wise
 cubulation in the hyperbolic case, with topological wallspaces, the divergence lemma, turns,
-collared wallspaces and recubulation, trees of wallspaces, the extension property, the
-Bigdely–Wise quasiconvexity criterion for hyperbolic groups, and the structure of the cube complex
-of a splitting (Layer 8); the malnormal special combination theorem and Wise's malnormal quasiconvex
+collared wallspaces and recubulation, trees of wallspaces, the extension property through
+Wise's quasiconvex extension theorem, and the structure of the cube complex of a splitting
+(Layer 8); the malnormal special combination theorem and Wise's malnormal quasiconvex
 hierarchy theorem and class MQH (Layer 9); amalgams of free groups along malnormal subgroups and
 hyperbolic lattices with many totally geodesic hyperplanes (Layer 10).
 
@@ -1876,10 +2103,13 @@ hierarchy theorem.
 
 - Hyperbolic groups and quasiconvex subgroups (§§4.1, 4.2), through `IsHyperbolicWith`,
   `IsHyperbolicWithGenerators` and `IsHyperbolicGroup` as copied in GromovHyperbolicGroups.
+- Fine graphs and the graph form of relative hyperbolicity (§§6.1, 6.2); 6.6.
 
 ### From TauCetiRoadmap.RelativelyHyperbolicGroupsAndDehnFilling
 
-- Relatively hyperbolic pairs (§2.1) and the absolute case (§5.2); 5.3.
+- Relatively hyperbolic pairs (§2.1) and the absolute case (§5.2); 5.3, 6.6.
+- Osin's relative quasiconvexity (§6.1), and the hyperbolic case of relative quasiconvexity,
+  including Martínez-Pedroza's theorem on nested structures, MP12 Theorem 1.1 (§6.3); 6.6.
 - Hruska–Wise 2009, Theorem 9.3 (§7.3), whose case without peripheral subgroups is Haglund–Wise
   2012, Lemma 9.1, proved directly in 4.3; cited there, not needed.
 
@@ -1951,7 +2181,8 @@ hierarchy theorem.
   (2009), 1945–1988.
 - D. T. Wise, *The structure of groups with a quasiconvex hierarchy*, manuscript (2012); numbering
   of the version of October 29, 2012 (Definition 11.1, Theorems 11.2 and 11.3, Remark 11.4,
-  Definition 11.5, Theorem 6.6, Corollary 6.8, Proposition 6.17, Proposition 7.8). Published as
+  Definition 11.5, Definitions 6.4 and 6.5, Theorem 6.6, Corollary 6.8, Lemma 6.9, Remark 6.10,
+  Proposition 6.17, Proposition 7.8, Proposition 8.3). Published as
   Annals of Mathematics Studies 209 (2021).
 - D. T. Wise, *From riches to raags: 3-manifolds, right-angled Artin groups, and cubical
   geometry*, CBMS Regional Conference Series in Mathematics 117, AMS (2012); background for the
@@ -1963,7 +2194,10 @@ hierarchy theorem.
 - R. Gitik, M. Mitra, E. Rips and M. Sageev, *Widths of subgroups*, Trans. Amer. Math. Soc. 350
   (1998), 321–329.
 - H. Bigdely and D. T. Wise, *Quasiconvexity and relatively hyperbolic groups that split*, Michigan
-  Math. J. 62 (2013), 387–406; arXiv:1211.1993 (Definition 0.1, Theorems 4.12 and 4.13).
+  Math. J. 62 (2013), 387–406; arXiv:1211.1993 (Definitions 0.1 and 2.1, Theorem 1.4,
+  Corollary 1.6, Theorem 2.6, Theorems 4.12 and 4.13).
+- E. Martínez-Pedroza and D. T. Wise, *Relative quasiconvexity using fine hyperbolic graphs*,
+  Algebr. Geom. Topol. 11 (2011), 477–501.
 - G. C. Hruska and D. T. Wise, *Finiteness properties of cubulated groups*, Compositio Math. 150
   (2014), 453–506 (Theorem 7.12, cited by Hsu–Wise for sparse cubulation).
 - M. Sageev and D. T. Wise, *Cores for quasiconvex actions*, Proc. Amer. Math. Soc. 143 (2015),
