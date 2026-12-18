@@ -70,17 +70,22 @@ Jensen's proof. Layer 4 derives the consequences for cardinals.
 
 Let `χ(x, y)` be the formula saying that some limit ordinal `δ > ω` and some `z` with "`z = L_δ`"
 have `x, y ∈ z` and `z ⊨ ψ[x, y]`, with `ψ` the formula of ConstructibleUniverse §2.1 and
-"`z = L_δ`" the formula of ConstructibleUniverse §1.4. Let `WO_χ` be the set of sentences saying
+"`z = L_δ`" the formula of ConstructibleUniverse §1.5. Let `WO_χ` be the set of sentences saying
 that `χ` is a strict linear order and that every nonempty class defined by a formula with
 parameters has a `χ`-least element. Prove:
 
-- in `L`, `χ` defines `<_L`, so `L ⊨ WO_χ`;
+- `χ` defines `<_L` in `L`, and `<_L ∩ L_α` in `L_α` for every limit `α > ω` with
+  `L_α ⊨ Theory.zf`; so `L ⊨ WO_χ` and `L_α ⊨ WO_χ`;
 - every structure satisfying `Theory.zf`, the axiom of constructibility of ConstructibleUniverse
   §1.4 and `WO_χ` has *definable Skolem functions*: for every formula `∃ y φ(y, x⃗)` there is a
   formula defining in every such structure the `χ`-least witness when one exists, and `∅`
   otherwise. Fix these *Skolem terms* `t_φ` once.
 
-*Needs:* ConstructibleUniverse §§1.4, 2.1.
+Route. The first item is the absoluteness of "`z = L_δ`" and of satisfaction between transitive
+models of `Theory.zf` (ConstructibleUniverse §§1.3, 1.5) together with the definition of `<_L`
+(ConstructibleUniverse §2.1).
+
+*Needs:* ConstructibleUniverse §§1.3–1.5, 2.1.
 
 ### 0.2 Blueprints and their models
 
@@ -88,65 +93,111 @@ Define (Kanamori–Magidor, Definition 7.1) an *EM blueprint* as a complete cons
 in `set_c` containing `Theory.zf`, the axiom of constructibility, `WO_χ`, the sentences
 "`c_m` is an ordinal and `c_m < c_n`" for `m < n`, and for each formula `φ` with `k` free variables
 and `n_1 < … < n_k`, `m_1 < … < m_k` the sentence `φ(c_{n_1}, …) ↔ φ(c_{m_1}, …)`. For a linear
-order `X` define (Definition 7.2) the model `M(T, X)`: a model of `T` with a set of indiscernible
-ordinals of order type `X` whose Skolem hull is the whole model. Prove:
+order `X` define (Definition 7.2) `M(T, X)`: a `set`-structure `M` with an order embedding `e` of
+`X` into the ordinals of `M` such that for `x_1 < … < x_n` in `X`, `M ⊨ φ(e(x_1), …, e(x_n))`
+exactly when `φ(c_1, …, c_n) ∈ T`, and `M` is the closure of the range of `e` under the Skolem
+terms of §0.1. The range of `e` is the set of *indiscernibles* of `M(T, X)`. Prove:
 
-- `M(T, X)` exists and is unique up to isomorphism fixing the indiscernibles, and an order
-  embedding `X → Y` induces an elementary embedding `M(T, X) → M(T, Y)`;
-- for every model `N` of `Theory.zf` and constructibility with an infinite set `Y` of ordinals
-  indiscernible in `N`, the theory of `N` with `c_n` sent to the `n`-th element of an
-  `ω`-sequence from `Y` is an EM blueprint, the *blueprint of `Y`*;
-- (Ehrenfeucht–Mostowski) if `λ → (ω₁)^{<ω}_2` and `L_λ` has `λ` many ordinals, then `L_λ` has a
-  set of indiscernible ordinals of order type `ω₁`.
+- `M(T, X)` exists and is unique up to isomorphism commuting with `e` (Ehrenfeucht–Mostowski, as
+  built in Tau Ceti's `TauCeti.ModelTheory.Infinitary.EM` from the HanfNumbers roadmap, here for
+  first-order formulas);
+- **Lemma 7.3**: an order embedding `X → Y` induces a unique elementary embedding
+  `M(T, X) → M(T, Y)` commuting with the embeddings of the indiscernibles;
+- for every limit ordinal `α > ω` with `L_α ⊨ Theory.zf` and every infinite set `Y` of ordinals
+  below `α` that is indiscernible in `L_α`, the theory of `L_α` with `c_n` sent to the `n`-th
+  element of an increasing `ω`-sequence from `Y` is an EM blueprint, the *blueprint of `Y`*, and
+  does not depend on the sequence;
+- the prototype's `IsIndiscernibleInL`, restricted to a set of ordinals below `α` and read in
+  `L_α`, agrees with Tau Ceti's `FirstOrder.Language.IsIndiscernibleOn` for the images under
+  `FirstOrder.Language.BoundedFormula.toOmega` of the first-order formulas;
+- **Theorem 7.0** (Ehrenfeucht–Mostowski): if `λ → (ω₁)^{<ω}_2`, then for every structure in a
+  countable language whose domain includes `λ` some subset of `λ` of order type `ω₁` is a set of
+  indiscernibles for it;
+- if `λ → (ω₁)^{<ω}_2`, then the least cardinal `κ` with `κ → (ω₁)^{<ω}_2` is inaccessible
+  (Jech, Chapter 17), and for every inaccessible cardinal `κ`, `L_κ ⊨ Theory.zfc`.
+
+Route for the last item. Replacement in `L_κ` follows from the regularity of `κ` and
+`|L_γ| < κ` for `γ < κ` (AdmissibleSets §2.2); the other axioms hold as in ConstructibleUniverse
+§§1.2, 2.2, whose proofs use of `L` only that it is the union of the `L_γ` over a limit of
+ordinals closed under the operations used.
 
 *Needs:* Mathlib `FirstOrder.Language.withConstants`, `FirstOrder.Language.Theory.IsComplete`,
-`FirstOrder.Language.Theory.IsSatisfiable`; Tau Ceti `TauCeti.IsHomogeneousOn`; §0.1.
+`FirstOrder.Language.Theory.IsSatisfiable`, `Cardinal.IsInaccessible`; Tau Ceti
+`TauCeti.IsHomogeneousOn`, `FirstOrder.Language.IsIndiscernibleOn`,
+`FirstOrder.Language.BoundedFormula.toOmega`; AdmissibleSets §§2.1–2.2; ConstructibleUniverse
+§§1.2, 2.2; §0.1.
 
 ### Dependencies
 
-Layer 0 uses ConstructibleUniverse §§1.4, 2.1.
+Layer 0 uses ConstructibleUniverse §§1.2–1.5, 2.1–2.2 and AdmissibleSets §§2.1–2.2.
 
 ## Layer 1: `0#` and Silver indiscernibles
 
 ### 1.1 Well-founded blueprints
 
 Say that `T` has **Property I** when `M(T, α)` is well-founded for every ordinal `α`. Prove
-(Kanamori–Magidor, Lemmas 7.3–7.4) that `T` has Property I exactly when `M(T, α)` is well-founded
-for every countable `α`, and that then the transitive collapse of `M(T, α)` is `L_γ` or `L` for
-an ordinal `γ`, with the indiscernibles collapsing to an increasing family `γ^{T,α}_ξ`, `ξ < α`.
-Define `Γ^{T,α}` (Definition 7.5).
+(Kanamori–Magidor, Lemma 7.4) that `T` has Property I exactly when `M(T, α)` is well-founded for
+every countable `α`, and that then the transitive collapse of `M(T, α)` is `L_δ` for some ordinal
+`δ` (the remark after Lemma 7.3), with the indiscernibles collapsing to an increasing family
+`γ^{T,α}_ξ`, `ξ < α`. Define `Γ^{T,α} = {γ^{T,α}_ξ | ξ < α}` (Definition 7.5). Prove **Lemma
+7.8**: if `T` has Property I then only countably many subsets of `ω` are constructible.
 
-*Needs:* TransitiveModelsAndAbsoluteness §4.1; ConstructibleUniverse §1.4; §0.2.
+*Needs:* TransitiveModelsAndAbsoluteness §4.1; ConstructibleUniverse §§1.3–1.4; §0.2.
 
 ### 1.2 Properties II–IV
 
-Define **Property II** (unboundedness: for limit `α` the indiscernibles are cofinal in the
-ordinals of `M(T, α)`), **Property III** (for `α` limit, the ordinals of `M(T, α)` below
-`γ^{T,α}_ξ` are those of the Skolem hull of the indiscernibles below it) and **Property IV**
-(remarkability, in the form of Lemma 7.15). Prove Lemmas 7.10, 7.12 and 7.15 as stated there, and:
+Write `t` for Skolem terms of §0.1 and `c⃗` for tuples of constants. Define, as sets of sentences
+that `T` contains (Kanamori–Magidor, Lemmas 7.10, 7.12 and 7.15):
 
-- **Lemma 7.13**: under Properties I–III, `|γ^{T,α}_ξ| = |ξ|` for infinite `ξ`, and
+- **Property II** (unboundedness): for every `t` and `n`, "`t(c_1, …, c_n)` is not an ordinal, or
+  `t(c_1, …, c_n) < c_{n+1}`";
+- **Property III**: for every `t`, `n`, `m` and `n < i_1 < … < i_m`, `n < j_1 < … < j_m`,
+  "if `t(c_1, …, c_n, c_{i_1}, …, c_{i_m}) ≤ c_n` then it equals
+  `t(c_1, …, c_n, c_{j_1}, …, c_{j_m})`";
+- **Property IV** (remarkability): the same with `< c_{n+1}` in place of `≤ c_n`.
+
+Prove:
+
+- **Lemma 7.11**: under Properties I–II, for limit `α`, `Γ^{T,α}` is cofinal in the ordinals of
+  `M(T, α)`;
+- **Lemma 7.13**: under Properties I–III, `|γ^{T,α}_ξ| = |ξ|` for every `ω ≤ ξ < α`, and
   `M(T, λ) = L_λ` for every uncountable cardinal `λ`;
 - **Corollary 7.14**: for uncountable cardinals `κ < λ`, `L_κ ≺ L_λ`, and `L_κ ⊨ ZFC`;
-- **Lemma 7.16**: under Properties I–IV, for every infinite `α`, `Γ^{T,α}` is closed, and
-  `λ ∈ Γ^{T,λ}` for every cardinal `λ > α`;
+- **Lemma 7.16**: under Properties I–IV, for every infinite `α`, `Γ^{T,α}` is closed, and every
+  uncountable cardinal `λ < α` belongs to `Γ^{T,α}`;
 - **Lemma 7.17**: at most one blueprint has Properties I–IV;
 - **Lemma 7.18** and **Corollary 7.19**: under Properties I–IV, for a limit ordinal `α < β`, the
-  Skolem hull in `M(T, β)` of the first `α` indiscernibles is `L_{γ^{T,β}_α}`, and
-  `γ^{T,β}_ξ = γ^{T,α}_ξ` for `ξ < α`.
+  Skolem hull in `M(T, β)` of `{γ^{T,β}_ξ | ξ < α}` is `L_{γ^{T,β}_α}`, `M(T, α)` is
+  `L_{γ^{T,β}_α}`, and `γ^{T,β}_ξ = γ^{T,α}_ξ` for `ξ < α`.
 
-*Needs:* §1.1.
+*Needs:* Mathlib `Cardinal.mk`; §1.1.
 
 ### 1.3 `0#`
 
 Define `0#` (Definition 7.20) as the unique blueprint with Properties I–IV when it exists, coded as
-the set of codes in `ℕ` of its sentences, and the class of *Silver indiscernibles*
-`I = {γ_ξ | ξ ∈ On}`, with `γ_ξ = γ^{0#,α}_ξ` for any limit `α > ξ`. Prove **Theorem 7.21**: if
-some `λ` satisfies `λ → (ω₁)^{<ω}_2`, then `0#` exists; and if `0#` exists then `I` is closed and
-unbounded, contains every uncountable cardinal, `L` is the Skolem hull of `I`, and for limit
-`α < β`, `L_{γ_α}` is the Skolem hull of `{γ_ξ | ξ < α}` and `L_{γ_α} ≺ L_{γ_β}`.
+the set of the codes in `ℕ`, under `FirstOrder.Language.BoundedFormula.encoding` and Mathlib's
+`Encodable` instances, of its sentences; and the class of *Silver indiscernibles*
+`I = {γ_ξ | ξ ∈ On}`, with `γ_ξ = γ^{0#,α}_ξ` for any limit `α > ξ` (well defined by
+Corollary 7.19). Prove:
 
-*Needs:* Tau Ceti `TauCeti.IsHomogeneousOn`; §§0.2, 1.2.
+- **Silver's lemma**: if for some uncountable limit ordinal `α` with `L_α ⊨ Theory.zf` some set
+  of ordinals below `α` of order type `ω₁` is indiscernible in `L_α`, then `0#` exists.
+- **Theorem 7.21**: if some `λ` satisfies `λ → (ω₁)^{<ω}_2`, then `0#` exists; and if `0#` exists
+  then `I` is closed and unbounded, contains every uncountable cardinal, `L` is the Skolem hull of
+  `I`, and for limit `α < β`, `L_{γ_α}` is the Skolem hull of `{γ_ξ | ξ < α}` and
+  `L_{γ_α} ≺ L_{γ_β}`.
+
+Route for Silver's lemma (Jech, Chapter 18). Choose the pair `(α, X)` minimizing first `α` and
+then the `ω`-th element of `X`. The blueprint of `X` has Property I by Lemma 7.4, since its models
+of countable order type embed into `L_α`; a failure of Property II, III or IV yields a set of
+indiscernibles of order type `ω₁` for a smaller level or with a smaller `ω`-th element, by the
+arguments of Kanamori–Magidor, Lemmas 7.10, 7.12 and 7.15.
+
+Route for Theorem 7.21. For the first part, take `κ ≤ λ` least with `κ → (ω₁)^{<ω}_2`; by §0.2
+`κ` is inaccessible, `L_κ ⊨ Theory.zfc`, and Theorem 7.0 applied to `L_κ` gives the hypothesis of
+Silver's lemma. The rest is Lemmas 7.13–7.19.
+
+*Needs:* Tau Ceti `TauCeti.IsHomogeneousOn`; §§0.2, 1.1–1.2.
 
 **Checks.**
 
@@ -164,6 +215,9 @@ Prove:
 - `0#` exists exactly when, for some uncountable limit ordinal `α` with `L_α ⊨ Theory.zf`, some
   set of ordinals below `α` of order type `ω₁` is indiscernible in `L_α`.
 
+Route. For the second item, one direction is Silver's lemma (§1.3); for the other, take
+`α = ℵ₂` and the first `ω₁` Silver indiscernibles, using Corollary 7.14.
+
 *Needs:* §§1.1–1.3.
 
 ### 1.5 Consequences of `0#`
@@ -174,11 +228,13 @@ Assume that `0#` exists. Prove (Kanamori–Magidor, Theorem 7.22 and the remarks
 - `|P(α) ∩ L| = |α|` for every infinite ordinal `α`; in particular `P(ω) ∩ L` is countable;
 - the shift `γ_ξ ↦ γ_{ξ+1}` extends uniquely to an elementary embedding of `L` into itself, which
   is not the identity;
-- `0#` is not constructible, and the satisfaction relation of `L` restricted to formulas with
-  parameters from `I` is computable from `0#`: a constructible subset of `ω` is computable from
-  `0#`.
+- `0#` is not constructible;
+- for every constructible `x ⊆ ℕ`, the characteristic function of `x` is Turing reducible
+  (Mathlib `TuringReducible`) to that of `0#`; and the set of codes of the pairs `(φ, n)` with
+  `L ⊨ φ(γ_0, …, γ_{n-1})` is `0#` itself, read through the map sending `φ(c_0, …, c_{n-1})` to
+  `(φ, n)`.
 
-*Needs:* ConstructibleUniverse §3.2; §§1.3–1.4.
+*Needs:* Mathlib `TuringReducible`; ConstructibleUniverse §3.2; §§1.3–1.4.
 
 **Checks.**
 
@@ -186,7 +242,8 @@ Assume that `0#` exists. Prove (Kanamori–Magidor, Theorem 7.22 and the remarks
 
 ### Dependencies
 
-Layer 1 uses Layer 0, ConstructibleUniverse §§1.4, 3.2 and TransitiveModelsAndAbsoluteness §4.1.
+Layer 1 uses Layer 0, ConstructibleUniverse §§1.3–1.4, 3.2 and TransitiveModelsAndAbsoluteness
+§4.1.
 
 ## Layer 2: embeddings of `L` and large cardinals
 
@@ -197,21 +254,29 @@ exists. With §1.5, `0#` exists exactly when such an embedding exists.
 
 Route (Paris's proof; Kanamori–Magidor, §10, pp. 152–155). Let `κ` be the critical point
 (TransitiveModelsAndAbsoluteness §5.2). The sets `X ⊆ κ` in `L` with `κ ∈ j(X)` form an
-`L`-ultrafilter `U`. The ultrapower of `L` by `U` with functions in `L` embeds into `L` through
-`[f] ↦ j(f)(κ)`, so it is well-founded and its collapse is `L`. Iterating gives decreasing
-classes `M_α` with fixed points `ρ_α`, the facts (a)–(e) there, and a set of indiscernibles of
-order type `ω₁` for some `L_β`; §1.4 then gives `0#`.
+`L`-ultrafilter `U` (MeasurableCardinalsAndUltrapowers §3.1, with `L ⊨ ZFC` by
+ConstructibleUniverse §2.2). The ultrapower of `L` by `U` with functions in `L` embeds into `L`
+through `[f] ↦ j(f)(κ)`, so it is well-founded and its collapse is `L`. Iterating gives
+decreasing classes `M_α` with fixed points `ρ_α`, the facts (a)–(e) there, and a class of
+indiscernibles for `L`; by reflection (ConstructibleUniverse §1.1) some `L_β` with `β` above the
+first `ω₁` of them is an elementary substructure of `L`, so they are indiscernible in `L_β` and
+`L_β ⊨ Theory.zf`. §1.4 then gives `0#`.
+
+The statement quantifies over all elementary embeddings in Lean's sense, not only definable ones:
+replacement for formulas mentioning `j` holds through `ZFSet.image`, which is what the iteration
+uses.
 
 *Needs:* TransitiveModelsAndAbsoluteness §§4.1, 5.2–5.3; MeasurableCardinalsAndUltrapowers §3.1;
-ConstructibleUniverse §§1.3, 2.1; §§1.4–1.5.
+ConstructibleUniverse §§1.1, 1.3, 2.1–2.2; §§1.4–1.5.
 
 ### 2.2 `0#` from large cardinals
 
 Prove:
 
 - if some cardinal is measurable then `0#` exists: the ultrapower embedding `j_U` restricts to an
-  elementary embedding of `L` into `L^{M_U} = L` with critical point `κ`;
-- if `λ → (ω₁)^{<ω}_2` for some `λ`, in particular if some cardinal is Ramsey, then `0#` exists.
+  elementary embedding of `L` into `L^{M_U} = L` with critical point `κ`, and §2.1 applies;
+- if some cardinal is Ramsey then `0#` exists, by Theorem 7.21 (§1.3), since a Ramsey cardinal
+  `κ` satisfies `κ → (ω₁)^{<ω}_2`.
 
 *Needs:* MeasurableCardinalsAndUltrapowers §§1.2, 1.4, 2.2–2.3; ConstructibleUniverse §1.3;
 §§1.3, 2.1.
@@ -225,82 +290,153 @@ Prove:
 ### Dependencies
 
 Layer 2 uses Layer 1, MeasurableCardinalsAndUltrapowers §§1.2, 1.4, 2.2–2.3, 3.1,
-ConstructibleUniverse §§1.3, 2.1 and TransitiveModelsAndAbsoluteness §§4.1, 5.2–5.3.
+ConstructibleUniverse §§1.1, 1.3, 2.1–2.2 and TransitiveModelsAndAbsoluteness §§4.1, 5.2–5.3.
 
 ## Layer 3: the covering lemma
 
 ### 3.1 Ultrapowers of levels of `L` by an embedding
 
-For a `Σ₁`-elementary `π : J_κ̄ → J_κ`, an ordinal `β ≤ κ` and a limit `α ≥ κ̄`, define
-`Ult_n(J_α, π, β)` as FineStructureOfL's `Ult_n(J_α; E)` for the extender `E` derived from `π`
-with length `β` (Mitchell, Definition 3.8). Prove:
+Let `N` be transitive, `π : N → N'` a `Σ₀`-elementary map, `β` an ordinal and `M` transitive with
+`P(ν) ∩ M ⊆ N` for every `ν ∈ N ∩ On` with `sup π''ν < β`. Define (Mitchell, Definition 3.8)
+`Ult(M, π, β)`: the pairs `(a, f)` with `f ∈ M`, `dom f ∈ N` and `a ∈ [β]^{<ω} ∩ π(dom f)`,
+identified and related by membership when `π` of the corresponding set of tuples contains the
+pair of their `a`'s, as a `set`-structure on the quotient type (possibly ill-founded, in the
+sense of FineStructureOfL's Conventions), with `i(x) = [a, C_x]`.
+
+For `π : J_κ̄ → J_κ` and `β ≤ κ`, let `β̄` be least with `π(β̄) ≥ β` (or `β̄ = κ̄` when
+`β = κ`). Write `C_n(J_α)` for the `n`-th reduct `J_α^n` of FineStructureOfL §2.4, Mitchell's
+`Σ_n` code (Definition 3.2). Say that `Ult_n(J_α, π, β)` is *defined* when
+`Ult(C_n(J_α), π, β)` is, that is, when every subset of an ordinal `ν < κ̄` with `sup π''ν < β`
+that is in `C_n(J_α)` is in `J_κ̄`. Prove:
 
 - **Proposition 3.9** (Łoś) for `Σ₀` formulas;
-- **Proposition 3.11**: with `β̄` least such that `π(β̄) ≥ β`, the ultrapower is defined exactly
-  when `ρ_n(J_α) > β̄`, or `ρ_n(J_α) ≥ β̄` and the range of `π` is cofinal in `β`;
-- **Lemma 3.10**, in the form used below: if the ultrapower is well-founded, it is a `J_{α̃}`, the
-  extended map `π̃ : J_α → J_{α̃}` is `rΣ_{n+1}` elementary and extends `π`, and `π̃` commutes with
-  the `Σ_{n+1}` Skolem functions.
+- **Proposition 3.11**: `Ult_n(J_α, π, β)` is defined exactly when `ρ_n(J_α) > β̄`, or
+  `ρ_n(J_α) ≥ β̄` and the range of `π` is cofinal in `β`;
+- **Lemma 3.10** (upward extension): if `Ult_n(J_α, π, β)` is defined, then with
+  `M̃_n = Ult(C_n(J_α), π, β)`:
+  1. there is a structure `M̃_0`, built from `M̃_n` by the term model of FineStructureOfL §3.2,
+     with `M̃_n = C_n(M̃_0)` formally, and if `M̃_0` is well-founded then `M̃_0 = J_α̃` for some
+     `α̃` and `M̃_n = C_n(J_α̃)`;
+  2. there is `π̃ : J_α → M̃_0` with `π̃↾J_β̄ = π↾J_β̄`;
+  3. `π̃` preserves the `Σ_k` codes for `k ≤ n`: `π̃ ∘ h^k_{J_α} = h^k_{M̃_0} ∘ π̃` wherever
+     either side is defined;
+  4. some `h̃`, `Σ₁`-definable over `M̃_n` (with the parameter `π̃(p_1(C_n(J_α)))`), satisfies
+     `π̃ ∘ h^{n+1}_{J_α} = h̃ ∘ π̃` wherever either side is defined.
 
-*Needs:* FineStructureOfL §§3.2, 4.1–4.2, 5.1.
+Say that `Ult_n(J_α, π, β)` is *well-founded* when `M̃_0` is.
+
+*Needs:* FineStructureOfL §§2.3–2.5, 3.2, 5.1.
 
 ### 3.2 Suitable sets and the basic construction
 
 Call `X ⊆ L` *suitable* (Mitchell, Definition 3.14) when `X ≺₁ J_κ` for some `κ` and, with
-`π : J_κ̄ ≅ X` the inverse of the collapse, `Ult_n(J_α, π, β)` is well-founded whenever it is
-defined. Assume that `0#` does not exist. Prove:
+`π : J_κ̄ ≅ X` the inverse of the collapse, `Ult_n(J_α, π, β)` is well-founded for every triple
+`(α, n, β)` for which it is defined. Assume that `0#` does not exist. Prove:
 
-- **Lemma 3.12**: if `X ≺₁ J_κ` is suitable, there are a cardinal `ρ < κ` of `L` and `h ∈ L`
-  with `X = h''(ρ ∩ X)`; and `X ∩ J_ρ` is suitable for every cardinal `ρ < κ` of `L`;
+- **Lemma 3.12**: if `X ≺₁ J_κ` is suitable, `sup(X ∩ On) = κ` and `κ ⊄ X`, there are a cardinal
+  `ρ < κ` of `L` and `h ∈ L` with `X = h''(ρ ∩ X)`; and `X ∩ J_ρ` is suitable for every cardinal
+  `ρ < κ` of `L`;
 - **Corollary 3.13**: every suitable set is a member of `L`.
 
-Route. For `X` with `sup X = κ`, `κ ⊄ X`, take `(α, n)` lexicographically largest with
-`Ult_n(J_α, π, κ)` defined. If `α` is the height of `L`, `π̃ : L → L` is a nontrivial elementary
-embedding and §2.1 gives `0#`. Otherwise soundness of `J_α` (FineStructureOfL §5.1) gives
-`J_α = h̄''ρ̄` for `ρ̄ = ρ_{n+1}(J_α) < κ̄`, and `X = J_κ ∩ h̃''(X ∩ ρ)` with `h̃ ∈ L`.
+Route for Lemma 3.12. Let `π : J_κ̄ → X`; as `κ ⊄ X`, `π` has a critical point `μ < κ̄`.
 
-*Needs:* FineStructureOfL §§1.4, 2.3, 5.1; ConstructibleUniverse §0.3; §§2.1, 3.1.
+- If `P(δ) ∩ L ⊆ J_κ̄` for every `δ < κ̄`, then `U = {Y ⊆ μ | Y ∈ L, μ ∈ π(Y)}` is an
+  `L`-ultrafilter (MeasurableCardinalsAndUltrapowers §3.1). The ultrapower of each `J_α` by `U`
+  embeds into `Ult_0(J_α, π, κ)` by `[f]_U ↦ [{μ}, f]`, so the ultrapower of `L` by `U` is
+  well-founded; its collapse is a transitive model of `Theory.zf` and the axiom of
+  constructibility containing every ordinal, hence `L` (ConstructibleUniverse §§1.3–1.4), and the
+  ultrapower map is a nontrivial elementary embedding of `L` into `L`. §2.1 gives `0#`.
+- Otherwise let `(α, n)` be lexicographically largest with `Ult_n(J_α, π, κ)` defined, so that
+  `ρ_{n+1}(J_α) < κ̄ ≤ ρ_n(J_α)`. Soundness of `J_α` (FineStructureOfL §5.1) gives
+  `J_α = h̄''ρ̄` for `ρ̄ = ρ_{n+1}(J_α)` and `h̄ = h^{n+1}_{J_α}`, and Lemma 3.10 with
+  `Ult_n(J_α, π, κ) = J_α̃` gives `X = J_κ ∩ h̃''(X ∩ ρ)` with `h̃ ∈ L` and `ρ = π(ρ̄)`.
+
+Route for Corollary 3.13. Induction on `κ`. Every `X ≺₁ J_κ` is `Σ₁`-elementary in
+`J_{sup(X ∩ On)}`, and suitable there when suitable for `κ`, so assume `sup(X ∩ On) = κ`. If
+`κ ⊆ X` then `X = J_κ`, by the `Σ₁` surjection of `κ` onto `J_κ` (FineStructureOfL §1.3, Lemma
+1.17). Otherwise Lemma 3.12 and the induction hypothesis for `X ∩ J_ρ` give `X ∈ L`.
+
+*Needs:* MeasurableCardinalsAndUltrapowers §3.1; FineStructureOfL §§1.3–1.4, 2.3, 5.1;
+ConstructibleUniverse §§0.3, 1.3–1.4; §§2.1, 3.1.
 
 ### 3.3 Countably closed sets
 
-Call `X ≺₁ J_κ` *countably closed* (Definition 3.15) when `X = Y ∩ J_κ` for some `Y ≺ H_λ`,
-`λ ≥ κ`, closed under `ω`-sequences. Prove **Proposition 3.16**: every countably closed
-`X ≺₁ J_κ` is suitable, hence, if `0#` does not exist, a member of `L`. Deduce that if `0#` does
-not exist, every set `x` of ordinals is covered by some `y ∈ L` with `|y| ≤ |x|^ℵ₀`.
+Call `X ≺₁ J_κ` *countably closed* (Definition 3.15) when `X = Y ∩ J_κ` for some `Y ≺ H_λ`, `λ`
+a regular cardinal with `λ > κ`, such that every countable sequence of elements of `Y` is in `Y`.
+Prove:
 
-Route. An ultrapower defined from `π` is the ultrapower by an extender that is `ℵ₀`-complete,
-by FineStructureOfL §4.4 (Lemma 8.14) applied to the collapse of `Y`, so it is well-founded
-(Corollary 8.13).
+- for every regular `λ > ω₁` and every `x ⊆ H_λ` there is `Y ≺ H_λ` with `x ⊆ Y`, closed under
+  countable sequences, and `|Y| ≤ |x|^ℵ₀ + 2^ℵ₀`: close `x` under Skolem functions and countable
+  sequences in `ω₁` alternating steps (TransitiveModelsAndAbsoluteness §3.3);
+- **Proposition 3.16**: every countably closed `X ≺₁ J_κ` is suitable, hence, if `0#` does not
+  exist, a member of `L`.
+
+Deduce that if `0#` does not exist, every set `x` of ordinals is covered by some `y ∈ L` with
+`|y| ≤ |x|^ℵ₀ + 2^ℵ₀`.
+
+Route for Proposition 3.16. An ultrapower defined from `π` is the ultrapower by an extender that
+is `ℵ₀`-complete, by FineStructureOfL §4.4 (Lemma 8.14) applied to the collapse of `Y` and the
+regular `λ`, so it is well-founded (Corollary 8.13).
 
 *Needs:* TransitiveModelsAndAbsoluteness §§0.4, 3.3; FineStructureOfL §4.4; §3.2.
 
 ### 3.4 Witnesses to unsuitability
 
-Define *witnesses to the unsuitability* of `X ≺₁ J_κ` (Definition 3.18): `ω`-chains of
-`Σ₀`-elementary maps `i_k : m_k → m_k+1` in `X` whose direct limit pulled back along `π⁻¹` is a
-`Σ_n` code of some `J_α` and whose direct limit is not the code of a well-founded `J_α̃`, with
-critical points nondecreasing and `m_k ∈ m_{k+1}`; their *support* and *height*; *minimal*
-witnesses. Prove **Lemma 3.19** and **Corollaries 3.20–3.21**: `X` is unsuitable exactly when it
-has a witness; a witness for `X` contained in `X' ≺₁ X` is a witness for `X'`, minimality
-transfers as stated there, and a witness is not a member of any `Y ≺₁ H_τ` with `X = Y ∩ J_κ`; the
-union of an increasing sequence of suitable sets of uncountable cofinality is suitable.
+Define (Mitchell, Definition 3.18) a *witness to the unsuitability* of `X ≺₁ J_κ`, with
+`π : J_κ̄ ≅ X` as before: an `ω`-chain `w` of `Σ₀`-elementary maps `i_k : m_k → m_{k+1}` between
+transitive sets such that
 
-*Needs:* TransitiveModelsAndAbsoluteness §§0.4, 5.5; FineStructureOfL §4.2; §§3.1–3.3.
+1. `i_k ∈ X` and `m_k ∈ X` for each `k`;
+2. the direct limit of `π⁻¹[w]` is `C_n(J_α)` for some `α` and `n`;
+3. the direct limit of `w` is not `C_n` of any well-founded `J_α̃`;
+4. the critical points `β_k` of the `i_k` are nondecreasing;
+5. `m_k ∈ m_{k+1}`, and some `f ∈ m_{k+1}` has `f''β_k = i_k''m_k`.
+
+Its *support* is `sup β_k`, its *height* is `(α, n)`, and it is *minimal in `X`* when its height
+is least among the witnesses with the same support. Prove:
+
+- the direct limit of an `ω`-chain of `Σ₀`-elementary maps between transitive sets exists as a
+  `set`-structure, possibly ill-founded, with `Σ₀`-elementary limit maps;
+- **Lemma 3.19**: `X` is unsuitable exactly when it has a witness; a witness for `X` contained in
+  `X' ≺₁ X` is a witness for `X'`, minimality transfers as stated there, and if `X = Y ∩ J_κ` with
+  `Y ≺₁ H_τ` for a cardinal `τ > κ`, no witness for `X` is a member of `Y`;
+- **Corollary 3.20**: the union of an increasing sequence of suitable sets, of uncountable
+  cofinality, is suitable;
+- **Corollary 3.21**: every countably closed set is suitable (a second proof of Proposition
+  3.16).
+
+Route for the first direction of Lemma 3.19. Clauses 4 and 5 give that the direct limit of `w` is
+`Ult(dir lim π⁻¹[w], π, β)` for the support `β`, so clause 3 makes `X` unsuitable.
+
+*Needs:* TransitiveModelsAndAbsoluteness §§0.4, 3.3; FineStructureOfL §§2.4, 4.2; §§3.1–3.3.
 
 ### 3.5 The covering lemma
 
-For a cardinal `δ` with `ω < δ < κ`, define `Col(δ⁺, J_κ)`, the functions `σ : ξ → J_κ` with
-`ξ < δ⁺`, with its closed unbounded and stationary subsets, and prove Fodor's lemma for it and
-**Proposition 3.23**. Prove **Lemma 3.22**: the suitable sets are unbounded in `[J_κ]^δ`, and
-**Lemma 3.17**. Prove **Jensen's covering lemma** (Mitchell, Theorem 1.1): if `0#` does not exist,
-then for every set `x` of ordinals there is `y ∈ L` with `x ⊆ y` and `|y| = max(|x|, ℵ₁)`.
+For cardinals `ω < δ < κ`, let `Col(δ⁺, J_κ)` be the set of functions `σ : ξ → J_κ` with
+`ξ < δ⁺`, partially ordered by extension. A subset is *closed unbounded* when every `σ` has an
+extension in it and the union of every chain in it of length below `δ⁺` is in it; *stationary*
+when it meets every closed unbounded subset. Prove:
 
-*Needs:* Mathlib `IsStationary`, `Cardinal.IsRegular`; §§3.2–3.4.
+- Fodor's lemma for `Col(δ⁺, J_κ)`: if `S` is stationary and `F(σ) ∈ ran σ` for `σ ∈ S`, then `F`
+  is constant on a stationary subset of `S`;
+- **Proposition 3.23**: if `S` is stationary, `cf(dom σ) > ω` for `σ ∈ S`, and `F(σ)` is a
+  countable subset of `ran σ`, there are a stationary `S' ⊆ S` and `σ₀ ∈ S'` with `σ₀ ⊆ σ` and
+  `F(σ) ⊆ ran σ₀` for every `σ ∈ S'`;
+- the set of `σ` with `ran σ = Y ∩ J_κ` for some `Y ≺₁ H(κ⁺)` containing a given set contains a
+  closed unbounded subset of `Col(δ⁺, J_κ)`;
+- **Lemma 3.22**: the suitable sets are unbounded in `[J_κ]^δ`;
+- **Lemma 3.17**;
+- **Jensen's covering lemma** (Mitchell, Theorem 1.1): if `0#` does not exist, then for every set
+  `x` of ordinals there is `y ∈ L` with `x ⊆ y` and `|y| = max(|x|, ℵ₁)`.
+
+*Needs:* Mathlib `Cardinal.IsRegular`, `Ordinal.cof`; TransitiveModelsAndAbsoluteness §§0.4, 3.3;
+§§3.2–3.4.
 
 ### Dependencies
 
-Layer 3 uses Layer 2, FineStructureOfL §§1.4, 2.3, 3.2, 4.1–4.2, 4.4, 5.1, ConstructibleUniverse
-§0.3 and TransitiveModelsAndAbsoluteness §§0.4, 3.3, 5.5.
+Layer 3 uses §2.1, MeasurableCardinalsAndUltrapowers §3.1, FineStructureOfL §§1.3–1.4, 2.3–2.5,
+3.2, 4.2, 4.4, 5.1, ConstructibleUniverse §§0.3, 1.3–1.4 and TransitiveModelsAndAbsoluteness
+§§0.4, 3.3.
 
 ## Layer 4: consequences for cardinals
 
@@ -335,7 +471,7 @@ Route. A function `cf λ → λ` is determined by a covering set in `L` of cardi
 
 ### Dependencies
 
-Layer 4 uses Layers 1–3, ConstructibleUniverse §3.3 and TransitiveModelsAndAbsoluteness §0.2.
+Layer 4 uses §1.5, Layer 3, ConstructibleUniverse §3.3 and TransitiveModelsAndAbsoluteness §0.2.
 
 ## Scope and ownership
 
@@ -363,23 +499,33 @@ Outside this roadmap:
 
 - `FirstOrder.Language.withConstants`, `FirstOrder.Language.Theory.IsComplete`,
   `FirstOrder.Language.Theory.IsSatisfiable`, `FirstOrder.Language.ElementaryEmbedding`,
-  `IsClub`, `IsStationary`, `Ordinal.cof`, `Cardinal.IsRegular`, `Cardinal.IsStrongLimit`,
-  `Cardinal.aleph`, `Cardinal.power`.
+  `FirstOrder.Language.BoundedFormula.encoding`, `IsClub`, `Ordinal.cof`, `Order.succ`,
+  `Cardinal.ord`, `Cardinal.mk`, `Cardinal.IsRegular`, `Cardinal.IsInaccessible`,
+  `Cardinal.IsStrongLimit`, `Cardinal.aleph`, `Cardinal.power`, `TuringReducible`.
 
 ### From Tau Ceti
 
-- `FirstOrder.Language.set`, `FirstOrder.Language.Theory.zf`, `TauCeti.IsHomogeneousOn`.
+- `FirstOrder.Language.set`, `FirstOrder.Language.Theory.zf`, `FirstOrder.Language.Theory.zfc`,
+  `TauCeti.IsHomogeneousOn`, `FirstOrder.Language.IsIndiscernibleOn`,
+  `FirstOrder.Language.BoundedFormula.toOmega`, and the Ehrenfeucht–Mostowski term models of
+  `TauCeti.ModelTheory.Infinitary.EM` (HanfNumbers).
+
+### From AdmissibleSets
+
+- §2.1 (the levels `L_α`), §2.2 (`|L_α| = |α|` for infinite `α`).
 
 ### From ConstructibleUniverse
 
-- §0.3 (`constructibleUniverse`), §1.3 (absoluteness of `L` in inner models), §1.4 (the axiom of
-  constructibility), §2.1 (the uniform definition of `<_L`), §3.2 (constructible subsets of a
-  cardinal), §3.3 (GCH in `L`).
+- §0.3 (`constructibleUniverse`), §1.1 (reflection for `L`), §1.2 (`L` satisfies `Theory.zf`),
+  §1.3 (absoluteness of `L` in inner models), §1.4 (the axiom of constructibility and
+  minimality), §1.5 (the uniform formula for `z = L_δ`), §2.1 (the uniform definition of `<_L`),
+  §2.2 (choice in `L`), §3.2 (constructible subsets of a cardinal), §3.3 (GCH in `L`).
 
 ### From FineStructureOfL
 
-- §1.4 (condensation), §2.3 (projecta and soundness), §3.2 (upward extension and the term model),
-  §§4.1–4.2 (extenders and fine ultrapowers), §4.4 (completeness and well-foundedness), §5.1
+- §1.3 (the `Σ₁` Skolem function and Lemma 1.17), §1.4 (condensation), §2.3 (projecta and
+  soundness), §2.4 (the reducts `J_α^n`), §2.5 (`rΣ_{n+1}` elementary maps), §3.2 (upward extension
+  and the term model), §4.2 (fine ultrapowers), §4.4 (completeness and well-foundedness), §5.1
   (soundness of every `J_α`).
 
 ### From MeasurableCardinalsAndUltrapowers
@@ -390,16 +536,16 @@ Outside this roadmap:
 ### From TransitiveModelsAndAbsoluteness
 
 - §0.1 (the structure on a class), §0.2 (cardinals in a class), §0.4 (`H_κ`), §3.3 (elementary
-  substructures of `H_θ`), §4.1 (the transitive collapse), §§5.2–5.3 (critical points), §5.5
-  (direct limits), at `u = 0`.
+  substructures of `H_θ`), §4.1 (the transitive collapse), §§5.2–5.3 (critical points), at
+  `u = 0`.
 
 ## References
 
 - A. Kanamori and M. Magidor, *The evolution of large cardinal axioms in set theory*, in Higher
   Set Theory, Lecture Notes in Mathematics 669, Springer, 1978, pp. 99–275,
   [doi:10.1007/BFb0103104](https://doi.org/10.1007/BFb0103104): §7, "Indiscernibles and the
-  Story of `0#`", pp. 131–141; §10, pp. 152–155 (Kunen's theorem by Paris's proof); §29 (the
-  covering lemma).
+  Story of `0#`", pp. 131–141 (Theorem 7.0 and Definitions and Lemmas 7.1–7.25); §10,
+  pp. 152–155 (Kunen's theorem by Paris's proof); §29 (the covering lemma).
 - W. J. Mitchell, *The covering lemma*, in Handbook of Set Theory, M. Foreman and A. Kanamori
   (eds.), Springer, 2010, pp. 1497–1594,
   [doi:10.1007/978-1-4020-5764-9_19](https://doi.org/10.1007/978-1-4020-5764-9_19); preprint at
@@ -414,4 +560,5 @@ Outside this roadmap:
   Conference, Lecture Notes in Mathematics 499, Springer, 1975, pp. 115–142,
   [doi:10.1007/BFb0079419](https://doi.org/10.1007/BFb0079419).
 - T. Jech, *Set Theory*, The Third Millennium Edition, Springer Monographs in Mathematics,
-  Springer, 2003: Chapter 18, "Large Cardinals and L".
+  Springer, 2003: Chapter 17, "Large Cardinals" (Erdős cardinals); Chapter 18, "Large Cardinals
+  and L" (Silver's lemma).
