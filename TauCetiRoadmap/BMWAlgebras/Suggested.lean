@@ -98,8 +98,9 @@ def Distant {n : ℕ} (i j : Fin (n - 1)) : Prop :=
   (i : ℕ) + 2 ≤ j ∨ (j : ℕ) + 2 ≤ i
 
 /-- The defining relations of the Birman–Murakami–Wenzl algebra over a commutative
-`Λ`-algebra `S` (Morton–Wassermann, Definition in §2.1, with the distant commutation relations
-of Enyang–Goodman, Definition 6.1(4)). -/
+`Λ`-algebra `S`: Enyang–Goodman, Definition 6.1, with their `z⁻¹` and `q − q⁻¹` written `λ`
+and `z`. Morton–Wassermann's shorter list (their §2.1) defines the same algebra (README,
+Layer 3.3). -/
 inductive Rel (S : Type*) [CommRing S] [Algebra GenericRing S] (n : ℕ) :
     FreeAlgebra S (Gen n) → FreeAlgebra S (Gen n) → Prop
   | g_mul_gInv (i : Fin (n - 1)) :
@@ -130,6 +131,9 @@ inductive Rel (S : Type*) [CommRing S] [Algebra GenericRing S] (n : ℕ) :
   | g_g_e {i j : Fin (n - 1)} (h : Adjacent i j) :
       Rel S n (FreeAlgebra.ι S (.g i) * FreeAlgebra.ι S (.g j) * FreeAlgebra.ι S (.e i))
         (FreeAlgebra.ι S (.e j) * FreeAlgebra.ι S (.e i))
+  | e_g_g {i j : Fin (n - 1)} (h : Adjacent i j) :
+      Rel S n (FreeAlgebra.ι S (.e i) * FreeAlgebra.ι S (.g j) * FreeAlgebra.ι S (.g i))
+        (FreeAlgebra.ι S (.e i) * FreeAlgebra.ι S (.e j))
   | g_e (i : Fin (n - 1)) :
       Rel S n (FreeAlgebra.ι S (.g i) * FreeAlgebra.ι S (.e i))
         (algebraMap GenericRing S lam • FreeAlgebra.ι S (.e i))
