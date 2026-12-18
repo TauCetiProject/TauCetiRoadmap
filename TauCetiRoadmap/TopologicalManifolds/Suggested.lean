@@ -4,20 +4,45 @@ import TauCeti.Topology.CWComplex.Classical.FiniteCWType
 import TauCeti.Geometry.Manifold.LocallyFlat.Annulus.Basic
 import TauCeti.Geometry.Manifold.PLGroupoid.Map
 import TauCeti.AlgebraicTopology.UniversalCover.LensSpace.Basic
+import TauCeti.Topology.Homeomorph.CompactOpen
 
 /-!
 # Topological manifolds: target signatures
 
-**This file is not the roadmap.** The roadmap is `README.md`. This file states some of the
-roadmap's headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together
-with the few definitions they need. It is a set of suggested forms, not a checklist: the
-microbundles, classifying spaces, the Kirby–Siebenmann class and topological surgery of the README
-need constructions that are themselves targets, and they are not stated here.
+**This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
+headline theorems that are statable against the pinned Mathlib and Tau Ceti, each with `sorry`,
+together with the few definitions they need.
 
 A topological manifold is a Hausdorff, second countable space with a Mathlib `ChartedSpace` over
 the model space of a model with corners, with no groupoid condition. A PL structure is a
 `ChartedSpace` instance on the same topological space with `HasGroupoid` for Tau Ceti's
 `TauCeti.PLGroupoid`, as in the README's Conventions.
+
+The following headline theorems of the README are not stated here, each for want of a carrier at
+the pins:
+
+* the well-defined simple homotopy type of a compact manifold (README §7.2): there is no Whitehead
+  group and no simple homotopy equivalence of CW complexes;
+* topological handle decompositions in dimensions at least six (README §7.1): there is no carrier
+  of topological handle decompositions;
+* the topological s-cobordism theorem (README §7.3): there is no Whitehead torsion of an
+  h-cobordism;
+* `TOP/PL ≃ K(ℤ/2, 3)`, the criterion `ks(M) = 0` for a PL structure and the `H³(M; ℤ/2)`-torsor of
+  PL structures (README §§5.1–5.3): there are no microbundles, no classifying map of the tangent
+  bundle of a topological manifold, no `BPL` and no Kirby–Siebenmann class;
+* `Γ₅ = Γ₆ = 0` and the smoothing of PL manifolds of dimension at most seven, unique up to isotopy
+  in dimension at most six (README §6.2): the groups `Γ_n` are not defined, and there is no notion
+  of a smooth structure Whitehead compatible with a PL one;
+* the rational equivalence `BO → BTOP` and the topological invariance of rational Pontryagin
+  classes (README §6.3): there are no Pontryagin classes of topological bundles or manifolds;
+* topological transversality, normal bundles in codimension two and the Thom spectra `MSPL` and
+  `MSTOP` (README §§8.1–8.3): there are no normal microbundles and no Thom spectra of topological
+  bundles;
+* the topological surgery exact sequence (README §9.2): there are no L-groups and no structure sets.
+
+The local contractibility of the homeomorphism group of a compact manifold (README §3.3) is a
+consequence of the Černavskii–Edwards–Kirby theorem of the roadmap FourManifolds, §3.4, and is not
+a headline of this roadmap.
 
 The torus and its standard PL structure are copied verbatim from the `Suggested.lean` of the
 roadmap SurgeryTheory, which owns them.
@@ -34,8 +59,7 @@ universe u
 
 /-! ## Copied from SurgeryTheory
 
-Owner: the roadmap SurgeryTheory (TauCetiProject/TauCetiRoadmap pull request 7227), Layer 13.
-Copied verbatim; delete in favour of an import once that roadmap is merged. -/
+Owner: the roadmap SurgeryTheory, Layer 13, whose `Suggested.lean` declares them. -/
 
 /-- The torus `Tⁿ = ℝⁿ/ℤⁿ`, as a topological space. -/
 abbrev Torus (n : ℕ) : Type := Fin n → AddCircle (1 : ℝ)
@@ -46,7 +70,7 @@ abbrev EuclideanModel (n : ℕ) : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 
   𝓘(ℝ, EuclideanSpace ℝ (Fin n))
 
 /-- The quotient map `ℝⁿ → Tⁿ`. A PL structure on `Tⁿ` for which this map is PL is the standard
-one (README §13.1): local inverses of the quotient map are then PL, being inverses of PL
+one (SurgeryTheory §13.1): local inverses of the quotient map are then PL, being inverses of PL
 homeomorphisms onto open subsets. -/
 def torusQuotient (n : ℕ) : EuclideanSpace ℝ (Fin n) → Torus n :=
   fun x i => ((x i : ℝ) : AddCircle (1 : ℝ))
@@ -68,14 +92,6 @@ theorem finiteCWType_of_chartedSpace {E : Type*} [NormedAddCommGroup E] [NormedS
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H] (_I : ModelWithCorners ℝ E H)
     (M : Type u) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace H M] :
     FiniteCWType M := by
-  sorry
-
-/-! ## Layer 3: the punctured torus -/
-
-/-- README §3.1. The punctured torus `Tⁿ − {0}` immerses in `ℝⁿ`: there is a local homeomorphism
-from it to `ℝⁿ`. (The README asks for a smooth immersion; this is its topological shadow.) -/
-theorem exists_isLocalHomeomorph_puncturedTorus (n : ℕ) :
-    ∃ f : {x : Torus n // x ≠ 0} → EuclideanSpace ℝ (Fin n), IsLocalHomeomorph f := by
   sorry
 
 /-! ## Layer 4: stable homeomorphisms and the annulus theorem -/
@@ -102,6 +118,14 @@ theorem isStableHomeomorph_or_trans_reflection {n : ℕ} (hn : 5 ≤ n)
 /-- README §4.1. The annulus theorem for `n`-spheres in `ℝⁿ⁺¹` when `n + 1 ≥ 5`, in Tau Ceti's form;
 the cases `n ≤ 2` are GeometricTopology's and `n = 3` is FourManifolds'. -/
 theorem annulusConjecture_of_four_le {n : ℕ} (hn : 4 ≤ n) : AnnulusConjecture n := by
+  sorry
+
+/-- README §4.1. For `n ≥ 5`, `π₀ TOP(n) = ℤ/2`: the group `TOP(n)` of homeomorphisms of `ℝⁿ`
+fixing the origin, with Tau Ceti's compact-open topology (on a map and its inverse), has exactly
+two path components, the orientation-preserving and the orientation-reversing homeomorphisms. -/
+theorem card_zerothHomotopy_top_eq_two {n : ℕ} (hn : 5 ≤ n) :
+    Nat.card (ZerothHomotopy
+      {h : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n) // h 0 = 0}) = 2 := by
   sorry
 
 /-! ## Layer 5: fake tori -/
