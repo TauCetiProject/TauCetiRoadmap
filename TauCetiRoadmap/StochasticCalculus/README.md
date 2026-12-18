@@ -3362,8 +3362,9 @@ Following Karatzas–Shreve, §5.4, and Revuz–Yor, Chapter VII, §1, define
    construct the backward C^(1,2) solution for C_b^4 terminal data; prove the time
    derivative using the Markov/difference-quotient argument, not a missing PDE theorem.
 
-*Needs:* Layers 4.3, 6 and 9; 10.1; OneParameterSemigroups Part A;
-OperatorTheory/PolarDecomposition PD-C19–PD-C27.
+*Needs:* §3.3 for the selected progressive integrals; Layer 5 for Itô's formula, with §5.5
+for the vector Lévy characterization and the predictable-version interface; Layers 4.3, 6 and 9;
+10.1; OneParameterSemigroups Part A; OperatorTheory/PolarDecomposition PD-C19–PD-C27.
 
 **Checks.**
 
