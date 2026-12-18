@@ -1253,7 +1253,8 @@ Hodge symmetry gives `h^{0,1} = h^{1,0}` and `b₁ = 2h^{1,0}`, `X(Γ)` being K�
 submanifold of projective space (4.1). (Van der Geer, Chapter IV, §6; Assaf et al., §6.3.)
 *Needs:* 4.1; §0.5 and HilbertModularForms §§2.3, 2.5, 3.4 (the spaces `M_{(2,0)}`,
 `M_{(0,2)}`, the vanishing of their constant terms and the Petersson norm); ComplexKahlerGeometry
-K6.1, with K7.2 and K6.0 for the Kähler metric.
+K6.1, with K7.2 and K6.0 for the Kähler metric; ComplexComparisonPartII §§C1.9 and C5.5 (the
+comparison of convention 10 on `X(Γ)^an`).
 
 ### 4.7 Noether's formula and the Hodge diamond
 
@@ -1293,7 +1294,8 @@ components: for `D = 24, 28, 33` the component `[𝔡⁻¹]` has `χ = 2` for bo
 `dim S₂(Γ₀(1)) = dim S₂(Γ₀¹(1)) = 1`; for `D = 21` the `sl` sum is `h⁺ + 1`; for `D = 60`
 (`h⁺ = 4`) the sums are `8` (`gl`) and `12` (`sl`) (worked examples).
 *Needs:* 4.7; §0.5; HilbertModularForms §§2.3, 2.6 and 3.5 (`S_k(Γ)`, the component tuple and
-its finite dimension).
+its finite dimension); ComplexComparisonPartII §§C1.9 and C5.5 (`p_g` as the dimension of the
+holomorphic `2`-forms, convention 10).
 
 ### 4.9 The two Chern numbers as invariants of the record
 
@@ -1325,7 +1327,7 @@ The D = 5 record gives e = 14, K² = −2 and χ = 1. An incorrect order-five pa
 
 ### Dependencies
 
-Layers 1–3; SchemeAndStackFoundations §§5.9–5.10; ComplexKahlerGeometry K6.0–K6.1 and K7.2. Siegel’s value uses only the arithmetic suppliers in §4.2.
+Layers 1–3; SchemeAndStackFoundations §§5.9–5.10; ComplexKahlerGeometry K6.0–K6.1 and K7.2; ComplexComparisonPartII §§C1.9 and C5.5. Siegel’s value uses only the arithmetic suppliers in §4.2.
 
 ## Layer 5: surface-classification inputs
 
