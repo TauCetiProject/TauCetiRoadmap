@@ -361,11 +361,6 @@ theorem BrauerAlgebra.mapCoeff_mul {R S : Type*} [CommSemiring R] [CommSemiring 
     BrauerAlgebra.mapCoeff f (x * y) = BrauerAlgebra.mapCoeff f x * BrauerAlgebra.mapCoeff f y :=
   sorry
 
-/-- The coefficient change is unital. -/
-theorem BrauerAlgebra.mapCoeff_one {R S : Type*} [CommSemiring R] [CommSemiring S]
-    (f : R →+* S) {δ : R} {k : ℕ} :
-    BrauerAlgebra.mapCoeff f (1 : TauCeti.BrauerAlgebra R δ k) = 1 := sorry
-
 /-- **Scalar extension of the Brauer algebra**: `S ⊗_R B_k(δ) ≅ B_k(algebraMap R S δ)` as
 `S`-algebras, sending `1 ⊗ D` to `D` (Doty–Hu, §1, p. 2). -/
 theorem exists_brauerAlgebra_baseChange_algEquiv (R S : Type*) [CommRing R] [CommRing S]
@@ -382,8 +377,8 @@ theorem adjoin_brauerGenerators_eq_range_brauerActionOrth (R : Type*) [CommRing 
     Algebra.adjoin R (brauerGenerators R n k) = (TauCeti.brauerActionOrth R n k).range := sorry
 
 /-- **The symplectic tensor FFT**: over every infinite field, the commutant of the symplectic group
-on `((Fin l ⊕ Fin l) → K)^{⊗k}` is the image of the Brauer algebra `B_k(−2l)` (Doty–Hu,
-Theorem 1.2(b), odd characteristic; Dipper–Doty–Hu, Theorem 1.4, every infinite field). -/
+on `((Fin l ⊕ Fin l) → K)^{⊗k}` is the image of the Brauer algebra `B_k(−2l)` (Dipper–Doty–Hu,
+Theorem 1.4). -/
 theorem symplectic_centralizer_eq_range_brauerActionSymp
     (K : Type*) [Field K] [Infinite K] (l k : ℕ) :
     Subalgebra.centralizer K (Set.range ((TauCeti.stdSymplecticRep K l).tensorPower k))
