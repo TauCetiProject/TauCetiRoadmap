@@ -18,19 +18,19 @@ The headline theorems are these.
 - *The unified complex and its specializations.* For a planar oriented PD-code `D` with arrows at
   its crossings and a type `Y` sign assignment, the unified complex `C(D; ℤ_π)` is a bounded
   bigraded complex of finite free `ℤ_π`-modules. Base change along `π ↦ 1` gives Tau Ceti's
-  Khovanov complex `TauCeti.OrientedPDCode.khovanovComplex`, base change along `π ↦ −1` gives the
-  odd complex of Ozsváth–Rasmussen–Szabó, the two agree after reduction mod two, and `C(D; ℤ_π)`
-  is their pullback over the common reduction (Putyra–Shumakovitch, Corollary 2.2).
+  Khovanov complex, base change along `π ↦ −1` gives the odd complex of
+  Ozsváth–Rasmussen–Szabó, the two agree after reduction mod two, and `C(D; ℤ_π)` is their
+  pullback over the common reduction (Putyra–Shumakovitch).
 - *Invariance.* Up to isomorphism the complex does not depend on the arrows or the sign
   assignment, and if two planar oriented diagrams are Reidemeister equivalent their unified
   complexes are chain homotopy equivalent over `ℤ_π`, hence over every commutative ring with an
-  element `p` with `p² = 1`. The type `X` and type `Y` odd complexes are isomorphic
-  (Migdail–Wehrli, Lemma 13, which corrects the proof of Ozsváth–Rasmussen–Szabó, Lemma 2.4).
+  element `p` with `p² = 1`. The odd complexes built from the two types of sign assignment,
+  type `X` and type `Y`, are isomorphic (Migdail–Wehrli, correcting a proof of
+  Ozsváth–Rasmussen–Szabó).
 - *Structure of the odd theory.* Odd Khovanov homology satisfies the skein exact sequence, mirror
-  duality `Kh_odd(D!) ≅ Kh_odd(D)*` at the chain level (Lubawski–Putyra, Theorem 5.9) and the
-  universal coefficient sequences. Its reduced theory needs no basepoint, and the unreduced
-  homology is two shifted copies of it: `Kh_odd^{i,j}(D) ≅ Kh̃_odd^{i,j−1}(D) ⊕ Kh̃_odd^{i,j+1}(D)`
-  (Ozsváth–Rasmussen–Szabó, Proposition 1.7).
+  duality `Kh_odd(D!) ≅ Kh_odd(D)*` at the chain level (Lubawski–Putyra) and the universal
+  coefficient sequences. Its reduced theory needs no basepoint, and the unreduced homology is two
+  shifted copies of it: `Kh_odd^{i,j}(D) ≅ Kh̃_odd^{i,j−1}(D) ⊕ Kh̃_odd^{i,j+1}(D)`.
 - *Quasi-alternating links.* For a quasi-alternating link `L`, reduced odd Khovanov homology is
   free abelian of rank `det(L)`, with all generators in one class of `δ = j − 2i` mod `4`. The
   same holds for marked reduced even Khovanov homology.
@@ -39,12 +39,11 @@ The headline theorems are these.
   extending scalars to `ℤ[i]` and twisting they become one associative algebra, determined up to
   isomorphism.
 - *Functoriality.* The unified complex is functorial under link cobordisms in `ℝ³ × [0, 1]` up to
-  chain homotopy and the units `{±1, ±π}`, so odd Khovanov homology is functorial up to sign
-  (Migdail–Wehrli, Theorem 1 and Corollary 1). It is not functorial in `S³ × [0, 1]`
-  (Migdail–Wehrli, Theorem 3).
+  chain homotopy and the units `{±1, ±π}`, so odd Khovanov homology is functorial up to sign;
+  it is not functorial in `S³ × [0, 1]` (Migdail–Wehrli).
 - *Branched double covers.* There is a spectral sequence over `𝔽₂` from the reduced Khovanov
   homology of the mirror, which is also reduced odd Khovanov homology mod two, to `HF̂` of the
-  branched double cover (Ozsváth–Szabó, Theorem 1.1).
+  branched double cover (Ozsváth–Szabó).
 
 The neighbouring roadmaps are KhovanovHomology, which owns diagrams, the planar calculus, the even
 theory, the universal coefficient theorem, Smith normal form and the movie presentation of link
@@ -628,9 +627,7 @@ Khovanov homology of quasi-alternating links.
 
 Prove that the closure of `σ₁^m` on two strands, `m ≥ 1`, is quasi-alternating with determinant
 `m`: one resolution at a crossing is the closure of `σ₁^{m−1}`, the other an unknot after `m − 1`
-first moves, and `m = (m − 1) + 1`. Prove that connected alternating diagrams are quasi-alternating
-(Ozsváth–Szabó, Lemma 3.2) only as far as it follows from these definitions: its proof uses the
-spanning-tree count of the determinant of an alternating diagram, which needs a supplier (Scope).
+first moves, and `m = (m − 1) + 1`.
 
 *Needs:* §§4.1, 4.3–4.4, 5.2; KhovanovHomology §§1.7, 5.1, 5.8–5.9, 6.4; Tau Ceti
 `TauCeti.BraidWord.closure`, `TauCeti.PDCode.resolveCrossing`.
@@ -781,7 +778,8 @@ exterior (GeometricTopology §5.1) classified by the homomorphism `H₁(S³ ∖ 
 meridian to `1`, followed by Dehn filling of each boundary torus along the lift of the meridian
 (GeometricTopology §5.2). Prove: it is a closed oriented `3`-manifold, well defined up to
 diffeomorphism and invariant under isotopy of `L`; `Σ(unknot) = S³`; for the `k`-component unlink
-`Σ = #^{k−1}(S¹ × S²)`; for a knot its first homology has order `det` (GeometricTopology §4.4). For
+`Σ = #^{k−1}(S¹ × S²)`; for a knot it agrees with the double branched cover of GeometricTopology
+§4.4, whose first homology has order the determinant. For
 a crossing of a diagram of `L` with resolutions `L₀`, `L₁`, the three manifolds
 `(Σ(L), Σ(L₀), Σ(L₁))` are obtained from one manifold with torus boundary, the branched double
 cover of the complement of a ball meeting `L` in two arcs, by three fillings, so they form a triad
