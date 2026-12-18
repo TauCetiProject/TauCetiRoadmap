@@ -1130,9 +1130,8 @@ All paths are relative to the Tau Ceti repository.
   (1993), 151–188, [arXiv:math/9310226](https://arxiv.org/abs/math/9310226): §4.5 (Herman's
   entire functions with wandering domains).
 - C. T. McMullen, *Riemann Surfaces, Dynamics and Geometry*, course notes, Harvard University,
-  [people.math.harvard.edu/~ctm/papers/home/text/class/notes/rs/course.pdf](https://people.math.harvard.edu/~ctm/papers/home/text/class/notes/rs/course.pdf):
-  §5.5, Theorem 5.20 (classification of periodic components); §5.11, Lemma 5.34 (Baker's
-  lemma).
+  on the author's web page: §5.5, Theorem 5.20 (classification of periodic components); §5.11,
+  Lemma 5.34 (Baker's lemma).
 - C. T. McMullen and D. P. Sullivan, *Quasiconformal homeomorphisms and dynamics III: The
   Teichmüller space of a holomorphic dynamical system*, Adv. Math. 135 (1998), 351–395: §6.3,
   Lemma 6.11.
