@@ -21,12 +21,13 @@ hierarchy. The headlines are:
   3-manifold with nonempty boundary a union of tori, atoroidal and not Seifert fibred, carries a
   complete hyperbolic metric of finite volume (Thurston, Bull. Amer. Math. Soc. 6 (1982), Theorem
   2.6, Haken case).
-- **Pared manifolds** (§11.2). For every pared manifold `(M, P)` with `M` Haken there is a
+- **Pared manifolds** (§11.2). For every pared manifold `(M, P)` with `M` Haken and `π₁M` not
+  virtually abelian there is a
   geometrically finite Kleinian group `Γ` with `π₁(M) ≅ Γ`, whose parabolic subgroups are exactly
   the conjugates of the subgroups of the components of `P` and whose Kleinian manifold is `M` with
   `P` removed (Thurston; Morgan, *On Thurston's uniformization theorem for three-dimensional manifolds*).
-- **Totally geodesic boundary** (§11.5). If `(M, P)` is pared acylindrical with `∂M ∖ P` nonempty,
-  then `M ∖ P` carries a complete hyperbolic metric of finite volume with totally geodesic boundary
+- **Totally geodesic boundary** (§11.5). If `(M, P)` is pared acylindrical in Thurston's sense (no
+  essential singular cylinder with boundary in `∂M ∖ P`) with `∂M ∖ P` nonempty, then `M ∖ P` carries a complete hyperbolic metric of finite volume with totally geodesic boundary
   `∂M ∖ P`, unique up to isometry.
 - **Mapping tori** (§7.4). The interior of a compact orientable 3-manifold fibring over the circle
   with pseudo-Anosov monodromy carries a complete hyperbolic metric of finite volume (Thurston,
@@ -52,11 +53,10 @@ Klein–Maskit combination, quasiconformal deformations, quasi-Fuchsian groups),
 GeometricConvergenceOfHyperbolicManifolds (`AH(G)` and the Jørgensen–Chuckrow theorem),
 TamenessAndTheCoveringTheorem (pleated surfaces, ends, the covering theorem and strongly parabolic
 manifolds), CharacteristicSubmanifoldsOfThreeManifolds (boundary patterns, pared manifolds, the
-torus theorem and Waldhausen's isotopy theorem), SuturedManifoldsAndTautFoliations and
-GeometricTopology (hierarchies), GeometricTopologyPartII (character varieties and essential
-surfaces dual to actions on trees), FreeGroupsAndLimitGroups (real trees), TeichmullerGeometry
-(Teichmüller spaces of closed surfaces) and GeometricTopology (Mostow and Mostow–Prasad rigidity,
-Waldhausen's theorem).
+torus theorem and Waldhausen's isotopy theorem), GeometricTopologyPartII (character varieties
+and essential surfaces dual to actions on trees), FreeGroupsAndLimitGroups (real trees),
+TeichmullerGeometry (Teichmüller spaces of closed surfaces) and GeometricTopology (hierarchies,
+Mostow and Mostow–Prasad rigidity, Waldhausen's theorem).
 
 ## How to read the build
 
@@ -70,10 +70,10 @@ theorem, the combination theorem along quasi-Fuchsian subgroups and the skinning
 proves Thurston's compactness theorem by real trees and deduces the bounded image theorem.
 Layer 7 proves the double limit theorem by Otal's real-tree argument, Sullivan's rigidity theorem
 and the hyperbolization of mapping tori. Layer 8 proves McMullen's contraction theorem. Layer 9 is
-the gluing theorem. Layer 10 sets up right-angled reflection orbifolds of patterned manifolds,
-Andreev's theorem and Thurston's orbifold trick, which turns gluing along subsurfaces into gluing
-along whole boundary components. Layer 11 runs the induction over a hierarchy and proves the
-headlines.
+the gluing theorem. Layer 10 sets up right-angled reflection orbifolds of patterned manifolds and
+their Davis covers, Andreev's theorem, the lemmas for cutting, refining free faces and unmirroring,
+and Thurston's orbifold trick, which turns gluing along subsurfaces into gluing along whole boundary
+components. Layer 11 runs the induction over a hierarchy and proves the headlines.
 
 ## Conventions
 
@@ -92,10 +92,21 @@ headlines.
    compact irreducible 3-manifold with nonempty boundary that is not a ball is Haken
    (GeometricTopology §8.3: its first homology is infinite). *Atoroidal* is Tau Ceti's `TauCeti.IsAtoroidal` (embedded
    tori), as in GeometrizationAndItsConsequences, Convention 4.
-3. **Pared manifolds.** A pared manifold `(M, P)` and a pared acylindrical manifold are those of
-   CharacteristicSubmanifoldsOfThreeManifolds §1.5 (Thurston; Morgan). Write
-   `∂₀M = ∂M ∖ int P`. The *complete pattern* of `(M, P)` has as members the components of `P` and of
-   `∂₀M`.
+3. **Pared manifolds.** A *pared manifold* `(M, P)` is that of
+   CharacteristicSubmanifoldsOfThreeManifolds §1.5 (Thurston, *Hyperbolic structures on 3-manifolds I*, §7, conditions (a)–(d); McMullen,
+   *Iteration on Teichmüller space*, §3.1): `M` compact, orientable and irreducible, `P ⊆ ∂M` a
+   union of incompressible annuli and tori containing every torus component of `∂M`, every
+   noncyclic abelian subgroup of `π₁M` conjugate into the group of a torus of `P`, and every
+   `π₁`-injective map of a cylinder `(S¹ × [0, 1], S¹ × {0, 1}) → (M, P)` homotopic relative to
+   its boundary into `P`. Write `∂₀M = ∂M ∖ int P`. *Pared acylindrical* is Thurston's definition
+   (*loc. cit.*, §7), fixed for the whole roadmap: `∂₀M` is incompressible and every `π₁`-injective
+   map of a cylinder `(S¹ × [0, 1], S¹ × {0, 1}) → (M, ∂₀M)` is homotopic relative to its boundary
+   into `∂M`. It quantifies over maps, not embeddings, and differs from the embedded-annulus
+   wording of CharacteristicSubmanifoldsOfThreeManifolds §1.5: for `P₀` a pair of pants, every
+   simple closed curve of `P₀` is peripheral, so `(P₀ × [0, 1], ∂P₀ × [0, 1])` has no essential
+   embedded annulus with boundary in `∂₀M`, but the cylinder over a figure-eight curve of `P₀` is
+   essential, and the pair is not pared acylindrical. The *complete pattern* of `(M, P)` has as
+   members the components of `P` and of `∂₀M`.
 4. **Kleinian groups.** A *Kleinian group* is a discrete subgroup of `PSL(2, ℂ)`, acting on
    `ℍ³ ∪ Ĉ`; limit sets `Λ`, domains of discontinuity `Ω`, conical and bounded parabolic points,
    geometric finiteness, elementary groups and quasi-Fuchsian groups are those of
@@ -155,11 +166,9 @@ Riemann surfaces, extending TeichmullerGeometry §4.5 by the same route) marked 
 finite type, each puncture a cusp. Prove, by the routes of TeichmullerGeometry §§7.1–7.3 with pants
 decompositions into `2g − 2 + n` pairs of pants whose cuffs include no puncture: the
 Fenchel–Nielsen coordinates `Teich(S) ≅ ℝ_{>0}^{3g−3+n} × ℝ^{3g−3+n}` are a homeomorphism;
-`Teich(S)` is a complex manifold of dimension `3g − 3 + n` (TeichmullerGeometry §§2.1–2.4 with
-quadratic differentials allowed simple poles at the punctures, as in §1.2); the mapping class
-group `Mod(S)` of isotopy classes of orientation-preserving homeomorphisms acts properly
-discontinuously; and for a finite filling family of curves the marked length map is proper.
-Orientation-reversing homeomorphisms act antiholomorphically, through `X ↦ X̄`.
+the mapping class group `Mod(S)` of isotopy classes of orientation-preserving homeomorphisms acts
+properly discontinuously; and for a finite filling family of curves the marked length map is
+proper.
 
 **Checks.**
 - *Thrice-punctured sphere.* `g = 0, n = 3`: `3g − 3 + n = 0`, and `Teich(S)` is a point, the
@@ -169,7 +178,7 @@ Orientation-reversing homeomorphisms act antiholomorphically, through `X ↦ X̄
 - *Nonnegative Euler characteristic is excluded.* The torus, the annulus and the once-punctured
   plane carry no complete finite-area hyperbolic metric; Convention 6 requires `χ(S) < 0`.
 
-*Needs:* TeichmullerGeometry §§2.1–2.4, 3.3, 4.5, 7.1–7.3.
+*Needs:* TeichmullerGeometry §§3.3, 4.5, 7.1–7.3.
 
 ### 1.2 Quadratic differentials, extremal maps and the Teichmüller metric
 
@@ -185,7 +194,10 @@ of this Finsler norm, and the cotangent space at `X` is `Q(X)` with the `L¹` no
 theorem for finite-type surfaces, by the route of TeichmullerGeometry §7.5 (Hamilton–Krushkal and
 Reich–Strebel inequalities for integrable `q`), and deduce: `d_T` is a complete metric inducing the
 topology of §1.1, `Mod(S)` acts by isometries, Teichmüller geodesics exist and are unique, and
-Wolpert's inequality `ℓ_γ(Y) ≤ e^{2 d_T(X, Y)} ℓ_γ(X)` holds for every curve `γ`.
+Wolpert's inequality `ℓ_γ(Y) ≤ e^{2 d_T(X, Y)} ℓ_γ(X)` holds for every curve `γ`. Prove that
+`Teich(S)` is a complex manifold of dimension `3g − 3 + n` with this cotangent space
+(TeichmullerGeometry §§2.1–2.4, with `Q(X)` in place of the differentials of closed surfaces), on
+which orientation-reversing homeomorphisms act antiholomorphically, through `X ↦ X̄`.
 
 **Checks.**
 - *Once-punctured torus.* `Q(X)` is one-dimensional, spanned by `dz²` on `ℂ/Λ`, which has a pole
@@ -197,7 +209,7 @@ Wolpert's inequality `ℓ_γ(Y) ≤ e^{2 d_T(X, Y)} ℓ_γ(X)` holds for every c
   and a `K`-quasiconformal stretch of an annulus multiplies the length of its core in the
   hyperbolic metric by at most `K`; with `K = e^{2d}` this is the stated bound.
 
-*Needs:* §1.1; TeichmullerGeometry §§7.4, 7.5.
+*Needs:* §1.1; TeichmullerGeometry §§2.1–2.4, 7.4, 7.5.
 
 ### 1.3 Moduli space and Mumford's compactness criterion
 
@@ -287,9 +299,11 @@ Route: the embedding `X ↦ [ℓ_X(γ)]_γ` of `Teich(S)` in the projective spac
 simple closed curves and its closure, following Fathi–Laudenbach–Poénaru.
 
 **Checks.**
-- *Dehn twists.* For the Dehn twist `τ_γ` and any `X`, `τ_γⁿ(X) → [γ]` as `n → ±∞`; the lengths of
-  `γ` itself stay constant, and it is a weighted copy `μ_n = c_n γ` with `c_n → ∞` whose length
-  stays bounded, as the theorem requires (Thurston's own example after Theorem 2.2).
+- *Dehn twists.* For the Dehn twist `τ_γ` and any `X`, `τ_γⁿ(X) → [γ]` as `n → ±∞`. The weighted
+  copies `c_n γ` with `c_n → ∞` do not witness this: `ℓ_{τ_γⁿ X}(c_n γ) = c_n ℓ_X(γ) → ∞`. The
+  witnesses are a constant multiple `μ_n = c τ_γⁿ(β)` of the twisted images of a curve `β` crossing
+  `γ`, with `τ_γⁿ` acting on curves as on `X`: they tend to infinity and to `[γ]` projectively, and
+  `ℓ_{τ_γⁿ X}(μ_n) = c ℓ_X(β)` is constant (Thurston, after Theorem 2.2).
 - *Dimension.* For the once-punctured torus the compactification is the closed disc, the upper
   half-plane with its circle at infinity, and `PML` is `ℝ ∪ {∞}`, slopes.
 
@@ -400,11 +414,15 @@ finitely presented group `G` has a nontrivial stable action on a real tree `T`, 
 splits, as an amalgamated product or HNN extension, over a subgroup that is an extension of the
 stabilizer of a nondegenerate arc by a cyclic group, or `T` is a line and `G` splits over an
 extension of the kernel of the action by a finitely generated free abelian group. Prove the
-relative form used in Layer 6: finitely many finitely generated subgroups of `G` that fix points of
+relative form: finitely many finitely generated subgroups of `G` that fix points of
 `T` can be taken elliptic in the splitting. Route: the Rips machine on a band complex resolving the
 action (Bestvina–Feighn's moves and the decomposition into simplicial, surface, toral and thin
-components); the relative form by adding the fixed subgroups as vertex spaces of the band complex,
-a step not written out in Bestvina–Feighn's statement and owned here.
+components); for the relative form, build the resolving band complex from a presentation of `G`
+relative to the given subgroups, each attached as a vertex space mapped to a point it fixes in `T`,
+so that every band move keeps the subgroups in vertex spaces and the resulting splitting has them
+elliptic. Bestvina–Feighn state only the absolute form; relative splitting theorems for actions of
+finitely generated groups on real trees are treated by Guirardel, *Actions of finitely generated
+groups on R-trees*, Ann. Inst. Fourier 58 (2008).
 
 **Checks.**
 - *Simplicial actions.* A minimal action on a simplicial tree without inversions is stable and
@@ -454,7 +472,7 @@ GeometricallyFiniteKleinianGroups §1.4.
 ### 3.4 Divergent sequences in AH
 
 Let `G` be finitely generated and not virtually abelian. Prove: a sequence `[ρ_n]` in `AH(G)` has a
-convergent subsequence exactly when `ε_n` of §3.3 is bounded below; the limit is discrete and
+convergent subsequence exactly when `limsup ε_n > 0` for `ε_n` of §3.3; the limit is discrete and
 faithful by the Jørgensen–Chuckrow theorem (GeometricConvergenceOfHyperbolicManifolds §2.2).
 Otherwise a subsequence determines a nontrivial small action of `G` on a real tree, with
 `ε_n ℓ_{ρ_n} → ℓ_T`, minimal on its minimal subtree, on which every element `g` with `ρ_n(g)`
@@ -466,9 +484,10 @@ Kleinian group, GeometricallyFiniteKleinianGroups §2.3).
 - *Surface groups.* For `G = π₁S` and Fuchsian representations `ρ_n` uniformizing `X_n` with
   `X_n → [μ]` in Thurston's compactification (§2.2), the rescaled limits have length function
   proportional to `i(μ, ·)`, a small action with cyclic arc stabilizers.
-- *Virtually abelian groups are excluded.* For `G = ℤ`, parabolic `ρ_n(1)` converging to the
-  identity converge in `RepSpace ℤ` to a representation that is not faithful; the hypothesis is what
-  makes the limit discrete and faithful.
+- *Virtually abelian groups are excluded.* For `G = ℤ`, loxodromic `ρ_n(1)` with a common axis and
+  translation length `1/n` are discrete and faithful, `ε_n = n` is bounded below, and the limit in
+  `RepSpace ℤ` is the trivial representation, not faithful; the hypothesis is what makes the limit
+  discrete and faithful.
 
 *Needs:* §§2.2, 3.3; GeometricConvergenceOfHyperbolicManifolds §§2.2, 2.3;
 GeometricallyFiniteKleinianGroups §2.3.
@@ -504,9 +523,12 @@ simple closed curves determine `μ`).
 Prove **Skora's theorem** (Skora, *Splittings of surfaces*, J. Amer. Math. Soc. 9 (1996)): for a
 finite-type surface `S`, every minimal small action of `π₁S` on a real tree in which every
 peripheral element is elliptic is equivariantly isometric to `T_μ` for a unique `μ ∈ ML(S) ∖ 0`.
-Route: Skora's, resolving the action by a measured foliation on the surface through a
-Morgan–Shalen type construction of an equivariant map `ℍ² → T`, and the Rips decomposition (§3.2)
-to show the resolution is dual.
+Route: Skora's proof of his Theorem 3.2. The Morgan–Otal resolution (his Theorem 2.3) gives an
+action of `π₁S` on the dual tree `R` of a measured compact geodesic lamination and an equivariant
+morphism `R → T` that does not fold at edge points, built from a transverse equivariant map
+`ℍ² → T` carried by a train track (Hatcher); the no-folding Proposition 3.1 shows that a morphism
+folding at a vertex point forces an arc stabilizer of `T` containing a free group of rank two, so
+for small `T` the morphism is an isometry onto a subtree, which is all of `T` by minimality.
 
 **Checks.**
 - *Smallness is needed.* `π₁S` for closed `S` of genus two maps onto `F₂`, and the action through
@@ -515,30 +537,33 @@ to show the resolution is dual.
 - *Peripheral ellipticity is needed.* For the thrice-punctured sphere, `π₁S = F₂` acts freely on its
   Cayley tree, but `ML(S) = {0}`; the peripheral elements `a, b, ab` are hyperbolic there.
 
-*Needs:* §§3.1, 3.2, 4.1.
+*Needs:* §§3.1, 4.1.
 
-### 4.3 Length functions of Kleinian surface groups on laminations
+### 4.3 Length functions of quasi-Fuchsian groups on laminations
 
-Let `ρ : π₁S → PSL(2, ℂ)` be discrete and faithful with peripheral elements parabolic. Prove: the
-translation-length function `ℓ_ρ` on simple closed curves extends to a continuous function
-`ℓ_ρ : ML(S) → [0, ∞)`, homogeneous of degree one, given on a lamination realized by a pleated
-surface by its length on that surface, and `0` on laminations that are not realized
-(TamenessAndTheCoveringTheorem §3.3 for pleated surfaces and their realization); `ℓ_ρ` is continuous
-in `ρ` on the set of laminations realized by `ρ`. Prove **Otal's convergence lemma**: if `ρ_n` are as
-above, `ε_n → 0` and `ε_n ℓ_{ρ_n}(γ) → i(μ, γ)` for every simple closed curve `γ`, then
-`ε_n ℓ_{ρ_n} → i(μ, ·)` uniformly on compact subsets of `ML(S)`. Route: Otal, *The hyperbolization
-theorem for fibered 3-manifolds* (SMF/AMS Texts and Monographs 7, 2001), via train tracks: on the
-weights of a fixed maximal train track, `ℓ_ρ` is subadditive up to an error proportional to the
-total weight (lengths of pleated surfaces carried by the track), which gives uniform equicontinuity
-of `ε_n ℓ_{ρ_n}` on compact sets.
+Let `ρ : π₁S → PSL(2, ℂ)` be quasi-Fuchsian (GeometricallyFiniteKleinianGroups §10.1) with
+peripheral elements parabolic. Prove: every `λ ∈ ML(S)` is realized by a pleated surface in `ℍ³/ρ(π₁S)`
+(TamenessAndTheCoveringTheorem §3.3), and the translation-length function `ℓ_ρ` on simple closed
+curves extends to a continuous function `ℓ_ρ : ML(S) → (0, ∞)` on `ML(S) ∖ 0`, homogeneous of degree
+one, given by the length of the realization; `ℓ_ρ(λ)` is continuous in `(ρ, λ)`. Prove **Otal's
+convergence lemma**: if `ρ_n` are quasi-Fuchsian as above, `ε_n → 0` and
+`ε_n ℓ_{ρ_n}(γ) → i(μ, γ)` for every simple closed curve `γ`, then `ε_n ℓ_{ρ_n} → i(μ, ·)`
+uniformly on compact subsets of `ML(S)`. Route: Otal, *The hyperbolization theorem for fibered
+3-manifolds* (SMF/AMS Texts and Monographs 7, 2001), via train tracks: on the weights of a fixed
+maximal train track, `ℓ_ρ` is subadditive up to an error proportional to the total weight (lengths
+of pleated surfaces carried by the track), which gives uniform equicontinuity of `ε_n ℓ_{ρ_n}` on
+compact sets. The extension to all discrete faithful `ρ`, with value `0` on unrealized laminations,
+is Brock's theorem (*Continuity of Thurston's length function*, Geom. Funct. Anal. 10 (2000)); it is
+not needed here.
 
 **Checks.**
 - *Fuchsian groups.* For `ρ` Fuchsian uniformizing `X`, `ℓ_ρ = ℓ_X` on `ML(S)`.
-- *Degenerate laminations have length zero.* For a doubly degenerate surface group, the ending
-  laminations are not realized and have `ℓ_ρ = 0`, while every curve has positive length; the
-  extension is continuous at them because short curves converge to them projectively.
+- *Quasi-isometric comparison.* If `ρ'` and `ρ` are conjugate by an equivariant
+  `(A, B)`-quasi-isometry of `ℍ³`, then `ℓ_{ρ'}(γ) ≤ A ℓ_ρ(γ)` for every curve, translation length
+  being the stable length `lim d(x, gⁿx)/n`; by continuity and density of weighted curves (§2.1) the
+  same bound holds on `ML(S)`.
 
-*Needs:* §§2.1, 4.1; TamenessAndTheCoveringTheorem §3.3.
+*Needs:* §§2.1, 4.1; TamenessAndTheCoveringTheorem §3.3; GeometricallyFiniteKleinianGroups §10.1.
 
 ### Dependencies
 
@@ -554,17 +579,26 @@ is closed in `AH(π₁M)` (a limit of parabolic elements is parabolic or the ide
 faithful by GeometricConvergenceOfHyperbolicManifolds §2.2). Let `GF(M, P) ⊆ AH(M, P)` be the set of
 `[ρ]` with `ρ(π₁M)` geometrically finite, whose maximal parabolic subgroups are exactly the
 conjugates of the `ρ(π₁ P_j)`, such that the Kleinian manifold minus open cusp neighbourhoods is
-homeomorphic to `M` by a homeomorphism inducing `ρ` and carrying the cusp tori and annuli to `P`.
+homeomorphic to `M` by an orientation-preserving homeomorphism inducing `ρ` and carrying the cusp
+tori and annuli to `P`; here `M` carries a fixed orientation and the Kleinian manifold the one
+induced from `ℍ³` (McMullen, *Iteration on Teichmüller space*, §3.1, marks by an
+orientation-preserving homotopy equivalence of pairs `(M, ∂₀M) → (N, ∂N)`).
 The *conformal boundary* `∂_c ρ = Ω(ρ(π₁M))/ρ(π₁M)` is then a finite-type Riemann surface marked by
 `∂₀M` (GeometricallyFiniteKleinianGroups §§6.1–6.2, Marden's theorem, and §7.3, Ahlfors finiteness).
 Define the analogous spaces for a 3-orbifold `O` whose orbifold fundamental group is realized by
-extended Kleinian groups, with mirrors totally geodesic.
+extended Kleinian groups, with mirrors totally geodesic, the orientation condition being imposed
+on orientable finite manifold covers of `O` and their orientation-preserving deck transformations.
 
 **Checks.**
 - *Closed manifolds.* For closed hyperbolic `M`, `GF(M, ∅) = AH(M, ∅)` is a single point by
   Mostow rigidity (GeometricTopology §7.2).
 - *Accidental parabolics are excluded.* A representation of a genus-two handlebody group sending a
   nonperipheral curve on the boundary to a parabolic lies in `AH(M, ∅)` but not in `GF(M, ∅)`.
+- *Orientation is part of the data.* For `ρ ∈ GF(M, P)` the complex conjugate `ρ̄` is
+  geometrically finite with Kleinian manifold homeomorphic to `M` only by orientation-reversing
+  homeomorphisms; it lies in `GF(M̄, P)`, and without the orientation condition `GF(M, P)` would
+  have two components exchanged by conjugation whenever `M` has no orientation-reversing
+  self-homotopy-equivalence.
 
 *Needs:* GeometricConvergenceOfHyperbolicManifolds §§2.2, 2.3;
 GeometricallyFiniteKleinianGroups §§4.3, 6.1, 6.2, 7.3; GeometricTopology §7.2.
@@ -578,12 +612,17 @@ eprint math/0612566, Theorem 4): for a pared manifold `(M, P)` with `∂₀M` in
 space of `Γ`-invariant Beltrami differentials on `Ω(Γ)` (GeometricallyFiniteKleinianGroups §9.1;
 invariant Beltrami differentials supported on `Λ(Γ)` are trivial, `Λ(Γ)` being null or `Γ` having
 finite covolume, §7.4), holomorphic motions and stability (§§9.2–9.3) for openness and the complex
-structure, Marden's theorem (§6.2) for the identification of quotients; injectivity because two
-geometrically finite groups conjugate by a homeomorphism of `Ĉ` conformal on `Ω` are conjugate by a
-Möbius map (the conjugacy is quasiconformal and its Beltrami differential vanishes); and
-surjectivity onto the whole Teichmüller space because a homeomorphism of `M` homotopic to the
-identity is isotopic to it (Waldhausen, GeometricTopology §8.3.1, item 2), so the markings of the
-conformal boundary are determined by `ρ`. Prove the same for the orbifolds of §5.1, with `Teich` of
+structure, Marden's theorem (§6.2) for the identification of quotients. The map to
+`Teich(∂₀M)` is well defined and injective by relative Waldhausen realization
+(GeometricTopology §8.3.1, item 2): a homotopy equivalence between two Kleinian manifolds compatible with the
+markings and restricting to a homeomorphism of the boundaries is homotopic relative to the boundary
+to a homeomorphism, so the marking of `∂_c ρ` is determined by `[ρ]`, and two structures with
+conformally equivalent marked boundaries are related by a homeomorphism conformal on the boundary;
+lifted to `ℍ³ ∪ Ω` and made quasiconformal on `Ĉ`, its Beltrami differential vanishes, so it is
+Möbius. Surjectivity is the measurable Riemann mapping theorem (TeichmullerGeometry §7.4): for a
+base point `Γ` and a quasiconformal map from its conformal boundary to a target `X` in the marked
+class, lift the Beltrami differential to `Ω(Γ)`, extend it by `0` on `Λ(Γ)`, and conjugate `Γ` by
+the normalized solution of the Beltrami equation. Prove the same for the orbifolds of §5.1, with `Teich` of
 the boundary 2-orbifolds of §1.4.
 
 **Checks.**
@@ -595,7 +634,7 @@ the boundary 2-orbifolds of §1.4.
   hypothesis excludes it.
 
 *Needs:* §§1.1, 1.4, 5.1; GeometricallyFiniteKleinianGroups §§6.2, 7.3, 7.4, 9.1–9.3;
-GeometricTopology §8.3.1.
+GeometricTopology §8.3.1; TeichmullerGeometry §7.4.
 
 ### 5.3 Quasi-Fuchsian groups of finite-type surfaces and Bers' inequality
 
@@ -694,22 +733,37 @@ not a line: the kernel of an action on a line fixes every arc, so it is an abeli
 trivial in a non-elementary torsion-free Kleinian group, and `π₁M` would embed in `Isom(ℝ)` and be
 virtually abelian. So `π₁M` splits over an abelian-by-cyclic subgroup with the `π₁ P_j` elliptic;
 such a subgroup of a torsion-free Kleinian group is discrete and solvable, hence trivial, infinite
-cyclic or `ℤ²` (GeometricallyFiniteKleinianGroups §2.3). GeometricTopologyPartII §5.3 gives an
-essential surface dual to the splitting, disjoint from `P`, each component with fundamental group
-in an edge group: a disc, an annulus or a torus. A disc contradicts incompressibility of `∂₀M`, an
-essential annulus with boundary in `∂₀M` contradicts acylindricity, and an essential torus
-contradicts the `ℤ²` condition of a pared manifold (its group would be conjugate into a torus
-component of `P`, to which the torus would be parallel,
-CharacteristicSubmanifoldsOfThreeManifolds §2.1). This route assembles the cited theorems itself; Morgan–Shalen's own route goes through
-measured laminations in `M`.
+cyclic or `ℤ²` (GeometricallyFiniteKleinianGroups §2.3). Prove the **relative dual surface**: let
+`T_s` be the Bass–Serre tree of the splitting; there is a `π₁M`-equivariant map `M̃ → T_s`, transverse
+to the midpoints of edges, that is constant on each lift of each `P_j` (map such a lift to a vertex
+fixed by its stabilizer, conjugate to `π₁ P_j`, extend over a collar of `P` and then over `M̃` cell by
+cell, equivariantly, `T_s` being contractible); the preimage of the edge midpoints descends to a
+properly embedded two-sided surface in `M` disjoint from `P`, nonempty because the splitting is
+nontrivial, and compressions and the removal of components parallel into `∂M` (the routine of
+GeometricTopologyPartII §5.3, which builds dual surfaces for actions of `π₁M` without the condition
+on `P`) leave an essential surface disjoint from `P`, each component with fundamental group in an edge
+group: a disc, an annulus or a torus. A disc contradicts incompressibility of `∂₀M`; an essential
+annulus has boundary in `∂₀M` and, being embedded and not parallel into `∂M`, is not homotopic
+relative to its boundary into `∂M` (Waldhausen's relative isotopy theorem,
+CharacteristicSubmanifoldsOfThreeManifolds §2.1),
+contradicting acylindricity; and an essential torus contradicts the `ℤ²` condition of a pared
+manifold (its group would be conjugate into a torus component of `P`, to which the torus would be
+parallel, CharacteristicSubmanifoldsOfThreeManifolds §2.1). This route assembles the cited theorems
+itself; Morgan–Shalen's own route goes through measured laminations in `M`.
 
 **Checks.**
-- *Interval bundles.* `S̄ × [0, 1]` with `P = ∂S̄ × [0, 1]` is not pared acylindrical: a vertical
-  annulus over an essential curve has boundary in `∂₀M` and is not parallel into `∂M`; and the
-  limits of Fuchsian representations of `π₁S` of §3.4's Check are nontrivial small actions with
-  peripheral elements elliptic.
+- *Interval bundles.* `S̄ × [0, 1]` with `P = ∂S̄ × [0, 1]` is not pared acylindrical: the cylinder
+  `γ × [0, 1]` over a nonperipheral closed curve `γ` of `S̄` is `π₁`-injective with boundary in
+  `∂₀M` and is not homotopic relative to its boundary into `∂M`. When `S̄` is a pair of pants `γ`
+  cannot be simple (Convention 3); a figure-eight curve serves. The limits of Fuchsian
+  representations of `π₁S` of §3.4's Check are nontrivial small actions with peripheral elements
+  elliptic, as they must be.
 - *Incompressibility is needed.* For a handlebody with `P = ∅`, `∂M` compresses, and the free group
   `π₁M` acts freely on its Cayley tree.
+- *The condition on `P` is needed.* For the exterior of a knot with a Seifert surface `F`, the
+  splitting dual to `F` has the boundary torus group hyperbolic in its tree; a dual surface disjoint
+  from `P = ∂M` exists only for splittings in which `π₁P` is elliptic, which is what the
+  construction above uses.
 
 *Needs:* §§3.2, 3.4; GeometricTopologyPartII §5.3; CharacteristicSubmanifoldsOfThreeManifolds §§1.5,
 2.1; GeometricallyFiniteKleinianGroups §2.3.
@@ -745,10 +799,16 @@ boundary component `S`, the cover of `ℍ³/ρ(π₁M)` corresponding to `π₁S
 (TamenessAndTheCoveringTheorem §7.5), its end facing away from `S` is geometrically finite by the
 covering theorem (TamenessAndTheCoveringTheorem §8.1) and acylindricity, and the conformal structure
 on that end varies continuously with `ρ` (TamenessAndTheCoveringTheorem §§4.1–4.3 for ends and
-Bonahon's criterion; GeometricConvergenceOfHyperbolicManifolds §2.4 for the comparison of algebraic
-and geometric limits). The general bounded image theorem for manifolds that are not acylindrical
-(Lecuire–Ohshika, arXiv 2209.05023, Theorem 1.1) rests on the ending lamination theorem and is not
-owned here.
+Bonahon's criterion; GeometricConvergenceOfHyperbolicManifolds §2.4 for geometric limits and the
+covering of the geometric limit by the algebraic limit). Continuity uses the **Anderson–Canary
+embedding theorem**, which is a target here (Kent, Theorem 42): for `M` as above and
+`[ρ_n] → [ρ_a]` in `AH(M, P)` with `ρ_n(π₁M)` converging geometrically to `Γ_g`, some compact core
+of `M_a = ℍ³/ρ_a(π₁M)` embeds under the covering `M_a → ℍ³/Γ_g`. Route (Kent's): by tameness
+(TamenessAndTheCoveringTheorem §7.5) and Anderson–Canary–Culler–Shalen, *Free Kleinian groups and
+volumes of hyperbolic 3-manifolds*, J. Differential Geom. 43 (1996), Proposition 2.7, every
+`γ ∈ Γ_g ∖ ρ_a(π₁M)` has `Λ(ρ_a) ∩ γΛ(ρ_a)` of at most one point, so either `Γ_g = ρ_a(π₁M)` and
+there is nothing to prove, or `Ω(ρ_a) ≠ ∅` and Anderson–Canary, *Cores of hyperbolic 3-manifolds
+and limits of Kleinian groups*, Amer. J. Math. 118 (1996), Corollary B, gives the embedding.
 
 **Checks.**
 - *Interval bundles.* For `S̄ × [0, 1]` the skinning map is an isometry onto `Teich(S̄) × Teich(S)`,
@@ -796,25 +856,33 @@ second route.
 
 Prove: if `Γ ≤ PSL(2, ℂ)` is discrete and finitely generated with `Λ(Γ) = Ĉ`, then the set of
 points of `Ĉ` that are not conical limit points is Lebesgue null (`Suggested.lean`:
-`volume_setOf_not_isConicalLimitPoint`). Route: by TamenessAndTheCoveringTheorem §9.4, `N = ℍ³/Γ`
-(after passing to a torsion-free subgroup of finite index, which has the same conical limit
-points) admits no nonconstant positive superharmonic function, so it has no Green's function and
-Brownian motion on `N` is recurrent; by the theorem of Hopf, Tsuji and Sullivan (Sullivan, *On the
-ergodic theory at infinity of an arbitrary discrete group of hyperbolic motions*, in *Riemann
-surfaces and related topics*, Ann. of Math. Stud. 97 (1981)), recurrence is equivalent to the
-divergence of `Σ_γ e^{−2 d(x, γx)}` and to the conical limit set having full Lebesgue measure.
-Prove the needed direction of that theorem: recurrence of Brownian motion gives, by the
-equidistribution of hitting measures with harmonic measure (TamenessAndTheCoveringTheorem §9.1),
-that almost every Brownian path returns to a compact set infinitely often, and the visual endpoint
-of a path in `ℍ³` that returns infinitely often to a compact set of `N` is conical.
+`volume_setOf_not_isConicalLimitPoint`). Route, Sullivan's (*On the ergodic theory at infinity of
+an arbitrary discrete group of hyperbolic motions*, in *Riemann surfaces and related topics*, Ann. of
+Math. Stud. 97 (1981)), after passing to a torsion-free subgroup of finite index, which has the same
+conical limit points. By TamenessAndTheCoveringTheorem §9.4, `N = ℍ³/Γ` admits no nonconstant
+positive superharmonic function, so it has no Green's function. The Green's function of `N` would be
+`Σ_γ g(x, γy)` for the Green's function `g` of `ℍ³`, which is comparable to `e^{−2d}` at distance
+`d ≥ 1`; so the Poincaré series `Σ_γ e^{−2 d(x, γx)}` diverges. Divergence at the exponent `2`
+gives the conical limit set positive measure: by the shadow lemma for Lebesgue measure (the set of
+`ξ ∈ Ĉ` whose geodesic ray from `x` meets the ball `B(γx, r)` has measure comparable to
+`e^{−2 d(x, γx)}`, the constants depending on `r`) and the Kochen–Stone form of the second
+Borel–Cantelli lemma (the shadows of orbit points are quasi-independent), a set of positive measure
+of `ξ` lies in infinitely many shadows, and such `ξ` are conical by definition, the geodesic ray to
+`ξ` passing within `r` of infinitely many orbit points. Full measure is the Hopf argument: the
+conical set `Λ_c` is `Γ`-invariant, and if its complement had positive measure, the visual harmonic
+function `h` of TamenessAndTheCoveringTheorem §9.1 with boundary values the indicator of `Λ_c` would
+be `Γ`-invariant, positive and nonconstant (it tends to `1` at density points of `Λ_c` and to `0` at
+density points of its complement), contradicting §9.4. The argument uses only geodesic rays: a
+general path in `ℍ³` that returns infinitely often to a compact set of `N` can converge to a
+parabolic fixed point along a horosphere, which is not conical.
 
 **Checks.**
 - *Lattices.* For `Γ` of finite covolume with cusps, the non-conical limit points are the parabolic
   fixed points, countably many and null.
 - *Finite generation is needed.* For a closed hyperbolic manifold with first Betti number at least
   three, the kernel of a surjection of `π₁` onto `ℤ³` is a normal subgroup with `Λ = Ĉ`, infinitely
-  generated; Brownian motion on the `ℤ³` cover is transient, and by the theorem of Hopf, Tsuji and
-  Sullivan its conical limit set is null. The fibre group of a fibred manifold is finitely
+  generated; the `ℤ³` cover carries a Green's function (it is transient), and by Sullivan's theorem
+  its conical limit set is null. The fibre group of a fibred manifold is finitely
   generated with `Λ = Ĉ`, and the theorem applies to it.
 
 *Needs:* TamenessAndTheCoveringTheorem §§9.1, 9.4; GeometricallyFiniteKleinianGroups §§2.1, 4.1.
@@ -852,9 +920,25 @@ pseudo-Anosov. Route (Thurston's §5): for `φ` pseudo-Anosov and `X ∈ Teich(S
 `ρ_n ∘ φ_*`, which are `qf(φ⁻ⁿ⁻¹X, φⁿ⁻¹X̄)` up to the identification of markings; these are
 conjugate to the `ρ_n` by `K`-quasiconformal maps with `K = e^{2 d_T(X, φX)}`, independent of `n`,
 so a limit `ρ_∞` is conjugate to `ρ_∞ ∘ φ_*` by a quasiconformal map `h_∞`. The limit group has
-`Λ = Ĉ`: otherwise, by Ahlfors finiteness (GeometricallyFiniteKleinianGroups §7.3), `Ω/ρ_∞` is a
-finite-area surface on which `h_∞` descends to a quasiconformal map isotopic to `φ` permuting
-finitely many components with finitely many punctures, impossible for pseudo-Anosov `φ`. By §7.3,
+`Λ = Ĉ` (Thurston, proof of Theorem 0.1). Prove first the **invariant subgroup lemma**: if `φ` is
+pseudo-Anosov, `H ≤ π₁S` is finitely generated and non-elementary, and some power `φᵏ` preserves the
+conjugacy class of `H`, then `H` has finite index. Proof: fix `X ∈ Teich(S)`; if `H` had infinite
+index, the convex core of `ℍ²/H` would have nonempty boundary, a finite union of closed geodesics
+whose images in `X` are closed geodesics, so nonperipheral, and whose finitely many free homotopy
+classes in `S` are determined by the conjugacy class of `H`; `φᵏ` would permute them and a power of
+`φ` would fix the class of a nonperipheral closed curve `g`, impossible since `ℓ_{φⁿX}(g) → ∞`
+by §2.4 (`i(μ_s, g) > 0`, `μ_s` filling). Now if `Ω(ρ_∞) ≠ ∅`, Ahlfors finiteness
+(GeometricallyFiniteKleinianGroups §7.3) makes `Ω/ρ_∞` a finite union of finite-type hyperbolic
+surfaces, permuted by `h_∞`; the stabilizer of a component of `Ω` is finitely generated and
+non-elementary and its conjugacy class is preserved by a power of `φ`, so it has finite index. The
+maximal parabolic subgroups of `ρ_∞` lie in finitely many conjugacy classes (one for each cusp of
+the relative compact core, TamenessAndTheCoveringTheorem §1.4) permuted by `φ`, so they are
+peripheral (§2.4).
+Then `ρ_∞` is quasi-Fuchsian or has an invariant component whose quotient finitely covers `S`; in
+the first case openness of `QF(S)` and Bers' parametrization (§5.3) would make
+`(φ⁻ⁿX, φⁿX̄)` converge in `Teich(S) × Teich(S̄)`, and in the second the conformal structure of that
+component would be a limit of one of the divergent sequences `φ^{∓n}X` (Thurston, *loc. cit.*);
+both are absurd. By §7.3,
 `h_∞` is Möbius, so `ρ_∞` extends to a discrete faithful representation of
 `π₁M_φ = π₁S ⋊_φ ℤ` (the normalizer of a non-elementary Kleinian group is discrete). The quotient
 `N = ℍ³/ρ_∞(π₁M_φ)` is aspherical with fundamental group `π₁M_φ`; for closed `S̄`, `H₃(N; ℤ/2) ≠ 0`,
@@ -890,8 +974,12 @@ the holonomy of the cover, its kernel is finite (it centralizes a lattice) and t
 trivial, and its image is discrete and torsion-free, so `M` is homotopy equivalent to the
 hyperbolic `ℍ³/π₁M`, and homeomorphic to it by GeometricTopology §§8.3, 8.3.1. Deduce the
 **semi-bundle case**: if `M` is closed, atoroidal and not Seifert fibred, and is the union of two
-twisted interval bundles along their common boundary, then its double cover fibring over the circle
-(with pseudo-Anosov monodromy, §2.5) is hyperbolic by §7.4, so `M` is hyperbolic.
+twisted interval bundles along their common boundary, then its double cover `M̂` fibring over the
+circle is hyperbolic by §7.4, so `M` is hyperbolic. The monodromy of `M̂` is pseudo-Anosov: by
+the torus theorem (CharacteristicSubmanifoldsOfThreeManifolds §5.3) `π₁M` contains no `ℤ²`, hence
+neither does `π₁M̂ ≤ π₁M`; a periodic monodromy would make `M̂` Seifert fibred, its fibre and a
+lift of an infinite-order element of the base orbifold group generating a `ℤ²`, and a reducible
+one would give an incompressible torus (§2.5).
 
 **Checks.**
 - *Torsion-freeness.* An irreducible `M` with infinite `π₁` is aspherical, so `π₁M` is torsion-free,
@@ -903,31 +991,38 @@ twisted interval bundles along their common boundary, then its double cover fibr
   semi-bundle with Sol or Euclidean geometry; the hypothesis `χ(S̄) < 0` of §2.5 for the double
   cover's fibre excludes it.
 
-*Needs:* §§2.5, 7.4; GeometricTopology §§7.3, 8.3, 8.3.1.
+*Needs:* §§2.5, 7.4; CharacteristicSubmanifoldsOfThreeManifolds §5.3; GeometricTopology §§7.3, 8.3,
+8.3.1.
 
 ### Dependencies
 
 Layers 2–5; TamenessAndTheCoveringTheorem §§1.4, 4.1, 9.1, 9.4;
 GeometricallyFiniteKleinianGroups §§2.1, 4.1, 7.3, 9.1; TeichmullerGeometry §7.4;
-GeometricTopology §§7.3, 8.3, 8.3.1.
+CharacteristicSubmanifoldsOfThreeManifolds §5.3; GeometricTopology §§7.3, 8.3, 8.3.1.
 
 ## Layer 8: McMullen's contraction theorem
 
 ### 8.1 The Poincaré series operator
 
-For a holomorphic covering `π : Y → X` of hyperbolic Riemann surfaces, `X` of finite type, define
-the *Poincaré series operator* (push-forward) `Θ_{Y/X} : Q(Y) → Q(X)`,
+For a holomorphic covering `π : Y → X` of hyperbolic Riemann surfaces, `X` of finite type, the
+*Poincaré series operator* (push-forward) `Θ_{Y/X} : Q(Y) → Q(X)`,
 `Θ(q)(x) = Σ_{π(y) = x} q(y)` in local coordinates, on integrable holomorphic quadratic
-differentials. Prove `‖Θ_{Y/X}‖ ≤ 1` (the triangle inequality and the change of variables along
-`π`). Prove **McMullen's theorem** (McMullen, *Amenability, Poincaré series and quasiconformal
-maps*, Invent. Math. 97 (1989), the Kra Theta conjecture): `‖Θ_{Y/X}‖ < 1` exactly when the covering
-is nonamenable, that is, when the deck action on a fundamental-domain tessellation of `Y` (for a
-normal covering; the Schreier graph in general) has positive Cheeger constant; and the bound is
-locally uniform: for a fixed nonamenable covering of topological surfaces, `‖Θ_{Y/X}‖ ≤ c(X) < 1`
-with `c` continuous on `Teich` of the base and invariant under the mapping classes that lift.
-Route: McMullen's, comparing `Θ` with the Markov operator of the random walk on the covering and
-Kesten's criterion; uniformity from the continuity of the tessellation in `X` (§1.3 for the
-thick-thin decomposition).
+differentials, has `‖Θ_{Y/X}‖ ≤ 1`: this is GeometricallyFiniteKleinianGroups §7.1 (Bers, Kra) for
+weight `−4`, whose proof by the triangle inequality and the change of variables applies verbatim to
+the sum over the cosets `H\Γ` when `Y = D/H` and `X = D/Γ`. Prove **McMullen's theorem**
+(McMullen, *Amenability, Poincaré series and quasiconformal maps*, Invent. Math. 97 (1989), the Kra
+Theta conjecture): `‖Θ_{Y/X}‖ < 1` exactly when the covering is nonamenable, that is, when the deck
+action on a fundamental-domain tessellation of `Y` (for a normal covering; the Schreier graph in
+general) has positive Cheeger constant. Prove also, from *Iteration on Teichmüller
+space*, §2: for coverings determined by a fixed proper incompressible subsurface,
+`‖Θ_{Y/X}‖ ≤ c([X]) < 1` with `c` continuous on moduli space (Theorem 2.1); if `‖Θ(φ_n)‖ → 1` for
+unit-norm `φ_n`, most of the mass of `|φ_n|` lies in the amenable part, the lift of the liftable
+part together with the preimage of the thin part (Theorem 2.2); most of the mass of a unit-norm
+differential lies outside the cuspidal thin part, uniformly in the type `(g, n)` (Corollary 2.6);
+and inefficiency of pairing on disjoint embedded balls carrying a definite mass bounds the global
+pairing below `1` (Corollary 2.9). Route: McMullen's, comparing `Θ` with the Markov operator of the
+random walk on the covering and Kesten's criterion; Theorem 2.1 from compactness of the thick part
+of moduli space (§1.3) and the continuity of the tessellation in `X`.
 
 **Checks.**
 - *Finite coverings.* A finite covering is amenable and `‖Θ‖ = 1`: `Θ` of the pull-back of
@@ -936,55 +1031,64 @@ thick-thin decomposition).
   (`π₁X` contains a free group of rank two), and `‖Θ_{ℍ²/X}‖ < 1`.
 - *Cyclic coverings.* A `ℤ`-covering of a closed surface is amenable, and `‖Θ‖ = 1`.
 
-*Needs:* §§1.2, 1.3.
+*Needs:* §§1.2, 1.3; GeometricallyFiniteKleinianGroups §7.1.
 
 ### 8.2 The coderivative of the skinning map
 
-Prove (McMullen, *Iteration on Teichmüller space*): for `(M, P)` pared with `∂₀M` incompressible and
-`X ∈ Teich(∂₀M)`, the coderivative `dσ_M* : Q(σ_M(X)) → Q(X)` is computed as follows: a quadratic
-differential on the skinning side `Y_S` of `qf(X_S, Y_S)` lifts to the corresponding component of
-`Ω(ρ(π₁S))`, restricts to the components of `Ω(ρ(π₁M))` it contains (the components covering the
-other boundary components of `M_X`, and translates of the component covering `X_S`), and is pushed
-forward to the conformal boundary of `M_X` by the Poincaré series operators of those coverings.
-Deduce `‖dσ_M‖ ≤ 1` from §8.1, and that the coverings involved are nonamenable when no component
-of `M` is an interval bundle with `∂₀M` its `∂I`-subbundle and every component of the image is
-nontrivial; for acylindrical `M` each covering involved is a covering of a component of `∂₀M`
-corresponding to a subgroup of infinite index containing no peripheral `ℤ` of finite index, hence
-nonamenable.
+Prove (McMullen, *Iteration on Teichmüller space*, §5.2): for `(M, P)` pared with `∂₀M`
+incompressible and `X ∈ Teich(∂₀M)`, realized by `N ∈ GF(M, P)`, the coderivative
+`dσ_M* : Q(σ_M(X)) → Q(X)` is `Σ_U Θ_{U/X_U}` restricted to `U`, the sum over the components `U` of
+the part of the skinning surface `σ_M(X)` seen from `N`, each covering a component `X_U` of `∂_c N`;
+so `‖dσ_M‖ ≤ sup_U ‖Θ_{U/X_U}‖ ≤ 1` by §8.1. Each `U → X_U` is a universal covering or a covering
+determined by a proper subsurface of a component of `∂₀M`, unless `M` is an interval bundle over a
+surface (Proposition 5.2), so by §8.1 (Theorem 2.1 there) `‖dσ_M‖ ≤ c([∂_c N]) < 1` with `c`
+continuous on moduli space (Theorem 5.3). For `M` acylindrical the components `U` are discs and
+punctured discs, and if `‖dσ_M*(φ)‖` is close to `1` most of the mass of `|φ|` lies over the thin
+part of `∂_c N` (Proposition 5.5, from Corollary 2.3).
 
 **Checks.**
 - *Interval bundles.* For `S̄ × [0, 1]`, the relevant coverings are identities of the boundary
   components and `dσ*` is an isometry, matching §5.5.
-- *Contraction needs no compactness.* For acylindrical `M` the strict contraction comes from the
-  coverings alone; Thurston's original fixed-point argument used the bounded image theorem
-  instead (§6.3).
+- *The coverings alone do not give uniformity.* Theorem 5.3's constant `c([∂_c N])` tends to `1`
+  as `∂_c N` acquires short geodesics; uniform contraction needs a second mechanism, the
+  inefficiency of the pairing over the geodesic thin part (McMullen, §6).
 
 *Needs:* §§5.2, 5.5, 8.1.
 
 ### 8.3 McMullen's theorem and Thurston's fixed-point theorem
 
-Let `(M, P)` be pared with `∂₀M` incompressible and `GF(M, P) ≠ ∅`, with no component of `M` an
-interval bundle over a surface whose `∂I`-subbundle lies in `∂₀M`, and let `τ : ∂_τ → ∂_τ` be an
-orientation-reversing involution of a union `∂_τ` of components of `∂₀M`; on the other components
-fix `Y ∈ Teich(∂₀M ∖ ∂_τ)`. Write `M/τ` for `M` with `∂_τ` glued by `τ`, and `τσ` for the map
-`X ↦ τ*(σ_M(X, Y)|_{∂_τ})` of `Teich(∂_τ)` to itself. Prove **McMullen's contraction theorem**
-(*Iteration on Teichmüller space*, Theorem 1.2, stated there for `P = ∅` and gluing of whole
-components): (1) if `M` is acylindrical, `‖dσ_M‖ < c < 1` on `Teich(∂₀M)`, with `c` depending only
-on the topology of `M`; (2) in general `‖d(τσ)^k_X‖ < c([X]) < 1` for some `k` depending only on
-the topology, with `c` continuous on the moduli space of `∂_τ`; (3) either `τσ` has a fixed point,
-or the conformal boundaries of the manifolds `(τσ)ⁿ(X)` develop short geodesics bounding cylinders
-in `M` that `τ` joins into an essential torus in `M/τ`. Deduce **Thurston's fixed-point theorem**
-(McMullen, Theorem 1.1): when every subgroup of `π₁(M/τ)` isomorphic to `ℤ²` is conjugate into
-`π₁` of a component of `P`, the map `τσ` has a unique fixed point. Uniqueness: along the Teichmüller
-geodesic between two fixed points, (2) shortens the distance after `k` iterates, `c` being bounded
-below `1` on the compact image of the geodesic in moduli space. Route for (3): McMullen's, from (2)
-and Mumford compactness (§1.3): an orbit that does not converge leaves every compact set of moduli
-space, and the short curves give cylinders by Thurston's argument, applying the compactness theorem
-(§6.2) to the acylindrical pieces of the characteristic submanifold
-(CharacteristicSubmanifoldsOfThreeManifolds §6.4). Prove the forms of (1)–(3) with parabolic locus
-`P`, and the forms for the reflection orbifolds of §5.1 through a finite manifold cover on which
-the deck group acts, by restricting to the fixed loci of §1.4, which are closed and on which `d_T`
-is the intrinsic metric.
+Let `(M, P)` be a possibly disconnected pared manifold with `∂₀M` incompressible, `GF(M, P) ≠ ∅`,
+and *gluing data* `τ : ∂₀M → ∂₀M` an orientation-reversing fixed-point-free involution such that
+`M/τ` is connected (McMullen, *Iteration on Teichmüller space*, §§3.3 and 7). Write `τσ` for the
+map `X ↦ τ*(σ_M(X))` of `Teich(∂₀M)` to itself; a fixed point is a solution of the *gluing
+problem*. McMullen works with pared manifolds throughout, and treats orbifolds by passing to a
+finite regular manifold cover, on which the solution of the gluing problem, if it exists, is
+unique and descends (§3.1, Remark). Prove **McMullen's contraction theorem** (Theorem 1.2), for
+`M` not an interval bundle over a surface:
+
+1. if `(M, P)` is acylindrical, `‖dσ_M‖ ≤ c < 1` on `Teich(∂₀M)`, with `c` depending only on the
+   topology (Corollary 6.2), so every gluing problem for `M` has a solution (Corollary 6.3);
+2. in general `‖d(τσ)^k_X‖ < c([X]) < 1` for some `k` depending only on the topology, with `c`
+   continuous on moduli space (Theorem 5.3 and the remark after it: contraction from one component
+   propagates to the others under iteration);
+3. either `τσ` has a fixed point, or the conformal boundaries of `(τσ)ⁿ(X)` develop short geodesics
+   bounding cylinders that `τ` joins into an essential torus in `M/τ`; so the gluing problem has a
+   solution if and only if `M/τ` is atoroidal, every `π₁`-injective torus being homotopic into
+   `P/τ` (Theorem 7.1).
+
+Route for (1): the inefficiency of the pairing over the geodesic thin part (Theorem 6.1: around a
+point lying over the geodesic thin part there is an embedded ball on which the efficiency of the
+pairing of `φ ∈ Q(σ(∂N))` with `dσ(μ)` is at most `C(∂₀M) < 1`), combined with §8.2 (the mass of
+an efficiently paired `φ` lies over the thin part), Corollary 2.6 (not over the cusps) and
+Corollary 2.9 (§8.1). Route for (3): McMullen's §7, from (2) and Mumford compactness (§1.3): an
+orbit that does not converge leaves every compact set of moduli space, and the short curves give
+cylinders joined by `τ` (Proposition 7.2), applying the compactness theorem (§6.2) to the
+acylindrical pieces of the characteristic submanifold
+(CharacteristicSubmanifoldsOfThreeManifolds §6.4). The fixed point is unique: along the Teichmüller geodesic between two fixed points, (2)
+shortens the distance after `k` iterates, `c` being bounded below `1` on the compact image of the
+geodesic in moduli space. For the orbifolds of §5.1, apply the theorem to a finite regular manifold
+cover with the lifted gluing data; the unique fixed point is invariant under the deck group, so it
+lies in the fixed locus of §1.4, which is the Teichmüller space of the boundary 2-orbifolds.
 
 **Checks.**
 - *Interval bundles are excluded.* For `M = S̄ × [0, 1]` and `τ` gluing the two ends by `φ`, `τσ`
@@ -995,56 +1099,62 @@ is the intrinsic metric.
 - *Atoroidality is needed.* If `τ` glues the two boundary circles of an essential annulus of `M`
   into a torus, the orbit of `τσ` pinches the core curve and has no fixed point, consistently with
   `M/τ` toroidal.
-- *Acylindrical case.* With `M` acylindrical, (1) and the completeness of `d_T` give the fixed
-  point by the contraction mapping principle for every `τ`; the conclusion of §9.1 then needs `M/τ`
-  pared, which holds for the double by GeometrizationAndItsConsequences §5.1.
+- *Acylindrical case.* With `(M, P)` acylindrical, (1) and the completeness of `d_T` give the fixed
+  point by the contraction mapping principle for every `τ`. That `M/τ` is then atoroidal in
+  McMullen's sense is consistent with (3): an essential torus would meet `∂₀M` in essential
+  cylinders of `M`, which acylindricity excludes.
 
-*Needs:* §§1.3, 1.4, 5.5, 6.2, 8.2; CharacteristicSubmanifoldsOfThreeManifolds §6.4;
-GeometrizationAndItsConsequences §5.1.
+*Needs:* §§1.3, 1.4, 5.5, 6.2, 8.1, 8.2; CharacteristicSubmanifoldsOfThreeManifolds §6.4.
 
 ### Dependencies
 
-Layers 1, 5, 6; CharacteristicSubmanifoldsOfThreeManifolds §6.4;
-GeometrizationAndItsConsequences §5.1.
+Layers 1, 5, 6; GeometricallyFiniteKleinianGroups §7.1;
+CharacteristicSubmanifoldsOfThreeManifolds §6.4.
 
 ## Layer 9: the gluing theorem
 
 ### 9.1 Gluing along whole boundary components
 
-Prove **Thurston's gluing theorem**: with `(M, P)`, `∂_τ`, `τ` and `Y` as in §8.3, suppose that
-`(M/τ, P)` is a pared manifold, with `P` its image. Then `GF(M/τ, P)` contains a structure with
-conformal boundary `Y`. Route: at the fixed point `X` of `τσ` (§8.3), for each component `S ⊆ ∂_τ`
-the conformal structure of `M_{(X, Y)}` on `τ(S)` is the skinning structure seen across `S`, so the
-component of `Ω(ρ(π₁S))` precisely invariant in one factor is the complement of the one precisely
-invariant in the other; the first combination theorem along `ρ(π₁S)` (§5.4) glues components of
-`M` along `S` and `τ(S)` when these lie in different components of the partially glued manifold,
-and the second (HNN) form glues otherwise, components with `τ(S) = S` included after passing to the
-quotient of `S` by the free involution. The Kleinian manifold of the result is `M/τ` minus `P`
-(§5.4), with conformal boundary `Y`. When a component of `M` is an interval bundle whose
-`∂I`-subbundle lies in `∂_τ`, the glued component is a mapping torus or a semi-bundle and the
-conclusion is §§7.4–7.5 instead.
+Prove **Thurston's gluing theorem**: with `(M, P)` and `τ` as in §8.3, suppose that `M/τ` is
+atoroidal in McMullen's sense and that no component of `M` is an interval bundle over a surface
+whose `∂I`-subbundle lies in `∂₀M`. Then `M/τ`, with parabolic locus the image of `P`, carries a
+complete hyperbolic structure of finite volume whose cusps are the image of `P`. Route: at the fixed
+point `X` of `τσ` (§8.3), for each component `S` of `∂₀M` the conformal structure of `N_X` on
+`τ(S)` is the skinning structure seen across `S`, so the component of `Ω(ρ(π₁S))` precisely
+invariant in one factor is the complement of the one precisely invariant in the other; the first
+combination theorem along `ρ(π₁S)` (§5.4) glues components of `M` along `S` and `τ(S)` when these
+lie in different components of the partially glued manifold, and the second (HNN) form glues
+otherwise. Every maximal parabolic subgroup meeting `ρ(π₁S)` lies in it, because `P` meets `S` only
+along `∂S` (§5.4's hypothesis). The Kleinian manifold of the result is `M/τ` minus the image of `P`
+(§5.4), with empty conformal boundary, so the group has finite covolume
+(GeometricallyFiniteKleinianGroups §4.4). When every component of `M` is an interval bundle whose
+`∂I`-subbundle is `∂₀M`, `M/τ` is a mapping torus or a semi-bundle and the conclusion is §§7.4–7.5
+instead; McMullen's theorem applies as soon as one component is not of this kind (§8.3, item 2).
 
 **Checks.**
-- *Doubling.* For `M` acylindrical with incompressible boundary of genus at least two, `P = ∅`, and
-  `τ` the identity from `∂M` to the boundary of a second copy, the fixed point is the Fuchsian
+- *Doubling.* For `M` acylindrical with incompressible boundary of genus at least two, `P = ∅`,
+  and `τ` the identity from `∂M` to the boundary of a second copy, the fixed point is the Fuchsian
   structure of the totally geodesic boundary (§5.5's Check) and the glued manifold is the double,
   closed hyperbolic.
 - *Toroidal gluings are excluded.* A gluing producing a `ℤ²` not conjugate into `P`, such as gluing
-  the two ends of an essential annulus into a torus, violates the pared hypothesis on `M/τ`.
+  the two ends of an essential annulus into a torus, violates the hypothesis on `M/τ`.
 
-*Needs:* §§5.4, 7.4, 7.5, 8.3.
+*Needs:* §§5.4, 7.4, 7.5, 8.3; GeometricallyFiniteKleinianGroups §4.4.
 
 ### 9.2 Equivariant gluing
 
-Prove: if a finite group `G` acts on `(M, P)` by homeomorphisms commuting with `τ`, preserving `Y`
-and acting compatibly on markings, then the fixed point of `τσ` is `G`-invariant (by
-uniqueness, §8.3), and the glued Kleinian group of §9.1 is normalized by Möbius and anti-Möbius transformations
-realizing `G`, which together with it form an extended Kleinian group whose quotient orbifold is
-`(M/τ)/G`. Route: a `G`-invariant point of `Teich(∂₀(M/τ))` gives a `G`-invariant point of
-`GF(M/τ, P)` (§5.2), so for each `g ∈ G` the representation twisted by `g` is conjugate to `ρ` by a
-unique Möbius or anti-Möbius map (unique because a non-elementary Kleinian group has trivial
-centralizer); uniqueness gives a homomorphism from the extension of `G` by `π₁(M/τ)`, whose image
-contains a non-elementary Kleinian group with finite index and is therefore discrete.
+Prove: if a finite group `G` acts on `(M, P)` by homeomorphisms commuting with `τ`, then the fixed
+point of `τσ` is `G`-invariant (by uniqueness, §8.3), and the glued Kleinian group of §9.1 is
+normalized by Möbius and anti-Möbius transformations realizing `G`, which together with it form an
+extended Kleinian group whose quotient orbifold is `(M/τ)/G`. Route: a `G`-invariant point of
+`Teich(∂₀M)` gives a `G`-invariant point of `GF(M, P)` (§5.2), so for each `g ∈ G` the
+representation twisted by `g` is conjugate to `ρ` by a unique Möbius or anti-Möbius map (unique
+because a non-elementary Kleinian group has trivial centralizer); uniqueness gives a homomorphism
+from the extension of `G` by `π₁(M/τ)`, whose image contains a non-elementary Kleinian group with
+finite index and is therefore discrete. The quotient is `(M/τ)/G` because the Kleinian manifold of
+the glued group is `G`-equivariantly the one assembled in §9.1 from the `G`-invariant realization
+of the pieces. In the interval-bundle case the same holds with Mostow–Prasad rigidity
+(GeometricTopology §7.3) in place of uniqueness of the fixed point.
 
 **Checks.**
 - *Reflections.* For `G = ℤ/2` acting on the double `DM` by the reflection, the invariant structure
@@ -1054,46 +1164,60 @@ contains a non-elementary Kleinian group with finite index and is therefore disc
   positive-dimensional fixed set, and a finite group acting on it need not fix a point of it; the
   interval bundle exclusion of §8.3 is what makes the fixed point unique.
 
-*Needs:* §§5.2, 8.3, 9.1.
+*Needs:* §§5.2, 8.3, 9.1; GeometricTopology §7.3.
 
 ### Dependencies
 
-Layers 5, 7, 8.
+Layers 5, 7, 8; GeometricallyFiniteKleinianGroups §4.4; GeometricTopology §7.3.
 
 ## Layer 10: reflection orbifolds and the orbifold trick
 
 ### 10.1 Patterned manifolds and their reflection orbifolds
 
-A *patterned manifold* `(M, m, κ)` is a compact orientable irreducible 3-manifold `M` with a complete
-useful boundary pattern `m` (CharacteristicSubmanifoldsOfThreeManifolds §1.4) and a labelling `κ` of
-the faces of `m` as *mirror*, *parabolic* or *free*, such that parabolic faces are annuli and tori
-disjoint from each other, and two free faces, or a free and a parabolic face, never share an edge.
-The *reflection orbifold* `O(M, m, κ)` has underlying space `M` minus the parabolic faces, each
-mirror face a reflector, each edge between two mirror faces a corner reflector of angle `π/2`, and
-each free face `F` a boundary 2-orbifold: reflector boundary along the edges `F` shares with mirror
-faces and a corner reflector of angle `π/2` at each pattern vertex on `∂F`. Prove: the Euler
-characteristic of a free face with underlying surface `F` and `c` corners is `χ(F) − c/4`; the
-*Davis cover* `M̂ = M × (ℤ/2)^k/∼`, for `k` the number of mirror faces and `(x, a) ∼ (x, a + e_j)`
-for `x` in the `j`-th mirror face (Davis, *Groups generated by reflections and aspherical manifolds
-not covered by Euclidean space*, Ann. of Math. 117 (1983)), is a compact 3-manifold covering
-`O(M, m, κ)` with deck group `(ℤ/2)^k`, so the orbifold is good; usefulness of `m` is equivalent to
-irreducibility of `O(M, m, κ)` in the sense of Thurston's notes, §13.5 (no essential spherical
-2-suborbifold: a disc whose boundary crosses the mirror edges at most three times bounds a
-trivial region). Say `(M, m, κ)` is of *hyperbolic type* when:
+A *patterned manifold* `(M, m, κ)` is a compact orientable irreducible 3-manifold `M` with a
+complete useful boundary pattern `m` (CharacteristicSubmanifoldsOfThreeManifolds §1.4), whose
+members are the *faces* and whose pairwise intersections are the *edges*, and a labelling `κ` of the
+faces as *mirror*, *parabolic* or *free*, such that:
 
-- every subgroup of `π₁M` isomorphic to `ℤ²` is conjugate into `π₁` of a parabolic torus face;
-- every `π₁`-injective map of an annulus with boundary in parabolic faces is homotopic relative to
-  its boundary into a parabolic face;
-- there is no *essential Euclidean suborbifold* with boundary in mirror faces: no admissible annulus
-  with boundary in mirror faces and no admissible disc whose boundary crosses the pattern curves
-  exactly four times with all four sides in mirror faces (a *square*) that is essential, that is,
-  not admissibly parallel into `∂M` and not parallel into a parabolic face;
-- every free face has negative Euler characteristic.
+- every parabolic face is a torus, an annulus, or a disc with four edges (a *rectangle*);
+- no two parabolic faces meet, and no two free faces meet (two free faces sharing an edge are one
+  face);
+- edges between a free and a parabolic face are allowed: a free face may meet a parabolic annulus
+  along a whole boundary circle, or a parabolic rectangle or annulus along an arc.
 
-Prove that the Davis cover of a patterned manifold of hyperbolic type, with `P` the lifts of the
-parabolic faces, is a pared manifold (Convention 3) whose `∂₀` consists of the lifts of the mirror
-and free faces, that the lifts of the free faces are incompressible, and that it is Haken unless it
-is a ball.
+The *reflection orbifold* `O(M, m, κ)` has underlying space `M` minus the parabolic faces; each
+mirror face is a reflector, each edge between two mirror faces a corner reflector of angle `π/2`
+and each vertex of three mirror faces a corner of type `(2, 2, 2)`; each free face `F` is a
+boundary 2-orbifold, with reflector boundary along its edges with mirror faces, a corner reflector
+of angle `π/2` at each vertex where two such edges meet, and a cusp along each edge with a
+parabolic face. Prove that its Euler characteristic is `χ(|F|) − c/4 − p/2`, for `|F|` the
+underlying compact surface, `c` the number of corners and `p` the number of edges with parabolic
+faces that are arcs (an edge that is a whole circle contributes nothing). The *Davis cover*
+`M̂ = M × (ℤ/2)^k/∼`, for `k` the number of mirror faces and `(x, a) ∼ (x, a + e_j)` for `x` in the
+`j`-th mirror face (Davis, *Groups generated by reflections and aspherical manifolds not covered by
+Euclidean space*, Ann. of Math. 117 (1983)), is a compact orientable 3-manifold, the copies of `M`
+meeting four around each edge between mirror faces and eight around each vertex of three mirror
+faces, on which `(ℤ/2)^k` acts with quotient `O(M, m, κ)`; so the orbifold is good. Let `P̂ ⊆ ∂M̂`
+be the union of the lifts of the parabolic faces: a torus face lifts to tori, an annulus to annuli or
+tori according as its boundary circles lie in free or in mirror faces, and a rectangle to tori (four
+mirror sides) or annuli (sides mirror, mirror, mirror, free, or mirror, free, mirror, free). The rest
+of `∂M̂` is the union of the lifts of the free faces. Say `(M, m, κ)` is of *hyperbolic type* when
+`(M̂, P̂)` is a pared manifold (Convention 3) whose free part `∂M̂ ∖ int P̂` is incompressible with
+every component of negative Euler characteristic, and `π₁M̂` is not virtually abelian. Prove that
+usefulness of `m` makes `M̂` irreducible: a disc with sides in mirror faces meeting the edges at most
+three times lifts to spheres in `M̂`, which bound balls because the disc bounds a disc in `∂M`
+meeting the edges in a cone.
+
+Prove that the following 2-suborbifolds, when essential (not admissibly parallel into `∂M`), lift
+to essential tori or to essential cylinders with boundary in `P̂`, and so are excluded by hyperbolic
+type: tori; annuli with each boundary circle in a mirror or a parabolic face; *squares*, discs whose
+boundary crosses four edges with all four sides in mirror faces; discs with sides mirror, mirror,
+mirror, parabolic; and discs with sides mirror, parabolic, mirror, parabolic. These are the
+Euclidean 2-orbifolds with boundary in mirror and parabolic faces that a right-angled pattern
+produces (Euler characteristic `0` in the formula above, a parabolic side counting `−1/2`).
+Euclidean 2-suborbifolds with a free side, such as the vertical annuli and rectangles of an
+interval bundle over a free face, are allowed: they lift to cylinders with boundary in the free
+part.
 
 **Checks.**
 - *The cube.* The cube with six mirror faces is the Euclidean cube orbifold: the disc separating two
@@ -1102,111 +1226,158 @@ is a ball.
 - *The dodecahedron.* The dodecahedron with twelve mirror faces has no essential squares (no
   prismatic 4-circuits) and is of hyperbolic type; it is realized by the right-angled hyperbolic
   dodecahedron.
-- *Free squares.* A free face that is a disc with four corners has Euler characteristic `0`; it is
-  excluded by the last condition, and a Euclidean end of that shape is a parabolic face instead.
-- *Products.* `F × [0, 1]` with `F × {0, 1}` free and `∂F × [0, 1]` mirror is the interval bundle
-  over the 2-orbifold `F` with reflector boundary; its free faces have Euler characteristic `χ(F)`,
-  negative unless `F` is a disc or an annulus.
+- *Pants times an interval.* `M = P₀ × [0, 1]`, for `P₀` a pair of pants, with `P₀ × {0}` and
+  `P₀ × {1}` mirror and the three annuli `∂P₀ × [0, 1]` parabolic, has `π₁M = F₂` with no `ℤ²`, no
+  square and no annulus with boundary in mirror faces (the two mirror faces do not meet, and every
+  simple closed curve of `P₀` is peripheral). It is not of hyperbolic type: its Davis cover is
+  `P₀ × S¹` with `P̂ = ∂P₀ × S¹`, and `π₁ = F₂ × ℤ` has `ℤ²` subgroups `⟨g, t⟩`, `g` nonperipheral,
+  conjugate into no boundary torus. The essential suborbifold is the disc `α × [0, 1]`, `α` an arc of
+  `P₀` joining two boundary circles, with sides mirror, parabolic, mirror, parabolic; its lift is
+  the essential annulus `α̂ × S¹`.
+- *Free faces.* `F × [0, 1]` with `F × {0, 1}` free and `∂F × [0, 1]` parabolic, `F` a compact
+  surface with `χ(F) < 0`, is of hyperbolic type: its Davis cover is itself, the pared manifold
+  of §5.3's quasi-Fuchsian groups.
 
 *Needs:* §§1.4, 5.1; CharacteristicSubmanifoldsOfThreeManifolds §§1.4, 1.5.
 
-### 10.2 Andreev's theorem and polyhedra with hyperideal vertices
+### 10.2 Andreev's theorem
 
 Prove **Andreev's theorem** in the right-angled case (Andreev, *On convex polyhedra in Lobachevskii
 spaces* and *On convex polyhedra of finite volume in Lobachevskii space*, Math. USSR Sb. 10 and 12
 (1970); Thurston's notes, Theorem 13.6.1, whose proof is not given there; the corrected proof of
 Roeder–Hubbard–Dunbar, *Andreev's theorem on hyperbolic polyhedra*, Ann. Inst. Fourier 57 (2007)): a
-patterned ball `(B³, m, κ)` with no free faces, of hyperbolic type and with more than four faces, is
-the reflection orbifold of a right-angled hyperbolic polyhedron of finite volume, unique up to
-isometry, whose ideal vertices correspond to the parabolic faces. Prove the extension to free
-faces: a patterned ball of hyperbolic type with free faces is realized by a right-angled polyhedron
-with *hyperideal vertices*, each free face corresponding to a hyperideal vertex truncated by the
-plane orthogonal to the faces around it (Bao–Bonahon, *Hyperideal polyhedra in hyperbolic
-manifolds*, Bull. Soc. Math. France 130 (2002)); its reflection group is a geometrically finite
-extended Kleinian group (GeometricallyFiniteKleinianGroups §4.3) whose conformal boundary is the
-union of the free faces. Prove Thurston's circle-pattern theorem on closed surfaces (Thurston's
-notes, Theorem 13.7.1 and Corollary 13.7.4) and deduce Theorem 13.6.5 (the orbifolds with underlying
-space `M² × [0, 1]`), the realization of collars of free faces of genus at least one.
+patterned ball `(B³, m, κ)` with no free faces, of hyperbolic type, is the reflection orbifold of a
+right-angled hyperbolic polyhedron of finite volume, unique up to isometry, whose ideal vertices
+are the parabolic faces. On a ball every parabolic face is a rectangle with four mirror sides (an
+annulus would be compressed by a disc meeting no edge), the link of a four-valent ideal vertex.
+Prove that hyperbolic type for such balls is Andreev's combinatorial hypothesis in the right-angled
+case: no prismatic 3-circuit (usefulness), no prismatic 4-circuit (no essential square), and the
+pattern not that of a tetrahedron or a triangular prism (their Davis covers have virtually abelian
+fundamental group).
 
 **Checks.**
 - *Prismatic circuits.* The cube and the pentagonal prism fail the hypothesis (the latter through
   the square formed by its top, bottom and two non-adjacent sides), consistently with the
   nonexistence of right-angled hyperbolic cubes and pentagonal prisms.
 - *Tetrahedra.* A tetrahedron cannot be right-angled in `ℍ³`: each face would be a hyperbolic
-  triangle with three right angles (the corners are octants), of area `π − 3π/2 < 0`. The face
-  count excludes it, as Thurston's notes, Proposition 13.5.2, exclude tetrahedra from the Haken ball
-  orbifolds.
-- *Pentagonal prism with a free top.* With the top face free, the square through the top is no
-  longer a square of mirror faces, and the pattern is of hyperbolic type: the top is a free
-  pentagon of Euler characteristic `1 − 5/4 < 0`, realized as a hyperideal vertex.
+  triangle with three right angles (the corners are octants), of area `π − 3π/2 < 0`. Its pattern
+  is useful, and it is excluded by hyperbolic type: its Davis cover is the 3-sphere, tiled by the
+  sixteen coordinate orthants of `ℝ⁴` intersected with `S³`, with trivial fundamental group.
+- *Hyperideal vertices are not used.* Bao–Bonahon, *Hyperideal polyhedra in hyperbolic 3-space*,
+  Bull. Soc. Math. France 130 (2002), Theorem 1, classifies polyhedra all of whose vertices are
+  ideal or hyperideal, by their dihedral angles; a patterned ball with some free faces is a
+  polyhedron with finite vertices as well, outside that theorem, and a free face of a geometrically
+  finite reflection orbifold need not lie in a truncation plane.
 
-*Needs:* §10.1; GeometricallyFiniteKleinianGroups §4.3.
+*Needs:* §10.1.
 
-### 10.3 Cutting and unmirroring
+### 10.3 Cutting, refining and unmirroring
 
-Let `(M, m, κ)` be a patterned manifold and `S` a properly embedded two-sided admissible surface,
-essential with respect to `m` (CharacteristicSubmanifoldsOfThreeManifolds §1.4), with `∂S` in the
-mirror and parabolic faces and transverse to the pattern curves, each component of `S` of negative Euler
-characteristic for the induced pattern (each crossing of `∂S` with a pattern curve a corner
-counting `1/4`). Let `M' = M ∖∖ S` with the induced useful pattern `m'` (cutting along an essential
-admissible surface preserves usefulness, CharacteristicSubmanifoldsOfThreeManifolds §1.4), and let
-`κ'` label the two copies `S', S''` of `S` free and the other faces as `κ` does. Prove: if
-`(M, m, κ)` is of hyperbolic type, so is `(M', m', κ')`. Route: an essential Euclidean suborbifold
-`E` of `O(M', m', κ')` has boundary in mirror faces of `m'`, which are pieces of mirror faces of
-`m`, so it misses `S', S''`; if it were admissibly parallel into `∂M` in `M`, the parallelism region
-`E × [0, 1]` would meet `S` in an essential surface of the product, horizontal or vertical,
-horizontal components being Euclidean (excluded by the hypothesis on `S`) and vertical ones meeting
-`E`, which `S` misses; so `E` is essential in `O(M, m, κ)`, a contradiction. The `ℤ²` and annulus
-conditions pass to `M'` because each component of `M'` is `π₁`-injective in `M` (`S` being
-incompressible).
+Prove the **cutting lemma**. Let `(M, m, κ)` be of hyperbolic type with no free faces, and `S` a
+properly embedded two-sided admissible surface, essential with respect to `m`
+(CharacteristicSubmanifoldsOfThreeManifolds §1.4), with `∂S` in the mirror and parabolic faces,
+transverse to the edges and meeting each parabolic face in essential arcs and circles, every
+component of `S` of negative Euler characteristic as a 2-orbifold (a crossing of `∂S` with an edge
+between mirror faces a corner, an arc of `∂S` in a parabolic face a cusp). Let `M' = M ∖∖ S` with
+the induced useful pattern `m'` (CharacteristicSubmanifoldsOfThreeManifolds §1.4), and `κ'` labelling
+the two copies `S', S''` of `S` free and the other faces as `κ` does; parabolic faces cut by `∂S`
+are again tori, annuli and rectangles. Then `(M', m', κ')` is of hyperbolic type with free faces
+`S', S''`. Route: the lift `Ŝ` of `S` to the Davis cover `M̂` is incompressible and
+`∂`-incompressible, and the Davis cover of `(M', m', κ')` is a union of components of `M̂ ∖∖ Ŝ`, each
+`π₁`-injective; a `ℤ²` or an essential cylinder in a component is conjugate, or homotopic relative
+to its boundary, into `P̂` in `M̂`, and making the homotopy transverse to `Ŝ`, whose intersection
+with `P̂` consists of essential arcs and circles, its preimage of `Ŝ` consists of inessential
+pieces that can be removed, so the homotopy lies in the component and ends in the cut parabolic
+faces; the lifts of `S', S''` are copies of `Ŝ`, incompressible with negative Euler characteristic.
 
-Prove the **unmirroring lemma**: if `O(M, m, κ)` is geometrically finite hyperbolic and `F` is a
-mirror face, then `O(M, m, κ_F)`, with `F` relabelled free, is geometrically finite hyperbolic.
-Route: the planes containing lifts of `F` are pairwise disjoint or equal (the faces adjacent to
-`F` meet it at right angles, so reflection in them preserves the plane of `F`); the subgroup of the
-extended Kleinian group preserving a component of the complement of their union is geometrically
-finite (GeometricallyFiniteKleinianGroups §4.3: its convex core is contained in that region and has
-finite volume modulo cusps), and its quotient is `O(M, m, κ_F)` with `F` the boundary of the
-convex core, flaring out to a conformal boundary component.
+Prove the **refinement lemma**. Let `(M, m, κ)` be of hyperbolic type with free faces `F`, all
+incompressible, and `M` Haken or a ball. Then there is a finite system `𝒞` of disjoint simple closed
+curves and properly embedded arcs in `F`, the arcs ending on edges between `F` and mirror faces away
+from vertices, such that the pattern `m⁺ = m ∪ 𝒞` (the pieces of `F ∖ 𝒞` as new faces) is useful and,
+with every piece of `F ∖ 𝒞` labelled mirror, `(M, m⁺, κ⁺)` is of hyperbolic type with no free faces.
+Route, the roadmap's own: choose `𝒞` cutting each free face into pieces of negative Euler
+characteristic, discs among them having at least five corners, so that every essential arc or
+closed curve of `F` either meets `𝒞` essentially or is parallel to an element of `𝒞`; then move
+`𝒞` by a homeomorphism of the free faces so that no element of `𝒞` is joined to an element of `𝒞` by
+a vertical annulus or rectangle of the characteristic submanifold of `M` relative to `F`
+(CharacteristicSubmanifoldsOfThreeManifolds §6.4, in its boundary-pattern form); a high power of a
+pseudo-Anosov homeomorphism of a free face (§2.4, through a finite surface cover of the 2-orbifold)
+does this when the face carries one, and the small faces that carry none, such as discs with five
+corners, have finitely many arcs to check. An essential Euclidean suborbifold of `O(M, m⁺, κ⁺)` from
+the list of §10.1 either crosses no element of `𝒞`, and is then a Euclidean suborbifold of
+`O(M, m, κ)` with free sides, isotopic into that characteristic submanifold and with its free sides
+parallel into `𝒞`, which the choice excludes; or it crosses `𝒞`, and the right-angled corners it
+gains force it to be a square cutting off a neighbourhood of an arc of an edge, which the five-corner
+condition makes admissibly parallel into `∂M`.
+
+Prove the **unmirroring lemma**. Let `(M, m⁺, κ⁺)` be of hyperbolic type with no free faces, with
+`O(M, m⁺, κ⁺)` the quotient of `ℍ³` by an extended Kleinian group `Γ` generated by reflections, of
+finite covolume, and let `𝔉` be a set of mirror faces whose union `F` is a subsurface of `∂M`, any
+two faces of `𝔉` that meet doing so at right angles. Let `(M, m, κ)` have `F` as free faces, the
+edges inside `F` erased, and otherwise agree. Then `O(M, m, κ)` is geometrically finite hyperbolic:
+it is a point of the deformation space of §5.1 with mirrors totally geodesic and meeting at right
+angles, parabolic faces cusps and conformal boundary `F`. Route: the planes containing the lifts of
+the faces of `𝔉` meet only at right angles along lifts of edges inside `F`, so each component `C` of
+the complement of their union is convex; its stabilizer `Γ_C` is generated by the reflections in the
+other faces of the tiles in `C`, and `C/Γ_C` is `O(M, m⁺, κ⁺)` cut open along `F`, a convex
+orbifold of finite volume with boundary `F`. So `Γ_C` is geometrically finite
+(GeometricallyFiniteKleinianGroups §4.3: its convex core lies in `C/Γ_C`); `ℍ³/Γ_C` retracts onto
+`C/Γ_C` by the nearest-point projection, and the discs bounded on `Ĉ` by the circles of the planes
+of the lifts of `F` cover `Ω(Γ_C)`, discs of faces meeting at right angles overlapping, so the
+conformal boundary is `F` with the edges inside it erased.
 
 **Checks.**
-- *Unmirroring a closed manifold's boundary.* For `M` with totally geodesic boundary, reflection
-  in `∂M` gives a reflection orbifold of finite volume, and unmirroring `∂M` returns the
-  geometrically finite structure of `int M` whose convex core is `M`, Fuchsian on each boundary
-  component.
-- *The Euler characteristic hypothesis is needed.* Cutting along a square disc would create free
-  faces that are squares, of Euler characteristic `0`; the hypothesis excludes such cuts.
-- *Fibres.* For a closed manifold fibring over the circle with fibre `S`, `M'` is `S × [0, 1]` with
-  both ends free: of hyperbolic type (no mirror faces and no `ℤ²`), but an interval bundle, so the
-  gluing of §9.1 passes to §7.4.
+- *Unmirroring a totally geodesic boundary.* For `M` with a hyperbolic structure with totally
+  geodesic boundary, the reflection orbifold with `∂M` mirror has finite volume, and unmirroring
+  `∂M` returns the geometrically finite structure of `int M` whose convex core is `M`, Fuchsian on
+  each boundary component.
+- *Mirroring alone fails.* The pentagonal prism with its top free and the other six faces mirror is
+  of hyperbolic type: it is the orbifold of the Fuchsian group of the right-angled pentagon extended
+  by the reflection in its plane, whose conformal boundary is the top. Labelling the top mirror
+  creates the essential square through top, bottom and two non-adjacent sides; equivalently, the
+  five side planes cannot all be orthogonal to a second plane besides the bottom one. A refinement
+  of the top by an arc is needed before Andreev's theorem applies.
+- *Products.* For `S × [0, 1]` with `S` closed and both ends free, refined by pants decompositions
+  `𝒞₀` of `S × {0}` and `𝒞₁` of `S × {1}` with no common curve, the mirrored orbifold is the convex
+  core of a quasi-Fuchsian manifold bent along `𝒞₀` and `𝒞₁` with exterior angle `π/2`, its faces
+  meeting at right angles (Bonahon–Otal, *Laminations mesurées de plissage des variétés
+  hyperboliques de dimension 3*, Ann. of Math. 160 (2004)); unmirroring returns the quasi-Fuchsian
+  manifold.
+- *The Euler characteristic hypothesis in the cutting lemma.* Cutting along a square disc would
+  create free faces that are squares, of Euler characteristic `0`; the hypothesis excludes such
+  cuts.
 
-*Needs:* §10.1; CharacteristicSubmanifoldsOfThreeManifolds §1.4;
+*Needs:* §§2.4, 5.1, 10.1; CharacteristicSubmanifoldsOfThreeManifolds §§1.4, 6.4;
 GeometricallyFiniteKleinianGroups §4.3.
 
 ### 10.4 The orbifold trick
 
-Prove **Thurston's orbifold trick** (McMullen, *Iteration on Teichmüller space*, the remark after
-Theorem 1.1; Morgan's account; Otal, *Thurston's hyperbolization of Haken manifolds*, Surveys in
-Differential Geometry III (1998)): with `(M, m, κ)`, `S` and `(M', m', κ')` as in §10.3, if
-`(M, m, κ)` is of hyperbolic type and `O(M', m', κ')` is geometrically finite hyperbolic (a point
-of the deformation space of §5.1, with mirrors totally geodesic and meeting at right angles,
-parabolic faces cusps and conformal boundary the free faces), then so is `O(M, m, κ)`. The point is
-that `S'` and `S''` are whole boundary components of the orbifold `O(M', m', κ')`, though in `M'`
-they are subsurfaces of `∂M'` meeting the mirror faces along `∂S'` and `∂S''`: gluing the manifold
-along a subsurface is gluing the orbifold along whole boundary components. Route: the gluing
-theorem (§9.1) in its equivariant form (§9.2) on the Davis cover of `O(M, m, κ)` (§10.1), which
-restricts over `O(M', m', κ')` to a finite manifold cover with the `(ℤ/2)^k` action and the lifted
-gluing; the hypothesis on `ℤ²` of §8.3 for the glued cover is supplied by hyperbolic type, an
-essential torus or Euclidean subgroup of the glued cover projecting to an essential Euclidean
-suborbifold of `O(M, m, κ)` or to a `ℤ²` conjugate into a parabolic face. When `M'` is an interval
-bundle over `S'` with both ends free and vertical boundary mirror, `O(M, m, κ)` is a mapping torus
-or semi-bundle of the 2-orbifold `S`, hyperbolic by §§7.4–7.5 applied to a finite manifold cover.
+Prove **Thurston's orbifold trick** in the form used by McMullen (*Iteration on Teichmüller space*,
+the paragraph before Theorem 1.1: by an orbifold trick using Andreev's theorem one need only glue
+along entire boundary components) and Kent (*Skinning maps*, introduction: the part of the boundary not being
+glued is turned into an array of mirrors). Let `(M, m, κ)` be of hyperbolic type with no free faces, `S` as in
+the cutting lemma of §10.3 and `(M', m', κ')` the cut patterned manifold. If `O(M', m', κ')` is
+geometrically finite hyperbolic, then `O(M, m, κ)` is a finite-volume hyperbolic orbifold, with
+mirrors totally geodesic and meeting at right angles and parabolic faces cusps. The point is that
+the free faces `S', S''` are entire boundary components of `O(M', m', κ')`, every other face being a
+mirror or a cusp, although in `M'` they are subsurfaces of `∂M'`: gluing `M'` along subsurfaces is
+gluing the orbifold along entire boundary components, with gluing data `τ` exchanging `S'` and
+`S''`. Route: the Davis cover `M̂` of `O(M, m, κ)` restricts over `O(M', m', κ')` to a finite regular
+manifold cover `M̂'`, possibly disconnected, with pared structure the lifts of the parabolic faces,
+free part the lifts `Ŝ', Ŝ''`, gluing data `τ̂` lifting `τ`, `M̂'/τ̂ = M̂`, and the deck group
+`(ℤ/2)^k` commuting with `τ̂`. Hyperbolic type makes `M̂` atoroidal in McMullen's sense. If some
+component of `M̂'` is not an interval bundle with `∂I`-subbundle in `Ŝ' ∪ Ŝ''`, §§9.1–9.2 give an
+extended Kleinian group of finite covolume with quotient `O(M, m, κ)`; if every component is such an
+interval bundle, `M̂` is a surface bundle or semi-bundle over the circle, atoroidal and not Seifert
+fibred, and §§7.4–7.5 with §9.2's interval-bundle clause give the same.
 
 **Checks.**
 - *Gluing along a subsurface.* For `M = M₁ ∪_A M₂` glued along a subsurface `A` of the boundaries
   with the rest of `∂M₁` and `∂M₂` mirror, `A` is a whole boundary component of each reflection
   orbifold, and the gluing theorem applies to the reflection orbifolds, though not to `M₁` and
   `M₂` with `A` a proper subsurface of their boundary.
+- *Fibres.* For a closed manifold fibring over the circle with fibre `S`, `M'` is `S × [0, 1]` with
+  both ends free, an interval bundle; the double limit theorem (§7.4) replaces McMullen's theorem.
 - *Squares obstruct.* If `O(M, m, κ)` contained an essential square through `S`, the iteration
   of §8.3 would pinch the curve it cuts on `S`; hyperbolic type excludes this.
 
@@ -1214,56 +1385,80 @@ or semi-bundle of the 2-orbifold `S`, hyperbolic by §§7.4–7.5 applied to a f
 
 ### Dependencies
 
-Layers 1, 5, 7, 9; CharacteristicSubmanifoldsOfThreeManifolds §§1.4, 1.5;
+Layers 1, 2, 5, 7, 9; CharacteristicSubmanifoldsOfThreeManifolds §§1.4, 1.5, 6.4;
 GeometricallyFiniteKleinianGroups §4.3.
 
 ## Layer 11: induction over a hierarchy
 
 ### 11.1 Hierarchies of patterned manifolds
 
-Prove **Thurston's hierarchy lemma** for patterned manifolds: every patterned manifold `(M, m, κ)`
-of hyperbolic type with `M` Haken, with all free faces incompressible, has a *hierarchy*
-`M = M₀ ⊃ M₁ ⊃ … ⊃ M_k`, `M_{i+1} = M_i ∖∖ S_i`, with labellings `κ_i` such that each `S_i` satisfies
-the hypotheses of §10.3 for `(M_i, m_i, κ_i)`, each `(M_{i+1}, m_{i+1}, κ_{i+1})` is obtained from
-`(M_i, m_i, κ_i)` by §10.3 followed by relabelling some free faces as mirrors, in such a way that
-the relabelled patterned manifold is still of hyperbolic type, and `M_k` is a disjoint union of
-balls. The relabelling is undone in the induction of §11.2 by the unmirroring lemma of §10.3.
-Route: GeometricTopology §8.3.1, item 1 (hierarchies with boundary patterns and their
-normal-surface complexity) and SuturedManifoldsAndTautFoliations §3.1 (hierarchies adapted to a
-surface), with the choice of surfaces and labels of Thurston's argument as written out in Morgan's
-account, Otal's survey and Kapovich's book; a surface of least complexity that is a square or an
-annulus with boundary in mirror faces is inessential by hyperbolic type and is not chosen. For a
-closed Haken manifold the first surface may be any closed incompressible surface.
+Prove: (1) every compact irreducible `M` that is Haken and not a ball contains a properly embedded
+two-sided surface `S`, not a sphere, that is either incompressible and `∂`-incompressible and not
+`∂`-parallel, or a compressing disc of `∂M`; (2) there is a complexity `c(M)`, a well-ordered
+invariant of the underlying manifold, independent of any boundary pattern, with `c` of each
+component of `M ∖∖ S` less than `c(M)` for every such `S`, the minimal value being that of the
+ball (Haken; GeometricTopology §8.3.1, item 1, the normal-surface complexity of hierarchies); and
+(3) if `(M, m, κ)` is of hyperbolic type with no free faces, every such `S` in general position with
+respect to `m` satisfies the hypotheses of the cutting lemma of §10.3. Route for (3): `S` is
+essential with respect to `m`, a pattern `∂`-compression being in particular a `∂`-compression; a
+component of nonnegative Euler characteristic as a 2-orbifold is a disc meeting the edges at most
+four times or meeting parabolic faces, or an annulus, torus or Klein bottle meeting no edge; a disc
+with at most three crossings is inessential by usefulness, and the others are in §10.1's list and
+excluded by hyperbolic type; a compressing disc of `∂M` is not admissibly parallel into `∂M`.
 
 **Checks.**
-- *Balls end the hierarchy.* A ball with a useful pattern of hyperbolic type is realized by §10.2.
+- *Balls end the hierarchy.* Every sequence of cuts reaches balls, which §10.2 realizes once they
+  carry a pattern with no free faces.
 - *Parabolic faces are cut.* For the exterior of a hyperbolic knot with its boundary torus
-  parabolic, the first surface is a minimal-genus Seifert surface, whose boundary lies in the
+  parabolic, the first surface may be a minimal-genus Seifert surface, whose boundary lies in the
   parabolic face; cutting turns the torus into a parabolic annulus between the two free copies of
-  the Seifert surface, which is why §10.3 allows `∂S` in parabolic faces.
+  the Seifert surface, meeting them along circles.
+- *Handlebodies.* For a genus-two handlebody the surfaces of (1) are compressing discs, and two
+  cuts reach a ball; the hypotheses of §10.3 then require each disc to cross at least five edges.
 
-*Needs:* §§10.1, 10.3; GeometricTopology §8.3.1; SuturedManifoldsAndTautFoliations §3.1.
+*Needs:* §§10.1, 10.3; GeometricTopology §8.3.1; CharacteristicSubmanifoldsOfThreeManifolds §1.4.
 
-### 11.2 Thurston's theorem for pared manifolds
+### 11.2 Thurston's theorem for patterned and pared manifolds
 
-Prove **Thurston's hyperbolization theorem for patterned manifolds**: if `(M, m, κ)` is of
-hyperbolic type, `M` is Haken or a ball and the free faces are incompressible, then `O(M, m, κ)` is
-geometrically finite hyperbolic, with mirrors totally geodesic and meeting at right angles,
-parabolic faces cusps and free faces the conformal boundary. Route: induction along the hierarchy
-of §11.1, from the balls (§10.2) up, each step the orbifold trick (§10.4) followed by the
-unmirroring lemma (§10.3) for the faces relabelled in §11.1. Deduce **Thurston's
-theorem for pared manifolds** (Morgan's account): for every pared `(M, P)` with `M` Haken,
-`GF(M, P) ≠ ∅`. Route: if `∂₀M` is incompressible, the complete pattern of `(M, P)` with `P`
-parabolic and the components of `∂₀M` free has no mirror faces and is of hyperbolic type exactly by
-the pared conditions, so the first part applies; if not, cut along compressing discs of `∂₀M`
-disjoint from `P` into pieces with incompressible `∂₀` (or balls), and recombine by the Klein–Maskit
-combination theorem (GeometricallyFiniteKleinianGroups §8.1), a disc cut being a free product
-decomposition and its separating circle containing points of `Ω` of both factors. Deduce,
-with §5.2, that `GF(M, P) ≅ Teich(∂₀M)` for `∂₀M` incompressible.
+Prove **Thurston's hyperbolization theorem for patterned manifolds**, in two parts, for
+`(M, m, κ)` of hyperbolic type with `M` Haken or a ball and every free face incompressible:
+
+- (A) if there are no free faces, `O(M, m, κ)` is a finite-volume hyperbolic orbifold, with mirrors
+  totally geodesic and meeting at right angles and parabolic faces cusps;
+- (B) in general, `O(M, m, κ)` is geometrically finite hyperbolic, with in addition the free faces
+  as conformal boundary.
+
+Route: induction on `c(M)` of §11.1, proving at each value first (A), from (B) at smaller values,
+then (B), from (A) at the same value. For (A): if `M` is a ball, §10.2; otherwise cut along `S`
+of §11.1, so that `(M', m', κ')` is of hyperbolic type with free faces `S', S''` (§10.3), every
+component of `M'` has smaller complexity, (B) makes `O(M', m', κ')` geometrically finite
+hyperbolic, and the orbifold trick (§10.4) glues it. For (B): refine the free faces (§10.3) to a
+pattern `m⁺` on the same `M` with no free faces and of hyperbolic type; (A) at the same value of `c`
+applies, `c` being independent of the pattern; and the unmirroring lemma (§10.3) frees the pieces
+of `F` at once. The induction is the roadmap's own assembly of Thurston's: McMullen and Kent
+describe the reduction of each step to gluing along entire boundary components, and the refinement
+lemma is how this roadmap supplies the geometrically finite structures on the cut pieces, whose
+free faces may carry essential annuli and so cannot all be mirrored.
+
+Deduce **Thurston's theorem for pared manifolds** (Morgan's account): for every pared `(M, P)` with
+`M` Haken and `π₁M` not virtually abelian, `GF(M, P) ≠ ∅`. Route: if `∂₀M` is incompressible, its
+components have negative Euler characteristic (an annulus of `∂₀M` between annuli of `P` would join
+their cores by an essential cylinder, and the torus components of `∂M` lie in `P`); label the
+complete pattern of `(M, P)` with `P` parabolic and `∂₀M` free; there are no mirror faces, the Davis
+cover is `(M, P)` itself, and it is of hyperbolic type exactly by the pared conditions, so (B)
+applies. If `∂₀M` is compressible, cut along compressing discs disjoint from `P` until the pieces
+have incompressible `∂₀`; the pieces are pared manifolds with incompressible `∂₀`, balls, and solid tori
+with `P` one annulus whose core generates `π₁` (an annulus of `P` winding more than once, or two
+annuli, would give an essential cylinder). The last two are realized directly, by the trivial group
+and a parabolic cyclic group, whose Kleinian manifold is a solid torus with one cusp annulus. Recombine by the Klein–Maskit combination theorems (GeometricallyFiniteKleinianGroups §8.1):
+a separating disc gives a free product, a nonseparating one an HNN extension with trivial
+associated subgroup, the boundary circle of the disc giving the precisely invariant circle through
+points of `Ω` of both factors. Deduce, with §5.2, that `GF(M, P) ≅ Teich(∂₀M)` for `∂₀M`
+incompressible.
 
 **Checks.**
-- *Interval bundles.* `(S̄ × [0, 1], ∂S̄ × [0, 1])` is pared and `GF = QF(S)`, nonempty, in agreement
-  with §5.3.
+- *Interval bundles.* `(S̄ × [0, 1], ∂S̄ × [0, 1])` is pared and of hyperbolic type with free ends;
+  (B) is reached by refining both ends (§10.3's product Check), and `GF = QF(S)` (§5.3).
 - *Seifert fibred spaces are not pared.* For `S̄ × S¹` with `S̄` a pair of pants and `P = ∂`, the
   vertical annulus over an essential arc joining two boundary components has boundary in `P` and is
   not homotopic into `P`; the theorem does not apply, and `S̄ × S¹` has no finite-volume hyperbolic
@@ -1271,7 +1466,7 @@ with §5.2, that `GF(M, P) ≅ Teich(∂₀M)` for `∂₀M` incompressible.
 - *Trefoil exterior.* With `P = ∂M`, the cabling annulus violates the annulus condition; the
   trefoil exterior is not hyperbolic.
 
-*Needs:* §§5.2, 10.2, 10.4, 11.1; GeometricallyFiniteKleinianGroups §8.1.
+*Needs:* §§5.2, 5.3, 10.2, 10.3, 10.4, 11.1; GeometricallyFiniteKleinianGroups §8.1.
 
 ### 11.3 Closed Haken manifolds
 
@@ -1280,16 +1475,17 @@ Prove **Thurston's hyperbolization theorem for closed Haken manifolds** (`Sugges
 and not Seifert fibred carries a hyperbolic metric for its given smooth structure, unique up to
 isometry; and a closed connected orientable Haken 3-manifold is hyperbolic exactly when `π₁M`
 contains no `ℤ²` (`isHyperbolic_iff_noZSq_of_isClosedHaken`). Route: `π₁M` contains no `ℤ²` by the
-torus theorem for Haken manifolds (CharacteristicSubmanifoldsOfThreeManifolds §5.3), so `(M, ∅)` is
-pared (the annulus condition is vacuous); by §11.2, `GF(M, ∅)` is nonempty: there is a Kleinian
-group `Γ` whose Kleinian manifold is homeomorphic to `M`, which is closed, so `Ω(Γ) = ∅` and
-`ℍ³/Γ ≅ M`; GeometricTopology §11.2 turns the homeomorphism into a diffeomorphism, and Mostow
-rigidity (GeometricTopology §7.2) gives uniqueness. Concretely the first step cuts `M` along a closed
-incompressible surface `S`: if `M ∖∖ S` is not an interval bundle, §11.2 for `(M ∖∖ S, ∅)` and §9.1
-glue; if it is a product, `M` fibres with pseudo-Anosov monodromy (§2.5) and §7.4 applies; if it is
-a union of twisted interval bundles, §7.5. Conversely a closed hyperbolic manifold has no `ℤ²`
-(GeometricTopology §7.2). This is the form that SuturedManifoldsAndTautFoliations §9.6 uses, which
-GeometrizationAndItsConsequences §3.5 derives through Ricci flow.
+torus theorem for Haken manifolds (CharacteristicSubmanifoldsOfThreeManifolds §5.3), so `M` with the
+empty pattern is of hyperbolic type (its Davis cover is `M`, and `(M, ∅)` is pared, the annulus
+condition being vacuous); §11.2 (A) gives a finite-volume hyperbolic structure with no cusps, a
+closed hyperbolic manifold homeomorphic to `M`; GeometricTopology §11.2 turns the homeomorphism
+into a diffeomorphism, and Mostow rigidity (GeometricTopology §7.2) gives uniqueness. Concretely the
+first step cuts `M` along a closed incompressible surface `S`: `M ∖∖ S` with both copies of `S` free
+is realized by §11.2 (B), through a refinement of `S', S''`, and glued by §9.1 when it is not an
+interval bundle; if it is a product, `M` fibres with pseudo-Anosov monodromy (§2.5) and §7.4
+applies; if it is a union of twisted interval bundles, §7.5. Conversely a closed hyperbolic
+manifold has no `ℤ²` (GeometricTopology §7.2). This is the form that
+SuturedManifoldsAndTautFoliations §9.6 uses, which GeometrizationAndItsConsequences §3.5 derives through Ricci flow.
 
 **Checks.**
 - *Small Seifert spaces.* The Seifert fibred space over `S²(2, 3, 7)` with Euler number zero is a
@@ -1317,10 +1513,10 @@ torus and is Haken (Convention 2); `(M, ∂M)` is pared by the topological chara
 CharacteristicSubmanifoldsOfThreeManifolds §5.3, every incompressible torus being `∂`-parallel and
 every incompressible annulus with boundary in `∂M` being parallel into `∂M` (an essential one would
 make the characteristic submanifold all of `M`, CharacteristicSubmanifoldsOfThreeManifolds §6.4, so
-`M` Seifert fibred); §11.2 gives a geometrically finite `Γ` with `∂₀M = ∅`, so `Ω(Γ) = ∅` and `Γ` has
-finite covolume (GeometricallyFiniteKleinianGroups §4.4), and `ℍ³/Γ` is homeomorphic to
-`int M ≅ N`; GeometricTopology §11.2 for smoothness, and uniqueness by Mostow–Prasad
-(GeometricTopology §7.3).
+`M` Seifert fibred). With the boundary tori as parabolic faces and no other faces, `M` is of
+hyperbolic type (its Davis cover is `(M, ∂M)`), and §11.2 (A) gives a finite-volume hyperbolic
+structure on `int M ≅ N` whose cusps are the boundary tori; GeometricTopology §11.2 for smoothness,
+and uniqueness by Mostow–Prasad (GeometricTopology §7.3).
 
 **Checks.**
 - *Figure-eight and Whitehead link exteriors.* Atoroidal and not Seifert fibred: hyperbolic, of
@@ -1330,17 +1526,41 @@ finite covolume (GeometricallyFiniteKleinianGroups §4.4), and `ℍ³/Γ` is hom
   in this roadmap; `¬ CompactSpace N` is assumed.
 
 *Needs:* §11.2; GeometrizationAndItsConsequences §1.3;
-CharacteristicSubmanifoldsOfThreeManifolds §§5.3, 6.4; GeometricallyFiniteKleinianGroups §4.4; GeometricTopology §§7.3, 11.2.
+CharacteristicSubmanifoldsOfThreeManifolds §§5.3, 6.4; GeometricTopology §§7.3, 11.2.
 
 ### 11.5 Totally geodesic boundary
 
-Prove: if `(M, P)` is pared acylindrical with `∂₀M ≠ ∅` and `M` Haken, then `M ∖ P` carries a
-complete hyperbolic metric of finite volume with totally geodesic boundary `∂₀M ∖ ∂P`, unique up to
-isometry (Thurston; the statement of GeometrizationAndItsConsequences §5.3, and for `P = ∅` of §5.2,
-which prove it from geometrization). Route: the complete pattern of `(M, P)`, labelled with `P`
-parabolic and every component of `∂₀M` a mirror, has no corners, and is of hyperbolic type exactly
-when `(M, P)` is pared acylindrical: an essential Euclidean suborbifold with boundary in mirror
-faces is an essential annulus with boundary in `∂₀M`. §11.2 makes `O` a finite-volume hyperbolic
+Prove: if `(M, P)` is pared acylindrical (Thurston's definition, Convention 3) with `∂₀M ≠ ∅` and
+`π₁M` not virtually abelian, then `M ∖ P` carries a complete hyperbolic metric of finite volume
+with totally geodesic boundary `∂₀M ∖ ∂P`, unique up to isometry (Thurston; the statement of
+GeometrizationAndItsConsequences §5.3, and for `P = ∅` of §5.2, which prove it from geometrization).
+First prove the **doubling lemma**: for `(M, P)` pared with `∂₀M` incompressible, the following are
+equivalent:
+
+- `(M, P)` is pared acylindrical;
+- there is no essential embedded annulus with boundary in `∂₀M` and no essential embedded
+  *rectangle*, a disc meeting `P` in two essential arcs of annuli of `P` and `∂₀M` in two arcs;
+- the double `DM` of `M` along `∂₀M`, with the tori `DP` (doubles of the annuli of `P` and two
+  copies of each torus of `P`), is a pared manifold, and so is the Davis cover of the patterned
+  manifold below, which finitely covers `DM`.
+
+Route: an essential cylinder `C` in `M` doubles to a torus `C ∪ C̄` in `DM`, `π₁`-injective by the
+normal form for the amalgam `π₁DM = π₁M *_{π₁∂₀M} π₁M̄` and conjugate into no torus of `DP` because
+`C` is not homotopic into `∂M`; an essential annulus `A` gives such a cylinder, and so does an
+essential rectangle `R` with sides on annuli `A₁, A₂` of `P` (possibly equal), through the cylinder
+`R ∪ A₂' ∪ R̄ ∪ A₁'` formed with `A₁, A₂` cut open along the sides of `R` (for
+`(P₀ × [0, 1], ∂P₀ × [0, 1])` and the rectangle `α × [0, 1]`, the figure-eight cylinder of
+Convention 3). Conversely an essential torus or annulus of `DM`, or a Seifert fibration of it,
+which the torus theorem and the characteristic submanifold
+(CharacteristicSubmanifoldsOfThreeManifolds §§5.3, 6.4) produce from a non-peripheral `ℤ²` or an essential cylinder, is put in minimal position
+with respect to `∂₀M`, and meets `M` in essential annuli with boundary in `∂₀M` or essential
+rectangles, or lies in one copy of `M`, where the pared conditions exclude it; in the Seifert case
+`∂₀M` is horizontal (it has negative Euler characteristic), `M` is an interval bundle over it, and
+a vertical cylinder over a nonperipheral closed curve is essential.
+
+Then label the complete pattern of `(M, P)` with every component of `∂₀M` a mirror and `P`
+parabolic: the annuli of `P` become annuli between mirror faces and the pattern has no corners; by
+the doubling lemma it is of hyperbolic type. §11.2 (A) makes `O` a finite-volume hyperbolic
 reflection orbifold, whose underlying space, with the mirrors as boundary, is `M ∖ P` with totally
 geodesic boundary. Uniqueness: two such metrics double along `∂₀M` to finite-volume hyperbolic
 metrics on the double, which are isometric by Mostow–Prasad (GeometricTopology §7.3) by an isometry
@@ -1348,20 +1568,26 @@ homotopic to the identity; it commutes with the reflection (an isometry homotopi
 of a finite-volume hyperbolic manifold is the identity), so it preserves each copy of `M ∖ P`.
 
 **Checks.**
-- *Thurston's tripus.* The genus-two handlebody with `P` three annuli whose cores cut the boundary
-  into two pairs of pants and bound no essential disc configuration is pared acylindrical, and its
-  complement of `P` has a hyperbolic structure with totally geodesic boundary two thrice-punctured
-  spheres, which have no moduli.
+- *Pants times an interval is excluded.* `(P₀ × [0, 1], ∂P₀ × [0, 1])` for a pair of pants `P₀` has
+  no essential embedded annulus with boundary in `∂₀M`, but the figure-eight cylinder makes it not
+  pared acylindrical (Convention 3), and the rectangle `α × [0, 1]` is the essential suborbifold
+  of §10.1's Check; its double along `∂₀M` is `P₀ × S¹`, Seifert fibred, and `M ∖ P` has no structure
+  with totally geodesic boundary. With the embedded-annulus wording of acylindricity the statement
+  would be false for it.
 - *Products are excluded.* `S̄ × [0, 1]` with `P = ∂S̄ × [0, 1]` is not acylindrical; doubling along
   `∂₀` gives `S × S¹` minus tori, Seifert fibred, and the theorem gives nothing.
+- *Closed doubles.* For `P = ∅` the doubling lemma is GeometrizationAndItsConsequences §5.1's
+  statement that the double of an acylindrical manifold along its boundary is atoroidal and not
+  Seifert fibred, whose route this extends.
 
-*Needs:* §11.2; GeometricTopology §7.3.
+*Needs:* §11.2; CharacteristicSubmanifoldsOfThreeManifolds §§5.3, 6.4;
+GeometrizationAndItsConsequences §5.1; GeometricTopology §7.3.
 
 ### Dependencies
 
 Layers 2, 5, 7, 9, 10; GeometricTopology §§7.2, 7.3, 8.3.1, 11.2;
-SuturedManifoldsAndTautFoliations §3.1; CharacteristicSubmanifoldsOfThreeManifolds §§5.3, 6.4;
-GeometricallyFiniteKleinianGroups §§4.4, 8.1; GeometrizationAndItsConsequences §1.3.
+CharacteristicSubmanifoldsOfThreeManifolds §§1.4, 5.3, 6.4; GeometricallyFiniteKleinianGroups §8.1;
+GeometrizationAndItsConsequences §§1.3, 5.1.
 
 ## Downstream consumers
 
@@ -1390,17 +1616,19 @@ This roadmap owns:
 - the deformation spaces `AH(M, P)` and `GF(M, P)` of pared manifolds and reflection orbifolds, the
   Ahlfors–Bers–Marden–Sullivan theorem, Bers' theorem and inequality for finite-type surfaces,
   combination along quasi-Fuchsian subgroups and the skinning map (Layer 5);
-- Thurston's compactness theorem for pared acylindrical manifolds and the bounded image theorem in
-  the acylindrical case (Layer 6);
+- Thurston's compactness theorem for pared acylindrical manifolds, the relative dual surface, the
+  Anderson–Canary embedding theorem and the bounded image theorem in the acylindrical case
+  (Layer 6);
 - the double limit theorem, the full measure of conical limit sets for finitely generated groups
   with `Λ = Ĉ`, Sullivan's rigidity theorem and the hyperbolization of mapping tori and
   semi-bundles (Layer 7);
 - McMullen's theorem on Poincaré series, McMullen's contraction theorem and Thurston's fixed-point
   theorem (Layer 8), and the gluing theorem (Layer 9);
 - patterned manifolds and their right-angled reflection orbifolds, Davis covers, Andreev's theorem
-  in the right-angled case with hyperideal vertices, and the orbifold trick (Layer 10);
-- the Haken forms of the hyperbolization theorem: pared, closed, torus boundary and totally
-  geodesic boundary (Layer 11).
+  in the right-angled case, the cutting, refinement and unmirroring lemmas, and the orbifold trick
+  (Layer 10);
+- the Haken forms of the hyperbolization theorem: patterned, pared, closed, torus boundary and
+  totally geodesic boundary, with the doubling lemma for pared acylindrical manifolds (Layer 11).
 
 It does not own:
 
@@ -1413,7 +1641,7 @@ It does not own:
   `AH(G)` and geometric convergence (GeometricConvergenceOfHyperbolicManifolds), pleated surfaces,
   tameness and the covering theorem (TamenessAndTheCoveringTheorem), boundary patterns, pared
   manifolds and the characteristic submanifold (CharacteristicSubmanifoldsOfThreeManifolds),
-  hierarchies (GeometricTopology, SuturedManifoldsAndTautFoliations);
+  hierarchies (GeometricTopology);
 - the bounded image theorem for manifolds that are not acylindrical (Lecuire–Ohshika) and the finer
   theory of skinning maps, which rest on the ending lamination theorem; the ending lamination
   theorem itself and the structure of boundaries of deformation spaces;
@@ -1451,7 +1679,7 @@ forms of its §§3.5, 4.2, 5.2 and 5.3 are those of §§11.3–11.5 here.
 - §1.3 (torus-ended manifolds and compact cores; `HasTorusEnds`, copied in `Suggested.lean`),
   for §11.4.
 - §5.1 (the double of an acylindrical manifold is closed, Haken, atoroidal and not Seifert fibred,
-  proved topologically), for §8.3.
+  proved topologically), for §11.5, the case `P = ∅` of the doubling lemma.
 
 ### From TauCetiRoadmap.GeometricallyFiniteKleinianGroups
 
@@ -1461,9 +1689,10 @@ Pull request #7236.
 - §2.1 (`limitSet` and `Ω`, copied in `Suggested.lean`) and §2.3 (elementary groups), for
   Layers 3, 6 and 7.
 - §4.1 (`IsConicalLimitPoint`, copied in `Suggested.lean`), for §7.2.
-- §4.3 (geometric finiteness) and §4.4 (finite covolume), for Layers 5, 10 and 11.
+- §4.3 (geometric finiteness) and §4.4 (finite covolume), for Layers 5, 9 and 10.
 - §6.1 (Kleinian manifold), §6.2 (Marden's theorem), §7.3 (Ahlfors finiteness) and §7.4 (measure of
   limit sets), for Layers 5 and 7.
+- §7.1 (Poincaré series of norm at most one), for §8.1.
 - §8.1 (Klein–Maskit combination), for §§5.4, 11.2.
 - §§9.1–9.3 (quasiconformal deformations, holomorphic motions, stability), for §§5.2, 7.3.
 - §10.1 (quasi-Fuchsian groups) and §10.2 (Bers' theorem for closed surfaces), for §5.3.
@@ -1487,6 +1716,7 @@ compact core theorem, which is topological.
 - §§4.1–4.3 (ends and Bonahon's criterion), §7.5 (tameness) and §8.1 (the covering theorem),
   for §6.3.
 - §8.4 (finitely generated subgroups of geometrically finite groups), for §5.5.
+- §1.4 also for the finiteness of cusps in §7.4.
 - §9.1 (visual harmonic functions) and §9.4 (strongly parabolic manifolds), for §7.2.
 
 ### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds
@@ -1497,8 +1727,8 @@ Pull request #7202.
   and Layer 10.
 - §2.1 (Waldhausen's isotopy theorem for surfaces), for §6.1.
 - §5.3 (the torus theorem for Haken manifolds and the topological characterization of pared
-  manifolds), for §§11.3, 11.4.
-- §6.4 (the characteristic submanifold relative to the boundary), for §§8.3, 11.4.
+  manifolds), for §§7.5, 11.3, 11.4, 11.5.
+- §6.4 (the characteristic submanifold relative to the boundary), for §§8.3, 10.3, 11.4, 11.5.
 
 ### From TauCetiRoadmap.GeometricTopologyPartII
 
@@ -1506,12 +1736,6 @@ Pull request #3784.
 
 - §2.1 (character varieties), for §3.3.
 - §5.3 (essential surfaces dual to actions on trees), for §6.1.
-
-### From TauCetiRoadmap.SuturedManifoldsAndTautFoliations
-
-Pull request #7152.
-
-- §3.1 (hierarchies adapted to a surface), for §11.1.
 
 ### From TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability
 
@@ -1526,9 +1750,11 @@ Pull request #7164.
 
 ### From TauCetiRoadmap.TeichmullerGeometry
 
-- §§2.1–2.4 (the complex structure of Teichmüller space), §3.3 (proper discontinuity), §4.5
-  (uniformization) and §§7.1–7.3 (Fenchel–Nielsen coordinates), for §1.1.
-- §7.4 (quasiconformal maps) and §7.5 (Teichmüller's theorem and metric), for §§1.2, 7.3.
+- §3.3 (proper discontinuity), §4.5 (uniformization) and §§7.1–7.3 (Fenchel–Nielsen
+  coordinates), for §1.1.
+- §§2.1–2.4 (the complex structure of Teichmüller space), for §1.2.
+- §7.4 (quasiconformal maps and the measurable Riemann mapping theorem) and §7.5 (Teichmüller's
+  theorem and metric), for §§1.2, 5.2, 7.3.
 - §8.1 (measured laminations), for §2.1.
 - §8.4 (fixed loci of finite groups), for §1.4.
 
@@ -1544,13 +1770,20 @@ Pull request #7164.
 
 - I. M. Andreev, *On convex polyhedra in Lobachevskii spaces*, Math. USSR Sb. 10 (1970); *On convex
   polyhedra of finite volume in Lobachevskii space*, Math. USSR Sb. 12 (1970).
-- X. Bao and F. Bonahon, *Hyperideal polyhedra in hyperbolic manifolds*, Bull. Soc. Math. France 130
+- J. W. Anderson and R. D. Canary, *Cores of hyperbolic 3-manifolds and limits of Kleinian groups*,
+  Amer. J. Math. 118 (1996).
+- J. W. Anderson, R. D. Canary, M. Culler and P. B. Shalen, *Free Kleinian groups and volumes of
+  hyperbolic 3-manifolds*, J. Differential Geom. 43 (1996).
+- X. Bao and F. Bonahon, *Hyperideal polyhedra in hyperbolic 3-space*, Bull. Soc. Math. France 130
   (2002).
 - L. Bers, *On boundaries of Teichmüller spaces and on Kleinian groups I*, Ann. of Math. 91 (1970).
 - L. Bers, *An extremal problem for quasiconformal mappings and a theorem by Thurston*, Acta Math.
   141 (1978).
 - M. Bestvina, *Degenerations of the hyperbolic space*, Duke Math. J. 56 (1988).
 - M. Bestvina and M. Feighn, *Stable actions of groups on real trees*, Invent. Math. 121 (1995).
+- F. Bonahon and J.-P. Otal, *Laminations mesurées de plissage des variétés hyperboliques de
+  dimension 3*, Ann. of Math. 160 (2004).
+- J. F. Brock, *Continuity of Thurston's length function*, Geom. Funct. Anal. 10 (2000).
 - P. Buser, *Geometry and spectra of compact Riemann surfaces*, Birkhäuser (1992).
 - M. Culler and J. W. Morgan, *Group actions on R-trees*, Proc. London Math. Soc. (3) 55 (1987).
 - M. W. Davis, *Groups generated by reflections and aspherical manifolds not covered by Euclidean
@@ -1558,11 +1791,12 @@ Pull request #7164.
 - A. Fathi, F. Laudenbach and V. Poénaru, *Travaux de Thurston sur les surfaces*, Astérisque 66–67
   (1979).
 - F. P. Gardiner, *Teichmüller theory and quadratic differentials*, Wiley (1987).
+- V. Guirardel, *Actions of finitely generated groups on R-trees*, Ann. Inst. Fourier 58 (2008).
 - M. Kapovich, *Hyperbolic manifolds and discrete groups*, Progress in Math. 183, Birkhäuser (2001),
   the chapters on Thurston's hyperbolization theorem.
 - R. P. Kent IV, *Skinning maps*, Duke Math. J. 151 (2010); eprint math/0612566, whose numbering
   (Theorems 4 and 41) is used here.
-- C. Lecuire and K. Ohshika, *The bounded image theorem*, arXiv 2209.05023.
+- C. Lecuire and K. Ohshika, *Thurston's bounded image theorem*, arXiv 2209.05023.
 - B. Maskit, *Kleinian groups*, Grundlehren 287, Springer (1988).
 - C. T. McMullen, *Amenability, Poincaré series and quasiconformal maps*, Invent. Math. 97 (1989).
 - C. T. McMullen, *Iteration on Teichmüller space*, Invent. Math. 99 (1990).
