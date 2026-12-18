@@ -125,7 +125,9 @@ theorem torsion_card_le (d : ℕ) (K : Type) [Field K] [NumberField K]
   sorry
 
 /-- Merel's theorem (§6.5): for every `d ≥ 1` there is a bound for the order of the torsion
-subgroup of every elliptic curve over every number field of degree at most `d`. -/
+subgroup of every elliptic curve over every number field of degree at most `d`. It follows at
+once from `torsion_card_le`; §6.5 proves it without Parent's bounds of §6.3, from §5.5 and the
+Kamienny–Mazur theorem of §6.2. -/
 theorem merel_uniform_boundedness (d : ℕ) (hd : 1 ≤ d) :
     ∃ B : ℕ, ∀ (K : Type) [Field K] [NumberField K], Module.finrank ℚ K ≤ d →
       ∀ (E : WeierstrassCurve K) [E.IsElliptic],

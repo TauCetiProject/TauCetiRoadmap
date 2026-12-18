@@ -156,7 +156,7 @@ separated is surjective. For rigidity, each `s_i` factors through `Spec O_{X,x}`
 *Source:* DKSS, Definition 4.1 and Lemma 4.2; Parent, Lemme 4.13; Rebolledo, §2.2.
 
 *Needs:* Mathlib `AdicCompletion`, `IsLocalRing.CotangentSpace`,
-`Submodule.eq_bot_of_le_smul_of_le_jacobson_bot`, `AlgebraicGeometry.Scheme`;
+`Submodule.eq_bot_of_le_smul_of_le_jacobson_bot`, `AlgebraicGeometry.Scheme`.
 
 **Checks.**
 
@@ -197,7 +197,7 @@ Bosch–Lütkebohmert–Raynaud, §9.3, for the relative statement; Parent, §4.
 for the coordinates `σ_i`.
 
 *Needs:* RelativeJacobiansAndIntegralCurveModels §1.6, Mathlib `MvPolynomial.esymm`,
-`MvPolynomial.esymmAlgEquiv`, `MvPowerSeries`;
+`MvPolynomial.esymmAlgEquiv`, `MvPowerSeries`.
 
 **Checks.**
 
@@ -272,7 +272,7 @@ the image of `x`. Prove:
 *Source:* DKSS, §1 (the discussion before Lemma 1.5); Rebolledo, §2.1.
 
 *Needs:* §0.2, RelativeJacobiansAndIntegralCurveModels §1.6, ModularCurvesPartII §13.2,
-Mathlib `NumberField`, `Ideal.sum_ramification_inertia`;
+Mathlib `NumberField`, `Ideal.sum_ramification_inertia`.
 
 **Checks.**
 
@@ -342,7 +342,7 @@ Lemma 1.9.
 *Needs:* EllipticCurves Layer 3, EllipticCurves Layer 4,
 NeronModelsAndSemistableAbelianVarieties §§2.2 and 6.5–6.6,
 RelativeJacobiansAndIntegralCurveModels §4.2, Tau Ceti
-`TauCeti/AlgebraicGeometry/EllipticCurve/HasseBound.lean`;
+`TauCeti/AlgebraicGeometry/EllipticCurve/HasseBound.lean`.
 
 **Checks.**
 
@@ -482,9 +482,9 @@ cuspidal class `c = [0] − [∞]`, so for an integer `m` the class `me` is inte
 *Source:* Mazur 1977, II §18, for the winding element at prime level; Merel 1996, §1; Parent,
 §1.2; DKSS, §2 and Definition 2.1.
 
-*Needs:* ModularSymbolsPadicLFunctions §§0.2, 0.6–0.8 and 1.1, ModularCurvesPartII §§6.1, 7.2,
+*Needs:* ModularSymbolsPadicLFunctions §§0.2, 0.6–0.8, 1.1 and 1.2, ModularCurvesPartII §§6.1, 7.2,
 13.2 and 14.12, EisensteinIdealAndRationalTorsion §§1.4 and 4.1, Tau Ceti
-`TauCeti.ModularSymbols.periodMap_injective`;
+`TauCeti.ModularSymbols.periodMap_injective`.
 
 **Checks.**
 
@@ -674,8 +674,10 @@ means `ℓ` odd.
 **Checks.**
 
 - If `I_e = 0` the statement is §3.1 tensored with `ℤ_(ℓ)`.
-- `ℓ = 2` is excluded: `1 < ℓ − 1` fails, and multiplication by `2` on an elliptic curve shows
-  that a quotient map with finite kernel does not give a saturated image.
+- `ℓ = 2` is excluded because `e < ℓ − 1` fails for `ℤ_(2)`, where `e = 1`. Connectedness of the
+  kernel is needed for every `ℓ`: multiplication by `ℓ` on an elliptic curve with good reduction
+  at `ℓ` has finite kernel and pulls an invariant differential back to `ℓ` times itself, so the
+  image of its cotangent map is not saturated.
 - `N = 37`: `Cot₀(𝒥_e)` is the line of the form with `L(f, 1) ≠ 0`, saturated in the rank-two
   lattice `S ⊗ ℤ_(ℓ)` for every odd `ℓ ≠ 37`.
 
@@ -828,7 +830,7 @@ Lemma 6.9.
 *Needs:* §2.1, ModularSymbolsPadicLFunctions §§0.2–0.3, ModularCurvesPartII §14.12, Tau Ceti
 `TauCeti.ModularSymbols.maninSymbol`, `TauCeti.ModularSymbols.maninSymbol_mul_S`,
 `TauCeti.ModularSymbols.maninSymbol_add_mul_T_mul_S_add_mul_T_mul_S_sq`,
-`TauCeti.ModularSymbols.span_maninSymbol_eq_top`;
+`TauCeti.ModularSymbols.span_maninSymbol_eq_top`.
 
 **Checks.**
 
@@ -895,7 +897,7 @@ The first formula follows from the chord formula by a bijection between the quad
 Rebolledo, Propositions 2 and 3.
 
 *Needs:* §§2.1 and 4.1–4.2, Mathlib `ArithmeticFunction.moebius`, `ArithmeticFunction.sigma`,
-`Int.floor`; Tau Ceti `dedekindSum`;
+`Int.floor`; Tau Ceti `dedekindSum`.
 
 **Checks.**
 
@@ -921,8 +923,9 @@ An *interval* of `{1, …, q − 1}` is a set of consecutive integers in it. Pro
 
 Proof. Put `c_p = 2` for `p` odd and `c₂ = 2√2`, so that `C′ = 4c_p`, and write `v_p` for the
 `p`-adic valuation on `ℤ/q`, with `v_p(0) = n`. As `|A|, |B| ≤ q`, both are at least `8√q`.
-Choose intervals `A₁, A₂` of integers with `A₁ + A₂ ⊂ A` and `|A₁|·|A₂| ≥ |A|²/4` (two halves of
-`A`), likewise `B₁, B₂`, and let `f = 1_{A₁} * 1_{A₂}` and `g = 1_{B₁} * 1_{B₂}` on `ℤ/q`; since
+Choose intervals `A₁, A₂` of integers with `A₁ + A₂ ⊂ A` and `|A₁|·|A₂| ≥ |A|²/4` (`⌈|A|/2⌉`
+integers from `0` and `⌊|A|/2⌋ + 1` integers from the least element of `A`, whose sumset is `A`),
+likewise `B₁, B₂`, and let `f = 1_{A₁} * 1_{A₂}` and `g = 1_{B₁} * 1_{B₂}` on `ℤ/q`; since
 `A ⊂ {1, …, q − 1}` there is no wrap-around, `f` is supported on `A` and `g` on `B`. Put
 `F = |A₁||A₂|`, `G = |B₁||B₂|` and `M = FG`, so `√M ≥ |A||B|/4 ≥ c_p q^{3/2}`. It suffices that
 `N = Σ_{y ∈ (ℤ/q)^×} f(y) g(−y⁻¹)` is positive. With `f̂(a) = Σ_x f(x) e(−ax/q)`,
@@ -967,14 +970,14 @@ computation of Oesterlé and does not prove them. Merel 1996, Lemme 5, and Rebol
 the prime case and the corollary. The proof above is the proof of record.
 
 *Needs:* CharacterSumsOverFiniteFields §§5.5, 7.3 and 7.5, Mathlib `ZMod`, `AddChar`,
-`ZMod.dft`; Tau Ceti `TauCeti.kloostermanSum`;
+`ZMod.dft`; Tau Ceti `TauCeti.kloostermanSum`.
 
 **Checks.**
 
 - `A = {1}`, `B = {1, …, p − 2}`: there is no solution, since `z ≡ −1` is `p − 1`; here
   `|A||B| = p − 2 < 8p^{3/2}`.
 - `A = B = {1, …, p − 1}` has the solution `(1, p − 1)`, and `|A||B| ≥ 8p^{3/2}` only for
-  `p ≥ 67`: the statement is empty for `p ≤ 61`.
+  `p ≥ 71`: the statement is empty for `p ≤ 67`.
 - The main term at a prime: with `f = g` the indicator function of `{1, …, p − 1}`, so that `M`
   is replaced by `(p − 1)²`, the sum `Σ_{y ≠ 0} f(y) g(−y⁻¹)` is `p − 1`, and the expansion
   reads `p²(p − 1) = (p − 1)³ + 2(p − 1)² + R` with `R = p − 1`; for `p = 3` this is
@@ -1019,8 +1022,11 @@ the second satisfy `yz ≡ −1`, then `(y : 1)σ = (z : 1)`, the two paths are 
 `(q/D − D − 2)(q/D² − 2) ≥ C′ q^{3/2}`, and this inequality holds under the stated hypotheses:
 for `D ≥ 2` and `q ≥ 65D⁶` the left side is at least `(519/520)(2076/2080) q²/D³`, and
 `64·(520/519)²(2080/2076)² < 65`; for `p = 2`, `D ≥ 3` and `q ≥ 129 D⁶` the same computation
-gives `128·(1 + 10⁻³) < 129`. When `p` divides `r` the second path is taken through
-`(r − 1 : r)`, which is a unit residue. The third statement follows from the first with
+gives `128·(1 + 10⁻³) < 129`. When `p` divides `r`, the points `(1 − kr : r)`, `k ≥ 1`, that
+follow `(1 : r)σ` on the second path are not residues `(a : 1)`; the path is then continued from
+`(1 : r)στ²σ = (r : r − 1)`, which is the residue `(r/(r − 1) : 1)` because `r − 1` is a unit, by
+the steps `(a : 1) ↦ (a : 1)τσ = (a + 1 : 1)`, and the same estimate gives at least `q/D² − 2`
+consecutive residues. The third statement follows from the first with
 `D = 2d` and §3.3, condition 3, with `s = 2` (for `p = 2` the hypothesis `2 ≥ 65(2d)⁶` is
 empty).
 
@@ -1033,7 +1039,8 @@ for Merel's hypothesis; DKSS, Proposition 6.2.
 
 - `X₀(p)` has `T₁{0, ∞} = {0, ∞} ≠ 0` for every `p`, its boundary being `[∞] − [0]`; for `D`
   larger than the rank `2g + 1` of the relative homology the classes are dependent, so some
-  lower bound on `p` in terms of `D` is necessary. `65D⁶ > 2g + 1` always.
+  lower bound on `p` in terms of `D` is necessary. The hypothesis `p ≥ 65D⁶` gives `D < 2g + 1`,
+  because `2g + 1 ≥ (p − 7)/6`.
 - Merel's hypothesis implies `p ≥ 65(2d)⁶ = 4160 d⁶`: for `d ≥ 3` it gives
   `p > d⁸ log⁴ p ≥ 9d⁶ log⁴ p` and forces `log⁴ p > 463`; for `d = 1, 2` it gives
   `p > 400 d⁴ log⁴ p`, which forces `p > 10⁷`.
@@ -1048,13 +1055,14 @@ Let `p` be an odd prime, and define `L_n = T′_{2n} − 2T′_n ∈ 𝕋` for `
   `(T₂ − 3)T₁, …, (T₂ − 3)T_d` span the same subgroup of `𝕋`, and `L_n e ∈ H₁(X₀(p)(ℂ), ℤ)`.
 - Let `M` be an odd prime, `d < M`, and `p > 2dM`; let `u` be an integer with `pu ≡ 1` modulo
   `M`. For `x ∈ (ℤ/M)^×` let `ε_M(x)` be `0` if the representative of `x` in `{1, …, M − 1}` is
-  less than `M/2`, and `1` otherwise. Then for `1 ≤ n ≤ d` and `a` prime to `M`,
-  `L_n e • {0, a/M} = ε_M(na) − ε_M(nu/a)`.
+  less than `M/2`, and `1` otherwise (the function `epsilon`). Then for `1 ≤ n ≤ d` and `a`
+  prime to `M`, `L_n e • {0, a/M} = ε_M(na) − ε_M(nu/a)`.
 - Consequently, if the matrix `(ε_M(na) − ε_M(nu/a))`, with rows `1 ≤ n ≤ d` and columns
-  `a ∈ (ℤ/M)^×`, has rank `d` over `𝔽_ℓ` for an odd prime `ℓ ≠ p`, then condition 2 of §3.3 holds
-  at level `p` for `d` and `ℓ`.
+  `a ∈ (ℤ/M)^×` (Oesterlé's matrix `oesterleMatrix`), has rank `d` over `𝔽_ℓ` for an odd prime
+  `ℓ ≠ p`, then condition 2 of §3.3 holds at level `p` for `d` and `ℓ`.
 - *The table.* For each `3 ≤ d ≤ 25` and `M = M_d` below, that matrix has rank `d` over `𝔽₃`
-  for every `u ∈ (ℤ/M)^×`.
+  for every `u ∈ (ℤ/M)^×` (`oesterleMatrix_rank`, with the pairs `(d, M_d)` listed as
+  `oesterleTable`).
 
 | `d` | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1085,6 +1093,9 @@ proof of Theorem 6.1, after Oesterlé.
   most `(M − 1)/2`, so `M ≥ 2d + 1` is necessary.
 - `2dM_d < (3^{d/2} + 1)²` for `d ≥ 6`: at `d = 6` it is `516 < 784`. For `d = 3, 4, 5` the
   numbers `2dM_d` are `174`, `296`, `410` and the squares are about `38.4`, `100`, `275.2`.
+- Each `M_d` is the least prime `M > d` for which the matrix has rank `d` over `𝔽₃` for every
+  `u`: for `d = 3` every prime from `5` to `23` fails for some `u`, the prime `23` only at
+  `u = 3`, where the rank is `2` over `𝔽₃` and `3` over `ℚ`.
 
 ## Layer 5: points of prime order
 
@@ -1170,10 +1181,11 @@ both cases `t₁ = t₁(t₀)` is the element of §2.4, the auxiliary prime is `
   index `3`, with `Δ/H` represented by `1, 3, 7`. The curve `X_H` has genus `9` and six cusps.
   `t₀ = T₃` has characteristic polynomial
   `(X + 2)(X⁸ − 2X⁷ + 4X⁶ + 6X⁵ − 6X⁴ − 6X³ − 11X² + 4X − 2)
-  = X⁹ + 14X⁶ + 6X⁵ − 18X⁴ − 23X³ − 18X² + 6X − 4` on `H⁰(X_{H,ℚ}, Ω¹)`, which is squarefree; the
-  octic factor is the minimal polynomial of `T₃` on `e_H`, so `𝕋_H e_H` has rank `8` and
-  `t₁ = T₃ + 2`. The families of §3.5 are `t, T₂t, T₃t` (partition `3`), `t, T₂t, δ_a t` for
-  `a = 3, 7` (partition `2 + 1`) and `t, δ₃t, δ₇t` (partition `1 + 1 + 1`).
+  = X⁹ + 14X⁶ + 6X⁵ − 18X⁴ − 23X³ − 18X² + 6X − 4` on
+  `H⁰(X_{H,ℚ}, Ω¹)`, which is squarefree; the octic factor is the minimal polynomial of `T₃` on
+  `e_H`, so `𝕋_H e_H` has rank `8` and `t₁ = T₃ + 2`. The families of §3.5 are `t, T₂t, T₃t`
+  (partition `3`), `t, T₂t, δ_a t` for `a = 3, 7` (partition `2 + 1`) and `t, δ₃t, δ₇t`
+  (partition `1 + 1 + 1`).
 - `p = 73`. `H` is the subgroup of index `2` of `Δ` (the image of the squares of `(ℤ/73)^×`),
   with `Δ/H` represented by `1, 5`. The curve `X_H` has genus `9` and four cusps. `t₀ = T₅` has
   the squarefree characteristic polynomial
@@ -1315,7 +1327,8 @@ curve does not have split multiplicative reduction, or `P` reduces into the iden
 then `pⁿ ≤ 2(1 + ℓ^d)` by §1.2, which is less than the stated bound. Otherwise let `n_𝔏 ≥ 1` be
 the least integer with `p^{n_𝔏}P` reducing into the identity component at `𝔏`, and `n′` the
 minimum of the `n_𝔏`. At a prime where the minimum is attained, `p^{n′}P` has order `p^{n−n′}`
-and reduces injectively into a group of order dividing `ℓ^d − 1`, so `p^{n−n′} ≤ ℓ^d − 1`. By
+and reduces injectively into the multiplicative group of the residue field there, of order
+`ℓ^f − 1 ≤ ℓ^d − 1` for a residue field of `ℓ^f` elements, so `p^{n−n′} ≤ ℓ^d − 1`. By
 §1.4 with `k = n′`, the curve `E/⟨p^{n′}P⟩` with the image of `⟨P⟩` satisfies the hypotheses of
 the last statement of §3.4 at level `p^{n′}`, so condition 2 of §3.3 fails at that level for `d`
 and `ℓ`; by §3.3, condition 3, and §4.5 this forces `p^{n′} < C²(sd)⁶`. Hence
@@ -1336,9 +1349,10 @@ and `ℓ`; by §3.3, condition 3, and §4.5 this forces `p^{n′} < C²(sd)⁶`.
 
 ### 6.4 An explicit bound for the torsion subgroup
 
-For `d ≥ 1` let `P(d) = (3^{d′/2} + 1)²` with `d′ = max(d, 3)`, and let `Q_p(d)` be the bound of
-§6.3 for the prime `p`. Prove: for every number field `K` of degree at most `d` and every
-elliptic curve `E` over `K`, the torsion subgroup of `E(K)` is finite and
+For `d ≥ 1` let `P(d) = (3^{d′/2} + 1)²` with `d′ = max(d, 3)` (`primeOrderBound`), and let
+`Q_p(d)` be the bound of §6.3 for the prime `p` (`parentBound`). Prove: for every number field
+`K` of degree at most `d` and every elliptic curve `E` over `K`, the torsion subgroup of `E(K)` is
+finite and
 
 `#E(K)_tors ≤ ∏_{p ≤ P(d)} Q_p(d)²`,
 
@@ -1351,7 +1365,7 @@ divisible only by primes `p ≤ P(d)`, and by §6.3 its `p`-primary part has exp
 *Source:* Parent, Corollaire 1.8 and the remarks after it.
 
 *Needs:* §§5.5 and 6.3, EllipticCurves Layer 2, Tau Ceti
-`TauCeti/AlgebraicGeometry/EllipticCurve/MordellWeil/FinitelyGenerated.lean`;
+`TauCeti/AlgebraicGeometry/EllipticCurve/MordellWeil/FinitelyGenerated.lean`.
 
 **Checks.**
 
@@ -1379,15 +1393,19 @@ another admissible `B(d)`; its proof replaces §6.2 by §6.3.
 Rebolledo, Theorems 1 and 2.
 
 *Needs:* §§5.5 and 6.2, EllipticCurves Layer 2, Mathlib `WeierstrassCurve.Affine.Point`,
-`WeierstrassCurve.IsElliptic`, `IsOfFinAddOrder`, `NumberField`, `Module.finrank`, `Nat.card`;
+`WeierstrassCurve.IsElliptic`, `IsOfFinAddOrder`, `NumberField`, `Module.finrank`, `Nat.card`.
 
 **Checks.**
 
 - `B(1) ≥ 16`: `ℤ/2 × ℤ/8` occurs over `ℚ` (AdelicImagesAndModularCurves §6.4).
 - The bound on the degree cannot be dropped: over the fields `ℚ(E[m])` the torsion subgroups of
   a fixed curve are unbounded.
-- The hypothesis `[E.IsElliptic]` cannot be dropped: the nonsingular points of the nodal cubic
-  `y² = x³ + x²` over `ℚ(ζ_m)` contain the `m`-th roots of unity.
+- Dropping `[E.IsElliptic]` keeps the statement true: the nonsingular points of a singular cubic
+  over `K` form a group isomorphic to `K^×`, to the norm-one torus of a quadratic extension of
+  `K`, or to `K⁺`, so their torsion points correspond to roots of unity of orders `m` with
+  `φ(m) ≤ 2d`. For the nodal cubic `y² = x³ + x²` the only nontrivial torsion point over `ℚ` is
+  `(−1, 0)`, of order `2`, and over `ℚ(i)` the point `(−2, 2i)` has order `4`. The hypothesis is
+  kept because the theorem is about elliptic curves.
 - The point at infinity is counted: `Nat.card` is at least `1`.
 
 ## Scope and ownership
@@ -1536,7 +1554,8 @@ The following belong elsewhere.
 
 - §0.2: modular symbols and Manin's presentation; §0.3: Hecke operators on symbols; §0.5: level
   `Γ₁(N)` and diamond operators; §§0.6–0.8: duality, period symbols and the rational
-  Drinfeld–Manin splitting; §1.1: periods and `L`-values.
+  Drinfeld–Manin splitting; §1.1: periods; §1.2: the Mellin formula, whose case of the trivial
+  character and `j = 0` is `2πi∫_{i∞}^0 f(z) dz = L(f, 1)` for a weight-two cusp form `f`.
 
 ### From CanonicalModelsAndGonality, HeightsRationalPointsAndObstructions and AdelicImagesAndModularCurves
 
