@@ -6,10 +6,11 @@ public import TauCeti.Topology.Algebra.Group.NoSmallSubgroups
 /-!
 # Locally compact groups and the Gleason–Yamabe theorem: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It states some of the roadmap's
-definitions and headline theorems against the pinned Mathlib and Tau Ceti, each theorem with
-`sorry`. The definitions have real bodies. Every other target, with its API and its Checks, is
-specified in `README.md` only.
+The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
+theorems and the deep results they rest on against the pinned Mathlib and Tau Ceti, each with
+`sorry`, together with the few definitions their statements need, which have real bodies. Every
+headline theorem of the README is statable at the pins and is stated here. Every other target,
+with its API and its Checks, is specified in `README.md` only.
 
 Metrics are passed as functions `d : G → G → ℝ` with the properties of `IsLeftInvariantMetric`,
 not as instances, because one group carries several. The hypothesis that `G ⧸ G⁰` is compact is
@@ -35,24 +36,10 @@ section Basic
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- A Lie group has no small subgroups (README 0.1). -/
-theorem IsLieTopologicalGroup.hasNoSmallSubgroups (h : IsLieTopologicalGroup G) :
-    HasNoSmallSubgroups G :=
-  sorry
-
 /-- **Local criterion** (README 0.1): a group with an open subgroup that is Lie is Lie. -/
 theorem IsLieTopologicalGroup.of_openSubgroup (H : Subgroup G) (hH : IsOpen (H : Set G))
     (h : IsLieTopologicalGroup H) : IsLieTopologicalGroup G :=
   sorry
-
-/-- **Cartan's theorem** (README 0.1): a closed subgroup of a Lie group is Lie. -/
-theorem IsLieTopologicalGroup.subgroup_of_isClosed (h : IsLieTopologicalGroup G)
-    (H : Subgroup G) (hH : IsClosed (H : Set G)) : IsLieTopologicalGroup H :=
-  sorry
-
-/-- The exponential `φ ↦ φ 1` on the space `L(G)` of one-parameter subgroups (README 0.2). -/
-def expOne (φ : Multiplicative ℝ →ₜ* G) : G :=
-  φ (Multiplicative.ofAdd 1)
 
 /-- A left-invariant metric inducing the topology of a group, as a function (README
 Conventions). -/
@@ -118,11 +105,6 @@ theorem IsWeakGleasonMetric.exists_isGleasonMetric [LocallyCompactSpace G]
     ∃ C' : ℝ, IsGleasonMetric d C' :=
   sorry
 
-/-- The escape norm of `g` relative to `U` (README 2.2; Tao (1.52)): the infimum of
-`1 / (n + 1)` over the `n` with `g ^ i ∈ U` for `1 ≤ i ≤ n`. -/
-noncomputable def escapeNorm (U : Set G) (g : G) : ℝ :=
-  ⨅ n : {n : ℕ // ∀ i, 1 ≤ i → i ≤ n → g ^ i ∈ U}, (1 / ((n : ℕ) + 1) : ℝ)
-
 /-- **Groups with no small subgroups have weak Gleason metrics** (README 2.2; Tao, preliminary
 version, Theorem 1.5.7). -/
 theorem exists_isWeakGleasonMetric_of_hasNoSmallSubgroups [LocallyCompactSpace G] [T2Space G]
@@ -187,12 +169,30 @@ theorem exists_normal_quotient_isLie_of_almostConnected [LocallyCompactSpace G] 
       IsLieTopologicalGroup (G ⧸ K) :=
   sorry
 
+/-- **Almost connected groups are inverse limits of Lie groups** (README 3.4, item 4): if
+`G ⧸ G⁰` is compact, let `ι` be the set of compact normal subgroups `K` of `G` with `G ⧸ K` Lie.
+The map `g ↦ (g K)_K` from `G` to the product of the quotients `G ⧸ K`, `K ∈ ι`, is a
+topological embedding whose range is the set of families compatible with the projections
+`G ⧸ K → G ⧸ L` for `K ≤ L`. -/
+theorem isEmbedding_pi_quotient_of_almostConnected [LocallyCompactSpace G] [T2Space G]
+    (hG : ∃ C : Set G, IsCompact C ∧
+      ∀ g, ∃ c ∈ C, c⁻¹ * g ∈ Subgroup.connectedComponentOfOne G) :
+    let ι := {K : Subgroup G //
+      ∃ _ : K.Normal, IsCompact (K : Set G) ∧ IsLieTopologicalGroup (G ⧸ K)}
+    Topology.IsEmbedding (fun (g : G) (K : ι) ↦ (g : G ⧸ (K : Subgroup G))) ∧
+      Set.range (fun (g : G) (K : ι) ↦ (g : G ⧸ (K : Subgroup G))) =
+        {x | ∀ (K L : ι) (h : (K : Subgroup G) ≤ L),
+          Subgroup.quotientMapOfLE h (x K) = x L} :=
+  sorry
+
 /-! ## Layer 4: locally Euclidean groups and transitive actions -/
 
-/-- **Hilbert's fifth problem** (README 4.1): a locally Euclidean topological group is a Lie
-group. -/
-theorem isLieTopologicalGroup_of_chartedSpace (n : ℕ)
-    [ChartedSpace (EuclideanSpace ℝ (Fin n)) G] : IsLieTopologicalGroup G :=
+/-- **Hilbert's fifth problem** (README 4.1): a topological group that is locally Euclidean of
+dimension `n` carries, for its own topology, a charted space structure over
+`EuclideanSpace ℝ (Fin n)` for which it is a Lie group. -/
+theorem exists_lieGroup_of_chartedSpace (n : ℕ) [ChartedSpace (EuclideanSpace ℝ (Fin n)) G] :
+    ∃ _ : ChartedSpace (EuclideanSpace ℝ (Fin n)) G,
+      LieGroup 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ G :=
   sorry
 
 /-- **Transitive actions on manifolds** (README 4.2). -/

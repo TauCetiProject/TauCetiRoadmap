@@ -26,20 +26,19 @@ The headline theorems are these.
   transitively on a connected topological manifold is a Lie group.
 
 [RepresentationTheory/LieGroups](../RepresentationTheory/LieGroups/README.md) supplies the
-exponential map, one-parameter subgroups and closed subgroups of a Lie group, and
-[RepresentationTheory/CompactGroups](../RepresentationTheory/CompactGroups/README.md) the
-Peter–Weyl theorem. [LocallyCompactAbelianGroups](../LocallyCompactAbelianGroups/README.md) owns
-the predicate `HasNoSmallSubgroups` and proves the commutative case of the second headline
-theorem by duality; this roadmap uses that case and proves the general one. The Tau Ceti library
-supplies the metrizability theorem of Birkhoff and Kakutani, the Kakutani–Kodaira theorem,
-van Dantzig's theorem, the automatic smoothness of continuous homomorphisms of Lie groups, and
-invariance of domain.
+exponential map, one-parameter subgroups and closed subgroups of a Lie group.
+[LocallyCompactAbelianGroups](../LocallyCompactAbelianGroups/README.md) owns the predicate
+`HasNoSmallSubgroups` and proves the commutative case of the second headline theorem by duality;
+this roadmap uses that case and proves the general one. The Tau Ceti library supplies the
+metrizability theorem of Birkhoff and Kakutani, the Kakutani–Kodaira theorem, van Dantzig's
+theorem, the automatic smoothness of continuous homomorphisms of Lie groups, invariance of domain,
+the Peter–Weyl theorem that small neighbourhoods of the identity in a compact group contain the
+kernel of a unitary representation, and the compact case of the second headline theorem.
 
 Layer 0 sets up the predicate, the space `L(G)` and invariant metrics. Layer 1 passes from a
 Gleason metric to a Lie structure. Layer 2 builds Gleason metrics on groups with no small
 subgroups. Layer 3 proves the Gleason–Yamabe theorem. Layer 4 proves the theorems on locally
-Euclidean groups and on transitive actions. The exposition followed throughout is Tao,
-*Hilbert's Fifth Problem and Related Topics*.
+Euclidean groups and on transitive actions.
 
 ## Conventions
 
@@ -61,7 +60,8 @@ Euclidean groups and on transitive actions. The exposition followed throughout i
   content for both.
 - **Norms from metrics.** For a function `d : G → G → ℝ` that is a left-invariant metric,
   `‖g‖ = d g 1`. Left-invariance is `d (k * g) (k * h) = d g h`. Then `‖g⁻¹‖ = ‖g‖` and
-  `‖g * h‖ ≤ ‖g‖ + ‖h‖`. Metrics are passed as functions with stated properties, not as
+  `‖g * h‖ ≤ ‖g‖ + ‖h‖`. Metrics are passed as functions with stated properties
+  (`IsLeftInvariantMetric d` for a left-invariant metric inducing the topology), not as
   instances, because one group carries several.
 - **Identity component.** `G⁰` is `Subgroup.connectedComponentOfOne G`. `G` is *almost
   connected* when `G ⧸ G⁰` is compact.
@@ -80,11 +80,14 @@ Define `IsLieTopologicalGroup G` as in Conventions. Prove:
   `EuclideanSpace ℝ (Fin d)` and `EuclideanSpace ℝ (Fin d')`, then `d = d'` and the identity map
   is a diffeomorphism between them (Tau Ceti `ContinuousMulEquiv.toDiffeomorph`,
   `Homeomorph.finrank_eq_of_chartedSpace`). The predicate is invariant under isomorphisms of
-  topological groups, and the *dimension* `lieDim G` of a group satisfying it is well defined.
+  topological groups (Tau Ceti `ContinuousMulEquiv.lieGroup_pullbackChartedSpace`), and the
+  *dimension* `dim G` of a group satisfying it, the number `d`, is well defined.
 - A group satisfying the predicate is Hausdorff, locally compact, locally connected, first
-  countable, and has no small subgroups (LocallyCompactAbelianGroups §0.4); `G⁰` is open.
+  countable, and has no small subgroups (LocallyCompactAbelianGroups §0.4; Tau Ceti
+  `TauCeti.Lie.hasNoSmallSubgroups_of_lieGroup`, applied to the structure the predicate
+  provides); `G⁰` is open.
 - **Examples.** A discrete group satisfies the predicate with `d = 0`, and conversely
-  `lieDim G = 0` exactly when `G` is discrete. `Multiplicative E` for a finite-dimensional real
+  `dim G = 0` exactly when `G` is discrete. `Multiplicative E` for a finite-dimensional real
   normed space `E`, the group of units of a finite-dimensional real normed algebra, and `Circle`
   satisfy it. If `G` is a `LieGroup I ∞ G` for a model with corners `I` on a finite-dimensional
   real normed space with `[BoundarylessManifold I G]`, then `IsLieTopologicalGroup G`.
@@ -96,17 +99,22 @@ Define `IsLieTopologicalGroup G` as in Conventions. Prove:
   `u ↦ h⁻¹ * u * h` is a continuous homomorphism between the open subgroups `H ⊓ h H h⁻¹` and
   `h⁻¹ H h ⊓ H` of `H`, hence smooth (Tau Ceti `TauCeti.Lie.contMDiff_of_continuous_monoidHom`).
 - **Closed subgroups (Cartan).** A closed subgroup of a group satisfying the predicate satisfies
-  it, by RepresentationTheory/LieGroups §2.2 applied to `G⁰` and the local criterion.
+  it: by RepresentationTheory/LieGroups §2.2 (Tau Ceti
+  `TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed`, with no countability hypothesis) it is a Lie
+  group modelled on its Lie algebra, and Tau Ceti
+  `TauCeti.exists_chartedSpace_euclideanSpace_lieGroup` moves the model to a Euclidean space.
 - **Quotients.** If `G` satisfies the predicate and `N` is a closed normal subgroup, `G ⧸ N`
-  satisfies it and `lieDim (G ⧸ N) = lieDim G - lieDim N`, by RepresentationTheory/LieGroups
-  §6.2.
+  satisfies it and `dim (G ⧸ N) = dim G - dim N`, by RepresentationTheory/LieGroups §6.2.
 
 (Tao, *Hilbert's Fifth Problem and Related Topics*, Ch. 2 and Ch. 3, §3.1.)
 
 *Needs:* LocallyCompactAbelianGroups §0.4; RepresentationTheory/LieGroups §§2.2, 6.2; Mathlib
 `LieGroup`, `ChartedSpace`, `Subgroup.connectedComponentOfOne`; Tau Ceti
 `TauCeti.Lie.contMDiff_of_continuous_monoidHom`, `ContinuousMulEquiv.toDiffeomorph`,
-`Homeomorph.finrank_eq_of_chartedSpace`, `TauCeti.Lie.hasNoSmallSubgroups_of_lieGroup`.
+`Homeomorph.finrank_eq_of_chartedSpace`, `TauCeti.Lie.hasNoSmallSubgroups_of_lieGroup`,
+`ContinuousMulEquiv.lieGroup_pullbackChartedSpace`,
+`TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed`,
+`TauCeti.exists_chartedSpace_euclideanSpace_lieGroup`.
 
 **Checks.**
 
@@ -125,17 +133,16 @@ For a topological group `G`, let `L(G)` be as in Conventions. Prove:
 - `ℝ` acts on `L(G)` by `(c • φ) t = φ (c * t)`, continuously for the compact-open topology, with
   `(c * c') • φ = c • c' • φ`, `1 • φ = φ` and `0 • φ = 1`; and `G` acts on `L(G)` by
   conjugation, `(g • φ) t = g * φ t * g⁻¹`, continuously and commuting with the action of `ℝ`.
-- The *exponential* `expOne : L(G) → G`, `φ ↦ φ 1`, is continuous, and
-  `expOne (g • φ) = g * expOne φ * g⁻¹`.
+- The *exponential* `L(G) → G`, `φ ↦ φ 1`, is continuous, and `(g • φ) 1 = g * φ 1 * g⁻¹`.
 - A continuous homomorphism `f : G →ₜ* H` induces a continuous map `L(f) : L(G) → L(H)`,
-  equivariant for the actions of `ℝ`, with `expOne (L(f) φ) = f (expOne φ)`. If `f` is injective,
+  equivariant for the actions of `ℝ`, with `L(f) φ 1 = f (φ 1)`. If `f` is injective,
   so is `L(f)`.
 - Two one-parameter subgroups that agree on a neighbourhood of `0` in `ℝ` are equal, and if `G`
   is Hausdorff a one-parameter subgroup is determined by its values at the points `1 / n`,
   `n ≥ 1`.
 - **Lie groups.** If `G` satisfies `IsLieTopologicalGroup`, the map `X ↦ oneParameterSubgroup X`
   of RepresentationTheory/LieGroups §0.3 is a homeomorphism from the Lie algebra onto `L(G)`,
-  linear for the action of `ℝ`, carrying the Lie group exponential to `expOne`.
+  linear for the action of `ℝ`, carrying the Lie group exponential to the exponential of `L(G)`.
 
 (Tao, *Hilbert's Fifth Problem and Related Topics*, Ch. 2 and Ch. 3, §3.3.)
 
@@ -145,12 +152,12 @@ For a topological group `G`, let `L(G)` be as in Conventions. Prove:
 **Checks.**
 
 - `L(Multiplicative E)` for a finite-dimensional real normed space `E` is `E`, through
-  `v ↦ (t ↦ t • v)`, and `expOne` is the identity.
-- `L(Circle)` is `ℝ` through `a ↦ (t ↦ exp (i a t))`, and `expOne` is not injective.
+  `v ↦ (t ↦ t • v)`, and the exponential is the identity.
+- `L(Circle)` is `ℝ` through `a ↦ (t ↦ exp (i a t))`, and the exponential is not injective.
 - `L(ℤ_[p])`, for the additive group, is trivial, and `L(G)` is trivial for every totally
   disconnected `G`.
-- For the solenoid `PontryaginDual ℚ`, with `ℚ` discrete, `L(G)` is `ℝ` and `expOne` has dense
-  image that is not open: the group is connected and has small subgroups.
+- For the solenoid `PontryaginDual ℚ`, with `ℚ` discrete, `L(G)` is `ℝ` and the exponential has
+  dense image that is not open: the group is connected and has small subgroups.
 
 ### 0.3 Invariant metrics
 
@@ -195,14 +202,17 @@ Prove:
 ### 1.1 Gleason metrics
 
 Let `d : G → G → ℝ` be a left-invariant metric inducing the topology of `G`, with
-`‖g‖ = d g 1`, and let `C > 0`. Define:
+`‖g‖ = d g 1`, and let `C > 0`. Define (Tao, *Hilbert's Fifth Problem and Related Topics*: for
+Gleason metrics the introduction to Ch. 3, Definition 1.3.8 of the preliminary version; for weak
+Gleason metrics Ch. 5, §5.2):
 
 - `IsWeakGleasonMetric d C`: `d` is such a metric, and the **escape property** holds: for all
   `g : G` and `n ≥ 1` with `n * ‖g‖ ≤ 1 / C`, `‖g ^ n‖ ≥ n * ‖g‖ / C`;
 - `IsGleasonMetric d C`: `IsWeakGleasonMetric d C`, and the **commutator estimate** holds: for
   all `g h : G` with `‖g‖ ≤ 1 / C` and `‖h‖ ≤ 1 / C`, `‖⁅g, h⁆‖ ≤ C * ‖g‖ * ‖h‖`.
 
-Prove (Tao, *Hilbert's Fifth Problem and Related Topics*, Ch. 3, §3.3):
+Prove (Tao, *Hilbert's Fifth Problem and Related Topics*, Ch. 3, §3.3; for the NSS item Ch. 5,
+§5.3, Exercise 1.5.7 of the preliminary version):
 
 - both properties persist when `C` is increased; `‖g ^ n‖ ≤ n * ‖g‖` always;
 - **NSS.** If `IsWeakGleasonMetric d C`, there is `r > 0`, depending only on `C`, such that the
@@ -228,7 +238,8 @@ Prove (Tao, *Hilbert's Fifth Problem and Related Topics*, Ch. 3, §3.3):
 - On a discrete group the metric with `d g h = 1` for `g ≠ h` is a Gleason metric with `C = 2`:
   no `g ≠ 1` has `‖g‖ ≤ 1 / 2`.
 - On `ℤ_[p]` the `p`-adic metric is left-invariant and is not a weak Gleason metric for any `C`:
-  for `g = p ^ k` and `n = p ^ m`, `‖n • g‖ = p ^ (-(k + m))`, which is smaller than
+  for `g = p ^ k` and `n = p ^ m` with `p ^ (2 * m) > C` and `p ^ (k - m) ≥ C`, so that
+  `n * ‖g‖ ≤ 1 / C`, `‖n • g‖ = p ^ (-(k + m))`, which is smaller than
   `n * ‖g‖ / C = p ^ (m - k) / C`.
 - On `Circle` the arc-length metric is a Gleason metric with `C = 1`: `‖g ^ n‖ = n * ‖g‖` when
   `n * ‖g‖ ≤ 1`.
@@ -240,9 +251,8 @@ Problem and Related Topics*, Ch. 3, §§3.2–3.3):
 
 - **Compactness.** If `g_n → 1` in `G` and `N_n → ∞` are natural numbers with `N_n * ‖g_n‖`
   bounded, then a subsequence of the maps `t ↦ g_n ^ ⌊t * N_n⌋₊`, `t ≥ 0`, converges locally
-  uniformly to the restriction of a one-parameter subgroup
-  (`exists_oneParameterSubgroup_of_tendsto`). *Route:* the bounds of §1.1 make the family
-  equicontinuous up to errors tending to `0`, and closed balls of small radius are compact.
+  uniformly to the restriction of a one-parameter subgroup. *Route:* the bounds of §1.1 make the
+  family equicontinuous up to errors tending to `0`, and closed balls of small radius are compact.
   Hence `L(G)` is not trivial when `G` is not discrete.
 - **Vector space.** For `φ ψ : L(G)` the limit
   `(φ + ψ) t = lim_{n → ∞} (φ (t / n) * ψ (t / n)) ^ n` exists locally uniformly in `t` and is a
@@ -251,8 +261,8 @@ Problem and Related Topics*, Ch. 3, §§3.2–3.3):
 - **Finite dimension.** `L(G)` is Hausdorff and locally compact, hence finite-dimensional
   (Mathlib `FiniteDimensional.of_locallyCompactSpace`).
 - **The exponential is a local homeomorphism.** There are a neighbourhood `V` of `0` in `L(G)`
-  and a neighbourhood `U` of `1` in `G` such that `expOne` restricts to a homeomorphism of `V`
-  onto `U` (`exists_isOpenEmbedding_expOne`). In particular there is `ε > 0` such that every `g`
+  and a neighbourhood `U` of `1` in `G` such that the exponential `φ ↦ φ 1` restricts to a
+  homeomorphism of `V` onto `U`. In particular there is `ε > 0` such that every `g`
   with `‖g‖ < ε` lies on a one-parameter subgroup, `G` is locally connected and `G⁰` is open.
 
 *Needs:* §§0.2, 1.1; Mathlib `FiniteDimensional.of_locallyCompactSpace`,
@@ -276,7 +286,7 @@ and Lemma 2.6.5).
   neighbourhood of `1` and `χ : W → EuclideanSpace ℝ (Fin d)` a homeomorphism onto an open set
   such that `(x, y) ↦ χ (χ⁻¹ x * χ⁻¹ y)` is smooth on the open set of pairs with
   `χ⁻¹ x * χ⁻¹ y ∈ W`, and `x ↦ χ (χ⁻¹ x)⁻¹` is smooth on the open set where
-  `(χ⁻¹ x)⁻¹ ∈ W`. Then `IsLieTopologicalGroup G` (`IsLieTopologicalGroup.of_local`). *Route:*
+  `(χ⁻¹ x)⁻¹ ∈ W`. Then `IsLieTopologicalGroup G`. *Route:*
   shrink `W` to `W ∩ W⁻¹`; the subgroup `G₁` generated by `W` is open. Give `G₁` the charts
   `g * u ↦ χ u`, `u ∈ W`. A transition map is `u ↦ a * u` near a point `u₀` with
   `a * u₀ = v₀ ∈ W`, and `a * u = v₀ * (u₀⁻¹ * u)` is a composite of local multiplications, so
@@ -285,42 +295,39 @@ and Lemma 2.6.5).
   `(g * u, g' * u') ↦ g * g' * (g'⁻¹ * u * g') * u'` is smooth. Conclude with the local
   criterion of §0.1.
 - **Discrete kernels.** If `Λ` is a discrete normal subgroup of a topological group `G` and
-  `G ⧸ Λ` satisfies `IsLieTopologicalGroup`, so does `G`
-  (`IsLieTopologicalGroup.of_discrete_normal`). *Route:* choose an open neighbourhood `W` of `1`
-  with `(W⁻¹ * W) ∩ Λ = {1}`. The quotient map is injective and open on `W` and multiplicative,
-  so a chart of `G ⧸ Λ` at `1` composed with it satisfies the hypotheses of the first item.
+  `G ⧸ Λ` satisfies `IsLieTopologicalGroup`, so does `G`. *Route:* choose an open neighbourhood `W`
+  of `1` with `(W⁻¹ * W) ∩ Λ = {1}`. The quotient map is injective and open on `W` and
+  multiplicative, so a chart of `G ⧸ Λ` at `1` composed with it satisfies the hypotheses of the
+  first item.
 - **von Neumann, linear case** (Theorem 1.3.4 with target `GL(n, ℝ)`). Let `H` be a locally
   compact group and `ρ : H →* GL (Fin n) ℝ` (Mathlib `Matrix.GeneralLinearGroup`) an injective
-  continuous homomorphism. Then `H` satisfies `IsLieTopologicalGroup`
-  (`IsLieTopologicalGroup.of_injective_linear`). *Route* (Theorem 1.3.16 and Exercise 1.3.4):
-  fix a compact neighbourhood `K` of `1` in `H`, so that `ρ` restricts to a homeomorphism of `K`
-  onto the compact set `ρ K`. Let `𝔥` be the set of matrices `X` with `exp (t • X) ∈ ρ K` for all
-  sufficiently small `|t|` (the local Lie algebra of Exercise 1.3.4(ii)); equivalently, `𝔥` is the
-  set of `X` such that `t ↦ exp (t • X)` is `ρ ∘ φ` for some `φ : L(H)` (§0.2 and
-  RepresentationTheory/LieGroups §0.3). Since `ρ H` need not be closed, limits are kept inside
-  the compact set `ρ K` by the following: for a compact neighbourhood `W` of `1` in `H`, the
-  compact set `K * W \ interior K` does not contain `1`, so its image under `ρ` misses a
-  neighbourhood `B` of `1`; hence if `h_0 = 1, h_1, …, h_r` in `H` satisfy
-  `h_(i+1) ∈ h_i * W` and `ρ h_i ∈ B` for all `i`, every `h_i` lies in `K`, and so does every
-  point of a continuous path in `H` from `1` whose image under `ρ` stays in `B`. Prove that `𝔥`
-  is a linear subspace: for `X, Y ∈ 𝔥`, with `φ_X, φ_Y : L(H)` such that
-  `ρ (φ_X s) = exp (s • X)` and `ρ (φ_Y s) = exp (s • Y)`, and for small `|t|`, the path
-  `s ↦ (φ_X (s / n) * φ_Y (s / n)) ^ n`, `s` between `0` and `t`, has image under `ρ` within
-  `exp (|t| * (‖X‖ + ‖Y‖)) - 1` of `1` in operator norm, so it stays in `K` for all `n`, and the
-  Trotter formula (Tau Ceti
+  continuous homomorphism. Then `H` satisfies `IsLieTopologicalGroup`. *Route* (Theorem 1.3.16 and
+  Exercise 1.3.4): fix a compact neighbourhood `K` of `1` in `H`, so that `ρ` restricts to a
+  homeomorphism of `K` onto the compact set `ρ K`. Let `𝔥` be the set of matrices `X` with
+  `exp (t • X) ∈ ρ K` for all sufficiently small `|t|` (the local Lie algebra of Exercise
+  1.3.4(ii)); equivalently, `𝔥` is the set of `X` such that `t ↦ exp (t • X)` is `ρ ∘ φ` for some
+  `φ : L(H)` (§0.2 and RepresentationTheory/LieGroups §0.3). Since `ρ H` need not be closed, limits
+  are kept inside the compact set `ρ K` by the following: for a compact neighbourhood `W` of `1` in
+  `H`, the compact set `K * W \ interior K` does not contain `1`, so its image under `ρ` misses a
+  neighbourhood `B` of `1`; hence if `h_0 = 1, h_1, …, h_r` in `H` satisfy `h_(i+1) ∈ h_i * W` and
+  `ρ h_i ∈ B` for all `i`, every `h_i` lies in `K`, and so does every point of a continuous path in
+  `H` from `1` whose image under `ρ` stays in `B`. Prove that `𝔥` is a linear subspace: for
+  `X, Y ∈ 𝔥`, with `φ_X, φ_Y : L(H)` such that `ρ (φ_X s) = exp (s • X)` and
+  `ρ (φ_Y s) = exp (s • Y)`, and for small `|t|`, the path `s ↦ (φ_X (s / n) * φ_Y (s / n)) ^ n`,
+  `s` between `0` and `t`, has image under `ρ` within `exp (|t| * (‖X‖ + ‖Y‖)) - 1` of `1` in
+  operator norm, so it stays in `K` for all `n`, and the Trotter formula (Tau Ceti
   `tendsto_lieExp_smul_mul_lieExp_smul_pow`, through the matrix form of
   RepresentationTheory/LieGroups §0.4) puts `exp (t • (X + Y))` in the closed set `ρ K`. The same
   path argument applied to `s ↦ φ_X s`, `s ∈ [0, 1]`, gives `exp X ∈ ρ K` for all small `X ∈ 𝔥`
   (Exercise 1.3.4(iii)). Choose a complement `𝔨` of `𝔥`; the map `Φ (Y, Z) = exp Y * exp Z` on
   `𝔥 × 𝔨` is a local diffeomorphism at `0` (Mathlib `HasStrictFDerivAt.toOpenPartialHomeomorph`),
   and the argument of Lemma 1.3.14, with the discrete form of the path argument for the powers
-  `exp (Z_i) ^ j`, `j ≤ t / ‖Z_i‖`, in place of the closedness of the subgroup, gives
-  neighbourhoods `V` of `0` in `𝔥` and `U` of `1` in `H` such that `X ↦ ρ⁻¹ (exp X)` is a
-  homeomorphism of `V` onto `U` (Exercise 1.3.4(iv)). Its inverse `χ`
-  satisfies the first item: in this chart multiplication is
-  `(X, X') ↦ pr₁ (Φ⁻¹ (exp X * exp X'))` and inversion is `X ↦ -X`. The definition of `𝔥` is
-  local in `t`: the set of `X` with `exp (t • X)` in the image of `ρ` for all `t` can be larger
-  when `ρ` is not a homeomorphism onto its image (second Check).
+  `exp (Z_i) ^ j`, `j ≤ t / ‖Z_i‖`, in place of the closedness of the subgroup, gives neighbourhoods
+  `V` of `0` in `𝔥` and `U` of `1` in `H` such that `X ↦ ρ⁻¹ (exp X)` is a homeomorphism of `V` onto
+  `U` (Exercise 1.3.4(iv)). Its inverse `χ` satisfies the first item: in this chart multiplication
+  is `(X, X') ↦ pr₁ (Φ⁻¹ (exp X * exp X'))` and inversion is `X ↦ -X`. The definition of `𝔥` is
+  local in `t`: the set of `X` with `exp (t • X)` in the image of `ρ` for all `t` can be larger when
+  `ρ` is not a homeomorphism onto its image (second Check).
 - **Central extensions** (Theorem 2.6.1). Let `G` be a locally compact group and `N` a closed
   subgroup contained in the centre of `G`. If `N` and `G ⧸ N` satisfy `IsLieTopologicalGroup`,
   so does `G` (`IsLieTopologicalGroup.of_central_extension`). Write `q : G → G ⧸ N`. *Route*
@@ -357,16 +364,16 @@ and Lemma 2.6.5).
 - **Theorem** (Theorem 1.3.9). A locally compact group with a Gleason metric satisfies
   `IsLieTopologicalGroup` (`IsLieTopologicalGroup.of_isGleasonMetric`). *Route* (the outline at
   the start of Ch. 16): by §1.2, `L(G)` is a finite-dimensional real vector space, `G⁰` is open,
-  and `G⁰` is generated by `expOne (V)` for a ball `V` around `0`. The conjugation action of §0.2
-  is linear and continuous, so it gives a continuous homomorphism `Ad : G⁰ → GL(L(G))`, whose
-  kernel is the centre `Z` of `G⁰`, a closed subgroup. The group `G⁰ ⧸ Z` is locally compact and
-  injects continuously into `GL(L(G)) ≅ GL(d, ℝ)`, so it is Lie by the third item. The group
-  `Z` is locally compact, commutative, and has no small subgroups, by §1.1 and
-  LocallyCompactAbelianGroups §0.4, so it is Lie by LocallyCompactAbelianGroups §2.5. By the
-  fourth item `G⁰` is Lie, and by the local criterion of §0.1 so is `G`. Tao's own proof of
-  Theorem 1.3.9 shows instead that `expOne` identifies a neighbourhood of `0` in `L(G)` with a
-  `C^{1,1}` local group (Proposition 1.3.30) and applies Lemma 1.2.34; the route above replaces
-  that `C^{1,1}` theory by the first four items.
+  and `G⁰` is generated by the image of a ball `V` around `0` under the exponential. The conjugation
+  action of §0.2 is linear and continuous, so it gives a continuous homomorphism
+  `Ad : G⁰ → GL(L(G))`, whose kernel is the centre `Z` of `G⁰`, a closed subgroup. The group
+  `G⁰ ⧸ Z` is locally compact and injects continuously into `GL(L(G)) ≅ GL(d, ℝ)`, so it is Lie by
+  the third item. The group `Z` is locally compact, commutative, and has no small subgroups, by §1.1
+  and LocallyCompactAbelianGroups §0.4, so it is Lie by LocallyCompactAbelianGroups §2.5. By the
+  fourth item `G⁰` is Lie, and by the local criterion of §0.1 so is `G`. Tao's own proof of Theorem
+  1.3.9 shows instead that the exponential identifies a neighbourhood of `0` in `L(G)` with a
+  `C^{1,1}` local group (Proposition 1.3.30) and applies Lemma 1.2.34; the route above replaces that
+  `C^{1,1}` theory by the first four items.
 
 *Needs:* §§0.1, 0.2, 1.1, 1.2; LocallyCompactAbelianGroups §§0.4, 2.5;
 RepresentationTheory/LieGroups §§0.3, 0.4; Mathlib `Matrix.GeneralLinearGroup`,
@@ -395,29 +402,30 @@ RepresentationTheory/LieGroups §§0.3, 0.4; Mathlib `Matrix.GeneralLinearGroup`
 Let `G` be a locally compact group with a left Haar measure `μ` (Mathlib
 `MeasureTheory.Measure.haar`). For `f, ψ : G → ℝ` and `g : G` write `τ_g f = f (g⁻¹ * ·)`,
 `∂_g f = f - τ_g f`, and define the convolution
-`groupConv μ f ψ x = ∫ y, f y * ψ (y⁻¹ * x) ∂μ` (Tao (1.48)). Mathlib's
+`(f ⋆ ψ) x = ∫ y, f y * ψ (y⁻¹ * x) ∂μ` (Tao (1.48)). Mathlib's
 `MeasureTheory.convolution` is written with subtraction and does not apply to a noncommutative
 `G`; Tau Ceti's `MeasureTheory.Lp.convolutionL` is the same convolution on `Lᵖ` classes, and
-`groupConv` is its pointwise form, needed here because the estimates below are suprema over
+`f ⋆ ψ` is its pointwise form, needed here because the estimates below are suprema over
 every point. For a bounded `ψ` put `‖g‖_ψ = sup_x |∂_g ψ x|` and `d_ψ g h = ‖g⁻¹ * h‖_ψ`
 (Definition 1.5.1, where `ψ` is nonnegative). Prove (Tao, *Hilbert's Fifth Problem and
 Related Topics*, Ch. 5, §5.2; Definition 1.5.1, Exercise 1.5.1, (1.46)–(1.51) and Theorem 1.5.5
 of the preliminary version):
 
-- **Convolution.** If `f` is integrable and `ψ` is bounded and measurable, `groupConv μ f ψ` is
+- **Convolution.** If `f` is integrable and `ψ` is bounded and measurable, `f ⋆ ψ` is
   continuous, with support in `tsupport f * tsupport ψ` (Tau Ceti
   `TauCeti.support_integral_subset_mul`); the proof writes
-  `groupConv μ f ψ (a * x) - groupConv μ f ψ x = ∫ (f (a * y) - f y) ψ (y⁻¹ * x) ∂μ y` and uses
+  `(f ⋆ ψ) (a * x) - (f ⋆ ψ) x = ∫ (f (a * y) - f y) ψ (y⁻¹ * x) ∂μ y` and uses
   the continuity of left translation in `L¹(μ)` (Tau Ceti
   `MeasureTheory.Lp.continuous_leftTranslation_apply`). Moreover
-  `τ_h (groupConv μ f ψ) = groupConv μ (τ_h f) ψ`, hence
-  `∂_h (groupConv μ f ψ) = groupConv μ (∂_h f) ψ` (1.50), and
-  `∂_g ∂_h (groupConv μ f ψ) x = ∫ (∂_h f) y * (∂_(y⁻¹ * g * y) ψ) (y⁻¹ * x) ∂μ y` (1.51).
+  `τ_h (f ⋆ ψ) = (τ_h f) ⋆ ψ`, hence `∂_h (f ⋆ ψ) = (∂_h f) ⋆ ψ` (1.50), and
+  `∂_g ∂_h (f ⋆ ψ) x = ∫ (∂_h f) y * (∂_(y⁻¹ * g * y) ψ) (y⁻¹ * x) ∂μ y` (1.51).
 - **Test-function metrics** (Exercise 1.5.1). For bounded nonnegative `ψ`, `d_ψ` is a
   left-invariant pseudometric with
   `‖g⁻¹‖_ψ = ‖g‖_ψ`, `‖g * h‖_ψ ≤ ‖g‖_ψ + ‖h‖_ψ` and `‖g‖_ψ ≤ sup |ψ|`; it is continuous when
   `ψ` is continuous with compact support; and since `τ_g τ_h = τ_(g * h)`,
-  `‖⁅g, h⁆‖_ψ = sup_x |∂_g ∂_h ψ x - ∂_h ∂_g ψ x|`.
+  `‖⁅g⁻¹, h⁻¹⁆‖_ψ = sup_x |∂_g ∂_h ψ x - ∂_h ∂_g ψ x|`, where `⁅g⁻¹, h⁻¹⁆ = g⁻¹ * h⁻¹ * g * h`.
+  The same identity for `⁅g, h⁆`, a conjugate of `⁅g⁻¹, h⁻¹⁆`, is false in general: `‖·‖_ψ` is
+  not invariant under conjugation (third Check).
 - **Theorem** (Theorem 1.5.5: every weak Gleason metric is a Gleason metric after adjusting the
   constant). If `G` is locally compact and `IsWeakGleasonMetric d C`, then
   `IsGleasonMetric d C'` for some `C'`, for the same metric `d`
@@ -426,7 +434,7 @@ of the preliminary version):
 
 *Route* for the theorem. Choose `ε > 0`, small in terms of `C`, such that the closed ball of
 radius `4 * ε` about `1` is compact. Let `ψ x = max 0 (1 - ‖x‖ / ε)`; then
-`sup |∂_g ψ| ≤ ‖g‖ / ε` for all `g` (1.47). Let `φ = groupConv μ ψ ψ`, continuous, supported in
+`sup |∂_g ψ| ≤ ‖g‖ / ε` for all `g` (1.47). Let `φ = ψ ⋆ ψ`, continuous, supported in
 the closed ball of radius `2 * ε`, with `φ 1 > 0`.
 
 1. *Conjugation estimate.* There is `A`, depending only on `C`, with `‖y⁻¹ * g * y‖ ≤ A * ‖g‖`
@@ -440,8 +448,10 @@ the closed ball of radius `2 * ε`, with `φ 1 > 0`.
    left invariance of `μ`. Conversely, if `n * ‖g‖_φ < sup φ` then `‖g ^ i‖_φ < sup φ` for every
    `i ≤ n`, so the supports of `φ` and `τ_(g ^ i) φ` meet and `‖g ^ i‖ ≤ 4 * ε`; the escape
    property gives `‖g‖ ≤ A' / n`. Hence `‖g‖ ≤ A'' * ‖g‖_φ` when `‖g‖_φ` is small.
-4. *Commutator estimate.* For `‖g‖, ‖h‖` small, `‖⁅g, h⁆‖_φ ≤ 2 * B * ‖g‖ * ‖h‖` by the second
-   item and step 2; this is small, so step 3 gives `‖⁅g, h⁆‖ ≤ 2 * A'' * B * ‖g‖ * ‖h‖`.
+4. *Commutator estimate.* For `‖g‖, ‖h‖` small, `‖⁅g⁻¹, h⁻¹⁆‖_φ ≤ 2 * B * ‖g‖ * ‖h‖` by the
+   second item and step 2. Applied to `g⁻¹` and `h⁻¹`, which have the same norms as `g` and `h`,
+   this gives `‖⁅g, h⁆‖_φ ≤ 2 * B * ‖g‖ * ‖h‖`; this is small, so step 3 gives
+   `‖⁅g, h⁆‖ ≤ 2 * A'' * B * ‖g‖ * ‖h‖`.
 
 *Needs:* §1.1; Mathlib `MeasureTheory.Measure.haar`, `MeasureTheory.Measure.IsMulLeftInvariant`,
 `MeasureTheory.integral`; Tau Ceti `TauCeti.support_integral_subset_mul`,
@@ -454,20 +464,26 @@ the closed ball of radius `2 * ε`, with `φ 1 > 0`.
 - The metric `√‖x - y‖` on `Multiplicative ℝ` is left-invariant and induces the topology, and
   it is not a weak Gleason metric; the theorem does not apply to it, although the group has the
   Gleason metric `‖x - y‖`.
+- In the symmetric group on `{0, 1, 2, 3}`, discrete, with products composed as maps (the right
+  factor acts first), let `g = (0 1 2)`, `h = (0 1)(2 3)` and `ψ` the indicator of the subgroup
+  `{1, ⁅g, h⁆}`, where `⁅g, h⁆ = (0 2)(1 3)`. Then `∂_(⁅g, h⁆) ψ` vanishes, so
+  `‖⁅g, h⁆‖_ψ = 0`, while `∂_g ∂_h ψ - ∂_h ∂_g ψ` takes the value `1` at `g * h`, because
+  `⁅g⁻¹, h⁻¹⁆` maps `0` to `3` and lies outside the subgroup. This pins the commutator of the
+  test-function identity.
 
 ### 2.2 Escape norms
 
-For a set `U ⊆ G` define the *escape norm* (Tao (1.52), written `‖g‖_{e,U}`)
-`escapeNorm U g = inf {1 / (n + 1) | n : ℕ, g ^ i ∈ U for 1 ≤ i ≤ n}`. The value `n = 0` always
-qualifies, so `0 ≤ escapeNorm U g ≤ 1`, with `escapeNorm U g = 1` exactly when `g ∉ U` and
-`escapeNorm U g = 0` exactly when `g ^ i ∈ U` for every `i ≥ 1`. Prove the following for a
+For a set `U ⊆ G` define the *escape norm* (Tao (1.52))
+`‖g‖_{e,U} = inf {1 / (n + 1) | n : ℕ, g ^ i ∈ U for 1 ≤ i ≤ n}`. The value `n = 0` always
+qualifies, so `0 ≤ ‖g‖_{e,U} ≤ 1`, with `‖g‖_{e,U} = 1` exactly when `g ∉ U` and
+`‖g‖_{e,U} = 0` exactly when `g ^ i ∈ U` for every `i ≥ 1`. Prove the following for a
 locally compact group `G` (Tao, *Hilbert's Fifth Problem and Related Topics*, Ch. 5, §5.3;
 (1.52)–(1.55), Exercises 1.5.7, 1.5.11 and 1.5.12, Proposition 1.5.9 and Theorem 1.5.7 of the
 preliminary version).
 
-- **Basic properties.** `escapeNorm U g⁻¹ = escapeNorm U g` for `U = U⁻¹`;
-  `escapeNorm U g ≤ escapeNorm V g` for `V ⊆ U`; and if `U` is compact and contains no subgroup
-  other than `⊥`, then `escapeNorm U g = 0` only for `g = 1`, because the closure of
+- **Basic properties.** `‖g⁻¹‖_{e,U} = ‖g‖_{e,U}` for `U = U⁻¹`;
+  `‖g‖_{e,U} ≤ ‖g‖_{e,V}` for `V ⊆ U`; and if `U` is compact and contains no subgroup
+  other than `⊥`, then `‖g‖_{e,U} = 0` only for `g = 1`, because the closure of
   `{g ^ i | i ≥ 1}` is then a compact cancellative semigroup, hence a subgroup, inside `U`.
 - **Escape in NSS groups** (Exercise 1.5.11). Let `U` be a neighbourhood of `1` whose closure is
   compact and contains no subgroup other than `⊥`. For every neighbourhood `V` of `1` there is
@@ -475,48 +491,50 @@ preliminary version).
   with `g_N, …, g_N ^ N ∈ U` and a limit point `g ∉ interior V`; all positive powers of `g` lie
   in the closure of `U`, so `g = 1` by the previous item.
 - **Comparability** (1.53). If `U` is as in the previous item and `U'` is any neighbourhood of
-  `1`, then `escapeNorm U' g ≤ N * escapeNorm U g` for all `g`, with `N` given by the previous
+  `1`, then `‖g‖_{e,U'} ≤ N * ‖g‖_{e,U}` for all `g`, with `N` given by the previous
   item for `V = U'`. *Route:* if `g ^ i ∈ U` for `1 ≤ i ≤ n`, then `(g ^ j) ^ i ∈ U` for
   `1 ≤ i ≤ N` and `1 ≤ j ≤ n / N`, so `g ^ j ∈ U'` for `1 ≤ j ≤ n / N`. In particular any two
   open neighbourhoods of `1` inside such a `U` give comparable escape norms.
 - **Comparison with a weak Gleason metric** (Exercises 1.5.7 and 1.5.12). If
   `IsWeakGleasonMetric d C`, there are `ε > 0` and `M` such that for `U = {g | ‖g‖ ≤ ε}` and
-  all `g ∈ U`, `M⁻¹ * ‖g‖ ≤ escapeNorm U g ≤ M * ‖g‖`. *Route:* `‖g ^ i‖ ≤ i * ‖g‖` gives the
+  all `g ∈ U`, `M⁻¹ * ‖g‖ ≤ ‖g‖_{e,U} ≤ M * ‖g‖`. *Route:* `‖g ^ i‖ ≤ i * ‖g‖` gives the
   upper bound with `M ≥ 1 / ε`; for the lower bound, with `n = ⌊1 / (C * ‖g‖)⌋₊`, the escape
   property gives `‖g ^ n‖ ≥ 1 / C ^ 2 - ‖g‖ / C > ε` once `ε` is small, so
-  `escapeNorm U g ≥ 1 / n ≥ C * ‖g‖`. Local compactness is not used here.
+  `‖g‖_{e,U} ≥ 1 / n ≥ C * ‖g‖`. Local compactness is not used here.
 - **Approximate triangle inequality** (Proposition 1.5.9). If `G` has no small subgroups, there
   is a neighbourhood `W` of `1` such that for every open neighbourhood `U₀ ⊆ W` of `1` there is
-  `M` with `escapeNorm U₀ (g_1 * ⋯ * g_n) ≤ M * ∑ i, escapeNorm U₀ g_i` for all `n` and all
+  `M` with `‖g_1 * ⋯ * g_n‖_{e,U₀} ≤ M * ∑ i, ‖g_i‖_{e,U₀}` for all `n` and all
   `g_1, …, g_n`. *Route* (a bootstrap; by comparability it suffices to treat one symmetric
   `U₀`): assume the inequality (1.54) with some constant `M`. Let
-  `‖g‖_* = inf {∑ i, escapeNorm U₀ g_i | g = g_1 * ⋯ * g_n}`, a symmetric, subadditive function
-  with `M⁻¹ * escapeNorm U₀ g ≤ ‖g‖_* ≤ escapeNorm U₀ g` (1.55), and `dist_*` the left-invariant
-  pseudometric `(g, h) ↦ ‖g⁻¹ * h‖_*`. Put `ψ x = max 0 (1 - M * dist_* x U₀)`, with
-  `|∂_g ψ| ≤ M * escapeNorm U₀ g` (1.56) and support in `U₀ * U₀`; for a large `L` and a small
+  `‖g‖_* = inf {∑ i, ‖g_i‖_{e,U₀} | g = g_1 * ⋯ * g_n}`, a symmetric, subadditive function
+  with `M⁻¹ * ‖g‖_{e,U₀} ≤ ‖g‖_* ≤ ‖g‖_{e,U₀}` (1.55), and `dist_*` the right-invariant
+  pseudometric `(g, h) ↦ ‖g * h⁻¹‖_*`. Put `ψ x = max 0 (1 - M * dist_* x U₀)`; since
+  `dist_* x (g⁻¹ * x) = ‖g‖_*`, (1.55) gives `|∂_g ψ| ≤ M * ‖g‖_{e,U₀}` (1.56), and `ψ` vanishes
+  off `U₀ * U₀` (the left-invariant `(g, h) ↦ ‖g⁻¹ * h‖_*` would bound `|∂_g ψ x|` only by
+  `M * ‖x⁻¹ * g * x‖_*`); for a large `L` and a small
   neighbourhood `U₁ ⊆ U₀` put `η x = max ({1 - j / L | j ≤ L, x ∈ U₁ ^ j * U₀} ∪ {0})`, with
-  `|∂_g η| ≤ 1 / L` for `g ∈ U₁` (1.57). The convolution `φ = groupConv μ ψ η` of §2.1 satisfies
-  `escapeNorm U₀ g ≤ A * ‖g‖_φ` (1.58), with `A` independent of `M`, `L` and `U₁`; by (1.51) and
+  `|∂_g η| ≤ 1 / L` for `g ∈ U₁` (1.57). The convolution `φ = ψ ⋆ η` of §2.1 satisfies
+  `‖g‖_{e,U₀} ≤ A * ‖g‖_φ` (1.58), with `A` independent of `M`, `L` and `U₁`; by (1.51) and
   `∂_(g ^ n) = n • ∂_g - ∑ i < n, ∂_(g ^ i) ∂_g`, which gives (1.60), it satisfies
-  `‖g‖_φ ≤ (A' * M / L + A_L) * escapeNorm U₀ g` with `A'` independent of `M` and `L`. With
+  `‖g‖_φ ≤ (A' * M / L + A_L) * ‖g‖_{e,U₀}` with `A'` independent of `M` and `L`. With
   subadditivity of `‖·‖_φ` this gives (1.54) with `M` replaced by `A * (A' * M / L + A_L)`;
-  choose `L` large and iterate. To start, run the argument with `escapeNorm U₀ g + δ` in place of
-  `escapeNorm U₀ g`, for which (1.54) holds with `M` of size `1 / δ`, and let `δ → 0`.
+  choose `L` large and iterate. To start, run the argument with `‖g‖_{e,U₀} + δ` in place of
+  `‖g‖_{e,U₀}`, for which (1.54) holds with `M` of size `1 / δ`, and let `δ → 0`.
 - **Theorem** (Theorem 1.5.7). A locally compact group with no small subgroups has a weak
   Gleason metric (`exists_isWeakGleasonMetric_of_hasNoSmallSubgroups`); no countability is
   assumed. *Route:* for a small symmetric open `U₀`, `d g h = ‖g⁻¹ * h‖_*`, with `‖·‖_*` as in
-  the previous item, is comparable to `escapeNorm U₀` by Proposition 1.5.9. It is a
+  the previous item, is comparable to `‖·‖_{e,U₀}` by Proposition 1.5.9. It is a
   left-invariant metric by the first item, and it induces the topology by comparability. For the
   escape property take `m ≤ A / ‖g‖_*` with `g ^ m ∉ U₀` and a symmetric `U₁` with
   `U₁ * U₁ ⊆ U₀`: if `n * ‖g‖_*` is small then `g ^ i ∈ U₁` for `i ≤ n`, so `m > n`, and the
-  first multiple of `n` past `m` shows `escapeNorm U₁ (g ^ n) ≥ n / (2 * m)`, which is a
-  multiple of `n * ‖g‖_*`; Proposition 1.5.9 and (1.53) compare `escapeNorm U₁` with `‖·‖_*`.
+  first multiple of `n` past `m` shows `‖g ^ n‖_{e,U₁} ≥ n / (2 * m)`, which is a
+  multiple of `n * ‖g‖_*`; Proposition 1.5.9 and (1.53) compare `‖·‖_{e,U₁}` with `‖·‖_*`.
 
 *Needs:* §§1.1, 2.1; LocallyCompactAbelianGroups §0.4; Mathlib `MeasureTheory.Measure.haar`.
 
 **Checks.**
 
-- In `Multiplicative ℝ` with `U = [-1, 1]`, `escapeNorm U x = 1 / (⌊1 / ‖x‖⌋ + 1)` for
+- In `Multiplicative ℝ` with `U = [-1, 1]`, `‖x‖_{e,U} = 1 / (⌊1 / ‖x‖⌋ + 1)` for
   `0 < ‖x‖ ≤ 1`, which lies between `‖x‖ / 2` and `‖x‖`.
 - In `ℤ_[p]` with `U = p ℤ_[p]`, a subgroup, the escape norm is `0` on `U` and `1` outside: the
   hypothesis that `U` contains no nontrivial subgroup is needed for definiteness.
@@ -527,7 +545,8 @@ Prove (Tao, *Hilbert's Fifth Problem and Related Topics*, Ch. 3, §3.1, and Ch. 
 
 - **Theorem.** A locally compact group satisfies `IsLieTopologicalGroup` if and only if it has no
   small subgroups (`isLieTopologicalGroup_iff_hasNoSmallSubgroups`). The forward direction is
-  §0.1; the converse is §§0.3, 2.2, 2.1 and 1.3 in that order.
+  §0.1; the converse is §§0.3, 2.2, 2.1 and 1.3 in that order. For a compact group the
+  equivalence is Tau Ceti `TauCeti.Lie.hasNoSmallSubgroups_iff_exists_lieGroup`.
 - **von Neumann.** A locally compact group `H` with an injective continuous homomorphism into a
   group satisfying `IsLieTopologicalGroup` satisfies it
   (`IsLieTopologicalGroup.of_injective`), because the absence of small subgroups pulls back
@@ -558,23 +577,31 @@ Prove (Tao, *Hilbert's Fifth Problem and Related Topics*, Ch. 3, §3.1, and Ch. 
 
 ### 3.1 Compact groups
 
-Let `G` be a compact Hausdorff group. Prove (Tao, *Hilbert's Fifth Problem and Related Topics*,
-Ch. 4, §4.2):
+Let `G` be a compact Hausdorff group. The Tau Ceti library proves the Peter–Weyl small-kernel
+theorem: every neighbourhood of `1` contains the kernel of a continuous unitary representation of
+`G` on `EuclideanSpace ℂ (Fin n)` for some `n` (`TauCeti.exists_isUnitary_ker_subset`). It also
+proves that a compact group with no small subgroups is isomorphic to a closed subgroup of some
+unitary group (`TauCeti.HasNoSmallSubgroups.exists_isClosedEmbedding_matrixUnitaryGroup`), and
+that a compact group is Lie exactly when it has no small subgroups
+(`TauCeti.Lie.hasNoSmallSubgroups_iff_exists_lieGroup`). Prove (Tao, *Hilbert's Fifth Problem
+and Related Topics*, Ch. 4, §4.2):
 
 - every neighbourhood of `1` contains a closed normal subgroup `K` such that `G ⧸ K` is
   isomorphic as a topological group to a closed subgroup of a unitary group `U(n)`, so that
-  `G ⧸ K` is Lie (`exists_normal_quotient_linear_of_compact`). *Route:* by the Peter–Weyl
-  theorem the finite-dimensional unitary representations separate the points of `G`; by
-  compactness finitely many of them have the intersection of their kernels inside the given
-  neighbourhood, and their direct sum is a continuous homomorphism to `U(n)` with that kernel
-  and closed image;
-- a compact group with no small subgroups is isomorphic to a closed subgroup of some `U(n)`;
+  `G ⧸ K` is Lie. *Route:* take for `K` the kernel of the representation `π` given by
+  `TauCeti.exists_isUnitary_ker_subset`. Then `π` induces a faithful continuous unitary
+  representation of the compact Hausdorff group `G ⧸ K`, which therefore has no small subgroups
+  (Tau Ceti `TauCeti.hasNoSmallSubgroups_iff_exists_faithful_isUnitary`) and is Lie by
+  `TauCeti.Lie.hasNoSmallSubgroups_iff_exists_lieGroup`; the induced map `G ⧸ K → U(n)` is a
+  continuous injective homomorphism from a compact group to a Hausdorff group, hence an
+  isomorphism onto its closed image;
 - `G` is the inverse limit of the compact Lie groups `G ⧸ K` over the closed normal subgroups
   `K` with `G ⧸ K` Lie, ordered by reverse inclusion: the family is directed, by §2.3, has
   trivial intersection, and `G → lim G ⧸ K` is an isomorphism of topological groups.
 
-*Needs:* §§0.1, 2.3; RepresentationTheory/CompactGroups §§0.1, 5.2; RepresentationTheory/LieGroups
-§2.2; Mathlib `Matrix.unitaryGroup`.
+*Needs:* §§0.1, 2.3; Mathlib `Matrix.unitaryGroup`; Tau Ceti `TauCeti.exists_isUnitary_ker_subset`,
+`TauCeti.hasNoSmallSubgroups_iff_exists_faithful_isUnitary`,
+`TauCeti.Lie.hasNoSmallSubgroups_iff_exists_lieGroup`.
 
 **Checks.**
 
@@ -630,7 +657,7 @@ preliminary version):
   of `1` in `Circle` containing no nontrivial subgroup; every subgroup inside `V` is trivial in
   the coordinates `i < k`, and so is the subgroup they generate.
 
-### 3.3 Every locally compact group has the subgroup trapping property
+### 3.3 Metrizable locally compact groups have the subgroup trapping property
 
 Write `S ^ n` for the `n`-fold pointwise product of a set `S ⊆ G`, and `Q[V]` as in §3.2. Prove
 (Tao, *Hilbert's Fifth Problem and Related Topics*, Ch. 5, §5.5; Propositions 1.5.13 and 1.5.14
@@ -639,7 +666,7 @@ and Exercise 1.5.13 of the preliminary version):
 - **Finite trapping** (Proposition 1.5.14). Let `G` be a locally compact group, `U` an open
   neighbourhood of `1` with compact closure, and `m ≥ 1`. There is an open neighbourhood `V` of
   `1` such that for every symmetric `Q ⊆ Q[V]` with `1 ∈ Q` and every `n ≥ 1`, `Q ^ n ⊆ U`
-  implies `Q ^ (m * n) ⊆ U ^ 8` (`exists_finite_trapping`).
+  implies `Q ^ (m * n) ⊆ U ^ 8`.
 - **Theorem** (Proposition 1.5.13). Every locally compact first countable group, that is every
   locally compact metrizable group, has the subgroup trapping property
   (`hasSubgroupTrapping_of_locallyCompact`).
@@ -650,7 +677,7 @@ values in `[0, 1]`, equal to `1` on `U`, supported in `U ^ 2`, and `|∂_q ψ| �
 large `M`, depending on `m` and `U`, let
 `η x = max ({1 - j / M | j ≤ M, x ∈ (V^(U⁴)) ^ j * U} ∪ {0})`; for `V` small,
 `(V^(U⁴)) ^ M ⊆ U`, so `η` is supported in `U ^ 2` and `|∂_g η| ≤ 1 / M` for `g ∈ V^(U⁴)`
-(1.62). Then `φ = groupConv μ ψ η` (§2.1) vanishes off `U ^ 4`, and
+(1.62). Then `φ = ψ ⋆ η` (§2.1) vanishes off `U ^ 4`, and
 `φ 1 ≥ μ (U ∩ U⁻¹) > 0` because `ψ y = η y⁻¹ = 1` for `y ∈ U ∩ U⁻¹`; so `‖g‖_φ < φ 1` forces
 `φ g⁻¹ > 0` and `g⁻¹ ∈ U ^ 4`. For `q ∈ Q`, all powers of `q` lie in `V`; the identity behind (1.60)
 together with (1.51), (1.61) and (1.62) gives `‖q‖_φ ≤ A / (M * n)`, with `A` depending only on
@@ -717,18 +744,21 @@ Gleason*):
    into a finite product of copies of Lie groups, so it is Lie by §2.3, and it is open in
    `G ⧸ K'`.
 3. **A uniform open subgroup.** Every locally compact group `G` has an open subgroup `G'` that
-   is almost connected (`exists_openSubgroup_almostConnected`), by van Dantzig's theorem applied
-   to the totally disconnected group `G ⧸ G⁰`. For such a `G'`, item 2 gives compact normal
+   is almost connected, by van Dantzig's theorem applied to the totally disconnected group
+   `G ⧸ G⁰`. For such a `G'`, item 2 gives compact normal
    subgroups of `G'` inside every neighbourhood of `1` with Lie quotients.
 4. **Inverse limits.** If `G` is almost connected, the compact normal subgroups `K` with `G ⧸ K`
    Lie form a family directed by reverse inclusion with trivial intersection, and the canonical
    map from `G` to the inverse limit of the groups `G ⧸ K` is an isomorphism of topological
-   groups. Each `G ⧸ K` has finitely many connected components.
+   groups: the map `g ↦ (g K)_K` into the product of the `G ⧸ K` is a topological embedding whose
+   range is the set of families compatible with the projections `G ⧸ K → G ⧸ L` for `K ≤ L`
+   (`isEmbedding_pi_quotient_of_almostConnected`). Each `G ⧸ K` has finitely many connected
+   components.
 5. **Connected groups.** A connected locally compact group is σ-compact, and if it has no
    nontrivial compact normal subgroup it is Lie.
 
 *Needs:* §§0.1, 0.3, 2.3, 3.2, 3.3; Mathlib `Subgroup.connectedComponentOfOne`,
-`Subgroup.normalCore`; Tau Ceti
+`Subgroup.normalCore`, `Subgroup.quotientMapOfLE`; Tau Ceti
 `TauCeti.IsTopologicalGroup.locallyCompact_totallyDisconnected_tfae`,
 `TauCeti.exists_compact_normal_subgroup_quotient_metrizable`.
 
@@ -755,9 +785,10 @@ subgroups*; Montgomery and Zippin, *Small subgroups of finite-dimensional groups
 - a topological group `G` with a `ChartedSpace (EuclideanSpace ℝ (Fin n)) G` is Hausdorff (it is
   `T1`, and a `T1` topological group is Hausdorff; Exercise 1.1.6), locally compact, locally
   connected and first countable;
-- **Hilbert's fifth problem** (Theorem 1.1.13). Such a group satisfies `IsLieTopologicalGroup`,
-  with `lieDim G = n` (`isLieTopologicalGroup_of_chartedSpace`), and so it has no small
-  subgroups (§0.1).
+- **Hilbert's fifth problem** (Theorem 1.1.13). Such a group carries a charted space structure
+  over `EuclideanSpace ℝ (Fin n)`, for its own topology, for which it is a
+  `LieGroup 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ G` (`exists_lieGroup_of_chartedSpace`). So it
+  satisfies `IsLieTopologicalGroup` with `dim G = n`, and it has no small subgroups (§0.1).
 
 *Route* for the theorem (Subsection 1.6.3).
 
@@ -777,11 +808,11 @@ subgroups*; Montgomery and Zippin, *Small subgroups of finite-dimensional groups
    once `K_m` lies in it the image of `K_m` is trivial, that is `K_m ≤ K`) gives continuous maps
    `η_m : L(L_m) → L(G')` with `L(q_m) ∘ η_m = id` (§0.2), where `q_m : G' → L_m` is the
    quotient map.
-3. *Bounded dimension.* Near `0`, `X ↦ expOne (η_m (oneParameterSubgroup X))` is a continuous
+3. *Bounded dimension.* Near `0`, `X ↦ η_m (oneParameterSubgroup X) 1` is a continuous
    injection from an open subset of the Lie algebra of `L_m` into `G'`, since composing with
    `q_m` gives the Lie exponential. By invariance of domain (Theorem 1.6.2, Corollary 1.6.3;
    Tau Ceti `IsOpen.isOpenEmbedding_domRestrict_of_continuousOn_of_injOn`), read in a chart of
-   `G'`, `lieDim L_m ≤ n`. As `lieDim L_(m+1) = lieDim L_m + lieDim H_m` (§0.1), the dimensions
+   `G'`, `dim L_m ≤ n`. As `dim L_(m+1) = dim L_m + dim H_m` (§0.1), the dimensions
    form a nondecreasing sequence bounded by `n`, so they stabilize; discarding finitely many
    terms, every `H_m` has dimension `0` and, being compact, is finite. So each `K_m ⧸ K_(m')` is
    finite, and since `⨅ m', K_(m') = ⊥`, `K_m` embeds in a product of finite groups and is
@@ -796,7 +827,8 @@ subgroups*; Montgomery and Zippin, *Small subgroups of finite-dimensional groups
 5. *Conclusion.* `G'` is locally Euclidean, so `V × K_m`, and hence `K_m`, is locally connected;
    being totally disconnected, `K_m` is discrete. Choose a neighbourhood `W` of `1` with
    `W ∩ K_m = {1}`; for large `m'`, `K_(m') ⊆ W ∩ K_m`, so `K_(m') = ⊥` and `G' ≅ L_(m')` is Lie.
-   Finally `lieDim G = n` by Tau Ceti `Homeomorph.finrank_eq_of_chartedSpace`.
+   Finally `dim G = n` by Tau Ceti `Homeomorph.finrank_eq_of_chartedSpace`, so the Lie
+   structure is modelled on `EuclideanSpace ℝ (Fin n)`.
 
 *Needs:* §§0.1, 0.2, 2.3, 3.4; RepresentationTheory/LieGroups §§0.3, 3.1, 6.2; Mathlib
 `ChartedSpace`; Tau Ceti `IsOpen.isOpenEmbedding_domRestrict_of_continuousOn_of_injOn`,
@@ -838,11 +870,12 @@ by the Baire category theorem, `G` being σ-compact and `M` locally compact and 
 This roadmap owns:
 
 - the predicate `IsLieTopologicalGroup` and its permanence properties (§0.1);
-- the space `L(G)` of one-parameter subgroups of a topological group, its actions and
-  `expOne` (§0.2), and its vector space structure for groups with a Gleason metric (§1.2);
+- the space `L(G)` of one-parameter subgroups of a topological group, its actions and its
+  exponential `φ ↦ φ 1` (§0.2), and its vector space structure for groups with a Gleason metric
+  (§1.2);
 - left-invariant metrics from the Birkhoff–Kakutani theorem (§0.3);
 - Gleason metrics, weak Gleason metrics, escape norms and the subgroup trapping property
-  (Layers 1 to 3), with the pointwise convolution `groupConv` and the test-function metrics of
+  (Layers 1 to 3), with the pointwise convolution `f ⋆ ψ` and the test-function metrics of
   §2.1;
 - the theorems that a locally compact group is Lie if and only if it has no small subgroups,
   with the theorems of von Neumann and of Gleason on extensions (§2.3);
@@ -860,8 +893,11 @@ The following belong elsewhere.
 - Haar measure of a compact group and the Peter–Weyl theorem belong to
   RepresentationTheory/CompactGroups.
 - Metrizability of first countable groups, the Kakutani–Kodaira theorem, van Dantzig's theorem,
-  automatic smoothness of continuous homomorphisms of Lie groups and invariance of domain are
-  Tau Ceti library results, used as stated in the supplier contracts.
+  automatic smoothness of continuous homomorphisms of Lie groups, invariance of domain, the
+  Peter–Weyl small-kernel theorem, the closed embedding of a compact group with no small subgroups
+  into a unitary group, and the theorem that a compact group is Lie exactly when it has no small
+  subgroups are Tau Ceti library results, used as stated in the supplier contracts (§§0.1, 2.3 and
+  3.1 above cite them).
 - Local groups, approximate groups and ultraproducts of groups, the Montgomery–Zippin theory of
   groups of finite topological dimension, the Hilbert–Smith conjecture, and Iwasawa's structure
   theory of connected locally compact groups by maximal compact subgroups are not part of this
@@ -877,8 +913,9 @@ The following belong elsewhere.
   topology.
 - `Mathlib/Topology/Algebra/Module/FiniteDimension.lean`:
   `FiniteDimensional.of_locallyCompactSpace`.
-- `Mathlib/Topology/Algebra/Group/Basic.lean`: `Subgroup.connectedComponentOfOne`.
+- `Mathlib/Topology/Algebra/Group/Subgroup.lean`: `Subgroup.connectedComponentOfOne`.
   `Mathlib/Topology/Algebra/OpenSubgroup.lean`: `OpenSubgroup`.
+  `Mathlib/GroupTheory/Coset/Basic.lean`: `Subgroup.quotientMapOfLE`.
 - `Mathlib/Algebra/Group/Commutator.lean`: `commutatorElement`.
 - `Mathlib/MeasureTheory/Measure/Haar/Basic.lean`: `MeasureTheory.Measure.haar`.
   `Mathlib/MeasureTheory/Group/Defs.lean`: `MeasureTheory.Measure.IsMulLeftInvariant`.
@@ -898,9 +935,17 @@ The following belong elsewhere.
 All paths are relative to the Tau Ceti repository.
 
 - `TauCeti/Topology/Algebra/Group/NoSmallSubgroups.lean`: `TauCeti.HasNoSmallSubgroups`,
-  `HasNoSmallSubgroups.of_injective`, `HasNoSmallSubgroups.subgroup`,
-  `hasNoSmallSubgroups_prod_iff`.
+  `TauCeti.HasNoSmallSubgroups.of_injective`, `TauCeti.HasNoSmallSubgroups.subgroup`,
+  `TauCeti.hasNoSmallSubgroups_prod_iff`.
 - `TauCeti/Geometry/Lie/NoSmallSubgroups.lean`: `TauCeti.Lie.hasNoSmallSubgroups_of_lieGroup`.
+- `TauCeti/Geometry/Manifold/Algebra/LieGroup.lean`:
+  `ContinuousMulEquiv.lieGroup_pullbackChartedSpace`,
+  `TauCeti.exists_chartedSpace_euclideanSpace_lieGroup`.
+  `TauCeti/Geometry/Lie/Subgroup/Embedded.lean`: `TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed`.
+- `TauCeti/RepresentationTheory/Compact/Faithful.lean`: `TauCeti.exists_isUnitary_ker_subset`,
+  `TauCeti.hasNoSmallSubgroups_iff_exists_faithful_isUnitary`,
+  `TauCeti.HasNoSmallSubgroups.exists_isClosedEmbedding_matrixUnitaryGroup`.
+  `TauCeti/Geometry/Lie/CompactUnitary.lean`: `TauCeti.Lie.hasNoSmallSubgroups_iff_exists_lieGroup`.
 - `TauCeti/Geometry/Lie/AutomaticSmoothness.lean`:
   `TauCeti.Lie.contMDiff_of_continuous_monoidHom`, `ContinuousMulEquiv.toDiffeomorph`.
 - `TauCeti/Topology/Algebra/Group/Metrizable.lean`: `IsTopologicalGroup.metrizableSpace`.
@@ -933,11 +978,6 @@ All paths are relative to the Tau Ceti repository.
 - §3.1: the Lie map of a continuous homomorphism, natural against the exponential.
 - §2.2: a closed subgroup of a finite-dimensional real Lie group is an embedded Lie subgroup.
 - §6.2: the smooth quotient of a Lie group by a closed subgroup.
-
-### From TauCetiRoadmap.RepresentationTheory/CompactGroups
-
-- §0.1: the Haar probability measure. §5.2: the representative functions are dense in `C(G)`,
-  so the finite-dimensional unitary representations separate points.
 
 ## References
 
