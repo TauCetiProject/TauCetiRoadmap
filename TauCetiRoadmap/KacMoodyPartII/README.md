@@ -1476,20 +1476,21 @@ What this roadmap leaves to named roadmaps:
   and this roadmap uses nothing from it.
 - Not treated in this roadmap: upper crystal bases, upper global bases and dual canonical bases;
   crystal bases of the modified algebra `U̇` (Kashiwara 1994); Lusztig's geometric construction of
-  the canonical basis by perverse sheaves and the geometric half of Grojnowski–Lusztig; for a datum
-  not of finite type, the integrality of the global basis over `ℤ[v, v⁻¹]` and Lusztig's
+  the canonical basis by perverse sheaves and the geometric half of Grojnowski–Lusztig; for a
+  datum not of finite type, the integrality of the global basis over `ℤ[v, v⁻¹]` and Lusztig's
   characterization of the canonical basis (the known proofs go through the geometric construction,
   as far as the sources read here go; no Tau Ceti roadmap owns them; Layer 7 over `𝕜 = ℤ` applies
-  to factors based over `ℤ`, which outside finite type would need them); the Kashiwara–Saito characterization of `B(∞)` through `*` and the `Ψᵢ` of 3.5; the
-  almost orthonormality of the `G(b)⁻u_λ` for Lusztig's form on `V(λ)` (1.4); Kashiwara's Weyl
-  group action on normal crystals (Banff §11) beyond the string reflections in Tau Ceti; Demazure
-  crystals (Banff §12.4); affine crystals of level zero, perfect crystals and Kirillov–Reshetikhin
-  crystals (Banff §6); quantum groups at roots of unity; the canonical basis of `U̇` (Lusztig 1993,
-  Chapters 25–26) and, through it, the filtration of based modules by isotypic type and the
-  homomorphism `V(λ₁ + ⋯ + λ_ℓ) → V(λ₁) ⊗ ⋯ ⊗ V(λ_ℓ)` of based modules beyond finite type (Bao–Wang
-  2016, Remark 2.10 and Proposition 2.11); positivity of the canonical bases of tensor products in
-  symmetric type (Bao–Wang 2016, Theorem 2.12(2)–(3)), which rests on Webster's categorification of
-  tensor products and the geometry of KLR algebras and belongs with that categorification
+  to factors based over `ℤ`, which outside finite type would need them); the Kashiwara–Saito
+  characterization of `B(∞)` through `*` and the `Ψᵢ` of 3.5; the almost orthonormality of the
+  `G(b)⁻u_λ` for Lusztig's form on `V(λ)` (1.4); Kashiwara's Weyl group action on normal crystals
+  (Banff §11) beyond the string reflections in Tau Ceti; Demazure crystals (Banff §12.4); affine
+  crystals of level zero, perfect crystals and Kirillov–Reshetikhin crystals (Banff §6); quantum
+  groups at roots of unity; the canonical basis of `U̇` (Lusztig 1993, Chapters 25–26) and,
+  through it, the filtration of based modules by isotypic type and the homomorphism
+  `V(λ₁ + ⋯ + λ_ℓ) → V(λ₁) ⊗ ⋯ ⊗ V(λ_ℓ)` of based modules beyond finite type (Bao–Wang 2016, Remark 2.10 and
+  Proposition 2.11); positivity of the canonical bases of tensor products in symmetric type
+  (Bao–Wang 2016, Theorem 2.12(2)–(3)), which rests on Webster's categorification of tensor
+  products and the geometry of KLR algebras and belongs with that categorification
   (TensorProductAlgebrasAndKnotHomology).
 
 ## Exact supplier contracts
