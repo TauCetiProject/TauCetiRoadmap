@@ -61,10 +61,9 @@ FreeGroupsAndLimitGroups supplies graphs of groups and Bass–Serre trees for th
 theorems; FinitenessAndDualityOfGroups supplies the finiteness types that the Rips complex realizes;
 PolyhedralAndCubicalComplexesDictionary supplies the string metric of the Cayley graph. It feeds
 RelativelyHyperbolicGroupsAndDehnFilling (convergence groups, quasiconvexity, height, the induced
-peripheral structure), GeometricallyFiniteKleinianGroups (boundaries and limit sets),
+peripheral structure), GeometricallyFiniteKleinianGroups (boundaries and limit sets), and
 CATZeroCubeComplexes and the cubulation roadmaps (quasiconvex subgroups, ping-pong, combination
-theorems), and CubulatedHyperbolicGroupsAreVirtuallySpecial (malnormal cores, Agol's Lemma 4.1 and
-Theorem 3.1).
+theorems).
 
 Layer 1 treats coarsely geodesic spaces, proves the Švarc–Milnor lemma, builds the Cayley graph as a
 geodesic space, and treats commensurable groups and undistorted subgroups. Layer 2 develops the
@@ -103,11 +102,12 @@ theorems.
 - **Hyperbolic spaces and groups in Lean.** The names follow the open Mathlib pull requests
   mathlib4#43723 (`Metric.IsHyperbolicWith`, `Metric.IsHyperbolic`) and mathlib4#44339
   (`Group.Generators.IsHyperbolicWith P δ`, which is `Metric.IsHyperbolicWith` for the word metric
-  of `P` installed by `letI := P.normedGroup`, and the class `Group.IsHyperbolic G`: some `P :
-  Group.Generators G (Fin n)` and `δ` with `P.IsHyperbolicWith δ`). Their bodies are those of the
-  Dictionary's §§3.1 and 4.1. `Group.Generators.normedGroup` is a definition, not an instance, so no
-  word metric is ever a global instance on `G`; statements about one family write `P.wordLength (g⁻¹
-  * h)` or install the metric locally. "A `δ`-hyperbolic group" means a group with a finite
+  of `P`, and the class `Group.IsHyperbolic G`: some `P : Group.Generators G (Fin n)` and `δ` with
+  `P.IsHyperbolicWith δ`). Their bodies are those of the Dictionary's §§3.1 and 4.1.
+  `Group.Generators.normedGroup` is a definition, not an instance, so, as in the Dictionary's
+  conventions, the word metric of `P` lives on a type synonym of `G` (`WordMetric P` in
+  `Suggested.lean`) and is never an instance on `G` itself; statements about one family write
+  `P.wordLength (g⁻¹ * h)` or use that synonym. "A `δ`-hyperbolic group" means a group with a finite
   generating family `P` and `P.IsHyperbolicWith δ`, the family being part of the data.
 - **Word metrics are left invariant.** `G` acts on `(G, d_P)` by left multiplication, isometrically;
   Cayley graph edges are right multiplication by a generator (Dictionary §1.4). Witness: in the free
@@ -157,8 +157,8 @@ by an `r`-chain of length at most `L·d(x, x') + C`. Prove:
   0)`-coarsely geodesic, through the prefixes of a geodesic word (Mathlib
   `Group.Generators.exists_isGeodesic`).
 
-The definitions are those of QuasiIsometries (TauCetiRoadmap pull request #6800, §2.1), restated
-with the Dictionary's real constants `L ≥ 1`, `C ≥ 0`.
+The definitions follow the chains and coarsely geodesic spaces of QuasiIsometries, restated with
+the Dictionary's real constants `L ≥ 1`, `C ≥ 0`.
 
 **Checks.**
 
@@ -188,8 +188,8 @@ gB ∩ B ≠ ∅}`. Then
 
 In particular this holds for geodesic `X` (1.1). The section is self-contained: it uses the
 Dictionary, 1.1 and Tau Ceti only. (DK18, Theorem 8.37, for proper geodesic spaces and properly
-discontinuous actions; BH I.8.19, for length spaces; QuasiIsometries, pull request #6800, §§4.2–4.3,
-whose coarsely geodesic form this is.) Proved here.
+discontinuous actions; BH I.8.19, for length spaces; the coarsely geodesic form is that of
+QuasiIsometries.) Proved here.
 
 Route. Given `g`, take an `r`-chain `x₀ = y₀, …, yₙ = g x₀` with `n ≤ L·d(x₀, g x₀) + C` and `gᵢ`
 with `d(gᵢ x₀, yᵢ) ≤ R`, `g₀ = 1`, `gₙ = g`. Then `d(x₀, gᵢ₋₁⁻¹gᵢ x₀) ≤ 2R + r`, so `gᵢ₋₁⁻¹gᵢ x₀ ∈ B
@@ -209,8 +209,10 @@ bi-Lipschitz (Dictionary §1.4).
   y|`, isometrically, metrically properly and coboundedly, that space is coarsely connected, and the
   orbit map from `ℤ` with the family `(1)` is not a quasi-isometric embedding. The same happens on
   `ℤ` with the metric `log(1 + |m − n|)`, which is not coarsely geodesic.
-- Coarse connectedness is needed for generation: `ℤ × ℤ/2` acts on `ℝ × {0, 3}` (Euclidean metric)
-  by translation and swap, coboundedly with `R = 1`, and for `r = 1` the set `S` lies in `ℤ × {0}`.
+- Coarse connectedness is needed for generation: `ℤ × ℤ/2` acts on `ℝ × {0, 4}` (Euclidean metric)
+  by translation and swap, coboundedly with `R = 1`; the space is not `1`-coarsely connected, and
+  for `r = 1` the ball `B = B̄((0, 0), 3)` misses `ℝ × {4}`, so `S = {(n, 0) : |n| ≤ 6}`, which does
+  not generate.
 - Nonemptiness is needed: every group, finitely generated or not, satisfies the other hypotheses on
   the empty space.
 
@@ -219,22 +221,23 @@ bi-Lipschitz (Dictionary §1.4).
 
 ### 1.3 The Cayley graph as a geodesic space
 
-For a generating family `P : Group.Generators G ι` let `cayleySerreGraph P` be the Tau Ceti
+For a generating family `P : Group.Generators G ι` let its *Cayley Serre graph* be the Tau Ceti
 `TauCeti.SerreGraph` with vertices `G` and darts `G × ι × Bool`, the dart `(g, i, b)` going from `g`
 to `g·(P i)^{±1}` (the sign `+` for `b = true`), with reverse `(g·(P i)^{±1}, i, !b)`. Its cube
-complex of dimension at most `1` (PolyhedralAndCubicalComplexesDictionary, open pull request #6414,
-§4.1, which identifies Serre graphs with cube complexes of dimension at most `1`), with the string
-metric of that pull request's §§2.2 and 7.3 (on a complex of dimension at most `1` its `d₁` and `d₂`
-agree), is the *Cayley realization* `X_P`. Prove:
+complex of dimension at most `1` (PolyhedralAndCubicalComplexesDictionary §4.1, which identifies
+Serre graphs with cube complexes of dimension at most `1`), with the string metric of its §§2.2 and
+7.3 (on a complex of dimension at most `1` its `d₁` and `d₂` agree), is the *Cayley realization*
+`X_P`. Prove:
 
 - `X_P` is a metric space and a geodesic space (`TauCeti.IsGeodesicSpace`): a point on a unit edge
   with ends `u, u'` at parameter `s` is at distance `s` from `u` and `1 − s` from `u'`, and the
   distance between points `p, q` on edges with ends `{u, u'}`, `{v, v'}` is the least of `d(p, a) +
   |a⁻¹b|_P + d(b, q)` over `a ∈ {u, u'}`, `b ∈ {v, v'}`, and, on a common edge, the difference of
   parameters; a geodesic is an edge path between the minimizing ends with the two partial edges;
-- the vertex map `G → X_P` is an isometric embedding of `(G, d_P)`, by #6414 §7.3 (on vertices the
-  string metric is the combinatorial distance) and Dictionary §1.4 (`dist_cayleySimpleGraph`; loops,
-  from `P i = 1`, and parallel edges change no distance), and its image is `½`-dense;
+- the vertex map `G → X_P` is an isometric embedding of `(G, d_P)`, by
+  PolyhedralAndCubicalComplexesDictionary §7.3 (on vertices the string metric is the combinatorial
+  distance) and Dictionary §1.4 (`dist_cayleySimpleGraph`; loops, from `P i = 1`, and parallel edges
+  change no distance), and its image is `½`-dense;
 - `X_P` is proper when `ι` is finite (the graph is locally finite), and not proper when infinitely
   many `P i` are distinct;
 - `G` acts on `X_P` by left multiplication on vertices and darts, isometrically; for finite `ι` the
@@ -248,8 +251,8 @@ agree), is the *Cayley realization* `X_P`. Prove:
   ∂X_P` (sequences at bounded distance are equivalent, Dictionary §3.2), a homeomorphism of
   bordifications restricted to the boundary.
 
-(BH I.1.9, for graphs with unit edges.) HyperbolicGroups (pull request #6802, §2.1) builds the same
-space for simple graphs directly, as prior art. Proved here.
+(BH I.1.9, for graphs with unit edges.) HyperbolicGroups builds the same space for simple graphs
+directly, as prior art. Proved here.
 
 **Checks.**
 
@@ -261,7 +264,7 @@ space for simple graphs directly, as prior art. Proved here.
 - For `ℤ` with the family `(n)_{n ∈ ℕ}`, the closed unit ball about `0` contains infinitely many
   edges and is not compact.
 
-*Needs:* §1.2; PolyhedralAndCubicalComplexesDictionary (pull request #6414) §§2.2, 4.1, 7.3;
+*Needs:* §1.2; PolyhedralAndCubicalComplexesDictionary §§2.2, 4.1, 7.3;
 CoarseGeometryOfGroupsDictionary §§1.4, 2.2, 3.1, 3.2, 3.3; Tau Ceti `TauCeti.SerreGraph`,
 `TauCeti.IsGeodesicSpace`; Mathlib `ProperSpace`.
 
@@ -287,7 +290,7 @@ Prove, for groups with finite generating families:
   rank `k + 1` by Schreier's index formula (Tau Ceti
   `Subgroup.rank_sub_one_eq_index_mul_rank_sub_one`); apply the first item.
 
-The last two items are those of QuasiIsometries (pull request #6800, §§5.3–5.4).
+The last two items follow QuasiIsometries.
 
 **Checks.**
 
@@ -302,7 +305,7 @@ Tau Ceti `Subgroup.rank_sub_one_eq_index_mul_rank_sub_one`.
 
 ### 1.5 Undistorted subgroups
 
-Define `Subgroup.IsUndistorted H` for a subgroup `H` of a finitely generated group `G`: `H` is
+Define `IsUndistorted H` for a subgroup `H` of a finitely generated group `G`: `H` is
 finitely generated and, for some (equivalently every, by Dictionary §1.4) finite generating families
 `T` of `H` and `P` of `G`, the inclusion `(H, d_T) → (G, d_P)` is a quasi-isometric embedding; by
 Dictionary §1.4 the upper bound is automatic, so the condition is `|h|_T ≤ L |h|_P + C` for `h ∈ H`.
@@ -341,7 +344,9 @@ needs 1.4.
 
 Throughout, `X` is a geodesic pseudometric space. Geodesics are Tau Ceti's geodesic segments read on
 `[0, 1]`, or their unit-speed reparametrizations of Dictionary §1.3; a geodesic triangle is as in
-Dictionary §3.1.
+Dictionary §3.1. Rips constants are nonnegative, `δ ≥ 0`: for `δ < 0` the set
+`Metric.cthickening δ Y` is the closure of `Y`, so `ℝ`, whose triangles are degenerate, would be
+Rips `δ`-hyperbolic for every `δ`.
 
 ### 2.1 Thin triangles, insize and tripods
 
@@ -349,21 +354,36 @@ For a geodesic triangle with vertices `x, y, z` the *internal points* are the po
 `o_x ∈ [y, z]`, `o_y ∈ [z, x]` with `d(x, o_z) = d(x, o_y) = (y|z)_x` and similarly at `y` and `z`;
 the *insize* is the diameter of `{o_x, o_y, o_z}`; the triangle is *`δ`-thin* if the tripod map to
 the comparison tripod (the metric tree with legs `(y|z)_x, (x|z)_y, (x|y)_z`) has fibres of diameter
-at most `δ`. Define `IsThinHyperbolicWith X δ` (all geodesic triangles `δ`-thin) and
-`IsInsizeHyperbolicWith X δ` (all insizes at most `δ`). Prove that in a geodesic space the four
-conditions are equivalent with linear changes of constant: slim, thin and insize hyperbolicity each
-imply the others with constants linear in `δ`, and Dictionary §§3.1 and 3.3 already relate slim
-triangles to Gromov's inequality (BH III.H.1.17, whose constants are the ones pinned; DK18, Lemma
-11.57 and Proposition 11.58 for the tripod approximation).
+at most `δ`. Call `X` *thin-hyperbolic* with constant `δ` when all its geodesic triangles are
+`δ`-thin, and *insize-hyperbolic* with constant `δ` when all their insizes are at most `δ`. Prove,
+for a geodesic space and `δ ≥ 0`, that the four conditions are equivalent, with these constants
+(BH III.H.1.17 for the equivalence):
+
+- `δ`-thin triangles are `δ`-slim and have insize at most `δ`, directly from the definitions;
+- if all geodesic triangles have insize at most `δ`, all are `2δ`-thin. Route: for `a ∈ [x, y]` with
+  `d(x, a) ≤ (y|z)_x`, the triangle with sides `[x, a] ⊆ [x, y]`, `[x, z]` and any `[a, z]` has
+  `(a|z)_x ≥ d(x, a) − δ/2`, since `d(a, z) ≤ d(a, o_z) + δ + d(o_y, z)`; its insize then puts `a`
+  within `2δ` of the point of `[x, z]` at distance `d(x, a)` from `x`;
+- if all geodesic triangles are `δ`-slim, all have insize at most `6δ` and are `14δ`-thin (DK18,
+  Lemma 11.57 and Proposition 11.58);
+- slim triangles and Gromov's inequality are related by Dictionary §§3.1 and 3.3, with the factor
+  `3` in each direction.
 
 Prove also, for a Rips `δ`-hyperbolic geodesic space: `(x|y)_p ≤ d(p, [x, y]) ≤ (x|y)_p + 2δ` for
-every geodesic `[x, y]` (DK18, Lemma 11.22; the first inequality holds in every geodesic space).
+every geodesic `[x, y]` (`infDist_geodesic_le`; DK18, Lemma 11.22; the first inequality holds in
+every geodesic space).
 
 **Checks.**
 
 - In `ℝ` every triangle is `0`-thin with insize `0`.
 - In a metric tree the internal points coincide (the centre of the tripod), so insize is `0`; in a
   Euclidean equilateral triangle of side `s` the insize is `s/2`, unbounded in `s`.
+- The upper bound on `d(p, [x, y])` needs a geodesic space: in `ℝ²`, the set
+  `{(1, 1)} ∪ [(0, 0), (2, 0)]` with the induced metric has no geodesic leaving the isolated point,
+  so it is Rips `0`-hyperbolic, while `p = (1, 1)`, `x = (0, 0)`, `y = (2, 0)` give
+  `d(p, [x, y]) = 1 > √2 − 1 = (x|y)_p`.
+- It needs `δ ≥ 0`: with `Metric.cthickening`, `ℝ` is Rips `(−1)`-hyperbolic, and there
+  `d(p, [x, y]) = (x|y)_p`, which exceeds `(x|y)_p − 2`.
 
 *Needs:* CoarseGeometryOfGroupsDictionary §§3.1, 3.3; Tau Ceti `TauCeti.IsGeodesicSegment`,
 `TauCeti.IsGeodesicSpace`.
@@ -393,10 +413,10 @@ For a Rips `δ`-hyperbolic geodesic space prove:
 
 ### 2.3 Quasiconvex subsets and nearest-point projections
 
-A subset `Y ⊆ X` is *`R`-quasiconvex* (`IsQuasiconvexSet Y R`) if every geodesic with endpoints in
-`Y` lies in `Metric.cthickening R Y` (DK18, Definition 11.47). This is the set-level notion; the
-Dictionary's `IsQuasiconvex P H K` is the subgroup notion through the vertices of geodesic words,
-and 8.1 compares them. Prove, for a Rips `δ`-hyperbolic geodesic space:
+A subset `Y ⊆ X` is *`R`-quasiconvex* if every geodesic with endpoints in `Y` lies in
+`Metric.cthickening R Y` (DK18, Definition 11.47). This is the set-level notion; the Dictionary's
+`IsQuasiconvex P H K` is the subgroup notion through the vertices of geodesic words, and 8.1
+compares them. Prove, for a Rips `δ`-hyperbolic geodesic space:
 
 - balls are `δ`-quasiconvex; geodesics are `0`-quasiconvex; the union of an `R₁`- and an
   `R₂`-quasiconvex set that meet is `(R₁ + R₂ + δ)`-quasiconvex; the union of the geodesics with
@@ -450,7 +470,7 @@ Prove:
   triangle lies in a vertical half-plane, where the previous item and Dictionary §3.3 apply.
 
 This section takes the elementary proof for `ℍ`, and the tree, ultrametric and free group items,
-from HyperbolicGroups (TauCetiRoadmap pull request #6802, §§1.2 and 2.3), as prior art.
+from HyperbolicGroups, as prior art.
 
 **Checks.**
 
@@ -476,8 +496,8 @@ Dictionary Layer 3 and Tau Ceti geodesic segments. 2.2 and 2.3 need 2.1; 2.4 nee
 
 ## Layer 3: quasi-geodesics
 
-`X` is a geodesic pseudometric space that is Rips `δ`-hyperbolic. Quasi-geodesics are the
-Dictionary's (§1.3), not assumed continuous.
+`X` is a geodesic pseudometric space that is Rips `δ`-hyperbolic, with `δ ≥ 0` (Layer 2).
+Quasi-geodesics are the Dictionary's (§1.3), not assumed continuous.
 
 ### 3.1 Taming quasi-geodesics
 
@@ -546,15 +566,16 @@ A *`k`-local geodesic* is a map `c : [a, b] → X` with `d(c s, c t) = |s − t|
 k`; a *`k`-local `(L, C)`-quasi-geodesic* satisfies the quasi-geodesic inequalities for `|s − t| ≤
 k`. Prove:
 
-- *Local geodesics* (`IsLocalGeodesic.isQuasiGeodesic`): if `k > 8δ` then every `k`-local geodesic
-  is a `((k + 4δ)/(k − 4δ), 2δ)`-quasi-geodesic and lies in the `2δ`-neighbourhood of every geodesic
-  with the same endpoints (BH III.H.1.13); with `k = 6δ`, a `(3, 4δ)`-quasi-geodesic (DK18, Theorem
-  11.45).
-- *Local quasi-geodesics* (`local_to_global`): for all `δ, L, C` there are `k` and `(L', C')` such
-  that every `k`-local `(L, C)`-quasi-geodesic in a Rips `δ`-hyperbolic geodesic space is a global
-  `(L', C')`-quasi-geodesic (Gromov 7.2.B; Coornaert–Delzant–Papadopoulos, Chapitre 3, Théorème
-  1.4). Route: apply the Morse lemma at scale `k` and the local geodesic statement to a piecewise
-  geodesic through points of `c` spaced at scale `k/2`.
+- *Local geodesics* (`IsLocalGeodesic.isQuasiIsometricEmbedding`): if `k > 8δ` then every `k`-local
+  geodesic is a `((k + 4δ)/(k − 4δ), 2δ)`-quasi-geodesic and lies in the `2δ`-neighbourhood of every
+  geodesic with the same endpoints (BH III.H.1.13); for `δ > 0` and `k = 6δ`, a
+  `(3, 4δ)`-quasi-geodesic (DK18, Theorem 11.45).
+- *Local quasi-geodesics* (`exists_isQuasiIsometricEmbedding_of_local`): for all `δ`, `L ≥ 1` and
+  `C ≥ 0` there are `k` and `(L', C')` such that every `k`-local `(L, C)`-quasi-geodesic in a Rips
+  `δ`-hyperbolic geodesic space is a global `(L', C')`-quasi-geodesic (Gromov 7.2.B;
+  Coornaert–Delzant–Papadopoulos, Chapitre 3, Théorème 1.4). Route: apply the Morse lemma at scale
+  `k` and the local geodesic statement to a piecewise geodesic through points of `c` spaced at scale
+  `k/2`.
 - *Closed local geodesics are short*: a `k`-local geodesic with `c a = c b` and `k > 8δ` has `b − a
   ≤ k` (immediate from the first item).
 
@@ -584,24 +605,25 @@ geodesic.
 
 ### 4.1 Compactness and the ray model
 
-For proper geodesic `δ`-hyperbolic `X` prove:
+For proper geodesic `X` that is Rips `δ`-hyperbolic prove the following; the constants are for the
+Rips constant, and a Gromov constant `δ'` gives the Rips constant `3δ'` (Dictionary §3.3).
 
-- *Rays reach every boundary point.* Every `ξ ∈ ∂X` is the class of `n ↦ ρ(n)` for a geodesic ray
-  `ρ` from any given base point; the Dictionary's map from asymptote classes of rays to `∂X` is a
-  bijection (DK18, Lemma 11.103), and asymptotic rays from a common point are at distance at most
-  `8δ` eventually uniformly (DK18, Lemma 11.75). Route: Arzelà–Ascoli for geodesics from `p` to `xₙ`
-  (properness), with Mathlib's `ProperSpace`.
+- *Rays reach every boundary point* (`exists_geodesicRay_mk`). Every `ξ ∈ ∂X` is the class of
+  `n ↦ ρ(n)` for a geodesic ray `ρ` from any given base point; the Dictionary's map from asymptote
+  classes of rays to `∂X` is a bijection (DK18, Lemma 11.103), and asymptotic geodesic rays `ρ₁, ρ₂`
+  from a common point satisfy `d(ρ₁(t), ρ₂(t)) ≤ 2δ` for every `t` (DK18, Lemma 11.75). Route:
+  Arzelà–Ascoli for geodesics from `p` to `xₙ` (properness), with Mathlib's `ProperSpace`.
 - *Compactness.* `X̄` is compact and `∂X` is closed in it; `X̄` is sequentially compact through the
   ray model; `X` is dense in `X̄` (DK18, Theorem 11.104 for the topology; Lemma 11.76 and Corollary
   11.79 for the neighbourhood bases).
-- *Bi-infinite geodesics.* Any two distinct points of `∂X` are joined by a geodesic line, and any
-  point of `X` and point of `∂X` by a geodesic ray (DK18, Lemma 11.74); geodesic lines with the same
-  endpoints are at Hausdorff distance at most `2δ`; ideal triangles are `5δ`-thin (DK18, Exercise
-  11.86), and the centroids of an ideal triangle form a set of diameter at most `60δ` (DK18,
-  Corollary 11.89).
-- The topology of the visual boundary through rays, with neighbourhood bases `{ρ' : d(ρ(t), ρ'(t)) ≤
-  k for t ≤ R}` (DK18, the topology `T_{x,k}` of §11.11), agrees with the Dictionary's Gromov
-  topology through the bijection (DK18, Theorem 11.104).
+- *Bi-infinite geodesics.* Any two distinct points of `∂X` are joined by a geodesic line (DK18,
+  Lemma 11.83), and any point of `X` and point of `∂X` by a geodesic ray (DK18, Lemma 11.74);
+  geodesic lines with the same endpoints are at Hausdorff distance at most `2δ` (DK18, Exercise
+  11.85); ideal triangles are `5δ`-slim (DK18, Exercise 11.86, where slim is called thin), and the
+  centroids of an ideal triangle form a set of diameter at most `60δ` (DK18, Corollary 11.89).
+- The topology of the visual boundary through rays, with neighbourhood bases
+  `{ρ' : d(ρ(t), ρ'(t)) ≤ k for t ≤ R}` (DK18, the topology `T_{x,k}` of §11.11), agrees with the
+  Dictionary's Gromov topology through the bijection (DK18, Theorem 11.104).
 
 **Checks.**
 
@@ -616,12 +638,13 @@ For proper geodesic `δ`-hyperbolic `X` prove:
 ### 4.2 Visual metrics
 
 For `X` proper geodesic `δ`-hyperbolic with base point `p`, prove: there is `ε₀ > 0` depending only
-on `δ` such that for every `0 < ε ≤ ε₀` there is a metric `ρ_ε` on `∂X` with `(3 − 2e^{2εδ'})
-e^{−ε(ξ|η)_p} ≤ ρ_ε(ξ, η) ≤ e^{−ε(ξ|η)_p}`, where `δ'` is the Gromov-form constant (BH III.H.3.21;
-Ghys–de la Harpe, Chapitre 7, §3). Its topology is the Dictionary's; in particular `∂X` is compact
-metrizable (`TopologicalSpace.MetrizableSpace`, `CompactSpace`). Changing `p` changes `ρ_ε` by a
-bi-Lipschitz map. Route: the chain construction `ρ_ε(ξ, η) = inf Σ e^{−ε(ξᵢ|ξᵢ₊₁)_p}` and the lower
-bound by induction on chain length.
+on `δ` such that for every `0 < ε ≤ ε₀` there is a metric `ρ_ε` on `∂X` with
+`(3 − 2e^{2εδ'}) e^{−ε(ξ|η)_p} ≤ ρ_ε(ξ, η) ≤ e^{−ε(ξ|η)_p}`, where `δ'` is the Gromov-form constant
+(`exists_isVisualMetric`; BH III.H.3.21; Ghys–de la Harpe, Chapitre 7, §3). Its topology is the
+Dictionary's; in particular `∂X` is compact metrizable (`TopologicalSpace.MetrizableSpace`,
+`CompactSpace`; `compactSpace_gromovBoundary`). Changing `p` changes `ρ_ε` by a bi-Lipschitz map.
+Route: the chain construction `ρ_ε(ξ, η) = inf Σ e^{−ε(ξᵢ|ξᵢ₊₁)_p}` and the lower bound by induction
+on chain length.
 
 **Checks.**
 
@@ -633,12 +656,12 @@ bound by induction on chain length.
 
 ### 4.3 Boundary extension of quasi-isometries
 
-Prove `QuasiIsometry.boundaryHomeomorph`: a quasi-isometry `f : X → Y` between proper geodesic
-hyperbolic spaces induces a homeomorphism `f_∞ : ∂X → ∂Y`, sending the class of `(xₙ)` to the class
-of `(f xₙ)`, such that `f ∪ f_∞ : X̄ → Ȳ` is continuous at every boundary point; `(g ∘ f)_∞ = g_∞ ∘
-f_∞`, close maps have equal extensions, and `id_∞ = id` (DK18, Theorem 11.108). The same
-construction extends a quasi-isometric embedding `f : X → Y` to a continuous injection `f_∞ : ∂X →
-∂Y`, a topological embedding as `∂X` is compact (BH III.H.3.9). Consequences:
+Prove `exists_boundaryEquiv_of_isQuasiIsometry`: a quasi-isometry `f : X → Y` between proper
+geodesic hyperbolic spaces induces a homeomorphism `f_∞ : ∂X → ∂Y`, sending the class of `(xₙ)` to
+the class of `(f xₙ)`, such that `f ∪ f_∞ : X̄ → Ȳ` is continuous at every boundary point;
+`(g ∘ f)_∞ = g_∞ ∘ f_∞`, close maps have equal extensions, and `id_∞ = id` (DK18, Theorem 11.108).
+The same construction extends a quasi-isometric embedding `f : X → Y` to a continuous injection
+`f_∞ : ∂X → ∂Y`, a topological embedding as `∂X` is compact (BH III.H.3.9). Consequences:
 
 - the boundary `∂G` of a hyperbolic group does not depend on the finite generating family: for
   finite `P, Q` the identity on vertices is a `G`-equivariant quasi-isometry `X_P → X_Q` (1.3,
@@ -652,15 +675,15 @@ Route. The extended Gromov product satisfies `(f x | f y)_{f p} ≥ L⁻¹(x|y)_
 depending on `δ, L, C`, by the Morse lemma applied to geodesic triangles (DK18, proof of Theorem
 11.108).
 
+TeichmullerGeometry §5.2 (cocompact surface groups acting on `ℍ`) and GeometricTopology §7.2
+(Mostow rigidity, through its own Morse lemma in `ℍⁿ`) extend equivariant quasi-isometries to the
+boundary circle and sphere by their own arguments; their extensions are special cases of the one
+here, with the equivariance given by the functoriality.
+
 **Checks.**
 
 - `n ↦ n` is a quasi-isometry `ℤ → ℝ` and its extension is the identity of the two-point boundary;
   `x ↦ −x` on `ℝ` swaps the two points.
-- TeichmullerGeometry §5.2 applies this to an isomorphism of cocompact surface groups, obtaining an
-  equivariant homeomorphism of `S¹` with `φ ∘ γ = α(γ) ∘ φ`; that equivariance is the functoriality
-  stated here applied to the orbit maps.
-- GeometricTopology §7.2 (Mostow rigidity) extends equivariant quasi-isometries of `ℍⁿ` to `Sⁿ⁻¹`
-  through this statement and 4.5.
 
 *Needs:* §§1.2, 1.3, 3.2, 4.1; CoarseGeometryOfGroupsDictionary §§1.2, 3.2, 4.3.
 
@@ -708,14 +731,18 @@ Prove:
 - *Trees.* For a locally finite simplicial tree with unit edges, viewed through its vertex set with
   the graph metric (Mathlib `SimpleGraph.dist`), `∂T` is the set of ends (Dictionary §1.5, Mathlib
   `SimpleGraph.end`), homeomorphically for the end topology.
-- *Free groups.* For `n ≥ 2`, `∂(FreeGroup (Fin n))` is homeomorphic to the Cantor set
-  (`Cardinal`-free form: a nonempty compact metrizable perfect totally disconnected space, by
-  Brouwer's characterization, which is stated here as a target for compact metrizable spaces).
-- *Hyperbolic space.* For `n ≥ 2`, the boundary of Tau Ceti's upper half-space
-  `TauCeti.UpperHalfSpace (EuclideanSpace ℝ (Fin (n − 1)))` (2.4) is homeomorphic to `OnePoint
-  (EuclideanSpace ℝ (Fin (n − 1)))`, a geodesic ray from `(0, 1)` ending at the boundary point `(x,
-  0)` or, for the vertical ray, at `∞`; with Mathlib's `onePointEquivSphereOfFinrankEq` this is `∂ℍⁿ
-  ≃ₜ Sⁿ⁻¹`. For `n = 2` it is stated for Mathlib's `UpperHalfPlane`, as `∂ℍ ≃ₜ OnePoint ℝ`.
+- *Free groups* (`nonempty_homeomorph_wordBoundary_freeGroup`). For `n ≥ 2`, `∂(FreeGroup (Fin n))`
+  is homeomorphic to the Cantor set (`Cardinal`-free form: a nonempty compact metrizable perfect
+  totally disconnected space, by Brouwer's characterization, which is stated here as a target for
+  compact metrizable spaces).
+- *Hyperbolic space* (`nonempty_homeomorph_gromovBoundary_upperHalfSpace`). For every `n`, the
+  boundary of Tau Ceti's upper half-space `TauCeti.UpperHalfSpace (EuclideanSpace ℝ (Fin n))`, the
+  model of `ℍⁿ⁺¹` (2.4), is homeomorphic to `OnePoint (EuclideanSpace ℝ (Fin n))` for every visual
+  metric, a geodesic ray from `(0, 1)` ending at the boundary point `(x, 0)` or, for the vertical
+  ray, at `∞`; with Mathlib's `onePointEquivSphereOfFinrankEq` this is `∂ℍⁿ⁺¹ ≃ₜ Sⁿ`. For `n = 0`
+  the space is isometric to `ℝ` and both sides have two points. The plane is also stated for
+  Mathlib's `UpperHalfPlane` (`nonempty_homeomorph_gromovBoundary_upperHalfPlane`), as
+  `∂ℍ ≃ₜ OnePoint ℝ`.
 - *Cocompact groups.* A group acting by isometries, properly discontinuously and cocompactly on `ℍⁿ`
   is hyperbolic with boundary `Sⁿ⁻¹` (1.2, 4.3, 5.1); in particular the fundamental group of a
   closed hyperbolic manifold, whose deck group action GeometricTopology §7.1 supplies.
@@ -748,7 +775,7 @@ Layer 3 and Dictionary §3.2. 4.2 needs 4.1; 4.3 needs 4.1 and Layer 1; 4.4 need
 
 Prove:
 
-- `Group.isHyperbolic_iff`: for every finite generating family `P` of `G`, `Group.IsHyperbolic G`
+- `isHyperbolicGroup_iff`: for every finite generating family `P` of `G`, `Group.IsHyperbolic G`
   iff `P.IsHyperbolicWith δ` for some `δ`; the Dictionary's §4.1 form (some finite generating set)
   is equivalent. Route: `(G, d_P)` and `X_P` are hyperbolic together (1.3, transfer); for finite `P,
   Q` the spaces `X_P` and `X_Q` are quasi-isometric geodesic spaces (1.3, Dictionary §1.4), so 3.3
@@ -770,23 +797,33 @@ Prove:
 
 ### 5.2 Dehn presentations and the linear isoperimetric inequality
 
-For a presentation `P : Group.Presentation G ι` (Mathlib) define `P.IsDehn`: every nontrivial
-reduced word `w ∈ P.lift.ker` contains a subword `u` such that `u v⁻¹` is a cyclic conjugate of a
-relator or its inverse for some word `v` with `|v| < |u|`. Define the area of `w ∈ P.lift.ker` as
-the least `n` such that `w` is a product of `n` conjugates of relators and their inverses
-(`Presentation.area`). Prove:
+For a presentation `P : Group.Presentation G ι` (Mathlib) define `IsDehnPresentation P`: every
+nontrivial reduced word `w ∈ P.lift.ker` contains a subword `u` such that `u v⁻¹` is a cyclic
+conjugate of a relator or its inverse for some word `v` with `|v| < |u|`. Define the *area* of
+`w ∈ P.lift.ker` as the least `n` such that `w` is a product of `n` conjugates of relators and their
+inverses. Prove:
 
-- *Dehn presentations exist* (DK18, Lemma 11.150; BH III.Γ.2.6): for a `δ`-hyperbolic group with
-  finite generating family `P` and Rips constant `δ`, the relators "all words of length at most
-  `12δ` that represent `1`" (with `δ` replaced by `max δ 1`) form a finite Dehn presentation, which
-  is DK18's constant;
+- *Dehn presentations exist* (`exists_isDehnPresentation`; DK18, Lemma 11.150; BH III.Γ.2.6): for a
+  `δ`-hyperbolic group with finite generating family `P` and Rips constant `δ`, the relators "all
+  words of length at most `12δ` that represent `1`" (with `δ` replaced by `max δ 1`) form a finite
+  Dehn presentation, which is DK18's constant;
 - *linear isoperimetric inequality*: for a Dehn presentation, `area w ≤ |w|`; hence every hyperbolic
-  group is finitely presented (`Group.IsFinitelyPresented`, DK18, Corollary 11.148) and satisfies a
-  linear isoperimetric inequality for every finite presentation (DK18, Theorem 11.146, Corollary
-  11.149: changing the finite presentation changes area by a linear amount);
+  group is finitely presented (`IsHyperbolicGroup.isFinitelyPresented`, Mathlib's
+  `Group.IsFinitelyPresented`; DK18, Corollary 11.148) and satisfies a linear isoperimetric
+  inequality for every finite presentation (DK18, Theorem 11.146, Corollary 11.149: changing the
+  finite presentation changes area by a linear amount);
 - a nonempty word all of whose subwords of length at most `k` are geodesic, `k > 8δ`, represents a
   nontrivial element: its edge path in `X_P` (1.3) is a `k`-local geodesic, to which 3.4 applies
-  (this is the step behind the first item; `δ` is a Rips constant of `X_P`).
+  (this is the step behind the first item; `δ` is a Rips constant of `X_P`);
+- *the converse: linear isoperimetry gives hyperbolicity* (BH III.H.2.9; DK18, Theorem 11.181, for
+  coarsely simply connected geodesic spaces with subquadratic isoperimetric function): for all
+  `K ≥ 0` and `M ≥ 1` there is `δ` such that, for every connected graph `Γ` in which each closed
+  edge path of length `ℓ` is, up to inserting and deleting backtracking pairs of edges, a product of
+  at most `K ℓ` paths `p r p⁻¹` with `r` a closed edge path of length at most `M`, the vertex set of
+  `Γ` with its graph metric satisfies Gromov's inequality with constant `δ`. In particular a group
+  with a finite presentation whose relators have length at most `M` and whose area satisfies
+  `area w ≤ K |w|` is hyperbolic, the word metric of its generators satisfying Gromov's inequality
+  with a constant depending only on `K` and `M`.
 
 **Checks.**
 
@@ -794,16 +831,17 @@ the least `n` such that `w` is a product of `n` conjugates of relators and their
   of `ℤ/2`.
 - `⟨a, b | aba⁻¹b⁻¹⟩` is not Dehn: `aⁿbⁿa⁻ⁿb⁻ⁿ` has area `n²`.
 
-*Needs:* §§1.3, 3.4, 5.1; Mathlib `Group.Presentation`, `Group.IsFinitelyPresented`,
-`FreeGroup.reduce`, `FreeGroup.norm`.
+*Needs:* §§1.3, 3.4, 5.1; CoarseGeometryOfGroupsDictionary §3.1; Mathlib `Group.Presentation`,
+`Group.IsFinitelyPresented`, `FreeGroup.reduce`, `FreeGroup.norm`, `SimpleGraph.Walk`,
+`SimpleGraph.dist`.
 
 ### 5.3 The word and conjugacy problems
 
 For a finite generating family `P : Group.Generators G (Fin n)` of a hyperbolic group prove:
 
-- *word problem* (`Group.IsHyperbolic.computablePred_wordProd_eq_one`): the predicate `w ↦
-  P.wordProd w = 1` on `List (Fin n × Bool)` is `ComputablePred`; route: Dehn's algorithm for a Dehn
-  presentation from 5.2, which terminates since each step shortens the word;
+- *word problem* (`computablePred_wordProd_eq_one`): the predicate `w ↦ P.wordProd w = 1` on
+  `List (Fin n × Bool)` is `ComputablePred`; route: Dehn's algorithm for a Dehn presentation from
+  5.2, which terminates since each step shortens the word;
 - *conjugacy problem* (`computablePred_isConj`): the predicate `(u, v) ↦ IsConj (P.wordProd u)
   (P.wordProd v)` is `ComputablePred`; route: if `u, v` are conjugate, some conjugator has length
   bounded by a computable function of `|u| + |v|` and `δ` (BH III.Γ.2.11 for cyclically geodesic
@@ -850,13 +888,16 @@ only to enumerate vertices of cells). `G` acts on `R_d` by left multiplication, 
   Over `ℚ` these induced modules are projective, `|G_σ|` being invertible, so `G` is of type `FP`
   over `ℚ`. Over `ℤ`, a group with a finite-dimensional contractible `G`-CW complex with finite
   stabilizers and finitely many cells in each dimension is of type `FP_∞`
-  (FinitenessAndDualityOfGroups §1.2, `IsOfTypeFPn ℤ G ⊤`; Brown, *Finiteness properties of groups*,
-  Proposition 1.1, for the cellular chains; DK18, Theorem 11.211 gives type `F_∞`). A torsion-free
-  hyperbolic group acts freely, so it is of type `FL` over every commutative ring, with `cd_ℤ G ≤
-  |B(1, d)| − 1`; a virtually torsion-free hyperbolic group has finite virtual cohomological
-  dimension (FinitenessAndDualityOfGroups §§1.6, 4.1);
-- *Euler characteristics.* For a virtually torsion-free hyperbolic group, the Euler characteristic
-  of FinitenessAndDualityOfGroups §4.4 is defined; for a closed orientable surface group of genus
+  (`isOfTypeFPn_top_of_isHyperbolicGroup`: FinitenessAndDualityOfGroups §1.2, Tau Ceti
+  `TauCeti.IsOfTypeFPn ℤ G ⊤`; Brown, *Finiteness properties of groups*, Proposition 1.1, for the
+  cellular chains; DK18, Theorem 11.211 gives type `F_∞`). A torsion-free hyperbolic group acts
+  freely, so it is of type `FL` over every commutative ring (`isOfTypeFL_of_isMulTorsionFree`, Tau
+  Ceti `TauCeti.IsOfTypeFL`), with `cd_ℤ G ≤ |B(1, d)| − 1`; a virtually torsion-free hyperbolic
+  group has finite virtual cohomological dimension (FinitenessAndDualityOfGroups §§1.6, 4.1);
+- *Euler characteristics.* A virtually torsion-free hyperbolic group has finite homological type
+  (FinitenessAndDualityOfGroups §4.4: its torsion-free subgroups of finite index are of type `FL`),
+  so its Euler characteristic `χ(G)` of FinitenessAndDualityOfGroups §8.4 is `χ_ℚ(H)/[G : H]` for
+  every torsion-free subgroup `H` of finite index; for a closed orientable surface group of genus
   `g` it is `2 − 2g`.
 
 **Checks.**
@@ -869,10 +910,10 @@ only to enumerate vertices of cells). `G` acts on `R_d` by left multiplication, 
   orientation character is nontrivial, and the chain module is `ℤ[G] ⊗_{ℤ[G_σ]} ℤ_χ`, not a
   permutation module.
 
-*Needs:* §§1.3, 5.1; FinitenessAndDualityOfGroups §§1.2, 1.6, 4.1, 4.4; Tau Ceti
-`TauCeti.ripsComplex`, `AbstractSimplicialComplex.Realization`,
-`AbstractSimplicialComplex.realizationCWComplex`, `TauCeti.CWType`,
-`ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv`; Mathlib
+*Needs:* §§1.3, 5.1; FinitenessAndDualityOfGroups §§1.2, 1.6, 4.1, 4.4, 8.4; Tau Ceti
+`TauCeti.ripsComplex`, `TauCeti.IsOfTypeFPn`, `TauCeti.IsOfTypeFL`,
+`AbstractSimplicialComplex.Realization`, `AbstractSimplicialComplex.realizationCWComplex`,
+`TauCeti.CWType`, `ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv`; Mathlib
 `PreAbstractSimplicialComplex.toAbstractSimplicialComplex`, `ContractibleSpace`.
 
 ### 5.5 Finite subgroups
@@ -901,7 +942,7 @@ Free groups, `ℤ/2 ∗ ℤ/2`, `ℤ × ℤ/2`, surface groups, `ℤ²` as a non
 ### Dependencies
 
 Layers 1–4. 5.2 needs 1.3, 3.4 and 5.1; 5.3 needs 5.2; 5.4 needs 1.3, 5.1 and
-FinitenessAndDualityOfGroups Layers 1 and 4; 5.5 needs 5.1.
+FinitenessAndDualityOfGroups Layers 1, 4 and 8; 5.5 needs 5.1.
 
 ## Layer 6: elements and elementary subgroups
 
@@ -994,7 +1035,7 @@ Prove:
 
 - *independent loxodromics.* If `g, h` have infinite order and disjoint fixed-point pairs, there is
   `N` with `⟨g^N, h^N⟩` free of rank two and quasiconvex; route: north–south dynamics (6.1) and Tau
-  Ceti's ping-pong lemma `TauCeti.FreeGroup.injective_lift_of_ping_pong_pair` on `∂G`,
+  Ceti's ping-pong lemma `FreeGroup.injective_lift_of_ping_pong_pair` on `∂G`,
   quasiconvexity by 3.4 applied to the reduced words in `X_P`;
 - a non-elementary hyperbolic group contains independent loxodromics: for `g` of infinite order
   (4.4) and `h ∉ E(g)` (which exists as `E(g)` is virtually cyclic and `G` is not), `g` and `h g
@@ -1009,7 +1050,7 @@ Prove:
 - In `FreeGroup (Fin 2)`, `a` and `b` are independent with `N = 1`; `a` and `a²` are not
   independent.
 
-*Needs:* §§3.4, 4.4, 6.1, 6.3; Tau Ceti `TauCeti.FreeGroup.injective_lift_of_ping_pong_pair`,
+*Needs:* §§3.4, 4.4, 6.1, 6.3; Tau Ceti `FreeGroup.injective_lift_of_ping_pong_pair`,
 `TauCeti.not_amenable_of_injective_freeGroup`; Mathlib `FreeGroup`, `Group.IsVirtuallyCyclic`.
 
 ### Examples
@@ -1031,10 +1072,13 @@ on `distinctTriples G Y` is cocompact (Dictionary §2.1, `IsCocompactAction`) (D
 
 - *Freden, Tukia* (DK18, Theorem 11.132): for a proper geodesic hyperbolic space `X` with `|∂X| ≥ 3`
   and a geometric action of `G` on `X`, the induced action on `∂X` is a uniform convergence action.
-  Route: the coarse centre map from distinct triples to `X` (DK18, Corollary 11.89, centroids of
-  ideal triangles of diameter at most `60δ`) is equivariant and proper with bounded fibres.
-- *The converse, under a centroid hypothesis* (DK18, Theorem 11.135): if the isometric action of `G`
-  on `X` induces a uniform convergence action on `∂X`, and every point of `X` lies within a fixed
+  Route: the coarse centre map from distinct triples to `X` (DK18, Corollary 11.89: the centroids
+  of an ideal triangle form a set of diameter at most `60δ`, for a Rips constant `δ`) is equivariant
+  and proper with bounded fibres.
+- *The converse, under a centroid hypothesis* (DK18, second half of the proof of Theorem 11.132,
+  whose statement omits the hypothesis that the second Check below shows is needed; DK18, Theorem
+  11.135, is the forward direction for quasi-actions under it): if the isometric action of `G` on
+  `X` induces a uniform convergence action on `∂X`, and every point of `X` lies within a fixed
   distance `D` of a centroid of some ideal triangle, then the action on `X` is geometric.
 - Hence a non-elementary hyperbolic group acts on `∂G` as a uniform convergence group, with finite
   kernel (DK18, Corollary 11.133; 4.4, applied to `X_P`), and every point of `∂G` is conical
@@ -1123,19 +1167,28 @@ For `H ≤ G` hyperbolic, prove:
 In 7.4–7.6, `Y` is a perfect compact metrizable space with more than one point and `G` acts
 faithfully on `Y` as a uniform convergence group (Bowditch 1998). Prove:
 
-- an *annulus* is an ordered pair `A = (A⁻, A⁺)` of disjoint closed subsets of `Y` with nonempty
-  complement of their union; `G` acts on annuli. There is a `G`-invariant *annulus system* `𝒜` with
-  finitely many `G`-orbits such that every pair of distinct points of `Y` is separated by some
-  annulus of `𝒜` (Bowditch 1998, §§2–3, using cocompactness on `distinctTriples`);
-- for `x, y, z, w ∈ Y`, the number `(x y | z w)` of annuli of `𝒜` separating `{x, y}` from `{z, w}`
-  is finite whenever `x ≠ y` or `z ≠ w`, with a uniform bound on the number of annuli separating
-  three points from one (Bowditch 1998, §3).
+- an *annulus* is an ordered pair `A = (A⁻, A⁺)` of disjoint closed subsets of `Y` whose union is
+  not `Y`, with `−A = (A⁺, A⁻)`; `G` acts on annuli. Write `A < B` when `Y = int A⁻ ∪ int B⁺`, and,
+  for a set `𝒜` of annuli and closed `K, L ⊆ Y`, let `(K | L) ∈ ℕ ∪ {∞}` be the largest `n` with
+  `A₁ < ⋯ < Aₙ` in `𝒜`, `K ⊆ int A₁⁻` and `L ⊆ int Aₙ⁺`, and `(x y | z w) = ({x, y} | {z, w})`.
+  Using cocompactness on `distinctTriples`, construct a symmetric `G`-invariant *annulus system* `𝒜`
+  with finitely many `G`-orbits such that for every closed `K ⊆ Y` and `x ∉ K` some `A ∈ 𝒜` has
+  `K ⊆ int A⁻` and `x ∈ int A⁺` (Bowditch 1998, §7, Lemma 7.6);
+- for this system, `(x y | z w)` is finite when `x ≠ y` and `z ≠ w`; there is `k` such that no four
+  points have both `(x z | y w) > k` and `(x w | y z) > k`; and `(x | y z) = ∞` for distinct
+  `x, y, z` (Bowditch 1998, §6, axioms (A1)–(A3), which §7, Lemmas 7.3, 7.4 and 7.6, prove for
+  convergence actions).
 
 **Checks.**
 
-- For the free group of rank two acting on the Cantor set of ends, the cylinder sets of reduced
-  words and their complements form an annulus system, and `(x y | z w)` is the length of the common
-  segment of the two geodesics in the Cayley tree.
+- For the free group of rank two acting on its Cantor set of ends, the annuli `(U, V)`, with `U` and
+  `V` the sets of ends beyond two distinct edges at a common vertex of the Cayley tree, form a
+  symmetric invariant system with twelve `G`-orbits, one for each ordered pair of edges at `1`.
+  There `(x y | z w)` is one less than the distance between the geodesics `(x, y)` and `(z, w)` when
+  they are disjoint and `0` when they meet, and `(x | y z) = ∞` through the vertices of the ray
+  towards `x`.
+- A cylinder set of reduced words and its complement do not form an annulus: their union is all of
+  `Y`.
 
 *Needs:* §7.1; CoarseGeometryOfGroupsDictionary §§2.1, 5.1; Mathlib
 `TopologicalSpace.MetrizableSpace`, `PerfectSpace`.
@@ -1159,14 +1212,14 @@ With 7.4's setting, prove (Bowditch 1998, §§4–6):
 
 ### 7.6 Bowditch's characterization III: the group is hyperbolic
 
-Prove `isHyperbolic_of_isUniformConvergenceAction` (Bowditch 1998, Main Theorem; DK18, Theorem
-11.134): with 7.4's setting, `G` is hyperbolic and there is a `G`-equivariant homeomorphism `Y ≃ₜ
-∂G`. Route: `G` acts on the graph `Γ` of 7.5 by graph automorphisms, properly (convergence) and
-cocompactly (uniformity), so `G` is finitely generated and quasi-isometric to `Γ` (1.2, `Γ` being
-geodesic) and hyperbolic (3.3, 5.1); the map sending a triple to its points identifies `∂Γ` with
-`Y`, and 4.3 gives `Y ≃ₜ ∂G`. With 7.1 this gives the characterization: a group is non-elementary
-hyperbolic iff it acts on some perfect compact metrizable space with more than one point as a
-uniform convergence group with finite kernel.
+Prove `isHyperbolicGroup_of_isUniformConvergenceAction` (Bowditch 1998, Theorem 0.1; DK18, Theorem
+11.134): with 7.4's setting, `G` is hyperbolic and there is a `G`-equivariant homeomorphism
+`Y ≃ₜ ∂G`. Route: `G` acts on the graph `Γ` of 7.5 by graph automorphisms, properly (convergence)
+and cocompactly (uniformity), so `G` is finitely generated and quasi-isometric to `Γ` (1.2, `Γ`
+being geodesic) and hyperbolic (3.3, 5.1); the map sending a triple to its points identifies `∂Γ`
+with `Y`, and 4.3 gives `Y ≃ₜ ∂G`. With 7.1 this gives the characterization: a group is
+non-elementary hyperbolic iff it acts on some perfect compact metrizable space with more than one
+point as a uniform convergence group with finite kernel.
 
 **Checks.**
 
@@ -1256,12 +1309,13 @@ Prove for an infinite quasiconvex `H`:
 ### 8.4 Nowhere density of limit sets
 
 Prove (Halder–Sardar, Lemma 4.2 and Corollary 4.3): if `G` is non-elementary and `H` is quasiconvex
-of infinite index, then `ΛH` is nowhere dense in `∂G`; for finitely many quasiconvex subgroups `H₁,
-…, Hₘ` of infinite index and a finite `S ⊆ G`, `⋃_{g ∈ S, i} g ΛHᵢ` is nowhere dense, in particular
-a proper subset of `∂G`. Route: if `H` is finite, `ΛH = ∅`; if `H` is virtually infinite cyclic,
-`ΛH` has two points and `∂G` is perfect (4.4), so `ΛH` is nowhere dense. Otherwise `|ΛH| ≥ 3`, and
-Halder–Sardar's argument applies, by minimality (7.3), north–south dynamics of a loxodromic of `H`
-(6.1) and 8.2's last item; finite unions follow by Baire (Mathlib `BaireSpace`, compact Hausdorff).
+of infinite index, then `ΛH` is nowhere dense in `∂G`; for finitely many quasiconvex subgroups
+`H₁, …, Hₘ` of infinite index and a finite `S ⊆ G`, `⋃_{g ∈ S, i} g ΛHᵢ` is nowhere dense, in
+particular a proper subset of `∂G`. Route: if `H` is finite, `ΛH = ∅`; if `H` is virtually infinite
+cyclic, `ΛH` has two points and `∂G` is perfect (4.4), so `ΛH` is nowhere dense. Otherwise
+`|ΛH| ≥ 3`, and Halder–Sardar's argument applies, by minimality (7.3), north–south dynamics of a
+loxodromic of `H` (6.1) and 8.2's last item; finite unions follow by Baire (Mathlib `BaireSpace`,
+compact Hausdorff).
 
 **Checks.**
 
@@ -1285,9 +1339,9 @@ For `H ≤ G` (any group), elements `g₁, …, gₙ` are *essentially distinct*
 pairwise distinct. Define (GMRS, Definitions 0.1–0.3; AGM16, Definition 3.23, whose left-coset
 convention is used):
 
-- `Subgroup.height H : ℕ∞`: `0` if `H` is finite, otherwise the supremum of the `n` for which there
+- `height H : ℕ∞`: `0` if `H` is finite, otherwise the supremum of the `n` for which there
   are essentially distinct `g₁, …, gₙ` with `⋂ gᵢ H gᵢ⁻¹` infinite;
-- `Subgroup.width H : ℕ∞`: `0` if `H` is finite, otherwise the supremum of the `n` for which there
+- `width H : ℕ∞`: `0` if `H` is finite, otherwise the supremum of the `n` for which there
   are essentially distinct `g₁, …, gₙ` with `gᵢ H gᵢ⁻¹ ∩ gⱼ H gⱼ⁻¹` infinite for all `i, j`;
 - `IsAlmostMalnormal H`: `H ∩ gHg⁻¹` is finite for every `g ∉ H`; a finite family `(H₁, …, Hₘ)` is
   an *almost malnormal collection* if `Hᵢ ∩ g Hⱼ g⁻¹` is finite unless `i = j` and `g ∈ Hᵢ`.
@@ -1387,7 +1441,7 @@ Layer 8. 9.1 needs only Tau Ceti and Mathlib; 9.2 needs 9.1 and Layer 8; 9.3 nee
 
 ### 10.1 Ping-pong for quasiconvex subgroups
 
-Prove `isQuasiconvex_sup_of_far` (Gitik's ping-pong): for all `δ, K` there is `C(δ, K)` such that if
+Prove `gitik_ping_pong` (Gitik's ping-pong): for all `δ, K` there is `C(δ, K)` such that if
 `A, B` are `K`-quasiconvex subgroups, `L = A ∩ B`, and every element of `(A ∖ L) ∪ (B ∖ L)` is at
 `d_P`-distance more than `C` from `L`, then the natural map `A ∗_L B → G` is injective and its image
 `⟨A, B⟩` is quasiconvex (Gitik, *Ping-pong on negatively curved groups*, main theorem, in this
@@ -1442,13 +1496,14 @@ Graphs of groups, their fundamental groups and Bass–Serre trees are FreeGroups
 
 ### 11.1 Quasi-isometrically embedded vertex groups
 
-Prove (AGM16, Lemma 3.20): if a finitely generated group `G` is the fundamental group of a finite
-graph of groups with finitely generated vertex and edge groups whose edge groups are
-quasi-isometrically embedded in `G`, then the vertex groups are quasi-isometrically embedded in `G`.
-Route: a geodesic word in `G` between two points of a vertex group `A_v` follows a path in the
-Bass–Serre tree (FreeGroupsAndLimitGroups §4.7) that leaves and returns to the vertex `v` through
-edge cosets; replace each excursion by a quasi-geodesic in the edge group, of comparable length by
-the edge hypothesis. No hyperbolicity is used.
+Prove `isUndistorted_range_of_of_isUndistorted_edge` (AGM16, Lemma 3.20): if a finitely generated
+group `G` is the fundamental group of a finite graph of groups whose edge groups are
+quasi-isometrically embedded in `G` (in particular finitely generated), then the vertex groups are
+finitely generated and quasi-isometrically embedded in `G`. Route: a geodesic word in `G` between
+two points of a vertex group `A_v` follows a path in the Bass–Serre tree (FreeGroupsAndLimitGroups
+§4.7) that leaves and returns to the vertex `v` through edge cosets; replace each excursion by a
+quasi-geodesic in the edge group, of comparable length by the edge hypothesis. No hyperbolicity is
+used.
 
 **Checks.**
 
@@ -1474,8 +1529,8 @@ outside the maximal tree. Prove, inside `X_P` (1.3):
   for the path metric of `T`, and the preimages of vertices are the vertex spaces;
 - *normal forms.* An edge path in `X_P` projects to a path in `T`, and a geodesic of `X_P` projects
   to a path without backtracking; a word in `P` is reduced in the sense of Britton (Mathlib
-  `HNNExtension.ReducedWord`, Monoid.PushoutI normal forms; FreeGroupsAndLimitGroups §4.5) iff its
-  projection has no backtracking.
+  `HNNExtension.NormalWord.ReducedWord`, Monoid.PushoutI normal forms; FreeGroupsAndLimitGroups
+  §4.5) iff its projection has no backtracking.
 
 This is the space on which Bestvina–Feighn's argument runs, built here from `X_P` and the Bass–Serre
 tree; the general theory of graphs of spaces is CubicalHierarchiesAndCombination's and is not used.
@@ -1520,8 +1575,8 @@ every `ρ` there is `H(ρ)` with every `ρ`-thin hallway of length `2m` with `|�
 
 ### 11.4 The Bestvina–Feighn combination theorem
 
-Prove `isHyperbolic_of_hallways_flare` (Bestvina–Feighn 1992, the main theorem, with the 1996
-addendum): in 11.2's setting, if the vertex groups are hyperbolic, the edge groups are
+Prove the Bestvina–Feighn combination theorem (Bestvina–Feighn 1992, the main theorem, with the
+1996 addendum): in 11.2's setting, if the vertex groups are hyperbolic, the edge groups are
 quasi-isometrically embedded in the adjacent vertex groups, and hallways flare (11.3), then `G` is
 hyperbolic. The proof is split into the following targets.
 
@@ -1569,8 +1624,10 @@ vacuously for `H(ρ)` large.
 
 - The double of the fundamental group of a closed orientable surface of genus `g ≥ 2` along a
   maximal cyclic subgroup (malnormal and quasiconvex, 6.3) is hyperbolic.
-- `ℤ ∗_ℤ ℤ` with both inclusions the identity is `ℤ`, hyperbolic, though `C` is not almost malnormal
-  in either factor: the corollary's hypothesis is sufficient, not necessary.
+- The almost malnormality hypothesis cannot be dropped: in `ℤ ∗_{2ℤ} ℤ = ⟨a, b | a² = b²⟩`, the
+  fundamental group of the Klein bottle, the edge group `⟨a²⟩` has finite index in each factor,
+  hence is quasiconvex in both, and is almost malnormal in neither (`a` normalizes it); the group
+  contains `ℤ² = ⟨a², ab⁻¹⟩` and is not hyperbolic (6.2).
 
 *Needs:* §§6.3, 8.1, 9.1, 11.4; FreeGroupsAndLimitGroups §§4.7, 4.9.
 
@@ -1578,9 +1635,11 @@ vacuously for `H(ρ)` large.
 
 Prove:
 
-- (Mitra, *Height in splittings of hyperbolic groups*, Theorem 4.6) if `G` is hyperbolic and splits
-  as `A ∗_C B` or `A ∗_C` with `A, B, C` hyperbolic and the inclusions of `C` quasi-isometric
-  embeddings, then `C` is quasiconvex in `G` iff `C` has finite height in `G`;
+- (`exists_isQuasiconvex_base_iff_height_lt_top` for amalgams and
+  `exists_isQuasiconvex_hnn_iff_height_lt_top` for HNN extensions; Mitra, *Height in splittings of
+  hyperbolic groups*, Theorem 4.6) if `G` is hyperbolic and splits as `A ∗_C B` or `A ∗_C` with
+  `A, B, C` hyperbolic and the inclusions of `C` quasi-isometric embeddings, then `C` is quasiconvex
+  in `G` iff `C` has finite height in `G`;
 - (Kapovich 2001; AGM16, Lemma 3.20 with 8.1) in the situations of 11.5, the edge groups have finite
   height (they are almost malnormal or acylindrically embedded), hence are quasiconvex in `G`, and
   the vertex groups are quasiconvex in `G` by 11.1 and 8.1.
@@ -1620,18 +1679,8 @@ Layers 1, 2, 3, 5, 6, 8 and 9; FreeGroupsAndLimitGroups Layer 4. 11.2 needs 1.3;
 - **RightAngledArtinGroupsAndSpecialCubeComplexes**: quasiconvexity and height (Layers 8–9).
 - **CubicalHierarchiesAndCombination**: combination theorems and quasiconvexity of vertex groups
   (Layer 11).
-- **CubulatedHyperbolicGroupsAreVirtuallySpecial**: the malnormal core and induced peripheral
-  structure (9.4, Agol Definition A.5), finite height (9.2, Agol Corollary A.33), conjugate free
-  products (10.2, Agol Lemma 4.1), Bestvina–Feighn and quasiconvexity of vertex groups (11.4–11.6,
-  Agol Theorem 3.1, AGM16 Lemma 3.20).
-- **SurfaceSubgroupsOfHyperbolicThreeManifolds**, **SeifertFiberedSpacesAndGraphManifolds**,
-  **HyperbolizationOfHakenManifolds**: hyperbolic groups, quasiconvexity and boundaries as
-  vocabulary with theorems (Layers 4–8).
-- **TeichmullerGeometry** (§5.2) and **GeometricTopology** (§7.2, Mostow rigidity): boundary
-  extension of equivariant quasi-isometries (4.3) and the boundaries of `ℍⁿ` and surface groups
-  (4.5).
-- **FinitenessAndDualityOfGroups**: hyperbolic groups as examples of type `FP_∞` and of finite vcd
-  (5.4).
+- **SurfaceSubgroupsOfHyperbolicThreeManifolds**: hyperbolic groups, quasiconvexity and boundaries
+  as vocabulary with theorems (Layers 4–8).
 
 ## Scope and ownership
 
@@ -1673,46 +1722,43 @@ Left to other roadmaps:
 - GeometricallyFiniteKleinianGroups: the Kleinian side (`∂Γ ≅ Ĉ` for cocompact Kleinian groups,
   geometrically finite ⇔ quasiconvex, quasi-Fuchsian limit sets, fibre subgroups of fibred
   hyperbolic 3-manifold groups).
-- CubicalHierarchiesAndCombination: graphs of spaces and hierarchies;
-  CubulatedHyperbolicGroupsAreVirtuallySpecial: Agol's Lemma 4.1 itself and Theorem 3.1 itself.
+- CubicalHierarchiesAndCombination: graphs of spaces and hierarchies.
 - FreeGroupsAndLimitGroups: graphs of groups, Bass–Serre theory, free-group centralizers, and the
   `ℝ`-tree and Rips machine material used for limit groups.
 
-Prior art and overlap. Two open pull requests from a series following *Office Hours with a Geometric
-Group Theorist* cover parts of Layers 1–6, and this roadmap depends on neither.
+Prior art and overlap. HyperbolicGroups and QuasiIsometries, from a series of roadmaps following
+*Office Hours with a Geometric Group Theorist* [CM17], also state parts of Layers 1–6. The objects
+below are owned here, in the conventions of CoarseGeometryOfGroupsDictionary, and neither roadmap
+supplies anything to this one. Object by object:
 
-- HyperbolicGroups (https://github.com/TauCetiProject/TauCetiRoadmap/pull/6802) is superseded by
-  this roadmap: its Morse lemma and quasi-isometry invariance (its §§3.1, 3.2, 4.2; here 3.2, 3.3),
-  its four-point and slim-triangle equivalence (here Dictionary §3.1, with 2.1 adding thin triangles
-  and insize), independence of generators and invariance under geometric actions (here 5.1), local
-  geodesics (here 3.4), Dehn presentations, finite presentability, the linear area bound and the
-  word problem (here 5.2, 5.3), and quasi-isometrically embedded cyclic subgroups, virtually cyclic
-  centralizers and the absence of `ℤ²` (here 6.1, 6.2) are all proved here. Its elementary proof
-  that `ℍ` is `log 24`-hyperbolic (its §2.3) and its tree, ultrametric and common-prefix examples
-  (its §1.2) are taken into 2.4, and its geodesic graph realization (its §2.1) is prior art for 1.3.
-- QuasiIsometries (https://github.com/TauCetiProject/TauCetiRoadmap/pull/6800) is not consumed,
-  since it fixes its own quasi-isometry conventions where this roadmap uses the Dictionary's. Its
-  coarsely geodesic spaces and Rips-graph coarse connectedness (its §2.1) are taken into 1.1, its
-  Švarc–Milnor lemma for coarsely geodesic spaces (its §§4.2–4.3) into 1.2, its finite-index and
-  finite-kernel consequences into 1.4, its examples `F_m ~ F_n` and `ℤⁿ ~ ℝⁿ` (its §§5.3–5.4) into
-  1.4, and its counterexamples, such as the metric `√|x − y|`, into the Checks of 1.1 and 1.2.
+- HyperbolicGroups: its Morse lemma and quasi-isometry invariance are 3.2 and 3.3; its four-point
+  and slim-triangle equivalence is Dictionary §3.1, with 2.1 adding thin triangles and insize; its
+  independence of generators and invariance under geometric actions are 5.1; its local geodesics
+  are 3.4; its Dehn presentations, finite presentability, linear area bound and word problem are
+  5.2 and 5.3; its quasi-isometrically embedded cyclic subgroups, virtually cyclic centralizers and
+  absence of `ℤ²` are 6.1 and 6.2. Its elementary proof that `ℍ` is `log 24`-hyperbolic and its
+  tree, ultrametric and common-prefix examples are taken into 2.4, and its geodesic realization of a
+  graph is prior art for 1.3.
+- QuasiIsometries fixes its own quasi-isometry conventions where this roadmap uses the Dictionary's.
+  Its coarsely geodesic spaces and Rips-graph coarse connectedness are 1.1, its Švarc–Milnor lemma
+  for coarsely geodesic spaces is 1.2, its finite-index and finite-kernel consequences and its
+  examples `F_m ~ F_n` and `ℤⁿ ~ ℝⁿ` are 1.4, and its counterexamples, such as the metric
+  `√|x − y|`, are taken into the Checks of 1.1 and 1.2.
 
-In the same series DehnFunctions (https://github.com/TauCetiProject/TauCetiRoadmap/pull/6801)
-touches 5.2, EndsOfGroups (https://github.com/TauCetiProject/TauCetiRoadmap/pull/6803) touches 4.5,
-and AsymptoticDimension (https://github.com/TauCetiProject/TauCetiRoadmap/pull/6805, its §4.3)
+In the same series DehnFunctions touches 5.2, EndsOfGroups touches 4.5, and AsymptoticDimension
 proves that hyperbolic groups have finite asymptotic dimension, which is not treated here.
-InjectiveMetricSpacesAndTightSpans (https://github.com/TauCetiProject/TauCetiRoadmap/pull/3911, its
-§4.5) proves Lang's theorem that the tight span of a `δ`-hyperbolic space is `δ`-hyperbolic and
-within `δ` of the space; it gives another contractible proper cocompact model for a hyperbolic
-group, which 5.4 does not use.
+InjectiveMetricSpacesAndTightSpans proves Lang's theorem [Lan13] that the tight span of a
+`δ`-hyperbolic space is `δ`-hyperbolic and within `δ` of the space; it gives another contractible
+proper cocompact model for a hyperbolic group, which 5.4 does not use.
 
 Not treated here: Stallings' theorem and accessibility; quasi-isometric rigidity (Tukia's theorem on
-uniformly quasiconformal groups, Sullivan, Schwartz); asymptotic cones and the subquadratic
-isoperimetric characterization; small cancellation theory and random groups; automatic and
-biautomatic structures; residual finiteness and separability of hyperbolic groups
-(ResidualFinitenessAndSubgroupSeparability and the cubulation roadmaps); acylindrical hyperbolicity;
-Gromov's and Sela's results on the isomorphism problem and Hopficity; boundaries of specific groups
-beyond 4.5 (Kapovich–Kleiner, Bowditch's cut-point theory).
+uniformly quasiconformal groups, Sullivan, Schwartz); asymptotic cones, and the gap theorem that a
+subquadratic isoperimetric function is linear; small cancellation theory and random groups;
+automatic and biautomatic structures; residual finiteness and separability of hyperbolic groups
+(ResidualFinitenessAndSubgroupSeparability and the cubulation roadmaps); virtual specialness of
+cubulated hyperbolic groups, with Agol's Lemma 4.1 and Theorem 3.1 themselves; acylindrical
+hyperbolicity; Gromov's and Sela's results on the isomorphism problem and Hopficity; boundaries of
+specific groups beyond 4.5 (Kapovich–Kleiner, Bowditch's cut-point theory).
 
 ## Exact supplier contracts
 
@@ -1735,7 +1781,8 @@ beyond 4.5 (Kapovich–Kleiner, Bowditch's cut-point theory).
   `MulAction.stabilizer`.
 - `GroupTheory/CoprodI.lean`: `Monoid.CoprodI.lift_injective_of_ping_pong`,
   `FreeGroup.injective_lift_of_ping_pong`; `GroupTheory/PushoutI.lean`: `Monoid.PushoutI`;
-  `GroupTheory/HNNExtension.lean`: `HNNExtension`.
+  `GroupTheory/HNNExtension.lean`: `HNNExtension`, `HNNExtension.of`,
+  `HNNExtension.NormalWord.ReducedWord`; `Algebra/Group/Monoid.lean`: `IsMulTorsionFree`.
 - `Computability/Partrec.lean` and `Computability/Primrec.lean`: `ComputablePred`, `Primcodable`.
 - `AlgebraicTopology/SimplicialComplex/Basic.lean`: `PreAbstractSimplicialComplex`,
   `PreAbstractSimplicialComplex.toAbstractSimplicialComplex`; `Topology/Homotopy/Contractible.lean`:
@@ -1776,9 +1823,14 @@ beyond 4.5 (Kapovich–Kleiner, Bowditch's cut-point theory).
   `TauCeti.UpperHalfSpace.dist_of_fst_eq`;
   `TauCeti/Geometry/Manifold/Riemannian/Geodesic/MetricSegment.lean`:
   `TauCeti.Manifold.isGeodesicSpace_of_completeSpace`; used in 2.4 and 4.5.
-- `TauCeti/GroupTheory/FreeGroup/PingPong.lean`:
-  `TauCeti.FreeGroup.injective_lift_of_ping_pong_pair`,
-  `TauCeti.FreeGroup.injective_lift_of_ping_pong_zpow`; used in 6.4.
+- `TauCeti/GroupTheory/FreeGroup/PingPong.lean`: `FreeGroup.injective_lift_of_ping_pong_pair`,
+  `FreeGroup.injective_lift_of_ping_pong_zpow`; used in 6.4.
+- `TauCeti/RepresentationTheory/Homological/FinitenessConditions/Basic.lean`:
+  `TauCeti.IsOfTypeFPn`, `TauCeti.IsOfTypeFL`; used in 5.4.
+- `TauCeti/GroupTheory/GraphOfGroups/Presentation.lean`: `TauCeti.GraphOfGroups.π₁Tree` and its
+  vertex homomorphisms `TauCeti.GraphOfGroups.π₁Tree.of`;
+  `TauCeti/Combinatorics/Graph/Serre/SpanningTree.lean`: `TauCeti.SerreGraph.SpanningTree`; used in
+  the statement of 11.1.
 - `TauCeti/GroupTheory/Amenable/FreeGroup.lean`: `TauCeti.not_amenable_of_injective_freeGroup`; used
   in 6.4 and 7.2.
 - `TauCeti/GroupTheory/TrivialIntersection.lean`: `TauCeti.IsTISubgroup` (malnormal); used in 9.1.
@@ -1787,9 +1839,8 @@ beyond 4.5 (Kapovich–Kleiner, Bowditch's cut-point theory).
 
 ### From TauCetiRoadmap.PolyhedralAndCubicalComplexesDictionary
 
-- Open pull request https://github.com/TauCetiProject/TauCetiRoadmap/pull/6414: §2.2 the string
-  metric of a cube complex, §4.1 Serre graphs as cube complexes of dimension at most `1`, §7.3 the
-  string metric on vertices as the combinatorial distance. Used in 1.3.
+- §2.2 the string metric of a cube complex, §4.1 Serre graphs as cube complexes of dimension at most
+  `1`, §7.3 the string metric on vertices as the combinatorial distance. Used in 1.3.
 
 ### From TauCetiRoadmap.CoarseGeometryOfGroupsDictionary
 
@@ -1817,7 +1868,8 @@ beyond 4.5 (Kapovich–Kleiner, Bowditch's cut-point theory).
 ### From TauCetiRoadmap.FinitenessAndDualityOfGroups
 
 - §1.2 `IsOfTypeFPn`, type `FL`; §1.6 finite-index subgroups; §4.1 virtual cohomological dimension;
-  §4.4 Euler characteristics. Used in 5.4.
+  §4.4 virtual finiteness types and finite homological type; §8.4 the Euler characteristic `χ(G)`.
+  Used in 5.4.
 
 ### From TauCetiRoadmap.GeometricTopology
 
@@ -1844,7 +1896,8 @@ beyond 4.5 (Kapovich–Kleiner, Bowditch's cut-point theory).
 - [Coo93] M. Coornaert, *Mesures de Patterson–Sullivan sur le bord d'un espace hyperbolique au sens
   de Gromov*, Pacific J. Math. 159 (1993), 241–270; Theorem 5.1 (minimality of limit sets).
 - [Bow98] B. H. Bowditch, *A topological characterisation of hyperbolic groups*, J. Amer. Math. Soc.
-  11 (1998), 643–667.
+  11 (1998), 643–667; the preprint on the author's page, whose numbering is used: §§6–7, Lemmas
+  7.3, 7.4, 7.6, Theorem 0.1.
 - [Bow99] B. H. Bowditch, *Convergence groups and configuration spaces*, in *Geometric Group Theory
   Down Under*, de Gruyter (1999), 23–54.
 - [Bow12] B. H. Bowditch, *Relatively hyperbolic groups*, Internat. J. Algebra Comput. 22 (2012),
@@ -1886,8 +1939,5 @@ beyond 4.5 (Kapovich–Kleiner, Bowditch's cut-point theory).
 - [Agol] I. Agol, *The virtual Haken conjecture* (with an appendix by I. Agol, D. Groves and J.
   Manning), Doc. Math. 18 (2013), 1045–1087; arXiv:1204.2810; Theorem 3.1, Lemma 4.1, Definition
   A.5, Remark A.6, Corollary A.33.
-- Prior art: TauCetiRoadmap pull requests #6800 (QuasiIsometries), #6801 (DehnFunctions), #6802
-  (HyperbolicGroups), #6803 (EndsOfGroups), #6805 (AsymptoticDimension), following [CM17]; #3911
-  (InjectiveMetricSpacesAndTightSpans), after U. Lang, *Injective hulls of certain discrete metric
-  spaces and groups*, J. Topol. Anal. 5 (2013), 297–331. Supplier: #6414
-  (PolyhedralAndCubicalComplexesDictionary).
+- [Lan13] U. Lang, *Injective hulls of certain discrete metric spaces and groups*, J. Topol. Anal. 5
+  (2013), 297–331.
