@@ -1040,7 +1040,11 @@ on `distinctTriples G Y` is cocompact (Dictionary §2.1, `IsCocompactAction`) (D
   kernel (DK18, Corollary 11.133; 4.4, applied to `X_P`), and every point of `∂G` is conical
   (Dictionary §5.2) for this action.
 - The convergence property (Dictionary `HasConvergenceProperty`) holds for the action of every
-  hyperbolic group on `∂G`, with collapsing pairs `(lim gₙ⁻¹, lim gₙ)` (Freden).
+  hyperbolic group on `∂G`, with collapsing pairs `(lim gₙ⁻¹, lim gₙ)` (Freden). More generally, a
+  properly discontinuous isometric action on a proper geodesic hyperbolic space whose boundary has
+  at least three points induces a convergence action on the boundary (Tukia, Freden); that is
+  RelativelyHyperbolicGroupsAndDehnFilling §4.1 (proper actions induce convergence actions), and is
+  not restated here.
 
 **Checks.**
 
@@ -1660,7 +1664,8 @@ Left to other roadmaps:
 
 - RelativelyHyperbolicGroupsAndDehnFilling: everything relative to peripheral subgroups, including
   geometrically finite convergence actions, Yaman's theorem, relative quasiconvexity, that `G` is
-  hyperbolic relative to the induced peripheral structure of 9.4, and Dehn filling.
+  hyperbolic relative to the induced peripheral structure of 9.4, Dehn filling, and Agol's Theorem
+  A.31 (height equals multiplicity, its §7.4).
 - CATZeroSpacesPartII: that `CAT(κ)` spaces with `κ < 0` are Gromov hyperbolic (its §3.5, BH
   III.H.1.2), the flat plane theorem (its §11.3, BH III.H.1.5), and the cone topology on the visual
   boundary of a CAT(0) space with its comparison with the Gromov topology (its §12.3, which uses
@@ -1669,8 +1674,7 @@ Left to other roadmaps:
   geometrically finite ⇔ quasiconvex, quasi-Fuchsian limit sets, fibre subgroups of fibred
   hyperbolic 3-manifold groups).
 - CubicalHierarchiesAndCombination: graphs of spaces and hierarchies;
-  CubulatedHyperbolicGroupsAreVirtuallySpecial: Agol's Theorem A.31 (height equals multiplicity),
-  Lemma 4.1 itself and Theorem 3.1 itself.
+  CubulatedHyperbolicGroupsAreVirtuallySpecial: Agol's Lemma 4.1 itself and Theorem 3.1 itself.
 - FreeGroupsAndLimitGroups: graphs of groups, Bass–Serre theory, free-group centralizers, and the
   `ℝ`-tree and Rips machine material used for limit groups.
 
