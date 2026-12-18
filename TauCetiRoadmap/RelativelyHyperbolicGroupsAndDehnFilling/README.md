@@ -97,7 +97,8 @@ refinement and height reduction. Layer 11 proves the separation theorems and Lay
   ResidualFinitenessAndSubgroupSeparability (pull request #7164) §§1.2, 1.3, 1.5. A group is
   *slender* if all its subgroups are finitely generated.
 - **Bounded packing.** Bounded packing of a subgroup of a finitely generated group is the
-  definition of CATZeroCubeComplexes (HW14, Definition 3.26; HW09, Definition 2.1).
+  definition of CATZeroCubeComplexes §8.3 (HW14, Definition 3.26; HW09, Definition 2.1), stated
+  with the word length of a finite generating family and counting cosets, not representatives.
 - **Citations.** "Agol" refers to the appendix of Agol's paper, by Agol, Groves and Manning, in the
   numbering of arXiv version 1; AGM16, Theorem 10.3 cites one of its results as "Theorem A.47",
   the published numbering. "Osin" is the Memoirs (Osin06) unless Osin07 is named; "Hruska" is
@@ -1062,10 +1063,10 @@ LERF (11.2). `Suggested.lean` copies `profiniteTopology`, `IsSeparable` (in the 
 ### From TauCetiRoadmap.CATZeroCubeComplexes
 
 Wallspaces, `H`-walls and the dual cube complex (12.1); the definition of bounded packing for
-subgroups of finitely generated groups and its general lemmas (7.2, 12.1); HW14, Theorems 3.30 and
-7.1 (12.1); metric properness and linear separation of wallspaces (12.2); codimension-1 subgroups
-and Bergeron–Wise, Theorem 1.4 (12.3). `Suggested.lean` writes bounded packing in a marked section
-naming that roadmap.
+subgroups of finitely generated groups and its general lemmas, its §8.3 (7.2, 12.1), with the
+hyperbolic case in its §9.1 (7.2); HW14, Theorems 3.30 and 7.1 (12.1); metric properness and
+linear separation of wallspaces (12.2); codimension-1 subgroups and Bergeron–Wise, Theorem 1.4
+(12.3). `Suggested.lean` copies `HasBoundedPacking` verbatim from its §8.3 in a marked section.
 
 ### From TauCetiRoadmap.CATZeroSpacesPartII
 

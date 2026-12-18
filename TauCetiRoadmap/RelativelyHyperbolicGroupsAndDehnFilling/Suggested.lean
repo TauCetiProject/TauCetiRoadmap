@@ -21,7 +21,8 @@ Vocabulary owned elsewhere:
 * GromovHyperbolicGroups (open pull request #7168) and ResidualFinitenessAndSubgroupSeparability
   (open pull request #7164) are not imported; the few definitions used here are copied verbatim
   in marked sections whose docstrings name the owner.
-* CATZeroCubeComplexes owns bounded packing; its form used here sits in a marked section.
+* CATZeroCubeComplexes owns bounded packing (its §8.3); the definition is copied verbatim in a
+  marked section.
 
 New here: peripheral structures as finite families with possibly finite members
 (`IsRelativelyHyperbolic`, README 2.1), the cusped space (README 3.2), fillings and
@@ -312,19 +313,22 @@ theorem isRelQuasiconvex_of_isQuasiconvex [IsHyperbolicGroup G] {n : ℕ}
 
 end Layer6
 
-/-! ## Owned by CATZeroCubeComplexes: bounded packing -/
+/-! ## Copied from CATZeroCubeComplexes §8.3: bounded packing -/
 
 section BoundedPacking
 
-/-- Bounded packing (HW09, Definition 2.1; HW14, Definition 3.26). CATZeroCubeComplexes owns this
-definition, for subgroups of any finitely generated group, together with its general-group lemmas;
-this is its form with the word metric of some finite generating set, which by HW09, Lemma 2.2 is
-equivalent to the form with any proper left invariant metric: for each `D` there is a bound on the
-number of distinct left cosets of `H` that are pairwise at distance less than `D`. -/
-def HasBoundedPacking {Γ : Type*} [Group Γ] (H : Subgroup Γ) : Prop :=
-  ∃ S : Set Γ, S.Finite ∧ Subgroup.closure S = ⊤ ∧ ∀ D : ℕ, ∃ M : ℕ, ∀ c : Finset (Γ ⧸ H),
-    (∀ x ∈ c, ∀ y ∈ c, ∃ a b : Γ, (a : Γ ⧸ H) = x ∧ (b : Γ ⧸ H) = y ∧
-      (SimpleGraph.mulCayley S).dist a b < D) → c.card ≤ M
+variable {G : Type u} [Group G]
+
+/-- CATZeroCubeComplexes §8.3 owns this definition; copied verbatim from it (that roadmap is not
+on main).
+
+README 8.3 (HW, Definition 3.26): `H` has bounded packing if, for a finite generating family
+and every `D`, families of left cosets of `H` that are pairwise at word distance less than `D`
+have boundedly many members. -/
+def HasBoundedPacking (H : Subgroup G) : Prop :=
+  ∃ (n : ℕ) (P : Group.Generators G (Fin n)), ∀ D : ℕ, ∃ M : ℕ, ∀ s : Finset (G ⧸ H),
+    (∀ a ∈ s, ∀ b ∈ s, ∃ x y : G, (x : G ⧸ H) = a ∧ (y : G ⧸ H) = b ∧
+      P.wordLength (x⁻¹ * y) < D) → s.card ≤ M
 
 end BoundedPacking
 
