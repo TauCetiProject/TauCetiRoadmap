@@ -3,7 +3,7 @@ module
 public import Mathlib
 
 /-!
-# Higher local class field theory: target signatures
+# Higher local fields, foundations: target signatures
 
 **This file is not the roadmap and is not exhaustive.** The definitive document is
 `README.md`. This file states the roadmap's headline theorems against the pinned APIs; discharging
@@ -14,13 +14,11 @@ the uniqueness of the valuative relation on the residue field, the comparison wi
 `IsNonarchimedeanLocalField` in dimension one, and the standard fields `LaurentField K`, a type
 synonym of `K⸨X⸩` without topology instances, which raise the dimension by one.
 
-The remaining headlines are README targets and are not stated here. Reciprocity, reciprocity at
-finite level, the existence theorem, separation and injectivity are statements about the
-topological Milnor K-group `K_n^top(F)` and the norm on it. Its carrier is Milnor K-theory, and
-the norm is Kato's norm on Milnor K-groups: K2SymbolsBrauer §5.4 and §10.24, which have no
-declaration at the pins. They also need the higher topology on `F` and the topology on `Fˣ`
-(Layer 1), which are constructions through standard fields, not definitions on Mathlib carriers.
-Fesenko's theorem `Λ_n(F) = ⋂_{l ≥ 1} l K_n(F)` needs both.
+Layers 1 and 2 are README targets and are not stated here. Milnor K-groups and their residues are
+at the pins (`TauCeti.MilnorK`, `Valuation.milnorResidue`), but the degree map is the composite of
+residues along the chain of residue fields `𝓀[F], 𝓀[𝓀[F]], …`, each with the valuative relation
+chosen by `IsHigherLocalField`, which is data the predicate does not carry; Kato's norm
+(K2SymbolsBrauer §10.24) and the norm residue isomorphism are not at the pins.
 -/
 
 @[expose] public section
@@ -28,7 +26,7 @@ Fesenko's theorem `Λ_n(F) = ⋂_{l ≥ 1} l K_n(F)` needs both.
 open ValuativeRel
 open scoped WithZero
 
-namespace TauCetiRoadmap.HigherLocalClassFieldTheory
+namespace TauCetiRoadmap.HigherLocalClassFieldTheoryFoundations
 
 /-- `F` is an **`n`-dimensional local field** for its valuative relation. Dimension `0` is a finite
 field. In dimension `n + 1` the valuation is discrete and nontrivial of rank one, `F` is complete
@@ -80,4 +78,4 @@ theorem isHigherLocalField_laurentField {K : Type} [Field K] [ValuativeRel K] {n
     (h : IsHigherLocalField n K) : IsHigherLocalField (n + 1) (LaurentField K) :=
   sorry
 
-end TauCetiRoadmap.HigherLocalClassFieldTheory
+end TauCetiRoadmap.HigherLocalClassFieldTheoryFoundations

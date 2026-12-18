@@ -6,6 +6,9 @@ import TauCeti.NumberTheory.ClassFieldTheory.LocalExistence.Correspondence
 import TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
 import TauCeti.NumberTheory.LocalField.Herbrand.Basic
 import TauCeti.NumberTheory.LocalField.UnitFiltration.Basic
+import TauCeti.NumberTheory.LocalField.Uniformizer
+import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
+import TauCeti.RingTheory.Norm.Units
 import TauCeti.RingTheory.DedekindDomain.Discriminant.Basic
 
 /-!
@@ -52,7 +55,8 @@ of them is restated here; the roadmap consumes them under Tau Ceti's names
 The open headline theorems stated below are:
 
 * the cyclotomic normalization at a unit for every finite `ℚ_p`-algebra structure, the form that
-  `LocalGaloisGroups` consumes, and finite and absolute unit-filtration reciprocity (Layer 7);
+  `LocalGaloisGroups` consumes, finite and absolute unit-filtration reciprocity, and the
+  characterization of the local Artin map by Frobenius lifts and norm groups (Layer 7);
 * the principal ideal theorem in the Hilbert class field; the global conductor–discriminant
   formula, with the discriminant the product and the conductor the lcm of the conductors of the
   characters; and the conjugation of the Hilbert class field: every automorphism of a number field
@@ -141,6 +145,23 @@ theorem map_artinMap_unitFiltration_eq_upper
     (unitFiltration K n).map (artinMap K) =
       (localAbsoluteUpperRamificationGroup K ⟨n, Nat.cast_mem_ramificationIndexDomain n⟩).map
         (QuotientGroup.mk' (commutator (Field.absoluteGaloisGroup K)).topologicalClosure) :=
+  sorry
+
+/-- **Uniqueness of the local Artin map** (README §7.2). A homomorphism `r : Kˣ → G_K^ab` whose
+value at every uniformizer lifts to arithmetic Frobenius lifts, and which is trivial on a finite
+abelian `L/K` exactly on the norm group `N_{L/K}(Lˣ)`, is the local Artin map. -/
+theorem eq_artinMap_of_isArithFrobeniusLift_of_normGroup
+    (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+    (r : Kˣ →* Field.absoluteGaloisGroupAbelianization K)
+    (_hfrob : ∀ π : Kˣ, IsUniformizer K π → ∀ σ : Field.absoluteGaloisGroup K,
+      (QuotientGroup.mk σ : Field.absoluteGaloisGroupAbelianization K) = r π →
+        IsArithFrobeniusLift K σ)
+    (_hnorm : ∀ (L : IntermediateField K (AlgebraicClosure K)) [FiniteDimensional K L]
+      [IsGalois K L], (∀ g h : L ≃ₐ[K] L, g * h = h * g) →
+      ∀ (x : Kˣ) (σ : Field.absoluteGaloisGroup K),
+        (QuotientGroup.mk σ : Field.absoluteGaloisGroupAbelianization K) = r x →
+          (AlgEquiv.restrictNormalHom L σ = 1 ↔ x ∈ normGroup K L)) :
+    r = artinMap K :=
   sorry
 
 /-! ## Layer 8: the norm-subgroup Galois insertion -/

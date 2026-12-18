@@ -1,11 +1,11 @@
 module
 
 public import Mathlib
-public import TauCetiRoadmap.HigherLocalClassFieldTheory.Suggested
+public import TauCetiRoadmap.HigherLocalClassFieldTheoryFoundations.Suggested
 public import TauCeti.RingTheory.WittVector.ArtinSchreier.Quotient
 
 /-!
-# Higher local class field theory, part II: target signatures
+# Higher local class field theory, Kato's cohomological theory: target signatures
 
 **This file is not the roadmap and is not exhaustive.** The definitive document is
 `README.md`. This file states some of the roadmap's headline theorems against the pinned APIs;
@@ -16,8 +16,8 @@ group by its presentation through Witt vectors (README §0.1), its identificatio
 with the Artin–Schreier–Witt cokernel of the pinned Tau Ceti (§0.1, Checks), its vanishing above the `p`-dimension (§0.4), and the
 existence of the invariant `H^{n+1}_{p^i}(F) ≅ ℤ/p^i` for an `n`-dimensional local field `F` of
 characteristic `p` (§1.4). That last statement takes `IsHigherLocalField` from
-HigherLocalClassFieldTheory's `Suggested.lean`, added in the same pull request: the predicate is
-that roadmap's §0.1 and has no declaration at the pins.
+HigherLocalClassFieldTheoryFoundations' `Suggested.lean`: the predicate is that roadmap's §0.1 and
+has no declaration at the pins.
 
 The remaining headlines are README targets and are not stated here. Kato's groups away from the
 characteristic are Galois cohomology of the finite Tate twists `ℤ/m(j)`, which have no carrier at
@@ -31,9 +31,9 @@ away from `p`, which are not. Kato's openness needs the categories `F_n` of Laye
 
 open scoped TensorProduct
 
-namespace TauCetiRoadmap.HigherLocalClassFieldTheoryPartII
+namespace TauCetiRoadmap.HigherLocalClassFieldTheoryKato
 
-open TauCetiRoadmap.HigherLocalClassFieldTheory
+open TauCetiRoadmap.HigherLocalClassFieldTheoryFoundations
 
 variable (p : ℕ) [Fact p.Prime] (i r : ℕ) (k : Type) [Field k] [CharP k p]
 
@@ -89,4 +89,4 @@ theorem nonempty_katoHp_top_equiv {F : Type} [Field F] [ValuativeRel F] [CharP F
     (h : IsHigherLocalField n F) : Nonempty (KatoHp p i n F ≃+ ZMod (p ^ i)) :=
   sorry
 
-end TauCetiRoadmap.HigherLocalClassFieldTheoryPartII
+end TauCetiRoadmap.HigherLocalClassFieldTheoryKato

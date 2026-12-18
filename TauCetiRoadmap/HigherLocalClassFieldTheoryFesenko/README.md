@@ -1,270 +1,89 @@
-# Roadmap: higher local class field theory
+# Roadmap: higher local class field theory — Fesenko's topological theory
 
 **Summary.** An `n`-dimensional local field is a complete discretely valued field whose residue
 field is an `(n − 1)`-dimensional local field, the chain `F = K_n, K_{n−1}, …, K_0` ending in a
-finite field `K_0 = 𝔽_q`. The fields `𝔽_q((t₁))((t₂))` and `ℚ_p{{t}}` are two-dimensional, and
-so are the fraction fields of completed local rings of a surface at a point on a curve. Higher
-local class field theory describes the abelian extensions of such a field through its
-**topological Milnor K-group** `K_n^top(F)` in the degree equal to the dimension, as those of a
-classical local field are described through `Fˣ = K_1(F)`. This roadmap builds it for fields
+finite field `K_0 = 𝔽_q`. Higher local class field theory describes the abelian extensions of
+such a field through its Milnor K-group in the degree equal to the dimension, as those of a
+classical local field are described through `Fˣ = K_1(F)`. This roadmap builds Fesenko's
+topological version of it, through the **topological Milnor K-group** `K_n^top(F)`, for fields
 whose first residue field `K_{n−1}` has characteristic `p`: every field of characteristic `p`,
 every one-dimensional field of mixed characteristic, and every field of mixed characteristic of
 dimension `n ≥ 2` with `p` odd. In mixed characteristic with `p = 2` and `n ≥ 2` it builds the
-topologies, the generators and separation of `K_n^top(F)` and Bloch and Kato's graded quotients,
-and stops. The class field theory of those fields, as of every higher local field, is Kato's
-cohomological theory in HigherLocalClassFieldTheoryPartII, which uses its own notion of an open
-subgroup of `K_n(F)` in place of these topologies (Scope and ownership).
+topologies, the generators and separation of `K_n^top(F)`, and stops. The class field theory of
+those fields, as of every higher local field, is Kato's cohomological theory in
+HigherLocalClassFieldTheoryKato, which uses its own notion of an open subgroup of `K_n(F)` in
+place of these topologies (Scope and ownership).
 
-The main objects are the higher local fields themselves, with local parameters, the standard
-fields `K((X))` and `K{{t}}` and Zhukov's classification; the higher topology on `F`, which for
-`n ≥ 2` is coarser than the valuation topology and makes multiplication only sequentially
-continuous; Fesenko's sequential topology on `K_n(F)` and the quotient `K_n^top(F)` by the
-intersection of its neighbourhoods of zero; and the reciprocity map
-`Ψ_F : K_n^top(F) → Gal(F^ab/F)`, due to Parshin in characteristic `p` and to Kato in general,
-constructed here by Fesenko's explicit method. The headline theorems are: for every finite
-Galois `L/F`, `Ψ_F` induces an isomorphism `K_n^top(F)/N_{L/F}K_n^top(L) ≅ Gal(L/F)^ab`, it sends
-the symbol of a system of local parameters to the arithmetic Frobenius, and in dimension one it
-is the local Artin map; for `n ≥ 2`, the existence theorem, that `L ↦ N_{L/F}K_n^top(L)` is a
-bijection from finite abelian extensions to open subgroups of finite index of `K_n^top(F)`; and
-for `n ≥ 2`, injectivity of `Ψ_F`. On the way it proves Fesenko's identification of the
-neighbourhood intersection with `⋂_{l ≥ 1} l K_n(F)` and builds three explicit pairings: the
-tame pairing away from `p`, the Artin–Schreier–Witt pairing with Parshin's residue formula in
-characteristic `p`, and the Hilbert pairing with Vostokov's formula in mixed characteristic.
+The main objects are the higher topology on `F`, which for `n ≥ 2` is coarser than the valuation
+topology and makes multiplication only sequentially continuous; Fesenko's sequential topology on
+`K_n(F)` and the quotient `K_n^top(F)` by the intersection of its neighbourhoods of zero; and the
+reciprocity map `Ψ_F : K_n^top(F) → Gal(F^ab/F)`, due to Parshin in characteristic `p` and to
+Kato in general, constructed here by Fesenko's explicit method. The headline theorems are: for
+every finite Galois `L/F`, `Ψ_F` induces an isomorphism
+`K_n^top(F)/N_{L/F}K_n^top(L) ≅ Gal(L/F)^ab`, it sends the symbol of a system of local
+parameters to the arithmetic Frobenius, and in dimension one it is the local Artin map; for
+`n ≥ 2`, the existence theorem, that `L ↦ N_{L/F}K_n^top(L)` is a bijection from finite abelian
+extensions to open subgroups of finite index of `K_n^top(F)`; and for `n ≥ 2`, injectivity of
+`Ψ_F`. On the way it proves Fesenko's identification of the neighbourhood intersection with
+`⋂_{l ≥ 1} l K_n(F)` and builds three explicit pairings: the tame pairing away from `p`, the
+Artin–Schreier–Witt pairing with Parshin's residue formula in characteristic `p`, and the Hilbert
+pairing with Vostokov's formula in mixed characteristic.
 
-Milnor K-theory, its residue maps and Kato's norm come from K2SymbolsBrauer. Artin–Schreier–Witt
-theory and the one-dimensional Schmid–Witt symbol come from FunctionFieldArithmetic. In
-dimension one, the reciprocity map is compared with the local Artin map of ClassFieldTheory,
-whose Frobenius convention it follows. FormalLaurentPuiseux supplies derivatives and residues
-of Laurent series for Parshin's formula.
+HigherLocalClassFieldTheoryFoundations supplies the higher local fields, their local parameters,
+standard fields, finite and purely unramified extensions, the degree map `v_F : K_n(F) → ℤ` and
+Bloch and Kato's graded quotients of `K_m(F)/p`. Milnor K-theory, its residue maps and Kato's
+norm come from K2SymbolsBrauer. Artin–Schreier–Witt theory and the one-dimensional Schmid–Witt
+symbol come from FunctionFieldArithmetic. In dimension one, the reciprocity map is compared with
+the local Artin map of ClassFieldTheory, through its characterization of `artinMap`, whose
+Frobenius convention it follows. FormalLaurentPuiseux supplies derivatives and residues of
+Laurent series for Parshin's formula.
 
-Layer 0 defines higher local fields and their extensions. Layer 1 builds the topologies on `F`
-and on `Fˣ`. Layer 2 builds `K_n^top(F)`, its generators and structure, the residue pairings of
-Parshin and Vostokov defined by their formulas, Fesenko's identification of the neighbourhood
-intersection, and norms, and proves that the open subgroups of finite index separate its points.
-Layer 3 proves Fesenko's class field axioms for `K_n^top`. Layer 4 constructs the reciprocity
-map at finite level, in mixed characteristic through Artin–Schreier trees, and passes to the
-limit. Layer 5 identifies the three pairings with the reciprocity map and proves the existence
-theorem and injectivity.
+Layer 1 builds the topologies on `F` and on `Fˣ`. Layer 2 builds `K_n^top(F)`, its generators and
+structure, the residue pairings of Parshin and Vostokov defined by their formulas, Fesenko's
+identification of the neighbourhood intersection, and norms, and proves that the open subgroups
+of finite index separate its points. Layer 3 proves Fesenko's class field axioms for `K_n^top`.
+Layer 4 constructs the reciprocity map at finite level, in mixed characteristic through
+Artin–Schreier trees, and passes to the limit. Layer 5 identifies the three pairings with the
+reciprocity map and proves the existence theorem and injectivity.
 
 ## Conventions
 
 - **Universe.** Fields are `F : Type`, as in `TauCeti.ClassFieldTheory.artinMap`, which 4.7
   compares with.
-- **Higher local fields.** `IsHigherLocalField n F`, for `[Field F] [ValuativeRel F]`, is defined
-  by recursion on `n`: `IsHigherLocalField 0 F` is `Finite F`, and `IsHigherLocalField (n + 1) F`
-  says that the valuation is discrete (`ValuativeRel.IsDiscrete`), nontrivial and of rank one,
-  that `F` is complete for the uniformity of `Valued.mk' (valuation F)`, and that `𝓀[F]` is an
-  `n`-dimensional local field for some valuative relation. That relation is unique (0.1), so the
-  chain `F = K_n, K_{n−1} = 𝓀[F], …, K_0` is determined by `F`. Write `q = |K_0|` and
-  `p = char K_0`.
+- **Higher local fields** are those of HigherLocalClassFieldTheoryFoundations, with its
+  conventions: `IsHigherLocalField n F`, the chain `F = K_n, …, K_0`, `q = |K_0|`,
+  `p = char K_0`, local parameters `t_1, …, t_n` with the **last** one the uniformizer of `F`,
+  the standard fields built from `LaurentField K` and `K{{t}}` with no topology instance, the
+  set `R` of multiplicative representatives, the principal units `V_F`, the purely unramified
+  extensions `F_d`, `F^pur` and `Frob_F`, and the degree map `v_F : K_n(F) → ℤ`, the composite of
+  the residues along the chain, with `v_F{t_1, …, t_n} = 1`.
 - **The class field hypothesis.** Let `m` be the largest index with `char K_m = p`. Layers 1–5
   assume `n ≥ 1` and `m ≥ n − 1`, that is, `char K_{n−1} = p`: either `char F = p` (`m = n`) or
   `F` is of **mixed characteristic** (`m = n − 1`). Statements bind `p` explicitly, through
   `[Fact p.Prime] [CharP 𝓀[F] p]` with `p` occurring in the statement, so that the hypothesis
   survives elaboration.
 - **`p` is odd in mixed characteristic of dimension `n ≥ 2` from 2.7 on.** For `F` of mixed
-  characteristic with `n ≥ 2`, the statements of 2.7, 2.9 and 2.10 and of Layers 3–5 assume
+  characteristic with `n ≥ 2`, the statements of 2.7, 2.8 and 2.9 and of Layers 3–5 assume
   `p ≠ 2`, carried in Lean as a hypothesis `p ≠ 2 ∨ n = 1`. The routes run through Vostokov's
   map (2.6), which is defined for odd `p`. The case `p = 2`, `n ≥ 2` is not in this roadmap: its
-  class field theory is HigherLocalClassFieldTheoryPartII (Scope and ownership). For `n = 1` these items hold for every `p`, and each says which classical input
-  replaces Vostokov's map at `p = 2`. Vostokov's map itself (2.6) and its identification with the
-  Hilbert pairing (5.3) are for odd `p` in every dimension.
-- **No valuation uniformity instance.** `F` never carries `Valued F _` as an instance, and
-  `Valued.mk' (valuation F)` is installed locally only to state completeness. In dimension at
-  least two the topology of `F` is the higher topology (1.1), which is strictly coarser than the
-  valuation topology. The topologies of Layers 1 and 2 are definitions, installed with `letI`.
-- **Standard fields are a type synonym.** Mathlib's `LaurentSeries.valued` is a global instance
-  on `K⸨X⸩`, so `K⸨X⸩` already carries the valuation topology and installing the higher topology
-  on it would create a second `TopologicalSpace` instance. The standard fields are therefore
-  built from `LaurentField K`, a `def` (not an `abbrev`) equal to `K⸨X⸩`, with `Field`,
-  `Algebra K` and the `X`-adic `ValuativeRel` (`ValuativeRel.ofValuation`) transported by
-  `inferInstanceAs`, and no `Valued`, `UniformSpace` or `TopologicalSpace` instance.
-  `𝔽_q⸨X⸩⸨X⸩` is `LaurentField (LaurentField 𝔽_q)`. `K{{t}}` (0.2) is a new structure and
-  carries no topology instance either. A statement about the valuation topology of `K⸨X⸩` uses
-  the type `LaurentSeries K` itself, where `LaurentSeries.valued` applies.
-- **Local parameters.** `t_1, …, t_n ∈ F` are local parameters when `t_n` is a uniformizer of
-  `K_n = F` and, for `i < n`, `t_i` is a unit of `K_n, …, K_{i+1}` whose successive residues
-  ending in `K_i` are a uniformizer of `K_i`. The **last** parameter is the uniformizer of `F`.
-  For `ℚ_p{{t}}`, `t_1 = t` and `t_2 = p`; for `𝔽_q((t₁))((t₂))`, `t_i = t_i`.
-- **Milnor K-groups** are those of K2SymbolsBrauer §5.4, with integral coefficients, `K_m(F)`
-  the degree-`m` part and `{a_1, …, a_m}` a symbol. **Residues put the uniformizer last**:
+  class field theory is HigherLocalClassFieldTheoryKato (Scope and ownership). For `n = 1` these
+  items hold for every `p`, and each says which classical input replaces Vostokov's map at
+  `p = 2`. Vostokov's map itself (2.6) and its identification with the Hilbert pairing (5.3) are
+  for odd `p` in every dimension.
+- **No valuation uniformity instance.** `F` never carries `Valued F _` as an instance. In
+  dimension at least two the topology of `F` is the higher topology (1.1), which is strictly
+  coarser than the valuation topology. The topologies of Layers 1 and 2 are definitions,
+  installed with `letI`. A statement about the valuation topology of `K⸨X⸩` uses the type
+  `LaurentSeries K` itself, where `LaurentSeries.valued` applies.
+- **Milnor K-groups** are those of K2SymbolsBrauer §5.4, with integral coefficients, `K_m(F)` the
+  degree-`m` part and `{a_1, …, a_m}` a symbol. **Residues put the uniformizer last**:
   `∂{u_1, …, u_{m−1}, π} = {ū_1, …, ū_{m−1}}` (K2SymbolsBrauer §§9.11 and 9.16).
-- **The degree map** `v_F : K_n(F) → ℤ` is the composite of the residues
-  `K_n(K_n) → K_{n−1}(K_{n−1}) → ⋯ → K_0(K_0) = ℤ`. So `v_F{t_1, …, t_n} = 1`, and `v_F` is the
-  valuation for `n = 1`.
-- **Purely unramified extensions.** `F_d = F(μ_{q^d − 1})` inside `AlgebraicClosure F`, and
-  `F^pur = ⋃_d F_d = ⋃_{(l, p) = 1} F(μ_l)`. `Frob_F ∈ Gal(F^pur/F)` is `ζ ↦ ζ^q` on roots of
-  unity of order prime to `p`. These are the extensions of the last residue field, the purely
-  unramified extensions of [Zhukov 2000, §1.2]; an extension unramified at the top but not over
-  `K_0`, such as `𝔽_q((t₁))(t₁^{1/ℓ})((t₂))`, is not purely unramified.
 - **Arithmetic Frobenius.** `Ψ_F({t_1, …, t_n})` acts on `F^pur` as `Frob_F`, matching
   Conventions C.6 of ClassFieldTheory. Every explicit formula below is normalized by this.
 - **Pairings put the Kummer or Artin–Schreier–Witt entry first.** For `μ_l ⊂ F`,
   `(a, α)_l = Ψ_F(α)(a^{1/l})/a^{1/l}`; in characteristic `p`, `[w, α)_r = Ψ_F(α)(y) − y` for
   `℘y = w`, `y ∈ W_r`. In dimension one these are the Hilbert symbol of [Serre, *Local Fields*,
   XIV] and the Schmid–Witt symbol of FunctionFieldArithmetic §4.3.
-
-## Layer 0: higher local fields
-
-Layer 0 holds for every higher local field; the class field hypothesis enters in Layer 1.
-
-### 0.1 Definition
-
-`IsHigherLocalField n F` as in the conventions [Zhukov 2000, §1.1]. The valuative relation of
-`𝓀[F]` is unique (`existsUnique_residue_valuativeRel`): a field that is henselian for two
-independent rank-one valuations is separably closed (F. K. Schmidt), and a higher local field is
-not, having the extensions `F_d`. Dimension one is `IsNonarchimedeanLocalField F` for the
-valuative topology (`isHigherLocalField_one_iff`), a complete discretely valued field with finite
-residue field being locally compact. With `m` the largest index such that `char K_m = p`, there
-are `n + 1` types: `char F = p` (`m = n`) and `char K_{m+1} = 0` for `0 ≤ m ≤ n − 1`; mixed
-characteristic is `m = n − 1`.
-
-Provide the following API.
-
-- `IsHigherLocalField`, with the residue field's relation `existsUnique_residue_valuativeRel`.
-- `isHigherLocalField_one_iff`.
-- The chain `K_i` with its valuative relations, `K_0` finite of cardinality `q`, and the index
-  `m`.
-- `IsHigherLocalField n F → IsHigherLocalField n F'` along a field isomorphism respecting the
-  valuative relations.
-
-**Checks.**
-
-- `𝔽_q`, `ℚ_p` and `𝔽_p⸨X⸩` have dimensions `0`, `1`, `1`.
-- `ℚ_p{{t}}` is two-dimensional with `K_1 = 𝔽_p((t))`, so `m = 1 = n − 1`; `ℚ_p((X))` is
-  two-dimensional with `K_1 = ℚ_p`, so `m = 0` and it fails the class field hypothesis.
-- `ℚ_p` with the trivial valuative relation is not one-dimensional: nontriviality is part of the
-  definition.
-
-*Needs:* Mathlib `ValuativeRel`, `ValuativeRel.IsDiscrete`, `IsNontrivial`, `IsRankLeOne`,
-`Valued.mk'`, `IsNonarchimedeanLocalField`.
-
-### 0.2 The fields `K{{t}}` and `K((X))`
-
-For a complete discretely valued field `K`, `K{{t}}` is the set of series `∑_{i ∈ ℤ} a_i t^i`,
-`a_i ∈ K`, with `inf v(a_i) > −∞` and `v(a_i) → ∞` as `i → −∞`, with
-`v(∑ a_i t^i) = min v(a_i)` [Zhukov 2000, §1.1, Example 3]. It is a complete discretely valued
-field with the uniformizer of `K` and residue field `𝓀[K]((t̄))`. If `K` is `m`-dimensional,
-`K{{t}}` is `(m+1)`-dimensional, and so is `LaurentField K` with its `X`-adic valuative relation
-(`isHigherLocalField_laurentField`). The **standard fields** are
-`k{{T_1}}⋯{{T_m}}((T_{m+2}))⋯((T_n))` for a local field `k`, `0 ≤ m ≤ n − 1`, and
-`𝔽_q((T_1))⋯((T_n))`.
-
-Provide the following API.
-
-- `LaurentField` with its `Field`, `Algebra K` and `ValuativeRel` instances, and the inclusion of
-  `K` and the variable `X`.
-- `isHigherLocalField_laurentField`.
-- `K{{t}}` as a field with its valuation, the embedding of `K`, its residue field, completeness,
-  and its dimension.
-- `K((X)){{Y}} ≅ K((Y))((X))` [Zhukov 2000, §1.1, Remark].
-
-**Checks.**
-
-- `∑_{i ≥ 1} p^i t^{−i}` lies in `ℚ_p{{t}}` but not in `ℚ_p((t))`, where coefficients of
-  negative powers must vanish eventually.
-- `∑_{i ≥ 1} t^{−i}` lies in neither: `v(a_i) = 0` does not tend to infinity.
-- The residue field of `ℚ_p{{t}}` is `𝔽_p((t̄))`, not `𝔽_p`: the valuation of `K{{t}}` is
-  that of `K`, not the `t`-adic one.
-
-*Needs:* §0.1; Mathlib `LaurentSeries`, `HahnSeries`, `ValuativeRel.ofValuation`.
-
-### 0.3 Local parameters and the rank-`n` valuation
-
-Local parameters exist. They define the rank-`n` valuation `𝐯 = (v_1, …, v_n) : Fˣ → ℤⁿ`, with
-`ℤⁿ` ordered lexicographically from the last coordinate, `v_n` the valuation of `F` and `v_i`
-read on the residue of `x t_n^{−v_n(x)} ⋯` in `K_i` [Zhukov 2000, §1.1]. `𝐯(t_i)` is the `i`-th
-basis vector. `𝐯` depends on the parameters, its equivalence class does not, and so neither do
-`𝒪_F = {𝐯 ≥ 0}`, `𝓂_F = {𝐯 > 0}` and the principal units `V_F = 1 + 𝓂_F`. When
-`char K_{n−1} = p`, `R ⊂ 𝒪_F` is the set of multiplicative (Teichmüller) representatives of
-`K_0`: it is closed under multiplication, `Rˣ = μ_{q−1}(F) ≅ K_0ˣ`, and it is a subfield exactly
-when `char F = p` (for `F = ℚ_p`, `R = {0} ∪ μ_{p−1}` and `1 + 1 = 2 ∉ R`). Then
-`Fˣ = ⟨t_1⟩ × ⋯ × ⟨t_n⟩ × Rˣ × V_F` [Zhukov 2000, §§1.1, 1.4.2].
-
-Provide the following API.
-
-- Existence of local parameters, and parameters of `K{{t}}` and `K((X))` from those of `K`.
-- `𝐯` as a valuation of rank `n`, its dependence on the parameters only up to equivalence.
-- The filtration `U_{𝐢} = 1 + {x : 𝐯(x) ≥ 𝐢}`, `𝐢 > 0`, of `V_F` and its graded pieces
-  `u_{𝐢} = U_{𝐢}/U_{𝐢+(1,0,…,0)} ≅ K_0` [Fesenko 2000a, §6.8.1].
-- The set `R` with `Rˣ = μ_{q−1}(F)`, and the decomposition of `Fˣ` under the class field
-  hypothesis.
-
-**Checks.**
-
-- On `𝔽_p((t₁))((t₂))`, replacing `t_2` by `t_2' = t_1t_2` changes `𝐯(t_2)` from `(0, 1)` to
-  `(−1, 1)`: `𝐯` depends on the parameters.
-- For `n = 2`, `1 + t_1` and `1 + t_1^2` are units of `𝒪[F]` outside `1 + t_2𝒪[F]`, so the
-  filtration `1 + t_2^i𝒪[F]` puts them in the same step, while `1 + t_1 ∈ U_{(1,0)} ∖ U_{(2,0)}` and
-  `1 + t_1^2 ∈ U_{(2,0)}`: the rank-`n` filtration separates them.
-
-*Needs:* §§0.1–0.2; Mathlib Hensel's lemma (`HenselianLocalRing`).
-
-### 0.4 Classification
-
-[Zhukov 2000, §1.1, Classification Theorem]. If `char F = p`, then `F ≅ 𝔽_q((X_1))⋯((X_n))`,
-the isomorphism sending local parameters to the variables. If `char K_1 = 0`, then
-`F ≅ k((X_1))⋯((X_{n−1}))` for a local field `k`. If `char K_{m+1} = 0` and `char K_m = p`, then
-`F` is a finite extension of a standard field `k{{T_1}}⋯{{T_m}}((T_{m+2}))⋯((T_n))`, and has a
-finite extension which is standard. In mixed characteristic the standard subfield is
-`k_0{{T_1}}⋯{{T_{n−1}}}` with `k_0` the fraction field of `W(𝔽_q)`, embedded through the
-canonical lifting of [Zhukov 2000, §1.3.1].
-
-Provide the following API.
-
-- The three cases, the first as an isomorphism with iterated `LaurentField`.
-- The canonical lifting `h_{t_1, …, t_{n−1}} : K_0((t_1))⋯((t_{n−1})) → 𝒪_F` in mixed
-  characteristic, and the embedding of `k_0{{T_1}}⋯{{T_{n−1}}}` sending `T_i` to `t_i`.
-
-**Checks.**
-
-- `ℚ_p{{t}}` is itself standard, with `m = 1`; `ℚ_p{{t}}(p^{1/2})` is a finite extension of it.
-- In characteristic `p` the isomorphism is not unique: `X_1 ↦ X_1 + X_2` is another one.
-
-*Needs:* §§0.1–0.3; Mathlib `WittVector`.
-
-### 0.5 Finite extensions
-
-A finite extension `L` of an `n`-dimensional local field `F`, separable or not, is one. For a
-finite extension `L` of a complete discretely valued field `K`, the valuation of `K` prolongs
-uniquely to `L`, the integral closure of the valuation ring is a discrete valuation ring, free of
-rank `[L : K]`, and `L` is complete [Serre, *Local Fields*, II §2, Proposition 3]; uniqueness of
-the prolongation is Mathlib's `spectralNorm_unique`. So `𝓀[L]` is a finite extension of
-`𝓀[F]`, and induction applies. Inseparable extensions occur: in the Check, and among the residue
-extensions in the induction.
-With `e_i(L/F) = e(L_i/K_i)` and `f(L/F) = [L_0 : K_0]`,
-`[L : F] = f(L/F) ∏_i e_i(L/F)`, and the `e_i` do not depend on the parameters
-[Zhukov 2000, §1.2].
-
-**Checks.**
-
-- `𝔽_p((t₁))(t₁^{1/ℓ})((t₂))` over `𝔽_p((t₁))((t₂))` has `e_1 = ℓ`, `e_2 = 1`, `f = 1`.
-
-*Needs:* §§0.1–0.3; Mathlib `spectralNorm_unique`, `IsIntegralClosure`,
-`IsDiscreteValuationRing`.
-
-### 0.6 Purely unramified extensions
-
-`F_d/F` is Galois, cyclic of degree `d`, generated by `Frob_F`; local parameters of `F` are local
-parameters of `F_d`, `K_0(F_d) = 𝔽_{q^d}`, and every finite extension `L/F` contains a largest
-`F_d`, with `d = f(L/F)`. `Gal(F^pur/F) ≅ Ẑ`, `Frob_F ↦ 1` (`TauCeti.zHat`). This is Fesenko's
-axiom (A1) [Fesenko 2000c, §10.1].
-
-**Checks.**
-
-- `F(μ_ℓ) = F` for `ℓ ∣ q − 1`, and `[F(μ_ℓ) : F]` is the order of `q` modulo `ℓ` for `ℓ ≠ p`.
-
-*Needs:* §0.5; Tau Ceti `TauCeti.zHat`; Mathlib `GaloisField`, `IsCyclotomicExtension`.
-
-### Examples
-
-`𝔽_q((t₁))((t₂))`, `ℚ_p{{t}}` and `ℚ_p{{t}}(p^{1/2})` satisfy the class field hypothesis;
-`ℚ_p((X))` does not.
-
-### Dependencies
-
-Mathlib valuative relations, Laurent series, Witt vectors and spectral norms; Tau Ceti
-`TauCeti.zHat`.
 
 ## Layer 1: topologies
 
@@ -276,7 +95,7 @@ From here on `F` satisfies the class field hypothesis.
 neighbourhoods of `0` are the sets `∑_i U_i X^i` with `U_i` open in `K` and `U_i = K` for
 `i ≫ 0`. Starting from the discrete topology on `K_0`, this defines the topology of every field of
 characteristic `p`. In mixed characteristic, the basic neighbourhoods are the sets
-`∑_i h(a_i) π^i`, `a_i ∈ U_i`, for `h` the canonical lifting of 0.4 and `π` a uniformizer, and on
+`∑_i h(a_i) π^i`, `a_i ∈ U_i`, for `h` the canonical lifting of HigherLocalClassFieldTheoryFoundations §0.4 and `π` a uniformizer, and on
 `E{{X}}` the alternative description of [Zhukov 2000, §1.3.1, Remark 3] applies. On a finite
 extension of a standard field it is the product topology through a basis. The theorems: the
 topology does not depend on the presentation, the parameters or the basis; `F` is a complete
@@ -311,7 +130,7 @@ Provide the following API.
   through `ℚ_p`, but their `X`-coefficient in `E'`-coordinates is `−D(e_k)`, so they do not tend
   to `0` for the topology read through `E'` [Zhukov 2000, §1.3.1(c)].
 
-*Needs:* §§0.2–0.5.
+*Needs:* HigherLocalClassFieldTheoryFoundations §§0.2–0.5.
 
 ### 1.2 The topology on `Fˣ`
 
@@ -329,7 +148,7 @@ it is not a topological group.
   `1 + t_n^2𝒪[F] ⊆ (1 + t_n^3𝒪[F])A` [Zhukov 2000, §1.4.2, Remark 1]; the sequential saturation
   of 1.3 has open subgroups without this property.
 
-*Needs:* §0.3, §1.1.
+*Needs:* §1.1; HigherLocalClassFieldTheoryFoundations §0.3.
 
 ### 1.3 Sequential saturations
 
@@ -357,7 +176,7 @@ and `λ`.
 
 ### Dependencies
 
-Layer 0.
+HigherLocalClassFieldTheoryFoundations Layer 0.
 
 ## Layer 2: topological Milnor K-groups
 
@@ -389,16 +208,19 @@ Provide the following API.
 
 ### 2.2 The degree map
 
-[Fesenko 2000a, §6.4.1]. `v_F` kills `Λ_n(F)`, descends to `K_n^top(F)`, is onto, satisfies
-`v_F{t_1, …, t_n} = 1`, is continuous for the discrete topology on `ℤ`, and does not depend on
-the parameters. This is the valuation of Fesenko's axiom (A2) [Fesenko 2000c, §10.1].
+[Fesenko 2000a, §6.4.1]. The degree map `v_F : K_n(F) → ℤ` of
+HigherLocalClassFieldTheoryFoundations §1.1 kills `Λ_n(F)`, descends to `K_n^top(F)`, and is
+continuous for the discrete topology on `ℤ`: it is the composite of residues, each sequentially
+continuous for `λ_*`, so its kernel is open. This is the valuation of Fesenko's axiom (A2)
+[Fesenko 2000c, §10.1].
 
 **Checks.**
 
-- `v_F{t_2, t_1} = −1` for `n = 2`: the order of the entries matters.
-- `v_F{θ, t_2, …, t_n} = 0` for `θ ∈ Rˣ`.
+- `v_F{t_1, …, t_n} = 1` and `v_F{θ, t_2, …, t_n} = 0` for `θ ∈ Rˣ` hold on `K_n^top(F)`, so
+  `{t_1, …, t_n}` has infinite order there.
+- For `n = 1`, `K_1^top(F) = Fˣ` and `v_F` is the valuation, continuous because `𝒪_Fˣ` is open.
 
-*Needs:* §2.1; K2SymbolsBrauer §§9.11, 9.16.
+*Needs:* §2.1; HigherLocalClassFieldTheoryFoundations §1.1.
 
 ### 2.3 Generators and structure
 
@@ -432,7 +254,7 @@ the parameters. This is the valuation of Fesenko's axiom (A2) [Fesenko 2000c, §
 - `{θ, t_2, …, t_n}` with `θ` a generator of `Rˣ` has order `q − 1`, matching
   `{ζ_{q−1}}·K_{n−1}^top(F)`.
 
-*Needs:* §0.3, §1.3, §§2.1–2.2; K2SymbolsBrauer §§9.11, 9.17.
+*Needs:* §1.3, §§2.1–2.2; HigherLocalClassFieldTheoryFoundations §0.3; K2SymbolsBrauer §§9.11, 9.17.
 
 ### 2.4 Separation
 
@@ -456,7 +278,7 @@ the open subgroups of finite index of `K_m^top(F)` have zero intersection.
 ### 2.5 Parshin's residue pairing in characteristic `p`
 
 [Parshin 1984; Fesenko 2000a, §6.4.3; Fesenko 2001, §3.1]. Let `char F = p` and fix an
-isomorphism `F ≅ 𝔽_q⸨t_1⸩⋯⸨t_n⸩` of 0.4, the `t_i` local parameters. Let
+isomorphism `F ≅ 𝔽_q⸨t_1⸩⋯⸨t_n⸩` of HigherLocalClassFieldTheoryFoundations §0.4, the `t_i` local parameters. Let
 `A_r = W_r(𝔽_q)⸨t_1⸩⋯⸨t_n⸩`, the iterated Laurent series ring over `W_r(𝔽_q)` (Mathlib
 `LaurentSeries` over a commutative ring). Modulo `℘W_r(F)`, every class of `W_r(F)` is a
 convergent `ℤ/p^r`-combination of Teichmüller monomials `[c t_1^{i_1} ⋯ t_n^{i_n}]`, `c ∈ 𝔽_q`,
@@ -500,7 +322,7 @@ for `p ∤ i_l`, the sign coming from moving `dt_l/t_l` into place.
 - Swapping two entries of `{b_1, …, b_n}` changes the sign of the determinant, matching
   `v_F{t_2, t_1} = −1`.
 
-*Needs:* §0.4, §§1.1–1.3, §§2.1–2.2; FunctionFieldArithmetic §3.1; FormalLaurentPuiseux L2–L3;
+*Needs:* §§1.1–1.3, §§2.1–2.2; HigherLocalClassFieldTheoryFoundations §0.4; FunctionFieldArithmetic §3.1; FormalLaurentPuiseux L2–L3;
 Mathlib `WittVector`, `LaurentSeries`.
 
 ### 2.6 Vostokov's map in mixed characteristic
@@ -523,7 +345,7 @@ prescribed values `V({t_1, …, t_n}, E(χ))_r`, are part of this target [Fesenk
 - `V({t_1, …, t_n}, t_i)_r = 1`: `{t_1, …, t_n, t_i}` is `±{…, −1, …}` by `{t_i, t_i} = {t_i, −1}`,
   so it is `2`-torsion, and `p` is odd. A formula that is not symbolic fails this.
 
-*Needs:* §§0.3–0.4, §§1.1–1.3, §2.1, §2.3; Mathlib `WittVector`, `PowerSeries.exp`.
+*Needs:* §§1.1–1.3, §2.1, §2.3; HigherLocalClassFieldTheoryFoundations §§0.3–0.4; Mathlib `WittVector`, `PowerSeries.exp`.
 
 ### 2.7 The groups `K_n^top(F)/p`
 
@@ -558,7 +380,7 @@ Parshin's theorem below. In mixed characteristic it is checked with Vostokov's m
 above, `ω_*(j)` being the symbol with `J = {1, …, n} ∖ {j}`. For `m = n + 1` it is the single
 symbol `{1 + θ_* t_n^{pe_n/(p−1)} ⋯ t_1^{pe_1/(p−1)}, t_1, …, t_n}` when `ζ_p ∈ F`, and nothing
 otherwise, matching `K_{n+1}^top(F)/p ≅ Hom(Gal(F^pur/F), μ_p)` for `ζ_p ∈ F` [Fesenko 2001,
-§4.7]. The torsion step of 2.9 uses the basis in degree `m − 1`. §6.7.2 states the bases without
+§4.7]. The torsion step of 2.8 uses the basis in degree `m − 1`. §6.7.2 states the bases without
 a condition on `p` but derives them from Vostokov's map, so in mixed characteristic with `n ≥ 2`
 this target is for odd `p` (Conventions).
 
@@ -591,55 +413,9 @@ an isomorphism and a homeomorphism. So `K_m^top(F)` has no `p`-torsion in charac
 - `m = 1`: the list is `t_1, …, t_n` (the symbols `{t_{J'}}`, `|J'| = 1`) and principal units, a
   topological basis of `Fˣ/Fˣᵖ`. For `n = 1` it is the classical basis.
 
-*Needs:* §0.3, §§2.3–2.6; KTheoryFiniteLocalFields §3.5.
+*Needs:* §§2.3–2.6; HigherLocalClassFieldTheoryFoundations §0.3; KTheoryFiniteLocalFields §3.5.
 
-### 2.8 Bloch–Kato's graded quotients of `K_m(F)/p`
-
-[Bloch–Kato 1986, §4, (4.3)–(4.8), pp. 121–123, and §5, (5.1)–(5.3), pp. 124–126]. Let `F` be
-of mixed characteristic, `k = K_{n−1}` its residue field, so `[k : k^p] = p^{n−1}`, `π` a
-uniformizer of `F`, `e = v_F(p)` and `e' = ep/(p − 1)`. Write `k_q(F) = K_q(F)/p` and `Ω^j` for
-the absolute Kähler differentials `Ω^j_k`, with `Z^j_1 = ker(d)` and `C` the Cartier operator. For
-`m ≥ 1`, `U^m k_q(F)` is the subgroup generated by the symbols `{1 + π^m x, y_1, …, y_{q−1}}`
-with `x ∈ 𝒪[F]`, `y_i ∈ Fˣ`, and `U^0 k_q(F) = k_q(F)`; `gr^m = U^m/U^{m+1}`.
-
-- **The symbol maps** [(4.3)]. `ρ_m : Ω^{q−1} ⊕ Ω^{q−2} → gr^m k_q(F)`,
-  `(x dy_1/y_1 ∧ ⋯ ∧ dy_{q−1}/y_{q−1}, 0) ↦ {1 + π^m x̃, ỹ_1, …, ỹ_{q−1}}` and
-  `(0, x dy_1/y_1 ∧ ⋯ ∧ dy_{q−2}/y_{q−2}) ↦ {1 + π^m x̃, ỹ_1, …, ỹ_{q−2}, π}`, for lifts `x̃`,
-  `ỹ_i`, is well defined and onto. It depends on `π`.
-- **Graded pieces below `e'`** [(4.7), (5.2)]. For `0 < m < e'`, `ρ_m` induces
-  `gr^m k_q(F) ≅ Ω^{q−1}` if `p ∤ m`, and `gr^m k_q(F) ≅ Ω^{q−1}/Z^{q−1}_1 ⊕ Ω^{q−2}/Z^{q−2}_1`
-  if `p | m`.
-- **The top and above** [(5.1)]. `U^m k_q(F) = 0` for `m > e'`. If `e'` is an integer, `ρ_{e'}`
-  kills `(1 + aC)Z^{q−1}_1 ⊕ (1 + aC)Z^{q−2}_1`, where `a` is the residue of `pπ^{−e}`.
-- **Depth zero** [(5.3)]. `gr^0 k_q(F) ≅ k_q(k) ⊕ k_{q−1}(k)`, and through the differential symbol
-  `k_q(k) ≅ ν_k(q)` this is a sum of logarithmic differentials.
-
-Surjectivity is elementary: the symbol calculus of (4.1)–(4.6) with `(1 + π^m x)^p ≡ 1 + pπ^m x^p`
-modulo higher terms. Injectivity [(4.8)] is proved in §5 through the cohomological symbol
-[(5.2)]. A limit argument reduces to a residue field finitely generated over `𝔽_p`, of
-transcendence degree `d`, and a norm argument to `μ_p ⊂ F`. Then `gr^m` and `gr^{e'−m}` pair,
-through the symbol and the cup product, into the top step `U^{e'}h^{d+2}` of
-`h^{d+2} = H^{d+2}(F, μ_p^{⊗(d+2)})`, compatibly up to an `𝔽_p^×`-multiple with the wedge pairing
-of differential forms, which is perfect. That this top step is nonzero is [Kato 1980, §1,
-Theorem 2], as Bloch and Kato cite it.
-
-**Checks.**
-
-- `n = 1`, `q = 1`: `k` is finite, `Ω^0 = k` and `Ω^j = 0` for `j ≥ 1`, so `gr^m(Fˣ/p) ≅ k` for
-  `p ∤ m < e'` and `gr^m = 0` for `p | m < e'`, since then `Z^0_1 = k`. This is the classical
-  structure of `U_F^{(m)}/U_F^{(m+1)}(Fˣ)^p`. At `m = e'`, `C` is `x ↦ x^{1/p}` on the perfect
-  field `k`, and `1 + aC` is `𝔽_p`-linear with kernel of order at most `p`, so `gr^{e'}` has
-  `𝔽_p`-dimension at most one; classically it is nonzero exactly when `μ_p ⊂ F`.
-- `F = ℚ_p{{t}}`, `p` odd, `q = 2`, `m = 1`: `e' = p/(p − 1)` is not an integer, `p ∤ 1`, and
-  `gr^1 k_2(F) ≅ Ω^1_{𝔽_p((t))}`, the one-dimensional `k`-space `k·dt`, infinite over
-  `𝔽_p`, spanned by the classes `{1 + p x, t}`. So 2.9 needs the topology, not finiteness.
-- The second summand is not redundant when `p | m < e'`, which needs `e ≥ p`, as for
-  `F = ℚ_p(μ_{p²}){{t}}` (`e' = p²`, `m = p`): for `q = 2` it is `k/Z^0_1 = k/k^p ≠ 0`, the class
-  of `{1 + π^m x̃, π}` for `x ∉ k^p`. A description by `Ω^{q−1}` alone would lose it.
-
-*Needs:* K2SymbolsBrauer §5.4; KTheoryFiniteLocalFields §§3.0, 3.0a; ProfiniteCohomology Layer 12.
-
-### 2.9 Fesenko's theorem
+### 2.8 Fesenko's theorem
 
 [Fesenko 2000a, §6.6, Theorems 2–3; Fesenko 2001, §4.5, Theorem, and §4.7, Theorem]. For `F`
 of characteristic `p`, and for `F` of mixed characteristic with `p > 2` or `n = 1`,
@@ -657,8 +433,8 @@ in `Λ`* of 2.3.
   `l`-divisible for `l` prime to `p`), the intersection of the open subgroups of `VK_m(F)`
   containing `pVK_m(F)` is `pVK_m(F)`. Comparing the topological basis of `VK_m^top(F)/p` (2.7)
   with Bloch and Kato's description of the quotients `U^iK_m(F) + pK_m(F)/U^{i+1}K_m(F) + pK_m(F)`
-  (2.8) gives `VK_m(F)/p = VK_m^top(F)/p`, and the basis of 2.7 then shows that the intersection
-  is `pVK_m(F)`. [Fesenko 2000a, §6.6, proof of Theorem 3] derives this step from 2.8 alone,
+  (HigherLocalClassFieldTheoryFoundations §2.3) gives `VK_m(F)/p = VK_m^top(F)/p`, and the basis of 2.7 then shows that the intersection
+  is `pVK_m(F)`. [Fesenko 2000a, §6.6, proof of Theorem 3] derives this step from Bloch and Kato's description alone,
   without saying where the open subgroups come from; they come from the basis of 2.7.
 - **Mixed characteristic, induction on `r`** [Fesenko 2001, §4.7, proof of the Theorem]. The
   claim is that `p^r VK_m(F)` is the intersection of the open subgroups of `VK_m(F)` that contain
@@ -715,15 +491,15 @@ it holds for every `p` and needs no pairing, degree by degree:
 - `F = ℚ_2`, `m = 2`: `K_2^top(ℚ_2) ≅ μ(ℚ_2) = {±1}`, generated by `{5, 2}` since
   `(5, 2)_2 = −1`, and its `2`-torsion is `{−1}·ℚ_2ˣ` since `(−1, −1)_2 = −1`.
 
-*Needs:* §2.1, §§2.3–2.4, §§2.6–2.8; K2SymbolsBrauer §10.24; KTheoryFiniteLocalFields §§3.0,
+*Needs:* §2.1, §§2.3–2.4, §§2.6–2.7; HigherLocalClassFieldTheoryFoundations §2.3; K2SymbolsBrauer §10.24; KTheoryFiniteLocalFields §§3.0,
 3.0a, 3.5, 6.10; ProfiniteCohomology Layers 10 and 12.
 
-### 2.10 Norms
+### 2.9 Norms
 
 [Fesenko 2000a, §6.8; Fesenko 2001, §4.8]. For finite `L/F`, Kato's norm
 `N_{L/F} : K_n(L) → K_n(F)` (K2SymbolsBrauer §10.24) maps `Λ_n(L) = ⋂ lK_n(L)` into
-`Λ_n(F) = ⋂ lK_n(F)` (2.9) and descends to `N_{L/F} : K_n^top(L) → K_n^top(F)`. It is transitive,
-and `v_F ∘ N_{L/F} = f(L/F) · v_L` (K2SymbolsBrauer §10.26 along the chain), which is the formula
+`Λ_n(F) = ⋂ lK_n(F)` (2.8) and descends to `N_{L/F} : K_n^top(L) → K_n^top(F)`. It is transitive,
+and `v_F ∘ N_{L/F} = f(L/F) · v_L` (HigherLocalClassFieldTheoryFoundations §1.2), which is the formula
 `v(N_{L/F}K_n^top(L)) = |L ∩ F^pur : F| v(K_n^top(F))` of axiom (A2). The inclusion
 `i_{F/L} : K_n^top(F) → K_n^top(L)` is induced by `F ⊆ L`, and `N_{L/F} ∘ i_{F/L} = [L : F]`.
 `Gal(L/F)` acts on `K_n^top(L)` for Galois `L/F`, compatibly with norms.
@@ -731,7 +507,7 @@ and `v_F ∘ N_{L/F} = f(L/F) · v_L` (K2SymbolsBrauer §10.26 along the chain),
 - **Norms of units** [Fesenko 2000a, §6.8.1, Proposition]. Let `L/F` be cyclic of prime degree
   `ℓ` with `f(L/F) = 1`. Then `L = F(t_{s,L})` for some `s` and a local parameter `t_{s,L}` of
   `L` replacing `t_s`. If `ℓ = p` and `σt_{s,L}/t_{s,L} = 1 + θ_0 t_n^{r_n} ⋯ t_{s,L}^{r_s} ⋯ t_1^{r_1} + ⋯`,
-  the field norm on the graded pieces `u_𝐢` of the rank-`n` unit filtration (0.3) is: below `𝐫`,
+  the field norm on the graded pieces `u_𝐢` of the rank-`n` unit filtration (HigherLocalClassFieldTheoryFoundations §0.3) is: below `𝐫`,
   `θ ↦ θ^p` onto `u_{(pi_1, …, i_s, …, pi_n)}`; at `𝐫`, `θ ↦ θ^p − θθ_0^{p−1}`; above `𝐫`,
   `θ ↦ −θθ_0^{p−1}`, from `u_{(j_1 + r_1, …, pj_s + r_s, …, j_n + r_n)}` to
   `u_{(j_1 + pr_1, …, j_s + r_s, …, j_n + pr_n)}`.
@@ -745,7 +521,7 @@ and `v_F ∘ N_{L/F} = f(L/F) · v_L` (K2SymbolsBrauer §10.26 along the chain),
 - In degree one `N_{L/F}` is the field norm.
 - `v_F ∘ N_{F_d/F} = d · v_{F_d}`, so `{t_1, …, t_n}` is not a norm from `F_d` for `d ≥ 2`.
 
-*Needs:* §0.3, §0.5, §1.3, §2.2, §2.4, §2.9; K2SymbolsBrauer §§10.24, 10.26.
+*Needs:* §1.3, §2.2, §2.4, §2.8; HigherLocalClassFieldTheoryFoundations §§0.3, 0.5, 1.2; K2SymbolsBrauer §10.24.
 
 ### Examples
 
@@ -754,14 +530,14 @@ For `F = 𝔽_p((t₁))((t₂))` and `ℓ ∣ p − 1`, `K_2^top(F)/ℓ ≅ (ℤ
 
 ### Dependencies
 
-Layers 0–1; K2SymbolsBrauer §§5.4, 9.11, 9.16, 9.17, 10.24, 10.26; KTheoryFiniteLocalFields §§3.0,
+Layer 1; HigherLocalClassFieldTheoryFoundations Layers 0–2; K2SymbolsBrauer §§5.4, 9.11, 9.16, 9.17, 10.24; KTheoryFiniteLocalFields §§3.0,
 3.0a, 3.5, 6.10; ProfiniteCohomology Layers 10 and 12; FunctionFieldArithmetic §3.1;
 FormalLaurentPuiseux L2–L3.
 
 ## Layer 3: the class field axioms
 
 Fesenko's axioms [Fesenko 2000c, §10.1] for the pair `F^pur/F` and `F ↦ K_n^top(F)`: (A1) is
-0.6, (A2) is 2.2 with 2.10, and this layer proves (A3) and (A4).
+HigherLocalClassFieldTheoryFoundations §0.6, (A2) is 2.2 with 2.9, and this layer proves (A3) and (A4).
 
 ### 3.1 Purely unramified extensions
 
@@ -788,7 +564,7 @@ norm group is the preimage of `dℤ` under `v_F`. ([Fesenko 2000c, §10.1] names
   another route in mixed characteristic.
 - `{t_1, …, t_n}` generates `K_n^top(F)/N_{F_d/F}K_n^top(F_d) ≅ ℤ/d`.
 
-*Needs:* §0.6, §§2.2–2.3, §2.10.
+*Needs:* §§2.2–2.3, §2.9; HigherLocalClassFieldTheoryFoundations §0.6.
 
 ### 3.2 Cyclic extensions of prime degree
 
@@ -800,7 +576,7 @@ generator `σ`.
   exact [§6.8.3, Theorem 4; Fesenko 2001, §4.8, Theorem], by explicit calculation in the bases of
   2.3 (`ℓ ≠ p`) and 2.7 (`ℓ = p`), adjoining `ζ_ℓ` if necessary. Hence (A4a)
   `K_n^top(L) →(1−σ) K_n^top(L) →(N_{L/F}) K_n^top(F)` is exact [Fesenko 2001, §4.8], using the
-  description of the torsion of `K_n^top` (2.3 away from `p`, 2.9 at `p`). For `n = 1` and every
+  description of the torsion of `K_n^top` (2.3 away from `p`, 2.8 at `p`). For `n = 1` and every
   `p`, (b) and (A4a) are Hilbert's Theorem 90 for `L/F`: if `N_{L/F}x = a^ℓ` with `a ∈ Fˣ`, then
   `N_{L/F}(x/a) = 1` and `x/a = σy/y`. Axiom (A4) asks for prime degree only
   [Fesenko 2000c, §10.1]. [§6.8.3, Corollary] states (A4a) for every cyclic
@@ -810,7 +586,7 @@ generator `σ`.
   generator is `{θ_*, t_1, …, t̂_s, …, t_n}` with `θ_* ∈ μ_{q−1} ∖ μ_{q−1}^ℓ`. If `f(L/F) = 1`
   and `ℓ = p`, then `L = F(t_{s,L})` for a local parameter `t_{s,L}` of `L` replacing `t_s`, and
   `σt_{s,L}/t_{s,L} = 1 + θ_0 t_n^{r_n} ⋯ t_{s,L}^{r_s} ⋯ t_1^{r_1} + ⋯`. The norm on the graded
-  pieces `u_𝐢` of the rank-`n` unit filtration is given by the three cases of 2.10
+  pieces `u_𝐢` of the rank-`n` unit filtration is given by the three cases of 2.9
   [Fesenko 1991a, Proposition 4.1; Fesenko 1991b, Proposition 3.1]. The class of
   `{1 + θ_* t_n^{pr_n} ⋯ t_s^{r_s} ⋯ t_1^{pr_1}, t_1, …, t̂_s, …, t_n}`, with `θ̄_*` outside the image
   of `θ ↦ θ^p − θθ_0^{p−1}` on `K_0`, generates the quotient. For `n = 1` this is the classical
@@ -821,9 +597,9 @@ generator `σ`.
 - For the Artin–Schreier extension `y^p − y = t_1^{−1}` of `𝔽_p((t₁))((t₂))`, the symbol
   `{1 − t_1, t_2}` is not a norm (5.2 detects it), so it generates the quotient of order `p`.
 - The filtration by powers of `t_n𝒪_F` cannot carry the computation for `ℓ = p`: by the Check
-  of 0.3 it does not separate the generators `1 + θ t_n^{i_n} ⋯ t_1^{i_1}` of `V_F`.
+  of HigherLocalClassFieldTheoryFoundations §0.3 it does not separate the generators `1 + θ t_n^{i_n} ⋯ t_1^{i_1}` of `V_F`.
 
-*Needs:* §0.3, §2.3, §2.7, §§2.9–2.10, §3.1.
+*Needs:* §2.3, §2.7, §§2.8–2.9, §3.1; HigherLocalClassFieldTheoryFoundations §0.3.
 
 ### 3.3 Norm groups determine cyclic extensions in characteristic `p`
 
@@ -850,7 +626,7 @@ computed in this basis and with the tame symbol.
 - `K'_n(F)/ℓ = K_n^top(F)/ℓ` for every prime `ℓ ≠ p`, and `K'_n(F)/p ≅ ℤ/p` through `v_F`: the
   quotient keeps exactly the prime-to-`p` information.
 
-*Needs:* §2.3, §2.10, §§3.1–3.2.
+*Needs:* §2.3, §2.9, §§3.1–3.2.
 
 ### 3.5 The third axiom for purely unramified extensions
 
@@ -876,7 +652,7 @@ with `{1 − t_1, t_2}` outside the norm group and `{t_1, t_2}` inside it.
 
 ### Dependencies
 
-Layers 0–2.
+Layers 1–2; HigherLocalClassFieldTheoryFoundations Layers 0–1.
 
 ## Layer 4: reciprocity
 
@@ -897,7 +673,7 @@ unramified, and that kernel lies in `N_{ΣL/Σ}K_n^top(ΣL)` (3.1). Nor does it 
 - With `σ̃ = Frob_F^{1+d}` instead, `Σ = F_{1+d}` and `N_{Σ/F}{t_1, …, t_n} = (1 + d){t_1, …, t_n}`,
   the same class modulo `N_{F_d/F}K_n^top(F_d) = v_F^{−1}(dℤ)`.
 
-*Needs:* §0.6, §2.10, §3.1.
+*Needs:* §2.9, §3.1; HigherLocalClassFieldTheoryFoundations §0.6.
 
 ### 4.2 Reciprocity by the class field axioms
 
@@ -947,7 +723,7 @@ totally ramified if `L ∩ F^pur = F`. Targets:
 - `Ψ_{L/F}` cannot be defined for Artin–Schreier trees that are not strong; the example of 3.1 is
   the obstruction [§10.4.2, Remark].
 
-*Needs:* §2.10, §§3.1–3.2, §4.1.
+*Needs:* §2.9, §§3.1–3.2, §4.1.
 
 ### 4.4 Reciprocity at finite level
 
@@ -963,7 +739,7 @@ restriction to the Sylow fixed fields `L_ℓ` of `L`, through the norm compatibi
   with restriction for `L ⊆ L'`;
 - `L ↦ N_{L/F}K_n^top(L)` is injective and inclusion-reversing on finite abelian extensions, and
   `N_{LL'/F} = N_{L/F} ∩ N_{L'/F}`, `N_{L∩L'/F} = N_{L/F} + N_{L'/F}`;
-- for finite separable `M/F`, `N_{M/F}K_n^top(M)` is open (2.10) of finite index, as it contains
+- for finite separable `M/F`, `N_{M/F}K_n^top(M)` is open (2.9) of finite index, as it contains
   the norm group of the Galois closure;
 - every subgroup of `K_n^top(F)` containing `N_{M/F}K_n^top(M)` for a finite separable `M/F` is
   `N_{L/F}K_n^top(L)` for a unique finite abelian `L/F`.
@@ -973,7 +749,7 @@ restriction to the Sylow fixed fields `L_ℓ` of `L`, through the norm compatibi
 - `|K_n^top(F) : N_{L/F}K_n^top(L)| = [L : F]` for abelian `L/F`; for `L = F(μ_3, t_1^{1/3})`
   with `q ≡ 2 mod 3`, `Gal(L/F) ≅ S_3` and the index is `2`, that of `F_2 = F(μ_3)`.
 
-*Needs:* §2.10, §§4.1–4.3.
+*Needs:* §2.9, §§4.1–4.3.
 
 ### 4.5 The absolute map
 
@@ -998,32 +774,23 @@ the extensions of `F` unramified for its discrete valuation [Fesenko 2000c, §10
 **Checks.**
 
 - `Ψ_F({t_1, …, t_n})|_{F^pur} = Frob_F`, and `Ψ_F({t_2, t_1})|_{F^pur} = Frob_F^{−1}` for `n = 2`.
-- `Ψ_F({t_1, …, t_n})` fixes `F_d` only for `d = 1`, matching 2.10.
+- `Ψ_F({t_1, …, t_n})` fixes `F_d` only for `d = 1`, matching 2.9.
 
-*Needs:* §2.2, §2.10, §4.5; K2SymbolsBrauer §9.11.
+*Needs:* §2.2, §2.9, §4.5; K2SymbolsBrauer §9.11.
 
 ### 4.7 Dimension one
 
-For `n = 1`, `Ψ_F({x}) = TauCeti.ClassFieldTheory.artinMap F x`. Both are homomorphisms
-`r : Fˣ → G_F^ab` such that `r(π)` lifts arithmetic Frobenius for every uniformizer `π`
-(`isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`) and, for every finite abelian `L`, `r(x)`
-is trivial on `L` exactly when `x ∈ N_{L/F}Lˣ`. For `artinMap` this is
-`exists_openSubgroup_artinMap_mem_iff` at the open normal subgroup `V` with `classField F V = L`,
-whose statement gives some open `U`. The argument needs `U` to be the kernel of
-`G_F^ab → Gal(L/F)^ab`, which is the `U` its proof constructs (its docstring says so); stating
-that identification is part of this target. Two such maps agree:
-uniformizers generate `Fˣ`, and for `L` finite abelian and `d` divisible by `[L : F]`, let `M` be
-the fixed field of `r(π)` in `LF_d`. The order of `r(π)` on `LF_d` is the least common multiple
-of its order on `L`, which divides `[L : F]`, and its order `d` on `F_d`, so it is `d`. Then
-`M ∩ F_d = F` and `MF_d = LF_d`, `π ∈ N_{M/F}Mˣ`, so `r'(π)` is trivial on `M` and is `Frob_F` on
-`F_d`, hence agrees with `r(π)` on `LF_d`.
+For `n = 1`, `Ψ_F({x}) = TauCeti.ClassFieldTheory.artinMap F x`, by the characterization of the
+local Artin map (ClassFieldTheory §7.2): `x ↦ Ψ_F({x})` is a homomorphism `Fˣ → G_F^ab` that sends
+every uniformizer to a lift of arithmetic Frobenius (4.6), and for every finite abelian `L/F` it
+is trivial on `L` exactly on `N_{L/F}Lˣ` (4.5).
 
 **Checks.**
 
 - For `F` a finite extension of `ℚ_p` or of `𝔽_p⸨X⸩`, `K_1^top(F) = Fˣ`, `v_F` is the valuation,
   and `Ψ_F` is `artinMap F`.
 
-*Needs:* §§4.5–4.6; ClassFieldTheory Layer 7.
+*Needs:* §§4.5–4.6; ClassFieldTheory §7.2.
 
 ### Examples
 
@@ -1032,7 +799,7 @@ On `F = 𝔽_p((t₁))((t₂))`, `Ψ_F({1 − t_1, t_2})` sends a root `y` of `y
 
 ### Dependencies
 
-Layers 0–3; ClassFieldTheory.
+Layers 1–3; HigherLocalClassFieldTheoryFoundations Layers 0–1; ClassFieldTheory §7.2.
 
 ## Layer 5: pairings, existence and injectivity
 
@@ -1112,7 +879,7 @@ to the open subgroups of finite index of `K_n^top(F)`. Let `N` be open of prime 
 By Kummer theory (`TauCeti.kummerMap`) or Artin–Schreier theory (FunctionFieldArithmetic §3.1),
 and 4.4, such an annihilator is `N_{L/F}K_n^top(L)` for a cyclic `L/F` of degree `ℓ`. A general
 `N` of finite index lies in an open subgroup `N_1 = N_{L/F}K_n^top(L)` of prime index; the
-preimage of `N` under `N_{L/F}` is open (2.10) of smaller index in `K_n^top(L)`, hence by
+preimage of `N` under `N_{L/F}` is open (2.9) of smaller index in `K_n^top(L)`, hence by
 induction a norm group from some `M/L`, so `N` contains `N_{M/F}K_n^top(M)` and is an abelian
 norm group by 4.4.
 
@@ -1122,21 +889,21 @@ norm group by 4.4.
   `ℓ^r`.
 - `v_F^{−1}(dℤ)` is the norm group of `F_d`.
 
-*Needs:* §2.3, §2.10, §4.4, §§5.1–5.3; FunctionFieldArithmetic §3.1; Tau Ceti `TauCeti.kummerMap`.
+*Needs:* §2.3, §2.9, §4.4, §§5.1–5.3; FunctionFieldArithmetic §3.1; Tau Ceti `TauCeti.kummerMap`.
 
 ### 5.5 Injectivity
 
 [Fesenko 2000c, §10.5, Corollary 1]. For `n ≥ 2` and `char K_{n−1} = p`, `Ψ_F` is injective. By
 4.5 its kernel is the intersection of the norm groups of the finite abelian extensions, which by
 5.4 is the intersection of the open subgroups of finite index of `K_n^top(F)`, which is zero by
-2.4. With 2.9, the kernel of `K_n(F) → Gal(F^ab/F)` is `⋂_{l ≥ 1} lK_n(F)`.
+2.4. With 2.8, the kernel of `K_n(F) → Gal(F^ab/F)` is `⋂_{l ≥ 1} lK_n(F)`.
 
 **Checks.**
 
 - `{1 − t_1, t_2} ≠ 0` in `K_2^top(𝔽_p((t₁))((t₂)))` and `Ψ_F` moves a root of
   `y^p − y = t_1^{−1}` (5.2).
 
-*Needs:* §2.4, §2.9, §4.5, §5.4.
+*Needs:* §2.4, §2.8, §4.5, §5.4.
 
 ### Examples
 
@@ -1145,19 +912,14 @@ On `ℚ_p{{t}}`, `(u, {t, p})_ℓ = u^{(p−1)/ℓ}` for `u ∈ μ_{p−1}` and 
 
 ### Dependencies
 
-Layers 0–4; FunctionFieldArithmetic §§3.1, 4.3; Tau Ceti `TauCeti.kummerMap`.
+Layers 1–4; FunctionFieldArithmetic §§3.1, 4.3; Tau Ceti `TauCeti.kummerMap`.
 
 ## Scope and ownership
 
-This roadmap owns:
-
-- the predicate `IsHigherLocalField`, local parameters and the rank-`n` valuation, the fields
-  `K{{t}}` and `LaurentField K`, the classification, finite extensions, and the purely
-  unramified extensions `F_d`;
-- for fields satisfying the class field hypothesis: the higher topology on `F`, the topology on
-  `Fˣ` and their sequential saturations; `K_n^top(F)`, Bloch and Kato's graded quotients of
-  `K_m(F)/p` in mixed characteristic, the identification of `Λ_n(F)`, the
-  degree map, generators and structure, norms and separation; the class field axioms; the
+This roadmap owns, for fields satisfying the class field hypothesis: the higher topology on
+`F`, the topology on `Fˣ` and their sequential saturations; `K_n^top(F)`, the identification of
+`Λ_n(F)`, the descent and continuity of the degree map on `K_n^top(F)`, generators and
+structure, norms on `K_n^top` and separation; the class field axioms; the
   Neukirch–Fesenko map, Artin–Schreier trees, reciprocity at finite level and the absolute map
   `Ψ_F` with its normalization, functoriality and dimension-one comparison; the tame,
   Artin–Schreier–Witt and Hilbert pairings with their explicit formulas; and, for `n ≥ 2`, the
@@ -1168,18 +930,21 @@ dimension one they hold for every `p`.
 
 It does not own:
 
-- Higher local fields of mixed characteristic with `p = 2` and `n ≥ 2` beyond Layers 0–1,
-  2.1–2.4 and 2.8, which hold for every `p`. Their class field theory (reciprocity, the
+- Higher local fields, local parameters, standard fields, the classification, finite and purely
+  unramified extensions, the degree map `v_F : K_n(F) → ℤ` and its value on norms, and Bloch and
+  Kato's graded quotients of `K_m(F)/p`: HigherLocalClassFieldTheoryFoundations.
+- Higher local fields of mixed characteristic with `p = 2` and `n ≥ 2` beyond Layer 1,
+  2.1–2.4, which hold for every `p`. Their class field theory (reciprocity, the
   isomorphism theorem and the existence theorem, for open subgroups of `K_n(F)` in Kato's sense)
-  is HigherLocalClassFieldTheoryPartII. Fesenko's statements of the bases (2.7), the
-  identification of `Λ_m` (2.9) and the existence theorem for `K_n^top(F)` are made for every
+  is HigherLocalClassFieldTheoryKato. Fesenko's statements of the bases (2.7), the
+  identification of `Λ_m` (2.8) and the existence theorem for `K_n^top(F)` are made for every
   `p`, but their proofs [Fesenko 1991a, Propositions 3.2–3.3; Fesenko 2001, §4.7], from the case
-  `r = 1` of 2.9 on, run through Vostokov's map, which [Fesenko 2001, §3.2] defines for odd `p`
+  `r = 1` of 2.8 on, run through Vostokov's map, which [Fesenko 2001, §3.2] defines for odd `p`
   only. No published proof covers `p = 2`, and these statements are in no roadmap; nor is the
   comparison of Kato's open subgroups with the topologies of Layer 1. [Beliaeva–Vostokov 1998]
   states a 2-adic Vostokov map, but by its own Correction proves the symbol property only on
   special symbols. [Fesenko 2001, §4.7, Remark to the proof] indicates a route to the induction
-  of 2.9 on `r` through Kurihara's exponential map [Kurihara 1998] that avoids the pairing, but it
+  of 2.8 on `r` through Kurihara's exponential map [Kurihara 1998] that avoids the pairing, but it
   starts from the case `r = 1` and does not reach the bases of 2.7 or the existence theorem.
 
 - Milnor K-theory of a field, its residue maps, rigidity modulo integers prime to the residue
@@ -1189,18 +954,31 @@ It does not own:
 - Cup products and the projection formula in continuous cohomology: ProfiniteCohomology.
 - Artin–Schreier–Witt theory of fields of characteristic `p` and the one-dimensional Schmid–Witt
   symbol: FunctionFieldArithmetic.
-- Local class field theory of one-dimensional local fields: ClassFieldTheory. Its existence
+- Local class field theory of one-dimensional local fields, and the characterization of the local
+  Artin map by Frobenius and norm groups (§7.2): ClassFieldTheory. Its existence
   theorem and injectivity (Layer 8, `localAbelianExistence`, `injective_artinMap`) are for
   characteristic `0`, and 5.4–5.5 are stated for `n ≥ 2`. For one-dimensional fields of
   characteristic `p`, existence and injectivity are FunctionFieldArithmetic §4.2.
 - Derivatives and residues of one-variable Laurent series: FormalLaurentPuiseux.
 - Kato's cohomological class field theory, for every higher local field, `char K_{n−1} = 0`
-  included: HigherLocalClassFieldTheoryPartII. It is not an input here. The comparison of its
+  included: HigherLocalClassFieldTheoryKato. It is not an input here. The comparison of its
   reciprocity map with `Ψ_F` is in no roadmap.
 - Nonabelian higher reciprocity and ramification theory of higher local fields. Neither is an
   input here, and neither is in this roadmap.
 
 ## Exact supplier contracts
+
+### From HigherLocalClassFieldTheoryFoundations
+
+- §§0.1–0.6: `IsHigherLocalField n F`, the chain `K_n, …, K_0`, `LaurentField K` and `K{{t}}`,
+  local parameters, the rank-`n` valuation and its unit filtration, the set `R`, the
+  decomposition of `Fˣ`, the classification with the canonical lifting, finite extensions with
+  `e_i` and `f`, and `F_d`, `F^pur`, `Frob_F` with `Gal(F^pur/F) ≅ Ẑ`.
+- §1.1: the degree map `v_F : K_n(F) → ℤ`, onto, with `v_F{t_1, …, t_n} = 1`; §1.2:
+  `v_F ∘ N_{L/F} = f(L/F) · v_L`.
+- §2.3: `gr^m k_q(F) ≅ Ω^{q−1}_k` (`p ∤ m`) and
+  `≅ Ω^{q−1}_k/Z^{q−1}_1 ⊕ Ω^{q−2}_k/Z^{q−2}_1` (`p ∣ m`) for `0 < m < e'`, through the symbol
+  maps `ρ_m`, in mixed characteristic.
 
 ### From K2SymbolsBrauer
 
@@ -1210,28 +988,28 @@ It does not own:
 - §9.17: rigidity, `K_m(F)/l ≅ K_m(k)/l ⊕ K_{m−1}(k)/l` for `F` complete and `l` prime to
   `char k`.
 - §10.24: Kato's norm `N_{E/F}` for every finite `E/F`, transitive, the field norm in degree
-  one; §10.26: the norm–residue square `∂_F ∘ N_{E/F} = N_{l/k} ∘ ∂_E` for `F` complete.
+  one.
 
 ### From KTheoryFiniteLocalFields
 
 - §3.0a: for `l` invertible in a field `F`, the norm residue isomorphism
   `K_m(F)/l ≅ H^m(F, μ_l^{⊗m})`, sending `{a_1, …, a_m}` to `κ(a_1) ∪ ⋯ ∪ κ(a_m)`, with its
-  compatibility with restriction and with norms and corestriction along finite extensions (2.8,
-  2.9).
+  compatibility with restriction and with norms and corestriction along finite extensions
+  (2.8).
 - §3.0: for a field of characteristic `p`, `dlog : K_m(F)/p ≅ ν_F(m) ⊆ Ω^m_F`, in particular the
   injectivity of the differential symbol.
 - §3.5: Moore's theorem `moore_localK2` and its normalization `moore_normResidue`: for a local
   field `E`, `K_2(E)` is the direct sum of its maximal divisible subgroup, the kernel of the
   Hilbert symbol of order `|μ(E)|`, and a torsion subgroup mapped isomorphically onto `μ(E)`
-  (2.7, 2.9 for `n = 1`).
+  (2.7, 2.8 for `n = 1`).
 - §6.10: `localMilnor_uniqueDivisible`, `K_m(E)` uniquely divisible for a local field `E` and
-  `m ≥ 3` (2.9 for `n = 1`).
+  `m ≥ 3` (2.8 for `n = 1`).
 
 ### From ProfiniteCohomology
 
 - Layer 12: the graded cup product on continuous cohomology in all degrees, its compatibility with
   connecting maps, and (with Layer 10) the projection formula `cor(res(x) ∪ y) = x ∪ cor(y)`
-  (2.8, 2.9).
+  (2.8).
 
 ### From FunctionFieldArithmetic
 
@@ -1246,6 +1024,8 @@ It does not own:
 - `TauCeti.ClassFieldTheory.artinMap`, `denseRange_artinMap`, `continuous_artinMap`,
   `classField`, `exists_openSubgroup_artinMap_mem_iff`, and
   `isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`; the Frobenius convention, Conventions C.6.
+- §7.2: a homomorphism `Kˣ → G_K^ab` sending every uniformizer to a lift of arithmetic Frobenius
+  and trivial on each finite abelian `L/K` exactly on `N_{L/K}Lˣ` is `artinMap K`.
 - `TauCeti.kummerMap`, Kummer theory over any field; `TauCeti.zHat`.
 
 ### From FormalLaurentPuiseux
@@ -1265,8 +1045,6 @@ It does not own:
 
 - A. N. Parshin, *Local class field theory*, Trudy Mat. Inst. Steklov **165** (1984), 143–170;
   Proc. Steklov Inst. Math. 1985, no. 3, 157–185 [Parshin 1984].
-- K. Kato, *A generalization of local class field theory by using K-groups* I, II, III, J. Fac.
-  Sci. Univ. Tokyo **26** (1979), **27** (1980), **29** (1982); part II is [Kato 1980].
 - S. V. Vostokov, *Explicit construction of class field theory for a multidimensional local
   field*, Izv. Akad. Nauk SSSR Ser. Mat. **49** (1985), 283–308; Math. USSR Izv. **26** (1986),
   263–288 [Vostokov 1985].
@@ -1297,4 +1075,4 @@ It does not own:
     [Fesenko 2000c].
 - I. B. Fesenko and S. V. Vostokov, *Local fields and their extensions*, 2nd ed., Transl. Math.
   Monogr. 121, AMS, 2002: Ch. I, (6.4)–(6.5), and Ch. IV, (1.5) [Fesenko–Vostokov 2002].
-- J.-P. Serre, *Local Fields*, GTM 67: II §2 and XIV [Serre, *Local Fields*].
+- J.-P. Serre, *Local Fields*, GTM 67: XIV [Serre, *Local Fields*].

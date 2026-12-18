@@ -1065,6 +1065,42 @@ the base and not the different exponent of `L`.
   exponent is `2` and `δ = 2 = 0 + 2`. The theorems of this layer cover this extension, which no
   prime-to-`p` existence statement reaches.
 
+### 7.2 Uniqueness of the local Artin map
+
+Let `K` be a nonarchimedean local field, in either characteristic, and `r : Kˣ → G_K^ab` a
+homomorphism such that
+
+- (Frobenius) for every uniformizer `π`, every lift `σ ∈ G_K` of `r(π)` is an arithmetic Frobenius
+  lift (`IsArithFrobeniusLift K σ`);
+- (norms) for every finite abelian Galois `L/K` inside `AlgebraicClosure K`, `x ∈ Kˣ` and lift
+  `σ` of `r(x)`, the restriction of `σ` to `L` is trivial exactly when `x ∈ normGroup K L`.
+
+Then `r = artinMap K` (`eq_artinMap_of_isArithFrobeniusLift_of_normGroup`). `artinMap K` itself
+satisfies both conditions: the first is `isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`,
+and the second is the kernel identity of 7.1, through `artinMap_restrict`, `normResidue_mk` and
+`normResidue_mk_eq_one_iff`. This is the uniqueness clause of [Milne, *Class Field Theory*, I
+Theorem 1.1]; the proof there (I Theorem 1.13) uses the local existence theorem, which the
+following argument does not, so it holds in either characteristic. The uniformizers generate `Kˣ`,
+and `G_K^ab` is the limit of the `Gal(L/K)` over finite abelian `L/K`, so it suffices that `r(π)`
+and `artinMap K π` agree on every such `L`. Let `d` be divisible by `[L : K]`, `K_d` the
+unramified extension of degree `d`, and `M` the fixed field of `r(π)` in `LK_d`. The order of
+`r(π)` on `LK_d` is the least common multiple of its orders on `L`, which divides `[L : K]`, and
+on `K_d`, which is `d` by the Frobenius condition; so it is `d`. Hence `M ∩ K_d = K` and
+`MK_d = LK_d`. By the norm condition for `M`, `π ∈ N_{M/K}Mˣ`, so `artinMap K π` is trivial on
+`M`; it is Frobenius on `K_d`, and so agrees with `r(π)`, which is also trivial on `M` and
+Frobenius on `K_d`, on `MK_d = LK_d ⊇ L`.
+
+**Checks.**
+
+- The geometric Artin map `geometricArtinMap` satisfies the norm condition but not the Frobenius
+  condition, and differs from `artinMap`: neither condition can be dropped.
+- The trivial homomorphism satisfies the Frobenius condition for no `K` and fails the norm
+  condition at the unramified quadratic extension `L`, whose norm group has index `2` in `Kˣ`.
+
+*Needs:* §7.1; Tau Ceti `TauCeti.ClassFieldTheory.artinMap`, `artinMap_restrict`,
+`normResidue_mk_eq_one_iff`, `isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`,
+`TauCeti.IsArithFrobeniusLift`, `TauCeti.normGroup`, `TauCeti.IsUniformizer`.
+
 ### Examples
 
 In ℚ₃(ζ₉)/ℚ₃ at depth 2 the finite image of the absolute unit image is 1, and G² = 1, whereas the lower group has order 3. The conductor sum is 9 and the maximum is 2.
@@ -2047,6 +2083,9 @@ GlobalQuadraticForms §4.2 consumes the first fundamental inequality of Layer 10
 quadratic Hasse norm theorem of Layer 13. QuadraticFormInvariants consumes the cohomological
 Hilbert symbol of Layer 5 and Tau Ceti's comparisons of its norm-equation symbol with it. PadicPeriodRings and LocalAnabelianGeometry use the absolute
 unit-filtration comparison; none supplies an input to this roadmap.
+HigherLocalClassFieldTheoryFesenko §4.7 and HigherLocalClassFieldTheoryKato §2.4 consume the
+characterization of `artinMap` of §7.2 to compare their reciprocity maps with it in dimension
+one.
 ExplicitNumberFields consumes the change of base field of §11.2, AutomorphicPadicLFunctionsPartII the ray class tower of §13.2, and ComplexMultiplicationAndExplicitReciprocityPartII the norm image of §13.3.
 
 ## Worked examples
