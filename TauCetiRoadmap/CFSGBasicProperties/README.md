@@ -781,8 +781,9 @@ upper triangular points of the carrier `TauCeti.ReeG2LieIndex.AmbientGroup`, a s
 upper unitriangular and the upper triangular elements of `H`; `T_H` for the points of
 `TauCeti.ReeG2LieIndex.weightTorus` in `H`; `x_i` and `y_i` for
 `TauCeti.ReeG2LieIndex.simpleRootSubgroup i` and
-`TauCeti.ReeG2LieIndex.negativeSimpleRootSubgroup i`; `n_i = x_i(1) * y_i(−1) * x_i(1)`; and
-`w₀ = (n₀ * n₁)³`. Prove, for every `m ≥ 1`:
+`TauCeti.ReeG2LieIndex.negativeSimpleRootSubgroup i`; `n_i = x_i(1) * y_i(−1) * x_i(1)`, Tau
+Ceti's `TauCeti.G2ShortRoot.PrimeField.simpleWeylPoint`; and `w₀ = (n₀ * n₁)³`. Prove, for every
+`m ≥ 1`:
 
 - (S1) `U_H` has order `q³`;
 - (S2) `B_H = U_H T_H`, and `T_H` is the set of the points `(λ^θ, λ)` of the weight torus with
@@ -791,23 +792,42 @@ upper unitriangular and the upper triangular elements of `H`; `T_H` for the poin
   `u * w₀ * b` for exactly one `u ∈ U_H` and one `b ∈ B_H`.
 
 These are the twisted root group, the torus and the two Bruhat cells of the fixed points in the
-form in which FiniteTwoTransitiveGroups §3.5 uses them. Route: the carrier is the disjoint union
-of the twelve double cosets `B * w * B`, with `B` its upper triangular points and `w` running over
-`w₀` and the alternating products of `n₀` and `n₁` with at most five factors. The Steinberg
-endomorphism preserves `B` and its upper unitriangular points, exchanges `n₀` and `n₁` and fixes
-`w₀`, so it maps the cells of `1` and `w₀` to themselves and exchanges the others in pairs; a fixed
-point therefore lies in `B` or in `B * w₀ * B`, and in the latter the factors of its unique
-factorization `u * w₀ * b`, `u` upper unitriangular and `b ∈ B`, are fixed. The route of
-FiniteTwoTransitiveGroups §3.5 writes these steps out on this carrier.
+form in which FiniteTwoTransitiveGroups §3.5 uses them. Route of (S1): the upper unitriangular
+points `U` of the carrier are the normal forms `TauCeti.G2ShortRoot.crossUnipotentMatrix a b c d e f`,
+`a, …, f ∈ F̄`, whose parameters sit at the roots `α₁`, `α₂`, `α₁ + α₂`, `2α₁ + α₂`, `3α₁ + α₂` and
+`3α₁ + 2α₂`. Let `U′` be the normal forms with `a = b = 0` and `U″` those with `a = b = c = e = 0`.
+In characteristic 3 the product formula makes `U ⊇ U′ ⊇ U″ ⊇ 1` a central series, whose three
+quotients the pairs `(a, b)`, `(c, e)` and `(d, f)` identify with `F̄ × F̄`. The Steinberg
+endomorphism `F` preserves the series and acts on each quotient by `(y, z) ↦ (ε z^θ, ε y^(3θ))`,
+with a sign `ε = ±1` that depends on the quotient, so each quotient has exactly `q` fixed points,
+the pairs `(ε z^θ, z)` with `z^q = z`. Each of them lifts to a fixed point of the term above:
+solving `k = k′ F(k′)⁻¹` for `k′` in `U′` or in `U″` comes down, quotient by quotient, to an
+equation `z^q − z = c`, which has a root in `F̄`. Hence `|U_H| = q³`. Route of (S3): the carrier is
+the disjoint union of the twelve double cosets `B * w * B`, with `B` its upper triangular points and
+`w` running over `w₀` and the alternating products of `n₀` and `n₁` with at most five factors. The
+Steinberg endomorphism preserves `B` and its upper unitriangular points, exchanges `n₀` and `n₁`
+and fixes `w₀`, so it maps the cells of `1` and `w₀` to themselves and exchanges the others in
+pairs; a fixed point therefore lies in `B` or in `B * w₀ * B`, and in the latter the factors of its
+unique factorization `u * w₀ * b`, `u` upper unitriangular and `b ∈ B`, are fixed.
+FiniteTwoTransitiveGroups §3.5 writes out the steps of this route of (S3) on this carrier.
 *Needs:* §§1.1–1.3, 2.1, 2.6, 3.1; F1; Tau Ceti
 `TauCeti.ValidLieTypeIndex.steinberg_steinberg_of_usesHalfFrobenius`, `TauCeti.suzukiGroup`,
 `TauCeti.ReeG2LieIndex.FixedPoints`, `TauCeti.ReeG2LieIndex.simpleRootSubgroup`,
 `TauCeti.ReeG2LieIndex.negativeSimpleRootSubgroup`, `TauCeti.ReeG2LieIndex.weightTorus`,
+`TauCeti.ReeG2LieIndex.steinberg_simpleRootSubgroup`,
+`TauCeti.ReeG2LieIndex.steinberg_negativeSimpleRootSubgroup`,
+`TauCeti.G2ShortRoot.PrimeField.simpleWeylPoint`,
+`TauCeti.G2ShortRoot.PrimeField.rootSubgroupPoints_braid`,
+`TauCeti.G2ShortRoot.crossUnipotentMatrix`,
+`TauCeti.G2ShortRoot.crossUnipotentMatrix_mul_crossUnipotentMatrix`,
+`TauCeti.G2ShortRoot.eq_crossUnipotentMatrix_of_preservesG2Cross`,
+`TauCeti.G2ShortRoot.PrimeField.preservesG2Cross_of_mem_points`,
+`TauCeti.G2ShortRoot.PrimeField.comap_upperUnitriangularGroup_eq_closure`,
 `TauCeti.G2ShortRoot.PrimeField.existsUnique_weightTorusPoints_isUpperUnitriangular`,
 `TauCeti.G2ShortRoot.PrimeField.comap_upperTriangularGroup_eq_closure`; ChevalleyGroups Layers 2–5
 and CFSGStatement §3.1 on the transport route.
 
-*In Tau Ceti:* `TauCeti.ValidLieTypeIndex.isSimpleGroup_suzuki`, `TauCeti.SuzukiLieIndex.groupEquivSuzukiGroup`, `TauCeti.Suzuki.titsSystem` (the Suzuki groups).
+*In Tau Ceti:* `TauCeti.ValidLieTypeIndex.isSimpleGroup_suzuki`, `TauCeti.SuzukiLieIndex.groupEquivSuzukiGroup`, `TauCeti.Suzuki.titsSystem` (the Suzuki groups); `TauCeti.ReeG2LieIndex.weightTorus_mem_fixedSubgroup_steinberg_iff`, `TauCeti.ReeG2LieIndex.fixedTorus`, `TauCeti.ReeG2LieIndex.mem_range_fixedTorus_iff`, `TauCeti.ReeG2LieIndex.natCard_range_fixedTorus` (the description of `T_H` in (S2), and its order `q − 1`; Tau Ceti writes the point `(λ^θ, λ)` as `(t, t^(3θ))` with `t = λ^θ`).
 
 **Checks.**
 - At `m = 1`, `|Sz(8)| = 8²(8² + 1)(8 − 1) = 29120`. At `m = 0`, `Sz(2)` has order
@@ -816,9 +836,12 @@ and CFSGStatement §3.1 on the transport route.
   `|²F₄(8)| = 8¹² (8⁶ + 1)(8⁴ − 1)(8³ + 1)(8 − 1) = 264905352699586176614400`.
 - (S1) to (S3) give `|H| = |B_H| + |U_H| · |B_H| = q³ (q − 1)(q³ + 1)`; at `m = 1` this is
   `19683 · 26 · 19684 = 10073444472`, the order of `²G₂(27)` above.
-- At `m = 0`, `²G₂(3) ≅ PΓL₂(8)` has order 1512 and is not perfect: its derived subgroup `L₂(8)`
-  has index 3, so the perfectness step fails there. The index excludes `m = 0`; the group `L₂(8)` is
-  on the list as `A₁(8)`.
+- At `m = 0`, `²G₂(3) ≅ PΓL₂(8)` has order 1512 and is not perfect: its derived subgroup `L₂(8)`,
+  of order `504 = 2³·3²·7`, has index 3 and is simple, hence perfect. What fails there is the
+  bridge of §3.1. The normal subgroups of `PΓL₂(8)` are `1`, `L₂(8)` and the whole group; `U_H`, of
+  order `3³ = 27`, does not lie in `L₂(8)`, so `H⁺` is the whole group and not `[H, H] = L₂(8)`; and
+  `Z_H`, a normal subgroup inside `B_H` of order 54, is trivial, so `H⁺ / (Z_H ∩ H⁺)` has order 1512,
+  not 504. The index excludes `m = 0`; the group `L₂(8)` is on the list as `A₁(8)`.
 
 ### 5.2 The Tits group
 
@@ -1664,6 +1687,27 @@ holds the Tau Ceti declarations the roadmap consumes.
   `TauCeti.ValidLieTypeIndex.card_fixedField` (the fixed field has `q` elements).
 - **Suzuki groups** (`CFSG/Suzuki/`): `TauCeti.suzukiGroup` (the subgroup `Sz(q)` of `GL₄(𝔽_q)`,
   `q = 2^(2m+1)`, generated by its standard unipotent matrices and its Weyl matrix).
+- **Ree groups of type `G₂`** (`CFSG/ReeG2/`, `Algebra/Lie/G2/ShortRoot/`): the carrier
+  `TauCeti.ReeG2LieIndex.AmbientGroup` with `steinberg`, `FixedPoints`, `simpleRootSubgroup`,
+  `negativeSimpleRootSubgroup` and `weightTorus`; `TauCeti.ReeG2LieIndex.steinberg_simpleRootSubgroup`
+  and `TauCeti.ReeG2LieIndex.steinberg_negativeSimpleRootSubgroup` (the Steinberg map exchanges the
+  two simple root subgroups, and the two negative ones, raising the parameter to the power `3θ` from
+  the short root and `θ` from the long one, with no sign);
+  `TauCeti.G2ShortRoot.PrimeField.simpleWeylPoint` and
+  `TauCeti.G2ShortRoot.PrimeField.rootSubgroupPoints_braid` (`(n₀ * n₁)³ = (n₁ * n₀)³`); the normal
+  forms `TauCeti.G2ShortRoot.crossUnipotentMatrix` with their product formula
+  `TauCeti.G2ShortRoot.crossUnipotentMatrix_mul_crossUnipotentMatrix`, and
+  `TauCeti.G2ShortRoot.eq_crossUnipotentMatrix_of_preservesG2Cross` with
+  `TauCeti.G2ShortRoot.PrimeField.preservesG2Cross_of_mem_points` (an upper unitriangular point of
+  the carrier is the normal form of its entries);
+  `TauCeti.G2ShortRoot.PrimeField.comap_upperUnitriangularGroup_eq_closure` and
+  `TauCeti.G2ShortRoot.PrimeField.comap_upperTriangularGroup_eq_closure` (over a commutative
+  `𝔽₃`-algebra with an element `l` for which `l³ − l` is a unit, such as an algebraic closure of
+  `𝔽₃`, the upper unitriangular points are generated by the two positive simple root subgroups, and
+  the upper triangular points by these and the weight torus); and
+  `TauCeti.G2ShortRoot.PrimeField.existsUnique_weightTorusPoints_isUpperUnitriangular` (an upper
+  triangular point has a unique weight-torus factor leaving an upper unitriangular point). Consumed
+  in §5.1.
 - **Tits systems** (`GroupTheory/TitsSystem/`): `TauCeti.TitsSystem`,
   `TauCeti.TitsSystem.IsIrreducible`, `TauCeti.TitsSystem.IsIrreducible.of_mulEquiv`,
   `TauCeti.TitsSystem.bruhatCell`, `TauCeti.TitsSystem.bruhatCell_injective`,
