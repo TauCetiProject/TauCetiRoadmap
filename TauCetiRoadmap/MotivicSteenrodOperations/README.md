@@ -418,16 +418,16 @@ Prove (Voevodsky Proposition 9.6; HW 13.6(3), 13.7(3)), for classes `x ∈ H̃^{
 
 - for `ℓ` odd, `P^n(x ∧ y) = Σ_{i=0}^{n} P^i(x) ∧ P^{n-i}(y)`;
 - for `ℓ = 2`,
-  `Sq^{2n}(x ∧ y) = Σ_{i=0}^{n} Sq^{2i}(x) ∧ Sq^{2n-2i}(y)
-   + τ Σ_{i=0}^{n-1} Sq^{2i+1}(x) ∧ Sq^{2n-2i-1}(y)`.
+  `Sq^{2n}(x ∧ y) = Σ_{i=0}^{n} Sq^{2i}(x) ∧ Sq^{2n-2i}(y)`
+  `+ τ Σ_{i=0}^{n-1} Sq^{2i+1}(x) ∧ Sq^{2n-2i-1}(y)`.
 
 Deduce, by applying `β` and using that it is a derivation with `β(τ) = ρ`:
 
 - for `ℓ` odd and `x` of degree `p`,
   `βP^n(x ∧ y) = Σ_{i=0}^{n} ( βP^i(x) ∧ P^{n-i}(y) + (-1)^p P^i(x) ∧ βP^{n-i}(y) )`;
 - for `ℓ = 2`,
-  `Sq^{2n+1}(x ∧ y) = Σ_{i=0}^{n} ( Sq^{2i+1}(x) ∧ Sq^{2n-2i}(y) + Sq^{2i}(x) ∧ Sq^{2n-2i+1}(y) )
-   + ρ Σ_{i=0}^{n-1} Sq^{2i+1}(x) ∧ Sq^{2n-2i-1}(y)`.
+  `Sq^{2n+1}(x ∧ y) = Σ_{i=0}^{n} ( Sq^{2i+1}(x) ∧ Sq^{2n-2i}(y) + Sq^{2i}(x) ∧ Sq^{2n-2i+1}(y) )`
+  `+ ρ Σ_{i=0}^{n-1} Sq^{2i+1}(x) ∧ Sq^{2n-2i-1}(y)`.
 
 The same formulas hold for cup products on one space, by pulling back along the diagonal. The
 proof expands `P(x ∧ y) = Δ^*(P(x) ∧ P(y))` in the basis of §1.2 and uses the relation
@@ -457,8 +457,8 @@ Prove, for `ℓ` odd (Voevodsky Theorem 10.3; HW 13.6(4)): for `a < ℓ b`,
 
 and for `a ≤ ℓ b`,
 
-`P^a βP^b = Σ_{t=0}^{[a/ℓ]} (-1)^{a+t} C((ℓ-1)(b-t), a - ℓt) βP^{a+b-t} P^t
- + Σ_{t=0}^{[(a-1)/ℓ]} (-1)^{a+t-1} C((ℓ-1)(b-t) - 1, a - ℓt - 1) P^{a+b-t} βP^t`.
+`P^a βP^b = Σ_{t=0}^{[a/ℓ]} (-1)^{a+t} C((ℓ-1)(b-t), a - ℓt) βP^{a+b-t} P^t`
+`+ Σ_{t=0}^{[(a-1)/ℓ]} (-1)^{a+t-1} C((ℓ-1)(b-t) - 1, a - ℓt - 1) P^{a+b-t} βP^t`.
 
 The relations for `βP^a P^b` and `βP^a βP^b` follow by applying `β`. The second relation is
 needed at `a = ℓ b`, where `P^{ℓb} βP^b` is not admissible; HW 13.6(4) states it only for
@@ -467,13 +467,13 @@ needed at `a = ℓ b`, where `P^{ℓb} βP^b` is not admissible; HW 13.6(4) stat
 Prove, for `ℓ = 2` (HW 13.7(4), which corrects misprints in Voevodsky's Theorem 10.2): for
 `0 < a < 2b`,
 
-`Sq^{2a} Sq^{2b} = Σ_{t even, 0 ≤ t ≤ a} C(2b - t - 1, 2a - 2t) Sq^{2a+2b-t} Sq^t
- + τ Σ_{t odd, 0 ≤ t ≤ a} C(2b - t - 1, 2a - 2t) Sq^{2a+2b-t} Sq^t`,
+`Sq^{2a} Sq^{2b} = Σ_{t even, 0 ≤ t ≤ a} C(2b - t - 1, 2a - 2t) Sq^{2a+2b-t} Sq^t`
+`+ τ Σ_{t odd, 0 ≤ t ≤ a} C(2b - t - 1, 2a - 2t) Sq^{2a+2b-t} Sq^t`,
 
 and for `0 < a < 2b + 1`,
 
-`Sq^{2a} Sq^{2b+1} = Σ_{t=0}^{a} C(2b - t, 2a - 2t) Sq^{2a+2b+1-t} Sq^t
- + ρ Σ_{t odd, 0 ≤ t ≤ a} C(2b - t, 2a - 2t) Sq^{2a+2b-t} Sq^t`.
+`Sq^{2a} Sq^{2b+1} = Σ_{t=0}^{a} C(2b - t, 2a - 2t) Sq^{2a+2b+1-t} Sq^t`
+`+ ρ Σ_{t odd, 0 ≤ t ≤ a} C(2b - t, 2a - 2t) Sq^{2a+2b-t} Sq^t`.
 
 The relations for `Sq^{2a+1} Sq^b` follow by applying `β = Sq¹` on the left, with `β(τ) = ρ`.
 Binomial coefficients are read modulo `ℓ`.
@@ -490,8 +490,8 @@ ones is the classical one.
 - `ℓ = 2`, `a = b = 1`: `Sq² Sq² = C(1, 2) Sq⁴ Sq⁰ + τ C(0, 0) Sq³ Sq¹ = τ Sq³ Sq¹`. In topology
   `Sq² Sq² = Sq³ Sq¹`; the motivic relation has bidegree `(4, 2)` on the left and `(4, 1)` for
   `Sq³ Sq¹`, and `τ` supplies the missing weight.
-- `ℓ = 2`, `a = 1`, `b = 1` in the second relation: `Sq² Sq³ = C(2, 2) Sq⁵ Sq⁰ + C(1, 0) Sq⁴ Sq¹
-  + ρ C(1, 0) Sq³ Sq¹ = Sq⁵ + Sq⁴ Sq¹ + ρ Sq³ Sq¹`. In topology `Sq² Sq³ = Sq⁵ + Sq⁴ Sq¹`.
+- `ℓ = 2`, `a = 1`, `b = 1` in the second relation: `Sq² Sq³ = C(2, 2) Sq⁵ Sq⁰ + C(1, 0) Sq⁴ Sq¹`
+  `+ ρ C(1, 0) Sq³ Sq¹ = Sq⁵ + Sq⁴ Sq¹ + ρ Sq³ Sq¹`. In topology `Sq² Sq³ = Sq⁵ + Sq⁴ Sq¹`.
 - Setting `τ = 1` and `ρ = 0` turns both `ℓ = 2` relations into the classical
   `Sq^a Sq^b = Σ_t C(b - t - 1, a - 2t) Sq^{a+b-t} Sq^t` for `0 < a < 2b`, on using that
   `C(n, j)` is even for `n` even and `j` odd (HW Remarks 13.7.1 and after).
@@ -646,8 +646,8 @@ sequence, the dual of `ξ_i`. Prove:
 13.14.1).
 
 - `Q_1 = Sq³ + Sq² Sq¹`.
-- `P^r Q_k = Q_k P^r + Q_{k+1} P^{r-2^k}
-   + Σ_{j ≥ 1, j ≤ k} ρ^j Q_{k-j} Q_{k-j+1} ⋯ Q_k P^{r - (2^j - 1) 2^{k-j}}`.
+- `P^r Q_k = Q_k P^r + Q_{k+1} P^{r-2^k}`
+  `+ Σ_{j ≥ 1, j ≤ k} ρ^j Q_{k-j} Q_{k-j+1} ⋯ Q_k P^{r - (2^j - 1) 2^{k-j}}`.
   In particular `Sq⁴ Q_1 + Q_1 Sq⁴ = Q_2 + ρ Q_0 Q_1 Sq²`. (The general term printed in HW
   Lemma 13.13 has `Q_j ⋯ Q_k`; the form above is the one that agrees with the two explicit terms
   given there and with the bidegrees.)
@@ -669,8 +669,8 @@ sequence, the dual of `ξ_i`. Prove:
 - `ℓ = 2`: expanding `Sq³(xy)` and `Sq²(Sq¹(x) y + x Sq¹(y))` by the Cartan formulas of §2.3, the
   terms `Sq²(x) Sq¹(y)` and `Sq¹(x) Sq²(y)` occur twice and cancel, and the sum is
   `Q_1(x) y + x Q_1(y) + ρ Sq¹(x) Sq¹(y)`.
-- Bidegrees: `P^{ℓ^i} Q_i` has bidegree `(2ℓ^i(ℓ-1) + 2ℓ^i - 1, ℓ^i(ℓ-1) + ℓ^i - 1)
-  = (2ℓ^{i+1} - 1, ℓ^{i+1} - 1)`, that of `Q_{i+1}`.
+- Bidegrees: `P^{ℓ^i} Q_i` has bidegree `(2ℓ^i(ℓ-1) + 2ℓ^i - 1, ℓ^i(ℓ-1) + ℓ^i - 1)`
+  `= (2ℓ^{i+1} - 1, ℓ^{i+1} - 1)`, that of `Q_{i+1}`.
 - In the `ℓ = 2` commutation formula each correction term has the bidegree of the left side:
   `ρ Q_0 Q_1 Sq²` has bidegree `(1, 1) + (1, 0) + (3, 1) + (2, 1) = (7, 3)`, that of `Sq⁴ Q_1` and
   of `Q_2`.
