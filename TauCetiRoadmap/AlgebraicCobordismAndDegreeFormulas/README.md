@@ -9,8 +9,9 @@ cobordism* `Ω_*` of Levine and Morel is built by generators and relations: its 
 projective morphisms `Y → X` with `Y` smooth, decorated by line bundles on `Y`, and its relations
 impose the dimension axiom, the identification of the first Chern class of a line bundle with the
 zero locus of a transverse section, and the universal formal group law over the Lazard ring `𝕃`.
-This roadmap constructs `Ω_*`, proves its fundamental theorems over a field of characteristic zero,
-and derives the degree formulas for the characteristic numbers of smooth projective varieties.
+This roadmap presents `Ω_*` as the universal oriented Borel–Moore functor of geometric type, proves
+its fundamental theorems over a field of characteristic zero, and derives the degree formulas for
+the characteristic numbers of smooth projective varieties.
 
 The headline theorems are these.
 
@@ -47,11 +48,14 @@ The headline theorems are these.
 - **Fixed points.** If `(ℤ/ℓ)^n` acts without fixed points on a closed stably complex manifold
   `M`, preserving the stably complex structure, then the bordism class of `M` lies in the ideal
   `(ℓ, v₁, …, v_{n−1})` of `MU_*`, and so `t_{d,r}(M) = 0` for `d = ℓ^n − 1` and all `r`. Two
-  compact complex manifolds with `(ℤ/ℓ)^n`-actions that have the same finite sets of fixed points
-  with isomorphic tangent representations have the same numbers `t_{d,r}`, and for manifolds of
-  dimension `d` the same answer to whether `ℓ²` divides `s_d`. The same holds for smooth
-  projective varieties with such actions over any field of characteristic zero.
+  compact complex manifolds with holomorphic `(ℤ/ℓ)^n`-actions that have the same finite sets of
+  fixed points with isomorphic tangent representations have the same numbers `t_{d,r}`, and for
+  manifolds of dimension `d` the same answer to whether `ℓ²` divides `s_d`. The same holds for
+  smooth projective varieties with such actions over any field of characteristic zero.
 
+The MotivicHomotopyAndCobordismDictionary roadmap supplies the definition of oriented cohomology
+theories with their formal group laws, the oriented theories `CH^*` and `K₀[β, β⁻¹]`, and the
+construction of `Ω_*` by generators and relations.
 [SchemeAndStackFoundations](../SchemeAndStackFoundations/README.md) supplies Chow groups, their
 push-forwards, pull-backs and Chern classes, the Chow ring of a smooth variety, and `K₀` of a
 scheme.
@@ -65,8 +69,10 @@ groups of stably complex manifolds and their identification with `MU_*`. The
 NormVarietiesAndRostVarieties roadmap applies the degree formulas and the fixed point theorems of
 Layers 3 and 4 to norm varieties.
 
-Layer 0 defines oriented theories and their formal group laws. Layer 1 constructs `Ω_*` and its
-operations, with the presentation by double point relations. Layer 2 proves the fundamental
+Layer 0 passes from oriented cohomology theories to oriented Borel–Moore functors and adds the
+Chern classes of vector bundles. Layer 1 presents `Ω_*` as the universal oriented Borel–Moore
+functor of geometric type, with its operations and the presentation by double point relations.
+Layer 2 proves the fundamental
 theorems in characteristic zero. Layer 3 proves the degree formulas. Layer 4 compares algebraic
 cobordism over a subfield of `ℂ` with complex bordism and proves the two theorems on actions of
 `(ℤ/ℓ)^n`.
@@ -97,9 +103,10 @@ cobordism over a subfield of `ℂ` with complex bordism and proves the two theor
   morphism `f : Y → X` of integral schemes of the same dimension, `deg(f)` is `[k(Y) : k(X)]` when
   `f` is dominant and `0` otherwise.
 - Characteristic numbers of a smooth projective variety are those of its tangent bundle, as in
-  Milnor and Stasheff and in Haesemeyer and Weibel. Levine and Morel use the virtual normal bundle
-  `−T_X`; for the power sum class this changes `s_d` by a sign, and their `s_d` is the present
-  `s_d` divided by `ℓ` up to that sign.
+  Milnor and Stasheff and in Haesemeyer and Weibel. The generating polynomial of Chern numbers in
+  §§2.4 and 3.2 is that of the virtual normal bundle `−T_X`, and §3.2 fixes the sign this
+  introduces for `s_d`. Haesemeyer and Weibel (Remark 8.9.1) identify the number Levine and Morel
+  write `S_d` with the present `s_d`, and the class Levine and Morel call `s_d(X)` with `s_d(X)/ℓ`.
 - A *stably complex structure* on a closed smooth manifold `M` is a complex structure on
   `TM ⊕ ℝ^j` for some `j`, up to the equivalence of TangentialBordism §2.2. A finite group `G`
   acting smoothly on `M` *preserves* it when some representative complex structure on `TM ⊕ ℝ^j`
@@ -110,23 +117,14 @@ cobordism over a subfield of `ℂ` with complex bordism and proves the two theor
 
 ### 0.1 Oriented cohomology theories and oriented Borel–Moore functors
 
-Define an **oriented cohomology theory** on `Sm_k` (Levine and Morel, Definition 1.1.2). It
-consists of
-
-- a functor `A^*` from `Sm_k^op` to graded commutative rings with unit which takes finite disjoint
-  unions to products, and
-- for each projective morphism `f : Y → X` of relative codimension `d`, a homomorphism
-  `f_* : A^*(Y) → A^{*+d}(X)` of graded `A^*(X)`-modules,
-
-subject to four axioms. Push-forward is functorial: `(id)_* = id` and `(f ∘ g)_* = f_* ∘ g_*`. For
-a cartesian square of transverse morphisms `f : X → Z` and `g : Y → Z` with `f` projective, with
-projections `f' : W → Y` and `g' : W → X`, one has `g^* f_* = f'_* g'^*`. For a vector bundle `E` of
-rank `n` on `X`, with `ξ = s^* s_*(1)` for the zero section `s` of `O(1)` on `ℙ(E)`, the
-`A^*(X)`-module `A^*(ℙ(E))` is free on `1, ξ, …, ξ^{n−1}`. For a torsor `p : V → X` under a vector
-bundle, `p^*` is an isomorphism. Two morphisms `f` and `g` to `Z` are *transverse* when
-`Tor_q^{O_Z}(O_X, O_Y) = 0` for `q > 0` and the fibre product is smooth. A morphism of oriented
-cohomology theories is a natural transformation of ring-valued functors commuting with every
-push-forward.
+An **oriented cohomology theory** on `Sm_k`, a morphism of such theories, transversality of two
+morphisms of `Sm_k` and the first Chern class `c₁(L) = s^* s_*(1)` of a line bundle with zero
+section `s` are those of MotivicHomotopyAndCobordismDictionary §0.1 (Levine and Morel, Definition
+1.1.2): a functor `A^*` from `Sm_k^op` to graded commutative rings, taking finite disjoint unions to
+products, with push-forwards `f_* : A^*(Y) → A^{*+d}(X)` of graded `A^*(X)`-modules along projective
+morphisms of relative codimension `d`, subject to functoriality of push-forward, base change along
+transverse morphisms, the projective bundle formula and homotopy invariance for torsors under
+vector bundles.
 
 Define an **oriented Borel–Moore functor** on `Sch_k` (Levine and Morel, Definition 2.1.2). It
 consists of
@@ -160,8 +158,8 @@ with product on `Sm_k`: on `X` of pure dimension `n` set `A_m(X) = A^{n−m}(X)`
 push-forwards, pull-back along smooth morphisms, `c̃₁(L)` multiplication by `c₁(L) = s^* s_*(1)` for
 the zero section `s` of `L`, and external product `pr₁^*(a) · pr₂^*(b)`.
 
-*Needs:* Mathlib `AlgebraicGeometry.Scheme`, `AlgebraicGeometry.Smooth`,
-`AlgebraicGeometry.IsProper`, `AlgebraicGeometry.IsClosedImmersion`,
+*Needs:* MotivicHomotopyAndCobordismDictionary §0.1; Mathlib `AlgebraicGeometry.Scheme`,
+`AlgebraicGeometry.Smooth`, `AlgebraicGeometry.IsProper`, `AlgebraicGeometry.IsClosedImmersion`,
 `AlgebraicGeometry.IsSeparated`, `AlgebraicGeometry.LocallyOfFiniteType`;
 SchemeAndStackFoundations §5.4.
 
@@ -177,30 +175,26 @@ Let `A^*` be an oriented cohomology theory on `Sm_k`.
   splitting principle: for every `E` on `X` there is a morphism `q : X' → X` in `Sm_k`, a
   composite of projective bundle projections, such that `q^*` is injective and `q^* E` has a
   filtration with line bundle quotients.
-- **The formal group law** (Levine and Morel, Lemma 1.1.3). `c₁(L)` is nilpotent for every line
-  bundle `L` on `X ∈ Sm_k`, and there is a unique power series `F_A(u, v) ∈ A^*(k)[[u, v]]` with
-  `c₁(L ⊗ M) = F_A(c₁(L), c₁(M))` for all line bundles `L`, `M` on all `X`. It is a commutative
-  formal group law, and its coefficient `a_{ij}` lies in `A^{1−i−j}(k)`. The proof computes
-  `A^*(ℙ^n × ℙ^m) = A^*(k)[u, v]/(u^{n+1}, v^{m+1})` from the projective bundle formula, takes for
-  `F_A` the expansion of `c₁(O(1, 1))` in the limit over `n` and `m`, and pulls back along a
-  morphism to `ℙ^n × ℙ^m` after replacing `X` by a torsor under a vector bundle that is affine
-  (Jouanolou's device), on which `L` and `M` are generated by global sections.
-- **The classifying homomorphism.** `F_A` is classified by a homomorphism of graded rings
-  `Φ_A : 𝕃^* → A^*(k)`, and a morphism of oriented cohomology theories `A^* → B^*` carries `F_A`
-  to `F_B`.
-- **Two examples.** The Chow ring `X ↦ CH^*(X)` is an oriented cohomology theory on `Sm_k` with
-  `F(u, v) = u + v`. With `β` a variable of degree `−1`, the functor
-  `X ↦ K₀(X)[β, β⁻¹]`, graded by the power of `β`, with push-forward
-  `f_*(a β^m) = f_*(a) β^{m−d}` for `f` of relative codimension `d` and `f_*` the push-forward of
-  perfect complexes, is an oriented cohomology theory with `c₁(L) = (1 − [L^∨]) β⁻¹` and
-  `F(u, v) = u + v − β u v`.
+- **The formal group law** (MotivicHomotopyAndCobordismDictionary §0.2; Levine and Morel, Lemma
+  1.1.3). From the dictionary: `c₁(L)` is nilpotent for every line bundle `L` on `X ∈ Sm_k`, and
+  there is a commutative formal group law `F_A` over `A^*(k)` with
+  `c₁(L ⊗ M) = F_A(c₁(L), c₁(M))` for all line bundles `L`, `M` on all `X`; its coefficient
+  `a_{ij}` lies in `A^{1−i−j}(k)`; it is classified by the homomorphism of graded rings
+  `Φ_A : 𝕃^* → A^*(k)` given by `TauCeti.LazardRing.lift`; a morphism of oriented cohomology
+  theories `A^* → B^*` carries `F_A` to `F_B`; and `[ℙ¹]_A = −a₁₁(F_A)`.
+- **Two examples** (MotivicHomotopyAndCobordismDictionary §0.3). The Chow ring `X ↦ CH^*(X)` is an
+  oriented cohomology theory on `Sm_k` with `F(u, v) = u + v`. With `β` a variable of degree `−1`,
+  the functor `X ↦ K₀(X)[β, β⁻¹]`, graded by the power of `β`, with push-forward
+  `f_*(a β^m) = f_*(a) β^{m−d}` for `f` of relative codimension `d`, is an oriented cohomology
+  theory with `c₁(L) = (1 − [L^∨]) β⁻¹` and `F(u, v) = u + v − β u v`.
 - **Ordinary, multiplicative, periodic** (Levine and Morel, Definition 1.2.1). `A^*` is *ordinary*
   when `F_A(u, v) = u + v`, *multiplicative* when `F_A(u, v) = u + v − b u v` for some
   `b ∈ A^{−1}(k)`, and then *periodic* when `b` is a unit.
 
-*Needs:* §0.1; Mathlib `FormalGroup`, `FormalGroup.IsComm`, `FormalGroup.map`; Tau Ceti
-`TauCeti.LazardRing`, `TauCeti.LazardRing.formalGroup`, `TauCeti.LazardRing.lift`,
-`TauCeti.LazardRing.grading`; SchemeAndStackFoundations §§5.2, 5.3, 5.4, 5.6, 5.7, 5.13.
+*Needs:* §0.1; MotivicHomotopyAndCobordismDictionary §§0.2, 0.3; Mathlib `FormalGroup`,
+`FormalGroup.IsComm`, `FormalGroup.map`; Tau Ceti `TauCeti.LazardRing`,
+`TauCeti.LazardRing.formalGroup`, `TauCeti.LazardRing.lift`, `TauCeti.LazardRing.grading`;
+SchemeAndStackFoundations §§5.4, 5.7.
 
 **Checks.**
 
@@ -219,21 +213,26 @@ detects the Lazard ring inside `Ω_*(k)`.
 
 ### Dependencies
 
-Mathlib's schemes and formal group laws; Tau Ceti's Lazard ring; SchemeAndStackFoundations
-Layer 5 for the two examples. No other layer.
+MotivicHomotopyAndCobordismDictionary §§0.1–0.3 for oriented cohomology theories, their formal
+group laws and the two examples; Mathlib's schemes and formal group laws; Tau Ceti's Lazard ring;
+SchemeAndStackFoundations §§5.4 and 5.7 for the Checks. No other layer.
 
 ## Layer 1: Algebraic cobordism
 
 ### 1.1 Cobordism cycles and the construction of `Ω_*`
 
-Let `k` be any field and `X ∈ Sch_k`.
+Let `k` be any field and `X ∈ Sch_k`. The group `Z_*(X)` of cobordism cycles, its quotients
+`Z̲_*(X)` and `Ω̲_*(X)`, and `Ω_*(X)`, a quotient of `𝕃_* ⊗ Ω̲_*(X)`, are the four steps of the
+construction in MotivicHomotopyAndCobordismDictionary §1.1 (Levine and Morel, Definitions 2.1.6,
+2.4.1, 2.4.5 and 2.4.10), with the push-forwards, smooth pull-backs, first Chern class operators
+and external products defined there. This section presents each step as the quotient of an oriented
+Borel–Moore functor by the relations it imposes, which is what universality by construction needs.
 
-- **Cobordism cycles** (Levine and Morel, Definition 2.1.6). A *cobordism cycle* over `X` is a
-  tuple `(f : Y → X, L₁, …, L_r)` with `Y` smooth over `k` and integral, `f` projective and
-  `L₁, …, L_r` line bundles on `Y`, `r ≥ 0`. Its dimension is `dim Y − r`. Two are isomorphic when
-  there are an isomorphism of `X`-schemes and a reordering of the line bundles under which the
-  line bundles are isomorphic. `Z_*(X)` is the free abelian group on isomorphism classes, graded
-  by dimension. Prove that `Z_*` is an oriented Borel–Moore functor with product on `Sch_k`:
+- **Cobordism cycles** (Levine and Morel, Definition 2.1.6). A cobordism cycle over `X` is a tuple
+  `(f : Y → X, L₁, …, L_r)` with `Y` smooth and irreducible, `f` projective and `L₁, …, L_r` line
+  bundles on `Y`, of dimension `dim Y − r`; `Z_*(X)` is the free abelian group on their isomorphism
+  classes (step 1 of the construction). Prove that `Z_*` is an oriented Borel–Moore functor with
+  product on `Sch_k`:
   push-forward composes `f` with a projective morphism, pull-back along a smooth morphism forms
   the fibre product and decomposes it into components, `c̃₁(L)` appends `f^* L`, and the product is
   the product of varieties with the pulled-back line bundles. Prove that it is the universal one:
@@ -247,23 +246,26 @@ Let `k` be any field and `X ∈ Sch_k`.
   uniquely, and that if `H_*` has a product and `ρ × σ ∈ ⟨R⟩` whenever `ρ` or `σ` is in `R`,
   then `H_*/⟨R⟩` inherits the product. Each of the three quotients below satisfies this product
   condition.
-- **The dimension relation** (Definition 2.4.1, Lemmas 2.4.2 and 2.4.4, Remark 2.4.3).
-  `Z̲_* = Z_*/⟨R^Dim⟩`, where `R^Dim(Y)` for `Y` smooth and irreducible consists of the classes
-  `[Y' → Y, L₁, …, L_r]` with `r > dim Y'`. Prove that `⟨R^Dim⟩(X)` is generated by the cycles
+- **The dimension relation** (Definition 2.4.1, Lemmas 2.4.2 and 2.4.4, Remark 2.4.3). Let
+  `R^Dim(Y)`, for `Y` smooth and irreducible, consist of the classes `[Y' → Y, L₁, …, L_r]` with
+  `r > dim Y'`. Prove that `⟨R^Dim⟩(X)` is generated by the cycles
   `[Y → X, π^*M₁, …, π^*M_r, N₁, …, N_s]` with `π : Y → W` smooth of constant relative
-  dimension, `W` smooth and irreducible, `M_i` line bundles on `W` and `r > dim W`, that
-  `Z̲_n(X) = 0` for `n < 0`, and that each `c̃₁(L)` is locally nilpotent on `Z̲_*(X)`.
-- **Algebraic pre-cobordism** (Definition 2.4.5). `Ω̲_* = Z̲_*/⟨R^Sect⟩`, where `R^Sect(Y)` consists
-  of the elements `[id_Y, L] − [i : Z → Y]` for a line bundle `L` on `Y` and the zero scheme `Z`
-  of a section of `L` transverse to the zero section. Prove (Lemma 2.4.7) that `⟨R^Sect⟩(X)` is
-  generated by the elementary cobordisms `[Y → X, L₁, …, L_r] − [Z → X, L₁|_Z, …, L_{r−1}|_Z]`
-  with `r > 0` and `Z ⊂ Y` the zero scheme of a section of `L_r` transverse to the zero section.
-- **Algebraic cobordism** (Definition 2.4.10 and Remark 2.4.11). `Ω_* = (𝕃_* ⊗ Ω̲_*)/⟨𝕃_* R^FGL⟩`,
-  where `R^FGL(Y)` consists of the elements `F_𝕃(c̃₁(L), c̃₁(M))(1_Y) − c̃₁(L ⊗ M)(1_Y)` for line
-  bundles `L`, `M` on `Y`; the power series is a finite sum because the operators are nilpotent
-  on `1_Y` by the dimension relation. Explicitly, `⟨𝕃_* R^FGL⟩(X)` is the `𝕃_*`-submodule
-  generated by the elements `f_* c̃₁(L₁) ∘ ⋯ ∘ c̃₁(L_n)(F_𝕃(c̃₁(L), c̃₁(M))(1_Y) − c̃₁(L ⊗ M)(1_Y))`
-  with `f : Y → X` projective, `Y` smooth, and line bundles `L₁, …, L_n`, `L`, `M` on `Y`. Write
+  dimension, `W` smooth and irreducible, `M_i` line bundles on `W` and `r > dim W`, so that
+  `Z̲_* = Z_*/⟨R^Dim⟩` is the quotient of step 2 of the construction; that `Z̲_n(X) = 0` for
+  `n < 0`; and that each `c̃₁(L)` is locally nilpotent on `Z̲_*(X)`.
+- **Algebraic pre-cobordism** (Definition 2.4.5). Let `R^Sect(Y)` consist of the elements
+  `[id_Y, L] − [i : Z → Y]` for a line bundle `L` on `Y` and the zero scheme `Z` of a section of
+  `L` transverse to the zero section. Prove (Lemma 2.4.7) that `⟨R^Sect⟩(X)` is generated by the
+  elementary cobordisms `[Y → X, L₁, …, L_r] − [Z → X, L₁|_Z, …, L_{r−1}|_Z]` with `r > 0` and
+  `Z ⊂ Y` the zero scheme of a section of `L_r` transverse to the zero section, so that
+  `Ω̲_* = Z̲_*/⟨R^Sect⟩` is the quotient of step 3 of the construction.
+- **Algebraic cobordism** (Definition 2.4.10 and Remark 2.4.11). Let `R^FGL(Y)` consist of the
+  elements `F_𝕃(c̃₁(L), c̃₁(M))(1_Y) − c̃₁(L ⊗ M)(1_Y)` for line bundles `L`, `M` on `Y`; the power
+  series is a finite sum because the operators are nilpotent on `1_Y` by the dimension relation.
+  Prove that `⟨𝕃_* R^FGL⟩(X)` is the `𝕃_*`-submodule generated by the elements
+  `f_* c̃₁(L₁) ∘ ⋯ ∘ c̃₁(L_n)(F_𝕃(c̃₁(L), c̃₁(M))(1_Y) − c̃₁(L ⊗ M)(1_Y))` with `f : Y → X`
+  projective, `Y` smooth, and line bundles `L₁, …, L_n`, `L`, `M` on `Y`, which are the relations
+  of step 4 of the construction, so that `Ω_* = (𝕃_* ⊗ Ω̲_*)/⟨𝕃_* R^FGL⟩`. Write
   `Φ : 𝕃_* → Ω_*(k)`, `a ↦ a · 1`.
 - **Geometric type** (Definition 2.2.1). An oriented Borel–Moore `𝕃_*`-functor `A_*` is of
   *geometric type* when, for all smooth `Y`: `c̃₁(L₁) ∘ ⋯ ∘ c̃₁(L_r)(1_Y) = 0` for `r > dim Y`;
@@ -284,18 +286,22 @@ Let `k` be any field and `X ∈ Sch_k`.
   `[Spec L] = [L : k] · 1` in `Ω₀(k)`, and `Ω₀(k) ≅ ℤ` for every field `k`, generated by
   `1 = [Spec k]`.
 
-*Needs:* Layer 0; Tau Ceti `TauCeti.LazardRing`, `TauCeti.LazardRing.formalGroup`,
-`TauCeti.LazardRing.grading`.
+*Needs:* Layer 0; MotivicHomotopyAndCobordismDictionary §1.1; Tau Ceti `TauCeti.LazardRing`,
+`TauCeti.LazardRing.formalGroup`, `TauCeti.LazardRing.grading`.
 
 **Checks.**
 
 - `Ω_*(∅) = 0`, and `Ω_*(X ⊔ X') = Ω_*(X) ⊕ Ω_*(X')`.
 - For `k` of characteristic zero, a smooth projective geometrically connected curve `C` of genus
   `g` has `[C] = (1 − g)[ℙ¹]` in `Ω₁(k)`, by §§2.4 and 3.2. The quotient of the group of classes
-  `[Y → X]` by the differences
-  of two smooth fibres of a projective morphism to `X × ℙ¹` alone does not map onto `Ω_*(X)` in
-  general (Levine and Morel, Remark 2.4.8): line bundles without transverse sections are the
-  obstruction.
+  `[Y → X]` by the differences of two smooth fibres of a projective morphism `Y → X × ℙ¹` maps
+  onto `Ω_*(X)`: both fibres are zero schemes of transverse sections of the pull-back of `O(1)`,
+  so their classes agree in `Ω_*(X)`, and the classes `[Y → X]` generate (Levine and Pandharipande,
+  §0.5 and Theorem 1, where this relation is the double point relation of §1.3 with `B` empty).
+  The map is not injective in general (their §0.1): for `X = Spec ℂ` the two smooth fibres of such
+  a family are diffeomorphic, so the number of connected components of `Y(ℂ)` defines a
+  homomorphism on the quotient; it is `1` on the class of an elliptic curve `E`, while `[E] = 0` in
+  `Ω₁(ℂ)`.
 
 ### 1.2 Push-forward, pull-back, Chern class operators and products
 
@@ -492,8 +498,8 @@ The route has three steps.
 - **Consequence.** `Ω^* ⊗_𝕃 ℤ` is the universal ordinary theory and `Ω^* ⊗_𝕃 ℤ[β, β⁻¹]` the
   universal multiplicative periodic theory on `Sm_k`.
 
-*Needs:* §§0.1, 0.2, 1.1, 1.2, 2.1, 2.2; SchemeAndStackFoundations §5.5;
-ResolutionOfSingularitiesCharacteristicZero §§5.2, 7.5.
+*Needs:* §§0.1, 0.2, 1.1, 1.2, 2.1, 2.2; MotivicHomotopyAndCobordismDictionary §§0.1, 0.2;
+SchemeAndStackFoundations §5.5; ResolutionOfSingularitiesCharacteristicZero §§5.2, 7.5.
 
 **Checks.**
 
@@ -692,20 +698,25 @@ For a smooth projective `X`, `[X] ∈ Ω_{dim X}(k)` is the class of `X → Spec
   of `b_d`, which is `c_{(d)}(X)` and vanishes on such products, is therefore divisible by `p` (his
   (7.10) and Proposition 7.11).
 - **Cobordism invariance** (Levine and Morel, Lemma 4.4.19). Define `s_d : 𝕃_d → ℤ` as minus the
-  coefficient of `b_d` under `TauCeti.LazardRing.hurewicz`. Then `s_d([X]) = s_d(X)` for every
-  smooth projective `X` of dimension `d`, by the description of `ϑ` in §2.4; the sign is the
-  passage from `−T_X` to `T_X`. In particular `s_d(X)` depends only on `[X] ∈ Ω_d(k)`.
+  coefficient of `b_d` under `TauCeti.LazardRing.hurewicz` (`sNumber`, defined on all of `𝕃`).
+  Then `s_d([X]) = s_d(X)` for every smooth projective `X` of dimension `d`, by the description of
+  `ϑ` in §2.4; the sign is the passage from `−T_X` to `T_X`. In particular `s_d(X)` depends only
+  on `[X] ∈ Ω_d(k)`.
 - **Vanishing on products.** `s_d(xy) = 0` for `x ∈ 𝕃_i`, `y ∈ 𝕃_j` with `i, j > 0` and
   `i + j = d`. Geometrically: `T_{Y × Z}` is the sum of the pull-backs of `T_Y` and `T_Z`, and
-  `s_d` of each vanishes for dimension reasons.
+  `s_d` of each vanishes for dimension reasons. Algebraically: `xy` lies in the square of the
+  augmentation ideal, which is the ideal of elements of positive degree
+  (`TauCeti.LazardRing.augmentationIdeal_eq_irrelevant`), and the coefficient of `b_d` vanishes
+  there by `TauCeti.LazardRing.coeff_single_hurewicz`.
 - **Divisibility.** If `d = ℓ^ν − 1` with `ν ≥ 1`, then `ℓ` divides `s_d(x)` for every `x ∈ 𝕃_d`,
   and `s_d/ℓ : 𝕃_d → ℤ` is surjective and induces an isomorphism from the degree `d` part of the
   indecomposable quotient of `𝕃` to `ℤ` (Levine and Morel, (4.4.2) and Lemma 4.4.20). If `d + 1`
   is not a prime power, `s_d : 𝕃_d → ℤ` is surjective. Both are
   `TauCeti.LazardRing.lazardGcd_dvd_coeff_single_hurewicz` and
-  `TauCeti.LazardRing.coeff_single_hurewicz_generator`. Applied to `[X]`, this proves again, in
-  characteristic zero, that `ℓ` divides `s_d(X)` for every smooth projective `X` of dimension
-  `d = ℓ^ν − 1`; over every field the same follows from Merkurjev's Theorem 8.2.
+  `TauCeti.LazardRing.coeff_single_hurewicz_generator`, with
+  `TauCeti.lazardGcd_eq_minFac_of_isPrimePow` for the value `ℓ` of the gcd. Applied to `[X]`, this
+  proves again, in characteristic zero, that `ℓ` divides `s_d(X)` for every smooth projective `X`
+  of dimension `d = ℓ^ν − 1`; over every field the same follows from Merkurjev's Theorem 8.2.
 - **Rost's degree formula** (Haesemeyer and Weibel, Theorem 8.9; Levine and Morel, Theorem
   4.4.23). Let `d = ℓ^ν − 1` with `ν ≥ 1`, and let `f : W → X` be a morphism of smooth projective
   irreducible varieties of dimension `d`. Then there is a zero-cycle `η` on `X` with
@@ -718,7 +729,8 @@ For a smooth projective `X`, `[X] ∈ Ω_{dim X}(k)` is the class of `X → Spec
 
 *Needs:* §§0.2, 2.4, 3.1; Tau Ceti `TauCeti.LazardRing.hurewicz`,
 `TauCeti.LazardRing.lazardGcd_dvd_coeff_single_hurewicz`,
-`TauCeti.LazardRing.coeff_single_hurewicz_generator`,
+`TauCeti.LazardRing.coeff_single_hurewicz_generator`, `TauCeti.LazardRing.coeff_single_hurewicz`,
+`TauCeti.LazardRing.augmentationIdeal_eq_irrelevant`, `TauCeti.lazardGcd_eq_minFac_of_isPrimePow`,
 `TauCeti.AlgebraicGeometry.Chow.ChowGroup.degree`; SchemeAndStackFoundations §§4.13, 5.4, 5.6,
 5.7, 5.8.
 
@@ -743,32 +755,37 @@ Fix `n ≥ 1` and put `d = ℓ^n − 1`. Let `𝔽_ℓ[v]` be the polynomial rin
 degree `d`.
 
 - **Homomorphisms of height `n`** (Haesemeyer and Weibel, Construction 8.10; Levine and Morel,
-  Example 4.4.21). A *height `n` homomorphism* is a homomorphism of graded rings
+  Example 4.4.21). A *height `n` homomorphism* (`HeightHom`) is a homomorphism of graded rings
   `ψ : 𝕃_* → 𝔽_ℓ[v]` such that the `ℓ`-series of the formal group law `ψ(F_𝕃)` has lowest term
-  `a u^{ℓ^n}` with `a ≠ 0`. One exists: compose the homomorphism classifying the universal
-  `ℓ`-typical law, `𝕃 → ℤ_{(ℓ)}[v₁, v₂, …]`, with reduction modulo `ℓ` and `v_i ↦ 0` for `i ≠ n`,
-  `v_n ↦ v`. Equivalently, the Honda law `TauCeti.hondaFormalGroup` of height `n` over `𝔽_ℓ`,
-  `Σ a_{ij} uⁱ vʲ`, has `a_{ij} = 0` unless `d` divides `i + j − 1`, and `ψ` classifies the law
-  `Σ a_{ij} v^{(i+j−1)/d} uⁱ vʲ` over `𝔽_ℓ[v]`, whose `ℓ`-series is `v u^{ℓ^n}`.
-  Every height `n` homomorphism vanishes on `𝕃_i` unless `d` divides `i`, and vanishes on the
-  ideal `I_n = (ℓ, v₁, …, v_{n−1})`, whose generators have degrees `0` and `ℓ^i − 1 < d`.
+  `a u^{ℓ^n}` with `a ≠ 0`. One exists (`nonempty_heightHom`): compose the homomorphism
+  classifying the universal `ℓ`-typical law, `𝕃 → ℤ_{(ℓ)}[v₁, v₂, …]`, with reduction modulo `ℓ`
+  and `v_i ↦ 0` for `i ≠ n`, `v_n ↦ v`. Equivalently, the Honda law `TauCeti.hondaFormalGroup` of
+  height `n` over `𝔽_ℓ`, `Σ a_{ij} uⁱ wʲ` in the variables `u` and `w`, has `a_{ij} = 0` unless `d`
+  divides `i + j − 1`, and `ψ` classifies the law `Σ a_{ij} v^{(i+j−1)/d} uⁱ wʲ` over `𝔽_ℓ[v]`,
+  whose `ℓ`-series is `v u^{ℓ^n}`. Every height `n` homomorphism vanishes on `𝕃_i` unless `d` divides `i`, and
+  vanishes on the ideal `I_n = (ℓ, v₁, …, v_{n−1})`, whose generators have degrees `0` and
+  `ℓ^i − 1 < d`; the latter is `FormalGroup.heightIdeal_le_ker_iff`, since the `ℓ`-series of
+  `ψ(F_𝕃)` vanishes to order `ℓ^n`.
 - **The numbers `t_{d,r}`** (Definition 8.11). For a height `n` homomorphism `ψ` and `r ≥ 0`,
-  `t_{d,r} : 𝕃_{rd} → 𝔽_ℓ` is defined by `ψ(x) = t_{d,r}(x) v^r`, and `t_{d,r}(X) = t_{d,r}([X])`
-  for
-  a smooth projective `X` of dimension `rd`. Then `t_{d,0}` is reduction modulo `ℓ`, and
-  `t_{d,r}(xy) = t_{d,i}(x) t_{d,j}(y)` for `x ∈ 𝕃_{id}`, `y ∈ 𝕃_{jd}`, `i + j = r`.
+  `t_{d,r} : 𝕃_{rd} → 𝔽_ℓ` is defined by `ψ(x) = t_{d,r}(x) v^r` (`HeightHom.tNumber`), and
+  `t_{d,r}(X) = t_{d,r}([X])` for a smooth projective `X` of dimension `rd`. Then `t_{d,0}` is
+  reduction modulo `ℓ`, and `t_{d,r}(xy) = t_{d,i}(x) t_{d,j}(y)` for `x ∈ 𝕃_{id}`, `y ∈ 𝕃_{jd}`,
+  `i + j = r` (`HeightHom.tNumber_mul`).
 - **Properties** (Levine and Morel, Proposition 4.4.22; Haesemeyer and Weibel, Lemma 8.13 (1)
   and (2)).
-  1. `t_{d,r}` is nonzero for every `r ≥ 0`. For `r = 1`: some coefficient of degree `ℓ^n` of
-     `ψ(F_𝕃)` is nonzero, because the law has height `n`. For general `r`, take the `r`-th power.
+  1. `t_{d,r}` is nonzero for every `r ≥ 0`. For `r = 1` (`HeightHom.exists_tNumber_one_ne_zero`):
+     some coefficient of degree `ℓ^n` of `ψ(F_𝕃)` is nonzero, because the law has height `n`. For
+     general `r`, take the `r`-th power.
   2. For smooth projective `X₁, …, X_s` with `Σ dim X_i = rd`, `t_{d,r}(X₁ × ⋯ × X_s) = 0` unless
      `d` divides every `dim X_i`; and if `dim X_i = d` for all `i`, then
      `t_{d,r}(X₁ × ⋯ × X_r) = Π_i t_{d,1}(X_i)`.
   3. There is a unit `u ∈ 𝔽_ℓ` with `t_{d,1}(x) = u · (s_d(x)/ℓ)` modulo `ℓ` for all `x ∈ 𝕃_d`:
      both sides are surjective homomorphisms `𝕃_d → 𝔽_ℓ` vanishing on `ℓ 𝕃_d` and on products of
-     elements of positive degree, and the quotient of `𝕃_d` by those is `𝔽_ℓ` (§3.2).
+     elements of positive degree, and the quotient of `𝕃_d` by those is `𝔽_ℓ` (§3.2)
+     (`HeightHom.exists_unit_tNumber_one_eq`).
   4. Two height `n` homomorphisms `ψ`, `ψ'` have `t'_{d,1} = c · t_{d,1}` for a unit `c ∈ 𝔽_ℓ`,
-     by the same argument. The vanishing or not of `t_{d,1}(x)` is independent of `ψ`.
+     by the same argument (`HeightHom.exists_unit_tNumber_one_eq_tNumber_one`). The vanishing or
+     not of `t_{d,1}(x)` is independent of `ψ`.
 - **Higher degree formula** (Haesemeyer and Weibel, Theorem 8.12; Levine and Morel, Theorem
   4.4.24). Let `r ≥ 1` and let
   `X = X^{(r)} → X^{(r−1)} → ⋯ → X^{(0)} = Spec k`
@@ -791,13 +808,15 @@ degree `d`.
 *Needs:* §§2.4, 3.1, 3.2; Mathlib `Polynomial`, `ZMod`; Tau Ceti `TauCeti.LazardRing.lift`,
 `TauCeti.LazardRing.grading`, `TauCeti.hondaFormalGroup`,
 `TauCeti.nsmulSeries_hondaFormalGroup_of_charP`, `FormalGroup.nsmulSeries`,
-`FormalGroup.heightIdeal`, `TauCeti.LazardRing.cotangentBasis`; BordismFormalGroups §§3.1, 3.2,
-5.3.
+`FormalGroup.heightIdeal`, `FormalGroup.heightIdeal_le_ker_iff`,
+`TauCeti.LazardRing.cotangentBasis`; BordismFormalGroups §§3.1, 3.2, 5.3.
 
 **Checks.**
 
-- For `ℓ = 2`, `n = 1`, `d = 1`: `ψ` classifies `u + v + v u v` over `𝔽₂[v]`, `ψ(a₁₁) = v`, and
-  `t_{1,1}(ℙ¹) = 1` since `[ℙ¹] = −a₁₁`; also `s₁(ℙ¹)/2 = 1`. So `t_{1,r}((ℙ¹)^r) = 1`.
+- For `ℓ = 2`, `n = 1`, `d = 1`: the law `u + w + v u w` over `𝔽₂[v]` has `2`-series `v u²`, so
+  the homomorphism `ψ` classifying it has height `1`, with `ψ(a₁₁) = v` and `ψ(a_{ij}) = 0`
+  otherwise. Then `t_{1,1}(ℙ¹) = 1` since `[ℙ¹] = −a₁₁`; also `s₁(ℙ¹)/2 = 1`. So
+  `t_{1,r}((ℙ¹)^r) = 1`.
 - `t_{d,1}` of a smooth hypersurface of degree `ℓ` in `ℙ^{d+1}` is nonzero, by property 3 and the
   Checks of §3.2; `t_{d,1}(ℙ^d) ≠ 0` exactly when `n = 1`.
 - For `r = 1` the higher degree formula is Rost's degree formula read modulo `ℓ` after division
@@ -843,12 +862,28 @@ points of `X ∈ Sm_k` after base change along `σ`.
 - **Characteristic numbers** (Haesemeyer and Weibel, Lemma 8.13 (3)). Under `MU_{2*} ≅ 𝕃_*`, the
   homomorphisms `s_d` and `t_{d,r}` are defined on bordism classes of closed stably complex
   manifolds, and `s_d(X) = s_d([X(ℂ)])`, `t_{d,r}(X) = t_{d,r}([X(ℂ)])` for smooth projective `X`
-  over `k`. For a closed stably complex manifold `M` of real dimension `2d`, `s_d([M])` is the
-  characteristic number `⟨s_d(TM), [M]⟩` of the stable tangent bundle. In particular
-  `t_{d,r}(X)` and `s_d(X)` depend only on the bordism class of `X(ℂ)`.
+  over `k`. In particular `t_{d,r}(X)` and `s_d(X)` depend only on the bordism class of `X(ℂ)`.
+- **Chern numbers of stably complex manifolds.** Let `M` be a closed stably complex manifold of
+  real dimension `2d`, with stable normal bundle `ν_M` and with the fundamental class `[M]` of the
+  orientation its stably complex structure defines. The element of `𝕃_d` corresponding to the
+  bordism class of `M` has image `Σ_α ⟨c_α(ν_M), [M]⟩ b^α` under `TauCeti.LazardRing.hurewicz`,
+  the sum over the partitions `α` of `d`, where `c_α` is the class of §3.2 formed from the Chern
+  classes of CharacteristicClasses §3.2. Hence `s_d([M]) = −⟨s_d(ν_M), [M]⟩ = ⟨s_d(TM), [M]⟩`, the
+  characteristic number of the stable tangent bundle. Route: `M ↦ Σ_α ⟨c_α(ν_M), [M]⟩ b^α` is well
+  defined on bordism classes, because over a stably complex null-bordism `W` of `M` the stable
+  normal bundle of `W` restricts to `ν_M` and `[M]` is the boundary of the relative fundamental
+  class of `W`, so it pairs to zero with every class restricted from `W`. It is additive, changes
+  sign under reversal of the structure, and is multiplicative because the total class
+  `Σ_α c_α b^α` is multiplicative in the bundle. So it and the composite of `MU_{2*} ≅ 𝕃_*` with
+  `TauCeti.LazardRing.hurewicz` are two ring homomorphisms `MU_{2*} → ℤ[b₁, b₂, …]` with
+  torsion-free target. `MU_{2*} ⊗ ℚ` is generated by the classes `[ℂℙ^n] = ρ([ℙ^n])`, by the
+  Corollary of §1.3 and the realization homomorphism above, and on them the two agree: by §2.4 the
+  second gives the Chern numbers of `−T_{ℙ^n}`, and the total Chern class of the tangent bundle is
+  `(1 + h)^{n+1}` both in `CH^*(ℙ^n)` and in `H^*(ℂℙ^n; ℤ)` (CharacteristicClasses §7.3), with
+  `deg h^n = ⟨h^n, [ℂℙ^n]⟩ = 1`.
 
-*Needs:* §§2.3, 2.4, 3.2, 3.3; BordismFormalGroups §§2.1, 2.3; TangentialBordism §§5.4, 6.2;
-CharacteristicClasses §3.2.
+*Needs:* §§1.3, 2.3, 2.4, 3.2, 3.3; BordismFormalGroups §§2.1, 2.3; TangentialBordism §§2.2, 3.1,
+5.4; CharacteristicClasses §§3.2, 7.3.
 
 **Checks.**
 
@@ -939,15 +974,16 @@ step 5 is an algebraic lemma about the result.
    an integer `c ≠ 0` and with `[q_i](t_i)` for powers `q_i` of `ℓ`; here `c = 1` and `q_i = ℓ`.
    His ideal `I_ℓ(n)` is `(ℓ, v₁, …, v_{n−1})` with `v_i` the coefficient of `t^{ℓ^i}` in `[ℓ](t)`
    (his 2.3.3 and Proposition 2.3.8 (ii)), which is the convention here. The proof is by induction
-   on the number of variables. Call a graded `𝕃`-module `R` Landweber exact when `v_j` is a
-   nonzerodivisor on `R/I_j R` for every `j ≥ 0` (Tau Ceti's `FormalGroup.IsLandweberRegular`);
-   `𝕃` is (`TauCeti.LazardRing.isLandweberRegular`). For a Landweber exact graded `𝕃`-algebra `R`,
+   on the number of variables. Call a graded `𝕃`-module `R` Landweber exact at `ℓ` when `v_j` is a
+   nonzerodivisor on `R/I_j R` for every `j ≥ 0`. Tau Ceti's `FormalGroup.IsLandweberRegular` of
+   the universal law asks this at every prime at once, so `𝕃` is Landweber exact at `ℓ` by
+   `TauCeti.LazardRing.isLandweberRegular`. For a graded `𝕃`-algebra `R` Landweber exact at `ℓ`,
    put `A = R[[t]]/[ℓ](t)` and let `T` be the multiplicative set generated by the series `[a](t)`
    with `a` prime to `ℓ`. Modulo `I_j` one has `[ℓ](t) = t^{ℓ^j} π_j(t)` with `π_j ≡ v_j` modulo
    `t`; the kernel of `A/I_j A → T⁻¹(A/I_j A)` is generated by `π_j`, which maps to `v_j` under
-   `t ↦ 0` and hence to zero in `R/I_{j+1}R`; and `T⁻¹A` is again Landweber exact (Haution, 6.1.5
-   and Proposition 6.1.10). Localizing at `S` one variable at a time (Haution, Lemma 6.2.4), the
-   index of the ideal rises by one with each variable, from `I₀ = 0` to `I_n`.
+   `t ↦ 0` and hence to zero in `R/I_{j+1}R`; and `T⁻¹A` is again Landweber exact at `ℓ`
+   (Haution, 6.1.5 and Proposition 6.1.10). Localizing at `S` one variable at a time (Haution,
+   Lemma 6.2.4), the index of the ideal rises by one with each variable, from `I₀ = 0` to `I_n`.
 
 Conclusion. By steps 2 to 4 the classes `α_N` define `α ∈ H_n` of degree `−m` with `ε(α) = [M]`,
 and `e(V) · α = 0` for the image `e(V) ∈ H_n` of `Π_j ([a₁^{(j)}](x₁) +_F ⋯ +_F [a_n^{(j)}](x_n))`.
@@ -1075,9 +1111,9 @@ with `m/2` copies of `ℂℙ¹`; this is the Riemann–Hurwitz count for the quo
 
 ### Dependencies
 
-Layers 2 and 3; Tau Ceti's height ideals and Landweber regularity of the Lazard ring;
-BordismFormalGroups §§2.1, 2.3, 5.3; TangentialBordism §§2.2, 3.1, 5.4, 6.2; CharacteristicClasses
-§§3.0, 3.2; Mathlib's characters of finite group representations and Maschke's theorem.
+§1.3 and Layers 2 and 3; Tau Ceti's height ideals and Landweber regularity of the Lazard ring;
+BordismFormalGroups §§2.1, 2.3, 5.3; TangentialBordism §§2.2, 3.1, 5.4; CharacteristicClasses
+§§3.0, 3.2, 7.3; Mathlib's characters of finite group representations and Maschke's theorem.
 
 ## Downstream consumers
 
@@ -1093,24 +1129,32 @@ and the value `s_d(ℙ^d) = d + 1`.
 
 This roadmap owns:
 
-- oriented cohomology theories and oriented Borel–Moore functors on varieties over a field, their
-  Chern classes and formal group laws (Layer 0);
-- the construction of algebraic cobordism `Ω_*`, its operations, and its presentation by double
-  point relations (Layer 1);
+- oriented Borel–Moore functors on varieties over a field, the passage to them from oriented
+  cohomology theories, and the Chern classes of vector bundles in an oriented cohomology theory
+  with the Whitney formula and the splitting principle (Layer 0);
+- the presentation of each step of the construction of `Ω_*` as the quotient by the relations it
+  imposes, universality among oriented Borel–Moore functors of geometric type, the generation of
+  `Ω_*(X)` by classes of projective morphisms, its degree zero part, its operations, and its
+  presentation by double point relations (Layer 1);
 - the localization sequence, homotopy invariance, the projective bundle formula, pull-backs
   along local complete intersection morphisms, universality, the isomorphism `𝕃 ≅ Ω_*(k)`, and
   the comparisons with Chow groups and `K₀`, all over a field of characteristic zero (Layer 2);
 - the degree map, the generalized and general degree formulas, the characteristic number `s_d`
   as a function on `Ω_d(k)` with Rost's degree formula, the divisibility of `s_d(X)` over every
   field, and the numbers `t_{d,r}` with the higher degree formula (Layer 3);
-- the comparison of `Ω_*(k)` with `MU_{2*}` for `k ⊆ ℂ`, the theorem that the bordism class of a
-  closed stably complex manifold with a fixed-point-free action of `(ℤ/ℓ)^n` lies in `I_n`, with
-  the Gysin map of the Borel construction, the finite presentation of `MU^*(X)` for finite
-  complexes `X` and the computation of `lim_N MU^*(B_N)` that its proof uses, and fixed point
-  equivalence (Layer 4).
+- the comparison of `Ω_*(k)` with `MU_{2*}` for `k ⊆ ℂ`, the identification of the Hurewicz image
+  of the bordism class of a closed stably complex manifold with its normal Chern numbers, the
+  theorem that the bordism class of a closed stably complex manifold with a fixed-point-free
+  action of `(ℤ/ℓ)^n` lies in `I_n`, with the Gysin map of the Borel construction, the finite
+  presentation of `MU^*(X)` for finite complexes `X` and the computation of `lim_N MU^*(B_N)` that
+  its proof uses, and fixed point equivalence (Layer 4).
 
 It does not own:
 
+- oriented cohomology theories on `Sm_k`, their first Chern classes, formal group laws and
+  classifying homomorphisms, the oriented theories `CH^*` and `K₀[β, β⁻¹]`, and the construction of
+  `Ω_*` by generators and relations, which belong to MotivicHomotopyAndCobordismDictionary (its
+  §§0.1–0.3 and 1.1);
 - Chow groups, their operations, Chern classes in Chow groups, `K₀` and Riemann–Roch, which
   belong to SchemeAndStackFoundations;
 - resolution of singularities and weak factorization, which belong to
@@ -1154,14 +1198,24 @@ treated: no theorem of this roadmap is stated for them.
   `TauCeti.LazardRing.mvPolynomialEquiv`, `TauCeti.LazardRing.hurewicz_injective`.
 - `TauCeti/RingTheory/FormalGroup/LazardRing/Hurewicz.lean`: `TauCeti.LazardRing.hurewicz`,
   `TauCeti.LazardRing.map_hurewicz`, `TauCeti.LazardRing.coeff_single_hurewicz_generator`,
+  `TauCeti.LazardRing.coeff_single_hurewicz` (the coefficient of `b_m` vanishes on the square of
+  the augmentation ideal),
   `TauCeti.LazardRing.lazardGcd_dvd_coeff_single_hurewicz` (the coefficient of `b_m` in the
   Hurewicz image of any element is divisible by `ℓ` when `m + 1` is a power of `ℓ`).
 - `TauCeti/RingTheory/FormalGroup/LazardRing/Indecomposable.lean`:
   `TauCeti.LazardRing.cotangentBasis` (the indecomposable quotient is free of rank one in each
-  positive degree).
+  positive degree), `TauCeti.LazardRing.augmentationIdeal_eq_irrelevant` (the augmentation ideal
+  is the ideal of elements of positive degree).
+- `TauCeti/RingTheory/FormalGroup/SymmetricCocycle/Basic.lean`:
+  `TauCeti.lazardGcd_eq_minFac_of_isPrimePow` (the gcd of the binomial coefficients `C(ℓ^ν, i)`,
+  `0 < i < ℓ^ν`, is `ℓ`).
 - `TauCeti/RingTheory/FormalGroup/LazardRing/HeightIdeal.lean`:
   `TauCeti.LazardRing.isPrime_heightIdeal`, `TauCeti.LazardRing.isLandweberRegular`.
-  `TauCeti/RingTheory/FormalGroup/Height/Ideal.lean`: `FormalGroup.heightIdeal`.
+  `TauCeti/RingTheory/FormalGroup/Height/Ideal.lean`: `FormalGroup.heightIdeal`,
+  `FormalGroup.heightIdeal_le_ker_iff` (a ring homomorphism kills `I_n` exactly when the `p`-series
+  of the base-changed law vanishes to order `pⁿ`), `FormalGroup.heightIdeal_eq_span`.
+  `TauCeti/RingTheory/FormalGroup/Height/Regular.lean`: `FormalGroup.IsLandweberRegular` (for every
+  prime `p` and every `n`, the sequence `p, v₁, …, v_{n−1}` is weakly regular).
   `TauCeti/RingTheory/FormalGroup/NSMul/Basic.lean`: `FormalGroup.nsmulSeries`.
 - `TauCeti/RingTheory/FormalGroup/Honda.lean`: `TauCeti.hondaFormalGroup`,
   `TauCeti.nsmulSeries_hondaFormalGroup_of_charP` (its `ℓ`-series in characteristic `ℓ` is
@@ -1169,6 +1223,21 @@ treated: no theorem of this roadmap is stated for them.
 - `TauCeti/AlgebraicGeometry/Chow/Degree.lean`: `TauCeti.AlgebraicGeometry.Chow.ChowGroup.degree`.
   `TauCeti/AlgebraicGeometry/Chow/Localization.lean`:
   `TauCeti.AlgebraicGeometry.Chow.ChowGroup.exact_pushforward_restrict`.
+
+### From TauCetiRoadmap.MotivicHomotopyAndCobordismDictionary
+
+- §0.1: oriented cohomology theories on `Sm_k` over any field, with functoriality of push-forward,
+  transverse base change, the projective bundle formula and homotopy invariance for torsors under
+  vector bundles; their morphisms; transversality; the first Chern class `c₁(L) = s^* s_*(1)`.
+- §0.2: nilpotence of `c₁(L)`, the commutative formal group law `F_A` with
+  `c₁(L ⊗ M) = F_A(c₁(L), c₁(M))`, its classifying homomorphism from `TauCeti.LazardRing` through
+  `TauCeti.LazardRing.lift`, sending Tau Ceti degree `2m` into `A^{−m}(k)`, its compatibility with
+  morphisms of theories, and `[ℙ¹]_A = −a₁₁`.
+- §0.3: `CH^*` and `K₀[β, β⁻¹]` as oriented cohomology theories over any field, with laws `u + v`
+  and `u + v − β u v` and `c₁(L) = (1 − [L^∨]) β⁻¹` in the second.
+- §1.1: the construction of `Ω_*(X)` for `X ∈ Sch_k` over any field in four steps,
+  `Z_* → Z̲_* → Ω̲_* → Ω_*`, with push-forward, smooth pull-back, first Chern class operators and
+  external products on each step.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
@@ -1186,7 +1255,6 @@ treated: no theorem of this roadmap is stated for them.
   smooth varieties.
 - §5.8: Grothendieck–Riemann–Roch, used for the Todd class twist of §2.4 and the Chern character
   of §2.5.
-- §5.13: homotopy invariance of Chow groups for vector bundles and their torsors.
 
 ### From TauCetiRoadmap.ResolutionOfSingularitiesCharacteristicZero
 
@@ -1221,14 +1289,12 @@ treated: no theorem of this roadmap is stated for them.
   equality of classes, and reversal of structure gives the negative.
 - §5.4: the Pontryagin–Thom isomorphism between the bordism ring of closed stably complex
   manifolds and `MU_*`.
-- §6.2: bordism classes of stably complex manifolds are determined by their Chern numbers, and
-  the Hurewicz image of `[M]` is the generating polynomial of the Chern numbers of the stable
-  normal bundle.
 
 ### From TauCetiRoadmap.CharacteristicClasses
 
 - §3.0: the first Chern class of a complex line bundle as an Euler class.
 - §3.2: Chern classes of complex vector bundles in singular cohomology.
+- §7.3: the total Chern class `c(Tℂℙ^n) = (1 + h)^{n+1}`, from the projective Euler sequence.
 
 ## References
 
@@ -1236,7 +1302,7 @@ treated: no theorem of this roadmap is stated for them.
   2007. Cited by the statement and section numbers of its Chapters I to VII: Definition 1.1.2,
   Lemma 1.1.3, Definition 1.2.1, Theorem 1.2.2 and Example 1.2.10; Definitions 2.1.2 and 2.1.6,
   §2.1.3, Definitions 2.1.11 and 2.1.12, Remark 2.1.13, Definition 2.2.1, Lemma 2.3.4, Definition
-  2.4.1, Lemma 2.4.2, Remark 2.4.3, Lemma 2.4.4, Definition 2.4.5, Lemma 2.4.7, Remark 2.4.8,
+  2.4.1, Lemma 2.4.2, Remark 2.4.3, Lemma 2.4.4, Definition 2.4.5, Lemma 2.4.7,
   Definition 2.4.10, Remark 2.4.11, Theorem 2.4.13, Proposition 2.5.2, Remark 2.5.6, Lemma 2.5.11
   and Theorem 2.5.12; Remark 3.1.7, Proposition 3.1.9, Lemmas 3.2.5 and 3.2.6, Theorem 3.2.7,
   Proposition 3.4.1, Theorems 3.4.2 and 3.5.4 and §3.6; §4.1.9, Example 4.1.26, Proposition
@@ -1256,7 +1322,8 @@ treated: no theorem of this roadmap is stated for them.
   8.11, Theorem 8.12, Example 8.12.1, Lemmas 8.13 and 8.14, Definition 8.15, Theorem 8.16 and
   Corollary 8.17.
 - M. Levine and R. Pandharipande, *Algebraic cobordism revisited*, Invent. Math. 176 (2009),
-  63–130. §§0.3 and 0.4, Theorems 1 and 2, Corollary 3, and §§5 to 13 for the proofs.
+  63–130. §§0.1 and 0.3 to 0.5, Lemma 9, Theorems 1 and 2, Corollary 3, and §§5 to 13 for the
+  proofs.
 - T. tom Dieck, *Actions of finite abelian p-groups without stationary points*, Topology 9
   (1970), 359–366, and E. E. Floyd, *Actions of `(Z_p)^k` without stationary points*, Topology 10
   (1971), 327–336: the original proofs of the theorem of §4.2, cited as papers.

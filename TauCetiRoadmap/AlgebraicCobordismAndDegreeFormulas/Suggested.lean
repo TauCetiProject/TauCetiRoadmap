@@ -13,13 +13,25 @@ Tau Ceti, the targets of the roadmap that are statements about the Lazard ring a
 `sorry`, together with the three definitions those statements need: the characteristic number
 `s_d` as a homomorphism on the Lazard ring (README 3.2), the homomorphisms of height `n` from the
 Lazard ring to `𝔽_ℓ[v]` (README 3.3), and the numbers `t_{d,r}` (README 3.3). These three have
-real bodies.
+real bodies. The facts of README 3.2 and 3.3 that the pinned Tau Ceti gives in a few lines (`ℓ`
+divides `s_d` and `s_d / ℓ` is onto `ℤ` when `d + 1 = ℓ ^ ν`, `s_d` vanishes on products of
+elements of positive degree, and a homomorphism of height `n` kills `I_n`) are cited there with the
+library declarations and are not restated here.
 
-Oriented cohomology theories, oriented Borel–Moore functors, algebraic cobordism `Ω_*` and every
-theorem about varieties or manifolds (README Layers 0 to 2, the degree formulas of Layer 3 and all
-of Layer 4) are specified in `README.md` only: the pinned libraries have no declaration for `Ω_*`
-on which to state them. Under the isomorphism `𝕃 ≅ Ω_*(k)` of README 2.4 the declarations below
-are the algebraic halves of README 3.2, 3.3 and 4.2.
+The other headline statements of the roadmap are not statable at the pins:
+
+- the fundamental theorems of algebraic cobordism `Ω_*` (README Layers 0 to 2), the general and
+  the higher degree formulas (README 3.1 and 3.3) and the realization isomorphism (README 4.1):
+  neither library has an oriented cohomology theory, an oriented Borel–Moore functor or `Ω_*`;
+- Rost's degree formula and the divisibility of `s_d(X)` (README 3.2), which are statements about
+  smooth projective varieties: the pinned Chow groups have proper push-forward, flat pull-back and
+  the degree of zero-cycles, but no Chern classes of vector bundles, so `s_d(T_X)` cannot be formed;
+- the statements about manifolds of README 4.1 to 4.3 (Chern numbers of stably complex manifolds,
+  fixed-point-free actions of `(ℤ/ℓ)^n`, fixed point equivalence): neither library has the complex
+  bordism ring of closed stably complex manifolds.
+
+Under the isomorphism `𝕃 ≅ Ω_*(k)` of README 2.4 the declarations below are the algebraic halves of
+README 3.2 and 3.3.
 
 The Lazard ring `TauCeti.LazardRing` is graded topologically: `𝕃_m` of the README is
 `TauCeti.LazardRing.grading (2 * m)`.
@@ -39,19 +51,6 @@ coefficient of `b_d` under the Hurewicz homomorphism `𝕃 → ℤ[b₁, b₂, �
 noncomputable def sNumber (d : ℕ+) : LazardRing →+ ℤ :=
   -((MvPolynomial.lcoeff ℤ (Finsupp.single d 1)).toAddMonoidHom.comp
     (LazardRing.hurewicz : LazardRing →+* MvPolynomial ℕ+ ℤ).toAddMonoidHom)
-
-/-- `s_d` vanishes on a product of two homogeneous elements of positive degree (README 3.2). -/
-theorem sNumber_mul_eq_zero (d : ℕ+) {i j : ℕ} (hi : 0 < i) (hj : 0 < j) {x y : LazardRing}
-    (hx : x ∈ LazardRing.grading (2 * i)) (hy : y ∈ LazardRing.grading (2 * j)) :
-    sNumber d (x * y) = 0 := sorry
-
-/-- If `d = ℓ ^ ν - 1` with `ν ≥ 1`, then `ℓ` divides `s_d` (README 3.2). -/
-theorem prime_dvd_sNumber {ℓ : ℕ} (hℓ : ℓ.Prime) {ν : ℕ} (hν : 1 ≤ ν) (d : ℕ+)
-    (hd : (d : ℕ) + 1 = ℓ ^ ν) (x : LazardRing) : (ℓ : ℤ) ∣ sNumber d x := sorry
-
-/-- If `d = ℓ ^ ν - 1` with `ν ≥ 1`, then `s_d / ℓ` is surjective on `𝕃_d` (README 3.2). -/
-theorem exists_sNumber_eq_prime {ℓ : ℕ} (hℓ : ℓ.Prime) {ν : ℕ} (hν : 1 ≤ ν) (d : ℕ+)
-    (hd : (d : ℕ) + 1 = ℓ ^ ν) : ∃ x ∈ LazardRing.grading (2 * d), sNumber d x = ℓ := sorry
 
 /-! ## Layer 3: homomorphisms of height `n` and the numbers `t_{d,r}` -/
 
@@ -77,11 +76,6 @@ noncomputable def HeightHom.tNumber {ℓ n : ℕ} (ψ : HeightHom ℓ n) (r : �
 /-- Homomorphisms of height `n` exist for every prime `ℓ` and every `n ≥ 1` (README 3.3). -/
 theorem nonempty_heightHom {ℓ : ℕ} (hℓ : ℓ.Prime) {n : ℕ} (hn : 1 ≤ n) :
     Nonempty (HeightHom ℓ n) := sorry
-
-/-- A homomorphism of height `n` vanishes on the ideal `I_n = (ℓ, v₁, …, v_{n-1})`
-(README 3.3). -/
-theorem HeightHom.heightIdeal_le_ker {ℓ n : ℕ} (hℓ : ℓ.Prime) (hn : 1 ≤ n) (ψ : HeightHom ℓ n) :
-    LazardRing.formalGroup.heightIdeal ℓ n ≤ RingHom.ker ψ.toRingHom := sorry
 
 /-- `t_{d,1}` is nonzero on `𝕃_d` (README 3.3, property 1). -/
 theorem HeightHom.exists_tNumber_one_ne_zero {ℓ n : ℕ} (hℓ : ℓ.Prime) (hn : 1 ≤ n)
