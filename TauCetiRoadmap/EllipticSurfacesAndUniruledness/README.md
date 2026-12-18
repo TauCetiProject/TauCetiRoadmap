@@ -970,8 +970,8 @@ Layers 1–3; K3Surfaces §0.1; NeronModelsAndSemistableAbelianVarietiesPartII �
   section). Applications of its quartic j-maps use §4.1 here to conclude non-uniruledness.
 - The HilbertModularSurfaces roadmap, §§5.1–5.2, consumes Convention 4 and §0.3 (the invariants
   of a smooth projective surface, with h^(1,0) = q over ℂ), §§1.2 and 1.4 (birational invariance
-  of P_m, p_g, q and χ along its contractions to a minimal model) and §1.3 (P_m = 0 on rational
-  surfaces), in the case n = 2, k = ℂ.
+  of P_m, p_g, q and χ along its contractions to a minimal model) and §1.3 (P_m = 0 for m ≥ 1 on
+  rational surfaces), in the case n = 2, k = ℂ.
 
 ## Scope and ownership
 
