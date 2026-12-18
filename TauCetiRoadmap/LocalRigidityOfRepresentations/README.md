@@ -94,8 +94,9 @@ vanishing theorem and its corollaries, with the comparison to Calabi–Vesentini
 - **Uniform lattices.** A uniform lattice in a locally compact group `G` is a discrete subgroup
   `Γ` with `G ⧸ Γ` compact (`DiscreteTopology Γ`, `CompactSpace (G ⧸ Γ)`); Raghunathan writes
   discrete uniform subgroup. A lattice `Γ` in a connected semisimple group without compact factors
-  is irreducible when its image in `G/H` is dense for every proper connected normal subgroup `H ≠ 1`
-  (one of the equivalent conditions of Raghunathan, Corollary 5.21).
+  is irreducible when its image in `G/H` is dense, that is `ΓH` is dense in `G`, for every proper
+  closed connected normal subgroup `H ≠ 1` (LatticesInLieGroups §4.3, there for centre-free `G`;
+  one of the equivalent conditions of Raghunathan, Corollary 5.21).
 
 ## Layer 1: tangent spaces of representation functors
 
@@ -103,17 +104,28 @@ vanishing theorem and its corollaries, with the comparison to Calabi–Vesentini
 
 Let `S` be a Mathlib `GroupExtension N Ĝ G` with a `Splitting` `s` and `N` commutative, so that `G`
 acts on `N` by `S.conjAct` through `s` and `N` is a `ℤ[G]`-module (written additively). For a group
-`Γ` and `ρ : Γ →* G`, a lift of `ρ` is `σ : Γ →* Ĝ` with `S.rightHom ∘ σ = ρ`. Prove:
+`Γ` and `ρ : Γ →* G`, a lift of `ρ` is `σ : Γ →* Ĝ` with `S.rightHom ∘ σ = ρ`.
 
-- `σ ↦ (γ ↦ σ(γ) s(ρ(γ))⁻¹)` is a bijection from the lifts of `ρ` onto the `1`-cocycles of `Γ` in
-  `N`, `Γ` acting through `ρ`, sending `s ∘ ρ` to `0`;
-- for `n ∈ N`, the cocycle of `Int(n) ∘ σ` is that of `σ` plus `γ ↦ n − ρ(γ) · n`; so two lifts are
-  conjugate by an element of `N` exactly when their cocycles differ by a coboundary, and the
-  `N`-conjugacy classes of lifts are in bijection with `H¹(Γ, N)`, the class of `s ∘ ρ` going to
-  `0`;
-- the stabilizer of a lift in `N` is `N^{ρ(Γ)} = H⁰(Γ, N)`;
-- naturality: for `f : Γ' →* Γ`, restriction of lifts along `f` corresponds to restriction of
-  cocycles and of `H¹`.
+Tau Ceti classifies lifts for an arbitrary kernel by multiplicative cocycles. The lifts of `ρ` are
+the splittings of the pullback of `S` along `ρ` (`GroupExtension.pullbackSplittingEquiv`). The
+splittings correspond to nonabelian `1`-cocycles relative to a reference splitting, the reference
+going to the trivial cocycle and conjugacy by `N` to cohomology of cocycles
+(`GroupExtension.Splitting.cocycleEquiv`, `GroupExtension.Splitting.toCocycle_equiv_iff`,
+`GroupExtension.Splitting.nonabelianH1Equiv`, stated with the discrete topology on the quotient,
+which imposes no condition). In the form `N ⋊ G`, crossed cocycles for the action through `ρ` are
+the lifts of `ρ` by `c ↦ (γ ↦ (c(γ), ρ(γ)))` (`TauCeti.CrossedCocycle.semidirectHomEquiv`), gauge by
+`n ∈ N` is conjugation by `n` (`TauCeti.CrossedCocycle.toSemidirectHom_smul`), and restriction
+along `f : Γ' →* Γ` matches restriction of cocycles (`TauCeti.CrossedCocycle.toSemidirectHom_comap`).
+For commutative `N`, prove the passage to Mathlib's additive cohomology:
+
+- a crossed cocycle of `Γ` in `N`, `Γ` acting through `ρ`, read in `Additive N`, is exactly a
+  Mathlib `1`-cocycle, so `σ ↦ (γ ↦ σ(γ) s(ρ(γ))⁻¹)` is a bijection from the lifts of `ρ` onto
+  `Z¹(Γ, N)`, sending `s ∘ ρ` to `0`;
+- gauge by `n ∈ N` adds `γ ↦ n − ρ(γ) · n`, so the cocycle of `Int(n) ∘ σ` is that of `σ` plus
+  this coboundary; two lifts are conjugate by an element of `N` exactly when their cocycles differ
+  by a coboundary, and the `N`-conjugacy classes of lifts are in bijection with `H¹(Γ, N)`, the
+  class of `s ∘ ρ` going to `0`, compatibly with restriction along `f : Γ' →* Γ`;
+- the stabilizer of a lift in `N` is `N^{ρ(Γ)} = H⁰(Γ, N)`.
 
 When `N` is a module over a commutative ring `k` and `G` acts `k`-linearly, the bijection
 transports the `k`-module structure of `Z¹(Γ, N)` to the lifts. (Weil 1964, §2, p. 150, in the form
@@ -121,8 +133,12 @@ of affine maps `x ↦ ρ(γ)x + z(γ)`; Raghunathan, 6.9, p. 92, in the form of 
 `N ⋊ G`, which `S.semidirectProductMulEquiv` identifies with `Ĝ`.)
 
 *Needs:* Mathlib `GroupExtension`, `GroupExtension.Splitting`, `GroupExtension.conjAct`,
-`GroupExtension.Splitting.semidirectProductMulEquiv`, `groupCohomology.cocycles₁`,
-`groupCohomology.coboundaries₁`, `groupCohomology.H1`.
+`GroupExtension.Splitting.semidirectProductMulEquiv`, `Additive`, `groupCohomology.cocycles₁`,
+`groupCohomology.coboundaries₁`, `groupCohomology.H1`, `groupCohomology.H0`; Tau Ceti
+`GroupExtension.pullbackSplittingEquiv`, `GroupExtension.Splitting.cocycleEquiv`,
+`GroupExtension.Splitting.toCocycle_equiv_iff`, `GroupExtension.Splitting.nonabelianH1Equiv`,
+`TauCeti.CrossedCocycle.semidirectHomEquiv`, `TauCeti.CrossedCocycle.toSemidirectHom_smul`,
+`TauCeti.CrossedCocycle.toSemidirectHom_comap`.
 
 **Checks.**
 
@@ -154,7 +170,9 @@ Prove that this is a split extension with abelian kernel in the sense of §1.1, 
 - functoriality in `G`: a morphism of Hopf algebras induces the corresponding maps of lifts and of
   cocycles through its differential.
 
-`Suggested.lean` states the first two items as `exists_dualNumberLifts_equiv_cocycles₁`. For
+`Suggested.lean` states the first two items as `exists_dualNumberLifts_equiv_cocycles₁`, with
+`DualNumberLifts ρ` the set of dual-number lifts, `constPoints` the inclusion of constant points and
+`adRep ρ` the representation `Ad ∘ ρ` on `𝔤`. For
 `A = O(GL_n)` the statement is Tau Ceti's `TauCeti.DualNumberLift.cocycleEquiv` and
 `TauCeti.DualNumberDeformation.equivH1`; prove that the two agree under the identification of the
 Lie algebra of `GL_n` with `n × n` matrices, by which `Derivation.adRepresentation` becomes
@@ -218,8 +236,9 @@ common kernel of the Fox derivatives of the relators evaluated at `ρ` (Weil 196
 
 ### Dependencies
 
-Mathlib group extensions and group cohomology in low degree; Tau Ceti's tangent spaces of affine
-group schemes, adjoint representation and first-order deformations of matrix representations;
+Mathlib group extensions and group cohomology in low degree; Tau Ceti's crossed cocycles and lifts
+through group extensions, tangent spaces of affine group schemes, adjoint representation and
+first-order deformations of matrix representations;
 SurfaceGroupCharacterVarieties §4.1 for §1.4. Layer 1 supplies Layers 2 and 3.
 
 ## Layer 2: Weil's lemma and local rigidity for Lie groups
@@ -257,25 +276,35 @@ neighbourhood of `b` in `Y` by the inverse function theorem; so near `b`, `Y = f
 
 Let `G` be a topological group and `Γ` finitely generated. On `Hom(Γ, G)` with
 SurfaceGroupCharacterVarieties §4.2's topology of pointwise convergence, prove that the conjugation
-action `G × Hom(Γ, G) → Hom(Γ, G)` is continuous (Raghunathan, 6.1, p. 89). Define:
+action `G × Hom(Γ, G) → Hom(Γ, G)` is continuous (Raghunathan, 6.1, p. 89), and that for Hausdorff
+`G` and a finite generating set `S`, evaluation on `S` is a homeomorphism of `Hom(Γ, G)` onto a
+closed subset of `G^S`, the intersection of the closed sets `{w = 1}` for the words `w` in the
+kernel of `F(S) → Γ` (Raghunathan, 6.2, p. 89). Define:
 `ρ` is **locally rigid** (`IsLocallyRigid`) if for every neighbourhood `U` of `1` in `G` the set
 `{g · ρ : g ∈ U}` is a neighbourhood of `ρ`; and `ρ` has **open orbit** if `G · ρ` is open in
 `Hom(Γ, G)`, Raghunathan's Definition 6.5, p. 90 (Lubotzky–Magid, Definition 2.8, p. 38, call this
 *rigid*). Prove that local rigidity implies open orbit, and that the two are equivalent when `G` is
-a Lie group, or more generally locally compact, Hausdorff and second countable: if `G · ρ` is open,
-it is open in the closed subset `Hom(Γ, G)` of `G^S`, hence locally compact Hausdorff and a Baire
-space; for a neighbourhood `U₀` of `1` choose a compact neighbourhood `U` with `U⁻¹ U ⊆ U₀`;
-countably many translates `g_n U · ρ` cover `G · ρ` and are compact, so one, hence `U · ρ`, has an
-interior point `u · ρ` with `u ∈ U`, and conjugating by `u⁻¹` gives a neighbourhood of `ρ` inside
-`U⁻¹ U · ρ ⊆ U₀ · ρ`.
+locally compact, Hausdorff and σ-compact, in particular when `G` is a Lie group with countably many
+connected components: if `G · ρ` is open, it is open in the closed subset `Hom(Γ, G)` of `G^S`,
+hence locally compact Hausdorff and a Baire space; for a neighbourhood `U₀` of `1` choose a compact
+neighbourhood `U` with `U⁻¹ U ⊆ U₀`; since `G` is σ-compact, countably many translates `g_n U · ρ`
+cover `G · ρ` and are compact, so one, hence `U · ρ`, has an interior point `u · ρ` with `u ∈ U`,
+and conjugating by `u⁻¹` gives a neighbourhood of `ρ` inside `U⁻¹ U · ρ ⊆ U₀ · ρ`. A Lie group in
+Mathlib's sense need not be σ-compact, and the equivalence fails for one with uncountably many
+components (Checks).
 
-*Needs:* SurfaceGroupCharacterVarieties §4.2; Mathlib `BaireSpace`, `LieGroup`.
+*Needs:* SurfaceGroupCharacterVarieties §4.2; Mathlib `BaireSpace`, `SigmaCompactSpace`, `LieGroup`.
 
 **Checks.**
 
 - `G = ℝ`, `Γ = ℤ`: conjugation is trivial, orbits are points, `Hom(ℤ, ℝ) = ℝ`, so no `ρ` is
   locally rigid, while `H¹(ℤ, ℝ) = ℝ ≠ 0`.
 - `G` discrete: every `ρ` is locally rigid, since `{ρ}` is open in `Hom(Γ, G) ⊆ G^S` discrete.
+- σ-compactness cannot be dropped: let `G = ℝ ⋊ ℝ_δ`, with `ℝ_δ` the reals with the discrete
+  topology acting on `ℝ` by `s ↦ eᵗ s`, a one-dimensional Lie group with uncountably many
+  components. For `Γ = ℤ` and `ρ(1) = (1, 0)`, conjugation by `(s, t)` gives `(eᵗ, 0)`, so
+  `G · ρ = {(x, 0) : x > 0}` is open in `Hom(ℤ, G) = G`; but for `U = (−1, 1) × {0}` the set
+  `U · ρ = {ρ}` is not a neighbourhood of `ρ`, so `ρ` has open orbit and is not locally rigid.
 
 ### 2.3 Weil's local rigidity theorem
 
@@ -292,7 +321,8 @@ unique cocycle `φ` on `F(S)` extending `φ : S → 𝔤`, so `L` is the space o
 vanishing on the kernel, which is `Z¹(Γ, 𝔤_{Ad ∘ ρ})` (§1.4 read on the Lie group, through §1.1 for
 the semidirect product `𝔤 ⋊ G` of the tangent group), and `M = B¹` (§1.3). `L = M` is `H¹ = 0`.
 
-`Suggested.lean` states the first conclusion as `isLocallyRigid_of_subsingleton_H1`.
+`Suggested.lean` states the first conclusion as `isLocallyRigid_of_subsingleton_H1`, with
+`lieAdRep ρ` the representation `Ad ∘ ρ` of `Γ` on `𝔤`.
 
 The converse fails: `H¹(Γ, 𝔤_{Ad ∘ ρ}) = 0` is not necessary for local rigidity (§3.2 for the
 algebraic statement, which is an equivalence only for reduced representation schemes).
@@ -349,13 +379,18 @@ smoothness hypothesis on `G` is automatic in characteristic zero (Cartier).
 
 **Checks.**
 
-- The smoothness of `G` cannot be dropped: for `G = μ_p` over `𝔽_p`, `Γ = ℤ/p` and `ρ` trivial,
-  `𝔤 = 𝔽_p` with trivial action and `H¹(ℤ/p, 𝔽_p) = 𝔽_p ≠ 0`, consistent with the point
-  `Hom(ℤ/p, μ_p) = μ_p` being nonreduced; the dimension count uses `dim G = dim 𝔤`, which fails for
-  `μ_p` (`0` against `1`).
+- The smoothness of `G` cannot be dropped: over `𝔽₃` let `G = μ₃ ⋊ ℤ/2`, the constant group `ℤ/2`
+  acting on `μ₃` by inversion, `Γ = ℤ` and `ρ(1) = (1, τ)` with `τ` the generator of `ℤ/2`. Then
+  `𝔤 = Lie(μ₃) = 𝔽₃`, `Ad ρ(1) = −1` and `H¹(ℤ, 𝔤) = 𝔽₃/(−1 − 1)𝔽₃ = 0`, yet `Hom(ℤ, G) = G` has
+  local ring `𝔽₃[t]/((t − 1)³)` at `ρ`, which is not smooth; the dimension count uses
+  `dim G = dim 𝔤`, which fails here (`0` against `1`).
 - `Γ` finite of order invertible in `k`: `H¹(Γ, V) = 0` for every representation, so every point of
   `Hom(Γ, G)` is smooth with open orbit and `Hom(Γ, G)` is a finite disjoint union of orbits
   (Lubotzky–Magid, Corollary 2.7, p. 37, for `GL_n`).
+- The converse of 2 fails outside characteristic zero: for `Γ = ℤ/2` and `G = 𝔾_m` over `𝔽₂`,
+  `Hom(Γ, G)` is the single nonreduced point of §1.4's Check, its orbit is open (it is the whole
+  space), and `H¹(ℤ/2, 𝔽₂) = 𝔽₂ ≠ 0` (Lubotzky–Magid, p. 30, note that an orbit can be open
+  without `H¹` vanishing).
 
 ### 3.2 The converse in characteristic zero
 
@@ -368,13 +403,6 @@ field). Route for the converse: in characteristic zero the orbit map `G → O` i
 (§1.4), so `Z¹ = B¹`.
 
 *Needs:* §3.1; SchemeAndStackFoundations §0.7.
-
-**Checks.**
-
-- Reducedness is part of the condition and does not follow from an open orbit: for `Γ = ℤ/2`
-  and `G = 𝔾_m` over `𝔽₂`, `Hom(Γ, G)` is the single nonreduced point of §1.4's Check, its orbit is
-  open (it is the whole space), and `H¹(ℤ/2, 𝔽₂) = 𝔽₂ ≠ 0` (Lubotzky–Magid, p. 30, note that an
-  orbit can be open without `H¹` vanishing).
 
 ### 3.3 The analytic form over complete fields
 
@@ -393,7 +421,8 @@ computation of §2.3 applies with §1.4.
 with §2.3 applied to the real Lie group `G(ℝ)`, whose Lie algebra is `𝔤` with the same adjoint
 action.
 
-*Needs:* §1.4; §2.1; Tau Ceti `TauCeti.PointTopology.topology`, `TauCeti.PointTopology.isEmbedding_coeFn`;
+*Needs:* §1.3; §1.4; §2.1; §2.3; Tau Ceti `TauCeti.PointTopology.topology`,
+`TauCeti.PointTopology.isEmbedding_coeFn`;
 Mathlib `HasStrictFDerivAt.implicitFunction`, `HasStrictFDerivAt.toOpenPartialHomeomorph`,
 `AnalyticAt`.
 
@@ -403,15 +432,20 @@ Mathlib `HasStrictFDerivAt.implicitFunction`, `HasStrictFDerivAt.toOpenPartialHo
 
 ### 3.4 Rationality of locally rigid representations
 
-Let `G` be an algebraic group over a number field `k`, `K = ℝ` or `ℂ` with `k ⊂ K`, `Γ` finitely
-generated, and `ρ : Γ → G(K)` with open orbit in `Hom(Γ, G(K))` (§2.2). Prove that there are a
+Let `G` be an affine algebraic group over a number field `k` (coordinate Hopf algebra `A` of
+finite type), `K = ℝ` or `ℂ` with `k ⊂ K`, `Γ` finitely generated, and `ρ : Γ → G(K)` with open
+orbit in `Hom(Γ, G(K))` (§2.2), `G(K)` carrying Tau Ceti's point topology. Prove that there are a
 number field `L` with `k ⊂ L ⊂ K` and `g ∈ G(K)` with `g ρ(γ) g⁻¹ ∈ G(L)` for every `γ ∈ Γ`
 (Raghunathan, Proposition 6.6 and its proof, pp. 90–91: near `ρ` the orbit is cut out of `K^m` by
 `p` polynomials over `k` with independent differentials, so by the implicit function theorem the
 projection to the remaining coordinates is open on it, and points with coordinates in `k̄ ∩ K`
 are dense in the orbit).
 
-*Needs:* §2.2; §3.1; Mathlib `NumberField`, `HasStrictFDerivAt.implicitFunction`.
+`Suggested.lean` states this as `exists_numberField_conj_of_isOpen_orbit`, a `K`-point lying in
+`G(L)` when all its coordinates lie in `L`.
+
+*Needs:* §2.2; §3.1; Tau Ceti `TauCeti.PointTopology.topology`; Mathlib `NumberField`,
+`IntermediateField`, `HasStrictFDerivAt.implicitFunction`.
 
 ### Dependencies
 
@@ -421,27 +455,33 @@ point topology. Layer 3 supplies Layer 4.
 ## Layer 4: uniform lattices
 
 Throughout, `G` is a connected real Lie group with semisimple Lie algebra `𝔤` and `Γ ⊂ G` a uniform
-lattice. From §4.2 on, after the reduction of §4.1, `G` has finite centre, `K ⊂ G` is a maximal
+lattice. From §4.2 on, `G` has finite centre (§4.1 reduces §4.6 to this case), `K ⊂ G` is a maximal
 compact subgroup, connected, whose Lie algebra is the fixed algebra `𝔨` of a Cartan involution with
 Cartan decomposition `𝔤 = 𝔨 ⊕ 𝔭` (RealSemisimpleLieGroups §0.1 and §5.4), and `X = K\G`, a
 contractible Riemannian symmetric space on which `G` acts on the right (Raghunathan's convention,
-Ch. VII, §3). By Tau Ceti's `Subgroup.fg_of_compactSpace_quotient`, `Γ` is finitely generated, so
+Ch. VII, §3). RealSemisimpleLieGroups §§5.2 and 5.6 build `G/K` with `G` acting on the left; the
+diffeomorphism `gK ↦ K g⁻¹` from `G/K` to `K\G` carries the left action of `h` to the right action
+of `h⁻¹`, and `Λ\(G/K)` to `(K\G)/Λ` for a subgroup `Λ`. By Tau Ceti's
+`Subgroup.fg_of_compactSpace_quotient`, `Γ` is finitely generated, so
 Layers 2 and 3 apply to the inclusion `Γ → G`.
 
 ### 4.1 Reduction to the adjoint group and to torsion-free lattices
 
-Prove: (a) for `π : G → G' = Ad(G)` and `Γ' = π(Γ)`, `Γ'` is a uniform lattice in `G'`, and, when
-the projection of `Γ'` to the maximal compact factor `G'_2` of `G'` is dense (for instance when `G`
-has no compact factors), every `1`-cocycle of `Γ` in `𝔤_{Ad}` vanishes on `Γ ∩ Z(G)` and factors
-through `Γ'`, so `H¹(Γ', 𝔤) → H¹(Γ, 𝔤)` is surjective (Raghunathan, Proposition 7.64, p. 136, using
-Corollary 5.18, p. 84); (b) `Γ'` has a torsion-free normal subgroup `Γ₁` of finite index, by
+Prove: (a) when `G` has no compact factors, for `π : G → G' = Ad(G)` and `Γ' = π(Γ)`, `Γ'` is a
+uniform lattice in `G'`, and every `1`-cocycle `c` of `Γ` in `𝔤_{Ad}` vanishes on `Γ ∩ Z(G)` and
+factors through `Γ'`, so `H¹(Γ', 𝔤) → H¹(Γ, 𝔤)` is surjective (Raghunathan, Proposition 7.64,
+p. 136, using Corollary 5.18, p. 84). By LatticesInLieGroups §4.2, `ΓZ(G)` is discrete and the
+image of `Γ` in `G/Z(G)` is a lattice, cocompact as `Γ` is; and for `z ∈ Γ ∩ Z(G)`, comparing
+`c(γz)` with `c(zγ)` puts `c(z)` in `𝔤^{Ad Γ}`, which is `0` by Borel density (LatticesInLieGroups
+§4.2: a vector fixed by `Ad Γ` is fixed by `Ad G`, and `𝔤^{Ad G}` is the centre of `𝔤`);
+(b) `Γ'` has a torsion-free normal subgroup `Γ₁` of finite index, by
 Selberg's lemma for the finitely generated linear group `Γ' ⊂ GL(𝔤)`; (c) restriction
 `H¹(Γ', 𝔤) → H¹(Γ₁, 𝔤)` is injective: for a cocycle `c` with `c|_{Γ₁} = (γ ↦ Ad γ X − X)`, the
 average of `c(γ) − (Ad γ X − X)` over `Γ'/Γ₁`, which is defined since that cocycle is constant on
 cosets of `Γ₁`, exhibits `c` as a coboundary (the corestriction–restriction identity in degree one;
 `[Γ' : Γ₁]` is invertible in `ℝ`).
 
-*Needs:* BallQuotientsAndComplexHyperbolicLattices §6.3; Tau Ceti
+*Needs:* LatticesInLieGroups §4.2; BallQuotientsAndComplexHyperbolicLattices §6.3; Tau Ceti
 `Subgroup.fg_of_compactSpace_quotient`, `TauCeti.groupCohomology.corestriction`,
 `TauCeti.groupCohomology.map_subtype_id_comp_corestriction`.
 
@@ -514,8 +554,13 @@ For `p ≥ 1` let `Q_ρ^p` be the quadratic form `ξ ↦ ⟨H_ρ ξ, ξ⟩` on `
 **Checks.**
 
 - `𝔤 = 𝔰𝔩₂(ℝ)`: `𝔨 = 𝔰𝔬(2)` is abelian, `dim 𝔭 = 2`, and `Sym₀(𝔭)` is two-dimensional, so
-  `Q_{Ad}^1` has a two-dimensional null space; consistently, `H¹(Γ, 𝔰𝔩₂(ℝ)) ≠ 0` for every
-  cocompact Fuchsian `Γ` (§2.3's Check: dimension `6g − 6` for a surface group of genus `g`).
+  `Q_{Ad}^1` has a two-dimensional null space; consistently, `H¹(Γ, 𝔰𝔩₂(ℝ))` has dimension
+  `6g − 6 > 0` for a surface group `Γ` of genus `g ≥ 2` (§2.3's Check). The null space does not
+  force `H¹ ≠ 0`: for a cocompact Fuchsian group of signature `(g; m₁, …, m_n)`, a cocycle is free
+  on the `2g + n` standard generators, each relation `c_j^{m_j} = 1` costs `dim 𝔤^{Ad c_j} = 1`
+  (an elliptic element fixes only the Lie algebra of its rotation group) and the product relation
+  costs `3`, so `dim H¹ = (6g + 2n − 3) − 3 = 6g − 6 + 2n`, which is `0` for the `(2, 3, 7)`
+  triangle group, of signature `(0; 2, 3, 7)`.
 
 ### 4.6 Weil's vanishing theorem
 
@@ -534,15 +579,20 @@ vanish. Corollaries:
 - (Raghunathan, Theorem 7.63, p. 135) if `G` has no compact or three-dimensional factors,
   `H¹(Γ, 𝔤_{Ad}) = 0` for every uniform lattice;
 - (Corollary 7.66, p. 137) if `Γ` is irreducible and `G` is not locally isomorphic to `SL₂(ℝ)`,
-  `H¹(Γ, 𝔤_{Ad}) = 0`, the density hypothesis holding by Raghunathan, Corollary 5.21, p. 86.
+  `H¹(Γ, 𝔤_{Ad}) = 0`: each `G''` is then a proper closed connected normal subgroup `≠ 1`, so
+  `π'(Γ)` is dense in `G/G''` by irreducibility (LatticesInLieGroups §4.3; Raghunathan, Corollary
+  5.21, p. 86).
 
-`Suggested.lean` states the first corollary as `subsingleton_H1_ad_of_compactSpace_quotient`.
+`Suggested.lean` states the first corollary as `subsingleton_H1_ad_of_compactSpace_quotient`, with
+`NoCompactOrThreeDimFactors` the hypothesis on the simple ideals of `𝔤`, and the second as
+`subsingleton_H1_ad_of_irreducible`.
 
-*Needs:* §§4.1–4.5; RealSemisimpleLieGroups §2.1.
+*Needs:* §§4.1–4.5; RealSemisimpleLieGroups §2.1; LatticesInLieGroups §4.3.
 
 **Checks.**
 
-- Reducible lattices in `SL₂(ℝ) × SL₂(ℝ)`: for `Γ = Γ₁ × Γ₂` with `Γ_i` cocompact Fuchsian, the image
+- Reducible lattices in `SL₂(ℝ) × SL₂(ℝ)`: for `Γ = Γ₁ × Γ₂` with `Γ_i ⊂ SL₂(ℝ)` a lift of a
+  cocompact Fuchsian surface group of genus `g_i ≥ 2`, the image
   of `Γ` in either factor is discrete, not dense, and indeed
   `H¹(Γ, 𝔤) ⊇ H¹(Γ₁, 𝔰𝔩₂(ℝ)) ≠ 0` (inflation along the projection), so the density hypothesis
   cannot be dropped; for an irreducible lattice in `SL₂(ℝ) × SL₂(ℝ)` the theorem gives `H¹ = 0`.
@@ -554,15 +604,18 @@ vanish. Corollaries:
 
 Under the hypotheses of §4.6, prove: (a) the inclusion `Γ → G` is locally rigid, and near it
 `Hom(Γ, G)` is the orbit of the inclusion, of dimension `dim 𝔤` (the centralizer of `Γ` is the
-centre of `G`, discrete, by Raghunathan, Corollary 5.18, p. 84) (§2.3 with §4.6; Weil, as quoted by
-Raghunathan, Theorem 6.7 and §5 of Ch. VII); (b) if `G` is the identity component of `𝐆(ℝ)` for a
-semisimple algebraic group `𝐆` over a number field `k ⊂ ℝ` and `Γ` is irreducible, there are a
+centre of `G`, discrete: LatticesInLieGroups §4.2; Raghunathan, Corollary 5.18, p. 84) (§2.3 with
+§4.6; Weil, as quoted by Raghunathan, Theorem 6.7 and §5 of Ch. VII); (b) if `G` is the identity
+component of `𝐆(ℝ)` for a semisimple algebraic group `𝐆` over a number field `k ⊂ ℝ`, there are a
 number field `L` with `k ⊂ L ⊂ ℝ` and `g ∈ G` with `g Γ g⁻¹ ⊂ 𝐆(L)` (Raghunathan, Theorem 7.67,
-pp. 137–138, from §3.4).
+pp. 137–138). Route for (b): by (a) the orbit of the inclusion is open in `Hom(Γ, G)`, which is open
+in `Hom(Γ, 𝐆(ℝ))` because `G` is open in `𝐆(ℝ)`, so §3.4 gives such a `g` in `𝐆(ℝ)`; it can be
+taken in `G`, since each of the finitely many components of `𝐆(ℝ)` contains a point of `𝐆(L₀)`
+for some number field `L₀ ⊂ ℝ`.
 
 `Suggested.lean` states (a) as `isLocallyRigid_subtype_of_compactSpace_quotient`.
 
-*Needs:* §2.3; §3.4; §4.6.
+*Needs:* §2.3; §3.4; §4.6; LatticesInLieGroups §4.2.
 
 ### 4.8 Comparison with Calabi–Vesentini, Selberg and Mostow
 
@@ -573,14 +626,16 @@ of its own beyond the Checks.
   is Hermitian, Calabi and Vesentini first established the vanishing of §4.6, in a form that is
   stronger in that case (Raghunathan, Remark 7.68, p. 138).
 - Mostow's strong rigidity is global: for `n ≥ 3`, an isomorphism of fundamental groups of closed
-  hyperbolic `n`-manifolds is induced by an isometry (GeometricTopology §7.2). It implies local
-  rigidity of the inclusion up to the finite group `Out` of the lattice in those cases, while §4.7
-  gives local rigidity for every uniform lattice satisfying §4.6, including those to which Mostow's
+  hyperbolic `n`-manifolds is induced by an isometry (GeometricTopology §7.2). It concerns
+  isomorphisms between lattices, so it implies local rigidity of the inclusion, up to the finite
+  group `Out` of the lattice in those cases, only together with Weil's theorem that a homomorphism
+  near the inclusion of a uniform lattice is injective with discrete cocompact image; §4.7 gives
+  local rigidity for every uniform lattice satisfying §4.6, including those to which Mostow's
   theorem as owned there does not apply (Raghunathan, Remark 7.68, p. 138).
 - Non-uniform lattices: Garland and Raghunathan prove the analogue of §4.6 for non-uniform lattices
   in groups of real rank one (Raghunathan, Remark 7.68), while non-uniform lattices in `SL₂(ℂ)` are
   not locally rigid: the holonomy of a cusped hyperbolic `3`-manifold deforms in a family of
-  complex dimension the number of cusps (GeometricTopologyPartII §3.2, PR 3784, Thurston's hyperbolic Dehn
+  complex dimension the number of cusps (GeometricTopologyPartII §3.2, Thurston's hyperbolic Dehn
   surgery).
 
 **Checks.**
@@ -592,8 +647,8 @@ of its own beyond the Checks.
 ### Dependencies
 
 Layers 2 and 3; RealSemisimpleLieGroups §§0.1, 0.3, 2.1, 5.2, 5.4, 5.6; ArithmeticLocallySymmetricSpaces
-ALS.F.5; ComplexKahlerGeometry §5.7; DifferentialGeometry Layers 6 and 8;
-BallQuotientsAndComplexHyperbolicLattices §6.3; Tau Ceti `Subgroup.fg_of_compactSpace_quotient`,
+ALS.F.5; ComplexKahlerGeometry §5.7; DifferentialGeometry Layers 6 and 8; LatticesInLieGroups
+§§4.2–4.3; BallQuotientsAndComplexHyperbolicLattices §6.3; Tau Ceti `Subgroup.fg_of_compactSpace_quotient`,
 `TauCeti.groupCohomology.map_subtype_id_comp_corestriction`.
 
 ## Downstream consumers
@@ -601,17 +656,16 @@ BallQuotientsAndComplexHyperbolicLattices §6.3; Tau Ceti `Subgroup.fg_of_compac
 - MappingClassGroupsAndCanonicalRepresentations §1.3: its first item, the bijection between
   constant-determinant first-order deformations and `H¹(G, ad ρ_A)`, is the case `G = GL_r` of
   §1.2 (proved in Tau Ceti as `TauCeti.DualNumberDeformation.constDetEquivH1`).
-- GeometricTopologyPartII §3.3 (PR 3784) uses the identification of the Zariski tangent space of `R(π₁ M̄)`
-  with `Z¹` (§1.4), and its Check on closed hyperbolic manifolds is §4.6's `SL₂(ℂ)` Check.
-- SurfaceGroupCharacterVarieties Layer 7 and TeichmullerGeometry: the tangent-space theory of
-  character varieties starts from §§1.3–1.4.
+- GeometricTopologyPartII §3.3 uses the identification of the Zariski tangent space of
+  `R(π₁ M̄)` with `Z¹` (§1.4), and the Check of its §3.1 on closed hyperbolic manifolds rests on
+  §4.6's `SL₂(ℂ)` Check.
 
 ## Scope and ownership
 
 This roadmap owns:
 
-- lifts through split group extensions with abelian kernel and their classification by `Z¹` and
-  `H¹` (§1.1);
+- for a split group extension with abelian kernel, the comparison of the classification of lifts by
+  crossed cocycles with Mathlib's additive `Z¹`, `B¹` and `H¹`, and the stabilizer `H⁰` (§1.1);
 - the identification of the dual-number lifts of a homomorphism into the points of an affine group
   scheme over any commutative ring with `Z¹(Γ, 𝔤_{Ad ∘ ρ})`, of infinitesimal conjugation with
   `B¹` and of first-order deformations with `H¹`, and its agreement with Tau Ceti's `GL_n` case
@@ -628,10 +682,14 @@ This roadmap owns:
   Matsushima–Murakami formula, the quadratic form `Q_ρ` with Weil's positivity, Weil's vanishing
   theorem and the local rigidity and rationality of uniform lattices (Layer 4).
 
-It consumes, and does not rebuild: the representation scheme `Hom(Γ, G)` and its pointwise
+It consumes, and does not rebuild: the classification of lifts through a group extension by
+crossed cocycles and nonabelian `H¹`, already in Tau Ceti (`TauCeti.CrossedCocycle.semidirectHomEquiv`,
+`GroupExtension.Splitting.nonabelianH1Equiv`, `GroupExtension.pullbackSplittingEquiv`); the
+representation scheme `Hom(Γ, G)` and its pointwise
 topology (SurfaceGroupCharacterVarieties §§4.1–4.2); Lie groups, `Ad`, Cartan decompositions and
 the symmetric space `G/K` with quotients by discrete subgroups (RepresentationTheory/LieGroups,
-RealSemisimpleLieGroups); Selberg's lemma (BallQuotientsAndComplexHyperbolicLattices §6.3);
+RealSemisimpleLieGroups); Borel density, the centralizer of a lattice and irreducible lattices
+(LatticesInLieGroups §§4.2–4.3); Selberg's lemma (BallQuotientsAndComplexHyperbolicLattices §6.3);
 relative Lie algebra cochains and invariant forms
 (ArithmeticLocallySymmetricSpaces ALS.F.5); elliptic theory and the Hodge theorem for Laplace-type
 systems (ComplexKahlerGeometry §5.7); differential forms and the de Rham theorem
@@ -641,7 +699,7 @@ systems (ComplexKahlerGeometry §5.7); differential forms and the de Rham theore
 Not owned and not planned here: Mostow strong rigidity (GeometricTopology §7.2 for real hyperbolic
 manifolds), Margulis superrigidity and arithmeticity, the analogue of §4.6 for non-uniform lattices
 (Garland–Raghunathan) and Raghunathan's vanishing of `H¹(Γ, F)` for nontrivial irreducible `F`, the
-deformation theory of cusped hyperbolic structures (GeometricTopologyPartII Layers 3–4, PR 3784), the
+deformation theory of cusped hyperbolic structures (GeometricTopologyPartII Layers 3–4), the
 symplectic structure on character varieties and the obstruction theory of higher-order
 deformations (the bracket `H¹ × H¹ → H²` of Goldman 1984, §1.4), Calabi–Vesentini's theorem for
 Hermitian `G/K`, and the deformation theory of Galois representations
@@ -658,11 +716,23 @@ profinite groups.
 `groupCohomology.IsCoboundary₁`, `Rep.of`; `Group.FG`; `LieGroup`, `LeftInvariantDerivation`,
 `GroupLieAlgebra`, `mfderiv`, `IsManifold`; `HasStrictFDerivAt.implicitFunction`,
 `HasStrictFDerivAt.toOpenPartialHomeomorph`, `ContDiffAt.toOpenPartialHomeomorph`, `AnalyticAt`;
-`Algebra.Smooth`, `Algebra.FiniteType`, `ringKrullDim`; `LieAlgebra.IsSemisimple`, `killingForm`;
-`BaireSpace`; `SmoothPartitionOfUnity`.
+`Algebra.Smooth`, `Algebra.FiniteType`, `ringKrullDim`; `LieAlgebra.IsSemisimple`, `killingForm`,
+`LieAlgebra.SpecialLinear.sl`; `NumberField`, `IntermediateField`; `Additive`, `groupCohomology.H0`;
+`BaireSpace`, `SigmaCompactSpace`; `SmoothPartitionOfUnity`.
 
 ### From Tau Ceti
 
+- Lifts through group extensions and crossed cocycles
+  (`TauCeti/GroupTheory/CrossedCocycle/Splitting.lean`,
+  `TauCeti/GroupTheory/GroupExtension/NonabelianH1.lean`,
+  `TauCeti/GroupTheory/GroupExtension/Pullback.lean`):
+  `TauCeti.CrossedCocycle.semidirectHomEquiv` (crossed cocycles for the action through `η` are the
+  lifts of `η` to `H ⋊ Q`, for any group `H`), `TauCeti.CrossedCocycle.toSemidirectHom_smul` (gauge
+  is conjugation by `H`), `TauCeti.CrossedCocycle.toSemidirectHom_comap` (restriction),
+  `GroupExtension.Splitting.cocycleEquiv`, `GroupExtension.Splitting.toCocycle_equiv_iff`,
+  `GroupExtension.Splitting.nonabelianH1Equiv` (splittings and their conjugacy classes against
+  nonabelian cocycles and `H¹`), `GroupExtension.pullbackSplittingEquiv` (lifts of `q` are the
+  splittings of the pullback along `q`).
 - Tangent spaces of affine group schemes (`TauCeti/Algebra/AlgebraicGroup/Tangent/`):
   `TauCeti.Bialgebra.CounitAlgebra`, `TauCeti.dualNumberReduction`, `TauCeti.tangentKer`,
   `TauCeti.derivationMulEquivTangentKer`, `Derivation.adRepresentation`,
@@ -684,7 +754,7 @@ profinite groups.
 §4.1: the representation scheme `Hom(Γ, G)` of a finitely generated group in an affine group scheme
 over a commutative ring, representing `R ↦ Hom(Γ, G(R))`, with the conjugation coaction and
 `conjOrbit`. §4.2: the topology of pointwise convergence `pointwiseTopology` on `Hom(Γ, H)` for a
-topological group `H`, and closedness of `Hom(Γ, H)` in `H^S` for Hausdorff `H`.
+topological group `H`.
 
 ### From RealSemisimpleLieGroups
 
@@ -694,6 +764,14 @@ factors and compact factors of a group. §5.2: the symmetric space `G/K` as a ma
 §5.4: maximal compact subgroups and their correspondence with Cartan
 involutions for connected groups with finite centre. §5.6: for a discrete subgroup `Λ` acting freely, `Λ\X` is a complete locally symmetric manifold with universal
 cover `X` and deck group `Λ`.
+
+### From LatticesInLieGroups
+
+For a connected semisimple Lie group `G` without compact factors: §4.2, Borel density (a vector of a
+finite-dimensional representation fixed by a lattice `Γ` is fixed by `G`) and its consequences, the
+centralizer of `Γ` is the centre `Z(G)`, `ΓZ(G)` is discrete and the image of `Γ` in `G/Z(G)` is a
+lattice; §4.3, for centre-free `G`, irreducible lattices, `ΓN` dense in `G` for every connected
+closed normal subgroup `N ≠ 1`.
 
 ### From BallQuotientsAndComplexHyperbolicLattices
 

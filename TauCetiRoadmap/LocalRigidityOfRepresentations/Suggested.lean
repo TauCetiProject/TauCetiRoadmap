@@ -30,17 +30,22 @@ Headline theorems stated here:
 * Weil's local rigidity theorem for real Lie groups (§2.3);
 * local rigidity for the points of a smooth affine group over a complete nontrivially normed field
   of characteristic zero (§3.3);
+* the rationality of representations with open orbit into the real or complex points of an affine
+  algebraic group over a number field (§3.4);
 * Weil's vanishing theorem `H¹(Γ, 𝔤) = 0` for uniform lattices in semisimple Lie groups without
-  compact or three-dimensional factors (§4.6), and the resulting local rigidity of the inclusion
-  (§4.7).
+  compact or three-dimensional factors, and for irreducible uniform lattices when `𝔤` is not
+  `𝔰𝔩₂(ℝ)` (§4.6), and the resulting local rigidity of the inclusion (§4.7).
 
 Headline theorems of the README that are not statable at the pins, and what each lacks:
 * the scheme forms of §1.4 and Layer 3 (`Hom(Γ, G)` smooth at `ρ`, the orbit morphism open at `ρ`,
   the converse in characteristic zero): the pins have no representation scheme `Hom(Γ, G)`, which is
   SurfaceGroupCharacterVarieties §4.1;
-* the submanifold statement of §2.3 and the rationality theorem of §3.4: the pins have no embedded
-  submanifolds of a product of Lie groups and no Lie group structure on the real points of an
-  algebraic group;
+* the submanifold statement of §2.3: the pins have no embedded submanifolds of a product of Lie
+  groups;
+* Weil's vanishing theorem in its density form (§4.6, Raghunathan's Theorem 7.65): the pins attach
+  no connected normal subgroup of `G` to an ideal of its Lie algebra;
+* the rationality of uniform lattices (§4.7 (b)): the pins have no Lie group structure on the real
+  points of an algebraic group;
 * the harmonic-form steps of Layer 4 (§§4.2–4.5): the pins have no flat vector bundle over
   `Γ \ G / K` and no Laplacian on its forms.
 -/
@@ -129,8 +134,9 @@ def homTopology (Γ G : Type*) [Group Γ] [Group G] [TopologicalSpace G] :
 
 /-- A homomorphism is **locally rigid** if, for every neighbourhood `U` of `1`, the conjugates
 `g ρ g⁻¹` with `g ∈ U` fill a neighbourhood of `ρ` in `Hom(Γ, G)` (§2.2). It implies Raghunathan's
-Definition 6.5, that the conjugation orbit of `ρ` is open, and is equivalent to it when `G` is a
-Lie group (§2.2). -/
+Definition 6.5, that the conjugation orbit of `ρ` is open, and is equivalent to it when `G` is
+locally compact, Hausdorff and σ-compact, for instance a Lie group with countably many connected
+components (§2.2). -/
 def IsLocallyRigid {Γ G : Type*} [Group Γ] [Group G] [TopologicalSpace G] (ρ : Γ →* G) : Prop :=
   ∀ U ∈ 𝓝 (1 : G), ∀ᶠ σ in @nhds _ (homTopology Γ G) ρ,
     ∃ g ∈ U, σ = (MulAut.conj g).toMonoidHom.comp ρ
@@ -156,7 +162,7 @@ theorem isLocallyRigid_of_subsingleton_H1 [Group.FG Γ] (ρ : Γ →* G)
 
 end LieGroup
 
-/-! ## Layer 3: points of smooth affine groups over complete fields -/
+/-! ## Layer 3: the algebraic form -/
 
 section CompleteField
 
@@ -174,6 +180,23 @@ theorem isLocallyRigid_points_of_subsingleton_H1
     (h : Subsingleton (H1 (Rep.of (adRep
       ((AlgHom.mapValue (Bialgebra.CounitAlgebra.algEquivSelf k A k).symm.toAlgHom).comp ρ))))) :
     IsLocallyRigid ρ := by
+  sorry
+
+open TauCeti.PointTopology in
+/-- **Rationality of representations with open orbit** (§3.4; Raghunathan, Proposition 6.6). Let
+`k` be a number field, `K` the field `ℝ` or `ℂ` with `k ⊆ K`, `A` the coordinate Hopf algebra of
+an affine algebraic group `G` over `k`, `Γ` finitely generated, and `ρ : Γ → G(K)` whose
+conjugation orbit is open in `Hom(Γ, G(K))` for the point topology of `G(K)`. Then there are a
+number field `L` with `k ⊆ L ⊆ K` and `g ∈ G(K)` such that every `g ρ(γ) g⁻¹` is an `L`-point:
+all its coordinates lie in `L`. -/
+theorem exists_numberField_conj_of_isOpen_orbit
+    {k K A Γ : Type*} [Field k] [NumberField k] [RCLike K] [Algebra k K]
+    [CommRing A] [HopfAlgebra k A] [Algebra.FiniteType k A] [Group Γ] [Group.FG Γ]
+    (ρ : Γ →* WithConv (A →ₐ[k] K))
+    (hopen : @IsOpen _ (homTopology Γ (WithConv (A →ₐ[k] K)))
+      (Set.range fun g : WithConv (A →ₐ[k] K) ↦ (MulAut.conj g).toMonoidHom.comp ρ)) :
+    ∃ L : IntermediateField k K, FiniteDimensional k L ∧
+      ∃ g : WithConv (A →ₐ[k] K), ∀ γ a, ((MulAut.conj g) (ρ γ)).ofConv a ∈ L := by
   sorry
 
 end CompleteField
@@ -195,13 +218,29 @@ def NoCompactOrThreeDimFactors (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra ℝ �
   ∀ J : LieIdeal ℝ 𝔤, IsAtom J →
     Module.finrank ℝ J ≠ 3 ∧ ∃ x ∈ J, 0 < killingForm ℝ 𝔤 x x
 
-/-- **Weil's vanishing theorem** (§4.6; Raghunathan, Theorem 7.65). Let `G` be a connected real Lie
+/-- **Weil's vanishing theorem** (§4.6; Raghunathan, Theorem 7.63). Let `G` be a connected real Lie
 group with semisimple Lie algebra having no compact and no three-dimensional simple ideals, and `Γ`
 a discrete subgroup with `G ⧸ Γ` compact. Then `H¹(Γ, 𝔤_{Ad}) = 0`. -/
 theorem subsingleton_H1_ad_of_compactSpace_quotient [ConnectedSpace G]
     [LieAlgebra.IsSemisimple ℝ (LeftInvariantDerivation I G)]
     (hfac : NoCompactOrThreeDimFactors (LeftInvariantDerivation I G))
     (Γ : Subgroup G) [DiscreteTopology Γ] [CompactSpace (G ⧸ Γ)] :
+    Subsingleton (H1 (Rep.of (lieAdRep (I := I) Γ.subtype))) := by
+  sorry
+
+/-- **Weil's vanishing theorem for irreducible lattices** (§4.6; Raghunathan, Corollary 7.66). Let
+`G` be a connected real Lie group whose semisimple Lie algebra has no compact simple ideal and is
+not isomorphic to `𝔰𝔩₂(ℝ)`, and `Γ` a discrete subgroup with `G ⧸ Γ` compact that is irreducible:
+its image is dense in `G ⧸ N` for every closed connected normal subgroup `N` other than `1` and
+`G`. Then `H¹(Γ, 𝔤_{Ad}) = 0`. -/
+theorem subsingleton_H1_ad_of_irreducible [ConnectedSpace G]
+    [LieAlgebra.IsSemisimple ℝ (LeftInvariantDerivation I G)]
+    (hnc : ∀ J : LieIdeal ℝ (LeftInvariantDerivation I G), IsAtom J →
+      ∃ x ∈ J, 0 < killingForm ℝ (LeftInvariantDerivation I G) x x)
+    (hsl : IsEmpty (LeftInvariantDerivation I G ≃ₗ⁅ℝ⁆ LieAlgebra.SpecialLinear.sl (Fin 2) ℝ))
+    (Γ : Subgroup G) [DiscreteTopology Γ] [CompactSpace (G ⧸ Γ)]
+    (hirr : ∀ N : Subgroup G, N.Normal → IsClosed (N : Set G) → IsConnected (N : Set G) →
+      N ≠ ⊥ → N ≠ ⊤ → Dense (Set.range fun γ : Γ ↦ (QuotientGroup.mk (γ : G) : G ⧸ N))) :
     Subsingleton (H1 (Rep.of (lieAdRep (I := I) Γ.subtype))) := by
   sorry
 
