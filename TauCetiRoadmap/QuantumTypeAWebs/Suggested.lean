@@ -196,8 +196,9 @@ noncomputable def Oq.comulFree :
       Oq n ⊗[LaurentPolynomial ℤ] Oq n :=
   FreeAlgebra.lift (LaurentPolynomial ℤ) fun p => ∑ j, Oq.x n p.1 j ⊗ₜ Oq.x n j p.2
 
-/-- **§3.1.** The coproduct respects the relations (3-5). Check each relation on the generators;
-for `n = 2` the `cross` case is the coaction identity `(1 − q²) bc + q (ad − da) = 0` of §3.2. -/
+/-- **§3.1.** The coproduct respects the relations (3-5). Check each relation on the generators.
+For `n = 2`, write `a, b, c, d` for the README's `x_(1,1), x_(1,2), x_(2,1), x_(2,2)`; the `cross`
+case is then `Δ(d) Δ(a) = Δ(a) Δ(d) − (q − q⁻¹) Δ(c) Δ(b)` in `O_q(2) ⊗ O_q(2)`. -/
 theorem Oq.comulFree_rel ⦃a b : FreeAlgebra (LaurentPolynomial ℤ) (Fin n × Fin n)⦄
     (h : OqRel n a b) : Oq.comulFree n a = Oq.comulFree n b := by
   sorry
