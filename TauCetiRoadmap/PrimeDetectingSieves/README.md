@@ -160,9 +160,12 @@ Mathlib only.
 
 ### 1.1 The Buchstab function
 
-Prove that there is a unique function `ω : ℝ → ℝ` with `ω(u) = 0` for `u < 1`, continuous on
-`[1, ∞)`, and satisfying `u ω(u) = 1 + ∫₁^{u−1} ω(t) dt` for every `u ≥ 1`
-(`existsUnique_buchstab`); define `buchstab` to be it. For `1 ≤ u ≤ 2` the integral runs backwards
+Define `buchstab` by the method of steps: put `ω₀ = 0` and, for `k ≥ 0`, `ω_{k+1}(u) = 0` for
+`u < 1` and `ω_{k+1}(u) = (1 + ∫₁^{u−1} ω_k(t) dt)/u` for `u ≥ 1`, and set `ω(u) = 0` for `u < 1`
+and `ω(u) = ω_{⌈u⌉}(u)` for `u ≥ 1`; the iterate `ω_k` agrees with `ω_{k+1}` on `(−∞, k + 1)`. Prove that `ω` is the unique function
+`ℝ → ℝ` with `ω(u) = 0` for `u < 1`, continuous on `[1, ∞)`, and satisfying
+`u ω(u) = 1 + ∫₁^{u−1} ω(t) dt` for every `u ≥ 1`
+(`eq_buchstab_iff`). For `1 ≤ u ≤ 2` the integral runs backwards
 over a set where `ω` vanishes off the point `1`, so it is `0`. Prove (Tenenbaum, Chapter III.6;
 Fan 2023, Section 1, which records the delay equation, the values on `[1, 2]`, the bounds
 `1/2 ≤ ω ≤ 1` and the maximum `0.5671432…` of `ω` on `[2, ∞)`, attained at `u = 2.7632228…`):

@@ -81,15 +81,20 @@ end Layer0
 
 section Layer1
 
-/-- Existence and uniqueness of the Buchstab function (1.1). For `1 ≤ u ≤ 2` the integral runs
-backwards over a set where `ω` vanishes almost everywhere. -/
-theorem existsUnique_buchstab :
-    ∃! ω : ℝ → ℝ, (∀ u < 1, ω u = 0) ∧ ContinuousOn ω (Set.Ici 1) ∧
+/-- The Buchstab function `ω` (1.1), built by the method of steps from its delay equation: with
+`ω₀ = 0` and `ω_{k+1}(v) = (1 + ∫₁^{v−1} ω_k(t) dt)/v` for `v ≥ 1`, `0` for `v < 1`, the iterate
+`ω_k` is `ω` on `(−∞, k + 1)`, and `ω(u) = ω_{⌈u⌉₊}(u)`. -/
+def buchstab (u : ℝ) : ℝ :=
+  (fun (f : ℝ → ℝ) (v : ℝ) => if v < 1 then 0 else (1 + ∫ t in (1 : ℝ)..(v - 1), f t) / v)^[⌈u⌉₊]
+    0 u
+
+/-- The Buchstab function is the unique function `ω : ℝ → ℝ` that vanishes on `(−∞, 1)`, is
+continuous on `[1, ∞)` and satisfies `u ω(u) = 1 + ∫₁^{u−1} ω(t) dt` for every `u ≥ 1` (1.1). For
+`1 ≤ u ≤ 2` the integral runs backwards over a set where `ω` vanishes almost everywhere. -/
+theorem eq_buchstab_iff (ω : ℝ → ℝ) :
+    ω = buchstab ↔ (∀ u < 1, ω u = 0) ∧ ContinuousOn ω (Set.Ici 1) ∧
       ∀ u, 1 ≤ u → u * ω u = 1 + ∫ t in (1 : ℝ)..(u - 1), ω t := by
   sorry
-
-/-- The Buchstab function `ω` (1.1). -/
-def buchstab : ℝ → ℝ := Classical.choose existsUnique_buchstab.exists
 
 /-- `ω(u) ≤ ω(3) = (1 + log 2)/3` for `u ≥ 3` (1.1). -/
 theorem buchstab_le_of_three_le {u : ℝ} (hu : 3 ≤ u) : buchstab u ≤ (1 + Real.log 2) / 3 := by
