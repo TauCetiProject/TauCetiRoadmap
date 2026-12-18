@@ -466,6 +466,13 @@ the model structure of Part BousfieldLocalization §2.1.1 for a set of cofibrati
   at most one element, and `L_S` has as weak equivalences the maps whose source and target are both empty
   or both non-empty.
 - For `S` consisting of weak equivalences, `L_S M` is `M`.
+- Left properness cannot be dropped from §3.3.1. On the poset with elements `a ≤ b ≤ d`, `a ≤ c ≤ d` take
+  every map as a fibration, the identities and `a ⟶ b` as weak equivalences and every map but `a ⟶ b` as a
+  cofibration. This is a combinatorial model category that is not left proper, the pushout `c ⟶ d` of
+  `a ⟶ b` along `a ⟶ c` not being a weak equivalence. For `S` the map `a ⟶ c` the local objects are `c` and
+  `d` and the local equivalences are the identities, `a ⟶ b` and `a ⟶ c`. No model structure has these weak
+  equivalences and the same cofibrations: `a ⟶ c` would be a trivial cofibration, and its pushout `b ⟶ d`
+  along `a ⟶ b` is not a local equivalence.
 
 ### Dependencies
 
@@ -601,6 +608,11 @@ the unit and uses the unit condition.
 
 - For `V` simplicial sets and `I` the boundary inclusions, §5.1.3 says that `(S/V)`-local and `S`-local
   agree, the maps `∂Δ[n] ⊙ B ⊔ Δ[n] ⊙ A ⟶ Δ[n] ⊙ B` being `S`-local equivalences.
+- For chain complexes over a field `k` acting on themselves, the cotensors with `k` placed in the various
+  degrees are the shifts, so by §5.1.1 the fibrant `(S/V)`-local objects are closed under all shifts, for
+  every `S`. The complexes with homology vanishing in positive degrees are therefore not the fibrant objects
+  of `L_{S/V} M` for any `S`, although by Layer 3 they are those of `L_S M` for `S` the maps from `0` to `k`
+  in positive degrees.
 
 ### 5.2 Existence and universal property
 
@@ -878,7 +890,13 @@ Not in this roadmap:
   Bousfield localization of the injective structure on towers: for simplicial sets the Postnikov tower of
   `K(ℤ, 2)` and the constant tower at a point satisfy (2.48.2), while the homotopy pullback of the point with
   itself over that tower, which is `K(ℤ, 1)` from level `2` on and a point below, does not, its map from level
-  `2` to level `1` not being an isomorphism on fundamental groups.
+  `2` to level `1` not being an isomorphism on fundamental groups. The spectral analogues fail for reasons of
+  their own. Def. 3.22 asks the homotopy groups of the derived spectral hom from every object to `X` to
+  vanish above degree `n`, which, applied to the desuspensions of `X`, forces the identity of `X` to be zero
+  in the homotopy category. And by §5.1.1 the fibrant objects of an enriched localization are closed under
+  cotensors with cofibrant objects, hence under suspension and desuspension over a base of spectra, as the
+  objects truncated for a t-structure are not; the published version, Prop. 5.41, asserts a model structure
+  enriched over spectra with those fibrant objects.
 - The identification of `Sectᴿ_holim` of the loop-space presheaf with a model category of spectra (Barwick,
   Example 2.43).
 - The comparison of homotopy function complexes with the hammock localization (Barwick, Scholium 2.3, last
@@ -963,8 +981,8 @@ combinatorial simplicial model category).
   Thm 3.36, Prop. 3.37, Thm 3.38.
 - **Barwick, published version.** Clark Barwick, *On left and right model categories and left and right
   Bousfield localizations*, Homology, Homotopy and Applications 12 (2), 2010, 245–320. The revision of the
-  preceding: Lemmas 2.3, 2.4, Cor. 2.7; Lemmas 4.5, 4.6, Thm 4.7; Thm 4.46, whose conclusion (4.46.1) is
-  left properness and tractability; Thm 4.56. Its §5 treats the Postnikov structures as right Bousfield
+  preceding: Lemmas 2.3, 2.4, Cor. 2.7; Lemmas 4.5, 4.6, Thm 4.7; Thm 4.46, whose conclusion (4.46.1) is left
+  properness and tractability; Thm 4.56; Prop. 5.41. Its §5 treats the Postnikov structures as right Bousfield
   localizations of right model categories, which are not in this roadmap.
 - **Hirschhorn.** Philip S. Hirschhorn, *Model Categories and Their Localizations*, Mathematical Surveys and
   Monographs 99, American Mathematical Society, 2003. Thm 3.3.19, Prop. 3.4.4, Prop. 13.1.2, Ch. 16, Ch. 17,
