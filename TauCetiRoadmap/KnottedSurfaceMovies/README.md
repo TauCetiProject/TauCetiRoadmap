@@ -377,7 +377,7 @@ corresponding point of `E`; realize it by finite polygonal models in charts, as 
   with all over/under choices (and all orientations, in the oriented setting), in the normal
   forms of KhovanovHomology §8.6.
 
-*Needs:* §1.1; KhovanovHomology §§1.6, 8.1–8.2; GeometricTopology §§1.1, 1.7; Tau Ceti
+*Needs:* §1.1; KhovanovHomology §§1.6, 8.1–8.2, 8.6; GeometricTopology §§1.1, 1.7; Tau Ceti
 `TauCeti.OrientedPDCode`, `TauCeti.PDCode.toPermutationTriple`.
 
 **Checks.**
@@ -642,7 +642,8 @@ relations.
   on surfaces, the Reidemeister theorem in `F × I`, and the movie theorem in `(F × I) × [0, 1]`
   relative to `∂F`, with the annular closure of §4.4.
 - KhovanovHomology §7.5 states the case of §4.5's first bullet, the movie theorem for link
-  cobordisms in `ℝ³ × [0, 1]`, for its projective functor. SurfacesInFourManifolds §7.1's
+  cobordisms in `ℝ³ × [0, 1]`, for its projective functor, and KhovanovHomology §7.6 takes the
+  movie normal forms of §4.2 for its movie-handle cell model. SurfacesInFourManifolds §7.1's
   corollary on link cobordisms in `S³ × [0, 1]` is the Euler-count half of §2.3 for `M = S³` and
   `E = ∅`; this roadmap consumes from that section its Morse-position statement and its Euler
   count, and builds the event-by-event description that §7.1 leaves downstream.
@@ -706,8 +707,8 @@ immersed surfaces; and diagrammatic presentations of tangles in
 diagrams, and their realization), §8.1 (plane realizations and the crossing convention), §8.2
 (complement regions and orientation), §8.4 (relative general position), §8.5 (relative ambient
 extension) and §8.6 (the relative labelled Reidemeister theorem and its normal forms). Used in
-Layers 3 and 4. KhovanovHomology §7.5 consumes §4.5 in return; none of the sections listed here
-needs it.
+Layers 3 and 4. KhovanovHomology §7.5 consumes §4.5 in return, and KhovanovHomology §7.6 the movie
+normal forms of §4.2; none of the sections listed here needs either.
 
 ### From TauCetiRoadmap.CerfTheory
 
