@@ -1685,7 +1685,9 @@ All statements above are in our own words. Locators refer to the exact versions 
 - **Silverman94.** Joseph H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*,
   Graduate Texts in Mathematics 151, Springer (1994), Chapter II, §§9–10: the Grössencharacter of
   a curve with complex multiplication and Deuring's theorem on its L-function, in both cases, the
-  CM field inside the base field or not. Used in §4.3.
+  CM field inside the base field or not. Silverman states these for a curve whose endomorphism
+  ring is the maximal order of the CM field; §4.3 treats every order and takes its Hecke character
+  from ComplexMultiplicationAndExplicitReciprocity §4.1. Used in §4.3.
 - **BCDT01.** Christophe Breuil, Brian Conrad, Fred Diamond and Richard Taylor, [*On the modularity of
   elliptic curves over Q: wild 3-adic exercises*](https://virtualmath1.stanford.edu/~conrad/papers/tswfinal.pdf), author version. Theorem A, p.1; the division of its
   proof into three cases, Introduction, p.3. A Check of the endpoint over ℚ.
