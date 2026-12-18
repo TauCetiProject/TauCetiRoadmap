@@ -8,6 +8,9 @@ import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.VirtualFibering
 import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.VirtualHaken
 import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
 import TauCeti.Topology.VirtuallyFibered
+import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
+import TauCeti.Geometry.Manifold.Instances.OnePoint.ContinuousSMul
+import TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.Suggested
 
 /-!
 # Virtual properties of 3-manifold groups: target signatures
@@ -20,24 +23,30 @@ virtual compact specialness of lattices with its consequences, and the virtual f
 finite-volume hyperbolic 3-manifolds.
 
 Every definition has a real body; every theorem is an honest `sorry`. The definitions of
-subgroup separability and of the virtual properties are owned by
-ResidualFinitenessAndSubgroupSeparability and RightAngledArtinGroupsAndSpecialCubeComplexes and
-are copied verbatim, in marked sections, from the `Suggested.lean` files of their pull requests.
+subgroup separability, virtual retracts, the virtual properties, geometric finiteness and virtual
+fibre subgroups are owned by ResidualFinitenessAndSubgroupSeparability,
+RightAngledArtinGroupsAndSpecialCubeComplexes, GeometricallyFiniteKleinianGroups and
+TamenessAndTheCoveringTheorem, whose roadmaps are open pull requests; they are copied verbatim, in
+marked sections, from the `Suggested.lean` files of those pull requests.
 
-Not represented here, because their carriers are not in Tau Ceti or are owned by roadmaps whose
-`Suggested.lean` files are not on `main`: relatively hyperbolic pairs, relative quasiconvexity,
-fillings and wide fillings (Layers 2, 5 and 7 of the README, on the definitions of
-RelativelyHyperbolicGroupsAndDehnFilling), geometric finiteness (GeometricallyFiniteKleinianGroups),
-the compact core of a cusped manifold, and Haken manifolds with boundary (README 8.1, Question 16
-in the cusped case).
+Not represented here: relatively hyperbolic pairs, relative quasiconvexity, fillings and wide
+fillings (README Layers 2, 5 and 7), which would need a large part of
+RelativelyHyperbolicGroupsAndDehnFilling's definitions copied, and are stated in its terms in the
+README; cube complexes and walls (README 7.1); the compact core of a cusped manifold and Haken
+manifolds with boundary (README 8.1, Question 16 in the cusped case), whose carriers are not in
+Tau Ceti; and `vb₁` with values in `ℕ∞` (README Conventions), of which only the predicate
+`HasInfiniteVirtualBettiNumber` is pinned.
 -/
 
 universe u
 
 namespace TauCetiRoadmap.VirtualPropertiesOfThreeManifoldGroups
 
-open Topology
+open Topology Filter Matrix TauCeti
 open scoped MatrixGroups Manifold ContDiff Pointwise commutatorElement
+
+/-- The Riemann sphere `Ĉ = ℂ ∪ {∞}`. -/
+scoped notation "Ĉ" => OnePoint ℂ
 
 noncomputable section
 
@@ -70,6 +79,12 @@ def _root_.Subgroup.IsSeparable (H : Subgroup G) : Prop :=
 /-- ResidualFinitenessAndSubgroupSeparability 1.5 (copied): a group is LERF (subgroup separable)
 when every finitely generated subgroup is separable. -/
 def IsLERF (G : Type*) [Group G] : Prop := ∀ H : Subgroup G, H.FG → H.IsSeparable
+
+/-- ResidualFinitenessAndSubgroupSeparability 6.1 (copied): a virtual retract, a retract of a
+finite-index subgroup containing it. -/
+def IsVirtualRetract (H : Subgroup G) : Prop :=
+  ∃ K : Subgroup G, K.FiniteIndex ∧ H ≤ K ∧
+    ∃ ρ : K →* K, (∀ k, ρ k ∈ H.subgroupOf K) ∧ ∀ h : K, h ∈ H.subgroupOf K → ρ h = h
 
 end ResidualFinitenessAndSubgroupSeparability
 
@@ -153,6 +168,49 @@ def IsVirtuallyRFRS (G : Type*) [Group G] : Prop :=
 
 end RightAngledArtinGroupsAndSpecialCubeComplexes
 
+/-! ## Copied from TamenessAndTheCoveringTheorem
+
+The definitions in this section are copied verbatim from the `Suggested.lean` of
+TamenessAndTheCoveringTheorem (TauCetiRoadmap PR #7244), Conventions; the first four are copied
+there from GeometricallyFiniteKleinianGroups (TauCetiRoadmap PR #7236), §§2.1, 4.1–4.3, which owns
+them. -/
+
+section TamenessAndTheCoveringTheorem
+
+variable (Γ : Subgroup PSL(2, ℂ))
+
+/-- GeometricallyFiniteKleinianGroups 2.1 (copied): the limit set `Λ(Γ) ⊆ Ĉ`:
+CoarseGeometryOfGroupsDictionary's `limitSet`, the accumulation points in `Ĉ` of orbits in `Ĉ`,
+for the restricted action of `Γ`. -/
+def limitSet : Set Ĉ := CoarseGeometryOfGroupsDictionary.limitSet Γ Ĉ
+
+/-- GeometricallyFiniteKleinianGroups 4.1 (copied): a *conical limit point*, in the
+convergence-group form. -/
+def IsConicalLimitPoint (ξ : Ĉ) : Prop :=
+  ∃ (γ : ℕ → Γ) (a b : Ĉ), a ≠ b ∧ Tendsto (fun n => γ n • ξ) atTop (𝓝 a) ∧
+    ∀ y, y ≠ ξ → Tendsto (fun n => γ n • y) atTop (𝓝 b)
+
+/-- GeometricallyFiniteKleinianGroups 4.2 (copied): a *bounded parabolic point*. -/
+def IsBoundedParabolicPoint (ξ : Ĉ) : Prop :=
+  ξ ∈ limitSet Γ ∧ (∃ g ∈ Γ, ProjectiveSpecialLinearGroup.IsParabolic g ∧ g • ξ = ξ) ∧
+    ∃ K : Set Ĉ, IsCompact K ∧ K ⊆ limitSet Γ \ {ξ} ∧
+      limitSet Γ \ {ξ} ⊆ ⋃ g ∈ MulAction.stabilizer Γ ξ, (g • ·) '' K
+
+/-- GeometricallyFiniteKleinianGroups 4.3 (copied): *geometric finiteness* (Beardon–Maskit): `Γ`
+is discrete and every limit point is conical or bounded parabolic. -/
+def IsGeometricallyFinite : Prop :=
+  DiscreteTopology Γ ∧ ∀ ξ ∈ limitSet Γ, IsConicalLimitPoint Γ ξ ∨ IsBoundedParabolicPoint Γ ξ
+
+/-- TamenessAndTheCoveringTheorem Conventions (copied): `H` is a *virtual fibre subgroup* of `Γ`
+when some finite-index `Γ₀ ≤ Γ` has a finitely generated normal subgroup `K` with `Γ₀ / K ≅ ℤ`,
+`K ≤ H`, and `K` of finite index in `H`. -/
+def IsVirtualFibreSubgroup {G : Type*} [Group G] (Γ H : Subgroup G) : Prop :=
+  ∃ Γ₀ K : Subgroup G, Γ₀ ≤ Γ ∧ Γ₀.relIndex Γ ≠ 0 ∧ K ≤ Γ₀ ∧ K.FG ∧
+    (∃ φ : Γ₀ →* Multiplicative ℤ, Function.Surjective φ ∧ φ.ker = K.subgroupOf Γ₀) ∧
+    K ≤ H ∧ K.relIndex H ≠ 0
+
+end TamenessAndTheCoveringTheorem
+
 /-! ## Layer 1: virtual properties and finite covers -/
 
 section Layer1
@@ -196,6 +254,13 @@ theorem isLERF_of_cocompact (Γ : Subgroup PSL(2, ℂ)) (hΓ : Γ.IsCofiniteKlei
     IsLERF Γ := by
   sorry
 
+/-- README 3.4: a virtual fibre subgroup of a torsion-free lattice is separable (the second
+case of the route, through ResidualFinitenessAndSubgroupSeparability 5.2). -/
+theorem isSeparable_of_isVirtualFibreSubgroup {Γ H : Subgroup PSL(2, ℂ)}
+    (hΓ : Γ.IsTorsionFreeKleinian) (hcof : Γ.IsCofiniteKleinian) (hH : H ≤ Γ)
+    (hvf : IsVirtualFibreSubgroup Γ H) : (H.subgroupOf Γ).IsSeparable := by
+  sorry
+
 end Layer3
 
 /-! ## Layer 4: closed aspherical 3-manifolds -/
@@ -221,6 +286,12 @@ section Layer5
 `PSL(2, ℂ)`, torsion allowed, is LERF. -/
 theorem isLERF_of_isCofiniteKleinian (Γ : Subgroup PSL(2, ℂ)) (hΓ : Γ.IsCofiniteKleinian) :
     IsLERF Γ := by
+  sorry
+
+/-- README 5.2: a geometrically finite subgroup of a lattice is separable. -/
+theorem isSeparable_of_isGeometricallyFinite {Γ H : Subgroup PSL(2, ℂ)}
+    (hΓ : Γ.IsCofiniteKleinian) (hH : H ≤ Γ) (hgf : IsGeometricallyFinite H) :
+    (H.subgroupOf Γ).IsSeparable := by
   sorry
 
 end Layer5
@@ -255,6 +326,14 @@ theorem isVirtuallyConvexInRAAG_of_isCofiniteKleinian (Γ : Subgroup PSL(2, ℂ)
     IsVirtuallyConvexInRAAG Γ ∧
       (∃ (n : ℕ) (σ : Γ →* Matrix.GeneralLinearGroup (Fin n) ℤ), Function.Injective σ) ∧
       IsLarge Γ ∧ IsVirtuallyRFRS Γ ∧ HasInfiniteVirtualBettiNumber Γ := by
+  sorry
+
+/-- README 7.4 (Chesebro–DeBlois–Wilton, Theorem 1.3): a geometrically finite subgroup of a
+torsion-free lattice with parabolic elements is a virtual retract. -/
+theorem isVirtualRetract_of_isGeometricallyFinite {Γ H : Subgroup PSL(2, ℂ)}
+    (hΓ : Γ.IsTorsionFreeKleinian) (hcof : Γ.IsCofiniteKleinian)
+    (hpar : ∃ g ∈ Γ, ProjectiveSpecialLinearGroup.IsParabolic g) (hH : H ≤ Γ)
+    (hgf : IsGeometricallyFinite H) : IsVirtualRetract (H.subgroupOf Γ) := by
   sorry
 
 /-- README 7.5 (Groves–Manning, *Quasiconvexity and Dehn filling*, Corollary B, with Agol,
