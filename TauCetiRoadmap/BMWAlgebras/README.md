@@ -21,9 +21,9 @@ Wassermann and over every commutative `Λ`-algebra, and proves its structure the
 - **Integral symplectic duality.** For `A = ℤ[q, q⁻¹]` and every commutative `A`-algebra `K`,
   the specialization of `BW_n` at `λ = −q^{−(2m+1)}`, `z = q − q⁻¹` acting on the tensor
   power `V_K^{⊗n}` of the `2m`-dimensional representation of `U_q(sp₂ₘ)` and Lusztig's
-  integral form `U_K(sp₂ₘ)` are each other's commutants (Hu). At `q = 1` this gives the
-  commutant of the symplectic group `Sp₂ₘ(K)` on `(K^{2m})^{⊗n}` over every infinite field:
-  the image of the Brauer algebra `B_n(−2m)`.
+  integral form `U_K(sp₂ₘ)` are each other's commutants (Hu). At `q = 1` this gives, over every
+  commutative ring `K`, that the Brauer algebra `B_n(−2m)` and the hyperalgebra of `Sp₂ₘ` are
+  each other's commutants on `(K^{2m})^{⊗n}`.
 
 The roadmap consumes Tau Ceti's Brauer algebra `TauCeti.BrauerAlgebra`, its symplectic action
 `TauCeti.brauerActionSymp` and the Hecke algebra `TauCeti.TypeAHeckeAlgebra`;
@@ -32,10 +32,9 @@ The roadmap consumes Tau Ceti's Brauer algebra `TauCeti.BrauerAlgebra`, its symp
 isotopy; [QuantumGroupsAtRootsOfUnity](../QuantumGroupsAtRootsOfUnity/README.md) and
 [QuantumEnvelopingAlgebras](../QuantumEnvelopingAlgebras/README.md) for `U_q(sp₂ₘ)`, its
 integral and modified forms, canonical bases, tilting modules and the comparison at `q = 1`;
-and [ReductiveGroups](../ReductiveGroups/README.md) for the symplectic group. The `q = 1`
-corollary is the symplectic half of the classical tensor invariant theory of
-[SchurWeyl](../RepresentationTheory/SchurWeyl/README.md) §9.3, which this roadmap does not
-consume.
+and [SchurWeyl](../RepresentationTheory/SchurWeyl/README.md) for Brauer's relations and
+generators (§9.1), whose §9.3 has the commutant of the symplectic group `Sp₂ₘ(K)` over infinite
+fields, the group form of the `q = 1` statement here.
 
 Layer 0 is the ring `Λ` and its specializations. Layer 1 presents `BW_n(S)`. Layer 2 builds the
 Kauffman tangle algebra and the Dubrovnik invariant. Layer 3 proves the Morton–Wassermann basis
@@ -82,8 +81,8 @@ and Layer 8 their specialization at `q = 1`.
 
 ### 0.1 The ring `Λ` and its specializations
 
-Construct `Λ` (`GenericRing`, with `lam`, `z`, `δ` and the relation
-`GenericRing.lam_inv_sub_lam`). Prove that `Λ` is an integral domain
+Construct `Λ` (`GenericRing`, with `lam`, `z`, `δ`) and prove its defining relation
+`λ⁻¹ − λ = z(δ − 1)` for the unit `lam`. Prove that `Λ` is an integral domain
 (`GenericRing.isDomain`) and that `δ ↦ 1 + (λ⁻¹ − λ)/z` is an injective ring map
 `Λ → ℤ[λ^{±1}, z^{±1}]` (Morton–Wassermann §2.2). Route: `Λ = P[δ]/(zδ − c)` with
 `P = ℤ[λ^{±1}, z]` a unique factorization domain and `c = z + λ⁻¹ − λ` coprime to `z`, so the
@@ -98,6 +97,9 @@ Hu's `R`, and the map `Λ → R₀` of the Conventions, and prove `e_m` well def
 **Checks.**
 
 - `e(δ) = δ`, and `e⁻` sends the relation to `−1 + 1 = 0 · (δ − 1)`.
+- The relation pins the order of `λ` and `λ⁻¹`. A ring built on `λ − λ⁻¹ − z(δ − 1)` instead
+  admits `e` and `e⁻` but not `e_m`: under `e_m`, `λ − λ⁻¹ = q^{2m+1} − q^{−(2m+1)}`, the
+  negative of `z(e_m(δ) − 1)`.
 - `e_1` sends `δ` to `1 − q⁻² − 1 − q² = −q² − q⁻²`, which is `−2` at `q = 1`; in general
   `e_m(δ)` is `−2m` at `q = 1`.
 
@@ -114,11 +116,13 @@ the tangle relations `e_ie_{i±1}e_i = e_i`, `g_ig_{i±1}e_i = e_{i±1}e_i` and
 `e_ig_{i±1}e_i = λ⁻¹e_i`. This is Enyang–Goodman's Definition 6.1 in the normalization of the
 Conventions. Morton–Wassermann's presentation (Definition in §2.1), like Hu's Definition 3.1,
 omits the distant commutation of the `e_i` with the `g_j` and the `e_j` and the relation
-`e_ig_{i±1}g_i = e_ie_{i±1}`; Layer 3.3 proves that it defines the same algebra.
+`e_ig_{i±1}g_i = e_ie_{i±1}`; that shorter list presents a larger algebra already for `n = 3`,
+where `e_1g_2g_1 = e_1e_2` does not follow from it (the last Check below).
 
 Build its API: the generators `BMWAlgebra.g`, `BMWAlgebra.e` and `g_i` as a unit; the
-universal property `lift` and `hom_ext`; the homomorphism from `TauCeti.BraidGroup n` to the
-units, `σ_i ↦ g_i`; base change, `S' ⊗_S BW_n(S) ≃ₐ[S'] BW_n(S')` for every
+universal property (a family satisfying the relations extends uniquely to an algebra map, and
+two algebra maps that agree on the `g_i` and `e_i` are equal); the homomorphism from
+`TauCeti.BraidGroup n` to the units, `σ_i ↦ g_i`; base change, `S' ⊗_S BW_n(S) ≃ₐ[S'] BW_n(S')` for every
 `S`-algebra `S'` that is commutative; the tower maps `BW_n(S) → BW_{n+1}(S)`; the
 anti-involution `∗` fixing every `g_i` and `e_i` (Enyang–Goodman §6.2); the flip `g_i ↦ g_{n−i}`,
 `e_i ↦ e_{n−i}`; and the **sign twist**, the `S`-algebra isomorphism
@@ -138,6 +142,13 @@ tangle relation contain numbers of `g` of the same parity.
   permutation diagrams span a proper subspace for `n ≥ 2`).
 - `BW_1(S) = S` and `BW_2(S)` has `S`-basis `1, g_1, e_1` (Layer 3), with
   `g_1² = 1 + zg_1 − zλe_1`, from the skein and delooping relations.
+- Over `ℤ` with `λ = 1`, `z = 0`, `δ = 1` and `n = 3`, every relation equates two words, so a
+  list of these relations presents the monoid algebra of the monoid it presents. The relations
+  above give the Brauer monoid on three strands, with `15` elements. Morton–Wassermann's list,
+  which here is also Hu's, gives a monoid with `24` elements in which `e_1g_2g_1 ≠ e_1e_2`: a right
+  action of `g_1, g_2, e_1, e_2` (with `g_i⁻¹` acting as `g_i`) on a set of `24` elements
+  satisfies every relation of that list and separates the two words. By base change, the
+  surjection from the algebra of that list onto `BW_3(Λ)` is not injective.
 
 ### 1.2 The Hecke quotient
 
@@ -145,12 +156,17 @@ Let `q ∈ Sˣ` with `z = q − q⁻¹` in `S`. Prove that `g_i ↦ T_i` defines
 `BW_n(S) → TauCeti.TypeAHeckeAlgebra S q n` whose kernel is the two-sided ideal generated by the
 `e_i`, equal to the ideal generated by `e_{n−1}` for `n ≥ 2` (`exists_hecke_quotient`;
 Enyang–Goodman §6.2, the displayed isomorphism `W_n/J_n ≅ H_n` before §6.2.1). Modulo the `e_i`
-the skein relation becomes `g_i² = (q − q⁻¹)g_i + 1`, Tau Ceti's `T_mul_self`; injectivity on
-the quotient is the rank count of Layer 3.3 against the basis of the Hecke algebra.
+the skein relation becomes `g_i² = (q − q⁻¹)g_i + 1`, the relation
+`TauCeti.TypeAHeckeAlgebra.T_mul_self`, so the images of the `g_i` in the quotient by the `e_i`
+satisfy the hypotheses of `TauCeti.TypeAHeckeAlgebra.lift` (the quadratic relation, the braid
+relations and distant commutation). The map it gives is inverse to the induced map on the
+quotient: both composites fix the generators, by `TauCeti.TypeAHeckeAlgebra.hom_ext` on one
+side and because the quotient is generated by the images of the `g_i^{±1}` on the other.
 
-*Needs:* 1.1, 3.3; Tau Ceti `TauCeti.TypeAHeckeAlgebra`, `TauCeti.TypeAHeckeAlgebra.T`,
-`TauCeti.TypeAHeckeAlgebra.lift`, `TauCeti.TypeAHeckeAlgebra.span_range_braidHom`, and the basis
-theorem in `TauCeti.Algebra.TypeAHeckeAlgebra`; Mathlib `TwoSidedIdeal`.
+*Needs:* 1.1; Tau Ceti `TauCeti.TypeAHeckeAlgebra`, `TauCeti.TypeAHeckeAlgebra.T`,
+`TauCeti.TypeAHeckeAlgebra.T_mul_self`, `TauCeti.TypeAHeckeAlgebra.lift`,
+`TauCeti.TypeAHeckeAlgebra.hom_ext`, `TauCeti.TypeAHeckeAlgebra.span_range_braidHom`; Mathlib
+`TwoSidedIdeal`.
 
 ## Layer 2: the Kauffman tangle algebra and the Dubrovnik invariant
 
@@ -167,11 +183,13 @@ arcs) and the number `|T|` of closed components; and the closure `U^n_n → U^0_
 point `j` to bottom point `j` outside the rectangle without crossings (Morton–Wassermann §§2.2–2.3).
 Prove that the closed diagrams `U^0_0` with at least one component are the realized diagrams of
 GeometricTopology Layer 4.2 up to its regular isotopy, by DiagrammaticCoherence 1.5's closed
-coupon-free comparison with GeometricTopology Layer 4, including its crossing-sign dictionary;
-and that the writhe (for any orientation) changes by a multiple of `4` when the orientation of a
-set of components is reversed.
+coupon-free comparison with GeometricTopology Layer 4, including its crossing-sign dictionary.
+Through this comparison, GeometricTopology 4.6.1's writhe formula applies to closed diagrams:
+reversing the orientation of a set `S` of components changes the writhe by `−4C_S`, with `C_S`
+the sum of the linking numbers of the components in `S` with those outside it, so by a multiple
+of `4`.
 
-*Needs:* DiagrammaticCoherence 1.1, 1.5, 6.1; GeometricTopology 4.2; Tau Ceti
+*Needs:* DiagrammaticCoherence 1.1, 1.5, 6.1; GeometricTopology 4.2, 4.6.1; Tau Ceti
 `TauCeti.BrauerDiagram`.
 
 ### 2.2 The tangle algebra `MT_n`
@@ -269,10 +287,11 @@ hence an isomorphism. Deduce, by base change, that `BW_n(S)` is a free `S`-modul
 (`BMWAlgebra.nonempty_basis_brauerDiagram`), of rank `(2n − 1)!!`; that the tower maps are
 injective; and that `φ` maps the ideal `BW_n^{(n−2k)}` generated by `e_1e_3⋯e_{2k−1}` onto the
 span `MT_n^{(n−2k)}` of the tangles of rank at most `n − 2k` (Proposition 4.5, Theorem 4.6).
-Morton–Wassermann prove Theorem 4.6 for their presentation, which has fewer relations than 1.1;
-its algebra surjects onto `BW_n(Λ)` and the composite with `φ` is their isomorphism, so the
-surjection and `φ` are both isomorphisms. This also proves that the two presentations define the
-same algebra.
+Morton–Wassermann state Theorem 4.6 for the shorter list of their §2.1, but their proof uses
+relations that list omits: §5 commutes `e_{2k−1}` past `BW_{2k−2}`, and their Lemma 6.5 uses
+`e_ig_j = g_je_i` for `|i − j| ≥ 2` and `e_ig_{i+1}g_i = g_{i+1}g_ie_{i+1}`. Their argument
+therefore proves Theorem 4.6 for the presentation of 1.1. For their list the map to `MT_3` is
+not injective (the last Check of 1.1).
 
 *Needs:* 3.1, 3.2, 1.1; Mathlib `Module.Basis`, `Module.Free`.
 
@@ -290,23 +309,27 @@ Let `S` be a commutative `Λ`-algebra with `λ = 1` and `z = 0`. Prove that `g_i
 `e_i ↦ e_i` is an isomorphism `BW_n(S) ≃ₐ[S] TauCeti.BrauerAlgebra S δ n`
 (`BMWAlgebra.exists_algEquiv_brauerAlgebra`). At these parameters the relations of 1.1 are
 Brauer's: `g_i² = 1`, the Coxeter relations, `g_ie_i = e_ig_i = e_i`, `e_ig_{i±1}e_i = e_i`,
-`e_i² = δe_i`, `e_ie_{i±1}e_i = e_i`, `g_ig_{i±1}e_i = e_{i±1}e_i` and distant commutation. That
-the Brauer algebra satisfies the one-pair relations is Tau Ceti's (its cap-cup relations in
-`TauCeti.Algebra.BrauerAlgebra.Generation`); prove the two-pair relations from the diagram
-identities `TauCeti.composeDiagram_capCup_capCup_comm`,
-`TauCeti.middleLoopCount_capCup_capCup_of_disjoint`,
-`TauCeti.composeDiagram_capCup_capCup_capCup`,
-`TauCeti.middleLoopCount_composeDiagram_capCup_capCup_capCup` and
-`TauCeti.composeDiagram_permToBrauer_swap_capCup_capCup`, and the relation
-`s_is_{i±1}e_i = e_{i±1}e_i` from `TauCeti.composeDiagram_permToBrauer_swap_capCup_capCup`
-transported along the reflection. The map is surjective by
-`TauCeti.BrauerAlgebra.adjoin_insert_of_capCup_range_of_permToBrauer`, and both sides are free of
-rank `(2n − 1)!!` (3.3 and `TauCeti.BrauerAlgebra.finrank_eq_doubleFactorial`), so it is
-bijective. Deduce the universal property of `TauCeti.BrauerAlgebra` by Brauer's generators and
-relations, and that the diagram basis is the image of the Morton–Wassermann basis (Theorem 4.3).
+`e_i² = δe_i`, `e_ie_{i±1}e_i = e_i`, `g_ig_{i±1}e_i = e_{i±1}e_i`, `e_ig_{i±1}g_i = e_ie_{i±1}`
+and distant commutation. That the `s_i` and `e_i` of the Brauer algebra satisfy the relations of
+SchurWeyl §9.1's generator presentation and generate it is SchurWeyl §9.1 (the generation is
+`TauCeti.BrauerAlgebra.adjoin_insert_of_capCup_range_of_permToBrauer`). The three relations above
+that its list does not contain come from Tau Ceti's diagram identities, which hold for any points
+`a ≠ b` and `c`, so for both signs in `i ± 1`, and close no loop in these stacks:
+`e_is_{i±1}e_i = e_i` is `TauCeti.composeDiagram_capCup_permToBrauer_swap_capCup`;
+`s_is_{i±1}e_i = e_{i±1}e_i` is `TauCeti.composeDiagram_permToBrauer_swap_capCup_capCup`
+(`s_ie_{i±1}e_i = s_{i±1}e_i`) multiplied on the left by `s_i`; and
+`e_is_{i±1}s_i = e_ie_{i±1}` is its mirror `TauCeti.composeDiagram_capCup_capCup_permToBrauer_swap`
+(`e_ie_{i±1}s_i = e_is_{i±1}`) multiplied on the right by `s_i`. The map is surjective by that
+generation, and both sides are free of rank `(2n − 1)!!` (3.3 and
+`TauCeti.BrauerAlgebra.finrank_eq_doubleFactorial`), so it is bijective. Deduce the universal
+property of `TauCeti.BrauerAlgebra` by Brauer's generators and the relations listed above, and
+that the diagram basis is the image of the Morton–Wassermann basis (Theorem 4.3).
 
-*Needs:* 1.1, 3.3; Tau Ceti `TauCeti.BrauerAlgebra`, `TauCeti.BrauerAlgebra.lift`,
-`TauCeti.Combinatorics.Brauer.Relations`, `TauCeti.BrauerAlgebra.basis`.
+*Needs:* 1.1, 3.3; SchurWeyl §9.1; Tau Ceti `TauCeti.BrauerAlgebra`,
+`TauCeti.BrauerAlgebra.adjoin_insert_of_capCup_range_of_permToBrauer`,
+`TauCeti.BrauerAlgebra.finrank_eq_doubleFactorial`, `TauCeti.BrauerAlgebra.basis`, and the
+identities of `TauCeti.Combinatorics.Brauer.Generator` and `TauCeti.Combinatorics.Brauer.Relations`
+named above with their middle loop counts.
 
 ### 4.2 The sign-twisted specialization
 
@@ -327,13 +350,18 @@ Layers 6–8: `e_m` followed by `q ↦ 1` is `e⁻` followed by `δ ↦ −2m`.
 ### 5.1 The Murphy cellular basis
 
 Let `S` be a commutative `Λ`-algebra with a unit `q` and `z = q − q⁻¹`, so a commutative
-`R₀`-algebra. Prove that `BW_n(S)` has a cellular basis (`BMWAlgebra.exists_cellularBasis`, with Tau
-Ceti's `TauCeti.CellularBasis`): over `R₀` the Murphy basis `d_𝔰^∗ c_{(μ,l)} d_𝔱` with the
-anti-involution `∗` of 1.1 and cell poset `Ŵ_n = {(μ, l) : 0 ≤ l ≤ ⌊n/2⌋, μ ⊢ n − 2l}`, ordered by
-`(μ, l) ⊵ (ν, k)` if `l > k`, or `l = k` and `μ ⊵ ν` in the dominance order (Enyang–Goodman, Theorem
-6.15, §6.2.1, with the Morton–Wassermann basis entering as their Theorem 6.4), and over `S` its base
-change `TauCeti.CellularBasis.baseChange`. Prove that restrictions of cell modules from `BW_{n+1}`
-to `BW_n` have order-preserving cell filtrations (Corollary 6.17). At `q = 1`, `ζ = 1` this is the
+`R₀`-algebra. Prove that `BW_n(S)` has a cellular basis in the sense of `TauCeti.CellularBasis`
+whose anti-involution is the `∗` of 1.1 and whose cells are the elements of
+`Ŵ_n = {(μ, l) : 0 ≤ l ≤ ⌊n/2⌋, μ ⊢ n − 2l}` (`BMWAlgebra.exists_cellularBasis`): over `R₀` the
+Murphy basis `d_𝔰^∗ c_{(μ,l)} d_𝔱`, with `Ŵ_n` ordered by `(μ, l) ⊵ (ν, k)` if `l > k`, or `l = k`
+and `μ ⊵ ν` in the dominance order (Enyang–Goodman, Theorem 6.15, §6.2.1, with the
+Morton–Wassermann basis entering as their Theorem 6.4), and over `S` its base change
+`TauCeti.CellularBasis.baseChange`. Enyang–Goodman's cell ideals are spanned by the cells above a
+cell in `⊵` (their Definition 2.1), those of `TauCeti.CellularBasis` by the cells below it, so the
+cell order in Tau Ceti's sense is `⊵` reversed, as for
+`TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`: the order dual of the lexicographic order on the
+pairs `(l, μ)`, first by `l` and then by dominance. Prove that restrictions of cell modules from
+`BW_{n+1}` to `BW_n` have order-preserving cell filtrations (Corollary 6.17). At `q = 1`, `ζ = 1` this is the
 cellular basis of the Brauer algebra (Enyang–Goodman §6.3), transported along 4.1. Xi (2000) and
 Enyang (2004) gave earlier cellular structures on `BW_n`; this roadmap uses Enyang–Goodman's
 because it is proved over the generic ring `R₀` and specializes to the Brauer algebra.
@@ -341,7 +369,8 @@ because it is proved over the generic ring `R₀` and specializes to the Brauer 
 *Needs:* 1.1, 1.2, 3.3, 4.1; Tau Ceti `TauCeti.CellularBasis`, `TauCeti.CellularBasis.CellModule`,
 `TauCeti.CellularBasis.baseChange`, the Murphy basis of the Hecke algebra
 `TauCeti.TypeAHeckeAlgebra.murphyCellularBasis` (Enyang–Goodman §4.2) and `Nat.Partition.Dominates`
-for the dominance order.
+with its scoped order `TauCeti.DominanceOrder.partitionPartialOrder`; Mathlib `Sigma.Lex`,
+`OrderDual`.
 
 **Checks.**
 
@@ -357,8 +386,14 @@ formulas (Hu §3, after Definition 3.1; following Oehms, *Symplectic q-Schur alg
 `γ′ = Σ_{i,j} q^{ρ_j − ρ_i} ε_iε_j E_{i,j'} ⊗ E_{i',j}` and `β′` the displayed sum, and prove that
 `T_i ↦ β′_i`, `E_i ↦ γ′_i` (acting on factors `i, i + 1`) defines a right action of `BW_n(A)_m` on
 `V_A^{⊗n}`; Hu verifies `β′ − β′⁻¹ = (q − q⁻¹)(id − γ′)` and cites Chari–Pressley (10.2.5) and
-Hayashi §4 for the rest. Prove that `V_A` is the integral lattice `V_A(ε_1)` of
-QuantumEnvelopingAlgebras 4.1 for `sp₂ₘ` (Hu, Lemma 2.1) and that the action commutes with `U_A`
+Hayashi §4 for the other relations of his Definition 3.1. The relations of 1.1 that his list
+omits hold too: the distant ones because the operators act on disjoint factors, and
+`e_ig_{i±1}g_i = e_ie_{i±1}` because `β′` and `γ′` are symmetric matrices in the basis
+`v_k ⊗ v_l`, so transposition, an anti-automorphism of `End_A(V_A^{⊗n})` fixing every `β′_i`
+and `γ′_i`, carries the tangle relation `g_ig_{i±1}e_i = e_{i±1}e_i` to it. Prove that `V_A` is
+the integral lattice `V_A(ε_1) = U_A v_1` of QuantumEnvelopingAlgebras 4.1 for `sp₂ₘ`: it is
+stable under `U_A` (Hu, Lemma 2.1), and products of the `f_i` carry `v_1` to `±v_j` for every
+`j` (Hu's action formulas in §2). Prove that the action commutes with `U_A`
 acting through the coproduct: over `ℚ(q)`, `β′` is a scalar multiple of the braiding of
 QuantumGroupsAtRootsOfUnity 2.2 on `V ⊗ V` or of its inverse, and `γ′` factors, as read off
 from its formula, as a `U`-invariant pairing `V ⊗ V → ℚ(q)` followed by a `U`-invariant
@@ -379,14 +414,24 @@ For a commutative `A`-algebra `K`, define the symplectic `q`-Schur algebra
 `S^{sy}_K(2m, n) = End_{BW_n(K)_m}(V_K^{⊗n})` (Oehms; Hu §1 before Corollary 1.7). Construct
 Oehms's generalized Faddeev–Reshetikhin–Takhtajan coalgebra `A^{sy}_K(2m, n)` as the quotient of
 the degree-`n` part of the free algebra on the `X_{i,j}` by the relations from `β′` and `γ′`
-(Hu §3), and prove Hu's Corollaries 3.7–3.11 and Lemma 3.12: `S^{sy}_K(2m, n)` is the dual of
-`A^{sy}_K(2m, n)`, it commutes with base change `S^{sy}_A ⊗_A K ≅ S^{sy}_K`, and it has a
-cellular basis and is quasi-hereditary integrally (Oehms, *Symplectic q-Schur algebras*,
-Theorem 7.1, as recalled by Hu).
+(Hu §3). Prove Oehms's results as Hu recalls them in §3 and at the start of §5: `S^{sy}_A(2m, n)`
+is the `A`-dual of `A^{sy}_A(2m, n)`; both are `A`-free and commute with base change,
+`A^{sy}_A(2m, n) ⊗_A K ≅ A^{sy}_K(2m, n)` (Oehms, *Symplectic q-Schur algebras*, (7.1), as cited
+by Hu) and `S^{sy}_A(2m, n) ⊗_A K ≅ S^{sy}_K(2m, n)`; and `S^{sy}_A(2m, n)` is cellular and
+integrally quasi-hereditary. Then prove Hu's Corollaries 3.7–3.11 and Lemma 3.12, the structure
+of these coalgebras that 7.2 uses. Let `Ã^{sy}_A(2m)` be the quotient of `⊕_n A^{sy}_A(2m, n)` by
+`d_q − 1`, for Oehms's central group-like element `d_q` of degree `2`, and `π_C` the quotient map
+(Hu §3). Then `π_C` is injective on each `A^{sy}_K(2m, n)`, and `Ã^{sy}_A(2m)` is `A`-free and
+commutes with base change (Corollary 3.7); the finite truncations of `⊕_n A^{sy}_A(2m, n)` are
+cellular coalgebras (Corollary 3.8); over a field `K` each dual Weyl module `∇_K(λ)` has a simple
+socle as an `S^{sy}_K(2m, n)`-module (Corollary 3.9); over `ℚ(q)`, `Ã^{sy}(2m)` is the direct sum
+of the two-sided comodules `∇^r(λ) ⊗ ∇(λ)` (Corollary 3.10), with a basis of each summand given
+by the images of Oehms's bideterminants (Corollary 3.11); and a triangularity relation between
+these images (Lemma 3.12).
 
 *Needs:* 6.1, 3.3; Tau Ceti `TauCeti.CellularBasis`; Mathlib `Coalgebra`, `FreeAlgebra`.
 
-### 7.2 The commutant of `BW_n`: Theorem 1.4
+### 7.2 The commutant of `BW_n`
 
 Construct Kashiwara's quantized coordinate algebra `A_q^ℤ(sp₂ₘ)` and its upper global basis
 (Hu, Definition 4.1, after Kashiwara, *Global crystal bases of quantum groups*, (7.2.1)) and the
@@ -400,20 +445,27 @@ the statement to the modified form): for every commutative `A`-algebra `K`, the 
 *Needs:* 7.1; QuantumEnvelopingAlgebras 3.1, 4.1, 5.3; QuantumGroupsAtRootsOfUnity 6.1–6.3 (the
 canonical basis of `U̇` and based modules).
 
-### 7.3 Generalized `q`-Schur algebras: Corollary 1.7
+### 7.3 Generalized `q`-Schur algebras
 
-Define Doty's generalized `q`-Schur algebra `S_A(π)` for a finite saturated set `π` of dominant
-weights, as the quotient of `U̇_A` by the `A`-span of the canonical basis elements of `U̇`
-attached to dominant weights outside `π` (Doty, *Presenting generalized q-Schur algebras*, as
-used in the proof of Hu's Corollary 4.20), and `S_K(π) = S_A(π) ⊗_A K`. Prove Hu's
+For the modified form `U̇` of every finite type, prove the two properties of its canonical basis
+`Ḃ` (QuantumGroupsAtRootsOfUnity 6.3) that Doty's definition uses. First, `Ḃ` is an `A`-basis of
+`U̇_A` and is the disjoint union of its subsets `Ḃ[λ]`, `λ ∈ X⁺`. Second, for every upward-closed
+`P ⊆ X⁺` with finite complement, the span `U̇[P]` of the `Ḃ[λ]` with `λ ∈ P` is a two-sided
+ideal of `U̇`, and `U̇/U̇[P]` has dimension `Σ_{λ∉P} (dim V(λ))²` (Lusztig, *Introduction to
+quantum groups*, 29.1.1 and 29.2, as recalled by Doty, *Presenting generalized q-Schur algebras*,
+§§2.3, 2.8 and 4.1). Then `U̇[P] ∩ U̇_A` is the `A`-span of those `Ḃ[λ]`, an ideal of `U̇_A`
+with `A`-free quotient. For a finite saturated set `π` of dominant weights (every dominant
+weight below a weight of `π` lies in `π`), define Doty's generalized `q`-Schur algebra `S_A(π)` as the
+quotient of `U̇_A` by the `A`-span of the `Ḃ[λ]` with `λ ∉ π` (Doty §5.1, as used in the proof of
+Hu's Corollary 4.20), and `S_K(π) = S_A(π) ⊗_A K`. Prove Hu's
 **Corollary 4.20**, that the kernel of `U̇_A → S^{sy}_A(2m, n)` is spanned by the canonical basis
 elements it contains, with explicit labels, and **Corollary 1.7**: `S^{sy}_K(2m, n) ≅ S_K(π)`
 for `π` the dominant weights of `V^{⊗n}` and every commutative `A`-algebra `K` (both from
 Theorem 1.4 and a dimension count over fields, as in the proof of Corollary 4.20).
 
-*Needs:* 7.2; QuantumGroupsAtRootsOfUnity 6.3.
+*Needs:* 7.2; QuantumEnvelopingAlgebras 5.3; QuantumGroupsAtRootsOfUnity 6.3.
 
-### 7.4 The commutant of `U_K`: Theorem 1.5
+### 7.4 The commutant of `U_K`
 
 Prove Hu's **Theorem 1.5**: for every commutative `A`-algebra `K`, the image of `BW_n(K)_m` in
 `End_K(V_K^{⊗n})` is `End_{U_K(sp₂ₘ)}(V_K^{⊗n})`. First the base change of the commutant: over a
@@ -450,47 +502,29 @@ hyperalgebra `U_K(sp₂ₘ)` (QuantumEnvelopingAlgebras 3.3, the Kostant form) i
 `TauCeti.BrauerDiagram.symplecticActionMatrix`, `TauCeti.symplecticPermTensorAction`,
 `TauCeti.symplecticCupCapAt`.
 
-### 8.2 The group over infinite fields
-
-Let `K` be an infinite field. Prove `centralizer_symplecticGroup_eq_range_brauerActionSymp`: the
-commutant of `Matrix.symplecticGroup (Fin m) K`, acting on `((Fin m ⊕ Fin m) → K)^{⊗n}` through
-`TauCeti.stdSymplecticRep`, is the range of `TauCeti.brauerActionSymp K m n`. Route (Hu's remark
-after Corollary 1.6 uses the same comparison in the other direction): a `K`-linear map commuting
-with `Sp₂ₘ(K)` commutes with the rational action of the group scheme `Sp₂ₘ` (ReductiveGroups §9B.5,
-the points of `TauCeti.Symplectic.groupScheme` identified with `Matrix.symplecticGroup (Fin m) K`
-along `finSumFinEquiv` by `TauCeti.JFin`), because a coordinate function on `Sp₂ₘ` over `K`
-vanishing on `Sp₂ₘ(K)` is zero (the big cell of ReductiveGroups §9B.1 has polynomial-Laurent
-coordinates, and `MvPolynomial.funext` over the infinite `K`); rational endomorphisms are the
-`Dist(Sp₂ₘ)`-endomorphisms (ReductiveGroups §10A.2), which are the `U_K(sp₂ₘ)`-endomorphisms at
-`q = 1` (QuantumGroupsAtRootsOfUnity 1.8); and 8.1 identifies those with the Brauer image. This is
-the symplectic half of SchurWeyl §9.3 (its `symplectic_centralizer_eq_range_brauerActionSymp`), over
-every infinite field and with Hu's sign conventions matched to Tau Ceti's.
-
-*Needs:* 8.1; ReductiveGroups §§9B.1, 9B.5, 10A.2; QuantumGroupsAtRootsOfUnity 1.8; Tau Ceti
-`TauCeti.stdSymplecticRep`, `TauCeti.range_brauerActionSymp_le_centralizer`,
-`TauCeti.Algebra.AlgebraicGroup.Symplectic.Scheme`; Mathlib `Matrix.symplecticGroup`,
-`MvPolynomial.funext`.
-
 **Checks.**
 
 - `m = 1`, `n = 2`, writing `u_1, u_2` for the standard basis of `K²`: `e_1` kills `u_a ⊗ u_a`
   and sends `u_1 ⊗ u_2` to `u_2 ⊗ u_1 − u_1 ⊗ u_2` (the cap gives `J₁₂ = −1`, the cup
   `u_1 ⊗ u_2 − u_2 ⊗ u_1`), and `s_1` acts by minus the flip, so `1 + s_1 + e_1` acts by `0`.
-  The range is spanned by the images of `1` and `e_1`, of dimension `2`, which is the dimension
-  of the `SL₂`-endomorphisms of `K² ⊗ K²` over every infinite field (in characteristic `2` as
-  the endomorphisms of the tilting module `T(2)`).
+  Over a field `K` the range is spanned by the images of `1` and `e_1`, of dimension `2`, which
+  is the dimension of the endomorphisms of `K² ⊗ K²` commuting with the hyperalgebra of
+  `Sp₂ = SL₂` over every field (in characteristic `2` as the endomorphisms of the tilting module
+  `T(2)`).
 
 ## Scope and ownership
 
 Owned here: the ring `Λ` and its specializations (Layer 0); the algebras `BW_n(S)`, their
 presentation, symmetries, sign twist and Hecke quotient (Layer 1); unoriented tangle diagrams up to
 regular isotopy, the Kauffman tangle algebras and the Dubrovnik invariant (Layer 2); the
-Morton–Wassermann basis and the isomorphism `BW_n ≅ MT_n` (Layer 3); Brauer's presentation of
-`TauCeti.BrauerAlgebra` and the two Brauer specializations (Layer 4); the Murphy cellular basis
-(Layer 5); the symplectic tensor representation (Layer 6); Oehms's symplectic `q`-Schur algebras,
-Kashiwara's quantized coordinate algebra `A_q^ℤ(sp₂ₘ)` with its upper global basis, Doty's
-generalized `q`-Schur algebras for `sp₂ₘ`, the tilting base-change lemma, and Hu's dualities
-(Layer 7); and their `q = 1` specialization (Layer 8). Suggested home:
+Morton–Wassermann basis and the isomorphism `BW_n ≅ MT_n` (Layer 3); the universal property of
+`TauCeti.BrauerAlgebra` by Brauer's generators and relations, and the two Brauer specializations
+(Layer 4); the Murphy cellular basis (Layer 5); the symplectic tensor representation (Layer 6);
+Oehms's symplectic `q`-Schur algebras, Kashiwara's quantized coordinate algebra `A_q^ℤ(sp₂ₘ)`
+with its upper global basis, Doty's generalized `q`-Schur algebras for `sp₂ₘ` with the two
+properties of the canonical basis of `U̇` (in every finite type) that define them, the tilting
+base-change lemma, and Hu's dualities (Layer 7); and their `q = 1` specialization over every
+commutative ring (Layer 8). Suggested home:
 `TauCeti/Algebra/BMWAlgebra/` for Layers 0, 1, 3–5, `TauCeti/Topology/Tangle/Kauffman/` for
 Layer 2, and `TauCeti/RepresentationTheory/QuantumGroups/Symplectic/` for Layers 6–8.
 
@@ -498,12 +532,15 @@ Not in this roadmap:
 
 - **The orthogonal half.** The orthogonal specialization of `BW_n` acts on tensor powers of the
   vector representation of `U_q(so_N)`, and at `q = 1` its commutant is the commutant of the
-  connected group `SO_N`, not of `O_N`. That commutant is larger than the image of the Brauer
-  algebra as soon as `V^{⊗2n}` has a determinant-twisted invariant (`N = 2`, `n = 1`, SchurWeyl's
-  `O₂`/`SO₂` check, is the smallest case), so the orthogonal half of SchurWeyl §9.3 is not the
-  `q = 1` case of a quantum duality for `BW_n`, and Hu's argument has no type `B`/`D` analogue
-  with the Brauer algebra as the commutant. Describing the `SO_N` commutant needs the extra
-  generators of Lehrer–Zhang's enhanced Brauer category, a different development.
+  connected group `SO_N`, not of `O_N`. For even `N` that commutant is larger than the image of
+  the Brauer algebra as soon as `V^{⊗2n}` has a determinant-twisted invariant (`N = 2`, `n = 1`,
+  SchurWeyl's `O₂`/`SO₂` check, is the smallest case), so for even `N` the orthogonal half of
+  SchurWeyl §9.3 is not the `q = 1` case of a quantum duality for `BW_n` with the Brauer algebra
+  as the commutant; describing the `SO_N` commutant needs the extra generators of Lehrer–Zhang's
+  enhanced Brauer category, a different development. For odd `N` and `2` invertible,
+  `O_N = SO_N × {±1}` with `−1` acting on `V^{⊗n}` by a scalar, so the two commutants agree and
+  this obstruction does not arise; the integral duality between `BW_n` and `U_q(so_N)` for odd
+  `N` is not part of this roadmap either.
 - **The walled Brauer algebras.** They are the commutants of mixed tensor powers `V^{⊗r} ⊗ V^{∗⊗s}`
   of `GL(V)`, and their quantizations commute with `U_q(gl_N)`, not with `U_q(sp₂ₘ)` or
   `U_q(so_N)`; they are neither specializations nor subalgebras of `BW_n`, and nothing here
@@ -520,15 +557,14 @@ Not in this roadmap:
 
 | Supplier or neighbour | Boundary |
 | --- | --- |
-| Tau Ceti `TauCeti.BrauerAlgebra`, `TauCeti.brauerActionSymp` | Consumed. Layer 4 adds Brauer's presentation; the diagram identities it uses are Tau Ceti's. |
+| Tau Ceti `TauCeti.BrauerAlgebra`, `TauCeti.brauerActionSymp` | Consumed. Layer 4 adds the universal property of Brauer's presentation; the diagram identities it uses are Tau Ceti's. |
 | Tau Ceti `TauCeti.TypeAHeckeAlgebra`, `TauCeti.CellularBasis` | Consumed in Layers 1.2 and 5, with the Murphy basis of the Hecke algebra, cell modules and base change of cellular bases. |
 | [GeometricTopology 4.2, 4.6.1](../GeometricTopology/README.md) | Owns realized diagrams and Kauffman's regular-isotopy polynomial `L`. Layer 2.3 owns the Dubrovnik normalization derived from it. |
 | [DiagrammaticCoherence 1.1, 1.5, 6.1](../DiagrammaticCoherence/README.md) | Owns diagrams, Morse words and regular isotopy. Layer 2.1 owns the unoriented single-strand specialization and the tangle algebras. |
 | [QuantumEnvelopingAlgebras 1.1–1.2, 3.1, 3.3, 4.1, 5.3](../QuantumEnvelopingAlgebras/README.md) | Owns `U_q`, `U_A`, the Kostant form at `v = 1`, `V_A(λ)` and `U̇_A`. |
-| [QuantumGroupsAtRootsOfUnity 1.1–1.8, 2.2, 6.1–6.4, 8.1–8.2](../QuantumGroupsAtRootsOfUnity/README.md) | Owns type-1 modules over fields, the braiding, the canonical basis of `U̇` and based modules, tilting modules and the comparison at `q = 1`. Layer 7 owns everything specific to `sp₂ₘ` and `V^{⊗n}`. |
-| [ReductiveGroups §§9B.1, 9B.5, 10A.2](../ReductiveGroups/README.md) | Owns `Sp₂ₘ`, its big cell and the integration equivalence. |
+| [QuantumGroupsAtRootsOfUnity 1.1, 1.3–1.5, 2.2, 6.1–6.4, 8.1–8.2](../QuantumGroupsAtRootsOfUnity/README.md) | Owns type-1 modules over fields, the braiding, the canonical basis of `U̇` and based modules, and tilting modules. Layer 7 owns everything specific to `sp₂ₘ` and `V^{⊗n}`, and 7.3 states the decomposition of the canonical basis of `U̇` by dominant weights and its ideals, which no section there states. |
 | [SpidersAndWebs 9.4](../SpidersAndWebs/README.md) | Owns the `q`-Brauer category; disjoint from this roadmap (Scope). |
-| [SchurWeyl 9.3](../RepresentationTheory/SchurWeyl/README.md) | Neighbour, not a supplier: Layer 8.2 is its symplectic tensor theorem, and this roadmap uses no material owned there. |
+| [SchurWeyl 9.1, 9.3](../RepresentationTheory/SchurWeyl/README.md) | Supplies Brauer's relations for `s_i`, `e_i` and their generation of the Brauer algebra (§9.1), used in 4.1. Owns the commutant of `Matrix.symplecticGroup (Fin m) K` on `((Fin m ⊕ Fin m) → K)^{⊗n}` over every infinite field, the image of `B_n(−2m)` (§9.3); Layer 8 states the hyperalgebra form over every commutative ring and does not state the group form again. |
 
 ## Exact supplier contracts
 
@@ -536,26 +572,26 @@ Not in this roadmap:
 
 `MvPolynomial`, `LaurentPolynomial`, `Ideal.Quotient`, `Polynomial.IsPrimitive`,
 `UniqueFactorizationMonoid`, `FreeAlgebra`, `RingQuot`, `TwoSidedIdeal`, `Algebra.TensorProduct`,
-`Module.Basis`, `Module.Free`, `Coalgebra`, `Subalgebra.centralizer`, `Matrix.J`,
-`Matrix.symplecticGroup`, `MvPolynomial.funext`.
+`Module.Basis`, `Module.Free`, `Coalgebra`, `Matrix.J`, `Nat.Partition`, `Sigma.Lex`,
+`OrderDual`.
 
 ### From Tau Ceti
 
 - Brauer algebra and diagrams: `TauCeti.BrauerDiagram`, `TauCeti.card_brauerDiagram`,
   `TauCeti.permToBrauer`, `TauCeti.capCup`, `TauCeti.BrauerAlgebra`, `TauCeti.BrauerAlgebra.of`,
   `TauCeti.BrauerAlgebra.of_mul_of`, `TauCeti.BrauerAlgebra.basis`,
-  `TauCeti.BrauerAlgebra.finrank_eq_doubleFactorial`, `TauCeti.BrauerAlgebra.lift`,
+  `TauCeti.BrauerAlgebra.finrank_eq_doubleFactorial`,
   `TauCeti.BrauerAlgebra.adjoin_insert_of_capCup_range_of_permToBrauer`; the diagram identities of
-  `TauCeti.Combinatorics.Brauer.Relations` named in 4.1.
-- Symplectic action: `TauCeti.stdSymplecticRep`, `TauCeti.brauerActionSymp`,
-  `TauCeti.range_brauerActionSymp_le_centralizer`, `TauCeti.BrauerDiagram.symplecticActionMatrix`,
-  `TauCeti.symplecticPermTensorAction`, `TauCeti.symplecticCupCapAt`, `TauCeti.JFin`,
-  `TauCeti.Symplectic.groupScheme`.
+  `TauCeti.Combinatorics.Brauer.Generator` and `TauCeti.Combinatorics.Brauer.Relations` named in
+  4.1, with their middle loop counts.
+- Symplectic action: `TauCeti.brauerActionSymp`, `TauCeti.BrauerDiagram.symplecticActionMatrix`,
+  `TauCeti.symplecticPermTensorAction`, `TauCeti.symplecticCupCapAt`.
 - `TauCeti.BraidGroup`; `TauCeti.TypeAHeckeAlgebra`, `TauCeti.TypeAHeckeAlgebra.T`,
-  `TauCeti.TypeAHeckeAlgebra.lift`,
-  `TauCeti.TypeAHeckeAlgebra.span_range_braidHom`, `TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`;
-  `TauCeti.CellularBasis`, `TauCeti.CellularBasis.CellModule`, `TauCeti.CellularBasis.baseChange`;
-  `Nat.Partition.Dominates`.
+  `TauCeti.TypeAHeckeAlgebra.T_mul_self`, `TauCeti.TypeAHeckeAlgebra.lift`,
+  `TauCeti.TypeAHeckeAlgebra.hom_ext`, `TauCeti.TypeAHeckeAlgebra.span_range_braidHom`,
+  `TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`; `TauCeti.CellularBasis`,
+  `TauCeti.CellularBasis.CellModule`, `TauCeti.CellularBasis.baseChange`;
+  `Nat.Partition.Dominates` with the scoped order `TauCeti.DominanceOrder.partitionPartialOrder`.
 
 ### From GeometricTopology
 
@@ -576,24 +612,26 @@ comparison at `v = 1` with the Kostant form. 4.1: the lattices `V_A(λ)`. 5.3: t
 
 ### From QuantumGroupsAtRootsOfUnity
 
-1.1–1.5: type-1 modules, Weyl and dual Weyl modules over fields. 1.8: the comparison at `q = 1`.
-2.2: the braiding. 6.1–6.4: based modules, the canonical basis of `U̇` and base change. 8.1–8.2:
-tilting modules and their closure under tensor products.
+1.1, 1.3–1.5: type-1 modules, Weyl and dual Weyl modules over fields. 2.2: the braiding.
+6.1–6.4: based modules, the canonical basis of `U̇` and base change. 8.1–8.2: tilting modules
+and their closure under tensor products.
 
-### From ReductiveGroups
+### From SchurWeyl
 
-§9B.1: the big cell chart. §9B.5: `Sp₂ₘ` as `TauCeti.Symplectic.groupScheme`. §10A.2: rational
-modules as `Dist(G)`-`T`-modules.
+§9.1: for the adjacent `s_i` and `e_i` of `TauCeti.BrauerAlgebra`, the relations of its generator
+presentation (`s_i² = 1`, `e_i² = δe_i`, `s_ie_i = e_is_i = e_i`, the braid relations,
+`e_ie_{i±1}e_i = e_i`, `s_ie_{i+1}e_i = s_{i+1}e_i` and commutation at distance), and that they
+generate the algebra.
 
 ## References
 
 - H. R. Morton and A. J. Wassermann, *A basis for the Birman–Wenzl algebra*,
   [arXiv:1012.3116](https://arxiv.org/abs/1012.3116) (v1). Definitions in §§2.1–2.2,
   Propositions 2.1, 2.2, 3.1–3.3, 4.1, 4.5, Theorems 2.3, 2.5, 2.6, 2.10, 2.11, 4.2, 4.3, 4.6,
-  Corollary 4.4 (numbering of the PDF).
+  Corollary 4.4, §5, Lemma 6.5 (numbering of the PDF).
 - J. Enyang and F. M. Goodman, *Cellular bases for algebras with a Jones basic construction*,
   Algebr. Represent. Theory 20 (2017), [arXiv:1106.5339](https://arxiv.org/abs/1106.5339) (v7).
-  Definition 6.1, Theorems 6.4 and 6.15, Corollary 6.17, §§6.2–6.3.
+  Definitions 2.1 and 6.1, Theorems 6.4 and 6.15, Corollary 6.17, §§6.2–6.3.
 - J. Hu, *BMW algebra, quantized coordinate algebra and type C Schur–Weyl duality*,
   Represent. Theory 15 (2011), [arXiv:0708.3009](https://arxiv.org/abs/0708.3009) (v3).
   Theorems 1.3–1.5, Corollaries 1.6–1.7, Lemmas 2.1, 2.3, Definition 3.1, Corollaries 3.7–3.11,
@@ -605,10 +643,14 @@ modules as `Dist(G)`-`T`-modules.
   Soc. 313 (1989), 249–273; J. Murakami, *The Kauffman polynomial of links and representation
   theory*, Osaka J. Math. 24 (1987), 745–758. The original presentations.
 - L. H. Kauffman, *An invariant of regular isotopy*, Trans. Amer. Math. Soc. 318 (1990), 417–471.
-- S. Oehms, *Symplectic q-Schur algebras*, J. Algebra 304 (2006), 851–905, Theorem 7.1.
+- S. Oehms, *Symplectic q-Schur algebras*, J. Algebra 304 (2006), 851–905, (7.1), as cited by
+  Hu.
 - M. Kashiwara, *Global crystal bases of quantum groups*, Duke Math. J. 69 (1993), 455–485,
   (7.2.1).
-- S. Doty, *Presenting generalized q-Schur algebras*, Represent. Theory 7 (2003), 196–213.
+- S. Doty, *Presenting generalized q-Schur algebras*, Represent. Theory 7 (2003), 196–213,
+  [arXiv:math/0305208](https://arxiv.org/abs/math/0305208) (v1), §§2.3, 2.8, 4.1 and 5.1.
+- G. Lusztig, *Introduction to quantum groups*, Progress in Mathematics 110, Birkhäuser (1993),
+  29.1.1 and 29.2, as recalled by Doty.
 - J. Du, B. Parshall and L. Scott, *Quantum Weyl reciprocity and tilting modules*, Comm. Math.
   Phys. 195 (1998), 321–352, Lemma 4.4(c).
 - R. Dipper, S. Doty and J. Hu, *Brauer algebras, symplectic Schur algebras and Schur–Weyl

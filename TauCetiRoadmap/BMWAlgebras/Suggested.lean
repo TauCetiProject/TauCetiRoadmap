@@ -2,7 +2,7 @@ import Mathlib
 import TauCeti.Algebra.BrauerAlgebra.Basic
 import TauCeti.Algebra.Cellular.Basic
 import TauCeti.Algebra.TypeAHeckeAlgebra.Finite
-import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Symplectic.Action
+import TauCeti.Combinatorics.Enumerative.Partition.Dominance
 
 /-!
 # Birman–Murakami–Wenzl algebras: target signatures
@@ -13,15 +13,14 @@ the pins do not prove. The carriers defined here have real bodies: the generic r
 Morton–Wassermann as a quotient of a polynomial ring over `LaurentPolynomial ℤ`, and the
 Birman–Murakami–Wenzl algebra over a commutative `Λ`-algebra as a quotient of a free algebra
 (`RingQuot`), following the pattern of `TauCeti.TypeAHeckeAlgebra`. The Brauer algebra is
-`TauCeti.BrauerAlgebra`, the Hecke algebra `TauCeti.TypeAHeckeAlgebra`, cellular bases are
-`TauCeti.CellularBasis`, and the symplectic tensor representation is `TauCeti.brauerActionSymp`
-with the group `Matrix.symplecticGroup` acting through `TauCeti.stdSymplecticRep`.
+`TauCeti.BrauerAlgebra`, the Hecke algebra `TauCeti.TypeAHeckeAlgebra`, and cellular bases are
+`TauCeti.CellularBasis`.
 
-Stated here: the relation of `Λ` and that `Λ` is a domain (Layer 0); the Morton–Wassermann
-freeness with a basis indexed by Brauer diagrams (Layer 3); the Hecke quotient (Layer 1); the
-two Brauer specializations, at `λ = 1, z = 0` and, through the sign twist, at `λ = −1, z = 0`
-(Layer 4); cellularity over every `Λ`-algebra in which `z = q − q⁻¹` for a unit `q` (Layer 5);
-and the symplectic tensor commutant over infinite fields, the `q = 1` corollary of Layer 8.
+Stated here: that `Λ` is a domain (Layer 0); the Morton–Wassermann freeness with a basis indexed
+by Brauer diagrams (Layer 3); the Hecke quotient (Layer 1); the two Brauer specializations, at
+`λ = 1, z = 0` and, through the sign twist, at `λ = −1, z = 0` (Layer 4); and cellularity over
+every `Λ`-algebra in which `z = q − q⁻¹` for a unit `q`, with the cell poset and the
+anti-involution of the README (Layer 5).
 
 Headline theorems of the README that are not statable at the pins, with the missing carrier:
 
@@ -35,8 +34,10 @@ Headline theorems of the README that are not statable at the pins, with the miss
   representation of `U_q(sp₂ₘ)`, no tensor powers of it, no modified form `U̇` with its canonical
   basis and no quantized coordinate algebra;
 * the `q = 1` dualities over an arbitrary commutative ring for the hyperalgebra of `Sp₂ₘ`
-  (Layer 8.1): the pins have no Kostant form of `sp₂ₘ` acting on `K^{2m}`; the statement over
-  infinite fields for the group, which is the one stated here, does not need it.
+  (Layer 8): the pins have the Kostant form of a Serre presentation (`TauCeti.serreKostantForm`)
+  but no action of it, for `sp₂ₘ`, on `K^{2m}` or its tensor powers. The commutant of the
+  group `Matrix.symplecticGroup (Fin m) K` over an infinite field `K`, which is statable, is the
+  symplectic first fundamental theorem of the roadmap SchurWeyl (§9.3) and is not stated here.
 -/
 
 namespace TauCetiRoadmap.BMWAlgebras
@@ -71,9 +72,6 @@ noncomputable def z : GenericRing := mk (X 0)
 /-- The loop parameter `δ` of the generic ring. -/
 noncomputable def δ : GenericRing := mk (X 1)
 
-/-- The defining relation of the generic ring. -/
-theorem lam_inv_sub_lam : ((lam⁻¹ : GenericRingˣ) : GenericRing) - lam = z * (δ - 1) := sorry
-
 /-- The generic ring is an integral domain (Morton–Wassermann §2.2: it embeds in
 `ℤ[λ^{±1}, z^{±1}]` by `δ ↦ 1 + (λ⁻¹ − λ)/z`). -/
 theorem isDomain : IsDomain GenericRing := sorry
@@ -99,8 +97,9 @@ def Distant {n : ℕ} (i j : Fin (n - 1)) : Prop :=
 
 /-- The defining relations of the Birman–Murakami–Wenzl algebra over a commutative
 `Λ`-algebra `S`: Enyang–Goodman, Definition 6.1, with their `z⁻¹` and `q − q⁻¹` written `λ`
-and `z`. Morton–Wassermann's shorter list (their §2.1) defines the same algebra (README,
-Layer 3.3). -/
+and `z`. Morton–Wassermann's shorter list (their §2.1), which omits the distant commutations of
+the `e_i` and `e_i g_{i±1} g_i = e_i e_{i±1}`, presents a larger algebra already for `n = 3`
+(README, Layer 1.1). -/
 inductive Rel (S : Type*) [CommRing S] [Algebra GenericRing S] (n : ℕ) :
     FreeAlgebra S (Gen n) → FreeAlgebra S (Gen n) → Prop
   | g_mul_gInv (i : Fin (n - 1)) :
@@ -210,22 +209,23 @@ theorem exists_algEquiv_brauerAlgebra_of_neg (hlam : algebraMap GenericRing S la
           (TauCeti.permToBrauer (Equiv.swap (lo i) (hi i))) ∧
         φ (BMWAlgebra.e i) = TauCeti.BrauerAlgebra.of (TauCeti.capCup (lo i) (hi i)) := sorry
 
+open scoped TauCeti.DominanceOrder in
 /-- **Cellularity** (Enyang–Goodman, Theorem 6.15, with base change): if `z = q − q⁻¹` for a
-unit `q`, then `BW_n(S)` has a cellular basis. The README pins the cell poset (pairs `(μ, l)`
-with `μ ⊢ n − 2l`) and the basis (the Murphy basis). -/
+unit `q`, then `BW_n(S)` has a cellular basis whose anti-involution fixes every `g_i` and `e_i`
+and whose cells are the pairs `(l, μ)` with `0 ≤ l ≤ ⌊n/2⌋` and `μ ⊢ n − 2l`. The cells are
+ordered by the order dual of the lexicographic order, first by `l` and then by dominance, so the
+cells strictly below `(l, μ)` are those with larger `l`, or with the same `l` and a partition
+strictly dominating `μ`: Enyang–Goodman's order `⊵` reversed, because their cell ideals are
+spanned by the cells above a cell and those of `TauCeti.CellularBasis` by the cells below it, as
+for `TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`. The intended basis is the base change of
+their Murphy basis over the generic ring. -/
 theorem exists_cellularBasis (q : Sˣ) (hz : algebraMap GenericRing S z = q - ↑q⁻¹) :
-    ∃ (P : Type) (_ : Preorder P) (M : P → Type) (_ : ∀ μ, Fintype (M μ)),
-      Nonempty (TauCeti.CellularBasis S (TauCetiRoadmap.BMWAlgebras.BMWAlgebra S n) M) := sorry
+    ∃ (M : (Σₗ l : Fin (n / 2 + 1), (n - 2 * (l : ℕ)).Partition)ᵒᵈ → Type)
+      (_ : ∀ μ, Fintype (M μ))
+      (c : TauCeti.CellularBasis S (TauCetiRoadmap.BMWAlgebras.BMWAlgebra S n) M),
+      ∀ i, c.antiInvolution (BMWAlgebra.g i) = MulOpposite.op (BMWAlgebra.g i) ∧
+        c.antiInvolution (BMWAlgebra.e i) = MulOpposite.op (BMWAlgebra.e i) := sorry
 
 end BMWAlgebra
-
-/-- **The symplectic tensor commutant at `q = 1`** (Hu, Corollary 1.6(2), passed from the
-hyperalgebra to the group; Dipper–Doty–Hu): over every infinite field, the commutant of the
-symplectic group on `((Fin m ⊕ Fin m) → K)^{⊗n}` is the image of the Brauer algebra
-`B_n(−2m)`. -/
-theorem centralizer_symplecticGroup_eq_range_brauerActionSymp
-    (K : Type*) [Field K] [Infinite K] (m n : ℕ) :
-    Subalgebra.centralizer K (Set.range ((TauCeti.stdSymplecticRep K m).tensorPower n))
-      = (TauCeti.brauerActionSymp K m n).range := sorry
 
 end TauCetiRoadmap.BMWAlgebras
