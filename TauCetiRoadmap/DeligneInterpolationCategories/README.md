@@ -20,7 +20,7 @@ TemperleyLieb supplies cellular theory and additive/Karoubi envelope recognition
 
 Objects are natural numbers; the basis of Hom(m,n) is the set of partitions of m lower and n upper vertices. Define outside composition Q⋆P and the number c(Q,P) of erased middle components, and set Q∘P=t^c(Q,P)(Q⋆P). Prove associativity by a three-level component comparison, identities, tensor interchange and permutation symmetry. Identify End(m) with the partition algebra. Construct basis-preserving base change.
 
-The one-block partition from 2 to 1 is multiplication. Each block acts by its iterates followed by transposed iterated multiplication. Identify the resulting partition basis of Hom(𝟙,X^n); its cardinality is the Bell number used in §4.2. Section 2.1 proves the compatibility of this action with composition.
+The one-block partition from 2 to 1 is multiplication. Each block acts by iterated multiplication followed by transposed iterated multiplication. Identify the resulting partition basis of Hom(𝟙,X^n); its cardinality is the Bell number used in §4.2. Section 2.1 proves the compatibility of this action with composition.
 
 Source: EGNO Lemma 9.12.1 and Remark 9.12.3; Comes–Ostrik §2 for the partition presentation; Deligne equations (8.3.1)–(8.3.3), Lemma 8.4 and §8.9 for the block action and composition, and the proof of Proposition 8.3, before (8.3.1), for the partition basis.
 
