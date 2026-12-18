@@ -64,17 +64,18 @@ factors. Layer 4 is the comparison with Gowers norms.
   conjugation when it is odd (Tau Ceti `TauCeti.DiscreteCube.conjPow`), written `C^{|ω|}`. The
   vertex `0` is `fun _ ↦ false`. A vertex of the `(k+1)`-cube is written `Fin.cons b ω` with
   `b : Bool` its coordinate `0` and `ω : Fin k → Bool` the others.
-- **Cube spaces.** `X^[k]` is `(Fin k → Bool) → X` with the product σ-algebra, and `Γ` acts on it
-  diagonally, `(g • x) ω = g • x ω`, which is Mathlib's `Pi.instSMul`. The space `X^[0]` is
-  identified with `X` by `x ↦ fun _ ↦ x`. The *halves* of `x : X^[k+1]` are
-  `x' = fun ω ↦ x (Fin.cons false ω)` and `x'' = fun ω ↦ x (Fin.cons true ω)` in `X^[k]`, and
-  `x ↦ (x', x'')` identifies `X^[k+1]` with `X^[k] × X^[k]`.
-- **Averages.** A *Følner sequence* of `Γ` is a left Følner sequence of finite sets in the sense
-  of ClassicalErgodicTheory §2.5; one exists because a countable commutative group is amenable
-  (Tau Ceti `Amenable.of_commGroup`, `amenable_iff_exists_seq`). For a Følner sequence `(F_n)`,
-  `Av_g a(g)` denotes the limit of `#(F_n)⁻¹ ∑ g ∈ F_n, a g` when it exists. Every statement with
-  `Av_g` asserts that the limit exists for every Følner sequence and names the mode of
-  convergence.
+- **Cube spaces.** `X^[k]` is `Cube k X = (Fin k → Bool) → X` with the product σ-algebra, and `Γ`
+  acts on it diagonally, `(g • x) ω = g • x ω`, which is Mathlib's `Pi.instSMul`. The space
+  `X^[0]` is identified with `X` by `x ↦ fun _ ↦ x`. The *halves* of `x : X^[k+1]` are
+  `x' = fun ω ↦ x (Fin.cons false ω)` and `x'' = fun ω ↦ x (Fin.cons true ω)` in `X^[k]`
+  (`halves`), and `x ↦ (x', x'')` identifies `X^[k+1]` with `X^[k] × X^[k]`, with inverse
+  `unhalve`.
+- **Averages.** A *Følner sequence* of `Γ` is a left Følner sequence of finite sets in the sense of
+  ClassicalErgodicTheory §2.5; one exists because a countable commutative group is amenable
+  (Tau Ceti `TauCeti.Amenable.of_commGroup`, `TauCeti.amenable_iff_exists_seq`). For a Følner
+  sequence `(F_n)`, `Av_g a(g)` denotes the limit of `#(F_n)⁻¹ ∑ g ∈ F_n, a g` when it exists.
+  Every statement with `Av_g` asserts that the limit exists for every Følner sequence and names the
+  mode of convergence.
 - **Functions.** `g · f = f ∘ (g • ·)` for `g : Γ`. For functions `f_ω` on `X` indexed by the
   vertices, `⨂_ω f_ω` is the function `x ↦ ∏_ω f_ω (x ω)` on `X^[k]`.
 
@@ -120,31 +121,32 @@ For `k : ℕ` and a type `X` define the cube space `X^[k]` and its halves as in 
   `sideSMul 1 g` those with second coordinate `true`; their composite moves the vertex
   `(true, true)` by `g * g`. So the composite is not the diagonal action of `g`, and the vertex
   `0` is fixed by every side transformation.
-- For a noncommutative group the map `sideSMul 0 g` does not commute with the diagonal action of
-  `h` unless `g` and `h` commute.
+- For a noncommutative group `Γ` acting on itself by left multiplication, `sideSMul 0 g` commutes
+  with the diagonal action of `h` only when `g` and `h` commute: on `X^[1]` the two composites send
+  `(x, y)` to `(h * x, g * h * y)` and to `(h * x, h * g * y)`. For an action that is not free
+  this can fail: for `Equiv.Perm (Fin 3)` acting on `Bool` through the sign, the two composites
+  agree for all `g` and `h`.
 
 ### 0.2 The cube measures
 
 Let `(X, μ)` be a system. Define measures `cubeMeasure Γ μ k` on `X^[k]`, written `μ^[k]`, by
 recursion: `μ^[0]` is the image of `μ` under `x ↦ fun _ ↦ x`, and `μ^[k+1]` is the image under
-the inverse of the half map of the measure `∫ κ_x × κ_x dμ^[k](x)` on `X^[k] × X^[k]`, where
-`κ = TauCeti.actionComponentKernel Γ μ^[k]` is the conditional law given the σ-algebra
-`𝓘^[k] = TauCeti.aeSMulInvariants Γ μ^[k]` of invariant sets of the diagonal action. The recursion
-uses that `μ^[k]` is a probability measure invariant under the diagonal action, which is proved
-with it. Prove (Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, §§3.1–3.2,
-formulas (3), (5) and (7), and Corollary 3.8, for an ergodic transformation; Bergelson–Tao–Ziegler,
-Appendix A):
+the inverse `unhalve` of the half map of the measure `∫ κ_x × κ_x dμ^[k](x)` on `X^[k] × X^[k]`
+(the step `cubeStep`), where `κ = TauCeti.actionComponentKernel Γ μ^[k]` is the conditional law
+given the σ-algebra `𝓘^[k] = TauCeti.aeSMulInvariants Γ μ^[k]` of invariant sets of the diagonal
+action. The recursion uses that `μ^[k]` is a probability measure invariant under the diagonal
+action, which is proved with it. Prove (Host–Kra, *Nonconventional ergodic averages and
+nilmanifolds*, §§3.1–3.2 and formulas (3), (5) and (7), for an ergodic transformation;
+Bergelson–Tao–Ziegler, Appendix A):
 
-- `μ^[k]` is a probability measure, invariant under the diagonal action of `Γ`
-  (`smulInvariantMeasure_cubeMeasure`);
+- `μ^[k]` is a probability measure (`isProbabilityMeasure_cubeMeasure`), invariant under the
+  diagonal action of `Γ` (`smulInvariantMeasure_cubeMeasure`);
 - **defining formula.** For bounded measurable `F', F''` on `X^[k]`,
-  `∫ F'(x') * F''(x'') dμ^[k+1](x) = ∫ E(F' | 𝓘^[k]) * E(F'' | 𝓘^[k]) dμ^[k]`
-  (`integral_cubeMeasure_succ`). So `μ^[k+1]` is the relatively independent self-joining of
-  `(X^[k], μ^[k])` over its invariant σ-algebra, and it does not depend on the choice of the
-  kernel;
-- **marginals.** The image of `μ^[k]` under each coordinate `x ↦ x ω` is `μ`, and the image under
-  each half is `μ^[k-1]`. More generally the image of `μ^[k]` under restriction to any
-  `ℓ`-dimensional face is `μ^[ℓ]` (`map_face_cubeMeasure`; this uses the symmetries of §0.3);
+  `∫ F'(x') * F''(x'') dμ^[k+1](x) = ∫ E(F' | 𝓘^[k]) * E(F'' | 𝓘^[k]) dμ^[k]`. So `μ^[k+1]` is the
+  relatively independent self-joining of `(X^[k], μ^[k])` over its invariant σ-algebra, and it does
+  not depend on the choice of the kernel;
+- **marginals.** The image of `μ^[k]` under each coordinate `x ↦ x ω` is `μ`
+  (`map_eval_cubeMeasure`), and the image under each half is `μ^[k-1]`;
 - `μ^[1] = ∫ μ_x × μ_x dμ(x)` for the ergodic decomposition `x ↦ μ_x` of `μ`. If `μ` is ergodic,
   `μ^[1] = μ.prod μ`, and in the halves `μ^[2] = ∫ μ_s × μ_s dm_Z(s)` for the ergodic
   decomposition `μ.prod μ = ∫ μ_s dm_Z(s)` of ExtensionsAndCocyclesOfMeasurePreservingSystems
@@ -153,7 +155,7 @@ Appendix A):
   the `(k+ℓ)`-cube into its first `ℓ` and last `k` coordinates, the `ℓ`-th cube measure of the
   system `(X^[k], μ^[k])` with the diagonal action is `μ^[k+ℓ]`;
 - **ergodic decomposition.** If `x ↦ μ_x` is the ergodic decomposition of `μ`, then
-  `μ^[k] = ∫ (μ_x)^[k] dμ(x)` for every `k` (`cubeMeasure_eq_integral_ergodicComponents`);
+  `μ^[k] = ∫ (μ_x)^[k] dμ(x)` for every `k`;
 - **weak mixing.** If the system is weakly mixing, `μ^[k]` is the product measure
   `Measure.pi fun _ ↦ μ` for every `k`.
 
@@ -166,33 +168,32 @@ Appendix A):
 
 - For the trivial action of `Γ`, every set is invariant, `κ_x` is the point mass at `x`, and
   `μ^[k]` is the image of `μ` under the diagonal map `x ↦ fun _ ↦ x` for every `k`.
-- For the rotation `x ↦ x + 1` of `ZMod N` with the uniform measure, `μ^[1]` is uniform on
-  `ZMod N × ZMod N`; its invariant sets are the unions of the lines `{y - x = c}`; and `μ^[2]` is
-  the uniform measure on the `N³` points `(x, x + a, x + b, x + a + b)`. It is not the product
-  measure, which has `N⁴` atoms.
+- For `N ≥ 2` and the rotation `x ↦ x + 1` of `ZMod N` with the uniform measure, `μ^[1]` is
+  uniform on `ZMod N × ZMod N`; its invariant sets are the unions of the lines `{y - x = c}`; and
+  `μ^[2]` is the uniform measure on the `N³` points `(x, x + a, x + b, x + a + b)`. It is not the
+  product measure, which has `N⁴` atoms.
 - The measure `∫ κ_x × κ_x dμ^[k]` is not `μ^[k] × μ^[k]`, which is its value only when
   `μ^[k]` is ergodic for the diagonal action.
 
 ### 0.3 Side transformations and symmetries
 
 Prove (Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, Lemma 3.3,
-Propositions 3.4 and 3.7 and Corollary 3.5, for an ergodic transformation; Bergelson–Tao–Ziegler,
-Appendix A):
+Propositions 3.4 and 3.7 and Corollaries 3.5 and 3.8, for an ergodic transformation;
+Bergelson–Tao–Ziegler, Appendix A):
 
 - `μ^[k]` is invariant under every side transformation `sideSMul i g`
   (`map_sideSMul_cubeMeasure`). *Route:* for `i = 0` the measure `κ_x × κ_x` is invariant under
   `id × g`, since `κ_x` is invariant under the diagonal action; for `i.succ`, the map
   `sideSMul i g` of `X^[k]` preserves `μ^[k]` by induction and commutes with the diagonal action,
   hence preserves `𝓘^[k]`, and the defining formula of §0.2 is preserved;
-- `μ^[k]` is invariant under the symmetries of the cube of §0.1
-  (`map_cubeSymmetry_cubeMeasure`). *Route:* induction on the dimension, for every system at
-  once. The symmetries are generated by the reflection in the coordinate `0`, the symmetries
-  fixing the coordinate `0`, and the transposition of the coordinates `0` and `1`. The
-  reflection in the coordinate `0` swaps the halves, which preserves `∫ κ_x × κ_x dμ^[k]`. A
-  symmetry fixing the coordinate `0` acts on both halves by one symmetry `S` of `X^[k]`; `S`
-  preserves `μ^[k]` by induction and commutes with the diagonal action, hence preserves `𝓘^[k]`,
-  and the defining formula is preserved. For the transposition `τ` of the coordinates `0` and
-  `1` of `X^[k+2]`:
+- `μ^[k]` is invariant under the symmetries of the cube of §0.1. *Route:* induction on the
+  dimension, for every system at once. The symmetries are generated by the reflection in the
+  coordinate `0`, the symmetries fixing the coordinate `0`, and the transposition of the coordinates
+  `0` and `1`. The reflection in the coordinate `0` swaps the halves, which preserves
+  `∫ κ_x × κ_x dμ^[k]`. A symmetry fixing the coordinate `0` acts on both halves by one symmetry `S`
+  of `X^[k]`; `S` preserves `μ^[k]` by induction and commutes with the diagonal action, hence
+  preserves `𝓘^[k]`, and the defining formula is preserved. For the transposition `τ` of the
+  coordinates `0` and `1` of `X^[k+2]`:
   1. by the iteration item of §0.2 with `ℓ = 2`, `μ^[k+2]` is the measure `ν^[2]` of the system
      `(Y, ν) = (X^[k], μ^[k])` with the diagonal action, and `τ` is the map
      `(y_00, y_01, y_10, y_11) ↦ (y_00, y_10, y_01, y_11)` of `Y^[2]`, the first index being the
@@ -209,11 +210,17 @@ Appendix A):
      `Z` being commutative; as the products `⨂ f_ω` of bounded functions determine a finite
      measure on `Y^[2]`, `ν^[2]` is `τ`-invariant. The steps use the iteration, ergodic
      decomposition and `μ^[2]` items of §0.2, none of which uses this one;
+- **faces.** The image of `μ^[k]` under restriction to any `ℓ`-dimensional face of §0.1 is
+  `μ^[ℓ]`. *Route:* a symmetry of the cube carries the face to the face on which the first
+  `k - ℓ` coordinates are `false`, restriction to which is the half map `x ↦ x'` applied `k - ℓ`
+  times; use the previous item and the marginals of the halves in §0.2;
 - **ergodicity.** If `μ` is ergodic, then `μ^[k]` is ergodic for the action of the group
-  `Γ × (Fin k → Γ)` generated by the diagonal action and the side transformations
-  (`ergodic_cubeMeasure_side`). *Route:* a function invariant under the diagonal action and under
-  `sideSMul 0` is invariant under `g × id` and `id × g` on the halves, and the conditional
-  measures `κ_x × κ_x` are ergodic for these;
+  `Γ × (Fin k → Γ)` generated by the diagonal action and the side transformations. *Route:* a
+  bounded function `F` on `X^[k]` invariant under this group is invariant under every
+  `sideSMul i g`, so by the item **functions of the vertex `0`** below it is almost everywhere
+  `φ (x 0)`; as the law of `x 0` under `μ^[k]` is `μ` (§0.2), the invariance of `F` under the
+  diagonal action makes `φ` invariant under `Γ` modulo `μ`, and `φ` is almost everywhere constant
+  because `μ` is ergodic;
 - a bounded measurable `F : X^[k+1] → ℂ` with `F ∘ sideSMul 0 g =ᵐ[μ^[k+1]] F` for all
   `g` is `μ^[k+1]`-almost everywhere equal to a function of the half `x'`; if it is also invariant
   under the diagonal action, that function of `x'` is measurable with respect to `𝓘^[k]`.
@@ -222,25 +229,25 @@ Appendix A):
   alone, the mean ergodic theorem replaces each `G_i` by `E(G_i | 𝓘^[k])`, and by the defining
   formula of §0.2, `E(G_i | 𝓘^[k])(x'') = E(G_i | 𝓘^[k])(x')` for `μ^[k+1]`-almost every `x`;
 - **functions of the vertex `0`.** A bounded measurable `F : X^[k] → ℂ` with
-  `F ∘ sideSMul i g =ᵐ[μ^[k]] F` for all `i : Fin k` and `g : Γ` is `μ^[k]`-almost everywhere
-  equal to `fun x ↦ φ (x 0)` for a bounded measurable `φ : X → ℂ`
-  (`ae_eq_comp_eval_zero_of_sideSMul_invariant`). *Route:* induction on `k`, the case `k = 0`
-  being the identification of `X^[0]` with `X`. For `k + 1`, the previous item makes `F` a
-  function `H` of `x'`; since `sideSMul i.succ g` acts on the half `x'` as `sideSMul i g`
-  (§0.1) and the image of `μ^[k+1]` under `x ↦ x'` is `μ^[k]`, `H` is invariant under the side
-  transformations of `X^[k]`, and the vertex `0` of `X^[k+1]` is the vertex `0` of `x'`.
+  `F ∘ sideSMul i g =ᵐ[μ^[k]] F` for all `i : Fin k` and `g : Γ` is `μ^[k]`-almost everywhere equal
+  to `fun x ↦ φ (x 0)` for a bounded measurable `φ : X → ℂ`. *Route:* induction on `k`, the case
+  `k = 0` being the identification of `X^[0]` with `X`. For `k + 1`, the previous item makes `F` a
+  function `H` of `x'`; since `sideSMul i.succ g` acts on the half `x'` as `sideSMul i g` (§0.1) and
+  the image of `μ^[k+1]` under `x ↦ x'` is `μ^[k]`, `H` is invariant under the side transformations
+  of `X^[k]`, and the vertex `0` of `X^[k+1]` is the vertex `0` of `x'`.
 
-*Needs:* §§0.1–0.2; ClassicalErgodicTheory §2.5; Mathlib `MeasureTheory.MeasurePreserving`;
-Tau Ceti `TauCeti.aeSMulInvariants`.
+*Needs:* §§0.1–0.2; ExtensionsAndCocyclesOfMeasurePreservingSystems §§1.3, 1.4;
+ClassicalErgodicTheory §2.5; Mathlib `MeasureTheory.MeasurePreserving`; Tau Ceti
+`TauCeti.aeSMulInvariants`.
 
 **Checks.**
 
 - For the rotation of `ZMod N`, the group generated by the diagonal action and the two side
   transformations acts on the points `(x, x + a, x + b, x + a + b)` by translating `x`, `a` and
   `b` independently, hence transitively, in agreement with ergodicity.
-- `μ^[2]` for the same rotation is not invariant under the map applying `x ↦ x + 1` to the single
-  vertex `(true, true)`: the image of `(x, x + a, x + b, x + a + b)` is not of that form. Only
-  transformations of whole sides preserve the cube measure.
+- For `N ≥ 2`, `μ^[2]` for the same rotation is not invariant under the map applying `x ↦ x + 1` to
+  the single vertex `(true, true)`: the image of `(x, x + a, x + b, x + a + b)` is not of that form.
+  Only transformations of whole sides preserve the cube measure.
 
 ### 0.4 Functoriality
 
@@ -286,9 +293,9 @@ formulas (10) and (11), Lemma 3.9 and Lemma 4.5 (2), for bounded functions):
   `‖∫ F'(x') * conj (F''(x'')) dμ^[k]‖² ≤ (∫ F' ⊗ conj F') * (∫ F'' ⊗ conj F'')`; apply this in
   each of the `k` coordinates in turn, using the invariance of `μ^[k]` under permutations of the
   coordinates;
-- `|||·|||_k` is a seminorm on `L^{2^k}(μ)`: `|||f + f'|||_k ≤ |||f|||_k + |||f'|||_k` and
-  `|||c • f|||_k = ‖c‖ * |||f|||_k`; and `|||conj ∘ f|||_k = |||f|||_k`,
-  `|||g · f|||_k = |||f|||_k` for `g : Γ`;
+- `|||·|||_k` is a seminorm on `L^{2^k}(μ)`: `|||f + f'|||_k ≤ |||f|||_k + |||f'|||_k`
+  (`hostKraSeminorm_add_le`) and `|||c • f|||_k = ‖c‖ * |||f|||_k`; and
+  `|||conj ∘ f|||_k = |||f|||_k`, `|||g · f|||_k = |||f|||_k` for `g : Γ`;
 - `|||f|||_k ≤ ‖f‖_{L^{2^k}(μ)}`, and **monotonicity** `|||f|||_k ≤ |||f|||_{k+1}` for
   `f ∈ L^{2^{k+1}}(μ)` (`hostKraSeminorm_le_succ`), by Gowers–Cauchy–Schwarz in dimension `k + 1`
   for the family with `f` on the vertices `Fin.cons false ω` and `1` on the others;
@@ -314,14 +321,14 @@ formulas (10) and (11), Lemma 3.9 and Lemma 4.5 (2), for bounded functions):
 Prove:
 
 - `|||f|||_1 = ‖E(f | 𝓘)‖_{L²(μ)}` for `f ∈ L²(μ)`, `𝓘` being the invariant σ-algebra of `X`. If
-  `μ` is ergodic, `|||f|||_1 = ‖∫ f dμ‖`;
+  `μ` is ergodic, `|||f|||_1 = ‖∫ f dμ‖` (`hostKraSeminorm_one`);
 - **`k = 2`, ergodic.** Let `μ` be ergodic and choose for each `λ` in the eigenvalue group
   `eigenvalueGroup Γ μ` an eigenfunction `e_λ` of modulus `1`
   (ExtensionsAndCocyclesOfMeasurePreservingSystems §1.1). For `f ∈ L⁴(μ)`,
-  `|||f|||_2 ^ 4 = ∑' λ, ‖∫ f * conj e_λ dμ‖ ^ 4` (`hostKraSeminorm_two_pow_four`; Host–Kra,
-  *Nonconventional ergodic averages and nilmanifolds*, §3.2, formula (9), expanded in characters
-  of the Kronecker factor). So `|||f|||_2 = 0` exactly when `f` is orthogonal to every
-  eigenfunction, that is, when `E(f | kroneckerFactor Γ μ) = 0`.
+  `|||f|||_2 ^ 4 = ∑' λ, ‖∫ f * conj e_λ dμ‖ ^ 4` (Host–Kra, *Nonconventional ergodic averages and
+  nilmanifolds*, §3.2, formula (9), expanded in characters of the Kronecker factor). So
+  `|||f|||_2 = 0` exactly when `f` is orthogonal to every eigenfunction, that is, when
+  `E(f | kroneckerFactor Γ μ) = 0`.
 
 *Needs:* §1.1; ExtensionsAndCocyclesOfMeasurePreservingSystems §§1.1, 1.3, 1.4;
 ClassicalErgodicTheory §2.5.
@@ -339,8 +346,8 @@ Prove, for `k ≥ 1`, `f ∈ L^{2^{k+1}}(μ)` and every Følner sequence of `Γ`
 
 `|||f|||_{k+1} ^ 2^(k+1) = Av_g |||f * conj (g · f)|||_k ^ 2^k`
 
-(`hostKraSeminorm_succ_pow`; Host–Kra, *Nonconventional ergodic averages and nilmanifolds*,
-formula (10) and the last step of the proof of Theorem 12.1; Bergelson–Tao–Ziegler, Appendix A),
+(Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, formula (10) and the last step of
+the proof of Theorem 12.1; Bergelson–Tao–Ziegler, Appendix A),
 and for `k = 0`, with `f ∈ L²(μ)`,
 `|||f|||_1 ^ 2 = Av_g ∫ f * conj (g · f) dμ`.
 
@@ -348,8 +355,8 @@ and for `k = 0`, with `f ∈ L²(μ)`,
 formula gives `|||f|||_{k+1} ^ 2^(k+1) = ‖E(F | 𝓘^[k])‖²`, and the mean ergodic theorem for the
 diagonal action on `L²(μ^[k])` gives `‖E(F | 𝓘^[k])‖² = Av_g ∫ F * conj (g · F) dμ^[k]`.
 
-*Needs:* §1.1; ClassicalErgodicTheory §2.5; Tau Ceti `amenable_iff_exists_seq`,
-`Amenable.of_commGroup`.
+*Needs:* §1.1; ClassicalErgodicTheory §2.5; Tau Ceti `TauCeti.amenable_iff_exists_seq`,
+`TauCeti.Amenable.of_commGroup`.
 
 **Checks.**
 
@@ -364,22 +371,24 @@ For `k ≥ 1` and `f ∈ L^{2^k}(μ)`, the function
 `G_f x = ∏_{ω ≠ 0} conjPow ω (conj (f (x ω)))` on `X^[k]` lies in `L^q(μ^[k])` for
 `q = 2^k / (2^k - 1)`, with `‖G_f‖_q ≤ ‖f‖_{L^{2^k}} ^ (2^k - 1)`, by Hölder's inequality for its
 `2^k - 1` factors with exponent `2^k` and the coordinate marginals of §0.2. Define the *dual
-function* `hostKraDual Γ μ k f`, written `𝒟_k f`, as the function on `X`, unique up to `μ`-null
-sets, with `𝒟_k f (x 0) = E(G_f | x 0)(x)` for `μ^[k]`-almost every `x`, the right-hand side being
-the conditional expectation on the σ-algebra generated by the coordinate `x ↦ x 0`, whose law is
+function* of `f`, written `𝒟_k f`, as the function on `X`, unique up to `μ`-null sets, with
+`𝒟_k f (x 0) = E(G_f | x 0)(x)` for `μ^[k]`-almost every `x`, the right-hand side being the
+conditional expectation on the σ-algebra generated by the coordinate `x ↦ x 0`, whose law is
 `μ`. Equivalently, since `conj ∘ conjPow ω ∘ conj = conjPow ω`,
 
 `∫ h * conj (𝒟_k f) dμ = ∫ h (x 0) * ∏_{ω ≠ 0} conjPow ω (f (x ω)) dμ^[k](x)` for all
 `h ∈ L^{2^k}(μ)`.
 
-This is the convention of GowersUniformityNorms §3.3. Prove:
+This is the convention of GowersUniformityNorms §3.3. Prove (Bergelson–Tao–Ziegler, Appendix A,
+Definition A.24, Remark A.25 with formulas (A.6)–(A.8), and Remark A.28, for bounded functions;
+there the dual function is paired with `f` without complex conjugation):
 
 - `𝒟_k f ∈ L^q(μ)` with `‖𝒟_k f‖_q ≤ ‖f‖_{L^{2^k}} ^ (2^k - 1)`, and
   `‖𝒟_k f‖_∞ ≤ ‖f‖_∞ ^ (2^k - 1)` for bounded `f`, conditional expectation being a contraction
   of `L^q` and of `L^∞`;
-- `∫ f * conj (𝒟_k f) dμ = |||f|||_k ^ 2^k` (`integral_mul_conj_hostKraDual`): by the
-  displayed identity with `h = f` the left-hand side is `hostKraInner Γ μ k fun _ ↦ f`, since
-  `conjPow 0` is the identity, and this is real and nonnegative by §1.1;
+- `∫ f * conj (𝒟_k f) dμ = |||f|||_k ^ 2^k`: by the displayed identity with `h = f` the left-hand
+  side is `hostKraInner Γ μ k fun _ ↦ f`, since `conjPow 0` is the identity, and this is real and
+  nonnegative by §1.1;
 - `‖∫ h * conj (𝒟_k f) dμ‖ ≤ |||h|||_k * |||f|||_k ^ (2^k - 1)` for `h ∈ L^{2^k}(μ)`: the
   left-hand side is `‖hostKraInner Γ μ k F‖` for the family `F` with `F 0 = h` and `F ω = f` for
   `ω ≠ 0`, and Gowers–Cauchy–Schwarz (§1.1) applies. Hence
@@ -444,18 +453,18 @@ Definition 4.1, Lemmas 4.2–4.3 and Corollary 4.4, for an ergodic transformatio
 Bergelson–Tao–Ziegler, Appendix A):
 
 - **description in the cube.** A measurable set `A ⊆ X` belongs to `Z_k` if and only if
-  `{x : X^[k+1] | x 0 ∈ A}` is `μ^[k+1]`-almost everywhere equal to a `𝓒`-measurable set
-  (`mem_hostKraFactor_iff`);
-- `Z_k` is a σ-algebra and a factor σ-algebra of `X` (`isFactorAlgebra_hostKraFactor`), and for
-  bounded measurable `f`, `|||f|||_{k+1} = 0` if and only if `E(f | Z_k) = 0`
-  (`hostKraSeminorm_succ_eq_zero_iff`). Moreover `|||f|||_{k+1} = |||E(f | Z_k)|||_{k+1}` for
-  bounded `f`, by the triangle inequality, and `|||·|||_{k+1}` is a norm on `L^∞(Z_k)`;
+  `{x : X^[k+1] | x 0 ∈ A}` is `μ^[k+1]`-almost everywhere equal to a `𝓒`-measurable set;
+- `Z_k` is a σ-algebra and a factor σ-algebra of `X`, and for bounded measurable `f`,
+  `|||f|||_{k+1} = 0` if and only if `E(f | Z_k) = 0` (`hostKraSeminorm_succ_eq_zero_iff`).
+  Moreover `|||f|||_{k+1} = |||E(f | Z_k)|||_{k+1}` for bounded `f`, by the triangle inequality,
+  and `|||·|||_{k+1}` is a norm on `L^∞(Z_k)`;
 - **dual functions.** For bounded `f`, `𝒟_{k+1} f` is `Z_k`-measurable, and the linear span of
   the functions `𝒟_{k+1} f`, `f` bounded, is dense in `L¹(Z_k)`;
 - **monotonicity.** `Z_k ≤ Z_{k+1}`, because `|||h|||_{k+2} = 0` implies `|||h|||_{k+1} = 0`
   (§1.1);
-- `Z_0 = TauCeti.aeSMulInvariants Γ μ mod μ`. If `μ` is ergodic, `Z_0` is trivial and
-  `Z_1 = kroneckerFactor Γ μ mod μ` (`hostKraFactor_one_eq_kroneckerFactor`), by §1.2;
+- `Z_0 = TauCeti.aeSMulInvariants Γ μ` (`hostKraFactor_zero`), since a bounded `h` has
+  `|||h|||_1 = 0` exactly when `E(h | 𝓘) = 0` (§1.2). If `μ` is ergodic, `Z_0` is trivial and
+  `Z_1 = kroneckerFactor Γ μ mod μ`, by §1.2;
 - **ergodic decomposition.** A bounded `f` has `E(f | Z_k) = 0` for `μ` if and only if it has
   `E(f | Z_k(μ_x)) = 0` for almost every ergodic component `μ_x`, by the second item for `μ` and
   for each `μ_x` and the ergodic decomposition of `|||f|||_{k+1} ^ 2^(k+1)` in §1.1.
@@ -500,7 +509,7 @@ measurable `B ⊆ X` for which `{x | x 0 ∈ B}` is `μ^[k+1]`-almost everywhere
 
 *Needs:* §§0.3, 1.1, 1.2, 1.4; ClassicalErgodicTheory §2.5;
 ExtensionsAndCocyclesOfMeasurePreservingSystems §§0.1, 1.1; Mathlib `MeasureTheory.condExp`;
-Tau Ceti `Amenable.of_commGroup`, `amenable_iff_exists_seq`.
+Tau Ceti `TauCeti.Amenable.of_commGroup`, `TauCeti.amenable_iff_exists_seq`.
 
 **Checks.**
 
@@ -518,15 +527,14 @@ Prove (Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, Proposit
 and formula (14), for an ergodic transformation):
 
 - **Relative independence.** For bounded `f_ω`, `ω : Fin (k+1) → Bool`,
-  `∫ ⨂_ω f_ω dμ^[k+1] = ∫ ⨂_ω E(f_ω | Z_k) dμ^[k+1]` (`integral_cubeMeasure_condExp`), and `Z_k`
-  is the smallest factor σ-algebra `𝓐` modulo `μ` for which this identity holds with `𝓐` in place
-  of `Z_k`;
+  `∫ ⨂_ω f_ω dμ^[k+1] = ∫ ⨂_ω E(f_ω | Z_k) dμ^[k+1]`, and `Z_k` is the smallest factor σ-algebra `𝓐`
+  modulo `μ` for which this identity holds with `𝓐` in place of `Z_k`;
 - **Invariant sets.** Every set in `𝓘^[k]` is `μ^[k]`-almost everywhere equal to a set measurable
-  with respect to the σ-algebra generated by the maps `x ↦ x ω` to `(X, Z_k)`
-  (`aeSMulInvariants_cubeMeasure_le`);
+  with respect to the σ-algebra generated by the maps `x ↦ x ω` to `(X, Z_k)`;
 - **Functoriality.** For a factor map `π : X → Y`, `π⁻¹(Z_k(Y))` is the meet modulo `μ` of
-  `Z_k(X)` and `π⁻¹(Y)` (`comap_hostKraFactor`). So `π` induces a factor map from the factor of
-  `Z_k(X)` to the factor of `Z_k(Y)`, and `E(f ∘ π | Z_k(X)) = E(f | Z_k(Y)) ∘ π`;
+  `Z_k(X)` and `π⁻¹(Y)`. So `π` induces a factor map from the factor of `Z_k(X)` to the factor of
+  `Z_k(Y)`, and `E(f ∘ π | Z_k(X)) = E(f | Z_k(Y)) ∘ π` for `f ∈ L¹(ν)`
+  (`condExp_comp_hostKraFactor`);
 - **Cube measures of `Z_k`.** If `p : X → W` is the factor map of `Z_k(X)`, then `Z_k(W)` is the
   full σ-algebra of `W` modulo null sets, and `Z_j(W)` corresponds to `Z_j(X)` for `j ≤ k`;
 - for an automorphism `S` of the system, `S⁻¹(Z_k) = Z_k mod μ`.
@@ -546,11 +554,13 @@ modulo `μ`. Prove (Host–Kra, *Nonconventional ergodic averages and nilmanifol
 Definition 4.10, Proposition 4.11 and Corollary 4.12, for an ergodic transformation):
 
 - the system is of order `k` if and only if `|||f|||_{k+1} = 0` implies `f = 0` almost everywhere
-  for bounded `f`;
-- a system of order `k` is of order `k + 1`;
+  for bounded `f` (`isOfOrder_iff`);
+- a system of order `k` is of order `k + 1` (`IsOfOrder.succ`);
 - a factor of a system of order `k` is of order `k`, and the factor of `Z_k(X)` is of order `k`;
 - every factor of `X` that is of order `k` is contained in `Z_k(X)` modulo `μ`: `Z_k(X)` is the
-  largest factor of order `k`;
+  largest factor of order `k`. Together with the previous item: for a factor map `π : X → Y`,
+  `(Y, ν)` is of order `k` if and only if `π⁻¹(Y) ≤ Z_k(X) mod μ`
+  (`isOfOrder_iff_comap_le_hostKraFactor`);
 - an inverse limit (ExtensionsAndCocyclesOfMeasurePreservingSystems §0.2) of systems of order `k`
   is of order `k`;
 - an ergodic system is of order `0` exactly when `μ` is a point mass modulo null sets, and of
@@ -668,7 +678,11 @@ and nilmanifolds*, Theorem 12.1 and its proof, and the first paragraph of §12.2
 
 Let `K` be a compact metrizable abelian group, written additively, with Haar probability measure
 `m_K`, and let `c : Γ →* Multiplicative K` have dense range, so that `g • x = c g + x` is an
-ergodic system (ExtensionsAndCocyclesOfMeasurePreservingSystems §1.2). Prove:
+ergodic system (ExtensionsAndCocyclesOfMeasurePreservingSystems §1.2). Prove (Host–Kra,
+*Nonconventional ergodic averages and nilmanifolds*, §3.2, formula (9) and the paragraph after
+it, for the cube measure with `k = 2` and one transformation; Bergelson–Tao–Ziegler,
+Example A.17, for the cube measures of a finite group `K` acting on itself by translations; the
+general case by the route below):
 
 - `(m_K)^[k]` is the image of `m_K.prod (Measure.pi fun _ : Fin k ↦ m_K)` under
   `(x, h) ↦ fun ω ↦ x + DiscreteCube.shift ω h` (`cubeMeasure_rotation`); it is the Haar
@@ -676,9 +690,9 @@ ergodic system (ExtensionsAndCocyclesOfMeasurePreservingSystems §1.2). Prove:
 - for `f ∈ L^{2^k}(m_K)` and `k ≥ 1`,
   `hostKraSeminorm Γ m_K k f = MeasureTheory.gowersNorm m_K k f` and
   `hostKraInner Γ m_K k f = MeasureTheory.gowersInner m_K k f`, the right-hand sides being those
-  of GowersUniformityNorms §3.2 (`hostKraSeminorm_rotation`);
-- `hostKraDual Γ m_K k f = MeasureTheory.gowersDual m_K k f` almost everywhere
-  (GowersUniformityNorms §3.3).
+  of GowersUniformityNorms §3.2;
+- the dual function `𝒟_k f` of §1.4 for `m_K` is `MeasureTheory.gowersDual m_K k f` almost
+  everywhere (GowersUniformityNorms §3.3).
 
 *Route.* Induction on `k`. The invariant functions of the diagonal action on the cube subgroup
 are the functions of `h`, by density of the range of `c`; so the relatively independent square
@@ -696,11 +710,6 @@ GowersUniformityNorms §§0.1, 0.2, 3.2, 3.3; Tau Ceti `TauCeti.DiscreteCube.shi
   §0.2.
 - By GowersUniformityNorms §4.2 the norm `‖·‖_{U^2}` of a compact abelian group is definite, in
   agreement with `Z_1` being everything for a rotation.
-
-## Downstream consumers
-
-The comparison of §4.1 is the only point of contact with GowersUniformityNorms, which builds no
-seminorms on measure-preserving systems.
 
 ## Scope and ownership
 
@@ -722,7 +731,8 @@ The following belong elsewhere.
 
 - The Gowers norms and box norms of compact abelian groups and of finite sets, with their
   inverse theory, belong to GowersUniformityNorms; the discrete cube `Fin k → Bool`, `conjPow`
-  and `shift` are its §0.1.
+  and `shift` are its §0.1. GowersUniformityNorms builds no seminorms of measure-preserving
+  systems; §4.1 above compares the seminorms of rotations with its Gowers norms.
 - Factor σ-algebras, inverse limits, the Kronecker factor, the invariant sets of a product,
   cocycles and group extensions belong to ExtensionsAndCocyclesOfMeasurePreservingSystems.
 - Factor maps, joinings, weak mixing and the mean ergodic theorem along Følner sequences belong
@@ -740,13 +750,13 @@ The following belong elsewhere.
 
 ### From Mathlib
 
-- `Mathlib/MeasureTheory/Group/Action.lean`: `MeasureTheory.SMulInvariantMeasure`.
+- `Mathlib/MeasureTheory/Group/Defs.lean`: `MeasureTheory.SMulInvariantMeasure`.
   `Mathlib/Dynamics/Ergodic/Action/Basic.lean`: `ErgodicSMul`.
 - `Mathlib/Probability/Kernel/Condexp.lean`: `ProbabilityTheory.condExpKernel`.
   `Mathlib/MeasureTheory/Measure/GiryMonad.lean`: `MeasureTheory.Measure.bind`.
 - `Mathlib/MeasureTheory/Constructions/Pi.lean`: `MeasureTheory.Measure.pi`.
   `Mathlib/MeasureTheory/MeasurableSpace/Embedding.lean`: `MeasurableEquiv.piFinSuccAbove`.
-- `Mathlib/MeasureTheory/Function/LpSeminorm/Basic.lean`: `MeasureTheory.MemLp`.
+- `Mathlib/MeasureTheory/Function/LpSeminorm/Defs.lean`: `MeasureTheory.MemLp`.
 - `Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.lean`: `MeasureTheory.condExp`.
 - `Mathlib/Data/Fin/Tuple/Basic.lean`: `Fin.cons`, `Fin.consEquiv`.
 - `Mathlib/Order/LiminfLimsup.lean`: `Filter.limsup`.
@@ -765,8 +775,8 @@ All paths are relative to the Tau Ceti repository.
 - `TauCeti/Dynamics/Ergodic/Action/ComponentKernel.lean`: `TauCeti.actionComponentKernel` and
   `TauCeti.condExp_aeSMulInvariants_ae_eq_integral_actionComponentKernel`.
 - `TauCeti/Dynamics/Ergodic/Action/Factor.lean`: `TauCeti.IsFactorMapSMul`.
-- `TauCeti/GroupTheory/Amenable/Abelian.lean`: `Amenable.of_commGroup`.
-  `TauCeti/GroupTheory/Amenable/DiscreteFoelner.lean`: `amenable_iff_exists_seq`.
+- `TauCeti/GroupTheory/Amenable/Abelian.lean`: `TauCeti.Amenable.of_commGroup`.
+  `TauCeti/GroupTheory/Amenable/DiscreteFoelner.lean`: `TauCeti.amenable_iff_exists_seq`.
 - `TauCeti/NumberTheory/ExponentialSum/VanDerCorput.lean`: `TauCeti.sq_mul_norm_sum_Ioc_sq_le`, the
   finite van der Corput inequality for scalar sequences.
 
