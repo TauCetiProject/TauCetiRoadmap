@@ -1185,6 +1185,53 @@ height bound. This numerical conditional reduction retains all its stated
 hypotheses; the native number-field adapters are owned here and unit-equation
 finiteness is owned by SubspaceTheorem §8.2.
 
+#### 3.3.6 A separate categorical order and congruence-image bound
+
+**Statement and hypotheses.** For the modular data of a modular category over
+ℂ of rank 1≤r≤12, Bruillard–Ng–Rowell–Wang, arXiv:1310.7050v3,
+Proposition 3.15 (p.17), gives
+`N=ord(T)≤2^(2r/3+8)·3^(2r/3)≤2^16·3^8=429981696`.
+For a chosen normalized lift satisfying Ng–Rowell–Wen v2,
+Proposition II.4(1), retain its separate congruence level
+`N∣n∣12N`, hence `0<n≤5159780352`. This categorical order bound is an
+additional branch; it does not replace §3.3.1's independently owned raw-order
+divisibility statement or establish the categorical inputs for arbitrary
+`FullAdmissible` raw data.
+
+**Finite-group comparison.** Given actual factorization through SL₂(ℤ/n),
+use that exact carrier or its specified image. SL₂(ℤ/n) injects into all
+2×2 matrices over the n-element ring ℤ/n, so its cardinality is at most n⁴.
+A surjection onto a specified image gives the same bound for that image.
+Consequently this branch can supply the common group-order bound
+`B=(5159780352)^4` once the native finite-carrier, factorization and
+surjective-cardinality adapters are proved. The n=1 case is retained.
+No feasible enumeration of all groups up to B is asserted.
+
+**Owner, dependencies and acceptance.** The modular-order owner supplies the
+categorical raw-order adapter and the exact chosen lift. The representation
+and group-family owners supply the positive-level carrier, factorization,
+cardinality comparison and isomorphism transport to the bounded family.
+Acceptance requires these statements on the same retained raw datum and
+representation. The elementary carrier comparison has no new categorical
+premise; its proposed native proof is a separate verification obligation.
+
+This only supplies finite group indices. For every chosen group-isomorphism
+witness, complete raw reconstruction still needs every allowed representation,
+embedding, multiplicity and basis parameter. Repeated translation eigenspaces,
+all twelve twists and full Galois orbits remain; those transformations are not
+raw relabeling. A finite level or a finite list of cyclotomic fields does not
+bound their infinitely many coordinates. Finite retained parameter sets,
+full reduction and soundness, and the rank-twelve exceptional branches remain
+separate obligations of §§3.3.2–3.3.5 and row 7 below.
+
+BNRW Theorem 3.19 (pp.17–18) gives projective S-unit finiteness only with
+nonzero coordinates and no proper nonempty vanishing subsum. Its proof of
+categorical rank-finiteness fixes scale using the unit dimension and uses
+positive squared dimensions. Those hypotheses need their own exact raw-data
+adapters. Remark 4.2 (p.20) explicitly does not give effective determination
+or counting of all modular categories of a fixed rank; Algorithm 4.1 is not
+a completed finite candidate generator or a numerical fusion-height bound.
+
 ### 3.4 Cross-roadmap eight-obligation completion contract
 
 The following ledger fixes the eight logically distinct obligations used by a
@@ -1204,7 +1251,10 @@ different row does not discharge it.
    rank-twelve exhaustiveness is not asserted.
    **Sources and assumptions.**  Ng–Rowell–Wen v2, Proposition II.1,
    Proposition II.4, Definition II.5, §III and Appendix G, together with the
-   categorical inputs explicitly itemized in §3.2.  Numerical admissibility,
+   categorical inputs explicitly itemized in §3.2. The separate BNRW
+   categorical order bound and conditional finite congruence-image comparison
+   in §3.3.6 do not supply raw reconstruction or a stopping theorem.
+   Numerical admissibility,
    finite search, MTC realization and the categorical hypotheses remain
    separate assumptions.
    **Owner and dependencies.**  This roadmap §§1.1–3.2 owns the raw predicate,
