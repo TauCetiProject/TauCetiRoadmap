@@ -14,13 +14,15 @@ import TauCeti.AlgebraicTopology.Quasicategory.FullyFaithful
 # DG categories and stable ∞-categories: target signatures
 
 **This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`.
-It fixes, against the pinned Mathlib and Tau Ceti, the dg-side predicates of Layer 1 and the
-dg-nerve statements of Layer 2, on Tau Ceti's carriers: `TauCeti.DGCategory`,
-`TauCeti.DGTwistedObject` with its one-sided objects `TauCeti.DGTwistedObject.oneSided`,
-`CategoryTheory.EnrichedFunctor.IsQuasiEquivalence`, `TauCeti.dgNerve` with
-`CategoryTheory.EnrichedFunctor.mapDGNerve`, `SSet.IsStable` and `SSet.IsFullyFaithful`.
+It states, against the pinned Mathlib and Tau Ceti, the headline theorems of the roadmap that are
+statable there: the projective model structure on cochain complexes of `k`-modules and its
+monoidal properties (Layer 1), and the dg-nerve theorems of Layers 1 and 2, on Tau Ceti's carriers
+`TauCeti.DGCategory`, `TauCeti.DGTwistedObject` with its one-sided objects
+`TauCeti.DGTwistedObject.oneSided`, `CategoryTheory.EnrichedFunctor.IsQuasiEquivalence`,
+`TauCeti.dgNerve` with `CategoryTheory.EnrichedFunctor.mapDGNerve`, `SSet.IsStable` and
+`SSet.IsFullyFaithful`.
 
-Declared here:
+Declared here, to make these statable:
 
 * `envelopeEmbedding`: the DG embedding `X ↦ X[0]` of `C` into the twisted objects of the additive
   closure of its shift closure (README §1.4).
@@ -30,29 +32,77 @@ Declared here:
   (README §1.4).
 * `IsMoritaFibrant`: pretriangulated with idempotent-complete `H⁰` (README §1.5).
 
-Theorems (README §§1.4, 2.2, 2.3): invariance of `IsPretriangulated` under quasi-equivalence; the
-envelope and the DG category of complexes are pretriangulated; quasi-equivalences between
-pretriangulated DG categories are detected on `H⁰`; the dg nerve of a pretriangulated DG category
-is stable; a quasi-equivalence gives a fully faithful and essentially surjective map of dg nerves,
-and conversely between pretriangulated DG categories.
+Theorems (README §§1.1, 1.2, 1.4, 2.2, 2.3): the projective model structure exists and is a
+monoidal model structure satisfying the monoid axiom; invariance of `IsPretriangulated` under
+quasi-equivalence; the envelope and the DG category of complexes are pretriangulated;
+quasi-equivalences out of a pretriangulated DG category are detected on `H⁰`; the dg nerve of a
+pretriangulated DG category is stable; a DG functor out of a pretriangulated DG category is a
+quasi-equivalence exactly when its dg nerve is fully faithful and essentially surjective.
 
-Not stated, for lack of carriers at the pins, and nothing is stated in their place: the projective
-and Dwyer–Kan model structures (§§1.1–1.3, no model structure on `CochainComplex (ModuleCat k) ℤ`
-or on small DG categories at the pins); the Morita model structure (§1.5); the ∞-categories
-`Cat^perf_∞`, its symmetric monoidal structure and its modules (Layer 3, supplied by
-EnhancedDerivedSheaves and GeneralizedCohomology as roadmap targets); `Hk`-module spectra and
-spectral categories (Layer 4, no model structure on symmetric spectra at the pins); the comparison
-theorem (Layer 5); the comparison of the Drinfeld quotient with the ∞-categorical Verdier quotient
-(Layer 6, no DG quotient at the pins); the compatibility statements of Layer 7.
+Not statable at the pins, and nothing is stated in their place:
+
+* Tabuada's Dwyer–Kan and Morita model structures on small DG categories and the description of
+  the Morita fibrant objects (§§1.3, 1.5): there is no category of small DG categories at the
+  pins.
+* The comparison `H⁰(C) ≃ h N_dg(C)` as triangulated categories (§2.2): there is no triangulated
+  structure on the homotopy category of a stable quasicategory at the pins.
+* `Hk`-module spectra and spectral categories (Layer 4): there is no model structure on symmetric
+  spectra at the pins.
+* The comparison theorem (Layer 5): there is no category of small DG categories to localize to
+  `Hmo_∞`, and no ∞-category `Cat^perf_∞` of idempotent-complete stable ∞-categories, at the pins.
+* The comparison of the Drinfeld quotient with the ∞-categorical Verdier quotient (Layer 6): there
+  is no DG quotient at the pins.
+* The compatibility statements of Layer 7: there is no `Ind` of a quasicategory at the pins, and
+  the t-structure comparisons need the triangulated structure on `h N_dg(C)` named above.
 -/
 
 namespace TauCetiRoadmap.DGAndStableInfinityCategories
 
-open CategoryTheory TauCeti
+open CategoryTheory TauCeti HomotopicalAlgebra MonoidalCategory Limits
 
-universe u w
+universe w u
 
 variable (k : Type u) [CommRing k]
+
+/-! ## Layer 1: Model structures on complexes and dg categories -/
+
+/-- **The projective model structure** (README §1.1; Hovey, *Model categories*, Theorem 2.3.11;
+Lurie, *Higher Algebra*, Proposition 7.1.2.8): unbounded cochain complexes of `k`-modules carry a
+model structure whose weak equivalences are the quasi-isomorphisms and whose fibrations are the
+degreewise surjections. -/
+theorem exists_projectiveModelStructure :
+    ∃ M : ModelCategory (CochainComplex (ModuleCat.{u} k) ℤ),
+      @weakEquivalences _ _ M.categoryWithWeakEquivalences =
+          HomologicalComplex.quasiIso (ModuleCat.{u} k) (ComplexShape.up ℤ) ∧
+        @fibrations _ _ M.categoryWithFibrations =
+          fun _ _ f => ∀ n : ℤ, Function.Surjective (f.f n) := by
+  sorry
+
+/-- **The projective model structure is monoidal and satisfies the monoid axiom** (README §1.2;
+Lurie, *Higher Algebra*, Propositions 7.1.2.11 and 7.1.4.3). For the model structure with
+quasi-isomorphisms as weak equivalences and degreewise surjections as fibrations: the
+pushout-product of two cofibrations is a cofibration, which is trivial if the first one is; the
+unit `k[0]` is cofibrant; and transfinite compositions, indexed by well-ordered types in the
+universe of `k`, of pushouts of maps `j ▷ Z`, with `j` a trivial cofibration, are
+quasi-isomorphisms. -/
+theorem projectiveModelStructure_monoidal
+    [ModelCategory (CochainComplex (ModuleCat.{u} k) ℤ)]
+    (hW : weakEquivalences (CochainComplex (ModuleCat.{u} k) ℤ) =
+      HomologicalComplex.quasiIso (ModuleCat.{u} k) (ComplexShape.up ℤ))
+    (hF : fibrations (CochainComplex (ModuleCat.{u} k) ℤ) =
+      fun _ _ f => ∀ n : ℤ, Function.Surjective (f.f n)) :
+    (∀ f g : Arrow (CochainComplex (ModuleCat.{u} k) ℤ),
+      cofibrations _ f.hom → cofibrations _ g.hom →
+        cofibrations _ ((Arrow.pushoutProduct.obj f).obj g).hom ∧
+          (weakEquivalences _ f.hom →
+            weakEquivalences _ ((Arrow.pushoutProduct.obj f).obj g).hom)) ∧
+      cofibrations _ (initial.to (𝟙_ (CochainComplex (ModuleCat.{u} k) ℤ))) ∧
+      MorphismProperty.transfiniteCompositions.{u}
+          (MorphismProperty.pushouts fun _ _ g =>
+            ∃ (A B Z : CochainComplex (ModuleCat.{u} k) ℤ) (j : A ⟶ B),
+              trivialCofibrations _ j ∧ Nonempty (Arrow.mk g ≅ Arrow.mk (j ▷ Z))) ≤
+        weakEquivalences _ := by
+  sorry
 
 /-- The DG embedding `X ↦ X[0]` of `C` into the twisted objects of the additive closure of the
 shift closure of `C`, the composite of the three embeddings of Tau Ceti. It is an isomorphism on
@@ -104,15 +154,19 @@ theorem isPretriangulated_cochainComplex :
     IsPretriangulated k (CochainComplex (ModuleCat.{u} k) ℤ) := by
   sorry
 
-/-- Between pretriangulated DG categories, a DG functor inducing an equivalence of homotopy
-categories is a quasi-equivalence: `Hⁿ Hom(X, Y) = H⁰ Hom(X, Y[n])`. The converse holds for all DG
-categories (`CategoryTheory.EnrichedFunctor.IsQuasiEquivalence.isEquivalence_mapDGHomotopyCategory`). -/
+/-- A DG functor `F : C ⥤ D` out of a pretriangulated DG category `C` that induces an equivalence
+of homotopy categories is a quasi-equivalence: `Hⁿ Hom(X, Y) ≅ H⁰ Hom(X, y)` for an object `y` of
+`C` homotopy equivalent to the shift `Y[n]`, and `F` carries `y` to an object homotopy equivalent
+to `(F Y)[n]`; nothing is asked of `D`. The converse holds for all DG categories
+(`CategoryTheory.EnrichedFunctor.IsQuasiEquivalence.isEquivalence_mapDGHomotopyCategory`). -/
 theorem isQuasiEquivalence_of_isEquivalence_mapDGHomotopyCategory {C D : Type w}
     [DGCategory k C] [DGCategory k D]
     (F : EnrichedFunctor (CochainComplex (ModuleCat.{u} k) ℤ) C D)
-    (hC : IsPretriangulated k C) (hD : IsPretriangulated k D)
-    [F.mapDGHomotopyCategory.IsEquivalence] : F.IsQuasiEquivalence := by
+    (hC : IsPretriangulated k C) [F.mapDGHomotopyCategory.IsEquivalence] :
+    F.IsQuasiEquivalence := by
   sorry
+
+/-! ## Layer 2: The dg nerve of pretriangulated dg categories -/
 
 /-- **The dg nerve of a pretriangulated DG category is stable** (Faonte, Theorem 4.3.1, for the
 strict notion; README §2.2 transfers it along `C ⥤ pretr(C)`). -/
@@ -120,21 +174,14 @@ theorem isStable_dgNerve (C : Type w) [DGCategory k C] (hC : IsPretriangulated k
     (dgNerve k C).IsStable := by
   sorry
 
-/-- A quasi-equivalence induces a fully faithful map of dg nerves (Lurie, *Higher Algebra*,
-proof of Proposition 1.3.1.20). -/
-theorem isFullyFaithful_mapDGNerve {C D : Type w} [DGCategory k C] [DGCategory k D]
-    (F : EnrichedFunctor (CochainComplex (ModuleCat.{u} k) ℤ) C D)
-    (hF : F.IsQuasiEquivalence) : SSet.IsFullyFaithful F.mapDGNerve := by
-  sorry
-
-/-- **The dg nerve detects quasi-equivalences between pretriangulated DG categories**: `F` is a
+/-- **The dg nerve detects quasi-equivalences out of a pretriangulated DG category**: `F` is a
 quasi-equivalence exactly when `N_dg(F)` is fully faithful and essentially surjective on homotopy
-categories. Without the hypotheses this fails: the inclusion of `k` into `k ⊕ kε` with `ε` in
-cohomological degree `1` and `d = 0` is not a quasi-equivalence, but its dg nerve is an
-isomorphism (README §2.3, Checks). -/
+categories. Without the hypothesis on `C` this fails for `k ≠ 0`: the inclusion of `k` into
+`k ⊕ kε` with `ε` in cohomological degree `1` and `d = 0` is not a quasi-equivalence, but its dg
+nerve is an isomorphism (README §2.3, Checks). -/
 theorem isQuasiEquivalence_iff_mapDGNerve {C D : Type w} [DGCategory k C] [DGCategory k D]
     (F : EnrichedFunctor (CochainComplex (ModuleCat.{u} k) ℤ) C D)
-    (hC : IsPretriangulated k C) (hD : IsPretriangulated k D) :
+    (hC : IsPretriangulated k C) :
     F.IsQuasiEquivalence ↔
       SSet.IsFullyFaithful F.mapDGNerve ∧ (SSet.mapHomotopyCategory F.mapDGNerve).EssSurj := by
   sorry
