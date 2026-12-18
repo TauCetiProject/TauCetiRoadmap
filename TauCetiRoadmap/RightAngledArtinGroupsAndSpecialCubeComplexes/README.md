@@ -24,9 +24,9 @@ The headline theorems are these.
   complex the graph is finite. So the fundamental group of a compact special cube complex is a
   convex subgroup of a finitely generated right-angled Artin group, and conversely.
 - *Virtual specialness is virtually equivalent for its three forms.* A special cube complex with
-  finitely many hyperplanes has a finite cover that is A-special and C-special, and a compact
-  C-special complex embeds, equivariantly and convexly, into the Davis complex of a right-angled
-  Coxeter group.
+  finitely many hyperplanes has a finite cover that is A-special and C-special, and the universal
+  cover of a compact nonpositively curved C-special complex embeds, equivariantly and convexly,
+  into the Davis complex of a right-angled Coxeter group.
 - *Canonical completion and retraction.* A local isometry `A → B` to a fully clean special cube
   complex with simplicial 1-skeleton factors through a covering `C(A, B) → B` of degree at most
   the number of vertices of `A`, into which `A` embeds with a cellular retraction.
@@ -41,9 +41,13 @@ The headline theorems are these.
   property of the group alone. Without hyperbolicity, a compact nonpositively curved cube complex
   is virtually special exactly when its hyperplane subgroups and hyperplane double cosets are
   separable.
+- *Graph products of finite groups (Haglund).* Over a finite graph they are virtually compact
+  special, so their convex subgroups are separable virtual retracts.
+- *Double cosets (Minasyan).* In a hyperbolic group whose quasiconvex subgroups are separable,
+  products of two quasiconvex subgroups are separable.
 - *RFRS (Agol).* A finitely generated right-angled Coxeter group has a finite-index RFRS subgroup.
-  Hence right-angled Artin groups, surface groups and every virtually compact special group are
-  virtually RFRS.
+  Hence right-angled Artin groups, surface groups, every virtually compact special group and every
+  finitely generated virtually special group are virtually RFRS.
 
 The roadmap consumes the Office Hours roadmap RightAngledArtinGroups for the definition of
 `A_Γ`, its universal property, retractions onto induced subgraphs, the normal form theorem,
@@ -62,8 +66,9 @@ standard subgroups, centralizers and convex subgroups. Layer 2 treats right-angl
 groups, their torsion-free finite-index subgroup and its compact special quotient complex, and
 graph products. Layer 3 proves the residual properties of right-angled Artin groups. Layer 4 is
 the theory of special cube complexes up to the Salvetti and Davis characterizations. Layer 5 is
-canonical completion and retraction. Layer 6 proves the separability theorems and largeness.
-Layer 7 proves the converse criteria. Layer 8 is RFRS and Agol's theorem.
+canonical completion and retraction. Layer 6 proves the separability theorems, largeness and
+Haglund's graph-product lemma. Layer 7 proves the converse criteria and Minasyan's double coset
+theorem. Layer 8 is RFRS and Agol's theorem.
 
 ## Conventions
 
@@ -138,10 +143,21 @@ Layer 7 proves the converse criteria. Layer 8 is RFRS and Agol's theorem.
   RFRS.
 - **Large.** A group is *large* if a finite-index subgroup maps onto `FreeGroup (Fin 2)`
   (`IsLarge`).
-- **Virtually compact special groups in Lean.** `IsVirtuallyCompactSpecial G` says that a
-  finite-index subgroup of `G` is isomorphic to a convex subgroup of `A_Γ` for a graph Γ on some
-  `Fin n`. By 4.4 this is equivalent to PolyhedralAndCubicalComplexesDictionary §9.4's virtually
-  compact special, which needs hyperplanes to state and has no Lean form at the pins.
+- **One group `A_Γ`.** PolyhedralAndCubicalComplexesDictionary §9.1 defines `A_Γ` in prose as
+  the presented group on `V` with relators `⁅s, t⁆` for adjacent `s`, `t`; this is the relator
+  set `relators Γ` of RightAngledArtinGroups §1.1, so the two suppliers define the same
+  `PresentedGroup`, with no isomorphism to construct. The Lean declaration used here is
+  RightAngledArtinGroups' `RightAngledArtinGroup Γ`, and the isomorphism `π₁(S_Γ) ≅ A_Γ` of
+  PolyhedralAndCubicalComplexesDictionary §9.2 is read with it.
+- **Special groups in Lean.** PolyhedralAndCubicalComplexesDictionary §9.4 owns special, compact
+  special, virtually special and virtually compact special groups, defined through special cube
+  complexes; it gives them no Lean form, and hyperplanes have none at the pins. This roadmap
+  states its theorems through two group-theoretic stand-ins with names of their own:
+  `IsVirtuallyConvexInRAAG G` (a finite-index subgroup is isomorphic to a convex subgroup of
+  `A_Γ` for a graph Γ on some `Fin n`), equivalent to virtually compact special by 4.4, and
+  `IsVirtuallyRAAGSubgroup G` (a finite-index subgroup is isomorphic to a subgroup of some
+  `A_Γ`), equivalent to virtually special by 4.3. When the owner gives the notions a Lean form,
+  4.3 and 4.4 are the equivalences to prove.
 - **Sources.** "HW08" is Haglund–Wise, *Special cube complexes*, GAFA 17 (2008), cited in the
   numbering of the authors' preprint of 24 May 2007, which agrees with the numbering cited by
   Agol–Groves–Manning and by PolyhedralAndCubicalComplexesDictionary. "Agol 2008" is *Criteria
@@ -218,7 +234,8 @@ using Mathlib's reduced words for Coxeter systems and Tits's solution of the wor
 
 ### 1.3 Centralizers and the centre
 
-Prove (Servatius; Charney §2.2, which states it):
+Prove, for every graph Γ (Servatius; Charney §2.3 states it for finite Γ, and the route here
+needs no finiteness):
 
 - the centralizer of `of v` is `A_{st(v)} ≅ ℤ × A_{lk(v)}`;
 - the centre of `A_Γ` is `A_Z`, where `Z` is the set of vertices adjacent to every other vertex.
@@ -354,11 +371,15 @@ For a graph Γ and groups `G_v`, the *graph product* `G_Γ` is the quotient of t
 adjacent `v`, `w`. Prove:
 
 - the universal property: homomorphisms `G_Γ → K` correspond to families of homomorphisms
-  `G_v → K` whose images commute for adjacent vertices;
+  `G_v → K` whose images commute for adjacent vertices; so `G_Γ` is presented by the
+  multiplication tables of the `G_v` and the commutations `[a, b] = 1` for `a ∈ G_v`, `b ∈ G_w`,
+  `v`, `w` adjacent;
 - for `T ⊆ V` the retraction `G_Γ → G_T` killing the vertex groups outside `T`; each `G_v`
   embeds; `G_Γ` is the direct product of `G_T` and `G_{V ∖ T}` when every vertex of `T` is
   adjacent to every vertex outside, and their free product when no vertex of `T` is adjacent to a
   vertex outside;
+- for a clique `T` (pairwise adjacent vertices), `G_T` is the direct product `Π v ∈ T, G_v`, and
+  for `T ⊆ U` the inclusion `G_T ≤ G_U` is the inclusion of the corresponding factors;
 - with all `G_v = ℤ` it is `A_Γ`, and with all `G_v = ZMod 2` it is `W_Γ`, generator to
   generator.
 
@@ -387,10 +408,18 @@ uses the walls of `Σ_Γ`.
 
 ### 3.1 The Magnus map and residual torsion-free nilpotence
 
-Let `R_Γ` be the ring of formal power series with integer coefficients in variables `X_v`,
-`v ∈ V`, in which `X_v X_w = X_w X_v` exactly for adjacent `v`, `w`: the completion of the monoid
-algebra over `ℤ` of the free partially commutative monoid of Γ, graded by degree, with `I` the
-ideal of series without constant term. Prove:
+Let `M_Γ` be the free partially commutative monoid of Γ: `FreeMonoid V` modulo the monoid
+congruence generated by `v w = w v` for adjacent `v`, `w` (Mathlib `conGen`, `Con.Quotient`),
+graded by length, with `X_v` the image of the letter `v`. Let `R_Γ` be the ring of formal power
+series with integer coefficients in the `X_v`, in which `X_v X_w = X_w X_v` exactly for adjacent
+`v`, `w`, constructed here as the functions `M_Γ → ℤ` with pointwise addition and the convolution
+`(f g)(m) = Σ_{a b = m} f(a) g(b)`. The sum is finite: the words representing `m` are the
+rearrangements of one word, so `m` has finitely many left divisors `a`, and `b` is determined by
+`a` because `M_Γ` is left cancellative (second item below). Associativity and distributivity are
+the usual computations with factorizations `a b c = m`. Let `I` be the ideal of series vanishing at
+`1`, and call the restriction of a series to the elements of length `d` its degree-`d` part; these
+form a torsion-free abelian group (a product of copies of `ℤ`, not free when `V` is infinite).
+Mathlib's `MvPowerSeries` is commutative and is used only in the complete-graph Check. Prove:
 
 - *the Magnus map.* `of v ↦ 1 + X_v` defines a homomorphism `μ : A_Γ → R_Γˣ`, since
   `1 + X_v` and `1 + X_w` commute for adjacent `v`, `w` and `1 + X_v` is a unit;
@@ -415,8 +444,8 @@ ideal of series without constant term. Prove:
 - *residually torsion-free nilpotent.* Let `N_n = μ⁻¹(1 + I^{n+1})`. Then `N_n` is normal,
   `A_Γ / N_n` embeds in the group `1 + I` modulo `1 + I^{n+1}`, which is nilpotent of class at most
   `n` (`[1 + I^a, 1 + I^b] ⊆ 1 + I^{a+b}`) and torsion-free (if `(1 + x)^k ≡ 1` with `x` of lowest
-  degree `d ≤ n` then `k x ≡ 0` modulo degree `d + 1`, and the degree-`d` part of `R_Γ` is a free
-  `ℤ`-module), and `⋂ N_n = ker μ = 1`;
+  degree `d ≤ n` then `k x ≡ 0` modulo degree `d + 1`, and the degree-`d` part of `R_Γ` is
+  torsion-free), and `⋂ N_n = ker μ = 1`;
 - hence `A_Γ` is residually nilpotent (`⋂_n γ_n(A_Γ) = 1` for the lower central series, as
   `γ_{n+1}(A_Γ) ≤ N_n`) and *locally indicable*: every nontrivial finitely generated subgroup
   maps onto `ℤ`, since its image in some `A_Γ / N_n` is a nontrivial finitely generated
@@ -430,22 +459,24 @@ Duchamp–Krob's (not consulted). The routes for `M_Γ` and for injectivity are 
 
 - Γ edgeless: `R_Γ` is Magnus's ring of noncommutative power series and `μ` is Magnus's
   embedding of the free group.
-- Γ complete: `R_Γ = ℤ[[X_v]]`, and `μ` embeds `ℤ^V` in its units.
+- Γ complete: `R_Γ` is Mathlib's `MvPowerSeries V ℤ`, and `μ` embeds `ℤ^V` in its units.
 - Residually torsion-free nilpotent is strictly weaker than the RFRS property of Layer 8: the
   integer Heisenberg group is torsion-free nilpotent, and the rational derived subgroup of every
   finite-index subgroup `G'` contains `G' ∩ Z`, where `Z ≅ ℤ` is the centre (`[a^m, b^n] = c^{mn}`),
   so every term of a sequence of the required kind contains `Z`.
 
-*Needs:* RightAngledArtinGroups §§1.1, 2.2; Mathlib `MvPowerSeries`, `FreeMonoid`,
-`Subgroup.lowerCentralSeries`, `Group.IsNilpotent`, `IsMulTorsionFree`, `Group.Abelianization`.
+*Needs:* RightAngledArtinGroups §§1.1, 2.2; Mathlib `FreeMonoid`, `conGen`, `Con.Quotient`,
+`Finset.sum`, `MvPowerSeries`, `Subgroup.lowerCentralSeries`, `Group.IsNilpotent`,
+`IsMulTorsionFree`, `Group.Abelianization`.
 
 ### 3.2 Bi-orderability
 
 Prove: `A_Γ` is bi-orderable: there is a strict total order on `A_Γ` invariant under left and
 right multiplication. Route (proved here): `N_{n−1} / N_n` embeds additively in the degree-`n`
-part of `R_Γ` by `1 + x ↦ x` modulo degree `n + 1`, a free `ℤ`-module, and conjugation acts
+part of `R_Γ` by `1 + x ↦ x` modulo degree `n + 1`, a torsion-free group, and conjugation acts
 trivially on it (`[N_{n−1}, A_Γ] ≤ N_n`, since `x u − u x ∈ I^{n+1}` for `x ∈ I^n` and
-`u ∈ 1 + I`). Order each degree-`n` part lexicographically for a well-order of the monomials, and
+`u ∈ 1 + I`). Order each degree-`n` part lexicographically for a well-order of the monomials (a
+nonzero part has a least monomial with nonzero coefficient, whose sign decides), and
 let `g > 1` when `g ∈ N_{n−1} ∖ N_n` has positive image. By 3.1 every `g ≠ 1` lies in exactly one
 `N_{n−1} ∖ N_n`; invariance under conjugation and multiplication follows from centrality and
 additivity.
@@ -576,7 +607,14 @@ Corollary 3.16, Lemma 4.1, Theorem 4.2, Theorem 1.1):
   embedded and two-sided and none directly self-osculates;
 - consequently, for compact connected special `B`, `π₁(B)` embeds in `A_{Γ_B}` with `Γ_B` finite,
   by CATZeroCubeComplexes §5.3, and the lift `B̃ → S̃_{Γ_B}` is an isomorphism onto a convex
-  subcomplex.
+  subcomplex;
+- *special groups are the subgroups of right-angled Artin groups.* If `B` is special and connected,
+  `π₁(B)` embeds in `A_{Γ_B}` by the local isometry above (CATZeroCubeComplexes §5.3). Conversely
+  a subgroup `H ≤ A_Γ`, for any Γ, is the fundamental group of the covering of `S_Γ` belonging to
+  `H`, which is special because the covering map is a local isometry to `S_Γ`; the universe
+  condition of PolyhedralAndCubicalComplexesDictionary §9.4 is met by its universe lemma. Hence
+  `IsVirtuallyRAAGSubgroup` agrees with PolyhedralAndCubicalComplexesDictionary §9.4's virtual
+  specialness.
 
 **Checks.**
 
@@ -598,7 +636,7 @@ CATZeroCubeComplexes §§4.1, 5.3.
 ### 4.4 Compact special groups are convex subgroups
 
 Prove: a group is compact special if and only if it is isomorphic to a convex subgroup of `A_Γ`
-for a finite graph Γ. In particular `IsVirtuallyCompactSpecial` agrees with
+for a finite graph Γ. In particular `IsVirtuallyConvexInRAAG` agrees with
 PolyhedralAndCubicalComplexesDictionary §9.4's virtual compact specialness. Proved here.
 
 - If `G ≅ π₁(B)` with `B` compact connected special, take the local isometry `τ : B → S_Γ` of
@@ -623,8 +661,9 @@ PolyhedralAndCubicalComplexesDictionary §9.4.
 
 ### 4.5 C-typing and the Davis complex
 
-Let `B` be a compact connected C-special cube complex and `Γ = Γ_B`, finite. Prove (HW08
-Lemma 4.3 and Lemma 7.7):
+Let `B` be a compact connected nonpositively curved C-special cube complex and `Γ = Γ_B`,
+finite. Prove (HW08 Lemma 4.3 and Lemma 7.7; Lemma 4.3 embeds the NPC completion of `B̃`, which
+is `B̃` itself when `B` is NPC):
 
 - a *C-typing* `τ`, sending each edge to the generator of its hyperplane, exists because the
   1-skeleton is bipartite, and its lift to universal covers gives an injective
@@ -653,17 +692,19 @@ Lemma 4.3 and Lemma 7.7):
 
 ### 4.6 Algebraic consequences
 
-Prove, for `G` compact special (respectively virtually compact special):
+Prove:
 
-- `G` is torsion-free, residually torsion-free nilpotent, bi-orderable and locally indicable;
-  in particular, if `G ≠ 1` it maps onto `ℤ` (HW08 Theorem 1.5): restrict 3.1 and 3.2 to the
-  subgroup `G ≤ A_Γ` of 4.4;
-- `G` embeds in `GL(n, ℤ)` for some `n` (HW08 Theorem 1.1, Theorem 4.4); for virtually compact
-  special `G` with a finite-index subgroup `G₀ ≤ GL(n, ℤ)`, the induced representation embeds `G`
-  in `GL(n [G : G₀], ℤ)` (HW08 Lemma 4.5, stated there as well known);
-- `G` is residually finite, being finitely generated and linear
-  (ResidualFinitenessAndSubgroupSeparability §3.2), and virtually compact special groups are
-  virtually torsion-free.
+- *for `G` special*, in particular compact special: `G` is torsion-free, residually torsion-free
+  nilpotent, bi-orderable and locally indicable; in particular, if `G` is finitely generated and
+  `G ≠ 1` it maps onto `ℤ` (HW08 Theorem 1.5): restrict 3.1 and 3.2 to the subgroup `G ≤ A_Γ` of
+  4.3. These properties fail for virtually compact special groups (Checks);
+- *for `G` compact special*: `G` embeds in `GL(n, ℤ)` for some `n` (HW08 Theorem 1.1,
+  Theorem 4.4), through `G ≤ A_Γ` with Γ finite (4.4) and 3.3;
+- *for `G` virtually compact special*: with a finite-index compact special `G₀ ≤ GL(n, ℤ)`, the
+  induced representation embeds `G` in `GL(n [G : G₀], ℤ)` (HW08 Lemma 4.5, stated there as well
+  known); `G` is residually finite, being finitely generated and linear
+  (ResidualFinitenessAndSubgroupSeparability §3.2), and virtually torsion-free, `G₀` being
+  torsion-free.
 
 **Checks.**
 
@@ -748,8 +789,9 @@ Prove (HW08 Proposition 6.5, Remark 6.6(1), Corollary 6.7):
 **Checks.**
 
 - `A` a vertex of `B`: `C(A, B) = B`, `j` the inclusion of the vertex and `r` the constant map.
-- `A = B` and `f` the identity: every edge `b` moves every vertex, `C(A, B)` has `|B⁰|` sheets,
-  among them the diagonal copy `j(B)`.
+- `A = B` and `f` the identity: `b · v ≠ v` exactly for the vertices `v` of edges parallel to
+  `b` (in a simplicial path `b₁ b₂ b₃` the far end of `b₃` is fixed by `b₁`); `C(A, B)` has `|B⁰|`
+  sheets, among them the diagonal copy `j(B)`.
 - The simplicial 1-skeleton hypothesis cannot be dropped for the construction as stated: on a
   2-cycle `B` (a double edge) the edges of `B` are not determined by their ends. HW08 Remark 6.8
   removes it by passing to a finite cover (4.2).
@@ -853,9 +895,17 @@ Prove:
 - *without hyperbolicity* (HW08 Corollary 7.9). For `X` compact connected virtually special,
   every combinatorially quasiconvex subgroup of `π₁ X` is separable: by 4.5 its image in `W_Γ` is
   combinatorially quasiconvex, its hull is at bounded distance and cocompact
-  (CATZeroCubeComplexes §5.4), so it is separable by 6.1 applied to `X_Γ`-type complexes, that is
-  by ResidualFinitenessAndSubgroupSeparability §11.3 directly. HW08 cites Haglund's theorem for
-  this step; the bounded hull lemma of CATZeroCubeComplexes §5.4 is its convex hull lemma.
+  (CATZeroCubeComplexes §5.4), so it is separable by
+  ResidualFinitenessAndSubgroupSeparability §11.3. HW08 cites Haglund's theorem for this step;
+  the bounded hull lemma of CATZeroCubeComplexes §5.4 is its convex hull lemma. This applies when `X` is C-special; the
+  general case reduces to it by the combinatorial analogue of HW08 Lemma 7.5, proved here: let
+  `X'` be a finite C-special cover (4.2) with group `Γ₀ ≤ Γ = π₁ X` of finite index, and `H ≤ Γ`
+  combinatorially quasiconvex, with `H ṽ` `R`-quasiconvex in `X̃`. Write
+  `H = ⋃ⱼ (H ∩ Γ₀) hⱼ` with finitely many `hⱼ` and `D = maxⱼ d(ṽ, hⱼ ṽ)`. A geodesic between two
+  points of `(H ∩ Γ₀) ṽ ⊆ H ṽ` stays within `R` of `H ṽ`, and every `h hⱼ ṽ` with `h ∈ H ∩ Γ₀` is
+  within `D` of `h ṽ`; so `H ∩ Γ₀` is `(R + D)`-quasiconvex in `π₁ X'`, hence separable in `Γ₀`,
+  hence in `Γ` (ResidualFinitenessAndSubgroupSeparability §2.2), and `H`, a finite union of
+  cosets of `H ∩ Γ₀`, is separable.
 
 **Checks.**
 
@@ -897,10 +947,10 @@ For a simple cube complex `X`, an oriented edge `a` at a vertex `v` and its hype
 
 Prove: a hyperbolic virtually compact special group that is not virtually cyclic is large (Agol,
 *The virtual Haken conjecture*, Corollary 1.2 states it for groups acting properly and cocompactly
-on CAT(0) cube complexes). Route (proved here): a torsion-free finite-index `G₀` is compact
-special (4.6) and non-elementary; it contains a quasiconvex free subgroup `F` of rank two
-(GromovHyperbolicGroups §6.4); by 6.2 some finite-index `F' ≤ F` is a retract of a finite-index
-`K ≤ G₀`; `F'` is free of rank at least two (Nielsen–Schreier, rank `1 + [F : F'] ≥ 2`), so `K`
+on CAT(0) cube complexes). Route (proved here): a finite-index `G₀` is compact special, by the
+definition of virtually compact special, and non-elementary; it contains a quasiconvex free
+subgroup `F` of rank two (GromovHyperbolicGroups §6.4); by 6.2 some finite-index `F' ≤ F` is a
+retract of a finite-index `K ≤ G₀`; `F'` is free of rank at least two (Nielsen–Schreier, rank `1 + [F : F'] ≥ 2`), so `K`
 maps onto `FreeGroup (Fin 2)`.
 
 **Checks.**
@@ -910,18 +960,75 @@ maps onto `FreeGroup (Fin 2)`.
 - `F₂ × F₂` is compact special and large, though not hyperbolic: largeness holds more generally,
   but this roadmap proves it only in the hyperbolic case.
 
-*Needs:* 4.6, 6.2; GromovHyperbolicGroups §§6.4, 8.1; Mathlib `FreeGroup`,
-`Group.IsVirtuallyCyclic`, `Subgroup.index`.
+*Needs:* 6.2; GromovHyperbolicGroups §§6.4, 8.1; PolyhedralAndCubicalComplexesDictionary §9.4;
+Mathlib `FreeGroup`, `Group.IsVirtuallyCyclic`, `Subgroup.index`.
+
+### 6.5 Graph products of finite groups
+
+Let Γ be finite and every `G_v` finite and nontrivial, with graph product `G = G_Γ` (2.3). The
+*Davis realization* `D` is the cube complex whose vertices are the cosets `g G_T` for cliques `T`
+(the empty clique included, with `G_∅ = 1`), and whose cubes are the intervals
+`[g G_T, g G_{T ∪ S}] = {g G_{T ∪ S'} | S' ⊆ S}` for cliques `T ∪ S` with `S ∩ T = ∅`, a cube of
+dimension `|S|`; the edge `g G_T ⊂ g G_{T ∪ {v}}` has *label* `v`. `G` acts by left
+multiplication, with the stabilizer of `g G_T` equal to `g G_T g⁻¹` (finite) and finitely many
+orbits of cubes. Prove (Haglund 2008, the graph-product case of its separability theorem, which
+its abstract states for quasiconvex subgroups; Haglund's proof was not consulted, and the route
+below is this roadmap's):
+
+- *`D` is CAT(0).* Simple connectivity: every vertex is joined to a vertex `g G_∅` inside a cube.
+  An edge path through such vertices, passing through vertices `g G_{v}` between them, reads a
+  word in the elements of the `G_v`. A step `g → g a → g a b` with `a, b ∈ G_v` is homotopic to
+  `g → g (a b)` inside the cone on `g G_v`, and a commutation `[a, b]` with `a ∈ G_v`, `b ∈ G_w`,
+  `v`, `w` adjacent, bounds inside the square `[g G_∅, g G_{{v, w}}]` and its translates; these
+  are the relations of the presentation of 2.3, so every loop is nullhomotopic. Nonpositive
+  curvature: the link of `g G_T` is the join of, for each `v ∈ T`, the discrete set of the
+  `|G_v|` edges down to the vertices `g a G_{T ∖ {v}}`, `a ∈ G_v` (any choice of one such edge
+  for each `v` in a subset of `T` spans a cube, through the bottom vertex `g Π a_v G_{T'}`), with
+  the flag complex of the cliques `S` disjoint from `T` with `T ∪ S` a clique; a join of flag
+  complexes and discrete sets is flag (PolyhedralAndCubicalComplexesDictionary §7.1);
+- *`G` is virtually compact special.* The kernel `K` of `G → Π v, G_v` (2.3, universal property)
+  has finite index and meets every `g G_T g⁻¹` trivially (2.3: `G_T → Π_{v ∈ T} G_v` is
+  injective), so acts freely on `D` (an element preserving a cube fixes its least vertex), and
+  `X = K \ D` is a compact NPC cube complex with `π₁ X = K` (CATZeroCubeComplexes §7.1). It is
+  special. Hyperplanes have well-defined labels, since opposite edges of a square have the same
+  label, and `K` preserves labels. No self-intersection: crossing hyperplanes have distinct
+  labels. Two-sided: orient each edge from `g G_T` to `g G_{T ∪ {v}}`; parallel edges get
+  parallel orientations and `K` preserves them. No self-osculation: a hyperplane `H` of label `v`
+  determines `φ_v(H) ∈ G_v`, the `v`-coordinate of the image in `Π v, G_v` of the lower vertex of
+  any of its edges, which is constant across squares and preserved by `K`; at a vertex `g G_T`
+  there is at most one upward `v`-edge, an upward and a downward `v`-edge cannot both occur, and
+  the downward `v`-edges have pairwise distinct values of `φ_v`. No inter-osculation: two edges at
+  a vertex whose labels are adjacent in Γ span a square (check the three cases up–up, down–down
+  and up–down from the definition), while hyperplanes that cross somewhere have adjacent labels;
+- *Haglund's graph-product lemma.* A subgroup `H ≤ G` acting cocompactly on a nonempty convex
+  subcomplex of `D` is separable, and `H ∩ G'` is a virtual retract of `G` for some finite-index
+  `G' ≤ G`: apply 6.1 to `H ∩ K ≤ π₁ X`, which acts cocompactly on the same subcomplex, and pass
+  from `H ∩ K` to `H` as in 6.2 (`H` is a finite union of cosets of a subgroup separable in `G`,
+  and virtual retracts of finite-index subgroups are virtual retracts of `G`,
+  ResidualFinitenessAndSubgroupSeparability §6.1).
+
+**Checks.**
+
+- All `G_v = ZMod 2`: `G = W_Γ`, `D` is the cubical subdivision of `Σ_Γ` (the vertex `g W_T` is
+  the centre of the cube `g W_T` of `Σ_Γ`), and `K = W'_Γ`, with `X` the subdivision of `X_Γ`
+  of 2.2.
+- Γ one vertex, `G_v = ZMod 3`: `D` is the cone on three points, a tripod; `K = 1` and `X = D`.
+- Γ two vertices and no edge, `G_v = ZMod 3`: `G = ZMod 3 ∗ ZMod 3`, `D` is the trivalent tree
+  with every edge subdivided, and `K` is free of rank 4 (index 9, Euler characteristic
+  `9 · (1/3 + 1/3 − 1) = −3`).
+
+*Needs:* 2.3, 4.3, 6.1, 6.2; PolyhedralAndCubicalComplexesDictionary §§4.1, 7.1, 8.2, 9.3;
+CATZeroCubeComplexes §7.1; ResidualFinitenessAndSubgroupSeparability §§2.2, 6.1.
 
 ### Examples
 
 Free factors and standard subgroups as retracts; cyclic subgroups of hyperbolic special groups;
-hyperplane subgroups of surface groups.
+hyperplane subgroups of surface groups; `ZMod 3 ∗ ZMod 3` and its Davis realization.
 
 ### Dependencies
 
-Layers 4 and 5, ResidualFinitenessAndSubgroupSeparability Layers 1, 2, 6, 9 and 11, and
-CATZeroCubeComplexes Layers 5 and 9.
+Layers 2, 4 and 5, ResidualFinitenessAndSubgroupSeparability Layers 1, 2, 6, 9 and 11, and
+CATZeroCubeComplexes Layers 5, 7 and 9.
 
 ## Layer 7: the converse criteria
 
@@ -1040,6 +1147,57 @@ complex.
 *Needs:* 6.2, 7.2; GromovHyperbolicGroups §§5.5, 8.1; CATZeroCubeComplexes §7.1;
 ResidualFinitenessAndSubgroupSeparability §§1.3, 2.2.
 
+### 7.5 Products of two quasiconvex subgroups
+
+Prove (Minasyan 2006, Corollary 2.7, with Lemmas 2.3, 2.5 and 2.6): let `G` be hyperbolic with
+every quasiconvex subgroup separable, and `A`, `B ≤ G` quasiconvex. Then `A B` is separable.
+Distances, geodesics and Gromov products are those of the Cayley realization `X_P` of a finite
+generating family (GromovHyperbolicGroups §1.3), `δ`-hyperbolic, with `A`, `B` `ε`-quasiconvex.
+Route:
+
+- *bounded corners* (Lemma 2.3). There is `C₀` such that `(a⁻¹ | b)_1 ≤ C₀` for `b ∈ B` and every
+  `a ∈ A` of minimal length in `a (A ∩ B)`. Fix, for each `g` of the finite set
+  `Θ = {g ∈ A B | |g| ≤ 2ε + δ}`, a pair `(x, y) ∈ A × B` with `g = x⁻¹ y`, and let `C₀` exceed
+  `ε` plus the lengths of these `x`. If `(a⁻¹ | b)_1 > C₀`, take `a₁ ∈ A` and `b₁ ∈ B` within `ε` of
+  the internal points of the triangle `1, a⁻¹, b` on `[1, a⁻¹]` and `[1, b]`; then
+  `a₁⁻¹ b₁ ∈ Θ`, say `x⁻¹ y`, so `a₁ x⁻¹ ∈ A ∩ B` and `a a₁ x⁻¹` is shorter than `a`;
+- *no short new elements* (Lemma 2.5). For every `N` there is `N₁` such that if `A' ≤ A` and
+  `B' ≤ B` satisfy `A' ∩ B' = A ∩ B` and every element of `A' ∪ B'` of length at most `N₁` lies
+  in `A ∩ B`, then every element of `A ⟨A', B'⟩ B` of length at most `N` lies in `A B`. Write
+  `g ∈ A ⟨A', B'⟩ B ∖ A B` as `x₀ y₁ x₁ ⋯ x_l y_{l+1}` with `x₀ ∈ A`, `y_{l+1} ∈ B`,
+  `xᵢ ∈ A' ∖ (A ∩ B)`, `yᵢ ∈ B' ∖ (A ∩ B)` shortest in their cosets modulo `A ∩ B`, and `l ≥ 1`
+  minimal. The concatenation of geodesics for these letters has middle pieces longer than `N₁`
+  and Gromov products at most `C₀` at the corners, so it is a global quasi-geodesic with
+  constants depending only on `δ` and `C₀` (GromovHyperbolicGroups §3.4, local-to-global; Minasyan
+  quotes his earlier Lemma 4.2), and `|g| > N` once `N₁` is large;
+- *Gitik's combination* (Lemma 2.6). Under the same hypotheses with `N₁` replaced by a constant
+  `C₂(δ, ε)`, `⟨A', B'⟩` is quasiconvex (GromovHyperbolicGroups §10.1);
+- *conclusion.* Let `g ∉ A B` and `N = |g|`. `A ∩ B` is quasiconvex (GromovHyperbolicGroups §8.2)
+  and so separable, and a finite-index `L ≤ G` containing `A ∩ B` avoids the finitely many
+  elements of `(A ∪ B) ∖ (A ∩ B)` of length at most `max(N₁, C₂)`. Put `A' = A ∩ L` and
+  `B' = B ∩ L`, of finite index in `A` and `B`, with `A' ∩ B' = A ∩ B`. Then `M = ⟨A', B'⟩` is
+  quasiconvex, hence separable, `A B ⊆ A M B`, which is a finite union of translates `aᵢ M bⱼ`
+  and so separable (ResidualFinitenessAndSubgroupSeparability §1.2), and `g ∉ A M B` by the
+  second item.
+
+Consequently, if `X` is compact connected NPC with `π₁ X` hyperbolic and every quasiconvex
+subgroup of `π₁ X` separable, its hyperplane subgroups are quasiconvex (they act cocompactly on
+carriers, which are convex, CATZeroCubeComplexes §5.1, and convex subcomplexes are isometrically
+embedded in the 1-skeleton) and its hyperplane double cosets are separable, so 7.3 makes `X`
+virtually special: a second route to the theorem of 7.2 through the double coset criterion.
+
+**Checks.**
+
+- `G = ℤ`, `A = 2ℤ`, `B = 3ℤ`: `A ∩ B = 6ℤ`, `A B = ℤ`, and indeed `2 ∈ A` is at distance 2 from
+  `A ∩ B`, so the second item needs `N₁ ≥ 2` before it applies.
+- `G = F₂`, `A = ⟨a⟩`, `B = ⟨b⟩`: `A ∩ B = 1`, `A' = ⟨aᵏ⟩`, `B' = ⟨bᵏ⟩` for large `k`, and
+  `M = ⟨aᵏ, bᵏ⟩` is free on its generators; for `g = b a`, of length 2, `g ∉ A M B` once `k ≥ 2`.
+- The hypothesis on all quasiconvex subgroups is used for `M`, which is a new quasiconvex
+  subgroup, not only for `A` and `B`.
+
+*Needs:* 7.3; GromovHyperbolicGroups §§1.3, 3.4, 8.1, 8.2, 10.1; CATZeroCubeComplexes §5.1;
+ResidualFinitenessAndSubgroupSeparability §1.2.
+
 ### Examples
 
 Surface groups; free groups; the one-square Möbius band and the Klein-bottle square.
@@ -1047,7 +1205,7 @@ Surface groups; free groups; the one-square Möbius band and the Klein-bottle sq
 ### Dependencies
 
 Layers 4–6, ResidualFinitenessAndSubgroupSeparability Layers 1, 2 and 10, CATZeroCubeComplexes
-Layers 5, 7 and 9, and GromovHyperbolicGroups Layers 5 and 8.
+Layers 5, 7 and 9, and GromovHyperbolicGroups Layers 1, 3, 5, 8 and 10.
 
 ## Layer 8: RFRS
 
@@ -1070,14 +1228,36 @@ Prove (Agol 2008, remarks after Definition 2.1 and proof of Corollary 2.3, and p
   finite 2-group `P` lies in the `i`-th term of the series `Pᵢ₊₁ = Pᵢ² [Pᵢ, Pᵢ]`, which reaches
   `1` because `Pᵢ₊₁` is the Frattini subgroup of `Pᵢ`, proper when `Pᵢ ≠ 1`;
 - *free products* (Agol 2008, proof of Corollary 2.3). If `G` and `H` are RFRS so is `G ∗ H`.
-  Route: by the Kurosh subgroup theorem (FreeGroupsAndLimitGroups §4.11) the kernel `GHᵢ` of
-  `G ∗ H → G/Gᵢ × H/Hᵢ` is a free product of conjugates of `Gᵢ`, conjugates of `Hᵢ` and a free
-  group of finite rank `lᵢ`; `GHᵢ₊₁` is the kernel of its map to the product of the quotients
-  `Gᵢ/Gᵢ₊₁`, `Hᵢ/Hᵢ₊₁` of the factors and of `(ZMod 2)^{lᵢ}` on the free factor, which factors
-  through `H₁(GHᵢ)/torsion`; an element not conjugate into a factor, cyclically reduced as
-  `g₁h₁ ⋯ g_m h_m`, leaves `GHᵢ` once no `gⱼ` lies in `Gᵢ` and no `hⱼ` in `Hᵢ`, by its nontrivial
-  image in the free factor, which is RFRS. Agol gives this argument as a sketch; this roadmap
-  writes the Kurosh bookkeeping out.
+  Route: let `T` be the Bass–Serre tree of `G ∗ H` (vertices the cosets `c G` and `c H`, edges
+  the elements, with trivial edge stabilizers). Put `GH₀ = G ∗ H` and define `GHᵢ₊₁ ≤ GHᵢ`
+  recursively, keeping the invariant that `GHᵢ` has finite index and that its stabilizer of each
+  vertex `c G` is `c Gᵢ c⁻¹`, and of `c H` is `c Hᵢ c⁻¹`. By the Kurosh subgroup theorem
+  (FreeGroupsAndLimitGroups §4.11), `GHᵢ` is the free product of its stabilizers of a set of
+  representatives of the finitely many `GHᵢ`-orbits of vertices and of a free group mapping
+  isomorphically onto `Fᵢ = π₁(GHᵢ \ T)`, of finite rank `lᵢ`; let `pᵢ : GHᵢ → Fᵢ` kill the vertex
+  stabilizers. Let `φᵢ` be the map from `GHᵢ` to the product of the groups `Gᵢ/Gᵢ₊₁` and
+  `Hᵢ/Hᵢ₊₁`, one for each representative vertex (through `c Gᵢ c⁻¹ ≅ Gᵢ`), and of
+  `H₁(Fᵢ; ZMod 2) = (ZMod 2)^{lᵢ}` through `pᵢ`. Its target is abelian (`[Gᵢ, Gᵢ] ≤ Gᵢ₊₁`) and each
+  component factors through `H₁/torsion` of its factor (`(Gᵢ)_r^{(1)} ≤ Gᵢ₊₁`), so
+  `GHᵢ₊₁ = ker φᵢ` contains `(GHᵢ)_r^{(1)}`. The invariant passes on: a stabilizer `d c Gᵢ c⁻¹ d⁻¹`,
+  `d ∈ GHᵢ`, of a non-representative vertex meets `ker φᵢ` in `d c Gᵢ₊₁ c⁻¹ d⁻¹`, because `φᵢ` is
+  invariant under conjugation by `d` and `Gᵢ₊₁` is normal in `G`. Then:
+  - an element `c g c⁻¹` with `g ∈ G ∖ Gᵢ` is not in `GHᵢ`, by the invariant, and likewise for
+    `H`; so a nontrivial element conjugate into a factor leaves some `GHᵢ`;
+  - `pᵢ(GHᵢ₊ₖ)` lies in the `k`-th term of the mod-2 series of `Fᵢ` (`F₀ = Fᵢ`,
+    `F_{k+1} = F_k² [F_k, F_k]`), by induction on `k`: a homomorphism `GHᵢ₊ₖ → ZMod 2` killing
+    vertex stabilizers factors through `H₁(GHᵢ₊ₖ \ T; ZMod 2)`, so the composite of `pᵢ` with
+    `F_k → F_k / F_{k+1}`, which kills vertex stabilizers, kills `ker φᵢ₊ₖ = GHᵢ₊ₖ₊₁`;
+  - an element `x` not conjugate into a factor is conjugate to a cyclically reduced
+    `g₁ h₁ ⋯ g_m h_m`; take `x` of this form, and `i` with no `gⱼ` in `Gᵢ` and no `hⱼ` in `Hᵢ`.
+    If `x ∈ GHᵢ`, its axis in `T` maps to a closed path in `GHᵢ \ T` without backtracking (two
+    consecutive axis edges `c` and `c gⱼ` at the vertex `c G` are identified only by an element
+    of `c Gᵢ c⁻¹`, which would put `gⱼ` in `Gᵢ`), so `pᵢ(x) ≠ 1`, and by the previous item and
+    the free-group item above (the mod-2 series has trivial intersection) `x ∉ GHᵢ₊ₖ` for large
+    `k`.
+
+  So `⋂ GHᵢ = 1`, and the cofinal criterion above makes `G ∗ H` RFRS without checking normality.
+  Agol gives this argument as a sketch; the bookkeeping is this roadmap's.
 
 **Checks.**
 
@@ -1148,7 +1328,8 @@ covers, and is this roadmap's.
 - Γ two vertices and no edge: `W = D_∞` acting on the line; `E₀ = {1}`, `E₁ = {1, s₁}`,
   `E₂ = {s₂ s₁, s₂, 1, s₁}`, intervals of the line, and `K_{Eᵢ}` is the infinite dihedral group
   generated by the reflections at the two ends of `Eᵢ`, of index `|Eᵢ|`; `W' = ⟨(s₁s₂)²⟩ ≅ ℤ` and
-  `Gᵢ` are its subgroups of index `2^{i−2}` for `i ≥ 2`.
+  `G₁ = W'` and `Gᵢ = ⟨(s₁s₂)^{2^i}⟩` has index `2^{i−1}` in `W'` for `i ≥ 1` (so `G₂ = ⟨(s₁s₂)⁴⟩`
+  has index 2).
 - Without the passage to `W'_Γ` the statement fails: `W` has torsion, so is not RFRS.
 - In `ℤ/2 × ℤ/2 = W` for one edge, wall-convex sets are the vertices, edges and the whole square
   (ResidualFinitenessAndSubgroupSeparability §11.1, Checks), every doubling stays convex, and
@@ -1172,7 +1353,16 @@ Prove (Agol 2008 Corollary 2.3 and its proof, for the first three items):
 - *virtually compact special groups are virtually RFRS*: a finite-index subgroup is a convex
   subgroup of `A_Γ` with Γ finite (4.4), which meets the RFRS finite-index subgroup of `A_Γ` in a
   finite-index RFRS subgroup. This is the input of Agol's fibering criterion in VirtualFibering
-  and of the virtual fibering of hyperbolic 3-manifolds in VirtualPropertiesOfThreeManifoldGroups.
+  and of the virtual fibering of hyperbolic 3-manifolds in VirtualPropertiesOfThreeManifoldGroups;
+- *virtual RFRS is a commensurability property* (`IsVirtuallyRFRS`: a finite-index subgroup is
+  RFRS). It passes to all subgroups (intersect with the RFRS subgroup, 8.1) and to finite-index
+  overgroups (a finite-index subgroup of a finite-index subgroup has finite index);
+- *finitely generated virtually special groups are virtually RFRS*: a finite-index `G₀` is
+  special, so isomorphic to a subgroup of some `A_Γ` (4.3); `G₀` is finitely generated (Schreier),
+  so its generators involve finitely many vertices `T`, and `G₀ ≤ A_T`, which is a right-angled
+  Artin group on a finite graph (RightAngledArtinGroups §1.2) and so virtually RFRS by the first
+  item; the previous item concludes. This is the form recorded for VirtualFibering, "virtually
+  special ⇒ virtually RFRS", for the finitely generated groups to which it applies.
 
 **Checks.**
 
@@ -1181,13 +1371,13 @@ Prove (Agol 2008 Corollary 2.3 and its proof, for the first three items):
   Checks): `G_r^{(1)} = ⟨a⟩`, the subgroups `Gᵢ = ⟨a^{2^{i−1}}, b^{2^i}⟩` for `i ≥ 1` are normal
   (`b²` is central) and isomorphic to `ℤ²`, and `G = G₀ ≥ G₁ ≥ ⋯` is an RFRS sequence.
 
-*Needs:* 8.1, 8.2, 4.4; RightAngledArtinGroups §3.1;
-ResidualFinitenessAndSubgroupSeparability §12.5.
+*Needs:* 8.1, 8.2, 4.3, 4.4; RightAngledArtinGroups §§1.2, 3.1;
+ResidualFinitenessAndSubgroupSeparability §12.5; Mathlib `Subgroup.fg_of_index_ne_zero`.
 
 ### Examples
 
-`ℤ`, free groups, `D_∞` and the line, the pentagon group and genus 5 surface, `ℤ²`; the Heisenberg
-group and the Klein bottle group as non-examples.
+`ℤ`, free groups, `D_∞` and the line, the pentagon group and genus 5 surface, `ℤ²`; the Klein
+bottle group, RFRS and not bi-orderable; the Heisenberg group as a non-example.
 
 ### Dependencies
 
@@ -1204,8 +1394,10 @@ groups.
   virtually special groups are separable, AGM Theorem 3.28), 7.4 (virtual specialness is a
   property of the group), 4.6 (virtually special groups are virtually torsion-free and linear) and
   6.4 (largeness).
-- VirtualFibering uses 8.1 and 8.3: the definition of RFRS and virtual RFRS of virtually compact
-  special groups, the group-theoretic input of Agol's fibering criterion.
+- VirtualFibering uses 8.1 and 8.3: the definition of RFRS, its subgroup and cofinal criteria,
+  virtual RFRS and its closure properties, and virtual RFRS of virtually compact special groups
+  and of finitely generated virtually special groups, the group-theoretic input of Agol's
+  fibering criterion.
 - VirtualPropertiesOfThreeManifoldGroups uses 4.6, 6.2, 6.4 and 8.3 for linearity, LERF,
   largeness and virtual RFRS of hyperbolic 3-manifold groups.
 - ClassifyingSpaces anticipates right-angled Artin groups as groups with finite `K(G, 1)`; 1.1
@@ -1220,10 +1412,12 @@ the Magnus map, residual torsion-free nilpotence, bi-orderability, linearity and
 finiteness of right-angled Artin groups (Layer 3); the theory of special cube complexes beyond the
 definitions: stability, parity covers, typing maps, the Salvetti and Davis characterizations, and
 the algebraic consequences (Layer 4); canonical completion and retraction (Layer 5); separability
-of convex, quasiconvex and hyperplane subgroups, standard and hyperplane double cosets, and
-largeness (Layer 6); the converse criteria of Haglund–Wise and AGM Remark 2.2 (Layer 7); RFRS,
-Agol 2008 Theorem 2.2 and Corollary 2.3, and virtual RFRS of virtually compact special groups
-(Layer 8).
+of convex, quasiconvex and hyperplane subgroups, standard and hyperplane double cosets,
+largeness, and Haglund's graph-product lemma with the virtual compact specialness of graph
+products of finite groups (Layer 6); the converse criteria of Haglund–Wise, Minasyan's
+separability of products of two quasiconvex subgroups and AGM Remark 2.2 (Layer 7); RFRS, Agol
+2008 Theorem 2.2 and Corollary 2.3, and virtual RFRS of virtually compact special groups and of
+finitely generated virtually special groups (Layer 8).
 
 Stated elsewhere and used here, not restated:
 
@@ -1242,8 +1436,8 @@ Stated elsewhere and used here, not restated:
 - the profinite topology, residual finiteness, Malcev's theorem, retracts and virtual retracts,
   Scott's criterion, the folding action and Haglund's separation theorem in right-angled Coxeter
   groups, and surface groups inside the pentagon group: ResidualFinitenessAndSubgroupSeparability;
-- hyperbolic groups, quasiconvexity, finite subgroups and ping-pong: GromovHyperbolicGroups and
-  CoarseGeometryOfGroupsDictionary;
+- hyperbolic groups, quasiconvexity, local quasi-geodesics, finite subgroups and ping-pong:
+  GromovHyperbolicGroups and CoarseGeometryOfGroupsDictionary;
 - Coxeter groups and their faithful reflection representation over `ℤ`, Artin–Tits groups,
   residual `p`-finiteness of free groups: Tau Ceti.
 
@@ -1264,7 +1458,9 @@ automorphism groups, Bestvina–Brady groups, embeddings between right-angled Ar
 characterization of LERF right-angled Artin groups, the 3-manifold right-angled Artin groups of
 Droms, hyperbolicity of right-angled Coxeter groups (Moussong), Coxeter groups that are not
 right-angled and arithmetic groups (the other items of Agol 2008 Corollary 2.3), Green's normal
-form and the residual finiteness of graph products, the cubical subdivision statement of HW08
+form and the residual finiteness of graph products with infinite vertex groups, products of
+three or more quasiconvex subgroups (Minasyan's Theorem 1.1, beyond the two factors the double
+coset criterion needs), the cubical subdivision statement of HW08
 Remark 3.12, Wise's quasiconvex hierarchy theorem, and Kielak's `L²` fibring criterion.
 
 Overlapping prior art: the Office Hours roadmap RightAngledArtinGroups (TauCetiRoadmap PR #6806) is
@@ -1285,7 +1481,8 @@ consumed as a supplier as described above.
 - `Mathlib/GroupTheory/Torsion.lean`: `CommGroup.torsion`; `Mathlib/GroupTheory/Abelianization`
   files: `Group.Abelianization`, `Group.Abelianization.of`; Conventions and 8.1.
 - `Mathlib/GroupTheory/Nilpotent` files: `Group.IsNilpotent`, `Subgroup.lowerCentralSeries`; 3.1.
-- `Mathlib/RingTheory/MvPowerSeries` files and `FreeMonoid`; 3.1.
+- `Mathlib/Algebra/FreeMonoid` files: `FreeMonoid`; `Mathlib/GroupTheory/Congruence/Defs.lean`:
+  `conGen`, `Con.Quotient`; `Mathlib/RingTheory/MvPowerSeries` files (complete-graph Check); 3.1.
 - `Mathlib/Order/Defs/Unbundled.lean`: `IsStrictTotalOrder`; 3.2.
 - `Mathlib/GroupTheory/ResiduallyFinite.lean`: `Group.ResiduallyFinite`; 3.3.
 - `Mathlib/GroupTheory/SpecificGroups/VirtuallyCyclic.lean`: `Group.IsVirtuallyCyclic`; 6.4.
@@ -1360,12 +1557,19 @@ consumed as a supplier as described above.
 
 ### From TauCetiRoadmap.GromovHyperbolicGroups
 
-- §1.3 the Cayley realization; §3.2 the Morse lemma; §5.5 finitely many conjugacy classes of
-  finite subgroups; §6.4 quasiconvex free subgroups of non-elementary groups; §§8.1–8.2
-  quasiconvexity and independence of generators, intersections. `IsHyperbolicWith`,
-  `IsHyperbolicWithGenerators`, `IsHyperbolicGroup`, `IsQuasiconvex` (owned by
-  CoarseGeometryOfGroupsDictionary, in GromovHyperbolicGroups's Lean form), copied verbatim. Used
-  in 6.2, 6.4, 7.2, 7.4.
+- §1.3 the Cayley realization; §3.2 the Morse lemma; §3.4 local quasi-geodesics are global; §5.5
+  finitely many conjugacy classes of finite subgroups; §6.4 quasiconvex free subgroups of
+  non-elementary groups; §§8.1–8.2 quasiconvexity and independence of generators, intersections;
+  and §10.1, Gitik's ping-pong for quasiconvex subgroups. `IsHyperbolicWithGenerators` and the class
+  `IsHyperbolicGroup` (GromovHyperbolicGroups Conventions), copied verbatim. Used in 6.2, 6.4,
+  7.2, 7.4, 7.5.
+
+### From TauCetiRoadmap.CoarseGeometryOfGroupsDictionary
+
+- §3.1 Gromov hyperbolic spaces, `IsHyperbolicWith`; §4.1 hyperbolic groups; §4.2 quasiconvex
+  subgroups, `IsQuasiconvex`. The two Lean definitions are copied verbatim from
+  GromovHyperbolicGroups's `Suggested.lean`, which copies them from this owner. Used in the
+  Conventions, 6.2, 6.4, 7.4, 7.5.
 
 ### From TauCetiRoadmap.FreeGroupsAndLimitGroups
 
@@ -1385,7 +1589,7 @@ consumed as a supplier as described above.
 - I. Agol, *The virtual Haken conjecture*, Doc. Math. 18 (2013), 1045–1087; arXiv:1204.2810
   (Corollary 1.2).
 - R. Charney, *An introduction to right-angled Artin groups*, Geom. Dedicata 125 (2007), 141–158;
-  arXiv:math/0610668 (§2.2 for Servatius's centralizer theorem, Theorem 2.2 for
+  arXiv:math/0610668 (§2.3 for Servatius's centralizer theorem, Theorem 2.2 for
   Davis–Januszkiewicz).
 - D. T. Wise, *From riches to raags: 3-manifolds, right-angled Artin groups, and cubical
   geometry*, CBMS Regional Conference Series in Mathematics 117, AMS, 2012 (not consulted).
@@ -1395,3 +1599,7 @@ consumed as a supplier as described above.
   Coxeter groups*, J. Pure Appl. Algebra 153 (2000), 229–235 (through RightAngledArtinGroups §3.1).
 - H. Servatius, *Automorphisms of graph groups*, J. Algebra 126 (1989), 34–60 (through Charney).
 - C. Droms, *Graph groups*, PhD thesis, Syracuse University, 1983 (through HW08).
+- A. Minasyan, *Separable subsets of GFERF negatively curved groups*, J. Algebra 304 (2006),
+  1090–1100; arXiv:math/0502101v2 (Lemmas 2.3, 2.5, 2.6, Corollary 2.7, Theorem 1.1).
+- F. Haglund, *Finite index subgroups of graph products*, Geom. Dedicata 135 (2008), 167–209
+  (abstract only; HW08 cites it for Corollary 7.9).

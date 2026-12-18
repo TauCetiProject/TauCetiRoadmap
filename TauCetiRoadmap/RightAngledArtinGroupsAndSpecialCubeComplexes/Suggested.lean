@@ -24,13 +24,17 @@ docstring naming its owner, and is owned there:
 * hyperbolicity and quasiconvexity from GromovHyperbolicGroups (TauCetiRoadmap PR #7168), owned by
   CoarseGeometryOfGroupsDictionary.
 
-Hyperplanes, and hence special cube complexes, have no Lean form in the copied vocabulary of
-PolyhedralAndCubicalComplexesDictionary. The theorems of README Layers 4 to 7 about cube
-complexes are therefore stated here in their group form: a compact special group is a convex
-subgroup of a right-angled Artin group on a finite graph (README 4.4), so virtually compact
-special groups are `IsVirtuallyCompactSpecial` below. The new definitions are `cayleyGraph`,
-`IsConvexSubgroup`, `RightAngledCoxeterGroup`, `IsVirtuallyCompactSpecial`, `IsLarge`,
-`rationalDerivedSubgroup` and `IsRFRS`.
+PolyhedralAndCubicalComplexesDictionary §9.1 defines `A_Γ` in prose by the same relators as
+RightAngledArtinGroups §1.1, so the two suppliers have one group, the `RightAngledArtinGroup Γ`
+used here. Hyperplanes, and hence special cube complexes, have no Lean form in the copied
+vocabulary of PolyhedralAndCubicalComplexesDictionary, which owns special and virtually
+(compact) special groups (its §9.4) without a Lean form. The theorems of README Layers 4 to 8
+about them are therefore stated through two group-theoretic stand-ins with names of their own:
+`IsVirtuallyConvexInRAAG` (equivalent to virtually compact special by README 4.4) and
+`IsVirtuallyRAAGSubgroup` (equivalent to virtually special by README 4.3). The new definitions
+are `cayleyGraph`, `IsConvexSubgroup`, `RightAngledCoxeterGroup`, `IsVirtuallyConvexInRAAG`,
+`IsVirtuallyRAAGSubgroup`, `IsLarge`, `rationalDerivedSubgroup`, `IsRFRS` and
+`IsVirtuallyRFRS`.
 -/
 
 noncomputable section
@@ -88,8 +92,8 @@ end RightAngledArtinGroups
 The definitions in this section are copied verbatim from the `Suggested.lean` of
 CATZeroCubeComplexes (TauCetiRoadmap PR #7208). Those up to `IsCAT0` are owned by
 PolyhedralAndCubicalComplexesDictionary (TauCetiRoadmap PR #6414), §§4.1, 5.2, 6.3, 7.1 and 7.2,
-and the cubical actions, `interval` and `IsConvexSet` by CATZeroCubeComplexes (Conventions and
-§1.1). The section references in their docstrings are to the owners' READMEs. -/
+and the cubical actions, `interval` and `IsConvexSet` by CATZeroCubeComplexes (its Conventions
+and §1.1). The section references in their docstrings are to the owners' READMEs. -/
 
 section CubeComplexes
 
@@ -354,12 +358,23 @@ abbrev RightAngledCoxeterGroup (Γ : SimpleGraph V) [DecidableEq V] [DecidableRe
     Type _ :=
   (coxeterMatrix Γ).Group
 
-/-- README Conventions and 4.4: a virtually compact special group, one with a finite-index
-subgroup isomorphic to a convex subgroup of a right-angled Artin group on a finite graph. -/
-def IsVirtuallyCompactSpecial (G : Type*) [Group G] : Prop :=
+/-- README Conventions and 4.4: a group with a finite-index subgroup isomorphic to a convex
+subgroup of a right-angled Artin group on a finite graph. This is a stand-in for virtually
+compact special, which PolyhedralAndCubicalComplexesDictionary §9.4 owns; README 4.4 proves the
+equivalence. -/
+def IsVirtuallyConvexInRAAG (G : Type*) [Group G] : Prop :=
   ∃ G₀ : Subgroup G, G₀.FiniteIndex ∧
     ∃ (n : ℕ) (Γ : SimpleGraph (Fin n)) (H : Subgroup (RightAngledArtinGroup Γ)),
       IsConvexSubgroup Γ H ∧ Nonempty (G₀ ≃* H)
+
+/-- README Conventions and 4.3: a group with a finite-index subgroup isomorphic to a subgroup of
+a right-angled Artin group, on a graph whose vertex type lies in the universe of the group. This
+is a stand-in for virtually special, which PolyhedralAndCubicalComplexesDictionary §9.4 owns;
+README 4.3 proves the equivalence. -/
+def IsVirtuallyRAAGSubgroup (G : Type u) [Group G] : Prop :=
+  ∃ G₀ : Subgroup G, G₀.FiniteIndex ∧
+    ∃ (V : Type u) (Γ : SimpleGraph V) (H : Subgroup (RightAngledArtinGroup Γ)),
+      Nonempty (G₀ ≃* H)
 
 /-- README Conventions: a large group, one with a finite-index subgroup mapping onto the free
 group of rank two. -/
@@ -379,6 +394,10 @@ trivial intersection, each containing the rational derived subgroup of the previ
 def IsRFRS (G : Type*) [Group G] : Prop :=
   ∃ Gs : ℕ → Subgroup G, Gs 0 = ⊤ ∧ Antitone Gs ∧ (∀ i, (Gs i).Normal ∧ (Gs i).FiniteIndex) ∧
     ⨅ i, Gs i = ⊥ ∧ ∀ i, rationalDerivedSubgroup (Gs i) ≤ Gs (i + 1)
+
+/-- README 8.3: a virtually RFRS group, one with a finite-index RFRS subgroup. -/
+def IsVirtuallyRFRS (G : Type*) [Group G] : Prop :=
+  ∃ K : Subgroup G, K.FiniteIndex ∧ IsRFRS K
 
 end Definitions
 
@@ -438,9 +457,9 @@ theorem finiteIndex_and_isMulTorsionFree_commutator [Finite V] (Γ : SimpleGraph
 
 /-- README 2.2: finitely generated right-angled Coxeter groups are virtually compact special,
 through the real moment-angle complex. -/
-theorem isVirtuallyCompactSpecial_rightAngledCoxeterGroup [Finite V] (Γ : SimpleGraph V)
+theorem isVirtuallyConvexInRAAG_rightAngledCoxeterGroup [Finite V] (Γ : SimpleGraph V)
     [DecidableRel Γ.Adj] :
-    IsVirtuallyCompactSpecial (RightAngledCoxeterGroup Γ) := by
+    IsVirtuallyConvexInRAAG (RightAngledCoxeterGroup Γ) := by
   sorry
 
 end Layer2
@@ -493,19 +512,19 @@ section Layer4
 
 /-- README 4.6 (HW08 Theorem 1.1, Theorem 4.4 and Lemma 4.5): virtually compact special groups
 are linear over `ℤ`. -/
-theorem IsVirtuallyCompactSpecial.exists_injective_toGL {G : Type*} [Group G]
-    (hG : IsVirtuallyCompactSpecial G) :
+theorem IsVirtuallyConvexInRAAG.exists_injective_toGL {G : Type*} [Group G]
+    (hG : IsVirtuallyConvexInRAAG G) :
     ∃ (n : ℕ) (ρ : G →* Matrix.GeneralLinearGroup (Fin n) ℤ), Function.Injective ρ := by
   sorry
 
 /-- README 4.6: virtually compact special groups are residually finite. -/
-theorem IsVirtuallyCompactSpecial.residuallyFinite {G : Type*} [Group G]
-    (hG : IsVirtuallyCompactSpecial G) : Group.ResiduallyFinite G := by
+theorem IsVirtuallyConvexInRAAG.residuallyFinite {G : Type*} [Group G]
+    (hG : IsVirtuallyConvexInRAAG G) : Group.ResiduallyFinite G := by
   sorry
 
 /-- README 4.6: virtually compact special groups are virtually torsion-free. -/
-theorem IsVirtuallyCompactSpecial.exists_finiteIndex_isMulTorsionFree {G : Type*} [Group G]
-    (hG : IsVirtuallyCompactSpecial G) :
+theorem IsVirtuallyConvexInRAAG.exists_finiteIndex_isMulTorsionFree {G : Type*} [Group G]
+    (hG : IsVirtuallyConvexInRAAG G) :
     ∃ G₀ : Subgroup G, G₀.FiniteIndex ∧ IsMulTorsionFree G₀ := by
   sorry
 
@@ -528,16 +547,16 @@ theorem isSeparable_closure_image_of_mul_closure_image_of (Γ : SimpleGraph V) (
 
 /-- README 6.2 (HW08 Theorem 1.3 and Corollary 7.4; AGM Theorem 3.28): in a hyperbolic
 virtually compact special group every quasiconvex subgroup is separable. -/
-theorem IsVirtuallyCompactSpecial.isSeparable_of_isQuasiconvex {G : Type*} [Group G]
-    [IsHyperbolicGroup G] (hG : IsVirtuallyCompactSpecial G) {n : ℕ}
+theorem IsVirtuallyConvexInRAAG.isSeparable_of_isQuasiconvex {G : Type*} [Group G]
+    [IsHyperbolicGroup G] (hG : IsVirtuallyConvexInRAAG G) {n : ℕ}
     (P : Group.Generators G (Fin n)) {H : Subgroup G} {K : ℝ} (hH : IsQuasiconvex P H K) :
     H.IsSeparable := by
   sorry
 
 /-- README 6.4: a hyperbolic virtually compact special group that is not virtually cyclic is
 large. -/
-theorem IsVirtuallyCompactSpecial.isLarge {G : Type*} [Group G] [IsHyperbolicGroup G]
-    (hG : IsVirtuallyCompactSpecial G) (hne : ¬ Group.IsVirtuallyCyclic G) : IsLarge G := by
+theorem IsVirtuallyConvexInRAAG.isLarge {G : Type*} [Group G] [IsHyperbolicGroup G]
+    (hG : IsVirtuallyConvexInRAAG G) (hne : ¬ Group.IsVirtuallyCyclic G) : IsLarge G := by
   sorry
 
 end Layer4
@@ -547,11 +566,11 @@ end Layer4
 /-- README 7.4 (AGM Remark 2.2, from HW08 Theorems 1.3 and 1.4): a hyperbolic group acting
 properly and cocompactly on a CAT(0) cube complex is virtually compact special if and only if
 every quasiconvex subgroup is separable. -/
-theorem isVirtuallyCompactSpecial_iff_forall_isSeparable {G : Type*} [Group G]
+theorem isVirtuallyConvexInRAAG_iff_forall_isSeparable {G : Type*} [Group G]
     [IsHyperbolicGroup G] (X : CubeComplex.{u}) (hX : X.IsCAT0) (ρ : G →* Equiv.Perm X.Space)
     (hρ : X.IsCubicalAction ρ) (hprop : X.IsProperCubicalAction ρ)
     (hcoc : X.IsCocompactCubicalAction ρ) :
-    IsVirtuallyCompactSpecial G ↔
+    IsVirtuallyConvexInRAAG G ↔
       ∀ (n : ℕ) (P : Group.Generators G (Fin n)) (H : Subgroup G) (K : ℝ),
         IsQuasiconvex P H K → H.IsSeparable := by
   sorry
@@ -599,15 +618,29 @@ theorem isRFRS_commutator_rightAngledCoxeterGroup {V : Type*} [Finite V] [Decida
 
 /-- README 8.3 (Agol 2008, Corollary 2.3): right-angled Artin groups on finite graphs are
 virtually RFRS. -/
-theorem exists_finiteIndex_isRFRS_rightAngledArtinGroup {V : Type*} [Finite V]
-    (Γ : SimpleGraph V) :
-    ∃ K : Subgroup (RightAngledArtinGroup Γ), K.FiniteIndex ∧ IsRFRS K := by
+theorem isVirtuallyRFRS_rightAngledArtinGroup {V : Type*} [Finite V] (Γ : SimpleGraph V) :
+    IsVirtuallyRFRS (RightAngledArtinGroup Γ) := by
+  sorry
+
+/-- README 8.3: virtual RFRS passes to subgroups. -/
+theorem IsVirtuallyRFRS.subgroup (hG : IsVirtuallyRFRS G) (H : Subgroup G) :
+    IsVirtuallyRFRS H := by
+  sorry
+
+/-- README 8.3: virtual RFRS passes to finite-index overgroups. -/
+theorem IsVirtuallyRFRS.of_finiteIndex {H : Subgroup G} [H.FiniteIndex]
+    (hH : IsVirtuallyRFRS H) : IsVirtuallyRFRS G := by
   sorry
 
 /-- README 8.3: virtually compact special groups are virtually RFRS, the group-theoretic input of
 Agol's fibering criterion. -/
-theorem IsVirtuallyCompactSpecial.exists_finiteIndex_isRFRS (hG : IsVirtuallyCompactSpecial G) :
-    ∃ K : Subgroup G, K.FiniteIndex ∧ IsRFRS K := by
+theorem IsVirtuallyConvexInRAAG.isVirtuallyRFRS (hG : IsVirtuallyConvexInRAAG G) :
+    IsVirtuallyRFRS G := by
+  sorry
+
+/-- README 8.3: finitely generated virtually special groups are virtually RFRS. -/
+theorem IsVirtuallyRAAGSubgroup.isVirtuallyRFRS {G : Type u} [Group G] [Group.FG G]
+    (hG : IsVirtuallyRAAGSubgroup G) : IsVirtuallyRFRS G := by
   sorry
 
 end Layer8
