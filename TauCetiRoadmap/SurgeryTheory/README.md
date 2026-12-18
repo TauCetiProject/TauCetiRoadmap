@@ -277,7 +277,7 @@ PL microbundles over a compact polyhedron P correspond to `[P, BPL(n)]`. Define 
 bundle to its Whitehead-triangulated total space (GeometricTopology §11.3, with Lashof–Rothenberg's
 triangulation of vector bundles).
 
-*Needs:* GeometricTopology §§1.6 and 11.3; TopologicalKTheory T1.6a; AlgebraicTopology §§4.7 and
+*Needs:* GeometricTopology §§1.6 and 11.3; TopologicalKTheory §T1.6a; AlgebraicTopology §§4.7 and
 8.8.
 
 **Checks.**
@@ -375,7 +375,7 @@ connected `S^q`, so its Euler class is 2-torsion in `H^q(S^q; ℤ) = ℤ`.
 ### Dependencies
 
 Layer 2 uses Layer 1, GeometricTopology §§1.5, 1.6 and 11.3, TangentialBordism §§2.1 and 5.1–5.5,
-TopologicalKTheory T1.6a, StringOrientation §2.3 and AlgebraicTopology §§4.7, 6.3 and 8.8.
+TopologicalKTheory §T1.6a, StringOrientation §2.3 and AlgebraicTopology §§4.7, 6.3 and 8.8.
 
 ## Layer 3: spherical fibrations, classifying spaces and smoothing
 
@@ -398,7 +398,7 @@ Hopf map, whose stable class η generates `π₁^s` (StableHomotopyKTheory §7.1
 three J agrees up to sign with the J of StringOrientation §2.3, which maps `π₃(O) = ℤ` onto
 `π₃^s = ℤ/24` with kernel `24ℤ`.
 
-*Needs:* §2.1; TopologicalKTheory T1.6a and T7.1; GeneralizedCohomology §2.5; StableHomotopyKTheory
+*Needs:* §2.1; TopologicalKTheory §§T1.6a and T7.1; GeneralizedCohomology §2.5; StableHomotopyKTheory
 §7.1; StringOrientation §2.3; TangentialBordism §4.3; AlgebraicTopology §§4.8 and 8.8.
 
 **Checks.**
@@ -501,7 +501,7 @@ For `i ≥ 5` the identification of `Γ_i` with the Kervaire–Milnor group `Θ_
 `Γ₅` and `Γ₆` belong to TopologicalManifolds; this section uses only `i ≤ 4`.
 
 *Needs:* §§2.1 and 3.2; GeometricTopology §§3.4 and 11.3; CerfTheory §5.3; TopologicalKTheory
-T1.6a; CharacteristicClasses §3.3; AlgebraicTopology §8.9.
+§T1.6a; CharacteristicClasses §3.3; AlgebraicTopology §8.9.
 
 **Checks.**
 
@@ -525,7 +525,7 @@ its Checks) and the J of §3.1: `π_i(G/O) = 0, ℤ/2, 0, ℤ, 0, ℤ/2` for `i 
 isomorphically onto the kernel `24ℤ` of `J : π₃(O) = ℤ → π₃^s = ℤ/24`. By §3.3,
 `π_i(G/PL) ≅ π_i(G/O)` for `i ≤ 4` and `π₅(G/PL) = 0`.
 
-*Needs:* §§3.1–3.3; TopologicalKTheory T7.1; StableHomotopyKTheory §7.1; StringOrientation §2.3.
+*Needs:* §§3.1–3.3; TopologicalKTheory §T7.1; StableHomotopyKTheory §7.1; StringOrientation §2.3.
 
 **Checks.**
 
@@ -534,7 +534,7 @@ isomorphically onto the kernel `24ℤ` of `J : π₃(O) = ℤ → π₃^s = ℤ/
 
 ### Dependencies
 
-Layer 3 uses Layers 1–2, TopologicalKTheory T1.6a and T7.1, StableHomotopyKTheory §7.1,
+Layer 3 uses Layers 1–2, TopologicalKTheory §§T1.6a and T7.1, StableHomotopyKTheory §7.1,
 StringOrientation §2.3, GeometricTopology §§3.4 and 11.3, CerfTheory §5.3, TangentialBordism §4.3,
 CharacteristicClasses §3.3, GeneralizedCohomology §§2.5 and 2.8 and AlgebraicTopology §§4.4, 4.5,
 4.8, 8.8 and 8.9.
@@ -1298,7 +1298,7 @@ normal bordism whose other end is a PL homotopy sphere of dimension at least six
 (§1.5), so the bordism closes up to a normal map over `S^i`. The maps are homomorphisms by §10.4.
 
 *Needs:* §§1.5, 3.4, 6.1, 7.6, 8.2, 8.5, 9.1, 10.3 and 10.4; IndexTheory §7.5; GeneralizedCohomology
-§§4.5 and 5.0; TopologicalKTheory T7.1; CharacteristicClasses §7.5.
+§§4.5 and 5.0; TopologicalKTheory §T7.1; CharacteristicClasses §7.5.
 
 **Checks.**
 
@@ -1337,7 +1337,7 @@ cell, that is, by `σ₁` over a disc of X.
 ### Dependencies
 
 Layer 11 uses Layers 1, 3 and 6–10, IndexTheory §7.5, GeneralizedCohomology §§4.5 and 5.0,
-TopologicalKTheory T7.1, CharacteristicClasses §7.5 and AlgebraicTopology §§8.8c, 8.9 and 8.20.
+TopologicalKTheory §T7.1, CharacteristicClasses §7.5 and AlgebraicTopology §§8.8c, 8.9 and 8.20.
 
 ## Layer 12: Shaneson's splitting
 
