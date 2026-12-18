@@ -43,7 +43,7 @@ Not statable at the pins:
   `khovanovSeidelRelations_rouquier` (§3.3), Rouquier's formula (§3.4), Hodge theory (Layer 4) and
   faithfulness (§5.2) need the graded `B_s`; the monoidal homotopy category of §3.1 is not in
   Mathlib.
-* Triply graded homology and `eulerChar_eq_ocneanuTrace` (Layer 6) need graded Hochschild homology
+* Triply graded homology and `eulerChar_eq_ocneanuTrace` (Layer 6) need graded Hochschild cohomology
   (HochschildHomologyAndHKR, KhovanovArcAlgebras) and the Rouquier complexes.
 -/
 
@@ -314,11 +314,11 @@ end Hecke
 
 section EulerCharacteristic
 
-/-- The coefficient ring `ℤ[a]((q))` of Euler characteristics (README Conventions 8). -/
-abbrev EulerRing : Type := LaurentSeries (Polynomial ℤ)
+/-- The coefficient ring `ℤ[a, a⁻¹]((q))` of Euler characteristics (README Conventions 8, §6.4). -/
+abbrev EulerRing : Type := LaurentSeries (LaurentPolynomial ℤ)
 
 /-- The variable `a` (Hochschild degree). -/
-def varA : EulerRing := HahnSeries.C Polynomial.X
+def varA : EulerRing := HahnSeries.C (LaurentPolynomial.T 1)
 
 /-- The variable `q` (internal degree). -/
 def varQ : EulerRing := HahnSeries.single 1 1
@@ -326,19 +326,22 @@ def varQ : EulerRing := HahnSeries.single 1 1
 /-- The inverse `q⁻¹`. -/
 def varQInv : EulerRing := HahnSeries.single (-1) 1
 
-/-- The unknot value `U = (1 + aq²)/(1 − q²)` (README §6.1). -/
-def unknot : EulerRing := (1 + varA * varQ ^ 2) * Ring.inverse (1 - varQ ^ 2)
+/-- The unknot value `U = (1 + q⁻²a)/(1 − q²)` (README §6.1). -/
+def unknot : EulerRing := (1 + varQInv ^ 2 * varA) * Ring.inverse (1 - varQ ^ 2)
 
-/-- The Markov parameter `z = −aq(1 − q²)/(1 + aq²)` (README §6.4). -/
+/-- The Markov parameter `z = −q⁻¹(1 − q²)/(1 + q⁻²a)` (README §6.4). -/
 def markovParam : EulerRing :=
-  -(varA * varQ) * (1 - varQ ^ 2) * Ring.inverse (1 + varA * varQ ^ 2)
+  -varQInv * (1 - varQ ^ 2) * Ring.inverse (1 + varQInv ^ 2 * varA)
 
-/-- Positive stabilization multiplies the Euler characteristic by `Uz = −aq` (README §6.4). -/
-theorem unknot_mul_markovParam : unknot * markovParam = -(varA * varQ) := by
+/-- `U z = −q⁻¹`, so positive stabilization multiplies the Euler characteristic by
+`(−q) U z = 1` (README §6.4). -/
+theorem unknot_mul_markovParam : unknot * markovParam = -varQInv := by
   sorry
 
-/-- Negative stabilization multiplies it by `U(z − (q − q⁻¹)) = q⁻¹` (README §6.4). -/
-theorem unknot_mul_markovParam_sub : unknot * (markovParam - (varQ - varQInv)) = varQInv := by
+/-- `U (z − (q − q⁻¹)) = q⁻³a`, so negative stabilization multiplies the Euler characteristic by
+`(−q)⁻¹ U (z − (q − q⁻¹)) = −q⁻⁴a` (README §6.4). -/
+theorem unknot_mul_markovParam_sub :
+    unknot * (markovParam - (varQ - varQInv)) = varQInv ^ 3 * varA := by
   sorry
 
 end EulerCharacteristic

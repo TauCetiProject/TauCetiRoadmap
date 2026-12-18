@@ -3,7 +3,8 @@
 **Summary.** Fix a Coxeter system `(W, S)` with Coxeter matrix `M` on an index set `B`, and a
 commutative ring `k`. A *realization* of `(W, S)` over `k` is a free `k`-module `X` of finite rank
 (the role of `𝔥*`) with *roots* `α_s ∈ X` and *coroots* `α_s^∨ ∈ X* = Hom_k(X, k)`, such that
-`α_s^∨(α_s) = 2` and the reflections `s(x) = x − α_s^∨(x) α_s` satisfy the relations of `W`, together
+`α_s^∨(α_s) = 2` and the reflections `s(x) = x − α_s^∨(x) α_s` satisfy the relations of `W`,
+together
 with a condition on two-colored quantum binomials for each finite `m_st` (Conventions 3). The
 polynomial ring `R = Sym_k(X)`, graded with `X` in degree `2`, carries the action of `W`; for
 `s ∈ S` the invariants `R^s` and the *Bott–Samelson bimodule* `B_s = R ⊗_{R^s} R(1)` generate, under
@@ -42,12 +43,13 @@ graded link homology. Its headline theorems are these.
   bilinear relations; Rouquier complexes are linear, and the inverse Kazhdan–Lusztig polynomials are
   positive. In positive characteristic the characters of the indecomposables define the
   `p`-canonical basis of Jensen–Williamson.
-- *Triply graded link homology* (Khovanov, Krasner, Hogancamp). For the `gl_n` realization
-  `R_n = k[x₁, …, x_n]` over any commutative ring `k`, the Hochschild homology of the Rouquier
-  complex of a braid `β ∈ B_n` has homology `HHH(β)`, a triply graded `k`-module which after the
-  normalization of §6.5 depends only on the closure of `β`; its graded Euler characteristic is
-  `U^n` times the Ocneanu trace of the image of `β` in the Hecke algebra, `U` the unknot value, and
-  so is the HOMFLYPT polynomial up to the normalization of the TypeAHeckeAlgebras roadmap.
+- *Triply graded link homology* (Khovanov, Krasner, Hogancamp). For the `gl_n` realization `R_n =
+  k[x₁, …, x_n]` (over `ℤ` in the sources, and over any commutative ring `k` by base change), the
+  Hochschild cohomology of the Rouquier complex of a braid `β ∈ B_n` has cohomology `HHH(β)`, a
+  triply graded `k`-module which after the normalization of §6.5 depends only on the closure of
+  `β`; its graded Euler characteristic is `(−q)^w U^n` times the Ocneanu trace of the image of `β`
+  in the Hecke algebra (`w` the writhe, `U` the unknot value), and after normalization it is the
+  HOMFLYPT polynomial in Hogancamp's normalization.
 
 The neighbouring roadmaps are KazhdanLusztigCombinatorics (the Kazhdan–Lusztig polynomials and the
 bar involution of a Coxeter system, consumed in Layer 1), TwoKacMoodyAlgebras (presented linear
@@ -64,7 +66,7 @@ Kazhdan–Lusztig basis, Bott–Samelson and Soergel bimodules and Soergel's the
 diagrammatic Hecke category, double leaves, the categorification and the equivalence with
 bimodules; Layer 3 the monoidal homotopy category, Rouquier complexes and the braid group action;
 Layer 4 Hodge theory, Soergel's conjecture and positivity; Layer 5 the `p`-canonical basis and
-faithfulness in finite type; Layer 6 Hochschild homology of Soergel bimodules, triply graded
+faithfulness in finite type; Layer 6 Hochschild cohomology of Soergel bimodules, triply graded
 homology, its invariance and its Euler characteristic.
 
 ## Conventions
@@ -123,8 +125,10 @@ homology, its invariance and its Euler characteristic.
    the homological shift of Mathlib. The tensor product of complexes of bimodules is
    `HomologicalComplex.mapBifunctor` with the bimodule tensor, as in Tau Ceti's
    `TauCeti.KhovanovSeidelRelations`. The Rouquier complex `F_s` has `B_s` in cohomological degree
-   `0` and `R(1)` in degree `1`, the differential being multiplication; `F_s⁻¹` has `R(−1)` in degree
-   `−1` and `B_s` in degree `0`, the differential being `1 ↦ z_s`, the canonical element of §1.2. Under `ch` (extended to complexes as the alternating sum of the characters of the terms)
+   `0` and `R(1)` in degree `1`, the differential being multiplication; `F_s⁻¹` has `R(−1)` in
+   degree
+   `−1` and `B_s` in degree `0`, the differential being `1 ↦ z_s`, the canonical element of §1.2.
+   Under `ch` (extended to complexes as the alternating sum of the characters of the terms)
    `F_s ↦ b_s − v = H_s` and `F_s⁻¹ ↦ b_s − v⁻¹ = H_s⁻¹`. Rouquier's own convention puts the
    bimodule `A` in degree `1` and uses the opposite shift; Elias–Khovanov's (Remark after the
    definition of Rouquier complexes in their §2.3) is opposite to Rouquier's. Every statement cited
@@ -260,7 +264,8 @@ For a realization satisfying Demazure surjectivity:
 - **Demazure operators.** `∂_s` is `SymmetricAlgebra.dividedDifference` for the reflection `s` of
   `X` and `ℓ = α_s` (the hypothesis `x − s(x) ∈ k ∙ α_s` is §0.1), so that
   `α_s ∂_s(f) = f − s(f)`. Tau Ceti supplies the twisted Leibniz rule
-  (`SymmetricAlgebra.dividedDifference_mul`), `∂_s² = 0` (`SymmetricAlgebra.dividedDifference_sq_zero`),
+  (`SymmetricAlgebra.dividedDifference_mul`), `∂_s² = 0`
+  (`SymmetricAlgebra.dividedDifference_sq_zero`),
   `R^s`-linearity (`SymmetricAlgebra.dividedDifference_mul_of_map_eq`) and homogeneity
   (`SymmetricAlgebra.dividedDifference_mem_homogeneousSubmodule`), which in the grading of
   Conventions 4 is degree `−2`. Define `demazure` in Suggested.lean from it. Prove
@@ -272,9 +277,11 @@ For a realization satisfying Demazure surjectivity:
   `R^s`-module with basis `{1, δ_s}`. When `2` is a unit, `δ_s = α_s/2` is the choice making the
   basis self-dual (Elias–Williamson, Soergel calculus, Remark 3.10).
 - **Frobenius extension.** The pairing `(f, g) ↦ ∂_s(fg)` is a nondegenerate `R^s`-bilinear form
-  `R × R → R^s` of degree `−2`, with dual bases `{1, δ_s}` and `{α_s − δ_s, 1}`: `∂_s(α_s − δ_s) = 1`,
+  `R × R → R^s` of degree `−2`, with dual bases `{1, δ_s}` and `{α_s − δ_s, 1}`: `∂_s(α_s − δ_s) =
+  1`,
   `∂_s(δ_s(α_s − δ_s)) = 0` because `δ_s(α_s − δ_s) = δ_s · s(δ_s)` is `s`-invariant, `∂_s(1) = 0`
-  and `∂_s(δ_s) = 1`. Hence `R ≅ Hom_{R^s}(R, R^s)` as graded `(R, R^s)`-bimodules up to the shift by
+  and `∂_s(δ_s) = 1`. Hence `R ≅ Hom_{R^s}(R, R^s)` as graded `(R, R^s)`-bimodules up to the shift
+  by
   `2`, and `R ⊗_{R^s} R` is free of rank two as a left and as a right `R`-module.
 - **Braid relations of Demazure operators.** For a realization satisfying the Abe condition and
   Demazure surjectivity, and `m = m_st` finite: if `m` is even, the alternating products of `∂_s`
@@ -361,7 +368,8 @@ Work in Tau Ceti's `CoxeterMatrix.HeckeAlgebra M (v⁻¹ − v)` over `𝒜 = La
 - the **comparison with KazhdanLusztigCombinatorics**: the ring automorphism `ι : v ↦ v⁻¹` of `𝒜`
   induces a `ι`-semilinear ring isomorphism from `CoxeterMatrix.HeckeAlgebra M (v − v⁻¹)` (the
   normalization of KazhdanLusztigCombinatorics §1.2, through Tau Ceti's
-  `CoxeterMatrix.HeckeAlgebra.regularRep` onto the algebra generated by `CoxeterSystem.heckeLeftMul`)
+  `CoxeterMatrix.HeckeAlgebra.regularRep` onto the algebra generated by
+  `CoxeterSystem.heckeLeftMul`)
   to `H`, with `T s ↦ H_s`; it intertwines the two bar involutions;
 - the **Kazhdan–Lusztig basis** (Elias–Williamson, Soergel calculus, Theorem 2.3): for each `x`
   there is a unique `b_x ∈ H` with `b̄_x = b_x` and `b_x ∈ H_x + Σ_{y ≠ x} v ℤ[v] H_y`; it is
@@ -423,7 +431,8 @@ which `k` acts centrally, objects of `TauCeti.GradedBimoduleCat k Ξ` (Conventio
   faithful realization over a field, `Hom(R_x, R_y) = 0` for `x ≠ y` and `End(R_x) = R`.
 
 *Needs:* §0.4; Tau Ceti `TauCeti.GradedBimoduleCat`, `TauCeti.GradedModuleCat.bimoduleTensor`,
-`TauCeti.GradedModuleCat.bimoduleMonoidalCategory`, `TauCeti.GradedModuleCat.bimoduleTensorShiftIso`,
+`TauCeti.GradedModuleCat.bimoduleMonoidalCategory`,
+`TauCeti.GradedModuleCat.bimoduleTensorShiftIso`,
 `TauCeti.InternalGrading.ofDecomposition`, `TauCeti.SymmetricAlgebra.gradedAlgebra`; Mathlib
 `CategoryTheory.Idempotents.Karoubi`, `CategoryTheory.Mat_`, `ObjectProperty.FullSubcategory`.
 
@@ -474,13 +483,13 @@ characteristic `≠ 2`):
   `Hom^•(B, B′) = ⊕_i Hom(B, B′(i))` is a graded free right `R`-module with
   `grk Hom^•(B, B′) = \overline{(ch_Δ B, ch_∇ B′)}`. In particular, for `B, B′ ∈ SBim`,
   `grk Hom^•(B, B′) = \overline{(ch B, \overline{ch B′})}`.
-- **Classification** (Soergel, Satz 6.15 in the arXiv numbering, cited as Satz 6.14 by
-  Elias–Williamson; Elias–Williamson, Soergel calculus, Theorem 3.14). For every `w ∈ W` there is,
-  up to isomorphism, a unique indecomposable `B_w ∈ SBim` that is a direct summand of `B_{w̲}` for
-  every reduced expression `w̲` of `w` and of no Bott–Samelson bimodule of a shorter expression;
-  it is characterized as the indecomposable summand of `B_{w̲}` in whose `Δ`-filtration a shift of
-  `R_w` occurs. Every indecomposable Soergel bimodule is isomorphic to a unique `B_w(i)`. Each
-  `B_w` is self-dual: `Hom^•_{R-}(B_w, R) ≅ B_w` as graded bimodules (Soergel, Satz 6.15).
+- **Classification** (Soergel, Satz 6.14 (i), (ii); Elias–Williamson, Soergel calculus, Theorem
+  3.14). For every `w ∈ W` there is, up to isomorphism, a unique indecomposable `B_w ∈ SBim` that
+  is a direct summand of `B_{w̲}` for every reduced expression `w̲` of `w` and of no Bott–Samelson
+  bimodule of a shorter expression; it is characterized as the indecomposable summand of `B_{w̲}`
+  in whose `Δ`-filtration a shift of `R_w` occurs. Every indecomposable Soergel bimodule is
+  isomorphic to a unique `B_w(i)`. Each `B_w` is self-dual: `Hom^•_{R-}(B_w, R) ≅ B_w` as graded
+  bimodules (Soergel, Satz 6.14 (iii)).
 - **Categorification** (Soergel, Theorem 1.10 and Theorem 5.3; Elias–Williamson, Soergel calculus,
   Theorem 3.15; Hodge theory Theorem 3.5). There is a unique `𝒜`-algebra isomorphism
   `ε : H → [SBim]` with `ε(b_s) = [B_s]`, where `[SBim]` is the split Grothendieck ring
@@ -610,7 +619,8 @@ object-adapted cellular categories here).
 
 Let `Kar(𝒟)` be the Karoubi envelope of the additive envelope of the category of formal shifts of
 `𝒟` with degree-zero morphisms (TwoKacMoodyAlgebras §0.4, one-object case), monoidal by Tau Ceti's
-`CategoryTheory.Mat_.instMonoidalCategory` and `CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`.
+`CategoryTheory.Mat_.instMonoidalCategory` and
+`CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`.
 
 - **Krull–Schmidt over complete local rings** (Elias–Williamson, Soergel calculus, Lemma 6.24). If
   `k` is a complete local ring (with the base-change clause of §2.1 supplying the double leaves
@@ -643,7 +653,8 @@ Let `Kar(𝒟)` be the Karoubi envelope of the additive envelope of the category
   one over any subring over which the realization is defined (§2.1).
 
 *Needs:* §§2.1–2.3; TwoKacMoodyAlgebras §§0.4–0.5; Tau Ceti
-`CategoryTheory.Mat_.instMonoidalCategory`, `CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`,
+`CategoryTheory.Mat_.instMonoidalCategory`,
+`CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`,
 `TauCeti.SplitK0`, `TauCeti.exists_equiv_iso_of_iso_biproduct`; Mathlib `IsAdicComplete`,
 `IsLocalRing`, `CategoryTheory.Idempotents.Karoubi`.
 
@@ -743,14 +754,41 @@ hypotheses of Layer 2):
   geometric realization over a field `k` (Rouquier's "reflection representation"), assumed faithful,
   and `2m_st` a unit in `k` whenever `m_st` is finite: for `s ≠ t` with `m_st` finite, the
   alternating products of `F_s` and `F_t` of length `m_st` are isomorphic in `K^b(SBim)`.
-- **Braid relations in type `A` over `ℤ`** (Krasner, §4, Reidemeister II and III, proved with the
-  diagrammatic calculus over `ℤ`; Elias–Krasner §2 for the setup over a field). For the `gl_n`
-  realization over `ℤ`, `F_iF_j ≃ F_jF_i` for `|i − j| ≥ 2` and `F_iF_{i+1}F_i ≃ F_{i+1}F_iF_{i+1}`
-  in `K^b(SBim)`, by explicit Gaussian eliminations; by base change (§2.1, and the base change of
-  bimodules `k ⊗_ℤ −`, exact on these free modules) the same holds over every commutative ring `k`.
-  Consequently the Rouquier complexes of the `gl_n` realization satisfy Tau Ceti's
-  `TauCeti.KhovanovSeidelRelations` for the path graph on `n − 1` vertices,
-  with `C i = F_i` and `C′ i = F_i⁻¹`.
+- **Braid relations in type `A`.** For the type `A_{n−1}` realizations write `F_i = F_{s_i}`. The
+  relations `F_iF_j ≃ F_jF_i` for `|i − j| ≥ 2` and `F_iF_{i+1}F_i ≃ F_{i+1}F_iF_{i+1}` hold in the
+  following sourced settings.
+  - Over a field of characteristic `≠ 2`, for the geometric representation of `S_n` (the `sl_n`
+    realization), in the diagrammatic category of Elias–Khovanov and hence, by their functor, in
+    Bott–Samelson bimodules: Elias–Krasner, Theorem 1 (functoriality over braid cobordisms, which
+    contains the Reidemeister II and III equivalences). Elias–Krasner §4.1 records that these
+    equivalences have integer coefficients and exist in every additive monoidal category with
+    objects `B_i` and morphisms satisfying the Elias–Khovanov relations.
+  - Over `ℤ`: Krasner, §4 (Reidemeister II and III by Gaussian elimination in the diagrammatic
+    calculus over `ℤ`), resting on the `ℤ`-linear Elias–Khovanov calculus that Elias–Krasner §4.2
+    describes without complete proofs; Hogancamp (§2.5, Definition 2.19, citing Elias–Khovanov)
+    uses the resulting
+    braid invariance for the `gl_n` realization `ℤ[x₁, …, x_n]`.
+  - Over a field in which `6` is invertible, for the `gl_n` realization: Rouquier's proof of
+    Proposition 3.2 first reduces, for each pair `s ≠ t`, to the summand complementary to
+    `V^{⟨s,t⟩}` by tensoring with the polynomial ring of `V^{⟨s,t⟩}`. For the `gl_n` realization
+    and a pair `s_i, s_j` the span of `α_i, α_j` is such a complement when `2` (for
+    `|i − j| ≥ 2`) or `3` (for `j = i + 1`) is invertible, and it is the reflection representation
+    of the rank-two parabolic, so the reduction applies verbatim.
+
+  **Base change from `ℤ`** (an argument written out here, not taken from a source). Granting the
+  relations for the `gl_n` realization over `ℤ`, they hold over every commutative ring `k`. For
+  `R_ℤ = ℤ[x₁, …, x_n]` one has `R_ℤ = R_ℤ^{s_i} ⊕ x_i R_ℤ^{s_i}` (Demazure surjectivity over `ℤ`,
+  `∂_i(x_i) = 1`), so `k ⊗_ℤ R_ℤ^{s_i} = R_k^{s_i}` and `k ⊗_ℤ (B_{x̲})_ℤ ≅ (B_{x̲})_k` compatibly
+  with tensor products, with the maps `μ` and `1 ↦ z_s`, and with the generating morphisms of §1.2.
+  Hence `k ⊗_ℤ −` is an additive monoidal functor from Bott–Samelson bimodules over `ℤ` to those
+  over `k` sending `F_i^{±1}` to `F_i^{±1}`; applied termwise it sends chain homotopies to chain
+  homotopies, so it sends homotopy equivalences over `ℤ` to homotopy equivalences over `k`. Layer 6
+  uses the relations over `k` in this form; its statements are sourced over `ℤ` and `ℚ` and
+  transported to `k` by this argument and its analogue in §6.3.
+
+  In each of these settings the Rouquier complexes satisfy Tau Ceti's
+  `TauCeti.KhovanovSeidelRelations` for the path graph on `n − 1` vertices, with `C i = F_i` and
+  `C′ i = F_i⁻¹`. No statement is made for other realizations (Scope).
 - **The action** (Rouquier, Proposition 3.4 and Theorem 3.5). In either setting, `gen s ↦ [F_s]`
   extends to a group homomorphism from `TauCeti.ArtinGroup M` to the group of isomorphism classes
   of invertible objects of `K^b(SBim)` (through `TauCeti.ArtinGroup.lift`), and to a monoidal
@@ -857,8 +895,8 @@ dominant cone up to the continuity argument used there.
   Kazhdan–Lusztig polynomial `P_{y,x}` of KazhdanLusztigCombinatorics §1.3 is nonnegative. Route:
   `ch(B_x)` has coefficients the graded ranks of the subquotients of the `Δ`-filtration, which are
   in `ℤ_{≥0}[v^{±1}]`; Soergel's conjecture identifies it with `b_x`.
-- **Positivity of structure constants** (Hodge theory, Corollary 1.2 (2)). `b_x b_y = Σ_z μ^z_{x,y} b_z`
-  with `μ^z_{x,y} ∈ ℤ_{≥0}[v^{±1}]`, from the decomposition of `B_x ⊗ B_y` into indecomposables.
+- **Positivity of structure constants** (Hodge theory, Corollary 1.2 (2)).
+  `b_x b_y = Σ_z μ^z_{x,y} b_z` with `μ^z_{x,y} ∈ ℤ_{≥0}[v^{±1}]`, from the decomposition of `B_x ⊗ B_y` into indecomposables.
 - Both statements are independent of the realization, being statements about `H`; the infinite `S`
   case reduces to finite `S` since each statement involves finitely many generators (a parabolic
   subgroup generated by the support of `x` and `y`, whose Kazhdan–Lusztig basis is the restriction).
@@ -880,7 +918,8 @@ For `𝔥_EW`, with `F_x` the minimal complex homotopy equivalent to the Rouquie
 - **Linearity** (Hodge theory, Theorem 6.9). The degree-`0` term of `F_x` is `B_x`, and for `i ≥ 1`
   the degree-`i` term is `⊕_{z < x} B_z(i)^{⊕ m_{z,i}}` with `m_{z,i} ∈ ℤ_{≥0}`.
 - **Inverse Kazhdan–Lusztig positivity** (Hodge theory, Remark 6.10). Writing
-  `H_x = Σ_z g_{z,x} b_z`, `g_{x,x} = 1` and `g_{z,x} = Σ_i (−1)^i m_{z,i} v^i`; `m_{z,i} = 0` unless
+  `H_x = Σ_z g_{z,x} b_z`, `g_{x,x} = 1` and `g_{z,x} = Σ_i (−1)^i m_{z,i} v^i`; `m_{z,i} = 0`
+  unless
   `i ≡ ℓ(x) − ℓ(z) (mod 2)`, so `(−1)^{ℓ(x)−ℓ(z)} g_{z,x} ∈ ℤ_{≥0}[v]`. Prove the comparison of
   `g_{z,x}` with the inverse Kazhdan–Lusztig polynomials `Q` of KazhdanLusztigCombinatorics §1.4,
   and deduce that their coefficients are nonnegative.
@@ -905,7 +944,8 @@ faithful.
   `SBim` for `V₀ ⊗ ℝ` is `SBim` for `𝔥_EW`, and §4.2 gives `ch(B_x) = b_x` over `ℝ`. (2) By the
   base-change clause of §2.1, `𝒟` over `ℝ` and over `K` are base changes of `𝒟` over `k₀`, and the
   local intersection forms over `ℝ` and `K` are base changes of those over `k₀`; their graded ranks,
-  ranks of matrices over `k₀`, are unchanged by field extension. By the local intersection forms of §2.4,
+  ranks of matrices over `k₀`, are unchanged by field extension. By the local intersection forms of
+  §2.4,
   the multiplicities of the indecomposables in Bott–Samelson objects of `Kar(𝒟)` are those ranks,
   so the characters of the indecomposables over `K`, over `k₀` and over `ℝ` coincide. (3) The
   equivalence of §2.5 over `K` (reflection faithful, infinite, characteristic `0`) identifies them
@@ -923,7 +963,8 @@ faithful.
   classification of §1.4. This is the form consumed by category `O`
   (Scope).
 
-*Needs:* §§1.4, 2.1, 2.4, 2.5, 4.2; KacMoody §0.1 (Cartan matrices of finite type); Mathlib `Matrix.rank`,
+*Needs:* §§1.4, 2.1, 2.4, 2.5, 4.2; KacMoody §0.1 (Cartan matrices of finite type); Mathlib
+`Matrix.rank`,
 `Module.finrank`.
 
 **Check.** Type `B₂`: the Cartan matrix has `a_st = −1`, `a_ts = −2` (`m_st = 4`), and replacing
@@ -936,7 +977,8 @@ reflections.
 ### 5.1 The `p`-canonical basis
 
 Let `Ψ` be a based root datum with Weyl group `W` (finite), as Mathlib's `RootDatum` with a
-`RootPairing.Base`, and `X^∨` its cocharacter lattice; for a commutative ring `k`, `^kV = X^∨ ⊗_ℤ k` with the simple roots and coroots is a realization over `k`
+`RootPairing.Base`, and `X^∨` its cocharacter lattice; for a commutative ring `k`, `^kV = X^∨ ⊗_ℤ
+k` with the simple roots and coroots is a realization over `k`
 (Jensen–Williamson §2, from the appendix of Elias's two-color paper). For `k` a field of
 characteristic `p ≥ 0` satisfying the hypotheses of Layer 2 (or a complete local ring `𝒪` with
 residue field `k`), let `^kB_w` be the indecomposable objects of `Kar(𝒟)` (§2.4).
@@ -982,154 +1024,212 @@ the decategorified action is faithful.
 
 ## Layer 6: triply graded link homology (SB6)
 
-Throughout this layer `k` is any commutative ring, `R_n = k[x₁, …, x_n]` is the polynomial ring of
+Throughout this layer `k` is a commutative ring, `R_n = k[x₁, …, x_n]` is the polynomial ring of
 the `gl_n` realization (§0.2), graded with `deg x_i = 2`, `SBim_n` its Soergel bimodules (§1.2,
 which needs only Demazure surjectivity, true here), and `F(β) ∈ K^b(SBim_n)` the Rouquier complex
-of a braid `β ∈ TauCeti.BraidGroup n` (§3.3, type `A` over `k`). The *reduced* variant uses the
-`sl_n` realization `R̄_n = Sym(Q ⊗ k)`, `Q` the root lattice of `A_{n−1}`, with
-`R_n = R̄_n ⊗_k k[x₁]`.
+of a braid `β ∈ TauCeti.BraidGroup n` (§3.3, type `A`). The sources for this layer work over `ℤ`
+(Krasner, Hogancamp) or over `ℚ` (Khovanov); every statement is first proved over `ℤ` and then
+transported to `k` by the base change argument of §6.3. This layer follows Hogancamp's
+conventions (Hogancamp §1.6, *Notation*, and §3.1), translated as follows.
 
-### 6.1 Hochschild homology of graded bimodules over a polynomial ring
+- *Rouquier complexes.* Hogancamp's normalization (Hogancamp, Definition 2.19) is
+  `F^H(σ_i) = F_i(−1)[1] = (B_i(−1) → R)` with `R` in cohomological degree `0`, and
+  `F^H(σ_i⁻¹) = F_i⁻¹(1)[−1] = (R → B_i(1))` with `R` in degree `0`, the shifts `(±1)` being those
+  of Conventions 4 (Hogancamp's upward shift `(1)` is the shift `(−1)` here, and his `B_i` is the
+  `B_i` here). For a braid of writhe `w`, `F^H(β) = F(β)(−w)[w]`. Under `ch` and `v ↦ q⁻¹`
+  (Conventions 8), `F^H(σ_i) ↦ −qT_i` and `F^H(σ_i⁻¹) ↦ −q⁻¹T_i⁻¹`.
+- *Gradings.* For a graded `R_n`-bimodule `M`, `HH^{i,j}(M) = Ext^j_{R_n^e}(R_n, M)_i`, the part of
+  internal degree `i` (Hogancamp, Definition 3.1, where it is written `Hom(R(i, j), M)` in his
+  shift convention). A triply graded module has Poincaré series `Σ rk q^i a^j t^h`, with `i`
+  internal, `j` Hochschild and `h` cohomological (Conventions 8).
 
-- For a graded `R_n`-bimodule `M`, `HH_j(R_n, M)` is the homology of the Koszul complex
-  `M ⊗ Λ(θ₁, …, θ_n)`, `∂θ_i = x_i ⊗ 1 − 1 ⊗ x_i` acting on `M` (HochschildHomologyAndHKR §8.2, the
-  Koszul bimodule resolution of `MvPolynomial (Fin n) k`, with §4.5, Hochschild homology as `Tor`
-  over the enveloping algebra for `k`-flat algebras); `θ_i` has internal degree `2` and Hochschild
-  degree `1`, so `HH(M) = ⊕_{i,j} HH_j(M)_i` is bigraded. The graded version, with coefficients in
-  `TauCeti.GradedBimoduleCat`, is KhovanovArcAlgebras §6.1. Prove that `HH` is an additive functor
-  from graded bimodules to bigraded `k`-modules, compatible with shifts
-  (`HH(M(1))_i = HH(M)_{i+1}`).
+### 6.1 Hochschild cohomology of graded bimodules over a polynomial ring
+
+- **Koszul complex.** For a graded `R_n`-bimodule `M`, `HH^{•,•}(M)` is the cohomology of
+  `Hom_{R_n^e}(K_n, M) = M ⊗ Λ(θ₁*, …, θ_n*)`, where `K_n` is the Koszul bimodule resolution of
+  `R_n` on the regular sequence `x_i ⊗ 1 − 1 ⊗ x_i` (HochschildHomologyAndHKR §8.2, a resolution
+  by finitely generated free `R_n^e`-modules over every `k`) and `θ_i*` has internal degree `−2` and
+  Hochschild degree `1`; the identification with `Ext` is HochschildHomologyAndHKR §4.4. Prove that
+  `HH` is an additive functor from graded bimodules to bigraded `k`-modules, compatible with the
+  internal shift.
+- **Base change.** `K_n` over `k` is `k ⊗_ℤ` of `K_n` over `ℤ`; hence for a graded
+  `R_{n,ℤ}`-bimodule `M`, `Hom_{R_{n,k}^e}(K_{n,k}, k ⊗_ℤ M) = k ⊗_ℤ Hom_{R_{n,ℤ}^e}(K_{n,ℤ}, M)`
+  as complexes, naturally in `M`.
 - **Trace property.** For graded bimodules `M, N` that are free of finite rank in each degree as
-  left and as right modules, `HH(M ⊗_{R_n} N) ≅ HH(N ⊗_{R_n} M)` naturally; via `Tor` over the
-  enveloping algebra (HochschildHomologyAndHKR §4.5) both are `Tor^{R_n^e}(M ⊗ N, R_n)`, and the
-  balanced cyclic symmetry of `R_n ⊗_{R_n^e} (M ⊗_{R_n} N)` gives the isomorphism on a free
-  resolution.
-- **Cohomology.** `HH^j(R_n, M) ≅ HH_{n−j}(R_n, M)` up to an internal shift by `2n`, since the
-  Koszul resolution is self-dual (Krasner §2.3, the remark on Hochschild homology and cohomology of
-  polynomial algebras). This translates statements in Hochschild cohomology (Hogancamp) to the
-  homological convention here.
-- **Computations.** `HH(R_n) = R_n ⊗ Λ(θ₁, …, θ_n)` with zero differential (HochschildHomologyAndHKR
-  §8.4), with Poincaré series `U^n`, `U = (1 + aq²)/(1 − q²)` in the notation of Conventions 8. For
-  `n = 2` and `B_s = R_2 ⊗_{R_2^s} R_2(1)`, `HH(R_2, B_s) ≅ HH(R_2^s, R_2)(1)` (the Hochschild
-  homology of `R_2^s = k[x₁ + x₂, x₁x₂]` with coefficients in `R_2`, by the change-of-rings
-  isomorphism for `B_s = R ⊗_{R^s} R`), with Poincaré series
-  `q⁻¹(1 + aq²)(1 + aq⁴)/(1 − q²)²`.
+  left and as right modules, `HH(M ⊗_{R_n} N) ≅ HH(N ⊗_{R_n} M)` naturally. Route: dualize to
+  Hochschild homology by the next bullet and use `Tor^{R_n^e}(M ⊗_{R_n} N, R_n)`
+  (HochschildHomologyAndHKR §4.5) and the cyclic symmetry of `R_n ⊗_{R_n^e} (M ⊗_{R_n} N)` on a
+  free resolution.
+- **Homology and cohomology.** `Hom_{R_n^e}(Λ^j, M) ≅ Λ^{n−j} ⊗_{R_n^e} M` through the perfect
+  pairing `Λ^j ⊗ Λ^{n−j} → Λ^n` of the exterior algebra on `θ₁, …, θ_n` (with `θ_i` of internal
+  degree `2`), compatibly with the Koszul differentials up to sign; so
+  `HH^j(M)_i ≅ HH_{n−j}(M)_{i+2n}`. This compares the present conventions with Khovanov's, which
+  use Hochschild homology.
+- **Computations** (Hogancamp, Proposition 3.10 (a), (b), with Corollary 3.7; (a)–(d) number the
+  four displayed isomorphisms of Proposition 3.10 in order). `HH(R_n)` is
+  `R_n ⊗ Λ(θ₁*, …, θ_n*)` with zero differential, with Poincaré series `U^n`, where
+  `U = (1 + q⁻²a)/(1 − q²)`. For `n = 2`, `HH(B_s)` has Poincaré series
+  `U · (q + q⁻³a)/(1 − q²) = q⁻⁵(a + q²)(a + q⁴)/(1 − q²)²`.
 
-*Needs:* HochschildHomologyAndHKR §§1.1, 1.3, 4.5, 8.2, 8.4; KhovanovArcAlgebras §6.1; Tau Ceti
+*Needs:* HochschildHomologyAndHKR §§1.2, 4.4, 4.5, 8.2, 8.4; KhovanovArcAlgebras §6.1; Tau Ceti
 `TauCeti.GradedBimoduleCat`; Mathlib `MvPolynomial`, `ExteriorAlgebra`.
 
 **Checks.**
 
-- `n = 1`, `M = R_1 = k[x]`: `HH_0 = k[x]`, `HH_1 = k[x] θ` with `θ` in internal degree `2`, so the
-  series is `1/(1 − q²) + aq²/(1 − q²) = U`.
-- The series of `HH(B_s)` minus `q⁻¹` times that of `HH(R_2)` is
-  `q⁻¹(1 + aq²)((1 + aq⁴) − (1 + aq²))/(1 − q²)² = −aq U`: the Euler characteristic of §6.4's
-  Check.
+- `n = 1`, `M = R_1 = k[x]`: `HH^0 = k[x]` in internal degrees `0, 2, 4, …` and
+  `HH^1 = k[x]θ*` in internal degrees `−2, 0, 2, …`, so the series is
+  `1/(1 − q²) + q⁻²a/(1 − q²) = U`.
+- The Hochschild homology of `B_s` (`n = 2`) has series `q⁻¹(1 + aq²)(1 + aq⁴)/(1 − q²)²`
+  (Koszul complex `B_s ⊗ Λ(θ₁, θ₂)`); the duality `j ↦ 2 − j`, `i ↦ i − 4` turns it into
+  `q⁻⁴a² · q⁻¹(1 + a⁻¹q²)(1 + a⁻¹q⁴)/(1 − q²)² = q⁻⁵(a + q²)(a + q⁴)/(1 − q²)²`, agreeing with
+  Hogancamp's value.
 
 ### 6.2 Triply graded homology of braids
 
-For `β ∈ TauCeti.BraidGroup n`, apply `HH` termwise to `F(β)` to obtain a bounded complex of
-bigraded `k`-modules `HH(F(β))`; its cohomology `HHH(β)` is a triply graded `k`-module (Khovanov,
-the definition before Theorem 1, over `ℚ` and for the reduced realization). Since `F(β)` is defined
-up to homotopy equivalence (§3.3) and `HH` is additive, `HHH(β)` is well defined up to isomorphism
-(Khovanov, Proposition 1). The reduced version `HHH̄(β)` uses `R̄_n`; by the Künneth formula for
-the free factor `HH(k[x₁])`, `HHH(β) ≅ HHH̄(β) ⊗_k HH(k[x₁])`, so the Poincaré series differ by the
-factor `U`.
+For `β ∈ TauCeti.BraidGroup n`, apply `HH` termwise to `F^H(β)` to obtain a bounded complex of
+bigraded `k`-modules `HH(F^H(β))`; its cohomology `HHH(β)` is a triply graded `k`-module
+(Hogancamp, Definition 3.3, over `ℤ`; Khovanov, the definition before Theorem 1, over `ℚ`, in
+Hochschild homology and for the reduced realization). Since `F^H(β)` is defined up to homotopy
+equivalence (§3.3) and `HH` is additive, `HHH(β)` is well defined up to isomorphism (Khovanov,
+Proposition 1). The reduced version `HHH̄(β)` uses the `sl_n` realization `R̄_n` (§0.2); over `ℚ`,
+`R_n = R̄_n ⊗ ℚ[x₁ + ⋯ + x_n]` with the second factor central and `W`-invariant, so
+`HHH(β) ≅ HHH̄(β) ⊗ HH(ℚ[x₁ + ⋯ + x_n])` and the Poincaré series differ by the factor `U`.
 
 *Needs:* §§3.3, 6.1.
 
-**Check.** The trivial braid on `n` strands: `F(1) = R_n`, `HHH = HH(R_n)`, Poincaré series `U^n`,
-the `n`-component unlink.
+**Check.** The trivial braid on `n` strands: `F^H(1) = R_n`, `HHH = HH(R_n)`, Poincaré series
+`U^n`, the `n`-component unlink.
 
 ### 6.3 Invariance
 
-- **Conjugation.** `HHH(αβα⁻¹) ≅ HHH(β)` for `α, β ∈ B_n`, from `F(αβα⁻¹) ≃ F(α) F(β) F(α)⁻¹` and
-  the trace property of §6.1 applied termwise to the tensor products of free bimodules.
-- **Stabilization** (Khovanov, Theorem 1 over `ℚ`; Krasner, Theorem 9, over `ℤ`; Hogancamp,
-  Proposition 3.10, over `ℤ`, in Hochschild cohomology). For `β ∈ B_n` viewed in `B_{n+1}`,
-  `HHH(β σ_n) ≅ HHH(β)` and `HHH(β σ_n⁻¹) ≅ HHH(β)` up to explicit shifts `p`, `m ∈ ℤ³` of the three
-  gradings, independent of `n` and `β`. The route is Hogancamp's partial trace
-  `Tr : C(R_{n+1}-bimod) → C(R_n-bimod)` (Hogancamp, Definition 3.5), its adjunction and
-  bilinearity (Proposition 3.6, Lemma 3.8), and the homotopy equivalences `Tr(F_n) ≃ R_n` and
-  `Tr(F_n⁻¹) ≃ R_n` up to shift (Proposition 3.10), translated to homology by §6.1. Hogancamp works
-  over `ℤ`; his argument uses only free bimodules and Gaussian elimination, and is to be written
-  out over every commutative ring `k`. Determine `p` and `m` in the conventions here; their effect
-  on Euler characteristics is multiplication by `−aq` and by `q⁻¹` (§6.4).
+- **Conjugation.** `HHH(αβα⁻¹) ≅ HHH(β)` for `α, β ∈ B_n`, from
+  `F^H(αβα⁻¹) ≃ F^H(α) F^H(β) F^H(α)⁻¹` and the trace property of §6.1 applied termwise.
+- **Stabilization over `ℤ`** (Hogancamp, Proposition 3.10 (c), (d), with Definition 3.5,
+  Proposition 3.6 and Lemma 3.8). Let `I : K^b(SBim_n) → K^b(SBim_{n+1})` be extension of scalars
+  along `R_n → R_{n+1}` (adding the strand `n + 1`), and `Tr` Hogancamp's partial trace, the total
+  complex of `N → N` (multiplication by `x_{n+1} − y_{n+1}`, internal degree `2`). Then
+  `Tr(F^H(σ_n)) ≃ R_n` and `Tr(F^H(σ_n⁻¹)) ≃ R_n` with internal degree lowered by `4` and
+  Hochschild and cohomological degrees raised by `1`; with the adjunction (Proposition 3.6) and
+  bilinearity (Lemma 3.8) of `Tr`, for every `C ∈ K^b(SBim_n)`,
+  `HHH(I(C) ⊗ F^H(σ_n)) ≅ HHH(C)` and `HHH(I(C) ⊗ F^H(σ_n⁻¹)) ≅ HHH(C)` shifted as above; on
+  Poincaré series, `P_{βσ_n} = P_β` and `P_{βσ_n⁻¹} = q⁻⁴at · P_β` (Hogancamp, the displayed
+  Markov moves before Proposition 3.10, and Corollary 3.13). Hogancamp's proof of (c) and (d)
+  takes the existence of the equivalences up to shift from Khovanov–Rozansky's Reidemeister I
+  invariance and computes the shift from (a) and (b); Krasner, §4 (Reidemeister I, with the
+  integral comparison Claim 7), proves Reidemeister I over `ℤ` directly. Write out the
+  equivalences over `ℤ` by Gaussian elimination, following Hogancamp's proof of (d).
+- **Base change to `k`.** The functor `k ⊗_ℤ −` sends `R_{n,ℤ}`, `F^H(β)_ℤ` and `I` over `ℤ` to
+  the same objects over `k` (§3.3), commutes with `Tr` (a cone of a multiplication map), and, as an
+  additive functor applied termwise, sends homotopy equivalences to homotopy equivalences. The
+  equivalences of the stabilization bullet live in the homotopy category of complexes over the
+  derived category of graded `R^e`-modules (Hogancamp §3.1); since every object involved is a
+  complex of `R^e`-modules free over `ℤ`, `k ⊗_ℤ −` agrees there with the derived functor
+  `k ⊗^L_ℤ −`, which is triangulated, so it carries these equivalences to equivalences over `k`.
+  The adjunction and bilinearity of `Tr` hold over `k` with Hogancamp's proofs, which use only
+  that `R_{n+1}^e/(x_{n+1} − y_{n+1})` is free over `R_n^e`. Hence both stabilization isomorphisms,
+  with the same shifts, hold over every commutative ring `k`.
 - **Braid invariance** is §3.3. Together with Markov's theorem (GeometricTopology §4.2, with Tau
-  Ceti's `TauCeti.MarkovEquiv`), `HHH(β)` up to the shift depends only on the closure of `β`
-  (Khovanov, Theorem 1; Hogancamp, Corollary 3.13).
+  Ceti's `TauCeti.MarkovEquiv`), `HHH(β)` up to the shift of §6.5 depends only on the closure of
+  `β` (Krasner, Theorem 9, over `ℤ`; Khovanov, Theorem 1, over `ℚ`; Hogancamp, Corollary 3.13).
 
 *Needs:* §§3.3, 6.1–6.2; GeometricTopology §4.2; Tau Ceti `TauCeti.MarkovBraid`,
 `TauCeti.MarkovEquiv`; EquivariantGlNLinkHomology §1.5 (Gaussian elimination).
 
-**Check.** `β = 1 ∈ B_1` and `σ₁ ∈ B_2` both close to the unknot; `HHH(σ₁)` has Poincaré series at
-`t = −1` equal to `−aq U` (§6.4's Check), the unknot's `U` times the factor of `p`.
+**Check.** Applying `Tr` termwise with the values of §6.1 (Hogancamp, Proposition 3.10 (a), (b)):
+`F^H(σ₁) = (B_s(−1) → R)` in degrees `−1, 0` has Euler characteristic
+`U · ((1 + q⁻²a) − q(q + q⁻³a))/(1 − q²) = U`, and `F^H(σ₁⁻¹) = (R → B_s(1))` in degrees `0, 1`
+has `U · ((1 + q⁻²a) − q⁻¹(q + q⁻³a))/(1 − q²) = −q⁻⁴a U`; these are the values `t = −1` of
+`P_{σ₁} = U` and `P_{σ₁⁻¹} = q⁻⁴at U` (both braids close to the unknot, whose series is `U`).
 
 ### 6.4 The Euler characteristic
 
-Let `χ(β) ∈ ℤ[a]((q))` be the Euler characteristic of `HHH(β)` (Conventions 8). It equals the
-alternating sum of the series of `HH(F^h(β))`, since the terms are free of finite rank in each
-bidegree over `k` for `k` a field (for general `k`, define `χ` termwise; it is independent of `k`).
+In this subsection `k` is a field. Let `χ(β) = P_β(q, a, −1) ∈ ℤ[a, a⁻¹]((q))` be the Euler
+characteristic of `HHH(β)` (Conventions 8); it is the alternating sum over cohomological degree of
+the series of the terms of `HH(F^H(β))`. The Theorem below shows that it does not depend on the
+field. In this ring
+`1 − q²` and `1 + q⁻²a = q⁻²a(1 + a⁻¹q²)` are units.
 
 - **Markov trace.** For `h ∈ H_n` in the image of `ch` (the Hecke algebra of `S_n`, Conventions 5
-  with `v ↦ q⁻¹`), let `τ_HH(h)` be the series of `HH(B)` for any `B ∈ SBim_n` with `ch(B) = h`,
-  extended linearly; well defined by §1.4 over a field of characteristic `≠ 2` and by Layer 2 in
-  general. Then `τ_HH(hh′) = τ_HH(h′h)` (trace property), `τ_HH(1) = U^n`, and
-  `τ_HH(xT_n) = −aq τ_HH(x)` for `x ∈ H_n` (partial trace of §6.3 on characters).
-- **Theorem.** With `z = −aq(1 − q²)/(1 + aq²) ∈ ℤ[a]((q))`,
-  `χ(β) = U^n · ocneanuTrace(z)(γ_n(β))`, where `γ_n` is Tau Ceti's
-  `TauCeti.InfiniteTypeAHeckeAlgebra.braidHom` and `ocneanuTrace` is
-  `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace (LaurentSeries (Polynomial ℤ)) q z`. Route:
-  `U^{−n} τ_HH` is a Markov trace with parameter `−aq/U = z` (TypeAHeckeAlgebras Conventions 3),
-  hence the Ocneanu trace by `TauCeti.InfiniteTypeAHeckeAlgebra.existsUnique_isMarkovTrace`.
-- **Stabilization constants** (`unknot_mul_markovParam`, `unknot_mul_markovParam_sub`). In the
-  notation of TypeAHeckeAlgebras §2.3, `a = z` and
-  `b = z − (q − q⁻¹) = q⁻¹(1 − q²)/(1 + aq²)`; so positive stabilization multiplies `χ` by
-  `Uz = −aq` and negative stabilization by `Ub = q⁻¹`.
+  with `v ↦ q⁻¹`), let `τ_HH(h)` be the Euler characteristic of `HH(B)` for `B ∈ SBim_n` with
+  `ch(B) = h`, extended linearly; it is well defined because `HH` is additive and `ch` is injective
+  on the split Grothendieck group (§1.4 over a field of characteristic `≠ 2`; in general apply the
+  functor `ℱ` of §2.2 to `Kar(𝒟)`, whose split Grothendieck group is `H` by §2.4).
+  Then `χ(β) = τ_HH(ch F^H(β)) = (−q)^w τ_HH(γ_n(β))`, where `w` is the writhe and `γ_n` is Tau
+  Ceti's `TauCeti.InfiniteTypeAHeckeAlgebra.braidHom`. The trace property gives
+  `τ_HH(hh′) = τ_HH(h′h)`, `τ_HH(1) = U^n`, and positive stabilization (§6.3) gives
+  `τ_HH(xT_n) = −q⁻¹ τ_HH(x)` for `x` in the image of `B_n`, which spans `H_n`.
+- **Theorem.** With `z = −q⁻¹(1 − q²)/(1 + q⁻²a)`,
+  `χ(β) = (−q)^w U^n · ocneanuTrace(z)(γ_n(β))`, where `ocneanuTrace` is
+  `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace (LaurentSeries (LaurentPolynomial ℤ)) q z`.
+  Route: `U^{−n} τ_HH` is a Markov trace with parameter `−q⁻¹/U = z` (TypeAHeckeAlgebras
+  Conventions 3), hence the Ocneanu trace by
+  `TauCeti.InfiniteTypeAHeckeAlgebra.existsUnique_isMarkovTrace`.
+- **Stabilization constants** (`unknot_mul_markovParam`, `unknot_mul_markovParam_sub`). With
+  `b = z − (q − q⁻¹)` (TypeAHeckeAlgebras §2.3), `U z = −q⁻¹` and `U b = q⁻³a`. So positive
+  stabilization multiplies `χ` by `(−q) U z = 1` and negative stabilization by
+  `(−q)⁻¹ U b = −q⁻⁴a`, matching §6.3.
+
+This normalization is the one of Hogancamp (Corollary 3.13 and the displayed Markov moves before
+Proposition 3.10); the expression through the Ocneanu trace is computed here, and the Checks below
+verify it against Hogancamp's values.
 
 *Needs:* §§1.4, 2.4, 6.1–6.3; TypeAHeckeAlgebras §2.1 (the Ocneanu trace) and Conventions 1–3;
 Tau Ceti `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace`,
 `TauCeti.InfiniteTypeAHeckeAlgebra.existsUnique_isMarkovTrace`,
-`TauCeti.InfiniteTypeAHeckeAlgebra.braidHom`; Mathlib `LaurentSeries`, `Polynomial`.
+`TauCeti.InfiniteTypeAHeckeAlgebra.braidHom`; Mathlib `LaurentSeries`, `LaurentPolynomial`.
 
 **Checks.**
 
-- `n = 2`, `β = σ₁`: `χ = [HH(B_s)] − [HH(R(1))] = −aq U` (§6.1's Check), and
-  `U² · τ(T₁) = U² z = −aq U`.
-- `β = σ₁⁻¹`: `χ = [HH(B_s)] − [HH(R(−1))]`, the term `R(−1)` in odd degree `−1`:
-  `(1 + aq²)/(1 − q²)² · (q⁻¹(1 + aq⁴) − q(1 + aq²)) = q⁻¹U`, and
-  `U² · τ(T₁⁻¹) = U²(z − q + q⁻¹) = q⁻¹ U`.
-- Skein: `χ(σ₁) − χ(σ₁⁻¹) = −aqU − q⁻¹U = (q − q⁻¹)U · (−aq − q⁻¹)/(q − q⁻¹)`; directly,
-  `U²τ(T₁ − T₁⁻¹) = (q − q⁻¹)U² = (q − q⁻¹)χ(1 ∈ B_2)`, and indeed
-  `−aqU − q⁻¹U = −U(1 + aq²)/q = −U²(1 − q²)/q = (q − q⁻¹)U²`.
+- Unknot `β = 1 ∈ B_1`: `χ = U`, Hogancamp's unknot series at `t = −1`.
+- `β = σ₁ ∈ B_2`: `(−q) U² z = U`, and `β = σ₁⁻¹`: `(−q)⁻¹ U² b = −q⁻⁴a U`, the values of §6.3's
+  Check.
+- Hopf link `β = σ₁² ∈ B_2`. Directly: `ch F^H(σ₁)² = (1 − q b_s)² = 1 + (q³ − q) b_s` (using
+  `b_s² = (q + q⁻¹) b_s`), so by §6.1
+  `χ = U² + (q³ − q) · U(q + q⁻³a)/(1 − q²) = U(U − q² − q⁻²a)`. By the Theorem, since
+  `T₁² = (q − q⁻¹)T₁ + 1`, `χ = q²U²((q − q⁻¹)z + 1)`. Both equal
+  `(a + q²)(a + q⁴ − q² + 1)/(q²(1 − q²)²)`.
 
 ### 6.5 The normalized link invariant
 
-- **Normalization.** For `β ∈ B_n` with writhe `w`, shift `HHH(β)` by
-  `−((p + m)/2)(n − 1) − ((p − m)/2) w`, with gradings in `½ℤ` (Khovanov, after Theorem 1: "by
-  introducing a fractional `½ℤ`-trigrading and a suitable shift, as in Wu"). The result `HHH(L)`
-  depends only on the closure `L` of `β`, i.e. it is constant on `TauCeti.MarkovEquiv` classes, and
-  the one-strand unknot is unshifted.
-- **Euler characteristic.** Over `S = LaurentSeries (LaurentPolynomial ℤ)` with a square root `μ` of
-  `−a⁻¹` adjoined (Mathlib `AdjoinRoot`), the normalized Euler characteristic is
-  `χ̂(L) = U · P(L)`, where `P` is Tau Ceti's `TauCeti.heckeBraidInvariant` for the Ocneanu trace
-  with parameter `z`, `λ = μ q⁻¹` and `C = U μ`: these satisfy `Cλz = 1 = Cλ⁻¹b` (TypeAHeckeAlgebras
-  §2.3) since `U μ² q⁻¹ z = U(1 − q²)/(1 + aq²) = 1` and `U q b = 1`. Hence `χ̂` is the HOMFLYPT
-  polynomial in the normalization `P(unknot) = 1`, times `U`, and satisfies
-  `λ⁻¹χ̂(L₊) − λχ̂(L₋) = (q − q⁻¹)χ̂(L₀)` (`TauCeti.MarkovBraid.heckeTrace_skein`).
+- **Normalization** (Hogancamp, Corollary 3.13). For `β ∈ B_n` with writhe `w`, the series
+  `(t^{1/2} a^{1/2} q⁻²)^{w − n} P_β` depends only on the closure of `β`. Correspondingly, shift
+  `HHH(β)` by `−2(w − n)` in internal degree and by `(w − n)/2` in Hochschild and in cohomological
+  degree, with gradings in `½ℤ`; the result `HHH(L)` depends only on the closure `L` of `β`, i.e.
+  it is constant on `TauCeti.MarkovEquiv` classes (from §6.3: positive stabilization changes
+  neither `w − n` nor `P`, and negative stabilization lowers `w − n` by `2` and multiplies `P` by
+  `q⁻⁴at`).
+- **Euler characteristic.** Let `S` be `ℤ[a, a⁻¹]((q))` with a square root `ν` of `−a` adjoined
+  (Mathlib `AdjoinRoot`); `ν` is a unit. In Hogancamp's variable `𝔞 = t^{1/2}a^{1/2}q⁻¹`,
+  specialized at `t = −1`, `𝔞 = νq⁻¹`. The normalized Euler characteristic is
+  `χ̂(L) = (νq⁻²)^{w − n} χ(β) ∈ S`. Then `χ̂(L) = C · P(L)`, where `P` is Tau Ceti's
+  `TauCeti.heckeBraidInvariant` for the Ocneanu trace with parameter `z` (§6.4), `l = −𝔞 = −νq⁻¹`
+  and `C = q²ν⁻¹U = q𝔞⁻¹U`: indeed `(νq⁻²)^{w−n} (−q)^w U^n = C^n l^w`, and the normalization
+  equations hold, `C l z = q²ν⁻¹U · (−νq⁻¹) · (−q⁻¹U⁻¹) = 1` and
+  `C l⁻¹ b = q²ν⁻¹U · (−ν⁻¹q) · q⁻³aU⁻¹ = −ν⁻²a = 1`. Hence `χ̂` takes the value `C` on the
+  unknot, which in Hogancamp's variables is `(𝔞⁻¹ − 𝔞)/(q⁻¹ − q)` (his unknot value
+  `(𝔞⁻¹ + 𝔞/t)/(q⁻¹ − q)` at `t = −1`), and satisfies
+  `−𝔞⁻¹ χ̂(L₊) + 𝔞 χ̂(L₋) = (q − q⁻¹) χ̂(L₀)` (`TauCeti.MarkovBraid.heckeTrace_skein`): it is the
+  unnormalized HOMFLYPT polynomial in Hogancamp's variables `𝔞, q`.
 - **Reduced homology.** `HHH̄(L)`, normalized the same way, has Euler characteristic `P(L)`; over
-  `ℚ` it is Khovanov–Rozansky's reduced triply graded homology (Khovanov, Theorem 1). The comparison
-  with the matrix factorization definition is outside the roadmap (Scope).
+  `ℚ` it is Khovanov–Rozansky's reduced triply graded homology up to regrading (Khovanov,
+  Theorem 1). The comparison with the matrix factorization definition is outside the roadmap
+  (Scope).
 
 *Needs:* §§6.3–6.4; TypeAHeckeAlgebras §2.3; GeometricTopology §§4.2, 4.6; Tau Ceti
-`TauCeti.heckeBraidInvariant`, `TauCeti.MarkovBraid.heckeTrace`, `TauCeti.MarkovEquiv.heckeTrace_eq`,
+`TauCeti.heckeBraidInvariant`, `TauCeti.MarkovBraid.heckeTrace`,
+`TauCeti.MarkovEquiv.heckeTrace_eq`,
 `TauCeti.MarkovBraid.heckeTrace_skein`; Mathlib `AdjoinRoot`, `LaurentSeries`.
 
 **Checks.**
 
-- `λ² = μ² q⁻² = −a⁻¹q⁻²`, which equals `b/a = (q⁻¹(1 − q²)/(1 + aq²))/(−aq(1 − q²)/(1 + aq²))`:
-  the root required by TypeAHeckeAlgebras §2.3 is the one adjoined.
-- The unknot from `σ₁ ∈ B_2` (`n = 2`, `w = 1`): `χ̂ = U · C λ z = U`, the same as from `B_1`.
+- Unknot from `B_1` (`n = 1`, `w = 0`): `χ̂ = (νq⁻²)⁻¹ U = C`. From `σ₁ ∈ B_2` (`w = 1`):
+  `χ̂ = (νq⁻²)⁻¹ U = C`. From `σ₁⁻¹` (`w = −1`): `χ̂ = (νq⁻²)⁻³ (−q⁻⁴a U) = C`, using
+  `ν² = −a`.
+- Two-component unlink (`1 ∈ B_2`): `χ̂ = (νq⁻²)⁻² U² = C²`.
+- Hopf link (`σ₁²`, `w = n = 2`): `χ̂ = χ(σ₁²) = U(U − q² − q⁻²a)`. With `a = −𝔞²q²` this is
+  `C · 𝔞(q⁻² − 1 + q² − 𝔞²)/(q⁻¹ − q)`, and the skein relation with `L₊` the Hopf link, `L₋` the
+  two-component unlink and `L₀` the unknot reads
+  `−𝔞⁻¹ χ̂(Hopf) + 𝔞 C² = (q − q⁻¹) C`, which holds.
 
 ## Scope and ownership
 
@@ -1157,9 +1257,9 @@ its invariance, normalization and Euler characteristic (Layer 6).
   Krull–Schmidt over a field and split Grothendieck groups; this roadmap uses their one-object
   case, and adds Krull–Schmidt over complete local rings (§2.4) beside it.
 - TemperleyLieb owns the one-colored algebras and projectors (via Tau Ceti), and cellular algebras.
-- HochschildHomologyAndHKR owns Hochschild homology, its `Tor` description and the Koszul
-  resolution of polynomial algebras; KhovanovArcAlgebras (PR 3776) owns the bigraded Hochschild
-  homology of internally graded algebras with graded bimodule coefficients.
+- HochschildHomologyAndHKR owns Hochschild homology and cohomology, their `Tor` and `Ext`
+  descriptions and the Koszul resolution of polynomial algebras; KhovanovArcAlgebras (PR 3776) owns
+  the bigraded Hochschild homology of internally graded algebras with graded bimodule coefficients.
 - TypeAHeckeAlgebras owns the Ocneanu trace and the normalized braid-closure invariant;
   GeometricTopology owns links, Markov's theorem and the skein-theoretic HOMFLYPT polynomial.
 - EquivariantGlNLinkHomology owns Gaussian elimination for complexes in additive categories (§1.5).
@@ -1182,8 +1282,11 @@ Kazhdan–Lusztig conjecture are owned there and are not consumed here. Equivari
 - Soergel's theorems for realizations that are not reflection faithful, such as the geometric
   representation of an infinite Coxeter group (Libedinsky's extension, cited by Elias–Williamson,
   Hodge theory Remark 3.1); Rouquier's formula (§3.4) is stated in that setting by its source.
-- Braid relations for Rouquier complexes of a general realization beyond the two settings of §3.3;
-  no source read states them at that generality.
+- Braid relations for Rouquier complexes of a general realization beyond the settings listed in
+  §3.3 (Rouquier's setting; type `A` over fields of characteristic `≠ 2`, over `ℤ`, and over any
+  `k` by the base change written out there): not yet sourced, and not a target here. The integral
+  type `A` input rests on Krasner §4, whose `ℤ`-linear diagrammatic foundations Elias–Krasner §4.2
+  sketch without complete proofs.
 - Matrix factorizations, the Khovanov–Rozansky definition of triply graded homology, its comparison
   with Layer 6 (Krasner, Claim 7), and Rasmussen's spectral sequences to `sl(N)` homology: they rest
   on a theory of graded matrix factorizations, which no roadmap owns; a roadmap for it would own
@@ -1225,10 +1328,12 @@ Kazhdan–Lusztig conjecture are owned there and are not consumed here. Equivari
   (`GroupTheory/Coxeter/Geometric/Basic.lean`); `TauCeti.ArtinGroup`, `TauCeti.ArtinGroup.gen`,
   `TauCeti.ArtinGroup.lift`, `TauCeti.ArtinGroup.exponentSum`, `TauCeti.ArtinGroup.toCoxeterGroup`
   (`GroupTheory/Coxeter/Artin.lean`); `TauCeti.BraidGroup`, `TauCeti.BraidGroup.sigma`.
-- Symmetric algebras: `SymmetricAlgebra.dividedDifference`, `SymmetricAlgebra.dividedDifference_mul`,
+- Symmetric algebras: `SymmetricAlgebra.dividedDifference`,
+`SymmetricAlgebra.dividedDifference_mul`,
   `SymmetricAlgebra.dividedDifference_sq_zero`, `SymmetricAlgebra.dividedDifference_mul_of_map_eq`,
   `SymmetricAlgebra.dividedDifference_mem_homogeneousSubmodule`, `SymmetricAlgebra.isLeftRegular_ι`
-  (`LinearAlgebra/SymmetricAlgebra/DividedDifference.lean`); `TauCeti.SymmetricAlgebra.gradedAlgebra`
+  (`LinearAlgebra/SymmetricAlgebra/DividedDifference.lean`);
+  `TauCeti.SymmetricAlgebra.gradedAlgebra`
   (`LinearAlgebra/SymmetricAlgebra/Grading.lean`).
 - Graded modules: `TauCeti.InternalGrading`, `TauCeti.InternalGrading.ofDecomposition`,
   `TauCeti.GradedModuleCat`, `TauCeti.GradedBimoduleCat`, `TauCeti.GradedModuleCat.bimoduleTensor`,
@@ -1267,9 +1372,10 @@ Layer 2 (Temperley–Lieb diagrams), §5.1 (cellular algebras), Layer 6 (Jones�
 
 ### From the HochschildHomologyAndHKR roadmap
 
-§1.1 (the Hochschild complex with bimodule coefficients), §1.3 (functoriality), §4.5 (Hochschild
-homology as `Tor` over the enveloping algebra), §8.2 (the Koszul bimodule resolution of a
-polynomial algebra), §8.4 (Hochschild homology of polynomial algebras).
+§1.2 (the Hochschild cochain complex with bimodule coefficients), §4.4 (Hochschild cohomology as
+`Ext` over the enveloping algebra), §4.5 (Hochschild homology as `Tor` over the enveloping
+algebra), §8.2 (the Koszul bimodule resolution of a polynomial algebra), §8.4 (Hochschild homology
+and cohomology of polynomial algebras).
 
 ### From the KhovanovArcAlgebras roadmap (PR 3776)
 
@@ -1304,8 +1410,7 @@ Weyl group as a Coxeter group).
 - [EK] B. Elias and M. Khovanov, *Diagrammatics for Soergel categories*, Int. J. Math. Math. Sci.
   (2010), Art. ID 978635, arXiv:0902.4700 (Theorem 1; Proposition 2.9; §2.3, Rouquier complexes).
 - [EKr] B. Elias and D. Krasner, *Rouquier complexes are functorial over braid cobordisms*, Homology
-  Homotopy Appl. 12 (2010), arXiv:0906.4761 (Theorem 1.1; the section on integral
-  coefficients).
+  Homotopy Appl. 12 (2010), arXiv:0906.4761 (Theorem 1; §4.1, §4.2).
 - [EW-Hodge] B. Elias and G. Williamson, *The Hodge theory of Soergel bimodules*, Ann. of Math. 180
   (2014), arXiv:1212.0791 (Theorems 1.1, 1.3, 1.4; Corollary 1.2; §§3.1–3.3; Remark 3.1,
   Remark 3.2; Theorem 3.6; Lemma 3.7; Lemmas 6.4, 6.5; Proposition 6.8; Theorem 6.9; Remark 6.10;
@@ -1319,11 +1424,13 @@ Weyl group as a Coxeter group).
 - [Hazi] A. Hazi, *Existence and rotatability of the two-colored Jones–Wenzl projector*,
   arXiv:2302.14476 (Theorems A, B; Corollaries C, D; Definition 5.1; Remark 5.3; §§1–2).
 - [Hog] M. Hogancamp, *Categorified Young symmetrizers and stable homology of torus links*, Geom.
-  Topol. 22 (2018), arXiv:1505.08148 (Definitions 3.1, 3.3, 3.5; Proposition 3.6;
-  Lemma 3.8; Proposition 3.10; Corollary 3.13).
+  Topol. 22 (2018), arXiv:1505.08148 (§1.6; §2.5; Definition 2.19; §3.1;
+  Definitions 3.1, 3.3, 3.5; Proposition 3.6; Corollary 3.7; Lemma 3.8; Proposition 3.10;
+  Corollary 3.13).
 - [Jensen] L. T. Jensen, *The 2-braid group and Garside normal form*, Math. Z. 286 (2017),
   arXiv:1505.05353 (Theorem 1.9; Lemma 1.12; §3; Theorem 5.18; Corollary 5.19, arXiv numbering).
-- [JW] L. T. Jensen and G. Williamson, *The p-canonical basis for Hecke algebras*, in Categorification
+- [JW] L. T. Jensen and G. Williamson, *The p-canonical basis for Hecke algebras*, in
+Categorification
   and higher representation theory, Contemp. Math. 683 (2017), arXiv:1510.01556
   (Definitions 3.2, 3.3; Lemma 3.4; Lemma 4.1; Proposition 4.2; Lemma 4.3).
 - [Kh] M. Khovanov, *Triply-graded link homology and Hochschild homology of Soergel bimodules*,
@@ -1332,9 +1439,11 @@ Weyl group as a Coxeter group).
   Art. ID 896879, arXiv:0910.1790 (Claim 7; Lemma 8; Theorem 9, arXiv numbering; §2.3; §4).
 - [LW] N. Libedinsky and G. Williamson, *Standard objects in 2-braid groups*, Proc. Lond. Math. Soc.
   108 (2014), arXiv:1205.4206 (Theorem 1.1).
-- [Rou] R. Rouquier, *Categorification of the braid groups*, arXiv:math/0409593 (§3: Proposition 3.2,
+- [Rou] R. Rouquier, *Categorification of the braid groups*, arXiv:math/0409593 (§3: Proposition
+3.2,
   Lemma 3.3, Proposition 3.4, Theorems 3.5, 3.7, Conjecture 3.8, Remark 3.9).
-- [Soe] W. Soergel, *Kazhdan–Lusztig-Polynome und unzerlegbare Bimoduln über Polynomringen*, J. Inst.
+- [Soe] W. Soergel, *Kazhdan–Lusztig-Polynome und unzerlegbare Bimoduln über Polynomringen*, J.
+Inst.
   Math. Jussieu 6 (2007), arXiv:math/0403496 (Definitions 1.5, 1.7; Beispiel 1.8;
   Theorem 1.10; Vermutung 1.13; Proposition 2.1; Theorem 5.3; Propositions 5.7, 5.9;
-  Theorem 5.15; Satz 6.15; Bemerkung 6.16; arXiv numbering).
+  Theorem 5.15; Satz 6.14; Bemerkung 6.16; arXiv numbering).
