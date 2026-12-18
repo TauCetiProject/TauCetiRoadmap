@@ -1327,7 +1327,7 @@ The D = 5 record gives e = 14, K² = −2 and χ = 1. An incorrect order-five pa
 
 ### Dependencies
 
-Layers 1–3; SchemeAndStackFoundations §§5.9–5.10; ComplexKahlerGeometry K6.0–K6.1 and K7.2; ComplexComparisonPartII §§C1.9 and C5.5. Siegel’s value uses only the arithmetic suppliers in §4.2.
+Layers 1–3; SchemeAndStackFoundations §§5.9–5.10; ComplexKahlerGeometry §§K6.0–K6.1 and K7.2; ComplexComparisonPartII §§C1.9 and C5.5. Siegel’s value uses only the arithmetic suppliers in §4.2.
 
 ## Layer 5: surface-classification inputs
 
