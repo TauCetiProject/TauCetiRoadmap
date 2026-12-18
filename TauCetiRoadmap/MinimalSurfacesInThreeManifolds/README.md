@@ -20,15 +20,15 @@ The headline theorems are these.
 - *Minimal spheres* (Sacks–Uhlenbeck). In a closed Riemannian manifold `N`, `π₂(N)` is
   generated as a `ℤ[π₁(N)]`-module by classes of conformal branched minimal spheres, each of
   least energy in its homotopy class.
-- *Incompressible minimal surfaces* (Schoen–Yau, Sacks–Uhlenbeck). If `Σ` is a closed surface
-  with `χ(Σ) ≤ 0` and `f : Σ → N` is a continuous map into a closed Riemannian manifold that is
+- *Incompressible minimal surfaces* (Schoen–Yau, Sacks–Uhlenbeck). If `Σ` is a closed orientable
+  surface with `χ(Σ) ≤ 0` and `f : Σ → N` is a continuous map into a closed Riemannian manifold that is
   injective on `π₁`, there is a branched minimal immersion inducing the same homomorphism on
   `π₁` (up to conjugacy) and of least area among such maps. As a consequence, a closed
   Riemannian three-manifold of positive scalar curvature has no subgroup of `π₁` isomorphic to
   the fundamental group of a closed surface of non-positive Euler characteristic.
 - *Embeddedness* (Meeks–Yau). In a compact three-manifold with weakly mean-convex boundary, a
   least-area disc spanning a curve of the boundary is embedded, and two such discs with disjoint
-  boundaries are disjoint or equal; least-area spheres are embedded or double cover embedded
+  boundaries are disjoint; least-area spheres are embedded or double cover embedded
   projective planes. Hence the equivariant Dehn's lemma, loop theorem and sphere theorem: for a
   finite group acting smoothly on the manifold, the essential disc or sphere can be chosen with
   every translate equal to it or disjoint from it.
@@ -38,16 +38,16 @@ The headline theorems are these.
   multiplicities. A closed incompressible surface other than a sphere in an irreducible such
   manifold is isotopic to an embedded least-area minimal surface, to the boundary of a regular
   neighbourhood of a one-sided least-area surface, or to a component of the boundary.
-- *Least-area maps are embeddings* (Freedman–Hass–Scott). A least-area map of a closed surface
-  that is injective on `π₁` and homotopic to an embedding is an embedding or a double cover of
-  an embedded one-sided surface. The equivariant form gives least-area surfaces in closed
-  hyperbolic orbifolds, through finite manifold covers.
-- *Cusped hyperbolic manifolds* (Ruberman; Collin–Hauswirth–Mazet–Rosenberg). In a complete
-  finite-volume hyperbolic three-manifold, every incompressible surface of finite type, closed
-  or properly embedded, that is not a fibre or semi-fibre is properly isotopic to a least-area
-  minimal surface or to the boundary of a regular neighbourhood of a one-sided one; every
-  properly immersed minimal surface of finite topology has finite total curvature and ends
-  asymptotic to totally geodesic cusps.
+- *Least-area maps are embeddings* (Freedman–Hass–Scott). A least-area map of a closed orientable
+  surface that is injective on `π₁` and homotopic to an embedding is an embedding or a double cover of
+  an embedded one-sided surface. The equivariant form gives least-area two-sided surfaces in
+  closed hyperbolic orbifolds, through finite manifold covers.
+- *Cusped hyperbolic manifolds* (Collin–Hauswirth–Mazet–Rosenberg). In an orientable complete
+  finite-volume hyperbolic three-manifold, every orientable incompressible surface of finite
+  topology other than a sphere or a torus, closed or properly embedded, that is non-separating,
+  or more generally that does not bound a twisted `I`-bundle, is isotopic to an embedded
+  least-area minimal surface; every properly immersed minimal surface of finite topology has
+  finite total curvature and ends asymptotic to totally geodesic cusp ends.
 - *Min-max* (Simon–Smith). Every closed Riemannian three-manifold contains a closed embedded
   minimal surface realizing the width of any saturated family of sweep-outs, and every
   Riemannian three-sphere contains an embedded minimal two-sphere.
@@ -91,15 +91,17 @@ cusped hyperbolic manifolds. Layer 10 is the Simon–Smith min-max theory.
   `H = ⟨H⃗, ν_in⟩ = 2 · TauCeti.boundaryMeanCurvature`; the unit sphere bounding the unit ball
   has `H = 2`.
 - **Weakly mean-convex boundary.** `∂M` is *weakly mean convex* if `H ≥ 0` at every boundary
-  point, and *strictly mean convex* if `H > 0`; these are MeanCurvatureFlowDictionary §6.1's
-  weak mean convexity and `IsMeanConvex` for a Riemannian manifold with boundary. A closed
+  point, and *strictly mean convex* if `H > 0`. Strict mean convexity is
+  MeanCurvatureFlowDictionary §6.1's `IsMeanConvex`, consumed; weak mean convexity is §1.1's
+  `IsWeaklyMeanConvex`, which agrees with the weak mean convexity of MeanCurvatureFlowDictionary
+  §6.1's prose. A closed
   manifold has weakly mean-convex boundary vacuously. The phrase *mean-convex ambient* means a
   compact Riemannian three-manifold whose boundary, possibly empty, is weakly mean convex.
 - **Surfaces.** A surface `Σ` is a compact smooth two-manifold, possibly with boundary,
   possibly nonorientable, not necessarily connected unless stated. A *Riemann surface* is a
-  surface with a conformal structure (PseudoholomorphicCurveAnalysis §2.4 for the oriented case);
-  a nonorientable surface carries a *dianalytic* structure, read as a conformal structure on its
-  orientation double cover `Σ̃` for which the deck involution `τ` is antiholomorphic. The Euler
+  connected oriented surface with a conformal structure (PseudoholomorphicCurveAnalysis §2.4),
+  and a branched minimal immersion of a Riemann surface is MinimalSurfaces §6.3b's notion, which
+  is defined for maps from a Riemann surface, not only from open subsets of `ℝ²`. The Euler
   characteristic is Tau Ceti's `TauCeti.eulerChar`, and the genus of a closed connected
   orientable surface is defined by `χ = 2 − 2γ`, as in MinimalSurfaces.
 - **Maps and their size.** For a map `u : Σ → N` of class `W^{1,2}` (§2.1) the *energy* is
@@ -109,8 +111,9 @@ cusped hyperbolic manifolds. Layer 10 is the Simon–Smith min-max theory.
   area is its two-dimensional Riemannian area.
 - **Surfaces in `M`.** An *embedded surface* in `M` is the image of a smooth embedding of a
   surface; a *properly embedded* one meets `∂M` exactly in its boundary, transversally. It is
-  *two-sided* if its normal bundle is trivial and *one-sided* otherwise (RiemannianGeometry
-  R7.9). An embedded surface `S` other than a sphere is *incompressible* if the inclusion is
+  *two-sided* if its normal bundle is trivial and *one-sided* otherwise (for closed surfaces this
+  is RiemannianGeometry R7.9; for properly embedded surfaces with boundary it is the same
+  definition, proved here to agree with the existence of a unit normal field). An embedded surface `S` other than a sphere is *incompressible* if the inclusion is
   injective on `π₁` of every component: Tau Ceti's `TauCeti.IsIncompressible`. A map `f : Σ → N`
   is *`π₁`-injective* if `π₁(Σ, x) → π₁(N, f(x))` is injective for every `x`. An embedded sphere
   is *essential* if it is not homotopic to a constant map.
@@ -133,18 +136,23 @@ cusped hyperbolic manifolds. Layer 10 is the Simon–Smith min-max theory.
 
 ### 1.1 Weakly mean-convex boundary
 
-Define weak and strict mean convexity of `∂M` as in the Conventions, by
-`0 ≤ TauCeti.boundaryMeanCurvature q` (respectively `<`) for every boundary point `q`, and prove
-their basic properties: both are invariant under isometries and under scaling of the metric by a
+Define `IsWeaklyMeanConvex M` by `0 ≤ TauCeti.boundaryMeanCurvature q` for every boundary point
+`q`. MeanCurvatureFlowDictionary (open, pull request #6329) §6.1 defines strict mean convexity as
+`IsMeanConvex` (`0 < TauCeti.boundaryMeanCurvature q` for every `q`) and names weak mean convexity
+(`H ≥ 0`) only in prose; this roadmap owns the Lean predicate for the weak notion, states that it
+agrees with that prose, and proves `IsMeanConvex M → IsWeaklyMeanConvex M`. A named predicate
+rather than the one-line bound is used because weak mean convexity is a hypothesis of almost every
+theorem of Layers 1–8. Prove the basic properties of both notions: both are invariant under isometries and under scaling of the metric by a
 positive constant; strict mean convexity is open in the `C²` topology of metrics on compact `M`;
 a compact domain with smooth boundary in a Riemannian three-manifold, read as a Riemannian
 manifold with boundary (RiemannianManifoldsWithConvexBoundary §3.1), has strictly convex
 boundary in the sense of RiemannianManifoldsWithConvexBoundary §2.1 only if it has strictly
 mean-convex boundary. Prove the product formula: for a closed surface `F` with metric `h` and
 a smooth function `φ` on `[0, 1]`, the boundary of `F × [0, 1]` with metric `dt² + e^(2φ(t)) h`
-has `H = 2φ'(0)` on `F × {0}` and `H = −2φ'(1)` on `F × {1}`.
+has `H = −2φ'(0)` on `F × {0}` and `H = 2φ'(1)` on `F × {1}` (for the unit ball, written as
+`dt² + (1 − t)² g_(S²)` near the boundary sphere `t = 0`, this gives `H = 2`).
 
-*Needs:* MeanCurvatureFlowDictionary §6.1; RiemannianManifoldsWithConvexBoundary §1.4, §1.5,
+*Needs:* MeanCurvatureFlowDictionary §6.1 (`IsMeanConvex`); RiemannianManifoldsWithConvexBoundary §1.4, §1.5,
 §2.1, §3.1; Tau Ceti `TauCeti.boundaryMeanCurvature`, `TauCeti.boundaryPrincipalCurvatures`,
 `TauCeti.inwardUnitNormal`.
 
@@ -168,15 +176,19 @@ surface, smooth up to `∂Σ`. If `u(p) ∈ ∂M` for an interior point `p` of `
 contained in a component of `∂M` on which `H ≡ 0`; in particular, if `∂M` is strictly mean
 convex, `u` maps the interior of `Σ` into the interior of `M`. Prove the same for a smooth
 embedded minimal surface with boundary, and the one-sided form at the boundary of the surface:
-if `u(∂Σ) ⊂ int M`, then `u(Σ) ⊂ int M` unless `u(Σ)` lies in a component of `∂M`. Route: at a
-regular point of `u` write the image and `∂M` as graphs over the common tangent plane; the
-difference satisfies a uniformly elliptic inequality and the strong maximum principle of
-GeometricCurrents G6.1 for smooth minimal hypersurfaces, in its comparison form for a supersolution
-(the boundary of `M`, with `H ≥ 0`), applies; at a branch point of order `k`, the factorization
+if `u(∂Σ) ⊂ int M`, then `u(Σ) ⊂ int M` unless `u(Σ)` lies in a component of `∂M`. Route, proved
+here (the comparison in MinimalSurfaces §3.2 and GeometricCurrents G6.1 is between two minimal
+hypersurfaces, and has no supersolution form): at a regular point of `u` write the image and `∂M`
+as graphs `w` and `b` over the common tangent plane in normal coordinates, `w ≥ b` on the side of
+`M`; the minimal-surface operator `Q` gives `Q(w) = 0` and `Q(b) ≤ 0` (the sign of `H ≥ 0` for the
+inward normal), and the difference `w − b ≥ 0`, vanishing at the touching point, satisfies a
+linear uniformly elliptic inequality `L(w − b) ≤ 0` with bounded coefficients obtained by the
+mean value theorem; the strong maximum principle and the Hopf lemma of PDE §3.2 give `w ≡ b`
+near the point, so the coincidence set is open and closed; at a branch point of order `k`, the factorization
 `u_z = z^k ψ` of MinimalSurfaces §6.3b and the comparison on the sheets of the image near `p`
 reduce to the regular case.
 
-*Needs:* §1.1; MinimalSurfaces §3.2, §6.3b; GeometricCurrents G6.1; PDE §3.2.
+*Needs:* §1.1; MinimalSurfaces §6.3b; PDE §3.2.
 
 **Checks.**
 
@@ -220,8 +232,8 @@ isometric embedding onto a compact domain, contained in a complete Riemannian th
 
 1. `N ∖ int M` is a product collar `∂M × [0, ∞)`, with `∂M × {0} = ∂M`, whose leaves
    `∂M × {t}`, `t > 0`, are strictly mean convex as seen from `M ∪ ∂M × [0, t]`;
-2. on `∂M × [1, ∞)` the metric is `dt² + e^(2(t − 1)) h₁` for the metric `h₁` of the leaf at
-   `t = 1`, so that `N` has bounded curvature and injectivity radius bounded below;
+2. on `∂M × [1, ∞)` the metric is `dt² + e^(2(t − 1)) h₁`, where `h₁` is the metric that the
+   collar metric built in the route below induces on the leaf at `t = 1`, so that `N` has bounded curvature and injectivity radius bounded below;
 3. for `K_s = M ∪ ∂M × [0, s]` and `s ≥ 1`, there is a `1`-Lipschitz retraction `N → K_s`
    homotopic to the identity, and for every `δ > 0` a smooth embedding `N → K_(s+δ)`, isotopic to
    the identity and equal to it on `K_s`, that is `1`-Lipschitz;
@@ -255,27 +267,35 @@ flaring-end maps; item 4 is §1.3 applied to `f = t` on the collar.
 ### Dependencies
 
 RiemannianManifoldsWithConvexBoundary Layers 1–3; MeanCurvatureFlowDictionary §6.1;
-MinimalSurfaces §3.2 and §6.3b; GeometricCurrents G6.1. Layers 3–10 use §1.4 to pass from closed
+MinimalSurfaces §6.3b; PDE §3.2. Layers 3–10 use §1.4 to pass from closed
 to mean-convex ambients.
 
 ## Layer 2: finite-energy maps of surfaces
 
 Throughout this layer `N` is a Riemannian manifold of dimension `n ≥ 2` without boundary,
 `K ⊂ N` a compact set, and `ι : U → ℝ^k` a smooth embedding of a relatively compact open
-neighbourhood `U` of `K`, with a smooth nearest-point retraction `ϖ` from a tubular
-neighbourhood of `ι(U)` (RiemannianGeometry R6). When `N` is closed, `K = N`.
+neighbourhood `U` of `K` that is retractive in the sense of SobolevMapsBetweenManifolds §9.2,
+with retraction `ϖ` defined on an open neighbourhood of `ι(U)`; one is given by Whitney embedding
+of a compact smooth domain containing `Ū` and the nearest-point retraction of its tubular
+neighbourhood (GeometricTopology Layer 1). When `N` is closed, `K = N`.
 
 ### 2.1 Sobolev maps of a Riemann surface into a compact set
 
 For a compact Riemann surface `Σ`, possibly with boundary, and `1 ≤ p < ∞`, define
 `W^{1,p}(Σ, K)` as the set of `u ∈ W^{1,p}(Σ; ℝ^k)` with `u(x) ∈ ι(K)` almost everywhere,
 normed from `ℝ^k`, and prove that it does not depend on `ι`: two embeddings give the same set
-and equivalent topologies. On the interior it is SobolevMapsBetweenManifolds §10.1's extrinsic
-space; for `p > 2` its members are continuous (Morrey) and it is a smooth Banach manifold whose
+and equivalent topologies. It is the analogue, for a compact source with boundary and a compact
+subset of the target, of SobolevMapsBetweenManifolds §10.1's extrinsic space, which needs a
+compact boundaryless source; for `p > 2` its members are continuous (Morrey) and it is a smooth Banach manifold whose
 tangent space at `u` is `W^{1,p}(Σ, u*TN)`. Prove: the energy `E(u) = ½ ∫ |du|²_g` depends only
 on the conformal class of `Σ` and on the metric of `N`, not on `ι`; `A(u) ≤ E(u)`, with equality
 exactly when `u` is weakly conformal, `|u_x| = |u_y|` and `⟨u_x, u_y⟩ = 0` almost everywhere in
-every conformal coordinate; for every `u` and every `ε > 0` there is a smooth conformal
+every conformal coordinate. The energy and area on `Σ` are glued from charts: on a conformal
+chart `φ : V → ℝ²` of `Σ` and the restriction of `u` to `V`, they are Tau Ceti's
+`TauCeti.mapDirichletEnergyOn` and `TauCeti.parametricAreaOn` of `u ∘ φ⁻¹` on `φ(V)`, which are
+invariant under conformal changes of chart; for a finite cover by conformal charts and a
+subordinate measurable partition `{V_i}`, `E(u) = Σ_i E(u|_(V_i))` and likewise for `A`,
+independently of the cover and partition. Prove: for every `u` and every `ε > 0` there is a smooth conformal
 structure on `Σ`, in the same topological class, for which `E(u) ≤ A(u) + ε`, and for Lipschitz
 `u` on the disc there is a reparametrization by a homeomorphism of the disc with this property
 (the Morrey `ε`-conformality lemma). On a chart these quantities are Tau Ceti's
@@ -296,8 +316,8 @@ RiemannianGeometry R6; RiemannianGeometry/Surfaces §5.1; PseudoholomorphicCurve
 
 ### 2.2 Traces, weak compactness and the Courant–Lebesgue lemma
 
-Prove, for `Σ` with boundary: every `u ∈ W^{1,2}(Σ, K)` has a trace in `H^{1/2}(∂Σ; ℝ^k)` with
-values in `ι(K)` almost everywhere; `W^{1,2}(Σ, K)` is weakly sequentially closed in
+Prove, for `Σ` with boundary: every `u ∈ W^{1,2}(Σ, K)` has a trace in `L²(∂Σ; ℝ^k)` (PDE §1.6)
+with values in `ι(K)` almost everywhere; `W^{1,2}(Σ, K)` is weakly sequentially closed in
 `W^{1,2}(Σ; ℝ^k)`, `E` is weakly lower semicontinuous, and bounded sequences have weakly
 convergent subsequences converging strongly in `L²`. Prove the *Courant–Lebesgue lemma*: for
 `u ∈ W^{1,2}(D, K)` on the unit disc, `p ∈ D̄` and `0 < δ < 1`, there is `ρ ∈ (δ, √δ)` with
@@ -326,11 +346,14 @@ domain (`d/dt E(u ∘ φ_t) = 0` for flows `φ_t` of smooth vector fields tangen
 `Φ(u)` holomorphic in the weak sense, hence holomorphic, and real on `∂Σ` in a conformal
 coordinate of a half-disc. Deduce: on the disc and on the sphere such a map is weakly conformal;
 on a closed surface of genus `γ ≥ 1` it is weakly conformal if moreover it is stationary for
-variations of the conformal structure, since `Φ(u)` is then `L²`-orthogonal to every holomorphic
-quadratic differential, the cotangent space of Teichmüller space at the conformal structure.
+variations of the conformal structure. For the last, prove the first-variation formula: for a
+smooth family of conformal structures with Beltrami differential `μ` at `t = 0` (TeichmullerGeometry
+§0.1's carrier `A^(0,1)(X, T_X)`), `d/dt E(u)|_(t=0) = −2 Re ∫_Σ Φ(u) μ`, the integrand being the
+natural pairing of a quadratic differential with a Beltrami differential; choosing
+`μ = ρ⁻¹ Φ̄`, `Φ̄` the conjugate of `Φ(u)`, for a conformal metric `ρ |dz|²` gives `∫ ρ⁻¹ |Φ(u)|² = 0`, so `Φ(u) = 0`.
 
 *Needs:* §2.1; PseudoholomorphicCurveAnalysis §2.4, §3.2; MinimalSurfaces §6.3b;
-ComplexCurveModuli §0.2.
+TeichmullerGeometry §0.1.
 
 **Checks.**
 
@@ -352,11 +375,12 @@ singularities*: a smooth harmonic map of finite energy on a punctured disc exten
 across the puncture; (iv) a nonconstant harmonic map of the sphere has energy at least `ε₀`;
 (v) a smooth weakly conformal harmonic map is constant or a branched minimal immersion in the
 sense of MinimalSurfaces §6.3b, and its area equals its energy. Route for (i) and (iii):
-the Bochner inequality `Δ|du|² ≥ −C|du|⁴` and the mean value inequality of MinimalSurfaces §3.5,
-as in Sacks–Uhlenbeck [SU1, §3]; for (ii), Morrey's lemma on Dirichlet growth with
+the Bochner inequality `Δ|du|² ≥ −C|du|⁴` and the mean value inequality for subharmonic functions
+(PDE §3.1),
+as in Sacks–Uhlenbeck [SU1, the section on ε-regularity]; for (ii), Morrey's lemma on Dirichlet growth with
 PDE §1.7.
 
-*Needs:* §§2.1–2.3; PDE §1.7, §3.2, §4.1, §5.1; MinimalSurfaces §3.5, §6.3b.
+*Needs:* §§2.1–2.3; PDE §1.7, §3.1, §3.2, §4.1, §5.1; MinimalSurfaces §6.3b.
 
 **Checks.**
 
@@ -370,8 +394,8 @@ PDE §1.7.
 ### Dependencies
 
 Layer 1 only through the choice of `K`. SobolevMapsBetweenManifolds Layers 4, 5 and 10;
-PDE Layers 1, 2 and 4; PseudoholomorphicCurveAnalysis §2.4 and §3.2; MinimalSurfaces §3.5 and
-§6.3b; Surfaces §5.1; ComplexCurveModuli §0.2 (§2.3). Poincare3D §9.2, §9.3 and §9.5 build their
+PDE Layers 1, 2 and 4; PseudoholomorphicCurveAnalysis §2.4 and §3.2; MinimalSurfaces
+§6.3b; Surfaces §5.1; TeichmullerGeometry §0.1 (§2.3). Poincare3D §9.2, §9.3 and §9.5 build their
 own Sobolev compactness and harmonic replacement for their special cases; this layer is the
 general theory of the same objects.
 
@@ -381,12 +405,16 @@ general theory of the same objects.
 
 Let `N` be closed of dimension `n ≥ 3`, or a mean-convex ambient (`n = 3`), and let `Γ ⊂ N` be
 a rectifiable Jordan curve that is null-homotopic in `N` (in `M`, for a mean-convex ambient).
-Let `𝒟(Γ)` be the set of `u ∈ W^{1,2}(D, N)` whose trace is a weakly monotone parametrization of
-`Γ`. Prove (Douglas, Radó, Morrey [Morrey, Theorem 1.1 and §§4–6]): `𝒟(Γ)` is nonempty, and
+Let `𝒟(Γ)` be the set of `u ∈ W^{1,2}(D, K)` (§2.1, with `K = N` for closed `N` and `K = K₂` of
+§1.4 for a mean-convex ambient) whose `L²` trace on `∂D` (§2.2) has a continuous representative
+that is a *weakly monotone parametrization* of `Γ`: a continuous surjection `∂D → Γ` that is a
+uniform limit of homeomorphisms `∂D → Γ` of one fixed orientation. Prove (Douglas, Radó, Morrey
+[Morrey, the existence theorem for Plateau's problem in a homogeneously regular Riemannian
+manifold]): `𝒟(Γ)` is nonempty, and
 there is `u ∈ 𝒟(Γ)` with `E(u) = A(u) = inf_(𝒟(Γ)) A = inf_(𝒟(Γ)) E`; `u` is continuous on
 `D̄`, weakly conformal, harmonic in the interior and its trace is a homeomorphism onto `Γ`. The
 infimum equals the infimum of areas of Lipschitz discs spanning `Γ`, so it is Poincare3D §9.2's
-filling area `Fill_g(Γ)` for a `C¹` parametrization of `Γ`. Route: minimize `E` over `𝒟(Γ)` with
+filling area `Fill_g(Γ)` when `Γ` is a `C¹` curve. Route: minimize `E` over `𝒟(Γ)` with
 the three-point normalization; §2.2 gives compactness of a minimizing sequence and continuity of
 the trace of the limit; minimization of `E` over all reparametrizations of the domain gives
 weak conformality by §2.3; §2.1 converts least energy into least area; for a mean-convex ambient
@@ -394,17 +422,16 @@ pass through §1.4. No assumption on `π₂(N)` is needed, because the class `�
 homotopy class: energy lost to bubbles in a minimizing sequence only lowers the limit.
 Poincare3D §9.3's disc existence is the case of a closed `M` with `π₂(M) = 0` and a `C²` curve.
 
-*Needs:* §2.1, §2.2, §2.3, §1.4; Poincare3D §9.2; GeometricCurrents G5 (Checks).
+*Needs:* §2.1, §2.2, §2.3, §1.4; Poincare3D §9.2.
 
 **Checks.**
 
 - Comparison with GeometricCurrents G5: for a Jordan curve `Γ ⊂ ℝ³` the current `u_#[D]` of the
   least-area disc is an integral filling of `[Γ]`, so the mass of G5's minimizing integral filling
-  is at most `inf_(𝒟(Γ)) A`. The inequality can be strict: an unknotted curve of Almgren–Thurston
-  [AT] bounds no embedded surface of genus less than two inside its convex hull, where the
-  minimizing filling lies and is an embedded surface, so that filling is not the current of a disc
-  and the disc problem is not G5's problem.
-
+  is at most `inf_(𝒟(Γ)) A`. (The inequality can be strict, by the unknotted curves of
+  Almgren–Thurston [AT], which bound no embedded surface of genus less than two in their convex
+  hull; making this precise needs Hardt–Simon boundary regularity of the minimizing current, which
+  no supplier provides, so the Check records only the inequality.)
 - A round circle of radius `r` in `ℝ³` (or in a small convex ball of `N`): the flat disc,
   of area `πr²`.
 - A great circle of the round `S³` bounds two hemispheres of a great sphere, each of area
@@ -456,7 +483,7 @@ Layers 1–2; Poincare3D §9.2 (comparison); MinimalSurfaces §6.3b, §6.3d; PDE
 
 For `α > 1` and a closed Riemann surface `Σ`, define on `W^{1,2α}(Σ, N)`, `N` closed, the
 `α`-energy `E_α(u) = ½ ∫_Σ (1 + |du|²)^α dμ` for a fixed metric of the conformal class. Prove
-[SU1, §2]: `W^{1,2α}(Σ, N)` is a smooth Banach manifold of continuous maps whose connected
+[SU1, the section on the α-energy]: `W^{1,2α}(Σ, N)` is a smooth Banach manifold of continuous maps whose connected
 components are exactly the homotopy classes of continuous maps `Σ → N`; `E_α` is `C²` on it,
 coercive and weakly lower semicontinuous; every homotopy class contains a minimizer of `E_α`, by
 the direct method (a minimizing sequence is bounded in `W^{1,2α}`, a subsequence converges weakly
@@ -473,16 +500,22 @@ Euler–Lagrange system; and `E_α(u) → E(u) + ½ Area(Σ)` as `α ↓ 1` for 
 
 ### 4.2 Uniform estimates and convergence as `α ↓ 1`
 
-Prove the uniform `ε`-regularity of `α`-harmonic maps [SU1, Main Estimate 3.2]: there are
+Prove the uniform `ε`-regularity of `α`-harmonic maps [SU1, the main estimate for α-harmonic maps]: there are
 `ε₀ > 0` and `α₀ > 1` such that for `1 < α < α₀` an `α`-harmonic map with
-`E(u|_(B_r(p))) < ε₀` satisfies `‖du‖_(C^k(B_(r/2)(p))) ≤ C_k(r) E(u|_(B_r(p)))^(1/2)`. Deduce
-[SU1, §4]: if `α_j ↓ 1` and `u_j` are `α_j`-harmonic with bounded energy, a subsequence
+`E(u|_(B_r(p))) < ε₀` satisfies a `W^{1,q}` bound on `B_(r/2)(p)` for some `q > 2`, uniform in `α`,
+which elliptic bootstrapping (PDE §5.1, §5.2) upgrades to
+`‖du‖_(C^k(B_(r/4)(p))) ≤ C_k(r) E(u|_(B_r(p)))^(1/2)`. Deduce
+[SU1, the convergence section]: if `α_j ↓ 1` and `u_j` are `α_j`-harmonic with bounded energy, a subsequence
 converges in `C^∞_loc(Σ ∖ P)` to a harmonic map `u : Σ → N`, `P` finite with at most
 `sup E(u_j)/ε₀` points; `u` extends smoothly to `Σ` by §2.4 (iii); and at each point of `P` a
 rescaling of the `u_j` converges to a nonconstant harmonic map `S² → N` (a *bubble*). If `u_j`
 minimize `E_(α_j)` in one homotopy class and `P = ∅`, `u` is in that class and minimizes `E` there.
+The uniform estimate for `α`-harmonic maps is the new input; once it gives `C^∞_loc` convergence
+off a finite set, the extraction of bubbles, energy quantization and removal of singularities are
+Poincare3D §9.5's bubble-compactness and removable-singularity analysis, read for a target of any
+dimension (its arguments use the dimension of the domain only), together with §2.4.
 
-*Needs:* §4.1; §2.4.
+*Needs:* §4.1; §2.4; Poincare3D §9.5.
 
 **Checks.**
 
@@ -491,13 +524,18 @@ minimize `E_(α_j)` in one homotopy class and `P = ∅`, `u` is in that class an
 
 ### 4.3 Minimal spheres generating `π₂`
 
-Prove [SU1, §5]: if the universal cover of the closed manifold `N` is not contractible, there is
-a nonconstant harmonic map `S² → N`, which is a conformal branched minimal immersion
-(§2.3, §2.4 (v)); and `π₂(N)` is generated, as a module over `ℤ[π₁(N)]`, by classes of conformal
-branched minimal immersions `S² → N`, each of least energy, hence least area, in its free homotopy
-class. Prove that the least area `a(N)` of a nonconstant conformal harmonic sphere is positive,
-and identify `a(N)` with Poincare3D §9.5's least area among non-nullhomotopic sphere maps when
-`π₂(N) ≠ 0`. Route: induction on energy levels; at each level a minimizing sequence of
+Prove [SU1, the existence section]: if the universal cover of the closed manifold `N` is not
+contractible, there is a nonconstant harmonic map `S² → N`, which is a conformal branched minimal
+immersion (§2.3, §2.4 (v)); and `π₂(N)` is generated, as a module over `ℤ[π₁(N)]`, by classes of
+conformal branched minimal immersions `S² → N`, each of least energy, hence least area, in its
+free homotopy class. Prove that the least area `a(N)` of a nonconstant conformal harmonic sphere
+is positive. When `π₂(N) ≠ 0`, let `W₂(N)` be the infimum of areas of non-nullhomotopic sphere maps,
+which is Poincare3D §9.5's least sphere area when `N` is three-dimensional; then `a(N) ≤ W₂(N)`, and `W₂(N)` is the least area of a
+non-nullhomotopic conformal harmonic sphere. The inequality can be strict, because a
+nullhomotopic harmonic sphere can have smaller area. Poincare3D §9.5 gives the single least-area
+essential sphere; this section adds the minimizers in every class, the generation of `π₂` as a
+`ℤ[π₁]`-module, the case `π₂(N) = 0` with noncontractible universal cover, and targets of every
+dimension. Route: induction on energy levels; at each level a minimizing sequence of
 `α`-harmonic maps converges with bubbles by §4.2, and the limit together with its bubbles
 represents the class as a sum, in `π₂`, of classes of lower or equal energy acted on by
 `π₁(N)`.
@@ -510,6 +548,10 @@ represents the class as a sum, in `π₂`, of classes of lower or equal energy a
   unit round factor.
 - `N = T³` or a closed hyperbolic manifold: aspherical, so there are no nonconstant harmonic
   spheres.
+- Strict inequality `a(N) < W₂(N)` needs a nullhomotopic harmonic sphere of small area: in
+  `S²(R) × S³(r)` with `r` much smaller than `R`, a totally geodesic `{p} × S²` inside the
+  `S³(r)` factor has area `4πr² < 4πR²`, the area of the essential `S²(R) × {q}`, which realizes
+  `W₂`.
 
 ### 4.4 Least-area spheres in three-manifolds are immersions
 
@@ -527,20 +569,23 @@ Layers 1–3; Poincare3D §9.5; SobolevMapsBetweenManifolds §10.3; PDE §5.1, �
 
 ### 5.1 Energy over the moduli of conformal structures
 
-For a closed connected surface `Σ` with `χ(Σ) ≤ 0`, orientable or not, and a continuous map
-`f : Σ → N`, `N` closed, let `𝒜(f)` be the set of pairs `(c, u)` of a conformal (dianalytic)
+For a closed connected orientable surface `Σ` with `χ(Σ) ≤ 0` and a continuous map
+`f : Σ → N`, `N` closed, let `𝒜(f)` be the set of pairs `(c, u)` of a conformal
 structure `c` on `Σ` and a continuous `u ∈ W^{1,2}(Σ, N)` such that `u_* = f_*` on `π₁` up to
 conjugacy by a path. Prove: `inf_(𝒜(f)) E = inf_(𝒜(f)) A` over `C¹` maps, by §2.1; the energy is
 invariant under pulling `(c, u)` back by a diffeomorphism of `Σ`, so the infimum is over the
 moduli space of conformal structures; and every `c` has a unique complete constant-curvature
-metric in its class, of curvature `−1` for `χ < 0` and of area one and curvature `0` for `χ = 0`
-(ComplexCurveModuli §0.4; for nonorientable `Σ` the `τ`-invariant metric on `Σ̃`).
+metric in its class, of curvature `−1` for `χ < 0` (ComplexCurveModuli §0.4) and of area one and
+curvature `0` for `χ = 0` (ComplexCurveModuli §0.3). Nonorientable surfaces are treated through
+their orientation double covers where they are needed (§5.4, §8.1); the equivariance under the
+antiholomorphic deck involution is not an instance of MinimalSurfaces §6.3b, which treats
+holomorphic deck groups, and Layer 5 does not use it.
 
-*Needs:* §2.1; ComplexCurveModuli §0.4.
+*Needs:* §2.1; ComplexCurveModuli §0.3, §0.4.
 
 ### 5.2 Nondegeneration for `π₁`-injective maps
 
-Prove [SY, §§2–3]: if `f` is `π₁`-injective and `(c_j, u_j)` is a minimizing sequence in `𝒜(f)`,
+Prove [SY, the sections on the existence argument]: if `f` is `π₁`-injective and `(c_j, u_j)` is a minimizing sequence in `𝒜(f)`,
 the systoles of the constant-curvature metrics of `c_j` are bounded below by a positive constant
 depending on `inf E`, `N` and `χ(Σ)`. Route: a closed geodesic of length `ℓ` in the metric of `c_j`
 has an embedded collar of modulus at least `π/ℓ − 1` (ComplexCurveModuli §6.2, and for `χ = 0`
@@ -561,13 +606,12 @@ below) that after pulling back by diffeomorphisms of `Σ` the `c_j` converge smo
 
 ### 5.3 The existence theorem
 
-Prove (Schoen–Yau [SY, Theorem 3.1]; Sacks–Uhlenbeck [SU2]): for `Σ`, `f` as in §5.2 with `f`
-`π₁`-injective and `N` closed, there are a conformal (dianalytic) structure `c` and a branched
+Prove (Schoen–Yau [SY, the existence theorem]; Sacks–Uhlenbeck [SU2]): for `Σ`, `f` as in §5.2 with `f`
+`π₁`-injective and `N` closed, there are a conformal structure `c` and a branched
 minimal immersion `h : (Σ, c) → N` with `h_* = f_*` on `π₁` up to conjugacy and
 `A(h) = inf_(𝒜(f)) A`; if `π₂(N) = 0`, `h` is homotopic to `f` and is least area in the homotopy
 class of `f`. For a mean-convex ambient `M` the same holds with `h` mapping into `M`, by §1.4.
-For `Σ` nonorientable, `h` is induced by a `τ`-equivariant branched minimal immersion of `Σ̃` in
-the sense of MinimalSurfaces §6.3b with `ρ` the action of `⟨τ⟩` by the identity. Route: §5.2
+Route: §5.2
 gives a convergent sequence of conformal structures; for each fixed limit structure, §4.1–§4.2 on
 `(Σ, c)` produce an energy minimizer among maps with the given action on `π₁`, bubbles carrying
 no `π₁` data; the minimizer is stationary for variations of the conformal structure, so
@@ -586,7 +630,7 @@ immersion (§3.3).
 
 ### 5.4 Positive scalar curvature
 
-Prove (Schoen–Yau [SY, §5]): let `M` be a closed Riemannian three-manifold with scalar curvature
+Prove (Schoen–Yau [SY, the section on nonnegative scalar curvature]): let `M` be a closed Riemannian three-manifold with scalar curvature
 `R > 0` (`Bundle.ContMDiffRiemannianMetric.scalarCurvature`). Then no closed surface `Σ` with
 `χ(Σ) ≤ 0` admits a `π₁`-injective map to `M`; equivalently, `π₁(M)` has no subgroup isomorphic
 to the fundamental group of such a surface. Route: pass to the orientation double covers of `M`
@@ -621,12 +665,20 @@ Throughout this layer `M` is a mean-convex ambient.
 Prove the cut-and-paste lemmas for least-area surfaces. (i) Two distinct branched minimal
 immersions of connected surfaces that meet do so along a set that is locally a finite graph,
 transversal away from finitely many points, near which it is the zero set of a harmonic
-polynomial (Hass–Scott [HS, §1]). (ii) *Exchange and roundoff*: if `Σ₁` and `Σ₂` are least area in
-their classes and some exchange of subdomains along their intersection produces maps in the same
-classes with the same total area, then the exchanged maps have corners and rounding them off
-lowers the area strictly, a contradiction; so least-area surfaces in classes admitting such an
-exchange are disjoint or equal (Meeks–Yau [MY1, §3]; [FHS, §1]). State the exchange lemma for
-discs with boundary on `∂M`, for spheres, and for closed surfaces in a common homotopy class.
+polynomial (Hass–Scott [HS, the section on intersections of minimal surfaces]). (ii) Call a pair
+of classes `(𝒞₁, 𝒞₂)` of maps *closed under exchange* if, whenever `Σ₁ ∈ 𝒞₁` and `Σ₂ ∈ 𝒞₂` are
+least area and meet, some exchange of subdomains of `Σ₁` and `Σ₂` bounded by arcs or curves of
+`Σ₁ ∩ Σ₂` produces maps `Σ₁' ∈ 𝒞₁` and `Σ₂' ∈ 𝒞₂` with
+`Area(Σ₁') + Area(Σ₂') ≤ Area(Σ₁) + Area(Σ₂)`. *Exchange and roundoff*: the exchanged maps are
+then least area with a corner along the exchange curve, and rounding the corner off lowers the
+area strictly, a contradiction; so least-area members of a pair closed under exchange are
+disjoint or equal [MY1, the section on exchange and roundoff; FHS, the section on cut-and-paste]. Prove that the following
+pairs are closed under exchange: (a) discs spanning two disjoint Jordan curves of `∂M` (or one
+curve, for interior intersections), exchanging subdiscs cut off by an innermost intersection
+curve or outermost arc; (b) `𝒞₁ = 𝒞₂` the class of sphere maps that are least area among all
+non-nullhomotopic sphere maps, exchanging the discs cut off by an innermost intersection curve,
+at least one of the two resulting spheres being non-nullhomotopic; (c) lifts, to the cover of
+§8.1, of maps homotopic to a common embedding.
 
 *Needs:* §1.2; §3.2; MinimalSurfaces §3.2, §6.3b.
 
@@ -637,9 +689,9 @@ discs with boundary on `∂M`, for spheres, and for closed surfaces in a common 
 
 ### 6.2 Least-area discs on mean-convex boundary are embedded
 
-Prove (Meeks–Yau [MY3]; [MY4, §1]): let `γ ⊂ ∂M` be a Jordan curve null-homotopic in `M`. Every
+Prove (Meeks–Yau [MY3]; [MY4, the disc theorem]): let `γ ⊂ ∂M` be a Jordan curve null-homotopic in `M`. Every
 least-area disc spanning `γ` (§3.1) is an embedding, properly embedded unless it lies in `∂M`;
-two least-area discs spanning disjoint curves of `∂M` are disjoint or equal; and two distinct
+two least-area discs spanning disjoint curves of `∂M` are disjoint; and two distinct
 least-area discs spanning the same curve meet only in `γ`. Route: the tower of coverings of
 regular neighbourhoods of the image (Papakyriakopoulos, as in GeometricTopology §8.1), with
 least-area discs lifted at each stage, the barrier principle §1.2 at the boundary of each stage
@@ -657,7 +709,7 @@ read with the induced metric, and exchange and roundoff (§6.1) at the top of th
 
 ### 6.3 Least-area compressing discs and the loop theorem
 
-Prove (Meeks–Yau [MY1, §§5–6]): if the kernel of `π₁(∂M) → π₁(M)` is nontrivial for some
+Prove (Meeks–Yau [MY1, the sections on the loop theorem and Dehn lemma]): if the kernel of `π₁(∂M) → π₁(M)` is nontrivial for some
 component of `∂M`, the infimum of areas of maps `(D, ∂D) → (M, ∂M)` whose boundary loop is
 essential in `∂M` is attained; every minimizer is a properly embedded minimal disc meeting `∂M`
 orthogonally along its boundary (a free-boundary minimal disc); and two minimizers are disjoint
@@ -678,12 +730,14 @@ minimizers; embeddedness by §6.2's tower and §6.1.
 Prove (Meeks–Yau [MY2]): let a finite group `G` act smoothly on a compact three-manifold `M`
 with boundary, and suppose the kernel of `π₁(∂M) → π₁(M)` is nontrivial. Then there is a properly
 embedded disc `D` with `∂D` essential in `∂M` such that for every `g ∈ G`, `gD = D` or
-`gD ∩ D = ∅`. Route: construct a `G`-invariant metric with strictly mean-convex boundary (a
-`G`-invariant collar of `∂M`, GeometricTopology §1.1, with the product formula of §1.1 and an
-averaged metric on `∂M`); `G` permutes the minimizers of §6.3, which are pairwise disjoint or
-equal.
+`gD ∩ D = ∅`. Route: average any metric over `G` to get a `G`-invariant metric `g₀`; in the
+boundary normal coordinates of `g₀` (RiemannianManifoldsWithConvexBoundary §4.4), which are
+natural under isometries and so `G`-equivariant, `g₀ = dt² + h_t` near `∂M`; replace `h_t` by
+`e^(−2λt) h_t` for `t` small, with a `G`-invariant cut-off in `t`, which keeps the metric
+`G`-invariant and, for `λ` large, makes the boundary strictly mean convex by the product formula
+of §1.1; `G` permutes the minimizers of §6.3, which are pairwise disjoint or equal.
 
-*Needs:* §6.3; §1.1; GeometricTopology §1.1.
+*Needs:* §6.3; §1.1; RiemannianManifoldsWithConvexBoundary §4.4.
 
 **Checks.**
 
@@ -693,10 +747,10 @@ equal.
 
 ### 6.5 Least-area spheres and the sphere theorem
 
-Prove (Meeks–Yau [MY1, §7]): a branched minimal sphere in `M` that is least area in its homotopy
+Prove (Meeks–Yau [MY1, the section on the sphere theorem]): a branched minimal sphere in `M` that is least area in its homotopy
 class is an embedding or a double cover of an embedded projective plane (one-sided when `M` is
-orientable), and two such spheres in classes admitting an exchange (§6.1) are disjoint, equal, or the two covers of the same
-projective plane. Apply this to the least nontrivial sphere of Poincare3D §9.5 and to the
+orientable), and two sphere maps that are least area among all non-nullhomotopic sphere maps (the
+pair (b) of §6.1) have images that are disjoint, equal, or the same projective plane. Apply this to the least nontrivial sphere of Poincare3D §9.5 and to the
 generating spheres of §4.3, and deduce the sphere theorem in the form: if `M` is orientable and
 `π₂(M) ≠ 0`, then `π₂(M)` is generated as a `ℤ[π₁(M)]`-module by classes of embedded spheres,
 each least area or the boundary of a regular neighbourhood of a least-area projective plane.
@@ -713,17 +767,17 @@ This contains GeometricTopology §8.1's `sphere_theorem`.
 
 ### 6.6 The equivariant sphere theorem
 
-Prove (Meeks–Simon–Yau [MSY, §7]; Dunwoody [Dunwoody] for a combinatorial proof): let a finite
-group `G` act smoothly on an orientable three-manifold `M` without boundary with `π₂(M) ≠ 0`.
+Prove (Meeks–Simon–Yau [MSY, the section on the equivariant sphere theorem]; Dunwoody [Dunwoody]
+for a combinatorial proof): let a finite group `G` act smoothly on a closed orientable
+three-manifold `M` with `π₂(M) ≠ 0`.
 Then there is an essential embedded sphere `S` such that for every `g ∈ G`, `gS = S` or
 `gS ∩ S = ∅`. Route: a `G`-invariant metric; the least-area spheres of §6.5 in a class of least
 area are permuted by `G` and pairwise disjoint, equal or covering a common projective plane; in the
 last case replace them by the boundary of a small `G`-invariant regular neighbourhood of the
-projective planes. For noncompact `M` use a `G`-invariant metric whose least-area essential
-spheres lie in a compact set, from a `G`-invariant exhaustion and §1.3. Deduce the decomposition of
+projective planes. Noncompact `M` is not treated; CFW §7.2 uses the compact case. Deduce the decomposition of
 a closed orientable `G`-manifold along a `G`-invariant family of disjoint essential spheres.
 
-*Needs:* §6.5; §1.3.
+*Needs:* §6.5.
 
 **Checks.**
 
@@ -740,16 +794,21 @@ Throughout this layer `M` is a mean-convex ambient and surfaces lie in `int M`.
 
 ### 7.1 Isotopy classes and `γ`-reductions
 
-Let `Σ ⊂ int M` be a closed embedded surface. A closed embedded `Σ'` is a *`γ`-reduction* of `Σ`
-if there is an embedded disc `D ⊂ int M` with `D ∩ Σ = ∂D` such that `Σ'` is obtained by
-surgery along `D` (removing an annular neighbourhood of `∂D` in `Σ` and adding two parallel copies
-of `D`), and either `∂D` does not bound a disc in `Σ`, or it bounds a disc `D' ⊂ Σ` such that the
-sphere `D ∪ D'` does not bound a ball in `M` [MSY, §3]. Prove: a `γ`-reduction lowers the genus
-or the number of components meeting an essential sphere; an incompressible surface in an
-irreducible `M` has no `γ`-reduction; every sequence of `γ`-reductions is finite, of length
-bounded in terms of the genus and number of components of `Σ`.
+Let `Σ ⊂ int M` be a closed embedded surface and `γ > 0`. A closed embedded `Σ'` is a
+*`γ`-reduction* of `Σ` if there are an embedded disc `D ⊂ int M` with `D ∩ Σ = ∂D` and an annulus
+`A ⊂ Σ` around `∂D` with `Area(D) + Area(A) < 2γ`, such that `Σ'` is obtained by surgery along
+`D` (removing `A` and adding two discs parallel to `D` and close to it), and either `∂D` does not
+bound a disc in `Σ`, or every disc `D' ⊂ Σ` with `∂D' = ∂D` gives a sphere `D ∪ D'` that bounds
+no ball in `M`. (This is the reduction of Meeks–Simon–Yau [MSY, the section on `γ`-reductions];
+the "every disc" condition matters only for sphere components of `Σ`, where `∂D` bounds two
+discs.) Prove: a `γ`-reduction of the first kind lowers the total genus; one of the second kind
+keeps the genus and adds a component that is a sphere bounding no ball; an incompressible surface
+other than a sphere in an irreducible `M` has no `γ`-reduction; and every sequence of
+`γ`-reductions is finite, of length bounded in terms of the genus and number of components of `Σ`
+and Kneser's bound for `M` on the number of disjoint pairwise non-parallel spheres bounding no
+ball (GeometricTopology §8.2).
 
-*Needs:* GeometricTopology §1.7, §8.1, §8.3; Tau Ceti `TauCeti.IsIncompressible`,
+*Needs:* GeometricTopology §1.7, §8.1, §8.2, §8.3; Tau Ceti `TauCeti.IsIncompressible`,
 `TauCeti.IsSphereBoundsBall`.
 
 **Checks.**
@@ -757,15 +816,20 @@ bounded in terms of the genus and number of components of `Σ`.
 - An unknotted torus in `S³` compresses on either side: both meridian discs give
   `γ`-reductions, to a sphere.
 - The sphere `S = S² × {θ}` in `S² × S¹` has no `γ`-reduction: for a disc `D` with `D ∩ S = ∂D`,
-  either disc `D' ⊂ S` bounded by `∂D` gives a sphere `D ∪ D'` in the complement `S² × (0, 1)`
-  of `S` after a small push, which is irreducible, so `D ∪ D'` bounds a ball.
+  cut `S² × S¹` along `S` to get `W = S² × [0, 1]`, a three-sphere minus two open balls, with `D`
+  properly embedded and `∂D` in the copy `S₀` of `S`. `D` cuts `W` into two pieces, and the one not
+  containing the other copy `S₁` is bounded by a sphere `D ∪ D'` alone, `D'` one of the two discs
+  of `S₀` bounded by `∂D`; by Alexander's theorem that piece is a ball, so the "every disc"
+  condition fails. Under the weaker condition "some disc", the surgery would be a reduction, producing a
+  sphere isotopic to `S` and a sphere bounding a ball.
 
 ### 7.2 Minimizing sequences, replacement and regularity
 
-Let `Σ_j` be isotopic to `Σ` with `Area(Σ_j) → inf` over the isotopy class. Prove [MSY, §§2–6]:
+Let `Σ_j` be isotopic to `Σ` with `Area(Σ_j) → inf` over the isotopy class. Prove [MSY, the sections on the minimization]:
 after finitely many `γ`-reductions and isotopies of the `Σ_j` that do not increase area by more
-than `1/j`, a subsequence converges as varifolds (Varifolds §1.4, §7.6) to an integral varifold
-`V = Σ_i n_i [Γ_i]` with `Γ_i` pairwise disjoint closed embedded minimal surfaces and `n_i`
+than `1/j`, a subsequence converges as varifolds (Varifolds §1.4; the minimizing sequence has no bound on first
+variation, so Varifolds §7.6 does not apply and integrality comes from the replacement argument
+below) to a varifold `V = Σ_i n_i [Γ_i]` with `Γ_i` pairwise disjoint closed embedded minimal surfaces and `n_i`
 positive integers. Route: in every small ball the surfaces are, after the reductions, unions of
 discs (by isotopy minimization and the coarea formula); replace them in a ball by the embedded
 least-area discs of §6.2 spanning their boundary curves, which are stable; Schoen's curvature
@@ -774,12 +838,12 @@ converge smoothly; the replacement limits agree with `V` on overlapping balls by
 continuation of minimal surfaces, so `V` is smooth; GeometricCurrents G6.1 and the constancy
 theorem (Varifolds §6.4) give integer multiplicity on each `Γ_i`.
 
-*Needs:* §7.1; §6.2; §1.4; Varifolds §1.4, §6.2, §6.4, §7.6, §9.1; MinimalSurfaces §5.2, §7.5;
+*Needs:* §7.1; §6.2; §1.4; Varifolds §1.4, §6.2, §6.4, §9.1; MinimalSurfaces §5.2, §7.5;
 GeometricMeasureTheory §2.4 (coarea).
 
 ### 7.3 The Meeks–Simon–Yau theorem
 
-Prove [MSY, Theorem 1]: for a closed embedded surface `Σ` in a mean-convex ambient `M` there are
+Prove [MSY, the main theorem]: for a closed embedded surface `Σ` in a mean-convex ambient `M` there are
 pairwise disjoint closed embedded minimal surfaces `Γ_1, …, Γ_k` and positive integers `n_i` such
 that, for every `ε > 0`, `Σ` is obtained up to isotopy from the boundary of a regular
 neighbourhood of `⋃ Γ_i` of width less than `ε`, with `n_i` parallel sheets over two-sided `Γ_i`
@@ -792,16 +856,16 @@ in its own isotopy class when two-sided.
 
 **Checks.**
 
-- In the round `S³` the area infimum in the isotopy class of a Heegaard torus is `0`: two
-  `γ`-reductions turn it into a sphere, and a sphere in `S³` shrinks to a point; minimization in
+- In the round `S³` the area infimum in the isotopy class of a Heegaard torus is `0`: one
+  `γ`-reduction, along a meridian disc of either solid torus, turns it into a sphere, and a sphere in `S³` shrinks to a point; minimization in
   isotopy classes does not produce the Clifford torus, which is unstable.
 - In the flat `T³` the class of `T² × {0}` has `k = 1`, `Γ_1 = T² × {t}`, `n_1 = 1`.
 
 ### 7.4 Incompressible surfaces in isotopy classes
 
-Prove (Meeks–Simon–Yau [MSY, §1]; Hass–Scott [HS, Theorem 5.1]): let `M` be an irreducible
+Prove (Meeks–Simon–Yau [MSY, the corollaries for incompressible surfaces]; Hass–Scott [HS, Theorem 5.1]): let `M` be an irreducible
 mean-convex ambient and `S ⊂ int M` a closed connected embedded incompressible surface other than
-a sphere. Then exactly one of the following holds: `S` is isotopic to an embedded minimal surface
+a sphere. Then at least one of the following holds: `S` is isotopic to an embedded minimal surface
 that is least area in the isotopy class of `S`; `S` is two-sided and isotopic to the boundary of a
 regular neighbourhood of a one-sided closed embedded minimal surface `P` that is least area in its
 isotopy class, `S` then bounding a twisted `I`-bundle over `P`; or `S` is isotopic in `M` to a
@@ -813,9 +877,8 @@ minimizer holds when `S` is non-separating or does not bound a twisted `I`-bundl
 **Checks.**
 
 - In a closed hyperbolic manifold that fibres over the circle with fibre `F`, the fibre is
-  incompressible and the first alternative holds: in a closed manifold the area of an embedded
-  incompressible surface is bounded below by monotonicity at the injectivity radius, unlike the
-  cusped case of §9.3, where fibres are excluded because their area can tend to `0`.
+  incompressible and non-separating, so the first alternative holds: the fibre is isotopic to a
+  least-area minimal surface, although the fibration moves it through surfaces of every position.
 - `S = ∂N(P)` for a one-sided Klein bottle `P` in a flat manifold: the minimizer is the second
   alternative, a double cover of a flat Klein bottle.
 
@@ -854,8 +917,8 @@ Layers 1–6; Varifolds Layers 1, 6, 7 and 9; GeometricCurrents G6.1; MinimalSur
 ### 8.1 Least-area maps homotopic to embeddings
 
 Prove the theorem of Freedman–Hass–Scott [FHS, main theorem]: let `M` be a closed Riemannian
-three-manifold or a mean-convex ambient, `Σ` a closed connected surface other than the sphere
-and the projective plane, and `f : Σ → M` a `π₁`-injective map homotopic to an embedding. Then
+three-manifold or a mean-convex ambient, `Σ` a closed connected orientable surface other than the
+sphere, and `f : Σ → M` a `π₁`-injective map homotopic to an embedding. Then
 every map homotopic to `f` that is least area in the homotopy class of `f` is an embedding, or a
 double cover of a one-sided embedded surface; least-area maps exist when `M` is irreducible and
 orientable (§5.3, with `π₂(M) = 0` by GeometricTopology §8.1). Route: a least-area map is an
@@ -864,8 +927,7 @@ is least area and the embedding lifts to an embedding; show by exchange and roun
 the lift has no self-intersections, the covering translates of the lift being disjoint or equal,
 and project.
 
-*Needs:* §5.3; §6.1; §3.3; GeometricTopology §8.1, §8.3; DiffeomorphismGroupsOfThreeManifolds
-§5.2 (Checks).
+*Needs:* §5.3; §6.1; §3.3; GeometricTopology §8.1, §8.3.
 
 **Checks.**
 
@@ -879,16 +941,36 @@ and project.
 
 ### 8.2 Disjointness and the equivariant form
 
-Prove [FHS, §§2–5]: (i) if `f, f'` are least area and `π₁`-injective, homotopic to embeddings
-with disjoint images (in their homotopy classes), then their images are disjoint, equal, or one
-double covers the other; (ii) let a finite group `G` act by isometries on `M`, and let `S ⊂ M` be a
-closed embedded incompressible surface such that for each `g ∈ G`, `gS` is disjoint from `S` or
-equal to it, up to homotopy. Then there is a least-area embedded surface `S'` homotopic to `S`,
-with `gS'` disjoint from or equal to `S'` for every `g`; when `M` is irreducible `S'` is isotopic
-to `S` [FHS, §5], or, in the one-sided alternative of §8.1, the boundary of a `G`-invariant regular
-neighbourhood of the one-sided least-area surface has this property. The image of `S'` in `M/G` is
-a least-area orbifold surface: its preimage in `M` has least area among `G`-invariant surfaces in
-its class.
+Prove [FHS, the sections on disjointness and on group actions]: (i) if `f, f'` are least-area,
+`π₁`-injective maps of closed surfaces, homotopic to embeddings with disjoint images, then the
+images of `f` and `f'` are disjoint, equal, or one double covers the other.
+
+(ii) Let a finite group `G` act by isometries on an irreducible `M`, and let `S ⊂ M` be a closed
+embedded two-sided surface, each component incompressible and bounding no twisted `I`-bundle,
+such that for each `g ∈ G` and components `S_i, S_j` of `S`, `gS_i` is equal to `S_j` or disjoint
+from it. For a component `S_i` with stabilizer `H_i ⊂ G`, let `S_i'` be a least-area surface
+homotopic to `S_i` (§8.1; an embedding, since `S_i` bounds no twisted `I`-bundle). Then the
+surfaces `hS_i'`, `h ∈ H_i`, are least area in the class of `S_i` and pairwise disjoint or equal
+by (i).
+
+(iii) *Invariance.* Suppose moreover that `M` is a closed hyperbolic three-manifold and that no
+element of `H_i` exchanges the two sides of `S_i`.
+Then `S_i'` can be chosen `H_i`-invariant, and `S' = ⋃_i G S_i'`, over representatives `S_i` of
+the `G`-orbits of components, is a `G`-invariant embedded surface isotopic to `S`, least area in
+the homotopy class of `S` and so least area among `G`-invariant surfaces in that class. Route:
+lift to the cover `M_i = ℍ³/π₁(S_i)` of `M` corresponding to `π₁(S_i)`, in which `S_i` lifts to a
+closed surface `S̃_i` and each `h ∈ H_i` lifts to an isometry preserving `S̃_i`. `M_i` is
+irreducible, its universal cover being `ℍ³ ≅ ℝ³` (the argument of GeometricTopology §7.3 for
+hyperbolic manifolds). Prove, as part of this item, the ordering lemma: in `M_i`, two disjoint
+closed embedded surfaces homotopic to `S̃_i` cobound a region homeomorphic to `S_i × [0, 1]`
+(Waldhausen's product theorem for disjoint homotopic incompressible surfaces in an irreducible
+manifold, [Waldhausen, the section on parallel incompressible surfaces]), and each separates `M_i` into two components, one on
+each side of `S̃_i`; hence finitely many pairwise disjoint such surfaces are linearly ordered from
+one side to the other. The lifts of the finitely many distinct surfaces `hS_i'` are such surfaces,
+and the lifted `H_i` permutes them preserving the order, since it preserves the sides. An order-preserving permutation of a finite totally ordered set is
+the identity, so every `hS_i'` equals `S_i'`. The surfaces `gS_i'` for `g` in different cosets of
+`H_i`, and for different orbits, are disjoint by (i), since the corresponding components of `S`
+are. Isotopy to `S` is [FHS, the section on isotopy of least-area surfaces] in irreducible `M`.
 
 *Needs:* §8.1; §6.1; GeometricTopology §8.3.
 
@@ -896,6 +978,12 @@ its class.
 
 - `G = ℤ/2` acting on the flat `T³` by `(x, y, t) ↦ (x + ½, y, −t)`: the torus `{t = 0}` is
   `G`-invariant, and `{t = 1/4}` and its image `{t = −1/4}` are disjoint; both are least area.
+  The generator exchanges the sides of `{t = 0}`, so (iii) does not apply, and indeed the
+  least-area torus `{t = 1/4}` is not invariant; the invariant least-area tori `{t = 0}` and
+  `{t = 1/2}` exist here for a different reason: they are the levels preserved by `t ↦ −t`. (This
+  flat example illustrates (ii); (iii) is stated for hyperbolic `M`.)
+- `G = ℤ/2` acting by `(x, y, t) ↦ (x + ½, y, t)` preserves the sides of every `{t = c}`, and every
+  least-area torus in the class is invariant, the conclusion of (iii) in this flat case.
 
 ### 8.3 The Hass–Scott theorems in mean-convex ambients
 
@@ -903,10 +991,14 @@ Prove (Hass–Scott [HS, Theorem 5.1 and Theorem 6.12]): let `M` be a compact `P
 Riemannian three-manifold with weakly mean-convex boundary. (i) A closed incompressible embedded
 surface `S ⊂ int M` other than a sphere is isotopic to a least-area embedded surface, to the
 boundary of a regular neighbourhood of a one-sided least-area surface, or to a component of `∂M`.
-(ii) A compact connected properly embedded incompressible surface `S`, not a disc, whose boundary
-curves in `∂M` are fixed, has a least-area representative among surfaces isotopic to `S` rel
-`∂M`, which is a properly embedded surface, smooth up to the boundary by §3.2, or the second
-alternative of (i) relative to the boundary. This is the form CHMR, Theorem B and Theorem 10, and
+(ii) Let `S` be a compact connected properly embedded surface, not a disc, that is incompressible
+and `∂`-incompressible and not `∂`-parallel, with boundary curves of class `C^(2,α)` in `∂M`, held
+fixed. Then `S` is isotopic rel `∂M` to a properly embedded surface that is least area among
+surfaces isotopic to `S` rel `∂M` and smooth up to the boundary (the boundary regularity of §3.2,
+which is local and applies to surfaces), or to the boundary, rel `∂M`, of a regular neighbourhood
+of a one-sided properly embedded least-area surface. The hypotheses exclude minimizing sequences
+that collapse into `∂M`; they hold in the applications below, where `S` meets a minimal boundary
+torus in essential curves. This is the form CHMR, Theorem B and Theorem 10, and
 Calegari–Gabai, Lemma 1.20, use.
 
 *Needs:* §7.4; §8.1; §3.2; §6.2.
@@ -922,17 +1014,24 @@ Let `Γ` be a discrete cocompact group of isometries of `ℍ³`, possibly with t
 `O = ℍ³/Γ` be the closed hyperbolic orbifold. An *orbifold surface* is a `Γ`-invariant properly
 embedded surface `S̃ ⊂ ℍ³` whose stabilizers act cocompactly on its components; it is
 *incompressible* if each component is a plane. Prove: if `Γ' ⊲ Γ` is a torsion-free normal
-subgroup of finite index (one exists by Selberg's lemma, ResidualFinitenessAndSubgroupSeparability),
+subgroup of finite index (one exists by Selberg's lemma, BallQuotientsAndComplexHyperbolicLattices §6.3),
 `M = ℍ³/Γ'` is a closed hyperbolic manifold with an isometric action of `G = Γ/Γ'`, the image `S`
 of `S̃` in `M` is a closed embedded incompressible surface whose `G`-translates are disjoint or
-equal, and §8.2 (ii) gives a least-area `S'`; its lift to `ℍ³` is a `Γ`-invariant surface, a
-least-area orbifold surface in the class of `S̃` (CFW §5.3, the paragraph before Lemma 5.7). Prove
+equal. Call `S̃` *two-sided in `O`* if no element of `Γ` maps a component of `S̃` to itself
+exchanging its two sides; this holds when the image of `S̃` separates `O` into two parts that
+`Γ` does not exchange, as for a gluing surface. If `S̃` is two-sided in `O` and its components bound
+no twisted `I`-bundle in `M`, §8.2 (iii) gives a `G`-invariant least-area `S'`, and its preimage
+in `ℍ³` is a `Γ`-invariant surface isotopic to `S̃` through `Γ`-invariant surfaces, least area in
+its class among `Γ'`-quotients and among `Γ`-invariant surfaces: a *least-area orbifold surface*
+in the class of `S̃`. Without the two-sidedness hypothesis the theorem gives only §8.2 (ii): a
+least-area `S'` whose translates are equal or disjoint. CFW (§5.3, the paragraph before Lemma
+5.7) uses the invariant form, for a separating gluing surface, which is the two-sided case. Prove
 that the least area, read in `O` as the area of `S'` divided by `[Γ : Γ']`, does not depend on the
 choice of `Γ'`, by comparison in a common finite-index subgroup.
 
-*Needs:* §8.2; §8.5; GeometricTopology §7.1; ResidualFinitenessAndSubgroupSeparability (Selberg's
-lemma: a finitely generated subgroup of `GL_n` over a field of characteristic zero has a torsion-free
-normal subgroup of finite index).
+*Needs:* §8.2; §8.5; GeometricTopology §7.1; BallQuotientsAndComplexHyperbolicLattices §6.3
+(Selberg's lemma, `selberg_lemma`; a cocompact `Γ ⊂ Isom(ℍ³) ≅ PO(3, 1)` is finitely generated and
+linear over `ℝ`).
 
 **Checks.**
 
@@ -948,7 +1047,7 @@ Prove, for a hyperbolic three-manifold `M` (Tau Ceti `TauCeti.IsHyperbolic`):
    universal constant `C₀`: lift to `ℍ³`, which preserves stability by MinimalSurfaces §7.1 and
    §7.2 (a positive Jacobi function lifts), and apply MinimalSurfaces §7.5 with the constants made
    uniform by the homogeneity of `ℍ³` (CFW, Theorem 5.6 and the paragraph after it).
-2. A closed embedded stable minimal surface of genus `γ ≥ 2` in `M` has
+2. A closed embedded two-sided stable minimal surface, orientable of genus `γ ≥ 2`, in `M` has
    `2π(γ − 1) ≤ Area ≤ 4π(γ − 1)`, the upper bound an equality exactly when the surface is totally
    geodesic: by the Gauss equation `K = −1 − |A|²/2` and stability with `φ = 1`,
    `∫ |A|² ≤ 2 Area` (Uhlenbeck [Uhlenbeck]; CHMR, Remark 3).
@@ -970,16 +1069,20 @@ PositiveMass §3.1; Tau Ceti `TauCeti.IsHyperbolic`.
 
 ### Dependencies
 
-Layers 1–7; GeometricTopology §7.1, §7.3, §8.1, §8.3; ResidualFinitenessAndSubgroupSeparability
-(Selberg's lemma); PositiveMass §3.1; MinimalSurfaces §7.1, §7.2, §7.5.
+Layers 1–7; GeometricTopology §7.1, §7.3, §8.1, §8.3; BallQuotientsAndComplexHyperbolicLattices
+§6.3 (Selberg's lemma); PositiveMass §3.1; MinimalSurfaces §7.1, §7.2, §7.5.
 
 ## Layer 9: cusped hyperbolic three-manifolds
 
-Throughout this layer `M` is a complete hyperbolic three-manifold of finite volume with at least
-one cusp (Tau Ceti `TauCeti.IsFiniteVolumeHyperbolic`), with cusp ends
-`C = {(x, y, z) : z ≥ 1/2}/G(v₁, v₂)` in upper half-space coordinates, `G(v₁, v₂)` the lattice of
-horizontal translations by `v₁, v₂`, and `Λ(C) = max(|v₁|, |v₂|)` (GeometricTopology §7.3 and
-§7.3.1).
+Throughout this layer `M` is an orientable complete hyperbolic three-manifold of finite volume
+with at least one cusp (Tau Ceti `TauCeti.IsFiniteVolumeHyperbolic`), as Collin, Hauswirth, Mazet
+and Rosenberg assume. GeometricTopology §7.3 and §7.3.1 give each cusp as a torus cusp
+`F × [0, ∞)` with metric `dt² + e^(−2t) ds²` and a cusp lattice; with `z = (1/2) e^t` this is
+CHMR's normalization [CHMR, §2] `C = {(x, y, z) : z ≥ 1/2}/G(v₁, v₂)` in upper half-space
+coordinates, `G(v₁, v₂)` the lattice of horizontal translations generated by `v₁, v₂`, with
+`Λ(C) = max(|v₁|, |v₂|)`. Replacing `C` by the deeper cusp `{z ≥ λ/2}`, `λ ≥ 1`, and rescaling
+`(x, y, z) ↦ (x, y, z)/λ` gives a cusp of the same form with lattice `G(v₁/λ, v₂/λ)`, so `Λ(C)`
+can be made as small as needed [CHMR, Remark 1].
 
 ### 9.1 Modified cusp metrics and maximum principles
 
@@ -996,7 +1099,7 @@ a compact embedded minimal surface in `(C, g_Ψ)` with boundary in `T(1 − t₀
 Prove the transversality estimate [CHMR, Proposition 9]: for `k₀, ε₀ > 0` there are `Λ₀, θ₀ > 0`
 such that a hyperbolic embedded minimal surface with `|A| ≤ k₀` meets `T(1)` at angle at least
 `θ₀` at points at intrinsic distance at least `ε₀` from its boundary, when `Λ(C) ≤ Λ₀`. Every cusp
-is brought to `Λ(C)` small by the rescaling of [CHMR, Remark 1].
+is brought to `Λ(C)` small by the rescaling in the introduction to this layer.
 
 *Needs:* §1.1, §1.3; §8.3; MinimalSurfaces §5.2, §7.5; GeometricTopology §7.3, §7.3.1; Tau Ceti
 `TauCeti.IsFiniteVolumeHyperbolic`.
@@ -1005,18 +1108,20 @@ is brought to `Λ(C)` small by the rescaling of [CHMR, Remark 1].
 
 - For `Ψ(z) = z` (the hyperbolic metric) the tori `T(z)` have mean curvature `2` and constant
   sectional curvature `−1`.
-- Without the bound on `Λ(C)` principle (I) fails: if both translations `v₁, v₂` have length
-  greater than `2ρ` with `ρ > 1/2`, the totally geodesic hemisphere of Euclidean radius `ρ` about
+- Without the bound on `Λ(C)` principle (I) fails: if every nonzero vector of the lattice
+  `G(v₁, v₂)` has length greater than `2ρ` with `ρ > 1/2`, the totally geodesic hemisphere of Euclidean radius `ρ` about
   a point of `{z = 0}` meets `{z ≥ 1/2}` in a disc that embeds in `C`, has `A = 0` and an
   interior maximum of `z` at height `ρ`, and is not a torus.
 
 ### 9.2 Closed incompressible surfaces
 
-Prove (Collin–Hauswirth–Mazet–Rosenberg [CHMR, Theorem B], with the separating case from the
-same proof): a closed embedded incompressible surface `S ⊂ M` other than a sphere or a torus is
-isotopic to a least-area embedded minimal surface or to the boundary of a regular neighbourhood
-of a one-sided least-area surface; the second alternative does not occur when `S` is
-non-separating. Route: truncate each cusp at `T(2n)` with a metric making `T(2n)` minimal and
+Prove (Collin–Hauswirth–Mazet–Rosenberg [CHMR, Theorem B]): a closed orientable embedded
+incompressible non-separating surface `S ⊂ M` other than a sphere or a torus is isotopic to an
+embedded least-area minimal surface. Prove the extension: the same holds for a closed orientable
+embedded incompressible surface `S` other than a sphere or a torus that bounds no twisted
+`I`-bundle in `M`. The proof uses non-separation only to exclude a nonorientable minimizer, whose
+regular neighbourhood would be a twisted `I`-bundle bounded by a surface isotopic to `S`; the
+hypothesis of the extension excludes it in the same way. Route: truncate each cusp at `T(2n)` with a metric making `T(2n)` minimal and
 unchanged on `M(n)` (§9.1); §8.3 (i) gives a least-area `Σ_n` in `M(2n)`, which is not a boundary
 torus since `S` is not a torus; the mean-convex foliation by the `T(z)` and §1.3 put `Σ_n ∩ M(1) ≠ ∅`,
 and principle (II) puts `Σ_n ⊂ M(1)`, where the metric is hyperbolic, so all `Σ_n` compete in `M(2)`
@@ -1026,37 +1131,34 @@ and `Σ_1` is least area in `M`.
 
 **Checks.**
 
-- Tori are excluded: in a cusped manifold an incompressible torus is boundary parallel, and its
-  area tends to `0` along the cusp, so it has no least-area representative.
+- Tori are excluded: in a cusped manifold an incompressible torus is boundary parallel, and the
+  tori `T(z)` isotopic to it have area tending to `0` as `z → ∞`, so it has no least-area
+  representative.
 
 ### 9.3 Properly embedded surfaces of finite type
 
-Prove (Ruberman [Ruberman]; Collin–Hauswirth–Mazet–Rosenberg [CHMR, Theorem 10]): let `S ⊂ M`
-be a properly embedded incompressible surface of finite topology with at least one end, each end
-an incompressible annulus in a cusp, and suppose `S` is not a fibre or semi-fibre of a fibration
-of `M` over the circle or interval. Then `S` is properly isotopic to a properly embedded
-least-area minimal surface (least area on compact subsets, and of least area among surfaces
-properly isotopic to it agreeing with it outside a compact set), or to the boundary of a regular
-neighbourhood of a one-sided one; the second alternative does not occur when `S` is
-non-separating. Route: isotope the ends of `S` to totally geodesic annuli in the cusps; truncate
+Prove (Collin–Hauswirth–Mazet–Rosenberg [CHMR, Theorem 10]): a properly embedded, noncompact,
+finite-topology, incompressible, non-separating surface `S ⊂ M` is isotopic to a properly
+embedded least-area minimal surface (least area on compact subsets). Prove the extension: the
+same holds for a properly embedded, noncompact, finite-topology, orientable, incompressible
+surface that bounds no twisted `I`-bundle in `M`. Route: isotope the ends of `S` to totally geodesic annuli in the cusps; truncate
 at `T(4n)` with a minimal torus (§9.1); §8.3 (ii) gives `Σ(4n)` least area rel boundary; Schoen's
 estimate bounds `|A|` uniformly away from the boundary; §9.1's principles show that
 `Σ(4n) ∩ {n ≤ z ≤ 4n}` consists of annuli crossing every torus transversally, the claims of
 [CHMR, §6]; a subsequence converges by §7.5 to the least-area surface, with multiplicity one or two.
-Where CHMR's argument uses non-separation, it uses it only to exclude multiplicity two; the
-fibre exclusion enters through the convergence of the annular ends, the area of a fibre tending to
-`0` along the flow of the fibration (Ruberman). For CFW §5.3, `S` is the surface along which
-`AB` is glued, quasi-Fuchsian because both sides are acylindrical, so neither a fibre nor a
-semi-fibre, and the second alternative would make `A` a twisted `I`-bundle, which is not
-acylindrical.
+CHMR's argument uses non-separation only to exclude convergence with multiplicity two, as a
+double graph over a one-sided limit whose regular neighbourhood is a twisted `I`-bundle bounded
+by a surface isotopic to `S`; the hypothesis of the extension excludes this in the same way. For
+CFW §5.3, `S` is the separating surface along which `AB` is glued; neither side is a twisted
+`I`-bundle, since both are acylindrical, so the extension applies.
 
 *Needs:* §9.1; §8.3; §7.5; MinimalSurfaces §7.5.
 
 **Checks.**
 
-- The figure-eight knot complement and the punctured-torus fibre of its fibration: the fibre is
-  excluded, and indeed it has no least-area representative, its area being reduced by the
-  monodromy flow.
+- The figure-eight knot complement and the once-punctured-torus fibre of its fibration: the fibre
+  is non-separating, and the theorem gives a properly embedded least-area minimal once-punctured
+  torus [CHMR, §7].
 - A totally geodesic thrice-punctured sphere (Adams) is least area in its class and is its own
   minimizer.
 
@@ -1068,7 +1170,11 @@ a properly immersed minimal surface of finite topology in `M` has finite total c
 `{ax + by = c}` of a cusp of `M`; a properly embedded minimal surface of bounded curvature has
 finite topology, so every properly embedded stable minimal surface has finite topology; a proper
 minimal immersion of a thrice-punctured sphere is totally geodesic. ScalarCurvatureAndHyperbolicVolume
-uses the asymptotics for CFW's Sublemma 5.12.
+uses the asymptotics for CFW's Sublemma 5.12. The Gauss–Bonnet formula for a noncompact surface
+of finite topology is proved here: apply the boundary Gauss–Bonnet theorem of PositiveMass §3.1
+to the truncations `Σ ∩ {z ≤ L}` of the ends, and show from the asymptotics that the total
+geodesic curvature of the boundary curves `Σ ∩ T(L)` and the curvature integral over
+`Σ ∩ {z ≥ L}` tend to `0` as `L → ∞`.
 
 *Needs:* §9.1; §8.5; MinimalSurfaces §7.5; PositiveMass §3.1.
 
@@ -1085,7 +1191,8 @@ Prove [CHMR, Theorem A]: `M` contains a compact embedded minimal surface. Route:
 positive mean curvature [CHMR, §5]; the min-max theorem of §10.2 applied to the sweep-out by the
 level sets of a Morse function having the `T(z)` as levels gives a closed embedded minimal surface
 of area at most the width `M₀`, independent of `L`; monotonicity (Varifolds §6.2) and `L > M₀/c₀`
-keep it out of `{z ≥ L}`, the maximum principle for the `T(z)` keeps it out of `{z ≥ 1}`.
+keep it out of `{z ≥ L}`, and Maximum principle II (§9.1, [CHMR, Proposition 8]) keeps it out
+of `{z ≥ 1}`.
 
 *Needs:* §10.2; §9.1; §1.3; Varifolds §6.2.
 
@@ -1162,7 +1269,8 @@ MinimalSurfaces §5.2, §7.5, §7.7.
 - **ScalarCurvatureAndHyperbolicVolume** (planned): least-area incompressible surfaces in closed
   hyperbolic manifolds with their curvature and area bounds (§8.5, for Agol–Storm–Thurston and
   CFW, Theorem 5.1); in cusped manifolds (§9.3, for CFW, Theorem 5.5); in closed hyperbolic
-  orbifolds through finite manifold covers (§8.4); limits under geometric convergence (§7.5, for
+  orbifolds through finite manifold covers, invariant under the orbifold group when the orbifold
+  surface is two-sided, as for CFW's separating gluing surfaces (§8.4); limits under geometric convergence (§7.5, for
   CFW, Lemma 5.7); and the asymptotics of ends in cusps (§9.4, for CFW, Sublemma 5.12, which that
   roadmap owns).
 - **PositivityOfUniversalPairings** (planned, CFW §7.2): the equivariant Dehn's lemma and loop
@@ -1209,7 +1317,8 @@ Boundaries:
   of codimension-one minimizers (G6.6) and barriers for minimizing currents (G7). Least-area
   representatives of integral homology classes in three-manifolds are its G5 and G6.6; this
   roadmap minimizes in homotopy and isotopy classes and does not restate them.
-- **Varifolds** owns varifolds, monotonicity, compactness and Allard's theory; Layers 7 and 10
+- **Varifolds** owns varifolds, first variation, monotonicity, constancy and compactness (it
+  excludes Allard regularity); Layers 7 and 10
   consume them. Almgren–Pitts min-max in higher dimensions is in no roadmap; Layer 10 is the
   three-dimensional Simon–Smith theory.
 - **CalibratedGeometry** owns calibrations and calibrated minimizers; this roadmap uses calibrated
@@ -1222,8 +1331,9 @@ Boundaries:
   excludes harmonic maps; this roadmap owns harmonic maps of surfaces and maps of surfaces with
   boundary into compact sets (Layer 2). Harmonic maps from domains of dimension at least three
   (Eells–Sampson, Schoen–Uhlenbeck regularity) are outside this roadmap.
-- **MeanCurvatureFlowDictionary** (open, pull request #6329) owns the definitions of mean
-  convexity for Riemannian manifolds with boundary (§6.1); §1.1 consumes them.
+- **MeanCurvatureFlowDictionary** (open, pull request #6329) owns strict mean convexity
+  `IsMeanConvex` of Riemannian manifolds with boundary (§6.1), which §1.1 consumes; §1.1 owns the
+  Lean predicate `IsWeaklyMeanConvex` for the weak notion, which #6329 names only in prose.
   RiemannianManifoldsWithConvexBoundary owns the second fundamental form of the boundary and the
   realisation and extension theorems.
 - **PositiveMass** §3.1 owns Gauss–Bonnet and the torus obstruction to positive scalar curvature
@@ -1268,12 +1378,20 @@ mean curvature flow (MeanCurvatureFlowDictionary).
 - `TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Curvature/Scalar/Basic.lean`:
   `Bundle.ContMDiffRiemannianMetric.scalarCurvature`; §5.4. Imported by `Suggested.lean`.
 - `TauCeti/Geometry/Manifold/Riemannian/Hyperbolic.lean` and `.../Hyperbolic/FiniteVolume.lean`:
-  `TauCeti.IsHyperbolic`, `TauCeti.IsFiniteVolumeHyperbolic`; §8.5, Layer 9.
+  `TauCeti.HyperbolicMetric`, `TauCeti.HyperbolicMetric.HasFiniteVolume`, `TauCeti.IsHyperbolic`,
+  `TauCeti.IsFiniteVolumeHyperbolic`; §8.5, Layer 9. The second is imported by `Suggested.lean`.
+- `TauCeti/Geometry/Manifold/Riemannian/Immersion/Minimal.lean`: `TauCeti.IsMinimalImmersion`
+  (a `C²` immersion, isometric for the given source metric, with vanishing mean curvature vector
+  for a given Levi-Civita connection): the smooth minimal surfaces of Layers 7–10, and the
+  statements of §8.5, §9.5, §10.2 and §10.3 in `Suggested.lean`, which imports it.
 - `TauCeti/Geometry/Manifold/LocallyFlat/Basic.lean`: `TauCeti.IsLocallyFlat`, and
-  `TauCeti/Geometry/Manifold/Orientation/Atlas.lean`: `TauCeti.IsOrientedAtlas`; the form of the
+  `TauCeti/Geometry/Manifold/Orientation/OrientedAtlas.lean`: `TauCeti.IsOrientedAtlas`, imported
+  through `TauCeti/Geometry/Manifold/Orientation/Atlas.lean`; the form of the
   equivariant sphere theorem (§6.6) in `Suggested.lean`, following GeometricTopology's
   `sphere_theorem`. Both imported by `Suggested.lean`.
-- `TauCeti/Geometry/Manifold/SmoothIsotopy/Basic.lean`: `TauCeti.SmoothIsotopy`; Conventions.
+- `TauCeti/Geometry/Manifold/SmoothIsotopy/Basic.lean`: `TauCeti.SmoothIsotopy`,
+  `TauCeti.SmoothIsotopic`; Conventions, and the §8.5 statement in `Suggested.lean`, which imports
+  it.
 - `TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/FiniteCWType.lean`: `TauCeti.eulerChar`;
   Conventions.
 
@@ -1306,13 +1424,14 @@ mean curvature flow (MeanCurvatureFlowDictionary).
 
 ### From TauCetiRoadmap.MeanCurvatureFlowDictionary (open, pull request #6329)
 
-- §6.1: weak mean convexity and `IsMeanConvex` of a Riemannian manifold with boundary, with
-  `H = n · TauCeti.boundaryMeanCurvature`; §1.1.
+- §6.1: `IsMeanConvex`, strict mean convexity of a Riemannian manifold with boundary, with
+  `H = n · TauCeti.boundaryMeanCurvature`, and the prose definition of weak mean convexity that
+  §1.1's `IsWeaklyMeanConvex` agrees with; §1.1.
 
 ### From TauCetiRoadmap.GeometricCurrents
 
 - G5 (mass-minimizing integral fillings): the comparison Check of §3.1.
-- G6.1 (the strong one-sided maximum principle for smooth minimal hypersurfaces): §1.2, §7.2.
+- G6.1 (the strong one-sided maximum principle for smooth minimal hypersurfaces): §7.2.
 
 ### From TauCetiRoadmap.DiffeomorphismGroupsOfThreeManifolds (open, pull request #4019)
 
@@ -1347,11 +1466,12 @@ mean curvature flow (MeanCurvatureFlowDictionary).
 
 ### From TauCetiRoadmap.ComplexCurveModuli
 
-- §0.2 (Riemann–Roch for Cauchy–Riemann operators: holomorphic quadratic differentials), §0.4
-  (uniformization), §6.2 (hyperbolic collars and thick-core compactness): §2.3, Layer 5.
+- §0.3 (genus one: flat tori), §0.4 (uniformization), §6.2 (hyperbolic collars and thick-core
+  compactness): Layer 5.
 
 ### From TauCetiRoadmap.TeichmullerGeometry
 
+- §0.1 (Beltrami differentials and holomorphic quadratic differentials on a closed curve): §2.3.
 - §0.2 (the identity component `Diff₀(M)` of a compact manifold): §10.1.
 
 ### From TauCetiRoadmap.PositiveMass
@@ -1367,10 +1487,10 @@ mean curvature flow (MeanCurvatureFlowDictionary).
 - §8.1 (Dehn's lemma, loop and sphere theorems; asphericity of irreducible manifolds with
   infinite `π₁`), §8.3 (incompressible surfaces): Layers 5–8.
 
-### From TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability (planned)
+### From TauCetiRoadmap.BallQuotientsAndComplexHyperbolicLattices
 
-- Selberg's lemma: a finitely generated subgroup of `GL_n(K)`, `K` of characteristic zero, has a
-  torsion-free normal subgroup of finite index; §8.4.
+- §6.3 (Selberg's lemma, `selberg_lemma`: a finitely generated linear group over a field of
+  characteristic zero has a torsion-free normal subgroup of finite index): §8.4.
 
 ## References
 
@@ -1426,8 +1546,6 @@ mean curvature flow (MeanCurvatureFlowDictionary).
   Plateau's problem*, Ann. of Math. 91 (1970), 550–569.
 - [Pitts] J. T. Pitts, *Existence and Regularity of Minimal Surfaces on Riemannian Manifolds*,
   Mathematical Notes 27, Princeton University Press, 1981.
-- [Ruberman] D. Ruberman, *Mutation and volumes of knots in S³*, Invent. Math. 90 (1987),
-  189–215.
 - [Schoen] R. Schoen, *Estimates for stable minimal surfaces in three-dimensional manifolds*, in
   *Seminar on Minimal Submanifolds*, Ann. of Math. Stud. 103 (1983), 111–126.
 - [Smith] F. Smith, *On the existence of embedded minimal 2-spheres in the 3-sphere, endowed with
@@ -1441,3 +1559,5 @@ mean curvature flow (MeanCurvatureFlowDictionary).
   127–142.
 - [Uhlenbeck] K. Uhlenbeck, *Closed minimal surfaces in hyperbolic 3-manifolds*, in *Seminar on
   Minimal Submanifolds*, Ann. of Math. Stud. 103 (1983), 147–168.
+- [Waldhausen] F. Waldhausen, *On irreducible 3-manifolds which are sufficiently large*, Ann. of
+  Math. 87 (1968), 56–88.
