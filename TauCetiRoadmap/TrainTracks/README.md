@@ -87,7 +87,10 @@ stretch factor, and Layer 8 is examples.
   subgraph whose vertices are the ends of the darts. It is a *forest* when no nonempty reduced
   closed path lies in it.
 - **Names.** A name in code font that is neither in Mathlib or Tau Ceti nor declared in
-  `Suggested.lean` is a proposed name for a target of this roadmap.
+  `Suggested.lean` is a proposed name for a target of this roadmap. The dot form of this text
+  (`M.perronRoot`) is the intended one; `Suggested.lean` declares its names inside the roadmap
+  namespace, where a name whose first explicit argument has a Mathlib or Tau Ceti type is applied
+  as a function (`perronRoot M`).
 
 ## Layer 1: substitution and train tracks
 
