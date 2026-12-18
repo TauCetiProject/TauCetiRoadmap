@@ -31,7 +31,7 @@ constructible and proves the Gauss–Wantzel theorem.
 *Needs:* Mathlib `Subfield`, affine lines `line[ℝ, a, b]`, `Metric.sphere`.
 
 **Definitions.** `IsRulerCompassConstructible z` (Stewart, Definitions 7.2 and 7.4, pp. 91–92;
-Escofier, §5.1, p. 79): `0` and `1` are constructible, and so is every intersection point of two
+Escofier, §5.1, pp. 79–80, from an arbitrary starting set, here `{0, 1}`): `0` and `1` are constructible, and so is every intersection point of two
 distinct lines through constructible points, of such a line with a circle whose centre is
 constructible and whose radius is the distance between two distinct constructible points, and of
 two distinct such circles. `constructibleField`: the smallest subfield of `ℂ` that contains a square
@@ -40,8 +40,9 @@ the definition as an infimum it contains every `z` with `z² ∈ constructibleFi
 every subfield of `ℂ` closed under square roots.
 
 - **Geometry and algebra agree** (`isRulerCompassConstructible_iff`): `z` is constructible exactly
-  when `z ∈ constructibleField` (Stewart, Theorem 7.7, p. 93; Escofier, §5.5, p. 83, and §5.7,
-  p. 85; Milne, Lemma 1.36 and Theorem 1.37, p. 22, for constructible real lengths).
+  when `z ∈ constructibleField` (Stewart, Theorem 7.7, p. 93; Escofier, §5.5, pp. 83–84, and
+  §5.7, pp. 85–87, for the two real coordinates; Milne, Lemma 1.36 and Theorem 1.37, p. 22, for
+  constructible real lengths).
 
 *Proof route.* Stewart's two stages. Constructible points form a subfield closed under square roots
 and complex conjugation, by explicit constructions (sum, product and inverse through parallels and
@@ -72,7 +73,8 @@ it to a subfield closed under square roots.
   positive radicands).
 - **Degrees** (`exists_natDegree_minpoly_eq_two_pow`): a constructible number is algebraic over
   `ℚ` and its minimal polynomial has degree a power of `2` (Stewart, Theorem 7.12, p. 98;
-  Escofier, §5.5, p. 83; Milne, Corollary 1.38, p. 23, for real numbers).
+  Escofier, §5.5(2), pp. 83–84, for the real coordinates; Milne, Corollary 1.38, p. 23, for real
+  numbers).
 
 *Proof route.* The union of all such towers is a subfield closed under square roots, which gives
 `⊆`; each tower lies in every subfield closed under square roots, which gives `⊇`. In a tower each
@@ -232,7 +234,7 @@ the specification:
 ## References
 
 - J.-P. Escofier, *Galois Theory*, Graduate Texts in Mathematics 204, Springer, 2001. Used: §5.1,
-  p. 79; §5.5, p. 83; §5.7, p. 85.
+  pp. 79–80; §5.5, pp. 83–84; §5.7, pp. 85–87.
 - I. Stewart, *Galois Theory*, 4th ed., CRC Press, 2015. Used: Definitions 7.2, p. 91, 7.4 and
   7.6, p. 92; Theorem 7.7, p. 93; Theorem 7.11, p. 97; Theorem 7.12, p. 98; Theorems 7.13 and
   7.14, p. 99; Theorem 20.1, p. 230; Proposition 20.4, Definition 20.5, p. 231; Lemma 20.9,
