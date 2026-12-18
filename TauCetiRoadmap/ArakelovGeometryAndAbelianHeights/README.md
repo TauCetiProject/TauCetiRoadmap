@@ -75,6 +75,8 @@ The source identifications are [Deligne](https://www.numdam.org/item/SB_1983-198
 
 *Needs:* Mathlib `NumberField.RingOfIntegers`; Mathlib `Module.Projective`; Mathlib `Module.finrank`; Mathlib `InnerProductSpace`; Mathlib `NumberField.InfinitePlace`; Mathlib `NumberField.InfinitePlace.mult`.
 
+*In Tau Ceti:* `TauCeti.HermitianMetric` (the forms `h_σ`, with the conjugation condition `TauCeti.HermitianMetric.form_conjugate_tmul`), `TauCeti.HermitianBundle` with `TauCeti.HermitianBundle.rank` and `TauCeti.HermitianBundle.rank_eq_finrank_tensorProduct`, `TauCeti.HermitianBundle.trivial`, `TauCeti.HermitianMetric.fractionalIdeal` (the line of `𝔞` with weights `λ_v`), `TauCeti.HermitianMetric.IsometryEquiv` with `TauCeti.HermitianMetric.IsometryEquiv.toLinearEquiv_injective`, `TauCeti.HermitianBundle.rescale`, `TauCeti.HermitianMetric.placeNorm` with `TauCeti.HermitianMetric.placeNorm_mk`. `Pic^(O_K)` is realised as `TauCeti.ArakelovPicardGroup` (Arakelov divisors modulo principal divisors), with which `TauCeti.HermitianMetric.arakelovClass` identifies the isometry classes of hermitian lines (`TauCeti.HermitianMetric.arakelovClass_eq_arakelovClass_iff`, `TauCeti.ArakelovDivisor.exists_arakelovClass_hermitianMetric_eq`), taking `⊗`, the dual and `Ō_K` to the sum, the negative and zero (`TauCeti.HermitianMetric.arakelovClass_tmul`, `TauCeti.HermitianMetric.arakelovClass_dual`, `TauCeti.HermitianMetric.arakelovClass_trivial`).
+
 **Checks.**
 
 - `rank Ō_K = 1` and the rank of the zero module with the empty family of forms is 0.
@@ -112,6 +114,8 @@ The source identifications are [Deligne](https://www.numdam.org/item/SB_1983-198
 
 *Needs:* §1.1; Mathlib `InnerProductSpace`.
 
+*In Tau Ceti:* `TauCeti.HermitianBundle.prod`, `TauCeti.HermitianBundle.tmul`, `TauCeti.HermitianBundle.dual`, `TauCeti.HermitianBundle.exteriorPower`, `TauCeti.HermitianBundle.det` (of rank one, `TauCeti.HermitianBundle.rank_det`), `TauCeti.HermitianBundle.ofSubmodule`, `TauCeti.HermitianBundle.quotient` (for `E/F` torsion-free), `TauCeti.HermitianBundle.baseChange` with `TauCeti.HermitianMetric.isometryEquivBaseChangeSelf` and `TauCeti.HermitianMetric.isometryEquivBaseChangeBaseChange` (along the identity and along a composite), `TauCeti.HermitianBundle.isometryEquivDetProd`, `TauCeti.HermitianBundle.isometryEquivDetQuotient`, `TauCeti.HermitianBundle.isometryEquivDetDual`, `TauCeti.HermitianMetric.isometryEquivDualDual`; base change commutes with `⊗`, the dual and `det` by `TauCeti.HermitianBundle.isometryEquivBaseChangeTmul`, `TauCeti.HermitianBundle.isometryEquivBaseChangeDual` and `TauCeti.HermitianBundle.isometryEquivBaseChangeDet`.
+
 **Checks.**
 
 - `Ō_K ⊗ Ē ≅ Ē` isometrically.
@@ -146,6 +150,8 @@ The source identifications are [Deligne](https://www.numdam.org/item/SB_1983-198
 
 *Needs:* §1.1; §1.2; Mathlib `FractionalIdeal.absNorm`; Mathlib `NumberField.InfinitePlace.mult`.
 
+*In Tau Ceti:* `TauCeti.HermitianMetric.sectionDegree` (the formula with a section, summed over embeddings; over places with multiplicities in `TauCeti.HermitianMetric.sectionDegree_eq_sum_infinitePlace`), `TauCeti.HermitianMetric.lineDegree`, `TauCeti.HermitianBundle.degree` (through `det`), `TauCeti.HermitianBundle.normalizedDegree`, `TauCeti.HermitianBundle.slope` (for nonzero rank), `TauCeti.HermitianMetric.lineDegree_eq_neg_log_absNorm_ofSection_sub_sum_log_genericNorm` (the formula through a generic section), `TauCeti.HermitianBundle.degree_trivial`, `TauCeti.HermitianMetric.lineDegree_rescale` and `TauCeti.HermitianBundle.degree_rescale`, `TauCeti.HermitianMetric.sectionDegree_fractionalIdeal`, `TauCeti.HermitianMetric.IsometryEquiv.lineDegree_eq` and `TauCeti.HermitianMetric.IsometryEquiv.degree_eq`.
+
 **Checks.**
 
 - `deg^(Ō_K) = 0`, using `s = 1`.
@@ -174,6 +180,8 @@ The source identifications are [Deligne](https://www.numdam.org/item/SB_1983-198
 
 *Needs:* §1.3; Mathlib `NumberField.prod_abs_eq_one`; Mathlib `NumberField.InfinitePlace.prod_eq_abs_norm`; Mathlib `FractionalIdeal.absNorm_span_singleton`.
 
+*In Tau Ceti:* `TauCeti.HermitianMetric.sectionDegree_eq_sectionDegree` and `TauCeti.HermitianBundle.sectionDegree_eq_sectionDegree` (two nonzero sections of a line give the same value), `TauCeti.HermitianMetric.lineDegree_eq_sectionDegree`, `TauCeti.HermitianMetric.IsometryEquiv.sectionDegree_map` (a section transported by an isometry).
+
 **Checks.**
 
 - Replacing `s` by `2s` in `Ō_ℚ` leaves `log 2 − log 2 = 0`.
@@ -198,6 +206,8 @@ The source identifications are [Deligne](https://www.numdam.org/item/SB_1983-198
 
 *Needs:* §1.3; §1.4; §1.2; Mathlib `FractionalIdeal.absNorm`.
 
+*In Tau Ceti:* `TauCeti.HermitianMetric.lineDegree_tmul`, `TauCeti.HermitianMetric.lineDegree_dual`, `TauCeti.HermitianBundle.degree_dual` (in every rank), `TauCeti.HermitianBundle.degree_prod`, `TauCeti.HermitianBundle.degree_eq_add` (the exact sequence of a saturated sub-bundle), `TauCeti.HermitianMetric.sectionDegree_map_eq_add_log_cardQuot_range` (the index term for `L ⊂ L′`), and the homomorphism `TauCeti.ArakelovPicardGroup.degree` with `TauCeti.HermitianMetric.degree_arakelovClass` (its value at the class of a line is the degree of the line).
+
 **Checks.**
 
 - `deg^` of the Hodge line of a product is the sum (Layer 2/§2.5); in Deligne §2.1 the exact sequence of group schemes gives `deg ω(A) = deg ω(A′) + deg ω(A″)`.
@@ -221,6 +231,8 @@ The second statement adds the index term of §1.5.
 The source identifications are [Deligne](https://www.numdam.org/item/SB_1983-1984__26__25_0/), §1.2 (Remarque), p. 27; [Faltings, Endlichkeitssätze](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0073/LOG_0026.pdf), §3, p. 354; [Yuan–Zhang](https://arxiv.org/abs/1507.06903v3), §1.1, pp. 2–3 (arXiv v3).
 
 *Needs:* §1.3; §1.5; §1.2; Mathlib `Ideal.absNorm`; Mathlib `Algebra.norm`; Mathlib `Algebra.norm_norm`; Mathlib `Ideal.absNorm_algebraMap`.
+
+*In Tau Ceti:* `TauCeti.HermitianBundle.degree_baseChange`, `TauCeti.HermitianBundle.normalizedDegree_baseChange`, `TauCeti.HermitianMetric.lineDegree_baseChange`, `TauCeti.HermitianMetric.sectionDegree_map_baseChange` (a lattice `L′` containing a base change, with the index term).
 
 **Checks.**
 
