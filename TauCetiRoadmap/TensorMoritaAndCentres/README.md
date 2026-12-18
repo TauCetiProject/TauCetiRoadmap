@@ -94,9 +94,13 @@ Use Mathlib's monoidal opposite of the endofunctor category to express
 source composition, with object formula F(G(X)) and tensor transformation
 formula α_(G(X)) followed by F'(β_X). Give unitors, associator and the
 left-tensoring strong monoidal functor. Reuse
-`CategoryTheory.MonoidalCategory.selfLeftAction`, `CategoryTheory.MonoidalCategory.MonoidalLeftAction.curriedActionMop` and its proved
-`CategoryTheory.MonoidalCategory.MonoidalLeftAction.curriedActionMopMonoidal` instance, together with
-`CategoryTheory.MonoidalCategory.MonoidalLeftAction.actionOfMonoidalFunctorToEndofunctorMop` for the inverse action comparison.
+`CategoryTheory.MonoidalCategory.selfLeftAction`,
+`CategoryTheory.MonoidalCategory.MonoidalLeftAction.curriedActionMop`
+and its proved
+`CategoryTheory.MonoidalCategory.MonoidalLeftAction.curriedActionMopMonoidal`
+instance, together with
+`CategoryTheory.MonoidalCategory.MonoidalLeftAction.actionOfMonoidalFunctorToEndofunctorMop`
+for the inverse action comparison.
 The generic regular action and the source-ordered action/endofunctor
 construction already exist in Mathlib; the component and algebra-module
 comparisons here use them, rather than rebuilding their monoidal data.
@@ -123,14 +127,12 @@ the equivalence of endofunctor tensor categories are distinct comparisons.
 For all modules over a unital k-algebra, use k-linear right-exact functors
 commuting with filtered colimits. Prove these preserve all colimits by
 the finite-sum/cokernel and filtered-union reductions, and establish the
-same tensor equivalence. Integrate the preadditive-module
-Eilenberg–Watts comparison and its inverse tensor comparison; specialize
-to the one-object preadditive category of A and supply the k-linear,
-left/right-module adapters here. Integrate the preadditive-module
-Eilenberg–Watts equivalence and its tensor comparisons, specializing them
-to one object rather than introducing a second abstract coend or bimodule
-carrier. Construct the complete comparison and inverse tensor maps
-where the module/bimodule APIs do not already provide them.
+same tensor equivalence. Construct the preadditive-module
+Eilenberg–Watts equivalence and inverse tensor comparisons on the native
+preadditive module/bimodule carriers. Specialize to the one-object
+preadditive category of A and supply the k-linear and left/right-module
+adapters. Construct the comparison and inverse tensor maps where the
+module/bimodule APIs do not already provide them.
 Compare their restriction with the finite-dimensional equivalence from
 FiniteTensorAndExactModuleCategories §0.3, without requiring arbitrary
 colimits in that finite category.
@@ -140,10 +142,10 @@ Eilenberg–Watts; Mathlib `ModuleCat`, linear/additive functors, finite
 presentations, right-exactness, filtered colimits, `MonoidalOpposite`
 and `CategoryTheory.endofunctorMonoidalCategory`,
 `CategoryTheory.MonoidalCategory.MonoidalLeftAction.curriedActionMop`,
-`CategoryTheory.MonoidalCategory.MonoidalLeftAction.curriedActionMopMonoidal` and `CategoryTheory.MonoidalCategory.MonoidalLeftAction.actionOfMonoidalFunctorToEndofunctorMop`;
-Tau Ceti native
-preadditive module/bimodule tensor, Yoneda and Eilenberg–Watts comparisons
-integrated and specialized in this target.
+`CategoryTheory.MonoidalCategory.MonoidalLeftAction.curriedActionMopMonoidal`
+and
+`CategoryTheory.MonoidalCategory.MonoidalLeftAction.actionOfMonoidalFunctorToEndofunctorMop`;
+Tau Ceti native preadditive module/bimodule tensor and Yoneda APIs.
 
 Source: EGNO Examples 2.3.12 and 2.5.3, Proposition 2.5.4, Remark 2.5.5.
 
@@ -477,10 +479,11 @@ monoidal structure and rigid duals on the finite Deligne product
 `C⊠C^rev`, extending the tensor bifunctor and coherence from
 decomposable objects through its finite universal property. Prove the
 unit is `𝟙_C⊠𝟙_C`, retaining all its summands; no simple-unit
-hypothesis is imposed. This is the multitensor extension of [EGNO]
-Proposition 4.6.1 and is owned here. FiniteTensorAndExactModuleCategories
+hypothesis is imposed. This is the multitensor case of [EGNO]
+Proposition 4.6.1, p. 73, and is owned here.
+FiniteTensorAndExactModuleCategories
 §0.4 supplies the underlying finite abelian Deligne product and its
-finite-tensor monoidal specialization, not this multitensor extension.
+finite-tensor monoidal specialization, not this multitensor construction.
 Then construct the action of `C⊠C^rev` on C with decomposable object formula
 `(X⊠Y)⊲Z=(X⊗Z)⊗Y` and morphism formula `(f⊗h)⊗g`.
 Here `C^rev` keeps arrows and reverses tensor order, so
@@ -507,7 +510,7 @@ on itself on both sides, not an identification of C with an algebra.
 *Needs:* §0.3 for the native action/endofunctor construction;
 FiniteTensorAndExactModuleCategories §§0.2, 0.4, 1.1 for rigid exact
 tensoring, the underlying finite Deligne product and module coherence;
-[EGNO] Proposition 4.6.1 and Example 7.4.2, pp. 73–74, 136.
+[EGNO] Proposition 4.6.1, p. 73, and Example 7.4.2, p. 136.
 
 **Checks.** For pointed labels in a noncommutative finite group the action
 is `(x,y)·z=xzy`; the product label must be `(xx',y'y)`.
@@ -614,16 +617,18 @@ construct the twisted-free comparison
 with N to `k_ψ[L]⊗N_underlying`. Check its inverse and L-action,
 then pass to direct summands. There is no division by |G| or |L|.
 Semisimple indecomposable examples are a specialization, not the
-hypothesis needed for the action construction. The general exact
-classification is owned by ConcreteFusionCategories, consuming the
-Morita comparison in §2.2 and this action. Section 4.5 provides only
-cochain comparisons on a specified transitive G-set; do not infer
-classification from tensor formulas alone. No Hopf structure on the twisted group algebra is required.
+hypothesis needed for the action construction. The semisimple
+classification in characteristic zero is owned by ConcreteFusionCategories.
+The exact classification of [EGNO] Corollary 7.12.20 in general
+characteristic is outside this roadmap. Section 4.5 provides cochain
+comparisons on a specified transitive G-set. No Hopf structure on the
+twisted group algebra is required.
 *Needs:* §0.3 for restriction of actions and tensor comparisons;
 FiniteTensorAndExactModuleCategories §§1.1, 2.1 for module coherence
-and projectivity; InductionRestriction §§7.2–7.3 for the native
-factor-set/twisted-algebra dictionary and native tensor/inflation
-theorems; Mathlib `Rep.resFunctor`;
+and projectivity; InductionRestriction §§7.2–7.3 for the
+factor-set/twisted-algebra dictionary; Tau Ceti
+`TauCeti.IsProjectiveRep.tensorProduct` and `TauCeti.IsProjectiveRep.comp`
+for tensor product and restriction; Mathlib `Rep.resFunctor`;
 [EGNO] Example 7.4.9 and Corollary 7.12.20, pp. 136–137, 158.
 
 **Checks.** ψ=1 gives the ordinary restriction action. For the Pauli
@@ -638,8 +643,9 @@ module need not be projective, although the module category is exact.
 Fix a finite transitive left G-set X, a base point with stabilizer L,
 and an identification X≅G/L. This section starts with these data;
 it does not classify indecomposable module categories or recover their
-stabilizers. On the semisimple category with simple labels X, specify
-the action by the permutations F_g and scalar module associators
+stabilizers. On the semisimple category with simple labels X, construct
+a module category over the untwisted pointed category `Vec_G` (ω=1),
+with action by the permutations F_g and scalar module associators
 `m_(g,h,z):(gh)⊲z→g⊲(h⊲z)`; the weak-action compositor
 `F_g F_h→F_(gh)` is the inverse of this map.
 
@@ -765,7 +771,9 @@ Match right-module and reversed-composition conventions explicitly.
 ### From InductionRestriction
 
 Sections 7.2–7.3 supply the projective factor-set/twisted-algebra
-comparison, tensor-product and restriction/inflation theorems used by §4.4.
+dictionary. The native `TauCeti.IsProjectiveRep.tensorProduct` and
+`TauCeti.IsProjectiveRep.comp` supply the tensor product and restriction
+used by §4.4.
 The category-level action, its monoidal constraints and exactness are here.
 
 ### From CohomologyOfGroups
@@ -776,10 +784,10 @@ given transitive G-set are here; no pointed classification is duplicated.
 
 ### Supplied to ConcreteFusionCategories
 
-That roadmap consumes the Morita, block and action results here, and owns
-the pointed-module classification. Its §3.3 uses §4.6's general
-finite-tensor fibre-functor correspondence in the fusion case. It is a
-consumer, not a *Needs* supplier of this roadmap.
+That roadmap consumes §§0.1–0.2 and 2.2–3.2 here and owns the
+semisimple pointed-module classification in characteristic zero. Its
+§3.3 states the fusion case of the fibre-functor correspondence of
+§4.6. It is a consumer, not a *Needs* supplier of this roadmap.
 
 ### From Mathlib and Tau Ceti
 
@@ -822,8 +830,9 @@ these checks do not assert those unavailable equivalences.
 
 [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
 Mathematical Surveys and Monographs 205, AMS, 2015, Remark 7.1.5,
-Examples 7.4.2, 7.4.5–7.4.6, 7.4.9–7.4.10, Exercises 7.4.4 and 7.4.11,
-Remark 7.4.12, §§7.11–7.12, 7.16–7.17,
+Proposition 4.6.1, Examples 7.4.2, 7.4.5–7.4.6, 7.4.9–7.4.10
+and 7.4.13, Exercises 7.4.4 and 7.4.8, Remark 7.4.12,
+§§7.11–7.12, 7.16–7.17,
 8.5, 8.7 and 8.12, especially Theorems 7.12.11, 7.12.16, 7.17.4, 7.17.6, Proposition 8.7.1
 and Theorem 8.12.3.
 
