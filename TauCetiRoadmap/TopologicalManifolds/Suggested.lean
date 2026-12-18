@@ -80,7 +80,7 @@ theorem exists_isLocalHomeomorph_puncturedTorus (n : ℕ) :
 
 /-! ## Layer 4: stable homeomorphisms and the annulus theorem -/
 
-/-- README §4.1. A homeomorphism of `ℝⁿ` is *stable* when it is a finite composite of
+/-- README §3.2. A homeomorphism of `ℝⁿ` is *stable* when it is a finite composite of
 homeomorphisms each of which is the identity on a nonempty open set (FNOP, Definition 4.2). -/
 def IsStableHomeomorph {n : ℕ} (h : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n)) :
     Prop :=
@@ -132,7 +132,7 @@ theorem nonempty_homeomorph_sphere_of_five_le (M : Type u) [TopologicalSpace M] 
     Nonempty (M ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) := by
   sorry
 
-/-- README §7.4. The smooth Poincaré conjecture in dimension five, from `Θ₅ = 0` (README §6.2). -/
+/-- README §7.4. The smooth Poincaré conjecture in dimension five, from `Θ₅ = 0` (README §3.4). -/
 theorem nonempty_diffeomorph_sphere_five (M : Type u) [TopologicalSpace M] [T2Space M] :
     ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 5 := by
   sorry
