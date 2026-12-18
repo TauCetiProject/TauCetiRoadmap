@@ -1394,12 +1394,15 @@ lack.
 **Sources.** For curves without complex multiplication, the endpoint §4.4 rests on two
 unrefereed preprints. [LeHung26](#references), Theorem 1.1, is the source of the route through
 the reflection descent of Layer 1, the summand lifting statement §2.2 and the three lifts of
-Layer 3; that theorem assumes the geometric inputs of [OpenAI26](#references) (its Inputs 2.1 and
-2.2), which enter here as EllipticCurveModularityImaginaryQuadratic Layers 1–4 and §7.4 and
-follow OpenAI26. The lifting theorems the route applies are published ([FLHS15](#references),
+Layer 3; that theorem assumes the geometric inputs of [OpenAI26](#references) (Geometric inputs
+2.1 and 2.2 of [LeHung26](#references), §2, which are OpenAI26 Lemma 3.1, Propositions 3.3 and 4.2, Remark 4.3
+and Theorem 4.5), which enter here as EllipticCurveModularityImaginaryQuadratic Layers 1–4,
+§7.1 and §7.4 and follow OpenAI26. The lifting theorems the route applies are published ([FLHS15](#references),
 [BD14](#references), [Kisin09](#references)), and so are the 3–5 switch and the seeds at three
 and five (§§2.3–2.5, from FLHS15). Curves with complex multiplication (§4.3) need only
-classical complex multiplication and automorphic induction. The statement of §4.4 is also published,
+classical complex multiplication, through the Hecke character of the curve over `KT` and Deuring's
+theorem on its L-function ([Silverman94](#references), Chapter II, §§9–10), and automorphic
+induction. The statement of §4.4 is also published,
 by proofs that do not use the preprints, for `K = ℚ` ([BCDT01](#references), Theorem A), for
 real quadratic fields ([FLHS15](#references), Theorem 1), for totally real cubic fields
 ([DNS20](#references), Theorem 4), for totally real quartic fields not containing `√5`
@@ -1694,9 +1697,14 @@ All statements above are in our own words. Locators refer to the exact versions 
 - **BLGG13II.** The same authors, [*Congruences between Hilbert modular forms: constructing ordinary
   lifts, II*](https://arxiv.org/pdf/1205.4491v1), arXiv:1205.4491v1 (Math. Res. Lett. 20 (2013)). Theorem A, p.1; Theorem 2.1.2, p.2; Theorems 3.1.1–3.1.2,
   pp.3–4, of v1.
+- **Silverman94.** Joseph H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*,
+  Graduate Texts in Mathematics 151, Springer (1994), Chapter II, §§9–10: the Grössencharacter of
+  a curve with complex multiplication and Deuring's theorem on its L-function. Named in Scope for
+  the CM curves of §4.3.
 - **BCDT01.** Christophe Breuil, Brian Conrad, Fred Diamond and Richard Taylor, [*On the modularity of
-  elliptic curves over Q: wild 3-adic exercises*](https://virtualmath1.stanford.edu/~conrad/papers/tswfinal.pdf), author version. Theorem A, p.1. A Check of the
-  endpoint over ℚ.
+  elliptic curves over Q: wild 3-adic exercises*](https://virtualmath1.stanford.edu/~conrad/papers/tswfinal.pdf), author version (J. Amer. Math. Soc. 14
+  (2001), no. 4, 843–939). Theorem A, p.1. A Check of the endpoint over ℚ, and named in Scope as a
+  published case of §4.4.
 - **SW99.** Christopher Skinner and Andrew Wiles, [*Residually reducible representations and modular
   forms*](https://www.numdam.org/item/PMIHES_1999__89__5_0.pdf), Publ. Math. IHÉS 89 (1999). Theorem A, §4.5, p.74; Theorem B, p.75, under Hypothesis H.
   Named in the supplier contracts as not supplying the totally real weight-two lifting theorem.
