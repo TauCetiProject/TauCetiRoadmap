@@ -492,7 +492,13 @@ movie normal form; identify the normal forms of codimension two with the fifteen
 identification; and derive a finite event subdivision from those forms and compactness. The
 one-parameter strata are those of §3.2. The global input is the homotopy relation on paths of
 diffeomorphisms of `F`, which (a) produces from the two-parameter family of planar isotopies over
-the complement of the singular points.
+the complement of the singular points. For the "if" half of completeness, prove for each schema of
+§4.1 and each variant that the realizations of its two sides are equivalent in
+`(D² × I) × [0, 1]`, `D²` the closed unit disc of `ℝ²` (the isotopy of surfaces across the normal
+form of codimension two identified with it above gives the diffeotopy, by isotopy extension);
+transport the equivalence by the chart and extend it by the identity over the exterior, where the
+two realizations agree. For the interchanges and the planar-isotopy relations it is the "if" half
+of §2.4, applied to the underlying Morse movies.
 
 The movie Euler count `#births − #saddles + #deaths` of any diagram movie presenting `Σ` is
 `χ(Σ) − |E|/2`, by §2.3.
@@ -595,8 +601,9 @@ relations.
   Reidemeister events and births, saddles and deaths in their changing discs go to the letters of
   §4.1, compatibly with source and target diagrams, composition, enlarging `R`, and realization
   (KhovanovHomology §7.4 against §4.1). Transport the movie relations of §4.1 on the disc, with
-  the homotopy relation on inducing paths reduced as in the Check below, to the movies of
-  KhovanovHomology §7.4; §4.2 then becomes the presentation and completeness theorem for those
+  the homotopy relation on inducing paths reduced as in the Check below (the inducing paths being
+  paths of diffeomorphisms of the disc fixing its collar), to the movies of KhovanovHomology §7.4;
+  §4.2 then becomes the presentation and completeness theorem for those
   movies and relations, which KhovanovHomology §7.5 states.
 - *Tangles in a ball.* For `F = D²`, `Cob(D² × I, E)` is the category of tangle cobordisms in
   `B³ × [0, 1]` up to isotopy rel boundary: a corner smoothing `D² × I ≅ B³`, fixed near `E`,
