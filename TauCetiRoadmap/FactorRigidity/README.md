@@ -439,7 +439,7 @@ Anantharaman–Popa, Definition 16.1.1, p. 273).
 - An infinite group with property (T), such as `SL₃(ℤ)`, fails the Haagerup property; so does
   `ℤ²⋊SL₂(ℤ)`, by Layer 3.2 and the uniform convergence on `ℤ²` that relative (T) forces.
 
-*Needs:* Mathlib `FreeGroup`, `Filter.cofinite`; §3.1 (for the non-example).
+*Needs:* Mathlib `FreeGroup`, `Filter.cofinite`; §§3.1–3.2 (for the non-examples).
 
 ### 4.2 Haagerup approximation of tracial algebras
 
