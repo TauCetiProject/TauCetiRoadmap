@@ -2036,16 +2036,24 @@ not have property (b): their longitudinal tubes give cusps at other slopes. Rout
 
 *Restrictions of the walls* (proved here). For this `H` the wall `{U, V}` of §7.3 and its
 `Γ`-translates restrict to cusp groups as follows. If `γP′γ⁻¹ ∩ H` is trivial, the restriction of
-the translate to the conjugate cusp group has one side finite (as for closed surfaces, §7.3).
-Otherwise the restriction is, up to finite Hausdorff distance, a half-plane wall of the lattice
-along a line parallel to the conjugate of `α` (§11.7, restricted walls, applied to `H` with `H ∩ P =
-⟨a⟩`, `a ∈ P_α`, and to conjugates by §11.7's symmetry). So walls of these `H` restrict to the
-`α`-direction lines, and to no other direction. This is what Cooper–Futer's Theorem 8.3 and
+the translate to the conjugate cusp group, and to every coset `P′b` of a cusp group, has one side
+finite. Proved here: restricting to a coset `P′b` is restricting to `P′` the wall of §7.3 built with
+the base point `b o`, again outside the horoballs, so it suffices to treat `P′` with fixed point `ξ`
+and `P′ ∩ H` trivial. Then `ξ ∉ Λ(H)`: a limit point of the geometrically finite `H` is a parabolic
+point of `H` or a conical limit point (GeometricallyFiniteKleinianGroups §4.3), a conical limit
+point of `H` is one of `Γ`, and parabolic fixed points of `Γ` are not conical (§4.1 there). So
+`CH(Λ(H))` misses a horoball `B` at `ξ` and `ξ` lies in one component `Δ_±` of `Ω(H)`. Only finitely
+many `p ∈ P′` have `p o` outside `B`, and those with `p o ∈ B` lie in `O_±` for `B` small, by the
+half-space item of §7.3 applied to a disc about `ξ` in `Δ_±`; so one side of the restriction is
+finite. Otherwise the restriction is, up to finite Hausdorff distance, a half-plane wall of the
+lattice along a line parallel to the conjugate of `α` (§11.7, restricted walls, applied to `H` with
+`H ∩ P = ⟨a⟩`, `a ∈ P_α`, and to conjugates by §11.7's symmetry). So walls of these `H` restrict to
+the `α`-direction lines, and to no other direction. This is what Cooper–Futer's Theorem 8.3 and
 Corollary 1.3 use. No ubiquity is claimed: Corollary 1.3 takes one such surface for each of two
 slopes at each cusp, and its ubiquity comes from the closed surfaces of §§7.1–7.3.
 
 *Needs:* §§5.4, 7.3, 11.1, 11.2, 11.4, 11.5, 11.6, 11.7; GeometricallyFiniteKleinianGroups §§3.3,
-4.3, 10.1; ResidualFinitenessAndSubgroupSeparability §§7.2,
+4.1, 4.3, 10.1; ResidualFinitenessAndSubgroupSeparability §§7.2,
 10.2; CharacteristicSubmanifoldsOfThreeManifolds §§1.4,
 6.3; GeometricTopology §8.1; BallQuotientsAndComplexHyperbolicLattices §6.3.
 
