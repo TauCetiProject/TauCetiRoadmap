@@ -673,6 +673,8 @@ Prove:
 
 Route. (a) 10.1 with a = b = 1, as h(1) = 0. (b) Q(1, K) gives Q(1, exp(L)) (ExplicitConsequencesOfAbc §2.2(a)), hence N(1, 1, L) (ExplicitConsequencesOfAbc §2.3(e)). Take A(0) = c(0) = 0, A(1) = L and c(1) = 0, as every number field of degree 1 has D_F = 0. Take g(1) = 2, as h(x) ≥ log 2 ≥ 1/2 for x ∈ ℚ ∖ {0, ±1}. Then C_F(1) = 3R + 1, and (a) gives xy = 0 or x, y ∈ {±1}. In the latter case xⁿ + yⁿ ∈ {0, ±2}, so xy = 0. Positive integers u, v, w with uⁿ + vⁿ = wⁿ would give x = u/w and y = v/w, both nonzero.
 
+(b) is 10.1 read at d = 1, kept as a test of its constants; it is not the best bound under Q(1, K). Directly, coprime positive u, v, w with uⁿ + vⁿ = wⁿ and n ≥ 2 have u, v < w and w ≥ 3, and Q(1, K) gives wⁿ ≤ K·rad(uvw)² < K·w⁶, so Fermat's last theorem holds for every n ≥ 6 + L/log 3, a range that contains that of (b).
+
 *Needs:* 10.1; ExplicitConsequencesOfAbc §2.2(a), §2.3(e); Mathlib `FermatLastTheoremFor`, `Rat.logHeight₁_eq_log_max`; Tau Ceti `TauCeti.AsymptoticFermat`.
 
 **Checks.**
@@ -719,7 +721,7 @@ Layers 3–4; ExplicitConsequencesOfAbc §1.1, §2.1–§2.3; Mathlib's Fermat s
 
 ## Downstream consumers
 
-A roadmap that proves S, N or P over number fields with explicit constants obtains Layers 9 and 10 by substitution. A roadmap that proves Q(1/10, K) obtains Layer 2.
+A roadmap that proves P with explicit constants obtains 9.1; one that proves N obtains Layer 10; one that proves S obtains both, through ExplicitConsequencesOfAbc §3.3 (9.2) and §2.3(c). A roadmap that proves Q(1/10, K) obtains Layer 2.
 
 ## Scope and ownership
 
