@@ -621,7 +621,8 @@ and nilmanifolds*, Theorem 12.1 and its proof, and the first paragraph of §12.2
   Fourier analysis on the Kronecker factor (§1.2). *Route:* induction on `k`. For `k = 1` the
   averages converge to `E(f_1 | 𝓘)` (ClassicalErgodicTheory §2.5), whose norm is
   `|||f_1|||_1` (§1.2). For the step from `k` to `k + 1` fix `ℓ ≤ k + 1`, put
-  `ξ n = ∏_{j=1}^{k+1} f_j ∘ T^(j n)` in `L²(μ)` and, for `h : ℕ`, `g_j = f_j * conj (f_j ∘ T^(j h))`, so that `‖g_j‖_∞ ≤ 1` and
+  `ξ n = ∏_{j=1}^{k+1} f_j ∘ T^(j n)` in `L²(μ)` and, for `h : ℕ`,
+  `g_j = f_j * conj (f_j ∘ T^(j h))`, so that `‖g_j‖_∞ ≤ 1` and
   `⟪ξ (n + h), ξ n⟫ = ∫ ∏_j g_j ∘ T^(j n) dμ`. If `ℓ ≥ 2`, composing with `T^(-n)` writes this as
   `∫ g_1 * ∏_{i=1}^{k} g_{i+1} ∘ T^(i n) dμ`, and the Cauchy–Schwarz inequality and the inductive
   hypothesis for `g_2, …, g_{k+1}` with the index `ℓ - 1` give

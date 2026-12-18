@@ -654,8 +654,9 @@ large `M`, depending on `m` and `U`, let
 `φ 1 ≥ μ (U ∩ U⁻¹) > 0` because `ψ y = η y⁻¹ = 1` for `y ∈ U ∩ U⁻¹`; so `‖g‖_φ < φ 1` forces
 `φ g⁻¹ > 0` and `g⁻¹ ∈ U ^ 4`. For `q ∈ Q`, all powers of `q` lie in `V`; the identity behind (1.60)
 together with (1.51), (1.61) and (1.62) gives `‖q‖_φ ≤ A / (M * n)`, with `A` depending only on
-`U` and `μ`. Hence `‖g‖_φ ≤ A * m / M` for `g ∈ Q ^ (m * n)`, and `M` large makes this less than `φ 1`; as
-`Q ^ (m * n)` is symmetric, it then lies in `U ^ 4 ⊆ U ^ 8`. `U` need not be symmetric.
+`U` and `μ`. Hence `‖g‖_φ ≤ A * m / M` for `g ∈ Q ^ (m * n)`, and `M` large makes this less
+than `φ 1`; as `Q ^ (m * n)` is symmetric, it then lies in `U ^ 4 ⊆ U ^ 8`. `U` need not be
+symmetric.
 
 *Route* for the theorem. Fix a metric inducing the topology (§0.3) and an open neighbourhood
 `U` of `1` with compact closure; let `V_i` be the balls of radius `1 / (i + 1)` about `1`. If
