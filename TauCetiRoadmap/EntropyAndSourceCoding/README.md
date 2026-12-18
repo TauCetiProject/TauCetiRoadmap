@@ -206,7 +206,10 @@ with equality if and only if `g` is injective on the set of values `a` with `μ 
 Relabelling (1.1) is the case where `g` is injective on the values of `X`; here injectivity is
 needed only on the values of positive probability.
 
-Route: write `p_a = μ (X = a)`. The label `a ↦ (a, g a)` is injective, so relabelling (1.1) gives
+Route: the pinned Tau Ceti proves the inequality for `TauCeti.labelEntropy`, whose body is that
+of `labelEntropy`: `TauCeti.labelEntropy_le_labelEntropy_pair` gives `H(g ∘ X) ≤ H(X, g ∘ X)` and
+`TauCeti.labelEntropy_comp_of_injective` gives `H(X, g ∘ X) = H(X)`, so only the equality case is
+new work. Write `p_a = μ (X = a)`. The label `a ↦ (a, g a)` is injective, so relabelling (1.1) gives
 `H(X) = H(X, g ∘ X)`, and the chain rule gives `H(X) = H(g ∘ X) + H(X | g ∘ X)`. Every term of the
 conditional entropy is `p_(a,c) log (p_c / p_(a,c))` with `p_c = μ (g ∘ X = c)`. It vanishes unless
 `c = g a`, and then it is `p_a log (p_(g a) / p_a) ≥ 0`, since `p_a ≤ p_(g a)`. This gives the
