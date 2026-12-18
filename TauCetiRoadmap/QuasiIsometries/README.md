@@ -79,7 +79,9 @@ groups, and Layer 3 uses Layer 1 only in §3.3.
 - **Names.** A name in code font that is neither in Mathlib or Tau Ceti nor declared in
   `Suggested.lean` is a proposed name for a target of this roadmap. Names of objects that also
   occur in the open Mathlib pull requests #44853 and #44958 and in `lean-coarse-geometry` (see
-  *References*) are taken from there.
+  *References*) are taken from there. The dot form `P.cayleySimpleGraph` of this text is the
+  intended one; `Suggested.lean` declares `cayleySimpleGraph` inside the roadmap namespace and
+  applies it as a function (`cayleySimpleGraph P`).
 
 ## Layer 1: quasi-isometries
 
