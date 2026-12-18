@@ -22,11 +22,11 @@ Vocabulary owned elsewhere:
   RightAngledArtinGroups (#6806), PolyhedralAndCubicalComplexesDictionary (#6414) and
   CATZeroCubeComplexes (#7208) for cube complexes and cubical actions,
   ResidualFinitenessAndSubgroupSeparability (#7164) for separability, GromovHyperbolicGroups
-  (#7168) for hyperbolic groups and undistorted subgroups, RightAngledArtinGroupsAndSpecialCubeComplexes
-  (#7239) for `IsVirtuallyConvexInRAAG`, largeness and RFRS, RelativelyHyperbolicGroupsAndDehnFilling
-  (#7204) for fillings, and CubicalHierarchiesAndCombination (#7241) for splittings, hierarchies
-  and the class QVH. Two bodies are changed, as their docstrings say: the namespace of
-  `IsSeparable` in `Subgroup.IsSeparable`, and parentheses in `IsRFRS`.
+  (#7168) for hyperbolic groups and undistorted subgroups,
+  RightAngledArtinGroupsAndSpecialCubeComplexes (#7239) for `IsVirtuallyConvexInRAAG`, largeness
+  and RFRS, RelativelyHyperbolicGroupsAndDehnFilling (#7204) for fillings, and
+  CubicalHierarchiesAndCombination (#7241) for splittings, hierarchies and the class QVH. One body
+  is changed, as its docstring says: the namespace of `IsSeparable` in `Subgroup.IsSeparable`.
 
 Virtually compact special groups are stated through the stand-in `IsVirtuallyConvexInRAAG` of
 RightAngledArtinGroupsAndSpecialCubeComplexes (equivalent by its §4.4). In a hyperbolic group the
@@ -40,8 +40,10 @@ is stated with that hypothesis. Cocompact Kleinian groups are Tau Ceti's
 the torsion-free ones (`Subgroup.IsTorsionFreeKleinian`).
 
 Hyperplanes of cube complexes, boundary patterns and orbicomplexes have no Lean form in the copied
-vocabulary, so README Layers 1–3, 8, 10, 11 and 13.1 are not stated here; their group-theoretic
-conclusions are.
+vocabulary, so README Layers 1, 2, 8, 10, 11 and 13.1 are not stated here. Nor are the virtual
+relative hierarchy theorem (README 3.2) and the hierarchy filling theorem (README Layer 4), which
+need the fully elliptic and terminating hierarchies of CubicalHierarchiesAndCombination, not
+copied here; the malnormal special quotient theorem they lead to is stated.
 -/
 
 noncomputable section
@@ -321,9 +323,7 @@ end GromovHyperbolicGroups
 
 The definitions in this section are copied from the `Suggested.lean` of
 RightAngledArtinGroupsAndSpecialCubeComplexes (TauCetiRoadmap PR #7239), its Conventions and
-§§1.1, 1.4, 4.4 and 8.3, and are owned there. All are verbatim except `IsRFRS`, whose last two
-conjuncts are parenthesised: in the original, `⨅ i, Gs i = ⊥ ∧ ∀ i, …` parses as an infimum over
-`i` of the conjunction, which forces every `Gs i`, `Gs 0 = ⊤` included, to be `⊥`. -/
+§§1.1, 1.4, 4.4 and 8.3, and are owned there. All are verbatim. -/
 
 section RightAngledArtinGroupsAndSpecialCubeComplexes
 
@@ -367,8 +367,7 @@ def rationalDerivedSubgroup {G : Type*} [Group G] (H : Subgroup G) : Subgroup G 
 
 /-- README Conventions (Agol 2008, Definition 2.1): a residually finite rationally solvable group,
 with a decreasing sequence of finite-index normal subgroups starting at the whole group, with
-trivial intersection, each containing the rational derived subgroup of the previous one. (Copied
-with the parentheses around `⨅ i, Gs i = ⊥` added.) -/
+trivial intersection, each containing the rational derived subgroup of the previous one. -/
 def IsRFRS (G : Type*) [Group G] : Prop :=
   ∃ Gs : ℕ → Subgroup G, Gs 0 = ⊤ ∧ Antitone Gs ∧ (∀ i, (Gs i).Normal ∧ (Gs i).FiniteIndex) ∧
     (⨅ i, Gs i) = ⊥ ∧ ∀ i, rationalDerivedSubgroup (Gs i) ≤ Gs (i + 1)
@@ -562,9 +561,9 @@ section Layer6
 
 variable {G : Type u} [Group G]
 
-/-- README 6.3, AGM, Proposition 10.7: a hyperbolic group splitting as a finite graph of groups
-with undistorted edge groups and virtually compact special vertex groups is virtually
-torsion-free (AGM state it for one-edge splittings). -/
+/-- README 6.5, second consequence (AGM, Proposition 10.7 is the one-edge case, README 6.3): a
+hyperbolic group splitting as a finite graph of groups with undistorted edge groups and virtually
+compact special vertex groups is virtually torsion-free. -/
 theorem Splitting.isVirtuallyTorsionFree_of_isUndistorted [IsHyperbolicGroup G]
     (S : Splitting G ⊤) (he : ∀ e, IsUndistorted (S.edgeSubgroup e))
     (hv : ∀ b, IsVirtuallyConvexInRAAG (S.vertexSubgroup b)) : IsVirtuallyTorsionFree G := sorry
