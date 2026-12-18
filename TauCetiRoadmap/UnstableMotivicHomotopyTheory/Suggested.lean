@@ -11,10 +11,15 @@ for the first definitions of Layer 0 and for the category `Sm/S`, and states, ea
 `sorry`, the existence of the projective model structure on simplicial presheaves (§0.1), the
 reflectivity of radditive presheaves (§0.3) and the essential smallness of `Sm/S` (Conventions).
 
-The remaining targets are specified in the README only: `Δ̄`-closed classes (§0.4) need simplicial
-homotopy equivalences of simplicial objects, and the localized model structures (§§0.5, 1.1, 2.1),
-Thom spaces, classifying spaces and motivic cohomology of motivic spaces (Layers 3 to 5) are stated
-in terms of the mapping spaces and homotopy pushouts of §0.1, which have no declarations yet.
+The headline theorems of Layers 1 to 4 are not statable at the pins: the Nisnevich-local and
+`𝔸¹`-local model structures with their fibrant objects (§§1.1, 1.2, 2.1), homotopy purity (§3.2)
+and the comparison of `B_ét G` with `B_gm G` (§§4.2, 4.3) need the classes of Nisnevich-local and
+`𝔸¹`-weak equivalences of simplicial presheaves on `Sm/S`, and with them `H(S)` and `H•(S)`, which
+no declaration of Mathlib or Tau Ceti provides; Tau Ceti has the Nisnevich topology and elementary
+distinguished squares, and neither library has homotopy pullback squares of simplicial sets, which
+the Brown–Gersten property needs. The headline theorems of Layer 5 (representability of motivic
+cohomology, the suspension and Thom isomorphisms, §§5.2 to 5.4) need in addition the category
+`DM_eff(k, R)` and motivic cohomology of smooth schemes, which are not at the pins either.
 
 Model structures are terms of Mathlib's `HomotopicalAlgebra.ModelCategory`; an existence theorem
 produces a term with prescribed classes.

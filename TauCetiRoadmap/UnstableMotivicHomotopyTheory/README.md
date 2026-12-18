@@ -12,18 +12,19 @@ representability of motivic cohomology by motivic Eilenberg–MacLane spaces, th
 isomorphisms and the Thom isomorphism (§§5.2, 5.3, 5.4).
 
 The neighbouring roadmaps are **ModelCategoryTheory** (projective model structures on diagram
-categories, Quillen functors, properness, combinatorial model categories), **GeneralizedCohomology**
-(the Kan–Quillen model structure on simplicial sets), **SchemeAndStackFoundations** (the Nisnevich
-topology, elementary distinguished squares, cohomological dimension and the Brown–Gersten vanishing
-theorem), and **MotivesAndAlgebraicCycles** (finite correspondences, presheaves with transfers,
-`DM_eff` and motivic cohomology of smooth schemes).
+categories, Quillen functors, properness, combinatorial model categories, left Bousfield
+localization), **GeneralizedCohomology** (the Kan–Quillen model structure on simplicial sets),
+**SchemeAndStackFoundations** (the Nisnevich topology, elementary distinguished squares,
+cohomological dimension and the Brown–Gersten vanishing theorem), and **MotivesAndAlgebraicCycles**
+(finite correspondences, presheaves with transfers, `DM_eff` and motivic cohomology of smooth
+schemes).
 
 Layer 0 is homotopical algebra on a small category: the projective model structure on simplicial
 presheaves, cofibrant replacement by split objects, radditive presheaves, `Δ̄`-closed classes and
-left Bousfield localization. Layer 1 localizes at the Nisnevich topology and Layer 2 at the affine
-line; these two layers define `H(S)` and `H•(S)` and give the tools for computing in them. Layer 3
-treats Thom spaces, purity and blow-ups, Layer 4 classifying spaces, and Layer 5 the motivic
-cohomology of motivic spaces.
+the left Bousfield localizations of these categories. Layer 1 localizes at the Nisnevich topology
+and Layer 2 at the affine line; these two layers define `H(S)` and `H•(S)` and give the tools for
+computing in them. Layer 3 treats Thom spaces, purity and blow-ups, Layer 4 classifying spaces, and
+Layer 5 the motivic cohomology of motivic spaces.
 
 ## Conventions
 
@@ -90,10 +91,13 @@ Targets.
 1. *Existence.* These classes are a model structure on `sPSh(C)`, the projective model structure.
    It is the projective structure of ModelCategoryTheory on functors from `Cᵒᵖ` to the Kan–Quillen
    model category, so this target is an instance of that theorem and adds no construction.
-2. *Tensor and mapping space.* For a simplicial presheaf `X` and a simplicial set `K`, define
-   `X ⊠ K` by `(X ⊠ K)(c) = X(c) × K`, the mapping space `Map(X, Y)` with
-   `Map(X, Y)_n = Hom(X ⊠ Δ[n], Y)`, and the cotensor `Y^K` with `Y^K(c) = Hom(K, Y(c))` (internal
-   hom of simplicial sets). Prove the two-variable adjunction
+2. *Tensor and mapping space.* The mapping space `Map(X, Y)`, with
+   `Map(X, Y)_n = Hom(X ⊠ Δ[n], Y)`, is Mathlib's
+   `CategoryTheory.Enriched.FunctorCategory.enrichedHom SSet X Y`, the end over `c` of the internal
+   homs `Hom(X(c), Y(c))`; it is also the hom object of Mathlib's simplicial category structure on
+   simplicial objects of `Cᵒᵖ ⥤ Type`. For a simplicial presheaf `X` and a simplicial set `K`,
+   define `X ⊠ K` by `(X ⊠ K)(c) = X(c) × K` and the cotensor `Y^K` with `Y^K(c) = Hom(K, Y(c))`
+   (internal hom of simplicial sets). Prove the two-variable adjunction
    `Hom(X ⊠ K, Y) ≅ Hom(K, Map(X, Y)) ≅ Hom(X, Y^K)` and the enriched Yoneda isomorphism
    `Map(h_c, Y) ≅ Y(c)`, natural in `c` and `Y`.
 3. *Generators.* The sets
@@ -132,7 +136,8 @@ Targets.
 ModelCategories §4.1; GeneralizedCohomology §2.1, GeneralizedCohomology §2.12; Mathlib
 `HomotopicalAlgebra.ModelCategory`, `HomotopicalAlgebra.weakEquivalences`,
 `CategoryTheory.MorphismProperty.functorCategory`, `SSet.modelCategoryQuillen.I`,
-`SSet.modelCategoryQuillen.J`, `CategoryTheory.Functor.lan`; Tau Ceti
+`SSet.modelCategoryQuillen.J`, `CategoryTheory.Functor.lan`,
+`CategoryTheory.Enriched.FunctorCategory.enrichedHom`; Tau Ceti
 `SSet.modelCategoryQuillen.weakEquivalence_iff`.
 
 **Checks.**
@@ -177,7 +182,8 @@ Targets.
    `L_*` is a functorial projectively cofibrant replacement. The proof for a presheaf of sets is the
    extra degeneracy of a comonadic resolution after restriction along `ι`, and restriction along
    `ι` detects global weak equivalences; the simplicial case follows because the diagonal of a
-   map of bisimplicial sets that is a weak equivalence in each row is a weak equivalence.
+   map of bisimplicial sets that is a weak equivalence in each row is a weak equivalence
+   (KanQuillen §1.4.3).
 5. `L_n` commutes with coproducts and with filtered colimits, both being computed objectwise in
    presheaves. For a monomorphism `F_1 → F_2` of pointed presheaves with quotient `F_3`, the map
    `L_* F_1 → L_* F_2` is termwise the inclusion of a summand, and
@@ -187,7 +193,7 @@ Targets.
    inclusion of a summand whose complement is a coproduct of representables (Haesemeyer–Weibel,
    Corollary 12.13).
 
-*Needs:* §0.1; Mathlib `SimplicialObject.Splitting`, `CategoryTheory.nerve`,
+*Needs:* §0.1; KanQuillen §1.4.3; Mathlib `SimplicialObject.Splitting`, `CategoryTheory.nerve`,
 `CategoryTheory.Comonad`.
 
 **Checks.**
@@ -297,7 +303,8 @@ preserve finite coproducts, and targets 2 and 6 separate the two notions for tha
 Targets.
 
 1. The weak homotopy equivalences of simplicial sets are the smallest `Δ̄`-closed class of maps of
-   simplicial sets (Haesemeyer–Weibel, Example 12.29.2).
+   simplicial sets (Haesemeyer–Weibel, Example 12.29.2). That they satisfy condition 3 is the
+   diagonal lemma of KanQuillen §1.4.3.
 2. *Preimages.* Let `Φ : E → E′` be a functor commuting with filtered colimits, applied termwise to
    simplicial objects. If `𝓔′` is weakly `Δ̄`-closed for `E′`, then the class of `f` with `Φ(f)` in
    `𝓔′` is weakly `Δ̄`-closed, because `Φ` preserves simplicial homotopies, diagonals of
@@ -334,7 +341,7 @@ Targets.
    the class of `f` with `f ⨿ id_{h_c} ∈ 𝓔₀` is weakly `Δ̄`-closed, and it contains the generators
    of `𝓔₀` because `h_{c′} ⨿ h_c = h_{c′ ⨿ c}` in `rad(C)`.
 
-*Needs:* §§0.2, 0.3; Mathlib `CategoryTheory.SimplicialObject`,
+*Needs:* §§0.2, 0.3; KanQuillen §1.4.3; Mathlib `CategoryTheory.SimplicialObject`,
 `CategoryTheory.IsFiltered`.
 
 **Checks.**
@@ -359,74 +366,49 @@ set of maps of `M`. An object `Z` is *`Σ`-local* if it is fibrant and
 `Map(B′, Z) → Map(A′, Z)` is a weak equivalence for every `A → B` in `Σ`, where `A′ → B′` is a
 cofibrant replacement of the map. A map `f : X → Y` is a *`Σ`-local equivalence* if
 `Map(Y′, Z) → Map(X′, Z)` is a weak equivalence for every `Σ`-local `Z` and a cofibrant replacement
-`X′ → Y′` of `f`.
+`X′ → Y′` of `f`. These are the fibrant local objects and the local equivalences of
+BousfieldLocalization §1.1.1 in `M`. This section applies the left Bousfield localization of
+BousfieldLocalization §2.1.1 to the three categories `M`, whose hypotheses are verified in Layer 0,
+and adds targets 5 and 6, which are special to them.
 
 Targets.
 
 1. *Existence.* If `M` is left proper, there is a model structure `L_Σ M` on the category `M` whose
    cofibrations are those of `M`, whose weak equivalences are the `Σ`-local equivalences and whose
    fibrant objects are the `Σ`-local objects. It is left proper, simplicial and combinatorial, and
-   the identity `M → L_Σ M` is left Quillen. The hypothesis holds for `sPSh(C)` and `sPSh•(C)`
-   always, and for `s·rad(C)` in the two cases of §0.3 target 8. (Barwick, On left and right model
-   categories and left and right Bousfield localizations, arXiv:0708.2067v2, Theorem 2.11, for left
-   proper combinatorial model categories; Lurie, Higher Topos Theory, §A.3.7, for the simplicial
-   case. Haesemeyer–Weibel, Theorem 12.39, quote Hirschhorn's theorem, which is stated for left
-   proper cellular model categories.) The proof is the following, in which `W` denotes the weak
-   equivalences of `M`, `W_Σ` the `Σ`-local equivalences, and three properties of `M` are used: it
-   is combinatorial (§0.1 target 3, §0.3 target 7), it is left proper, and `W` is closed under
-   filtered colimits, weak equivalences and filtered colimits being objectwise.
-   - *Reduction.* Replacing each map of `Σ` by a cofibration between cofibrant objects that is
-     isomorphic to it in `Ho(M)` changes neither the `Σ`-local objects nor `W_Σ`. Assume this done.
-   - *Local objects by lifting.* For fibrant `Z` and `A → B` in `Σ`, the map
-     `Map(B, Z) → Map(A, Z)` is a Kan fibration, and it is a weak equivalence if and only if `Z`
-     has the right lifting property against the pushout-products of `A → B` with the maps
-     `∂Δ[n] → Δ[n]`. So the `Σ`-local objects are the objects with the right lifting property
-     against `J ∪ Λ(Σ)` of target 3, and the small object argument gives a functor `L_Σ` and a
-     natural relative `J ∪ Λ(Σ)`-cell complex `X → L_Σ X` with `L_Σ X` `Σ`-local. The functor
-     `L_Σ` is accessible, being built from colimits and from `Hom` out of a set of objects.
-   - *Local trivial cofibrations.* By left properness a pushout square along a cofibration is
-     homotopy cocartesian (ModelCategories §3.3), so for `Σ`-local `Z` the functor `Map(−, Z)`,
-     applied after cofibrant replacement, converts it into a homotopy pullback of simplicial sets.
-     Hence the cofibrations in `W_Σ` are closed under pushout. They are closed under transfinite
-     composition: a sequence of cofibrations has a cofibrant replacement that is a sequence of
-     cofibrations between cofibrant objects, the map of colimits is in `W` because `W` is closed
-     under filtered colimits, and `Map(−, Z)` converts the replacement into a tower of trivial
-     fibrations. The maps of `J ∪ Λ(Σ)` are cofibrations in `W_Σ`, so `X → L_Σ X` is in `W_Σ`.
-   - *Local Whitehead.* A map of `W_Σ` between `Σ`-local objects is in `W`, by the Yoneda lemma
-     in `Ho(M)` and `π_0 Map(X′, Z) = Hom_{Ho(M)}(X, Z)`. With the previous step, `f` is in `W_Σ`
-     if and only if `L_Σ f` is in `W`.
-   - *Smith's theorem.* `W_Σ` is therefore the preimage of `W` under an accessible functor on the
-     arrow category; `W` is accessible and accessibly embedded (ModelCategories §4.1), so `W_Σ` is
-     (AccessibleLimits §6.2) and satisfies the solution-set condition (ModelCategories §4.2). It
-     has the two-out-of-three property, is closed under retracts and contains `W`, in particular
-     the maps with the right lifting property against the generating cofibrations `I`. Smith's
-     theorem (ModelCategories §4.2) gives a combinatorial model structure with cofibrations those
-     of `M` and weak equivalences `W_Σ`.
-   - *Fibrant objects.* A fibrant object of `L_Σ M` has the right lifting property against
-     `J ∪ Λ(Σ)`, so it is `Σ`-local. Conversely let `Z` be `Σ`-local and factor `Z → pt` in
-     `L_Σ M` as a trivial cofibration `j : Z → Z′` and a fibration. Then `Z′` is `Σ`-local, `j` is
-     in `W` by the local Whitehead step, and `Z` is fibrant in `M`, so `j` has a retraction and `Z`
-     is a retract of the fibrant object `Z′`.
-   - *Left proper and simplicial.* The pushout of a map of `W_Σ` along a cofibration is in `W_Σ`
-     by the homotopy pullback argument above. For a cofibration `i` in `W_Σ` and `n ≥ 0`, the
-     pushout-product of `i` with `∂Δ[n] → Δ[n]` is a cofibration, and it is in `W_Σ` because for
-     `Σ`-local `Z` the functor `Map(−, Z)` converts it, after cofibrant replacement, into the
-     pullback-corner map of a trivial fibration of simplicial sets with `∂Δ[n] → Δ[n]`.
-2. *Universal property.* A left Quillen functor `F : M → N` whose left derived functor inverts the
-   maps of `Σ` is left Quillen on `L_Σ M`, and a Quillen adjunction `F ⊣ G` between `M` and `M′`
-   with `F(Σ) ⊂ Σ′` up to cofibrant replacement is a Quillen adjunction `L_Σ M ⇄ L_{Σ′} M′`.
+   the identity `M → L_Σ M` is left Quillen. This is BousfieldLocalization §§2.1.1 and 2.1.3 for
+   a set of cofibrations between cofibrant objects with the same local objects and local
+   equivalences as `Σ` (BousfieldLocalization §1.1.1), so this target is an instance of that
+   theorem and adds no construction: `M` is combinatorial and simplicial by §0.1 targets 3, 4 and 8
+   and §0.3 target 7, and left proper for `sPSh(C)` and `sPSh•(C)` always (§0.1 targets 5 and 8)
+   and for `s·rad(C)` in the two cases of §0.3 target 8. (Barwick, On (enriched) left Bousfield
+   localizations of model categories, arXiv:0708.2067v2, Theorem 2.11, for left proper
+   combinatorial model categories; Lurie, Higher Topos Theory, §A.3.7, for the simplicial case.
+   Haesemeyer–Weibel, Theorem 12.39, quote Hirschhorn's theorem, which is stated for left proper
+   cellular model categories.)
+2. *Universal property.* A Quillen adjunction `F ⊣ G` from `M` to a model category `N` with small
+   colimits is a Quillen adjunction from `L_Σ M` if and only if the left derived functor of `F`
+   inverts the maps of `Σ` (BousfieldLocalization §2.2.1). In particular a Quillen adjunction
+   `F ⊣ G` between `M` and `M′` with `F(Σ) ⊂ Σ′` up to cofibrant replacement is a Quillen
+   adjunction `L_Σ M ⇄ L_{Σ′} M′`, by the first statement applied to the composite of `F` with the
+   left Quillen identity `M′ → L_{Σ′} M′`.
 3. *Horns.* Assume the maps `A → B` of `Σ` are cofibrations between cofibrant objects. Let `Λ(Σ)`
    be the set of pushout-products
    `A ⊗ Δ[n] ⊔_{A ⊗ ∂Δ[n]} B ⊗ ∂Δ[n] → B ⊗ Δ[n]`, where `⊗` is the simplicial tensor of `M`, equal
    to `⊠` for presheaves and to `(− ⊠ −)^rad` for radditive presheaves. An object is `Σ`-local if
    and only if it has the right lifting property against `J ∪ Λ(Σ)`, where `J` generates the
-   trivial cofibrations of `M`, and every object `X` has a functorial `Σ`-local replacement
-   `X → L_Σ X` that is a relative `J ∪ Λ(Σ)`-cell complex (Haesemeyer–Weibel, Theorem 12.41, stated
-   for left proper cellular `M`, and Remark 12.41.1; the proof uses only that the maps of `Σ` are
-   cofibrations between cofibrant objects of a simplicial model category).
+   trivial cofibrations of `M` (BousfieldLocalization §1.1.3 for `Λ(Σ)`), and every object `X` has
+   a functorial `Σ`-local replacement `X → L_Σ X` that is a relative `J ∪ Λ(Σ)`-cell complex, by
+   the small object argument (WeakFactorizationSystems §2.1.1 and Mathlib's
+   `CategoryTheory.SmallObject.relativeCellComplexιObj`) (Haesemeyer–Weibel, Theorem 12.41,
+   stated for left proper cellular `M`, and Remark 12.41.1; the proof uses only that the maps of
+   `Σ` are cofibrations between cofibrant objects of a simplicial model category).
 4. *Local equivalences between local objects.* A `Σ`-local equivalence between `Σ`-local objects is
-   a weak equivalence of `M`, and `f` is a `Σ`-local equivalence if and only if `L_Σ f` is a weak
-   equivalence of `M`. Both are steps of the proof of target 1.
+   a weak equivalence of `M` (BousfieldLocalization §1.1.1). When `M` is left proper and `Σ` is as
+   in target 3, `f` is a `Σ`-local equivalence if and only if `L_Σ f` is a weak equivalence of `M`:
+   the maps of `J ∪ Λ(Σ)` are cofibrations and `Σ`-local equivalences
+   (BousfieldLocalization §1.1.2), so `X → L_Σ X` is a trivial cofibration of `L_Σ M`, and
+   two-out-of-three applies.
 5. *Fibrations.* A map between `Σ`-local objects is a fibration of `L_Σ M` if and only if it is a
    fibration of `M`.
 6. *`Δ̄`-closure.* In `s·rad(C)`, when the localization exists, the `Σ`-local equivalences between
@@ -445,12 +427,14 @@ Targets.
    non-degenerate part of one column tensored with `∂Δ[n] → Δ[n]`, and induction on the skeleton
    gives the claim.
 7. *Homotopy category.* `Ho(L_Σ M)` is the full subcategory of `Ho(M)` on the `Σ`-local objects,
-   and the localization functor is left adjoint to the inclusion; this is a Bousfield localization
-   in the sense of Mathlib's `ObjectProperty.isLocal` and `MorphismProperty.isLocal`.
+   and the localization functor is left adjoint to the inclusion (BousfieldLocalization §2.2.3);
+   this is a Bousfield localization in the sense of Mathlib's `ObjectProperty.isLocal` and
+   `MorphismProperty.isLocal`.
 
-*Needs:* §§0.1, 0.3, 0.4; ModelCategories §4.1, ModelCategories §4.2, ModelCategories §3.3,
-ModelCategories §2.1, ModelCategories §2.2, AccessibleLimits §6.2; Mathlib
-`CategoryTheory.ObjectProperty.isLocal`,
+*Needs:* §§0.1, 0.3, 0.4; BousfieldLocalization §§1.1.1, 1.1.2, 1.1.3, 2.1.1, 2.1.3, 2.2.1 and
+2.2.3; WeakFactorizationSystems §2.1.1; ModelCategories §4.1, ModelCategories §3.3,
+ModelCategories §2.1, ModelCategories §2.2; Mathlib
+`CategoryTheory.SmallObject.relativeCellComplexιObj`, `CategoryTheory.ObjectProperty.isLocal`,
 `CategoryTheory.MorphismProperty.IsStableUnderTransfiniteComposition`.
 
 **Checks.**
@@ -474,9 +458,12 @@ sets.
 
 ### Dependencies
 
-ModelCategoryTheory, Part ModelCategories, for diagram model structures, induced structures,
-properness and Smith's theorem; GeneralizedCohomology for the Kan–Quillen structure and its
-properness; Mathlib's model category classes, simplicial objects and splittings. No other layer.
+ModelCategoryTheory, Part ModelCategories, for diagram model structures, induced structures and
+properness, Part BousfieldLocalization for left Bousfield localization, Part
+WeakFactorizationSystems for the small object argument and Part KanQuillen for diagonals of
+bisimplicial sets; GeneralizedCohomology for the Kan–Quillen structure and its properness;
+Mathlib's model category classes, mapping spaces, simplicial objects and splittings. No other
+layer.
 
 ## Layer 1: The Nisnevich-local theory
 
@@ -577,7 +564,8 @@ Targets.
 5. *Mayer–Vietoris.* For a Nisnevich-local fibrant pointed `F` and an elementary distinguished
    square there is a long exact sequence
    `⋯ → π_{n+1} F(W) → π_n F(X) → π_n F(U) × π_n F(V) → π_n F(W) → ⋯`, ending with an exact sequence
-   of pointed sets at `π_0`.
+   of pointed sets at `π_0`. It is the long exact sequence of homotopy groups of the homotopy
+   pullback square of target 1.
 6. *Identification of the weak equivalences.* The weak equivalences of `sPSh(C)_Nis`,
    `sPSh•(C)_Nis` and `s·rad(C)_Nis` are exactly the Nisnevich-local weak equivalences
    (Haesemeyer–Weibel, Lemma 12.50 and Proposition 12.54, for `Sch/k`, `Sm/k`, `Norm/k`; Blander,
@@ -664,7 +652,8 @@ Targets.
 
 *Needs:* §§0.3, 0.5, 1.1, 1.2; ModelCategories §2.2; SchemeAndStackFoundations §2.14;
 MotivesAndAlgebraicCycles §4.2, MotivesAndAlgebraicCycles §4.3; Mathlib
-`CategoryTheory.Sheaf`, `CategoryTheory.presheafToSheaf`, `AlgebraicTopology.DoldKan.equivalence`.
+`CategoryTheory.Sheaf`, `CategoryTheory.presheafToSheaf`,
+`CategoryTheory.Abelian.DoldKan.equivalence`.
 
 **Checks.**
 
@@ -740,14 +729,19 @@ Targets.
    - The left derived functor of `i^*` for `i : Sm/k → Norm/k` is a fully faithful functor
      `H•(Sm/k) → H•(Norm/k)` with a right adjoint (Haesemeyer–Weibel, Corollary 12.67).
 
-*Needs:* §§0.4, 0.5, 1.1, 1.2, 1.3; SchemeAndStackFoundations §5.13; Mathlib
+*Needs:* §§0.4, 0.5, 1.1, 1.2, 1.3; SchemeAndStackFoundations §§2.3 and 2.6 (torsor classes in
+`H¹`, and the vanishing of higher quasi-coherent cohomology on affine schemes, which makes a
+torsor under a vector bundle over an affine base trivial); Tau Ceti
+`TauCeti.AlgebraicGeometry.totalSpaceScheme`,
+`AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine`; Mathlib
 `AlgebraicGeometry.AffineSpace`.
 
 **Checks.**
 
 - `𝔸ⁿ → pt` is an `𝔸¹`-weak equivalence, by the homotopy `(t, x) ↦ t x`.
 - `𝔾_m` is not `𝔸¹`-contractible over a non-zero reduced base: by target 6,
-  `Hom_{H(S)}(S, 𝔾_m) = O(S)^×`, which is not a point.
+  `Hom_{H(S)}(𝔾_m, 𝔾_m) = O(𝔾_{m,S})^×`, which contains the distinct units `1` and `t`. Testing on
+  `S` instead fails over `S = Spec 𝔽₂`, where `Hom_{H(S)}(S, 𝔾_m) = 𝔽₂^×` is a point.
 - `ℙ¹` is not `𝔸¹`-rigid, since the inclusion `𝔸¹ → ℙ¹` is a map from `Spec k × 𝔸¹` that is not
   constant; target 6 does not apply to it.
 - Target 4 asserts right properness only for the injective structure on sheaves on `Sm/S`.
@@ -827,8 +821,10 @@ Targets.
 
 - `ℙ¹` is covered by two copies of `𝔸¹` with intersection `𝔾_m`; the homotopy pushout of
   `pt ← 𝔾_m → pt` is `S¹_s ∧ 𝔾_m`, giving `(ℙ¹, ∞) ≅ S¹_s ∧ S¹_t`. The two circles are different
-  objects: `Hom_{H(k)}(Spec k, S¹_t) = k^×` by §2.1 target 6, while `S¹_s` is a constant
-  simplicial presheaf.
+  objects over every field: by §2.1 target 6, `Hom_{H(k)}(U, S¹_t) = O(U)^×`, so `π_0^{𝔸¹}(S¹_t)`
+  is the sheaf `𝔾_m`, whose sections over `𝔾_m` contain `1 ≠ t`, while `π_0^{𝔸¹}(S¹_s)` is a point
+  because `π_0(S¹_s)` is (§2.2 target 5). Testing on `Spec k` alone fails over `𝔽₂`, where
+  `k^× = 1`.
 - `𝔸¹ − 0 = S¹_t = S^{1,1}` is the case `n = 1` of the last formula of target 5, and for `n = 2`
   the formula gives `𝔸² − 0 ≅ S^{3,2}`.
 - Objectwise smash product with a fixed pointed simplicial presheaf preserves global weak
@@ -860,7 +856,7 @@ Targets.
 5. *Gluing.* For a closed immersion `i : Z → S` with open complement `j : U → S` and a simplicial
    sheaf `X` on `Sm/S`, the square with corners `j_# j^* X`, `X`, `U`, `i_* Li^* X` is homotopy
    cocartesian in the `𝔸¹`-local structure (Morel–Voevodsky §3.2, Theorem 2.21).
-6. *Field extensions and limits.* For a field extension `k′/k`, base change `H•(k) → H•(k′)`
+6. *Field extensions.* For a field extension `k′/k`, base change `H•(k) → H•(k′)`
    commutes with smash products and sends `X_+` to `(X_{k′})_+`; if `k′/k` is finite separable, it
    has the left adjoint `f_#`.
 
@@ -883,7 +879,8 @@ Targets.
 
 ### Dependencies
 
-Layers 0 and 1; SchemeAndStackFoundations for homotopy invariance of vector bundle torsors.
+Layers 0 and 1; SchemeAndStackFoundations for torsor classes and quasi-coherent cohomology of affine
+schemes, which make torsors under vector bundles trivial over affine bases.
 
 ## Layer 3: Thom spaces and purity
 
@@ -942,11 +939,14 @@ Targets.
    maps are explicit (Morel–Voevodsky §3.2, Lemmas 2.25 to 2.28).
 3. *Naturality.* The isomorphism is natural for cartesian squares of closed pairs
    `(X′, Z′) → (X, Z)` with `Z′ = Z ×_X X′` and `N_{X′,Z′} = f^* N_{X,Z}` (transversal pullback),
-   and compatible with products of closed pairs through §3.1 target 2.
+   and compatible with products of closed pairs through §3.1 target 2, by the functoriality of the
+   deformation space of target 2 for such squares.
 4. *Zero section.* For the zero section of a vector bundle `E → Z` the purity isomorphism
-   `E/(E − Z) ≅ Th(N_{E,Z}) = Th(E)` is the identity.
+   `E/(E − Z) ≅ Th(N_{E,Z}) = Th(E)` is the identity: the deformation space of target 2 is then
+   `E × 𝔸¹`, and the inclusions of its fibres over `0` and `1` are `𝔸¹`-homotopic.
 5. *Gysin cofibre sequence.* There is a cofibre sequence `(X − Z)_+ → X_+ → Th(N_{X,Z})` in
-   `H•(S)`, with connecting map `Th(N_{X,Z}) → S¹_s ∧ (X − Z)_+`.
+   `H•(S)`, with connecting map `Th(N_{X,Z}) → S¹_s ∧ (X − Z)_+`: the cofibre sequence of the
+   monomorphism `X − Z → X` (§2.3 target 4) with target 1.
 
 *Needs:* §§2.1, 2.3, 2.4, 3.1; SchemeAndStackFoundations §5.5, SchemeAndStackFoundations §2.13.
 
@@ -1149,7 +1149,9 @@ Targets.
    (§4.2 target 5), and the universal torsor is `U_∞ → U_∞/G`.
 
 *Needs:* §§2.3, 3.1, 4.1, 4.2; SchemeAndStackFoundations §5.4, SchemeAndStackFoundations §1.15,
-SchemeAndStackFoundations §5.13.
+SchemeAndStackFoundations §4.14 (the Grassmannians `Gr(n, m)`); Tau Ceti
+`TauCeti.AlgebraicGeometry.totalSpaceScheme` (total spaces of `O(−ℓ)` and of the tautological
+bundles), `Module.Grassmannian.scheme`.
 
 **Checks.**
 
@@ -1174,7 +1176,13 @@ bundles and Grassmannians.
 ## Layer 5: Motivic cohomology of motivic spaces
 
 `k` is a perfect field and `R` a commutative ring. `DM` is the triangulated category
-`DM_eff(k, R)` of MotivesAndAlgebraicCycles, with Tate objects `R(q)` for `q ≥ 0`.
+`DM_eff(k, R)` of MotivesAndAlgebraicCycles, with Tate objects `R(q)` for `q ≥ 0`. In this layer
+motivic spaces over `k` are simplicial presheaves on `Sm/k`, the separated smooth `k`-schemes of
+finite type, which is the category `Sm k` on which MotivesAndAlgebraicCycles builds presheaves with
+transfers, and `H(k)`, `H•(k)` are `H(Sm/k)`, `H•(Sm/k)`. Restriction along `Sm/k ⊂ Sm/Spec k`
+identifies them with `H(Spec k)` and `H•(Spec k)`: every smooth `k`-scheme of finite type has a
+Zariski cover by affine schemes whose finite intersections are separated, so Nisnevich-local and
+`𝔸¹`-local objects are determined by their values on `Sm/k`.
 
 ### 5.1 The motive of a motivic space
 
@@ -1210,7 +1218,7 @@ Targets.
 *Needs:* §§0.3, 0.4, 1.3, 2.1, 2.3, 3.2; MotivesAndAlgebraicCycles §4.1,
 MotivesAndAlgebraicCycles §4.2, MotivesAndAlgebraicCycles §4.3, MotivesAndAlgebraicCycles §4.4,
 MotivesAndAlgebraicCycles §4.5, MotivesAndAlgebraicCycles §4.6, MotivesAndAlgebraicCycles §4.12,
-MotivesAndAlgebraicCycles §4.13; Mathlib `AlgebraicTopology.DoldKan.equivalence`.
+MotivesAndAlgebraicCycles §4.13; Mathlib `CategoryTheory.Abelian.DoldKan.equivalence`.
 
 **Checks.**
 
@@ -1232,9 +1240,10 @@ Targets.
    `C_* R_tr(𝔾_m^{∧q})[p − q]` concentrated in non-negative homological degrees, `Γ` is the
    Dold–Kan functor and `u` forgets transfers (Haesemeyer–Weibel, §13.1). It is a simplicial sheaf
    of `R`-modules, so a commutative group object.
-2. *Locality.* A Nisnevich-local fibrant replacement of `K(R(q), p)` is `𝔸¹`-local. This uses
-   that the cohomology sheaves of `R(q)` are strictly homotopy invariant over the perfect field
-   `k`. The presheaf `K(R(q), p)` itself does not have the Brown–Gersten property in general.
+2. *Locality.* A Nisnevich-local fibrant replacement of `K(R(q), p)` is `𝔸¹`-local
+   (Haesemeyer–Weibel, Remark 12.69.2, with Corollary 12.69). This uses that the cohomology
+   sheaves of `R(q)` are strictly homotopy invariant over the perfect field `k`. The presheaf
+   `K(R(q), p)` itself does not have the Brown–Gersten property in general.
 3. *Representability.* For a smooth `k`-scheme `X` and `p ≥ q ≥ 0`,
    `Hom_{H•(k)}(X_+, K(R(q), p)) ≅ H^{p,q}(X, R)`, the motivic cohomology of
    MotivesAndAlgebraicCycles, naturally in `X` (Haesemeyer–Weibel, Example 12.69.1; Voevodsky,
@@ -1246,20 +1255,21 @@ Targets.
    Definition 13.1 takes the right-hand side as the definition). The proof is the derived
    adjunction of §5.1 target 1 with §5.1 target 4.
 5. *Loop spaces.* `Ω_s K(R(q), p + 1) ≅ K(R(q), p)` in `H•(k)` for `p ≥ q`, and
-   `Ω_t K(R(q + 1), p + 1) ≅ K(R(q), p)`; the first is `u(M[1]) ≅ B(uM)` and the second is the
-   cancellation theorem.
+   `Ω_t K(R(q + 1), p + 1) ≅ K(R(q), p)`; the first is `u(M[1]) ≅ B(uM)` (Haesemeyer–Weibel, the
+   paragraph after (12.70)) and the second is the cancellation theorem.
 6. *The model `K_n`.* The sheaf `K_{n,R} = u(R_tr(𝔸ⁿ)/R_tr(𝔸ⁿ − 0))`, pointed by zero, maps to
    `K(R(n), 2n)` by an `𝔸¹`-weak equivalence, compatibly with the products
    `K_{m,R} ∧ K_{n,R} → K_{m+n,R}` induced by `𝔸^m × 𝔸ⁿ = 𝔸^{m+n}` (Voevodsky, Reduced power
    operations, Theorem 2.1).
-7. *Weight one.* `K(ℤ(1), 2) ≅ ℙ^∞` and `K(ℤ(1), 1) ≅ 𝔾_m` in `H•(k)`.
+7. *Weight one.* `K(ℤ(1), 2) ≅ ℙ^∞` and `K(ℤ(1), 1) ≅ 𝔾_m` in `H•(k)` (Haesemeyer–Weibel,
+   Examples 13.2.1 and 13.2.2).
 8. *Operations.* The natural transformations `H̃^{p,q}(−, R) → H̃^{p′,q′}(−, R′)` of functors on
    `H•(k)`, for `p ≥ q`, are in bijection with `H̃^{p′,q′}(K(R(q), p), R′)` (Haesemeyer–Weibel,
    Lemma 13.2).
 
 *Needs:* §§1.2, 1.3, 2.1, 2.3, 4.3, 5.1; MotivesAndAlgebraicCycles §4.4,
 MotivesAndAlgebraicCycles §4.5, MotivesAndAlgebraicCycles §4.6, MotivesAndAlgebraicCycles §4.9;
-Mathlib `AlgebraicTopology.DoldKan.equivalence`.
+Mathlib `CategoryTheory.Abelian.DoldKan.equivalence`.
 
 **Checks.**
 
@@ -1269,7 +1279,8 @@ Mathlib `AlgebraicTopology.DoldKan.equivalence`.
   1 and with the weight one computation of MotivesAndAlgebraicCycles.
 - The restriction `p ≥ q` in target 1 is necessary for a space-level statement: `R(q)[p]` with
   `p < q` is not represented by a connective complex, and `H^{p,q}` for `p < q` is seen only after
-  `S¹_t`-suspension, as `H̃^{p+n,q+n}(S^n_t ∧ X_+)` with `n ≥ q − p`.
+  `S¹_s`-suspension, as `H̃^{p+n,q}(S^n_s ∧ X_+)` with `n ≥ q − p` (§5.3 target 3). Suspension by
+  `S¹_t` does not help, since it raises `p` and `q` together.
 
 ### 5.3 Reduced cohomology, cofibre sequences and suspension isomorphisms
 
@@ -1303,6 +1314,15 @@ Targets.
 6. *Change of coefficients and base.* A ring map `R → R′` and an extension of perfect fields
    induce maps of reduced cohomology compatible with products and suspension isomorphisms, and a
    short exact sequence of coefficient modules gives a Bockstein long exact sequence.
+7. *Sequential colimits.* For a sequence `X_0 → X_1 → ⋯` of maps of pointed simplicial presheaves
+   on `Sm/k` with colimit `X_∞`, and integers `p`, `q` with `q ≥ 0`, there is a natural short exact
+   sequence `0 → lim¹_m H̃^{p−1,q}(X_m, R) → H̃^{p,q}(X_∞, R) → lim_m H̃^{p,q}(X_m, R) → 0`. In
+   particular `H̃^{p,q}(X_∞, R) = lim_m H̃^{p,q}(X_m, R)` when the restriction maps
+   `H̃^{p−1,q}(X_{m+1}, R) → H̃^{p−1,q}(X_m, R)` are surjective (Voevodsky, Reduced power
+   operations, Corollary 6.2 and its proof). A sequential colimit of simplicial sets is a homotopy
+   colimit, so by §5.1 target 3 `M̃(X_∞)` is the cone of the map `⊕ M̃(X_m) → ⊕ M̃(X_m)` that is
+   the identity minus the transition maps, and `Hom_DM(−, R(q)[p])` turns this triangle into the
+   sequence; surjective restriction maps make the `lim¹` term vanish.
 
 *Needs:* §§2.3, 5.1, 5.2; MotivesAndAlgebraicCycles §4.4, MotivesAndAlgebraicCycles §4.6,
 MotivesAndAlgebraicCycles §4.9, MotivesAndAlgebraicCycles §4.12.
@@ -1329,7 +1349,9 @@ Targets.
    `σ = c_1(O(−1)) ∈ H^{2,1}(ℙ(E), ℤ)`, the classes `1, σ, …, σ^{d−1}` are a basis of
    `H^{*,*}(ℙ(E), ℤ)` as a module over `H^{*,*}(X, ℤ)` (Voevodsky, Reduced power operations,
    Theorem 4.1). Consequently `H^{*,*}(ℙ^∞ × X) = H^{*,*}(X)[[σ]]` in the bigraded sense: in each
-   bidegree only finitely many powers of `σ` contribute.
+   bidegree only finitely many powers of `σ` contribute. The passage to the colimit
+   `ℙ^∞ × X = colim_m ℙ^m × X` is §5.3 target 7, whose `lim¹` term vanishes because the restriction
+   maps `H^{*,*}(ℙ^{m+1} × X) → H^{*,*}(ℙ^m × X)` send `σ` to `σ` and are therefore surjective.
 3. *Chern classes.* There are unique classes `c_i(E) ∈ H^{2i,i}(X, ℤ)`, natural in `X`, with
    `c_0 = 1`, `c_1` of a line bundle as in target 1, `c_i(E) = 0` for `i` above the rank, and the
    Whitney formula `c(E) = c(E′) c(E″)` for short exact sequences. Existence is Grothendieck's
@@ -1364,7 +1386,10 @@ Targets.
    agrees with the one induced by the Gysin triangle of MotivesAndAlgebraicCycles.
 8. *Sphere bundle sequence.* For `E` of rank `d`, the cofibre sequence of §3.1 target 4 and target
    5 give `⋯ → H^{p−2d,q−d}(X) → H^{p,q}(X) → H^{p,q}(E − z(X)) → ⋯` with first map multiplication
-   by `e(E)`. For `E = O(−ℓ)` on `ℙ^∞` this computes the additive structure of
+   by `e(E)`. For `E = O(−ℓ)` on `ℙ^∞` the cofibre sequence of §4.3 target 4 gives the same
+   sequence, because `H^{*,*}(ℙ^∞)` and `H̃^{*,*}(Th(O(−ℓ)_{ℙ^∞}))` are the limits of the
+   corresponding groups for the `ℙ^m` (§5.3 target 7, the restriction maps being surjective by
+   target 2 and the Thom isomorphism); it computes the additive structure of
    `H^{*,*}(B_gm μ_ℓ, R)` from multiplication by `ℓσ` on `H^{*,*}(k, R)[[σ]]`.
 
 *Needs:* §§3.1, 3.2, 4.3, 5.1, 5.2, 5.3; MotivesAndAlgebraicCycles §4.12,
@@ -1409,8 +1434,9 @@ of §2.3 and the Grassmannians of §4.3 for the representability of algebraic K-
 
 This roadmap owns: the projective model structure on simplicial presheaves as an instance of the
 diagram structure, with its simplicial structure, split objects and the resolution `L_*`; radditive
-presheaves and their model structure; `Δ̄`-closed classes; left Bousfield localization of these
-model categories at a set of maps; the Nisnevich-local and `𝔸¹`-local model structures on
+presheaves and their model structure; `Δ̄`-closed classes; the left Bousfield localizations of these
+model categories at a set of maps, with their fibrations between local objects and the `Δ̄`-closure
+of their local equivalences; the Nisnevich-local and `𝔸¹`-local model structures on
 simplicial presheaves, radditive presheaves and sheaves over the admissible categories of schemes,
 and the categories `H_s`, `H(S)`, `H•(S)`; the singular functor; smash products and motivic spheres;
 base change functors; Thom spaces, homotopy purity and the blow-up square; simplicial, étale and
@@ -1422,6 +1448,21 @@ The following belong elsewhere.
 
 - Model structures on general diagram categories, induced model structures, Quillen functors,
   properness and Smith's theorem: ModelCategoryTheory.
+- Left Bousfield localization of a left proper combinatorial simplicial model category, with its
+  local objects and local equivalences, its universal property and its homotopy category:
+  ModelCategoryTheory, Part BousfieldLocalization. §0.5 applies it. The diagonal lemma for
+  bisimplicial sets: ModelCategoryTheory, Part KanQuillen §1.4.3.
+- Already in the library: the mapping space `Map(X, Y)` of simplicial presheaves, Mathlib's
+  `CategoryTheory.Enriched.FunctorCategory.enrichedHom`.
+- The ∞-categories of motivic spaces `H(S)` and `H•(S)` of MotivicHomotopyAndCobordismDictionary
+  §§3.2 and 3.3, with the spheres, Thom spaces, infinite Grassmannians, `𝔸¹`-homotopy sheaves and
+  `𝔸¹`-rigid schemes of its Layers 4 and 5: MotivicHomotopyAndCobordismDictionary. This roadmap
+  owns the model-categorical construction of Layers 0 to 2 and the homotopy categories it gives,
+  the form MotivicSteenrodOperations needs for its radditive presheaves and `Δ̄`-closed classes.
+  The statements both roadmaps make (§2.1 target 6, §2.2 target 5, §2.3 target 5, §2.4, §3.1
+  targets 2 and 3, §4.3 targets 1 and 2 here) are stated here in their model-categorical form and
+  proved from Layers 1 and 2; the two forms are compared through Robalo's theorem, which a Check
+  of MotivicHomotopyAndCobordismDictionary §3.2 cites.
 - The Kan–Quillen model structure and its properness: GeneralizedCohomology.
 - The Nisnevich topology, distinguished squares, henselian points, cohomological dimension:
   SchemeAndStackFoundations.
@@ -1442,10 +1483,15 @@ The following belong elsewhere.
   `MorphismProperty.functorCategory`: the vocabulary in which every model structure here is stated.
 - `SSet.modelCategoryQuillen.I`, `SSet.modelCategoryQuillen.J` and the fibrations and cofibrations
   of simplicial sets they generate.
-- `SimplicialObject.Splitting`, `CategoryTheory.nerve`, `AlgebraicTopology.DoldKan.equivalence`.
+- `CategoryTheory.Enriched.FunctorCategory.enrichedHom SSet X Y`, the mapping space `Map(X, Y)`
+  of §0.1 target 2, and the simplicial category structure on `SimplicialObject D`.
+- `SimplicialObject.Splitting`, `CategoryTheory.nerve`,
+  `CategoryTheory.Abelian.DoldKan.equivalence`.
 - `Limits.PreservesFiniteProducts` as the definition of a radditive presheaf.
 - `ObjectProperty.isLocal`, `MorphismProperty.isLocal` and the Bousfield localization vocabulary of
   `Mathlib/CategoryTheory/Localization/Bousfield.lean` for §0.5 target 7.
+- `CategoryTheory.SmallObject.relativeCellComplexιObj`: the left map of the factorization of the
+  small object argument is a relative cell complex, for §0.5 target 3.
 - `AlgebraicGeometry.Smooth`, `Etale`, `IsOpenImmersion`, `AffineSpace`, and
   `MorphismProperty.Over` for the category `Sm/S`.
 
@@ -1455,6 +1501,11 @@ The following belong elsewhere.
   `ElementaryDistinguishedSquare` with its Zariski and pullback constructions.
 - `SSet.modelCategoryQuillen.weakEquivalence_iff` and the weak equivalences of simplicial sets it
   describes.
+- `TauCeti.AlgebraicGeometry.totalSpaceScheme`, the total space `Spec_X (Sym E^∨)` of a finite
+  locally free sheaf `E`, used for vector bundles in §§2.1 and 4.3;
+  `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine`, the vanishing of
+  higher cohomology of a quasi-coherent sheaf on an affine scheme, used in §2.1;
+  `Module.Grassmannian.scheme`, the Grassmannian scheme, used in §4.3.
 
 ### From TauCetiRoadmap.ModelCategoryTheory, Part ModelCategories
 
@@ -1462,15 +1513,38 @@ The following belong elsewhere.
   generators `D(d, −) · i` and inherited properness. §6.2: the Quillen adjunction of left Kan
   extension and restriction.
 - §5.1: induced model structures along an adjunction, used for radditive presheaves.
-- §4.1, §4.2: combinatorial model categories, accessibility of their weak equivalences, the
-  solution-set condition and Smith's recognition theorem, used for §0.5 target 1.
+- §4.1: combinatorial model categories, used for §§0.1 and 0.5.
 - §§2.1, 2.2, 3.2, 3.3: Quillen adjunctions and equivalences, homotopy cocartesian squares,
   properness.
 
-### From TauCetiRoadmap.ModelCategoryTheory, Part AccessibleLimits
+### From TauCetiRoadmap.ModelCategoryTheory, Part BousfieldLocalization
 
-- §6.2: the preimage of an accessible, accessibly embedded full subcategory under an accessible
-  functor is accessible and accessibly embedded, used for §0.5 target 1.
+- §1.1.1: local objects and local equivalences in a simplicial model category, unchanged when a set
+  of maps is replaced by cofibrations between cofibrant objects, and a local equivalence between
+  local objects is a weak equivalence. §1.1.2: for a left proper simplicial model category, a
+  cofibration is a local equivalence exactly when it induces trivial Kan fibrations of mapping
+  spaces into the fibrant local objects. §1.1.3: a fibrant object is local exactly when it has the
+  right lifting property against the pushout-products of the maps of the set with the boundary
+  inclusions.
+- §2.1.1: for a left proper combinatorial simplicial model category and a small set of cofibrations,
+  the localized model structure, with the same cofibrations, the local equivalences as weak
+  equivalences and the fibrant local objects as fibrant objects, combinatorial, simplicial and left
+  proper. §2.1.3: its identity functor from the original structure is left Quillen. §2.2.1: a
+  Quillen adjunction out of the original structure is one out of the localization exactly when its
+  left derived functor inverts the set. §2.2.3: the homotopy category of the localization is the
+  full subcategory of local objects, reflective in the original homotopy category.
+- Used for §0.5 targets 1 to 4 and 7, and through them in Layers 1 and 2.
+
+### From TauCetiRoadmap.ModelCategoryTheory, Part WeakFactorizationSystems
+
+- §2.1.1: a small set of maps in a locally presentable category admits the small object argument,
+  so that Mathlib's `CategoryTheory.SmallObject.relativeCellComplexιObj` makes the left map of its
+  factorization a relative cell complex; used for the local replacement of §0.5 target 3.
+
+### From TauCetiRoadmap.ModelCategoryTheory, Part KanQuillen
+
+- §1.4.3: a map of bisimplicial sets that is a weak homotopy equivalence in each simplicial degree
+  induces a weak homotopy equivalence of diagonals, used for §0.2 target 4 and §0.4 target 1.
 
 ### From TauCetiRoadmap.GeneralizedCohomology
 
@@ -1482,8 +1556,11 @@ The following belong elsewhere.
   criterion, Nisnevich points, cohomological dimension at most the Krull dimension, and the
   Brown–Gersten vanishing statement. §0.12: henselization.
 - §1.15, §2.3, §1.17: torsors, their classes in `H¹`, and quotients by free actions.
-- §5.4, §5.5, §5.13: projective bundles, normal bundles and deformation to the normal cone,
-  homotopy invariance for vector bundles.
+- §5.4, §5.5: projective bundles, normal bundles and deformation to the normal cone. §2.6: the
+  vanishing of higher quasi-coherent cohomology on affine schemes, through Tau Ceti's
+  `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine`, used with §2.3 for
+  the triviality of torsors under vector bundles over affine bases. §4.14: the Grassmannians
+  `Gr(n, m)`.
 
 ### From TauCetiRoadmap.MotivesAndAlgebraicCycles
 
@@ -1508,7 +1585,7 @@ The following belong elsewhere.
   those of the arXiv version.
 - C. Barwick, *On left and right model categories and left and right Bousfield localizations*,
   Homology Homotopy Appl. 12 (2010), 245–320; arXiv:0708.2067. Theorem 2.11 of version 2 of the
-  arXiv text.
+  arXiv text, which is titled *On (enriched) left Bousfield localizations of model categories*.
 - J. Lurie, *Higher Topos Theory*, Annals of Mathematics Studies 170, Princeton University Press,
   2009. Appendix A.3.7.
 - B. Blander, *Local projective model structures on simplicial presheaves*, K-Theory 24 (2001),
