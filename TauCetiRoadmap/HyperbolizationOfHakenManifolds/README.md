@@ -22,13 +22,14 @@ hierarchy. The headlines are:
   complete hyperbolic metric of finite volume (Thurston, Bull. Amer. Math. Soc. 6 (1982), Theorem
   2.6, Haken case).
 - **Pared manifolds** (§11.2). For every pared manifold `(M, P)` with `M` Haken and `π₁M` not
-  virtually abelian there is a
-  geometrically finite Kleinian group `Γ` with `π₁(M) ≅ Γ`, whose parabolic subgroups are exactly
-  the conjugates of the subgroups of the components of `P` and whose Kleinian manifold is `M` with
-  `P` removed (Thurston; Morgan, *On Thurston's uniformization theorem for three-dimensional manifolds*).
+  virtually abelian there is a geometrically finite Kleinian group `Γ` with `π₁(M) ≅ Γ`, whose
+  parabolic subgroups are exactly the conjugates of the subgroups of the components of `P` and
+  whose Kleinian manifold is `M` with `P` removed (Thurston; Morgan, *On Thurston's uniformization
+  theorem for three-dimensional manifolds*).
 - **Totally geodesic boundary** (§11.5). If `(M, P)` is pared acylindrical in Thurston's sense (no
-  essential singular cylinder with boundary in `∂M ∖ P`) with `∂M ∖ P` nonempty, then `M ∖ P` carries a complete hyperbolic metric of finite volume with totally geodesic boundary
-  `∂M ∖ P`, unique up to isometry.
+  essential singular cylinder with boundary in `∂M ∖ P`) with `∂M ∖ P` nonempty, then `M ∖ P`
+  carries a complete hyperbolic metric of finite volume with totally geodesic boundary `∂M ∖ P`,
+  unique up to isometry.
 - **Mapping tori** (§7.4). The interior of a compact orientable 3-manifold fibring over the circle
   with pseudo-Anosov monodromy carries a complete hyperbolic metric of finite volume (Thurston,
   *Hyperbolic structures on 3-manifolds II*, Theorem 0.1).
