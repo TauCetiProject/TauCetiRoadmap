@@ -141,9 +141,9 @@ integration by parts formula. For countable `S` restrict the weight to finite se
 limit with the bounds `E e^{y(s)} ≤ e^{c/2}` and `E (Σ_s w_s e^{y(s)})^(−k) < ∞`, the second by
 Jensen's inequality for the law proportional to `w`.
 
-*Needs:* Tau Ceti `integral_sub_smul_eq_sum_smul_integral_fderiv_multivariateGaussian`; Mathlib
-`ProbabilityTheory.multivariateGaussian`,
-`MeasureTheory.tendsto_integral_of_dominated_convergence`.
+*Needs:* Tau Ceti
+`TauCeti.Probability.integral_sub_smul_eq_sum_smul_integral_fderiv_multivariateGaussian`; Mathlib
+`ProbabilityTheory.multivariateGaussian`, `MeasureTheory.tendsto_integral_of_dominated_convergence`.
 
 **Checks.**
 
@@ -161,8 +161,9 @@ average over replicas with weights `w_s e^{u_t(s)}`.
 - `φ(t) = E log Σ_s w_s e^{u_t(s)}` is continuous on `[0, 1]`, with
   `φ'(t) = ½ ν_t(D(s¹, s¹) − D(s¹, s²))` for `0 < t < 1` (T, (1.60)).
 - For bounded `f` of `n` replicas (T, Lemma 1.4.2, (1.90), where the factor `½` is in the definition
-  of `U`), `(d/dt) ν_t(f) = ½ [Σ_{l,l' ≤ n} ν_t(D(s^l, s^{l'}) f) − 2n Σ_{l ≤ n} ν_t(D(s^l, s^{n+1})
-  f) − n ν_t(D(s^{n+1}, s^{n+1}) f) + n(n + 1) ν_t(D(s^{n+1}, s^{n+2}) f)]`.
+  of `U`), `(d/dt) ν_t(f) = ½ [Σ_{l,l' ≤ n} ν_t(D(s^l, s^{l'}) f)`
+  `− 2n Σ_{l ≤ n} ν_t(D(s^l, s^{n+1}) f) − n ν_t(D(s^{n+1}, s^{n+1}) f)`
+  `+ n(n + 1) ν_t(D(s^{n+1}, s^{n+2}) f)]`.
 - Comparison: if `|U − V| ≤ δ` on `S × S`, then
   `|E log Σ_s w_s e^{u(s)} − E log Σ_s w_s e^{v(s)}| ≤ δ`. (Proved here.)
 
@@ -171,8 +172,8 @@ Route: differentiate under the integral at `t ∈ (0, 1)`, where
 covariance is `D/2`. For `n` replicas the derivative of the density of `ν_t` is
 `Σ_{l ≤ n} ∂_t u_t(s^l) − n ∂_t u_t(s^{n+1})`. The comparison integrates the first formula.
 
-*Needs:* §1.2; Tau Ceti `hasDerivAt_integral_multivariateGaussian_interpolate`; Mathlib
-`hasDerivAt_integral_of_dominated_loc_of_deriv_le`.
+*Needs:* §1.2; Tau Ceti `TauCeti.Probability.hasDerivAt_integral_multivariateGaussian_interpolate`;
+Mathlib `hasDerivAt_integral_of_dominated_loc_of_deriv_le`.
 
 **Checks.**
 
@@ -199,9 +200,10 @@ Gaussian Poincaré and logarithmic Sobolev inequalities with constant `1` give t
 `E|h| < ∞`, truncate: replacing `h_i` by `h_i 1_{|h_i| ≤ K}` changes `(1/N) log Z_N` by at most
 `(1/N) Σ_i |h_i| 1_{|h_i| > K}`.
 
-*Needs:* §1.1; RandomMatrices §§2.1–2.2; Tau Ceti `poincareInequality_stdGaussian`,
-`PoincareInequality.variance_le_of_lipschitzWith`,
-`LogSobolevInequality.measureReal_abs_sub_integral_ge_le_of_lipschitzWith`,
+*Needs:* §1.1; RandomMatrices §§2.1–2.2; Tau Ceti
+`TauCeti.Probability.poincareInequality_stdGaussian`,
+`MeasureTheory.Measure.PoincareInequality.variance_le_of_lipschitzWith`,
+`MeasureTheory.Measure.LogSobolevInequality.measureReal_abs_sub_integral_ge_le_of_lipschitzWith`,
 `TauCeti.Probability.efronStein`; Mathlib `ProbabilityTheory.stdGaussian`.
 
 **Checks.**
@@ -276,7 +278,7 @@ positive solution.
 
 *Needs:* Mathlib `ProbabilityTheory.gaussianReal`, `Real.hasDerivAt_tanh`,
 `IsCompact.exists_isMinOn`; Tau Ceti
-`integral_sub_smul_eq_sum_smul_integral_fderiv_multivariateGaussian`.
+`TauCeti.Probability.integral_sub_smul_eq_sum_smul_integral_fderiv_multivariateGaussian`.
 
 **Checks.**
 
@@ -354,8 +356,9 @@ and `R⁻_{l,l'} = (1/N) Σ_{i<N} σ_i^l σ_i^{l'}`. Use the couplings `g_{ij}`,
 - Let `ν_t`, `0 ≤ t ≤ 1`, be the average with `Y` replaced by
   `√t (β/√N) Σ_{i<N} g_i σ_i + √(1 − t) β z √q + h_N`. Then `ν_1 = ν`; at `t = 0` the last spins are
   independent of the others with `ν_0(f⁻ Π_{l∈I} ε_l) = ν_0(f⁻) E tanh^{|I|}(β z √q + h)` (T, Lemma
-  1.6.2, (1.150)); and `(d/dt) ν_t(f) = β² [Σ_{l<l'≤n} ν_t(f ε_l ε_{l'} (R⁻_{l,l'} − q)) − n Σ_{l≤n}
-  ν_t(f ε_l ε_{n+1} (R⁻_{l,n+1} − q)) + (n(n + 1)/2) ν_t(f ε_{n+1} ε_{n+2} (R⁻_{n+1,n+2} − q))]` (T,
+  1.6.2, (1.150)); and `(d/dt) ν_t(f) = β² [Σ_{l<l'≤n} ν_t(f ε_l ε_{l'} (R⁻_{l,l'} − q))`
+  `− n Σ_{l≤n} ν_t(f ε_l ε_{n+1} (R⁻_{l,n+1} − q))`
+  `+ (n(n + 1)/2) ν_t(f ε_{n+1} ε_{n+2} (R⁻_{n+1,n+2} − q))]` (T,
   Lemma 1.6.3, (1.151)).
 - For `f ≥ 0` of `n` replicas `ν_t(f) ≤ exp(4n²β²) ν(f)` (T, Lemma 1.6.4), and for `1/τ₁ + 1/τ₂ = 1`
   `|ν(f) − ν_0(f)| ≤ 2n²β² exp(4n²β²) ν(|f|^τ₁)^(1/τ₁) ν(|R_{1,2} − q|^τ₂)^(1/τ₂)` (T, Proposition
@@ -367,10 +370,11 @@ and `R⁻_{l,l'} = (1/N) Σ_{i<N} σ_i^l σ_i^{l'}`. Use the couplings `g_{ij}`,
 Route: the first two items are computations with the weight of a configuration. The derivative is
 1.3 with `D(σ, σ') = β² ε ε' (R⁻ − q)`, and the two bounds integrate it. For the increment, compare
 `N` spins at `β` with `N + 1` spins at `β₊ = β √(1 + 1/N)`, for which the coupling of two spins is
-the same, and then `β₊` with `β` (T, (1.176)): `(N + 1)F_{N+1} − N F_N = log 2 + E log⟨cosh((β/√N)
-Σ_{i≤N} g_i σ_i + h)⟩ − E log⟨exp((β/√(N(N + 1))) Σ_{i<j≤N+1} g'_{ij} σ_i σ_j)⟩'`, with the first
-average for `N` spins and the second for `N + 1` spins, both at inverse temperature `β`; interpolate
-each term to its value at overlap `q`.
+the same, and then `β₊` with `β` (T, (1.176)):
+`(N + 1)F_{N+1} − N F_N = log 2 + E log⟨cosh((β/√N) Σ_{i≤N} g_i σ_i + h)⟩`
+`− E log⟨exp((β/√(N(N + 1))) Σ_{i<j≤N+1} g'_{ij} σ_i σ_j)⟩'`, with the first average for `N` spins
+and the second for `N + 1` spins, both at inverse temperature `β`; interpolate each term to its
+value at overlap `q`.
 
 *Needs:* §1.1, §1.3, §2.1.
 
@@ -474,7 +478,8 @@ remainder being bounded by the third moments of 2.3. This gives one linear equat
 - `β = 0`: `A² + 2B² + C² = ((1 − 2q + r) + 2(q − r) + (r − q²))/N = (1 − q²)/N`, the exact variance
   of 2.3.
 - `h = 0`: `q = r = 0`, so `B = C = 0` and `N ν(R_{1,2}²) → 1/(1 − β²)`. At `β = 0.4` this is
-  `1.190`; exact enumeration gives `1.140` at `N = 6` and `1.157` at `N = 10`.
+  `1.190`. With the sum over the configurations exact and the average over the couplings by
+  simulation, it is `1.139` at `N = 6` and `1.157` at `N = 10`.
 - The denominators are positive for `β < 1/2`, since `0 ≤ 1 − 2q + r ≤ 1`.
 
 ### 2.8 Beyond the Almeida–Thouless line
@@ -589,7 +594,9 @@ converge weakly, and `Γ(R)` is their limit.
 
 The source states Lemma 1.7 with an orthogonal operator of `ℓ²`. A measure carried by a proper
 closed subspace and its image on the whole of `ℓ²` have the same Gram array, and no orthogonal
-operator maps one to the other; an isometry of the closed span does.
+operator maps one to the other; an isometry of the closed span does. The same statement, with the
+same gap, is Lemma 4 of Panchenko's article "On the Dovbysh–Sudakov representation result"
+(arXiv:0905.1524).
 
 *Needs:* §3.1; Mathlib `MeasureTheory.ProbabilityMeasure`, `InnerProductSpace.gramSchmidt`;
 Tau Ceti `TauCeti.Probability.deFinetti_empiricalMeasure`.
@@ -699,8 +706,8 @@ points `u_1 > u_2 > ⋯` of a Poisson random measure of intensity `zetaIntensity
 `poissonDirichletLaw ζ`, the law `PD(ζ)` of `(u_n/Σ_m u_m)_n` (P, Section 2.2, (2.12)–(2.16)).
 
 - Almost surely there are infinitely many points, finitely many in `[t, ∞)` for each `t > 0`, all
-  distinct, and `Σ_n u_n < ∞`. Ranking is measurable, and the counting measure is
-  `Σ_n δ_{u_n}`.
+  distinct, and `Σ_n u_n < ∞`. Ranking is measurable (`measurable_rankedPoints`), and the counting
+  measure is `Σ_n δ_{u_n}`.
 - `P(u_1 ≤ t) = exp(−t^(−ζ))` for `t > 0`.
 - `E(Σ_n u_n)^a < ∞` for `0 < a < ζ` (P, Lemma 2.1), and `E|log Σ_n u_n| < ∞`.
 
@@ -710,8 +717,8 @@ finitely many, and `E(Σ_{u_n ≥ 1} u_n)^a ≤ E Σ_{u_n ≥ 1} u_n^a = ζ/(ζ 
 logarithm from below, `Σ_n u_n ≥ u_1`.
 
 *Needs:* SpatialPointProcessFoundations §§5.1–5.2, §5.4; Tau Ceti
-`MeasureTheory.Measure.poissonLaw`, `isPoissonRandomMeasure_poissonLaw`; Mathlib
-`ProbabilityTheory.poissonMeasure`, `MeasureTheory.lintegral_withDensity_eq_lintegral_mul`.
+`MeasureTheory.Measure.poissonLaw`, `MeasureTheory.Measure.isPoissonRandomMeasure_poissonLaw`;
+Mathlib `ProbabilityTheory.poissonMeasure`, `MeasureTheory.lintegral_withDensity_eq_lintegral_mul`.
 
 **Checks.**
 
@@ -740,8 +747,8 @@ the image of `zetaIntensity ζ ⊗ law(X, Y)` under `(u, x, y) ↦ (u x, y)`. It
 `X^ζ` shifts the mean of `g` by `tζv`.
 
 *Needs:* §4.1; SpatialPointProcessFoundations §§6.1–6.2; Tau Ceti
-`IsPoissonRandomMeasure.exists_isMarkovKernel_marking_prod`, `IsPoissonRandomMeasure.map`; Mathlib
-`ProbabilityTheory.gaussianReal`.
+`TauCeti.Probability.IsPoissonRandomMeasure.exists_isMarkovKernel_marking_prod`,
+`TauCeti.Probability.IsPoissonRandomMeasure.map`; Mathlib `ProbabilityTheory.gaussianReal`.
 
 **Checks.**
 
@@ -787,8 +794,9 @@ the recursion.
 
 ### 4.4 The overlap of two leaves and the invariance of cascades
 
-With the cascade of 4.3 and `q_0 ≤ q_1 ≤ ⋯ ≤ q_r` in `[0, 1]`, define `cascadeOverlapLaw ζ q`, the
-law of the array `q_{α^l ∧ α^{l'}}` for leaves `α^l` sampled independently from `cascadeLeafLaw`.
+With the cascade of 4.3 and real numbers `q_0, …, q_r`, define `cascadeOverlapLaw ζ q`, the law of
+the array `q_{α^l ∧ α^{l'}}` for leaves `α^l` sampled independently from `cascadeLeafLaw`. The first
+two items below take `0 ≤ q_0 ≤ q_1 ≤ ⋯ ≤ q_r ≤ 1`.
 
 - It is `gramLaw` of a random measure: for an orthonormal family `e_v` indexed by the vertices, the
   points `h_α = √q_0 e_∅ + Σ_{p=1}^r √(q_p − q_{p−1}) e_{α_1 … α_p}` satisfy
@@ -818,13 +826,18 @@ for the new weights is `t b`, and by the integration by parts of 1.2 it is
 
 ### 4.5 The identities for cascades
 
-Prove `ghirlandaGuerra_cascadeOverlapLaw`: `cascadeOverlapLaw ζ q` satisfies the Ghirlanda–Guerra
-identities of 3.5 (P, Theorem 2.10; Theorem 2.7 for `r = 1`).
+Prove `ghirlandaGuerra_cascadeOverlapLaw`: for all real numbers `q_0, …, q_r`,
+`cascadeOverlapLaw ζ q` satisfies the Ghirlanda–Guerra identities of 3.5 (P, Theorem 2.10, for
+`0 ≤ q_0 ≤ ⋯ ≤ q_r ≤ 1`; Theorem 2.7 for `r = 1`).
 
-Route: by the invariance of 4.4, `E⟨f (g'(α¹) − t b)⟩_t = E⟨f g'(α¹)⟩ = 0` for `f` bounded depending
-on the overlaps of `n` leaves, where `⟨·⟩_t` is the average for the new weights. Integrate the left
-side by parts with 1.2, for the field `g_s` of covariance `q_{α∧β}^s` with `s ≥ 1` in place of
-`g'`: the result is the identity for `ψ(x) = x^s`. By 3.5 powers are enough.
+Route: first let `0 ≤ q_0 < q_1 < ⋯ < q_r ≤ 1`. By the invariance of 4.4,
+`E⟨f (g'(α¹) − t b)⟩_t = E⟨f g'(α¹)⟩ = 0` for `f` bounded depending on the overlaps of `n` leaves,
+where `⟨·⟩_t` is the average for the new weights. Integrate the left side by parts with 1.2, for the
+field `g_s` of covariance `q_{α∧β}^s` with `s ≥ 1` in place of `g'`: the result is the identity for
+`ψ(x) = x^s`. By 3.5 powers are enough. For arbitrary `q`, choose such a strictly increasing `q'`;
+then `q_{α ∧ β} = φ(q'_{α ∧ β})` for a function `φ` on the finite set `{q'_0, …, q'_r}`, and the
+identities for `q'` with the test functions composed with `φ`, entry by entry, are the identities
+for `q`.
 
 *Needs:* §1.2, §3.5, §4.4.
 
@@ -1472,14 +1485,14 @@ literature is not used.
 ### Related formal work
 
 The public repository
-[anhhuyalex/LML](https://github.com/anhhuyalex/LML/tree/fafa9420858303982aee20f1b1f3303a2e670f2b)
-(Apache-2.0; revision `fafa942085`, Lean 4 with Mathlib) contains proofs of a large part of Layers 1
-to 5 and of 6.3 and 6.4, under `LeanMachineLearning/SpinGlasses` and
-`LeanMachineLearning/ForMathlib/Probability`. It can serve as a guide to proofs and as a source of
-code. Its definitions differ from those above, and its constants are those of the sources.
+[anhhuyalex/LML](https://github.com/anhhuyalex/LML/tree/95beb8e2dcc1974ec076c3b26cc8583b7da2293a)
+(Apache-2.0; revision `95beb8e2dc`, Lean 4 with Mathlib) contains proofs of a large part of every
+layer, under `LeanMachineLearning/SpinGlasses` and `LeanMachineLearning/ForMathlib/Probability`. It
+can serve as a guide to proofs and as a source of code. Its definitions differ from those above, and
+its constants are those of the sources.
 
-- `SpinGlasses/Panchenko/Foundations` and `SpinGlasses/Gaussian` cover Layer 1, for mixtures without
-  a general law of the field.
+- `SpinGlasses/Panchenko/Foundations` and `ForMathlib/Probability/Distributions/Gaussian` cover
+  Layer 1, for mixtures without a general law of the field.
 - `SpinGlasses/Talagrand/GuerraReplicaSymmetric`, `OverlapConcentration`, `CavityMethod`,
   `SpinDecorrelation`, `GaussianFluctuation`, `OverlapSecondMoments` and `BeyondATLine` cover
   2.1–2.2, 2.3, 2.4, 2.5, 2.6, 2.7 and 2.8.
@@ -1489,13 +1502,19 @@ code. Its definitions differ from those above, and its constants are those of th
   contains a proof that an orthogonal operator does not suffice in 3.3.
 - `ForMathlib/Probability/PointProcess/PoissonDirichlet`, `SpinGlasses/Panchenko/PoissonDirichlet`
   and `SpinGlasses/Panchenko/RuelleCascade` cover 4.1–4.5, the second statement of 4.6, and 5.6.
-- `ForMathlib/Probability/Distributions/Gaussian/GramApproximation` covers 3.6, and
-  `SpinGlasses/Panchenko/ParisiFormula` covers 6.3 and the bounds of 6.4.
-- `SpinGlasses/Panchenko/AizenmanSimsStarr` has the representation of 7.1 for the
-  Sherrington–Kirkpatrick model without field and without perturbation.
+- `ForMathlib/Probability/Distributions/Gaussian/GramApproximation` covers 3.6.
+- In `SpinGlasses/Panchenko/ParisiFormula`: `ParisiFunctional.lean` covers 6.1;
+  `OverlapLawFunctional.lean` the continuous extension of 6.2, without the Lipschitz bound;
+  `PerturbedFreeEnergy.lean`, `PerturbationFamily.lean` and `GaussianPerturbation.lean` cover 6.3
+  and 6.4; `PositivityPrinciple.lean` covers 6.5, and `GuerraBound.lean` 6.6.
+  `PerturbedIncrement.lean`, with `SpinGlasses/Panchenko/AizenmanSimsStarr`, covers 7.1;
+  `PerturbedGibbsMeasures.lean` 7.2; `ParisiFormula.lean` 7.3. `ParisiDifferentiability.lean`,
+  `ConcentrationAtDifferentiability.lean`, `GenericModels.lean` and `DisorderUniversality.lean`
+  cover 8.1, 8.2, 8.3 and 8.4.
 
-That revision has no definition of the Parisi functional, and does not prove 6.5, Guerra's bound
-6.6, the Parisi formula 7.3 or any statement of Layer 8.
+In Layers 6 to 8 that revision has no external field other than the term `p = 1` of the mixture.
+Its universality theorem for 8.4 has the bound `|β|³ M/√N`, where `M` bounds the third absolute
+moments of the couplings.
 
 ## Exact supplier contracts
 
@@ -1524,20 +1543,23 @@ That revision has no definition of the Parisi functional, and does not prove 6.5
 - `TauCeti.gibbs`, `TauCeti.isProbabilityMeasure_gibbs`, `TauCeti.gibbs_real_singleton`
   (`TauCeti/Probability/Distributions/Gibbs/Basic.lean`): `gibbs U β` has mass proportional to
   `exp(−β U x)`; the Gibbs law of 1.1 is `gibbs (−(H + Σ_i h_i σ_i)) 1`.
-- `integral_sub_smul_eq_sum_smul_integral_fderiv_multivariateGaussian`, Gaussian integration by
-  parts; `hasDerivAt_integral_multivariateGaussian_interpolate`, the interpolation formula.
-- `poincareInequality_stdGaussian` (constant `1`), `PoincareInequality.variance_le_of_lipschitzWith`
-  and `LogSobolevInequality.measureReal_abs_sub_integral_ge_le_of_lipschitzWith` (a `K`-Lipschitz
-  function deviates from its mean by `t` with probability at most `2 exp(−t²/(2CK²))`)
-  (`TauCeti/Probability/Concentration/Poincare/`); `TauCeti.Probability.efronStein`.
+- `TauCeti.Probability.integral_sub_smul_eq_sum_smul_integral_fderiv_multivariateGaussian`, Gaussian
+  integration by parts; `TauCeti.Probability.hasDerivAt_integral_multivariateGaussian_interpolate`,
+  the interpolation formula.
+- `TauCeti.Probability.poincareInequality_stdGaussian` (constant `1`),
+  `MeasureTheory.Measure.PoincareInequality.variance_le_of_lipschitzWith` and
+  `MeasureTheory.Measure.LogSobolevInequality.measureReal_abs_sub_integral_ge_le_of_lipschitzWith`
+  (a `K`-Lipschitz function deviates from its mean by `t` with probability at most
+  `2 exp(−t²/(2CK²))`) (`TauCeti/Probability/Concentration/Poincare/`);
+  `TauCeti.Probability.efronStein`.
 - `TauCeti.Probability.JointlyExchangeable`
   (`TauCeti/Probability/Exchangeability/Arrays/Basic.lean`) and
   `TauCeti.Probability.SeparatelyExchangeable.exists_map_separateArray_eq`, the Aldous–Hoover
   representation of a separately exchangeable array with standard Borel values;
   `TauCeti.Probability.deFinetti_empiricalMeasure`.
-- `MeasureTheory.Measure.poissonLaw`, `isPoissonRandomMeasure_poissonLaw`,
-  `IsPoissonRandomMeasure.map` and
-  `IsPoissonRandomMeasure.exists_isMarkovKernel_marking_prod`
+- `MeasureTheory.Measure.poissonLaw`, `MeasureTheory.Measure.isPoissonRandomMeasure_poissonLaw`,
+  `TauCeti.Probability.IsPoissonRandomMeasure.map` and
+  `TauCeti.Probability.IsPoissonRandomMeasure.exists_isMarkovKernel_marking_prod`
   (`TauCeti/Probability/PointProcess/Poisson/`).
 
 ### From TauCetiRoadmap.SimulatedAnnealing and TauCetiRoadmap.QuantumOptimization

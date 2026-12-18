@@ -283,10 +283,13 @@ def rankedPoints (M : Measure ℝ) (n : ℕ) : ℝ :=
 def zetaPointsLaw (ζ : ℝ) : Measure (ℕ → ℝ) :=
   (zetaIntensity ζ).poissonLaw.map rankedPoints
 
-/-- 4.1: ranking is measurable on the support of the Poisson law, so `zetaPointsLaw ζ` is a
-probability measure. -/
-instance (ζ : ℝ) : IsProbabilityMeasure (zetaPointsLaw ζ) :=
+/-- 4.1: ranking the points of a measure is measurable. -/
+theorem measurable_rankedPoints : Measurable rankedPoints :=
   sorry
+
+/-- 4.1: `zetaPointsLaw ζ` is a probability measure. -/
+instance (ζ : ℝ) : IsProbabilityMeasure (zetaPointsLaw ζ) :=
+  (Measure.isProbabilityMeasure_map_iff measurable_rankedPoints.aemeasurable).2 inferInstance
 
 /-- 4.1: the Poisson–Dirichlet law `PD(ζ)`, `0 < ζ < 1`: the ranked points divided by their sum. -/
 def poissonDirichletLaw (ζ : ℝ) : Measure (ℕ → ℝ) :=
@@ -329,7 +332,8 @@ def cascadeOverlapLaw {r : ℕ} (ζ : Fin r → ℝ) (q : ℕ → ℝ) : Measure
     (Measure.infinitePi fun _ : ℕ ↦ cascadeLeafLaw u).map fun s p ↦
       q (commonDepth (s p.1) (s p.2))
 
-/-- 4.5: the Ruelle probability cascades satisfy the Ghirlanda–Guerra identities. -/
+/-- 4.5: the Ruelle probability cascades satisfy the Ghirlanda–Guerra identities, for every choice
+of the levels `q`. -/
 theorem ghirlandaGuerra_cascadeOverlapLaw {r : ℕ} {ζ : Fin r → ℝ} (hζ : StrictMono ζ)
     (hζ₀ : ∀ p, 0 < ζ p) (hζ₁ : ∀ p, ζ p < 1) (q : ℕ → ℝ) :
     GhirlandaGuerra (cascadeOverlapLaw ζ q) :=
