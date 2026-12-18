@@ -1,5 +1,8 @@
 import Mathlib
 import TauCeti.AlgebraicTopology.Singular.MinimalGenus
+import TauCeti.AlgebraicTopology.Singular.LocalHomology.FundamentalClass
+import TauCeti.AlgebraicTopology.Singular.Transfer.Basic
+import TauCeti.AlgebraicTopology.SimplicialSet.Homology.L1Norm
 import TauCeti.AlgebraicTopology.Cohomology.Kronecker
 import TauCeti.Geometry.Manifold.Foliation.EulerClass
 import TauCeti.Geometry.Manifold.Irreducible
@@ -10,20 +13,32 @@ import TauCeti.Topology.MappingTorus.Basic
 # Sutured manifolds and taut foliations: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`, which is definitive. This file
-suggests forms for some of its definitions and headline theorems against the pinned Mathlib and
-Tau Ceti, each theorem with `sorry`. It is not a checklist of the roadmap's targets: the relative
-Thurston norm on `H₂(M, ∂M)`, sutured manifolds, decompositions and hierarchies, finite-depth
-foliations, normal surfaces and branched surfaces are specified in the README only, since their
-carriers (relative fundamental classes of surfaces with boundary, manifolds with corners along the
-sutures) are themselves targets of the roadmap's first layers.
+states the roadmap's headline theorems that are statable against the pinned Mathlib and Tau Ceti,
+each with `sorry`, together with the few definitions their statements need.
 
 What is stated here is the closed case, on Tau Ceti's carriers. The Thurston norm of a class of
 `H₂(M; ℤ)`, for a closed orientable `3`-manifold `M`, is the least `χ₋` of an embedded, possibly
 disconnected, oriented closed surface representing it. That norm is GeometricTopologyPartII's
-(§11.1, open pull request 3784), and it is prototyped here only to state this roadmap's theorems.
-They are: Gabai's theorem that a norm-minimizing surface is a union of leaves of a taut foliation,
-Gabai's equality of the singular and embedded norms, and the proofs of the two pinned propositions
-`TauCeti.GabaiZeroSurgeryGenusTheorem` and `TauCeti.YazdiEulerClassOneTheorem`.
+(§11.1), and it is prototyped here only to state this roadmap's theorems. They are: Gabai's
+theorem that a norm-minimizing surface is a union of leaves of a taut foliation; Gabai's equality
+of the embedded norm with the singular norm and with half the Gromov norm; the cover formula; and
+the proofs of the two pinned propositions `TauCeti.GabaiZeroSurgeryGenusTheorem` and
+`TauCeti.YazdiEulerClassOneTheorem`.
+
+The other headline theorems of the README are not stated here.
+* Gabai's foliation theorem on manifolds with toral boundary, the sutured Euler class inequality,
+  Gabai's filling theorem and Agol's lemmas on guts: their carriers (relative fundamental classes
+  of surfaces with boundary and the norm on `H₂(M, ∂M)`, sutured manifolds with corners along the
+  sutures, normal and branched surfaces) are not at the pins and are targets of the roadmap's
+  first layers.
+* Gabai's realization of the vertices of the dual unit ball by Euler classes of taut foliations:
+  the real Thurston norm on `H₂(M; ℝ)` and its dual unit ball are not at the pins, and
+  GeometricTopologyPartII §11.1 gives them no Lean form.
+* The irreducibility of the zero-surgery `S³₀(K)` of a nontrivial knot and the criterion that
+  `S³₀(K)` fibres over the circle exactly when `K` is fibred: outside Tau Ceti, a
+  `TauCeti.DehnFilling` along the longitude of
+  `TauCeti.IsSolidTorusNeighborhood.preferredFramedBoundaryTorus` does not elaborate within the
+  default heartbeat limit, and Tau Ceti has no predicate for a fibred knot.
 -/
 
 noncomputable section
@@ -112,11 +127,10 @@ end SingularRepresentative
 /-! ## The Thurston norm of a closed `3`-manifold
 
 The Thurston norm, its homogeneity and triangle inequality, its polyhedral unit ball and Thurston's
-Euler class inequality are owned by GeometricTopologyPartII §§11.1–11.3 (pull request 3784 of
-TauCetiProject/TauCetiRoadmap), which gives them no Lean form. `EmbeddedRepresentative`, its `χ₋`
-and `thurstonNorm` are the closed case of that norm on Tau Ceti's carriers, stated here so that
-the theorems of this roadmap can be stated; GeometricTopologyPartII's declarations, once written,
-take their place. -/
+Euler class inequality are owned by GeometricTopologyPartII §§11.1–11.3, which gives them no Lean
+form. `EmbeddedRepresentative`, its `χ₋` and `thurstonNorm` are the closed case of that norm on Tau
+Ceti's carriers, stated here so that the theorems of this roadmap can be stated;
+GeometricTopologyPartII's declarations, once written, take their place. -/
 
 /-- The **Thurston norm** of `c ∈ H₂(Y; ℤ)` (GeometricTopologyPartII §11.1, closed case): the least
 `χ₋` of an embedded representative, `⊤` if there is none. On a closed orientable `3`-manifold it is
@@ -134,9 +148,10 @@ variable {M : Type} [TopologicalSpace M] [T2Space M]
 
 /-- §5.3, **Gabai's theorem**, closed form (Gabai, *Foliations and the topology of 3-manifolds*,
 Theorem 5.5): on a closed orientable irreducible `3`-manifold, a smoothly embedded representative
-of a nonzero class that realizes the Thurston norm of its class, whose components all have
-negative Euler characteristic and no nonempty union of whose components is null-homologous, is a
-union of leaves of a smooth taut codimension-one foliation. Smoothness of the embedding is needed:
+of a nonzero class that realizes the Thurston norm of its class, and whose components all have
+negative Euler characteristic, is a union of leaves of a smooth taut codimension-one foliation.
+No nonempty union of components of such a representative is null-homologous, since the other
+components would represent the class with smaller `χ₋`. Smoothness of the embedding is needed:
 a wildly embedded surface is a leaf of no foliation. Smoothness of the foliation uses that no
 component is a torus. The norm in `hR` is over topological embeddings, which is at most the norm
 over smooth ones, so `R` is norm-minimizing among smooth representatives too. -/
@@ -144,10 +159,7 @@ theorem exists_taut_foliation_of_norm_minimizing [IsManifold (𝓡 3) (∞ + 1) 
     (hM : IsSphereBoundsBall M) {c : secondHomology M} (hc : c ≠ 0)
     (R : EmbeddedRepresentative c) [∀ i, IsManifold (𝓡 2) ∞ (R.carrier i)]
     (hsmooth : ∀ i, Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (R.toFun i))
-    (hR : (R.chiMinus : ℕ∞) = thurstonNorm c) (hneg : ∀ i, eulerChar (R.carrier i) < 0)
-    (hsub : ∀ T : Finset (Fin R.n), T.Nonempty →
-      ∑ i ∈ T, (R.orientation i).mapFundamentalClass finrank_euclideanSpace_fin (R.toFun i) ≠
-        0) :
+    (hR : (R.chiMinus : ℕ∞) = thurstonNorm c) (hneg : ∀ i, eulerChar (R.carrier i) < 0) :
     ∃ F : Foliation (𝓡 3) ∞ M 2, F.Taut ∧ ∀ i s, F.leaf (R.toFun i s) = range (R.toFun i) := by
   sorry
 
@@ -160,6 +172,34 @@ trivial, an embedded representative being a singular one. -/
 theorem nsmul_thurstonNorm_le_chiMinus {c : secondHomology M} {n : ℕ} (hn : 1 ≤ n)
     (R : SingularRepresentative (n • c)) :
     (n : ℕ∞) * thurstonNorm c ≤ R.chiMinus := by
+  sorry
+
+/-- §7.1, **the Thurston norm is half the Gromov norm** (Gabai, *Foliations and the topology of
+3-manifolds*, Corollary 6.18; Kitayama, *A survey of the Thurston norm*, Theorem 2.22), in
+integral form: on a closed orientable `3`-manifold, the `ℓ¹`-seminorm of the image of
+`c ∈ H₂(M; ℤ)` in real singular homology is twice the Thurston norm of `c`. Every class has an
+embedded representative here, so `thurstonNorm c` is finite and `toNat` loses nothing. -/
+theorem homologyL1Seminorm_eq_two_mul_thurstonNorm (c : secondHomology M) :
+    (TopCat.toSSet.obj (TopCat.of M)).homologyL1Seminorm
+        ((((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) 2).map
+          intToRealCoeff).app (TopCat.of M)).hom c) =
+      2 * ((thurstonNorm c).toNat : ℝ) := by
+  sorry
+
+/-- §7.2, **the cover formula** (Gabai, *Foliations and the topology of 3-manifolds*, Corollary
+6.13; Kitayama, *A survey of the Thurston norm*, Corollary 2.17): for a covering map `p : N → M`
+of degree `d` between closed orientable `3`-manifolds with `M` irreducible, the transfer of
+`c ∈ H₂(M; ℤ)`, the class of the preimage of a representative, has Thurston norm `d` times that
+of `c`. -/
+theorem thurstonNorm_transfer (hM : IsSphereBoundsBall M) {N : Type} [TopologicalSpace N]
+    [T2Space N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
+    [CompactSpace N] [ConnectedSpace N] [Orientable (𝓡 3) N]
+    {p : TopCat.of N ⟶ TopCat.of M} (hp : IsCoveringMap p)
+    (hfin : ∀ b, Finite ↥(p ⁻¹' {b})) {d : ℕ} (hd : ∀ b, Nat.card ↥(p ⁻¹' {b}) = d)
+    (c : secondHomology M) :
+    thurstonNorm (Y := N) ((HomologicalComplex.homologyMap
+        (hp.singularTransfer hfin (ModuleCat.of ℤ (ULift.{0} ℤ))) 2).hom c) =
+      d * thurstonNorm c := by
   sorry
 
 end Closed

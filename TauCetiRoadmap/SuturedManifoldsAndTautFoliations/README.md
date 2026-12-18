@@ -14,8 +14,8 @@ The headline theorems are these.
   `3`-manifold whose boundary is empty or a union of tori, and `S` a properly embedded surface that
   minimizes `χ₋` in its nonzero class of `H₂(M, ∂M; ℤ)` and has no null-homologous union of
   components. Then `M` carries a taut transversely oriented foliation of finite depth, transverse
-  to `∂M`, having every component of `S` as a leaf. The foliation is smooth away from the toral
-  components of `S`.
+  to `∂M`, having every component of `S` as a leaf, and also one with these properties other than
+  finite depth that is smooth away from the toral components of `S`.
 - *Thurston's inequality on sutured manifolds and Gabai's realization.* The relative Euler class
   of a taut foliation of a sutured manifold with toral boundary has dual sutured norm at most one.
   A compact leaf of a taut foliation transverse to the boundary is a taut surface. Every vertex of
@@ -48,9 +48,9 @@ the combinatorial sutured hierarchy and the integral surface minimum (its §5.4.
 codimension-one foliations with Reeb and Novikov stability (its Layer 10). The Thurston norm on
 `H₂(M, ∂M)`, polyhedrality of its unit ball, fibred faces, the Euler class of a smooth foliation
 and Thurston's inequality on closed irreducible manifolds come from GeometricTopologyPartII
-Layer 11 (open pull request 3784 of this repository). Tau Ceti supplies the carriers of
+Layer 11. Tau Ceti supplies the carriers of
 foliations, their Euler classes and the pinned statements of Gabai's zero-surgery theorem and
-Yazdi's theorem. VirtualFibering, which proves Agol's RFRS criterion, consumes the sutured
+Yazdi's theorem. Agol's RFRS criterion for virtual fibering rests on the sutured
 decompositions, depth-one foliations, normal-surface norm theory and guts developed here.
 
 Layer 1 extends the norm to classes relative to any subsurface of the boundary and defines taut
@@ -129,8 +129,9 @@ Mathlib `ModelWithCorners`.
 
 For transverse oriented properly embedded surfaces `S` and `T`, define the oriented double-curve
 sum `S ⊕ T`, cut-and-paste along `S ∩ T` respecting orientations. Prove:
-`[S ⊕ T] = [S] + [T]` in `H₂(M, K)` and `χ(S ⊕ T) = χ(S) + χ(T)`. Prove that incompressible
-`S`, `T` without sphere or disc components in irreducible `M` can be isotoped, without changing
+`[S ⊕ T] = [S] + [T]` in `H₂(M, K)` and `χ(S ⊕ T) = χ(S) + χ(T)`. Prove that incompressible and
+`∂`-incompressible `S`, `T` without sphere or disc components in irreducible `M` with
+incompressible boundary can be isotoped, without changing
 their classes, so that no circle of `S ∩ T` bounds a disc in `S` or `T` and no arc of `S ∩ T`
 cobounds a disc with an arc of `∂S` or `∂T`; then `S ⊕ T` has no sphere or disc components, so
 `χ₋(S ⊕ T) = χ₋(S) + χ₋(T)`. These are Thurston's cut-and-paste observations
@@ -142,6 +143,11 @@ cobounds a disc with an arc of `∂S` or `∂T`; then `S ⊕ T` has no sphere or
 **Checks.**
 - *Additivity of `χ`.* Two transverse tori in `T³` meeting in one circle have a double-curve sum
   that is again a torus, `χ = 0 + 0` (by evaluation).
+- *`∂`-incompressibility is needed.* In the exterior of a nontrivial knot, push a regular
+  neighbourhood of a meridian in the boundary torus into the interior: the annulus `T` obtained is
+  incompressible but `∂`-compressible. A minimal genus Seifert surface `S` meets it in arcs that
+  cut small discs off `S`, and no isotopy removes them, since the longitude `∂S` meets the meridian
+  once.
 
 ### 1.3 The norm on `H₂(M, K)`
 
@@ -181,9 +187,10 @@ finite covers is §7.2.
 *Needs:* §1.3; GeometricTopology §8.1, GeometricTopology §8.3.
 
 **Checks.**
-- *Parallel copies of opposite sign.* Two parallel copies of a fibre with opposite orientations
-  represent `0` and have `χ₋ = 2χ₋(F)`; they are excluded both by norm-minimality and by the
-  null-homologous-union clause.
+- *Parallel copies of opposite sign.* Two parallel copies of a fibre `F` of negative Euler
+  characteristic with opposite orientations represent `0` and have `χ₋ = 2χ₋(F) > 0`; they are
+  excluded both by norm-minimality and by the null-homologous-union clause. For torus fibres, as in
+  `T³`, `χ₋ = 0` and only the second clause excludes them.
 - *Annuli may `∂`-compress.* In `F × [0, 1]` with `F` of genus at least one with boundary, the
   annulus `α × [0, 1]` over a nonseparating essential curve `α` is taut in `H₂(M, ∂M)` (`χ₋ = 0`,
   incompressible, nonzero class), and a path from `α` to `∂F`, times `[0, 1]`, is a
@@ -209,8 +216,9 @@ with no closed components; the complementary sutured manifold `M\\S` of a surfac
 `R₊`, `R₋` the two sides of `S` and annular sutures along `∂S` when `∂M` is a union of tori and
 `∂S` meets them in essential circles (Gabai I, §2); and the taut sutured ball, a `3`-ball with one
 annular suture. Prove that a taut sutured manifold is irreducible and has `R₊`, `R₋`
-incompressible and norm-minimizing in `H₂(M, γ)`; that a taut sutured manifold with trivial
-fundamental group, embedded in an irreducible manifold with its boundary, is a taut sutured ball;
+incompressible and norm-minimizing in `H₂(M, γ)`; that a taut sutured manifold with nonempty
+boundary and trivial fundamental group, embedded in an irreducible manifold with its boundary, is a
+taut sutured ball;
 and that the product sutured manifold of a connected `F` is taut.
 
 *Needs:* GeometricTopology §5.4.1, GeometricTopology §8.1; §1.4.
@@ -245,23 +253,30 @@ A sutured manifold decomposition `(M, γ) ⇝_S (M', γ')` is GeometricTopology 
 decomposition along a conditioned surface. Prove Gabai's two directions, with the hypotheses of
 Gabai I, §3, and Scharlemann, *Sutured manifolds and generalized Thurston norms*, §3. First, if
 `(M', γ')` is taut and no component of `S` is a disc whose boundary lies in `R(γ)` or a sphere,
-then `(M, γ)` is taut. Second, if `(M, γ)` is taut and `S` is conditioned, has no sphere
-components and no disc components with boundary in `R(γ)`, and minimizes the sutured norm `x_s`
-of §2.2 in its class of `H₂(M, ∂M)`, then `(M', γ')` is taut. Prove that decomposing along a
+then `(M, γ)` is taut. Second, if `(M, γ)` is taut and `S` is conditioned and incompressible, has
+no sphere components, no disc components with boundary in `R(γ)` and no null-homologous nonempty
+union of components, and minimizes the sutured norm `x_s` of §2.2 in its class of `H₂(M, ∂M)`,
+then `(M', γ')` is taut. Prove that decomposing along a
 double-curve sum `G ⊕ F` with `χ₋(G ⊕ F) = χ₋(G) + χ₋(F)` restricts to a taut decomposition of
 `M\\G` along `F ∩ (M\\G)` when `G` and `F` are taut (Agol, proof of Theorem 3.7, after Gabai I).
 
 *Needs:* GeometricTopology §5.4.1; §1.2, §1.4, §2.1, §2.2.
 
+**Checks.**
+- *Incompressibility is needed.* In the taut sutured ball, the boundary torus `S` of a small solid
+  torus `V` in the interior is closed, hence conditioned, and has class `0` with `χ_s₋(S) = 0`, so
+  it minimizes `x_s`; decomposing along it leaves `V` with `R(γ′) = ∂V`, which compresses in `V`,
+  so the result is not taut. This `S` is compressible and null-homologous.
+
 ### 2.4 Product discs and decompositions of products
 
 A product disc in `(M, γ)` is a properly embedded disc meeting `s(γ)` in two points. Prove: a
-decomposition along a product disc preserves tautness in both directions and does not change
-`χ₋` of `R(γ)` (Gabai I, Lemma 3.12, as cited by Juhász, *Floer homology and surface
-decompositions*, Geom. Topol. 12 (2008)); every taut decomposition of a product sutured manifold
-is a product sutured manifold, with sutures along the cutting surface's intersection with the
-product structure (Gabai I, §3; Agol, proof of Theorem 3.7, which cites this); a taut sutured
-manifold that becomes a product after product-disc decompositions is a product.
+decomposition along a product disc preserves tautness in both directions (Gabai I, Lemma 3.12, as
+cited by Juhász, *Floer homology and surface decompositions*, Geom. Topol. 12 (2008)), and cuts each
+of `R₊(γ)`, `R₋(γ)` along the arc in which the disc meets it; every taut decomposition of a product
+sutured manifold is a product sutured manifold, with sutures along the cutting surface's
+intersection with the product structure (Gabai I, §3; Agol, proof of Theorem 3.7, which cites this);
+a taut sutured manifold that becomes a product after product-disc decompositions is a product.
 
 *Needs:* §2.1, §2.3.
 
@@ -270,6 +285,9 @@ manifold that becomes a product after product-disc decompositions is a product.
   suture in four points can be oriented in two ways. With one orientation the decomposition gives
   two balls with one suture each, a taut product; with the other each piece is a ball with two
   sutures, which is not taut (§2.1). A product disc gives a taut product with either orientation.
+- *`R(γ)` changes.* In `(F × [0, 1], ∂F × [0, 1])` with `F` a pair of pants, the product disc
+  `α × [0, 1]` over an essential arc `α` joining two components of `∂F` decomposes it into
+  `(A × [0, 1], ∂A × [0, 1])` with `A` an annulus, and `χ₋(R(γ))` drops from `2` to `0`.
 
 ### 2.5 Fibres as product complements
 
@@ -294,19 +312,25 @@ GeometricTopology §5.4.1 throughout; Layer 1; GeometricTopologyPartII §11.1 fo
 
 ### 3.1 Hierarchies adapted to a surface
 
-Prove Gabai's hierarchy theorem in two forms. The existence form: a taut sutured manifold
-`(M, γ)` has a well-groomed sutured manifold hierarchy
-`(M, γ) ⇝_{S₁} (M₁, γ₁) ⇝ ⋯ ⇝_{S_n} (M_n, γ_n)` with every `(M_i, γ_i)` taut and `(M_n, γ_n)` a
-union of taut sutured balls, where well groomed means that each `S_i` is connected, meets
-`∂M_{i−1}`, and meets each component of `R(γ_{i−1})` in parallel coherently oriented
-nonseparating arcs or circles (Gabai I, Theorem 4.2, as stated by Juhász, *Floer homology and
-surface decompositions*, §8; Scharlemann, §4). The prescribed form: when `H₂(M, ∂M) ≠ 0`, for
-any surface `S` that is conditioned and taut in a nonzero class, there is such a hierarchy with
-`S₁ = S` and the later terms well groomed (Gabai I, §5, in the proof of Theorem 5.5). The
-existence of some hierarchy is GeometricTopology §5.4.1's; this section adds the prescribed first
-surface and the grooming, through GeometricTopology §5.4.1's complexity and §2.3.
+Prove Gabai's hierarchy theorem in two forms. The existence form: a taut sutured manifold `(M, γ)`,
+with `M` not a rational homology sphere containing no essential torus, has a well-groomed sutured
+manifold hierarchy `(M, γ) ⇝_{S₁} (M₁, γ₁) ⇝ ⋯ ⇝_{S_n} (M_n, γ_n)` with every `(M_i, γ_i)` taut and
+`(M_n, γ_n)` a union of taut sutured balls, where well groomed means that each `S_i` is connected,
+meets `∂M_{i−1}` when `∂M_{i−1} ≠ ∅`, and meets each component of `R(γ_{i−1})` in parallel
+coherently oriented nonseparating arcs or circles (Gabai I, Theorem 4.2, as stated by Juhász, *Floer
+homology and surface decompositions*, Theorem 8.2; Scharlemann, §4). The prescribed form: when
+`H₂(M, ∂M) ≠ 0`, for any surface `S` that is conditioned and taut in a nonzero class, there is such
+a hierarchy with `S₁ = S` and the later terms well groomed (Gabai I, §5, in the proof of Theorem
+5.5). The existence of some hierarchy is GeometricTopology §5.4.1's; this section adds the
+prescribed first surface and the grooming, through GeometricTopology §5.4.1's complexity and §2.3.
 
 *Needs:* GeometricTopology §5.4.1; §2.2, §2.3, §2.4.
+
+**Checks.**
+- *`S³`.* `(S³, ∅)` is taut, `S³` being irreducible and `R(γ)` empty, but every closed surface of
+  positive genus in `S³` compresses on one side, so no decomposition along a surface without
+  sphere components is taut and `(S³, ∅)` has no hierarchy of this kind; `S³` is a rational
+  homology sphere with no essential torus.
 
 ### 3.2 Disc decompositions, Murasugi sums and alternating links
 
@@ -362,10 +386,11 @@ closed manifold this is `TauCeti.Foliation.Taut` for smooth foliations (Geometri
 ### 4.2 Reeb stability, Novikov–Rosenberg and Haefliger with boundary
 
 Extend GeometricTopology §10.1–10.2 to `C^{∞,0}` foliations of compact manifolds, closed or with
-boundary transverse or tangent to the foliation: Reeb stability for a sphere or disc leaf, giving
+boundary: Reeb stability for foliations transverse to the boundary, a sphere or disc leaf giving
 `S² × S¹` or `D² × S¹` with the product foliation (Yazdi, Theorem 2.5); Novikov–Rosenberg for
 Reebless foliations transverse to the boundary: irreducibility or the product foliation of
-`S² × S¹`, `π₁`-injective leaves, essential closed transversals (Yazdi, Theorem 2.6); and
+`S² × S¹`, `π₁`-injective leaves, essential closed transversals (Yazdi, Theorem 2.6); and, for
+boundary transverse or tangent to the foliation,
 Haefliger's theorem that the union of compact leaves, and of compact leaves of a given
 diffeomorphism type, is compact (Haefliger, *Variétés feuilletées*, Ann. Scuola Norm. Sup. Pisa 16
 (1962); Yazdi, Theorem 2.4). Prove that a taut foliation of a sutured manifold has no Reeb
@@ -374,6 +399,11 @@ foliation to a finite cover is taut, a power of each closed transversal lifting 
 transversal.
 
 *Needs:* §4.1; GeometricTopology §10.1, GeometricTopology §10.2.
+
+**Checks.**
+- *Tangent boundary.* The foliation of the taut sutured ball `D² × [0, 1]` by the discs
+  `D² × {t}` is tangent to `R(γ)` and has disc leaves, and the manifold is not `D² × S¹`; this is
+  why Reeb stability is stated for boundary transverse to the foliation.
 
 ### 4.3 Foliated products and suspension foliations
 
@@ -422,8 +452,7 @@ Prove: if `(M, γ) ⇝_S (M', γ')` is a taut decomposition along a surface `S` 
 or is the prescribed first surface of §3.1, and `(M', γ')` carries a taut foliation `F'` (of
 finite depth), then `(M, γ)` carries a taut foliation `F` (of depth at most one more) having the
 components of `S` as leaves, obtained by gluing `F'` back along the copies of `S` and spiralling
-along `R(γ)` and across annular sutures by §4.3–4.4 (Gabai I, §5). The foliation is smooth away
-from the toral sutures created in the hierarchy.
+along `R(γ)` and across annular sutures by §4.3–4.4 (Gabai I, §5).
 
 *Needs:* §3.1, §4.3, §4.4.
 
@@ -432,34 +461,43 @@ from the toral sutures created in the hierarchy.
 Prove Gabai's theorem: for `M` compact connected orientable irreducible with `∂M` empty or a
 union of tori, and `S` a taut surface (§1.4) representing a nonzero class of `H₂(M, ∂M; ℤ)`,
 there is a taut transversely oriented foliation of finite depth, transverse to `∂M`, with every
-component of `S` a leaf, inducing on each boundary torus a suspension of a circle homeomorphism,
-and smooth except possibly along toral components of `S` (Gabai I, Theorem 5.5; Kitayama,
-Theorem 2.15). Prove the sutured form: a taut sutured manifold `(M, γ)` with a hierarchy carries a
-taut foliation of finite depth (Gabai I, §5), and in particular every taut sutured manifold does.
+component of `S` a leaf, inducing on each boundary torus a suspension of a circle homeomorphism
+(Gabai I, Theorem 5.5; Kitayama, Theorem 2.15), and a taut transversely oriented foliation with
+the same properties other than finite depth that is smooth except possibly along toral components
+of `S` (Gabai I, Theorem 5.5). Prove the sutured form: a taut sutured manifold `(M, γ)` with
+`∂M ≠ ∅` or `H₂(M) ≠ 0` has a hierarchy of §3.1 and carries a taut foliation of finite depth
+(Gabai I, §5).
 
 *Needs:* §1.4, §3.1, §5.1.
 
 ### 5.3 The closed form
 
 For closed `M`, state the theorem on Tau Ceti's carriers: a smoothly embedded representative of a
-nonzero class whose `χ₋` equals the Thurston norm over topologically embedded representatives,
-with every component of negative Euler characteristic and no null-homologous nonempty union of
-components, is a union of leaves of a smooth taut `TauCeti.Foliation (𝓡 3) ∞ M 2`.
-`Suggested.lean` states it as `exists_taut_foliation_of_norm_minimizing`. The topological norm is
-at most the smooth one, so such a representative minimizes `χ₋` among smooth ones and §5.2
-applies; no component is a torus, so the foliation is smooth. Prove that a closed irreducible `M`
-with `b₁(M) ≥ 1` carries a taut foliation in the sense of §4.1.
+nonzero class whose `χ₋` equals the Thurston norm over topologically embedded representatives, with
+every component of negative Euler characteristic, is a union of leaves of a smooth taut
+`TauCeti.Foliation (𝓡 3) ∞ M 2`. `Suggested.lean` states it as
+`exists_taut_foliation_of_norm_minimizing`, for an `EmbeddedRepresentative` (finitely many disjoint
+topologically embedded closed oriented surfaces whose fundamental classes sum to the class), its
+`χ₋` `EmbeddedRepresentative.chiMinus`, and `thurstonNorm`, the least such `χ₋`. No nonempty union
+of components of such a representative is null-homologous: the other components would represent the
+same class with smaller `χ₋`. A compression would lower `χ₋` as well, so the representative is taut.
+The topological norm is at most the smooth one, so it minimizes `χ₋` among smooth representatives
+and §5.2 applies; no component being a torus, the second foliation of §5.2 is smooth. Prove that a
+closed irreducible `M` with `b₁(M) ≥ 1` carries a taut foliation in the sense of §4.1.
 
 *Needs:* §4.1, §4.2, §5.2; Tau Ceti `TauCeti.Foliation`, `TauCeti.Foliation.Taut`,
 `TauCeti.IsSphereBoundsBall`; Mathlib `Manifold.IsSmoothEmbedding`.
 
 **Checks.**
-- *A null-homologous union is excluded.* In `Σ₂ × S¹` the union of two fibres with opposite
-  orientations represents `0`. As leaves of a transversely oriented foliation they would both point
-  into the region between them, which a transversal could enter and never leave; so they are not
-  both leaves of a taut foliation, which is why the hypothesis is needed.
-- *Irreducibility.* `S² × S¹ # S² × S¹` has `H₂ ≠ 0` but no taut foliation of class `C^{∞,0}`
-  (§4.2), so irreducibility is needed.
+- *A null-homologous union.* In `Σ₂ × S¹` the union of two fibres with opposite orientations
+  represents `0`. As leaves of a transversely oriented foliation they would both point into one of
+  the two regions between them, which a transversal could enter and never leave; so they are not
+  both leaves of a taut foliation. The hypotheses exclude this union already: its class is `0`,
+  and `χ₋ = 4 > 0 = x(0)`.
+- *Irreducibility.* In `(Σ₂ × S¹) # (S² × S¹)` a fibre `Σ₂` away from the summing ball meets
+  every other hypothesis, its class having norm `2` since the norm is additive over prime summands
+  (§7.1); but the manifold is reducible and not `S² × S¹`, so it carries no taut foliation of
+  class `C^{∞,0}` (§4.2), and irreducibility is needed.
 - *Wild representatives.* Changing a smooth norm-minimizing surface inside a ball by a connected
   sum with an Alexander horned sphere keeps its class and `χ₋` but makes it wildly embedded, so it
   is a leaf of no foliation; this is why the representative is smoothly embedded.
@@ -505,9 +543,10 @@ GeometricTopologyPartII §11.3; this section proves the general form for `C^{∞
 
 Prove `|⟨e(F), [S]⟩| ≤ χ_s₋(S)` for every admissible surface in a taut foliation of a sutured
 manifold with toral boundary, so that `x_s*(e(F)) ≤ 1` (Yazdi, inequality (3)); Thurston's
-relative inequality `x*(e(TF)) ≤ 1` in `H²(M)` and in `H²(M, ∂M)` for Reebless `C^{∞,0}`
+relative inequality `x*(e(TF)) ≤ 1` in `H²(M)`, and in `H²(M, ∂M)` with §6.1's relative class
+when `∂M` is a union of tori, for Reebless `C^{∞,0}`
 foliations whose boundary components are leaves or transverse with Reebless induced foliation
-(Thurston, Corollary 1; Yazdi, Theorem 3.1). Prove that a compact leaf of a taut oriented
+(Thurston, Corollary 1; Yazdi, Theorem 3.1 and §3). Prove that a compact leaf of a taut oriented
 foliation of `M` transverse to `∂M` is a taut surface (Agol, Theorem 3.5; Thurston, Corollary 2),
 and that the leaves of a finite-depth taut foliation of §5.2 realize the norm.
 
@@ -563,7 +602,11 @@ and `H₂(M, ∂M; ℝ)` for `M` compact orientable with empty or toral boundary
 Prove that the Gromov norm does not increase under pushforward, so neither does `x` under maps of
 pairs; in particular `x` is a homotopy invariant, and `x(z) ≤ χ₋(S)` for every topologically
 embedded, possibly wild, surface `S` representing `z`. `Suggested.lean` states the closed integral
-form as `nsmul_thurstonNorm_le_chiMinus`.
+form of `x ≤ x_sg` as `nsmul_thurstonNorm_le_chiMinus`, for a `SingularRepresentative` (finitely
+many closed oriented surfaces mapped continuously, whose image fundamental classes sum to the
+class) and its `χ₋` `SingularRepresentative.chiMinus`, and the closed integral form of
+`x = ‖·‖₁ / 2` as `homologyL1Seminorm_eq_two_mul_thurstonNorm`, on Tau Ceti's
+`SSet.homologyL1Seminorm` of the image of the class in real homology.
 
 *Needs:* §5.2, §6.3; GeometricTopologyPartII §11.3; GeometricTopology §7.2, GeometricTopology
 §8.2; Tau Ceti `SSet.homologyL1Seminorm`.
@@ -576,9 +619,11 @@ cover `p : M̃ → M` of degree `d` and `z ∈ H₂(M, ∂M; ℝ)` or `H₂(M; �
 Kitayama, Corollary 2.17); that `p*` preserves the dual Thurston norm (Yazdi, Proposition 2.20);
 and that the preimage of a taut surface is taut. The inequality `≤` is the preimage. For `≥`, lift
 the taut foliation of §5.2 with `S` as a leaf to `M̃`, which is taut by §4.2; the preimage of `S`
-is a union of compact leaves transverse to `∂M̃`, hence taut by §6.3.
+is a union of compact leaves transverse to `∂M̃`, hence taut by §6.3. `Suggested.lean` states the
+closed integral form as `thurstonNorm_transfer`, with Tau Ceti's chain-level transfer
+`IsCoveringMap.singularTransfer` of a covering with finite fibres.
 
-*Needs:* §1.4, §4.2, §5.2, §6.3.
+*Needs:* §1.4, §4.2, §5.2, §6.3; Tau Ceti `IsCoveringMap.singularTransfer`.
 
 ### 7.3 Dehn's lemma for higher genus and immersed genus
 
@@ -612,26 +657,36 @@ over the circle (Gabai III, Corollary 6 of the introduction).
 
 Prove Tau Ceti's pinned `TauCeti.GabaiZeroSurgeryGenusTheorem`, stated in `Suggested.lean` as
 `gabaiZeroSurgeryGenusTheorem`, on its carriers. Its `Y` is any space with a `TauCeti.DehnFilling`
-structure, identified with the smooth zero-surgery up to homeomorphism by GeometricTopology §5.2,
-and `TauCeti.minimalGenus` ranges over topologically embedded surfaces, so it is a homeomorphism
-invariant. A capped-off Seifert surface gives `minimalGenus ≤ g(K)`. For the reverse, for
-nontrivial `K`: `S³₀(K)` is irreducible, so `π₂ = 0` by the sphere theorem and no sphere
-represents the generator; and a topologically embedded surface of genus `h ≥ 1` has
-`2h − 2 = χ₋ ≥ x = 2g(K) − 2` by §7.1, `x` being computed by the leaf `R̂`. Derive
-GeometricTopology §5.3's `property_R`, that no filling of a nontrivial knot exterior is
-`S¹ × S²`, directly from the genus theorem: a filling of slope `p/q ≠ 0` has `H₁ ≅ ℤ/p`, not
-`ℤ`, and a homeomorphism `S³₀(K) ≅ S¹ × S²` would give the generator minimal genus `0 ≠ g(K)`.
-This discharges the proofs of `property_R` and of `TauCeti.GabaiZeroSurgeryGenusTheorem` that
+structure along the preferred longitude, for any solid torus neighbourhood `Φ` of `K`, whose
+boundary torus may be wild in `S³`. Prove that every such `Y` is homeomorphic to the smooth
+zero-surgery of GeometricTopology §5.2. Route: choose a tube `N` of `K` (GeometricTopology §1.5)
+inside the open set `Φ(int V)`, `V` the solid torus, and a thinner standard solid torus `W` about
+the core of `V` inside `Φ⁻¹(int N)`. The torus `Φ⁻¹(∂N)` is locally flat in
+`V ∖ int W ≅ T² × [0, 1]`, so isotopic to a PL torus (GeometricTopology §11.2), and it is
+incompressible there: it separates the two boundary tori, and a compression would leave a sphere
+homologous to `T² × {0}` in an irreducible manifold. So it is parallel to `∂V` (Yazdi, Lemma 2.22,
+for the closed surface `T²`), and `Φ(V) ∖ int N` is a collar of `Φ(∂V)`. Absorbing the collar into
+the glued solid torus makes `Y` a filling of the exterior of `N` along the longitude carried through
+the collar, which is again null-homologous in the exterior and so the preferred one, and fillings
+along one slope are homeomorphic (GeometricTopology §5.2). `TauCeti.minimalGenus` ranges over
+topologically embedded surfaces, so it is a homeomorphism invariant. A capped-off Seifert surface
+gives `minimalGenus ≤ g(K)`. For the reverse, for nontrivial `K`: `S³₀(K)` is irreducible, so
+`π₂ = 0` by the sphere theorem and no sphere represents the generator; and a topologically embedded
+surface of genus `h ≥ 1` has `2h − 2 = χ₋ ≥ x = 2g(K) − 2` by §7.1, `x` being computed by the leaf
+`R̂`. Derive GeometricTopology §5.3's `property_R`, that no filling of a nontrivial knot exterior is
+`S¹ × S²`, directly from the genus theorem: a filling of slope `p/q ≠ 0` has `H₁ ≅ ℤ/p`, not `ℤ`,
+and a homeomorphism `S³₀(K) ≅ S¹ × S²` would give the generator minimal genus `0 ≠ g(K)`. This
+discharges the proofs of `property_R` and of `TauCeti.GabaiZeroSurgeryGenusTheorem` that
 GeometricTopology §5.3 and Tau Ceti assign elsewhere.
 
-*Needs:* §2.5, §5.2, §7.1, §7.4; GeometricTopology §5.1, GeometricTopology §5.2, GeometricTopology
-§5.3, GeometricTopology §4.3, GeometricTopology §8.1; Tau Ceti
+*Needs:* §2.5, §5.2, §7.1, §7.4; GeometricTopology §1.5, GeometricTopology §5.1, GeometricTopology
+§5.2, GeometricTopology §5.3, GeometricTopology §4.3, GeometricTopology §8.1, GeometricTopology
+§11.2; Tau Ceti
 `TauCeti.GabaiZeroSurgeryGenusTheorem`, `TauCeti.minimalGenus`, `TauCeti.seifertGenus`,
 `TauCeti.DehnFilling`.
 
 **Checks.**
-- *The unknot.* `S³₀(unknot) = S¹ × S²`, whose generator is the sphere, of genus `0 = g(unknot)`
-  (`TauCeti.GabaiZeroSurgeryGenusTheorem.minimalGenus_circle_prod_sphere`).
+- *The unknot.* `S³₀(unknot) = S¹ × S²`, whose generator is the sphere, of genus `0 = g(unknot)`.
 - *The trefoil.* `S³₀(trefoil)` is a torus bundle with fibre the capped-off fibre of the trefoil,
   of genus one, consistent with the fibredness statement; its norm is `0`, and the genus bound
   `1` comes from `π₂ = 0` alone.
@@ -671,8 +726,9 @@ carried by the minimal face `C_F` of `P_T` containing `F` exactly when `mF = G +
 
 ### 8.2 Least-weight taut surfaces
 
-Define a least-weight taut (lw-taut) normal surface: taut (§1.4) and of least weight among taut
-surfaces in its class. Prove: `n` copies of an lw-taut surface are lw-taut; the preimage of an
+For `M` irreducible, so that every nonzero class has a taut representative (§1.4), define a
+least-weight taut (lw-taut) normal surface: taut and of least weight among taut surfaces in its
+class. Prove: `n` copies of an lw-taut surface are lw-taut; the preimage of an
 lw-taut surface in a finite cover, for the lifted triangulation, is lw-taut (Tollefson, *Normal
 surfaces minimizing weight in a homology class*, Topology Appl. 50 (1993), Theorem 3.2); if `F` is
 lw-taut then every surface carried by `C_F` is lw-taut (Tollefson–Wang, Theorem 3.3); and for
@@ -785,7 +841,9 @@ it only:
   carried by `τ`, acting on measures by a nonnegative integral matrix, and the matrix of `f` has a
   positive power (Penner, *A construction of pseudo-Anosov homeomorphisms*, Trans. Amer. Math.
   Soc. 310 (1988), §3; Farb–Margalit, *A Primer on Mapping Class Groups*, §14.1, Theorem 14.4);
-- Perron–Frobenius gives a measure `μ` on `τ` of full support with `f_*μ = λμ`, `λ > 1`;
+- Perron–Frobenius for this primitive matrix (Mathlib `Matrix.IsPrimitive.isIrreducible`, Tau
+  Ceti `Matrix.IsIrreducible.exists_mulVec_eq_smul`) gives a measure `μ` on `τ` of full support
+  with `f_*μ = λμ`, `λ > 1`;
 - define `i(μ, c)` as the least total `μ`-measure of branches crossed by a curve isotopic to `c`
   transverse to `τ`, and prove it is natural under carrying maps, `i(f_*μ, f(c)) = i(μ, c)`, and
   positive for essential `c`: a curve realizing `i(μ, c) = 0` misses `τ` and so lies in a
@@ -797,7 +855,8 @@ it only:
 Only this consequence of pseudo-Anosov theory is used, and the term pseudo-Anosov is not defined
 here.
 
-*Needs:* GeometricTopology §1.7.2, GeometricTopology §9.3; Mathlib `Matrix`.
+*Needs:* GeometricTopology §1.7.2, GeometricTopology §9.3; Mathlib `Matrix`, `Matrix.IsPrimitive`,
+`Matrix.IsPrimitive.isIrreducible`; Tau Ceti `Matrix.IsIrreducible.exists_mulVec_eq_smul`.
 
 ### 9.5 Yazdi's monodromy
 
@@ -848,7 +907,7 @@ boundary and tangential boundary to tangential boundary so that `∂D` is
   genus-two surface `F`, the union of `D`, the bands `δᵢ × [1/4, 3/4]` and the annuli
   `α × [3/4, 1]` and `β × [0, 1/4]`, closed up by `f(α) = β`. `[S]` and `[F]` are independent, the
   core of `N` meeting `F` once and missing `S`, and a vertical loop meeting `S` once and missing
-  `F`. The norm is `x(u[S] + v[F]) = (2g − 2)|u| + 2|v|`: build taut foliations `F₁`, `F₂` from a
+  `F`. The norm is `x(u[S] + v[F]) = (2g − 2)|u| + 2|v|`: build taut foliations `𝓕₁`, `𝓕₂` from a
   standard stack of monkey saddles on `N` (§9.3) pairing to `−2`, respectively `2`, with `D`, the
   product foliation on `S × ([3/4, 1] ∪ [0, 1/4])`, and a foliation of
   `(S ∖ int A) × [1/4, 3/4]` transverse to the interval with shift holonomies on
@@ -858,28 +917,34 @@ boundary and tangential boundary to tangential boundary so that `∂D` is
 - (Yazdi, Lemma 5.2) `M` is irreducible, since it carries a taut foliation and is not `S² × S¹`
   (§4.2), and atoroidal: an incompressible torus is isotoped off `N` and `M ∖ int N` is atoroidal,
   using §9.4 for the absence of periodic curves of `f`.
-- `M` is hyperbolic. `M` is closed, Haken (irreducible with `b₁ = 2`) and atoroidal, and is not
-  Seifert fibred, since a closed orientable Seifert fibred space with `b₁ ≥ 2` contains an
-  incompressible vertical torus (SeifertFiberedSpaces, the classification of closed atoroidal
-  Seifert fibred spaces by their base orbifold). Thurston's hyperbolization theorem for closed
-  atoroidal Haken manifolds that are not Seifert fibred, proved by Thurston's route in
-  HyperbolizationOfHakenManifolds and as a consequence of geometrization in
-  GeometrizationAndItsConsequences, gives a hyperbolic structure, and its passage to a smooth
-  hyperbolic metric on the given smooth `M` (GeometrizationAndItsConsequences) gives
-  `TauCeti.IsHyperbolic`.
-- (Yazdi, Lemma 5.4) `S` is the unique norm-minimizing surface in its class up to isotopy, through
-  §7.6 and the general position of annuli in `M\\S` (§6.2; Yazdi, Lemma 5.5).
+- `M` is hyperbolic. Geometrization (GeometricTopology §8.6, the statement
+  `TauCeti.GeometrizationConjecture`) gives the closed orientable irreducible `M` a geometric torus
+  decomposition. Its tori are locally flat and incompressible, and by Lemma 5.2 `M` contains no such
+  torus, a locally flat torus being isotopic to a smooth one (GeometricTopology §11.2); so the
+  decomposition has no tori, and its single piece `M` is Seifert fibred or finite-volume hyperbolic.
+  `M` is not Seifert fibred: a closed orientable irreducible Seifert fibred space contains an
+  incompressible vertical torus unless its base is `S²` with at most three cone points or `P²` with
+  at most one (SeifertFiberedSpaces §3.2), and over those bases `b₁ ≤ 1` by the fibre exact sequence
+  (SeifertFiberedSpaces §2.2), their orbifold fundamental groups having finite abelianization, while
+  `b₁(M) = 2`. The piece is all of `M` with its own smooth structure, so its complete finite-volume
+  hyperbolic metric gives `TauCeti.IsHyperbolic M`.
+- (Yazdi, Lemma 5.4) `S` is the unique norm-minimizing surface in its class up to isotopy: by §7.6
+  a second one may be taken disjoint from `S`, and it is then isotopic to `S` through the
+  incompressible surfaces of the product `(S ∖ int A) × [0, 1]` and of the solid torus
+  `(A × [0, 1/4]) ∪ N ∪ (A × [3/4, 1])` (Yazdi, Lemmas 2.21 and 2.22).
 - (Yazdi, §7, Main Theorem) In the coordinates given by the values on `([F], [S])` the dual unit
   ball is the square with vertices `(±2, ±(2g − 2))`, and the class `a = (0, 2 − 2g)` is the
   midpoint of an edge, so §6.4 does not realize it. Pin it integrally as `a = 2b` for any
-  `b ∈ H²(M; ℤ)` with `⟨b, [F]⟩ = 0` and `⟨b, [S]⟩ = 1 − g`, which exists since `[F]` and `[S]`
-  are independent; `H²(M; ℤ)` may have torsion, and every such `a` serves. Then `a` is even, has
-  dual norm one, and is the Euler class of no taut foliation of class `C^{∞,0}`: if `a = e(F)`
-  then `S` is algebraically fully marked, so by §9.2 (with §6.1 for the Euler class of the new
-  foliation) `S` may be taken to be a leaf; cutting along `S`, the induced foliation of the
-  sutured solid torus `N' = (A × [0, 1/4]) ∪ N ∪ (A × [3/4, 1])` is taut, the bands
-  `δᵢ × [0, 1]` carry product foliations (§6.2 and Poincaré–Hopf), and
-  `0 = ⟨a, [F]⟩ = Ind(F|N', D')`, contradicting §9.3.
+  `b ∈ H²(M; ℤ)` with `⟨b, [F]⟩ = 0` and `⟨b, [S]⟩ = 1 − g`, which exists since the vertical
+  loop meets `S` once and misses `F`, so that a multiple by `±(1 − g)` of its Poincaré dual is such
+  a `b`; `H²(M; ℤ)` may have torsion, and every such `a` serves. Then `a` is even, has dual norm
+  one, and is the Euler class of no taut foliation of class `C^{∞,0}`: if `a = e(𝓕)` then `S` is
+  algebraically fully marked, so by §9.2 (with §6.1 for the Euler class of the new foliation) `S`
+  may be taken to be a leaf; cutting along `S`, the vertical annuli `∂(S ∖ int A) × [0, 1]` are
+  isotoped so that the foliations they inherit are suspensions (Yazdi, Lemma 5.5, through §6.2),
+  so the induced foliation of the sutured solid torus `N' = (A × [0, 1/4]) ∪ N ∪ (A × [3/4, 1])`
+  is taut, the bands `δᵢ × [0, 1]` carry product foliations (§6.2 and Poincaré–Hopf), and
+  `0 = ⟨a, [F]⟩ = Ind(𝓕|N', D')`, contradicting §9.3.
 
 Derive Tau Ceti's pinned `TauCeti.YazdiEulerClassOneTheorem`, stated in `Suggested.lean` as
 `yazdiEulerClassOneTheorem`: `EulerClassNormOne a` holds on Tau Ceti's topological embeddings
@@ -893,20 +958,21 @@ a loop meets `S` once, while the primitive class on the ray of `[F]` has norm at
 `2g − 2 > 2` for `g ≥ 3`.
 
 *Needs:* §2.2, §4.2, §4.3, §6.1, §6.2, §6.3, §6.4, §7.1, §7.6, §9.2, §9.3, §9.4, §9.5;
-GeometricTopology §5.2, GeometricTopology §8.4, GeometricTopology §10.3;
-HyperbolizationOfHakenManifolds, GeometrizationAndItsConsequences and SeifertFiberedSpaces, by the
-results named above; Tau Ceti
-`TauCeti.YazdiEulerClassOneTheorem`, `TauCeti.EulerClassNormOne`, `TauCeti.IsHyperbolic`.
+GeometricTopology §5.2, GeometricTopology §8.4, GeometricTopology §8.6, GeometricTopology §10.3,
+GeometricTopology §11.2; SeifertFiberedSpaces §2.2, SeifertFiberedSpaces §3.2; Tau Ceti
+`TauCeti.YazdiEulerClassOneTheorem`, `TauCeti.EulerClassNormOne`, `TauCeti.IsHyperbolic`,
+`TauCeti.GeometrizationConjecture`, `TauCeti.IsGeometricTorusDecomposition`,
+`TauCeti.IsFiniteVolumeHyperbolic`.
 
 ### Dependencies
 
-Layers 5, 6 and 7; GeometricTopology §§1.7.2, 7.3, 8.4, 9.3 and 10.3;
-HyperbolizationOfHakenManifolds, GeometrizationAndItsConsequences and SeifertFiberedSpaces for the
-hyperbolicity of Yazdi's manifolds.
+Layers 5, 6 and 7; GeometricTopology §§1.7.2, 7.3, 8.4, 9.3 and 10.3; GeometricTopology §§8.6
+and 11.2 and SeifertFiberedSpaces §§2.2 and 3.2 for the hyperbolicity of Yazdi's manifolds.
 
 ## Downstream consumers
 
-- **VirtualFibering** (Agol, *Criteria for virtual fibering*, Theorems 3.7, 5.1 and 6.1) consumes:
+- **Agol's RFRS criterion for virtual fibering** (Agol, *Criteria for virtual fibering*, Theorems
+  3.7, 5.1 and 6.1), which lies outside this roadmap, uses:
   1. the norm `x` on `H₂(M, ∂M)` and taut surfaces, Agol's Definitions 3.2–3.3: §1.3, §1.4;
   2. the cover formula and the lifting of taut and lw-taut surfaces: §7.2, §8.2;
   3. compact leaves of taut foliations transverse to `∂M` are taut, Agol's Theorem 3.5: §6.3;
@@ -958,19 +1024,19 @@ It does not own:
   statements of Thurston's inequality and Yazdi's theorem (GeometricTopology Layer 10);
 - the Thurston norm on `H₂(M, ∂M)`, its dual norm and polyhedrality, fibred faces and Tischler's
   theorem, the Euler class of a smooth foliation with its parity, and Thurston's inequality on
-  closed irreducible manifolds with its equality case: GeometricTopologyPartII Layer 11 (open pull
-  request 3784). Its scope table assigns Gabai's realization theorem, the singular norm and Yazdi's
-  family away from it; they are here;
-- Stallings' fibration theorem, the BNS invariant, Agol's RFRS criterion and virtual depth one
-  (VirtualFibering), and the RFRS property (RightAngledArtinGroupsAndSpecialCubeComplexes);
-- Haken hierarchies, normalization of incompressible surfaces and the statement of geometrization
-  (GeometricTopology §§8.3, 8.6); hyperbolization of atoroidal Haken manifolds
-  (HyperbolizationOfHakenManifolds, GeometrizationAndItsConsequences); Seifert fibred spaces
-  beyond GeometricTopology §8.4 (SeifertFiberedSpaces);
+  closed irreducible manifolds with its equality case: GeometricTopologyPartII Layer 11. Its scope
+  table assigns Gabai's realization theorem, the singular norm and Yazdi's family away from it;
+  they are here;
+- Stallings' fibration theorem, the BNS invariant, the RFRS property, Agol's RFRS criterion and
+  virtual depth one;
+- Haken hierarchies, normalization of incompressible surfaces and geometrization
+  (GeometricTopology §§8.3, 8.6), from which §9.6 obtains the hyperbolicity of Yazdi's manifolds;
+  Thurston's own proof of hyperbolization for atoroidal Haken manifolds, by Kleinian deformation
+  theory, lies outside this roadmap; Seifert fibred spaces beyond GeometricTopology §8.4
+  (SeifertFiberedSpaces);
 - pseudo-Anosov theory, the general theory of train tracks and the Nielsen–Thurston
   classification: only the bigon track of a filling pair of multicurves, its measures and §9.4's
-  consequence are built here. The open TrainTracks roadmap (pull request 6809 of this repository)
-  is prior art for Penner's construction, not a supplier;
+  consequence are built here;
 - Heegaard Floer and sutured Floer homology and their detection theorems (HeegaardFloer,
   CombinatorialHeegaardFloer);
 - Kielak's `L²` criterion and the theory of `C⁰` foliations beyond class `C^{∞,0}`.
@@ -981,17 +1047,23 @@ It does not own:
 
 - `ModelWithCorners`, `IsManifold`, `ChartedSpace`, `𝓡`, `𝓡∂`, `Manifold.IsSmoothEmbedding`;
   `Homeomorph`; `FundamentalGroup`; `Seminorm`; finite intersections of half-spaces as
-  `Set.iInter` of `{x | f x ≤ c}`; `Matrix`, `Matrix.det`; `Module.finrank`; `ENat`.
+  `Set.iInter` of `{x | f x ≤ c}`; `Matrix`, `Matrix.det`, `Matrix.IsPrimitive`,
+  `Matrix.IsPrimitive.isIrreducible`; `Module.finrank`; `ENat`; `IsCoveringMap`;
+  `AlgebraicTopology.singularHomologyFunctor`, `HomologicalComplex.homologyMap`.
 
 ### From Tau Ceti
 
 - Homology and surfaces: `TauCeti.secondHomology`, `TauCeti.HomologicalOrientation`,
   `TauCeti.HomologicalOrientation.mapFundamentalClass`, `TauCeti.eulerChar`, `TauCeti.FiniteCWType`,
-  `TauCeti.minimalGenus`, `TauCeti.RepresentingSurface`, `SSet.homologyL1Seminorm`.
+  `TauCeti.minimalGenus`, `TauCeti.RepresentingSurface`, `SSet.homologyL1Seminorm`,
+  `TauCeti.intToRealCoeff` (the coefficient map `ℤ → ℝ`), `IsCoveringMap.singularTransfer` (the
+  transfer of a covering with finite fibres).
+- Matrices: `Matrix.IsIrreducible.exists_mulVec_eq_smul` (a Perron–Frobenius eigenvector).
 - Three-manifolds: `TauCeti.IsSphereBoundsBall`, `TauCeti.Orientable`, `TauCeti.IsIncompressible`,
   `TauCeti.FibersOverCircle`, `TauCeti.MappingTorusPresentation`, `TauCeti.IsHyperbolic`,
-  `TauCeti.HyperbolicMetric.hasFiniteVolume_of_compactSpace`, `TauCeti.DehnFilling`,
-  `TauCeti.seifertGenus`.
+  `TauCeti.HyperbolicMetric.hasFiniteVolume_of_compactSpace`, `TauCeti.IsFiniteVolumeHyperbolic`,
+  `TauCeti.GeometrizationConjecture`, `TauCeti.IsGeometricTorusDecomposition`,
+  `TauCeti.DehnFilling`, `TauCeti.seifertGenus`.
 - Foliations: `TauCeti.Foliation`, `TauCeti.Foliation.leaf`, `TauCeti.Foliation.Taut`,
   `TauCeti.Foliation.IsClosedTransversal`, `TauCeti.Foliation.eulerClass`,
   `TauCeti.Foliation.IsEulerClass`, `TauCeti.EulerClassBounded`, `TauCeti.EulerClassNormOne`.
@@ -1007,10 +1079,13 @@ It does not own:
   hierarchy, the integral surface minimum), §7.2 (the `ℓ¹` seminorm), §7.3 (finite-volume
   hyperbolic manifolds are irreducible and atoroidal), §8.1, §8.2, §8.3 (sphere and loop theorems,
   prime decomposition, incompressible surfaces, normalization), §8.4 (Seifert fibred spaces and
-  their vertical and horizontal surfaces), §9.3 (bigon criterion), §10.1–§10.3 (foliations,
-  tautness, Novikov, the statement of Yazdi's family), §11.2 (triangulations).
+  their vertical and horizontal surfaces), §8.6 (geometrization, the pinned
+  `TauCeti.GeometrizationConjecture`, whose pieces are Seifert fibred or finite-volume hyperbolic),
+  §9.3 (bigon criterion), §10.1–§10.3 (foliations, tautness, Novikov, the statement of Yazdi's
+  family), §11.2 (triangulations, and Moise's theorem with its relative form, which makes locally
+  flat surfaces in `3`-manifolds PL and smooth).
 
-### From GeometricTopologyPartII (open pull request 3784)
+### From GeometricTopologyPartII
 
 - §11.1: the Thurston norm on `H₂(M, ∂M; ℝ)` (on `H₂(M; ℝ)` for closed `M`), its dual norm, the
   polyhedral unit ball with integral dual vertices.
@@ -1029,16 +1104,14 @@ It does not own:
   transverse sections and local indices), for §6.1's Euler classes of continuous plane fields and
   relative Euler classes.
 
-### From planned roadmaps of this family
+### From SeifertFiberedSpaces
 
-- HyperbolizationOfHakenManifolds: Thurston's hyperbolization of closed atoroidal Haken
-  manifolds that are not Seifert fibred, by Kleinian deformation theory.
-- GeometrizationAndItsConsequences: the same hyperbolization as a consequence of geometrization,
-  and the passage from a hyperbolic structure to `TauCeti.IsHyperbolic` on the given smooth
-  manifold.
-- SeifertFiberedSpaces: a closed orientable Seifert fibred space with `b₁ ≥ 2` contains an
-  incompressible vertical torus (closed atoroidal Seifert fibred spaces have base `S²` with at most
-  three exceptional fibres or `ℝP²` with at most one, so `b₁ ≤ 1`).
+- §2.2: the fibre exact sequence `1 → K → π₁(M) → π₁ᵒʳᵇ(Q) → 1`, `K` the cyclic subgroup generated
+  by a regular fibre; over the base `S²` with at most three cone points or `P²` with at most one,
+  whose orbifold fundamental groups have finite abelianization, `b₁(M) ≤ 1` follows.
+- §3.2: in a closed orientable irreducible Seifert fibred space, incompressible vertical tori lie
+  over the essential two-sided curves of the base, which exist exactly when the base is not `S²`
+  with at most three cone points or `P²` with at most one.
 
 ## References
 
