@@ -21,13 +21,13 @@ Layer 1 below sets up grouping of legs, labels, wires, placed tensors and the re
 - **Field.** K is a field, arbitrary unless a statement says otherwise. Only the curve lemma 3.1(d) takes its field infinite; 3.4, 6.5 and 7.2 apply it over the infinite extension field `RatFunc K` of Mathlib and come back to K through 3.3. 1.1, 1.2, 1.4, 1.5 and 9.1 hold over every commutative ring, except their statements about flattening ranks, which are over a field. 1.6 needs a field (its last Check).
 - **Tensors.** A tensor on a finite type ι of parties is a Tau Ceti `TauCeti.CoordTensor K ι`: a dimension for each party and coordinates indexed by one `Fin` index per party. The direct sum ⊕ is the carrier's `+`, the Kronecker product ⊗ is its `*`, restriction ≤ is `TauCeti.CoordTensor.restrictLE` (one matrix per party), ≈ is mutual restriction, ⟨r⟩ is the unit tensor `Nat.unaryCast r`, and R is the tensor rank `TauCeti.CoordTensor.tensorRank`. k·T is the direct sum of k copies of T, which is ≈ ⟨k⟩ ⊗ T. T^⊗n is the n-fold Kronecker power.
 - **Formats and ordinary sums.** Two tensors on ι are of one format when they have the same dimensions. Their ordinary sum, always written + or Σ in prose and never confused with ⊕, adds coordinates. A tensor is nonzero when some coordinate is nonzero (in Lean, `IsNonzero`); this is exactly not being a restriction of the zero tensor, which has dimension 0 at every party.
-- **Spectral points.** For a finite type J of at least two parties, a spectral point on J over K is an element of `TauCeti.asymptoticSpectrum` for restriction on tensors on J (AsymptoticSpectra 1.2 and 3.1): additive under ⊕, multiplicative under ⊗, monotone under ≤ and equal to 1 at ⟨1⟩. Then F(0) = 0, F(⟨r⟩) = r and 1 ≤ F(T) ≤ R(T) for nonzero T (2.2).
+- **Spectral points.** For a finite type J of at least two parties, a spectral point on J over K is an element of `TauCeti.asymptoticSpectrum` for restriction on tensors on J (AsymptoticSpectra §§1.2 and 3.1): additive under ⊕, multiplicative under ⊗, monotone under ≤ and equal to 1 at ⟨1⟩. Then F(0) = 0, F(⟨r⟩) = r and 1 ≤ F(T) ≤ R(T) for nonzero T (2.2).
 - **Junk values.** Prices are real functions on all tensors of a party type and are constrained only on nonzero tensors. Their values at zero tensors are junk, as the ranks of AsymptoticSpectra (Conventions, "Junk values") and BilinearComplexityAndBorderRank (Conventions, "Parties") have junk values. So a statement that a price equals or vanishes is about its values on nonzero tensors (4.2, 4.4). A price system, by contrast, takes the value 0 at every zero tensor (5.1), so two price systems that agree on nonzero tensors are equal, and the equalities and uniqueness statements of Layer 5 hold as equalities of functions.
-- **Units.** Logarithms are to base 2 and prices are in bits, as in AsymptoticSpectra 1.1 (factors 2^f(n)) and 3.3.
+- **Units.** Logarithms are to base 2 and prices are in bits, as in AsymptoticSpectra §1.1 (factors 2^f(n)) and 3.3.
 - **Grouping order.** Merging several legs into one needs an order of the legs and an encoding of the product of their index sets as one `Fin` type. This roadmap fixes `Fintype.equivFin` on each fibre and Mathlib's `finPiFinEquiv`. Every statement whose truth could depend on that choice is stated up to ≈; relabellings of indices give ≈ by `TauCeti.CoordTensor.antisymmRel_restrictLE_of_coeff_eq`.
 - **Sites.** Sites form a pseudometric space X. Points at distance 0 are not identified; the metric quotient is Mathlib's `SeparationQuotient` with `SeparationQuotient.instMetricSpace`. A finite set of sites is a `Finset X`, used as a party type through its subtype.
 - **Labels and wires.** Δ_S(q), for q ≥ 1 and a nonempty set S of parties, is the unit tensor ⟨q⟩ on S padded to the whole party type (1.2). For parties a ≠ b, E_ab(q) is Δ_S(q) for S = {a, b}, the wire of level q between a and b; "binary" means q = 2.
-- **First intrinsic volume.** For a nonempty finite set S in a real inner product space, W(S) is the first intrinsic volume V₁ of the convex hull of S, computed in a linear isometric copy of a finite-dimensional subspace containing S (8.1). A segment has W equal to its length and a triangle half its perimeter. W is never called mean width: MeanWidthAndCauchyFormulas §3.1 gives that name to the average width, a dimension-dependent multiple of V₁ (IntegralGeometryOfConvexBodies 5.3).
+- **First intrinsic volume.** For a nonempty finite set S in a real inner product space, W(S) is the first intrinsic volume V₁ of the convex hull of S, computed in a linear isometric copy of a finite-dimensional subspace containing S (8.1). A segment has W equal to its length and a triangle half its perimeter. W is never called mean width: MeanWidthAndCauchyFormulas §3.1 gives that name to the average width, a dimension-dependent multiple of V₁ (IntegralGeometryOfConvexBodies §5.3).
 - **Intersecting submodularity.** A real function f on the finite subsets of a type is intersecting submodular if f(A ∪ B) + f(A ∩ B) ≤ f(A) + f(B) whenever A ∩ B is nonempty (7.1). Submodularity for all pairs, the Tau Ceti predicate `TauCeti.IsSubmodular`, fails for shared-bit prices (7.3).
 - **Four-point condition.** A pseudometric on four points 1, 2, 3, 4 satisfies Gromov's four-point condition when the largest of d(1,2) + d(3,4), d(1,3) + d(2,4) and d(1,4) + d(2,3) is attained at least twice.
 - **Formal statements.** The headline statements are stated against the pinned Mathlib and Tau Ceti in the companion Lean file, in the namespace of this roadmap; each declaration is named at its section. There a tensor on a finite set S of sites is a coordinate tensor whose parties are the points of S, that is, a placed tensor with its legs grouped at their sites (1.3, 6.1), and powers are `npowRec`, the recursive powers of a type with 1 and multiplication. The parties 1, 2, 3, 4 of Layer 9 are 0, 1, 2, 3 of `Fin 4`. The copying inequality 7.2(b) is the one headline statement not in the Lean file: it places several legs at one site, which needs the grouping of 1.1. The bound of 3.4 for general degenerations and the combinatorial degeneration 3.5, consequences of border restriction, and the rules (R1)–(R9), the calculus from which (R10) and 6.5 are proved, are not restated there.
@@ -39,14 +39,14 @@ Layer 1 below sets up grouping of legs, labels, wires, placed tensors and the re
 
 Let σ : I → J be a map of finite types and T a tensor on I. The grouped tensor σ_*T is the tensor on J whose dimension at j is the product of the dimensions of T at the parties of the fibre σ⁻¹(j), and 1 if the fibre is empty. Its coordinate at an index tuple on J is the coordinate of T at the tuple on I obtained by decoding each index at j into indices at the parties of the fibre, in the fixed order of the fibre (Conventions, "Grouping order"). Padding is the case of an injective σ: the new parties get dimension 1. For finite sets S ⊆ S′ of sites, the padding of a tensor on S to S′ is `pad`, which keeps the dimensions and coordinates at the points of S; no encoding of products is needed for it. OAI26 groups factors and indices at a party without a number (Sections 2.1 and 2.2, pp. 7–9).
 
-*Needs:* AsymptoticSpectra 3.1 and 3.2; Tau Ceti `TauCeti.CoordTensor`, `TauCeti.CoordTensor.restrictLE`, `TauCeti.CoordTensor.antisymmRel_restrictLE_of_coeff_eq`; Mathlib `Fintype.equivFin`, `finPiFinEquiv`.
+*Needs:* AsymptoticSpectra §§3.1 and 3.2; Tau Ceti `TauCeti.CoordTensor`, `TauCeti.CoordTensor.restrictLE`, `TauCeti.CoordTensor.antisymmRel_restrictLE_of_coeff_eq`; Mathlib `Fintype.equivFin`, `finPiFinEquiv`.
 
 API, proved here:
 
 - *Restriction.* If U ≤ T then σ_*U ≤ σ_*T: the matrix at j is the Kronecker product of the matrices at the parties of the fibre, reindexed.
 - *Products and sums.* σ_*(T ⊗ U) ≈ σ_*T ⊗ σ_*U. For T, U of one format, σ_*(T + U) = σ_*T + σ_*U exactly. If σ is surjective, σ_*(T ⊕ U) ≈ σ_*T ⊕ σ_*U: the coordinates of σ_*(T ⊕ U) at mixed blocks vanish, so projecting onto the two pure blocks and including them back are restrictions. For every σ, σ_*(T ⊕ U) ≤ σ_*T ⊕ σ_*U, by these inclusions at the parties with a nonempty fibre and the all-ones covector at the others; the reverse restriction can fail at an empty fibre (Checks).
 - *Functoriality.* (τ ∘ σ)_*T ≈ τ_*(σ_*T) for τ : J → J′, and the grouping along the identity is ≈ T. σ_* of a nonzero tensor is nonzero.
-- *Flattening ranks.* For every S ⊆ J, the flattening rank of σ_*T across S (AsymptoticSpectra 3.2, `flatRank`) equals the flattening rank of T across σ⁻¹(S): the two flattening matrices differ by bijections of rows and of columns.
+- *Flattening ranks.* For every S ⊆ J, the flattening rank of σ_*T across S (AsymptoticSpectra §3.2, `flatRank`) equals the flattening rank of T across σ⁻¹(S): the two flattening matrices differ by bijections of rows and of columns.
 
 **Checks.**
 
@@ -58,7 +58,7 @@ API, proved here:
 
 For a finite type J, a nonempty S ⊆ J and q ≥ 1, the tensor Δ_S(q) has dimension q at the parties of S and 1 elsewhere, and coordinate 1 where all the indices at parties of S are equal, 0 elsewhere. It is the unit tensor ⟨q⟩ on S padded to J. For a ≠ b, the wire E_ab(q) is Δ_S(q) for S = {a, b}. A product of wires is a Kronecker product of wires on one party type. The Lean definition is `label`, written for every finite S ⊆ J and every q; for S = {a} it is the all-ones vector at a, and for S empty it has all dimensions 1 and coordinate 1, so it is ≈ ⟨1⟩. Locator: OAI26 Section 2.2 (p. 7), diagonals and wires.
 
-*Needs:* 1.1; AsymptoticSpectra 3.1 and 3.3 (`mmTensor`); Tau Ceti `Nat.unaryCast` as the unit tensor.
+*Needs:* 1.1; AsymptoticSpectra §§3.1 and 3.3 (`mmTensor`); Tau Ceti `Nat.unaryCast` as the unit tensor.
 
 API, proved here:
 
@@ -67,7 +67,7 @@ API, proved here:
 - For nonempty S ⊆ S′, Δ_S(q) ≤ Δ_S′(q): the parties of S′ ∖ S sum their index against the all-ones covector.
 - Contracting two legs at one party: E_ac(q) ≤ E_ab(q) ⊗ E_bc(q), by the covector at b that equates its two indices.
 - *Flattening ranks.* The flattening rank of Δ_S(q) across A ⊆ J is q if S meets both A and J ∖ A, and 1 otherwise. The flattening rank of a product of wires across A is the product of the levels of the wires with exactly one end in A.
-- *The triangle.* On parties 0, 1, 2, the matrix multiplication tensor `mmTensor K n` of AsymptoticSpectra 3.3 is ≈ E_01(n) ⊗ E_12(n) ⊗ E_20(n): its coordinate at ((i, j), (j′, k), (k′, i′)) is 1 exactly when j = j′, k = k′ and i = i′, and the indices are relabelled.
+- *The triangle.* On parties 0, 1, 2, the matrix multiplication tensor `mmTensor K n` of AsymptoticSpectra §3.3 is ≈ E_01(n) ⊗ E_12(n) ⊗ E_20(n): its coordinate at ((i, j), (j′, k), (k′, i′)) is 1 exactly when j = j′, k = k′ and i = i′, and the indices are relabelled.
 
 **Checks.**
 
@@ -145,22 +145,22 @@ Unit tensors ⟨r⟩; labels Δ_S(q) and wires E_ab(q); the triangle of three wi
 
 ### Dependencies
 
-1.1 uses AsymptoticSpectra 3.1, the Tau Ceti carrier and Mathlib's `Fintype.equivFin` and `finPiFinEquiv`. 1.2 uses 1.1 and AsymptoticSpectra 3.3. 1.3 uses 1.1 and 1.2. 1.4 uses 1.1–1.3 and the Tau Ceti restriction lemmas. 1.5 uses 1.2 and 1.4. 1.6 uses 1.1 and 1.4.
+1.1 uses AsymptoticSpectra §3.1, the Tau Ceti carrier and Mathlib's `Fintype.equivFin` and `finPiFinEquiv`. 1.2 uses 1.1 and AsymptoticSpectra §3.3. 1.3 uses 1.1 and 1.2. 1.4 uses 1.1–1.3 and the Tau Ceti restriction lemmas. 1.5 uses 1.2 and 1.4. 1.6 uses 1.1 and 1.4.
 
 ## Layer 2: Strict comparison
 
 ### 2.1 Strict comparison in a Strassen preorder
 
-Let ≤ be a Strassen preorder on R in the sense of the Tau Ceti `TauCeti.IsStrassenPreorder` (AsymptoticSpectra 1.1), with powers `npowRec` and natural numbers `Nat.unaryCast`. Let a, b ∈ R. If φ(a) < φ(b) for every φ in `TauCeti.asymptoticSpectrum`, there is a natural number k ≥ 1 with aⁿ ≤ k·bⁿ for every n, where k·bⁿ is ⟨k⟩·bⁿ. This is classical. Lean: `exists_le_unaryCast_mul_npowRec`, for every type R with 0, 1, + and · and a Strassen preorder on it, in which the semiring identities hold up to ≈.
+Let ≤ be a Strassen preorder on R in the sense of the Tau Ceti `TauCeti.IsStrassenPreorder` (AsymptoticSpectra §1.1), with powers `npowRec` and natural numbers `Nat.unaryCast`. Let a, b ∈ R. If φ(a) < φ(b) for every φ in `TauCeti.asymptoticSpectrum`, there is a natural number k ≥ 1 with aⁿ ≤ k·bⁿ for every n, where k·bⁿ is ⟨k⟩·bⁿ. This is classical. Lean: `exists_le_unaryCast_mul_npowRec`, for every type R with 0, 1, + and · and a Strassen preorder on it, in which the semiring identities hold up to ≈.
 
 Locators: Fri21 Corollary 2.18, final assertion (p. 9), for Strassen preordered semirings in the sense of Fri21 Definition 2.4, gives the catalytic form za + w ≤ zb + w with nonzero z, w; Str88 Corollary 2.6 and Theorem 2.4 for the duality form; OAI26 Lemma 2.2 (pp. 9–10) states the power form, with one constant for all powers, for tensors.
 
-*Needs:* AsymptoticSpectra 1.2 (`asympLE_iff_forall_mem_asymptoticSpectrum`) and 1.3 (`isCompact_asymptoticSpectrum`); Tau Ceti `TauCeti.IsStrassenPreorder`, `TauCeti.asympLE`, `TauCeti.asymptoticSpectrum`, `TauCeti.AsymptoticSpectrum.map_unaryCast`, `TauCeti.AsymptoticSpectrum.map_npowRec`.
+*Needs:* AsymptoticSpectra §§1.2 (`asympLE_iff_forall_mem_asymptoticSpectrum`) and 1.3 (`isCompact_asymptoticSpectrum`); Tau Ceti `TauCeti.IsStrassenPreorder`, `TauCeti.asympLE`, `TauCeti.asymptoticSpectrum`, `TauCeti.AsymptoticSpectrum.map_unaryCast`, `TauCeti.AsymptoticSpectrum.map_npowRec`.
 
 Route, which does not use Fri21. First, b is not below 0. Spectral points are nonnegative: if c is not below 0, the Archimedean axiom gives 1 ≤ ⟨r⟩·c with r ≥ 1, so φ(c) ≥ 1/r; if c is below 0, then c·c is below 0·c ≈ 0, so φ(c)² ≤ 0. Hence b below 0 would give φ(a) < φ(b) ≤ φ(0) = 0 ≤ φ(a) at every point of the spectrum, which is nonempty (third Check). Then:
 
 1. *Margin.* The spectrum is compact in the product topology and φ ↦ φ(b) − φ(a) is continuous and positive on it, so φ(b) − φ(a) ≥ η on the spectrum for some η > 0 (any η if the spectrum is empty). The Archimedean axiom gives b ≤ ⟨r⟩·1, so φ(b) ≤ r. Choose ℓ ≥ 1 with ℓη ≥ r; then (ℓ + 1)φ(a) ≤ ℓφ(b) for every φ.
-2. *Duality.* By AsymptoticSpectra 1.2, ⟨ℓ + 1⟩·a ≲ ⟨ℓ⟩·b: there is f with f(n)/n → 0 and ⟨(ℓ + 1)ⁿ⟩·aⁿ ≤ ⟨2^f(n)·ℓⁿ⟩·bⁿ for every n, after rearranging up to ≈.
+2. *Duality.* By AsymptoticSpectra §1.2, ⟨ℓ + 1⟩·a ≲ ⟨ℓ⟩·b: there is f with f(n)/n → 0 and ⟨(ℓ + 1)ⁿ⟩·aⁿ ≤ ⟨2^f(n)·ℓⁿ⟩·bⁿ for every n, after rearranging up to ≈.
 3. *One good power.* Since f(n)/n → 0 and ℓ + 1 > ℓ, some n₀ ≥ 1 has 2^f(n₀)·ℓ^n₀ ≤ (ℓ + 1)^n₀ =: N, so ⟨N⟩·a^n₀ ≤ ⟨N⟩·b^n₀.
 4. *Induction.* ⟨N⟩·a^(qn₀) ≤ ⟨N⟩·b^(qn₀) for every q: multiply the case q by a^n₀, commute, and use step 3 with b^(qn₀) as a factor.
 5. *Remainders.* The Archimedean axiom gives a ≤ ⟨r₁⟩·b, hence a^s ≤ ⟨r₁^s⟩·b^s by monotonicity of products. For n = qn₀ + s with s < n₀, aⁿ ≤ ⟨N⟩·a^(qn₀)·a^s ≤ ⟨N·r₁^s⟩·bⁿ, using 1 ≤ ⟨N⟩. Take k = N·max(1, r₁)^n₀; n = 0 needs k ≥ 1.
@@ -173,17 +173,17 @@ Route, which does not use Fri21. First, b is not below 0. Spectral points are no
 
 ### 2.2 Strict comparison for tensors
 
-Let J be a finite type with at least two parties and X, Y tensors on J over K. If F(X) < F(Y) for every spectral point F on J, there is k ≥ 1 with X^⊗m ≤ k·Y^⊗m for every m ≥ 1; then Y is nonzero, since F(0) = 0 ≤ F(X) at the points of the spectrum, which is nonempty (2.1). Moreover every spectral point satisfies 1 ≤ F(T) ≤ R(T) for nonzero T. That F(0) = 0 and that F is constant on ≈-classes are Tau Ceti `TauCeti.AsymptoticSpectrum.map_zero` (whose hypothesis 0 ⊕ 0 ≈ 0 holds because both are the zero tensor) and `TauCeti.AsymptoticSpectrum.map_eq_of_antisymmRel`, cited and not restated. The duality, the compactness of the spectrum and the two-party case behind these statements are AsymptoticSpectra 1.2, 1.3 and 3.2 and are cited.
+Let J be a finite type with at least two parties and X, Y tensors on J over K. If F(X) < F(Y) for every spectral point F on J, there is k ≥ 1 with X^⊗m ≤ k·Y^⊗m for every m ≥ 1; then Y is nonzero, since F(0) = 0 ≤ F(X) at the points of the spectrum, which is nonempty (2.1). Moreover every spectral point satisfies 1 ≤ F(T) ≤ R(T) for nonzero T. That F(0) = 0 and that F is constant on ≈-classes are Tau Ceti `TauCeti.AsymptoticSpectrum.map_zero` (whose hypothesis 0 ⊕ 0 ≈ 0 holds because both are the zero tensor) and `TauCeti.AsymptoticSpectrum.map_eq_of_antisymmRel`, cited and not restated. The duality, the compactness of the spectrum and the two-party case behind these statements are AsymptoticSpectra §§1.2, 1.3 and 3.2 and are cited.
 
 Locators: OAI26 Lemma 2.2 (pp. 9–10); Fri21 Corollary 2.18 (arXiv numbering), in its catalytic form.
 
-*Needs:* 2.1; AsymptoticSpectra 3.1 (`isStrassenPreorder_restrictLE`, `abstractRank_restrictLE`); Tau Ceti `TauCeti.CoordTensor.restrictLE_unaryCast_iff`, `TauCeti.CoordTensor.tensorRank_eq_sInf_restrictLE_unaryCast`, `TauCeti.AsymptoticSpectrum.map_zero`, `TauCeti.AsymptoticSpectrum.map_eq_of_antisymmRel`.
+*Needs:* 2.1; AsymptoticSpectra §3.1 (`isStrassenPreorder_restrictLE`, `abstractRank_restrictLE`); Tau Ceti `TauCeti.CoordTensor.restrictLE_unaryCast_iff`, `TauCeti.CoordTensor.tensorRank_eq_sInf_restrictLE_unaryCast`, `TauCeti.AsymptoticSpectrum.map_zero`, `TauCeti.AsymptoticSpectrum.map_eq_of_antisymmRel`.
 
-Route: restriction on J is a Strassen preorder (AsymptoticSpectra 3.1), and a tensor is below 0 exactly when all its coordinates vanish (Conventions), so 2.1 applies. A nonzero T has ⟨1⟩ ≤ T (pick a nonzero coordinate) and T ≤ ⟨R(T)⟩, which gives the bounds.
+Route: restriction on J is a Strassen preorder (AsymptoticSpectra §3.1), and a tensor is below 0 exactly when all its coordinates vanish (Conventions), so 2.1 applies. A nonzero T has ⟨1⟩ ≤ T (pick a nonzero coordinate) and T ≤ ⟨R(T)⟩, which gives the bounds.
 
 **Checks.**
 
-- *Matrices.* On two parties the only spectral point is the matrix rank (AsymptoticSpectra 3.2), restriction is comparison of ranks, and the conclusion holds with k = 1 because ranks are multiplicative under ⊗.
+- *Matrices.* On two parties the only spectral point is the matrix rank (AsymptoticSpectra §3.2), restriction is comparison of ranks, and the conclusion holds with k = 1 because ranks are multiplicative under ⊗.
 - *Non-example.* ⟨1⟩ ≤ T fails for the zero tensor, which is why the bound 1 ≤ F(T) needs T nonzero.
 
 ### Examples
@@ -192,7 +192,7 @@ Route: restriction on J is a Strassen preorder (AsymptoticSpectra 3.1), and a te
 
 ### Dependencies
 
-2.1 uses AsymptoticSpectra 1.2 and 1.3 and the Tau Ceti Strassen preorders. 2.2 uses 2.1 and AsymptoticSpectra 3.1.
+2.1 uses AsymptoticSpectra §§1.2 and 1.3 and the Tau Ceti Strassen preorders. 2.2 uses 2.1 and AsymptoticSpectra §3.1.
 
 ## Layer 3: Powers, Zariski closure and degeneration
 
@@ -253,27 +253,27 @@ Route:
 
 ### 3.4 Degenerations, border rank and W
 
-For tensors S, T on J over K and h ≥ 0, T is a degeneration of S of degree h if there are matrices A_p over K[X] of the right sizes such that the coordinates of A·S, polynomials in X, vanish in degrees below h and have the coordinates of T in degree h. Restriction is the case h = 0. If T is a degeneration of S, then F(T) ≤ F(S) for every spectral point F on J over K. In particular, for every spectral point F on J, which has at least two parties, F(T) is at most the border rank of T (the bound needs a party: Checks), and F(W) ≤ 2 for every spectral point on three parties. Lean: `le_borderRank`, the bound by the Tau Ceti `TauCeti.CoordTensor.borderRank` on at least two parties. For a flattening rank across a cut, a spectral point by AsymptoticSpectra 3.2, the bound by border rank is BilinearComplexityAndBorderRank 2.2 (`flatRank_le_borderRank`, which also admits the empty and the full set of parties); 3.4 extends it to every spectral point.
+For tensors S, T on J over K and h ≥ 0, T is a degeneration of S of degree h if there are matrices A_p over K[X] of the right sizes such that the coordinates of A·S, polynomials in X, vanish in degrees below h and have the coordinates of T in degree h. Restriction is the case h = 0. If T is a degeneration of S, then F(T) ≤ F(S) for every spectral point F on J over K. In particular, for every spectral point F on J, which has at least two parties, F(T) is at most the border rank of T (the bound needs a party: Checks), and F(W) ≤ 2 for every spectral point on three parties. Lean: `le_borderRank`, the bound by the Tau Ceti `TauCeti.CoordTensor.borderRank` on at least two parties. For a flattening rank across a cut, a spectral point by AsymptoticSpectra §3.2, the bound by border rank is BilinearComplexityAndBorderRank §2.2 (`flatRank_le_borderRank`, which also admits the empty and the full set of parties); 3.4 extends it to every spectral point.
 
 Locators: CVZ23 Remark 1.2 (pp. 6–7): degeneration over an arbitrary field through K(ε), its asymptotic equivalence with restriction, and border rank through degeneration; CVZ19 Theorem 1.1.8.
 
-*Needs:* 3.1(d), 3.3; Tau Ceti `TauCeti.CoordTensor.HasBorderDecomposition`, `TauCeti.CoordTensor.borderRank`, `TauCeti.CoordTensor.borderRank_le_iff`; BilinearComplexityAndBorderRank 2.1 (`IsBorderDecomp`, `isBorderDecomp_spec`) and 2.3 (`tensorRank_wTensor`); Mathlib `RatFunc`.
+*Needs:* 3.1(d), 3.3; Tau Ceti `TauCeti.CoordTensor.HasBorderDecomposition`, `TauCeti.CoordTensor.borderRank`, `TauCeti.CoordTensor.borderRank_le_iff`; BilinearComplexityAndBorderRank §2.1 (`IsBorderDecomp`, `isBorderDecomp_spec`) and 2.3 (`tensorRank_wTensor`); Mathlib `RatFunc`.
 
-Route: let E = K(X), the field `RatFunc K`, which is infinite. Fix a party p₀. For z ∈ E with z ≠ 0, the matrices A_p(z) at p ≠ p₀ and z^(−h)·A_p₀(z) at p₀ send S to T + z·R(z), with R polynomial. The curve z ↦ T + z·R(z) is polynomial in z over E and its values at z ≠ 0 are restrictions of S over E, so by 3.1(d) over E its value T at z = 0 lies in the Zariski closure over E of the restrictions of S over E, and 3.3 applies. An approximate decomposition of T of degree h with r terms is a degeneration of ⟨r⟩ of degree h: the r columns of the matrices are the polynomial vectors of the decomposition. With at least one party, F(T) ≤ r whenever such a decomposition exists, and one exists with r = borderRank T (Tau Ceti `TauCeti.CoordTensor.borderRank_le_iff`, the first clause of `isBorderDecomp_spec`), so F(T) ≤ borderRank T. W has border rank 2 (BilinearComplexityAndBorderRank 2.3), also for the Tau Ceti border rank: the `IsBorderDecomp` and `borderRank` of BilinearComplexityAndBorderRank 2.1 have the bodies of `TauCeti.CoordTensor.HasBorderDecomposition` and `TauCeti.CoordTensor.borderRank`, on the coordinate tensors of AsymptoticSpectra 3.1.
+Route: let E = K(X), the field `RatFunc K`, which is infinite. Fix a party p₀. For z ∈ E with z ≠ 0, the matrices A_p(z) at p ≠ p₀ and z^(−h)·A_p₀(z) at p₀ send S to T + z·R(z), with R polynomial. The curve z ↦ T + z·R(z) is polynomial in z over E and its values at z ≠ 0 are restrictions of S over E, so by 3.1(d) over E its value T at z = 0 lies in the Zariski closure over E of the restrictions of S over E, and 3.3 applies. An approximate decomposition of T of degree h with r terms is a degeneration of ⟨r⟩ of degree h: the r columns of the matrices are the polynomial vectors of the decomposition. With at least one party, F(T) ≤ r whenever such a decomposition exists, and one exists with r = borderRank T (Tau Ceti `TauCeti.CoordTensor.borderRank_le_iff`, the first clause of `isBorderDecomp_spec`), so F(T) ≤ borderRank T. W has border rank 2 (BilinearComplexityAndBorderRank §2.3), also for the Tau Ceti border rank: the `IsBorderDecomp` and `borderRank` of BilinearComplexityAndBorderRank §2.1 have the bodies of `TauCeti.CoordTensor.HasBorderDecomposition` and `TauCeti.CoordTensor.borderRank`, on the coordinate tensors of AsymptoticSpectra §3.1.
 
 **Checks.**
 
 - The flattening rank of W across any one party is 2, so the bound F(W) ≤ 2 is attained by the flattening ranks.
 - *Non-example.* The bound by border rank needs a party. With no party, tensors over ℚ are scalars, restriction is equality, the inclusion ℚ → ℝ is additive, multiplicative and monotone, and the scalar 1/2 has border rank 0 as a junk value (BilinearComplexityAndBorderRank, Conventions, "Parties").
-- The approximate decomposition of W of degree 1 with two terms (BilinearComplexityAndBorderRank 2.3) is a degeneration of ⟨2⟩ of degree 1.
+- The approximate decomposition of W of degree 1 with two terms (BilinearComplexityAndBorderRank §2.3) is a degeneration of ⟨2⟩ of degree 1.
 
 ### 3.5 The combinatorial degeneration of ⟨h, h, h⟩
 
-On parties 0, 1, 2 let ⟨h, h, h⟩ be `mmTensor K h` (AsymptoticSpectra 3.3), with indices (i, j), (j, k), (k, i) in {0, …, h − 1}². For 0 ≤ q ≤ 3(h − 1) let Φ_q be the set of triples (i, j, k) with i + j + k = q. Then the unit tensor ⟨|Φ_q|⟩ is a degeneration of ⟨h, h, h⟩ over every field. Hence F(⟨h, h, h⟩) ≥ |Φ_q| for every spectral point F on three parties. |Φ_(h−1)| = h(h + 1)/2, and the largest |Φ_q| is ⌈3h²/4⌉. This is classical.
+On parties 0, 1, 2 let ⟨h, h, h⟩ be `mmTensor K h` (AsymptoticSpectra §3.3), with indices (i, j), (j, k), (k, i) in {0, …, h − 1}². For 0 ≤ q ≤ 3(h − 1) let Φ_q be the set of triples (i, j, k) with i + j + k = q. Then the unit tensor ⟨|Φ_q|⟩ is a degeneration of ⟨h, h, h⟩ over every field. Hence F(⟨h, h, h⟩) ≥ |Φ_q| for every spectral point F on three parties. |Φ_(h−1)| = h(h + 1)/2, and the largest |Φ_q| is ⌈3h²/4⌉. This is classical.
 
 Locators: Str87 Lemma 6.5 (pp. 437–438), Theorem 6.6 (p. 438) and Corollary 6.7 (p. 439).
 
-*Needs:* 1.2, 1.4, 3.4; AsymptoticSpectra 3.3 (`mmTensor`).
+*Needs:* 1.2, 1.4, 3.4; AsymptoticSpectra §3.3 (`mmTensor`).
 
 Route:
 
@@ -298,7 +298,7 @@ The parabola-type curve (1, t) in ℚ²; W as a limit of tensors of rank 2; Stra
 
 ### Dependencies
 
-3.1 uses Mathlib's zero loci, vanishing ideals, symmetric powers counted by `Sym.card_sym_eq_choose` and roots of polynomials. 3.2 uses 1.4, 2.2 and 3.1. 3.3 uses 1.4, 2.2, 3.1 and Mathlib's `linearIndependent_algebraMap_comp_iff`. 3.4 uses 3.1(d) and 3.3, the Tau Ceti border decompositions and BilinearComplexityAndBorderRank 2.1 and 2.3. 3.5 uses 1.2, 1.4, 3.4 and AsymptoticSpectra 3.3.
+3.1 uses Mathlib's zero loci, vanishing ideals, symmetric powers counted by `Sym.card_sym_eq_choose` and roots of polynomials. 3.2 uses 1.4, 2.2 and 3.1. 3.3 uses 1.4, 2.2, 3.1 and Mathlib's `linearIndependent_algebraMap_comp_iff`. 3.4 uses 3.1(d) and 3.3, the Tau Ceti border decompositions and BilinearComplexityAndBorderRank §§2.1 and 2.3. 3.5 uses 1.2, 1.4, 3.4 and AsymptoticSpectra §3.3.
 
 ## Layer 4: Prices on a finite party set
 
@@ -330,7 +330,7 @@ Let H be a price on J of scale δ and sum constant c. Then H(Δ_J(q)) = δ·log�
 
 Locators: OAI26 Section 2.2, the paragraph on normalisation on subsets (p. 8), which proves additivity by the same binomial blocks.
 
-*Needs:* 1.2, 1.4, 2.2, 4.1; AsymptoticSpectra 3.1; Tau Ceti `TauCeti.asymptoticSpectrum`.
+*Needs:* 1.2, 1.4, 2.2, 4.1; AsymptoticSpectra §3.1; Tau Ceti `TauCeti.asymptoticSpectrum`.
 
 Route:
 
@@ -403,7 +403,7 @@ Flattening ranks across cuts; the average of two flattening ranks; four parties 
 
 ### Dependencies
 
-4.1 uses 1.2–1.4. 4.2 uses 1.2, 1.4, 2.2, 4.1 and AsymptoticSpectra 3.1. 4.3 uses 1.2–1.4, 4.1 and 4.2. 4.4 uses 1.1, 1.4 and 4.2. 4.5 uses 1.1, 1.6, 3.2 and 4.2.
+4.1 uses 1.2–1.4. 4.2 uses 1.2, 1.4, 2.2, 4.1 and AsymptoticSpectra §3.1. 4.3 uses 1.2–1.4, 4.1 and 4.2. 4.4 uses 1.1, 1.4 and 4.2. 4.5 uses 1.1, 1.6, 3.2 and 4.2.
 
 ## Layer 5: Price systems
 
@@ -424,7 +424,7 @@ API, proved here: the wire function of every H_S is the pseudometric of X on S. 
 
 **Checks.**
 
-- Two points at distance ℓ > 0 carry exactly one price system: H(T) = ℓ·log₂ rank(T) for nonzero T and H(T) = 0 for zero T. By 4.2 the price on the pair is ℓ·log₂ F on nonzero tensors with F a spectral point on two parties, the matrix rank is the only one (AsymptoticSpectra 3.2), and extensionality does the rest.
+- Two points at distance ℓ > 0 carry exactly one price system: H(T) = ℓ·log₂ rank(T) for nonzero T and H(T) = 0 for zero T. By 4.2 the price on the pair is ℓ·log₂ F on nonzero tensors with F a spectral point on two parties, the matrix rank is the only one (AsymptoticSpectra §3.2), and extensionality does the rest.
 - *Degenerate.* A one-point space carries only the zero system, and so does a two-point space at distance 0: there the scale is d(a, b) = 0, 4.2 gives zero on nonzero tensors, and the definition gives zero at zero tensors.
 - *Non-example: the value at zero tensors.* Without the normalisation, the function on two points at distance 0 that is 0 on nonzero tensors and 7 at every zero tensor is a price satisfying (i) and (ii), but it is not the zero system, and it differs from the pull-back of any system on the one-point metric quotient (5.3(b), (d)), which vanishes identically. The normalisation excludes it.
 
@@ -537,7 +537,7 @@ Routes:
 - (R9) *Format bound.* UP(T, x) ≤ Σ_i d(x_i, s)·log₂ q_i for every s ∈ X, where q_i is the dimension of leg i. So every finite A ⊆ X has the width Σ_(a∈A) d(a, s) for any s.
 - (R10) *Two sites.* If the legs of T lie at a and b, then UP(T) = d(a, b)·log₂ rank(T), the rank of T as a matrix between its legs at a and its legs at b. Lean: `upperPrice_pair`, for a nonzero tensor on {a, b}, with the Tau Ceti tensor rank `TauCeti.CoordTensor.tensorRank`, which on two parties is the matrix rank.
 
-*Needs:* 1.2, 1.4, 6.1–6.3; AsymptoticSpectra 3.1 and 3.2 (`flatRank`, `flatRank_mem_asymptoticSpectrum`).
+*Needs:* 1.2, 1.4, 6.1–6.3; AsymptoticSpectra §§3.1 and 3.2 (`flatRank`, `flatRank_mem_asymptoticSpectrum`).
 
 Routes: (R9) is the format bound of 6.1 applied to the powers (T^⊗n, x), an exact supply being a short supply with 0 bits. (R10) T ≤ E_ab(rank T) gives the upper bound. For the lower bound let D = d(a, b) > 0 and let T^⊗n = Σ_k T_k be a short supply of cost P with r bits, T_k a restriction of the tensor of a wire system 𝒲_k, all grouped on one finite set of sites. For 0 < ρ < D the sites at distance at most ρ from a form one side A_ρ of a cut, containing a and not b. The T_k have legs only at a and b, so their flattening rank across A_ρ is their rank R_k between the legs at a and at b, whatever ρ. Restriction does not raise flattening ranks, and the flattening rank of 𝒲_k across A_ρ is the product of the alphabets of its wires that cross A_ρ (1.2). A wire from s to t crosses A_ρ only for ρ in an interval of length at most |d(a, s) − d(a, t)| ≤ d(s, t). Integrating log₂ over ρ ∈ (0, D) gives D·log₂ R_k ≤ cost(𝒲_k) ≤ P. Since rank(T)ⁿ ≤ Σ_k R_k ≤ 2^r·max_k R_k, n·D·log₂ rank(T) ≤ r·D + P, and with P = (p + ε)n and r = εn, letting ε → 0 gives p ≥ D·log₂ rank(T).
 
@@ -576,7 +576,7 @@ Wires and their products; matrices on two sites; unit tensors as sums of rank-on
 
 ### Dependencies
 
-6.1 uses 1.2–1.4. 6.2 uses 1.1, 1.3, 1.4 and 6.1. 6.3 uses 1.5, 6.1, 6.2 and Mathlib's multinomial theorem. 6.4 uses 1.2, 1.4, 6.1–6.3 and AsymptoticSpectra 3.1 and 3.2. 6.5 uses 1.2, 3.1(d), 3.3, 6.2–6.4 and Mathlib's rational functions.
+6.1 uses 1.2–1.4. 6.2 uses 1.1, 1.3, 1.4 and 6.1. 6.3 uses 1.5, 6.1, 6.2 and Mathlib's multinomial theorem. 6.4 uses 1.2, 1.4, 6.1–6.3 and AsymptoticSpectra §§3.1 and 3.2. 6.5 uses 1.2, 3.1(d), 3.3, 6.2–6.4 and Mathlib's rational functions.
 
 ## Layer 7: Shared-bit prices
 
@@ -669,16 +669,16 @@ Spanned subtrees of finite metric trees; finite models of flattening ranks; labe
 
 ### 8.1 W of a finite point set
 
-Let E be a real inner product space and S ⊆ E a nonempty finite set. For a finite-dimensional subspace V ⊇ S and a linear isometry e : V → `EuclideanSpace ℝ (Fin d)`, set W(S) = V₁(conv e(S)), the first intrinsic volume `intrinsicVolume 1` of IntegralGeometryOfConvexBodies 1.2 applied to the convex hull `convexHull`. OAI26 Section 5.2 (p. 25) defines W through a Gaussian formula, which is not used here. The Lean definition `firstIntrinsicVolume` takes V to be the linear span of S, of dimension d, and e the coordinates in Mathlib's `stdOrthonormalBasis` of V, and is the Tau Ceti intrinsic volume `TauCeti.intrinsicVolume 1` of e(conv S), the pinned form of the definition of IntegralGeometryOfConvexBodies 1.2. For d ≥ 1 that is the coefficient of r^(d−1) in the Steiner polynomial `TauCeti.steinerPolynomial`, the interpolant of r ↦ vol_d(conv e(S) + r·B) at r = 0, 1, …, d, divided by the volume κ_(d−1) of the unit ball of dimension d − 1; it is V₁ by the Steiner formula vol_d(M + r·B) = Σ_j κ_(d−j)·V_j(M)·r^(d−j) (IntegralGeometryOfConvexBodies 1.2). For d = 0, that is S = {0}, it is 0. Proved here:
+Let E be a real inner product space and S ⊆ E a nonempty finite set. For a finite-dimensional subspace V ⊇ S and a linear isometry e : V → `EuclideanSpace ℝ (Fin d)`, set W(S) = V₁(conv e(S)), the first intrinsic volume `intrinsicVolume 1` of IntegralGeometryOfConvexBodies §1.2 applied to the convex hull `convexHull`. OAI26 Section 5.2 (p. 25) defines W through a Gaussian formula, which is not used here. The Lean definition `firstIntrinsicVolume` takes V to be the linear span of S, of dimension d, and e the coordinates in Mathlib's `stdOrthonormalBasis` of V, and is the Tau Ceti intrinsic volume `TauCeti.intrinsicVolume 1` of e(conv S), the pinned form of the definition of IntegralGeometryOfConvexBodies §1.2. For d ≥ 1 that is the coefficient of r^(d−1) in the Steiner polynomial `TauCeti.steinerPolynomial`, the interpolant of r ↦ vol_d(conv e(S) + r·B) at r = 0, 1, …, d, divided by the volume κ_(d−1) of the unit ball of dimension d − 1; it is V₁ by the Steiner formula vol_d(M + r·B) = Σ_j κ_(d−j)·V_j(M)·r^(d−j) (IntegralGeometryOfConvexBodies §1.2). For d = 0, that is S = {0}, it is 0. Proved here:
 
 - W(S) does not depend on V, d or e.
 - W is monotone and nonnegative, invariant under affine isometric embeddings, positively homogeneous, additive under Minkowski sums, W(S + S′) = W(S) + W(S′), and continuous for the Hausdorff distance of hulls in a fixed finite-dimensional subspace.
 - W({a, b}) = ‖a − b‖, and W({a, b, c}) = (‖a − b‖ + ‖b − c‖ + ‖c − a‖)/2 in every dimension, degenerate triangles included.
 - In a subspace of dimension d ≥ 1 containing S, W(S) = c_d·∫ h_S dσ, where h_S(u) = max_(s∈S) ⟨s, u⟩ is the support function, σ the uniform probability measure on the unit sphere and c_d = d·κ_d/κ_(d−1).
 
-*Needs:* IntegralGeometryOfConvexBodies 1.2 (`intrinsicVolume`), 1.3 (`intrinsicVolume_linearIsometry`, `intrinsicVolume_image_affineIsometryEquiv`, `intrinsicVolume_smul`), 1.4 (`intrinsicVolume_of_subset_affineSubspace`, `surfaceArea_eq`), 2.1 (`isHausdorffContinuous_intrinsicVolume`), 5.2 (`intrinsicVolume_nonneg_and_mono`), 5.3 (`intrinsicVolume_one_eq_meanWidth`); MeanWidthAndCauchyFormulas §1.1 (`realSupportFunction_spec`) and §3.1 (`meanWidth_spec`); Tau Ceti `TauCeti.intrinsicVolume` (the Lean definition) with its motion invariance `TauCeti.intrinsicVolume_image_affineIsometryEquiv`, and `Set.meanWidth_eq_two_mul_integral_realSupportFunction`, `Set.meanWidth_add` and `Set.realSupportFunction_add_of_bddAbove` (the mean width is twice the average support function and additive, and support functions add), proved for a mean width and a support function with the bodies of those of MeanWidthAndCauchyFormulas; Mathlib `convexHull`, `EuclideanSpace`, `stdOrthonormalBasis`.
+*Needs:* IntegralGeometryOfConvexBodies §§1.2 (`intrinsicVolume`), 1.3 (`intrinsicVolume_linearIsometry`, `intrinsicVolume_image_affineIsometryEquiv`, `intrinsicVolume_smul`), 1.4 (`intrinsicVolume_of_subset_affineSubspace`, `surfaceArea_eq`), 2.1 (`isHausdorffContinuous_intrinsicVolume`), 5.2 (`intrinsicVolume_nonneg_and_mono`), 5.3 (`intrinsicVolume_one_eq_meanWidth`); MeanWidthAndCauchyFormulas §1.1 (`realSupportFunction_spec`) and §3.1 (`meanWidth_spec`); Tau Ceti `TauCeti.intrinsicVolume` (the Lean definition) with its motion invariance `TauCeti.intrinsicVolume_image_affineIsometryEquiv`, and `Set.meanWidth_eq_two_mul_integral_realSupportFunction`, `Set.meanWidth_add` and `Set.realSupportFunction_add_of_bddAbove` (the mean width is twice the average support function and additive, and support functions add), proved for a mean width and a support function with the bodies of those of MeanWidthAndCauchyFormulas; Mathlib `convexHull`, `EuclideanSpace`, `stdOrthonormalBasis`.
 
-Routes: two choices of (V, e) are compared inside V + V′, where they differ by a linear isometry and an inclusion of Euclidean spaces (IntegralGeometryOfConvexBodies 1.3). Monotonicity is 5.2 there for the hulls. Minkowski additivity and the integral formula come from 5.3 there with MeanWidthAndCauchyFormulas §3.1 (the mean width is twice the average support function and additive) and §1.1 (support functions add). A segment lies in a line, where V₁ is its length (1.4 there); a nondegenerate triangle spans a plane, where 2V₁ is the length of its boundary (`surfaceArea_eq` with d = 2), and a degenerate one is a segment whose length is half the perimeter.
+Routes: two choices of (V, e) are compared inside V + V′, where they differ by a linear isometry and an inclusion of Euclidean spaces (IntegralGeometryOfConvexBodies §1.3). Monotonicity is 5.2 there for the hulls. Minkowski additivity and the integral formula come from 5.3 there with MeanWidthAndCauchyFormulas §3.1 (the mean width is twice the average support function and additive) and §1.1 (support functions add). A segment lies in a line, where V₁ is its length (1.4 there); a nondegenerate triangle spans a plane, where 2V₁ is the length of its boundary (`surfaceArea_eq` with d = 2), and a degenerate one is a segment whose length is half the perimeter.
 
 **Checks.**
 
@@ -746,7 +746,7 @@ Segments, triangles, the unit square, the regular tetrahedron and the cube; supp
 
 ### Dependencies
 
-8.1 uses IntegralGeometryOfConvexBodies 1.2–1.4, 2.1, 5.2 and 5.3, MeanWidthAndCauchyFormulas §§1.1 and 3.1, the Tau Ceti intrinsic volumes, mean width and support functions, and Mathlib's convex hulls and Euclidean spaces. 8.2 uses Mathlib's Hahn–Banach and Stone–Weierstrass theorems and Gaussian measures, and the Tau Ceti Riesz representation of the dual of C(X). 8.3 uses 7.1, 8.1 and 8.2, and 7.2–7.4 for its consequence.
+8.1 uses IntegralGeometryOfConvexBodies §§1.2–1.4, 2.1, 5.2 and 5.3, MeanWidthAndCauchyFormulas §§1.1 and 3.1, the Tau Ceti intrinsic volumes, mean width and support functions, and Mathlib's convex hulls and Euclidean spaces. 8.2 uses Mathlib's Hahn–Banach and Stone–Weierstrass theorems and Gaussian measures, and the Tau Ceti Riesz representation of the dual of C(X). 8.3 uses 7.1, 8.1 and 8.2, and 7.2–7.4 for its consequence.
 
 ## Layer 9: Four sites and three sites
 
@@ -835,7 +835,7 @@ Not in this roadmap, and owned by no roadmap: limits of price systems and invari
 
 Two classical statements are not treated because nothing here uses them: that Sym^n is spanned by the powers v^⊗n over an infinite field, and the restriction of ⟨n, n, n⟩ to a unit tensor through sets without three-term progressions (Behrend's route), for which 3.5 uses Strassen's degeneration instead.
 
-Roadmaps that use nearby words do not own these objects. ContinuumRandomTrees 1.3 defines the four-point condition for metric spaces and proves that geodesic spaces satisfying it are real trees; CATZeroSpaces remarks on it, InjectiveMetricSpacesAndTightSpans uses a variant of it with a constant, HyperbolicGroups §1.1 states it with a constant δ for pseudometric spaces, and L1MetricsAndTheCutCone names it as not treated. 9.2 needs only its instance at the four parties, stated in the Conventions as an inequality between three numbers, so none of them is a supplier, and this roadmap defines no four-point predicate of its own. MatroidOptimization owns submodular set functions through the Tau Ceti `TauCeti.IsSubmodular`; 7.1 adds the intersecting variant on arbitrary types and compares the two.
+Roadmaps that use nearby words do not own these objects. ContinuumRandomTrees §1.3 defines the four-point condition for metric spaces and proves that geodesic spaces satisfying it are real trees; CATZeroSpaces remarks on it, InjectiveMetricSpacesAndTightSpans uses a variant of it with a constant, HyperbolicGroups §1.1 states it with a constant δ for pseudometric spaces, and L1MetricsAndTheCutCone names it as not treated. 9.2 needs only its instance at the four parties, stated in the Conventions as an inequality between three numbers, so none of them is a supplier, and this roadmap defines no four-point predicate of its own. MatroidOptimization owns submodular set functions through the Tau Ceti `TauCeti.IsSubmodular`; 7.1 adds the intersecting variant on arbitrary types and compares the two.
 
 Stated elsewhere and used here, not restated:
 
