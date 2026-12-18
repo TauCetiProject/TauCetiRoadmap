@@ -41,10 +41,9 @@ The layers below are built in this order:
 - **Two norms.** ‖x‖ for a path is the profile norm of 5.4. ‖y‖ for an L² filtration is the norm of the cone structure above. The letters make the distinction.
 - **Overloaded letters.** F(Y), for a partition Y, is the one-step path of 4.2, and F(x), for a path x, is the value of a map F from paths to L² filtrations (Layers 8–10). Q(x), for a path x, is a predicate on paths (8.1), and Q(a, b) and Q(a), for reals, are the closed upper quadrants and orthants above. N_I(Y) is the negative step of 4.2, and N_c(x, y) the inner join of Layer 6. The arguments tell them apart.
 - **Partial objects.** Integrals, suprema and limits exist under the hypotheses stated. A formalisation may give junk values outside them, such as the norm of a path that is not a finitely supported filtration or the integrated column rank of a matrix without the unit-column condition. No statement depends on such values.
-- **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of the supplier roadmaps and earlier sections, with three exceptions. Each names the step that carries the difficulty:
+- **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of the supplier roadmaps and earlier sections, with two exceptions. Each names the step that carries the difficulty:
   - the measure identity of 7.3(a), in its inclusion–exclusion over finite unions of quadrants;
-  - the graded systems of 7.4;
-  - the convergence of ranks of 9.7.
+  - the graded systems of 7.4.
 
   3.2 rests on the equality case of relabelling, EntropyAndSourceCoding §1.4, in that roadmap's Layer 1 (Scope and ownership).
 - **Generality.**
@@ -472,7 +471,7 @@ Route:
 
 **Checks.**
 
-- *Injectivity is needed.* S = {0, 1} with ι_0 = ι_1 = id and w_0 = w_1 = 1/√2: T_W x = D_(1/√2) x + D_(1/√2) x = D_(1/√2) x, since the sum of a path with itself is the path. Its norm is ‖x‖/√2, not ‖x‖ (5.5, a later section, used by this Check only).
+- *Injectivity is needed.* Binary alphabet, x = F(π_({0})), S = {0, 1} with ι_0 = ι_1 = id and w_0 = w_1 = 1/√2: T_W x = D_(1/√2) x + D_(1/√2) x = D_(1/√2) x, since the sum of a path with itself is the path. Its squared norm is (log 2)/2, not ‖x‖² = log 2 (5.4 and 5.5, later sections, used by this Check only).
 - For the mixed alphabet, ι_c(0, 0) = (0, ⟨c, 0⟩), and the coordinates (0, ⟨c, 0⟩), c ∈ S, are pairwise distinct.
 
 (AAC26, PP/BlockCopies.lean, PP/RenamingGroup.lean, for the mixed-alphabet copies ι_c and their weighted sums; copies along every size-preserving injection, and weighted copy data on every coordinate alphabet, are this roadmap's.)
@@ -598,7 +597,7 @@ Route:
 
 **Checks.**
 
-- The witness of 4.7 without injectivity has norm ‖x‖/√2.
+- The witness of 4.7 without injectivity has squared norm (log 2)/2 = ‖x‖²/2.
 - One block with q_0 = 2: ‖pow_c(x)‖² = 2·(1/2)·‖x‖².
 
 (AAC26, PP/PartitionPathNorm.lean, PP/BlockCopies.lean; the source states the clauses on block copies and weighted copy sums on the mixed alphabet, and their form on every coordinate alphabet, with ‖C_ι x‖ = ‖x‖ for every size-preserving injection ι, is this roadmap's.)
@@ -653,7 +652,7 @@ Route:
 - Hence ((x ∗ y) ∗ z)_c ≤ N_(c′−δ)(x, y ∗ z) for all c′ < c and δ > 0, so ((x ∗ y) ∗ z)_c ≤ (x ∗ (y ∗ z))_c.
 - Both sides have first moment m(x) + m(y) + m(z) (7.2(b) there). A levelwise inequality between L² filtrations with equal first moments is an equality (8.1(d) there).
 
-*Needs:* ContinuousRankLatticesAndFiltrations 1.3, 7.1, 7.2, 8.1.
+*Needs:* ContinuousRankLatticesAndFiltrations §1.3, §7.1, §7.2, §8.1.
 
 **Checks.**
 
@@ -676,7 +675,7 @@ Route:
 - (a) The family a ↦ x_a ⊓ y_(e−a) lies in the chain formed by the values of x and y, so it is directed. The meet with z_b distributes over its join (ContinuousRankLatticesAndFiltrations 1.3(d)), and 6.1 applies.
 - (b) The values of a·z and b·z are values of z, or ⊤ and ⊥ when a scalar is 0 (3.3(b) there). So they are pairwise comparable, and (a) gives ((a·z) ∗ (b·z)) ∗ y = (a·z) ∗ ((b·z) ∗ y). Finally (a·z) ∗ (b·z) = (a + b)·z. For a, b > 0, (a·z)_s ⊓ (b·z)_(c−s) = z_(max(s/a, (c−s)/b)), since z decreases. The maximum is at least c/(a + b), with equality at s = ac/(a + b). So the join over s is z_(c/(a+b)), and the meet over c′ < c of the z_(c′/(a+b)) is z_(c/(a+b)) by left-continuity (3.1 there). If a scalar is 0, its dilation is const_0, and const_0 ∗ w = w (7.2(a) there).
 
-*Needs:* 6.1; ContinuousRankLatticesAndFiltrations 1.3, 3.1, 3.3, 7.1, 7.2.
+*Needs:* 6.1; ContinuousRankLatticesAndFiltrations §1.3, §3.1, §3.3, §7.1, §7.2.
 
 **Checks.**
 
@@ -691,7 +690,7 @@ Filtrations of the measure algebra of a probability space, where x ∗ y is the 
 
 ### Dependencies
 
-6.1 uses ContinuousRankLatticesAndFiltrations 1.3, 7.1, 7.2 and 8.1. 6.2 uses 6.1 and ContinuousRankLatticesAndFiltrations 1.3, 3.1, 3.3, 7.1 and 7.2.
+6.1 uses ContinuousRankLatticesAndFiltrations §1.3, §7.1, §7.2 and §8.1. 6.2 uses 6.1 and ContinuousRankLatticesAndFiltrations §1.3, §3.1, §3.3, §7.1 and §7.2.
 
 ## Layer 7: Independent closed classes
 
@@ -709,7 +708,7 @@ Prove:
 
 Route: W^ι is the preimage of 0 under the zero matrix, and the constructions of 9.2 there are images, preimages and intersections. T ⊠ S is the image of S ⊠ T under the exchange of coordinates, which preserves rank. For (c), apply 13.3(a) there to the families generated by W inside the two classes.
 
-*Needs:* ContinuousRankLatticesAndFiltrations 9.1, 9.2, 9.4, 10.2, 12.5, 13.3.
+*Needs:* ContinuousRankLatticesAndFiltrations §9.1, §9.2, §9.4, §10.2, §12.5, §13.3.
 
 **Checks.**
 
@@ -734,7 +733,7 @@ Route:
 - Third: t(S ∩ U^ι) ⊆ tS ∩ U^κ. Rank–nullity (10.2 there), with the first identity for S, S ∩ ker t and tS, gives equal ranks.
 - Fourth: the third for ∏_i V_i ∈ 𝒲(κ), since ∏_i (V_i ∩ U) = (∏_i V_i) ∩ U^κ.
 
-*Needs:* 7.1; ContinuousRankLatticesAndFiltrations 9.2, 10.2.
+*Needs:* 7.1; ContinuousRankLatticesAndFiltrations §9.2, §10.2.
 
 **Checks.**
 
@@ -762,7 +761,7 @@ Route:
 - (b) Integrate ((s + u) − (t + w))² against the product of two measures of mass 1, with ∫ (s − t) dν_(y,y′) = m(y) − m(y′) (4.3(a), 5.1 there).
 - (c) x_a ⊓ y_(e−a) ∈ 𝒲(1) for every a. Finite partial joins of these form a directed family. By 7.2 the meet with z_b ∈ 𝒲′(1) distributes over each finite join, and by ContinuousRankLatticesAndFiltrations 1.3(d) over the directed join. So 6.1 applies.
 
-*Needs:* 7.1, 7.2, 6.1; ContinuousRankLatticesAndFiltrations 1.3, 2.2, 4.1–4.3, 5.1, 7.1, 7.2.
+*Needs:* 7.1, 7.2, 6.1; ContinuousRankLatticesAndFiltrations §1.3, §2.2, §§4.1–4.3, §5.1, §7.1, §7.2.
 
 **Checks.**
 
@@ -781,7 +780,7 @@ Prove: let 𝒲, 𝒲′ be closed and independent, and let C : W = c_0 ⊇ ⋯ 
 
 Route (outline): the rank of a rectangle product of a frame with a graded image is computed piece by piece, and each piece S_j ∩ c_j^ι + c_(j+1)^ι lies in 𝒲 when S_j does. Closedness of the second class uses that gr commutes with the operations on 𝒲′, which follows from 7.2 applied to U = c_j and U = c_(j+1). The step that carries the difficulty is this commutation for preimages, where the lax inclusion of 12.4(a) there must be an equality.
 
-*Needs:* 7.1, 7.2; ContinuousRankLatticesAndFiltrations 12.3, 12.4.
+*Needs:* 7.1, 7.2; ContinuousRankLatticesAndFiltrations §12.3, §12.4.
 
 **Checks.**
 
@@ -791,11 +790,11 @@ Route (outline): the rank of a rectangle product of a frame with a graded image 
 
 ### Examples
 
-The field system of K^n with normalised rank, where the full class is not independent of itself. The family generated by ∅. Constant filtrations, whose steps lie in every closed class.
+The field system of K^n with normalised rank, n ≥ 2, where the full class is not independent of itself: a line ℓ in one coordinate has ℓ ⊠ ℓ = ℓ of rank 1/n, against rank(ℓ)² = 1/n². For n = 1 the full class is independent of itself, since in bases adapted to S and T the rectangle product S ⊠ T has dimension dim(S)·dim(T). The family generated by ∅. Constant filtrations, whose steps lie in every closed class.
 
 ### Dependencies
 
-7.1 uses ContinuousRankLatticesAndFiltrations 9.1, 9.2, 9.4, 10.2, 12.5 and 13.3. 7.2 uses 7.1. 7.3 uses 7.1, 7.2, 6.1 and ContinuousRankLatticesAndFiltrations 1.3, 2.2, 4.1–4.3, 5.1, 7.1 and 7.2. 7.4 uses 7.2 and 12.3–12.4 there.
+7.1 uses ContinuousRankLatticesAndFiltrations §9.1, §9.2, §9.4, §10.2, §12.5 and §13.3. 7.2 uses 7.1. 7.3 uses 7.1, 7.2, 6.1 and ContinuousRankLatticesAndFiltrations §1.3, §2.2, §§4.1–4.3, §5.1, §7.1 and §7.2. 7.4 uses 7.2 and ContinuousRankLatticesAndFiltrations §12.3 and §12.4.
 
 ## Layer 8: Column systems and the axiom packages
 
@@ -893,7 +892,7 @@ Remark on the axioms. Convexity in the shifts holds for the integrated column ra
 **Checks.**
 
 - G(1, 0) = E max(Z, 0) = 1/√(2π) ≈ 0.399.
-- At d = 0, pair reads J(T(x, x, ϑ)) = max(ϑ, 0), which agrees with 9.3 for F(x) = const_0 (a later section, used by this Check only).
+- For x a filtration on I with Q(x), pair at x′ = x, where d = 0, reads J(T(x, x, ϑ)) = max(ϑ, 0), which agrees with 9.3 for F(x) = const_0 (a later section, used by this Check only).
 - *Admissibility is needed in star.* The system with one row and one column, v = (0), any label and any shift, has no row allocation, since a row allocation vanishes where v does and has row sum 1. So star asked of it fails for every J and Δ. It is not Q-admissible: (0) is not the unit column (1). A Q-admissible v has every e_j as a column, so no row of v vanishes.
 
 (AAC26, PP/PartitionPathsAndColumnAxioms.lean.)
@@ -962,7 +961,7 @@ Both are Q-admissible: the first block of C and the second block of C′ consist
 
 **Checks.**
 
-- x′ = x: the bound reads 0 ≤ Σ_i J(T(x_i, x_i, 0)). For J satisfying pair on a common chain each term is G(0, 0) = 0.
+- x′ = x: the bound reads 0 ≤ Σ_i J(T(x_i, x_i, 0)). When each x_i is a filtration on some I_i, as under the closure conditions (8.5), x_i is on a common chain with itself over I_i, and for J satisfying pair each term is G(0, 0) = 0.
 - κ empty: both sides vanish (8.6).
 
 (AAC26, SRI/CoordLeWithZero.lean, SRI/TendstoFstNormal.lean; the source proves the bound under the Gaussian functional axioms and further hypotheses on f, and its form under CA(Q, f) and f ≤ J alone is this roadmap's.)
@@ -989,7 +988,7 @@ Define, for an integer ρ × κ matrix v, L² filtrations y_i of M (i ∈ κ) an
 
 Lean: `colRankIntegral`, for any family of maps from levels to one-coordinate subspaces, with the Bochner integral and so the junk value 0.
 
-*Needs:* 8.1; RealisationOfMatrixRankFunctionals 1.3; ContinuousRankLatticesAndFiltrations 3.1, 10.2, 10.3.
+*Needs:* 8.1; RealisationOfMatrixRankFunctionals §1.3; ContinuousRankLatticesAndFiltrations §3.1, §10.2, §10.3.
 
 **Checks.**
 
@@ -1008,7 +1007,7 @@ Route:
 - rank D_b ≤ Σ_i rank (y_i)_(b−β_i) and card(ρ) − rank D_b ≤ Σ_j (1 − rank (y_(c(j)))_(b−β_(c(j)))) give the integrability conditions of 3.1 there. icr is then the layer-cake formula for m(D) (4.3 there).
 - φ∘y_i is an L² filtration (3.4 there). For φ, t(φA) ⊆ φ(tA) and monotonicity give v[φ∘U] ⊆ φ(v[U]), which has the rank of v[U].
 
-*Needs:* 9.1; ContinuousRankLatticesAndFiltrations 1.2, 1.3, 3.1, 3.4, 4.3, 10.2, 10.3, 12.4; RealisationOfMatrixRankFunctionals 1.3.
+*Needs:* 9.1; ContinuousRankLatticesAndFiltrations §1.2, §1.3, §3.1, §3.4, §4.3, §10.2, §10.3, §12.4; RealisationOfMatrixRankFunctionals §1.3.
 
 **Checks.**
 
@@ -1026,7 +1025,7 @@ Route:
 - For one row, rank(y_b + y′_(b−ϑ)) = ν_(y,y′){max(s, t + ϑ) ≥ b}, by modularity and 4.3 there; then integrate.
 - For ϑ = 0, max(s, t) = t + max(s − t, 0), ∫ t dν = m(y′) = 0, and ∫ abs(s − t) dν ≤ d(y, y′) at total rank 1 (5.2 there).
 
-*Needs:* 9.2; ContinuousRankLatticesAndFiltrations 4.3, 5.2, 7.2.
+*Needs:* 9.2; ContinuousRankLatticesAndFiltrations §4.3, §5.2, §7.2.
 
 **Checks.**
 
@@ -1049,7 +1048,7 @@ Route:
 - The column filtration of (ξ·y, ξβ) is ξ·D, and that of the raised system is shift_c D (3.3, 7.2(a) there).
 - *Convexity.* For shifts λβ + (1 − λ)β′ with 0 < λ < 1, the term v_i·(y_i)_u at level b, with u = b − λβ_i − (1 − λ)β′_i, lies in D^β_(a/λ) ∩ D^(β′)_((b−a)/(1−λ)) for a = λ(u + β_i). So the column filtration lies levelwise below (λ·D^β) ∗ ((1 − λ)·D^(β′)), with left limits by 1.3 there. m is monotone (8.1(d) there) and additive on convolutions (7.2(b) there).
 
-*Needs:* 9.2; 9.3, used by a Check only; ContinuousRankLatticesAndFiltrations 1.2, 1.3, 3.3, 5.2, 7.1, 7.2, 8.1.
+*Needs:* 9.2; 9.3, used by a Check only; ContinuousRankLatticesAndFiltrations §1.2, §1.3, §3.3, §5.2, §7.1, §7.2, §8.1.
 
 **Checks.**
 
@@ -1073,7 +1072,7 @@ Route:
 - Under the independence hypothesis, 7.2 gives z_b^ρ ∩ D_c = Σ_i v_i·((y_i)_(c−β_i) ∩ z_b) ⊆ E_(b+c). So z^ρ ∗ D ≤ E levelwise, and equality holds.
 - *Decrease.* For ϱ, η ≥ 0, (ϱ + η)·z ∗ y_i = η·z ∗ (ϱ·z ∗ y_i) by 6.2(b). Apply the inequality to η·z, whose first moment is η·m(z) = 0.
 
-*Needs:* 9.2, 7.1, 7.2, 6.2; ContinuousRankLatticesAndFiltrations 3.3, 3.4, 7.1, 7.2, 8.1, 10.2, 10.3.
+*Needs:* 9.2, 7.1, 7.2, 6.2; ContinuousRankLatticesAndFiltrations §3.3, §3.4, §7.1, §7.2, §8.1, §10.2, §10.3.
 
 **Checks.**
 
@@ -1098,7 +1097,7 @@ Route:
 - unit: q·U = U for a submodule of a ℚ-module and q ≠ 0.
 - diag, raise, convexity and scaling: 9.3 and 9.4.
 
-*Needs:* 9.3, 9.4, 8.3, 8.4; ContinuousRankLatticesAndFiltrations 10.2.
+*Needs:* 9.3, 9.4, 8.3, 8.4; ContinuousRankLatticesAndFiltrations §10.2.
 
 **Checks.**
 
@@ -1110,17 +1109,18 @@ Route:
 
 Prove: let M_i (along a filter) and M′ be mass-one systems over R, and y_i(a), z(a) (a in a set A) L² filtrations of M_i and of M′. Suppose no rank measure μ_(z(a)) has an atom. Suppose also that, for every integer matrix v with the unit-column condition, every labelling of its columns by elements of A or by the filtration const_0, and all shifts β, the integrated column rank of the filtrations y_i(a) so labelled in M_i tends to that of the z(a) in M′. Then, for every integer matrix v and every labelling of its columns by pairs (a, level) or by the whole space W, the rank of the column span of the corresponding steps in M_i tends to that in M′.
 
-Route (outline):
+Route:
 
-- Append identity columns labelled const_0 to v, so that the unit-column condition holds.
-- By rank–nullity, the one-sided derivatives of icr in the shift of the identity column j are 1 + rank(pr_j D) − rank(D) at the corresponding level, where pr_j deletes the coordinate j and D is the column filtration of the other columns.
-- icr is convex in the shifts (9.4). Pointwise convergence of convex functions gives convergence of the one-sided derivatives wherever the limit is differentiable (the three-slope inequality, Mathlib `ConvexOn.slope_mono_adjacent`). The absence of atoms makes the limit differentiable in M′. It also makes the ranks of column spans in M′ jointly continuous in the levels: each b ↦ z(a)_b is then continuous for the rank distance (ContinuousRankLatticesAndFiltrations 4.2), and column images and sums do not increase rank distance (ContinuousRankLatticesAndFiltrations 1.2, 10.2).
-- The step that carries the difficulty is the recovery of the rank of every column span, at prescribed levels, from these derivatives. It is an induction on the number of rows, with the shifts of the remaining identity columns placed far below or above the level.
+- *Encoding.* Give a column labelled (a, ℓ) the label a and the shift −ℓ, and a column labelled W the label const_0 and the shift 1. Let r(b) be the rank in M′ of the column span of v at level b, with the columns so labelled, and r_i(b) the same in M_i. For b ≤ 1 the columns labelled W are W, so r(0) is the rank to be recovered. r decreases in b, since steps decrease and column spans are monotone (RealisationOfMatrixRankFunctionals §1.3), and 0 ≤ r ≤ m = card(ρ) = rank W^ρ (ContinuousRankLatticesAndFiltrations §10.2).
+- *One block of identity columns.* Append the m identity columns, all labelled const_0 with one shift h. The new matrix has the unit-column condition, and its column filtration at level b is W^ρ for b ≤ h and the column span of v at b for b > h. So its integrated column rank f(h) (9.2) satisfies f(t) − f(s) = ∫_(s,t] (m − r(b)) db for s < t, and likewise f_i in M_i.
+- *Secants.* m − r increases, so m − (f(δ) − f(0))/δ ≤ r(0) ≤ m − (f(0) − f(−δ))/δ for every δ > 0, and the same holds for r_i and f_i.
+- *Limits.* By hypothesis f_i(h) → f(h) at h = −δ, 0, δ. So the upper limit of r_i(0) is at most (1/δ)∫_(−δ,0] r(b) db ≤ r(−δ), and its lower limit at least (1/δ)∫_(0,δ] r(b) db ≥ r(δ). r is continuous at 0: for b < 1 the columns labelled W stay W; each b ↦ z(a)_b is continuous for the rank distance, since rd(z(a)_b, z(a)_(b′)) = μ_(z(a))([b, b′)) for b < b′ and μ_(z(a)) has no atom (ContinuousRankLatticesAndFiltrations §1.2(c), §4.2); and column images and sums do not increase rank distance (ContinuousRankLatticesAndFiltrations §1.2, §10.2). Letting δ → 0 gives r_i(0) → r(0).
 
-*Needs:* 9.4, 9.6; ContinuousRankLatticesAndFiltrations 1.2, 4.2, 10.2; Mathlib `ConvexOn.slope_mono_adjacent`.
+*Needs:* 9.2; 9.3, used by a Check only; RealisationOfMatrixRankFunctionals §1.3; ContinuousRankLatticesAndFiltrations §1.2, §4.2, §10.2.
 
 **Checks.**
 
+- *Constant columns have atoms.* The route uses secants only, because integrated column ranks need not be differentiable in the shifts even when no μ_(z(a)) has an atom. For v = (1 1) with both columns labelled const_0 and shifts 0, h, 9.3 gives icr = max(0, h), with slopes 0 and 1 at h = 0.
 - RealisationOfMatrixRankFunctionals 3.2 passes from ranks of column spans to ranks of words, and asks for every matrix over R. Over ℚ, where 3.2 there needs only integer matrices (its Check), the two compose.
 
 (AAC26, SRI/IntegralCongrAeOfForallEq.lean, SRI/AtTopGe.lean.)
@@ -1131,7 +1131,7 @@ The field system of K^n with normalised rank and filtrations of flags; identity 
 
 ### Dependencies
 
-9.1 uses 8.1 and RealisationOfMatrixRankFunctionals 1.3. 9.2–9.4 use 9.1. 9.5 uses 9.2, 7.1, 7.2 and 6.2. 9.6 uses 9.3, 9.4 and Layer 8. 9.7 uses 9.4 and 9.6.
+9.1 uses 8.1 and RealisationOfMatrixRankFunctionals §1.3. 9.2–9.4 use 9.1. 9.5 uses 9.2, 7.1, 7.2 and 6.2. 9.6 uses 9.3, 9.4 and Layer 8. 9.7 uses 9.2 and RealisationOfMatrixRankFunctionals §1.3.
 
 ## Layer 10: The Gaussian chain law
 
@@ -1161,7 +1161,7 @@ Prove: under γ_(p,q,r), z₁ − z₂ has the law of dZ with d² = (p − q)² 
 
 Route: z₁ − z₂ = (p − q)Z₁ − rZ₂. The quadrant masses of ν_(y,y′) are those of γ_(p,q,r), and quadrants determine finite measures (ContinuousRankLatticesAndFiltrations 4.1). The moments follow from 5.1(c) there and ContinuousRankLatticesAndFiltrationsPartII 7.2.
 
-*Needs:* 10.1; ContinuousRankLatticesAndFiltrations 4.1, 4.2, 5.1; ContinuousRankLatticesAndFiltrationsPartII 7.2.
+*Needs:* 10.1; ContinuousRankLatticesAndFiltrations §4.1, §4.2, §5.1; ContinuousRankLatticesAndFiltrationsPartII §7.2.
 
 **Checks.**
 
@@ -1178,7 +1178,7 @@ Prove: if Q satisfies the closure conditions (8.5) and F has the Gaussian chain 
 - for Q(x): m(F x) = 0, ‖F x‖ = ‖x‖, rank((F x)_b) = P(‖x‖Z ≥ b) for all b, and F(D_ξ x) = ξ·F x for ξ > 0;
 - for Q(x), Q(x′) on a common chain over I: ⟨F x, F x′⟩ = ⟨x, x′⟩_I, d(F x, F x′) = d_I(x, x′), and icr_F(T(x, x′, ϑ)) = ϑ + G(d_I(x, x′), ϑ).
 
-The third item, and every clause of the second except the dilation, follow from the chain law alone. The closure conditions enter only through Q(zero) and Q(D_ξ x).
+The third item, and every clause of the second except the dilation, follow from the chain law alone for x a filtration on some I. The closure conditions enter only through the finite support of every x with Q(x), Q(zero) and Q(D_ξ x).
 
 Lean: `Alphabet.IsGaussianOnChains.apply_zeroPath`, `Alphabet.IsGaussianOnChains.single` and `Alphabet.IsGaussianOnChains.pair`, for x a filtration on I; `pair` does not assume the closure conditions. There ‖F x‖ is d(F x, const_0), ⟨F x, F x′⟩ is the mixed moment ∫ st dν_(F x, F x′), and the two-column test is the integer row (1 1) with the filtrations F x, F x′ and the shifts 0, ϑ.
 
@@ -1189,12 +1189,13 @@ Route:
 - *Pairs.* 10.2 gives ν_(F x, F x′) = γ_(p,q,r), hence the pairing and d² = ⟨x, x⟩ + ⟨x′, x′⟩ − 2⟨x, x′⟩ = d_I² (5.3(b)). By 9.3, icr_F(T(x, x′, ϑ)) = ∫ max(s, t + ϑ) dγ = ∫ t dγ + ϑ + G(d, ϑ), with ∫ t dγ = 0.
 - *Dilation.* x and D_ξ x are on a common chain, with pairing ξ‖x‖² and ‖D_ξ x‖ = ξ‖x‖ (5.3, 5.5). So ⟨F(D_ξ x), ξ·F x⟩ = ξ²‖x‖² (ContinuousRankLatticesAndFiltrationsPartII 4.1(b)), and d(F(D_ξ x), ξ·F x)² = ξ²‖x‖² + ξ²‖x‖² − 2ξ²‖x‖² = 0. Since d is a metric on L² filtrations (ContinuousRankLatticesAndFiltrations 5.3), F(D_ξ x) = ξ·F x.
 
-*Needs:* 10.1, 10.2, 9.3, 8.1, 8.4, 8.5, 5.3, 5.5; ContinuousRankLatticesAndFiltrations 4.3, 5.1, 5.3, 10.2; ContinuousRankLatticesAndFiltrationsPartII 4.1, 7.2.
+*Needs:* 10.1, 10.2, 9.3, 8.1, 8.4, 8.5, 5.3, 5.5; ContinuousRankLatticesAndFiltrations §4.3, §5.1, §5.3, §10.2; ContinuousRankLatticesAndFiltrationsPartII §4.1, §7.2; GaussianTailsAndOrthantProbabilities §2.4, used by a Check only.
 
 **Checks.**
 
-- *Sheppard's formula.* For ‖x‖, ‖x′‖ > 0, with a = b = 0 and ρ = ⟨x, x′⟩_I/(‖x‖‖x′‖), rank((F x)_0 ∩ (F x′)_0) = 1/4 + arcsin(ρ)/(2π) (GaussianTailsAndOrthantProbabilities 2.4).
+- *Sheppard's formula.* For ‖x‖, ‖x′‖ > 0, with a = b = 0 and ρ = ⟨x, x′⟩_I/(‖x‖‖x′‖), rank((F x)_0 ∩ (F x′)_0) = 1/4 + arcsin(ρ)/(2π) (GaussianTailsAndOrthantProbabilities §2.4).
 - *Classical counterpart.* On a common chain the joint step ranks are those of the Wiener integrals of q_x and q_(x′) against a Brownian motion on [0, H(I)], whose covariance is ⟨x, x′⟩_I.
+- *Finite support is needed in the second item.* On the binary alphabet let Q hold only for the constant path ⊤, which is a filtration on no I since it never takes the value ⊥. The chain law for Q is vacuous, so F constant equal to const_1 has it, and m(F(⊤)) = 1.
 
 (AAC26, GM/BinaryGaussianModel.lean, SRI/TendstoFstNormal.lean, CLM/PowEqMatrix.lean.)
 
@@ -1209,7 +1210,7 @@ Route:
 - *All orthants.* Q(a) is the decreasing intersection of the Q(a^m) along a sequence a^m ↑ a outside these hyperplanes, so continuity from above gives ν(Q(a)) = γ(Q(a)) for every a.
 - *Uniqueness.* The closed upper orthants form a π-system generating the Borel σ-algebra, and the total masses agree as limits of orthant masses. Mathlib `MeasureTheory.ext_of_generate_finite` gives ν = γ. For n = 2 this is the uniqueness of ContinuousRankLatticesAndFiltrations 4.1.
 
-*Needs:* ContinuousRankLatticesAndFiltrations 4.1; Mathlib `MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_tendsto`, `MeasureTheory.Measure.countable_meas_level_set_pos`, `MeasureTheory.ext_of_generate_finite`; Tau Ceti `MeasureTheory.FiniteMeasure.tendsto_measure_of_null_frontier_of_tendsto`.
+*Needs:* ContinuousRankLatticesAndFiltrations §4.1; Mathlib `MeasureTheory.FiniteMeasure.tendsto_iff_forall_integral_tendsto`, `MeasureTheory.Measure.countable_meas_level_set_pos`, `MeasureTheory.ext_of_generate_finite`; Tau Ceti `MeasureTheory.FiniteMeasure.tendsto_measure_of_null_frontier_of_tendsto`.
 
 **Checks.**
 
@@ -1223,7 +1224,7 @@ F with the chain law for the finitely supported filtrations of the binary alphab
 
 ### Dependencies
 
-10.1 uses Layer 5. 10.2 uses 10.1 and ContinuousRankLatticesAndFiltrations 4.1–5.1. 10.3 uses 10.2, 9.3, 8.1, 8.4, 8.5, 5.3 and 5.5. 10.4 uses the portmanteau theorem for finite measures of Tau Ceti and ContinuousRankLatticesAndFiltrations 4.1.
+10.1 uses Layer 5. 10.2 uses 10.1 and ContinuousRankLatticesAndFiltrations §4.1, §4.2 and §5.1. 10.3 uses 10.2, 9.3, 8.1, 8.4, 8.5, 5.3 and 5.5. 10.4 uses the portmanteau theorem for finite measures of Tau Ceti and ContinuousRankLatticesAndFiltrations §4.1.
 
 ## Downstream consumers
 
@@ -1302,7 +1303,6 @@ Stated elsewhere and used here, not restated:
 - `LinearAlgebra/Matrix/Notation.lean`: the notation for explicit matrices; used in 10.3 for the row (1 1).
 - `Analysis/SpecialFunctions/Log/NegMulLog.lean`: `Real.negMulLog`; used in 8.2.
 - `Analysis/Convex/Function.lean`: `ConvexOn`; used in 8.4 and 9.4.
-- `Analysis/Convex/Slope.lean`: `ConvexOn.slope_mono_adjacent`, the three-slope inequality; used in 9.7.
 - `Data/Nat/Prime/Defs.lean`: `Nat.Prime`; used in 8.4.
 - `Probability/UniformOn.lean`: `ProbabilityTheory.uniformOn`; used in 3.1.
 - `Probability/Distributions/Gaussian/Real.lean`: `ProbabilityTheory.gaussianReal`; used in the Conventions, 8.4 and Layer 10.
@@ -1347,7 +1347,7 @@ Stated elsewhere and used here, not restated:
 
 ### From TauCetiRoadmap.RealisationOfMatrixRankFunctionals
 
-- 1.3: column spans v[U] = Σ_i v_i·U_i, with the morphism law φ(v[U]) = v[φ∘U] and monotonicity in U; used in 9.1 and 9.2. Its definition in that roadmap's companion Lean file is restated in the companion Lean file here with the same body as `colSpan` (Conventions, Formal statements).
+- 1.3: column spans v[U] = Σ_i v_i·U_i, with the morphism law φ(v[U]) = v[φ∘U] and monotonicity in U; used in 9.1, 9.2 and 9.7. Its definition in that roadmap's companion Lean file is restated in the companion Lean file here with the same body as `colSpan` (Conventions, Formal statements).
 - 3.2: from ranks of column spans to ranks of words; named in 9.7 and in Scope and ownership for comparison only.
 
 ### From TauCetiRoadmap.ProbabilisticAndMetricNumberTheory
