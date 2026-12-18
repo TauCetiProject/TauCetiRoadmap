@@ -527,8 +527,12 @@ characteristic `≠ 2`):
   is a direct summand of `B_{w̲}` for every reduced expression `w̲` of `w` and of no Bott–Samelson
   bimodule of a shorter expression; it is characterized as the indecomposable summand of `B_{w̲}`
   in whose `Δ`-filtration a shift of `R_w` occurs. Every indecomposable Soergel bimodule is
-  isomorphic to a unique `B_w(i)`. Each `B_w` is self-dual: `Hom^•_{R-}(B_w, R) ≅ B_w` as graded
-  bimodules (Soergel, Satz 6.14 (iii)).
+  isomorphic to a unique `B_w(i)`. Each `B_w` is self-dual: `𝔻B_w ≅ B_w` as graded bimodules
+  (Soergel, Satz 6.14 (iii)). Here `𝔻B = Hom^•_{-R}(B, R)` is the graded module of homomorphisms
+  of right `R`-modules, with `(r f)(b) = f(r b)` and `(f r)(b) = f(b r)`, so that each action stays
+  on its side and `𝔻(B(1)) = (𝔻B)(−1)` (Soergel's `D`, defined in the proof of his
+  Proposition 5.9). It is not the rigid dual of `SBim`: exchanging the two actions on `𝔻B` gives
+  the right dual `Bᘁ` (Mathlib `CategoryTheory.HasRightDual`, with evaluation `f ⊗ b ↦ f(b)`).
 - **Categorification** (Soergel, Theorem 1.10 and Theorem 5.3; Elias–Williamson, Soergel calculus,
   Theorem 3.15; Hodge theory Theorem 3.5). There is a unique `𝒜`-algebra isomorphism
   `ε : H → [SBim]` with `ε(b_s) = [B_s]`, where `[SBim]` is the split Grothendieck ring
@@ -557,6 +561,12 @@ TwoKacMoodyAlgebras §0.4).
   `\overline{b_s} = b_s`, `(b_s, b_s) = (H_s, H_s) + v² (H_e, H_e) = 1 + v²`, so
   `grk = 1 + v⁻²`: `End^•(B_s)` is free over `R` on the identity (degree `0`) and an endomorphism of
   degree `2`, as it is (Elias–Khovanov, Proposition 2.11 in type `A`).
+- `𝔻` is not the rigid dual. `𝔻R_x ≅ R_x` (Soergel, proof of Proposition 5.9), whereas
+  `R_x ⊗_R R_y ≅ R_{xy}` by `m ⊗ n ↦ m x(n)`, so `R_x` is invertible with rigid dual `R_{x⁻¹}`,
+  and the two differ when `x ≠ x⁻¹` (§1.2). For `s ≠ t` with `m_st ≠ 2`, `𝔻` fixes
+  `B_s ⊗_R B_t` (it fixes `R` and commutes with `B_s ⊗_R −`, Soergel, proof of Proposition 5.9),
+  while exchanging the actions turns it into `B_t ⊗_R B_s`, whose character `b_t b_s` is not
+  `b_s b_t` (§1.3).
 
 ## Layer 2: the diagrammatic Hecke category (SB2)
 
@@ -1374,7 +1384,8 @@ Kazhdan–Lusztig conjecture are owned there and are not consumed here. Equivari
 `LaurentSeries`, `AdjoinRoot`, `FreeAlgebra`, `RingQuot`, `IsLeftRegular`, `IsLocalRing`,
 `IsAdicComplete`, `RootDatum`, `RootPairing.Base`, `LinearMap.BilinForm`, `QuadraticMap.PosDef`,
 `Matrix.PosDef`, `Matrix.rank`, `CategoryTheory.Mat_`, `CategoryTheory.Idempotents.Karoubi`,
-`CategoryTheory.MonoidalPreadditive`, `ObjectProperty.FullSubcategory`, `CochainComplex`,
+`CategoryTheory.MonoidalPreadditive`, `CategoryTheory.HasRightDual`,
+`ObjectProperty.FullSubcategory`, `CochainComplex`,
 `HomologicalComplex.monoidalCategory`, `HomologicalComplex.mapBifunctor`, `HomotopyCategory`,
 `HomotopyEquiv`, `Real.cos`.
 
