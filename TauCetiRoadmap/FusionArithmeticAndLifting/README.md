@@ -121,7 +121,7 @@ Construct the rank-two centre comparison and the induced braiding and ribbon str
 
 Source: Ostrik, Fusion categories of rank 2, Main Theorem; EGNO §4.10 after Exercise 4.10.7 surveys the obstruction for n>1.
 
-*Needs:* §§0.1, 0.3, 1.1; PresentationsOfMonoidalCategories §§0.1, 1.1–1.3, 3.1–3.3, 5.1–5.3; ConcreteFusionCategories §§0.1–0.2; PivotalSpherical §§6.7–6.9; BraidedFusionAndModularData §§1.2, 2.3, 3.3, 4.1; TannakianCategories §4.4 for integrality in the symmetric case.
+*Needs:* §§0.1, 0.3, 1.1; PresentationsOfMonoidalCategories §§0.1, 1.1–1.3, 3.1–3.3, 5.1–5.3; ConcreteFusionCategories §§0.1–0.2; PivotalSpherical §§6.7–6.9; Mathlib `CategoryTheory.Center` and its forgetful functor; BraidedFusionAndModularData §§1.2, 2.3, 3.3, 4.1; TannakianCategories §4.4 for integrality in the symmetric case.
 
 ## Layer 3: Witt lifting
 
@@ -182,7 +182,7 @@ TensorMoritaAndCentres §§2.1–2.2 and 3.1–3.3 supplies Morita witnesses and
 
 ### From ConcreteFusionCategories, BraidedFusionAndModularData, PivotalSpherical and TannakianCategories
 
-ConcreteFusionCategories §§0.1–0.2, 1.1–1.3, 3.1–3.3 and 4.1 supplies pointed/Ising examples and the group-theoretical predicate. BraidedFusionAndModularData §§0.1, 0.3, 1.1–1.2, 2.3, 4.1–4.2 supplies centralizers, finite-order twists and the projective-centralization-or-zero dichotomy. PivotalSpherical §§6.3 and 6.7–6.9 supplies canonical structures once pseudo-unitarity is proved and the required nonvanishing. TannakianCategories §4.4 supplies Tannakian/super reductions; a symmetric self-centralizer alone is not Lagrangian.
+ConcreteFusionCategories §§0.1–0.2, 1.1–1.3, 3.1–3.3 and 4.1 supplies pointed/Ising examples and the group-theoretical predicate. BraidedFusionAndModularData §§0.1, 0.3, 1.1–1.2, 2.1–2.3, 3.3, 4.1–4.2 supplies centralizers, S-matrix orthogonality, the Gauss-sum product, finite-order twists and the projective-centralization-or-zero dichotomy. PivotalSpherical §§6.3 and 6.7–6.9 supplies canonical structures once pseudo-unitarity is proved and the required nonvanishing. TannakianCategories §4.4 supplies Tannakian/super reductions; a symmetric self-centralizer alone is not Lagrangian.
 
 ### From FiniteTensorAndExactModuleCategories, DistinguishedObjectsAndQuasiHopfIntegrals and QuasiHopfAlgebrasAndTwists
 

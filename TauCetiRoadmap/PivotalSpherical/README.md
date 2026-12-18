@@ -403,18 +403,26 @@ form using 6.2. The unit object has the positive tautological lift, but the
 negative lift of its underlying object is a distinct simple object; it is
 not excluded from the category.
 
-When C is braided, construct the braiding on this pivotalization with
-underlying map the braiding of C. Verify that it intertwines the
-double-dual comparison maps, using the double-dual tensorator,
-braiding naturality and the monoidal fourth-dual isomorphism.
-Prove both hexagons and make the forgetful functor a faithful braided
-monoidal functor. The spherical pivotal structure yields its ribbon
-twist; prove the comparison of double braidings under forgetting.
-This supplies a finite spherical braided cover for finite-monodromy
-arguments without requiring a pivotal structure on C itself.
+([EGNO] Definition 8.23.6 and the paragraph after it, p. 251, applied
+to the ℤ/2ℤ-action of §7.21, p. 180.) When C is braided, construct the
+braiding on this pivotalization with underlying map the braiding of C.
+First prove that `TauCeti.doubleRightDualFunctor C` is braided for its
+double-dual tensorator. With naturality of the braiding, this makes
+the braiding of C intertwine the double-dual comparison maps and hence
+a morphism of the pivotalization. Prove both hexagons and make the
+forgetful functor a faithful braided monoidal functor. Apply 10.1 to
+the spherical pivotal structure and the finite semisimple, Hom-finite,
+scalar-simple structure established above to obtain its ribbon twist;
+prove the comparison of double braidings under forgetting. This supplies
+a finite spherical braided cover for proofs that twists and double
+braidings have finite order ([EGNO] Theorem 8.18.1), without requiring
+a pivotal structure on C itself.
 
 *Needs:* 6.2 and 6.7; the general pivotalization APIs of the Layer 6 supplier
-contracts; split simple families and scalar endomorphisms from Layer 3.
+contracts; split simple families and scalar endomorphisms from Layer 3;
+for the braided paragraph only, 10.1,
+Mathlib `BraidedCategory` and `Functor.Braided`, and
+`TauCeti.balancedOfBraidedPivotal` of the Layer 10 supplier contracts.
 The abelian structure, classification, sphericality and factor-two identity
 are targets of this subsection.
 
@@ -518,6 +526,7 @@ field-embedding results specified here;
 ### Dependencies
 
 Layers 2 and 3; supplier contracts of Layers 0, 2, 4, 5 and 6; Mathlib `Mat_`.
+The braided paragraph of §6.8 additionally uses Layer 10.
 
 ## Layer 7: `FDRep G` is pivotal and spherical
 
@@ -922,7 +931,9 @@ squared norms and the field-embedding argument on top of those contracts.
   (pivotal and spherical structures, traces); §7.21, pp. 179–183 (global dimension); §1.11, §4.6
   (Deligne product); §§7.9, 7.18, 7.19 (canonical algebra, Hopf bimodules, the Radford
   isomorphism); Theorem 6.2.1 and Lemma 6.2.4 (positive regular element
-  and adjoint dimensions); §7.16, p. 168 (centre Frobenius–Perron dimension).
+  and adjoint dimensions); §7.16, p. 168 (centre Frobenius–Perron dimension);
+  §8.23, Definition 8.23.6 and the following paragraph, p. 251 (braided
+  equivariantization); Theorem 8.18.1 (finite orders of twists and double braidings).
 - [ENO] P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, Ann. of Math. 162 (2005),
   arXiv:math/0203060: Proposition 2.1, Definition 2.2, Theorem 2.3, §2.4, Theorem 2.15,
   Remark 3.1, Propositions 5.4, 8.8, 8.12, 8.23.
