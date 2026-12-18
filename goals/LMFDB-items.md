@@ -313,14 +313,14 @@ the reader could not settle.
 - [ ] `RealAnalyticGeometry.3.2` — §3.2 [R3.2] Coherent Cartan theory from compact generation (fp: ab00c80cee50; needs: RealAnalyticGeometry.3.1, ComplexKahlerGeometry.2.1, ComplexKahlerGeometry.2.2, ComplexKahlerGeometry.2.3, ComplexKahlerGeometry.2.4, ComplexKahlerGeometry.2.5, ComplexKahlerGeometry.3.1, ComplexKahlerGeometry.3.2, ComplexKahlerGeometry.3.3, ComplexKahlerGeometry.3.4, ComplexKahlerGeometry.3.5, ComplexKahlerGeometry.4.1, ComplexKahlerGeometry.4.2, ComplexKahlerGeometry.4.3, ComplexKahlerGeometry.4.4, ComplexKahlerGeometry.4.5)
 
 ## ReductiveGroups
-- [ ] `ReductiveGroups.Layer0` — Layer 0: the functor of points and the three-way dictionary (fp: ac3daeb1e2c8; needs: ModularCurves.0.5, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.1.14, SchemeAndStackFoundations.1.14a, SchemeAndStackFoundations.1.15)
-- [ ] `ReductiveGroups.Layer1` — Layer 1: representations = comodules (fp: 502a55ad6722; needs: ReductiveGroups.Layer0)
-- [ ] `ReductiveGroups.1.1` — §1.1 Rational cohomology and algebraic induction (fp: 67c6599cf4d4; needs: ReductiveGroups.Layer0)
-- [ ] `ReductiveGroups.Layer2` — Layer 2: Lie algebra and the adjoint representation (fp: eeb68fe09351; needs: ReductiveGroups.Layer0, ReductiveGroups.Layer1, ReductiveGroups.1.1)
-- [ ] `ReductiveGroups.3A.5b` — §3A.5b Points with values in a local topological algebra (fp: feed52ca2c45; needs: none)
-- [ ] `ReductiveGroups.3A.5c` — §3A.5c Classical complex points (fp: bf0af9bc6529; needs: ReductiveGroups.3A.5b, SchemeAndStackFoundations.4.12)
-- [ ] `ReductiveGroups.3A.5d` — §3A.5d Smooth charts (fp: 0195e7aba53c; needs: ReductiveGroups.3A.5c, SchemeAndStackFoundations.0.8)
-- [ ] `ReductiveGroups.3A.5e` — §3A.5e The complex Lie group G[ℂ] (fp: 5bb061cf320a; needs: ReductiveGroups.Layer1, ReductiveGroups.1.1, ReductiveGroups.Layer2, ReductiveGroups.3A.5b, ReductiveGroups.3A.5c, ReductiveGroups.3A.5d)
+- [ ] `ReductiveGroups.Layer0` — Layer 0: the functor of points and the three-way dictionary (fp: 81dcaab9d9b9; needs: ModularCurves.0.5, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.1.14, SchemeAndStackFoundations.1.14a, SchemeAndStackFoundations.1.15)
+- [ ] `ReductiveGroups.Layer1` — Layer 1: representations = comodules (fp: 93f15d0a3f22; needs: ReductiveGroups.Layer0)
+- [ ] `ReductiveGroups.1.1` — §1.1 Rational cohomology and algebraic induction (fp: 16f1182d041a; needs: ReductiveGroups.Layer0)
+- [ ] `ReductiveGroups.Layer2` — Layer 2: Lie algebra and the adjoint representation (fp: 02aac260cf51; needs: ReductiveGroups.Layer0, ReductiveGroups.Layer1, ReductiveGroups.1.1)
+- [ ] `ReductiveGroups.3A.5b` — §3A.5b Points with values in a local topological algebra (fp: 11adcc315c02; needs: none)
+- [ ] `ReductiveGroups.3A.5c` — §3A.5c Classical complex points (fp: 6e7c7dd0fd71; needs: ReductiveGroups.3A.5b, SchemeAndStackFoundations.4.12)
+- [ ] `ReductiveGroups.3A.5d` — §3A.5d Smooth charts (fp: 8fbc2c88497e; needs: ReductiveGroups.3A.5c, SchemeAndStackFoundations.0.8)
+- [ ] `ReductiveGroups.3A.5e` — §3A.5e The complex Lie group G[ℂ] (fp: fde01f8b2743; needs: ReductiveGroups.Layer1, ReductiveGroups.1.1, ReductiveGroups.Layer2, ReductiveGroups.3A.5b, ReductiveGroups.3A.5c, ReductiveGroups.3A.5d)
 
 ## ReductiveGroupsPartII
 - [ ] `ReductiveGroupsPartII.RG2.0a.1` — §RG2.0a.1 the functor and its representing algebra (fp: 4e8ca1115c47; needs: ReductiveGroups.Layer0, ModularCurves.0.6)
@@ -744,7 +744,7 @@ the reader could not settle.
 - [ ] `EllipticCurves.7.3` — §7.3 The statement of BSD over ℚ (fp: 1fc1f298393e; needs: EllipticCurves.7.2)
 
 ## EtaleCohomologyFoundations
-- [ ] `EtaleCohomologyFoundations.F.4.0` — §F.4.0 Stable lattices and integral models (fp: 745d1e0a8fbc; needs: none)
+- [ ] `EtaleCohomologyFoundations.F.4.0` — §F.4.0 Stable lattices and integral models (fp: 26acb2488cf4; needs: none)
 
 ## FuchsianOrbifolds
 - [ ] `FuchsianOrbifolds.0.1` — §0.1 Second countability of PSL[2,ℝ] (serves: ModularForms; fp: cf238338c34a; needs: none)
