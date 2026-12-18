@@ -675,9 +675,9 @@ differ from PaperLib's.
 
 ### From TauCetiRoadmap.ElectricalNetworksAndRandomWalks
 
-- §3.1, `TauCetiRoadmap.ElectricalNetworksAndRandomWalks.escapeProb_eq`: on a connected finite
-  network, for `a ≠ z`, the walk from `a` reaches `z` before returning to `a` with probability
-  `1/(c(a) R(a ↔ z))`. Used in §2.1 on `G_S^W`.
+- §3.1, `TauCetiRoadmap.ElectricalNetworksAndRandomWalks.Network.escapeProb_eq`: on a connected
+  finite network, for `a ≠ z`, the walk from `a` reaches `z` before returning to `a` with
+  probability `1/(c(a) R(a ↔ z))`. Used in §2.1 on `G_S^W`.
 
 ### From TauCetiRoadmap.BranchingNumberAndTreePercolation
 
