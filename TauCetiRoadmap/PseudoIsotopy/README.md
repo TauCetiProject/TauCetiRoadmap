@@ -134,8 +134,9 @@ that on each stratum of codimension at most two the stratum is locally the orbit
 p. 24, and the Appendice, §1, Propositions 1 and 1′, to which Cerf refers there), and the local description of the strata of
 Morse functions by the symmetric stratification (Chapter I, §3.2, Lemme 1, p. 26).
 
-*Needs:* CerfTheory §§2.1–2.3, 2.5; HeegaardFloer §1.5 (jet transversality through order three
-and the parametrized birth–death normal form); Mathlib `ContDiffAt.implicitFunction`.
+*Needs:* CerfTheory §§2.1–2.3, 2.5 (with §2.2 the parametrized birth–death normal form and §2.5
+birth–death genericity, the relative jet transversality through order three); Mathlib
+`ContDiffAt.implicitFunction`.
 
 **Checks.**
 - In one variable, `x⁴ + s x² + t x` is the swallowtail unfolding; its bifurcation set in the
@@ -148,9 +149,16 @@ and the parametrized birth–death normal form); Mathlib `ContDiffAt.implicitFun
 
 Prove that a two-parameter family whose restriction to the boundary of the parameter square is
 transverse to the strata of partial spatial jets through order four can be made transverse to them
-on the whole square by a perturbation fixed near that boundary, by the localized polynomial
-perturbations and finite-dimensional Sard argument with which HeegaardFloer §1.5 treats order
-three. Deduce that two-parameter families transverse to the strata of codimension
+on the whole square by a perturbation fixed near that boundary. Route: as in the route of
+CerfTheory §2.5's birth–death genericity, which treats order three, cover the compact part of
+`[0, 1]² × M × [0, 1]` by finitely many jet charts with compact pieces and treat them in turn,
+each perturbation a polynomial in the chart coordinates multiplied by a bump function of the
+space variable and a cutoff of the parameters vanishing near the boundary of the square; here the
+polynomials have degree at most four, and in each chart the universal family over the finite-dimensional
+space of their coefficients is a submersion onto the partial spatial jets through order four, so
+by Sard's theorem (DifferentialGeometry §10.2) almost every small coefficient vector gives a
+family transverse to the strata on that chart's compact piece; transversality on the charts
+already treated persists under the later, smaller perturbations by openness. Deduce that two-parameter families transverse to the strata of codimension
 at most two are dense among families with given generic boundary path, that their singular set in
 the parameter square is a union of fold curves (births and deaths) with isolated swallowtail
 (dovetail) points, curves of double values with isolated triple points and isolated
@@ -159,7 +167,8 @@ intersections, and that every generic path in the square crosses these transvers
 three, p. 22, approximation of k-parameter families by generic ones for `k ≤ 2`, pp. 27–28, and
 the description of generic k-parameter families, pp. 20–31).
 
-*Needs:* §2.1; CerfTheory §§2.4–2.5; HeegaardFloer §1.5 (jet transversality through order three).
+*Needs:* §2.1; CerfTheory §§2.4–2.5 (with §2.5 birth–death genericity, the relative jet
+transversality through order three); DifferentialGeometry §10.2 (Sard).
 
 ### 2.3 Gradient-like fields in families
 
@@ -340,7 +349,8 @@ independence and ordering results, and the semi-local lemmas of Cerf and Hatcher
 the groups `Wh₂`, `Wh₁⁺`, the obstructions Σ and Θ, the realisation map ρ and the
 Hatcher–Wagoner–Igusa exact sequence for `π₀ P(M)` (Layer 4).
 
-It does not own: one-parameter Cerf theory, generic paths, gradient-like fields and the
+It does not own: one-parameter Cerf theory, the parametrized birth–death normal form, relative
+jet transversality through order three, generic paths, gradient-like fields and the
 handle-move theorem (CerfTheory); the Whitehead group, the handle chain complex and the
 s-cobordism theorem (WhiteheadTorsionAndSCobordism); the Steinberg group and `K₂`
 (AlgebraicKTheory), the computation `K₂(ℤ) = ℤ/2` (K2SymbolsBrauer) and Quillen's higher
@@ -367,7 +377,8 @@ manifold with boundary (`TauCeti.instIsManifoldClosedBall`).
 ### From TauCetiRoadmap.CerfTheory
 
 §§1.1–1.3 (triad functions, relative and cornered triads), §§2.1–2.6 (birth–death points, the
-strata of codimension at most one, generic paths, Cerf's one-parameter theorem, lifting of paths
+parametrized birth–death normal form of §2.2, the strata of codimension at most one, generic paths,
+relative jet transversality through order three and birth–death genericity of §2.5, Cerf's one-parameter theorem, lifting of paths
 without critical points), §§3.1–3.4 (gradient-like fields, Morse–Smale data, handle moves and their
 effect along generic paths).
 
@@ -397,14 +408,9 @@ Layer 3 (Quillen K-theory of rings, for `K₃(ℤ[π])`).
 
 §§3.1–3.3 (the diffeomorphism group, smooth families, isotopy extension).
 
-### From TauCetiRoadmap.HeegaardFloer
-
-§1.5 (jet transversality and the parametrized birth–death normal form), extended to order four
-in §2.2.
-
 ### From TauCetiRoadmap.DifferentialGeometry
 
-Layer 3 (flows of vector fields).
+Layer 3 (flows of vector fields), §10.2 (Sard's theorem).
 
 ## References
 
