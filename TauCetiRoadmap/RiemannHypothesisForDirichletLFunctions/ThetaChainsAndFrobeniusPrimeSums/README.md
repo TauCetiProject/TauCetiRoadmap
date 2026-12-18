@@ -896,7 +896,7 @@ Consequently, with 10.4, for every translate `u₀ ∈ A₀` (and so on average 
 
 `Σ_{τ∈Φ_top}Σ_{j=1}^m (ℛ − 𝔐)(a_τ, τ, w_{u₀,j}) ≤ x^{3ε}·( |Φ_top|·a·(1 + m²/k) + m·(B₀ + N_c) )`,
 
-which, at every `u₀ ∈ A₀`, is hypothesis (i) of FrobeniusRestrictedRieszSums §1.9 with `C = 3` (the top weights of ThetaChainsOnDefiniteUnitaryGroups §2.3 satisfy `|a_τ/b − x| ≤ 1`, and
+which, at every `u₀ ∈ A₀`, is hypothesis (i) of FrobeniusRestrictedRieszSums §1.9 with `C = 3` (the top weights of ThetaChainsOnDefiniteUnitaryGroups §2.3b satisfy `|a_τ/b − x| ≤ 1`, and
 the budgets of ThetaChainsOnDefiniteUnitaryGroups §2.1 are `B₀ = f·m·b·x^ε = 2|A|·m·b·x^ε` and `N_c = |𝒯|·k·b·x^{2ε}/|A|²`, the bounds of
 FrobeniusRestrictedRieszSums §1.9 with `f = 2|A|`). The ledger of the exponent: the per-lift error of the
 division inequality is `C·m·(B₀ + N_c)·x^{e_Dε}` (GluedTargetAndDivisionInequality §8.22, from the target bound GluedTargetAndDivisionInequality §§8.20–8.21: Gram and exponent terms, the
@@ -931,7 +931,7 @@ FrobeniusRestrictedRieszSums §1.8 (i)–(iii) (10.6a): `x^{1/2−ε} ≤ m ≤ 
 units of `|Φ_top|·b`; the per-lift errors of size `B₀ = f·m·b·x^ε` that grow linearly in `m` are on the row side (the
 covolume remainder of the step lattices). The total is `x^{O(ε)}·(x/m + m)`, minimal at `m ≈ √x`, of size `x^{1/2 + O(ε)}`.
 
-*NEW* (elementary). [FormalProof] bounds the error terms of 10.4 at every translate by `x^{(e_D + e_L + 3)ε}·ℰ`, where `e_D` is the exponent of the division inequality and `e_L` that of the loss bound (`e_L = 0` in the chain), under size conditions that include `log|W| ≤ (k − 3)·log 2`: `Formalism/SizeWindowBrackets/ErrorFormsWeakWindowsFalse.lean` (`Formalism.LFunctionChainParameters.LErr.ErrText`, `Formalism.LFunctionChainParameters.LErr.CErr`, `Formalism.LFunctionChainParameters.LErr.errorBracketSizeWindows`), `Formalism/SizeWindowBrackets/ChainSlopeWindows/PChain.lean` (`Formalism.LFunctionChainParameters.LChain.errX5at_le`), `Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChTop.lean` (`Deduction.ch_top`). The exponent `(max(e_D, 2) + 1)ε` above is this roadmap's arithmetic. *Needs:* FrobeniusRestrictedRieszSums §1.8, FrobeniusRestrictedRieszSums §1.9, ThetaChainsOnDefiniteUnitaryGroups §2.1, 10.4.
+*NEW* (elementary). [FormalProof] bounds the error terms of 10.4 at every translate by `x^{(e_D + e_L + 3)ε}·ℰ`, where `e_D` is the exponent of the division inequality and `e_L` that of the loss bound (`e_L = 0` in the chain), under size conditions that include `log|W| ≤ (k − 3)·log 2`: `Formalism/SizeWindowBrackets/ErrorFormsWeakWindowsFalse.lean` (`Formalism.LFunctionChainParameters.LErr.ErrText`, `Formalism.LFunctionChainParameters.LErr.CErr`, `Formalism.LFunctionChainParameters.LErr.errorBracketSizeWindows`), `Formalism/SizeWindowBrackets/ChainSlopeWindows/PChain.lean` (`Formalism.LFunctionChainParameters.LChain.errX5at_le`), `Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChTop.lean` (`Deduction.ch_top`). The exponent `(max(e_D, 2) + 1)ε` above is this roadmap's arithmetic. *Needs:* FrobeniusRestrictedRieszSums §1.8, FrobeniusRestrictedRieszSums §1.9, ThetaChainsOnDefiniteUnitaryGroups §2.1, ThetaChainsOnDefiniteUnitaryGroups §2.3b, 10.4.
 
 ### 10.6 Explicit parameters
 
