@@ -135,9 +135,8 @@ Prove the dictionary.
   `g : OnePoint ℂ → OnePoint ℂ` with `g z = P(z)/Q(z)` whenever `Q(z) ≠ 0`.
 - For a rational map `f` of positive degree, the local degree of `f` at `z` is the number `e_f(z)`
   of ArithmeticDynamics §2.23a, and `z` occurs in the multiset `criticalPoints` of
-  ArithmeticDynamics §0.31 with multiplicity `e_f(z) − 1`. So a rational map of degree `d ≥ 1` has
-  `2d − 2` critical points counted with multiplicity. The multiplier of ArithmeticDynamics §0.33 at
-  a fixed point is the chart derivative of the Conventions.
+  ArithmeticDynamics §0.31 with multiplicity `e_f(z) − 1`. The multiplier of ArithmeticDynamics
+  §0.33 at a fixed point is the chart derivative of the Conventions.
 - The Fatou set of `F` on `ℙ ℂ (Fin 2 → ℂ)` in the sense of ArithmeticDynamics §2.18 is the image
   under `e` of the Fatou set of its sphere map, and the Fatou components and the predicates of
   ArithmeticDynamics §2.28a correspond: `e` is a homeomorphism of compact Hausdorff spaces, hence a
@@ -156,24 +155,26 @@ Prove the dictionary.
   `0` and `∞`, each of local degree 2: `2d − 2 = 2`.
 - `P = 1`, `Q = X²`: the sphere map sends `0` to `∞` and `∞` to `0`, and both are critical. A
   test for critical points by the vanishing of the derivative on `ℂ` alone finds neither.
-- `P = X`, `Q = X` are not coprime; the formula applied to them would send `0` to `∞`, while the
-  identity map is the sphere map of `P = X`, `Q = 1`.
+- `P = X²`, `Q = X` are not coprime; the formula applied to them would send the root `0` of `Q`
+  to `∞`, while the identity map, the sphere map of the reduced pair `P = X`, `Q = 1`, sends `0`
+  to `0`.
 - The constant map `∞` is the sphere map of the class of `P = 1`, `Q = 0` in `RationalMap ℂ`,
   of degree `0`; it has no image in `RatFunc ℂ`, which is why the formula assumes `Q ≠ 0`.
 
 ### 0.2 Proper holomorphic maps between domains
 
-Let `U`, `V` be domains of the sphere and `g` holomorphic on `U` with `g(U) ⊆ V`. The map
-`g : U → V` is *proper* when the restriction `U → V` is Mathlib's `IsProperMap`: it is
-continuous, and preimages of compact subsets of `V` are compact. Prove the following
-(Milnor, *Introductory Lectures*, Appendix E, for the notion; the statements are those of Tau
-Ceti's degree theory for proper maps, specialized to domains).
+Let `U`, `V` be domains of the sphere and `g` a nonconstant holomorphic map on `U` with
+`g(U) ⊆ V`. The map `g : U → V` is *proper* when the restriction `U → V` is Mathlib's
+`IsProperMap`: it is continuous, and preimages of compact subsets of `V` are compact. Prove the
+following (Milnor, *Introductory Lectures*, Appendix E, for the notion; the statements are those
+of Tau Ceti's degree theory for proper maps, specialized to domains).
 
-- **Degree.** A proper holomorphic `g : U → V` is not constant, is surjective and has finite
-  fibres, and the number `∑_{g(z) = w} localMultiplicity g z` is the same for every `w ∈ V`.
-  This number is the *degree* of `g : U → V`; it is positive. This is Tau Ceti's
+- **Degree.** A proper holomorphic `g : U → V` is surjective and has finite fibres, and the
+  number `∑_{g(z) = w} localMultiplicity g z` is the same for every `w ∈ V`. This number is the
+  *degree* of `g : U → V`; it is positive. This is Tau Ceti's
   `TauCeti.RiemannSurface.isLocallyConstant_fiberMultiplicitySum_of_isProperMap` on the
-  connected `V`.
+  connected `V`. When `U` is not the whole sphere, a constant map `U → V` is never proper, so
+  the hypothesis that `g` is nonconstant matters only for `U = OnePoint ℂ`.
 - **Boundary criterion.** A holomorphic `g : U → V` is proper if and only if for every sequence
   `z_n` in `U` that eventually leaves every compact subset of `U`, the sequence `g(z_n)`
   eventually leaves every compact subset of `V`.
@@ -203,6 +204,8 @@ Ceti's degree theory for proper maps, specialized to domains).
 - `z ↦ z²` from `𝔻` to `𝔻` is proper of degree 2: the fibre over `0` is the single point `0`
   of local degree 2. Counting points of the fibre without multiplicity gives `1` there and `2`
   elsewhere.
+- `U = V = OnePoint ℂ` and `g` the constant `0`: `g` is proper, since `U` is compact, but it is
+  not surjective and every fibre sum is `0`. The degree item needs `g` nonconstant.
 - `z ↦ z²` from `𝔻 ∖ {0}` to itself is proper without critical points, a covering of degree 2
   that is not injective: the target is not simply connected.
 - The inclusion of `𝔻` into `ℂ` is holomorphic, injective and not proper, and it is not
@@ -236,15 +239,16 @@ A domain `U` of the sphere is *hyperbolic* when its complement has at least thre
   exactly one holomorphic `g̃ : W → 𝔻` with `π ∘ g̃ = g` and `g̃(w₀) = z₀`. A holomorphic map
   `g : U → U′` between hyperbolic domains with coverings `π`, `π′` lifts to a holomorphic
   `G : 𝔻 → 𝔻` with `π′ ∘ G = g ∘ π`, unique once `G(0)` is chosen in the fibre.
-- **Deck group.** The holomorphic automorphisms `A` of `𝔻` with `π ∘ A = π` form a group
-  `Γ_π` acting freely, and `π(z) = π(z′)` if and only if `z′ = A z` for some `A ∈ Γ_π`. The
-  domain `U` is simply connected if and only if `Γ_π` is trivial, and then `π` is a
-  biholomorphism.
+- **Deck group.** The holomorphic automorphisms `A` of `𝔻` with `π ∘ A = π` form the deck group
+  `Γ_π`. For `π = m⁻¹ ∘ F` as in the construction it is the deck group of the pointed cover `F`,
+  which ConformalMappingPartII §1.6 describes: it acts freely, and `π(z) = π(z′)` exactly when
+  `z′ = A z` for some `A ∈ Γ_π`. Prove that `U` is simply connected if and only if `Γ_π` is
+  trivial, and that `π` is then a biholomorphism.
 - A domain of the sphere whose complement has at most two points is the sphere, or is carried
   by a Möbius map onto `ℂ` or `ℂ ∖ {0}`; it is not hyperbolic. Every
   holomorphic map from `ℂ` to a hyperbolic domain is constant (Liouville, after lifting to `𝔻`).
 
-*Needs:* ConformalMappingPartII §§1.1, 1.2; Tau Ceti `TauCeti.PointedCover`,
+*Needs:* ConformalMappingPartII §§1.1, 1.2, 1.6; Tau Ceti `TauCeti.PointedCover`,
 `TauCeti.PointedCover.isCoveringMap_coverMap`,
 `TauCeti.PointedCover.existsUnique_eqOn_comp_const_mul`,
 `TauCeti.PointedCover.exists_differentiableOn_lift`, `OnePoint.instContMDiffConstSMul`; Mathlib
@@ -295,7 +299,7 @@ the continuity of the ratio `|G′(a)|(1 − |a|²)/(1 − |G(a)|²) < 1` on a c
 
 *Needs:* §1.1; ConformalMappingPartII §§1.3, 1.4, 1.5; Tau Ceti `TauCeti.hyperbolicDist`,
 `TauCeti.pseudoHyperbolicExpr_map_le_unitDisc`, `TauCeti.norm_deriv_div_one_sub_norm_sq_le`,
-the Poincaré metric space `PoincareDisc.instMetricSpace`.
+the Poincaré metric space `TauCeti.PoincareDisc.instMetricSpace`.
 
 **Checks.**
 
@@ -335,15 +339,17 @@ Route: the family omits three points, so it is normal by ArithmeticDynamics §2.
 
 **Checks.**
 
-- `U = 𝔻`: the ball of hyperbolic radius `r` about `z` has Euclidean diameter at most
-  `2 tanh(r)(1 − |z|²)`, which tends to `0` as `|z| → 1`.
+- `U = 𝔻`: the ball of hyperbolic radius `r` about `z` is a Euclidean disc of diameter
+  `2 tanh(r)(1 − |z|²)/(1 − tanh²(r)|z|²)`, hence at most `sinh(2r)(1 − |z|²)`, which tends to
+  `0` as `|z| → 1`. For `z = 1/2` and `tanh r = 1/2` it meets `ℝ` in `[0, 4/5]`, of length `0.8`,
+  more than `2 tanh(r)(1 − |z|²) = 0.75`.
 - `g_n(z) = z/(n + 1)` on `𝔻` converges to the constant `0 ∈ 𝔻`: a constant limit may lie in
   `U`. `g_n(z) = (z + 1 − 1/n)/(1 + (1 − 1/n) z)` converges to the constant `1` in the
   boundary.
 
 ### Dependencies
 
-Layer 1 uses ConformalMappingPartII §§1.1 to 1.5, ArithmeticDynamics §2.8 and Tau Ceti's
+Layer 1 uses ConformalMappingPartII §§1.1 to 1.6, ArithmeticDynamics §2.8 and Tau Ceti's
 Poincaré disc.
 
 ## Layer 2: iteration on a hyperbolic domain
@@ -491,7 +497,9 @@ it is closed in `U′`, since a limit `w ∈ U′` of points `f(z_n)` with `z_n 
 Properness follows from §0.2 because `U` is a component of `f⁻¹(f(U))`.
 
 *Needs:* §§0.1, 0.2; ArithmeticDynamics §§2.18, 2.28, 2.28a, 2.47; Mathlib
-`connectedComponentIn`, `IsPreconnected.subset_connectedComponentIn`.
+`connectedComponentIn`, `IsPreconnected.subset_connectedComponentIn`; Tau Ceti
+`TauCeti.RiemannSurface.FiniteHolomorphicMap.ramificationDegree_eq_two_mul_degree_sub_two`,
+`TauCeti.RiemannSurface.FiniteHolomorphicMap.ofMDifferentiable`.
 
 **Checks.**
 
@@ -506,7 +514,8 @@ Properness follows from §0.2 because `U` is a component of `f⁻¹(f(U))`.
 ### 3.2 Limit functions on a wandering component
 
 Let `U` be a wandering Fatou component of `f`. Prove (Zakeri, §2, first paragraph of the proof of
-Baker's lemma):
+Baker's lemma, for the constancy of the limits; that the constant lies in `J` is shown by the route
+below):
 
 - If a subsequence `f^[n_j]`, `n_j → ∞`, converges uniformly on compact subsets of `U`, the
   limit is a constant, and the constant belongs to `J`.
@@ -580,7 +589,7 @@ map, including a fixed point at `∞`, are obtained in a chart.
 
 ### 4.1 Koenigs linearization
 
-Prove (Milnor, *Introductory Lectures*, Theorem 6.1 and Corollaries 6.4 and 6.5):
+Prove (Milnor, *Introductory Lectures*, Theorem 6.1, Remark 6.2 and Corollaries 6.4 and 6.5):
 
 - If `0 < |λ| < 1` or `|λ| > 1`, there is a local coordinate `φ` with
   `φ(g(z)) = λ φ(z)` for all `z` near `0`, and any two such coordinates differ by a nonzero
@@ -610,7 +619,10 @@ Prove (Milnor, *Introductory Lectures*, Theorem 6.7): if `g(z) = a zⁿ + a_{n+1
 with `n ≥ 2` and `a ≠ 0`, there is a local coordinate `φ` with `φ(g(z)) = φ(z)ⁿ` near `0`, and
 any two such coordinates differ by a factor that is an `(n − 1)`-st root of unity. For a
 rational map `f` with a superattracting fixed point `ẑ`, the function `|φ|` extends uniquely
-to a continuous function on the basin of `ẑ` with `|φ(f(z))| = |φ(z)|ⁿ`.
+to a continuous function on the basin of `ẑ` with `|φ(f(z))| = |φ(z)|ⁿ`: the extension is
+`|φ(z)| = |φ(f^[k](z))|^(n^(−k))` for any `k` such that `f^[k](z)` lies in a neighbourhood of `ẑ`
+mapped into itself by `f` on which `φ` is defined, and the functional equation makes this
+independent of `k`.
 
 For the polynomial `z^d + c` and the fixed point `∞`, the coordinate normalized by
 `φ(z)/z → 1` is the Böttcher coordinate `φ_c` of ArithmeticDynamics §3.18, which is consumed
@@ -667,12 +679,15 @@ Theorem 7.2, Corollary 7.3, Lemma 7.6):
 
 ### 4.4 Fatou coordinates
 
-Let `P` be an attracting petal of `g(z) = z + a z^(n+1) + ⋯`. Prove (Milnor, *Introductory
+Let `P` be an attracting petal of `g(z) = z + a z^(n+1) + ⋯` that contains a sector
+`{z : 0 < |z| < ε, |arg(z/v)| < δ}`, with `ε, δ > 0`, about a vector `v` in an attracting
+direction (`n a vⁿ < 0`), as the petals of §4.3 can be chosen. Prove (Milnor, *Introductory
 Lectures*, Theorem 7.7, Lemma 7.8 and Corollary 7.9):
 
 - There is an injective holomorphic `α : P → ℂ` with `α(g(z)) = α(z) + 1` for all `z ∈ P`, and
-  any two such maps differ by an additive constant. The image `α(P)` contains a right half-plane
-  `{Re w > c}`.
+  any two such maps differ by an additive constant: the quotient of `P` by `z ∼ g(z)` is the
+  cylinder `ℂ/ℤ`. In every attracting direction there is such a petal whose image `α(P)`
+  contains a right half-plane `{Re w > c}`.
 - For a rational map `f` with a fixed point at which `f(z) = z + a (z − z₀)^(n+1) + ⋯` in a
   chart, and the *basin of the petal* `Ω = {z : f^[k](z) ∈ P for some k}`, the map `α` extends
   uniquely to a holomorphic `α : Ω → ℂ` with `α ∘ f = α + 1`; it is surjective.
@@ -681,7 +696,18 @@ Lectures*, Theorem 7.7, Lemma 7.8 and Corollary 7.9):
 
 **Checks.**
 
-- `g(z) = z/(1 + z)`, `P = {|z − r| < r}`: `α(z) = 1/z` satisfies `α(g(z)) = α(z) + 1`.
+- `g(z) = z/(1 + z)`, `P = {|z − r| < r}` with small `r > 0`: `α(z) = 1/z` satisfies
+  `α(g(z)) = α(z) + 1` and maps `P` onto the half-plane `Re w > 1/(2r)`. The sector
+  `{0 < |z| < r, |arg z| < π/4}` is also an attracting petal about the attracting direction `1`,
+  and `α` maps it onto `{|w| > 1/r, |arg w| < π/4}`, which contains no right half-plane: the
+  half-plane needs a suitable petal.
+- The sector hypothesis is needed. For the same `g` and `W = {u + iv : u > R, |v| < 1 − 1/u}`
+  with `R` large, `P = {1/w : w ∈ W}` is an attracting petal, since `1 − 1/u < 1 − 1/(u + 1)`
+  puts the closure of `W` translated by `1` inside `W`, and it contains no sector at `0`. Here
+  `α = 1/z` maps `P` into the strip `|Im w| < 1`; `α + 10⁻⁴ sin(2πα)` is a second injective
+  solution, not `α` plus a constant (on the convex `W` the derivative of `w + 10⁻⁴ sin(2πw)`
+  has positive real part); and the extension of `α` to the basin of `P` takes values in the strip,
+  so it is not surjective.
 - `α` is unique only up to a constant: `1/z + 5` also satisfies the equation.
 - Without injectivity uniqueness fails: `1/z + sin(2π/z)` satisfies the same equation on the
   petal.
@@ -699,23 +725,26 @@ the Fatou components that contain an attracting petal at a point of `O`. Prove (
 
 - The basin of an attracting cycle is open and contained in `F`, its boundary is contained in
   `J`, and it is a union of Fatou components. Every repelling cycle and every parabolic cycle
-  is contained in `J`. The basin of an attracting petal is a union of Fatou components, and the
-  parabolic point is in the boundary of each of its petals' components.
+  is contained in `J`. The basin of an attracting petal as in §4.4 is a union of Fatou
+  components, and the parabolic point is in the boundary of each of its petals' components.
 - The immediate basin of an attracting cycle has exactly `m` components, permuted cyclically,
   and each is a periodic Fatou component of period `m`. The immediate basin of a parabolic
   cycle with `n` attracting petals at each point has `nm` components, each periodic of period
   dividing `qm`.
 - **Critical points.** The immediate basin of every attracting cycle contains a critical point
-  of `f`, and so does the immediate basin of every parabolic cycle. For an attracting fixed
-  point with multiplier `λ ≠ 0` there is a largest disc `D(0, r)` to which the inverse of the
-  Koenigs coordinate extends holomorphically, and the boundary of its image contains a critical
-  point of `f`.
+  of `f`, and so does the immediate basin of every parabolic cycle. More precisely, for a
+  parabolic cycle every Fatou component `U` that contains an attracting petal at a point of `O`
+  contains a critical point of `f^[qm]`, so one of the components `U, f(U), …, f^[qm−1](U)`
+  contains a critical point of `f`. For an attracting fixed point with multiplier `λ ≠ 0` there
+  is a largest disc `D(0, r)` to which the inverse of the Koenigs coordinate extends
+  holomorphically, and the boundary of its image contains a critical point of `f`.
 
 Route for critical points: a local inverse of the Koenigs coordinate, or of the Fatou
 coordinate on a right half-plane, is continued along radii, or along horizontal lines to the
 left; if no critical point obstructs the continuation it defines a nonconstant holomorphic map
-from `ℂ` into the immediate basin, which is hyperbolic, contradicting §1.1. The case of a cycle
-follows from the case of a fixed point of an iterate and the chain rule.
+from `ℂ` into the Fatou component of the fixed point or of the petal, which is hyperbolic,
+contradicting §1.1. The case of a cycle follows from the case of a fixed point of an iterate and
+the chain rule.
 
 *Needs:* §§1.1, 3.1, 4.1, 4.3, 4.4; ArithmeticDynamics §§2.14, 2.18, 2.23a, 2.28, 2.47.
 
@@ -727,6 +756,11 @@ follows from the case of a fixed point of an iterate and the chain rule.
   critical point `0` lies in its immediate basin and its orbit increases to `1/2`.
 - `z ↦ z² − 1`: the attracting cycle `{0, −1}` has period 2 and its immediate basin has two
   components; the critical point `0` is on the cycle.
+- `z ↦ z + z³` has the parabolic fixed point `0` with two petals, along `iℝ₊` and `−iℝ₊`. They
+  lie in two different components, each mapped into itself: complex conjugation exchanges them,
+  a component containing both would meet `ℝ`, and every real `x ≠ 0` has `|x + x³| > |x|` and
+  escapes to `∞`. The critical points `±i/√3` lie one in each, so the per-component statement is
+  stronger than one critical point for the whole immediate basin.
 - A Möbius map such as `z ↦ z/2` has an attracting fixed point whose basin `ℂ` contains no
   critical point: the hypothesis `d ≥ 2` is needed, and the basin `ℂ` is not hyperbolic.
 
@@ -741,7 +775,8 @@ Let `f` be a rational map of degree `d ≥ 2`. Prove (Milnor, *Introductory Lect
 - Hence `f` has at most `6d − 6` cycles that are not repelling.
 
 Route: immediate basins of distinct attracting or parabolic cycles are disjoint and each
-contains a critical point (§4.5), and there are at most `2d − 2` critical points (§0.1). For
+contains a critical point (§4.5), and there are at most `2d − 2` critical points (Tau Ceti's
+`TauCeti.RiemannSurface.FiniteHolomorphicMap.ramificationDegree_eq_two_mul_degree_sub_two`). For
 the second item write `f = P/Q` and perturb in the family
 `f_t = ((1 − t) P + t X^d)/((1 − t) Q + t)`: each indifferent cycle with multiplier other than
 `1` continues holomorphically in `t` near `0` by the implicit function theorem, with multiplier
@@ -750,7 +785,9 @@ the second item write `f = P/Q` and perturb in the family
 are attracting for `f_t`, and the first item applies to `f_t`.
 
 *Needs:* §§0.1, 4.5; ArithmeticDynamics §§2.14, 2.23a; Mathlib
-`AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`.
+`AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`; Tau Ceti
+`TauCeti.RiemannSurface.FiniteHolomorphicMap.ramificationDegree_eq_two_mul_degree_sub_two`,
+`TauCeti.RiemannSurface.FiniteHolomorphicMap.ofMDifferentiable`.
 
 **Checks.**
 
@@ -798,7 +835,9 @@ Throughout this layer `f` is a rational map of degree `d ≥ 2`, `U` is a Fatou 
 
 ### 5.1 The five types
 
-Define five predicates on the pair `(U, p)`.
+Define five predicates on the pair `(U, p)` (Milnor, *Introductory Lectures*, Theorem 13.1 and
+the description of periodic components after its proof; Lemma 8.1 and the definition after it for
+Siegel discs; the definition opening §12 for Herman rings).
 
 - **Attracting.** There is `x₀ ∈ U` with `g(x₀) = x₀`, multiplier `λ` with `0 < |λ| < 1`, and
   `g^[n](z) → x₀` for every `z ∈ U`.
@@ -836,9 +875,11 @@ Prove the basic API.
 - The Blaschke product `z ↦ z (z − 1/2)/(1 − z/2)` maps `𝔻` to itself with the fixed point
   `0` of multiplier `−1/2`: `(𝔻, 1)` is attracting with `0 < |λ| < 1`.
 - For a Siegel disc `(U, p)` with rotation number `t`, the pair `(U, 2p)` is a Siegel disc with
-  rotation number `2t`, again irrational. The rotation number is determined only up to sign
-  and integers: `w ↦ 1/w̄` composed with conjugation is not holomorphic, but `h` and `r/h`
-  on a Herman ring conjugate `g` to the rotations by `t` and `−t`.
+  rotation number `2t`, again irrational. For a Siegel disc the rotation number is determined
+  modulo integers: two choices of `h` differ by an automorphism of `𝔻` that commutes with an
+  irrational rotation, hence fixes `0` and is itself a rotation. For a Herman ring it is
+  determined only up to sign and integers: `h` and `r/h` both map `U` onto `{1 < |w| < r}` and
+  conjugate `g` to the rotations by `t` and `−t`.
 
 ### 5.2 The classification
 
@@ -958,14 +999,18 @@ The following belong elsewhere.
   omitting three values; §§2.14 and 2.23a own multipliers of cycles and their classes; §3.18
   owns the Böttcher coordinate of `z^d + c` at `∞` and external rays. None of these is stated
   again here.
-- ConformalMappingPartII §§1.1 to 1.5 own the holomorphic universal covering of a plane domain
-  omitting two points, its uniqueness and lifting property, and the conformal radius. Layer 1
-  transports them to domains of the sphere and builds the distance; it does not construct a
-  covering.
+- ConformalMappingPartII §§1.1 to 1.6 own the holomorphic universal covering of a plane domain
+  omitting two points, its uniqueness and lifting property, the conformal radius and the deck
+  group of the covering. Layer 1 transports them to domains of the sphere and builds the
+  distance; it does not construct a covering.
 - The Poincaré distance of the unit disc, the Schwarz–Pick lemma in the disc and the
   classification of disc automorphisms are in Tau Ceti. Julia's lemma, the Julia–Wolff–
   Carathéodory theorem and the Denjoy–Wolff theorem for self-maps of the disc are not used: the
   boundary fixed point of §2.2 is obtained from the extension of the map across the boundary.
+- The count of the critical points of a rational map of degree `d ≥ 1`, `2d − 2` with
+  multiplicity, is in Tau Ceti:
+  `TauCeti.RiemannSurface.FiniteHolomorphicMap.ramificationDegree_eq_two_mul_degree_sub_two`
+  applied to `TauCeti.RiemannSurface.FiniteHolomorphicMap.ofMDifferentiable`.
 - The nonexistence of wandering components, the bound on the number of cycles of Herman rings
   and every statement proved by quasiconformal deformation belong to
   QuasiconformalDeformationsOfRationalMaps.
@@ -995,12 +1040,12 @@ The following belong elsewhere.
   `Mathlib/AlgebraicTopology/FundamentalGroupoid/SimplyConnected.lean`: `IsSimplyConnected`.
 - `Mathlib/Geometry/Manifold/MFDeriv/Defs.lean`: `MDifferentiable`, `MDifferentiableOn`.
 - `Mathlib/Analysis/Analytic/Order.lean`: `analyticOrderAt`.
-  `Mathlib/Analysis/Analytic/Uniqueness.lean`:
+  `Mathlib/Analysis/Analytic/IsolatedZeros.lean`:
   `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`.
 - `Mathlib/Analysis/Complex/LocallyUniformLimit.lean`:
   `TendstoLocallyUniformlyOn.differentiableOn`.
 - `Mathlib/Analysis/Complex/Liouville.lean`: `Differentiable.apply_eq_apply_of_bounded`.
-- `Mathlib/FieldTheory/RatFunc/Basic.lean`: `RatFunc`.
+- `Mathlib/FieldTheory/RatFunc/Defs.lean`: `RatFunc`.
 
 ### From Tau Ceti
 
@@ -1015,7 +1060,14 @@ All paths are relative to the Tau Ceti repository.
   `TauCeti.RiemannSurface.localMultiplicity_eq_one_iff_isLocalDiffeomorphAt`.
   `TauCeti/Analysis/Complex/RiemannSurface/Degree.lean`: `TauCeti.RiemannSurface.degree`,
   `TauCeti.RiemannSurface.fiberMultiplicitySum`,
-  `TauCeti.RiemannSurface.isLocallyConstant_fiberMultiplicitySum_of_isProperMap`.
+  `TauCeti.RiemannSurface.isLocallyConstant_fiberMultiplicitySum_of_isProperMap`,
+  `TauCeti.RiemannSurface.FiniteHolomorphicMap.ofMDifferentiable`, a holomorphic map of a compact
+  connected Riemann surface taking two values as a finite holomorphic map.
+  `TauCeti/Analysis/Complex/RiemannSurface/Ramification.lean`:
+  `TauCeti.RiemannSurface.ramificationDegree`, the sum of `localMultiplicity f z − 1` over all `z`.
+  `TauCeti/Analysis/Complex/RiemannSurface/Differential/Canonical/Degree.lean`:
+  `TauCeti.RiemannSurface.FiniteHolomorphicMap.ramificationDegree_eq_two_mul_degree_sub_two`, a
+  finite holomorphic self-map of the sphere has ramification degree `2 deg f − 2`.
   `TauCeti/Analysis/Complex/RiemannSurface/OpenMapping.lean`:
   `TauCeti.RiemannSurface.isOpenMap_of_forall_not_eventuallyConst`.
 - `TauCeti/Analysis/Complex/RiemannSurface/RationalFunction.lean`:
@@ -1033,7 +1085,7 @@ All paths are relative to the Tau Ceti repository.
   `TauCeti/Analysis/Complex/Conformal/SchwarzPick/Derivative.lean`:
   `TauCeti.norm_deriv_div_one_sub_norm_sq_le`.
   `TauCeti/Analysis/Complex/Conformal/Poincare/MetricSpace.lean`:
-  `PoincareDisc.instMetricSpace`.
+  `TauCeti.PoincareDisc.instMetricSpace`.
   `TauCeti/Analysis/Complex/Conformal/UnitDisc/Automorphism/Classification.lean`:
   `TauCeti.exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv`, every holomorphic
   automorphism of `𝔻` is `z ↦ u (z − a)/(1 − ā z)` with `|u| = 1` and `|a| < 1`.
@@ -1066,7 +1118,8 @@ All paths are relative to the Tau Ceti repository.
   `PointedCover Ω a` exists. §1.2: its uniqueness up to rotation and the lifting of holomorphic
   maps of the disc. §1.3: the conformal radius `R(Ω, a) = |F′(0)|`. §1.4: `|φ′(0)| ≤ R(Ω, a)`
   for holomorphic `φ : 𝔻 → Ω` with `φ(0) = a`, with equality exactly for coverings. §1.5:
-  monotonicity of the conformal radius.
+  monotonicity of the conformal radius. §1.6: the deck transformations of a pointed cover are
+  holomorphic automorphisms of `𝔻` acting freely, with quotient `Ω`.
 
 ## References
 
@@ -1085,12 +1138,14 @@ All paths are relative to the Tau Ceti repository.
   Lemma 6.11.
 - J. Milnor, *Dynamics in One Complex Variable: Introductory Lectures*, Stony Brook IMS
   preprint 1990/5, [arXiv:math/9201272](https://arxiv.org/abs/math/9201272). Locators in this
-  roadmap refer to this version: §2 (Lemmas 2.2 and 2.4, Theorem 2.5); §3 (Theorem 3.3,
-  Lemma 3.4); §4 (Theorem 4.3, Addendum 4.4, Lemmas 4.5 and 4.6); §6 (Theorems 6.1, 6.6, 6.7);
-  §7 (Theorem 7.2, Lemma 7.6, Theorem 7.7, Corollaries 7.9 and 7.10); §8 (Lemma 8.1); §10
-  (Theorem 10.1, Lemmas 10.2 to 10.6); §11 (Corollary 11.4); §12 (Lemma 12.7); §13
-  (Theorem 13.1, Lemma 13.2, Corollary 13.3). The third edition (Annals of Mathematics Studies
-  160, Princeton University Press, 2006) has the same statements under a different numbering.
+  roadmap refer to this version: §2 (Lemmas 2.2 and 2.4, Theorem 2.5, Remark 2.6); §3
+  (Theorem 3.3, Lemma 3.4); §4 (Theorem 4.3, Addendum 4.4, Lemmas 4.5 and 4.6); §6 (Theorem 6.1,
+  Remark 6.2, Corollaries 6.4 and 6.5, Theorems 6.6 and 6.7); §7 (Theorem 7.2, Corollary 7.3,
+  Lemma 7.6, Theorem 7.7, Lemma 7.8, Corollaries 7.9 and 7.10); §8 (Lemma 8.1 and the definition
+  after it); §10 (Theorem 10.1, Lemmas 10.2 to 10.6); §11 (Corollary 11.4); §12 (the definition
+  at its opening, Lemma 12.7); §13 (Theorem 13.1 and the discussion after its proof, Lemma 13.2,
+  Corollary 13.3); Appendix E. The third edition (Annals of Mathematics Studies 160, Princeton
+  University Press, 2006) has the same statements under a different numbering.
 - S. Zakeri, *Sullivan's proof of Fatou's no wandering domain conjecture*, notes, 2002,
   [zakerimath.com/notes/wander.pdf](https://zakerimath.com/notes/wander.pdf): §1 (set up), §2
   (Baker's lemma and the limit functions).
@@ -1111,3 +1166,13 @@ All paths are relative to the Tau Ceti repository.
   sequence of iterates has a subsequence converging locally uniformly for the spherical
   metric. Coordinate with its authors before integrating code, as required by the repository's
   contribution rules; it is not a dependency of these targets.
+- [lean-CKMA](https://github.com/bjbraams/lean-CKMA) by Bastiaan Braams (Apache-2.0; read at
+  commit `830a650`, on Lean `v4.36.0`) proves the local statements of §§4.1 and 4.2 without
+  `sorry`: in `CKMA/Dynamics/Complex/Linearization/Koenigs.lean` the Koenigs coordinate at an
+  attracting and at a repelling fixed point and its uniqueness once normalized
+  (`CKMA.exists_koenigsCoordinate_of_norm_lt_one`, `CKMA.exists_koenigsCoordinate_of_norm_gt_one`,
+  `CKMA.koenigsCoordinate_eventuallyEq_of_analyticAt`), and in
+  `CKMA/Dynamics/Complex/Linearization/Boettcher.lean` the Böttcher coordinate at a
+  superattracting fixed point and its uniqueness up to an `(n − 1)`-st root of unity
+  (`CKMA.exists_boettcherCoordinate_of_analyticAt`, `CKMA.boettcherCoordinate_eq_mul_unity`).
+  Coordinate with its author before integrating code; it is not a dependency of these targets.
