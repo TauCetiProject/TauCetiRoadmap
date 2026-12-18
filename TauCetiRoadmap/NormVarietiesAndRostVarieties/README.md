@@ -140,10 +140,8 @@ Prove:
 * **Equivariant transfer.** Let `k` have characteristic zero and contain `μ_ℓ`, let `i ≥ 1` and
   let `G = μ_ℓ^i`, of rank equal to the index `i`. If `X` and `Y` are smooth projective
   `G`-varieties of dimension `d = ℓ^i − 1` that are `G`-fixed point equivalent, then `X` is a
-  `ν_i`-variety if and only if `Y` is. (HW, Corollary 8.17.) The supplier states this for
-  `k ⊆ ℂ`; it is applied over a finitely generated subfield of definition of `X`, `Y`, the
-  actions and the fixed points, embedded in `ℂ`, `s_d` being unchanged by extension of the base
-  field.
+  `ν_i`-variety if and only if `Y` is. (HW, Corollary 8.17, over every field of characteristic
+  zero by AlgebraicCobordismAndDegreeFormulas §4.3.)
 
 *Needs:* AlgebraicCobordismAndDegreeFormulas §§3.2, 3.3, 4.3; SchemeAndStackFoundations §§5.1,
 5.3, 5.4.
@@ -519,11 +517,9 @@ The proof applies the higher degree formula to `f` and the tower of partial prod
 of the generic fibre of each step has degree divisible by `ℓ`, so `t_{d,r}(W) = deg(f)
 t_{d,r}(X)` in `𝔽_ℓ`. The generalized degree formula for `g` gives `t_{d,r}(W) = deg(g)
 t_{d,r}(Y)`, fixed point equivalence gives `t_{d,r}(Y) = m · t_{d,r}(X)`, and (3) gives
-`t_{d,r}(X) ≠ 0`. Hence `deg(f) = m · deg(g) ≠ 0` in `𝔽_ℓ`. The equality for fixed point
-equivalent varieties is stated in AlgebraicCobordismAndDegreeFormulas §4.3 over subfields of `ℂ`;
-it is applied to models of `X`, `Y`, the actions and the fixed points over a finitely generated
-subfield of `k` containing `μ_ℓ`, embedded in `ℂ`, the classes in the Lazard ring and hence the
-numbers `t_{d,r}` being unchanged by extension of the base field.
+`t_{d,r}(X) ≠ 0`. Hence `deg(f) = m · deg(g) ≠ 0` in `𝔽_ℓ`. The equality of `t_{d,r}` for fixed
+point equivalent varieties over every field of characteristic zero is
+AlgebraicCobordismAndDegreeFormulas §4.3.
 
 Also record the preliminary construction: given varieties `X`, `Y` over a field of
 characteristic zero, a finite extension `F/k(Y)` and an `F`-point of `X`, there are a smooth
@@ -531,7 +527,7 @@ projective variety `W` with `k(W) = F`, a dominant morphism `g : W → Y` of deg
 inducing the given extension, and a morphism `f : W → X` inducing the given point (for `X`, `Y`
 projective).
 
-*Needs:* §§0.1, 0.2; AlgebraicCobordismAndDegreeFormulas §§2.4, 3.1, 3.2, 3.3, 4.3;
+*Needs:* §§0.1, 0.2; AlgebraicCobordismAndDegreeFormulas §§3.1, 3.2, 3.3, 4.3;
 ResolutionOfSingularitiesCharacteristicZero §§5.2, 7.5.
 
 **Checks.**
@@ -1524,14 +1520,14 @@ isomorphism to characteristic zero consumes.
 ### From AlgebraicCobordismAndDegreeFormulas
 
 * §3.1: the generalized degree formula. §3.2: `s_d(X)`, its divisibility by `ℓ` for
-  `d = ℓ^i − 1`, `s_d(ℙ^d) = d + 1`, the hypersurface value, and Rost's degree formula
-  `s_d(W) ≡ deg(f) s_d(X) (mod ℓ · I(X))`. §3.3: the numbers `t_{d,r}` and the higher degree
-  formula.
-* §2.4: base change `Ω_*(k) → Ω_*(F)` is an isomorphism for an extension of fields of
-  characteristic zero, so the classes in the Lazard ring and the numbers `t_{d,r}` are unchanged
-  by extension of the base field.
-* §4.3: `G`-fixed point equivalence and the equality of `t_{d,r}` for fixed point equivalent
-  `(ℤ/ℓ)^n`-varieties.
+  `d = ℓ^i − 1`, `s_d(ℙ^d) = d + 1`, the hypersurface value, and Rost's degree formula: for
+  `f : W → X` as in §0.2 there is a zero-cycle `η` on `X` with
+  `s_d(W) − deg(f) · s_d(X) = ℓ · deg(η)`, so `s_d(W) ≡ deg(f) · s_d(X) (mod ℓ²)` when the degree
+  of every closed point of `X` is divisible by `ℓ`, the form used in §0.2. §3.3: the numbers
+  `t_{d,r}` and the higher degree formula.
+* §4.3: `G`-fixed point equivalence, the equality of `t_{d,r}` for fixed point equivalent
+  `(ℤ/ℓ)^n`-varieties and the resulting transfer of `s_d(X) ≢ 0 (mod ℓ²)` (HW 8.16, 8.17), over
+  every field of characteristic zero.
 
 ### From MotivesAndAlgebraicCycles
 
