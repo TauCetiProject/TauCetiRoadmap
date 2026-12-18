@@ -202,7 +202,7 @@ end Measure
 /-- A cardinal is measurable exactly when it is the least ordinal moved by an elementary
 embedding of the universe into a transitive class (README 2.4). -/
 theorem isMeasurable_iff_exists_elementaryEmbedding {κ : Cardinal.{u}} :
-    IsMeasurable κ ↔ ∃ (M : Set ZFSet.{u}) (_ : IsTransitiveClass M)
+    IsMeasurable κ ↔ ∃ (M : Set ZFSet.{u}) (_ : ZFClass.IsTransitive M)
       (j : ZFSet.{u} ↪ₑ[Language.set] M), (j κ.ord.toZFSet : ZFSet.{u}) ≠ κ.ord.toZFSet ∧
         ∀ α < κ.ord, (j α.toZFSet : ZFSet.{u}) = α.toZFSet := sorry
 
@@ -236,7 +236,7 @@ structure IsIteration (M₀ : Set ZFSet.{u}) (κ₀ : Ordinal.{u}) (U₀ : Set Z
     (U : Ordinal.{u} → Set ZFSet.{u}) (j : Ordinal.{u} → Ordinal.{u} → ZFSet.{u} → ZFSet.{u}) :
     Prop where
   zero : 0 < θ → M 0 = M₀ ∧ κ 0 = κ₀ ∧ U 0 = U₀
-  measured : ∀ α < θ, IsTransitiveClass (M α) ∧ (M α) ⊨ Theory.zfc ∧
+  measured : ∀ α < θ, ZFClass.IsTransitive (M α) ∧ (M α) ⊨ Theory.zfc ∧
     IsModelUltrafilter (M α) (κ α) (U α) ∧ IsWeaklyAmenable (M α) (κ α) (U α)
   elementary : ∀ α β, α ≤ β → β < θ →
     ∃ e : M α ↪ₑ[Language.set] M β, ∀ x : M α, (e x : ZFSet.{u}) = j α β x
@@ -267,7 +267,7 @@ theorem isIterable_of_countable_lengths {M : Set ZFSet.{u}} {κ : Ordinal.{u}}
 
 /-- Kunen's theorem: a measured model with a countably complete ultrafilter is iterable
 (README 4.3). -/
-theorem isIterable_of_countably_complete {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
+theorem isIterable_of_countably_complete {M : Set ZFSet.{u}} (hM : ZFClass.IsTransitive M)
     [M ⊨ Theory.zfc] {κ : Ordinal.{u}} {U : Set ZFSet.{u}} (hU : IsModelUltrafilter M κ U)
     (ha : IsWeaklyAmenable M κ U)
     (hc : ∀ S ⊆ U, S.Countable → ∃ α : ZFSet.{u}, ∀ X ∈ S, α ∈ X) : IsIterable M κ U := sorry
@@ -338,7 +338,7 @@ theorem isStronglyCompactAt_self_iff {κ : Cardinal.{u}} :
 /-- The embedding characterization of `μ`-supercompactness (README 6.2). -/
 theorem isSupercompactAt_iff_exists_elementaryEmbedding {κ μ : Cardinal.{u}} (hκ : ℵ₀ < κ)
     (hμ : κ ≤ μ) :
-    IsSupercompactAt κ μ ↔ ∃ (M : Set ZFSet.{u}) (_ : IsTransitiveClass M)
+    IsSupercompactAt κ μ ↔ ∃ (M : Set ZFSet.{u}) (_ : ZFClass.IsTransitive M)
       (j : ZFSet.{u} ↪ₑ[Language.set] M), (∀ α < κ.ord, (j α.toZFSet : ZFSet.{u}) = α.toZFSet) ∧
         (∃ β > μ.ord, (j κ.ord.toZFSet : ZFSet.{u}) = β.toZFSet) ∧
         ∀ g : μ.ord.ToType → ZFSet.{u}, (∀ a, g a ∈ M) →

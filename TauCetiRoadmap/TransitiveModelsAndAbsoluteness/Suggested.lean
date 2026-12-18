@@ -29,7 +29,7 @@ open FirstOrder FirstOrder.Language Cardinal Ordinal
 /-! ## Layer 0: transitive classes and the cumulative hierarchy -/
 
 /-- A class is transitive when it contains every member of each of its members (README 0.1). -/
-def IsTransitiveClass (C : Set ZFSet.{u}) : Prop :=
+def ZFClass.IsTransitive (C : ZFClass.{u}) : Prop :=
   ∀ ⦃x⦄, x ∈ C → ∀ ⦃y⦄, y ∈ x → y ∈ C
 
 /-- The elements of a class form a structure for the language of set theory, with membership
@@ -38,7 +38,7 @@ instance instStructureClass (C : Set ZFSet.{u}) : Language.set.Structure C where
   RelMap | .mem => fun x ↦ (x 0 : ZFSet.{u}) ∈ (x 1 : ZFSet.{u})
 
 /-- Absoluteness of bounded formulas for transitive classes (README 0.1). -/
-theorem IsDeltaZero.realize_val_comp_class {C : Set ZFSet.{u}} (hC : IsTransitiveClass C)
+theorem IsDeltaZero.realize_val_comp_class {C : Set ZFSet.{u}} (hC : ZFClass.IsTransitive C)
     {α : Type*} {n : ℕ} {φ : Language.set.BoundedFormula α n} (hφ : φ.IsDeltaZero)
     {v : α → C} {xs : Fin n → C} :
     φ.Realize (Subtype.val ∘ v) (Subtype.val ∘ xs) ↔ φ.Realize v xs := sorry
@@ -129,16 +129,16 @@ theorem isSigmaElementary_of_elementaryEmbedding {M N : Type*} [Language.set.Str
     [Language.set.Structure N] (f : M ↪ₑ[Language.set] N) (n : ℕ) : IsSigmaElementary n f := sorry
 
 /-- The inclusion of a transitive class in the universe is `Σ₀`-elementary (README 1.2). -/
-theorem isSigmaElementary_zero_val {C : Set ZFSet.{u}} (hC : IsTransitiveClass C) :
+theorem isSigmaElementary_zero_val {C : Set ZFSet.{u}} (hC : ZFClass.IsTransitive C) :
     IsSigmaElementary 0 (Subtype.val : C → ZFSet.{u}) := sorry
 
 /-- In a transitive class satisfying ZF the rank is computed correctly (README 1.4). -/
-theorem toZFSet_rank_mem {M : Set ZFSet.{u}} (hM : IsTransitiveClass M) [M ⊨ Theory.zf]
+theorem toZFSet_rank_mem {M : Set ZFSet.{u}} (hM : ZFClass.IsTransitive M) [M ⊨ Theory.zf]
     {x : ZFSet.{u}} (hx : x ∈ M) : (ZFSet.rank x).toZFSet ∈ M := sorry
 
 /-- In a transitive class `M` satisfying ZF, the elements of `M` of rank below `α` form a member
 of `M` (README 1.4). -/
-theorem exists_mem_eq_vonNeumann_inter {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
+theorem exists_mem_eq_vonNeumann_inter {M : Set ZFSet.{u}} (hM : ZFClass.IsTransitive M)
     [M ⊨ Theory.zf] {α : Ordinal.{u}} (hα : α.toZFSet ∈ M) :
     ∃ y ∈ M, (y : Set ZFSet.{u}) = (ZFSet.vonNeumann α : Set ZFSet.{u}) ∩ M := sorry
 
@@ -162,13 +162,13 @@ theorem hereditarilyLT_realize_powerSet_iff {κ : Cardinal.{u}} (hκ : κ.IsRegu
 
 /-- An inner model: a transitive class containing all ordinals and satisfying ZF (README 2.4). -/
 structure IsInnerModel (C : Set ZFSet.{u}) : Prop where
-  isTransitive : IsTransitiveClass C
+  isTransitive : ZFClass.IsTransitive C
   toZFSet_mem : ∀ α : Ordinal.{u}, α.toZFSet ∈ C
   model_zf : C ⊨ Theory.zf
 
 /-- A transitive class satisfying ZF is an inner model exactly when it is not small
 (README 2.4). -/
-theorem isInnerModel_iff_not_small {C : Set ZFSet.{u}} (hC : IsTransitiveClass C)
+theorem isInnerModel_iff_not_small {C : Set ZFSet.{u}} (hC : ZFClass.IsTransitive C)
     [C ⊨ Theory.zf] : IsInnerModel C ↔ ¬ Small.{u} C := sorry
 
 /-! ## Layer 3: reflection -/
@@ -209,7 +209,7 @@ theorem mem_collapse (hwf : WellFounded r) (hsmall : ∀ x, Small.{u} {y // r y 
 /-- The range of the collapsing map is a transitive class (README 4.1). -/
 theorem isTransitiveClass_range_collapse (hwf : WellFounded r)
     (hsmall : ∀ x, Small.{u} {y // r y x}) :
-    IsTransitiveClass (Set.range (collapse r hwf hsmall)) := sorry
+    ZFClass.IsTransitive (Set.range (collapse r hwf hsmall)) := sorry
 
 /-- For an extensional relation the collapsing map is injective (README 4.1). -/
 theorem collapse_injective (hwf : WellFounded r) (hsmall : ∀ x, Small.{u} {y // r y x})
@@ -230,7 +230,7 @@ theorem eq_collapse (hwf : WellFounded r) (hsmall : ∀ x, Small.{u} {y // r y x
 end Collapse
 
 /-- Rigidity: an isomorphism between transitive classes is the identity (README 4.1). -/
-theorem eq_of_equiv {C D : Set ZFSet.{u}} (hC : IsTransitiveClass C) (hD : IsTransitiveClass D)
+theorem eq_of_equiv {C D : Set ZFSet.{u}} (hC : ZFClass.IsTransitive C) (hD : ZFClass.IsTransitive D)
     (e : C ≃[Language.set] D) : C = D ∧ ∀ x, (e x : ZFSet.{u}) = x := sorry
 
 /-- Some countable transitive set is elementarily embedded in the universe (README 4.2). -/
@@ -257,30 +257,30 @@ def IsCriticalPoint (j : M → N) (κ : Ordinal.{u}) : Prop :=
 
 /-- A nontrivial elementary embedding of a transitive model of ZF into a subclass has a critical
 point (README 5.2). -/
-theorem exists_isCriticalPoint_of_subset (hM : IsTransitiveClass M) (hN : IsTransitiveClass N)
+theorem exists_isCriticalPoint_of_subset (hM : ZFClass.IsTransitive M) (hN : ZFClass.IsTransitive N)
     [M ⊨ Theory.zf] (hNM : N ⊆ M) (j : M ↪ₑ[Language.set] N) (hj : ∃ x, (j x : ZFSet.{u}) ≠ x) :
     ∃ κ, IsCriticalPoint j κ := sorry
 
 /-- A nontrivial elementary embedding of a transitive model of ZFC has a critical point
 (README 5.2). -/
-theorem exists_isCriticalPoint_of_model_zfc (hM : IsTransitiveClass M)
-    (hN : IsTransitiveClass N) [M ⊨ Theory.zfc] (j : M ↪ₑ[Language.set] N)
+theorem exists_isCriticalPoint_of_model_zfc (hM : ZFClass.IsTransitive M)
+    (hN : ZFClass.IsTransitive N) [M ⊨ Theory.zfc] (j : M ↪ₑ[Language.set] N)
     (hj : ∃ x, (j x : ZFSet.{u}) ≠ x) : ∃ κ, IsCriticalPoint j κ := sorry
 
 /-- The critical point is regular in the domain (README 5.3). -/
-theorem IsCriticalPoint.isRegularIn (hM : IsTransitiveClass M) (hN : IsTransitiveClass N)
+theorem IsCriticalPoint.isRegularIn (hM : ZFClass.IsTransitive M) (hN : ZFClass.IsTransitive N)
     [M ⊨ Theory.zf] (j : M ↪ₑ[Language.set] N) {κ : Ordinal.{u}} (hκ : IsCriticalPoint j κ) :
     IsRegularIn M κ := sorry
 
 /-- Below the critical point an embedding into a subclass is the identity (README 5.3). -/
-theorem IsCriticalPoint.apply_eq_of_rank_lt (hM : IsTransitiveClass M)
-    (hN : IsTransitiveClass N) [M ⊨ Theory.zf] (hNM : N ⊆ M) (j : M ↪ₑ[Language.set] N)
+theorem IsCriticalPoint.apply_eq_of_rank_lt (hM : ZFClass.IsTransitive M)
+    (hN : ZFClass.IsTransitive N) [M ⊨ Theory.zf] (hNM : N ⊆ M) (j : M ↪ₑ[Language.set] N)
     {κ : Ordinal.{u}} (hκ : IsCriticalPoint j κ) (x : M) (hx : ZFSet.rank (x : ZFSet.{u}) < κ) :
     (j x : ZFSet.{u}) = x := sorry
 
 /-- The critical point of an embedding into a subclass is inaccessible in the domain
 (README 5.3). -/
-theorem IsCriticalPoint.isInaccessibleIn (hM : IsTransitiveClass M) (hN : IsTransitiveClass N)
+theorem IsCriticalPoint.isInaccessibleIn (hM : ZFClass.IsTransitive M) (hN : ZFClass.IsTransitive N)
     [M ⊨ Theory.zf] (hNM : N ⊆ M) (j : M ↪ₑ[Language.set] N) {κ : Ordinal.{u}}
     (hκ : IsCriticalPoint j κ) : IsInaccessibleIn M κ := sorry
 
@@ -288,13 +288,13 @@ end Embedding
 
 /-- The target of an elementary embedding of the universe into a transitive class is an inner
 model (README 5.4). -/
-theorem isInnerModel_of_elementaryEmbedding {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
+theorem isInnerModel_of_elementaryEmbedding {M : Set ZFSet.{u}} (hM : ZFClass.IsTransitive M)
     (j : ZFSet.{u} ↪ₑ[Language.set] M) : IsInnerModel M := sorry
 
 /-- A nontrivial elementary embedding of the universe into a transitive class moves an ordinal,
 and the least ordinal moved is an inaccessible cardinal (README 5.4). -/
 theorem exists_isInaccessible_of_elementaryEmbedding {M : Set ZFSet.{u}}
-    (hM : IsTransitiveClass M) (j : ZFSet.{u} ↪ₑ[Language.set] M)
+    (hM : ZFClass.IsTransitive M) (j : ZFSet.{u} ↪ₑ[Language.set] M)
     (hj : ∃ x, (j x : ZFSet.{u}) ≠ x) :
     ∃ κ : Cardinal.{u}, κ.IsInaccessible ∧ (j κ.ord.toZFSet : ZFSet.{u}) ≠ κ.ord.toZFSet ∧
       ∀ x ∈ ZFSet.vonNeumann κ.ord, (j x : ZFSet.{u}) = x := sorry
