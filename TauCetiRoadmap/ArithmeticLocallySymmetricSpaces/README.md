@@ -3683,7 +3683,7 @@ H^q(𝔫, V_λ) ≅ ⊕_{w ∈ W^P, ℓ(w) = q} V^M_{w·λ},
 multiplicity free, for the absolute Chevalley–Eilenberg complex over `E` with the coefficient action
 of `M` tensored with the contragredient action on `∧^• 𝔫`, as in ALS.4.5. No number field, Weil
 restriction or splitting field of a global group enters the hypotheses; ALS.4.5 is the case
-`H = 𝐆_E`. The proof is ALS.4.5's descent, which uses only the split group: `H`, `T`, `B` and `P`
+`H = 𝐆_E`. The proof is a descent that uses only the split group: `H`, `T`, `B` and `P`
 are of finite type, so they are defined, with `T` split, over a subfield `E₀ ⊂ E` finitely generated
 over `ℚ`; `E₀` embeds in `ℂ`, where Kostant's theorem holds ([Kos61]), and the finite-dimensional cochain
 complexes and the multiplicities of the absolutely irreducible `V^M_μ` are unchanged by the base
