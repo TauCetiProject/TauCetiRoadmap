@@ -47,15 +47,16 @@ flatness. Layer 4 proves the symmetry theorems.
 
 - **Spaces and potentials.** `E` is a finite-dimensional real inner product space, `n = finrank ℝ E`
   and `n ≥ 2` unless a statement says otherwise. `W` is a double-well potential
-  (AllenCahnPhaseTransitions §1.1), `w₀` its heteroclinic solution (§1.2 there) with inverse
-  `H₀ : (−1, 1) → ℝ`, and `c_W` its surface tension. A *minimizer* in an open `Ω ⊆ E` is a local
-  minimizer of `J` in `Ω` in the sense of AllenCahnPhaseTransitions §2.2 with values in `[−1, 1]`;
-  it is a `C²` solution of `Δu = W'(u)` and satisfies `|u| < 1` unless it is constant. An *entire*
-  minimizer is one in `E`.
+  (AllenCahnPhaseTransitions §1.1), `w₀` its heteroclinic solution, the solution of
+  `w₀' = √(2W(w₀))` with `w₀(0) = 0` (AllenCahnPhaseTransitions §1.2), written
+  `IsHeteroclinic W w₀`, with inverse `H₀ : (−1, 1) → ℝ`, and `c_W` its surface tension. A
+  *minimizer* in an open `Ω ⊆ E` is a local minimizer of `J` in `Ω` in the sense of
+  AllenCahnPhaseTransitions §2.2 with values in `[−1, 1]`; it is a `C²` solution of `Δu = W'(u)`
+  and satisfies `|u| < 1` unless it is constant. An *entire* minimizer is one in `E`.
 - **Universal constants.** A constant is *universal* when it depends only on `n` and `W`.
 - **Cylinders.** For a unit vector `ξ`, `π_ξ x = x − ⟪x, ξ⟫ ξ`, and
-  `Cyl_ξ(l, h) = {x | ‖π_ξ x‖ < l, |⟪x, ξ⟫| < h}`. With `ξ` fixed, a point is written `x = (x', x_n)`
-  with `x' = π_ξ x` and `x_n = ⟪x, ξ⟫`.
+  `Cyl_ξ(l, h) = {x | ‖π_ξ x‖ < l, |⟪x, ξ⟫| < h}`, written `cyl ξ l h`. With `ξ` fixed, a point
+  is written `x = (x', x_n)` with `x' = π_ξ x` and `x_n = ⟪x, ξ⟫`.
 - **Sets.** Locally perimeter-minimizing sets, their boundary `∂F`, and the open sets `F₁`, `F₀`
   are those of MinimalConesAndBernsteinProblem §1.1 and §1.2.
 - **Touching.** For functions `P, w` on an open subset of a Euclidean space, `P` *touches `w`
@@ -69,24 +70,26 @@ flatness. Layer 4 proves the symmetry theorems.
 ### 1.1 Viscosity harmonic functions
 
 Let `A` be an open subset of a finite-dimensional real inner product space and `w : A → ℝ`
-continuous. Prove (`harmonicOnNhd_of_viscosity`): if no quadratic polynomial `P` with `ΔP > 0`
-touches `w` from above at a point of `A`, and none with `ΔP < 0` touches `w` from below, then
+continuous. Prove (`harmonicOnNhd_of_viscosity`): if no quadratic polynomial `P` with `ΔP < 0`
+touches `w` from above at a point of `A`, and none with `ΔP > 0` touches `w` from below, then
 `w` is harmonic on `A`. Route: on a closed ball in `A` let `h` be the harmonic function with
 boundary values `w` (the Poisson integral); if `w − h` has a positive maximum, then for small
-`ε > 0` the function `w − h − ε‖x − x₀‖²`, `x₀` the centre, has an interior maximum at some `x₁`,
-and the second-order Taylor polynomial of `h + ε‖x − x₀‖²` at `x₁`, increased by `ε'‖x − x₁‖²` and
-a constant, touches `w` from above at `x₁` with positive Laplacian. Prove the converse: a harmonic
-function has the two properties.
+`ε > 0` the function `w − h + ε‖x − x₀‖²`, `x₀` the centre, has an interior maximum at some `x₁`,
+and the second-order Taylor polynomial of `h − ε‖x − x₀‖²` at `x₁`, increased by `ε'‖x − x₁‖²`
+with `0 < ε' < ε` and by a constant, touches `w` from above at `x₁` with negative Laplacian; a
+negative minimum of `w − h` is excluded in the same way. Prove the converse: a harmonic function
+has the two properties.
 
-Prove the interior estimate used in §3.2: there are `0 < η₁ < η₂ < 1` depending only on the
-dimension `m` such that every harmonic `w` on the ball of radius `1/2` in `ℝᵐ` with `|w| ≤ 1` and
-`w(0) = 0` satisfies `|w(y) − ⟪∇w(0), y⟫| < η₁/2` for `‖y‖ < 2η₂`.
+Prove the interior estimate used in §3.3 and §3.4: there are `0 < η₁ < η₂ < 1` depending only on
+the dimension `m` such that every harmonic `w` on the ball of radius `1/2` in `ℝᵐ` with `|w| ≤ 1`
+and `w(0) = 0` satisfies `|w(y) − ⟪∇w(0), y⟫| < η₁/2` for `‖y‖ < 2η₂`.
 
 *Needs:* PDE §3.1, §3.4; Mathlib `InnerProductSpace.HarmonicOnNhd`.
 
 **Checks.**
-- `w(y) = |y₁|` is touched from below at `0` by `P = −‖y‖²`, with `ΔP < 0`: it is not harmonic,
-  and the second property fails for it, while the first holds.
+- `w(y) = |y₁|` is not harmonic. It has the first property: where `y₁ ≠ 0` it is linear, and at
+  a point with `y₁ = 0` no differentiable `P` touches it from above. It fails the second:
+  `P = y₁²/2` touches it from below at `0` with `ΔP = 1 > 0`.
 - For the interior estimate, `|D²w| ≤ C(m)` on the ball of radius `1/4` gives
   `|w(y) − ⟪∇w(0), y⟫| ≤ C(m)‖y‖²/2`, so `η₂` is chosen first and `η₁ = 8 C(m) η₂² < η₂` for `η₂`
   small.
@@ -95,7 +98,7 @@ dimension `m` such that every harmonic `w` on the ball of radius `1/2` in `ℝ�
 
 Let `F` be locally perimeter minimizing in an open `Ω ⊆ E`, `ξ` a unit vector, `x₀ ∈ ∂F ∩ Ω`, and
 `ψ` a `C²` function on a neighbourhood of `π_ξ x₀` in `ξᗮ` with `ψ(π_ξ x₀) = ⟪x₀, ξ⟫`. Prove
-(`div_le_zero_of_subgraph_subset`; Caffarelli–Córdoba 1993; Savin survey, Lemma 5.4):
+(Caffarelli–Córdoba 1993; Savin survey, Lemma 5.4):
 
 - if, for some neighbourhood `U` of `x₀`, the set `{x ∈ U | ⟪x, ξ⟫ < ψ(π_ξ x)}` is contained in
   `F₁`, then `div(∇ψ/√(1 + ‖∇ψ‖²))(π_ξ x₀) ≤ 0`;
@@ -124,7 +127,7 @@ is positive at `π_ξ x₀`, it is positive near it; the graphs of `ψ + t − �
 Prove (Savin 2009, Lemma 5.3): there are universal constants `c̄₁ > 0` small and `C̄₁` large such
 that for every large `l` there is a nondecreasing continuous `g_l : ℝ → ℝ` with `g_l(0) = 0`,
 constant on `(−∞, −l/2]`, equal to `1` on `[s_l, ∞)` for some `s_l ∈ (0, l/2)`, and strictly
-increasing on `[−l/2, s_l]`, with these properties.
+increasing on the interval where its values lie in `(−1 + e^{−c̄₁ l}, 1)`, with these properties.
 
 - For every `y ∈ E`, the function `Ψ_{y,l}(x) = g_l(‖x − y‖ − l)` is a strict supersolution of
   `Δu = W'(u)` in the viscosity sense away from the sphere `{‖x − y‖ = l}`: no `C²` function `φ`
@@ -237,7 +240,7 @@ following properties. Let `u` be a minimizer in `Cyl_ξ(32l, 32l)` with `u(0) = 
 
 - *First contact.* The points `(x, u x)` of the graph with `‖x'‖ < l`, `|u x| < 1/2` and
   `x_n ≤ θ/4 + H₀(u x)` at which some `S(Y, R₀)`, `R₀ = l²/(32θ)`, touches the graph from above
-  while lying above it over `Cyl_ξ(16l, 16l)`, project along `ξ` to a set of `Hⁿ⁻¹`-measure
+  while lying above it over `Cyl_ξ(16l, 16l)`, project along `ξ` to a set of Lebesgue measure
   greater than `c̄₃ l^{n−1}` in `ξᗮ × ℝ`.
 - *Propagation.* For every `k ≥ 1` with `C̄_*^k ε ≤ c̄₄`, the points `(x, u x)` with `‖x'‖ ≤ l`,
   `|u x| ≤ 1/2` and `x_n ≤ C̄_*^k θ + H₀(u x)` project along `ξ` to a set of measure greater than
@@ -252,8 +255,12 @@ on the strip `{‖x'‖ ≤ l} × [−1/2, 1/2]` (Lemma 8.3).
 *Needs:* §1.3, §2.1; AllenCahnPhaseTransitions §2.1, §4.1.
 
 **Checks.**
-- `u = w₀(x_n)`: every point of the graph satisfies `x_n = H₀(u x)`, so both sets are the whole
-  strip.
+- `u = w₀(x_n)`: every point of the graph satisfies `x_n = H₀(u x)`, so the set of the second
+  statement projects onto the whole strip. The first does not: the `s`-level set of `S(Y, R)` is a
+  sphere about `y` of radius at most `R + H₀(s) − H₀(y_{n+1})`, with equality only at
+  `s = y_{n+1}` (Savin 2009, (29) and (34)), so a surface `S(Y, R₀)` above the graph touches it
+  only at the level `y_{n+1}`, and the first set projects onto `{‖x'‖ < l} × [−1/4, 1/4]`, half of
+  the strip.
 - The measure in the second statement tends to the full measure as `k` grows, at the price of
   the height `C̄_*^k θ`, which must stay below `c̄₄ l`: the propagation uses `θ/l` small.
 
@@ -274,10 +281,23 @@ leave one of the sets `{u > 1/2}`, `{u < −1/2}` inside the slab, whose measure
 within `η₀ θ` of the bottom of the slab at a point with `‖x'‖` small, §2.2 applied from below
 would give that the points of the graph with `x_n ≤ −θ/2 + H₀(u x)` project to all but a small
 fraction of the strip, while the first statement of §2.2 applied from above, using `u(0) = 0`,
-gives a set of definite measure of points with `x_n ≥ −θ/4 + H₀(u x)`; the two sets are disjoint
-and their measures exceed the total.
+gives a set of definite measure of points with `x_n ≥ −θ/4 + H₀(u x)`. The two sets of graph
+points are disjoint, while, once the number `k` of propagation steps of §2.2 is a large universal
+constant, their projections along `ξ` overlap in a set of measure at least `c l^{n−1}`, `c`
+universal, at levels `|s| ≤ 1/2`: over each point `(x', s)` of the overlap the graph passes at
+least twice. Since `‖∇u‖²/2 + W(u) ≥ √(2W(u)) |∂_ξ u|`, the area formula for `x ↦ (x', u x)`
+(GeometricMeasureTheory §2.3) bounds `J(u; Cyl_ξ(r, r))`, `r` a fixed fraction of `l`, below by the
+integral over `{‖x'‖ < r} × (−1, 1)` of `√(2W(s))` times the number of points of the graph over
+`(x', s)`. The comparison functions of §1.3 and their reflections, slid as in the route of §2.2,
+give `u < −1 + c₂` near the bottom of the cylinder and `u > 1 − c₂` near its top, so that number is
+at least one for `|s| ≤ 1 − c₂`, and `J(u; Cyl_ξ(r, r)) ≥ (c_W ω_{n−1} + c₃) r^{n−1}` with universal
+`c₂, c₃ > 0`, `ω_{n−1}` the volume of the unit ball of `ξᗮ`. For counterexamples `u_k` with
+`θ_k ≥ θ₀` and `θ_k/l_k → 0`, the rescalings `u_k(r_k ·)` converge in `L¹_loc` to `χ_F − χ_{Fᶜ}`
+with `F = {x_n > 0}`, since their zero sets lie in slabs of width `θ_k/r_k → 0`, and
+`J_{1/r_k}(u_k(r_k ·); Cyl_ξ(1, 1)) = r_k^{1−n} J(u_k; Cyl_ξ(r_k, r_k))` tends to
+`c_W P(F; Cyl_ξ(1, 1)) = c_W ω_{n−1}` (AllenCahnPhaseTransitions §3.4), against the lower bound.
 
-*Needs:* §2.2; AllenCahnPhaseTransitions §4.1, §4.2.
+*Needs:* §1.3, §2.2; AllenCahnPhaseTransitions §3.4, §4.1, §4.2; GeometricMeasureTheory §2.3.
 
 **Checks.**
 - `u = w₀(x_n)`: the zero set is `{x_n = 0}`, inside every slab.
@@ -291,10 +311,10 @@ and their measures exceed the total.
 
 ### 2.4 The Harnack inequality for minimal boundaries
 
-Prove (`boundary_subset_of_flat`; Savin survey, Theorem 5.3 and its proof in §6;
-Caffarelli–Córdoba 1993): there are `ε₀ > 0` and `η₀ ∈ (0, 1)` depending only on `n` such that,
-for a unit vector `ξ` and `F` locally perimeter minimizing in the unit ball `B_1(0)` with
-`0 ∈ ∂F`, `∂F ∩ B_1(0) ⊆ {|x_n| ≤ ε}` and `ε ≤ ε₀`,
+Prove (Savin survey, Theorem 5.3 and its proof in §6; Caffarelli–Córdoba 1993): there are
+`ε₀ > 0` and `η₀ ∈ (0, 1)` depending only on `n` such that, for a unit vector `ξ` and `F` locally
+perimeter minimizing in the unit ball `B_1(0)` with `0 ∈ ∂F`, `∂F ∩ B_1(0) ⊆ {|x_n| ≤ ε}` and
+`ε ≤ ε₀`,
 
 `∂F ∩ B_{1/10}(0) ⊆ {|x_n| ≤ (1 − η₀) ε}`.
 
@@ -387,19 +407,19 @@ so `|w − ⟪b, y'⟫| < η₁/2` on `{‖y'‖ < 2η₂}` with `b = ∇w(0)` (
 
 ### 3.4 Flat minimal boundaries
 
-Prove (`exists_flatter_ball_of_isLocalPerimeterMinimizer`; Savin survey, Theorem 5.2 and its
-proof from Theorem 5.3; Caffarelli–Córdoba 1993): there are `ε₁ > 0` and `r₀ ∈ (0, 1)` depending
-only on `n` such that for a unit vector `ν` and `F` locally perimeter minimizing in `B_1(0)` with
-`0 ∈ ∂F` and `∂F ∩ B_1(0) ⊆ {|⟪x, ν⟫| ≤ ε}`, `ε ≤ ε₁`, there is a unit vector `ν₁` with
-`∂F ∩ B_{r₀}(0) ⊆ {|⟪x, ν₁⟫| ≤ r₀ ε/2}`. Route (Savin survey, §5, "Theorem 5.3 implies
-Theorem 5.2"): by contradiction with `ε_k → 0`; §2.4 applied at every point of `∂F_k ∩ B_{1/2}(0)`
-and iterated as long as its hypothesis holds gives, for the sets
-`A_k = {(x', x_n/ε_k) | x ∈ ∂F_k ∩ B_1(0)}`, a Hölder modulus valid at horizontal distances above
-a threshold tending to `0` with `ε_k`, so a subsequence converges in the Hausdorff distance to
-the graph of a Hölder continuous `w` on `{‖x'‖ ≤ 1/2}` with `|w| ≤ 1` and `w(0) = 0` (Mathlib's Arzelà–Ascoli theorem); `w` is
-harmonic by §1.1, because a quadratic polynomial `P` touching `w` from below gives graphs of
-`ε_k P + c` touching `∂F_k`, where §1.2 gives `ε_k ΔP + O(ε_k³) ≤ 0`; and the interior estimate of
-§1.1 gives the flatter slab about the hyperplane `{x_n = ε_k ⟪∇w(0), x'⟫}` for large `k`.
+Prove (Savin survey, Theorem 5.2 and its proof from Theorem 5.3; Caffarelli–Córdoba 1993): there
+are `ε₁ > 0` and `r₀ ∈ (0, 1)` depending only on `n` such that for a unit vector `ν` and `F`
+locally perimeter minimizing in `B_1(0)` with `0 ∈ ∂F` and `∂F ∩ B_1(0) ⊆ {|⟪x, ν⟫| ≤ ε}`,
+`ε ≤ ε₁`, there is a unit vector `ν₁` with `∂F ∩ B_{r₀}(0) ⊆ {|⟪x, ν₁⟫| ≤ r₀ ε/2}`. Route
+(Savin survey, §5, "Theorem 5.3 implies Theorem 5.2"): by contradiction with `ε_k → 0`; §2.4
+applied at every point of `∂F_k ∩ B_{1/2}(0)` and iterated as long as its hypothesis holds gives,
+for the sets `A_k = {(x', x_n/ε_k) | x ∈ ∂F_k ∩ B_1(0)}`, a Hölder modulus valid at horizontal
+distances above a threshold tending to `0` with `ε_k`, so a subsequence converges in the
+Hausdorff distance to the graph of a Hölder continuous `w` on `{‖x'‖ ≤ 1/2}` with `|w| ≤ 1` and
+`w(0) = 0` (Mathlib's Arzelà–Ascoli theorem); `w` is harmonic by §1.1, because a quadratic
+polynomial `P` touching `w` from below gives graphs of `ε_k P + c` touching `∂F_k`, where §1.2
+gives `ε_k ΔP + O(ε_k³) ≤ 0`; and the interior estimate of §1.1 gives the flatter slab about the
+hyperplane `{x_n = ε_k ⟪∇w(0), x'⟫}` for large `k`.
 
 Prove the consequence (Savin survey, discussion after Theorem 5.2): there are `ε₂ > 0`,
 `α ∈ (0, 1)` and `C` depending only on `n` such that under the same hypotheses with `ε ≤ ε₂`,
@@ -428,13 +448,13 @@ proofs are independent, and MinimalConesAndBernsteinProblem §2.2 uses G6.3.
 
 ### 4.1 Symmetry of solutions with uniform limits
 
-Prove (`eq_heteroclinic_of_uniform_limits`; Berestycki–Hamel–Monneau 2000; Barlow–Bass–Gui 2000;
-Farina 1999; stated in this form, with these attributions, in Alberti–Ambrosio–Cabré 2001, §1):
-for every `n ≥ 1`, let `u` be an entire solution of `Δu = W'(u)` with `|u| ≤ 1` and
-`a` a unit vector such that `u(x) → 1` as `⟪x, a⟫ → +∞` and `u(x) → −1` as `⟪x, a⟫ → −∞`,
-uniformly in `π_a x`. Then there is `c` with `u x = w₀(⟪a, x⟫ − c)` for all `x`. Route, by the
-sliding method of Berestycki–Hamel–Monneau, as reproduced for fully nonlinear operators in
-Birindelli–Demengel 2010, proof of Theorem 4.1 (Claims 1 and 2): write `u^{t,b}(x) = u(x + t b)`.
+Prove (Berestycki–Hamel–Monneau 2000; Barlow–Bass–Gui 2000; Farina 1999; stated in this form,
+with these attributions, in Alberti–Ambrosio–Cabré 2001, §1): for every `n ≥ 1`, let `u` be an
+entire solution of `Δu = W'(u)` with `|u| ≤ 1` and `a` a unit vector such that `u(x) → 1` as
+`⟪x, a⟫ → +∞` and `u(x) → −1` as `⟪x, a⟫ → −∞`, uniformly in `π_a x`. Then there is `c` with
+`u x = w₀(⟪a, x⟫ − c)` for all `x`. Route, by the sliding method of Berestycki–Hamel–Monneau,
+as reproduced for fully nonlinear operators in Birindelli–Demengel 2010, proof of Theorem 4.1
+(Claims 1 and 2): write `u^{t,b}(x) = u(x + t b)`.
 
 1. Fix `δ` with `W'` increasing on `[−1, −1 + δ]` and on `[1 − δ, 1]` (AllenCahnPhaseTransitions
    §1.1), and `A` with `u ≥ 1 − δ` on `{⟪x, a⟫ ≥ A}` and `u ≤ −1 + δ` on `{⟪x, a⟫ ≤ −A}`. Let `b`
@@ -474,9 +494,8 @@ Birindelli–Demengel 2010, proof of Theorem 4.1 (Claims 1 and 2): write `u^{t,b
 
 ### 4.2 Asymptotically flat zero sets
 
-Prove (`zeroSet_eq_hyperplane_of_flat_at_infinity`; Savin 2009, Lemma 3.3; Savin survey,
-Corollary 7.2): let `u` be an entire
-minimizer with `u(0) = 0`, and suppose there are `θ_k > 0`, `l_k → ∞` and unit vectors `ξ_k` with
+Prove (Savin 2009, Lemma 3.3; Savin survey, Corollary 7.2): let `u` be an entire minimizer with
+`u(0) = 0`, and suppose there are `θ_k > 0`, `l_k → ∞` and unit vectors `ξ_k` with
 `θ_k/l_k → 0` and
 
 `{u = 0} ∩ Cyl_{ξ_k}(l_k, l_k) ⊆ {|⟪x, ξ_k⟫| < θ_k}` for all `k`.
@@ -508,7 +527,8 @@ chain of Savin 2009, proofs of Theorems 2.3 and 2.4 (Savin survey, §4.3 and §1
    normal `ν`; its boundary passes through `0` (AllenCahnPhaseTransitions §4.2).
 2. The zero sets `R_k⁻¹ {u = 0}` converge to `νᗮ` uniformly on compact sets (the Claim in the
    proof of Theorem 2.3 of Savin 2009: AllenCahnPhaseTransitions §4.2, from the density estimate
-   §4.1 there), so `{u = 0} ∩ Cyl_ν(R_k, R_k) ⊆ {|⟪x, ν⟫| < δ_k R_k}` with `δ_k → 0`.
+   AllenCahnPhaseTransitions §4.1), so `{u = 0} ∩ Cyl_ν(R_k, R_k) ⊆ {|⟪x, ν⟫| < δ_k R_k}` with
+   `δ_k → 0`.
 3. By §4.2 (Savin 2009, Lemma 3.3), `{u = 0}` is a hyperplane `aᗮ`.
 4. Savin's theorems conclude here that the level sets are hyperplanes. The passage to the form of
    `u` goes through uniform limits: by AllenCahnPhaseTransitions §4.2 (flat zero sets give uniform
@@ -529,10 +549,9 @@ half-space `{⟪x, a⟫ > 0}` (AllenCahnPhaseTransitions §5.4).
 ### 4.4 Minimizers in dimension at most seven
 
 Prove (`eq_heteroclinic_of_isLocalMinimizer_of_finrank_le_seven`; Savin 2009, Theorem 2.3; Savin
-survey, Theorem 10.1; Savin 2010, §3): for
-`1 ≤ n ≤ 7`, every entire minimizer is identically `1`, identically `−1`, or
-`x ↦ w₀(⟪a, x⟫ − c)` for a unit vector `a` and a real `c`. Route for `n ≥ 2`: a blow-down set of a
-nonconstant minimizer is locally perimeter minimizing in `E` and not trivial
+survey, Theorem 10.1): for `1 ≤ n ≤ 7`, every entire minimizer is identically `1`, identically
+`−1`, or `x ↦ w₀(⟪a, x⟫ − c)` for a unit vector `a` and a real `c`. Route for `n ≥ 2`: a
+blow-down set of a nonconstant minimizer is locally perimeter minimizing in `E` and not trivial
 (AllenCahnPhaseTransitions §3.4, §4.2), hence a half-space by
 MinimalConesAndBernsteinProblem §2.5, and §4.3 applies. For `n = 1`: a minimizer other than `±1` takes
 every value in `(−1, 1)` (AllenCahnPhaseTransitions §4.1); at a critical point `t₀` it would be
@@ -637,9 +656,10 @@ Owned elsewhere:
 - MinimalConesAndBernsteinProblem owns locally perimeter-minimizing sets, minimizing cones, and
   the theorems on entire and monotone entire minimizers used in §4.4 and §4.5.
 - GeometricCurrents owns the regularity theory by excess decay (G6.3) and Simons' theorem.
-- PDE owns harmonic functions, the Poisson integral, maximum principles, and viscosity solutions
-  of fully nonlinear equations with the Krylov–Safonov theory; this roadmap uses the touching
-  formulation only for the Laplacian, the mean curvature operator and `Δu = W'(u)`.
+- PDE owns harmonic functions, the Poisson integral and maximum principles; viscosity solutions
+  are outside it. This roadmap proves the touching statements it uses: for the Laplacian (§1.1),
+  for the mean curvature operator (§1.2 and the measure estimate in the route of §2.4) and for
+  `Δu = W'(u)` (§1.3 and §1.4).
 
 Outside this roadmap: solutions that are monotone with limits and whose zero set has at most
 linear growth at infinity in arbitrary dimension (Savin 2009, Theorem 2.4 (b)), which needs the
@@ -660,12 +680,14 @@ counterexamples in dimension nine.
 - §1.1: `IsDoubleWell`, monotonicity of `W'` near `±1`, the model potential. §1.2: `w₀`, the
   classification of solutions with limits `±1`, `w₀ = tanh(·/√2)` for the model potential.
 - §2.1: regularity, compactness under translation, comparison of solutions. §2.2: local
-  minimizers.
-- §3.4: convergence of local minimizers and blow-down sets.
+  minimizers (`IsLocalMinimizer`).
+- §3.4: convergence of local minimizers and of their energies, and blow-down sets.
 - §4.1: the density estimates. §4.2: uniform convergence of level sets, values of entire
   minimizers, uniform limits when the zero set lies in a slab.
 - §5.4: monotone solutions with limits `±1` are local minimizers. §5.6: the case `n ≤ 3`, with which
   §4.6 agrees.
+- `Suggested.lean` imports no other roadmap's module, so it restates `IsDoubleWell` and
+  `IsLocalMinimizer` with the definitions of AllenCahnPhaseTransitions' own `Suggested.lean`.
 
 ### From TauCetiRoadmap.MinimalConesAndBernsteinProblem
 
@@ -691,8 +713,6 @@ counterexamples in dimension nine.
   "Savin survey"), in Current Developments in Mathematics 2009, International Press, 2010,
   59–113. §4.3, Theorems 5.2 and 5.3, Lemma 5.4, §6 (Proposition 6.1, Lemmas 6.2 to 6.4),
   Corollary 7.2, §10 (Theorems 10.1 and 10.2, Lemma 10.3).
-- O. Savin, *Minimal surfaces and minimizers of the Ginzburg–Landau energy*, in Symmetry for
-  Elliptic PDEs, Contemp. Math. 528, Amer. Math. Soc., 2010, 43–57. §3.
 - G. Alberti, L. Ambrosio, X. Cabré, *On a long-standing conjecture of E. De Giorgi: symmetry in
   3D for general nonlinearities and a local minimality property*, Acta Appl. Math. 65 (2001),
   9–33. §1.
