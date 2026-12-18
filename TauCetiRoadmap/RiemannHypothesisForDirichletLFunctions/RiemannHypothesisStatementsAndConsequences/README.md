@@ -198,6 +198,8 @@ shift of ZerosOfLFunctions §8.2 for the L-functions involved.
 - Ideal coefficients: for a coefficient function `b` on the nonzero ideals of `𝓞 K`,
   `∑_{𝔑𝔞 ≤ y} b(𝔞) (y/𝔑𝔞 − 1) = rieszSum (normCoeff b) y`; no second Riesz sum is defined.
 
+*In Tau Ceti:* `TauCeti.rieszSum` (the definition).
+
 Route: termwise, from `∫_n^∞ (y/n − 1) y^(−s−1) dy = n^(−s)/(s(s − 1))` for `Re s > 1`, which is
 [FormalProof], `Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/MellinRamp.lean` (`Deduction.mellin_ramp`).
 The inversion: with `b(n) = a(n)/n` and `s = w + 1`, `LSeries a s = LSeries b w`, the kernel is
@@ -270,6 +272,9 @@ character modulo `N` and branch on `χ = 1`; for the principal character modulo 
 
 At `K = ℚ` and `ψ = 1`: `rieszRemainder 1 y = ∑_{n ≤ y} Λ(n)(y/n − 1) − y log y + (1 + γ) y` and
 `E(y) = log 2π − ∑_{k ≥ 1} y^(−2k)/(2k(2k + 1))`.
+
+*In Tau Ceti:* `TauCeti.PrimitiveDirichletCharacter.rieszRemainder` (the remainder of a primitive
+Dirichlet character).
 
 Route. The Mellin transform: (a), with `∫_1^∞ y · y^(−s−1) dy = 1/(s − 1)` and
 `∫_1^∞ y log y · y^(−s−1) dy = 1/(s − 1)²`. The bracket vanishes at `s = 1` by the definitions of
@@ -539,8 +544,8 @@ analytic and nonzero on the half-plane changes nothing; that at a point where `f
 order is at most `0` exactly when `f s ≠ 0`; that for a Dirichlet character `χ`,
 `ZeroFreeRightOf σ χ.LFunction` holds exactly when `χ.LFunction s ≠ 0` for every `s` with
 `σ < Re s` other than the pole `s = 1` of the principal character; and that for `σ ≥ 0` a ray-class
-character and its primitive source satisfy it together. `Suggested.lean` declares the predicate with
-the same body, since a roadmap's module is not imported. This section adds four clauses.
+character and its primitive source satisfy it together. `Suggested.lean` uses Tau Ceti's
+`TauCeti.ZeroFreeRightOf`, which has this body. This section adds four clauses.
 
 - Monotonicity, the limit: `ZeroFreeRightOf σ f` holds exactly when `ZeroFreeRightOf σ' f` holds
   for every `σ' > σ`.
@@ -919,8 +924,7 @@ the hypothesis. Neither statement contains the other.
 (c) **The Riesz remainder.** Let `ψ` be primitive, `σ ∈ [1/2, 1)`, and
 `heckeLFunctionC ψ.character` zero-free right of `σ`. Then there is `C` with
 `‖rieszRemainder ψ y‖ ≤ C y^σ` for `y ≥ 2`, and the same for the remainder of a primitive
-Dirichlet character zero-free right of `σ`
-(`PrimitiveDirichletCharacter.norm_rieszRemainder_le_of_zeroFreeRightOf`). Route: the explicit formula of 8.4a(b). For
+Dirichlet character zero-free right of `σ`. Route: the explicit formula of 8.4a(b). For
 `χ : PrimitiveDirichletCharacter`, the remainder is that of its image `ψ` under
 *toPrimitiveRayClassCharacter* (8.4a(b)), and `heckeLFunctionC ψ.character` has the germ of
 `χ.character.LFunction` at every point (11.1), so it is zero-free right of `σ` with it (germ
@@ -928,6 +932,10 @@ invariance, QuasiRiemannHypothesis §1.1). Every zero of
 `Λ(ψ, ·)` lies in the open strip (ZerosOfLFunctions §§5.6a, 6.5), hence in `1 − σ ≤ Re ρ ≤ σ` by the strip form of
 9.5, so `‖y^ρ‖ ≤ y^σ`; the zero sum is at most `y^σ ∑_ρ m_ρ/‖ρ(1 − ρ)‖`, finite by ZerosOfLFunctions §5.6a; and
 `E_ψ(y) = O(log y)`.
+
+*In Tau Ceti:* `TauCeti.PrimitiveDirichletCharacter.exists_norm_rieszRemainder_le_rpow_of_zeroFreeRightOf`
+(the Dirichlet form of (c): a bound `C y^(max σ (1/2))` for `y ≥ 1`, which is `C y^σ` for
+`σ ∈ [1/2, 1)` and `y ≥ 2`).
 
 *Needs:* 8.4a, 9.2–9.5, 11.1 (the comparison of L-functions of *toPrimitiveRayClassCharacter*);
 QuasiRiemannHypothesis §1.1 (germs); ZerosOfLFunctions §§2.1, 5.6a, 6.2–6.5; Mathlib
@@ -1319,6 +1327,8 @@ whose level is a natural number `N` with an instance `NeZero N` where the level 
   `χ.LFunction s = χ'.LFunction s · ∏_{p ∣ N} (1 − χ'(p) p^(−s))` (`LFunction_changeLevel`); and
   the card of `ψ` is `dirichletData ψ.character ψ.isPrimitive`.
 
+*In Tau Ceti:* `TauCeti.PrimitiveDirichletCharacter` (the structure).
+
 *Needs:* Mathlib `DirichletCharacter.conductor`, `DirichletCharacter.primitiveCharacter`,
 `DirichletCharacter.primitiveCharacter_isPrimitive`, `DirichletCharacter.changeLevel`,
 `DirichletCharacter.changeLevel_primitiveCharacter`, `DirichletCharacter.IsPrimitive.inv`,
@@ -1405,6 +1415,11 @@ compatibility with the primitive sources and the cards are stated here.
   comparison at conductor one is the normalized one, `ofSeries_riemannZetaData`. In every case
   the two completed functions agree off `{0, 1}` and have the same punctured germ at every point,
   hence the same orders, zeros and poles.
+
+*In Tau Ceti:* `TauCeti.PrimitiveDirichletCharacter.toPrimitiveRayClassCharacter` (the equivalence);
+`TauCeti.PrimitiveDirichletCharacter.conductor_toPrimitiveRayClassCharacter_of_even`,
+`TauCeti.PrimitiveDirichletCharacter.conductor_toPrimitiveRayClassCharacter_of_not_even` (the
+conductor of the image: `Modulus.spanNat ℚ ψ.level` for even `ψ`, `ratModulus ψ.level _` for odd `ψ`).
 
 *Needs:* 10.3 (`PrimitiveDirichletCharacter`); AnalyticNumberTheoryPartI §0.30 (the rational
 dictionary); LFunctions Layer 0 `EqOffZero`, `ofSeries`, with Tau Ceti
@@ -1728,6 +1743,7 @@ admissible modulus, `TauCeti.ClassFieldTheory.IsAdmissibleModulus.mem_support_of
   `TauCeti.LFunctions.dirichletData_hasFunctionalEquation`, `TauCeti.LFunctions.dirichletData_modOne`
   (11.1).
 - `TauCeti.primePsi`, `TauCeti.primeCount` and `TauCeti.Real.logIntegral` (9.9).
+- `TauCeti.ZeroFreeRightOf`, with the body of the predicate of QuasiRiemannHypothesis §1.1 (9.2–9.9).
 
 ## References
 
