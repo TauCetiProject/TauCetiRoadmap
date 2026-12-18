@@ -1622,6 +1622,26 @@ where every `PGL₂`-module is tilting (8.4 through 1.8, equivalently
   simple, and the binary quadratic forms, a `PGL₂`-module (even weights), are `∇(2)` and not
   tilting (10.4's Checks), so they are not in the essential image.
 
+### 10.8 Bounded tilting complexes and the derived category
+
+For every field `k` and every `q ∈ kˣ`, construct the triangulated strong monoidal equivalence `Kᵇ(Tilt_q(SL₂)) ≌ Dᵇ(Rep_q(SL₂))` induced by inclusion. Use finite saturated weight ideals in the highest-weight structure: prove higher `Ext` vanishing between tiltings, construct finite tilting resolutions in each finite ideal, and extend the comparison to every bounded complex using a common finite ideal. Prove independence of the ideal. Equip the bounded derived side with the monoidal structure of BoundedTensorHomotopyCategories §1.4, using biexact tensor in `Rep_q(SL₂)`, and prove that inclusion and localization give the equivalence’s tensorator and coherence. No finite global dimension of the entire infinite-weight category or universal projectivity of tiltings is assumed. Identify the standard t-structure on the bounded derived side. At `q = 1`, compare through §1.8 with SheafTheoreticSmithTheory §3.5. The same finite-ideal route is a target for general finite root data; this section’s stated equivalence is the rank-one instance.
+
+Source: Ostrik, *Module categories over representations of SL_q(2) in the non-semisimple case*, arXiv:math/0509530, §2.4, Proposition 2.7, citing Beilinson–Bezrukavnikov–Mirković §1.5. The arbitrary-field version is obtained here by the split highest-weight and finite-ideal construction of §§1.5 and 8.1–8.2, not by silently widening Ostrik’s algebraically closed-field convention.
+
+*Needs:* §§1.1, 1.5, 1.8, 8.1–8.2, 10.2; BoundedTensorHomotopyCategories §§0.1–0.2, 1.1, 1.4; SheafTheoreticSmithTheory §3.5 for the `q = 1` comparison; Mathlib `DerivedCategory.Bounded` and native t-structures; Tau Ceti `TauCeti.DerivedCategory.Bounded.Qh`.
+
+### 10.9 Steinberg detection and non-semisimple blocks
+
+Let `k` have characteristic zero and let `q ∈ kˣ` be a root of unity with `q ≠ ±1`; no algebraic-closure hypothesis is needed. Put `ℓ = order(q²)` and `St = T(ℓ−1)`. Prove `St` projective, `St ⊗ Y` projective for every finite-dimensional representation `Y`, and every indecomposable projective tilting. For `0 ≤ n₀ ≤ ℓ−2`, define `n_(2j) = n₀ + 2jℓ` and `n_(2j+1) = 2(j+1)ℓ−2−n₀`, and write `Bᵢ = T(nᵢ)` to distinguish these tiltings from the simple modules `L(λ)` of §1.4. Prove `B₀ = Δ(n₀)` and, for `i > 0`, the Weyl factors of `Bᵢ` are `Δ(nᵢ)` and `Δ(nᵢ₋₁)`. Deduce `End(B₀)=k`, `dim End(Bᵢ)=2` for `i>0`, `dim Hom(Bᵢ,Bⱼ)=1` for `|i−j|=1`, and zero for `|i−j|≥2`. Construct neighboring generators `αᵢ:Bᵢ→Bᵢ₊₁`, `βᵢ:Bᵢ₊₁→Bᵢ`, with `β₀α₀=0`, `αᵢαᵢ₋₁=0`, `βᵢ₋₁βᵢ=0`, and `βᵢαᵢ=αᵢ₋₁βᵢ₋₁` for `i>0` in right-to-left composition; prove the common loop is nonzero and square zero. The singleton blocks are `T(mℓ−1)=Δ(mℓ−1)`, `m≥1`, and are negligible and projective. In an infinite block the `Bᵢ` with `i>0` are the indecomposable projectives with negligible identity.
+
+Transport this full block description through §10.2 to the indecomposables of `Karoubi (Mat_ TL(k, −(q+q⁻¹)))`, keeping endpoints, arrows and pivotal signs. Using §§9.1 and 10.1, prove each negligible tilting is a retract of `St ⊗ Y` for a tilting `Y`; after exact tensoring, `St ⊗ K` splits into its projective cohomology for every bounded tilting complex. Characterize the standard t-structure transported along §10.8 by `Hom(K,Bᵢ[n])=0` for `i>0,n<0` in its `≤0` part and for `i>0,n>0` in its `≥0` part; singleton blocks test their sole object. Prove finite length of block hearts, enough projectives and generation by subquotients of finite sums of powers of the standard representation. Include the positive-loop convention `δ=q+q⁻¹` via the parameter `−q`.
+
+Source: Comes–Ostrik arXiv:1304.3491v1, §2.3 (Definition 2.8, Proposition 2.9, Lemma 2.11) and §4.3.3; Andersen–Polo–Wen Theorem 9.8 and Lemma 9.10, as cited there. These projectivity and retract statements are targets, not consequences of a zero-dimensional trace alone.
+
+*Needs:* §§1.5, 8.1–8.3, 9.1, 10.1–10.2, 10.8; TemperleyLieb §§6.4–6.5, 6.8, 7.1, 7.5; BoundedTensorHomotopyCategories §§1.1–1.4; Mathlib `CategoryTheory.Projective`, derived homology and native shifts.
+
+**Check.** For `ℓ=3,n₀=0`, the weights are `0,4,6,10,…`, and `dim T(4)=5+1=6=2ℓ`; the endpoint loop vanishes but the loop at `B₁` does not.
+
 ### Examples
 
 - `(V^⊗4)^SL₂` has the basis `θ₁₂θ₃₄`, `θ₁₄θ₂₃` of noncrossing matchings, `θ = η`, over every field;
@@ -1637,23 +1657,7 @@ monoidal extension along `Mat_` and `Karoubi`, the monoidal comodule categories,
 the evaluation functors); Tau Ceti's comodule categories, the coordinate Hopf algebras of `SL₂`,
 `GL₂` and `PGL₂` with their standard comodules, linear reductivity in characteristic zero, binary
 forms, `GL_n` point separation, the permutation action on tensor powers and the spin model; the
-SchurWeyl roadmap's §9.3 for a comparison Check.
-
-### 10.8 Bounded tilting complexes and the derived category
-
-For k algebraically closed of characteristic zero and q≠±1 a root of unity, construct the triangulated strong monoidal equivalence Kᵇ(Tilt_q(SL₂))≌Dᵇ(Rep_q(SL₂)) induced by inclusion. Use finite saturated weight ideals in the highest-weight structure: prove higher Ext vanishing between tiltings, construct finite tilting resolutions in each finite ideal, and extend the comparison to every bounded complex using a common finite ideal. Prove independence of the ideal and compatibility with tensor. Do not assume finite global dimension of the entire infinite-weight category or that all tiltings are projective. Identify the standard t-structure on the bounded derived side. Compare the divided-power representations with Ostrik's finite coordinate-Hopf-comodule category, respecting the q/inverse convention; build this comparison rather than identifying categories by name.
-
-Source: Ostrik, *Module categories over representations of SL_q(2) in the non-semisimple case*, arXiv:math/0509530, §2.5, citing Beilinson–Bezrukavnikov–Mirković §1.5.
-
-*Needs:* §§1.1, 1.5, 8.1–8.2, 10.2; BoundedTensorHomotopyCategories §§0.1–0.2, 1.1; Mathlib `DerivedCategory` and native t-structures.
-
-### 10.9 Steinberg detection and non-semisimple blocks
-
-Under §10.8's hypotheses put ℓ=order(q²) and St=T(ℓ−1). Prove St is projective, St⊗Y is projective for every finite-dimensional representation Y, and every indecomposable projective is tilting. In each non-semisimple tilting block identify the endpoint L₀ and chain Lᵢ, i>0, of indecomposable projectives with negligible identity. In singleton blocks the unique indecomposable is negligible and projective. Give neighboring arrows, loop relations and comparison with native Temperley–Lieb blocks, including the pivotal sign. Prove each negligible tilting is a retract of St⊗Y for a tilting Y, and St⊗K splits into projective cohomology for every bounded tilting complex. Deduce that the standard t-structure transported along §10.8 is characterized by Hom(K,Lᵢ[n])=0 for i>0 and n<0 for its ≤0 part, and n>0 for its ≥0 part; singleton blocks test their sole object. Prove finite length of block hearts, enough projectives and generation by subquotients of finite sums of powers of the standard representation. Include the alternative loop convention δ=q+q⁻¹ by replacing the quantum parameter by −q.
-
-Source: Comes–Ostrik arXiv:1304.3491, §2.4 and §4.3.3, citing Andersen–Polo–Wen and Andersen. These projectivity and retract statements are targets, not consequences of a zero-dimensional trace alone.
-
-*Needs:* §§8.1–8.3, 10.2, 10.8; TemperleyLieb §§6.4–6.5, 6.8, 7.1, 7.5; BoundedTensorHomotopyCategories §§1.1–1.3; Mathlib `Projective`, derived homology and native shifts.
+SchurWeyl roadmap's §9.3 for a comparison Check; BoundedTensorHomotopyCategories §§0.1–0.2, 1.1–1.4 for §§10.8–10.9 and TemperleyLieb §§6.4–6.5, 6.8 for negligible/projective detection.
 
 ## Scope and ownership
 
@@ -1714,6 +1718,7 @@ Source: Comes–Ostrik arXiv:1304.3491, §2.4 and §4.3.3, citing Andersen–Pol
   generation, the Jones–Wenzl projections as symmetrizers, the binary forms as the simple
   `SL₂`-modules and the Clebsch–Gordan rule.
 - **Owned elsewhere:**
+  - the finite-dimensional coordinate Hopf algebra `O(SL_q(2))`, its reconstruction from tiltings and the comparison of its comodules with `Rep_q(SL₂)`: NonsymmetricTannakaReconstruction §2.6, consuming §10.2; this roadmap’s §10.8 works directly in `Rep_q(SL₂)` and takes no reverse dependency on that reconstruction;
   - the generic algebra, `U_A`, PBW bases, braid automorphisms, Weyl lattices `V_A(λ)` and the
     root-of-unity modules `Δ_ζ(λ)`, `L_ζ(λ)` over subfields of `ℂ`: QuantumEnvelopingAlgebras;
   - simplicity and complete reducibility of quantum `O_int` for the generic algebra, including
@@ -1771,11 +1776,14 @@ Source: Comes–Ostrik arXiv:1304.3491, §2.4 and §4.3.3, citing Andersen–Pol
 - Algebra: `IsPrimitiveRoot`, `LaurentPolynomial`, `AddMonoidAlgebra`.
 - Categories: `BraidedCategory`, `RigidCategory`, `MonoidalPreadditive`, `MonoidalLinear`,
   `Karoubi`, `Mat_`, `CategoryTheory.Abelian.Ext`, `Simple`, `Indecomposable`,
-  `Functor.IsEquivalence`, `SymmetricCategory`, `CategoryTheory.ObjectProperty.FullSubcategory`.
+  `Functor.IsEquivalence`, `SymmetricCategory`, `CategoryTheory.ObjectProperty.FullSubcategory`;
+  for §§10.8–10.9, `DerivedCategory.Bounded`, native t-structures and `CategoryTheory.Projective`.
 - For 10.4–10.5: `Matrix.SpecialLinearGroup`, `Subalgebra.centralizer`, `Polynomial.Chebyshev.S`,
   `catalan`.
 
 ### From Tau Ceti
+
+- For §10.8, `TauCeti.HomotopyCategory.Bounded` and the localization `TauCeti.DerivedCategory.Bounded.Qh` into Mathlib `DerivedCategory.Bounded`; the bounded derived tensor is supplied by BoundedTensorHomotopyCategories §1.4.
 
 - Root systems (`TauCeti/LinearAlgebra/RootSystem/`): `RootPairing.affineWeylGroup`,
   `RootPairing.fundamentalAlcove`, `RootPairing.closedFundamentalAlcove`,
@@ -1904,6 +1912,8 @@ In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
 
 ### From TauCetiRoadmap.TemperleyLieb
 
+- §§6.4–6.5 and 6.8 provide traces, negligible morphisms and their generation for §10.9; they do not independently supply the block quiver, which is stated in §10.9.
+
 - Layer 7: the Karoubi envelope and its root-of-unity quotient, the morphism and monoidal ideals
   and monoidal quotients with their braided, rigid, pivotal, spherical and ribbon descents, the
   `Karoubi` and `Mat_` lifts, and the criterion that a `K`-linear, additive, idempotent-complete
@@ -1942,7 +1952,15 @@ In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
 
 - 4.4: the Coxeter number `h`.
 
+### From TauCetiRoadmap.BoundedTensorHomotopyCategories
+
+- §§0.1–0.2 and 1.1–1.4 supply bounded homotopy categories, triangles, signed tensor, splitting, exact nonzero-object detection and the bounded derived tensor product for §§10.8–10.9.
+
 ## References
+
+- V. Ostrik, *Module categories over representations of SL_q(2) in the non-semisimple case*, arXiv:math/0509530, §2.4, Proposition 2.7, and §2.5.
+- J. Comes and V. Ostrik, *On Deligne’s category Repᵃᵇ(S_d)*, arXiv:1304.3491v1, §2.3 and §4.3.3.
+- A. Beilinson, R. Bezrukavnikov and I. Mirković, *Tilting exercises*, §1.5, as cited in Ostrik §2.4; the finite-ideal comparison is a target in §10.8.
 
 - G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993.
   Numbered locators are as restated by McGerty (31.1.3), Bao–Wang 2016 (4.1.2, 24.1.6, 24.3.3 and

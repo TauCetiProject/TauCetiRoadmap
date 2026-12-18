@@ -1,9 +1,17 @@
-import Mathlib
+import Mathlib.CategoryTheory.Triangulated.TStructure.Heart
 
 /-!
 These are suggested forms, not an exhaustive checklist. README.md is definitive.
-The Deligne category, Δ and its t-structure are construction targets there;
-this file uses the native heart API once a t-structure has been supplied.
+The headline targets are the ideal classification (README §2.2), the native
+t-structure and pre-Tannakian heart (§§3.2–3.3), the exact extension (§4.1),
+and the compatible internal-group dichotomy (§4.4). They require the carrier
+D_d of DeligneInterpolationCategories §1.1, its diagram morphisms and Δ;
+the dichotomy also requires the fundamental group of TannakianCategories
+§2.4 and Deligne internal reconstruction from README §4.3. These assembled
+carriers are not available at the dependency pins, so the headlines cannot
+yet be stated here. HeartCarrier records only the native heart carrier
+once a t-structure is supplied; Mathlib already proves its membership and
+shift laws, cited in the README contracts.
 -/
 
 namespace TauCetiRoadmap.DeligneAbelianEnvelopesAndTensorIdeals
@@ -17,20 +25,5 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
 
 /-- The native carrier used for the abelian envelope in README §3.3. -/
 abbrev HeartCarrier (t : TStructure C) := t.heart.FullSubcategory
-
-/-- The precise intersection condition, not a private proposition placeholder. -/
-theorem mem_heart_iff (t : TStructure C) (X : C) :
-    t.heart X ↔ t.IsLE X 0 ∧ t.IsGE X 0 := by
-  sorry
-
-/-- Shift convention for the Δ-split definition in README §3.1. -/
-theorem shift_le (t : TStructure C) (X : C) (a n : ℤ) (h : t.le n X) :
-    t.le (n - a) (X⟦a⟧) := by
-  sorry
-
-/-- The coaisle uses the same degree convention. -/
-theorem shift_ge (t : TStructure C) (X : C) (a n : ℤ) (h : t.ge n X) :
-    t.ge (n - a) (X⟦a⟧) := by
-  sorry
 
 end TauCetiRoadmap.DeligneAbelianEnvelopesAndTensorIdeals
