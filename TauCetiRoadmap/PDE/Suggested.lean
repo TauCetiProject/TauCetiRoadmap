@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import TauCeti.Analysis.Sobolev.W1p.Zero
 public import TauCeti.Analysis.Sobolev.W1p.Restriction
+public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
 public import TauCeti.Analysis.Sobolev.Wkp.Basic
 public import TauCeti.Analysis.PDE.Ellipticity.Basic
 public import TauCeti.Analysis.PDE.EnergyForm.Sobolev
@@ -21,24 +22,33 @@ inverse-coercive ellipticity predicate of the Conventions, and the Calderón–Z
 structure of Layer 2. Everything else the roadmap plans, including
 every API bullet and every Check, lives in the README.
 
-Headline theorems stated here: the Poincaré–Wirtinger inequality on connected bounded Lipschitz
-domains (§1.5); the trace theorem with its kernel, the extension operator and Rellich compactness on
-bounded Lipschitz domains (§1.6); `W^{1,p}_Γ(Ω)` at `Γ = frontier Ω` and Poincaré–Friedrichs (§1.8);
+Headline theorems stated here: the trace theorem with its kernel on bounded Lipschitz domains, and
+the agreement of the Lipschitz-domain predicate with Tau Ceti's `Set.IsLipschitzDomain`, through
+which the pinned theorems of §§1.5–1.6 apply to it (§1.6); `W^{1,p}_Γ(Ω)` at `Γ = frontier Ω` and
+Poincaré–Friedrichs (§1.8);
 Calderón–Zygmund `Lᵖ` and weak-`(1,1)` bounds (§2.3); the classical Hopf boundary-point lemma
 (§3.2); the Dirichlet problem with an `H¹` lifting and `H⁻¹` forcing (§4.2); the Fredholm
 compatibility condition for Gårding forms (§4.3); the coercive mixed problem and the compatibility
 condition of the pure Neumann problem (§4.5); the mixed and Neumann eigenbasis, min–max, Neumann
-kernel, second Neumann eigenvalue and self-adjoint realization (§4.6); De Giorgi–Nash–Moser Hölder
-continuity and the Harnack inequality in every dimension for non-symmetric inverse-coercive
-coefficients (§5.4); the Krylov–Safonov Hölder estimate and Harnack inequality for strong solutions
+kernel, second Neumann eigenvalue and self-adjoint realization (§4.6); the Krylov–Safonov Hölder
+estimate and Harnack inequality for strong solutions
 (§5.5); and the interior Schauder estimate (§5.6). The strong-type maximal inequality of §2.1 is a
 theorem at the pin (`TauCeti.lintegral_rpow_maximalFunction_le`) and is not restated, nor are
 Meyers–Serrin density in every order (§1.2, `TauCeti.Wkp.dense_contDiffOn_representatives`),
 Calderón's agreement of `W^{k,p}(ℝⁿ)` with the Bessel-potential scale for `1 < p < ∞`, with
 equivalent norms (§1.3, `MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`,
-`TauCeti.Wkp.exists_norm_le_mul_norm_toBesselPotentialSpace`), and
+`TauCeti.Wkp.exists_norm_le_mul_norm_toBesselPotentialSpace`), the Poincaré–Wirtinger
+inequality, the extension operator and Rellich compactness on bounded Lipschitz domains in the
+sense of `Set.IsLipschitzDomain` (§§1.5–1.6,
+`TauCeti.W1p.exists_eLpNorm_value_sub_setAverage_le_of_isLipschitzDomain`,
+`TauCeti.W1p.exists_extensionL_of_isLipschitzDomain`,
+`TauCeti.W1p.isCompactOperator_value_of_isLipschitzDomain`),
 interior `H²` regularity for locally Lipschitz coefficients (§5.1,
-`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`).
+`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`), and
+De Giorgi–Nash–Moser Hölder continuity and the Harnack inequality in every dimension for
+non-symmetric inverse-coercive coefficients (§5.4,
+`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE`,
+`TauCeti.PDE.exists_ae_ae_value_le_mul_value_of_isUniformlyEllipticAE`).
 
 Headline theorems not statable at the pins, and what each lacks:
 
@@ -104,22 +114,17 @@ def IsLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))) : Prop :=
         (z ∈ Ω ↔ γ (WithLp.toLp 2 fun i : Fin n => e (z - x) (Fin.castSucc i)) <
           e (z - x) (Fin.last n))
 
+/-- **Agreement with Tau Ceti's Lipschitz domains** (§1.6). `IsLipschitzDomain` is Tau Ceti's
+`Set.IsLipschitzDomain` with model space `ℝⁿ`: a rigid chart followed by the linear isometry
+`ℝ^(n+1) ≃ ℝ × ℝⁿ` that moves the last coordinate first is an affine isometry chart sending the
+frontier point to `0`, and conversely the linear part of such a chart followed by the inverse
+isometry is a rigid chart, with the same graph function, radius and half-height. -/
+theorem isLipschitzDomain_iff_set_isLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))) :
+    IsLipschitzDomain Ω ↔ Set.IsLipschitzDomain Ω (EuclideanSpace ℝ (Fin n)) := by
+  sorry
+
 variable {mu : Measure (EuclideanSpace ℝ (Fin (n + 1)))} [mu.IsAddHaarMeasure]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
-
-/-- **Poincaré–Wirtinger** (§1.5). On a nonempty connected bounded Lipschitz domain and for
-finite `p`, every `W^{1,p}` function is within a constant multiple of its gradient's `Lᵖ` norm
-of its mean (Evans, §5.8.1, Theorem 1). The constant depends on `Ω` and `p`; the convex and
-ball cases are the pinned `TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex` and
-`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_eq_ball`. -/
-theorem exists_poincare_wirtinger (hp : p ≠ ⊤) (Ω : Opens (EuclideanSpace ℝ (Fin (n + 1))))
-    (hΩ : IsLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
-    (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
-    (hc : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin (n + 1))))) :
-    ∃ C : ℝ≥0, ∀ u : W1p mu Ω p,
-      eLpNorm (fun x => W1p.value u x - ⨍ y in (Ω : Set _), W1p.value u y ∂mu) p
-        (mu.restrict Ω) ≤ C * ‖W1p.gradient u‖ₑ := by
-  sorry
 
 /-- **The trace theorem** (§1.6). On a bounded Lipschitz domain and for finite `p` there is a
 bounded trace operator `W^{1,p}(Ω) → Lᵖ(∂Ω, μHE[n])`, with `μHE[n]` the normalized
@@ -139,27 +144,6 @@ theorem exists_trace (hp : p ≠ ⊤) (Ω : Opens (EuclideanSpace ℝ (Fin (n + 
           =ᵐ[(μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + 1)))).restrict
             (frontier (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))] f) ∧
       LinearMap.ker T.toLinearMap = (w1p0Submodule mu Ω p).toSubmodule := by
-  sorry
-
-/-- **The extension operator** (§1.6). On a bounded Lipschitz domain there is a bounded linear
-extension `W^{1,p}(Ω) → W^{1,p}(ℝ^(n+1))` that is a right inverse of restriction
-(Evans, §5.4, Theorem 1, for `C¹` boundaries; Stein, *Singular Integrals*, Chapter VI, §3, for
-Lipschitz boundaries). -/
-theorem exists_extension (Ω : Opens (EuclideanSpace ℝ (Fin (n + 1))))
-    (hΩ : IsLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
-    (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1))))) :
-    ∃ Ext : W1p mu Ω p →L[ℝ] W1p mu ⊤ p, ∀ u, W1p.restrictL le_top (Ext u) = u := by
-  sorry
-
-/-- **Rellich–Kondrachov on `W^{1,p}(Ω)`** (§1.6). On a bounded Lipschitz domain the inclusion
-`W^{1,p}(Ω) → Lᵖ(Ω)` is compact for every `1 ≤ p ≤ ∞` (Evans, §5.7, Theorem 1, for finite `p`;
-the case `p = ∞` through equi-Lipschitz extensions and Arzelà–Ascoli). The zero-boundary case on
-a bounded open set is the pinned `TauCeti.W1p0.isCompactOperator_valueL`. -/
-theorem isCompactOperator_valueL_of_isLipschitzDomain
-    (Ω : Opens (EuclideanSpace ℝ (Fin (n + 1))))
-    (hΩ : IsLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
-    (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1))))) :
-    IsCompactOperator (W1p.value : W1p mu Ω p →L[ℝ] Lp ℝ p (mu.restrict Ω)) := by
   sorry
 
 end LipschitzDomains
@@ -540,55 +524,6 @@ section Layer5
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure]
-
-/-- **De Giorgi–Nash–Moser in every dimension** (§5.4). Fix the ellipticity ratio `ratio`. There
-are `α ∈ (0, 1]` and `C > 0`, depending only on `ratio` and the dimension, such that for every
-inverse-coercive coefficient field `a` with constants `0 < λ ≤ Λ ≤ ratio·λ`, measurable and not
-necessarily symmetric, every weak solution `u ∈ H¹(B(x₀, 2r))` of the homogeneous equation
-`−∂ⱼ(aⁱʲ∂ᵢu) = 0` has a representative that is `α`-Hölder on `B(x₀, r)` with constant
-`C r^(−α) · r^(−n/2) ‖u‖_{L²(B(x₀,2r))}` (Gilbarg–Trudinger, Theorem 8.22 and Theorem 8.24;
-Armstrong–Kempe, arXiv:2604.05984, `holder_Moser`, for the unit-ball statement with
-`λ = 1` and `n ≥ 3`). The operator-bound-ellipticity, thickening form, in every dimension, is the
-pinned `TauCeti.PDE.exists_holderOnWith_preciseRepresentative`. -/
-theorem exists_holderOnWith_of_isWeakSolution_ball (ratio : ℝ) :
-    ∃ (α : ℝ≥0) (C : ℝ), 0 < α ∧ α ≤ 1 ∧ 0 < C ∧
-      ∀ (lam Lam : ℝ) (x₀ : EuclideanSpace ℝ ι) (r : ℝ)
-        (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
-        (u : W1p mu ⟨ball x₀ (2 * r), isOpen_ball⟩ 2),
-        0 < r → Lam ≤ ratio * lam →
-        IsUniformlyEllipticAE mu (ball x₀ (2 * r)) a lam Lam →
-        AEStronglyMeasurable a (mu.restrict (ball x₀ (2 * r))) →
-        (∀ v : W1p0 mu ⟨ball x₀ (2 * r), isOpen_ball⟩ 2,
-          energyFormH1 a 0 0 u (v : W1p mu ⟨ball x₀ (2 * r), isOpen_ball⟩ 2) = 0) →
-        ∃ v : EuclideanSpace ℝ ι → ℝ,
-          (W1p.value u : EuclideanSpace ℝ ι → ℝ) =ᵐ[mu.restrict (ball x₀ (2 * r))] v ∧
-          HolderOnWith (C * r ^ (-(α : ℝ)) * (r ^ (-(Fintype.card ι : ℝ) / 2) *
-            √(∫ y in ball x₀ (2 * r), W1p.value u y ^ 2 ∂mu))).toNNReal α v (ball x₀ r) := by
-  sorry
-
-/-- **The Harnack inequality for weak solutions** (§5.4). Fix the ellipticity ratio `ratio`.
-There is `C > 0`, depending only on `ratio` and the dimension, such that for every
-inverse-coercive coefficient field `a` with constants `0 < λ ≤ Λ ≤ ratio·λ`, measurable and not
-necessarily symmetric, and every weak solution `u ∈ H¹(B(x₀, 4r))` of the homogeneous equation
-`−∂ⱼ(aⁱʲ∂ᵢu) = 0` that is nonnegative almost everywhere on `B(x₀, 4r)`, one has `u(x) ≤ C u(y)`
-for almost every `x` and almost every `y` in `B(x₀, r)`. This is
-`ess sup_{B(x₀,r)} u ≤ C ess inf_{B(x₀,r)} u`, written pairwise so that no junk value of a real
-essential supremum enters (Gilbarg–Trudinger, Theorem 8.20, with no lower-order terms, where
-the constant depends on `n` and `Λ/λ` only). -/
-theorem harnack_of_isWeakSolution_ball (ratio : ℝ) :
-    ∃ C : ℝ, 0 < C ∧
-      ∀ (lam Lam : ℝ) (x₀ : EuclideanSpace ℝ ι) (r : ℝ)
-        (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
-        (u : W1p mu ⟨ball x₀ (4 * r), isOpen_ball⟩ 2),
-        0 < r → Lam ≤ ratio * lam →
-        IsUniformlyEllipticAE mu (ball x₀ (4 * r)) a lam Lam →
-        AEStronglyMeasurable a (mu.restrict (ball x₀ (4 * r))) →
-        (∀ᵐ x ∂(mu.restrict (ball x₀ (4 * r))), 0 ≤ W1p.value u x) →
-        (∀ v : W1p0 mu ⟨ball x₀ (4 * r), isOpen_ball⟩ 2,
-          energyFormH1 a 0 0 u (v : W1p mu ⟨ball x₀ (4 * r), isOpen_ball⟩ 2) = 0) →
-        ∀ᵐ x ∂(mu.restrict (ball x₀ r)), ∀ᵐ y ∂(mu.restrict (ball x₀ r)),
-          W1p.value u x ≤ C * W1p.value u y := by
-  sorry
 
 /-- **The Krylov–Safonov Hölder estimate** (§5.5). Let `n = card ι ≥ 1`, let `a` be measurable
 and uniformly elliptic on `B(x₀, 2r)` with constants `λ, Λ`, and let `u ∈ W^{2,n}(B(x₀, 2r))`

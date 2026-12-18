@@ -894,7 +894,7 @@ with the enclosing width as constant and no connectedness, is the pinned
 `TauCeti.W1p.norm_value_le_mul_norm_gradient_of_subset_slab`. Prove it at `p = ∞` on the
 closure-defined `W^{1,∞}_0(Ω)` from the Lipschitz representative. On a nonempty connected
 bounded Lipschitz domain prove Poincaré–Wirtinger `‖u − u_Ω‖_p ≤ C(Ω, p)‖∇u‖_p` for finite `p`
-(`exists_poincare_wirtinger` in `Suggested.lean`; Evans, §5.8.1, Theorem 1, for `C¹` boundaries):
+(Evans, §5.8.1, Theorem 1, for `C¹` boundaries):
 use §1.6's
 extension and Rellich compactness, a normalized contradiction sequence, and the fact that a
 distributional zero gradient on a connected open set is constant. At `p = ∞` use the extension
@@ -914,6 +914,8 @@ Sobolev–Poincaré inequality
   motions.
 - The componentwise theorem with uniform constants, and the failure of a single global mean
   on two disjoint balls.
+
+*In Tau Ceti:* `TauCeti.W1p.exists_eLpNorm_value_sub_setAverage_le_of_isLipschitzDomain` (Poincaré–Wirtinger on a bounded preconnected open set satisfying `Set.IsLipschitzDomain`, which §1.6's predicate does by `isLipschitzDomain_iff_set_isLipschitzDomain`, for every additive Haar measure, every `1 ≤ p ≤ ∞` and the mean over any subset of `Ω` of positive measure).
 
 **Checks.**
 
@@ -944,7 +946,10 @@ Define the Lipschitz-domain predicate for open subsets of `ℝ^{n+1}`: at each f
 after a translation and a linear isometry, the domain inside an open cylinder of horizontal
 radius `r` and vertical half-height `h` is exactly the region strictly above the graph of a
 Lipschitz function of the first `n` coordinates (`IsLipschitzDomain` in `Suggested.lean`;
-Grisvard, *Elliptic Problems in Nonsmooth Domains*, Definition 1.2.1.1). Supply restriction to
+Grisvard, *Elliptic Problems in Nonsmooth Domains*, Definition 1.2.1.1), and prove that it is Tau
+Ceti's `Set.IsLipschitzDomain` with model space `ℝⁿ` (`isLipschitzDomain_iff_set_isLipschitzDomain`
+in `Suggested.lean`) by composing charts with the linear isometry `ℝ^{n+1} ≃ ℝ × ℝⁿ` that moves
+the last coordinate first. Supply restriction to
 smaller charts, rigid-coordinate transport and positive dilation, and for bounded domains a
 finite chart cover with explicit Lipschitz constants. Prove that `C¹` domains satisfy it by the
 local-graph comparison; cone conditions are separate hypotheses and do not redefine the
@@ -970,14 +975,14 @@ boundary, and prove `ker T = W^{1,p}_0(Ω)` in both directions by boundary chart
 extension and inward cutoff and mollification (`exists_trace` in `Suggested.lean`; Evans, §5.5,
 Theorems 1 and 2, for `C¹` boundaries). Construct the bounded extension operator
 `W^{1,p}(Ω) → W^{1,p}(ℝ^{n+1})`,
-a right inverse of restriction, for every `1 ≤ p ≤ ∞` (`exists_extension`; Evans, §5.4,
+a right inverse of restriction, for every `1 ≤ p ≤ ∞` (Evans, §5.4,
 Theorem 1 for `C¹` boundaries by reflection; Stein, *Singular Integrals*, Chapter VI, §3,
 Theorem 5 for Lipschitz boundaries). At `p = ∞` retain the bounded trace from the Lipschitz
 representative and its agreement with the finite-`p` traces, but not the kernel equality with
 the full-norm closure `W^{1,∞}_0`, which is false. Keep zero extension and its precise trace
 hypotheses separate from compact-support density. Prove Rellich compactness
 `W^{1,p}(Ω) → Lᵖ(Ω)` on bounded Lipschitz domains for every `1 ≤ p ≤ ∞`
-(`isCompactOperator_valueL_of_isLipschitzDomain`; Evans, §5.7, Theorem 1, for `C¹` boundaries): for
+(Evans, §5.7, Theorem 1, for `C¹` boundaries): for
 finite `p` by
 extension and translation estimates, and at `p = ∞` through uniformly bounded equi-Lipschitz
 extensions and Arzelà–Ascoli on the compact closure. The zero-boundary case on an arbitrary
@@ -985,7 +990,7 @@ bounded open set is the pinned `TauCeti.W1p0.isCompactOperator_valueL`, and the 
 restriction of `W^{1,p}(Ω)` to an open `V` with compact closure inside `Ω` compact into `Lᵖ(V)`
 for every `1 ≤ p ≤ ∞` and every open `Ω`, is the pinned
 `TauCeti.W1p.isCompactOperator_value_restrictL`;
-the target is the statement up to the boundary, which is where the Lipschitz hypothesis
+the statement here is the one up to the boundary, which is where the Lipschitz hypothesis
 enters. Give its target ranges `1 ≤ q < p*` if `p < n`, every finite `q` if `p = n`, and Hölder
 compactness below the Morrey exponent if `p > n`. These constructions use no mean-zero Poincaré
 theorem; §1.5 consumes them.
@@ -997,6 +1002,8 @@ theorem; §1.5 consumes them.
   on intervals.
 - The extension operator has norm depending on the chart data and `p`, and preserves
   nonnegativity when built by reflection.
+
+*In Tau Ceti:* `TauCeti.W1p.exists_extensionL_of_isLipschitzDomain` (the extension operator, preserving almost-everywhere nonnegativity) and `TauCeti.W1p.isCompactOperator_value_of_isLipschitzDomain` (Rellich compactness), for every additive Haar measure and every `1 ≤ p ≤ ∞`, on bounded open sets satisfying `Set.IsLipschitzDomain`, which the predicate above does by `isLipschitzDomain_iff_set_isLipschitzDomain`.
 
 **Checks.**
 
@@ -2416,7 +2423,7 @@ interval of length `C(r/R)^α R^{−n/2}‖u‖_{L²(B(x₀,R))}` with `0 < α �
 the reduction of the supremum, the oscillation-decay dichotomy and the power law along
 `B(x₀, R/4^j)`, with De Giorgi's level-set decay, the isoperimetric inequality on balls and the
 Caccioppoli inequality for truncations as ingredients). Prove the ball statement
-(`exists_holderOnWith_of_isWeakSolution_ball` in `Suggested.lean`; Gilbarg–Trudinger, Theorem 8.22;
+(Gilbarg–Trudinger, Theorem 8.22;
 De Giorgi, Nash, Moser): there are `α ∈ (0, 1]` and `C > 0` depending only on `n` and the ratio
 `Λ/λ` such that every weak solution `u ∈ H¹(B(x₀, 2r))` has a representative that is
 `α`-Hölder on `B(x₀, r)` with constant `C r^{−α} · r^{−n/2}‖u‖_{L²(B(x₀,2r))}`. The four
@@ -2436,7 +2443,7 @@ weak solutions (Gilbarg–Trudinger, Theorems 8.18 and 8.20): for `u ∈ H¹(B(x
 almost everywhere, a weak solution of the homogeneous equation,
 `u(x) ≤ C(n, Λ/λ) u(y)` for almost every `x, y ∈ B(x₀, r)`, that is
 `ess sup_{B(x₀,r)} u ≤ C ess inf_{B(x₀,r)} u`, stated pairwise so that no junk value of a real
-essential supremum enters (`harnack_of_isWeakSolution_ball` in `Suggested.lean`); these give the
+essential supremum enters; these give the
 strong maximum principle of §3.2 for weak solutions (Theorem 8.19).
 
 *In Tau Ceti:* `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE` (the ball statement, for the precise representative), `TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value_of_isUniformlyEllipticAE` (the weak Harnack inequality for nonnegative supersolutions, for every `s > 0` with `(n − 2)s < n`, on `B(x₀, r)` when `B(x₀, 8√n r) ⊆ Ω`) and `TauCeti.PDE.exists_ae_ae_value_le_mul_value_of_isUniformlyEllipticAE` (the Harnack inequality), in every dimension `n ≥ 1`.
