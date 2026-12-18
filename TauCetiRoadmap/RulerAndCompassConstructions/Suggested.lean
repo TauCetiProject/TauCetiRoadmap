@@ -49,7 +49,7 @@ namespace TauCetiRoadmap.RulerAndCompassConstructions
 /-! ## Layer 1: constructible points -/
 
 /-- **Points constructible with ruler and compass** from `0` and `1` (Stewart, Definitions 7.2
-and 7.4, pp. 91–92; Escofier, §5.1, p. 79): a new point is an intersection of two distinct lines
+and 7.4, pp. 91–92; Escofier, §5.1, pp. 79–80): a new point is an intersection of two distinct lines
 through constructed points, of such a line with a circle centred at a constructed point whose
 radius is the distance of two distinct constructed points, or of two distinct such circles. -/
 inductive IsRulerCompassConstructible : ℂ → Prop
@@ -78,7 +78,8 @@ def constructibleField : Subfield ℂ :=
   sInf {K : Subfield ℂ | ∀ z : ℂ, z ^ 2 ∈ K → z ∈ K}
 
 /-- **Ruler-and-compass constructibility is membership in `constructibleField`** (Stewart,
-Theorem 7.7, p. 93; Escofier, §5.5, p. 83, and §5.7, p. 85). -/
+Theorem 7.7, p. 93; Escofier, §5.5, pp. 83–84, and §5.7, pp. 85–87, for the two real
+coordinates). -/
 theorem isRulerCompassConstructible_iff {z : ℂ} :
     IsRulerCompassConstructible z ↔ z ∈ constructibleField := by
   sorry
@@ -95,7 +96,7 @@ theorem mem_constructibleField_iff_exists_tower {z : ℂ} :
   sorry
 
 /-- **Constructible numbers have degree a power of `2`** (Stewart, Theorem 7.12, p. 98;
-Escofier, §5.5, p. 83). -/
+Escofier, §5.5(2), pp. 83–84, for the real coordinates). -/
 theorem exists_natDegree_minpoly_eq_two_pow {z : ℂ} (hz : z ∈ constructibleField) :
     IsIntegral ℚ z ∧ ∃ k : ℕ, (minpoly ℚ z).natDegree = 2 ^ k := by
   sorry
