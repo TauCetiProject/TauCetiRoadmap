@@ -487,12 +487,12 @@ aspherical (GeometricTopology §8.1); choose a smooth Riemannian metric and resc
 normalized (Poincare3D §1.3), run the Ricci flow with surgery, and apply §1.4 to a component of a
 late slice with the submanifold of §3.3, transporting the decomposition to `M` along a
 diffeomorphism (§3.1). This discharges GeometricTopology §8.6's target, and the hypothesis that
-SeifertFiberedSpaces §§5.4 and 6.2 and GeometricTopologyPartII §9.1 take.
+SeifertFiberedSpaces §§5.4 and 6.2 and GeometricTopologyPartII §8.4 take.
 
 Deduce Aschenbrenner–Friedl–Wilton's Theorem 1.14 for closed manifolds: the JSJ pieces of a closed
 orientable irreducible 3-manifold (GeometricTopologyPartII §8.1) are Seifert fibred or
 finite-volume hyperbolic. A JSJ piece with boundary that is atoroidal and not Seifert fibred is
-finite-volume hyperbolic by GeometricTopologyPartII §9.1. When the JSJ family is empty, `M` is
+finite-volume hyperbolic by GeometricTopologyPartII §8.4. When the JSJ family is empty, `M` is
 Seifert fibred or atoroidal, since the empty family is then a torus decomposition
 (`TauCeti.IsJSJDecomposition`; `TauCeti.isJSJDecomposition_of_isEmpty` is the converse); in the
 atoroidal case the
@@ -507,7 +507,7 @@ toroidal.
 - *Glued trefoil exteriors.* The decomposition is the gluing torus, with two Seifert pieces.
 
 *Needs:* §§1.4, 2.2, 2.3, 3.1, 3.3; Poincare3D §1.3; GeometricTopology §§8.1, 8.6;
-GeometricTopologyPartII §§8.1, 9.1; Tau Ceti `TauCeti.GeometrizationConjecture`,
+GeometricTopologyPartII §§8.1, 8.4; Tau Ceti `TauCeti.GeometrizationConjecture`,
 `TauCeti.isGeometricTorusDecomposition_of_isEmpty_of_isSeifertFibered`,
 `TauCeti.isJSJDecomposition_of_isEmpty`.
 
@@ -555,7 +555,7 @@ GeometricTopologyPartII §8.1; Tau Ceti
 ### Dependencies
 
 Layers 1–2; SingularRicciFlows §7.2; Poincare3D §§1.3, 7.2, 12.1; GeometricTopology §§7.2, 7.3,
-8.1, 8.4, 8.6; GeometricTopologyPartII §§8.1, 9.1.
+8.1, 8.4, 8.6; GeometricTopologyPartII §§8.1, 8.4.
 
 ## Layer 4: torus boundary and hyperbolization with cusps
 
@@ -568,7 +568,7 @@ of `M̄` is compressible then `M̄` is a solid torus (irreducibility and the loo
 GeometricTopology §8.1), Seifert fibred. Otherwise the relative JSJ theorem (GeometricTopologyPartII
 §8.2) gives a characteristic torus family with Seifert fibred or atoroidal pieces; an atoroidal
 piece with nonempty boundary that is not Seifert fibred is finite-volume hyperbolic by
-GeometricTopologyPartII §9.1, whose hypothesis `TauCeti.GeometrizationConjecture` is §3.4; if the
+GeometricTopologyPartII §8.4, whose hypothesis `TauCeti.GeometrizationConjecture` is §3.4; if the
 family is empty and `∂M̄ = ∅`, §3.4 applies directly. The tori of the family, moved into the
 interior, form the decomposition.
 
@@ -595,7 +595,7 @@ CharacteristicSubmanifoldsOfThreeManifolds §6.5 proves from the enclosing theor
 - *Figure-eight knot exterior.* Its interior is finite-volume hyperbolic, with the empty
   decomposition.
 
-*Needs:* §§1.3, 3.4; GeometricTopology §8.1; GeometricTopologyPartII §§8.2, 9.1;
+*Needs:* §§1.3, 3.4; GeometricTopology §8.1; GeometricTopologyPartII §§8.2, 8.4;
 MinimalSurfacesInThreeManifolds §6.6; CharacteristicSubmanifoldsOfThreeManifolds §6.5.
 
 ### 4.2 Hyperbolization with cusps
@@ -605,7 +605,7 @@ not Seifert fibred is finite-volume hyperbolic (`TauCeti.IsFiniteVolumeHyperboli
 Thurston's hyperbolization theorem for Haken manifolds with torus boundary (Thurston, *Three
 dimensional manifolds, Kleinian groups and hyperbolic geometry*, Bull. Amer. Math. Soc. 6 (1982),
 Theorem 2.6), together with the closed case of §3.5. Route: with no ends, §3.5; with ends, the
-statement of GeometricTopologyPartII §9.1, "Hyperbolicity of atoroidal pieces", whose hypothesis
+statement of GeometricTopologyPartII §8.4, "Hyperbolicity of atoroidal pieces", whose hypothesis
 `TauCeti.GeometrizationConjecture` is §3.4, transported to `N` through §1.3. The hyperbolic metric
 is unique up to isometry (GeometricTopology §7.3, Mostow–Prasad). This is the form consumed by
 TamenessAndTheCoveringTheorem and by the virtual Haken theorem.
@@ -632,12 +632,12 @@ of the base orbifold group) not homotopic into the boundary.
 - *The three exceptions.* `S¹ × D²` has no `π₁`-injective torus at all; in `T² × [0, 1]` and the
   twisted `I`-bundle over the Klein bottle every `ℤ²` is (virtually) peripheral; none is hyperbolic.
 
-*Needs:* §§1.3, 3.4, 3.5; GeometricTopology §7.3; GeometricTopologyPartII §9.1; Tau Ceti
+*Needs:* §§1.3, 3.4, 3.5; GeometricTopology §7.3; GeometricTopologyPartII §8.4; Tau Ceti
 `TauCeti.IsFiniteVolumeHyperbolic`, `TauCeti.IsAtoroidal`.
 
 ### Dependencies
 
-Layers 1, 3; GeometricTopology §§7.3, 8.1; GeometricTopologyPartII §§8.2, 9.1;
+Layers 1, 3; GeometricTopology §§7.3, 8.1; GeometricTopologyPartII §§8.2, 8.4;
 MinimalSurfacesInThreeManifolds §6.6; CharacteristicSubmanifoldsOfThreeManifolds §6.5.
 
 ## Layer 5: acylindrical manifolds and totally geodesic boundary
@@ -1216,7 +1216,7 @@ GeometricTopology §§3.3, 8.2.
   §9.6, for Yazdi's manifolds).
 - **SeifertFiberedSpaces**: §3.4 discharges the hypothesis
   `TauCeti.GeometrizationConjecture` of its §§5.4 and 6.2.
-- **GeometricTopologyPartII**: §3.4 discharges the hypothesis of its §9.1.
+- **GeometricTopologyPartII**: §3.4 discharges the hypothesis of its §8.4.
 - **TamenessAndTheCoveringTheorem**: §4.2 for the hyperbolic structure on the Kleinian embedding
   manifold, §5.2 for the acylindrical manifolds `N_g` with totally geodesic boundary, and §8.2 for
   Scott's core theorem.
@@ -1252,7 +1252,7 @@ It does not own:
   (GeometricTopology Layers 7–8);
 - the JSJ theorems, Waldhausen's isotopy theorem for homeomorphisms, and the derivation of
   torus-boundary hyperbolicity from the statement of geometrization (GeometricTopologyPartII
-  §§8.1–8.3, 9.1);
+  §§8.1–8.4);
 - graph manifolds and their graph torus decompositions (GraphManifolds); Seifert fibred spaces
   beyond GeometricTopology, the Seifert fibre space theorem in the Haken case and LERF of Seifert
   groups (SeifertFiberedSpaces);
@@ -1325,7 +1325,7 @@ dimension three).
 ### From TauCetiRoadmap.GeometricTopologyPartII (pull request 3784)
 
 §1.2 (lifting the holonomy to `SL(2, ℂ)`), §8.1 (the JSJ theorem), §8.2 (the relative JSJ theorem
-and the comparison of `TauCeti.IsPeripheralTorus` with boundary parallelism), §9.1 ("Hyperbolicity
+and the comparison of `TauCeti.IsPeripheralTorus` with boundary parallelism), §8.4 ("Hyperbolicity
 of atoroidal pieces", derived there from the statement `TauCeti.GeometrizationConjecture`).
 
 ### From TauCetiRoadmap.GraphManifolds
