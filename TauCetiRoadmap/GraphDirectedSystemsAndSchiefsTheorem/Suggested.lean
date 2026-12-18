@@ -25,8 +25,8 @@ the attractor under incomparable words overlap in null sets
 
 The existence and uniqueness of the invariant family of sets of a graph-directed system
 (`GraphIFS.existsUnique_isAttractor`) is a consequence of Mathlib's contraction mapping theorem
-and Tau Ceti's Hausdorff-distance bound for Lipschitz images; it is proved here and is not a
-target.
+and Tau Ceti's Hausdorff-distance bound for Lipschitz images; it is a target whose proof is
+supplied here in full.
 
 Iterated function systems, their attractors, similarity systems and the maps of words are Tau
 Ceti's `TauCeti.IFS`, `TauCeti.IFS.IsAttractor`, `TauCeti.IFS.IsSimilarity` and
@@ -150,7 +150,7 @@ def IsSimilarity (G : GraphIFS V ι X) : Prop :=
 which every vertex is the source of an edge has exactly one attractor (Mauldin and Williams 1988,
 Theorem 1, there for similarities of `ℝᵐ` and cycle products below `1`; here for Lipschitz maps
 with ratios in `(0, 1)`). A consequence of Mathlib's contraction mapping theorem and Tau Ceti's
-`LipschitzWith.hausdorffEDist_image_le`, proved here; not a target. -/
+`LipschitzWith.hausdorffEDist_image_le`; a target whose proof is supplied here. -/
 theorem existsUnique_isAttractor [CompleteSpace X] [Nonempty X] [Finite ι] (G : GraphIFS V ι X)
     (hsrc : ∀ v, ∃ e, G.src e = v) : ∃! K : V → Set X, G.IsAttractor K := by
   have : Finite V := Finite.of_surjective G.src hsrc
@@ -213,8 +213,8 @@ noncomputable def perronRoot [Fintype V] [DecidableEq V] [Fintype ι] (G : Graph
 /-- 4.2: for a graph with a nonempty finite vertex set and finitely many edges in which every
 vertex is the source of an edge (strong connectivity is not assumed), the Perron root is strictly
 decreasing and continuous in the exponent, is at least one at exponent zero, and equals one at
-exactly one exponent (Mauldin and Williams 1988, Theorem 2;
-the proof is replaced by a Perron–Frobenius argument). -/
+exactly one exponent (Mauldin and Williams 1988, Theorem 2, there for graphs with one edge per
+ordered pair and cycle products below `1`; the proof is replaced by a Perron–Frobenius argument). -/
 theorem strictAnti_perronRoot [Fintype V] [DecidableEq V] [Nonempty V] [Fintype ι]
     (G : GraphIFS V ι X) (hsrc : ∀ v, ∃ e, G.src e = v) :
     StrictAnti G.perronRoot ∧ Continuous G.perronRoot ∧ 1 ≤ G.perronRoot 0 ∧
