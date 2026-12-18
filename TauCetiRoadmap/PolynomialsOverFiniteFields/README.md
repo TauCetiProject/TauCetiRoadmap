@@ -45,9 +45,9 @@ Galois groups over finite fields.
 ## Conventions
 
 - **Finite fields.** `K` is a field with `[Finite K]`, `q = Nat.card K` and `p = ringChar K`.
-  Statements use `Nat.card`; three statements assume `[Fintype K]` instead: the two with a sum
-  over `K` (the power-sum and the character criterion of 3.2) and the binomial family of 3.3,
-  whose statement uses Mathlib's `quadraticChar`. An extension of degree `k` is a finite field `L`
+  Statements use `Nat.card`, and the two with a sum over `K` (the power-sum and the character
+  criterion of 3.2) use Mathlib's `finsum`, which needs no `Fintype` instance on `K`. An
+  extension of degree `k` is a finite field `L`
   with `[Algebra K L]` and `Module.finrank K L = k`; no particular model of `𝔽_{q^k}` is fixed.
 - **Counting irreducibles.** `N_q(n)` is the `ncard` of Tau Ceti's
   `Polynomial.monicIrreduciblesOfDegree K n`. It is `0` for `n = 0`, so counts are stated for
@@ -400,9 +400,9 @@ of values of `f` is uniform exactly when its Fourier transform vanishes off the 
 
 ### 3.3 Special classes
 
-*Needs:* 3.1; Mathlib `quadraticChar`, the Dickson polynomials `dickson 1 a k` and
-`FiniteField.finrank_extension` (the field `𝔽_{q²}` of the route of the Dickson criterion); Tau
-Ceti `Polynomial.dickson_one_eval₂_add`.
+*Needs:* 3.1; Mathlib `quadraticChar`, the Dickson polynomials `dickson 1 a k`,
+`Polynomial.map_dickson` and `FiniteField.finrank_extension` (the field `𝔽_{q²}` of the route of
+the Dickson criterion); Tau Ceti `Polynomial.dickson_one_eval_add`.
 
 - **Monomials** (`Polynomial.isPermutationPolynomial_X_pow_iff`): for `k ≥ 1`, `X^k` permutes `𝔽_q`
   exactly when `gcd(k, q − 1) = 1` (Lidl–Niederreiter, Theorem 7.8(ii), p. 351).
@@ -442,7 +442,7 @@ directions.
 
 Mathlib power sums over finite fields, additive characters, quadratic characters, Dickson
 polynomials; Tau Ceti `TauCeti/FieldTheory/Finite/PowerSums.lean` (3.2) and
-`TauCeti/Algebra/Polynomial/Dickson.lean` (3.3).
+`TauCeti/RingTheory/Polynomial/Dickson.lean` (3.3).
 
 ## Layer 4: linearized polynomials
 
@@ -799,9 +799,9 @@ permutation criterion (Layer 4); Warning's second theorem with Lemma 6.10 and
 - `TauCeti.FiniteField.sum_pow_of_lt` (`TauCeti/FieldTheory/Finite/PowerSums.lean`): over a finite
   field with `q` elements and for `m < 2 (q − 1)`, `∑_x x^m` is `−1` if `m = q − 1` and `0`
   otherwise (3.2).
-- `Polynomial.dickson_one_eval₂_add` (`TauCeti/Algebra/Polynomial/Dickson.lean`): for a ring
-  homomorphism `φ : R → S` of commutative rings and `x y = φ(a)` in `S`, the Dickson polynomial
-  `D_n(X, a)`, mapped by `φ` and evaluated at `x + y`, is `xⁿ + yⁿ` (3.3).
+- `Polynomial.dickson_one_eval_add` (`TauCeti/RingTheory/Polynomial/Dickson.lean`): in a
+  commutative ring, if `x y = a` then the Dickson polynomial `D_n(X, a)` evaluated at `x + y` is
+  `xⁿ + yⁿ` (3.3; over an extension it is used after Mathlib's `Polynomial.map_dickson`).
 
 ### From [FiniteReductiveGroups]
 
