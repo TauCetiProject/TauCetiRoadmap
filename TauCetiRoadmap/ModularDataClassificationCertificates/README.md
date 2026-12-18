@@ -1456,6 +1456,113 @@ the omitted all-index obligations.
 CertifiedModularFunctionComputation §§4.1–4.2,4.6–4.8.  This ledger records
 their joint acceptance boundary and does not transfer ownership among them.
 
+### 3.4.1 Same actual cusp function and complete coefficient transport
+
+This interface separates the formal-series, analytic-function and finite-data
+steps in rows 4–6. It does not assume that a formal Euler product is a specified
+modular function.
+
+**Complete-sum uniqueness.** Fix a positive real cusp width w and put
+q_w(τ)=exp(2πiτ/w) on the upper half-plane. Let a,b:ℕ→ℂ. Suppose that,
+eventually as Im τ→∞, both complete series Σₙ aₙq_w(τ)ⁿ and
+Σₙ bₙq_w(τ)ⁿ have the same `HasSum` value F(τ). Then aₙ=bₙ for every n.
+The premises are complete sums, not agreement of truncations. No modularity
+assumption or separate analyticity assumption on F is needed for this implication.
+
+To prove it, choose one point where both sums exist, with nonzero q-value z₀.
+The convergent-series terms aₙz₀ⁿ and bₙz₀ⁿ are bounded. Geometric comparison
+therefore gives absolute convergence of both power series on every smaller disk
+|z|<|z₀|. Their analytic sums A and B exist near zero. For every Y>0,
+q_w maps Im τ>Y onto 0<|z|<exp(−2πY/w): for an argument θ of z, take
+τ=wθ/(2π)−iw log|z|/(2π). The eventual complete sums identify A and B on a
+punctured neighborhood of zero. Continuity supplies equality at zero, and Taylor
+coefficient uniqueness gives aₙ=bₙ at every index. Constructing A and B uses only
+the two complete-sum hypotheses, not the desired coefficient equality.
+
+**Finite poles and a specified exponent.** Fix the same w and a specified
+λ∈ℂ, and let a,b:ℤ→ℂ vanish below −K, for K∈ℕ. Suppose the reindexed
+complete Laurent sums with terms aₙq_w(τ)ⁿ and bₙq_w(τ)ⁿ both represent
+exp(−2πiλτ/w)F(τ) on a cusp tail. Multiplication by q_w(τ)ᴷ gives two
+nonnegative-index complete sums with coefficients a(m−K) and b(m−K) and the
+same value. Complete-sum uniqueness proves equality for n≥−K; the supplied
+zero statements prove it for n<−K. Different lower bounds may be replaced by
+their maximum after proving zero padding and the required sum reindexing.
+The exponential gauge is a function on the upper half-plane, so complex λ does
+not require a fractional-power branch on the punctured q-disk.
+
+Equal raw indices are justified only with matched conventions. Replacing λ by
+λ+s for s∈ℤ changes the dictionary to a′ₙ=aₙ₊ₛ. Replacing w by tw for a
+positive integer t gives q_w=q_twᵗ; if the new exponent is tλ−s, the new
+coefficients are bₜₙ₊ₛ=aₙ and zero off that residue class. For instance 1+q_w
+has a nonzero coefficient at index one at width w and at index two at width 2w.
+The zero function does not determine an exponent. Changes of basis and component
+mixing require their explicit matrix and compatible exponent conventions.
+
+**The actual-function supplier.** To transport the natural coefficients of a
+formal series P to an independently specified target F, establish each of these
+obligations on the same coordinate and cusp tail:
+
+1. Bind every coefficient of P to the signed dictionary after the chosen pole
+   shift, including degree zero and all coefficients below the lower bound.
+2. Establish a positive evaluation radius and the eventual strict q-disk
+   condition, or supply the complete `HasSum` directly. A formal inverse identity
+   does not imply convergence: coefficients n! have zero radius despite natural
+   coefficients and coherent finite truncations.
+3. Prove that the actual evaluation of P equals
+   q_wᴷexp(−2πiλτ/w)F. Convergence of a product or series does not identify it
+   with the target function. Defining the target to be that evaluation does not
+   prove a claim about an independently specified F.
+4. Establish the complete Laurent expansion of F after that same pole and gauge
+   clearing, with its actual periodicity, holomorphy and cusp hypotheses.
+5. If finite data are used to obtain the function identity, supply membership in
+   the same allowed space, complete coefficient separation and a qualified finite
+   key before using finite-prefix agreement as the actual-function identity in
+   step 3. The key may itself consume an independently established actual Laurent
+   interpretation; this does not permit a reverse dependence on the identity to be proved.
+6. Apply complete-sum uniqueness and transfer the all-index formal witnesses
+   along the resulting equality. Integrality and nonnegativity remain distinct
+   obligations when the formal supplier is not a natural-series image.
+
+A finite-dimensional allowed space with an injective complete coefficient map
+has some finite separating key: descending finite-dimensional kernels stabilize
+at their common zero kernel. A prefix covering a finite separating subcollection
+then determines the actual function. A computable numerical cutoff needs a
+separate effective certificate. Dimension alone gives no uniform prefix bound,
+as the one-dimensional spaces spanned by q_wᴺ demonstrate. For any fixed prefix,
+0 and q_wᴸ agree below L but are different convergent functions. The variants
+½q_wᴸ and −q_wᴸ also prevent finite-prefix claims of all-coefficient
+integrality and nonnegativity.
+
+**Principal-part interpretation and the boundary coefficient.** Use the inclusive
+convention P_λ(F)=Σₙ≤₀aₙqⁿ. For a lower bound −K, coefficient m of the
+reversed principal polynomial is a₋ₘ for 0≤m≤K, which is coefficient K−m
+of the nonnegative-index cleared series. In particular m=0 uses coefficient K,
+not coefficient K−1. The zero statements cover n<−K and m>K.
+
+Finite support of a total formal Laurent construction does not prove that it
+is the expansion of the actual function. That interpretation still requires the
+analytic supplier above. After interpretation, the kernel of the inclusive
+principal map is the shifted holomorphic space in gauge λ+1: its new coefficients
+are a′ₙ=aₙ₊₁, so the absence of negative indices is exactly the vanishing of the
+old indices n≤0. Reconstruction exists only for principal data in the actual
+image. A nonempty fibre is a translate of the kernel; uniqueness is equivalent
+to the kernel being zero. The image may be proper and the kernel nonzero, and
+neither case may be discarded by a finite-key comparison.
+
+**Ownership, dependencies and acceptance.** The analytic owners retain the
+complete-sum, periodicity, meromorphy, actual principal-map and image/kernel
+proofs. The natural-series owner retains its all-index formal dictionary. This
+roadmap owns their consumer interface and the noncircular dependency order.
+Consume VectorValuedModularFunctions §§2.1–2.2,4.1–4.2,
+PrincipalPartsOfVectorValuedModularForms §§1.1,2.1,4.1–4.3 and
+CertifiedModularFunctionComputation §§4.1–4.2,4.6–4.8 with their exact hypotheses.
+The named native common-sum, Laurent and principal-part interfaces require their
+own source-bound kernel/type/body/axiom and genuine lint receipts before they
+count as verified proof deliveries. The argument and supplier specification here
+do not claim such receipts. Acceptance additionally exercises unequal gauges and
+widths, zero input, the inclusive boundary and nonzero kernels, and never infers
+actual modularity from a formal prefix or from a successful CI run.
+
 ## Ownership, references and credits
 
 Mathlib supplies cyclotomic fields and finite matrices. SubspaceTheorem §8.2
