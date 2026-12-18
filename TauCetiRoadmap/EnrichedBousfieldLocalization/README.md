@@ -8,7 +8,7 @@ category enriched over a tractable monoidal model category, with the local model
 as the main application.
 
 It builds on Parts AccessibleLimits, WeakFactorizationSystems, ModelCategories, ReedyCategories, KanQuillen,
-MonoidalModelCategories, EnrichedHomotopyTheory and BousfieldLocalization of the ModelCategoryTheory family.
+MonoidalModelCategories and BousfieldLocalization of the ModelCategoryTheory family.
 Part BousfieldLocalization localizes simplicial model categories and leaves the non-simplicial and the
 enriched cases out of its scope; they are Layers 3 and 5 here.
 
@@ -31,14 +31,14 @@ Headline theorems:
   `L_S M` exists: its cofibrations are those of `M`, its weak equivalences the `S`-local equivalences, its
   fibrant objects the fibrant `S`-local objects; it is left proper and combinatorial, and tractable when `M`
   is (§3.3.1, §3.3.4).
-- For a tractable monoidal model category `V`, a left proper tractable `V`-model category `M` and a small
-  set `S` of maps, the enriched localization `L_{S/V} M` exists: it is a `V`-model category with the
-  cofibrations of `M`, its fibrant objects are the fibrant objects `Z` for which `M(s, Z)` is a weak
-  equivalence of `V` for the maps `s` of `S`, and it is initial among `V`-model categories under `M` in
-  which `S` becomes invertible (§5.2.1, §5.2.2).
+- For a tractable monoidal model category `V`, a left proper tractable `V`-model category `M` and a small set
+  `S` of maps, the enriched localization `L_{S/V} M` exists: it is a `V`-model category with the cofibrations
+  of `M`, its fibrant objects are the fibrant objects `Z` for which the derived hom object `RM(s, Z)` is an
+  isomorphism of the homotopy category of `V` for the maps `s` of `S`, and it is initial among `V`-model
+  categories under `M` in which `S` becomes invertible (§5.2.1, §5.2.2).
 - For a small site `(C, τ)` and a left proper tractable monoidal model category `V` with cofibrant unit,
   `Cᵒᵖ ⥤ V` has a `V`-model structure with the projective cofibrations whose fibrant objects are the
-  levelwise fibrant presheaves satisfying `τ`-descent (§6.6.2).
+  levelwise fibrant presheaves satisfying `τ`-descent (§6.6.3).
 
 ## Conventions
 
@@ -58,47 +58,59 @@ supplier's are proposed names.
   generally a combinatorial model category in which every object is cofibrant is tractable.
 - **Localization of a model structure.** As in Part BousfieldLocalization §2.1.3: a model structure on the
   same category with the same cofibrations and more weak equivalences.
-- **Homotopy function complexes.** For a model category `M` with small limits and colimits, an object `X`
-  with a cosimplicial resolution `Γ` (Part BousfieldLocalization §3.1.1, for the functor from the one-object
-  category picking `X`) and a fibrant object `Y`, `hMap_Γ(X, Y)` is the simplicial set `n ↦ M(Γⁿ, Y)`. By
-  §3.1.1 its class `hMap(X, Y)` in the homotopy category of simplicial sets does not depend on `Γ`, and for
-  arbitrary `Y` one takes a fibrant replacement.
+- **Homotopy function complexes.** For a model category `M` with small limits, colimits and functorial
+  factorizations, fix a functorial cosimplicial resolution `Γ : M ⥤ (Δ ⥤ M)` of the identity functor (each
+  `Γ X` Reedy cofibrant, with a natural weak equivalence to the constant cosimplicial object at `X`; §3.1.1)
+  and the functorial fibrant replacement `R`. The *homotopy function complex* is the functor
+  `hMap : Mᵒᵖ × M ⥤ SSet` with `hMap(X, Y)` the simplicial set `n ↦ M((Γ X)ⁿ, R Y)`. Statements about
+  squares, cones and diagrams of homotopy function complexes are about this functor into simplicial sets,
+  not about the functor `Ho(hMap)` it induces on homotopy categories: for `F : J ⥤ M`, `j ↦ hMap(F j, Z)`
+  is a functor `Jᵒᵖ ⥤ SSet`. By §3.1.1 another choice of `Γ` and `R` gives a functor connected to this one by
+  a zigzag of natural weak homotopy equivalences, so being a weak homotopy equivalence, a homotopy cartesian
+  square or a cone exhibiting a homotopy limit does not depend on the choice. For a cosimplicial resolution
+  `Γ'` of a single object `X` and a fibrant `Y`, `hMap_Γ'(X, Y)` is `n ↦ M(Γ'ⁿ, Y)`.
   Check: for the trivial model structure on sets (weak equivalences the bijections, every map a cofibration
-  and a fibration) the constant cosimplicial object is a resolution and `hMap(X, Y)` is the discrete
-  simplicial set on the set of maps `X ⟶ Y`. For the Kan–Quillen structure, `hMap(X, Y)` is the class of the
-  internal hom from `X` to a fibrant replacement of `Y` (§3.1.4).
+  and a fibration) the constant cosimplicial objects and the identity are such choices, and `hMap(X, Y)` is
+  the discrete simplicial set on the set of maps `X ⟶ Y`. For the Kan–Quillen structure, `hMap(X, Y)` is
+  weakly equivalent to the internal hom from `X` to a fibrant replacement of `Y` (§3.1.4).
 - **Local objects and local equivalences.** For a class `S` of maps of `M`: an object `Z` is *`S`-local*
-  when `hMap(B, Z) ⟶ hMap(A, Z)` is an isomorphism in the homotopy category of simplicial sets for every
-  `A ⟶ B` in `S`; a map `A ⟶ B` is an *`S`-local equivalence* when `hMap(B, Z) ⟶ hMap(A, Z)` is an
-  isomorphism for every `S`-local `Z`. (Barwick, Def. 2.6.)
+  when `hMap(B, Z) ⟶ hMap(A, Z)` is a weak homotopy equivalence for every `A ⟶ B` in `S`; a map `A ⟶ B` is
+  an *`S`-local equivalence* when `hMap(B, Z) ⟶ hMap(A, Z)` is a weak homotopy equivalence for every
+  `S`-local `Z`. (Barwick, Def. 2.6.)
   Check: for `S` empty every object is local and the local equivalences are the weak equivalences (§3.1.2).
   For simplicial sets and `S` the single map `∂Δ[n+1] ⟶ Δ[n+1]`, `n ≥ 1`, a Kan complex is local exactly
   when its homotopy groups vanish in degrees `≥ n` at every base point.
-- **Quillen presheaves.** For a small category `K`, a *right* (respectively *left*) *Quillen presheaf* on
-  `K` is a pseudofunctor `F : LocallyDiscrete Kᵒᵖ ⥤ᵖ Cat` together with a model structure on each category
-  `F k` such that for every `f : ℓ ⟶ k` the functor `f* : F k ⥤ F ℓ` is right (respectively left) Quillen;
-  in particular each `f*` has a left adjoint `f_!` (respectively a right adjoint `f_*`). It is combinatorial,
-  tractable or left proper when every `F k` is. (Barwick, Def. 1.24, which uses strict functors; its
-  footnote notes that examples are pseudofunctors.)
+- **Quillen presheaves.** For a small category `K` and a pseudofunctor `F : LocallyDiscrete Kᵒᵖ ⥤ᵖ Cat`,
+  write `f*` for the functor `(F.map f.op.toLoc).toFunctor : F k ⥤ F ℓ` of a map `f : ℓ ⟶ k`. A *right*
+  (respectively *left*) *Quillen presheaf* on `K` is such an `F` together with a model structure on each
+  category `F k` and, for every `f`, a functor `f_! : F ℓ ⥤ F k` with a Quillen adjunction `f_! ⊣ f*`
+  (respectively a functor `f_* : F ℓ ⥤ F k` with a Quillen adjunction `f* ⊣ f_*`). The adjunctions are data:
+  a right Quillen functor in the sense of Part ModelCategories §2.1.1 need not have a left adjoint. It is
+  combinatorial, tractable or left proper when every `F k` is. (Barwick, Def. 1.24, which uses strict
+  functors; its footnote notes that examples are pseudofunctors.)
   Check: the constant pseudofunctor at a model category `M` is both a left and a right Quillen presheaf.
   For a model category `M` and a small subcategory `K` of `M`, `k ↦ Over k` with the pullback functors is a
   right Quillen presheaf on `K`.
-- **Sections.** A *right section* of `F` is a family of objects `X k` of `F k` with maps
-  `φ f : X ℓ ⟶ f* (X k)` for `f : ℓ ⟶ k`, such that `φ (𝟙 k)` is the component of the unit isomorphism
-  `F.mapId` and `φ (g ≫ f)` is `φ g` followed by `g* (φ f)` and the component of `F.mapComp`. A *left
-  section* is the same with maps `φ f : f* (X k) ⟶ X ℓ` and the cocycle identities reversed. Maps of sections
-  are families of maps commuting with the `φ f`. The categories are `Sectᴿ F` and `Sectᴸ F`, with evaluation
-  functors `E k` to `F k`. (Barwick, Def. 1.24, where the identity condition is left implicit and some
-  indices are exchanged.)
+- **Sections.** For `g : m ⟶ ℓ` and `f : ℓ ⟶ k`, Mathlib's `F.mapId` is an isomorphism from `(𝟙 k)*` to the
+  identity functor and `F.mapComp f.op.toLoc g.op.toLoc` one from `(g ≫ f)*` to `f* ⋙ g*`. A *right section*
+  of `F` is a family of objects `X k` of `F k` with maps `φ f : X ℓ ⟶ f* (X k)` such that `φ (𝟙 k)` is the
+  component at `X k` of `(F.mapId _).inv`, and `φ (g ≫ f)` is `φ g`, then `g* (φ f)`, then the component at
+  `X k` of `(F.mapComp _ _).inv`. A *left section* is a family with maps `φ f : f* (X k) ⟶ X ℓ` such that
+  `φ (𝟙 k)` is the component at `X k` of `(F.mapId _).hom`, and `φ (g ≫ f)` is the component at `X k` of
+  `(F.mapComp _ _).hom`, then `g* (φ f)`, then `φ g`. Maps of sections are families of maps commuting with
+  the `φ f`. The categories are `Sectᴿ F` and `Sectᴸ F`, with evaluation functors `E k` to `F k`. (Barwick,
+  Def. 1.24, where the identity condition is left implicit and some indices are exchanged.)
   Check: for the constant pseudofunctor at `M`, `Sectᴿ F` is `K ⥤ M` and `Sectᴸ F` is `Kᵒᵖ ⥤ M`. For `K` the
   one-object, one-arrow category both are `F` of the object. A right section is the same thing as a functor
   `K ⥤ ∫ᶜ F` to Mathlib's `Pseudofunctor.CoGrothendieck` whose composite with `CoGrothendieck.forget` is
   the identity.
 - **Monoidal and enriched model categories.** As in Part MonoidalModelCategories: monoidal model
-  categories (§2.1.1, with the unit axiom, a cofibrant unit being the separate class `IsCofibrant (𝟙_ V)`),
+  categories (§2.1.1: closed, so that `X ⊗ −` and `− ⊗ X` both have right adjoints, with the unit axiom on
+  both sides, and not assumed symmetric; a cofibrant unit is the separate class `IsCofibrant (𝟙_ V)`),
   `V`-model categories (§3.1.1: a closed left action `⊙` that is a left Quillen bifunctor, with the unit
   condition), hom objects `M(X, Y)` and cotensors `K ⋔ X`. A *left Quillen `V`-functor* is a left Quillen
-  functor with a `Functor.LeftLinear` structure. For maps `i : K ⟶ L` of `V` and `f : A ⟶ B` of `M`, `i □ f`
+  functor with a `Functor.LeftLinear` structure. Barwick takes `V` symmetric; symmetry is assumed here only
+  where it is stated. For maps `i : K ⟶ L` of `V` and `f : A ⟶ B` of `M`, `i □ f`
   is the pushout-product `K ⊙ B ⊔_{K ⊙ A} L ⊙ A ⟶ L ⊙ B`, and `I □ S` the class of all `i □ f` with `i` in
   `I`, `f` in `S`.
 - **Enriched local objects.** For a `V`-model category `M` and a class `S` of maps: an object `Z` is
@@ -140,14 +152,21 @@ is tractable as soon as there is a small set `I` of maps with cofibrant domains 
 class of cofibrations. (Barwick, Def. 1.3, Cor. 1.12.) In `Suggested.lean`, `IsTractableModel` and
 `isTractableModel_of_generatingCofibrations`.
 
-*Proof route.* Take a small set `J₀` of generating trivial cofibrations. For every commutative square from
-a map `K ⟶ L` of `I` to a map `M ⟶ N` of `J₀`, factor `K ⟶ M` as a cofibration `K ⟶ M'` followed by a weak
-equivalence, then `L ⊔_K M' ⟶ N` as a cofibration followed by a weak equivalence `N' ⟶ N`. The maps
-`M' ⟶ N'` so obtained are trivial cofibrations with cofibrant domains, they form a small set `J`, and every
-square from `I` to a weak equivalence factors through one of them, since it factors through `J₀` by the
-solution-set lemma. That lemma then gives `J.rlp.llp` as the class of trivial cofibrations.
+*Proof route.* The weak equivalences form an accessible, accessibly embedded subcategory of the category of
+arrows, so there is a small set `W₀` of weak equivalences through which every commutative square from a map
+of `I` to a weak equivalence factors. For every square from `i : K ⟶ L` in `I` to `w : X ⟶ Y` in `W₀`,
+factor `K ⟶ X` as a cofibration `K ⟶ X'` followed by a trivial fibration, then `L ⊔_K X' ⟶ Y` as a
+cofibration followed by a trivial fibration `Y' ⟶ Y`. The map `X' ⟶ Y'` is a cofibration with cofibrant
+domain, a weak equivalence by two out of three, and the square factors through it. These maps form a small
+set `J` of trivial cofibrations with cofibrant domains through which every square from `I` to a weak
+equivalence factors. Then `J.rlp.llp` is the class of trivial cofibrations: factor a trivial cofibration
+`f` as a map of `J.rlp.llp` followed by `p` in `J.rlp`; `p` is a weak equivalence, every square from `I` to
+`p` factors through `J` and so has a lift, so `p` is a trivial fibration and `f` is a retract of the first
+factor. A generating set of trivial cofibrations need not have the factoring property: for the trivial
+model structure on sets the empty set generates them. (Barwick, published version, Lemmas 2.3, 2.4,
+Cor. 2.7.)
 
-*Needs:* Part ModelCategories §4.1.1, §4.2.1; Part WeakFactorizationSystems §2.1.2.
+*Needs:* Part ModelCategories §4.1.1, §4.1.3, §4.2.1; Part WeakFactorizationSystems §2.1.2.
 
 **1.1.2.** Prove: a right-induced model structure (Part ModelCategories §5.1.3) along an adjunction `F ⊣ U`
 from a tractable model category to a locally presentable category is tractable; so is a small product of
@@ -250,11 +269,11 @@ argument of Simpson, Thm 8.9.2, carried out for sections.
 
 *Needs:* §2.1.1–§2.1.3; Part ModelCategories §3.3.1, §4.2.2, §5.1.2, §6.1.1.
 
-**2.2.3.** Prove: a strong transformation `Θ : F ⟶ G` of right Quillen presheaves with right Quillen
-components induces, componentwise, a right Quillen functor `Sectᴿ F ⥤ Sectᴿ G` for the projective
-structures, whose left adjoint is given componentwise by the left adjoints of the `Θ k`; the adjunction is
-a Quillen equivalence when every component is. The same holds for left Quillen presheaves, left Quillen
-components and the injective structures. (Barwick, Lemma 1.25, Prop. 1.34.)
+**2.2.3.** Prove: a strong transformation `Θ : F ⟶ G` of right Quillen presheaves, with a Quillen adjunction
+`Λ k ⊣ Θ k` for every `k`, induces, componentwise, a functor `Sectᴿ F ⥤ Sectᴿ G` that is the right adjoint
+of a Quillen adjunction for the projective structures, the left adjoint being given componentwise by the
+`Λ k`; the adjunction is a Quillen equivalence when every `Λ k ⊣ Θ k` is. The same holds for left Quillen
+presheaves, Quillen adjunctions `Θ k ⊣ Ρ k` and the injective structures. (Barwick, Lemma 1.25, Prop. 1.34.)
 
 *Needs:* §2.2.1, §2.2.2; Part ModelCategories §2.1.1, §2.2.1.
 
@@ -277,43 +296,55 @@ accessible model category is (Part ModelCategories §4.1.2).
 
 ### 3.1 Homotopy function complexes
 
-**3.1.1.** Define `hMap_Γ(X, Y)` as in the Conventions. Prove: it is a Kan complex for fibrant `Y`; a weak
-equivalence of fibrant objects, and a levelwise weak equivalence of cosimplicial resolutions over a weak
-equivalence of objects, induce weak homotopy equivalences; so `hMap` is a functor from the product of the
-opposite of the homotopy category of `M` with the homotopy category of `M` to the homotopy category of
-simplicial sets; and the set of path components of `hMap(X, Y)` is the set of maps from `X` to `Y` in the
-homotopy category of `M`. (Barwick, Scholium 2.3, Notation 2.4, without the hammock localization;
-Hirschhorn, Ch. 17.)
+**3.1.1.** Define a functorial cosimplicial resolution `Γ` of the identity functor of `M` and the functor
+`hMap : Mᵒᵖ × M ⥤ SSet` as in the Conventions. Prove: `Γ` exists, by the construction of Part
+BousfieldLocalization §3.1.1 with the functorial factorization of the Reedy structure, and any two are
+connected by a zigzag of natural levelwise weak equivalences of such resolutions; `hMap(X, Y)` is a Kan
+complex; `hMap` carries weak equivalences in either variable to weak homotopy equivalences, and so induces
+a functor `Ho(hMap)` from the product of the opposite of the homotopy category of `M` with the homotopy
+category of `M` to the homotopy category of simplicial sets; for a second choice `Γ'`, `R'` the two functors
+`Mᵒᵖ × M ⥤ SSet` are connected by a zigzag of natural transformations whose components are weak homotopy
+equivalences; for a cosimplicial resolution `Γ'` of a single object `X`, `hMap_Γ'(X, −)` and `hMap(X, −)`
+are connected by such a zigzag on the fibrant objects; and the set of path components of `hMap(X, Y)` is,
+naturally in `X` and `Y`, the set of maps from `X` to `Y` in the homotopy category of `M`. (Barwick,
+Scholium 2.3, Notation 2.4, without the hammock localization; Hirschhorn, Ch. 16, Ch. 17.)
 
 *Needs:* Part BousfieldLocalization §3.1.1; Part ReedyCategories §4.1.3, §4.2.2; Part ModelCategories
 §1.1.1, §1.1.4.
 
-**3.1.2.** Prove: a map `A ⟶ B` is a weak equivalence exactly when `hMap(B, Z) ⟶ hMap(A, Z)` is an
-isomorphism for every fibrant `Z`, and exactly when `hMap(X, A) ⟶ hMap(X, B)` is one for every cofibrant
-`X`. (Barwick, Lemma 2.5; Hirschhorn, Thm 17.7.7.)
+**3.1.2.** Prove: a map `A ⟶ B` is a weak equivalence exactly when `hMap(B, Z) ⟶ hMap(A, Z)` is a weak
+homotopy equivalence for every fibrant `Z`, and exactly when `hMap(X, A) ⟶ hMap(X, B)` is one for every
+cofibrant `X`. (Barwick, Lemma 2.5; Hirschhorn, Thm 17.7.7.)
 
 *Needs:* §3.1.1.
 
-**3.1.3.** Prove: for a Quillen adjunction `F ⊣ G` between model categories with small limits and
-colimits, `F` carries a cosimplicial resolution of a cofibrant object to one of its image, and
-`hMap(LF X, Y)` is naturally isomorphic to `hMap(X, RG Y)`. For a left Quillen bifunctor `⊗`, cofibrations
-`i : K ⟶ L` and `f : A ⟶ B` between cofibrant objects and a fibrant `Z`, with `Hom(B, Z)` the right adjoint
-of `− ⊗ B` at `Z`, the square of homotopy function complexes of `K ⊗ A`, `K ⊗ B`, `L ⊗ A`, `L ⊗ B` into `Z`
-is homotopy cartesian exactly when `hMap(i □ f, Z)` is an isomorphism, and exactly when the square of
-`hMap(L, −)` and `hMap(K, −)` applied to `Hom(B, Z) ⟶ Hom(A, Z)` is homotopy cartesian. (Hirschhorn, §17.4,
+**3.1.3.** Prove: for a Quillen adjunction `F ⊣ G` between model categories with small limits, colimits and
+functorial factorizations, `F` carries a cosimplicial resolution of a cofibrant object to one of its image,
+and the functors `(X, Y) ↦ hMap(F X, Y)` and `(X, Y) ↦ hMap(X, G Y)`, on the product of the opposite of the
+cofibrant objects with the fibrant objects, are connected by a zigzag of natural transformations whose
+components are weak homotopy equivalences. Let `⊗` be a left Quillen bifunctor such that every `− ⊗ B` has a
+right adjoint `Hom(B, −)`, given as data; let `i : K ⟶ L` and `f : A ⟶ B` be cofibrations between cofibrant
+objects and `Z` a fibrant object. The commutative square of simplicial sets obtained by applying
+`hMap(−, Z)` to the square on `K ⊗ A`, `K ⊗ B`, `L ⊗ A`, `L ⊗ B` is homotopy cartesian exactly when
+`hMap(i □ f, Z)` is a weak homotopy equivalence, and exactly when the commutative square obtained by
+applying `hMap(L, −) ⟶ hMap(K, −)` to `Hom(B, Z) ⟶ Hom(A, Z)` is homotopy cartesian. (Hirschhorn, §17.4,
 Prop. 17.4.16.)
 
-*Needs:* §3.1.1; Part ModelCategories §2.1.1, §2.4.1.
+*Needs:* §3.1.1; Part ModelCategories §2.1.1, §2.4.1, §3.2.2.
 
-**3.1.4.** Prove: for a simplicial model category, `hMap(X, Y)` is the class of the mapping space from a
-cofibrant replacement of `X` to a fibrant replacement of `Y`. (Barwick, Scholium 2.3.)
+**3.1.4.** Prove: for a simplicial model category, `hMap` is connected, by a zigzag of natural
+transformations whose components are weak homotopy equivalences, to the functor sending `(X, Y)` to the
+mapping space from the cofibrant replacement of `X` to the fibrant replacement of `Y`. (Barwick,
+Scholium 2.3.)
 
 *Needs:* §3.1.1; Part BousfieldLocalization §3.1.2.
 
-**3.1.5.** Prove: for an accessible `M`, `hMap(−, Z)` carries a cocone exhibiting a homotopy colimit of a
-small diagram to a cone exhibiting a homotopy limit of simplicial sets, and `hMap(X, −)` carries a cone
-exhibiting a homotopy limit to one; in particular both carry homotopy cocartesian, respectively cartesian,
-squares to homotopy cartesian squares. (Hirschhorn, §19.4.)
+**3.1.5.** Prove: for an accessible `M`, a small category `J`, a diagram `F : J ⥤ M` and a cocone `c` under
+`F` exhibiting a homotopy colimit (Part ModelCategories §3.1.1), the cone `hMap(c, Z)` over the diagram
+`j ↦ hMap(F j, Z)` of simplicial sets exhibits a homotopy limit, for every `Z`; for a cone `c` over `F`
+exhibiting a homotopy limit, the cone `hMap(X, c)` over `j ↦ hMap(X, F j)` exhibits a homotopy limit, for
+every `X`; in particular `hMap(−, Z)` carries homotopy cocartesian squares, and `hMap(X, −)` homotopy
+cartesian squares, to homotopy cartesian squares of simplicial sets. (Hirschhorn, §19.4.)
 
 *Proof route.* Apply §3.1.3 to the Quillen adjunction between the projective structure on diagrams and
 `M` given by the colimit and the constant diagram, and identify the homotopy function complex from a
@@ -324,7 +355,11 @@ projectively.
 
 **Checks.**
 
-- For the Kan–Quillen structure and `X` a point, `hMap(X, Y)` is the class of `Y`.
+- For the Kan–Quillen structure and `X` a point, `hMap(X, Y)` is weakly equivalent to `Y`.
+- The square of Kan complexes with corners `ΩB`, `PB`, a point and `B`, for `B` an Eilenberg–Mac Lane
+  complex `K(ℤ, 1)` and `PB` its based path space, is homotopy cartesian when `ΩB ⟶ PB` is the inclusion of
+  the fibre and is not when it is constant, although the two maps are equal in the homotopy category; so
+  §3.1.3 and §3.1.5 cannot be stated for `Ho(hMap)`.
 - For chain complexes over a field with quasi-isomorphisms, the homotopy groups of `hMap(X, Y)` at the
   zero map are the groups of chain homotopy classes of maps from `X` to the shifts of `Y`.
 
@@ -332,7 +367,8 @@ projectively.
 
 **3.2.1.** Define `S`-local objects and `S`-local equivalences as in the Conventions. Prove: both depend
 only on the image of `S` in the homotopy category of arrows; local objects are closed under weak
-equivalence and under homotopy limits; weak equivalences and the maps of `S` are local equivalences; local
+equivalence and, for accessible `M`, under homotopy limits; weak equivalences and the maps of `S` are local
+equivalences; local
 equivalences have two out of three and are stable under retracts; a local equivalence between local objects
 is a weak equivalence; in a left proper combinatorial `M` the cofibrations that are local equivalences are
 stable under pushout and transfinite composition. For a simplicial model category these are the notions of
@@ -341,17 +377,42 @@ Part BousfieldLocalization §1.1.1. (Barwick, Def. 2.6, Lemma 2.13, and the proo
 *Needs:* §3.1.1, §3.1.2, §3.1.4, §3.1.5; Part ModelCategories §3.3.1, §3.3.3.
 
 **3.2.2.** Prove: for a combinatorial `M` and a small `S`, the `S`-local objects form an accessible,
-accessibly embedded full subcategory of `M`, and the `S`-local equivalences one of the category of arrows
-of `M`. (Barwick, Lemmas 2.9, 2.10.)
+accessibly embedded full subcategory of `M`. (Barwick, Lemma 2.9; published version, Lemma 4.5.)
 
-*Proof route.* With accessible fibrant replacement and cosimplicial resolution functors, the functor
-sending `Z` to the family of maps `hMap_Γ(B, RZ) ⟶ hMap_Γ(A, RZ)` is accessible, and the local objects are
-the preimage of the weak homotopy equivalences. The local equivalences are closed under `κ`-filtered
-colimits for large `κ` by §3.1.5 and are the preimage of the weak equivalences under an accessible
-localization functor built from the local objects.
+*Proof route.* With `R` and `Γ` accessible, as they can be chosen, the functor sending `Z` to the family of
+maps `hMap(B, Z) ⟶ hMap(A, Z)` for `A ⟶ B` in `S` is accessible, and the local objects are the preimage of
+the weak homotopy equivalences.
 
-*Needs:* §3.1.5, §3.2.1; Part ModelCategories §4.1.2, §4.1.3; Part AccessibleLimits §6.2.1, §6.2.2; Part
-BousfieldLocalization §3.3.1; Part KanQuillen §1.2.2.
+*Needs:* §3.1.1, §3.2.1; Part ModelCategories §4.1.2, §4.1.3; Part AccessibleLimits §6.2.1, §6.2.2; Part
+KanQuillen §1.2.2.
+
+**3.2.3.** Prove: let `F ⊣ G` be a Quillen equivalence from a model category `A` to `M`, both with small
+limits, colimits and functorial factorizations, `R` the fibrant replacement of `M` and `S` a class of maps
+of `M`; write `G R S` for the class of the maps `G R s`. A fibrant object `Z` of `M` is `S`-local exactly
+when `G Z` is `(G R S)`-local; every `(G R S)`-local object of `A` is isomorphic in the homotopy category
+to `G Z` for an `S`-local fibrant `Z`; and a map `f` of `M` is an `S`-local equivalence exactly when
+`G R f` is a `(G R S)`-local equivalence.
+
+*Proof route.* §3.1.3 for `F ⊣ G`, the derived functors being inverse equivalences of homotopy categories.
+
+*Needs:* §3.1.2, §3.1.3, §3.2.1; Part ModelCategories §2.2.1.
+
+**3.2.4.** Prove: for a left proper combinatorial `M` and a small `S`, the `S`-local equivalences form an
+accessible, accessibly embedded full subcategory of the category of arrows of `M`. (Barwick, Lemma 2.10;
+published version, Lemma 4.6.)
+
+*Proof route.* Take a Quillen equivalence `F ⊣ G` from a left proper combinatorial simplicial model
+category `A` to `M` (Part BousfieldLocalization §3.3.4) and a small set `T` of cofibrations between
+cofibrant objects of `A` representing `G R S` in the homotopy category of arrows. The weak equivalences of
+`T⁻¹A` (Part BousfieldLocalization §2.1.1) are the `T`-local equivalences, which by §3.1.4 and §3.2.1 are
+the `(G R S)`-local equivalences of this layer, and they form an accessible, accessibly embedded
+subcategory of the arrows of `A`, `T⁻¹A` being combinatorial. By §3.2.3 the `S`-local equivalences are their
+preimage under the functor induced on arrows by `G R`, which is accessible, `R` being accessible and `G` a
+right adjoint between locally presentable categories. This does not use `L_S M`, which §3.3.1 constructs
+from it.
+
+*Needs:* §3.1.4, §3.2.1, §3.2.3; Part ModelCategories §4.1.2, §4.1.3; Part AccessibleLimits §6.2.1, §7.1.2;
+Part BousfieldLocalization §1.1.1, §2.1.1, §3.3.4.
 
 **Checks.**
 
@@ -365,20 +426,23 @@ BousfieldLocalization §3.3.1; Part KanQuillen §1.2.2.
 model structure `L_S M` on the same category whose cofibrations are those of `M` and whose weak
 equivalences are the `S`-local equivalences. It is left proper and combinatorial, and its fibrant objects
 are the fibrant `S`-local objects of `M`. (Barwick, Thm 2.11, whose statement omits the left properness
-used in its proof; Hirschhorn, Thm 3.3.19, Prop. 3.4.4.)
+used in its proof; published version, Thm 4.7, which assumes it; Hirschhorn, Thm 3.3.19, Prop. 3.4.4.)
 
 *Proof route.* Smith's theorem for the generating cofibrations of `M` and the class of local equivalences:
 trivial fibrations of `M` are local equivalences, §3.2.1 gives the stability under pushout and transfinite
-composition, §3.2.2 the solution-set condition.
+composition, §3.2.4 the solution-set condition.
 
-*Needs:* §3.2.1, §3.2.2; Part ModelCategories §4.2.1, §4.2.2, §4.2.4.
+*Needs:* §3.2.1, §3.2.4; Part ModelCategories §4.2.1, §4.2.2, §4.2.4.
 
 **3.3.2.** Prove: `L_S M` is the smallest localization (Conventions) of `M` whose weak equivalences contain
 `S`. For a Quillen adjunction `F ⊣ G` from `M` to a model category `N`, `F ⊣ G` is a Quillen adjunction from
-`L_S M` exactly when the left derived functor of `F` sends the maps of `S` to isomorphisms, and exactly
-when `G` sends fibrant objects to `S`-local objects. (Barwick, Def. 2.6, Lemma 2.7; Hirschhorn,
-Thm 3.3.19.) In `Suggested.lean`, `exists_leftBousfieldLocalization` states §3.3.1 through the first
-sentence.
+`L_S M` exactly when the left derived functor of `F` sends the maps of `S` to isomorphisms, and exactly when
+`G` sends fibrant objects to `S`-local objects. The left derived functor sends a map `s` to an isomorphism
+exactly when `F` carries to a weak equivalence the cofibrant replacement of `s`, equivalently every map
+between cofibrant objects isomorphic to `s` in the homotopy category of arrows; no cofibrancy is asked of the
+maps of `S` or their domains. The first sentence is the case of the identity adjunction from `M` to a
+localization of `M`. (Barwick, Def. 2.6, Lemma 2.7; Hirschhorn, Thm 3.3.19.) In `Suggested.lean`,
+`exists_leftBousfieldLocalization` states §3.3.1 through the first sentence.
 
 *Needs:* §3.1.3, §3.3.1; Part ModelCategories §2.1.1, §2.1.4, §2.3.2.
 
@@ -501,51 +565,67 @@ of `V` for one, equivalently every, family of cofibrations `A ⟶ B` between cof
 
 *Needs:* Part MonoidalModelCategories §3.1.1, §3.2.1, §3.2.2.
 
-**5.1.2.** Prove: let `I` be a set of generating cofibrations of `V` with cofibrant domains and `S'` a set
+**5.1.2.** Prove: let `N` be a model category with small limits, colimits and functorial factorizations
+whose cofibrations are `I.rlp.llp` for a set `I` of cofibrations between cofibrant objects, and `p : E ⟶ B`
+a fibration between fibrant objects. Then `p` is a weak equivalence exactly when, for every `i : K ⟶ L` in
+`I`, the commutative square of simplicial sets obtained by applying `hMap(L, −) ⟶ hMap(K, −)` to `p` is
+homotopy cartesian. (Hirschhorn, Def. 17.8.1, Thm 17.8.18.)
+
+*Proof route.* A weak equivalence gives a square with two parallel weak homotopy equivalences. Conversely
+choose cosimplicial resolutions `Γ_K`, `Γ_L` with `Γ_K⁰ = K`, `Γ_L⁰ = L`, as the cofibrant `K`, `L` allow,
+and a Reedy cofibration `Γ_K ⟶ Γ_L` extending `i`. The map from `hMap_{Γ_L}(L, E)` to the pullback of
+`hMap_{Γ_K}(K, E)` and `hMap_{Γ_L}(L, B)` over `hMap_{Γ_K}(K, B)` is a fibration of Kan complexes, and a weak
+homotopy equivalence when the square is homotopy cartesian; it is then surjective on vertices, which says
+that every square from `i` to `p` has a lift. So `p` is in `I.rlp`.
+
+*Needs:* §3.1.1, §3.1.2; Part ReedyCategories §4.1.3, §4.2.2; Part ModelCategories §3.2.2; Part KanQuillen
+§2.3.1.
+
+**5.1.3.** Prove: let `I` be a set of generating cofibrations of `V` with cofibrant domains and `S'` a set
 of cofibrations between cofibrant objects representing `S`. A fibrant object is `(S/V)`-local exactly when
 it is `(I □ S')`-local in the sense of Layer 3, and a map is an `(S/V)`-local equivalence exactly when it is
 an `(I □ S')`-local equivalence. (Barwick, the proof of Thm 3.18; Hirschhorn, Prop. 17.4.16, Def. 17.8.1,
 Thm 17.8.18.)
 
-*Proof route.* By §3.1.3, a fibrant `Z` is local for `i □ s` exactly when the square of `hMap(L, −)`,
-`hMap(K, −)` on the fibration `M(s, Z)` between fibrant objects is homotopy cartesian. If this holds for all
-`i` in `I` then `M(s, Z)` has the right lifting property up to homotopy against `I`, hence against `I` by
-the homotopy extension property, the domains being cofibrant, and is a trivial fibration; the converse is
-§3.1.2. For equivalences: by §5.1.1 the cotensors `K ⋔ Z` of a fibrant local `Z` are local, so `K ⊙ f` is an
-`(I □ S')`-local equivalence for every `(I □ S')`-local equivalence `f` between cofibrant objects and every
-cofibrant `K`, which by §3.1.2 in `V` says that `M(f, Z)` is a weak equivalence; the converse applies
-`hMap` out of a cofibrant replacement of the unit and uses the unit condition.
+*Proof route.* By §3.1.3, a fibrant `Z` is local for `i □ s` exactly when the square obtained by applying
+`hMap(L, −) ⟶ hMap(K, −)` to the fibration `M(s, Z)` between fibrant objects is homotopy cartesian; by §5.1.2
+in `V` this holds for all `i` in `I` exactly when `M(s, Z)` is a weak equivalence. For equivalences: by §5.1.1
+the cotensors `K ⋔ Z` of a fibrant local `Z` are local, so `K ⊙ f` is an `(I □ S')`-local equivalence for
+every `(I □ S')`-local equivalence `f` between cofibrant objects and every cofibrant `K`, which by §3.1.2 in
+`V` says that `M(f, Z)` is a weak equivalence; the converse applies `hMap` out of a cofibrant replacement of
+the unit and uses the unit condition.
 
-*Needs:* §3.1.2, §3.1.3, §5.1.1; Part ModelCategories §2.3.1; Part MonoidalModelCategories §3.1.1.
+*Needs:* §3.1.2, §3.1.3, §5.1.1, §5.1.2; Part MonoidalModelCategories §3.1.1.
 
 **Checks.**
 
-- For `V` simplicial sets and `I` the boundary inclusions, §5.1.2 says that `(S/V)`-local and `S`-local
+- For `V` simplicial sets and `I` the boundary inclusions, §5.1.3 says that `(S/V)`-local and `S`-local
   agree, the maps `∂Δ[n] ⊙ B ⊔ Δ[n] ⊙ A ⟶ Δ[n] ⊙ B` being `S`-local equivalences.
 
 ### 5.2 Existence and universal property
 
-**5.2.1.** Prove: there is a model structure `L_{S/V} M` on the category of `M`, with the same action of
-`V`, such that: it is a `V`-model category; its cofibrations are those of `M`; its weak equivalences are the
+**5.2.1.** Prove: there is a model structure `L_{S/V} M` on the category of `M`, with the same action of `V`,
+such that: it is a `V`-model category; its cofibrations are those of `M`; its weak equivalences are the
 `(S/V)`-local equivalences; its fibrant objects are the fibrant `(S/V)`-local objects of `M`; it is left
-proper and tractable. It is `L_{I □ S'} M` for `I`, `S'` as in §5.1.2. (Barwick, Thm 3.18, whose proof uses
-the description of the weak equivalences before establishing it and whose conclusion (3.18.1) uses an
-undefined term; the route here is that of §5.1.2.)
+proper and tractable. It is `L_{I □ S'} M` for `I`, `S'` as in §5.1.3. (Barwick, Thm 3.18, and published
+version, Thm 4.46, whose proof uses the description of the weak equivalences before establishing it and whose
+conclusion (3.18.1) uses an undefined term; the route here is that of §5.1.3.)
 
 *Proof route.* Take `L_{I □ S'} M`, which is left proper and tractable by §3.3.1 and §3.3.4, with the
-stated fibrant objects and weak equivalences by §5.1.2. The unit condition persists, the cofibrations and
+stated fibrant objects and weak equivalences by §5.1.3. The unit condition persists, the cofibrations and
 cofibrant objects being unchanged and the weak equivalences enlarged. For the pushout-product axiom it
 suffices, by the generator criterion, to treat `i` in `I` and `f` a generating trivial cofibration of the
-localization with cofibrant domain; then `K ⊙ f` and `L ⊙ f` are local equivalences by §5.1.2, and `i □ f`
+localization with cofibrant domain; then `K ⊙ f` and `L ⊙ f` are local equivalences by §5.1.3, and `i □ f`
 is one by two out of three and stability of local trivial cofibrations under pushout.
 
-*Needs:* §1.1.1, §3.3.1, §3.3.4, §5.1.2; Part MonoidalModelCategories §1.1.2, §3.1.1.
+*Needs:* §1.1.1, §3.3.1, §3.3.4, §5.1.3; Part MonoidalModelCategories §1.1.2, §3.1.1.
 
 **5.2.2.** Prove: `L_{S/V} M` is the smallest localization of `M` that is a `V`-model category for the same
 action and whose weak equivalences contain `S`. For a `V`-model category `N` and a Quillen adjunction
 `F ⊣ G` from `M` to `N` whose left adjoint is a left Quillen `V`-functor, `F ⊣ G` is a Quillen adjunction
 from `L_{S/V} M` exactly when the left derived functor of `F` sends the maps of `S` to isomorphisms, and
-exactly when `G` sends fibrant objects to `(S/V)`-local objects. (Barwick, Def. 3.14, Lemma 3.15, and the last paragraph of the proof of Thm 3.18.) In `Suggested.lean`,
+exactly when `G` sends fibrant objects to `(S/V)`-local objects. (Barwick, Def. 3.14, Lemma 3.15, and the
+last paragraph of the proof of Thm 3.18.) In `Suggested.lean`,
 `exists_enrichedLeftBousfieldLocalization` states §5.2.1 through the first sentence.
 
 *Needs:* §3.3.2, §5.2.1.
@@ -591,9 +671,9 @@ Layer 5 uses Layers 1 and 3 and Parts ModelCategories, MonoidalModelCategories a
 
 **6.1.1.** Prove: a tractable model category with generating cofibrations `I` with cofibrant domains is
 generated under homotopy colimits by the domains and codomains of `I`; a combinatorial model category is
-generated under homotopy colimits by a small set of cofibrant objects. If `G` generates an accessible `M` under homotopy
-colimits, a map `u` between fibrant objects is a weak equivalence as soon as `hMap(A, u)` is an isomorphism
-for every `A` in `G`. (Barwick, Def. 1.3, Cor. 2.35.)
+generated under homotopy colimits by a small set of cofibrant objects. If `G` generates an accessible `M`
+under homotopy colimits, a map `u` between fibrant objects is a weak equivalence as soon as `hMap(A, u)` is a
+weak homotopy equivalence for every `A` in `G`. (Barwick, Def. 1.3, Cor. 2.35.)
 
 *Needs:* §3.1.2, §3.1.5; Part ModelCategories §3.1.1, §3.2.6, §3.3.5; Part BousfieldLocalization §3.3.1.
 
@@ -618,8 +698,8 @@ property is §3.3.3.
 
 **Checks.**
 
-- For Kan complexes the factorization of `X ⟶ Y` is through the union of the path components of `Y` that
-  meet the image.
+- For Kan complexes the object `X' ⟶ Y` is weakly equivalent over `Y` to the inclusion of the union of the
+  path components of `Y` that meet the image of `X`.
 - For the trivial model structure on sets it is the image factorization.
 
 ### 6.3 The colimit resolution
@@ -643,9 +723,9 @@ levelwise fibrant right sections `X` all of whose structure maps `φ f : X ℓ �
 equivalences; its weak equivalences between fibrant objects are the levelwise weak equivalences. (Barwick,
 Def. 2.41, Thm 2.42, with left properness added.)
 
-*Proof route.* Localize at the maps `D k (f_! A) ⟶ D ℓ A` adjoint to the inclusion of `f_! A` in
-`E k (D ℓ A)`, for `f : ℓ ⟶ k` and `A` in a small set of cofibrant objects generating `F ℓ` under homotopy
-colimits. By §3.1.3 a fibrant section is local exactly when `hMap(A, φ f)` is an isomorphism for these `A`,
+*Proof route.* Localize at the maps `D k (f_! A) ⟶ D ℓ A` adjoint to the inclusion of `f_! A` in `E k (D ℓ
+A)`, for `f : ℓ ⟶ k` and `A` in a small set of cofibrant objects generating `F ℓ` under homotopy colimits. By
+§3.1.3 a fibrant section is local exactly when `hMap(A, φ f)` is a weak homotopy equivalence for these `A`,
 and §6.1.1 concludes.
 
 *Needs:* §2.1.2, §2.2.1, §3.1.3, §3.3.1, §3.3.3, §6.1.1.
@@ -665,9 +745,11 @@ fibrant objects are the fibrant objects `Z` such that the mapping space from eve
 is `n`-truncated (`SSet.IsTruncated`, Part KanQuillen §5.1.1); and the identity is a left Quillen functor
 from `M_{≤ n+1}` to `M_{≤ n}`. (Barwick, Def. 2.46, Prop. 2.47.)
 
-*Proof route.* Localize at the maps `∂Δ[j+1] ⊙ A ⟶ A` for `j > n` and `A` in a small set of cofibrant
-objects generating `M` under homotopy colimits. A Kan complex `T` is `n`-truncated exactly when
-`T ⟶ Map(∂Δ[j+1], T)` is a weak homotopy equivalence for all `j > n`.
+*Proof route.* Localize at the cofibrations `∂Δ[j+1] ⊙ A ⟶ Δ[j+1] ⊙ A` for `j > n` and `A` in a small set of
+cofibrant objects generating `M` under homotopy colimits. A Kan complex `T` is `n`-truncated exactly when
+`Map(Δ[j+1], T) ⟶ Map(∂Δ[j+1], T)` is a weak homotopy equivalence for all `j > n`. The maps
+`∂Δ[j+1] ⊙ A ⟶ A` have the same local objects but are not cofibrations: for `j = 0` and `A` a point in
+simplicial sets it is the fold map.
 
 *Needs:* §3.1.4, §3.1.5, §6.1.1; Part BousfieldLocalization §2.1.1, §2.1.3; Part KanQuillen §5.1.1.
 
@@ -690,37 +772,55 @@ and all `i` in a set of generating cofibrations, respectively trivial cofibratio
 `C` has binary products, and the projective structure is then a monoidal model category when `C` also has a
 terminal object. (Barwick, Props 3.30–3.32, Cor. 3.33.)
 
-*Needs:* §1.2.1; Part ModelCategories §6.1.2–§6.1.4; Part MonoidalModelCategories §1.1.2, §2.1.1, §3.1.1;
-Part EnrichedHomotopyTheory §5.1.1, §5.2.1, §5.3.2.
+*Proof route.* No symmetry of `V` is used. The action and its two right adjoints are computed levelwise,
+`V` being closed with small limits. For the injective structure the pushout-product and unit conditions
+are levelwise. For the projective structure the generator criterion reduces the pushout-product condition
+to `f` of the form `y X · j` with `j` a generating cofibration or trivial cofibration of `V`; then
+`i □ (y X · j)` is `y X · (i □ j)`, the tensor product preserving coproducts, and `y X · −` is left Quillen,
+being left adjoint to evaluation at `X`. The unit condition is levelwise, projectively cofibrant presheaves
+being levelwise cofibrant.
 
-**6.6.2.** Define `τ`-descent as in the Conventions. Prove: there is a localization of the projective
+*Needs:* §1.2.1; Part ModelCategories §6.1.2–§6.1.4; Part MonoidalModelCategories §1.1.2, §2.1.1, §3.1.1.
+
+**6.6.2.** Prove: let `R` be a sieve on an object `X`, `A(R)` the category of arrows of `R` and `R · 𝟙` the
+presheaf `Y ↦ R(Y) · 𝟙_ V`. The cocone with point `R · 𝟙` under the diagram `(Y ⟶ X) ↦ y Y · 𝟙` on `A(R)` is
+a colimit cocone and exhibits a homotopy colimit for the levelwise weak equivalences. For a levelwise
+fibrant `F`, the derived hom object from `y X · 𝟙` to `F` is `F X`, and the cone of derived hom objects
+with point that from `R · 𝟙` exhibits it as a homotopy limit of the restriction of `F` to the opposite of
+`A(R)`, compatibly with `R · 𝟙 ⟶ y X · 𝟙`. So a levelwise fibrant `F` satisfies `τ`-descent exactly when it
+is `(S/V)`-local for `S` the set of maps `R · 𝟙 ⟶ y X · 𝟙` with `R` a covering sieve.
+
+*Proof route.* Evaluated at `W`, the diagram is the left Kan extension of the constant diagram at the
+cofibrant unit along a discrete opfibration over the set `R(W)` whose fibres have initial objects, so its
+homotopy colimit is the coproduct `R(W) · 𝟙_ V`. The hom object from `y Y · 𝟙` to `F` is `F Y`, the
+presheaves `y Y · 𝟙` are projectively cofibrant, and the derived hom carries a cocone exhibiting a homotopy
+colimit to a cone exhibiting a homotopy limit.
+
+*Needs:* §6.6.1; Part ModelCategories §3.1.1, §6.2.2, §6.2.4, §6.2.5; Part MonoidalModelCategories §3.2.1,
+§3.2.2.
+
+**6.6.3.** Define `τ`-descent as in the Conventions. Prove: there is a localization of the projective
 structure on `Cᵒᵖ ⥤ V`, the *`τ`-local projective* structure, that is a left proper tractable `V`-model
 category and whose fibrant objects are the levelwise fibrant presheaves satisfying `τ`-descent; its weak
 equivalences between fibrant objects are the levelwise weak equivalences. If the injective structure is
 tractable, as when every object of `V` is cofibrant, the same holds for a localization of the injective
 structure, the *`τ`-local injective* structure, with fibrant objects the injectively fibrant presheaves
 satisfying `τ`-descent. (Barwick, Def. 3.34, Thm 3.36, with left properness of `V` added and tractability of
-the injective structure made a hypothesis.)
+the injective structure made a hypothesis; published version, Thm 4.56.)
 
-*Proof route.* Localize, enriched over `V`, at the maps `R · 𝟙 ⟶ y X · 𝟙` for the covering sieves `R` of
-`X`. The canonical cocone exhibits `R · 𝟙` as the homotopy colimit of the presheaves `y Y · 𝟙` over the
-category of arrows of `R`: levelwise it is the homotopy left Kan extension of a constant diagram at the
-cofibrant unit along a discrete opfibration whose fibres are disjoint unions of categories with initial
-objects. So the derived hom from `R · 𝟙` to a levelwise fibrant `F` is the homotopy limit of `F` over the
-arrows of `R`, and from `y X · 𝟙` it is `F X`.
+*Proof route.* The enriched localization of §5.2.1 at the set `S` of §6.6.2, small because `C` is.
 
-*Needs:* §5.1.1, §5.2.1, §6.6.1; Part ModelCategories §6.2.2, §6.2.4, §6.2.5; Part MonoidalModelCategories
-§3.2.1.
+*Needs:* §5.1.1, §5.2.1, §6.6.1, §6.6.2.
 
-**6.6.3.** Prove: let `D` be a small category with a Grothendieck topology `υ` and `u : D ⥤ C` a functor.
+**6.6.4.** Prove: let `D` be a small category with a Grothendieck topology `υ` and `u : D ⥤ C` a functor.
 Left Kan extension along `u` and restriction along `u` form a Quillen adjunction from the `υ`-local
 projective structure on `Dᵒᵖ ⥤ V` to the `τ`-local projective structure on `Cᵒᵖ ⥤ V` exactly when
 restriction along `u` carries levelwise fibrant presheaves satisfying `τ`-descent to presheaves satisfying
 `υ`-descent. (Barwick, Prop. 3.37, for morphisms of sites.)
 
-*Needs:* §5.2.2, §6.6.2; Part ModelCategories §6.2.1.
+*Needs:* §5.2.2, §6.6.3; Part ModelCategories §6.2.1.
 
-**6.6.4.** Prove: if `C` has finite products and `V` is symmetric, the `τ`-local projective structure is a
+**6.6.5.** Prove: if `C` has finite products and `V` is symmetric, the `τ`-local projective structure is a
 symmetric monoidal model category for the levelwise tensor product; so is the `τ`-local injective structure
 when the injective structure is tractable. (Barwick, Thm 3.38.)
 
@@ -729,7 +829,7 @@ cofibration of `V`. The internal hom from `y W · Z` to `F` is `X ↦ [Z, F (W �
 a covering sieve `R` of `X` is descent for `F` along the pullback of `R` to `W × X`, the functor `U ↦ W × U`
 from the arrows of `R` to those of the pullback sieve having comma categories with initial objects.
 
-*Needs:* §5.3.1, §6.1.1, §6.6.1, §6.6.2; Part ModelCategories §6.2.5.
+*Needs:* §5.3.1, §6.1.1, §6.6.1, §6.6.3; Part ModelCategories §6.2.5.
 
 **Checks.**
 
@@ -738,15 +838,15 @@ from the arrows of `R` to those of the pullback sieve having comma categories wi
   sets.
 - For `V` the Kan–Quillen structure and the trivial topology, the `τ`-local projective structure is the
   projective structure.
-- For `u` the identity of `C` and `υ` a topology with fewer covering sieves than `τ`, §6.6.3 applies.
+- For `u` the identity of `C` and `υ` a topology with fewer covering sieves than `τ`, §6.6.4 applies.
 - For `C` the poset of open subsets of the two-point discrete space with its usual topology and `V` the
   Kan–Quillen structure, a levelwise fibrant presheaf `F` satisfies descent exactly when `F ∅` is weakly
   contractible and the whole space is carried to the homotopy product of the values at the two points.
 
 ### Dependencies
 
-Layer 6 uses Layers 1, 2, 3 and 5 and Parts ModelCategories, KanQuillen, MonoidalModelCategories,
-EnrichedHomotopyTheory and BousfieldLocalization.
+Layer 6 uses Layers 1, 2, 3 and 5 and Parts ModelCategories, KanQuillen, MonoidalModelCategories and
+BousfieldLocalization.
 
 ## Downstream consumers
 
@@ -771,14 +871,14 @@ Not in this roadmap:
 - Tractability of the injective model structure on a diagram category and of the injective model structure
   on left sections (asserted in Barwick, Thm 1.32). Simpson records, in the paragraph before §9.4 and in the
   remark after Lemma 15.4.2, that it is not known whether these have generating cofibrations with cofibrant
-  domains. §2.2.2 is stated without it and §6.6.2, §6.6.4 take it as a hypothesis.
-- The Postnikov model structure on towers, hypercompletion and their spectral analogues (Barwick, Props
-  2.48, 2.51, Cor. 2.49, Def. 2.50, Lemma 2.52, Defs 3.22, 3.26, Props 3.23, 3.25, 3.27). The class of
-  towers of (2.48.2) is not closed under homotopy pullback, so it is not the class of fibrant objects of a
-  left Bousfield localization of the injective structure on towers: for simplicial sets the Postnikov tower
-  of `K(ℤ, 2)` and the constant tower at a point satisfy (2.48.2), while the homotopy pullback of the point
-  with itself over that tower, which is `K(ℤ, 1)` from level `2` on and a point below, does not, its map from level `2` to level `1` not being an
-  isomorphism on fundamental groups.
+  domains. §2.2.2 is stated without it and §6.6.3, §6.6.5 take it as a hypothesis.
+- The Postnikov model structure on towers, hypercompletion and their spectral analogues (Barwick, Props 2.48,
+  2.51, Cor. 2.49, Def. 2.50, Lemma 2.52, Defs 3.22, 3.26, Props 3.23, 3.25, 3.27). The class of towers of
+  (2.48.2) is not closed under homotopy pullback, so it is not the class of fibrant objects of a left
+  Bousfield localization of the injective structure on towers: for simplicial sets the Postnikov tower of
+  `K(ℤ, 2)` and the constant tower at a point satisfy (2.48.2), while the homotopy pullback of the point with
+  itself over that tower, which is `K(ℤ, 1)` from level `2` on and a point below, does not, its map from level
+  `2` to level `1` not being an isomorphism on fundamental groups.
 - The identification of `Sectᴿ_holim` of the loop-space presheaf with a model category of spectra (Barwick,
   Example 2.43).
 - The comparison of homotopy function complexes with the hammock localization (Barwick, Scholium 2.3, last
@@ -842,16 +942,12 @@ extensions, homotopy limits and colimits).
 §1.1.2 (generator criterion for Quillen bifunctors), §2.1.1 (monoidal model categories), §3.1.1, §3.1.2
 (`V`-model categories, change of base), §3.2.1, §3.2.2 (derived hom objects).
 
-### From TauCetiRoadmap.ModelCategoryTheory, Part EnrichedHomotopyTheory
-
-§5.1.1, §5.2.1, §5.3.2 (projective and injective structures on functor categories as `V`-model
-categories).
-
 ### From TauCetiRoadmap.ModelCategoryTheory, Part BousfieldLocalization
 
 §1.1.1 (local objects in a simplicial model category), §2.1.1 (the localization of a simplicial model
 category), §2.1.3 (localizations of a model structure), §3.1.1, §3.1.2 (cosimplicial resolutions), §3.3.1
-(filtered colimits and the canonical homotopy colimit).
+(filtered colimits and the canonical homotopy colimit), §3.3.4 (Dugger's presentation by a left proper
+combinatorial simplicial model category).
 
 ## References
 
@@ -865,9 +961,14 @@ category), §2.1.3 (localizations of a model structure), §3.1.1, §3.1.2 (cosim
   Def. 3.2, Lemmas 3.4–3.6, Prop. 3.8, Def. 3.10, Prop. 3.11, Lemma 3.12, Def. 3.14, Lemma 3.15, Def. 3.17,
   Thm 3.18, Prop. 3.19, Defs 3.22, 3.26, Props 3.23, 3.25, 3.27, Props 3.30–3.32, Cor. 3.33, Def. 3.34,
   Thm 3.36, Prop. 3.37, Thm 3.38.
+- **Barwick, published version.** Clark Barwick, *On left and right model categories and left and right
+  Bousfield localizations*, Homology, Homotopy and Applications 12 (2), 2010, 245–320. The revision of the
+  preceding: Lemmas 2.3, 2.4, Cor. 2.7; Lemmas 4.5, 4.6, Thm 4.7; Thm 4.46, whose conclusion (4.46.1) is
+  left properness and tractability; Thm 4.56. Its §5 treats the Postnikov structures as right Bousfield
+  localizations of right model categories, which are not in this roadmap.
 - **Hirschhorn.** Philip S. Hirschhorn, *Model Categories and Their Localizations*, Mathematical Surveys and
-  Monographs 99, American Mathematical Society, 2003. Thm 3.3.19, Prop. 3.4.4, Prop. 13.1.2, Ch. 17, §17.4,
-  Prop. 17.4.16, Thm 17.7.7, Def. 17.8.1, Thm 17.8.18, §19.4.
+  Monographs 99, American Mathematical Society, 2003. Thm 3.3.19, Prop. 3.4.4, Prop. 13.1.2, Ch. 16, Ch. 17,
+  §17.4, Prop. 17.4.16, Thm 17.7.7, Def. 17.8.1, Thm 17.8.18, §19.4.
 - **Simpson.** Carlos Simpson, *Homotopy Theory of Higher Categories*,
   [arXiv:1001.4071v1](https://arxiv.org/abs/1001.4071v1). Thm 8.9.2; the paragraph before §9.4; the remark
   after Lemma 15.4.2.

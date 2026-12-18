@@ -6,9 +6,10 @@ public import Mathlib
 # Tractable model categories and enriched left Bousfield localization: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It imports Mathlib
-only, and restates in the same form four classes of the ModelCategoryTheory family, so that it
+only, and restates in the same form five classes of the ModelCategoryTheory family, so that it
 imports no roadmap's module: left properness `IsLeftProperModel` (Part ModelCategories §3.3.1), left
-Quillen bifunctors `IsLeftQuillenBifunctor` (Part ModelCategories §2.4.1), `V`-model categories
+Quillen bifunctors `IsLeftQuillenBifunctor` (Part ModelCategories §2.4.1), monoidal model categories
+`IsMonoidalModelCategory` (Part MonoidalModelCategories §2.1.1), `V`-model categories
 `IsModelCategoryOver` (Part MonoidalModelCategories §3.1.1) and combinatorial model categories
 `IsCombinatorialModel` (Part ModelCategories §4.1.1).
 
@@ -66,6 +67,19 @@ structure IsLeftQuillenBifunctor {C₁ : Type*} [Category C₁] [ModelCategory C
   weakEquivalence_right ⦃A B : C₁⦄ ⦃X Y : C₂⦄ (i : A ⟶ B) (j : X ⟶ Y)
     (sq : F.PushoutObjObj i j) [Cofibration i] [Cofibration j] [WeakEquivalence j] :
     WeakEquivalence sq.ι
+
+/-- Hovey's monoidal model category: the tensor product is a left Quillen bifunctor and the unit
+axiom holds on both sides, for every weak equivalence `q : Q ⟶ 𝟙_ V` out of a cofibrant object.
+Closedness is carried separately by the instances `(tensorLeft X).IsLeftAdjoint` and
+`(tensorRight X).IsLeftAdjoint`; no symmetry is assumed. (Part MonoidalModelCategories §2.1.1;
+Hovey, Def. 4.2.6.) -/
+class IsMonoidalModelCategory (V : Type*) [Category V] [ModelCategory V] [MonoidalCategory V] :
+    Prop where
+  isLeftQuillenBifunctor : IsLeftQuillenBifunctor (curriedTensor V)
+  weakEquivalence_whiskerRight ⦃Q : V⦄ (q : Q ⟶ 𝟙_ V) [IsCofibrant Q] [WeakEquivalence q] (X : V)
+    [IsCofibrant X] : WeakEquivalence (q ▷ X)
+  weakEquivalence_whiskerLeft ⦃Q : V⦄ (q : Q ⟶ 𝟙_ V) [IsCofibrant Q] [WeakEquivalence q] (X : V)
+    [IsCofibrant X] : WeakEquivalence (X ◁ q)
 
 /-- Hovey's `V`-model category, for a left action of `V` on `M`: the action is a left Quillen
 bifunctor and `Q ⊙ X ⟶ 𝟙_ V ⊙ X` is a weak equivalence for every weak equivalence `Q ⟶ 𝟙_ V` out of
@@ -160,17 +174,18 @@ section Enriched
 variable {V : Type u'} [Category.{v'} V] [MonoidalCategory V] {M : Type u} [Category.{v} M]
   [MonoidalLeftAction V M]
 
-/-- Enriched left Bousfield localization. Let `V` be a tractable model category whose tensor
-product is a left Quillen bifunctor and which is closed, `M` a left proper tractable `V`-model
-category whose action has right adjoints in each variable, and `S` a small set of maps of `M`.
+/-- Enriched left Bousfield localization. Let `V` be a tractable monoidal model category, closed on
+both sides and not assumed symmetric, `M` a left proper tractable `V`-model category whose action
+has right adjoints in each variable, and `S` a small set of maps of `M`.
 Among the model structures on `M` with the same cofibrations that are `V`-model categories for the
 same action and whose weak equivalences contain the given weak equivalences and `S`, there is one
 with the fewest weak equivalences, and it is left proper and tractable. Its weak equivalences are
 the `(S/V)`-local equivalences and its fibrant objects the fibrant `(S/V)`-local objects, by README
-§5.2.1, §5.2.2. (README §5.2.1, §5.2.2; Barwick, Thm 3.18.) -/
+§5.2.1, §5.2.2. (README §5.2.1, §5.2.2; Barwick, Thm 3.18; published version, Thm 4.46.) -/
 theorem exists_enrichedLeftBousfieldLocalization [MV : ModelCategory V] [IsTractableModel.{w} V]
-    (hV : IsLeftQuillenBifunctor (curriedTensor V))
-    (hclosed : ∀ K : V, (tensorLeft K).IsLeftAdjoint)
+    [IsMonoidalModelCategory V]
+    (hclosedLeft : ∀ K : V, (tensorLeft K).IsLeftAdjoint)
+    (hclosedRight : ∀ K : V, (tensorRight K).IsLeftAdjoint)
     [MM : ModelCategory M] [IsTractableModel.{w} M] [IsModelCategoryOver V M]
     (hhom : ∀ X : M, (MonoidalLeftAction.actionRight V X).IsLeftAdjoint)
     (hcot : ∀ K : V, (MonoidalLeftAction.actionLeft M K).IsLeftAdjoint)
