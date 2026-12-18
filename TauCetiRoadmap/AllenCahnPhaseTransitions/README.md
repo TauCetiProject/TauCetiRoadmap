@@ -49,23 +49,27 @@ consequences for level sets. Layer 5 proves the symmetry theorems in dimensions 
 
 - **Spaces.** `E` is a finite-dimensional real inner product space with Lebesgue measure and
   `n = finrank ℝ E`, as in GeometricMeasureTheory and MinimalConesAndBernsteinProblem;
-  `EuclideanSpace ℝ (Fin n)` is one instance. Balls are open.
+  `EuclideanSpace ℝ (Fin n)` is one instance. Balls are open, and `ω_k` is the volume of the unit
+  ball of `ℝᵏ`.
 - **The equation.** `W : ℝ → ℝ` is of class `C²` (`ContDiff ℝ 2 W`) and `W' = deriv W`. A
   *solution* on an open `Ω ⊆ E` is a function `u : E → ℝ` of class `C²` on `Ω` with
   `Δu x = W'(u x)` for `x ∈ Ω`, with Mathlib's Laplacian `Laplacian.laplacian` (notation `Δ`). An
   *entire* solution is one on `E`. A *weak solution* is `u ∈ H¹_loc(Ω)` with `W'(u) ∈ L¹_loc(Ω)` and
   `∫ ⟪∇u, ∇ξ⟫ + W'(u) ξ = 0` for every smooth `ξ` with compact support in `Ω`.
 - **Energies.** For `u ∈ H¹_loc(Ω)` and a measurable `A ⊆ Ω`,
-  `J(u; A) = ∫_A (‖∇u‖²/2 + W(u))`, an extended nonnegative real when `W ≥ 0`, and for `ε > 0`,
+  `J(u; A) = ∫_A (‖∇u‖²/2 + W(u))`, the integral of the energy density `‖∇u‖²/2 + W(u)`
+  (`energyDensity W u`), an extended nonnegative real when `W ≥ 0`, and for `ε > 0`,
   `J_ε(u; A) = ∫_A (ε ‖∇u‖²/2 + W(u)/ε)`. With `u_ε(x) = u(x/ε)`,
   `J_ε(u_ε; εA) = ε^{n−1} J(u; A)`. The Sobolev spaces are Tau Ceti's (`TauCeti.W1p`), with the
   weak gradient.
-- **One-dimensional functions.** A function `u` on `E` is *one-dimensional* when
-  `u x = g ⟪a, x⟫` for a unit vector `a` and a function `g` on the line.
+- **One-dimensional functions.** A function `u` on `E` is *one-dimensional*
+  (`IsOneDimensional u`) when `u x = g ⟪a, x⟫` for a unit vector `a` and a function `g` on the
+  line.
 - **The model potential.** `W₀(t) = (1 − t²)²/4`, with `W₀'(t) = t³ − t`.
 - **Constants.** A constant "depending on `W`" depends on `W` restricted to `[−1, 1]`, through a
-  bound for `W''`, the values `W''(±1)` and a modulus of continuity of `W''` there. Statements
-  about functions with values in `[−1, 1]` use `W` on `[−1, 1]` only.
+  bound for `W''`, the values `W''(±1)` and a modulus of continuity of `W''` there, and a positive
+  lower bound for `W` on each compact subinterval of `(−1, 1)`. Statements about functions with
+  values in `[−1, 1]` use `W` on `[−1, 1]` only.
 
 ## Layer 1: the potential and the heteroclinic solution
 
@@ -79,8 +83,8 @@ hypotheses of Savin (2009, §2) and of Caffarelli–Córdoba on the restriction 
   `1 − δ ≤ |t| ≤ 1 + δ`, and `W'` is increasing on `[−1, −1 + δ]` and on `[1 − δ, 1]`.
 - For every nonnegative `W` of class `C²` and every bounded interval `I` there is `C_I` with
   `W'(t)² ≤ C_I W(t)` on `I` (Glaeser's inequality); hence `√(2W)` is locally Lipschitz.
-- `φ_W(t) = ∫_0^t √(2W)` is `C¹` and strictly increasing, and the *surface tension* is
-  `c_W = φ_W(1) − φ_W(−1) = ∫_{−1}^{1} √(2W) > 0`.
+- `φ_W(t) = ∫_0^t √(2W)` is `C¹` and strictly increasing, and the *surface tension*
+  (`surfaceTension W`) is `c_W = φ_W(1) − φ_W(−1) = ∫_{−1}^{1} √(2W) > 0`.
 - `W₀` is a double-well potential, `√(2W₀(t)) = (1 − t²)/√2` on `[−1, 1]`, and `c_{W₀} = 2√2/3`.
 
 *Needs:* Mathlib `ContDiff`, `deriv`, `intervalIntegral`, the fundamental theorem of calculus.
@@ -102,18 +106,19 @@ Let `W` be `C²`. Prove:
   is a unique `C¹` function `w₀ : ℝ → ℝ` with `w₀' = √(2 W(w₀))` and `w₀(0) = 0`. It is of class
   `C³`, strictly increasing, has values in `(−1, 1)`, tends to `±1` at `±∞`, and solves
   `w₀'' = W'(w₀)`. If `W` is even, `w₀` is odd.
-- *Classification.* For a double-well potential `W`, every `C²` solution `g` of `g'' = W'(g)` on
-  `ℝ` with `g(t) → 1` as `t → +∞` and `g(t) → −1` as `t → −∞` is `w₀(· − a)` for a unique `a`.
-  Route: the first integral is a constant `c`, `g'² → 2c` at both ends, and boundedness of `g`
-  forces `c = 0`; a zero of `g'` would be a point where `g = ±1` and `g' = 0`, so `g` constant by
-  uniqueness for the second-order equation.
-- *Monotone solutions for the model potential.* Every `C²` solution `g` of `g'' = g³ − g` on `ℝ`
-  with `|g| ≤ 1` and `g' > 0` is `tanh((t − c)/√2)` for some `c`. Route: the limits `ℓ_±` exist,
-  `g'` and `g''` tend to `0`, so `W₀'(ℓ_±) = 0` and `W₀(ℓ_−) = W₀(ℓ_+)`; among `−1, 0, 1` this
-  leaves `ℓ_± = ±1`.
-- *Exponential convergence.* For a double-well potential and every `0 < μ < √(W''(1))` there is
-  `C` with `1 − w₀(t) ≤ C e^{−μt}` and `w₀'(t) ≤ C e^{−μt}` for `t ≥ 0`; for every `μ > √(W''(1))`
-  there is `c > 0` with `1 − w₀(t) ≥ c e^{−μt}` for `t ≥ 0`; and the same at `−∞` with `W''(−1)`.
+- *Classification* (`exists_eq_heteroclinic_comp_sub`). For a double-well potential `W`, every
+  `C²` solution `g` of `g'' = W'(g)` on `ℝ` with `g(t) → 1` as `t → +∞` and `g(t) → −1` as
+  `t → −∞` is `w₀(· − a)` for a unique `a`. Route: the first integral is a constant `c`,
+  `g'² → 2c` at both ends, and boundedness of `g` forces `c = 0`; a zero of `g'` would be a point
+  where `g = ±1` and `g' = 0`, so `g` constant by uniqueness for the second-order equation.
+- *Monotone solutions for the model potential* (`exists_eq_tanh_of_deriv_pos`). Every `C²`
+  solution `g` of `g'' = g³ − g` on `ℝ` with `|g| ≤ 1` and `g' > 0` is `tanh((t − c)/√2)` for some
+  `c`. Route: the limits `ℓ_±` exist, `g'` and `g''` tend to `0`, so `W₀'(ℓ_±) = 0` and
+  `W₀(ℓ_−) = W₀(ℓ_+)`; among `−1, 0, 1` this leaves `ℓ_± = ±1`.
+- *Exponential convergence* (`exists_one_sub_le_mul_exp_neg` for the bound on `1 − w₀`). For a
+  double-well potential and every `μ < √(W''(1))` there is `C` with `1 − w₀(t) ≤ C e^{−μt}` and
+  `w₀'(t) ≤ C e^{−μt}` for `t ≥ 0`; for every `μ > √(W''(1))` there is `c > 0` with
+  `1 − w₀(t) ≥ c e^{−μt}` for `t ≥ 0`; and the same at `−∞` with `W''(−1)`.
 - *Energy.* For `v` absolutely continuous on `[a, b]`,
   `∫_a^b (v'²/2 + W(v)) ≥ |φ_W(v(b)) − φ_W(v(a))|`, for every nonnegative `C²` potential; and
   `∫_ℝ (w₀'²/2 + W(w₀)) = c_W`.
@@ -192,7 +197,8 @@ Let `W` be `C²`. Prove:
 Let `W` be `C²` and nonnegative with `W(1) = W(−1) = 0`, and `Ω ⊆ E` open. A function
 `u ∈ H¹_loc(Ω)` with `W(u) ∈ L¹_loc(Ω)` is a **local minimizer** in `Ω`
 (`IsLocalMinimizer W Ω u`) when `J(u; A) ≤ J(u + v; A)` for every open `A` with compact closure in
-`Ω` and every `v ∈ H¹₀(A)` (Savin 2009, §2). A solution `u` on `Ω` is **stable** when
+`Ω` and every `v ∈ H¹₀(A)` (Savin 2009, §2). A solution `u` on `Ω` is **stable** (`IsStable W u`
+for `Ω = E`) when
 `∫ (‖∇ξ‖² + W''(u) ξ²) ≥ 0` for every smooth `ξ` with compact support in `Ω`. Prove:
 
 - *Truncation.* `J(max(min(v, 1), −1); A) ≤ J(v; A)`; so for `|u| ≤ 1` it suffices to test
@@ -253,7 +259,8 @@ Prove:
 - *The Pohozaev identity.* For a solution on a neighbourhood of the closed ball of radius `r`
   about `x`, `W` of class `C²`,
   `∫_{B_r(x)} ((n − 2)‖∇u‖²/2 + n W(u)) = r ∫_{∂B_r(x)} (‖∇u‖²/2 + W(u) − (∂_ν u)²) dHⁿ⁻¹`.
-- *Monotonicity* (Modica 1989). For `W ≥ 0` of class `C²` and a bounded entire solution `u`,
+- *Monotonicity* (`monotoneOn_zpow_mul_integral_energyDensity`; Modica 1989). For `W ≥ 0` of class
+  `C²` and a bounded entire solution `u`, `r ↦ r^{1−n} J(u; B_r(x))` is nondecreasing on `(0, ∞)`:
   `d/dr (r^{1−n} J(u; B_r(x))) = r^{−n} (r ∫_{∂B_r(x)} (∂_ν u)² dHⁿ⁻¹ + ∫_{B_r(x)} (W(u) − ‖∇u‖²/2)) ≥ 0`,
   the sign by §2.3.
 - *Upper bound for minimizers* (Savin survey, Proposition 4.3). Let `W` be as in §2.2. There is
@@ -280,14 +287,15 @@ Prove:
 
 ## Layer 3: convergence of the energies to the perimeter
 
-In this layer `W` is a double-well potential. For an open `Ω ⊆ E` and `ε > 0`, `F_ε` is the
-functional on `L¹(Ω)` equal to `J_ε(u; Ω)` for `u ∈ H¹(Ω)` and to `+∞` otherwise, and `F₀` is equal
-to `c_W P({u = 1}; Ω)` when `u` has values in `{−1, 1}` almost everywhere, and to `+∞` otherwise;
+In this layer `W` is a double-well potential. For an open `Ω ⊆ E` and `ε > 0`, `F_ε`
+(`rescaledEnergy W Ω ε`) is the functional on `L¹(Ω)` equal to `J_ε(u; Ω)` for `u ∈ H¹(Ω)` and to
+`+∞` otherwise, and `F₀` (`interfaceEnergy W Ω`) is equal to `c_W P({u = 1}; Ω)` when `u` has values
+in `{−1, 1}` almost everywhere, and to `+∞` otherwise;
 both have values in `EReal`, and `P` is `TauCeti.perimeter volume`.
 
 ### 3.1 The lower bound
 
-Prove (`le_liminf_energy`; Modica–Mortola 1977; Modica 1987): for every open `Ω`,
+Prove (Modica–Mortola 1977; Modica 1987): for every open `Ω`,
 `ε_k → 0` and `u_k ∈ H¹_loc(Ω)` converging in `L¹_loc(Ω)` to `u` with
 `liminf J_{ε_k}(u_k; Ω) < ∞`, the limit has values in `{−1, 1}` almost everywhere and
 
@@ -300,7 +308,8 @@ geometric means and the chain rule, `|D(φ_W ∘ ū_k)|(Ω) ≤ J_{ε_k}(ū_k; �
 semicontinuous. No growth condition on `W` is needed.
 
 *Needs:* §1.1, §2.2; GeometricMeasureTheory §3.1, §3.2; Tau Ceti `TauCeti.perimeter_le_liminf`,
-`TauCeti.totalVariationOn`.
+`TauCeti.totalVariationOn`, `TauCeti.totalVariationOn_le_liminf`,
+`TauCeti.HasWeakFDerivOn.contDiff_comp_of_lipschitzWith`.
 
 **Checks.**
 - `n = 1`, `Ω = ℝ`, `u_k(t) = w₀(t/ε_k)`: `J_{ε_k}(u_k; ℝ) = c_W` for every `k`, the limit is the
@@ -317,7 +326,9 @@ functions `φ_W ∘ max(min(u_k, M), −M)` are bounded in `BV(Ω)` and in `L^�
 `L¹_loc`; `φ_W` has a continuous inverse, which gives convergence almost everywhere of the
 truncations along a subsequence; under the growth condition `∫_{{|u_k| > M}} |u_k| ≤ C ε_k`.
 
-*Needs:* §3.1; GeometricMeasureTheory §3.2, §4.2.
+*Needs:* §3.1; GeometricMeasureTheory §3.2; Tau Ceti
+`TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_totalVariationOn_le`,
+`TauCeti.HasWeakFDerivOn.contDiff_comp_of_lipschitzWith`.
 
 **Checks.**
 - The sequence `u_k = (−1)^k` has bounded energy `0` and no limit: the statement gives a
@@ -328,11 +339,11 @@ truncations along a subsequence; under the growth condition `∫_{{|u_k| > M}} |
 
 ### 3.3 The Modica–Mortola theorem
 
-Prove (`tendstoGamma_energy`; Modica–Mortola 1977; Modica 1987;
-Sternberg 1988): for `Ω` bounded and open with Lipschitz boundary and `ε_k → 0`,
+Prove (Modica–Mortola 1977; Modica 1987; Sternberg 1988): for `Ω` bounded and open with
+Lipschitz boundary (`Set.IsLipschitzDomain`) and `ε_k → 0` with `ε_k > 0`,
 
 - the functionals `F_{ε_k}` `Γ`-converge to `F₀` in `L¹(Ω)`, in the sense of
-  `TauCeti.TendstoGamma`;
+  `TauCeti.TendstoGamma` (`tendstoGamma_energy`);
 - *recovery sequences.* For `u = χ_F − χ_{Fᶜ}` with `P(F; Ω) < ∞` there are `u_k ∈ H¹(Ω)` with
   `|u_k| ≤ 1`, `u_k → u` in `L¹(Ω)` and `J_{ε_k}(u_k; Ω) → c_W P(F; Ω)`; and they can be chosen
   with `∫_Ω u_k = ∫_Ω u` for every `k`;
@@ -350,7 +361,7 @@ and use the coarea formula with `‖∇d‖ = 1` and the convergence of the area
 `d`.
 
 *Needs:* §1.2, §3.1, §3.2; GeometricMeasureTheory §2.4, §4.1, §4.2, §6.2; Tau Ceti
-`TauCeti.TendstoGamma`.
+`TauCeti.TendstoGamma`, `Set.IsLipschitzDomain`.
 
 **Checks.**
 - For `Ω = (−1, 1) ⊆ ℝ` and `F = (0, 1)`, the recovery sequence is `w₀(t/ε)` cut off, with energy
@@ -361,7 +372,7 @@ and use the coarea formula with `‖∇d‖ = 1` and the convergence of the area
 
 ### 3.4 Convergence of local minimizers
 
-Let `n ≥ 2`. Prove (`exists_tendsto_isLocalPerimeterMinimizer`; Modica 1979; Savin 2009,
+Let `n ≥ 2`. Prove (Modica 1979; Savin 2009,
 Theorem 3.1; Savin survey, Theorem 2.1): let `Ω ⊆ E` be open, `ε_k → 0`, and `u_k` local minimizers
 of `J_{ε_k}` in `Ω` with `|u_k| ≤ 1`. Then a subsequence converges in `L¹_loc(Ω)` to `χ_F − χ_{Fᶜ}`
 for a set `F` that is locally perimeter minimizing in `Ω` (MinimalConesAndBernsteinProblem §1.1),
@@ -411,10 +422,13 @@ Theorem 4.4), in two steps; fix `λ₀ ∈ (−1, 0)` with `W` increasing on `[�
    `J(u; K) ≤ J(v; K)`. For `s ∈ (−1, 1)` the set `E_s = {v < s < u}` has boundary in
    `({u = s} ∪ {v = s}) ∩ K`; the isoperimetric inequality, multiplied by `√(2W(s))` and
    integrated in `s` with the coarea formula, gives
-   `∫_{−1}^{1} volume(E_s)^{(n−1)/n} √(2W(s)) ds ≤ J(u; K) + J(v; K) ≤ 2 J(v; K)`, which with
-   `a(r) ≤ J(u; K) ≤ J(v; K)` and the levels `s < λ` gives
-   `c(λ) (a(r) + V(r)^{(n−1)/n}) ≤ J(v; K)`. Splitting `K` at the radius `r − T`,
-   `J(v; K ∩ B_{r−T}) ≤ C e^{−T} r^{n−1}`, and on `K ∖ B_{r−T}`, where `v ≤ u`,
+   `∫_{−1}^{1} volume(E_s)^{(n−1)/n} √(2W(s)) ds ≤ J(u; K) + J(v; K) ≤ 2 J(v; K)`. Take
+   `T ≥ log(4/(1 + λ))`, so that `v ≤ (λ − 1)/2` on `B_{r−T}`. Off `K` there,
+   `−1 ≤ u ≤ v < λ₀` and `W` is increasing on `[−1, λ₀]`, so `W(u) ≤ W(v)`, and
+   `a(r − T) ≤ J(u; K) + J(v; B_{r−T})`; for `(λ − 1)/2 < s < λ`, `E_s` contains
+   `{u > λ} ∩ B_{r−T}`. Together these give
+   `c(λ) (a(r − T) + V(r − T)^{(n−1)/n}) ≤ J(v; K) + J(v; B_{r−T})`. Splitting `K` at the radius
+   `r − T`, `J(v; B_{r−T}) ≤ C e^{−T} r^{n−1}`, and on `K ∖ B_{r−T}`, where `v ≤ u`,
    `J(v; ·) ≤ C (V(r) − V(r − T) + a(r) − a(r − T))`. The gradient bound of §2.1 and
    `u(0) ≥ 1 + 2λ` give `V(1) ≥ μ₀(λ) > 0`, and `d_k = a(kT) + V(kT)` satisfies
    `c(λ) d_k^{(n−1)/n} ≤ d_{k+1} − d_k + e^{−T} Tⁿ⁻¹ kⁿ⁻¹`, so `d_k ≥ μ₁ kⁿ` for `T` large depending
@@ -480,8 +494,8 @@ Let `W` be a double-well potential and `n ≥ 2`. Prove:
 
 ### 5.1 A Liouville theorem
 
-Prove (`eq_const_of_weighted_liouville`; Berestycki–Caffarelli–Nirenberg 1997;
-Ambrosio–Cabré 2000, Proposition 2.1; Alberti–Ambrosio–Cabré 2001, Theorem 3.1): let `φ : E → ℝ` be measurable, positive and locally bounded, and
+Prove (Berestycki–Caffarelli–Nirenberg 1997, Theorem 1.8, p. 75; Ambrosio–Cabré 2000,
+Proposition 2.1; Alberti–Ambrosio–Cabré 2001, Theorem 3.1): let `φ : E → ℝ` be measurable, positive and locally bounded, and
 `σ ∈ H¹_loc(E)` with
 
 `∫ φ² (‖∇σ‖² ζ + σ ⟪∇σ, ∇ζ⟫) ≤ 0` for every nonnegative Lipschitz `ζ` with compact support,
@@ -524,11 +538,13 @@ Route: with `φ` the positive solution of §2.2, each `σ_i = ∂_i u/φ` is in 
 
 ### 5.3 Dimension two
 
-Prove (`isOneDimensional_of_stable_of_finrank_eq_two`; Ghoussoub–Gui 1998 for monotone solutions;
-Berestycki–Caffarelli–Nirenberg 1997 and Ambrosio–Cabré 2000 for stable ones; Savin survey,
-Theorem 11.1; Alberti–Ambrosio–Cabré 2001, §3): for `n = 2`, `W`
-of class `C²`, every bounded stable entire solution is one-dimensional in the sense of §5.2. The
-gradient is bounded (§2.1), so `∫_{B_R} ‖∇u‖² ≤ C R²`. In particular every bounded entire solution
+Prove (`isOneDimensional_of_stable_of_finrank_eq_two`; for monotone solutions Ghoussoub–Gui
+1998 and Berestycki–Caffarelli–Nirenberg 1997, Theorem 1.9, p. 75; for stable ones
+Berestycki–Caffarelli–Nirenberg 1997, Theorem 1.7, p. 74, on Schrödinger operators, and
+Ambrosio–Cabré 2000; Savin survey, Theorem 11.1; Alberti–Ambrosio–Cabré 2001, §3): for `n = 2`,
+`W` of class `C²`, every bounded stable entire solution is one-dimensional in the sense of §5.2;
+equivalently, it is one-dimensional, and constant or with `∂_e u > 0` for some `e`. The gradient
+is bounded (§2.1), so `∫_{B_R} ‖∇u‖² ≤ C R²`. In particular every bounded entire solution
 with `∂_e u > 0` for some `e` is one-dimensional with `g' > 0`.
 
 *Needs:* §2.1, §2.2, §5.2.
@@ -702,7 +718,15 @@ not one-dimensional in dimension at least nine, and saddle-shaped and multiple-e
 
 - `TauCeti.W1p` and the weak gradient (`TauCeti/Analysis/Sobolev`).
 - `TauCeti.perimeter`, `TauCeti.totalVariationOn`, `TauCeti.perimeter_le_liminf`
-  (`TauCeti/Analysis/BoundedVariation`).
+  (`TauCeti/Analysis/BoundedVariation`); `TauCeti.totalVariationOn_le_liminf`, lower
+  semicontinuity of the variation under `L¹_loc` convergence; and
+  `TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_totalVariationOn_le`, a subsequence
+  converging in `L¹_loc(Ω)` for a sequence locally bounded in `L¹` and in variation on an open `Ω`.
+- `TauCeti.HasWeakFDerivOn.contDiff_comp_of_lipschitzWith`, the chain rule for a weakly
+  differentiable function composed with a Lipschitz `C¹` function
+  (`TauCeti/Analysis/Sobolev/WeakDeriv/ChainRule.lean`).
+- `Set.IsLipschitzDomain`, sets with a Lipschitz boundary chart centred at every point of the
+  frontier (`TauCeti/Analysis/Sobolev/LipschitzDomain/Basic.lean`).
 - `TauCeti.TendstoGamma`, `TauCeti.Equicoercive`
   (`TauCeti/Topology/Semicontinuity/GammaConvergence.lean`).
 - `TauCeti.finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow` and
@@ -716,9 +740,9 @@ not one-dimensional in dimension at least nine, and saddle-shaped and multiple-e
 
 ### From TauCetiRoadmap.GeometricMeasureTheory
 
-- §2.4: the coarea formula. §3.1 and §3.2: the derivative measure, lower semicontinuity, the chain
-  rule for Lipschitz functions and truncation in `BV`. §4.1 and §4.2: approximation and
-  compactness. §6.2: Lipschitz domains and the divergence theorem on balls.
+- §2.4: the coarea formula. §3.1 and §3.2: the derivative measure, the variation measure of a
+  Sobolev function and truncation in `BV`. §4.1 and §4.2: approximation, and compactness on
+  bounded Lipschitz domains. §6.2: Lipschitz domains and the divergence theorem on balls.
 
 ### From TauCetiRoadmap.MinimalConesAndBernsteinProblem
 
@@ -749,6 +773,7 @@ not one-dimensional in dimension at least nine, and saddle-shaped and multiple-e
   Appl. Math. 48 (1995), 1–12.
 - H. Berestycki, L. Caffarelli, L. Nirenberg, *Further qualitative properties for elliptic
   equations in unbounded domains*, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 25 (1997), 69–94.
+  Theorems 1.7, 1.8 and 1.9.
 - H. Dang, P. C. Fife, L. A. Peletier, *Saddle solutions of the bistable diffusion equation*,
   Z. Angew. Math. Phys. 43 (1992), 984–998.
 - N. Ghoussoub, C. Gui, *On a conjecture of De Giorgi and some related problems*, Math. Ann. 311
