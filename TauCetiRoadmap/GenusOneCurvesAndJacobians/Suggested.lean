@@ -1,6 +1,5 @@
 import Mathlib
 import TauCeti.AlgebraicGeometry.EllipticCurve.ShortWeierstrass
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT
 
 /-!
 # Genus-one curves and their Jacobians: target signatures
@@ -12,9 +11,8 @@ are stated against the pinned Mathlib and Tau Ceti, each with `sorry`, together 
 definitions they need.
 
 Binary quartics are coefficient vectors `Fin 5 → R` in descending `x`-degree, as in
-ArithmeticStatisticsPartI §0.3; the invariants, the covariants `g₄`, `g₆`, the irrational covariant
-and the curve `E_{I,J}` are restated here in the normalizations of ArithmeticStatisticsPartI §0.3
-and ArithmeticStatisticsPartII §1.5. `ratFuncMapDegree` and `HasWeightAtMost` are local copies of
+ArithmeticStatisticsPartI §0.3; the invariants are restated here in its normalizations, and the
+covariants `g₄`, `g₆` (README §1.7) and the curve `E_{I,J}` are defined here. `ratFuncMapDegree` and `HasWeightAtMost` are local copies of
 the definitions of the EllipticSurfacesAndUniruledness roadmap (Convention 10 and §3.2), and
 `IsMinimalShortData` states the minimality of its Convention 9 for short data.
 
@@ -32,13 +30,16 @@ place here:
   (SchemeAndStackFoundations §3.6) and the curves `C_Φ` as schemes are not in the pinned
   libraries. For binary quartics, the explicit content on points is stated below: the covering
   map lands on `E_{I,J}`, is the doubling map on the linear-factor form, and maps the rational
-  points of `C_g` onto the coset of `2E(K)` cut out by the cubic invariant.
+  points of `C_g` onto a coset of `2E(K)`.
 * The invariants `c₄`, `c₆` of ternary cubics, quadric intersections and Pfaffian models as
   polynomials (README §1.3), the bijection between models with fixed invariants and `ker Ob_n`
   (README §4.3), and the minimisation theorems (README Layer 7): Pfaffians, the Galois cohomology
   group `H¹(K, E[n])` of an elliptic curve with the obstruction map `Ob_n` to the Brauer group
   (Mathlib has `BrauerGroup`, but not this map), and minimal models of genus-one curves are not in
   the pinned libraries.
+* The stabilizer theorem (README §3.6) and the soluble and locally soluble classes (README §4.5):
+  stabilizer group schemes in `𝒢_n`, the group scheme `E[n]`, theta groups and `Sel_n` as a
+  subgroup of `H¹(K, E[n])` are not in the pinned libraries.
 * The Jacobian theorem in arbitrary degree (README §2.7): higher secant varieties, minimal free
   resolutions and the existence of Fisher's matrix Ω are not in the pinned libraries. The invariants
   `c₄(Ω)`, `c₆(Ω)` of an alternating matrix of quadratic forms are defined below, with their
@@ -88,16 +89,14 @@ def disc (g : BinaryQuartic R) : R :=
     16 * a * c ^ 4 * e - 4 * a * c ^ 3 * d ^ 2 - 27 * b ^ 4 * e ^ 2 + 18 * b ^ 3 * c * d * e -
     4 * b ^ 3 * d ^ 3 - 4 * b ^ 2 * c ^ 3 * e + b ^ 2 * c ^ 2 * d ^ 2
 
-/-- The quartic covariant `g₄` (Cremona–Fisher; ArithmeticStatisticsPartII `BinaryQuartic.hessian`),
-evaluated at `(x, y)`. -/
+/-- The quartic covariant `g₄` (Cremona–Fisher, README §1.7), evaluated at `(x, y)`. -/
 def g₄ (g : BinaryQuartic R) (x y : R) : R :=
   let a := g 0; let b := g 1; let c := g 2; let d := g 3; let e := g 4
   (3 * b ^ 2 - 8 * a * c) * x ^ 4 + 4 * (b * c - 6 * a * d) * x ^ 3 * y +
     2 * (2 * c ^ 2 - 24 * a * e - 3 * b * d) * x ^ 2 * y ^ 2 +
     4 * (c * d - 6 * b * e) * x * y ^ 3 + (3 * d ^ 2 - 8 * c * e) * y ^ 4
 
-/-- The sextic covariant `g₆` (Cremona–Fisher; ArithmeticStatisticsPartII §1.5), evaluated at
-`(x, y)`. -/
+/-- The sextic covariant `g₆` (Cremona–Fisher, README §1.7), evaluated at `(x, y)`. -/
 def g₆ (g : BinaryQuartic R) (x y : R) : R :=
   let a := g 0; let b := g 1; let c := g 2; let d := g 3; let e := g 4
   (b ^ 3 + 8 * a ^ 2 * d - 4 * a * b * c) * x ^ 6 +
@@ -115,7 +114,7 @@ example (g : BinaryQuartic R) : 27 * disc g = 4 * invI g ^ 3 - invJ g ^ 2 := by
   ring
 
 /-- The covariants satisfy the syzygy `27 g₆² = g₄³ − 48 I g² g₄ − 64 J g³`
-(ArithmeticStatisticsPartII §1.5). -/
+(README §1.7). -/
 example (g : BinaryQuartic R) (x y : R) :
     27 * g₆ g x y ^ 2 = g₄ g x y ^ 3 - 48 * invI g * eval g x y ^ 2 * g₄ g x y -
       64 * invJ g * eval g x y ^ 3 := by
@@ -252,31 +251,6 @@ theorem covering_image_eq_coset {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (h3 :
       {P | ∃ x y z : K, (x, y) ≠ (0, 0) ∧ z ^ 2 = eval g x y ∧
         ((z = 0 ∧ P = 0) ∨ (z ≠ 0 ∧ ∃ h, P = .some (coveringX g x y z) (coveringY g x y z) h))} =
       {P | ∃ Q, P = P₀ + 2 • Q} := by
-  sorry
-
-/-- The irrational covariant `G_g(x, y) = g₄(x, y)/3 − (4 g(x, y)/9)·T` of a binary quartic g in
-the cubic algebra `K[T]/(T³ − 27 I T − 27 J)` of `E_{I(g),J(g)}` (Tau Ceti's
-`WeierstrassCurve.Affine.A`); this is Cremona–Fisher's `(4φg + g₄)/3` with `φ = −T/3`
-(ArithmeticStatisticsPartII §1.5). Its square class at a point where it is a unit is the cubic
-invariant `z(g)`. -/
-def irrationalCovariant {K : Type*} [Field K] (g : BinaryQuartic K) (x y : K) :
-    (curveIJ (invI g) (invJ g)).toAffine.A :=
-  algebraMap K _ (g₄ g x y / 3) -
-    algebraMap K _ (4 * eval g x y / 9) * AdjoinRoot.root (curveIJ (invI g) (invJ g)).toAffine.f
-
-/-- **The coset is cut out by the cubic invariant** (README §3.5): for a `K`-soluble binary
-quartic g with `E_{I(g),J(g)}` elliptic and a point `(x₀, y₀)` at which the irrational covariant
-is a unit, the image `π_g(C_g(K))` is the fibre of Tau Ceti's descent map
-`WeierstrassCurve.Affine.μ` over the square class `z(g)` of `G_g(x₀, y₀)`. -/
-theorem covering_image_eq_μ_fibre {K : Type*} [Field K] (g : BinaryQuartic K)
-    [(curveIJ (invI g) (invJ g)).IsElliptic]
-    (hsol : ∃ x y z : K, (x, y) ≠ (0, 0) ∧ z ^ 2 = eval g x y)
-    {x₀ y₀ : K} (hu : IsUnit (irrationalCovariant g x₀ y₀)) :
-    {P : (curveIJ (invI g) (invJ g)).toAffine.Point | ∃ x y z : K, (x, y) ≠ (0, 0) ∧
-        z ^ 2 = eval g x y ∧ ((z = 0 ∧ P = 0) ∨
-          (z ≠ 0 ∧ ∃ h, P = .some (coveringX g x y z) (coveringY g x y z) h))} =
-      {P | WeierstrassCurve.Affine.μ (W := (curveIJ (invI g) (invJ g)).toAffine)
-          (Multiplicative.ofAdd P) = QuotientGroup.mk hu.unit} := by
   sorry
 
 /-! ## Layer 5: families of models and their j-maps -/
