@@ -725,7 +725,7 @@ Prove the global adic dictionary for the map induced by the same adic symbol h_F
 
 Keep the coefficient triangles, restriction and finite-extension transfer maps in the transported statements. The cup dictionary and the supplier's projection formula identify them, so an arbitrary isomorphism with the same finite-coefficient source and target groups, which can be infinite for global fields, would not meet the target. The global construction has two arithmetic cases: in characteristic p only ℓ≠p occurs here, with no inference about characteristic-p differential or logarithmic symbols. Those belong to the characteristic-p symbol owners.
 
-*Needs:* §§1.1, 1.6; KTheoryFiniteLocalFields §3.0a; SeveriBrauerVarietiesAndMerkurjevSuslin §3.2; §§5.0a–5.0c; field completion restriction maps.
+*Needs:* §§1.1, 1.6; KTheoryFiniteLocalFields §3.0a; SeveriBrauerVarietiesAndMerkurjevSuslin §§1.6, 3.2; §§5.0a–5.0c; field completion restriction maps.
 
 **Checks.**
 

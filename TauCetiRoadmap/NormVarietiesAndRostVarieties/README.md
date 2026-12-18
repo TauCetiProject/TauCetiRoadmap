@@ -891,9 +891,8 @@ Fix a base variety `S′` over `k`.
   `T′ = Y_ℓ`, `J = L_ℓ` with form `β_ℓ`, and `J′ = f_ℓ^* L_{ℓ−1}` with form `f_ℓ^* β_{ℓ−1}`.
   Each `Y_r → Y_{r−1}` has relative dimension `ℓ^{m−1} − ℓ^{m−2}`, so
   `dim(T′/T) = ℓ^m − ℓ^{m−1}`. For `m = 2` this is the tower of §3.2.
-* **The forms model the moves** (HW, Lemma 9.36). At the generic point, the passage from
-  `(β_{r−2}, β_{r−1})` to `(β_{r−1}, β_r)` is the move of type `C_m` of §3.3 applied to
-  `(α_1, …, α_{m−2}, β_{r−1}, β_{r−2})`, and
+* **The forms model the moves** (HW, Lemma 9.36). At the generic point, the move of type `C_m`
+  of §3.3 sends `(α_1, …, α_{m−2}, β_{r−1}, β_{r−2})` to `(α_1, …, α_{m−2}, β_r, β_{r−1})`, and
   `{α_1, …, α_{m−2}, β_{−1}, β_0} = {α_1, …, α_{m−2}, β_ℓ, β_{ℓ−1}}` in `K^M_m(k(T′))/ℓ`.
 * **The tower** (HW, 9.37). Let `a_1, …, a_n ∈ kˣ`, `n ≥ 1`. Put `S_n = Spec k` with the
   trivial sheaves `H_i = O` and forms `α_i(t) = a_it^ℓ`, `1 ≤ i ≤ n`, and `J_n = H_n`,
@@ -946,6 +945,10 @@ Fix a base variety `S′` over `k`.
   `c_1(O_{Y_r}(−1, …, −1))^D` to `Y_{r−1}` is its degree on a fibre, which is `−1` by §3.4.
   Hence `deg c_1(J_{i−1})^{dim S_{i−1}} ≡ (−1)^ℓ deg c_1(J_i)^{dim S_i} (mod ℓ)`, and
   `(−1)^ℓ ≡ −1 (mod ℓ)` for every prime `ℓ`. Since `deg c_1(J_n)^0 = 1`, part (6) follows.
+  HW, Lemma 9.41, computes the step from `S_n` to `S_{n−1}` in this way; HW, Theorem 9.42 and
+  Theorem 9.43, record the remaining steps as preserving the degree and give `−1` for every
+  `i < n`, while each remaining step is the same computation, by HW, Lemma 9.33(c), and also
+  multiplies the degree by `(−1)^ℓ`. The consumers use only that the degree is prime to `ℓ`.
 
 *Needs:* §§0.1, 3.2, 3.3, 3.4; SchemeAndStackFoundations §§5.1, 5.3, 5.4, 5.6.
 
