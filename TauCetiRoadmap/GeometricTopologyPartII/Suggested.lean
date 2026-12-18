@@ -56,11 +56,10 @@ surfaces dual to actions on trees and the Culler–Shalen seminorm (Layer 5); th
 theorem (Layer 8.2), which needs manifolds with boundary; the Thurston norm on `H₂(M, ∂M; ℝ)`
 (Layer 11), which needs relative real homology classes of properly embedded, possibly
 disconnected surfaces; and plumbings (Layer 12), which need disc bundles of vector bundles over
-manifolds. The cyclic surgery theorem, the Gordon–Luecke theorem on complements, the closed JSJ
-theorem and Thurston's Euler class inequality, whose proofs are targets here, are stated in
-GeometricTopology's `Suggested.lean` (`cyclic_surgery_theorem`, `gordon_luecke`, `jsj_theorem`,
-`thurston_euler_class_inequality_of_isSphereBoundsBall`) and are not restated; the filling form
-`gordon_luecke_theorem` is proved in the DehnSurgeryIntersectionGraphs roadmap. Riley's matrices, the double twist knot groups and Riley's criterion, which Layer 7
+manifolds. The cyclic surgery theorem, the closed JSJ theorem and Thurston's Euler class
+inequality, whose proofs are targets here, are stated in GeometricTopology's `Suggested.lean`
+(`cyclic_surgery_theorem`, `jsj_theorem`, `thurston_euler_class_inequality_of_isSphereBoundsBall`)
+and are not restated. Riley's matrices, the double twist knot groups and Riley's criterion, which Layer 7
 consumes, are owned by the TanglesLongKnotsAndSatellites roadmap and stated in its
 `Suggested.lean` (`rileyA`, `rileyB`, `DoubleTwistGroup`, `exists_lift_doubleTwist_iff`).
 -/

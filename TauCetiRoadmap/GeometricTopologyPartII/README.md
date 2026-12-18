@@ -38,9 +38,7 @@ Macasieb, Petersen and van Luijk on the irreducibility and genus of the characte
 `J(k, l)`.
 
 The remaining layers prove the other theorems GeometricTopology states and assigns to this
-roadmap: the complement form of the **Gordon–Luecke theorem** (knots in `S³` are determined by
-their complements), from the theorem that a nontrivial knot in `S³` has no nontrivial `S³` filling
-proved in the DehnSurgeryIntersectionGraphs roadmap; the **JSJ theorem** in its closed and relative
+roadmap: the **JSJ theorem** in its closed and relative
 forms, with Waldhausen's theorem that homotopic homeomorphisms of a Haken manifold are isotopic and
 its case `π₀ Diff(T³) = GL₃(ℤ)`; the **classification of lens spaces** up to diffeomorphism in
 every odd dimension (`L(m; q₁, …, q_n)` and `L(m; q′₁, …, q′_n)` are diffeomorphic exactly when
@@ -92,12 +90,11 @@ dimension theorem and the properties of the canonical component. Layer 4 proves 
 Dehn surgery theorem, the Neumann–Zagier lemma, the volume statements and the nonconstancy of
 peripheral trace functions. Layer 5 is Culler–Shalen theory, Layer 6 the A-polynomial, and Layer 7
 works out two-bridge and double twist knots. These seven layers form one development, in this
-order. Layer 8 (the JSJ theorems and Waldhausen's isotopy theorem) needs only GeometricTopology
-Layers 8 and 11 in §§8.1–8.2, and in §8.3 also GeometricTopology 1.7.2 and the CerfTheory
-roadmap. Layer 9.1 (the cyclic surgery theorem) needs Layers 5 and 8 and, for the hyperbolicity
-of atoroidal pieces, geometrization as GeometricTopology 8.6 states it; Layer 9.2 (the complement
-form of the Gordon–Luecke theorem) needs only GeometricTopology 8.1 and the
-DehnSurgeryIntersectionGraphs roadmap. Layer 10 (lens spaces in every odd dimension) needs GeometricTopology 5.4.2 and 11.2
+order. Layer 8 (the JSJ theorems, Waldhausen's isotopy theorem and the hyperbolicity of atoroidal
+pieces) needs only GeometricTopology Layers 8 and 11 in §§8.1–8.2, in §8.3 also GeometricTopology
+1.7.2 and the CerfTheory roadmap, and in §8.4 also GeometricTopology 7.3 and geometrization as
+GeometricTopology 8.6 states it. Layer 9 (the cyclic surgery theorem) needs Layers 5 and 8 and
+the DehnSurgeryIntersectionGraphs roadmap §4.3. Layer 10 (lens spaces in every odd dimension) needs GeometricTopology 5.4.2 and 11.2
 and MorseNovikov's torsion. Layer 11
 (Thurston norm and foliations) needs GeometricTopology 5.4.1 and Layer 10 there, and
 CharacteristicClasses C2. Layer 12 (plumbing in dimension `2n` and traces) needs CharacteristicClasses C2 and
@@ -1269,7 +1266,7 @@ cut off product collars `T² × [0, 1]`; the piece they leave is homeomorphic to
 (Seifert fibred spaces) and 8.6 (geometrization); Tau Ceti `TauCeti.GeometrizationConjecture`,
 `TauCeti.IsGeometricTorusDecomposition`, `TauCeti.IsFiniteVolumeHyperbolic`.
 
-## Layer 9: cyclic surgery and the Gordon–Luecke theorem
+## Layer 9: the cyclic surgery theorem
 
 ### 9.1 The cyclic surgery theorem
 
@@ -1283,9 +1280,9 @@ exceeds `s` unless both lie on one side of the unit polygon; the boundary-slope 
 the incompressible surfaces of §5.3 and their intersection with the filling solid tori; for
 `M̄` toroidal, the JSJ decomposition (Layer 8) reduces to the outermost piece, which is a cable space
 or, by §8.4, a hyperbolic piece, and cyclic fillings of cable spaces are classified
-(CGLS, Chapter 2; its Theorem 2.0.1, that a torus boundary component compressing in two fillings at distance at least two
-forces a cable space, is used in this form in Boyer–Zhang, §§7 and 9, and is proved in the
-DehnSurgeryIntersectionGraphs roadmap §4.3). State it for knot exteriors in `S³` in GeometricTopology
+(CGLS, Chapter 2; its Theorem 2.0.1, that an essential torus in the interior of `M̄` compressing in
+two fillings at distance at least two cobounds a cable space with `∂M̄`, is used in this form in
+Boyer–Zhang, §§7 and 9, and is proved in the DehnSurgeryIntersectionGraphs roadmap §4.3). State it for knot exteriors in `S³` in GeometricTopology
 5.4's form (`cyclic_surgery_theorem` in GeometricTopology's `Suggested.lean`): every cyclic filling of
 a knot exterior that is not Seifert fibred is along the meridian or an integral slope.
 
@@ -1302,32 +1299,6 @@ hyperbolic manifolds are atoroidal), 8.4 (Seifert fibred spaces, Moser's
 fillings of torus knots, GeometricTopology 8.4 and the GraphManifolds roadmap §3.3) and 8.6
 (geometrization); Tau Ceti `TauCeti.GeometrizationConjecture`,
 `TauCeti.IsGeometricTorusDecomposition`, `TauCeti.IsFiniteVolumeHyperbolic`.
-
-### 9.2 The Gordon–Luecke theorem
-
-The **Gordon–Luecke theorem** in GeometricTopology 5.3's filling form, that for a nontrivial tame
-knot `K ⊂ S³` and a slope `r` on its exterior `X_K`, `X_K(r) ≅ S³` implies `r = μ_K`
-(Gordon–Luecke, *Knots are determined by their complements*, J. Amer. Math. Soc. 2 (1989),
-Theorem 2), is proved for every solid-torus neighbourhood in the DehnSurgeryIntersectionGraphs
-roadmap §6.2, by the intersection graphs of planar surfaces that thin position gives, without the
-cyclic surgery theorem; its §6.5 derives Property P from it and the Poincaré conjecture. Both are
-consumed here as stated, and they contain GeometricTopology's `gordon_luecke_theorem` and
-`property_P`. Deduce the theorem on complements, GeometricTopology 8.1's `gordon_luecke` (their
-Theorem 1): for nontrivial knots `K`, `J` with a homeomorphism `h : X_K ≃ₜ X_J` of exteriors, the
-filling theorem applied to `J` and the slope `h_*μ_K`, whose filling is `S³` by transport, gives
-`h_*μ_K = μ_J`, and GeometricTopology 8.1's extension theorem extends `h` to a homeomorphism of
-`S³` carrying `K` onto `J`. If one of `K`, `J` is the unknot, both exteriors have group `ℤ`, and
-GeometricTopology 8.1's knot-group theorem makes both unknots.
-
-**Checks.**
-- *Nontriviality is needed.* The unknot has `S³` fillings along every slope `1/n`, and its exterior
-  has self-homeomorphisms not preserving the meridian.
-- *Homology does not suffice.* For every knot the filling along a slope of value `±1` is a homology
-  sphere, so the theorem is not a homological statement; for the trefoil the `+1` filling is the
-  Poincaré sphere (for one chirality), with finite nontrivial `π₁`.
-
-*Needs:* the DehnSurgeryIntersectionGraphs roadmap §6.2; GeometricTopology 5.1–5.3, 8.1 (Dehn's
-lemma, the knot-group theorem, the extension theorem).
 
 ## Layer 10: the classification of lens spaces
 
@@ -1664,7 +1635,7 @@ fillings (Layer 4); the tree of `SL₂` over a discretely valued field, ideal po
 surfaces and the Culler–Shalen seminorm (Layer 5); the A-polynomial
 (Layer 6); the character curves of two-bridge and double twist knots cut out by the Riley
 polynomial and the theorems of Macasieb, Petersen and van Luijk (Layer 7); the cyclic surgery
-theorem and the complement form of the Gordon–Luecke theorem (Layer 9); the JSJ theorems, Waldhausen's isotopy theorem and `π₀ Diff(T³)` (Layer 8); the classification of lens spaces
+theorem (Layer 9); the JSJ theorems, Waldhausen's isotopy theorem and `π₀ Diff(T³)` (Layer 8); the classification of lens spaces
 `L(m; q₁, …, q_n)` up to diffeomorphism in every odd dimension and up to homeomorphism in
 dimension three (Layer 10); the Thurston norm, fibred faces, Euler classes of plane fields and Thurston's inequality
 (Layer 11); plumbing of `n`-disc bundles over closed `n`-manifolds in every dimension `2n`, its
@@ -1676,7 +1647,9 @@ the `SL₂` trace identities, Chebyshev powers and double-twist identities (Surf
 the action of `PSL₂(ℂ)` on `ℍ³` and Kleinian groups (KleinianGroups); hyperbolic manifolds, Mostow
 rigidity, Dehn filling, the statements of the theorems proved here (GeometricTopology); the
 proofs of the Gordon–Luecke filling theorem and of Property P (the DehnSurgeryIntersectionGraphs
-roadmap §§6.2, 6.5); places,
+roadmap §§6.2, 6.5), and the deduction from the former that knots in `S³` are determined by their
+complements (Gordon–Luecke, *Knots are determined by their complements*, Theorem 1;
+GeometricTopology 8.1); places,
 divisors and genera (AlgebraicCurves); graphs of groups and actions on trees (FreeGroupsAndLimitGroups);
 Lee homology and Rasmussen's invariant (the EquivariantKhovanovHomology roadmap);
 plumbed three-manifolds and Neumann's calculus (the GraphManifolds roadmap); Cerf's
@@ -1694,8 +1667,7 @@ the high-dimensional topological manifolds below.
 **Downstream consumers.**
 
 - **GeometricTopology** consumes as stated the proofs of the hyperbolic Dehn surgery theorem with its
-  volume statements (7.3, from Layer 4), the cyclic surgery theorem (5.4, from Layer 9.1), the
-  complement form of the Gordon–Luecke theorem (8.1, from Layer 9.2), the JSJ theorem in both forms (8.5 and 8.5.1,
+  volume statements (7.3, from Layer 4), the cyclic surgery theorem (5.4, from Layer 9.1), the JSJ theorem in both forms (8.5 and 8.5.1,
   from Layer 8), the lens space classification (5.4.2, the dimension-three corollary of Layer 10),
   the Thurston norm and Thurston's inequality (5.4.1, 10.2, 10.3, from Layer 11), and the Conway
   knot input of 6.3 (from Layer 12.3). Its developing-map comparisons in 7.1 (complete hyperbolic
@@ -1722,7 +1694,7 @@ names the owner of the others.
 | 7.3 | Thurston's hyperbolic Dehn surgery theorem, volume decrease and convergence | here, Layer 4 |
 | 5.4, 8.5.2, Scope | cyclic surgery theorem, through Culler–Shalen theory | here, Layer 9.1 |
 | 5.3, 8.1, 8.5.2 | Gordon–Luecke theorem (filling form, `S³` corollary) and Property P | the DehnSurgeryIntersectionGraphs roadmap, §6.2 (filling form) and §6.5 (Property P) |
-| 8.1 | Gordon–Luecke theorem on complements | here, Layer 9.2, from the DehnSurgeryIntersectionGraphs roadmap §6.2 and GeometricTopology 8.1's extension theorem |
+| 8.1 | Gordon–Luecke theorem on complements | GeometricTopology 8.1, deduced there from the DehnSurgeryIntersectionGraphs roadmap §6.2 |
 | 8.5, 8.5.1, 8.5.2 | JSJ theorem, closed and relative | here, Layer 8 |
 | 5.4.1, 5.4.2 | necessity of the lens space classification | here, Layer 10 (as the dimension-three case of the classification in every odd dimension) |
 | 5.4.1, 10.2, 10.3, Scope | Thurston norm beyond the integral minimum, its dual norm and polyhedrality; Euler class of a foliation; parity of Euler classes of plane fields; Thurston's inequality on irreducible manifolds and its equality case | here, Layer 11 |
@@ -1899,10 +1871,10 @@ Seifert manifolds); §5.6 (the moves); §3.2 (cable spaces, for Layers 8.2 and 9
 ### From the DehnSurgeryIntersectionGraphs roadmap
 
 §4.3 (Culler–Gordon–Luecke–Shalen, Theorem 2.0.1: an essential torus compressing in two fillings
-at distance at least two cobounds a cable space with the boundary), for §9.1; §6.2
+at distance at least two cobounds a cable space with the boundary), for §9.1. §6.2
 (`isEmpty_homeomorph_sphere_of_dehnFilling`, the Gordon–Luecke filling theorem for every
-solid-torus neighbourhood), for §9.2; §6.5 (`not_simplyConnectedSpace_of_dehnFilling`, Property
-P), named in §9.2 and the disposition table and not consumed here.
+solid-torus neighbourhood) and §6.5 (`not_simplyConnectedSpace_of_dehnFilling`, Property P) are
+named in *Scope and ownership* and the disposition table and not consumed here.
 
 ### From the EquivariantKhovanovHomology roadmap
 
