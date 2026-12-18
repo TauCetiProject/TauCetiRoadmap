@@ -472,7 +472,7 @@ the model structure of Part BousfieldLocalization §2.1.1 for a set of cofibrati
   `a ⟶ b` along `a ⟶ c` not being a weak equivalence. For `S` the map `a ⟶ c` the local objects are `c` and
   `d` and the local equivalences are the identities, `a ⟶ b` and `a ⟶ c`. No model structure has these weak
   equivalences and the same cofibrations: `a ⟶ c` would be a trivial cofibration, and its pushout `b ⟶ d`
-  along `a ⟶ b` is not a local equivalence.
+  along `a ⟶ b` is not a local equivalence. (Barton.)
 
 ### Dependencies
 
@@ -885,18 +885,24 @@ Not in this roadmap:
   remark after Lemma 15.4.2, that it is not known whether these have generating cofibrations with cofibrant
   domains. §2.2.2 is stated without it and §6.6.3, §6.6.5 take it as a hypothesis.
 - The Postnikov model structure on towers, hypercompletion and their spectral analogues (Barwick, Props 2.48,
-  2.51, Cor. 2.49, Def. 2.50, Lemma 2.52, Defs 3.22, 3.26, Props 3.23, 3.25, 3.27). The class of towers of
-  (2.48.2) is not closed under homotopy pullback, so it is not the class of fibrant objects of a left
-  Bousfield localization of the injective structure on towers: for simplicial sets the Postnikov tower of
-  `K(ℤ, 2)` and the constant tower at a point satisfy (2.48.2), while the homotopy pullback of the point with
+  2.51, Cor. 2.49, Def. 2.50, Lemma 2.52, Defs 3.22, 3.26, Props 3.23, 3.25, 3.27). Read literally, condition
+  (2.48.2.4) in degree `0` makes each map `X(n) ⟶ X(n−1)` of the tower induce a bijection on maps from every
+  object in the homotopy category, hence a weak equivalence, so the towers of (2.48.2) are towers of weak
+  equivalences between `0`-truncated objects and not Postnikov towers; the Postnikov tower of `K(ℤ, 2)` does
+  not satisfy it. Read as the condition on homotopy groups in degrees below `n` at every base point, for
+  simplicial sets, the class of towers is not closed under homotopy pullback, so it is not the class of
+  fibrant objects of a left Bousfield localization of the injective structure on towers: the Postnikov tower
+  of `K(ℤ, 2)` and the constant tower at a point satisfy it, while the homotopy pullback of the point with
   itself over that tower, which is `K(ℤ, 1)` from level `2` on and a point below, does not, its map from level
   `2` to level `1` not being an isomorphism on fundamental groups. The spectral analogues fail for reasons of
   their own. Def. 3.22 asks the homotopy groups of the derived spectral hom from every object to `X` to
   vanish above degree `n`, which, applied to the desuspensions of `X`, forces the identity of `X` to be zero
-  in the homotopy category. And by §5.1.1 the fibrant objects of an enriched localization are closed under
-  cotensors with cofibrant objects, hence under suspension and desuspension over a base of spectra, as the
-  objects truncated for a t-structure are not; the published version, Prop. 5.41, asserts a model structure
-  enriched over spectra with those fibrant objects.
+  in the homotopy category. And for symmetric spectra acting on themselves, with the standard t-structure,
+  no enriched localization for that action has the fibrant `0`-truncated spectra as its fibrant objects: by
+  §5.1.1 its fibrant objects are closed under cotensors with cofibrant objects, hence under suspension, and
+  the Eilenberg–Mac Lane spectrum of `ℤ` is `0`-truncated while its suspension is not. The published version,
+  Prop. 5.41, asserts such a model structure for a t-structure on a stable model category enriched over
+  symmetric spectra.
 - The identification of `Sectᴿ_holim` of the loop-space presheaf with a model category of spectra (Barwick,
   Example 2.43).
 - The comparison of homotopy function complexes with the hammock localization (Barwick, Scholium 2.3, last
@@ -984,6 +990,8 @@ combinatorial simplicial model category).
   preceding: Lemmas 2.3, 2.4, Cor. 2.7; Lemmas 4.5, 4.6, Thm 4.7; Thm 4.46, whose conclusion (4.46.1) is left
   properness and tractability; Thm 4.56; Prop. 5.41. Its §5 treats the Postnikov structures as right Bousfield
   localizations of right model categories, which are not in this roadmap.
+- **Barton.** Reid Barton, answer of 13 March 2019 to *Counter-example to the existence of left Bousfield
+  localization of combinatorial model category*, MathOverflow, <https://mathoverflow.net/a/325390>.
 - **Hirschhorn.** Philip S. Hirschhorn, *Model Categories and Their Localizations*, Mathematical Surveys and
   Monographs 99, American Mathematical Society, 2003. Thm 3.3.19, Prop. 3.4.4, Prop. 13.1.2, Ch. 16, Ch. 17,
   §17.4, Prop. 17.4.16, Thm 17.7.7, Def. 17.8.1, Thm 17.8.18, §19.4.
