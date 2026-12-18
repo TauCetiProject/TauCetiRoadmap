@@ -377,9 +377,8 @@ homeomorphism of finite CW complexes is a simple homotopy equivalence, and the W
 of a homotopy equivalence depends only on the underlying topological spaces and the homotopy
 class of the map. Route (Chapman, *Topological invariance of Whitehead torsion*): the forward
 direction is §4.2; for the converse, Chapman's handle-straightening in Q-manifolds shows that a
-homeomorphism of compact Q-manifolds of the form `X × Q` is homotopic to the product of a simple
-homotopy equivalence with `id_Q`, using the Q-manifold triangulation of compact Q-manifolds and
-the torsion of a Q-manifold homeomorphism defined through it.
+homeomorphism `X × Q → Y × Q` is homotopic to the product of a simple homotopy equivalence
+`X → Y` with `id_Q`.
 
 Corollaries: a compact topological manifold that admits a finite CW structure has a well-defined
 simple homotopy type, and for compact smooth manifolds every smooth triangulation (GeometricTopology
