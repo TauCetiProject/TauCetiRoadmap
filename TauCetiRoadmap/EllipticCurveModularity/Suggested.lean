@@ -13,7 +13,9 @@ headline theorems against the pinned Mathlib and Tau Ceti APIs.
 The statements cover rational endomorphisms
 and the rational 3-, 5- and 15-isogeny classifications
 (R29.1), rationality of attached newforms (R29.3), every local factor and Dirichlet
-coefficient (R29.4), and unconditional modularity, absolute irreducibility of the
+coefficient (R29.4), the j-invariants of curves with a rational pair of lines at one of the
+primes 3 and 5 and a rational subgroup at the other
+(R29.7), and unconditional modularity, absolute irreducibility of the
 rational Tate representation, number-field coefficient summability and the completed functional
 equation (R29.6). The conditional analytic comparison takes an attached form directly.
 All elliptic statements include curves with geometric complex multiplication.
@@ -94,6 +96,39 @@ The coprime stable kernels of orders 3 and 5 generate the cyclic kernel of order
 theorem fifteen_isogeny_j (E : WeierstrassCurve ℚ) [E.IsElliptic]
     (h3 : HasRationalCyclicSubgroup E 3) (h5 : HasRationalCyclicSubgroup E 5) :
     E.j ∈ ({-25 / 2, -349938025 / 8, -121945 / 32, 46969655 / 32768} : Finset ℚ) := sorry
+
+/-! ## Layer R29.7: rational pairs of lines at three and five -/
+
+/-- Two distinct subgroups of order `p` of the geometric points, each Galois automorphism
+either fixing both or exchanging them. For `p` prime they are two lines of the `p`-torsion;
+neither is required to be stable by itself. -/
+def HasRationalSubgroupPair (E : WeierstrassCurve ℚ) [E.IsElliptic] (p : ℕ) : Prop :=
+  ∃ L₁ L₂ : AddSubgroup (E.baseChange (AlgebraicClosure ℚ)).toAffine.Point,
+    Nat.card L₁ = p ∧ Nat.card L₂ = p ∧ L₁ ≠ L₂ ∧
+      ∀ σ : GQ,
+        (L₁.map ((Multiplicative.toAdd (E.pointGaloisAction σ)).toAddMonoidHom) = L₁ ∧
+          L₂.map ((Multiplicative.toAdd (E.pointGaloisAction σ)).toAddMonoidHom) = L₂) ∨
+        (L₁.map ((Multiplicative.toAdd (E.pointGaloisAction σ)).toAddMonoidHom) = L₂ ∧
+          L₂.map ((Multiplicative.toAdd (E.pointGaloisAction σ)).toAddMonoidHom) = L₁)
+
+/-- A rational pair of lines at 3 gives a noncuspidal rational parameter on the curve of the
+normalizer of a split Cartan subgroup. Zywina, arXiv:1508.07660, Theorem 1.2, the function `J₂`. -/
+theorem three_pair_j (E : WeierstrassCurve ℚ) [E.IsElliptic]
+    (h3 : HasRationalSubgroupPair E 3) :
+    ∃ t : ℚ, t ≠ 0 ∧ E.j * t ^ 3 = 27 * (t + 1) ^ 3 * (t - 3) ^ 3 := sorry
+
+/-- The two j-invariants of elliptic curves over ℚ with a rational subgroup of order 5 and a
+rational pair of lines at 3: `11³/2³` and `−29³·41³/2¹⁵`. These are the noncuspidal rational
+points of `X₀(45)/w₉`. -/
+theorem five_isogeny_three_pair_j (E : WeierstrassCurve ℚ) [E.IsElliptic]
+    (h5 : HasRationalCyclicSubgroup E 5) (h3 : HasRationalSubgroupPair E 3) :
+    E.j ∈ ({1331 / 8, -1680914269 / 32768} : Finset ℚ) := sorry
+
+/-- An elliptic curve over ℚ with a rational subgroup of order 3 and a rational pair of lines
+at 5 has j-invariant 0: the only noncuspidal rational point of `X₀(75)/w₂₅`. -/
+theorem three_isogeny_five_pair_j (E : WeierstrassCurve ℚ) [E.IsElliptic]
+    (h3 : HasRationalCyclicSubgroup E 3) (h5 : HasRationalSubgroupPair E 5) :
+    E.j = 0 := sorry
 
 /-! ## Layer R29.3: rationality of attached newforms -/
 
