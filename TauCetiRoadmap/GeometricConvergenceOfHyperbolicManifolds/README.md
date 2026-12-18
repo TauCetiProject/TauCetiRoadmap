@@ -849,8 +849,15 @@ GeometricTopology §7.3 in the form: *if `M` has finite volume, then `M_{[ε, �
 `M_{(0, ε]}` has finitely many components, each either a horoball modulo a parabolic `ℤ²` (a cusp)
 or a closed `r`-neighbourhood, `r ≥ 0`, of a closed geodesic of length at most `ε` modulo the `ℤ`
 it generates (a **Margulis tube**)* (Thurston, Corollary 5.10.2 and Proposition 5.11.1). Prove the
-quantitative statements that the Jørgensen–Thurston theory adds:
+extension to all complete manifolds and the quantitative statements that the Jørgensen–Thurston
+theory adds:
 
+- **thin components of complete manifolds.** For every complete orientable `M = Q_Γ`, of finite or
+  infinite volume, each component of `M_{(0, ε]}` is a horoball modulo a parabolic `ℤ` or `ℤ²`, or
+  a Margulis tube, the closed `r`-neighbourhood, `r ≥ 0`, of a closed geodesic of length at most
+  `ε` modulo the `ℤ` it generates (Thurston, Corollary 5.10.2). Route: the Margulis lemma in the
+  form of §1.3 item 0 makes two deck transformations moving a common point by at most `ε` commute,
+  so the horoballs and solid cylinders of the lifted thin part that meet are concentric;
 - **tube radius.** There is a function `r_ε(ℓ) → ∞` as `ℓ → 0` such that a Margulis tube about a
   geodesic of length `ℓ` has radius at least `r_ε(ℓ)`: otherwise a short essential curve would lie on
   its boundary (Thurston, the proof of Theorem 5.12.1);
@@ -969,8 +976,8 @@ GeometricTopologyPartII §§4.3–4.5; Mathlib
   and Lemma 5.7: simultaneous orbifold and manifold fillings as Kleinian quotients, their pointed
   Gromov–Hausdorff and bi-Lipschitz convergence to the cusped manifold respecting the cusp tori, the
   cores leaving every compact set, and the volumes with the tail estimate.
-- **GeometricallyFiniteKleinianGroups** cites §2.1 for the topology on `Hom(G, PSL(2, ℂ))` and §2.2 for
-  the closedness of `D(G)`.
+- **GeometricallyFiniteKleinianGroups** cites §2.1 for the topology on `Hom(G, PSL(2, ℂ))`, §2.2 for
+  the closedness of `D(G)`, and §6.1 for the thin part of a complete manifold of any volume.
 - **TamenessAndTheCoveringTheorem** uses algebraic and geometric limits (§2.4) and geometric
   convergence of quotients (§§3.2–3.3).
 - **HyperbolizationOfHakenManifolds** uses §§2.2–2.4 for its compactness arguments on `AH(G)`.
