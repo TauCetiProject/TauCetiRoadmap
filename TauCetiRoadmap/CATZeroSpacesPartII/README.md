@@ -17,7 +17,8 @@ The headline theorems are these.
   every triangle of perimeter less than twice the diameter of M_κ², the Alexandrov angle at each
   vertex is at most the corresponding angle of the comparison triangle. A CAT(κ) space is
   CAT(κ′) for every κ′ ≥ κ, and a CAT(0) space in this sense is exactly a CAT(0) space of
-  CATZeroSpaces.
+  CATZeroSpaces. A Riemannian manifold of sectional curvature at most κ has curvature at most κ in
+  this sense, and a complete simply connected one with κ ≤ 0 is CAT(κ).
 - *Cones and joins (Berestovskii).* The κ-cone over a metric space Y is CAT(κ) if and only if Y is
   CAT(1); the spherical join of two metric spaces is CAT(1) if and only if both are.
 - *The Cartan–Hadamard theorem.* If X is a complete connected length space of curvature at most
@@ -27,7 +28,7 @@ The headline theorems are these.
   such spaces are aspherical and their fundamental groups are torsion-free.
 - *Polyhedral complexes.* A connected M_κ-polyhedral complex with finitely many isometry types of
   cells is a complete geodesic space (Bridson's theorem). It has curvature at most κ if and only
-  if the link of every vertex is CAT(1) (the link condition). An all-right spherical complex is
+  if the link of every vertex is CAT(1) (the link condition). An all-right simplicial complex is
   CAT(1) if and only if it is flag (Gromov, in all dimensions by Leary), so a cube complex is
   locally CAT(0) exactly when its vertex links are flag simplicial complexes, and a simply
   connected one is then CAT(0).
@@ -43,11 +44,13 @@ The headline theorems are these.
   hyperbolic exactly when it contains no isometric copy of the Euclidean plane, and every CAT(κ)
   space with κ < 0 is Gromov hyperbolic.
 - *Gluing and complexes of groups.* CAT(κ) spaces glued along isometric complete convex subspaces
-  are CAT(κ); spaces of curvature at most κ glued along complete locally convex subspaces have
-  curvature at most κ. A group acting on a tree with CAT(0) vertex spaces and convex edge spaces
-  acts on a CAT(0) total space, properly and cocompactly when the pieces are. A nonpositively
-  curved complex of groups over a polyhedral complex with finitely many shapes is developable
-  (Haefliger).
+  are CAT(κ); spaces of curvature at most κ glued by bijective local isometries of complete locally
+  convex subspaces have curvature at most κ, and spaces of curvature at most 0 joined by tubes over a
+  compact space along arbitrary local isometries have curvature at most 0. A group acting on a tree
+  with CAT(0) vertex spaces and convex edge spaces acts on a CAT(0) total space, properly and
+  cocompactly when the pieces are. A nonpositively curved complex of groups over a scwol whose
+  realization has finitely many shapes is developable (Haefliger), through the developability of
+  complete groupoids of local isometries with locally convex metric.
 
 The roadmap rests on CATZeroSpaces (the CN inequality, the comparison form for κ = 0,
 convexity, projections, the Bruhat–Tits fixed point theorem and flat strips) and on two
@@ -68,8 +71,9 @@ angles in them. Layer 5 builds κ-cones and spherical joins. Layer 6 proves the 
 theorem and Layer 7 the theory of local isometries. Layers 8 and 9 treat polyhedral complexes:
 Bridson's theorem, then the link condition and Gromov's flag condition. Layer 10 classifies
 isometries, Layer 11 proves the flat torus theorem and its group-theoretic consequences, and
-Layer 12 builds the cone topology and compares it with hyperbolicity. Layer 13 glues spaces and
-Layer 14 develops complexes of groups.
+Layer 12 builds the cone topology and compares it with hyperbolicity. Layer 13 glues spaces, locally
+and equivariantly. Layer 14 develops complexes of groups and, through étale groupoids of local
+isometries, proves Haefliger's developability theorem.
 
 ## Conventions
 
@@ -106,9 +110,9 @@ Layer 14 develops complexes of groups.
   Euclidean comparison angle `comparisonAngle 0` and an upper limit; no curvature hypothesis is
   part of the definition.
 - **Local isometries and convexity.** `IsLocalIsometry f` for `f : Y → X`: every `y` has `r > 0`
-  with `d(f a, f b) = d(a, b)` for `a, b ∈ Metric.ball y r` (as in BH II.4). A set is *convex* when it is geodesically convex in the sense of CATZeroSpaces §3.1
-  (`IsGeodesicallyConvexSet`), and *locally convex* when every point of it has a ball whose
-  intersection with the set is convex.
+  with `d(f a, f b) = d(a, b)` for `a, b ∈ Metric.ball y r` (as in BH II.4). A set is *convex* when it
+  is geodesically convex in the sense of CATZeroSpaces §3.1 (`IsGeodesicallyConvexSet`), and *locally
+  convex* when every point of it has a ball whose intersection with the set is convex.
 - **Universal covers.** The universal cover of a connected, locally path connected and
   semilocally simply connected space is Tau Ceti's `TauCeti.UniversalCover x₀` with projection
   `TauCeti.UniversalCover.proj`. For a length space it carries the induced length metric of §6.1.
@@ -119,8 +123,20 @@ Layer 14 develops complexes of groups.
   §5.1, M_1-polyhedral complexes with their own string pseudometric. Cube complexes, vertex links,
   combinatorial nonpositive curvature (simplicial flag vertex links) and CAT(0) cube complexes are
   PolyhedralAndCubicalComplexesDictionary §§4.1, 5.2, 7.1 and 7.2, with unit cubes and the ℓ²
-  string metric `d₂` of its §7.3. An *all-right spherical complex* is an M_1-simplicial complex all
-  of whose edges have length π/2.
+  string metric `d₂` of its §7.3. An *all-right simplicial complex* (BH I.7.40(2) and Leary's
+  all-right simplicial complex) is a simplicial M_1-complex in the sense of
+  PolyhedralAndCubicalComplexesDictionary §3.1 (a strict complex of simplices) all of whose cells are
+  spherical simplices with edges of length π/2; "flag" refers to its vertex scheme (§3.4 there). What
+  PolyhedralAndCubicalComplexesDictionary §6.3 calls a *local isometry* of cube complexes, a combinatorial
+  notion, is called here a *combinatorial local isometry*; `IsLocalIsometry` always means the metric notion
+  above, and §9.4 compares them.
+- **Links and infinite distances.** The string pseudometric of a disconnected complex, such as the link
+  of a vertex of a tree or of an edge of the square tiling, takes the value `∞`. A link, and any such
+  extended pseudometric space, is tested for CAT(1) through its truncation `min(π, d)`, a pseudometric,
+  as the κ-cones of §5.1 truncate. Truncation changes no distance less than `π` and no triangle of
+  perimeter less than `2π` (such a triangle has all sides less than `π`), so it changes none of the
+  conditions in CAT(1). With it, `M_1⁰` (two points at distance `π`) and a discrete set at mutual
+  distance `π` are CAT(1).
 - **Group actions.** `[Group G] [MulAction G X] [IsIsometricSMul G X]` (Mathlib). An action is
   *proper* when for each `x` there is `r > 0` with `{g : g • B(x, r) ∩ B(x, r) ≠ ∅}` finite
   (BH I.8.2), *cocompact* when some compact `K` has `G • K = X`; for proper metric spaces these
@@ -163,9 +179,9 @@ of the other two, and `a + b + c < 2 D_κ`.
   II.1.12; the angle sum of a triangle increases with the curvature).
 - *Scaling.* For `λ > 0`, `comparisonAngle (κ/λ²) (λa) (λb) (λc) = comparisonAngle κ a b c` and
   `modelDistOfAngle (κ/λ²) (λa) (λb) θ = λ modelDistOfAngle κ a b θ`.
-- *Small triangles.* For `a, b > 0` and `θ ∈ (0, π]`,
-  `modelDistOfAngle κ (sa) (sb) θ / modelDistOfAngle 0 (sa) (sb) θ → 1` as `s → 0⁺`, and likewise for comparison angles of triangles shrinking with bounded ratios
-  (BH I.2, used in II.3.1); this is what makes the Alexandrov angle, defined with κ = 0, compatible
+- *Small triangles.* For `a, b > 0` and `θ ∈ (0, π]`, `modelDistOfAngle κ (sa) (sb) θ / modelDistOfAngle 0
+  (sa) (sb) θ → 1` as `s → 0⁺`, and likewise for comparison angles of triangles shrinking with bounded
+  ratios (BH I.2, used in II.3.1); this is what makes the Alexandrov angle, defined with κ = 0, compatible
   with every κ.
 
 *Needs:* Mathlib `Real.arccos`, `Real.arcosh`, `Real.cos`, `Real.cosh`, `InnerProductGeometry.angle`,
@@ -215,8 +231,8 @@ their angles at `C`. If `γ + γ′ ≥ π`, then the triangle `(Ā, B̄, B̄′
 `d(A, B)`, `d(A, B′)` and `d(B, C) + d(C, B′)` exists; its angle at `B̄` is at least the angle at
 `B` of `(A, B, C)`, its angle at `B̄′` at least the angle at `B′` of `(A, B′, C)`, its angle at `Ā`
 at least the sum of the two angles at `A`, and the point `C̄` of `[B̄, B̄′]` at distance `d(B, C)` from
-`B̄` has `d(Ā, C̄) ≥ d(A, C)`. If `γ + γ′ ≤ π` the inequalities are reversed, and equality in any
-one of them forces `γ + γ′ = π` and equality in all.
+`B̄` has `d(Ā, C̄) ≥ d(A, C)`. Equality in any one of these
+inequalities holds if and only if `γ + γ′ = π`.
 
 Route (BH, proof of I.2.16): unfold the hinge at `C` into a straight segment, using the monotonicity
 of §1.1 in the angle at `C` and in the third side.
@@ -334,17 +350,17 @@ equivalent:
 4. for the same data, `(s, t) ↦ comparisonAngle κ (d(p, γ s)) (d(p, σ t)) (d(γ s, σ t))` is
    nondecreasing in each of `s, t ∈ (0, 1]`.
 
-Route (BH, proof of II.1.7). (1) ⇒ (2): the case `x` a vertex of the two sides from `y`. (2) ⇒ (1):
-given `p = γ s` on `[x, y]` and `q = σ t` on `[x, z]`, apply (2) in the triangle `(x, y, z)` to bound `d(y, q)`, then in the triangle `(x, y, q)`
-to bound `d(p, q)`, and compare with M_κ² by the monotonicity of §1.1. (1) ⇒ (4): (1) for the
-subtriangle `(p, γ s′, σ t)` with `s ≤ s′` bounds `d(γ s, σ t)` by the model distance, which is
-monotonicity of the comparison angle in the third side (§1.1). (4) ⇒ (3): the angle is an upper
-limit of Euclidean comparison angles of shrinking triangles, which by §1.1 (small triangles) is
-the upper limit of the κ comparison angles, bounded by their value at `s = t = 1`. (3) ⇒ (2): split
-the triangle `(x, y, z)` along a geodesic segment from `x` to `p = γ s`; the angles at `p` of the two
-subtriangles sum to at least `π` (§2.1, straight geodesics and the triangle inequality), (3) bounds
-each angle of each subtriangle by its comparison angle, and Alexandrov's lemma (§1.3) applied to the
-two comparison triangles glued along `[x̄, p̄]` gives `d(x, p) ≤ d(x̄, p̄)`.
+Route (BH, proof of II.1.7). (1) ⇒ (2): the case `x` a vertex of the two sides from `y`. (2) ⇒ (1): given `p
+= γ s` on `[x, y]` and `q = σ t` on `[x, z]`, apply (2) in the triangle `(x, y, z)` to bound `d(y, q)`, then
+in the triangle `(x, y, q)` to bound `d(p, q)`, and compare with M_κ² by the monotonicity of §1.1. (1) ⇒
+(4): (1) for the subtriangle `(p, γ s′, σ t)` with `s ≤ s′` bounds `d(γ s, σ t)` by the model distance,
+which is monotonicity of the comparison angle in the third side (§1.1). (4) ⇒ (3): the angle is an upper
+limit of Euclidean comparison angles of shrinking triangles, which by §1.1 (small triangles) is the upper
+limit of the κ comparison angles, bounded by their value at `s = t = 1`. (3) ⇒ (2): split the triangle `(x,
+y, z)` along a geodesic segment from `x` to `p = γ s`; the angles at `p` of the two subtriangles sum to at
+least `π` (§2.1, straight geodesics and the triangle inequality), (3) bounds each angle of each subtriangle
+by its comparison angle, and Alexandrov's lemma (§1.3) applied to the two comparison triangles glued along
+`[x̄, p̄]` gives `d(x, p) ≤ d(x̄, p̄)`.
 
 *Needs:* §§1.1–1.3, §§2.1, 3.1.
 
@@ -367,8 +383,9 @@ Prove for a CAT(κ) pseudometric space X (BH II.1.4, and II.1.12 for the last it
 - Open and closed balls of radius less than `D_κ/2` are convex, and such balls are contractible.
 - `IsCATSpace.mono`: X is CAT(κ′) for every κ′ ≥ κ. Route: `D_κ′ ≤ D_κ`, and characterization (3) of
   §3.2 with the dependence on κ of §1.1.
-- *Rescaling.* For `λ > 0`, the rescaled space of LengthSpacesAndPointedLimitsDictionary §2.1 with
-  metric `λ d` is CAT(κ/λ²) (§1.1, scaling).
+- *Rescaling.* For a CAT(κ) metric space X and `λ > 0`, the rescaled space of
+  LengthSpacesAndPointedLimitsDictionary §2.1 (`Rescaled`, defined for metric spaces) with metric `λ d` is
+  CAT(κ/λ²) (§1.1, scaling).
 - A convex subset of a CAT(κ) space, with the induced metric, is CAT(κ); and X has curvature at
   most κ (each ball of radius less than `D_κ/2` is convex).
 
@@ -399,9 +416,7 @@ Prove (proved here unless cited):
   is `0`, or meet only at `p`, and then `p` lies on the segment from `x` to `y`, so
   `d(x, y) = d(p, x) + d(p, y)` and the comparison angle is `π`.
 
-The Riemannian manifolds of RiemannianGeometry that are complete, simply connected and of sectional
-curvature at most κ ≤ 0 are CAT(κ) by that roadmap's comparison theorems; RiemannianGeometry owns
-them, and they are not a target here.
+Riemannian manifolds of sectional curvature at most κ are treated in §6.5, after the Cartan–Hadamard theorem.
 
 *Needs:* §§1.2, 2.1, 3.1–3.3; PolyhedralAndCubicalComplexesDictionary §1.1; ContinuumRandomTrees §1.3.
 
@@ -447,7 +462,8 @@ Prove for a CAT(κ) pseudometric space X and nonconstant geodesic segments `γ, 
   `pₙ → p`, then `alexandrovAngle p γ σ ≥ limsup alexandrovAngle pₙ γₙ σₙ`; for κ ≤ 0 and fixed `p` the angle
   is continuous as a function of the endpoints of segments from `p`;
 - *first variation* (the first variation formula of BH II.3; proved here): for a geodesic segment
-  `γ` from `p` to `x` with `x ≠ p` and a point `y ≠ p`, `t ↦ d(γ t, y)` has right derivative
+  `γ` from `p` to `x` with `x ≠ p` and a point `y ≠ p` with `d(p, x) < D_κ` and `d(p, y) < D_κ` (so that
+  the segment from `p` to `y` exists and is unique, §3.3), `t ↦ d(γ t, y)` has right derivative
   `−d(p, x) cos(alexandrovAngle p γ σ)` at `0`, where `σ` is a geodesic segment from `p` to `y`.
 
 Route: by §3.2(4) the κ comparison angles are monotone in `s` and `t`, so the upper limit is a
@@ -503,11 +519,16 @@ LengthSpacesAndPointedLimitsDictionary §3.1 for κ = 0) and the API (BH I.5.7�
   at distance `< π` joined by a geodesic) (BH I.5.10);
 - for a point `y` the ray `r ↦ [r, y]` is a geodesic, and the angle at `o` between the rays through
   `y, y′` is `min(π, d(y, y′))` (§2.1);
-- `C_κ(M_1^{n−1}) ≅ M_κⁿ` for κ ≤ 0, and for κ > 0 onto a closed ball of radius `D_κ/2`
-  (BH I.5.10's example), through the exponential map at a point of
-  PolyhedralAndCubicalComplexesDictionary §1.1.
+- *Model cones* (proved here). For `n ≥ 1` the map `E : C_κ(M_1^{n−1}) → M_κⁿ` sending `o` to the base point
+  `b` (`0` for κ = 0, `e₀` for κ ≠ 0 before rescaling) and `[r, u]`, for a unit vector `u ∈ ℝⁿ`, to `r u`
+  (κ = 0), to `(cosh(kr), sinh(kr) u)` rescaled by `k⁻¹` (κ = −k² < 0, in the hyperboloid model), and to
+  `(cos(kr), sin(kr) u)` rescaled by `k⁻¹` (κ = k² > 0, in the angle-sphere model), is an isometry onto
+  M_κⁿ for κ ≤ 0 and onto the closed ball of radius `D_κ/2` about `b` for κ > 0 (BH I.5.10's example).
+  Route: the distance from `b` is `r`, and the formulas of §1.1 compute `d(E[r, u], E[s, v])` from
+  `⟨u, v⟩ = cos(angle)`. This is the polar form of the exponential map of M_κⁿ at `b`, written explicitly.
 
-*Needs:* §§1.1–1.2, 2.1; LengthSpacesAndPointedLimitsDictionary §3.1; PolyhedralAndCubicalComplexesDictionary §1.1.
+*Needs:* §§1.1–1.2, 2.1; LengthSpacesAndPointedLimitsDictionary §3.1;
+PolyhedralAndCubicalComplexesDictionary §1.1.
 
 **Checks.**
 
@@ -574,8 +595,8 @@ X̃. Apply it to `TauCeti.UniversalCover x₀` when X is locally path connected 
 connected, which a space of curvature at most κ is (balls of radius `< D_κ/2` in the CAT(κ)
 neighbourhoods are contractible, §3.3).
 
-*Needs:* §3.3; Mathlib `IsCoveringMap`, `eVariationOn`, `SemilocallySimplyConnectedSpace`,
-`IsCoveringMap.liftPath`; Tau Ceti `TauCeti.IsLengthSpace`, `TauCeti.intrinsicEDist`,
+*Needs:* §3.3; Mathlib `IsCoveringMap`, `eVariationOn`, `IsCoveringMap.liftPath`; Tau Ceti
+`TauCeti.SemilocallySimplyConnectedSpace`, `TauCeti.IsLengthSpace`, `TauCeti.intrinsicEDist`,
 `TauCeti.UniversalCover`, `TauCeti.UniversalCover.isCoveringMap`.
 
 **Checks.**
@@ -609,11 +630,17 @@ at most κ ≤ 0. Then the universal cover `X̃` with the induced length metric 
 particular, if X is simply connected, X is CAT(κ), and every complete connected length space of
 curvature at most κ ≤ 0 is aspherical, with contractible universal cover.
 
-Route: by §6.2 the endpoint map from local geodesics issuing from a lift of `x₀` is a homeomorphism
-onto `X̃` (a covering of a simply connected space with a connected total space), so `X̃` is uniquely
-geodesic with geodesics depending continuously on their endpoints; then local CAT(κ) comparisons
-patch to global ones: cover a geodesic triangle by small subtriangles, each CAT(κ) by hypothesis,
-and glue comparisons by Alexandrov's lemma (§1.3), as in BH's proof of II.4.1.
+Prove also *Alexandrov's patchwork* (BH II.4.9, with the gluing lemma for triangles II.4.10 and
+II.4.11), for every κ: a metric space of curvature at most κ in which any two points at distance less than
+`D_κ` are joined by a unique geodesic segment, varying continuously with its endpoints, is CAT(κ).
+
+Route. Patchwork (BH, proofs of II.4.9–II.4.11): cut a geodesic triangle of perimeter less than `2 D_κ`
+into a fan of subtriangles from one vertex, fine enough that each lies in a CAT(κ) ball (continuity of
+geodesics and compactness of the triangle), and glue their comparison triangles with Alexandrov's lemma
+(§1.3), using characterization (3) of §3.2. Cartan–Hadamard: by §6.2 the endpoint map from local geodesics
+issuing from a lift of `x₀` is a homeomorphism onto `X̃` (a covering of a simply connected space with a
+connected total space), so `X̃` is uniquely geodesic with geodesics depending continuously on their
+endpoints, and the patchwork applies, as in BH's proof of II.4.1.
 
 *Needs:* §§1.3, 3.2, 6.1–6.2; Tau Ceti `TauCeti.UniversalCover`, `TauCeti.UniversalCover.simplyConnectedSpace`;
 Mathlib `SimplyConnectedSpace`, `ContractibleSpace`.
@@ -638,18 +665,61 @@ Prove for a complete connected length metric space X of curvature at most 0 (pro
   by the Bruhat–Tits fixed point theorem (CATZeroSpaces §4.2), fixes a point, while deck
   transformations act freely;
 - if X is compact, the deck action of `FundamentalGroup X x` on `X̃` is proper and cocompact in the
-  sense of CoarseGeometryOfGroupsDictionary §2.2.
+  sense of CoarseGeometryOfGroupsDictionary §2.1.
 
-*Needs:* §6.3; CATZeroSpaces §4.2; CoarseGeometryOfGroupsDictionary §2.2.
+*Needs:* §6.3; CATZeroSpaces §4.2; CoarseGeometryOfGroupsDictionary §2.1.
 
 **Checks.**
 
 - The torus `ℝ²/ℤ²`: `π₁ = ℤ²` is torsion-free, and the local geodesic in the class of a path is the
   projection of the straight segment between lifts of its endpoints.
 
+### 6.5 Riemannian manifolds of sectional curvature at most κ
+
+Let M be a connected, finite-dimensional, Hausdorff, second-countable, boundaryless smooth manifold with a
+smooth Riemannian metric, carrying its Riemannian distance (Mathlib `Manifold.riemannianEDist`, finite on a
+connected manifold, as a metric space). Prove:
+
+- `hasCurvatureLE_of_sectionalCurvature_le` (BH II.1A.6, the direction from sectional curvature to
+  Alexandrov curvature, due to Alexandrov and, for κ = 0, Cartan): if the sectional curvature of M is at
+  most κ at every point, then M has curvature at most κ;
+- *Hadamard manifolds* (BH II.1A.6 with II.4.1): if moreover M is complete and simply connected and
+  κ ≤ 0, then M is CAT(κ), by the first item and §6.3.
+
+Route (BH II.1A.1, II.1A.2 and II.1A.5). Fix `p` and a compact neighbourhood V. SmoothBundlesConnections
+B6.0 gives `s > 0`, below `D_κ/2`, such that for every `x ∈ V` the exponential map `exp_x` is a
+diffeomorphism from the tangent ball of radius `s` onto the metric ball `B(x, s)`, and such that the ball
+`B(p, s/4)` is strongly convex (any two of its points are joined by a unique minimizing geodesic, which
+stays in it). For `x ∈ B(p, s/4)` let `e = exp_x ∘ I ∘ E⁻¹` on the ball of radius `s` of M_κⁿ, where `E` is
+the model exponential map of §5.1 and `I` a linear isometry from `ℝⁿ` to `T_x M`. By the Gauss lemma `e`
+preserves radial lengths, and by the Rauch comparison theorem of RiemannianGeometry R4.1
+(`rauch_norm_ge_of_sectional_le`, applied to Jacobi fields vanishing at `x`, with `s < π/√κ` when κ > 0)
+`|de(v)| ≥ |v|` for vectors orthogonal to the radial direction (BH II.1A.4–II.1A.5). Then `e` does not
+decrease the length of curves, so `d(e y, e z) ≥ d(y, z)` on the ball of radius `s/2` (BH II.1A.1(2)): for a
+triangle with vertex `x` in `B(p, s/4)`, whose other vertices are within `s/2` of `x`, the hinge at `x` in M
+is at least as long as the model hinge with the same sides and Riemannian angle. The Riemannian angle at `x`
+between two geodesics equals their Alexandrov angle (§2.1), because `d(exp_x(a u), exp_x(b v)) = ‖a u − b v‖
++ o(a + b)` as `a, b → 0⁺`, the differential of `exp_x` at `0` being the identity. By the monotonicity of
+§1.1 the Alexandrov angles of every geodesic triangle in `B(p, s/4)` are at most its comparison angles, so
+`B(p, s/4)` is CAT(κ) by §3.2 (BH II.1A.2), the ball being convex and uniquely geodesic.
+
+*Needs:* §§1.1, 2.1, 3.2, 5.1, 6.3; RiemannianGeometry R2.1 (Jacobi fields and `d exp`) and R4.1
+(`rauch_norm_ge_of_sectional_le`, `TauCeti.curvatureSine`); SmoothBundlesConnections B6.0 (normal and
+strong-convexity radii); Tau Ceti `TauCeti.Manifold.inner_mfderiv_riemannianExp_radial` (the Gauss lemma),
+`TauCeti.Manifold.IsJacobiFieldOn.eq_mfderiv_riemannianExp`; Mathlib `Manifold.riemannianEDist`,
+`EMetricSpace.ofRiemannianMetric`.
+
+**Checks.**
+
+- The unit round sphere `S²` has sectional curvature `1` and is CAT(1) (§3.4); it has curvature at most `1`
+  and not at most `1 − ε`, since a small geodesic triangle has angle sum greater than that of M_{1−ε}².
+- A flat torus has sectional curvature `0` and curvature at most 0, and is not CAT(0) (two points are
+  joined by several geodesics); its universal cover `ℝ²` is CAT(0), as the second item predicts.
+
 ### Dependencies
 
-§6.1 uses §3.3 and Tau Ceti's universal cover; §§6.2–6.4 use Layers 1–3, §6.1 and the cited suppliers.
+§6.1 uses §3.3 and Tau Ceti's universal cover; §§6.2–6.4 use Layers 1–3, §6.1 and the cited suppliers;
+§6.5 uses §§5.1, 6.3, RiemannianGeometry and SmoothBundlesConnections.
 
 ## Layer 7: local isometries and locally convex subspaces
 
@@ -703,21 +773,40 @@ Layer 7 uses Layers 3 and 6.
 
 ### 8.1 The local cone structure
 
-Let K be an M_κ-polyhedral complex with Shapes finite (PolyhedralAndCubicalComplexesDictionary
-§2.1). For `x ∈ K` define `ε(x)`, the infimum over the cells `C_λ` and points `x̄ ∈ C_λ` over `x` of
-the distance from `x̄` to the union of the faces of `C_λ` not containing `x̄` (BH I.7.38); Shapes finite
-gives `ε(x) > 0`. Prove (BH I.7.39): the open ball `B(x, ε(x)/2)` for `d_K` is isometric, by an
-isometry sending `x` to the vertex `o`, to the ball of radius `ε(x)/2` about `o` in `C_κ(S^{k−1} * Lk(σ, K))`, where `σ` is the open cell of dimension `k`
-containing `x`, `S^{k−1}` is M_1^{k−1} (empty for `k = 0`) and `Lk(σ, K)` is
-PolyhedralAndCubicalComplexesDictionary §5.1. Moreover the space of
-directions at `x` (§2.2) is `S^{k−1} * Lk(σ, K)`.
+Let K be an M_κ-polyhedral complex (PolyhedralAndCubicalComplexesDictionary §2.1). For `x ∈ K` define
+`ε(x)`, the infimum over the cells `C_λ` and points `x̄ ∈ C_λ` over `x` of the distance in `C_λ` from
+`x̄` to the union of the faces of `C_λ` not containing `x̄` (BH I.7.38, and I.7.8 for simplicial
+complexes). Prove (proved here, following BH's proofs of I.7.9, I.7.13 and I.7.39):
 
-Route (BH, proof of I.7.39): each cell of K near `x` is a neighbourhood of the cone point in the cone over
-the link of the face through `x̄` (PolyhedralAndCubicalComplexesDictionary §5.1, API); strings within
-`ε(x)/2` of `x` meet only cells through `x` and project to strings in the cone of the same length, and
-conversely.
+- *Short strings.* If `d_K(x, y) < ε(x)`, every cell containing `y` contains `x`, and `d_K(x, y)` is the
+  distance in such a cell (BH I.7.9).
+- *Shapes finite gives ε > 0.* If K has Shapes finite, then `ε(x) > 0` for every x, bounded below on each
+  open cell by a constant depending only on the shape of the cell and the dimension of the open cell (BH,
+  proof of I.7.13).
+- *Local cone structure* (BH I.7.39): if `ε(x) > 0`, the open ball `B(x, ε(x)/2)` for `d_K` is isometric, by
+  an isometry sending `x` to the vertex `o`, to the ball of radius `ε(x)/2` about `o` in
+  `C_κ(S^{k−1} * Lk(σ, K))`, where `σ` is the cell of dimension `k` whose open cell contains `x`, `S^{k−1}`
+  is M_1^{k−1} (empty for `k = 0`) and `Lk(σ, K)` is the link of PolyhedralAndCubicalComplexesDictionary
+  §5.1 with the truncated metric of the Conventions. At a vertex `v` this is `C_κ(Lk(v, K))`. The space of
+  directions at `x` (§2.2) is `S^{k−1} * Lk(σ, K)`.
+- *Homogeneity along open cells* (BH I.7.56): if K has Shapes finite and `x, y` lie in the same open cell,
+  then for small `r > 0` there is an isometry `B(x, r) → B(y, r)` restricting to an isometry of
+  `B(x, r) ∩ C` onto `B(y, r) ∩ C` for every cell `C` containing `x`.
 
-*Needs:* §§5.1–5.2; PolyhedralAndCubicalComplexesDictionary §§1.2, 2.1–2.2, 5.1.
+Route. For a single cell `C ⊆ M_κⁿ` and a point `x̄` of the relative interior of its face `F` of dimension
+`k`, the map `[r, (cos α) u + (sin α) w] ↦` (the point at distance `r` from `x̄` in the direction
+`(cos α) u + (sin α) w`), for `u` a unit vector tangent to `F` and `w ∈ Lk(F, C)`, is the polar form of
+the model exponential map of §5.1 and identifies `B(x̄, ε) ∩ C` with the `ε`-ball about the vertex in
+`C_κ(S^{k−1} * Lk(F, C))` for `ε` below the distance from `x̄` to the faces of `C` not containing it; the
+spherical join of §5.2 is the space of unit tangent vectors of `F` and of `Lk(F, C)` combined
+orthogonally. These identifications are compatible with the canonical isometries of
+PolyhedralAndCubicalComplexesDictionary §2.1, which glue the cells `Lk(F, C_λ)` into `Lk(σ, K)` by the
+same linear parts. By the short-strings item, strings within `ε(x)/2` of `x` meet only cells containing
+`x`, so `d_K` on `B(x, ε(x)/2)` is the length metric of the glued cone pieces, which is the cone metric.
+Homogeneity: the isometries of M_κ exchanging two points of the relative interior of a face and
+preserving the planes through them, as in BH's proof of I.7.56, applied to the finitely many shapes.
+
+*Needs:* §§5.1–5.2; PolyhedralAndCubicalComplexesDictionary §§1.1–1.2, 2.1–2.2, 5.1.
 
 **Checks.**
 
@@ -725,15 +814,23 @@ conversely.
   circle of length `2π`, a Euclidean disc.
 - At the vertex of the one-square torus the link is a circle of length `2π` and the neighbourhood is a
   flat disc.
+- At the midpoint of an edge of the square tiling, `k = 1`, `S⁰` is two points at distance `π`, the link
+  of the edge is two points at distance `π` (truncated), and `S⁰ * S⁰` is the circle of length `2π`.
 
 ### 8.2 Strings meet boundedly many cells
 
-Prove (BH I.7.28–I.7.33, proved there for Shapes finite): if K has Shapes finite, there is `N` such that
-every *taut* string (BH I.7.20) of length at most `1` meets at most `N` open cells; and every `m`-string
-of length less than `ε(x)` from `x` stays in the open star of `x`. Consequently, for every `ℓ`, the
-infimum defining `d_K(x, y) ≤ ℓ` can be taken over strings with a bounded number `N(ℓ)` of pieces.
+Prove (BH I.7.28–I.7.30, stated there for M_κ-simplicial complexes with Shapes finite): if K is an
+M_κ-simplicial complex with Shapes finite, then for every `ℓ` there is `N`, depending only on Shapes(K)
+and `ℓ`, such that every *taut* string (BH I.7.20) of length at most `ℓ` has at most `N` pieces, and
+every local geodesic of finite length is a finite concatenation of segments each in one simplex. For a
+polyhedral complex K with Shapes finite apply this to the second barycentric subdivision `K″` of
+PolyhedralAndCubicalComplexesDictionary §3.2, which is simplicial, has Shapes finite and has the same
+string pseudometric. Consequently, for every `ℓ`, the infimum defining `d_K(x, y) ≤ ℓ` can be taken
+over strings with a bounded number of pieces.
 
-*Needs:* §8.1; PolyhedralAndCubicalComplexesDictionary §§2.1–2.2.
+Route: BH's induction on dimension in the proof of I.7.28, using §8.1 at the vertices.
+
+*Needs:* §8.1; PolyhedralAndCubicalComplexesDictionary §§2.1–2.2, 3.1–3.2.
 
 ### 8.3 Bridson's theorem
 
@@ -741,23 +838,25 @@ Prove `bridson` (BH I.7.19 for simplicial complexes and I.7.50 for polyhedral co
 connected M_κ-polyhedral complex with Shapes finite, then `d_K` is a metric (not only a pseudometric),
 and `(K, d_K)` is a complete geodesic metric space.
 
-Route (BH, proofs of I.7.19 and I.7.50). Metric: by §8.1, for `y ≠ x` either `d_K(x, y) ≥ ε(x)/2`
-or `y` lies in the cone neighbourhood of `x`, where `d_K(x, y)` is a cone distance, positive. Geodesic:
-by §8.2 strings of length at most `d(x, y) + 1` can be taken with at most `N` pieces, and the space of
-`N`-strings through a fixed finite sequence of cells is compact, while only finitely many sequences of
-cells up to the isometries of shapes occur near `x`; so a shortest string exists and is a geodesic.
-Complete: Shapes finite gives `ε₀ > 0` such that every point has a neighbourhood isometric to a ball of
-radius `ε₀` in a cone over a link of a vertex (§8.1 at the vertices), so a Cauchy sequence eventually
-lies in the closed ball of radius `ε₀/2` about one of its terms, which lies in a finite union of
-compact cells, and so converges.
+Route (BH, proofs of I.7.10, I.7.13, I.7.19 and I.7.50). Metric and length space: `ε(x) > 0` for every
+`x` (§8.1), and the short-strings item of §8.1 gives `d_K(x, y) > 0` for `y ≠ x` (BH I.7.10). Complete:
+Shapes finite gives, for a Cauchy sequence, a subsequence in cells of one shape whose preimages converge
+in that shape (BH I.7.13). Geodesic: by §8.2 strings of length at most `d(x, y) + 1` can be taken with at
+most `N` pieces, the space of such `N`-strings through a fixed sequence of model cells is compact, and
+only finitely many sequences of shapes occur, so a shortest string exists and is a geodesic.
 
-The cubical case in arbitrary dimension (unit cubes, Shapes infinite when the dimension is): prove
-Leary's criterion (Leary, Theorem A.6): for a cubical complex in the sense of Leary (a connected strict
-cube complex), `d₂` is complete if and only if there is no infinite ascending chain of cells; and the
-identity from the weak topology to the metric topology is continuous, a homeomorphism exactly when K is
-locally finite (Leary, Theorem A.7).
+The cubical case in arbitrary dimension (unit cubes, Shapes infinite when the dimension is infinite):
+prove Leary's criterion (Leary, Theorem A.6): for a connected strict cube complex (Leary's cubical
+complex), `d₂` is a metric, complete if and only if there is no infinite ascending chain of cells; and
+(Leary, Theorem A.7, after Dowker) the identity from the weak topology to the metric topology is a
+homotopy equivalence. Prove (Leary, Proposition B.5) that for an all-right simplicial complex and for a
+strict cube complex, `ε(x)` equals the corresponding quantity for the open cell containing `x`, so
+`ε(x) > 0` for every `x`, in every dimension; §8.1 then applies at every point. Route for A.7: Leary's
+homotopy inverse, the map from the subdivision into `3ⁿ` subcubes expanding each middle cube onto its
+cube, which is cellular and `3`-Lipschitz.
 
-*Needs:* §§8.1–8.2; PolyhedralAndCubicalComplexesDictionary §§2.2, 4.1, 7.3.
+*Needs:* §§8.1–8.2; PolyhedralAndCubicalComplexesDictionary §§2.2, 3.1, 4.1, 7.3; Mathlib
+`ContinuousMap.HomotopyEquiv`.
 
 **Checks.**
 
@@ -767,72 +866,95 @@ locally finite (Leary, Theorem A.7).
   needed for `d_K` to be a metric.
 - The chain of standard cubes `[0,1] ⊂ [0,1]² ⊂ ⋯` is an infinite ascending chain, and its union with the
   ℓ² metric is not complete (Leary, the proof of Theorem A.6).
+- The infinite fan has no infinite ascending chain and is complete, while its weak topology differs from
+  its metric topology (PolyhedralAndCubicalComplexesDictionary §2.2): the identity is a homotopy
+  equivalence and not a homeomorphism.
 
 ### Dependencies
 
-Layer 8 uses Layer 5 and PolyhedralAndCubicalComplexesDictionary Layers 1, 2, 4, 5 and §7.3.
+Layer 8 uses Layer 5 and PolyhedralAndCubicalComplexesDictionary Layers 1–5 and §7.3.
 
 ## Layer 9: the link condition
 
 ### 9.1 The link condition
 
 Prove `link_condition` (BH II.5.2): an M_κ-polyhedral complex K with Shapes finite has curvature at most κ
-(for `d_K`) if and only if `Lk(v, K)` is CAT(1) for every vertex `v`, if and only if `Lk(σ, K)` is CAT(1) for
-every cell `σ`. Prove also the variant BH II.5.3 in which Shapes finite is replaced by its consequences
-used in the proof (each point has a neighbourhood isometric to a ball in a κ-cone over its link, and
-links have Shapes finite), which Leary's infinite-dimensional theorems use.
+(for `d_K`) if and only if `Lk(v, K)`, with the truncated metric of the Conventions, is CAT(1) for every
+vertex `v`. Prove also the half of BH II.5.3 that the infinite-dimensional theory uses (Leary, proofs of
+Theorems B.6, B.8 and C.9): for any M_κ-polyhedral complex K and vertex `v` with `ε(v) > 0`, if some ball
+about `v` is CAT(κ) then `Lk(v, K)` is CAT(1). Leary's Proposition B.5 (§8.3) supplies `ε(v) > 0` for
+all-right simplicial and cube complexes of any dimension.
 
-Route: by §8.1 a neighbourhood of `x` is a ball in `C_κ(S^{k−1} * Lk(σ, K))`; by §5.3 that cone is CAT(κ)
-iff the join is CAT(1) iff `Lk(σ, K)` is CAT(1) (§5.3, joins, with `S^{k−1}` CAT(1) by §3.4). The link of a
-cell is a link in the link of a vertex of that cell (PolyhedralAndCubicalComplexesDictionary §5.1), so
-vertex links suffice, by induction on dimension with §9.1 applied to the links themselves.
+Route (BH, proof of II.5.2). By §8.1 a neighbourhood of a vertex `v` is a ball about the vertex of
+`C_κ(Lk(v, K))`. If `Lk(v, K)` is CAT(1), that cone is CAT(κ) by §5.3. Conversely the "only if" direction
+of §5.3 uses only triangles with vertices `[r, y]` for arbitrarily small `r`, so a CAT(κ) ball about the
+vertex already makes `Lk(v, K)` CAT(1) (BH, proof of II.3.14). This proves the half of II.5.3 and, with
+Shapes finite, that the link condition holds if and only if every vertex has a CAT(κ) neighbourhood. A
+point `x` in an open cell `σ` has, by the homogeneity of §8.1, a small ball isometric to a small ball
+about a point `x′` of `σ` close to a vertex `v` of `σ`, and that ball lies in the CAT(κ) neighbourhood of
+`v`, where small balls are convex (§3.3).
 
-*Needs:* §§3.3–3.4, 5.3, 8.1; PolyhedralAndCubicalComplexesDictionary §5.1.
+*Needs:* §§3.3–3.4, 5.3, 8.1, 8.3; PolyhedralAndCubicalComplexesDictionary §5.1.
 
 **Checks.**
 
 - The boundary of the cube `∂[0,1]³` has vertex links circles of length `3π/2 < 2π`, not CAT(1), so as an
   M_0-complex it does not have curvature at most 0.
 - A flat cone of angle `ℓ` built from triangles has curvature at most 0 at the vertex iff `ℓ ≥ 2π`.
+- At a vertex of a tree the link is a discrete set at mutual (truncated) distance `π`, which is CAT(1):
+  every tree has curvature at most κ for every κ.
 
 ### 9.2 Global consequences
 
-Prove (BH II.5.4 for κ ≤ 0, and its κ > 0 part): for a connected M_κ-polyhedral complex K with Shapes
+Prove `isCATSpace_iff_of_shapes_finite` (BH II.5.4): for a connected M_κ-polyhedral complex K with Shapes
 finite,
 
-- for κ ≤ 0, K is CAT(κ) if and only if it is simply connected and satisfies the link condition
-  (§9.1 and §6.3, with Bridson's theorem §8.3 for completeness and the length property);
-- for κ > 0, K is CAT(κ) if and only if it satisfies the link condition and every closed local geodesic
-  in K has length at least `2 D_κ` (BH II.5.4 and its proof, which shows that if K is not CAT(κ) a
-  shortest closed local geodesic of length `< 2 D_κ` exists, through §8.2 and the compactness of spaces of
-  `N`-strings).
+- for κ ≤ 0 the following are equivalent: K is CAT(κ); K is uniquely geodesic; K satisfies the link
+  condition and contains no isometrically embedded circle; K is simply connected and satisfies the link
+  condition;
+- for κ > 0 the following are equivalent: K is CAT(κ); K is `D_κ`-uniquely geodesic; K satisfies the link
+  condition and contains no isometrically embedded circle of length less than `2 D_κ`.
 
-*Needs:* §§3.3, 6.3, 8.2–8.3, 9.1.
+Route (BH, proofs of II.5.4, II.4.16 and II.4.17). The systole step: if K has curvature at most κ and is
+not CAT(κ), then K contains an isometrically embedded circle of length `2 injrad(K) < 2 D_κ`. Its proof
+uses that K is locally uniquely geodesic, so `injrad(K) > 0` (BH I.7.55, from §8.1 and the cone
+uniqueness of §5.1), Alexandrov's patchwork (§6.3) to see `injrad(K) < D_κ`, and the compactness of spaces
+of `N`-strings (§8.2) to produce a digon of perimeter `2 injrad(K)` whose sides form an isometrically
+embedded circle. With the link condition (§9.1) this gives the equivalence with "no short circle"; for
+κ ≤ 0, simply connected with the link condition gives CAT(κ) by §6.3 with Bridson's theorem (§8.3) for
+completeness and the length property; unique geodesicity gives, by induction on dimension through
+BH I.7.55 and I.7.58, CAT(1) links and contractibility.
+
+*Needs:* §§3.3, 5.1, 6.3, 8.1–8.3, 9.1.
 
 **Checks.**
 
-- A metric graph is CAT(1) iff every embedded circuit has length at least `2π` (the 1-dimensional
-  case: the link condition is empty).
-- The 2-dimensional criterion, from §9.1 and the previous Check: a 2-dimensional M_0-complex
-  with Shapes finite has curvature at most 0 iff in every vertex link (a metric graph) every embedded
-  circuit has length at least `2π`.
+- A metric graph is CAT(1) iff it contains no isometrically embedded circle of length less than `2π`,
+  that is, every embedded circuit has length at least `2π` (the 1-dimensional case: the link condition
+  is empty).
+- The 2-dimensional criterion, from §9.1 and the previous Check: a 2-dimensional M_0-complex with Shapes
+  finite has curvature at most 0 iff in every vertex link (a metric graph) every embedded circuit has
+  length at least `2π`.
 
 ### 9.3 Gromov's flag condition
 
 Prove `isCATSpace_one_iff_isFlag` (BH II.5.18 in finite dimension; Leary, Theorem B.6 in general): an
-all-right spherical complex is CAT(1) if and only if it is a flag complex (PolyhedralAndCubicalComplexesDictionary
-§3.4).
+all-right simplicial complex (Conventions) is CAT(1) if and only if it is flag
+(PolyhedralAndCubicalComplexesDictionary §3.4). No finite dimension, Shapes finite or local finiteness is
+assumed.
 
 Route. Not flag ⇒ not CAT(1): a missing simplex of minimal dimension `n ≥ 2`; for `n = 2` the three edges
-form a closed local geodesic of length `3π/2 < 2π` (Leary, proof of B.6), and for `n > 2` pass to the link of
-a vertex of the missing simplex, which is all-right and has a smaller missing simplex, and use §9.1. Flag ⇒
-CAT(1), finite dimension: by induction on dimension, links of a flag complex are flag, so the link condition
-holds by induction, and §9.2 (κ > 0) reduces to excluding closed local geodesics of length `< 2π`, which BH
-do by showing that such a geodesic would stay in the open star of a vertex, whose geometry is that of an
-all-right join (BH, proof of II.5.18). Infinite dimension: Leary's argument, reducing to finite subcomplexes
-and their full subcomplexes (Leary, Theorems B.6 and B.7, with BH II.5.3).
+form a closed local geodesic of length `3π/2 < 2π` (Leary, proof of B.6); for `n > 2` the link of a vertex
+of the missing simplex is all-right with a missing simplex of dimension `n − 1`, so it is not CAT(1) by
+induction on `n`, and BH II.5.3 (§9.1), available through Leary's Proposition B.5 (§8.3), shows the complex
+is not CAT(1). Flag ⇒ CAT(1) in finite dimension: BH's proof of II.5.18, by induction on dimension with
+§9.2 (κ > 0). In general: Leary, Proposition B.3 (every finite subcomplex lies in a finite full
+subcomplex) and Theorem B.7 (the inclusion of a full subcomplex of a flag complex preserves distances less
+than `π`), proved in finite dimension from the finite-dimensional case of B.6 by doubling along the full
+subcomplex; then strings and triangles of perimeter less than `2π` lie in finite full subcomplexes, which
+are CAT(1), and B.7 transfers distances.
 
-*Needs:* §§5.2, 9.1–9.2; PolyhedralAndCubicalComplexesDictionary §§3.1, 3.4.
+*Needs:* §§5.2, 8.3, 9.1–9.2; PolyhedralAndCubicalComplexesDictionary §§3.1, 3.4.
 
 **Checks.**
 
@@ -852,13 +974,26 @@ PolyhedralAndCubicalComplexesDictionary §7.1 (every vertex link a flag simplici
 complex (PolyhedralAndCubicalComplexesDictionary §7.2) is CAT(0) with `d₂`, and complete exactly when it has
 no infinite ascending chain of cubes (Leary, Theorem A.6 through Theorem C.4).
 
-Route. The vertex link of a cube complex is an all-right spherical complex isometric to the geometric link
-(PolyhedralAndCubicalComplexesDictionary §5.2), so finite dimension is §9.1 with §9.3; then §9.2. In infinite
-dimension, Leary first subdivides twice to a cubical complex (Leary, Proposition C.6), applies the simply
-connected case to the universal cover (Leary, Theorem B.8, through Theorem B.9 for combinatorially convex
-subcomplexes), and concludes by Theorem C.9.
+Prove also `isLocalIsometry_of_isLocalIsometry_comb` (proved here): a combinatorial local isometry `f : Y →
+X` of finite-dimensional nonpositively curved cube complexes (PolyhedralAndCubicalComplexesDictionary §6.3,
+called there a local isometry, and called *locally convex* by Agol, Definition 2.3) is a local isometry for
+`d₂` in the sense of the Conventions, and a subcomplex whose inclusion is a combinatorial local isometry is
+locally convex for `d₂`. Route: at a vertex `y`, by §8.1 small balls are balls in the Euclidean cones over
+`Link(y)` and `Link(f y)`, and `f` induces the cone over the inclusion of `Link(y)` onto a full subcomplex
+of the flag complex `Link(f y)`; by Leary's Theorem B.7 (§9.3) that inclusion preserves distances less than
+`π`, so the cone map preserves distances (§5.1) and its image is convex (geodesics between points of the
+image cone pass through points whose directions are at distance less than `π`). Every point lies in an open
+cube whose closure contains a vertex, and the homogeneity of §8.1 (finite dimension gives Shapes finite)
+moves a small ball about it into the ball about that vertex, compatibly with `f` on cells.
 
-*Needs:* §§8.3, 9.1–9.3, 6.3; PolyhedralAndCubicalComplexesDictionary §§4.1, 5.2, 7.1–7.3.
+Route of the first two statements. The vertex link of a cube complex is an all-right simplicial complex
+isometric to the geometric link (PolyhedralAndCubicalComplexesDictionary §5.2), so finite dimension is
+§9.1 with §9.3; then §9.2. In infinite dimension, Leary first subdivides twice to a cubical complex (Leary,
+Proposition C.6), applies the simply connected case to the universal cover (Leary, Theorem B.8, through
+Theorem B.9 for combinatorially convex subcomplexes), and concludes by Theorem C.9.
+
+*Needs:* §§5.1, 6.3, 8.1, 8.3, 9.1–9.3; PolyhedralAndCubicalComplexesDictionary §§3.4, 4.1, 5.2, 6.3,
+7.1–7.3.
 
 **Checks.**
 
@@ -866,6 +1001,10 @@ subcomplexes), and concludes by Theorem C.9.
 - Two squares glued along two consecutive edges are not NPC: the bigon link is not simplicial, and the
   metric has a closed local geodesic of length `π` in the link.
 - The infinite fan of unit edges is a CAT(0) cube complex and a complete CAT(0) space (a tree).
+- The inclusion of the boundary 4-cycle of a square into the square is a combinatorial immersion and not a
+  combinatorial local isometry (PolyhedralAndCubicalComplexesDictionary §6.3, Checks); for `d₂` it is not
+  a local isometry either: two points on the two edges at a corner, at distance `t` from it, are at
+  distance `2t` in the cycle and `√2 t` in the square.
 
 ### Examples
 
@@ -894,9 +1033,9 @@ centralizer of `g`; `g` is elliptic iff some orbit is bounded (CATZeroSpaces §4
 
 **Checks.**
 
-- A translation of `ℝⁿ` by `v ≠ 0` is hyperbolic with `|g| = ‖v‖` and `Min = ℝⁿ`; a rotation is elliptic; a
-  parabolic Möbius transformation of the hyperbolic plane (`TauCeti.PoincareDisc`) is parabolic, with
-  `|g| = 0` not attained.
+- A translation of `ℝⁿ` by `v ≠ 0` is hyperbolic with `|g| = ‖v‖` and `Min = ℝⁿ`; a rotation is elliptic; in
+  M_(−1)² (CAT(−1) by §3.4), the Lorentz transformation fixing the isotropic vector `(1, 1, 0)` and acting
+  as a nontrivial translation on the horocycles centred there is parabolic, with `|g| = 0` not attained.
 
 ### 10.2 Hyperbolic isometries and the product decomposition
 
@@ -953,9 +1092,10 @@ metric space X. Then `Min(A) = ⋂_{a ∈ A} Min(a)` is nonempty and splits as `
 `τ : A → ℝⁿ` whose image is a lattice; each `{y} × Eⁿ` is an `A`-invariant flat on which `A` acts
 cocompactly; and every isometry commuting with `A` preserves the splitting.
 
-Route: induction on `n` using §10.2: for `a ∈ A` hyperbolic, `Min(a) ≅ Y × ℝ` is `A`-invariant, `A` preserves the
-splitting, and a free abelian subgroup of rank `n − 1` meeting `⟨a⟩` trivially, of finite index in a
-complement, acts on `Y` properly by semisimple isometries, so induction applies to it (BH, proof of II.7.1).
+Route: induction on `n` using §10.2: for `a ∈ A` hyperbolic, `Min(a) ≅ Y × ℝ` is `A`-invariant, `A`
+preserves the splitting, and a free abelian subgroup of rank `n − 1` meeting `⟨a⟩` trivially, of finite
+index in a complement, acts on `Y` properly by semisimple isometries, so induction applies to it (BH, proof
+of II.7.1).
 
 *Needs:* §§10.1–10.2; CATZeroSpaces §6.1.
 
@@ -972,10 +1112,12 @@ Prove for a group `Γ` acting properly and cocompactly by isometries on a comple
   cocompactly on an isometrically embedded flat `Eⁿ`;
 - every virtually solvable subgroup is finitely generated and virtually abelian (BH II.7.8, the solvable
   subgroup theorem);
-- `Γ` contains no subgroup isomorphic to `BS(m, n)` with `|m| ≠ |n|` and no non-virtually-abelian
-  nilpotent subgroup (corollaries of II.7.8).
+- `Γ` contains no non-virtually-abelian nilpotent subgroup (a corollary of II.7.8), and no subgroup
+  isomorphic to `BS(m, n) = ⟨a, t | t aᵐ t⁻¹ = aⁿ⟩` with `|m| ≠ |n|`: `a` has infinite order, so it is
+  hyperbolic (§10.3), translation lengths are conjugacy invariant, and `|aᵏ| = |k| |a|` (BH II.6.8(1)), so
+  `|m| |a| = |n| |a|` forces `|m| = |n|` (BH II.6.10(2)).
 
-*Needs:* §§10.3, 11.1.
+*Needs:* §§10.1, 10.3, 11.1.
 
 **Checks.**
 
@@ -1021,12 +1163,14 @@ convexity), and uniqueness by the convexity of `t ↦ d(c t, c′ t)`.
 On `X̄ = X ⊔ ∂X` for a complete CAT(0) space X define the cone topology (BH II.8.6–II.8.8): for a base point
 `x₀`, the basic neighbourhoods of a point `ξ` of `∂X` represented by the ray `c` from `x₀` are
 `U(c, r, ε) = {z ∈ X̄ : d(x₀, z) > r, d(p_r(z), c(r)) < ε}`, where `p_r` is the projection to the closed ball
-`B̄(x₀, r)` (CATZeroSpaces §3.3), and points of X keep their metric neighbourhoods. Prove: it does not depend on
-`x₀`; the inclusion `X → X̄` is an open embedding with dense image; isometries of X extend to homeomorphisms of
-`X̄`; if X is proper, `X̄` is compact and metrizable (BH II.8.8). `∂X` with the subspace topology is the
+`B̄(x₀, r)`, a complete convex set (balls are convex by §3.3, and the projection is CATZeroSpaces §3.3's), and
+points of X keep their metric neighbourhoods. Prove: it does not depend on `x₀` (BH II.8.8); the inclusion
+`X → X̄` is an open embedding with dense image; isometries of X extend to homeomorphisms of `X̄` (BH II.8.9);
+`∂X` is closed in `X̄`, and if X is proper, `X̄` is compact (BH, the remark after II.8.6: `X̄` is the inverse
+limit of the compact balls `B̄(x₀, r)` under the projections). `∂X` with the subspace topology is the
 boundary.
 
-*Needs:* §12.1; CATZeroSpaces §3.3; Mathlib `TopologicalSpace.mkOfNhds`, `CompactSpace`.
+*Needs:* §§3.3, 12.1; CATZeroSpaces §3.3; Mathlib `TopologicalSpace.mkOfNhds`, `CompactSpace`.
 
 **Checks.**
 
@@ -1039,13 +1183,19 @@ boundary.
 
 Prove: for a proper CAT(0) space X that is Gromov hyperbolic, the bijection of GromovHyperbolicGroups §4.1 from
 the visual boundary to the Gromov boundary (CoarseGeometryOfGroupsDictionary §3.2) is a homeomorphism for the
-cone topology, and so is its extension to `X̄` (BH III.H.3.7, proved there for proper geodesic hyperbolic spaces
-and the topology of III.H.3.5, which for CAT(0) spaces is the cone topology).
+cone topology, and so is its extension to `X̄` by the identity of X, for the topology on the bordification of
+CoarseGeometryOfGroupsDictionary §3.2 (BH III.H.3.7, proved there for proper geodesic hyperbolic spaces and the
+topology of III.H.3.5, which for CAT(0) spaces is the cone topology).
 
 Route: GromovHyperbolicGroups §4.1 shows that the topology on rays from `x₀` generated by fellow-travelling
 (rays within `k` of each other up to time `t`) agrees with the Gromov topology. In a CAT(0) space the basic sets
 `U(c, r, ε)` of §12.2 and these fellow-travelling sets are cofinal in each other, by the convexity of
-`t ↦ d(c t, c′ t)` for rays from a common point (CATZeroSpaces §2.1).
+`t ↦ d(c t, c′ t)` for rays from a common point (CATZeroSpaces §2.1), choosing `r` at least the
+fellow-travelling time in one direction and conversely. For the extension to `X̄`, a basic neighbourhood
+`U(c, r, ε)` of `ξ` and a Gromov neighbourhood `{z : (z | ξ)_{x₀} > R}` contain each other for suitable
+parameters: for `z ∈ X`, the geodesic segment from `x₀` to `z` plays the role of the ray, and thin triangles
+bound the Gromov product `(z | ξ)_{x₀}` below by the time up to which that segment fellow-travels `c`, up to
+a constant depending on the hyperbolicity constant (proved here).
 
 *Needs:* §12.2; CATZeroSpaces §2.1; GromovHyperbolicGroups §4.1; CoarseGeometryOfGroupsDictionary §3.2.
 
@@ -1064,17 +1214,19 @@ Layer 12 uses CATZeroSpaces and the cited suppliers; §12.3 uses §12.2.
 For an extended pseudometric space X (in practice a disjoint union `Σ j, X_j` with infinite distance between
 pieces) and an equivalence relation `∼` on X, define the quotient pseudometric on `X/∼`: the infimum over
 chains `x = x₀, y₀ ∼ x₁, y₁ ∼ ⋯ ∼ x_m, y_m = y` of `∑ d(x_i, y_i)` (BH I.5.19). Gluing along maps is the case
-of the relation generated by `i(a) ∼ i′(a)` for two maps `i, i′` from a space `A`; mapping cylinders and
-graphs of spaces below are instances. Prove (BH I.5.19–I.5.24):
+of the relation generated by `i(a) ∼ i′(a)` for two maps `i, i′` from a space `A`; tubes, mapping cylinders
+and graphs of spaces below are instances. Prove (BH I.5.19–I.5.27):
 
 - the quotient map is `1`-Lipschitz, and the quotient of a length space is a length space;
 - for isometric embeddings `iⱼ : A → Xⱼ` with closed images, the glued space `X₁ ⊔_A X₂` is a metric space
   when `X₁, X₂` are, the maps `Xⱼ → X₁ ⊔_A X₂` are isometric embeddings, and for `xⱼ ∈ Xⱼ`,
   `d(x₁, x₂) = inf_{a ∈ A} (d(x₁, i₁ a) + d(i₂ a, x₂))` (BH I.5.24);
-- in that case the glued space is complete when `X₁, X₂` are, and geodesic when `X₁, X₂` are geodesic and
-  each infimum above is attained, as it is when `A` is proper;
-- the same holds for a family of spaces glued along isometric embeddings of a common space, and for one space
-  glued to itself along two isometric embeddings with disjoint closed images.
+- in that case the glued space is complete when `X₁, X₂` are (BH II.11.2(1) in the CAT(κ) case), and
+  geodesic when `X₁, X₂` are geodesic and each infimum above is attained;
+- the same holds for a family of spaces `X_λ` glued along isometric embeddings of a common space `A`
+  (BH I.5.23), and for successive gluing, in which each new space is glued along an isometric embedding
+  into the space already built; there a ball of small radius about a point is obtained by successive gluing
+  of balls about its preimages (BH I.5.26–I.5.27).
 
 *Needs:* Mathlib `Quotient`, `PseudoEMetricSpace`, `Isometry`; Tau Ceti `TauCeti.IsLengthSpace`.
 
@@ -1082,19 +1234,26 @@ graphs of spaces below are instances. Prove (BH I.5.19–I.5.24):
 
 - Two copies of `[0, 1]` glued at `0` give `[−1, 1]`; two closed half-planes glued along their boundary lines
   give `ℝ²`.
+- Gluing one space to itself along two isometric embeddings does not keep it isometrically embedded:
+  `[0, 10]` glued to itself along `0` and `10` is the circle of length `10`, where `d(1, 9) = 2`, not `8`.
+  This is why self-gluing below goes through local gluing (§13.3) or a tube.
 
 ### 13.2 The basic gluing theorem
 
 Prove `isCATSpace_glue` (BH II.11.1): if `X₁, X₂` are CAT(κ) metric spaces, `A` is a complete metric space
-and each `iⱼ` is an isometry of `A` onto a convex subset of `Xⱼ`, then `X₁ ⊔_A X₂` is CAT(κ). Completeness of
-`A` makes the images closed and, through projections onto them (CATZeroSpaces §3.3 for κ ≤ 0, and the
-convexity of small balls of §3.3 for κ > 0), the infima of §13.1 attained.
+and each `iⱼ` is an isometry of `A` onto a `D_κ`-convex subset of `Xⱼ` (two points at distance less than
+`D_κ` are joined by a geodesic segment inside it), then `X₁ ⊔_A X₂` is CAT(κ). Prove the family version
+(BH II.11.3): CAT(κ) spaces `X_λ` glued along isometric embeddings of a complete CAT(κ) space `A`, then
+`D_κ`-convex, form a CAT(κ) space; and successive gluing (BH II.11.2(2)).
 
-Route (BH, proof of II.11.1): a geodesic triangle with vertices on both sides is cut by `A` into at most
-three subtriangles each in one `Xⱼ`; their comparison triangles are assembled with Alexandrov's lemma (§1.3),
-using that the angles at points of `A` along a geodesic crossing `A` sum to at least `π` (§2.1).
+Route (BH, proof of II.11.1). Step 1: a geodesic triangle with vertices on both sides is cut by `A` into at
+most three subtriangles each in one `Xⱼ`, and their comparison triangles are assembled with Alexandrov's
+lemma (§1.3), using that the angles at points of `A` along a geodesic crossing `A` sum to at least `π`
+(§2.1). Steps 2–3: the infima of §13.1 are attained, by a Cauchy-sequence argument in the complete space `A`:
+for `xⱼ ∈ Xⱼ` with `d(x₁, x₂) < D_κ`, a minimizing sequence `aₙ` is Cauchy by the CAT(κ) inequality in the
+triangles `(x₁, aₙ, aₘ)` and `(x₂, aₙ, aₘ)`, and its limit gives a geodesic through `A`.
 
-*Needs:* §§1.3, 2.1, 3.2–3.3, 13.1; CATZeroSpaces §3.3.
+*Needs:* §§1.3, 2.1, 3.2–3.3, 13.1.
 
 **Checks.**
 
@@ -1103,190 +1262,346 @@ using that the angles at points of `A` along a geodesic crossing `A` sum to at l
 - Convexity is needed: gluing two copies of `[0, 2]` along the two-point set `{0, 2}`, which is not convex,
   gives the circle of length `4`, not CAT(0).
 
-### 13.3 Local gluing, mapping cylinders and graphs of NPC spaces
+### 13.3 Local gluing, tubes, mapping cylinders and graphs of NPC spaces
 
-Prove (BH II.11.6 for local gluing; the other two items are proved here from it):
+Prove:
 
-- *Local gluing.* If `X₁, X₂` (or one space X) are complete length spaces of curvature at most κ, `A` is a
-  complete length space and `iⱼ : A → Xⱼ` are local isometries onto closed locally convex subsets, then the
-  quotient of §13.1 identifying `i₁(a)` with `i₂(a)` has curvature at most κ (BH II.11.6).
-- *Mapping cylinders.* If `f : Y → X` is a local isometry (§7.1) of complete length spaces of curvature at
-  most 0 and `Y × [0, 1]` carries the `ℓ²` product metric (`WithLp 2`), the mapping cylinder, the quotient of
-  `X ⊔ (Y × [0, 1])` by `(y, 1) ∼ f(y)`, has curvature at most 0, and `Y × {0}` is locally convex in it.
-  Route: `Y × [0, 1]` has curvature at most 0 and `Y × {1}` is convex in it; apply local gluing.
-- *Graphs of NPC spaces.* For a graph of spaces in the sense of GraphsOfSpaces (Layer 2) whose vertex and
-  edge spaces are complete connected length spaces of curvature at most 0, whose edge maps are local
-  isometries with closed images, and whose cylinders carry `ℓ²` metrics `X_e × [0, 1]`, the total space with
-  the glued metric is a complete length space of curvature at most 0, homeomorphic to the topological total
-  space of GraphsOfSpaces Layer 2; so (§6.3) its universal cover, the tree of spaces of GraphsOfSpaces §5.3, is
-  CAT(0), and vertex and edge spaces are π₁-injective (§7.1), recovering GraphsOfSpaces §5.1 in this case.
+- *Simple local gluing* (BH II.11.6). (1) Let X have curvature at most κ, let `A₁, A₂ ⊂ X` be closed,
+  disjoint, locally convex and complete, and let `i : A₁ → A₂` be a bijective local isometry. Then the
+  quotient of X by the relation generated by `a ∼ i(a)` has curvature at most κ. (2) Likewise for
+  `A₁ ⊂ X₁`, `A₂ ⊂ X₂` closed, locally convex and complete and `j : A₁ → A₂` a bijective local isometry,
+  gluing `X₁ ⊔ X₂`. Route (BH, II.11.4–II.11.5): about a point of `A₁`, a small ball of the quotient is
+  the gluing of a small CAT(κ) ball about it and one about its image along their convex complete
+  intersections with `A₁, A₂`, identified by `i`, so §13.2 applies.
+- *Gluing with a tube* (BH II.11.13 and II.11.14, stated here for κ = 0). Let X and A have curvature at most
+  0 with A compact, and let `φ₀, φ₁ : A → X` be local isometries, not necessarily injective and with images
+  not necessarily locally convex. Then the quotient of `X ⊔ (A × [0, 1])`, with the `ℓ²` product metric on
+  the tube (`WithLp 2`), by the relation generated by `(a, 0) ∼ φ₀(a)` and `(a, 1) ∼ φ₁(a)` has curvature at
+  most 0; and for `X = X₀ ⊔ X₁` with `φⱼ : A → Xⱼ`, likewise. Route (BH, proof of II.11.13): `A × [0, 1]`
+  has curvature at most 0 (CATZeroSpaces §6.1 on small balls); the tube is flat in the `[0, 1]` direction,
+  which is why the product metric restricts the statement to nonpositive curvature; by compactness and the
+  local isometry property each point of X has finitely many preimages in `A × {0, 1}`, and a small ball
+  about it is obtained by successive gluing (§13.1) of finitely many small balls along convex complete
+  subsets, so §13.2 applies.
+- *Mapping cylinders.* For a local isometry `f : Y → X` of spaces of curvature at most 0 with Y compact,
+  the mapping cylinder, the quotient of `X ⊔ (Y × [0, 1])` by `(y, 1) ∼ f(y)`, has curvature at most 0, and
+  `Y × {0}` is locally convex in it. Route: the tube with `X₀ = Y`, `φ₀ = id`, `X₁ = X`, `φ₁ = f`.
+- *Graphs of NPC spaces.* Let `𝕏` be a graph of spaces over a locally finite graph Γ in the sense of
+  GraphsOfSpaces §2.1, whose vertex spaces are complete connected length spaces of curvature at most 0,
+  whose edge spaces are compact connected length spaces of curvature at most 0, and whose edge maps `α_e`,
+  `ω_e` are local isometries. Its *metric total space* is the quotient pseudometric (§13.1) on
+  `(Σ v, X_v) ⊕ (Σ e, X_e × [0, 1])`, the cylinders carrying `ℓ²` metrics, by the relations of
+  GraphsOfSpaces §2.2. Prove: it is a complete length space of curvature at most 0 (the tube item at
+  each vertex, which meets finitely many cylinders; completeness because the cylinders have width `1`, so
+  a Cauchy sequence eventually stays within `1/2` of one vertex space together with its finitely many
+  half-cylinders, a complete space); the identity from the topological total space `TotalSpace 𝕏` of
+  GraphsOfSpaces §2.2 is a homeomorphism (local finiteness and compact edge spaces make the quotient
+  topology metrizable by the glued metric); so (§6.3) its universal cover, the tree of spaces of
+  GraphsOfSpaces §5.3, is CAT(0), and vertex and edge spaces are π₁-injective (§7.1, the middle sections
+  `X_e × {1/2}` and the vertex spaces being locally convex), recovering GraphsOfSpaces §5.1 in this case.
 
-*Needs:* §§7.1, 13.1–13.2; GraphsOfSpaces §§5.1, 5.3, and its Layer 2.
+*Needs:* §§3.3, 6.3, 7.1, 13.1–13.2; CATZeroSpaces §6.1; GraphsOfSpaces §§2.1–2.2, 5.1, 5.3; Mathlib
+`WithLp`, `CompactSpace`.
 
 **Checks.**
 
-- Two flat tori glued along closed geodesics of the same length have curvature at most 0; their `π₁` is the
-  amalgam `ℤ² *_ℤ ℤ²`.
+- Two flat tori glued with a tube along closed geodesics of the same length have curvature at most 0;
+  their `π₁` is the amalgam `ℤ² *_ℤ ℤ²`.
+- The mapping torus of an isometry of a compact space of curvature at most 0 (BH II.11.7(1)) is the
+  one-edge loop graph of spaces, and has curvature at most 0.
+- The image of a self-crossing closed geodesic on a hyperbolic surface is not locally convex at the
+  crossing, so simple local gluing does not apply to it; two such surfaces joined by a tube along
+  closed geodesics of the same length (BH II.11.15(1)) have curvature at most 0.
 
 ### 13.4 Trees of CAT(0) spaces with group actions
 
-Let `G` act without inversions on a simplicial tree T (FreeGroupsAndLimitGroups §4.6). A `G`-*tree of CAT(0)
-spaces* assigns to each vertex `v` a complete CAT(0) metric space `X_v` and to each edge `e` a complete CAT(0)
-space `X_e`, with isometric embeddings `X_e → X_{src e}`, `X_e → X_{tgt e}` onto closed convex subsets, and
-compatible isometric actions of `g ∈ G` (`X_v → X_{g v}`, `X_e → X_{g e}`). Its total space glues the `X_v` and
-the strips `X_e × [0, 1]` (`ℓ²`). Prove `isCATZeroSpace_treeOfSpaces` (the equivariant gluing theorem; BH II.11
-treats amalgamated products and HNN extensions, and the statement here, for every action on a tree, is
-proved here):
+Let `G` act without inversions on a simplicial tree T, a Serre graph (FreeGroupsAndLimitGroups §4.6). A
+`G`-*tree of CAT(0) spaces* consists of:
+
+- for each vertex `v` a complete CAT(0) metric space `X_v`, and for each edge `e` a complete CAT(0) space `X_e`
+  with `X_ē = X_e` for the reversed edge `ē`;
+- isometric embeddings `ω_e : X_e → X_{tgt e}` onto closed convex subsets, with `α_e = ω_ē`;
+- isometries `φ_{g,v} : X_v → X_{g v}` and `φ_{g,e} : X_e → X_{g e}` with the cocycle conditions
+  `φ_{gh,v} = φ_{g,hv} ∘ φ_{h,v}`, `φ_{1,v} = id` (likewise for edges), `φ_{g,ē} = φ_{g,e}`, and commuting
+  with the attaching maps: `φ_{g, tgt e} ∘ ω_e = ω_{ge} ∘ φ_{g,e}`.
+
+Its total space glues the `X_v` and the strips `X_e × [0, 1]` (`ℓ²`) along `α_e` at `0` and `ω_e` at `1`,
+with `X_ē × [0, 1]` identified with `X_e × [0, 1]` by `t ↦ 1 − t`, and `G` acts on it through the `φ`.
+Prove `isCATZeroSpace_treeOfSpaces` (the equivariant gluing theorem; BH II.11.18 for amalgamated products,
+whose argument is followed here for every action on a tree):
 
 - the total space is a complete CAT(0) space on which `G` acts by isometries;
-- if each vertex stabilizer `G_v` acts properly and cocompactly on `X_v`, each edge stabilizer `G_e` acts
-  cocompactly on `X_e`, and `T/G` is finite, then `G` acts properly and cocompactly on the total space.
+- if each vertex stabilizer `G_v` acts properly on `X_v`, then `G` acts properly; if moreover each `G_v` acts
+  cocompactly on `X_v`, each edge stabilizer `G_e` acts cocompactly on `X_e`, and `T/G` is finite, then `G`
+  acts cocompactly.
 
-Route: for a finite subtree the total space is CAT(0) by induction on the number of edges with §13.2 (a strip
-`X_e × [0, 1]` is CAT(0) by CATZeroSpaces §6.1 and its ends are convex); the total space is the increasing union
-of these, each embedded isometrically and convexly (nearest-point retraction onto the part over a subtree is
-`1`-Lipschitz), so the CN inequality, which involves finitely many points, and completeness pass to the union.
-Properness and cocompactness: a compact fundamental domain is the union of compact fundamental domains of the
-finitely many vertex and edge orbits.
+Route. For a finite subtree S the total space over S is CAT(0), by induction on the number of edges with
+§13.2 (a strip `X_e × [0, 1]` is CAT(0) by CATZeroSpaces §6.1 and its ends are convex), working outward from
+a vertex as in BH's proof of II.11.18; over a vertex with infinitely many edges use the family version of
+§13.2 (BH II.11.3). For finite subtrees `S ⊆ S′` the total space over S embeds isometrically in that over
+`S′`, by induction on the edges of `S′` outside S and §13.1 (gluing along an isometric embedding keeps each
+piece isometrically embedded); every chain of §13.1 is finite and so lies over a finite subtree, hence the
+total space over S embeds isometrically in the whole total space; so the whole space is the increasing union
+of CAT(0) subspaces each containing any given finite configuration together with its geodesics, and the CN
+inequality, which involves finitely many points, passes to the union. Completeness: the projection to the
+metric tree `|T|` is `1`-Lipschitz and the strips have width `1`, so a Cauchy sequence eventually lies over
+the open star of radius `1/2` of one vertex `v`, whose preimage, `X_v` with the half-strips at `v`, is
+complete even when infinitely many edges meet `v`. Properness (BH, proof of II.11.18): an element not fixing
+a vertex `v` moves every point over the `1/2`-star of `v` by at least `1`, the stabilizer `G_v` acts
+properly on `X_v`, and `G_e ⊆ G_{tgt e}` acts properly on `X_e` because `ω_e` is equivariant and isometric;
+points of strips are handled through their ends. Cocompactness: a compact fundamental set is the union of
+compact fundamental sets of the finitely many vertex orbits and of `K_e × [0, 1]` for compact fundamental
+sets `K_e` of the edge orbits.
 
-*Needs:* §§13.1–13.2; CATZeroSpaces §§3.3, 6.1; FreeGroupsAndLimitGroups §§4.6–4.8.
+*Needs:* §§13.1–13.2; CATZeroSpaces §§3.1, 6.1; FreeGroupsAndLimitGroups §§4.6–4.8.
 
 **Checks.**
 
-- For `G = ℤ² *_ℤ ℤ²` and T its Bass–Serre tree (FreeGroupsAndLimitGroups §4.7), the vertex spaces `ℝ²` and the
-  edge spaces lines give the universal cover of §13.3's Check.
+- For `G = ℤ² *_ℤ ℤ²` and T its Bass–Serre tree (FreeGroupsAndLimitGroups §4.7), the vertex spaces `ℝ²` and
+  the edge spaces lines give a CAT(0) space homotopy equivalent, and quasi-isometric, to the universal cover
+  of the tube space of §13.3's first Check; it is not isometric to it, the strips here being flat strips
+  `ℝ × [0, 1]`.
 
 ### 13.5 Gluing along orbi-covers
 
-This is the gluing step of Agol, Theorem 3.1. Let X be a compact NPC cube complex, `Y ⊂ X` a locally convex
-subcomplex with components `Y_k`, and `(H_j, Z_j)` finitely many NPC cube orbicomplexes (Agol, §2: `Z_j` a
-CAT(0) cube complex and `H_j` acting properly, cocompactly and faithfully by cubical automorphisms) with, for
-each `k`, a finite-index embedding `π₁(Y_k) → H_{j(k)}` and an equivariant isometry `Ỹ_k ≅ Z_{j(k)}` (the cover
-`Y → Y₀` of Agol). Prove (proved here, from §13.4): the graph of groups with vertex groups `π₁(X_i)` (components
-of X) and `H_j`, and edge groups `π₁(Y_k)` with the two given embeddings, has fundamental group `G′` acting
-properly and cocompactly on a CAT(0) cube complex `X̃′`, the total space of §13.4 over its Bass–Serre tree with
-vertex spaces `X̃_i` and `Z_j` and edge spaces `Ỹ_k`, whose strips `Ỹ_k × [0, 1]` are product cube
-complexes; and `X′ = X̃′/G′` is Agol's mapping-cylinder orbicomplex `X ∪_Y C_π`. In particular `X′` is
-developable, with universal development `X̃′` (Layer 14 recovers this from Haefliger's theorem).
+This is the gluing step of Agol, Theorem 3.1. Let X be a compact NPC cube complex, `Y ⊂ X` a subcomplex whose
+inclusion is a combinatorial local isometry (PolyhedralAndCubicalComplexesDictionary §6.3; Agol's locally
+convex subcomplex, Definition 2.3), with components `Y_k`, and `(H_j, Z_j)` finitely many NPC cube
+orbicomplexes (Agol, §2: `Z_j` a CAT(0) cube complex and `H_j` acting properly, cocompactly and faithfully by
+cubical automorphisms) with, for each `k`, a finite-index embedding `π₁(Y_k) → H_{j(k)}` and an equivariant
+*cubical isomorphism* `Ỹ_k ≅ Z_{j(k)}`, an isomorphism of cube complexes (the cover `Y → Y₀` of Agol). Assume
+that the resulting graph of groups below is connected, as Agol does (the general case is treated
+componentwise). Prove (proved here, from §§9.4 and 13.4): the graph of groups with vertex groups `π₁(X_i)`
+(components of X) and `H_j`, and edge groups `π₁(Y_k)` with the two given embeddings, has fundamental group
+`G′` acting properly and cocompactly on a CAT(0) cube complex `X̃′`, the total space of §13.4 over its
+Bass–Serre tree with vertex spaces `X̃_i` and `Z_j` and edge spaces `Ỹ_k`, whose strips `Ỹ_k × [0, 1]` are
+product cube complexes; the action is faithful (its kernel lies in a vertex group `π₁(X_i)`, which acts
+freely on `X̃_i`); and `X′ = X̃′/G′` is Agol's mapping-cylinder orbicomplex `X ∪_Y C_π`. The embeddings of
+`Ỹ_k` into `X̃_i` are isometric onto convex subcomplexes because the inclusion of `Y_k` is a local isometry
+for `d₂` (§9.4) and §7.1 applies.
 
-*Needs:* §§7.2, 9.4, 13.4; FreeGroupsAndLimitGroups §§4.2, 4.7; PolyhedralAndCubicalComplexesDictionary
-§§4.1, 7.2.
+*Needs:* §§7.1, 9.4, 13.4; FreeGroupsAndLimitGroups §§4.2, 4.7; PolyhedralAndCubicalComplexesDictionary
+§§4.1, 6.3, 7.2.
 
 **Checks.**
 
-- If every `H_j = π₁(Y_k)` (Y₀ = Y), `X′` is homotopy equivalent to X and `G′ ≅ π₁(X)`.
+- If every `H_j = π₁(Y_k)` (`Y₀ = Y`) and X is connected, `X′` is homotopy equivalent to X and `G′ ≅ π₁(X)`.
+- An equivariant isometry need not be cellular: the translation of `ℝ` (vertices at `ℤ`) by `1/2` is an
+  isometry of CAT(0) cube complexes that is not cubical, and gluing strips along it would not give a cube
+  complex.
 
 ### Dependencies
 
-§13.1 uses Mathlib only; §§13.2–13.5 use Layers 1–3, 7 and 9 and the cited suppliers.
+§13.1 uses Mathlib only; §§13.2–13.5 use Layers 1–3, 6, 7 and 9 and the cited suppliers.
 
-## Layer 14: complexes of groups
+## Layer 14: complexes of groups and Haefliger's theorem
 
 ### 14.1 Small categories without loops
 
 Define a *scwol* (BH III.C.1.1): a set `V` of vertices and a set `E` of edges with maps `i, t : E → V` and a
 composition `(a, b) ↦ ab` defined exactly when `i(a) = t(b)`, associative, with `i(ab) = i(b)`,
-`t(ab) = t(a)`, and `i(a) ≠ t(a)` for every `a`. Define its geometric realization (BH III.C.1), the
-simplicial complex whose `k`-simplices are the composable sequences of `k` edges, as a Tau Ceti abstract
-simplicial complex on `V`; the scwol of an M_κ-polyhedral complex K, with a vertex for each cell and an edge
-for each pair of cells `σ ⊊ τ`, whose realization is the barycentric subdivision of
-PolyhedralAndCubicalComplexesDictionary §3.2; morphisms of scwols; and actions of groups on scwols by
-automorphisms, required to satisfy BH's condition that `g i(a) = i(a)` implies `g a = a` (BH III.C.1).
+`t(ab) = t(a)`, and `i(a) ≠ t(a)` for every `a`. Define its geometric realization `|Y|` (BH III.C.1.3): one
+standard `k`-simplex for each composable sequence `(a₁, …, a_k)` of `k` edges (a vertex for `k = 0`), with
+the face maps of BH, as an M_0-complex of simplices of PolyhedralAndCubicalComplexesDictionary §3.1 (weak
+gluing; condition (a) of its §2.1 is BH's Exercise III.C.1.3.4). It is not simplicial in general: two edges
+with the same ends give two 1-simplices with the same vertices. Define morphisms of scwols, and actions of a
+group G on a scwol by automorphisms satisfying BH's two conditions (BH III.C.1.11): (1) `g · i(a) ≠ t(a)`
+for all `g` and `a`, and (2) `g · i(a) = i(a)` implies `g · a = a`. Condition (1) makes the quotient `G\Y` a
+scwol (BH III.C.1.13); it holds automatically in finite dimension (BH III.C.1.12(a)).
 
-*Needs:* PolyhedralAndCubicalComplexesDictionary §§2.1, 3.1–3.2; Tau Ceti `AbstractSimplicialComplex`.
+The scwol of an M_κ-polyhedral complex K (BH III.C.1.4(2)) has a vertex for each cell of K and an edge for
+each 1-simplex of the barycentric subdivision `K′` of PolyhedralAndCubicalComplexesDictionary §3.2, that is,
+for each inclusion of faces `F ⊊ F′` of a model cell `C_λ` up to the canonical isometries of K, with `i` the
+larger cell and `t` the smaller; its realization is `K′`. Under weak gluing there can be several edges
+between two cells: in the one-square torus there are four edges from the square to the vertex. A
+cellular action of a group on K induces an action on the scwol of `K′` satisfying (2), while on the scwol of
+K itself (2) can fail, for instance for a rotation of a square (BH III.C.1.12(b)); actions on polyhedral
+complexes are therefore always read on the scwol of `K′`.
+
+*Needs:* PolyhedralAndCubicalComplexesDictionary §§2.1, 3.1–3.2.
 
 **Checks.**
 
-- An oriented graph without loops is a scwol with no composable pairs.
+- An oriented graph without loops is a scwol with no composable pairs; its realization is the graph.
 - The scwol of a triangle (one 2-cell, three edges, three vertices) has `7` vertices and `12` edges (each
   vertex and each edge of the triangle below the 2-cell, and each vertex below the two edges containing
-  it); its realization, the barycentric subdivision, has `6` triangles.
+  it) and `6` composable pairs; its realization, the barycentric subdivision, has `6` triangles.
+- For the one-vertex circle the scwol has two vertices and two edges from the edge-vertex to the vertex,
+  and its realization is the non-simplicial `K′` of PolyhedralAndCubicalComplexesDictionary §3.2.
 
-### 14.2 Complexes of groups and developability
+### 14.2 Complexes of groups
 
 Define a complex of groups `G(Y) = (G_σ, ψ_a, g_{a,b})` over a scwol Y (BH III.C.2.1): a group `G_σ` for each
 vertex, an injective homomorphism `ψ_a : G_{i(a)} → G_{t(a)}` for each edge, and an element `g_{a,b}` of
 `G_{t(a)}` for each composable pair, with `Ad(g_{a,b}) ∘ ψ_{ab} = ψ_a ∘ ψ_b` and the cocycle condition
-`ψ_a(g_{b,c}) g_{a,bc} = g_{a,b} g_{ab,c}`. Define morphisms of complexes of groups to a group (BH III.C.2),
-*simple* complexes of groups (all `g_{a,b} = 1`), the complex of groups associated with an action of a group
-on a scwol together with a choice of lifts (BH III.C.2.9; well defined up to isomorphism), and *developable*:
-admitting a morphism to some group that is injective on every local group (BH III.C.2.11). Prove (BH III.C.2):
-a complex of groups is developable if and only if it is isomorphic to the complex of groups of an action.
+`ψ_a(g_{b,c}) g_{a,bc} = g_{a,b} g_{ab,c}`. Define morphisms of complexes of groups and morphisms to a group
+(BH III.C.2.4–2.5), *simple* complexes of groups (all `g_{a,b} = 1`), the complex of groups associated with
+an action of a group on a scwol together with a choice of lifts (BH III.C.2.9; well defined up to
+isomorphism), and *developable*: isomorphic to the complex of groups associated with an action of some
+group G on a scwol X with `Y = G\X` (BH III.C.2.11).
 
 *Needs:* §14.1; Mathlib `MonoidHom`, `MulAut.conj`.
 
 **Checks.**
 
 - A graph of groups (FreeGroupsAndLimitGroups §4.1), with its edges made into a scwol by barycentric
-  subdivision, is a complex of groups over a 1-dimensional scwol; it is developable, through its
-  fundamental group (FreeGroupsAndLimitGroups §§4.2–4.3).
+  subdivision, is a complex of groups over a 1-dimensional scwol, all of whose `g_{a,b}` are trivial since
+  there are no composable pairs.
 - The simple triangle of groups with trivial face group, edge groups `ℤ/2` generated by `s₁, s₂, s₃`, and
   vertex groups the dihedral groups `⟨sᵢ, sⱼ⟩` of orders `4`, `8`, `8` is the complex of groups of the
-  reflection group of the triangle with angles `π/2, π/4, π/4` acting on its tiling of `ℝ²`, hence
-  developable.
+  reflection group of the triangle with angles `π/2, π/4, π/4` acting on the scwol of its tiling of `ℝ²`.
 
-### 14.3 The fundamental group and the universal development
+### 14.3 Developments, the fundamental group and the universal development
 
-Define the fundamental group `π₁(G(Y), σ₀)` relative to a maximal tree T of the 1-skeleton of the
-realization (BH III.C.3): the group presented by the local groups and the edges `a` with formal inverses,
-with the relations of the local groups, `ψ_a(g) = a g a⁻¹` for `g ∈ G_{i(a)}`, `a b = g_{a,b} (ab)`
-for composable pairs and `a = 1` for `a ∈ T`; and the canonical morphism `ι` from `G(Y)` to it. Define the
-development `D(Y, φ)` of a morphism `φ` to a group (BH III.C.2), a scwol with an action, and the universal
-development `D(Y, ι)`. Prove (BH III.C.3): `G(Y)` is developable if and only if each `G_σ → π₁(G(Y), σ₀)` is
-injective; then the realization of `D(Y, ι)` is connected and simply connected, `π₁(G(Y), σ₀)` acts on it with
-quotient Y, and its complex of groups is `G(Y)`. For a graph of groups, `π₁` is that of
-FreeGroupsAndLimitGroups §4.2 and the universal development is the Bass–Serre tree of FreeGroupsAndLimitGroups
-§4.7.
+Define the development `D(Y, φ)` of a morphism `φ : G(Y) → G` to a group (BH III.C.2.13, the basic
+construction), a scwol with an action of G with quotient Y. Prove (BH III.C.2.13): if `φ` is injective on the
+local groups, `G(Y)` is the complex of groups of this action; and if `G(Y)` is the complex of groups of an
+action on X, then `D(Y, φ)` is equivariantly isomorphic to X. Hence (BH III.C.2.15) `G(Y)` is developable if
+and only if some morphism to a group is injective on every local group; every complex of groups over a
+1-dimensional scwol is developable (BH III.C.2.17).
+
+Define the group `FG(Y)` (BH III.C.3.1), presented by the local groups and the edges `a` with formal inverses,
+with the relations of the local groups, `ψ_a(g) = a g a⁻¹` for `g ∈ G_{i(a)}` and `a b = g_{a,b} (ab)` for
+composable pairs, and the fundamental group `π₁(G(Y), T)` relative to a maximal tree T of the 1-skeleton of
+`|Y|`, the quotient of `FG(Y)` by `a = 1` for the edges in T, with the canonical morphism `ι` (BH III.C.3).
+Prove: `G(Y)` over a connected scwol is developable if and only if each `G_σ → π₁(G(Y), T)` is injective
+(BH III.C.3.9); then the universal development `D(Y, ι)` is connected and simply connected (BH III.C.3.13),
+`π₁(G(Y), T)` acts on it with quotient Y, and its complex of groups is `G(Y)`. For a graph of groups, `π₁` is
+that of FreeGroupsAndLimitGroups §4.2 and the universal development is the scwol of the Bass–Serre tree of
+FreeGroupsAndLimitGroups §4.7.
 
 *Needs:* §14.2; FreeGroupsAndLimitGroups §§4.2, 4.7; Mathlib `PresentedGroup`, `SimplyConnectedSpace`.
 
 **Checks.**
 
 - For the triangle of groups of §14.2, `π₁` is the reflection group of the `(π/2, π/4, π/4)` triangle and
-  the universal development is its tiling of `ℝ²`.
+  the universal development is the scwol of its tiling of `ℝ²`.
 
 ### 14.4 Local developments and nonpositive curvature
 
-For a complex of groups over the scwol of an M_κ-polyhedral complex Y with Shapes finite, define the local
-development at a vertex σ of the scwol, the complex built from the local groups `G_τ` for the cells `τ`
-containing or contained in σ, with its M_κ-metric, and the geometric link of σ in it (BH III.C.4). Call
-`G(Y)` *nonpositively curved* when κ ≤ 0 and every local development has curvature at most κ, equivalently
-(§9.1) every geometric link of a vertex is CAT(1) (BH III.C.4, with II.5.2).
+For a complex of groups `G(Y)` over a scwol Y whose realization is metrized as an M_κ-complex of simplices
+with Shapes finite, define the open star `st(σ)` and the local development `st(σ̃)` at a vertex σ (BH
+III.C.4.1–4.10), the complex built from the local groups `G_τ` for the vertices τ joined to σ, with the
+action of `G_σ` and the induced M_κ-metric, and the maps `f_a` between local developments along edges (BH
+III.C.4.13–4.14). Local developments exist for every complex of groups. Call `G(Y)` of curvature at most κ
+when every `st(σ̃)` has curvature at most κ, and *nonpositively curved* when moreover κ ≤ 0 (BH III.C.4.16).
+Prove (BH III.C.4.18, by the argument of §9.1): when Y is the scwol of an M_κ-polyhedral complex K with
+Shapes finite, `G(Y)` has curvature at most κ if and only if, for every vertex τ of K, the geometric link of
+τ in its local development, with its spherical structure, is CAT(1). Prove (BH III.C.4.11) that for the
+complex of groups of an action the local developments are the open stars in the acting complex.
 
-*Needs:* §§9.1, 14.2; PolyhedralAndCubicalComplexesDictionary §5.1.
+*Needs:* §§9.1, 14.3; PolyhedralAndCubicalComplexesDictionary §§3.2, 5.1.
 
 **Checks.**
 
-- For the complex of groups of a proper action on a CAT(0) polyhedral complex, the local developments are
-  neighbourhoods of points in that complex, so it is nonpositively curved.
+- For the complex of groups of a proper cellular action on a CAT(0) polyhedral complex, read on the scwol
+  of the barycentric subdivision, the local developments are open stars in that complex, so it is
+  nonpositively curved.
 
-### 14.5 Haefliger's developability theorem
+### 14.5 Étale groupoids and developability
 
-Prove `developable_of_nonpositivelyCurved` (BH III.C.4.17, due to Haefliger): a nonpositively curved complex
-of groups `G(Y)` over a connected M_κ-polyhedral complex Y with Shapes finite, κ ≤ 0, is developable; its
-universal development with the polyhedral metric is a complete CAT(κ) space on which `π₁(G(Y), σ₀)` acts by
-isometries with finite stabilizers when the local groups are finite, properly and cocompactly when moreover
-Y is finite.
+Define (BH III.G.2.1–2.7): an *étale groupoid* `(𝒢, X)`, a groupoid with object space X and arrow space `𝒢`,
+both topological spaces, with continuous composition and inversion and with source and target maps local
+homeomorphisms (Mathlib `IsLocalHomeomorph`); its orbit space; its pseudogroup of local homeomorphisms
+`w ∘ s` for local sections `s` of the source map; the groupoid `Γ ⋉ X` of an action of a group by
+homeomorphisms (BH III.G.2.2); étale homomorphisms and equivalences (BH III.G.2.4: an equivalence induces
+isomorphisms of isotropy groups and a bijection of orbit spaces, and is étale on objects), and the
+equivalence relation they generate; and *developable*: equivalent to the groupoid of an action (BH
+III.G.2.6). Define the étale groupoid `𝒢(Y)` of a complex of groups (BH III.G.2.3(4)), whose object space
+is the disjoint union of the local developments `st(σ̃)` of §14.4 and whose arrows are the elements of the
+local groups and the formal elements `(g, f_a, x)` attached to the edges, and prove (BH III.G.2.7(4)):
+`G(Y)` is developable in the sense of §14.2 if and only if `𝒢(Y)` is developable.
 
-Route (BH, proof of III.C.4.17): the local developments form an étale groupoid of local isometries, a space
-of curvature at most κ in the orbispace sense; BH III.G proves the Cartan–Hadamard theorem in that setting by
-the method of §6.2 (developing local geodesics issuing from a base point), giving a CAT(κ) space on which the
-local groups act faithfully. The local groups then inject into its group of deck transformations, which is a
-quotient of `π₁(G(Y), σ₀)`, hence into `π₁(G(Y), σ₀)`, and §14.3 applies.
+*Needs:* §§14.2–14.4; Mathlib `CategoryTheory.Groupoid`, `IsLocalHomeomorph`.
 
-*Needs:* §§6.2–6.3, 9.1–9.2, 14.3–14.4.
+**Checks.**
+
+- For the free action of a group by deck transformations of a covering `X̃ → X`, the groupoid `Γ ⋉ X̃` is
+  equivalent to the trivial groupoid X (BH III.G.2.7(2)).
+- For a single group G over a one-vertex scwol, `𝒢(Y)` is G acting on a point, developable.
+
+### 14.6 Groupoids of local isometries and their fundamental group
+
+Define (BH III.G.2.9–2.14) a *groupoid of local isometries*, an étale groupoid with a length metric on X
+inducing its topology whose pseudogroup consists of local isometries; *Hausdorff* (BH III.G.2.10: `𝒢` is
+Hausdorff, and every continuous `c : (0, 1] → 𝒢` whose source and target converge as `t → 0` converges);
+*complete* (X locally complete and the orbit space complete for the quotient pseudometric); and
+`𝒢`-connected (BH III.G.2.13). Prove BH III.G.2.14: in a Hausdorff groupoid of local isometries, paths of
+length less than `s` issuing from the source of an arrow lift uniquely to continuous families of arrows when
+the closed `s`-ball about the target is complete. Define `𝒢`-paths, their equivalence and homotopy, the
+fundamental group `π₁((𝒢, X), x₀)`, and coverings of étale groupoids, with the lifting of `𝒢`-paths and the
+Galois covering criterion (BH III.G.3.1–3.19).
+
+Prove: the groupoid of a group acting by isometries on a length space is a Hausdorff groupoid of local
+isometries, complete exactly when the space is (BH III.G.2.12(1)); and the groupoid `𝒢(Y)` of a complex of
+groups over a scwol whose realization is an M_κ-complex of simplices with Shapes finite is a Hausdorff,
+complete groupoid of local isometries, connected when Y is (BH III.G.2.12(3)), its orbit space being `|Y|`
+with the metric of Bridson's theorem (§8.3).
+
+*Needs:* §§8.3, 14.4–14.5; Mathlib `FundamentalGroupoid`, `Path.Homotopic`.
+
+**Checks.**
+
+- BH III.G.2.11's example: Euclidean space with the germs of one isometry between two disjoint open sets
+  is complete and not Hausdorff, and its orbit space is not Hausdorff.
+
+### 14.7 The developability theorem
+
+Prove `IsGroupoidOfLocalIsometries.developable` (BH III.G.2.15): a connected, Hausdorff, complete groupoid of
+local isometries whose metric is locally convex in the sense of Busemann (every point has a ball that is
+uniquely geodesic, with geodesics varying continuously with their endpoints and `t ↦ d(c t, c′ t)` convex
+for linearly parametrized geodesics) is developable: it is equivalent to the groupoid of the action of
+`Γ = π₁((𝒢, X), x₀)` by isometries on a complete simply connected length space `X̂` locally isometric to X.
+If moreover X has curvature at most κ ≤ 0, `X̂` is CAT(κ) by §6.3.
+
+Route (BH III.G.4, the method of §6.2 for groupoids). A `𝒢`-geodesic is a `𝒢`-path whose pieces are
+constant-speed local geodesics continuing each other through the arrows (BH III.G.4.1). In balls where the
+metric is convex, arrows extend to isometries of balls (BH III.G.4.2). `X̂` is the space of equivalence
+classes of `𝒢`-geodesics issuing from `x₀` with free endpoint, with the endpoint map `p : X̂ → X`; `𝒢`-geodesics
+near a given one exist, are unique and vary continuously with their endpoints (BH III.G.4.3, the analogue of
+the lemma in BH's proof of II.4.1 that §6.2 proves), so the sets of nearby `𝒢`-geodesics form a basis making
+`p` a local homeomorphism and `X̂` a length space locally isometric to X (BH III.G.4.4–4.5); every rectifiable
+`𝒢`-path lifts (BH III.G.4.6), so `p` is a covering of groupoids (BH III.G.4.7); `X̂` is simply connected
+(BH III.G.4.5), so the covering is Galois with group `Γ` (BH III.G.3.18) and the groupoid is equivalent to
+`Γ ⋉ X̂` (BH III.G.3.14).
+
+*Needs:* §§3.3, 6.2–6.3, 14.5–14.6; CATZeroSpaces §2.1.
+
+**Checks.**
+
+- Hausdorff separability is needed: the groupoid of BH III.G.2.11 (§14.6, Checks) is complete with a flat
+  metric, and it is equivalent to the trivial groupoid of a non-Hausdorff space, so it is not equivalent to
+  the groupoid of an action by isometries on a metric space locally isometric to Euclidean space.
+
+### 14.8 Haefliger's developability theorem
+
+Prove `developable_of_nonpositivelyCurved` (BH III.C.4.17, due to Haefliger; BH III.G.2.17): a nonpositively
+curved complex of groups `G(Y)` (§14.4) over a connected scwol whose realization is an M_κ-complex of
+simplices with Shapes finite, κ ≤ 0, is developable. Its universal development (§14.3), with the M_κ-metric
+pulled back from `|Y|`, is a complete CAT(κ) space on which `π₁(G(Y), T)` acts by isometries, with finite
+stabilizers when the local groups are finite, and properly and cocompactly when moreover Y is finite; and
+`G(Y)` is the complex of groups of this action.
+
+Route (BH, III.G.2.17 and III.C.4.17). `𝒢(Y)` is a connected, Hausdorff, complete groupoid of local
+isometries (§14.6) whose object space, a disjoint union of local developments of curvature at most κ ≤ 0,
+is locally Busemann convex (CATZeroSpaces §2.1 in CAT(0) balls, with §3.3's monotonicity for κ < 0); by
+§14.7 it is developable, so `G(Y)` is (§14.5), and §14.3 gives the universal development `D(Y, ι)`. Its
+realization is a simply connected M_κ-complex of simplices with Shapes finite whose vertex links are those
+of the local developments, CAT(1) by §14.4; by §9.2 (κ ≤ 0) it is CAT(κ).
+
+*Needs:* §§9.1–9.2, 14.3–14.7; CATZeroSpaces §2.1.
 
 **Checks.**
 
 - The `(2, 3, 6)` Coxeter triangle of groups (dihedral vertex groups of orders `4, 6, 12`), metrized by the
   Euclidean triangle with angles `π/2, π/3, π/6`, is nonpositively curved: its geometric links are circles of
   length `2π`. Its universal development is the tiling of `ℝ²` by such triangles.
-- The `(2, 3, 7)` triangle of groups, metrized by the hyperbolic triangle with angles `π/2, π/3, π/7`, is
-  nonpositively curved with κ = −1, and its universal development is the tiling of the hyperbolic plane.
+- The `(2, 3, 7)` triangle of groups, metrized by the hyperbolic triangle with angles `π/2, π/3, π/7`, has
+  curvature at most −1, and its universal development is the tiling of the hyperbolic plane.
 
 ### Dependencies
 
-Layer 14 uses Layers 6 and 9, FreeGroupsAndLimitGroups Layer 4 and the cited dictionary sections.
+Layer 14 uses Layers 6, 8 and 9, FreeGroupsAndLimitGroups Layer 4 and the cited dictionary sections.
 
 ## Downstream consumers
 
@@ -1297,11 +1612,12 @@ Layer 14 uses Layers 6 and 9, FreeGroupsAndLimitGroups Layer 4 and the cited dic
   carry no curvature hypothesis.
 - GromovHyperbolicGroups: CAT(κ) spaces with κ < 0 are hyperbolic (§3.5) and the flat plane theorem (§11.3),
   as examples.
-- CubicalHierarchiesAndCombination: graphs of NPC spaces and mapping cylinders (§13.3), trees of CAT(0)
-  spaces (§13.4).
+- CubicalHierarchiesAndCombination: the metric on graphs of NPC spaces and mapping cylinders (§13.3) and
+  trees of CAT(0) spaces (§13.4), beneath its cubical hierarchies.
 - CubulatedHyperbolicGroupsAreVirtuallySpecial: the Cartan–Hadamard theorem for compact NPC spaces with
-  hyperbolic universal cover (§6.3, and §3.5 when the curvature is negative), the gluing along orbi-covers of
-  Agol, Theorem 3.1 (§13.5), and Haefliger's theorem (§14.5).
+  hyperbolic universal cover (§6.3, and §3.5 when the curvature is negative), combinatorial against metric
+  local isometries of cube complexes (§9.4), the gluing along orbi-covers of Agol, Theorem 3.1 (§13.5), and
+  Haefliger's theorem (§14.8).
 - RightAngledArtinGroupsAndSpecialCubeComplexes: the CAT(0) metric of Salvetti complexes (§9.4, Examples).
 
 ## Scope and ownership
@@ -1310,23 +1626,30 @@ This roadmap owns the metric theory of spaces of curvature bounded above beyond 
 trigonometry and comparison triangles; the Alexandrov angle and the space of directions in arbitrary metric
 spaces; CAT(κ) and curvature at most κ with their characterizations and examples; hyperbolicity of CAT(κ)
 spaces for κ < 0; κ-cones, spherical joins and Berestovskii's theorem; the induced length metric on coverings,
-the Cartan–Hadamard theorem and local isometries; the metric theory of M_κ-polyhedral complexes (the local cone
-structure, Bridson's theorem, Leary's completeness criterion, the link condition, Gromov's flag condition in all
-dimensions, the metric NPC criterion for cube complexes); isometries, the product decomposition, the flat torus
-theorem, the solvable subgroup theorem and the flat plane theorem; rays and the cone topology and its comparison
-with the Gromov boundary; metric gluing, the gluing theorems, graphs and trees of NPC spaces and gluing along
-orbi-covers; scwols, complexes of groups, developability and Haefliger's theorem.
+Alexandrov's patchwork, the Cartan–Hadamard theorem and local isometries; the passage from sectional curvature
+at most κ to Alexandrov curvature at most κ for Riemannian manifolds, and Hadamard manifolds being CAT(κ); the
+metric theory of M_κ-polyhedral complexes (the local cone structure, Bridson's theorem, Leary's completeness
+criterion, the link condition, Gromov's flag condition in all dimensions, the metric NPC criterion for cube
+complexes and the comparison of combinatorial and metric local isometries); isometries, the product
+decomposition, the flat torus theorem, the solvable subgroup theorem and the flat plane theorem; rays and the
+cone topology and its comparison with the Gromov boundary; metric gluing (BH II.11), local gluing and gluing
+with tubes, the metric on graphs of NPC spaces, CAT(0) trees of spaces and gluing along orbi-covers; scwols,
+complexes of groups, étale groupoids of local isometries, their developability theorem and Haefliger's theorem.
 
-Owned elsewhere and consumed: the CN inequality, comparison for κ = 0, convex sets, projections, the fixed point
-theorem, flat strips and `ℓ²` products (CATZeroSpaces); model spaces, cells, polyhedral and cube complexes, their
-string metrics, links, combinatorial NPC and CAT(0) cube complexes (PolyhedralAndCubicalComplexesDictionary);
-the Euclidean cone and rescaling (LengthSpacesAndPointedLimitsDictionary); geodesic segments, length spaces and
-universal covers (Tau Ceti); the visual boundary as a set and Gromov hyperbolicity
-(CoarseGeometryOfGroupsDictionary); the Gromov boundary and its ray model (GromovHyperbolicGroups); topological
-graphs of spaces (GraphsOfSpaces); graphs of groups and Bass–Serre trees (FreeGroupsAndLimitGroups).
+Owned elsewhere and consumed: the CN inequality, comparison for κ = 0, convex sets, projections, the fixed
+point theorem, flat strips and `ℓ²` products (CATZeroSpaces); model spaces, cells, polyhedral and cube
+complexes, their string metrics, links, combinatorial NPC and CAT(0) cube complexes
+(PolyhedralAndCubicalComplexesDictionary); the Euclidean cone and rescaling
+(LengthSpacesAndPointedLimitsDictionary); geodesic segments, length spaces and universal covers (Tau Ceti);
+the visual boundary as a set and Gromov hyperbolicity (CoarseGeometryOfGroupsDictionary); the Gromov
+boundary and its ray model (GromovHyperbolicGroups); topological graphs of spaces and their total spaces
+(GraphsOfSpaces); graphs of groups and Bass–Serre trees (FreeGroupsAndLimitGroups); Jacobi fields and the
+Rauch comparison theorem (RiemannianGeometry); normal and strong-convexity radii (SmoothBundlesConnections);
+cubical hierarchies (CubicalHierarchiesAndCombination).
 
 Not treated here: lower curvature bounds and Alexandrov spaces (OptimalTransport §8.1,
-CollapsingWithCurvatureBoundedBelow); the comparison geometry of Riemannian manifolds (RiemannianGeometry);
+CollapsingWithCurvatureBoundedBelow); Riemannian comparison geometry beyond §6.5 (RiemannianGeometry);
+orbifolds and Riemannian foliations (BH III.G.1, the other applications of III.G.2.15);
 cube-complex combinatorics such as hyperplanes and Sageev's construction (CATZeroCubeComplexes); the Tits metric
 and visibility spaces (BH II.9); symmetric spaces (BH II.10, RealSemisimpleLieGroups); quasi-isometries and the
 Švarc–Milnor lemma (CoarseGeometryOfGroupsDictionary, GromovHyperbolicGroups).
@@ -1339,12 +1662,15 @@ and visibility spaces (BH II.9); symmetric spaces (BH II.10, RealSemisimpleLieGr
 - `InnerProductGeometry.angle`, `EuclideanGeometry.law_cos`; §§1.1–1.2, 2.1.
 - `Filter.limsup`, `nhdsWithin`; §2.1. `UniformSpace.Completion`, `SeparationQuotient`; §2.2.
 - `IsCoveringMap`, `IsCoveringMap.liftPath`, `IsCoveringMap.existsUnique_continuousMap_lifts`,
-  `SemilocallySimplyConnectedSpace`, `eVariationOn`; §§6.1, 7.1.
-- `SimplyConnectedSpace`, `ContractibleSpace`, `FundamentalGroup.map`, `Path.Homotopic`; Layers 6–7.
+  `eVariationOn`; §§6.1, 7.1.
+- `SimplyConnectedSpace`, `ContractibleSpace`, `FundamentalGroup.map`, `Path.Homotopic`; Layers 6–7, 14.
+- `Manifold.riemannianEDist`, `EMetricSpace.ofRiemannianMetric`; §6.5.
+- `ContinuousMap.HomotopyEquiv`; §8.3.
 - `WithLp`, `EuclideanSpace`; §§5.2, 10.2, 11.1, 13.3–13.4.
 - `IsometryEquiv`, `IsIsometricSMul`, `IsIsometricVAdd`, `MulAction`, `AddAction`; Layers 10–13.
-- `TopologicalSpace.mkOfNhds`, `CompactSpace`; §12.2.
-- `PresentedGroup`, `MonoidHom`, `MulAut.conj`; Layer 14.
+- `TopologicalSpace.mkOfNhds`, `CompactSpace`; §§12.2, 13.3.
+- `PresentedGroup`, `MonoidHom`, `MulAut.conj`, `CategoryTheory.Groupoid`, `IsLocalHomeomorph`,
+  `FundamentalGroupoid`; Layer 14.
 
 ### From Tau Ceti
 
@@ -1354,8 +1680,13 @@ and visibility spaces (BH II.9); symmetric spaces (BH II.10, RealSemisimpleLieGr
 - `TauCeti/Topology/MetricSpace/Intrinsic/Basic.lean`: `TauCeti.intrinsicEDist`; §6.1.
 - `TauCeti/AlgebraicTopology/UniversalCover/*.lean`: `TauCeti.UniversalCover`, `TauCeti.UniversalCover.proj`,
   `TauCeti.UniversalCover.isCoveringMap`, `TauCeti.UniversalCover.simplyConnectedSpace`; Layers 6–7.
-- `TauCeti.PoincareDisc`; a Check of §10.1.
-- `AbstractSimplicialComplex`; §14.1.
+- `TauCeti/AlgebraicTopology/SemilocallySimplyConnected/Basic.lean`:
+  `TauCeti.SemilocallySimplyConnectedSpace`; §6.1.
+- `TauCeti/Geometry/Manifold/Riemannian/Geodesic/Gauss/Basic.lean`:
+  `TauCeti.Manifold.inner_mfderiv_riemannianExp_radial`; and
+  `TauCeti/Geometry/Manifold/Riemannian/Jacobi/Exponential/Basic.lean`:
+  `TauCeti.Manifold.IsJacobiFieldOn.eq_mfderiv_riemannianExp`; and
+  `TauCeti/Analysis/SpecialFunctions/Trigonometric/Curvature/Basic.lean`: `TauCeti.curvatureSine`; §6.5.
 
 ### From TauCetiRoadmap.CATZeroSpaces
 
@@ -1369,9 +1700,13 @@ and visibility spaces (BH II.9); symmetric spaces (BH II.10, RealSemisimpleLieGr
 This roadmap is TauCetiRoadmap pull request 6414 while it is unmerged.
 
 - §1.1 model spaces M_κⁿ and their segments; §1.2 convex cells; §§2.1–2.2 polyhedral complexes and the string
-  pseudometric; §§3.1–3.2 complexes of simplices and barycentric subdivision; §3.4 flag complexes; §4.1 cube
-  complexes; §5.1 links of cells; §5.2 vertex links of cube complexes; §§7.1–7.3 nonpositively curved and
-  CAT(0) cube complexes and the ℓ² metric; §9.2 Salvetti complexes (Examples of Layer 9).
+  pseudometric; §§3.1–3.2 complexes of simplices, simplicial complexes, vertex schemes and barycentric
+  subdivision; §3.4 flag complexes and full subcomplexes; §4.1 cube complexes; §5.1 links of cells; §5.2 vertex
+  links of cube complexes; §6.3 combinatorial maps, immersions and (combinatorial) local isometries of cube
+  complexes; §§7.1–7.3 nonpositively curved and CAT(0) cube complexes and the ℓ² metric; §9.2 Salvetti
+  complexes (Examples of Layer 9). The polar form of the model exponential map (§5.1), the local cone
+  structure of complexes (§8.1) and the comparison of combinatorial and metric local isometries (§9.4) are
+  targets here, not statements of that roadmap.
 
 ### From TauCetiRoadmap.LengthSpacesAndPointedLimitsDictionary
 
@@ -1386,8 +1721,10 @@ This roadmap is TauCetiRoadmap pull request 6314 while it is unmerged.
 
 ### From TauCetiRoadmap.GromovHyperbolicGroups
 
-- §4.1 compactness of the bordification and the ray model of the Gromov boundary: §12.3. Layer 2
-  (hyperbolic spaces): §11.3.
+- §4.1, for proper geodesic hyperbolic spaces: compactness of the bordification, the bijection from
+  asymptote classes of rays to the Gromov boundary, and the agreement of the topology `T_{x,k}` of
+  fellow-travelling rays with the Gromov topology (Druțu–Kapovich, Lemma 11.103 and Theorem 11.104): §12.3.
+  Layer 2 (hyperbolic spaces and their slim triangles): §11.3.
 
 ### From TauCetiRoadmap.ContinuumRandomTrees
 
@@ -1395,8 +1732,21 @@ This roadmap is TauCetiRoadmap pull request 6314 while it is unmerged.
 
 ### From TauCetiRoadmap.GraphsOfSpaces
 
-- Layer 2 (graphs of spaces and total spaces), §5.1 (injectivity), §5.3 (the universal cover as a tree of
-  spaces): §13.3.
+- §2.1 (graphs of spaces `GraphOfSpaces Γ` over Serre graphs, with edge maps `α_e`, `ω_e`), §2.2 (the
+  topological total space `TotalSpace 𝕏` and its gluing relations), §5.1 (injectivity of vertex and edge
+  groups), §5.3 (the universal cover as a tree of spaces): §13.3. The metric total space of §13.3 is defined
+  here from the same data.
+
+### From TauCetiRoadmap.RiemannianGeometry
+
+- R2.1 (Jacobi fields along geodesics and the differential of the exponential map) and R4.1 (the Rauch
+  comparison theorem `rauch_norm_ge_of_sectional_le` under `K ≤ κ`, with the model sine
+  `TauCeti.curvatureSine`): §6.5.
+
+### From TauCetiRoadmap.SmoothBundlesConnections
+
+- B6.0 (uniform normal and strong-convexity radii on compact sets for a given Riemannian metric, and the
+  variable-base inverse function theorem for the exponential map): §6.5.
 
 ### From TauCetiRoadmap.FreeGroupsAndLimitGroups
 

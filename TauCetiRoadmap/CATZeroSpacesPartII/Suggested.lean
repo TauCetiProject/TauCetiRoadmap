@@ -20,8 +20,9 @@ type is needed to state comparison.
 The theorems of Layers 8, 9, 13 and 14 (Bridson's theorem, the link condition, Gromov's flag
 condition, gluing and complexes of groups) are stated in the README against the model spaces,
 polyhedral complexes, cube complexes and links of PolyhedralAndCubicalComplexesDictionary, which
-have no implementation at the pins, and against glued spaces and scwols built in Layers 13 and 14;
-they are not stated here.
+have no implementation at the pins, and against glued spaces, scwols and étale groupoids built in
+Layers 13 and 14; they are not stated here. Nor are the Riemannian statements of §6.5, which are
+read against the sectional-curvature and Rauch statements of RiemannianGeometry.
 -/
 
 noncomputable section
