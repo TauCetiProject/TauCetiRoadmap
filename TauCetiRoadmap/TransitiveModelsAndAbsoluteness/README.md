@@ -846,7 +846,11 @@ This roadmap owns:
 - reflection for cumulative hierarchies, the elementary levels of the universe, and elementary
   substructures of `H_θ` (Layer 3);
 - the transitive collapse of a set-like well-founded relation on a type of any universe, with its
-  uniqueness and rigidity statements, and the collapse of classes of sets (Layer 4);
+  uniqueness and rigidity statements, and the collapse of classes of sets (Layer 4). The
+  AdmissibleSets roadmap of https://github.com/TauCetiProject/TauCetiRoadmap/pull/6756 states the
+  collapse of a well-founded extensional relation on a `Small.{0}` type into `ZFSet.{0}` in its
+  §1.6. That is the case `u = 0` of §4.1, and when both are in the repository the two are
+  reconciled: the more general statement is the one owned, and the other is derived from it;
 - elementary embeddings between transitive classes: preservation, critical points, embeddings of
   the universe, and direct limits (Layer 5).
 
