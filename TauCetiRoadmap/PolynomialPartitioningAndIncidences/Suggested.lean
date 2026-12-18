@@ -32,11 +32,6 @@ def negSet {n : ℕ} (f : MvPolynomial (Fin n) ℝ) : Set (Fin n → ℝ) := {x 
 /-- 1.1 The zero set of a real polynomial. -/
 def zeroSet {n : ℕ} (f : MvPolynomial (Fin n) ℝ) : Set (Fin n → ℝ) := {x | eval x f = 0}
 
-/-- 1.1 The zero set of a nonzero real polynomial has Lebesgue measure zero. -/
-theorem volume_zeroSet {n : ℕ} {f : MvPolynomial (Fin n) ℝ} (hf : f ≠ 0) :
-    volume (zeroSet f) = 0 := by
-  sorry
-
 /-- 1.2 A polynomial bisects a measure when each open side carries at most half of it. -/
 def Bisects {n : ℕ} (f : MvPolynomial (Fin n) ℝ) (μ : Measure (Fin n → ℝ)) : Prop :=
   2 * μ (posSet f) ≤ μ Set.univ ∧ 2 * μ (negSet f) ≤ μ Set.univ
