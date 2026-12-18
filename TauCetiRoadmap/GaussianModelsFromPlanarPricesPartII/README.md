@@ -332,7 +332,7 @@ Route detail: steps 1 and 2 and the hull comparison of step 3 are complete: copy
 **Checks.**
 
 - *The pair value of (chain).* For x₀ = x₁ = x, 1.4(a) at y = 1 and heights 0 gives r(((zero, 0)), ((x, 0)), (1)) = exp(‖x‖²/2). For the one-step path F(π_({0})) of EntropyProfilesAndGaussianModels 4.2, ‖x‖² = log 2 and the value is 2^(1/2) ≈ 1.414.
-- *The exact computation behind step 3.* For x₀ = x₁ = x and heights 0, the pair contraction value at stage j is, by base 9.4, Σ_r ((1 + Δ_r²·w_j²)^(1/2) − 1)/2·log n_r(j) with Δ_r = 0, that is 0, and e_1 = 1 = exp(d_I(x, x)²/2), as (chain) requires.
+- *The exact computation behind step 3.* For x₀ = x₁ = x and heights 0, the pair contraction value at stage j is, by base 9.4 and the cancellation of the constants in the route of base 9.5, Σ_r ((1 + Δ_r²·w_j²)^(1/2) − 1)/2·log n_r(j) with Δ_r = ξ_(0,r) − ξ_(1,r) = 0, that is 0, and e_1 = 1 = exp(d_I(x, x)²/2), as (chain) requires.
 - *(add) at x′ = zero.* Then β = 0, x + x′ = x, and the chart says that x·y and (x + zero)·y have the same values.
 
 ### Examples
