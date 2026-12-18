@@ -21,7 +21,9 @@ Design choices made explicit here:
   `Finset.range ⌈X⌉₊`;
 * uniform bounds quantify their constants before the uniform parameters;
 * the hypotheses of Layer 3 are propositions with real bodies about a `ComparisonFamily`, and
-  `o(M/log X)` is `Asymptotics.IsLittleO` along the filter of the family.
+  `o(M/log X)` is `Asymptotics.IsLittleO` along the filter of the family;
+* the sifted sums of Layer 3 are those of the family's weight `w = a − ρ b`, taken as the
+  finitely supported complex weight `weightFinsupp`.
 -/
 
 @[expose] public section
@@ -204,6 +206,23 @@ def mass (i : ι) : ℝ := F.ρ i * F.X i
 def weight (i : ι) (n : ℕ) : ℝ :=
   F.a i n - if 1 ≤ n ∧ (n : ℝ) < F.X i ∧ n.Coprime F.P then F.ρ i else 0
 
+/-- The weight `w = a − ρ b` as a finitely supported complex weight, the form in which sifted sums
+take it (3.4): it vanishes off `[1, X)`. -/
+def weightFinsupp (i : ι) : ℕ →₀ ℂ :=
+  Finsupp.onFinset (Finset.range ⌈F.X i⌉₊) (fun n => (F.weight i n : ℂ)) (by
+    intro n hn
+    by_contra h
+    simp only [Finset.mem_range, not_lt, Nat.ceil_le] at h
+    apply hn
+    have ha : F.a i n = 0 := by
+      by_contra ha'
+      have := (F.a_support i n ha').2.1
+      linarith
+    simp only [weight, ha, zero_sub, Complex.ofReal_neg, neg_eq_zero, Complex.ofReal_eq_zero,
+      ite_eq_right_iff, and_imp]
+    intro _ h2
+    linarith)
+
 /-- Hypothesis (S), sparsity at small scales (3.1). -/
 def Sparse : Prop :=
   ∃ c > 0, ∃ C : ℝ, ∀ᶠ i in F.l, ∀ Y : ℝ, 1 ≤ Y → Y ≤ F.X i →
@@ -217,7 +236,7 @@ def TypeI (γ : ℝ) : Prop :=
         - F.ρ i * F.P.totient * F.X i / (F.P * q)|
       ≤ C * F.mass i * Real.log (F.X i) ^ (-A : ℝ)
 
-/-- Hypothesis (II_{α₁,α₂}), Type II information for prime-factorisation patterns (3.1). Here
+/-- Hypothesis `(II_{α₁,α₂})`, Type II information for prime-factorisation patterns (3.1). Here
 `ℓ = k + 1`. -/
 def TypeII (α₁ α₂ : ℝ) : Prop :=
   ∀ η > 0, ∀ k : ℕ, 1 ≤ k → (k + 1 : ℝ) ≤ 2 / η → ∀ A > 0, ∃ C : ℝ, ∀ᶠ i in F.l,
@@ -228,6 +247,40 @@ def TypeII (α₁ α₂ : ℝ) : Prop :=
           primePatternWeight (F.X i)
             (patternBox η (1 / Real.log (Real.log (F.X i))) t) n|
         ≤ C * F.mass i * Real.log (F.X i) ^ (-A : ℝ)
+
+/-- Type II terms (3.4): for `ℓ ≥ 1` (forced by `j : Fin ℓ`), `η > 0`, `I ⊆ {1, …, ℓ}` and
+`j ∈ {1, …, ℓ}`, the sum of `S(w; p₁⋯p_ℓ, p_j)` over the primes `X^η ≤ p₁ ≤ ⋯ ≤ p_ℓ` with
+`p₁⋯p_ℓ p_j ≤ X`, `∏_{i∈I} p_i ∈ [X^{β₁}, X^{β₂}]` and `L(log p₁/log X, …) ≥ 0` for every `L ∈ ℒ`
+is `o(M/log X)`, where `[β₁, β₂]` is `[θ₁, θ₂]` or `[1 − θ₂, 1 − θ₁]` (Maynard 2019, Lemma 7.3). -/
+theorem sum_siftedSum_typeII_isLittleO {γ α₁ α₂ θ₁ θ₂ β₁ β₂ η : ℝ} (h₁ : α₁ < θ₁)
+    (h₁₂ : θ₁ < θ₂) (h₂ : θ₂ < α₂) (hγ : 0 < γ) (hη : 0 < η)
+    (hβ : (β₁ = θ₁ ∧ β₂ = θ₂) ∨ (β₁ = 1 - θ₂ ∧ β₂ = 1 - θ₁)) (hS : F.Sparse) (hI : F.TypeI γ)
+    (hII : F.TypeII α₁ α₂) (ℓ : ℕ) (L : Finset ((Fin ℓ → ℝ) →ᵃ[ℝ] ℝ)) (I : Finset (Fin ℓ))
+    (j : Fin ℓ) :
+    (fun i => ∑ p ∈ (Fintype.piFinset fun _ : Fin ℓ => Finset.range ⌈F.X i⌉₊).filter
+        (fun p : Fin ℓ → ℕ => (∀ k, (p k).Prime ∧ F.X i ^ η ≤ (p k : ℝ)) ∧ Monotone p ∧
+          (∏ k, (p k : ℝ)) * p j ≤ F.X i ∧
+          (∏ k ∈ I, (p k : ℝ)) ∈ Set.Icc (F.X i ^ β₁) (F.X i ^ β₂) ∧
+          ∀ f ∈ L, 0 ≤ f (fun k => Real.log (p k) / Real.log (F.X i))),
+        siftedSum (F.weightFinsupp i) (∏ k, p k) (p j))
+      =o[F.l] fun i => F.mass i / Real.log (F.X i) := by
+  sorry
+
+/-- Sieve asymptotic terms (3.4): if moreover `θ₂ ≤ 1/2`, `2θ₂ ≤ 3θ₁` and `γ > 1 − θ₁`, then with
+`θ = θ₂ − θ₁` the sum of `S(w; p₁⋯p_ℓ, X^θ)` over the primes `X^θ ≤ p₁ ≤ ⋯ ≤ p_ℓ` with
+`p₁⋯p_ℓ ≤ X^{1−θ₁}` and `L(log p₁/log X, …) ≥ 0` for every `L ∈ ℒ` is `o(M/log X)`; for `ℓ = 0`
+it is `S(w; 1, X^θ)` (Maynard 2019, Proposition 6.1). -/
+theorem sum_siftedSum_isLittleO {γ α₁ α₂ θ₁ θ₂ : ℝ} (h₁ : α₁ < θ₁) (h₁₂ : θ₁ < θ₂)
+    (h₂ : θ₂ < α₂) (hθ₂ : θ₂ ≤ 1 / 2) (hθ : 2 * θ₂ ≤ 3 * θ₁) (hγ : 1 - θ₁ < γ)
+    (hS : F.Sparse) (hI : F.TypeI γ) (hII : F.TypeII α₁ α₂) (ℓ : ℕ)
+    (L : Finset ((Fin ℓ → ℝ) →ᵃ[ℝ] ℝ)) :
+    (fun i => ∑ p ∈ (Fintype.piFinset fun _ : Fin ℓ => Finset.range ⌈F.X i⌉₊).filter
+        (fun p : Fin ℓ → ℕ => (∀ k, (p k).Prime ∧ F.X i ^ (θ₂ - θ₁) ≤ (p k : ℝ)) ∧
+          Monotone p ∧ (∏ k, (p k : ℝ)) ≤ F.X i ^ (1 - θ₁) ∧
+          ∀ f ∈ L, 0 ≤ f (fun k => Real.log (p k) / Real.log (F.X i))),
+        siftedSum (F.weightFinsupp i) (∏ k, p k) (F.X i ^ (θ₂ - θ₁)))
+      =o[F.l] fun i => F.mass i / Real.log (F.X i) := by
+  sorry
 
 /-- The asymptotic comparison theorem for primes (3.5): with Type I level beyond `2/3` and Type II
 information on an interval containing `[1/3, 1/2]` in its interior, the primes weighted by `a`
@@ -247,6 +300,29 @@ theorem sum_primes_le {γ α₁ α₂ θ₁ θ₂ : ℝ} (h₁ : α₁ < θ₁) 
     ∃ C : ℝ, ∀ᶠ i in F.l,
       ∑ p ∈ Finset.range ⌈F.X i⌉₊ with p.Prime, F.a i p
         ≤ C * F.mass i / Real.log (F.X i) := by
+  sorry
+
+/-- The lower bound for discarded terms (3.5), for every comparison family. Let `ℓ ≥ 1` and
+`η > 0`, let `D ⊆ {u : u_j ≥ η, u₁ + ⋯ + u_ℓ ≤ 1 − η}` be a finite union of closed convex
+polytopes, each the solution set of finitely many inequalities `L ≥ 0` with `L` affine, and let
+`g` be continuous on `D` with `η ≤ g(u) ≤ 1 − (u₁ + ⋯ + u_ℓ)`, with equality on the right only on
+a null set. Then for every `ε > 0`, eventually, every sum of `S(w; p₁⋯p_ℓ, X^{g(u)})` over a set
+of prime tuples with `u = (log p_j/log X)_j ∈ D` is at least
+`−(∫_D ω((1 − u₁ − ⋯ − u_ℓ)/g(u)) du/(u₁⋯u_ℓ g(u)) + ε) M/log X`. -/
+theorem sum_siftedSum_ge_neg_integral {ℓ : ℕ} (hℓ : 1 ≤ ℓ) {η : ℝ} (hη : 0 < η)
+    (𝓛 : Finset (Finset ((Fin ℓ → ℝ) →ᵃ[ℝ] ℝ))) (D : Set (Fin ℓ → ℝ))
+    (hD : D = ⋃ L ∈ 𝓛, {u | ∀ f ∈ L, 0 ≤ f u})
+    (hDη : ∀ u ∈ D, (∀ j, η ≤ u j) ∧ ∑ j, u j ≤ 1 - η) (g : (Fin ℓ → ℝ) → ℝ)
+    (hg : ContinuousOn g D) (hgη : ∀ u ∈ D, η ≤ g u) (hg₁ : ∀ u ∈ D, g u ≤ 1 - ∑ j, u j)
+    (hg₀ : MeasureTheory.volume {u | u ∈ D ∧ g u = 1 - ∑ j, u j} = 0) :
+    ∀ ε > 0, ∀ᶠ i in F.l,
+      ∀ T ⊆ (Fintype.piFinset fun _ : Fin ℓ => Finset.range ⌈F.X i⌉₊).filter
+          (fun p : Fin ℓ → ℕ =>
+            (∀ j, (p j).Prime) ∧ (fun j => Real.log (p j) / Real.log (F.X i)) ∈ D),
+        -((∫ u in D, buchstab ((1 - ∑ j, u j) / g u) / ((∏ j, u j) * g u)) + ε) *
+            (F.mass i / Real.log (F.X i))
+          ≤ ∑ p ∈ T, (siftedSum (F.weightFinsupp i) (∏ j, p j)
+              (F.X i ^ g (fun j => Real.log (p j) / Real.log (F.X i)))).re := by
   sorry
 
 end ComparisonFamily

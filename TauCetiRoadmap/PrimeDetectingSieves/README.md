@@ -23,9 +23,10 @@ bounds `|w|` on its support `[1, x]`. The asymptotic comparison theorem: for a f
 prescribed pattern of prime factors having a subproduct in `[X^{θ₁}, X^{θ₂}]`, every Buchstab term
 `S(w; p₁⋯p_ℓ, z)` whose variables lie in the ranges reached by these estimates is `o(M/log X)` on
 average over prime tuples in a polytope; consequently the primes weighted by `a` have the expected
-count when the Type II interval contains `[1/3, 1/2]` in its interior and `γ > 2/3`, and in general
-are bounded below by the expected count times one minus an integral of `ω` over the region of
-discarded terms.
+count when the Type II interval contains `[1/3, 1/2]` in its interior and `γ > 2/3`, and, for any
+Buchstab decomposition of `S(w; 1, X^{1/2})` whose remaining terms enter with a positive sign and
+are discarded, are bounded below by the expected count times one minus the sum of the integrals of
+`ω` over the regions of the discarded terms.
 
 SieveMethodsAndPrimePatterns supplies Brun's fundamental estimate, used for the small primes, and
 owns Vaughan's identity. AnalyticNumberTheoryPartI supplies the prime number theorem with a
@@ -44,14 +45,15 @@ comparison theorem for prime-factorisation patterns and its consequences for pri
 1. **Weights.** A weight is a function `w : ℕ → ℂ` (real-valued in Layer 3) with finite support and
    `w(0) = 0`; in Lean it is a `ℕ →₀ ℂ`. "Supported in `[1, x]`" means `w(n) = 0` unless
    `1 ≤ n ≤ x`. Every sum over `n` without a stated range is over the support and is finite.
-2. **Rough numbers.** For a real `z`, a natural number `n` is *`z`-rough* if `n ≥ 1` and every prime
-   `p` dividing `n` satisfies `p ≥ z`. The number `1` is `z`-rough for every `z`, and every `n ≥ 1`
-   is `z`-rough for `z ≤ 2`. This is not Mathlib's `Nat.roughNumbersUpTo`, which collects the
-   numbers that are not smooth, that is, that have at least one large prime factor (§0.1, Checks).
+2. **Rough numbers.** For a real `z`, a natural number `n` is *`z`-rough* (`IsRough z n`) if
+   `n ≥ 1` and every prime `p` dividing `n` satisfies `p ≥ z`. The number `1` is `z`-rough for every
+   `z`, and every `n ≥ 1` is `z`-rough for `z ≤ 2`. This is not Mathlib's `Nat.roughNumbersUpTo`,
+   which collects the numbers that are not smooth, that is, that have at least one large prime
+   factor (§0.1, Checks).
 3. **Sifted sums.** `S(w; d, z) = ∑ w(dn)` over the `z`-rough `n`, for `d ≥ 1`. For a finite set
    `𝒜` of positive integers and `w = 1_𝒜` this is the number of `a ∈ 𝒜` divisible by `d` with `a/d`
    `z`-rough, written `S(𝒜_d, z)` in the literature. Sources that sift by `p > z` or by
-   `gcd(n, ∏_{p<z} p) = 1` differ from this convention only at `p = z`; the identities of Layer 0
+   `gcd(n, ∏_{p≤z} p) = 1` differ from this convention only at `p = z`; the identities of Layer 0
    are exact in the convention here.
 4. **Sequences.** A sequence `a : ℕ → ℂ` is *1-bounded* if `|a(n)| ≤ 1` for all `n`. Type I and
    Type II information is always a hypothesis written out as an inequality quantified over all
@@ -67,9 +69,8 @@ comparison theorem for prime-factorisation patterns and its consequences for pri
    non-strict affine inequalities. `𝒬_ℓ(η) = {e ∈ ℝ^ℓ : η ≤ e₁ ≤ ⋯ ≤ e_ℓ, e₁ + ⋯ + e_ℓ = 1}`.
 8. **Names.** The declarations of [`Suggested.lean`](Suggested.lean) live in
    `TauCetiRoadmap.PrimeDetectingSieves`. That file declares the definitions and the headline
-   theorems; a backticked theorem name that it does not declare is the suggested name of a target
-   stated here in prose. The suggested home in Tau Ceti is
-   `TauCeti/NumberTheory/PrimeDetectingSieve/`.
+   theorems; the other targets are stated here in prose, without Lean names. The suggested home
+   in Tau Ceti is `TauCeti/NumberTheory/PrimeDetectingSieve/`.
 
 ## Layer 0: sifted sums and combinatorial identities
 
@@ -84,7 +85,7 @@ in the support of `w` with `d ∣ m` and `m/d` `z`-rough. Prove:
 - Monotonicity: for `w ≥ 0` and `z₁ ≤ z₂`, `S(w; d, z₂) ≤ S(w; d, z₁)`.
 - Legendre's identity (`siftedSum_eq_sum_moebius`): `S(w; d, z) = ∑_{e ∣ P(z)} μ(e) ∑_n w(den)`,
   where `P(z)` is the product of the primes `p < z`.
-- Primes: if `w` is supported in `[1, x]` and `z² > x`, then
+- Primes: if `w` is supported in `[1, x]` and `z > √x`, then
   `S(w; 1, z) = w(1) + ∑_{p ≥ z} w(p)`, the sum over primes.
 
 *Needs:* Mathlib `Finsupp`, `Nat.Prime`, `ArithmeticFunction.moebius`, `Nat.primesBelow`.
@@ -94,8 +95,9 @@ in the support of `w` with `d ∣ m` and `m/d` `z`-rough. Prove:
 - For `w = 1_{[1,30]}`: `S(w; 1, 2) = 30`, `S(w; 1, 3) = 15`, `S(w; 1, 5) = 10`, and
   `S(w; 1, 6) = 8`, from `n = 1, 7, 11, 13, 17, 19, 23, 29`.
 - The number `6` is not `3`-rough, since `2 ∣ 6`, but `6 ∈ Nat.roughNumbersUpTo 6 3`, since `6` is
-  not `3`-smooth. A sifted sum defined with Mathlib's set would give `S(1_{[1,6]}; 1, 3) = 4` in
-  place of `3`.
+  not `3`-smooth; and `1` is `3`-rough but `3`-smooth. So `Nat.roughNumbersUpTo 10 3` is
+  `{3, 5, 6, 7, 9, 10}`, with `6` elements, while the `3`-rough `n ≤ 10` are `1, 3, 5, 7, 9`: a
+  sifted sum defined with Mathlib's set would give `S(1_{[1,10]}; 1, 3) = 6` in place of `5`.
 - `S(1_{[1,30]}; 5, 5) = 2`, from `5·1` and `5·5`; with the convention `p > z` it would be `1`.
 
 ### 0.2 Buchstab's identity
@@ -120,8 +122,9 @@ levels `z₁ ≤ p_i`.
 
 ### 0.3 Heath-Brown's identity
 
-For a natural number `z` let `μ_z` be the arithmetic function with `μ_z(n) = μ(n)` for `n ≤ z` and
-`0` otherwise. Prove `heathBrown_identity`: for natural numbers `K ≥ 1`, `z` and `1 ≤ n ≤ z^K`,
+For a natural number `z` let `μ_z` (`truncMoebius z`) be the arithmetic function with
+`μ_z(n) = μ(n)` for `n ≤ z` and `0` otherwise. Prove `heathBrown_identity`: for natural numbers
+`K ≥ 1`, `z` and `1 ≤ n ≤ z^K`,
 
 ```text
 Λ(n) = ∑_{j=1}^{K} (−1)^{j−1} C(K, j) (μ_z^{*j} * ζ^{*(j−1)} * log)(n),
@@ -199,12 +202,13 @@ by the number of `y`-rough `m ≤ x/y`, so that
 0 ≤ S(1_{[1,x]}; 1, y) − Φ(x, y) ≤ x/y        (x ≥ 1, y ≥ 2).
 ```
 
-For reals `y ≥ 2` and `u ≥ 1` put `μ_y(u) = ∫₁^u y^{t−u} ω(t) dt`. Prove:
+For reals `y ≥ 2` and `u ≥ 1` put `μ_y(u) = ∫₁^u y^{t−u} ω(t) dt` (`buchstabMu y u`). Prove:
 
 - `roughCount_sub_mu_le` (de Bruijn's estimate): there is an absolute constant `C` such that
   `|Φ(x, y) − μ_y(u) x| ≤ C x/(log y)³` for all reals `2 ≤ y ≤ x`, with `u = log x/log y`.
-- `mu_eq`: `μ_y(u) log y = ω(u) − y^{1−u} − ∫₁^u y^{t−u} ω′(t) dt` for `u ≥ 1`, where `ω′` is the
-  derivative of `ω` off the points `1` and `2` (§1.1); and `|ω′(t)| ≤ 1` for `t > 1`, `t ≠ 2`.
+- Integration by parts: `μ_y(u) log y = ω(u) − y^{1−u} − ∫₁^u y^{t−u} ω′(t) dt` for `u ≥ 1`,
+  where `ω′` is the derivative of `ω` off the points `1` and `2` (§1.1); and `|ω′(t)| ≤ 1` for
+  `t > 1`, `t ≠ 2`.
   Route: integrate by parts on `[1, 2]` and on `[2, u]`, `ω` being continuous on `[1, ∞)` and `C¹`
   on `[1, 2]` and on `[2, ∞)`; `|ω′| ≤ 1` on `(1, 2)` from `ω = 1/u`, and on `(2, ∞)` from
   `u ω′(u) = ω(u − 1) − ω(u)` and `0 ≤ ω ≤ 1`.
@@ -219,13 +223,17 @@ For reals `y ≥ 2` and `u ≥ 1` put `μ_y(u) = ∫₁^u y^{t−u} ω(t) dt`. P
 
 Route for de Bruijn's estimate (de Bruijn 1950; Fan 2023, Section 3, which carries out de Bruijn's
 argument for a general error function `R` and makes every constant explicit). Fan's argument
-assumes `|π(z) − li(z)| ≤ z R(z)/log z` for `z ≥ y₀`, with `R` positive, decreasing, `R(z) ≫ 1/z`
-and `R(z) → 0`, and gives `|Φ(x, y) − μ_y(u) x| ≪ x R(y)/log y` uniformly for `x ≥ y ≥ y₀`
-(Fan 2023, equation (1.6) and Section 3). Take `R(z) = (log z)^{−2}`, which the prime number
-theorem with error `O(z (log z)^{−3})` provides; the range `2 ≤ y < y₀` is covered by
+assumes, for `z ≥ y₀`, `|π(z) − li(z)| ≤ z R(z)/log z` and
+`∫_z^∞ |π(t) − li(t)| t^{−2} dt ≤ C₀ R(z)` (Fan 2023, (1.4) and (1.5)), with `R` positive,
+decreasing, `R(z) ≫ 1/z` and `R(z) → 0`, and gives `|Φ(x, y) − μ_y(u) x| ≪ x R(y)/log y`
+uniformly for `x ≥ y ≥ y₀` (Fan 2023, equation (1.6) and Section 3). Take `R(z) = (log z)^{−2}`,
+which the prime number theorem with error `O(z (log z)^{−4})` provides for `z ≥ y₀` with `y₀`
+large; the second assumption then follows from the first with `C₀ = 1/2`, since
+`∫_z^∞ dt/(t (log t)³) = 1/(2 (log z)²)`. The range `2 ≤ y < y₀` is covered by
 `Φ(x, y) ≤ x` and `μ_y(u) ≤ 1/log y`. In Fan's Corollary 1.2 the same argument with the
-de la Vallée Poussin error term gives `|Φ(x, y) − μ_y(u) x| < 4.434084 x (log y)^{−3/4}
-exp(−(log y/6.315)^{1/2})` uniformly for `x ≥ y ≥ 2`, which is a stronger form of the first item.
+de la Vallée Poussin error term gives
+`|Φ(x, y) − μ_y(u) x| < 4.434084 x (log y)^{−3/4} exp(−(log y/6.315)^{1/2})` uniformly for
+`x ≥ y ≥ 2`, which is a stronger form of the first item.
 The steps: with `Q(y) = ∏_{p≤y} (1 − 1/p)`, the prime number theorem and Mertens's third theorem
 give `Q(z) log z/(Q(y) log y) = 1 + O(R(y))` for `z ≥ y ≥ y₀` and
 `Q(y) = e^{−γ}(1 + O(R(y)))/log y` (Fan 2023, (3.3) to (3.6)). Put `ψ(x, y) = Φ(x, y)/(x Q(y))`
@@ -254,8 +262,8 @@ two conventions) becomes an integral equation for `ψ` against the measure `dH_y
 ### 1.3 Sums over prime tuples
 
 Fix `ℓ ≥ 1`, `η > 0`, a set `𝒫 ⊆ ℝ^ℓ` that is a finite union of closed convex polytopes contained
-in `{u : u_j ≥ η for all j, u₁ + ⋯ + u_ℓ ≤ 1 − η}`, and a continuous `F : 𝒫 → ℝ`. Prove
-`tendsto_sum_primeTuples`: as `X → ∞`,
+in `{u : u_j ≥ η for all j, u₁ + ⋯ + u_ℓ ≤ 1 − η}`, and a continuous `F : 𝒫 → ℝ`. Prove that,
+as `X → ∞`,
 
 ```text
 ∑ F(log p₁/log X, …, log p_ℓ/log X)/(p₁⋯p_ℓ)  ⟶  ∫_𝒫 F(u) du/(u₁⋯u_ℓ),
@@ -266,7 +274,7 @@ replaced by its interior or by any set between the two. Route: the prime number 
 summation in each variable; the boundary of `𝒫` has measure zero.
 
 Let in addition `g : 𝒫 → ℝ` be continuous with `η ≤ g(u) ≤ 1 − (u₁ + ⋯ + u_ℓ)` on `𝒫`, with
-equality on the right only on a set of measure zero. Prove `tendsto_sum_roughCount`: as `X → ∞`,
+equality on the right only on a set of measure zero. Prove that, as `X → ∞`,
 
 ```text
 (log X/X) ∑ Φ′(X/(p₁⋯p_ℓ), X^{g(u)})  ⟶  ∫_𝒫 ω((1 − u₁ − ⋯ − u_ℓ)/g(u)) du/(u₁⋯u_ℓ g(u)),
@@ -292,7 +300,7 @@ the main term, which tends to `0` off the exceptional set.
 
 ### 1.4 The limit of the Buchstab function
 
-Prove `tendsto_buchstab`: `ω(u) → e^{−γ}` as `u → ∞`, with `γ` Euler's constant, and more
+Prove that `ω(u) → e^{−γ}` as `u → ∞`, with `γ` Euler's constant, and more
 precisely `|ω(u) − e^{−γ}| ≤ C e^{−u}` for `u ≥ 1`, with an absolute constant `C`. Route: fix `u`
 and let `x → ∞` with `y = x^{1/u}`. By §1.2, `S(1_{[1,x]}; 1, y) = (ω(u) + o(1)) u x/log x`. By
 Brun's fundamental estimate for the integers up to `x` sifted by the primes below `y`, with level
@@ -331,11 +339,12 @@ For a set `𝓜` of positive integers, *Type II information `Y` on `𝓜`* is th
 the hypothesis that `|∑_{m ∈ 𝓜} a(m) ∑_n w(mn)| ≤ Y` for every 1-bounded `a`. Type II information
 on `𝓜` implies Type I information on `𝓜` (take `b = 1`).
 
-Prove `sineKernel_approx`: for reals `γ`, `ρ > 0` and `T > 0` with `|γ| ≠ ρ`,
+Prove the sine-kernel approximation: for reals `γ`, `ρ > 0` and `T > 0` with `|γ| ≠ ρ`,
 `|∫_{−T}^{T} e^{iγt} sin(ρt)/(πt) dt − 1_{|γ|<ρ}| ≤ 4/(πT ||γ| − ρ|)`, and, when `ρT ≥ 1`,
 `∫_{−T}^{T} |sin(ρt)|/(π|t|) dt ≤ (2/π)(1 + log(ρT))`. Route: the integral is
 `(Si((ρ + γ)T) + Si((ρ − γ)T))/π` with `Si(u) = ∫₀^u sin(s)/s ds`; the Dirichlet integral gives
-`Si(u) → (π/2) sgn u`, and integration by parts gives `|Si(u) − (π/2) sgn u| ≤ 2/|u|`. For the
+`Si(u) → (π/2) sgn u`, and `|Si(u) − (π/2) sgn u| ≤ 2/|u|` for `u ≠ 0` is the tail bound of the
+sine integral in Tau Ceti for `u > 0`, extended to `u < 0` because `Si` is odd. For the
 second bound split at `|t| = 1/ρ` and use `|sin(ρt)| ≤ min(1, ρ|t|)`.
 
 Prove `bilinear_crossCondition`: let `𝓜` be a set of positive integers with Type II information
@@ -350,7 +359,7 @@ Route. Put `ρ = log(4x)` and `γ(m, n) = log g(n) − log(f(m) − 1/2) − ρ`
 `0 < log(g(n)/(f(m) − 1/2)) ≤ log(4x) < 2ρ`, and if `f(m) > g(n)` the logarithm is negative; so
 `1_{f(m) ≤ g(n)} = 1_{|γ| < ρ}`. Since `2g(n)` and `2f(m) − 1` are distinct positive integers at
 most `4x`, `|γ + ρ| = |log(2g(n)/(2f(m) − 1))| ≥ 1/(4x)`, and `ρ − γ ≥ log(4x) ≥ 1`; hence
-`||γ| − ρ| ≥ 1/(4x)`. Take `T = x³` in `sineKernel_approx`. Since
+`||γ| − ρ| ≥ 1/(4x)`. Take `T = x³` in the sine-kernel approximation. Since
 `e^{iγt} = e^{−iρt} (f(m) − 1/2)^{−it} g(n)^{it}`, the integrand at each `t` is a bilinear sum over
 `𝓜` with the 1-bounded coefficients `a(m) e^{−iρt} (f(m) − 1/2)^{−it}` and `b(n) g(n)^{it}`, of
 modulus at most `Y`; the kernel has `L¹` norm at most `(2/π)(1 + log(x³ log(4x))) ≤ 3 log(2x)`.
@@ -359,8 +368,9 @@ Each of the at most `x(1 + log x)` pairs `(m, n)` with `w(mn) ≠ 0` contributes
 `16 W (1 + log x)/(πx) ≤ 5W` for `x ≥ 2`. Integer values of `f` and `g` are what give the
 separation.
 
-*Needs:* Mathlib interval integrals, `Real.sin`, `Complex.exp`, and the Dirichlet integral
-`∫₀^∞ sin(u)/u du = π/2`.
+*Needs:* Mathlib interval integrals, `Real.sin`, `Complex.exp`; Tau Ceti `Real.sineIntegral`,
+`Real.integral_sin_mul_div_eq_sub`, `Real.abs_pi_div_two_sub_sineIntegral_le` and the Dirichlet
+integral `TauCeti.Contour.tendsto_integral_sinc_atTop`.
 
 **Checks.**
 
@@ -393,11 +403,12 @@ write `e = p₁⋯p_k` with `p₁ > ⋯ > p_k` and let `j ≥ 1` be least with `
 `e′ = p_{j+1}⋯p_k` runs over all divisors of `P(p_j)`, so by Legendre's identity at the level
 `p_j` these terms sum to `c(r) (−1)^j ∑ w(mn′)` over the `p_j`-rough `n′`. For `U < m ≤ V` call
 `r` admissible for `m` if `c(r) ≠ 0`, `r ∣ m`, `m/r` is squarefree with all prime factors below
-`z`, and `m/(r P⁻(m/r)) ≤ U`, where `P⁻` is the least prime factor; then `j = ω(m/r)` and
-`p_j = P⁻(m/r)`. List the admissible `r` in increasing order as `r₁(m) < r₂(m) < ⋯`; there are at
-most `K`. For `1 ≤ i ≤ K` put `a_i(m) = (−1)^{ω(m/r_i(m))} c(r_i(m))` and `f_i(m) = P⁻(m/r_i(m))`,
-with `a_i(m) = 0` and `f_i(m) = 1` when there is no `i`-th admissible `r`. Let `g(n′) = P⁻(n′)` for
-`n′ ≥ 2` and `g(1) = ⌊x⌋ + 1`. The terms with `re > U` are then
+`z`, and `m/P⁻(m/r) ≤ U`, that is `rp₁⋯p_{j−1} ≤ U`, where `P⁻` is the least prime factor; then
+`j = ω(m/r)` and `p_j = P⁻(m/r)`. List the admissible `r` in increasing order as
+`r₁(m) < r₂(m) < ⋯`; there are at most `K`. For `1 ≤ i ≤ K` put
+`a_i(m) = (−1)^{ω(m/r_i(m))} c(r_i(m))` and `f_i(m) = P⁻(m/r_i(m))`, with `a_i(m) = 0` and
+`f_i(m) = 1` when there is no `i`-th admissible `r`. Let `g(n′) = P⁻(n′)` for `2 ≤ n′ ≤ x` and
+`g(n′) = ⌊x⌋ + 1` otherwise. The terms with `re > U` are then
 `∑_{i ≤ K} ∑_{U < m ≤ V} ∑_{n′} a_i(m) 1_{f_i(m) ≤ g(n′)} w(mn′)`, and §2.1 bounds each `i` by
 `3Y log(2x) + 5W`. Since `log(2x) > 1`, the total is at most `K(4Y log(2x) + 5W)`.
 
@@ -431,15 +442,15 @@ then Type II information `Y` holds on `{m : x/V ≤ m ≤ x/(2U)}`, with the sam
 
 ### Dependencies
 
-Layer 0.
+Layer 0; the sine integral and the Dirichlet integral of Tau Ceti (§2.1).
 
 ## Layer 3: the asymptotic comparison theorem
 
 Sources for this layer: Maynard, *Primes with restricted digits*, Sections 6, 7 and 9, where the
 arguments are written for the set of integers with a missing decimal digit. The statements here
-are for the general family of §3.1; §§3.2 to 3.5 follow the proofs of Maynard's Lemma 7.4,
-Proposition 7.2, Lemma 7.3 and Proposition 6.1 step by step, with his inputs for the digit set
-replaced by the hypotheses (S), (I_γ) and (II_{α₁,α₂}).
+are for the general family of §3.1; the routes of §§3.2 to 3.5 adapt Maynard's arguments for
+Lemma 7.4, Proposition 7.2, Lemma 7.3 and Proposition 6.1, with his inputs for the digit set
+replaced by the hypotheses (S), (I_γ) and `(II_{α₁,α₂})`.
 
 ### 3.1 Comparison families
 
@@ -454,7 +465,7 @@ this layer; `o(M/log X)` is along `𝓁`.
 The hypotheses, each a property of the family, abstract the inputs of Maynard's argument for the
 integers with a missing digit: (S) the bounds for the number of elements of the digit set below
 `X^{1−δ}` used in the proofs of Proposition 7.2 and Lemma 7.3; (I_γ) Proposition 7.1, with `P = 10`
-and `γ = 50/77`; (II_{α₁,α₂}) the estimate for each box `ℛ_X(t)` to which the proof of
+and `γ = 50/77`; `(II_{α₁,α₂})` the estimate for each box `ℛ_X(t)` to which the proof of
 Proposition 7.2 in Section 9 reduces, which Maynard derives from Propositions 9.1 to 9.3.
 
 - **(S) Sparsity at small scales.** There are `c > 0` and `C` such that eventually, for every real
@@ -462,7 +473,7 @@ Proposition 7.2 in Section 9 reduces, which Maynard derives from Propositions 9.
 - **(I_γ) Type I of level `γ`**, for a real `0 < γ ≤ 1`. For every `γ′ < γ` and `A > 0` there is `C`
   such that eventually
   `∑_{q < X^{γ′}, gcd(q, P) = 1} |∑_{n : q ∣ n} a(n) − ρ φ(P) X/(P q)| ≤ C M (log X)^{−A}`.
-- **(II_{α₁,α₂}) Type II on `[α₁, α₂]`**, for reals `0 < α₁ < α₂ < 1`. For every `η > 0`, every
+- **`(II_{α₁,α₂})` Type II on `[α₁, α₂]`**, for reals `0 < α₁ < α₂ < 1`. For every `η > 0`, every
   integer `2 ≤ ℓ ≤ 2/η` and every `A > 0` there is `C` such that eventually, for all reals
   `t₁, …, t_{ℓ−1}` with `t_j ≥ η/2`, `t₁ + ⋯ + t_{ℓ−1} < 1 − η/2`, and
   `∑_{j ∈ I} t_j ∈ [α₁, α₂] ∪ [1 − α₂, 1 − α₁]` for some `I ⊆ {1, …, ℓ − 1}`,
@@ -471,8 +482,9 @@ Proposition 7.2 in Section 9 reduces, which Maynard derives from Propositions 9.
   and `Λ_ℛ(n) = ∑ (log p₁)⋯(log p_ℓ)` over the ordered `ℓ`-tuples of primes with product `n` and
   `(log p_j/log X)_j ∈ ℛ`.
 
-In `Suggested.lean` the family is the structure `ComparisonFamily`, the hypotheses are the
-propositions `Sparse`, `TypeI γ` and `TypeII α₁ α₂` about it, and `ℛ_X(t)` is
+In `Suggested.lean` the family is the structure `ComparisonFamily`, with `M` its `mass` and `w`
+its `weight`, which `weightFinsupp` turns into a finitely supported weight (Conventions 1); the
+hypotheses are the propositions `Sparse`, `TypeI γ` and `TypeII α₁ α₂` about it, and `ℛ_X(t)` is
 `patternBox η δ t`.
 
 Define `primePatternWeight X ℛ n = Λ_ℛ(n)` for an arbitrary set `ℛ ⊆ ℝ^ℓ`, and, for a closed
@@ -490,10 +502,14 @@ Prove the basic consequences of the definitions:
   `(C + 1) M X^{−cτ}`.
 - For `η > 0`, `ℓ ≥ 2` and a closed convex polytope `ℛ ⊆ 𝒬_ℓ(η)` with projection `ℛ̄` to the first
   `ℓ − 1` coordinates, `∑_{n<X} 1_ℛ(n) ≤ (2η^{−ℓ} vol(ℛ̄_{2δ}) + o(1)) X/log X` for every fixed
-  `δ > 0`, where `ℛ̄_{2δ}` is the closed `2δ`-neighbourhood of `ℛ̄`. Route: discard the
-  `n < X^{1−δ/η}`; for the others `(log p_j/log X)_{j<ℓ} ∈ ℛ̄_{2δ}`; bound the number of `p_ℓ` by
-  the prime number theorem as `(1 + o(1)) X/(p₁⋯p_{ℓ−1} log(X/(p₁⋯p_{ℓ−1})))`, use
-  `log(X/(p₁⋯p_{ℓ−1})) ≥ (η/2) log X`, and apply the first statement of §1.3 (Maynard, proof of
+  `δ > 0`, where `ℛ̄_{2δ}` is the set of points at sup-norm distance at most `2δ` from `ℛ̄`, a
+  closed convex polytope. Route: `vol(ℛ̄_{2δ})` increases with `δ`, so take `δ ≤ 1/(2ℓ)`. Discard
+  the `n < X^{1−δ}`. For the others write `n = p₁⋯p_ℓ` with `e = (log p_j/log n)_j ∈ ℛ`; then
+  `u_j = log p_j/log X` satisfies `(1 − δ) e_j ≤ u_j ≤ e_j`, so `(u_j)_{j<ℓ}` lies in the polytope
+  `𝒫 = ℛ̄_{2δ} ∩ {u : u_j ≥ η(1 − δ) for all j, u₁ + ⋯ + u_{ℓ−1} ≤ 1 − η}`. Bound the number of
+  `p_ℓ` by the prime number theorem as `(1 + o(1)) X/(p₁⋯p_{ℓ−1} log(X/(p₁⋯p_{ℓ−1})))`, use
+  `log(X/(p₁⋯p_{ℓ−1})) ≥ log p_ℓ ≥ η(1 − δ) log X`, apply the first statement of §1.3 to `𝒫`, on
+  which `1/(u₁⋯u_{ℓ−1}) ≤ (η(1 − δ))^{−(ℓ−1)}`, and use `(1 − δ)^{−ℓ} ≤ 2` (Maynard, proof of
   Lemma 7.3, the count of the `n < X` with `1_ℛ(n) = 1`).
 
 *Needs:* §0.1, §1.3; AnalyticNumberTheoryPartI §0.32.
@@ -516,10 +532,11 @@ Prove: assume (I_γ). For every `γ′ < γ` there is `C` such that for every `0
 ```
 
 the sum over the `X^τ`-rough `d < X^{γ′}` (Maynard, Lemma 7.4, there with `γ′ = 50/77 − ε`).
-Route: let `c₀ = (γ − γ′)/2`. For `τ ≤ c₀⁴` apply Brun's fundamental estimate to `a` and to `b` on
-the multiples of `d`, sifting by the primes below `X^τ` not dividing `P` (for `X^τ > P`), with
-level `X^{c₀}` and `u = c₀/τ`. The remainders are `∑_{q = de} |R(q)|` with
-`q < X^{γ′ + c₀} = X^{(γ+γ′)/2}`; each `q` arises once, since `d` is `X^τ`-rough and `e` has all
+Route: let `c₀ = min((γ − γ′)/2, 1/4)`. For `τ ≤ c₀⁴` apply Brun's fundamental estimate to `a`
+and to `b` on the multiples of `d`, sifting by the primes below `X^τ` not dividing `P` (for
+`X^τ > P`), with level `X^{c₀}` and `u = c₀/τ ≥ c₀^{−3} ≥ 64`, above the threshold `9κ + 1 = 10` of
+SieveMethodsAndPrimePatterns §1.2 in dimension `κ = 1`. The remainders are `∑_{q = de} |R(q)|` with
+`q < X^{γ′ + c₀} ≤ X^{(γ+γ′)/2}`; each `q` arises once, since `d` is `X^τ`-rough and `e` has all
 prime factors below `X^τ`. They are bounded by (I_γ) for `a` and by `2^{ω(P)} X^{(γ+γ′)/2}` for
 `b`. The main terms of `a` and of `ρb` agree. The relative error `exp(10 − c₀/τ) τ^{−2}` (the
 product over `p < X^τ` is `≍ 1/(τ log X)` and `∑ 1/d ≪ 1/τ`) is at most a constant times
@@ -531,9 +548,9 @@ second term by `C c₀^{−4} M/(d log X)`, with `∑ 1/d ≤ C c₀^{−4}` ove
 
 ### 3.3 Type II estimates for polytopes
 
-Prove `sum_primePatternIndicator_isLittleO`: assume (S), (I_γ) for some `γ > 0`, and
-(II_{α₁,α₂}). Let `α₁ < θ₁ < θ₂ < α₂`, `η > 0`, `ℓ ≤ 2/η`, and let `ℛ ⊆ 𝒬_ℓ(η)` be a closed convex
-polytope such that for some `I ⊆ {1, …, ℓ}` every `e ∈ ℛ` has `∑_{j ∈ I} e_j ∈ [θ₁, θ₂]`. Then
+Prove: assume (S), (I_γ) for some `γ > 0`, and `(II_{α₁,α₂})`. Let `α₁ < θ₁ < θ₂ < α₂`, `η > 0`,
+`ℓ ≤ 2/η`, and let `ℛ ⊆ 𝒬_ℓ(η)` be a closed convex polytope such that for some `I ⊆ {1, …, ℓ}`
+every `e ∈ ℛ` has `∑_{j ∈ I} e_j ∈ [θ₁, θ₂]`. Then
 
 ```text
 ∑_n w(n) 1_ℛ(n) = o(M/log X).
@@ -562,7 +579,7 @@ cube that meets it is a boundary cube.
 
 ### 3.4 Sieve asymptotic terms
 
-Fix `α₁ < θ₁ < θ₂ < α₂` and assume (S), (I_γ) for some `γ > 0`, and (II_{α₁,α₂}). Let `ℓ ≥ 0`
+Fix `α₁ < θ₁ < θ₂ < α₂` and assume (S), (I_γ) for some `γ > 0`, and `(II_{α₁,α₂})`. Let `ℓ ≥ 0`
 and let `ℒ` be a finite set of affine functions `L : ℝ^ℓ → ℝ`; a sum `∑*` over primes
 `p₁, …, p_ℓ` is restricted to the tuples with `L(log p₁/log X, …, log p_ℓ/log X) ≥ 0` for every
 `L ∈ ℒ`. Prove:
@@ -644,13 +661,14 @@ Under the hypotheses of the second item of §3.4 prove:
   by §0.1, `S(w; 1, X^{1/2})` is `w(1)` plus the sum of `w` over the primes in `[X^{1/2}, X)`;
   `ρ` times the number of primes below `X` not dividing `P` is `(1 + o(1)) M/log X`; the primes
   below `X^{1/2}` contribute `o(M/log X)` to both parts by (S); and `|w(1)| ≤ 1 + ρ`.
-- **Discarded terms.** For `ℓ ≥ 1`, `η > 0`, a finite union `𝒫` of closed convex polytopes and a
-  function `g` as in §1.3, with `g(u) ≥ η`:
+- **Discarded terms** (`sum_siftedSum_ge_neg_integral`), which holds for every comparison family,
+  without (S), (I_γ) or `(II_{α₁,α₂})`. For `ℓ ≥ 1`, `η > 0`, a finite union `𝒫` of closed convex
+  polytopes and a function `g` as in §1.3, with `g(u) ≥ η`:
   `∑ S(w; p₁⋯p_ℓ, X^{g(u)}) ≥ −(∫_𝒫 ω((1 − u₁ − ⋯ − u_ℓ)/g(u)) du/(u₁⋯u_ℓ g(u)) + o(1)) M/log X`,
   the sum over any set of prime tuples with `u = (log p_j/log X)_j ∈ 𝒫`. Route: every term is at
   least `−ρ S(b; d, z)` and `S(b; d, z) ≥ 0`, then §1.3.
 
-Prove `sum_primes_asymptotic`: assume (S), (I_γ) with `γ > 2/3` and (II_{α₁,α₂}) with
+Prove `sum_primes_asymptotic`: assume (S), (I_γ) with `γ > 2/3` and `(II_{α₁,α₂})` with
 `α₁ < 1/3` and `α₂ > 1/2`. Then `∑_{p < X} a(p) = (1 + o(1)) M/log X`. Route: take `θ₁ = 1/3`,
 `θ₂ = 1/2`, `θ = 1/6` in §3.4. By Buchstab's identity,
 `S(w; 1, X^{1/2}) = S(w; 1, X^{1/6}) − ∑_{X^{1/6} ≤ p < X^{1/2}} S(w; p, p)`. The first term is a
@@ -676,7 +694,7 @@ Type II ranges, and `pq² < X`.
 
 Prove: let a comparison family be given, let `0 < β₁ < β₂ < 1`, and assume that for every `A > 0`
 there is `C` such that eventually Type II information `Y = C M (log X)^{−A}` in the sense of §2.1
-holds for `w` on `{m : X^{β₁} ≤ m ≤ X^{β₂}}`. Then (II_{α₁,α₂}) holds for all `β₁ < α₁ < α₂ < β₂`.
+holds for `w` on `{m : X^{β₁} ≤ m ≤ X^{β₂}}`. Then `(II_{α₁,α₂})` holds for all `β₁ < α₁ < α₂ < β₂`.
 Route. The box `ℛ_X(t)` is a product of conditions on single coordinates together with
 `e₁ + ⋯ + e_ℓ ≤ 1`, which holds on the support of `w`. For `I ⊆ {1, …, ℓ − 1}` this gives
 `∑_n w(n) Λ_{ℛ_X(t)}(n) = ∑_{m,k} α(m) β(k) w(mk)`, where `α` sums `∏_{j∈I} log p_j` over the
@@ -714,6 +732,7 @@ the roles of `m` and `k`. Apply the hypothesis with `A + ℓ` in place of `A`.
 
 - From Mathlib: arithmetic functions with `Λ`, `μ`, `ζ`, `log` and Dirichlet convolution;
   `Nat.Prime`; interval integrals; `Real.eulerMascheroniConstant`.
+- From Tau Ceti: the sine integral, its tail bound and the Dirichlet integral (§2.1).
 - From SieveMethodsAndPrimePatterns §1.2: Brun's coefficients and the fundamental estimate.
 - From ExplicitCharacterSumsAndSieves §6.4: the count `roughCount` of integers free of prime
   factors `p ≤ z`.
@@ -755,6 +774,14 @@ average, each of which needs its own arithmetic information and its own numerica
 - `Nat.roughNumbersUpTo N k`: the `n ≤ N`, `n ≠ 0`, that are not `k`-smooth. It is not the set of
   `k`-rough numbers of Conventions 2 and is not used.
 - `intervalIntegral`, `Real.eulerMascheroniConstant`, `Filter.Tendsto`, `Asymptotics.IsLittleO`.
+
+### From Tau Ceti
+
+- `Real.sineIntegral`, `Si x = ∫₀^x sinc t dt`; `Real.integral_sin_mul_div_eq_sub`,
+  `∫_a^b sin(Tv)/v dv = Si(Tb) − Si(Ta)`; `Real.abs_pi_div_two_sub_sineIntegral_le`,
+  `|π/2 − Si x| ≤ 2/x` for `x > 0` (all in `TauCeti/Analysis/SpecialFunctions/SineIntegral.lean`);
+  and the Dirichlet integral `TauCeti.Contour.tendsto_integral_sinc_atTop`, `∫₀^R sinc t dt → π/2`
+  as `R → ∞`. Used in §2.1.
 
 ### From TauCetiRoadmap.SieveMethodsAndPrimePatterns
 
