@@ -396,14 +396,14 @@ Prove `isPerfect_compl_iff`: `Gᶜ` is perfect if and only if `G` is (Lovász, 1
 Theorem 5.5.4, p. 142).
 
 Route (Diestel, proof of Theorem 5.5.4, p. 143, discussed on p. 144): the graph induced on `s`
-in `Gᶜ` is the complement of `G[s]`, so it suffices to show that a finite perfect graph `H` has a
-clique meeting every independent set of size `α(H)`. Take one disjoint copy of each such independent set and
-build on their union the graph that replicates each vertex `v` once for each set containing it;
-it arises from an induced subgraph of `H` by repeated replication, so it is perfect by 4.1. It
-has the copies as disjoint independent sets of maximum size, so its chromatic number, hence its
-clique number, is their number, and a maximum clique meets every copy. Removing such cliques
-`α(H)` times covers `H` by `α(H)` cliques, which is `χ(Hᶜ) ≤ ω(Hᶜ)`, using `ω(Hᶜ) = α(H)`
-(Mathlib's `SimpleGraph.cliqueNum_compl`).
+in `Gᶜ` is the complement of `G[s]`, so it suffices to show that a nonempty finite perfect graph
+`H` has a clique meeting every independent set of size `α(H)`. Take one disjoint copy of each such
+independent set and build on their union the graph that replicates each vertex `v` once for each
+set containing it; it arises from an induced subgraph of `H` by repeated replication, so it is
+perfect by 4.1. It has the copies as disjoint independent sets of maximum size, so its chromatic
+number, hence its clique number, is their number, and a maximum clique meets every copy. Removing
+such cliques `α(H)` times covers `H` by `α(H)` cliques, which is `χ(Hᶜ) ≤ ω(Hᶜ)`, using
+`ω(Hᶜ) = α(H)` (Mathlib's `SimpleGraph.cliqueNum_compl`).
 
 **Checks.**
 - `cycleGraph 7` has `χ = 3`, `ω = 2`, and its complement `χ = 4`, `ω = 3`: both are imperfect, as
