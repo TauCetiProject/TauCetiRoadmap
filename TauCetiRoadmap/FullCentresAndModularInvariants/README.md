@@ -441,8 +441,24 @@ in the cited proposed shape.
   Theorem 1.1 and Remark 1.2; §2.1 (trace-nondegeneracy and normalized
   symmetric Frobenius structures), §§2.2–2.3 (the canonical algebra
   and full centre), §§3–4 (both directions of the Morita criterion).
-  The multiplicity and S-intertwining formulas occur in the proof of
-  the proposition on properties of Z(A) in §2.3.
+  Proposition 2.7 quotes the S-intertwining identity rather than proving
+  it: the coefficient comparison is [FFRS] Appendix A, equation (A.3),
+  combined with [FRS1] equation (5.65) and Theorem 5.1; the vacuum
+  multiplicity is [FFRS] equation (A.2). Use those primary proofs for
+  the trace-intertwiner target of §2.2.
+- [FFRS] Jens Fjelstad, Jürgen Fuchs, Ingo Runkel and Christoph Schweigert,
+  [Topological and conformal field theory as Frobenius algebras](https://arxiv.org/abs/math/0512076),
+  §3.5 (symmetric special Frobenius conventions and full-centre
+  coefficients), Appendix A, equations (A.2)–(A.3) (the left-centre and
+  bimodule-Hom coefficient comparison). Its special Frobenius structures
+  are normalized by multiplication after coproduct being the identity.
+- [FRS1] Jürgen Fuchs, Ingo Runkel and Christoph Schweigert,
+  [TFT construction of RCFT correlators I: Partition functions](https://arxiv.org/abs/hep-th/0204148),
+  §5.3, Theorem 5.1 and its ribbon-graph proof (S/T commutation for the
+  partition matrix of a symmetric special Frobenius algebra), and
+  §5.4, equation (5.65) (the alpha-induced bimodule-Hom coefficient
+  comparison). Retain the dual-label permutation and Frobenius
+  normalization when transporting these identities to M_A.
 - [DG] Alexei Davydov,
   [Modular invariants for group-theoretical modular data I](https://arxiv.org/abs/0908.1044),
   §§2.4–2.6 (full centres, algebra realizations and modular invariants).
