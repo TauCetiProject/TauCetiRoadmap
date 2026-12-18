@@ -15,9 +15,16 @@ theorems about groups are stated for the Cayley graph of an arbitrary generating
 finite index type, which is what `Group.numEnds` of §2.1 unfolds to.
 
 Stated here: the number of ends of a graph and its description by Mathlib's ends (§1.1); the
-ray, the line and the grid (§1.2); invariance under quasi-isometry (§1.3); independence of the
-generating family (§2.1); the Freudenthal–Hopf theorem (§2.3); free abelian and free groups
-(§3.1); two-ended groups (§4.1).
+ray, the line, the grid and trees (§1.2); invariance under quasi-isometry of graphs (§1.3);
+independence of the generating family (§2.1); subgroups of finite index and quotients by finite
+normal subgroups (§2.2); the Freudenthal–Hopf theorem (§2.3); free abelian and free groups
+(§3.1); semidirect products (§3.2); two-ended groups (§4.1).
+
+Not stated here, with what each lacks:
+* that `ℝ` is not quasi-isometric to a half-line (§1.3): `Metric.QuasiIsometric` is
+  QuasiIsometries §1.5 and is not at the pins;
+* invariance under quasi-isometry of groups (§2.2) and groups quasi-isometric to `ℤ` (§4.2):
+  `Group.QuasiIsometric` is QuasiIsometries §5.1.
 -/
 
 namespace TauCetiRoadmap.EndsOfGroups
@@ -48,6 +55,12 @@ theorem numEnds_boxProd_hasse_int :
     numEnds ((SimpleGraph.hasse ℤ).boxProd (SimpleGraph.hasse ℤ)) = 1 := by
   sorry
 
+/-- A locally finite tree in which every vertex has degree at least `3` has infinitely many
+ends (§1.2). -/
+theorem numEnds_eq_top_of_isTree {V : Type*} (G : SimpleGraph V) [G.LocallyFinite]
+    (hG : G.IsTree) (h : ∀ v, 3 ≤ G.degree v) : numEnds G = ⊤ := by
+  sorry
+
 /-- Quasi-isometric locally finite connected graphs have the same number of ends (§1.3). -/
 theorem numEnds_eq_of_quasiIsometry {V W : Type*} (G : SimpleGraph V) (H : SimpleGraph W)
     [G.LocallyFinite] [H.LocallyFinite] (hG : G.Connected) (hH : H.Connected) (f : V → W)
@@ -66,6 +79,20 @@ theorem numEnds_mulCayley_eq [Finite ι] [Finite κ] (P : Group.Generators G ι)
     (Q : Group.Generators G κ) :
     numEnds (SimpleGraph.mulCayley (Set.range P.val)) =
       numEnds (SimpleGraph.mulCayley (Set.range Q.val)) := by
+  sorry
+
+/-- A subgroup of finite index has as many ends as the group (§2.2). -/
+theorem numEnds_mulCayley_subgroup [Finite ι] [Finite κ] (H : Subgroup G) [H.FiniteIndex]
+    (P : Group.Generators G ι) (Q : Group.Generators H κ) :
+    numEnds (SimpleGraph.mulCayley (Set.range Q.val)) =
+      numEnds (SimpleGraph.mulCayley (Set.range P.val)) := by
+  sorry
+
+/-- The quotient by a finite normal subgroup has as many ends as the group (§2.2). -/
+theorem numEnds_mulCayley_quotient [Finite ι] [Finite κ] (N : Subgroup G) [N.Normal] [Finite N]
+    (P : Group.Generators G ι) (Q : Group.Generators (G ⧸ N) κ) :
+    numEnds (SimpleGraph.mulCayley (Set.range Q.val)) =
+      numEnds (SimpleGraph.mulCayley (Set.range P.val)) := by
   sorry
 
 /-- **Freudenthal–Hopf** (§2.3): a finitely generated group has zero, one, two or infinitely
@@ -92,10 +119,22 @@ theorem numEnds_mulCayley_freeAbelian [Finite ι] {n : ℕ} (hn : 2 ≤ n)
     numEnds (SimpleGraph.mulCayley (Set.range P.val)) = 1 := by
   sorry
 
+/-- The Cayley graph of a free group for the family `FreeGroup.of` is a tree (§3.1). -/
+theorem isTree_mulCayley_freeGroup (α : Type*) :
+    (SimpleGraph.mulCayley (Set.range (FreeGroup.of : α → FreeGroup α))).IsTree := by
+  sorry
+
 /-- A free group of rank at least two has infinitely many ends (§3.1). -/
-theorem numEnds_mulCayley_freeGroup {n : ℕ} (hn : 2 ≤ n) :
-    numEnds (SimpleGraph.mulCayley
-      (Set.range (FreeGroup.of : Fin n → FreeGroup (Fin n)))) = ⊤ := by
+theorem numEnds_mulCayley_freeGroup [Finite ι] {n : ℕ} (hn : 2 ≤ n)
+    (P : Group.Generators (FreeGroup (Fin n)) ι) :
+    numEnds (SimpleGraph.mulCayley (Set.range P.val)) = ⊤ := by
+  sorry
+
+/-- A semidirect product of two infinite finitely generated groups has one end (§3.2). -/
+theorem numEnds_mulCayley_semidirectProduct [Finite ι] {N : Type*} [Group N] [Group.FG N]
+    [Group.FG G] [Infinite N] [Infinite G] (φ : G →* MulAut N)
+    (P : Group.Generators (N ⋊[φ] G) ι) :
+    numEnds (SimpleGraph.mulCayley (Set.range P.val)) = 1 := by
   sorry
 
 /-! ## Layer 4: groups with two ends -/

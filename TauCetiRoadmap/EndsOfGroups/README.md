@@ -83,7 +83,7 @@ complement of `K`. Prove, for a locally finite connected graph `G`:
 
 *Needs:* Mathlib `SimpleGraph.ComponentCompl`, `SimpleGraph.ComponentCompl.supp`,
 `SimpleGraph.end`, `SimpleGraph.nonempty_ends_of_infinite`, `SimpleGraph.LocallyFinite`,
-`ENat.card`.
+`SimpleGraph.dist`, `ENat.card`.
 
 **Checks.**
 
@@ -96,10 +96,12 @@ complement of `K`. Prove, for a locally finite connected graph `G`:
 ### 1.2 First examples
 
 Prove:
-- `(SimpleGraph.hasse ℕ).numEnds = 1`, the ray;
-- `(SimpleGraph.hasse ℤ).numEnds = 2`, the line;
-- `(SimpleGraph.hasse ℤ □ SimpleGraph.hasse ℤ).numEnds = 1`, the planar grid;
-- a locally finite tree in which every vertex has degree at least `3` has `numEnds = ⊤`.
+- `(SimpleGraph.hasse ℕ).numEnds = 1`, the ray (`numEnds_hasse_nat`);
+- `(SimpleGraph.hasse ℤ).numEnds = 2`, the line (`numEnds_hasse_int`);
+- `(SimpleGraph.hasse ℤ □ SimpleGraph.hasse ℤ).numEnds = 1`, the planar grid
+  (`numEnds_boxProd_hasse_int`);
+- a locally finite tree in which every vertex has degree at least `3` has `numEnds = ⊤`
+  (`numEnds_eq_top_of_isTree`).
 
 *Needs:* §1.1; Mathlib `SimpleGraph.hasse`, `SimpleGraph.boxProd`, `SimpleGraph.IsTree`,
 `SimpleGraph.degree`.
@@ -134,7 +136,7 @@ infinite components for `K'` to infinite components for `K`. It is onto, because
 is `c`-dense and the finite components for `K'` have finitely many vertices in all. Hence
 `H.numEnds ≤ G.numEnds`, and symmetrically with a quasi-inverse.
 
-*Needs:* §1.1; QuasiIsometries §§1.4, 1.5; Mathlib `SimpleGraph.dist`.
+*Needs:* §§1.1, 1.2; QuasiIsometries §§1.4, 1.5; Mathlib `SimpleGraph.dist`.
 
 **Checks.**
 
@@ -152,11 +154,16 @@ QuasiIsometries §§1.4, 1.5; Mathlib `SimpleGraph.end`, `SimpleGraph.ComponentC
 
 Define `Group.Generators.numEnds P` as `P.cayleySimpleGraph.numEnds`, and prove that for
 generating families `P`, `Q` of the same group with finite index types,
-`P.numEnds = Q.numEnds` (clayMargalit17, Theorem 10.2). Define `Group.numEnds G : ℕ∞`, for a
-group with `Group.FG G`, as this common value, and prove `Group.numEnds G = P.numEnds` for every
-generating family `P` with finite index type.
+`P.numEnds = Q.numEnds` (`numEnds_mulCayley_eq`; clayMargalit17, Theorem 10.2). Define
+`Group.numEnds G : ℕ∞`, for a group with `Group.FG G`, as this common value, and prove
+`Group.numEnds G = P.numEnds` for every generating family `P` with finite index type.
 
-*Needs:* §1.3; QuasiIsometries §§3.2, 3.3; GraphSymmetryAndCayleyGraphs §3.1; Mathlib
+`Suggested.lean` declares neither definition. It writes `P.numEnds` as
+`numEnds (SimpleGraph.mulCayley (Set.range P.val))`, and it states a theorem about
+`Group.numEnds G`, in this layer and in Layers 3 and 4, for every generating family `P` of `G`
+with finite index type.
+
+*Needs:* §§1.1, 1.3; QuasiIsometries §§3.2, 3.3; GraphSymmetryAndCayleyGraphs §3.1; Mathlib
 `Group.Generators`, `Group.fg_iff_nonempty_finite_generators`.
 
 **Checks.**
@@ -172,8 +179,10 @@ Prove:
 - `Group.numEnds_eq_of_quasiIsometric`: if `Group.QuasiIsometric G H` then
   `Group.numEnds G = Group.numEnds H` (clayMargalit17, Theorem 10.3);
 - for a subgroup `H` of finite index in a finitely generated group `G`,
-  `Group.numEnds H = Group.numEnds G` (clayMargalit17, Theorem 10.6);
-- for a finite normal subgroup `N`, `Group.numEnds (G ⧸ N) = Group.numEnds G`.
+  `Group.numEnds H = Group.numEnds G` (`numEnds_mulCayley_subgroup`; clayMargalit17, Theorem
+  10.6);
+- for a finite normal subgroup `N`, `Group.numEnds (G ⧸ N) = Group.numEnds G`
+  (`numEnds_mulCayley_quotient`).
 
 *Needs:* §§1.3, 2.1; QuasiIsometries §§3.2, 5.1, 5.2.
 
@@ -184,8 +193,9 @@ Prove:
 ### 2.3 The Freudenthal–Hopf theorem
 
 Prove:
-- `Group.numEnds G = 0` iff `G` is finite;
-- `Group.numEnds G ∈ ({0, 1, 2, ⊤} : Set ℕ∞)` (clayMargalit17, Theorem 10.4).
+- `Group.numEnds G = 0` iff `G` is finite (`numEnds_mulCayley_eq_zero_iff`);
+- `Group.numEnds G ∈ ({0, 1, 2, ⊤} : Set ℕ∞)` (`numEnds_mulCayley_mem`; clayMargalit17, Theorem
+  10.4; hopf44; freudenthal45).
 
 *Proof sketch.* Suppose a finite set `K` of vertices of a Cayley graph has `m ≥ 3` infinite
 components in its complement; enlarging `K`, it is connected. The group is infinite and the graph
@@ -211,11 +221,12 @@ Layer 1; QuasiIsometries §§3.2, 3.3, 5.1, 5.2; GraphSymmetryAndCayleyGraphs §
 ### 3.1 Free abelian and free groups
 
 Prove:
-- `Group.numEnds (Multiplicative ℤ) = 2`;
-- `Group.numEnds (Multiplicative (Fin n → ℤ)) = 1` for `n ≥ 2`;
+- `Group.numEnds (Multiplicative ℤ) = 2` (`numEnds_mulCayley_int`);
+- `Group.numEnds (Multiplicative (Fin n → ℤ)) = 1` for `n ≥ 2` (`numEnds_mulCayley_freeAbelian`);
 - the Cayley graph of `FreeGroup α` for the family `FreeGroup.of` is a tree
-  (`SimpleGraph.IsTree`), in which every vertex has `2 |α|` neighbours when `α` is finite;
-- `Group.numEnds (FreeGroup (Fin n)) = ⊤` for `n ≥ 2`.
+  (`isTree_mulCayley_freeGroup`, with `SimpleGraph.IsTree`), in which every vertex has `2 |α|`
+  neighbours when `α` is finite;
+- `Group.numEnds (FreeGroup (Fin n)) = ⊤` for `n ≥ 2` (`numEnds_mulCayley_freeGroup`).
 
 *Proof sketch.* The Cayley graph of `ℤⁿ` for the standard family is the `n`-fold box product of
 lines; the complement of a finite set in it has one infinite component for `n ≥ 2`, as in §1.2.
@@ -234,7 +245,8 @@ reduced word with trivial product.
 
 Prove that `N ⋊[φ] G` is finitely generated when `N` and `G` are, and (clayMargalit17, Theorem
 10.5): if `N` and `G` are infinite finitely generated groups and `φ : G →* MulAut N`, then
-`Group.numEnds (N ⋊[φ] G) = 1`. In particular `Group.numEnds (N × G) = 1`.
+`Group.numEnds (N ⋊[φ] G) = 1` (`numEnds_mulCayley_semidirectProduct`). In particular
+`Group.numEnds (N × G) = 1`.
 
 *Proof sketch.* Use the union of finite generating families of `N` and `G`. Every element is
 uniquely `n g`. For a finite set `K` of vertices, all but finitely many cosets `n G` and all but
@@ -258,7 +270,8 @@ Layers 1–2; QuasiIsometries §3.2; Mathlib `SemidirectProduct`.
 ### 4.1 The characterization
 
 Prove, for a finitely generated group `G`:
-- `Group.numEnds G = 2` iff `G` is infinite and `Group.IsVirtuallyCyclic G`;
+- `Group.numEnds G = 2` iff `G` is infinite and `Group.IsVirtuallyCyclic G`
+  (`numEnds_mulCayley_eq_two_iff`);
 - hence `Group.IsVirtuallyCyclic G` iff `Group.numEnds G = 0` or `Group.numEnds G = 2`.
 
 *Proof sketch.* If `G` is infinite and virtually cyclic, it has a subgroup of finite index
@@ -270,7 +283,8 @@ index at most `2`. On `H` the function `g ↦ |g A \ A| - |A \ g A|` is a homomo
 finite kernel and nonzero image. (clayMargalit17, Office Hour 7, §7.5; stallings71; scottWall79,
 Theorem 5.12.)
 
-*Needs:* §§2.2, 2.3, 3.1; Mathlib `Group.IsVirtuallyCyclic`.
+*Needs:* §§2.1–2.3, 3.1; QuasiIsometries §3.2; GraphSymmetryAndCayleyGraphs §3.2; Mathlib
+`Group.IsVirtuallyCyclic`.
 
 **Checks.**
 
@@ -293,15 +307,17 @@ a subgroup of finite index isomorphic to `Multiplicative ℤ`.
 
 ### Dependencies
 
-Layers 1–3; QuasiIsometries §5.1; Mathlib `Group.IsVirtuallyCyclic`.
+Layers 1–3; QuasiIsometries §§3.2, 5.1; GraphSymmetryAndCayleyGraphs §3.2; Mathlib
+`Group.IsVirtuallyCyclic`.
 
 ## Downstream consumers
 
-- **QuasiIsometries**: the Checks of its §§1.4 and 5.4 refer to §1.3 and §3.1 here, and its scope
-  statement to §4.2.
 - **AsymptoticDimension**: its §4.2 uses §3.1, the Cayley graph of a free group as a tree.
 - **RightAngledArtinGroups**, **LamplighterGroups** and **ThompsonGroupF** leave the number of
   ends of their groups out of scope; it would be computed with §§2.3 and 3.2.
+
+QuasiIsometries is a supplier and needs nothing from this roadmap. The Checks of
+QuasiIsometries §§1.4, 5.4 point to §1.3 and §3.1 here, and its scope statement points to §4.2.
 
 ## Scope and ownership
 
@@ -338,13 +354,20 @@ Layers 1–3; QuasiIsometries §5.1; Mathlib `Group.IsVirtuallyCyclic`.
   (`Mathlib/Combinatorics/SimpleGraph/Finite.lean`); `SimpleGraph.dist`
   (`Mathlib/Combinatorics/SimpleGraph/Metric.lean`); `SimpleGraph.IsTree`.
 - `SimpleGraph.hasse` (`Mathlib/Combinatorics/SimpleGraph/Hasse.lean`); `SimpleGraph.boxProd`
-  (`Mathlib/Combinatorics/SimpleGraph/Prod.lean`).
+  (`Mathlib/Combinatorics/SimpleGraph/Prod.lean`); `SimpleGraph.mulCayley`
+  (`Mathlib/Combinatorics/SimpleGraph/Cayley.lean`).
 - `ENat.card` (`Mathlib/SetTheory/Cardinal/Finite.lean`).
 - `Group.FG`, `Group.Generators`, `Group.fg_iff_nonempty_finite_generators`
   (`Mathlib/GroupTheory/Generators.lean`).
 - `SemidirectProduct` (`Mathlib/GroupTheory/SemidirectProduct.lean`);
   `Group.IsVirtuallyCyclic` (`Mathlib/GroupTheory/SpecificGroups/VirtuallyCyclic.lean`);
   `DihedralGroup`.
+
+### From Tau Ceti
+
+- `TauCeti.connected_mulCayley_iff` (`TauCeti/Combinatorics/SimpleGraph/Cayley/Basic.lean`) and
+  `TauCeti.mulLeftIso` (`TauCeti/Combinatorics/SimpleGraph/Cayley/Sabidussi.lean`), the two
+  declarations of GraphSymmetryAndCayleyGraphs cited below.
 
 ### From other roadmaps
 
@@ -362,8 +385,6 @@ Layers 1–3; QuasiIsometries §5.1; Mathlib `Group.IsVirtuallyCyclic`.
   Helv. 17 (1945), 1–38.
 - **hopf44.** H. Hopf, *Enden offener Räume und unendliche diskontinuierliche Gruppen*, Comment.
   Math. Helv. 16 (1944), 81–100.
-- **meier08.** J. Meier, *Groups, Graphs and Trees*, London Math. Soc. Student Texts 73, Cambridge
-  University Press (2008), Chapter 11.
 - **scottWall79.** P. Scott and C. T. C. Wall, *Topological methods in group theory*, in
   *Homological Group Theory*, London Math. Soc. Lecture Note Ser. 36, Cambridge University Press
   (1979), 137–203, Section 5.
