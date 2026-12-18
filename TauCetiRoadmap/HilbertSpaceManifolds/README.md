@@ -44,28 +44,33 @@ Layer 5 gives the applications to Fréchet spaces, products and groups.
 
 ## Conventions
 
-- **Hilbert space.** `ℓ²` is `lp (fun _ : ℕ => ℝ) 2`, with its norm topology. `s` is `ℕ → ℝ` with
-  the product topology; `ℓ²` and `s` are homeomorphic (HilbertCubeAndZSets §4.2). `Q` is
-  `ℕ → unitInterval`.
+- **Hilbert space.** `ℓ²` is `lp (fun _ : ℕ => ℝ) 2` (`L2`), with its norm topology. `s` is
+  `ℕ → ℝ` with the product topology; `ℓ²` and `s` are homeomorphic (HilbertCubeAndZSets §4.2).
+  `Q` is `ℕ → unitInterval`.
 - **Polish spaces.** *Polish* is Mathlib's
   [`PolishSpace`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Polish.html#PolishSpace):
   separable and completely metrizable. A *Polish ANR* or *Polish AR* is a Polish space that is an
-  ANR or AR in the sense of AbsoluteRetractsAndExtensors (Conventions, §1.1).
+  ANR or AR in the sense of AbsoluteRetractsAndExtensors (Conventions, §1.1), whose predicates
+  `Suggested.lean` restates as `IsAbsoluteNeighborhoodRetract` and `IsAbsoluteRetract`.
 - **`ℓ²`-manifolds.** An *`ℓ²`-manifold* is a topological space `M` with `[MetrizableSpace M]`,
   `[SeparableSpace M]` and a `ChartedSpace ℓ² M` structure. Metrizability is part of the
   definition. No connectedness is assumed, and the empty space is an `ℓ²`-manifold.
 - **Covers and control.** Open covers, `𝒰`-closeness and `𝒰`-homotopies are those of
-  AbsoluteRetractsAndExtensors (Conventions, §2.1).
+  AbsoluteRetractsAndExtensors (Conventions, §2.1); `IsOpenCoverSet` and `CoverClose` restate the
+  first two.
 - **Z-sets.** Z-sets, strong Z-sets and Z-embeddings are those of HilbertCubeAndZSets (Conventions,
-  Layer 2).
+  Layer 2); `IsZSet` restates the first.
+- **Near-homeomorphisms and cell-like maps** are those of CellLikeMapsAndNearHomeomorphisms
+  (§§1.1, 3.1, 3.2); `IsNearHomeomorph`, `IsCellLike` and `IsCellLikeMap` restate them.
 - **Discrete families.** A family `A n`, `n : ℕ`, of subsets of a space `X` is *discrete* when
   every point of `X` has a neighbourhood `V` such that `V ∩ A m` and `V ∩ A n` are both nonempty
-  only for `m = n`. The members of a discrete family are pairwise disjoint and their closures form
-  a discrete family.
+  only for `m = n`. This is the notion of MetrizationTheorems §1.1 for the index type `ℕ`, and its
+  API (the members are pairwise disjoint, their closures form a discrete family, a discrete family
+  is locally finite) is used from there.
 - **The discrete approximation property.** A topological space `X` has the *discrete
   approximation property* when for every sequence of continuous maps `f n : Q → X` and every open
   cover `𝒰` of `X` there are continuous maps `g n : Q → X` with `g n` `𝒰`-close to `f n` for every
-  `n` and with `range (g n)` a discrete family.
+  `n` and with `range (g n)` a discrete family (`HasDiscreteApproximation`).
 - **Fréchet spaces.** A *Fréchet space* is a real topological vector space that is locally convex
   and completely metrizable.
 - **Homes.** `TauCeti/Topology/HilbertSpace/Manifold/` for Layers 1 to 4,
@@ -78,9 +83,10 @@ Layer 5 gives the applications to Fréchet spaces, products and groups.
 
 Prove the basic properties of an `ℓ²`-manifold `M`.
 
-- `M` is an ANR (AbsoluteRetractsAndExtensors §3.1 with the AR `ℓ²`), is locally contractible, and
-  is Polish: a separable metrizable space covered by open completely metrizable subspaces is
-  completely metrizable.
+- `M` is an ANR (AbsoluteRetractsAndExtensors §3.1 with the AR `ℓ²`;
+  `isAbsoluteNeighborhoodRetract_of_chartedSpace_l2`), is locally contractible, and is Polish
+  (`polishSpace_of_chartedSpace_l2`): a separable metrizable space covered by open completely
+  metrizable subspaces is completely metrizable.
 - Every open subset of an `ℓ²`-manifold is an `ℓ²`-manifold; `ℓ²` is one; a space homeomorphic to
   an `ℓ²`-manifold is one; a countable disjoint union of `ℓ²`-manifolds is one.
 - **The model.** A separable metrizable space is an `ℓ²`-manifold if and only if every point has
@@ -105,9 +111,9 @@ HilbertCubeAndZSets §§1.2, 4.1, 4.2.
 
 - The open unit ball of `ℓ²` and `ℓ²` with a point removed are `ℓ²`-manifolds; both are
   homeomorphic to `ℓ²` (HilbertCubeAndZSets §4.2 for the second).
-- The closed half-space `{x | 0 ≤ x 0}` of `ℓ²` is `[0, ∞) × ℓ²`, which is an open subset of
-  `[0, 1] × ℓ²` and so an `ℓ²`-manifold; its boundary points are not distinguished from the
-  others.
+- The closed half-space `{x | 0 ≤ x 0}` of `ℓ²` is homeomorphic to `[0, ∞) × ℓ²`, hence to
+  `[0, 1) × ℓ²`, an open subset of `[0, 1] × ℓ²`, and so it is an `ℓ²`-manifold; its boundary
+  points are not distinguished from the others.
 - `Q` is not an `ℓ²`-manifold and `ℓ²` is not a Q-manifold: one is compact and the other has no
   nonempty open subset with compact closure.
 
@@ -115,7 +121,7 @@ HilbertCubeAndZSets §§1.2, 4.1, 4.2.
 
 Prove the **stability theorem** (Anderson and Schori, *Factors of infinite-dimensional manifolds*;
 Sakai, *Topology of Infinite-Dimensional Manifolds*, §2.3): for every `ℓ²`-manifold `M`, the
-projection `M × ℓ² → M` is a near-homeomorphism.
+projection `M × ℓ² → M` is a near-homeomorphism (`isNearHomeomorph_fst_prod_l2`).
 
 Targets:
 
@@ -144,8 +150,9 @@ include the `ℓ²`-manifolds; Cutler; Sakai, *Topology of Infinite-Dimensional 
 2.5, 2.9). The approximation and unknotting theorems are proved by Anderson and McCharen from the
 factor theorem `M ≃ₜ M × s` (§1.2) and the characterisation of Z-sets by deficiency.
 
-- **Compact sets.** Every compact subset of `M` is a Z-set: for compact `K ⊆ ℓ²` and a map
-  `f : Q → ℓ²`, the compact set `K − range f` is nowhere dense, so there are vectors `a n → 0`
+- **Compact sets.** Every compact subset of `M` is a Z-set
+  (`IsCompact.isZSet_of_chartedSpace_l2`): for compact `K ⊆ ℓ²` and a map `f : Q → ℓ²`, the
+  compact set `K − range f` is nowhere dense, so there are vectors `a n → 0`
   outside it and the translates `f + a n` miss `K` (Toruńczyk, *On CE-images of the Hilbert cube
   and characterization of Q-manifolds*, §3, Sublemma; HilbertCubeAndZSets §2.2, local nature).
 - **Strong Z-sets.** Every Z-set of `M` is a strong Z-set (Henderson, *Z-sets in ANR's*, as stated
@@ -156,20 +163,22 @@ factor theorem `M ≃ₜ M × s` (§1.2) and the characterisation of Z-sets by d
   direction holds because `M × {0}` is a Z-set of `M × ℓ²`.
 - **Approximation by Z-embeddings** (Anderson and McCharen, Theorem 3.1). For every Polish space
   `A`, every continuous `f : A → M` and every open cover `𝒰` of `M` there is a Z-embedding
-  `g : A → M` that is `𝒰`-close to `f`. If `B ⊆ A` is closed and `f` restricts to a Z-embedding of
-  `B`, then `g` can be chosen to agree with `f` on `B`.
+  `g : A → M` that is `𝒰`-close to `f` (`exists_isZEmbedding_coverClose`). If `B ⊆ A` is closed
+  and `f` restricts to a Z-embedding of `B`, then `g` can be chosen to agree with `f` on `B`.
 - **Z-set unknotting** (Anderson and McCharen, Theorem 4.2). For every open cover `𝒰` of `M` there
   is an open cover `𝒱` of `M` such that: if `A`, `B` are Z-sets of `M` and `h : A ≃ₜ B` is a
   homeomorphism for which the inclusion `A → M` and `a ↦ h a` are joined by a `𝒱`-homotopy, then
-  there is a homeomorphism `H : M ≃ₜ M` extending `h` that is `𝒰`-close to the identity; any `𝒱`
-  whose fourfold star refines `𝒰` serves. If `h`, as a map `A → M`, is homotopic to the inclusion,
-  then `h` extends to a homeomorphism of `M`, by an ambient isotopy.
+  there is a homeomorphism `H : M ≃ₜ M` extending `h` that is `𝒰`-close to the identity
+  (`exists_cover_forall_exists_homeomorph_extension`); any `𝒱` whose fourfold star refines `𝒰`
+  serves. If `h`, as a map `A → M`, is homotopic to the inclusion, then `h` extends to a
+  homeomorphism of `M`, by an ambient isotopy.
 - **Negligibility** (Cutler, *Negligible subsets of infinite-dimensional Fréchet manifolds*,
   Theorem 2 and Corollary 1). For every countable union `A` of Z-sets of `M` the complement
   `M ∖ A` is homeomorphic to `M`, by a homeomorphism `𝒰`-close to the inclusion for any
-  prescribed open cover `𝒰`. Cutler's sets with Anderson's Property Z, closed sets `K` such that
-  `U ∖ K` is nonempty and homotopically trivial for every nonempty homotopically trivial open `U`,
-  are the Z-sets of `M` by HilbertCubeAndZSets §2.2.
+  prescribed open cover `𝒰`; for a single Z-set this is `nonempty_homeomorph_compl_of_isZSet`.
+  Cutler's sets with Anderson's Property Z, closed sets `K` such that `U ∖ K` is nonempty and
+  homotopically trivial for every nonempty homotopically trivial open `U`, are the Z-sets of `M`
+  by HilbertCubeAndZSets §2.2.
 
 *Needs:* §§1.1, 1.2; HilbertCubeAndZSets §§2.1, 2.2, 3.1, 4.1, 4.2; AbsoluteRetractsAndExtensors
 §§2.2, 2.3, 5.1; CellLikeMapsAndNearHomeomorphisms §§1.2, 1.3.
@@ -195,7 +204,8 @@ Prove (Henderson, *Infinite-dimensional manifolds are open subsets of Hilbert sp
 
 - **Triangulation.** For every `ℓ²`-manifold `M` there is a countable locally finite simplicial
   complex `K` with `M` homeomorphic to `|K| × ℓ²`, where `|K|` is the metric realization.
-- **Open embedding.** Every `ℓ²`-manifold is homeomorphic to an open subset of `ℓ²`.
+- **Open embedding.** Every `ℓ²`-manifold is homeomorphic to an open subset of `ℓ²`
+  (`exists_isOpen_nonempty_homeomorph`).
 - For every countable locally finite simplicial complex `K`, the product `|K| × ℓ²` is an
   `ℓ²`-manifold.
 
@@ -215,9 +225,10 @@ Prove the **classification theorem** (Henderson and Schori, *Topological classif
 infinite-dimensional manifolds by homotopy type*, Theorem C, for connected manifolds modelled on a
 normed space `F` homeomorphic to its countable power, which `ℓ²` is by HilbertCubeAndZSets §4.2;
 Sakai, *Topology of Infinite-Dimensional Manifolds*, §2.6): if `ℓ²`-manifolds `M` and `N` are
-homotopy equivalent, they are homeomorphic, and every homotopy equivalence `M → N` is homotopic to
-a homeomorphism. For manifolds that are not connected, a homotopy equivalence induces a bijection
-of components, which are open, and the theorem applies componentwise.
+homotopy equivalent, they are homeomorphic (`nonempty_homeomorph_of_homotopyEquiv`), and every
+homotopy equivalence `M → N` is homotopic to a homeomorphism. For manifolds that are not
+connected, a homotopy equivalence induces a bijection of components, which are open, and the
+theorem applies componentwise.
 
 Route (Henderson and Schori, §§2–3): the open embedding theorem (§2.1) and the closed and open
 embedding approximation of Theorem B reduce to Henderson's theorem H5, that a homotopy equivalence
@@ -226,7 +237,8 @@ removes the factor `ℓ²`.
 
 Corollaries, each a target.
 
-- A contractible `ℓ²`-manifold is homeomorphic to `ℓ²`.
+- A contractible `ℓ²`-manifold is homeomorphic to `ℓ²`
+  (`nonempty_homeomorph_l2_of_contractibleSpace`).
 - Every open subset of `ℓ²` that is contractible is homeomorphic to `ℓ²`; every nonempty open
   convex subset of `ℓ²` is.
 - For countable locally finite simplicial complexes `K`, `L`: `|K| × ℓ²` and `|L| × ℓ²` are
@@ -249,18 +261,22 @@ Corollaries, each a target.
 ### 3.1 Toruńczyk's factor theorem
 
 Prove **Toruńczyk's factor theorem** (Toruńczyk, *Absolute retracts as factors of normed linear
-spaces*; Sakai, *Topology of Infinite-Dimensional Manifolds*, §2.2):
+spaces*, Theorem 4.3, and Theorem 3.2 in the case `i = 1`, where `E₁(A) = ℓ²(A)`; Sakai, *Topology
+of Infinite-Dimensional Manifolds*, §2.2):
 
-- for every Polish ANR `X`, the product `X × ℓ²` is an `ℓ²`-manifold;
-- for every Polish AR `X`, the product `X × ℓ²` is homeomorphic to `ℓ²`.
+- for every Polish ANR `X`, the product `X × ℓ²` is an `ℓ²`-manifold
+  (`nonempty_chartedSpace_prod_l2`);
+- for every Polish AR `X`, the product `X × ℓ²` is homeomorphic to `ℓ²`
+  (`nonempty_homeomorph_prod_l2`).
 
 Targets:
 
 - every Polish space is homeomorphic to a closed subset of `ℓ²`, so every Polish AR is
   homeomorphic to a retract of `ℓ²` and every Polish ANR to a closed subset of `ℓ²` that is a
   retract of an open subset of `ℓ²`;
-- the second statement, for a retract `X` of `ℓ²`, by Toruńczyk's construction, which uses the
-  decomposition of `ℓ²` as the Hilbert sum of countably many copies of itself;
+- the second statement, for a retract `X` of `ℓ²` (Corollary 3.4 there), by Toruńczyk's
+  construction, which uses the decomposition of `ℓ²` as the Hilbert sum of countably many copies of
+  itself;
 - the first statement, for a closed subset `X` of `ℓ²` that is a retract of an open subset `U` of
   `ℓ²`, by the same construction carried out over `U`;
 - the projection `X × ℓ² → X` is a fine homotopy equivalence for every metrizable space `X`, by
@@ -291,24 +307,26 @@ CellLikeMapsAndNearHomeomorphisms §4.1; Mathlib `PolishSpace`.
 
 ### 4.1 The discrete approximation property
 
-Define discrete families and the discrete approximation property as in the Conventions. Prove the
-API.
+Define the discrete approximation property `HasDiscreteApproximation` as in the Conventions, for
+discrete families in the sense of MetrizationTheorems §1.1. Prove the API.
 
 - Invariance under homeomorphism.
 - **Cube form.** For a metrizable space `X` the property is equivalent to: for every sequence of
   natural numbers `k n`, every sequence of continuous maps `f n : I^(k n) → X` and every open cover
   `𝒰` there are continuous `g n : I^(k n) → X`, with `g n` `𝒰`-close to `f n`, whose ranges form a
   discrete family. Here `I^k` is `Fin k → unitInterval`.
-- **Compact sets are Z-sets.** In an ANR with the property every compact subset is a Z-set:
-  approximate the constant sequence `f n = f` and note that a compact set meets only finitely
-  many members of a discrete family.
+- **Compact sets are Z-sets.** In an ANR with the property every compact subset is a Z-set
+  (`HasDiscreteApproximation.isZSet_of_isCompact`): approximate the constant sequence `f n = f`
+  and note that a compact set meets only finitely many members of a discrete family.
 - **Nowhere locally compact.** In a metrizable space with the property no point has a compact
   neighbourhood.
-- `ℓ²` and every open subset of `ℓ²` have the property: the maps `g n` are translates of the maps
-  `f n` by vectors `ε e_m`, with `m` depending on `n` and `ε` governed by the cover. Hence every
-  `ℓ²`-manifold has the property (§2.1), and so does `s`.
+- `ℓ²` and every open subset of `ℓ²` have the property (`hasDiscreteApproximation_l2` for `ℓ²`):
+  the maps `g n` are translates of the maps `f n` by vectors `ε e_m`, with `m` depending on `n`
+  and `ε` governed by the cover. Hence every `ℓ²`-manifold has the property (§2.1), and so does
+  `s`.
 
-*Needs:* HilbertCubeAndZSets §§1.1, 2.2, 4.2; AbsoluteRetractsAndExtensors §2.1; §2.1.
+*Needs:* HilbertCubeAndZSets §§1.1, 2.2, 4.2; AbsoluteRetractsAndExtensors §2.1;
+MetrizationTheorems §1.1; §2.1.
 
 **Checks.**
 
@@ -328,7 +346,8 @@ API.
 Prove **Toruńczyk's characterisation of `ℓ²`-manifolds** (Toruńczyk, *Characterizing Hilbert space
 topology*, Corollary 3.2, with the corrections of *A correction of two papers concerning Hilbert
 manifolds*, §C; Sakai, *Topology of Infinite-Dimensional Manifolds*, §§3.1–3.4): a Polish ANR is
-an `ℓ²`-manifold if and only if it has the discrete approximation property.
+an `ℓ²`-manifold if and only if it has the discrete approximation property
+(`nonempty_chartedSpace_l2_iff`).
 
 An `ℓ²`-manifold has the property by §4.1. The converse follows Toruńczyk's papers, for a
 connected Polish ANR `X` (components of an ANR are open, and the property passes to them).
@@ -342,8 +361,8 @@ connected Polish ANR `X` (components of an ANR are open, and the property passes
    projection (§1.2) extended by the identity of `K` (Toruńczyk, *Concerning locally homotopy
    negligible sets and characterization of ℓ₂-manifolds*, proof of Proposition 5.1), and the
    correction proves that `π` is a near-homeomorphism, so `X ≅ X × ℓ²`. Route of the correction:
-   with `C` the metric cone over `ℓ²`, which is homeomorphic to `ℓ²` (Henderson, *Corrections and
-   extensions of two papers about infinite-dimensional manifolds*), embed `X × ℓ² × {1}` in `X × C`
+   with `C` the metric cone over `ℓ²`, which is homeomorphic to `ℓ²` (the metric cone target
+   below), embed `X × ℓ² × {1}` in `X × C`
    as a Z-set missing `N × C` for a closed neighbourhood `N` of `K`, extend by Z-set unknotting
    (§1.3) to a homeomorphism of `X × C` close to the projection, push the image of `N × C` towards
    the vertex along the cone parameter, and apply Bing's shrinking criterion
@@ -354,7 +373,8 @@ connected Polish ANR `X` (components of an ANR are open, and the property passes
    an `ℓ²`-manifold if and only if for every Polish space `Y` the maps `Y → X` that are closed
    embeddings onto strong Z-sets are dense in `C(Y, X)` with the limitation topology. Route: the
    necessity is §1.3; for the sufficiency apply item 1 inside `X × ℓ²`, an `ℓ²`-manifold by §3.1,
-   and Bing's shrinking criterion to the projection `X × ℓ² → X` (Toruńczyk, Lemmas 2.2 and 2.3).
+   and Bing's shrinking criterion to the projection `X × ℓ² → X` (Toruńczyk, Lemma 2.3, with item 1
+   in place of Lemma 2.2, as §C.1 of the correction directs).
 3. **Discrete approximation suffices** (*Characterizing Hilbert space topology*, Theorem 3.1 and
    Corollary 3.2, with the proof of Theorem 3.1 as corrected in §C.2 of the correction). A
    connected Polish ANR with the discrete approximation property satisfies the hypothesis of
@@ -369,12 +389,25 @@ connected Polish ANR `X` (components of an ANR are open, and the property passes
 
 Targets:
 
+- **the metric cone**: let `C` be the metric cone over `ℓ²`, the set `ℓ² × (0, 1]` with a vertex
+  `v` added, topologised by the open subsets of `ℓ² × (0, 1]` and the sets `{v} ∪ ℓ² × (0, ε)`
+  for `ε > 0`. Then `C` is homeomorphic to `ℓ²` (Henderson, *Corrections and extensions of two
+  papers about infinite-dimensional manifolds*, the result the correction uses in the proof of
+  Theorem B1). Route, which does not pass through the characterisation: let `S` and `B` be the
+  unit sphere and the closed unit ball of `ℓ²`, and `p ∈ S`. Stereographic projection from `p`
+  identifies `S ∖ {p}` with the hyperplane orthogonal to `p`, and the inversion
+  `x ↦ p + (2 / ‖x − p‖²) • (x − p)` carries `B ∖ {p}` onto the closed half-space
+  `{y | ⟪y, p⟫ ≤ 0}`; both are homeomorphic to open subsets of `[0, 1] × ℓ² ≃ₜ ℓ²` (§1.1). So
+  `S` and `B`, each covered by two such open sets, are contractible `ℓ²`-manifolds, hence
+  homeomorphic to `ℓ²` (§2.2). The topology of `C` depends only on that of `ℓ²`, so `C` is
+  homeomorphic to the cone over `S`, which `(x, t) ↦ t • x` identifies with `B`;
 - items 1–3 and the characterisation theorem;
 - **fine domination** (*Characterizing Hilbert space topology*, Theorem 4.1 and Remark 4.2): a
   Polish ANR `X` that for every open cover `𝒰` admits a proper map `p : M → X` from an
   `ℓ²`-manifold and a map `q : X → M` with `p ∘ q` `𝒰`-homotopic to the identity is an
   `ℓ²`-manifold; in particular the image of an `ℓ²`-manifold under a proper cell-like map onto a
-  Polish ANR, or under a proper retraction, is an `ℓ²`-manifold;
+  Polish ANR (`IsCellLikeMap.nonempty_chartedSpace_l2`), or under a proper retraction, is an
+  `ℓ²`-manifold;
 - **corollary**: for every `ℓ²`-manifold `M` the spaces `M × Q`, `M × unitInterval` and `M × ℝⁿ`
   are `ℓ²`-manifolds homotopy equivalent to `M`, hence homeomorphic to `M` (§2.2);
 - **corollary**: every open subset of a Polish ANR with the discrete approximation property has
@@ -388,7 +421,7 @@ Targets:
   backward by applying the hypothesis to `A = ℕ × Q`, whose closed embeddings carry the sets
   `{n} × Q` to a discrete family.
 
-*Needs:* §§1.2, 1.3, 2.2, 3.1, 4.1; CellLikeMapsAndNearHomeomorphisms §§1.1, 1.3, 4.1, 4.2;
+*Needs:* §§1.1, 1.2, 1.3, 2.2, 3.1, 4.1; CellLikeMapsAndNearHomeomorphisms §§1.1, 1.3, 4.1, 4.2;
 HilbertCubeAndZSets §2.2; AbsoluteRetractsAndExtensors §§2.2, 2.3, 3.3.
 
 **Checks.**
@@ -408,7 +441,8 @@ HilbertCubeAndZSets §2.2; AbsoluteRetractsAndExtensors §§2.2, 2.3, 3.3.
 
 Prove **Toruńczyk's characterisation of Hilbert space**: a topological space is homeomorphic to
 `ℓ²` if and only if it is a Polish absolute retract with the discrete approximation property
-(Toruńczyk, *Characterizing Hilbert space topology*).
+(`nonempty_homeomorph_l2_iff`; Toruńczyk, *Characterizing Hilbert space topology*, statement (i) of
+the introduction, p. 248).
 
 Proof from the earlier sections: `ℓ²` is an AR (AbsoluteRetractsAndExtensors §1.2), is Polish, and
 has the property (§4.1). Conversely a Polish AR `X` with the property is an `ℓ²`-manifold by
@@ -425,7 +459,7 @@ topological space with `[PolishSpace X]` such that
   `f n z` and `g n z`, and such that every point of `X` has a neighbourhood `V` for which
   `V ∩ range (g m)` and `V ∩ range (g n)` are both nonempty only when `m = n`.
 
-Then `X` is homeomorphic to `lp (fun _ : ℕ => ℝ) 2`.
+Then `X` is homeomorphic to `lp (fun _ : ℕ => ℝ) 2` (`nonempty_homeomorph_lp_two`).
 
 *Needs:* §§1.2, 3.1, 4.1, 4.2; AbsoluteRetractsAndExtensors §§1.1, 1.2.
 
@@ -447,10 +481,10 @@ Then `X` is homeomorphic to `lp (fun _ : ℕ => ℝ) 2`.
 ### 5.1 Fréchet spaces and convex sets
 
 Prove the **Anderson–Kadec theorem**: every separable infinite-dimensional Fréchet space is
-homeomorphic to `ℓ²` (Kadec for Banach spaces, Anderson for Fréchet spaces; Bessaga and
-Pełczyński, *Selected Topics in Infinite-Dimensional Topology*; Toruńczyk, *Characterizing Hilbert
-space topology*, Appendix to §6, for the proof from §4.3 followed here; Sakai, *Topology of
-Infinite-Dimensional Manifolds*, §3.5).
+homeomorphic to `ℓ²` (`nonempty_homeomorph_l2_of_locallyConvexSpace`; Kadec for Banach spaces,
+Anderson for Fréchet spaces; Bessaga and Pełczyński, *Selected Topics in Infinite-Dimensional
+Topology*; Toruńczyk, *Characterizing Hilbert space topology*, Appendix to §6, for the proof from
+§4.3 followed here; Sakai, *Topology of Infinite-Dimensional Manifolds*, §3.5).
 
 Targets:
 
@@ -464,11 +498,20 @@ Targets:
   `‖g n y − f n y‖ < α (f n y)`, points of different ranges are at distance at least `α (f n y) / 4`
   apart, and a convergent sequence `g (n k) (y k)` with `n k → ∞` would force
   `α (f (n k) (y k)) → 0` while `f (n k) (y k)` converges, contradicting `α > 0` at the limit;
-- **the general case** (case 3° there): by Eidelheit's theorem a separable Fréchet space that is
-  not a Banach space, up to isomorphism, has a closed subspace `E₀` with `E / E₀` isomorphic to
-  `ℕ → ℝ`; the Bartle–Graves continuous right inverse of the quotient map gives
-  `E ≃ₜ (ℕ → ℝ) × E₀ ≃ₜ ℓ² × E₀` (HilbertCubeAndZSets §4.2), and `ℓ² × E₀ ≃ₜ ℓ²` by §3.1 because
-  `E₀` is a Polish AR;
+- **Eidelheit's theorem**: a Fréchet space `E` whose topology is induced by no norm has a closed
+  linear subspace `E₀` such that `E / E₀` is isomorphic, as a topological vector space, to
+  `ℕ → ℝ` (Bessaga and Pełczyński, *Selected Topics in Infinite-Dimensional Topology*, p. 184, the
+  reference given for Eidelheit's theorem in Toruńczyk, *Characterizing Hilbert space topology*,
+  Appendix to §6, case 3°);
+- **the general case** (case 3° there): if the topology of `E` is induced by no norm, take `E₀`
+  by Eidelheit's theorem. The quotient map `q : E → E / E₀` is open
+  (`QuotientAddGroup.isOpenMap_coe`), so `y ↦ q ⁻¹' {y}` is lower hemicontinuous
+  (`isOpenMap_iff_lowerHemicontinuous`) with closed convex nonempty values on the metrizable, hence
+  paracompact and normal, space `E / E₀`, and Michael's selection theorem
+  (`LowerHemicontinuous.exists_continuous_selection`) gives a continuous `σ : E / E₀ → E` with
+  `q ∘ σ = id`, the Bartle–Graves right inverse. Then `x ↦ (q x, x − σ (q x))` is a homeomorphism
+  `E ≃ₜ (E / E₀) × E₀ ≃ₜ (ℕ → ℝ) × E₀ ≃ₜ ℓ² × E₀` (HilbertCubeAndZSets §4.2), and
+  `ℓ² × E₀ ≃ₜ ℓ²` by §3.1 because `E₀` is a Polish AR;
 - the Anderson–Kadec theorem, from the two previous targets;
 - **convex sets**: every closed convex subset of a separable Fréchet space that is not locally
   compact is homeomorphic to `ℓ²` (Dobrowolski and Toruńczyk, *Separable complete ANR's admitting
@@ -479,8 +522,9 @@ Corollaries, each a target: every separable infinite-dimensional Banach space is
 the space `C(ℝ, ℝ)` with the compact-open topology is homeomorphic to `ℓ²`; every separable
 infinite-dimensional Banach manifold that is metrizable is an `ℓ²`-manifold.
 
-*Needs:* §§3.1, 4.3; HilbertCubeAndZSets §4.2; AbsoluteRetractsAndExtensors §1.2; Mathlib
-`LocallyConvexSpace`, `PolishSpace`.
+*Needs:* §§3.1, 4.1, 4.3; HilbertCubeAndZSets §4.2; AbsoluteRetractsAndExtensors §1.2; Mathlib
+`LocallyConvexSpace`, `PolishSpace`, `QuotientAddGroup.isOpenMap_coe`,
+`isOpenMap_iff_lowerHemicontinuous`, `LowerHemicontinuous.exists_continuous_selection`.
 
 **Checks.**
 
@@ -497,7 +541,7 @@ infinite-dimensional Banach manifold that is metrizable is an `ℓ²`-manifold.
 Prove (Toruńczyk, *Characterizing Hilbert space topology*, Theorem 5.1 (a); Sakai, *Topology of
 Infinite-Dimensional Manifolds*, §3.5): if `X n`, `n : ℕ`, are Polish absolute retracts and
 `X n` is not compact for infinitely many `n`, then `∀ n, X n` with the product topology is
-homeomorphic to `ℓ²`.
+homeomorphic to `ℓ²` (`nonempty_homeomorph_pi_l2`).
 
 Route (Toruńczyk, proof of Theorem 5.1 and the Lemma before it). The product `X` is a Polish AR
 (AbsoluteRetractsAndExtensors §1.4).
@@ -510,10 +554,13 @@ Route (Toruńczyk, proof of Theorem 5.1 and the Lemma before it). The product `X
   `g y n = c n (f y n, φ n y, 2ⁿ * α (f y))`. With the metric `max n, min (2⁻ⁿ) (d n)` on `X`,
   `g` is within `α ∘ f` of `f` and is a closed embedding. Applied to `Y = ℕ × Q` this gives the
   discrete approximation property, and §4.3 applies.
+- **Closed rays.** If `A` and `B` are noncompact Polish ARs, then `A × B` contains a closed
+  subset homeomorphic to `[0, ∞)` (Toruńczyk, proof of Theorem 5.1, p. 258, with a reference to
+  Curtis and Vo-Thanh-Liem, *Infinite products which are homeomorphic to Hilbert space*).
 - **Reduction.** Partition `ℕ` into infinitely many infinite sets, each containing infinitely many
   `n` with `X n` noncompact, and regroup the product accordingly. A product of two noncompact
-  Polish ARs contains a closed copy of `[0, ∞)` (Toruńczyk, citing Curtis and Vo-Thanh-Liem), so
-  after a second regrouping each factor contains a closed copy of the countable power of
+  Polish ARs contains a closed copy of `[0, ∞)` (closed rays, above), so after a second
+  regrouping each factor contains a closed copy of the countable power of
   `[0, ∞)`, in which every Polish space, in particular `ℓ²`, embeds as a closed subset through a
   sequence of partitions of unity. The Lemma concludes.
 
@@ -534,20 +581,28 @@ Route (Toruńczyk, proof of Theorem 5.1 and the Lemma before it). The product `X
 Prove the **Dobrowolski–Toruńczyk theorem** (Dobrowolski and Toruńczyk, *Separable complete ANR's
 admitting a group structure are Hilbert manifolds*): let `G` be a topological group whose
 topology is Polish and which is an ANR. If `G` is not locally compact, then `G` is an
-`ℓ²`-manifold.
+`ℓ²`-manifold (`nonempty_chartedSpace_l2_of_isTopologicalGroup`).
 
-Targets, following Banakh and Repovš, *Detecting Hilbert manifolds among isometrically homogeneous
-metric spaces*, §§4–5, whose Corollary 2.3 (2) recovers the theorem:
+For a metrizable group `G`, fix a left-invariant metric `d` inducing its topology, which exists by
+LocallyCompactGroupsAndGleasonYamabe §0.3 (Birkhoff–Kakutani, for Hausdorff first countable
+groups); left translations are isometries for `d`. Targets, following Banakh and Repovš,
+*Detecting Hilbert manifolds among isometrically homogeneous metric spaces*, §§4–5, whose
+Corollary 2.3 (2) recovers the theorem:
 
-- a metrizable topological group has a left-invariant metric inducing its topology (Birkhoff,
-  Kakutani); for such a metric `d`, left translations are isometries;
+- **two-sided completeness**: for a Polish group `G`, the metric
+  `ρ (x, y) = d x y + d x⁻¹ y⁻¹` induces the topology of `G` and is complete. Route: the
+  completion `Ĝ` of `(G, ρ)` carries a topological group structure extending that of `G`
+  (Raikov), and `G`, being completely metrizable, is a dense `G_δ` subgroup of it; a coset `g * G`
+  with `g ∉ G` would be a second dense `G_δ` subset of `Ĝ` disjoint from `G`, which the Baire
+  category theorem excludes, so `G = Ĝ` (Banakh and Repovš, proof of Corollary 2.2, for both
+  facts);
 - **no small ball is totally bounded**: if a Polish group `G` has a neighbourhood of the identity
-  that is totally bounded for `d`, then `G` is locally compact. Route: `G` is then locally
-  precompact, so it is a dense subgroup of the locally compact completion of `G` for its two-sided
-  uniformity (Weil); being Polish it is a `G_δ` there, and a dense `G_δ` subgroup of a Polish group
-  is the whole group, since two disjoint cosets cannot both be dense `G_δ` sets (Baire). So every
-  ball `B (1, r)` of a Polish group that is not locally compact contains an infinite set whose
-  points are pairwise at distance at least some `δ > 0`;
+  that is totally bounded for `d`, then `G` is locally compact. Route: some closed ball `W` about
+  `1` is then totally bounded; `W` is symmetric, since `d 1 g⁻¹ = d g 1`, so every sequence in
+  `W` has a subsequence `(g n)` with `(g n)` and `(g n⁻¹)` both `d`-Cauchy, that is, a
+  `ρ`-Cauchy subsequence, which converges in `W` by two-sided completeness; so `W` is a compact
+  neighbourhood of `1`. So every ball `B (1, r)` of a Polish group that is not locally compact
+  contains an infinite set whose points are pairwise at distance at least some `δ > 0`;
 - **separated cubes** (Banakh and Repovš, Lemma 5.1 with `κ = ω`, for the group acting on itself
   by left translations): let `G` be a Polish ANR group that is not locally compact. For every
   `ε > 0` there is `δ > 0` such that for every finite `A ⊆ G` and every `f : Iⁿ → G` there is
@@ -574,7 +629,7 @@ State the last target also in the following form, which uses only Mathlib's voca
 be a group with a topology such that `[IsTopologicalGroup G]` and `[PolishSpace G]`. Suppose that
 for every metrizable space `Z` and every closed embedding `e : G → Z` there is a continuous
 `r : Z → G` with `r (e x) = x` for all `x`, and that `G` is not a `LocallyCompactSpace`. Then `G`
-is homeomorphic to `lp (fun _ : ℕ => ℝ) 2`.
+is homeomorphic to `lp (fun _ : ℕ => ℝ) 2` (`nonempty_homeomorph_lp_two_of_isTopologicalGroup`).
 
 Corollaries, each a target.
 
@@ -584,8 +639,9 @@ Corollaries, each a target.
   homeomorphic to `ℓ²`: it is a Polish group, it is a convex subset of `C([0, 1], ℝ)` and so an AR
   (AbsoluteRetractsAndExtensors §1.2), and it is not locally compact.
 
-*Needs:* §§4.1, 4.2, 4.3; AbsoluteRetractsAndExtensors §§1.1, 1.2; Mathlib `IsTopologicalGroup`,
-`PolishSpace`, `LocallyCompactSpace`.
+*Needs:* §§4.1, 4.2, 4.3; AbsoluteRetractsAndExtensors §§1.1, 1.2, 2.4;
+LocallyCompactGroupsAndGleasonYamabe §0.3; Mathlib `IsTopologicalGroup`, `PolishSpace`,
+`LocallyCompactSpace`.
 
 **Checks.**
 
@@ -619,6 +675,9 @@ The following belong elsewhere.
 - Bing's shrinking criterion and fine homotopy equivalences belong to
   CellLikeMapsAndNearHomeomorphisms; ANR theory and Dugundji's theorem belong to
   AbsoluteRetractsAndExtensors.
+- Discrete families of sets and their basic properties belong to MetrizationTheorems §1.1, and
+  left-invariant metrics on metrizable groups (Birkhoff–Kakutani) to
+  LocallyCompactGroupsAndGleasonYamabe §0.3.
 - Manifolds modelled on nonseparable Hilbert spaces `ℓ²(Γ)`, the characterisation of them, and the
   theorem that every Fréchet space is homeomorphic to a Hilbert space of the same weight are not
   part of this roadmap.
@@ -641,6 +700,12 @@ The following belong elsewhere.
 - `Mathlib/Geometry/Manifold/ChartedSpace.lean`: `ChartedSpace`.
 - `Mathlib/Topology/Algebra/Group/Defs.lean`: `IsTopologicalGroup`.
 - `Mathlib/Topology/Algebra/Module/LocallyConvex.lean`: `LocallyConvexSpace`.
+- `Mathlib/Topology/Algebra/Group/Quotient.lean`: `QuotientAddGroup.isOpenMap_coe`, the quotient
+  map by a subgroup is open.
+- `Mathlib/Topology/Semicontinuity/Hemicontinuity.lean`: `isOpenMap_iff_lowerHemicontinuous`.
+  `Mathlib/Topology/Semicontinuity/Michael.lean`: `LowerHemicontinuous.exists_continuous_selection`,
+  Michael's selection theorem for a lower hemicontinuous map from a paracompact normal space to a
+  Fréchet space with closed convex nonempty values; used for the Bartle–Graves step of §5.1.
 - Mathlib has no manifolds modelled on `ℓ²` in the topological category beyond `ChartedSpace`,
   and no theorem identifying a space with `ℓ²` up to homeomorphism other than through linear
   isometries.
@@ -649,7 +714,8 @@ The following belong elsewhere.
 
 - §1.1: ANR, AR. §1.2: Dugundji's theorem; convex subsets of metrizable locally convex spaces are
   ARs. §1.3: ARs are the contractible ANRs. §1.4: countable products of ARs.
-- §§2.1–2.3: covers, homotopy extension, small homotopies. §3.1: manifolds modelled on an ANR.
+- §§2.1–2.3: covers, homotopy extension, small homotopies. §2.4: ANRs are locally path
+  connected. §3.1: manifolds modelled on an ANR.
   §3.3: nerves. §5.1: homotopy dense subsets.
 
 ### From TauCetiRoadmap.CellLikeMapsAndNearHomeomorphisms
@@ -667,6 +733,17 @@ The following belong elsewhere.
 
 - §8.11: simplicial complexes and their metric realizations, used in Layer 2.
 
+### From TauCetiRoadmap.MetrizationTheorems
+
+- §1.1: discrete families of sets, used here for families indexed by `ℕ`: a discrete family is
+  locally finite, its members are pairwise disjoint and their closures form a discrete family.
+  Used in the Conventions and §4.1.
+
+### From TauCetiRoadmap.LocallyCompactGroupsAndGleasonYamabe
+
+- §0.3: a Hausdorff first countable topological group, in particular a metrizable one, has a
+  left-invariant metric inducing its topology. Used in §5.3.
+
 ## References
 
 - R. D. Anderson, *Hilbert space is homeomorphic to the countable infinite product of lines*,
@@ -677,15 +754,17 @@ The following belong elsewhere.
 - R. D. Anderson and R. Schori, *Factors of infinite-dimensional manifolds*, Trans. Amer. Math.
   Soc. 142 (1969), 315–330.
 - T. Banakh and D. Repovš, *Detecting Hilbert manifolds among isometrically homogeneous metric
-  spaces*, arXiv:0908.4205. Corollary 2.3, Lemmas 4.4, 4.5 and 5.1.
+  spaces*, arXiv:0908.4205. The proof of Corollary 2.2, Corollary 2.3, Lemmas 4.4, 4.5 and 5.1.
 - T. Banakh and I. Zarichnyi, *Topological groups and convex sets homeomorphic to non-separable
   Hilbert spaces*, Cent. Eur. J. Math. 6 (2008), 77–86.
 - C. Bessaga and A. Pełczyński, *Selected Topics in Infinite-Dimensional Topology*, Monografie
-  Matematyczne 58, PWN, Warsaw, 1975.
+  Matematyczne 58, PWN, Warsaw, 1975. Eidelheit's theorem, p. 184.
 - W. H. Cutler, *Negligible subsets of infinite-dimensional Fréchet manifolds*, Proc. Amer. Math.
   Soc. 23 (1969), 668–675.
 - T. A. Chapman, *Deficiency in infinite-dimensional manifolds*, General Topology and Appl. 1
   (1971), 263–272.
+- D. W. Curtis and Vo-Thanh-Liem, *Infinite products which are homeomorphic to Hilbert space*,
+  General Topology Appl. 10 (1979), 19–26.
 - T. Dobrowolski and H. Toruńczyk, *Separable complete ANR's admitting a group structure are
   Hilbert manifolds*, Topology Appl. 12 (1981), 229–235.
 - D. W. Henderson, *Infinite-dimensional manifolds are open subsets of Hilbert space*, Topology 9
@@ -703,14 +782,14 @@ The following belong elsewhere.
   (universality and the discrete cells property), §3.4 (characterisation), §3.5 (Fréchet spaces
   and countable products of ARs).
 - H. Toruńczyk, *Absolute retracts as factors of normed linear spaces*, Fund. Math. 86 (1974),
-  53–67.
+  53–67. Theorems 3.2 and 4.3, Corollary 3.4.
 - H. Toruńczyk, *Concerning locally homotopy negligible sets and characterization of
   ℓ₂-manifolds*, Fund. Math. 101 (1978), 93–110. Proposition 5.1.
 - H. Toruńczyk, *On CE-images of the Hilbert cube and characterization of Q-manifolds*, Fund.
   Math. 106 (1980), 31–40. §3, Sublemma.
 - H. Toruńczyk, *Characterizing Hilbert space topology*, Fund. Math. 111 (1981), 247–262.
-  Proposition 2.1, Theorem 3.1, Corollary 3.2, Theorem 4.1 and Remark 4.2, Theorem 5.1, and the
-  Appendix to §6.
+  Statement (i) of the introduction (p. 248), Proposition 2.1, Theorem 3.1, Corollary 3.2,
+  Theorem 4.1 and Remark 4.2, Theorem 5.1 and its proof (p. 258), and the Appendix to §6.
 - H. Toruńczyk, *A correction of two papers concerning Hilbert manifolds*, Fund. Math. 125 (1985),
-  89–93. §A (Z-sets and strong Z-sets), Theorem B1, Remark B2, §C (corrections to Proposition
-  2.1 and Theorem 3.1 of the 1981 paper).
+  89–93. §A (Z-sets and strong Z-sets), Theorem B1 and its proof, Remark B2, §C (corrections to
+  Proposition 2.1 and Theorem 3.1 of the 1981 paper).

@@ -1,9 +1,6 @@
 module
 
 public import Mathlib
-public import TauCetiRoadmap.AbsoluteRetractsAndExtensors.Suggested
-public import TauCetiRoadmap.CellLikeMapsAndNearHomeomorphisms.Suggested
-public import TauCetiRoadmap.HilbertCubeAndZSets.Suggested
 
 /-!
 # Hilbert space manifolds and the characterisation of Hilbert space: target signatures
@@ -11,28 +8,81 @@ public import TauCetiRoadmap.HilbertCubeAndZSets.Suggested
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
 principal definitions and headline theorems against the pinned Mathlib, every theorem with `sorry`;
 every definition has a real body. The README's remaining targets, API lists, routes and Checks are
-not restated, and the forms below are suggestions, not an exhaustive checklist.
+not restated, and the forms below are suggestions, not an exhaustive checklist. Every headline
+theorem of the README is statable at the pin and is stated here.
 
 Hilbert space is `lp (fun _ : ℕ => ℝ) 2`, abbreviated `L2` in this file. An `ℓ²`-manifold is a
-separable metrizable space `M` with a `ChartedSpace L2 M` structure. ANRs and control by open
-covers are those of the AbsoluteRetractsAndExtensors roadmap, near-homeomorphisms and fine homotopy
-equivalences those of the CellLikeMapsAndNearHomeomorphisms roadmap, and the Hilbert cube and
-Z-sets those of the HilbertCubeAndZSets roadmap, imported from their `Suggested.lean` files.
+separable metrizable space `M` with a `ChartedSpace L2 M` structure. ANRs, ARs and control by open
+covers are those of the AbsoluteRetractsAndExtensors roadmap, near-homeomorphisms and cell-like
+maps those of the CellLikeMapsAndNearHomeomorphisms roadmap, and Z-sets those of the
+HilbertCubeAndZSets roadmap. The few of their predicates that the statements below need are
+restated here on Mathlib's carriers, so that the file imports Mathlib alone.
 -/
 
 @[expose] public section
 
-universe u
+universe u v
 
 namespace TauCetiRoadmap.HilbertSpaceManifolds
 
 open Set Topology TopologicalSpace unitInterval
-open TauCetiRoadmap.AbsoluteRetractsAndExtensors
-open TauCetiRoadmap.CellLikeMapsAndNearHomeomorphisms
-open TauCetiRoadmap.HilbertCubeAndZSets
 
 /-- The separable Hilbert space `ℓ²` (README Conventions). -/
 abbrev L2 : Type := lp (fun _ : ℕ => ℝ) 2
+
+/-! ## Conventions: the predicates of the supplier roadmaps -/
+
+/-- A metric absolute neighbourhood retract (README Conventions, after AbsoluteRetractsAndExtensors,
+Conventions): a metrizable space that is a retract of a neighbourhood of its image under every
+closed embedding into a metrizable space. -/
+def IsAbsoluteNeighborhoodRetract (X : Type u) [TopologicalSpace X] : Prop :=
+  MetrizableSpace X ∧
+    ∀ (Z : Type u) [TopologicalSpace Z] [MetrizableSpace Z] (e : X → Z), IsClosedEmbedding e →
+      ∃ (U : Set Z) (r : Z → X), IsOpen U ∧ range e ⊆ U ∧ ContinuousOn r U ∧ ∀ x, r (e x) = x
+
+/-- An absolute retract (README Conventions, after AbsoluteRetractsAndExtensors §1.1): a
+metrizable space that is a retract of every metrizable space in which it is embedded as a closed
+subset. -/
+def IsAbsoluteRetract (X : Type u) [TopologicalSpace X] : Prop :=
+  MetrizableSpace X ∧
+    ∀ (Z : Type u) [TopologicalSpace Z] [MetrizableSpace Z] (e : X → Z), IsClosedEmbedding e →
+      ∃ r : C(Z, X), ∀ x, r (e x) = x
+
+/-- An open cover, as a set of open sets whose union is the whole space (README Conventions,
+after AbsoluteRetractsAndExtensors §2.1). -/
+def IsOpenCoverSet {Y : Type*} [TopologicalSpace Y] (𝒰 : Set (Set Y)) : Prop :=
+  (∀ U ∈ 𝒰, IsOpen U) ∧ ⋃₀ 𝒰 = univ
+
+/-- Two functions are `𝒰`-close when each pair of values lies in a common member of `𝒰` (README
+Conventions, after AbsoluteRetractsAndExtensors §2.1). -/
+def CoverClose {T : Type*} {Y : Type*} (𝒰 : Set (Set Y)) (f g : T → Y) : Prop :=
+  ∀ t, ∃ U ∈ 𝒰, f t ∈ U ∧ g t ∈ U
+
+/-- A near-homeomorphism (README Conventions, after CellLikeMapsAndNearHomeomorphisms §1.1): a map
+that is `𝒰`-close to a homeomorphism for every open cover `𝒰` of the target. -/
+def IsNearHomeomorph {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : C(X, Y)) : Prop :=
+  ∀ 𝒰 : Set (Set Y), IsOpenCoverSet 𝒰 → ∃ h : X ≃ₜ Y, CoverClose 𝒰 h f
+
+/-- A cell-like space (README Conventions, after CellLikeMapsAndNearHomeomorphisms §3.1): a
+nonempty compact metrizable space every map from which to an ANR is null-homotopic. -/
+def IsCellLike (K : Type u) [TopologicalSpace K] : Prop :=
+  Nonempty K ∧ CompactSpace K ∧ MetrizableSpace K ∧
+    ∀ (P : Type u) [TopologicalSpace P], IsAbsoluteNeighborhoodRetract P →
+      ∀ f : C(K, P), f.Nullhomotopic
+
+/-- A cell-like map (README Conventions, after CellLikeMapsAndNearHomeomorphisms §3.2): a proper
+surjection whose fibres are cell-like. -/
+def IsCellLikeMap {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : X → Y) : Prop :=
+  IsProperMap f ∧ Function.Surjective f ∧ ∀ y, IsCellLike (f ⁻¹' {y})
+
+/-- A Z-set (README Conventions, after HilbertCubeAndZSets, Conventions and §2.1): a closed set
+`A` such that the identity is `𝒰`-close, for every open cover `𝒰`, to a map into the complement
+of `A`. -/
+def IsZSet {X : Type u} [TopologicalSpace X] (A : Set X) : Prop :=
+  IsClosed A ∧ ∀ 𝒰 : Set (Set X), IsOpenCoverSet 𝒰 →
+    ∃ f : C(X, X), (∀ x, f x ∉ A) ∧ CoverClose 𝒰 f id
 
 /-! ## Layer 1: Hilbert space manifolds -/
 
@@ -57,19 +107,22 @@ theorem isNearHomeomorph_fst_prod_l2 : IsNearHomeomorph (ContinuousMap.fst : C(M
 theorem _root_.IsCompact.isZSet_of_chartedSpace_l2 {K : Set M} (hK : IsCompact K) : IsZSet K := by
   sorry
 
-/-- README 1.3: maps of Polish spaces into an `ℓ²`-manifold are approximated by Z-embeddings. -/
+/-- README 1.3: maps of Polish spaces into an `ℓ²`-manifold are approximated by Z-embeddings,
+closed embeddings whose range is a Z-set. -/
 theorem exists_isZEmbedding_coverClose {A : Type u} [TopologicalSpace A] [PolishSpace A]
     (f : C(A, M)) {𝒰 : Set (Set M)} (h𝒰 : IsOpenCoverSet 𝒰) :
-    ∃ g : A → M, IsZEmbedding g ∧ CoverClose 𝒰 g f := by
+    ∃ g : A → M, IsClosedEmbedding g ∧ IsZSet (range g) ∧ CoverClose 𝒰 g f := by
   sorry
 
-/-- README 1.3, Z-set unknotting. -/
+/-- README 1.3, Z-set unknotting: for every open cover `𝒰` there is an open cover `𝒱` such that a
+homeomorphism between Z-sets joined to the inclusion by a homotopy whose tracks lie in members of
+`𝒱` extends to a homeomorphism of the manifold that is `𝒰`-close to the identity. -/
 theorem exists_cover_forall_exists_homeomorph_extension {𝒰 : Set (Set M)}
     (h𝒰 : IsOpenCoverSet 𝒰) :
     ∃ 𝒱 : Set (Set M), IsOpenCoverSet 𝒱 ∧
       ∀ (A B : Set M) (h : A ≃ₜ B), IsZSet A → IsZSet B →
-        CoverHomotopic 𝒱 (⟨fun a : A => (a : M), by fun_prop⟩ : C(A, M))
-          ⟨fun a : A => (h a : M), by fun_prop⟩ →
+        (∃ H : ContinuousMap.Homotopy (⟨fun a : A => (a : M), by fun_prop⟩ : C(A, M))
+            ⟨fun a : A => (h a : M), by fun_prop⟩, ∀ a : A, ∃ V ∈ 𝒱, ∀ s : I, H (s, a) ∈ V) →
         ∃ H : M ≃ₜ M, (∀ a : A, H a = h a) ∧ CoverClose 𝒰 H id := by
   sorry
 
@@ -113,16 +166,14 @@ theorem nonempty_homeomorph_prod_l2 {X : Type u} [TopologicalSpace X] [PolishSpa
 
 /-! ## Layer 4: the characterisation theorems -/
 
-/-- A discrete family of sets (README Conventions): every point has a neighbourhood meeting the
-member of at most one index. -/
-def IsDiscreteFamily {X : Type u} [TopologicalSpace X] (A : ℕ → Set X) : Prop :=
-  ∀ x, ∃ V ∈ 𝓝 x, ∀ m n, (V ∩ A m).Nonempty → (V ∩ A n).Nonempty → m = n
-
-/-- The discrete approximation property (README Conventions and 4.1). -/
+/-- The discrete approximation property (README Conventions and 4.1): every sequence of maps of
+the Hilbert cube is approximated, for every open cover, by maps whose ranges form a discrete
+family, that is, every point has a neighbourhood meeting the range of at most one index
+(MetrizationTheorems §1.1). -/
 def HasDiscreteApproximation (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ (f : ℕ → C(HilbertCube, X)) (𝒰 : Set (Set X)), IsOpenCoverSet 𝒰 →
-    ∃ g : ℕ → C(HilbertCube, X),
-      (∀ n, CoverClose 𝒰 (g n) (f n)) ∧ IsDiscreteFamily fun n => range (g n)
+  ∀ (f : ℕ → C(ℕ → unitInterval, X)) (𝒰 : Set (Set X)), IsOpenCoverSet 𝒰 →
+    ∃ g : ℕ → C(ℕ → unitInterval, X), (∀ n, CoverClose 𝒰 (g n) (f n)) ∧
+      ∀ x, ∃ V ∈ 𝓝 x, ∀ m n, (V ∩ range (g m)).Nonempty → (V ∩ range (g n)).Nonempty → m = n
 
 /-- README 4.1: `ℓ²` has the discrete approximation property. -/
 theorem hasDiscreteApproximation_l2 : HasDiscreteApproximation L2 := by
