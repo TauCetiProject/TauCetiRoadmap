@@ -24,7 +24,7 @@ simple-object/coinduced-cocycle comparisons.
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
 **sol 6.1**, using **the textbooks and papers cited in References** as
-mathematical sources. Drafting was AI-assisted.
+mathematical sources. Drafting was AI-assisted; aided by Muse Spark and Codex.
 
 ## Conventions
 
@@ -79,13 +79,13 @@ and exactness of module functors;
 
 ### 0.3 Ordinary Eilenberg–Watts and the source endofunctor tensor
 
-For a finite-dimensional k-algebra A, construct the equivalence between
-finite-dimensional A-bimodules and k-linear right-exact endofunctors of
-finite-dimensional left A-modules, with V sent to V⊗_A−. The inverse
-evaluates at A and obtains its right A-action from right multiplication
-maps. Construct the presentation comparison on every module, natural
-transformations and mutually inverse comparisons. Prove it is monoidal
-for source composition F∘G by the relative tensor associator and unit.
+For a finite-dimensional k-algebra A, consume the finite Eilenberg–Watts
+equivalence of FiniteTensorAndExactModuleCategories §0.3, specialized
+to B=A: V is sent to V⊗_A−, and the inverse is evaluation at A with
+its right A-action. Its finite-presentation comparison and natural
+transformations are supplied there. Prove here that this equivalence
+is monoidal for source composition F∘G by the relative tensor
+associator and unit.
 Do not assume A is semisimple or that these endofunctors are exact.
 Construct the full right-exact linear endofunctor subcategory and its
 monoidal closure; its objects retain the actual functor and its properties.
@@ -94,9 +94,9 @@ Use Mathlib's monoidal opposite of the endofunctor category to express
 source composition, with object formula F(G(X)) and tensor transformation
 formula α_(G(X)) followed by F'(β_X). Give unitors, associator and the
 left-tensoring strong monoidal functor. Reuse
-`MonoidalCategory.selfLeftAction`, `curriedActionMop` and its proved
-`curriedActionMopMonoidal` instance, together with
-`actionOfMonoidalFunctorToEndofunctorMop` for the inverse action comparison.
+`CategoryTheory.MonoidalCategory.selfLeftAction`, `CategoryTheory.MonoidalCategory.MonoidalLeftAction.curriedActionMop` and its proved
+`CategoryTheory.MonoidalCategory.MonoidalLeftAction.curriedActionMopMonoidal` instance, together with
+`CategoryTheory.MonoidalCategory.MonoidalLeftAction.actionOfMonoidalFunctorToEndofunctorMop` for the inverse action comparison.
 The generic regular action and the source-ordered action/endofunctor
 construction already exist in Mathlib; the component and algebra-module
 comparisons here use them, rather than rebuilding their monoidal data.
@@ -123,21 +123,24 @@ the equivalence of endofunctor tensor categories are distinct comparisons.
 For all modules over a unital k-algebra, use k-linear right-exact functors
 commuting with filtered colimits. Prove these preserve all colimits by
 the finite-sum/cokernel and filtered-union reductions, and establish the
-same tensor equivalence. Integrate the native preadditive-module
+same tensor equivalence. Integrate the preadditive-module
 Eilenberg–Watts comparison and its inverse tensor comparison; specialize
 to the one-object preadditive category of A and supply the k-linear,
-left/right-module and finite-dimensional adapters here. Reuse the native
-`TauCeti.ModCat.Bimod.eilenbergWatts`,
-`tensorLeftEilenbergWattsIso` and `eilenbergWattsTensorLeftIso` shapes,
-rather than a second abstract coend or bimodule carrier. Prove that finite
-presentations recover the finite-dimensional statement without requiring
-arbitrary colimits in that finite category.
+left/right-module adapters here. Integrate the preadditive-module
+Eilenberg–Watts equivalence and its tensor comparisons, specializing them
+to one object rather than introducing a second abstract coend or bimodule
+carrier. Construct the complete comparison and inverse tensor maps
+where the module/bimodule APIs do not already provide them.
+Compare their restriction with the finite-dimensional equivalence from
+FiniteTensorAndExactModuleCategories §0.3, without requiring arbitrary
+colimits in that finite category.
 
-*Needs:* §0.1; Mathlib `ModuleCat`, linear/additive functors, finite
+*Needs:* §0.1; FiniteTensorAndExactModuleCategories §0.3 for finite
+Eilenberg–Watts; Mathlib `ModuleCat`, linear/additive functors, finite
 presentations, right-exactness, filtered colimits, `MonoidalOpposite`
 and `CategoryTheory.endofunctorMonoidalCategory`,
-`MonoidalCategory.MonoidalLeftAction.curriedActionMop`,
-`curriedActionMopMonoidal` and `actionOfMonoidalFunctorToEndofunctorMop`;
+`CategoryTheory.MonoidalCategory.MonoidalLeftAction.curriedActionMop`,
+`CategoryTheory.MonoidalCategory.MonoidalLeftAction.curriedActionMopMonoidal` and `CategoryTheory.MonoidalCategory.MonoidalLeftAction.actionOfMonoidalFunctorToEndofunctorMop`;
 Tau Ceti native
 preadditive module/bimodule tensor, Yoneda and Eilenberg–Watts comparisons
 integrated and specialized in this target.
@@ -270,20 +273,25 @@ their FP dimensions by EGNO Corollaries 6.3.5–6.3.6, as in Theorem 7.17.4.
 This is the case proved there; §2.4 supplies the general multitensor
 extension as a separate target, rather than attributing it to this proof.
 
-For an indecomposable finite multitensor E, construct its simple unit
-summands 𝟙_i with decomposition maps. Prove semisimplicity of End(𝟙),
-orthogonality 𝟙_i⊗𝟙_j=0 for i≠j, and nonvanishing of all blocks E_ij,
-where E_ij consists of objects isomorphic to 𝟙_i⊗X⊗𝟙_j.
-Prove each E_ii is a finite tensor category and each E_ij is a nonzero
-exact E_ii-E_jj bimodule category (EGNO Theorem 4.3.1, Remark 4.3.4).
+For an indecomposable finite multitensor E, consume the unit-block
+construction of FiniteTensorAndExactModuleCategories §0.6: the simple
+unit summands 𝟙_i and their decomposition maps, semisimplicity of
+End(𝟙), orthogonality, the blocks E_ij of objects isomorphic to
+𝟙_i⊗X⊗𝟙_j, the finite tensor structure on E_ii, and the
+indecomposability/nonvanishing criterion. Prove here that each E_ij
+is exact as an E_ii-E_jj bimodule category: use the supplied block tensor
+products and the ambient associator and unitors to construct its left
+and right actions and commuting constraint, with their coherence.
+Nonzeroness follows from the supplied criterion.
 Use the faithful exact column module E⊗𝟙_i, compute its dual as E_ii^rev,
 and apply the module 2-equivalence to the column E⊗𝟙_j and its image
 E_ij. Construct E_jj^rev≃(E_ii)*_(E_ij) and the two balanced inverse
 comparisons with E_ji (Proposition 7.17.5). This route does not apply
 the restricted exchange theorem to the diagonal inclusion in E.
 
-*Needs:* §§1.1–1.2, 2.2; FiniteTensorAndExactModuleCategories §§0.1, 0.3,
-0.5, 2.1–2.2, 3.2.
+*Needs:* §§1.1–1.2, 2.2, 3.1 for the dual FP-dimension equality;
+FiniteTensorAndExactModuleCategories
+§§0.1, 0.3, 0.5–0.6, 2.1–2.2, 3.2.
 
 **Checks.** F=id gives the identity dual. The regular module retains
 C*_C≃C^rev. Rep_k(G)→Vec_k in characteristic zero is dominant and
@@ -464,8 +472,16 @@ acts as identity on nonprojective objects of Rep_k(G).
 
 ### 4.1 The regular left-right action through the Deligne product
 
-For a finite multitensor category C, construct the action of
-`C⊠C^rev` on C with decomposable object formula
+For a finite multitensor category C, first construct the componentwise
+monoidal structure and rigid duals on the finite Deligne product
+`C⊠C^rev`, extending the tensor bifunctor and coherence from
+decomposable objects through its finite universal property. Prove the
+unit is `𝟙_C⊠𝟙_C`, retaining all its summands; no simple-unit
+hypothesis is imposed. This is the multitensor extension of [EGNO]
+Proposition 4.6.1 and is owned here. FiniteTensorAndExactModuleCategories
+§0.4 supplies the underlying finite abelian Deligne product and its
+finite-tensor monoidal specialization, not this multitensor extension.
+Then construct the action of `C⊠C^rev` on C with decomposable object formula
 `(X⊠Y)⊲Z=(X⊗Z)⊗Y` and morphism formula `(f⊗h)⊗g`.
 Here `C^rev` keeps arrows and reverses tensor order, so
 `(X⊠Y)⊗(X'⊠Y')=(X⊗X')⊠(Y'⊗Y)`.
@@ -490,13 +506,15 @@ constraint. This is the category-level counterpart of an algebra acting
 on itself on both sides, not an identification of C with an algebra.
 *Needs:* §0.3 for the native action/endofunctor construction;
 FiniteTensorAndExactModuleCategories §§0.2, 0.4, 1.1 for rigid exact
-tensoring, the finite Deligne product and module coherence; [EGNO]
-Example 7.4.2, p. 136.
+tensoring, the underlying finite Deligne product and module coherence;
+[EGNO] Proposition 4.6.1 and Example 7.4.2, pp. 73–74, 136.
 
 **Checks.** For pointed labels in a noncommutative finite group the action
 is `(x,y)·z=xzy`; the product label must be `(xx',y'y)`.
 Choose noncommuting y,y' to refute the unreversed second product.
 For C=Vec the construction is the usual left-right vector tensoring.
+For C=Vec⊕Vec the unit of C⊠C^rev has four simple summands,
+so the multitensor construction cannot use a simple-unit conclusion.
 The general product need not be semisimple, even when a decomposable
 formula makes its coherence easy to display.
 
@@ -513,18 +531,18 @@ postfix/prefix stars in [EGNO] Remark 7.1.5, rather than equating
 left/right terminology without checking the evaluation direction.
 
 For d in D and c in C, give the object formulas
-`d⊲m^op=(m⊳D_pre(d))^op` and
-`m^op⊳c=(D_post(c)⊲m)^op`.
+`d⊲m^op=(m⊳D_post(d))^op` and
+`m^op⊳c=(D_pre(c)⊲m)^op`.
 For morphisms use the native dual mates and opposite arrows; the maps
 in c,d are covariant after both reversals. Obtain each associator from
 the corresponding original action associator and the reversed tensor
-comparison `D_pre(d⊗d')≅D_pre(d')⊗D_pre(d)` or
-`D_post(c⊗c')≅D_post(c')⊗D_post(c)`.
+comparison `D_post(d⊗d')≅D_post(d')⊗D_post(d)` or
+`D_pre(c⊗c')≅D_pre(c')⊗D_pre(c)`.
 Explicitly compare sources and targets before taking opposites, which
 reverses the direction of each constraint. Obtain the commuting
 constraint from the original one between
-`(D_post(c)⊲m)⊳D_pre(d)` and
-`D_post(c)⊲(m⊳D_pre(d))`, and the units from the chosen dual-unit
+`(D_pre(c)⊲m)⊳D_post(d)` and
+`D_pre(c)⊲(m⊳D_post(d))`, and the units from the chosen dual-unit
 comparisons and original action units. Prove both action pentagons,
 unit equations and the mixed coherence square on these actual maps.
 Do not insert a pivotal identification or identify a repeated dual
@@ -578,8 +596,8 @@ its finite-dimensional module category to model `Rep_ψ(L)`. Consume the
 native dictionary with factor-set representations; ψ is specified data,
 including on the zero module. An ordinary representation W of G acts
 on N by `Res_L^G(W)⊗N`, with L-operator
-`ρ_W(l)⊗ρ_N(l)`. Reuse native `IsProjectiveRep.tensorProduct`
-with factor sets 1 and ψ, and `IsProjectiveRep.comp` for restriction:
+`ρ_W(l)⊗ρ_N(l)`. Reuse native `TauCeti.IsProjectiveRep.tensorProduct`
+with factor sets 1 and ψ, and `TauCeti.IsProjectiveRep.comp` for restriction:
 they already give product
 `ψ(l,l') (ρ_W(ll')⊗ρ_N(ll'))`. Supply the category-level tensor morphisms,
 vector associator and unit constraints. The ordinary restriction
@@ -597,9 +615,10 @@ with N to `k_ψ[L]⊗N_underlying`. Check its inverse and L-action,
 then pass to direct summands. There is no division by |G| or |L|.
 Semisimple indecomposable examples are a specialization, not the
 hypothesis needed for the action construction. The general exact
-classification uses the Morita comparison in §2.2 and the pointed
-simple-object construction in §4.5; do not infer it from tensor formulas
-alone. No Hopf structure on the twisted group algebra is required.
+classification is owned by ConcreteFusionCategories, consuming the
+Morita comparison in §2.2 and this action. Section 4.5 provides only
+cochain comparisons on a specified transitive G-set; do not infer
+classification from tensor formulas alone. No Hopf structure on the twisted group algebra is required.
 *Needs:* §0.3 for restriction of actions and tensor comparisons;
 FiniteTensorAndExactModuleCategories §§1.1, 2.1 for module coherence
 and projectivity; InductionRestriction §§7.2–7.3 for the native
@@ -614,64 +633,49 @@ not ψ² or ψ⁻¹. In characteristic p, `G=L=C_p` and ψ=1 gives the
 regular action on a nonsemisimple representation category; the unit
 module need not be projective, although the module category is exact.
 
-### 4.5 Simple-object associators and the Shapiro presentation
+### 4.5 Cochain associators on a specified transitive G-set
 
-For the untwisted finite pointed category `Vec_G`, compare its module
-actions with weak G-actions by actual functors `F_g` and compositors.
-If the action is specified by module associators
-`m_(g,h,z):(gh)⊲z→g⊲(h⊲z)`, the weak-action compositor
-`F_g F_h→F_(gh)` is the inverse of this map. Preserve that direction.
-For a finite semisimple indecomposable module category, prove the simple
-objects form a transitive G-set X; choose a simple with stabilizer L
-and identify X with G/L. Extend the chosen simple-action isomorphisms
-by finite sums to the full semisimple category, retaining their scalar
-associators and gauge changes.
+Fix a finite transitive left G-set X, a base point with stabilizer L,
+and an identification X≅G/L. This section starts with these data;
+it does not classify indecomposable module categories or recover their
+stabilizers. On the semisimple category with simple labels X, specify
+the action by the permutations F_g and scalar module associators
+`m_(g,h,z):(gh)⊲z→g⊲(h⊲z)`; the weak-action compositor
+`F_g F_h→F_(gh)` is the inverse of this map.
 
 Let `A=Fun(X,kˣ)` with `(g·f)(b)=f(g⁻¹b)`.
-On simple-object coordinates define
-`Ψ(g,h,b)=m_(g,h,h⁻¹g⁻¹b)`. Show the module pentagon is precisely
+On the specified simple coordinates define
+`Ψ(g,h,b)=m_(g,h,h⁻¹g⁻¹b)`. Prove that the module pentagon is
 `Ψ(gh,t,b)Ψ(g,h,b)=Ψ(g,ht,b)Ψ(h,t,g⁻¹b)`.
 Compare A with the native coinduced trivial L-module, using coset
 inversion where required by its left/right function convention. Apply
 native Shapiro in degree 2 to the additive ℤ-module `Additive(kˣ)`;
-do not try to regard the units as a k-vector space. On normalized
-cocycles the restriction is `ψ(l,l')=Ψ(l,l',L)`.
-Give the cochain-level comparison and its gauge maps, not only the
-abstract cohomology isomorphism.
+units are not a k-vector space. On normalized cocycles the restriction
+is `ψ(l,l')=Ψ(l,l',L)`. Give the cochain comparison and gauge maps.
 
 For explicit reconstruction choose representatives r(b) with r(L)=e
 and define `a(g,b)=r(gb)⁻¹ g r(b)∈L`. From ψ reconstruct
 `Ψ(g,h,b)=ψ(a(g,g⁻¹b),a(h,h⁻¹g⁻¹b))` and
 `m_(g,h,z)=Ψ(g,h,ghz)`.
-Check the cocycle equation, change of representatives and change of
-ψ by a coboundary. Compare this direct simple-object presentation with
-ConcreteFusionCategories' algebra model at ω=1, including the
-left/right module and coset-inversion adapters. Module equivalence
-permits stabilizer conjugation; for `L'=qLq⁻¹`, the transported
-cocycle on L' is `ψ(q⁻¹xq,q⁻¹yq)` up to a coboundary, with those
-actual domains.
-
-Finally compare this parametrization with §4.4 through the regular
-`Rep_k(G)`/`Vec_G` Morita witness of §2.2, including its dual tensor
-reversal/inversion adapter. The statement for Rep(G) is the
-indecomposable exact-module classification of [EGNO] Corollary 7.12.20;
-its semisimple instances explain Example 7.4.9. Equality of parameter
-sets by itself is not a Morita equivalence proof.
-*Needs:* §§2.2, 4.4; ConcreteFusionCategories §§1.1–1.2 at ω=1 for
-the algebra-model construction and classification;
-CohomologyOfGroups §§1.4, 6.1 for Shapiro and normalized cochains;
+Prove the cocycle equation and the gauge formulas for changing
+representatives or changing ψ by a coboundary. Extend the prescribed
+simple-coordinate maps by finite direct sums to obtain their actual
+natural constraints. This is a cochain realization for given data,
+not an exhaustion theorem, a module-equivalence classification or a
+comparison with ConcreteFusionCategories' algebra model. Those
+classification targets remain with that consumer roadmap, which can
+use these cochain formulas in its existing direction of supply.
+*Needs:* CohomologyOfGroups §§1.4, 6.1 for Shapiro and normalized cochains;
 Mathlib `groupCohomology.coindIso` with integral coefficients;
-[EGNO] Example 7.4.10, Exercise 7.4.11, Remark 7.4.12,
-pp. 137, and Corollary 7.12.20, p. 158.
+[EGNO] Example 7.4.10 and Remark 7.4.12, p. 137.
 
-**Checks.** L=G gives a one-simple category and the original factor
-set; L=1 gives the free transitive simple set and a trivial H² class.
-For a nonnormal C₂ subgroup of S₃, test the representative formula
+**Checks.** L=G gives a one-simple coordinate set and the original factor
+set; L=1 gives the free transitive coordinate set and a trivial H² class.
+For a nonnormal C₂ subgroup of S₃, check the representative formula
 and pentagon at all three cosets. A wrong unshifted associator or the
-forward compositor gives a different cochain; test the displayed
-shift and inverse rather than silently normalizing them away.
-The rank is |G:L| for the pointed simple-object model, not the number
-of irreducible projective L-representations in §4.4.
+forward compositor changes the cochain. The fixed coordinate set has
+|G:L| elements; this is not the number of irreducible projective
+L-representations in §4.4.
 
 ### 4.6 Vector-space actions and fibre functors
 
@@ -732,7 +736,17 @@ by the ordinary Eilenberg–Watts equivalence.
 This roadmap owns module-functor/bimodule comparisons, dual tensor categories,
 relative module tensor products, categorical Morita and the braided-centre
 criterion, general braided-action induction, exact-pair tensor-functor
-duality and the finite-tensor Lagrange index. It does not own Picard/Brauer–Picard group computations,
+duality and the finite-tensor Lagrange index. Section 0.3 owns the
+source-composition monoidal Eilenberg–Watts comparison, its all-module
+extension and the action adapters, consuming the finite equivalence from
+FiniteTensorAndExactModuleCategories §0.3. Layer 4 owns the multitensor
+Deligne action, source-correct opposite-dual, restricted block actions,
+projective subgroup actions and cochain comparisons on prescribed G-sets.
+Section 4.6 owns the action/fibre-functor correspondence for finite tensor
+categories; ConcreteFusionCategories §3.3 is its fusion specialization.
+Pointed module classification belongs to ConcreteFusionCategories; it
+consumes this roadmap and supplies no prerequisite here.
+It does not own Picard/Brauer–Picard group computations,
 classification of extensions, G-crossed categories or Witt groups.
 
 ## Exact supplier contracts
@@ -742,8 +756,30 @@ classification of extensions, G-crossed categories or Witt groups.
 Sections 0.1–0.5 supply finite algebra models, Deligne products and general
 FP dimensions; §§1.1–1.2, 2.1–2.2, 3.1–3.2 supply projective exactness,
 internal Homs, algebra reconstruction and module adjoints for Layers 0–3 here.
-Section 0.6 also supplies the unit blocks used in Layer 4. Match the
-right-module and reversed-composition conventions explicitly.
+Section 0.3 owns the finite Eilenberg–Watts equivalence consumed by
+§0.3 here. Section 0.6 owns the unit-block decomposition consumed by
+§2.3 and Layer 4. Section 0.4 supplies the underlying finite Deligne
+product; §4.1 here constructs its multitensor monoidal/rigid extension.
+Match right-module and reversed-composition conventions explicitly.
+
+### From InductionRestriction
+
+Sections 7.2–7.3 supply the projective factor-set/twisted-algebra
+comparison, tensor-product and restriction/inflation theorems used by §4.4.
+The category-level action, its monoidal constraints and exactness are here.
+
+### From CohomologyOfGroups
+
+Sections 1.4 and 6.1 supply normalized cochains and Shapiro used by §4.5.
+The shifted scalar formula and representative-level reconstruction on a
+given transitive G-set are here; no pointed classification is duplicated.
+
+### Supplied to ConcreteFusionCategories
+
+That roadmap consumes the Morita, block and action results here, and owns
+the pointed-module classification. Its §3.3 uses §4.6's general
+finite-tensor fibre-functor correspondence in the fusion case. It is a
+consumer, not a *Needs* supplier of this roadmap.
 
 ### From Mathlib and Tau Ceti
 
@@ -769,6 +805,18 @@ of 3.1; these targets do not construct a nonsemisimple adjunction.
 Semisimple module rigidity/finiteness and relative-centre deformation are
 owned there. This roadmap supplies general exact module duality, balanced
 module products and Morita/centre comparisons.
+
+## Suggested native convention checks
+
+`Suggested.lean` exposes `SourceEndofunctors`, `tensoringLeftSource`,
+`sourceEndTensor_obj`, `sourceEndTensorHom_app`,
+`tensoringLeftSourceMonoidal`, `actionThroughTensorFunctor` and
+`finiteVectorAction`. The two component equalities are proved native
+convention checks, not headline theorem targets. These aliases connect
+§0.3 and Layer 4 with the existing source-ordered action APIs. The
+monoidal Eilenberg–Watts comparison, finite exact duality and Layer 4
+category equivalences require the assembled carriers described above;
+these checks do not assert those unavailable equivalences.
 
 ## References
 

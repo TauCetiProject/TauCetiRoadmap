@@ -6,6 +6,13 @@ import Mathlib.Algebra.Category.FGModuleCat.Basic
 
 The roadmap and source/API contracts are in `README.md`.
 
+Section 0.3 and Layer 4 are represented here by proved source-composition
+component checks and native regular-action/restriction aliases. These are
+convention checks, not the monoidal Eilenberg–Watts equivalence or the
+opposite-dual, block and projective-category comparisons. Their assembled
+finite-module carriers are supplied or constructed in the roadmap.
+Aided by Muse Spark and Codex.
+
 The double-dual theorem of 1.2 and the module 2-equivalence of 2.2
 require finite exact module categories,
 module functors with their transformations, dual categories and an explicit
@@ -50,18 +57,17 @@ theorem sourceEndTensor_obj (C : Type u) [Category.{v} C]
     (F G : C ⥤ C) (X : C) :
     (MonoidalOpposite.unmop (MonoidalOpposite.mop F ⊗ MonoidalOpposite.mop G)).obj X =
       F.obj (G.obj X) := by
-  sorry
+  rfl
 
 /-- Horizontal composition retains the natural-transformation arrows. -/
 theorem sourceEndTensorHom_app (C : Type u) [Category.{v} C]
     {F F' G G' : C ⥤ C} (α : F ⟶ F') (β : G ⟶ G') (X : C) :
     (Quiver.Hom.unmop (α.mop ⊗ₘ β.mop)).app X =
       α.app (G.obj X) ≫ F'.map (β.app X) := by
-  sorry
+  rfl
 
-/-- README 0.3 reuses Mathlib's proved source-ordered regular-action instance.
-These are suggested forms, never an exhaustive checklist; README is definitive.
-Only the two displayed component theorem proofs remain admitted here. -/
+/-- Left tensoring is monoidal for source composition, by the native
+source-ordered regular-action instance. -/
 instance tensoringLeftSourceMonoidal (C : Type u)
     [Category.{v} C] [MonoidalCategory C] : (tensoringLeftSource C).Monoidal := by
   infer_instance
