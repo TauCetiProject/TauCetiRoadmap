@@ -200,7 +200,8 @@ components. Let `Γ_A` be the family of paths in `A` joining them: paths `γ : (
 cluster sets at `0` and at `1` lie in different components of the complement. The **modulus**
 of `A` is `mod(A) = λ(Γ_A) = 1/M(Γ_A) ∈ (0, ∞]`. Prove (Ahlfors, Chapter I, Section D;
 Lehto and Virtanen, Chapter I, §6; Milnor, *Dynamics in One Complex Variable: Introductory
-Lectures*, Appendix B):
+Lectures*, Appendix B: Corollary B.4 and the remark after it for monotonicity, Corollary B.5
+for Grötzsch's inequality with two rings):
 
 - `mod{r < |z| < R} = log(R/r) / (2π)`, and `mod(A) = ∞` exactly when one of the two
   complementary components is a single point.
@@ -246,7 +247,8 @@ with Carathéodory's extension.
 
 Let `f` be a `K`-quasiconformal map on an open `Ω ⊆ ℂ`. Prove (Ahlfors, Chapter II, Sections B
 and C; Lehto and Virtanen, Chapters III and IV; Astala, Iwaniec and Martin, *Elliptic Partial
-Differential Equations and Quasiconformal Mappings in the Plane*, Chapter 3):
+Differential Equations and Quasiconformal Mappings in the Plane*, Chapter 3; for the first item
+also Tao, *246C notes 2*, Proposition 31, for the definition by quadrilaterals):
 
 - `f` is absolutely continuous on lines in the sense of QuasiregularMaps §5.1.
 - `f` is differentiable at almost every point of `Ω`, and at such points its Wirtinger
@@ -343,7 +345,8 @@ Prove:
 ### 2.4 The geometric definition
 
 Let `Ω ⊆ ℂ` be a domain and `f : Ω → ℂ` continuous and injective. Prove (Ahlfors, Chapter II,
-Sections A and B; Lehto and Virtanen, Chapter IV, §§1 to 3):
+Sections A and B; Lehto and Virtanen, Chapter IV, §§1 to 3; Tao, *246C notes 2*, Definition 22,
+Exercise 36 (ii) for ring domains and Proposition 27 for the last item):
 
 - If `f` is `K`-quasiconformal, then `M(Γ)/K ≤ M(f ∘ Γ) ≤ K M(Γ)` for every family `Γ` of
   paths in `Ω`. In particular `M(Q)/K ≤ M(f(Q)) ≤ K M(Q)` for every quadrilateral
@@ -373,7 +376,9 @@ local square integrability.
 
 ### 2.5 Distortion
 
-Prove (Ahlfors, Chapter III, Section C; Lehto and Virtanen, Chapter II, §§3 and 9):
+Prove (Ahlfors, Chapter III, Section C; Lehto and Virtanen, Chapter II, §§3 and 9; for the
+constant `16`, Mori, *On an absolute constant in the theory of quasi-conformal mappings*, as
+recorded in Bhayo and Vuorinen, *On Mori's theorem for quasiconformal maps in the n-space*, §1):
 
 - **Mori's theorem.** If `f` is a `K`-quasiconformal map of `𝔻` onto `𝔻` with `f(0) = 0`,
   then `|f(z₁) − f(z₂)| ≤ 16 |z₁ − z₂|^(1/K)` for all `z₁, z₂ ∈ 𝔻`.
@@ -406,7 +411,8 @@ is changed by at most the factor `K` (§2.4).
 ### 2.6 Limits
 
 Let `f_n` be `K`-quasiconformal maps on a domain `Ω ⊆ ℂ` converging locally uniformly on `Ω`
-to `f : Ω → ℂ`. Prove (Lehto and Virtanen, Chapter II, §5 and Chapter IV, §5):
+to `f : Ω → ℂ`. Prove (Lehto and Virtanen, Chapter II, §5 and Chapter IV, §5; Tao, *246C notes
+2*, Theorem 33, for a limit that is a homeomorphism):
 
 - `f` is either constant or a `K`-quasiconformal map on `Ω`.
 - If `f` is not constant and `μ_{f_n} → μ` almost everywhere on `Ω`, then `μ_f = μ` almost
@@ -523,7 +529,8 @@ Prove:
   complement has at least two points, and a Beltrami coefficient `μ` on `U`, there is a
   quasiconformal map of `U` onto `𝔻` with coefficient `μ`, unique up to composition with an
   automorphism of `𝔻`.
-- **Self-maps of the plane.** A quasiconformal map of `ℂ` into `ℂ` is onto `ℂ`.
+- **Self-maps of the plane.** A quasiconformal map of `ℂ` into `ℂ` is onto `ℂ` (Tao, *246C
+  notes 2*, Proposition 37).
 
 *Needs:* §§2.3, 3.1, 3.2; Tau Ceti `TauCeti.riemannMapping`,
 `TauCeti.exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv`.
@@ -724,6 +731,11 @@ McMullen, Theorem 5.28):
   `v(ζ) = O(|ζ|²)` as `ζ → ∞`, then `v − v_μ` is a polynomial of degree at most 2. If moreover
   `v(ζ) = o(|ζ|²)` and `v(0) = v(1) = 0`, then `v = v_μ`.
 - **Holomorphy.** `v_μ` is holomorphic on every open set on which `μ = 0` almost everywhere.
+- **Conformal change of variable.** Let `h : Ω′ → Ω` be a conformal map between open subsets
+  of `ℂ`, and `v : Ω → ℂ` continuous with a weak derivative locally in `L²` and `∂̄v = ν`
+  weakly on `Ω` for some `ν ∈ L^∞_loc(Ω)`. Then `∂̄(v ∘ h) = (ν ∘ h) · \overline{h′}` weakly on
+  `Ω′`, and `∂̄((v ∘ h)/h′) = (ν ∘ h) · \overline{h′}/h′`: the vector field `v ∂/∂z` and the
+  coefficient `ν` transform by `h` as in §4.1.
 - **Inversion.** The function `w ↦ −w² v_μ(1/w)`, the coefficient of the vector field
   `v_μ ∂/∂ζ` in the coordinate `w = 1/ζ`, extends continuously by `0` to `w = 0`, and the
   extension is `v_ν` for `ν(w) = μ(1/w) w²/\overline{w}²`, the coefficient `μ` in the
@@ -731,10 +743,14 @@ McMullen, Theorem 5.28):
 
 A continuous `v : ℂ → ℂ` with `∂̄v ∈ L^∞` weakly and `v(ζ) = O(|ζ|²)` is called a
 **quasiconformal vector field** on the sphere; `v_μ` is the one vanishing at `0`, `1` and `∞`.
+This section uses no solution of the Beltrami equation: `v_μ` is an explicit integral, and the
+change of variable is the substitution `z = h(w)` with Jacobian `|h′(w)|²` in the integrals
+against test functions.
 
 *Needs:* Tau Ceti `TauCeti.cauchyTransform`, `TauCeti.HasWeakConjWirtingerDerivOn`,
 `TauCeti.HasWeakConjWirtingerDerivOn.differentiableOn`, `TauCeti.beurlingLp`; Mathlib
-`MeasureTheory.integral`, `Differentiable.apply_eq_apply_of_bounded`.
+`MeasureTheory.integral`, `MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`,
+`Differentiable.apply_eq_apply_of_bounded`.
 
 **Checks.**
 
@@ -788,7 +804,8 @@ Layer 5 uses Layer 3, TeichmullerGeometry §7.4 and Tau Ceti's Cauchy and Beurli
 
 ### 6.1 Removable sets
 
-Prove (Lehto and Virtanen, Chapter V, §3):
+Prove (Lehto and Virtanen, Chapter V, §3; Tao, *246C notes 2*, Theorem 34, proves the case of a
+finite union of real-analytic arcs):
 
 - **Sets of σ-finite length.** Let `Ω ⊆ ℂ` be open and `E ⊆ Ω` closed in `Ω` and a countable
   union of sets of finite one-dimensional Hausdorff measure (Mathlib's
@@ -1107,11 +1124,21 @@ All paths are relative to the Tau Ceti repository.
   §5.9, Theorems 5.27 and 5.28 with the examples that follow them.
 - J. Milnor, *Dynamics in One Complex Variable: Introductory Lectures*,
   [arXiv:math/9201272](https://arxiv.org/abs/math/9201272): Appendix B (length–area and the
-  modulus of an annulus, Grötzsch's inequality).
+  modulus of an annulus; Corollary B.4 and the remark after it, monotonicity; Corollary B.5,
+  Grötzsch's inequality).
+- A. Mori, *On an absolute constant in the theory of quasi-conformal mappings*, J. Math. Soc.
+  Japan 8 (1956), 156–166: the constant `16` in the Hölder bound for `K`-quasiconformal self-maps
+  of the disc fixing `0`. Read in B. A. Bhayo and M. Vuorinen, *On Mori's theorem for
+  quasiconformal maps in the n-space*, [arXiv:0906.2853](https://arxiv.org/abs/0906.2853), §1,
+  which states that `16` cannot be replaced by a smaller constant independent of `K`.
 - S. Rickman, *Removability theorems for quasiconformal mappings*, Ann. Acad. Sci. Fenn.
   Ser. A I 449 (1969).
 - M. Shishikura, *On the quasiconformal surgery of rational functions*, Ann. Sci. École Norm.
   Sup. (4) 20 (1987), 1–29.
+- T. Tao, *246C notes 2: Circle packings, conformal maps, and quasiconformal maps*, 2018,
+  [terrytao.wordpress.com/2018/04/12/246c-notes-2-circle-packings-conformal-maps-and-quasiconformal-maps](https://terrytao.wordpress.com/2018/04/12/246c-notes-2-circle-packings-conformal-maps-and-quasiconformal-maps/):
+  Definition 22 (quasiconformality by quadrilaterals), Propositions 27, 31 and 37, Theorems 33
+  and 34, Exercise 36.
 - D. Sullivan, *Quasiconformal homeomorphisms and dynamics I: Solution of the Fatou–Julia
   problem on wandering domains*, Ann. of Math. (2) 122 (1985), 401–418.
 
@@ -1119,8 +1146,15 @@ All paths are relative to the Tau Ceti repository.
 
 - [no-wandering-domains](https://github.com/will1491/no-wandering-domains) by Ziang Li and
   Yusheng Luo (described in *Formalization of Sullivan's No Wandering Domains Theorem in Lean*,
-  [arXiv:2609.16027](https://arxiv.org/abs/2609.16027)) contains Lean proofs of the measurable
-  Riemann mapping theorem and of the equivalence of the analytic and the geometric definition
-  of a quasiconformal map (`qc_analytic_iff_geometric`), with quadrilateral moduli, on its own
-  definitions. Coordinate with its authors before integrating code, as required by the
-  repository's contribution rules; it is not a dependency of these targets.
+  [arXiv:2609.16027](https://arxiv.org/abs/2609.16027)), on Lean and Mathlib `v4.33.0` with the
+  RMT4 and Carleson projects as dependencies and without `sorry` or added axioms, contains Lean
+  proofs of the measurable Riemann mapping theorem (`mrmt_exists`, `mrmt_unique_normalized`,
+  and `mrmt_holomorphic_dependence_principal` for the dependence on parameters), of the
+  equivalence of the analytic and the geometric definition of a quasiconformal map of `ℂ`
+  (`qc_analytic_iff_geometric`: a solution of the Beltrami equation with `‖μ‖_∞ ≤ (K − 1)/(K + 1)`
+  is the same as a sense-preserving homeomorphism multiplying the moduli of quadrilaterals by
+  at most `K`), of the `L²` isometry and `L^p` bounds of the Beurling transform, and of the
+  solution of `∂̄v = μ` on the sphere by the Cauchy transform. Its quadrilaterals are
+  parametrized by the closed unit square rather than given by Jordan domains, and its
+  quasiconformal maps are maps of `ℂ`. Coordinate with its authors before integrating code, as
+  required by the repository's contribution rules; it is not a dependency of these targets.
