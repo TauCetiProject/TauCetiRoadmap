@@ -75,7 +75,9 @@ group and proves the s-cobordism theorem with its realization and classification
    other choices change the basis by matrices of trivial units and permutations.
 6. **h-cobordisms.** A smooth h-cobordism `(W; M₀, M₁)` is a compact connected smooth manifold W
    with boundary the disjoint union of the closed manifolds `M₀` and `M₁`, both inclusions being
-   homotopy equivalences, as in HomotopySpheres §1.1 and its Lean statement: `M₀` is an open and
+   homotopy equivalences. This roadmap states it directly, without orientations or collars, so
+   that it does not consume HomotopySpheres, whose oriented collared witnesses of §1.1 are a
+   special case: `M₀` is an open and
    closed subset of the boundary with Tau Ceti's boundary manifold structure
    (`TauCeti.boundaryChartedSpace`), and `M₁` its complement. The dimension of W is `n + 1`.
    The relative form allows `∂W = M₀ ∪ (∂M₀ × [0, 1]) ∪ M₁` with a fixed product structure on
@@ -432,7 +434,7 @@ For an h-cobordism `(W; M₀, M₁)` of dimension `n + 1 ≥ 6`, prove:
   row to another) is realized by a handle slide, multiplying a row by `±g` by changing the lift
   and orientation, and stabilization `A ↦ A ⊕ (1)` by introducing a cancelling pair.
 
-*Needs:* §§5.1–5.2; CerfTheory §§3.2a, 3.5; HomotopySpheres §1.1; Milnor, *h-cobordism*,
+*Needs:* §§5.1–5.2; CerfTheory §§3.2a, 3.5; Milnor, *h-cobordism*,
 Theorems 7.6, 7.8 and 8.1.
 
 ### 5.4 The s-cobordism theorem
@@ -447,10 +449,10 @@ by slides and lift changes; then each `λ`-handle meets one `(λ+1)`-handle alge
 group element 1, the Whitney trick makes the intersection geometrically single, and CerfTheory
 §3.2a's cancellation removes all handles. The converse holds because a product has torsion zero.
 State the corollary `exists_diffeomorph_prod_Icc_of_hCobordism_of_subsingleton_whiteheadGroup`
-for `Wh(π₁ W) = 0`, in particular for `π₁ W` trivial (HomotopySpheres §1.7) or torsion-free abelian
-(§1.3).
+for `Wh(π₁ W) = 0`, in particular for `π₁ W` trivial (recovering HomotopySpheres §1.7) or
+torsion-free abelian (§1.3).
 
-*Needs:* §§1.2–1.3, 5.1–5.3; CerfTheory §§1.2, 1.3, 3.2a; HomotopySpheres §1.1.
+*Needs:* §§1.2–1.3, 5.1–5.3; CerfTheory §§1.2, 1.3, 3.2a.
 
 **Checks.**
 - For `π₁ W = 1` this is the simply connected h-cobordism theorem with Milnor's hypotheses
@@ -514,8 +516,9 @@ It does not own: K₁ of a ring, elementary matrices, Whitehead's lemma and `K�
 Laurent invariance of `K₀` (GeneralAlgebraicKTheory); CW complexes, cellular chains, lifted CW
 structures on covers and CW type of manifolds (AlgebraicTopology); ordered handle decompositions,
 handle moves and Cerf's one-parameter theory (CerfTheory); field-valued Reidemeister torsion and
-its dynamical applications (Tau Ceti and MorseNovikov); the h-cobordism witnesses of
-HomotopySpheres §1.1; the classification of lens spaces (GeometricTopologyPartII); pseudo-isotopy
+its dynamical applications (Tau Ceti and MorseNovikov); the oriented collared h-cobordism
+witnesses of HomotopySpheres §1.1, which this roadmap does not consume, since HomotopySpheres is
+a downstream consumer; the classification of lens spaces (GeometricTopologyPartII); pseudo-isotopy
 and higher simple homotopy theory (the PseudoIsotopy roadmap); topological and PL h- and
 s-cobordism theorems in dimensions at least six, which need topological handlebody theory
 (Kirby–Siebenmann) and are outside this roadmap, and the five-dimensional topological s-cobordism
@@ -568,10 +571,6 @@ slides), §3.5 (realization of handle decompositions by Morse data).
 
 §§1.3, 1.3.1 (handle attachment, Morse functions on triads), §1.5 (tubular neighbourhoods), §3.3
 (isotopy extension), §11.1 (realizations), §11.3 (smooth triangulations), §11.5 (collapse).
-
-### From TauCetiRoadmap.HomotopySpheres
-
-§1.1 (h-cobordism witnesses on the oriented collared carrier).
 
 ## References
 
