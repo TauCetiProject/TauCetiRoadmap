@@ -63,9 +63,11 @@ Conventions of the formal statements:
   coordinate alphabet as the README's Conventions read them; morphisms of closed systems those
   of RealisationOfMatrixRankFunctionalsPartII 3.1; saturated realisations those of
   ArithmeticGaussianGeometries 2.1. Their definitions are restated here, since this file cannot
-  import another roadmap, with the same bodies as in the suppliers' companion files (for
-  saturated realisations and for the morphisms of closed systems, as in the companion file of
-  ArithmeticGaussianGeometries); only those that the statements below use are restated.
+  import another roadmap, with the same bodies as in the suppliers' companion files, except
+  saturated realisations and the morphisms and isomorphisms of closed systems, which are written
+  from the statements of ArithmeticGaussianGeometries 2.1 and
+  RealisationOfMatrixRankFunctionalsPartII 3.1; only those that the statements below use are
+  restated.
 * A system over a field `K` read over a subring, as `M` over `ℚ` read over `ℤ`, is the same family
   of subspaces with the matrices over the subring acting through the inclusion: a saturated
   realisation (`IsSaturatedRealisation`) takes matrices over `ℤ` acting through `ℤ → ℚ`, and a
