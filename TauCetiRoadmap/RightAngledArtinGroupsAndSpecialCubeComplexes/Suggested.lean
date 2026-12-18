@@ -575,6 +575,16 @@ theorem isVirtuallyConvexInRAAG_iff_forall_isSeparable {G : Type*} [Group G]
         IsQuasiconvex P H K → H.IsSeparable := by
   sorry
 
+/-- README 7.5 (Minasyan 2006, Corollary 2.7): in a hyperbolic group all of whose quasiconvex
+subgroups are separable, the product of two quasiconvex subgroups is separable. -/
+theorem isSeparable_mul_of_isQuasiconvex {G : Type*} [Group G] [IsHyperbolicGroup G]
+    (hsep : ∀ (n : ℕ) (P : Group.Generators G (Fin n)) (H : Subgroup G) (K : ℝ),
+      IsQuasiconvex P H K → H.IsSeparable)
+    {n : ℕ} (P : Group.Generators G (Fin n)) {A B : Subgroup G} {KA KB : ℝ}
+    (hA : IsQuasiconvex P A KA) (hB : IsQuasiconvex P B KB) :
+    IsSeparable ((A : Set G) * (B : Set G)) := by
+  sorry
+
 /-! ## Layer 8: RFRS -/
 
 section Layer8
