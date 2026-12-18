@@ -114,14 +114,18 @@ in build order, except that Rotfel'd's inequality (4.1) uses Thompson's triangle
   `x y : Fin n → ℝ`, `∏_{i<k} xᵢ ≤ ∏_{i<k} yᵢ` for every `k` (Marshall–Olkin–Arnold, Def 1.A.7,
   p. 16; Bhatia, (III.14)–(III.16), p. 71). The four sign and order fields mirror
   `TauCeti.IsWeaklyMajorizedBy`.
+  *In Tau Ceti:* `TauCeti.IsWeaklyLogMajorizedBy`.
 - **Weak log-majorization implies weak majorization**
   (`IsWeaklyLogMajorizedBy.isWeaklyMajorizedBy`), with zero entries allowed (Bhatia,
   Ex II.3.5(vii), p. 42; Marshall–Olkin–Arnold, 5.A.2.b, p. 168).
+  *In Tau Ceti:* `TauCeti.IsWeaklyLogMajorizedBy.isWeaklyMajorizedBy`.
 - **Transfer to `φ`-sums** (`IsWeaklyLogMajorizedBy.prefixSum_comp_le`): if `φ` is monotone on
   `[0, ∞)` and `φ ∘ exp` is convex, the prefix sums of `φ ∘ x` are bounded by those of `φ ∘ y`
   (Horn–Johnson 1991, Cor 3.3.10(ii), p. 174; Marshall–Olkin–Arnold, 5.A.2.a, p. 168).
+  *In Tau Ceti:* `TauCeti.IsWeaklyLogMajorizedBy.prefixSum_comp_le`.
 - **Products** (`IsWeaklyLogMajorizedBy.mul`): coordinatewise products of weakly log-majorized
   pairs are weakly log-majorized (Bhatia, Ex II.3.5(v), p. 42).
+  *In Tau Ceti:* `TauCeti.IsWeaklyLogMajorizedBy.mul`.
 
 *Proof route.* On positive tuples, take logarithms and apply the increasing convex transfer for
 weak majorization of real decreasing tuples (Bhatia, Ex II.3.5(vi), p. 42) to `ψ = φ ∘ exp`. The
@@ -163,6 +167,7 @@ Tau Ceti only.
   `T.charpoly`, with multiplicity, sorted decreasingly and zero-padded, as a function `ℕ → ℝ`.
   This is the complex counterpart of `LinearMap.singularValues` (Bhatia, notation before
   Thm II.3.6, p. 42; Horn–Johnson 1991, Thm 3.3.2, p. 171, for the ordering by modulus).
+  *In Tau Ceti:* `LinearMap.eigenvalueModuli`, `LinearMap.eigenvalueModuli_eq_zero_of_isNilpotent`.
 
 **Checks.**
 
@@ -176,6 +181,7 @@ Tau Ceti only.
 - **Invariant form** (`exists_invariant_finrank_eq_roots_charpoly_restrict`): every
   sub-multiset `s` of the eigenvalues of `T : E →ₗ[ℂ] E` is the eigenvalue multiset of the
   restriction of `T` to an invariant subspace of dimension `card s`.
+  *In Tau Ceti:* `LinearMap.exists_invariant_finrank_eq_roots_charpoly_restrict`.
 - **Unitary triangularization.** Every complex square matrix is unitarily similar to an upper
   triangular matrix with its eigenvalues on the diagonal in any prescribed order (Horn–Johnson
   1985, Thm 2.3.1, p. 79). Equivalently, for every enumeration of the eigenvalues there is an
@@ -193,6 +199,7 @@ Thm 2.3.1, p. 79).
 - **Compression bound** (`norm_det_compression_le`): for orthonormal `v : Fin k → F`,
   `w : Fin k → E`, `|det (⟪vᵢ, A wⱼ⟫)| ≤ ∏_{i<k} sᵢ(A)` (Horn–Johnson 1991, Lemma 3.3.1(b),
   p. 170).
+  *In Tau Ceti:* `LinearMap.norm_det_compression_le`.
 
 The determinant identity `|det T| = ∏_{i<n} sᵢ(T)` for an endomorphism is Mathlib's: it is
 `LinearMap.normDet_eq_norm_det` combined with `LinearMap.normDet_eq_prod_singularValues`. It is
@@ -214,6 +221,7 @@ headlines are for real inner product spaces, which covers a real `d × d` matrix
   `A : E →ₗ[ℝ] F`, `‖⋀ᵏA‖ = ∏_{i<k} sᵢ(A)` for every `k`; both sides are `1` at `k = 0` and `0`
   beyond the rank (Bhatia, proof of Thm IV.2.5, p. 94; Marshall–Olkin–Arnold,
   proof of 9.H.1, p. 339, through compounds).
+  *In Tau Ceti:* `LinearMap.norm_exteriorPower_map_eq_prod_singularValues`.
 - **Submultiplicativity.** `‖⋀ᵏ(AB)‖ ≤ ‖⋀ᵏA‖ ‖⋀ᵏB‖` for `A : F →ₗ[ℝ] G`, `B : E →ₗ[ℝ] F`. It is
   one line from the library (`exteriorPower.map_comp` and the submultiplicativity of the
   operator norm), so `Suggested.lean` does not state it; it is listed here as the form in which
@@ -245,11 +253,13 @@ modulus.
   `Fin n`, an increasing flag `V` with `dim Vⱼ = iⱼ + 1` and a decreasing flag `W` with
   `dim Wⱼ = n - iⱼ` carry orthonormal families `vⱼ ∈ Vⱼ`, `wⱼ ∈ Wⱼ` with the same span (Bhatia,
   Thm III.3.2, p. 66, with linearly independent families; indices are `0`-based here).
+  *In Tau Ceti:* `TauCeti.exists_orthonormal_span_eq`.
 - **Wielandt's minimax principle** (`wielandt_minimax`): `∑ⱼ λ_{iⱼ}(T)` is the maximum over
   increasing flags `M` with `dim Mⱼ = iⱼ + 1` of the minimum of `∑ⱼ re⟪T xⱼ, xⱼ⟫` over
   orthonormal `xⱼ ∈ Mⱼ`. Both halves are conclusions: the eigenvector flag attains the value,
   and every flag carries an orthonormal family at or below it (Bhatia, Thm III.3.5, p. 67;
   Marshall–Olkin–Arnold, 9.G.1.a, p. 329, for its use).
+  *In Tau Ceti:* `LinearMap.IsSymmetric.wielandt_minimax`.
 - **Wielandt's principle for compressions.** Let `Φ` be real valued on `k`-tuples from an
   interval containing the eigenvalues of `T`, monotone in each variable and invariant under
   permutations. For an orthonormal family `x` let `μ₀ ≥ ⋯ ≥ μ_{k-1}` be the eigenvalues of the
@@ -329,6 +339,7 @@ Cauchy interlacing for compressions, is not used; it is a target of
   space with eigenvalue enumerations `α`, `β` and an orthonormal basis `b`, some permutation `σ`
   has `∑ᵢ |αᵢ - β_{σ i}|² ≤ ‖T - S‖²_F` and some permutation has `‖T - S‖²_F ≤ ∑ᵢ |αᵢ - β_{σ i}|²`,
   where `‖T - S‖²_F = ∑ₖ ‖(T - S) bₖ‖²` (Bhatia, Thm VI.4.1, p. 165).
+  *In Tau Ceti:* `TauCeti.exists_perm_sum_sq_le_and_le`.
 
 *Proof route.* Diagonalize both by Tau Ceti's spectral theorem for normal operators. The squared
 Frobenius distance is `∑ᵢⱼ |αᵢ - βⱼ|² |wᵢⱼ|²` for a unitary `W`, `(|wᵢⱼ|²)` is doubly stochastic,
@@ -363,8 +374,10 @@ seminorm `N` (Bhatia, Thm IV.3.4, p. 100, Ex IV.3.5, p. 101, and Problem III.6.1
   `A B : E →ₗ[𝕜] E` and `f` nonnegative and concave on `[0, ∞)` with `f(0) = 0`,
   `∑ⱼ f(sⱼ(A + B)) ≤ ∑ⱼ f(sⱼ(A)) + ∑ⱼ f(sⱼ(B))`, the sums over `j < dim E` (Bhatia,
   Thm IV.2.14, p. 98).
+  *In Tau Ceti:* `LinearMap.sum_comp_singularValues_add_le`.
 - **Rotfel'd–Thompson majorization.** For positive semidefinite `G`, `H`, the concatenation
   `(λ(G), λ(H))` is majorized by `(λ(G + H), 0)` (Marshall–Olkin–Arnold, 9.G.1.b, p. 330).
+  *In Tau Ceti:* `LinearMap.IsPositive.append_eigenvalues_mem_convexHull_eigenvalues_add`.
 
 *Proof route.* Rotfel'd: by Thompson's inequality (4.2) and eigenvalue monotonicity, the
 singular values of `A + B` are dominated entrywise by the eigenvalues of `G + H` with
@@ -384,17 +397,22 @@ Here `H` is the Hermitian part of `T`, given by `H.IsSymmetric` and
 
 - **Fan–Hoffman** (`eigenvalues_le_singularValues_of_two_smul_eq`): `λⱼ(H) ≤ sⱼ(T)` for every `j`
   (Bhatia, Prop III.5.1, p. 73; Marshall–Olkin–Arnold, 9.F.4, p. 327).
+  *In Tau Ceti:* `LinearMap.IsSymmetric.eigenvalues_le_singularValues_of_two_smul_eq`.
 - **Ky Fan's real-part majorization** (`re_eigenvalues_mem_convexHull`): for `T` on a complex
   space, the real parts of any enumeration of the eigenvalues lie in the convex hull of the
   permutations of `λ↓(H)` (Bhatia, Prop III.5.3, p. 74).
+  *In Tau Ceti:* `LinearMap.IsSymmetric.re_eigenvalues_mem_convexHull`.
 - **Comparison by a unitary** (`exists_unitary_le_conj_of_eigenvalues_le`): if
   `λⱼ(X) ≤ λⱼ(Y)` for all `j`, then `X ≤ U Y U⁻¹` for some unitary `U` (Bhatia, Ex III.5.5(i),
   p. 74). With Fan–Hoffman: `H ≤ U |T| U⁻¹` (Bhatia, Ex III.5.5(ii), p. 74).
+  *In Tau Ceti:* `LinearMap.IsSymmetric.exists_unitary_le_conj_of_eigenvalues_le`, `LinearMap.exists_unitary_le_conj_operatorAbs_of_two_smul_eq`.
 - **Thompson's triangle inequality** (`exists_unitary_operatorAbs_add_le`): for every `A`, `B`
   there are unitaries `U`, `V` with `|A + B| ≤ U|A|U⁻¹ + V|B|V⁻¹` (Bhatia, Thm III.5.6, p. 74).
+  *In Tau Ceti:* `LinearMap.exists_unitary_operatorAbs_add_le`.
 - **Ostrowski–Taussky** (`re_det_le_norm_det_of_posSemidef`): if the Hermitian part `H` of a
   complex square matrix `A` is positive semidefinite, `det H ≤ |det A|` (Horn–Johnson 1985,
   Thm 7.8.7, p. 481, for positive definite `H`; the semidefinite case is the limit `A + εI`).
+  *In Tau Ceti:* `Matrix.PosSemidef.norm_det_le_norm_det_of_two_smul_eq`.
 
 *Proof route.* Fan–Hoffman: intersect the span of the eigenvectors `0, …, j` of `H` (dimension
 `j + 1`) with the span of the right singular vectors of `T` from index `j` on (dimension `n - j`),
@@ -429,10 +447,12 @@ SpectralSteepestDescent, Section 2.1, for the results recalled in 4.1.
   `∏_{i<k} |λ|ᵢ(T) ≤ ∏_{i<k} sᵢ(T)` for every `k`, with equality at `k = dim E` (Bhatia,
   Thm II.3.6, p. 42; Horn–Johnson 1991, Thm 3.3.2, p. 171; Marshall–Olkin–Arnold, 9.E.1,
   p. 317).
+  *In Tau Ceti:* `LinearMap.prod_eigenvalueModuli_le_prod_singularValues`.
 - **Weyl's inequalities** (`sum_comp_eigenvalueModuli_le`): for `φ` monotone on `[0, ∞)` with
   `φ ∘ exp` convex, `∑_{i<k} φ(|λ|ᵢ(T)) ≤ ∑_{i<k} φ(sᵢ(T))` (Bhatia, (II.24), (II.25), p. 43;
   Horn–Johnson 1991, Thm 3.3.13, pp. 175–176). In particular `∑ |λᵢ|^p ≤ ∑ sᵢ^p` for `p > 0`
   and `|tr T| ≤ ∑ sᵢ(T)`.
+  *In Tau Ceti:* `LinearMap.sum_comp_eigenvalueModuli_le`.
 
 *Proof route.* Restrict `T` to an invariant subspace carrying the `k` eigenvalues of largest
 modulus (2.2); the determinant of the restriction is a `k × k` compression of `T` in an
@@ -446,10 +466,12 @@ The sum form is Layer 1.
   `B : E →ₗ[𝕜] F`, `∏_{i<k} sᵢ(AB) ≤ ∏_{i<k} sᵢ(A) sᵢ(B)` for every `k` (Horn–Johnson 1991,
   Thm 3.3.4, pp. 171–172, rectangular; Marshall–Olkin–Arnold, 9.H.1, p. 338). With Layer 1 it
   gives the `φ`-sum forms (Horn–Johnson 1991, Thm 3.3.14, p. 176).
+  *In Tau Ceti:* `LinearMap.prod_singularValues_comp_le`.
 - **Thompson's product majorization** (`sum_singularValues_le_of_two_smul_eq_comp`): for
   `A B : E →ₗ[𝕜] E` and `H` with `(2 : 𝕜) • H = AB + (AB)†`, the absolute eigenvalues of `H` in
   decreasing order, which are its singular values, are weakly majorized by `sⱼ(A) sⱼ(B)`:
   `∑_{j<k} sⱼ(H) ≤ ∑_{j<k} sⱼ(A) sⱼ(B)` for every `k` (Marshall–Olkin–Arnold, 9.F.4.b, p. 327).
+  *In Tau Ceti:* `LinearMap.sum_singularValues_le_of_two_smul_eq_comp`.
 - **Gelfand–Naimark** (`prod_singularValues_comp_le_of_strictMono`): for `A B : E →ₗ[𝕜] E` and
   indices `i₀ < ⋯ < i_{k-1}` in `ℕ`, `∏ⱼ s_{iⱼ}(AB) ≤ ∏ⱼ s_{iⱼ}(B) · ∏_{j<k} sⱼ(A)` (Bhatia,
   Thm III.4.5, (III.17)–(III.18), pp. 71–72; Marshall–Olkin–Arnold, 9.H.1.c, p. 340). Indices
@@ -488,7 +510,7 @@ is a limit (Bhatia, proof of Cor III.4.6, p. 73). Then Gelfand–Naimark (5.2) w
   `i` (Horn–Johnson 1991, Thm 3.3.21, p. 180).
 
 *Proof route.* For `i = 0` this is Gelfand's spectral radius formula, `‖Tᵐ‖^(1/m) → ρ(T)`
-(Mathlib's `spectrum.pow_nnnorm_pow_one_div_tendsto_nhds_spectralRadius`). For general `i`, order
+(Mathlib's `spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius`). For general `i`, order
 the eigenvalues by decreasing modulus and take, by 2.2, an invariant subspace `W` of dimension
 `n - i` carrying `λᵢ, …, λ_{n-1}` and an invariant subspace `V` of dimension `i + 1` carrying
 `λ₀, …, λᵢ`. Since `sᵢ(Tᵐ)²` is the `i`-th eigenvalue of `(Tᵐ)†Tᵐ`, Tau Ceti's Courant–Fischer
@@ -547,6 +569,7 @@ formula for Yamamoto's theorem.
 - **Oppenheim's chain** (`det_mul_prod_diag_le_det_hadamard`): for positive semidefinite `A`, `B`
   over `𝕜`, `det A det B ≤ det A ∏ bᵢᵢ ≤ det(A ∘ B) ≤ ∏ aᵢᵢ bᵢᵢ` (Horn–Johnson 1985, Thm 7.8.6,
   p. 480, with the chain as stated after it on p. 481).
+  *In Tau Ceti:* `TauCeti.det_mul_prod_diag_le_det_hadamard`.
 - **Schur's lower eigenvalue bound.** For positive semidefinite `A`, `B`, every eigenvalue of
   `A ∘ B` is at least `λ_min(A) · minᵢ bᵢᵢ` (Horn–Johnson 1991, Thm 5.3.4, p. 316, lower half; the
   upper half, the norm of a Schur multiplier, belongs to SchattenClassesAndSchurMultipliers,
@@ -673,9 +696,10 @@ PerfectAndChordalGraphs, Sections 1.1, 1.3 and 1.4. Independent of Layers 1–6.
 
 ## Downstream consumers
 
-- SubadditiveAndMultiplicativeErgodicTheorems consumes 2.4: the norm of exterior powers as a
-  product of singular values, and their submultiplicativity, are the input to the Oseledets
-  theorem.
+- SubadditiveAndMultiplicativeErgodicTheorems consumes 2.4 and 5.2: the norm of exterior powers
+  as a product of singular values, and their submultiplicativity, are the input to the Oseledets
+  theorem, and Horn's product inequality over `ℂ` gives the partial exponents of one-frequency
+  cocycles.
 - TraceInequalitiesAndQuantumEntropy consumes 1.1 and 3.3.
 - MeansMajorizationAndDiscreteInequalities lists Lidskii's theorem and matrix majorization as
   beyond its scope; Layers 3 and 4 are where Lidskii's majorization and its norm forms are built.
@@ -840,10 +864,11 @@ subadditivity and weak majorization, the forward and converse Schur–Horn theor
 Hoffman–Wielandt inequality, unitarily invariant seminorms with gauges and Fan dominance, and
 the singular value perturbation bound, and the Hadamard, Fischer and Koteljanskii determinant
 inequalities. Mathlib has the inner product space on real exterior powers, the identity
-`|det T| = ∏ sᵢ(T)`, Birkhoff's theorem, the Schur product theorem and simple graphs. Neither
-has Wielandt's principle, Lidskii's majorization, Weyl's majorant theorem, Horn's or
-Gelfand–Naimark's product inequalities, Oppenheim's inequality, Thompson's inequality, or matrix
-completions.
+`|det T| = ∏ sᵢ(T)`, Birkhoff's theorem, the Schur product theorem and simple graphs. Tau Ceti
+also has the items above that name their Tau Ceti declarations, among them Wielandt's minimax
+principle, Weyl's majorant theorem, Horn's product inequality, Thompson's triangle inequality and
+product majorization, and Oppenheim's inequality. Neither has Lidskii's majorization, the
+Gelfand–Naimark inequalities or positive definite completions.
 
 ## References
 

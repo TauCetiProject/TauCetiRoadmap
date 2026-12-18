@@ -2,7 +2,7 @@ import Mathlib
 import TauCeti.RepresentationTheory.ClassicalGroups.Rational
 import TauCeti.Geometry.Lie.Exponential.Units.Basic
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rational
-import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.BlockSucc
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Succ
 import TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Basic
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylDimension.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic

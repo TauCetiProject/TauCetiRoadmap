@@ -1,0 +1,12 @@
+# Progress log: EllipticSystemsAndElasticity
+
+An append-only record of what landed on the EllipticSystemsAndElasticity roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"8c97bf07df8b0ed20d50a2b69dbf22eae421d51c","prs":[58322],"roadmap":"EllipticSystemsAndElasticity","to_sha":"c3634970602cfda496efbee292a0eebe0784534c"}-->
+## EllipticSystemsAndElasticity: 2026-12-15 to 2026-12-15 (`8c97bf0` to `c363497`)
+
+The roadmap's first work is the algebra of ellipticity for systems, the opening section of Layer 1 (TauCeti#58322). It defines the [symbol](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/EllipticSystem/Legendre.html#Matrix.systemSymbol) `A(η)` of a coefficient tensor and proves that the Legendre–Hadamard condition [is a lower bound](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/EllipticSystem/Legendre.html#TauCeti.PDE.legendreHadamard_iff_systemSymbol) `ζ · A(η)ζ ≥ λ|ζ|²|η|²` on that symbol, so that the symbol [is invertible](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/EllipticSystem/Legendre.html#TauCeti.PDE.isUnit_det_systemSymbol) at every `η ≠ 0` with [`‖A(η)⁻¹‖ ≤ (λ|η|²)⁻¹`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/EllipticSystem/Legendre.html#TauCeti.PDE.l2_opNorm_inv_systemSymbol_le). Also proved: Legendre implies Legendre–Hadamard, the two conditions coincide when `N = 1` or `d = 1`, and both see only the symmetric part of the tensor.
+
+The isotropic tensor with Lamé constants `λ, μ` is the worked example. Its [symbol](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/EllipticSystem/Legendre.html#TauCeti.PDE.systemSymbol_isotropicTensor) is `μ|η|² I + (λ + μ) ηηᵀ`. In dimension `d ≥ 2` it satisfies the Legendre–Hadamard condition with constant `c` [exactly when](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/EllipticSystem/Legendre.html#TauCeti.PDE.isotropicTensor_legendreHadamard_iff) `c ≤ min(μ, λ + 2μ)`, but it [never satisfies the Legendre condition](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/EllipticSystem/Legendre.html#TauCeti.PDE.isotropicTensor_legendre_nonpos), because its quadratic form vanishes on antisymmetric matrices. Two small matrix lemmas support the operator-norm bound. Two parts of §1.1 have not landed: the null Lagrangians and the change of variables.

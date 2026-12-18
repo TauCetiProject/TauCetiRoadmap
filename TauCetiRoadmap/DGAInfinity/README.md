@@ -31,9 +31,9 @@ category `D(C)` of a small DG category `C`, then `D(C)` is equivalent to the der
 the DG endomorphism algebra `RHom(G, G)`, and the compact objects correspond to the perfect
 modules.
 
-The fourth is relative Koszul duality. Let `S` be a finite-dimensional separable semisimple
-algebra over a field and `A = T_S(V)/(R)` a quadratic algebra on a finitely generated projective
-`S`-bimodule `V`. If `A` is Koszul, its quadratic dual `A!` is Koszul, and the Ext algebra of the
+The fourth is relative Koszul duality. Let `S` be a finite-dimensional semisimple
+algebra over a field and `A = T_S(V)/(R)` a quadratic algebra on an `S`-bimodule `V`
+that is finitely generated projective on the side used for the dual. If `A` is Koszul, its quadratic dual `A!` is Koszul, and the Ext algebra of the
 augmentation module `S` over `A`, computed with right modules, is `A!`.
 
 Mathlib's cochain complexes, enriched categories, localizations and triangulated categories carry
@@ -234,8 +234,8 @@ a family of submodules whose direct sum is the module. In [Suggested.lean](Sugge
 `TauCetiRoadmap.DGAInfinity.InternalGrading`, with membership in the degree-`p` summand
 `TauCetiRoadmap.DGAInfinity.InternalGrading.IsHomogeneous` and linear maps of degree `q`, sending
 degree `p` into degree `p + q`, `TauCetiRoadmap.DGAInfinity.LinearHasDegree`. The latter is Tau
-Ceti's `TauCeti.LinearMap.IsHomogeneous` on the two families of summands with `p` and `x` taken
-explicitly, the form `TauCeti.LinearMap.isHomogeneous_def` unfolds it to; StablePeriodicCurved
+Ceti's `LinearMap.IsHomogeneous` on the two families of summands with `p` and `x` taken
+explicitly, the form `LinearMap.isHomogeneous_def` unfolds it to; StablePeriodicCurved
 applies it in that form. The shift of a grading is
 `TauCeti.InternalGrading.shift`, with `(G.shift c)^p = G^{p+c}`, and the Koszul sign operator
 `TauCeti.InternalGrading.koszulTwist` multiplies degree `e` by `(−1)^{qe}`. Tau Ceti supplies the
@@ -291,7 +291,7 @@ are `TauCeti.ReducedTensorWords.IsGradedCoderivation`; the extension of a Taylor
 `Tᶜ(M) → M` to a coderivation is `TauCeti.ReducedTensorWords.gradedCoderiv`, and the equivalence
 between coderivations and Taylor maps is `TauCeti.ReducedTensorWords.gradedCoderivEquivTaylor`
 (coaugmented version `TauCeti.TensorWords.gradedCoderivEquivTaylor`). Coalgebra maps
-correspond to their Taylor components by `TauCeti.ReducedTensorWords.coalgHomEquivTaylor`. The
+correspond to their Taylor components by `LinearMap.IsConilpotent.coalgHomEquiv`. The
 completed tensor coalgebras, products over the tensor length, are
 `TauCeti.CompletedTensorWords` and `TauCeti.CompletedReducedTensorWords`.
 
@@ -701,6 +701,51 @@ module over `Aᵒᵖ ⊗ B` need not have operations of this product form.
   `A ⊗ Tᶜ(sA) ⊗ A`, is the two-sided bar resolution and is quasi-isomorphic to `A`; the plain
   tensor product `A ⊗_k A = k[x, y]` is not.
 
+### 2.5 `A∞` functors with two entries
+
+For `A∞` categories `A`, `B` and `C` over `k`, an `A∞` functor with two entries `F : A, B → C` is a
+map on objects `Ob A × Ob B → Ob C` with multilinear components `F^{(k,l)}` for `k + l ≥ 1`: a
+composable string `a_k, …, a_1` of `A`, with `a_i : X_{i−1} → X_i`, and a composable string
+`b_l, …, b_1` of `B`, with `b_j : Y_{j−1} → Y_j`, go to an element of
+`C(F(X_0, Y_0), F(X_k, Y_l))` of degree `1 − k − l` (either string may be empty, not both). In the
+suspended form of Convention 8 the components are the Taylor coefficients of a map
+`Tᶜ(sA) ⊠ Tᶜ(sB) → Tᶜ(sC)` from the external tensor product of the coaugmented tensor coalgebras of
+composable strings (§0.2), indexed by pairs of objects, to that of `C`; the equations of a functor
+with two entries say that this map is a coalgebra map, sending the pair of empty words at `(X, Y)`
+to the empty word at `F(X, Y)`, and that it intertwines the coderivation `b ⊗ 1 + 1 ⊗ b` with `b`
+(Lyubashenko, *Category of A∞-categories*, §3.2 and §5.3, numbered as in arXiv v7). No tensor
+product of `A∞` categories is formed: the external tensor product of the two bar coalgebras carries
+the two entries.
+
+Define `A∞` functors with two entries, their components and their unsuspended equations, with the
+Koszul signs of Convention 5. Prove that for each object `Y` of `B` the components `F^{(k,0)}`, with
+the string of `B` empty at `Y`, form an `A∞` functor `F(−, Y) : A → C` (§2.3), and symmetrically
+that the components `F^{(0,l)}` form `A∞` functors `F(X, −) : B → C`. Prove that the equation with
+`k = l = 1`, for `f : X_0 → X_1` and `g : Y_0 → Y_1`, says that the difference of the two
+composites `F^{(0,1)}(g) ∘ F^{(1,0)}(f)` and `(−1)^{|f||g|} F^{(1,0)}(f) ∘ F^{(0,1)}(g)`, maps
+`F(X_0, Y_0) → F(X_1, Y_1)` composed by `m₂`, is
+`(−1)^{|f||g|} (m₁ F^{(1,1)}(f, g) + F^{(1,1)}(m₁ f, g) + (−1)^{|f|} F^{(1,1)}(f, m₁ g))`,
+`(−1)^{|f||g|}` times the differential of `F^{(1,1)}` in its Hom complex, when the components are
+unsuspended as Convention 8 unsuspends `b_n`, `φ_{kl} ∘ (s^{⊗k} ⊗ s^{⊗l}) = s ∘ F^{(k,l)}` for the
+Taylor coefficients `φ_{kl}`; so that on cohomology `F` is a functor in each variable whose two
+composites agree up to the Koszul sign. Prove that precomposing with `A∞` functors `A′ → A` and
+`B′ → B` and postcomposing with an `A∞` functor `C → C′` gives `A∞` functors with two entries, by
+composing coalgebra maps.
+*Needs:* Convention 5, Convention 8; §§0.2, 2.3; Tau Ceti `TauCeti.tensorEnrichedCategory`.
+
+**Checks.**
+- For one-object categories, an `A∞` functor with two entries is Lyubashenko's `A∞` morphism with
+  two arguments from `A∞` algebras `A` and `B` to `C` (*A∞-morphisms with several entries*, §0.25).
+- A DG functor `G` out of the DG category `A ⊗ B` of two DG categories, Tau Ceti's
+  `TauCeti.tensorEnrichedCategory`, gives an `A∞` functor with two entries, with
+  `F^{(1,0)}(f) = G(f ⊗ id)`, `F^{(0,1)}(g) = G(id ⊗ g)` and all other components zero. The
+  `k = l = 1` equation holds strictly: `(id ⊗ g)(f ⊗ id) = (−1)^{|f||g|} (f ⊗ id)(id ⊗ g)`, both
+  equal to `f ⊗ g` up to that sign, by the Koszul rule for the composition of `A ⊗ B`. Without the
+  sign, the two composites would be claimed equal although they differ by `2 f ⊗ g` up to sign when
+  `f` and `g` both have odd degree.
+- For `k + l = 1` the components have degree `0`: they are the linear parts of the one-entry
+  functors `F(−, Y)` and `F(X, −)`.
+
 ### Examples
 
 A DG algebra is an `A∞` algebra. For a unital DG algebra `A`, `m₁ = d`, `m₂` the product and
@@ -928,7 +973,7 @@ one, zero on the empty word), the coaugmentation `TauCeti.TensorWords.coaugmenta
 filtration `TauCeti.ReducedTensorWords.filtration`, the completed bar differential in bounded
 arity `TauCeti.AInfinityAlgebra.completedBarDifferential`, and the correspondence between
 coalgebra maps into the reduced tensor coalgebra and their Taylor maps
-`TauCeti.ReducedTensorWords.coalgHomEquivTaylor`.
+`LinearMap.IsConilpotent.coalgHomEquiv`.
 
 Define coaugmented conilpotent DG coalgebras, and package the bar construction of an augmented
 `A∞` algebra `A` as one: `B∞A = Tᶜ(sĀ)` on the augmentation ideal `Ā`, with its coaugmentation,
@@ -1164,6 +1209,41 @@ as a thick subcategory of `D(C)`.
 - For `C` the one-object DG category of a field `k`, `D(C)` is the derived category of
   `k`-vector spaces, the compact objects are the complexes with finite-dimensional total
   cohomology, and `Perf(C) = tria(C)`; the infinite direct sum `⨁_n k` is not compact.
+
+### 5.6 Compact objects form a thick subcategory
+
+Let `T` be a pretriangulated category with small coproducts, indexed by types in the universe of
+its morphisms. Call `X` compact, as in §5.5, when the canonical map `⨁_i Hom(X, Y_i) →
+Hom(X, ⨁_i Y_i)` of abelian groups is bijective for every small family `(Y_i)`. Prove that the
+compact objects form a thick subcategory of `T` (Neeman, *The connection between the K-theory
+localization theorem of Thomason, Trobaugh and Yao and the smashing subcategories of Bousfield and
+Ravenel*, Ann. Sci. Éc. Norm. Supér. 25 (1992), Def 0.2, p. 548): they contain `0`, are closed
+under isomorphisms, under `X ↦ X[1]` and `X ↦ X[−1]`, under extensions (if two vertices of a
+distinguished triangle are compact, so is the third) and under direct summands. For the shifts,
+`[n]` is an equivalence, so it commutes with coproducts and `Hom(X[n], ⨁_i Y_i) ≅
+Hom(X, ⨁_i Y_i[−n])`. For a distinguished triangle `X → Y → Z → X[1]` with `X` and `Y` compact,
+the five-term exact sequences `Hom(Y[1], W) → Hom(X[1], W) → Hom(Z, W) → Hom(Y, W) → Hom(X, W)`
+for `W = Y_i`, summed over `i`, map by the canonical maps to the one for `W = ⨁_i Y_i` (a direct
+sum of exact sequences of abelian groups is exact), and the five lemma gives bijectivity at `Z`
+from bijectivity at the four outer terms; the other two positions follow by rotating the triangle.
+For summands, if `X` is a retract of a compact `Y`, the canonical map for `X` is a retract of the
+canonical map for `Y`, by naturality in the first variable, and a retract of a bijection is a
+bijection.
+*Needs:* §5.5; Mathlib `CategoryTheory.Pretriangulated`, `CategoryTheory.Limits.HasCoproducts`,
+`CategoryTheory.preadditiveCoyoneda`, `ObjectProperty.IsTriangulated`,
+`ObjectProperty.IsStableUnderRetracts`.
+
+**Checks.**
+- For `C` the one-object DG category of a field `k` (§5.5's Check), `k` is compact in `D(C)`, and
+  so is the cone of `0 : k → k`, which is `k ⊕ k[1]`; the coproduct `⨁_n k` over `n ∈ ℕ` is not
+  compact, so the compact objects are closed under finite sums but not under infinite ones.
+- In the derived category of abelian groups, the triangle `ℤ → ℤ → ℤ/p → ℤ[1]`, with first map
+  multiplication by `p`, makes `ℤ/p` compact. Directly: `Hom(ℤ/p, ⨁_n ℤ/p)` over `n ∈ ℕ` is
+  `Hom` of abelian groups out of the finitely generated group `ℤ/p`, which lands in finitely many
+  summands, so it is `⨁_n ℤ/p`, as the five-lemma argument predicts.
+- The abelian-group reading of `Hom(X, −)` is the one that makes sense: read as a functor to sets
+  sending coproducts to disjoint unions, no object would be compact, since for the empty family
+  the coproduct is `0` and `Hom(X, 0)` is a point, not the empty set.
 
 ### Examples
 
@@ -1524,6 +1604,57 @@ differential vanish, the algebra is formal, over every commutative ring. For a s
 *Needs:* §§3.3, 8.1; Tau Ceti `TauCeti.AInfinityAlgebra.IsMinimal.isFormal`,
 `TauCeti.AInfinityAlgebra.IsFormal.of_isQuasiIso`.
 
+### 8.5 Gauge invariance of degree-one matric Massey products
+
+Let `A` be a DG algebra over a commutative ring `k` (§1.1), with or without unit, let `n ≥ 2` and
+`p₀, …, p_n ≥ 1`, and for `1 ≤ i ≤ n` let `a_i` be a `p_{i−1} × p_i` matrix of cocycles of
+degree one. A defining system with adjacent blocks `a = (a_1, …, a_n)` is a block matrix
+`δ = (δ_{ij})_{0 ≤ i < j ≤ n}`, strictly upper triangular, with `δ_{ij}` a `p_i × p_j` matrix of
+elements of degree one, `δ_{i−1,i} = a_i` and `δ_{0n} = 0`, whose curvature `κ(δ) = dδ + δ²`
+(differential entrywise, matrix product) vanishes in every block other than `(0, n)`. The corner
+`κ(δ)_{0n} = Σ_{0<m<n} δ_{0m} δ_{mn}` is then a matrix of cocycles of degree two, and the value of
+`δ` is the matrix of their classes. Write `V(a)` for the set of values of the defining systems with
+adjacent blocks `a`; it is empty when there is none. This is the degree-one matric Massey product
+in the sign of the twisted objects of Convention 10; for the sign `dα = α²` apply the statements to
+`α = −δ`, which replaces `a` by `−a` and every value, taken as the class of the corner of
+`dα − α²`, by its negative.
+
+Prove that for all matrices `u_i` of size `p_{i−1} × p_i` with entries of degree zero,
+`V(a) = V(a + du)`, where `(a + du)_i = a_i + du_i`. Hence `V(a)` depends only on the classes of
+the entries of the `a_i`, and the union of the sets `V(a′)` over all choices of representatives
+`a′` of these classes is `V(a)`. The same holds for a DG category (§1.2): for finite families of
+objects `X_0, …, X_n` and blocks `δ_{ij}` of morphisms of degree one from the objects of `X_j` to
+those of `X_i`, composed in Keller's order (Convention 7), run the route below in the unital DG
+algebra of matrices of morphisms between the objects of all the families, indexed by their
+disjoint union; it keeps each block `δ_{ij}` among the morphisms from `X_j` to `X_i`.
+
+Route: let `U` be the block matrix with the blocks `u_i` in the positions `(i − 1, i)` and zero
+elsewhere, and `G = 1 + U`, with `1` the identity matrix (for nonunital `A`, of the unitalization
+`k ⊕ A`). Since `U^{n+1} = 0`, `G⁻¹ = Σ_{0 ≤ m ≤ n} (−U)^m` has integer coefficients. Put
+`δ′ = G⁻¹δG + G⁻¹dG`; it is strictly upper triangular with entries in `A`, its adjacent blocks
+are `a_i + du_i`, and the Leibniz rule, with `G` of degree zero, gives
+`κ(δ′) = G⁻¹κ(δ)G`, which equals `κ(δ)` because `κ(δ)` is supported in the block `(0, n)` and `G`
+is block unitriangular. With `b = δ′_{0n}`, the matrix `δ″ = δ′ − bE_{0n}` has
+`κ(δ″) = κ(δ′) − (db)E_{0n}`, since column `0` and row `n` of `δ′` vanish; so `δ″` is a defining
+system with adjacent blocks `a + du` and the value of `δ`. This proves `V(a) ⊆ V(a + du)`, and the
+gauge of `−u` gives the reverse inclusion. Only finite sums of products with integer
+coefficients occur, so no denominator enters, over any `k`.
+
+*Needs:* §§1.1–1.2; Tau Ceti `TauCeti.IsDGAlgebra`, `TauCeti.IsNonUnitalDGAlgebra` and
+`TauCeti.DGCategory`.
+
+**Checks.**
+- For `n = 2` the only defining system has value the class of `a_1a_2`. The gauge gives
+  `δ′_{02} = a_1u_2 − u_1a_2 − u_1du_2`, and clearing it gives the value
+  `(a_1 + du_1)(a_2 + du_2) = a_1a_2 + d(u_1a_2 − a_1u_2 + u_1du_2)`; the sign of `a_1u_2` comes
+  from `d(a_1u_2) = −a_1du_2`, the Leibniz rule with `|a_1| = 1`.
+- No division: already for `n = 2`, `U²` has the block `u_1u_2` in the position `(0, 2)`, so an
+  exponential gauge `exp(U) = 1 + U + U²/2` would need `2` invertible, while `G = 1 + U` and
+  `G⁻¹ = 1 − U + U²` do not; the statement holds over `𝔽₂` and `ℤ/8`.
+- For a DG algebra with zero differential every class has a single representative and the
+  statement is empty; for `A = Λ(x)` over `k` with `|x| = 1`, `dx = 0` and `n = 2`, `V(x, x) = {0}`
+  since `x² = 0`.
+
 ### Examples
 
 For the Heisenberg algebra `A = Λ(a, b, c)`, `dc = ab`, of the Layer 3 examples, over a field `k`:
@@ -1745,10 +1876,23 @@ supplies the conilpotent and nonconilpotent bar constructions, coderived and con
 categories and the finiteness boundaries; Keller, Introduction, Section 3.5, supplies the
 `S`-relative `A∞` presentation.
 
+At the classical level use a small nonnegatively graded `k`-linear category `C`; composition
+adds weights. Its degree-zero category `S` has no off-object morphisms and each `S(i,i)` is
+a finite-dimensional semisimple `k`-algebra. Each homogeneous morphism space is finite-dimensional;
+at each object and weight there are only finitely many incoming and finitely many outgoing
+nonzero spaces. The split case `S(i,i) = k` is the setting of [MOS, Definition 1]. For finitely
+many objects take the unital matrix algebra `⊕ᵢⱼ C(i,j)`; a single object recovers the relative
+algebra with arbitrary finite-dimensional semisimple base. For infinitely many objects use
+graded category modules, not a single unital augmentation algebra. Use right modules (contravariant
+graded module functors) and build the comparison to left modules by passage to the opposite.
+For classical results use semisimplicity and the explicit one-sided finite-projectivity
+hypotheses of each duality; impose separability where a construction uses bimodule splittings.
+
 ### 11.1 Relative quadratic algebras and their duals
 
-Let `S` be a finite-dimensional separable semisimple algebra over a field `k` and `V` a finitely
-generated projective `S`-bimodule. A quadratic algebra is `A = T_S(V)/(R)` with `R ⊆ V ⊗_S V` an
+Let `S` be a finite-dimensional semisimple algebra over a field `k` and `V` an `S`-bimodule
+finitely generated projective as a right module for the right dual and on the left for the
+left dual. Use the corresponding perfect-pairing hypotheses for comparisons. A quadratic algebra is `A = T_S(V)/(R)` with `R ⊆ V ⊗_S V` an
 `S`-subbimodule. Take the right dual `V^∨` in the monoidal category of `S`-bimodules, with
 evaluation `V^∨ ⊗_S V → S` and coevaluation fixed as part of the duality data; use the induced
 order-reversing comparison `(V ⊗_S V)^∨ ≅ V^∨ ⊗_S V^∨` to define `R^⊥` as the kernel of
@@ -1764,6 +1908,26 @@ opposites and tensor products only under the stated dualizability and perfect-pa
 here, together with the base-change, opposite and bimodule-duality interfaces that downstream
 applications use; the applications themselves are not developed here.
 *Needs:* Mathlib `TensorAlgebra`, `RingQuot`; Tau Ceti as above.
+
+### 11.1a Quadratic approximation and the many-object dual
+
+For a nonnegatively graded algebra `A` with `S = A₀`, let
+`R₂ = ker(A₁ ⊗_S A₁ → A₂)` and `qA = T_S(A₁)/(R₂)`. Build the canonical graded map
+`qA → A`: its image is the subalgebra generated by degrees zero and one; it is surjective
+exactly when those degrees generate, and is an isomorphism exactly when `A` is quadratic.
+Define `A! = (qA)!` as in §11.1, without assuming generation in degree one. Prove functoriality
+of `q` for graded maps over the fixed base and identify the quadratic approximation with
+the original presentation in the quadratic case.
+
+For `C`, replace each tensor power by the balanced tensor along composable strings of
+objects, summed over intermediate objects, and take degree-two multiplication and its
+kernel componentwise. Use the reversed bimodule dual of §11.1 on each component; prove the
+ordered degree-two pairing, the restriction-to-relations formula and the finite-object
+comparison with `qA` and `A!`. The local finiteness conditions justify the finite pairings
+used here, not the existence of a sum of all identities. The extension from split vertex
+rings to semisimple vertex rings uses the relative duality of §11.1; it is not an
+application of MOS with unchanged hypotheses.
+*Needs:* §11.1 and `TauCeti.PathAlgebra` for path algebras, Layer 1 for opposites.
 
 ### 11.2 Koszulity
 
@@ -1782,6 +1946,83 @@ Section 2). Fix left and right, the multiplication order and the internal-degree
 explicit quiver calculation.
 *Needs:* §11.1; GrothendieckEulerForms §3.7; Mathlib `CategoryTheory.Abelian.Ext`.
 
+### 11.2a Diagonal Ext and linear complexes before Koszulity
+
+Use `M⟨j⟩_q = M_{q+j}` and `X[i]^p = X^{p+i}`; thus positive weight `q` in
+`Ext^{p,q}` denotes the graded target shift `⟨-q⟩`. Construct augmentation modules by inflating
+degree-zero modules along `C → S`: use the inflated representables `S(-,i)`, which are the
+vertex simples in the split case. Build projective covers for bounded-below locally finite
+graded modules and minimal projective resolutions of these augmentation modules, and prove
+the objectwise diagonal criterion by reusing the linearity tools of §11.2. Use pointwise
+finite dimensions and the support hypotheses when forming sums of shifted projectives.
+
+Build the normalized relative bar resolution of each inflated `S(-,i)` from the bar
+construction of §4.1. Its term in homological degree `n` is
+`S(-,i) ⊗_S (C_{>0})^{⊗_S n} ⊗_S C`, summed over composable strings of objects.
+Use the augmentation and multiplication for the differential. Prove exactness by
+the extra degeneracy of the augmented bar complex before normalization and prove
+projectivity of each term by induction of graded modules from the semisimple vertex rings.
+
+For any such `C`, identify the graded right-module diagonal Ext category
+`Ext^{p,p}(S(-,i), S(-,j))` with `C!`, including composition and vertex actions; compute
+this comparison through the right/left opposite convention of §11.2. The weight-`p` part of
+the normalized bar complex in length `p` uses only weight-one factors. Identify the
+adjacent differential there with degree-two multiplication and compute the induced Yoneda
+products; equivalently use the split identification of [MOS, Proposition 17] and the
+relative pairings for its semisimple-base extension. The full Ext category agrees with
+the diagonal only in the Koszul case.
+
+Construct the equivalence between locally finite graded `C!`-modules and linear complexes
+of graded projective `C`-modules [MOS, Theorem 12]. In cohomological position `p`,
+the projective summands are shifted by `⟨p⟩` and are generated in weight `-p`. Give the
+two functors on objects and morphisms: project to the degree-zero generators and read the
+degree-one action from the differential in one direction; reconstruct the differential and
+prove `d² = 0` from the quadratic relations in the other. Prove the inverse comparisons.
+Use the graded shift category with objects `(i,n)` and morphisms
+`C_{m-n}(i,j)` from `(i,n)` to `(j,m)` to express grading-preserving module maps.
+Prove the theorem over the split category first in this common API; extend the comparison
+over the semisimple vertex rings with the same relative evaluations and coefficient modules.
+*Needs:* §§11.1a, 11.2, the bar construction on the augmentation ideal in §4.1
+and GrothendieckEulerForms §3.7.
+
+### 11.2b Quadratic-duality adjunction and truncation
+
+For complexes `X^p_q` of arbitrary graded modules use the MOS support regions. `↓` means both `p ≤ b` and
+`p + q ≥ a` on nonzero pieces, and `↑` means both `p ≥ a` and `p + q ≤ b`, for some
+bounds depending on the complex. Form the respective derived categories by localizing
+at quasi-isomorphisms. Construct the universal linear complex as a bimodule complex over the
+two shift categories and apply tensor and Hom totalization. Prove finite contributions in
+each component, preservation of the specified support and of quasi-isomorphisms, and the
+unit, counit and triangle identities. This gives
+`K' : D↑(C!-modules) ⇄ D↓(C-modules) : K` with `K' ⊣ K` before imposing Koszulity
+[MOS, Proposition 20, (5.6) and Theorem 22(i)].
+
+For the following comparisons restrict on both sides to complexes whose terms have
+finite-dimensional graded pieces at every object. Verify that both functors preserve
+this local finiteness under the stated support bounds. Prove `K(X⟨j⟩[i]) ≅ K(X)⟨-j⟩[i+j]` and the corresponding formula for `K'`;
+check their action on augmentation modules and on representables. Prove that the unit and
+counit are isomorphisms exactly in the Koszul case [MOS, Theorems 22 and 30], checking the
+right-module transport explicitly.
+
+For the separate bounded comparison [BGS, Definition 2.8.1 and Theorem 2.12.6],
+write `A!_L` for the left dual of §11.1. Assume that `A` is Koszul and finitely generated
+over `A₀` on both sides and that `A!_L` is left Noetherian. Prove the BGS equivalence of
+the bounded derived categories of finitely generated graded left modules over `A` and
+`A!_L`. For right modules apply this result to `Aᵒᵖ`. Under the opposite comparison
+`(Aᵒᵖ)!_L ≅ (A!)ᵒᵖ` the Noetherian hypothesis says that the right dual `A!` is right
+Noetherian.
+
+For a full subcategory on a subset of split vertices, identify its dual with the quotient
+of `C!` by the ideal of morphisms factoring through excluded vertices, restricted to retained
+objects. In the finite case this is
+`(eAe)! ≅ A!/(A!(1-e)A!)` for the sum `e` of retained vertex idempotents, with the
+left side formed by quadratic approximation. Prove the natural isomorphisms intertwining
+derived induction on the full-subcategory side with derived inflation from the quotient
+on the dual side, and the corresponding square for right adjoints
+[MOS, Lemma 27 and Theorem 28]. Specify the bimodules, restrictions and support for each
+square. Applications to translation and Zuckerman functors are not owned by this roadmap.
+*Needs:* §11.2a; §§5.1–5.2 (derived tensor–Hom and localization).
+
 ### 11.3 The derived Koszul dual
 
 Define the derived Koszul dual of an augmented DG or `A∞` algebra as `E(A) = RHom_A(S, S)`, with
@@ -1790,7 +2031,30 @@ its natural DG structure or its transferred `A∞` structure. Compare it with th
 dual rather than replacing a direct sum by an unjustified product. The split-augmentation,
 conilpotence and K-flatness or cofibrancy hypotheses of Layer 4 are reused; the notation `B∞A`
 does not erase them.
-*Needs:* §§3.4, 4.1–4.2, 5.1.
+
+For a many-object category, form an Ext DG category with objects the inflated degree-zero
+representables `S(-,i)` and morphism complexes
+`RHom_C(S(-,i), S(-,j))` using compatible resolutions and composition. In the split case
+the objects are the vertex simples. Verify that for finitely many objects the sum of
+these modules gives `S`, and the finite matrix of morphism complexes with its composition
+recovers the algebra version; in the infinite case make no assertion about a global sum
+of simples or a unital Ext algebra. Use the same multiplication direction as in §11.2a.
+
+For an ordinary positive weight grading, prove `E^{p,q} = 0` for `q < p` from the
+normalized relative bar resolution of §11.2a. Each factor from the augmentation ideal
+has weight at least one. Under the splitting hypotheses of Layer 3 choose a contraction
+whose inclusion, projection and homotopy all have weight zero. Prove that the transfer
+of §3.3 preserves total weight by checking each tree. Its vertices add the incoming
+weights and its edges preserve weight. Apply §3.4 to obtain a minimal weight-preserving
+uncurved `A∞` model `E∞(A)` of the derived dual. Use §11.2a to identify its diagonal
+algebra with `A!`. In a minimal model the projection to the diagonal with no higher
+components is a strict `A∞` morphism: `m₂` adds the defects `q-p` and for `n ≥ 3`
+the output defect is `Σ(qᵢ-pᵢ)+n-2 > 0`. Prove that this projection is a
+quasi-isomorphism exactly when the augmentation module is Koszul. The diagonal inclusion
+need not be an `A∞` morphism.
+
+*Needs:* §§3.3–3.4, 4.1–4.2, 5.1 and §11.2a for the normalized relative bar resolution
+and the diagonal Ext comparison.
 
 ### 11.4 Double duality
 
@@ -1798,8 +2062,10 @@ Prove that the double-dual map `A → E(E(A))` is a quasi-isomorphism under stat
 local-finiteness and completeness hypotheses. State the derived–coderived equivalence with its
 conilpotence and boundedness conditions (Positselski, Chapter 6); Tau Ceti's coderived categories
 of curved DG modules, `TauCeti.CurvedDGRightModuleCat.CoderivedCategory`, are the coderived side
-at curvature zero. No unrestricted double-dual equivalence is asserted for arbitrary augmented DG
-algebras.
+at curvature zero. State separately what the weight-graded double dual reconstructs and what
+is recovered after forgetting weights, when a completed algebra can result. Do not identify
+objectwise locally finite duals with the dual of an unrestricted sum. No unrestricted double-dual
+equivalence is asserted for arbitrary augmented DG algebras.
 *Needs:* §11.3; Tau Ceti as above.
 
 **Checks.**
@@ -1811,7 +2077,9 @@ algebras.
 
 Koszul checks. Over a field, compute the quadratic and derived Koszul duals of the symmetric
 algebra on a finite-dimensional space `V` and obtain the exterior algebra on `V*` with the fixed
-internal shift. Repeat over a finite separable semisimple base for a relative quadratic algebra.
+internal shift. For a finite-dimensional semisimple base `S`, repeat the classical calculation for
+`S ⊗_k Sym_k(V)` and identify its right dual with `S ⊗_k Λ_k(V*)`. For the transferred model require the bimodule splittings
+of §11.3.
 Over `S = k^{1,2,3}`, take the quiver `1 → 2 → 3` with arrows `a : 1 → 2` and `b : 2 → 3`, so
 that `V ⊗_S V = k·(ba)`. For `R = 0`, `A = kQ` is six-dimensional and `A!` is the path algebra of
 the reversed quiver modulo its length-two path, five-dimensional; for `R = k(ba)`, `A = kQ/(ba)`
@@ -1820,9 +2088,27 @@ the right augmentation modules to verify that `Ext ≅ A!` with its multiplicati
 with left modules to exhibit `(A!)ᵒᵖ`. Every theorem that uses linear duals carries the
 finite-projectivity and semisimplicity hypotheses explicitly.
 
+- The infinite line `… → i → i+1 → …` has finite support at each fixed weight and no single
+  unit. Compute the dual as the reversed line with all length-two compositions zero and
+  check the shifted vertex projectives under the linear-complex equivalence.
+- In the path algebra of `1 → 2 → 3`, retain vertices 1 and 3. The corner has a path of
+  inherited weight two but no weight-one arrow; its quadratic approximation and its dual
+  both have only the two vertex idempotents. This tests that truncation does not assume the
+  corner is generated in weight one.
+- Over a field take `A = k[x]/(x³)`, with weight one on `x` and cohomological degree zero.
+  The quadratic dual is `Λ(u)`, and the Ext algebra is `Λ(u) ⊗ k[v]` with bidegrees
+  `(1,1)` and `(2,3)`. Compute the two-periodic resolution and a minimal weight-preserving
+  model with `m₃(u,u,u)=v` after choosing the generator `v` (cf. [LPWZ, Theorem A and
+  Example 6.3], expressed here in positive weights). The projection kills `v` and is
+  not a quasi-isomorphism, and the diagonal inclusion is not strict.
+- In characteristic `p > 0`, take `k = 𝔽ₚ(t)`, `S = k[u]/(uᵖ-t)` and `A = S[x]` with
+  central `x` of weight one. Its right augmentation resolution is linear, and its
+  quadratic dual over `S` has one generator with square zero. This exercises the
+  semisimple, inseparable classical case, not a choice of an `S`-bimodule contraction.
+
 ### Dependencies
 
-Layers 3–5; GrothendieckEulerForms §3.7; Tau Ceti as named in the sections.
+Layers 1 and 3–5; GrothendieckEulerForms §3.7; Tau Ceti as named in the sections.
 
 ## Downstream consumers
 
@@ -1847,6 +2133,11 @@ Layers 3–5; GrothendieckEulerForms §3.7; Tau Ceti as named in the sections.
   pretriangulated envelopes, derived Morita theory and DG quotients of Layers 5–7.
 - [McKaySkewGroup](../McKaySkewGroup/README.md) §3.3 instantiates the relative quadratic duality of
   §11.1 at the base `k[Γ]`.
+- [ProfiniteCohomologyPartII](../ProfiniteCohomologyPartII/README.md) §0.4 specializes the gauge
+  invariance of degree-one matric Massey products of §8.5 to continuous cochains.
+- [TensorTriangularGeometryDictionary](../TensorTriangularGeometryDictionary/README.md) uses the
+  compact objects of §5.5 and their thickness (§5.6) in its compactly generated triangulated
+  categories (its §§5.1, 5.3 and 6.1), and states their generation as §6.4 does.
 
 ## Scope and ownership
 
@@ -1949,6 +2240,9 @@ graded linear quivers, and Tau Ceti's `TauCeti.GradedLinearQuiver` follows them.
   subcategories (`CategoryTheory.ObjectProperty.IsTriangulated`) with `ObjectProperty.trW` (Verdier
   localization) and `ObjectProperty.triangEnvelope` (thick closure),
   `CategoryTheory.Idempotents.Karoubi`, and `CategoryTheory.Abelian.Ext` with its composition.
+- `CategoryTheory.Limits.HasCoproducts`, `CategoryTheory.preadditiveCoyoneda` (sending `X` to
+  `Hom(X, −)` as a functor to abelian groups) and
+  `CategoryTheory.ObjectProperty.IsStableUnderRetracts`, for the compact objects of §5.6.
 
 ### From Tau Ceti
 
@@ -1962,7 +2256,7 @@ Paths are under `TauCeti/`. Every declaration below is proved in Tau Ceti.
   `TauCeti.InternalGrading.opposite`, `TauCeti.InternalGrading.directSum`,
   `TauCeti.InternalGrading.toGradedObject`, `TauCeti.InternalGrading.ofGradedObject`,
   `TauCeti.InternalGrading.totalIso`, `TauCeti.InternalGrading.tensorProductGradedObjectIso`,
-  `TauCeti.LinearMap.IsHomogeneous` with `TauCeti.LinearMap.isHomogeneous_def`,
+  `LinearMap.IsHomogeneous` with `LinearMap.isHomogeneous_def`,
   `TauCeti.MultilinearMap.IsHomogeneous`, `TauCeti.InternalGrading.signedCompMultilinearMap` with
   its evaluation lemma giving the substitution sign; `TauCeti.GradedLinearQuiver` with
   `TauCeti.GradedLinearQuiver.pathOperationEquiv` and
@@ -1971,7 +2265,7 @@ Paths are under `TauCeti/`. Every declaration below is proved in Tau Ceti.
   `TauCeti.ReducedTensorWords.deconcatenation`, `TauCeti.ReducedTensorWords.filtration`,
   `TauCeti.ReducedTensorWords.IsGradedCoderivation`, `TauCeti.ReducedTensorWords.gradedCoderiv`,
   `TauCeti.ReducedTensorWords.gradedCoderivEquivTaylor`,
-  `TauCeti.ReducedTensorWords.coalgHomEquivTaylor`, `TauCeti.ReducedTensorWords.brace`,
+  `LinearMap.IsConilpotent.coalgHomEquiv`, `TauCeti.ReducedTensorWords.brace`,
   `TauCeti.ReducedTensorWords.gerstenhaberBracket`,
   `TauCeti.ReducedTensorWords.gradedCoderiv_comp_self_eq_zero_iff` (for odd degree, square zero
   is the brace equation); `TauCeti.TensorWords` (a Mathlib `Coalgebra`) with
@@ -2222,6 +2516,10 @@ quotients.
 - Volodymyr Lyubashenko, [“Category of A-infinity-categories,”](https://www2.math.ethz.ch/EMIS/journals/HHA/volumes/2003/n1a1/v5n1a1.pdf)
   *Homology, Homotopy and Applications* 5 (2003), 1--48: functors, transformations, functor
   categories, and unital variants.
+- Volodymyr Lyubashenko, [“A-infinity-morphisms with several
+  entries,”](https://arxiv.org/abs/1205.6072) *Theory and Applications of Categories* 30 (2015),
+  No. 45, 1501--1551: `A∞` morphisms with several arguments between `A∞` algebras (numbered as
+  in arXiv v1).
 - Bernhard Keller, [“Deriving DG
   categories,”](https://webusers.imj-prg.fr/~bernhard.keller/publ/deriving.pdf) *Annales
   scientifiques de l'École Normale Supérieure* 27 (1994), 63--102: DG modules, compact
@@ -2283,12 +2581,27 @@ quotients.
   theorems,”](https://arxiv.org/abs/math/0508101) *Fundamenta Mathematicae* 189 (2006), 61--97:
   the `K₀` sequence of a Verdier quotient by a thick subcategory (sequence (3), p. 10 of the arXiv
   version, citing Grothendieck, SGA 5).
-- Alexander Beilinson, Victor Ginzburg, and Wolfgang Soergel, [“Koszul duality patterns in
+- [BGS] Alexander Beilinson, Victor Ginzburg, and Wolfgang Soergel, [“Koszul duality patterns in
   representation theory,”](https://www.ams.org/journals/jams/1996-9-02/S0894-0347-96-00192-0/)
   *Journal of the American Mathematical Society* 9 (1996), 473--527, Section 2: quadratic Koszul
   rings, diagonal Ext, dual Koszulity, and locally finite double duality.
+- [MOS] Volodymyr Mazorchuk, Serge Ovsienko, and Catharina Stroppel, [“Quadratic duals, Koszul dual
+  functors, and applications,”](https://doi.org/10.1090/S0002-9947-08-04539-X) *Transactions of the
+  American Mathematical Society* 361 (2009), 1129–1172: Definition 1 and §2.4 (local support),
+  Lemma 6 (covers), Theorem 12 (linear complexes), Proposition 17 (diagonal Ext), Proposition 20
+  and Theorem 22 (quadratic duality), Lemma 27 and Theorem 28 (truncation), and Theorem 30
+  (Koszul equivalence criterion). The locators follow
+  [arXiv v3](https://arxiv.org/abs/math/0603475v3).
+- [LPWZ] Di-Ming Lu, John H. Palmieri, Quan-Shui Wu, and James J. Zhang, [“A-infinity structure on
+  Ext-algebras,”](https://arxiv.org/abs/math/0606144) Theorem A and Example 6.3: recovery of
+  higher-degree relations by higher multiplications in minimal Ext models.
 - Leonid Positselski, [*Two Kinds of Derived Categories, Koszul Duality, and
   Comodule-Contramodule Correspondence*](https://bookstore.ams.org/memo-212-996), Memoirs of the
   American Mathematical Society 212, no. 996 (2011), Chapter 6 and Appendices A--B: conilpotent
   and nonconilpotent Koszul duality, second-kind derived categories, homogeneous Koszul duality,
   and DG bar--cobar duality.
+- Amnon Neeman, [“The connection between the K-theory localization theorem of Thomason, Trobaugh
+  and Yao and the smashing subcategories of Bousfield and
+  Ravenel,”](https://doi.org/10.24033/asens.1659) *Annales scientifiques de l'École Normale
+  Supérieure* 25 (1992), 547--566: Def 0.2, p. 548 (the compact objects form a thick subcategory,
+  §5.6).

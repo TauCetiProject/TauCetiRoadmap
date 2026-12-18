@@ -1396,13 +1396,13 @@ Write `W v` for the subtype `{w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOv
 Define
 
 ```text
-semilocalEquiv v : K_v ⊗[K] L  ≃ₐ[K_v]  ∏ (w : W v), L_w
+v.adicCompletionSemilocalEquiv K (𝓞 L) L : K_v ⊗[K] L  ≃ₐ[K_v]  ∏ (w : W v), L_w
 ```
 
 and prove its value on pure tensors:
 
 ```text
-semilocalEquiv v (a ⊗ₜ x) w = algebraMap K_v L_w a * algebraMap L L_w x.
+v.adicCompletionSemilocalEquiv K (𝓞 L) L (a ⊗ₜ x) w = algebraMap K_v L_w a * algebraMap L L_w x.
 ```
 
 The value on pure tensors is what determines the map. Write the completion on the left of the
@@ -1422,7 +1422,7 @@ its own proof:
 3. for each factor, construct the quotient-field/completion equivalence and prove compatibility
    with the dense map `L → L_w`;
 4. assemble the factor equivalences with the finite Chinese remainder theorem;
-5. identify that assembly with `semilocalEquiv` by the pure-tensor formula.
+5. identify that assembly with `v.adicCompletionSemilocalEquiv K (𝓞 L) L` by the pure-tensor formula.
 
 Name these `completionFactorsEquivPlaces`, `factorFieldEquivCompletion`,
 `factorFieldEquivCompletion_algebraMap`, and `semilocalEquiv_eq_crt`. They are the proof objects
@@ -1457,7 +1457,7 @@ algebraMap K K_v (Algebra.trace K L x) = Σ_{w ∣ v} Algebra.trace K_v L_w (alg
 
 These are also what proves the localization of the different, in Layer 5.8.
 
-Before specializing along `semilocalEquiv`, add the reusable linear-algebra package:
+Before specializing along `v.adicCompletionSemilocalEquiv K (𝓞 L) L`, add the reusable linear-algebra package:
 `Algebra.trace_algEquiv`, `Algebra.norm_algEquiv`, finite-`Pi` trace and norm formulas, and their
 compatibility with scalar extension. The pin's binary-product and equivalence lemmas do not by
 themselves establish the finite product appearing here.
@@ -1609,16 +1609,16 @@ pin where the pin already has the statement, and prove the rest here.
   finite-product equivalence
 
   ```text
-  integralSemilocalEquiv v :
+  v.adicCompletionIntegersSemilocalEquiv K (𝓞 L) L :
     v.adicCompletionIntegers K ⊗[𝓞 K] 𝓞 L ≃ₐ[v.adicCompletionIntegers K]
       ∏ (w : W v), w.adicCompletionIntegers L.
   ```
 
-  Pin its pure-tensor formula and compatibility with `semilocalEquiv`. For each component name the
-  projection, the localization-to-completion map, density of localized/global integers, the
+  Pin its pure-tensor formula and compatibility with
+  `v.adicCompletionSemilocalEquiv K (𝓞 L) L`. For each component name the projection, the localization-to-completion map, density of localized/global integers, the
   residue-field equivalence, the image of the maximal ideal, and compatibility of every maximal-
-  ideal power. These are `integralSemilocalEquiv_tmul`,
-  `integralSemilocalEquiv_fieldCompatibility`, `localizationToCompletionIntegers`,
+  ideal power. These are `adicCompletionIntegersSemilocalEquiv_tmul`,
+  `adicCompletionIntegersSemilocalEquiv_fieldCompatibility`, `localizationToCompletionIntegers`,
   `denseRange_localizationToCompletionIntegers`, `residueFieldEquivCompletion`,
   `maximalIdeal_map_completion`, and `maximalIdeal_pow_map_completion`. One component's intrinsic
   integral-closure property does not imply this product comparison.
@@ -1701,7 +1701,7 @@ The proof is a named finite-projective chain, run componentwise: trace commutes 
 trace dual commutes with the base change to the completion; inverse fractional ideals commute
 with it; taking inverses gives the displayed equality. Cite `trace_completion`,
 `traceDual_completion` and `fractionalIdealDual_completion` on the way. The semilocal product
-identity `differentIdeal_integralSemilocal`, that the extended global different corresponds under
+identity `differentIdeal_adicCompletionIntegersSemilocal`, that the extended global different corresponds under
 the integral semilocal equivalence of Layer 5.7 to the product of the local differents, is then a
 consequence of the componentwise identity, not an input to it. Both sides of the displayed
 equality are ideals of `w.adicCompletionIntegers L`.

@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.Complex.Periodic
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Defs
+import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
 import TauCeti.Algebra.LinearRecurrence.Nondegenerate
 import TauCeti.Algebra.Polynomial.Coeff.ToMvPolynomial
 import TauCeti.LinearAlgebra.ExteriorPower.Plucker
@@ -35,7 +38,7 @@ import TauCeti.RingTheory.MvPolynomial.HasseDeriv.DegreeBound
 import TauCeti.RingTheory.MvPolynomial.SeparateVariable
 import TauCeti.RingTheory.MvPolynomial.WeightedIndex
 import TauCeti.RingTheory.Polynomial.HasseWronskian
-import TauCeti.RingTheory.PowerSeries.DFinite
+import TauCeti.RingTheory.PowerSeries.DFinite.Basic
 
 /-!
 # DiophantineApproximationAndTranscendence: target signatures
@@ -65,8 +68,8 @@ Headline theorems of the README that are not statable at the pins, and what each
 * the effectivity of the Layer 4 bounds (a computable constant) is not expressible in a `Prop`; the
   Layer 4 statements below give explicit bounds that carry it, except `tijdeman_catalan`, which
   states only that the bound exists;
-* the Picard–Vessiot and differential-Galois comparisons of README §5.4 need a Picard–Vessiot
-  extension and its differential Galois group, which neither library has;
+* the Picard–Vessiot and differential-Galois comparisons of README §§5.4 and 5.11 need a
+  Picard–Vessiot extension and its differential Galois group, which neither library has;
 * the generated-subgroup and torus-separation statements of README §5.6 need algebraic subgroups
   of `Gₐⁿ × Gₘⁿ` with their character lattices, which neither library has;
 * the absolute (`ℚ̄`-rational) forms of the parametric Subspace theorem in README §2.8 need the

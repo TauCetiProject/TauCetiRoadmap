@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import TauCeti.Analysis.Convex.FiniteMean
-public import TauCeti.Probability.Moments.SampleMean
+public import TauCeti.Probability.Moments.Sample.Mean
 
 /-!
 # Monte Carlo, multilevel Monte Carlo and time stepping for SDEs: target signatures

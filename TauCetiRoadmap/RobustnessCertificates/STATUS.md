@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"RobustnessCertificates","to_sha":"b38e00ea26b2f42e0e196c69c8d0c17898deef93","ts":"2026-12-14T05:33:13Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"}],"readme_sha":"e0927f0cc61099e6d1fe558331d9faa4f2e6ff3e7b4daa86c440d64ae8af328c","roadmap":"RobustnessCertificates","to_sha":"b38e00ea26b2f42e0e196c69c8d0c17898deef93"}-->
+# Status: RobustnessCertificates
+
+This file documents the status of the RobustnessCertificates roadmap up until `b38e00e` (2026-12-14T05:33:13Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** All six layers are done: margin certificates, network Lipschitz bounds, LipSDP for one hidden layer and for multilayer perceptrons, interval bound propagation, one-hidden-layer CROWN, and rational semidefiniteness certificates. The worked example comparing the four certified radii is also complete. No numbered target of the README remains open. Current work adds sharper statements and the README's remaining sanity checks.
+
+### Named results
+
+- **The Lipschitz-margin certificate** — if the logits are `L`-Lipschitz in ℓ² and every gap at `x` is at least `m > 0` with `√2·L·ε ≤ m`, the classifier is certified on the `ε`-ball. This is Tsuzuku–Sato–Sugiyama's Proposition 1 ([`certifiedOn_ball_of_lipschitzWith`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Robustness/Margin.html#TauCeti.certifiedOn_ball_of_lipschitzWith)). It also has sup-norm and per-pair forms, and the per-pair radius is shown to [dominate the global one](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Robustness/Margin.html#TauCeti.ofReal_div_le_iInf_ofReal_sub_div).
+- **The exact certificate for affine classifiers** — the certified radius of an affine classifier is the least ratio of a gap to the dual norm of the difference of the two class functionals ([`certifiedRadius_affine`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Robustness/Affine.html#TauCeti.certifiedRadius_affine)).
+- **LipSDP for multilayer perceptrons** — if the hidden activations are slope-restricted in `[α, β]` and the stacked LipSDP matrix is positive semidefinite, the network is `√ρ`-Lipschitz in ℓ². This is Fazlyab et al.'s Theorem 2, for signed `α ≤ β` ([`lipschitzWith_realize_of_posSemidef_lipSDPMatrix`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Robustness/LipSDP/MLP.html#TauCeti.Neuromanifold.MLPSpec.lipschitzWith_realize_of_posSemidef_lipSDPMatrix)). For `α = 0` the product-of-norms point is [feasible at every depth](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Robustness/LipSDP/MLP.html#TauCeti.Neuromanifold.MLPSpec.posSemidef_lipSDPMatrix_product_bound), so LipSDP is never worse than the product bound.
+- **The CROWN certificate** — the backward linear bound of a one-hidden-layer ReLU network is sound. When its closed-form minimum over an ℓ∞ box is positive for every competing class, it certifies the box ([`certifiedOn_Icc_of_crownBound`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Robustness/Crown.html#TauCeti.certifiedOn_Icc_of_crownBound)).
+- **The comparison of certified radii** — take the two-neuron ReLU network of the worked example at `(1, −1)`. In ℓ², the product bound, LipSDP and the exact radius give `1/(2φ) < 1/√2 < 1` ([`ofReal_lt_ofReal_lt_certifiedRadius_ofLp_center`](https://taucetiproject.org/docs/TauCeti/Examples/Analysis/NeuralNetwork/Robustness/Comparison.html#TauCeti.Examples.Comparison.ofReal_lt_ofReal_lt_certifiedRadius_ofLp_center)). In the sup norm, interval bounds, CROWN and the exact radius give `1/3 < 1/2 < 1` ([`ofReal_lt_ofReal_lt_certifiedRadius_center`](https://taucetiproject.org/docs/TauCeti/Examples/Analysis/NeuralNetwork/Robustness/Comparison.html#TauCeti.Examples.Comparison.ofReal_lt_ofReal_lt_certifiedRadius_center)).
+
+### Notable definitions and infrastructure
+
+- **The robustness predicate and certified radius** — [`CertifiedOn`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Robustness/Margin.html#TauCeti.CertifiedOn) and the [certified radius](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Robustness/Margin.html#TauCeti.certifiedRadius), valued in `ℝ≥0∞`. Every certificate in the roadmap is stated in their terms.
+- **Operator norms as exact Lipschitz constants** — an affine layer is `K`-Lipschitz exactly when its ℓ² operator norm is at most `K` ([`l2_opNNNorm_le_iff_lipschitzWith_mulVec_add`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/L2OpNorm.html#Matrix.l2_opNNNorm_le_iff_lipschitzWith_mulVec_add)). This is what gives the product bound for networks.
+- **Rational semidefiniteness witnesses** — a matrix over a star-ordered field is positive semidefinite exactly when it is `L·diag d·Lᴴ` with `L` lower unitriangular and `d ≥ 0` ([`posSemidef_iff_exists_LDL`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/PosSemidef/LDL.html#Matrix.posSemidef_iff_exists_LDL)). For rational `A` and `c`, the real bound `‖A‖₂² ≤ c` is equivalent to rational semidefiniteness of `c•1 − AᵀA` ([`l2_opNorm_map_ratCast_sq_le_iff_posSemidef`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/L2OpNorm.html#Matrix.l2_opNorm_map_ratCast_sq_le_iff_posSemidef)). Together they let an exact rational factorization certify a layer norm.
+
+### Roadmap coverage
+
+All six layers are done. Layer 1 has the robustness predicate, Lipschitz-margin certificates (global, per-pair and sup-norm, also as certified-radius bounds) and exact radii for affine classifiers. Layer 2 has Lipschitz bounds for affine and activation layers in ℓ² and ℓ∞, the semidefinite form of `‖W‖₂² ≤ λ`, the product bound for `MLPSpec` and the README's operator-norm checks. Layer 3 has slope restrictions, one-hidden-layer LipSDP with its Schur and per-pair forms, and multilayer LipSDP. Product-point feasibility holds for any upper slope `β`, where the README asked only for `β = 1`. The scalar ReLU check is proved in full: `ρ` is feasible exactly when `ρ ≥ 1`, and the constant `1` is sharp. Layers 4 and 5 have interval propagation with per-layer exactness and both margin criteria, the ReLU envelopes, and one-hidden-layer CROWN. Layer 6 has the rational `LDLᵀ` certificates and the full worked example.
+
+## The frontier
+
+- **No open roadmap targets** — every numbered target of Layers 1–6 is in the tree, and the README names no downstream consumers. Further work needs new targets in the README.
+- **Multilayer CROWN** — the README limits backward linear bound propagation to one hidden layer, and the tree has only that case. Extending it through a whole `MLPSpec` would be a natural next step, but no target asks for it.
+- **Per-pair multilayer LipSDP** — the per-pair gap form of LipSDP exists only for one hidden layer. The multilayer module has no gap version, which would be needed to use multilayer LipSDP with the per-pair margin certificate.

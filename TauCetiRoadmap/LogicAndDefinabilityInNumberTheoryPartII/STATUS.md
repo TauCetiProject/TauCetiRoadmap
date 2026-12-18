@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"LogicAndDefinabilityInNumberTheoryPartII","to_sha":"b1f62893dc0edf54f08fcd82ee0a71ad9ed3fd70","ts":"2026-12-16T08:48:43Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"0.1's constant field and H_d; 0.2's Abhyankar residue bound and restriction along finite extensions; then 0.4–0.16","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"}],"readme_sha":"bd3f4aea43155bcd2468484b68e555edc63706d1e563c66eb5ab80c643e0e8cf","roadmap":"LogicAndDefinabilityInNumberTheoryPartII","to_sha":"b1f62893dc0edf54f08fcd82ee0a71ad9ed3fd70"}-->
+# Status: LogicAndDefinabilityInNumberTheoryPartII
+
+This file documents the status of the LogicAndDefinabilityInNumberTheoryPartII roadmap up until `b1f6289` (2026-12-16T08:48:43Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 0 has its first three items largely in place: the Kronecker dimension, now matched with Krull dimension; prime and geometric prime divisors; and uniform definable families. Item 0.3 looks complete. Items 0.1 and 0.2 each lack a few listed facts. Nothing past 0.3 has begun. Layers 1–8 are untouched, including the summit: a single sentence characterizing each finitely generated field.
+
+### Named results
+
+- **Krull dimension is Kronecker dimension** — a finitely generated domain over ℤ has Krull dimension equal to the Kronecker dimension of its fraction field ([`ringKrullDim_eq_toNat_kroneckerDimension`](https://taucetiproject.org/docs/TauCeti/RingTheory/KrullDimension/KroneckerDimension.html#TauCeti.ringKrullDim_eq_toNat_kroneckerDimension)). This is the comparison with finitely generated models that 0.1 asks for, after AKNS §3.1.
+- **Geometric means trivial on the constants** — a prime divisor is geometric exactly when it contains the constant field, the elements algebraic over the prime subfield ([`isGeometricPrimeDivisor_iff_isPrimeDivisor_and_algebraicClosure_subset`](https://taucetiproject.org/docs/TauCeti/RingTheory/Valuation/GeometricPrimeDivisor.html#ValuationSubring.isGeometricPrimeDivisor_iff_isPrimeDivisor_and_algebraicClosure_subset)). So [ℚ, number fields and finite fields have no geometric prime divisor](https://taucetiproject.org/docs/TauCeti/RingTheory/Valuation/GeometricPrimeDivisor.html#ValuationSubring.not_isGeometricPrimeDivisor_of_isAlgebraic).
+- **Places are the geometric divisors of a curve** — in a function field of one variable over k, a valuation subring is the ring of a place exactly when it is a prime divisor containing k ([`Place.exists_integers_eq_iff_isPrimeDivisor`](https://taucetiproject.org/docs/TauCeti/FieldTheory/FunctionField/Place/PrimeDivisor.html#TauCeti.Place.exists_integers_eq_iff_isPrimeDivisor)), and such rings are [geometric](https://taucetiproject.org/docs/TauCeti/FieldTheory/FunctionField/Place/PrimeDivisor.html#TauCeti.Place.isGeometricPrimeDivisor_integers).
+- **Additivity of the Kronecker dimension** — along a field extension the Kronecker dimension grows by the transcendence degree ([`kroneckerDimension_add_trdeg`](https://taucetiproject.org/docs/TauCeti/FieldTheory/KroneckerDimension.html#TauCeti.kroneckerDimension_add_trdeg)). It is therefore unchanged by algebraic extensions, and it is [finite for finitely generated fields](https://taucetiproject.org/docs/TauCeti/FieldTheory/KroneckerDimension.html#TauCeti.kroneckerDimension_lt_aleph0_of_fg).
+
+### Notable definitions and infrastructure
+
+- **The Kronecker dimension** — [`kroneckerDimension`](https://taucetiproject.org/docs/TauCeti/FieldTheory/KroneckerDimension.html#TauCeti.kroneckerDimension) is the transcendence degree over the prime subfield, plus one in characteristic zero. It is invariant under isomorphism and has explicit forms over ℚ and over 𝔽_p. Every later layer is graded by it.
+- **Prime and geometric prime divisors** — a [prime divisor](https://taucetiproject.org/docs/TauCeti/RingTheory/Valuation/GeometricPrimeDivisor.html#ValuationSubring.IsPrimeDivisor) is a discrete valuation ring whose residue field has Kronecker dimension one less than the field. It is [geometric](https://taucetiproject.org/docs/TauCeti/RingTheory/Valuation/GeometricPrimeDivisor.html#ValuationSubring.IsGeometricPrimeDivisor) when the residue characteristic is unchanged. These are the objects that Layers 3–5 detect and then define uniformly.
+- **Families with empty failed fibres** — [`Formula.DefinesFamily`](https://taucetiproject.org/docs/TauCeti/ModelTheory/Definability/UniformFamily.html#FirstOrder.Language.Formula.DefinesFamily) says that every member of a family is a fibre of one formula and every fibre is a member or empty. Guards, intersections, unions and isomorphism transport are all available. This is the format of the divisor and normalization formulas of Layers 5 and 6.
+
+### Roadmap coverage
+
+Layer 0 is partial. 0.3 appears done, though its statements are per structure with the formula fixed, rather than quantified over a class of fields. 0.2 has its definitions, the constant-field characterization, isomorphism transport and the case of function fields of one variable. It lacks the Abhyankar-type bound, which says that a proper valuation ring of a finitely generated field has residue dimension at most δ(K) − 1, with equality exactly for prime divisors. It also lacks restriction to subfields of finite index. 0.1 has the dimension, its finiteness, its invariance under algebraic extensions and now the Krull-dimension comparison. It lacks the constant field κ as a named object and the hypothesis H_d. The fact that κ is a number field or a finite field is also not stated, although [finiteness of the relative algebraic closure in a finitely generated extension](https://taucetiproject.org/docs/TauCeti/FieldTheory/AlgebraicClosure.html#TauCeti.finiteDimensional_algebraicClosure) is in the tree. Items 0.4–0.16 are untouched, as are Layers 1–8.
+
+## The frontier
+
+- **Finish 0.1** — name κ and H_d. Then state that κ is a number field or a finite field, which the finiteness of relative algebraic closures should give directly. Finally, show that H_d is insensitive to finite extensions, using the invariance of δ under algebraic extensions that is already proved.
+- **Finish 0.2** — prove the residue-dimension bound with its equality case, which needs the Abhyankar inequality of LocalFieldsRamificationPartII §5.3. Then show that prime divisors restrict to prime divisors, and geometric ones to geometric ones, along finite extensions of finitely generated fields.
+- **Bounded finite extensions as interpreted structures (0.4)** — 0.3 is available. It also needs the interpretations of LogicAndDefinabilityInNumberTheory §§0.1–0.2. Items 0.7 and 0.8 build on it.
+- **Rumely's uniform arithmetic of global fields (0.7)** — this item covers uniform valuation-ring families and definitions of ℤ and 𝔽_p[x]. It is blocked on Hasse norm theorems for cyclic extensions: ClassFieldTheory Layer 13 for number fields, and ArithmeticGaloisDuality for function fields.
+- **Fixed Kronecker dimension is first-order (0.8)** — this is Poonen and Pop's sentence σ_n. It waits on 0.4–0.6.

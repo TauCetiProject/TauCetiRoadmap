@@ -24,6 +24,8 @@ local integral/factor prefix through AL.2.1.4, then its GL₂ newvector targets;
 use AL.3's local Rankin–Selberg factor prefix before R16.0/local-langlands. R16.3 computes
 explicit parameters on that correspondence. R16.4–R16.6 constructs the Hecke-field comparison
 and the classical/Hilbert dictionary from the named automorphic suppliers.
+The newvector q-expansion comparison also uses the elliptic multiplicative moduli
+of ModularCurves and the arithmetic sections and descent of ModularForms.
 R17.1 consumes PadicLocalLanglandsForGL2Qp §6.9 at degree two and constructs the
 quaternionic parameter, split and real comparisons; R17.2–R17.3 constructs the matching
 test functions and global transfer. Within R17.3, R17.3.8a–R17.3.8d build the classical
@@ -205,16 +207,16 @@ The lower-right quotient and integral-scalar decomposition are stated in R16.1.3
 
 For a number field F, identify the supplied reductive-group points GL₂(Fᵥ) with
 matrix units, taking GL₂(Oᵥ), O(2) and U(2) as the standard compact subgroups at finite,
-real and complex places. Under AdelicAlgebraicGroups AA.1's restricted-product
+real and complex places. Under AdelicAlgebraicGroups Layer 1's restricted-product
 identification, compare the following finite-level subgroup with its matrix description:
 for a finite set S of finite places, depths nᵥ≥0 and a choice of the supplied K₀ or K₁ at
 each v∈S, take that subgroup at v and GL₂(Oᵥ) outside S. It consists exactly of matrices whose components lie in GL₂(Oᵥ) at every finite place
 and satisfy the chosen local entry conditions at S. Its compactness
-and openness follow from the supplied local properties and AA.1.5. Compare extension by
+and openness follow from the supplied local properties and AdelicAlgebraicGroups §1.5. Compare extension by
 identity at a single place and inclusion under increasing depths with the corresponding
 restricted-product maps. The product with O(2) and U(2) at infinity is the full adelic
-compact subgroup for this level. Use the product-level and local-embedding interfaces of
-AdelicAlgebraicGroups AA.1.5; AA.5.2 gives their rational principal-level specialization.
+compact subgroup for this level. Use the product-level interface of AdelicAlgebraicGroups §1.5
+and the local-embedding interface of AdelicAlgebraicGroups §5.5; AdelicAlgebraicGroups §5.2 gives their rational principal-level specialization.
 There is one local-to-adelic Hecke element at v, written h_v, the extension by identity of
 `diag(ϖ_v,1)`. Its double coset is independent of the uniformizer. At a maximal compact place compare its
 `q_v+1` right cosets with the coset-system and invariant-space action of
@@ -236,10 +238,10 @@ K₀(pⁿ)=K₁(pⁿ)·Z(O) with Z(O) the integral scalars, since g·diag(g₂�
 - Away from the level, the double coset of h_v has `q_v+1` right cosets; at residue size two there are three.
 
 *Needs:* AutomorphicLFunctionsAndLocalFactors AL.2.2 (GL₂ newvectors) (the local K₀/K₁ subgroup
-package); Mathlib `Matrix.GeneralLinearGroup`; AdelicAlgebraicGroups §§1.1–1.2 and §1.5;
-ReductiveGroupsPartII RG2.0; AutomorphicSpectralTheory §§0.48–0.49; AutomorphicFormsOnReductiveGroups §0.5; AdelicAlgebraicGroups AA.5.2.
+package); Mathlib `Matrix.GeneralLinearGroup`; AdelicAlgebraicGroups §§1.1–1.2, 1.5 and 5.5;
+ReductiveGroupsPartII RG2.0; AutomorphicSpectralTheory §§0.48–0.49; AutomorphicFormsOnReductiveGroups §0.5; AdelicAlgebraicGroups §5.2.
 
-*Source:* [jl70], §2 p. 12, compact-subgroup convention; AdelicAlgebraicGroups AA.1.5
+*Source:* [jl70], §2 p. 12, compact-subgroup convention; AdelicAlgebraicGroups §1.5
 for the restricted-product topology, specialized to these supplied local levels.
 
 ### R16.1.4 Rank-two Iwasawa and Cartan coordinates
@@ -252,7 +254,7 @@ Specialize RG2.4 at finite places and AutomorphicSpectralTheory §§0.48–0.49 
 
 ### R16.1.5 Haar and central-character quotient comparison
 
-Fix local measures `dg_v` on GL₂(Fv), vol(GL₂(Ov))=1 at finite places outside a specified finite set; form AdelicAlgebraicGroups AA.0’s restricted Haar product. GL₂ is unimodular. For a continuous unitary idele-class character ω use AdelicAlgebraicGroups §§2.2–2.3 quotient measure and construct the central-character L² space on `Z(𝔸)GL₂(F)\GL₂(𝔸)`: f(zγg)=ω(z)f(g), with finite integral of |f|². The matrix and generic reductive realizations identify isometrically and equivariantly for right translation. Measures on elliptic centralizers are fixed separately, not inferred from `dg_v`.
+Fix local measures `dg_v` on GL₂(Fv), vol(GL₂(Ov))=1 at finite places outside a specified finite set; form AdelicAlgebraicGroups Layer 0’s restricted Haar product. GL₂ is unimodular. For a continuous unitary idele-class character ω use AdelicAlgebraicGroups §§2.2–2.3 quotient measure and construct the central-character L² space on `Z(𝔸)GL₂(F)\GL₂(𝔸)`: f(zγg)=ω(z)f(g), with finite integral of |f|². The matrix and generic reductive realizations identify isometrically and equivariantly for right translation. Measures on elliptic centralizers are fixed separately, not inferred from `dg_v`.
 
 The intended carrier, the central-character L² space `L²(Z(𝔸)GL₂(F)\GL₂(𝔸), ω)` for the measures
 dg and dz, is the Hilbert space of measurable
@@ -272,7 +274,7 @@ representative fails equivariance, whereas its absolute square still descends. S
 quotient Haar measure by two doubles the squared norm, while right translation preserves it.
 A nonunitary ω does not define this Hermitian norm on the central quotient.
 
-*Needs:* R16.1/local-adelic-compact-comparison; AdelicAlgebraicGroups AA.0/restricted-haar-product; AdelicAlgebraicGroups §§2.2–2.3; Mathlib `MeasureTheory.Measure.haarMeasure`; Mathlib `MeasureTheory.Measure.haarMeasure_self`.
+*Needs:* R16.1/local-adelic-compact-comparison; AdelicAlgebraicGroups Layer 0/restricted-haar-product; AdelicAlgebraicGroups §§2.2–2.3; Mathlib `MeasureTheory.Measure.haarMeasure`; Mathlib `MeasureTheory.Measure.haarMeasure_self`.
 
 *Source:* [jl70], §10 pp. 168–169 and §16 pp. 264–267, fixed central character and quotient measures.
 
@@ -356,7 +358,7 @@ level and is not the identity modulo 5. At depth zero both local factors are GL�
 
 ### Dependencies
 
-AutomorphicFormsOnReductiveGroups §§7.2–7.3; AutomorphicLFunctionsAndLocalFactors AL.2.2 (GL₂ newvectors); ReductiveGroupsPartII RG2.0/RG2.4; ArithmeticGaloisRepresentations §2.7 (Global inputs); AdelicAlgebraicGroups AA.0–AA.3; ArithmeticLocallySymmetricSpaces ALS.F.6; AutomorphicSpectralTheory §§0.48–0.50; GlobalNumberFields Layers 2 and 7–10; Chebotarev Layer 10.
+AutomorphicFormsOnReductiveGroups §§7.2–7.3; AutomorphicLFunctionsAndLocalFactors AL.2.2 (GL₂ newvectors); ReductiveGroupsPartII RG2.0/RG2.4; ArithmeticGaloisRepresentations §2.7 (Global inputs); AdelicAlgebraicGroups Layers 0–3; ArithmeticLocallySymmetricSpaces ALS.F.6; AutomorphicSpectralTheory §§0.48–0.50; GlobalNumberFields Layers 2 and 7–10; Chebotarev Layer 10.
 
 ## Layer R16.2: Local representations and newvectors
 
@@ -717,7 +719,7 @@ R16.2; ClassFieldTheory Layers 7 and 9; ArithmeticGaloisRepresentations Layers 2
 
 ### R16.4.1 The cuspidal restricted tensor factorization
 
-For unitary central character ω trivial on F×, the smooth K∞-finite cuspidal spectrum in AdelicAlgebraicGroups AA.2’s L² space is AutomorphicSpectralTheory Layer 4’s algebraic Hilbert-direct-sum decomposition with finite multiplicities. Every irreducible constituent has the AutomorphicLFunctionsAndLocalFactors AL.R.3 factorization ⊗′vπv, with spherical distinguished vectors at almost all finite v, on the ArithmeticLocallySymmetricSpaces ALS.F.6 cusp carrier. Identify this algebraic factorization with the corresponding smooth vectors of its Hilbert completion and with the Whittaker tensor model. Multiplicity one is supplied by AL.3 and transported to this Whittaker realization below. Nonunitary cuspidal representations are handled after a specified norm twist.
+For unitary central character ω trivial on F×, the smooth K∞-finite cuspidal spectrum in AdelicAlgebraicGroups Layer 2’s L² space is AutomorphicSpectralTheory Layer 4’s algebraic Hilbert-direct-sum decomposition with finite multiplicities. Every irreducible constituent has the AutomorphicLFunctionsAndLocalFactors AL.R.3 factorization ⊗′vπv, with spherical distinguished vectors at almost all finite v, on the ArithmeticLocallySymmetricSpaces ALS.F.6 cusp carrier. Identify this algebraic factorization with the corresponding smooth vectors of its Hilbert completion and with the Whittaker tensor model. Multiplicity one is supplied by AL.3 and transported to this Whittaker realization below. Nonunitary cuspidal representations are handled after a specified norm twist.
 
 F number field; central character unitary for L²; admissible local factors and ArithmeticLocallySymmetricSpaces ALS.F.6 distinguished-vector data.
 
@@ -806,7 +808,7 @@ Tau Ceti `HeckeRing.GL2.Newform.satakeParameters_eq_pair_iff` and
 `HeckeRing.GL2.Newform.eq_of_forall_notMem_eigenvalue_eq`;
 ArithmeticGaloisRepresentations §§2.1–2.2 (places and Frobenius) and
 ArithmeticGaloisRepresentations §§5.3–5.4 (recognition, and its rank-two form).
-AlgebraicModularFormsAndSerreWeights R15.6 owns the residual `ArisesFrom` witness;
+AlgebraicModularFormsAndSerreWeights Layer 7 owns the residual `ArisesFrom` witness;
 these characteristic-zero adapters do not replace it.
 
 *Source:* [cogdell-fields], Theorem 9.3 and proof, pp.74–75; [casselman73], §2 Theorem 2,
@@ -828,7 +830,7 @@ rational model is additional data for the transfer interfaces.
 
 Regular algebraic cuspidal π with the supplied finite-part rational model. Use the algebraic determinant twist just displayed in the holomorphic comparison; regular algebraicity is not inferred from arbitrary unitary normalization.
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors AL.R.5; R16.4/strong-multiplicity-one; ArithmeticLocallySymmetricSpaces ALS.F.7 and ALS.5b.4–5b.5 (automorphic comparison and cuspidal cohomology); ModularForms Layer 8; ModularForms Layer 8G.
+*Needs:* AutomorphicLFunctionsAndLocalFactors §AL.3.7.3; R16.4/strong-multiplicity-one; ArithmeticLocallySymmetricSpaces ALS.F.7 and ALS.5b.4–ALS.5b.5 (automorphic comparison and cuspidal cohomology); ModularForms Layer 8; ModularForms §8.2.
 
 The API identifies the supplied model's Hecke field in the algebraic normalization and commutes
 with scalar extension and semilinear conjugation.
@@ -945,7 +947,10 @@ The specialization provides the following API.
 
 *Needs:* AutomorphicFormsOnReductiveGroups §§7.2–7.3; AutomorphicLFunctionsAndLocalFactors AL.2.2 (GL₂ newvectors); R16.2/archimedean-classification; R16.4/global-multiplicity-one; R16.4/strong-multiplicity-one; R16.1/finite-level-comparison; ModularForms Layer 4; Tau Ceti `HeckeRing.GL2.Newform`; Tau Ceti `HeckeRing.GL2.Newform.qExpansion_coeff_one`.
 
-*Source:* [jl70], §11, Proposition 11.1.1 p. 183; §5, Theorem 5.11 pp. 85–86. Specialize AutomorphicFormsOnReductiveGroups §§7.2–7.3 via R16.1/finite-level-comparison.
+*Source:* AutomorphicFormsOnReductiveGroups §§7.2–7.3 supplies the primitive
+correspondence, specialized through R16.1/finite-level-comparison; [jl70],
+product formula (11.1.2), p.183, supplies Whittaker factorization, and §5,
+Theorem 5.11, pp.85–86, supplies the archimedean representation comparison.
 
 ### R16.6.2 The complete level and Hecke dictionary
 
@@ -958,6 +963,7 @@ Write `n=v_p(N)` and `c=v_p(cond χ)`. ModularForms Layer 4 gives `a_p≠0` prec
 *Needs:* AutomorphicFormsOnReductiveGroups §§7.2–7.3; R16.6/primitive-classical-bijection; R16.3/principal-series-parameter; R16.3/steinberg-monodromy; R16.3/supercuspidal-parameter; R16.5/classical-l-function-comparison; ModularForms Layer 4; R16.1/finite-level-comparison.
 
 *Source:* AutomorphicFormsOnReductiveGroups §7.3 for the good-prime normalization; [casselman73], §3 start, p. 308; §1 local conductor theorem for the ramified comparison.
+
 
 ### R16.6.3 Hilbert cohomological algebraic weights
 
@@ -989,7 +995,7 @@ At p∤N set `(A_p,B_p)=p^((k−1)/2)(α_p,β_p)`; their sum is `a_p` and produc
 
 Classical arithmetic Frobenius convention stated; `χ_cyc(arithmetic Frob_p)=p`; unitary R16.1/finite-level-comparison πf, integer k≥2.
 
-*Needs:* R16.3/tate-unitary-normalization; R16.6/classical-hecke-and-level; R16.6/hilbert-algebraic-weights; ArithmeticGaloisRepresentations §2.4; AlgebraicModularFormsAndSerreWeights R15.5A.2 (§6.2, classical eigenforms of weight at least two).
+*Needs:* R16.3/tate-unitary-normalization; R16.6/classical-hecke-and-level; R16.6/hilbert-algebraic-weights; ArithmeticGaloisRepresentations §2.4; AlgebraicModularFormsAndSerreWeights §6.2 (§6.2, classical eigenforms of weight at least two).
 
 *Source:* [nt26], §1.2 recᵀ and Hodge–Tate conventions, p. 8.
 
@@ -1031,13 +1037,146 @@ N>0; χ(−1)=−1; existing primitive newform carrier with k=1 and exact conduc
 *Source:* [getz15], §6.4 Lemma 6.19 and Remark 6.20, pp.32–33, for descent;
 §6.5, pp.33–34, for the limit module, with the Casimir normalization of R16.2.13.
 
+### R16.6.7 Normalized newvectors and the Hecke-field q-expansion on Y_μ(N)
+
+Let f be a normalized primitive newform of weight k≥1, level N>0 and nebentypus χ.
+Use R16.6.1 for k≥2 and R16.6.6 for k=1. Let π be its unitary automorphic
+representation, Π its finite part, and E⊂ℂ the coefficient field of ModularForms Conventions and §8.2 (using §8.1 in weight one).
+For k≥2 put π_alg=Π⊗|det|_f^{−(k−2)/2}; R16.4.5 identifies E with its rationality field.
+Fix ArithmeticGaloisRepresentations §2.7's character ψ:ℚ\𝔸_ℚ→ℂ×, with
+ψ_∞(x)=exp(2πix) and ψ_p of conductor ℤ_p. Let W_unit° be the tensor of the
+value-one Casselman vectors in the finite ψ_f-Whittaker model of Π, supplied by
+AutomorphicLFunctionsAndLocalFactors AL.2.2.4–AL.2.2.5. For k≥2 write W_alg°
+for its determinant twist in the model of π_alg, also normalized to have value one.
+
+Use AdelicAlgebraicGroups §5.2's subgroup
+
+```text
+K₁(N) = { [[a,b],[c,d]] ∈ GL₂(ℤ̂) : c ≡ 0, d ≡ 1 (mod N) }
+       = ∏_p K₁(p^{v_p(N)}).
+```
+
+The local groups are those of R16.1.3 and AL.2.2.1. Its finite image
+is levelGamma1Mu, and ModularCurvesPartII §§3.9 and 5.17 identify its curve with
+Y_μ(N). The subgroup K₁^{pt}(N)={a≡1,c≡0} has finite image levelGamma1
+and stabilizes the point projection Q. The finite K₁ quotient is the
+multiplicative level problem of ModularCurves Convention 5 and §§5.1a, 6.2.
+
+Prove the following comparisons on these supplied carriers.
+
+1. **Arithmetic coefficient normalization, k≥1.** For every n≥1, with n_f the finite
+   idele of the positive rational n, prove
+
+   ```text
+   a_n(f) = n^(k/2) W_unit°(diag(n_f,1)).
+   ```
+
+   The power is the positive real power embedded in ℂ. For k≥2 deduce
+   `a_n(f)=n W_alg°(diag(n_f,1))`, since |n_f|_f=n⁻¹ and
+   `W_alg°(diag(n_f,1))=n^((k−2)/2) W_unit°(diag(n_f,1))`.
+   Include all primes dividing N, using R16.4.2–R16.4.3 and AL.3.3.5's
+   essential-vector restriction. Thus the algebraically normalized diagonal values
+   a_n/n belong to E; the raw unitary values need not belong to E.
+2. **Whittaker rationality and conjugation, k≥2.** Specialize the supplied
+   AL.3.7.3 (=AL.R.5) semilinear action to rank two. For σ∈Aut(ℂ), let
+   t_σ∈ℤ̂× satisfy σ(ψ_f(x))=ψ_f(t_σx). Prove that this supplied action is given by
+
+   ```text
+   T_σ W(g) = σ(W(diag(t_σ⁻¹,1) g)).
+   ```
+
+   Use the supplier's equivariant isomorphism to the ψ_f-Whittaker model of
+   σπ_alg, where σπ_alg is AFRG §5.7's galoisTwist consumed through AL.R.5.
+   The new targets here identify its normalized Casselman line: diag(t_σ⁻¹,1)∈K₁(N),
+   so T_σW_alg°(1)=1, and uniqueness identifies it with the normalized vector
+   of σπ_alg. On diagonal arguments the correction commutes with diag(n_f,1),
+   so T_σW_alg°(diag(n_f,1))=σ(W_alg°(diag(n_f,1))). Identify the fixed E-line
+   with R16.4.5's finite-part rational model in its Whittaker realization.
+   This is a specialization of the supplied action, not a second construction
+   of a rational Whittaker model. It does not assert that all Whittaker values
+   lie in E: unipotent translation introduces ψ_f.
+3. **Arithmetic q-expansion, k≥1.** Prove that f is the complex avatar of a unique
+   f_E∈S_k^arith(N,E), with Tate expansion Σ a_n(f)q^n. Use ModularForms
+   §§8.0–8.2's coefficient descent and conjugate forms. For N≥4 its section contract
+   gives a unique section of ω_μ^⊗k on ModularCurves §5.1a's fine Y_μ(N)_E,
+   satisfying the all-cusp conditions. On the canonical μ_N-marked Tate(q), with dt/t,
+
+   ```text
+   qexp_∞(f_E) = Σ_(n≥1) n^(k/2) W_unit°(diag(n_f,1)) q^n
+              = Σ_(n≥1) a_n(f)q^n ∈ E[[q]],       a_1(f)=1.
+   ```
+
+   For k≥2 the coefficient is also n W_alg°(diag(n_f,1)). The complex marking is
+   α_τ(exp(2πi/N))=1/N, with dt/t=2πi du, as in ModularForms §10D. The finite
+   frame convention is ModularCurves Convention 5: F_τ=(τ/N,1/N)ᵗ,
+   e_N(P,Q)=ζ_N and α(e_N(P,Q))=Q. Its forgetful maps preserve τ and du.
+   Compatibility with field extension and embeddings σ:E↪ℂ is part of the target.
+   For k≥2 take any extension to Aut(ℂ); item 2's transported vector gives exactly
+   ModularForms §8.2's existsUniqueGaloisConjugate, by uniqueness and equality of
+   all coefficients σ(a_n). Independence of the extension follows from the fixed
+   E-model. For k=1 use §8.2 directly. For N≤3 use §8.0's arithmetic rules and
+   auxiliary-level descent with stabilizers, without a universal coarse family.
+
+Right translation by u∈K₀(N), with lower-right entry d, acts on W_alg° by
+χ(d)⁻¹. The classical diamond ⟨d⟩_μ:α↦α∘[d] acts on f_E by χ(d).
+The inverse is explained by the finite right action α↦α∘[d⁻¹] of ModularCurves
+§6.2, not by changing the marking or parameter. The geometric inputs here are the elliptic pairing and multiplicative moduli
+from ModularCurves and the arithmetic section comparison from ModularForms.
+
+The coefficient comparison uses R16.6.1–R16.6.2 and R16.6.6, the Hecke field uses
+R16.4.5 and ModularForms §8.1, semilinear Whittaker transport is supplied by AL.3.7.3,
+and arithmetic descent and sections by ModularForms §§8.0–8.2. No period comparison
+with Betti or de Rham lattices, or integral coefficient assertion, is made.
+
+**Checks.**
+- For Δ, W_alg°(diag(2_f,1))=−12 and W_unit°(diag(2_f,1))=−3/8;
+  2·(−12)=2^6·(−3/8)=−24. At k=2 the twist is trivial but the coefficient still
+  contains n, not just W_unit°.
+- For η(z)²η(11z)², a₁₁=1 and a₂₂=−2, so the ramified diagonal values are
+  W_alg°(diag(11_f,1))=1/11 and W_alg°(diag(22_f,1))=−1/11.
+  A formula putting zero at every bad prime fails this test; include also a_p=0.
+- The alternative correction diag(1,t_σ)=t_σ·diag(t_σ⁻¹,1) has the same
+  Whittaker character but introduces σ(χ(t_σ))⁻¹. For complex conjugation and
+  odd k it gives −1 at the identity, not 1. Applying the correct T_σ to a vector
+  normalized for K₁^{pt} instead gives σ(χ(t_σ)), also −1 in this test.
+  The alternative diag(1,t_σ⁻¹) fails already to preserve the ψ_f character.
+- If χ(d)=i, right K₀ translation gives −i and classical diamond gives i,
+  as in R16.1.6. This separates the two character conventions.
+- On the finite Tate frame F=(q^(1/N),ζ_N)ᵗ after adjoining both entries,
+  σF=F·diag(t_σ,1). The inverse label diag(t_σ⁻¹,1) undoes it; both labels lie
+  in K₁(N) and fix the canonical μ_N-embedding. The correction in T_σ multiplies
+  g on the left; it can be read as right multiplication at g=1 and diagonal g
+  because they commute, not at arbitrary g.
+- The multiplicative marking and dt/t require no ζ_N over E. Specifying the point
+  ζ_N instead requires E(ζ_N)((q)); these are different descent data.
+
+*Needs:* R16.4.2–R16.4.3 and R16.4.5; R16.6.1–R16.6.2 and, for k=1, R16.6.6;
+AutomorphicLFunctionsAndLocalFactors AL.2.2.1–AL.2.2.5, AL.3.3.5 and AL.3.7.3 (=AL.R.5);
+AdelicAlgebraicGroups §§5.2 and 5.5; ModularCurves Convention 5, §§2.5, 5.1a and 6.2;
+ModularForms §§8.0–8.2 and 10D; ArithmeticGaloisRepresentations §2.7.
+
+*Sources:* [rt11], §3.2.3, Lemma 3.11, printed p.16, for the supplied semilinear
+Whittaker action, and §3.3.1, Proposition 3.14, printed p.19, for its normalized-newvector
+compatibility. Use R16.6.1's supplied primitive correspondence and [jl70], product
+formula (11.1.2), p.183, for the Whittaker product and Proposition 11.1.1
+for multiplicity one. The local inputs are the Casselman and
+essential-vector sources of AL.2.2 and AL.3.3.5; the geometric inputs are the
+arithmetic-form and Tate-expansion sources of ModularForms §8.0.
+
+
 ### Examples
 
 For one embedding, (k,m)=(2,0) gives the trivial line and (3,1) gives the two-dimensional standard representation with scalar exponent three. Weights (2,3) have incompatible parity for one common w. At weight one the real parameter is 1⊕sgn and the full O(2) representation remains irreducible.
 
 ### Dependencies
 
-R16.2–R16.5; AutomorphicFormsOnReductiveGroups §§7.2–7.3; ModularForms Layers 3–4; AutomorphicSpectralTheory §§0.48–0.49; R16.4/cohomological-rationality; R16.1/finite-level-comparison; ArithmeticGaloisRepresentations Layer 2.
+R16.2–R16.5; AutomorphicFormsOnReductiveGroups §§7.2–7.3; ModularForms Layers 3–4,
+§§8.0–8.2 and 10D; ModularCurves Convention 5, §§2.5, 5.1a and 6.2;
+AutomorphicLFunctionsAndLocalFactors AL.2.2, AL.3.3.5 and AL.3.7.3;
+AdelicAlgebraicGroups §§5.2 and 5.5; AutomorphicSpectralTheory §§0.48–0.49;
+R16.4/cohomological-rationality; R16.1/finite-level-comparison;
+ArithmeticGaloisRepresentations Layer 2 and §2.7.
+
 
 ## Layer R17.1: Quaternionic local transfer
 
@@ -1148,7 +1287,7 @@ For totally real F of even degree, D₀ ramifies at all real places and splits a
 - Over ℚ the support `{q,∞}` is definite and `{q,q′}` for distinct finite primes is indefinite;
   the latter splits at infinity. Taking q=q′ would give a forbidden singleton support.
 
-*Needs:* PadicLocalLanglandsForGL2Qp §6.9; R17.1/local-quaternionic-comparison; R17.1/norm-character-steinberg; R17.1/real-quaternionic-comparison; GlobalQuadraticForms §4.4; QuadraticFormInvariants Layers 2, 5–6D; ClassFieldTheory Layer 10; RepresentationTheory/SemisimpleAlgebras Layer 6.
+*Needs:* PadicLocalLanglandsForGL2Qp §6.9; R17.1/local-quaternionic-comparison; R17.1/norm-character-steinberg; R17.1/real-quaternionic-comparison; GlobalQuadraticForms §4.1, item 3 (Hilbert-sign prescription for a pair); QuadraticFormInvariants Layers 2, 5–6D; ClassFieldTheory Layer 10; RepresentationTheory/SemisimpleAlgebras Layer 6.
 
 *Source:* [cdn23], §4.1.2 and equation (4.6), pp.38–39; [prr23], §1.5.1, Theorem 1.33, pp.42–43, and the degree-two split/division dichotomy.
 
@@ -1164,7 +1303,7 @@ PadicLocalLanglandsForGL2Qp §6.9; R16.3 and R16.6; R16.0/local-langlands; R17.1
 
 ### R17.2.1 The Steinberg projector difference
 
-Construct the Steinberg projector difference ζχ in the supplied compact-mod-centre Hecke space, with the idempotents, support and trace values below. At a nonarchimedean place, for unitary χ and ω=χ², work in SmoothRepresentationsOfLocalGroups SR.1’s compact-mod-center, ω⁻¹-equivariant Hecke space with AdelicAlgebraicGroups AA.2 quotient measure. Put K=GL₂(O), I=K₀(p), and H=⟨Z,I,w⟩ where w=(0 1;ϖ 0). Let `ξ(a)=(−1)^{v_F(a)}χ(a)`. Set `e_K^χ(g)=χ(det g)⁻¹/vol(Z\ZK)` on ZK and zero elsewhere, `e_H^ξ(g)=ξ(det g)⁻¹/vol(Z\H)` on H and zero elsewhere, and `ζχ=e_H^ξ−e_K^χ`. Then trace(St⊗χdet)(ζχ)=1, every other unitary infinite-dimensional irreducible with central character ω has trace zero, and trace(χdet)(ζχ)=−1; the other determinant characters with central character ω have trace zero. The construction is compact modulo Z, not necessarily compact in G. It is a trace projector, not an assertion that its operator is zero on every induced representation.
+Construct the Steinberg projector difference ζχ in the supplied compact-mod-centre Hecke space, with the idempotents, support and trace values below. At a nonarchimedean place, for unitary χ and ω=χ², work in SmoothRepresentationsOfLocalGroups SR.1’s compact-mod-center, ω⁻¹-equivariant Hecke space with AdelicAlgebraicGroups Layer 2 quotient measure. Put K=GL₂(O), I=K₀(p), and H=⟨Z,I,w⟩ where w=(0 1;ϖ 0). Let `ξ(a)=(−1)^{v_F(a)}χ(a)`. Set `e_K^χ(g)=χ(det g)⁻¹/vol(Z\ZK)` on ZK and zero elsewhere, `e_H^ξ(g)=ξ(det g)⁻¹/vol(Z\H)` on H and zero elsewhere, and `ζχ=e_H^ξ−e_K^χ`. Then trace(St⊗χdet)(ζχ)=1, every other unitary infinite-dimensional irreducible with central character ω has trace zero, and trace(χdet)(ζχ)=−1; the other determinant characters with central character ω have trace zero. The construction is compact modulo Z, not necessarily compact in G. It is a trace projector, not an assertion that its operator is zero on every induced representation.
 
 χ unitary; nonarchimedean F; fixed central quotient measure, matching ω⁻¹ equivariance; exact extended-Iwahori H and ξ above.
 
@@ -1181,7 +1320,7 @@ Prove the following API.
 - At g outside H∪ZK, ζχ(g)=0.
 - A determinant-character twist multiplies both local idempotents by the same inverse character.
 
-*Needs:* PadicLocalLanglandsForGL2Qp §6.9; AutomorphicLFunctionsAndLocalFactors AL.2.2 (GL₂ newvectors); R16.2/iwahori-center; R17.1/norm-character-steinberg; R16.1/haar-quotient-comparison; SmoothRepresentationsOfLocalGroups SR.1; AdelicAlgebraicGroups AA.2.
+*Needs:* PadicLocalLanglandsForGL2Qp §6.9; AutomorphicLFunctionsAndLocalFactors AL.2.2 (GL₂ newvectors); R16.2/iwahori-center; R17.1/norm-character-steinberg; R16.1/haar-quotient-comparison; SmoothRepresentationsOfLocalGroups SR.1; AdelicAlgebraicGroups Layer 2.
 
 *Source:* [jl70], §16 pp. 268–269, properties (i)–(iv) and ζ″−ζ′.
 
@@ -1205,7 +1344,7 @@ partner keeps a=3, Swan conductor 1 and N=0.
 
 Use the n=2 objects and matching relation of AutomorphicSpectralTheory §§7.0a–7.0b for a prime-degree cyclic local extension E/F of characteristic-zero nonarchimedean fields, or the split local algebra at a global place. Identify its upper-Borel induction, additive character `ψ_F∘Tr_{E/F}`, Whittaker functional and central quotient conventions with R16.2–R16.3 and R16.1/haar-quotient-comparison. The adapter identifies the quotient measures and normalized twisted characters, so matching in this roadmap means exactly that supplied relation, including vanishing on regular nonnorm classes. Central characters satisfy `ω_E=ω_F∘N_{E/F}`; tests have inverse central equivariance. At infinity use the supplied invariant character images with the R16.2 archimedean models.
 
-Discharge the finite-place tempered-support hypothesis of AutomorphicSpectralTheory §7.0b at rank two from R16.2's analytic classification: a tempered irreducible is a unitary principal series or a square-integrable unitary Steinberg twist or supercuspidal. Its inducing support is unique up to permutation, by the Jacquet-module calculation in the principal-series case and cuspidal support in the discrete cases. Compare the supplied quotient-normalized operator with the R16.2 models for determinant characters and Steinberg; on generic classes Whittaker uniqueness identifies the operators. Use individual Shintani identities only in the classes allowed by §7.0b, with both irreducibility hypotheses when using products.
+Discharge the finite-place tempered-support hypothesis of AutomorphicSpectralTheory §7.0b at rank two from R16.2's analytic classification: a tempered irreducible is a unitary principal series or a square-integrable unitary Steinberg twist or supercuspidal. Its inducing support is unique up to permutation, by the Jacquet-module calculation in the principal-series case and cuspidal support in the discrete cases. Compare the supplied quotient-normalized operator with the R16.2 models for determinant characters and Steinberg; on generic classes Whittaker uniqueness identifies the operators. Use individual Shintani identities only in the classes allowed by §7.0b, with AutomorphicSpectralTheory §7.3 for the unitary and residual classes, and with both irreducibility hypotheses when using products.
 
 The spherical adapter identifies the supplied Satake substitution with R17.4/unramified-base-change on conjugacy classes. For a completely split algebra it identifies product norm and convolution, with residue degree one at each place. Composite cyclic steps use the supplied tower operations.
 
@@ -1215,7 +1354,7 @@ The spherical adapter identifies the supplied Satake substitution with R17.4/unr
 - Multiplying a normalized generic σ-operator by a nontrivial ℓ-th root of unity changes its twisted trace and fails Whittaker normalization.
 - If η is the quadratic norm character and `ν=|·|_F`, the irreducible ν×η lifts to the quotient `|det|_E^(1/2)` of a reducible standard module; no individual Shintani identity is asserted for this pair.
 
-*Needs:* AutomorphicSpectralTheory §§7.0a–7.0b; R16.2/local-classification; R16.2/archimedean-classification; R16.3/principal-series-parameter; R16.3/tate-unitary-normalization; R16.1/haar-quotient-comparison; SmoothRepresentationsOfLocalGroups SR.2–SR.4.
+*Needs:* AutomorphicSpectralTheory §§7.0a–7.0b and 7.3; R16.2/local-classification; R16.2/archimedean-classification; R16.3/principal-series-parameter; R16.3/tate-unitary-normalization; R16.1/haar-quotient-comparison; SmoothRepresentationsOfLocalGroups SR.2–SR.4.
 
 *Source:* [ac89], Chapter 1 §3 Proposition 3.1 pp.20–22, §4 p.32 and §6 pp.55–62; [bh06], §17.4–§17.5 pp.117–119; AutomorphicSpectralTheory §7.0b, constituent-identity domain and its reducible-lift example.
 
@@ -1229,7 +1368,7 @@ The API gives: a label for every term and its measure; changes of local factors 
 
 **Checks.** For d odd the exceptional τ summand is zero; d=2 retains `η^σ=η̃≠η` with weight ½; a Steinberg projector has determinant-character trace −1 rather than zero.
 
-*Needs:* PadicLocalLanglandsForGL2Qp §6.9; R17.2/steinberg-projector-difference and local matching; AutomorphicSpectralTheory Layer 2, AutomorphicSpectralTheory Layer 4, AutomorphicSpectralTheory Layer 6 and §§7.0a–7.0c for the ordinary and twisted distributions, intertwining operators and truncation; AdelicAlgebraicGroups AA.2 for measures. The explicit rank-two coordinate comparison belongs here.
+*Needs:* PadicLocalLanglandsForGL2Qp §6.9; R17.2/steinberg-projector-difference and local matching; AutomorphicSpectralTheory Layer 2, AutomorphicSpectralTheory Layer 4, AutomorphicSpectralTheory Layer 6 and §§7.0a–7.0c for the ordinary and twisted distributions, intertwining operators and truncation; AdelicAlgebraicGroups Layer 2 for measures. The explicit rank-two coordinate comparison belongs here.
 
 *Source:* [langlands80], §10, (10.1)–(10.7), pp.112–115; (10.28)–(10.35), pp.126–128; §11, pp.129–131.
 
@@ -1299,7 +1438,7 @@ The API gives: joint bounds before summing derivatives; atom-free L¹ periodizat
 
 **Checks.** Identity extension gives the ordinary formula; a cuspidal output with d distinct descents retains the supplied coefficient 1/d under the ledger conversion; deleting quadratic τ leaves (10.30) unmatched; retain the Steinberg/norm-character correction. Finite harmonic cutoffs do not give an absolute bound. The unbounded |t|⁻¹/² density on (0,1) has atom-free periodization. A constant map gives an atom.
 
-*Needs:* PadicLocalLanglandsForGL2Qp §6.9; R17.2 local matching and continuous-residual-ledger; R17.2.5 (averaged constant-term vanishing); AutomorphicSpectralTheory Layer 6 and §§7.0a–7.0c for the canonical ordinary and cyclic distributions and spectral isolation; AdelicAlgebraicGroups AA.2–3; ClassFieldTheory cyclic norm theorem and reciprocity; R16.4 multiplicity one. The rank-two singular and derivative cancellations and their comparison with the supplied distribution are owned by this target.
+*Needs:* PadicLocalLanglandsForGL2Qp §6.9; R17.2 local matching and continuous-residual-ledger; R17.2.5 (averaged constant-term vanishing); AutomorphicSpectralTheory Layer 6 and §§7.0a–7.0c for the canonical ordinary and cyclic distributions and spectral isolation; AdelicAlgebraicGroups Layers 2–3; ClassFieldTheory cyclic norm theorem and reciprocity; R16.4 multiplicity one. The rank-two singular and derivative cancellations and their comparison with the supplied distribution are owned by this target.
 
 *Source:* [langlands80], §9 pp.97–111, §10 pp.112–128, Theorem 11.1 pp.130–138; [jl70], §16 pp.262–278, Theorem 16.1 pp.269–270; [flm11], Theorem 3 and Proposition 1 pp.183–184, §5.1–2 pp.187–191; [mw26], Theorem 11.1 pp.14–16, Theorem 13.1 pp.17–18 (v2).
 
@@ -1309,7 +1448,7 @@ The Steinberg projector has trace +1 on Steinberg and −1 on its determinant-ch
 
 ### Dependencies
 
-PadicLocalLanglandsForGL2Qp §6.9; R16.1–R16.4; R17.1; AutomorphicSpectralTheory Layers 0, 2, 4 and 6 and §§7.0a–7.0c; AdelicAlgebraicGroups AA.2–AA.3; R17.2/quaternionic-orbital-matching and R17.2/cyclic-local-matching; ClassFieldTheory Layers 11–13.
+PadicLocalLanglandsForGL2Qp §6.9; R16.1–R16.4; R17.1; AutomorphicSpectralTheory Layers 0, 2, 4 and 6 and §§7.0a–7.0c; AdelicAlgebraicGroups Layers 2–3; R17.2/quaternionic-orbital-matching and R17.2/cyclic-local-matching; ClassFieldTheory Layers 11–13.
 
 ## Layer R17.3: Global Jacquet–Langlands
 
@@ -1883,7 +2022,7 @@ For totally real F of degree d, a quaternion B split at one real place has d−1
 
 Allow d=1. B is given, and π is square-integrable at every ramified place, including every ramified real place.
 
-*Needs:* PadicLocalLanglandsForGL2Qp §6.9; R17.3/global-jl; R17.3/split-hecke; ClassFieldTheory Layer 14; GlobalQuadraticForms §4.4 (`exists_hilbertSymbol_eq_neg_one_iff_pair`); QuadraticFormInvariants Layer 2.
+*Needs:* PadicLocalLanglandsForGL2Qp §6.9; R17.3/global-jl; R17.3/split-hecke; ClassFieldTheory Layer 14; Tau Ceti `TauCeti.NumberField.QuadraticForm.exists_pair_hilbertSymbol_eq_ite`; QuadraticFormInvariants Layer 2.
 
 *Source:* [cdn20-global], §5.2.1, p. 43.
 
@@ -1893,7 +2032,7 @@ In CDN23 §4.1 take p>2, an even-degree totally real E with p completely split, 
 
 Fix the maximal-order identifications `(O_{D⁰})_v≅M₂(O_{E_v})` and the away-{𝔭,∞₀} algebra isomorphism (4.6). The auxiliary place and the globalized field are supplied data.
 
-*Needs:* PadicLocalLanglandsForGL2Qp §6.9; R17.3/global-jl; R17.3/split-hecke; ClassFieldTheory Layer 14; R17.1; GlobalQuadraticForms §4.4 (`exists_hilbertSymbol_eq_neg_one_iff_pair`); QuadraticFormInvariants Layer 2.
+*Needs:* PadicLocalLanglandsForGL2Qp §6.9; R17.3/global-jl; R17.3/split-hecke; ClassFieldTheory Layer 14; R17.1; Tau Ceti `TauCeti.NumberField.QuadraticForm.exists_pair_hilbertSymbol_eq_ite`; QuadraticFormInvariants Layer 2.
 
 *Source:* [cdn23], §4.1.1, Proposition 4.5, p. 37; §4.1.2, p. 38; §4.1.2, equation (4.6), p. 38; §4.1.2, p. 38.
 
@@ -1901,15 +2040,15 @@ Fix the maximal-order identifications `(O_{D⁰})_v≅M₂(O_{E_v})` and the awa
 
 In CDN20 §5.2.1 fix `F₀/ℚ_p`, a coefficient field `L/ℚ_p`, `C≅Q̄_p`, and supercuspidal τ=LL(M) with centre trivial on ϖ. Let E be totally real with `E_𝔭≅F₀`. B̌ ramifies at 𝔭 and every real place except ∞₀; B exchanges invariants at {𝔭,∞₀}. Construct an automorphic Π̌ with `Π̌_𝔭=JL(τ)`, trivial types at compact real places, and weight-two holomorphic discrete series at ∞₀. Permit the central-character adjustment of footnote 21: twist τ by ηdet and its division partner by ηNrd, and replace L by a finite extension. Global JL then gives Π on B with `Π_𝔭=τ` and `Π_f^𝔭=Π̌_f^𝔭`. The latter determines `Π̌_𝔭` by strong multiplicity one.
 
-Proof: Extend `ω_τ` by full-local-character-prescription to finite Ψ, trivial at infinity. AdelicAlgebraicGroups AA.3 gives compactness modulo centre for B̌×. A normalized JL(τ) matrix coefficient at 𝔭 has trace one on that class and kills norm characters, since dim JL(τ)>1. Average at compact real places. At ∞₀ balance the split centre and use (sl₂,O(2)). Its tangent representation has weights ±2; D₂ contains that O(2)-type once and has no weight zero. Thus relative cochains vanish in degrees 0,2 and have dimension one in degree 1. The negative AutomorphicSpectralTheory Layer 6 Euler–Poincaré function has D₂ trace +1 and identity value its positive formal degree. One-dimensional exceptions are killed at 𝔭. Using (gl₂,O(2)) without balancing would instead give zero Euler characteristic.
+Proof: Extend `ω_τ` by full-local-character-prescription to finite Ψ, trivial at infinity. AdelicAlgebraicGroups Layer 3 gives compactness modulo centre for B̌×. A normalized JL(τ) matrix coefficient at 𝔭 has trace one on that class and kills norm characters, since dim JL(τ)>1. Average at compact real places. At ∞₀ balance the split centre and use (sl₂,O(2)). Its tangent representation has weights ±2; D₂ contains that O(2)-type once and has no weight zero. Thus relative cochains vanish in degrees 0,2 and have dimension one in degree 1. The negative AutomorphicSpectralTheory Layer 6 Euler–Poincaré function has D₂ trace +1 and identity value its positive formal degree. One-dimensional exceptions are killed at 𝔭. Using (gl₂,O(2)) without balancing would instead give zero Euler characteristic.
 
-On AdelicAlgebraicGroups AA.2's compact central quotient C of mass one, `P_Ψ=∫_C` Ψ(z)⁻¹R(z)dz projects onto the Ψ-isotypic space by character orthogonality. AutomorphicSpectralTheory Layer 6 gives trace-class T=R(f) and ‖R(z)T‖₁=‖T‖₁. Trace-norm continuity and AutomorphicSpectralTheory Layer 0's bounded trace justify `tr(P_ΨT)=∫_C` Ψ(z)⁻¹tr(R(z)T)dz. Apply this to the compact trace formula with the same centralizer measures.
+On AdelicAlgebraicGroups Layer 2's compact central quotient C of mass one, `P_Ψ=∫_C` Ψ(z)⁻¹R(z)dz projects onto the Ψ-isotypic space by character orthogonality. AutomorphicSpectralTheory Layer 6 gives trace-class T=R(f) and ‖R(z)T‖₁=‖T‖₁. Trace-norm continuity and AutomorphicSpectralTheory Layer 0's bounded trace justify `tr(P_ΨT)=∫_C` Ψ(z)⁻¹tr(R(z)T)dz. Apply this to the compact trace formula with the same centralizer measures.
 
 Fix supports modulo centre and compact idempotents elsewhere; shrink an auxiliary split-place level. The rational central invariant Δ=(trd²−4Nrd)/Nrd is bounded on fixed supports and uniformly small at the shrinking place. The product formula forces Δ=0. A repeated characteristic root in a characteristic-zero division algebra forces γ scalar. Only the identity class remains, with positive volume times formal degrees and inverse auxiliary volume. Hence the spectral trace contains the prescribed Π̌ and no norm character.
 
 Cohomological JL and R16.4/cohomological-rationality rationality give an actual number-field model after finite extension. Combine its p-adic completion with L, obtaining the allowed coefficient extension. Strong multiplicity one determines the missing 𝔭 component from `Π̌_f^𝔭`.
 
-*Needs:* PadicLocalLanglandsForGL2Qp §6.9; R17.3/global-jl; R17.3/strong-multiplicity-one; R17.3/rational-models; R16.1/full-local-character-prescription; AdelicAlgebraicGroups AA.2; AdelicAlgebraicGroups §3.4 (compact anisotropic quotient); AutomorphicSpectralTheory §0.9 (complex trace); AutomorphicSpectralTheory §6.17 (compact trace formula); AutomorphicSpectralTheory §6.19 (real Euler–Poincaré functions); ArithmeticLocallySymmetricSpaces ALS.F.7; AutomorphicLFunctionsAndLocalFactors AL.R.2; R16.4/cohomological-rationality.
+*Needs:* PadicLocalLanglandsForGL2Qp §6.9; R17.3/global-jl; R17.3/strong-multiplicity-one; R17.3/rational-models; R16.1/full-local-character-prescription; AdelicAlgebraicGroups Layer 2; AdelicAlgebraicGroups §3.4 (compact anisotropic quotient); AutomorphicSpectralTheory §0.9 (complex trace); AutomorphicSpectralTheory §6.17 (compact trace formula); AutomorphicSpectralTheory §6.19 (real Euler–Poincaré functions); ArithmeticLocallySymmetricSpaces ALS.F.7; AutomorphicLFunctionsAndLocalFactors AL.R.2; R16.4/cohomological-rationality.
 
 *Source:* [cdn20-global], §5.2.1 pp.43–44, footnote 21; [getz15], §6.5 p.34 for the O(2)-types (AutomorphicSpectralTheory §§0.48–0.49 supplies corrected operators); [clozel86], §3.2 Lemmas 4–5 pp.271–272, Lemma 9 p.274, §4.3 Theorem 1B pp.279–280. The fixed-centre division-algebra argument removes unipotent terms; it does not enlarge Clozel's semisimple theorem.
 
@@ -1984,7 +2123,7 @@ For number fields E/F cyclic of prime degree ℓ, write `BC_{E/F}` for the n=2 s
 Compare the supplied local Langlands-quotient construction with R16.2's ordered GL₂ models. The supplied normalized character identities and spectral isolation give the local comparison at split places, where the operator is cyclic permutation of tensor factors; no extraordinary WD identification is used. For any isobaric GL₂ output obtained from the explicit R17.2 ledger with the same good-place powers, isobaric strong multiplicity one identifies it with this canonical BC output. R17.2/specialized-trace-comparison identifies the normalized trace interfaces, rather than deducing their equality from multiplicity one alone.
 
 The GL₂ adapter API consists of:
-- Local parameters: After R17.4/local-compatibility, the canonical output at w|v has the restricted normalized WD parameter, retaining N; its split-place identity is available in the weak phase.
+- Local parameters: at split places the canonical output at w|v has the restricted normalized WD parameter, retaining N, in the weak phase. At every w|v this is the statement of R17.4.3.
 - Coefficients: With the R16.4 rational/cohomological input and algebraic normalization, coefficient conjugation commutes with the canonical BC, by conjugating good-place Hecke data and applying isobaric strong multiplicity one.
 
 **Checks.**
@@ -1993,7 +2132,7 @@ The GL₂ adapter API consists of:
 - A quadratic `θ⊞θ^σ` output with `θ≠θ^σ` remains the same noncuspidal class through the normalization comparison and all-place upgrade.
 - The weak output and the normalization comparisons are available before the Artin construction, without R17.4/local-compatibility.
 
-*Needs:* AutomorphicSpectralTheory §§7.0a–7.0c and §7.1; R17.2/cyclic-local-matching; R17.2/specialized-trace-comparison; R17.4/unramified-base-change; R16.2; R16.4; AutomorphicLFunctionsAndLocalFactors AL.3.7.2. Only the all-place clause of its local-parameter statement uses R17.4/local-compatibility.
+*Needs:* AutomorphicSpectralTheory §§7.0a–7.0c and §7.1; R17.2/cyclic-local-matching; R17.2/specialized-trace-comparison; R17.4/unramified-base-change; R16.2; R16.4; AutomorphicLFunctionsAndLocalFactors AL.3.7.2.
 
 *Source:* [langlands80], §2 global properties (A),(B), p.14, §8 split places p.93, §11 Lemma 11.3 and Proposition 11.4 pp.140–145; [ac89], Chapter 3 Theorem 4.2 pp.202–203 and Theorem 5.1 pp.212–213.
 
@@ -2008,7 +2147,7 @@ Use Frobenius-semisimple Weil–Deligne parameters and the R16.3 geometric recip
 - A primitive dyadic parameter restricted through a prime step uses the finite globalization
   argument, including degree two.
 
-*Needs:* R17.4/cyclic-base-change (weak phase); R16.3; R17.5/tunnell-primitive-globalization (finite primitive branch); R17.5/tetrahedral-artin; R17.5/octahedral-artin; AutomorphicLFunctionsAndLocalFactors AL.3.7.2; ClassFieldTheory Layer 11 (the reducible character branch).
+*Needs:* R17.4/cyclic-base-change (weak phase); R16.3; §R17.5.15 (Tunnell's primitive globalization, finite primitive branch); §R17.5.6 (tetrahedral Artin automorphy); §R17.5.7 (octahedral Artin automorphy); AutomorphicLFunctionsAndLocalFactors AL.3.7.2; ClassFieldTheory Layer 11 (the reducible character branch).
 
 *Source:* [ac89], Chapter 3, Definition 1.2 and Theorem 5.1, pp. 199, 212–213; [langlands80], §2, local result (e), p. 10; §7, Lemma 7.6, p. 68; §11, Lemma 11.8, p. 151; [carayol86], §§12.2.2–12.2.3, pp. 457–458. Globalize the finite primitive parameter after removing a norm twist, apply strong Artin to the arithmetic dual of that globalization, and compare weak base change with the all-place Artin class of the restricted finite representation by isobaric strong multiplicity one, then restore the twist. If the finite restriction is reducible, construct its two-character isobaric class by reciprocity. This argument treats every prime degree, including degree two.
 
@@ -2260,7 +2399,7 @@ substitution of that constituent in the converse input. In the tempered spherica
 self-twist the output is isobaric and noncuspidal, so the no-self-twist hypothesis is
 necessary for the cuspidal conclusion.
 
-*Needs:* R16.0/local-langlands; R16.1/full-local-character-prescription; R16.3; R17.4/metaplectic-adjoint-input; R17.4/quadratic-induction; AutomorphicLFunctionsAndLocalFactors AL.R.2 and AL.R.3; AutomorphicLFunctionsAndLocalFactors AL.3.4.1, AL.3.6.1 and AL.3.6.3; ArithmeticGaloisRepresentations §2.7 (Local-constant Gauss sum, Standard-test-function evaluations and Root-number product formula: arithmetic character constants, standard-function evaluations and the finite-sum root-number identity); AutomorphicLFunctionsAndLocalFactors AL.1.6.2 (the scalar Hecke functional equation for every unitary character, extended by norm twists); ArithmeticLocallySymmetricSpaces ALS.F.6. The Whittaker-type extension of the converse and its constant-term analysis are targets here, beyond AL.3’s irreducible generic converse contract.
+*Needs:* R16.0/local-langlands; R16.1/full-local-character-prescription; R16.3; R17.4/metaplectic-adjoint-input; R17.4/quadratic-induction; AutomorphicLFunctionsAndLocalFactors AL.R.2 and AL.R.3; AutomorphicLFunctionsAndLocalFactors AL.3.4.1, AL.3.6.1 and AL.3.6.3; ArithmeticGaloisRepresentations §2.7 (Local-constant Gauss sum, Standard-test-function evaluations and Root-number product formula: arithmetic character constants, standard-function evaluations and the finite-sum root-number identity); AnalyticNumberTheoryPartI §2.3a (the scalar Hecke functional equation for every unitary character, extended by norm twists); ArithmeticLocallySymmetricSpaces ALS.F.6. The Whittaker-type extension of the converse and its constant-term analysis are targets here, beyond AL.3’s irreducible generic converse contract.
 
 *Source:* [gj78], §3.4, pp.489–490; §4, Lemmas 4.1.5 and 4.1.8 and Proposition 4.1.9, pp.492–495; §§9.1–9.2, pp.531–534; §§9.5–9.8, pp.536–541; Theorem 9.3(3)–(4), p.534; §3.7, p.491 and Remark 9.9, p.541.
 
@@ -2297,7 +2436,7 @@ For cyclic cubic E/F and unitary Hecke character θ, there is an isobaric automo
 
 Reduce quasicharacters to JPSS’s unitary case by norm twists. In the invariant case class field theory supplies χ with θ=χ∘N and the order-three norm-kernel character η.
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors AL.3; ArithmeticLocallySymmetricSpaces ALS.F.6; GlobalNumberFields Layer 9; ClassFieldTheory Layer 11; ArithmeticGaloisRepresentations §2.7 (Local-constant Gauss sum, Standard-test-function evaluations and Root-number product formula: arithmetic character constants, standard-function evaluations and the finite-sum root-number identity); AutomorphicLFunctionsAndLocalFactors AL.1.6.2 (the scalar Hecke functional equation for every unitary character, extended by norm twists); R16.0/local-langlands; ArithmeticLocallySymmetricSpaces ALS.F.6/cuspidalRepresentation; Tau Ceti `TauCeti.simple_indFDRep_ofLinearCharacter_iff`; AutomorphicLFunctionsAndLocalFactors AL.3.9.6.
+*Needs:* AutomorphicLFunctionsAndLocalFactors AL.3; ArithmeticLocallySymmetricSpaces ALS.F.6; GlobalNumberFields Layer 9; ClassFieldTheory Layer 11; ArithmeticGaloisRepresentations §2.7 (Local-constant Gauss sum, Standard-test-function evaluations and Root-number product formula: arithmetic character constants, standard-function evaluations and the finite-sum root-number identity); AnalyticNumberTheoryPartI §2.3a (the scalar Hecke functional equation for every unitary character, extended by norm twists); R16.0/local-langlands; ArithmeticLocallySymmetricSpaces ALS.F.6/cuspidalRepresentation; Tau Ceti `TauCeti.simple_indFDRep_ofLinearCharacter_iff`; AutomorphicLFunctionsAndLocalFactors AL.3.9.6.
 
 *Source:* [jpss79], Automorphic forms on GL(3) II, §14.2, Theorem (14.2), pp. 253–254; §14.2, remark on monomial representations after the proof, p. 255; [ac89], Chapter 3 §6, Definition 6.1 and Theorem 6.2, p. 215; Chapter 3 §6, Lemmas 6.3–6.4 and Corollary 6.5, pp. 217–218; [langlands80], §3(i), p. 17.
 
@@ -2307,7 +2446,7 @@ For an irreducible admissible generic restricted tensor GL₃ representation Π 
 
 Require absolute convergence of the Euler product in some right half-plane. S contains finite places only.
 
-*Needs:* R17.4/highly-ramified-converse; AutomorphicLFunctionsAndLocalFactors AL.3.9.6; AutomorphicLFunctionsAndLocalFactors AL.3.6.1; AutomorphicLFunctionsAndLocalFactors AL.3.6.3; R17.4/adjoint-lift; R17.4/cubic-character-induction; AutomorphicLFunctionsAndLocalFactors AL.2.3.2; AutomorphicLFunctionsAndLocalFactors AL.3.2.2; AutomorphicLFunctionsAndLocalFactors AL.3.2.3.
+*Needs:* R17.4/highly-ramified-converse; AutomorphicLFunctionsAndLocalFactors AL.3.9.6; AutomorphicLFunctionsAndLocalFactors AL.3.6.1; AutomorphicLFunctionsAndLocalFactors AL.3.6.3; R17.4/adjoint-lift; R17.4/cubic-character-induction; AutomorphicLFunctionsAndLocalFactors §AL.3.3.8; AutomorphicLFunctionsAndLocalFactors AL.3.2.2; AutomorphicLFunctionsAndLocalFactors AL.3.2.3.
 
 *Source:* [converse], §3, sentence before Theorem 3.3 and Theorem 3.3, p. 9; §3, applications (iv)–(v), p. 10; [gj78], Introduction, p. 473; §9.2, pp. 532–534; [langlands80], §3(i), p. 18, with (3.1)–(3.2); [cogdell-fields], Lecture 9 §7, Theorem 9.3 proof, pp.74–75.
 
@@ -2328,7 +2467,7 @@ Prove the following API.
 - For a coset element with induced matrix [[0,a],[b,0]], its determinant is −ab, accounting for the quadratic character.
 - When `θ≠θ^σ`, replacing AI θ by two F-characters contradicts cuspidality.
 
-*Needs:* R17.4/cyclic-base-change; R16.3; GlobalNumberFields Layer 9; ClassFieldTheory Layer 11; R16.5; ArithmeticGaloisRepresentations §2.7 (Local-constant Gauss sum, Standard-test-function evaluations and Root-number product formula: arithmetic character constants, standard-function evaluations and the finite-sum root-number identity); AutomorphicLFunctionsAndLocalFactors AL.1.6.2 (the scalar Hecke functional equation for every unitary character, extended by norm twists); Tau Ceti `TauCeti.simple_indFDRep_ofLinearCharacter_iff`.
+*Needs:* R17.4/cyclic-base-change; R16.3; GlobalNumberFields Layer 9; ClassFieldTheory Layer 11; R16.5; ArithmeticGaloisRepresentations §2.7 (Local-constant Gauss sum, Standard-test-function evaluations and Root-number product formula: arithmetic character constants, standard-function evaluations and the finite-sum root-number identity); AnalyticNumberTheoryPartI §2.3a (the scalar Hecke functional equation for every unitary character, extended by norm twists); Tau Ceti `TauCeti.simple_indFDRep_ofLinearCharacter_iff`.
 
 *Source:* [jl70-global], §12, Proposition 12.1, p. 206; §12, paragraph before Proposition 12.1, p. 206; [ac89], Chapter 3 §6, Theorem 6.2, p. 215; Lemmas 6.3–6.4 and Corollary 6.5, pp. 217–218.
 
@@ -2385,7 +2524,7 @@ Subsidiary norm-phase calculation: For K=ℚ[t]/(t³−2), multiplication by a+b
 - For K=ℚ[t]/(t³−2): `M(0,1,0)³=2I` and `M(1,0,0)=I`; the (3,2) entry of M(a,b,c) is b, not 2b;
   N(0,1,0)=2, N(0,0,1)=4, N(1,1,1)=1; Q(1,1,1)=−3, Q(0,1,0)=0, Q(1,0,0)=3.
 
-*Needs:* §R17.4.12a (the outside-S GL₂ converse) for the weak cubic base change; §R17.5.0 (the global Weil group) for global induction and Frobenius reciprocity in the cubic monomial input; R16.2/local-classification; R16.3–4; R16.5/full-gl2-converse; §R17.4.16 (quadratic induction); R16.0/local-langlands; AutomorphicLFunctionsAndLocalFactors AL.R.2; ArithmeticLocallySymmetricSpaces ALS.F.6; ArithmeticGaloisRepresentations §2.7 (Local-constant Gauss sum, Standard-test-function evaluations and Root-number product formula: arithmetic character constants, standard-function evaluations and the finite-sum root-number identity); AutomorphicLFunctionsAndLocalFactors AL.1.6.2 (the scalar Hecke functional equation for every unitary character, extended by norm twists); AutomorphicLFunctionsAndLocalFactors AL.3.6.1, AL.3.6.2, AL.3.9.5 and AL.3.7.2; AutomorphicLFunctionsAndLocalFactors AL.4.2.1; AutomorphicSpectralTheory §3.6a; ArithmeticGaloisRepresentations §§2.4–2.5; ClassicalArithmeticCompletion §§7.12b–7.12c (local constants of Weil representations, degree-zero inductivity, λ-constants and the root-number product of finite-image Artin functions); ClassFieldTheory Layers9,11. Use these parameter/factor carriers for tensor-induction and the lambda comparison.
+*Needs:* §R17.4.12a (the outside-S GL₂ converse) for the weak cubic base change; §R17.5.0 (the global Weil group) for global induction and Frobenius reciprocity in the cubic monomial input; R16.2/local-classification; R16.3–4; R16.5/full-gl2-converse; §R17.4.16 (quadratic induction); R16.0/local-langlands; AutomorphicLFunctionsAndLocalFactors AL.R.2; ArithmeticLocallySymmetricSpaces ALS.F.6; ArithmeticGaloisRepresentations §2.7 (Local-constant Gauss sum, Standard-test-function evaluations and Root-number product formula: arithmetic character constants, standard-function evaluations and the finite-sum root-number identity); AnalyticNumberTheoryPartI §2.3a (the scalar Hecke functional equation for every unitary character, extended by norm twists); AutomorphicLFunctionsAndLocalFactors AL.3.6.1, AL.3.6.2, AL.3.9.5 and AL.3.7.2; AutomorphicLFunctionsAndLocalFactors AL.4.2.1; AutomorphicSpectralTheory §3.6a; ArithmeticGaloisRepresentations §§2.4–2.5; ClassicalArithmeticCompletion §§7.12b–7.12c (local constants of Weil representations, degree-zero inductivity, λ-constants and the root-number product of finite-image Artin functions); ClassFieldTheory Layers9,11. Use these parameter/factor carriers for tensor-induction and the lambda comparison.
 
 *Source:* [jpss79], Theorem14.2 pp.253–254 and monomial remark p.255; [henniart83], Theorem2.10 pp.20–21, Proposition3.2 p.30, §3.5 pp.33–34; [henniart02], Theorem1.5 p.590 and §2 pp.592–596; [deligne73], Proposition3.8 pp.530–531, Theorem4.1 p.535, (5.6.2) p.549, §5.11 p.551, §8.12 p.572; [converse], Theorem3.1 p.6 and Theorem3.3 p.9, application(iv) p.10; [cogdell-fields], Lecture9 §§3–6 pp.71–74. The construction is a deduction from these inputs. [mr00], Theorems1,6 pp.172,195 gives a different weak trace route; §4 pp.185–186 supplies the norm-phase calculation. [carayol86], §12.2.1–3 pp.457–458 states the conductor-comparison interface.
 
@@ -2442,7 +2581,7 @@ Let `ρ:G_F→GL₂(C)` be continuous, irreducible and finite-image, with dihedr
 
 Include projective V₄ (n=2). The inducing character is not invariant under the nontrivial automorphism.
 
-*Needs:* R17.4/quadratic-induction; ArithmeticGaloisRepresentations Layer 4; ClassFieldTheory Layer 11; R16.4.
+*Needs:* §R17.4.16 (quadratic induction); ArithmeticGaloisRepresentations Layer 4; ClassFieldTheory Layer 11; R16.4.
 
 *Source:* [jl70-global], §12, Proposition 12.1, p. 206; [langlands80], Introduction, p. 4.
 
@@ -2480,7 +2619,7 @@ Recover each L-factor from this identity. For a unitary generic GL₂ representa
 
 For continuous finite-image irreducible `ρ:G_F→GL₂(ℂ)` with projective image A₄, construct its unique all-place cusp π with `rec(π_v)≅(ρ|W_Fv)^∨`. Over the cyclic cubic field E fixed by V₄, `ρ_E` is dihedral. Use the weak cyclic descent and fibers to descend its Galois-invariant automorphic class; determinant matching selects one cubic-twist descent `π_ps`. It has no self-twist. The Rankin–Selberg pole criterion identifies its cuspidal adjoint with cyclic induction of the V₄ character θ, since Ad ρ=Ind θ. At inert good places the remaining cube ambiguity would give order six in A₄, so `π_ps` matches ρ almost everywhere. All archimedean places split in E, giving the infinity hypothesis of artin-all-place-upgrade. That target proves equality everywhere. R17.4 supplies the GL₃ converse and pole inputs.
 
-*Needs:* R17.5/artin-all-place-upgrade; R17.5/dihedral-artin; R17.4/cyclic-descent; R17.4/cyclic-descent-fibers; R17.4/adjoint-lift; R17.4/cubic-character-induction; R17.4/gl3-recognition; ArithmeticGaloisRepresentations Layer 4; R16.5; R16.4; R16.3.
+*Needs:* R17.5/artin-all-place-upgrade; R17.5/dihedral-artin; §R17.4.4 (cyclic descent); §R17.4.6 (cyclic descent fibres); §R17.4.13 (adjoint lift); §R17.4.14 (cubic character induction); §R17.4.15 (GL₃ recognition); ArithmeticGaloisRepresentations Layer 4; R16.5; R16.4; R16.3.
 
 *Source:* [langlands80], §3(i), Theorem 3.3, p. 19; §3(i), pp. 16–17; §3(i), p. 18; §3(i), p. 19; §3 opening, p. 15.
 
@@ -2511,7 +2650,7 @@ This finite-group target is independent of a choice of Frobenius representative.
 - The exclusion is necessary: A=diag(exp(iπ/6),exp(−iπ/6)) and B=−A have determinant
   one, the same square and cube traces, and opposite nonzero traces; A has projective order six.
 
-*Needs:* R17.5/artin-all-place-upgrade; R17.5/tetrahedral-artin; R17.5/dihedral-artin; R17.4/cyclic-descent-fibers; R17.4/nonnormal-cubic-base-change (weak cubic base change only); R16.5; ArithmeticGaloisRepresentations Layer 4; R17.4/cyclic-descent; R17.4/cuspidality; R16.4; R16.3.
+*Needs:* R17.5/artin-all-place-upgrade; R17.5/tetrahedral-artin; R17.5/dihedral-artin; §R17.4.6 (cyclic descent fibres); §R17.4.17 (non-normal cubic base change; weak cubic base change only); R16.5; ArithmeticGaloisRepresentations Layer 4; §R17.4.4 (cyclic descent); §R17.4.5 (cuspidality); R16.4; R16.3.
 
 *Source:* [tunnell81], p.173, definition of π(ρ); Lemma and proof, p.174; Theorem and proof, pp.174–175; [langlands80], §3(ii), p.19. The finite-group comparison follows from p₂ and p₃ as above; [ddt], Theorem 3.14(a), gives the order-48 section used in its rational Check.
 
@@ -2700,7 +2839,7 @@ raw eigenvalue is `2^(−5)(−24)=−3/4`; the central operator acts by `2¹⁰
 and by 1 on `π_unit,2`; an Eisenstein boundary class has zero cuspidal projection; k=1 is excluded
 from the prescribed symmetric coefficient system.
 
-*Needs:* AlgebraicModularFormsAndSerreWeights R15.5A.1
+*Needs:* AlgebraicModularFormsAndSerreWeights §6.1
 (classical rank-two cohomological summand);
 R16.4/cohomological-rationality; R16.6; AutomorphicLFunctionsAndLocalFactors
 AL.2.2 (GL₂ newvectors).
@@ -2739,7 +2878,7 @@ cohomological correspondence has all local terms zero. The identity of ℙ² wit
 coefficients has trace 1+1+1=3 on cohomology and integrated local term χ(ℙ²)=3 on its single
 fixed component, a surface rather than a curve.
 
-*Needs:* EtaleCohomologyFoundations §§0.6, 0.8, 0.11 and F.0–F.6 (scheme constructible
+*Needs:* EtaleCohomologyFoundations §§0.6, 0.8, 0.11 and F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 (scheme constructible
 coefficients, proper pushforward, traces and Verdier duality); ClassicalAdicEtaleCohomology
 Layers 8–9 (adic coefficient operations and normalized realization).
 
@@ -2796,7 +2935,7 @@ The API consists of ramified Frobenius-semisimple compatibility with N; equality
 
 **Checks.** An unramified Steinberg twist has conductor one despite unramified semisimple Weil action; supercuspidals retain Swan conductor; reduction can lower conductor. For Δ at p=2, ℓ≠2, the algebraic multiplicity has raw Hecke eigenvalue −24; undoing its determinant twist gives the unitary eigenvalue −3/4 before the local Weil–Deligne formula is applied. For trace specialization, (a,d)=(1,pᵐ), m>0, uses the ordinary stalk, (2,3) has a length-two fixed scheme without an extra factor two, and (3,2) uses the dual stalk. Equal orders are excluded: the identity correspondence has a positive-dimensional fixed locus.
 
-*Needs:* §R17.6.3a (proper curve correspondence trace); §R17.6.3b (contracting curve local term); AlgebraicModularFormsAndSerreWeights R15.5A.2
+*Needs:* §R17.6.3a (proper curve correspondence trace); §R17.6.3b (contracting curve local term); AlgebraicModularFormsAndSerreWeights §6.2
 (classical higher-weight attachment); R16.3; R16.6/classical-hecke-and-level; ArithmeticGaloisRepresentations §§3.1–3.6 and ArithmeticGaloisRepresentations §§1.9 and 5.3 (independence of the stable lattice, recognition); §R17.5.16 (prescribed local induction); §R17.4.17 (non-normal cubic base change). R17.6/proper-curve-correspondence-trace and R17.6/contracting-curve-local-term supply the ramified trace; parabolic comparison and field-change identification are subsidiary targets here.
 
 *Source:* [ddt], Theorem 3.1(d)–(e), p.86 (weight two); [carayol86], Theorems (A)–(B), pp.409–412; §§2.2, 4.9, 11.1–9, 12.2, pp.419–420, 426, 449–454, 457–458; [langlands73], Proposition 3.1 p.27, Theorems 7.1 and 7.5 pp.67, 70, Proposition 7.12 pp.89–90, Lemma 7.14 pp.94–98 (author pagination); [varshavsky05], §1.2.2 pp.8–9, Corollary 1.2.6 p.10, §1.5.7 p.16, Definition 2.1.1 and Theorem 2.1.3 pp.17–18; [rt97], pp.302–306.
@@ -2846,8 +2985,8 @@ Fix λ|2 in Q̄⊂ℂ. Let `g=Σb(n)q^n∈Prim₁(2^νNr,χ)`, χ²=1, ν∈{0,2
 
 `ρ_h` means the semisimple residual representation at the fixed place, with good-prime traces and determinants of h.
 
-*Needs:* AlgebraicModularFormsAndSerreWeights R15.5 (§5.10); AlgebraicModularFormsAndSerreWeights R15.5 (§5.14); ArithmeticGaloisRepresentations §§3.1–3.6; ArithmeticGaloisRepresentations Layer 5; R17.6/classical-conductor-comparison; AlgebraicModularFormsAndSerreWeights R15.6 (§7.4–§7.5); ModularForms Layer 4; ModularForms Layer 6; AlgebraicModularFormsAndSerreWeights R15.5A.3
-(classical weight-one attachment); AlgebraicModularFormsAndSerreWeights R15.5A.2
+*Needs:* AlgebraicModularFormsAndSerreWeights Layer 5 (§5.10); AlgebraicModularFormsAndSerreWeights Layer 5 (§5.14); ArithmeticGaloisRepresentations §§3.1–3.6; ArithmeticGaloisRepresentations Layer 5; R17.6/classical-conductor-comparison; AlgebraicModularFormsAndSerreWeights Layer 7 (§7.4–§7.5); ModularForms Layer 4; ModularForms Layer 6; AlgebraicModularFormsAndSerreWeights §6.4
+(classical weight-one attachment); AlgebraicModularFormsAndSerreWeights §6.2
 (classical higher-weight attachment).
 
 *Source:* [rt97], §1, Lemma, p. 302; §1, p. 301; §1, proof of the Lemma, step (iii), p. 302; §1, preliminary remark, p. 302; §1, Case 2 (ν=2), formula (3), p. 303.
@@ -2906,11 +3045,11 @@ The normalized weight-two level-11 cusp form modulo 5 has trivial character from
 but cannot descend to the zero space S₂(SL₂(ℤ),F̄₅); character descent and coprimality alone
 do not imply independence of the auxiliary level.
 
-*Needs:* ModularCurves Layer 5B (full-level representability), Layer 9A (prime-to-level quotient
-problems) and Layer 0E (effective descent of sections and morphisms);
+*Needs:* ModularCurves Layer 5.2 (full-level representability), Layer 6.1 (prime-to-level quotient
+problems) and Layer 0.5 (effective descent of sections and morphisms);
 SchemeAndStackFoundations §1.1 (fpqc descent of quasi-coherent modules);
-AlgebraicModularFormsAndSerreWeights R15.1–R15.2 (Katz sections and q-expansion principle),
-R15.6 (recognition); ModularForms Layers 3–4 (oldforms).
+AlgebraicModularFormsAndSerreWeights Layers 1–2 (Katz sections and q-expansion principle),
+Layer 7 (recognition); ModularForms Layers 3–4 (oldforms).
 
 *Source:* [wiese04], §3, Proposition 7, p.129, Corollary 8, p.130, and proof of Theorem 9,
 p.131; Proposition 4 and Corollary 5, pp.128–129, for the oldform operators.
@@ -2921,7 +3060,7 @@ For Wiese-dihedral `r̄:G_ℚ→GL₂(F̄₂)` unramified at2, odd conductor N a
 
 Katz forms use Wiese's non-compactified Γ₁(N) definition; N is invertible in F̄₂. Unramifiedness at two is equivalent to the minimal weight being one.
 
-*Needs:* R17.6/katz-coprime-level-descent; ModularForms Layers 3–4; R17.6/wiese-odd-lift; R17.5/q-weight-one; AlgebraicModularFormsAndSerreWeights R15.1 (§1.1); AlgebraicModularFormsAndSerreWeights R15.1 (§1.2); AlgebraicModularFormsAndSerreWeights R15.2 (§2.1); AlgebraicModularFormsAndSerreWeights R15.2; R16.6; ArithmeticGaloisRepresentations Layer 5; AlgebraicModularFormsAndSerreWeights R15.2 (§2.5); AlgebraicModularFormsAndSerreWeights R15.6 (§7.7).
+*Needs:* R17.6/katz-coprime-level-descent; ModularForms Layers 3–4; R17.6/wiese-odd-lift; R17.5/q-weight-one; AlgebraicModularFormsAndSerreWeights Layer 1 (§1.1); AlgebraicModularFormsAndSerreWeights Layer 1 (§1.2); AlgebraicModularFormsAndSerreWeights Layer 2 (§2.1); AlgebraicModularFormsAndSerreWeights Layer 2; R16.6; ArithmeticGaloisRepresentations Layer 5; AlgebraicModularFormsAndSerreWeights Layer 2 (§2.5); AlgebraicModularFormsAndSerreWeights Layer 7 (§7.7).
 
 *Source:* [wiese04], Theorem 9, p. 130; proof of Theorem 9, p. 131; Proposition 7, p. 129; Introduction, p. 124.
 
@@ -2936,7 +3075,7 @@ and its residue map. Integral representatives of the good-prime q-coefficients a
 nebentypus reduce to both trace and determinant of the given representation. These are
 the characteristic polynomials characterizing its semisimple residual attachment.
 
-*Needs:* R17.6/solvable-dihedral; R17.6/wiese-odd-lift; R17.5/q-weight-one; AlgebraicModularFormsAndSerreWeights R15.5 (§5.14); AlgebraicModularFormsAndSerreWeights R15.6 (§7.4–§7.5).
+*Needs:* R17.6/solvable-dihedral; R17.6/wiese-odd-lift; R17.5/q-weight-one; AlgebraicModularFormsAndSerreWeights Layer 5 (§5.14); AlgebraicModularFormsAndSerreWeights Layer 7 (§7.4–§7.5).
 
 *Source:* [wiese04], proof of Theorem 1, p. 131; Introduction, p. 123; Lemma 3, p. 127.
 
@@ -2946,7 +3085,7 @@ From an odd characteristic-zero dihedral weight-one form reducing to r̄, or the
 
 At an odd ℓ the factor `ℓ^(k−1)` is one modulo two, so the Hasse shift preserves that eigencharacter. Use the cusp-sheaf H¹ vanishing and integral character conditions in AlgebraicModularFormsAndSerreWeights R15.5.
 
-*Needs:* R17.6/qualitative-residual-modularity; R17.6/unramified-katz; AlgebraicModularFormsAndSerreWeights R15.3 (§3.1); AlgebraicModularFormsAndSerreWeights R15.5 (§5.10); AlgebraicModularFormsAndSerreWeights R15.5 (§5.14); AlgebraicModularFormsAndSerreWeights R15.6 (§7.4–§7.5); ArithmeticGaloisRepresentations Layer 5; AlgebraicModularFormsAndSerreWeights R15.2 (§2.3); AlgebraicModularFormsAndSerreWeights R15.6 (§7.7); AlgebraicModularFormsAndSerreWeights R15.5A.2
+*Needs:* R17.6/qualitative-residual-modularity; R17.6/unramified-katz; AlgebraicModularFormsAndSerreWeights Layer 3 (§3.1); AlgebraicModularFormsAndSerreWeights Layer 5 (§5.10); AlgebraicModularFormsAndSerreWeights Layer 5 (§5.14); AlgebraicModularFormsAndSerreWeights Layer 7 (§7.4–§7.5); ArithmeticGaloisRepresentations Layer 5; AlgebraicModularFormsAndSerreWeights Layer 2 (§2.3); AlgebraicModularFormsAndSerreWeights Layer 7 (§7.7); AlgebraicModularFormsAndSerreWeights §6.2
 (classical higher-weight attachment).
 
 *Source:* [wiese04], Introduction, p. 124; proof of Lemma 11, p. 132.
@@ -3087,7 +3226,7 @@ symmetric powers, coefficient twists, idele classes and quaternion algebras.
 ModularForms, Layers 0–4, 7, 8, 8G and 8W, owns classical Hecke operators, old/new spaces,
 nebentypus, bad-prime eigenproperties, coefficient fields and classical L-functions.
 SmoothRepresentationsOfLocalGroups, SR.0–SR.4, owns smooth categories, induction, Whittaker
-functionals, types, the Bernstein centre and Satake. AdelicAlgebraicGroups, AA.0–AA.3, owns adelic
+functionals, types, the Bernstein centre and Satake. AdelicAlgebraicGroups, Layers 0–3, owns adelic
 points, Haar products, arithmetic quotient measures and anisotropic compactness.
 AutomorphicLFunctionsAndLocalFactors representation prerequisites AL.R.1–AL.R.3 own GLₙ archimedean
 modules, globalizations and restricted tensors. AutomorphicSpectralTheory §§0.48–0.50 supplies
@@ -3101,7 +3240,11 @@ and diamond comparisons.
 R16.1/finite-level-comparison adapts that dictionary to the matrix and level conventions here;
 R16.4/cohomological-rationality compares the supplied finite-part rational models with classical
 Hecke fields, and R16.6 compares the supplied primitive correspondence with local newvectors
-and conductors. AutomorphicLFunctionsAndLocalFactors, AL.0–AL.4, owns
+and conductors. R16.6.7 identifies the normalized finite Whittaker newvector with the
+Hecke-field q-expansion on the multiplicatively marked curve: ModularCurves §5.1a supplies
+the curve and universal differential line, and ModularForms §§8.0–8.1 and 10D supply
+arithmetic sections, coefficient descent and the specified complex/Tate comparison.
+AutomorphicLFunctionsAndLocalFactors, AL.0–AL.4, owns
 local Fourier analysis, vector-space and distribution refinements, local factors,
 Rankin–Selberg analysis and the general converse theorems. ArithmeticGaloisRepresentations
 §2.7 **Global inputs** owns the common scalar adelic Schwartz–Bruhat, Fourier and Poisson theory.
@@ -3243,9 +3386,9 @@ At Tau Ceti `2fd255d9`, import the following APIs rather than reproducing them.
 - `TauCeti.NumberTheory.ModularForms.LFunction.Basic`: `CuspForm.LSeries_qExpansion_coeff_eq`
   gives the convergent-domain width-one Mellin comparison for positive weight and the stated
   right-half-plane hypothesis. Analytic extension and transfer use their named targets below.
-- `TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower`: `TauCeti.symPowerRep` supplies
+- `TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Basic`: `TauCeti.symPowerRep` supplies
   the symmetric powers of the standard matrix action.
-  `TauCeti.RepresentationTheory.CharacterTwist`: `Representation.charTwist` supplies determinant
+  `TauCeti.RepresentationTheory.Character.Twist`: `Representation.charTwist` supplies determinant
   twists on the same module. The Hilbert weight factors specialize these APIs; they do not define
   a new symmetric-power or twisting construction.
 - `TauCeti.RepresentationTheory.Induction.Mackey.LinearCharacter`:
@@ -3288,8 +3431,21 @@ At Tau Ceti `2fd255d9`, import the following APIs rather than reproducing them.
 
 ### From roadmaps
 
+For R16.6.7, ModularCurves Convention 5 and §§2.5, 6.2 supply the finite frame action,
+Weil pairing and multiplicative quotient; §5.1a supplies `Y_μ(N)` for `N≥4`, its universal elliptic
+curve and differential line. ModularForms §§8.0–8.2 and 10D supply the arithmetic
+rules-to-sections equivalence with all-cusp conditions, descent through coefficients and
+auxiliary levels, and the `μ_N`-marked Tate/complex comparison normalized by `dt/t`.
+ArithmeticGaloisRepresentations §2.7 supplies ψ with its local conductors.
+AL.3.7.3 (=AL.R.5) supplies the semilinear action and rational Whittaker model.
+AutomorphicLFunctionsAndLocalFactors AL.2.2.4–AL.2.2.5 supply the attained minimal line
+and value-one Casselman vector; AL.3.3.5 supplies its essential-vector restriction.
+AdelicAlgebraicGroups §§5.2 and 5.5 identify the product of local last-row levels
+with the global subgroup. The Hecke-field/Whittaker/q-expansion comparison itself is
+R16.6.7's target here. No ShimuraVarieties comparison is imported for it.
+
 ReductiveGroupsPartII, RG2.0 and RG2.4, supplies rational point topologies, integral points,
-Iwasawa/Cartan coordinates and the local modulus. AdelicAlgebraicGroups, AA.0
+Iwasawa/Cartan coordinates and the local modulus. AdelicAlgebraicGroups, Layer 0
 `restricted-haar-product`, §§1.1–1.2 affine and adelic points, §1.5 compact open levels, §§2.2–2.3
 quotient measures and §3.4 compact anisotropic quotients, supplies their adelic and measure
 counterparts. R16.1 constructs central-character L² from these quotient measures. SmoothRepresentationsOfLocalGroups, SR.2.3 `whittaker-functionals` and
@@ -3476,6 +3632,11 @@ Its tame scalar-residue condition differs from the last-row K₁ condition here;
 matrix-unit and coefficient-map vocabulary is used throughout.
 
 ## References
+
+- [rt11] A. Raghuram and N. Tanabe, [*Notes on the arithmetic of Hilbert modular forms*](https://tildesites.bowdoin.edu/~ntanabe/hilbert_arithmetic.pdf),
+  J. Ramanujan Math. Soc. 26 (2011), 261–319. §3.2.3, Lemma 3.11 and §3.3.1,
+  Proposition 3.14 (printed pp.16,19 of the linked preprint) give the semilinear action
+  and normalized-newvector compatibility used in R16.6.7.
 [jl70] H. Jacquet and R. P. Langlands, Automorphic forms on GL(2). LNM 114 (1970); locators cite the IAS retypeset edition (2026).
 [jl70-ubc] The same work as [jl70]; locators cite the pagination of the UBC Digital Mathematics Archive retypesetting.
 [casselman73]: https://doi.org/10.1007/BF01428197 "W. Casselman, On some results of Atkin and Lehner. Math. Ann. 201 (1973), 301–314."

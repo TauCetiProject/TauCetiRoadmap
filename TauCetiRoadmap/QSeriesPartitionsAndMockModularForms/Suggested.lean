@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Analysis.SpecialFunctions.Erf
+import TauCeti.Analysis.SpecialFunctions.Erf.Basic
 
 /-!
 # QSeriesPartitionsAndMockModularForms: target signatures

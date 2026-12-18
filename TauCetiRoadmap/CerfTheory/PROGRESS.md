@@ -1,0 +1,12 @@
+# Progress log: CerfTheory
+
+An append-only record of what landed on the CerfTheory roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"b74621132be9f7af46afc6e9b6f68f3bec82e3d1","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#14724"],"roadmap":"CerfTheory","to_sha":"2843bb3f0450e701334fe1dddc734c847d207883"}-->
+## CerfTheory: 2026-12-09 to 2026-12-09 (`b746211` to `2843bb3`)
+
+The roadmap's basic definitions have landed: [triad functions](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Morse/Triad.html#TauCeti.IsTriadFunction) on a triad `(M; V₀, V₁)`, which are smooth, take values in `[0, 1]`, are `0` exactly on V₀ and `1` exactly on V₁, and have no critical point on the boundary, and [excellent functions](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Morse/Triad.html#TauCeti.IsExcellent), which are Morse on the interior with distinct critical values (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/14724). The first results of Layer 1 come with them. When the boundary is exactly V₀ ∪ V₁, [triad functions form a convex set](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Morse/Triad.html#TauCeti.convex_setOf_isTriadFunction), and [any two are joined by a smooth path of triad functions](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Morse/Triad.html#TauCeti.IsTriadFunction.exists_path) that is flat at both ends. Convexity at the boundary rests on a small lemma: at any point there is [a common inward vector](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Morse/CriticalPoints.html#TauCeti.exists_forall_isLocalMin_mvfderiv_pos) on which every function with a local minimum and no critical point there has positive derivative. Also proved: the critical set of a triad function is compact and lies in the interior, and [an excellent function on a compact manifold has finitely many critical points](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Morse/Triad.html#TauCeti.IsExcellent.finite_criticalPoints). The interval `[a, b]` with its affine function serves as the first example.
+
+Two items of §1.1 are still missing: openness of the triad function space, and the existence of an excellent triad function. The relative and cornered triads of §1.2 and §1.3 have not been started.

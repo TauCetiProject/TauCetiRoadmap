@@ -1503,7 +1503,7 @@ extension (Forster, Lectures on Riemann Surfaces, §§1.9, 1.12–1.16).
 - The quotient z/z extends with value 1 at 0; its totalized value 0 is a removable-value error, rather than a pole.
 - The zero function gives the constant finite map 0, whereas the constant-infinity map is the separate case; order ⊤ must not be treated as a negative pole order.
 
-*Needs:* Tau Ceti sphere-atlas contract; Mathlib `MeromorphicOn`, `meromorphicOrderAt`; ConformalMapping L0.
+*Needs:* Tau Ceti sphere-atlas contract; Mathlib `MeromorphicOn`, `meromorphicOrderAt`; ConformalMapping Layer 0.
 
 ### 2.2 The native analytic projective line
 
@@ -2112,6 +2112,36 @@ Choose A ∈ GL₂(K̄) moving the finite cycle of P off ∞ and off the poles o
 
 **Endpoint checks.** f(z) = z² − z − 1: λ₂(1) = λ₂(−1) = −3.
 
+### 2.23a Attracting, indifferent and repelling cycles
+
+Let f be a rational map of degree d ≥ 1 over a field K (§0.18), v an absolute value on K (Mathlib `AbsoluteValue K ℝ`) and P ∈ ℙ¹(K) a periodic point of exact period n ≥ 1, with cycle multiplier λ = λ(P) ∈ K (§2.14). The cycle of P, and each of its points, is superattracting if λ = 0; attracting at v if v(λ) < 1; indifferent (neutral) at v if v(λ) = 1; repelling at v if v(λ) > 1. A superattracting cycle is attracting at every v. A fixed point is the case n = 1, where λ is the multiplier of §0.33; a superattracting fixed point is a fixed point with multiplier 0. Over ℂ with its usual absolute value these are the attracting (sink), superattracting, indifferent and repelling (source) cycles of complex dynamics. They are the classes meant by the repelling periodic points of §2.35 and, at a nonarchimedean v, by the multiplier alternatives of §§2.48 and 2.50. For a point of ℙ¹(L) over a field L ⊇ K with an absolute value w extending v, the classes are those of the base change of f to L, read with w.
+
+Superattraction is the vanishing of a derivative somewhere on the cycle. For Q ∈ ℙ¹(K) let e_f(Q) ≥ 1 be the order of vanishing at Q of f − f(Q), computed in affine coordinates at Q and at f(Q) (the chart 1/z at ∞). Then λ(P) = 0 if and only if e_f(Q) ≥ 2 for some point Q of the cycle of P, in every characteristic: after a PGL₂(K̄) change of coordinates moving the cycle off ∞ and off the poles (§2.23), λ is the product of the derivatives of f along the cycle (§2.15), and f(z) − f(Q) = (z − Q)·h(z) with h(Q) = f′(Q). In characteristic 0, e_f(Q) − 1 is the multiplicity of Q in criticalPoints f (§0.31), so a cycle is superattracting exactly when it contains a critical point. Superattraction is a property of the whole cycle; one critical point on it suffices.
+
+The same classes are used for a holomorphic map g on an open set W ⊆ ℂ (an entire function when W = ℂ). For z with g^[j](z) ∈ W for 0 ≤ j < n and exact period n (`Function.minimalPeriod`), the multiplier is λ = deriv (g^[n]) z = ∏_(j<n) g′(g^[j](z)), and the cycle is superattracting if λ = 0, attracting if |λ| < 1, indifferent if |λ| = 1 and repelling if |λ| > 1. It is superattracting exactly when `analyticOrderAt` (g − g(w)) w ≥ 2 at some point w of the cycle. For a polynomial p over ℂ this multiplier is the cycle multiplier of [z : 1] for the rational map of p (§2.14).
+
+These classes are read off the multiplier. Attracting periodic orbits of a continuous self-map in the topological sense, with no derivative, are the sinks of PoincareBendixson §2.9, and the hyperbolic sinks of a C¹ map, at which every eigenvalue of the derivative of the return map has modulus less than 1, are those of HyperbolicDynamicsAndThermodynamicFormalism §8.13; neither is defined here.
+
+*Needs:* §§0.18, 0.19, 0.22, 0.25, 0.31, 0.33, 2.14, 2.15, 2.23; Mathlib `AbsoluteValue`, `Function.minimalPeriod`, `Function.minimalPeriod_iterate_eq_div_gcd`, `deriv`, `analyticOrderAt`.
+
+([milnor-dynamics-1990](#milnor-dynamics-1990), §3, p. 3-4 (arXiv v1) — The multiplier of a cycle and attracting, superattracting, indifferent and repelling cycles over ℂ; [bijl-2014](#bijl-2014), §1, p. 2 (arXiv v4) — The multiplier of a periodic point over any field, and attracting and superattracting cycles at an absolute value.)
+
+Prove the following basic API.
+
+- The four predicates for (f, v, P), defined through cycleMultiplier, and for (g, W, z), defined through deriv (g^[n]) z.
+- Each class is the same at every point of the cycle (§2.23), and for γ ∈ PGL₂(K) the point γ • P has for γ • f the class that P has for f (§2.14's conjugation item).
+- For m ≥ 1, P has exact period n/gcd(m, n) for f^m, with cycle multiplier λ^(m/gcd(m, n)) (§2.14's iterate item); hence P has the same class for f^m as for f.
+- For a field extension L/K with an absolute value w restricting to v, the class of P for the base change of f to L is its class for f (the multiplier is compatible with base change, §§0.22, 2.23).
+- λ(P) = 0 iff some point Q of the cycle has e_f(Q) ≥ 2; in characteristic 0, iff the cycle meets criticalPoints f.
+- For a polynomial p over ℂ and z of exact period n, deriv (fun w ↦ p.eval w)^[n] z = cycleMultiplier (ofPolynomial p) [z : 1].
+
+**Checks.**
+
+- For z² over ℂ the fixed points 0 and ∞ are superattracting and the fixed point 1 is repelling (multipliers 0, 0 and 2, §0.33). For the 2-adic absolute value on ℚ the same fixed point 1 is attracting, since |2|₂ = 1/2: the class depends on the absolute value.
+- For z² − z − 1 over ℚ the 2-cycle {1, −1} has λ = −3 (§2.14). It is repelling at the archimedean place, attracting at 3 (|−3|₃ = 1/3) and indifferent at every prime p ≠ 3.
+- For z² − 1 over ℂ the 2-cycle {0, −1} has λ = f′(0)·f′(−1) = 0·(−2) = 0, so it is superattracting, although −1 is not a critical point; only 0 is.
+- For z + 1 over ℂ the fixed point ∞ has multiplier 1 (§0.33) and is indifferent, although every orbit tends to ∞ on the sphere: convergence of all orbits to a fixed point does not make it attracting in the multiplier sense.
+
 ### 2.24 The orbit congruence 1 + λ + ⋯ + `λ^{N−1}` ∈ 𝔪
 
 Setting: v is a nonarchimedean absolute value on K with valuation ring 𝒪 = {a : v(a) ≤ 1}, maximal ideal 𝔪 = {a : v(a) < 1} and residue field k = 𝒪/𝔪 (Mathlib's ValuationSubring and IsLocalRing.ResidueField), a ↦ ã the residue map; p = char k ≥ 0 is the residue characteristic. A lift F is normalised if its coefficients lie in 𝒪 and one of them is a unit; f has good reduction at v when v(Res F) = 1 for a normalised lift (Good reduction of a rational map), and then f̃ = [F̃₀ : F̃₁] is a rational map over k of the same degree d. In the setting of Expansion of a map of good reduction on a fixed residue disc suppose 0 is periodic for g of exact period N ≥ 2 (so µ = g(0) ≠ 0). Then g^j(0) ≡ µ·(1 + λ + ⋯ + `λ^{j−1})` mod µ²𝒪 for all j ≥ 1, and consequently 1 + λ + ⋯ + `λ^{N−1}` ∈ µ𝒪 ⊆ 𝔪. Hence: if λ̃ ≠ 1 then λ̃ ≠ 0 and λ̃^N = 1; if λ̃ = 1 then N = 0 in k.
@@ -2176,11 +2206,69 @@ Either the complex sphere case, or the complete algebraically closed nontriviall
 
 Openness follows from the local definition. For backward invariance restrict to inverse neighborhoods; for forward invariance use openness of the finite holomorphic/rational map and its local normal form. For iterate invariance write each exponent as mn+i; the finitely many rational maps f^i have uniform Lipschitz bounds in chordal metrics. PGL₂ maps and inverses have finite chordal Lipschitz constants, so they transport the local uniform condition.
 
-*Needs:* [Classical Fatou and Julia sets](#218-classical-fatou-and-julia-sets); FuchsianOrbifolds §layer-5-compact-surface-degree-theory-and-fuchsian-applications; Layer 2, Nonarchimedean potential theory and local degrees; [Conjugation of rational maps by PGL₂](#025-conjugation-of-rational-maps-by-pgl₂).
+*Needs:* [Classical Fatou and Julia sets](#218-classical-fatou-and-julia-sets); FuchsianOrbifolds Layer 5; Layer 2, Nonarchimedean potential theory and local degrees; [Conjugation of rational maps by PGL₂](#025-conjugation-of-rational-maps-by-pgl₂).
 
 ([Benedetto2010](#benedetto-aws-2010), Proposition 4.21, pp.38–39 — Proves the nonarchimedean invariance and conjugacy laws together; [Lyubich1983](#lyubich1983), §3, pp.354–355 — Uses the corresponding complex normal-family invariances.)
 
 **Endpoint checks.** The complex and nonarchimedean cases have separate field assumptions, not simultaneous hypotheses.
+
+### 2.28a Fatou components and wandering domains
+
+Let X be a uniform space and f : X → X a continuous self-map with f(classicalFatou f) ⊆ classicalFatou f (§2.18). The Fatou component of x ∈ classicalFatou f is connectedComponentIn (classicalFatou f) x (Mathlib `connectedComponentIn`); the Fatou components of f are these sets. For a Fatou component U and n ≥ 0 the connected set fⁿ(U) lies in the Fatou set, hence in a unique Fatou component U_n, with U_0 = U and f(U_n) ⊆ U_(n+1). U is periodic if U_p = U for some p ≥ 1, eventually periodic if U_(m+p) = U_m for some m ≥ 0 and p ≥ 1, and a wandering domain if the components U_n, n ≥ 0, are pairwise distinct. Every Fatou component is either eventually periodic or a wandering domain, and not both. The hypothesis on f holds for nonconstant rational maps on P¹(ℂ) (§2.28) and for entire functions (below); Fatou components and wandering domains are used in these two settings, and not on P¹(K) over a nonarchimedean field K, where every Fatou component in this sense is a point (Checks).
+
+An entire function f : ℂ → ℂ (Mathlib `Differentiable ℂ f`), transcendental or not, is studied on ℂ with the uniform structure induced from the sphere: the pullback (`UniformSpace.comap`) of the compatible uniformity `uniformSpaceOfCompactR1` of `OnePoint ℂ` along the inclusion ℂ → `OnePoint ℂ`, which is the chordal metric restricted to ℂ and induces the usual topology. Its Fatou set, Fatou components and wandering domains are those of this uniform space; a transcendental entire function has no continuous extension to the sphere, so f stays a self-map of ℂ and only the uniformity comes from the sphere. The predicate of §2.18 is evaluated on a type synonym of ℂ carrying this uniformity (the instance on ℂ itself is the Euclidean one). Equivalently, z lies in the Fatou set iff some open U ∋ z has `UniformEquicontinuousOn (fun n w ↦ ((f^[n] w : ℂ) : OnePoint ℂ)) U`, with the Euclidean uniformity on the source and `uniformSpaceOfCompactR1` on the target: U may be taken bounded, and on a bounded set the chordal and Euclidean uniformities agree. The Euclidean uniformity on both sides gives a different set: under z ↦ z² a point with |z| > 1 belongs to the Fatou set for the chordal uniformity, while no neighbourhood of it carries a Euclidean uniformly equicontinuous family of iterates.
+
+For a self-map f of ℂ, the escaping set is I(f) = {z : ‖f^[n] z‖ → ∞} (`Filter.Tendsto` to `Filter.atTop`), the set of bounded orbits is K(f) = {z : {f^[n] z : n ∈ ℕ} is bounded}, and the bungee set is BU(f) = {z : the orbit of z is unbounded and ‖f^[n] z‖ does not tend to ∞}, that is, limsup ‖f^[n] z‖ = ∞ and liminf ‖f^[n] z‖ < ∞ with `Filter.limsup` and `Filter.liminf` computed in `ℝ≥0∞` (in ℝ the limsup of an unbounded sequence is a junk value). These three sets partition ℂ. A wandering domain U of an entire function f is escaping if U ⊆ I(f) and oscillating if U ⊆ BU(f).
+
+A wandering domain is a Fatou component whose successive containing components are distinct. It is not an open set that merely misses its images under the iterates: a Fatou component may contain such open sets without wandering (Checks). Open sets that miss all their forward images are the wandering open sets of a self-map of a topological space, MathematicalBilliards §4.5; they are not defined here.
+
+*Needs:* §§2.18, 2.28; Mathlib `AnalyticAt.eventually_constant_or_nhds_le_map_nhds`, `connectedComponentIn`, `UniformSpace.comap`, `uniformSpaceOfCompactR1`, `OnePoint`, `UniformEquicontinuousOn`, `Differentiable`, `Filter.Tendsto`, `Filter.limsup`, `Filter.liminf`, `ENNReal`.
+
+([osborne-sixsmith-2015](#osborne-sixsmith-2015), §1, pp. 1–2 (arXiv v1) — Fatou components of an entire function, the escaping set I(f), the set K(f) of bounded orbits, BU(f) = ℂ ∖ (I(f) ∪ K(f)), and wandering domains as the Fatou components that are not eventually periodic; Acknowledgment, p. 16 — The name bungee set.)
+
+Prove the following basic API.
+
+- Fatou components are pairwise disjoint and cover the Fatou set; they are open when X is locally connected, as P¹(ℂ) and ℂ are.
+- Under the standing hypothesis, U_n is well defined, f(U_n) ⊆ U_(n+1), and every Fatou component is either eventually periodic or a wandering domain, not both.
+- For an entire function f with the uniformity above, f⁻¹(classicalFatou f) ⊆ classicalFatou f and f(classicalFatou f) ⊆ classicalFatou f. Route: the backward inclusion from f^[n+1] = f^[n] ∘ f and uniform continuity of f on compact sets; the forward inclusion, for nonconstant f, from the open mapping theorem (`AnalyticAt.eventually_constant_or_nhds_le_map_nhds`), by which every point near f(u) has a preimage near u: if the iterates are uniformly equicontinuous on an open set U, equicontinuity of the f^[n+1] at each u ∈ U gives equicontinuity of the f^[n] at f(u), so the f^[n] are equicontinuous at every point of the open set f(U), hence uniformly equicontinuous on a compact neighbourhood of each of its points. A constant f has Fatou set ℂ (§2.18).
+- For an entire f, z lies in the Fatou set iff on some open neighbourhood of z every sequence of iterates has a subsequence converging locally uniformly in the chordal metric, the constant ∞ allowed as a limit: the normal-family form of the definition, by Arzelà–Ascoli into the compact sphere, as in §2.18.
+- I(f), K(f) and BU(f) are pairwise disjoint with union ℂ, and each satisfies z ∈ S ⟺ f(z) ∈ S.
+- For A(z) = az + b with a ≠ 0, the escaping, bounded-orbit and bungee sets and the Fatou components of A ∘ f ∘ A⁻¹ are the images under A of those of f, and A carries wandering domains to wandering domains (A is a uniform equivalence for the uniformity above, §2.18).
+
+**Checks.**
+
+- For z² on ℂ the Fatou set is ℂ ∖ {|z| = 1}, as on the sphere (§2.18), with the two Fatou components {|z| < 1} and {|z| > 1}, each mapped into itself: z² has no wandering domain. Its escaping set is {|z| > 1}, K(z²) = {|z| ≤ 1} and BU(z²) = ∅.
+- For f(z) = z + 1, the chordal distance satisfies σ(z + n, w + n) ≤ 2|z − w|, and σ is comparable with |z − w| on bounded sets, so the Fatou set is ℂ: one Fatou component, mapped into itself, and no wandering domain, although I(f) = ℂ. The strip {0 < Re z < 1} is disjoint from all its images under positive iterates; that property does not make a Fatou component wandering.
+- For f(z) = 2z, K(f) = {0}, I(f) = ℂ ∖ {0} and BU(f) = ∅. Defining the bungee set as the complement of the escaping set would put the bounded orbit of 0 into it.
+- Over a complete algebraically closed nonarchimedean field K, as in §2.28, the definition is not used, and this computation shows why. The chordal metric on P¹(K) is an ultrametric, so P¹(K) is totally disconnected and every Fatou component in the sense above is a point. Take f(z) = z² and a ∈ K with 0 < |a| < 1. On the disc D = {|z| < 1} the chordal distance is |z − w|, f maps D into D and |z² − w²| = |z − w|·|z + w| ≤ |z − w|, so the iterates are uniformly equicontinuous on D and D lies in the Fatou set. The iterates a^(2ⁿ) have the pairwise distinct absolute values |a|^(2ⁿ), so the Fatou component {a} would be a wandering domain of z², although D is mapped into itself. In nonarchimedean dynamics components are defined through discs or on the Berkovich line instead, not as connected components of the classical Fatou set; that notion is not defined here.
+
+Applications include [Böttcher coordinates and unicritical external rays](#318-böttcher-coordinates-and-unicritical-external-rays) — for z^d + c the bounded-orbit set K(f) is the set K_c there.
+
+### 2.28b Quadratic-like maps and infinitely renormalizable maps
+
+A topological disc is an open subset of ℂ homeomorphic to the open unit disc (Mathlib `Homeomorph`). A quadratic-like map is a triple (g, U, V) of topological discs U, V ⊆ ℂ with closure U compact and contained in V, and a map g : ℂ → ℂ holomorphic on U (`DifferentiableOn ℂ g U`) with g(U) ⊆ V, such that the restriction U → V of g is proper (`IsProperMap`) and every w ∈ V has exactly two preimages in U counted with multiplicity: the sum over z ∈ U with g(z) = w of `analyticOrderAt` (g − w) z is 2. Only the values of g on U enter. Its filled Julia set is K(g, U) = {z ∈ U : g^[n](z) ∈ U for every n ≥ 0}; a fixed point of g in U lies in K(g, U). When K(g, U) is connected, a fixed point β of g in U is a β-fixed point of (g, U, V) if an arc of U ∖ K(g, U) that starts at the boundary of U and lies in its own image lands at β: there is a continuous injective γ : (0, 1) → U ∖ K(g, U) with γ(t) → β as t → 1 (`Filter.Tendsto`), γ(t) leaving every compact subset of U as t → 0 (`Filter.cocompact`), and γ((0, 1)) ⊆ g(γ((0, 1))).
+
+Let W ⊆ ℂ be open, g : ℂ → ℂ holomorphic on W and c ∈ W a critical point (deriv g c = 0). For p ≥ 2, g is renormalizable at period p around c if there are topological discs U′ ∋ c and V′, with closure U′ compact and contained in V′ and g^[j](U′) ⊆ W for 0 ≤ j < p, such that (g^[p], U′, V′) is a quadratic-like map whose filled Julia set K′ is connected (`IsConnected`); this quadratic-like map is a renormalization of g at period p, and its little Julia sets are the sets K_i = g^[i](K′) for 0 ≤ i < p. The renormalization is primitive if its little Julia sets are pairwise disjoint (`Set.PairwiseDisjoint`), and satellite if they are not and some β-fixed point β′ of (g^[p], U′, V′) has K_i ∩ K_j ⊆ {g^[i](β′)} ∩ {g^[j](β′)} for all i ≠ j, so that two little Julia sets meet, if at all, only at the image of β′ in each. It is simple, or a Douady–Hubbard renormalization, if it is primitive or satellite, and crossed otherwise. The map g is Douady–Hubbard renormalizable at period p around c if it has a simple renormalization at period p around c. The map g is infinitely renormalizable around c if the set of periods p ≥ 2 at which it is renormalizable around c is infinite, and infinitely Douady–Hubbard renormalizable around c if the set of periods at which it is Douady–Hubbard renormalizable around c is infinite. Renormalizable and infinitely renormalizable refer to all renormalizations, crossed ones included, and Douady–Hubbard renormalizable to the simple ones only; so infinitely Douady–Hubbard renormalizable implies infinitely renormalizable. The definition applies to a quadratic polynomial (W = ℂ, c its critical point) and to a quadratic-like map (g, U, V) (W = U, c a critical point in U). A quadratic-like map that is renormalizable at every depth, each renormalization being renormalizable again, is infinitely renormalizable: if h₀ = g and h_k is a renormalization of h_(k−1) around c at the relative period q_k ≥ 2, then g is renormalizable around c, with renormalization h_k, at the absolute period p_k = q₁⋯q_k, and q_k = p_k/p_(k−1) with p₀ = 1 (Checks). Renormalization of embeddings of the disc through periodic discs, which uses no holomorphy, is that of PoincareBendixson §2.10, where an embedding is renormalizable when it has a periodic disc of period at least 2, trapped or not, and infinitely renormalizable when it has nested trapped periodic discs whose periods tend to infinity; it is not defined here.
+
+*Needs:* Mathlib `Homeomorph`, `DifferentiableOn`, `deriv`, `IsProperMap`, `analyticOrderAt`, `IsConnected`, `Filter.Tendsto`, `Filter.cocompact`, `Set.PairwiseDisjoint`, `Function.iterate_mul`.
+
+([douady-hubbard-1985](#douady-hubbard-1985), Ch. I, §1, pp. 294–295 — Polynomial-like maps of degree d and their filled-in Julia sets; quadratic-like maps are the case d = 2; [schleicher-1999](#schleicher-1999), Definition 2.1, p. 3 (arXiv v1) — Renormalization of a unicritical polynomial, its little Julia set, and simple renormalization as one whose little Julia set disconnects none of its images; there U is a neighbourhood of the critical value, so the little Julia set of that definition is K₁ here, and the two choices give the same little Julia sets up to a shift of index; Remark after Definition 2.1, p. 4 — McMullen's disjoint, β- and α-types of renormalization, the β-fixed point as the landing point of the fixed ray of angle 0, the simple renormalizations as those of the first two types and the α-type as crossed renormalization; primitive and satellite renormalizations here are modelled on the disjoint and β-types.)
+
+Prove the following basic API.
+
+- The predicates: topological disc, quadratic-like map, filled Julia set, β-fixed point, renormalizable at period p around c, little Julia sets, primitive, satellite, simple and crossed renormalizations, Douady–Hubbard renormalizable at period p around c, infinitely renormalizable and infinitely Douady–Hubbard renormalizable around c.
+- g maps K(g, U) into itself, and a point z ∈ U with g(z) ∈ K(g, U) lies in K(g, U); hence g(K(g, U)) = K(g, U), since every point of V has a preimage in U.
+- For a renormalization (g^[p], U′, V′) with little Julia sets K_i and a β-fixed point β′, g maps K_i onto K_(i+1) for i < p − 1 and K_(p−1) onto K₀ (the previous item for g^[p]), and maps g^[i](β′) to g^[i+1](β′), with g^[p](β′) = β′.
+- If g is renormalizable at period p around c with renormalization h = (g^[p], U′, V′), and h is renormalizable at period q around c, then g is renormalizable at period pq around c, with the same quadratic-like map: g^[pq] = (g^[p])^[q] (`Function.iterate_mul`), and g^[jp + r](U″) = g^[r](h^[j](U″)) ⊆ g^[r](U′) ⊆ W for j < q and r < p.
+- For A(z) = az + b with a ≠ 0, (A ∘ g ∘ A⁻¹, A(U), A(V)) is quadratic-like with filled Julia set A(K(g, U)), and A ∘ g ∘ A⁻¹ is renormalizable at period p around A(c) iff g is around c. A carries the little Julia sets and the β-fixed points of a renormalization of g to those of the corresponding renormalization of A ∘ g ∘ A⁻¹, so it preserves primitive, satellite and crossed renormalizations.
+
+**Checks.**
+
+- (z², D(0, 2), D(0, 4)) is quadratic-like: z² maps D(0, 2) properly onto D(0, 4), a point w ≠ 0 has the two simple preimages ±√w, and 0 has the single preimage 0 of order 2. Its filled Julia set is the closed unit disc, which is connected. Counting preimages without multiplicity would reject this map at w = 0. Its β-fixed point is 1: the segment γ(t) = 2 − t, 0 < t < 1, lies in D(0, 2) ∖ D̄(0, 1), tends to 1 as t → 1 and to the boundary point 2 as t → 0, and z² maps it onto the segment from 1 to 4, which contains it. The other fixed point, 0, is interior to the filled Julia set, so no arc of its complement lands there: a definition admitting every fixed point would accept 0.
+- The map z² is not renormalizable at any period p ≥ 2 around its critical point 0: (z²)^[p] = z^(2^p) vanishes to order 2^p ≥ 4 at 0, so the fibre over 0 of any restriction to a disc U′ ∋ 0 has multiplicity at least 4. Hence z² is not infinitely renormalizable. With p = 1 admitted, (z², D(0, 2), D(0, 4)) would be its own renormalization.
+- Let W = D(0, 9/2) ∪ D(10, 9/2), two disjoint discs, and let g(z) = z² + 10 on D(0, 9/2), g(z) = z − 10 on D(10, 9/2) and g arbitrary off W; g is holomorphic on W, with the critical point 0. For z ∈ D(0, 2), g(z) ∈ D(10, 4) ⊆ W and g^[2](z) = z², so (g^[2], D(0, 2), D(0, 4)) is the quadratic-like map of the first Check and g is renormalizable at period 2 around 0. Its little Julia sets are D̄(0, 1) and g(D̄(0, 1)) = D̄(10, 1), which are disjoint: the renormalization is primitive, hence simple, and g is Douady–Hubbard renormalizable at period 2 around 0.
+- At period 2 a satellite renormalization has K₀ ∩ K₁ nonempty and contained in {β′} ∩ {g(β′)}, so its two little Julia sets meet exactly at β′, which g fixes. For every renormalization at period 2, g exchanges K₀ and K₁, so it maps K₀ ∩ K₁ into itself: if the two little Julia sets meet in a single point x, then g(x) = x, and the renormalization is satellite exactly when x is a β-fixed point of (g^[2], U′, V′), and crossed otherwise. So meeting in one point, even a fixed point of g, is not the satellite condition.
+- If h₀ = g and each h_k is renormalizable around c at a relative period q_(k+1) ≥ 2 with renormalization h_(k+1), then g is renormalizable around c, with renormalization h_k, at every absolute period p_k = q₁⋯q_k ≥ 2^k (the composition item above), so g is infinitely renormalizable. Renormalizations at one period p by different discs contribute the single period p, and a tower of finite length contributes finitely many periods.
 
 ### 2.29 Disc criterion for classical stability
 
@@ -2278,7 +2366,7 @@ f∈C(z), algebraic degree d≥2, acting holomorphically on the compact Riemann 
 
 At a repelling periodic point the derivatives of return iterates grow without bound, ruling out a normal neighborhood; hence repelling periodic points lie in Julia. The reverse inclusion is the density theorem used in Lyubich §3. The cited paper states this classical input without its proof. Prove the full density theorem using the local inverse-branch construction and spherical normality; do not infer density from Montel alone or use the downstream uniform blowing-up theorem to prove its own input.
 
-*Needs:* [Classical Fatou and Julia sets](#218-classical-fatou-and-julia-sets); [Classical invariance laws](#228-classical-invariance-laws); [The multiplier of a periodic cycle](#214-the-multiplier-of-a-periodic-cycle); Layer 2, Meromorphic maps to the sphere; [the spherical-normality contract](#28-spherical-meromorphic-montel).
+*Needs:* §2.23a attracting, indifferent and repelling cycles; [Classical Fatou and Julia sets](#218-classical-fatou-and-julia-sets); [Classical invariance laws](#228-classical-invariance-laws); [The multiplier of a periodic cycle](#214-the-multiplier-of-a-periodic-cycle); Layer 2, Meromorphic maps to the sphere; [the spherical-normality contract](#28-spherical-meromorphic-montel).
 
 ([Lyubich1983](#lyubich1983), §3, density theorem, p.355; its use in Proposition 1, p.356 — States density of repelling periodic points (called sources) and uses it to obtain uniform blowing up.)
 
@@ -2448,7 +2536,7 @@ f∈C(z), algebraic degree d≥2, acting holomorphically on the compact Riemann 
 
 Meromorphic Montel bounds the permanent omitted values of forward images of a Julia neighborhood by two; backward invariance of this finite omitted set puts it in E. Exceptional cycles are superattracting and lie in F. If J were empty, compactness would give a uniformly convergent subsequence of global iterates. Uniformly close sphere maps are homotopic, contradicting deg(f^n)=d^n. Backward density and E⊂F rule out isolated Julia points. For uniform blowing up choose a repelling periodic point in U by the density theorem. A small V⊆U satisfies f^p(V)⊃V for its period p. Enlarge K to compact L outside E with f(L)⊃L using invariant exceptional-neighborhood bases. Montel for f^p and equality of exceptional sets under iteration show `⋃_{j≥0}f^{pj}(V)` covers L. These open sets increase, so a single one covers L. Applying f(L)⊃L gives the claimed inclusion for every sufficiently large exponent. For normality of all inverse branches, locally choose a periodic orbit of at least three points avoiding the domain neighborhood. Every inverse branch omits this orbit, since its forward image is outside the orbit. Montel applies; disjointness of branch images is not the omitted-value hypothesis. If U meets J and an inverse-branch subsequence of increasing order has a nonconstant limit, Hurwitz gives a neighborhood Y of the limiting image of a Julia point with Y contained in each branch image of a smaller domain U′. Complete invariance and closedness put that limiting image in J. Thus `f^{m_j}(Y)⊆U′,` contradicting uniform blowing up to a nonexceptional point outside U′. Normality then gives uniform shrinking on compact V. There are d^m branches when m≤ℓ. At each later step at most τ of the mutually disjoint branch images contain a critical value; the rest each admit d further branches. Induction gives `d^m−σ_m≤τ∑_{i=1}^{m−ℓ}d^i≤2τd^{m−ℓ}.`
 
-*Needs:* [Classical Fatou and Julia sets](#218-classical-fatou-and-julia-sets); [Classical invariance laws](#228-classical-invariance-laws); [Classical exceptional-set dichotomy](#226-classical-exceptional-set-dichotomy); FuchsianOrbifolds §layer-5-compact-surface-degree-theory-and-fuchsian-applications; [the spherical-normality contract](#28-spherical-meromorphic-montel); `ArzelaAscoli.isCompact_of_equicontinuous`; Layer 2, Meromorphic maps to the sphere; [Repelling periodic points are dense in Julia](#235-repelling-periodic-points-are-dense-in-julia); ConformalMapping Layers, L0 (the local mapping engine).
+*Needs:* [Classical Fatou and Julia sets](#218-classical-fatou-and-julia-sets); [Classical invariance laws](#228-classical-invariance-laws); [Classical exceptional-set dichotomy](#226-classical-exceptional-set-dichotomy); FuchsianOrbifolds Layer 5; [the spherical-normality contract](#28-spherical-meromorphic-montel); `ArzelaAscoli.isCompact_of_equicontinuous`; Layer 2, Meromorphic maps to the sphere; [Repelling periodic points are dense in Julia](#235-repelling-periodic-points-are-dense-in-julia); ConformalMapping Layers, L0 (the local mapping engine).
 
 ([Lyubich1983](#lyubich1983), §3, Propositions 1–4, pp.354–358 — Proposition 1 uses the repelling-periodic density theorem for uniform compact blowing up; Propositions 2–3 give normality and shrinking with a Julia point in the domain; Proposition 4 gives the stated branch-count deficit.)
 
@@ -2464,7 +2552,7 @@ K complete and algebraically closed with a nontrivial nonarchimedean absolute va
 
 Replace f by the return iterate and move a to 0. If |λ|≤1 choose a small invariant disc using the convergent local expansion. Iterates are uniformly Lipschitz there. If |λ|>1, every punctured sufficiently small disc is eventually expanded outside itself; take initial points arbitrarily close to a to contradict local uniform equicontinuity. The Berkovich statement uses the classical-trace comparison, not a multiplier definition on nonclassical points.
 
-*Needs:* [Classical invariance laws](#228-classical-invariance-laws); [Disc criterion for classical stability](#229-disc-criterion-for-classical-stability); [Classical trace of Berkovich stability](#236-classical-trace-of-berkovich-stability); [The multiplier of a periodic cycle](#214-the-multiplier-of-a-periodic-cycle); Layer 2, Nonarchimedean potential theory and local degrees.
+*Needs:* §2.23a attracting, indifferent and repelling cycles; [Classical invariance laws](#228-classical-invariance-laws); [Disc criterion for classical stability](#229-disc-criterion-for-classical-stability); [Classical trace of Berkovich stability](#236-classical-trace-of-berkovich-stability); [The multiplier of a periodic cycle](#214-the-multiplier-of-a-periodic-cycle); Layer 2, Nonarchimedean potential theory and local degrees.
 
 ([Benedetto2010](#benedetto-aws-2010), Proposition 4.24, pp.39–40 — Proves both alternatives by invariant and expanding discs.)
 
@@ -2492,7 +2580,7 @@ v nonarchimedean
 
 Apply Multipliers of cycles reduce to multipliers over the extension (good reduction is preserved by extension of v). For a conjugate use Multipliers are conjugation invariant.
 
-*Needs:* [Multipliers of cycles reduce to multipliers](#238-multipliers-of-cycles-reduce-to-multipliers); [Multipliers are conjugation invariant](#035-multipliers-are-conjugation-invariant).
+*Needs:* §2.23a attracting, indifferent and repelling cycles; [Multipliers of cycles reduce to multipliers](#238-multipliers-of-cycles-reduce-to-multipliers); [Multipliers are conjugation invariant](#035-multipliers-are-conjugation-invariant).
 
 ([benedetto-aws-2010](#benedetto-aws-2010), Example 4.6, p. 32 — The use of the lemma to exclude potential good reduction.)
 
@@ -2617,7 +2705,7 @@ f∈C(z), algebraic degree d≥2, acting holomorphically on the compact Riemann 
 
 Finite local-degree branches make Aψ continuous even across critical values and give ||A||≤1, positivity and A1=1. First use a compact L⊆P¹(C)∖E with f⁻¹L⊆L. Inverse-branch counting and normality prove equicontinuity of A_L^nψ. At critical preimages use continuous roots; at a nonexceptional period-r point the return multiplicity t<d^r makes the remaining branch weight (t/d^r)^k tend to zero. Arzelà–Ascoli gives relatively compact orbits in C(L). Use the almost-periodic Banach contraction splitting of Lyubich §2. Peripheral eigenfunctions must be constant and eigenvalue 1: a modulus maximizer and backward-density force equality on J. The transient part tends to zero. The exceptional cycles have forward-invariant neighborhood bases. Every compact K outside E lies in such a compact backward-invariant L. Julia is contained in each L by backward density. The measures constructed on different L agree by evaluating the same transfer limit at a fixed Julia point, so uniform convergence descends to K. The positive normalized limit functional on C(L) is represented by a Radon probability using native Riesz–Markov. Duality gives balance and normalized preimage convergence. Construct the same limit on L=J, which is compact, backward invariant and disjoint from E. Independence of L gives ν=ν_J, hence supp ν⊆J. Conversely, for nonnegative ψ on J positive at a chosen Julia point, uniform blowing up makes A^Nψ strictly positive everywhere on J; compactness gives a positive minimum. The limit functional is therefore positive on ψ, proving J⊆supp ν. A maximal positive atom of a balanced invariant probability must have full local degree along its forward orbit; the finite critical set then forces a finite grand orbit, so the atom would belong to E, disjoint from J. Thus ν is atom-free.
 
-*Needs:* [Complex blowing up and inverse branches](#247-complex-blowing-up-and-inverse-branches); FuchsianOrbifolds §layer-5-compact-surface-degree-theory-and-fuchsian-applications; `ArzelaAscoli.isCompact_of_equicontinuous`; `MeasureTheory.ProbabilityMeasure`; `RealRMK.rieszMeasure`; Layer 2, Meromorphic maps to the sphere; `RealRMK.integral_rieszMeasure`.
+*Needs:* [Complex blowing up and inverse branches](#247-complex-blowing-up-and-inverse-branches); FuchsianOrbifolds Layer 5; `ArzelaAscoli.isCompact_of_equicontinuous`; `MeasureTheory.ProbabilityMeasure`; `RealRMK.rieszMeasure`; Layer 2, Meromorphic maps to the sphere; `RealRMK.integral_rieszMeasure`.
 
 ([Lyubich1983](#lyubich1983), Theorem 1 with Lemmas 1–2, pp.358–362; Theorem 2, pp.362–364; §2, pp.352–354 — Proves the transfer limit, support and normalized preimage convergence via almost-periodic splitting.)
 
@@ -3039,7 +3127,7 @@ f∈C(z), algebraic degree d≥2, acting holomorphically on the compact Riemann 
 
 The corresponding measure is atom-free, hence μ(E)=0 because E is finite. For each continuous ψ, balance says ∫A^nψ dμ=∫ψ dμ. Transfer convergence holds at every point outside E and |A^nψ|≤||ψ||; dominated convergence identifies ∫ψdμ with ∫ψdν. Equality of Radon measures on continuous tests proves μ=ν. The same reasoning proves uniqueness for every exceptional-null balanced probability. Support equality and preimage convergence now transport through the equality.
 
-*Needs:* [The canonical measure at an archimedean place](#266-the-canonical-measure-at-an-archimedean-place); [The archimedean canonical measure: mass, invariance, no atoms](#274-the-archimedean-canonical-measure-mass-invariance-no-atoms); [Lyubich transfer limit](#256-lyubich-transfer-limit); [Classical exceptional-set dichotomy](#226-classical-exceptional-set-dichotomy); PDE §lane-c-maximum-principles-and-potential-theory; `MeasureTheory.Measure.support`; `MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported`.
+*Needs:* [The canonical measure at an archimedean place](#266-the-canonical-measure-at-an-archimedean-place); [The archimedean canonical measure: mass, invariance, no atoms](#274-the-archimedean-canonical-measure-mass-invariance-no-atoms); [Lyubich transfer limit](#256-lyubich-transfer-limit); [Classical exceptional-set dichotomy](#226-classical-exceptional-set-dichotomy); PDE Layer 3 (§§3.2–3.4); `MeasureTheory.Measure.support`; `MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported`.
 
 ([BakerRumely2004v2](#baker-rumely-2006), Theorem 2.1, p.4; Proposition 3.36(B), p.18 — The potential-theoretic measure is identified with Lyubich’s measure in the archimedean case; balance and the exceptional-null preimage characterization give the comparison; [Lyubich1983](#lyubich1983), Theorems 1–2, pp.358–364 — The transfer limit identifies the balanced exceptional-null measure; [DKYv2](#demarco-krieger-ye-2020), §2.4, p.9 — Legendre Lattès specialization and local canonical-measure normalization; this consuming family is not a proof of the general rational-map theorem.)
 
@@ -3069,7 +3157,7 @@ f(z) = z² − z − 1 over ℚ
 
 Res(F) = F₀(1, 0)² = 1 because F₁ = X₁² has the double root [1 : 0] (The resultant of a pair of binary forms); apply Good reduction implies `G_{F,v}` = log ‖·‖_v, `λ̂_{F,v}` − log⁺ v is bounded and Good reduction gives `µ_{f,v}` = `δ_{ζ_{0,1}}.` f(1) = −1, f(−1) = 1; multipliers by Chain rule: the multiplier of a cycle is a product of derivatives. At ∞: ‖Fⁿ(z, 1)‖_∞ ≥ |Fⁿ₁(z, 1)| = 1 gives `G_{F,∞}(z,` 1) ≥ 0, and the bounded orbit gives `G_{F,∞}(±1,` 1) ≤ 0 `(G_{F,v}(x)` ≤ 0 exactly on the filled Julia set of F); sum with The canonical height is the sum of the local canonical heights. Reduction mod 2: f̃ = z² + z + 1, f̃(1) = 1, f̃′(1) = 2·1 + 1 = 1 in 𝔽₂ (Multipliers of cycles reduce to multipliers; λ̃₂ = f̃′(1)² = 1 ≡ −3). Reduction mod 3: f̃(1) = 2, f̃(2) = 1; f̃′(1)·f̃′(2) = 1·3 ≡ 0. Mod 7: 3² ≡ 2, fixed points 1 + 3 = 4 and 1 − 3 ≡ 5, f̃′ = 2z − 1 gives 7 ≡ 0 and 9 ≡ 2. Formula (f): direct computation with the multipliers of (a)–(e) (Benedetto's Theorem 1.6).
 
-*Needs:* [Good reduction implies `G_{F,v}` = log ‖·‖_v](#237-good-reduction-implies-g_fv--log-_v); [`λ̂_{F,v}` − log⁺ v is bounded](#262-λ_fv--log-v-is-bounded); [Good reduction gives `µ_{f,v}` = `δ_{ζ_{0,1}}`](#277-good-reduction-gives-µ_fv--δ_ζ_01); [Chain rule: the multiplier of a cycle is a product of derivatives](#215-chain-rule-the-multiplier-of-a-cycle-is-a-product-of-derivatives); [`G_{F,v}(x)` ≤ 0 exactly on the filled Julia set of F](#252-g_fvx--0-exactly-on-the-filled-julia-set-of-f); [The canonical height is the sum of the local canonical heights](#269-the-canonical-height-is-the-sum-of-the-local-canonical-heights); [Multipliers of cycles reduce to multipliers](#238-multipliers-of-cycles-reduce-to-multipliers); [Periods of points under good reduction (Morton–Silverman)](#251-periods-of-points-under-good-reduction-mortonsilverman); [Bound on the p-power in the period (Hutz)](#260-bound-on-the-p-power-in-the-period-hutz); [The resultant of a pair of binary forms](#04-the-resultant-of-a-pair-of-binary-forms).
+*Needs:* §2.23a attracting, indifferent and repelling cycles; [Good reduction implies `G_{F,v}` = log ‖·‖_v](#237-good-reduction-implies-g_fv--log-_v); [`λ̂_{F,v}` − log⁺ v is bounded](#262-λ_fv--log-v-is-bounded); [Good reduction gives `µ_{f,v}` = `δ_{ζ_{0,1}}`](#277-good-reduction-gives-µ_fv--δ_ζ_01); [Chain rule: the multiplier of a cycle is a product of derivatives](#215-chain-rule-the-multiplier-of-a-cycle-is-a-product-of-derivatives); [`G_{F,v}(x)` ≤ 0 exactly on the filled Julia set of F](#252-g_fvx--0-exactly-on-the-filled-julia-set-of-f); [The canonical height is the sum of the local canonical heights](#269-the-canonical-height-is-the-sum-of-the-local-canonical-heights); [Multipliers of cycles reduce to multipliers](#238-multipliers-of-cycles-reduce-to-multipliers); [Periods of points under good reduction (Morton–Silverman)](#251-periods-of-points-under-good-reduction-mortonsilverman); [Bound on the p-power in the period (Hutz)](#260-bound-on-the-p-power-in-the-period-hutz); [The resultant of a pair of binary forms](#04-the-resultant-of-a-pair-of-binary-forms).
 
 ([benedetto-aws-2010](#benedetto-aws-2010), Proposition 4.8, p. 33 — Good reduction of f at every prime; [silverman-aws-2010](#silverman-aws-2010), Theorem 25, p. 20 — The case n = m·r·p realised at p = 2; [benedetto-aws-2010](#benedetto-aws-2010), Theorem 1.6, p. 5 (the residue in the proof is misprinted, see [Correction 7](#correction-7)) — The holomorphic fixed-point formula, checked in clause (f).)
 
@@ -3111,7 +3199,7 @@ f∈C(z), algebraic degree d≥2, acting holomorphically on the compact Riemann 
 
 Pushforward invariance follows by duality from balance. Critical points have zero mass since ν is atom-free. Use §2.7's graph-measure conditional kernel over the inverse fibres; almost every fibre has d distinct noncritical points, each conditional weight 1/d. The fibre entropy is log d. Apply §2.7's fibre-entropy lower bound to obtain hν(f)≥log d; combine with its compact metric measure-to-topological inequality and the native topological entropy result to obtain equality.
 
-*Needs:* [Complex canonical measure comparison and support](#280-complex-canonical-measure-comparison-and-support); [Degree and topological entropy](#267-degree-and-topological-entropy); FuchsianOrbifolds §layer-5-compact-surface-degree-theory-and-fuchsian-applications; [Measure entropy and maximizing measures](#27-measure-entropy-and-maximizing-measures).
+*Needs:* [Complex canonical measure comparison and support](#280-complex-canonical-measure-comparison-and-support); [Degree and topological entropy](#267-degree-and-topological-entropy); FuchsianOrbifolds Layer 5; [Measure entropy and maximizing measures](#27-measure-entropy-and-maximizing-measures).
 
 ([Lyubich1983](#lyubich1983), Proposition 5 and Theorem 4, pp.366–367; Theorem 7, pp.375–376 — Computes fibre weights and entropy, then matches the topological upper bound.)
 
@@ -3127,7 +3215,7 @@ Separate complex and nonarchimedean specializations of the same power map; d≥2
 
 The corresponding escape-rate formula is log max(|z|,1). Its complex normalized Laplacian is angular probability on the unit circle; its nonarchimedean Laplacian is Gauss Dirac minus infinity Dirac. Iterates converge to 0 or infinity off the complex unit circle, while radial perturbations on the circle are eventually separated. Use good reduction for the nonarchimedean conclusions and exceptional classification for the characteristic-p warning.
 
-*Needs:* [The power map z ↦ z^d on the projective line](#027a-the-power-map-z--zd-on-the-projective-line); [Good reduction implies `G_{F,v}` = log ‖·‖_v](#237-good-reduction-implies-g_fv--log-_v); [Good reduction gives `µ_{f,v}` = `δ_{ζ_{0,1}}`](#277-good-reduction-gives-µ_fv--δ_ζ_01); [Empty classical Julia set at good reduction](#234-empty-classical-julia-set-at-good-reduction); [Gauss Julia set at good reduction](#268-gauss-julia-set-at-good-reduction); [Complex canonical measure comparison and support](#280-complex-canonical-measure-comparison-and-support); [Classical exceptional-set dichotomy](#226-classical-exceptional-set-dichotomy); PDE §lane-c-maximum-principles-and-potential-theory.
+*Needs:* [The power map z ↦ z^d on the projective line](#027a-the-power-map-z--zd-on-the-projective-line); [Good reduction implies `G_{F,v}` = log ‖·‖_v](#237-good-reduction-implies-g_fv--log-_v); [Good reduction gives `µ_{f,v}` = `δ_{ζ_{0,1}}`](#277-good-reduction-gives-µ_fv--δ_ζ_01); [Empty classical Julia set at good reduction](#234-empty-classical-julia-set-at-good-reduction); [Gauss Julia set at good reduction](#268-gauss-julia-set-at-good-reduction); [Complex canonical measure comparison and support](#280-complex-canonical-measure-comparison-and-support); [Classical exceptional-set dichotomy](#226-classical-exceptional-set-dichotomy); PDE Layer 3 (§§3.2–3.4).
 
 ([Benedetto2010](#benedetto-aws-2010), Proposition 4.22, p.39 and Proposition 6.23, p.68 — Computes the contrasting classical and Berkovich good-reduction behavior; [DKYv2](#demarco-krieger-ye-2020), §2.4, p.9 — Legendre Lattès specialization and local canonical-measure normalization; this consuming family is not a proof of the general rational-map theorem.)
 
@@ -3285,7 +3373,7 @@ For z ↦ z^d over ℂ the Julia set is the unit circle and its canonical measur
 
 ### Dependencies
 
-Layers 0–1 and the Layer 0 power map (§0.27a); TropicalAndBerkovichArithmetic §§0.21–0.23, 1.1–1.3, 3.3, 6.1–6.5 analytic line, potentials, energy and model measures; AlgebraicModuliForArithmeticGeometry §7.10.2 common analytic substrate; ComplexComparisonPartII §C−1.1 complex analytification; Layer 2 The native analytic projective line/Layer 2 Nonarchimedean potential theory and local degrees native analytic geometry, carrier comparisons and potential theory; ConformalMapping local analysis, sphere charts and finite-degree theory; ProbabilisticAndMetricNumberTheory §§4.1–4.3 pointwise Birkhoff; GeometryOfNumbersAndQuadraticArithmetic §4.2 partition labels, finite-label Shannon entropy, countable and conditional entropy and measure entropy; the explicit Riesz, meromorphic Montel, contraction, fibre-entropy, partition-information and entropy-integration extensions.
+Layers 0–1 and the Layer 0 power map (§0.27a); TropicalAndBerkovichArithmetic §§0.21–0.23, 1.1–1.3, 3.3, 6.1–6.5 analytic line, potentials, energy and model measures; AlgebraicModuliForArithmeticGeometry §7.10.2 common analytic substrate; ComplexComparisonPartII §C−1.1 complex analytification; Layer 2 The native analytic projective line/Layer 2 Nonarchimedean potential theory and local degrees native analytic geometry, carrier comparisons and potential theory; ConformalMapping local analysis, sphere charts and finite-degree theory; ProbabilisticAndMetricNumberTheory §§4.1–4.3 pointwise Birkhoff; GeometryOfNumbersAndQuadraticArithmetic §4.2 partition labels, finite-label Shannon entropy, countable and conditional entropy and measure entropy; native holomorphy, analytic-order, proper-map and connected-component APIs; the explicit Riesz, meromorphic Montel, contraction, fibre-entropy, partition-information and entropy-integration extensions.
 
 ## Layer 3: Periodic equations, dynatomic curves and certified arithmetic
 
@@ -3648,7 +3736,7 @@ q rational; local mass assertions require at most simple affine poles. Affine lo
 
 Use RatFunc ℂ; polynomial numerator/denominator and multiplicity give pole orders. The dz² notation is a coordinate label, with the stated inversion rule. Represent evaluation away from poles by numerator/denominator; the arbitrary values at the finite poles do not change the integral. Near a simple pole use |q(z)|≤C/|z−a| and polar integration; cover the bounded closure by finitely many pole discs and regular compact pieces.
 
-*Needs:* `RatFunc`; AlgebraicCurves §layer-1-the-rational-function-field.
+*Needs:* `RatFunc`; AlgebraicCurves Layer 1.
 
 ([gao-ou](#gao-ou), §2.1, pp.2–3; §2.3, pp.9–10 — Local mass for simple poles and separate double-pole coefficients.)
 
@@ -4452,11 +4540,11 @@ Prove `noRationalFourCycle`: there are no c, x ∈ ℚ such that x has exact per
 
 f_c(z) = z² + c with c ∈ ℚ; exact period is Mathlib's `Function.minimalPeriod` of f_c on ℚ (0 for non-periodic points).
 
-A rational point of exact period 4 is a rational point of Φ*₄(x, c) = 0 (Exact period n implies formal period n; Φ*₄ = Morton's degree-12 Φ₄, The dynatomic polynomial Φ*ₙ(x, c) of the family x^d + c). Put w = x + f²(x) = x⁴ + 2cx² + x + c + c² ∈ ℚ; the function field of Φ₄ = 0 is ℚ(w, Δ) with Δ² = (w⁴ − 1)(w² + 2w − 1) and x = w/2 ± Δ/(2(w³ − w)) (Morton 1998, Proposition 2); with u = −(w + 1)/(w − 1) and v = (u + 1)³Δ/4 one gets the curve v² = u(u² + 1)(1 + 2u − u²) (Proposition 3), a model of X₁(16). The rational points of v² = u(u² + 1)(1 + 2u − u²) are exactly (0, 0), (±1, ±2) and the point at infinity: this is the declared supplier gap `gap:x1-16-rational-points` of the EffectiveDiophantineMethods contract (Morton 1998, proof of Theorem 4, attributing the list to Washington). The affine curve Φ₄(x, c) = 0 is nonsingular over ℂ ([3.73 Y₁(n) over ℂ is smooth and irreducible](#373-y₁n-over-ℂ-is-smooth-and-irreducible) with d = 2, n = 4), so the ideal (Φ₄, ∂Φ₄/∂x, ∂Φ₄/∂c) is the unit ideal of ℂ[x, c], hence of ℚ[x, c], since an identity 1 = aΦ₄ + b∂Φ₄/∂x + e∂Φ₄/∂c with complex polynomial coefficients is a solvable linear system over ℚ (ℂ is faithfully flat over ℚ). Hence every rational point (x, c) is a degree-one place of the function field ℚ(x, c) = ℚ(w, Δ), and Morton's divisor computation (proof of Theorem 4) shows that the six degree-one places are poles of x or c, so no finite (x, c) is rational.
+A rational point of exact period 4 is a rational point of Φ*₄(x, c) = 0 (Exact period n implies formal period n; Φ*₄ = Morton's degree-12 Φ₄, The dynatomic polynomial Φ*ₙ(x, c) of the family x^d + c). Put w = x + f²(x) = x⁴ + 2cx² + x + c + c² ∈ ℚ; the function field of Φ₄ = 0 is ℚ(w, Δ) with Δ² = (w⁴ − 1)(w² + 2w − 1) and x = w/2 ± Δ/(2(w³ − w)) (Morton 1998, Proposition 2); with u = −(w + 1)/(w − 1) and v = (u + 1)³Δ/4 one gets the curve v² = u(u² + 1)(1 + 2u − u²) (Proposition 3), a model of X₁(16). The rational points of v² = u(u² + 1)(1 + 2u − u²) are exactly (0, 0), (±1, ±2) and the point at infinity: this is EffectiveDiophantineMethods §3.30 (Morton 1998, proof of Theorem 4, attributing the list to Washington). The affine curve Φ₄(x, c) = 0 is nonsingular over ℂ ([3.73 Y₁(n) over ℂ is smooth and irreducible](#373-y₁n-over-ℂ-is-smooth-and-irreducible) with d = 2, n = 4), so the ideal (Φ₄, ∂Φ₄/∂x, ∂Φ₄/∂c) is the unit ideal of ℂ[x, c], hence of ℚ[x, c], since an identity 1 = aΦ₄ + b∂Φ₄/∂x + e∂Φ₄/∂c with complex polynomial coefficients is a solvable linear system over ℚ (ℂ is faithfully flat over ℚ). Hence every rational point (x, c) is a degree-one place of the function field ℚ(x, c) = ℚ(w, Δ), and Morton's divisor computation (proof of Theorem 4) shows that the six degree-one places are poles of x or c, so no finite (x, c) is rational.
 
-*Needs:* [Exact period n implies formal period n](#355-exact-period-n-implies-formal-period-n); [The dynatomic polynomial Φ*ₙ(x, c) of the family x^d + c](#328-the-dynatomic-polynomial-φₙx-c-of-the-family-xd--c); [Y₁(n) over ℂ is smooth and irreducible](#373-y₁n-over-ℂ-is-smooth-and-irreducible); `gap:x1-16-rational-points`; `Function.minimalPeriod`.
+*Needs:* [Exact period n implies formal period n](#355-exact-period-n-implies-formal-period-n); [The dynatomic polynomial Φ*ₙ(x, c) of the family x^d + c](#328-the-dynatomic-polynomial-φₙx-c-of-the-family-xd--c); [Y₁(n) over ℂ is smooth and irreducible](#373-y₁n-over-ℂ-is-smooth-and-irreducible); EffectiveDiophantineMethods §3.30; `Function.minimalPeriod`.
 
-([morton98](#morton98), §2, Theorem 4, printed p. 93 — The statement; [morton98](#morton98), §2, proof of Theorem 4, printed p. 93 — The point list declared as the supplier gap on X₁(16); [fps95](#fps95), §1, p. 2 — [26] = Morton, Arithmetic properties II (Acta Arith. 87 (1998)).)
+([morton98](#morton98), §2, Theorem 4, printed p. 93 — The statement; [morton98](#morton98), §2, proof of Theorem 4, printed p. 93 — The point list on X₁(16), supplied by EffectiveDiophantineMethods §3.30; [fps95](#fps95), §1, p. 2 — [26] = Morton, Arithmetic properties II (Acta Arith. 87 (1998)).)
 
 **Endpoint checks.** For every c tested by Hutz 2015 (heights up to 10⁶) no rational 4-cycle occurs.
 
@@ -4730,7 +4818,7 @@ k a field of characteristic zero; d≥2,n≥1. Geometric integrality and affine 
 
 Use the coordinate ring and its geometric-integrality endpoint, refined by [3.70 From analytic branches to the algebraic dynatomic curve](#370-from-analytic-branches-to-the-algebraic-dynatomic-curve) below. Monicity makes A finite over k[c]. Use AlgebraicCurves Layers 0,2,12 to form the function field and its unique regular projective model; characteristic zero makes the regular model smooth. Extend c and x as rational functions on the model; the field inclusion k(c)⊂F gives π₁, of degree deg_x Φ*. Uniqueness of the model gives the normalization and base-change comparisons.
 
-*Needs:* [From analytic branches to the algebraic dynatomic curve](#370-from-analytic-branches-to-the-algebraic-dynatomic-curve); [The dynatomic curve Y₁(n) of the family x^d + c](#369-the-dynatomic-curve-y₁n-of-the-family-xd--c); [The degree of Φ*ₙ](#364-the-degree-of-φₙ); AlgebraicCurves §layer-0-function-fields-constant-fields-and-places; AlgebraicCurves §layer-2-affine-models--the-dedekind-bridge; AlgebraicCurves §layer-8-constant-field-extensions-galois-ramification-and-inseparability-; AlgebraicCurves §layer-12-the-dictionary--function-fields--curves-and-the-comparison-contracts.
+*Needs:* [From analytic branches to the algebraic dynatomic curve](#370-from-analytic-branches-to-the-algebraic-dynatomic-curve); [The dynatomic curve Y₁(n) of the family x^d + c](#369-the-dynatomic-curve-y₁n-of-the-family-xd--c); [The degree of Φ*ₙ](#364-the-degree-of-φₙ); AlgebraicCurves Layer 0; AlgebraicCurves Layer 2; AlgebraicCurves Layer 8; AlgebraicCurves Layer 12.
 
 ([fps](#fps), §2, pp.3–5 — Projective normalization, rotation and geometric irreducibility; [doyle](#doyle), §1, pp.1–2 — Smooth projective X₁(n) as normalization, in characteristic zero.)
 
@@ -4775,7 +4863,7 @@ Characteristic zero field k; d≥2,n≥1. Use the open exact-period locus for th
 
 The ring automorphism extends to the fraction field; its n-th power is identity. Generic exact period gives order exactly n. Import AlgebraicCurves Layer 11 fixed-field degree theorem and Layer 12 dictionary to define the quotient model and finite maps. Over an algebraic closure, q identifies precisely the rotation orbits; descent of that orbit is Galois stability. A rational lift requires trivial Galois action on the marked points, an additional condition.
 
-*Needs:* [Smooth projective models of marked dynatomic curves](#374-smooth-projective-models-of-marked-dynatomic-curves); [Characteristic zero: formal period n and exact period m < n force n = m·r](#361-characteristic-zero-formal-period-n-and-exact-period-m--n-force-n--mr); AlgebraicCurves §layer-6-extensions-of-function-fields; AlgebraicCurves §layer-11-automorphisms-and-the-hurwitz-bound; AlgebraicCurves §layer-12-the-dictionary--function-fields--curves-and-the-comparison-contracts.
+*Needs:* [Smooth projective models of marked dynatomic curves](#374-smooth-projective-models-of-marked-dynatomic-curves); [Characteristic zero: formal period n and exact period m < n force n = m·r](#361-characteristic-zero-formal-period-n-and-exact-period-m--n-force-n--mr); AlgebraicCurves Layer 6; AlgebraicCurves Layer 11; AlgebraicCurves Layer 12.
 
 ([fps](#fps), §2, pp.3–5; Theorem 2 p.6 — Quotient by rotation, field degree and Galois-stable cycles; [doyle](#doyle), §1, p.2 — X₀(n) and quotient map by the order-n automorphism.)
 
@@ -4805,11 +4893,11 @@ Let c ∈ ℚ. (1) z² + c has rational points of period 1 and of period 2 iff c
 
 f_c(z) = z² + c with c ∈ ℚ; exact period is Mathlib's `Function.minimalPeriod` of f_c on ℚ (0 for non-periodic points).
 
-(1) By Rational points of period 1, 2, 3 for z² + c, c = 1/4 − ρ² = −3/4 − σ² with σ ≠ 0; this conic has the rational point (ρ, σ) = (1, 0), and µ = (1 − ρ)/σ parametrises it: ρ = −(µ² + 1)/(µ² − 1), σ = 2µ/(µ² − 1). (2) With period 1 and 3: (τ, 2τ(τ + 1)ρ) lies on y² = x⁶ + 2x⁵ + 5x⁴ + 10x³ + 10x² + 4x + 1 (a model of X₁(18)); with period 2 and 3: (τ, 2τ(τ + 1)σ) lies on y² = x⁶ + 2x⁵ + x⁴ + 2x³ + 6x² + 4x + 1 (X₁(13)). Each of these genus-2 curves has exactly six rational points, the two at infinity and (−1, ±1), (0, ±1): these are the declared supplier gaps `gap:x1-18-rational-points` and `gap:x1-13-rational-points` of the EffectiveDiophantineMethods contract. These points have τ ∈ {0, −1}, excluded.
+(1) By Rational points of period 1, 2, 3 for z² + c, c = 1/4 − ρ² = −3/4 − σ² with σ ≠ 0; this conic has the rational point (ρ, σ) = (1, 0), and µ = (1 − ρ)/σ parametrises it: ρ = −(µ² + 1)/(µ² − 1), σ = 2µ/(µ² − 1). (2) With period 1 and 3: (τ, 2τ(τ + 1)ρ) lies on y² = x⁶ + 2x⁵ + 5x⁴ + 10x³ + 10x² + 4x + 1 (a model of X₁(18)); with period 2 and 3: (τ, 2τ(τ + 1)σ) lies on y² = x⁶ + 2x⁵ + x⁴ + 2x³ + 6x² + 4x + 1 (X₁(13)). Each of these genus-2 curves has exactly six rational points, the two at infinity and (−1, ±1), (0, ±1): for X₁(18) this is EffectiveDiophantineMethods §3.31; for X₁(13) it is EisensteinIdealAndRationalTorsion §8.6 on the model y′² + (x³ + x² + 1)y′ = x² + x of EisensteinIdealAndRationalTorsion §8.1, whose six rational cusps the substitution y = 2y′ + x³ + x² + 1 carries to these six points. These points have τ ∈ {0, −1}, excluded.
 
-*Needs:* [Rational points of period 1, 2, 3 for z² + c](#375-rational-points-of-period-1-2-3-for-z²--c); `gap:x1-13-rational-points`; `gap:x1-18-rational-points`; `Function.minimalPeriod`.
+*Needs:* [Rational points of period 1, 2, 3 for z² + c](#375-rational-points-of-period-1-2-3-for-z²--c); EisensteinIdealAndRationalTorsion §§8.1, 8.6; EffectiveDiophantineMethods §3.31; `Function.minimalPeriod`.
 
-([poonen95](#poonen95), §2, Theorem 2, p. 5 — Part (2); [poonen95](#poonen95), §2, proof of Theorem 2, p. 6 — The two point lists declared as supplier gaps on X₁(13) and X₁(18).)
+([poonen95](#poonen95), §2, Theorem 2, p. 5 — Part (2); [poonen95](#poonen95), §2, proof of Theorem 2, p. 6 — The point lists on X₁(13) and X₁(18), the latter supplied by EffectiveDiophantineMethods §3.31.)
 
 **Endpoint checks.** c = −29/16 has a 3-cycle and no rational fixed point or 2-cycle (Figure 1 of Poonen 1995).
 
@@ -4903,7 +4991,7 @@ k algebraically closed, char 0; n≥1. Ramification of the normalized curve is u
 
 Use parabolic-parameter-transversality and the local branch descriptions to count primitive and satellite branch parameters via multiplier/cyclotomic factors. Morton Proposition 9 proves the affine coordinate ring is the integral closure and computes finite different exponents, including the satellite contribution n−e. At infinity use c=u² and the distinct Laurent expansions of periodic roots (Morton Proposition 10); for F₀ use primitive binary necklaces and their complement stabilizers. Characteristic zero is tame, so import different exponent e−1 from AlgebraicCurves Layer 7; sum contributions with residue degree 1. The quotient is unramified at satellite parameters, not at primitive ones.
 
-*Needs:* [Projective quotient by cycle rotation](#376-projective-quotient-by-cycle-rotation); [Primitive binary necklaces at infinity](#315-primitive-binary-necklaces-at-infinity); [Transversality at unicritical parabolic parameters](#349-transversality-at-unicritical-parabolic-parameters); [Periodic ray landing and unicritical parabolic structure](#335-periodic-ray-landing-and-unicritical-parabolic-structure); AlgebraicCurves §layer-7-the-different-and-the-hurwitz-genus-formula.
+*Needs:* [Projective quotient by cycle rotation](#376-projective-quotient-by-cycle-rotation); [Primitive binary necklaces at infinity](#315-primitive-binary-necklaces-at-infinity); [Transversality at unicritical parabolic parameters](#349-transversality-at-unicritical-parabolic-parameters); [Periodic ray landing and unicritical parabolic structure](#335-periodic-ray-landing-and-unicritical-parabolic-structure); AlgebraicCurves Layer 7.
 
 ([morton96](#morton96), §3, Propositions 9–10, pp.337–339; Theorems 11,13, pp.339–343 — Finite different and infinity contributions; [fps](#fps), §2, p.5 — Quadratic specialization.)
 
@@ -4961,7 +5049,7 @@ The coordinate functions and morton Elliptic Equation are over any field K; the 
 
 Insert the symmetric H equation and complete the square to derive the elliptic equation after multiplying by ζ⁴. Solve the rational equations for ζ,υ with the guarded denominators; the quadratic T²−ζT+υ recovers the unordered pair. Treat ζ=0,2 by polynomial substitution before division. Field invariants and AlgebraicCurves give the projective quotient if used, without adding its rational point computation.
 
-*Needs:* [The symmetric curve for two marked 3-cycles](#381-the-symmetric-curve-for-two-marked-3-cycles); AlgebraicCurves §layer-11-automorphisms-and-the-hurwitz-bound; AlgebraicCurves §layer-12-the-dictionary--function-fields--curves-and-the-comparison-contracts.
+*Needs:* [The symmetric curve for two marked 3-cycles](#381-the-symmetric-curve-for-two-marked-3-cycles); AlgebraicCurves Layer 11; AlgebraicCurves Layer 12.
 
 ([morton92](#morton92), §3 Lemma 6, equations (33)–(36), p.363 — Map, inverse coordinates and exceptional points.)
 
@@ -4993,7 +5081,7 @@ n≥1; char 0; smooth projective models, not affine curves or singular plane clo
 
 Base change to an algebraic closure preserves genus by AlgebraicCurves Layer 8. Apply the Hurwitz genus formula to both finite separable parameter maps using [3.82 Ramification of the quadratic parameter maps](#382-ramification-of-the-quadratic-parameter-maps) and genus 0 of ℙ¹. Insert the necklace formula for eₙ and simplify over ℚ. This also proves integrality and nonnegativity; no truncated natural subtraction is used.
 
-*Needs:* [Ramification of the quadratic parameter maps](#382-ramification-of-the-quadratic-parameter-maps); AlgebraicCurves §layer-1-the-rational-function-field; AlgebraicCurves §layer-3-divisors-ld-riemanns-theorem-and-the-genus; AlgebraicCurves §layer-7-the-different-and-the-hurwitz-genus-formula; AlgebraicCurves §layer-8-constant-field-extensions-galois-ramification-and-inseparability-.
+*Needs:* [Ramification of the quadratic parameter maps](#382-ramification-of-the-quadratic-parameter-maps); AlgebraicCurves Layer 1; AlgebraicCurves Layer 3; AlgebraicCurves Layer 7; AlgebraicCurves Layer 8.
 
 ([fps](#fps), §2, p.5, formulas and Table 1 — Both formulas and numerical checks; [morton96](#morton96), §3, Theorems 11,13, pp.339–343 — Hurwitz proof supplying the formulas.)
 
@@ -5035,7 +5123,7 @@ For z²+c, Φ₂*(z,c)=z²+z+c+1 has the fixed root z=−1/2 when c=−3/4: form
 
 ### Dependencies
 
-Layers 0–2; AlgebraicCurves Layers 0–3, 6–8, 11–12; ConformalMapping L4; EffectiveDiophantineMethods §0.11, Layer 3 and Layer 4 for finite bounded-height supersets and rational-point theorems, with their rank and local-data hypotheses.
+Layers 0–2; AlgebraicCurves Layers 0–3, 6–8, 11–12; ConformalMapping L4; EffectiveDiophantineMethods §0.11, Layer 3 and Layer 4 for finite bounded-height supersets and rational-point theorems, with their rank and local-data hypotheses; EisensteinIdealAndRationalTorsion §§8.1, 8.6 for the rational points of X₁(13).
 
 ## Layer 4: Adelic equidistribution and dynamical pairings
 
@@ -5127,7 +5215,7 @@ K is a number field; v ranges over its places (Mathlib's NumberField.InfinitePla
 
 Choose C_v: ℂ at an infinite place; at a finite place over p the completion of an algebraic closure of K_v (isometric to Mathlib's PadicComplex p). Extend K → K_v ⊂ C_v to ι_v : K̄ → C_v, which exists because C_v is algebraically closed (IsAlgClosed.lift). At a finite place take the Berkovich projective line over C_v, with its type I–IV points, the points `ζ_{a,r},` compactness and the Hsia kernel relative to ∞, from Layer 2 Nonarchimedean potential theory and local degrees. At an infinite place take OnePoint ℂ with its compact Hausdorff topology. Define δ_v, the circle measures `m_{a,r,v}` and the weight r_v as in the statement. At an infinite place w the weight is mult(w)/[K : ℚ] (NumberField.InfinitePlace.mult); at a finite place it is [K_v : ℚ_p]/[K : ℚ]. With these weights r_v log|a|_v = [K : ℚ]`^{-1}` log ‖a‖_v, where ‖·‖_v is Mathlib's normalised place value `(w(a)^{mult w}` at infinite w, the FinitePlace value at finite v), so the product formula of Mathlib (`NumberField.prod_abs_eq_one`) reads Σ_v r_v log|a|_v = 0 for a ∈ K^×. Another embedding ι'_v differs from ι_v by an element of Gal(K̄/K), so every construction below made from Galois-stable data is independent of the choice (see Galois-stable finite sets and their probability measures [F]_v).
 
-*Needs:* Layer 2, Nonarchimedean potential theory and local degrees; `NumberField.InfinitePlace`; `NumberField.FinitePlace`; `NumberField.InfinitePlace.mult`; `AlgebraicClosure`; `IsAlgClosed.lift`; `PadicComplex`; `OnePoint`; `NumberField.prod_abs_eq_one`; `circleAverage_log_norm_sub_const_eq_log_radius_add_posLog`.
+*Needs:* §2.3 Nonarchimedean potential theory and local degrees; `NumberField.InfinitePlace`; `NumberField.FinitePlace`; `NumberField.InfinitePlace.mult`; `AlgebraicClosure`; `IsAlgClosed.lift`; `PadicComplex`; `OnePoint`; `NumberField.prod_abs_eq_one`; `circleAverage_log_norm_sub_const_eq_log_radius_add_posLog`.
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), §5.1, pp. 31–32 — The choice of C_v and |·|_v at every place; [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), §3.3 and §4.4, pp. 21 and 25 — The kernel sup{S, S′} at finite places; [demarco-krieger-ye-2020](#demarco-krieger-ye-2020), §2.3, p. 8 — The archimedean analytic line; [fili2017](#fili2017), §2.4, (9)–(10), p. 6 — The circle measures at infinite places; [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), §4.6, p. 28 — The circle measures at finite places are Dirac masses at π_r(a) = `ζ_{a,r}.)`
 
@@ -5203,7 +5291,7 @@ v is a place of the number field K; P¹_v^an is The analytic projective line at 
 
 Define λ_v as the circle measure `m_{0,1,v}` of The analytic projective line at a place of a number field, with its kernel, circle measures and weight. Its potential is log max(|z|_v, 1) = log⁺|z|_v by the circle-measure potential formula (Jensen's formula at infinite places, Mathlib `circleAverage_log_norm_sub_const_eq_log_radius_add_posLog`; the Gauss norm at finite places). (λ_v, λ_v)_v = −∫ log⁺|z|_v dλ_v = 0 and ([x]_v, λ_v)_v = −log⁺|x|_v follow from the Fubini formula for the mutual energy supplied by Layer 2 Local mutual energy and test functions.
 
-*Needs:* [The analytic projective line at a place of a number field, with its kernel, circle measures and weight](#46-the-analytic-projective-line-at-a-place-of-a-number-field-with-its-kernel-circle-measures-and-weight); Layer 2, Local mutual energy and test functions; `circleAverage_log_norm_sub_const_eq_log_radius_add_posLog`.
+*Needs:* [The analytic projective line at a place of a number field, with its kernel, circle measures and weight](#46-the-analytic-projective-line-at-a-place-of-a-number-field-with-its-kernel-circle-measures-and-weight); §2.5 Local mutual energy and test functions; `circleAverage_log_norm_sub_const_eq_log_radius_add_posLog`.
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), §5.1, p. 32 — The definition; [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), (2), p. 4 — The two energy identities; [demarco-krieger-ye-2020](#demarco-krieger-ye-2020), §2.3, p. 8 — The Laplacian normalisation pinned here.)
 
@@ -5269,7 +5357,7 @@ g continuous on the compact space P¹_v^an.
 
 Infinite place: P¹(ℂ) is a compact metric space for the chordal metric, g is uniformly continuous, and every point of the circle |z − x| = r is within chordal distance ≤ r of x; so ω_g(r) ≤ `sup_{d(z,z')≤r}` |g(z) − g(z')| → 0. At a finite place, argue by compactness with convergent subnets, rather than assuming sequential compactness. Along a bounded subnet, factor every polynomial over C_v and compare Π max(|x−a_i|,r) with Π|x−a_i| as r→0: the evaluation seminorms and `ζ_{x,r}` have the same limit. If the limit is ∞, use the reciprocal chart; r→0 and |x|→∞ put both points in every sufficiently small neighbourhood of ∞. The weak topology of Layer 2 Nonarchimedean potential theory and local degrees then forces the same limit, contradicting a fixed positive difference of g-values. The Hölder bound: the chordal distance between ι x and `ζ_{x,r}` (FRL §4.7) is at most r.
 
-*Needs:* [The analytic projective line at a place of a number field, with its kernel, circle measures and weight](#46-the-analytic-projective-line-at-a-place-of-a-number-field-with-its-kernel-circle-measures-and-weight); Layer 2, Nonarchimedean potential theory and local degrees; `CompactSpace.uniformContinuous_of_continuous`.
+*Needs:* [The analytic projective line at a place of a number field, with its kernel, circle measures and weight](#46-the-analytic-projective-line-at-a-place-of-a-number-field-with-its-kernel-circle-measures-and-weight); §2.3 Nonarchimedean potential theory and local degrees; `CompactSpace.uniformContinuous_of_continuous`.
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Proposition 4.9, p. 29 — The modulus of continuity FRL assume; this lemma supplies the form the proof needs; [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), §4.7, p. 29 — The notion replaced here by the regularisation modulus.)
 
@@ -5301,7 +5389,7 @@ K a number field; P¹_v^an, δ_v and λ_v as in The analytic projective line at 
 
 The data are the measures ρ_v; condition (ii) is stated through the logarithmic potential, which needs only the kernel δ_v. A measure with continuous potential charges no type I point (the potential of a point mass at a type I point is −∞ there), in particular not ∞; hence `g_{ρ,v}(z)` → 0 as z → ∞ (FRL, proof of Proposition 2.6), which is the normalisation `g_{ρ,v}(∞)` = 0. Base change: for L/K and w | v, P¹_w^an = P¹_v^an (the same C_v) and λ_w = λ_v, so `(ρ_v)_{w|v}` is an adelic measure over L.
 
-*Needs:* [The standard measure λ_v at a place](#48-the-standard-measure-λ_v-at-a-place); [The analytic projective line at a place of a number field, with its kernel, circle measures and weight](#46-the-analytic-projective-line-at-a-place-of-a-number-field-with-its-kernel-circle-measures-and-weight); Layer 2, Local mutual energy and test functions; `MeasureTheory.ProbabilityMeasure`.
+*Needs:* [The standard measure λ_v at a place](#48-the-standard-measure-λ_v-at-a-place); [The analytic projective line at a place of a number field, with its kernel, circle measures and weight](#46-the-analytic-projective-line-at-a-place-of-a-number-field-with-its-kernel-circle-measures-and-weight); §2.5 Local mutual energy and test functions; `MeasureTheory.ProbabilityMeasure`.
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Définition 1.1, p. 4 — The definition; [fili2017](#fili2017), Deﬁnition 5, p. 4 — The same definition, with the base-change remark (the direct limit over K); [demarco-krieger-ye-2020](#demarco-krieger-ye-2020), §2.8, p. 12 — The adelic measures of DKY.)
 
@@ -5342,7 +5430,7 @@ K a number field; the metrics on O(1)^an over P¹_v^an are those of Layer 2 Loca
 
 The standard metric is continuous on P¹_v^an: at a finite place −log‖x₁‖_st(S) = log⁺|S| is continuous on the Berkovich line (Layer 2 Nonarchimedean potential theory and local degrees). Two continuous metrics on the same line bundle differ by `e^{−φ}` with φ continuous (the ratio of norms of a nowhere-vanishing local section), so every continuous metric has the stated form; this is the P¹ case of the correspondence of Layer 2 Local mutual energy and test functions. The finiteness condition is Zhang's adelic condition: at all but finitely many places the metric is the model metric of the standard model `P¹_{O_K}.`
 
-*Needs:* [The analytic projective line at a place of a number field, with its kernel, circle measures and weight](#46-the-analytic-projective-line-at-a-place-of-a-number-field-with-its-kernel-circle-measures-and-weight); [The standard measure λ_v at a place](#48-the-standard-measure-λ_v-at-a-place); Layer 2, Local mutual energy and test functions; Layer 2, Nonarchimedean potential theory and local degrees.
+*Needs:* [The analytic projective line at a place of a number field, with its kernel, circle measures and weight](#46-the-analytic-projective-line-at-a-place-of-a-number-field-with-its-kernel-circle-measures-and-weight); [The standard measure λ_v at a place](#48-the-standard-measure-λ_v-at-a-place); §2.5 Local mutual energy and test functions; §2.3 Nonarchimedean potential theory and local degrees.
 
 ([demarco-krieger-ye-2020](#demarco-krieger-ye-2020), §2.5, p. 9 — Adelic metrics on O(1) and their description by −log‖s‖_v; [pst2012](#pst2012), §3.4, (3), p. 6 — The standard metric; [pst2012](#pst2012), §4.1, p. 9 — Adelic metrics as families of local metrics; [yuan2008](#yuan2008), §1.2, p. 4 — The general notion specialised here to (P¹, O(1)).)
 
@@ -5380,7 +5468,7 @@ F ⊂ K̄ finite nonempty (∞ ∉ F); r > 0.
 
 The potential formula for one circle measure is the circle-potential identity above; average over F. At an infinite place the potential z ↦ `|F|^{-1}Σ` log max(|z − x|, r) is continuous on ℂ and log|z| + o(1) at ∞, so [F]`_{v,r}` − λ_v has a continuous potential on P¹(ℂ); at a finite place [F]`_{v,r}` is a finite combination of Dirac masses at type II/III points, which has continuous potential (FRL §4.3; Layer 2 Local mutual energy and test functions). Integrate the potential of `m_{x,r}` against `m_{y,r}.` At a finite place the ultrametric disc formula gives exactly −log max(|x−y|,r). At an infinite place write log max(|z−x|,r) as the average of log|z−w| over w on the x-circle; Fubini and the circle-potential formula give its average over the y-circle at least log max(|x−y|,r). If |x−y| ≥ 2r, both circles are separated and the mean-value formula gives equality; for x = y the value is −log r. Overlapping distinct circles generally give a strict inequality. As r → 0, `m_{x,r,v}` → `δ_{ι_v x}` weakly, hence [F]`_{v,r}` → [F]_v.
 
-*Needs:* [The analytic projective line at a place of a number field, with its kernel, circle measures and weight](#46-the-analytic-projective-line-at-a-place-of-a-number-field-with-its-kernel-circle-measures-and-weight); [The standard measure λ_v at a place](#48-the-standard-measure-λ_v-at-a-place); [Galois-stable finite sets and their probability measures [F]_v](#49-galois-stable-finite-sets-and-their-probability-measures-f_v); Layer 2, Local mutual energy and test functions; Layer 2, Nonarchimedean potential theory and local degrees; `circleAverage_log_norm_sub_const_eq_log_radius_add_posLog`.
+*Needs:* [The analytic projective line at a place of a number field, with its kernel, circle measures and weight](#46-the-analytic-projective-line-at-a-place-of-a-number-field-with-its-kernel-circle-measures-and-weight); [The standard measure λ_v at a place](#48-the-standard-measure-λ_v-at-a-place); [Galois-stable finite sets and their probability measures [F]_v](#49-galois-stable-finite-sets-and-their-probability-measures-f_v); §2.5 Local mutual energy and test functions; §2.3 Nonarchimedean potential theory and local degrees; `circleAverage_log_norm_sub_const_eq_log_radius_add_posLog`.
 
 ([demarco-krieger-ye-2020](#demarco-krieger-ye-2020), §7.1, p. 39 — The archimedean regularisation; [demarco-krieger-ye-2020](#demarco-krieger-ye-2020), §7.1, p. 39 — The non-archimedean regularisation; [fili2017](#fili2017), proof of Lemma 12, p. 13 — The self-energy of a circle measure; [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), §4.6, Lemma 4.8, p. 28 — Continuity of the potential at finite places.)
 
@@ -5413,7 +5501,7 @@ v finite (the ultrametric inequality is used).
 
 Expand: (λ, λ) = 0, ([F], λ) = `−|F|^{-1}` Σ log⁺|x|_v (The standard measure λ_v at a place), ([F], [F]) = `−|F|^{-2}` `Σ_{x≠y}` log|x − y|_v. Ultrametric inequality: log|x − y|_v ≤ log⁺|x|_v + log⁺|y|_v; summing over ordered pairs x ≠ y gives `Σ_{x≠y}` log|x − y| ≤ 2(|F| − 1) Σ_x log⁺|x|_v. Hence the energy is ≥ (2/|F| − 2(|F| − 1)/|F|²) Σ log⁺|x|_v = (2/|F|²) Σ log⁺|x|_v ≥ 0.
 
-*Needs:* [The standard measure λ_v at a place](#48-the-standard-measure-λ_v-at-a-place); [Galois-stable finite sets and their probability measures [F]_v](#49-galois-stable-finite-sets-and-their-probability-measures-f_v); Layer 2, Local mutual energy and test functions.
+*Needs:* [The standard measure λ_v at a place](#48-the-standard-measure-λ_v-at-a-place); [Galois-stable finite sets and their probability measures [F]_v](#49-galois-stable-finite-sets-and-their-probability-measures-f_v); §2.5 Local mutual energy and test functions.
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Lemma 5.4, p. 34 — The statement; [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), proof of Lemma 5.4, p. 34 — The key step.)
 
@@ -5427,7 +5515,7 @@ F Galois-stable and finite.
 
 Let F′ = F ∖ {∞}; then ([F], [F])_v = `−|F|^{-2}` `log|Δ_{F′}|_v` with `Δ_{F′}` = `Π_{x≠y∈F′}` (x − y), a nonzero element of K̄. Every σ ∈ Gal(K̄/K) permutes the ordered pairs of F′, so `σ(Δ_{F′})` = `Δ_{F′};` hence `Δ_{F′}` ∈ K^× (the fixed field of Gal(K̄/K) in characteristic 0 is K). The product formula Σ_v r_v log|a|_v = 0 for a ∈ K^× (the logarithmic product formula, from `NumberField.prod_abs_eq_one`) gives the claim.
 
-*Needs:* [Galois-stable finite sets and their probability measures [F]_v](#49-galois-stable-finite-sets-and-their-probability-measures-f_v); [The analytic projective line at a place of a number field, with its kernel, circle measures and weight](#46-the-analytic-projective-line-at-a-place-of-a-number-field-with-its-kernel-circle-measures-and-weight); `NumberField.prod_abs_eq_one`; Layer 2, Local mutual energy and test functions.
+*Needs:* [Galois-stable finite sets and their probability measures [F]_v](#49-galois-stable-finite-sets-and-their-probability-measures-f_v); [The analytic projective line at a place of a number field, with its kernel, circle measures and weight](#46-the-analytic-projective-line-at-a-place-of-a-number-field-with-its-kernel-circle-measures-and-weight); `NumberField.prod_abs_eq_one`; §2.5 Local mutual energy and test functions.
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), proof of Lemma 5.3, p. 33 — The argument; [demarco-krieger-ye-2020](#demarco-krieger-ye-2020), (2.16), p. 12 — The statement (sign corrected, [Correction 29](#correction-29)); [fili2017](#fili2017), (16), p. 9 — The same identity for Galois orbits.)
 
@@ -5441,7 +5529,7 @@ d ≥ 2; M > d a Lipschitz constant of f for the chordal metric (Layer 2 Nonarch
 
 g₁ := the potential of `d^{−1}` f^*λ_v − λ_v, i.e. g₁(x) = `d^{−1}` log‖F(x)‖_v − log‖x‖_v on lifts, is Lipschitz for the chordal metric (on the Riemann sphere the logarithm of the max norm is Lipschitz in both projective charts, although it can have corners; at finite places by the explicit form of ‖F(x)‖ on the Berkovich line, Layer 2 Nonarchimedean potential theory and local degrees). `g_{f,v}` = `Σ_{k≥0}` `d^{−k}` g₁∘f^k up to a constant (telescoping the escape rate, The homogeneous escape rate `G_{F,v}),` the series converging uniformly. For N ≥ 0: |g(z) − g(w)| ≤ `Σ_{k<N}` `d^{−k}` Lip(g₁) M^k d(z, w) + 2 sup|g₁| `Σ_{k≥N}` `d^{−k}` ≤ C₁ (M/d)^N d(z, w) + C₂ `d^{−N};` choose N with (M/d)^N d(z, w) ≈ `d^{−N}` to get C d(z, w)^κ. The chordal distance between ι x and a point of the circle measure `m_{x,r}` is at most r, so ω_g(r) ≤ C r^κ.
 
-*Needs:* [The homogeneous escape rate `G_{F,v}`](#212-the-homogeneous-escape-rate-g_fv); [The canonical measure `µ_{f,v}` on the Berkovich line](#273-the-canonical-measure-µ_fv-on-the-berkovich-line); [The canonical measure at an archimedean place](#266-the-canonical-measure-at-an-archimedean-place); Layer 2, Nonarchimedean potential theory and local degrees; [Continuous functions are uniformly approximated by their circle averages](#410-continuous-functions-are-uniformly-approximated-by-their-circle-averages).
+*Needs:* [The homogeneous escape rate `G_{F,v}`](#212-the-homogeneous-escape-rate-g_fv); [The canonical measure `µ_{f,v}` on the Berkovich line](#273-the-canonical-measure-µ_fv-on-the-berkovich-line); [The canonical measure at an archimedean place](#266-the-canonical-measure-at-an-archimedean-place); §2.3 Nonarchimedean potential theory and local degrees; [Continuous functions are uniformly approximated by their circle averages](#410-continuous-functions-are-uniformly-approximated-by-their-circle-averages).
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Proposition 6.5, p. 43 — The statement; [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), proof of Proposition 6.5, pp. 43–44 — The exponent.)
 
@@ -5455,7 +5543,7 @@ For an adelic measure ρ over K and a nonempty finite Galois-stable set F ⊂ P�
 
 Finiteness: for v ∉ N(ρ) finite such that every x ∈ F ∖ {∞} is a v-adic unit or v-integral with all pairwise differences v-adic units, ([F] − λ_v, [F] − λ_v)_v = 0; all but finitely many places are of this kind (FRL §5.2). Independence of ι_v: Galois-stable finite sets and their probability measures [F]_v. For the same finite set F, invariance under extension uses base change of ρ, the formula `Σ_{w|v}` r_w = r_v and the equality of the local terms at all w | v. Galois invariance: Gal·(σx) = Gal·x.
 
-*Needs:* [Adelic measures on the projective line](#412-adelic-measures-on-the-projective-line); [Galois-stable finite sets and their probability measures [F]_v](#49-galois-stable-finite-sets-and-their-probability-measures-f_v); Layer 2, Local mutual energy and test functions.
+*Needs:* [Adelic measures on the projective line](#412-adelic-measures-on-the-projective-line); [Galois-stable finite sets and their probability measures [F]_v](#49-galois-stable-finite-sets-and-their-probability-measures-f_v); §2.5 Local mutual energy and test functions.
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Définition 1.2 and (4), p. 4 — The definition, with ((·,·))_v = N_v(·,·)_v and N_v = r_v; [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), §5.2, p. 32 — Finiteness of the sum; [fili2017](#fili2017), (5), p. 5 — The pointwise height.)
 
@@ -5523,7 +5611,7 @@ D ≥ 2; the normalisation `D^{−(n−1)}` corrects FRL Lemma 6.3 ([Correction 
 
 Finite place: if |c|_v ≤ 1 all P_cⁿ(0) are v-integral; if |c|_v > 1, |P_cⁿ(0)|_v = `|c|_v^{D^{n−1}}` by induction, so `G_{M,v}(c)` = log⁺|c|_v and `µ_{M,v}` = λ_v. Infinite place: G_M(c) = `G_{P_c}(c)` = `D·G_{P_c}(0)` for the escape rate of P_c (The homogeneous escape rate `G_{F,v});` the telescoping estimate `|D^{-n}` `log⁺|P_c^{n+1}(0)|` − `D^{−(n−1)}` log⁺|P_cⁿ(0)|| ≤ `D^{-n}` log(1 + |c|) gives locally uniform convergence and continuity. G_M = 0 on M_D, G_M > 0 and harmonic off M_D (a locally uniform limit of harmonic functions where P_cⁿ(0) → ∞), and G_M(c) − log|c| → 0 at ∞ (|P_cⁿ(0)| = `|c|^{D^{n−1}}(1` + o(1))). Hence ΔG_M = `µ_{M,∞}` − δ_∞ with `µ_{M,∞}` a probability measure on ∂M_D (Layer 2 Local mutual energy and test functions, archimedean Laplacian); the potential u(c) = ∫ log|c − w| `dµ_{M,∞}(w)` has the same Laplacian, so u − G_M is constant, and the constant is 0 because both are log|c| + o(1) at ∞: `µ_{M,∞}` is the equilibrium measure of M_D and M_D has capacity 1. Hölder continuity of G_M: G_M(c) = `D·G_{P_c}(0)` and the escape rate is jointly Hölder in (c, z) on compact sets by the argument of FRL Proposition 6.5 (Lipschitz one-step estimate for (c, z) ↦ z^D + c, then optimisation of the truncation).
 
-*Needs:* [Adelic measures on the projective line](#412-adelic-measures-on-the-projective-line); [The homogeneous escape rate `G_{F,v}`](#212-the-homogeneous-escape-rate-g_fv); [Continuity of the escape rate](#253-continuity-of-the-escape-rate); Layer 2, Local mutual energy and test functions.
+*Needs:* [Adelic measures on the projective line](#412-adelic-measures-on-the-projective-line); [The homogeneous escape rate `G_{F,v}`](#212-the-homogeneous-escape-rate-g_fv); [Continuity of the escape rate](#253-continuity-of-the-escape-rate); §2.5 Local mutual energy and test functions.
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Lemme 6.3, p. 42 — The statement (normalisation corrected, [Correction 25](#correction-25)); [baker-demarco-2011](#baker-demarco-2011), Proposition 3.3, p. 12 — The Green function with the correct normalisation (a = 0); [baker-hsia-2005](#baker-hsia-2005), §8.2, p. 26 — Capacity 1 of the Mandelbrot set.)
 
@@ -5556,7 +5644,7 @@ For an adelic metric φ on O(1) over K, the curvature at v is initially the dist
 
 Δ(−log‖x₁‖_v) = Δ log⁺|z|_v + Δφ_v = λ_v + Δφ_v − δ_∞ (Layer 2 Local mutual energy and test functions normalisation), so `µ_{φ,v}` := λ_v + Δφ_v; total mass: Δφ_v has mass 0. For another linear form s = a x₀ + b x₁, −log‖s‖_v − (−log‖x₁‖_v) = −log|a z + b|_v + (log of the constant part), whose Laplacian is δ_∞ − `δ_{div s};` this gives the characterisation for every s. For semipositive φ, the positive curvature distribution is represented by a Radon measure of mass 1; its potential g(z) = ∫ log δ_v(z, w) dµ(w) − log⁺|z|_v satisfies Δg = µ − λ = Δφ_v, so g − φ_v is constant (Laplacian kernel = constants, Layer 2 Local mutual energy and test functions), and g(∞) = 0 fixes the constant. At the places with φ_v = 0, `µ_{φ,v}` = λ_v; these are all but finitely many.
 
-*Needs:* [Adelic metrics on `O_{P¹}(1)`](#413-adelic-metrics-on-o_p¹1); [Adelic measures on the projective line](#412-adelic-measures-on-the-projective-line); [The standard measure λ_v at a place](#48-the-standard-measure-λ_v-at-a-place); Layer 2, Local mutual energy and test functions.
+*Needs:* [Adelic metrics on `O_{P¹}(1)`](#413-adelic-metrics-on-o_p¹1); [Adelic measures on the projective line](#412-adelic-measures-on-the-projective-line); [The standard measure λ_v at a place](#48-the-standard-measure-λ_v-at-a-place); §2.5 Local mutual energy and test functions.
 
 ([demarco-krieger-ye-2020](#demarco-krieger-ye-2020), §2.6, p. 10 — The curvature measure and its characterisation by Δ(−log‖s‖); [pst2012](#pst2012), §3.6, (6), p. 6 — The same identity in the opposite Laplacian convention of PST/BR; [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), §1.3, p. 6 — Adelic measures correspond to semipositive adelic metrics on O(1).)
 
@@ -5589,7 +5677,7 @@ F ⊂ K̄ finite nonempty, r > 0.
 
 Expand bilinearly: ([F]_r, [F]_r)_v = `|F|^{-2}` `Σ_{x,y∈F}` `(m_{x,r},` `m_{y,r})_v.` For x ≠ y use `(m_{x,r},m_{y,r})_v` ≤ −log max(|x−y|_v,r) ≤ −log|x−y|_v; the first inequality may be strict at an infinite place. For x = y, `(m_{x,r},` `m_{x,r})_v` = −log r; there are |F| diagonal terms, contributing `|F|^{-2}·|F|·(−log` r) = (−log r)/|F|.
 
-*Needs:* [Regularisation of a finite set by circles of radius r](#414-regularisation-of-a-finite-set-by-circles-of-radius-r); Layer 2, Local mutual energy and test functions.
+*Needs:* [Regularisation of a finite set by circles of radius r](#414-regularisation-of-a-finite-set-by-circles-of-radius-r); §2.5 Local mutual energy and test functions.
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Lemma 4.11, p. 30 — The finite-place case; [fili2017](#fili2017), Lemma 12, p. 13 — The infinite-place case with circle measures; [demarco-krieger-ye-2020](#demarco-krieger-ye-2020), §7.2, p. 40 — The uniform statement used by DKY.)
 
@@ -5603,7 +5691,7 @@ Let v be a place, ρ a probability measure on P¹_v^an with continuous potential
 
 By the Fubini formula for the energy (Layer 2 Local mutual energy and test functions; FRL Lemmas 2.5 and 4.4), (µ, ρ)_v = −∫ g_ρ dµ for µ = [F]_v and µ = [F]`_{v,r},` where g_ρ(z) = ∫ log δ_v(z, w) dρ(w) = log⁺|z|_v + g(z). So ([F], ρ) − ([F]_r, ρ) = `|F|^{-1}` `Σ_{x∈F}` (∫ g_ρ `dm_{x,r}` − g_ρ(ι x)). The g-part is bounded by ω_g(r) (Continuous functions are uniformly approximated by their circle averages). The log⁺-part: at an infinite place |log⁺|x + `re^{it}|` − log⁺|x|| ≤ r since log⁺ is 1-Lipschitz; at a finite place `log⁺|ζ_{x,r}|` = log⁺ max(|x|_v, r) = log⁺|x|_v because r < 1.
 
-*Needs:* [Regularisation of a finite set by circles of radius r](#414-regularisation-of-a-finite-set-by-circles-of-radius-r); [Continuous functions are uniformly approximated by their circle averages](#410-continuous-functions-are-uniformly-approximated-by-their-circle-averages); [The standard measure λ_v at a place](#48-the-standard-measure-λ_v-at-a-place); Layer 2, Local mutual energy and test functions.
+*Needs:* [Regularisation of a finite set by circles of radius r](#414-regularisation-of-a-finite-set-by-circles-of-radius-r); [Continuous functions are uniformly approximated by their circle averages](#410-continuous-functions-are-uniformly-approximated-by-their-circle-averages); [The standard measure λ_v at a place](#48-the-standard-measure-λ_v-at-a-place); §2.5 Local mutual energy and test functions.
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Lemma 2.9, p. 16 — The infinite-place case; [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Lemma 4.10, p. 29 — The finite-place case.)
 
@@ -5617,7 +5705,7 @@ For an adelic measure ρ over K: h_ρ(∞) = ½ Σ_v r_v (ρ_v, ρ_v)_v, and for
 
 [∞]_v pairs to 0 with every measure (pairs involving ∞ are excluded from the energy), so ([∞] − ρ, [∞] − ρ)_v = (ρ_v, ρ_v)_v. Expand ([F] − ρ, [F] − ρ)_v = (ρ, ρ)_v − 2(ρ, [F])_v + ([F], [F])_v (bilinearity, Layer 2 Local mutual energy and test functions) and sum with weights; the last terms sum to 0 by Product formula for the energy of a Galois-stable finite set. (ρ_v, [F]_v)_v = `−|F|^{-1}` `Σ_{x∈F}` ∫ log δ_v(ι_v x, w) dρ_v(w) by the Fubini formula for the energy (Layer 2 Local mutual energy and test functions). The right-hand side is affine in [F]_v, so for F a disjoint union of Galois orbits O_i, h_ρ(F) = Σ_i (|O_i|/|F|) h_ρ(O_i); for ∞ ∈ F use the first identity for the orbit {∞}.
 
-*Needs:* [The height h_ρ attached to an adelic measure](#418-the-height-h_ρ-attached-to-an-adelic-measure); [Product formula for the energy of a Galois-stable finite set](#416-product-formula-for-the-energy-of-a-galois-stable-finite-set); Layer 2, Local mutual energy and test functions.
+*Needs:* [The height h_ρ attached to an adelic measure](#418-the-height-h_ρ-attached-to-an-adelic-measure); [Product formula for the energy of a Galois-stable finite set](#416-product-formula-for-the-energy-of-a-galois-stable-finite-set); §2.5 Local mutual energy and test functions.
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Lemme 5.3, p. 33 — The statement; [demarco-krieger-ye-2020](#demarco-krieger-ye-2020), proof of Proposition 7.3, p. 40 — The averaged form used by DKY.)
 
@@ -5631,7 +5719,7 @@ f, g of degree ≥ 2 over K; v a place.
 
 The difference `µ_{f,v}` − `µ_{g,v}` belongs to X_v by §2.5’s difference-membership result, and `λ_{f,v}` − `λ_{g,v}` is its continuous potential up to an additive constant (The canonical measure `µ_{f,v}` on the Berkovich line), so (µ_f − µ_g, µ_f − µ_g)_v = −∫ (λ_f − λ_g) d(µ_f − µ_g) (Fubini, Layer 2 Local mutual energy and test functions), which is the displayed formula; constants integrate to 0 against a mass-zero measure. Positivity and nondegeneracy: Layer 2 Local mutual energy and test functions (FRL Propositions 2.6, 4.5). Where both maps have good reduction, µ_f = µ_g = λ_v.
 
-*Needs:* [The canonical measure `µ_{f,v}` on the Berkovich line](#273-the-canonical-measure-µ_fv-on-the-berkovich-line); [The canonical measure at an archimedean place](#266-the-canonical-measure-at-an-archimedean-place); [The local canonical height `λ̂_{F,v}`](#254-the-local-canonical-height-λ_fv); [The canonical adelic measure of a rational map](#419-the-canonical-adelic-measure-of-a-rational-map); Layer 2, Local mutual energy and test functions.
+*Needs:* [The canonical measure `µ_{f,v}` on the Berkovich line](#273-the-canonical-measure-µ_fv-on-the-berkovich-line); [The canonical measure at an archimedean place](#266-the-canonical-measure-at-an-archimedean-place); [The local canonical height `λ̂_{F,v}`](#254-the-local-canonical-height-λ_fv); [The canonical adelic measure of a rational map](#419-the-canonical-adelic-measure-of-a-rational-map); §2.5 Local mutual energy and test functions.
 
 ([demarco-krieger-ye-2020](#demarco-krieger-ye-2020), Proposition 2.2, p. 11 — The definition and positivity (Lattès case; the proof is general); [pst2012](#pst2012), proof of Proposition 18, p. 16 — The computation behind the example.)
 
@@ -5663,7 +5751,7 @@ For an adelic measure ρ over K, the normalised adelic metric Ō^ρ is φ^ρ_v :
 
 φ^ρ_v is continuous `(g_{ρ,v}` is) and vanishes where ρ_v = λ_v. Its curvature is λ_v + `Δg_{ρ,v}` = ρ_v (Curvature measures and semipositivity of an adelic metric on O(1)). Two semipositive metrics with the same curvature differ at each place by a function with zero Laplacian, hence a constant (Layer 2 Local mutual energy and test functions).
 
-*Needs:* [Adelic measures on the projective line](#412-adelic-measures-on-the-projective-line); [Curvature measures and semipositivity of an adelic metric on O(1)](#421-curvature-measures-and-semipositivity-of-an-adelic-metric-on-o1); Layer 2, Local mutual energy and test functions.
+*Needs:* [Adelic measures on the projective line](#412-adelic-measures-on-the-projective-line); [Curvature measures and semipositivity of an adelic metric on O(1)](#421-curvature-measures-and-semipositivity-of-an-adelic-metric-on-o1); §2.5 Local mutual energy and test functions.
 
 ([demarco-krieger-ye-2020](#demarco-krieger-ye-2020), §2.8, pp. 12–13 — The normalised metric of an adelic measure; [demarco-krieger-ye-2020](#demarco-krieger-ye-2020), §7.1, p. 39 — The normalising constant α_v = ½(m, m)_v in an example.)
 
@@ -5695,7 +5783,7 @@ Let v, ρ and g be as in Regularising a finite set changes its energy against a 
 
 Expand both energies bilinearly (Layer 2 Local mutual energy and test functions): (µ − ρ, µ − ρ) = (µ, µ) − 2(µ, ρ) + (ρ, ρ) for µ = [F]_v and µ = [F]`_{v,r}.` Compare the (µ, µ) terms by The self-energy bound for regularised finite sets and the (µ, ρ) terms by Regularising a finite set changes its energy against a measure with continuous potential by little. The second inequality: [F]`_{v,r}` − ρ belongs to X_v by §2.5’s difference-membership result, so its energy is ≥ 0 by the positivity of Layer 2 Local mutual energy and test functions (FRL Propositions 2.6 and 4.5).
 
-*Needs:* [The self-energy bound for regularised finite sets](#422-the-self-energy-bound-for-regularised-finite-sets); [Regularising a finite set changes its energy against a measure with continuous potential by little](#423-regularising-a-finite-set-changes-its-energy-against-a-measure-with-continuous-potential-by-little); Layer 2, Local mutual energy and test functions.
+*Needs:* [The self-energy bound for regularised finite sets](#422-the-self-energy-bound-for-regularised-finite-sets); [Regularising a finite set changes its energy against a measure with continuous potential by little](#423-regularising-a-finite-set-changes-its-energy-against-a-measure-with-continuous-potential-by-little); §2.5 Local mutual energy and test functions.
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Proposition 2.8, p. 16 — The infinite-place statement (the constant C disappears with circle regularisation, Fili Lemma 12); [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Proposition 4.9, p. 29 — The finite-place statement.)
 
@@ -5723,7 +5811,7 @@ Let ρ be an adelic measure over K and α ∈ K̄ with monic minimal polynomial 
 
 Decomposition of the adelic height into local potentials with F = Gal·α, the set of roots of P: h_ρ(α) = h_ρ(∞) + Σ_v r_v `deg(α)^{-1}` `Σ_{β: P(β)=0}` ∫ log δ_v(ι_v β, S) dρ_v(S). For S ∈ A¹_v^an, Σ_β log δ_v(ι_v β, S) = log S(P): at an infinite place |P(z)| = Π|z − β|; at a finite place δ_v(β, S) = S(T − β) (the Hsia kernel relative to ∞ against a type I point, Layer 2 Nonarchimedean potential theory and local degrees) and the seminorm S is multiplicative. At a finite place with ρ_v = λ_v = `δ_{ζ_{0,1}},` `ζ_{0,1}(P)` is the Gauss norm.
 
-*Needs:* [Decomposition of the adelic height into local potentials](#424-decomposition-of-the-adelic-height-into-local-potentials); Layer 2, Nonarchimedean potential theory and local degrees; Layer 2, Local mutual energy and test functions; `minpoly`.
+*Needs:* [Decomposition of the adelic height into local potentials](#424-decomposition-of-the-adelic-height-into-local-potentials); §2.3 Nonarchimedean potential theory and local degrees; §2.5 Local mutual energy and test functions; `minpoly`.
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Proposition 1.3, p. 5 — The statement; [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), §5.3, (30), p. 34 — The local identity, proved here by multiplicativity of the seminorm instead of the Laplacian.)
 
@@ -5737,7 +5825,7 @@ For adelic measures ρ, σ over K: ⟨ρ, σ⟩ := ½ Σ_v r_v (ρ_v − σ_v, �
 
 ρ_v − σ_v = 0 outside N(ρ) ∪ N(σ), so the sum is finite; ρ_v−σ_v∈X_v by §2.5’s difference-membership result, so its energy is defined (Layer 2 Local mutual energy and test functions). Expanding and using Decomposition of the adelic height into local potentials for h_ρ(∞) and h_σ(∞) gives the second formula (Fili Proposition 7). The identification with Ō^ρ·Ō^σ is For normalised metrics the Arakelov–Zhang pairing is the mutual-energy distance. The value is unchanged by base change to L/K `(Σ_{w|v}` r_w = r_v).
 
-*Needs:* [Adelic measures on the projective line](#412-adelic-measures-on-the-projective-line); [Decomposition of the adelic height into local potentials](#424-decomposition-of-the-adelic-height-into-local-potentials); Layer 2, Local mutual energy and test functions.
+*Needs:* [Adelic measures on the projective line](#412-adelic-measures-on-the-projective-line); [Decomposition of the adelic height into local potentials](#424-decomposition-of-the-adelic-height-into-local-potentials); §2.5 Local mutual energy and test functions.
 
 ([fili2017](#fili2017), (11)–(12), p. 7 — The definition; [demarco-krieger-ye-2020](#demarco-krieger-ye-2020), §2.8, p. 13 — The same quantity for normalised heights; [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), remark after Proposition 4.5, p. 26 — The energy of a difference of two point masses.)
 
@@ -5770,7 +5858,7 @@ Let v be a place and ρ a probability measure on P¹_v^an with continuous potent
 
 Removing ∞ from F_n changes [F_n]_v by a measure of total variation ≤ 2/|F_n| → 0, so assume ∞ ∉ F_n. Let `ν_{n,r}` := [F_n]`_{v,r}` − ρ, which belongs to X_v by §2.5’s difference-membership result. By Lower bound for the local energy of [F] − ρ, `(ν_{n,r},` `ν_{n,r})_v` ≤ ([F_n] − ρ, [F_n] − ρ)_v + 2(ω_g(r) + ε_v(r)) + (−log r)/|F_n|, so limsup_n `(ν_{n,r},` `ν_{n,r})_v` ≤ 2(ω_g(r) + ε_v(r)), which tends to 0 as r → 0. For a test function φ in the dense class D_v of Layer 2 Local mutual energy and test functions (smooth at infinite places; at finite places, the C¹ finite-tree tests with the slope-integral Dirichlet form and C¹ approximation of §2.5) the Cauchy–Schwarz inequality |∫ φ dν|² ≤ ⟨φ, φ⟩_v (ν, ν)_v (Layer 2 Local mutual energy and test functions; FRL (32)–(33) with the squares restored, [Correction 23](#correction-23)) gives limsup_n |∫ φ `dν_{n,r}|` ≤ (⟨φ, φ⟩_v · 2(ω_g(r) + `ε_v(r)))^{1/2}.` |∫ φ d([F_n]`_{v,r}` − [F_n]_v)| ≤ ω_φ(r) uniformly in n (Continuous functions are uniformly approximated by their circle averages); letting n → ∞ then r → 0 gives ∫ φ d[F_n]_v → ∫ φ dρ for φ ∈ D_v. D_v is dense in C(P¹_v^an) for the sup norm and all measures involved are probability measures, so the convergence holds for every continuous f (`MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_integral_tendsto`).
 
-*Needs:* [Lower bound for the local energy of [F] − ρ](#427-lower-bound-for-the-local-energy-of-f--ρ); [Continuous functions are uniformly approximated by their circle averages](#410-continuous-functions-are-uniformly-approximated-by-their-circle-averages); Layer 2, Local mutual energy and test functions; `MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_integral_tendsto`.
+*Needs:* [Lower bound for the local energy of [F] − ρ](#427-lower-bound-for-the-local-energy-of-f--ρ); [Continuous functions are uniformly approximated by their circle averages](#410-continuous-functions-are-uniformly-approximated-by-their-circle-averages); §2.5 Local mutual energy and test functions; `MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_integral_tendsto`.
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Proposition 2.11, p. 18 — The infinite-place statement; [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Proposition 4.12, p. 30 — The finite-place statement; [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), (32)–(33), p. 36 — The Cauchy–Schwarz route used here for both places (with squares restored).)
 
@@ -5784,7 +5872,7 @@ Let ρ be an adelic measure over K whose potentials are Hölder in the sense tha
 
 Let N be N(ρ) together with all infinite places. The standard potentials at the added places have modulus zero, so the Hölder bound still holds. Put r := `|F|^{−1/κ}` ≤ `|F|^{−1}.` Summing Lower bound for the local energy of [F] − ρ over N ∪ {v} and using Nonnegativity of the local energy against the standard measure at finite places at the other places: `Σ_{w∈N∪{v}}` r_w ([F]_r − ρ_w, [F]_r − ρ_w)_w ≤ 2h_ρ(F) + (|N| + 1) max_w r_w `(2C₀|F|^{−1}` + 2r + log|F|/(κ|F|)). The place weights satisfy 0 < r_w ≤ 1, uniformly over all w; thus the constant is independent of the place v. Each regularised difference belongs to X_w by §2.5’s difference-membership result, so its self-energy is ≥ 0 (Layer 2 Local mutual energy and test functions positivity); therefore r_v ([F]_r − ρ_v, [F]_r − ρ_v)_v ≤ 2h_ρ(F) + C log|F|/|F|. Cauchy–Schwarz for the Dirichlet form, extended at finite places by §2.5’s uniform value-and-slope approximation: |∫ φ d([F]_r − ρ_v)| ≤ ⟨φ, `φ⟩_v^{1/2}` ([F]_r − ρ_v, [F]_r − `ρ_v)_v^{1/2}.` |∫ φ d([F]_r − [F])| ≤ Lip_v(φ) r = `Lip_v(φ)|F|^{−1/κ}.`
 
-*Needs:* [Lower bound for the local energy of [F] − ρ](#427-lower-bound-for-the-local-energy-of-f--ρ); [Nonnegativity of the local energy against the standard measure at finite places](#415-nonnegativity-of-the-local-energy-against-the-standard-measure-at-finite-places); [Regularisation of a finite set by circles of radius r](#414-regularisation-of-a-finite-set-by-circles-of-radius-r); [The height h_ρ attached to an adelic measure](#418-the-height-h_ρ-attached-to-an-adelic-measure); Layer 2, Local mutual energy and test functions.
+*Needs:* [Lower bound for the local energy of [F] − ρ](#427-lower-bound-for-the-local-energy-of-f--ρ); [Nonnegativity of the local energy against the standard measure at finite places](#415-nonnegativity-of-the-local-energy-against-the-standard-measure-at-finite-places); [Regularisation of a finite set by circles of radius r](#414-regularisation-of-a-finite-set-by-circles-of-radius-r); [The height h_ρ attached to an adelic measure](#418-the-height-h_ρ-attached-to-an-adelic-measure); §2.5 Local mutual energy and test functions.
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Théorème 7, pp. 36–37 — The statement (corrected form given here); [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Théorème 3, p. 5 — The archimedean form.)
 
@@ -5798,7 +5886,7 @@ For an adelic measure ρ over K and every x ∈ K̄: |h_ρ(x) − h_ρ(∞) − 
 
 By Decomposition of the adelic height into local potentials for ρ and for λ, h_ρ(x) − h_ρ(∞) − h_λ(x) = −Σ_v r_v (ρ_v − λ_v, [O]_v)_v with O = Gal·x. For v ∉ N(ρ) the term vanishes; for v ∈ N(ρ), −(ρ_v − λ_v, [O]_v)_v = `|O|^{-1}` `Σ_{y∈O}` `g_{ρ,v}(ι_v` y) (Fubini, Layer 2 Local mutual energy and test functions), bounded by `sup|g_{ρ,v}|` (continuous on a compact space). Conclude with The standard adelic measure gives Mathlib's absolute logarithmic Weil height.
 
-*Needs:* [Decomposition of the adelic height into local potentials](#424-decomposition-of-the-adelic-height-into-local-potentials); [The standard adelic measure gives Mathlib's absolute logarithmic Weil height](#428-the-standard-adelic-measure-gives-mathlibs-absolute-logarithmic-weil-height); [Adelic measures on the projective line](#412-adelic-measures-on-the-projective-line); Layer 2, Local mutual energy and test functions.
+*Needs:* [Decomposition of the adelic height into local potentials](#424-decomposition-of-the-adelic-height-into-local-potentials); [The standard adelic measure gives Mathlib's absolute logarithmic Weil height](#428-the-standard-adelic-measure-gives-mathlibs-absolute-logarithmic-weil-height); [Adelic measures on the projective line](#412-adelic-measures-on-the-projective-line); §2.5 Local mutual energy and test functions.
 
 ([favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Proposition 5.2, p. 32 — The statement; [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), proof of Proposition 5.2, p. 33 — The explicit bound.)
 
@@ -5859,7 +5947,7 @@ For every adelic measure ρ over K: ⟨ρ, λ⟩ = h_ρ(∞) + Σ_v r_v ∫ log�
 
 The pairing-height identity with σ = λ: h_λ(∞) = 0 and −(ρ_v, λ_v)_v = ∫ log⁺|z|_v dρ_v (the potential of λ_v is log⁺, Fubini, Layer 2 Local mutual energy and test functions).
 
-*Needs:* [The Arakelov–Zhang pairing of adelic measures (mutual-energy distance)](#430-the-arakelovzhang-pairing-of-adelic-measures-mutual-energy-distance); [Decomposition of the adelic height into local potentials](#424-decomposition-of-the-adelic-height-into-local-potentials); [The standard measure λ_v at a place](#48-the-standard-measure-λ_v-at-a-place); Layer 2, Local mutual energy and test functions.
+*Needs:* [The Arakelov–Zhang pairing of adelic measures (mutual-energy distance)](#430-the-arakelovzhang-pairing-of-adelic-measures-mutual-energy-distance); [Decomposition of the adelic height into local potentials](#424-decomposition-of-the-adelic-height-into-local-potentials); [The standard measure λ_v at a place](#48-the-standard-measure-λ_v-at-a-place); §2.5 Local mutual energy and test functions.
 
 ([fili2017](#fili2017), Corollary 8, p. 8 — The statement; [pst2012](#pst2012), Proposition 16, (25), p. 15 — The dynamical case, included in the API of The Arakelov–Zhang pairing of two rational maps.)
 
@@ -5903,7 +5991,7 @@ For semipositive adelic metrics φ₁, φ₂ on O(1) over K with curvatures µ�
 
 The integral is finite: log⁺|z|_v + `φ_{1,v}` is `µ_{2,v}-integrable` because `µ_{2,v}` has continuous potential (Layer 2 Local mutual energy and test functions; FRL Lemmas 2.4 and 4.3). At the places where φ₁ = φ₂ = 0 the term is ∫ log⁺ dλ_v = 0. The value at s = x₁, u = x₀: h₁(0) + h₂(∞) + Σ_v r_v [∫(log⁺|z| + φ₁) dµ₂ − `φ_{1,v}(0)`], and h₁(0) = Σ_v r_v `φ_{1,v}(0)` (The height of an adelic metric on O(1)), giving the formula.
 
-*Needs:* HeightsRationalPointsAndObstructions §5.17b for the global intersection comparison; [Curvature measures and semipositivity of an adelic metric on O(1)](#421-curvature-measures-and-semipositivity-of-an-adelic-metric-on-o1); [The height of an adelic metric on O(1)](#434-the-height-of-an-adelic-metric-on-o1); Layer 2, Local mutual energy and test functions.
+*Needs:* HeightsRationalPointsAndObstructions §5.17b for the global intersection comparison; [Curvature measures and semipositivity of an adelic metric on O(1)](#421-curvature-measures-and-semipositivity-of-an-adelic-metric-on-o1); [The height of an adelic metric on O(1)](#434-the-height-of-an-adelic-metric-on-o1); §2.5 Local mutual energy and test functions.
 
 ([demarco-krieger-ye-2020](#demarco-krieger-ye-2020), (2.9), p. 10 — Zhang's pairing written with two sections; [pst2012](#pst2012), §4.3, (18), p. 10 — The dynamical case; [pst2012](#pst2012), §1.4, (2), p. 3 — The identification with Zhang's intersection product.)
 
@@ -5997,7 +6085,7 @@ For semipositive adelic metrics φ₁, φ₂ on O(1) over K with curvatures µ�
 
 ∫ log⁺|z|_v `dµ_{2,v}` = −(λ_v, `µ_{2,v})_v` (Fubini for the energy, Layer 2 Local mutual energy and test functions, with the potential log⁺ of λ_v). `φ_{1,v}` − `φ_{1,v}(∞)` is the potential of `µ_{1,v}` − λ_v normalised at ∞ (Curvature measures and semipositivity of an adelic metric on O(1)), so ∫ `(φ_{1,v}` − `φ_{1,v}(∞))` `dµ_{2,v}` = `−(µ_{1,v}` − λ_v, `µ_{2,v})_v.` Add: the integrand integrates to `φ_{1,v}(∞)` − `(µ_{1,v},` `µ_{2,v})_v;` the result is symmetric because (·,·)_v is symmetric.
 
-*Needs:* [The Arakelov–Zhang pairing of adelic metrics on O(1)](#439-the-arakelovzhang-pairing-of-adelic-metrics-on-o1); [Curvature measures and semipositivity of an adelic metric on O(1)](#421-curvature-measures-and-semipositivity-of-an-adelic-metric-on-o1); Layer 2, Local mutual energy and test functions.
+*Needs:* [The Arakelov–Zhang pairing of adelic metrics on O(1)](#439-the-arakelovzhang-pairing-of-adelic-metrics-on-o1); [Curvature measures and semipositivity of an adelic metric on O(1)](#421-curvature-measures-and-semipositivity-of-an-adelic-metric-on-o1); §2.5 Local mutual energy and test functions.
 
 ([demarco-krieger-ye-2020](#demarco-krieger-ye-2020), (2.10), p. 11 — The one-section form of the pairing; [fili2017](#fili2017), Proposition 7, (13), p. 7 — The energy form of the pairing; [pst2012](#pst2012), §3.8, (10), p. 7 — Symmetry.)
 
@@ -6198,7 +6286,7 @@ For adelic measures ρ, σ over K, ⟨ρ, σ⟩ ≥ 0, with equality if and only
 
 At each place ρ_v − σ_v belongs to X_v by §2.5’s difference-membership result, so (ρ_v − σ_v, ρ_v − σ_v)_v ≥ 0 with equality iff ρ_v = σ_v (Layer 2 Local mutual energy and test functions; FRL Propositions 2.6 and 4.5); the weights r_v are positive. For metrics use For normalised metrics the Arakelov–Zhang pairing is the mutual-energy distance; equal curvatures and vanishing self-pairings give φ₁ − φ₂ = c with Σ_v r_v c_v = 0 (A semipositive metric is the normalised metric of its curvature up to constants), hence equal heights (the twist law for the height).
 
-*Needs:* [The Arakelov–Zhang pairing of adelic measures (mutual-energy distance)](#430-the-arakelovzhang-pairing-of-adelic-measures-mutual-energy-distance); [For normalised metrics the Arakelov–Zhang pairing is the mutual-energy distance](#451-for-normalised-metrics-the-arakelovzhang-pairing-is-the-mutual-energy-distance); [A semipositive metric is the normalised metric of its curvature up to constants](#448-a-semipositive-metric-is-the-normalised-metric-of-its-curvature-up-to-constants); Layer 2, Local mutual energy and test functions.
+*Needs:* [The Arakelov–Zhang pairing of adelic measures (mutual-energy distance)](#430-the-arakelovzhang-pairing-of-adelic-measures-mutual-energy-distance); [For normalised metrics the Arakelov–Zhang pairing is the mutual-energy distance](#451-for-normalised-metrics-the-arakelovzhang-pairing-is-the-mutual-energy-distance); [A semipositive metric is the normalised metric of its curvature up to constants](#448-a-semipositive-metric-is-the-normalised-metric-of-its-curvature-up-to-constants); §2.5 Local mutual energy and test functions.
 
 ([fili2017](#fili2017), Proposition 6, p. 7 — The statement; [demarco-krieger-ye-2020](#demarco-krieger-ye-2020), Proposition 2.2, p. 11 — The local statement; [favre-rivera-letelier-2006](#favre-rivera-letelier-2006), Proposition 2.6, p. 15 — Local nondegeneracy at an infinite place (Proposition 4.5 at finite places).)
 
@@ -6212,7 +6300,7 @@ Let ρ, σ be adelic measures over K and (F_n) finite Galois-stable subsets of P
 
 Expand h_σ(F_n) = ½Σ_v r_v [(σ, σ) − 2(σ − ρ, [F_n]) − 2(ρ, [F_n]) + ([F_n], [F_n])]_v. Σ_v r_v ([F_n], [F_n])_v = 0 (Product formula for the energy of a Galois-stable finite set), and from h_ρ(F_n) → 0, Σ_v 2r_v(ρ, [F_n])_v → Σ_v r_v (ρ, ρ)_v. σ_v − ρ_v vanishes outside the finite set N(ρ) ∪ N(σ), belongs to X_v by §2.5’s difference-membership result and has a continuous potential G_v; (σ − ρ, [F_n])_v = −∫ G_v d[F_n]_v → −∫ G_v dρ_v = (σ − ρ, ρ)_v by Equidistribution of small points for adelic measures on P¹ and the Fubini formula (Layer 2 Local mutual energy and test functions). Combine: h_σ(F_n) → ½Σ_v r_v [(σ,σ) − 2(σ − ρ, ρ) − (ρ, ρ)] = ½Σ_v r_v (σ − ρ, σ − ρ) = ⟨ρ, σ⟩. The metric version follows from The normalised metric of ρ has height h_ρ and For normalised metrics the Arakelov–Zhang pairing is the mutual-energy distance.
 
-*Needs:* [Equidistribution of small points for adelic measures on P¹](#442-equidistribution-of-small-points-for-adelic-measures-on-p¹); [Product formula for the energy of a Galois-stable finite set](#416-product-formula-for-the-energy-of-a-galois-stable-finite-set); [The Arakelov–Zhang pairing of adelic measures (mutual-energy distance)](#430-the-arakelovzhang-pairing-of-adelic-measures-mutual-energy-distance); [The normalised metric of ρ has height h_ρ](#438-the-normalised-metric-of-ρ-has-height-h_ρ); [For normalised metrics the Arakelov–Zhang pairing is the mutual-energy distance](#451-for-normalised-metrics-the-arakelovzhang-pairing-is-the-mutual-energy-distance); Layer 2, Local mutual energy and test functions.
+*Needs:* [Equidistribution of small points for adelic measures on P¹](#442-equidistribution-of-small-points-for-adelic-measures-on-p¹); [Product formula for the energy of a Galois-stable finite set](#416-product-formula-for-the-energy-of-a-galois-stable-finite-set); [The Arakelov–Zhang pairing of adelic measures (mutual-energy distance)](#430-the-arakelovzhang-pairing-of-adelic-measures-mutual-energy-distance); [The normalised metric of ρ has height h_ρ](#438-the-normalised-metric-of-ρ-has-height-h_ρ); [For normalised metrics the Arakelov–Zhang pairing is the mutual-energy distance](#451-for-normalised-metrics-the-arakelovzhang-pairing-is-the-mutual-energy-distance); §2.5 Local mutual energy and test functions.
 
 ([fili2017](#fili2017), Theorem 9, p. 8 — The statement; [demarco-krieger-ye-2020](#demarco-krieger-ye-2020), (1.3), p. 3 — The metric version; [pst2012](#pst2012), Theorem 1, p. 1 — The dynamical case.)
 
@@ -6302,7 +6390,7 @@ Adelic measures over K.
 
 At each place, use X_v={ν : ν is a finite signed Radon measure, ν(P¹_v^an)=0 and |ν| has continuous potential}, the real vector space of §2.5. Its difference-membership result gives ρ_v−σ_v∈X_v. The pairing (·,·)_v is a symmetric positive-definite bilinear form on X_v (Layer 2 Local mutual energy and test functions); ‖ν‖_v := (ν, `ν)_v^{1/2}` is a norm on X_v. On the finitely supported families ν = (ν_v) ∈ ⊕_v X_v, ‖ν‖ := (½ Σ_v r_v `‖ν_v‖_v²)^{1/2}` is a norm (ℓ² sum of norms with positive weights), and d(ρ, σ) = ‖ρ − σ‖. The triangle inequality for ‖·‖ gives the claim; nondegeneracy is Nonnegativity and nondegeneracy of the Arakelov–Zhang pairing; the metric version is For normalised metrics the Arakelov–Zhang pairing is the mutual-energy distance.
 
-*Needs:* [Nonnegativity and nondegeneracy of the Arakelov–Zhang pairing](#456-nonnegativity-and-nondegeneracy-of-the-arakelovzhang-pairing); [The Arakelov–Zhang pairing of adelic measures (mutual-energy distance)](#430-the-arakelovzhang-pairing-of-adelic-measures-mutual-energy-distance); [For normalised metrics the Arakelov–Zhang pairing is the mutual-energy distance](#451-for-normalised-metrics-the-arakelovzhang-pairing-is-the-mutual-energy-distance); Layer 2, Local mutual energy and test functions.
+*Needs:* [Nonnegativity and nondegeneracy of the Arakelov–Zhang pairing](#456-nonnegativity-and-nondegeneracy-of-the-arakelovzhang-pairing); [The Arakelov–Zhang pairing of adelic measures (mutual-energy distance)](#430-the-arakelovzhang-pairing-of-adelic-measures-mutual-energy-distance); [For normalised metrics the Arakelov–Zhang pairing is the mutual-energy distance](#451-for-normalised-metrics-the-arakelovzhang-pairing-is-the-mutual-energy-distance); §2.5 Local mutual energy and test functions.
 
 ([fili2017](#fili2017), Theorem 1, pp. 1–2 — The statement; [fili2017](#fili2017), proof of Theorem 1, p. 10 — The key step; [demarco-krieger-ye-2020](#demarco-krieger-ye-2020), (7.3), p. 39 — The use in DKY.)
 
@@ -6442,7 +6530,7 @@ For power maps the canonical adelic measure agrees with the standard adelic meas
 
 ### Dependencies
 
-Layers 0–2; ComplexComparisonPartII §C−1.1 complex scheme analytification; TropicalAndBerkovichArithmetic §§0.21–0.22, 6.1–6.5 projective analytic carriers, local model measures and energy; AlgebraicModuliForArithmeticGeometry §§7.10.2, 7.4 common substrate and rigid comparison; Layer 2 The native analytic projective line/Layer 2 Nonarchimedean potential theory and local degrees/Layer 2 Local mutual energy and test functions local analytification, energies, metrics and measures; SchemeAndStackFoundations Layer 5 intersection degrees; HeightsRationalPointsAndObstructions §0.16 heights; HeightsRationalPointsAndObstructions §§5.17a–f for projective adelic foundations; §§4.1–4.1a for projective realizations, carrier transport, local curvature and density; §4.3 arithmetic Siu and §4.5 bifurcation theory for the general-variety and moduli endpoints.
+Layers 0–1; ComplexComparisonPartII §C−1.1 complex scheme analytification; TropicalAndBerkovichArithmetic §§0.21–0.22, 6.1–6.5 projective analytic carriers, local model measures and energy; AlgebraicModuliForArithmeticGeometry §§7.10.2, 7.4 common substrate and rigid comparison; §§2.2, 2.3, 2.4 and 2.5 (the native analytic projective line, nonarchimedean potential theory and local degrees, sphere Riesz measures and the normalized Laplacian, local mutual energy and test functions) for local analytification, energies, metrics and measures; §§2.12, 2.37, 2.42, 2.49, 2.53, 2.54, 2.63 and 2.69 (escape rates, local canonical heights and their sum) and §§2.66, 2.73, 2.74, 2.76, 2.77 and 2.81 (canonical measures) for the canonical adelic measures, metrics and energies of rational maps and for the potentials and fibre measures of the current T̂_f of §4.5; §2.14 (cycle multipliers) for periodic-point averages; SchemeAndStackFoundations Layer 5 intersection degrees; HeightsRationalPointsAndObstructions §0.16 heights; HeightsRationalPointsAndObstructions §§5.17a–f for projective adelic foundations; §§4.1–4.1a for projective realizations, carrier transport, local curvature and density; §4.3 arithmetic Siu and §4.5 bifurcation theory for the general-variety and moduli endpoints.
 
 ## Layer 5: Arboreal Galois representations
 
@@ -7152,6 +7240,78 @@ The subtree of `T^d_{n+1}` below the root letter a is {x : x_n = a}, identified 
 
 **Endpoint checks.** Aut(T²_2) ≅ C_2 ≀ C_2, the dihedral group of order 8 (the Sylow 2-subgroup of S_4). Aut(T^d_1) ≅ S_d.
 
+### 5.36a Bisets
+
+For groups G and H, a (G, H)-biset is a type B with a left action of G (Mathlib `MulAction G B`) and a right action of H (`MulAction Hᵐᵒᵖ B`, written b·h) that commute: (g·b)·h = g·(b·h) (`SMulCommClass G Hᵐᵒᵖ B`). A G-biset is a (G, G)-biset. No finiteness, freeness or faithfulness is assumed. A morphism of (G, H)-bisets is a map commuting with both actions, and an isomorphism is a bijective morphism. The right action is free when b·h = b only for h = 1 (Mathlib `IsCancelSMul Hᵐᵒᵖ B`). A basis of B is a subset X ⊆ B meeting every right H-orbit (`MulAction.orbitRel Hᵐᵒᵖ B`) in exactly one point. When the right action is free, every b ∈ B is x·h for a unique pair (x, h) ∈ X × H, so (x, h) ↦ x·h is a bijection X × H → B of right H-sets. A G-biset is also called a permutational G-bimodule; a covering G-biset is a G-biset whose right action is free with finitely many orbits, and each of its bases has as many elements as there are right orbits. The regular G-biset is G with left and right multiplication.
+
+*Needs:* Mathlib `MulAction`, `MulOpposite`, `SMulCommClass`, `IsCancelSMul`, `MulAction.orbitRel`.
+
+([bartholdi-dudko-2015](#bartholdi-dudko-2015), §2, Definition 2.1, p. 3, and Definition 2.2, p. 4 (arXiv v1) — Bisets, left-free and right-free bisets, and morphisms of bisets; §2.5, p. 7 — Bases of a left-free biset, the mirror image of the bases of right orbits here; [grigorchuk-nekrashevych-2007](#grigorchuk-nekrashevych-2007), Proposition 2.1, p. 6 (arXiv v2) — The name permutational G-bimodule.)
+
+Prove the following basic API.
+
+- The predicates (biset, free right action, basis, covering G-biset), morphisms, the identity and composition.
+- Bases exist; for a free right action and a basis X, the map b ↦ (x, h) with b = x·h is the inverse of the bijection X × H → B, and it is equivariant for right multiplication on H.
+- For a basis X and any family (h_x) in H, {x·h_x : x ∈ X} is a basis; every basis of a covering biset has as many elements as there are right orbits.
+- For a (G, H)-biset B and homomorphisms G′ → G and H′ → H, restriction of the actions gives a (G′, H′)-biset.
+
+**Checks.**
+
+- The regular G-biset has free right action with basis {1}; every singleton {g} is also a basis.
+- For a set X, a group H, an action of G on X by permutations x ↦ g(x) and a map c : G × X → H with c(1, x) = 1 and c(g₁g₂, x) = c(g₁, g₂(x))·c(g₂, x), the rules g·(x, h) = (g(x), c(g, x)h) and (x, h)·k = (x, hk) make X × H a (G, H)-biset with free right action and basis X × {1}; the cocycle identity is exactly what the left action law requires.
+- On a singleton {∗} with the trivial right action of a nontrivial H, {∗} meets the only orbit once, but ∗ = ∗·h for every h: unique factorization needs a free right action.
+- For a nonabelian G, left multiplication g·b = gb and the right action b·h = h⁻¹b are both actions on G but do not commute: at b = 1, (g·1)·h = h⁻¹g and g·(1·h) = gh⁻¹ differ when g and h do not commute. So these two actions do not form a biset.
+
+### 5.36b Tensor products of bisets
+
+For a (G, H)-biset B and an (H, K)-biset C, the tensor product B ⊗_H C is Tau Ceti's balanced product `TauCeti.BalancedProduct H B C`, the quotient of B × C by the orbit relation `MulAction.orbitRel H (B × C)` of the diagonal action of H, where H acts on B by h ⋆ b = b·h⁻¹, the right action composed with Mathlib's `MulEquiv.inv'` H : H ≃* Hᵐᵒᵖ (`MulAction.compHom`), and on C by its left action: h ⋆ (b, c) = (b·h⁻¹, h·c). This action of H on B is carried by a type synonym of B, as Tau Ceti's `Subgroup.RightTranslation` carries h • g = g·h⁻¹ on a group for a subgroup and `TauCeti.LeftToRightAction` carries, in the other direction, the right action of a left action: on B itself an instance `MulAction H B` would clash with the left action when H = G. Write [b, c] for the class of (b, c) (`TauCeti.BalancedProduct.mk`). Then [b, c] = [b′, c′] exactly when b = b′·h⁻¹ and c = h·c′ for some h ∈ H (`TauCeti.BalancedProduct.mk_eq_mk_iff`), and [b·h, c] = [b, h·c] (`TauCeti.BalancedProduct.mk_smul_left`), so B ⊗_H C is the quotient of B × C by the equivalence generated by (b·h, c) ∼ (b, h·c). It is a (G, K)-biset by g·[b, c]·k = [g·b, c·k]. For a G-biset B, the tensor powers are B^⊗0 = G, the regular G-biset (§5.36a), and B^⊗(n+1) = B ⊗_G B^⊗n.
+
+*Needs:* §5.36a; Mathlib `MulAction.orbitRel`, `Quotient`, `MulAction.compHom`, `MulEquiv.inv'`; Tau Ceti `TauCeti.BalancedProduct`, `TauCeti.BalancedProduct.mk`, `TauCeti.BalancedProduct.mk_eq_mk_iff`, `TauCeti.BalancedProduct.mk_smul_left`, `TauCeti.BalancedProduct.mapRight`, `TauCeti.BalancedProduct.mapRight_id`, `TauCeti.BalancedProduct.mapRight_comp`, `TauCeti.BalancedProduct.equivSelf`.
+
+([bartholdi-dudko-2015](#bartholdi-dudko-2015), §2.2, p. 5 (arXiv v1) — The product B ⊗_G C of an H-G-biset and a G-F-biset, the quotient of B × C by (b·g, c) ∼ (b, g·c).)
+
+Prove the following basic API. The quotient, its classes, the maps induced on the second factor and the bijection B ⊗_H H ≅ B are Tau Ceti's; the rest is not in the library in this generality, and for B a group with the right translations of a subgroup H Tau Ceti has the left action (`TauCeti.BalancedProduct.smul_mk_toRightTranslation`).
+
+- The left action g·[b, c] = [g·b, c] is well defined, since g·(b·h⁻¹) = (g·b)·h⁻¹, and commutes with the right action [b, c]·k = [b, c·k], which is `TauCeti.BalancedProduct.mapRight` of the map c ↦ c·k, equivariant for the left action of H because the two actions on C commute; its action laws come from `TauCeti.BalancedProduct.mapRight_id` and `TauCeti.BalancedProduct.mapRight_comp`.
+- Functoriality: a morphism φ : C → C′ of (H, K)-bisets induces [b, c] ↦ [b, φ(c)], which is `mapRight` φ, functorial by `mapRight_id` and `mapRight_comp`, and a morphism of (G, K)-bisets; a morphism ψ : B → B′ of (G, H)-bisets induces [b, c] ↦ [ψ(b), c], a morphism of (G, K)-bisets, functorially.
+- Unit isomorphisms: `TauCeti.BalancedProduct.equivSelf`, for the regular H-biset H with its left multiplication as the action on labels, is the bijection B ⊗_H H ≅ B, [b, h] ↦ h⁻¹ ⋆ b = b·h, with inverse b ↦ [b, 1]; prove that it is an isomorphism of (G, H)-bisets. G ⊗_G B ≅ B, [g, b] ↦ g·b, with inverse b ↦ [1, b], is an isomorphism of (G, H)-bisets.
+- Associativity: [[b, c], d] ↦ [b, [c, d]] is a well-defined isomorphism (B ⊗_H C) ⊗_K D ≅ B ⊗_H (C ⊗_K D) of bisets, natural in the three factors.
+- If the right actions on B and C are free with bases X and Y, the right action on B ⊗_H C is free with basis {[x, y] : x ∈ X, y ∈ Y}, in bijection with X × Y: [x·h, c] = [x, h·c] = [x, y·k] = [x, y]·k with h·c = y·k. For a covering G-biset B with basis X, B^⊗n is a covering G-biset with basis Xⁿ, the word x₁x₂⋯x_n being [x₁, [x₂, …, [x_n, 1]…]] and the empty word 1 ∈ G.
+
+**Checks.**
+
+- The map [g, b] ↦ g·b respects the relation, since (gh, b) and (g, h·b) both go to ghb.
+- For the regular G-biset, `TauCeti.BalancedProduct.equivSelf` identifies G ⊗_G G with G by [a, g] ↦ a·g, which has one right orbit, while G × G with right multiplication on the second factor has a right orbit {a} × G for every a ∈ G: the balancing relation is needed.
+- The inverse in h ⋆ b = b·h⁻¹ is needed. In G ⊗_G G, `TauCeti.BalancedProduct.mk_eq_mk_iff` gives [a, g] = [a′, g′] exactly when ag = a′g′ (take h = g·g′⁻¹). For a nonabelian G, b ↦ b·h is no left action; for an abelian G it is one, and the orbit relation of (b, c) ↦ (b·h, h·c) has the fibres of (b, c) ↦ b⁻¹c as classes. For G cyclic of order 3 generated by t, [t, 1] = [1, t], with h = t², while t⁻¹·1 = t² ≠ t = 1⁻¹·t.
+- If B and C are covering G-bisets with d and e right orbits, B ⊗_G C has de right orbits, and B^⊗n has dⁿ.
+
+### 5.36c Self-similar groups
+
+A self-similar group is a pair (G, B) of a group G and a covering G-biset B (§5.36a). Fix a basis X of B and identify the words x₁x₂⋯x_n ∈ Xⁿ with the basis of B^⊗n of §5.36b. For g ∈ G and v ∈ Xⁿ, unique factorization gives g·v = u·h in B^⊗n with u ∈ Xⁿ and h ∈ G; write g(v) = u and g|_v = h, the section (restriction) of g at v. Let T(X) be the level tower (§5.1) with levels Xⁿ and parent map deleting the last letter x_n. For a bijection e : X ≃ Fin d, T(X) is isomorphic to T^d (§5.9) by sending x₁⋯x_n to the tuple whose letter at index n − 1 − i is e(x_(i+1)): the first letter x₁ is read next to the root.
+
+The maps v ↦ g(v) form an action of G on T(X) by tree automorphisms, the associated action, a homomorphism G → Aut(T(X)) (§5.10). For a letter x and words v, w it satisfies g(xw) = g(x)·g|_x(w), g|_(xw) = (g|_x)|_w, (gh)|_v = g|_(h(v))·h|_v and 1|_v = 1. The wreath recursion of (G, B) in the basis X is the map g ↦ (σ_g, (g|_x)_(x ∈ X)), where σ_g ∈ Perm(X) is the permutation x ↦ g(x) of the letters. By the cocycle rule at letters it is a homomorphism from G to the wreath product Perm(X) ⋉ G^X, the group of pairs (σ, (a_x)_(x ∈ X)) with σ ∈ Perm(X), a_x ∈ G and the product (σ, (a_x))·(τ, (b_x)) = (στ, (a_(τ(x))·b_x)_(x ∈ X)), whose components are indexed by the letters they start from; (σ, (a_x)) ↦ ((a_(σ⁻¹(y)))_(y ∈ X), σ) is an isomorphism onto `TauCeti.WreathProduct G X`, whose components are indexed by the letters they lead to, as in §5.36. The pair (G, B) is faithful when the homomorphism G → Aut(T(X)) is injective; it need not be. A second basis X′ gives a conjugate action: the map v ↦ v′, where v′ ∈ X′ⁿ is the basis element with v ∈ v′·G, is an isomorphism T(X) ≅ T(X′) intertwining the two actions. So the kernel of the associated action does not depend on the basis, and the quotient of G by it is the faithful quotient of (G, B).
+
+In the classical form, for a finite set X, a subgroup G ≤ Aut(T(X)) has sections σ|_x ∈ Aut(T(X)) for σ ∈ G and letters x, defined by σ(xw) = σ(x)·σ|_x(w); G is self-similar when σ|_x ∈ G for all σ ∈ G and x ∈ X. Then X × G with g·(x, h) = (g(x), g|_x·h) and (x, h)·k = (x, hk) is a covering G-biset (§5.36a) with basis X × {1}, whose associated action is the inclusion of G; conversely the image of a faithful self-similar group (G, B) is a self-similar subgroup of Aut(T(X)). For X = Fin d, the truncation of σ|_x to level n is the component τ_(π(x)) of the truncation of σ to level n + 1 under §5.36, where π is the permutation of the letters induced by σ: §5.36 indexes the local automorphisms by the subtree they map onto, sections by the letter they start from.
+
+*Needs:* §§5.1, 5.9, 5.10, 5.15, 5.36, 5.36a, 5.36b; Tau Ceti `TauCeti.WreathProduct`.
+
+([grigorchuk-nekrashevych-2007](#grigorchuk-nekrashevych-2007), §2, Definition 2.1 and the rules for restrictions, p. 5, and Proposition 2.1, p. 6 (arXiv v2) — Self-similar groups as faithful actions on the word tree, restrictions with g(vw) = g(v)·g|_v(w) and (gh)|_v = g|_(h(v))·h|_v, and the permutational bimodule X·G; [bartholdi-dudko-2015](#bartholdi-dudko-2015), §2.5, p. 7 (arXiv v1) — The wreath map of a biset in a basis, a homomorphism to a permutational wreath product, with the roles of the two actions exchanged.)
+
+Prove the following basic API.
+
+- g(v) and g|_v from unique factorization in B^⊗n; the associated action as a homomorphism G → Aut(T(X)).
+- The recursion g(xw) = g(x)·g|_x(w) and g|_(xw) = (g|_x)|_w, from g·[x, w] = [g(x)·g|_x, w] = [g(x), g|_x·w]; the cocycle rule (gh)|_v = g|_(h(v))·h|_v and 1|_v = 1.
+- The wreath recursion in a basis X as a homomorphism to Perm(X) ⋉ G^X, and its composite with the isomorphism onto `TauCeti.WreathProduct G X`, g ↦ ((g|_(σ_g⁻¹(y)))_(y ∈ X), σ_g).
+- The conjugacy of the actions given by two bases; the faithful quotient does not depend on the basis.
+- The biset X × G of a self-similar subgroup G ≤ Aut(T(X)), and the correspondence between faithful self-similar groups and self-similar subgroups.
+- The comparison of sections with the components of §5.36 for X = Fin d.
+
+**Checks.**
+
+- For the regular G-biset with basis {1} there is one letter, g·1 = 1·g gives g(1) = 1 and g|_1 = g, every level of T(X) has one vertex, and the associated action is trivial: for G ≠ 1 the pair is not faithful, and its faithful quotient is the trivial group.
+- The binary adding machine: G = ⟨a⟩ infinite cyclic, X = {0, 1} and B = X × G with a·(0, h) = (1, h) and a·(1, h) = (0, ah). Then a|_0 = 1, a|_1 = a, a(0w) = 1w and a(1w) = 0·a(w). On Xⁿ, a adds 1 modulo 2ⁿ to Σ x_i·2^(i−1), so it acts on level n as a cycle of length 2ⁿ and the associated action is faithful. The cocycle rule gives (a²)|_0 = a|_1·a|_0 = a and (a²)|_1 = a|_0·a|_1 = a, and indeed a²(0w) = 0·a(w) and a²(1w) = 1·a(w). The wreath recursion sends a to (π, (1, a)), π the transposition of {0, 1}, and the product rule gives (π, (1, a))·(π, (1, a)) = (1, (a, a)), with components a_(π(0))·b_0 = a·1 and a_(π(1))·b_1 = 1·a: the wreath recursion of a², with σ_(a²) = 1 since a² fixes both letters. The faithful quotient is G itself.
+- For the same a at level 2 of T² under §5.36, π is the transposition and (τ₀, τ₁) = (the transposition, 1), the reverse of the sections (a|_0, a|_1) = (1, a) restricted to level 1: the word 10 goes to 01, its root letter 1 to π(1) = 0 and its remaining letter 0 to τ₀(0) = 1. Indexing the components by source letters would send 10 to 00.
+
 ### 5.37 The fields K_n = `K(f^{-n}(α))` and K_∞
 
 For a field K, f ∈ K[x] and α ∈ K, K_n = preimageField K f α n is the intermediate field of K^sep/K generated by the roots of fⁿ(x) − α in K^sep, and K_∞ = ⨆_n K_n. If fⁿ − α is separable, K_n is a splitting field of fⁿ − α over K, finite and Galois, and its fixing subgroup in Gal(K^sep/K) is the kernel of the action on level n. Under separability for all n (and deg f ≥ 1), K_n ⊆ `K_{n+1}` and [`K_{n+1}` : K_n] ≤ `(d!)^{dⁿ}.`
@@ -7641,7 +7801,7 @@ The x²+1 example checks surjectivity at every finite preimage level. The postcr
 
 ### Dependencies
 
-Layer 0 and native polynomial, Galois and Krull-topology APIs; ModularCurves §0D finite étale Galois actions; NumberFieldArithmetic Layer 3; AlgebraicCurves Layers 6–8; IG.2 Hilbert irreducibility.
+Layer 0 and native polynomial, Galois, group-action and Krull-topology APIs; ModularCurves §0D finite étale Galois actions; NumberFieldArithmetic Layer 3; AlgebraicCurves Layers 6–8; IG.2 Hilbert irreducibility.
 
 ## Layer 6: Families, specialization and orbit intersections
 
@@ -7649,7 +7809,7 @@ Layer 0 and native polynomial, Galois and Krull-topology APIs; ModularCurves §0
 
 On the hybrid projective line with 0<r<1 and reference bundle L=O(1), compare Favre's finite-level model functions with the rescaled evaluations of the exact TropicalAndBerkovichArithmetic §0.23 contract. For a regular admissible datum consisting of a dominating SNC model, a positive tensor power of the reference ample bundle, a vertical divisor D and finitely many holomorphic sections generating p*L^d⊗O(D) near the closed parameter disc, regard the sections as meromorphic sections of L^d and define the model potential by the logarithm of the maximum of their norms in the fixed reference metric. Prove that its rescaling by log r/log|t| extends continuously, with central values given by the same nonarchimedean section evaluations. For positive rational q,q′ with q deg(F)=q′ deg(F′), the differences qΦ_F−q′Φ_F′ of these hybrid model functions are uniformly dense in the continuous real functions on the compact hybrid space (Favre, Theorems 2.10 and 2.12, pp.15–17).
 
-Prove the fibre curvature comparison for uniform admissible potentials: when normalized regular model potentials Φ_Fm/d_m with d_m→∞ converge uniformly on the hybrid space, their positive fibre curvature measures, normalized by d_m and with the reference curvature included, converge in each fibre against every continuous test function, independently of the approximants. At t≠0 their curvature is ω_FS+Δ_t(φ_Fm/d_m), using the unrescaled model potential φ_Fm; centrally it is δ_G+Δ₀((Φ_Fm/d_m)|₀), using the central hybrid restriction. In particular the limiting complex-fibre measures converge as t→0 to the central nonarchimedean curvature measure. These normalized measures have mass deg L=1. Require the positivity, fixed cohomology class and uniform model approximation in Favre Theorem 4.2; uniform limits of arbitrary signed Laplacians are not covered (Favre, Theorem 4.2, pp.26–27). These model-function and curvature comparisons are additional to the supplied topology and feed §§6.12 and 6.42.
+Prove the fibre curvature comparison for uniform admissible potentials: when normalized regular model potentials Φ_Fm/d_m with d_m→∞ converge uniformly on the hybrid space, their positive fibre curvature measures, normalized by d_m and with the reference curvature included, converge in each fibre against every continuous test function, independently of the approximants. At t≠0 their curvature is ω_FS+Δ_t(φ_Fm/d_m), using the unrescaled model potential φ_Fm; centrally it is δ_G+Δ₀((Φ_Fm/d_m)|₀), using the central hybrid restriction. In particular the limiting complex-fibre measures converge as t→0 to the central nonarchimedean curvature measure. These normalized measures have mass deg L=1. Require the positivity, fixed cohomology class and uniform model approximation in Favre Theorem 4.2; uniform limits of arbitrary signed Laplacians are not covered (Favre, Theorem 4.2, pp.26–27). These model-function and curvature comparisons, with the positivity/uniform-limit argument, are additional to the supplied topology and feed §§6.12 and 6.42.
 
 For k₀=ℂ((T)), |T|=r, let C₀ be its completed algebraic closure and π:P¹ᵃⁿ_C₀→P¹ᵃⁿ_k₀ the continuous scalar-restriction projection from the supplier's scalar-extension comparison. Prove the dynamical base-change comparison for every degree-d≥2 rational map f/k₀ and nonvanishing homogeneous lift F: the normalized escape potential over C₀ is g_F,k₀∘π, π_*μ_f,C₀=μ_f,k₀, and ∫u dμ_f,k₀=∫(u∘π)dμ_f,C₀ for every continuous real u. The central potential and curvature are computed by the same homogeneous polynomials over k₀, as in Favre §4.3, pp.29–31; compare their finite-level normalized pullbacks and pass through uniform potential limits. This identifies the central measure in §6.42 with the algebraically closed-field equilibrium construction of §2.73, independently of the chosen completed algebraic closure. No inverse to π is required.
 
@@ -7665,7 +7825,7 @@ The comparison API respects common model refinements, tensor-power denominators,
 - The two evaluation points ±√T over C₀ are distinct, but both restrict to the same seminorm on k₀[z]. Thus π is not injective and cannot be substituted for h_K. Their |z|-values are both r^(1/2).
 - On a nonclassical segment [0,1], retracted φ_k(s)=sin(kπs)/(kπ) has sup norm ≤1/(kπ)→0, but its Laplacian total variation is 2k+2, including the two endpoint atoms. The curvature comparison requires positive model approximants in a fixed class.
 
-*Needs:* TropicalAndBerkovichArithmetic §§0.22–0.23 analytification, scalar extension and hybrid topology, §§6.1–6.4 finite-place model metrics and measures; §§2.2–2.5 rational-map analytic and curvature adapters, §2.73 equilibrium measure; TropicalAndBerkovichArithmetic §0.23 SNC-model comparison; SchemeAndStackFoundations §§0.3, 2.6 projective charts and section data. The model-function comparison and positivity/uniform-limit argument precede §6.12; the dynamical measure identification also uses §2.73.
+*Needs:* TropicalAndBerkovichArithmetic §§0.22–0.23 analytification, scalar extension and hybrid topology, §§6.1–6.4 finite-place model metrics and measures; §§2.2–2.5 rational-map analytic and curvature adapters, §2.73 equilibrium measure; TropicalAndBerkovichArithmetic §0.23 SNC-model comparison; SchemeAndStackFoundations §§0.3, 2.6 projective charts and section data. The dynamical measure identification also uses §2.73.
 
 ### 6.3 The Lattès map of multiplication by n on a Weierstrass curve
 
@@ -10221,6 +10381,20 @@ potential theory and Galois theory are consumed through the contracts in the ind
   bielliptic genus-2 application, are outside this roadmap.
   ArithmeticDynamicsPartII is the roadmap of Markoff dynamics over finite fields;
   it does not continue this bifurcation material.
+- The following notions of one-variable dynamics belong here: attracting,
+  superattracting, indifferent and repelling cycles at an absolute value (§2.23a); Fatou components
+  and wandering domains, with the escaping, bounded-orbit and bungee sets of an
+  entire function (§2.28a); quadratic-like maps with their β-fixed points, their
+  renormalizations, primitive, satellite or crossed, and infinitely renormalizable
+  maps (§2.28b). Bisets of arbitrary groups (§5.36a), their tensor products
+  (§5.36b, Tau Ceti's balanced products with their biset structure) and
+  self-similar groups acting on the word tree T(X), with their
+  sections, wreath recursions and faithful quotients (§5.36c), belong here too.
+  The corresponding notions of topological dynamics belong elsewhere: Lyapunov
+  stability of a point to PoincareBendixson §2.8, topologically attracting
+  periodic orbits (sinks) to PoincareBendixson §2.9, the periodic discs of
+  embeddings of the disc to PoincareBendixson §2.10, and wandering open sets to
+  MathematicalBilliards §4.5.
 
 Uniform boundedness, dynamical Lehmer and unrestricted dynamical Mordell–Lang
 are conjectural statements, used only under explicitly stated hypotheses. The
@@ -10334,15 +10508,17 @@ Mordell–Weil certificates for two genus-2 Jacobians: (a) for C₀(5): y² = x�
 
 Consume EffectiveDiophantineMethods §3.26 with its explicit arithmetic-data hypotheses. For E11: y² + y = x³ − x² the supplied torsion subgroup is {O, (0, 0), (0, −1), (1, 0), (1, −1)} ≅ ℤ/5; the additional premise rank E11(ℚ)=0 makes this the complete list E11(ℚ). This rank premise is independent of rank J(C₁(3₂))(ℚ)≤1. The other complete lists are: E15: y² + xy + y = x³ + x² has {O, (0, 0), (−1, 0), (0, −1)}; E17: y² + xy + y = x³ − x² − x has {O, (0, 0), (1, −1), (0, −1)}; E24: y² = x³ − x² + x has {O, (0, 0), (1, 1), (1, −1)}; E40: y² = x³ − 2x + 1 has {O, (0, ±1), (1, 0)}; Morton's Y² = 4X³ − 11X² + 8X has exactly the points ∞, (0, 0), (1, ±1), (2, ±2); for these five models consume the rank-zero and torsion conclusions under the supplier’s stated descent and reduction-data hypotheses. E11’s separate rank datum is retained by §§3.84–3.85, 3.89 and the bound in §3.14; §3.88 uses only the Morton model.
 
-### From TauCetiRoadmap.EffectiveDiophantineMethods — declared gaps (genus-2 modular point lists)
+### From TauCetiRoadmap.EffectiveDiophantineMethods — §§3.30–3.31
 
-EffectiveDiophantineMethods Layer 3 states complete rational-point lists for the elliptic curves of §3.26 and the genus-2 curves C₀(5) and C₁(3₂) of §§3.27–3.28, but not for the three genus-2 modular curves that the quadratic cycle and type reductions above require. Each is a single complete point list on an explicit model; the descent and torsion computation that certify it belong to the supplier.
+Consume EffectiveDiophantineMethods §3.30 and §3.31 under the explicit arithmetic-data hypotheses stated there, as its §3.26 and §3.27 are consumed above. Their rank bound rank J(ℚ) ≤ 0 is an algebraic descent bound from the x − T descent of its §3.23 on supplied tables, a datum in the sense of its §3.21, which admits no bound resting on an unproved hypothesis; the rank-one bound of its §3.27, which §3.58 above uses, is of the same kind. §§3.57 and 3.77 above therefore carry no rank hypothesis, as §3.85 above says of the C₀(5) list, unlike the rank premises §3.85 keeps for E11, C₁(3₂) and X₀^dyn(6).
 
-What EffectiveDiophantineMethods must provide (gap:x1-16-rational-points): the rational points of the genus-2 curve v² = u(u² + 1)(1 + 2u − u²) over ℚ, a model of X₁(16), are exactly (0, 0), (±1, ±2) and the single point at infinity of its smooth projective model (Washington's determination, as used in Morton 1998, Proposition 3 and the proof of Theorem 4, printed p. 93). Consumed by §3.57.
+§3.30: the rational points of the genus-2 curve v² = u(u² + 1)(1 + 2u − u²) over ℚ, a model of X₁(16), are exactly (0, 0), (±1, ±2) and the single point at infinity of its smooth projective model (Washington's determination, as used in Morton 1998, Proposition 3 and the proof of Theorem 4, printed p. 93). Consumed by §3.57.
 
-What EffectiveDiophantineMethods must provide (gap:x1-13-rational-points): the rational points of the genus-2 curve y² = x⁶ + 2x⁵ + x⁴ + 2x³ + 6x² + 4x + 1 over ℚ, a model of X₁(13), are exactly (−1, ±1), (0, ±1) and the two points at infinity of its smooth projective model (Poonen 1995, proof of Theorem 2, p. 6: the six rational points of X₁(13) are its cusps). Consumed by §3.77.
+§3.31: the rational points of the genus-2 curve y² = x⁶ + 2x⁵ + 5x⁴ + 10x³ + 10x² + 4x + 1 over ℚ, a model of X₁(18), are exactly (−1, ±1), (0, ±1) and the two points at infinity of its smooth projective model (Poonen 1995, proof of Theorem 2, p. 6: the six rational points of X₁(18) are its cusps). Consumed by §3.77.
 
-What EffectiveDiophantineMethods must provide (gap:x1-18-rational-points): the rational points of the genus-2 curve y² = x⁶ + 2x⁵ + 5x⁴ + 10x³ + 10x² + 4x + 1 over ℚ, a model of X₁(18), are exactly (−1, ±1), (0, ±1) and the two points at infinity of its smooth projective model (Poonen 1995, proof of Theorem 2, p. 6: the six rational points of X₁(18) are its cusps). Consumed by §3.77.
+### From TauCetiRoadmap.EisensteinIdealAndRationalTorsion — §§8.1, 8.6
+
+Consume §8.6 with the model of §8.1: X₁(13)(ℚ) consists of its six rational cusps, which on the model y′² + (x³ + x² + 1)y′ = x² + x of §8.1, identified with X₁(13) over ℚ, are (0, 0), (0, −1), (−1, 0), (−1, −1) and the two points at infinity. The substitution y = 2y′ + x³ + x² + 1 carries this model to the genus-2 curve y² = x⁶ + 2x⁵ + x⁴ + 2x³ + 6x² + 4x + 1 and these cusps to (0, ±1), (−1, ±1) and the two points at infinity, so the rational points of that curve are exactly (−1, ±1), (0, ±1) and the two points at infinity of its smooth projective model (Poonen 1995, proof of Theorem 2, p. 6: the six rational points of X₁(13) are its cusps). Consumed by §3.77.
 
 ### From TauCetiRoadmap.EffectiveDiophantineMethods — Layer 3
 
@@ -10517,9 +10693,9 @@ Consume §1.1, the `Northcott` instances for `Projectivization.mulHeight` and `P
 
 Consume §6.37, `projectiveWeilHeight`, `projectivePowerMap`, their affine and infinity computation rules, the compositional iterate formula and `powerMapCanonicalHeight_eq`. The general rational-map constructor here retains arbitrary characteristic; its characteristic-zero projective action is this supplier's map. Its power-height and algebraic torsion tests are consumed as that section's computations.
 
-### From TauCetiRoadmap.PDE — Lane C
+### From TauCetiRoadmap.PDE — Layer 3, §§3.2–3.4
 
-Consume Lane C, targets 13–15, for the classical Euclidean harmonic and potential-theory input, with Mathlib’s Laplacian sign. The sphere distributional Laplacian, Riesz measures and logarithmic singularities are constructed in Layer 2 on the stated domain of potentials.
+Consume Layer 3, §§3.2–3.4 (C13–C15), for the classical Euclidean harmonic and potential-theory input, with Mathlib’s Laplacian sign. The sphere distributional Laplacian, Riesz measures and logarithmic singularities are constructed in Layer 2 on the stated domain of potentials.
 
 ### From Mathlib and Tau Ceti
 
@@ -10669,6 +10845,7 @@ interfaces used above. Their statements and ambient hypotheses govern every use.
 - **`IsAlgClosed.dvd_iff_roots_le_roots`** — divisibility of nonzero polynomials by comparison of root multisets Module: `Mathlib/FieldTheory/IsAlgClosed/Basic.lean`.
 - **`IsAlgClosed.lift`** — An algebraic extension embeds into an algebraically closed field. Module: `Mathlib/FieldTheory/IsAlgClosed/Basic.lean`.
 - **`IsAlgClosed.splits_domain`** — Every polynomial splits over an algebraically closed field. Module: `Mathlib/FieldTheory/IsAlgClosed/Basic.lean`.
+- **`IsCancelSMul`** — A scalar multiplication injective in each argument; for a group action, a free action; the free right actions of the bisets of §5.36a. Module: `Mathlib/Algebra/Group/Action/Defs.lean`.
 - **`IsClosed`** — Closed sets (Zariski-closed subsets of a scheme). Module: `Mathlib/Topology/Defs/Basic.lean`.
 - **`IsConj`** — Conjugacy in a monoid: a unit c with c a = b c. Module: `Mathlib/Algebra/Group/Conj.lean`.
 - **`IsDedekindDomain.HeightOneSpectrum.valuation`** — The adic valuation of a Dedekind domain at a height-one prime, extended to the fraction field (the places π of k(t)). Module: `Mathlib/RingTheory/DedekindDomain/AdicValuation.lean`.
@@ -10717,7 +10894,11 @@ interfaces used above. Their statements and ambient hypotheses govern every use.
 - **`Metric.cauchySeq_iff'`** — Cauchy criterion for sequences in a metric space. Module: `Mathlib/Topology/MetricSpace/Cauchy.lean`.
 - **`Module.finrank`** — Dimension of a vector space; field degrees [L : K]. Module: `Mathlib/LinearAlgebra/Dimension/Finrank.lean`.
 - **`Module.finrank_mul_finrank`** — Tower law for finrank. Module: `Mathlib/LinearAlgebra/Dimension/Free.lean`.
+- **`MulAction`** — An action of a monoid on a type; the left actions of the bisets of §5.36a, and through `MulOpposite` their right actions. Module: `Mathlib/Algebra/Group/Action/Defs.lean`.
+- **`MulAction.compHom`** — The action of N on α obtained from an action of M along a monoid homomorphism N → M; with `MulEquiv.inv'` it turns the right action of a biset into the left action h ⋆ b = b·h⁻¹ of §5.36b. Module: `Mathlib/Algebra/Group/Action/Hom.lean`.
 - **`MulAction.orbitRel`** — For a group acting on a type, the setoid of being in the same orbit; used for finite word quotients. Module: `Mathlib/GroupTheory/GroupAction/Defs.lean`.
+- **`MulEquiv.inv'`** — Inversion as an isomorphism G ≃* Gᵐᵒᵖ of a group with its opposite; used in §5.36b. Module: `Mathlib/Algebra/Group/Equiv/Opposite.lean`.
+- **`MulOpposite`** — The opposite Hᵐᵒᵖ of a monoid, whose actions are the right actions of H; used in §5.36a. Module: `Mathlib/Algebra/Opposites.lean`.
 - **`Multiset.esymm`** — Elementary symmetric functions of a multiset. Module: `Mathlib/RingTheory/MvPolynomial/Symmetric/Defs.lean`.
 - **`MvPolynomial`** — Multivariate polynomials (forms defining rational maps and curves in ℙ¹ × ℙ¹). Module: `Mathlib/Algebra/MvPolynomial/Basic.lean`.
 - **`MvPolynomial.IsHomogeneous`** — Homogeneous multivariate polynomials of a given degree. Module: `Mathlib/RingTheory/MvPolynomial/Homogeneous.lean`.
@@ -10891,6 +11072,7 @@ interfaces used above. Their statements and ambient hypotheses govern every use.
 - **`Real.posLog`** — log⁺ r = max 0 (log r). Module: `Mathlib/Analysis/SpecialFunctions/Log/PosLog.lean`.
 - **`RealRMK.integral_rieszMeasure`** — The representing measure integrates each compactly supported continuous real function to the value of the positive functional. Module: `Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Real.lean`.
 - **`RealRMK.rieszMeasure`** — Radon measure of a positive linear functional on compactly supported continuous real functions of a locally compact Hausdorff Borel space. Compact sphere continuous functions identify with this space. Module: `Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Real.lean`.
+- **`SMulCommClass`** — Two actions on one type that commute; the commuting left and right actions of a biset in §5.36a. Module: `Mathlib/Algebra/Group/Action/Defs.lean`.
 - **`SeparableClosure`** — The separable closure of a field inside its algebraic closure. Module: `Mathlib/FieldTheory/IsSepClosed.lean`.
 - **`Set.Finite`** — Finite sets (finitely many indices in a closed subset). Module: `Mathlib/Basic/Finite/Defs.lean`.
 - **`Set.Finite.subset`** — Subsets of finite sets are finite. Module: `Mathlib/Data/Set/Finite/Basic.lean`.
@@ -10974,6 +11156,7 @@ interfaces used above. Their statements and ambient hypotheses govern every use.
 - **`Polynomial.Monic.resultant_of_le`** — Tau Ceti's extension: formal degree of the second argument is irrelevant for monic first argument. Module: `TauCeti/RingTheory/Polynomial/Resultant/Basic.lean`.
 - **`Polynomial.resultant_C_sub_X_right`** — Tau Ceti's extension: Res(f, x − X) = f(x). Module: `TauCeti/RingTheory/Polynomial/Resultant/Basic.lean`.
 - **`TauCeti.AbsoluteGaloisGroup`** — Gal(SeparableClosure K/K), the absolute Galois group taken at the separable closure (an abbreviation). Module: `TauCeti/FieldTheory/Galois/AbsoluteGaloisGroup/Basic.lean`.
+- **`TauCeti.BalancedProduct`** — For a group H acting on the left on E and on A, the quotient of E × A by the orbits of the diagonal action, with its classes `TauCeti.BalancedProduct.mk`, `TauCeti.BalancedProduct.mk_eq_mk_iff` (two pairs have one class exactly when one is the image of the other by an element of H), `TauCeti.BalancedProduct.mk_smul_left`, the maps `TauCeti.BalancedProduct.mapRight` induced by equivariant maps of the second factor with `mapRight_id` and `mapRight_comp`, and `TauCeti.BalancedProduct.equivSelf` for the regular action on labels; the tensor products of bisets of §5.36b. Module: `TauCeti/Topology/Covering/BalancedProduct/Basic.lean`.
 - **`TauCeti.Isogeny.comp_fieldPullback`** — The function-field pullback of a composite isogeny is the composite of the pullbacks. Module: `TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/FunctionField.lean`.
 - **`TauCeti.Isogeny.fieldPullback_mulByIntIsogeny_X`** — The pullback of x along [n] is Φ_n(x)/ΨSq_n(x) in F(E). Module: `TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/MulByInt/Degree.lean`.
 - **`TauCeti.Isogeny.mulByIntIsogeny_comp_mulByIntIsogeny`** — [m] ∘ [n] = [mn] as isogenies. Module: `TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/MulByInt/Comp.lean`.
@@ -11419,7 +11602,7 @@ Joseph H. Silverman, *The space of rational maps on P¹*. Duke Math. J. 94 (1998
 
 ### bijl-2014
 
-Robert L. Benedetto, Patrick Ingram, Rafe Jones and Alon Levy, *Attracting cycles in p-adic dynamics and height bounds for post-critically finite maps*. Duke Math. J. 163 (2014), 2325–2356; cited version arXiv:1201.1605v4, Theorem 4.1 and its directional-degree hypotheses, used in §6.8 and the critical-height comparison.
+Robert L. Benedetto, Patrick Ingram, Rafe Jones and Alon Levy, *Attracting cycles in p-adic dynamics and height bounds for post-critically finite maps*. Duke Math. J. 163 (2014), 2325–2356; cited version arXiv:1201.1605v4, Theorem 4.1 and its directional-degree hypotheses, used in §6.8 and the critical-height comparison. Its §1, p. 2, gives the multiplier and the attracting cycles of §2.23a.
 
 [Source](https://arxiv.org/abs/1201.1605v4).
 
@@ -11434,3 +11617,39 @@ Laura DeMarco and Xander Faber, *Degenerations of complex dynamical systems*. Fo
 The Stacks Project, *Constructions*, §27.13, Lemma 27.13.1 (Tag 01NE), for morphisms to projective space via generating sections, used in §0.26. The Picard calculation is Divisors, Lemma 31.29.5 (Tag 0BXJ), and the section calculation is Cohomology of Schemes, Lemma 30.8.1 (Tag 01XT), used in §0.26.
 
 [Source](https://stacks.math.columbia.edu/tag/01ND).
+
+### milnor-dynamics-1990
+
+John Milnor, *Dynamics in one complex variable: introductory lectures*. Stony Brook IMS Preprint 1990/5; cited version arXiv:math/9201272v1, §3, for the cycle classes of §2.23a. Its pages are numbered by section (p. 3-4 is the fourth page of §3).
+
+[Source](https://arxiv.org/abs/math/9201272v1).
+
+### osborne-sixsmith-2015
+
+J. W. Osborne and D. J. Sixsmith, *On the set where the iterates of an entire function are neither escaping nor bounded*. Cited version arXiv:1503.08077v1 (2015), §1 and the Acknowledgment, for the escaping, bounded-orbit and bungee sets and the wandering domains of §2.28a.
+
+[Source](https://arxiv.org/abs/1503.08077v1).
+
+### douady-hubbard-1985
+
+Adrien Douady and John H. Hubbard, *On the dynamics of polynomial-like mappings*. Ann. Sci. École Norm. Sup. (4) 18 (1985), no. 2, 287–343; Numdam scan, Chapter I, §1, for the quadratic-like maps of §2.28b.
+
+[Source](https://www.numdam.org/item/10.24033/asens.1491.pdf).
+
+### schleicher-1999
+
+Dierk Schleicher, *On fibers and renormalization of Julia sets and Multibrot sets*. Stony Brook IMS Preprint 1998/13b; cited version arXiv:math/9902156v1, Definition 2.1 and the Remark after it, for the renormalizations of §2.28b and McMullen's classification of their types.
+
+[Source](https://arxiv.org/abs/math/9902156v1).
+
+### bartholdi-dudko-2015
+
+Laurent Bartholdi and Dzmitry Dudko, *Algorithmic aspects of branched coverings I. Van Kampen's theorem for bisets*. Cited version arXiv:1512.08539v1 (2015), §2 only, for the bisets, their products and their bases in §§5.36a, 5.36b and 5.36c.
+
+[Source](https://arxiv.org/abs/1512.08539v1).
+
+### grigorchuk-nekrashevych-2007
+
+Rostislav Grigorchuk and Volodymyr Nekrashevych, *Self-similar groups, operator algebras and Schur complements*. Cited version arXiv:math/0612421v2 (2007), §2, for the self-similar groups, restrictions and permutational bimodules of §§5.36a and 5.36c.
+
+[Source](https://arxiv.org/abs/math/0612421v2).

@@ -9,11 +9,14 @@ few definitions they need; every definition has a real body. Every headline theo
 is statable at the pins and is stated here. The README's remaining targets, API lists and Checks
 are not restated.
 
-Inputs live in a real inner product space `E`, finite-dimensional only where the Fourier transform
-is used (Layer 4). A one-hidden-layer network with `m` hidden units is a `ShallowNet E m`: inner
-weights `wᵢ ∈ E`, hidden biases `bᵢ`, outer weights `cᵢ` and an output bias `c₀`; for an activation
-`σ : ℝ → ℝ`, an arbitrary function, it realizes `x ↦ ∑ᵢ cᵢ σ(⟪wᵢ, x⟫ + bᵢ) + c₀`. Density means
-uniform approximation on every compact set of every function continuous on it (`DenseOnCompacts`).
+Inputs live in a real inner product space `E`, finite-dimensional only for ridge functions with
+prescribed directions (2.3) and where the Fourier transform is used (Layer 4). A one-hidden-layer
+network with `m` hidden units is a `ShallowNet E m`: inner weights `wᵢ ∈ E`, hidden biases `bᵢ`,
+outer weights `cᵢ` and an output bias `c₀`; for an activation `σ : ℝ → ℝ`, an arbitrary function,
+it realizes `x ↦ ∑ᵢ cᵢ σ(⟪wᵢ, x⟫ + bᵢ) + c₀`. Density means uniform approximation on every
+compact set of every function continuous on it (`DenseOnCompacts`).
+For ridge functions with directions in a set `Ω` (2.3), `E` carries an orthonormal basis `u` with
+a finite index type, and a polynomial on `E` is an `MvPolynomial` in the coordinates `⟪u i, x⟫`.
 -/
 
 noncomputable section
@@ -78,6 +81,87 @@ theorem denseOnCompacts_shallowNetFunctions_of_real {σ : ℝ → ℝ}
     (hσ : DenseOnCompacts (shallowNetFunctions σ ℝ)) :
     DenseOnCompacts (shallowNetFunctions σ E) := by
   sorry
+
+/-- 2.3 The ridge functions with directions in `Ω`: the linear span of the functions
+`x ↦ h ⟪a, x⟫` with `a ∈ Ω` and `h : ℝ → ℝ` continuous. For `Ω = Set.univ` this is the span
+of 2.1. -/
+def ridgeSpan (Ω : Set E) : Submodule ℝ (E → ℝ) :=
+  Submodule.span ℝ {g | ∃ a ∈ Ω, ∃ h : ℝ → ℝ, Continuous h ∧ g = fun x => h ⟪a, x⟫}
+
+/-- 2.3 No nonzero homogeneous polynomial vanishes on `Ω`: a homogeneous polynomial `q` of any
+degree in the coordinates `⟪u i, x⟫` of an orthonormal basis `u` that vanishes at every point of
+`Ω` is zero. (2.3 proves that the condition does not depend on `u`.) -/
+def NoHomogeneousVanishingOn {ι : Type*} [Fintype ι] (u : OrthonormalBasis ι ℝ E)
+    (Ω : Set E) : Prop :=
+  ∀ (m : ℕ) (q : MvPolynomial ι ℝ), q.IsHomogeneous m →
+    (∀ a ∈ Ω, MvPolynomial.eval (fun i => ⟪u i, a⟫) q = 0) → q = 0
+
+section RidgeDirections
+
+variable {ι : Type*} [Fintype ι]
+
+/-- 2.3 Powers of linear forms: `x ↦ ⟪c, x⟫ ^ m` lies in the span of the functions
+`x ↦ ⟪a, x⟫ ^ m`, `a ∈ Ω`, if and only if every homogeneous polynomial of degree `m` that
+vanishes on `Ω` vanishes at `c`. -/
+theorem pow_inner_mem_span_pow_inner_iff (u : OrthonormalBasis ι ℝ E) (Ω : Set E) (m : ℕ)
+    (c : E) :
+    (fun x => ⟪c, x⟫ ^ m) ∈ Submodule.span ℝ ((fun a x => ⟪a, x⟫ ^ m) '' Ω) ↔
+      ∀ q : MvPolynomial ι ℝ, q.IsHomogeneous m →
+        (∀ a ∈ Ω, MvPolynomial.eval (fun i => ⟪u i, a⟫) q = 0) →
+          MvPolynomial.eval (fun i => ⟪u i, c⟫) q = 0 := by
+  sorry
+
+/-- 2.3 Ridge polynomials of degree at most `m` with directions in `Ω` span all polynomials of
+total degree at most `m` on a nonzero `E` if and only if no nonzero homogeneous polynomial of
+degree `m` vanishes on `Ω`. -/
+theorem polynomial_mem_span_ridgePolynomial_iff [Nontrivial E] (u : OrthonormalBasis ι ℝ E)
+    (Ω : Set E) (m : ℕ) :
+    (∀ p : MvPolynomial ι ℝ, p.totalDegree ≤ m →
+      (fun x => MvPolynomial.eval (fun i => ⟪u i, x⟫) p) ∈
+        Submodule.span ℝ
+          {g | ∃ a ∈ Ω, ∃ r : ℝ[X], r.natDegree ≤ m ∧ g = fun x => r.eval ⟪a, x⟫}) ↔
+      ∀ q : MvPolynomial ι ℝ, q.IsHomogeneous m →
+        (∀ a ∈ Ω, MvPolynomial.eval (fun i => ⟪u i, a⟫) q = 0) → q = 0 := by
+  sorry
+
+/-- 2.3 Vostrecov–Kreines and Lin–Pinkus: the ridge functions with directions in `Ω` are dense
+on compact sets of a finite-dimensional `E` if and only if no nonzero homogeneous polynomial
+vanishes on `Ω`. -/
+theorem denseOnCompacts_ridgeSpan_iff (u : OrthonormalBasis ι ℝ E) (Ω : Set E) :
+    DenseOnCompacts (ridgeSpan Ω : Set (E → ℝ)) ↔ NoHomogeneousVanishingOn u Ω := by
+  sorry
+
+end RidgeDirections
+
+/-- 2.3 In dimension two the ridge functions with directions in `Ω` are dense on compact sets if
+and only if the nonzero points of `Ω` span infinitely many distinct lines. -/
+theorem denseOnCompacts_ridgeSpan_iff_infinite_lines (hE : Module.finrank ℝ E = 2)
+    (Ω : Set E) :
+    DenseOnCompacts (ridgeSpan Ω : Set (E → ℝ)) ↔
+      ((fun a => Submodule.span ℝ {a}) '' (Ω \ {0})).Infinite := by
+  sorry
+
+/-! Mathlib tools named in the route of 2.3. -/
+#check @MvPolynomial.IsHomogeneous.mul
+#check @MvPolynomial.homogeneousSubmodule
+#check @MvPolynomial.sum_homogeneousComponent
+#check @MvPolynomial.funext_set
+#check @MvPolynomial.funext
+#check @Submodule.exists_dual_map_eq_bot_of_notMem
+#check @Module.Projective.of_free
+#check @integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable
+#check @ContDiffBump.normed
+#check @ContDiffBump.integral_normed
+#check @ContDiffBump.nonneg_normed
+#check @Polynomial.card_roots'
+#check @Submodule.span
+#check @IsCompact.exists_bound_of_continuousOn
+#check @polynomialFunctions_closure_eq_top
+#check @stdOrthonormalBasis
+#check @OrthonormalBasis.sum_repr'
+#check @Finset.sum_pow_eq_sum_piAntidiag
+#check @measureSpaceOfInnerProductSpace
+#check @MvPolynomial.IsHomogeneous.aeval
 
 /-! ## Layer 3: the theorem of Leshno, Lin, Pinkus and Schocken -/
 

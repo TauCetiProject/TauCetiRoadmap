@@ -1141,13 +1141,13 @@ cycle lengths of `σ` on `G ⧸ H` (Tau Ceti
 `NumberField.Chebotarev.map_inertiaDeg_eq_fullCycleType_of_mem_frobeniusPrimeSet`), so the number
 of primes of degree one is the number of fixed points of `σ`; every class is the Frobenius class
 of infinitely many unramified primes (`NumberField.Chebotarev.infinite_frobeniusPrimeSet`).
+Bauer's theorem is not an input of this equivalence, whose two subgroups live in one Galois group;
+it is what lets 7.5 and 7.6 apply the equivalence to two arbitrary arithmetically equivalent fields.
 *Needs:* 7.1, 7.3; Tau Ceti `Ideal.doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure` and its
 `e · f` and inertia formulas, `NumberField.Chebotarev.frobeniusPrimeSet`,
 `NumberField.Chebotarev.map_inertiaDeg_eq_fullCycleType_of_mem_frobeniusPrimeSet`,
 `NumberField.Chebotarev.infinite_frobeniusPrimeSet`; Mathlib `NumberField.dedekindZeta`,
-`LSeries_eq_iff_of_abscissaOfAbsConv_lt_top`. Bauer's theorem is not an input of this equivalence,
-whose two subgroups live in one Galois group; it is what lets 7.5 and 7.6 apply the equivalence to
-two arbitrary arithmetically equivalent fields.
+`LSeries_eq_iff_of_abscissaOfAbsConv_lt_top`.
 
 **Checks.**
 - `H = K` gives equal fields and both sides true.
