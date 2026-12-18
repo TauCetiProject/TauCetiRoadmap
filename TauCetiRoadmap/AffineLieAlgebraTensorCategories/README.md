@@ -12,10 +12,10 @@ carry braided structure, and compares them with representations of quantum group
   braided equivalent to the category `Rep_q(G)` of finite-dimensional type-1 modules over
   Lusztig's divided-power quantum group of the simply connected group `G`, at
   `q = exp(πi/κ)` (Kazhdan–Lusztig I–IV). In particular `O_κ` is rigid and ribbon.
-- When `k` is a positive integer, the category `Õ_k` of direct sums of the integrable modules
+- When `k` is a positive integer, the category `Õ_k` of finite direct sums of the integrable modules
   `L(k, λ)`, `(λ, θ) ≤ k`, is a modular tensor category (Huang). Its modular data is computed for
-  every simple `g`: the normalized `S`-matrix is the Kac–Peterson matrix
-  `S_{λμ} = i^{|Δ₊|} |P/κQ∨|^{-1/2} Σ_{w ∈ W} ε(w) exp(−2πi (w(λ+ρ), μ+ρ)/κ)`, the twist is
+  every simple `g`: the normalized `S`-matrix is the complex conjugate of the Kac–Peterson matrix
+  `S^{KP}_{λμ} = i^{|Δ₊|} |P/κQ∨|^{-1/2} Σ_{w ∈ W} ε(w) exp(−2πi (w(λ+ρ), μ+ρ)/κ)`, the twist is
   `θ_λ = exp(2πi h_λ)` with `h_λ = (λ, λ+2ρ)/2κ`, the central charge is `k dim g/κ`, and the
   fusion rules are the Kac–Walton numbers (the Verlinde formula for affine Lie algebras).
 - For `g` simply laced and every positive integer level `k`, `Õ_k` is braided equivalent to the
@@ -37,7 +37,7 @@ Weyl–Kac character formula behind the Kac–Peterson computation.
 Layer 0 fixes levels, Weyl modules and the two categories. Layer 1 builds the affine vertex
 operator algebras `V^k(g)` and `L_k(g)` and proves that `L_k(g)` satisfies Huang's hypotheses.
 Layer 2 constructs the braided tensor structures on `O_κ` and `Õ_k`. Layer 3 builds the theta
-functions of the coweight lattice, proves the Kac–Peterson modular transformation of affine
+functions of the coroot lattice, proves the Kac–Peterson modular transformation of affine
 characters and identifies it with the categorical modular data of `Õ_k`. Layer 4 is the
 Kazhdan–Lusztig equivalence. Layer 5 is the positive-level equivalence and the modular data of the
 categories `C(g, k)`.
@@ -139,8 +139,8 @@ integer level `k` the vacuum module `M(k, 0)` has the proper submodule generated
 ### 0.3 The positive-level category
 
 For `k ∈ ℤ_{>0}` let `P₊^k = {λ ∈ P₊ : (λ, θ) ≤ k}` and let `Õ_k` be the full subcategory of
-level-`k` `ĝ`-modules isomorphic to direct sums of modules `L(k, λ)` with `λ ∈ P₊^k`. Prove that
-`P₊^k` is finite and nonempty, that `Õ_k` is a semisimple abelian category with simple objects
+level-`k` `ĝ`-modules isomorphic to finite direct sums of modules `L(k, λ)` with `λ ∈ P₊^k`.
+Prove that `P₊^k` is finite and nonempty, that `Õ_k` is a semisimple abelian category with simple objects
 the `L(k, λ)`, `λ ∈ P₊^k`, and that `L(k, λ)` is integrable (locally nilpotent `e_α ⊗ tⁿ` and
 `f_α ⊗ tⁿ` for all real affine roots) exactly when `λ ∈ P₊^k`. The integrable highest-weight
 `ĝ`-modules of level `k` are precisely these.
@@ -178,8 +178,7 @@ model by VertexOperatorAlgebrasAndTensorCategories 0.3a. Prove:
 - the category of smooth level-`k` `ĝ`-modules is isomorphic to the category of weak
   `V^k(g)`-modules, with `x(z) = Σ (x ⊗ tⁿ) z^{−n−1}` (Zhang Theorem 5.2, from Frenkel–Zhu);
 - under this isomorphism the objects of `O_κ` are generalized `V^k(g)`-modules in the sense of
-  VertexOperatorAlgebrasAndTensorCategories 1.2, every lower-truncated finitely generated
-  generalized `V^k(g)`-module lies in `O_κ`, and the objects of `O_κ` are `C₁`-cofinite and
+  VertexOperatorAlgebrasAndTensorCategories 1.2, and they are `C₁`-cofinite and
   quasi-finite-dimensional (Zhang Propositions 5.10 and 5.11);
 - the contragredient `D(W)` of §0.2 is the VOA contragredient `W′` of
   VertexOperatorAlgebrasAndTensorCategories 1.3;
@@ -215,7 +214,7 @@ Source: Frenkel–Zhu (1992); Dong–Li–Mason, arXiv:q-alg/9508018, §3, the p
 
 Prove that `L_k(g)` is regular: every weak module is a direct sum of ordinary irreducible
 modules (Dong–Li–Mason Theorem 3.7). Deduce complete reducibility of every `ℕ`-gradable weak
-module, and `C₂`-cofiniteness (Li, Theorem 3.9: regular vertex operator algebras satisfy the
+module, and `C₂`-cofiniteness (Li, Theorem 3.8: regular vertex operator algebras satisfy the
 `C₂` condition). Conclude that `L_k(g)` satisfies the ordinary headline hypotheses of
 VertexOperatorAlgebrasAndTensorCategories (simple, CFT type, self-dual, complete reducibility of
 `ℕ`-gradable weak modules, `dim V/C₂(V) < ∞`). Prove also the direct statement that `V/C₂(V)` is
@@ -225,25 +224,39 @@ spanned by the images of monomials in the `x(−1)1` of bounded degree, from the
 *Needs:* §1.2; VertexOperatorAlgebrasAndTensorCategories §4.0, §4.1, §4.2b.
 
 Source: Dong–Li–Mason, arXiv:q-alg/9508018, Definition 3.1 and Theorem 3.7; Li, arXiv:math/9807077,
-Theorem 3.9.
+Theorem 3.8.
 
 ## Layer 2: braided tensor categories
 
 ### 2.1 The Kazhdan–Lusztig category as a logarithmic tensor category
 
+VertexOperatorAlgebrasAndTensorCategories 9.1–9.2 assume real weights, whereas for `κ ∉ ℝ` the
+generalized `L_0`-eigenvalues `h_λ + n` of objects of `O_κ` are not real (for `g = sl₂`, `κ = i`
+and `λ = ω`, `h_ω = 3/(4κ) = −3i/4`). First prove the complex-weight form of 9.2: for `V` and a
+full subcategory `C` satisfying the hypotheses of 9.1 with the real-weight hypothesis replaced by
+finite length of every object of `C` (so that the weights of each object have finitely many
+imaginary parts), the conclusion of 9.2 holds. Route: by Huang, arXiv:1702.00133, Remark 4.2,
+what the real weights supply in the Huang–Lepowsky–Zhang construction is a unique expansion set
+result, and Proposition 2.1 there gives one for powers with finitely many imaginary parts
+(Remark 3.2 there records the resulting form of its Theorem 3.1). This statement is general
+vertex-algebra theory, the subject of VertexOperatorAlgebrasAndTensorCategories Layer 9, which
+states it for real weights.
+
 For `κ ∉ ℚ_{≥0}` prove that `O_κ`, viewed as a category of generalized `V^k(g)`-modules by §1.1,
-satisfies the hypotheses of the general Huang–Lepowsky–Zhang theory
-(VertexOperatorAlgebrasAndTensorCategories 9.1), and construct its braided tensor category
-structure (9.2). The verification consists of:
+satisfies these hypotheses (those of VertexOperatorAlgebrasAndTensorCategories 9.1 when `κ ∈ ℝ`),
+and construct its braided tensor category structure (9.2, or its complex-weight form when
+`κ ∉ ℝ`). The verification consists of:
 
 - closure: for `W₁, W₂ ∈ O_κ`, the Kazhdan–Lusztig double-dual product `D(W₁ ∘_{P(z)} W₂)` lies
   in `O_κ` (Zhang Theorem 2.5, citing KL I, Theorem 7.9), and the generalized module generated by
   any lower-bounded generalized `L_{P(z)}(0)`-eigenvector of `(W₁ ⊗ W₂)*` satisfying the
   `P(z)`-compatibility condition lies in `O_κ` (Huang, arXiv:1702.00133, Proposition 4.1);
-- the unique expansion set result for complex weights with finitely many imaginary parts
-  (arXiv:1702.00133, Proposition 2.1 and Remark 4.2);
-- the convergence and extension property, from `C₁`-cofiniteness and quasi-finite-dimensionality
-  (§1.1) and arXiv:1702.00133, Theorem 3.1;
+- finite length: every object of `O_κ` has finite length (§0.2), so its weights have finitely
+  many imaginary parts (arXiv:1702.00133, Remark 4.2);
+- the convergence and extension property for products and iterates, from `C₁`-cofiniteness and
+  quasi-finite-dimensionality (§1.1) by Huang–Lepowsky–Zhang VII, arXiv:1110.1929, Theorem 11.8;
+  and from it and the first item the expansion condition (arXiv:1702.00133, Theorem 3.1, with
+  Remark 3.2 when `κ ∉ ℝ`);
 - the identification of the HLZ `P(z)`-tensor product with the Kazhdan–Lusztig double-dual
   product (Zhang §§4–5).
 
@@ -254,13 +267,13 @@ The unit is `M(k, 0)`, the twist is `θ = e^{2πi L_0}`, acting on a generalized
 
 *Needs:* §§0.2, 1.1; VertexOperatorAlgebrasAndTensorCategories §§1.6–1.7, §§9.1–9.2.
 
-Source: Zhang, arXiv:math/0701260, Theorem 5.12; Huang, arXiv:1702.00133, §4; Huang,
-arXiv:1811.05123, §4.2.
+Source: Zhang, arXiv:math/0701260, Theorem 5.12; Huang, arXiv:1702.00133, §§2–4;
+Huang–Lepowsky–Zhang VII, arXiv:1110.1929, Theorem 11.8; Huang, arXiv:1811.05123, §4.2.
 
-**Check.** For `κ ∉ ℚ`, the tensor product `L(k, λ) ⊠ L(k, μ)` is semisimple with multiplicity of
-`L(k, ν)` equal to the classical multiplicity of `L(ν)` in `L(λ) ⊗ L(μ)`; this follows from §4.1
-and QuantumGroupsAtRootsOfUnity 3.3 and distinguishes the fusion product from the positive-level
-truncated product of §3.4.
+**Check.** For `g` simply laced and `κ ∉ ℚ`, the tensor product `L(k, λ) ⊠ L(k, μ)` is
+semisimple with multiplicity of `L(k, ν)` equal to the classical multiplicity of `L(ν)` in
+`L(λ) ⊗ L(μ)`; this follows from §4.1 and QuantumGroupsAtRootsOfUnity 3.3 and distinguishes the
+fusion product from the positive-level truncated product of §3.4.
 
 ### 2.2 The positive-level modular tensor category
 
@@ -293,19 +306,22 @@ For a positive integer `n` and `μ ∈ P/nQ∨` define the level-`n` theta funct
 
 `Θ_{μ, n}(τ, z) = Σ_{γ ∈ Q∨ + μ/n} exp(πi n (γ, γ) τ − 2πi n (γ, z))`,
 
-prove absolute and locally uniform convergence, holomorphy, periodicity in `μ` modulo `nQ∨`, the
+obtain its absolute and locally uniform convergence and its holomorphy from SpecialFunctionsTheta
+§7.1: in the coordinates of a basis `β_1, …, β_r` of `Q∨` with Gram matrix `G = ((β_i, β_j))`,
+`Θ_{μ, n}(τ, z) = θ[a, 0](−n((β_i, z))_i | nτG)`, where `a` is the coordinate vector of `μ/n` and
+`nτG` lies in the Siegel upper half-space. Prove periodicity in `μ` modulo `nQ∨`, the
 translation law `Θ_{μ, n}(τ + 1, z) = exp(πi (μ, μ)/n) Θ_{μ, n}(τ, z)` (using `(Q∨, Q∨) ⊆ 2ℤ`
 in the normalization of Conventions and `(P, Q∨) ⊆ ℤ`), and the inversion law
 
-`Θ_{μ, n}(−1/τ, z/τ) = (−iτ)^{r/2} |P/nQ∨|^{−1/2} exp(πi n (z, z)/τ)
-  Σ_{ν ∈ P/nQ∨} exp(−2πi (μ, ν)/n) Θ_{ν, n}(τ, z)`,
+    Θ_{μ, n}(−1/τ, z/τ) = (−iτ)^{r/2} |P/nQ∨|^{−1/2} exp(πi n (z, z)/τ)
+                            Σ_{ν ∈ P/nQ∨} exp(−2πi (μ, ν)/n) Θ_{ν, n}(τ, z)
 
 with `r = rank g` and the principal branch of `(−iτ)^{r/2}`, by Poisson summation over `Q∨`
 with Gaussian test function. Prove the `W`-equivariance `Θ_{wμ, n}(τ, wz) = Θ_{μ, n}(τ, z)` and
 define the alternating sums `A_{μ, n} = Σ_{w ∈ W} ε(w) Θ_{wμ, n}`.
 
-*Needs:* ThetaSeries §§1.1, 1.6; Tau Ceti `RootPairing.affineWeylGroup`; Mathlib
-`Complex.exp`, `UpperHalfPlane`.
+*Needs:* SpecialFunctionsTheta §7.1; ThetaSeries §§1.1, 1.6; Tau Ceti `RootPairing.affineWeylGroup`;
+Mathlib `Complex.exp`, `UpperHalfPlane`.
 
 Source: Kac, *Infinite-dimensional Lie algebras*, Chapter 13; Kac–Peterson (1984).
 
@@ -315,6 +331,14 @@ level-`n` theta function `Σ_{m ∈ ℤ + j/2n} q^{n m²} y^{−nm}`; the invers
 
 ### 3.2 Normalized characters
 
+Prove the Freudenthal–de Vries strange formula `(ρ, ρ) = h∨ dim g/12`, for the form of
+Conventions (`(θ, θ) = 2`). Route: the left side of the Weyl denominator identity
+`Σ_{w ∈ W} ε(w) e^{(wρ, x)} = Π_{α>0} 2 sinh((α, x)/2)` on `h_ℝ` is an eigenfunction of the
+Laplacian with eigenvalue `(ρ, ρ)`. Compare the terms of degree `|Δ₊|` on the two sides of
+`Δ(Π_{α>0} 2 sinh((α, x)/2)) = (ρ, ρ) Π_{α>0} 2 sinh((α, x)/2)`, using that `Π_{α>0} (α, x)` is
+harmonic and that `Σ_{α∈Δ} (α, x)(α, y) = 2h∨ (x, y)` (the Killing form is `2h∨ (−, −)`). This
+gives `(ρ, ρ) = h∨|Δ₊|/6 + h∨ r/12` with `r = rank g`, and `dim g = r + 2|Δ₊|`.
+
 For `k ∈ ℤ_{>0}` and `λ ∈ P₊^k` define the normalized character
 `χ_λ(τ, z) = tr_{L(k, λ)} exp(2πi τ (L_0 − c_k/24)) exp(−2πi z)` (with `z ∈ h_ℂ` acting through
 `h ⊗ 1`). Prove, from the Weyl–Kac formula and the denominator identity of KacMoody §4.4
@@ -322,15 +346,20 @@ transported along §0.4, that
 
 `χ_λ = A_{λ+ρ, κ} / A_{ρ, h∨}`,
 
-with the exponent `h_λ − c_k/24 = (λ+ρ, λ+ρ)/2κ − (ρ, ρ)/2h∨` (Freudenthal–de Vries strange
-formula), that the series converges on `ℍ × h_ℂ`, and that the functions `χ_λ`, `λ ∈ P₊^k`, are
+with the exponent `h_λ − c_k/24 = (λ+ρ, λ+ρ)/2κ − (ρ, ρ)/2h∨` (by the strange formula), that
+the series converges on `ℍ × h_ℂ`, and that the functions `χ_λ`, `λ ∈ P₊^k`, are
 linearly independent. Linear independence uses the full variable `z`: the specializations
 `χ_λ(τ, 0)` satisfy `χ_λ(τ, 0) = χ_{−w₀λ}(τ, 0)`.
 
-*Needs:* §§0.4, 3.1; KacMoody §§4.4–4.5; LieHighestWeight Layer 6 for the
-strange formula.
+*Needs:* §§0.4, 3.1; KacMoody §§4.4–4.5; for the strange formula, LieHighestWeight Layer 6 (the
+Weyl denominator identity) and AffineLieAlgebras A2.2 (the Killing form is `2h∨ κ0`).
 
 Source: Kac, *Infinite-dimensional Lie algebras*, Chapters 12–13.
+
+**Check.** For `E₆`, `E₇` and `E₈` (`h∨ = 12, 18, 30`, `dim g = 78, 133, 248`) the strange formula
+gives `(ρ, ρ) = 78, 399/2, 620`, which are the values of `ρᵀ A⁻¹ ρ` for the Cartan matrix `A` in
+fundamental-weight coordinates. With the form dual to the Killing form in place of `(−, −)`,
+`(ρ, ρ)` would be `dim g/24`, smaller by the factor `2h∨`.
 
 ### 3.3 The Kac–Peterson transformation
 
@@ -356,45 +385,65 @@ Source: Kac–Peterson (1984); Kac, *Infinite-dimensional Lie algebras*, Chapter
 
 - For `sl₂` at level `k`, `|Δ₊| = 1`, `|P/κQ∨| = 2κ` and
   `S^{KP}_{ab} = √(2/κ) sin(π(a+1)(b+1)/κ)`, the matrix `normalizedS` of QuantumGroupModularData
-  §4.3 (Suggested.lean `kacPetersonS_sl2_eq`).
+  §4.3.
 - For `E₈` at `k = 1`, `S^{KP} = (1)` and `T^{KP} = (exp(−2πi/3))`, since `c = 8`.
 
 ### 3.4 Categorical modular data and the Verlinde formula for affine Lie algebras
 
-For `k ∈ ℤ_{>0}` prove that the analytic `S`-matrix of `L_k(g)` defined by one-point traces
-(VertexOperatorAlgebrasAndTensorCategories 5.3a and 10.0a) equals `S^{KP}`, in the labelling
-`P₊^k`. Route: the multivariable trace functions `tr_{L(k, λ)} o(v) exp(2πi z(0)) q^{L_0 − c_k/24}`
-for `v ∈ L_k(g)` and `z ∈ h` transform under `S` with the same matrix as the one-point
-functions (Miyamoto's theorem for trace functions with a Heisenberg insertion); at `v = 1` they
-are the `χ_λ`, whose linear independence (§3.2) and §3.3 pin the matrix. Then, by
+Prove Miyamoto's transformation law for trace functions with a Heisenberg insertion. Let `V` be a
+rational, `C₂`-cofinite vertex operator algebra of CFT type (`V_n = 0` for `n < 0`, `V_0 = ℂ1`),
+with simple modules `W_1, …, W_m` and the representation `ρ` of `SL₂(ℤ)` on its one-point traces
+(VertexOperatorAlgebrasAndTensorCategories 5.3a). For `v ∈ V_1` with `v(0)v = 0` write
+`v(1)v = −⟨v, v⟩1` and `Z_W(v, τ) = tr_W exp(2πi v(0)) q^{L_0 − c/24}`. Prove
+
+`Z_{W_h}(v/τ, −1/τ) = exp(−πi ⟨v, v⟩/τ) Σ_k ρ(S)_{hk} Z_{W_k}(v, τ)`.
+
+Route (Miyamoto): express the genus-one traces with `n` insertions of the vertex operator of `v`
+through the Weierstrass function `P₂`, the pairing `⟨v, v⟩` and the traces of the powers of
+`v(0)`; apply their `SL₂(ℤ)` law (VertexOperatorAlgebrasAndTensorCategories 10.0a) and sum the
+exponential series. This is general vertex-algebra theory, the subject of
+VertexOperatorAlgebrasAndTensorCategories Layer 5, which states the one-point law without this
+insertion.
+
+For `k ∈ ℤ_{>0}` prove that the analytic `S`-matrix `ρ(S)` of `L_k(g)` equals `S^{KP}`, in the
+labelling `P₊^k`. For `z ∈ h` the vector `v = −z(−1)1` of `V_1` has `v(0)v = 0` and
+`⟨v, v⟩ = −k (z, z)`, so the law above reads
+`χ_λ(−1/τ, z/τ) = exp(πi k (z, z)/τ) Σ_μ ρ(S)_{λμ} χ_μ(τ, z)`; the linear independence of the
+`χ_λ` (§3.2) and §3.3 give `ρ(S) = S^{KP}`. Then, by
 VertexOperatorAlgebrasAndTensorCategories 10.3–10.3b, prove for the modular tensor category
 `Õ_k` of §2.2:
 
-- the normalized categorical `S`-matrix is `S^{KP}` in the orientation of 10.3a, and
-  `T = diag(exp(−2πi h_λ))`;
+- the normalized categorical `S`-matrix of Conventions is `conj(S^{KP}) = S^{KP} C`, with
+  `C_{λμ} = δ_{μ, −w₀λ}`, and `T = diag(exp(−2πi h_λ))`;
 - the categorical dimensions are `d_λ = S^{KP}_{0λ}/S^{KP}_{00} > 0`, and `Dim(Õ_k) = (S^{KP}_{00})^{−2}`;
 - the fusion coefficients are `N_{λμ}^ν = Σ_σ S^{KP}_{λσ} S^{KP}_{μσ} conj(S^{KP}_{νσ}) / S^{KP}_{0σ}`
   (VertexOperatorAlgebrasAndTensorCategories 10.0b; BraidedFusionAndModularData §2.2);
 - these are the Kac–Walton numbers of QuantumGroupsAtRootsOfUnity 9.5 for the simply connected
-  datum of `g` at `ℓ = mκ`: identify `S^{KP}` with QuantumGroupModularData's normalized Weyl matrix
-  `B_{λμ}/B_{00}`, renormalized to unit rows, at `q = exp(πi/(mκ))` (converting the form by the
-  factor `m` and fixing the complex conjugation by the orientations of the two sources), and
-  transport QuantumGroupModularData §1.3.
+  datum of `g` at `ℓ = mκ`: at `q = exp(πi/(mκ))`, after converting the form by the factor `m`,
+  QuantumGroupModularData's Weyl sum `B_{λμ}` is the complex conjugate of the Kac–Peterson sum
+  (reindexed by `w ↦ w⁻¹`), so `conj(S^{KP}_{λμ}) = S^{KP}_{00} B_{λμ}/B_{00}`; transport
+  QuantumGroupModularData §1.3.
 
 This is the Verlinde formula for the affine Lie algebra `ĝ` at level `k`, for every simple `g`
 and every `k ∈ ℤ_{>0}`.
 
-*Needs:* §§2.2, 3.3; VertexOperatorAlgebrasAndTensorCategories §5.3a, §§10.0a–10.0b, §§10.3–10.3b;
-BraidedFusionAndModularData §§1.1, 2.1–2.2; QuantumGroupModularData §§1.2–1.3, 2.1–2.2;
+*Needs:* §§1.3, 2.2, 3.2–3.3; VertexOperatorAlgebrasAndTensorCategories §5.3a, §§10.0a–10.0b,
+§§10.3–10.3b; BraidedFusionAndModularData §§1.1, 2.1–2.2; QuantumGroupModularData §§1.2–1.3, 2.1–2.2;
 QuantumGroupsAtRootsOfUnity §§0.3–0.4, 9.5.
 
 Source: Huang, arXiv:math/0406291 (Verlinde formula for vertex operator algebras); Miyamoto,
-*A modular invariance on the theta functions defined on vertex operator algebras*, Duke Math. J.
-101 (2000); Krauel–Miyamoto, arXiv:1501.00124, Theorem 1 (the analogous statement for
-conformal-vector insertions); Kac–Peterson (1984).
+*A modular invariance on the theta functions defined on vertex operator algebras*,
+arXiv:math/9809168, §4, Theorem A at `α = S` and the Main Theorem, which identifies its
+coefficients with Zhu's; Krauel–Miyamoto, arXiv:1501.00124, Theorem 1 (the analogous statement
+for conformal-vector insertions); Kac–Peterson (1984).
 
 **Checks.**
 
+- For `sl₃` at `k = 1` (`κ = 4`, `P₊^1 = {0, ω₁, ω₂}`, `h_{ω₁} = h_{ω₂} = 1/3`), `Õ_1` is
+  pointed with fusion group `ℤ/3`, so its categorical `S_{ω₁ω₁} = θ_{ω₂}/θ_{ω₁}² = e^{−2πi/3}`,
+  normalized `e^{−2πi/3}/√3`, whereas `S^{KP}_{ω₁ω₁} = e^{2πi/3}/√3`. With
+  `T = diag(θ_λ⁻¹)`, the pair `(conj(S^{KP}), T)` satisfies `(ST)³ = −i S²`, and the pair
+  `(S^{KP}, T)` satisfies no relation `(ST)³ = ξ S²`.
 - For `sl₂` at level `k` the Verlinde coefficients are the truncated Clebsch–Gordan rule
   (QuantumGroupModularData `verlinde`).
 - For `E₈` at `k = 2`: `d_{ω₈} = √2`, `d_{ω₁} = 1`, `L(2, ω₈)^{⊠2} ≅ L(2, 0) ⊕ L(2, ω₁)` and
@@ -501,8 +550,8 @@ classification, without the Kazhdan–Lusztig equivalence:
 - `(E₈, 2)`: both categories are Ising braided categories (Ising fusion rules by §3.4 and
   QuantumGroupsAtRootsOfUnity §9.5). An Ising braided category is determined up to braided
   equivalence by the scalar `ζ`, `ζ⁸ = −1`, by which `c_{X,X}` acts on `Hom(1, X ⊗ X)` (DGNO
-  Corollary B.15), and for a spherical structure with `d(X) = ε(ζ² + ζ⁻²)` one has
-  `θ_X = εζ⁻¹` (DGNO Proposition B.18). For the positive spherical structure this determines
+  Corollary B.16). Prove that for a spherical structure with `d(X) = ε(ζ² + ζ⁻²)` one has
+  `θ_X = εζ⁻¹` (DGNO Proposition B.20). For the positive spherical structure this determines
   `ζ` from `θ_X`; both categories have `d(X) = √2 > 0` and `θ_X = exp(2πi · 15/16)`, hence the
   same `ζ`.
 
@@ -514,7 +563,7 @@ preserves the positive spherical structure, hence the twist, so the equivalence 
 
 Source: Drinfeld–Gelaki–Nikshych–Ostrik, arXiv:0906.0620, §2, subsection "Pointed braided
 categories and pre-metric groups" (Proposition 2.41 and the formula `θ_g = q(g)` after it), and
-Appendix B (Propositions B.13 and B.18, Corollary B.15).
+Appendix B (Corollaries B.13 and B.16, Proposition B.20).
 
 **Check.** `θ_{ω₈} = exp(2πi · 15/16) = exp(−2πi/16)`, so `(E₈, 2)` is the complex conjugate of
 the Ising category of the critical Ising model (`h_σ = 1/16`), consistent with
@@ -523,8 +572,9 @@ the Ising category of the critical Ising model (`h_σ = 1/16`), consistent with
 ### 5.3 Modular data of `C(g, k)`
 
 For `g` simply laced and `k ∈ ℤ_{>0}` deduce from §§5.1–5.2 and §3.4 that the modular data of
-`C(G, exp(πi/κ), s)` computed in QuantumGroupModularData §§1.2–1.3 is the Kac–Peterson data
-`(S^{KP}, diag(exp(−2πi h_λ)))`, that its multiplicative central charge is `exp(2πi c_k/8)` with
+`C(G, exp(πi/κ), s)` computed in QuantumGroupModularData §§1.2–1.3 is
+`(conj(S^{KP}), diag(exp(−2πi h_λ)))`, as for `Õ_k` in §3.4, that its multiplicative central
+charge is `exp(2πi c_k/8)` with
 `c_k = k dim g/κ`, and that `Õ_k` and `C(G, q, s)` have the same field of definition and Galois
 action on simple objects (ModularCategoryCongruenceAndGalois, transported along `Φ_k`). For every
 simple `g` (including non-simply-laced), the modular data of `Õ_k` is that of §3.4, without
@@ -545,10 +595,12 @@ This roadmap owns:
   their module categories, Zhu algebras, rationality, regularity and `C₂`-cofiniteness
   (Layer 1);
 - the verification that `O_κ` and `Õ_k` satisfy the hypotheses of the general logarithmic and
-  ordinary tensor theories, and the resulting braided and modular structures (Layer 2);
-- theta functions of the coroot lattice with elliptic variable, the Kac–Peterson modular
-  transformation of affine characters, its identification with the categorical modular data,
-  and the Verlinde formula for affine Lie algebras (Layer 3);
+  ordinary tensor theories, the complex-weight form of the Huang–Lepowsky–Zhang braided tensor
+  category theorem, and the resulting braided and modular structures (Layer 2);
+- theta functions of the coroot lattice with elliptic variable, the strange formula, the
+  Kac–Peterson modular transformation of affine characters, Miyamoto's transformation law for
+  trace functions with a Heisenberg insertion, the identification with the categorical modular
+  data, and the Verlinde formula for affine Lie algebras (Layer 3);
 - the Kazhdan–Lusztig equivalence and its consequences (Layer 4);
 - Finkelberg's equivalence, the four exceptional cases, and the modular data of `C(g, k)`
   (Layer 5).
@@ -559,8 +611,13 @@ from VertexOperatorAlgebrasAndTensorCategories; `Rep_q(G)`, tilting modules, `C(
 Kac–Walton formula from QuantumGroupsAtRootsOfUnity; the Weyl-sum `S`-matrix and modularity of
 `C(G, q, s)` from QuantumGroupModularData; generic modular identities from
 BraidedFusionAndModularData; integrable modules and the Weyl–Kac formula from KacMoody; Poisson
-summation from ThetaSeries; pointed braided classification from ConcreteFusionCategories and
+summation from ThetaSeries; convergence of theta series with characteristics from
+SpecialFunctionsTheta; pointed braided classification from ConcreteFusionCategories and
 Ising braidings from BraidedFusionWittAndCores.
+
+For `g = sl_N`, the integral-level statements of §§2.2, 3.4 and 5.1 are the case `v = 1` of the
+admissible levels `k = −N + u/v` that FiniteTypeAVOARealization treats; this roadmap owns them,
+as it owns the same statements for the other `g`.
 
 Outside this roadmap:
 
@@ -573,13 +630,12 @@ Outside this roadmap:
 - Iwahori-integrable and factorizable extensions of the Kazhdan–Lusztig equivalence (Chen–Fu,
   Gaitsgory), and the derived categories of `O_κ`;
 - conformal blocks on curves of higher genus and the Wess–Zumino–Witten modular functor
-  (ModularFunctorsAndAnomalyReconstruction, open pull request 6794), and Reshetikhin–Turaev
-  invariants (ReshetikhinTuraevSurgeryInvariants, open pull request 6675);
+  (ModularFunctorsAndAnomalyReconstruction), and Reshetikhin–Turaev invariants
+  (ReshetikhinTuraevSurgeryInvariants);
 - unitarity of `Õ_k` and of `C(G, q, s)` (Wenzl, Gui), and conformal nets;
-- formal `ℏ`-adic Drinfeld–Kohno and Etingof–Kazhdan comparisons (DrinfeldAssociatorsAndQuantization,
-  open pull request 6420);
+- formal `ℏ`-adic Drinfeld–Kohno and Etingof–Kazhdan comparisons (DrinfeldAssociatorsAndQuantization);
 - reconstruction of fusion categories with prescribed type-`A` Verlinde fusion rules
-  (TypeAFusionReconstruction, open pull request 6695), which can consume §5.3.
+  (TypeAFusionReconstruction), which can consume §5.3.
 
 ## Exact supplier contracts
 
@@ -598,8 +654,10 @@ Outside this roadmap:
   `P(z)` completions.
 - 2.2a, 3.3a: the Zhu algebra and the Zhu correspondence.
 - 4.0, 4.1, 4.2b: `C₂`-cofiniteness, finite Zhu theory and the rationality comparisons.
-- 5.3a, 10.0a: genus-one one-point traces and their `SL₂(ℤ)` transformation matrix.
-- 9.1–9.2: the general HLZ hypotheses and the braided tensor category they produce.
+- 5.3a, 10.0a: genus-one one-point traces and their `SL₂(ℤ)` transformation matrix `ρ`, and the
+  genus-one traces with vertex-operator insertions used in the route of Miyamoto's law (§3.4).
+- 9.1–9.2: the general HLZ hypotheses, with real weights, and the braided tensor category they
+  produce; §2.1 states the form with complex weights of finite-length objects.
 - 10.0b, 10.1–10.3b: the Verlinde formula, rigidity, ribbon structure and Huang's modular tensor
   category under the ordinary headline hypotheses, with the identification of the analytic and
   categorical `S`-matrices.
@@ -642,13 +700,20 @@ Outside this roadmap:
 ### From LieHighestWeight
 
 - Layer 3: finite-dimensional simple modules `L(λ)`.
-- Layer 6: Weyl character and dimension formulas, used for the strange formula and the
-  positivity of `S^{KP}_{0λ}`.
+- Layer 6: Weyl character and dimension formulas: the Weyl denominator identity, from which §3.2
+  proves the strange formula, and the positivity of `S^{KP}_{0λ}`.
 
 ### From ThetaSeries
 
-- 1.1, 1.6: Poisson summation over a full lattice and Gaussian Fourier transforms, used for §3.1.
-  ThetaSeries has no elliptic variable; the theta functions `Θ_{μ, n}(τ, z)` are built here.
+- 1.1, 1.6: Poisson summation over a full lattice and Gaussian Fourier transforms, used for the
+  inversion law of §3.1.
+
+### From SpecialFunctionsTheta
+
+- 7.1: absolute and locally uniform convergence and holomorphy of the theta series
+  `θ[a, b](z|Ω)` with real characteristics on `ℂ^r` times the Siegel upper half-space, of which
+  the `Θ_{μ, n}` of §3.1 are specializations. Its modular law (7.6) treats half-integer
+  characteristics, so the inversion over `P/nQ∨` is proved in §3.1.
 
 ### From ConcreteFusionCategories, BraidedFusionWittAndCores and PivotalSpherical
 
@@ -656,8 +721,8 @@ Outside this roadmap:
   pre-metric groups, and the twist of the dimension-one spherical structure.
 - ConcreteFusionCategories §§3.1–3.2: Tambara–Yamagami categories, including the Ising fusion
   categories `TY(ℤ/2, χ, τ)`.
-- BraidedFusionWittAndCores §3.2 (open pull request 6418): classification of braidings on Ising
-  fusion categories and their twists (DGNO Appendix B).
+- BraidedFusionWittAndCores §3.2: classification of braidings on Ising fusion categories (DGNO
+  Appendix B); the twist formula is proved in §5.2.
 - PivotalSpherical Layer 10: ribbon structures and spherical structures.
 
 ### From ModularCategoryCongruenceAndGalois
@@ -680,6 +745,9 @@ Outside this roadmap:
   14 (2008), 261–284, [arXiv:math/0701260](https://arxiv.org/abs/math/0701260).
 - Y.-Z. Huang, *On the applicability of logarithmic tensor category theory*,
   [arXiv:1702.00133](https://arxiv.org/abs/1702.00133).
+- Y.-Z. Huang, J. Lepowsky, L. Zhang, *Logarithmic tensor category theory, VII: Convergence and
+  extension properties and applications to expansion for intertwining maps*,
+  [arXiv:1110.1929](https://arxiv.org/abs/1110.1929).
 - Y.-Z. Huang, *Affine Lie algebras and tensor categories*,
   [arXiv:1811.05123](https://arxiv.org/abs/1811.05123).
 - Y.-Z. Huang, *Vertex operator algebras and the Verlinde conjecture*,
@@ -694,7 +762,7 @@ Outside this roadmap:
 - V. G. Kac, D. Peterson, *Infinite-dimensional Lie algebras, theta functions and modular forms*,
   Adv. Math. 53 (1984), 125–264.
 - M. Miyamoto, *A modular invariance on the theta functions defined on vertex operator algebras*,
-  Duke Math. J. 101 (2000).
+  Duke Math. J. 101 (2000), [arXiv:math/9809168](https://arxiv.org/abs/math/9809168).
 - M. Krauel, M. Miyamoto, *A modular invariance property of multivariable trace functions for
   regular vertex operator algebras*, J. Algebra 444 (2015),
   [arXiv:1501.00124](https://arxiv.org/abs/1501.00124).
