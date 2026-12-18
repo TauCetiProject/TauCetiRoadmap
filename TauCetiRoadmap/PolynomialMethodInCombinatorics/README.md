@@ -552,14 +552,19 @@ Left to other roadmaps:
   Layer 3 are about polynomials on points, not set families, and that roadmap is not used.
 - DecisionTreeComplexity, Layer 4, uses "polynomial method" for degree bounds on Boolean
   functions (Nisan–Szegedy); it shares no statement with this roadmap.
+- PolynomialPartitioningAndIncidences owns the polynomial ham sandwich theorem, polynomial
+  partitioning of `ℝⁿ` and incidence bounds for points with lines and circles in the plane;
+  LinesOnSurfacesInThreeSpace owns the lines contained in the zero set of a polynomial in three
+  variables; DistinctDistances owns degree reduction for families of lines, incidences of
+  lines in `ℝ³` and the theorem of Guth and Katz on distinct distances. They consume 3.1 and
+  3.3 through Tau Ceti; this roadmap uses none of them.
 
 Not treated here: the Ax–Katz theorem; sum-free sets, Sidon sets and solutions of single linear
 equations; Alon's Theorem 4.5 for unequal sets, the condition `ab ≠ 1` of his Proposition 4.7 and
 the theorem of Eliahou and Kervaire on sums in vector spaces over `𝔽_p`; list colouring and the
 Alon–Tarsi theorem; the permanent lemma; the regular-subgraph question for integers that are not
 prime powers; the bound of Dvir, Kopparty, Saraf and Sudan for Kakeya sets with multiplicities;
-joints of curves and the incidences of lines with joints; polynomial partitioning, the
-Szemerédi–Trotter theorem and the distinct distances problem.
+joints of curves and the incidences of lines with joints; the Szemerédi–Trotter theorem.
 
 ## Exact supplier contracts
 
