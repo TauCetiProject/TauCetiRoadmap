@@ -1608,9 +1608,12 @@ roadmap, and nothing in this roadmap depends on them.
     homeomorphism (HeikkilaPankka2025 Corollary 1.2). It combines the
     Heikkilä–Pankka embedding with the classification by intersection forms of FourManifolds,
     which precedes this roadmap and Part III and so is a supplier of Part III, not a consumer.
+- **PlanarQuasiconformalMaps** consumes §§2.4, 2.7, 2.9, 2.10, 5.1 and 5.2 and builds on them
+  the planar theory that Scope and ownership below assigns to it, among it the Stoilow
+  factorization of a planar quasiregular map (its §4.2).
 - A later roadmap on `n`-dimensional quasiconformal maps and uniformly quasiregular dynamics, and
-  the dimension-two comparison with Stoïlow factorisation (Prywes2019 §1, p. 2), consume
-  Layers 2–4.
+  the dimension-two comparison (Prywes2019 §1, p. 2), which takes the Stoilow factorization from
+  PlanarQuasiconformalMaps §4.2, consume Layers 2–4.
 
 ## Scope and ownership
 
