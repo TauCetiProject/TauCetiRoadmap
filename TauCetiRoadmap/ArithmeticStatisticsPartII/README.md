@@ -2123,7 +2123,7 @@ ArithmeticStatisticsPartI Layer 0 and its symmetric-pencil and binary-order targ
 
 ## Downstream consumers
 
-The later arithmetic-statistics parts use the exact targets supplied here. Field and Selmer comparisons identify their family, height, equivalence relation and local weights before applying an arithmetic average. Probability convergence alone supplies no unbounded moment identity. AnalyticNumberTheoryPartII §§5.4–5.5 supplies the cubic dictionaries and takes no input from the statistics parts. QuadraticFormsOverABase §§1.1–1.3 treats the half-discriminant of a quadratic form of every rank over an arbitrary base; at n = 3 it is §1.3's `4 Det`, and its odd-rank transformation rule specializes to §1.3's factor `(det M)^2`.
+The later arithmetic-statistics parts use the exact targets supplied here. Field and Selmer comparisons identify their family, height, equivalence relation and local weights before applying an arithmetic average. Probability convergence alone supplies no unbounded moment identity. AnalyticNumberTheoryPartII §§5.4–5.5 supplies the cubic dictionaries and takes no input from the statistics parts.
 
 ## Scope and ownership
 
