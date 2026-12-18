@@ -3269,8 +3269,8 @@ computation. Derive it as follows; only the split connected reductive group `�
    `A = (⟨α_j, α_i^∨⟩)` is a Cartan matrix of finite type. `H_ℚ = X_*(T) ⊗ ℚ` with `h_i = α_i^∨` and
    the `α_i` is a rational realization of `A` (KacMoody 0.2), minimal exactly when `𝐆_E` is
    semisimple, with weight lattice `X^*(T)` and coweight lattice `X_*(T)` (KacMoody 0.3); its base
-   change to `E` is `𝔱 = Lie(T)`, with `h_i` becoming `dα_i^∨(1)` (ReductiveGroups 7.5).
-   ReductiveGroups 7.5 makes the root spaces lines with `[𝔤_α, 𝔤_{−α}] = E·dα^∨(1)` and, `E` having
+   change to `E` is `𝔱 = Lie(T)`, with `h_i` becoming `dα_i^∨(1)` (ReductiveGroups 7.6).
+   ReductiveGroups 7.6 makes the root spaces lines with `[𝔤_α, 𝔤_{−α}] = E·dα^∨(1)` and, `E` having
    characteristic zero, makes `[𝔤_E, 𝔤_E]` semisimple with splitting Cartan subalgebra
    `span(h_i)`, roots the restrictions of the `α ∈ Δ` and coroots the `dα^∨(1)`, and gives
    `𝔤_E = [𝔤_E, 𝔤_E] ⊕ 𝔠` with `𝔠 = ⋂_i ker α_i ⊆ 𝔱` (`A` is invertible, so
@@ -3282,7 +3282,7 @@ computation. Derive it as follows; only the split connected reductive group `�
    entries `⟨α_i, α_j^∨⟩`) and KacMoody 1.1's comparison with `Matrix.ToLieAlgebra`, and on the
    centre by KacMoody 1.1's central splitting.
 2. *The parabolic.* Let `J ⊆ I` be the simple roots of `M`. Then `Lie(M_E) = 𝔤_J` and
-   `𝔫_E = 𝔲_J` (ReductiveGroups 7.5: the roots of `T` on `Lie(M)` are `Δ_J`, those on `Lie(N)` are
+   `𝔫_E = 𝔲_J` (ReductiveGroups 7.6: the roots of `T` on `Lie(M)` are `Δ_J`, those on `Lie(N)` are
    `Δ⁺ ∖ Δ_J`). The Weyl group of `(𝐆_E, T)` is that of the realization with the same length
    function (ReductiveGroups 7.2, KacMoody 2.1), and `W^P` is literally `ᴶW`. The `ρ` here satisfies
    `ρ(h_i) = 1`, and `w·λ` does not depend on the values of `ρ` on `𝔠`, because
@@ -3307,7 +3307,7 @@ computation. Derive it as follows; only the split connected reductive group `�
 cohomological form with coefficients in finite type, and the inversion sets of `ᴶW`); KacMoody
 §§0.2–0.3 (realizations, enlargements, lattices), §1.1 (presented algebra, central splitting,
 comparison with `Matrix.ToLieAlgebra`), §§2.1–2.2 (Weyl group, inversion sets), §3.1 (simple
-highest-weight modules); ReductiveGroups §§6.2, 7.2, 7.3, 7.5 and 10B; Tau Ceti
+highest-weight modules); ReductiveGroups §§6.2, 7.2, 7.3, 7.6 and 10B; Tau Ceti
 `TauCeti.serreLiftEquiv`; ALS.F.5 (absolute cochains); ALS.F.7 (algebraic weights).
 
 **Checks.**
@@ -3707,7 +3707,7 @@ Layers 2, 3a and 3b; SmoothRepresentationsOfLocalGroups SR.2.2 and SR.4.1; Reduc
 RG2.3.3, RG2.4.2 and RG2.4.4; Layer ALS.F (ALS.F.2 and ALS.F.5);
 RepresentationTheory/LieHighestWeight,
 Layers 4, 5 and 9; CohomologyOfGroupSchemesAndCurrentAlgebras §4.4, KacMoody Layers 0–3 and
-ReductiveGroups §§6.2, 7.2, 7.3, 7.5 and 10B (ALS.4.5); Mathlib (`groupCohomology`,
+ReductiveGroups §§6.2, 7.2, 7.3, 7.6 and 10B (ALS.4.5); Mathlib (`groupCohomology`,
 `CategoryTheory.IsIdempotentComplete`).
 
 ## Layer ALS.5a: Finite-level duality with orientation coefficients
@@ -4876,7 +4876,7 @@ canonical models and their compactifications are not treated.
   ALS.4.5.
 - **ReductiveGroups**: §6.2 (linear reductivity of reductive groups in characteristic zero), §7.2
   (roots as weights of `T` on `Lie(G)`, the root datum, positive systems of Borel subgroups, the Weyl
-  group), §7.3 (parabolic subgroups and Levi decompositions), §7.5 (one-dimensional root spaces of
+  group), §7.3 (parabolic subgroups and Levi decompositions), §7.6 (one-dimensional root spaces of
   `Lie(G)` with `[𝔤_α, 𝔤_{−α}] = k·dα^∨(1)`, the roots of a standard parabolic subgroup, of its
   Levi subgroup and of its unipotent radical, and in characteristic zero the semisimple derived
   algebra, its splitting Cartan subalgebra and the central complement), §10B (simple rational
