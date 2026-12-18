@@ -70,8 +70,11 @@ word problem. Layers 4 and 6 are independent of Layer 3, and of each other.
   `f (g * h) = ρ g (f h) + f g`, Mathlib's `groupCohomology.cocycles₁`.
 - **Names.** `symmRel`, `IsConjRelDecomp`, `area`, `kerBall` and `dehn`, in the namespace
   `Group.Presentation`, and the lemmas named in §§1.1–1.2, are the names of Mathlib pull request
-  #42005. A name in code font that is neither in Mathlib or Tau Ceti, nor in that pull request,
-  nor declared in `Suggested.lean`, is a proposed name for a target of this roadmap.
+  #42005. A name in code font that is neither in Mathlib or Tau Ceti, nor in that pull request, nor
+  declared in `Suggested.lean`, is a proposed name for a target of this roadmap. The dot form of
+  this text (`P.area w`) is the intended one; `Suggested.lean` declares its names inside the
+  roadmap namespace, where a name whose first explicit argument has a Mathlib or Tau Ceti type is
+  applied as a function (`area P w`).
 
 ## Layer 1: area and the Dehn function
 
