@@ -1437,7 +1437,7 @@ of the dual Tate module over any number field) and EllipticCurves Layer 5 (the q
 and its point isomorphism). The analytic statements use «Elliptic coefficient summability» and
 «Continuation and the functional equation» of this layer, Mathlib
 `NumberTheory/LSeries/Convolution.lean`, Tau Ceti
-`TauCeti/AlgebraicGeometry/EllipticCurve/LFunction.lean` and the analytic identity theorem.
+`TauCeti/AlgebraicGeometry/EllipticCurve/LFunction/Basic.lean` and the analytic identity theorem.
 
 **Checks.**
 
@@ -1615,7 +1615,7 @@ of GL₂-type over ℚ belongs to EllipticCurveModularityPartIIGL2TypeAbelianVar
 
 ## Exact supplier contracts
 
-The library reference points are Mathlib `1b1ccf4` and Tau Ceti `2fd255d`. The following existing declarations
+The library reference points are the pinned Mathlib and Tau Ceti. The following existing declarations
 are used with their stated generality.
 
 | Declaration | Input supplied here |
@@ -1629,13 +1629,13 @@ are used with their stated generality.
 | `Int.eq_zero_of_abs_lt_dvd` | `m∣ x` and `abs(x) < m` force `x=0` |
 | `HeckeRing.GL2.Newform` | normalized newforms at a fixed positive level and weight |
 | `Newform.eq_of_forall_notMem_eigenvalue_eq` | equality at a fixed level and character from agreement at all good indices outside a finite set |
-| `Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq` | Tau Ceti `Newforms/StrongMultiplicityOne.lean`: newforms of levels N, M and equal weight whose characters induce the same character modulo `lcm N M`, with equal eigenvalues at every prime `p ∤ NM` outside a finite set, have N = M and are the same function |
+| `Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq` | Tau Ceti `Newforms/StrongMultiplicityOne/Basic.lean`: newforms of levels N, M and equal weight whose characters induce the same character modulo `lcm N M`, with equal eigenvalues at every prime `p ∤ NM` outside a finite set, have N = M and are the same function |
 | `WeierstrassCurve.localPolynomial` | the integer polynomial in the four reduction cases above |
 | `WeierstrassCurve.IsSemistable` | Tau Ceti `MinimalModel/Semistable.lean`: good or multiplicative reduction at every prime of the base ring `O` |
 | `WeierstrassCurve.LFunction`, `WeierstrassCurve.LSeries` | the formal coefficients and their complex Dirichlet series |
 
 For the number-field convergence target, Tau Ceti supplies
-`TauCeti.normCoeff_eq_sum_normFiber` in
+`TauCeti.normCoeff_eq_sum_absNormFiber` in
 `TauCeti/NumberTheory/ArithmeticDirichletSeries/NormCoeff.lean`,
 `TauCeti.normCoeff_convolution` in the corresponding `Convolution/Basic.lean`, and
 `TauCeti.summable_absNorm_rpow_ideal_iff` in the corresponding `Convergence.lean`.
@@ -1705,7 +1705,7 @@ intertwines the Galois actions up to the quadratic character: Tau Ceti
 `WeierstrassCurve.quadraticTwistPointEquiv` and
 `WeierstrassCurve.quadraticTwistPointEquiv_map_eq_quadraticCharacter_smul_map` in
 `TauCeti/AlgebraicGeometry/EllipticCurve/QuadraticTwist/Basic.lean`. For a curve over any number
-field, `TauCeti/AlgebraicGeometry/EllipticCurve/LFunction.lean` supplies multiplicativity of
+field, `TauCeti/AlgebraicGeometry/EllipticCurve/LFunction/Basic.lean` supplies multiplicativity of
 the coefficients (`WeierstrassCurve.isMultiplicative_LFunction`), first coefficient 1
 (`WeierstrassCurve.LFunction_apply_one`), and finite order at each point for every continuation
 of the series to a connected open set

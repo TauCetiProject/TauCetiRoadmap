@@ -21,10 +21,11 @@ All elliptic statements include curves with geometric complex multiplication.
 The small-isogeny conclusions use native j-invariants and geometric point subgroups;
 they require no modular-curve carrier in their statements.
 
-At Mathlib `1b1ccf4` and Tau Ceti `2fd255d`, the Artin conductor of a two-dimensional
+At the pinned Mathlib and Tau Ceti, the Artin conductor of a two-dimensional
 ℓ-adic or residual Galois representation and the residual
-attachment API are absent; Tau Ceti has Artin conductor exponents only for characters of
-finite Galois extensions of local fields. Its `WeierstrassCurve.algorithmicConductor`,
+attachment API are absent; Tau Ceti has Artin conductors only for characters of
+finite Galois extensions of local fields and, through lower ramification groups, for
+representations of a group acting on a local ring. Its `WeierstrassCurve.algorithmicConductor`,
 computed by Tate's algorithm, is not identified there with the conductor `N_E` of the
 README. Thus the exact-conductor refinements and R29.2's residual attachment cannot be
 stated here. Modularity and
