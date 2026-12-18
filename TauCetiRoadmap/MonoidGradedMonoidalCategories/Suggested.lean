@@ -1,15 +1,21 @@
 import Mathlib.CategoryTheory.GradedObject.Monoidal
 import Mathlib.Algebra.Category.ModuleCat.Colimits
 import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
+import Mathlib.CategoryTheory.Monoidal.Limits.Preserves
+import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
 /-!
-# Suggested interfaces for monoid-graded monoidal categories
+# MonoidGradedMonoidalCategories: target signatures
 
-These are suggested forms, never an exhaustive checklist. The README is
-the definitive specification. Laws and theorem proofs remain admitted;
-the displayed objects, morphisms and natural-transformation components
-are actual data. No second graded category or dummy condition is introduced.
-The small-universe signatures below represent the general-universe README.
+README.md is definitive. The scalar category, naturality, zero-valued
+character, composition and explicit middle-unit normalization have complete
+proofs. The remaining admitted forms specify all monoidal identity
+endomorphisms, invertibility, homogeneous-line dualizability and strong
+pushforward on native all-graded modules. The finite-total normalized carrier,
+its automorphisms, duals and gauge changes are consumed from TauCeti.
+The full unnormalized category/equivalence headlines require the extended
+unitor data of README3.1 and are not asserted by this file's scalar formulas.
 -/
 
 namespace TauCetiRoadmap.MonoidGradedMonoidalCategories
@@ -28,74 +34,142 @@ structure ScalarHom {S : Type u} {A : Type v}
   grade_eq : X.grade = Y.grade
   scalar : A
 
+/-- The scalar-labelled category, with all category laws proved. -/
 instance scalarCategory (S : Type u) (A : Type v) [CommGroup A] :
     Category (ScalarObject S A) where
   Hom X Y := ScalarHom X Y
   id X := ⟨rfl, 1⟩
   comp f g := ⟨f.grade_eq.trans g.grade_eq, f.scalar * g.scalar⟩
-  id_comp := by intros; sorry
-  comp_id := by intros; sorry
-  assoc := by intros; sorry
+  id_comp f := by cases f; simp
+  comp_id f := by cases f; simp
+  assoc f g h := by cases f; cases g; cases h; simp [mul_assoc]
 
 /-- README 1.1: object multiplication keeps the order of a noncommutative monoid. -/
 def scalarTensorObject {S : Type u} {A : Type v} [Monoid S]
     (X Y : ScalarObject S A) : ScalarObject S A := ⟨X.grade * Y.grade⟩
 
 /-- README 0.1: native multiplicative grading, expressed through Additive. -/
-abbrev MonoidGraded (k S : Type) [Field k] :=
+abbrev MonoidGraded (k S : Type u) [Field k] :=
   GradedObject (Additive S) (ModuleCat k)
 
 /-- README 0.1: the actual homogeneous line. -/
-noncomputable def homogeneousLine (k S : Type) [Field k] (s : S) :
-    MonoidGraded k S := by
-  classical
-  exact (GradedObject.single (Additive.ofMul s)).obj (ModuleCat.of k k)
+noncomputable def homogeneousLine (k S : Type u) [Field k] [DecidableEq S] (s : S) :
+    MonoidGraded k S := (GradedObject.single (Additive.ofMul s)).obj (ModuleCat.of k k)
 
 /-- README 2.1: native coproduct pushforward, with its fibre formula. -/
-noncomputable def gradingPushforward (k S T : Type) [Field k]
+noncomputable def gradingPushforward (k S T : Type u) [Field k]
     [Monoid S] [Monoid T] (f : S →* T) :
     MonoidGraded k S ⥤ MonoidGraded k T :=
   GradedObject.map (ModuleCat k) (fun s : Additive S => Additive.ofMul (f s.toMul))
 
 /-- README 2.2: actual scalar components, including zero scalars. -/
-def diagonalNat {k S : Type} [Field k] [Monoid S] (χ : S →* k) :
+def diagonalNat {k S : Type u} [Field k] [Monoid S] (χ : S →* k) :
     𝟭 (MonoidGraded k S) ⟶ 𝟭 (MonoidGraded k S) where
   app V s := ModuleCat.ofHom (χ s.toMul • LinearMap.id)
-  naturality := by intros; sorry
+  naturality V W f := by funext s; ext v; simp
 
-theorem diagonalNat_component {k S : Type} [Field k] [Monoid S]
+/-- Sanity check: evaluation of the scalar natural-transformation definition. -/
+theorem diagonalNat_component {k S : Type u} [Field k] [Monoid S]
     (χ : S →* k) (V : MonoidGraded k S) (s : S) (v : V (Additive.ofMul s)) :
     ((diagonalNat χ).app V (Additive.ofMul s)).hom v = χ s • v := by
-  sorry
+  rfl
 
 /-- Composition is pointwise multiplication, not composition of label maps. -/
-theorem diagonalNat_mul {k S : Type} [Field k] [Monoid S] (χ ψ : S →* k) :
+theorem diagonalNat_mul {k S : Type u} [Field k] [Monoid S] (χ ψ : S →* k) :
     diagonalNat (χ * ψ) = diagonalNat χ ≫ diagonalNat ψ := by
-  sorry
+  ext V s v
+  change (χ s.toMul * ψ s.toMul) • v = ψ s.toMul • (χ s.toMul • v)
+  simp only [smul_smul]
+  rw [mul_comm]
 
 /-- The elementary monoid character giving degree-zero projection, README 2.2. -/
-def degreeZeroCharacter (k : Type) [Field k] : Multiplicative ℕ →* k where
+def degreeZeroCharacter (k : Type u) [Field k] : Multiplicative ℕ →* k where
   toFun n := if n.toAdd = 0 then 1 else 0
-  map_one' := by sorry
-  map_mul' := by intros; sorry
+  map_one' := by simp
+  map_mul' a b := by simp only [toAdd_mul, Nat.add_eq_zero_iff]; split_ifs <;> simp_all
 
-theorem degreeZeroCharacter_positive (k : Type) [Field k] (n : ℕ) (hn : 0 < n) :
+/-- Sanity check: the degree-zero character vanishes at positive additive degrees. -/
+theorem degreeZeroCharacter_positive (k : Type u) [Field k] (n : ℕ) (hn : 0 < n) :
     degreeZeroCharacter k (Multiplicative.ofAdd n) = 0 := by
-  sorry
+  simp [degreeZeroCharacter, hn.ne']
 
 /-- README 3.1: the source 2-cochain differential, with its actual orientation. -/
-def cochainDifferential {G k : Type} [Group G] [Field k]
+def cochainDifferential {G k : Type u} [Group G] [Field k]
     (b : G → G → kˣ) (g h l : G) : kˣ :=
   b h l * b g (h * l) / (b (g * h) l * b g h)
 
 /-- README 3.1: explicit unit-normalizing cochain, not merely its existence. -/
-noncomputable def normalizationCochain {G k : Type} [Group G] [Field k]
+noncomputable def normalizationCochain {G k : Type u} [Group G] [Field k]
     (ω : G → G → G → kˣ) (g h : G) : kˣ := by
   classical
   exact if g = 1 then (ω 1 1 h)⁻¹ else if h = 1 then ω g 1 1 else 1
 
 /-- Tensorator for source ω and target ω·d b uses b⁻¹, README 3.1. -/
-def gaugeTensorScalar {G k : Type} [Group G] [Field k]
+def gaugeTensorScalar {G k : Type u} [Group G] [Field k]
     (b : G → G → kˣ) (g h : G) : kˣ := (b g h)⁻¹
+
+
+/-- The cocycle identity determines the middle-unit associator. -/
+theorem cocycle_middle_unit {G k : Type u} [Group G] [Field k]
+    (ω : G → G → G → kˣ)
+    (hω : ∀ g h l m, ω h l m * ω g (h*l) m * ω g h l =
+      ω (g*h) l m * ω g h (l*m)) (g h : G) :
+    ω g 1 h = ω g 1 1 * ω 1 1 h := by
+  have he : ω g 1 h * (ω g 1 1 * ω 1 1 h) = ω g 1 h * ω g 1 h := by
+    simpa [mul_comm, mul_left_comm, mul_assoc] using hω g 1 1 h
+  exact (mul_left_cancel he).symm
+
+/-- The explicit cochain normalizes the middle-unit associator. -/
+theorem normalization_middle_unit {G k : Type u} [Group G] [Field k]
+    (ω : G → G → G → kˣ)
+    (hω : ∀ g h l m, ω h l m * ω g (h*l) m * ω g h l =
+      ω (g*h) l m * ω g h (l*m)) (g h : G) :
+    ω g 1 h * cochainDifferential (normalizationCochain ω) g 1 h = 1 := by
+  classical
+  have he : (ω 1 1 1 * ω 1 1 1) * ω 1 1 1 =
+      (ω 1 1 1 * ω 1 1 1) * 1 := by
+    simpa [mul_assoc] using hω 1 1 1 1
+  have h111 : ω 1 1 1 = 1 := mul_left_cancel he
+  have hb : normalizationCochain ω g 1 = ω g 1 1 := by
+    by_cases hg : g = 1
+    · subst g; simp [normalizationCochain, h111]
+    · simp [normalizationCochain, hg]
+  have hc : normalizationCochain ω 1 h = (ω 1 1 h)⁻¹ := by
+    simp [normalizationCochain]
+  simp only [cochainDifferential, one_mul, mul_one]
+  rw [hb, hc, cocycle_middle_unit ω hω]
+  simp [div_eq_mul_inv, mul_assoc]
+
+
+/-- The native convolution instance under the declared preservation imports. -/
+noncomputable instance monoidGradedMonoidal (k S : Type u) [Field k] [Monoid S]
+    [DecidableEq S] : MonoidalCategory (MonoidGraded k S) := inferInstance
+
+/-- Every multiplicative scalar character gives a monoidal transformation. -/
+theorem diagonalNat_monoidal {k S : Type u} [Field k] [Monoid S] [DecidableEq S]
+    (χ : S →* k) : NatTrans.IsMonoidal (diagonalNat χ) := by
+  sorry
+
+/-- All monoidal endomorphisms, including noninvertible ones, are scalar characters. -/
+theorem monoidalNat_character {k S : Type u} [Field k] [Monoid S] [DecidableEq S]
+    (η : 𝟭 (MonoidGraded k S) ⟶ 𝟭 (MonoidGraded k S)) [NatTrans.IsMonoidal η] :
+    ∃! χ : S →* k, η = diagonalNat χ := by
+  sorry
+
+/-- Invertibility detects nonzero character values, without a group hypothesis. -/
+theorem diagonalNat_isIso_iff {k S : Type u} [Field k] [Monoid S]
+    (χ : S →* k) : IsIso (diagonalNat χ) ↔ ∀ s, χ s ≠ 0 := by
+  sorry
+
+/-- A homogeneous line has a right dual exactly at an invertible monoid degree. -/
+theorem homogeneousLine_hasRightDual_iff {k S : Type u} [Field k] [Monoid S]
+    [DecidableEq S] (s : S) : Nonempty (HasRightDual (homogeneousLine k S s)) ↔ IsUnit s := by
+  sorry
+
+/-- Native grading pushforward admits the strong monoidal comparison of the roadmap. -/
+theorem gradingPushforward_monoidal {k S T : Type u} [Field k] [Monoid S] [Monoid T]
+    [DecidableEq S] [DecidableEq T] (f : S →* T) :
+    Nonempty (Functor.Monoidal (gradingPushforward k S T f)) := by
+  sorry
 
 end TauCetiRoadmap.MonoidGradedMonoidalCategories

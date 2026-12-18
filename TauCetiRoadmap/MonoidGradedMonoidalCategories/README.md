@@ -5,9 +5,11 @@ categories with noninvertible homogeneous objects and noninvertible monoidal
 endomorphisms of the identity. This roadmap builds these examples on Mathlib's
 existing graded-object convolution, proves grading-pushforward and scalar
 transformation classifications, and compares unnormalized cocycle presentations
-with the normalized rigid group-graded model. It supplies the generality of
-EGNO Examples 2.3.6, 2.3.8–2.3.10, 2.5.2 and 2.5.6 without turning every monoid
-into a group or every monoidal transformation into an isomorphism.
+with the normalized rigid group-graded model. Its headline contracts classify all monoidal identity endomorphisms by S→*k,
+characterize invertible ones by nonzero scalar values, and normalize arbitrary
+3-cocycles with explicit unitors. The monoid pushforward extends EGNO’s
+group case without making every degree invertible. The finite-total normalized
+carrier and its automorphisms and duals are consumed from TauCeti.
 
 ## Conventions
 
@@ -22,7 +24,8 @@ elsewhere. The associator sends `(v_a ⊗ w_b) ⊗ z_c` to
 `v_a ⊗ (w_b ⊗ z_c)`. Use chosen native coproducts, their inclusions and
 universal comparison isomorphisms rather than literal equality of sums.
 
-`Vec_S^fd` means finite **total** dimension `dim_k(⊕_s V_s)`, equivalently
+Use `TauCeti.VecTwisted k S` at the trivial normalized cocycle as
+`Vec_S^fd`. It means finite **total** dimension `dim_k(⊕_s V_s)`, equivalently
 finite support and finite-dimensional components. It does not mean merely
 finite-dimensional components. A strong monoidal functor has tensorator
 `F(V) ⊗ F(W) → F(V ⊗ W)` and unit map `k → F(k)`. A monoidal natural
@@ -38,10 +41,12 @@ action, and the associator acts by `ω(g,h,l)`. Write
 
 ### 0.1 Convolution and homogeneous components
 
+Source: EGNO Example 2.3.6, p.27.
+
 Reuse the native graded category, `GradedObject.map`, `single`, and
-`GradedObject.Monoidal` convolution and coherence. Supply the actual
-coproduct-existence and tensor-preservation instances for `ModuleCat k`
-for arbitrary small index types. Establish the component formula above,
+`GradedObject.Monoidal` convolution and coherence. Mathlib supplies the convolution monoidal instance for `ModuleCat k`
+under `ModuleCat.Monoidal.Closed`, `Monoidal.Limits.Preserves` and
+`DecidableEq S`; this is the native instance, not a new construction. Establish the component formula above,
 summand-inclusion naturality, tensor-map formula, associator and unit
 component formulas, and extensionality by homogeneous summands. Define
 `δ_s = single(s)(k)` and give natural isomorphisms
@@ -59,23 +64,28 @@ product and coproducts.
 
 ### 0.2 Finite total dimension
 
-Build the full subcategory `Vec_S^fd` using finite total dimension of the
-direct sum. Prove its finite-support/finite-component characterization,
-closure under unit, convolution, finite sums, kernels and cokernels, and
-the resulting full faithful k-linear strong monoidal inclusion into
-`Vec_S`. Each object is a finite sum of `δ_s`, with multiplicity
-`dim_k V_s`; the `δ_s` are pairwise nonisomorphic simple objects. Tensor
-dimension is the product of total dimensions. No finite cardinality of
-`S` is needed. Give the explicit warning example `S = Multiplicative ℕ`
-with one copy of `k` in every degree: every component is finite-dimensional
-but total dimension is infinite.
+Consume `TauCeti.VecTwisted k S` at the trivial normalized cocycle:
+`objects_isMonoidal` and `instMonoidalCategory` supply closure under the
+unit and convolution; `delta`, `deltaHom` and
+`bijective_algebraMap_delta` supply homogeneous lines and their scalar maps.
+TauCeti’s native `HasFiniteSupport` supplies closure under subobjects,
+quotients and finite products. Prove the equivalence of its finite-support,
+finite-projective component predicate with finite total dimension over k,
+the finite-sum classification by δ_s and the total-dimension formulas.
+Construct the comparison with the all-graded category and its full faithful
+linear strong monoidal inclusion; the carrier is not rebuilt.
+No finite cardinality of S is needed. For `S = Multiplicative ℕ`, one copy
+of k in every degree has finite-dimensional components but infinite total
+dimension.
 
-*Needs:* §0.1; Mathlib `CategoryTheory.FullSubcategory`,
+*Needs:* §0.1; Mathlib `CategoryTheory.ObjectProperty.FullSubcategory`,
 `FiniteDimensional`, `Module.finrank`, direct sums and finite support.
 
 ## Layer 1: scalar skeletal models
 
 ### 1.1 The category C_S(A)
+
+Source: EGNO Example 2.3.6, p.27.
 
 Construct objects `δ_s`, with Hom equal to a copy of `A` when the labels
 agree and empty otherwise. A morphism can be represented by a label
@@ -84,7 +94,7 @@ multiplication, tensor multiplies object labels in their given order and
 multiplies scalars. Prove category laws, tensor interchange, strict
 associativity and unit comparison, and all basic Hom/isomorphism formulas.
 The scalar interchange uses commutativity of `A`, not commutativity of `S`.
-Every arrow is invertible, but not every object is tensor-invertible.
+Every arrow is invertible; δ_s is tensor-invertible precisely when s is a unit.
 Define the functor induced by a monoid map on labels and a group map on
 scalars and prove its strong monoidal structure and composition formulas.
 
@@ -92,6 +102,8 @@ scalars and prove its strong monoidal structure and composition formulas.
 `CategoryTheory.MonoidalCategory`, `MonoidHom`, `CommGroup`.
 
 ### 1.2 Comparison with graded lines
+
+Source: EGNO Example 2.3.6, p.27.
 
 For `A = kˣ`, construct the fully faithful strong monoidal functor from
 `C_S(kˣ)` to the category with objects `δ_s` and **only their invertible
@@ -109,6 +121,8 @@ graded-line subcategory. Do not replace its Hom with Mathlib's
 
 ### 2.1 Pushforward along a monoid homomorphism
 
+Source: EGNO Example 2.5.2, p.32, for groups; the monoid case is an extension here.
+
 For `f : S →* T`, reuse `GradedObject.map` to construct
 `f_! : Vec_S → Vec_T`, with `(f_! V)_t = ⊕_{f(s)=t} V_s`.
 Build a strong monoidal tensorator using the actual canonical bijection
@@ -116,14 +130,17 @@ between indices `(s,r)` and `((f(s),f(r)),s,r)` with their multiplication
 constraints; prove its formulas on each tensor summand, inverse,
 naturality, unit and associator coherence. Supply `f_!(δ_s) ≅ δ_{f(s)}`,
 canonical identity/composition comparisons and their coherence. Restrict
-to finite total dimension: the image of finite support is finite even
-when fibres of `f` are infinite. The map to the trivial monoid gives
-the ordinary forgetful/direct-sum tensor functor.
+to finite total dimension: consume `CategoryTheory.GradedObject.HasFiniteSupport.mapObj` for
+the finite image of support, even when fibres of f are infinite. Consume `CategoryTheory.GradedObject.totalLaxMonoidal` for the lax half
+of the direct-sum functor and prove its strong comparison for this field case.
 
 *Needs:* §§0.1–0.2; Mathlib `CategoryTheory.GradedObject.map`,
 `CategoryTheory.GradedObject.mapObj`, coproduct comparison isomorphisms.
 
 ### 2.2 All monoidal endomorphisms of the identity
+
+Source: EGNO Example 2.5.6, p.33. Native acceptance forms are
+`diagonalNat_monoidal` and `monoidalNat_character`.
 
 Classify **endomorphisms**, not just automorphisms:
 `End_⊗(Id_{Vec_S}) ≅ (S →* k)` as multiplicative monoids.
@@ -141,33 +158,47 @@ multiplicative monoid of `k`, so zero values are permitted.
 
 Check: for `S = Multiplicative ℕ`, `χ(0)=1` and `χ(n)=0` for `n>0`
 give the degree-zero projection, a monoidal transformation whose
-component on `δ_1` (degree one in additive notation) is zero.
+component on the line in additive degree one is zero; the unit line is
+in additive degree zero. `degreeZeroCharacter_positive` is a sanity check.
 
 ### 2.3 Invertibility and the group boundary
 
+Source: EGNO Example 2.10.14; Remark 2.6.2, p.34.
+Acceptance forms: `diagonalNat_isIso_iff` and `homogeneousLine_hasRightDual_iff`.
+
 The transformation of §2.2 is an isomorphism iff every `χ(s)` is
-nonzero. Identify its automorphism subgroup with `S →* kˣ` by the
-explicit lift and inverse; for a group `G`, every map `G →* k` has
+nonzero. For the finite-total carrier consume
+`TauCeti.VecTwisted.monoidalAutCharacterEquiv`; prove restriction of the
+all-graded automorphisms identifies it with this supplied subgroup, for a group `G`, every map `G →* k` has
 nonzero values, and all these transformations are invertible.
 Prove that `δ_s` has a left and right dual iff `s` is a unit of `S`;
 when `s` is a unit, give its dual, evaluation, coevaluation and triangle
-identities. For group grading, construct duals of every finite-total
-object by `(V*)_g = (V_{g⁻¹})*`. No rigidity assertion is made for all
+identities. For group grading, consume `VecTwisted.rigidCategory` and
+`VecTwisted.rightDual_obj` for finite-total duals
+`(V*)_g = (V_{g⁻¹})*`; prove the comparison with the untwisted carrier. No rigidity assertion is made for all
 arbitrary-dimensional graded vector spaces. Relate the group automorphism
 classification to the untwisted case of PivotalSpherical §8.2.
 
-*Needs:* §§0.1–0.2, 2.2; Mathlib rigid-category duals,
+*Needs:* §§0.1–0.2, 2.2; PivotalSpherical §8.2; TauCeti
+`VecTwisted.monoidalAutCharacterEquiv`, `rigidCategory`, `rightDual_obj`;
+Mathlib rigid-category duals,
 `IsUnit`, `Units`, finite-dimensional vector-space duality.
 
 ## Layer 3: cocycle presentations with their unitors
 
 ### 3.1 Unnormalized cocycles and explicit normalization
 
+Source: EGNO Example 2.3.8 and Exercise 2.3.9, p.28;
+equations(2.30)–(2.31), p.33, and Remark 2.6.3, p.34.
+The middle-unit normalization is `normalization_middle_unit`.
+
 For a group `G` and a not necessarily normalized `ω : G³ → kˣ`
 satisfying
 `ω(h,l,m)ω(g,hl,m)ω(g,h,l) = ω(gh,l,m)ω(g,h,lm)`,
-construct the all-graded and finite-total twisted categories using the
-same native convolution and associator multiplied by `ω(g,h,l)`.
+Consume `TauCeti.TwistedGradedObject` and its monoidal instance for
+normalized data, and `TauCeti.VecTwisted` for its finite-total restriction.
+Extend the all-graded presentation to unnormalized ω on the same native
+convolution with associator multiplied by ω(g,h,l).
 The left unitor in degree `g` is multiplication by `ω(1,1,g)⁻¹`;
 the right unitor is multiplication by `ω(g,1,1)`. Prove naturality,
 pentagon, triangle, their equality at the unit and all summand formulas.
@@ -177,9 +208,10 @@ In particular prove `ω(1,1,1)=1` and
 Give an explicit 2-cochain `b` with
 `b(1,h)=ω(1,1,h)⁻¹`, `b(g,1)=ω(g,1,1)` and `b(g,h)=1` otherwise.
 The overlap at `(1,1)` agrees. Prove `ω' = ω · d b` is normalized.
-Construct the identity-on-underlying-grading strong monoidal equivalence
-from the `ω` category to the `ω'` category with tensorator `b(g,h)⁻¹`
-and unit scalar `1`, including all coherence and inverse formulas.
+For normalized data consume `TauCeti.GradedObject.TwistingCocycle.Gauge`,
+`Gauge.equivalence` and `Gauge.functorMonoidal`. Extend this comparison
+to the unnormalized source and target with tensorator b(g,h)⁻¹ and unit
+scalar1 for the explicit normalizing cochain, and prove its equations.
 More generally, the same formula transports any `ω' = ω · d b`,
 with unit scalar `b(1,1)`, checking the unnormalized source and target
 unitors. Prove composition of gauge transports and action on Hom spaces.
@@ -190,14 +222,15 @@ Mathlib `CategoryTheory.MonoidalCategory`,
 
 ### 3.2 Comparison with the normalized rigid owner
 
-Compare the finite-total normalized `k`-linear group-graded model of
-§3.1 with PivotalSpherical §8.1 at `R=k`, preserving each component,
+Identify the normalized finite-total model of §3.1 with the already
+supplied `TauCeti.VecTwisted k G c` of PivotalSpherical §8.1; it is the
+same carrier, not a second equivalence target. Preserve each component,
 scalar, summand inclusion, associator and dual. Use that owner's
 normalized cocycle equivalence and finite-projective duality, rather
-than redeveloping its pivotal/spherical structures. Establish the
-comparison as a k-linear strong monoidal equivalence and record its
-object/morphism, tensorator, unit and normalization formulas. With
-§3.1 this gives the rigid interpretation of the unnormalized examples.
+than redeveloping its pivotal/spherical structures. The common carrier
+has the supplied object/morphism, tensorator, unit and normalized-dual
+formulas. The unnormalized equivalence of §3.1 gives the additional rigid
+interpretation, without another normalized-category comparison.
 
 *Needs:* §§0.2, 3.1; PivotalSpherical §8.1.
 
@@ -225,7 +258,9 @@ incorrectly require every transformation to be an equivalence.
 
 ## Scope and ownership
 
-This roadmap owns the monoid/general-size graded category comparisons,
+This roadmap consumes TauCeti’s finite-support carrier, automorphism
+classification, group-graded duals and normalized gauge changes. It owns
+the additional monoid/general-size graded category comparisons,
 scalar skeletal model with trivial coefficient action, grading pushforward,
 identity endomorphism classification and unnormalized-unit bridge.
 Mathlib owns the underlying graded convolution and reindexing APIs.
@@ -245,10 +280,24 @@ fusion-category structure is made for an infinite set of degrees.
 `GradedObject.map` and `mapObj` are coproduct pushforward for a map of
 indices. `GradedObject.Monoidal` supplies ordered convolution, summand
 inclusions, tensor morphisms, associators and unitors under its stated
-coproduct/preservation assumptions. The module-category instances and
-comparisons required to instantiate those assumptions are targets in
-§0.1. Full subcategories, finite dimension, tensor duals and monoidal
+coproduct/preservation assumptions. The ModuleCat preservation instances are supplied by the imports
+listed in §0.1; the component and homogeneous-line comparisons remain targets. Full subcategories, finite dimension, tensor duals and monoidal
 natural transformations are used in their native forms.
+
+### From TauCeti
+
+`VecTwisted` is the finite-support finite-projective monoid-graded carrier;
+its `objects_isMonoidal`, `instMonoidalCategory`, `delta`, `deltaHom` and
+`bijective_algebraMap_delta` supply the tensor closure and homogeneous maps.
+`VecTwisted.monoidalAutCharacterEquiv` supplies finite-total automorphisms,
+and `rigidCategory` and `rightDual_obj` supply group-graded duals.
+`TwistedGradedObject.instMonoidalCategory` and
+`GradedObject.TwistingCocycle.Gauge.equivalence`/`functorMonoidal` supply
+normalized cocycle changes. `GradedObject.HasFiniteSupport.mapObj` and
+`GradedObject.totalLaxMonoidal` supply the support image and lax total functor.
+The all-graded endomorphisms allowing zero values, dualizable-line criterion,
+strong pushforward comparison and unnormalized unit/cochain extension are
+this roadmap’s additional targets.
 
 ### From CohomologyOfGroups
 
@@ -263,13 +312,15 @@ in §3.1, not inferred as unspecified data from a cohomology-class equality.
 §8.1 supplies normalized group-graded finitely supported finite-projective
 modules, the twisted associator, their duals and normalized cocycle
 equivalences. At `R=k` its objects are exactly finite-total graded vector
-spaces. §3.2 proves the actual comparison to this model; no new pivotal
-or spherical owner is introduced.
+spaces. §3.2 identifies the already shared normalized carrier, and §3.1
+provides the unnormalized extension. §8.2 supplies the normalized
+automorphism-character comparison consumed in §2.3.
 
 ## References
 
 - [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*,
-  AMS, 2015: Examples 2.3.6, 2.3.8–2.3.10, 2.5.2 and 2.5.6;
+  AMS, 2015: Examples2.3.6,2.3.8,2.5.2,2.5.6,2.10.14; Exercise2.3.9,
+  Remark2.3.10 and Remarks2.6.2–2.6.3;
   Proposition 2.6.1 for group-cocycle equivalences.
 - [MacLane] S. Mac Lane, *Categories for the Working Mathematician*,
   second edition, Springer, 1998, Chapter VII, monoidal categories.
