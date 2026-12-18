@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import pathlib
@@ -15,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -161,6 +163,19 @@ def worker_read(text: str) -> tuple[dict[str, tuple[str, list[str], list[str]]],
         for n in left.values():
             n.difference_update(ready)
     return items, problems
+
+
+def fp_from_material(data: dict) -> str:
+    """`fp` recomputed from a `--material` object alone, by the recipe of goals/README.md, after checking
+    each piece against the SHA-256 its `parts` entry gives."""
+    ctx = data["context"]
+    layer = ctx["layer_introduction"] + ("\n\n" + ctx["dependencies"] if ctx["dependencies"] else "")
+    pieces = [("rule", str(data["fp_rule"])), ("opening", ctx["opening"]), ("layer", layer), ("text", data["text"])]
+    pieces += [(f"lean {d['name']}", d["signature"]) for d in data["lean"]]
+    assert [p["label"] for p in data["parts"]] == [label for label, _t in pieces], data["parts"]
+    for part, (_label, text) in zip(data["parts"], pieces):
+        assert part["sha256"] == hashlib.sha256(text.encode("utf-8")).hexdigest(), part
+    return hashlib.sha256("\n\x1e\n".join(t for _l, t in pieces).encode("utf-8")).hexdigest()
 
 
 def goal(*roots: tuple[str, list[str] | None], exclude=(), description="A goal.",
@@ -577,6 +592,15 @@ substitution; Alpha §1.2 for the topology.
         (root / "goals" / "G-items.md").unlink(missing_ok=True)
         g = gg.GoalFile(gg.GoalTree(root, gone={"Beta", "Alpha"}), root / "goals" / "G.toml")
         self.assertEqual(self.items(g.text())["Alpha.2.1"]["clauses"].get("held"), "unresolved reference Beta §1.1")
+
+    def test_ambiguous_slug_holds(self) -> None:
+        # a slug two units of the README define holds its citer, which an assignable goal does not offer as open
+        alpha = ("# Roadmap: alpha\n\n### 1.1 Consumer\n\n*Needs:* *same-target*.\n\n"
+                 "### 1.2 First (*same-target*)\n\n*Needs:* none.\n\n### 1.3 Second (*same-target*)\n\n*Needs:* none.\n")
+        root = self.tree("ambiguous-slug", {"Alpha": alpha}, goals={"G": goal(("Alpha", ["1.1"]), assignable=True)})
+        item = self.items(self.generate(root, "G"))["Alpha.1.1"]
+        self.assertEqual((item["mark"], item["clauses"].get("held"), item["needs"]),
+                         ("~", "unresolved reference Alpha *same-target*", []))
 
     def test_missing_qualified_roadmap_holds(self) -> None:
         # with the package prefix any name is a roadmap's, a single word or an acronym too, in code font or not
@@ -1494,6 +1518,305 @@ public theorem same (n : Nat) : n = n := rfl
         out = self.base / "at-head"
         gg.checkout_at(root, "HEAD", out)
         return out
+
+    def material_tree(self, name: str) -> pathlib.Path:
+        """Fp (layer introductions, Dependencies, `Suggested.lean`), a lettered roadmap, a numbered item that
+        only a citation names, and an archived roadmap beside its active namesake."""
+        lettered = "# Roadmap: lettered\n\nOpening.\n\n## Layer A: finite\n\nEvery object here is finite.\n\n" \
+                   "### A.1 First\n\nA thing.\n\n### Dependencies\n\nNone.\n"
+        alpha = "# Roadmap: alpha\n\n## Layer 1: base\n\n### 1.1 First\n\n1. The first claim.\n" \
+                "2. The second claim.\n\n### 1.2 Base\n\n*Needs:* 1.1.\n"
+        client = "# Roadmap: client\n\n### 1.1 Uses\n\n*Needs:* Alpha §1.1.2.\n\n### 1.2 Other (C7)\n"
+        root = self.tree(name, {"Fp": FINGERPRINTED, "Let": lettered, "Alpha": alpha, "Client": client,
+                                "Lattices": LATTICES_NEW}, {"Lattices": LATTICES_OLD},
+                         metadata={"Completed/Lattices": 'topic = "math.NT"\nid = "LatticesWithForms"\n'})
+        (root / "TauCetiRoadmap" / "Fp" / "Suggested.lean").write_text(SUGGESTED, encoding="utf-8")
+        return root
+
+    def test_section_material(self) -> None:
+        root = self.material_tree("material")
+        tree = gg.GoalTree(root)
+
+        def material(key: str) -> dict:
+            return gg.section_material(tree, *gg.find_item(tree, key), "c0ffee")
+
+        fp = material("Fp.2.1")
+        self.assertEqual(fp["schema"], "tauceti-section-material/v1")
+        self.assertEqual((fp["key"], fp["section"], fp["roadmap"], fp["roadmap_commit"], fp["title"], fp["line"]),
+                         ("Fp.2.1", {"focus": "Fp", "id": "Fp.2.1"},
+                          {"id": "Fp", "path": "TauCetiRoadmap/Fp", "archived": False}, "c0ffee", "Norms", 25))
+        self.assertEqual(fp["text"], "### 2.1 Norms\n\n`unit_eq` holds.")
+        self.assertEqual(fp["context"], {
+            "opening": "# Roadmap: fingerprints\n\n## Conventions\n\nRings are commutative.",
+            "layer_introduction": "## Layer 2: norms",
+            "dependencies": "### Dependencies\n\nLayer 1 throughout."})
+        self.assertEqual(fp["lean"], [{"name": "Fp.unit_eq", "signature": "namespace Fp\ntheorem unit_eq {R : Type} "
+                                                                           "[CommRing R] (u : R) : u = u"}])
+        self.assertEqual((fp["needs"], fp["held"], fp["pins_exhaustive"]), (["Fp.1.1", "Fp.1.2"], [], False))
+        self.assertEqual([p["label"] for p in fp["parts"]], ["rule", "opening", "layer", "text", "lean Fp.unit_eq"])
+        self.assertEqual((fp["fp_rule"], fp["fp_shown"]), (1, fp["fp"][:12]))
+        items = self.items(gg.items_text(gg.Closure(tree, [(tree.roadmap("Fp"), None)]), "Fp", {"description": "d"}))
+        self.assertEqual(items["Fp.2.1"]["fp"], fp["fp_shown"])
+        # a section of a layer with an introduction of its own; a section under a lettered layer
+        self.assertEqual(material("Fp.1.2")["context"]["layer_introduction"], "## Layer 1: units\n\nUnits first.")
+        self.assertEqual(material("Let.A.1")["context"], {
+            "opening": "# Roadmap: lettered\n\nOpening.",
+            "layer_introduction": "## Layer A: finite\n\nEvery object here is finite.",
+            "dependencies": "### Dependencies\n\nNone."})
+        # an item of a numbered list that only a citation names owns no lines of its own: its text is its span
+        cited = material("Alpha.1.1.2")
+        self.assertEqual((cited["text"], cited["line"], cited["needs"]), ("2. The second claim.", 8, []))
+        self.assertEqual(material("Client.1.1")["needs"], ["Alpha.1.1.2"])
+        # an archived roadmap: done by archival, needing nothing, under its own area heading
+        old = material("LatticesWithForms.1.2")
+        self.assertEqual((old["section"], old["roadmap"], old["needs"]),
+                         ({"focus": "Completed/Lattices", "id": "LatticesWithForms.1.2"},
+                          {"id": "LatticesWithForms", "path": "Completed/Lattices", "archived": True}, []))
+        self.assertEqual(material("Lattices.1.2")["needs"], ["Alpha.1.2", "Lattices.1.1"])
+        # the JSON alone gives `fp`, for every item
+        graph = gg.stated_graph(tree)
+        units = [(graph, u) for u in graph.units]
+        archived = gg.Closure(tree, [(tree.roadmap("LatticesWithForms"), None)])
+        units += [(archived, u) for u in archived.units]
+        for g, u in units:
+            data = gg.section_material(tree, g, u, None)
+            self.assertEqual(fp_from_material(data), data["fp"], data["key"])
+            self.assertEqual(data["fp"], tree.fingerprint(u), data["key"])
+        self.assertEqual(len(units), 14)
+        # the recipe of goals/README.md, as written there
+        readme = (gg.ROOT / gg.GOAL_DIR / "README.md").read_text(encoding="utf-8")
+        recipe = re.search(r"^## What a section asks for\n.*?^```python\n(.*?)^```$", readme, re.M | re.S)
+        exec(recipe.group(1), {"m": fp, "sha256": hashlib.sha256})
+
+    def test_section_material_command(self) -> None:
+        root = self.material_tree("material-command")
+        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "base"], check=True)
+        head = subprocess.run(git + ["rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        run = self.command(root)
+        before = sorted(p for p in root.rglob("*") if ".git" not in p.parts)
+
+        def export(*args) -> tuple[str, dict]:
+            code, output = run("--material", "Fp.2.1", *args)
+            self.assertEqual(code, 0, output)
+            return output, json.loads(output)
+
+        # a clean tree: every form names HEAD and gives what it holds
+        committed, then = export("--at", "HEAD")
+        self.assertEqual((then["roadmap_commit"], then["text"]), (head, "### 2.1 Norms\n\n`unit_eq` holds."))
+        self.assertEqual(fp_from_material(then), then["fp"])
+        self.assertEqual(export()[0], committed)
+        self.assertEqual(export("--worktree")[0], committed)
+        # an uncommitted edit: the default still reads HEAD; `--worktree` reads the edit and names no commit
+        readme = root / "TauCetiRoadmap" / "Fp" / "README.md"
+        readme.write_text(FINGERPRINTED.replace("`unit_eq` holds.", "`unit_eq` holds, and more."), encoding="utf-8")
+        self.assertEqual(export()[0], committed)
+        self.assertEqual(export("--at", "HEAD")[0], committed)
+        _output, now = export("--worktree")
+        self.assertEqual((now["roadmap_commit"], now["text"]), (None, "### 2.1 Norms\n\n`unit_eq` holds, and more."))
+        self.assertNotEqual(now["fp"], then["fp"])
+        self.assertEqual(fp_from_material(now), now["fp"])
+        # what an audit relies on: an export that names a commit has that commit's fingerprint, so a preview
+        # of edited text can only reach it with a null commit, which it refuses
+        readme.write_text(FINGERPRINTED, encoding="utf-8")
+        for dirty in (root / "TauCetiRoadmap" / "Fp" / "metadata.toml", root / "TauCetiRoadmap" / "New" / "README.md",
+                      root / "Completed" / "Lattices" / "Suggested.lean"):
+            dirty.parent.mkdir(exist_ok=True)
+            dirty.write_text("# Roadmap: new\n" if dirty.name == "README.md" else "\n", encoding="utf-8")
+            self.assertIsNone(export("--worktree")[1]["roadmap_commit"], dirty)
+            dirty.unlink()
+        (root / "TauCetiRoadmap" / "New").rmdir()
+        subprocess.run(git + ["add", "TauCetiRoadmap/Fp/README.md"], check=True)
+        for args in ((), ("--at", "HEAD"), ("--worktree",)):
+            data = export(*args)[1]
+            self.assertEqual(data["roadmap_commit"], head, args)
+            self.assertEqual(data["fp"], then["fp"], args)
+        readme.write_text(FINGERPRINTED.replace("`unit_eq` holds.", "`unit_eq` holds, and more."), encoding="utf-8")
+        subprocess.run(git + ["add", "TauCetiRoadmap/Fp/README.md"], check=True)
+        self.assertIsNone(export("--worktree")[1]["roadmap_commit"])
+        self.assertEqual(export()[0], committed)
+        self.assertEqual(json.loads(run("--material", "LatticesWithForms.1.1", "--at", head[:10])[1])["roadmap"],
+                         {"id": "LatticesWithForms", "path": "Completed/Lattices", "archived": True})
+        # `--at` and `--worktree` together are a usage error
+        self.assertEqual(run("--material", "Fp.2.1", "--at", "HEAD", "--worktree")[0], 2)
+        self.assertEqual(run("--material", "Fp.2.1", "--worktree", "--at", "HEAD")[0], 2)
+        # an unknown key, a key that names no item or only an alias, a commit the repository lacks: one
+        # line, exit 1
+        for args, message in ((["Omega.1.1"], "error: Omega.1.1: no roadmap has the id 'Omega'"),
+                              (["Fp.7.7"], "error: Fp.7.7: TauCetiRoadmap/Fp/README.md defines no section or layer '7.7'"),
+                              (["Fp.Layer1"], "error: Fp.Layer1: TauCetiRoadmap/Fp/README.md:7 is not an item the "
+                                              "generator publishes"),
+                              (["Fp"], "error: Fp: a key is the roadmap's id and the item's id, `Area.1.1`"),
+                              (["Client.C7"], "error: Client.C7 is not an item's key: it is an alias of Client.1.2"),
+                              (["Fp.2.1", "--at", "no-such-commit"],
+                               "error: --at no-such-commit: not a commit of this repository")):
+            self.assertEqual(run("--material", *args), (1, message + "\n"), args)
+        self.assertEqual(run("--material")[0], 2)
+        self.assertEqual(sorted(p for p in root.rglob("*") if ".git" not in p.parts), before)
+        # outside a repository only the working tree can be read, and it names no commit
+        run = self.command(self.tree("material-norepo", {"One": "# Roadmap: one\n\n### 1.1 First\n"}))
+        self.assertEqual(run("--material", "One.1.1"),
+                         (1, "error: HEAD is not a commit of this repository; --worktree reads the working tree\n"))
+        code, output = run("--material", "One.1.1", "--worktree")
+        self.assertEqual(code, 0, output)
+        self.assertIsNone(json.loads(output)["roadmap_commit"])
+        # `A1` and `Aα1` both serialize to `Fam.A1`
+        twice = self.tree("material-twice", {"Fam": "# Roadmap: fam\n\n### A1 One\n\n### Aα1 Two\n"})
+        code, output = self.command(twice)("--material", "Fam.A1", "--worktree")
+        self.assertEqual((code, output), (1, "error: Fam.A1 is ambiguous: it names TauCetiRoadmap/Fam/README.md:3 and "
+                                             "TauCetiRoadmap/Fam/README.md:5\n"))
+
+    def test_section_material_of_an_item_only_a_root_names(self) -> None:
+        # an item of a numbered list, or a bold label, that no section cites is an item only of a goal that
+        # names it as a root: its material is exported under the key the goal's list gives it, with the
+        # fingerprint of its row
+        alpha = "# Roadmap: alpha\n\n### 1.1 A list (C7)\n\n1. First statement.\n2. Second statement.\n\n" \
+                "*Needs:* none.\n\n### 1.2 Labels\n\n**A. The bound.** It holds.\n\n## Layer 2: later\n\n" \
+                "### 2.1 Last\n"
+        root = self.tree("material-root", {"Alpha": alpha}, goals={
+            "Numbered": goal(("Alpha", ["1.1.2"]), assignable=True), "Labelled": goal(("Alpha", ["A"]))})
+        tree = gg.GoalTree(root)
+        for stem, key, text, line in (("Numbered", "Alpha.1.1.2", "2. Second statement.\n\n*Needs:* none.", 6),
+                                      ("Labelled", "Alpha.A", "**A. The bound.** It holds.", 12)):
+            rows = self.items(self.generate(root, stem))
+            self.assertEqual(list(rows), [key])
+            graph, u = gg.find_item(tree, key)
+            data = gg.section_material(tree, graph, u, None)
+            self.assertEqual((data["key"], data["text"], data["line"], data["needs"]), (key, text, line, []))
+            self.assertEqual(data["fp_shown"], rows[key]["fp"])
+            self.assertEqual(fp_from_material(data), data["fp"])
+        # the stated graph names neither, and still names what it did
+        self.assertEqual(sorted(gg.stated_graph(tree).slug.values()), ["Alpha.1.1", "Alpha.1.2", "Alpha.2.1"])
+        self.assertEqual(gg.find_item(tree, "Alpha.1.1")[1].line, 3)
+        # an alias, and a layer that stands for its sections, stay no item's key
+        for key, message in (("Alpha.C7", "Alpha.C7 is not an item's key: it is an alias of Alpha.1.1"),
+                             ("Alpha.Layer2", "Alpha.Layer2: TauCetiRoadmap/Alpha/README.md:14 is not an item the "
+                                              "generator publishes"),
+                             ("Alpha.1.1.3", "Alpha.1.1.3: TauCetiRoadmap/Alpha/README.md defines no section or "
+                                             "layer '1.1.3'")):
+            with self.assertRaises(gg.GoalError) as cm:
+                gg.find_item(tree, key)
+            self.assertEqual(str(cm.exception), message)
+        # a key is a slug, which need not be the id it was made from (`A1:foo` is written `A1-foo`, `Aα1`
+        # `A1`): the root is found by the id of the README that is written as the key, and a key that two
+        # such ids are written as names no item
+        def labels(*ids: str) -> str:
+            return "# Roadmap: alpha\n\n### 1.2 Labels\n\n" + "".join(
+                f"**{i}. Bound {n}.** It holds.\n\n" for n, i in enumerate(ids)) + "## Layer 2: later\n\n### 2.1 Last\n"
+        slugged = self.tree("material-slug", {"Colon": labels("A1:foo"), "Greek": labels("Aα1"),
+                                              "Both": labels("A1", "Aα1"), "Hyphen": labels("A1-foo", "A1:foo")},
+                            goals={"Colon": goal(("Colon", ["A1:foo"]), assignable=True),
+                                   "Greek": goal(("Greek", ["Aα1"]), assignable=True)})
+        stree = gg.GoalTree(slugged)
+        for stem, key in (("Colon", "Colon.A1-foo"), ("Greek", "Greek.A1")):
+            rows = self.items(self.generate(slugged, stem))
+            self.assertEqual(list(rows), [key])
+            graph, u = gg.find_item(stree, key)
+            data = gg.section_material(stree, graph, u, None)
+            self.assertEqual((data["key"], data["line"], data["fp_shown"]), (key, 5, rows[key]["fp"]))
+            self.assertEqual(fp_from_material(data), data["fp"])
+        for key, message in (("Both.A1", "Both.A1 is ambiguous: it names TauCetiRoadmap/Both/README.md:5 and "
+                                         "TauCetiRoadmap/Both/README.md:7"),
+                             ("Hyphen.A1-foo", "Hyphen.A1-foo is ambiguous: it names TauCetiRoadmap/Hyphen/README.md:5 "
+                                               "and TauCetiRoadmap/Hyphen/README.md:7"),
+                             ("Colon.A1foo", "Colon.A1foo: TauCetiRoadmap/Colon/README.md defines no section or layer "
+                                             "'A1foo'")):
+            with self.assertRaises(gg.GoalError) as cm:
+                gg.find_item(stree, key)
+            self.assertEqual(str(cm.exception), message)
+        # the command, at a commit and in the working tree
+        row = self.items(self.generate(root, "Numbered"))["Alpha.1.1.2"]["fp"]
+        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "base"], check=True)
+        run = self.command(root)
+        for args in ((), ("--at", "HEAD"), ("--worktree",)):
+            code, output = run("--material", "Alpha.1.1.2", *args)
+            self.assertEqual(code, 0, output)
+            self.assertEqual(json.loads(output)["fp_shown"], row, args)
+        self.assertEqual(run("--material", "Alpha.C7"),
+                         (1, "error: Alpha.C7 is not an item's key: it is an alias of Alpha.1.1\n"))
+
+    def test_section_material_of_a_key_a_graph_and_a_root_both_give(self) -> None:
+        # `### A1` is in the stated graph; the bold label `Aα1`, which no section cites, is not, and a goal that
+        # names it as a root lists it as `A1` too, with its own fingerprint. The key then names two sections and
+        # is refused: whether the goal names the label by its id or by an alias, for an archived roadmap as for
+        # an active one, and when a citation brings the label into the stated graph beside an archived roadmap's
+        # own closure. A root no goal names publishes nothing, so an id that is only written as the key (the
+        # reader takes `(§3.4):` for an id `§3.4`) leaves the graph's section its key until a goal names it.
+        mixed = ("# Roadmap: alpha\n\n### A1 Existing\n\n*Needs:* none.\n\n### 1.2 Labels\n\n"
+                 "**Aα1. Selected bound (Z9).** This is a different statement.\n\n*Needs:* none.\n\n"
+                 "### 3.4 Head\n\n*Needs:* none.\n\n- CL3 (§3.4): a pointer back to the heading.\n\n"
+                 "## Layer 2: later\n\n### 2.1 Last\n\n*Needs:* none.\n")
+        root = self.tree("material-mixed", {
+            "Alpha": mixed, "Aliased": mixed, "Unpicked": mixed, "Signed": mixed,
+            "Citer": "# Roadmap: citer\n\n### 1.1 Uses\n\n*Needs:* Cited §Aα1.\n"}, {
+            "Old": mixed, "Cited": mixed, "Plain": "# Roadmap: plain\n\n### 1.1 One\n\n### 1.2 Two\n"}, goals={
+            "Picked": goal(("Alpha", ["Aα1"]), assignable=True), "ByAlias": goal(("Aliased", ["Z9"])),
+            "Whole": goal(("Unpicked", None)), "Named": goal(("Unpicked", ["A1", "3.4"])),
+            "Sign": goal(("Signed", ["§3.4"])), "OldPicked": goal(("Old", ["Aα1"])), "Citing": goal(("Citer", None))})
+        tree = gg.GoalTree(root)
+        rows = {}
+        for stem in ("Picked", "ByAlias", "Whole", "Named", "Sign", "OldPicked", "Citing"):
+            rows.update(self.items(self.generate(root, stem)))
+        self.assertEqual({k: rows[k]["area"] for k in ("Alpha.A1", "Aliased.A1", "Signed.3.4", "Old.A1", "Cited.A1")},
+                         {"Alpha.A1": "Alpha", "Aliased.A1": "Aliased", "Signed.3.4": "Signed",
+                          "Old.A1": "Completed/Old", "Cited.A1": "Completed/Cited"})
+        for key, line, other in (("Alpha.A1", 3, 9), ("Aliased.A1", 3, 9), ("Signed.3.4", 13, 17), ("Old.A1", 3, 9),
+                                 ("Cited.A1", 3, 9)):
+            rm = tree.roadmap(key.split(".")[0])
+            graph = gg.stated_graph(tree) if not rm.completed else gg.Closure(tree, [(rm, None)])
+            self.assertEqual(next(u.line for u, s in graph.slug.items() if s == key), line, key)
+            with self.assertRaises(gg.GoalError) as cm:
+                gg.find_item(tree, key)
+            self.assertEqual(str(cm.exception), f"{key} is ambiguous: it names {rm.rel}/README.md:{line} and "
+                                                 f"{rm.rel}/README.md:{other}")
+        # what the old lookup exported for `Alpha.A1`, the heading, is not what the goal's list gives that key
+        self.assertNotEqual(rows["Alpha.A1"]["fp"], rows["Unpicked.A1"]["fp"])
+        # no goal names the label or `§3.4` in `Unpicked`: the heading keeps its key, a root naming it adds nothing
+        for key, line in (("Unpicked.A1", 3), ("Unpicked.3.4", 13), ("Unpicked.2.1", 21)):
+            data = gg.section_material(tree, *gg.find_item(tree, key), None)
+            self.assertEqual((data["key"], data["line"], data["fp_shown"]), (key, line, rows[key]["fp"]))
+        # the alias and the layer that stands for its sections stay refused
+        for key, message in (("Unpicked.Z9", "Unpicked.Z9: TauCetiRoadmap/Unpicked/README.md:9 is not an item the "
+                                             "generator publishes"),
+                             ("Unpicked.Layer2", "Unpicked.Layer2: TauCetiRoadmap/Unpicked/README.md:19 is not an item "
+                                                 "the generator publishes")):
+            with self.assertRaises(gg.GoalError) as cm:
+                gg.find_item(tree, key)
+            self.assertEqual(str(cm.exception), message)
+        # an archived roadmap's own closure settles a key without the stated graph when no id written as the key
+        # names a unit outside the roadmap's structure
+        with mock.patch.object(gg, "stated_graph", side_effect=AssertionError("the stated graph was read")):
+            self.assertEqual(gg.find_item(tree, "Plain.1.2")[1].line, 5)
+            self.assertEqual(gg.find_item(tree, "Old.2.1")[1].line, 21)
+        # the command reads the goal files of the commit it reads
+        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "base"], check=True)
+        run = self.command(root)
+        for args in ((), ("--at", "HEAD"), ("--worktree",)):
+            self.assertEqual(run("--material", "Alpha.A1", *args),
+                             (1, "error: Alpha.A1 is ambiguous: it names TauCetiRoadmap/Alpha/README.md:3 and "
+                                 "TauCetiRoadmap/Alpha/README.md:9\n"), args)
+            code, output = run("--material", "Unpicked.A1", *args)
+            self.assertEqual((code, json.loads(output)["fp_shown"]), (0, rows["Unpicked.A1"]["fp"]), args)
+
+    def test_section_material_of_this_repository(self) -> None:
+        # every unit of every tenth roadmap of this checkout: the JSON alone gives the fingerprint
+        tree = gg.GoalTree(gg.ROOT)
+        every = sorted(tree.by_rel.values(), key=lambda rm: rm.rel)
+        count = 0
+        for rm in every[::10]:
+            for u in rm.units().values():
+                data = gg.fingerprint_material(tree.fingerprint, u)
+                self.assertEqual(fp_from_material(data), tree.fingerprint(u), f"{rm.rel}:{u.line}")
+                count += 1
+        self.assertGreater(count, 1000)
 
     def test_this_repository(self) -> None:
         tree = gg.GoalTree(gg.ROOT)

@@ -171,10 +171,10 @@ only your own roadmap's folder. `section_tags.py check` runs in CI;
 [`.github/scripts/README.md`](.github/scripts/README.md#section_tagspy) gives the rules for
 splitting and merging sections and what the check fails on.
 
-**A new roadmap's directory holds a `metadata.toml` naming its arXiv topic**, as described under
-[Filing a roadmap](README.md#filing-a-roadmap). The `build` check fails without one; run
-`python3 .github/scripts/check_roadmap_topics.py` to see the error, and the list of classes,
-before you push.
+**A new roadmap's directory holds a `metadata.toml` naming its arXiv topic**, and `core = true`
+if it is in a core area, as described under [Filing a roadmap](README.md#filing-a-roadmap). The
+`build` check fails without one; run `python3 .github/scripts/check_roadmap_topics.py` to see the
+error, and the list of classes, before you push.
 
 ## The review workflow: labels
 

@@ -30,7 +30,8 @@ build, Layer k being MSk, and own:
   foliation by minimal graphs, graphical neighbourhoods under a curvature bound with the
   scaling laws, the linear equation satisfied by the difference of two sheets with its
   Harnack and gradient estimates, and multi-valued graphs with their deck overlaps,
-  separation, injectivity criterion and local estimates.
+  separation, injectivity criterion and local estimates, and the ends of proper minimal
+  immersions in `ℝ^(n+1)` that are regular at infinity.
 - MS3: monotonicity for proper minimal immersions with its affine-plane rigidity case, the
   boundary form of the tangency principle, the convex hull property, the maximum principle
   in a small ball, the mean value inequality, the improved Kato inequality and the
@@ -44,7 +45,9 @@ build, Layer k being MSk, and own:
 - MS6: the Morse index of a minimal submanifold, compact or by exhaustion, its identification
   with the number of negative eigenvalues of the Jacobi operator, the hypersurface and
   one-sided specializations, the instability of closed two-sided minimal hypersurfaces under
-  `Ric > 0`, and the examples in `S³` and `ℝP³`.
+  `Ric > 0`, the examples in `S³` and `ℝP³`, bumpy metrics, branched minimal immersions of
+  Riemann surfaces and their equivariant form with the extended normal bundle, and the second
+  variation, index and stability of these.
 - MS7: the equivalence between stability and positive Jacobi functions, Jacobi functions
   from Killing fields, the gradient estimate for positive Jacobi fields, the curvature
   estimate for stable surfaces, Bernstein's theorem, and limits of stable hypersurfaces;
@@ -69,13 +72,15 @@ Boundaries with the parent and with other roadmaps:
   domains with the index statement there, the scalar form on two-sided hypersurfaces and the
   double-cover description on one-sided ones. MS6 and MS7 consume them. MS6 owns the Morse
   index as an invariant of a minimal immersion: on closed sources, by exhaustion on
-  noncompact ones, and in the examples. MS7 owns the theory of positive Jacobi functions and
+  noncompact ones, and in the examples; 6.3c and 6.3d widen R5b's form and its stability to
+  branched and equivariant minimal surfaces. MS7 owns the theory of positive Jacobi functions and
   what follows from it.
 - The parent's R5c owns, on R5b's Dirichlet realization and on closed manifolds, the index
   of a symmetric Schrödinger operator on smooth sections, the principal eigenfunction of a
   scalar one with strict domain monotonicity, the first positive eigenvalue of the Laplacian
-  with its Rayleigh characterization, and the scalar Dirichlet problem; R7.9 owns separating
-  and two-sided hypersurfaces; R4.1 owns the Hessian of the distance and the smooth upper
+  with its Rayleigh characterization, and the scalar Dirichlet problem; R5a.4 owns the two-sided
+  double cover of a hypersurface immersion and R5a.5 normal graphs over an immersion; R7.9 owns
+  separating and two-sided hypersurfaces; R4.1 owns the Hessian of the distance and the smooth upper
   distance barriers; R4.5 owns Bonnet–Myers; R7.0 owns the scalar Bochner identity; R1 owns
   the Euclidean limits of rescaled metrics. The sub-roadmap
   [Local geometry of Riemannian surfaces](../Surfaces/README.md) owns the intrinsic geometry
@@ -98,7 +103,9 @@ Boundaries with the parent and with other roadmaps:
   the Schauder estimates (PDE E22 and E25). This sub-roadmap owns their application to the
   minimal-surface equation and to the Jacobi equation.
 - [PseudoholomorphicCurveAnalysis](../../PseudoholomorphicCurveAnalysis/README.md) PH2.4
-  owns isothermal coordinates and PH7.2 owns Riemann–Roch. Item 10.4 consumes them.
+  owns isothermal coordinates and PH7.2 owns Riemann–Roch. Item 10.4 consumes them. PH3.2
+  owns the regularity of `∂̄` and PH3.5 the similarity principle; item 6.3b consumes them,
+  with PH1.2's Sobolev embeddings and products and PH2.4's Riemann surfaces.
 - Hersch's balancing lemma (10.3) and the bound `λ₁(−Δ_Σ) |Σ| ≤ 8πd` for a holomorphic map
   of degree d from a closed Riemannian surface to the sphere (10.4) have this sub-roadmap
   as their single owner. A roadmap that needs this bound for a holomorphic map of degree d
@@ -119,7 +126,9 @@ second-countable, boundaryless and smooth, with a smooth positive-definite Riema
 Submanifolds are smoothly immersed without branch points in a Riemannian manifold N and carry
 the induced metric: n-dimensional (`1 ≤ n < m`) in an m-manifold N when arbitrary codimension
 is stated, and otherwise hypersurfaces (`n ≥ 2`, `m = n+1`), with a surface being the case
-`n = 2` in a three-manifold. A submanifold may have boundary, and "interior" refers to it.
+`n = 2` in a three-manifold. Branched minimal immersions of Riemann surfaces are defined in
+6.3b and enter only 6.3b, 6.3c and 6.3d. A submanifold may have boundary, and "interior"
+refers to it.
 A two-sided hypersurface is one admitting a global smooth unit normal ν. "Closed" means
 compact without boundary. The genus γ of a closed connected orientable surface Σ is defined
 by `χ(Σ) = 2 − 2γ`, where χ is Tau Ceti's Euler characteristic `TauCeti.eulerChar`; a compact
@@ -168,6 +177,9 @@ parent supply the following, in arbitrary codimension before specializing to hyp
   its scalar specialization on two-sided hypersurfaces, with the normal-bundle and
   double-cover form on one-sided hypersurfaces, and stability under compactly supported
   normal variations [CM, §1.8] [White, §3, Theorem 28] [Chodosh, §§23–24].
+- The two-sided double cover of a hypersurface immersion with its deck involution and
+  tautological unit normal (R5a.4), used in 6.3 and 6.5, and normal graphs over an immersion
+  (R5a.5), used in 12.1.
 - The geometry of the plane, catenoid and helicoid in `ℝ³`, including verification of
   minimality and computation of their curvature [CM, §1.2] [White, §§1–2]
   [Chodosh, §§13–14]; minimality of the plane and of the helicoid also follows without
@@ -205,9 +217,9 @@ below.
     holds for every compactly supported test function.
 
   Of these, the items below use S3 through the Gauss–Bonnet theorem for closed surfaces of
-  PositiveMass §3.1 (the opening of MS9), S5 in 10.4 and S6 in 9.3; the Checks of 6.2 also
-  use S5 and S6. No item uses S1, S2 or S4: the curvature estimate of MS7 does not go
-  through the areas of intrinsic balls.
+  PositiveMass §3.1 (the opening of MS9), S5 in 6.3d and 10.4 and S6 in 6.3d and 9.3; the
+  Checks of 6.2 also use S5 and S6. No item uses S1, S2 or S4: the curvature estimate of MS7
+  does not go through the areas of intrinsic balls.
 - **Bochner formula.** The Bochner formula for functions (R7.0),
   `½Δ|∇f|² = |∇²f|² + ⟨∇f,∇Δf⟩ + Ric(∇f,∇f)`, and for 1-forms, giving `b₁(M) = 0` on a
   closed manifold with `Ric > 0` (R7.6). They are used in MS6, in the gradient and curvature
@@ -241,9 +253,10 @@ below.
 - **Geodesic variations and Riemannian coverings.** First and second variation of geodesic
   arc length and energy, including the first variation with a moving endpoint (R4.2) and
   the second variation of length with free endpoints (R3) [Lee, Chapters 6, 10], and the
+  universal covering manifold, with the atlas pulled back along its projection, and the
   complete pullback metric with inherited curvature bounds on the universal cover of a
   complete Riemannian manifold (R4.3). They are used in MS7 and in Frankel's theorem and the
-  finite-cover reduction (MS11 and MS12).
+  finite-cover reduction (MS11 and MS12), and the universal covering manifold in 6.3b.
 - **Bonnet–Myers.** R4.5 [Lee, Chapter 12]: on a complete connected Riemannian m-manifold
   (`m ≥ 2`) with `Ric_g ≥ (m−1)δ g`, `δ > 0`, the diameter is at most `π/√δ`, so the
   manifold is compact and its universal Riemannian cover is compact and hence a finite
@@ -323,9 +336,11 @@ is `hessianCoordNormSq`.
 - [GeometricCurrents](../../GeometricCurrents/README.md) G6: the strong one-sided maximum
   principle for smooth minimal hypersurfaces, and Simons' identity and inequality.
 - [PseudoholomorphicCurveAnalysis](../../PseudoholomorphicCurveAnalysis/README.md): its
-  §2.4 (PH2.4), isothermal coordinates; its §7.2 (PH7.2), Riemann–Roch.
-- [HopfRinow](../../../Completed/HopfRinow/README.md), Layers 0–4: geodesics, the
-  exponential map, completeness and minimizing geodesics.
+  §1.2 (PH1.2), the Sobolev embeddings and products; its §2.4 (PH2.4), isothermal coordinates
+  and Riemann surfaces; its §3.2 (PH3.2), regularity for
+  `∂̄`; its §3.5 (PH3.5), the similarity principle; its §7.2 (PH7.2), Riemann–Roch.
+- [HopfRinow](../../../Completed/HopfRinow/README.md), Layers 0–4: covariant differentiation
+  along a curve, geodesics, the exponential map, completeness and minimizing geodesics.
 - [PositiveMass](../../PositiveMass/README.md) §3.1: the Gauss–Bonnet theorem
   `∫_Σ K dμ = 2πχ(Σ)` for a closed oriented Riemannian surface, the case `∂Σ = ∅` of its
   theorem for compact domains.
@@ -353,6 +368,13 @@ is `hessianCoordNormSq`.
 - `TauCeti.eulerChar` and `TauCeti.eulerChar_eq_mul_of_isCoveringMap`, the Euler
   characteristic of a space of finite CW type and `χ(E) = d χ(B)` for a covering with fibres
   of d points (the conventions, 11.3).
+- `TauCeti.UniversalCover` with `TauCeti.UniversalCover.instChartedSpace`,
+  `TauCeti.UniversalCover.instIsManifold`, `TauCeti.UniversalCover.isLocalDiffeomorph_proj` and
+  `TauCeti.UniversalCover.deckFundamentalGroupEquiv`: the universal cover with the atlas pulled
+  back along its projection, a local diffeomorphism, and its deck group, identified with the
+  opposite group of the fundamental group (6.3b).
+- `TauCeti.Manifold.integral_divergence_eq_zero`, the divergence theorem `∫ div X dV = 0` for a
+  compactly supported `C¹` vector field on a manifold without boundary (6.3c).
 - Mathlib's implicit function theorem in Banach spaces,
   `HasStrictFDerivAt.implicitFunctionOfProdDomain` (2.3), its Fourier series on the circle,
   `fourierBasis` (6.5), the Arzelà–Ascoli theorem `BoundedContinuousFunction.arzela_ascoli`
@@ -371,7 +393,12 @@ and it uses Simons' inequality, monotonicity and the mean value inequality (MS3)
 MS6 (the Morse index and stability) rests on MS1: second variation in arbitrary codimension,
 normal double covers, Riemannian coverings, the Bochner formula and the spherical-harmonic
 spectrum of R8.2, and the bundle and scalar Schrödinger spectral theory of R5b and R5c; and on
-Fourier series on the two-torus.
+Fourier series on the two-torus. Its items 6.3b, 6.3c and 6.3d on branched and equivariant
+minimal surfaces also use covariant differentiation along a curve (HopfRinow), the universal
+covering manifold (R4.3), the Sobolev embeddings and products, the Riemann surfaces, the
+regularity of `∂̄` and the similarity principle of
+[PseudoholomorphicCurveAnalysis](../../PseudoholomorphicCurveAnalysis/README.md), and the
+conformal invariance of the Dirichlet energy and the logarithmic cutoff (S5 and S6).
 
 The positive-Jacobi-field and curvature estimates in MS7 follow [Lynch] in `ℝ³`; their
 adaptation to a Riemannian three-manifold is this roadmap's own argument. They use MS6 (the
@@ -670,6 +697,67 @@ every `w_k` unchanged.
 
 *Needs:* 2.1, 2.5.
 
+### 2.7 Ends regular at infinity
+
+*Sources:* [ChodoshLi, Definition 6, p. 2], for `n ≥ 3`, where only the expansion of w is
+required; [HK, Proposition 2.1 and (2.20), p. 20], which states the expansion for `n = 2` on
+embedded ends of finite total curvature and proves it when the Gauss map is one-to-one at the
+end.
+
+Let `f : Σ → ℝ^(n+1)` (`n ≥ 2`) be a proper minimal immersion of an n-manifold without
+boundary. An *end* of f is a connected component E of `Σ ∖ C`, for a compact `C ⊂ Σ`, whose
+closure in Σ is not compact. An end E is *regular at infinity* if there are an affine
+hyperplane `Π ⊂ ℝ^(n+1)` with unit normal e, a point `o ∈ Π`, a radius `R > 0`, a compact
+`K ⊂ Σ` and a smooth function w on `{y ∈ Π : |y − o| > R}` such that f maps `E ∖ K`
+diffeomorphically onto the graph `{y + w(y)e : y ∈ Π, |y − o| > R}`, and, in orthonormal
+coordinates `x = (x₁,…,x_n)` of Π centred at o, with real constants a, b and `c₁,…,c_n`, as
+`|x| → ∞`,
+
+`w = b + a|x|^(2−n) + Σ_j c_j x_j |x|^(−n) + O(|x|^(−n))` for `n ≥ 3`,
+
+`w = a log|x| + b + Σ_j c_j x_j |x|^(−2) + O(|x|^(−2))` for `n = 2`.
+
+The immersion f is *regular at infinity* if, for some compact `C ⊂ Σ`, `Σ ∖ C` has finitely
+many components, each of noncompact closure and regular at infinity. Only the expansion of w
+itself is required: a decay rate for the derivatives of the remainder is a separate hypothesis,
+stated wherever it is used. In the coordinates x, with the height measured along e, w solves
+the minimal-surface equation of 2.1. Prove that w determines a, b and the `c_j`, that every
+end of f contained in an end regular at infinity is regular at infinity, and that moving the
+centre to `o + o′`, for a vector `o′` parallel to Π, keeps a and b and replaces
+`c_j` by `c_j + (2 − n) a o′_j` for `n ≥ 3` and by `c_j + a o′_j` for `n = 2`; so regularity at
+infinity does not depend on the choice of o.
+
+**Checks.**
+
+- A hyperplane is regular at infinity: it is the graph of `w ≡ 0` over itself and of `w ≡ b`
+  over a parallel hyperplane, with `a = 0` and every `c_j = 0`. The plane `{x₃ = x₁}` of `ℝ³`
+  is the graph over `{x₃ = 0}` of `w = x₁`, which has no expansion of the form above, and it is
+  regular at infinity as the graph of `w ≡ 0` over itself: Π depends on the end.
+- The catenoid `𝒞`: each end is a graph over `{x₃ = 0}` outside the unit disc, of `± arccosh ρ`,
+  `ρ = |x|`, and `arccosh ρ = log(2ρ) − 1/(4ρ²) + O(ρ^(−4))`. So the upper end has `a = 1`,
+  `b = log 2` and `c₁ = c₂ = 0`, and the lower end `a = −1` and `b = −log 2`.
+- For `n ≥ 3`, the radial function on `{r > 1}`, `r = |x|`, with `w′(r) = (r^(2n−2) − 1)^(−1/2)`
+  and `w(r) = −∫_r^∞ w′`, solves the equation of 2.1, since `r^(n−1) w′ (1 + w′²)^(−1/2) = 1`.
+  Put `h = −w(1) = ∫_1^∞ (s^(2n−2) − 1)^(−1/2) ds`, finite for `n ≥ 3` (`h = 1.3110` for
+  `n = 3`), and let φ on `(−h, h)` be the solution of `φ″ = (n − 1) φ^(2n−3)` with `φ(0) = 1`
+  and `φ′(0) = 0`. It is smooth and even, `φ′² = φ^(2n−2) − 1`, `φ(h + w(r)) = r` for `r ≥ 1`,
+  and `φ(t) → ∞` as `|t| → h`. The hypersurface `{(x,t) ∈ ℝⁿ × ℝ : |t| < h, |x| = φ(t)}` is
+  closed in `ℝ^(n+1)` and smooth; off the waist sphere `{|x| = 1, t = 0}` it is the union of the
+  graphs of `h + w` and `−(h + w)` over `{r > 1}`, which solve the equation of 2.1, so its mean
+  curvature, being continuous, vanishes. It is the higher-dimensional catenoid named in 4.2, and
+  it lies in the slab `{|t| < h}`. From
+  `w′ = r^(1−n) + ½ r^(3−3n) + O(r^(5−5n))`, `w = −r^(2−n)/(n − 2) + O(r^(4−3n))`, and
+  `4 − 3n ≤ −n`: its upper end is regular at infinity with `a = −1/(n − 2)`, `b = h` and every
+  `c_j = 0`, and its lower end with `a = 1/(n − 2)`, `b = −h` and every `c_j = 0`.
+- The helicoid `(ρ cos t, ρ sin t, t)` is a properly embedded plane, so outside a compact set it
+  has one component of noncompact closure, which contains the far parts of its axis and of its
+  horizontal lines. For every plane Π one of these lines is not parallel to Π: the axis when Π
+  is not vertical, otherwise the horizontal line in the direction of the normal of Π. Along it
+  the distance to Π grows linearly, while on an end regular at infinity over Π it is at most
+  `|a| log|x| + C`. So the helicoid is not regular at infinity.
+
+*Needs:* 2.1; RiemannianGeometry §R5a.2 (minimal immersions).
+
 ### Examples
 
 - The hyperplane, the half-catenoid `u = arccosh ρ` and Scherk's graph of 2.1, with the
@@ -678,6 +766,8 @@ every `w_k` unchanged.
   hold on balls of `{ρ ≥ ρ₀}` for each `ρ₀ > 1`, with constants depending on the gradient bound
   `(ρ₀² − 1)^(−1/2)`, and on no neighbourhood of the waist circle.
 - The helicoid as a multi-valued graph with separation `2π` (2.6).
+- The ends of the catenoid and of the higher-dimensional catenoid are regular at infinity,
+  and the helicoid is not (2.7).
 
 ### Dependencies
 
@@ -1202,6 +1292,9 @@ basis, and `index(Σ)` is finite and equals the number of strictly negative eige
 `μ_k < 0` counted with multiplicity, attained on the span of their smooth eigensections, while
 the nullity `null(Σ) = dim ker(−J^⊥)` is the multiplicity of 0.
 
+Items 6.3c and 6.3d extend Q, the index and stability to branched minimal immersions of Riemann
+surfaces and to their equivariant form.
+
 **Checks.**
 
 - The equatorial sphere `S²_eq ⊂ S³` of 6.5: `−J = −Δ − 2` has the eigenvalues `j(j+1) − 2`,
@@ -1268,8 +1361,9 @@ smooth scalar function on Σ independent of the sign of ν, giving
 `Q(V) = ∫_Σ (|∇^⊥V|² − (|A|² + Ric_N(ν,ν))|V|²) dμ`,
 `J^⊥V = Δ^⊥V + (|A|² + Ric_N(ν,ν))V`.
 
-When Σ is one-sided, let `π : Σ̃ → Σ` be its two-sided normal orientation double cover with
-deck involution τ and tautological unit normal ν̃ (`τ^*ν̃ = −ν̃`): pulling back sections by
+When Σ is one-sided, let `π : Σ̃ → Σ` be its two-sided normal orientation double cover
+(RiemannianGeometry §R5a.4) with deck involution τ and tautological unit normal ν̃
+(`τ^*ν̃ = −ν̃`): pulling back sections by
 `π^*V = φ̃ ν̃` identifies `Γ(ν_f)` (and `Γ₀(ν_f)`) with the deck-odd scalar functions
 `φ̃ ∘ τ = −φ̃` on Σ̃, with `Q_Σ(V) = ½Q_(Σ̃)(φ̃)`. So on compact Σ, closed or Dirichlet,
 `index(Σ)` equals the number of strictly negative eigenvalues, with multiplicity, of the scalar
@@ -1298,8 +1392,231 @@ or in `N^(n+1)`, exhausted by `Ω₁ ⋐ Ω₂ ⋐ ⋯`, `index(Σ) = lim_(k→�
 - The factor ½: π is a local isometry with fibres of two points, so `Q_(Σ̃)(φ̃) = 2 Q_Σ(V)` for
   `π^*V = φ̃ ν̃`.
 
-*Needs:* 6.1, 6.2; RiemannianGeometry §R5b (the scalar form on two-sided hypersurfaces and the double-cover
-description of one-sided ones); RiemannianGeometry §R5c.
+*Needs:* 6.1, 6.2; RiemannianGeometry §R5a.4 (the two-sided double cover of a hypersurface immersion, its
+deck involution and tautological unit normal); RiemannianGeometry §R5b (the scalar form on two-sided
+hypersurfaces and the double-cover description of one-sided ones); RiemannianGeometry §R5c.
+
+### 6.3a Bumpy metrics
+
+*Sources:* [WhiteBumpy, Theorem 2.1, p. 2, and Definition 2.5, p. 3], where every closed
+immersed minimal submanifold is tested, finite covers included.
+
+Let `(N,g)` be a Riemannian m-manifold and `1 ≤ n < m`. The metric g is *bumpy for
+n-dimensional minimal submanifolds* if every minimal immersion `f : Σ → N` of a closed
+n-manifold has nullity 0 (6.1): no normal section `V ≠ 0` of f satisfies `J^⊥V = 0`. It is
+*bumpy* if it is bumpy for minimal hypersurfaces, `n = m − 1 ≥ 2`. The immersions include the
+compositions `f ∘ p` with finite covering maps `p : Σ′ → Σ`, so every multiple cover of a
+minimal hypersurface is tested. For a closed one-sided minimal hypersurface, its nullity counts
+the τ-odd solutions of `J̃φ̃ = 0` on its normal double cover Σ̃ (6.3), while the immersion of Σ̃
+counts all of them.
+
+**Checks.**
+
+- The round `S^(n+1)` is not bumpy: `Sⁿ_eq` has nullity `n+1` (6.5).
+- A flat torus `ℝ^(n+1)/ℤ^(n+1)` is not bumpy: the totally geodesic `Tⁿ × {t}` has `A = 0` and
+  `Ric = 0`, so `J = Δ`, whose kernel on the closed torus is the constants: its nullity is 1.
+- Covers are tested. On `T³ = ℝ³/ℤ³` with coordinates `(x,y,t)`, `τ(x,y,t) = (x + ½, y, −t)` is
+  a free isometric involution, so `N = T³/τ` is a closed flat three-manifold. The torus
+  `{t = 0}` is τ-invariant, τ translating it and reversing `∂_t`, so its image Σ in N is a closed
+  one-sided totally geodesic surface with normal double cover `{t = 0}`. By 6.3 the nullity of Σ
+  counts the τ-odd harmonic functions on the flat torus `{t = 0}`; harmonic functions there are
+  constant, so Σ has nullity 0. The immersion `{t = 0} → N`, a double cover of Σ, has `J = Δ`
+  and nullity 1.
+
+*Needs:* 6.1, 6.3.
+
+### 6.3b Branched minimal immersions of Riemann surfaces
+
+*Sources:* [Chodosh, §3.1, Corollary 3.17, and §3.2, p. 9], for a disc mapped to `ℝ^m`, where
+`u_z` is holomorphic; [EM, §2, p. 5], the ramified tangent bundle and its orthogonal complement
+for a possibly branched minimal immersion into a Riemannian manifold.
+
+Let Σ be a connected Riemann surface without boundary (PseudoholomorphicCurveAnalysis §2.4) and
+`(N,g)` a Riemannian m-manifold, `m ≥ 3`. For a smooth `u : Σ → N` and a holomorphic coordinate
+`z = x + iy`, write `u_x`, `u_y` for the partial derivatives, `D_x`, `D_y` for the covariant
+derivatives along the coordinate curves, and `u_z = ½(u_x − i u_y)`, extending g and D
+complex-bilinearly. The map u is a *branched minimal immersion* if it is not constant and in
+every holomorphic coordinate
+
+`|u_x| = |u_y|`, `⟨u_x,u_y⟩ = 0` and `D_x u_x + D_y u_y = 0`,
+
+that is `⟨u_z,u_z⟩ = 0` (u is weakly conformal) and `D_(z̄) u_z = 0` (u is harmonic). A
+holomorphic change of coordinate `z = z(w)` multiplies `⟨u_z,u_z⟩` by `z′(w)²` and `D_(z̄) u_z`
+by `|z′(w)|²`, so an atlas suffices. Its *branch set* is `B = {p ∈ Σ : du_p = 0}`.
+
+Let `π : Σ̃ → Σ` be the universal cover, based at a point `x₀ ∈ Σ`, with the lifted complex
+structure, and let Γ be its deck group: the homeomorphisms γ of Σ̃ with `π ∘ γ = π`, composed
+as maps; they are biholomorphisms. `TauCeti.UniversalCover.deckFundamentalGroupEquiv`
+identifies Γ with the opposite group `π₁(Σ,x₀)ᵐᵒᵖ`, so a homomorphism on Γ gives a homomorphism
+on `π₁(Σ,x₀)` only after composition with inversion. Let `ρ : Γ → Isom(N,g)` be a homomorphism
+to the group of isometries of `(N,g)`. A *ρ-equivariant branched minimal immersion* is a
+branched minimal immersion `ũ : Σ̃ → N` with `ũ ∘ γ = ρ(γ) ∘ ũ` for every `γ ∈ Γ`; write B̃ for
+its branch set and `B = π(B̃)`. For trivial ρ these are the maps `ũ = u ∘ π` with u a branched
+minimal immersion of Σ, and then `B̃ = π⁻¹(B)`. Prove:
+
+- At every point du is zero or injective, so u restricts to an immersion of `Σ ∖ B`, conformal
+  for the structure of Σ. With `u*g = λ(dx² + dy²)` its mean curvature vector (R5a.2) is
+  `(D_x u_x + D_y u_y)^⊥/(2λ)`, so the restriction is minimal, and the tangential part of
+  `D_x u_x + D_y u_y` vanishes for every weakly conformal map. Hence a minimal immersion of an
+  oriented surface is a branched minimal immersion with `B = ∅` for the complex structure of
+  its induced metric (PH2.4).
+- B is closed and discrete. At `p ∈ B`, in a holomorphic coordinate z centred at p and a chart
+  of N, `u_z = z^k ψ` with `k ≥ 1`, ψ smooth and `ψ(0) ≠ 0`; k is the *order* of p. A route: in
+  the chart, harmonicity reads `∂_(z̄) u_z + C u_z = 0` with C a smooth matrix built from the
+  Christoffel symbols of g and `u_(z̄)`; PseudoholomorphicCurveAnalysis §3.5 gives, with the
+  nonconstancy of u, isolated zeros and the factorization with ψ continuous; and ψ, which is
+  bounded and solves `∂_(z̄) ψ + C ψ = 0` off p, solves it weakly across p and is smooth by
+  PseudoholomorphicCurveAnalysis §3.2, with the embeddings and products of
+  PseudoholomorphicCurveAnalysis §1.2 at each step.
+- The *extended normal bundle*. Conformality gives `⟨ψ,ψ⟩ = 0`, so Re ψ and Im ψ are
+  orthogonal, both of length `|ψ|/√2 > 0` where `|ψ|² = |Re ψ|² + |Im ψ|²`, and the planes
+  `du(T_qΣ)`, `q ∉ B`, extend to a smooth rank-two subbundle T̄ of `u*TN`, spanned near p by
+  Re ψ and Im ψ. Its orthogonal complement ν̄, of rank `m − 2`, is the normal bundle of the
+  immersion on `Σ ∖ B`, and `∇^⊥V = (DV)^⊥`, the ν̄-component of DV, extends the normal
+  connection. Near p, `(D_z u_z)^⊥ = z^k (D_z ψ)^⊥` and `λ = 2|z|^(2k)|ψ|²`.
+- For ũ as above, B̃ is Γ-invariant, B is closed and discrete, and each isometry `dρ(γ)` carries
+  T̄ and ν̄ at x onto T̄ and ν̄ at γx.
+
+**Checks.**
+
+- `u(z) = (Re z², Im z², 0)` from ℂ to `ℝ³` has harmonic coordinates and `u_z = z(1, −i, 0)`,
+  so `⟨u_z,u_z⟩ = 0`; `B = {0}`, of order 1 with `ψ = (1, −i, 0)`, and T̄ at 0 is the image
+  plane `ℝ² × {0}`.
+- MS8's `z ↦ (z², z³)` in `ℂ² = ℝ⁴`: a holomorphic map is weakly conformal and harmonic, and
+  `u_z = ½ z (2, −2i, 3z, −3iz)`, so `B = {0}`, of order 1, and T̄ at 0 is `ℂ × {0}`. The map is
+  injective, since `z = z³/z²` for `z ≠ 0`, but it is not an immersion, and its image is not a
+  smooth surface at 0 (the Examples of MS8).
+- Conformality is needed: `u(x,y) = (x, y, x² − y²)` is harmonic, but `|u_x|² = 1 + 4x²` and
+  `|u_y|² = 1 + 4y²`, and its image is not minimal, the left-hand side of 2.1 being
+  `8(y² − x²)`.
+- Equivariance: the helicoid `ũ(s + it) = (sinh s cos t, sinh s sin t, t)` has
+  `|ũ_s|² = |ũ_t|² = cosh² s`, `⟨ũ_s,ũ_t⟩ = 0` and `ũ_ss + ũ_tt = 0`, so `B̃ = ∅`. For the
+  cylinder `Σ = ℂ/2πiℤ`, with Γ generated by `z ↦ z + 2πi`, it is ρ-equivariant for the ρ that
+  sends this generator to the translation by `(0, 0, 2π)`; ρ is not trivial, and ũ does not
+  factor through Σ.
+
+*Needs:* HopfRinow Layer 1 (the covariant derivative along a curve); RiemannianGeometry §R4.3
+(the universal covering manifold, with the atlas pulled back along its projection);
+RiemannianGeometry §R5a (the induced metric, the normal bundle and the normal connection) and
+RiemannianGeometry §R5a.2 (the mean curvature vector); PseudoholomorphicCurveAnalysis §1.2 (the
+embeddings and products for the bootstrap), PseudoholomorphicCurveAnalysis §2.4 (Riemann
+surfaces), PseudoholomorphicCurveAnalysis §3.2 (regularity for `∂̄`) and
+PseudoholomorphicCurveAnalysis §3.5 (the similarity principle); Tau Ceti's
+`TauCeti.UniversalCover`, `TauCeti.UniversalCover.instChartedSpace`,
+`TauCeti.UniversalCover.instIsManifold`, `TauCeti.UniversalCover.isLocalDiffeomorph_proj` and
+`TauCeti.UniversalCover.deckFundamentalGroupEquiv`.
+
+### 6.3c Second variation of branched and equivariant minimal surfaces
+
+*Sources:* [EM, (2.27), p. 7], for closed Σ and trivial ρ: for `s = V` its term
+`−4|(∇_z s)^⊤|²` is the term `−(8/λ)|c|²` of the coordinate formula below.
+
+Let ũ be a ρ-equivariant branched minimal immersion (6.3b), with Σ, Γ, ρ, B̃, B, T̄ and ν̄ as
+there. For trivial ρ it is `u ∘ π` for a branched minimal immersion u of Σ, and when Σ is
+simply connected, as for a branched minimal sphere, Γ is trivial and `ũ = u`. A *ρ-equivariant
+normal section* is a smooth section V of ν̄ over Σ̃ with `V(γx) = dρ(γ)V(x)` for every `γ ∈ Γ`;
+it is *admissible* if `π(supp V)` is compact, and *supported away from the branch points* if
+moreover `π(supp V)` does not meet B. These last are the velocities of the normal variations of
+ũ through ρ-equivariant maps that agree with ũ outside `π⁻¹(K)` for a compact `K ⊂ Σ ∖ B`. For
+admissible V and W, form on
+`Σ̃ ∖ B̃`, with the induced metric `ũ*g`, its area measure μ and a local orthonormal frame
+`e₁, e₂`, the integrand of R5b and of the opening of this layer,
+
+`q(V,W) = (⟨∇^⊥V,∇^⊥W⟩ − Σ_i Rm_N(V,e_i,e_i,W) − Σ_(i,j) ⟨II(e_i,e_j),V⟩⟨II(e_i,e_j),W⟩) dμ`.
+
+It is a Γ-invariant density, because each `ρ(γ)` is an isometry carrying ũ near x to ũ near γx.
+Define the *second variation of area*
+
+`Q_ρ(V,W) = ∫_(Σ ∖ B) q̄(V,W)`,
+
+with `q̄(V,W)` the density on `Σ ∖ B` that `q(V,W)` descends to. Prove:
+
+- In a holomorphic coordinate, with `ũ*g = λ(dx² + dy²)`, `c = ⟨(D_z ũ_z)^⊥,V⟩` and
+  `d = ⟨(D_z ũ_z)^⊥,W⟩`,
+  `q(V,W) = (⟨∇^⊥_x V,∇^⊥_x W⟩ + ⟨∇^⊥_y V,∇^⊥_y W⟩ − Rm_N(V,ũ_x,ũ_x,W) − Rm_N(V,ũ_y,ũ_y,W)`
+  `− (8/λ) Re(c d̄)) dx dy`.
+  By the local form of 6.3b, `(8/λ) Re(c d̄) = 4 Re(a b̄)/|ψ|²` near a branch point, with
+  `a = ⟨(D_z ψ)^⊥,V⟩` and `b = ⟨(D_z ψ)^⊥,W⟩`. So `q(V,W)` extends to a smooth density on Σ̃,
+  and `Q_ρ(V,W)` is the integral over Σ of the smooth density that it descends to.
+- `Q_ρ` is symmetric and bilinear. For `B = ∅` and trivial ρ the admissible sections are the
+  pullbacks `π^*V` of the compactly supported normal sections V of u, and
+  `Q_ρ(π^*V,π^*W) = Q(V,W)`, R5b's form of u.
+- For a smooth family `(ũ_t)` of ρ-equivariant maps with `ũ₀ = ũ`, normal velocity V at `t = 0`
+  and `ũ_t = ũ` outside `π⁻¹(K)` for a compact `K ⊂ Σ ∖ B`, the area density
+  `(|∂_x ũ_t|² |∂_y ũ_t|² − ⟨∂_x ũ_t,∂_y ũ_t⟩²)^(1/2) dx dy` is Γ-invariant, and the second
+  derivative at `t = 0` of the integral over K of its descent is `Q_ρ(V,V)`. Prove the
+  pointwise identity behind it: with `Z = D_t ∂_t ũ_t` at `t = 0`, `D_t` the covariant
+  derivative along the curves `t ↦ ũ_t(x)`, the second derivative at `t = 0` of the area
+  density is `q(V,V) + div(Z^⊤) dμ` on `Σ̃ ∖ B̃`, where `Z^⊤`, the tangential part of Z, is a
+  Γ-invariant vector field on `Σ̃ ∖ B̃` vanishing outside `π⁻¹(K)`; the divergence of its
+  descent, a vector field on `Σ ∖ B` vanishing outside K, has integral 0.
+
+**Checks.**
+
+- Without branch points: `S²_eq ⊂ S³` with its constant unit normal `e₄` has
+  `q(e₄,e₄) = −2 dμ`, since `Rm(e₄,e_i,e_i,e₄) = 1` and `II = 0`, so `Q_ρ(e₄,e₄) = −8π`, the
+  value of 6.4.
+- The degree-two branched cover `u = ι ∘ p` of `S²_eq`, with `p(z) = z²` on the Riemann sphere
+  and ι a conformal diffeomorphism onto `S²_eq`: `B = {0, ∞}`, both of order 1, ν̄ is spanned by
+  `e₄` on the whole sphere, and `Q(e₄,e₄) = −2 Area(u) = −2 · 8π = −16π`. The density is that of
+  the induced metric, which counts `S²_eq` twice; the area measure of a round metric on the
+  source sphere would give `−8π`.
+- The cover `u(z) = (Re z², Im z², 0)` of 6.3b: `II = 0` off 0 and `Rm = 0`, ν̄ is spanned by
+  `e₃`, and `Q(φe₃,φe₃) = ∫ (φ_x² + φ_y²) dx dy ≥ 0` for every compactly supported φ, whether or
+  not `φ(0) = 0`.
+- The coordinate formula on the catenoid `(cosh v cos θ, cosh v sin θ, v)`, `z = v + iθ`,
+  `λ = cosh² v`: for the unit normal ν of MS7, `⟨ũ_vv,ν⟩ = −1`, `⟨ũ_θθ,ν⟩ = 1` and
+  `⟨ũ_vθ,ν⟩ = 0`, so `⟨(D_z ũ_z)^⊥,ν⟩ = −½`, and the last term at `V = W = ν` is
+  `2 cosh⁻² v dv dθ = |A|² dμ`, as it must be.
+
+*Needs:* 6.3b; RiemannianGeometry §R5b (the polarized second variation of volume); Tau Ceti's
+`TauCeti.Manifold.integral_divergence_eq_zero` (the divergence theorem).
+
+### 6.3d Index and stability of branched and equivariant minimal surfaces
+
+*Sources:* [EM, Theorem 1.1 and footnote 1, p. 1], the area index of a possibly branched
+minimal immersion of a closed surface, for trivial ρ.
+
+For ũ as in 6.3c, the *index* `index_ρ(ũ)` is the supremum of `dim E` over the linear spaces E
+of admissible ρ-equivariant normal sections on which `Q_ρ` is negative definite. The map ũ is
+*stable* if `Q_ρ(V,V) ≥ 0` for every admissible V, and *unstable* otherwise, that is when
+`index_ρ(ũ) ≥ 1`. For Σ the Riemann sphere this is the stability of a branched minimal sphere
+`u : S² → N`. For `B = ∅` and trivial ρ, `index_ρ` is the index of u of 6.1 when Σ is closed
+and of 6.2 otherwise, and stability is that of R5b and 6.1, which on a two-sided surface in a
+three-manifold is MS7's scalar condition; stability across a singular set, tested by ambient
+functions, is that of 7.8. A holomorphic finite cover `p : Σ′ → Σ` of degree d gives the
+branched minimal immersion `u ∘ p` of Σ′, whose stability is a separate condition: pulling a
+section back by p multiplies Q by d, so stability of `u ∘ p` implies that of u. Prove that the
+index, and so stability, does not change when only the sections supported away from the branch
+points are admitted. For admissible V, take the cutoffs `χ_ε` of Surfaces §6.2 at the finitely
+many points of B in `π(supp V)`, for a smooth metric in the conformal class of Σ. Then
+`Q_ρ((χ_ε ∘ π)V) → Q_ρ(V)` as `ε → 0`, because the Dirichlet energy of `χ_ε` tends to 0 and is
+the same for every metric of the conformal class (Surfaces §5.1); so a finite-dimensional space
+on which `Q_ρ` is negative definite is carried, for small ε, to one of the same dimension of
+sections supported away from the branch points.
+
+**Checks.**
+
+- Branched minimal spheres. In `S² × S¹`, with the round unit `S²`, the degree-two cover
+  `z ↦ (p(z), θ₀)` of the totally geodesic `S² × {θ₀}`, `p(z) = z²`, has ν̄ spanned by the
+  parallel field `∂_θ`, `II = 0` and `Rm(∂_θ,·,·,∂_θ) = 0`, so
+  `Q(φ∂_θ,φ∂_θ) = ∫ (φ_x² + φ_y²) dx dy ≥ 0`: it is stable. In `S³` the degree-two cover of
+  `S²_eq` has `Q(e₄,e₄) = −16π` (6.3c), so it is unstable, and for small ε so is the test by
+  `χ_ε e₄`, supported away from its two branch points.
+- Covers: the double cover `S² → ℝP² ⊂ ℝP³` is a minimal immersion of the Riemann sphere, with
+  `B = ∅`, ν̄ spanned by the tautological normal ν̃ and `Q(φν̃,φν̃) = ∫_(S²) (|∇φ|² − 2φ²) dμ`.
+  Its index is 1, the eigenvalues `j(j+1) − 2` of `−Δ − 2` being negative only for the
+  constants, where `Q = −8π`; `ℝP²` itself is stable (6.5).
+- The equivariant index is not the index of the lift. With trivial ρ, the lift
+  `ũ = u ∘ π : ℂ → S³` of the Clifford torus of 6.5 has, in the coordinates `θ + iψ`,
+  `Q(φν,φν) = ∫ (φ_θ² + φ_ψ² − 2φ²) dθ dψ`. Its admissible sections are the doubly
+  2π-periodic ones, so `index_ρ(ũ) = index(𝕋²) = 5`. The functions
+  `sin(πaθ/L) sin(πbψ/L)` on the square `(0,L)²`, extended by 0, with `a, b ≥ 1` and
+  `a² + b² < 2L²/π²`, span a space on which Q is negative definite and which smoothing keeps
+  negative definite, so the index of ũ as a minimal immersion of ℂ (6.2) is infinite.
+
+*Needs:* 6.3c; 6.1, 6.2; Surfaces §5.1 (conformal invariance of the Dirichlet energy) and
+Surfaces §6.2 (the cutoffs at finitely many points).
 
 ### 6.4 Nonexistence of closed stable minimal hypersurfaces under `Ric > 0`
 
@@ -1344,8 +1661,9 @@ more generally on `S^(n+1)` when n is even), the image `ℝP² = S²_eq/{±1} �
 generally `ℝPⁿ ⊂ ℝP^(n+1)`, is a closed connected embedded totally geodesic minimal
 hypersurface (`A ≡ 0`, area `2π` for `n = 2`). Because the antipodal map `τ(x) = −x` preserves
 `Sⁿ_eq` and reverses its unit normal `ν̃ = e_(n+2)` (`dτ(ν̃) = −ν̃`), `ℝPⁿ ⊂ ℝP^(n+1)` is
-one-sided, with two-sided normal double cover `Sⁿ_eq → ℝPⁿ`: if a global unit normal existed,
-its pullback would be a nonvanishing τ-odd function on the connected `Sⁿ_eq`. Every τ-odd
+one-sided, with two-sided normal double cover `Sⁿ_eq → ℝPⁿ` (RiemannianGeometry §R5a.4): if a
+global unit normal existed, its pullback would be a nonvanishing τ-odd function on the connected
+`Sⁿ_eq`. Every τ-odd
 function φ̃ on `Sⁿ_eq` has `∫_(Sⁿ_eq) φ̃ dμ = 0` since τ is an isometry, so the Rayleigh
 characterization of `λ₁(−Δ_(Sⁿ))` (R5c) and Lichnerowicz's bound give
 
@@ -1371,7 +1689,7 @@ real multiplicity 4, spanned by `x₁, x₂, x₃, x₄`), giving `index(𝕋²)
 `(±1,±1)`, spanned by `x_i x_j` for `i ∈ {1,2}`, `j ∈ {3,4}`. The completeness of the Fourier
 basis on the two-torus, from Mathlib's Fourier series on the circle, is part of this target.
 
-*Needs:* 6.1, 6.3; RiemannianGeometry §R7.0 and RiemannianGeometry §R8.2 (the Bochner formula and the spherical-harmonic spectrum); RiemannianGeometry §R5c
+*Needs:* 6.1, 6.3; RiemannianGeometry §R5a.4 (the two-sided double cover); RiemannianGeometry §R7.0 and RiemannianGeometry §R8.2 (the Bochner formula and the spherical-harmonic spectrum); RiemannianGeometry §R5c
 (the Rayleigh characterization of `λ₁`); Mathlib's `fourierBasis`.
 
 ### Examples
@@ -1381,13 +1699,18 @@ basis on the two-torus, from Mathlib's Fourier series on the circle, is part of 
 - The catenoid: index 1, through its Gauss map and through the exhaustion by the slabs
   `𝒞 ∩ {|x₃| ≤ V}` (6.2).
 - The hemisphere of `S²_eq`: Dirichlet index 0 and nullity 1 (6.1).
+- Degree-two branched covers of totally geodesic spheres: stable in `S² × S¹`, unstable in
+  `S³`; and the lift of the Clifford torus to ℂ, of equivariant index 5 and infinite index
+  (6.3d).
 
 ### Dependencies
 
 R5b's second variation, normal Jacobi operator, Dirichlet realization, scalar form and
 double-cover description; R5c's index on smooth sections, simplicity of the lowest eigenvalue,
 strict domain monotonicity and Rayleigh characterization of `λ₁`; R7.0, R7.6, R7.9 and R8.2; S5
-and S6 for the catenoid; Mathlib's Fourier series. Independent of Layers 2–5.
+and S6 for the catenoid and for 6.3d; Mathlib's Fourier series. Independent of Layers 2–5.
+§6.3b also uses HopfRinow Layer 1, RiemannianGeometry §R4.3 and PseudoholomorphicCurveAnalysis
+§1.2, §2.4, §3.2 and §3.5.
 
 ## Layer 7 (MS7): stability and the curvature estimate
 
@@ -2363,8 +2686,8 @@ M has no closed embedded one-sided surfaces, in particular when M is simply conn
 5. All limit components are two-sided. A component with multiplicity `> 1` is stable (9.3),
    contradicting `Ric > 0` (6.4). Multiplicity-one regularity (9.2) then removes all points of
    non-smooth convergence. Smooth multiplicity-one convergence on the compact limit identifies
-   the surfaces by normal graphs for large j, so connectedness and orientability pass to the
-   limit.
+   the surfaces by normal graphs (RiemannianGeometry §R5a.5) for large j, so connectedness and
+   orientability pass to the limit.
 
 For general M, pass to the universal Riemannian cover `π : M̃ → M` as in 11.3 (following
 [Bernstein, Theorem 3.1]): Bonnet–Myers makes π a finite cover of degree d, and by Frankel's
@@ -2386,7 +2709,8 @@ of M alone could not exclude one-sided limits before passing to M̃; compare `�
 - The cover: in `ℝP³`, `d = 2`, and a surface of genus γ lifts to a connected surface of genus
   `2γ − 1`.
 
-*Needs:* 10.5; the opening of MS9; 9.1, 9.2, 9.3; 8.1–8.3; 6.4; 11.3; RiemannianGeometry §R7.9.
+*Needs:* 10.5; the opening of MS9; 9.1, 9.2, 9.3; 8.1–8.3; 6.4; 11.3; RiemannianGeometry §R5a.5 (normal
+graphs over a compact embedded limit); RiemannianGeometry §R7.9.
 
 ### Examples
 
@@ -2416,6 +2740,8 @@ estimate and the uniqueness of the helicoid [CM4] consume MS2 and MS7.
 - [Chodosh] O. Chodosh, *Introduction to minimal surfaces*, lecture notes, Stanford
   University, version of 15 September 2025,
   <https://web.stanford.edu/~ochodosh/Math286-min-surf.pdf>.
+- [ChodoshLi] O. Chodosh and C. Li, *Stable minimal hypersurfaces in ℝ⁴*, Acta Math. 233
+  (2024), 1–31, doi:10.4310/ACTA.2024.v233.n1.a1; locators are to arXiv:2108.11462v3.
 - [ChoiSchoen] H. I. Choi and R. Schoen, *The space of minimal embeddings of a surface into
   a three-dimensional manifold of positive Ricci curvature*, Invent. Math. 81 (1985),
   387–394, doi:10.1007/BF01388577.
@@ -2428,6 +2754,9 @@ estimate and the uniqueness of the helicoid [CM4] consume MS2 and MS7.
   573–615, doi:10.4007/annals.2004.160.573.
 - [dCP] M. do Carmo and C. K. Peng, *Stable complete minimal surfaces in ℝ³ are planes*,
   Bull. Amer. Math. Soc. (N.S.) 1 (1979), 903–906, doi:10.1090/S0273-0979-1979-14689-5.
+- [EM] N. Ejiri and M. Micallef, *Comparison between second variation of area and second
+  variation of energy of a minimal surface*, Adv. Calc. Var. 1 (2008), 223–239,
+  doi:10.1515/acv.2008.009; locators are to arXiv:0708.2188v1.
 - [FCS] D. Fischer-Colbrie and R. Schoen, *The structure of complete stable minimal surfaces
   in 3-manifolds of non-negative scalar curvature*, Comm. Pure Appl. Math. 33 (1980),
   199–211, doi:10.1002/cpa.3160330206.
@@ -2437,6 +2766,9 @@ estimate and the uniqueness of the helicoid [CM4] consume MS2 and MS7.
   Order*, Classics in Mathematics, Springer, 2001.
 - [Hersch] J. Hersch, *Quatre propriétés isopérimétriques de membranes sphériques
   homogènes*, C. R. Acad. Sci. Paris Sér. A-B 270 (1970), A1645–A1648.
+- [HK] D. Hoffman and H. Karcher, *Complete embedded minimal surfaces of finite total
+  curvature*, in *Geometry V*, Encyclopaedia of Mathematical Sciences, Springer, 1997, 5–93,
+  doi:10.1007/978-3-662-03484-2_2; locators are to arXiv:math/9508213v1.
 - [HM] D. Hoffman and W. H. Meeks III, *The strong halfspace theorem for minimal surfaces*,
   Invent. Math. 101 (1990), 373–377, doi:10.1007/BF01231506.
 - [Lee] J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Graduate Texts in
@@ -2461,6 +2793,8 @@ estimate and the uniqueness of the helicoid [CM4] consume MS2 and MS7.
   (1968), 62–105, doi:10.2307/1970556.
 - [White] B. White, *Introduction to minimal surface theory*, in *Geometric Analysis*,
   IAS/Park City Math. Ser. 22, American Mathematical Society, 2016, 387–438.
+- [WhiteBumpy] B. White, *On the bumpy metrics theorem for minimal submanifolds*, Amer. J.
+  Math. 139 (2017), 1149–1155, doi:10.1353/ajm.2017.0029; locators are to arXiv:1503.01803v1.
 - [WhiteReg] B. White, *A local regularity theorem for mean curvature flow*, Ann. of
   Math. (2) 161 (2005), 1487–1519, doi:10.4007/annals.2005.161.1487.
 - [YangYau] P. C. Yang and S.-T. Yau, *Eigenvalues of the Laplacian of compact Riemann

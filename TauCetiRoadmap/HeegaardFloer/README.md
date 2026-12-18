@@ -39,8 +39,11 @@ DifferentialGeometry, ComplexKahlerGeometry, AlgebraicTopology,
 GeometricTopology, GeometricCurrents, CharacteristicClasses,
 FuchsianOrbifolds, LieGroups, HopfRinow, RiemannianGeometry, PDE,
 PseudoholomorphicCurveAnalysis,
-SelfAdjointSpectralTheory, DGAInfinity and CombinatorialHeegaardFloer, each
-cited by section where it is used. Nothing is taken from CalibratedGeometry
+SelfAdjointSpectralTheory, DGAInfinity, CombinatorialHeegaardFloer and
+CerfTheory, each cited by section where it is used. CerfTheory owns the
+one-parameter Cerf theorem on closed manifolds, birth–death genericity and
+the family normal form at a birth–death point (its §§2.2 and 2.5); M.5 owns
+the continuation maps and the Morse chain changes at the Cerf events. Nothing is taken from CalibratedGeometry
 or from SmoothBundlesConnections: the integral-chain comparison of M.4 runs
 through GeometricCurrents G3's integral-current homology isomorphism, the
 smooth-family primitive of F2.1 is built from ComplexKahlerGeometry K5a's
@@ -53,7 +56,7 @@ submanifolds belong to CalibratedGeometry; smooth good covers with their
 input to a target here.
 DGFloer, MorseNovikov, AnalyticStableMaps, ComplexCurveModuli,
 ConvexityToric, CotangentLagrangian, HamiltonianReduction,
-HamiltonianSystems, HamiltonianFloerOperations, FukayaTheory and the
+HamiltonianFloerOperations, FukayaTheory and the
 gauge-theoretic roadmaps consume this roadmap and supply nothing to it; the
 finite-filtration adapter of M.8 and the local return germ of F0.6 are
 constructed here to precede the trajectory applications. DGFloer Layer 1
@@ -175,6 +178,13 @@ with DifferentialGeometry 8.5's de Rham cohomology, the sign law
 `d*=(−1)^(m(k+1)+1)*d*` and its Sobolev elliptic estimate for the Hodge Laplacian; derive the
 Green-operator Sobolev bound in F2.1 from this estimate on the harmonic complement; Layer 1's Hodge-Laplacian target and F2.1's primitive
 selector use them.
+
+### From TauCetiRoadmap.CerfTheory
+
+§2.2 (the family normal form `c(t)+x₁³+σ(t)x₁+Q_k(x′)` at a birth–death
+point, with its conversion to the halved normalization of M.5) and §2.5 on
+closed manifolds (birth–death genericity for paths fixed in endpoint germs
+with Morse ends, generic approximation and joining), for M.5.
 
 ## How to read the build
 
@@ -503,7 +513,7 @@ The geometric route is Hutchings,
 Theorem 3.1 and Proposition 3.2, pp. 13–14. Smooth compactified evaluation
 is a proof target here under M.0b's local-model hypotheses; the source's
 footnote 13 does not establish it for arbitrary original metrics. Consume
-[GeometricCurrents G1–G4a](../GeometricCurrents/README.md)'s integral carriers,
+[GeometricCurrents G1–G3a and G4a](../GeometricCurrents/README.md)'s integral carriers,
 boundary/pushforward, transverse pullback, dimension-drop and homology
 comparison, and G3's isomorphism between integral-current homology and
 singular homology with integral coefficients, which carries the integral
@@ -560,7 +570,7 @@ the f-vector alone is not the compactification theorem.
 - The vertex-truncated square has eight edges and eight vertices, so its boundary has Euler characteristic 8−8=0, whereas the untruncated square has only four of each and misses the break faces.
 - The three-dimensional quartic model has V−E+F=48−72+(6+12+8)=2; its boundary is a sphere, and counting only six original faces gives −18.
 
-*Needs:* M.3's complex; GeometricCurrents G1–G4a (G3's integral homology comparison); MorseTheory M2's homotopy CW tower; Mathlib's singular homology; M.0b's local models for the smooth compactified evaluation.
+*Needs:* M.3's complex; GeometricCurrents G1–G3a and G4a (G3's integral homology comparison); MorseTheory M2's homotopy CW tower; Mathlib's singular homology; M.0b's local models for the smooth compactified evaluation.
 
 ### 1.5 Continuation and ordinary Cerf families (M.5)
 
@@ -627,15 +637,18 @@ These examples use the positive-field construction; compare them with the
 large-constant product realization through the stated M.5 comparison.
 
 Give the birth/death and handle-slide chain changes and their comparison
-with these continuation maps. Own the ordinary one-parameter Cerf theorem
-here. Construct relative transversality for partial spatial jets through
-order3 of smooth families f_t, fixed in endpoint germs, using localized
-polynomial perturbations, finite-dimensional Sard and compact exhaustion
-of jet charts. Prove a residual set has only isolated A₂ degeneracies:
-`d_xf_t=0`, spatial Hessian corank1, and for a kernel vector v≠0,
-`D_x³ f_t(v,v,v)≠0` and `∂_t(d_xf_t)(v)≠0`. Exclude the higher-corank
-and higher-degeneracy strata by their codimensions, and prove the
-parameterized normal form. This produces birth/death folds with
+with these continuation maps. The ordinary one-parameter Cerf theorem is
+consumed from CerfTheory, in its form on closed manifolds (CerfTheory §2.5,
+closed manifolds): for smooth families f_t fixed in endpoint germs with
+Morse ends, birth–death genericity gives, densely, families whose only
+degeneracies are isolated A₂ points: `d_xf_t=0`, spatial Hessian corank1,
+and for a kernel vector v≠0, `D_x³ f_t(v,v,v)≠0` and `∂_t(d_xf_t)(v)≠0`;
+generic approximation and joining give the excellent-ended generic paths.
+CerfTheory §2.2's family normal form `c(t)+x₁³+σ(t)x₁+Q_k(x′)` with
+`σ(t₀)=0`, `σ′(t₀)≠0`, after a reparametrization of t near t₀ making σ
+linear, a positive rescaling of x₁ and of the quadratic coordinates by√2
+and subtraction of c(t) (CerfTheory §Conventions 7), gives the
+birth/death folds with
 local potential `x₁³/3±(t−t₀)x₁−Σ_(j=2)^i x_j²/2+Σ_(j>i)x_j²/2`;
 full function/metric or horizontal-lift variation gives transverse handle
 slides. In that normal form require i≥1; its half-quadratic transverse
@@ -729,7 +742,7 @@ in these applications silently changes its base projection.
 - The small-δ path r=πρ has continuation I but critical-point tracking S, and I(1,0)=(1,0)≠(0,1)=S(1,0).
 - For the product continuation potential with constant f_t, the time eigenvalues are −C and 2C: the endpoint index shifts are 1 and 0, not two equal shifts.
 
-*Needs:* M.2's gluing; M.3's signs; M.4's singular comparison; F0.4's relative slab-potential and fixed-regular-base lift transversality theorems; M.0a's uniform λ-lemma; F0.S's finite-dimensional Sard theorem for the Cerf jet transversality.
+*Needs:* M.2's gluing; M.3's signs; M.4's singular comparison; F0.4's relative slab-potential and fixed-regular-base lift transversality theorems; M.0a's uniform λ-lemma; CerfTheory §2.2 (the family normal form at a birth–death point) and §2.5 (birth–death genericity, generic approximation and joining, on closed manifolds).
 
 ### 1.5a Relative Morse-cobordism application (M.5a)
 
@@ -1442,7 +1455,7 @@ are new targets; K5a supplies the generic closed elliptic realization.
 
 ### Dependencies
 
-MorseTheory M1–M6; DifferentialGeometry Layers 2, 3, 8 and 10; AlgebraicTopology Stages 5–6 and its local-coefficient cellular comparison; GeometricCurrents G1–G4a; ComplexKahlerGeometry K5a and K7.1–K7.2; CharacteristicClasses C2.3; Mathlib's chain complexes, singular homology and spectral-sequence carriers. Within this roadmap: F0.S, F0.0, F0.3, F0.4 and F0.7 for genericity and transversality, F1.4 for determinant lines.
+MorseTheory M1–M6; DifferentialGeometry Layers 2, 3, 8 and 10; AlgebraicTopology Stages 5–6 and its local-coefficient cellular comparison; GeometricCurrents G1–G3a and G4a; ComplexKahlerGeometry K5a and K7.1–K7.2; CharacteristicClasses C2.3; Mathlib's chain complexes, singular homology and spectral-sequence carriers. Within this roadmap: F0.S, F0.0, F0.3, F0.4 and F0.7 for genericity and transversality, F1.4 for determinant lines.
 
 ## Layer 2: the nonlinear-analysis substrate
 
@@ -2556,9 +2569,7 @@ alternating maps, whose calculus that layer builds.
 Build the shared strongly nondegenerate contraction inverse and smooth base
 dependence required here: this prerequisite is an explicit F2.1 target in
 Tau Ceti's shared symplectic API, and the Hamiltonian df case and the
-generic-form migration consume that same construction. HamiltonianSystems
-Layer 1 specializes this inverse to differentials of Hamiltonians (see
-Downstream consumers). The inverse prototypes pin
+generic-form migration consume that same construction. The inverse prototypes pin
 the transport interface. Prove their comparison
 through the generic-form migration. Its linear-equivalence
 interface acts on arbitrary covectors. For
@@ -4961,8 +4972,6 @@ None is an input to this roadmap.
   invariant regular-current hypotheses there. **CotangentLagrangian C4**
   and **HamiltonianReduction** use relative Moser constructions;
   their specialization of F2.1 must retain the primitive and domain data.
-  **HamiltonianSystems Layer 1** specializes
-  contraction inversion to df.
 - **HamiltonianFloerOperations H7** constructs its Morse-incidence quantum
   comparison. The ordinary constant-class endpoint is to be compared with
   M.9a's cup product, including coefficients and signs.

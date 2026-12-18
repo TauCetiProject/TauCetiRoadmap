@@ -68,20 +68,24 @@ a slug with the roadmap's id, an umbrella's included.
                                                         # have), whatever the generated files say
     python3 .github/scripts/gen_goals.py --items FILE   # the items file of the goal file FILE, which
                                                         # may be anywhere, on standard output
+    python3 .github/scripts/gen_goals.py --material KEY [--at REV | --worktree]  # what the item KEY
+                                                        # asks for, as JSON (`section_material`), at
+                                                        # HEAD, at REV, or in the working tree
 
 The pieces, for other tools: `stated_graph` reads the dependencies of every unit of the checkout,
 `members` cuts a goal's units from such a graph, `Closure` is a goal's units with the needs that
-order them, `items_text` renders a closure as an items file, `Fingerprints` fingerprints a unit and
-`changed_sections` compares two checkouts.
+order them, `items_text` renders a closure as an items file, `Fingerprints` fingerprints a unit,
+`changed_sections` compares two checkouts and `section_material` gives what one item asks for.
 
-It reads only this checkout (with `--changed`, also the local repository's history) and needs Python
-3.11 or later, for `tomllib`.
+It reads only this checkout (with `--changed` and `--material`, also the local repository's history)
+and needs Python 3.11 or later, for `tomllib`.
 """
 
 from __future__ import annotations
 
 import collections
 import difflib
+import hashlib
 import json
 import pathlib
 import re
@@ -744,6 +748,190 @@ def graph_json(tree: GoalTree, graph: Closure) -> dict:
     }
 
 
+MATERIAL_SCHEMA = "tauceti-section-material/v1"
+
+
+def goal_roots(tree: GoalTree, rm: Roadmap) -> list[str]:
+    """The ids that the goal files of the checkout name as roots of `rm` (a `[[root]]`'s `sections`), in
+    file order; a goal file that does not load, or a root whose roadmap does not resolve, names none."""
+    out = []
+    for path in goal_paths(tree.root):
+        try:
+            config = load_goal(path)
+        except GoalError:
+            continue
+        for r in config["root"]:
+            try:
+                if r.get("sections") and tree.roadmap(r["roadmap"]) is rm:
+                    out += r["sections"]
+            except GoalError:
+                continue
+    return out
+
+
+def find_item(tree: GoalTree, key: str) -> tuple[Closure, Unit]:
+    """The closure in which the item whose slug is `key` is named, and its unit. Each unit that a list may
+    give the key is looked for, and a key that names none, or two, is a `GoalError`: the unit the stated
+    graph names (as a goal rooted at whole roadmaps, or citing the unit, lists it); for an archived roadmap,
+    the unit that roadmap's closure names (as a goal rooted at it lists it); and the unit that a goal's root
+    names (`Closure.section`) when its own slug as a root is `key`, since an item of a numbered list or a
+    bold label that no section cites is in neither graph. When a graph names the key, those roots are the
+    ones the goal files name: an id of the README that is only written as the key publishes nothing until
+    a goal names it. When none does, they are every id written as the key, since only a root can then
+    give a unit the key and a slug need not be the id it was made from."""
+    rid, _dot, rest = key.partition(".")
+    rms = [rm for rm, i in tree.id_of.items() if i == rid]
+    if len(rms) != 1 or not rest:
+        raise GoalError(f"{key}: " + (f"no roadmap has the id {rid!r}" if not rms else
+                                      f"the id {rid!r} names {' and '.join(rm.rel for rm in rms)}"
+                                      if rest else "a key is the roadmap's id and the item's id, `Area.1.1`"))
+    rm = rms[0]
+    # The ids written as the key: its own, and every id of the README that is (`gen_umbrella.make_slug`
+    # writes `A1:foo` as `A1-foo` and `Aα1` as `A1`).
+    written = [("section", rest)] + sorted((kind, i) for kind, i in rm.cited_ids()
+                                           if gu.make_slug(rid, kind, i) == key)
+    named: dict[int, tuple[Closure, Unit]] = {}     # by line, each unit a list may give the key
+    seen = []
+
+    def search(make) -> None:
+        try:
+            graph = make()
+        except GoalError as e:
+            twice = f"two items would be named {key}: "
+            raise GoalError(f"{key} is ambiguous: it names {str(e)[len(twice):]}" if str(e).startswith(twice)
+                            else f"{key}: {e}") from None
+        seen.append(graph)
+        for u, s in graph.slug.items():
+            if s == key:
+                named.setdefault(u.line, (graph, u))
+
+    if rm.completed:
+        search(lambda: Closure(tree, [(rm, None)]))
+    # The stated graph names every unit of an active roadmap's structure; of an archived one, what a citation
+    # names. An archived roadmap's own closure has all of its structure, so the stated graph can add a unit
+    # under the key only if an id written as the key names a unit outside it (a citation of `**Aα1.**`
+    # beside `### A1`); it is read only then, as it takes most of the time.
+    if not rm.completed or not named or any(
+            r is not None and not r[0].structural
+            for kind, i in written for r in (tree.resolve(rm, kind, i), tree.resolve(rm, kind, i, bare=True))):
+        search(lambda: stated_graph(tree))
+    # A root counts only for itself, under its own slug: an alias names it by another key, and a layer that has
+    # sections stands for them. A unit of the roadmap's structure has the slug a graph gives it, so only a root
+    # outside it can give the key to another unit.
+    roots = goal_roots(tree, rm) if named else [f"Layer {i}" if kind == "layer" else i for kind, i in written]
+    for ident in dict.fromkeys(roots):
+        try:
+            u = seen[0].section(rm, ident)
+            if u.structural or u.line in named:
+                continue
+            rooted = Closure(tree, [(rm, [ident])])
+        except GoalError:
+            continue
+        for u in rooted.root_units:
+            if rooted.slug[u] == key:
+                named.setdefault(u.line, (rooted, u))
+    if len(named) > 1:
+        raise GoalError(f"{key} is ambiguous: it names "
+                        + " and ".join(f"{rm.rel}/README.md:{line}" for line in sorted(named)))
+    if named:
+        return next(iter(named.values()))
+    alias = sorted({s for g in seen for u, s in g.slug.items()
+                    if u.roadmap is rm and any(gu.make_slug(rid, "section", a) == key for a in g.aliases[u])})
+    if alias:
+        raise GoalError(f"{key} is not an item's key: it is an alias of {' and '.join(alias)}")
+    layer = rest[len("Layer"):] if rest.startswith("Layer") and rest[len("Layer"):] else None
+    found = tree.resolve(rm, "layer", layer) if layer else tree.resolve(rm, "section", rest, bare=True)
+    if found is not None or (layer and layer_span(rm, layer)):
+        line = found[0].line if found else layer_span(rm, layer)[0]
+        raise GoalError(f"{key}: {rm.rel}/README.md:{line} is not an item the generator publishes")
+    raise GoalError(f"{key}: {rm.rel}/README.md defines no section or layer {rest!r}")
+
+
+def fingerprint_material(fps: Fingerprints, u: Unit) -> dict:
+    """The part of `section_material` that `fps` alone gives: the unit's fingerprint, the text it hashes,
+    and the label and SHA-256 of each piece hashed (`Fingerprints.labelled`)."""
+    sigs = fps.lean(u.roadmap)[0]
+    intro, deps = fps.layer_parts(u)
+    fp = fps(u)
+    return {
+        "fp": fp,
+        "fp_shown": fp[:FP_SHOWN],
+        "fp_rule": FP_RULE,
+        "text": fps.own_text(u),
+        "context": {"opening": fps.opening(u.roadmap), "layer_introduction": intro,
+                    "dependencies": "\n\n".join(deps)},
+        "lean": [{"name": f, "signature": sigs[f]} for f in fps.signatures(u)],
+        "parts": [{"label": label, "sha256": hashlib.sha256(piece.encode("utf-8")).hexdigest()}
+                  for label, piece in fps.labelled(u)],
+    }
+
+
+def section_material(tree: GoalTree, graph: Closure, u: Unit, commit: str | None) -> dict:
+    """What one item asks for, as `--material` prints it: its key and place, the commit read, what its
+    fingerprint hashes (`fingerprint_material`), its stated needs and why the reader holds it."""
+    rm = u.roadmap
+    fp = fingerprint_material(tree.fingerprint, u)
+    return {
+        "schema": MATERIAL_SCHEMA,
+        "key": graph.slug[u],
+        "section": {"focus": graph.area_of(u), "id": graph.slug[u]},
+        "roadmap": {"id": tree.id_of[rm], "path": rm.rel, "archived": rm.completed},
+        "roadmap_commit": commit,
+        **{k: fp[k] for k in ("fp", "fp_shown", "fp_rule")},
+        "title": graph.title(u),
+        "line": u.line,
+        **{k: fp[k] for k in ("text", "context")},
+        "needs": [graph.slug[v] for v in graph.stated_edges[u]],
+        "held": list(graph.holds.get(u, ())),
+        **{k: fp[k] for k in ("lean", "parts")},
+        "pins_exhaustive": False,
+    }
+
+
+def read_files_differ(root: pathlib.Path) -> bool:
+    """Whether a file `GoalTree` reads, a `FP_FILES` name under the roadmap and archive directories, is
+    staged, modified, untracked or ignored in the working tree of `root`, so that `HEAD` does not hold
+    what it reads."""
+    specs = [f":(glob){top}/**/{name}" for top in (gu.ROADMAP_DIR, gu.COMPLETED_DIR) for name in FP_FILES]
+    got = subprocess.run(["git", "-C", str(root), "status", "--porcelain=v1", "-z", "--untracked-files=all",
+                          "--ignored=matching", "--", *specs], check=True, capture_output=True)
+    return bool(got.stdout)
+
+
+def material(key: str, at: str | None, worktree: bool = False) -> int:
+    """`--material KEY [--at REV | --worktree]`: the item's material (`section_material`) as JSON on
+    standard output, read from the commit REV of the local repository (`HEAD` by default), its goal files
+    included (`find_item`), or, with `worktree`, from the working tree, naming `HEAD` only if no roadmap
+    file it reads differs from it (a goal file can only refuse a key); exit 1 with one line on an unknown
+    or ambiguous key, one that names no item, or a commit the repository lacks."""
+    def rev(r: str) -> str | None:
+        got = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "--quiet", f"{r}^{{commit}}"],
+                             capture_output=True, text=True)
+        return got.stdout.strip() if got.returncode == 0 else None
+
+    try:
+        if worktree:
+            tree = GoalTree(ROOT)
+            graph, u = find_item(tree, key)
+            head = rev("HEAD")
+            data = section_material(tree, graph, u, head if head and not read_files_differ(ROOT) else None)
+        else:
+            commit = rev(at or "HEAD")
+            if commit is None:
+                raise GoalError(f"--at {at}: not a commit of this repository" if at else
+                                "HEAD is not a commit of this repository; --worktree reads the working tree")
+            with tempfile.TemporaryDirectory() as tmp:
+                checkout_at(ROOT, commit, pathlib.Path(tmp), lists=True)
+                tree = GoalTree(pathlib.Path(tmp), strict=False)
+                graph, u = find_item(tree, key)
+                data = section_material(tree, graph, u, commit)
+    except GoalError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    print(json.dumps(data, ensure_ascii=False, indent=1))
+    return 0
+
+
 def goal_paths(root: pathlib.Path) -> list[pathlib.Path]:
     return sorted(p for p in (root / GOAL_DIR).glob("*.toml") if p.name != EXCEPTIONS)
 
@@ -989,6 +1177,9 @@ def validate(base: str | None) -> int:
 
 def main(argv: list[str]) -> int:
     graph_file = extra = None
+    if argv[:1] == ["--material"] and (len(argv) == 2 or len(argv) == 4 and argv[2] == "--at"
+                                       or len(argv) == 3 and argv[2] == "--worktree"):
+        return material(argv[1], argv[3] if len(argv) == 4 else None, argv[2:] == ["--worktree"])
     if argv[:1] in (["--graph"], ["--changed"], ["--validate"]) and len(argv) == 2:
         mode, graph_file = argv
     elif argv == ["--validate"]:
@@ -997,7 +1188,7 @@ def main(argv: list[str]) -> int:
         mode, extra = argv[0], pathlib.Path(argv[1]).resolve()
     elif len(argv) > 1 or (argv and argv[0] not in ("--fix", "--stats")):
         print(f"usage: python3 {SCRIPT} [--fix | --stats | --graph FILE | --changed BASE | --validate [BASE] | "
-              "--items FILE]", file=sys.stderr)
+              "--items FILE | --material KEY [--at REV | --worktree]]", file=sys.stderr)
         return 2
     else:
         mode = argv[0] if argv else "check"

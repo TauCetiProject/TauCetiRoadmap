@@ -155,6 +155,15 @@ conventions changes all of that roadmap's.
   and always exits zero: it is for a reviewer to read.
   `--items FILE` prints the items file of a goal file kept anywhere, such as
   the example in `goals/README.md`, and writes nothing.
+  `--material KEY [--at REV | --worktree]` prints, as JSON
+  (`tauceti-section-material/v1`, described in `goals/README.md`), what the item
+  `KEY` asks for: its text, the inherited text and `Suggested.lean` signatures
+  its fingerprint hashes, the SHA-256 of each piece hashed, its stated needs and
+  holds, as the commit `HEAD` of the local repository has them, or with `--at`
+  the commit `REV`, and names that commit. `--worktree` reads the working tree
+  instead and names `HEAD` only when none of the roadmap files it reads differs
+  from it, `null` otherwise. It writes nothing; a key that names no item, or
+  two, exits non-zero.
 
 [`goals.yml`](../workflows/goals.yml) runs `test_gen_goals.py` and the check on
 pull requests that touch them and uploads the graph as an artifact; on every
@@ -163,7 +172,65 @@ goal the change makes invalid but not on items files it leaves stale, and puts
 `--changed BASE` in the job summary. `sync-main.yml` regenerates the goals'
 files on `main` with the umbrellas. The
 check reads the umbrellas too, about twenty seconds with `GRH`; `stated_graph`, the dependencies
-of every unit of the checkout, about fifty.
+of every unit of the checkout, about fifty, which is most of what `--material` takes for an item of an
+active roadmap.
+
+## `check_sections.py`
+
+Checks that roadmap READMEs, whether or not a goal contains them, state their
+dependencies in a form goals can be computed from. It reads them with
+`gen_goals.py`'s reader and prints one line per finding, starting with its
+kind:
+
+- `CYCLE: A -> B -> A (path:line; ...)`: sections mutually reachable through
+  stated needs, one shortest cycle per group, with the README line of each
+  edge (the edges `goals/cycle-exceptions.toml` sets aside are not followed);
+- `UNRESOLVED: path:line: <reference>: <why>`: a reference on a `*Needs:*` or
+  `*Prerequisites:*` line, or in Dependencies text, that names no unit;
+- `HELD: path:line: <unit>: <reason>`: a route choice (`A or B` on a `*Needs:*`
+  line), or Dependencies text that names the layer's sections in more than one
+  place;
+- `NO-NEEDS: path:line: <unit>`: a section with no `*Needs:*` or
+  `*Prerequisites:*` line (`*Needs:* none.` counts as one) and no sentence of
+  its layer's Dependencies subsection about it, or a layer without sections
+  that has neither such a line nor a Dependencies subsection;
+- `UNSECTIONED: path:line: <layer>: N characters`: a layer without sections
+  longer than `--layer-limit` (8000 by default), which cannot be cited or
+  scheduled in parts;
+- `SLUG: path:line: *slug*: <why>`: a slug in italics in a statement of
+  dependency that no unit of the README defines, so that it creates no need (it
+  may name another roadmap's statement); one that more than one unit defines
+  is UNRESOLVED.
+
+CYCLE, UNRESOLVED and HELD are errors and exit 1; NO-NEEDS and UNSECTIONED are
+warnings unless `--strict`, and SLUG is never an error. A last line counts the
+findings by kind.
+
+Before opening a pull request, check the roadmaps it changes, each named by an
+id, a directory name or a path:
+
+    python3 .github/scripts/check_sections.py --roadmap NAME [--roadmap NAME ...]
+    python3 .github/scripts/check_sections.py --all     # every roadmap, about fifty seconds
+
+`--base REV` compares the working tree with the commit `REV` and prints only
+what is new in the READMEs whose text differs: a cycle group with a unit in
+one of them whose units were not all in one group at `REV`, and any other
+finding that `REV` did not have for the same unit and reference or reason,
+line numbers aside. When a changed README loses an id of a unit that `REV`
+has (a section removed or renumbered, an alias dropped from a heading's
+parenthesis, a range heading shortened), the READMEs that cite its roadmap are read
+too, and their references to the lost id are new, each line ending with the
+README that removed it. A README the change deletes loses all its ids, and
+its roadmap's name is still read where it is cited; one moved to `Completed/`
+(where the archived roadmap has its id) loses only the ids the archived README
+lacks. A README that `REV` does not have is held to everything:
+all its findings are new, and its warnings are errors. With `--roadmap NAME`,
+`--base` compares only the named roadmaps' READMEs: an unchanged one reports
+nothing new, and no other README is read for a lost id. The `sections` job of
+[`goals.yml`](../workflows/goals.yml) runs `--base HEAD^1` on GitHub's merge of
+each pull request that touches a roadmap, fails on a new error, and writes the
+findings to the job summary; it reads only the changed roadmaps and what they
+need, usually a few seconds.
 
 ## `gen_umbrella.py`
 
@@ -203,12 +270,28 @@ Both files are generated from the roadmaps' READMEs:
 - The goal is every section of the roadmaps under `TauCetiRoadmap/<root>/`,
   where `root` is set in the umbrella file, and, transitively, everything they
   need. A section needs what its `*Needs:*` and
-  `*Prerequisites:*` lines name: bare ids and `Layer k` of its own roadmap, and
+  `*Prerequisites:*` lines name (a label may say in a parenthesis what it is
+  about, `*Needs (dimension):*`): bare ids and `Layer k` of its own roadmap
+  (among bare ids, any of the shape of the README's own section labels that do
+  not read as ids on their own: `V6` and `V4.Other` where a section is labelled
+  `**V4.Core — ...**`), slugs of its own (a hyphenated name in italics,
+  `*local-haar-character*`, needs the one unit whose heading has it in a
+  parenthesis or that defines it right after a bold label, `**Normalized local
+  Haar measures.** (*local-haar-character*)`; a slug no unit defines needs
+  nothing, and `check_sections.py` lists it as `SLUG`; one several units define
+  resolves to none of them and holds its item, as an id that does not resolve), and
   citations of other roadmaps (`Name §1.2`, `Name §§1.1–1.3 and 2.4`,
   `Name Layers 3 and 5`, `Name A5.3`; a name may also be written
   `` `Name` `` or `TauCetiRoadmap.Name`, or in words right before a sign,
   `L-functions Layer 3` for `LFunctions Layer 3`, case, spaces and hyphens
-  ignored). A parenthesis that holds only ids is read as the list it holds
+  ignored). After a sign, a section id with a hyphen (`Name §C-1.1`,
+  `Name §§C-1.1–C-1.3`), which may be written as a minus or a Unicode hyphen
+  (`Name §C−1.1`), is read whole, whether or not the cited roadmap defines it:
+  one it does not define is unresolved, never read as the shorter id before
+  the dash. A minus or Unicode hyphen never joins a range; a plain hyphen does
+  only between two ids the cited roadmap defines (`Name §A-3` with sections `A`
+  and `3`). Without a sign (`Name C-1.1`) a hyphenated id is read whole only
+  where the cited roadmap defines it. A parenthesis that holds only ids is read as the list it holds
   (`(Layers 3 or 5)`), one whose first id has no sign only when its ids are
   joined by `,`, `;`, `and`, `&` or a dash (`(1-T)`, `(2-D)`, `(1 or 8)` and
   `(§9.1, GRH)` stay asides); one after another roadmap's id locates or details it
@@ -217,7 +300,14 @@ Both files are generated from the roadmaps' READMEs:
   that roadmap's alone (`Name §2.1 or §3.4 of Other`) when Name is a roadmap's
   name; `of` and any other word leaves it as it is, the citing roadmap's own
   id (`§2.1 of Fermat's last theorem`) as a citation
-  (`Name §2.1 of Fermat's last theorem`). The test file lists, in
+  (`Name §2.1 of Fermat's last theorem`). `Mathlib`, `Tau Ceti`, and a
+  capitalised word right before an id or a sign (`Kato §9.1`), end the reading
+  of the clause as a roadmap's name does. Any other capitalised word (an author,
+  a book, a term: `Peterson, §5.2`, `von Neumann algebra`) takes the ids after
+  it for its locator, up to a separator right after a word, as does a source's
+  word after it (`equations (2.14)`, `pp. 4–5`) and a key before a locator
+  (`AT09 §1.1`); the README's own ids after that are read in the first sentence
+  of a `*Needs:*` paragraph, where they resolve. The test file lists, in
   one place, the forms the reader does not read (`COMPOSE_UNREAD`); a
   generated test reads some twenty-six thousand composed statements against
   what they mean, and some seventy-six thousand of the forms it does not read
@@ -244,7 +334,10 @@ Both files are generated from the roadmaps' READMEs:
   text, as if it had no fences. Within
   those statements a reference creates no need when a negation governs it
   (`no Layer 6 input`, `Layer 0 is not needed`) or a cue names it a consumer
-  (`§4.5 consumes it`, `used by §4.4`); a cue acts only on the reference it
+  (`§4.5 consumes it`, `§4.5 later uses it`, `used by §4.4`, `§4.6's form is a
+  later application`, and the later of two in order: `§4.7` in `§4.4 precedes
+  §4.7`, which states that §4.7 needs §4.4 and gives the section the sentence
+  is about no need of §4.7); a cue acts only on the reference it
   governs, a list (references joined by `,`, `and`, `or`) and a range
   (`no Layers 3–6 input`, `used by Name Layers A–C`) whole. The cue words are
   one closed list in the script, and `--stats` lists every reference they set
@@ -267,6 +360,10 @@ Both files are generated from the roadmaps' READMEs:
   README alone: the id its heading starts with (other ids of the heading, such
   as `(A1.1)`, are aliases that citations resolve through, shown in brackets in
   the item's text), so a citation added or removed elsewhere never renames it.
+  A heading that opens with a range of dotted ids differing in their last
+  number (`### R7.1–R7.8. Bundle identities`) is one unit, named by its first
+  id, that each id of the range names where no other line of the README
+  defines it (`R7.6`).
 - Roadmaps under `Completed/` are never members or items, and citing one needs
   nothing.
 - An umbrella file may set `exclude_layers`, a list of layer titles, such as

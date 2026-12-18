@@ -125,6 +125,62 @@ an umbrella's included, starts a slug with the roadmap's id, which archival keep
   items, and a choice of route or an unresolved reference holds its section. `tauceti work --goal
   GRH` works from this list. Its stated needs have no cycle, so `cycle-exceptions.toml` sets no edge
   aside for it.
+- **LMFDB** (`LMFDB.toml`, list `LMFDB-items.md`): the definitions and theorems that the objects
+  displayed and searched in the LMFDB rest on, as sections and layers of 27 roadmaps and the 919
+  items they need. It is not assignable: its list publishes what the goal contains and in what
+  order, and no worker takes items from it. Much of what its sections ask is already in the
+  library, and nothing yet records that per section.
+
+## What a section asks for
+
+`python3 .github/scripts/gen_goals.py --material KEY [--at REV | --worktree]` prints, as one JSON
+object, what the item whose slug is `KEY` (`ModularCurves.10.4`) asks for, for a reader that judges
+whether evidence completes it. It reads the roadmaps and goal files of the commit `HEAD` of the local
+repository, or with `--at` those of the commit `REV`, so the commit it names holds the text it prints;
+uncommitted edits are not read. `--worktree` reads those of the working tree instead, as a preview, and
+writes nothing; the two options do not combine. A key that no roadmap or README defines, one that two
+items would carry (`### A1` and a bold label `**Aα1.**` that a goal's `sections` names, both written
+`A1`), an alias rather than the item's own key, or the id of something that is not an item (a layer
+that has sections) exits 1 with one line on standard error. An item of an archived roadmap works, and
+so does one that only a goal's `sections` can name, an item of a numbered list or a bold label that no
+section cites. The object, schema `tauceti-section-material/v1`:
+
+- `schema`, `key`; `section`, `{focus, id}` as a worker's target marker names it: the area heading
+  of the item in a list (`Completed/NAME` for an archived roadmap) and the slug;
+- `roadmap`, `{id, path, archived}`; `roadmap_commit`, the commit read in full, `HEAD` or `REV`;
+  with `--worktree`, `HEAD` when no `README.md`, `Suggested.lean` or `metadata.toml` under
+  `TauCetiRoadmap/` or `Completed/` is staged, modified, untracked or ignored, and otherwise `null`,
+  as it is outside a repository: a reader that needs committed text refuses `null`;
+- `fp`, the whole fingerprint, `fp_shown`, its first 12 hex digits as the lists show it, and
+  `fp_rule`;
+- `title` and `line`, the README line that defines the item;
+- `text`, the item's own text, and `context`: `opening`, `layer_introduction` and `dependencies` (the
+  layer's `Dependencies` subsections, joined by a blank line), each `""` when there is none, exactly
+  as the fingerprint reads them;
+- `needs`, the keys of the items it states it needs, before any edge is set aside for a cycle, and
+  `held`, why the reader holds it (empty when it does not);
+- `lean`, `[{name, signature}]`, the `Suggested.lean` declarations its text names, in the file's
+  order, each signature as the fingerprint reads it;
+- `parts`, `[{label, sha256}]`, the pieces the fingerprint hashes, in order: `rule`, `opening`,
+  `layer`, `text`, then `lean NAME` for each entry of `lean`;
+- `pins_exhaustive`, always `false`: reserved for a roadmap that states that a section's pins in
+  `Suggested.lean` are its whole obligation, which none does yet.
+
+`fp` is recomputed from the object alone. The pieces are the strings `str(fp_rule)`; `opening`;
+the layer piece, `layer_introduction` followed, when `dependencies` is not empty, by `"\n\n"` and
+`dependencies`; `text`; and the `signature` of each entry of `lean`. Each piece's SHA-256 over its
+UTF-8 bytes is its entry of `parts`, and `fp` is the SHA-256 of the pieces joined by
+`"\n\x1e\n"`:
+
+```python
+c = m["context"]
+layer = c["layer_introduction"] + ("\n\n" + c["dependencies"] if c["dependencies"] else "")
+pieces = [str(m["fp_rule"]), c["opening"], layer, m["text"]] + [d["signature"] for d in m["lean"]]
+assert sha256("\n\x1e\n".join(pieces).encode()).hexdigest() == m["fp"]
+```
+
+An item of an active roadmap takes about fifty seconds, since its key and needs are read from the
+stated graph of every roadmap; one of an archived roadmap, a few.
 
 ## An example
 

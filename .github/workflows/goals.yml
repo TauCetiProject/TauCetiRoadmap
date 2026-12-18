@@ -13,6 +13,11 @@ name: Goals
 # sync-main regenerates them on main. It writes to the job summary which sections change fingerprint or
 # title and which ids are removed or reassigned (`gen_goals.py --changed BASE`), for the reviewers.
 #
+# `sections` runs on the same merge commit: it fails when the change brings a new cycle, an unresolved
+# reference or a hold into a README it touches, or leaves a new README with a section that states no
+# need or a long layer without sections (`check_sections.py --base BASE`), and writes what it finds to
+# the job summary.
+#
 # `check` runs when the pull request touches anything besides roadmaps: the generator's tests pass, and
 # the committed items files and goals/DIAGNOSTICS.md equal what the generator makes of the roadmaps of
 # the pull request's own head commit. The stated graph of every roadmap is uploaded as an artifact,
@@ -28,6 +33,8 @@ on:
       - ".github/scripts/gen_goals.py"
       - ".github/scripts/test_gen_goals.py"
       - ".github/scripts/gen_umbrella.py"
+      - ".github/scripts/check_sections.py"
+      - ".github/scripts/test_check_sections.py"
       - ".github/scripts/section_fingerprints.py"
       - ".github/scripts/roadmap_ids.py"
       - ".github/workflows/sync-main.yml"
@@ -74,6 +81,23 @@ jobs:
           { echo "## Sections"; echo; echo '```'; python3 .github/scripts/gen_goals.py --changed HEAD^1; echo '```'; } \
             >> "$GITHUB_STEP_SUMMARY"
 
+  sections:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check the sections of the READMEs the change touches
+        run: |
+          set -euo pipefail
+          { echo "## Section check"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          python3 .github/scripts/check_sections.py --base HEAD^1 | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
   check:
     needs: validate
     if: ${{ !cancelled() && needs.validate.outputs.generated == 'true' }}
@@ -88,6 +112,9 @@ jobs:
 
       - name: Test the generator
         run: python3 .github/scripts/test_gen_goals.py
+
+      - name: Test the section check
+        run: python3 .github/scripts/test_check_sections.py
 
       - name: Check the goals against the roadmaps
         run: python3 .github/scripts/gen_goals.py
