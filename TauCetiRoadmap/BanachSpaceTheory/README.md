@@ -183,7 +183,7 @@ form: if `uₙ → x` weakly, then for every `n` and `ε > 0` some convex combin
 `uₙ, uₙ₊₁, …` lies within `ε` of `x` in norm, and such combinations, one from each tail, converge
 to `x` in norm.
 
-*In Tau Ceti:* `AbsConvex.bipolar_eq_closure`, `StrongDual.bipolar_eq_closedAbsConvexHull`, `TauCeti.exists_sum_smul_norm_sub_lt_of_tendsto_weak`, `TauCeti.exists_tendsto_sum_smul_of_tendsto_weak`.
+*In Tau Ceti:* `AbsConvex.bipolar_eq_closure`, `StrongDual.bipolar_eq_closedAbsConvexHull`, `TauCeti.exists_sum_smul_mem_of_tendsto_weak`, `TauCeti.exists_tendsto_sum_smul_of_tendsto_weak`.
 
 *Needs:* Mathlib `NormedSpace.inclusionInDoubleDual`, `exists_extension_norm_eq`,
 `WeakDual.isCompact_polar`, `Convex.toWeakSpace_closure`.
@@ -1460,9 +1460,13 @@ variation splitting and phase arguments of §5.4).
 
 Construct the isometric duality `(L¹(μ))* ≅ L∞(μ)` for σ-finite `μ` by the bilinear integral
 pairing (`exists_lpInftyDualEquiv`): Tau Ceti's `MeasureTheory.Lp.toDual` is an isometry for
-σ-finite `μ`, and Tau Ceti's `MeasureTheory.Lp.dualOneEquiv` is the finite-measure case; prove
-surjectivity by a countable finite-measure exhaustion, gluing the finite-measure densities. For
-`1 < p < ∞` and `q = p/(p − 1)`, on native scalar `Lp` spaces over an arbitrary measure `μ` prove
+σ-finite `μ`, and Tau Ceti's `MeasureTheory.Lp.toDual_surjective` proves it onto whenever the
+predual exponent is finite; at the `L¹` endpoint the proof passes to a finite measure with the
+same null sets as `μ`.
+
+*In Tau Ceti:* `MeasureTheory.Lp.toDual`, `MeasureTheory.Lp.toDual_surjective`, `MeasureTheory.Lp.dualEquiv`, `MeasureTheory.Lp.dualEquiv_apply`.
+
+For `1 < p < ∞` and `q = p/(p − 1)`, on native scalar `Lp` spaces over an arbitrary measure `μ` prove
 the isometric duality `(Lᵖ(μ))* ≅ L^q(μ)` by `φ_g(f) = ∫ f g`, bilinear without conjugation
 (`exists_lpDualEquiv`). Consume the uniform convexity and reflexivity of `Lᵖ` (§2.3) and the
 norm attainment of functionals on reflexive spaces (§2.2): the derivative of the `p`-norm identifies
@@ -1481,7 +1485,7 @@ p. 133, which removes σ-finiteness for `1 < p < ∞`).
   conjugate-linear and not a linear isometric equivalence onto the dual.
 
 *Needs:* Mathlib `MeasureTheory.Lp`, `ContinuousLinearMap.lpPairing`, `ENNReal.HolderConjugate`;
-Tau Ceti `MeasureTheory.Lp.toDual`, `MeasureTheory.Lp.dualOneEquiv`; §2.3 (uniform convexity
+Tau Ceti `MeasureTheory.Lp.toDual`, `MeasureTheory.Lp.toDual_surjective`; §2.3 (uniform convexity
 and reflexivity of `Lᵖ`) and §2.2 (norm attainment).
 
 ### 5.7 The Dunford–Pettis criterion and the Dunford–Pettis property
@@ -1927,16 +1931,16 @@ that ellipsoid, construct contact points `u_i`, unit vectors with `Re ⟨x, u_i�
 symmetric-body statement (Ball, Lecture 3, Theorem 3.1); for `𝕜 = ℂ` the decomposition and the
 distance bound below are stated for `ℂⁿ` with a norm in Arias–Figiel–Johnson–Schechtman, §1, p. 3,
 where the ellipsoid of minimal volume containing the ball and the dual ellipsoid of maximal
-volume are compared. Derive John's bound (`banachMazurDist_euclideanSpace_le_sqrt`): an
+volume are compared. Derive John's bound: an
 `n`-dimensional normed space over `𝕜` is at Banach–Mazur distance (§7.1) at most `√n` from
 `ℓ₂ⁿ` (Ball, Lecture 3, p. 13: `B ⊆ K ⊆ √n B` in John's position; Arias–Figiel–Johnson–Schechtman,
-§1, p. 3, over `ℝ` and `ℂ`). Derive the Kadec–Snobar projection theorem (`kadec_snobar`): every
+§1, p. 3, over `ℝ` and `ℂ`). Derive the Kadec–Snobar projection theorem: every
 subspace `F` of dimension `n` of a normed `𝕜`-space is the range of a projection of norm at most
 `√n` (Albiac–Kalton, 13.1.7). In John's position of `F` extend the contact functionals
 `⟨u_i, ·⟩`, which are `𝕜`-linear, from `F` by Hahn–Banach to `φ̃_i` with the same norm `1` and put
 `P x = Σ c_i φ̃_i(x) u_i`;
 Cauchy–Schwarz with `Σ c_i = n` and `‖·‖_F ≤ |·|₂` gives `‖P‖ ≤ √n`, over either field. Prove the
-Garling–Gordon projection theorem (`garling_gordon`), its dual: for every `ε > 0`, every closed
+Garling–Gordon projection theorem, its dual: for every `ε > 0`, every closed
 subspace `M` of a normed `𝕜`-space `X` whose quotient `X/M` has finite dimension `n` is the
 kernel of a projection of norm at most `√n + ε` (Garling–Gordon 1971; Pietsch, *Eigenvalues and
 s-Numbers*, 1987, 1.7.17); by monotonicity of `√n` the same holds for codimension at most `n`.
@@ -1970,6 +1974,8 @@ continuous. The lift of the quotient norm is the sole source of `ε`.
   `⟨i, x⟩ i = (−i x) i = x`, so `c₁ (u₁ ⊗ u₁) = I`, and `|⟨i, 1⟩|² = 1 = ‖1‖²`; the unconjugated
   square `⟨1, i⟩² = i² = −1` refutes `Σ c_i ⟨x, u_i⟩² = ‖x‖²` over `ℂ`, and the functional
   `⟨·, i⟩` is conjugate-linear, so it cannot serve as the contact functional.
+
+*In Tau Ceti:* `TauCeti.banachMazurDist_euclideanSpace_le_sqrt_finrank`, `Submodule.exists_projection_norm_le_sqrt_finrank`, `Submodule.exists_isIdempotentElem_ker_eq_norm_le_sqrt_finrank_add`.
 
 *Needs:* Mathlib `ConvexBody`, `EuclideanSpace`, `LinearMap.det`, Lebesgue measure, Hahn–Banach
 (`exists_extension_norm_eq`), normed quotients; §7.1 (the Banach–Mazur distance); Ball
@@ -2227,9 +2233,9 @@ layers above. Besides those, the roadmap consumes:
     `MeasureTheory.exists_seq_continuous_norm_le_tendsto_integral_norm_sub`
     (`MeasureTheory/Function/ContinuousApproximation.lean`, finitely many finite weakly regular
     measures on a normal Borel space), also for B5.LocalHaarDual.
-- `MeasureTheory.Lp.dualOneEquiv` (`MeasureTheory/Function/L1Space/Dual.lean:102`, finite
-  measure) and `MeasureTheory.Lp.toDual` (`MeasureTheory/Function/Lp/Duality.lean:431`, an
-  isometry for σ-finite measures; surjectivity is not asserted there), for §5.6.
+- `MeasureTheory.Lp.toDual` (`MeasureTheory/Function/Lp/Duality.lean:1241`, an isometry for
+  σ-finite measures) and its surjectivity `MeasureTheory.Lp.toDual_surjective`
+  (`MeasureTheory/Function/Lp/Dual.lean:331`, finite predual exponent), for §5.6.
 - `PositiveLinearMap.addContentLpTopEquiv` (`MeasureTheory/Function/Lp/AddContent.lean:254`,
   positive functionals on `L∞` as finitely additive contents), for §5.8.
 - `TauCeti.radialRetraction` (`Analysis/Normed/Module/Ball/Retraction.lean:85`), for
