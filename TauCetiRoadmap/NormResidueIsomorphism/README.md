@@ -34,8 +34,8 @@ The headline theorems are these.
   perfect fields are equivalent, without resolution of singularities (Suslin and Voevodsky;
   Geisser and Levine).
 
-The proof is an induction on the weight `n`, following Haesemeyer and Weibel's account of the
-work of Voevodsky and Rost. Its inputs from other roadmaps are as follows.
+The proof is Voevodsky's induction on the weight `n`, with Rost's norm varieties and Rost motives
+as its geometric input. Its inputs from other roadmaps are as follows.
 SeveriBrauerVarietiesAndMerkurjevSuslin constructs the norm residue homomorphism in every degree
 with its compatibilities and proves the case `n = 2` independently. MotivesAndAlgebraicCycles
 supplies presheaves with transfers, the motivic complexes `ℤ(q)`, Voevodsky's triangulated
@@ -129,8 +129,11 @@ derived categories and sheafification.
 
 - The étale sheaf `μ_m` with `m` invertible in `k` has transfers, given on a finite correspondence
   by the norm of units. The presheaf `𝒪×` is an étale sheaf with transfers.
-- The Čech complex of a Zariski covering by two opens is not exact as a complex of presheaves
-  with transfers: exactness holds only after sheafification.
+- The Čech complex of a Zariski covering by two opens `U₁, U₂` is exact as a complex of étale
+  sheaves and of Nisnevich sheaves, by the second item (MVW, Proposition 6.14), but in general
+  not as a complex of Zariski sheaves: a finite correspondence from a local scheme whose support
+  is irreducible and meets both `U₁ ∖ U₂` and `U₂ ∖ U₁` is not in the image of
+  `R_tr(U₁) ⊕ R_tr(U₂)` (MVW, Example 6.13).
 
 ### 0.2 Étale motivic cohomology with finite and rational coefficients
 
@@ -300,7 +303,8 @@ condition for fields of characteristic zero. Every statement of this section, of
 Layer 2 that derives one condition from another is stated and proved for the relative forms over
 an arbitrary `k₀`: each proof passes from a field only to fields that contain it, namely
 extensions, function fields, perfect closures and residue fields of points of schemes over it.
-The passage to characteristic zero in §1.2 is the one argument that leaves the fields over `k₀`.
+The passage to characteristic zero (SeveriBrauerVarietiesAndMerkurjevSuslin §1.4, statement 9) is
+the one argument that leaves the fields over `k₀`.
 
 Prove the following first properties.
 
@@ -334,34 +338,30 @@ SchemeAndStackFoundations §2.11; ProfiniteCohomology §9.5.
 - The condition `H90(n)` concerns degree `n + 1` only: `H^{n+2}_ét(k, ℤ_(ℓ)(n))` need not vanish,
   as `H³_ét(k, ℤ_(ℓ)(1))` is the `ℓ`-primary part of `Br(k)`.
 
-### 1.2 Reductions: transfers, ℓ-special fields and characteristic zero
+### 1.2 Reductions: transfers, ℓ-special fields and perfect fields
 
 - **The transfer argument** (HW, 1.2). Let `F` be a functor from the fields algebraic over a base
   field to `ℤ_(ℓ)`-modules that commutes with filtered colimits and has transfer maps for finite
   extensions `k′/k` whose composite with restriction is multiplication by `[k′ : k]`. Then
   `F(k) → F(k′)` is injective for every algebraic extension `k′/k` all of whose finite
-  subextensions have degree prime to `ℓ`. Prove that `Kₙᴹ(−)/ℓ`, `Hⁿ(−, μ_ℓ^{⊗n})`, the kernel and
-  cokernel of the norm residue homomorphism, `H^p_ét(−, ℤ_(ℓ)(q))` and `H^{p,q}(−, ℤ/ℓ)` are such
-  functors.
-- **`ℓ`-special fields** (HW, Definition 1.9). Every field `k` containing `1/ℓ` has a maximal
-  algebraic extension all of whose finite subextensions have degree prime to `ℓ`; it is
-  `ℓ`-special, and it is the fixed field of a Sylow pro-`ℓ` subgroup of the absolute Galois group
-  of the perfect closure of `k`. A field containing `1/ℓ` is `ℓ`-special exactly when it is
-  perfect and its absolute Galois group is a pro-`ℓ` group. The union of a chain of `ℓ`-special
-  fields is `ℓ`-special.
+  subextensions have degree prime to `ℓ`. Prove that `H^p_ét(−, ℤ_(ℓ)(q))` and `H^{p,q}(−, ℤ/ℓ)`,
+  with the transfers of §0.2, are such functors. For `Kₙᴹ(−)/ℓ`, `Hⁿ(−, μ_ℓ^{⊗n})` and the norm
+  residue homomorphism between them, the same descent of injectivity and surjectivity along such
+  extensions is SeveriBrauerVarietiesAndMerkurjevSuslin §1.4, statements 3 and 4.
+- **`ℓ`-special fields** (HW, Definition 1.9). By SeveriBrauerVarietiesAndMerkurjevSuslin §1.4,
+  statement 5, every field `k` containing `1/ℓ` has an `ℓ`-special algebraic extension that is a
+  union of finite extensions of degree prime to `ℓ`, the fixed field of a Sylow pro-`ℓ` subgroup
+  of the absolute Galois group of the perfect closure of `k`. Prove that this extension is maximal
+  among the algebraic extensions of `k` all of whose finite subextensions have degree prime to
+  `ℓ` (we call it a maximal prime-to-`ℓ` extension of `k`), and that the union of a chain of
+  `ℓ`-special fields is `ℓ`-special.
 - **Perfect fields.** For a purely inseparable algebraic extension `k′/k` of fields containing
-  `1/ℓ`, restriction is an isomorphism on each of the functors above. Hence `BK(n)` and `H90(n)`
-  hold for all fields containing `1/ℓ` as soon as they hold for perfect ones.
-- **Characteristic zero** (HW, Lemma 1.3). If the norm residue homomorphism modulo `ℓ` in degree
-  `n` is bijective for all fields of characteristic zero, then it is bijective for all fields
-  containing `1/ℓ`. Route: for a perfect field `k` of characteristic `p ≠ ℓ` let `K` be the
-  fraction field of the ring of Witt vectors of `k`; the specialisation maps on `Kₙᴹ/ℓ` and on
-  `Hⁿ(−, μ_ℓ^{⊗n})` attached to the uniformiser `p` are surjective and commute with the norm
-  residue homomorphisms (SeveriBrauerVarietiesAndMerkurjevSuslin §1.3), and the specialisation on
-  Milnor K-theory is split by the Teichmüller lift of symbols.
+  `1/ℓ`, restriction is an isomorphism on `H^p_ét(−, ℤ_(ℓ)(q))` and on `H^{p,q}(−, ℤ/ℓ)`, by §0.2.
+  Hence `H90(n)` holds for all fields containing `1/ℓ` as soon as it holds for perfect ones; for
+  `BK(n)` the same reduction is SeveriBrauerVarietiesAndMerkurjevSuslin §1.4, statement 4, applied
+  to the perfect closure.
 
-*Needs:* §§0.2, 0.5, 1.1; SeveriBrauerVarietiesAndMerkurjevSuslin §§1.3, 1.4; K2SymbolsBrauer
-§§9.11, 10.24; ProfiniteCohomology §10.5; Mathlib `WittVector`.
+*Needs:* §§0.2, 1.1; SeveriBrauerVarietiesAndMerkurjevSuslin §1.4.
 
 **Checks.**
 
@@ -476,10 +476,10 @@ Conclude that for each `n` and each field `k₀` containing `1/ℓ` the conditio
 and `BL(n)` over `k₀` are equivalent and each implies the same condition in every smaller weight;
 that the same holds for the absolute conditions; and that each absolute condition is equivalent
 to its relative form over `ℚ`, the bijectivity of the norm residue homomorphism modulo `ℓ` in
-degree `n` for all fields of characteristic zero (§1.2). State this as one theorem with the six
-implications named.
+degree `n` for all fields of characteristic zero (SeveriBrauerVarietiesAndMerkurjevSuslin §1.4,
+statement 9). State this as one theorem with the six implications named.
 
-*Needs:* §§1.1–1.5.
+*Needs:* §§1.1–1.5; SeveriBrauerVarietiesAndMerkurjevSuslin §1.4.
 
 **Checks.**
 
@@ -491,7 +491,7 @@ implications named.
 
 ## Layer 2: Hilbert 90 for Milnor K-theory
 
-### 2.1 Hilbert 90 for K_n^M
+### 2.1 Hilbert 90 for Kₙᴹ
 
 A field `k` *satisfies Hilbert 90 for `Kₙᴹ`* (at `ℓ`) when for every Galois extension `E/k` of
 degree `ℓ` with group generated by `σ` the sequence
@@ -546,7 +546,7 @@ quotient of `𝔽_ℓ[G]` by the `i`-th power of its augmentation ideal, a Galoi
 - For `ℓ = 3` the exactness at `H^{n+1}_ét(k, ℤ/ℓ)` is not part of a long exact sequence of a
   short exact sequence of modules; the modules `Fᵢ` with `1 < i < ℓ` are what the proof uses.
 
-### 2.3 ℓ-special fields with vanishing K_n^M/ℓ
+### 2.3 ℓ-special fields with vanishing Kₙᴹ/ℓ
 
 - (HW, Lemma 3.12) Suppose `BL(n − 1)` holds. For every field `k` containing `1/ℓ`, the norm
   residue homomorphism is injective on symbols: a nonzero symbol in `Kₙᴹ(k)/ℓ` has nonzero image
@@ -561,8 +561,9 @@ quotient of `𝔽_ℓ[G]` by the `i`-th power of its augmentation ideal, a Galoi
 
 **Checks.**
 
-- For a separably closed field both hypotheses and both conclusions hold in every degree
-  `n ≥ 1`.
+- For an algebraically closed field both hypotheses and both conclusions hold in every degree
+  `n ≥ 1`. A separably closed field that is not perfect is not `ℓ`-special: it has purely
+  inseparable extensions of degree prime to `ℓ`.
 - For `ℓ = 2` and `k = ℝ`, `Kₙᴹ(ℝ)/2 = ℤ/2 ≠ 0` for every `n`, generated by `{−1, …, −1}`, and
   `Hⁿ(ℝ, ℤ/2) = ℤ/2`: the hypothesis of the theorem fails and so does its conclusion.
 
@@ -608,10 +609,12 @@ nonzero symbol.
 - (HW, Corollary 3.16) If `X` is smooth and projective, satisfies conditions (R-a) and (R-b) of
   NormVarietiesAndRostVarieties §0.3 for `a` and has a closed point of degree `ℓ`, define
   `μ = β̃ Q_{n−2} ⋯ Q₁(δ) ∈ H^{2b+1,b}(𝔛, ℤ)`, whose reduction modulo `ℓ` is
-  `Q_{n−2} ⋯ Q₁Q₀(δ)`. Then `μ ≠ 0` and `Q_{n−1}` of its reduction is not zero, by §3.3.
+  `Q₀Q_{n−2} ⋯ Q₁(δ) = (−1)ⁿ Q_{n−2} ⋯ Q₁Q₀(δ)`, because the reduction of `β̃` is `β = Q₀` and
+  `Q₀` anticommutes with each `Qᵢ`. Then `μ ≠ 0` and `Q_{n−1}` of its reduction is not zero, by
+  §3.3.
   Condition (R-c) is not used in this section or in §3.3.
 
-*Needs:* §§0.4, 1.1, 2.3, 3.1; MotivicSteenrodOperations §3.3;
+*Needs:* §§0.4, 1.1, 2.3, 3.1; MotivicSteenrodOperations §§0.2, 3.3;
 NormVarietiesAndRostVarieties §0.3.
 
 **Checks.**
@@ -694,10 +697,12 @@ Let `S_•` be a smooth simplicial scheme over a perfect field `k`, with structu
 - `c^*` has a left adjoint `Lc_# : DM^eff_Nis(S_•, R) → DM^eff_Nis(k, R)` with
   `Lc_#(R) = R_tr(S_•)`, satisfying the projection formula `Lc_#(M ⊗ c^*N) ≅ Lc_#(M) ⊗ N`;
 - (HW, Proposition 6.10) `Hom_{DM(S_•)}(R, R(q)[p]) ≅ H^{p,q}(S_•, R)` for all `p, q`;
-- define `DM^eff_gm(S_•, R)` as the thick subcategory generated by the `R_tr(Y, i)(q)`
-  (HW, Definition 6.11); (HW, Theorem 6.12, cancellation) for `K, L` in it,
-  `Hom(K, L) → Hom(K(1), L(1))` is an isomorphism; define `DM_gm(S_•, R)` by inverting the Tate
-  object;
+- define `DM^eff_gm(S_•, R)` as the triangulated subcategory of `DM^eff_Nis(S_•, R)` generated by
+  the objects `c^*M` with `M` in `DM^eff_gm(k, R)`, a tensor subcategory (HW, Definition 6.11);
+  (HW, Theorem 6.12, cancellation) for `K, L` in it, `Hom(K, L) → Hom(K(1), L(1))` is an
+  isomorphism; (HW, Lemma 6.13) for `M` in `DM^eff_gm(k, R)` and `N` in `DM^eff_Nis(k, R)` the
+  object `c^*RHom_k(M, N)` is an internal Hom from `c^*M` to `c^*N`, so `DM^eff_gm(S_•, R)` has an
+  internal Hom; define `DM_gm(S_•, R)` by inverting the Tate object;
 - (HW, Theorem 6.14) when `k` has characteristic zero, `DM_gm(S_•, R)` is a rigid tensor
   category with internal Hom `K^* ⊗ L`.
 
@@ -711,13 +716,15 @@ Let `S_•` be a smooth simplicial scheme over a perfect field `k`, with structu
 
 ### 4.3 The slice filtration
 
-For `S_•` smooth over a perfect field define, for each `n`, the localising subcategory of
-`DM^eff_Nis(S_•, R)` generated by the objects `M(n)`, the right adjoint `s_{≥n}` of its inclusion,
-and `s_{<n}M`, the cone of the counit `s_{≥n}M → M` (HW, Definition 6.16). Prove the triangle
-`s_{≥n}M → M → s_{<n}M`, its functoriality and uniqueness, compatibility with twists
-(`s_{≥n+1}(M(1)) = (s_{≥n}M)(1)` by cancellation), and the vanishing
-`Hom(M(n), s_{<n}N) = 0` (HW, §6.4). Define the slices `sₙ` and compute them on Tate objects:
-`s_m(R(n)[p])` is `R(n)[p]` for `m = n` and zero otherwise.
+For `S_•` smooth over a perfect field and `n ≥ 0`, let `DM^eff_gm(S_•, R)(n)` be the full
+subcategory of `DM^eff_gm(S_•, R)` of the objects `M(n)` with `M` in `DM^eff_gm(S_•, R)`. Prove
+that its inclusion has the right adjoint `s_{≥n}M = RHom(R(n), M)(n)`, formed with the internal
+Hom of §4.2 (HW, Lemma 6.15), and define `s_{<n}M` as the cone of the counit `s_{≥n}M → M`
+(HW, Definition 6.16). Prove the triangle `s_{≥n}M → M → s_{<n}M`, its functoriality and
+uniqueness, compatibility with twists (`s_{≥n+1}(M(1)) = (s_{≥n}M)(1)` by cancellation), and the
+vanishing `Hom(M(n), s_{<n}N) = 0` for `M, N` in `DM^eff_gm(S_•, R)` (HW, §6.4). Define the slices
+`sₙ` and compute them on Tate objects: `s_m(R(n)[p])` is `R(n)[p]` for `m = n` and zero
+otherwise.
 
 *Needs:* §§4.1, 4.2.
 
@@ -734,11 +741,13 @@ in `DM^eff_Nis(k, R)` (HW, Definition 6.20). Prove:
 
 - `Č(X)` is embedded for every smooth `X`, since `Č(X) × Č(X) → Č(X)` is a weak equivalence on
   every smooth test scheme;
-- (HW, Proposition 6.23) for an embedded `S_•`, `Lc_#` is an equivalence from
-  `DM^eff_Nis(S_•, R)` onto the full subcategory of `DM^eff_Nis(k, R)` of objects `M` with
-  `R_tr(S_•) ⊗ M → M` an isomorphism; it is compatible with tensor products, the unit going to
-  `R_tr(S_•)`, and carries geometric objects to the subcategory generated by the
-  `R_tr(S_•) ⊗ M` with `M` geometric;
+- (HW, Proposition 6.23 and Lemma 6.24) for an embedded `S_•`, let `DM^eff_{S_•}(R)` be the full
+  triangulated subcategory of `DM^eff_Nis(S_•, R)` generated by the objects `c^*M` with `M` in
+  `DM^eff_Nis(k, R)`. Then `Lc_#` restricts to an equivalence from `DM^eff_{S_•}(R)` onto the full
+  subcategory of `DM^eff_Nis(k, R)` of the objects `M` with `R_tr(S_•) ⊗ M → M` an isomorphism,
+  compatible with tensor products, the unit going to `R_tr(S_•)`; it carries
+  `DM^eff_gm(S_•, R)` onto the full subcategory of the objects `R_tr(S_•) ⊗ M` with `M` in
+  `DM^eff_gm(k, R)`;
 - for `𝔛 = Č(X)` write `ε = R_tr(𝔛)` and `εM = ε ⊗ M`; then `ε ⊗ ε ≅ ε`, `εR_tr(Y) ≅ R_tr(Y)`
   whenever `Y` has a morphism to `X`, `Hom(εL, εN) ≅ Hom(εL, N)` for effective `L, N`,
   `End(ε) = R` and `Hom(ε, εR(q)[p]) = H^{p,q}(𝔛, R)` (HW, Example 4.3, Lemma 4.4 and
@@ -751,35 +760,48 @@ in `DM^eff_Nis(k, R)` (HW, Definition 6.20). Prove:
 - `Spec k` is embedded, with `ε` the unit. If `X` has a rational point, `ε ≅ R`.
 - A smooth projective curve of positive genus, as a constant simplicial scheme, is not embedded:
   the Künneth formula gives `M(C) ⊗ M(C) ≠ M(C)`.
+- The equivalence does not extend to all of `DM^eff_Nis(S_•, R)`. For the constant simplicial
+  scheme `S_•` with all terms `Spec k`, which is embedded, the projective generator
+  `F = R_tr(Spec k, 1)` of §4.1 has `F_j = ⊕_{[1] → [j]} R`, so `End(F) = F_1(Spec k)` is free of
+  rank three over `R`, one summand for each monotone map `[1] → [1]`, while `Lc_#F = R` has
+  endomorphism ring `R`. So `F` is not in `DM^eff_{S_•}(R)`.
 
-## Layer 5: The operations φ_i
+## Layer 5: The operations φᵢ
 
-### 5.1 Symmetric powers over an embedded scheme and the operations φ_i
+### 5.1 Symmetric powers over a smooth simplicial scheme and the operations φᵢ
 
-Let `S_•` be an embedded smooth simplicial scheme over a field of characteristic zero, `R` a ring
-in which `(ℓ − 1)!` is invertible, and `T = R(q)[2p]` with `p, q ≥ 0`, an even Tate object in the
-sense of MotivicSteenrodOperations §5.5. A class `z ∈ H^{2p+1,q}(S_•, R)` is a map `R → T[1]` in
-`DM(S_•, R)`; let `A` be its fibre, with a triangle `T → A → R → T[1]` whose maps are written `x`
-and `y`. Using the symmetric powers `Sⁱ` of MotivicSteenrodOperations §§5.1–5.5, transported to
-`DM(S_•, R)` by §4.4, prove:
+Let `S_•` be a smooth simplicial scheme over a field of characteristic zero, `R` a ring in which
+`(ℓ − 1)!` is invertible, and `T = R(q)[2p]` with `p, q ≥ 0`, an even Tate object in the sense of
+MotivicSteenrodOperations §5.5. By §4.2 a class `z ∈ H^{2p+1,q}(S_•, R)` is a map `R → T[1]` in
+`DM^eff_gm(S_•, R)`; let `A` be its fibre, with a triangle `T → A → R → T[1]` whose maps are
+written `x` and `y`. For `0 ≤ i < ℓ` let `Sⁱ(A)` be the image of the symmetrising idempotent
+`(1/i!) Σ_{σ ∈ Σᵢ} σ` on `A^{⊗i}`; let `u : Sⁱ(A) → S^{i−1}(A)` be the sum over the `i` ways of
+splitting off one tensor factor, `Sⁱ(A) → S^{i−1}(A) ⊗ A`, followed by `1 ⊗ y`, and let
+`v : S^{i−1}(A) ⊗ T → Sⁱ(A)` be `1 ⊗ x` followed by the projection `S^{i−1}(A) ⊗ A → Sⁱ(A)`
+(HW, §6.6). Prove:
 
 - (HW, Propositions 5.7 and 6.26) for `0 < i < ℓ` there are unique maps `r` and `s` such that
 
   `S^{i−1}(A) ⊗ T → Sⁱ(A) → R → S^{i−1}(A) ⊗ T[1]` and
   `Tⁱ → Sⁱ(A) → S^{i−1}(A) → Tⁱ[1]`
 
-  are distinguished, the first with maps `u`, `Sⁱy`, `s`, the second with `Sⁱx`, `v`, `r`;
+  are distinguished, the first with maps `v`, `Sⁱy`, `s`, the second with `Sⁱx`, `u`, `r`;
 - (HW, Definition 6.27) for `1 ≤ i ≤ ℓ − 1` the composite of `s : R → S^{i−1}(A) ⊗ T[1]` with
   `r ⊗ 1` is a class `φᵢ(z) ∈ H^{2p(i+1)+2, q(i+1)}(S_•, R)`;
 - (HW, Proposition 6.28) the `φᵢ` are natural in `S_•` and extend to cohomology operations
   `H^{2p+1,q}(−, R) → H^{2p(i+1)+2,q(i+1)}(−, R)` on smooth simplicial schemes;
+- (HW, Remark 6.27.1) when `S_•` is embedded, the construction can be transported by `Lc_#`
+  into `DM^eff_Nis(k, R)` through §4.4; for `S_• = Č(X)` this is the construction of §6.4, and
+  the two definitions of `φ_{ℓ−1}` on `H^{2p+1,q}(Č(X), R)` agree;
 - (HW, Proposition 6.29) on `H^{1,0}(−, ℤ/ℓ)` the operations `φᵢ` are zero for `i < ℓ − 1` and
   `φ_{ℓ−1}` is the Bockstein;
-- (HW, Theorem 6.30 and Proposition 6.31) `φᵢ(γσ) = γ^{i+1}φᵢ(σ)` for `γ` of bidegree `(2s, r)`
-  and `σ` of bidegree `(2q + 1, p)` with `p, r > 0` and `q, s ≥ 0`; in particular
-  `φᵢ(cz) = c^{i+1}φᵢ(z)` for integers `c`, and `φᵢ` vanishes on simplicial suspensions.
+- (Voevodsky, *On motivic cohomology with ℤ/l-coefficients*, Proposition 3.4; HW, Theorem 6.30
+  states it for classes of positive weight) `φᵢ(γσ) = γ^{i+1}φᵢ(σ)` for all
+  `γ ∈ H^{2s,r}(S_•, R)` and `σ ∈ H^{2p+1,q}(S_•, R)` with `p, q, r, s ≥ 0`; in particular
+  (HW, Proposition 6.31) `φᵢ(cz) = c^{i+1}φᵢ(z)` for integers `c`, and `φᵢ` vanishes on
+  simplicial suspensions.
 
-*Needs:* §§4.2–4.4; MotivicSteenrodOperations §§5.1–5.5.
+*Needs:* §§4.2–4.4; MotivicSteenrodOperations §5.5.
 
 **Checks.**
 
@@ -787,7 +809,7 @@ and `y`. Using the symmetric powers `Sⁱ` of MotivicSteenrodOperations §§5.1�
 - `φ_{ℓ−1}` raises bidegree from `(2p + 1, q)` to `(2pℓ + 2, qℓ)`, the bidegree of `βP^p` when
   `p = q`.
 
-### 5.2 The operation φ_V is βP^b
+### 5.2 The operation `φ_V` is `βP^b`
 
 Write `φ_V = φ_{ℓ−1}`.
 
@@ -798,12 +820,13 @@ Write `φ_V = φ_{ℓ−1}`.
 - (HW, Corollary 6.34) For `R = ℤ/ℓ` and `p = q = b`, the operation `φ_V` is
   `βP^b : H^{2b+1,b}(−, ℤ/ℓ) → H^{2bℓ+2,bℓ}(−, ℤ/ℓ)`. Route: by §5.1 and the first item `φ_V` is a
   multiple of `βP^b`; the multiple is found by evaluating both on the class `u^b α₁` on
-  `ℙ^N × Bμ_ℓ`, with `u` the class of a hyperplane and `α₁` the degree-one generator of
-  MotivicSteenrodOperations §1.1.
+  `ℙ^N × B_•(ℤ/ℓ)` for `N > bℓ`, with `u ∈ H^{2,1}(ℙ^N, ℤ/ℓ)` the class of a hyperplane and
+  `α₁ ∈ H^{1,0}(B_•(ℤ/ℓ), ℤ/ℓ)` the canonical class of the simplicial classifying space of
+  MotivicSteenrodOperations §0.2.
 - (HW, Lemma 5.14) If `z̄ ∈ H^{2b+1,b}(𝔛, ℤ/ℓ)` has `Qᵢ(z̄) = 0` for `0 ≤ i ≤ n − 2`, then
   `βP^b(z̄) = (−1)^{n−1}Q_{n−1}(z̄)`.
 
-*Needs:* §5.1; MotivicSteenrodOperations §§1.1, 2.1, 3.3, 6.6.
+*Needs:* §5.1; MotivicSteenrodOperations §§0.2, 2.1, 3.3, 6.6.
 
 **Checks.**
 
@@ -867,12 +890,13 @@ Prove the first consequences:
   range; this uses neither (R-c) nor the second triangle;
 - (HW, Lemma 4.14) if `X` is a Rost variety, that is, if it also satisfies (R-c), then
   `H₋₁,₋₁(M) → H₋₁,₋₁(k) = k×` is injective, by (R-c) and `H₋₁,₋₁(𝔛) ≅ H̄₋₁,₋₁(X)`
-  (NormVarietiesAndRostVarieties §1.1 and HW, Lemma 1.34);
+  (MotivicSteenrodOperations §4.3, which is HW, Lemma 1.34), where `H̄₋₁,₋₁(X)` is identified
+  with the reduced group `Ā₀(X, K₁)` by NormVarietiesAndRostVarieties §§1.1 and 1.2;
 - (HW, Lemma 4.15) if `X` is a Rost variety, `H^{2d+1,d+1}(D, R) = 0`;
 - (HW, Corollary 4.17) if `X` is a Rost variety, `H^{2bℓ+2,bℓ+1}(𝔛, ℤ_(ℓ)) = 0`.
 
-*Needs:* §6.1; §3.1; NormVarietiesAndRostVarieties §§0.3, 1.1, 1.2;
-MotivesAndAlgebraicCycles §4.18.
+*Needs:* §6.1; §3.1; NormVarietiesAndRostVarieties §§0.3, 1.1, 1.2; MotivicSteenrodOperations
+§4.3; MotivesAndAlgebraicCycles §4.18.
 
 **Checks.**
 
@@ -930,15 +954,16 @@ Definition 5.5). Prove:
 - `z` is *suitable* when its reduction `z̄` has `Q_{n−1}(z̄) ≠ 0` and `Qᵢ(z̄) = 0` for
   `0 ≤ i ≤ n − 2` (HW, Definition 5.13); the class `μ` of §3.2 is suitable under the
   hypotheses of §3.2 (HW, Example 5.13.1): `Q_{n−1}(μ̄) ≠ 0` by §3.3, and `Qᵢ(μ̄) = 0` for
-  `i ≤ n − 2` because `μ̄ = Q_{n−2} ⋯ Q₀(δ)`, the `Qᵢ` anticommute and `Qᵢ² = 0`;
-- (HW, Proposition 5.16) for `R = ℤ/ℓ`, `z` with `Q_{n−1}(z) ≠ 0` and `Qᵢ(z) = 0` for `i ≤ n − 2`,
-  and `s_d(X) ≢ 0` modulo `ℓ²`, the composite of the fundamental class
+  `i ≤ n − 2` because `μ̄ = (−1)ⁿ Q_{n−2} ⋯ Q₀(δ)` (§3.2), the `Qᵢ` anticommute and `Qᵢ² = 0`;
+- (HW, Proposition 5.16) for `X` projective, `R = ℤ/ℓ`, `z` with `Q_{n−1}(z) ≠ 0` and `Qᵢ(z) = 0`
+  for `i ≤ n − 2`, and `s_d(X) ≢ 0` modulo `ℓ²`, the composite of the fundamental class
   `τ : R_tr(𝔛) ⊗ L^d → R_tr(X)` with `λ` is not zero; this uses §5.2 and the motivic degree
   theorem (MotivicSteenrodOperations §4.5);
-- (HW, Theorem 5.18 and Corollary 5.19) for `R = ℤ_(ℓ)`, `z` suitable and `s_d(X) ≢ 0` modulo
-  `ℓ²`, the composite of `λ` with its twisted dual `λ^D : M → R_tr(X)` is an automorphism of `M`,
-  so `M ≅ (X, e)` is a symmetric Chow motive; and there is a unit `c` of `ℤ_(ℓ)` with
-  `λ ∘ τ = c · S^{ℓ−1}x`, where `S^{ℓ−1}x : R_tr(𝔛) ⊗ L^d → M` is the map of the second triangle;
+- (HW, Theorem 5.18 and Corollary 5.19) for `X` projective, `R = ℤ_(ℓ)`, `z` suitable and
+  `s_d(X) ≢ 0` modulo `ℓ²`, the composite of `λ` with its twisted dual `λ^D : M → R_tr(X)` is an
+  automorphism of `M`, so `M ≅ (X, e)` is a symmetric Chow motive; and there is a unit `c` of
+  `ℤ_(ℓ)` with `λ ∘ τ = c · S^{ℓ−1}x`, where `S^{ℓ−1}x : R_tr(𝔛) ⊗ L^d → M` is the map of the
+  second triangle;
 - (HW, Corollary 5.20 and Theorem 4.12) if `BL(n − 1)` holds, `k` has characteristic zero and
   contains the `ℓ`-th roots of unity, the symbol of `a` is not zero, and `X` is a smooth
   projective variety that satisfies (R-a) and (R-b) for `a` and has a closed point of degree `ℓ`,
@@ -1005,10 +1030,10 @@ SeveriBrauerVarietiesAndMerkurjevSuslin §1.3.
 Proof of the step, for `n ≥ 2`. It suffices to prove `H^{n+1}_ét(k, ℤ_(ℓ)(n)) = 0` for fields `k`
 of characteristic zero, which is `H90(n)` over `ℚ` in the sense of §1.1: by §1.6 in its relative
 form this gives `BK(n)` over `ℚ`, the bijectivity of the norm residue homomorphism for all fields
-of characteristic zero; by the characteristic zero reduction of §1.2 this gives `BK(n)` for all
-fields containing `1/ℓ`; and `BK(n)` implies `H90(n)` by §1.1. So the fields of positive
-characteristic are reached through `BK(n)` and the Witt vector lift, and no Rost variety over
-such a field is used. Fix a field `k` of characteristic zero. Construct an
+of characteristic zero; by SeveriBrauerVarietiesAndMerkurjevSuslin §1.4, statement 9, this gives
+`BK(n)` for all fields containing `1/ℓ`; and `BK(n)` implies `H90(n)` by §1.1. So the fields of
+positive characteristic are reached through `BK(n)` and the Witt vector lift, and no Rost variety
+over such a field is used. Fix a field `k` of characteristic zero. Construct an
 extension `k′/k` such that `k′` is `ℓ`-special, every symbol of `Kₙᴹ(k)/ℓ` vanishes in
 `Kₙᴹ(k′)/ℓ`, and `H^{n+1}_ét(k, ℤ_(ℓ)(n)) → H^{n+1}_ét(k′, ℤ_(ℓ)(n))` is injective: well-order
 the symbols of `Kₙᴹ(k)`; by transfinite recursion build a chain of `ℓ`-special fields `k_λ`,
@@ -1022,7 +1047,7 @@ times and taking the union gives an `ℓ`-special field `L` of characteristic ze
 
 The induction starts from `H90(1)` (§1.1).
 
-*Needs:* §§0.2, 1.1, 1.2, 1.6, 2.3, 7.1.
+*Needs:* §§0.2, 1.1, 1.2, 1.6, 2.3, 7.1; SeveriBrauerVarietiesAndMerkurjevSuslin §1.4.
 
 **Checks.**
 
@@ -1226,7 +1251,6 @@ The following belong elsewhere.
 
 - `Mathlib/AlgebraicTopology/SimplicialObject`: simplicial objects, augmentations and the Čech
   nerve; `Mathlib/Algebra/Homology/DerivedCategory`: derived categories and triangles.
-- `Mathlib/RingTheory/WittVector`: Witt vectors of a perfect field, used in §1.2.
 - `Mathlib/FieldTheory`: separable closures, Galois groups, purely inseparable extensions.
 
 ### From Tau Ceti
@@ -1246,20 +1270,23 @@ The following belong elsewhere.
 - §1.2: the Galois symbol `Kₙᴹ(k)/m → Hⁿ(k, μ_m^{⊗n})` as a homomorphism of graded rings.
 - §1.3: its compatibility with restriction, norms and corestriction, residues and specialisation.
 - §1.4: the bijectivity condition for a prime `ℓ` in degree `n`, and its reductions from `m` to
-  its prime divisors and to `ℓ`-special fields.
+  its prime divisors, along extensions of degree prime to `ℓ`, to `ℓ`-special fields, which it
+  constructs, and to fields of characteristic zero (statements 2–5 and 9).
 - §3.2: the Merkurjev–Suslin theorem, used only in Checks.
 - §0.4: Amitsur's theorem, used only in a Check.
 
 ### From MotivicSteenrodOperations
 
-- §1.1: the classes of `B_gm μ_ℓ`. §2.1: the operations `Pⁱ` and `β`.
+- §0.2: the Bocksteins `β̃` and `β`, and the simplicial classifying space `B_•(ℤ/ℓ)`, which
+  represents `H^{1,0}(−, ℤ/ℓ)`. §2.1: the operations `Pⁱ` and `β`.
 - §3.3: the Milnor operations `Qᵢ` of bidegree `(2ℓⁱ − 1, ℓⁱ − 1)`, with `Qᵢ² = 0` and
   `QᵢQⱼ = −QⱼQᵢ`.
-- §4.3: `Č(X)`, its reduced suspension, and the exponent of its motivic cohomology.
+- §4.3: `Č(X)`, its reduced suspension, the exponent of its motivic cohomology, and
+  `H₋₁,₋₁(Č(X)) ≅ H̄₋₁,₋₁(X)`.
 - §4.4: exactness of the Margolis sequence of `Qᵢ` on `H^{*,*}(Σ̃Č(X), ℤ/ℓ)` when a `νᵢ`-variety
   maps to `X`.
 - §4.5: the motivic degree theorem.
-- §§5.1–5.5: symmetric powers of motives and their triangles for even and odd objects.
+- §5.5: even and odd objects and the symmetric powers of shifted motives.
 - §6.6: the uniqueness of `βPⁿ`.
 
 ### From NormVarietiesAndRostVarieties
@@ -1302,11 +1329,11 @@ The following belong elsewhere.
   (5.1–5.20); Chapter 6 (6.1–6.34).
 - C. Mazza, V. Voevodsky and C. Weibel, *Lecture Notes on Motivic Cohomology*, Clay Mathematics
   Monographs 2, 2006,
-  [authors' copy](https://www.math.ias.edu/vladimir/sites/math.ias.edu.vladimir/files/Lecture_notes_on_motivic_cohology_published.pdf).
-  Cited as MVW: Vanishing Theorem 3.6; Theorem 5.1; Proposition 6.12, Theorem 6.17, Example 6.20,
-  Lemma 6.21; Definition 9.2, Theorem 9.35; Definition 10.1, Theorems 10.2 and 10.3;
-  Proposition 13.7; Propositions 14.16 and 14.23; Proposition 20.1; Proposition 24.8 and
-  Theorem 24.11.
+  [authors' copy](https://sites.math.rutgers.edu/~weibel/MVWnotes/prova-hyperlink.pdf).
+  Cited as MVW: Vanishing Theorem 3.6; Theorem 5.1; Propositions 6.12 and 6.14, Example 6.13,
+  Theorem 6.17, Example 6.20, Lemma 6.21; Definition 9.2, Theorem 9.35; Definition 10.1,
+  Theorems 10.2 and 10.3; Proposition 13.7; Propositions 14.16 and 14.23; Proposition 20.1;
+  Proposition 24.8 and Theorem 24.11.
 - V. Voevodsky, *Motivic cohomology with ℤ/2-coefficients*, Publ. Math. IHÉS 98 (2003), 59–104.
 - V. Voevodsky, *On motivic cohomology with ℤ/l-coefficients*, Ann. of Math. 174 (2011), 401–438,
   [arXiv:0805.4430](https://arxiv.org/abs/0805.4430).
