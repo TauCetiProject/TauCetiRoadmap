@@ -15,10 +15,10 @@ only.
 The Fatou set `classicalFatou` and the Fatou components belong to the ArithmeticDynamics roadmap
 (§§2.18, 2.28a) and are not declarations of the pinned libraries. `fatouSet` below repeats the
 definition of ArithmeticDynamics §2.18 for the sphere `OnePoint ℂ` with its compatible uniformity,
-and `IsFatouComponent` repeats §2.28a. The hyperbolic distance of a domain (README Layer 1) and
-the multipliers of periodic points appear here only through statements that do not need them: the
-predicates of README 5.1 are given in the coarser form that merges the attracting and the
-superattracting type and omits the multiplier of the parabolic point.
+and `IsFatouComponent` repeats §2.28a. The hyperbolic distance of a domain (README Layer 1)
+appears here only through statements that do not need it. The five predicates of README 5.1 are
+stated with the multiplier `multiplier g x₀` of a fixed point, the derivative of `g` at `x₀` read
+in the chart of `OnePoint ℂ` at `x₀`.
 -/
 
 @[expose] public section
@@ -121,15 +121,29 @@ theorem exists_boettcher_coordinate {g : ℂ → ℂ} (hg : AnalyticAt ℂ g 0) 
 
 /-! ## Layer 5: periodic components -/
 
-/-- README 5.1, the attracting and superattracting types together: all orbits of `f^[p]` in `U`
-converge to a fixed point of `f^[p]` in `U`. -/
-def IsAttractingBasin (f : OnePoint ℂ → OnePoint ℂ) (U : Set (OnePoint ℂ)) (p : ℕ) : Prop :=
-  ∃ x₀ ∈ U, f^[p] x₀ = x₀ ∧ ∀ z ∈ U, Tendsto (fun n : ℕ => (f^[p])^[n] z) atTop (𝓝 x₀)
+/-- The multiplier of a self-map `g` of the sphere at a fixed point `x₀`: its derivative at `x₀`
+in the chart of `OnePoint ℂ` at `x₀` (the same chart is used at the source and at the target, so
+the number does not depend on the chart). -/
+noncomputable def multiplier (g : OnePoint ℂ → OnePoint ℂ) (x₀ : OnePoint ℂ) : ℂ :=
+  mfderiv 𝓘(ℂ) 𝓘(ℂ) g x₀ (1 : ℂ)
 
-/-- README 5.1, the parabolic type without its multiplier: all orbits of `f^[p]` in `U` converge
-to a fixed point of `f^[p]` in the boundary of `U`. -/
+/-- README 5.1, the attracting type: all orbits of `f^[p]` in `U` converge to a fixed point of
+`f^[p]` in `U` whose multiplier `λ` satisfies `0 < |λ| < 1`. -/
+def IsAttractingBasin (f : OnePoint ℂ → OnePoint ℂ) (U : Set (OnePoint ℂ)) (p : ℕ) : Prop :=
+  ∃ x₀ ∈ U, f^[p] x₀ = x₀ ∧ 0 < ‖multiplier f^[p] x₀‖ ∧ ‖multiplier f^[p] x₀‖ < 1 ∧
+    ∀ z ∈ U, Tendsto (fun n : ℕ => (f^[p])^[n] z) atTop (𝓝 x₀)
+
+/-- README 5.1, the superattracting type: the same with multiplier `0`. -/
+def IsSuperattractingBasin (f : OnePoint ℂ → OnePoint ℂ) (U : Set (OnePoint ℂ)) (p : ℕ) :
+    Prop :=
+  ∃ x₀ ∈ U, f^[p] x₀ = x₀ ∧ multiplier f^[p] x₀ = 0 ∧
+    ∀ z ∈ U, Tendsto (fun n : ℕ => (f^[p])^[n] z) atTop (𝓝 x₀)
+
+/-- README 5.1, the parabolic type: all orbits of `f^[p]` in `U` converge to a fixed point of
+`f^[p]` in the boundary of `U` with multiplier `1`. -/
 def IsParabolicBasin (f : OnePoint ℂ → OnePoint ℂ) (U : Set (OnePoint ℂ)) (p : ℕ) : Prop :=
-  ∃ x₀ ∈ frontier U, f^[p] x₀ = x₀ ∧ ∀ z ∈ U, Tendsto (fun n : ℕ => (f^[p])^[n] z) atTop (𝓝 x₀)
+  ∃ x₀ ∈ frontier U, f^[p] x₀ = x₀ ∧ multiplier f^[p] x₀ = 1 ∧
+    ∀ z ∈ U, Tendsto (fun n : ℕ => (f^[p])^[n] z) atTop (𝓝 x₀)
 
 /-- A holomorphic injective coordinate on `U` with image `S` that conjugates `f^[p]` to an
 irrational rotation. -/
@@ -147,13 +161,13 @@ def IsSiegelDisc (f : OnePoint ℂ → OnePoint ℂ) (U : Set (OnePoint ℂ)) (p
 def IsHermanRing (f : OnePoint ℂ → OnePoint ℂ) (U : Set (OnePoint ℂ)) (p : ℕ) : Prop :=
   ∃ r : ℝ, 1 < r ∧ IsRotationDomain f U p {w : ℂ | 1 < ‖w‖ ∧ ‖w‖ < r}
 
-/-- README 5.2, the classification of periodic components. -/
-theorem isAttractingBasin_or_isParabolicBasin_or_isSiegelDisc_or_isHermanRing
+/-- README 5.2, the classification of periodic components: one of the five types holds. -/
+theorem classification_of_isFatouComponent_of_periodic
     {f : OnePoint ℂ → OnePoint ℂ} (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f)
     (hd : 2 ≤ TauCeti.RiemannSurface.degree f) {U : Set (OnePoint ℂ)}
     (hU : IsFatouComponent f U) {p : ℕ} (hp : 1 ≤ p) (hper : f^[p] '' U = U) :
-    IsAttractingBasin f U p ∨ IsParabolicBasin f U p ∨ IsSiegelDisc f U p ∨
-      IsHermanRing f U p := by
+    IsAttractingBasin f U p ∨ IsSuperattractingBasin f U p ∨ IsParabolicBasin f U p ∨
+      IsSiegelDisc f U p ∨ IsHermanRing f U p := by
   sorry
 
 end TauCetiRoadmap.FatouComponentsOfRationalMaps

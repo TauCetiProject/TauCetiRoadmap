@@ -560,10 +560,12 @@ simply connected domain is bijective.
 **Checks.**
 
 - The conclusion is vacuous for `z ↦ z²`, which has no wandering component.
-- For entire functions the lemma is false: there are entire functions with multiply connected
-  wandering components all of whose forward images are multiply connected. The step that fails
-  is the absence of poles in `B_n`: for an entire function the point `∞` is not in the Fatou
-  set and the forward images are not bounded away from it.
+- For transcendental entire functions the injectivity fails. Herman's example
+  `f₁(z) = z − 1 + e^(−z) + 2πi` (Bergweiler, *Iteration of meromorphic functions*, §4.5) has
+  the wandering components `U_k`, the immediate basins of the superattracting fixed points
+  `2πik` of `z − 1 + e^(−z)`, with `f₁(U_k) ⊆ U_(k+1)`. Since `f₁′(z) = 1 − e^(−z)` vanishes
+  at `2πik`, every `U_k` contains a critical point of `f₁`, and `f₁` is injective on none of
+  them. The step that fails is the first one: `f₁` has infinitely many critical points.
 
 ### Dependencies
 
@@ -1071,9 +1073,9 @@ All paths are relative to the Tau Ceti repository.
 - I. N. Baker, J. Kotus and Lü Yinian, *Iterates of meromorphic functions IV: Critically finite
   functions*, Results Math. 22 (1992), 651–656 (cited by McMullen and Sullivan as a source of
   Baker's lemma).
-- A. F. Beardon, *Iteration of Rational Functions*, Graduate Texts in Mathematics 132,
-  Springer, 1991.
-- L. Carleson and T. W. Gamelin, *Complex Dynamics*, Universitext, Springer, 1993.
+- W. Bergweiler, *Iteration of meromorphic functions*, Bull. Amer. Math. Soc. (N.S.) 29
+  (1993), 151–188, [arXiv:math/9310226](https://arxiv.org/abs/math/9310226): §4.5 (Herman's
+  entire functions with wandering domains).
 - C. T. McMullen, *Riemann Surfaces, Dynamics and Geometry*, course notes, Harvard University,
   [people.math.harvard.edu/~ctm/papers/home/text/class/notes/rs/course.pdf](https://people.math.harvard.edu/~ctm/papers/home/text/class/notes/rs/course.pdf):
   §5.5, Theorem 5.20 (classification of periodic components); §5.11, Lemma 5.34 (Baker's
@@ -1097,8 +1099,15 @@ All paths are relative to the Tau Ceti repository.
 
 - [no-wandering-domains](https://github.com/will1491/no-wandering-domains) by Ziang Li and
   Yusheng Luo (described in *Formalization of Sullivan's No Wandering Domains Theorem in Lean*,
-  [arXiv:2609.16027](https://arxiv.org/abs/2609.16027)) contains Lean proofs of the
-  Montel–Carathéodory theorem for the sphere, of basic properties of Fatou and Julia sets and
-  of the reduction of a wandering component to an injective one, on its own definitions of the
-  Fatou set and of rational maps. Coordinate with its authors before integrating code, as
-  required by the repository's contribution rules; it is not a dependency of these targets.
+  [arXiv:2609.16027](https://arxiv.org/abs/2609.16027)), on Lean and Mathlib `v4.33.0` with
+  the RMT4 and Carleson projects as dependencies, without `sorry` or added axioms, contains
+  Lean proofs of the Montel–Carathéodory theorem for the sphere
+  (`montel_caratheodory_sphere`), of the perfectness of the Julia set and the density of
+  repelling periodic points in it, and of the reduction of a wandering component to one on
+  which every iterate is injective (`exists_wandering_injective_package`, by an argument with
+  loops and winding numbers in the manner of Baker's lemma). Its sphere is `OnePoint ℂ`, a
+  rational map is a map of the form `toSphereMap` of a pair of polynomials with nonzero
+  denominator, and its Fatou set is the set of points with a neighbourhood on which every
+  sequence of iterates has a subsequence converging locally uniformly for the spherical
+  metric. Coordinate with its authors before integrating code, as required by the repository's
+  contribution rules; it is not a dependency of these targets.
