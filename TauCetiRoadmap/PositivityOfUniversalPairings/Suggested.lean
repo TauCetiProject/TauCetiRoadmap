@@ -13,11 +13,20 @@ on finitely supported complex combinations, positivity, diagonal dominance, the 
 comparison lemma and the formal positivity of free commutative monoids with an involution.
 
 The manifold statements use the unoriented bordism category of TopologicalQuantumFieldTheories,
-whose definitions are copied verbatim below from that roadmap's `Suggested.lean` (open pull
-request 7151). That file does not write the oriented category (it is built the same way with
-orientations on objects and bordisms), so the oriented headline, Calegari–Freedman–Walker's
-Theorem A, is specified in the README only; the unoriented statements here are §§3.1, 13.1
-and 14.4.
+whose definitions are copied below from that roadmap's `Suggested.lean` (open pull request
+7151). The unoriented statements here are §§3.1 and 14.4 of the README.
+
+The oriented headline, Calegari–Freedman–Walker's Theorem A (README §12.3), is not stated here.
+The supplier's `Suggested.lean` writes only the unoriented carriers `BordObj`, `Bordism` and
+`Bord`, without orientation data on objects or bordisms, and says that the oriented category "is
+built the same way with orientations"; stating Theorem A would mean defining `Bord_n^SO`, its
+composition and its dagger here, which is TopologicalQuantumFieldTheories §1.4's definition, not
+this roadmap's. Its statement is `(bordGluingDataSO 3 S).IsPositive` for every closed oriented
+surface `S`, with `bordGluingDataSO` defined as `bordGluingData` below with `rev` the orientation
+reversal of closed oriented 3-manifolds, once the supplier exports the oriented carriers.
+
+Calegari–Freedman–Walker's unoriented three-dimensional theorem 7.1 is not stated: it is not
+proved here (README §13.1 and Scope and ownership).
 -/
 
 noncomputable section
@@ -70,10 +79,11 @@ Lemma 2.3; Calegari–Freedman–Walker, Lemma 2.5). -/
 theorem isPositive_of_isDiagonallyDominant {O : Type*} [PartialOrder O] (c : D.Y → O)
     (hc : D.IsDiagonallyDominant c) : D.IsPositive := sorry
 
-/-- 1.2 Positivity implies positivity of the pairing restricted along an injection of bounded
-objects that commutes with gluing; used to pass between `Ṁ(S)` and its subsets. -/
+/-- 1.1 Positivity implies positivity of the pairing restricted along an injection of bounded
+objects and a map of closed objects that commute with gluing; used to pass between `Ṁ(S)` and its
+subsets. -/
 theorem IsPositive.comap {D' : GluingData.{u}} (h : D.IsPositive) (f : D'.X → D.X)
-    (hf : Function.Injective f) (g : D'.Y → D.Y) (hg : Function.Injective g)
+    (hf : Function.Injective f) (g : D'.Y → D.Y)
     (hfg : ∀ a b, g (D'.glue a b) = D.glue (f a) (f b)) : D'.IsPositive := sorry
 
 end GluingData
@@ -121,7 +131,8 @@ theorem isPositive_multisetGluingData (P : Type u) (σ : P → P) (hσ : ∀ p, 
 
 The following definitions are copied verbatim from the `Suggested.lean` of
 TopologicalQuantumFieldTheories (open pull request 7151), owner TopologicalQuantumFieldTheories,
-Layer 1. They are not this roadmap's definitions. -/
+Layer 1. They are not this roadmap's definitions, and the section numbers in their docstrings
+(1.1, 1.2, 1.4, 1.6) are TopologicalQuantumFieldTheories' sections, not this roadmap's. -/
 
 /-- 1.1 A bundled closed `(n - 1)`-manifold: the objects of the `n`-dimensional bordism category.
 The carrier lives in `Type`, in the bundled design of Mathlib's `SingularManifold`. -/
@@ -187,13 +198,6 @@ def bordGluingData (n : ℕ) [NeZero n] (S : Bord n) : GluingData.{1} where
 (Freedman–Kitaev–Nayak–Slingerland–Walker–Wang, Theorem 2.1 and Remark 2.4). -/
 theorem isPositive_bordGluingData_of_le_two (n : ℕ) [NeZero n] (hn : n ≤ 2) (S : Bord n) :
     (bordGluingData n S).IsPositive := sorry
-
-/-! ## Layer 13: the unoriented three-dimensional pairing -/
-
-/-- 13.1 Calegari–Freedman–Walker's theorem 7.1: the unoriented universal pairing of dimension
-three is positive for every closed surface `S`. The README states it as a target whose proof
-needs an equivariant assembly step absent from the literature. -/
-theorem isPositive_bordGluingData_three (S : Bord 3) : (bordGluingData 3 S).IsPositive := sorry
 
 /-! ## Layer 14: dimension four -/
 
