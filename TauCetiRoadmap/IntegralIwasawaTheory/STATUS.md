@@ -1,15 +1,15 @@
-<!--tauceti-status:v1 {"roadmap":"IntegralIwasawaTheory","to_sha":"ec0b2391049c65f769596bc04b3403a83c2e617e","ts":"2026-12-16T01:44:11Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"layer norms (0.2), Prüfer duality, product groups and MvZpExtension (0.2a-0.2b), ramification (0.3), completed actions and character comparison (0.4-0.5)","state":"partial"},{"id":"Layer 1","remaining":"real-subfield norm comparison (1.1), norm relations (1.4), regulator and primePowerCircularUnitIndex (1.5), dyadic and general conductor (1.6-1.8)","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","remaining":"extrapolation and bakerBrumer_expDisc (4.1e), the Leopoldt log map (4.1), Baker-Brumer for algebraic numbers (4.2), unit resolvents and Leopoldt (4.3-4.4)","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"},{"id":"Layer 12","state":"untouched"}],"readme_sha":"43701286f8d58160bb351fb6c9f4763eb46505f23051828746563473a0c24279","roadmap":"IntegralIwasawaTheory","to_sha":"ec0b2391049c65f769596bc04b3403a83c2e617e"}-->
+<!--tauceti-status:v1 {"roadmap":"IntegralIwasawaTheory","to_sha":"56ba3b759ecb58aa601ae69eb88ca290a115dca3","ts":"2026-12-17T14:40:17Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"layer norms (0.2), Prüfer duality and closed subgroups of ℤ_p^ι (0.2a), MvZpExtension (0.2b), ramification (0.3), completed actions and character comparison (0.4-0.5)","state":"partial"},{"id":"Layer 1","remaining":"real-subfield norm comparison (1.1), norm relations (1.4), regulator and primePowerCircularUnitIndex (1.5), dyadic and general conductor (1.6-1.8)","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","remaining":"extrapolation and bakerBrumer_expDisc (4.1e), the Leopoldt log map (4.1), Baker-Brumer for algebraic numbers (4.2), unit resolvents and Leopoldt (4.3-4.4)","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"},{"id":"Layer 12","state":"untouched"}],"readme_sha":"a97993550d04d04eaf09b1a759fcf66e4c929ddc71e321750b6f4f8898cc0625","roadmap":"IntegralIwasawaTheory","to_sha":"56ba3b759ecb58aa601ae69eb88ca290a115dca3"}-->
 # Status: IntegralIwasawaTheory
 
-This file documents the status of the IntegralIwasawaTheory roadmap up until `ec0b239` (2026-12-16T01:44:11Z). There may have been subsequent updates.
+This file documents the status of the IntegralIwasawaTheory roadmap up until `56ba3b7` (2026-12-17T14:40:17Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Three layers are partial. Layer 0 now has the cyclotomic ℤ_p-extension of every number field as well as general ℤ_p-extensions with their subfields classified. It still lacks layer norms, multivariate towers, ramification and completed actions. Layer 1 has the Hasse unit index and, for odd p, cyclically generated prime-power circular units, but no norm relations and no index formula. Layer 4 has everything Baker's p-adic method needs before extrapolation, but neither Baker–Brumer nor Leopoldt. Layers 2, 3 and 5–12 have not begun, so neither the growth theorem nor the main conjecture has been started.
+**At a glance.** Three layers are partial. Layer 0 has the cyclotomic ℤ_p-extension of every number field and general ℤ_p-extensions with their subfields classified, and now the open and closed subgroup structure of products of copies of ℤ_p. It still lacks layer norms, the classification of closed subgroups of those products, multivariate towers, ramification and completed actions. Layer 1 has the Hasse unit index and, for odd p, cyclically generated prime-power circular units, but no norm relations and no index formula. Layer 4 has everything Baker's p-adic method needs before extrapolation, but neither Baker–Brumer nor Leopoldt. Layers 2, 3 and 5–12 have not begun, so neither the growth theorem nor the main conjecture has been started.
 
 ### Named results
 
@@ -22,34 +22,23 @@ https://github.com/TauCetiProject/TauCetiProgress for what that means.
 ### Notable definitions and infrastructure
 
 - **ℤ_p-extensions** ([`ZpExtension`](https://taucetiproject.org/docs/TauCeti/FieldTheory/Galois/ZpExtension.html#TauCeti.ZpExtension)): towers whose layers do not depend on the coordinate. Above any finite intermediate field the extension is [again a ℤ_p-extension](https://taucetiproject.org/docs/TauCeti/FieldTheory/Galois/ZpExtension.html#TauCeti.ZpExtension.towerTopOfFinite) with shifted layers.
-- **The split cyclotomic character** ([`cyclotomicPrincipalCharacter`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/ZpExtension.html#TauCeti.cyclotomicPrincipalCharacter)): this principal part, together with its [Teichmüller complement](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/ZpExtension.html#TauCeti.cyclotomicTeichmullerCharacter), separates κ from κ_Γ, including at 2.
+- **Uniform levels and congruence subgroups of ℤ_p^ι** ([`padicIntPiPowSubgroup`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/ProP/PadicInt/Product.html#TauCeti.padicIntPiPowSubgroup), [`padicIntPiCongruenceSubgroup`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/ProP/PadicInt/Product.html#TauCeti.padicIntPiCongruenceSubgroup)): the would-be layer subgroups of a multivariate tower, in arbitrary rank. Finite continuous quotients [factor through a congruence quotient](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/ProP/PadicInt/Product.html#TauCeti.exists_padicIntPiCongruenceSubgroup_lift), which is what places every finite subextension inside a uniform layer.
 - **Smoothed circular units** ([`smoothedCyclotomicUnit`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Cyclotomic/CircularUnits/Basic.html#TauCeti.smoothedCyclotomicUnit)): real units that satisfy the cocycle law and generate cyclically. The regulator determinant of §1.5 is built from them.
 
 ### Roadmap coverage
 
-**Layer 0 is partial.**
-- §0.1 is in place: the full tower, the torsion subgroup, uniqueness, base change as a compositum, and the Teichmüller–principal split.
-- §0.2 lacks only `layerNorm` and its identities `norm_extend = p^{m−n}` and `extend_norm = ν_{m,n}`. The class-group input [`relNorm_extendedHom`](https://taucetiproject.org/docs/TauCeti/RingTheory/ClassGroup/RelNorm.html#ClassGroup.relNorm_extendedHom) is present.
-- §0.2b has its two rank-one targets: the subfield classification and the tower top over a finite field.
-- §0.2a has only the [classification of divisible torsion groups](https://taucetiproject.org/docs/TauCeti/GroupTheory/Divisible/Classification.html#IsAddTorsion.exists_addEquiv_pruferSum). The duality of the Prüfer group with ℤ_p, the closed subgroups of products of copies of ℤ_p and `MvZpExtension` were not found.
-- §§0.3–0.5 have not landed.
+**Layer 0 is partial.** §0.1 is in place: the full tower, its torsion subgroup, uniqueness, base change as a compositum and the Teichmüller–principal split. §0.2 lacks only `layerNorm` with `norm_extend = p^{m−n}` and `extend_norm = ν_{m,n}`; the class-group input [`relNorm_extendedHom`](https://taucetiproject.org/docs/TauCeti/RingTheory/ClassGroup/RelNorm.html#ClassGroup.relNorm_extendedHom) is present. §0.2a has its first three items (uniform levels, congruence subgroups, finite quotients) and the [classification of divisible torsion groups](https://taucetiproject.org/docs/TauCeti/GroupTheory/Divisible/Classification.html#IsAddTorsion.exists_addEquiv_pruferSum). The duality of the Prüfer group with ℤ_p, the classification of closed subgroups of ℤ_p^ι, rank uniqueness and the finite-rank elementary divisors were not found. §0.2b has its two rank-one targets but no `MvZpExtension`. §§0.3–0.5 have not landed.
 
-**Layer 1 is partial.**
-- §§1.2–1.3, and the cyclic-generation and torsion parts of §1.4, are done for odd p.
-- §1.5 has its Hasse-index part.
-- A [compatible cyclotomic tower](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/CompatibleTower.html#TauCeti.CompatibleCyclotomicTower) covers most of §1.1, but not the real-subfield statements.
-- The norm relations of §1.4, the regulator and index of §1.5, and §§1.6–1.8 are missing.
+**Layer 1 is partial.** §§1.2–1.3, and the cyclic-generation and torsion parts of §1.4, are done for odd p, and §1.5 has its Hasse-index part. A [compatible cyclotomic tower](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/CompatibleTower.html#TauCeti.CompatibleCyclotomicTower) covers most of §1.1, but not the full-to-real norm comparison. The norm relations of §1.4, the regulator and index of §1.5, and §§1.6–1.8 are missing.
 
-**Layer 4 is partial.**
-- §§4.1a–4.1d are in place, including the [p-adic exponential on its disc](https://taucetiproject.org/docs/TauCeti/NumberTheory/Padics/Exp/Disc.html#TauCeti.expDiscIsometryEquiv).
-- The extrapolation and Baker–Brumer of §4.1e, the Leopoldt logarithm map and §§4.2–4.4 are missing.
+**Layer 4 is partial.** §§4.1a–4.1d are in place, including the [p-adic exponential on its disc](https://taucetiproject.org/docs/TauCeti/NumberTheory/Padics/Exp/Disc.html#TauCeti.expDiscIsometryEquiv). The p-adic extrapolation and Baker–Brumer of §4.1e, the Leopoldt logarithm map and §§4.2–4.4 are missing.
 
-**Layers 2, 3 and 5–12 are untouched.** The tree has a rational Stickelberger element for ℚ(ζ_m), but none of Layer 6's targets over totally real fields.
+**Layers 2, 3 and 5–12 are untouched.**
 
 ## The frontier
 
 - **Layer norms in a ℤ_p-extension (§0.2)**: define `layerNorm m n` and prove `norm_extend = p^{m−n}` and `extend_norm = ν_{m,n}` on class groups. The towers and the class-group norm identity are both available.
-- **Ramification in ℤ_p-extensions (§0.3)**: show that a tower is unramified away from p and eventually totally ramified, and, for the cyclotomic extension that now exists, that every prime above p ramifies and no finite prime splits completely.
+- **Ramification in ℤ_p-extensions (§0.3)**: show that a tower is unramified away from p and eventually totally ramified, and, for the cyclotomic extension, that every prime above p ramifies and no finite prime splits completely.
+- **Multivariate ℤ_p-extensions (§§0.2a–0.2b)**: the uniform levels now exist, so `MvZpExtension` with its layers, degrees p^{nd} and reduction identifications can be built. The tower-top and compositum results further need the closed-subgroup classification, which waits on duality of the Prüfer group with ℤ_p.
 - **Baker's extrapolation (§4.1e)**: run the induction on the vanishing range of F_m and prove `bakerBrumer_expDisc`. All the inputs from §§4.1a–4.1d are in the tree.
 - **Norms of circular units (§1.4)**: prove `cyclotomicRatio_norm` and `smoothedCyclotomicUnit_norm` from conductor p^{a+1} down to p^a for odd p. The compatible tower supplies the embeddings.
-- **Multivariate ℤ_p-extensions (§§0.2a–0.2b)**: identify the dual of the Prüfer group with ℤ_p, classify the closed subgroups of products of copies of ℤ_p, and build `MvZpExtension`. The classification of divisible groups is already available.

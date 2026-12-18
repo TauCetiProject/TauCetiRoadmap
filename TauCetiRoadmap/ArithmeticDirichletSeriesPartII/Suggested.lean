@@ -17,6 +17,8 @@ smoothed and interval forms of Wiener–Ikehara at a simple pole for complex coe
 (README §2.2a). The final layer states the Dirichlet series of the divisor functions `ζ ^ k` and
 the leading term of their counts; the dyadic counterexample of README §5.2
 is a negative control (a README target with its Checks) and is not an acceptance theorem here.
+Landau's theorem (README §0.1b) and the counting-function transform for coefficients of any sign
+(README §4.1a) are proved in the pinned Tau Ceti, and are not restated here.
 
 `HasLaplace` uses the ordinary one-sided integral of a function with convergence included.
 Its argument order follows Dennj Osele, “The Laplace transform”, declarations
