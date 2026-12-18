@@ -53,7 +53,10 @@ Layer 3 is its word metric. Layer 4 is large-scale properties.
   `Lamplighter.leftReach S = S.sup fun x ↦ (-x).toNat`, natural numbers that are `0` for
   `S = ∅`.
 - **Names.** A name in code font that is neither in Mathlib or Tau Ceti nor declared in
-  `Suggested.lean` is a proposed name for a target of this roadmap.
+  `Suggested.lean` is a proposed name for a target of this roadmap. The dot form of this text
+  (`P.deadEndDepth g`) is the intended one; `Suggested.lean` declares its names inside the roadmap
+  namespace, where a name whose first explicit argument has a Mathlib or Tau Ceti type is applied
+  as a function (`Group.Generators.deadEndDepth P g`).
 
 ## Layer 1: restricted wreath products
 
@@ -125,11 +128,12 @@ Define `Lamplighter`, its group structure, `a` and `t` as in the conventions. Pr
 
 ### 2.2 The presentation
 
-Prove (clayMargalit17, §15.1; baumslag61):
+Prove (clayMargalit17, §15.1):
 - the **universal property**: for a group `H` and `x y : H` with `x ^ 2 = 1` and
   `Commute x (y ^ n * x * y ^ (-n))` for all `n ≥ 1`, there is a unique homomorphism
   `Lamplighter →* H` with `a ↦ x`, `t ↦ y`;
-- `¬ Group.IsFinitelyPresented Lamplighter`.
+- `¬ Group.IsFinitelyPresented Lamplighter` (baumslag61, Theorem 1, for the wreath product of
+  `ZMod 2` by `ℤ`).
 
 *Proof sketch of the second.* If `L₂` were finitely presented, finitely many of the relators
 above would present it, by Tau Ceti's criterion. Let `Gₙ` be the group presented by `a² = 1`
