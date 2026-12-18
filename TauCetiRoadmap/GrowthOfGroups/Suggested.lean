@@ -10,14 +10,28 @@ It states the roadmap's main definitions and headline theorems against the pinne
 theorem with `sorry`; the forms are suggestions.
 
 A family of generators with prescribed values is given as a hypothesis on `P.val`, so that no
-generating family has to be constructed here. `IsRational` is a copy of `Sequences.IsRational`
-of ClassicalArithmeticCompletion §2.26. The hypothesis of §3.4 is the four-point condition for
-the word metric, written out; HyperbolicGroups §4.1 packages it as `Group.IsHyperbolic`.
+generating family has to be constructed here.
 
 Stated here: growth functions and submultiplicativity (§1.1); comparison and invariance (§1.2);
 the growth rate (§1.3); free abelian and free groups (§1.4); growth series (§2.1) and their
-product formulas (§2.2); the free group (§2.3); cones and regularity (§3.1); rational growth of
-regular languages (§3.2); geodesic normal forms (§3.3); hyperbolic groups (§3.4).
+product formulas (§2.2); free and free abelian groups (§2.3), the series of `ℤ` being the case
+`d = 1`; cones and regularity (§3.1); rational growth of regular languages (§3.2); geodesic
+normal forms (§3.3); hyperbolic groups (§3.4).
+
+Stated in a written-out form, the carrier not being at the pins: invariance under quasi-isometry
+(§1.2), for a quasi-isometric embedding given by two inequalities between word lengths, since
+`Group.QuasiIsometric` is QuasiIsometries §5.1; rationality (§§3.2–3.4), with `IsRational`, a
+copy of `Sequences.IsRational` of ClassicalArithmeticCompletion §2.26; hyperbolic groups (§3.4),
+with the four-point condition for the word metric, which HyperbolicGroups §4.1 packages as
+`Group.IsHyperbolic`.
+
+Not stated here, for want of `Group.QuasiIsometric`: the invariance of the growth types under
+quasi-isometry (§1.3); that `ℤ^d` and `ℤ^e` are quasi-isometric exactly for `d = e`, and neither
+to a free group of rank at least two (§1.4). Not declared here: the predicates
+`Group.HasPolynomialGrowth` and `Group.HasExponentialGrowth` (§1.3). `one_lt_growthRate_iff`
+writes exponential growth out; the other statements made with the predicates (§§1.3, 1.4) are
+left to the README, as are the radius of convergence (§2.1) and the language of least geodesic
+words (§3.4), which lack no carrier.
 -/
 
 namespace TauCetiRoadmap.GrowthOfGroups
@@ -57,6 +71,17 @@ theorem growthEquiv_growth [Finite ι] [Finite κ] (P : Group.Generators G ι)
     (Q : Group.Generators G κ) : GrowthEquiv (growth P) (growth Q) := by
   sorry
 
+/-- A finitely generated subgroup grows at most as fast as the group (§1.2). -/
+theorem growthLE_growth_subgroup [Finite ι] [Finite κ] (P : Group.Generators G ι)
+    (K : Subgroup G) (Q : Group.Generators K κ) : GrowthLE (growth Q) (growth P) := by
+  sorry
+
+/-- The growth function of a quotient, for the image family, is at most that of the group
+(§1.2). -/
+theorem growth_map_le [Finite ι] (P : Group.Generators G ι) (f : G →* H)
+    (hf : Function.Surjective f) (n : ℕ) : growth (P.map f hf) n ≤ growth P n := by
+  sorry
+
 /-- A quasi-isometric embedding of word metrics bounds the growth function (§1.2). -/
 theorem growthLE_of_quasiIsometricEmbedding [Finite ι] [Finite κ] (P : Group.Generators G ι)
     (Q : Group.Generators H κ) (u : G → H) (c : ℕ)
@@ -75,6 +100,10 @@ theorem tendsto_growthRate [Finite ι] (P : Group.Generators G ι) :
       (nhds (growthRate P)) := by
   sorry
 
+/-- The growth rate is at least `1` (§1.3). -/
+theorem one_le_growthRate [Finite ι] (P : Group.Generators G ι) : 1 ≤ growthRate P := by
+  sorry
+
 /-- The growth rate exceeds `1` exactly for exponential growth (§1.3). -/
 theorem one_lt_growthRate_iff [Finite ι] (P : Group.Generators G ι) :
     1 < growthRate P ↔ GrowthLE (fun n ↦ 2 ^ n) (growth P) := by
@@ -86,6 +115,13 @@ theorem growth_freeAbelian {d : ℕ} (P : Group.Generators (Multiplicative (Fin 
     (2 * (n / d) + 1) ^ d ≤ growth P n ∧ growth P n ≤ (2 * n + 1) ^ d := by
   sorry
 
+/-- The growth type of `ℤ^d` (§1.4). -/
+theorem growthEquiv_growth_freeAbelian {d : ℕ}
+    (P : Group.Generators (Multiplicative (Fin d → ℤ)) (Fin d))
+    (hP : ∀ i, P.val i = Multiplicative.ofAdd (Pi.single i (1 : ℤ))) :
+    GrowthEquiv (growth P) (fun n ↦ (n + 1) ^ d) := by
+  sorry
+
 /-- Polynomial growth types of different degrees are different (§1.4). -/
 theorem growthEquiv_pow_iff (d e : ℕ) :
     GrowthEquiv (fun n ↦ (n + 1) ^ d) (fun n ↦ (n + 1) ^ e) ↔ d = e := by
@@ -95,6 +131,11 @@ theorem growthEquiv_pow_iff (d e : ℕ) :
 theorem sphereGrowth_freeGroup {k : ℕ} (P : Group.Generators (FreeGroup (Fin k)) (Fin k))
     (hP : P.val = FreeGroup.of) (n : ℕ) :
     sphereGrowth P (n + 1) = 2 * k * (2 * k - 1) ^ n := by
+  sorry
+
+/-- The growth rate of a free group of rank at least `1` for its basis (§1.4). -/
+theorem growthRate_freeGroup {k : ℕ} (P : Group.Generators (FreeGroup (Fin k)) (Fin k))
+    (hP : P.val = FreeGroup.of) (hk : 1 ≤ k) : growthRate P = 2 * k - 1 := by
   sorry
 
 /-! ## Layer 2: growth series -/
@@ -132,6 +173,13 @@ theorem growthSeries_freeGroup {k : ℕ} (P : Group.Generators (FreeGroup (Fin k
       1 + PowerSeries.X := by
   sorry
 
+/-- The growth series of `ℤ^d` for its standard family (§2.3). -/
+theorem growthSeries_freeAbelian {d : ℕ}
+    (P : Group.Generators (Multiplicative (Fin d → ℤ)) (Fin d))
+    (hP : ∀ i, P.val i = Multiplicative.ofAdd (Pi.single i (1 : ℤ))) :
+    growthSeries P * (1 - PowerSeries.X) ^ d = (1 + PowerSeries.X) ^ d := by
+  sorry
+
 /-! ## Layer 3: cones, regular languages and rationality -/
 
 /-- The cone of `g`: the elements `h` that continue `g` geodesically (§3.1). -/
@@ -166,6 +214,13 @@ theorem growthSeries_eq_languageGrowthSeries [Finite ι] (P : Group.Generators G
     (L : Language (ι × Bool)) (hL : ∀ l ∈ L, P.IsGeodesic l)
     (hbij : ∀ g : G, ∃! l, l ∈ L ∧ P.wordProd l = g) :
     growthSeries P = languageGrowthSeries L := by
+  sorry
+
+/-- A regular language of geodesic normal forms gives a rational growth series (§3.3). -/
+theorem isRational_growthSeries_of_isRegular [Finite ι] (P : Group.Generators G ι)
+    (L : Language (ι × Bool)) (hreg : L.IsRegular) (hL : ∀ l ∈ L, P.IsGeodesic l)
+    (hbij : ∀ g : G, ∃! l, l ∈ L ∧ P.wordProd l = g) :
+    IsRational (PowerSeries.map (Int.castRingHom ℚ) (growthSeries P)) := by
   sorry
 
 /-- A group whose word metric satisfies the four-point condition has finitely many cones

@@ -63,6 +63,7 @@ is growth series. Layer 3 is cones, regular languages and rationality.
 - **Rational series.** A power series over a field is rational in the sense of
   ClassicalArithmeticCompletion §2.26, `Sequences.IsRational`: `f * Q = P` for polynomials `P`,
   `Q` with `Q.coeff 0 ≠ 0`. Growth series are mapped to `ℚ⟦X⟧` for these statements.
+  `Suggested.lean` carries a copy of the predicate, `IsRational`.
 - **Words and languages.** A word is a list in `ι × Bool`, as for `P.wordProd`; a language is
   Mathlib's `Language (ι × Bool)`. A word `l` is geodesic when `P.IsGeodesic l`.
 - **Names.** A name in code font that is neither in Mathlib or Tau Ceti nor declared in
@@ -79,11 +80,12 @@ Define `P.growth n = Nat.card {g // P.wordLength g ≤ n}` and
 `P.sphereGrowth n = Nat.card {g // P.wordLength g = n}`. Prove:
 - `P.growth 0 = 1`, `P.growth` is monotone, and
   `P.growth n = ∑ k ∈ Finset.range (n + 1), P.sphereGrowth k`;
-- submultiplicativity: `P.growth (m + n) ≤ P.growth m * P.growth n`, and
+- submultiplicativity: `P.growth (m + n) ≤ P.growth m * P.growth n` (`growth_add_le`), and
   `P.sphereGrowth (m + n) ≤ P.sphereGrowth m * P.sphereGrowth n`;
 - the ball of radius `n` is the `n`-th power, in the sense of Mathlib's pointwise powers of
   finite sets, of the finite set consisting of `1`, the elements `P.val i` and their inverses;
-  hence, by Mathlib's `Finset.add_one_le_card_pow`, `n + 1 ≤ P.growth n` for infinite `G`;
+  hence, by Mathlib's `Finset.add_one_le_card_pow`, `n + 1 ≤ P.growth n` for infinite `G`
+  (`add_one_le_growth`);
 - `G` is finite iff `P.growth` is bounded, iff `P.sphereGrowth n = 0` for some `n`; then
   `P.growth n = Nat.card G` for all large `n`;
 - `P.sphereGrowth n ≠ 0` for all `n` when `G` is infinite.
@@ -103,10 +105,12 @@ Define `P.growth n = Nat.card {g // P.wordLength g ≤ n}` and
 Define `Group.GrowthLE f g` as in the conventions and `Group.GrowthEquiv f g` as `GrowthLE` in
 both directions. Prove that `GrowthLE` is reflexive and transitive, and that `GrowthEquiv` is an
 equivalence relation. Prove:
-- **generators**: for families `P`, `Q` of one group, `GrowthEquiv P.growth Q.growth`;
-- **subgroups**: for a subgroup `H` with a family `Q` and a family `P` of `G`,
-  `GrowthLE Q.growth P.growth`;
-- **quotients**: for a surjective `f : G →* H`, `(P.map f hf).growth n ≤ P.growth n`;
+- **generators** (`growthEquiv_growth`): for families `P`, `Q` of one group,
+  `GrowthEquiv P.growth Q.growth`;
+- **subgroups** (`growthLE_growth_subgroup`): for a subgroup `H` with a family `Q` and a family
+  `P` of `G`, `GrowthLE Q.growth P.growth`;
+- **quotients** (`growth_map_le`): for a surjective `f : G →* H`,
+  `(P.map f hf).growth n ≤ P.growth n`;
 - **quasi-isometry**: if `Group.QuasiIsometric G H`, with families `P` of `G` and `Q` of `H`,
   then `GrowthEquiv P.growth Q.growth` (clayMargalit17, Office Hour 12, Exercise 2);
 - hence a subgroup of finite index has a growth function equivalent to that of the group.
@@ -115,7 +119,13 @@ equivalence relation. Prove:
 sends the ball of radius `n` into the ball of radius `c n + b + |u 1|`, and its fibres lie in
 balls of radius `c b`.
 
-*Needs:* §1.1; QuasiIsometries §§3.3, 3.4, 5.1, 5.2.
+`Suggested.lean` states the quasi-isometry item for one map, with word lengths in place of the
+word metric (`growthLE_of_quasiIsometricEmbedding`): if `u : G → H` and `c` satisfy
+`Q.wordLength ((u g)⁻¹ * u g') ≤ c * P.wordLength (g⁻¹ * g') + c` and
+`P.wordLength (g⁻¹ * g') ≤ c * Q.wordLength ((u g)⁻¹ * u g') + c` for all `g`, `g'`, then
+`GrowthLE P.growth Q.growth`. A quasi-isometry and a quasi-inverse of it give both directions.
+
+*Needs:* §1.1; QuasiIsometries §§3.3, 3.4, 5.1, 5.2; Mathlib `Group.Generators.map`.
 
 **Checks.**
 
@@ -134,13 +144,17 @@ Define, for a finitely generated group `G`:
   `Group.GrowthLE (2 ^ ·) P.growth`;
 - `P.growthRate : ℝ`, the limit of `(P.growth n : ℝ) ^ (1 / n : ℝ)`.
 
-Prove that the limit exists and equals the infimum, by submultiplicativity and Mathlib's
-`Subadditive.tendsto_lim`; that `1 ≤ P.growthRate`, with `P.growthRate ^ n ≤ P.growth n`; and that
-`1 < P.growthRate` iff `G` has exponential growth. Prove that both growth types are invariant
-under quasi-isometry, pass to finitely generated subgroups (polynomial) and from them
-(exponential), and that a group does not have both.
+Prove that the limit exists (`tendsto_growthRate`) and equals the infimum, by submultiplicativity
+and Mathlib's `Subadditive.tendsto_lim`; that `1 ≤ P.growthRate` (`one_le_growthRate`), with
+`P.growthRate ^ n ≤ P.growth n`; and that `1 < P.growthRate` iff `G` has exponential growth
+(`one_lt_growthRate_iff`). Prove that both growth types are invariant under quasi-isometry, pass
+to finitely generated subgroups (polynomial) and from them (exponential), and that a group does
+not have both.
 
-*Needs:* §§1.1–1.2; Mathlib `Subadditive.tendsto_lim`.
+`Suggested.lean` does not declare the two predicates: `one_lt_growthRate_iff` has
+`Group.GrowthLE (2 ^ ·) P.growth` on its right-hand side.
+
+*Needs:* §§1.1–1.2; QuasiIsometries §5.1; Mathlib `Subadditive.tendsto_lim`.
 
 **Checks.**
 
@@ -152,16 +166,25 @@ under quasi-isometry, pass to finitely generated subgroups (polynomial) and from
 
 Prove:
 - for `Multiplicative (Fin d → ℤ)` with its standard family,
-  `(2 * (n / d) + 1) ^ d ≤ growth n ≤ (2 * n + 1) ^ d` (for `d = 0` all three are `1`), so
-  that `GrowthEquiv growth (fun n ↦ (n + 1) ^ d)`;
-- `Group.GrowthEquiv (fun n ↦ (n + 1) ^ d) (fun n ↦ (n + 1) ^ e)` iff `d = e`; hence
-  `Multiplicative (Fin d → ℤ)` and `Multiplicative (Fin e → ℤ)` are quasi-isometric iff `d = e`;
+  `(2 * (n / d) + 1) ^ d ≤ growth n ≤ (2 * n + 1) ^ d` (`growth_freeAbelian`; for `d = 0` all
+  three are `1`), so that `GrowthEquiv growth (fun n ↦ (n + 1) ^ d)`
+  (`growthEquiv_growth_freeAbelian`);
+- `Group.GrowthEquiv (fun n ↦ (n + 1) ^ d) (fun n ↦ (n + 1) ^ e)` iff `d = e`
+  (`growthEquiv_pow_iff`); hence `Multiplicative (Fin d → ℤ)` and `Multiplicative (Fin e → ℤ)`
+  are quasi-isometric iff `d = e`;
 - a finitely generated abelian group has polynomial growth;
 - for `FreeGroup (Fin k)` with the family `FreeGroup.of`,
-  `sphereGrowth n = 2 * k * (2 * k - 1) ^ (n - 1)` for `n ≥ 1`, and `growthRate = 2 * k - 1` for
-  `k ≥ 1`;
+  `sphereGrowth n = 2 * k * (2 * k - 1) ^ (n - 1)` for `n ≥ 1` (`sphereGrowth_freeGroup`), and
+  `growthRate = 2 * k - 1` for `k ≥ 1` (`growthRate_freeGroup`);
 - a group with a subgroup isomorphic to `FreeGroup (Fin 2)` has exponential growth; so
   `FreeGroup (Fin k)`, `k ≥ 2`, is quasi-isometric to no `Multiplicative (Fin d → ℤ)`.
+
+In `Suggested.lean` the standard family of `Multiplicative (Fin d → ℤ)` is a family `P` indexed
+by `Fin d` with `P.val i = Multiplicative.ofAdd (Pi.single i 1)`, and the basis of the free group
+is a family with `P.val = FreeGroup.of`.
+
+The last item, for `d = 1` and `k = 2`, says that `ℤ` and `FreeGroup (Fin 2)` are not
+quasi-isometric; a Check of QuasiIsometries §5.4 points to it.
 
 *Needs:* §§1.2–1.3; QuasiIsometries §§3.1, 5.1; Mathlib `FreeGroup.norm`.
 
@@ -182,7 +205,8 @@ QuasiIsometries §§3.1, 3.3, 3.4, 5.1, 5.2; Mathlib `Finset.add_one_le_card_pow
 Define `P.growthSeries : PowerSeries ℤ` with coefficients `P.sphereGrowth n`. Prove:
 - its constant coefficient is `1`, so it is a unit of `PowerSeries ℤ`;
 - the series with coefficients `P.growth n` is `P.growthSeries * (1 - X)⁻¹`
-  (clayMargalit17, Office Hour 12, Exercise 8);
+  (`mk_growth_mul`, stated after multiplication by `1 - X`; clayMargalit17, Office Hour 12,
+  Exercise 8);
 - `G` is finite iff `P.growthSeries` is a polynomial, and then its value at `1` is `Nat.card G`;
 - for infinite `G`, the radius of convergence of the real power series with these coefficients is
   `1 / P.growthRate`, which lies in `(0, 1]` (clayMargalit17, Office Hour 12, Exercise 6).
@@ -201,14 +225,20 @@ Define `P.growthSeries : PowerSeries ℤ` with coefficients `P.sphereGrowth n`. 
 For `P : Group.Generators G ι` and `Q : Group.Generators H κ` define the families on `G × H` and
 on the free product `Monoid.Coprod G H` indexed by `ι ⊕ κ`. Prove:
 - in `G × H`, `wordLength (g, h) = P.wordLength g + Q.wordLength h`, and the growth series is
-  `P.growthSeries * Q.growthSeries`;
+  `P.growthSeries * Q.growthSeries` (`growthSeries_prod`);
 - in `Monoid.Coprod G H`, the word length of an element is the sum of the word lengths of the
   syllables of its normal form, and the growth series `S` satisfies
-  `S⁻¹ = P.growthSeries⁻¹ + Q.growthSeries⁻¹ - 1` in `PowerSeries ℤ`
+  `S⁻¹ = P.growthSeries⁻¹ + Q.growthSeries⁻¹ - 1` in `PowerSeries ℤ` (`growthSeries_coprod`)
 
 (clayMargalit17, Office Hour 12, Exercises 4 and 5).
 
-*Needs:* §2.1; Mathlib `Monoid.Coprod`, `Monoid.CoprodI.Word`.
+In `Suggested.lean` the family on `G × H` or `Monoid.Coprod G H` is a family `R` with a
+hypothesis on `R.val`, and the second formula is cleared of inverses:
+`S * (S_G + S_H - S_G * S_H) = S_G * S_H`, for `S_G = P.growthSeries` and `S_H = Q.growthSeries`.
+
+*Needs:* §2.1; Mathlib `Monoid.Coprod`, `Monoid.CoprodI.Word`; Tau Ceti
+`Monoid.CoprodI.boolEquivCoprod`, which carries the normal form of the indexed free product to
+`Monoid.Coprod`.
 
 **Checks.**
 
@@ -222,9 +252,9 @@ on the free product `Monoid.Coprod G H` indexed by `ι ⊕ κ`. Prove:
 
 Prove:
 - for `FreeGroup (Fin k)` with the family `FreeGroup.of`,
-  `growthSeries * (1 - (2 k - 1) X) = 1 + X`;
+  `growthSeries * (1 - (2 k - 1) X) = 1 + X` (`growthSeries_freeGroup`);
 - for `Multiplicative (Fin d → ℤ)` with its standard family,
-  `growthSeries * (1 - X) ^ d = (1 + X) ^ d`.
+  `growthSeries * (1 - X) ^ d = (1 + X) ^ d` (`growthSeries_freeAbelian`).
 
 *Needs:* §§1.4, 2.1, 2.2.
 
@@ -234,7 +264,7 @@ Prove:
 
 ### Dependencies
 
-Layer 1; Mathlib `PowerSeries`, `Monoid.Coprod`.
+Layer 1; Mathlib `PowerSeries`, `Monoid.Coprod`; Tau Ceti `Monoid.CoprodI.boolEquivCoprod`.
 
 ## Layer 3: cones, regular languages and rationality
 
@@ -250,7 +280,8 @@ Define `P.cone g = {h | P.wordLength (g * h) = P.wordLength g + P.wordLength h}`
   `P.geodesicLanguage.leftQuotient l` is the set of geodesic words with product in `P.cone g`,
   and for a word that is not geodesic it is empty;
 - hence `(Set.range P.cone).Finite` iff `P.geodesicLanguage.IsRegular`, by Mathlib's
-  Myhill–Nerode theorem (clayMargalit17, Theorem 12.2; neumannShapiro95).
+  Myhill–Nerode theorem (`finite_range_cone_iff`; clayMargalit17, Theorem 12.2;
+  neumannShapiro95).
 
 *Needs:* §1.1; Mathlib `Group.Generators.IsGeodesic`, `Language.leftQuotient`,
 `Language.IsRegular`, `Language.isRegular_iff_finite_range_leftQuotient`.
@@ -268,7 +299,8 @@ Define `P.cone g = {h | P.wordLength (g * h) = P.wordLength g + P.wordLength h}`
 
 For a language `L` over a finite alphabet `A` define `L.growthSeries : PowerSeries ℤ` with
 coefficients the numbers of words of length `n` in `L`. Prove that if `L` is regular, the image of
-`L.growthSeries` in `ℚ⟦X⟧` is rational.
+`L.growthSeries` in `ℚ⟦X⟧` is rational (`isRational_languageGrowthSeries`). In `Suggested.lean`
+the series of `L` is `languageGrowthSeries L`, the name `growthSeries` being that of §2.1.
 
 *Proof sketch.* For a deterministic automaton with state type `σ` accepting `L`, let `M` be the
 `σ × σ` matrix whose `(p, q)` entry is the number of letters taking `p` to `q`. The number of
@@ -290,14 +322,16 @@ polynomials by `det (1 - M X)`, of constant term `1`.
 ### 3.3 Geodesic normal forms
 
 Prove: if a regular language `L` is contained in `P.geodesicLanguage` and `P.wordProd` restricts
-to a bijection from `L` onto `G`, then `P.growthSeries = L.growthSeries`, and the image of
-`P.growthSeries` in `ℚ⟦X⟧` is rational. Apply it to:
+to a bijection from `L` onto `G`, then `P.growthSeries = L.growthSeries`
+(`growthSeries_eq_languageGrowthSeries`, stated without the hypothesis of regularity), and the
+image of `P.growthSeries` in `ℚ⟦X⟧` is rational (`isRational_growthSeries_of_isRegular`). Apply
+it to:
 - free groups with their basis, where `L` is the language of reduced words;
 - `Multiplicative (Fin d → ℤ)` with its standard family, where `L` consists of the words
   `a₁^{n₁} ⋯ a_d^{n_d}`, `nᵢ : ℤ`;
 - free products `Monoid.Coprod G H` of two groups that satisfy the hypothesis.
 
-*Needs:* §§2.1, 3.1, 3.2.
+*Needs:* §§2.1, 2.2, 3.1, 3.2.
 
 **Checks.**
 
@@ -308,10 +342,14 @@ to a bijection from `L` onto `G`, then `P.growthSeries = L.growthSeries`, and th
 ### 3.4 Hyperbolic groups
 
 Prove, for a hyperbolic group `G` and a generating family `P` with finite index type:
-- `(Set.range P.cone).Finite` (Cannon);
+- `(Set.range P.cone).Finite` (`finite_range_cone_of_fourPoint`; Cannon);
 - the language of the geodesic words that are least, in the lexicographic order induced by a
   linear order on `ι × Bool`, among the geodesic words with the same product is regular;
-- hence the image of `P.growthSeries` in `ℚ⟦X⟧` is rational.
+- hence the image of `P.growthSeries` in `ℚ⟦X⟧` is rational
+  (`isRational_growthSeries_of_fourPoint`).
+
+`Suggested.lean` states the first and the third with the hypothesis written out: for some `δ`,
+the four-point inequality for the distances `P.wordLength (g⁻¹ * h)`.
 
 *Proof sketch.* Fix `k` large in terms of the hyperbolicity constant. The cone of `g` is
 determined by the *`k`-tail* of `g`, the set of `h` with `P.wordLength h ≤ k` and
@@ -336,8 +374,9 @@ Layers 1–2; ClassicalArithmeticCompletion §2.26; HyperbolicGroups §§2.2, 4.
 
 ## Downstream consumers
 
-- **QuasiIsometries**: the Check of its §5.4 refers to §1.4 here.
 - **LamplighterGroups** and **ThompsonGroupF**: exponential growth of their groups (§1.3).
+- **RightAngledArtinGroups**: its §4.1 uses the growth series and the product formulas
+  (§§2.1, 2.2).
 - **KestenAmenabilityAndSpectralRadius** and **AmenableGroups**: a group of subexponential growth
   is amenable; the statement belongs with Følner sets and is not made here.
 
@@ -367,8 +406,8 @@ Layers 1–2; ClassicalArithmeticCompletion §2.26; HyperbolicGroups §§2.2, 4.
 
 ### From Mathlib
 
-- `Group.Generators`, `Group.Generators.wordLength`, `Group.Generators.wordLength_mul_le`,
-  `Group.Generators.IsGeodesic`, `Group.Generators.wordProd`
+- `Group.Generators`, `Group.Generators.map`, `Group.Generators.wordLength`,
+  `Group.Generators.wordLength_mul_le`, `Group.Generators.IsGeodesic`, `Group.Generators.wordProd`
   (`Mathlib/GroupTheory/Generators.lean`, `Mathlib/Geometry/Group/WordProd.lean`,
   `Mathlib/Geometry/Group/WordMetric.lean`).
 - `Finset.add_one_le_card_pow` (`Mathlib/Geometry/Group/Growth/LinearLowerBound.lean`).
@@ -378,6 +417,10 @@ Layers 1–2; ClassicalArithmeticCompletion §2.26; HyperbolicGroups §§2.2, 4.
   (`Mathlib/Computability/MyhillNerode.lean`); `Language.IsRegular`, `DFA`
   (`Mathlib/Computability/DFA.lean`).
 - `Monoid.Coprod`, `Monoid.CoprodI.Word`; `FreeGroup.norm`; `Matrix.det`, `Matrix.adjugate`.
+
+### From Tau Ceti
+
+- `Monoid.CoprodI.boolEquivCoprod` (`TauCeti/GroupTheory/CoprodI.lean`).
 
 ### From other roadmaps
 
@@ -397,11 +440,7 @@ Layers 1–2; ClassicalArithmeticCompletion §2.26; HyperbolicGroups §§2.2, 4.
   groups*, Geom. Dedicata 16 (1984), 123–148.
 - **epsteinEtAl92.** D. B. A. Epstein, J. W. Cannon, D. F. Holt, S. V. F. Levy, M. S. Paterson
   and W. P. Thurston, *Word Processing in Groups*, Jones and Bartlett (1992), Chapters 2 and 3.
-- **harpe00.** P. de la Harpe, *Topics in Geometric Group Theory*, University of Chicago Press
-  (2000), Chapters VI and VII.
-- **milnor68.** J. Milnor, *A note on curvature and fundamental group*, J. Differential Geom. 2
-  (1968), 1–7.
 - **neumannShapiro95.** W. D. Neumann and M. Shapiro, *Automatic structures, rational growth, and
   geometrically finite hyperbolic groups*, Invent. Math. 120 (1995), 259–287.
-- **Existing formalization.** Mathlib's `Mathlib/Geometry/Group/Growth` (Y. Dillies): growth of
-  powers of finite sets.
+- **Existing formalization.** Mathlib's `Mathlib/Geometry/Group/Growth` (Y. Dillies, P. Luo and
+  E. Rodriguez): growth of powers of finite sets.
