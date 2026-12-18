@@ -569,8 +569,18 @@ Prove (Kunen (1970); Kanamori, §19; Jech, Chapter 19; Schindler, §10.1):
   proves it for an inner model `M` and an ultrafilter `U ∈ M` that is countably complete in `M`);
 - a measured model is iterable as soon as it is `θ`-iterable for every countable ordinal `θ`;
 - if `(M, κ, U)` is a measured model, `σ : M ↪ₑ[Language.set] N` is an elementary embedding into
-  a transitive class and `(N, σ κ, W)` is an iterable measured model with
-  `X ∈ U ↔ σ X ∈ W` for `X ∈ P_M(κ)`, then `(M, κ, U)` is iterable.
+  a transitive class and `(N, σ κ, W)` is an iterable measured model such that
+  `X ∈ U ↔ σ X ∈ W` for `X ∈ P_M(κ)` and
+  `σ {α < κ | s α ∈ U} = {α < σ κ | (σ s) α ∈ W}` for every function `s ∈ M` from `κ.toZFSet`
+  to `P_M(κ)`, then `(M, κ, U)` is iterable.
+
+Route for the last item. The map `[f] ↦ [σ f]` is an elementary embedding of `Ult(M, U)` into
+`Ult(N, W)` commuting with `σ` and the ultrapower embeddings. The first hypothesis makes it
+well-defined and the second carries both hypotheses to the successor models, where `U'` and `W'`
+are computed from the sets `{α < κ | s α ∈ U}`. Direct limits carry them through limit steps. So
+every model of the iteration of `(M, κ, U)` embeds into the corresponding model of the iteration
+of `(N, σ κ, W)`, and is well-founded. The first hypothesis alone does not determine `σ` on the
+sets `{α < κ | s α ∈ U}`, which the successor ultrafilter uses.
 
 Prove the size statements for the iteration of the universe by a measure `U₀` on `c`
 (Kanamori–Magidor, Theorem 8.9, and the Strong Filters Theorem of §9, p. 149, for the last):
