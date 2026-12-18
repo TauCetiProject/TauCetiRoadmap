@@ -41,13 +41,15 @@ The headline theorems are these.
   is missing from the closed exceptions, the lexicographic step for the tensor complexity does not
   give the alternative that composes, a domination lemma is false without positivity of the
   dominated form, the tensor complexity is complex-valued, and the change of the gluing number
-  under a fibre slip is misstated. Four steps have no complete argument in the literature or here
-  and are targets with routes: the cusped case of the length-spectrum rigidity lemma, two counting
-  steps of the Seifert fibred Lemma Schema, and one case of the count of reflective tori.
-- *Hyperbolic gluing rigidity.* If `(A, S)` and `(B, S)` are pared acylindrical, the pair
-  `(−vol, σ)` of minus the volume and the real length spectrum is strictly larger on one of the
-  doubles `AA`, `BB` than on `AB`, unless `(A, S) = (B, S)` (Calegari–Freedman–Walker, Lemma 5.4
-  and Theorem 5.23).
+  under a fibre slip is misstated. The cusped case of the length-spectrum rigidity lemma, whose
+  published proof treats every arc as orthogeodesic, is proved after adding a theta-function term
+  for the cusp shapes. Two counting steps of the Seifert fibred Lemma Schema have no complete
+  argument in the literature or here and are targets with routes.
+- *Hyperbolic gluing rigidity.* If `(A, S)` and `(B, S)` are pared acylindrical, the complexity
+  made of minus the volume, the number of cusps, theta functions of the cusp shapes and the real
+  length spectrum is strictly larger on one of the doubles `AA`, `BB` than on `AB`, unless
+  `(A, S) = (B, S)` (Calegari–Freedman–Walker, Lemma 5.4 and Theorem 5.23, with the cusp terms
+  added).
 - *Dimension four.* The universal pairing of dimension four, oriented or unoriented, is not
   positive: the two halves of a cork, glued to the rest of an exotic pair of simply connected
   4-manifolds, differ by a nonzero lightlike vector. Consequently unitary TQFTs do not distinguish
@@ -737,14 +739,13 @@ terms `−m'`, `Σ eg`, `o`, `−|e|` of §8.2 (all of them have `m = 1` and `χ
   or over the Klein bottle (below at `o`); for `φ` Anosov it is a Sol manifold with one JSJ torus,
   below at `−m'`; and `φ = I` exactly when `A = B` relative to `S`.
 - `A = B = K̃` with `S = ∂K̃`, the identifications differing by `φ`, with `f₁`, `f₂` the boundary
-  fibre slopes of the fiberings over `D²(2, 2)` and the Möbius band: `AA = BB = M(−2, 0; )` over
-  the Klein bottle (`eg = 2`, `o = 0`, `e = 0`). If `φ(f₁) = ±f₁`, `AB` fibres over
-  `S²(2, 2, 2, 2)`, below at `eg = 0` (when its Euler number vanishes it is `M(−2, 0; )` again and
-  is fibred over the Klein bottle by §8.1; then `φ` extends over `K̃` and `A = B`); if
-  `φ(f₁) = ±f₂`, `AB` fibres over `P²(2, 2)` and is the Hantzsche–Wendt manifold when its Euler
-  number vanishes, below at `eg = 1`; if `φ(f₂) = ±f₂`, `AB` fibres over the Klein bottle, below at
-  `−|e|` unless `e = 0`, when `φ` extends over `K̃`; otherwise `AB` has one JSJ torus, below at
-  `−m'`.
+  fibre slopes of the fiberings over `D²(2, 2)` and the Möbius band: `AA = BB = M(−2, 0; )` over the
+  Klein bottle (`eg = 2`, `o = 0`, `e = 0`). If `φ(f₁) = ±f₁`, `AB` fibres over `S²(2, 2, 2, 2)`,
+  below at `eg = 0` (when its Euler number vanishes it is `M(−2, 0; )` again and is fibred over the
+  Klein bottle by §8.1; then `φ` extends over `K̃` and `A = B`); if `φ(f₁) = ±f₂` or `φ(f₂) = ±f₁`,
+  `AB` fibres over `P²(2, 2)` and is the Hantzsche–Wendt manifold when its Euler number vanishes,
+  below at `eg = 1`; if `φ(f₂) = ±f₂`, `AB` fibres over the Klein bottle, below at `−|e|` unless `e
+  = 0`, when `φ` extends over `K̃`; otherwise `AB` has one JSJ torus, below at `−m'`.
 
 Gluings of these with further pieces are not Euclidean. *(Proof not in the
 literature: the Euclidean comparisons with the Hantzsche–Wendt manifold and the identification of
@@ -785,19 +786,35 @@ doubles fails: `c_S` is invariant under orientation reversal and under fibre sli
 torus `T` disjoint from `S` by maps related by the reflection, `c_CS(X̄) = c_CS(X)`, `AB` contains
 `X` twice where `AA` contains `X ⊔ X̄`, and all three values of `c_S` agree. Both ambiguities, the
 orientation of free pieces and fibre slips, are left to the assembly complexity
-(Calegari–Freedman–Walker, §6). The proof also leaves two steps to be written:
+(Calegari–Freedman–Walker, §6). The proof also leaves two steps to be written, each a target here
+with no complete argument:
 
-- that the terms `m` and `−m'` are maximized exactly when the lower terms are;
-- that the number of glued annuli in `AB` is at most the larger of the numbers in the doubles when
-  annuli from `A` and from `B` interleave. Route: with `a_A`, `a_B` the numbers of vertical
-  annuli of `A` and `B` on `S`, a double has one crossing torus per annulus, an annulus closing up
-  with its mirror image, so `a_A` and `a_B` crossing tori; a crossing torus of `AB` alternates
-  between annuli of `A` and of `B`, so `AB` has at most `min(a_A, a_B)`, with equality with the
-  maximum only if `a_A = a_B` and every torus uses one annulus from each side. What remains to be
-  argued is that this pairing of annuli is compatible with the comparisons of the lower terms.
+- *the torus counts* `m` *and* `m'`. The Lemma Schema needs `m(AB) ≤ (m(AA) + m(BB))/2`, with
+  equality with the maximum only if `m(AA) = m(BB)`, and the same for `−m'` when the values of `m`
+  agree. Route: put a maximal family of disjoint non-parallel incompressible tori of `AB` in
+  minimal position with `S`, with `t_A`, `t_B` tori inside `A`, `B` and `c` tori crossing `S`,
+  each crossing torus meeting `A` in annuli; doubling the tori and annuli on the side of `A`
+  gives `2t_A` tori and at least `c` crossing tori in `AA`, and likewise in `BB`, so that
+  `2m(AB) ≤ m(AA) + m(BB)` once the doubled tori are shown to be pairwise non-parallel. They can
+  be parallel, through torus components of `S` and through product `I`-bundles of `A_I` whose
+  two frontier annuli double to parallel tori, so the count has to be made by parallelism classes,
+  and the inequality for classes is the open point;
+- *the glued annuli in the* `Σ −χ°` *term* (Calegari–Freedman–Walker, (4.3.1)). The step is
+  taken after the equalities `S ∩ A_I = S ∩ B_I` and `S ∩ A_F = S ∩ B_F`, with fibres, which the
+  `χ°` and Euler genus terms give. Route: count the vertical annuli of `A_F` and `B_F` on `S` by
+  parallelism classes in the doubles; form the overlap graph on the annulus components of
+  `S ∩ A_F` and `S ∩ B_F`, joined when they meet; show that its components are single edges,
+  since a gap annulus between two overlaps would lie in an `I`-bundle over an annulus with
+  frontier parallel to frontier annuli of `B_F`, against the frontier property of `Σ_CFW`
+  (CharacteristicSubmanifoldsOfThreeManifolds §6.4); then the number of glued annuli in `AB` is
+  at most the average of those of the doubles, with equality only if the annuli are paired. The
+  count by crossing tori alone does not suffice: a product `I`-bundle `P_A ≅ annulus × I` in
+  `A_I` doubles to `T² × I` with two parallel frontier annuli, one torus, while glued to a solid
+  torus of `B_F` winding `p ≥ 2` times it gives a cable space with two non-parallel crossing tori;
+  in that configuration `S ∩ A_I ≠ S ∩ B_I`, and the earlier term already puts `AB` below.
 
 *(Proof not in the literature: the statement as corrected, the Euler genus and orientability
-terms, and these two steps.)*
+terms; and these two steps, which are open.)*
 
 *Needs:* §§1.3, 8.1–8.3; CharacteristicSubmanifoldsOfThreeManifolds §§3.2, 6.4, 6.6;
 SeifertFiberedSpaces §§1.2, 3.1–3.4.
@@ -809,58 +826,86 @@ SeifertFiberedSpaces §§1.2, 3.1–3.4.
 
 ## Layer 9: hyperbolic complexity
 
-### 9.1 Gluing rigidity by the real length spectrum
+### 9.1 Gluing rigidity by cusp shapes and the real length spectrum
 
 Use the real length spectrum `σ(M)` of a finite-volume hyperbolic 3-manifold and its order
 (GeometricConvergenceOfHyperbolicManifolds §5.2, unoriented and primitive or not; the manifold with
-shorter geodesics is larger). Prove (Calegari–Freedman–Walker, Lemma 5.4): if `(A, S)`, `(B, S)`
-are compact with interiors carrying finite-volume hyperbolic structures with totally geodesic
-boundary `S`, and the two structures on `S` are isometric by an isometry isotopic to the identity,
-then `σ(AB) < max(σ(AA), σ(BB))` or `(A, S) = (B, S)`.
+shorter geodesics is larger). For a cusp `C` with lattice `Λ ⊂ ℂ` of translations of a horosphere,
+let `Θ(C) = Σ_{λ ∈ Λ} exp(−π|λ|²/covol(Λ))`, invariant under scaling and reflection and so
+intrinsic to the cusp. Write `θ(t) = Σ_{a ∈ ℤ} e^{−πa²t}` and `g(y) = θ(y)θ(1/y) = √y θ(y)²`, the
+value of `Θ` on the rectangular lattice `⟨1, iy⟩`.
 
-Route in the closed case (no annular cusps, GeometricConvergenceOfHyperbolicManifolds §5.3):
-induction over the lengths `ℓ₁ < ℓ₂ < …` of `σ(AB)`. The closed geodesics of `AB` of length `ℓ_p`
-are those inside `A` or `B`, those in `S`, and those crossing `S` in `2m` points, cut into
-orthogeodesic arcs (§5.3 items 3 and 6); the doubles count the doubled orthogeodesics of length
-`ℓ_p/2` exactly (item 3), and in `AB` an arc of `A` and an arc of `B` close up to a geodesic of
-real complex length only if their endpoints and holonomies match, which gives Calegari–Freedman–
-Walker's inequality (5.2.4). Equality at every length extends the isometry of `S` over the
-neighbourhoods `N_p^A → N_p^B` spanned by the arcs, and for `p` large `π₁(N_p^A) → π₁(A)` is onto,
-so the isometry extends to `A → B`.
+Prove (Calegari–Freedman–Walker, Lemma 5.4, with the cusp term added): if `(A, S)`, `(B, S)` are
+compact with interiors carrying finite-volume hyperbolic structures with totally geodesic boundary
+`S`, and the two structures on `S` are isometric by an isometry isotopic to the identity, then
+`(κ, desc{Θ(C)}, σ)`, with `κ` the number of cusps and the list over the cusps `C`, is strictly
+smaller on `AB` than on one of `AA`, `BB`, or `(A, S) = (B, S)`. Route:
 
-With annular cusps (`S` of finite type) the surjectivity step survives: `π₁(A)` is still generated
-by `π₁(S)` and the classes of orthogeodesics, since two boundary planes asymptotic at a cusp are
-joined through a third boundary plane disjoint from both. What fails is the counting inequality
-(5.2.4): a closed geodesic may contain cusp-crossing arcs, which have no orthogeodesic
-representative (§5.3 items 2, 5, 6), and Calegari–Freedman–Walker, who state that the lemma
-"applies directly" to the cusped case, treat every arc as orthogeodesic. The target is (5.2.4) for
-closed geodesics with cusp-crossing arcs. Route: for an annular cusp of `A` and the corresponding
-one of `B`, the cusp torus of `AB` has shape `(w_A + w_B) + i(r_A − r_B)` relative to the common
-horocycle direction, where `w` is the width and `r` the shear of the annular cusp relative to the
-horocycles of `S`, while those of `AA` and `BB` have shapes `2w_A` and `2w_B`; decompose a closed
-geodesic of `AB` into orthogeodesic arcs and cusp-crossing arcs, bound the contribution of the
-cusp-crossing arcs by §5.3 item 5, and compare the counts length by length as in the closed case,
-the cusp-crossing arcs of `AB` closing up only when the widths and shears match. Volume does not
-help here, since `S` is totally geodesic for every `w` and `r`, and the shape of the cusp torus
-alone does not see the shear when the widths are large. *(Proof not in the literature; whether this
-route closes is open.)*
+- *the number of cusps*: each annular cusp of `A` joins two cusps of `S`, and so does each one of
+  `B`; the cusps of `AB` are the other cusps of `A` and of `B` and one cusp for each cycle of the
+  graph on the cusps of `S` whose edges are the annular cusps of both sides, while a double has one
+  cusp per annular cusp. So `κ(AB)` is at most the average of `κ(AA)` and `κ(BB)`, with equality
+  with their maximum only if `A` and `B` pair the cusps of `S` in the same way, so that every
+  transverse cusp of `AB` is formed from one annular cusp of each side;
+- *the annular cusps*: put an annular cusp of `A` at `∞` with parabolic `x ↦ x + 1`; the cusp
+  region is a strip `0 ≤ y ≤ h_A` between two vertical boundary planes, lifts of cusps of `S`, and
+  since the isometry of `S` fixes the parabolic, the height `h_A` and the offset `r_A` (modulo `1`)
+  of the gluing are invariants of `(A, S)`. The double has the rectangular lattice
+  `⟨1, 2ih_A⟩`, two reflections in parallel planes composing to a translation, and `AB` has
+  `⟨1, s + i(h_A + h_B)⟩` with `s ≡ r_A − r_B (mod 1)` once the pairings agree;
+- *equal heights*: by Poisson summation in `x`,
+  `Θ(⟨1, s + iH⟩) = √H Σ_{k, n} e^{−πH(k² + n²)} cos(2πnks)`, at most the value `g(H)` at `s = 0`,
+  with equality only for `s ∈ ℤ` (the term `k = n = 1`); so for `h_A = h_B`, `Θ(AB) < Θ(AA)` unless
+  `r_A ≡ r_B`;
+- *different heights*: `Θ(AB) ≤ g(h_A + h_B)`, and `g` is strictly decreasing on `(0, 1]` and
+  strictly increasing on `[1, ∞)`, so `g(h_A + h_B) < max(g(2h_A), g(2h_B))` for `h_A ≠ h_B`. The
+  monotonicity: `d log g / du = φ(e^u) − φ(e^{−u})` for `y = e^u` and `φ(s) = sθ'(s)/θ(s)`, which is
+  strictly increasing on `(0, ∞)` (Faulhuber–Steinerberger, *Optimal Gabor frame bounds for
+  separable lattices and estimates for Jacobi theta functions*, Theorem 4.1, with their `θ₃ = θ`);
+- *the cusp term*: the transverse cusps are paired terms and the other cusps of the pieces free
+  terms of the lexicographic comparison lemma (§1.3), so either the list of `AB` is strictly below,
+  or every transverse cusp has `h_A = h_B` and `r_A ≡ r_B`, and the identity of `S` extends to an
+  isometry `N₀^A → N₀^B` of neighbourhoods of `S` together with the annular cusps;
+- *the induction*: Calegari–Freedman–Walker's induction over the lengths `ℓ₁ < ℓ₂ < …` of `σ(AB)`,
+  with base `N₀` and neighbourhoods `N_p^A → N_p^B` spanned by arcs, run with this dichotomy for an
+  arc of a closed geodesic in `A` with endpoints on `S`: its lift joins two boundary planes of the
+  universal cover that are either asymptotic, sharing a parabolic fixed point, when the arc is
+  homotopic relative to `S` into a cusp neighbourhood and so into every `N_p`, or ultraparallel,
+  when its class has a unique, strictly shortest orthogeodesic
+  (GeometricConvergenceOfHyperbolicManifolds §5.3 items 3 and 6), in `N_{p−1}` by induction if
+  shorter than `ℓ_p/2`. With "short arc" read as "arc homotopic into `N_{p−1}`", the case split of
+  the proof (all arcs of `A` in `N_{p−1}`, all arcs of `B` in `N_{p−1}`, or one orthogeodesic arc of
+  length `ℓ_p/2` on each side) and its inequalities (5.2.3)–(5.2.4) hold as written, and
+  cusp-crossing arcs never need an orthogeodesic representative;
+- *the end*: `π₁(A)` is generated by `π₁(S)` and the classes of orthogeodesics, two boundary planes
+  asymptotic at a cusp being joined through a third boundary plane disjoint from both, so for `p`
+  large `π₁(N_p^A) → π₁(A)` is onto and the isometry extends to `A → B`.
 
-*Needs:* GeometricConvergenceOfHyperbolicManifolds §§5.2, 5.3;
+Calegari–Freedman–Walker state Lemma 5.4 for `σ` alone and say that it "applies directly" to the
+cusped case; their argument treats every arc as orthogeodesic. Whether `σ` alone suffices with
+cusps is not decided here; the cusp term makes the induction start. *(Proof not in the literature:
+the cusp term, the arc dichotomy and the modified lemma.)*
+
+*Needs:* §1.3; GeometricConvergenceOfHyperbolicManifolds §§5.2, 5.3;
 GeometrizationAndItsConsequences §§5.2–5.3; GeometricTopology §§7.2, 7.3.
 
 **Checks.**
-- *`B = A`.* All three spectra coincide, as they must.
-- *Short cusp-crossing arcs.* By §5.3's Check on annular cusps, arcs crossing an annular cusp at
-  height `t` have length `2 arsinh(1/(2t)) → 0`, so no lower bound on arc lengths holds in the
-  cusped case: the induction must use §5.3 item 5 instead.
+- *`B = A`.* All three spectra and cusp lists coincide, as they must.
+- *The square is the minimum.* `g(y) = g(1/y)` by the Jacobi identity `θ(1/y) = √y θ(y)`, so the
+  rectangular lattices `⟨1, iy⟩` and `⟨1, i/y⟩` have the same `Θ`, and `g` has its only critical
+  point at `y = 1`.
+- *The shear is seen at every height.* For `h_A = h_B = h` the deficit
+  `√H Σ e^{−πH(k² + n²)}(1 − cos 2πnks)` with `H = 2h` is positive for `s ∉ ℤ`, exponentially small
+  in `H` but nonzero.
 
 ### 9.2 The complexity `c_h`
 
-Define `c_ch(M) = (−vol(M), σ(M))` for a connected finite-volume hyperbolic 3-manifold, and for a
-closed irreducible 3-manifold `M` with hyperbolic JSJ pieces `M_1, …, M_k`,
-`c_h(M) = (k, desc{c_ch(M_i)})` (Calegari–Freedman–Walker, Definitions 5.21–5.22, with the count
-`k` added). Prove (Calegari–Freedman–Walker, Theorem 5.23): for a surface `S` of finite type each
-of whose components has negative Euler characteristic, and distinct pared pairs `(A, S)`, `(B, S)`
+Define `c_ch(M) = (−vol(M), κ(M), desc{Θ(C)}, σ(M))` for a connected finite-volume hyperbolic
+3-manifold, the list over its cusps (§9.1), and for a closed irreducible 3-manifold `M` with
+hyperbolic JSJ pieces `M_1, …, M_q`, `c_h(M) = (q, desc{c_ch(M_i)})` (Calegari–Freedman–Walker,
+Definitions 5.21–5.22, with the cusp list and the count `q` added). Prove
+(Calegari–Freedman–Walker, Theorem 5.23): for a surface `S` of finite type each of whose
+components has negative Euler characteristic, and distinct pared pairs `(A, S)`, `(B, S)`
 (Conventions 6; pared acylindrical, every component of `A` and `B` meeting `S`),
 `desc{c_ch(AB_i)} < max(desc{c_ch(AA_i)}, desc{c_ch(BB_i)})` over the components. Route:
 `vol(AB) ≥ min(vol(AA), vol(BB))`, with equality only if the three volumes agree and `S` is
@@ -877,7 +922,9 @@ Calegari–Freedman–Walker state Theorem 5.23 for `S` without sphere or torus 
 Prove the Lemma Schema for `c_h` used in the prime complexity: for `(A, S)`, `(B, S)` with `A`,
 `B` irreducible and `S` incompressible, such that `c_S(AB) = c_S(AA) = c_S(BB)` and
 `S ∩ A_S = S ∩ B_S` (§8.4), either `c_h(AB) < max(c_h(AA), c_h(BB))`, or the three values agree
-and `A_C = B_C` relative to `S_C`, with `S_C = S ∩ A_C` (Conventions 7). Route:
+and `A_C = B_C` relative to `S_C`, with `S_C = S ∩ A_C = S ∩ B_C` (Conventions 7). The hypothesis
+`S ∩ A_S = S ∩ B_S` excludes Calegari–Freedman–Walker's case of an `I`-bundle of `A` glued to a
+component of `B_C`. Route:
 
 - a component of `A_C` is pared acylindrical relative to `S_C`, its frontier annuli being annular
   cusps (ScalarCurvatureAndHyperbolicVolume §8.5); the hyperbolic pieces of `AA` meeting `S` are
@@ -885,18 +932,18 @@ and `A_C = B_C` relative to `S_C`, with `S_C = S ∩ A_C` (Conventions 7). Route
   those of `AB` are glued from components of `A_C` and of `B_C` along components of `S_C`, several
   components on one side possibly merging into one piece;
 - counting: with `f_A`, `f_B` the numbers of hyperbolic pieces of `A`, `B` disjoint from `S`, and
-  `a`, `b` the numbers of components of `A_C`, `B_C`, `AA` and `BB` have `2f_A + a` and `2f_B + b`
-  hyperbolic pieces, and `AB` has `f_A + f_B + k`, with `k` the number of components of the
-  bipartite graph on the components of `A_C` and `B_C` joined along `S_C`; each component of that
-  graph contains a vertex of each side, so `k ≤ min(a, b)`, and the count of `AB` is at most the
-  average of the counts of the doubles, with equality with their maximum only if `a = b = k`, that
-  is, the components of `A_C` and `B_C` are paired bijectively;
+  `a`, `b` the numbers of components of `A_C`, `B_C` meeting `S`, `AA` and `BB` have `2f_A + a` and
+  `2f_B + b` hyperbolic pieces, and `AB` has `f_A + f_B + j`, with `j` the number of components of
+  the bipartite graph on the components of `A_C` and `B_C` meeting `S`, joined along `S_C`; each
+  component of that graph contains a vertex of each side, so `j ≤ min(a, b)`, and the count of
+  `AB` is at most the average of the counts of the doubles, with equality with their maximum only
+  if `a = b = j`, that is, the components of `A_C` and `B_C` are paired bijectively;
 - when they are paired, the free pieces enter as free terms and the paired pieces as paired
   terms of the lexicographic comparison lemma (§1.3), with Theorem 5.23 for each pair, so either
   the second term is strictly below or the paired components of `A_C` and `B_C` agree relative to
   `S_C`.
 
-*(Proof not in the literature: the count `k` and this Lemma Schema, which Calegari–Freedman–Walker
+*(Proof not in the literature: the count `q` and this Lemma Schema, which Calegari–Freedman–Walker
 use without statement.)*
 
 *Needs:* §§1.3, 8.4, 9.1; ScalarCurvatureAndHyperbolicVolume §§7.5, 8.5, 8.8;
@@ -907,7 +954,7 @@ GeometrizationAndItsConsequences §§5.2, 5.3; CharacteristicSubmanifoldsOfThree
   `2 vol(AB) = vol(AA) + vol(BB)` with `vol(AA) ≠ vol(BB)`, and `−vol(AB)` is strictly below the
   larger of `−vol(AA)`, `−vol(BB)`.
 - *Merging.* If `A_C` has two components meeting the same component of `B_C`, `AB` has one
-  hyperbolic piece where `AA` has two, and the count `k` puts `AB` below.
+  hyperbolic piece where `AA` has two, and the count puts `AB` below.
 
 ## Layer 10: tensors for JSJ pieces
 
@@ -1027,8 +1074,10 @@ say that `gn` changes by exactly the integer of Lemma 6.16; the factor `−L` is
 *Needs:* §11.1; SeifertFiberedSpaces §5.5.
 
 **Checks.**
-- *Half integers.* When the convex function `g(k) = |(b + kf) ∩ f'|` is minimized at two
-  consecutive integers, the marking is `{−1/2, 1/2}`, so `gn ∈ ℤ[1/2]`.
+- *Half integers.* When the strictly convex quadratic `k ↦ Φ_j(∂_j b + k f_j)` of the marking
+  (for a Seifert neighbour `Φ_j(x) = (x · f')²`, for a hyperbolic one the normalized squared
+  length of the cusp) is minimized at two consecutive integers `k`, `k + 1`, then
+  `ν_j = −(k + 1/2)` is a half-integer, so `gn ∈ ℤ[1/2]`.
 
 ### 11.3 Suitable tensors and domination
 
@@ -1036,17 +1085,26 @@ Call a Hermitian form `O` *dominant* over `O'` when `O − O'` is positive defin
 (Calegari–Freedman–Walker, Definition 6.19). Define *suitable* tensors `T_{X, gn}` (Definition
 6.20): the symmetry and property P of `T̂_X`, generic and distinct for distinct `gn`, and `T_{X, 0}`
 dominating `T_{X, n}` for `n ≠ 0` after contraction with any horizontal inputs; prove they exist, by
-`T_{X, n} = θ(n) T̂_X` for `θ` with a strict maximum at `0` followed by a generic block-positive
-perturbation. Prove (Lemma 6.21) that the form `H` contracted from the `T_{X_i, 0}` dominates every
-form `H'` obtained by replacing some `T_{X_i, 0}` by `T_{X_i, n_i}`, `n_i ≠ 0`. Pin the
-coefficients: the perturbations are taken in the ordered field `K = ℝ(x)` of real rational functions
-ordered at `0⁺` (`x` positive and smaller than every positive real), tensors have entries in `K(i)`,
-and Hermitian forms, positivity and domination are over `K`; Sylvester's criterion holds over
-`K` (§4.2) and the genericity lemma over any field of characteristic zero (§4.1), so every later
-statement about `c_t^m` is read with values in `K`, a linearly ordered set. The perturbation must
-keep the dominated forms positive semidefinite on `Y` (§10.3) for the corrected Lemma 6.22 below;
-take it inside the open cone of block-positive tensors, whose contractions are of the form `T̃†T̃`.
-*(Proof not in the literature: the existence of such perturbations for all pieces at once.)*
+`T_{X, n} = w(n) T̂_X` for a weight `w` with `w(0) − w(n) ≥ δ > 0` for all `n ≠ 0` (for example
+`w(n) = 1/(1 + |n|)`), followed by a generic block-positive perturbation. Prove (Lemma 6.21) that
+the form `H` contracted from the `T_{X_i, 0}` dominates every form `H'` obtained by replacing some
+`T_{X_i, 0}` by `T_{X_i, n_i}`, `n_i ≠ 0`. Pin the coefficients: the perturbations are taken in the
+ordered field `K = ℝ(x)` of real rational functions ordered at `0⁺` (`x` positive and smaller than
+every positive real), tensors have entries in `K(i)`, and Hermitian forms, positivity and domination
+are over `K`; Sylvester's criterion holds over `K` (§4.2) and the genericity lemma over any field of
+characteristic zero (§4.1), so every later statement about `c_t^m` is read with values in `K`, a
+linearly ordered set.
+
+The perturbation must preserve, uniformly in the horizontal inputs and in `n`, both the strict
+block positivity of the tensors, which keeps the dominated forms positive semidefinite on `Y`
+(§10.3) for the corrected Lemma 6.22 below, and the domination of `T_{X, n}` by `T_{X, 0}`.
+Route: both are strict inequalities with real margins. The contractions are multilinear in the
+horizontal inputs, so it suffices to take the inputs in the compact simplex of unit vectors of the
+cone `V_m^+`, where the unperturbed block positivity has a real positive margin by compactness and
+the domination has margin at least `δ` times that of `T̂_X`; a perturbation `x · E`, with `E`
+generic and bounded on the simplex, changes the forms by `x` times a form bounded by a real
+constant, which does not affect a strict inequality with real margin, `x` being infinitesimal.
+*(Proof not in the literature: this uniformity argument.)*
 
 Prove Calegari–Freedman–Walker's Lemma 6.22 in the corrected form: if `O` dominates `O'` and
 `O'` is positive semidefinite, then for all nonzero `x`, `y`,
@@ -1079,12 +1137,23 @@ piece in `R_v = {[[±1, 0], [2k, ∓1]]}`. A reflection `P` on one side is carri
 gluing twisted by `U_n = [[1, n], [0, 1]]` to `Q = U_n P U_n⁻¹`. For `P = diag(1, −1)`,
 `Q = [[1, −2n], [0, −1]]`, in `R_h ∪ R_v` only for `n = 0`; for `P = [[1, 0], [2k, −1]]`,
 `Q = [[1 + 2kn, −2n − 2kn²], [2k, −1 − 2kn]]`, in `R_h` only for `n = 0` and in `R_v` for `n = 0`
-and for `kn = −1`. Exclude the case `kn = −1` between two vertically fibred pieces, using that
-the integer `k` of the reflections of a piece is fixed by its Seifert invariants relative to the
-section. Next to a horizontally fibred piece every regluing is a fibre slip. *(Proof not in the
-literature: the exclusion of `kn = −1`.)*
+and for `kn = −1`, when `Q = [[−1, 0], [2k, 1]]` (`(k, n) = (±1, ∓1)`). That case
+needs vertically fibred pieces on both sides of the torus, which does not occur (Calegari–
+Freedman–Walker, proof of Lemma 6.25: "a vertical JSJ torus can bound a VSF piece on at most one
+side in AA, and therefore also in AB"). In `AA` the reflection restricts to `diag(1, −1)` on `T`,
+with `e₁` the direction of `T ∩ S`, and extends over both adjacent pieces `X`, `X'`; their
+fiberings are unique (§8.1), so it carries each fibre `f`, `f'` to `±` itself; a vertical fibre
+meets `e₁` once, so `f = (a, ±1)`, and `±f = diag(1, −1)f` forces `a = 0`; likewise for `f'`, so
+`f = ±f'` and `X ∪_T X'` is Seifert fibred, against `T` being a JSJ torus. The vertical JSJ tori
+of the middle thirds of `AB` and `AA` correspond, with the same adjacent pieces and the same
+vertical or horizontal fiberings: the components of `A_S`, `B_S` meeting `S` correspond (§8.4) and
+`A_C = B_C` relative to `S_C` (§9.2), and the middle thirds are built from these pieces. So no
+vertical JSJ torus of `AB` has vertically fibred pieces on both sides either. Next to a
+horizontally fibred piece every regluing is a fibre slip. *(Proof not in the literature: the
+computation of the case `kn = −1`, which Calegari–Freedman–Walker's statement of the solutions
+omits, and the deduction that the vertical JSJ tori of the middle thirds correspond.)*
 
-*Needs:* §§8.4, 9.2, 11.1; CharacteristicSubmanifoldsOfThreeManifolds §6.6.
+*Needs:* §§8.1, 8.4, 9.2, 11.1; CharacteristicSubmanifoldsOfThreeManifolds §6.6.
 
 **Checks.**
 - *Two fixed circles.* An orientation-reversing involution of `T²` fixes zero, one or two
@@ -1148,12 +1217,16 @@ Deduce:
 - with §2.2: for distinct `(A, S)`, `(B, S)` there is no lightlike vector `A − B`, and every
   nonzero `v ∈ M(S)` has `⟨v, v⟩_S ≠ 0`.
 
-The proof of Theorem A rests on four steps that have neither a published argument nor a complete
-one here, and which are targets with routes: the cusped case of Calegari–Freedman–Walker's Lemma
-5.4 (§9.1), needed because the pieces of `A_C` have annular cusps and §9.2 applies Theorem 5.23 to
-them; the two counting steps of the Lemma Schema for `c_S` (§8.4); and the exclusion of the
-twists with `kn = −1` in Lemma 6.25 (§12.1). The other steps marked *(proof not in the
-literature)* in Layers 7–12 have routes that this roadmap specifies.
+The proof of Theorem A rests on two steps that have neither a published argument nor a complete
+one here, and which are targets with routes: the two counting steps of the Lemma Schema for `c_S`
+(§8.4), the averaging inequality for the torus counts `m`, `m'` by parallelism classes, and the
+count of glued annuli in the `Σ −χ°` term. The steps marked *(proof not in the literature)* in
+Layers 7–12 that are argued here, and on which Theorem A also rests, are these: the term `c_κ` and
+the order of the steps of §7.2; the Euler genus and orientability terms and the Euclidean cases
+(§§8.2–8.3); the cusp term `Θ`, the arc dichotomy and the modified Lemma 5.4 (§9.1), with the
+monotonicity of `g` from Faulhuber–Steinerberger; the count `q` and the Lemma Schema for `c_h`
+(§9.2); the pairwise weighting of §10.2; the uniform perturbation of §11.3; the correspondence of
+vertical JSJ tori in §12.1; and the equality branch and real part of §12.2.
 
 Theorem A does not say that some unitary TQFT separates `A` and `B`
 (Freedman–Kitaev–Nayak–Slingerland–Walker–Wang, Problem 1a); that question is not a target here.
@@ -1555,6 +1628,9 @@ complex), §5.2 (the Whitney trick with fundamental group), §5.3 (handle tradin
 - C. T. C. Wall, *Diffeomorphisms of 4-manifolds*, J. London Math. Soc. 39 (1964), 131–140.
 - M. H. Freedman and F. Quinn, *Topology of 4-manifolds*, Princeton University Press (1990).
 - A. Hatcher, *Notes on basic 3-manifold topology*, 2007, Theorem 2.3.
+- M. Faulhuber and S. Steinerberger, *Optimal Gabor frame bounds for separable lattices and
+  estimates for Jacobi theta functions*, J. Math. Anal. Appl. 445 (2017), 407–422; arXiv:1601.02972
+  (Theorem 4.1: `sθ₃'(s)/θ₃(s)` is strictly increasing on `(0, ∞)`).
 - F. Laudenbach, *Topologie de la dimension trois: homotopie et isotopie*, Astérisque 12 (1974).
 - J. Hempel, *Residual finiteness for 3-manifolds*, in *Combinatorial group theory and topology*,
   Ann. of Math. Stud. 111 (1987), 379–396.
