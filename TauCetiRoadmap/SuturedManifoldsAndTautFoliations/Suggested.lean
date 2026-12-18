@@ -75,7 +75,7 @@ def chiMinus (R : EmbeddedRepresentative c) : ℕ :=
 
 end EmbeddedRepresentative
 
-/-- A **singular representative** of `c ∈ H₂(Y; ℤ)` (§6.1): finitely many closed connected
+/-- A **singular representative** of `c ∈ H₂(Y; ℤ)` (§7.1): finitely many closed connected
 oriented surfaces with arbitrary continuous maps to `Y`, the sum of whose image fundamental classes
 is `c`. -/
 structure SingularRepresentative {Y : Type} [TopologicalSpace Y] (c : secondHomology Y) where
@@ -133,14 +133,17 @@ variable {M : Type} [TopologicalSpace M] [T2Space M]
 /-! ## Layer 5: Gabai's construction -/
 
 /-- §5.3, **Gabai's theorem**, closed form (Gabai, *Foliations and the topology of 3-manifolds*,
-Theorem 5.5): on a closed orientable irreducible `3`-manifold, an embedded representative of a
-nonzero class that realizes the Thurston norm of its class, whose components all have negative
-Euler characteristic and no nonempty union of whose components is null-homologous, is a union
-of leaves of a smooth taut codimension-one foliation. Smoothness uses that no component is a
-torus. -/
+Theorem 5.5): on a closed orientable irreducible `3`-manifold, a smoothly embedded representative
+of a nonzero class that realizes the Thurston norm of its class, whose components all have
+negative Euler characteristic and no nonempty union of whose components is null-homologous, is a
+union of leaves of a smooth taut codimension-one foliation. Smoothness of the embedding is needed:
+a wildly embedded surface is a leaf of no foliation. Smoothness of the foliation uses that no
+component is a torus. The norm in `hR` is over topological embeddings, which is at most the norm
+over smooth ones, so `R` is norm-minimizing among smooth representatives too. -/
 theorem exists_taut_foliation_of_norm_minimizing [IsManifold (𝓡 3) (∞ + 1) M]
     (hM : IsSphereBoundsBall M) {c : secondHomology M} (hc : c ≠ 0)
-    (R : EmbeddedRepresentative c)
+    (R : EmbeddedRepresentative c) [∀ i, IsManifold (𝓡 2) ∞ (R.carrier i)]
+    (hsmooth : ∀ i, Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (R.toFun i))
     (hR : (R.chiMinus : ℕ∞) = thurstonNorm c) (hneg : ∀ i, eulerChar (R.carrier i) < 0)
     (hsub : ∀ T : Finset (Fin R.n), T.Nonempty →
       ∑ i ∈ T, (R.orientation i).mapFundamentalClass finrank_euclideanSpace_fin (R.toFun i) ≠
@@ -148,9 +151,9 @@ theorem exists_taut_foliation_of_norm_minimizing [IsManifold (𝓡 3) (∞ + 1) 
     ∃ F : Foliation (𝓡 3) ∞ M 2, F.Taut ∧ ∀ i s, F.leaf (R.toFun i s) = range (R.toFun i) := by
   sorry
 
-/-! ## Layer 6: consequences of the construction -/
+/-! ## Layer 7: consequences of the construction -/
 
-/-- §6.1, **the singular norm equals the Thurston norm** (Gabai, *Foliations and the topology of
+/-- §7.1, **the singular norm equals the Thurston norm** (Gabai, *Foliations and the topology of
 3-manifolds*, Corollary 6.18), in integral form: on a closed orientable `3`-manifold, if `n ≥ 1`
 and a singular representative of `n c` has `χ₋ = k`, then `n x(c) ≤ k`. The reverse inequality is
 trivial, an embedded representative being a singular one. -/
@@ -161,16 +164,16 @@ theorem nsmul_thurstonNorm_le_chiMinus {c : secondHomology M} {n : ℕ} (hn : 1 
 
 end Closed
 
-/-- §6.5, **Gabai's theorem on the zero-surgery** (Gabai, *Foliations and the topology of
-3-manifolds III*, Corollary 8.3), the pinned proposition: a generator of `H₂(S³₀(K); ℤ)` has minimal
-genus the Seifert genus of `K`. Property R is its consequence (GeometricTopology §5.3's
-`property_R`). -/
+/-- §7.5, **Gabai's theorem on the zero-surgery** (Gabai, *Foliations and the topology of
+3-manifolds III*, Corollary 8.3, which is Corollary 5 of its introduction), the pinned
+proposition: a generator of `H₂(S³₀(K); ℤ)` has minimal genus the Seifert genus of `K`. Property R
+is its consequence (GeometricTopology §5.3's `property_R`). -/
 theorem gabaiZeroSurgeryGenusTheorem : GabaiZeroSurgeryGenusTheorem := by
   sorry
 
 /-! ## Layer 9: Yazdi's theorem -/
 
-/-- §9.5, **Yazdi's theorem** (Yazdi, *On Thurston's Euler class one conjecture*, Main Theorem,
+/-- §9.6, **Yazdi's theorem** (Yazdi, *On Thurston's Euler class one conjecture*, Main Theorem,
 with Gabai–Yazdi, *The fully marked surface theorem*, Theorem 1.1), the pinned proposition. -/
 theorem yazdiEulerClassOneTheorem : YazdiEulerClassOneTheorem := by
   sorry
