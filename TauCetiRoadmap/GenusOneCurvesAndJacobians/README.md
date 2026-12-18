@@ -50,7 +50,7 @@ the j-map `c₄(t)³/Δ(t)` and its degree `max(3 deg c₄, deg Δ) − deg gcd(
 certificates and a specialization inequality, and the minimal Weierstrass data of the Jacobian
 fibration on `ℙ¹`.
 
-In characteristic not dividing 6n, the stabilizer of a non-singular model of degree n = 2, …, 5 in
+In characteristic not 2, 3 or 5, the stabilizer of a non-singular model of degree n = 2, …, 5 in
 `𝒢_n`, modulo the central torus
 that acts trivially, is the group of automorphisms of `C_Φ` preserving its hyperplane class, an
 extension of `Aut(E_Φ, O)` by `E_Φ[n]`; its determinant-one part is the theta group, a central
@@ -969,7 +969,7 @@ rational-points statement of §3.1 for the model `(0, g)`, transported by the gr
 
 ### 3.6 Stabilizers of models
 
-Let `n ∈ {2, …, 5}`, K a field with `char K ∤ 6n`, Φ a non-singular model over K with curve
+Let `n ∈ {2, …, 5}`, K a field of characteristic not 2, 3 or 5, Φ a non-singular model over K with curve
 `C = C_Φ`, hyperplane class H and Jacobian `E = E_Φ` (§2.4). Let `Stab_Φ ⊂ 𝒢_n` be the stabilizer
 group scheme of Φ and `S_Φ = Stab_Φ ∩ ker(det)`. Prove:
 
@@ -1008,8 +1008,7 @@ torsors of a curve).
 
 ([BH], Theorem 4.1 and Remarks 4.2–4.3, p. 26 (n = 2), Theorem 4.5, p. 27 (n = 3), Theorem 4.11 and
 Remark 4.13, p. 30 (n = 4), Theorem 4.14 and Remark 4.15, p. 31 (n = 5); [CFONSS1], Lemma 1.8, p. 8, for the translations. [BH] §4, p. 24, assumes
-characteristic not 2, 3 or 5; the argument above needs only `char K ∤ 6n`, so it also covers
-characteristic 5 for n ≤ 4.)
+characteristic not 2, 3 or 5, and so does this section.)
 
 **Checks.**
 
@@ -1096,11 +1095,11 @@ some `P ∈ E(K)` iff Φ is K-soluble, and the n-covering attached to `ξ_Φ` is
 For the proof, the twist of `[E → ℙ^{n−1}]` by `ξ ∈ ker Ob_n` is a genus-one normal curve
 `C ⊂ ℙ^{n−1}` (a double cover of `ℙ¹` for n = 2), hence `C_Φ` for some Φ by §1.2; rescaling by `𝒢_n`
 fixes `(c₄, c₆)` because `(C, ω_Φ)` is pinned by the torsor structure. Two models with the same
-class give isomorphic diagrams, so they are equivalent by some g (§1.2), and the transformation law
-of §1.5 forces `det g` to preserve `ω`, hence `det g = 1` after composing with an element of the
-stabilizer.
+class give diagrams isomorphic as twists, by a linear map of `ℙ^{n−1}` (of `ℙ(1, 1, 2)` for n = 2)
+that lifts to some g with `gΦ = Φ'` (§1.2); `γ_g` respects the torsor structures, which are pinned by
+`ω_Φ` and `ω_{Φ'}`, so `γ_g^*ω_Φ = ω_{Φ'}` and the transformation law of §1.5 gives `det g = 1`.
 
-*Needs:* §§1.2, 1.5, 2.4, 3.1, 3.6, 4.1, 4.2.
+*Needs:* §§1.2, 1.5, 2.4, 3.1, 4.1, 4.2.
 
 ([Fi5I], Theorem 6.1 and its proof, p. 16, and the remark on `−Φ`, p. 17, for n = 5; [CF],
 Theorem 11, p. 7, and §6, Remarks (1)–(2), p. 11, for n = 2; [Fi], Proposition 5.19, p. 22. [Fi5I]
@@ -1149,7 +1148,7 @@ Let `n ∈ {2, …, 5}`, `char K ∤ 6n`, `c₄³ ≠ c₆²` and `E = E⟨c₄,
   place v. Then Φ is everywhere locally soluble iff `ξ_Φ ∈ Sel_n(E/K)`, and since
   `Sel_n(E/K) ⊂ ker Ob_n` (§4.2), the proper K-equivalence classes of everywhere locally soluble
   models with invariants `(c₄, c₆)` correspond to `Sel_n(E/K)`.
-- Each such class has `(S_Φ/Z_n)(K) ≅ E(K)[n]` (§3.6), and the elements of determinant −1 of
+- If `char K ≠ 5`, each such class has `(S_Φ/Z_n)(K) ≅ E(K)[n]` (§3.6). The elements of determinant −1 of
   `𝒢_n(K)` act on the classes as `ξ ↦ −ξ` (§4.3).
 
 For the proof, put `P = π_Φ(Q)` and `ψ = [· − Q] : C_Φ → E`, an isomorphism over K. By §3.1,
