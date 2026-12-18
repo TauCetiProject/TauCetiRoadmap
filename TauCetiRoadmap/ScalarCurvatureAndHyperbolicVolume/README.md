@@ -91,10 +91,9 @@ Besson, Courtois and Gallot.
    pointing **out of** `Ω`, signed so that the unit sphere bounding the unit ball has `H = 2`, a
    horosphere bounding a horoball has `H = 2`, and every convex region has `H ≥ 0`. This is the
    sign convention of Agol–Storm–Thurston (§4); they normalize by `½`, so their values are half
-   the values here. It is the negative of the inward convention of
-   MinimalSurfacesInThreeManifolds (Conventions), with the same unaveraged normalization;
-   statements consumed from there are translated. A minimal surface has `H = 0` in every
-   convention.
+   the values here. It agrees with MinimalSurfacesInThreeManifolds (Conventions), where
+   `H = ⟨H⃗, ν_in⟩` with the same normalization, so mean-convexity hypotheses consumed from there
+   are used unchanged. A minimal surface has `H = 0` in every convention.
 4. **Volumes.** `vol(M, g)` is the total mass of Tau Ceti's `TauCeti.riemannianVolume`. `vol(M)` for
    a finite-volume hyperbolic `M` is its hyperbolic volume (GeometricTopology §§7.2–7.3; Tau Ceti
    `TauCeti.hypVolume` when `M` is closed). `v₃ = 3 Л(π/3) = 1.01494…` and
@@ -150,6 +149,15 @@ Define `C⁰` metrics (Conventions 8), their length metric and volume, uniform c
   `(1 + ε)`-fair to it (Simon, Remark 2: mollify in charts with a partition of unity); and if a
   `C⁰` metric is smooth with bounded curvature and derivatives of curvature outside a compact set,
   the same holds (Simon, Remark 4, with his Lemma 6.1);
+- **Greene–Wu smoothing** (Greene–Wu, *`C^∞` approximations of convex, subharmonic, and
+  plurisubharmonic functions*, Ann. Sci. ÉNS 12 (1979), for strictly convex functions): on a
+  Riemannian manifold, a continuous function `u` on an open set `U` that is strictly convex with a
+  modulus, `∇²u ≥ c g` in the barrier sense with `c > 0` on a compact `K ⊂ U`, is, for every
+  `ε > 0`, uniformly `ε`-close on `K` to a smooth function with `∇² ≥ (c/2) g` on `K`. Route:
+  Riemannian convolution `u_r(x) = ∫ u(exp_x v) κ_r(|v|) dv` at scales `r` below the injectivity
+  radius on a neighbourhood of `K`, whose Hessian in the barrier sense is the average of the
+  Hessians of `u` along parallel-translated directions up to an error `O(r)` from the curvature
+  and its derivatives; no partition of unity is needed;
 - given a smooth complete `h` with `sup |Rm(h)| < ∞`, there is `h′` with `2δ`-fairness preserved
   and all covariant derivatives of `Rm(h′)` bounded (Simon, Remark 1, after Shi);
 - **equivariant and local mollification** (the roadmap's own formulation): let `k` be a smooth
@@ -309,9 +317,11 @@ holds (Miao's condition `H(Σ, g₋) ≥ H(Σ, g₊)` with normals pointing to t
 is the corner condition in Conventions 3). Then the mass of `g₊` is nonnegative, and positive if
 the corner condition is strict at some point. Route (Miao, §4): smooth by §2.1; the negative part
 of `R(g_δ)` has `L^(n/2)` norm tending to `0`, so the conformal factor solving
-`Δu − c_n R(g_δ)₋ u = 0`, `u → 1` at infinity, exists with `u → 1` uniformly (Schoen–Yau's lemma,
-Miao's Lemma 4.1, from PositiveMass §§0.4, 1.4); the conformal metrics have nonnegative scalar
-curvature and masses converging to that of `g₊`; apply PositiveMass §8.1. For strictness, Miao's
+`Δu + c_n R(g_δ)₋ u = 0` (Miao's equation (35)), `u → 1` at infinity, exists with `u → 1` uniformly
+(Schoen–Yau's lemma,
+Miao's Lemma 4.1, from PositiveMass §§0.4, 1.4); the conformal metrics `u^(4/(n−2)) g_δ` have
+scalar curvature a positive multiple of `R(g_δ)₊ ≥ 0` and masses converging to that of `g₊`; apply
+PositiveMass §8.1. For strictness, Miao's
 argument in §4 shows that a strict jump of mean curvature on a set of positive measure lowers the
 mass of the approximants by a definite amount.
 
@@ -766,7 +776,10 @@ minimal surface `S′` (components two-sided or one-sided), with `‖DX‖ = ‖
   of a one-sided least-area `P_j`, put `Z_j = Z_(j−1) ∖∖ P_j`, discarding the twisted `I`-bundle
   between `S_j` and `P_j`; if it is isotopic to a component of `∂Z_(j−1)`, put `Z_j = Z_(j−1)`,
   discarding the product region between them. Each `Z_j` is irreducible with minimal new boundary
-  (CharacteristicSubmanifoldsOfThreeManifolds §3.1 for cutting along incompressible surfaces);
+  (CharacteristicSubmanifoldsOfThreeManifolds §3.1 for cutting along incompressible surfaces).
+  A later component that lies in a discarded twisted `I`-bundle or product is dropped: it is a
+  closed incompressible surface there, hence horizontal, so the pieces of `Y` it cuts off are again
+  products or twisted `I`-bundles;
 - let `X` be the union of the components of `Z_m` disjoint from `∂Z`. Up to homeomorphism `Y` is
   `X` together with the discarded twisted `I`-bundles and products that are disjoint from `∂Z`,
   each a separate component; their doubles are circle bundles over closed surfaces, of
@@ -828,11 +841,15 @@ three-manifold `N` whose convex core `C_N` is compact with nonempty interior,
 `vol(C_N) ≥ ½ v₃ ‖D C_N‖`, with equality only if `∂C_N` is totally geodesic. Route:
 
 - **a convex ambient**: for `r > 0` the function `cosh d(·, C_N)` is strictly convex on
-  `{0 < d < 2r}`, and its smoothing by Riemannian convolution (Greene–Wu, *`C^∞` approximations of
-  convex, subharmonic, and plurisubharmonic functions*, Ann. Sci. ÉNS 12 (1979)) has a sublevel set
-  `Q_r` with smooth strictly convex boundary, `C_N ⊂ Q_r ⊂ {d ≤ 2r}`; `Q_r` is a compact
-  irreducible manifold homeomorphic to `C_N` (GeometricallyFiniteKleinianGroups §3.2, the
-  deformation retraction onto the convex core);
+  `{0 < d < 2r}`, and its Greene–Wu smoothing (§1.1) has a sublevel set `Q_r` with smooth strictly
+  convex boundary, `C_N ⊂ Q_r ⊂ {d ≤ 2r}`; `Q_r` is a compact irreducible manifold homeomorphic
+  to `C_N`. Route (proved here): `d(·, C_N)` is `C^(1,1)` on `{d > 0}` with gradient of norm `1`
+  and no critical points (GeometricallyFiniteKleinianGroups §3.1, the nearest-point retraction),
+  and its gradient flow, reparametrized, carries `{d ≤ 2r}` onto `C_N ∪ (∂C_N × [0, 2r])` and
+  `Q_r` onto a collar of `C_N`, transverse to `∂Q_r` since the smoothed function has nonzero
+  derivative along the flow; irreducibility from `N` being covered by `ℍ³`
+  (GeometricallyFiniteKleinianGroups §3.2, the deformation retraction onto the convex core, for
+  the homotopy type);
 - compress a parallel copy of `∂Q_r` in `Q_r` (Dehn's lemma, GeometricTopology §8.1) to an
   incompressible `S` bounding the inner region `Y` obtained from `Q_r` by removing a collar and
   finitely many `1`-handles; `DQ_r ≅ DC_N` is the connected sum of `DY` and copies of `S² × S¹` and
@@ -848,7 +865,7 @@ three-manifold `N` whose convex core `C_N` is compact with nonempty interior,
   surface that is smooth has zero bending, so `∂C_N` is totally geodesic. Otherwise
   `vol(C_N) > vol(X) ≥ ½ v₃ ‖DC_N‖`.
 
-*Needs:* §§4.3, 7.2; MinimalSurfacesInThreeManifolds §1.2; GeometricTopology §8.1;
+*Needs:* §§1.1, 4.3, 7.2; MinimalSurfacesInThreeManifolds §1.2; GeometricTopology §8.1;
 GeometricallyFiniteKleinianGroups §§3.1, 3.2 (convex hulls, support planes, the bent boundary of
 the convex core, the nearest-point retraction).
 
@@ -977,7 +994,9 @@ noncompact with nonempty interior. Prove:
   the set `Λ ∖ {∞}` lies in a strip `{a ≤ Im w ≤ b}` with `a < b`, each boundary line meeting
   `Λ`, and `CH(Λ) ∩ {z ≥ z′} = {a ≤ y ≤ b, z ≥ z′}` for large `z′`, so `∂C` is vertical, totally
   geodesic, deep in the cusp. Route: the strip from the compactness of `(Λ ∖ {∞})/⟨w ↦ w + 1⟩`
-  (GeometricallyFiniteKleinianGroups §4.2, bounded parabolic points); `⊆` from the vertical
+  (GeometricallyFiniteKleinianGroups §4.3: every parabolic fixed point of a geometrically finite
+  group is bounded, with GeometricallyFiniteKleinianGroups §4.2 for what that means); `⊆` from the
+  vertical
   half-spaces over the half-planes `{Im w ≥ a}`, `{Im w ≤ b}`
   (GeometricallyFiniteKleinianGroups §3.1); `⊇` from the vertical geodesics over points of `Λ` on
   the two boundary lines and their
@@ -1003,21 +1022,30 @@ noncompact with nonempty interior. Prove:
 - **the equality case**: if `∂C` is not totally geodesic, the inequality is strict. Route (the
   roadmap's own; Agol–Storm–Thurston argue through a limit surface whose isotopy class they
   leave unidentified): the minimal surfaces `∂X ⊂ Q` given by §7.2 lie in the double of `C`
-  (containment as in §7.4, with the sublevel sets `{y − b ≤ sinh(c) Ψ(z)}` in the warped cusps,
-  convex for `g_Ψ` by the formula above); `∂C` has a point `p` of its bending lamination with two
-  distinct support planes, and the surfaces `∂X`, which are stable with curvature bounded near `p`
-  by Schoen's estimate (MinimalSurfacesInThreeManifolds §8.5 item 1, applied locally), stay at
-  a definite distance from `p`: a sequence approaching `p` would converge, by the curvature bound
-  and Arzelà–Ascoli, to a smooth minimal disc through `p` inside the intersection of the two
-  supporting half-spaces, whose tangent plane at `p` would have to equal both support planes.
-  So a fixed ball `B` about `p` meets no `∂X`; since `∂X` separates `p` from the points of `B`
+  (containment as in §7.4 on the compact part; in the warped cusps, the sublevel sets
+  `{y − b ≤ sinh(c) Ψ(z)}` are weakly mean convex for `g_Ψ` by the formula above, and if the
+  maximum of `(y − b)/Ψ(z)` on `∂X` were attained in the flat collar `{z ≥ z₁}`, where these
+  barriers are totally geodesic vertical planes, the strong maximum principle and unique
+  continuation would put the whole vertical plane piece through that point in `∂X`, down into
+  `{z < z₁}`, where `Ψ < Ψ(z₁)` and the quotient exceeds its maximum; below the collar the
+  barriers are strictly mean convex and the maximum principle applies directly). Since `∂C` is not
+  totally geodesic, the support of its bending measure is nonempty; take `p` in it, so no
+  neighbourhood of `p` in `∂C` is planar. The surfaces `∂X`, which are stable with curvature
+  bounded near `p` by Schoen's estimate (MinimalSurfacesInThreeManifolds §8.5 item 1, applied
+  locally), stay at a definite distance from `p`: a sequence approaching `p` would converge, by the
+  curvature bound and Arzelà–Ascoli, to a smooth minimal disc `D` through `p` contained in `C`,
+  hence on one side of a support plane `P` of `C` at `p` and tangent to it at `p`; since `P` is
+  totally geodesic, the strong maximum principle (MinimalSurfacesInThreeManifolds §1.2) gives
+  `D ⊂ P` near `p`, so `P ∩ C` contains a disc about `p` in `∂C`, and `∂C` is planar near `p`, a
+  contradiction. So a fixed ball `B` about `p` meets no `∂X`; since `∂X` separates `p` from the
+  points of `B`
   outside the double of `C`, the region `B ∩ C` (in both copies) lies outside `X`, and
   `2 vol(C) − η ≥ ½ v₃ ‖DQ‖` in the limit, `η = 2 vol(B ∩ C) > 0`.
 
 *Needs:* §§1.4, 4.3, 7.2, 7.4; MinimalSurfacesInThreeManifolds §§1.2, 8.5;
-CharacteristicSubmanifoldsOfThreeManifolds §3.1; GeometricallyFiniteKleinianGroups §§3.1–3.3, 4.2
-(convex hulls and support planes, the convex core, cusp neighbourhoods, bounded parabolic
-points).
+CharacteristicSubmanifoldsOfThreeManifolds §3.1; GeometricallyFiniteKleinianGroups §§3.1–3.3,
+4.2, 4.3 (convex hulls and support planes, the convex core, cusp neighbourhoods, bounded parabolic
+points, and that every parabolic fixed point of a geometrically finite group is bounded).
 
 **Checks.**
 - *Finite volume.* If `N′` has finite volume then `C = N′`, `∂C = ∅`, and the statement is
@@ -1027,7 +1055,8 @@ points).
 ### 8.5 The topology of the gluing
 
 Throughout §§8.5–8.8, `(A, S)` and `(B, S)` are pared pairs (Conventions 10) with every component
-of `S` of negative Euler characteristic and every component of `Â` and `B̂` meeting `∂_h`.
+of `S` of negative Euler characteristic, every component of `Â` and `B̂` meeting `∂_h`, and
+`P ≠ ∅` on at least one side, so that `AB` has a cusp; the case of closed `S` and `P = ∅` is §7.5.
 
 Prove: `AB`, `AA` and `BB` are interiors of compact orientable irreducible atoroidal manifolds with
 torus boundary, not Seifert fibred, so they carry complete hyperbolic metrics of finite volume,
@@ -1045,9 +1074,9 @@ of parallel essential curves, the cores of the annuli of `P` on `T`.
 GeometrizationAndItsConsequences §§4.2, 5.3; GeometricTopology §7.3.
 
 **Checks.**
-- *Products are excluded.* For `S` a once-punctured torus and `A = B = S × [0, 1]`, `AB = S × S¹`
-  is Seifert fibred; `S × [0, 1]` is not pared acylindrical
-  (GeometrizationAndItsConsequences §5.3, Check on products), so it is excluded by the hypotheses.
+- *Products are excluded.* For `S` a once-punctured torus, the product `S × [0, 1]` with `P` the
+  annulus over `∂S` is not pared acylindrical: its double along `∂_h = S × {0, 1}` is `S × S¹`,
+  Seifert fibred (GeometrizationAndItsConsequences §5.3, Check on products).
 - *Annuli to free cusps.* If `Â` had an essential annulus from a torus of `P` to `∂_h Â`, the
   double `AA` would contain an essential annulus joining two distinct cusps and could not be
   hyperbolic; such annuli are excluded by the annulus condition of a pared manifold
@@ -1058,21 +1087,39 @@ GeometrizationAndItsConsequences §§4.2, 5.3; GeometricTopology §7.3.
 
 Prove:
 
-- **existence**: `S` is properly isotopic in `AB` to a properly embedded least-area minimal
-  surface, again called `S`. Route: MinimalSurfacesInThreeManifolds §9.3 (extension, applicable
-  by §8.5) for each component; for several components, the least-area representatives of distinct
-  components are disjoint, by exchange and roundoff (MinimalSurfacesInThreeManifolds §6.1) as in
-  MinimalSurfacesInThreeManifolds §8.2 (i), since no two components are parallel (proved here);
-- **bounded geometry**: `|A_S| ≤ C₀` (MinimalSurfacesInThreeManifolds §8.5 item 1), and every end
-  of `S` is asymptotic to a vertical annulus of its cusp (MinimalSurfacesInThreeManifolds §9.4);
-- **Calegari–Freedman–Walker's Sublemma 5.12**: for a component `S̃` of the preimage of `S` in `ℍ³`
-  asymptotic to a parabolic fixed point `p`, there is a vertical plane `π` through `p` (the
-  osculating plane) with `S̃` and `π` at Euclidean Hausdorff distance tending to `0` in horoballs
-  about `p` shrinking to `p`, `C^∞` close in the hyperbolic metric; and two components of the
-  preimage asymptotic to `p` have distinct osculating planes. Route (theirs): the slab barrier from
-  the limit set, Harnack for minimal graphs, periodicity under the parabolic stabilizer for the
-  convergence of the height, and cut-and-paste with the roundoff trick
-  (MinimalSurfacesInThreeManifolds §6.1) for distinctness;
+- **existence** (the roadmap's own extension of MinimalSurfacesInThreeManifolds §9.3 to
+  disconnected surfaces): `S` is properly isotopic in `AB` to a properly embedded least-area
+  minimal surface, again called `S`, all components at once. Route: minimize all components at
+  once through the truncations of MinimalSurfacesInThreeManifolds §9.3. Isotope the ends of `S` to
+  vertical annuli and truncate `AB` at `T(4n)` with minimal tori
+  (MinimalSurfacesInThreeManifolds §9.1), giving a compact `M_n` with weakly mean-convex boundary,
+  in which `S(4n) = S ∩ M_n` has
+  disjoint fixed boundary curves. Minimize the components one at a time rel boundary
+  (MinimalSurfacesInThreeManifolds §8.3 (ii); the one-sided alternative is excluded because no
+  component bounds a twisted `I`-bundle, §8.5): after the first, cut `M_n` along the minimizer;
+  the remaining components lie in the cut manifold, and the next minimizer, taken there, has
+  least area in `M_n` as well, since by exchange and roundoff on compact surfaces with disjoint
+  fixed boundaries (MinimalSurfacesInThreeManifolds §6.1) a surface in its class meeting an earlier
+  minimizer can be replaced by one of no greater area missing it, strictly smaller unless already
+  disjoint. The minimizers are pairwise disjoint and their union is isotopic rel boundary to
+  `S(4n)`, the isotopy being built component by component inside the successive cut
+  manifolds. §9.3's estimates hold for each component, and a subsequence of the unions converges by
+  MinimalSurfacesInThreeManifolds §7.5 to a properly embedded least-area surface; multiplicity two
+  is excluded as in §9.3 (no twisted `I`-bundles), and two components cannot converge to a common
+  limit since no two are parallel (§8.5). The limit is properly isotopic to `S`, by the isotopy
+  argument of MinimalSurfacesInThreeManifolds §9.3 applied to the union;
+- **bounded geometry and osculating planes**: `|A_S| ≤ C₀` (MinimalSurfacesInThreeManifolds §8.5
+  item 1), and every end of `S` is asymptotic to a vertical annulus of its cusp
+  (MinimalSurfacesInThreeManifolds §9.4); its lift `{y = c}` to upper half-space is the
+  *osculating plane* of the corresponding end of a component `S̃` of the preimage of `S` in `ℍ³`,
+  in the sense of Calegari–Freedman–Walker's Sublemma 5.12. This replaces their route through the
+  limit set of `π₁ S̃`, which assumes `S` quasi-Fuchsian;
+- **distinct osculating planes** (the second half of Calegari–Freedman–Walker's Sublemma 5.12):
+  two components of the preimage of the embedded least-area `S` asymptotic to the same parabolic
+  fixed point have distinct osculating planes. Route (theirs): if two ends were asymptotic to the
+  same vertical plane, cut-and-paste along their intersections with a high horosphere and the
+  roundoff trick (MinimalSurfacesInThreeManifolds §6.1) would lower the area of `S` on a compact
+  set;
 - **exponential convergence** (the roadmap's own): in cusp coordinates in which the osculating
   plane is `{y = c}` and the end is invariant under `x ↦ x + 1`, the end is the graph
   `y = c + u(x, z)` with `|∂^k u| ≤ C_k e^(−z)` for `z ≥ z_S`. Route: the hyperbolic normal
@@ -1082,7 +1129,8 @@ Prove:
   choice of `c`) and `z²` (excluded by decay), and the modes `e^(2πikx)`, `k ≠ 0`, decay like
   `e^(−2π|k| z)`; a bootstrap for `Q` gives the bound.
 
-*Needs:* §8.5; MinimalSurfacesInThreeManifolds §§6.1, 8.2, 8.5, 9.3, 9.4; GeometricTopology §7.3.1.
+*Needs:* §8.5; MinimalSurfacesInThreeManifolds §§6.1, 7.5, 8.3, 8.5, 9.1, 9.3, 9.4;
+GeometricTopology §7.3.1.
 
 **Checks.**
 - *Totally geodesic `S`.* If `S` is totally geodesic, `S̃` is a plane and is its own osculating
@@ -1092,7 +1140,8 @@ Prove:
 
 ### 8.7 Closed approximants of the double
 
-Construct, for `z₀ → ∞` and `ε = ε(z₀) → 0` (the roadmap's own construction): closed manifolds
+Construct, for `z₀ → ∞` and `ε = ε(z₀) = 1/log log z₀` (the roadmap's own construction): closed
+manifolds
 `W` with a smooth metric with a corner along a closed surface, as follows.
 
 - **straightening**: in each transverse cusp replace the ends of `S` on `{z₀ ≤ z ≤ 2 z₀}` by the
@@ -1101,10 +1150,14 @@ Construct, for `z₀ → ∞` and `ε = ε(z₀) → 0` (the roadmap's own const
   convergence) and second fundamental form bounded independently of `z₀`; let `A^(z₀)` be the side
   of `S^(z₀)` corresponding to `A`;
 - **conformal correction**: the ends of `S^(z₀)` in one cusp lie at hyperbolic distance at least
-  `c/z` from one another at height `z` (§8.6, distinct osculating planes); with `f = η(z₀) φ(d)`,
+  `c/z` from one another at height `z` (§8.6, distinct osculating planes); with `f = −η(z₀) φ(d)`,
   `d` the distance to `S^(z₀)` in `A^(z₀)` and `φ` supported in `[0, c/(2z)]` with `φ′(0) = 1`,
-  `|φ″| ≤ C z`, cut off outside `{z₀/2 ≤ z ≤ 4 z₀}`, the metric `e^(2f) g_hyp` on `A^(z₀)` has
-  `H(S^(z₀), A^(z₀)) ≥ 0` and `R ≥ −6 − C z₀ η(z₀)`, and differs from `g_hyp` by a factor tending
+  `|φ″| ≤ C z`, multiplied by a cutoff in `z` equal to `1` on `[z₀, 2 z₀]` and supported in
+  `[z₀/2, 4 z₀]`, `f` decreases into `A^(z₀)`: the outward normal `ν` of `A^(z₀)` points towards
+  decreasing `d`, so `∂_ν f ≥ 0`, with `∂_ν f = η(z₀)` on the straightening region. By §1.2,
+  `H′ = e^(−f) (H + 2 ∂_ν f) ≥ e^(−f) η(z₀) > 0` there, and `H′ ≥ 0` elsewhere, where `S^(z₀)` is
+  minimal; so the metric `e^(2f) g_hyp` on `A^(z₀)` has `H(S^(z₀), A^(z₀)) ≥ 0` and
+  `R ≥ −6 − C z₀ η(z₀)`, and differs from `g_hyp` by a factor tending
   to `1` (§1.2's conformal formulas);
 - **doubling and closing**: double `A^(z₀)` along `S^(z₀)`. On `{z ≥ 4 z₀}` the result is smooth
   hyperbolic, the doubled slabs between vertical annuli forming hyperbolic cusps, so it is a
@@ -1113,12 +1166,15 @@ Construct, for `z₀ → ∞` and `ε = ε(z₀) → 0` (the roadmap's own const
   the flat collar tori, and rescale by `1 + ε(z₀) + C z₀ η(z₀)`: the result `W` is closed,
   homeomorphic to the double of the compact core of `AA` along its boundary tori, with a metric
   with a corner along a closed surface, `R ≥ −6` on both sides and the corner condition, two
-  commuting isometric reflections, and `vol(W) → 4 vol(A)`;
+  commuting isometric reflections, and `vol(W) → 4 vol(A)`: by §1.4 the warped regions closed at
+  depth `z₀²` have volume at most a constant times `e^(3/ε(z₀))/z₀⁴ = (log z₀)³/z₀⁴ → 0`;
 - **simplicial volume**: `v₃ ‖W‖ = 2 vol(AA)` (§§4.3, 4.4);
-- **backgrounds**: smooth metrics `h_(z₀)` on `W`, `(1 + ε(3))`-fair to the corner metric, invariant
+- **backgrounds**: smooth metrics `h_(z₀)` on `W`, `(1 + ε(3)/2)`-fair to the corner metric,
+invariant
   under both reflections, with `|∇^m Rm(h_(z₀))| ≤ k_m` independent of `z₀`, converging in
   `C^∞_loc` on `AA` to a background `h` for `g_AA`. Route: §1.1's equivariant mollification with
-  reference metric `g_hyp` near the corner, in the universal covers of the cusps, at a fixed scale,
+  reference metric `g_hyp` near the corner, in the universal covers of the cusps, at a fixed scale
+  `r` with `C r ≤ ε(3)/2`,
   the Lipschitz constant of the corner metric being controlled by the bound on the second
   fundamental form of `S^(z₀)`; the metric itself elsewhere.
 
@@ -1158,8 +1214,9 @@ a compact `K ⊂ AA`, `2 vol(AA) ≤ 4 vol(A) − 2η`,
 `R ≡ −6/(1 + 4s)` on `AA × (0, T]`, every `g(s)` is complete hyperbolic of finite volume and
 reflection invariant (§5.1), and §5.5's equality argument, with Mostow–Prasad in place of Mostow
 (GeometricTopology §7.3) and Arzelà–Ascoli on compact sets with a base point in the thick part,
-makes `S` totally geodesic, a contradiction. So `2 vol(A) > vol(AA)`; with `2 vol(B) ≥ vol(BB)`
-this gives `2 vol(AB) > vol(AA) + vol(BB)`.
+makes `S` totally geodesic, a contradiction. So `2 vol(A) > vol(AA)`. For `B`, §5.5 applied to the
+approximants of §8.7 for `B` gives `(1 + o(1)) vol(W_B) ≥ v₃ ‖W_B‖ = 2 vol(BB)` with
+`vol(W_B) → 4 vol(B)`, so `2 vol(B) ≥ vol(BB)`; together, `2 vol(AB) > vol(AA) + vol(BB)`.
 
 Calegari–Freedman–Walker remark that, by a hyperbolic Dehn filling argument, only strictness is
 new beyond their Theorem 5.1; here the inequality comes from §8.2 instead.
@@ -1368,11 +1425,11 @@ Uses §4.5 (volumes of fillings, for a Check).
 ### From TauCetiRoadmap.MinimalSurfacesInThreeManifolds (pull request 7158)
 
 Uses §1.1 (boundary mean curvature), §1.2 (the barrier principle), §6.1 (exchange and
-roundoff), §7.4
-(least-area surfaces in isotopy classes in mean-convex ambients), §8.2 (disjointness and invariant
-least-area surfaces), §8.5 (curvature bound for stable surfaces in hyperbolic manifolds), §9.1
-(modified cusp metrics and their curvature), §9.3 (properly embedded least-area surfaces bounding
-no twisted `I`-bundle), §9.4 (ends in cusps).
+roundoff), §7.4 (least-area surfaces in isotopy classes in mean-convex ambients), §7.5
+(compactness of stable surfaces), §8.2 (disjointness and invariant least-area surfaces), §8.3 (the
+Hass–Scott theorems, rel boundary), §8.5 (curvature bound for stable surfaces in hyperbolic
+manifolds), §9.1 (modified cusp metrics and their curvature), §9.3 (properly embedded least-area
+surfaces bounding no twisted `I`-bundle), §9.4 (ends in cusps).
 
 ### From TauCetiRoadmap.GeometrizationAndItsConsequences (pull request 7213)
 
@@ -1389,7 +1446,8 @@ surfaces), §6.4
 ### From TauCetiRoadmap.GeometricallyFiniteKleinianGroups (pull request 7236)
 
 Uses §3.1 (convex hulls, support planes and the nearest-point retraction), §3.2 (the convex core and
-its deformation retraction), §3.3 (cusp neighbourhoods), §4.2 (bounded parabolic points).
+its deformation retraction), §3.3 (cusp neighbourhoods), §4.2 (bounded parabolic points), §4.3
+(the equivalent definitions of geometric finiteness).
 
 ### From other roadmaps on main
 
