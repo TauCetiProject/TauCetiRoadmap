@@ -1239,26 +1239,9 @@ gluings of `D² × T²` by diffeomorphisms of `T³` that are not given in linear
 `TauCeti.Diffeotopy`, `TauCeti.IsAspherical`, `Matrix.smulVecHom`; Mathlib
 `Matrix.GeneralLinearGroup`.
 
-## Layer 9: cyclic surgery and the Gordon–Luecke theorem
+### 8.4 Hyperbolicity of atoroidal pieces
 
-### 9.1 The cyclic surgery theorem
-
-Prove the **cyclic surgery theorem**: if `M̄` is a compact connected orientable irreducible
-`3`-manifold with torus boundary that is not Seifert fibred, and `π₁ M̄(α)` and `π₁ M̄(β)` are
-cyclic, then `Δ(α, β) ≤ 1` (Culler–Gordon–Luecke–Shalen, *Dehn surgery on knots*, the Cyclic Surgery
-Theorem). Route: when `M̄` is atoroidal its interior is hyperbolic (the theorem below), so its
-canonical curve `X₀` is a norm curve (§5.4); by §5.4 cyclic slopes that are not
-boundary slopes have norm `s`, and the norm of a slope at distance `≥ 2` from another of norm `s`
-exceeds `s` unless both lie on one side of the unit polygon; the boundary-slope case is handled by
-the incompressible surfaces of §5.3 and their intersection with the filling solid tori; for
-`M̄` toroidal, the JSJ decomposition (Layer 8) reduces to the outermost piece, which is a cable space
-or, by the theorem below, a hyperbolic piece, and cyclic fillings of cable spaces are classified
-(CGLS, Chapter 2; its Theorem 2.0.1, that a torus boundary component compressing in two fillings at distance at least two
-forces a cable space, is used in this form in Boyer–Zhang, §§7 and 9). State it for knot exteriors in `S³` in GeometricTopology
-5.4's form (`cyclic_surgery_theorem` in GeometricTopology's `Suggested.lean`): every cyclic filling of
-a knot exterior that is not Seifert fibred is along the meridian or an integral slope.
-
-**Hyperbolicity of atoroidal pieces.** Prove: if `M̄` is a compact connected orientable irreducible
+Prove: if `M̄` is a compact connected orientable irreducible
 `3`-manifold whose boundary is a nonempty union of tori, atoroidal (every incompressible torus is
 parallel into `∂M̄`) and not Seifert fibred, then its interior carries a complete hyperbolic metric
 of finite volume (`TauCeti.IsFiniteVolumeHyperbolic`). This is Thurston's hyperbolization theorem
@@ -1280,6 +1263,29 @@ The remaining tori in each copy of `M̄` are incompressible there, hence paralle
 cut off product collars `T² × [0, 1]`; the piece they leave is homeomorphic to the interior of
 `M̄`, is not Seifert fibred, and is therefore finite-volume hyperbolic.
 
+*Needs:* §§8.1–8.2; GeometricTopology 7.3 (finite-volume hyperbolic manifolds are atoroidal), 8.4
+(Seifert fibred spaces) and 8.6 (geometrization); Tau Ceti `TauCeti.GeometrizationConjecture`,
+`TauCeti.IsGeometricTorusDecomposition`, `TauCeti.IsFiniteVolumeHyperbolic`.
+
+## Layer 9: cyclic surgery and the Gordon–Luecke theorem
+
+### 9.1 The cyclic surgery theorem
+
+Prove the **cyclic surgery theorem**: if `M̄` is a compact connected orientable irreducible
+`3`-manifold with torus boundary that is not Seifert fibred, and `π₁ M̄(α)` and `π₁ M̄(β)` are
+cyclic, then `Δ(α, β) ≤ 1` (Culler–Gordon–Luecke–Shalen, *Dehn surgery on knots*, the Cyclic Surgery
+Theorem). Route: when `M̄` is atoroidal its interior is hyperbolic (§8.4), so its
+canonical curve `X₀` is a norm curve (§5.4); by §5.4 cyclic slopes that are not
+boundary slopes have norm `s`, and the norm of a slope at distance `≥ 2` from another of norm `s`
+exceeds `s` unless both lie on one side of the unit polygon; the boundary-slope case is handled by
+the incompressible surfaces of §5.3 and their intersection with the filling solid tori; for
+`M̄` toroidal, the JSJ decomposition (Layer 8) reduces to the outermost piece, which is a cable space
+or, by §8.4, a hyperbolic piece, and cyclic fillings of cable spaces are classified
+(CGLS, Chapter 2; its Theorem 2.0.1, that a torus boundary component compressing in two fillings at distance at least two
+forces a cable space, is used in this form in Boyer–Zhang, §§7 and 9). State it for knot exteriors in `S³` in GeometricTopology
+5.4's form (`cyclic_surgery_theorem` in GeometricTopology's `Suggested.lean`): every cyclic filling of
+a knot exterior that is not Seifert fibred is along the meridian or an integral slope.
+
 **Checks.**
 - *Seifert fibred exteriors are excluded.* The exterior of `T(2, 3)` has cyclic fillings along
   `∞`, `5` and `7` (lens spaces `L(5, 4)` and `L(7, 4)` up to orientation; Moser), at distances
@@ -1287,7 +1293,7 @@ cut off product collars `T² × [0, 1]`; the piece they leave is homeomorphic to
 - *Distance one is attained.* Berge knots have lens space fillings along integral slopes, at
   distance `1` from the meridian.
 
-*Needs:* §§5.3–5.4; Layer 8 (JSJ, §§8.1–8.2); GeometricTopology 5.2, 5.4, 7.3 (finite-volume
+*Needs:* §§5.3–5.4, 8.1–8.2 (JSJ), 8.4 (hyperbolicity of atoroidal pieces); GeometricTopology 5.2, 5.4, 7.3 (finite-volume
 hyperbolic manifolds are atoroidal), 8.4 (Seifert fibred spaces, Moser's
 fillings of torus knots, GeometricTopology 8.4 and the GraphManifolds roadmap §3.3) and 8.6
 (geometrization); Tau Ceti `TauCeti.GeometrizationConjecture`,
@@ -1734,7 +1740,7 @@ The items marked "not here" are developments of high-dimensional topological man
 Floer theory, of taut foliations and sutured manifold hierarchies and of constructive
 hyperbolization; each is a roadmap of its own, and nothing in this roadmap rests on them.
 Hyperbolization, the passage from topological hypotheses to a hyperbolic structure, enters twice
-and never through Thurston's construction: Layer 9.1 derives the hyperbolicity of atoroidal pieces
+and never through Thurston's construction: §8.4 derives the hyperbolicity of atoroidal pieces
 with torus boundary from geometrization as GeometricTopology 8.6 states it, and the theorems of
 Layer 7 that need the hyperbolicity of `J(k, l)` (Layer 7.3) carry it as a hypothesis. Chapman's
 topological invariance of Whitehead torsion, and the classification of lens spaces up to
@@ -1803,7 +1809,7 @@ the thick–thin decomposition, cusp lattices and shapes, the atoroidality of fi
 hyperbolic manifolds, the statement of hyperbolic Dehn surgery, the Weeks manifold); 8.1–8.5.2 (Dehn's lemma, the loop theorem, prime decomposition, incompressible
 surfaces and hierarchies, Waldhausen's theorem, Seifert fibred spaces, the statements of the JSJ
 theorems), 8.6 (geometrization, `TauCeti.GeometrizationConjecture`, for the hyperbolicity of
-atoroidal pieces in Layer 9.1; Thurston's eight geometries, `TauCeti.HasGeometricStructure`, cited
+atoroidal pieces in §8.4; Thurston's eight geometries, `TauCeti.HasGeometricStructure`, cited
 as an instance of Layer 1.1); 10.1–10.3 (foliations, tautness, the statement of Thurston's inequality); 11.2 (Moise's
 theorems and the comparison of homeomorphisms and diffeomorphisms).
 
