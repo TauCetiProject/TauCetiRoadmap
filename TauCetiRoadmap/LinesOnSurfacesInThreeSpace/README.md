@@ -258,6 +258,9 @@ Prove:
   points and lines of algebraic surfaces", Proposition 4.2).
 - `isSpecial_of_card_lt`: for `deg P ≥ 2`, a line containing more than `3 deg P − 4` points
   that are critical or flat is special.
+- `flatnessVector_eval_eq_zero_of_three_lines`: all nine flatness polynomials vanish at a point
+  lying on three distinct lines contained in `Z(P)` (`isCritical_or_isFlat_of_three_lines` and
+  the previous statement).
 
 Route for the second: if `N(p) = 0` every `e_j × N(p)` is `0`. If `N(p) ≠ 0`, the vectors
 `w = e_j × N(p)` span `T_p`, and `(H(p) w) × N(p) = 0` says that `H(p) w` is a multiple of
