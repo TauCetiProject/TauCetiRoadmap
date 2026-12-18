@@ -2,7 +2,6 @@ module
 
 public import Mathlib
 public import TauCeti.Topology.Homotopy.MappingCylinder
-public import TauCetiRoadmap.AbsoluteRetractsAndExtensors.Suggested
 
 /-!
 # Cell-like maps and near-homeomorphisms: target signatures
@@ -12,8 +11,10 @@ principal definitions and headline theorems against the pinned Mathlib and Tau C
 with `sorry`; every definition has a real body. The README's remaining targets, API lists, routes
 and Checks are not restated, and the forms below are suggestions, not an exhaustive checklist.
 
-ANRs and the closeness and homotopies controlled by open covers are those of the
-AbsoluteRetractsAndExtensors roadmap, imported from its `Suggested.lean`.
+ANRs, absolute retracts, open covers and the closeness and homotopies controlled by open covers
+are the notions of the AbsoluteRetractsAndExtensors roadmap (its Conventions, §1.1 and §2.1). They
+are not declarations of the pinned libraries; the namespace `AbsoluteRetracts` below defines them
+as those Conventions do, so that the statements here can be written.
 -/
 
 @[expose] public section
@@ -23,7 +24,47 @@ universe u v
 namespace TauCetiRoadmap.CellLikeMapsAndNearHomeomorphisms
 
 open Set Topology TopologicalSpace unitInterval
-open TauCetiRoadmap.AbsoluteRetractsAndExtensors
+
+/-! ## Conventions: the notions of AbsoluteRetractsAndExtensors -/
+
+namespace AbsoluteRetracts
+
+/-- A metric absolute neighbourhood retract (AbsoluteRetractsAndExtensors, Conventions): a
+metrizable space `X` such that for every closed embedding `e` of `X` into a metrizable space `Z`
+there are an open `U ⊇ range e` and a continuous `r : U → X` with `r (e x) = x`. The empty space
+is one. -/
+def IsAbsoluteNeighborhoodRetract (X : Type u) [TopologicalSpace X] : Prop :=
+  MetrizableSpace X ∧
+    ∀ (Z : Type u) [TopologicalSpace Z] [MetrizableSpace Z] (e : X → Z), IsClosedEmbedding e →
+      ∃ (U : Set Z) (hU : range e ⊆ U) (r : C(U, X)),
+        IsOpen U ∧ ∀ x, r ⟨e x, hU (mem_range_self x)⟩ = x
+
+/-- An absolute retract (AbsoluteRetractsAndExtensors §1.1): a metrizable space that is a retract
+of every metrizable space in which it is embedded as a closed subset. -/
+def IsAbsoluteRetract (X : Type u) [TopologicalSpace X] : Prop :=
+  MetrizableSpace X ∧
+    ∀ (Z : Type u) [TopologicalSpace Z] [MetrizableSpace Z] (e : X → Z), IsClosedEmbedding e →
+      ∃ r : C(Z, X), ∀ x, r (e x) = x
+
+/-- An open cover, as a set of open sets with union the whole space
+(AbsoluteRetractsAndExtensors §2.1). -/
+def IsOpenCoverSet {Y : Type v} [TopologicalSpace Y] (𝒰 : Set (Set Y)) : Prop :=
+  (∀ U ∈ 𝒰, IsOpen U) ∧ ⋃₀ 𝒰 = univ
+
+/-- Two functions are `𝒰`-close when each pair of values lies in a common member of `𝒰`
+(AbsoluteRetractsAndExtensors §2.1). -/
+def CoverClose {T : Type u} {Y : Type v} (𝒰 : Set (Set Y)) (f g : T → Y) : Prop :=
+  ∀ t, ∃ U ∈ 𝒰, f t ∈ U ∧ g t ∈ U
+
+/-- Two maps are `𝒰`-homotopic when some homotopy joins them each of whose tracks lies in a
+member of `𝒰` (AbsoluteRetractsAndExtensors §2.1). -/
+def CoverHomotopic {T : Type u} {Y : Type v} [TopologicalSpace T] [TopologicalSpace Y]
+    (𝒰 : Set (Set Y)) (f g : C(T, Y)) : Prop :=
+  ∃ H : ContinuousMap.Homotopy f g, ∀ t, ∃ U ∈ 𝒰, ∀ s : I, H (s, t) ∈ U
+
+end AbsoluteRetracts
+
+open AbsoluteRetracts
 
 /-! ## Layer 1: near-homeomorphisms and Bing's shrinking criterion -/
 
