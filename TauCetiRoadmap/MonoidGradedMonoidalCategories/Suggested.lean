@@ -184,6 +184,28 @@ theorem diagonalNat_isIso_iff {k S : Type u} [Field k] [Monoid S]
       simp [smul_smul, hχ]
     exact ⟨⟨β, hab, hba⟩⟩
 
+/-- Every scalar character on a group grading acts by invertible components. -/
+theorem diagonalNat_isIso_group {k G : Type u} [Field k] [Group G]
+    (χ : G →* k) : IsIso (diagonalNat.{u,max u v} χ) := by
+  apply (diagonalNat_isIso_iff χ).2
+  intro g hg
+  have e : χ g * χ g⁻¹ = 1 := by rw [← map_mul, mul_inv_cancel, map_one]
+  simp [hg] at e
+
+/-- The natural-number character transported to the coefficient universe. -/
+def liftedDegreeZeroCharacter (k : Type u) [Field k] :
+    ULift.{u} (Multiplicative ℕ) →* k where
+  toFun n := degreeZeroCharacter k n.down
+  map_one' := (degreeZeroCharacter k).map_one
+  map_mul' a b := (degreeZeroCharacter k).map_mul a.down b.down
+
+/-- The positive-degree projection is not invertible on all-graded modules. -/
+theorem degreeZeroCharacter_not_isIso (k : Type u) [Field k] :
+    ¬ IsIso (diagonalNat.{u,max u v} (liftedDegreeZeroCharacter k)) := by
+  intro h
+  have hn := (diagonalNat_isIso_iff _).1 h (ULift.up (Multiplicative.ofAdd 1))
+  exact hn (degreeZeroCharacter_positive k 1 Nat.zero_lt_one)
+
 /-- A homogeneous line has a right dual exactly at an invertible monoid degree. -/
 theorem homogeneousLine_hasRightDual_iff {k S : Type u} [Field k] [Monoid S]
     [DecidableEq S] (s : S) : Nonempty (HasRightDual (homogeneousLine k S s)) ↔ IsUnit s := by

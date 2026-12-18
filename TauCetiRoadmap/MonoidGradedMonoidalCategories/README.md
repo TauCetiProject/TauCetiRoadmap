@@ -167,6 +167,8 @@ character gives an invertible natural transformation exactly when every
 value is nonzero. The inverse multiplies each degree by the inverse scalar.
 The converse tests the constant graded object ULift(k), so the stated
 module universe is max u v when the coefficient field lives in u.
+`diagonalNat_isIso_group` proves every group-grading character is invertible;
+`degreeZeroCharacter_not_isIso` gives the positive-degree projection counterexample.
 Four admitted monoidal-character/duality/pushforward signatures remain.
 
 ### 2.3 Invertibility and the group boundary
