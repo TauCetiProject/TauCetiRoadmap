@@ -368,8 +368,10 @@ product preserves compact objects.
 
 Define `Cat^perf_k := Mod_{Perf(k)}(Cat^perf_∞)`, with the module objects of
 EnhancedDerivedSheaves §E5:abstract.2, and `LinCat^ω_k := Mod_{D∞(k)}(Pr^L_{st,ω})`. Prove that
-`Ind` induces an equivalence `Cat^perf_k ≃ LinCat^ω_k` (Cohn, Proposition 5.6) and that
-`Cat^perf_k` is presentable (HA Corollary 4.2.3.7, p. 529, as used in Cohn, §4).
+`Ind` induces an equivalence `Cat^perf_k ≃ LinCat^ω_k` (Cohn, Proposition 5.6). Prove that
+`Cat^perf_∞` is presentable (BGT Corollary 4.25) and that its tensor product preserves small
+colimits in each variable, so that `Cat^perf_k` is presentable (HA Corollary 4.2.3.7, p. 529, as
+used in Cohn, §4).
 
 *Needs:* §3.1; EnhancedDerivedSheaves §§E1.3, E5:abstract.2–4, E5:presentability.1–2.
 
@@ -414,9 +416,10 @@ Define `Hqe_∞` and `Hmo_∞` as relative localizations (Convention 10). Throug
 the underlying ∞-categories of the two model structures, with homotopy categories Mathlib's
 localizations `Hqe` and `Hmo`. Mapping spaces are Toën's: `Map_{Hqe_∞}(C, D)` is the nerve of the
 category of right quasi-representable `C ⊗^L Dᵒᵖ`-modules and their quasi-isomorphisms (Toën,
-Theorem 4.2 and Corollary 4.8), and `Map_{Hmo_∞}(C, D)` is the nerve of the category of
-`C ⊗^L Dᵒᵖ`-modules `M` with every `M(X, −)` perfect, and their quasi-isomorphisms (Toën,
-Definition 7.1, Theorem 7.2 and Corollary 7.6).
+Theorem 4.2 and Corollary 4.8), and `Map_{Hmo_∞}(C, D)` is `Map_{Hqe_∞}(C, D̂_pe)` for the Morita
+fibrant replacement `D̂_pe` of §1.5, that is, the nerve of the category of `C ⊗^L Dᵒᵖ`-modules `M`
+with every `M(X, −)` perfect, and their quasi-isomorphisms (Toën, Theorems 4.2, 6.1 and 7.2(2),
+with the perfect Morita morphisms of Definition 7.1).
 
 *Needs:* §§1.3, 1.5; GeneralizedCohomology §2.11; DGAInfinity §§5.1, 5.5, 6.5.
 
@@ -737,14 +740,14 @@ Theorem 5.8 and Example 5.11), which needs a theory of enriched ∞-categories t
 ## References
 
 - A. Blumberg, D. Gepner, G. Tabuada, *A universal characterization of higher algebraic K-theory*,
-  Geom. Topol. 17 (2013), 733–838; arXiv:1001.2282v4. Propositions 5.9, 5.10, 5.13, Corollary
-  5.11, Definitions 5.4, 5.8, 5.12, Theorems 4.22–4.23.
+  Geom. Topol. 17 (2013), 733–838; arXiv:1001.2282v4. Propositions 5.9, 5.10, 5.13, Corollaries
+  4.25, 5.11, Definitions 5.8, 5.12.
 - P. Balmer, M. Schlichting, *Idempotent completion of triangulated categories*, J. Algebra 236
   (2001), 819–834. §1.
 - A. Bondal, M. Kapranov, *Enhanced triangulated categories*, Math. USSR Sb. 70 (1991), 93–107.
 - L. Cohn, *Differential graded categories are k-linear stable infinity categories*,
-  arXiv:1308.2587v2. Definitions 2.19, 2.29, Propositions 2.20, 2.24, 2.25, 2.30, 5.6, Corollaries
-  2.21, 3.25, 5.5, 5.7, Remark 2.32, Notation 4.7, Theorem 4.42.
+  arXiv:1308.2587v2. Definition 2.19, Propositions 2.24, 2.25, 2.30, 5.6, Corollaries 2.21, 3.25,
+  5.5, 5.7, Remark 2.32, Notation 4.7, Theorem 4.42.
 - V. Drinfeld, *DG quotients of DG categories*, J. Algebra 272 (2004), 643–691; arXiv:math/0210114.
   §2.4, Main Theorem 1.6.2, Theorem 3.4.
 - G. Faonte, *Simplicial nerve of an A-infinity category*, Theory Appl. Categ. 32 (2017), No. 2,
@@ -767,5 +770,4 @@ Theorem 5.8 and Example 5.11), which needs a theory of enriched ∞-categories t
 - G. Tabuada, *Invariants additifs de dg-catégories*, Int. Math. Res. Not. 2005, no. 53,
   3309–3339; arXiv:math/0507227v1. Théorème 5.1, Remarque 5.3.
 - B. Toën, *The homotopy theory of dg-categories and derived Morita theory*, Invent. Math. 167
-  (2007), 615–667; arXiv:math/0408337v7. Theorem 4.2, Corollary 4.8, Definition 7.1, Theorem 7.2,
-  Corollary 7.6.
+  (2007), 615–667; arXiv:math/0408337v7. Theorems 4.2, 6.1, 7.2, Corollary 4.8, Definition 7.1.
