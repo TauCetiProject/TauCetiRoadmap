@@ -1706,6 +1706,12 @@ It leaves to named roadmaps:
   `#^k (S² × S²)` for `k ≥ 4`.
 - Mappings of finite distortion (IwaniecMartin2001, Ch. 6) lie outside this roadmap and its Parts
   II and III.
+- The planar theory beyond §2.10 belongs to PlanarQuasiconformalMaps: the modulus of path
+  families in the plane, the regularity of planar quasiconformal maps, the Stoilow factorization
+  of a planar quasiregular map into a holomorphic map and a quasiconformal map, with the
+  openness, discreteness and composition of planar quasiregular maps that follow from it,
+  pullbacks of Beltrami coefficients, and the gluing theorems. Those statements are planar; the
+  ones listed above for Part II are the `n`-dimensional ones.
 
 ## Exact supplier contracts
 
