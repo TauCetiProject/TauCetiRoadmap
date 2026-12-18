@@ -107,6 +107,7 @@ body:
         - AutomorphicSpectralTheory
         - AutomorphicSpectralTheoryPartII
         - AutomorphismsOfFreeGroups
+        - AutomorphismsOfTheAffinePlane
         - AutomorphyLiftingBeyondTaylorWiles
         - AxKochenErshov
         - AxiomaticCharacterizationsOfEntropy
@@ -665,6 +666,7 @@ body:
         - LocallyAnalyticRepresentationsOfLocalGroups
         - LocallyCompactAbelianGroups
         - LocallyConvexDuality
+        - LocallyNilpotentDerivationsAndExponentialMaps
         - LogCalabiYauPairs
         - LogConcaveFunctionalInequalities
         - LogPluricanonicalForms
