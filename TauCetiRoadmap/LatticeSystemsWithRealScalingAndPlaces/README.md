@@ -1241,10 +1241,10 @@ In the place of real filtrations of K²: h(r(ℓ), ev 1_(ℓ′)) = ±1/4 accord
 
 ## Downstream consumers
 
-The consumers named here are planned roadmaps; none of them is stated, and nothing here rests on them.
+The consumers named here are later roadmaps; nothing here rests on them.
 
 - **RealisationOfMatrixRankFunctionalsPartII** would build closed systems that realise shift-preorder functionals. It would use lattice systems with chain and tails, the log index and the shift lattice of lattices (3.1–3.3), closed systems with truncation, the scaling flow, rate, purity and saturation (4.1–4.4, 5.1–5.4), both named scalar conditions (4.2), actions (8.1–8.2), the closed system around a lattice system (10.1), and, for its Checks, the finite-length system over ℤ by restriction of scalars (4.5, 6.1).
-- **EntropyProfilesAndGaussianModelsPartII** would use lattice and closed systems (Layers 3–5), the reduction to a finite-mass system of mass 1 under the trivial scalar condition (9.1–9.3) for its representation theorem, and the closed system around a lattice system (10.1).
+- **EntropyProfilesAndGaussianModelsPartII** uses lattice and closed systems (Layers 3–5), the reduction to a finite-mass system of mass 1 under the trivial scalar condition (9.1–9.3) for its representation theorem, the closed system around a lattice system (10.1), and 4.5 and 6.1 for a Check.
 - Later roadmaps of the same family would use places, the pairing b and local heights (Layers 11–13), determinants under scalar conditions (Layer 7) and the reduction over F_P (9.3–9.4).
 
 ## Scope and ownership
