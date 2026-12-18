@@ -55,7 +55,10 @@ invariants.
   `0` (no relation) elsewhere. The right-angled Coxeter group of `Γ` is Mathlib's
   `Γ.coxeterMatrix.Group`.
 - **Names.** A name in code font that is neither in Mathlib or Tau Ceti nor declared in
-  `Suggested.lean` is a proposed name for a target of this roadmap.
+  `Suggested.lean` is a proposed name for a target of this roadmap. The dot form of this text
+  (`Γ.RightAngledArtinGroup`) is the intended one; `Suggested.lean` declares its names inside the
+  roadmap namespace, where a name whose first explicit argument has a Mathlib or Tau Ceti type is
+  applied as a function (`RightAngledArtinGroup Γ`).
 
 ## Layer 1: the groups
 
