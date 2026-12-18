@@ -1845,15 +1845,20 @@ specific groups beyond 4.5 (Kapovich–Kleiner, Bowditch's cut-point theory).
 ### From TauCetiRoadmap.CoarseGeometryOfGroupsDictionary
 
 - §1.1 close maps; §1.2 coarse Lipschitz maps, quasi-isometric embeddings and quasi-isometries; §1.3
-  quasi-geodesics; §1.4 word metrics, `dist_cayleySimpleGraph`, `wordLength_le_iSup_mul_wordLength`;
-  §1.5 ends.
+  quasi-geodesics; §1.4 word metrics,
+  `TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.dist_cayleySimpleGraph`,
+  `TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.wordLength_le_iSup_mul_wordLength`; §1.5 ends.
 - §2.1 `IsCocompactAction`, `IsCoboundedAction`; §2.2 `IsMetricallyProperAction`,
-  `IsGeometricAction`, `isGeometricAction_iff`.
-- §3.1 `IsHyperbolicWith`, `IsRipsHyperbolicWith`, `isHyperbolicWith_two_mul_of_basepoint`; §3.2 the
+  `IsGeometricAction`, `TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.isGeometricAction_iff`.
+- §3.1 `IsHyperbolicWith`, `IsRipsHyperbolicWith`,
+  `TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.isHyperbolicWith_two_mul_of_basepoint`; §3.2 the
   sequential boundary, extended Gromov product, bordification topology, geodesic rays and the map
-  from rays to the boundary; §3.3 `isHyperbolicWith_three_mul`, `isRipsHyperbolicWith_three_mul`.
-- §4.1 hyperbolic groups; §4.2 `IsQuasiconvex`, `IsQuasiconvex.exists_prod_eq`; §4.3 the boundary of
-  a hyperbolic group.
+  from rays to the boundary; §3.3
+  `TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.isHyperbolicWith_three_mul`,
+  `TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.isRipsHyperbolicWith_three_mul`.
+- §4.1 hyperbolic groups; §4.2 `IsQuasiconvex` and the finite generation of quasiconvex subgroups
+  (every element `h` of a `K`-quasiconvex subgroup `H` is a product of at most `|h|_P` elements of
+  `H` of `P`-length at most `2K + 1`); §4.3 the boundary of a hyperbolic group.
 - §5.1 `distinctTriples`, `IsConvergenceAction`, `HasConvergenceProperty`, `limitSet`; §5.2
   `IsLoxodromic`, conical points.
 
