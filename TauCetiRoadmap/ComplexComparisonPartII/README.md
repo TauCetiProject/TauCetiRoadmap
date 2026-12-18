@@ -3687,7 +3687,7 @@ algebraizes the lattice and connection. Its API: restriction to an open; pullbac
 and II.5.1–5.9, pp. 91–98, with the replacement proof of II.4.1 in the author's 1971 erratum,
 pp. 1–3). *Needs:* the curve-condition `RegularSingular` definition; `CanonicalLogExtension`;
 `analyticFlatConnectionLocalSystem`; `DifferentialOperatorAnalytification`;
-ResolutionOfSingularitiesCharacteristicZero §6.2 (SNC compactification) and
+ResolutionOfSingularitiesCharacteristicZero §6.2 (SNC compactification);
 §C1.9 (`properSchemeGagaEquivalence`).
 
 The residue-strip functions also have an elementary API. For `a ∈ ℂ`,
