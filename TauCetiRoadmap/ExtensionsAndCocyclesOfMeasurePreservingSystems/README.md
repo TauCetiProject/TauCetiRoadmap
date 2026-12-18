@@ -262,8 +262,9 @@ with values in `K`. The *skew product* `X ×_α K ⧸ L` is the space `X × K �
 - **One transformation.** For `Γ = Multiplicative ℤ`, the generator acts on `X ×_α K` by
   `T_ρ (x, k) = (T x, ρ x * k)` with `ρ = α (ofAdd 1)`.
 
-(Host–Kra, *Nilpotent Structures in Ergodic Theory*, Ch. 5, §§1–2; Glasner, *Ergodic Theory via
-Joinings*, Ch. 6, §3.)
+(Host–Kra, *Nilpotent Structures in Ergodic Theory*, Ch. 5, §§1–2; Zimmer, *Extensions of ergodic
+group actions*, §3, for the skew product over a compact group and Lemma 3.3 for cohomologous
+cocycles.)
 
 *Needs:* §0.3; ClassicalErgodicTheory §0.1; RepresentationTheory/CompactGroups §§0.1, 5.2;
 Mathlib `MeasureTheory.Measure.prod`, `QuotientGroup.mk`, `PontryaginDual`.
@@ -403,7 +404,8 @@ Prove:
 
 - **Realization (Mackey).** Every ergodic compact system is isomorphic modulo null sets to a
   rotation `(K ⧸ L, c)` with `c` of dense range (`exists_rotation_of_compact`; Mackey, *Ergodic
-  transformation groups with a pure point spectrum*). *Route:* take for `K` the closure of the
+  transformation groups with a pure point spectrum*, Theorem 1, which is the case of a one-point
+  base of Zimmer, *Extensions of ergodic group actions*, Theorem 4.3). *Route:* take for `K` the closure of the
   image of `Γ` in the unitary group of `L²(μ)` with the strong operator topology, which is
   compact because every orbit is totally bounded; `K` acts on the measure algebra of `μ`, and by
   ergodicity transitively on a point realization.
@@ -529,37 +531,58 @@ and Combinatorial Number Theory*, Ch. 6; Zimmer, *Extensions of ergodic group ac
 ### 2.2 The Mackey group
 
 Let `Y` be an ergodic system, `K` a compact group and `α` a strict cocycle on `Y` with values in
-`K`. Prove (Zimmer, *Extensions of ergodic group actions*; Glasner, *Ergodic Theory via Joinings*,
-Ch. 6, §§3–4):
+`K`. Prove the following. Items 1 to 4 are Zimmer, *Extensions of ergodic group actions*, §3;
+items 5 and 6 come with routes. Zimmer works with a locally compact second countable group acting
+on the right of a Lebesgue space and the cocycle identity `α (s, g h) = α (s, g) α (s g, h)`; his
+countable discrete case is the present setting with the order of products reversed, so that his
+cosets `k M` become the cosets `M k` below.
 
 1. **Existence.** There are a closed subgroup `M ≤ K` and a strict cocycle `β` cohomologous to
    `α` with `β g y ∈ M` for all `g`, `y`, such that `Y ×_β M` is ergodic
-   (`exists_mackeyGroup`). Such an `M` is a *Mackey group* of `α`.
-2. **Uniqueness.** Two Mackey groups of `α` are conjugate in `K`.
+   (`exists_mackeyGroup`). Such an `M` is a *Mackey group* of `α`. (Zimmer, Corollary 3.8 (i)
+   and (ii), with Lemma 3.6 for the values in `M` at every point.)
+2. **Uniqueness.** Two Mackey groups of `α` are conjugate in `K`, and every conjugate of a
+   Mackey group is one. (Zimmer, Corollary 3.8 (iii) and Theorem 3.9: if `Y ×_β M` is ergodic
+   then `β` is minimal in his sense also as a cocycle with values in `K`.)
 3. **Ergodic components.** With `β` and `M` as in item 1, a function on `Y ×_β K` is invariant
    under `Γ` if and only if it is almost everywhere of the form `(y, k) ↦ F (Mk)` for a
    measurable `F` on the space `M \ K` of right cosets. The ergodic decomposition of
    `ν.prod m_K` for the action of `Y ×_β K` is the family of measures
-   `(ν.prod m_M).map fun (y, m) ↦ (y, m * k)` indexed by `Mk`.
+   `(ν.prod m_M).map fun (y, m) ↦ (y, m * k)` indexed by `Mk`. *Route:* a Borel section of
+   `K → M \ K` identifies `Y ×_β K` with the product of `Y ×_β M` and `M \ K`, on which `Γ`
+   acts trivially (the proof of Zimmer, Theorem 3.9).
 4. **Ergodicity.** `Y ×_α K` is ergodic if and only if `K` is a Mackey group of `α`, if and only
-   if `α` is not cohomologous to a cocycle with values in a proper closed subgroup of `K`. For a
-   closed subgroup `L`, `Y ×_α K ⧸ L` is ergodic if and only if `M * L = K`.
+   if `α` is not cohomologous to a cocycle with values in a proper closed subgroup of `K`
+   (Zimmer, Theorem 3.5 and Corollary 3.8 (ii)). For a closed subgroup `L`, `Y ×_α K ⧸ L` is
+   ergodic if and only if `M * L = K`, that is, `M` acts transitively on `K ⧸ L`; this
+   condition does not change when `M` is replaced by a conjugate. *Route:* by item 3 an
+   invariant function on `Y ×_α K ⧸ L` is a function on the double coset space `M \ K ⧸ L`,
+   and the image of `m_K` there has full support, so it is a point mass exactly when the space
+   is a single point.
 5. **Intermediate factors.** If `Y ×_α K` is ergodic, the factor σ-algebras between that of `Y`
    and the full one are exactly, modulo null sets, the σ-algebras of sets invariant under the
    vertical rotations `V_u`, `u ∈ L`, for closed subgroups `L ≤ K`; distinct subgroups give
    distinct σ-algebras, and the factor of `L` is `Y ×_α K ⧸ L`
-   (`factorAlgebra_groupExtension_eq`). *Route:* the relatively independent self-joining of
-   `Y ×_α K` over an intermediate factor is an invariant measure on
-   `{((y, k), (y, k'))}`, which is `Y ×_α K × K` through `((y, k), (y, k * u)) ↦ (y, k, u)`
-   with `Γ` acting trivially on the last coordinate; its ergodic components are the graphs of
-   the vertical rotations, and the set of `u` that occur is a closed subgroup `L`.
+   (`factorAlgebra_groupExtension_eq`). *Route:* let `𝓩` be an intermediate factor σ-algebra
+   and `L` the closed subgroup of the `u` with `V_u` fixing every `𝓩`-measurable set modulo
+   null sets. The relatively independent self-joining `λ` of `Y ×_α K` over `𝓩` lives on the
+   pairs `((y, k), (y, k'))`, and `((y, k), (y, k')) ↦ (y, k, k⁻¹ * k')` carries it to an
+   invariant measure on `(Y ×_α K) × K`, `Γ` acting trivially on the last factor. Its
+   conditional measures given the last coordinate are invariant with average `ν.prod m_K`,
+   which is ergodic, so `λ` is the image of `(ν.prod m_K).prod P` for a probability measure
+   `P` on `K`, and `E(F | 𝓩) = ∫ F ∘ V_(u⁻¹) dP(u)` for `F ∈ L²`. For `F` that is
+   `𝓩`-measurable this forces `F ∘ V_(u⁻¹) = F` for `P`-almost every `u`, so `P` is carried by
+   `L`; hence every `F` fixed by the `V_u`, `u ∈ L`, satisfies `E(F | 𝓩) = F`.
 6. **Automorphisms over the base.** If `Y ×_α K` is ergodic, the measure-preserving maps of
    `Y ×_α K` that commute with `Γ` and with the projection to `Y` are, modulo null sets, exactly
-   the vertical rotations.
+   the vertical rotations. *Route:* the graph of such a map `Φ` is a self-joining over `Y`, so
+   as in item 5 it is the image of `(ν.prod m_K).prod P`; a graph has point masses as
+   conditional measures, so `P` is a point mass `δ_u` and `Φ = V_(u⁻¹)` almost everywhere.
 
-*Needs:* §§0.3–0.5; GeometryOfNumbersAndQuadraticArithmetic §4.2;
-RepresentationTheory/CompactGroups §5.2; Mathlib `Subgroup.IsClosed`; Tau Ceti
-`TauCeti.exists_measurable_forall_mem`, `IsOpenQuotientMap.exists_measurable_rightInverse`.
+*Needs:* §§0.1, 0.3–0.5; ClassicalErgodicTheory §0.8; GeometryOfNumbersAndQuadraticArithmetic
+§4.2; RepresentationTheory/CompactGroups §5.2; Mathlib `Subgroup.IsClosed`; Tau Ceti
+`TauCeti.exists_measurable_forall_mem`, `IsOpenQuotientMap.exists_measurable_rightInverse`,
+`TauCeti.relativeSelfJoining`.
 
 **Checks.**
 
@@ -577,29 +600,58 @@ RepresentationTheory/CompactGroups §5.2; Mathlib `Subgroup.IsClosed`; Tau Ceti
 
 Prove, for an extension `π : X → Y` with `X` ergodic:
 
+- **The Mackey–Zimmer theorem.** Let `K` be a compact group, `L ≤ K` a closed subgroup, `α` a
+  strict cocycle on `Y` with values in `K`, and `θ : X → K ⧸ L` a measurable map with
+  `θ (g • x) = α g (π x) • θ x` for every `g` and `μ`-almost every `x`, such that
+  `π⁻¹(Y) ⊔ MeasurableSpace.comap θ inferInstance` is the full σ-algebra modulo `μ` (`X` is a
+  *homogeneous extension* of `Y` by `K ⧸ L`). Then there are a closed subgroup `H ≤ K` and a
+  strict cocycle `β` on `Y` with values in `H`, cohomologous to `α` as a cocycle with values in
+  `K`, such that `Y ×_β H` is ergodic and `X` is isomorphic over `Y` to `Y ×_β H ⧸ (H ⊓ L)`
+  (`exists_homogeneous_of_homogeneousExtension`). For `L = ⊥` this says that an ergodic group
+  extension is a skew product by a Mackey group of its cocycle. (Jamneshan and Tao, *An
+  uncountable Mackey–Zimmer theorem*, Theorem 1.6 (ii) for countable `Γ`, standard `Y` and
+  metrizable `K`, deduced in §11 there from Theorem 1.7 (ii); the subgroup `H ⊓ L` is fixed in
+  §10 there and the cohomology of `β` with `α` in §11.) *Route:* the pairs `(x, k)` with
+  `k L = θ x`, with `μ` times the image of `m_L` on the coset `θ x` and the action
+  `g • (x, k) = (g • x, α g (π x) * k)`, form a system over `X`; almost every ergodic component
+  of it projects to `μ`, which is ergodic, and is an ergodic group extension `X'` of `Y` with
+  vertical coordinate `k`. The image of `X'` in `Y ×_α K` is an ergodic invariant measure
+  projecting to `ν`, and its average over the vertical rotations is `ν.prod m_K`, so it is an
+  ergodic component of `ν.prod m_K`. By §2.2, item 3, after the transfer function from `α` to a
+  cocycle with values in a Mackey group `H₀` it is `(ν.prod m_H₀).map fun (y, h) ↦ (y, h * k₀)`
+  for some `k₀`. With `H = k₀⁻¹ * H₀ * k₀` and the transfer function multiplied on the left by
+  `k₀⁻¹`, this gives `X' ≅ Y ×_β H`, carries `θ` into `H ⧸ (H ⊓ L) ⊆ K ⧸ L`, and so gives
+  `X ≅ Y ×_β H ⧸ (H ⊓ L)`.
 - **Structure theorem.** `π` is compact if and only if there are a compact group `K`, a closed
   subgroup `L ≤ K` and a strict cocycle `α` on `Y` with values in `K` such that `X` is isomorphic
   over `Y` to `Y ×_α K ⧸ L` (`isCompactExtension_iff_exists_homogeneous`). The triple can be
-  chosen with `Y ×_α K` ergodic.
+  chosen with `Y ×_α K` ergodic. (Zimmer, *Extensions of ergodic group actions*, Theorem 4.3,
+  whose hypothesis "relatively discrete spectrum" is compactness in the sense of §2.1 by
+  Jamneshan, *An uncountable Furstenberg–Zimmer structure theory*, Remark 4.2; the module form
+  is Theorem 5.3 there, and the converse Remark 5.5.)
 - Hence every compact extension `X → Y` with `X` ergodic is a factor, over `Y`, of an ergodic
   group extension of `Y`.
 
-*Route.* Given a compact extension, the invariant modules of finite rank with the bounded
-orthonormal generators of §2.1 give measurable maps from `X` to finite-dimensional unitary frames
-over `Y`; the countably many of them together map `X` into a product of homogeneous spaces of
-unitary groups, on which `Γ` acts through a cocycle with values in the product `U` of the
-unitary groups, and ergodicity of `X` puts the image in a single orbit of the Mackey group of
-§2.2. The converse is the skew-product item of §2.1.
+*Route for the structure theorem.* `L²(μ)` is separable, so countably many invariant modules of
+finite rank `M_i` span a dense subspace. By §2.1 each has bounded generators
+`F_i = (f_1, …, f_(r_i))` with `E(f_j * conj f_l | π⁻¹(Y)) = δ_jl` and `∑ j, ‖f_j‖ ^ 2 = r_i`
+almost everywhere, and `F_i (g • x) = A_i g (π x) • F_i x` for a cocycle `A_i` with values in
+the unitary group `U(r_i)`. Then `θ = (F_i / √r_i)_i` maps `X` to the product of the unit
+spheres `U(r_i) ⧸ U(r_i - 1)`, which is `U ⧸ L` for `U = ∏ U(r_i)` and `L = ∏ U(r_i - 1)`;
+`π` and `θ` generate the σ-algebra of `X`, and the Mackey–Zimmer theorem applies (Jamneshan, the
+proof of Theorem 5.3). The converse is the skew-product item of §2.1.
 
-(Zimmer, *Extensions of ergodic group actions*; Glasner, *Ergodic Theory via Joinings*, Ch. 9,
-§2.)
-
-*Needs:* §§0.4, 2.1, 2.2; Mathlib `Matrix.unitaryGroup`; Tau Ceti
-`TauCeti.exists_measurable_forall_mem`.
+*Needs:* §§0.3, 0.4, 2.1, 2.2; GeometryOfNumbersAndQuadraticArithmetic §4.2; Mathlib
+`Matrix.unitaryGroup`, `MeasureTheory.Measure.prod`; Tau Ceti
+`TauCeti.exists_measurable_forall_mem`, `IsOpenQuotientMap.exists_measurable_rightInverse`.
 
 **Checks.**
 
 - For `Y` a point this is the realization theorem of §1.3.
+- In the Mackey–Zimmer theorem `H` can be smaller than `K`: for `Y` the rotation of
+  `UnitAddCircle` by an irrational `a`, `X = Y` with `π` the identity, `K = Circle`, `L = ⊥`,
+  the constant cocycle `α = exp (2πi a)` and `θ x = exp (2πi x)`, the conclusion holds with
+  `H = ⊥` and `β = 1`, the transfer function being `x ↦ (θ x)⁻¹`.
 - A two-point extension `X = Y × Bool`, with `g • (y, b) = (g • y, b xor ε g y)` for a cocycle
   `ε` with values in `Bool`, is the case `K = ℤ/2`, `L = ⊥`.
 
@@ -630,7 +682,10 @@ indicator lies in the closed span of the generalized eigenfunctions over `𝓨`.
   isomorphism modulo null sets.
 
 (Furstenberg, *Recurrence in Ergodic Theory and Combinatorial Number Theory*, Ch. 6; Glasner,
-*Ergodic Theory via Joinings*, Ch. 9, §§4–5.)
+*Ergodic Theory via Joinings*, Ch. 9, §§4–5; Zimmer, *Ergodic actions with generalized discrete
+spectrum*, Theorem 7.3 and Corollary 7.10, with relative weak mixing defined there, Definition
+7.9, by ergodicity of the relative product; Jamneshan, *An uncountable Furstenberg–Zimmer
+structure theory*, Theorem 1.2.)
 
 *Needs:* §§0.1, 1.1, 1.4, 2.1; ClassicalErgodicTheory §§0.8, 1.5; Tau Ceti
 `TauCeti.relativeIndependentJoining`, `TauCeti.relativeSelfJoining`,
@@ -694,18 +749,25 @@ values in `K`. Prove (Host–Kra, *Nilpotent Structures in Ergodic Theory*, Ch. 
 
 Let `(X, μ)` be a system, not necessarily ergodic, `K` a compact abelian group and `α` a cocycle
 with values in `K`. Prove that `α` is a coboundary if and only if `χ ∘ α` is a coboundary, with
-values in `Circle`, for every `χ : K̂` (`isCoboundary_iff_forall_character`; Moore and Schmidt,
-*Coboundaries and homomorphisms for nonsingular actions and a problem of H. Helson*, Theorem 4.3;
-Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, Lemma C.1).
+values in `Circle`, for every `χ : K̂` (`isCoboundary_iff_forall_character`). This is Moore and
+Schmidt, *Coboundaries and homomorphisms for nonsingular actions and a problem of H. Helson*,
+Theorem 4.3, in the form of Jamneshan and Tao, *An uncountable Moore–Schmidt theorem*,
+Theorem 1.1: `Γ` countable and discrete, `X` a standard Borel space with a probability measure,
+`K` compact metrizable abelian, the cocycle and coboundary identities holding almost everywhere
+for each `g`, and no ergodicity. (Theorem 1.6 there drops the countability hypotheses for
+actions on measure algebras, and §6 there recovers Theorem 1.1 from it; Host–Kra,
+*Nonconventional ergodic averages and nilmanifolds*, Lemma C.1, is the case of one
+transformation.)
 
-*Route.* Choose for each `χ` a measurable `f_χ : X → Circle` with
-`χ (α g x) = f_χ (g • x) / f_χ x`. Then `c (χ, χ') = f_χ * f_χ' / f_(χ * χ')` is invariant under
-`Γ`, and it is a symmetric 2-cocycle of the countable discrete group `K̂` with values in the group
-`A` of classes of `Γ`-invariant measurable maps `X → Circle`. The group `A` is divisible, so every
-commutative extension of `K̂` by `A` splits, and there are `b_χ ∈ A` with
-`c (χ, χ') = b_χ * b_χ' / b_(χ * χ')`. The maps `f_χ / b_χ` are multiplicative in `χ` almost
-everywhere, so for almost every `x` they define a character of `K̂`, that is, by duality, a point
-`φ x ∈ K`; and `φ` is a transfer function for `α`.
+*Route* (Jamneshan and Tao, §4, with the group of invariant maps in place of the constants).
+Choose for each `χ` a measurable `f_χ : X → Circle` with `χ (α g x) = f_χ (g • x) / f_χ x`. Then
+`f_(χ * χ') / (f_χ * f_χ')` lies in the group `A` of classes of `Γ`-invariant measurable maps
+`X → Circle`, a subgroup of the group `B` of classes of all measurable maps `X → Circle`. The
+group `A` is divisible (take measurable `n`-th roots), hence injective, so there is a
+homomorphism `w : B → A` that is the identity on `A`. The classes `f_χ / w f_χ` still satisfy
+`χ (α g x) = f_χ (g • x) / f_χ x` and are multiplicative in `χ`; since `K̂` is countable, for
+almost every `x` they define a character of `K̂`, that is, by duality, a point `φ x ∈ K`, and
+`φ` is a transfer function for `α`.
 
 *Needs:* §0.3; LocallyCompactAbelianGroups §1.1; VonNeumannAlgebras §11.12; Mathlib
 `PontryaginDual`, `DivisibleBy`, `AddCommGrpCat.injective_of_divisible`.
@@ -826,18 +888,30 @@ ordinals, `distalTower Γ 𝓨 μ 0 = 𝓨`, `distalTower Γ 𝓨 μ (ξ + 1) = 
 - Anzai's skew product over a point has tower `⊥`, first coordinate, everything: it is distal of
   order `2`.
 - A weakly mixing system has `distalFactor Γ ⊥ μ = ⊥`, of order `0`.
-- The supremum at limit ordinals is needed: on `ℕ → UnitAddCircle` with Haar measure, the map
-  `(T x) 0 = x 0 + a`, `(T x) (n + 1) = x (n + 1) + x n`, with `a` irrational, is the inverse
-  limit of its restrictions to the first `n` coordinates, each a compact extension of the
-  preceding one. Its tower is `distalTower n` = the first `n` coordinates, so it is distal of
-  order `ω`.
+- The supremum at limit ordinals is needed. On `ℕ → UnitAddCircle` with Haar measure let
+  `(T x) 0 = x 0 + a` and `(T x) (n + 1) = x (n + 1) + x n`, with `a` irrational, and let `𝓕_n`
+  be the σ-algebra of the coordinates `0, …, n - 1`. The system is ergodic, and
+  `distalTower Γ ⊥ μ n = 𝓕_n mod μ` for every `n : ℕ`, so `distalTower Γ ⊥ μ ω` is the full
+  σ-algebra and the system is distal of order `ω`. Indeed `𝓕_(n+1)` is a circle extension of
+  `𝓕_n` with cocycle `x ↦ x (n - 1)` (the constant `a` for `n = 0`), hence compact over it.
+  Conversely, `T` carries the character with frequencies `m` to a constant multiple of the
+  character with frequencies `m'`, `m' j = m j + m (j + 1)`. If the last nonzero frequency of `m`
+  sits at an index `J > n`, the frequency at `J - 1` grows linearly along the orbit, so the
+  summands `L²(𝓕_n) ⊗ e` indexed by the frequencies at the indices `≥ n` of such characters `e`
+  fall into infinite orbits of `T`. For the bounded generators `f_1, …, f_r` of §2.1 of an
+  invariant `𝓕_n`-module of finite rank and `P_q` the projection on the summand `q`, the numbers
+  `∑ i, ‖P_q f_i‖ ^ 2` add up to `r` over all `q` and are constant along the orbits of `T`, so
+  they vanish on infinite orbits and the module lies in `L²(𝓕_(n+1))`.
 
 ### 4.2 The structure theorem
 
 Let `X` be an ergodic system and `𝓨` a factor σ-algebra, with `𝓓 = distalFactor Γ 𝓨 μ`. Prove
 (Furstenberg, *Ergodic behavior of diagonal measures and a theorem of Szemerédi on arithmetic
-progressions*; Zimmer, *Ergodic actions with generalized discrete spectrum*; Glasner, *Ergodic
-Theory via Joinings*, Ch. 10, §3):
+progressions*; Zimmer, *Ergodic actions with generalized discrete spectrum*, where "generalized
+discrete spectrum over `Y`", Definition 8.4, is distality over `Y`, and the intermediate factors
+item is Theorem 9.11 with Theorem 8.7 and Proposition 8.6; Jamneshan, *An uncountable
+Furstenberg–Zimmer structure theory*, Theorem 1.1; Glasner, *Ergodic Theory via Joinings*,
+Ch. 10, §3):
 
 - **Structure theorem.** `𝓓` is distal over `𝓨`, and the extension of `𝓓` by `X` is relatively
   weakly mixing (`isRelativelyWeakMixing_distalFactor`).
@@ -995,7 +1069,7 @@ All paths are relative to the Tau Ceti repository.
 - H. Furstenberg, *Recurrence in Ergodic Theory and Combinatorial Number Theory*, Princeton
   University Press, 1981: Ch. 6.
 - E. Glasner, *Ergodic Theory via Joinings*, Mathematical Surveys and Monographs 101, American
-  Mathematical Society, 2003: Ch. 6, §§3–4; Ch. 9, §§2–5; Ch. 10, §§3–4.
+  Mathematical Society, 2003: Ch. 9, §§2–5; Ch. 10, §§3–4.
 - P. R. Halmos and J. von Neumann, *Operator methods in classical mechanics II*, Ann. of Math. 43
   (1942), 332–350.
 - B. Host and B. Kra, *Nonconventional ergodic averages and nilmanifolds*, Ann. of Math. 161
@@ -1003,10 +1077,19 @@ All paths are relative to the Tau Ceti repository.
   Corollary C.4.
 - B. Host and B. Kra, *Nilpotent Structures in Ergodic Theory*, Mathematical Surveys and
   Monographs 236, American Mathematical Society, 2018: Ch. 3, §§5–6; Ch. 4, §§1–3; Ch. 5, §§1–3.
+- A. Jamneshan, *An uncountable Furstenberg–Zimmer structure theory*, Ergodic Theory Dynam.
+  Systems 43 (2023), 2404–2436; cited in the numbering of arXiv:2103.17167v4: Theorems 1.1, 1.2,
+  5.3 and Remarks 4.2, 5.5.
+- A. Jamneshan and T. Tao, *An uncountable Moore–Schmidt theorem*, arXiv:1911.12033v4:
+  Theorems 1.1, 1.6; §§4, 6.
+- A. Jamneshan and T. Tao, *An uncountable Mackey–Zimmer theorem*, Studia Math. 266 (2022),
+  241–289; cited in the numbering of arXiv:2010.00574v4: Theorems 1.6, 1.7; §§10–11.
 - G. W. Mackey, *Ergodic transformation groups with a pure point spectrum*, Illinois J. Math. 8
   (1964), 593–600.
 - C. C. Moore and K. Schmidt, *Coboundaries and homomorphisms for nonsingular actions and a
   problem of H. Helson*, Proc. London Math. Soc. 40 (1980), 443–475: Theorem 4.3.
-- R. J. Zimmer, *Extensions of ergodic group actions*, Illinois J. Math. 20 (1976), 373–409.
+- R. J. Zimmer, *Extensions of ergodic group actions*, Illinois J. Math. 20 (1976), 373–409:
+  §3 (Lemmas 3.3, 3.6, Theorems 3.5, 3.9, Corollary 3.8) and Theorem 4.3.
 - R. J. Zimmer, *Ergodic actions with generalized discrete spectrum*, Illinois J. Math. 20
-  (1976), 555–588.
+  (1976), 555–588: Theorem 7.3, Definition 7.9, Corollary 7.10, Definition 8.4, Proposition
+  8.6, Theorems 8.7 and 9.11.
