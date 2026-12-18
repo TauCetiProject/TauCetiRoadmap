@@ -66,7 +66,10 @@ is growth series. Layer 3 is cones, regular languages and rationality.
 - **Words and languages.** A word is a list in `ι × Bool`, as for `P.wordProd`; a language is
   Mathlib's `Language (ι × Bool)`. A word `l` is geodesic when `P.IsGeodesic l`.
 - **Names.** A name in code font that is neither in Mathlib or Tau Ceti nor declared in
-  `Suggested.lean` is a proposed name for a target of this roadmap.
+  `Suggested.lean` is a proposed name for a target of this roadmap. The dot form of this text
+  (`P.growth n`) is the intended one; `Suggested.lean` declares its names inside the roadmap
+  namespace, where a name whose first explicit argument has a Mathlib or Tau Ceti type is applied
+  as a function (`growth P n`).
 
 ## Layer 1: growth functions
 
