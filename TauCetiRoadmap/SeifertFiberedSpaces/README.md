@@ -277,16 +277,23 @@ sides (`4g` sides paired as `a b a⁻¹ b⁻¹`, `k` pairs of sides meeting at c
 exactly when `χ° < 0`, and apply Poincaré's polygon theorem (FuchsianOrbifolds §2.3); the area
 formula is FuchsianOrbifolds §4.5. Hyperbolic, otherwise (nonempty boundary or nonorientable
 underlying surface): write `Q` as an orientable cone orbifold `Q₀` with nonempty boundary, of the
-same `χ°`, with some of its boundary circles capped by cross-caps; cut `Q₀` along disjoint simple
+same `χ°`, with some of its boundary circles capped by cross-caps and some *folded*, a folded
+circle standing for two cone points of order `2` (below); cut `Q₀` along disjoint simple
 closed curves avoiding the cone points into generalized pairs of pants, spheres with three
 *holes*, each hole a boundary circle or a cone point, at least one a boundary circle. A generalized
 pair of pants with `χ° < 0` and prescribed boundary lengths `ℓ > 0` has a hyperbolic structure with
 geodesic boundary: double a generalized right-angled hexagon whose alternate sides have lengths
 `ℓ/2`, a side of length `0` at a cone point of order `m` being replaced by a vertex of angle `π/m`;
 such a polygon exists exactly when the angle sum is less than that of a Euclidean one, which is the
-condition `χ° < 0` (hyperbolic trigonometry, Ratcliffe [Rat], §3.5). Glue the pants along boundary geodesics of equal length by isometries,
-and cap a boundary geodesic by a cross-cap by identifying it with itself through the rotation by
-half its length, which extends the hyperbolic structure across a Möbius band collar. Spherical and
+condition `χ° < 0` (hyperbolic trigonometry, Ratcliffe [Rat], §3.5). Glue the pants along
+boundary geodesics of equal length by isometries; cap a boundary geodesic by a cross-cap by
+identifying it with itself through the rotation by half its length, which extends the hyperbolic
+structure across a Möbius band collar; and fold a boundary geodesic by identifying it with itself
+through a reflection of the circle, whose two fixed points become cone points of angle `π`, that
+is of order `2`. A fold is needed when `Q` is a
+disc or a projective plane whose cone points, at least three, all have order `2`, as `D²(2, 2, 2)`
+and `P²(2, 2, 2)`: without one `Q₀` is a disc, and every cut of it into generalized pairs of pants
+has a piece with two cone points, `D²(2, 2)`, of `χ° = 0`. Spherical and
 Euclidean: the finitely many cases of §1.5, each with an explicit group (cyclic, dihedral,
 tetrahedral, octahedral and icosahedral rotation groups and their extensions by `−I`; the five
 rotation wallpaper groups `p1, p2, p3, p4, p6`, the Klein-bottle group `pg` and `pgg` for
@@ -439,8 +446,9 @@ GeometricTopology §8.4's uniqueness bullet, whose exceptions, those of Hatcher'
 `S¹ × D²`, `K̃`, and spaces covered by `S³`, `S² × ℝ` or `T³`. Prove Scott's Theorem 3.9: if
 `f : M → N` is a homeomorphism of compact Seifert fibred spaces and `M` is not covered by `S³`,
 `S² × ℝ` or `T³` and is not `S¹ × D²` or an `I`-bundle over the torus or the Klein bottle, then `f`
-is homotopic to a fibre-preserving homeomorphism. Prove moreover, by the bounded route below, that
-`f` is isotopic to a fibre-preserving homeomorphism when `∂M ≠ ∅`.
+is homotopic to a fibre-preserving homeomorphism; the same holds when `M` and `N` are closed and
+each has base `S²(3, 3, 3)`, `S²(2, 4, 4)` or `S²(2, 3, 6)`. Prove moreover, by the bounded route
+below, that `f` is isotopic to a fibre-preserving homeomorphism when `∂M ≠ ∅`.
 
 Route, `∂M ≠ ∅` (topological, giving isotopies). Then `M` is irreducible with incompressible
 boundary (GeometricTopology §8.4, the irreducibility bullet; the boundary tori and Klein bottles are
@@ -450,19 +458,24 @@ most one cone point, an annulus, a Möbius band or `D²(2, 2)`. Choose disjoint 
 and none of them cutting off a disc without cone points. The vertical annuli `Aᵢ` over them are
 essential: incompressible as the fibre has infinite order, and not boundary parallel since a
 boundary parallel vertical annulus lies over an arc cutting off a disc without cone points (Hatcher
-[Hat], Proposition 1.14). For a homeomorphism `f`, the annulus `f(A₁)` is essential, hence isotopic
-to a vertical or a horizontal annulus of `N` (GeometricTopology §8.4, the bullet on essential
-surfaces); a horizontal annulus has `χ = 0 = n χ°(Q_N)` (§3.1), which the excluded bases are exactly
-the bases with `χ° = 0` and nonempty boundary rule out, so `f(A₁)` is isotopic to a vertical
-annulus. Cut along `A₁` and `f(A₁)` and repeat with `A₂` in the cut manifolds, which are again
-Seifert fibred with the annuli vertical in their boundary. After the `s` steps `f` carries `∪ Aᵢ`
-onto a union of vertical annuli; isotope `f` near `∪ Aᵢ` and then near `∂M` to be fibre-preserving
-there. Every boundary torus or Klein bottle of `M` contains an end of some `Aᵢ` (a boundary circle
-of `Q` missed by the arcs would bound one of the discs, which would then be all of `Q`), and a
-homeomorphism of annuli, tori or Klein bottles that carries these fibres to fibres is isotopic, rel
-them, to a fibre-preserving one: cut along them into annuli, where a homeomorphism fixing the
-boundary is isotopic rel boundary to a power of the twist about the core, which preserves the
-circles parallel to the core (`Mod(annulus) ≅ ℤ`, GeometricTopology §1.7.2). The complementary
+[Hat], Proposition 1.14). For a homeomorphism `f`, the disjoint annuli `f(Aᵢ)` are essential in
+`N`, so their union is isotopic to a vertical or a horizontal surface. GeometricTopology §8.4's
+bullet on essential surfaces states this for a connected surface; the form for a surface whose
+components are all essential, which Hatcher's proof of Proposition 2.4 [Hat] applies to such a
+system of annuli, is proved here by his proof of Proposition 1.12, which uses connectedness only
+one component at a time. The union is not horizontal: a horizontal annulus has
+`χ = 0 = n χ°(Q_N)` (§3.1), while `χ°(Q_N) ≠ 0`, because the bases with `χ° = 0` and nonempty
+boundary are the annulus, the Möbius band and `D²(2, 2)` (§1.5), the Seifert fibred spaces over
+them are `T² × I`, `K × I`, `Mb × S¹` and `K̃`, all `I`-bundles over the torus or the Klein bottle,
+and `N`, homeomorphic to `M`, is none of these. So after an isotopy `f` carries `∪ Aᵢ` onto a union
+of vertical annuli; isotope `f` near `∪ Aᵢ` and then near `∂M` to be fibre-preserving there
+(Hatcher, proof of Proposition 2.4). Every boundary torus or Klein bottle of `M` contains an end
+of some `Aᵢ` (a boundary circle of `Q` missed by the arcs would bound one of the discs, which
+would then be all of `Q`), and a homeomorphism of annuli, tori or Klein bottles that carries
+these fibres to fibres is isotopic, rel them, to a fibre-preserving one: cut along them into
+annuli, where a homeomorphism fixing the boundary is isotopic rel boundary to a power of the
+twist about the core, which preserves the circles parallel to the core (`Mod(annulus) ≅ ℤ`,
+GeometricTopology §1.7.2). The complementary
 pieces are fibred solid tori, and a homeomorphism of fibred solid tori that is fibre-preserving on
 the boundary carries meridians to meridians, hence is isotopic rel boundary to a fibre-preserving
 one: extend the boundary map radially in the model `V(p, q)`, and note that two homeomorphisms of a
@@ -471,7 +484,8 @@ them agree on a meridian disc, GeometricTopology §8.1, and Alexander's coning t
 ball). This proves Theorem 3.9 with isotopy, and, applied to the identity of `M` with two
 fibrations, Theorem 3.8 for `∂M ≠ ∅`: two fibrations are then isotopic.
 
-Route, `M` closed with infinite `π₁` (Scott, §3). Outside the listed cases the base is good with
+Route, `M` closed with infinite `π₁` (Scott, §3). Outside the listed cases, and for the three
+triangle bases added to the statement, the base is good with
 `χ° < 0`, or is `S²(3, 3, 3)`, `S²(2, 4, 4)` or `S²(2, 3, 6)`, or has `χ° = 0` and `e(M) ≠ 0`, so by
 §2.2 the fibre subgroup `K` is the unique maximal normal infinite cyclic subgroup of `π₁(M)`, and
 likewise for `N`; hence `φ = f_*` carries `K_M` onto `K_N` and induces an isomorphism
@@ -509,9 +523,16 @@ likewise for `N`; hence `φ = f_*` carries `K_M` onto `K_N` and induces an isomo
   `∏ⱼ [aⱼ, bⱼ] = t^{e'}` with `e' = ±e(M')`, and `e(M) = (d_f / d_b) e(M')` (§2.3). So `φ` carries
   the normalized invariants of `M` to those of `N`, up to the change of orientation conventions.
 - *Assembly.* By the classification by invariants (GeometricTopology §8.4, the classification
-  bullet) there is a fibre-preserving homeomorphism `g : M → N` inducing the orbifold homeomorphism
-  realizing `φ̄`. Then `g_*⁻¹ ∘ φ` induces an inner automorphism on `π₁ᵒʳᵇ(Q_M)`; after composing `g`
-  with a homeomorphism reversing base and fibre if needed, it has the form `x ↦ x t^{χ(x)}` up to
+  bullet, in the form its proof gives, derived here: over an orbifold homeomorphism of the bases
+  that carries the invariants of one space, read with chosen local fibre orientations, to those of
+  the other, a bundle isomorphism over the complement of the exceptional fibres extends over the
+  fibred solid tori) there is a fibre-preserving homeomorphism `g : M → N` inducing the orbifold
+  homeomorphism realizing `φ̄`. Then `g_*⁻¹ ∘ φ`, composed with an inner automorphism of `π₁(M)`,
+  induces the identity on `π₁ᵒʳᵇ(Q_M)`. If it inverts `t`, it carries the invariants of `M` to those
+  of `M` read with the fibre orientations reversed (previous item), and the same form of the
+  classification, over the identity of `Q_M`, gives a fibre-preserving homeomorphism of `M` covering
+  the identity of `Q_M` and reversing every fibre, as the reflection `(θ, x) ↦ (θ̄, x)` of
+  `S¹ × Σ₂` does; compose `g` with it. Then `g_*⁻¹ ∘ φ` has the form `x ↦ x t^{χ(x)}` up to
   inner automorphisms, where `χ` is a crossed homomorphism with `χ(cᵢ) = 0` (the relations
   `xᵢ^{mᵢ} = t^{kᵢ}` are preserved), hence a class in `H¹(|Q_M|; ℤ_w)` with coefficients twisted by
   the action on `K`. Such classes are dual to two-sided curves, and the twist in the fibre direction
@@ -529,7 +550,7 @@ likewise for `N`; hence `φ = f_*` carries `K_M` onto `K_N` and induces an isomo
 - The Heisenberg nilmanifold is covered by no `T³` and has `e ≠ 0` over `T²`: by the computation in
   §2.2 its fibre subgroup is its centre, and its fibration is unique.
 
-*Needs:* §§1.6–1.7, 2.2, 2.3, 3.1; GeometricTopology §1.7.2, §8.1, §8.4 (the irreducibility,
+*Needs:* §§1.5–1.7, 2.2, 2.3, 3.1; GeometricTopology §1.7.2, §8.1, §8.4 (the irreducibility,
 essential-surface, classification and uniqueness bullets); GraphManifolds §2.7; TeichmullerGeometry
 §5.2;
 Tau Ceti `TauCeti.IsAspherical`; Mathlib `MonoidHom`, `ContinuousMap.Homotopic`.
@@ -668,10 +689,14 @@ A *transverse geometric structure* on a Seifert fibration with good base `Q` is 
 when `∂Q ≠ ∅` and `χ° < 0`); pulled back to `M` it is a transversely `(Isom X, X)` structure on the
 foliation by fibres (Thurston [Thu], §4.8; Scott, §4). Prove: every Seifert fibration with good
 base carries one, of the type of the sign of `χ°(Q)`; it is unique up to isotopy and scaling when
-`χ° ≥ 0` and `Q` is closed, and the hyperbolic ones of a fixed `Q` form the Teichmüller space of the
-orbifold; a fibre-preserving homeomorphism carries transverse structures to transverse structures;
-for a horizontal surface `S` meeting each fibre `n` times, the structure pulls back to a geometric
-structure on `S` of area `n` times that of `Q` (§3.1, Gauss–Bonnet §1.6).
+`Q` is closed and either `χ° > 0` or `Q` is `S²(3, 3, 3)`, `S²(2, 4, 4)` or `S²(2, 3, 6)`; the
+Euclidean ones of `T²` and of `S²(2, 2, 2, 2)`, up to isotopy and scaling, form a copy of `ℍ²` (the
+shape of the translation lattice), and those of `K` and of `P²(2, 2)`, whose lattice is
+rectangular, an open half-line (the ratio of its sides); the hyperbolic ones of a fixed `Q` form
+the Teichmüller space of the orbifold; a fibre-preserving homeomorphism carries transverse
+structures to transverse structures; for a horizontal surface `S` meeting each fibre `n` times,
+the structure pulls back to a geometric structure on `S` of area `n` times that of `Q` (§3.1,
+Gauss–Bonnet §1.6).
 
 *Needs:* §§1.6, 2.1, 3.1.
 
@@ -719,7 +744,8 @@ kernel, and is a homomorphism there, when the fibres are coherently orientable (
 the fibre orientation is preserved) or when `M` is orientable (in a product chart a homeomorphism
 covering the identity of `Q` preserves the orientation of `M` exactly when it has degree `+1` on
 the fibres, so the sign is the orientation character of `M`). For nonorientable `M` whose fibres are
-not coherently orientable it is not defined on the kernel (Checks). When the fibres are coherently
+not coherently orientable it need not be defined on the kernel: for `K × S¹` over `T²` it is not
+(Checks). When the fibres are coherently
 orientable, prove that the kernel of the sign, the classes preserving the fibre orientation, is
 generated by *vertical twists*: twists along vertical tori over two-sided curves of `Q` and along
 vertical annuli over properly embedded arcs of `Q`, the latter being the arcs of Dehn twists (ADTs)
@@ -1209,7 +1235,7 @@ fibrations of orientable spaces outside Hatcher's list, which includes the close
 with three cone points (GeometricTopology §8.4); the eight model geometries, the comparison of
 closed orientable Seifert fibred spaces with the six Seifert geometries by `χ°` and the Euler
 number, its converse, the uniqueness of the geometry and its determination by `π₁`, and the
-statement of geometrization (GeometricTopology §8.6); the `I`-bundle theorem (Hempel, Theorem
+statement of geometrization (GeometricTopology §8.6); the `I`-bundle theorem (Hempel [Hem], Theorem
 10.5) and characteristic submanifold theory (CharacteristicSubmanifoldsOfThreeManifolds, which
 consumes this roadmap); Seifert pieces with boundary, boundary sections, the
 relative Euler number, Neumann invariants and their classification, the `π₁` presentation, `H₁`,
@@ -1355,9 +1381,14 @@ torsion-free surface and free groups, never for Fuchsian groups with torsion.
   §6.3 (`P̃` and arcs of Dehn twists) (§§5.1, 5.3); §6.4, Definitions 6.14–6.15, Lemma 6.16,
   Remark 6.17, the gluing number and Lemma 6.18 (§§5.4–5.5). Theorem 4.17 is cited in corrected
   form (§5.2), and the canonical base curves of §6.4 are modified (§5.5).
-- [Hat] A. Hatcher, *Notes on Basic 3-Manifold Topology*: Propositions 1.12–1.14, Lemmas 1.16 and
-  1.18 (§§2.4, 3.1, 3.3, 6.1); Propositions 2.1–2.2, Theorem 2.3 and pp. 38–40 (§§2.4, 3.1, 3.2,
-  3.4, 5.3).
+- [Hat] A. Hatcher, *Notes on Basic 3-Manifold Topology*, cited by the numbering and printed pages
+  of the version in the file `3Mfds.pdf` on the author's web page (the file `3M.pdf` there, whose
+  preface dates its revisions to 1999 and 2000, numbers Propositions 1.12–1.14 and Lemmas 1.16 and
+  1.18 as Propositions 1.11–1.13 and Lemmas 1.14 and 1.16): Propositions 1.12–1.14, Lemmas 1.16
+  and 1.18 (§§2.4, 3.1, 3.3, 6.1); Propositions 2.1, 2.2 and 2.4, Theorem 2.3 and pp. 38–40
+  (§§2.4, 3.1, 3.2, 3.4, 5.3).
+- [Hem] J. Hempel, *3-Manifolds*, Ann. of Math. Studies 86, Princeton University Press, 1976:
+  Theorem 10.5, the `I`-bundle theorem (Scope and ownership).
 - [Jac] W. Jaco, *Lectures on Three-Manifold Topology*, CBMS Regional Conf. Ser. Math. 43, AMS,
   1980: Chapter VI (§6.1).
 - [Rat] J. G. Ratcliffe, *Foundations of Hyperbolic Manifolds*, 3rd ed., GTM 149, Springer, 2019:
