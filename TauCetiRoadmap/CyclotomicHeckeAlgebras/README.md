@@ -42,12 +42,17 @@ Khovanov–Lauda–Rouquier algebra of type `A`, finite or affine. Its headline 
   `V(Λ)*_𝒜` of the integrable highest-weight module, the class of the graded Specht module `S(λ)`
   being the standard monomial `S_λ`, image of the basis vector `M_λ` of the higher-level Fock space.
   The heads of the `S(λ)`, `λ` restricted, are a complete set of graded simple modules.
-- *Graded decomposition numbers* (Brundan–Kleshchev). In characteristic `0`, granting Ariki's
-  categorification theorem, `[S(μ) : D(λ)]_q = d_(λμ)(q)`, the coefficients of the standard
-  monomials in the dual canonical basis; granting it, in characteristic `p` the graded decomposition
-  matrix is a graded adjustment matrix with entries in `ℕ[q, q⁻¹]` times `d(q)`; and the indecomposable
-  projective `R_α`-modules of type `A` correspond to Lusztig's canonical basis (the Khovanov–Lauda
-  conjecture in type `A`).
+- *Ariki's categorification theorem, graded* (Ariki; Brundan–Kleshchev; Rouquier). Over a field of
+  characteristic `0`, the categorification isomorphism sends the canonical basis of `V(Λ)`, rescaled
+  by `q^(def(α))` on the weight space `Λ − α`, to the classes of the projective covers of the
+  self-dual graded simple `H^Λ_α`-modules, and the dual canonical basis to the classes of those simple
+  modules. It is derived from the Varagnolo–Vasserot theorem
+  for the KLR algebras `R_α` (indecomposable projectives are the canonical basis of `𝐟`), the
+  cyclotomic categorification `K₀(R^Λ) ≅ V_𝒜(Λ)`, and the Brundan–Kleshchev isomorphism.
+- *Graded decomposition numbers* (Brundan–Kleshchev). In characteristic `0`,
+  `[S(μ) : Ḋ(λ)]_q = d_(λμ)(q)`, the coefficients of the standard monomials in the dual canonical
+  basis; in characteristic `p` the graded decomposition matrix is a graded adjustment matrix with
+  entries in `ℕ[q, q⁻¹]` times `d(q)`.
 
 The roadmap rests on four neighbours. **KLRAlgebras** supplies the quiver Hecke algebras, their
 grading and cyclotomic quotients `R^Λ(ν)`, and the categorification `K₀(R^Λ) ≅ V_𝒜(Λ)` with its form
@@ -56,7 +61,9 @@ grading and cyclotomic quotients `R^Λ(ν)`, and the categorification `K₀(R^Λ
 affine Hecke algebra of `GL_n` over `ℤ[v^(±1)]` with its Bernstein basis. **TypeAHeckeAlgebras**
 and Tau Ceti's `TauCeti.TypeAHeckeAlgebra` supply the finite Hecke algebra, its Jucys–Murphy
 elements and Murphy's cellular basis, which are level one here. **KacMoodyPartII** supplies the
-integrable modules `V(λ)`, crystals and global bases. TemperleyLieb §5.1 and Tau Ceti's
+integrable modules `V(λ)`, crystals and global bases. Layer 4 also consumes the Varagnolo–Vasserot
+theorem from a roadmap on geometric KLR algebras, which is not yet written (Exact supplier
+contracts). TemperleyLieb §5.1 and Tau Ceti's
 `TauCeti.CellularBasis` supply cellular algebras, and SymmetricGroupBlocks the abacus and the
 symmetric-group Specht modules, which are the case `ℓ = 1`, `q = 1`.
 
@@ -77,9 +84,9 @@ The layers, in build order:
   space, the crystal of restricted multipartitions, the bar involution and the dual canonical
   basis, proves the graded categorification theorem and classifies graded simple modules as Specht
   heads.
-- **Layer 4** proves the graded decomposition number theorem in characteristic `0` from Ariki's
-  theorem, the graded adjustment matrices in characteristic `p`, and the Khovanov–Lauda conjecture
-  in type `A`.
+- **Layer 4** derives Ariki's categorification theorem in graded form from the Varagnolo–Vasserot
+  theorem, and proves the graded decomposition number theorem in characteristic `0` and the graded
+  adjustment matrices in characteristic `p`.
 
 ## Conventions
 
@@ -376,8 +383,8 @@ let `J` be finite (in `Fˣ`, with `q ≠ 1`, in the non-degenerate case), `Λ : 
 equivalence between nilpotent `H_n(Γ)`-modules and `H_n`-modules supported on `Γⁿ`
 (Theorems 3.16 and 3.19); the cyclotomic relation on the KLR side is `y₁^(Λ_(i₁)) e(𝐢) = 0`. By the
 eigenvalue lemma of §0.4, the hypothesis holds whenever `J` contains `q^m j` (resp. `j + m`) for
-every `j` with `Λ_j ≠ 0` and every `|m| < n`. For `J` a finite set of residues `q^I` (resp. `I`)
-containing those that occur, this section and §1.3 give two isomorphisms, normalizing `y_r` as
+every `j` with `Λ_j ≠ 0` and every `|m| < n`. For `J` a finite subset of `q^I` (resp. of `I`) that
+satisfies the hypothesis, this section and §1.3 give two isomorphisms, normalizing `y_r` as
 `q^(−i_r) X_r − 1` (Rouquier) and as `1 − q^(−i_r) X_r` (Brundan–Kleshchev); record both. Layers 2–4
 use Brundan–Kleshchev's, as GDN, BKW and HM do. For `J` meeting several `q`-orbits (resp. `ℤ`-orbits)
 only this section applies, and its proof is Rouquier's.
@@ -411,7 +418,8 @@ have dimension `2`.
 *Needs:* §§1.3–1.4; KLRAlgebras §1.2, §6.2.
 
 **Checks.** `e = 2`, `Λ = Λ₀`, `α = α₀ + α₁`: `H^Λ_α` is the finite Hecke algebra of `S₂` at `q = −1`,
-`k[T]/(T + 1)²`, and in the grading `ψ₁e(0,1)` has degree `2`, so its graded dimension is `1 + t²`.
+`k[T]/(T + 1)²`. On the KLR side `e(1,0) = y₁^(Λ₁)e(1,0) = 0` and `y₁e(0,1) = 0`, so `R^Λ_α` has basis
+`e(0,1)`, `y₂e(0,1)`, in degrees `0` and `2`, and its graded dimension is `1 + t²`.
 
 ### 1.6 Blocks
 
@@ -612,10 +620,19 @@ is the crystal of `e`-restricted partitions (Misra–Miwa), whose elements of si
 - The **dual canonical basis** of `V(Λ)`: `D_λ` for `λ ∈ RPar`, the unique bar-invariant vector in
   `V(Λ)*_𝒜 ∩ V(Λ)₀ ∩ \overline{V(Λ)₀}` with `D_λ ≡ S_λ` modulo `q V(Λ)₀`, where `V(Λ)₀` is the
   `𝒜₀`-span of the standard monomials (GDN §3.8): Kashiwara's upper global basis, dual under the
-  contravariant form to the lower global basis, Lusztig's canonical basis (GDN §3.3). Identify that
-  lower global basis, transported through `ι′`, with the global basis of KacMoodyPartII §5.3 and the
-  form with that of KacMoodyPartII §1.4, matching labels by the crystal isomorphism of §3.3. The
-  `D_λ` are an `𝒜`-basis of `V(Λ)*_𝒜`, by the triangularity below (GDN §3.3, last paragraph).
+  contravariant form to the lower global basis, Lusztig's canonical basis (GDN §3.3). The
+  **quasi-canonical basis** `Y_λ` is the basis of `V(Λ)_𝒜` dual to the `D_λ` under the Shapovalov
+  form, and `q^(−def(α)) Y_λ`, `λ ∈ RPar_α`, is the canonical basis (GDN §3.10 and Lemma 3.12), where
+  `def(α) = (Λ, α) − (α, α)/2`. The `D_λ` are an `𝒜`-basis of `V(Λ)*_𝒜`, by the triangularity below
+  (GDN §3.3, last paragraph).
+- **Comparison with KacMoodyPartII.** Let `φ : V_𝒜(Λ) → V(Λ)_𝒜` be the isomorphism of §3.1 from
+  KLRAlgebras' module to GDN's, the identity on `[Proj R^Λ]` through KLRAlgebras §6.2 and `δ` (§3.5).
+  On the weight space `Λ − α`, `φ(F_𝐢 v_Λ) = q^(def(α)) F_𝐢 v_Λ` (KLRAlgebras' monomial on the left,
+  GDN's on the right), since `ι′(Fᵢ) = qFᵢKᵢ` and the exponents add up to
+  `Σ_k (1 − (Λ − β_(k−1), α_(i_k))) = −(Λ, α) + (α, α)/2`. Prove that `φ` maps the global basis
+  `G_Λ(b)` of KacMoodyPartII §5.3 to `Y_λ`, with `b ↔ λ` the crystal isomorphism of §3.3: `φ`
+  carries KacMoodyPartII's bar involution to `q^(2def(α))` times GDN's, and the crystal lattice to
+  `q^(def(α))` times GDN's (through `v = q⁻¹`).
 - A **compatible bar involution** on `F(Λ)` with `\overline{M_λ} = M_λ + Σ_(μ≺λ) 𝒜 M_μ` for a partial
   order refined by the lexicographic order (GDN Hypothesis 3.7). For `e = 0`, the tensor product
   bar involution built from Lusztig's quasi-R-matrix (GDN §3.7, citing Lusztig's book §27.3 and
@@ -627,7 +644,13 @@ is the crystal of `e`-restricted partitions (Misra–Miwa), whose elements of si
   `d_(λμ) = 0` unless `λ ⪯ μ`, and `d_(λμ) ∈ qℤ[q]` for `λ ≺ μ` (GDN Theorem 3.9); for `λ ∉ RPar`, `S_λ`
   is a `qℤ[q]`-combination of `S_μ`, `μ ∈ RPar`, `μ ≺ λ`.
 
-*Needs:* §§3.2–3.3; KacMoodyPartII §1.4, §5.3; QuantumEnvelopingAlgebras §1.2 (comultiplication).
+*Needs:* §§3.1–3.3; KacMoodyPartII §1.4, §5.3; QuantumEnvelopingAlgebras §1.2 (comultiplication).
+
+**Checks.** `ℓ = 1`, `e = 2`, `α = α₀ + α₁`, `def(α) = 1`. From §3.2 and §4.2,
+`F₁F₀v_Λ = S_((2)) + q⁻¹S_((1,1)) = (q + q⁻¹)D_((1,1))` in GDN's module, which is bar-invariant and so
+is the canonical basis vector `q⁻¹Y_((1,1))`; hence `Y_((1,1)) = (1 + q²)D_((1,1))`. In KLRAlgebras'
+module `F₁F₀v_Λ = G_Λ(b)` (`G(θ₁θ₀) = θ₁θ₀`, KacMoodyPartII §5.5), and `φ` sends it to `q` times GDN's
+`F₁F₀v_Λ`, that is to `Y_((1,1))`.
 
 ### 3.5 Graded categorification
 
@@ -653,7 +676,11 @@ the `Ḋ(λ)⟨m⟩` (`λ ∈ RPar_α`, `m ∈ ℤ`) are a complete set of pairw
 `[S(λ)] ∈ Σ_(μ◁λ) ℤ[q, q⁻¹][Ḋ(μ)]` otherwise; and `Ḋ(λ)` is self-dual (GDN Theorem 5.10). The proof is
 GDN's: §3.4 (triangularity) and §3.5 make the classes `[S(λ)]`, `λ ∈ RPar`, a basis of
 `G₀ ⊗ ℚ(q)`; the cellular theory of §2.1 identifies the heads. The number of simples up to shift is
-`|RPar_α| = dim V(Λ)_(Λ−α)` (§3.3 and KLRAlgebras §6.2). Derive HM Corollary 5.11 (§2.2). At level
+`|RPar_α| = dim V(Λ)_(Λ−α)` (§3.3 and KLRAlgebras §6.2). Consequently (GDN Corollary 5.11), for
+`μ ∈ RPar_α` the preimage of `D_μ` under the dual of `δ` is `Σ_λ a_(λμ)(q)[Ḋ(λ)]` with bar-invariant
+`a_(λμ) ∈ 𝒜`, `a_(μμ) = 1` and `a_(λμ) = 0` unless `λ` precedes `μ` lexicographically: expand `D_μ` in
+the `S_ν` (§3.4), apply §3.5, and expand the `[S(ν)]` by the triangularity above; bar-invariance
+follows from the self-duality of the `Ḋ(λ)`. Derive HM Corollary 5.11 (§2.2). At level
 one and `q = 1`, `Ḋ(λ)` forgets to the socle `D_λ` of SymmetricGroupBlocks §1.5 for `e`-restricted `λ`
 (the head of the dual Specht module `S_λ`), compatibly with the labels there.
 
@@ -661,66 +688,92 @@ one and `q = 1`, `Ḋ(λ)` forgets to the socle `D_λ` of SymmetricGroupBlocks �
 
 ## Layer 4: graded decomposition numbers (CH4)
 
-### 4.1 Ariki's theorem as an explicit hypothesis
+### 4.1 Ariki's categorification theorem in graded form
 
-State **Ariki's categorification theorem** as GDN Theorem 5.1 states it (Ariki, Theorem 4.4): over a
-field of characteristic `0`, the isomorphism `K₀(H^Λ) ⊗ ℤ → V(Λ)_ℤ` at `q = 1` (the ungraded map of
-GDN §5.1) sends the classes of the projective indecomposable modules to the canonical basis. Its
-proofs are geometric (Ariki, through Kazhdan–Lusztig–Ginzburg theory of affine Hecke algebras and
-Lusztig's perverse sheaves); no roadmap builds them, and this roadmap does not. Every theorem of
-§§4.2–4.4 is stated with Ariki's theorem as a hypothesis (a `Prop` the statement assumes, phrased
-with the carriers of §3.5), and is a theorem of this roadmap in that form; its dual form, simple
-modules to the dual canonical basis, is GDN Corollary 5.2.
+Over a field `F` of characteristic `0`, for `Γ_e` and `Λ` dominant: `δ` (§3.5) maps the quasi-canonical
+basis `Y_λ` (§3.4) to the classes `[Y(λ)]` of the projective covers `Y(λ) ↠ Ḋ(λ)` (degree-preserving),
+and its dual maps `[Ḋ(λ)]` to `D_λ`, for every `λ ∈ RPar_α`. In this labelled form it is GDN Theorem 5.14,
+there for the simple modules `D(λ)` of GDN Theorem 4.11, which are `Ḋ(λ)` by GDN Theorem 5.13. Forgetting
+the grading (GDN Lemmas 2.1–2.3) gives Ariki's theorem as GDN Theorem 5.1 and Corollary 5.2 state it.
+GDN deduce it from Ariki's ungraded theorem (Ariki, Theorem 4.4); Rouquier (*Quiver Hecke algebras and
+2-Lie algebras*, the paragraph after Corollary 5.12) obtains the unlabelled statement from Zheng's
+sheaves. This roadmap proves it from the Varagnolo–Vasserot theorem as follows; the reduction in
+steps 2–5 is written out here and is not in the sources.
 
-*Needs:* §3.5; KacMoodyPartII §5.3 (canonical basis).
+1. **Input** (Exact supplier contracts, geometric KLR algebras). For a quiver without loops, a field of
+   characteristic `0` and the parameters `Qᵢⱼ(u, v) = (−1)^(hᵢⱼ)(u − v)^(hᵢⱼ + hⱼᵢ)` (`hᵢⱼ` the number
+   of arrows `i → j`), the isomorphism `γ : _𝒜𝐟 → K₀(R)` of KLRAlgebras Layer 5 maps the global basis
+   `{G(b)}` of KacMoodyPartII §5.3 onto the classes of the indecomposable graded projective
+   `R(ν)`-modules `P` with `P ≅ P^#` (Varagnolo–Vasserot, Theorem 4.5; Rouquier, *Quiver Hecke algebras
+   and 2-Lie algebras*, Corollary 5.8). `Γ_e` has no loops, and the parameters of §1.1 are these
+   (Varagnolo–Vasserot §3.3), matched to the sign conventions of KLRAlgebras §1.1 by the isomorphisms of
+   KLRAlgebras §1.3. For `e = 0`, apply it to the finite full subquiver on the support of `ν`
+   (KLRAlgebras §6.1).
+2. **Quotients of indecomposable projectives.** Let `K_ν` be the kernel of `R(ν) → R^Λ(ν)` and `P` an
+   indecomposable graded projective `R(ν)`-module with simple head `L`. Then
+   `R^Λ(ν) ⊗_(R(ν)) P = P/K_νP`. The submodule `K_νL` of `L` is `0` or `L`. If `K_νL = 0`, then `P ↠ L`
+   factors through `P/K_νP`, which is a nonzero projective `R^Λ(ν)`-module with simple head `L`, so it is
+   the projective cover of `L` over `R^Λ(ν)`. If `K_νL = L`, a simple quotient of `P/K_νP` would be a
+   quotient of `P` killed by `K_ν`, hence `≅ L` with `K_νL = 0`, which is impossible; `P/K_νP` is
+   finite-dimensional (KLRAlgebras §6.2), so it is `0`. Every graded simple `R^Λ(ν)`-module is a simple
+   `R(ν)`-module killed by `K_ν`. So `P ↦ P/K_νP` is a bijection from the indecomposable projectives
+   whose head is killed by `K_ν` onto the indecomposable projective `R^Λ(ν)`-modules, preserving heads
+   and shifts; `P ≅ P^#` if and only if its head is self-dual (GDN Corollary 2.6).
+3. **The quotient map on `𝐟`.** By KLRAlgebras §6.2, `_𝒜𝐟 → K₀(R) → K₀(R^Λ) ≅ V_𝒜(Λ)` is
+   `x ↦ σ(x)v_Λ`, with `σ` the anti-automorphism fixing every `θᵢ`, which is Kashiwara's `*`
+   (KacMoodyPartII §3.5). By KacMoodyPartII §5.5, `G(b)* = G(b*)` and `G(b′)v_Λ` is `G_Λ(b′)` or `0`, and
+   every `G_Λ(b′)` arises once. So `σ(G(b))v_Λ` runs over the `G_Λ(b′)` and `0`.
+4. **Conclusion in KLRAlgebras' conventions.** By steps 1–3, the isomorphism `V_𝒜(Λ) ≅ K₀(R^Λ)` of
+   KLRAlgebras §6.2 maps `{G_Λ(b)}` onto the classes of the projective covers of the self-dual graded
+   simple `R^Λ(ν)`-modules.
+5. **Transport and labels.** Through §1.3, these are the `[Y(L)]`, `L` a self-dual graded simple
+   `H^Λ_α`-module; through `φ` (§3.4), `δ` maps `{Y_λ}` onto `{[Y(L)]}`. Since `gdim Hom(Y(L), L′)` is
+   `1` for `L′ ≅ L` and `0` for the other self-dual simples, and `δ` identifies the Shapovalov form with
+   the Cartan pairing (§3.5) while `⟨Y_λ, D_μ⟩ = δ_(λμ)`, the dual of `δ` maps the classes of the
+   self-dual graded simple modules onto `{D_λ}`. For labels, let `L` be the self-dual simple with
+   `[L] ↦ D_μ`. By §3.6 (GDN Corollary 5.11, whose proof does not use Ariki's theorem), the preimage of
+   `D_μ` is `[Ḋ(μ)] + Σ_(λ<μ) a_(λμ)(q)[Ḋ(λ)]` (lexicographic order), and `[L] = q^m[Ḋ(ν)]` for some `ν`
+   and `m` (§3.6). The `[Ḋ(λ)]` are an `𝒜`-basis of `G₀(R^Λ_α)`, so comparing coefficients of `[Ḋ(μ)]`
+   gives `ν = μ`, `m = 0` and `a_(λμ) = 0` for `λ ≠ μ`. So `[Ḋ(μ)] ↦ D_μ`, and dually `Y_μ ↦ [Y(μ)]`.
+
+*Needs:* §§1.3, 3.1, 3.4–3.6; KLRAlgebras §1.3, Layer 5, §§6.1–6.2; KacMoodyPartII §3.5, §5.3, §5.5;
+the geometric KLR contract.
+
+**Checks.** `ℓ = 1`, `e = 2`, `α = α₀ + α₁`: `R^Λ_α` is local with basis `e(0,1)`, `y₂e(0,1)` (§1.5), so
+`Y((1,1)) = R^Λ_α` with `[Y((1,1))] = (1 + q²)[Ḋ((1,1))]`, which is `Y_((1,1)) = (1 + q²)D_((1,1))` (§3.4,
+Checks). In `R(α)`, `R(α)e(0,1)` is indecomposable with `[R(α)e(0,1)] = γ(θ₀θ₁)`, and its quotient is
+`R^Λ_α`. The head of `R(α)e(1,0)` is not killed by `K_α`, since `e(1,0) ∈ K_α` acts on it as the
+identity, and its quotient is `R^Λ_α e(1,0) = 0`.
 
 ### 4.2 Graded decomposition numbers in characteristic zero
 
-Assume Ariki's theorem (§4.1) and characteristic `0`. Then the dual of `δ` maps `[Ḋ(λ)]` to `D_λ`, and
-`δ` maps the class of the projective cover of `Ḋ(λ)` to the canonical basis vector dual to `D_λ`
-(GDN Theorem 5.14), and
+Over a field of characteristic `0`,
 
-    [S(μ) : Ḋ(λ)]_q = d_(λμ)(q),    d_(λμ)(q) = 0 unless λ ⊴ μ    (GDN Corollary 5.15).
+    [S(μ) : Ḋ(λ)]_q = d_(λμ)(q),    d_(λμ)(q) = 0 unless λ ⊴ μ    (GDN Corollary 5.15),
 
-GDN state these for the simple modules `D(λ)` of their Theorem 4.11, built from Grojnowski's
-classification, and identify them with `Ḋ(λ)` in their Theorem 5.13. Here they are proved for
-`Ḋ(λ)` directly: at `q = 1`, Ariki's theorem in its dual form (GDN Corollary 5.2) sends the simple
-classes onto the dual canonical basis; the unitriangularity of `[S(λ)]` in the `[Ḋ(μ)]` (§3.6) and of
-`S_λ` in the `D_μ` (§3.4), both for the lexicographic order, match the labels by induction, as in
-GDN's proof of Theorem 5.13; then GDN's proof of Theorem 5.14 applies verbatim, using that `Ḋ(λ)`
-is self-dual (§3.6) and that `d_(λμ)(q) ∈ qℤ[q]` for `λ ≠ μ` (§3.4).
-
-In particular `d_(λμ)(q) ∈ ℕ[q]`, and the ungraded decomposition numbers are `d_(λμ)(1)`, the LLT
-conjecture in Ariki's form (GDN Theorem 5.9).
+with GDN's proof: by §3.5, `[S(μ)] ↦ S_μ = Σ_λ d_(λμ)(q)D_λ`, and by §4.1, `D_λ` is the image of
+`[Ḋ(λ)]`; the dominance statement is §3.6. In particular `d_(λμ)(q) ∈ ℕ[q]`, and the ungraded
+decomposition numbers are `d_(λμ)(1)` (GDN Theorem 5.9).
 
 *Needs:* §§3.4–3.6, 4.1.
 
 **Checks.** `ℓ = 1`, `e = 2`, `n = 2`: the only restricted partition is `(1,1)`, and by §2.3
-`S((2)) ≅ S((1,1))⟨1⟩`, so `[S((2)) : D((1,1))]_q = q = d_((1,1),(2))(q)`, in `qℤ[q]` as §3.4 requires.
+`S((2)) ≅ S((1,1))⟨1⟩`, so `[S((2)) : Ḋ((1,1))]_q = q = d_((1,1),(2))(q)`, in `qℤ[q]` as §3.4 requires.
 In `F(Λ₀)`, `F₁F₀M_∅ = M_((2)) + q⁻¹M_((1,1))` (§3.2) maps to `(q + q⁻¹) D_((1,1))`.
 
 ### 4.3 Graded adjustment matrices
 
 In characteristic `p`: let `J(μ)` be the reduction modulo `p` of the characteristic-`0` simple
-`Ḋ(μ)` through the `ℤ`-forms of §1.5 (GDN Theorem 5.17 and the paragraph before it). The matrix
-`(a_(λμ)(q))` with `[J(μ)] = Σ_λ a_(λμ)(q)[Ḋ(λ)]` (GDN Corollary 5.11) satisfies `a_(λμ) = 0` unless `λ ⊴ μ`, `a_(μμ) = 1`, the `a_(λμ)` are bar-invariant with
-nonnegative integer coefficients, and
+`Ḋ(μ)` through the `ℤ`-forms of §1.5 (GDN Lemma 5.16 and the paragraph before it, with `Ḋ(μ)` for
+GDN's `D(μ)`; the lattice is generated by the image of the initial-tableau vector of `S(μ)`, so it is
+defined for `Ḋ(μ)` directly). By GDN Lemma 5.16, with §4.1 in place of GDN Theorem 5.14, `J(μ)` maps
+to `D_μ`. The matrix `(a_(λμ)(q))` of GDN Corollary 5.11, `D_μ ↦ Σ_λ a_(λμ)(q)[Ḋ(λ)]`, satisfies
+`[J(μ)] = Σ_λ a_(λμ)(q)[Ḋ(λ)]`, `a_(λμ) = 0` unless `λ ⊴ μ`, `a_(μμ) = 1`, the `a_(λμ)` are
+bar-invariant with nonnegative integer coefficients, and
 
-    [S(μ) : Ḋ(λ)]_q = Σ_(ν∈RPar) a_(λν)(q) d_(νμ)(q)    (GDN Theorem 5.17),
-
-under Ariki's theorem (through §4.2 in characteristic `0`).
+    [S(μ) : Ḋ(λ)]_q = Σ_(ν∈RPar) a_(λν)(q) d_(νμ)(q)    (GDN Theorem 5.17).
 
 *Needs:* §1.5 (Theorem 6.5, decomposition maps), §§4.1–4.2.
-
-### 4.4 The Khovanov–Lauda conjecture in type `A`
-
-Under Ariki's theorem: over a field of characteristic `0`, for `Γ_e`, the isomorphism
-`γ : 𝐟_α → K₀(R_α)` of KLRAlgebras Layer 5 maps Lusztig's canonical basis `𝐁_α` to the classes of
-the self-dual indecomposable projective graded `R_α`-modules (GDN Theorem 5.19). The proof passes
-from `R^Λ_α` to `R_α` by taking `Λ` large (GDN §5.7).
-
-*Needs:* §§4.1–4.2; KLRAlgebras Layer 5; KacMoodyPartII §5.4 (Lusztig's normalization of the
-canonical basis).
 
 ## Scope and ownership
 
@@ -732,14 +785,17 @@ the higher-level Fock space and the crystal of restricted multipartitions; the B
 isomorphism and Rouquier's general form; the grading, base change, blocks and Morita reduction of
 cyclotomic Hecke algebras; graded cellular algebras in general and the Hu–Mathas basis; graded
 Specht modules, graded branching, graded symmetry; the bar involution on `F(Λ)`, the dual canonical
-basis of `V(Λ)` and the graded decomposition numbers; and the consequences of Ariki's theorem listed
-in Layer 4.
+basis of `V(Λ)` and the graded decomposition numbers; Ariki's categorification theorem in graded
+form, derived from the Varagnolo–Vasserot theorem (§4.1), and its consequences in Layer 4.
 
 It does not specify:
 
-- Ariki's categorification theorem itself and the geometric realization of KLR algebras
-  (Varagnolo–Vasserot, Rouquier), which KLRAlgebras also leaves to a roadmap of their own; Layer 4
-  takes Ariki's theorem as a hypothesis.
+- The geometric realization of KLR algebras and the Varagnolo–Vasserot theorem (indecomposable
+  projective `R(ν)`-modules are Lusztig's canonical basis in symmetric type, in characteristic `0`),
+  which KLRAlgebras and TwoKacMoodyAlgebras also leave to a roadmap of their own; §4.1 consumes it.
+  For `Γ_e` it is the Khovanov–Lauda conjecture in type `A`, which GDN (Theorem 5.19) derive from
+  Ariki's theorem; here it is an input, so GDN Theorem 5.19 is not restated. Ariki's own geometric
+  proof, through Kazhdan–Lusztig–Ginzburg theory, is also outside this roadmap.
 - Kleshchev's modular branching rules and Grojnowski's crystal classification of simple modules
   via socles of induced modules (GDN Theorems 4.9 and 4.11–4.12), and Lauda–Vazirani's crystal on
   simple KLR modules; graded simples are labelled here by Specht heads (§3.6).
@@ -788,9 +844,10 @@ Specht modules, cores and Nakayama's theorem; §1.6 and §§2.3, 3.6 recover the
 ### From TauCetiRoadmap.KLRAlgebras
 
 §1.1 (presentation and sign conventions) and §1.2 (grading, anti-involution) for §§1.1, 1.5, 2.2;
-Layer 5 (`γ`) for §4.4; §6.1 (`V(Λ)`, `V_𝒜(Λ)`, arbitrary index sets) and §6.2 (finite generation and
-freeness of `R^Λ(ν)`, the functors and their shifts, `K₀(R^Λ) ≅ V_𝒜(Λ)`, the form and
-`gdim e(𝐣)R^Λ e(𝐢) = ⟨F_𝐣 v_Λ, F_𝐢 v_Λ⟩_Λ`) for §§1.3, 1.5, 2.5, 3.1, 3.5, 3.6.
+§1.3 (rescalings and the sign of the same-colour crossing) and Layer 5 (`γ`) for §4.1; §6.1 (`V(Λ)`, `V_𝒜(Λ)`, arbitrary index sets) and §6.2 (finite generation and
+freeness of `R^Λ(ν)`, the functors and their shifts, `K₀(R^Λ) ≅ V_𝒜(Λ)` and the composite
+`x ↦ σ(x)v_Λ` from `_𝒜𝐟`, the form and `gdim e(𝐣)R^Λ e(𝐢) = ⟨F_𝐣 v_Λ, F_𝐢 v_Λ⟩_Λ`) for §§1.3, 1.5,
+2.5, 3.1, 3.5, 3.6, 4.1.
 
 ### From TauCetiRoadmap.AffineHeckePolynomialRepresentations
 
@@ -804,8 +861,9 @@ its basis `X^λ T_w` (transported from SmoothRepresentationsOfLocalGroups SR.1.5
 ### From TauCetiRoadmap.KacMoodyPartII
 
 §1.2 (`V(λ)` and its uniqueness), §1.3 (complete reducibility), §1.4 (contravariant form), §0.3, §3.2
-and §4.1 (abstract crystals, `B(λ)`, Joseph's uniqueness of closed families), §5.3 and §5.4 (global
-bases and Lusztig's normalization), for §§3.1–3.4 and §4.4.
+and §4.1 (abstract crystals, `B(λ)`, Joseph's uniqueness of closed families), §3.5 (the involution
+`*`), §5.3 (global bases) and §5.5 (`G(b)* = G(b*)` and `κ(G(b))u_λ = G_λ(π_λ b)` or `0`), for
+§§3.1–3.4 and §4.1.
 
 ### From TauCetiRoadmap.TemperleyLieb
 
@@ -821,6 +879,20 @@ modules with `S_λ`) for §§2.3, 3.3, 3.6.
 ### From TauCetiRoadmap.QuantumEnvelopingAlgebras
 
 §1.1 (the presentation of `U`) and §1.2 (comultiplication), for §§3.1–3.4.
+
+### From a roadmap on geometric KLR algebras (not yet written)
+
+The Varagnolo–Vasserot theorem, for §4.1: for a quiver without loops with vertex set `J` finite, a
+field `k` of characteristic `0`, and the parameters `Qᵢⱼ(u, v) = (−1)^(hᵢⱼ)(u − v)^(hᵢⱼ + hⱼᵢ)`, the map
+`γ : _𝒜𝐟 → K₀(R)` of KLRAlgebras Layer 5 sends each element `G(b)` of the global basis of
+KacMoodyPartII §5.3 to the class of an indecomposable graded projective module `P_b ≅ P_b^#`, and
+every indecomposable graded projective `R(ν)`-module is `P_b⟨m⟩` for a unique `b` and `m`
+(Varagnolo–Vasserot, Theorem 4.5; Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, Corollary
+5.8). Both sources state it for Lusztig's canonical basis, constructed from perverse sheaves; its
+identification with the global basis, and the transport from their sign and grading conventions to
+those of KLRAlgebras, are part of this contract. KLRAlgebras (Scope) and TwoKacMoodyAlgebras (Scope)
+name this subject for a roadmap of its own; the open TensorProductAlgebrasAndKnotHomology roadmap
+(PR 4041) consumes the same roadmap.
 
 ## References
 
@@ -841,7 +913,12 @@ modules with `S_λ`) for §§2.3, 3.3, 3.6.
   basis), Hypothesis 3.7, Proposition 3.8, Theorem 3.9, Remark 3.10, Proposition 3.24, Theorem 3.26,
   Theorem 4.1, §4.4, Theorems 4.9, 4.11, 4.12, 4.18, 4.20, Theorem 5.1 (Ariki), Corollary 5.2,
   Theorem 5.6, Theorem 5.9, Theorem 5.10, Corollary 5.11, Theorems 5.13, 5.14, Corollary 5.15,
-  Theorem 5.17, Theorem 5.19.
+  Lemma 5.16, Theorem 5.17, Theorem 5.19; §2.2 (Lemmas 2.1–2.3), Corollary 2.6; §3.3 (the defect),
+  §3.10 (quasi-canonical basis), Lemma 3.12.
+- M. Varagnolo and E. Vasserot, *Canonical bases and KLR-algebras*, J. reine angew. Math. 659
+  (2011), 67–100, arXiv:0901.3992. §3.3 (the parameters `Q`), Theorem 4.5.
+- R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, Algebra Colloq. 19 (2012), 359–410,
+  arXiv:1112.3619. Corollary 5.8; Corollary 5.12 and the paragraph after it.
 - J. Hu and A. Mathas, *Graded cellular bases for the cyclotomic Khovanov–Lauda–Rouquier algebras of
   type A*, Adv. Math. 225 (2010), 598–642, arXiv:0907.2985. Main Theorem; Definition 2.1,
   Theorem 2.10, Theorem 2.17; Theorem 3.5; Theorem 5.8, Corollaries 5.10–5.12, Theorem 5.14;
