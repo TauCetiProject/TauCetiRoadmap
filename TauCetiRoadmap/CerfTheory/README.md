@@ -1000,6 +1000,28 @@ boundary connected sum, with `∂H_k = M_k`. Prove:
   `π₁ = ℤ`, is not isotopic to the identity (Gluck, *The embedding of two-spheres in the
   four-sphere*), and extends over `S¹ × D³`.
 
+### 6.3 Homotopic sphere systems of `#ₖ(S¹ × S²)` are isotopic
+
+Let `M_k` be as in §6.2. Prove: if `(S_i)_{i ∈ I}` and `(S′_i)_{i ∈ I}` are systems of pairwise
+disjoint embedded spheres of `M_k`, indexed by the same finite set, in each of which no member
+bounds a ball and no two members are parallel (cobound an embedded `S² × [0, 1]`), and `S_i` is
+homotopic to `S′_i` for every `i`, for some parametrizations, then one diffeotopy of `M_k` carries
+`S_i` onto `S′_i` for every `i` (Laudenbach, *Topologie de la dimension trois: homotopie et
+isotopie*, Astérisque 12 (1974), Théorème III.1.3, and for systems Lemme V.4.2). This is the step
+of §6.2's route that homotopic sphere systems of `M_k` are isotopic. Route, Laudenbach's proof of
+Théorème III.1.3. Its standing hypothesis, that every compact contractible 3-dimensional
+submanifold is a ball, holds in `M_k`: such a submanifold lifts homeomorphically to the universal
+cover, which embeds in `S³` as a union of punctured 3-spheres glued along boundary spheres in the
+pattern of a tree, and there its boundary, a sphere, bounds a ball on each side by Alexander's
+theorem (GeometricTopology §8.1). A sphere that can be homotoped off a sphere `S` not bounding a
+ball can then be isotoped off `S`, the circles of intersection being removed one at a time by
+moves read off in the universal cover from the tree dual to the lifts of `S`; two disjoint
+homotopic spheres neither of which bounds a ball are parallel; so homotopic spheres are isotopic.
+For systems, place the members one at a time and continue in the complement of those already
+placed, Lemme V.4.2 keeping the remaining homotopies in that complement.
+
+*Needs:* §6.2; GeometricTopology §§1.4, 3.3, 8.1, 8.2.
+
 ## Downstream consumers
 
 FourManifolds §1.4 realizes handle slides and blow-ups on framed links without consuming this
@@ -1012,6 +1034,8 @@ pointed Heegaard diagrams that its Reidemeister–Singer theorem needs; the hand
 Heegaard-diagram moves stay there.
 GeometricTopology §3.4's `Γ₄ = 0` and its comparison with the classical form become theorems once
 §5.3 discharges `TauCeti.CerfTheorem`.
+SphereSystemsInThreeManifolds uses §4.2, §5.3 and §§6.2–6.3 (sphere twists, Cerf's theorem,
+Laudenbach's theorem and the isotopy of homotopic sphere systems of `M_k`) in its Layers 4 and 5.
 
 ## Scope and ownership
 
@@ -1148,7 +1172,7 @@ it in collar coordinates to extend a vector field across the boundary.
   refers to the arXiv version.
 - F. Laudenbach, *Sur les 2-sphères d'une variété de dimension 3*, Ann. of Math. 97 (1973) 57–81;
   *Topologie de la dimension trois: homotopie et isotopie*, Astérisque 12 (1974), Chapter III, §4,
-  for §6.2.
+  for §6.2. Théorème III.1.3 and Lemme V.4.2 of the latter, for §6.3.
 - F. Laudenbach and V. Poénaru, [*A note on 4-dimensional
   handlebodies*](http://www.numdam.org/item/BSMF_1972__100__337_0/), Bull. Soc. Math. France 100
   (1972) 337–344: Theorems A and A′, and §2 (Lemmas 1–3 and the proof of Theorem A, pp. 338–342),

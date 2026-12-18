@@ -33,9 +33,11 @@ Stated here:
 
 Not stated here, because their carriers are not in Mathlib or Tau Ceti and would need more than a
 signature: the geometric sum graph of a sphere system (whose labels are diffeomorphism classes of
-capped pieces), relative sum graphs, Outer space and its spine, the groups `Γ_{n,s}`, and the
-virtual cohomological dimension of `Out(F_n)` (README 7.5; the notion of `vcd` is
-FinitenessAndDualityOfGroups'). Manifolds with boundary
+capped pieces), relative sum graphs, Singer's theorem on meridian systems of a handlebody (README
+3.4: Tau Ceti's `TauCeti.handlebody g` is a subset of `ℂ × ℝ` with no smooth structure, and there
+is no carrier for properly embedded discs, for cutting along them or for their isotopy), Outer
+space and its spine, the groups `Γ_{n,s}`, and the virtual cohomological dimension of `Out(F_n)`
+(README 7.5; the notion of `vcd` is FinitenessAndDualityOfGroups'). Manifolds with boundary
 (`M_{n,s}` for `s ≥ 1`) are in the README only; the statements below are for closed manifolds.
 -/
 
@@ -140,13 +142,16 @@ def SphereIsotopic (f g : EmbeddedSphere M) : Prop :=
   ∃ Φ : Diffeotopy (𝓡 3) ∞ M, ∀ x, Φ ((1 : unitInterval), f x) = g x
 
 /-- `M` is a connected sum of `n` copies of `S¹ × S²`: an iterated connected sum of `n` closed
-prime manifolds none of which is irreducible (each is then `S¹ × S²`, GeometricTopology §8.2). -/
+orientable prime manifolds none of which is irreducible (each is then `S¹ × S²`, GeometricTopology
+§8.2, which is about orientable primes: the nonorientable `S²`-bundle over `S¹` is also prime and
+not irreducible). -/
 def IsSumOfS1S2 (M : Type) [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (n : ℕ) : Prop :=
   ∃ (P : Fin n → Type) (_ : ∀ i, TopologicalSpace (P i)) (_ : ∀ i, T2Space (P i))
     (_ : ∀ i, CompactSpace (P i)) (_ : ∀ i, ChartedSpace (EuclideanSpace ℝ (Fin 3)) (P i))
     (_ : ∀ i, IsManifold (𝓡 3) ∞ (P i)),
-    (∀ i, IsPrimeManifold 3 (P i) ∧ ¬ IsSphereBoundsBall (P i)) ∧ IsIteratedConnectedSum 3 P M
+    (∀ i, Orientable (𝓡 3) (P i) ∧ IsPrimeManifold 3 (P i) ∧ ¬ IsSphereBoundsBall (P i)) ∧
+      IsIteratedConnectedSum 3 P M
 
 /-- **4.1.** In an orientable closed 3-manifold, an embedded sphere is null-homotopic exactly when
 it bounds a ball. The proof uses the Poincaré conjecture (Poincare3D §13.1). -/
@@ -156,7 +161,8 @@ theorem nullhomotopic_iff_boundsBall [Orientable (𝓡 3) M] (f : EmbeddedSphere
 
 /-- **4.3.** Laudenbach's theorem: in `#ₙ(S¹ × S²)`, homotopic embedded spheres that do not bound
 a ball (equivalently, by 4.1, are not null-homotopic) are isotopic as maps (Laudenbach,
-Astérisque 12, Théorème III.1.3; Brendle–Broaddus–Putman, §1). The hypothesis `hball` is needed:
+Astérisque 12, Théorème III.1.4, first case; Brendle–Broaddus–Putman, §1; the isotopy of images is
+CerfTheory §6.3). The hypothesis `hball` is needed:
 a small sphere and its precomposition with a reflection are homotopic but not isotopic as maps. -/
 theorem laudenbach_isotopic_of_homotopic {n : ℕ} (hM : IsSumOfS1S2 M n) (f g : EmbeddedSphere M)
     (hball : ¬ BoundsBall f) (h : f.toCont.Homotopic g.toCont) : SphereIsotopic f g := by
@@ -164,7 +170,8 @@ theorem laudenbach_isotopic_of_homotopic {n : ℕ} (hM : IsSumOfS1S2 M n) (f g :
 
 /-- **4.3.** Laudenbach's theorem for systems: in `#ₙ(S¹ × S²)`, two systems of pairwise disjoint,
 pairwise non-parallel spheres none of which bounds a ball, homotopic member by member, are carried
-onto each other by one diffeotopy (Laudenbach, Astérisque 12, Lemme V.4.2). -/
+onto each other, member by member as maps, by one diffeotopy (Laudenbach, Astérisque 12, Lemme
+V.4.2). The isotopy of images is CerfTheory §6.3; 4.3 adds the parametrizations. -/
 theorem laudenbach_system_isotopic {n : ℕ} (hM : IsSumOfS1S2 M n) {ι : Type} [Finite ι]
     (S S' : ι → EmbeddedSphere M)
     (hS : Pairwise fun i j => Disjoint (range (S i)) (range (S j)) ∧ ¬ Parallel (S i) (S j))

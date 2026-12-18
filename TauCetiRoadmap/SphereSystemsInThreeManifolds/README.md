@@ -25,7 +25,8 @@ The first group of headline theorems is about these systems.
   sphere is null-homotopic exactly when it bounds a ball. In `M_{n,s}`, the manifold
   `#ₙ(S¹ × S²)` with `s` open balls removed, two embedded spheres that are not null-homotopic and
   are homotopic as maps are isotopic as maps; two systems of pairwise non-parallel spheres, none
-  bounding a ball, that are homotopic member by member are carried onto each other by one isotopy.
+  bounding a ball, that are homotopic member by member are carried onto each other, member by
+  member as maps, by one isotopy.
 
 The second group is about `M_n = #ₙ(S¹ × S²)`, whose fundamental group is the free group `F_n`.
 
@@ -49,18 +50,19 @@ The second group is about `M_n = #ₙ(S¹ × S²)`, whose fundamental group is t
 In Tau Ceti the roadmap builds on GeometricTopology, which supplies smooth 3-manifolds, collars,
 gluing, connected sums, isotopy extension, the sphere theorem, Dehn's lemma and the prime
 decomposition with its sphere systems; on Poincare3D for the Poincaré conjecture, which removes
-fake balls; on CerfTheory, which defines sphere twists, proves Laudenbach's theorem that a
-diffeomorphism of `M_n` acting trivially on `π₁` is a product of sphere twists and realizes the
-Nielsen generators by diffeomorphisms; and on AutomorphismsOfFreeGroups and
-FreeGroupsAndLimitGroups for free groups, their automorphisms and Serre graphs. The planned
-PositivityOfUniversalPairings roadmap of the same family is to consume the sum-graph theorems for
-the complexity term `c₂` of Calegari–Freedman–Walker.
+fake balls; on CerfTheory, which defines sphere twists, proves that homotopic sphere systems of
+`M_n` are isotopic and Laudenbach's theorem that a diffeomorphism of `M_n` acting trivially on
+`π₁` is a product of sphere twists, and realizes the Nielsen generators by diffeomorphisms; and on
+AutomorphismsOfFreeGroups and FreeGroupsAndLimitGroups for free groups, their automorphisms and
+Serre graphs. The sum-graph theorems are the input of the complexity term `c₂` in
+Calegari–Freedman–Walker's proof that the universal pairing of 3-manifolds is positive.
 
 Layer 1 sets up spheres, discs and their systems, the model manifolds `M_{n,s}` and surgery.
 Layer 2 defines abstract and geometric sum graphs and proves the realization formula. Layer 3
 proves the connectivity of adequate systems and the sum-graph theorems. Layer 4 proves
-homotopy implies isotopy in `M_{n,s}` through Hatcher's normal form. Layer 5 is the mapping class group of
-`M_{n,s}`. Layer 6 is the sphere complex and its contractibility. Layer 7 is Outer space, its spine
+homotopy implies isotopy in `M_{n,s}`, through Hatcher's normal form when `s ≥ 1` and from
+CerfTheory's isotopy of homotopic sphere systems when `s = 0`. Layer 5 is the mapping class group
+of `M_{n,s}`. Layer 6 is the sphere complex and its contractibility. Layer 7 is Outer space, its spine
 and the cohomological consequences. Layer 8 is homological stability.
 
 ## Conventions
@@ -94,8 +96,10 @@ and the cohomological consequences. Layer 8 is homological stability.
   by a target of 1.1; *boundary-irreducible* when no properly embedded disc is
   essential.
 - **The model manifolds.** `M_n` is a closed 3-manifold presented by
-  `TauCeti.IsIteratedConnectedSum 3 P M_n` with `n` prime summands `P i` that are not irreducible
-  (each is `S¹ × S²` by GeometricTopology §8.2), so `M_n = #ₙ(S¹ × S²)` and `M_0 = S³`; `M_{n,s}` is
+  `TauCeti.IsIteratedConnectedSum 3 P M_n` with `n` orientable prime summands `P i` that are not
+  irreducible (each is then `S¹ × S²` by GeometricTopology §8.2, a statement about orientable
+  primes: the nonorientable `S²`-bundle over `S¹` is also prime and not irreducible), so
+  `M_n = #ₙ(S¹ × S²)` and `M_0 = S³`; `M_{n,s}` is
   `M_n` with the interiors of `s` disjoint closed balls removed (GeometricTopology §1.2). The
   boundary spheres are `∂₀, …, ∂_{s−1}`, and `∂₀` is the *base sphere*. Results are stated for
   every manifold diffeomorphic to `M_{n,s}`.
@@ -109,10 +113,7 @@ and the cohomological consequences. Layer 8 is homological stability.
   `o` of a connected `M`. The homomorphism to outer automorphisms of `π₁` is Tau Ceti's
   `TauCeti.mappingClassOuterAction` composed with
   `TauCeti.MappingClassGroup.toMappingClassGroupFull`; with a base point on `∂₀` and diffeomorphisms
-  fixing `∂M` pointwise, the induced map on `π₁(M, x)` is an honest automorphism. Open Mathlib pull
-  requests 44028 (`Homeomorph.Isotopy`, `MappingClassGroup`) and 44611 (the outer action of the
-  mapping class group on `π₁`) have the shape of these Tau Ceti declarations; when they land the
-  topological mapping class group and its outer action are taken from Mathlib.
+  fixing `∂M` pointwise, the induced map on `π₁(M, x)` is an honest automorphism.
 - **Graphs.** Combinatorial graphs are Tau Ceti's Serre graphs `TauCeti.SerreGraph`: darts with a
   fixed-point-free reversal, loops and multiple edges allowed. A *finite* graph has finitely many
   vertices and darts. Its *first Betti number* `b₁` is `#edges − #vertices + #components`, which is
@@ -123,7 +124,9 @@ and the cohomological consequences. Layer 8 is homological stability.
   `AbstractSimplicialComplex.Realization` (declared in the root `AbstractSimplicialComplex`
   namespace), and the order complex of a poset is
   `TauCeti.AbstractSimplicialComplex.orderComplex`. *Contractible* is Mathlib's `ContractibleSpace`
-  of the realization; `k`-connected means `π_j` trivial for `j ≤ k` at every base point.
+  of the realization; for an integer `k ≥ −1`, `k`-connected means nonempty with `π_j` trivial
+  for `0 ≤ j ≤ k` at every base point, so `(−1)`-connected means nonempty, and a connectivity
+  bound such as `(n − 3)/2` that is not an integer means its floor.
 - **Group homology.** `H_i(G) = groupHomology (Rep.trivial ℤ G ℤ) i`, Mathlib's, and the map
   induced by a homomorphism is `groupHomology.map`.
 - **The Poincaré conjecture is used, not assumed.** Laudenbach's and Hatcher's original
@@ -239,6 +242,9 @@ Ceti `TauCeti.IsIteratedConnectedSum`, `TauCeti.isPushout_fundamentalGroup`.
   sphere, separating the boundary spheres in pairs.
 - `M_{2,0}` has maximal systems of `3` spheres cutting it into two 3-punctured spheres (the theta
   graph and the barbell graph as dual graphs).
+- Without orientable summands the Conventions would admit as `M_1` the nonorientable `S²`-bundle
+  over `S¹`: it is prime and not irreducible, a fibre being nonseparating and so bounding no ball,
+  and it is not orientable, so the first item would fail for it.
 
 ### 1.4 Surgery
 
@@ -284,8 +290,9 @@ opposite sides, where `A₁ ∪ A₂ = T` along `∂E`. Prove:
 
 Let `L` be a type of labels with a distinguished element `u` (the label `S³`). An *abstract sum
 graph* is a finite Serre graph `G` with a labelling `ℓ : G.V → L`. A vertex is *thin* when its
-label is `u` and *fat* otherwise; a *thin subgraph* is a set of edges together with the thin
-vertices they meet, all endpoints of its edges being thin. Define:
+label is `u` and *fat* otherwise; a *thin subgraph* is any union of edges and thin vertices
+(Calegari–Freedman–Walker, after Definition 3.11), so the endpoints of its edges may be fat.
+Define:
 
 - *thin contraction*: for an edge `e` whose endpoints `a ≠ b` are distinct with `b` thin, the
   collapse `G / e` (Tau Ceti's `TauCeti.SerreGraph.collapse` along `{e, ē}`), labelled by `ℓ(a)` at
@@ -299,8 +306,8 @@ Prove:
 
 - edge slides, and the replacement of a thin subgraph by a homotopy equivalent thin subgraph with
   the same attaching vertices (rel the fat vertices it meets), are sum-graph equivalences; conversely
-  sum-graph equivalence is generated by edge slides, such replacements and the addition or removal
-  of a thin vertex of valence one with its edge;
+  sum-graph equivalence is generated by edge slides and such replacements, the removal of a thin
+  vertex of valence one with its edge being one of them;
 - sum-graph equivalence preserves: the set of components, with, on each component, the multiset of
   fat labels and `b₁`;
 - every abstract sum graph is equivalent to a *reduced* one, with no thin vertex in a component
@@ -544,8 +551,23 @@ of its piece in at most one circle, and no component is a disc isotopic rel boun
 proved only for these `M` and `Σ`, which is what Hatcher's source covers and what Layers 5–8 use;
 the general compact orientable case of Laudenbach's theorem is not a target here (Scope). Prove:
 
+- *passing tubes*, the special case of Laudenbach's theorem that the next item uses: let `𝒮` be a
+  sphere system of `M` with no member bounding a ball and no two members parallel, and let `𝒮'` be
+  obtained from `𝒮` by passing one nested family of tubes of `⋃𝒮` through another, that is, by
+  the homotopy that changes a crossing of the cores of two thin solid tubes `D² × [0, 1]`, each
+  meeting `⋃𝒮` in concentric annuli `∂D²_r × [0, 1]`, carried out on the solid tubes; then `𝒮'` is
+  isotopic to `𝒮` (Hatcher 1995, Remark after Proposition 1.2). Route: with one annulus in each
+  solid tube this is the light-bulb trick, and the nested case reduces to it by Laudenbach's
+  induction (Laudenbach, *Sur les 2-sphères d'une variété de dimension 3*, pp. 71–73, as Hatcher
+  cites it);
 - every sphere not bounding a ball and not parallel to a member of `Σ` is isotopic to one in normal
-  form, and normal form is equivalent to minimal intersection with `Σ` within the isotopy class;
+  form, and normal form is equivalent to minimal intersection with `Σ` within the isotopy class.
+  Route (Hatcher 1995, Proposition 1.1): surger along the circles of intersection with `Σ`,
+  innermost first, and rebuild the sphere from the resulting spheres by tubes; where two tubes from
+  one sphere cross the same boundary sphere of a piece, drag the second along the first and then
+  homotope the cylinder it forms in that piece, with the tubes inside it, into `Σ`, lowering the
+  number of circles by one. That homotopy passes nested families of tubes through one another, so
+  the previous item makes it an isotopy; 4.3 is not used;
 - *uniqueness*: two spheres in normal form that are homotopic are isotopic through spheres in
   normal form; route through the tree `T_Σ` dual to the lift of `Σ` to the universal cover
   (FreeGroupsAndLimitGroups §4.7): a sphere in normal form lifts to a sphere determined by the
@@ -555,8 +577,8 @@ the general compact orientable case of Laudenbach's theorem is not a target here
   spheres, read off from the lift of `Σ` to the universal cover; it is nonzero unless `n = 0` and
   `s ≤ 1`.
 
-*Needs:* §§1.3, 1.4, 4.1; FreeGroupsAndLimitGroups §4.7; Tau Ceti universal cover
-`TauCeti.UniversalCover`.
+*Needs:* §§1.3, 1.4, 4.1; GeometricTopology §3.3; FreeGroupsAndLimitGroups §4.7; Tau Ceti universal
+cover `TauCeti.UniversalCover`.
 
 **Checks.**
 - In `M_{1,0} = S¹ × S²` with `Σ` the core sphere, a sphere in normal form disjoint from `Σ` is
@@ -566,37 +588,40 @@ the general compact orientable case of Laudenbach's theorem is not a target here
 ### 4.3 Laudenbach's theorem
 
 Prove (Laudenbach, *Topologie de la dimension trois: homotopie et isotopie*, Astérisque 12 (1974),
-Théorème III.1.3, and for systems Lemme V.4.2; in the form of Brendle–Broaddus–Putman, §1, for
-spheres that are not null-homotopic): in `M = M_{n,s}`,
+Théorème III.1.3 for images and Théorème III.1.4, first case, for maps, and for systems Lemme
+V.4.2; in the form of Brendle–Broaddus–Putman, §1, for spheres that are not null-homotopic): in
+`M = M_{n,s}`,
 
 - two embedded spheres in the interior, neither null-homotopic, that are homotopic as maps
   `S² → M` are isotopic as maps: some diffeotopy `Φ` has `Φ₁ ∘ f = g`;
 - two embedded spheres that are both null-homotopic have isotopic images (4.1 and the disc
   theorem, GeometricTopology §3.3); as maps they need not be isotopic (Checks);
 - if `𝒮 = (S_i)` and `𝒮' = (S'_i)` are sphere systems indexed by the same finite set, no member
-  bounding a ball and no two members parallel, and `S_i` is homotopic to `S'_i` for every `i`,
-  then there is an isotopy of `M` carrying each `S_i` to `S'_i`.
+  bounding a ball and no two members parallel, and `S_i` is homotopic to `S'_i` as maps for every
+  `i`, then there is an isotopy of `M` carrying each `S_i` to `S'_i` as maps: some diffeotopy `Φ`
+  has `Φ₁ ∘ S_i = S'_i` for every `i`.
 
-This section owns these statements for every `M_{n,s}`, the closed case `M_n = #ₙ(S¹ × S²)`
-included. CerfTheory §6.2 uses the closed case of the third item as a step of its route to
-Laudenbach's twist theorem, citing Laudenbach's papers for it, and does not state it as a target;
-the statement it uses is the one proved here.
+For `s = 0` the isotopy of images in the third item is CerfTheory §6.3; this section adds the
+parametrizations and the manifolds with boundary.
 
-Route: for `2n + s ≥ 3` fix a maximal system `Σ` (1.3); put both spheres in normal form (4.2) and
-apply the uniqueness of 4.2, which gives an isotopy of images. The parametrizations then differ
+Route: for `s = 0` the isotopy of images is CerfTheory §6.3. For `s ≥ 1` and `2n + s ≥ 3` fix a
+maximal system `Σ` (1.3); put both spheres in normal form (4.2) and apply the uniqueness of 4.2,
+which gives an isotopy of images. The parametrizations then differ
 by a diffeomorphism `h` of `S²`, and `h` preserves orientation: a free homotopy `g ∘ h ≃ g` lifts to
 `g̃ ∘ h ≃ γ g̃` in the universal cover for a deck transformation `γ`, so `[γ g̃] = −[g̃]` in
 `H₂(M̃)`; if `γ = 1` then `[g̃] = 0` and `g` is null-homotopic (Hurewicz); otherwise `g̃` and
 `γ g̃` are disjoint homologous spheres of the simply connected `M̃`, so cobound a product (4.1's
 argument), whose translates fill `M̃ = ℝ × S²` with `γ` a translation, giving `[γ g̃] = [g̃]`.
 Then `h` is isotopic to the identity (Smale's theorem, GeometricTopology §3.4), and this isotopy
-is realized in a product neighbourhood of the sphere. In `M_{1,0}`, `M_{0,2}` and `M_{0,1}` every
-sphere bounds a ball or is parallel to the core or boundary sphere, and the statement is checked
-directly. The systems case is by induction on the number of
-members, isotoping the first into place and working in the complement, a union of manifolds
-`M_{m,t}`.
+is realized in a product neighbourhood of the sphere. In `M_{0,2}` and `M_{0,1}` every sphere
+bounds a ball or is parallel to a boundary sphere, and the statement is checked directly. For
+`s ≥ 1` the systems case is by induction on the number of members, isotoping the first into place
+and working in the complement, a union of manifolds `M_{m,t}`, Lemme V.4.2 keeping the remaining
+homotopies in the complement; for `s = 0` CerfTheory §6.3 places all the images at once. The
+parametrizations are then corrected member by member as above, in disjoint product
+neighbourhoods.
 
-*Needs:* §§1.3, 4.1, 4.2; GeometricTopology §§3.3, 3.4.
+*Needs:* §§1.3, 4.1, 4.2; GeometricTopology §§3.3, 3.4; CerfTheory §6.3.
 
 **Checks.**
 - In `S¹ × S²` the spheres `{θ} × S²` for different `θ` are isotopic. The core sphere with its
@@ -618,7 +643,7 @@ members, isotoping the first into place and working in the complement, a union o
 
 ### Dependencies
 
-Layers 1–2; §4.1 uses Poincare3D §13.1.
+Layers 1–2; §4.1 uses Poincare3D §13.1, and §4.3 uses CerfTheory §6.3.
 
 ## Layer 5: mapping class groups of `M_{n,s}`
 
@@ -678,11 +703,12 @@ forward. Prove:
 - for a sphere `S` and a framing `σ`, `τ_S · [σ] = [σ] · c_S`, where `c_S : M → SO(3)` is the map
   that is constant outside a product neighbourhood of `S` and is the generating loop of
   `π₁(SO(3))` along the `[0, 1]` factor; its class in `[M, SO(3)]` is determined by the
-  Poincaré dual of `[S]` in `H¹(M; ℤ/2) = H¹(M; π₁(SO(3)))` (Brendle–Broaddus–Putman, §§2–3);
+  Poincaré dual of `[S]` in `H¹(M; ℤ/2) = H¹(M; π₁(SO(3)))` (Brendle–Broaddus–Putman, Lemma 5.1,
+  through the derivative crossed homomorphism of their §4);
 - for `M_n`, the core spheres give independent classes, so the twists along them act on framings
   through `H¹(M_n; ℤ/2) ≅ (ℤ/2)ⁿ`, freely; by `f τ_S f⁻¹ = τ_{f(S)}` the twist group is, as a
-  `Mod⁺(M_n)`-module, `H₂(M_n; ℤ/2) ≅ H¹(M_n; ℤ/2)` (Brendle–Broaddus–Putman, Lemma 5.1), on which
-  `Out(F_n)` acts through the dual of its action on `H₁(M_n; ℤ/2) = (ℤ/2)ⁿ`.
+  `Mod⁺(M_n)`-module, `H₂(M_n; ℤ/2) ≅ H¹(M_n; ℤ/2)` (Brendle–Broaddus–Putman, Corollary 5.2 and
+  Theorem A), on which `Out(F_n)` acts through the dual of its action on `H₁(M_n; ℤ/2) = (ℤ/2)ⁿ`.
 
 *Needs:* §§1.3, 5.1; GeometricTopology §§1.4, 1.5; Mathlib `Quaternion`.
 
@@ -702,10 +728,19 @@ is exact; `Twist(M_n) ≅ (ℤ/2)ⁿ`, freely generated by the twists along the 
 `Mod⁺(M_n)`-module under conjugation it is `H¹(M_n; ℤ/2)` (5.3); and for the homotopy class `[σ₀]` of a
 framing (5.3), the stabilizer `Mod⁺(M_n)_{[σ₀]}` maps isomorphically onto `Out(F_n)`, so
 `Mod⁺(M_n) = Twist(M_n) ⋊ Mod⁺(M_n)_{[σ₀]}`. Route: exactness in the middle is CerfTheory §6.2 (a
-diffeomorphism acting trivially on `π₁` is a product of sphere twists); surjectivity is 5.2; independence of the core twists and the
-splitting are 5.3's free action, following Brendle–Broaddus–Putman.
+diffeomorphism acting trivially on `π₁` is a product of sphere twists); surjectivity is 5.2;
+independence of the core twists is 5.3's free action. For the splitting, the action on framings
+gives the twisting crossed homomorphism `T : Mod⁺(M_n) → H¹(M_n; ℤ/2)`, an isomorphism on
+`Twist(M_n)` (5.3), so its kernel is a complement of `Twist(M_n)` mapping isomorphically onto
+`Out(F_n)` (Brendle–Broaddus–Putman, Theorem 5.3). That kernel is the stabilizer of `[σ₀]`
+(their Lemma 6.1 and Corollary 6.2): the changes of framing by its elements lift from
+`[M_n, SO(3)]` to `[M_n, S³] ≅ ℤ`, classified by degree (AlgebraicTopology §§8.9 and 8.10:
+`M_n` has dimension three and `S³ → K(ℤ, 3)` is an isomorphism on `π_j` for `j ≤ 3`), on which
+`Mod⁺(M_n)` acts trivially, so they form a homomorphism `Out(F_n) → ℤ`, which vanishes because the
+Nielsen generators (AutomorphismsOfFreeGroups §1.4) have finite order in the abelianization.
 
-*Needs:* §§5.1, 5.2, 5.3; CerfTheory §6.2.
+*Needs:* §§5.1, 5.2, 5.3; CerfTheory §6.2; AutomorphismsOfFreeGroups §§1.2, 1.4; AlgebraicTopology
+§§8.9, 8.10.
 
 **Checks.**
 - `Mod⁺(S¹ × S²) ≅ ℤ/2 × ℤ/2`, generated by the core twist and the reflection of 5.2 (Gluck;
@@ -731,9 +766,14 @@ equivalences are unbased. Prove (Hatcher–Vogtmann 2004, Proposition 1):
   `(w_1, …, w_{s−1}; φ)` recording the automorphism on the petals and the class `w_i` of the image of
   the `i`-th thorn closed up by the thorn itself.
 
-Route: for `s = 0` this is 5.4; `s = 1` and the induction on `s` use the point-pushing fibration
-`Diff_{n,s} → Diff_{n,s−1} → M'` of Hatcher–Vogtmann's proof and its graph analogue, with the five
-lemma.
+Route: for `s = 0` this is 5.4. For `s = 1`, which is the based form of Laudenbach's sequence
+(Astérisque 12, Théorème III.4.3), evaluation at the base point gives an exact sequence
+`π₁(M_n) → Γ_{n,1} → Γ_{n,0} → 1` whose first map pushes the base point around loops and acts on
+`π₁` by inner automorphisms; for `n ≥ 2` the five lemma against
+`1 → F_n → Aut(F_n) → Out(F_n) → 1` concludes, and for `n = 1` every push is trivial, the push
+around the core loop being the end of a rotation of the `S¹` factor, so `Γ_{1,1} ≅ Γ_{1,0}`. For
+`s ≥ 2` the induction on `s` uses the point-pushing fibration `Diff_{n,s} → Diff_{n,s−1} → M'` of
+Hatcher–Vogtmann's proof and its graph analogue, with the five lemma.
 
 *Needs:* §§5.1, 5.4; GeometricTopology §§3.1, 3.3; Tau Ceti
 `TauCeti.isAspherical_of_forall_isEmpty_cell`.
@@ -778,13 +818,22 @@ simply connected; `SS(M) ⊂ |S(M)|` is the union of the open simplices of simpl
 ### 6.2 Contractibility
 
 Prove (Hatcher 1995, Theorem 2.1; restated in Hatcher–Vogtmann 2004, §3): for `n ≥ 1`, `|S(M_{n,s})|`
-is contractible, and so is `SS(M_{n,s})`. Route: fix a maximal system `Σ`; put every system in
-normal form with respect to `Σ` (4.2); flow a weighted system towards `Σ` by surgering it along the
-innermost discs of its intersection with `Σ`, in order of a weight-dependent parameter, giving a
-deformation retraction of `|S(M)|` onto the star of `Σ`, which is a cone; continuity uses the
-uniqueness of normal form; surgery of a simple system gives a simple system, so the same flow
-contracts `SS(M)` (Hatcher–Vogtmann 2004, §3). Contractibility from the vanishing of homotopy
-groups uses Whitehead's theorem (AlgebraicTopology §8.5) for the realization, a CW complex.
+is contractible, and so is `SS(M_{n,s})`. Route: for `s ≤ 1` fix a maximal system `Σ`; put every
+system in normal form with respect to `Σ` (4.2); flow a weighted system towards `Σ` by surgering it
+along the innermost discs of its intersection with `Σ`, in order of a weight-dependent parameter,
+giving a deformation retraction of `|S(M)|` onto the star of `Σ`, which is a cone; continuity uses
+the uniqueness of normal form. The hypothesis `s ≤ 1` keeps some sphere essential along the flow:
+a sphere in normal form meeting `Σ` has at least two disc pieces, and one surgery makes at most one
+of them boundary-parallel (Hatcher 1995, proof of Theorem 2.1). For `s ≥ 2` induct on `s` by
+Hatcher 1995, Lemma 2.2, which passes from `M_{n,s}` to `M_{n,s+1}` for `s ≥ 1`: the *special*
+spheres of `M_{n,s+1}`, those splitting off a 3-punctured sphere that contains `∂₀` and one other
+boundary sphere, have stars with disjoint interiors whose links are copies of `S(M_{n,s})`;
+surgery towards one special sphere `E` retracts the subcomplex of systems with no special member
+onto the link of `E`, and attaching the stars, cones on contractible links, does not change the
+homotopy type. Surgery of a simple system gives a simple system, which is never empty, so the
+flow contracts `SS(M)` for every `s`, without the induction (Hatcher–Vogtmann 2004, §3).
+Contractibility from the vanishing of homotopy groups uses Whitehead's theorem (AlgebraicTopology
+§8.5) for the realization, a CW complex.
 
 *Needs:* §§4.2, 6.1; AlgebraicTopology §8.5; Tau Ceti
 `AbstractSimplicialComplex.Realization`, `AbstractSimplicialComplex.realizationCWComplex`;
@@ -807,20 +856,21 @@ A *graph of rank `n`* is a finite connected Serre graph `Γ` with `b₁(Γ) = n`
 isomorphism `m : F_n ≃* PathGroup Γ v` for a vertex `v`; two marked graphs `(Γ, m)`, `(Γ', m')` are
 *equivalent* when a graph isomorphism `h : Γ → Γ'` carries `m` to `m'` up to the change of base
 vertex along a path and an inner automorphism (the outer class of `m'⁻¹ ∘ h_* ∘ m` is trivial).
-The shape follows the marked graphs of the open TrainTracks roadmap (TauCetiRoadmap pull request
-6809, its §4.3). `Out(F_n)` acts on the left by `φ · (Γ, m) = (Γ, m ∘ φ⁻¹)`, well defined on outer
+`Out(F_n)` acts on the left by `φ · (Γ, m) = (Γ, m ∘ φ⁻¹)`, well defined on outer
 classes. *Forest collapse* `(Γ, m) → (Γ/F, π_F ∘ m)` along a forest `F` uses Tau Ceti's
 `TauCeti.SerreGraph.collapse`; that the collapse induces an isomorphism `π_F` of `PathGroup`s is a
 target of this section. It defines a partial order on equivalence classes of marked graphs whose
 vertices all have valence at least three: `(Γ', m') ≤ (Γ, m)` when `(Γ', m')` is a forest
 collapse of `(Γ, m)`. The *spine* `K_n` is
-the order complex of this poset (Culler–Vogtmann, §6; Vogtmann, *Automorphisms of free groups and
-outer space*, §3). Variants: *based* marked graphs, with the base vertex fixed, markings up to
+the order complex of this poset (Vogtmann, *Automorphisms of free groups and outer space*, §3);
+Culler–Vogtmann's spine (their §1.1) is its full subcomplex on the marked graphs without
+separating edges. Variants: *based* marked graphs, with the base vertex fixed, markings up to
 change of base point only along constant paths, valence at least three at every vertex other
-than the base vertex and valence at least two at the base vertex, give Auter space's spine `L_n`
-with an action of `Aut(F_n)` (Hatcher–Vogtmann 1998); *thorned* graphs with `s − 1` thorns, under
-the same valence conditions at the base vertex and the non-base vertices, give `A_{n,s}`
-(Hatcher–Vogtmann 2004, §3). Prove:
+than the base vertex and valence at least two at the base vertex, give the spine `SA_n` of Auter
+space, with an action of `Aut(F_n)` (Hatcher–Vogtmann 1998); *thorned* graphs with `s − 1` thorns,
+under the same valence conditions at the base vertex and the non-base vertices, index the open
+simplices of the space `A_{n,s}` of thorned marked metric graphs, built from them as `CV_n` is
+built in 7.2, with `A_n = A_{n,1}` Auter space (Hatcher–Vogtmann 2004, §3). Prove:
 
 - the collapse of a forest `F` of a finite connected Serre graph induces an isomorphism of
   `PathGroup`s (an induction on the edges of `F` from the single-edge case, using
@@ -832,7 +882,7 @@ the same valence conditions at the base vertex and the non-base vertices, give `
 - the stabilizer of a marked graph is isomorphic to a subgroup of the automorphism group of `Γ`,
   hence finite; a graph automorphism acting trivially on `PathGroup` up to conjugacy, of a graph with
   all valences at least three, is the identity;
-- `K_n` has dimension `2n − 3` and `L_n` has dimension `2n − 2`.
+- `K_n` has dimension `2n − 3` and `SA_n` has dimension `2n − 2`.
 
 *Needs:* FreeGroupsAndLimitGroups §§2.1, 2.2; AutomorphismsOfFreeGroups §1.1; Tau Ceti
 `TauCeti.SerreGraph`, `TauCeti.SerreGraph.collapse`, `TauCeti.SerreGraph.PathGroup`,
@@ -851,16 +901,19 @@ the same valence conditions at the base vertex and the non-base vertices, give `
 geometric edges with total length one, equivalence now requiring `h` to preserve lengths. Each
 `(Γ, m)` contributes an open simplex `σ(Γ, m)` of dimension `#edges − 1`; a face of the closed
 simplex where the lengths on a forest `F` vanish is identified with `σ(Γ/F, π_F ∘ m)`, and faces
-where a non-forest has length zero are missing. Topologize `CV_n` as the union of the open
-simplices with the weak topology from these identifications (Culler–Vogtmann, §2; Vogtmann,
-survey, §2). Prove:
+where a non-forest has length zero are missing. Topologize `CV_n` as Culler–Vogtmann do, by the
+translation-length map of the third item below followed by the projection to the projective space
+of `ℝ^{C}` (Culler–Vogtmann, §0; Vogtmann, survey, §2); each open simplex then carries its
+Euclidean topology, and the closure of each in `CV_n` is a closed simplex with the faces described
+above missing (Culler–Vogtmann, §1.1). Prove:
 
 - `CV_n` has dimension `3n − 4`; `Out(F_n)` acts by `φ · (Γ, m, λ) = (Γ, m ∘ φ⁻¹, λ)`, continuously,
   properly, with finite stabilizers;
 - *translation lengths*: for a conjugacy class `[w]` of `F_n`, `ℓ_{[w]}(Γ, m, λ)` is the length of
   the cyclically reduced loop representing `m(w)`; the map `CV_n → ℝ^{C}` (`C` the set of
-  conjugacy classes) is injective and is a homeomorphism onto its image (Culler–Morgan, §3, for
-  free actions on trees);
+  conjugacy classes) is injective, and so is its composite with the projection to the projective
+  space of `ℝ^{C}`, the total length being one (Culler–Morgan, §3, for free actions on trees;
+  Culler–Vogtmann, §0);
 - `K_n` embeds in `CV_n` as the barycentric spine (the barycentre of `σ(Γ', m')` for each vertex,
   simplices spanned by chains), and `CV_n` deformation retracts onto it, equivariantly.
 
@@ -895,9 +948,9 @@ regular neighbourhood of a graph embedded with `π₁`-isomorphism is a sphere s
 ### 7.4 Contractibility of Outer space
 
 Prove (Culler–Vogtmann, *Moduli of graphs and automorphisms of free groups*, Invent. Math. 84
-(1986), Theorem in §6; by 6.2 and 7.3 following Hatcher): `CV_n` and its spine `K_n` are
-contractible for `n ≥ 2`; Auter space `A_n = A_{n,1}` and its spine `L_n` are contractible for
-`n ≥ 1`.
+(1986), the Theorem stated in §0, and Corollary 6.1.2 for their spine; by 6.2 and 7.3 following
+Hatcher): `CV_n` and its spine `K_n` are contractible for `n ≥ 2`; Auter space `A_n = A_{n,1}` and
+its spine `SA_n` are contractible for `n ≥ 1`.
 
 *Needs:* §§6.2, 7.2, 7.3.
 
@@ -910,11 +963,15 @@ contractible for `n ≥ 2`; Auter space `A_n = A_{n,1}` and its spine `L_n` are 
 Prove:
 
 - `Out(F_n)` and `Aut(F_n)` are virtually torsion-free: the kernel of `Out(F_n) → GL_n(ℤ/3)` is
-  torsion-free (Baumslag–Taylor, Math. Ann. 175 (1968)), the map being the reduction of Tau Ceti's
-  `TauCeti.FreeGroup.outerAutToGL` (AutomorphismsOfFreeGroups §2.4);
+  torsion-free, the map being the reduction of Tau Ceti's `TauCeti.FreeGroup.outerAutToGL`
+  (AutomorphismsOfFreeGroups §2.4). Route: an element of finite order of that kernel maps to one
+  of the kernel of `GL_n(ℤ) → GL_n(ℤ/3)`, which is torsion-free (Minkowski: if `A = I + 3^k B` with
+  `k ≥ 1` and `B ≢ 0 mod 3` had prime order `p`, expanding `A^p = I` would give `B ≡ 0 mod 3`), so
+  it acts trivially on `H₁(F_n)`, and the outer automorphisms acting trivially on `H₁(F_n)` form a
+  torsion-free group (Baumslag–Taylor, Math. Ann. 175 (1968), Proposition 1);
 - `vcd Out(F_n) = 2n − 3` for `n ≥ 2` and `vcd Aut(F_n) = 2n − 2` for `n ≥ 1` (Culler–Vogtmann,
   Corollary 6.1.3; Vogtmann, survey, §3): a torsion-free finite-index subgroup acts freely and
-  cocompactly on the contractible `K_n` (resp. `L_n`), so its cohomological dimension is at most
+  cocompactly on the contractible `K_n` (resp. `SA_n`), so its cohomological dimension is at most
   the dimension; the transvections `x_i ↦ x_i x₁` and `x_i ↦ x₁ x_i` (`2 ≤ i ≤ n`) commute and
   generate `ℤ^{2n−2}` in `Aut(F_n)`, which meets the inner automorphisms in the cyclic group of
   conjugation by `x₁` and gives `ℤ^{2n−3}` in `Out(F_n)`;
@@ -947,7 +1004,7 @@ degree at most `k` by a homotopy along which degree does not increase; a thorned
 `(n − 3)/2`-connected. Route: the Morse function given by distance to the base vertex, canonical
 splitting and sliding in `ε`-cones, as in the cited proof.
 
-*Needs:* §§7.1, 7.2, 7.4.
+*Needs:* §§6.2, 7.1, 7.2, 7.3, 7.4.
 
 **Checks.**
 - The standard thorned rose has degree `0`.
@@ -957,9 +1014,10 @@ splitting and sliding in `ε`-cones, as in the cited proof.
 ### 8.2 Complexes of nonseparating systems
 
 A sphere system in `M_{n,s}` is *coconnected* when its complement is connected. For a coconnected
-system `S` in `M_{n,s}` with `s ≥ 1`, an *enveloping sphere* is a sphere `S_e` separating `M_{n,s}`
-into a punctured ball, containing `∂₀` and both sides of every member of `S`, and the rest
-(Hatcher–Vogtmann 2004, §6, Figure 5). Define (Hatcher–Vogtmann 2004, §6):
+system `S` in `M_{n,s}` with `s ≥ 1`, an *enveloping sphere* is a sphere `S_e` disjoint from `S`
+separating `M_{n,s}` cut along `S` into two pieces, one of which is a punctured ball whose boundary
+consists of `S_e`, `∂₀` and the two sides of every member of `S` (Hatcher–Vogtmann 2004, §6,
+Figure 5). Define (Hatcher–Vogtmann 2004, §6):
 
 - `Y_{n,s} ⊂ S(M_{n,s})`, the subcomplex of coconnected systems;
 - `V_{n,s}` (`s ≥ 1`), whose simplices are isotopy classes of pairs `(S, S_e)` of a coconnected
@@ -1012,9 +1070,9 @@ Prove:
 
 ### 8.3 The spectral sequence of an action
 
-Define the stabilizations `α : Γ_{n,s} → Γ_{n+1,s}` (glue `M_{1,2}` to `∂₀`), `β : Γ_{n,s} →
-Γ_{n+1,s−2}` (glue `M_{0,2}` to the last two boundary spheres), `μ : Γ_{n,s} → Γ_{n,s+1}` (glue
-`M_{0,3}` to `∂₀`) and, for `s ≥ 2`, `η : Γ_{n,s} → Γ_{n+1,s−1}` (glue `M_{0,3}` to the first and
+Define the stabilizations `α : Γ_{n,s} → Γ_{n+1,s}` (glue `M_{1,2}` to `∂₀`),
+`β : Γ_{n,s} → Γ_{n+1,s−2}` (glue `M_{0,2}` to the last two boundary spheres),
+`μ : Γ_{n,s} → Γ_{n,s+1}` (glue `M_{0,3}` to `∂₀`) and, for `s ≥ 2`, `η : Γ_{n,s} → Γ_{n+1,s−1}` (glue `M_{0,3}` to the first and
 last boundary spheres), by extending diffeomorphisms by the identity (Hatcher–Vogtmann 2004, §2;
 Hatcher–Vogtmann–Wahl). Prove `α = β μ²` (Hatcher–Vogtmann 2004, §2) and `α = η μ`
 (Hatcher–Vogtmann–Wahl), compositions read right to left, and that `μ` has a left inverse,
@@ -1022,15 +1080,16 @@ filling one of the two new boundary spheres; under 5.5, `α` for `s = 1` is the 
 `Aut(F_n) → Aut(F_{n+1})` fixing the last basis element.
 
 For a group `Γ` acting cellularly on a Δ-complex `X` with every cell stabilizer fixing its cell
-pointwise, let `C_*` be the cellular chains of `X` augmented by `ℤ` in degree `−1`. Prove: the
-double complex `C_* ⊗_Γ EΓ_*` (CohomologyOfGroups §3.1) gives a spectral sequence
-`E¹_{p,q} = ⊕_{σ} H_q(Γ_σ; ℤ)` over orbit representatives `σ` of `p`-cells (`p ≥ −1`, Shapiro's
-lemma), and `E^∞_{p,q} = 0` for `p + q ≤ m` when `X` is `m`-acyclic, by comparison with the other
-spectral sequence of the double complex, whose `E¹` vanishes in that range. The `q`-th row of
-`E¹` with `d¹` computes the homology of `X/Γ` with coefficients in the system `H_q(Γ_σ)`, the
-face maps being induced by inclusions and conjugations (Brown, *Cohomology of Groups*, Chapter
-VII, §§7–8). CohomologyOfGroups §3.2 supplies the orbit spectral sequence of a simplicial action;
-the convergence statement and the identification of the rows for Δ-complexes are targets here.
+pointwise, let `C_*` be the cellular chains of `X` augmented by `ℤ` in degree `−1`; shifted up by
+one degree, it is a monomial complex with trivial characters, the cells being permuted with their
+orientations kept. Its orbit spectral sequence (CohomologyOfGroups §3.2) is
+`E¹_{p,q} = ⊕_{σ} H_q(Γ_σ; ℤ)` over orbit representatives `σ` of `p`-cells (`p ≥ −1`), with `d¹`
+induced by the boundary through Shapiro's lemma, converging to the equivariant homology of `C_*`
+(CohomologyOfGroups §3.1); when `X` is `m`-acyclic that homology vanishes in total degrees at most
+`m` (CohomologyOfGroups §2.3, its vanishing statement), so `E^∞_{p,q} = 0` for `p + q ≤ m`. Prove
+that the `q`-th row of `E¹` with `d¹` computes the homology of `X/Γ` with coefficients in the
+system `H_q(Γ_σ)`, the face maps being induced by inclusions and conjugations (Brown, *Cohomology
+of Groups*, Chapter VII, §§7–8).
 
 For `Γ_{n,s}` acting on `W_{n,s}` and on `X_{n,s}` (8.2), prove the inputs of Hatcher–Vogtmann
 2004, §§7–8: if a simplex has `k` distinct spheres, its stabilizer is the image of `Γ_{n−k,s}`
@@ -1039,7 +1098,8 @@ For `Γ_{n,s}` acting on `W_{n,s}` and on `X_{n,s}` (8.2), prove the inputs of H
 `W/Γ`, the permutations of the spheres of a simplex being realized by diffeomorphisms supported
 on the near side of its enveloping sphere, which commute with the stabilizer.
 
-*Needs:* §§5.5, 8.2; CohomologyOfGroups §§3.1, 3.2; Mathlib `groupHomology`, `groupHomology.map`.
+*Needs:* §§5.5, 8.2; CohomologyOfGroups §§2.3, 3.1, 3.2; Mathlib `groupHomology`,
+`groupHomology.map`.
 
 ### 8.4 The complex of nonseparating spheres with dual arcs
 
@@ -1068,7 +1128,7 @@ fixed:
 - *Theorem* (Hatcher–Vogtmann–Wahl): `(μη)_* : H_i(Γ'_∞) → H_i(Γ_∞)` is an isomorphism for every
   `i` and every `s ≥ 2`. Route: induction on `i` with the spectral sequence of 8.3 for `Γ_∞` acting
   on `U_∞`: below row `i` the coefficient systems are constant (conjugation is inner in `Γ_∞`) and
-  the quotient is acyclic, so `E¹` vanishes there, and convergence to zero forces `d¹ = (μη)_*` to
+  the quotient is acyclic, so `E²` vanishes there, and convergence to zero forces `d¹ = (μη)_*` to
   be onto in degree `i`; injectivity follows by passing back to finite `n` with 8.5 and `α = ημ`.
 
 *Needs:* §§4.2, 5.5, 8.2, 8.3.
@@ -1119,33 +1179,33 @@ the filling map `Γ_{n,1} → Γ_{n,0}`, which is `Aut(F_n) → Out(F_n)` under 
 
 ### Dependencies
 
-Layers 4–7; CohomologyOfGroups §§3.1–3.2.
+Layers 4–7; CohomologyOfGroups §§2.3, 3.1–3.2.
 
 ## Downstream consumers
 
-- **PositivityOfUniversalPairings**, a planned roadmap of the same family (the
-  Calegari–Freedman–Walker endpoint), is to consume 2.3 (sum graphs, adequacy, existence, and
-  Lemma 3.14 as the realization formula's corollary), 2.4 (relative sum graphs), 3.2 and 3.3
-  (Theorems 3.13 and 3.16) and 3.4 (Remark 3.17), for the complexity term `c₂` of
-  Calegari–Freedman–Walker.
+- **Calegari–Freedman–Walker's positivity theorem** for the universal pairing in dimension three
+  uses 2.3 (sum graphs, adequacy, existence, and Lemma 3.14 as the realization formula's
+  corollary), 2.4 (relative sum graphs), 3.2 and 3.3 (Theorems 3.13 and 3.16) and 3.4 (Remark
+  3.17) for its complexity term `c₂`.
 - **AutomorphismsOfFreeGroups** lists Outer space and the geometry of `Out(F_n)` as outside its
   scope; they are Layers 7–8 here.
-- The open **TrainTracks** roadmap (pull request 6809) works with marked graphs and topological
-  representatives of outer automorphisms; Outer space (7.2) is the space on which its train track
-  representatives are the minimal points of the Lipschitz displacement.
+- **TrainTracks** works with marked graphs (7.1) and topological representatives of outer
+  automorphisms; Outer space (7.2) is the space on which its train track representatives are the
+  minimal points of the Lipschitz displacement.
 
 ## Scope and ownership
 
 This roadmap owns: embedded spheres and discs in 3-manifolds as systems, their pieces, labels and
 surgery (Layer 1); abstract and geometric sum graphs, relative sum graphs, their moves and the
 realization formula (Layer 2); Laudenbach's sum-graph theorems in the closed and relative forms of
-Calegari–Freedman–Walker and Singer moves of meridian systems (Layer 3); Hatcher normal form and
-Laudenbach's homotopy-implies-isotopy theorem in `M_{n,s}`, including the closed case
-`#ₙ(S¹ × S²)` that CerfTheory §6.2's route uses (Layer 4); sphere twists, Laudenbach's exact
+Calegari–Freedman–Walker and Singer moves of meridian systems (Layer 3); Hatcher normal form,
+with the passing of nested tubes it rests on, and Laudenbach's homotopy-implies-isotopy theorem in
+`M_{n,s}` for spheres and systems as maps (Layer 4); sphere twists, Laudenbach's exact
 sequence for `Mod⁺(M_n)` with the identification of the twist group, the groups `Γ_{n,s}` and the
 Brendle–Broaddus–Putman splitting (Layer 5); the sphere complex and its contractibility (Layer
-6); Outer space, its spine, Auter space, Hatcher's identification, their contractibility and the
-virtual cohomological dimension of `Out(F_n)` and `Aut(F_n)` (Layer 7); the degree theorem,
+6); marked graphs, Outer space, its spine, Auter space, Hatcher's identification, their
+contractibility and the virtual cohomological dimension of `Out(F_n)` and `Aut(F_n)` (Layer 7);
+the degree theorem,
 Quillen's poset lemma, the complexes of nonseparating systems and of spheres with dual arcs, and
 the homological stability of `Aut(F_n)` and `Out(F_n)` (Layer 8).
 
@@ -1154,24 +1214,22 @@ Left to other roadmaps:
 - GeometricTopology: the manifold foundations, connected sums, the sphere theorem, Dehn's lemma,
   prime decomposition and Kneser's finiteness (Layers 1, 3, 8), handlebodies and disc systems
   (§9.1.2).
-- CerfTheory (§6.2): the definition of sphere twists, the realization of Nielsen moves by
+- CerfTheory (§§6.2, 6.3): the definition of sphere twists, the realization of Nielsen moves by
   diffeomorphisms of `M_n`, Laudenbach's theorem that a diffeomorphism acting trivially on `π₁` is
-  a product of twists, and the Laudenbach–Poénaru extension to `♮ₖ(S¹ × D³)`. The step of its
-  route that homotopic essential sphere systems of `#ₖ(S¹ × S²)` are isotopic is not a target
-  there; it is the closed case of 4.3 here.
-- The open DiffeomorphismGroupsOfThreeManifolds roadmap (TauCetiRoadmap pull request 4019) owns
-  the homotopy type of diffeomorphism groups: Hatcher's sphere-disjunction theorem, `Diff(S² × S¹)`
-  and `Diff(P₁ # P₂)` (its §8.1), whose `π₀` agrees with 5.4's `Mod⁺(S¹ × S²)` after adding the
-  orientation-reversing classes. Layer 5 here is about `π₀` only.
+  a product of twists, the Laudenbach–Poénaru extension to `♮ₖ(S¹ × D³)`, and the isotopy of
+  homotopic sphere systems of `#ₖ(S¹ × S²)` with no member bounding a ball and no two members
+  parallel (§6.3), which 4.3 extends to parametrized spheres and to `M_{n,s}`.
+- DiffeomorphismGroupsOfThreeManifolds owns the homotopy type of diffeomorphism groups: Hatcher's
+  sphere-disjunction theorem, `Diff(S² × S¹)` and `Diff(P₁ # P₂)` (its §8.1), whose `π₀` agrees
+  with 5.4's `Mod⁺(S¹ × S²)` after adding the orientation-reversing classes. Layer 5 here is about
+  `π₀` only.
 - Poincare3D: the Poincaré conjecture.
 - AutomorphismsOfFreeGroups: bases, Nielsen generation and the abelianization representation.
 - FreeGroupsAndLimitGroups: Serre graphs, their fundamental groups, Bass–Serre theory and Grushko.
 - FinitenessAndDualityOfGroups and CohomologyOfGroups: cohomological dimension, `vcd` and the orbit
   spectral sequence.
-- The open TrainTracks roadmap (pull request 6809) owns path maps of graphs, topological
-  representatives and train track maps. Its marked graphs (§4.3) are the combinatorial marked graphs
-  of 7.1 here; 7.1 defines them with the same shape so that one definition serves both when that
-  roadmap lands.
+- TrainTracks: path maps of graphs, topological representatives and train track maps. Marked
+  graphs, which its §4.3 also defines, are owned by 7.1 here.
 
 Not treated here: the Lipschitz metric on Outer space, the free factor and free splitting complexes
 and their hyperbolicity, the Tits alternative for `Out(F_n)`, Galatius's computation of the stable
@@ -1188,8 +1246,8 @@ Mapping class groups of irreducible 3-manifolds, and generators of `Mod⁺(M)` f
 treated: they rest on Waldhausen's theorem and, for closed non-Haken manifolds, on results outside
 this roadmap. Laudenbach's homotopy-implies-isotopy theorem for a general compact orientable
 3-manifold (Astérisque 12, Théorème III.1.3), and Hatcher's normal form with respect to systems
-with fat pieces, are not treated either: Layers 4–8 use only `M_{n,s}`, where 4.2 and 4.3 prove
-them.
+with fat pieces, are not treated either: Layers 4–8 use only `M_{n,s}`, where 4.2, 4.3 and
+CerfTheory §6.3 give them.
 
 ## Exact supplier contracts
 
@@ -1257,7 +1315,9 @@ diffeomorphic to `S³`), used in 1.1 and 4.1.
 ### From TauCetiRoadmap.CerfTheory
 
 §4.2 (twists of product neighbourhoods), §5.3 (Cerf's theorem, for 5.1's Check and 5.5), §6.2
-(sphere twists, Nielsen moves extend, Laudenbach's twist theorem), used in Layer 5.
+(sphere twists, Nielsen moves extend, Laudenbach's twist theorem), used in Layer 5; §6.3 (homotopic
+sphere systems of `#ₖ(S¹ × S²)`, no member bounding a ball and no two members parallel, are
+isotopic), used in 4.3.
 
 ### From TauCetiRoadmap.AutomorphismsOfFreeGroups
 
@@ -1272,8 +1332,10 @@ trees are graphs of groups).
 
 ### From TauCetiRoadmap.AlgebraicTopology
 
-§8.3 (Hurewicz), §8.5 (Whitehead's theorem), §8.13 (parametric transversality for compact
-boundaryless targets, and the Morse–Sard input it uses, for 1.4).
+§8.3 (Hurewicz), §8.5 (Whitehead's theorem), §8.9 (relative obstruction theory) and §8.10
+(ordinary cohomology represented by Eilenberg–MacLane spaces), for maps to `S³` in 5.4, §8.13
+(parametric transversality for compact boundaryless targets, and the Morse–Sard input it uses, for
+1.4).
 
 ### From TauCetiRoadmap.FinitenessAndDualityOfGroups
 
@@ -1282,23 +1344,26 @@ boundaryless targets, and the Morse–Sard input it uses, for 1.4).
 
 ### From TauCetiRoadmap.CohomologyOfGroups
 
-§3.1 (equivariant homology), §3.2 (the orbit spectral sequence).
+§2.3 (vanishing of the equivariant homology of a complex acyclic through a degree), §3.1
+(equivariant homology), §3.2 (the orbit spectral sequence of a monomial complex), for 8.3.
 
 ## References
 
 - G. Baumslag and T. Taylor, *The centre of groups with one defining relator*, Math. Ann. 175
-  (1968), 315–319.
+  (1968), 315–319: Proposition 1.
 - T. Brendle, N. Broaddus and A. Putman, *The mapping class group of connect sums of `S² × S¹`*,
   Trans. Amer. Math. Soc. (2023), [arXiv:2012.01529](https://arxiv.org/abs/2012.01529): §1, (1.1),
-  Theorem A, Remark 1.1.
+  Theorem A, Remark 1.1, §4, Lemma 5.1, Corollary 5.2, Theorem 5.3, Lemma 6.1, Corollary 6.2.
 - D. Calegari, M. H. Freedman and K. Walker, *Positivity of the universal pairing in 3
   dimensions*, J. Amer. Math. Soc. 23 (2010), [arXiv:0802.3208](https://arxiv.org/abs/0802.3208):
   §3.3, Definitions 3.11, 3.15, Theorems 3.13, 3.16, Lemma 3.14, Remark 3.17.
 - M. Culler and J. W. Morgan, *Group actions on ℝ-trees*, Proc. London Math. Soc. 55 (1987).
 - M. Culler and K. Vogtmann, *Moduli of graphs and automorphisms of free groups*, Invent. Math. 84
-  (1986), 91–119.
+  (1986), 91–119: §0 (the topology and the Theorem), §1.1 (open simplices and the spine),
+  Corollaries 6.1.2 and 6.1.3.
 - A. Hatcher, *Homological stability for automorphism groups of free groups*, Comment. Math. Helv.
-  70 (1995), 39–62: §1 (normal form), Theorem 2.1, Proposition 3.1, Appendix.
+  70 (1995), 39–62: §1 (normal form; Proposition 1.1 and the Remark after Proposition 1.2),
+  Theorem 2.1, Lemma 2.2, Proposition 3.1, Lemmas 3.3 and 3.5, Appendix.
 - A. Hatcher and K. Vogtmann, *Cerf theory for graphs*, J. London Math. Soc. 58 (1998), 633–655.
 - A. Hatcher and K. Vogtmann, *Homology stability for outer automorphism groups of free groups*,
   Algebr. Geom. Topol. 4 (2004), 1253–1272, [arXiv:math/0406377](https://arxiv.org/abs/math/0406377):
@@ -1308,9 +1373,10 @@ boundaryless targets, and the Morse–Sard input it uses, for 1.4).
   [arXiv:math/0603577](https://arxiv.org/abs/math/0603577).
 - A. Hatcher and N. Wahl, *Stabilization for mapping class groups of 3-manifolds*, Duke Math. J.
   155 (2010), [arXiv:0709.2173](https://arxiv.org/abs/0709.2173): §2, observation (I).
-- F. Laudenbach, *Sur les 2-sphères d'une variété de dimension 3*, Ann. of Math. 97 (1973), 57–81.
+- F. Laudenbach, *Sur les 2-sphères d'une variété de dimension 3*, Ann. of Math. 97 (1973), 57–81:
+  pp. 71–73, as Hatcher 1995 cites them for passing nested tubes.
 - F. Laudenbach, *Topologie de la dimension trois: homotopie et isotopie*, Astérisque 12 (1974):
-  Théorème III.1.3, Lemme V.4.2, Chapitre III §4.
+  Théorèmes III.1.3, III.1.4 and III.4.3, Lemme V.4.2, Chapitre III §4.
 - D. McCullough, *Topological and algebraic automorphisms of 3-manifolds*, in *Groups of
   Self-Equivalences and Related Topics*, Lecture Notes in Math. 1425, Springer (1990): Theorem 1.5,
   named under Scope only.
@@ -1320,6 +1386,9 @@ boundaryless targets, and the Morse–Sard input it uses, for 1.4).
 - K. S. Brown, *Cohomology of Groups*, Graduate Texts in Math. 87, Springer (1982): Chapter VII.
 - M. Culler, *Finite groups of outer automorphisms of a free group*, Contemp. Math. 33 (1984),
   197–207, named under Scope only.
+- H. Gluck, *The embedding of two-spheres in the four-sphere*, Trans. Amer. Math. Soc. 104 (1962),
+  308–333: the mapping class group of `S¹ × S²`, as Brendle–Broaddus–Putman, Remark 1.1, recall it
+  (5.4, Checks).
 - J. Singer, *Three-dimensional manifolds and their Heegaard diagrams*, Trans. Amer. Math. Soc. 35
   (1933), 88–111.
 - K. Vogtmann, *Automorphisms of free groups and outer space*, Geom. Dedicata 94 (2002), 1–31.
