@@ -17,7 +17,7 @@ The headline theorems are these.
   of bordisms form symmetric monoidal categories `Bord_n^O` and `Bord_n^SO` under disjoint union,
   in which every object has a dual; orientation reversal and reading a bordism backwards make
   `Bord_n^SO` a dagger category.
-- *Atiyah's consequences.* The spaces of a TQFT are finite dimensional, `Z(Ȳ)` is the dual of
+- *Consequences of the axioms.* The spaces of a TQFT are finite dimensional, `Z(Ȳ)` is the dual of
   `Z(Y)`, the partition function of `Y × S¹` is `dim Z(Y)`, the partition function of the mapping
   torus of `f` is the trace of `Z` of its mapping cylinder, and the mapping class group of `Y`
   acts linearly on `Z(Y)`. In a unitary TQFT the partition function of the double of `A` is
@@ -96,7 +96,7 @@ them to 3-manifolds.
   bordism from `M` to `N` with boundary `M ⊔ (−N)`; the oriented bordism `W : M → N` here is its
   witness for `W̄`.
 - **Compatibility in dimension three.** For `n = 3` the oriented conventions agree with those of the
-  geometric bordism category of TuraevViroStateSum (open PR 6681): objects closed oriented surfaces,
+  geometric bordism category of TuraevViroStateSum: objects closed oriented surfaces,
   a morphism `Σ₀ → Σ₁` a compact oriented 3-manifold with `∂M ≅ −Σ₀ ⊔ Σ₁`, modulo diffeomorphisms
   (there, PL homeomorphisms) respecting the boundary parametrization, collars being gluing choices.
   GeometricTopology §11.2 (unique smooth structures on PL 3-manifolds, homeomorphisms isotopic to
@@ -104,12 +104,12 @@ them to 3-manifolds.
 - **Composition.** Composition is Mathlib's diagrammatic `≫`: for `W : M → N` and `W' : N → P`,
   `W ≫ W'` is `W ∪_N W'`. The identity of `Y` is the cylinder `Y × [0, 1]` with `ι_in = (·, 0)`
   and `ι_out = (·, 1)`.
-- **TQFTs.** An `n`-dimensional TQFT over a field `k` is a functor
-  `Z : Bord_n ⥤ ModuleCat k` with Mathlib's `Functor.Monoidal` and `Functor.Braided` structures
-  (a braided functor between symmetric categories is symmetric). For a closed `n`-manifold `M`,
-  read as a morphism `∅ → ∅`, the **partition function** `Z(M) ∈ k` is the image of `1` under
-  `Z(M)` transported along the unit isomorphism `Z(∅) ≅ k`; for `A : ∅ → Y`, the **vector**
-  `Z(A) ∈ Z(Y)` is the image of `1`. Morphisms of TQFTs are monoidal natural transformations.
+- **TQFTs.** An `n`-dimensional TQFT over a field `k` is a functor `Z : Bord_n ⥤ ModuleCat k` with a
+  Mathlib `Functor.Braided` structure, which contains its `Functor.Monoidal` structure (a braided
+  functor between symmetric categories is symmetric). For a closed `n`-manifold `M`, read as a
+  morphism `∅ → ∅`, the **partition function** `Z(M) ∈ k` is the image of `1` under `Z(M)`
+  transported along the unit isomorphism `Z(∅) ≅ k`; for `A : ∅ → Y`, the **vector** `Z(A) ∈ Z(Y)`
+  is the image of `1`. Morphisms of TQFTs are monoidal natural transformations.
 - **Inner products.** An inner product on a finite-dimensional `𝕜`-module `V` (`RCLike 𝕜`) is a
   positive-definite conjugate-symmetric sesquilinear form `⟨·, ·⟩ : V →ₗ⋆[𝕜] V →ₗ[𝕜] 𝕜`,
   conjugate-linear in the first argument as in Mathlib, carried as data beside the `ModuleCat 𝕜`
@@ -134,11 +134,11 @@ them to 3-manifolds.
 
 ### 1.1 Closed manifolds as objects
 
-Define, for `n ≥ 1`, the type `BordObj n` of bundled closed `(n − 1)`-manifolds: a carrier
+Define, for `n ≥ 1`, the type of bundled closed `(n − 1)`-manifolds: a carrier
 `Y : Type` with `TopologicalSpace`, `ChartedSpace (EuclideanSpace ℝ (Fin (n − 1)))`,
-`IsManifold (𝓡 (n − 1)) ∞`, `CompactSpace` and `T2Space` instances, and `OrBordObj n` with in
-addition a `TauCeti.Manifold.Orientation (𝓡 (n − 1)) Y (Fin (n − 1))`. Define the empty object
-`∅` (carrier `PEmpty`), disjoint union `Y ⊔ Y'` (carrier `Y ⊕ Y'`, Mathlib's disjoint-union
+`IsManifold (𝓡 (n − 1)) ∞`, `CompactSpace` and `T2Space` instances, and the type of oriented ones,
+with in addition a `TauCeti.Manifold.Orientation (𝓡 (n − 1)) Y (Fin (n − 1))`. Define the empty
+object `∅` (carrier `PEmpty`), disjoint union `Y ⊔ Y'` (carrier `Y ⊕ Y'`, Mathlib's disjoint-union
 charted space, the orientation restricting to the given ones), and orientation reversal
 `Y ↦ Ȳ` (`Orientation.neg`). Define the groupoid of objects and diffeomorphisms (orientation
 preserving in the oriented case, `TauCeti.Manifold.IsOrientationPreservingAt` at every point) and
@@ -155,7 +155,7 @@ unitors and braiding being the canonical diffeomorphisms of disjoint unions.
 
 ### 1.2 Bordisms and their equivalence
 
-Define a bordism `W : M → N` between objects of `BordObj n` as in *Conventions*: a compact
+Define a bordism `W : M → N` between objects of §1.1 as in *Conventions*: a compact
 manifold `W : Type` charted on `EuclideanHalfSpace n` with `IsManifold (𝓡∂ n) ∞` and `T2Space`,
 and smooth embeddings `ι_in : M → W`, `ι_out : N → W` with disjoint ranges covering
 `(𝓡∂ n).boundary W`. An oriented bordism carries an orientation of `W` for which `ι_out` is
@@ -212,9 +212,10 @@ collars); Tau Ceti `TauCeti.Manifold.Orientation.glue`.
 
 ### 1.4 The categories `Bord_n^O` and `Bord_n^SO`
 
-Define the categories `Bord_n^O` and `Bord_n^SO` with objects `BordObj n` and `OrBordObj n`,
-morphisms the classes of §1.2, composition the gluing of §1.3 and identities the cylinders, and
-prove the category axioms from §1.3. Define the forgetful functor `Bord_n^SO ⥤ Bord_n^O`.
+Define the categories `Bord_n^O` and `Bord_n^SO` with objects the bundled closed manifolds of §1.1,
+unoriented and oriented, morphisms the classes of §1.2, composition the gluing of §1.3 and
+identities the cylinders, and prove the category axioms from §1.3. Define the forgetful functor
+`Bord_n^SO ⥤ Bord_n^O`.
 
 - The dagger `†` is a functor `(Bord_n)ᵒᵖ ⥤ Bord_n`, the identity on objects, with `† ∘ † = id`.
 
@@ -233,8 +234,8 @@ For a diffeomorphism `f : M ≃ N` (orientation preserving in the oriented case)
 cylinder `C_f : M → N` as `M × [0, 1]` with `ι_in = (·, 0)` and `ι_out = (f⁻¹(·), 1)`. Prove
 `C_id = 𝟙`, `C_{g ∘ f} = C_f ≫ C_g`, and that smoothly isotopic diffeomorphisms (a
 `TauCeti.Diffeotopy` between them) have equal mapping cylinders. Define the smooth mapping class
-group `Mod(Y)` as the group of diffeomorphisms of `Y` (orientation preserving for `OrBordObj`)
-modulo smooth isotopy, and the homomorphism `Mod(Y) → Aut_{Bord_n}(Y)`, `[f] ↦ C_f`.
+group `Mod(Y)` as the group of diffeomorphisms of `Y` (orientation preserving for an oriented
+object) modulo smooth isotopy, and the homomorphism `Mod(Y) → Aut_{Bord_n}(Y)`, `[f] ↦ C_f`.
 
 - `C_f` is an isomorphism with inverse `C_{f⁻¹}`, and `C_f† = C_{f⁻¹}`.
 - By TeichmullerGeometry §0.2 (a path in `Diff(Y)` is homotopic to a smooth isotopy), `Mod(Y)` is
@@ -246,8 +247,8 @@ modulo smooth isotopy, and the homomorphism `Mod(Y) → Aut_{Bord_n}(Y)`, `[f] �
   mapping cylinder is the identity of `S¹` in `Bord_2^SO`; the reflection `z ↦ z̄` reverses
   orientation and has no mapping cylinder in `Bord_2^SO`.
 - *Gluing map is data.* For a diffeomorphism `f` of `T²`, the composite
-  `(S¹ × D²) ≫ C_f ≫ (S¹ × D²)† : ∅ → ∅` is `S¹ × S²` for `f = id` and `S³` for the factor swap
-  (GeometricTopology §1.3, *Gluing map is data*).
+  `(S¹ × D²) ≫ C_f ≫ (S¹ × D²)† : ∅ → ∅` of `Bord_3^O` is `S¹ × S²` for `f = id` and `S³` for the
+  factor swap (GeometricTopology §1.3, *Gluing map is data*).
 
 *Needs:* §1.4; Tau Ceti `TauCeti.Diffeotopy`, `TauCeti.Diff`; GeometricTopology §1.3, §3.1;
 TeichmullerGeometry §0.2; GeometricTopology §1.7.2 (for the comparison with surface mapping
@@ -318,11 +319,12 @@ orientations, boundary orientation, smooth embeddings and diffeotopies.
 ### 2.1 Definition
 
 Define an `n`-dimensional unoriented, respectively oriented, TQFT over a field `k` as a functor
-`Bord_n^O ⥤ ModuleCat k`, respectively `Bord_n^SO ⥤ ModuleCat k`, with `Functor.Monoidal` and
-`Functor.Braided` structures, and the category of TQFTs with monoidal natural transformations
-(Atiyah, §2; Kock, 1.3.32 for TQFTs and §3.2 for monoidal natural transformations). Define the
-partition function `Z(M) ∈ k` of a closed `n`-manifold and the vector `Z(A) ∈ Z(Y)` of `A : ∅ → Y`
-as in *Conventions*. Restriction along the forgetful functor makes an unoriented TQFT oriented.
+`Bord_n^O ⥤ ModuleCat k`, respectively `Bord_n^SO ⥤ ModuleCat k`, with a `Functor.Braided` structure
+(which contains its `Functor.Monoidal` structure), and the category of TQFTs with monoidal natural
+transformations (Atiyah, §2; Kock, 1.3.32 for TQFTs and §3.2 for monoidal natural transformations).
+Define the partition function `Z(M) ∈ k` of a closed `n`-manifold and the vector `Z(A) ∈ Z(Y)` of
+`A : ∅ → Y` as in *Conventions*. Restriction along the forgetful functor makes an unoriented TQFT
+oriented.
 
 - `Z(∅) ≅ k`, `Z(Y ⊔ Y') ≅ Z(Y) ⊗ Z(Y')` (the monoidal structure), `Z(M ⊔ M') = Z(M) Z(M')` for
   closed manifolds and `Z(∅) = 1` as a partition function.
@@ -331,7 +333,7 @@ as in *Conventions*. Restriction along the forgetful functor makes an unoriented
 **Checks.**
 - *The trivial theory.* `Z(Y) = k`, `Z(W) = id` is a TQFT in every dimension; its partition
   functions are all `1`.
-- *Not monoidal.* `Z(Y) = k` for every `Y`, `Z(W) = 2` for every `W` is not a functor, since
+- *Not a functor.* `Z(Y) = k` for every `Y`, `Z(W) = 2` for every `W` is not a functor, since
   `Z(𝟙) = 2 ≠ 1`.
 
 *Needs:* Layer 1; Mathlib `ModuleCat`, its symmetric monoidal structure, `Functor.Monoidal`,
@@ -341,7 +343,8 @@ as in *Conventions*. Restriction along the forgetful functor makes an unoriented
 
 Prove that an object of `ModuleCat k` that is part of an exact pairing is finite dimensional, that
 a monoidal functor carries exact pairings to exact pairings, and conclude that every `Z(Y)` is
-finite dimensional and that `Z(ev_Y)` identifies `Z(Ȳ)` with `Module.Dual k (Z Y)` (Atiyah, §2).
+finite dimensional and that `Z(ev_Y)` identifies `Z(Ȳ)` with `Module.Dual k (Z Y)` (Lurie,
+*On the classification of topological field theories*, Proposition 1.1.8).
 A TQFT therefore factors through Mathlib's `FGModuleCat k`.
 
 - Under this identification `Z` of the transpose of `W` (§1.7) is the transpose of `Z(W)`.
@@ -386,8 +389,8 @@ of `ρ_Z` at `[f]`, and that `Z(A)` for `A : ∅ → Y` transforms by
 
 ### 2.5 Morphisms of TQFTs are isomorphisms
 
-Prove that a monoidal natural transformation between symmetric monoidal functors out of a rigid
-monoidal category is an isomorphism, its inverse at `Y` being the transpose of its component at `Ȳ`
+Prove that a monoidal natural transformation between monoidal functors out of a rigid monoidal
+category is an isomorphism, its inverse at `Y` being the transpose of its component at `Ȳ`
 (Kock, Lemma 2.4.5 and Theorem 3.3.2 for `n = 2`; the argument is general). Conclude that the
 category of TQFTs is a groupoid.
 
@@ -458,7 +461,10 @@ For a unitary TQFT `Z` and bordisms `A, B, A₁, …, A_m : ∅ → S` prove the
   formal combination `Σ c_j A_j` with `Σ_{i,j} c̄_i c_j Z(A_j ∪_S Ā_i) = 0`, the vector
   `Σ c_j Z(A_j)` vanishes.
 
-The last item is the form in which PositivityOfUniversalPairings consumes unitarity.
+The last item is the form in which PositivityOfUniversalPairings consumes unitarity. These
+statements use nothing of `Bord_n` but the dagger: they hold for a monoidal functor to
+`ModuleCat 𝕜` out of any monoidal category with a map reversing morphisms in place of `†`, and
+forms satisfying 1–3 of §3.1.
 
 **Checks.**
 - *Strictness needs a difference.* For `A = B` the three partition functions are equal, so the
@@ -511,10 +517,11 @@ loop formed by concatenation contributing `ev ∘ coev` by the zigzag identities
 `Bord_1^SO` is the free symmetric monoidal category with duals on the positive point: for every
 symmetric monoidal category `C` and object `X` of `C` with a right dual, the category of symmetric
 monoidal functors `F : Bord_1^SO ⥤ C` is equivalent to the groupoid of such `X` and isomorphisms, by
-`F ↦ F(+)` (Lurie, *On the classification of topological field theories*, Example 1.1.9). Conclude:
+`F ↦ F(+)`. Conclude:
 
 - one-dimensional oriented TQFTs over `k` are equivalent to the core of `FGModuleCat k`, by
-  `Z ↦ Z(+)`, with `Z(S¹) = dim Z(+)`;
+  `Z ↦ Z(+)`, with `Z(S¹) = dim Z(+)` (Lurie, *On the classification of topological field
+  theories*, Example 1.1.9);
 - one-dimensional unoriented TQFTs over `k` are equivalent to the groupoid of finite-dimensional
   `k`-spaces with a nondegenerate symmetric bilinear form and isometries, the form being
   `Z(ev_pt)`, symmetric because the reflection of `[0, 1]` exchanges its ends.
@@ -554,9 +561,9 @@ functional (Tau Ceti `LinearMap.IsFrobeniusFunctional`), the comultiplication be
 `LinearMap.frobeniusCoalgebra` (Mathlib `Coalgebra.IsFrobenius`), unique by Tau Ceti's
 `TauCeti.existsUnique_frobeniusCoalgebra`. The finite-free theory over a commutative ring is
 Foams §0.8's and is consumed, not repeated; this roadmap uses its field case. Follow the shape of
-the open Mathlib PR 42067 (`FrobeniusAlgebra R A` with a field `dual`), so that adopting it is a
-deletion plus an import. The **handle element** is Tau Ceti's `Coalgebra.handleElem k A`
-`= μ(δ(1))`.
+the `FrobeniusAlgebra R A` design proposed for Mathlib (a structure with a field `dual`), so that
+adopting it is a deletion plus an import. The **handle element** is Tau Ceti's
+`Coalgebra.handleElem k A` `= μ(δ(1))`.
 
 **Checks.**
 - *Dual numbers.* `k[x]/(x²)` with `ε(1) = 0`, `ε(x) = 1` is a commutative Frobenius algebra with
@@ -604,8 +611,8 @@ Kock, Theorem 3.3.2), and prove:
 
 - `Z(Σ_g) = ε(h^g)` for the closed surface of genus `g` and handle element `h`;
 - `Z(T²) = dim A = ε(h)`, and `Z(S²) = ε(1)`;
-- for a closed oriented surface `Σ` with `r` boundary circles all outgoing, of genus `g`,
-  `Z(Σ) = δ^{(r)}(h^g)`.
+- for a compact connected oriented surface `Σ` of genus `g` with `r` boundary circles, all
+  outgoing, `Z(Σ) = δ^{(r)}(h^g)`.
 
 **Checks.**
 - *Torus two ways.* `ε(h) = dim A` holds for the dual numbers: `ε(2x) = 2 = dim k[x]/(x²)`.
@@ -1028,10 +1035,11 @@ orientation reversal, multiplicativity and the gluing law (2.17)). Turn these ax
   (§7.4), the action of `Q × [0, 1]` with a classifying map pulled back from `Q` is the transition
   map of the constant homotopy (§9.3), which is the identity of `L_Q`, and the sum (2.12) then
   reduces to the computation of §8.3's *Identity* check.
-- **Functor.** With these, Theorem 2.13's gluing law gives `DW_{G,ω}(W ≫ W') = DW_{G,ω}(W') ∘
-  DW_{G,ω}(W)`, multiplicativity gives `Functor.Monoidal`, and its compatibility with the swap of
-  components gives `Functor.Braided`: `DW_{G,ω} : Bord_n^SO ⥤ ModuleCat ℂ` is a unitary oriented
-  TQFT in the sense of §3.1, the twisted Dijkgraaf–Witten theory.
+- **Functor.** With these, Theorem 2.13's gluing law gives
+  `DW_{G,ω}(W ≫ W') = DW_{G,ω}(W') ∘ DW_{G,ω}(W)`, multiplicativity gives `Functor.Monoidal`, and
+  its compatibility with the swap of components gives `Functor.Braided`:
+  `DW_{G,ω} : Bord_n^SO ⥤ ModuleCat ℂ` is a unitary oriented TQFT in the sense of §3.1, the twisted
+  Dijkgraaf–Witten theory.
 
 Prove:
 
@@ -1073,7 +1081,8 @@ the sum over the irreducible characters (Freed–Quinn, (5.19); Mednykh).
   of conjugacy classes, `Z_G(T²)`.
 - *Genus zero.* `Σ_χ (χ(1)/|G|)² = 1/|G|` by Tau Ceti's `TauCeti.sum_finrank_sq_eq_card`.
 
-*Needs:* §§5.1–5.3, §5.5; Layer 8; Tau Ceti `TauCeti.sum_finrank_sq_eq_card`,
+*Needs:* §§5.1–5.3, §5.5; Layer 8; Tau Ceti `TauCeti.SurfaceGroup.Orientable`,
+`TauCeti.sum_finrank_sq_eq_card`,
 `TauCeti.ClassFunction.basisOfIrreducibleCharacters`, the central idempotents of
 `TauCeti.RepresentationTheory.CharacterTable.CentralIdempotent`; Mathlib `MonoidAlgebra`,
 `Subalgebra.center`.
@@ -1095,7 +1104,8 @@ conclude Mednykh's non-orientable formula
 - *Klein bottle.* `Z_G(K) = Σ_χ ν(χ)²` is the number of real-valued irreducible characters, and as
   the trace of `φ` (§6.2) it is the number of conjugacy classes `C` with `C = C⁻¹`.
 
-*Needs:* §10.1; Layer 6; Tau Ceti `TauCeti.Representation.frobeniusSchurIndicator` and the
+*Needs:* §10.1; Layer 6; Tau Ceti `TauCeti.SurfaceGroup.Nonorientable`,
+`TauCeti.Representation.frobeniusSchurIndicator` and the
 `TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.InvolutionCount` counts.
 
 ### 10.3 Three-dimensional state spaces and lens spaces
@@ -1114,19 +1124,24 @@ For `n = 3` prove:
 - *`S₃` values.* `Z_{S₃}(L(2, 1)) = 2/3`, `Z_{S₃}(L(3, 1)) = 1/2`, `Z_{S₃}(L(6, 1)) = 1`.
 
 *Needs:* Layer 8; §2.4; §1.5; GeometricTopology §1.7.2; GeometricTopology §5.2 (lens spaces as Dehn
-fillings, with `π₁ L(p, q) = ℤ/p`).
+fillings, with `π₁ L(p, q) = ℤ/p`); Tau Ceti `TauCeti.LensSpace`.
 
 ### 10.4 Twisted theories in dimension two
 
 For `n = 2` and `ω̂` a 2-cocycle, prove that `dim E_ω(S¹)` is the number of `ω`-regular conjugacy
 classes: classes of `g` on which the character `h ↦ ω(g, h) − ω(h, g)` of the centralizer of `g`
-is trivial (Freed–Quinn, §5, the twisted 1 + 1-dimensional theory).
+is trivial. Route: by the last item of §9.4, `dim E_ω(S¹)` is the number of classes `[Q]` on which
+`Aut Q` acts trivially on `L_Q`; a bundle `Q` on `S¹` is given up to isomorphism by the conjugacy
+class of its holonomy `g`, with `Aut Q` the centralizer of `g`, and by the gluing law of §9.3 an
+element `h` of the centralizer acts on the line `L_Q` by the action of the bundle on the torus with
+holonomies `g` and `h`, which is `1` exactly when `ω(g, h) = ω(h, g)`. Freed–Quinn, §5, describes
+this twisted 1 + 1-dimensional theory through the central extension of `G` determined by `ω̂`.
 
 **Checks.**
 - *Klein four.* For the nonzero class on `ℤ/2 × ℤ/2` only the identity is `ω`-regular, so
   `dim E_ω(S¹) = 1 = Z_ω(T²)`, agreeing with §9.1.
 
-*Needs:* Layer 9; §5.3.
+*Needs:* Layer 9; §5.3; §7.2.
 
 ### Dependencies
 
@@ -1148,7 +1163,7 @@ compact orientable 3-manifolds `A, B` with boundary identified with a surface `S
 simple closed curve `γ ⊂ S` bounds an embedded disc in `A` but not in `B`, then some finite `G` has
 `Z_G(A) ≠ Z_G(B)`, by Dehn's lemma (GeometricTopology §8.1) and the residual finiteness of
 fundamental groups of compact 3-manifolds (Hempel for Haken manifolds; for all compact 3-manifolds
-through geometrization), from GeometrizationAndItsConsequences. With §3.2, `Z_G(A ∪_S B̄) <
+through geometrization; GeometrizationAndItsConsequences §7.4). With §3.2, `Z_G(A ∪_S B̄) <
 max(Z_G(A ∪_S Ā), Z_G(B ∪_S B̄))` for that `G`.
 
 **Checks.**
@@ -1157,8 +1172,8 @@ max(Z_G(A ∪_S Ā), Z_G(B ∪_S B̄))` for that `G`.
   nontrivial finite quotients does.
 
 *Needs:* Layer 8; §3.2; Mathlib residually finite groups (`Group.ResiduallyFinite`); for the
-three-dimensional form also GeometricTopology §8.1 and GeometrizationAndItsConsequences (residual
-finiteness of fundamental groups of compact 3-manifolds).
+three-dimensional form also GeometricTopology §8.1 and GeometrizationAndItsConsequences §7.4
+(residual finiteness of fundamental groups of compact 3-manifolds).
 
 ### 11.2 Heegaard genus bounds
 
@@ -1203,29 +1218,34 @@ gluings enter.
 
 ### 11.4 Calegari–Freedman–Walker, Theorem B.1
 
-Define `T(M)`, for a closed 3-manifold `M`, as the least number of 3-simplices of a finite
-abstract simplicial complex whose realization is homeomorphic to `M` (GeometricTopology §11.2,
-`TauCeti.IsTriangulable`). Prove: there are a constant `c > 0` and irreducible closed orientable
-3-manifolds `M₁, M₂, …`, each with `H_*(M_i; ℤ) ≅ H_*(S¹ × S²; ℤ)`, with
-`heegaardGenus M_i > c · T(M_i)` and `T(M_i) → ∞` (Calegari–Freedman–Walker, Theorem B.1).
+Define `T(M)`, for a closed 3-manifold `M`, as the least number of 3-simplices of a finite abstract
+simplicial complex whose realization is homeomorphic to `M` (GeometricTopology §11.2,
+`TauCeti.IsTriangulable`). Prove: there are a constant `c > 0` and irreducible
+(`TauCeti.IsSphereBoundsBall`) closed orientable 3-manifolds `M₁, M₂, …`, each with
+`H_*(M_i; ℤ) ≅ H_*(S¹ × S²; ℤ)`, with `heegaardGenus M_i > c · T(M_i)` and `T(M_i) → ∞`
+(Calegari–Freedman–Walker, Theorem B.1).
 
 Call a knot `J` in the interior of a compact orientable 3-manifold `N` **good** when its exterior
-`N ∖ N(J)` is irreducible and has incompressible boundary. This is the property used below; it is
-a consequence of Myers' stronger notion of an *excellent* knot (exterior irreducible,
-∂-irreducible, anannular and atoroidal).
+`N ∖ int N(J)`, for `N(J)` a closed tubular neighbourhood of `J` in the interior of `N`
+(GeometricTopology §1.5, sphere and disc bundles), is irreducible and has incompressible boundary.
+This is the property used below; it is a consequence of Myers' stronger notion of an *excellent*
+knot, whose exterior is irreducible, ∂-irreducible, anannular and atoroidal, contains a two-sided
+properly embedded incompressible surface and is not a 3-ball
+(CharacteristicSubmanifoldsOfThreeManifolds §8.1).
 
 Route (the construction of the proof of Theorem B.1, with `M_i = DC_i`):
 
 1. Choose a good knot `K ⊂ S¹ × S²` homotopic to `S¹ × pt`, with exterior `C` and `S = N(K)`, and a
    good knot `J ⊂ int C` representing a generator of `H₁(C; ℤ) ≅ ℤ`, obtained from an embedded loop
-   by general position and then a homotopy, with exterior `P = C ∖ N(J)`. Both come from Myers'
-   theorem that every nonempty compact 1-manifold in a compact orientable 3-manifold with no
-   2-sphere boundary components is homotopic to an excellent one (from
-   CharacteristicSubmanifoldsOfThreeManifolds), applied to the knots `S¹ × pt ⊂ S¹ × S²` and the
-   embedded loop in `C`, each a single circle and so nonempty. Then `C` is Haken (GeometricTopology
-   §8.3), so `π₁(C)` is residually finite by Hempel's theorem for Haken manifolds (from
-   GeometrizationAndItsConsequences), and the meridian `μ` of `S` is nontrivial in `π₁(C)` since
-   `∂C` is incompressible.
+   by general position and then a homotopy, with exterior `P = C ∖ int N(J)`; with `N(J)` taken
+   inside `int C`, `P` is also the exterior of the link `K ∪ J` in `S¹ × S²`. Both come from Myers'
+   theorem that every nonempty compact properly embedded 1-manifold in a compact connected
+   orientable 3-manifold with no 2-sphere boundary components is homotopic to an excellent one
+   (CharacteristicSubmanifoldsOfThreeManifolds §8.2), applied to the knots `S¹ × pt ⊂ S¹ × S²` and
+   the embedded loop in `C`, each a single circle and so nonempty. Then `C` is Haken
+   (GeometricTopology §8.3), so `π₁(C)` is residually finite by Hempel's theorem for Haken
+   manifolds (GeometrizationAndItsConsequences §7.4), and the meridian `μ` of `S` is nontrivial in
+   `π₁(C)` since `∂C` is incompressible.
 2. **Homology of `P`.** `P` is a homology `T² × [0, 1]`: `H_*(P; ℤ) ≅ H_*(T²; ℤ)`, and both
    inclusions `∂N(K) → P` and `∂N(J) → P` are isomorphisms on `H₁`, the meridian `μ_J` of `J`
    being `±μ`. Route: `μ` bounds a surface `Σ ⊂ C` generating `H₂(C, ∂C; ℤ) ≅ ℤ`; Lefschetz
@@ -1233,8 +1253,10 @@ Route (the construction of the proof of Theorem B.1, with `M_i = DC_i`):
    `H₁(P)`; Mayer–Vietoris for `C = P ∪ N(J)` with `H₂(C) = 0` gives the rest.
 3. Set `C₁ = C`, and take `ω_i` a tubular neighbourhood of a copy of `J` in a copy of `C` (or `C̄`)
    inside `DC_i`, so that `C_{i+1} = DC_i ∖ ω_i`. Then `DC_i` is a union of `2^i` copies of `C`,
-   `C̄`, `P` and `P̄` glued along tori incompressible on both sides, hence irreducible (the gluing
-   lemma, Calegari–Freedman–Walker, Remark 3.21, from CharacteristicSubmanifoldsOfThreeManifolds).
+   `C̄`, `P` and `P̄` glued along tori incompressible on both sides, hence irreducible by the gluing
+   lemma of CharacteristicSubmanifoldsOfThreeManifolds §3.1, applied one gluing torus at a time,
+   the remaining boundary tori staying incompressible (Calegari–Freedman–Walker, Remark 3.21, is
+   its closed two-piece case).
 4. Pin the longitude of `C_i` as the curve on `∂C_i` parallel to the removed knot: to `K` for
    `i = 1`, and to the copy of `J` removed to form `C_i` for `i > 1`. By step 2, Mayer–Vietoris and
    induction, each `C_i` has `H₁(C_i; ℤ) ≅ ℤ`, with the meridian of its boundary torus `0` and its
@@ -1254,17 +1276,19 @@ Route (the construction of the proof of Theorem B.1, with `M_i = DC_i`):
 - *Rank route.* The bound of step 6 also follows from `rank π₁(M_i) ≥ log_{|G|} |Hom(π₁ M_i, G)|`,
   which is what the Dijkgraaf–Witten count measures (§11.2).
 
-*Needs:* §§11.1–11.3; GeometricTopology §5.1 (knot exteriors), GeometricTopology §8.3 (Haken
-manifolds), GeometricTopology §9.2, GeometricTopology §11.2 (triangulations of 3-manifolds);
-GeometrizationAndItsConsequences (Hempel's residual finiteness for Haken manifolds);
-CharacteristicSubmanifoldsOfThreeManifolds (Myers' excellent knots, the gluing lemma of
-Calegari–Freedman–Walker, Remark 3.21); Tau Ceti `TauCeti.IsTriangulable`,
-`TauCeti.heegaardGenus`; Mathlib singular homology (Mayer–Vietoris).
+*Needs:* §§11.1–11.3; GeometricTopology §1.5 (closed tubular neighbourhoods and their
+exteriors), GeometricTopology §8.3 (Haken manifolds), GeometricTopology §9.2,
+GeometricTopology §11.2 (triangulations of 3-manifolds); GeometrizationAndItsConsequences §7.4
+(Hempel's residual finiteness for Haken manifolds); CharacteristicSubmanifoldsOfThreeManifolds §3.1
+(the gluing lemma), CharacteristicSubmanifoldsOfThreeManifolds §8.1 (excellent knots),
+CharacteristicSubmanifoldsOfThreeManifolds §8.2 (Myers' theorem); Tau Ceti `TauCeti.IsTriangulable`,
+`TauCeti.IsSphereBoundsBall`, `TauCeti.heegaardGenus`; Mathlib singular homology (Mayer–Vietoris).
 
 ### Dependencies
 
-Layers 3 and 8; GeometricTopology Layers 8, 9 and 11; GeometrizationAndItsConsequences;
-CharacteristicSubmanifoldsOfThreeManifolds.
+Layers 3 and 8; GeometricTopology §1.5 and GeometricTopology Layers 8, 9 and 11;
+GeometrizationAndItsConsequences §7.4; CharacteristicSubmanifoldsOfThreeManifolds §§3.1, 8.1 and
+8.2.
 
 ## Downstream consumers
 
@@ -1272,10 +1296,11 @@ CharacteristicSubmanifoldsOfThreeManifolds.
   §3.2 (to state that vectors of a universal pairing with zero norm vanish in every unitary TQFT),
   the real Dijkgraaf–Witten package of §8.4 and the separation of §11.1 (Calegari–Freedman–Walker,
   §3.2 and Appendix A).
-- **Foams** builds a combinatorial category of orientable cobordisms (Foams §0.4) and may identify
-  it with `Bord_2^SO` through §5.2.
-- **TuraevViroStateSum** (open PR 6681) and **ModularFunctorsAndAnomalyReconstruction** (open PR
-  6794) construct three-dimensional TQFTs on bordism categories of their own; Layers 1–3 supply the
+- **Foams** builds a combinatorial category of prefoams (Foams §0.3) whose oriented nilvalent
+  prefoams model oriented surface cobordisms combinatorially; their comparison with `Bord_2^SO`
+  through §5.2 is not made in this roadmap.
+- **TuraevViroStateSum** and **ModularFunctorsAndAnomalyReconstruction** construct three-dimensional
+  TQFTs on bordism categories of their own; Layers 1–3 supply the
   smooth oriented bordism category, the TQFT axioms and unitarity in a form they can consume.
 
 ## Scope and ownership
@@ -1305,42 +1330,42 @@ Left to other roadmaps:
   the comparison of paths and smooth isotopies in diffeomorphism groups.
 - Foams §0.8 owns the finite-free theory of commutative Frobenius algebras over a commutative ring;
   Foams and KhovanovHomology own their combinatorial cobordism categories.
-- GeometrizationAndItsConsequences owns the residual finiteness of compact 3-manifold groups
+- GeometrizationAndItsConsequences §7.4 owns the residual finiteness of compact 3-manifold groups
   (Hempel for Haken manifolds, and in general through geometrization);
-  CharacteristicSubmanifoldsOfThreeManifolds owns Myers' excellent knots and the gluing lemma of
-  Calegari–Freedman–Walker, Remark 3.21. Both are planned roadmaps of the family on the path to
-  Agol's virtual Haken theorem and the Calegari–Freedman–Walker positivity theorem, and are cited
-  here by name and result.
+  CharacteristicSubmanifoldsOfThreeManifolds §3.1 owns the gluing lemma along incompressible
+  surfaces, of which Calegari–Freedman–Walker, Remark 3.21, is the closed two-piece case, and
+  CharacteristicSubmanifoldsOfThreeManifolds §§8.1–8.2 own excellent 1-manifolds and Myers'
+  theorem. Both roadmaps belong to the family on the path to Agol's virtual Haken theorem and the
+  Calegari–Freedman–Walker positivity theorem.
 - PositivityOfUniversalPairings owns universal pairings, their positivity in every dimension and
   every statement about them.
 - TQFTs whose input is a fusion, spherical, ribbon or modular tensor category (Turaev–Viro,
   Barrett–Westbury, Reshetikhin–Turaev) are not treated here; BraidedFusionAndModularData excludes
-  them, and an open series of dimension-three roadmaps treats them. Their overlaps with this
+  them, and a series of dimension-three roadmaps treats them. Their overlaps with this
   roadmap are these.
-  - PR 6681 (TuraevViroStateSum) constructs a category of oriented PL 3-bordisms with parametrized
+  - TuraevViroStateSum constructs a category of oriented PL 3-bordisms with parametrized
     boundary, its disjoint union and symmetric monoidal comparisons, and a symmetric monoidal
     functor on it. Its category is the case `n = 3` of §§1.2–1.6 in the PL setting, with the same
     sign conventions (*Conventions*); its TQFT axioms are §2.1's. This roadmap is the
     general-dimension home of both: that roadmap can consume §§1.2–1.7 and §2.1 for `n = 3`
     through GeometricTopology §11.2.
-  - PR 6718 (TuraevViroCentreComparison) and PR 6675 (Reshetikhin–Turaev surgery invariants)
-    compare and construct TQFTs and invariants from tensor categories; they overlap only in
-    consuming bordism categories and the TQFT axioms.
-  - PR 6794 (ModularFunctorsAndAnomalyReconstruction) builds weighted cobordisms and mapping
+  - TuraevViroCentreComparison and ReshetikhinTuraevSurgeryInvariants compare and construct TQFTs
+    and invariants from tensor categories; they overlap only in consuming bordism categories and
+    the TQFT axioms.
+  - ModularFunctorsAndAnomalyReconstruction builds weighted cobordisms and mapping
     cylinders (its GeometricTopology §1.7.4) and unitary modular functors (its §4.3). Weighted
     (anomalous) bordisms are not treated here; its unitarity for modular functors specializes, for
     anomaly-free theories, to §3.1's.
-  - PR 6715 (CrossedModuleHomotopyStateSums) builds homotopy quantum field theories with target a
+  - CrossedModuleHomotopyStateSums builds homotopy quantum field theories with target a
     crossed module; for the crossed module `1 → G` and the trivial graded category its state spaces
     are indexed by maps to `BG` as in Layer 8, but HQFTs (theories on bordisms with maps to a target
     space) are not treated here, and Layer 8 is the untwisted Dijkgraaf–Witten theory obtained by
     summing over those maps.
-  - PR 6729 (FiniteGroupLatticeAnyons) builds Kitaev's quantum double lattice model; its ground
+  - FiniteGroupLatticeAnyons builds Kitaev's quantum double lattice model; its ground
     space on a closed surface has the dimension `|Hom(π₁Σ, G)/G|` of `V_G(Σ)` (§10.3), but lattice
     Hamiltonians and their comparison with Layer 8 are not treated here.
 - GaugeQuiltFieldTheory owns its bundle-decorated connected bordism category (its Layer 0);
-  HomotopySpheres §1.1 owns h-cobordisms on TangentialBordism's collared witnesses; Foams §2.11 owns
-  the identification of its circle state spaces as Frobenius algebras.
+  Foams §2.11 owns the identification of its circle state spaces as Frobenius algebras.
 
 Not treated here: extended and fully extended TQFTs and the cobordism hypothesis; spin, framed and
 other tangential structures on bordism categories; TQFTs valued in categories other than vector
@@ -1358,8 +1383,8 @@ by bordism spectra.
   `IsCommMonObj`; §5.1.
 - `Mathlib/Algebra/Category/ModuleCat/Monoidal/*`, `Mathlib/Algebra/Category/FGModuleCat/Basic.lean`
   (`FGModuleCat.rightRigidCategory`); Layer 2.
-- `Mathlib/RingTheory/Coalgebra/IsFrobenius.lean`: `Coalgebra.IsFrobenius`; §5.1. Open PR 42067
-  (`FrobeniusAlgebra`) followed in shape.
+- `Mathlib/RingTheory/Coalgebra/IsFrobenius.lean`: `Coalgebra.IsFrobenius`; §5.1. The
+  `FrobeniusAlgebra` design proposed for Mathlib is followed in shape.
 - `Mathlib/Geometry/Manifold/Bordism.lean`: `SingularManifold`, the bundled design followed in §1.1.
 - `Mathlib/CategoryTheory/FiberedCategory/Fiber.lean`: `Functor.Fiber`; §7.1.
 - `FundamentalGroupoid`, `FundamentalGroup`, `CategoryTheory.SingleObj`, `ActionCategory`; §7.2.
@@ -1368,6 +1393,9 @@ by bordism spectra.
   `TensorProduct` (`Mathlib/Analysis/InnerProductSpace/TensorProduct.lean`), `Matrix.PosSemidef`;
   Layers 2–3.
 - `Group.rank`, `Group.ResiduallyFinite`, `MonoidAlgebra`, `Subalgebra.center`; Layers 10–11.
+- `Mathlib/AlgebraicTopology/SingularHomology/Basic.lean`:
+  `AlgebraicTopology.singularHomologyFunctor`;
+  `Mathlib/AlgebraicTopology/SimplicialComplex/Basic.lean`: `AbstractSimplicialComplex`; §11.4.
 
 ### From Tau Ceti
 
@@ -1411,17 +1439,25 @@ by bordism spectra.
   `TauCeti.rank_fundamentalGroup_le_heegaardGenus`; §§11.2, 11.4.
 - `TauCeti/LowDimTopology/Handlebody/Basic.lean`: `TauCeti.handlebody`; §8.5.
 - `TauCeti.IsTriangulable`, `TauCeti.IsTriangulable.finiteCWType`; §§7.2, 11.4.
+- `TauCeti/Geometry/Manifold/Irreducible.lean`: `TauCeti.IsSphereBoundsBall`;
+  `TauCeti/Geometry/Manifold/Basic.lean`: `TauCeti.IsClosedConnectedManifold`; `TauCeti.Orientable`;
+  `TauCeti/AlgebraicTopology/SimplicialComplex/Realization/Basic.lean`:
+  `AbstractSimplicialComplex.Realization`; §11.4.
+- `TauCeti/GroupTheory/SurfaceGroup/Basic.lean`: `TauCeti.SurfaceGroup.Orientable`,
+  `TauCeti.SurfaceGroup.Nonorientable`;
+  `TauCeti/AlgebraicTopology/UniversalCover/LensSpace/Basic.lean`: `TauCeti.LensSpace`; Layer 10.
 - `TauCeti/Geometry/Manifold/Boundary/OneDimensional.lean`; a Check of §4.1.
 
 ### From TauCetiRoadmap.GeometricTopology
 
 - §1.1 (smooth collars, existence and uniqueness), §1.3 (gluing along the boundary, independence of
   collars, associativity, exterior collars, bicollars of the seam), §1.3.1 (Morse functions on
-  triads), §1.4 (connected sum), §1.7 (classification of compact surfaces, orientable and not, with
-  boundary), §1.7.2 (mapping class groups, cutting), §3.1 (`Diff(M)`), §5.1, §5.2 (knot exteriors,
-  Dehn filling, lens spaces), §8.1 (Dehn's lemma), §8.3 (Haken manifolds), §9.1 (handlebodies,
-  Heegaard splittings and their existence), §9.2 (Heegaard genus), §11.2 (triangulations of
-  3-manifolds), §11.3 (smooth triangulations, so compact manifolds have finite CW type).
+  triads), §1.4 (connected sum), §1.5 (closed tubular neighbourhoods and their exteriors), §1.7
+  (classification of compact surfaces, orientable and not, with boundary), §1.7.2 (mapping class
+  groups, cutting), §3.1 (`Diff(M)`), §5.2 (Dehn filling, lens spaces), §8.1 (Dehn's lemma), §8.3
+  (Haken manifolds), §9.1 (handlebodies, Heegaard splittings and their existence), §9.2 (Heegaard
+  genus), §11.2 (triangulations of 3-manifolds), §11.3 (smooth triangulations, so compact manifolds
+  have finite CW type).
 
 ### From TauCetiRoadmap.TangentialBordism
 
@@ -1444,19 +1480,21 @@ by bordism spectra.
 
 ### From TauCetiRoadmap.GeometrizationAndItsConsequences
 
-- Residual finiteness of the fundamental group of every compact 3-manifold: Hempel's theorem for
-  Haken manifolds (Hempel 1987), and for all compact 3-manifolds through geometrization (§11.1).
-  §11.4 uses only the Haken case.
+- §7.4: residual finiteness of the fundamental group of every compact 3-manifold, with Hempel's
+  theorem for Haken manifolds (Hempel 1987) stated separately, and for all compact 3-manifolds
+  through geometrization (§11.1). §11.4 uses only the Haken case.
 
 ### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds
 
-- Myers' theorem: every nonempty compact 1-manifold in a compact orientable 3-manifold with no
-  2-sphere boundary components is homotopic to an excellent one, whose exterior is irreducible,
-  ∂-irreducible, anannular and atoroidal; §11.4 uses only that the exterior is irreducible with
-  incompressible boundary, for the two knots `K` and `J`, each a single circle.
-- The gluing lemma (Calegari–Freedman–Walker, Remark 3.21): gluing irreducible 3-manifolds along
-  incompressible boundary tori gives an irreducible 3-manifold in which the tori remain
-  incompressible (§11.4).
+- §§8.1–8.2, Myers' theorem: every nonempty compact properly embedded 1-manifold in a compact
+  connected orientable 3-manifold with no 2-sphere boundary components is homotopic to an excellent
+  one, whose exterior is irreducible, ∂-irreducible, anannular and atoroidal; §11.4 uses only that
+  the exterior is irreducible with incompressible boundary, for the two knots `K` and `J`, each a
+  single circle.
+- §3.1, the gluing lemma: gluing compact connected irreducible 3-manifolds along incompressible
+  boundary components gives an irreducible 3-manifold in which the gluing surfaces and the other
+  incompressible boundary components are incompressible; Calegari–Freedman–Walker, Remark 3.21, is
+  its closed two-piece case (§11.4).
 
 ## References
 
@@ -1473,7 +1511,8 @@ by bordism spectra.
   Algebr. Geom. Topol. 6 (2006), 1069–1093, arXiv:math/0506229; Definition 2.5, Example 2.6,
   Lemma 2.8, Proposition 2.9.
 - J. Lurie, *On the classification of topological field theories*, Current Developments in
-  Mathematics 2008, 129–280, arXiv:0905.0465; §1.1, Example 1.1.9 (the one-dimensional case).
+  Mathematics 2008, 129–280, arXiv:0905.0465; §1.1, Proposition 1.1.8 (finite dimensionality and
+  duality), Example 1.1.9 (the one-dimensional case).
 - R. Dijkgraaf and E. Witten, *Topological gauge theories and group cohomology*, Comm. Math. Phys.
   129 (1990), 393–429 (finite gauge groups and their cohomological twists).
 - D. S. Freed and F. Quinn, *Chern–Simons theory with finite gauge group*, Comm. Math. Phys. 156
