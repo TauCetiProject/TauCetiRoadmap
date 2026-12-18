@@ -341,16 +341,10 @@ unramified extension of `F`, with `Gal(F_ur/F) ≅ G_k` (LocalFieldsRamification
 
 Targets:
 
-- **`cd_p G_k ≤ 1` for every field `k` of characteristic `p`** [Serre, *Galois Cohomology*, II
-  §2.2, Proposition 3]: the Artin–Schreier sequence `0 → 𝔽_p → k^s → k^s → 0` and
-  `H^i(G_{k'}, k^s) = 0` for `i ≥ 1` (additive Hilbert 90, through the normal basis theorem) give
-  `H^2(G_{k'}, 𝔽_p) = 0` for every separable algebraic `k'/k`; a Sylow pro-`p` subgroup `P` of
-  `G_k` is `G_{k'}` for its fixed field, so `cd_p P ≤ 1` by
-  `TauCeti.IsProP.cohomologicalDimensionAt_le_iff_subsingleton_cohomFp`, and
-  `cd_p G_k = cd_p P` by `TauCeti.IsProPSylow.cohomologicalDimensionAt_eq`.
 - **Two columns.** For the extension `G_{F_ur} → G_F → G_k` and `A = μ_p^{⊗(n+1)}`, the
   Hochschild–Serre spectral sequence (ArithmeticGaloisDuality §R02.2.1) has
-  `E_2^{a,b} = H^a(G_k, H^b(F_ur, A)) = 0` for `a ≥ 2`, the coefficients being `p`-torsion, so
+  `E_2^{a,b} = H^a(G_k, H^b(F_ur, A)) = 0` for `a ≥ 2`, the coefficients being `p`-torsion and
+  `cd_p G_k ≤ 1` (ProfiniteCohomology §11.9), so
   `H^1(G_k, H^n(F_ur, A)) → H^{n+1}(F, A)` is injective.
 - **The unramified layer.** `H^n(F_ur, A) ≅ k_n(F_ur)` as `G_k`-modules, by the norm residue
   isomorphism for `F_ur` (KTheoryFiniteLocalFields §3.0a) and `A ≅ μ_p^{⊗n}`. `F_ur` is a
@@ -392,8 +386,7 @@ isomorphism `k_{n+1}(F) ≠ 0`.
 
 *Needs:* §0.4, §2.1; KTheoryFiniteLocalFields §§3.0, 3.0a; ArithmeticGaloisDuality §R02.2.1;
 LocalFieldsRamificationPartII §2.2; K2SymbolsBrauer §§10.24, 10.25; DerivedDeRhamCohomology §0.23;
-ProfiniteCohomology Layer 11; Tau Ceti `TauCeti.IsProPSylow.cohomologicalDimensionAt_eq`,
-`TauCeti.IsProP.cohomologicalDimensionAt_le_iff_subsingleton_cohomFp`.
+ProfiniteCohomology §11.9.
 
 ### 2.3 The graded quotients below the top
 
@@ -443,7 +436,7 @@ detected by `λ(dlog t) = 1`; `gr^1 k_2(F) ≅ Ω^1_k` (2.3).
 
 Layers 0–1; K2SymbolsBrauer §§5.4, 9.11, 10.24, 10.25; KTheoryFiniteLocalFields §§3.0, 3.0a;
 ArithmeticGaloisDuality §R02.2.1; LocalFieldsRamificationPartII §2.2; DerivedDeRhamCohomology
-§0.23; ProfiniteCohomology Layer 11.
+§0.23; ProfiniteCohomology §11.9.
 
 ## Scope and ownership
 
@@ -457,8 +450,7 @@ This roadmap owns:
   henselian discretely valued field `K` of mixed characteristic, with depth zero, the vanishing
   above `e'` and the relations at `e'`; the nonvanishing of `K_{n+1}(F)/p` for an `n`-dimensional
   local field of mixed characteristic; and the isomorphisms `gr^m k_q(F) ≅ …` for `0 < m < e'`
-  for such `F`;
-- `cd_p G_k ≤ 1` for fields `k` of characteristic `p`.
+  for such `F`.
 
 It does not own:
 
@@ -473,8 +465,8 @@ It does not own:
 - Milnor K-theory, residues, specialization and Kato's norm: K2SymbolsBrauer. The norm residue
   isomorphism and the differential symbol: KTheoryFiniteLocalFields. The Hochschild–Serre
   spectral sequence: ArithmeticGaloisDuality. The maximal unramified extension and
-  `Gal(K_ur/K) ≅ G_k`: LocalFieldsRamificationPartII. Cohomological dimension:
-  ProfiniteCohomology. `p`-bases: DerivedDeRhamCohomology.
+  `Gal(K_ur/K) ≅ G_k`: LocalFieldsRamificationPartII. Cohomological dimension, and
+  `cd_p G_k ≤ 1` for fields of characteristic `p`: ProfiniteCohomology. `p`-bases: DerivedDeRhamCohomology.
 
 ## Exact supplier contracts
 
@@ -508,8 +500,8 @@ It does not own:
 
 ### From ProfiniteCohomology
 
-- Layer 11: `cd_p` (`TauCeti.cohomologicalDimensionAt`), and Layer 10's continuous cohomology
-  with its long exact sequences.
+- §11.9: `cd_p G_k ≤ 1` (`TauCeti.cohomologicalDimensionAt`) for every field `k` of
+  characteristic `p`.
 
 ### From DerivedDeRhamCohomology
 
@@ -522,8 +514,7 @@ It does not own:
   `LaurentSeries.valued`; `WittVector`; `spectralNorm_unique`; `GaloisField`;
   `IsCyclotomicExtension`; `KaehlerDifferential`, `exteriorPower`; `Field.absoluteGaloisGroup`.
 - Tau Ceti: `TauCeti.zHat`; `TauCeti.MilnorK`, `Valuation.milnorResidue`,
-  `Valuation.milnorSpecialization`; `TauCeti.IsProPSylow.cohomologicalDimensionAt_eq`,
-  `TauCeti.IsProP.cohomologicalDimensionAt_le_iff_subsingleton_cohomFp`.
+  `Valuation.milnorSpecialization`.
 
 ## References
 
@@ -544,4 +535,3 @@ It does not own:
   - I. Fesenko, *Explicit higher local class field theory*, section 10, pp. 95–101
     [Fesenko 2000c].
 - J.-P. Serre, *Local Fields*, GTM 67: II §2 [Serre, *Local Fields*].
-- J.-P. Serre, *Galois Cohomology*, Springer, 1997: II §2.2 [Serre, *Galois Cohomology*].
