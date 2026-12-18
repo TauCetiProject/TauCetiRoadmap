@@ -162,7 +162,7 @@ series Σ_j x_j with x_j ∈ F^(m_j), m_j → ∞, converges. For r ≥ 1 let
 M̂_k[𝕃^(1/r)] = M̂_k[s]/(s^r − 𝕃), a free M̂_k-module with basis 1, s, …, s^(r−1), with the
 filtration in which s^j has degree −j/r; 1 − 𝕃^(−a) is a unit there for every positive a ∈ (1/r)ℤ.
 
-No injectivity of M_k → M̂_k is asserted. (Denef–Loeser 1999, §1; Denef–Loeser 2001, §4.1.)
+No injectivity of M_k → M̂_k is asserted. (Denef–Loeser 1999, §1.)
 
 *Needs:* §0.1; SchemeAndStackFoundations §0.7; Mathlib `Localization`, `AdicCompletion`.
 
@@ -257,7 +257,8 @@ independent of the choices, which holds for X smooth projective by the formula a
 E-polynomial of an arbitrary k-variety is defined. (Denef–Loeser 1999, (6.1), final paragraph.)
 
 *Needs:* §0.4; ComplexKahlerGeometry §6.3; ComplexComparisonPartII §C1.9;
-MixedHodgeModulesAndIrregularHodgeTheory §§5.1, 5.2; SchemeAndStackFoundations §0.9; Tau Ceti
+MixedHodgeModulesAndIrregularHodgeTheory §§5.1, 5.2; SchemeAndStackFoundations §0.9;
+EllipticSurfacesAndUniruledness §0.1; Tau Ceti
 `cohomologyBaseChangeLinearEquiv`, `isIso_pullbackExteriorPowerComparison_app`.
 
 **Checks.**
@@ -341,18 +342,18 @@ M̂_k:
   function of X_sing (§1.1; Denef–Loeser 1999, Lemma 4.4), and μ is independent of the choice of
   the proper closed subset removed (Denef–Loeser 1999, proof of Definition–Proposition 3.2, (3.2.5));
   subsets of L(S) with dim S < d have measure 0;
-- on measurable sets: A ⊆ L(X) is measurable if for every m there are cylinders A_m and
-  C_(m,i) (i ∈ ℕ) with μ(C_(m,i)) ∈ F^m (more precisely, μ(C_(m,i)) → 0), such that the symmetric
-  difference of A and A_m lies in ⋃_i C_(m,i); then μ(A) = lim μ(A_m) (Looijenga, §2, Proposition
-  2.2; Denef–Loeser 2002, Appendix, Definition–Proposition A.5 and A.6). Countable disjoint unions
-  of measurable sets with measures tending to 0 are measurable, with μ σ-additive; and a
-  countable union of cylinders of measure tending to 0 inside L(X_sing) ∪ (a set of measure 0)
-  is null;
+- on measurable sets: A ⊆ L(X) is measurable if for every m there are a cylinder A_m and
+  cylinders C_(m,i) (i ∈ ℕ) with μ(C_(m,i)) ∈ F^m for all i, such that the symmetric difference of
+  A and A_m lies in ⋃_i C_(m,i); then μ(A) = lim μ(A_m) exists and is independent of the choices
+  (Looijenga, §2, Proposition 2.2; Denef–Loeser 2002, Appendix, Definition–Proposition A.5 and A.6).
+  Cylinders are measurable with the measure above, and a countable disjoint union of measurable
+  sets with measures tending to 0 is measurable, with μ σ-additive;
 - integrals: for a measurable A and α : A → ℤ ∪ {∞} with measurable fibres α⁻¹(m), bounded below,
   ∫_A 𝕃^(−α) dμ = Σ_m μ(α⁻¹(m))𝕃^(−m) when the series converges in M̂_k; with values in
   M̂_k[𝕃^(1/r)] for α valued in (1/r)ℤ ∪ {∞}.
 
-Prove the limit formula μ(A) = lim_n [π_n A]𝕃^(−(n+1)d) for every cylinder A, with μ(L(X)) ≠ 0 when X ≠ ∅ (Denef–Loeser 1999, Theorem 7.1), and the
+Prove the limit formula μ(A) = lim_n [π_n A]𝕃^(−(n+1)d) for every cylinder A, with μ(L(X)) ≠ 0
+when X ≠ ∅ (Denef–Loeser 1999, Theorem 7.1), and the
 dimension statement: for X smooth and a nonempty cylinder C of codimension c in the sense of
 JetSchemesAndArcSpaces §7.1, μ(C) ∈ F^c ∖ F^(c+1), proved for k = ℂ from deg E = 2 dim (§0.4) and
 for general k by §0.5's transport applied to the finitely many varieties defining C. The relative
@@ -366,9 +367,10 @@ the same way (Looijenga, §2).
 - μ(π_0⁻¹(0)) = 𝕃^(−d) on 𝔸^d; μ(Cont^m(x₁)) = (1 − 𝕃^(−1))𝕃^(−m), and Σ_{m≥0} of these is 1.
 - The set {0} ⊂ L(𝔸¹) of the zero arc is measurable of measure 0, as ⋂_m Cont^(≥m)(x) with
   μ = 𝕃^(−m) → 0; it is not a cylinder.
-- For the cusp X = V(y² − x³), d = 1, the set of arcs through the origin is the cylinder
-  π_0⁻¹(0), of codimension 2 (JetSchemesAndArcSpaces §7.1); the series [π_n π_0⁻¹(0)]𝕃^(−(n+1))
-  converges to its measure, while its constant arc alone (in L(X_sing)) has measure 0.
+- For the cusp X = V(y² − x³), d = 1, the arcs through the origin form the cylinder π_0⁻¹(0), of
+  codimension 2 (JetSchemesAndArcSpaces §7.1), and μ(π_0⁻¹(0)) = 𝕃^(−1)(𝕃 − 1)/(𝕃² − 1) =
+  𝕃^(−1)/(𝕃 + 1) (§1.5) lies in F^2 ∖ F^3; its constant arc alone lies in L(X_sing) and has
+  measure 0.
 
 ### 1.4 The change of variables formula
 
@@ -382,8 +384,9 @@ L(h)(A) is measurable, and for α : L(h)(A) → ℤ ∪ {∞} as in §1.3,
 also for α valued in (1/r)ℤ, and the relative version over X. The proof: on
 C_(e,e′) = Cont^e(Jac_h) ∩ L(h)⁻¹Cont^(e′)(Jac_X), the fibre lemma of JetSchemesAndArcSpaces §7.3
 makes π_m C_(e,e′) → L_m(h)(π_m C_(e,e′)) a piecewise trivial fibration with fibre 𝔸^e for m large;
-sum over e, e′. For X and Y smooth, Jac_h is the ideal of K_{Y/X} and ord_t Jac_h = ord_t K_{Y/X};
-for X smooth, Jac_h is also the image ideal of h^*Ω^d_X → Ω^d_Y, the ideal used by Denef–Loeser.
+sum over e, e′. Since Ω_Y is locally free of rank d, Jac_h = Fitt₀(Ω_{Y/X}) is the ideal 𝓘(h^*Ω^d_X)
+with image 𝓘(h^*Ω^d_X)·Ω^d_Y of h^*Ω^d_X → Ω^d_Y, the ideal used by Denef–Loeser; for X smooth it is
+the ideal of K_{Y/X}.
 (Denef–Loeser 1999, Lemma 3.3 for semi-algebraic A and the ideal of h^*Ω^d_X; Denef–Loeser 2002,
 Appendix, Theorem A.10; Looijenga, Theorem 3.2 with Fitt₀; Denef–Loeser 2001, Theorem 4.1.1.)
 
@@ -476,8 +479,8 @@ ResolutionOfSingularitiesCharacteristicZero §§5.1–5.2.
 
 - X = 𝔸^d: P(T) = Σ_n 𝕃^((n+1)d)T^n = 𝕃^d/(1 − 𝕃^d T).
 - X smooth of dimension d: [π_n L(X)] = [X]𝕃^(nd), so P(T) = [X]/(1 − 𝕃^d T).
-- P(T) and J(T) differ for singular X: for X = Spec k[x]/(x²), π_n L(X) is the single point of
-  L_n(X) (the only arc is x = 0) while L_n(X) ≅ 𝔸^n with class 𝕃^n.
+- P(T) and J(T) differ for singular X: for X = Spec k[x]/(x²), π_n L(X) is a single point (the
+  only arc is x = 0), so P(T) = 1/(1 − T), while L_n(X) = {ord_t x ≥ ⌈(n+1)/2⌉} ≅ 𝔸^(⌊(n+1)/2⌋).
 
 ### Dependencies
 
@@ -492,14 +495,14 @@ Define `IsKEquivalent k X Y n` for smooth projective varieties of dimension n ov
 smooth projective Z of dimension n and birational morphisms p : Z → X, q : Z → Y over k with
 p^*ω_X ≅ q^*ω_Y (`Suggested.lean`). Prove:
 
-- For X normal and proper and p : Z → X birational with Z smooth projective, write
-  ω_Z ≅ p^*ω_X ⊗ 𝒪_Z(K_{Z/X}) with K_{Z/X} effective and p-exceptional. Then p^*ω_X ≅ q^*ω_Y iff
+- For X, Y, Z, p, q as in the definition, write ω_Z ≅ p^*ω_X ⊗ 𝒪_Z(K_{Z/X}) with K_{Z/X} effective
+  and p-exceptional, and likewise K_{Z/Y}. Then p^*ω_X ≅ q^*ω_Y iff
   K_{Z/X} = K_{Z/Y} as divisors. (⇐ is immediate. ⇒: 𝒪(K_{Z/X}) ≅ 𝒪(K_{Z/Y}); since
   p_*𝒪_Z(K_{Z/X}) = 𝒪_X for an effective p-exceptional divisor on normal X, h⁰(𝒪(K_{Z/X})) =
   h⁰(𝒪_X) = 1, so the effective divisors linearly equivalent to K_{Z/X} are K_{Z/X} alone, and
   K_{Z/Y} is one of them.) Hence K-equivalence is the notion of Veys, §4.1.
 - K-equivalence is an equivalence relation; reflexivity with Z = X, symmetry evident,
-  transitivity through a resolution of the fibre product Z ×_Y Z′ dominating both, by
+  transitivity through a resolution of the component of Z ×_Y Z′ dominating Y, by
   ResolutionOfSingularitiesCharacteristicZero §7.5 applied to the closure of the graph, with the
   pullback of the canonical isomorphisms.
 - `isKEquivalent_of_birationalOver`: birational smooth projective X, Y over k with ω_X ≅ 𝒪_X and
@@ -617,7 +620,7 @@ lies in ℤ[[u, v]] ∩ ℚ(u, v) when the a_j are integers), and e_st(X, Δ) = 
 Σ_J χ_c(D_J°) Π_{j∈J} (a_j + 1)⁻¹, and the stringy Hodge numbers when E_st is a polynomial. Prove:
 
 - independence of the resolution (from §3.1), and E_st(X) = E(X) for X smooth (Batyrev 1998,
-  Theorem 3.4 and Corollary 3.6; for pairs, Batyrev JEMS, Definition 3.7 and Theorem 1.5 for e_st);
+  Theorem 3.4 and Corollary 3.6; for pairs, Batyrev JEMS, Definition 3.7 and Theorem 1.5);
 - **Poincaré duality.** For X projective with log-terminal singularities and Δ = 0,
   E_st(X; u, v) = (uv)^d E_st(X; u⁻¹, v⁻¹) and E_st(X; 0, 0) = 1 (Batyrev 1998, Theorem 3.7), from
   Poincaré–Serre duality for the smooth projective D_J and the inclusion–exclusion expression of
@@ -631,7 +634,7 @@ lies in ℤ[[u, v]] ∩ ℚ(u, v) when the a_j are integers), and e_st(X, Δ) = 
 
 **Checks.**
 
-- The A₁ singularity: E_st = E(X ∖ 0) + 1 + uv, the E-polynomial of the crepant resolution; e_st = 2,
+- The A₁ singularity: E_st = E(X ∖ 0) + E(ℙ¹) = (uv)² + uv, the E-polynomial of the crepant resolution; e_st = 2,
   the number of conjugacy classes of ℤ/2 (§3.3).
 - For X = ℂ²/μ₃ with weights (1, 1), the minimal resolution has one curve E ≅ ℙ¹ with E² = −3 and
   a = −1/3, so E_st = (uv)² − 1 + (1 + uv)(uv − 1)/((uv)^(2/3) − 1), not a polynomial; e_st =
@@ -758,7 +761,7 @@ Z_top^(e)(s) = Σ_{I≠∅, e | m_I} χ_c(E_I°) Π_{i∈I} 1/(sN_i + ν_i),
 
 the latter from (𝕃 − 1)Z_f(𝕃^(−s)) and the equivariant Euler characteristic at a character of order
 e. Prove that they are independent of the resolution, as the specializations of Z_f^naive and Z_f
-(an integer-valued function of s ≥ 1 determines a rational function), and define the local versions
+(a rational function is determined by its values at the integers s ≥ 1), and define the local versions
 at x ∈ X₀ by Fiber_x. (Denef–Loeser 2001, §3.4, formulas (∗) and (∗∗).)
 
 *Needs:* §§0.4, 4.2.
@@ -776,20 +779,14 @@ rational function Z_f in T⁻¹; prove S_f = Σ_{I≠∅} (1 − 𝕃)^(|I|−1)
 §4.2). Define S_(f,x) = Fiber_x S_f, S^φ_f = (−1)^(d−1)(S_f − [X₀]) and
 S^φ_(f,x) = (−1)^(d−1)(S_(f,x) − 1) (Denef–Loeser 2001, Definition 3.5.3 and Notation 3.5.4).
 
-For k = ℂ prove, at x ∈ X₀, χ_c(Fiber_x 𝔛_(n,1)) = Λ(M_x^n), the Lefschetz number of the n-th power of
-the monodromy on the Milnor fibre F_x (Denef–Loeser 2001, Theorem 3.5.2), using A'Campo's formula
-(Theorem 3.5.1 there) for the resolution, supplied by LefschetzPencilsAndVanishingCycles §0.5 and
-§0.8a for the Milnor fibre and its monodromy.
-
-*Needs:* §§4.2, 4.3; LefschetzPencilsAndVanishingCycles §§0.5, 0.8a.
+*Needs:* §4.2.
 
 **Checks.**
 
 - f = x^N on ℂ at 0: S_(f,0) = [μ_N] with translation action; its E^μ̂ is Σ_{α ∈ (1/N)ℤ/ℤ} [α], the
   Milnor fibre being N points permuted cyclically by monodromy.
 - f = xy on ℂ² (h = id, N_i = ν_i = 1): S_f = [E₁°] + [E₂°] + (1 − 𝕃)[E₁₂], and E₁°, E₂° do not
-  meet the origin, so S_(f,0) = 1 − 𝕃, with E(S_(f,0)) = 1 − uv = E(ℂ^×) and χ_c = 0, matching the
-  Milnor fibre ℂ^× of a node.
+  meet the origin, so S_(f,0) = 1 − 𝕃 with trivial action and E(S_(f,0)) = 1 − uv.
 
 ### 4.5 The Hodge characteristic of the Milnor fibre
 
@@ -798,17 +795,22 @@ form of §0.4: the Hodge characteristic of S_(f,x) equals that of the mixed Hodg
 cohomology of the Milnor fibre with its semisimplified monodromy (Denef–Loeser 2001, Theorem 3.5.5;
 Denef–Loeser 1998, Theorem 4.2.1). Hence the Hodge spectrum hsp(f, x) = (−1)^(d−1) hsp(χ_h(F_x) − 1)
 equals hsp(S^φ_(f,x)) (Denef–Loeser 2001, after Theorem 3.5.5; Denef–Loeser 1998, Corollary 4.3.1).
+Setting u = v = 1 gives the eigenvalue-graded Euler characteristics χ^α(F_x) = χ^α(S_(f,x)), hence
+the Lefschetz numbers Λ(M_x^n) = Σ_α χ^α(S_(f,x)) e^(2πinα) and the monodromy zeta function of f at
+x, since the trace of M_x^n depends only on the semisimplification.
 Route: the Hodge nearby cycles ψ_f of MixedHodgeModulesAndIrregularHodgeTheory §5.3, computed on
 the embedded resolution through the normal crossings divisor (Steenbrink's description), and
 compared term by term with §4.4's formula.
 
 *Needs:* §§0.4, 4.4; MixedHodgeModulesAndIrregularHodgeTheory §§5.1, 5.3;
-LefschetzPencilsAndVanishingCycles §0.8a.
+LefschetzPencilsAndVanishingCycles §§0.5, 0.8a.
 
 **Checks.**
 
 - f = x^N on ℂ at 0: the Milnor fibre is N points of type (0, 0) permuted cyclically, so
-  hsp(f, 0) = hsp(H⁰) − 1 = Σ_{j=1}^{N−1} t^(j/N).
+  hsp(f, 0) = hsp(H⁰) − 1 = Σ_{j=1}^{N−1} t^(j/N), and Λ(M_0^n) = N if N | n and 0 otherwise.
+- f = xy at 0: the Milnor fibre ℂ^× has E = 1 − uv with trivial monodromy, matching
+  E(S_(f,0)) = 1 − uv of §4.4.
 - f = x² + y² at 0: the Milnor fibre is ℂ^× with trivial monodromy, H¹ of type (1, 1), so
   hsp(f, 0) = −(1 − t − 1) = t.
 
@@ -913,24 +915,38 @@ Betti numbers (Batyrev 1999, Theorem 1.1); here §2.4 supplies the Betti numbers
 
 ### 5.4 Comparison with the Cluckers–Loeser motivic integral
 
-For a field k of characteristic zero and X a variety over k, prove that the Cluckers–Loeser
-integral of a constructible motivic function on the definable set of arcs L(X) ⊆ k((t))^N, mapped
-to K₀(Var_k) ⊗ A by the map γ (LogicAndDefinabilityInNumberTheory §3.11) and then to M̂_k by the
-map δ of Cluckers–Loeser §16.3, equals the Denef–Loeser integral of §§1.3, 1.7 for the corresponding
-semi-algebraic data (Cluckers–Loeser, Theorem 16.3.1). In particular the Denef–Loeser motivic
-volume μ(L(X)) is the image of a Cluckers–Loeser volume. The uniform comparison with p-adic
-integrals for large residue characteristic is LogicAndDefinabilityInNumberTheory §§2.6, 3.9 and is
-not restated.
+Let k be a field of characteristic zero, X a variety of dimension d over k, 𝒳₀ = X ⊗_k k⟦t⟧ and
+𝒳 = X ⊗_k k((t)). Construct the canonical volume form |ω₀| on h_𝒳 of the model 𝒳₀: on a finite
+cover of the locus where Ω^d_{𝒳₀/k⟦t⟧} is invertible by opens on which it is generated by a form
+ω_i, the volume forms |ω_i| (LogicAndDefinabilityInNumberTheory §3.7, volume forms on varieties)
+glue to a unique |ω₀|, independent of the cover (Cluckers–Loeser, §8.6). A definable subassignment
+W of h_𝒳 in the Denef–Pas language with coefficients in k is small if, on affine charts embedded
+over k⟦t⟧, its points have coordinates of order ≥ 0; its defining formulas then define a
+semi-algebraic subset W̃ ⊆ L(X) (§1.7), and a definable ℤ-valued α on W defines a semi-algebraic
+function α̃ on W̃. Prove: for W small and α bounded below, 𝟙_W 𝕃^(−α)|ω₀| is integrable and
 
-*Needs:* §§1.3, 1.7; LogicAndDefinabilityInNumberTheory §§3.5, 3.7, 3.11.
+(δ ∘ γ)(∫_{h_𝒳} 𝟙_W 𝕃^(−α)|ω₀|) = ∫_{W̃} 𝕃^(−α̃) dμ,
+
+where γ : SK₀(RDef_k) ⊗ A₊ → K₀(Var_k) ⊗_{ℤ[𝕃]} A is the map of LogicAndDefinabilityInNumberTheory
+§3.11 (through the theory of algebraically closed fields) and δ : K₀(Var_k) ⊗_{ℤ[𝕃]} A → M̂_k
+expands each (1 − 𝕃^(−i))⁻¹ as a series (Cluckers–Loeser, Theorem 16.3.1). In particular the
+Denef–Loeser measure of a semi-algebraic set lies in the image of K₀(Var_k) ⊗ A, before
+completion. Route: reduce to X affine, then by resolution and the change of variables formulas on
+both sides (§1.4 and LogicAndDefinabilityInNumberTheory §3.8) to monomial data, where both sides
+are products of one-variable integrals. The uniform comparison with p-adic integrals for large
+residue characteristic is LogicAndDefinabilityInNumberTheory §§2.6, 3.9 and is not restated.
+
+*Needs:* §§1.4, 1.7; LogicAndDefinabilityInNumberTheory §§3.5, 3.7, 3.8, 3.11;
+ResolutionOfSingularitiesCharacteristicZero §5.1.
 
 **Checks.**
 
-- For the cylinder π_0⁻¹(0) ⊂ L(𝔸^d), both sides are 𝕃^(−d).
+- W = {ord x ≥ 1} in h_{𝔸¹}, α = 0: W̃ = π_0⁻¹(0) ⊂ L(𝔸¹) has measure 𝕃^(−1), and the
+  Cluckers–Loeser volume of the ball {ord x ≥ 1} is 𝕃^(−1) (one-cell volume 𝕃^(−α−1) at α = 0).
 
 ### Dependencies
 
-Layers 1–4; LogicAndDefinabilityInNumberTheory §§2.5–2.9, 3.5, 3.7, 3.11; SchemeAndStackFoundations
+Layers 1–4; LogicAndDefinabilityInNumberTheory §§2.5–2.9, 3.5, 3.7, 3.8, 3.11; SchemeAndStackFoundations
 §0.9a.
 
 ## Scope and ownership
@@ -979,8 +995,9 @@ Grothendieck ring of Chow motives and the motivic measure into it; Larsen–Lunt
 zero-divisor property of 𝕃; arithmetic motivic integration and P_arith; motivic integration in
 mixed characteristic and Greenberg schemes over Witt vectors (ReductiveGroupsPartII RG2.3.7 owns
 finite-level Greenberg realizations); the motivic Thom–Sebastiani theorem and motivic vanishing
-cycles of a pair (f, g); A'Campo's formula itself (consumed in §4.4 through its statement in
-Denef–Loeser 2001, Theorem 3.5.1, with the Milnor fibre of LefschetzPencilsAndVanishingCycles);
+cycles of a pair (f, g); A'Campo's formula for the Lefschetz numbers on a resolution and the
+identity Λ(M_x^n) = χ_c(Fiber_x 𝔛_(n,1)) (Denef–Loeser 2001, Theorems 3.5.1–3.5.2), the Lefschetz
+numbers being obtained in §4.5 from S_(f,x) instead;
 proofs of the monodromy and holomorphy conjectures in any case; Kontsevich's theorem for
 K-equivalence in the sense of nef canonical classes beyond the definition of §2.1 (no negativity
 lemma is supplied); the orbifold measure and Yasuda's twisted arcs beyond §3.4; Denef's formula for
@@ -1002,7 +1019,7 @@ characteristic (LogicAndDefinabilityInNumberTheory §§2.6, 3.9, 3.10).
 `InvertibleSheaf.pullback` (`AlgebraicGeometry/LineBundle/Pullback.lean`);
 `Scheme.Modules.Cohomology` and `cohomologyBaseChangeLinearEquiv` (`AlgebraicGeometry/Cohomology/`);
 `isIso_pullbackExteriorPowerComparison_app`
-(`AlgebraicGeometry/Modules/ExteriorPower/Pullback/Quasicoherent.lean`).
+(`AlgebraicGeometry/Modules/ExteriorPower/Pullback/Basic.lean`).
 
 ### From EllipticSurfacesAndUniruledness
 
@@ -1099,7 +1116,8 @@ simple normal crossings divisors.
   Definition 3.7 (E_st of a pair), Theorem 7.5, Theorem 8.4 (cohomological McKay correspondence).
 - Raf Cluckers and François Loeser, *Constructible motivic functions and motivic integration*,
   Invent. Math. 173 (2008), 23–121; [arXiv:math/0410203](https://arxiv.org/abs/math/0410203).
-  §16.3, Theorem 16.3.1 (comparison with the Denef–Loeser measure).
+  §8.6 (models and volume forms), §16.3 and Theorem 16.3.1 (comparison with the Denef–Loeser
+  measure).
 - Jan Denef and François Loeser, *Motivic Igusa zeta functions*, J. Algebraic Geom. 7 (1998),
   505–537; [arXiv:math/9803040](https://arxiv.org/abs/math/9803040). §2.2 (resolutions), §2.3
   (topological zeta function), Theorem 2.4.1 (Denef's formula) and the question at the end of §2.4,
@@ -1115,7 +1133,7 @@ simple normal crossings divisors.
   [arXiv:math/0006050](https://arxiv.org/abs/math/0006050). Theorems 2.2.1 and 2.3.1, §§2.3–2.4,
   §3.1, Definition 3.2.1, Theorem 3.3.1, Corollary 3.3.2, §3.3.2, §3.4 (formulas (∗), (∗∗),
   Conjectures 3.4.1–3.4.2), Theorems 3.5.1–3.5.2, Definition 3.5.3, Notation 3.5.4, Theorem 3.5.5,
-  §4.1, Theorem 4.1.1.
+  §§4.1–4.2, Theorem 4.1.1.
 - Jan Denef and François Loeser, *Motivic integration, quotient singularities and the McKay
   correspondence*, Compositio Math. 131 (2002), 267–290;
   [arXiv:math/9903187](https://arxiv.org/abs/math/9903187). Theorem 5.1, Corollaries 5.2–5.3,

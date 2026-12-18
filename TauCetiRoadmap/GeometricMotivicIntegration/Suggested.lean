@@ -15,7 +15,8 @@ Stated here:
   polynomials over `k⟦t⟧` there are `N ≥ 1`, `c ≥ 1` and `s` such that every approximate solution
   modulo `t^ν`, `ν ≥ N`, agrees modulo `t^(⌊ν/c⌋ − s)` with an exact solution;
 * birational morphisms `IsBirationalHom`, the Hodge numbers `hodgeNumber k X p q = h^q(X, Ω^p)`
-  and K-equivalence `IsKEquivalent` of smooth projective varieties (README §§2.1–2.2);
+  and K-equivalence `IsKEquivalent` of smooth projective varieties (README, Conventions, and
+  §2.1);
 * birational smooth projective varieties with trivial canonical sheaf are K-equivalent
   (README §2.1);
 * the Hodge-number form of Kontsevich's theorem, in characteristic zero: K-equivalent smooth
